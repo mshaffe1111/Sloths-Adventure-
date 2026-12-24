@@ -62,8 +62,22 @@ test('the tapir lies in the only way; asleep it is up and he goes by; he wakes, 
   assert.equal(t.h.world, 'awake');
   assert.ok(!rock().broken && Math.abs(rock().x + rock().width / 2 - 3372) < 1 && t.sim.p.grounded && t.sim.p.y === rock().y, `${rock().x} ${rock().y}, he at ${t.sim.p.y}`);
 });
+test('the flower he has just woken from leaves him alone till he has stood on something other than the tapir under it', () => {
+  const t = toy('road'), i = 3, q = t.h.row.blooms[i];
+  t.h.doors = 2;
+  t.sim.stand(2150, 1590);
+  t.h.hangs = { i: 2, t: 0, bend: 0 };
+  t.run(2);
+  Object.assign(t.h.tapir!, { x: q.x, y: q.y + 200 });
+  t.sim.stand(3230, 1560);
+  t.h.hangs = { i, t: 0, bend: 0 };
+  t.run(2.5);
+  assert.ok(t.h.world === 'awake' && t.sim.p.grounded && Math.abs(t.sim.p.x - q.x) < 20);
+  t.run(0.35, { press: true, jump: true });
+  assert.equal(t.h.hangs, null, 'it took his first hop off the tapir');
+});
 test('the fruit: the tapir stays there and eats, and lies there when he wakes at another flower; on Easy the flower over the hole is not there', () => {
-  const t = toy('road'), f = t.h.row.fruit!, rock = t.sim.platforms.find((q) => q.id === t.h.row.tapirId)!, R = t.h.row.blooms.findIndex((q) => q.x === 5330);
+  const t = toy('road'), f = t.h.row.fruit!, rock = t.sim.platforms.find((q) => q.id === t.h.row.tapirId)!, R = t.h.row.blooms.findIndex((q) => q.x === 5790);
   t.h.doors = 2;
   t.sim.stand(2150, 1590);
   t.h.hangs = { i: 2, t: 0, bend: 0 };

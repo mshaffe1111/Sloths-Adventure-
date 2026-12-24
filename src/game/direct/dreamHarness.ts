@@ -23,31 +23,31 @@ const DOOR: DreamRow = {
   mist: 1250,
 };
 /** the hill's place: his own picture, this many px to one of its own */
-const K = 6.4, HX = 6200, HY = 500 - 160 * K, on = (x: number, y: number, w: number): Bough => [Math.round(HX + x * K - w / 2), Math.round(HY + y * K), w];
+const K = 6.4, HX = 6660, HY = 500 - 160 * K, on = (x: number, y: number, w: number): Bough => [Math.round(HX + x * K - w / 2), Math.round(HY + y * K), w];
 const ROAD: DreamRow = {
   both: [[0, -900, 60, 3000], /* the trunk with the way through it */ [2280, -900, 250, 1440], [2280, 690, 320, 1500]],
   awake: [
     [60, 700, 440], /* (three to hop, no flat run) */ [1370, 690, 250], [1690, 630, 190], [1950, 690, 330],
     /* past the trunk: low ground, and a ledge too high */ [2600, 900, 900], [3500, 660, 420, 1500],
-    /* the gap: a twig that leads nowhere, a stump, and the far side */ [4030, 900, 150], [4365, 870, 130, 1300],
-    /* THE LEDGE WITH NO FLOWER BY IT: the floor under it, the ledge, a twig in the hole behind it, and the last floor */ [4725, 640, 1065, 1500], [5790, 400, 190, 1800], [6005, 900, 160], [6185, 400, 1015, 1800],
+    /* the gap: a twig that leads nowhere, a stump, and the far side */ [4030, 900, 150], [4825, 870, 130, 1300],
+    /* THE LEDGE WITH NO FLOWER BY IT: the floor under it, the ledge, a twig in the hole behind it, and the last floor */ [5185, 640, 1065, 1500], [6250, 400, 190, 1800], [6465, 900, 160], [6645, 400, 1015, 1800],
   ],
   dream: [
     [560, 740, 320], [940, 660, 330], [2040, 690, 240],
     /* up through the crown, and down to its flower */ [2670, 640, 215], [2960, 570, 180], [3150, 660, 170], [3297, 830, 150],
-    /* over the gap */ [3600, 690, 300], [3990, 610, 245], [4355, 830, 150],
-    /* past the first flower and under the second to the fruit, over the place he needs; and on to the third, over a hole */ [4860, 690, 190], [5100, 775, 110], [5230, 780, 215], [5490, 740, 120], [5630, 760, 170], [5870, 850, 110], [6010, 930, 150],
+    /* over the gap */ [3600, 690, 300], [3990, 610, 245], [4300, 670, 105], [4470, 610, 225], [4815, 830, 150],
+    /* past the first flower and under the second to the fruit, over the place he needs; and on to the third, over a hole */ [5320, 690, 190], [5560, 775, 110], [5690, 780, 215], [5950, 740, 120], [6090, 760, 170], [6330, 850, 110], [6470, 930, 150],
   ],
-  blooms: [{ x: 690, y: 560 }, { x: 1410, y: 530 }, { x: 2150, y: 500 }, { x: 3372, y: 602 }, { x: 3720, y: 470 }, { x: 4105, y: 420, decoy: true }, { x: 4430, y: 635 },
-    { x: 4950, y: 440 }, { x: 5330, y: 480 }, { x: 6085, y: 700, decoy: true }, { x: 6650, y: 262, beetle: true }],
-  fruit: { x: 5695, y: 610 },
+  blooms: [{ x: 690, y: 560 }, { x: 1410, y: 530 }, { x: 2150, y: 500 }, { x: 3372, y: 602 }, { x: 3720, y: 470 }, { x: 4105, y: 420, decoy: true }, { x: 4890, y: 635 },
+    { x: 5410, y: 440 }, { x: 5790, y: 480 }, { x: 6545, y: 700, decoy: true }, { x: 7110, y: 262, beetle: true }],
+  fruit: { x: 6155, y: 610 },
   opens: 0,
   tapir: { x: 2440, floor: 690 },
   mist: 1450,
   hill: {
     x: HX, y: HY, k: K,
-    boughs: [[5770, 500, 1500, 400], on(98, 143, 190), on(84, 131, 170), on(68, 119, 170), on(52, 107, 170), on(39, 95, 170), on(31, 83, 170), /* his hip: who slips off his back lands here, and not at his feet */ on(17, 116, 214), on(36, 71, 170), on(50, 59, 170), on(64, 45, 160)],
-    lid: on(98, 31, 170), wakes: [6650, 400],
+    boughs: [[6230, 500, 1500, 400], on(98, 143, 190), on(84, 131, 170), on(68, 119, 170), on(52, 107, 170), on(39, 95, 170), on(31, 83, 170), /* his hip: who slips off his back lands here, and not at his feet */ on(17, 116, 214), on(36, 71, 170), on(50, 59, 170), on(64, 45, 160)],
+    lid: on(98, 31, 170), wakes: [7110, 400],
   },
 };
 const down = (r: DreamRow, dy: number): DreamRow => {
@@ -56,7 +56,7 @@ const down = (r: DreamRow, dy: number): DreamRow => {
 };
 export function dreamLayout(s: Setting, way: DreamWay = 'road'): DirectLayout {
   const DY = 900, all = way === 'door' ? DOOR : down(way === 'hill' ? { ...ROAD, blooms: ROAD.blooms.slice(-1), opens: 0 } : ROAD, DY), /* (Easy: one flower fewer to choose from) */ r = s === 'easy' ? { ...all, blooms: all.blooms.filter((q) => !q.decoy) } : all, y = way === 'door' ? 0 : DY;
-  const width = way === 'door' ? 2300 : 7400, at = way === 'hill' ? { x: 6400, floor: 400 + y } : { x: 400, floor: 700 + y };
-  return { width, height: 2000 + y, spawn: at, exit: way === 'door' ? { x: 2080, floor: 690 } : { x: 7050, floor: 400 + y }, gray: 'night', beats: [{ name: 'the dream', x0: 0, x1: width, floors: [], dreams: r }] };
+  const width = way === 'door' ? 2300 : 7860, at = way === 'hill' ? { x: 6860, floor: 400 + y } : { x: 400, floor: 700 + y };
+  return { width, height: 2000 + y, spawn: at, exit: way === 'door' ? { x: 2080, floor: 690 } : { x: 7510, floor: 400 + y }, gray: 'night', beats: [{ name: 'the dream', x0: 0, x1: width, floors: [], dreams: r }] };
 }
 export { DREAM };

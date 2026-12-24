@@ -32,6 +32,8 @@ export class DreamPiece implements StagePiece {
   readonly log: Array<{ t: number; what: string; at: number }> = [];
   /** it may not catch him again till he has been down, or this long has gone (s) */
   private free = 0;
+  /** the flower he has just come from: it does not catch him again till he has stood on something that is not the tapir under it (or it takes every hop off its back) */
+  private spent = -1;
   private last = 0;
   private stood: { x: number; y: number } | null = null;
   private dim = 0;
@@ -148,9 +150,9 @@ export class DreamPiece implements StagePiece {
       if (was === 0 && this.off > 0) sound.playWindChime();
       if (this.off >= this.need()) this.goThrough(host);
     } else {
-      if (p.grounded) this.free = 0;
+      if (p.grounded) { this.free = 0; if (host.standingOnId >= 0 && host.standingOnId !== this.row.tapirId) this.spent = -1; }
       // (no flower grows in the beetle's dream: his own eyelid is the way out)
-      const i = this.world === 'hill' || this.free > 0 || p.vy < -430 ? -1 : b.findIndex((q) => (q.beetle ? !this.woke : !p.grounded) && Math.abs(q.x - p.x) < DREAM.near && p.y - (q.y + DREAM.arm) > -DREAM.above && p.y - (q.y + DREAM.arm) < DREAM.below);
+      const i = this.world === 'hill' || this.free > 0 || p.vy < -430 ? -1 : b.findIndex((q, k) => k !== this.spent && (q.beetle ? !this.woke : !p.grounded) && Math.abs(q.x - p.x) < DREAM.near && p.y - (q.y + DREAM.arm) > -DREAM.above && p.y - (q.y + DREAM.arm) < DREAM.below);
       if (i >= 0) { this.hang(host, i); sound.playVineGrab(); }
       else if (p.y > this.row.mist) {
         // (the mist sets him back on the last bough he stood on in this world. Has he stood on none since the door, he woke, or slept, over nothing: he hangs on that flower again as he came to it)
@@ -197,7 +199,7 @@ export class DreamPiece implements StagePiece {
     const p = host.player, i = this.hangs!.i, q = this.row.blooms[i], to = this.to(i);
     if (to === 'awake' && this.world === 'dream' && this.tapir) this.lieDown(i, host);
     this.set(host, to);
-    this.hangs = null; this.off = 0; this.doors++; this.free = 0.7; this.stood = null;
+    this.hangs = null; this.off = 0; this.doors++; this.free = 0.7; this.spent = i; this.stood = null;
     this.wash = 0.001; this.from = { x: q.x, y: q.y };
     p.grips = undefined;
     Object.assign(p, { vx: 0, vy: 40, grounded: false });
@@ -247,7 +249,7 @@ export class DreamPiece implements StagePiece {
     // (the very first flower keeps him till he has slept once: who only hops would never see it, and there is nothing else to do there but fall)
     if (p.vy < -100 && !this.row.blooms[h.i].beetle && (this.doors > 0 || this.row.opens === undefined)) {
       // (a flick: he is off it, the way his thumb steers)
-      this.hangs = null; this.off = 0; this.free = 0.6; p.grips = undefined;
+      this.hangs = null; this.off = 0; this.free = 0.6; this.spent = h.i; p.grips = undefined;
       // (a small hop off, and no second one in the air: a flower is a door, never a step to what is too high)
       p.vx = (host.steer || 0) * 210; p.vy = -230; p.jumpsLeft = 0;
       this.log.push({ t: host.t, what: 'hops off', at: h.i });
@@ -378,7 +380,7 @@ export class DreamPiece implements StagePiece {
     c.beginPath(); c.moveTo(f.x, f.y - 190); c.quadraticCurveTo(f.x + 16, f.y - 90, f.x, f.y - 30); c.stroke();
     const n = this.eats && w === 'dream' ? 0.5 + 0.5 * Math.sin(host.t * 9) : 0;
     c.beginPath(); c.ellipse(f.x + n * 3, f.y, 25, 32, 0, 0, 7);
-    if (w === 'awake') { c.stroke(); return; }
+    if (w === 'awake') { c.save(); c.setLineDash([0.1, 9]); c.lineCap = 'round'; c.lineWidth = 3.5; c.stroke(); c.beginPath(); c.ellipse(f.x + 14, f.y - 36, 17, 8, -0.5, 0, 7); c.moveTo(f.x + 1, f.y - 30); c.lineTo(f.x + 26, f.y - 43); c.stroke(); c.restore(); return; }
     c.fillStyle = '#ffb347'; c.fill(); c.fillStyle = '#ffe2a6'; c.beginPath(); c.ellipse(f.x - 8, f.y - 10, 7, 11, 0.4, 0, 7); c.fill();
     c.fillStyle = '#7fb069'; c.beginPath(); c.ellipse(f.x + 12, f.y - 34, 15, 7, -0.5, 0, 7); c.fill();
   }
