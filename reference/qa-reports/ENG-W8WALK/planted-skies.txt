@@ -1,0 +1,16 @@
+Planted against the two skies and the end (15, one at a time, in a side copy of a261150d86; twoSkies.test.ts and sleepWalk.test.ts):
+RED   late set pushes one out | it opens in the first of the two, and a set of its world landing late pushes neither out
+RED   a retry lets the night go | it opens in the first of the two, and a set of its world landing late pushes neither out
+RED   opens in the world's own | it opens in the first of the two, and a set of its world landing late pushes neither out
+RED   the pair outlives its level | the next stage holds neither, and its own two at most again
+RED   awake and asleep changed round | asleep the night is shown, awake the evening; one not in yet leaves the one that is
+RED   an empty sky while one is coming | asleep the night is shown, awake the evening; one not in yet leaves the one that is
+RED   the night comes in the light | normal: asleep he goes by himself to the top, a thumb only hops him, and the night stays
+RED   evening back at once on a miss | they change places only in the dark: as he falls asleep, as he misses and wakes; and at th
+RED   the evening comes back at the top | normal: asleep he goes by himself to the top, a thumb only hops him, and the night stays
+RED   the night not waited for | a level without the field has none, and under the card both are waited for and fitted, the
+RED   the night not fitted | a level without the field has none, and under the card both are waited for and fitted, the
+RED   layout field not carried | they change places only in the dark: as he falls asleep, as he misses and wakes; and at th
+RED   Dot says his answer | the end without a door counts for all a door counts: the same report, the same stars, the 
+RED   her card waits for a tap | the end without a door counts for all a door counts: the same report, the same stars, the 
+RED   too quick to read | the end without a door counts for all a door counts: the same report, the same stars, the 

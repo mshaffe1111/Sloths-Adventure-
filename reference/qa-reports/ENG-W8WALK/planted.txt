@@ -1,0 +1,20 @@
+Planted one at a time in a side copy at bcd5c607ea (15 tests, 0 fail with nothing planted)
+== nothing planted: # fail 0
+== he steps over holes: # fail 5
+== he does not mark time: # fail 2
+== a hop falls short: # fail 15
+== a touch before he lands is lost: # fail 1
+== a miss drops him like a stone: # fail 4
+== he falls asleep again by himself after a miss: # fail 4
+== the picture changes back in the middle of a miss: # fail 4
+== nothing places him on the road: # fail 6
+== two holes too near: # fail 1
+== the road too wide for a picture: # fail 1
+== a level with a door listens to its piece: # fail 1
+== the end is never told to the engine: # fail 2
+== the record counts the closing: # fail 1
+== the card does not wait for the lights: # fail 2
+== the last hop cuts the end short: # fail 1
+== a road with no end in a level with no door is let through: # fail 1
+== no beacon after a miss: # fail 4
+== the picture changes back at the top: # fail 5
