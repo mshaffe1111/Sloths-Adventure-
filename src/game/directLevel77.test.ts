@@ -228,11 +228,11 @@ test('no hole in the ground of a long slope, wherever its squares fall: each one
   assert.ok(!groundIn(banks, [way], way.x1 + 4000, 1024, 256)); assert.ok(!groundIn(banks, [way], way.x0 + 400, 200, 256), 'the air over it');
 });
 
-test('petals: never more than two screens without one (Matt, 10-30), and none where it could speak for a wrong lean: not in the judged room, by the Thorn Gate, or where the giant sleeps; none on a stone', () => {
+test('petals: never more than two screens without one (Matt, 10-30), and none where it could speak for a wrong lean: not in the judged room, by the Thorn Gate, or by the giant; none on a stone', () => {
   const L = heavyLayout('normal'), P = L.beats.flatMap((b) => b.petals ?? []), xs = [L.spawn!.x, ...P.map((q) => q.x), L.exit!.x], door = (n: string) => rows[HEAVY_ROOMS.findIndex((q) => q.n === n)].edges!;
   assert.equal(P.length, Object.values(PETALS_77).flat().length); xs.forEach((x, k) => { if (k) assert.ok(x - xs[k - 1] > 0 && x - xs[k - 1] <= 2080, `${x - xs[k - 1]} px bare`); });
-  const [a, b] = door('6').bounds, g = thornGateSpot(), giant = door('arms').arms!.way.x0;
-  for (const q of P) assert.ok(!(q.x > a && q.x < b) && Math.abs(q.x - g.x) > 200 && q.x < giant + 200, `${q.x}`);
+  const [a, b] = door('6').bounds, g = thornGateSpot(), giant = door('arms').arms!.x;
+  for (const q of P) assert.ok(!(q.x > a && q.x < b) && Math.abs(q.x - g.x) > 200 && q.x < giant - 600, `${q.x}`);
   // (each stone where it lies at the start: its middle, and the floor under it, the harness's own numbers)
   for (const q of P) HEAVY_ROOMS.forEach((r, i) => { for (const s of r.stones) assert.ok(Math.abs(rows[i].edges!.bounds[0] + s.mid - q.x) >= 70 || Math.abs(1000 - s.up - q.floor) > 160, `a petal on the stone of room ${r.n}, ${s.mid}`); });
 });
@@ -242,4 +242,14 @@ test('no card ever lies on the bear: its box, wider than its picture, is one Dot
   const boxes = () => { const out: Array<{ x0: number; y0: number; x1: number; y1: number }> = []; W.guideWants(out); return out; };
   const [b] = boxes(); assert.equal(boxes().length, 1); assert.ok(b.x0 <= bear.x - 30 && b.x1 >= bear.x + 30 && b.y0 <= bear.y - 34 && b.y1 >= bear.y + 26);
   bear.collected = true; assert.equal(boxes().length, 0);
+});
+
+for (const s of ['normal', 'easy'] as const) test(`${s}: down the long way behind the slope there are two petals to jump for: walking under them he has neither, and a jump begun under each has both`, () => {
+  const go = (jumps: boolean): number => {
+    const sim = chairToy(HEAVY_TOY, (z) => heavyLayout(z), s), p = sim.p, P = sim.collectibles.filter((c) => c.type === 'flower' && c.x > 8200); assert.equal(P.length, 2);
+    Object.assign(p, { x: 8160, y: 1000, vx: 0, vy: 0, grounded: true });
+    for (let k = 0, up = 0; k < 300 && p.x < 9100; k++) { const due = jumps && p.grounded && P.some((c) => !c.collected && c.x - p.x > 30 && c.x - p.x < 110); if (due) up = 10; sim.frame({ right: true, ...(up ? { jump: true, press: up === 10 } : {}) }); up = Math.max(0, up - 1); }
+    assert.ok(p.x >= 9100); return P.filter((c) => c.collected).length;
+  };
+  assert.equal(go(false), 0); assert.equal(go(true), 2);
 });
