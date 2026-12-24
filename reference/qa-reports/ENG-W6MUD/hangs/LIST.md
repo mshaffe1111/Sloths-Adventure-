@@ -2,7 +2,7 @@
 
 On World 7's tree 944b38d48 with 7-6 and 7-3 final (b204e1fdc), both settings: `npx tsx tools/engine/hangcheck.ts --world 7`, at 1a24ad2be. Each find looked at in stills, both ways up. Worst first.
 
-ALL CURED at 2ae716f46 (the lead: all three are real), looks only: every box in 7-1 and 7-2 is where it was. The tool now names nothing in World 7. Before and after: 7-2-tower-before-after.jpg, 7-1-floor-before-after.jpg, 7-1-blocks-before-after.jpg, 7-1-last-room-after.jpg.
+CURED for good: 1 (7-2). 2, 3 and 4 (7-1) are SCOUT-W6's arcades by the lead's word; my own posts for them are at 5a51d0025 (level71.ts alone), if the lead picks them by the picture. Looks only: every box in 7-1 and 7-2 is where it was. 7-6's first carving, 56 px over the ground (SCOUT-W6's eye): on the ground (7-6-picture-and-ways-out.jpg). Before and after: 7-2-tower-before-after.jpg, 7-1-floor-before-after.jpg, 7-1-blocks-before-after.jpg, 7-1-last-room-after.jpg.
 
 | # | where | what | smallest cure |
 |---|---|---|---|
