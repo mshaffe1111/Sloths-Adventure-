@@ -67,6 +67,31 @@ test('put back with his thumb still held right he stands; a new push moves him',
   }
 });
 
+test('never a gap without its moth: gone for good or not, she is back where she waits once he stands before her', () => {
+  const { sim, piece, edge, floor } = toy('stairs'), m = piece.moths[0];
+  sim.stand(edge - 120, floor);
+  for (const mode of ['away', 'gone', 'looks', 'back', 'shut'] as const) { m.mode = mode; m.t = 0; m.x = m.row.x + 3000; m.y = m.row.y - 2000; for (let k = 0; k < 60; k++) sim.frame({}); assert.equal(m.mode, 'wait', mode); }
+});
+
+test('who only waits on the shut bud is shown upward, and any flick later still bursts it; she sets him down on top, whatever his thumb does', () => {
+  for (const push of ['left', 'right'] as const) {
+    const { sim, piece, floor } = toy('stairs'), p = sim.p, m = piece.moths[0], b = m.row.buds[1];
+    m.x = b.x; m.y = b.y - MOTH.tall; m.bud = 1; m.spent[1] = true; m.mode = 'shut'; m.t = 0;
+    p.x = b.x + 20; p.y = b.y - 160; p.vx = p.vy = 0; p.grounded = false;
+    for (let k = 0; k < 300; k++) sim.frame({});
+    assert.ok(piece.stand && Math.abs(p.x - b.x) < 4, 'he stands on it still');
+    sim.frame({ press: true, jump: true });
+    let t = 0;
+    for (; t < 4 && !p.grounded; t += DT) sim.frame({ [push]: true });
+    assert.ok(p.grounded && p.y === m.row.lift!.y && p.x > m.row.x1 + 60, `${push}: ${p.x.toFixed(0)}, ${p.y.toFixed(0)} after ${t.toFixed(1)} s`);
+    assert.ok(t < 3.2 && p.y < floor - 400);
+  }
+});
+
+test('a thumb that leans back to stay over her and one that stays pushed on both meet her again, in every gap', () => {
+  for (const part of ['first', 'stairs', 'last'] as const) for (const way of ['back', 'stay'] as const) for (const late of [0.3, 0.5]) for (let seed = 1; seed <= 3; seed++) { const q = playMoth(part, way, late, seed); assert.ok(q.over && q.total <= 3, `${part}, ${way}, ${late} s, seed ${seed}: ${q.over ? 'over' : 'not over'}, ${q.total} misses`); }
+});
+
 for (const part of ['first', 'stairs', 'last'] as const) test(`${part}: both hands get over, and mashing or holding right never does`, () => {
   for (const late of [0.3, 0.5]) for (let seed = 1; seed <= 4; seed++) { const q = playMoth(part, 'wait', late, seed); assert.ok(q.over && q.total <= 4, `${late} s, seed ${seed}: ${q.over ? 'over' : 'not over'}, ${q.total} misses`); }
   for (const way of ['mash', 'mashleaf', 'run'] as const) for (let seed = 1; seed <= 2; seed++) assert.equal(playMoth(part, way, 0.3, seed, 40).over, false, `${way} ${seed}`);

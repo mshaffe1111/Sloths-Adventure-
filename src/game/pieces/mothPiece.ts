@@ -6,7 +6,7 @@ import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece
 import { sound } from '../audio.ts';
 import { FreshThumb } from '../freshThumb.ts';
 import { drawHeroSloth } from '../vectorArt.ts';
-import { BUD, budOpens, budUnder, kickMoth, MOTH, mothHolds, mothTaken, newMoth, partMoth, restMoth, sulks, sendHome, stepMoth, takeMoth, type GreatMoth, type BudRow, type Moth, type MothRow } from '../moth.ts';
+import { BUD, budOpens, budUnder, burstMoth, callMoth, kickMoth, liftHim, MOTH, mothHolds, mothTaken, newMoth, partMoth, restMoth, sulks, sendHome, setsDown, stepMoth, takeMoth, type GreatMoth, type BudRow, type Moth, type MothRow } from '../moth.ts';
 
 /** the great moon's end (s after his hands close): its eyes open, its wings, it flies, the stage ends; its wings' beat (1/s) */
 export const GREAT = { eyes: 0.8, wings: 1.7, flies: 2.3, ends: 6.4, beat: 5 } as const;
@@ -15,6 +15,11 @@ export const PAWS = { deep: 118, near: 24, holds: 0.14, up: 0.5 } as const;
 /** where a fall costs nothing he is put back once he is so deep under her line (px), so far back from where he left the bank (px) */
 const FREE = { deep: 520, back: 70 } as const;
 const LEARNS = 0.6;
+/** the shut bud: he stands on it from this near across (px), so high over its middle (px); it wobbles upward once he has waited so long (s), and again every so often (s); how his flick lifts him before
+ *  she has him (px/s); on the way up a push swings him so far (px), so fast (1/s), and a petal is his from this near (px) */
+export const SHUT = { half: 106, top: 34, waits: 4, again: 1.5, hop: 330, swing: 56, by: 8, petal: 42 } as const;
+/** the look at the whole gap: from so far before where she waits (px), so long (s), the view so wide at most (times the usual), so fast out (1/s); and so long back to him, before the edge (s) */
+export const LOOK = { from: 720, s: 1.3, wide: 4.6, rate: 9, back: 0.7 } as const;
 /** once more, properly, on the ground */
 const LAST_SORRY = 'I\'m sorry.';
 const SAYS = ['Sorry!', '...Sorry!', 'SORRY!', 'So sorry!'] as const;
@@ -36,7 +41,7 @@ export class MothPiece implements StagePiece {
   private last = 0;
   /** the great moon: how long he has hung on it (s; NaN: not yet), and where it is now */
   moon: { at: GreatMoth; t: number; x: number; y: number; ox: number; oy: number } | null;
-  readonly log: Array<{ t: number; what: 'take' | 'edge' | 'slid' | 'kick' | 'miss' | 'over' | 'moon'; x: number; y: number }> = [];
+  readonly log: Array<{ t: number; what: 'take' | 'stand' | 'burst' | 'lift' | 'down' | 'edge' | 'slid' | 'kick' | 'miss' | 'over' | 'moon'; x: number; y: number }> = [];
   /** s since each bud threw (its spring) */
   private readonly sprung: number[][] = [];
   /** she is coming down beside him, or looks at him: he stands still for it */
@@ -46,17 +51,24 @@ export class MothPiece implements StagePiece {
   private edge: { t: number; x0: number; y0: number; x: number; y: number } | null = null;
   /** he has slid off her down a face: his hands do not close again till he stands */
   private slid = false;
+  /** he stands on the bud that shut over her (which bud's row, and how long, s) */
+  stand: { m: Moth; t: number } | null = null;
+  private lastY = 0;
+  /** how long each row has been shown whole (s) */
+  private readonly looked: number[];
+  private readonly got: number[][];
   private readonly stood = { x: 0, y: 0 };
   /** how wide each bud stands now (0..1) */
   private readonly wide: number[][];
   private said: { text: string; t: number } | null = null;
   /** put back with his thumb still down he stands, till it does something new */
   private readonly fresh: FreshThumb;
-  constructor(host: PieceHost, rows: readonly MothRow[], great?: GreatMoth) { this.fresh = new FreshThumb(host); this.moon = great ? { at: great, t: NaN, x: great.x, y: great.y, ox: 0, oy: 0 } : null; this.moths = rows.map(newMoth); this.sprung = rows.map((r) => r.buds.map(() => 9)); this.wide = rows.map((r) => r.buds.map(() => 0)); }
+  private readonly easy: boolean;
+  constructor(host: PieceHost, rows: readonly MothRow[], great?: GreatMoth) { this.fresh = new FreshThumb(host); this.easy = host.easy; this.moon = great ? { at: great, t: NaN, x: great.x, y: great.y, ox: 0, oy: 0 } : null; this.moths = rows.map(newMoth); this.looked = rows.map(() => 0); this.got = rows.map((r) => (r.lift?.petals ?? []).map(() => 0)); this.sprung = rows.map((r) => r.buds.map(() => 9)); this.wide = rows.map((r) => r.buds.map(() => 0)); }
 
-  /** from the second miss on she is kinder; from the fourth, all the way. Where he learns it (`free`) she is from the first: who kicks when the bud is open must meet her again */
-  private get soon(): number { const n = this.misses < 2 ? 0 : Math.min(1, (this.misses - 0.5) / 3.5); return this.moths[this.last]?.row.free ? Math.max(LEARNS, n) : n; }
-  carries(): boolean { return !!this.on || !!this.edge || !!this.moon && this.moon.t >= 0; }
+  /** from the second miss on she is kinder; from the fourth, all the way. Where he learns it (`free`), and on Easy, she is from the first: who kicks when the bud is open must meet her again */
+  private get soon(): number { const n = this.misses < 2 ? 0 : Math.min(1, (this.misses - 0.5) / 3.5); return this.easy || this.moths[this.last]?.row.free ? Math.max(LEARNS, n) : n; }
+  carries(): boolean { return !!this.on || !!this.edge || !!this.stand || !!this.moon && this.moon.t >= 0; }
   holdsHim(): boolean { return this.fresh.holds(); }
   stops(): boolean { return !!this.parting; }
   ends(): boolean { return !!this.moon && this.moon.t > GREAT.ends; }
@@ -89,7 +101,17 @@ export class MothPiece implements StagePiece {
         if (far) { this.misses = 0; const m = this.moths[this.last]; if (m.row.parts && m.mode !== 'gone') this.parting = m; } else { this.misses++; sendHome(this.moths[this.last]); }
         this.flew = false;
       }
-      this.on = null;
+      this.on = null; this.stand = null;
+      for (const q of this.moths) if (p.x < q.row.x - 60) callMoth(q);
+      // (the whole gap once, as he comes to it: its buds, and where he has to get to)
+      this.moths.forEach((q, i) => {
+        const r = q.row, from = r.x - p.x;
+        if (!r.shows || this.looked[i] > LOOK.s + LOOK.back || from < 0 || from > LOOK.from || (!this.looked[i] && Math.abs(p.vx) < 60)) return;
+        this.looked[i] += dt;
+        BOX.x0 = p.x - 24; BOX.x1 = r.x1 + 230; BOX.y0 = r.y - 60; BOX.y1 = p.y + 40;
+        if (this.looked[i] > LOOK.s) { BOX.x0 = p.x - 40; BOX.x1 = p.x + 60; BOX.y0 = p.y - 90; }
+        host.frame({ ...BOX, wide: LOOK.wide, rate: LOOK.rate });
+      });
     }
     else {
       // (where he learns it a fall costs nothing: back on the bank he left)
@@ -109,14 +131,61 @@ export class MothPiece implements StagePiece {
       for (let k = 0; k < wide.length; k++) { const goal = budOpens(m, k); wide[k] = goal > wide[k] ? Math.min(goal, wide[k] + 5 * dt) : Math.max(goal, wide[k] - 6 * dt); }
       for (let k = 0; k < spring.length; k++) spring[k] += dt;
       if (was !== m.mode && m.mode === 'bud') { spring[m.bud] = 0; sound.playBounce(); }
-      if (m !== this.on && m.mode !== 'wait' && Math.abs(m.x - p.x) < host.view.w) { BOX.x0 = Math.min(p.x - 40, m.x - 76); BOX.x1 = Math.max(p.x + 40, m.x + 76); BOX.y0 = Math.min(p.y - 90, m.y - 40); BOX.y1 = Math.max(p.y, m.y + 40); if (!p.grounded) { host.focus(BOX); host.frame(BOX); } }
+      if (m === this.moths[this.last] && m !== this.on && !['wait', 'home', 'gone', 'away'].includes(m.mode) && Math.abs(m.x - p.x) < host.view.w) { BOX.x0 = Math.min(p.x - 40, m.x - 76); BOX.x1 = Math.max(p.x + 40, m.x + 76); BOX.y0 = Math.min(p.y - 90, m.y - 40); BOX.y1 = Math.max(p.y, m.y + 40); if (!p.grounded) { host.focus(BOX); host.frame(BOX); } }
+    }
+    for (const g of this.got) for (let k = 0; k < g.length; k++) if (g[k] > 0) g[k] += dt;
+    const S = this.stand;
+    if (S) {
+      S.t += dt;
+      p.jumpsLeft = 1; p.isDoubleJumping = false; p.vx = 0; p.vy = -110;
+      const b = S.m.row.buds[S.m.bud];
+      BOX.x0 = b.x - 130; BOX.x1 = b.x + 150; BOX.y0 = b.y - 330; BOX.y1 = b.y + 60; host.focus(BOX); host.frame(BOX);
     }
     if (this.edge) { p.jumpsLeft = 0; p.vx = 0; p.vy = -110; }
-    if (this.on) { p.jumpsLeft = 1; p.isDoubleJumping = false; p.vx = this.on.vx; p.vy = -110; } // (not falling: his leaf stays shut, glide.ts)
+    if (this.on) { p.jumpsLeft = this.on.mode === 'lifts' ? 0 : 1; p.isDoubleJumping = false; p.vx = this.on.vx; p.vy = -110; } // (not falling: his leaf stays shut, glide.ts)
   }
   /** after the engine's own step: he hangs where she is; or he has kicked; or his hands close */
   places(host: PieceHost): boolean {
+    const was = this.lastY, placed = this.put(host, was);
+    this.lastY = host.player.y;
+    return placed;
+  }
+  private put(host: PieceHost, was: number): boolean {
     const p = host.player, m = this.on, O = this.moon;
+    if (this.stand) {
+      const M = this.stand.m, b = M.row.buds[M.bud];
+      if (p.isDoubleJumping && p.jumpsLeft === 0) {
+        // (his flick: the bud bursts, and she is out)
+        this.stand = null; this.sprung[this.moths.indexOf(M)][M.bud] = 0; burstMoth(M);
+        host.toss?.(SHUT.hop, 0);
+        this.log.push({ t: host.t, what: 'burst', x: p.x, y: p.y }); sound.playBounce();
+        return false;
+      }
+      p.x += (b.x - p.x) * 0.25; p.y = b.y - SHUT.top - 26 * wobble(this.stand.t) - 5 * Math.abs(Math.sin(this.stand.t * 9)) * Math.exp(-this.stand.t); p.vx = p.vy = 0;
+      return true;
+    }
+    if (!m && !p.grounded) for (const M of this.moths) {
+      const b = M.row.buds[M.bud];
+      // (he comes down on the bud that has her)
+      if (M.mode === 'shut' && p.vy > -60 && Math.abs(p.x - b.x) < SHUT.half && p.y >= b.y - SHUT.top && was <= b.y - SHUT.top + 14) { this.stand = { m: M, t: 0 }; p.y = b.y - SHUT.top; p.vx = p.vy = 0; this.log.push({ t: host.t, what: 'stand', x: p.x, y: p.y }); sound.playKnock(); return true; }
+      if (M.mode === 'bursts') {
+        // (up past him, and this time it is her feet that close)
+        p.jumpsLeft = 0; p.vx = 0;
+        if (M.y + MOTH.hang > p.y) return false;
+        liftHim(M); this.on = M; this.ox = p.x - M.x; this.oy = p.y - MOTH.hang - M.y;
+        this.log.push({ t: host.t, what: 'lift', x: p.x, y: p.y }); sound.playKnock();
+        return true;
+      }
+    }
+    if (m?.mode === 'lifts') {
+      this.ox += ((m.y > m.row.lift!.y - MOTH.hang ? host.steer ?? 0 : 0) * SHUT.swing - this.ox) * Math.min(1, SHUT.by / 30); this.oy *= 0.7;
+      p.x = m.x + this.ox; p.y = m.y + MOTH.hang + this.oy - Math.abs(this.ox) * 0.16; p.vx = m.vx; p.vy = 0;
+      if (host.steer) p.facing = host.steer;
+      const G = this.got[this.moths.indexOf(m)];
+      m.row.lift!.petals.forEach((q, k) => { if (!G[k] && Math.hypot(q.x - p.x, q.y - (p.y - 50)) < SHUT.petal) { G[k] = 0.01; host.petal?.(q.x, q.y, G.filter((z) => z > 0).length); } });
+      if (setsDown(m)) { this.on = null; p.vx = 0; p.vy = 60; p.facing = 1; this.log.push({ t: host.t, what: 'down', x: p.x, y: p.y }); }
+      return true;
+    }
     if (O && !m) {
       if (O.t >= 0) { const k = Math.exp(-0.2); O.ox *= k; O.oy = O.oy * k + (O.at.r * 0.66 + 74) * (1 - k); p.x = O.x + O.ox; p.y = O.y + O.oy; p.vx = 0; p.vy = 0; return true; }
       if (!p.grounded && Math.hypot(p.x - O.x, p.y - 62 - O.y) < O.at.r) { O.t = 0; O.ox = p.x - O.x; O.oy = p.y - O.y; this.log.push({ t: host.t, what: 'moon', x: p.x, y: p.y }); sound.playKnock(); return true; }
@@ -181,15 +250,16 @@ export class MothPiece implements StagePiece {
     }
     return false;
   }
-  respawn() { this.on = null; this.edge = null; this.slid = false; for (const m of this.moths) sendHome(m); this.fresh.setBack(); }
+  respawn() { this.on = null; this.stand = null; this.edge = null; this.slid = false; for (const m of this.moths) sendHome(m); this.fresh.setBack(); }
 
   drawHero(ctx: CanvasRenderingContext2D, host: PieceHost): boolean {
+    if (this.stand) { drawHeroSloth(ctx, { ...host.player, grounded: true, hanging: false, vx: 0, vy: 0 }, host.t); return true; }
     if (!this.on && !this.edge && !(this.moon && this.moon.t >= 0)) return false;
     drawHeroSloth(ctx, { ...host.player, hanging: true, grounded: false }, host.t);
     return true;
   }
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
-    if (layer === 'world') { if (this.moon) drawGreat(ctx, this.moon, host); for (let i = 0; i < this.moths.length; i++) { const m = this.moths[i], over = m === this.on ? budUnder(m) : -1; m.row.buds.forEach((b, k) => drawBud(ctx, b, m.spent[k], over === k && !!b.tells, m.mode === 'drop' && m.bud === k ? 1 : this.wide[i][k], this.sprung[i][k], host.t)); drawMoth(ctx, m, host.t, m === this.on, host.player.x); } return; }
+    if (layer === 'world') { if (this.moon) drawGreat(ctx, this.moon, host); for (let i = 0; i < this.moths.length; i++) { const m = this.moths[i], over = m === this.on ? budUnder(m) : -1; m.row.buds.forEach((b, k) => drawBud(ctx, b, m.spent[k], over === k && !!b.tells, m.mode === 'drop' && m.bud === k ? 1 : this.wide[i][k], this.sprung[i][k], host.t, m.mode === 'shut' && m.bud === k ? { t: m.t, up: this.stand ? wobble(this.stand.t) : 0 } : null)); m.row.lift?.petals.forEach((q, k) => drawPetal(ctx, q.x, q.y, this.got[i][k], host.t + k)); if (m.mode !== 'shut') drawMoth(ctx, m, host.t, m === this.on, host.player.x); } return; }
     const s = this.said;
     if (!s) return;
     ctx.save();
@@ -205,8 +275,35 @@ export class MothPiece implements StagePiece {
   }
 }
 
+/** he waits on the bud: it pushes upward by itself, 0..1 */
+const wobble = (t: number): number => { const u = t - SHUT.waits; return u < 0 ? 0 : Math.max(0, Math.sin(Math.min(1, (u % SHUT.again) / 0.5) * Math.PI)); };
+/** gray: a petal that hangs in the air; caught, it is gone */
+function drawPetal(ctx: CanvasRenderingContext2D, x: number, y: number, got: number, t: number): void {
+  if (got > 0.25) return;
+  ctx.save(); ctx.translate(x, y + 3 * Math.sin(t * 2.2)); ctx.rotate(0.5 + 0.2 * Math.sin(t * 1.7)); ctx.globalAlpha = got ? 1 - got * 4 : 1; if (got) ctx.scale(1 + got * 3, 1 + got * 3);
+  ctx.fillStyle = '#f3c6d3'; ctx.strokeStyle = '#55555c'; ctx.lineWidth = 2.5;
+  ctx.beginPath(); ctx.moveTo(0, 13); ctx.quadraticCurveTo(-14, 0, 0, -14); ctx.quadraticCurveTo(14, 0, 0, 13); ctx.fill(); ctx.stroke(); ctx.restore();
+}
+/** gray: the bud that has her: shut and fat, it bulges where she pushes, this side and that, and scribbles come out of it. `up`: it pushes upward */
+function drawShut(ctx: CanvasRenderingContext2D, b: BudRow, t: number, up: number): void {
+  const beat = t / 0.34, k = Math.floor(beat), u = beat - k, side = k % 2 ? 1 : -1, push = Math.sin(Math.min(1, u * 1.4) * Math.PI) * (t < 0.1 ? t * 10 : 1);
+  ctx.save(); ctx.translate(b.x, b.y);
+  ctx.strokeStyle = '#6f7a6a'; ctx.lineWidth = 9; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(0, 34); ctx.quadraticCurveTo(-26, 200, 6, 620); ctx.stroke();
+  ctx.translate(0, 36); ctx.rotate(0.05 * side * push); ctx.scale(1 + 0.06 * push - 0.1 * up, 1 + 0.36 * up);
+  ctx.fillStyle = '#e6e1ee'; ctx.strokeStyle = '#55555c'; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.ellipse(side * 36, -34 - 8 * (k % 3), 12 + 16 * push, 15 + 5 * push, 0, 0, 7); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(0, 2); ctx.bezierCurveTo(-62, -4, -52, -66, 0, -72); ctx.bezierCurveTo(52, -66, 62, -4, 0, 2); ctx.fill(); ctx.stroke();
+  for (const s of [-1, 1]) { ctx.beginPath(); ctx.moveTo(s * 4, 0); ctx.quadraticCurveTo(s * 30, -36, 0, -71); ctx.stroke(); }
+  // (what she says in there)
+  ctx.strokeStyle = '#fffbe8'; ctx.lineWidth = 3.5; ctx.lineJoin = 'round'; ctx.globalAlpha = push;
+  ctx.beginPath(); for (let i = 0; i < 6; i++) { const x = side * (62 + i * 6), y = -46 - 8 * (k % 3) + (i % 2 ? -8 : 6); if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y); } ctx.stroke();
+  // (upward: there)
+  if (up > 0) { ctx.globalAlpha = up; for (const s of [-1, 0, 1]) { ctx.beginPath(); ctx.moveTo(s * 46, -92 - (s ? 0 : 60)); ctx.lineTo(s * 52, -116 - (s ? 0 : 60)); ctx.stroke(); } }
+  ctx.restore();
+}
 /** gray: a round bud on a stalk. Ready it is pale and a little open; it opens as she comes near, and is wide when a kick is right (`light`: a beam too, where he learns it); it has thrown: shut, dark */
-function drawBud(ctx: CanvasRenderingContext2D, b: BudRow, spent: boolean, light: boolean, wide: number, since: number, t: number): void {
+function drawBud(ctx: CanvasRenderingContext2D, b: BudRow, spent: boolean, light: boolean, wide: number, since: number, t: number, inside: { t: number; up: number } | null): void {
+  if (inside) return drawShut(ctx, b, inside.t, inside.up);
   const { x, y } = b, lean = b.on < 0 ? -0.5 : 0.12, give = since < 0.5 ? Math.sin(Math.min(1, since / BUD.holds) * Math.PI * 0.5) * Math.max(0, 1 - Math.max(0, since - BUD.holds) * 5) : 0, open = since < 0.45 ? 1 : spent ? 0 : 0.3 + 0.04 * Math.sin(t * 2 + x) * (1 - wide) + 0.7 * wide;
   ctx.save();
   ctx.translate(x, y + 16 * give);
@@ -230,11 +327,11 @@ function drawBud(ctx: CanvasRenderingContext2D, b: BudRow, spent: boolean, light
 
 /** gray: a fat body, two pairs of wings, a face that minds more each time */
 function drawMoth(ctx: CanvasRenderingContext2D, m: Moth, t: number, held: boolean, hisX: number): void {
-  const cross = m.mode === 'looks' ? Math.max(0.2, 1 - Math.max(0, m.t - 0.9)) : Math.min(1, m.kicks / 3), back = sulks(m), busy = held ? (m.t > mothHolds(m) ? 34 : 22) : m.mode === 'back' ? 26 : 11, flap = Math.sin(t * busy), look = Math.sign(hisX - m.x) || 1;
+  const cross = m.mode === 'looks' ? Math.max(0.2, 1 - Math.max(0, m.t - 0.9)) : Math.min(1, m.kicks / 3), back = sulks(m) || m.mode === 'away', busy = held ? (m.t > mothHolds(m) ? 34 : 22) : m.mode === 'back' ? 26 : 11, flap = Math.sin(t * busy), look = Math.sign(hisX - m.x) || 1;
   ctx.save();
   ctx.translate(m.x, m.y + (m.mode === 'wait' ? 5 * Math.sin(t * 2.4) : 0));
   ctx.rotate(m.mode === 'drop' ? 0.35 * Math.sin(m.t * 26) * Math.max(0, 1 - m.t) : Math.max(-0.2, Math.min(0.2, m.vx / 1200)));
-  if (m.mode === 'bud') ctx.scale(1.16, 0.78); else if (m.mode === 'thrown') ctx.scale(0.9, 1.12);
+  if (m.mode === 'bud') ctx.scale(1.16, 0.78); else if (m.mode === 'thrown' || m.mode === 'bursts') ctx.scale(0.9, 1.12);
   for (const s of [-1, 1]) {
     ctx.fillStyle = '#a9a9b4';
     ctx.beginPath(); ctx.ellipse(s * 40, -12 - 10 * flap, 34, 20 + 8 * flap, s * (-0.5 - 0.35 * flap), 0, 7); ctx.fill();
