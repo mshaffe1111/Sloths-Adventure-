@@ -23,6 +23,8 @@ export const CRACK = {
   near: 44,
   /** a wave's tile shivers this long before the wave has come to it (s); a straight run is off every one of them at least this long before it goes (s) */
   shivers: 0.6, spare: 0.2,
+  /** upright, while a wave runs and he is on its road, the view keeps so much behind him, and before him (px): the tiles that fall were off its edge */
+  behind: 230, before: 150,
   /** how loud a wave's tile goes: full so near him, this much softer (dB) so far off (px) */
   loud: { near: 80, far: 260, soft: 14 },
 } as const;

@@ -397,3 +397,22 @@ test('what a wave may not be, in words', () => {
   const l = crackWaveLayout('normal');
   assert.throws(() => chairToy(WAVE_CRACK_TOY, () => ({ ...l, beats: l.beats.map((b) => ({ ...b, cracks: b.cracks!.map((c) => (c.wave ? { ...c, wave: { of: 7, after: c.wave.after } } : c)) })) }), 'normal'), /begins at x 7/);
 });
+
+test('upright, while the wave runs and he is on its road, the tiles that go behind him are in the picture; before it, past it, and sideways the view is his own', () => {
+  for (const set of BOTH) for (const upright of [true, false]) {
+    const r = road(set), { sim, h, on, crack } = r, e = sim.e as unknown as { pieceHost: { view: object; frame(b: unknown): void } }, seen: Array<{ x0: number; x1: number }> = [];
+    try {
+      Object.defineProperty(e.pieceHost, 'view', { configurable: true, value: upright ? { x: 0, y: 0, w: 440, h: 950, zoom: 1 } : { x: 0, y: 0, w: 844, h: 390, zoom: 1 } });
+      e.pieceHost.frame = (b) => { seen.push(b as never); };
+      sim.stand(WAVE.road - 200, WAVE.floor);
+      let shown = 0;
+      while (sim.p.x < on + 200) {
+        const n = r.fell().length; seen.length = 0; h.frame({ right: true });
+        const b = seen.at(-1);
+        if (!r.fell().length || sim.p.x > on + 16) assert.equal(b, undefined, `${set}: held at x ${Math.round(sim.p.x)}`);
+        if (r.fell().length > n && n && b) { const t = plat(r.s, crack.rows[r.fell().at(-1)!.row].tile); if (b.x0 < t.x + t.width - 40) shown++; }
+      }
+      if (upright) assert.ok(shown >= 6, `${set}: ${shown} seen as they let go`); else assert.equal(shown, 0);
+    } finally { r.done(); }
+  }
+});
