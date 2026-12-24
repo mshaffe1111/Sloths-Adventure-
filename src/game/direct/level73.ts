@@ -91,7 +91,7 @@ function lay73(s: Setting, seed = 1) {
         // (the great voice's third word, as he steps off his own chair)
         words: [{ word: 'STEP.', x: ten + 640, y: room - 200, near: 150 }],
         // (only for one who can't find it: three wrong ones)
-        says: [{ x: ten - 40, text: WORDS_73.next, story: 'Pokey', on: Object.values(CHAIR_MOMENTS)[0] }],
+        says: [{ x: ten - 40, text: WORDS_73.next, story: 'Pokey', on: CHAIR_MOMENTS.wrong3 }],
       },
     ],
   };

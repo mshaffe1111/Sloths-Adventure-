@@ -3,10 +3,11 @@
  * (chairArt.ts). Each is told by ONE big thing of its own, in its outline, so it is still itself at thirty pixels: jaws, long ears, two great round eyes, a pale muzzle, pointed ears; eyes on
  * top of the head, a trunk, a hooked beak and a crest, ears at the sides, a snout. NAMED STAND-INS, code-drawn flat, till their paint. A head fills a box one unit wide, its middle at 0, 0.
  */
+import { stoneHead } from './friendStone.ts';
 export const ANIMALS = ['crocodile', 'hare', 'owl', 'bear', 'cat', 'frog', 'elephant', 'toucan', 'monkey', 'pig'] as const;
 /** these two are seen from the side, looking to the right */
 export const FROM_THE_SIDE: ReadonlySet<number> = new Set([0, 7]);
-export interface AnimalInk { /** the animal */ fur: string; /** its pale parts: a muzzle, a beak, teeth */ pale: string; /** eyes lit */ light: string; ink: string }
+export interface AnimalInk { /** out of carved stone (friendStone.ts): awake in its own colours, asleep in the wall, the flat one of the carving; unset, drawn here in these inks */ how?: 'awake' | 'wall' | 'flat'; /** the animal */ fur: string; /** its pale parts: a muzzle, a beak, teeth */ pale: string; /** eyes lit */ light: string; ink: string }
 export interface AnimalLook { /** eyes open, 0 to 1 */ open: number; /** where they look, -1 to 1 */ x?: number; y?: number; /** one eye only: the other stays shut */ one?: true }
 const TAU = Math.PI * 2;
 type C = CanvasRenderingContext2D;
@@ -105,6 +106,7 @@ const HEADS: Array<(c: C, k: AnimalInk, l: AnimalLook) => void> = [
 ];
 /** one animal's head, `size` wide, its middle at (x, y) */
 export function drawAnimal(c: CanvasRenderingContext2D, animal: number, x: number, y: number, size: number, ink: AnimalInk, look: AnimalLook): void {
+  if (ink.how && stoneHead(c, animal, x, y, size, ink.how, look)) return;
   c.save(); c.translate(x, y); c.scale(size, size);
   HEADS[animal % HEADS.length](c, ink, look);
   c.restore();

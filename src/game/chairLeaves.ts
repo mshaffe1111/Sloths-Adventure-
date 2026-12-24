@@ -6,17 +6,20 @@
  */
 import { AWAKE, drawChair } from './chairArt.ts';
 import { drawAnimal, type AnimalLook } from './animalArt.ts';
+import { loadFriends, stoneBack, stoneBehind, stoneKnob, stoneLimb, stoneSeat, stoneTrunk } from './friendStone.ts';
 
 type C = CanvasRenderingContext2D;
+/** whose fur is being drawn: carved, it is that one's own stone (friendStone.ts) */
+let who = 0;
 const TAU = Math.PI * 2, HEAD = 58, SHUT: AnimalLook = { open: 0 };
 const ease = (u: number) => { const q = Math.max(0, Math.min(1, u)); return q * q * (3 - 2 * q); };
-const oval = (c: C, x: number, y: number, a: number, b: number, f: string, turn = 0) => { c.fillStyle = f; c.beginPath(); c.ellipse(x, y, Math.max(0.1, a), Math.max(0.1, b), turn, 0, TAU); c.fill(); };
-const stroke = (c: C, s: string, w: number, ...p: number[]) => { c.strokeStyle = s; c.lineWidth = w; c.lineCap = 'round'; c.lineJoin = 'round'; c.beginPath(); c.moveTo(p[0], p[1]); for (let i = 2; i < p.length; i += 2) c.lineTo(p[i], p[i + 1]); c.stroke(); };
+const oval = (c: C, x: number, y: number, a: number, b: number, f: string, turn = 0) => { if (f === AWAKE.fur && stoneKnob(c, who, x, y, Math.max(0.1, a), Math.max(0.1, b), turn)) return; const soft = f === AWAKE.pale && who === 5 && loadFriends(); if (soft) c.globalAlpha *= 0.35; c.fillStyle = f; c.beginPath(); c.ellipse(x, y, Math.max(0.1, a), Math.max(0.1, b), turn, 0, TAU); c.fill(); if (soft) c.globalAlpha /= 0.35; };
+const stroke = (c: C, s: string, w: number, ...p: number[]) => { if (s === AWAKE.fur && stoneLimb(c, who, w, p)) return; c.strokeStyle = s; c.lineWidth = w; c.lineCap = 'round'; c.lineJoin = 'round'; c.beginPath(); c.moveTo(p[0], p[1]); for (let i = 2; i < p.length; i += 2) c.lineTo(p[i], p[i + 1]); c.stroke(); };
 /** falling from `from` on (s): so far down (px); a little slower than he falls, so it is seen */
 const fall = (t: number, from = 0, g = 1500) => { const q = Math.max(0, t - from); return 0.5 * g * q * q; };
-const chair = (c: C) => drawChair(c, 0, 0, null, 1, 0, { x: 0, y: 0 }, { lean: 0, side: 1 });
+const chair = (c: C) => (stoneBack(c, 0, 0, 1, false) && stoneSeat(c, 0, 0, 1)) || drawChair(c, 0, 0, null, 1, 0, { x: 0, y: 0 }, { lean: 0, side: 1 });
 /** the back of a head that has turned away: fur, and its ears */
-const behind = (c: C, size: number) => { oval(c, 0, 0.03 * size, 0.4 * size, 0.4 * size, AWAKE.fur); for (const d of [-1, 1]) { c.fillStyle = AWAKE.fur; c.beginPath(); c.moveTo(0.38 * d * size, -0.46 * size); c.lineTo(0.06 * d * size, -0.26 * size); c.lineTo(0.38 * d * size, -0.04 * size); c.fill(); } };
+const behind = (c: C, size: number) => { if (stoneBehind(c, size)) return; oval(c, 0, 0.03 * size, 0.4 * size, 0.4 * size, AWAKE.fur); for (const d of [-1, 1]) { c.fillStyle = AWAKE.fur; c.beginPath(); c.moveTo(0.38 * d * size, -0.46 * size); c.lineTo(0.06 * d * size, -0.26 * size); c.lineTo(0.38 * d * size, -0.04 * size); c.fill(); } };
 /** round its upright axis, `u` turns: its face, then its back, then its face */
 const round = (c: C, u: number, face: () => void, back: () => void) => { const q = Math.cos(u * TAU); c.save(); c.scale(Math.max(0.12, Math.abs(q)), 1); if (q >= 0) face(); else back(); c.restore(); };
 
@@ -41,14 +44,14 @@ const MOODS: Record<number, (v: number, side: 1 | -1) => Mood> = {
 };
 /** and what can be heard of it: when (of its `v`) */
 export const KNOCKS: Readonly<Record<number, readonly number[]>> = { 1: [0.44, 0.86] };
-export const moodOf = (animal: number, v: number, side: 1 | -1): Mood => (v <= 0 ? {} : (MOODS[animal] ?? ((u: number): Mood => ({ up: 7 * u })))(Math.min(1, v), side));
+export const moodOf = (animal: number, v: number, side: 1 | -1): Mood => ((who = animal), v <= 0 ? {} : (MOODS[animal] ?? ((u: number): Mood => ({ up: 7 * u })))(Math.min(1, v), side));
 
 /** one thing that goes: where it is `t` s after his seat went, from the seat's middle (`side`: which way it goes); and its picture there. `till`: gone by then, wherever it is (s) */
 interface Part { at(t: number, side: 1 | -1): { x: number; y: number; turn?: number }; draw(c: C, t: number, side: 1 | -1, look: AnimalLook): void; till?: number }
 interface Leave { parts: Part[]; /** in the water: what is still seen of it, `t` s after it came down there, from where it did */ wet?(c: C, t: number, side: 1 | -1, look: AnimalLook): void }
 /** its chair, when it has gone off it: tips to a side and falls after it */
 const tips = (from: number, way: 1 | -1): Part => ({ at: (t, side) => ({ x: way * side * 34 * ease((t - from) * 2), y: fall(t, from), turn: way * side * 2.4 * ease((t - from) * 1.4) }), draw: (c) => chair(c) });
-const body = (c: C, w: number, h: number, y: number) => { oval(c, 0, y, w, h, AWAKE.fur); oval(c, 0, y + 3, w * 0.6, h * 0.66, AWAKE.pale); };
+const body = (c: C, w: number, h: number, y: number) => { if (stoneTrunk(c, who, 0, y, w, h)) return; oval(c, 0, y, w, h, AWAKE.fur); oval(c, 0, y + 3, w * 0.6, h * 0.66, AWAKE.pale); };
 
 const HOP: Leave = {
   parts: [{
@@ -104,6 +107,7 @@ export function stepLeaving(l: Leaving, dt: number): boolean { const was = l.t; 
 export const isGone = (l: Leaving): boolean => l.t >= l.ends;
 
 export function drawLeaving(c: C, l: Leaving, him: { x: number; y: number }): void {
+  who = l.animal;
   const w = wayOf(l.animal), look = (x: number, y: number): AnimalLook => { const dx = him.x - x, dy = him.y - 40 - y, far = Math.max(1, Math.hypot(dx, dy)); return { open: 1, x: dx / far, y: dy / far }; };
   c.save();
   // (into the water, and not seen through it)
