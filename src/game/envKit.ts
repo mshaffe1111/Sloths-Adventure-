@@ -553,7 +553,8 @@ export function paintDecorAt(ctx: CanvasRenderingContext2D, world: number, look:
     const pool = groundFlora(world, kind);
     const num = pool[Math.floor(r() * pool.length) % pool.length];
     const size = kind === 'flower' ? 22 + r() * 8 : 28 + r() * 12;
-    return drawGroundFlora(ctx, kind, num, ground ? onGround(px, size, ground) : px, py + 2, size, r() < 0.5);
+    const flip = r() < 0.5, at = ground ? onGround(px, size, ground) : px;
+    return at === null || drawGroundFlora(ctx, kind, num, at, py + 2, size, flip);
   }
   // World 8's painted mossy stones (w810FaceArt.ts; they replace the code-drawn white stalagmites, which read as thorns on a safe ledge)
   if (name === 'w8stones') return drawW8Stones(ctx, px, py + 2, 56 + r() * 14, r() < 0.5, r());

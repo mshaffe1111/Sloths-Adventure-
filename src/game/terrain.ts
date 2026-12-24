@@ -418,7 +418,7 @@ function topItem(ctx: CanvasRenderingContext2D, p: Platform, look: Look, r: RNG,
       // one of Matt's painted flowers for this world, standing on the ground (the little drawn bloom while the art loads)
       const pool = groundFlora(curWorld, 'flower');
       const pick = r();
-      if (drawGroundFlora(ctx, 'flower', pool[Math.floor(pick * pool.length) % pool.length], onGround(px, 20 + pick * 6, p), p.y + 2, 20 + pick * 6, pick > 0.5)) return;
+      const at = onGround(px, 20 + pick * 6, p); if (at === null || drawGroundFlora(ctx, 'flower', pool[Math.floor(pick * pool.length) % pool.length], at, p.y + 2, 20 + pick * 6, pick > 0.5)) return;
       ctx.strokeStyle = capT.dark;
       ctx.lineWidth = 2.5;
       ctx.beginPath();
