@@ -27,7 +27,7 @@ Under the slide's hole one sleeps in the floor, in a round hollow. **Beside it i
 | **2, 3** | One head alone, 150 px/s, no bar. Lamps at the open end. **From 2 on the second one is in the picture, asleep, below, on his way.** At the first closed end: "No, no. My fault." | lean for the NEXT floor | 6 |
 | **4 THE MEETING** (at about 2:20 with the slide) | Both ends of the road lead into the other one. His head bumps it, whatever he does. A breath. It opens its eyes. They look at each other, and both roll off, the new one ahead | **a bump wakes** | 6 |
 | **5, 6** | The new one rolls ahead, BELOW him, where he sees it. Nothing else is new here. If a child's hand gets lost on 5 to 7, floor 5 asks nothing at all | it goes by itself, the same way on | 5 |
-| **7** | It has a wall before it, and sleeps, and snores. The road leads him into it once more, for nothing | it keeps going until a wall | 4 |
+| **7** | It has a wall before it, and sleeps, and snores. **The wall stands CLOSE: 100 px from where the heads come down (180 elsewhere), so he lands touching it and bumps it, whatever he said.** Once more for nothing | it keeps going until a wall | 4 |
 | **8 to 12** | **Toward the lamps, or toward the snoring: four times.** Petals and the open end one way, the snoring the other. **Who forgets it learns it at the next landing** | lean toward the snoring | 16 |
 | **13 THE LANDING** | Both ends shut, the two beds at the two ends. The two bump in the middle, and because no end is open both fall asleep again, side by side. **So he has to get on each of them once and lean it to its bed.** In the wrong bed it doesn't fit, looks sorry and rolls over to the right one. Both in: the floor opens. FLAG. **No clock.** It is floor 18 without the hurry | hop over to the other | 8 |
 | **14 to 17** | 190 px/s, bars, both on the move. On 15 a wall for the front one just where the bar hangs for him | all of it | 11 |
@@ -50,12 +50,18 @@ Under the slide's hole one sleeps in the floor, in a round hollow. **Beside it i
 4. Sideways a whole floor and the next are in the picture.
 
 ## THE HARD PLACE, floor 18: "both at once"
-Both ends shut. A bed at each end. Between them, big, **a face in the wall with both eyes shut.** A head in its own bed opens ITS eye, a breath later. **The eye stays open only 1.4 s after the other should have come.** Both open together: the mouth opens, that is the way down.
+Both ends shut. A bed at each end. Between them, big, **a face in the wall with both eyes shut.** A head in its own bed opens ITS eye, a breath later. **The eye stays open only 2.2 s after the other should have come** (flown; my sum was 1.4). Both open together: the mouth opens, that is the way down.
 - **From above, on 17, he must send the FAR one first.** Both come down at the same end; one bed is right there, the other 400 px away (2.1 s, SUM). Far one first: 1.3 s apart, it works. Near one first: 2.9 s, the eye has shut again. **That is what a grown-up has to judge: who goes first, and who gets which word.** He sees both beds from 17 before he speaks.
 - **Missed:** the eye shuts, the face yawns, the floor tips to the middle, both roll together and sleep, side by side. No heart. Now it is slower and plainer: **lean the one, hop over, lean the other,** and in time.
 - **Each miss makes the eye stay open 0.5 s longer.** Easy: 3.8 s from the start.
 - **SUM** (`hard.py`, made-up hands): lost here sure 0.2, **ordinary 1.0, child 2.5**; Easy ordinary 0.7, child 1.1. With one forgotten head on the way an ordinary hand comes to about 1.5 a run. The one screw to turn is the 1.4 s.
 - What costs a heart in the ride: only falling between two moving heads on 14 to 17, on Normal, and he lands on the floor below. Bars push him off, no heart.
+
+## FLOWN, 7:43 PM (ENG-W6BASKET, ef166d2f1, report qa-reports/ENG-W7HEAD on t-eng-w6basket; made-up hands, no person)
+- **Floor 18 alone:** the face yawns 0 / 0.9 / 2.5 times (sure / ordinary / child) at 2.2 s, no heart. Both beds equally far is harder (0 / 0.9 / 3.3), so **near-and-far stays.**
+- **The ride: 33 of 40 ordinary hands and 24 of 40 children lost the second head at its first wall** and came to the landing with one. All fetched it. That was a hole in my page: it said "the road leads him into it", and no road did. When it goes ahead he must say his word for the next floor before it has stopped there. Cure: the close wall on 7, above. From 8 on he can only know it by looking at the wall below, and that is the question.
+- **To be flown again with it.** Good enough: at most half of the ordinary hands come to 13 with only one. If more, 9 and 11 ask nothing (no wall for the one in front), so that a miss on 8 or 10 has a quiet floor after it.
+- **Built differently, and right:** on a landing a head goes to a bed only by a word from the floor above, else it lies down beside the middle; a sleeper behind the one that bumps it rolls round it in the breath and then goes first.
 
 ## The way up: two friends
 Both bodies sit, hands on their knees, 300 px apart, both in the upright picture. Each head rolls up its own arm. The round one: click, a sigh. The three-cornered one doesn't fit, turns once more, again, click. A breath. They stand up and look at each other.
