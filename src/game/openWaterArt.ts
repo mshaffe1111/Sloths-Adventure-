@@ -18,8 +18,8 @@ export const WATER_FRAMES = {
   clearBody: { w: 512, h: 380, n: 1, what: 'the clear water behind him: light at the top, blue-green below, far roots, shafts of sun; repeats across' },
   clearTop: { w: 256, h: 30, n: 1, what: 'the clear water\'s top edge: scalloped, bright; repeats across, slides' },
   sand: { w: 512, h: 74, n: 1, what: 'the sand bed laid over a floor\'s top: dunes, ripples, pebbles, a shell; repeats across' },
-  sandBar: { w: 128, h: 74, n: 1, what: 'the sand on a shelf or a bar, a slab with a foot of its own: low dunes, level at both sides; repeats across, pulled a little to fit' },
-  sandEnd: { w: 58, h: 74, n: 1, what: 'the slab\'s open right end: a rounded shoulder with the same bright rim, a little spilling over (mirrored for the left)' },
+  sandBar: { w: 128, h: 74, n: 2, what: 'the wet sand lying on a shelf or a bar: ripples, grains, a ragged foot that runs down into the earth; level at both sides; repeats across, pulled a little to fit' },
+  sandEnd: { w: 58, h: 74, n: 4, what: 'its open right end: it thins out over the step\'s edge and trickles down it (mirrored for the left; no two beside each other alike)' },
   bankToe: { w: 56, h: 92, n: 1, what: 'the foot of a low bank over the water\'s and the sand\'s end beside it: earth, small roots and grass hanging over (mirrored for the other way)' },
   sandUnder: { w: 64, h: 74, n: 1, what: 'the sand thinning out to the right where it runs in under a bank\'s face (mirrored for the left)' },
   barUnder: { w: 46, h: 74, n: 1, what: 'the slab\'s end against a bank: it thins and slopes away to the right, its foot with it (mirrored for the left; ENG-W6HERD)' },
@@ -153,6 +153,14 @@ function facedTail(kind: 'sandUnder' | 'barUnder', x: number, dir: 1 | -1, face:
     if (dir === -1) { g.translate(w, 0); g.scale(-1, 1); }
     // (from a hair in: the picture's own side thins, a dark hair at the join)
     if (bar) g.drawImage(bar, -LAP, 0, WATER_FRAMES[near ? 'sandBar' : 'barUnder'].w, h);
+    // (against the rock it lies thin: its foot comes up to it, soft and uneven, no square corner on the bank's earth)
+    if (near && bar) {
+      const at = face.least + off;
+      g.globalCompositeOperation = 'destination-out';
+      g.fillStyle = 'rgba(0, 0, 0, 0.3)';
+      for (let k = 0; k < 7; k++) { g.beginPath(); g.moveTo(at - 30 + k * 1.5, h); g.quadraticCurveTo(at - 20 + k, 50 + k * 1.4, at - 9, 41 + k * 1.2); g.quadraticCurveTo(at - 3, 36 + k, at + 8, 24 + k * 0.8); g.lineTo(w + 40, 24); g.lineTo(w + 40, h); g.fill(); }
+      g.globalCompositeOperation = 'source-over';
+    }
     g.restore();
   }
   cutAtRock(g, w, h, dir, off, face, true);
@@ -178,12 +186,6 @@ export function warmOpenWater(gray: boolean): void {
 /** the sand's colours, top to foot: by day, or the hour's (skyHours.ts) */
 const SAND = ['#fbeec2', '#eed79c', '#d3b67c', '#a98d5f'] as const;
 const sandNow = (): readonly string[] => skyHour()?.sand ?? SAND;
-/** the sand slab's own light, top to foot */
-const slabPaint = (g: CanvasRenderingContext2D, h: number) => {
-  const s = g.createLinearGradient(0, 6, 0, h), c = sandNow();
-  [0, 0.35, 0.62, 1].forEach((u, k) => s.addColorStop(u, c[k]));
-  return s;
-};
 /** a small repeatable random */
 const rnd = (seed: number) => () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
 /** draw a shape three times across a repeating tile, so it meets itself at the seam */
@@ -300,6 +302,46 @@ function mudShut(g: CanvasRenderingContext2D, w: number, h: number) {
   g.fillRect(0, h * 0.9, w, h * 0.1 + 1);
   g.globalCompositeOperation = 'source-over';
 }
+/** where the sand on a step runs down into the earth under it: [where, half its width, how far below its foot], px; it is SAND_FOOT deep at its sides */
+const SAND_FOOT = 43;
+const RUNS = {
+  bar: [[[19, 11, 9], [41, 6, 3], [60, 13, 14], [84, 6, 5], [104, 11, 10]], [[24, 13, 12], [50, 7, 4], [73, 10, 10], [94, 6, 3], [109, 8, 7]]],
+  end: [[[14, 9, 10], [30, 6, 4], [42, 9, 11]], [[20, 12, 13], [37, 6, 5], [48, 6, 8]], [[12, 7, 5], [28, 10, 12], [45, 7, 6]], [[17, 8, 7], [34, 9, 12], [47, 6, 5]]],
+} as const satisfies Record<string, ReadonlyArray<ReadonlyArray<readonly [number, number, number]>>>;
+/** WET SAND LYING ON EARTH, no line round it: its light goes out toward its foot, ripples and grains in it, darker where it is wettest, and its foot is ragged. At its sides it is
+ *  the same in every picture, so any two of them meet. `out`: its right side is its end */
+function laySand(g: CanvasRenderingContext2D, w: number, h: number, seed: number, top: (x: number) => number, runs: ReadonlyArray<readonly [number, number, number]>, out: boolean) {
+  const c = sandNow(), r = rnd(seed), side = (x: number) => Math.min(1, x / 7, out ? 1 : (w - x) / 7);
+  const foot = (x: number) => {
+    let d = 1.9 * Math.sin(x * 0.43 + seed) * side(x) + 1.5 * Math.sin(x * 0.97 + seed * 2) * side(x) + 0.9 * Math.sin(x * 2.1 + seed * 3) * side(x);
+    for (const [at, half, far] of runs) d += far * Math.exp(-(((x - at) / half) ** 2) * 1.6);
+    return out ? Math.min(h - 3, SAND_FOOT + d * side(x) - 13 * Math.pow(Math.max(0, x / w - 0.5) / 0.5, 2)) : SAND_FOOT + d * side(x);
+  };
+  const end = out ? w - 2 : w + 1, shape = () => { g.beginPath(); for (let x = -1; x <= end; x += 1.5) g.lineTo(x, top(x)); for (let x = end; x >= -1; x -= 1) g.lineTo(x, foot(x)); g.closePath(); };
+  const l = g.createLinearGradient(0, 14, 0, h - 6);
+  l.addColorStop(0, c[0]); l.addColorStop(0.14, c[1]); l.addColorStop(0.5, c[2]); l.addColorStop(0.72, thin(c[3], 0.92)); l.addColorStop(1, thin(c[3], 0.2));
+  g.fillStyle = l; shape(); g.fill();
+  g.globalCompositeOperation = 'source-atop';
+  g.lineCap = 'round'; g.lineJoin = 'round';
+  // (wettest at its foot, and where it thins out: soft, in many thin goes)
+  for (let wide = 25; wide > 2; wide -= 2) { g.strokeStyle = thin(mixDark(c[3]), 0.028 + 0.05 / wide); g.lineWidth = wide; g.beginPath(); for (let x = -8; x <= end; x += 1) g.lineTo(x, foot(Math.max(0, x)) + 1); if (out) g.lineTo(end + 1, top(end) - 1); else g.lineTo(w + 8, foot(w) + 1); g.stroke(); }
+  // (ripples: each a shade with its light under it; none through a side)
+  for (let k = 0; k < (out ? 5 : 11); k++) {
+    const len = 13 + r() * 21, x = 8 + r() * Math.max(1, (out ? w * 0.62 : w - 16) - len), y = 23 + (k % 5) * 4.6 + r() * 2.4, up = 1.6 + r() * 1.8;
+    for (const [dy, ink, lw] of [[0, thin(c[3], 0.5), 1.5], [1.7, thin(c[0], 0.42), 1.2]] as const) { g.strokeStyle = ink; g.lineWidth = lw; g.beginPath(); g.moveTo(x, y + dy); g.quadraticCurveTo(x + len * 0.3, y - up + dy, x + len * 0.55, y + dy); g.quadraticCurveTo(x + len * 0.78, y + up * 0.7 + dy, x + len, y - 0.4 + dy); g.stroke(); }
+  }
+  // (grains)
+  for (let k = 0; k < w * 3.4; k++) { const x = r() * w, y = top(x) + 1.5 + r() * (h - top(x) - 4), a = 0.35 + r() * 0.45; g.fillStyle = r() < 0.55 ? thin(mixDark(c[3]), 0.34) : thin(c[0], 0.5); g.beginPath(); g.arc(x, y, a, 0, 7); g.fill(); }
+  // (the light along its top: a breath of it, no line)
+  for (const [dy, lw, a] of [[1.6, 4.4, 0.3], [0.9, 1.7, 0.55]] as const) { g.strokeStyle = thin(c[0], a); g.lineWidth = lw; g.beginPath(); for (let x = -2; x <= (out ? w * 0.86 : w + 2); x += 2) g.lineTo(x, top(x) + dy); g.stroke(); }
+  g.globalCompositeOperation = 'source-over';
+  // (a pebble or two, half sunk)
+  if (!out) for (const [x, y, a] of [[24 + (seed % 2) * 60, 21, 4.6], [90 - (seed % 2) * 44, 24, 3]] as const) { g.fillStyle = thin(mixDark(c[3]), 0.75); g.beginPath(); g.ellipse(x, y, a, a * 0.55, 0, Math.PI, 0); g.fill(); g.fillStyle = thin(c[1], 0.55); g.beginPath(); g.ellipse(x - a * 0.2, y - a * 0.2, a * 0.5, a * 0.2, 0, 0, 7); g.fill(); }
+  // (and what has trickled off it, grain by grain)
+  for (let k = 0; k < (out ? 34 : 46); k++) { const x = 3 + r() * (w - 6), y = foot(x) + 0.5 + r() * r() * 11; if (y > h - 1.5) continue; g.fillStyle = thin(k % 3 ? c[2] : c[1], 0.8); g.beginPath(); g.arc(x, y, 0.45 + r() * 0.6, 0, 7); g.fill(); }
+}
+/** a sand's darkest, wet through */
+const mixDark = (hex: string): string => `#${[1, 3, 5].map((k) => Math.round(parseInt(hex.slice(k, k + 2), 16) * 0.55).toString(16).padStart(2, '0')).join('')}`;
 const PAINT: Record<WaterFrame, (g: CanvasRenderingContext2D, w: number, h: number, i: number, c: HTMLCanvasElement) => void> = {
   clearBody(g, w, h) {
     const sky = g.createLinearGradient(0, 0, 0, h), c = skyHour()?.clear ?? CLEAR;
@@ -370,22 +412,18 @@ const PAINT: Record<WaterFrame, (g: CanvasRenderingContext2D, w: number, h: numb
     for (let x = 0; x <= w; x += 4) g.lineTo(x, top(x));
     g.lineTo(w, h);
     g.fill();
-    g.strokeStyle = 'rgba(255, 251, 226, 0.9)';
-    g.lineWidth = 2.5;
-    g.beginPath();
-    for (let x = 0; x <= w; x += 4) g.lineTo(x, top(x) + 1);
-    g.stroke();
+    // (the light along its top, a breath of it, and its grains: as on the steps, laySand)
+    g.globalCompositeOperation = 'source-atop';
+    for (const [dy, lw, a] of [[1.6, 4.4, 0.3], [0.9, 1.7, 0.55]] as const) { g.strokeStyle = thin(c[0], a); g.lineWidth = lw; g.beginPath(); for (let x = -4; x <= w + 4; x += 4) g.lineTo(x, top(x) + dy); g.stroke(); }
+    const q = rnd(77);
+    for (let k = 0; k < w * 3; k++) { const x = q() * w, y = top(x) + 1.5 + q() * 44, a = 0.35 + q() * 0.45; g.fillStyle = q() < 0.55 ? thin(mixDark(c[3]), 0.34) : thin(c[0], 0.5); g.beginPath(); g.arc(x, y, a, 0, 7); g.fill(); }
+    g.globalCompositeOperation = 'source-over';
     const r = rnd(1234);
     g.lineCap = 'round';
     for (let k = 0; k < 22; k++) {
       const x = r() * w, y = 26 + r() * 22, l = 16 + r() * 26;
       wrapX(g, w, () => {
-        g.strokeStyle = 'rgba(190, 154, 96, 0.4)';
-        g.lineWidth = 2;
-        g.beginPath();
-        g.moveTo(x - l / 2, y);
-        g.quadraticCurveTo(x, y - 5, x + l / 2, y);
-        g.stroke();
+        for (const [dy, ink, lw] of [[0, thin(c[3], 0.5), 1.5], [1.7, thin(c[0], 0.42), 1.2]] as const) { g.strokeStyle = ink; g.lineWidth = lw; g.beginPath(); g.moveTo(x - l / 2, y + dy); g.quadraticCurveTo(x - l * 0.2, y - 2.6 + dy, x + l * 0.05, y + dy); g.quadraticCurveTo(x + l * 0.3, y + 1.8 + dy, x + l / 2, y - 0.4 + dy); g.stroke(); }
       });
     }
     for (let k = 0; k < 9; k++) {
@@ -412,63 +450,13 @@ const PAINT: Record<WaterFrame, (g: CanvasRenderingContext2D, w: number, h: numb
     g.lineWidth = 1.2;
     for (const a of [1.2, 1.37, 1.5, 1.63, 1.8]) { g.beginPath(); g.moveTo(330, 32); g.lineTo(330 + 11 * Math.cos(a * Math.PI), 32 + 11 * Math.sin(a * Math.PI)); g.stroke(); }
   },
-  sandBar(g, w, h) {
-    const low = (x: number) => 1 - Math.cos((x / w) * Math.PI * 2), top = (x: number) => 17 - 2.5 * low(x), foot = (x: number) => 50 + 2 * low(x * 2);
-    g.fillStyle = slabPaint(g, h);
-    g.beginPath();
-    g.moveTo(-1, top(0));
-    for (let x = 0; x <= w; x += 4) g.lineTo(x, top(x));
-    g.lineTo(w + 1, top(w));
-    for (let x = w + 1; x >= -1; x -= 4) g.lineTo(x, foot(x));
-    g.fill();
-    g.lineCap = 'round';
-    g.strokeStyle = 'rgba(190, 154, 96, 0.4)';
-    g.lineWidth = 2;
-    for (const [x, y, l] of [[30, 27, 30], [72, 33, 36], [100, 26, 22], [48, 40, 26], [104, 41, 18]]) { g.beginPath(); g.moveTo(x - l / 2, y); g.quadraticCurveTo(x, y - 5, x + l / 2, y); g.stroke(); }
-    for (const [x, y, a, col] of [[22, 21, 6, '#c7b7a0'], [84, 20, 5, '#d9a58c'], [92, 23, 3.5, '#a7b6ac']] as const) {
-      g.fillStyle = col;
-      g.beginPath();
-      g.ellipse(x, y, a, a * 0.62, 0, 0, 7);
-      g.fill();
-      g.fillStyle = 'rgba(255, 255, 255, 0.4)';
-      g.beginPath();
-      g.ellipse(x - a * 0.25, y - a * 0.25, a * 0.4, a * 0.18, 0, 0, 7);
-      g.fill();
-    }
-    const line = (at: (x: number) => number, col: string, l: number) => {
-      g.strokeStyle = col;
-      g.lineWidth = l;
-      g.beginPath();
-      g.moveTo(-2, at(0));
-      for (let x = 0; x <= w; x += 4) g.lineTo(x, at(x));
-      g.lineTo(w + 2, at(w));
-      g.stroke();
-    };
-    line(foot, 'rgba(140, 108, 62, 0.7)', 1.8);
-    line((x) => top(x) + 1, 'rgba(255, 251, 226, 0.9)', 2.5);
+  sandBar(g, w, h, i) {
+    const low = (x: number) => 1 - Math.cos((x / w) * Math.PI * 2);
+    laySand(g, w, h, 40 + i, (x) => 17 - 1.8 * low(x), RUNS.bar[i], false);
   },
-  sandEnd(g, w, h) {
-    // (it carries on from the slab's own side, level, then a shoulder going down, solid to its rim)
-    const side = () => { g.bezierCurveTo(w * 0.74, 17, w - 4, 20, w - 3, 34); g.bezierCurveTo(w - 3, 46, w * 0.84, 48, w * 0.72, 46); g.bezierCurveTo(w * 0.52, 43, w * 0.3, 50, -1, 50); };
-    g.fillStyle = slabPaint(g, h);
-    g.beginPath();
-    g.moveTo(-1, 17);
-    g.lineTo(w * 0.36, 17);
-    side();
-    g.fill();
-    g.strokeStyle = 'rgba(140, 108, 62, 0.7)';
-    g.lineWidth = 1.8;
-    g.beginPath();
-    g.moveTo(w * 0.36, 17);
-    side();
-    g.stroke();
-    g.strokeStyle = 'rgba(255, 251, 226, 0.9)';
-    g.lineWidth = 2.5;
-    g.beginPath();
-    g.moveTo(-2, 18);
-    g.lineTo(w * 0.36, 18);
-    g.bezierCurveTo(w * 0.7, 18, w * 0.86, 19, w * 0.93, 26);
-    g.stroke();
+  sandEnd(g, w, h, i) {
+    // (it carries on from the sand's own side, level, then thins out over the step's edge)
+    laySand(g, w, h, 60 + i, (x) => 17 + 15 * Math.pow(Math.max(0, x / w - 0.5) / 0.5, 2.4), RUNS.end[i], true);
   },
   bankToe(g, w, h) {
     // (it grows out of the bank's own face on its left, leans out over the water, and thins away at its foot)
@@ -814,9 +802,10 @@ export function drawSand(ctx: CanvasRenderingContext2D, r: OpenWaterRow, beds: r
     // (a bar too narrow for a dune between its ends is the two ends alone, each half of it)
     const half = b.endL === 'open' && b.endR === 'open' && b.x1 - b.x0 < WATER_FRAMES.sandEnd.w * 2 + 64 ? (b.x1 - b.x0) / 2 : 0;
     const eL = half || (b.endL ? faceWide(b.faceL, kind(b.endL)) : 0), eR = half || (b.endR ? faceWide(b.faceR, kind(b.endR)) : 0);
+    const which = Math.abs(Math.round(b.x0 / 10)) + Math.abs(Math.round(b.y / 10));
     if (slab) {
       // (whole dunes between its ends, pulled a little to fit, so each side meets its end level)
-      const m0 = b.x0 + eL, m1 = b.x1 - eR, n = Math.max(1, Math.round((m1 - m0) / WATER_FRAMES.sandBar.w)), one = (m1 - m0) / n, c = pic('sandBar');
+      const m0 = b.x0 + eL, m1 = b.x1 - eR, n = Math.max(1, Math.round((m1 - m0) / WATER_FRAMES.sandBar.w)), one = (m1 - m0) / n, c = pic('sandBar', which & 1);
       // (ENG-W6HERD: too narrow for a dune, it is not squeezed, that made a pinch: the dune's own level side, and the same turned about)
       if (c && one > 1 && one < WATER_FRAMES.sandBar.w * 0.45) {
         // (a hair in from its edge, which thins there, and lapped over both ends)
@@ -845,7 +834,8 @@ export function drawSand(ctx: CanvasRenderingContext2D, r: OpenWaterRow, beds: r
         ctx.globalAlpha = g0;
         continue;
       }
-      const c = pic(kind(k));
+      // (left and right are never one picture turned about, nor a step like the next)
+      const c = pic(kind(k), k === 'open' ? (which % 2) * 2 + (dir === 1 ? 0 : 1) : 0);
       if (!c) continue;
       ctx.save();
       ctx.globalAlpha = g0 * seen;
