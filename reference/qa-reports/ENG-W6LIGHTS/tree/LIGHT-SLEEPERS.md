@@ -7,7 +7,7 @@ Toy: https://claude.ai/artifact/Nxz1HHbmCbnfeqJAEGxc57 (private to Matt). Code: 
 - The twist is a warning more often than a loss: in 16 nights an eye opened in 8 to 16, somebody woke in 3 to 6, by the hand (14 with a slow one that minds nobody, on the tree of seven).
 - The last one is quick (1.5), but not yet "one quiet place left": since the middle of every bough is always free, there are always several. That and the lead's first wish pull against each other.
 - Nothing says in words what the blue on the bough means. The ear and the eye should. Watch whether they do.
-- By real touches the ordinary hand needed 81 and 106 s upright and 134 s sideways, the slow one 93 s sideways; without a screen between, the ordinary one takes 26 to 90.
+- By real touches the ordinary hand needed 81 and 106 s upright and 134 s sideways, the slow one (0.5 s late) 93 s sideways and 67, 86 and 91 s upright, but once it was not done after 150 (all five in bed, he not yet in his; in the other three he was there 3 to 4 s after the last); without a screen between, the ordinary one takes 26 to 90.
 
 **The rule.** One in bed snores over her end of the bough (blue, z's): 115 px at the most, and never to within 24 px of the bough's middle. As he passes under it her ear goes up. The first bump there opens one eye, 7 s long; a second in that time wakes her: she comes out drowsy, a third slower, and one bump is enough, for an ocelot too. The log wakes nobody. With all in bed nobody wakes.
 
