@@ -42,6 +42,7 @@ export class CrackPiece implements StagePiece {
     this.find(host);
     const p = host.player;
     for (let i = 0; i < this.since.length; i++) this.since[i] += dt;
+    this.runs.forEach((_, i) => this.follows(i, host));
     this.rows.forEach((l, i) => {
       const r = this.runs[i], tile = this.tiles[i], slab = this.slabs[i];
       if (!tile || !slab) return;
@@ -69,6 +70,18 @@ export class CrackPiece implements StagePiece {
         if (w) { sound.playFar('rock', soft, pan); host.shake(0.2 * near); } else { host.shake(0.3); sound.playRock(); }
       }
     });
+  }
+
+  /** a wave that runs (tile i the first of it), he on its road, upright: the tiles that go behind him are in the picture */
+  private follows(i: number, host: PieceHost) {
+    if (!(this.since[i] >= 0) || host.view.w >= host.view.h) return;
+    const p = host.player, first = this.tiles[i]!, l = this.rows[i];
+    let last = i, a = first.x, b = first.x + first.width;
+    this.rows.forEach((q, k) => { const t = this.tiles[k]; if (q.wave?.of !== i || !t) return; a = Math.min(a, t.x); b = Math.max(b, t.x + t.width); if (this.due[k] > (this.due[last] || 0)) last = k; });
+    if (p.x < a || p.x > b || p.y > l.y + 6 || p.y < l.y - 240 || (last !== i && this.runs[last].phase === 'down')) return;
+    // (behind him: where it comes from)
+    const from = Math.sign(this.tiles[last]!.x - first.x) || 1;
+    host.frame({ x0: p.x - (from > 0 ? CRACK.behind : CRACK.before), x1: p.x + (from > 0 ? CRACK.before : CRACK.behind), y0: p.y - 150, y1: l.rest + CRACK.h });
   }
 
   /** a tile over a face: from his first foot on it till a moment after it has landed, the view holds him, the tile and the face. What it lands on is the whole point,
