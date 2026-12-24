@@ -152,6 +152,9 @@ test('he hangs from his own roof, the thumb has lifted, and it pushes up again: 
       if (off || top > y - 60) bad.push(`${way} ${w}, ${name}: ${off ? 'let go' : 'held on'}, up ${Math.round(y - top)}: ${r.words().join(' ')}`);
     }
     for (const [way, w] of WAYS) { const r = HOLDS[DUGS[1]].make(w), e = r.r.e as unknown as { dugHold: DugHold | null }; let off = false; r.clear(); r.run(600); thumb(r, way, [[200, 0, 70]], 900, () => { off ||= !e.dugHold; }); if (!off) bad.push(`${way} ${w}: down, and he hangs on`); }
+    // (and so do a flick that leans, and the Jump button)
+    for (const [way, w] of WAYS) for (const d of [1, -1]) { const r = HOLDS[DUGS[1]].make(w), e = r.r.e as unknown as { dugHold: DugHold | null }; let off = false; r.clear(); r.run(600); thumb(r, way, [[90, 60 * d, -60]], 600, () => { off ||= !e.dugHold; }); if (!off) bad.push(`${way} ${w}: a flick up and over (${d}), and he hangs on: ${r.words().join(' ')}`); }
+    for (const w of [390, 844]) { const r = HOLDS[DUGS[1]].make(w), e = r.r.e as unknown as { dugHold: DugHold | null }; let off = false; r.clear(); r.run(600); r.input.triggerTouchUp(0); r.run(300, () => { off ||= !e.dugHold; }); r.input.releaseTouchUp(); if (!off) bad.push(`${w}: the Jump button, and he hangs on`); }
   });
   all(() => { for (const [way, w] of [WAYS[0], WAYS[1]]) { const r = HOLDS[DUGS[1]].make(w), e = r.r.e as unknown as { dugHold: DugHold | null }; let off = false; r.clear(); r.run(600); thumb(r, way, [[120, 0, -70]], 600, () => { off ||= !e.dugHold; }); if (!off) bad.push(`${way} ${w}: under a closed roof a quick flick up does not let go`); } }, CLOSED);
   assert.deepEqual(bad, []);
