@@ -3,10 +3,10 @@
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { BACK_71, build71, LOW_71, KEEP_71, LINE_71, LONG_71, LOOSE_71, STARTS_71, WALL_71, WIDE_71, Y71 } from './direct/level71.ts';
+import { BACK_71, build71, LOW_71, KEEP_71, LINE_71, LONG_71, LOOSE_71, PETALS_71, STARTS_71, WALL_71, WIDE_71, Y71 } from './direct/level71.ts';
 import { SEVEN } from './direct/openDoorHarness.ts';
 import { NINE } from './direct/crackHarness.ts';
-import { playRoad, road71, FACES } from '../../tools/difficulty/road71Hand.ts';
+import { longRun, playRoad, road71, FACES } from '../../tools/difficulty/road71Hand.ts';
 import { floorAt, Hand } from '../../tools/difficulty/crackHand.ts';
 import { overUnasked, Runner } from '../../tools/difficulty/openDoorHand.ts';
 import { WALL_H } from './physics.ts';
@@ -61,6 +61,10 @@ test('beat 6: from between its two gates, both shut, he gets back out over the f
   }
 });
 
+test('the last gate\'s stone runs up out of the world: no end of it in the sky over the way out (the lead, 12-24)', () => {
+  for (const s of BOTH) { const x = Y71.keep + KEEP_71.gate, over = road71(s).sim.platforms.find((q) => Math.abs(q.x + q.width / 2 - x) < 1 && Math.abs(q.y + q.height - (Y71.last - KEEP_71.tall)) < 1)!; assert.ok(over && over.y < 0, `${s}: its top is at y ${over?.y}`); }
+});
+
 test('nobody gets on to the quiet end but by the hard room: over the road and over Q\'s shelf it is higher than he jumps', () => {
   for (const s of BOTH) assert.ok(Y71.ground - Y71.last > 0 && Y71.top - KEEP_71.shelf[2] - Y71.last > UP[s] + 12, `${s}: ${Y71.top - KEEP_71.shelf[2] - Y71.last} px over the shelf`);
 });
@@ -82,13 +86,18 @@ test('who runs past Q finds its gate shut at the end, and the last tile under hi
   for (const s of BOTH) assert.ok(playRoad(s, 'ordinary', 4, undefined, true, true).done, s);
 });
 
-test('J: an ordinary hand is late about once in two on Normal, and never late nine times; on Easy never; a hand that is late sees the gate shut before it, it does not fall', () => {
-  const lost = (s: Setting) => Array.from({ length: 24 }, (_, k) => playRoad(s, 'ordinary', k + 1, undefined, true).lost);
-  const n = lost('normal'), first = n.filter((q) => q > 0).length / n.length;
-  assert.ok(first > 0.25 && first < 0.75, `late the first time in ${(first * 100).toFixed(0)} of 100`);
-  assert.ok(Math.max(...n) <= 3, `${Math.max(...n)} times late`);
-  assert.equal(Math.max(...lost('easy')), 0);
+test('J: no one frame decides it for a sure hand (0.15 s more on the face is still in time); it stays a place to judge: an ordinary hand is late now and then, a child about once in two; on Easy never', () => {
+  const late = (s: Setting, who: 'sure' | 'ordinary' | 'child', n: number, more = 0) => Array.from({ length: n }, (_, k) => longRun(s, who, k + 1, more)).filter((q) => !q).length;
+  for (const more of [0, 1 / 30, 0.1, 0.15]) assert.ok(late('normal', 'sure', 40, more) <= 1, `a sure hand, ${more.toFixed(2)} s more: ${late('normal', 'sure', 40, more)} of 40 late`);
+  const o = late('normal', 'ordinary', 100), c = late('normal', 'child', 60) / 60;
+  assert.ok(o >= 1 && o <= 20, `an ordinary hand: ${o} of 100 late`);
+  assert.ok(c > 0.25 && c < 0.65, `a child: ${(c * 100).toFixed(0)} of 100 late`);
+  for (const who of ['ordinary', 'child'] as const) assert.equal(late('easy', who, 24), 0, who);
   assert.ok(LONG_71.rest.easy > LONG_71.rest.normal);
+});
+
+test('J: who is late sees the gate shut before him, goes back and asks again; never late nine times', () => {
+  for (const who of ['ordinary', 'child'] as const) { const n = Array.from({ length: 12 }, (_, k) => playRoad('normal', who, k + 1, undefined, true).lost); assert.ok(Math.max(...n) <= 3, `${who}: ${Math.max(...n)} times late`); }
 });
 
 test('K: who waits on the tile goes down with it, holds the face down, and comes up again to where the tile is whole: never stuck', () => {
@@ -125,6 +134,32 @@ test('from every fall he gets back: he stands still on each tile of 4b, of the w
     assert.ok(h.walk(r.home[0], 20, 8), `${at}: not home`);
     assert.ok(h.wait(3, () => v.crack.runs.every((q) => q.phase !== 'down' && q.phase !== 'fall')), `${at}: a tile is not whole again`);
     assert.equal(sim.p.hp, 5);
+  }
+});
+
+test('its petals: each stands where it is meant to, a hop, a leap or a fall away, never where he walks through it; and he can have every one', () => {
+  for (const s of BOTH) for (const [x, y] of PETALS_71) {
+    const { sim } = road71(s), floors = sim.platforms.filter((q) => x > q.x + 4 && x < q.x + q.width - 4 && q.y > y).sort((a, b) => a.y - b.y), under = floors[0], it = sim.collectibles.find((c) => c.type === 'flower' && Math.abs(c.x - x) < 1 && Math.abs(c.y - y) < 1)!;
+    assert.ok(it && under, `${s}: no petal, or no floor under it, at ${x}, ${y}`);
+    let had = false;
+    // (the one in the fall: off the top of the wall)
+    if (Math.abs(x - Y71.j - 140) < 1) { sim.stand(STARTS_71.J.x, STARTS_71.J.floor); for (let k = 0; k < 60 && !had; k++) { sim.frame({ right: true }); had = !!it.collected; } }
+    for (let from = -120; from <= 120 && !had; from += 20) for (const flicks of [[], [2], [2, 10], [2, 16]]) {
+      const at = sim.platforms.filter((q) => !q.broken && x + from > q.x + 10 && x + from < q.x + q.width - 10 && q.y > y).sort((a, b) => a.y - b.y)[0];
+      if (!at || had) continue;
+      sim.stand(x + from, at.y);
+      for (let k = 0; k < 50 && !had; k++) { sim.frame({ right: from < 0, left: from > 0, press: flicks.includes(k), jump: flicks.length > 0 }); had = !!it.collected; }
+    }
+    assert.ok(had, `${s}: the petal at ${x}, ${y} (${Math.round(under.y - y)} over the floor) is out of reach`);
+  }
+});
+
+test('Easy: who stands 5 s on the face of 5, 6 or J still gets through its gate (the lead, 12-24)', () => {
+  for (const [row, face, gate] of [[FACES.five, Y71.in + SEVEN.five.face, Y71.in + SEVEN.five.gate], [FACES.near, Y71.in + SEVEN.six.near, Y71.in + SEVEN.six.nearGate], [FACES.far, Y71.in + SEVEN.six.far, Y71.in + SEVEN.six.farGate], [FACES.long, Y71.j + LONG_71.face, Y71.j + LONG_71.gate]] as const) {
+    const v = road71('easy'), h = new Runner(v, 0, 1), { sim } = v, up = row === FACES.near || row === FACES.far ? SEVEN.up : 0;
+    sim.stand(face, Y71.ground - up);
+    h.wait(5);
+    assert.ok(h.run(gate + 70, 9), `the gate at x ${gate}: he stands at ${Math.round(sim.p.x)}, its face ${v.face.runs[row].phase}`);
   }
 });
 

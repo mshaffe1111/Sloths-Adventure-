@@ -1,5 +1,5 @@
 /**
- * 7-5 "STONE SENTRIES" WHOLE, IN GRAY (DIRECT-63; reference/design/v2/w7-5-plan-2.md; Matt picked "Whoever wakes comes along", 12-23): `window.__play('7-55')` or `?fixture=whoawake`, DEV only;
+ * 7-5 "STONE SENTRIES" WHOLE, IN PAINT since 12-24 (SCOUT-W6; hallStone.ts) (DIRECT-63; reference/design/v2/w7-5-plan-2.md; Matt picked "Whoever wakes comes along", 12-23): `window.__play('7-55')` or `?fixture=whoawake`, DEV only;
  * in no world's list. A toy HARNESS (generalitycheck.ts exempts *Harness.ts): it names its id.
  *
  *   1 THE LOUDEST THING    an empty hall, five stones with a letter each, two fallen blocks to hop
@@ -124,7 +124,7 @@ function lay75(s: Setting) {
   // the ground: whole but for the tiles (sand under each) and the holes (nothing under them)
   const low = [...tiles, ...pits.map((q) => [q.x0, q.x1])], cut = [...low, ...holes].sort((p, q) => p[0] - q[0]), edges = [0, ...cut.flat(), sill], ground: Floor[] = [];
   for (let i = 0; i < edges.length; i += 2) ground.push({ x0: edges[i], x1: edges[i + 1], y: F, style });
-  beats[0].floors = [...ground, ...low.map(([x0, x1]) => ({ x0, x1, y: F + SAND, style })), ...blocks.map((q) => ({ x0: q - BLOCK.w / 2, x1: q + BLOCK.w / 2, y: F - BLOCK.up, style })), ...ledges.map(([x0, x1, u]) => ({ x0, x1, y: F - u, style })), ...walls.map((q) => ({ x0: q.x, x1: q.x + 70, y: F - q.up, style })), ...slabs.map(([x0, x1, u]) => ({ x0, x1, y: F - u, style, thin: 24 })), ...steps];
+  beats[0].floors = [...ground, ...low.map(([x0, x1]) => ({ x0, x1, y: F + SAND, style })), ...blocks.map((q) => ({ x0: q - BLOCK.w / 2, x1: q + BLOCK.w / 2, y: F - BLOCK.up, style })), ...ledges.map(([x0, x1, u]) => ({ x0, x1, y: F - u, style })), ...walls.map((q) => ({ x0: q.x, x1: q.x + 70, y: F - q.up, style, /* (old court wall, in paint: looks only, SCOUT-W6) */ stone: 'court' as const })), ...slabs.map(([x0, x1, u]) => ({ x0, x1, y: F - u, style, thin: 24 })), ...steps];
   return { beats, tiles, holes, pits, walls, prints, windows, ways, doors, blocks, leaps, sill, exit, width: x };
 }
 export const MARKS_75 = { normal: lay75('normal'), easy: lay75('easy') } as const;
@@ -133,8 +133,8 @@ export function hall75Layout(s: Setting): DirectLayout {
   const home = (q: number) => L.beats.flatMap((b) => b.flags ?? []).filter((f) => f.x > q)[0], at = (name: string) => L.beats.find((b) => b.name.startsWith(name))!;
   // (the first four tiles are his alone; from the greeting on they belong to the next door's row: a tile bears one of them, not two)
   at('3').cracks = L.tiles.slice(0, 4).map(([x0, x1]) => ({ x0, x1, y: F, lands: F + SAND, home: { x: home(x0)?.x ?? x0 - 300, y: F } }));
-  L.doors.forEach((d, i) => { const from = L.doors[i - 1]?.door ?? L.tiles[3][1]; at(['6', '7', '9'][i]).heavy = { cracks: L.tiles.filter(([a, z]) => a > from && z < d.plate.x0).map(([x0, x1]) => ({ x0, x1, floor: F })), plate: d.plate, door: d.door, wants: d.wants, goOn: true, ...(i === L.doors.length - 1 ? { sill: L.sill } : {}) }; });
+  L.doors.forEach((d, i) => { const from = L.doors[i - 1]?.door ?? L.tiles[3][1]; at(['6', '7', '9'][i]).heavy = { cracks: L.tiles.filter(([a, z]) => a > from && z < d.plate.x0).map(([x0, x1]) => ({ x0, x1, floor: F })), plate: d.plate, door: d.door, wants: d.wants, goOn: true, ...(i === L.doors.length - 1 ? { sill: L.sill, onSight: true as const } : {}) }; });
   for (const w of L.ways) { const b = L.beats.find((q) => q.x0 <= w.x0 && q.x1 > w.x0)!; b.ways = [...(b.ways ?? []), w]; }
   { const h = L.holes[L.holes.length - 1] as [number, number]; at('9').helps = [{ hole: h, after: 2, x0: h[0], x1: h[0] + (s === 'easy' ? 386 : 460), y: F, thin: 24 }]; } // (the last hole, after his second fall in it: a long low slab under the first two leaps. A child lost a heart there 124 times in 200, with it 32; one more step between two others only 100)
-  return { width: L.width, height: 1500, spawn: { x: 90, floor: F }, exit: L.exit, gray: true, fall: 'heart', beats: L.beats };
+  return { width: L.width, height: 1500, spawn: { x: 90, floor: F }, exit: L.exit, fall: 'heart', beats: L.beats };
 }

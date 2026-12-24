@@ -12,7 +12,7 @@
  *   8 THE TEN                 who did I sit down next?
  *   9 THE ELEVENTH            nobody sits there, and it does not go. The door
  *
- * Gray. Easy: the same asks, the channel's gaps narrower, the gentler carvings, and a miss costs the way back only.
+ * Painted 12-24 (ENG-W6MUD, ART-W6; its hour SCOUT-W6's). Easy: the same asks, the channel's gaps narrower, the gentler carvings, and a miss costs the way back only.
  */
 import type { DirectLayout, DirectLevel, Floor, Setting } from './lay.ts';
 import { CHAIR, CHAIR_MOMENTS, ledgeUp, rowsUp } from '../chairWall.ts';
@@ -46,9 +46,9 @@ const petals = (...at: Array<readonly [number, number]>) => at.map(([x, y]) => (
 function lay73(s: Setting, seed = 1) {
   const easy = s === 'easy', C = CHANNEL[s], up = 1060, dip = 1540, edge = dip + DIP.w + 210;
   const low = F - rowsUp(CHAIR.cols - 1) * CHAIR.row - 60, frog = { x: edge + C.hops[0], y: low, animal: FROG }, elephant = { x: frog.x + C.hops[1], y: low - 20, animal: ELEPHANT }, monkey = { x: elephant.x + C.hops[2], y: low, animal: MONKEY };
-  const down = monkey.x + C.wall, bank = down + W + 17, second = down + W + 227, ten = second + 160, end = ten + SHAFT.end, room = F - SHAFT.floor, eleventh = { x: ten + SHAFT.at, y: F - SHAFT.seat };
+  const down = monkey.x + C.wall, bank = down + W + 17, second = down + W + 297, ten = second + 160, end = ten + SHAFT.end, room = F - SHAFT.floor, eleventh = { x: ten + SHAFT.at, y: F - SHAFT.seat };
   const layout: DirectLayout = {
-    width: end, height: F + 400, spawn: { x: 200, floor: F }, exit: { x: ten + 860, floor: room }, gray: true, dotAway: true, fall: 'heart',
+    width: end, height: F + 400, spawn: { x: 200, floor: F }, exit: { x: ten + 860, floor: room }, lean: true, dotAway: true, fall: 'heart',
     beats: [
       {
         name: '1 the chair on its back', x0: 0, x1: up,
@@ -60,7 +60,7 @@ function lay73(s: Setting, seed = 1) {
       {
         name: '3 his stair', x0: up, x1: edge,
         // (the terrace is the court's old wall: solid to the ground, so nobody walks past his own stair under it)
-        floors: [slab(up + W + 20, dip, T0), slab(dip, dip + DIP.w, T0 + DIP.deep), slab(dip, dip + DIP.step, T0 + DIP.deep / 2), slab(dip + DIP.w, edge, T0), slab(up + W - 66, up + W + 20, T0, 40)],
+        floors: [slab(up + W + 20, dip, T0), slab(dip, dip + DIP.w, T0 + DIP.deep), slab(dip, dip + DIP.step, T0 + DIP.deep / 2), { ...slab(dip + DIP.w, edge, T0), stone: 'terrace' as const /* (ENG-W6MUD) */ }, slab(up + W - 66, up + W + 20, T0, 40)],
         chairWalls: [{ x: up, floor: F, from: ['first'], mode: 'stays', shows: true }], flags: [{ x: edge - 110, floor: T0 }],
         loneChairs: [{ x: dip + DIP.w - DIP.before, y: T0 + DIP.seat, animal: TOUCAN }],
         // (HE SEES THE WHOLE ROW before he leaves the ground (the lead): upright the picture holds only the first chair, so it goes along to his five once, and comes home)
@@ -70,29 +70,32 @@ function lay73(s: Setting, seed = 1) {
       {
         name: '5 the channel', x0: edge, x1: bank,
         // (the bed is the one floor under it all: chairs and wall stand in the water, ENG-W6LIGHTS' chairWall.ts. Whoever misses is back at the flag, a heart poorer)
-        floors: [slab(edge, bank, BED)], water: [{ kind: 'gray', x0: edge, x1: bank, y: F + 40, bed: BED }],
+        // (its soil stood out past the water's end under the bank's ragged side, a pale strip: SCOUT-W6, 12-24)
+        floors: [{ ...slab(edge, bank, BED), stone: 'sunk' as const }], water: [{ kind: 'gray', x0: edge, x1: bank, y: F + 40, bed: BED, look: 'channel', drains: [(edge + frog.x) / 2, (elephant.x + monkey.x) / 2] /* (ENG-W6MUD: in its far wall, between the chairs) */ }],
         loneChairs: [frog, elephant, monkey],
-        chairWalls: [{ x: down, floor: F, from: ['first'], mode: 'goes', way: 'down', petals: true }],
+        chairWalls: [{ x: down, floor: F, from: ['first'], mode: 'goes', way: 'down', petals: true, shakes: 3 /* (over the first, the middle and the last: with the ten's three never more than six on a screen, petals.ts PER_SCREEN) */ }],
       },
       {
         name: '6 the bank', x0: bank, x1: ten,
-        // (the flag, pole and cloth together, in the middle of the gate's arch: seen whole through it, and not before the second carving)
-        floors: [slab(bank, ten + W + 20, F), { ...slab(bank - 6, bank - 6 + GATE.w, F - GATE.top, GATE.top - GATE.way), stone: 'gate' }], flags: [{ x: bank - 6 + GATE.w / 2 - 23, floor: F }],
+        // (the flag stands clear between the gate and the second carving, out of its reach: the painted cloth went behind the arch's pier, 12-24)
+        floors: [slab(bank, ten + W + 20, F), { ...slab(bank - 6, bank - 6 + GATE.w, F - GATE.top, GATE.top - GATE.way), stone: 'gate' }], flags: [{ x: bank + 106, floor: F }],
         pictures: [{ id: 'second', x: second, floor: F, kind: easy ? 'cross-water-easy' : 'cross-water', seed, keeps: true }],
       },
       {
-        name: '8 the ten', x0: ten, x1: end,
+        name: '8 the ten', x0: ten, x1: end, lessonsWait: true, /* (ten friends look at him, and then his own chair: nobody says "Reach the shrine" over that; the lead's play, 12-24) */
         // (solid under the sill past the ten: walking right under them led to an empty end)
         floors: [
           slab(ten, ten + W + 20, T0, 24), slab(ten + W + 20, ten + SHAFT.mass, T0), { ...slab(ten + SHAFT.rim, ten + SHAFT.at - CHAIR.w / 2, eleventh.y, SHAFT.seat - ledgeUp(1)), stone: 'shaft' },
           slab(ten + SHAFT.mass, end, room), { ...slab(ten + SHAFT.mass, end, F - SHAFT.top, SHAFT.top - SHAFT.ceiling), stone: 'mass' },
         ],
-        chairWalls: [{ x: ten, floor: F, from: ['first', 'second'], mode: 'asks', shows: true, beyond: eleventh }], loneChairs: [{ ...eleventh, animal: null, down: SHAFT.seat - SHAFT.floor }],
+        chairWalls: [{ x: ten, floor: F, from: ['first', 'second'], mode: 'asks', shows: true, shakes: 3, beyond: eleventh }], loneChairs: [{ ...eleventh, animal: null, down: SHAFT.seat - SHAFT.floor }],
         petals: petals([ten + 500, room], [ten + 560, room]),
         // (THE SNAIL: "Ten chairs, and not one is for him." On the sill between the two fives, at the foot of the shaft's wall: the way on goes straight up past him, nothing moves over him, and a fall ends there unhurt)
         finds: [{ x: ten + W + 14, floor: T0, id: 'w7_snail' }],
         // (the great voice's third word, as he steps off his own chair)
-        words: [{ word: 'STEP.', x: ten + 640, y: room - 200, near: 150 }],
+        words: [{ word: 'STEP.', x: ten + 584, y: room - 160, near: 150 }],
+        // (three columns behind him carry the roof over his last door, and two of them this slab: nothing of stone hangs in the air; none at the roof's left end, where he comes down on his own chair. ENG-W6MUD, DIRECT-61; oldHouse.ts)
+        houses: [{ x0: ten + 534, x1: ten + 955, y0: room - 300, y1: room - 300, legs: [ten + 534, ten + 634, ten + 955], foot: room }],
         // (only for one who can't find it: three wrong ones)
         says: [{ x: ten - 40, text: WORDS_73.next, story: 'Pokey', on: CHAIR_MOMENTS.wrong3 }],
       },

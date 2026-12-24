@@ -141,6 +141,10 @@ export interface StageHint {
   after?: number;
   unless?: string;
   spent?: number;
+  /** as it is said the picture goes over to this place and comes back, the card up all the while (lookAlong.ts SAY_LOOK; ENG-W7DIG) */
+  look?: readonly [number, number];
+  /** when it was said this run (s): a carving may wait till it is read (pieces/picturePiece.ts PictureRow.hears) */
+  saidAt?: number;
   /**
    * a stage's WARNING before what costs a life (the pipeline's water line before the first deep river): Dot says it as a must, on every
    * help setting (engine.ts GuideOpts `warn`; dotLines.ts engineGuideLine). Without it the words decide, and "This river's deep. Don't
@@ -5198,7 +5202,7 @@ export function buildKapok(config: LevelConfig, seed: number, grotto = false, cl
   // is taken away, and its gap closed instead where it can be. The rules above keep most clear; this catches the rest)
   if (catches.length) {
     let g: CheckGraph | null = null;
-    validateStage(out as unknown as GeneratedStage, { inspect: (q) => (g = q) });
+    validateStage(out as unknown as GeneratedStage, { inspect: (q) => (g = q), parts: false }); // (parts: ENG-W6HERD, while it builds a floor stays one)
     const graph = g as CheckGraph | null;
     if (graph) {
       const ck = new Map<string, { plat: number; planks: [number, number] }>(

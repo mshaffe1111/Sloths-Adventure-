@@ -150,7 +150,7 @@ const play = async (name, width, height, start) => {
     }
     if (begins < 3) {
       const X = Y.eight, up = (k) => G - E.step * k, row = [[X, X + E.ledges[0], G], ...E.ledges.slice(0, 6).map((x, k) => [X + x, X + x + E.w, up(k + 1)]), [X + E.way.x0, X + E.gate - 20, up(7)]];
-      await walk(X + E.face, 40); await climb(row); await walk(X + E.gate - 50); await until((q) => q.faces[6][0] === 'sh', 9, 'gate 8 shut'); await mark('8-late');
+      await run(X + 40); await walk(X + E.face, 40); await climb(row); await walk(X + E.gate - 50); await until((q) => q.faces[6][0] === 'sh', 9, 'gate 8 shut'); await mark('8-late');
       await lean(-1); await until((q) => q.g && q.y >= up(3) - 4, 20, 'down again'); await lean(0); await climb(row.slice(0, 4)); await back(up(3), X + E.tile.x0, X + E.tile.x1, X + E.ledges[2] + 60); await face(6, 'gate 8'); await climb(row); await run(X + E.gate + 90); await mark('8');
       const F = Y.loose; for (let n = 0; !(await run(F + Z.on + 30, { gaps: true, floor: TOP + 60 })); n++) { marks.push('R fell'); if (n > 6) await stuck('R'); await walk(F + 45, 20); await climb([[F, F + Z.on, TOP + Z.deep], [F, F + Z.ledge, TOP + Z.up], [F, F + Z.road, TOP]]); await walk(F + Z.flag, 30); }
       await mark('R');

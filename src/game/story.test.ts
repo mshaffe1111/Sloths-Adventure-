@@ -308,3 +308,22 @@ test('every stage has a real name and line of its own (no generic mission names 
     assert.ok(l.description && !/Exit Shrine|sanctuary|reach the exit/i.test(l.description), `${l.id}: "${l.description}"`);
   }
 });
+
+test('World 7, the quiet: Pokey asks a statue that is there: the same one, in the same place, as long as he speaks to it, he looks up at it, and it is gone when he goes further in', () => {
+  const p = WORLD_MID[7], stone = p.map((q) => q.scene.actors.find((a) => a.kind === 'statue')), n = p.findIndex((q) => q.text === 'The statue said nothing.');
+  assert.equal(n, 1); assert.ok(stone[0]); for (const k of [1, 2]) assert.deepEqual(stone[k], stone[0]); assert.ok(stone.slice(3).every((a) => !a));
+  for (const k of [0, 1]) { const him = p[k].scene.actors.find((a) => a.kind === 'milo')!; assert.deepEqual(him.seq, [{ at: 0, frame: 'look_up' }]); assert.ok(him.x < stone[0]!.x && him.facing !== -1); }
+});
+
+test('World 7, an upright story picture: the painting is fitted so that its nearest trees end at the top of the screen, on a short phone and the tallest, never lower (past them it is stripes), and it is far less blown up than the whole screen', async () => {
+  const { tallStrips } = await import('./storyTall.ts'); const { stripTop } = await import('./scenery.ts'); const { sceneSpace } = await import('./storyFaces.ts');
+  for (const [cw, ch] of [[390, 844], [360, 640], [412, 915], [360, 800], [320, 568]]) {
+    const { h, top } = sceneSpace(cw, ch), floor = top + 0.8 * h, { strips, view } = tallStrips(floor), near = stripTop('near', view, (strips / 720) * 1.75);
+    assert.ok(near.top <= 0 && near.top > -60, `${cw} x ${ch}: ${Math.round(near.top)}`); assert.ok(strips < 0.72 * (h + top)); assert.ok(near.top + near.dh > floor, 'and its land goes down behind the ground');
+  }
+});
+
+test('the ending: the Golem has his company: he is there, and all ten sit at his feet, each once', async () => {
+  const p = finalePanels([]).find((q) => /all ten chairs were full/.test(q.text))!; assert.deepEqual(p.scene.actors.map((a) => a.kind), ['giant', 'ten']);
+  const { TEN } = await import('./storyTen.ts'); assert.deepEqual([...TEN].sort((a, b) => a - b), [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]);
+});

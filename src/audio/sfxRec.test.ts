@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { Bags, Gate, recFor, ruleFor, WORLD_SURFACE } from './sfxRec.ts';
+import { Bags, Gate, HIT_TRIM, recFor, ruleFor, WORLD_SURFACE } from './sfxRec.ts';
 import { TAKE_DB, BED_DB } from './sfxRecLevels.ts';
 import { ENEMY_ORDER, hitArg, MATERIALS } from './combat.ts';
 import { AMB_SHOTS, AMB_WORLD, AMBIENT_TYPES } from './ambience.ts';
@@ -46,7 +46,7 @@ test('every effect the game asks for has recorded takes, and every take its leve
 const OWN = ['jump', 'doubleJump', 'megaPunch', 'flower', 'leaf', 'fruit', 'heart', 'superHeart', 'relic', 'critter', 'hurt', 'eagle', 'climb', 'checkpoint', 'oneUp', 'uiTap', 'uiConfirm', 'uiBack',
   'pauseIn', 'pauseOut', 'respawn', 'vine', 'rock', 'rockWarn', 'windChime', 'bounce', 'log', 'crumble', 'thorns', 'gate', 'bossSlam', 'bossTell', 'glide', 'power', 'star', 'landing', 'splash'];
 /** ... and these borrow another's, on purpose: who, and whose. Nobody but `knock` sounds like the log */
-const BORROWED: Readonly<Record<string, string>> = { punch: 'swish', kick: 'swish', whoosh: 'swish', shrine: 'pz_solved', bossAppear: 'bossSlam', land: 'landing', knock: 'log', stoneMoves: 'crumble', stoneClick: 'pz_press' };
+const BORROWED: Readonly<Record<string, string>> = { punch: 'swish', kick: 'swish', whoosh: 'swish', shrine: 'pz_solved', bossAppear: 'bossSlam', land: 'landing', knock: 'log', stoneMoves: 'crumble', stoneClick: 'pz_press', rockFalls: 'rock', stoneDoor: 'crumble', giantFist: 'hit_generic' };
 
 test('every effect plays its OWN recording (from 11-15 to 12-24 the jump, the petal, his hurt and 23 more all played the log knock: its case stood in the middle of their list)', () => {
   const arg = (n: string) => (n === 'bossTell' ? 1 : undefined);
@@ -124,4 +124,13 @@ test('a stone that moves: the greater it is the lower and the louder, and never 
   const g = new Gate();
   assert.deepEqual([0, 0.2, 0.49, 0.51, 0.9].map((t) => g.allow('stoneMoves', t)), [true, false, false, true, false]);
   assert.equal(g.allow('crumble', 0.9), true, 'its own rule, not the crumbling\'s');
+});
+
+test('the blows stay under the music, take by take: what stood out is down, nothing is up, and a guardian\'s come down less, for his music is louder', () => {
+  for (const trim of Object.values(HIT_TRIM)) for (const db of Object.values(trim!)) assert.ok(db < 0 && db > -15, `${db}`);
+  const call = (heavy: boolean, m: (typeof MATERIALS)[number]) => recFor('hit', hitArg(heavy, m))!;
+  assert.equal(call(true, 'guardian').fx, 'hit_generic');
+  for (const k of [3, 4, 5]) assert.ok((call(true, 'guardian').trim![k] ?? 0) > call(true, 'generic').trim![k]);
+  assert.deepEqual(call(false, 'fur').trim, HIT_TRIM.fur);
+  for (const k of call(false, 'fur').takes!) assert.equal(HIT_TRIM.fur![k], undefined, 'his light blow on fur is as it was');
 });

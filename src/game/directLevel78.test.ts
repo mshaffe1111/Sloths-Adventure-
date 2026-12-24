@@ -5,7 +5,10 @@
 import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { ALBUM, CROSSINGS, FLIGHTS, footOf, HARD, LAST, layout78, LEVEL_78, ROOM, SHAFT, STAIR, TOP, TOWER78, towerRow, type Flight, type Ledge } from './direct/level78.ts';
+import { ALBUM, CROSSINGS, FLIGHTS, footOf, HARD, LAST, layout78, LEVEL_78, LINE_78, ROOM, SHAFT, STAIR, TOP, TOWER78, towerRow, type Flight, type Ledge } from './direct/level78.ts';
+import { DOT_LINES } from './dotLinesData.ts';
+import { keepThanks } from './friendThanked.ts';
+import { memStorage, withLocalStorage } from './saveFill.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
 import { waysFaults } from './twoWays.ts';
 import { RealPlay } from './realPlay.ts';
@@ -98,6 +101,22 @@ test('Meeca\'s album, one on each setting: on its shelf in the room of the ten f
   }
 });
 
+test('the fern\'s first words come as he first stands on the floor of its room, and go once he has climbed out of it (the lead, 12-24: they came as he was on his way out, and stayed nine seconds)', () => {
+  const b = footOf(ALBUM.flight), F = FLIGHTS[ALBUM.flight], tip = (q: { text: string }) => q.text.startsWith('That fern looks different!');
+  for (const s of SETTINGS) play(s === 'easy', (sim) => {
+    const at = (x: number, y: number, frames: number) => { sim.stand(x, y); for (let k = 0; k < frames; k++) sim.frame({}); };
+    const under = sim.platforms.filter((q) => !q.broken && Math.abs(q.y - Y(b)) < 1).sort((m, n) => m.x - n.x), f = layout78(s).beats[0].finds![0];
+    assert.ok(under.length && !sim.said.some(tip));
+    at(f.x - 200, Y(b), 4);
+    assert.ok(sim.said.some(tip), `${s}: said on the room's floor`);
+    at(f.x - 200, Y(b), 60); assert.ok(!sim.passed.some(tip), `${s}: and it stays while he is there`);
+    const next = sim.platforms.filter((q) => !q.broken && q.type === 'solid' && q.y < f.floor - 210 && q.y >= Y(b + F.high + 200) && q.width >= 60).sort((m, n) => n.y - m.y)[0];
+    at(next.x + next.width / 2, next.y, 6);
+    assert.ok(sim.passed.some(tip), `${s}: gone at h ${Math.round(TOWER78.foot - next.y)}`);
+    assert.equal(sim.said.filter(tip).length, 1, 'once');
+  });
+});
+
 test('two locks on the last shaft: nobody stands on the last floor without touching the face, and nobody gets from the stone on to the stair past it; and out of the shaft he climbs by plain hops', () => {
   const F = FLIGHTS[HARD], [a, b] = F.floor[0];
   // (a foot within 14 of a face is on it: twoWays.ts)
@@ -130,6 +149,24 @@ test('up the last stair without having called his friend: over the wall he stand
     for (let k = 0; k < 60; k++) sim.frame({});
     assert.ok(p.x < X(300) && p.y > Y(TOP) + 40, 'and he can go down again to the face');
   });
+});
+
+test('one line in the whole level, Pokey\'s, as his friend is in at his own door, whether he was thanked in 7-5 or not, and it is in the line list', () => {
+  for (const s of SETTINGS) assert.deepEqual(layout78(s).beats[0].says!.map((q) => [q.text, q.story, q.on]), [[LINE_78, 'Pokey', 'ways:tower:there:door']]);
+  assert.ok(DOT_LINES.some((q) => q[1] === '7-8' && q[5] === LINE_78));
+  for (const thanked of [false, true]) {
+    const mem = memStorage(); if (thanked) keepThanks(mem as never);
+    withLocalStorage(mem, () => play(false, (sim, w) => {
+      const p = sim.p, said = () => sim.said.filter((q) => q.text === LINE_78).length;
+      for (let k = 0; k < 200 && p.x < X(268); k++) sim.frame({ right: true });
+      for (let k = 0; k < 14; k++) sim.frame({ right: true });
+      let before = 0;
+      for (let k = 0; k < 400 && !w.log.some((q) => q.what === 'there' && q.id === 'door'); k++) { before = said(); sim.frame({}); }
+      assert.equal(before, 0, 'not a word before he is in');
+      for (let k = 0; k < 90; k++) sim.frame({});
+      assert.equal(said(), 1, `${thanked ? 'thanked' : 'not thanked'}: he says it, once`);
+    }));
+  }
 });
 
 test('Easy: nothing cracks but the last tile of the hard place, every stone waits while he is on its climb, and the wind is weaker and carries nobody over an edge (the hand that thinks 2 to 5 s before every move)', () => {

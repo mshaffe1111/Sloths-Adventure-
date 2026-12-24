@@ -1508,6 +1508,7 @@
 @keyframes sv-open { 0% { --sv-r: 0%; } 100% { --sv-r: 125%; } }
 @keyframes sv-card-in { from { opacity: 0; transform: translateY(10px) scale(.94); } to { opacity: 1; transform: none; } }
 @keyframes sv-card-out { to { opacity: 0; transform: scale(1.08); } }
+@keyframes sv-breathe { 0%, 100% { opacity: 1; } 50% { opacity: .55; } }
 @keyframes sv-leaf { 0%, 100% { transform: rotate(-14deg); } 50% { transform: rotate(14deg); } }
 .sv-dip { position: fixed; inset: 0; z-index: 45; pointer-events: none; background: #0b1a13; animation: sv-dip .42s ease forwards; }
 @keyframes sv-dip { from { opacity: 1; } to { opacity: 0; } }
@@ -1515,7 +1516,9 @@
 
 @media (prefers-reduced-motion: reduce) {
   .sv-iris.open { animation: sv-dip .35s ease forwards; }
-  .sv-card, .sv-iris.open .sv-card, .sv-leaf .ic, .ui-panel { animation: none; }
+  .sv-card, .sv-iris.open .sv-card, .ui-panel { animation: none; }
+  /* (the card may stay up while pictures come, pictureHold.ts: with less motion the leaf breathes in its place, so it never looks frozen) */
+  .sv-leaf .ic { animation: sv-breathe 2.4s ease-in-out infinite; }
 }
 
 /* ───────── the shared kit (2026-10-28, "the title is the bar for every screen"): one living painted backdrop behind the menu screens

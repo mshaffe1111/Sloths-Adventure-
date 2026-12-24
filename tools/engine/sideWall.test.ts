@@ -38,6 +38,8 @@ test('a side-on wall painted as bank soil is caught: 2-6 GREEN as built, RED wit
   const red = sideWalls([...st.platforms, face(24)], inp.f);
   assert.ok(red.length >= 1 && red.every((b) => b.id === 987654), `the 24 x 94 face is caught, and only it: ${JSON.stringify(red)}`);
   assert.deepEqual(sideWalls([...st.platforms, face(60)], inp.f), [], 'a block wider than his body (44) is a bank the painter draws');
+  // (ENG-W6MUD, 12-24: the same block as old court stone, which that painter leaves alone (terrain.ts footingOf) and courtWallPiece.ts lays stone by stone; RED above without its stone)
+  assert.deepEqual(sideWalls([...st.platforms, { ...face(24), stone: 'court' }], inp.f), [], 'a wall of court stone is no bank');
 });
 
 // R-165.440 (SIDEWALL-FIX): the two shipped breaches get the look their collider has, and the check reads that same decision. Planted:

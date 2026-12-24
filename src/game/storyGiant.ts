@@ -4,6 +4,7 @@
  * painted; it goes then. Pure of the story's own code: it draws round (x, floor).
  */
 /** `listens`: his eyes on Pokey, smiling; `talks`: the same, his mouth goes, slowly; `happy`: his eyes shut; `shows`: he looks down at what is in the hollow */
+import { golemBody, golemChest, golemHead, golemPacket, golemShoulder, loadGolem } from './golemStone.ts';
 export type GiantMood = 'listens' | 'talks' | 'happy' | 'shows';
 export const GIANT_MOODS: readonly GiantMood[] = ['listens', 'talks', 'happy', 'shows'];
 const C = { far: '#525966', body: '#5d6470', brow: '#6d7582', ink: '#3a3f49', dark: '#23262d', eye: '#ffd98a', glint: '#fff6dc', moss: '#6f8069', shoulder: '#626a77' } as const;
@@ -13,6 +14,8 @@ export const GIANT = { upright: 1.3, sideways: 1.05, face: [-164, 164, -484, -14
 /** his size in a scene `w` units wide (an upright screen shows 720 of them, a sideways one 850 and more: StoryPlayer.tsx sceneSpace) */
 export const giantK = (w: number): number => (w < 800 ? GIANT.upright : GIANT.sideways);
 
+/** a scene with him opens: his picture is asked for at once */
+export const warmGiant = (): void => { loadGolem('face'); };
 /** `toward`: where Pokey is from him, -1 (left) to 1 */
 export function drawGiant(ctx: CanvasRenderingContext2D, x: number, floor: number, k: number, mood: GiantMood, toward: number, t: number): void {
   const round = (a: number, b: number, w: number, h: number, r: number, f: string, o?: string) => { ctx.fillStyle = f; ctx.beginPath(); ctx.roundRect(a, b, w, h, r); ctx.fill(); if (o) { ctx.strokeStyle = o; ctx.lineWidth = 2; ctx.stroke(); } };
@@ -21,6 +24,17 @@ export function drawGiant(ctx: CanvasRenderingContext2D, x: number, floor: numbe
   ctx.translate(x, floor); ctx.scale(k, k);
   ctx.lineCap = ctx.lineJoin = 'round';
   ctx.fillStyle = 'rgba(8,10,12,0.4)'; ctx.beginPath(); ctx.ellipse(0, 8, 262, 17, 0, 0, 7); ctx.fill();
+  if (loadGolem('face')) {
+    // (carved, as in the fight: golemStone.ts)
+    golemBody(ctx, 0, 4 + breath, 1);
+    golemChest(ctx, 'hollow', 0, -84 + breath);
+    ctx.fillStyle = C.eye; ctx.globalAlpha = (mood === 'shows' ? 0.42 : 0.16) + 0.06 * Math.sin(t * 3); ctx.beginPath(); ctx.arc(0, -78 + breath, 25, 0, 7); ctx.fill(); ctx.globalAlpha = 1;
+    golemPacket(ctx, 0, -84 + breath);
+    for (const s of [-1, 1] as const) golemShoulder(ctx, s, s * 190, -124 + breath, 1);
+    golemHead(ctx, toward * 5, breath * 1.6 + (mood === 'shows' ? 8 : 0), 1, { eyes: mood === 'happy' ? 'glad' : 'open', x: mood === 'shows' ? 0 : toward, y: mood === 'shows' ? 1 : 0.3, wide: mood === 'shows' ? 0.1 : 0.4, blink: blink ? 1 : 0, mouth: talk > 0.05 ? 'talks' : 'smile', open: talk, smile: 0.6 });
+    ctx.restore();
+    return;
+  }
   round(-200, -190 + breath, 400, 200, 50, C.far, C.ink);
   // his shoulders
   for (const s of [-1, 1]) {

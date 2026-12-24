@@ -3,6 +3,7 @@
  * two roots wound round it; the kit's pillar stood on itself with a glue line every 330 px and was cut flat at both ends. False while the picture is not in: protoArt.ts and litWordArt.ts then draw as before.
  */
 import { trackAtlas } from './atlasLoader.ts';
+import type { Vine } from './types.ts';
 import AT from '../assets/w7/climb.json' with { type: 'json' };
 
 export const CLIMB_URL = new URL('../assets/w7/climb.webp', import.meta.url).href;
@@ -20,6 +21,10 @@ export function loadClimb(): boolean {
   }, () => { im = null; }, () => { im = null; there = false; cuts.clear(); });
   return there;
 }
+/** WHAT A WAY UP LOOKS LIKE, asked by the painter (protoArt.ts) and by the tests: `column` the ruins' own, in green leaf; `pole` the kit's pillar; `drape` and `field` a liana; `own` its own piece draws it; `hung` a creeper over a ledge's end (hungVine.ts): a stone post stands on the ground, or it is not one.
+ *  `dressed`: it stands in falling water or in a stage's own pillars. In World 7 what is climbed is green and leafy, and nothing else looks like it (the lead, 12-24) */
+export type ClimbLook = 'column' | 'pole' | 'drape' | 'field' | 'own' | 'hung';
+export const climbLook = (v: { rope?: Vine['rope']; pair?: Vine['pair']; field?: unknown; hung?: number }, world: number, dressed = false): ClimbLook => (v.rope ? 'own' : v.hung !== undefined ? 'hung' : v.pair ? 'drape' : v.field ? 'field' : world === 7 && !dressed ? 'column' : 'pole');
 /** the column at x from `top` down to the floor at `bottom`; `under`: it goes up under a ledge, and has no head. Only what is between y0 and y1 is stamped */
 export function stoneColumn(g: CanvasRenderingContext2D, x: number, top: number, bottom: number, y0: number, y1: number, under: boolean): boolean {
   if (!loadClimb()) return false;
@@ -34,8 +39,9 @@ export function stoneColumn(g: CanvasRenderingContext2D, x: number, top: number,
   put('foot', bottom); if (!under) put('head', top);
   return true;
 }
-/** the slab, w by h, its upper left at 0, 0: into a word's own picture, once */
+/** the slab, w by h, its upper left at 0, 0: into a word's own picture, once. Its two ends keep their shape however long the word is: only the bare stone between them is drawn out */
 export function stoneTablet(g: CanvasRenderingContext2D, w: number, h: number): boolean {
   if (!loadClimb()) return false;
-  const p = PARTS.tablet, kx = w / 130, ky = h / 52; g.drawImage(cuts.get('tablet')!, p[4] * kx, p[5] * ky, p[6] * kx, p[7] * ky); return true;
+  const p = PARTS.tablet, c = cuts.get('tablet')!, k = h / 52, L = 0.42 * p[2], R = 0.3 * p[2], y = p[5] * k, H = p[7] * k, x0 = p[4] * k, u = (p[6] * k) / p[2], end = w + (p[4] + p[6] - 130) * k, a = x0 + L * u, b = end - R * u;
+  g.drawImage(c, L, 0, p[2] - L - R, p[3], a - 0.5, y, b - a + 1, H); g.drawImage(c, 0, 0, L, p[3], x0, y, L * u, H); g.drawImage(c, p[2] - R, 0, R, p[3], b, y, R * u, H); return true;
 }

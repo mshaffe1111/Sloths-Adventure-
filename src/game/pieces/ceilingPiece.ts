@@ -9,7 +9,7 @@ import type { Collectible, Platform } from '../types.ts';
 import { breathNow } from '../faceStone.ts';
 import { CEIL, holdHim, isShut, kindsOf, newPaws, newStone, pawsOn, fallWide, stepFall, stepStone, stoneLeft, type CeilingEvent, type CeilingRow, type CeilingStone, type Paws } from '../ceilingStone.ts';
 import { drawCeiling, drawFallen, drawLid } from '../ceilingArt.ts';
-import { drawLoosePetal } from '../chairArt.ts';
+import { drawCollectible } from '../vectorArt.ts';
 
 /** a row as the stage holds it: each stone's middle and its two rims, as platforms */
 export interface CeilingLaid { row: CeilingRow; ids: Array<{ mid: number; rims: [number, number] }>; /** the petals on it, by id, and on which stone */ petals: Array<{ id: number; on: number }> }
@@ -39,7 +39,11 @@ export class CeilingPiece implements StagePiece {
   /** the stone he stands on, row and place, so a tread is once */
   private on = '';
 
+  private readonly at: GeneratedStage['config'];
+  private readonly shown = {} as Collectible;
+
   constructor(stage: GeneratedStage) {
+    this.at = stage.config;
     const by = (id: number) => stage.platforms.find((q) => q.id === id) as Platform;
     const all = stage.ceilings ?? [], over = (r: CeilingRow, x: number) => all.some(({ row: q }) => q.y < r.y && r.y - q.y < CEIL.high && x > q.x && x < q.x + q.stones.length * CEIL.w);
     // (floor to stand on beyond an end, and no wall standing on it)
@@ -71,7 +75,7 @@ export class CeilingPiece implements StagePiece {
         const mid = stoneLeft(f, i) + CEIL.w / 2, rides = host.standingOnId === r.laid.ids[i].mid && p.grounded, under = !rides && Math.abs(p.x - mid) < CEIL.falls / 2 + CEIL.half && p.y > s.fall.y + CEIL.thick;
         const lies = stepFall(s, dt, under ? p.y - CEIL.tall - CEIL.thick : Infinity);
         if (rides) { p.y = s.fall.y; p.vy = 0; }
-        if (lies) { this.log.push({ t: host.t, row: k, stone: i, what: 'lies' }); sound.playRock(); host.shake(0.25); host.moment?.(CEILING_MOMENTS.lies); }
+        if (lies) { this.log.push({ t: host.t, row: k, stone: i, what: 'lies' }); sound.playRockFalls(); host.shake(0.25); host.moment?.(CEILING_MOMENTS.lies); }
       });
       for (const q of r.petals) {
         const s = r.stones[q.on], y = (s.fall?.y ?? f.y) - PETAL_OVER;
@@ -164,7 +168,7 @@ export class CeilingPiece implements StagePiece {
       r.stones.forEach((s, i) => { if (s.kind === 'F' && !isShut(s)) drawLid(ctx, stoneLeft(f, i), f.y, s, host.player); });
       drawCeiling(ctx, f, r.stones, breath, host.player);
       r.stones.forEach((s, i) => { if (s.fall) drawFallen(ctx, stoneLeft(f, i), s); });
-      for (const q of r.petals) if (!q.taken) drawLoosePetal(ctx, q.it.x, q.it.y, 0);
+      for (const q of r.petals) if (!q.taken && !q.free) drawCollectible(ctx, Object.assign(this.shown, q.it, { collected: false }), host.t, this.at.worldIndex, this.at.miniIndex); // [ENG-W6MUD] the petal every level has; free, the engine draws it
     }
   }
 }
