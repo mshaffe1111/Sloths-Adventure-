@@ -1,0 +1,79 @@
+draw check: 6-70 at q0, upright and sideways, 4 spots each
+[port 15:56:03] 6-70 port 94s 6 spots, 47 counted frames, 96 sites 
+[land 15:56:07] 6-70 land 94s 6 spots, 49 counted frames, 111 sites 
+
+✓ 6-70 port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 4.74 (limit 7.5)
+    drawImageCalls 42.75 (limit 400)
+    fillStrokeCalls 171.00 (limit 1800)
+    clips 0.00 (limit 19)
+    shrunkOver2_5x 0.00 (limit 32)
+✓ 6-70 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 5.59 (limit 7.5)
+    drawImageCalls 103.00 (limit 400)
+    fillStrokeCalls 227.00 (limit 1800)
+    clips 0.00 (limit 19)
+    shrunkOver2_5x 1.00 (limit 32)
+  note shrunkOver2_5x 1.00 at spot 3 (x 4600) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.16/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+
+played 2 of 2 asked (scenario x orientation)
+
+PASS (143 s; raw results in /tmp/drawcheck-fkRJPr)
+EXIT 0
+draw check: 6-65, 6-70 at q0, upright and sideways, 4 spots each
+[land 15:57:56] 6-65 land 63s 4 spots, 32 counted frames, 84 sites 
+[port 15:57:58] 6-65 port 64s 4 spots, 32 counted frames, 79 sites 
+[land 15:58:59] 6-70 land 63s 4 spots, 32 counted frames, 75 sites 
+[port 15:59:03] 6-70 port 65s 4 spots, 32 counted frames, 61 sites 
+
+✓ 6-65 port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 4.64 (limit 7.5)
+    drawImageCalls 76.88 (limit 400)
+    fillStrokeCalls 213.00 (limit 1800)
+    clips 0.00 (limit 19)
+    shrunkOver2_5x 0.00 (limit 32)
+✓ 6-70 port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 4.56 (limit 7.5)
+    drawImageCalls 66.88 (limit 400)
+    fillStrokeCalls 48.00 (limit 1800)
+    clips 0.00 (limit 19)
+    shrunkOver2_5x 0.00 (limit 32)
+✓ 6-65 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 5.35 (limit 7.5)
+    drawImageCalls 149.78 (limit 400)
+    fillStrokeCalls 213.00 (limit 1800)
+    clips 0.00 (limit 19)
+    shrunkOver2_5x 4.00 (limit 32)
+  note shrunkOver2_5x 4.00 at spot 3 (x 8178) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 1.16/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.50/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+✓ 6-70 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 5.26 (limit 7.5)
+    drawImageCalls 93.25 (limit 400)
+    fillStrokeCalls 62.00 (limit 1800)
+    clips 0.00 (limit 19)
+    shrunkOver2_5x 0.00 (limit 32)
+
+played 4 of 4 asked (scenario x orientation)
+
+PASS (176 s; raw results in /tmp/drawcheck-kCR8eU)
+EXIT 0

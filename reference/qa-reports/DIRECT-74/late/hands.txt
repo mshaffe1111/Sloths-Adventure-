@@ -1,0 +1,21 @@
+node hands.mjs 40 (DIRECT-52, Wed 12-23 15:59 ET)
+rule=next
+  sure               down 40/40  44 s (44-44)  wrong ends 0.0 of 16  turned round on a floor 0.0  bars hit 0.0 of 8
+  ordinary           down 40/40  44 s (44-54)  wrong ends 0.5 of 16  turned round on a floor 0.0  bars hit 0.0 of 8
+  child, knows it    down 40/40  50 s (44-64)  wrong ends 1.4 of 16  turned round on a floor 0.0  bars hit 0.0 of 8
+  child, first time  down 40/40  56 s (47-65)  wrong ends 1.4 of 16  turned round on a floor 0.0  bars hit 0.0 of 8
+rule=breath
+  sure               down 40/40  44 s (44-44)  wrong ends 0.0 of 16  turned round on a floor 0.0  bars hit 0.0 of 8
+  ordinary           down 28/40  44 s (44-300)  wrong ends 10.2 of 16  turned round on a floor 32.2  bars hit 0.0 of 8
+  child, knows it    down 15/40  300 s (45-300)  wrong ends 25.9 of 16  turned round on a floor 51.5  bars hit 0.1 of 8
+  child, first time  down 0/40  300 s (300-300)  wrong ends 52.5 of 16  turned round on a floor 87.7  bars hit 0.1 of 8
+rule=next&easy
+  sure               down 40/40  44 s (44-44)  wrong ends 0.0 of 16  turned round on a floor 0.0  bars hit 0.0 of 8
+  ordinary           down 40/40  46 s (45-58)  wrong ends 0.5 of 16  turned round on a floor 0.0  bars hit 0.0 of 8
+  child, knows it    down 40/40  53 s (47-69)  wrong ends 1.4 of 16  turned round on a floor 0.0  bars hit 0.0 of 8
+  child, first time  down 40/40  59 s (50-70)  wrong ends 1.4 of 16  turned round on a floor 0.0  bars hit 0.0 of 8
+rule=breath&easy
+  sure               down 40/40  44 s (44-45)  wrong ends 0.0 of 16  turned round on a floor 7.1  bars hit 0.0 of 8
+  ordinary           down 19/40  300 s (48-300)  wrong ends 14.4 of 16  turned round on a floor 53.0  bars hit 0.1 of 8
+  child, knows it    down 38/40  109 s (58-300)  wrong ends 11.6 of 16  turned round on a floor 28.5  bars hit 0.6 of 8
+  child, first time  down 40/40  125 s (67-253)  wrong ends 13.1 of 16  turned round on a floor 19.1  bars hit 0.6 of 8
