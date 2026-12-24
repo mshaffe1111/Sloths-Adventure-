@@ -38,17 +38,20 @@ const dice = (n: number) => () => { n = (n + 0x6d2b79f5) | 0; let t = Math.imul(
 export function stuckIn(id: string, setting: Setting, secs = 60, layout = 1): StuckReport {
   const sim = open(id, setting, layout), e = sim.e as unknown as { pieces: never[]; pieceHost: never; crumbledWhole(): void; checkpoint: { x: number; y: number } }, stage = sim.stage, t0 = Date.now(), spent = () => (Date.now() - t0) / 1000;
   const FREE = 'free', key = (x: number, y: number) => `${Math.floor(x / CELL)},${Math.round(y / ROW)}`, at = new Map<string, [number, number]>(), to = new Map<string, Set<string>>(), goals: Array<[number, number]> = [];
+  let door: [number, number] = [NaN, NaN]; // (his feet at the level's door are the end of it, whatever begins there)
   const rest = new Map<number, [number, number]>(sim.platforms.map((q) => [q.id, [q.x, q.y]]));
   const still = (q: Platform | undefined) => !!q && !q.broken && !!rest.get(q.id) && Math.abs(rest.get(q.id)![0] - q.x) < 1 && Math.abs(rest.get(q.id)![1] - q.y) < 1;
   const byId = new Map(sim.platforms.map((q) => [q.id, q]));
   const place = () => { const p = sim.p; return p.grounded && still(byId.get(sim.standingOn)) ? key(p.x, p.y) : null; };
-  const home = (x: number, y: number) => goals.some(([gx, gy]) => Math.abs(gx - x) < 50 && Math.abs(gy - y) < 60);
+  const home = (x: number, y: number) => goals.some(([gx, gy]) => Math.abs(gx - x) < 50 && Math.abs(gy - y) < 60) || (Math.abs(door[0] - x) < 90 && Math.abs(door[1] - y) < 90);
   const link = (a: string, b: string) => { let s = to.get(a); if (!s) to.set(a, (s = new Set())); s.add(b); };
   const add = (k: string, todo: string[]) => { if (!at.has(k)) { at.set(k, [sim.p.x, sim.p.y]); todo.push(k); } if (home(sim.p.x, sim.p.y)) link(k, FREE); };
-  const back = (x: number, y: number) => { respawnPieces(e.pieces, e.pieceHost); e.crumbledWhole(); sim.stand(x, y); };
+  // (he stands there FIRST: a piece may put itself back by where he is, 7-8's friend and his lift by his height; the other way round a hole stood open that never is)
+  const back = (x: number, y: number) => { sim.stand(x, y); respawnPieces(e.pieces, e.pieceHost); e.crumbledWhole(); sim.stand(x, y); };
   let tries = 0;
   const todo: string[] = [];
   const st = stage as unknown as { spawnX: number; spawnY: number; exitTotemX: number; exitTotemY?: number; checkpoints?: Array<{ x: number; y: number }> };
+  if (st.exitTotemY !== undefined) door = [st.exitTotemX, st.exitTotemY];
   const starts: Array<[number, number]> = [[sim.p.x, sim.p.y], ...(st.checkpoints ?? []).map((c): [number, number] => [c.x, c.y]), ...(st.exitTotemY !== undefined ? [[st.exitTotemX, st.exitTotemY] as [number, number]] : [])];
   for (const [x, y] of starts) { back(x, y); for (let f = 0; f < 60 && !(f > 1 && sim.p.grounded); f++) sim.frame(); if (!sim.p.grounded || sim.died) continue; goals.push([sim.p.x, sim.p.y]); const k = key(sim.p.x, sim.p.y); add(k, todo); }
 
