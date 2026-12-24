@@ -34,4 +34,4 @@ Picture: `you-first.webp`. Knocked for from a floor he is not on yet, his friend
 ## Found on the way
 The tower broke the draw check: nine gradients a frame, two allowed. Its glows are painted once now: one.
 
-CHECKED: 32 tests of the tower and the foot; planted faults red but two (one changes nothing to be seen, one is only a number moved); lock 3264 of 3264 against World 7's newest base, draw check PASS (7-96, 7-43, 7-158, 7-95), the first on every hash, last on b0278e53c with 7-43, 7-158 and 7-75; the newest differs from that in tests only. The base's own ten changed stages (5-8, 6-1 to 6-9) build the same with the join as without.
+CHECKED: 32 tests of the tower and the foot; planted faults red but two (one changes nothing to be seen, one is only a number moved); lock 3264 of 3264 against World 7's newest base, draw check PASS (7-96, 7-43, 7-158, 7-95), the first on every hash, last on 5e27c8f21 with 7-43, 7-96 and 7-158, the newest. The base's own ten changed stages (5-8, 6-1 to 6-9) build the same with the join as without.
