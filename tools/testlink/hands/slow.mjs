@@ -1,0 +1,4 @@
+// the pale one close: plays to the first join, flicks at her, a picture every 67 ms for 1.8 s
+import { mk } from './me.mjs'; const [,, port, name] = process.argv, h = mk(+port); const L = `((q)=>[q.log.length,q.log.length?q.log[q.log.length-1].what:''])(e.pieces.find(z=>z.kind=='troop'))`;
+await h.do('wait 100; down a .3 .75; move a 40 0 34'); let ev = 0, up = false, s; const T = (await h.do('wait 1')).t;
+for (let i = 0; i < 600; i++) { s = await h.do('wait 34'); const [n, w] = await h.read(L); if (n === ev) continue; ev = n; if (w === 'catch' && !up) { up = true; await h.do('up a'); } if (w === 'asks') await h.do('wait 350; down a .3 .75; move a 0 -60 34; up a'); if (w === 'joins') { await h.do('wait 900; down a .3 .75; move a 0 -60 34; up a'); for (let k = 0; k < 27; k++) { await h.pic(name); await h.do('wait 67'); } break; } }
