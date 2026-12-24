@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { backTo, breathOf, HOME, type Hero, type HomeEvent, type HomeRow, homeFaults, type HomeRun, lightAt, newHome, stepHome } from './homeFlowers.ts';
+import { backTo, breathOf, flight, HOME, type Hero, type HomeEvent, type HomeRow, homeFaults, type HomeRun, lightAt, newHome, stepHome } from './homeFlowers.ts';
 import { homeFlowersLayout } from './direct/homeFlowersHarness.ts';
 
 const DT = 1 / 30, ROW: HomeRow = { id: 't', door: { x: 0, floor: 0 }, bed: { x: 2000, floor: 0 }, flowers: [{ x: 500, floor: 0, kind: 'low', road: [{ x: 380, floor: -290, under: 0 }, { x: 240, floor: -290, under: 0 }], down: { x: 60, floor: 0 } }, { x: 750, floor: 0, kind: 'high' }, { x: 1200, floor: 0, kind: 'old' }, { x: 1600, floor: 0, kind: 'low', road: [{ x: 1450, floor: -290, under: 0 }], down: { x: 1300, floor: 0 } }] };
@@ -60,7 +60,12 @@ test('a dead end: the flower at its end turns him round, his jar still in his ha
   const r: HomeRow = { ...ROW, turns: true, awake: 4, flowers: ROW.flowers.slice(0, 2).map((f) => ({ ...f, kind: 'low' as const })) }, s = home([0, 1], r);
   assert.equal(s.phase, 'home'); assert.equal(s.awake, 4); assert.ok(steps(r, s, at(0), 0.1).includes('home')); assert.equal(s.phase, 'done');
 });
+test('the dark half begins on the way home, with what he took already taken, and its flights float', () => {
+  const r: HomeRow = { ...ROW, dark: { took: [0, 1] } }, s = newHome(r); assert.deepEqual(s.taken, [true, true, false, false]);
+  steps(r, s, at(1990), 1); assert.equal(s.phase, 'before', 'the light waits for him'); const ev = steps(r, s, at(1900), 0.1); assert.equal(s.phase, 'home'); assert.ok(!ev.includes('flies'));
+  assert.ok(steps(r, s, at(1600), 0.1).includes('lifts')); assert.ok(flight(s) > 1.2 * flight({ ...s, slow: 1 }));
+});
 test('the toy`s roads are sound, and a road too dark between two sure lights is refused', () => {
-  for (const way of ['whole', 'road'] as const) for (const b of homeFlowersLayout(way).beats) for (const r of b.homeFlowers ?? []) assert.deepEqual(homeFaults(r), []);
+  for (const way of ['whole', 'road', 'dark'] as const) for (const b of homeFlowersLayout(way).beats) for (const r of b.homeFlowers ?? []) assert.deepEqual(homeFaults(r), []);
   assert.ok(homeFaults({ ...ROW, bed: { x: 4000, floor: 0 } }).some((f) => /of dark/.test(f)));
 });

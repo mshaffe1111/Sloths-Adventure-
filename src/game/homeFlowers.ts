@@ -38,6 +38,8 @@ export const HOME = {
   stays: 90,
   /** the first light comes down to him and round before his face, so long, and is at the nearest low flower so long after it set out, or before he comes this near (s; s; px); and the third head of a road, if it has more than three, throws him straight up first, so long and so high (s; px) */
   greets: 1.1, first1: 2, sooner: 260, up2: 0.5, high2: 120,
+  /** in the dark half he floats: every throw takes so many times as long */
+  floats: 1.25,
   /** THE BEAT: he sits on a tall one's head so long, and a flick in that time throws him on (s; Easy; a thumb needs some 0.15 s to flick, so on Normal one begun 0.45 s after he lands still counts); on the first head of a road, where the rhythm begins, so much longer; one that came so long before he landed counts too */
   sit: 0.62, sitEasy: 0.84, first: 0.4, early: 0.16, spring: 0.07,
   /** and in the black, with nothing but his breath to see by, he feels his way: so much slower (px/s) */
@@ -60,7 +62,7 @@ export interface Pad extends Place { under: number; of?: number; /** it throws h
 /** `road`: the heads a low one throws him to, one after the other, and `down`, the ground at their end (the next low one's foot, or the door's bough); `up`: its own height over the floor, unset by its kind */
 export interface Flower extends Place { kind: 'low' | 'high' | 'old'; up?: number; road?: readonly Pad[]; down?: Place }
 /** a walk out and back along one road: the door it begins and ends at, its flowers in the order of the way out, where the lights sleep, who sleeps on the road, and how many lights are awake as he sets out */
-export interface HomeRow { id: string; door: Place; flowers: readonly Flower[]; bed: Place; asleep?: readonly Place[]; awake?: number; /** A DEAD END: a trunk, no tree to go to bed in; the flower at its end taken, he turns round, his jar still in his hand (`bed` is only where it ends) */ turns?: true }
+export interface HomeRow { id: string; door: Place; flowers: readonly Flower[]; bed: Place; asleep?: readonly Place[]; awake?: number; /** A DEAD END: a trunk, no tree to go to bed in; the flower at its end taken, he turns round, his jar still in his hand (`bed` is only where it ends) */ turns?: true; /** THE DARK HALF: it begins at `bed`, a great flower and no tree, on the way home, with these already taken; the light round him is spent, and up there only the flower under him and the next one glow */ dark?: { took: readonly number[] } }
 export type HomePhase = 'before' | 'out' | 'bed' | 'home' | 'done';
 export type HomeEvent = 'nods' | 'wakes' | 'last' | 'bed' | 'empty' | 'turns' | 'lit' | 'flies' | 'first' | 'lifts' | 'again' | 'lands' | 'throws' | 'misses' | 'down' | 'dark' | 'shut' | 'heals' | 'bumps' | 'home';
 
@@ -79,6 +81,8 @@ export interface HomeRun {
   /** and on its road: to which head he flies or on which he sits (-1: on to the ground), whether he sits, since when he has flicked (s), and how many beats he has made and missed */
   pad: number; sits: boolean; /** whose road he was let down from, and off which head: the ones after it bend down to him (-1 none) */ open: number; off: number; flick: number; to: Place; /** he has been thrown up by this head already */ caught: boolean; beats: number; missed: number;
   /** how often the dark has shut or he has fallen, out and home; how often in a row from the same light; how often he ran into somebody, was lifted; the shutting under way (s, NaN: not) */
+  /** how slow his flights are (1, or HOME.floats) */
+  slow: number;
   lost: [number, number]; again: number; bumps: number; lifts: number; shutT: number;
   /** held where he stumbled (s left), and over whom (-1 nobody): only once a time */
   held: number; over: number;
@@ -86,7 +90,7 @@ export interface HomeRun {
   firstT: number; firstTo: number; stood: number; mark: Place | null;
   t: number; bedT: number; homeAt: number;
 }
-export const newHome = (r: HomeRow): HomeRun => ({ phase: 'before', awake: r.awake ?? HOME.lights, nod: 0, taken: r.flowers.map(() => false), healed: [], bows: r.flowers.map(() => 0), breath: 1, last: -2, inLight: true, lift: -1, liftT: 0, from: r.door, pad: -1, sits: false, open: -1, off: -1, flick: 9, to: r.door, caught: false, beats: 0, missed: 0, lost: [0, 0], again: 0, bumps: 0, lifts: 0, shutT: NaN, held: 0, over: -1, firstT: NaN, firstTo: -1, stood: r.door.floor, mark: null, t: 0, bedT: 0, homeAt: NaN });
+export const newHome = (r: HomeRow): HomeRun => ({ phase: 'before', awake: r.dark ? 0 : r.awake ?? HOME.lights, nod: 0, taken: r.flowers.map((_, i) => !!r.dark?.took.includes(i)), healed: [], bows: r.flowers.map(() => 0), breath: 1, last: -2, inLight: true, lift: -1, liftT: 0, from: r.door, pad: -1, sits: false, open: -1, off: -1, flick: 9, to: r.door, caught: false, beats: 0, missed: 0, slow: r.dark ? HOME.floats : 1, lost: [0, 0], again: 0, bumps: 0, lifts: 0, shutT: NaN, held: 0, over: -1, firstT: NaN, firstTo: -1, stood: r.door.floor, mark: null, t: 0, bedT: 0, homeAt: NaN });
 
 export interface Hero { x: number; y: number; grounded: boolean }
 export const dirOf = (r: HomeRow): 1 | -1 => (r.bed.x > r.door.x ? 1 : -1);
@@ -135,9 +139,9 @@ export function lose(r: HomeRow, s: HomeRun, dark: boolean, say: (e: HomeEvent, 
   if (i >= 0) { s.again = 0; s.taken[i] = false; s.healed.push(i); say('heals', i); }
 }
 /** how long a throw takes (s) */
-export const flight = (s: Pick<HomeRun, 'from' | 'to' | 'pad'>): number => (s.to.x === s.from.x && s.pad >= 0 ? HOME.up2 : (s.pad === 0 ? HOME.lift : HOME.throw) + Math.abs(s.to.x - s.from.x) * HOME.perPx);
+export const flight = (s: Pick<HomeRun, 'from' | 'to' | 'pad' | 'slow'>): number => s.slow * (s.to.x === s.from.x && s.pad >= 0 ? HOME.up2 : (s.pad === 0 ? HOME.lift : HOME.throw) + Math.abs(s.to.x - s.from.x) * HOME.perPx);
 /** where he is now, thrown or sitting: over in an arc; on a head, down with it and up again */
-export function liftAt(s: Pick<HomeRun, 'from' | 'to' | 'pad' | 'sits' | 'liftT'>, easy: boolean): Place {
+export function liftAt(s: Pick<HomeRun, 'from' | 'to' | 'pad' | 'slow' | 'sits' | 'liftT'>, easy: boolean): Place {
   if (s.sits) return { x: s.to.x, floor: s.to.floor + bowOf(s, easy) };
   const u = Math.max(0, Math.min(1, s.liftT / flight(s))), high = s.to.x === s.from.x && s.pad >= 0 ? HOME.high2 : 60 + Math.abs(s.to.x - s.from.x) * 0.12;
   return { x: s.from.x + (s.to.x - s.from.x) * u, floor: s.from.floor + (s.to.floor - s.from.floor) * u - 4 * u * (1 - u) * high };
@@ -180,6 +184,7 @@ export const bends = (s: Pick<HomeRun, 'open' | 'off' | 'taken' | 'lift'>, i: nu
 export function stepHome(r: HomeRow, s: HomeRun, dt: number, h: Hero, easy: boolean, say: (e: HomeEvent, i: number) => void, flick = false): void {
   if (s.phase === 'done') return;
   const dir = dirOf(r), n = r.flowers.length;
+  if (s.phase === 'before' && r.dark) { if ((h.x - r.bed.x) * dir < -60) { s.phase = 'home'; s.last = n; say('empty', 0); } else return; }
   if (s.phase === 'before') { if ((h.x - r.door.x) * dir > 60) s.phase = 'out'; else return; }
   s.t += dt;
   s.held = Math.max(0, s.held - dt);

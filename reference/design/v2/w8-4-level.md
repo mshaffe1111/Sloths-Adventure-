@@ -22,6 +22,7 @@ Ruled 6:26 and 6:34 PM: two minutes is Matt's own rule; five stretches out, at m
 **Why the quiet place is worth its fifteen seconds:** it turns the dark half from a worry into a dream. A child who has just seen the three lights from above flies TO them. Whoever walks straight on loses only the look. And it pays for thrift in the one coin that is left: he sees more lights the more he left. (8-1's quiet place teaches the same thing: stand still in the light and something comes.)
 
 **The dark half needs care (the lead: a dream, not a worry).** His own flower always glows under him, and the next one opens before he has to choose. Three more things must stay true in it: the flower he flies to is always in the picture; a missed beat lets him down on a bough whose rim he can see; and a greedy child, who gets no lift, still has his breath of light on the low road, because the rule there is not to change.
+**Tried in gray** (`t-direct-68`, the toy's third choice, "The way home in the dark"; stills `reference/qa-reports/DIRECT-84/dark-*.jpg`). He floats a quarter slower there than in the first half. Played by scripts only.
 **No moths:** they belong to 8-5 now, and a thing that steals light would blur "you took it, so it is dark".
 
 ## The find

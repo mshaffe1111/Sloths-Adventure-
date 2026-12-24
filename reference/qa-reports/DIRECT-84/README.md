@@ -1,7 +1,7 @@
 # 8-4, home by the flowers he did not pick: gray toy (DIRECT-68, 12-24, fourth hash: after W8-PITCH-1 played it cold)
 
 Page: `python3 tools/testlink/build.py --toy w84`. Played by a thumb: `node tools/testlink/homeplay.mjs <out> --take low|high|all|none [--slow] [--held] [--only upright|sideways]`.
-Rule `src/game/homeFlowers.ts` (11 tests), piece `src/game/pieces/homeFlowersPiece.ts`, roads `src/game/direct/homeFlowersHarness.ts`. On only by the toy's own row (`Beat.homeFlowers`) and `DirectLayout.view`. Put back, he waits for a fresh thumb: DIRECT-59's `freshThumb.ts`, their commit ee7fe65a4, taken as it is.
+Rule `src/game/homeFlowers.ts` (12 tests), piece `src/game/pieces/homeFlowersPiece.ts`, roads `src/game/direct/homeFlowersHarness.ts`. On only by the toy's own row (`Beat.homeFlowers`) and `DirectLayout.view`. Put back, he waits for a fresh thumb: DIRECT-59's `freshThumb.ts`, their commit ee7fe65a4, taken as it is.
 
 ## Not fun yet, first
 1. **Thrift pays little time now.** With the first ride for everybody and the double throw, careful is home 1.5 to 4.7 s before greedy (it was 7 s and more). What he gets for thrift is two more rides, not a shorter way.
@@ -29,6 +29,15 @@ Rule `src/game/homeFlowers.ts` (11 tests), piece `src/game/pieces/homeFlowersPie
 | real touches, this build, one play each | 18.9 (upright, 0.3 s), 19.2 (sideways, 0.3 s) | 20.6 (upright, 0.3 s), 20.4 (upright, 0.5 s) |
 
 **One missed beat costs 0 to 1.7 s** (real engine, each of the fifteen missed in turn); no try lost.
+
+## The dark half of the way home (6:55 PM; the third choice on the switch: "The way home in the dark")
+Not part of the toy Matt plays; the first try at the level's second half. He starts on the great flower of the quiet place. The highs are taken and the middle low one, so it is a ride, a stretch of low road, a ride.
+- **Up there only two flowers glow:** the one under him, or the one he flies to, and the next, which opens out of a bud from a third of the way through his flight on. The light round him goes down to a glimmer, so that he is still seen.
+- **He floats:** every throw takes a quarter longer than in the toy. The beat's window is the same.
+- **A miss is the softest place in it:** he comes down on a lit bough, and the next flower bends to him. The low road is as it was.
+- Real touches, 0.3 s upright and sideways, 0.5 s upright: home each time, 10 beats, none missed, 0 tries lost, 22 s from the great flower to the door. A held thumb: not home.
+- **Not known: whether a small child finds it a dream or a worry.** Nobody has played it. It is dark, and quieter than anything else in the toy.
+- `dark-upright.jpg`, `dark-sideways.jpg`.
 
 ## A held thumb does not get him home
 Real engine, 60 s, the thumb leaning home and never lifted, with and without jump held: one try lost, no beat made, still 3760 px or more from the door. On the page, 30 s: not home, one try lost.
