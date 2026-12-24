@@ -6,7 +6,7 @@ My own reading of the code, 9:40 PM; DIRECT-65's list comes and is joined in her
 | # | Where | Who | OLD, word for word | Why it doesn't fit | NEW |
 |---|---|---|---|---|---|
 | 1 | the scene after him, `storyBosses.ts:141` | the Golem | The rune... is broken. The way up... is open. Behind... the rune... | nobody broke it, it itched | **The itch... is gone. The way up... is open. Behind... the itch...** |
-| 2 | the photograph, `storyMemories.ts:158` | narrator | Behind the broken rune there was a hollow in the stone. Inside it, wrapped in cloth, lay a single photograph. | the same | **Where it had itched was a hollow. In it, in cloth, a photograph.** |
+| 2 | the photograph, `storyMemories.ts:158` | narrator | Behind the broken rune there was a hollow in the stone. Inside it, wrapped in cloth, lay a single photograph. | the same | **Where it had itched, a hollow. Inside, wrapped in cloth, a photograph.** |
 | 3 | the tip before him, `storyBosses.ts:146` | tip | The Golem's rune glows before a smash. Dodge it, then punch the glowing rune on his chest. | he never smashes, nobody hits him | **He does what you did, only later. Do it, and be gone.** |
 | 4 | the chapter's hint, `storyChapters.ts:36` | card | Beat the guardian of World 7. | nobody beats him | **Meet the guardian of World 7.** |
 | 5 | the next boss, `storyBosses.ts:150` | Night-Wing Monarch | Good evening, little climber. They say you have beaten seven of us. I hoped you would take the long way, through the dreams. | one of the seven was scratched, not beaten | only one word: **They say you have met seven of us.** The rest stays |
