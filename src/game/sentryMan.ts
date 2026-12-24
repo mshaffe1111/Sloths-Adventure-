@@ -12,6 +12,9 @@ export const SENTRY = {
   walk: 190, late: 0.5, gap: 32, tight: 22, room: [66, 96],
   /** a knock is for the nearest this near, on the side Pokey faces (px) */
   knock: 95,
+  /** (ENG-W6LEAF) one whose feet the wind has blown clean snores while Pokey is this near him (px): then feet say nothing, and three of them were taken for awake (READ-1). Not from further off: who
+   *  walks at night the prints on the floor say, and nothing else */
+  naps: 240,
   /** a knock into the air this near before a sleeper: he stirs, so a child knows he is close (px; s). One without dust half opens an eye: he is the one to knock on. A z over a head is only for one who was knocked on, shivered, and sleeps on (READ-2, the lead) */
   close: 190, stirs: 0.7,
   /** the moss goes up and down (s); it goes up this long after the eyes open (s, ruled); a dusty one shivers (s); he nods off (s) */
@@ -96,6 +99,8 @@ export interface Man {
   stir: number;
   /** no dust on him, and stirred: one eye comes half open (0..1) */
   peeks: number; snores: boolean;
+  /** he snores as he sleeps, seen from near (0..1: `swept`, SENTRY.naps) */
+  naps?: number;
   /** he is this far off the floor (px): his shadow stays down */
   up?: number;
 }
@@ -167,6 +172,7 @@ export class Sentries {
   private one(m: Man, i: number, dt: number, him: { x: number; y: number }, say: (w: number, e: SentryEvent['what']) => void) {
     const go = (p: SentryPhase) => { m.phase = p; m.t = 0; }, was = m.t;
     m.t += dt; m.stir = Math.max(0, m.stir - dt); m.ears = Math.max(0, m.ears - dt); m.sneeze = Math.max(0, m.sneeze - dt); if (m.yawn && m.phase !== 'inside') m.yawn = Math.max(0, m.yawn - dt);
+    m.naps = Math.max(0, Math.min(1, (m.naps ?? 0) + (m.row.swept && m.phase === 'asleep' && Math.abs(him.x - m.x) < SENTRY.naps && Math.abs(him.y - m.y) < SENTRY.naps / 2 ? dt : -dt) * 4)); // (ENG-W6LEAF)
     const eyes = m.phase === 'opens' ? Math.min(1, m.t / 0.35) : m.phase === 'moss' || m.phase === 'awake' || m.phase === 'inside' || m.pit ? 1 : m.phase === 'nods' ? 1 - Math.min(1, m.t / SENTRY.nods) : 0;
     m.eyes = eyes; m.peeks = m.stir > 0 && !m.dust && m.phase === 'asleep' ? Math.sin((1 - m.stir / SENTRY.stirs) * Math.PI) : 0; m.down += (((m.looksDown || (!!m.peer && !m.goes)) && m.eyes > 0.5 ? 1 : 0) - m.down) * Math.min(1, dt * 9);
     m.moss = m.phase === 'moss' ? Math.sin(Math.max(0, Math.min(1, m.t / SENTRY.moss)) * Math.PI) ** 0.6 : 0;
