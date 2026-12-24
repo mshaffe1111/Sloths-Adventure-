@@ -1,6 +1,6 @@
 /**
- * pieces/sunPiece — THE LAST PATCH OF SUN AND ITS LEAVES on the piece hook (sunLeaves.ts has the rule; direct/lay.ts Beat.sun lays it; 8-1, a gray toy: ENG-W5T). A leaf in the light is a floor, one out of it is
- * none. It never hurts him: who falls is back at the flag, and the sun with him, waiting for his thumb. Names no stage.
+ * pieces/sunPiece — THE HILL'S SHADOW AND THE GREAT LEAVES on the piece hook (sunLeaves.ts has the rule; direct/lay.ts Beat.sun lays it; 8-1, a gray toy: ENG-W5T). A leaf in the light is a floor, one in the
+ * shadow is none. It never hurts him: who falls is back at his last tree, and the shadow with him, waiting for his thumb. Names no stage.
  */
 import { sound } from '../audio.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
@@ -11,18 +11,17 @@ export interface SunLaid { row: SunRow; ids: number[] }
 type Put = (box: { x: number; y: number; width: number; height: number }) => number;
 export const laySun = (row: SunRow, put: Put): SunLaid => ({ row, ids: row.leaves.map((l) => { const w = l.w ?? SUN.wide; return put({ x: l.x - w / 2, y: l.y, width: w, height: SUN.thick }); }) });
 
-export type SunWhat = 'petal' | 'sets off' | 'thrown' | 'leaps' | 'falls' | 'gone';
+export type SunWhat = 'petal' | 'tree' | 'leaps' | 'falls' | 'on' | 'up';
 export class SunPiece implements StagePiece {
   readonly kind = 'sun';
   readonly layers: readonly PieceLayer[] = ['world', 'front'];
   readonly sun: Sun;
   readonly log: Array<{ t: number; what: SunWhat; x: number; leaf?: number }> = [];
-  /** the petals in the air: from which leaf, since when */
-  readonly pops: Array<{ leaf: number; t: number }> = [];
+  /** the petals he has */
+  readonly has = new Set<number>();
   private plats: Platform[] = [];
   /** the leaf he stood on in the last step, or -1 */
   private stood = -1;
-  private flag = 0;
   constructor(private readonly laid: SunLaid, host: PieceHost) { this.sun = new Sun(laid.row); this.find(host); this.floors(); }
   private find(host: PieceHost): void { if (this.plats.length && host.platforms.includes(this.plats[0])) return; this.plats = this.laid.ids.map((id) => host.platforms.find((q) => q.id === id)!); }
   private floors(): void { this.plats.forEach((q, i) => { q.broken = !this.sun.holds(i); }); }
@@ -30,67 +29,57 @@ export class SunPiece implements StagePiece {
 
   step(dt: number, host: PieceHost): void {
     this.find(host);
-    const p = host.player, S = this.sun, on = p.grounded ? this.laid.ids.indexOf(host.standingOnId) : -1, thumb = !!host.steer || p.vy < -100, begun = S.on;
-    // BEHIND: he leaps off a leaf that folds
+    const p = host.player, S = this.sun, on = p.grounded ? this.laid.ids.indexOf(host.standingOnId) : -1, trees = S.row.trees;
+    // he leaps off a leaf that folds, and is flung up
     if (this.stood >= 0 && !p.grounded && p.vy < -200 && S.leaves[this.stood].is === 'folds') {
       const way = host.steer || (Math.abs(p.vx) > 60 ? Math.sign(p.vx) : 0);
       host.toss?.(SUN.leap.up, way ? way * SUN.leap.on : p.vx);
       sound.playBounce(); this.say('leaps', host, this.stood);
     }
-    const over = p.grounded || p.vy < -620 ? -1 : S.leaves.findIndex((l) => l.is === 'folds' && Math.abs(p.x - l.row.x) < (l.row.w ?? SUN.wide) / 2 + 6 && p.y <= l.row.y + 4 && p.y > l.row.y - 210), { opened } = S.step(dt, thumb, over);
-    if (S.on && !begun) this.say('sets off', host);
-    // IN FRONT: he comes down on one that has only just opened, or it opens as he goes by it
-    let thrown = on >= 0 && this.stood !== on && S.leaves[on].is === 'open' && S.leaves[on].t < SUN.fresh ? on : -1;
-    for (const i of opened) { const l = S.leaves[i].row, w = (l.w ?? SUN.wide) / 2 + 14; if (!p.grounded && p.vy > -40 && Math.abs(p.x - l.x) < w && p.y > l.y - 12 && p.y < l.y + SUN.early) { p.y = l.y; thrown = i; } }
-    if (thrown >= 0) { host.toss?.(SUN.throws); p.jumpsLeft = 1; sound.playBounce(); this.say('thrown', host, thrown); }
-    for (const i of opened) if (S.on) this.pops.push({ leaf: i, t: 0 });
-    for (const q of [...this.pops]) {
-      q.t += dt; const at = this.popAt(q);
-      if (Math.hypot(p.x - at.x, p.y - p.height / 2 - at.y) < SUN.petal.near) { this.say('petal', host, q.leaf); host.petal?.(at.x, at.y); } else if (q.t < SUN.petal.for) continue;
-      this.pops.splice(this.pops.indexOf(q), 1);
-    }
-    this.stood = thrown >= 0 ? -1 : on;
+    const over = p.grounded || p.vy < -620 ? -1 : S.leaves.findIndex((l) => l.is === 'folds' && Math.abs(p.x - l.row.x) < (l.row.w ?? SUN.wide) / 2 + 6 && p.y <= l.row.y + 4 && p.y > l.row.y - 210);
+    S.step(dt, !!host.steer || p.vy < -100, over);
+    trees.forEach((t, i) => { if (i > S.tree && p.grounded && Math.abs(p.x - t.x) < (t.w ?? 150) / 2 + 20 && Math.abs(p.y - t.y) < 8) { S.reach(i); this.say('tree', host, i); } });
+    if (on >= 0 && on !== this.stood) { const w = S.leaves[on].row.way, last = [...this.log].reverse().find((q) => q.what === 'on' || q.what === 'up' || q.what === 'tree' || q.what === 'falls'); if (w && last?.what !== w) this.say(w, host, on); }
+    S.leaves.forEach((l, i) => { if (!l.row.petal || this.has.has(i) || l.is === 'shut') return; if (Math.hypot(p.x - l.row.x, p.y - p.height / 2 - (l.row.y - 46)) < SUN.near) { this.has.add(i); this.say('petal', host, i); host.petal?.(l.row.x, l.row.y - 46); } });
+    this.stood = on;
     this.floors();
-    // the last flag he has stood by
-    this.laid.row.flags.forEach((f, i) => { if (i > this.flag && p.grounded && Math.abs(p.x - f.x) < 60 && Math.abs(p.y - f.y) < 8) this.flag = i; });
-    if (p.y > S.at.y + (this.laid.row.deep ?? 420)) { this.say('falls', host); this.back(); const f = this.laid.row.flags[this.flag]; host.setBack(f.x, f.y); }
-    if (S.done && this.log[this.log.length - 1]?.what !== 'gone' && !this.log.some((q) => q.what === 'gone')) this.say('gone', host);
-    // the view is the sun's: it holds the whole patch, and more of what comes than of what is gone
-    const r = S.r, ahead = 90;
-    host.frame({ x0: S.at.x - r - 24, x1: S.at.x + r + ahead, y0: S.at.y - 250, y1: S.at.y + 230, still: 'both' });
+    // under the lowest thing between his last tree and the next: gone
+    const from = trees[S.tree], to = trees[S.tree + 1] ?? from;
+    if (p.y > Math.max(from.y, to.y) + (S.row.deep ?? 330)) { this.say('falls', host); this.back(); host.setBack(from.x, from.y); }
+    // the view: him, more of what comes than of what is gone, and both ways, the low and the high
+    let top = Math.min(from.y, to.y), low = Math.max(from.y, to.y); for (const l of S.leaves) if (l.row.x > from.x - 60 && l.row.x < to.x + 60) { top = Math.min(top, l.row.y); low = Math.max(low, l.row.y); }
+    host.frame({ x0: p.x - 170, x1: p.x + 330, y0: Math.max(top - 130, p.y - 460), y1: Math.min(low + 90, p.y + 330), still: 'both' });
   }
-  popAt(q: { leaf: number; t: number }): { x: number; y: number } { const l = this.sun.row.leaves[q.leaf]; return { x: l.x, y: l.y - 14 - SUN.petal.up * q.t + (SUN.petal.g * q.t * q.t) / 2 }; }
-  private back(): void { this.pops.length = 0; this.sun.again(this.laid.row.flags[this.flag].s); this.stood = -1; this.floors(); }
+  private back(): void { this.sun.again(); this.stood = -1; this.floors(); }
   respawn(): void { this.back(); }
 
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost): void {
     const S = this.sun, v = host.view;
     if (layer === 'world') {
-      for (const l of S.leaves) {
+      S.leaves.forEach((l, i) => {
         const { x, y } = l.row, w = l.row.w ?? SUN.wide;
-        if (x + w < v.x || x - w > v.x + v.w) continue;
-        // (shut: rolled up, hanging; open: flat; just open: it overshoots; folding: it shivers and droops)
-        const k = l.is === 'bud' ? Math.max(0, 1 - l.t / 0.16) : l.is === 'open' ? Math.min(1, l.t / 0.12) : 1, shake = l.is === 'folds' ? Math.sin(l.t * 60) * 3 : 0, dip = l.is === 'folds' ? 10 * (l.t / SUN.droop) : 0;
+        if (x + w < v.x || x - w > v.x + v.w) return;
+        // (shut: rolled up, hanging; open: flat; folding: it shivers and droops)
+        const k = l.is === 'shut' ? Math.max(0, 1 - l.t / 0.16) : 1, shake = l.is === 'folds' ? Math.sin(l.t * 60) * 3 : 0, dip = l.is === 'folds' ? 10 * (l.t / SUN.droop) : 0;
         ctx.save();
         ctx.translate(x + shake, y);
         ctx.strokeStyle = '#4a4a55'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(0, 6); ctx.quadraticCurveTo(-10, 40, 0, 74); ctx.stroke();
         const half = 12 + (w / 2 - 12) * k, sag = (1 - k) * 34 + dip;
-        ctx.fillStyle = l.is === 'bud' ? '#5b5b69' : l.is === 'folds' ? '#a08a4e' : l.t < SUN.fresh ? '#fff3b8' : '#c9b66a';
+        ctx.fillStyle = l.is === 'shut' ? '#5b5b69' : l.is === 'folds' ? '#b98a3e' : '#d9c46c';
         ctx.beginPath(); ctx.moveTo(-half, sag); ctx.quadraticCurveTo(0, -4 - (1 - k) * 6, half, sag); ctx.quadraticCurveTo(half * 0.6, sag + 20, 0, 22 + (1 - k) * 20); ctx.quadraticCurveTo(-half * 0.6, sag + 20, -half, sag); ctx.fill();
         ctx.lineWidth = 2.5; ctx.strokeStyle = '#26262b'; ctx.stroke();
+        if (l.row.petal && !this.has.has(i) && l.is !== 'shut') { ctx.fillStyle = '#e8568a'; ctx.beginPath(); ctx.ellipse(0, -46 + Math.sin(host.t * 3 + i) * 4, 13, 9, 0.5, 0, 7); ctx.fill(); ctx.stroke(); }
         ctx.restore();
-      }
-      for (const q of this.pops) { const at = this.popAt(q); ctx.globalAlpha = Math.min(1, (SUN.petal.for - q.t) * 4); ctx.fillStyle = '#e8568a'; ctx.strokeStyle = '#26262b'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.ellipse(at.x, at.y, 13, 9, q.t * 5, 0, 7); ctx.fill(); ctx.stroke(); ctx.globalAlpha = 1; }
+      });
       return;
     }
-    // all is dusk but the patch
-    const r = S.r * (S.done ? 0 : 1), tall = SUN.tall * S.at.big;
+    // the shadow of the hill: all that is left of its edge, and under it. What is still in the sun is gold
+    const y0 = v.y - 20, y1 = v.y + v.h + 20, a = S.edge(y0), b = S.edge(y1), x0 = Math.min(a, b, v.x) - 20, x1 = Math.max(a, b, v.x + v.w) + 20;
     ctx.save();
-    ctx.fillStyle = 'rgba(44, 36, 82, 0.56)';
-    ctx.beginPath(); ctx.rect(v.x - 20, v.y - 20, v.w + 40, v.h + 40);
-    if (r > 1) ctx.ellipse(S.at.x, S.at.y, r, tall, 0, 0, Math.PI * 2, true);
-    ctx.fill('evenodd');
-    if (r > 1) { ctx.fillStyle = 'rgba(255, 214, 110, 0.20)'; ctx.beginPath(); ctx.ellipse(S.at.x, S.at.y, r, tall, 0, 0, Math.PI * 2); ctx.fill(); ctx.strokeStyle = 'rgba(255, 226, 140, 0.9)'; ctx.lineWidth = 4; ctx.stroke(); }
+    const shape = (side: number): void => { ctx.beginPath(); ctx.moveTo(side, y0); ctx.lineTo(a, y0); ctx.lineTo(b, y1); ctx.lineTo(side, y1); ctx.closePath(); };
+    ctx.fillStyle = 'rgba(255, 206, 96, 0.17)'; shape(x1); ctx.fill();
+    ctx.fillStyle = 'rgba(40, 32, 78, 0.58)'; shape(x0); ctx.fill();
+    ctx.strokeStyle = 'rgba(255, 226, 140, 0.95)'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(a, y0); ctx.lineTo(b, y1); ctx.stroke();
     ctx.restore();
   }
 }

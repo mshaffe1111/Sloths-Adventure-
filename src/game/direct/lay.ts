@@ -884,8 +884,8 @@ export interface Beat extends Omit<FeastBeat, 'cloths'>, Omit<RudeBeat, 'cloths'
   houses?: HouseRow[];
   /** (ENG-W6LIGHTS) THE TREE THAT WON'T GO TO BED (nightTree.ts), one screen, one a level. Checked: treeFaults (both ends, a gap on every storey, a hollow each and one for him, 40 px on the lowest phone) */
   nightTree?: NightTreeRow;
-  /** (ENG-W5T) THE LAST PATCH OF SUN and the great leaves that lie open in it (sunLeaves.ts), one a level; `petals` are the stage's own, in the air over them */
-  sun?: SunRow & { petals?: ReadonlyArray<{ x: number; y: number }> };
+  /** (ENG-W5T) THE HILL'S SHADOW that comes after him, and the great leaves that lie open in the sun (sunLeaves.ts), one a level */
+  sun?: SunRow;
   /** THE STONE SENTRIES (sentryMan.ts SentryRow; ENG-W7SENTRY): who sleeps where, how deep the dust on his feet is, who comes along. Checked: sentryFaults */
   sentries?: SentryRow[];
   /** WHOEVER WAKES COMES ALONG (heavyHall.ts HeavyRow; ENG-W7SENTRY): cracked tiles they are heavy on, a plate that wants two of them, a door that is a face. The floors, and the sand 90 px
@@ -1517,12 +1517,11 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     }
     if (b.golemBrow) golemBrows.push(layBrow(b.golemBrow, (p) => { const pl = { id: pid++, ...p } as Platform; platforms.push(pl); return pl; }));
     for (const q of b.pictures ?? []) pictures.push(layPicture(q, (p) => { const pl = { id: pid++, ...p } as Platform; platforms.push(pl); return pl; }));
-    // [ENG-W5T] the last patch of sun
+    // [ENG-W5T] the hill's shadow and the great leaves
     if (b.sun) {
       const bad = [...sunFaults(b.sun), ...(sun ? ['a second sun'] : [])];
       if (bad.length) throw new Error(`direct level ${config.id}: beat '${b.name}': ${bad.join('; ')}`);
       sun = laySun(b.sun, (p) => { platforms.push({ id: pid++, type: 'solid', art: 'kit', ...p } as Platform); return pid - 1; });
-      for (const q of b.sun.petals ?? []) pick({ type: 'flower', botanicalVariant: 'orchid', x: q.x, y: q.y, arc: true });
     }
     // [ENG-W6LIGHTS] the tree of night animals
     if (b.nightTree) {
