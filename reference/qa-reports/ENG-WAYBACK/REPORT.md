@@ -14,7 +14,7 @@ There is none. I had PUT him at x 3,122, 8 px inside a rock that begins at 3,130
 |---|---|
 | 6-7 as on main 406ed7d66 | **red, both settings, one place: x 5,416 to 5,568, y 1,500**, DIRECT-64's, which they walked into on the page |
 | 6-7 with DIRECT-64's plank, and with ENG-W6A's longer one | green, both settings |
-| Worlds 1 to 6, 8 to 10, layout 1, both settings | nothing named: 204 judged. NOT really asked: 1-1 (it needs its own arcs, without them its door is not reached) and any level whose door the plain check does not reach |
+| Worlds 1 to 6, 8 to 10, layout 1, both settings | nothing named: 204 judged. NOT asked: the boss rooms 4-D and 5-M (the plain check finds no floor under their start or their door), and 1-1 Normal in this run (it needs its own arcs; levels.test.ts judges it with them) |
 | World 7 on ENG-W6A's 7d6dd187e, all ten, both settings | green |
 | the old 7-1 (toy 7-51, before DIRECT-64 shut R's gully) | red, their pocket |
 
@@ -31,5 +31,8 @@ Named at first and no trap, each looked at: 5-9 (above); 7-1, 7-2 (no fall leads
 
 ## Checked
 - `wayBack.test.ts`, 9 tests; sixteen planted faults, each red. One holds it against the engine, a pit from 60 to 320 px deep, both settings: where he gets out in play it never says he is held; from 260 px down it always does.
-- The wide runs on this last code are going; what they say comes with the next commit.
+- **Every test file that asks the level check, 213 files, 2,468 tests, on World 7's tree (7d6dd187e with this): 14 red, and the very same 14 are red there without it** (stageQuality 4, validate 4, directLevel32, fallEnds, flowerReach, levels, stageModes, zones: World 7 against older tests).
+- **Live levels: 3,264 builds (16 layouts, both settings), before and after: only 6-7 differs, by its plank.** The check takes no longer (22.1 s before, 20.8 s after, over all levels but 6-7 and 6-8, twice).
+- `IN-ROCK.md`: the tests that stand him inside a rock, one by one.
+- NOT RUN: the rest of the suite, draw check (nothing drawn changed but 6-7's plank, which is ENG-W6A's).
 - This branch moves one live level, 6-7: it carries ENG-W6A's plank (their two files as in 7b221fdea).
