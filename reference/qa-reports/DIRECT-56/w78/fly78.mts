@@ -7,11 +7,14 @@ const { DIRECT_LEVELS } = await import(R + 'src/game/direct/registry.ts');
 const { TOWER78, layout78, towerRow, FLIGHTS, footOf } = await import(R + 'src/game/direct/level78.ts');
 const { setDifficulty } = await import(R + 'src/game/difficulty.ts');
 const { waysFaults } = await import(R + 'src/game/twoWays.ts');
+const { memStorage, withLocalStorage } = await import(R + 'src/game/saveFill.ts'), { keepThanks } = await import(R + 'src/game/friendThanked.ts');
+// (THANKED=1: he was thanked in 7-5, and his friend is awake at his door)
+const mem = memStorage(); if (process.env.THANKED) keepThanks(mem as never);
 const ID = '7-96', runs = Number(process.argv[2] ?? 20), ONE = process.argv[3];
 for (const s of ['normal', 'easy'] as const) console.log(s, 'faults', waysFaults(towerRow(s)));
 const HANDS: any = { sure: { wait: 0.05, x: 0, t: 0, half: 0, ahead: true }, ordinary: { wait: 0.35, x: 14, t: 0.06, half: 0.03 }, child: { wait: 0.9, x: 26, t: 0.12, half: 0.16 } };
 const rnd = (seed: number) => { let a = seed * 2654435761 >>> 0; return () => { a = (a + 0x6d2b79f5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
-function on<T>(easy: boolean, fn: () => T): T { const had = DIRECT_LEVELS[ID]; DIRECT_LEVELS[ID] = { id: ID, layouts: [{ normal: layout78('normal'), easy: layout78('easy') }] }; setDifficulty(easy ? 'easy' : 'normal'); try { return withFixtureConfig(threadFixtureLevel(ID), fn); } finally { setDifficulty('normal'); if (had) DIRECT_LEVELS[ID] = had; else delete DIRECT_LEVELS[ID]; } }
+function on<T>(easy: boolean, fn: () => T): T { const had = DIRECT_LEVELS[ID]; DIRECT_LEVELS[ID] = { id: ID, layouts: [{ normal: layout78('normal'), easy: layout78('easy') }] }; setDifficulty(easy ? 'easy' : 'normal'); try { return withLocalStorage(mem, () => withFixtureConfig(threadFixtureLevel(ID), fn)); } finally { setDifficulty('normal'); if (had) DIRECT_LEVELS[ID] = had; else delete DIRECT_LEVELS[ID]; } }
 const N = FLIGHTS.length;
 function climb(hand: string, seed: number, easy: boolean, cap = 400, wild = 0) {
   return on(easy, () => {

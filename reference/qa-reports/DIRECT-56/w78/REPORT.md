@@ -2,6 +2,10 @@
 
 **TAKE COMMITS, NEVER THIS BRANCH'S HEAD.** `t-direct-56` keeps my work; its newest tree is World 7's base with my reports, and that base does not hold 6-7's last cures yet. Merging the head would take them out again.
 
+## His friend remembers 7-5 (12-23, 10:16 PM ET)
+
+Commit `043a5efd037456291819e7a878915ceac8318e48`, on `7b49d351d` (it holds the storeys too). Whoever was thanked in 7-5 finds him awake, and he goes in with no knock (`THANKED=1` in `fly78.mts`). 40 plays each: all home both ways. Awake, nobody waits more than 1.2 s at the foot; asleep it is still 4.3 s, 4.8 on Easy. ENG-W6BASKET is shortening that.
+
 ## The foot and storeys 1 to 4 (12-23, about 10:10 PM ET)
 
 `src/game/direct/level78.ts`, commit `153667ae260c1ed94e681d025f16d199e1f9b269`, one file on `2571c5d95`. Not in the registry. Stills: `storeys-1-4-upright.jpg`, `storeys-1-4-sideways.jpg`. The hands: `fly78.mts` (`WILD=1` for the last two checks).
