@@ -189,7 +189,7 @@ export function drawCross(ctx: CanvasRenderingContext2D, g: CrossGame, cell: num
   });
   // (carried, he slides with what he stands on)
   const own = g.lane(h.y), along = own && h.state === 'in' && h.hop >= 1 ? slide(own) : 0;
-  const u = h.hop, x = h.fromX + (h.x - h.fromX) * u + along, y = h.fromY + (h.y - h.fromY) * u - Math.sin(u * Math.PI) * 0.22;
+  const lean = g.lean, u = h.hop, x = h.fromX + (h.x - h.fromX) * u + along + lean.x, y = h.fromY + (h.y - h.fromY) * u - Math.sin(u * Math.PI) * 0.22 + lean.y;
   if (h.state !== 'sit') {
     if (u < 1) { ctx.globalAlpha = 0.25; ctx.fillStyle = C.ink; ctx.beginPath(); ctx.ellipse(h.fromX + (h.x - h.fromX) * u, h.fromY + (h.y - h.fromY) * u + 0.34, 0.22, 0.09, 0, 0, TAU); ctx.fill(); ctx.globalAlpha = 1; }
     if (h.state === 'rub' && g.lane(h.y)?.water) {

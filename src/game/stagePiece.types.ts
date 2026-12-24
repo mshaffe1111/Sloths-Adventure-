@@ -78,6 +78,12 @@ export interface PieceHost {
    */
   frame(box: FocusBox): void;
   /**
+   * KEEP WHAT HE DOES OUT FROM UNDER THE DRAWN BUTTONS, this step (a room whose floor matters: he digs it, something comes up out of it). Upright the floor he is on, and a `frame`'s or `focus`'s foot, stand clear over
+   * the highest of them; sideways he and a `frame` are kept beside them: the whole view stands that much over to their side, the same whichever way he turns. Without the buttons, and in a boss arena (which has its
+   * own), nothing. Asked again every step it is wanted, as `focus` is; the view goes over to it and back slowly (engine.ts camFree)
+   */
+  clear(): void;
+  /**
    * THE CAMERA IS SHOWING SOMETHING this step (a giant's look back along its path, its head turned to him, its stamp): a moment to
    * watch. The guide keeps its asides and its chatter off the screen until it is over, as at any reveal, and says them after
    * (DotGuide.tsx hushReveal); a warning still comes. Asked again every step it lasts, as `focus` is
@@ -118,6 +124,8 @@ export interface PieceHost {
   waterHushed?(x: number): boolean;
   /** the root standing in the water at x shivers this step, `k` 0..1: something is under it (pieces/openWaterPiece.ts draws its roots). Unset: none does */
   waterShiver?(x: number, k: number): void;
+  /** the piece that brings a head home to a body waiting for it (twoBodies.ts HeadGiver). Unset, or null: none does */
+  headGiver?(): import('./twoBodies.ts').HeadGiver | null;
   /** (ENG-W6LEAF) the light named `id` on gray water goes where this piece says from now (OpenWaterPiece.drive); is the water at x lit now. Unset: no open water */
   waterLit?(x: number): boolean;
   /** [ENG-W6LIGHTS] the light of this name on the gray water goes here / is this far open from now (openWaterPiece.ts drive); null: by its own row. Unset: no water */
