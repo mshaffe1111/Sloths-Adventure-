@@ -42,7 +42,10 @@ export class SunHand {
       this.held = 0;
       const i = L.findIndex((l, n) => Math.abs(l.x - p.x) < this.leaf(n).half + 20 && Math.abs(l.y - p.y) < 6), t = S.row.trees.findIndex((q, n) => p.x > (n ? q.x - 100 : -1e9) && p.x < q.x + (q.w ?? 150) / 2 + 20 && Math.abs(q.y - p.y) < 6);
       const here = i >= 0 ? this.leaf(i) : t >= 0 ? this.bough(t) : null;
-      if (!here) return { right: true };
+      if (!here) { // on the ground under it all: on to the next bough, and up
+        const n = this.bough(Math.min(S.tree + 1, S.row.trees.length - 1)); if (p.y < n.y + 20 || Math.abs(p.x - n.x) > n.half + 10) return { right: true };
+        this.to = n; this.off = 0; this.held = 1; return { press: true, jump: true };
+      }
       if (here.tree === S.row.trees.length - 1) return { right: true };
       if (i >= 0) { this.way = L[i].way ?? this.way; this.flung = false; }
       if (here.tree >= 0 && !this.wasOn) { // which way? he looks, and that takes him a moment

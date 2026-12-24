@@ -51,7 +51,15 @@ test('a child who hops on his bough in the dark sees the sun again too (the piec
   const r = sunHop(); assert.ok(r.dark, 'every way was shut'); assert.ok(r.light, 'and opened again while he hopped');
 });
 test('every child gets home, whatever it chooses (the hands that were once stuck in the dark)', () => {
-  for (const [react, seed] of [[9, 5], [15, 9], [15, 1], [15, 10], [9, 1], [9, 2]] as const) { const q = sunPlay('all', react, 'new', seed, 240, true); assert.ok(q.home && q.still < 5, `${react} ${seed}: home ${q.home}, ${q.still.toFixed(0)} s with nothing to do`); }
+  for (const [react, seed, set] of [[9, 5, 'normal'], [15, 9, 'normal'], [15, 1, 'normal'], [15, 10, 'normal'], [9, 1, 'easy'], [15, 1, 'easy']] as const) { const q = sunPlay('all', react, 'new', seed, 240, true, set); assert.ok(q.home && q.still < 5, `${react} ${seed}: home ${q.home}, ${q.still.toFixed(0)} s with nothing to do`); }
+});
+test('the lesson costs nothing, whatever he does there; and Easy is easier, for every child', () => {
+  let normal = 0, easy = 0;
+  for (const react of [9, 15]) for (const style of ['new', 'on', 'up', 'read'] as const) for (const seed of [1, 2, 3]) {
+    const a = sunPlay('all', react, style, seed, 240, true), b = sunPlay('all', react, style, seed, 240, true, 'easy'), first = a.P.log.findIndex((q) => q.what === 'tree');
+    assert.ok(a.home && b.home, `${react} ${style} ${seed}`); assert.ok(!a.P.log.slice(0, first).some((q) => q.what === 'falls'), 'a try lost over the ground'); normal += a.falls; easy += b.falls;
+  }
+  assert.ok(easy < normal * 0.7, `easy ${easy}, normal ${normal}`);
 });
 test('a row that cannot be played is named', () => { assert.deepEqual(sunFaults(row), []); assert.equal(sunFaults({ ...row, trees: [row.trees[0]] }).length, 1); });
 test('the first fork twice: who looks loses nothing; who always goes low pays for it; who always goes up has no petals', () => {

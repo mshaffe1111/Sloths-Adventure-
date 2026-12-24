@@ -32,7 +32,7 @@ export const SUN = {
 } as const;
 /** a tree: its bough never folds. `edge`: at its bough's height the shadow's edge comes no farther than here before he is at this tree; `v`, `lean`: how it comes on from here. `trunk`: a great trunk stands before
  *  the sun: its shadow, so wide, goes so far ahead of the hill's, and between the two there is light once more: what it shut opens again */
-export interface SunTree { x: number; y: number; w?: number; edge: number; v?: number; lean?: number; trunk?: { ahead: number; wide: number }; /** the vine on the way on from here (laid by the level) */ vine?: { x: number; top: number; bottom: number } }
+export interface SunTree { x: number; y: number; w?: number; edge: number; v?: number; lean?: number; trunk?: { ahead: number; wide: number }; /** there is ground under the way on from here, at this height: who falls loses nothing */ ground?: number; /** the vine on the way on from here (laid by the level) */ vine?: { x: number; top: number; bottom: number } }
 export interface LeafRow { /** its middle, its top */ x: number; y: number; w?: number; way?: 'on' | 'up'; /** the tree whose question it is */ of?: number; petal?: true; /** the last ones: they stay open when the light is gone, and shut one after another */ kept?: true }
 export interface SunRow { /** the height the lean is counted from */ floor: number; trees: readonly SunTree[]; leaves: readonly LeafRow[]; /** he falls so far under the lowest thing by him, and is back at the last tree */ deep?: number }
 
@@ -81,7 +81,8 @@ export class Sun {
     const want = at.lean ?? SUN.lean, turn = Math.sign(want - this.lean) * Math.min(Math.abs(want - this.lean), 1.5 * dt);
     this.lean += turn; this.foot += turn * (this.row.floor - at.y);
     if (this.trunk && this.sweeps > 0) { const d = Math.min(this.sweeps, (SUN.sweep / SUN.looks) * dt); this.sweeps -= d; this.trunk = { ...this.trunk, ahead: this.trunk.ahead + d }; }
-    const mine = this.leaves.filter((l) => l.row.of === this.tree && (home !== 'vine' || (l.row.x > at.vine!.x && l.row.x < at.vine!.x + 260))), back = this.footAt(at, this.lean);
+    // (from a bough it is the first leaf of each way that counts: one far off that is open still is no way on)
+    const own = this.leaves.filter((l) => l.row.of === this.tree), mine = home === 'vine' ? own.filter((l) => l.row.x > at.vine!.x && l.row.x < at.vine!.x + 260) : own.filter((l) => l === own.find((q) => q.row.way === l.row.way && q.row.way)), back = this.footAt(at, this.lean);
     this.lost = home && next && mine.length && mine.every((l) => l.is === 'shut') && this.foot > back + 1 ? this.lost + dt : 0;
     if (this.lost > SUN.again.after) this.draws = true;
     if (this.draws) { this.foot = Math.max(back, this.foot - SUN.again.by * this.v * dt); if (this.foot <= back) { this.draws = false; this.lost = 0; this.stands = this.waitsFor(at); } }
