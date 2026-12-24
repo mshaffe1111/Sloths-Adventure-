@@ -147,7 +147,7 @@ export function build69(s: Setting): { layout: DirectLayout; marks: Marks69 } {
     b.rings!.push({ at: [at(rs[1], rs[2]), at(rs[3], rs[4])], up: 'spear', turn: 1.7 });
     shut(120, { lights: rs.map((r, i) => ({ x: mid(r), r: 100, id: `g${i}`, from: 'none' as const })) });
     b.fireflies = { guides: [{ x0: a[1] - 120, stops: [...rs.map((r, i) => ({ x: mid(r), y: Y(150), light: `g${i}` })), { x: x + 70, y: Y(190) }] }] }; }
-  { const [a, c] = ground([190, 66], [150, 140]); flag(a[0] + 50, 66); petal(c[0] + 80, 140); }
+  { const [a, c] = ground([190, 66], [150, 140]); flag(a[0] + 30, 66); petal(c[0] + 80, 140); }
 
   // 6b OLD FRIENDS: he hears it creak, and this time he knows what is under it. Then somebody's wall
   beat('6b old friends');
