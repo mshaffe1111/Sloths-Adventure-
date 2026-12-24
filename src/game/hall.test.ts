@@ -11,7 +11,7 @@ import { GameEngine } from './engine.ts';
 import { chairToy } from './direct/chairsToy.ts';
 import { HALL1, HALL1_TOY, hall1ToyLayout, HALL2, HALL2_TOY, hall2ToyLayout, HALL4, HALL4_TOY, hall4ToyLayout, LEVEL_79_TOY, hallsToyLayout, HALL3, HALL3_TOY, hall3ToyLayout, HALL6, HALL6_TOY, hall6ToyLayout, HALL7, HALL7_TOY, hall7ToyLayout, HALL8, HALL8_TOY, hall8ToyLayout, PLACE } from './direct/hallHarness.ts';
 import { shaft } from './hallPalm.ts';
-import { HALL, colAt, dotsOf, hallFaults, hisPiece, hisWay, hopOf, left, walkRun, wayAt, wayOut, wide, would, type HallLaid, type HallRow, type HallRun, type Piece } from './hall.ts';
+import { HALL, colAt, dotsOf, newHall, placeKey, stepHall, hallFaults, hisPiece, hisWay, hopOf, left, walkRun, wayAt, wayOut, wide, would, type HallLaid, type HallRow, type HallRun, type Piece } from './hall.ts';
 import type { HallPiece } from './pieces/hallPiece.ts';
 import type { RealPlay } from './realPlay.ts';
 
@@ -207,6 +207,39 @@ test('no pixel where a piece never goes: in every hall, on the first piece he co
   }
   console.log(`  ${n} places, the longest till it goes ${most.toFixed(1)} s`);
   assert.ok(most < 6, `${most}`);
+});
+
+test('and no pixel of any piece, in any place a hall can come to: he walks on to it from the left and from the right, stands, and it goes, right or wrong', () => {
+  const dt = 1 / 30, by = Number(process.env.HALL_PX ?? 1);
+  let stands = 0, places = 0, most = 0;
+  for (const [hall, row] of [[2, HALL2], [3, HALL3], [4, HALL4], [6, HALL6], [7, HALL7], [8, HALL8]] as const) {
+    let r: HallRow = row;
+    const s0 = newHall(r, r.in[0] < 0 ? -60 : wide(r) + 60), seen = new Set<string>(), todo: Array<{ at: Array<[number, number]>; g: number; x: number }> = [{ at: s0.pieces.map((q) => [q.c, q.g]), g: r.in[1], x: r.in[0] < 0 ? 5 : wide(r) - 5 }];
+    for (let i = 0; i < todo.length; i++) {
+      const { at, g, x: x0 } = todo[i];
+      // (a floor that shuts where a piece went down from it)
+      if (row.lid) r = { ...row, solid: [...row.solid, ...s0.pieces.filter((q, k) => at[k][1] !== q.g).map((q) => [q.c, q.g] as const)] };
+      const ps = s0.pieces.map((q, k) => ({ ...q, c: at[k][0], g: at[k][1] })), [a, b] = walkRun(r, ps, g, x0), key = `${placeKey(ps, g)} ${a}`;
+      if (seen.has(key)) continue;
+      seen.add(key); places++;
+      for (const q of ps) if (q.g === g && q.c >= a && q.c < b) {
+        const w = would(r, ps, q), go = w.kind === 'down' ? 1 : w.kind === 'up' ? -1 : 0;
+        if (go) todo.push({ at: ps.map((o) => [o.c, w.ps.some((u) => u.id === o.id) ? o.g + go : o.g]), g: g + go, x: left(q.c) + HALL.piece / 2 });
+        // (he slows down as he stops, as he does: with a dead stop every one of the three found his place to the pixel, and the fault was not to be seen)
+        for (const side of [-1, 1] as const) for (let o = 3; o <= HALL.piece - 3; o += by) {
+          const s = newHall(r, x0), to = left(q.c) + o, far = side < 0 ? (q.c > a ? left(q.c) - 100 : left(q.c) + 6) : q.c < b - 1 ? left(q.c) + HALL.piece + 100 : left(q.c) + HALL.piece - 6;
+          s.g = g; s.met = Infinity; s.first = null; let x = far;
+          s.pieces.forEach((u, k) => { u.c = at[k][0]; u.g = at[k][1]; u.y = 0; });
+          s.three.forEach((z, k) => { z.x = Math.max(left(a) - 10, Math.min(left(b - 1) + HALL.piece + 10, far + side * 32 * (k + 1))); z.wait = 0; });
+          while (!s.ride && s.t < 9) { const m = to - x, moves = Math.abs(m) > 0.5; if (moves) x += Math.sign(m) * Math.min(Math.min(285, Math.max(24, Math.abs(m) * 7)) * dt, Math.abs(m)); stepHall(r, s, dt, { x, stands: true, moves, hops: false }); }
+          assert.ok(s.ride, `hall ${hall}, ${placeKey(ps, g)}: he stands ${o} px in on column ${q.c}, from ${side < 0 ? 'the left' : 'the right'}, and nothing goes; the three at ${s.three.map((z) => z.x.toFixed(0))}, the piece from ${left(q.c)}`);
+          stands++; most = Math.max(most, s.t);
+        }
+      }
+    }
+  }
+  console.log(`  ${stands} stands on the pieces of ${places} places; the longest till it goes ${most.toFixed(1)} s`);
+  assert.ok(places >= 27 && most < 4, `${places}, ${most}`);
 });
 
 test('he walks on while one goes round: they fall in behind him as ever', () => {
