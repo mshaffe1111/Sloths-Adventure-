@@ -38,6 +38,8 @@ export const TROOP = {
   keeps: 0.35,
   /** a monkey that has just let go does not catch him again for this long (s) */
   after: 0.45,
+  /** this far under the bough a climb began on he is lost, and set back (px) */
+  lost: 330,
   /** the other troop: it has him this long (s) before it throws him back, and he is this long in the air (s) */
   gloats: 0.62, backIn: 0.6,
 } as const;
@@ -53,12 +55,14 @@ export interface MonkeyRow { x: number; y: number;
   back?: true;
   /** it scoops him off the ground */
   first?: true;
+  /** (with `first`) lost from here on, he is set down again here, at once: nothing to fall through and nothing to walk back (his x and feet) */
+  home?: { x: number; y: number };
   /** it doesn't hang and doesn't catch: an old one sits on the bough whose top is `y`, `w` to either side, and waves him in there */
   sits?: number }
 /** who it may throw him on to: rows of the troop (unset: the next one) */
 export const onward = (rows: readonly MonkeyRow[], i: number): number[] => (rows[i].to ?? [1]).map((k) => i + k).filter((k) => k < rows.length);
-/** `words`: a toy's own, at a place, till he has got as far as that monkey */
-export interface TroopRow { monkeys: MonkeyRow[]; words?: Array<{ x: number; y: number; text: string; till: number }> }
+/** `words`: a toy's own few, over the monkey who has him then */
+export interface TroopRow { monkeys: MonkeyRow[]; words?: Array<{ at: number; text: string }> }
 export interface Fly { x: number; y: number; vx: number; vy: number }
 
 /** the lean `s` from now, his thumb as it is */
