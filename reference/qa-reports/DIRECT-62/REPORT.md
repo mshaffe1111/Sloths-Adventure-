@@ -4,6 +4,8 @@
 since then two cures are in, and three are missing before its one hash.
 
 ### What is left for 7-7's one hash, in this order
+0. **11:53 PM: finds 1 to 3 are BUILT: e82605757b05e2e21de863b86f855a1803b8f70d on t-eng-w6herd, on 0b9837640, so WITHOUT my c77d1eb54 (find 4). NOT joined here yet; begin with that merge** (both of us changed rollerPiece.ts, near each other). Find 5 is in it too
+   (the curtain draws aside with the hand). The headless camera stands still, so a test that goes "out by the door" has to set the picture as well: `unseen` in roller.test.ts. By their word 127 tests green; not run there: the draw check, Easy on the page; nobody has heard the sounds.
 1. **ENG-W6HERD's finds 1 to 3** of READ-1's cold reading (t-read-1 42753aa4f, `READ-1/heavy-7-7/README.md`), to be built on my c77d1eb54295fde9a5325960e1b1b89e50eed5ea, red tests first; their own time was 45 minutes:
    - 1, the worst: THE GIANT WITH NOBODY TO HOLD. Left behind in his hollow under the slope, the little one sits up and looks after Pokey; before the giant without him, its open hand points back up the slope and its eyes go that way. No words.
    - 2: THE HAND takes him from wherever Pokey stands on his own side (today a strip 37 px wide), palm or floor; whoever is in its way is eased off to the left.
