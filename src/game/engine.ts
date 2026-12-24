@@ -71,7 +71,7 @@ import { setHeroCoat, setJarHero } from './heroSprite.ts';
 import { generateStage, GeneratedStage } from './stageGenerator.ts';
 import { coachTaught, coachWanted, firstJumpSpot, TouchCoach, type CoachStep } from './touchCoach.ts';
 import { controlStyle } from './controlPrefs.ts';
-import { ropesToTeach, lessonPickedAt, cardSafe, DONE_LESSONS, GOAL_LESSONS, HARMLESS_LESSONS, lessonDone, lessonInputMode, lessonsOn, lessonsSeen, lessonStale, markLessonSeen, pickLesson, setLessonLookTip, type LessonId } from './lessons.ts';
+import { LESSON_IDS, ropesToTeach, lessonPickedAt, cardSafe, DONE_LESSONS, GOAL_LESSONS, HARMLESS_LESSONS, lessonDone, lessonInputMode, lessonsOn, lessonMoment, lessonsSeen, lessonStale, markLessonSeen, pickLesson, setLessonLookTip, type LessonId } from './lessons.ts';
 import { rockAt } from './rockfall.ts';
 import { gameSpeed, startingLives } from './assist.ts';
 import { ASSIST, DOUBLE_RISE, JUMP_RISE, EDGE, FORGIVE, LEAN_SPEED, LET_GO, PHYS, airCarry, pushTo, airTakeOff, blockBeside, lipHasRoom, secondJumpV, canGrabSwing, easeAssist, inSweetSpot, knockDir, newAirDrive, releaseCall, RELEASE, swingGrab, swingLanding, SWING_LAND, swingStep, swingSetup, timedLaunch, vineAmp, vineAngle, WALL_H, type SwingState, STAND_SIDE, HERO_WIDTH, SIM_DTS, DOWN_SECS } from './physics.ts';
@@ -4328,7 +4328,7 @@ export class GameEngine {
       const feet = this.w5?.rooms ? p.y : p.y + p.height;
       if (this.momentAt.size < this.moments.length) for (const m of this.moments) if (!this.momentAt.has(m)) this.momentAt.set(m, { x: p.x, y: p.y, t: this.gameTime });
       if ((!p.swim || p.swim.open) && !this.arriving) for (const h of this.proto.hints) if (h.after !== undefined && !h.shown) waitStep(h, p.x, feet, dt); // ENG-W5T
-      const due = (p.swim && !p.swim.open) || this.arriving ? [] : this.proto.hints.filter((h) => !(h.shown || p.x < h.x || (h.belowY !== undefined && (p.y < h.belowY || !p.grounded)) || (h.aboveY !== undefined && p.y > h.aboveY) || (h.beforeX !== undefined && p.x > h.beforeX) || (h.band !== undefined && (feet < h.band[0] || feet > h.band[1])) || (h.on !== undefined && !this.moments.includes(h.on)) || !waitDue(h, this.moments) || !mayBeSaid(h, this.speakers(), p.x, { x0: this.camera.x, x1: this.camera.x + this.camera.viewportWidth, y0: this.camera.y, y1: this.camera.y + this.camera.viewportHeight })));
+      const due = (p.swim && !p.swim.open) || this.arriving ? [] : this.proto.hints.filter((h) => !(h.shown || (this.lessonWaiting && h.unless === lessonMoment(this.lessonWaiting.id)) || p.x < h.x || (h.belowY !== undefined && (p.y < h.belowY || !p.grounded)) || (h.aboveY !== undefined && p.y > h.aboveY) || (h.beforeX !== undefined && p.x > h.beforeX) || (h.band !== undefined && (feet < h.band[0] || feet > h.band[1])) || (h.on !== undefined && !this.moments.includes(h.on)) || !waitDue(h, this.moments) || !mayBeSaid(h, this.speakers(), p.x, { x0: this.camera.x, x1: this.camera.x + this.camera.viewportWidth, y0: this.camera.y, y1: this.camera.y + this.camera.viewportHeight })));
       for (const h of due) {
         h.shown = true;
         // (but never one that waits on a moment: he is past both spots as it comes, and each is about that moment, said in turn. 5-4's end:
@@ -4354,7 +4354,11 @@ export class GameEngine {
           const by = h.story && h.story !== 'Dot' && (h.story === 'Flicker' || dotOffBy(this.currentStage, p.x)) ? { who: h.story } : undefined;
           this.guide(said, TIP_SAY_S, h.thing || by ? { ...o, ...(h.thing ? { thing: h.thing } : {}), ...by } : o);
         }
-        if (h.unless !== undefined) this.waitSaid.push({ unless: h.unless, text: said });
+        if (h.unless !== undefined) {
+          this.waitSaid.push({ unless: h.unless, text: said });
+          // (it said what a lesson says: that lesson is not taught on top of it, this run)
+          for (const id of LESSON_IDS) if (h.unless === lessonMoment(id)) (this.lessonSeen ??= lessonsSeen()).add(id);
+        }
         if (h.passX !== undefined) this.passTips.push({ x: h.passX, text: said });
         // (on a tower, a rolled tip's moment is its section's storeys (StageHint.band): once he stands on the ground past them, below its
         // band going down or above it going up, it goes, up or waiting. R-165.664, 3-1 seed 7: 'Then drop!' held the bubble at the first
@@ -9364,6 +9368,9 @@ export class GameEngine {
     this.lessonAt = this.gameTime;
     this.lessonLast = id;
     this.callbacks.onLesson?.(id, thingX);
+    // (a level's own line that says the same waits on it: Say.unless 'lesson:crumble', 7-1's tiles, DIRECT-64)
+    const m = lessonMoment(id);
+    if (this.proto?.hints?.some((h) => h.unless === m || h.on === m) && !this.moments.includes(m)) this.moments.push(m);
   }
 
   /** what Dot's guide needs to see, filled into `out` in place (nothing is allocated: it runs every frame) */
@@ -11688,7 +11695,9 @@ export class GameEngine {
     ctx.textAlign = 'center';
     // (a boss fight is zoomed out to show both fighters: the words grow back to a readable size on the phone, QA gate)
     // (World 5's words, a tray knocked away or a cake eaten, are as large as upright on a short landscape screen too: cardScale)
-    const fs = this.boss && !this.boss.defeated && this.zoom < 1 ? Math.round(Math.max(15, (15 / this.zoom) * 0.85)) : this.w5 ? Math.round(15 * cardScale(this.zoom)) : 15;
+    // (and where the view has opened, a room seen whole, a word is as large on the phone as in the level's usual view: 7-1's last words at its door, DIRECT-64)
+    const open = this.roomUsual / this.zoom > 1.03 ? this.roomUsual / this.zoom : 1;
+    const fs = this.boss && !this.boss.defeated && this.zoom < 1 ? Math.round(Math.max(15, (15 / this.zoom) * 0.85)) : Math.round(15 * Math.max(this.w5 ? cardScale(this.zoom) : 1, Math.min(2, open)));
     ctx.font = `bold ${fs}px ${FONT_UI}`;
     ctx.lineJoin = 'round';
     const cam = this.camera;
@@ -11703,9 +11712,10 @@ export class GameEngine {
     for (const ft of this.floatingTexts) {
       const half = ctx.measureText(ft.text).width / 2 + 6;
       const x0 = cam.x + half, x1 = cam.x + cam.viewportWidth - half;
-      // (words that keep off a thing stand over it where the view has clear air there, else beside it, where they were first drawn)
+      // (words that keep off a thing stand over it where the view has clear air there, else beside it, where they were first drawn. In an opened view on the side with more
+      //  room: with less, the picture still moving pushed them back over the door)
       const off = ft.off;
-      if (off) off.side ??= off.top - cam.y > cam.viewportHeight / 4 ? 0 : off.x0 - half >= x0 ? -1 : off.x1 + half <= x1 ? 1 : 0;
+      if (off) off.side ??= off.top - cam.y > cam.viewportHeight / 4 ? 0 : off.x0 - half >= x0 && (open === 1 || off.x0 - x0 >= x1 - off.x1) ? -1 : off.x1 + half <= x1 ? 1 : off.x0 - half >= x0 ? -1 : 0;
       const at = !off ? ft.x : off.side ? (off.side < 0 ? off.x0 - half : off.x1 + half) : (off.x0 + off.x1) / 2;
       const x = x0 > x1 ? cam.x + cam.viewportWidth / 2 : Math.max(x0, Math.min(x1, at));
       let y = Math.max(cam.y + 22, Math.min(cam.y + cam.viewportHeight - 8, off?.side === 0 ? Math.min(ft.y, off.top - 8) : ft.y));
