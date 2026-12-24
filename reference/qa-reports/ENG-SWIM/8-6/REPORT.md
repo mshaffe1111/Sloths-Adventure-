@@ -5,7 +5,7 @@ Pictures: `whole-upright.webp`, `whole-sideways.webp`, `parachute.jpg`. Numbers:
 
 ## Not fun yet
 1. **No real thumb has flown the whole of it.** W8-PITCH-2 played the first look (six waves). Everything after that is my hands made of numbers, by real touches.
-2. **The last fall is still the one place that can bore:** who misses it leaps, sails about 3 s and only then may try again. A slow hand alone loses 1.5 tries there, in one run on the page three in a row.
+2. **The last fall is still the one place that can bore:** who misses it leaps, sails about 3 s and only then may try again. A slow hand alone loses 1.5 tries there; in the last run on the page two in a row.
 3. **From wave 9 on the big shadow does the thinking.** Who follows it misses nothing, as the pitch asks. Whether that is a wonder or a relief only a person can say.
 4. **The slide is slow.** Too early costs no try now, but he creeps up the hill for a second or two and starts again from a stand.
 5. No sound of its own: the snap, the leaves and the thump are borrowed.
