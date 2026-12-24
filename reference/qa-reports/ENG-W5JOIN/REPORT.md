@@ -290,8 +290,6 @@ With ENG-W5D; the test is not to be loosened.
 | c0f8c3eef | ENG-BOTS2's view of Dot's flights | nothing moved |
 | 6fbfa2140 | DIRECT-58's 5-8 5e2931f05 (clash in w5Play drawDrift: the moon's posts in, the old petals and spiders stay out) | only 5-8 |
 | 59bb735ce | DIRECT-58's 4-9 petals 84b487c76 | only 4-9, its petals |
-| 848a662a7 | DIRECT-58's 2f2e03e4e (5-8's light by the door), hand 1.1, the butlers' swings on silk aef955759 ddcdf57c0; five test files ask the played stages, 8-4 in them | nothing moved |
-| 8eed7c84d | ENG-STEPFOOT's cart camera ad5a78e43 | nothing moved |
 
 ## J7.1: `1e98c9f6942d09bb6448e080625ad0e476ec8283`
 **What is in it, on J7:** 5-5 0ea1d80d5, 5-6 507304ec2, 5-7 3f1e67360, 5-8 8b650b261, 5-9 8eefa1f70; ENG-W5D's df3418c8e (no card over a live danger) and 46afd8456 (the door's words); ENG-LIGHT's

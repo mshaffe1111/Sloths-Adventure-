@@ -1,5 +1,0 @@
-69 6-9 upright {"frames":2716,"W":27336,"H":1500,"tall":false,"canvas":[780,1688]}
-43 4-3 upright {"frames":2106,"W":21000,"H":2000,"tall":false,"canvas":[780,1688]}
-upright 69 6-9 x1: middle 40.6 p95 62.2 worst 133.7 ms (2724 frames, every one drawn at 780x1688@q0) | over 33.4: 2018 | over 50: 592 | over 85: 18 at x1015,y1304 91.3; x1348,y1360 93.2; x1357,y1360 86.1; x3153,y972 110.4; x4236,y1360 94.5; x5281,y1210 133.7; x7029,y1360 88.5; x7228,y854 95.2 | to 69: 1.000x middle, 1.000x p95
-upright 43 4-3 x1: middle 25.4 p95 46.6 worst 68.4 ms (2724 frames, every one drawn at 780x1688@q0) | over 33.4: 568 | over 50: 107 | over 85: 0 | to 69: 0.626x middle, 0.749x p95
-EXIT 0
