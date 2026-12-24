@@ -12,7 +12,7 @@ import { drawHeroSloth } from '../vectorArt.ts';
 import { drawLitWord, warmLitWords } from '../litWordArt.ts';
 import { LIT, wordLit } from '../litWord.ts';
 import { breathNow } from '../faceStone.ts';
-import { CATCH, lookNow, NAP, napNow, napTime, NOSE, noseNow, STIR, givesNow, LEAN, leanBreath, leanFace, newRollerRun, rollerLook, solidNow, stepRoller, inHollow, lies, onMoss, runView, slopeAt, type Around, type RollerEvent, type RollerLaid, type RollerRun, type RollerStone } from '../roller.ts';
+import { CATCH, lookNow, NAP, napNow, napTime, NOSE, noseNow, STIR, givesNow, LEAN, leanBreath, leanFace, newRollerRun, rollerLook, solidNow, stepRoller, inHollow, lies, onMoss, runView, SHORT, slopeAt, type Around, type RollerEvent, type RollerLaid, type RollerRun, type RollerStone } from '../roller.ts';
 import { drawGate, drawHollow, drawRim, drawSigh, drawMoss, drawRoller, drawSlip, drawSlope, drawVine, drawWorn } from '../rollerArt.ts';
 
 /** half his body, as the walls hold him (engine.ts) */
@@ -41,6 +41,8 @@ export class RollerPiece implements StagePiece {
   readonly waits: number[] = [];
   /** rooms with edges: the stone that lies in a new place, not judged yet */
   private readonly due: Array<Live | undefined> = [];
+  /** how often it has laughed at him in each room, since he came in */
+  readonly laughed: number[] = [];
   /** how long he has stood out of each room, by the door he came in (s) */
   private readonly outside: number[] = [];
   /** the arms at the end of a row */
@@ -162,7 +164,8 @@ export class RollerPiece implements StagePiece {
       else if (E && r.phase === 'bed' && p.y > r.y + 8 && p.y - p.height < r.y + s.size && p.x + HALF > r.x && p.x - HALF < r.x + s.size) p.x = p.x < r.x + s.size / 2 ? r.x - HALF : r.x + s.size + HALF;
       // (it lies somewhere else now, however it came to rest there: the room is judged once all lie still)
       if (E?.keeps && was !== 'sleep' && r.phase === 'sleep' && (Math.abs(r.x - r.last.x) > 2 || Math.abs(r.y + s.size - r.last.floor) > 2)) this.due[q.row] = q;
-      if (E && ev === 'laugh') this.stir[q.row].wrong++;
+      if (E && ev === 'wake') r.short = this.laughed[q.row] > 0;
+      if (E && ev === 'laugh') { this.stir[q.row].wrong++; if (r.short !== undefined) this.laughed[q.row] = (this.laughed[q.row] ?? 0) + 1; }
       if (E && ev === 'lean') for (const z of all) if (z !== q && z.r.lost > 0) z.r.lost = 0;
       if (!ev) continue;
       this.log.push({ t: host.t, id: s.id, what: ev, ...(ev === 'let' || ev === 'go' ? { s: ev === 'go' ? r.breath : t } : {}) });
@@ -177,7 +180,7 @@ export class RollerPiece implements StagePiece {
       const all = this.stones.filter((z) => z.row === i), E = this.rows[i].edges!;
       if (!all.every((z) => z.r.phase === 'sleep')) return;
       this.due[i] = undefined;
-      if (!E.keeps!.includes(lies(E, all))) { q.r.lost = breathNow(host.easy); q.r.hold = 0; }
+      if (!E.keeps!.includes(lies(E, all))) { q.r.lost = breathNow(host.easy) * (this.laughed[i] > 0 ? SHORT.after : 1); q.r.hold = 0; }
     });
     // (nor through a wall that stands: over the hole at its foot the landing help set him 4 px into it, and he walked out of the room)
     for (const [i, l] of this.rows.entries()) if (l.edges && l.gate && this.ways[i].k < 1) { const end = l.gate.x - HALF; if (this.last <= end + 1 && p.x > end && p.x < end + 60 && p.y > l.gate.floor - l.gate.h) { p.x = end; p.vx = Math.min(p.vx, 0); } }
@@ -210,6 +213,7 @@ export class RollerPiece implements StagePiece {
     this.rows.forEach((l, i) => {
       this.outside[i] = l.edges && p.x < l.edges.bounds[0] - LEAVES ? (this.outside[i] ?? 0) + dt : 0;
       if (!l.edges || this.ways[i].t || this.ways[i].k || this.outside[i] < breathNow(host.easy)) return;
+      this.laughed[i] = 0; // (in again, the room is new to him: the first laugh is whole)
       const all = this.stones.filter((q) => q.row === i);
       if (all.every((q) => q.r.phase === 'sleep') && all.some((q) => Math.abs(q.r.x - q.s.x) > 2 || Math.abs(q.r.y + q.s.size - q.s.floor) > 2)) this.again(all, host.t);
     });
@@ -270,7 +274,7 @@ export class RollerPiece implements StagePiece {
   }
   /** these wake, laugh and go back to where they first lay */
   private again(all: readonly Live[], t: number) {
-    for (const { s, r } of all) if (r.phase !== 'wake' && r.phase !== 'laugh' && r.phase !== 'home') { Object.assign(r, { last: { x: s.x, floor: s.floor }, phase: 'wake', t: 0, v: 0, vy: 0, lost: NaN, loose: false }); this.log.push({ t, id: s.id, what: 'wake' }); }
+    for (const { s, r } of all) if (r.phase !== 'wake' && r.phase !== 'laugh' && r.phase !== 'home') { Object.assign(r, { last: { x: s.x, floor: s.floor }, phase: 'wake', short: undefined, t: 0, v: 0, vy: 0, lost: NaN, loose: false }); this.log.push({ t, id: s.id, what: 'wake' }); }
   }
 
   draw(ctx: CanvasRenderingContext2D, _layer: PieceLayer, host: PieceHost) {

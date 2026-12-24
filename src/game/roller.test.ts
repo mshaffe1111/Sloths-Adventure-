@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import './headlessDom.ts';
 import { DT, type Pad, type RealPlay } from './realPlay.ts';
 import { CATCH_ROOMS, catchToyLayout, LEAN_ROW as T, leanToyLayout, roomX } from './direct/leanHarness.ts';
-import { CATCH, EDGE, LEAN, lies, lookNow, NAP, napNow, napTime, NOSE, noseNow, STIR, slopeAt, givesNow, leanBreath, leanFace, newRollerRun, rollerFaults, rollerLook, runView, type RollerRow } from './roller.ts';
+import { CATCH, EDGE, LEAN, lies, lookNow, NAP, napNow, napTime, NOSE, noseNow, STIR, slopeAt, givesNow, leanBreath, leanFace, newRollerRun, rollerFaults, rollerLook, runView, SHORT, type RollerRow } from './roller.ts';
 import { breathNow } from './faceStone.ts';
 import { chairToy } from './direct/chairsToy.ts';
 import { HAND_77 } from './direct/heavyHarness.ts';
@@ -458,6 +458,15 @@ test('it comes to rest right against the end wall as he lets go: the room is jud
   const { sim, of, E, all } = brink({ ...ROOMS_77[5], stones: [ROOMS_77[5].stones[0], ROOMS_77[5].stones[1], { ...ROOMS_77[5].stones[2], mid: 520 }] }), r = of('big2').r, q = of('big2');
   put(sim, q.r.x - 21, F); run(sim, R, () => r.phase === 'roll' && E.bounds[1] - r.x - 80 < 8, 9); run(sim, {}, () => r.phase === 'sleep', 3);
   assert.ok(!E.keeps!.includes(all())); run(sim, {}, () => r.phase === 'wake', 2.4); run(sim, {}, () => r.phase === 'sleep', 5); assert.ok(E.keeps!.includes(all()));
+});
+
+for (const s of ['normal', 'easy'] as const) test(`${s}: the laugh is whole only the first time in a room: from the second wrong push on under 4 s from the push till it lies where it lay; out of the room and in again, whole`, () => {
+  const { sim, piece, X, of, lean } = brink(ROOMS_77[1], s), r = of('little').r, breath = s === 'easy' ? 2.5 : 2;
+  /** the little one into the hole before the big one is in it: s from the edge, to the laugh, home */
+  const wrong = () => { lean('little', 1, () => r.phase === 'tip'); const t = sim.t, n = piece.log.length, lay = r.last.x; run(sim, {}, () => r.phase === 'sleep', 3); const lies = run(sim, {}, () => r.phase === 'wake', 5); run(sim, {}, () => r.phase === 'laugh', 2); const laughs = run(sim, {}, () => r.phase === 'home', 3); run(sim, {}, () => r.phase === 'sleep', 3); assert.ok(Math.abs(r.x - lay) < 1); assert.equal(piece.log.slice(n).filter((q) => q.what === 'laugh').length, 1); return { all: sim.t - t, lies, laughs }; };
+  const a = wrong(), b = wrong(), c = wrong();
+  assert.ok(Math.abs(a.lies - breath) < 0.1 && Math.abs(a.laughs - LEAN.laugh) < 0.1, JSON.stringify(a)); for (const q of [b, c]) { assert.ok(Math.abs(q.lies - breath / 2) < 0.1 && Math.abs(q.laughs - SHORT.laugh) < 0.1, JSON.stringify(q)); assert.ok(q.all < 4 && q.all < a.all - 1.5, JSON.stringify([a, q])); }
+  put(sim, X - 150, F); for (let k = 0; k < 30 * 9; k++) sim.frame({}); const d = wrong(); assert.ok(Math.abs(d.laughs - LEAN.laugh) < 0.1 && Math.abs(d.lies - breath) < 0.1, `in again: ${JSON.stringify(d)}`);
 });
 
 test('he can\'t wait for the laugh and leans on another one: it laughs now', () => {
