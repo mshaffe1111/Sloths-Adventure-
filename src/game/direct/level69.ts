@@ -102,7 +102,7 @@ export function build69(s: Setting): { layout: DirectLayout; marks: Marks69 } {
   // 2 THE FIRST LEAF: over solid ground. It teaches itself: one vine, in his way
   beat('2 the first leaf');
   { const [, c] = ground([110, 90], [200, 66]); petal(c[0] + 60, 66); open(); const t = root(120, 170, 24), u = root(110, 130, 24); swim(t[0] - 90, t[0] + 370, 4, 130);
-    leaf('first', c[1] - 90, 158, w!.x0 - 30, u[1] + 190, 'light'); sits('turtle', t[0] + 50, 24); sits('turtle', t[1] - 40, 24, true); shut(130); }
+    leaf('first', c[1] - 90, 158, w!.x0 - 30, u[1] + 190, 'light'); sits('turtle', t[0] + 45, 24, true); sits('turtle', t[1] - 35, 24); /* (back to back: nose to nose their two heads lay on one spot, READ-1) */ shut(130); }
   { const [a, c] = ground([150, 66], [120, 128]); petal(c[0] + 60, 128); }
 
   // 3 LIGHT TO LIGHT: three vines, each foot lower. Somebody; nobody, only the water and his own shadow; somebody very large
