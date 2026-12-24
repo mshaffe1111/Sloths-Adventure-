@@ -1,8 +1,45 @@
-# 7-8, the first storey, in gray (DIRECT-56)
+# 7-8 in gray (DIRECT-56)
 
-**TAKE COMMITS, NEVER THIS BRANCH'S HEAD.** `t-direct-56` keeps my work; its newest tree is World 7's base with my reports, and that base does not hold 6-7's last cures yet. Merging the head would take them out again. The storey is commit `a2c70e6424b7c94f846e144292ef0eb3b776d2fc`, alone on `bdce6ceed`.
+**TAKE COMMITS, NEVER THIS BRANCH'S HEAD.** `t-direct-56` keeps my work; its newest tree is World 7's base with my reports, and that base does not hold 6-7's last cures yet. Merging the head would take them out again.
 
-`src/game/direct/level78.ts`, on `bdce6ceed`. Not in the registry: 7-8 in the game is still the old one. Stills: `storey-1-upright.jpg`, `storey-1-sideways.jpg` (played in the toy's slot, 7-96, in a scratch tree). The hands: `hand78.mts`.
+## The foot and storeys 1 to 4 (12-23, about 10:10 PM ET)
+
+`src/game/direct/level78.ts`, commit `153667ae260c1ed94e681d025f16d199e1f9b269`, one file on `2571c5d95`. Not in the registry. Stills: `storeys-1-4-upright.jpg`, `storeys-1-4-sideways.jpg`. The hands: `fly78.mts` (`WILD=1` for the last two checks).
+
+Six flights of 400, so 2,400 high. Storeys 3 and 4 have two flights each: the first shows the thing, the second asks it harder.
+
+| Flight | What it asks | On Easy |
+|---|---|---|
+| foot | his friend sleeps at his low door; the first knock wakes him | the same |
+| 1 | both sentences | the same |
+| 2 | the same, turned round; face and next knock on one floor | the same |
+| 3a | one big step for two; the wind pushes him off the face, along the ledge | weaker wind |
+| 3b | the wind pushes over the edge; a wide stone 125 under it catches him | weaker wind, none on the climb |
+| 4a | the knocking place is a cracked sill; the same wide stone under it | the sill is whole |
+| 4b | the first ledge of the climb cracks too; the stone is short | nothing cracks |
+
+120 plays each; my own made-up hands, not ENG-BOTS2's counted ones, and no person. A fall is more than 100 px.
+
+| | time, middle | falls, all | by flight 1, 2, 3a, 3b, 4a, 4b |
+|---|---|---|---|
+| Normal, sure | 47 s | 0 | 0 0 0 0 0 0 |
+| Normal, ordinary | 64 s | 0.28 | .02 .01 .06 .08 .07 .03 |
+| Normal, child | 97 s | 3.73 | .35 .16 .43 .75 1.73 .31 |
+| Easy, sure | 51 s | 0 | 0 0 0 0 0 0 |
+| Easy, ordinary | 70 s | 0.19 | .01 .01 .06 .07 0 .04 |
+| Easy, child | 98 s | 2.42 | .32 .21 .50 .56 .60 .24 |
+
+All 720 got up; no heart is lost here. After 20 to 80 s of nonsense, begun on every flight, the way up was open in 240 of 240. Without the stone nobody got up from any flight (8,400 tries; highest 328 on Normal, 348 on Easy, of 400).
+
+**Rough, worst first**
+1. TOO EASY FOR THE ORDINARY HAND: 0.28 falls in half the tower. The aim for all of it is 1.5 to 3.
+2. THE FOOT WAITS: who knocks and climbs at once stands 4.3 s on the second ledge (4.8 on Easy) while his friend wakes and walks in. Once in the level; the law is 4 s.
+3. ONE CAN PASS A FACE: from the stone he can come up onto the sill beside the face, knock and climb on; then nothing comes, and he has to go back down to the face. Never a dead end.
+4. The outlines are still alike: two ledges, stone, floor. What each asks differs more than how it looks.
+5. The petals under the sills hang half hidden.
+
+## The first storey alone (9:46 PM; the lead's yes 9:50 PM)
+`src/game/direct/level78.ts`, on `bdce6ceed`. Not in the registry: 7-8 in the game is still the old one. Stills: `storey-1-upright.jpg`, `storey-1-sideways.jpg` (played in the toy's slot, 7-96, in a scratch tree). The hands of that hour are in 8649f8979.
 
 **The storey, 400 high.** The knocking place at h 0 by the wall; plain ledges at 80 (far side) and 150 (half-way back); his friend's stone at 275; the floor with the face at 400. His friend stands at h 150, half a storey over the knock, so the stone comes out at the height of his own arms.
 
