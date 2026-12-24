@@ -1,5 +1,5 @@
 /**
- * pictureHold — NOTHING OPENS ON A GRAY BOX (the lead, 2:21 PM ET 12-24: 7-10's three small guards stood as flat gray squares on a cold start, and on a slow net the whole room did). A figure whose
+ * pictureHold — NOTHING OPENS ON A GRAY BOX (the lead, 12-24: 7-10's three small guards stood as flat gray squares on a cold start, and on a slow net the whole room did). A figure whose
  * picture is not in yet is drawn as its plain stand-in, or not at all. The title card used to wait READY_MS for the pictures and then open whatever was missing; now it stays up while any picture the
  * stage has asked for is still on its way (stageReady.ts), so no level opens half painted. It asks the engine, not the figure: every sheet that goes through atlasLoader.ts, and every plain
  * picture made (`new Image()`) from the moment the stage is built until it opens. PICTURES_MS is the end of it: a phone with no line at all must still open.
