@@ -34,8 +34,7 @@ const GRANDMA_PHOTO: [string, string, number, number] = ['s3_02', 'Grandma', 0.4
 
 export const WAITING = chapter({ name: 'MEMORY · THE WAITING', w: 1, m: 'day', cue: 'tender', i: 0.4, base: { memory: true, particles: 'sparkles' } }, [
   N('Pokey remembered the day they met. He\'d been crossing a single vine for two days.', kp('walk', 0.22), { cue: 'pokey', x: { 0: { move: { dx: 0.4, dur: 8, gait: 'walk' } } } }),
-  // ART HOOK: the squirrel below the vine nailing up the sign THE SLOTH (reference/ART-TO-GET.md)
-  N('Below him, a squirrel was nailing up a sign. It said THE SLOTH.', kp('walk', 0.3), { sting: 'laugh', x: { 0: { move: { dx: 0.3, dur: 8, gait: 'walk' } } } }),
+  N('Below him, a squirrel was nailing up a sign. It said THE SLOTH.', `${kp('walk', 0.12)} SQ:hammering@.7`, { sting: 'laugh', p: { zoom: 1, focusX: 0.5 }, x: { 0: { move: { dx: 0.3, dur: 8, gait: 'walk' } } } }),
   M('You\'ve been on this vine two days. Is it a good vine?', `${kp('idle')} ${km('happy')}`, { cue: 'meeca', i: 0.4 }),
   P('Very good. I\'m nearly halfway.', `${kp('happy')} ${km('happy')}`),
   M('Halfway to what?', `${kp('idle')} ${km('talk')}`),
@@ -120,7 +119,7 @@ export const TEA = chapter({ name: 'WORLD 5 · TEA WITH THE QUEEN', w: 5, m: 'du
 export const SEALED = chapter({ name: 'WORLD 6 · THE SEALED NOTE', w: 6, m: 'dusk', cue: 'sorrow', i: 0.2, base: { particles: 'none' } }, [
   N('Past the Reaver\'s water, the ground went up in steps of root, and Pokey took them one at a time. At the fourth, he stopped.', 'P:tired@.5', { p: pan(1.1, 0.5, 0.45, 1.35, 0.5, 0.6, 9) }),
   N('He\'d been walking for months. Under the satchel strap, his fur had worn through to a pale stripe.', 'P:tired@.5'),
-  N('A snail overtook him on the left. Pokey tipped his head to it. It didn\'t tip back. It had a schedule.', 'P:tired@.5'),
+  N('A snail overtook him on the left. Pokey tipped his head to it. It didn\'t tip back. It had a schedule.', 'P:tired@.5 SN@.24*1.3', { p: { zoom: 1, focusX: 0.5 }, x: { 1: { move: { dx: 0.5, dur: 14 } } } }),
   P('I\'m tired.', 'PF:tired@.4', { i: 0.25 }),
   N('Flicker had gone ahead to light the next root. He said it again anyway.', 'PF:worried+tired@.4', { cue: 'hush', i: 0.2 }),
   N('The petal on his wrist kept pointing north. He turned his wrist over so he wouldn\'t have to watch it.', 'P:tired@.5', { cue: 'hush', i: 0.2 }),

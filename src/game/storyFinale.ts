@@ -230,34 +230,34 @@ export function finalePanels(found: string[] = []): StoryPanel[] {
 
   // ───────────── THE SEAM ─────────────
   const seam = chapter({ name: 'THE SEAM', w: 10, m: 'day', cue: 'comedy', i: 0.5, base: { plate: 'courtyard', particles: 'sparkles' } }, [
-    // ART HOOK: Dot white with flour from beak to tail (reference/ART-TO-GET.md)
-    N('The sun was just coming up over the wall when a small, white, very dusty shape came around the corner of the cookhouse, with a lantern bobbing along behind it.', 'P:surprised@.22 GV:stand@.62*1.12 MS:stand_wait@.82*.8 D@.46^.34', { cue: 'comedy', i: 0.4 }),
-    D('Hello! Everybody stay calm. I\'m alive! I fell into the cookhouse. Into the flour. All of it.', 'P:surprised@.22 GV:stand@.62*1.12 MS:stand_wait@.82*.8 D:cheer@.46^.34', { sting: 'laugh' }),
+    // (DF: she is white with flour from beak to tail, and stays so till this chapter is over)
+    N('The sun was just coming up over the wall when a small, white, very dusty shape came around the corner of the cookhouse, with a lantern bobbing along behind it.', 'P:surprised@.22 GV:stand@.62*1.12 MS:stand_wait@.82*.8 DF@.46^.34', { cue: 'comedy', i: 0.4 }),
+    D('Hello! Everybody stay calm. I\'m alive! I fell into the cookhouse. Into the flour. All of it.', 'P:surprised@.22 GV:stand@.62*1.12 MS:stand_wait@.82*.8 DF:cheer@.46^.34', { sting: 'laugh' }),
     OFF('She has been no trouble at all, Miss. Sir. Everyone. I apologize.', '=', { p: { zoom: 1.0 } }),
-    P('Dot!', 'P:cheer@.22 GV:stand@.62*1.12 MS:stand_wait@.82*.8 D@.46^.34', { cue: 'journey', i: 0.6, sting: 'triumph' }),
+    P('Dot!', 'P:cheer@.22 GV:stand@.62*1.12 MS:stand_wait@.82*.8 DF@.46^.34', { cue: 'journey', i: 0.6, sting: 'triumph' }),
     D('I\'m so sorry I\'m late! I know. I know. The seam was tiny, and I went in sideways, and there was a cookhouse, and a lot of flour, and then Pell found me. I\'m so sorry. I\'m always... I\'m always...',
-      'P:happy@.22 GV:stand@.62*1.12 MS:stand_wait@.82*.8 D@.46^.34'),
-    P('Seems to me it\'s still morning.', 'P:happy@.22 GV:stand@.62*1.12 MS:stand_wait@.82*.8 D:puzzled@.46^.34', { cue: 'tender', i: 0.45 }),
-    N('Dot stopped. Then she took the pouch off her side and held it out in both feet.', 'P:idle@.22 GV:stand@.62*1.12 MS:stand_wait@.82*.8 D@.5^.34', { cue: 'sorrow', i: 0.3, p: { zoom: 1.5, focusX: 0.5 } }),
+      'P:happy@.22 GV:stand@.62*1.12 MS:stand_wait@.82*.8 DF:sad@.46^.34'),
+    P('Seems to me it\'s still morning.', 'P:happy@.22 GV:stand@.62*1.12 MS:stand_wait@.82*.8 DF:puzzled@.46^.34', { cue: 'tender', i: 0.45 }),
+    N('Dot stopped. Then she took the pouch off her side and held it out in both feet.', 'P:idle@.22 GV:stand@.62*1.12 MS:stand_wait@.82*.8 DF@.5^.34', { cue: 'sorrow', i: 0.3, p: { zoom: 1.5, focusX: 0.5 } }),
     D('General. I have something I should have given you a long time ago.', '=', { cue: 'sorrow', i: 0.35 }),
     N('It was a letter, yellow at the edges, sealed with one faded petal.', '=', { cue: 'tender', i: 0.3 }),
     D('She gave it to me the night she died, in the storm. "Give him this when he can sit still," she said. I flew out to find you, and the storm kept me a day. One day. And then you were home, sitting by her chair, all that year, so still, and I couldn\'t. I was afraid it said it was my fault.',
       '=', { cue: 'sorrow', i: 0.4 }),
-    GF('Give it here, little courier.', 'P:idle@.22 GV:reach_a@.62*1.12 MS:stand_wait@.82*.8 D@.5^.34', { cue: 'grandma', i: 0.4 }),
+    GF('Give it here, little courier.', 'P:idle@.22 GV:reach_a@.62*1.12 MS:stand_wait@.82*.8 DF@.5^.34', { cue: 'grandma', i: 0.4 }),
     GM('My dearest. If you\'re reading this, you\'re sitting down, which means something has gone very right or very wrong. Either way, put the kettle on. The little bird will be late. I always set the kettle for when she actually arrives.', '', { ph: ['s3_02', 'Grandma', 0.46, -0.02], cue: 'grandma', i: 0.6, p: { memory: true } }),
     GM('It isn\'t anybody\'s fault, my love. It was only weather. Don\'t build anything on my account. I put a fence around the garden once, and the rabbits were over it by lunch, and so were the neighbors. I\'ll be on the hill. Leave the gate open.', '', { ph: ['s2_06', 'The hill', 0.5, -0.02], cue: 'meeca', i: 0.8, sting: 'bloom', p: { memory: true } }),
-    D('She always had the kettle on when I got there. Every time. However late I was. I thought she was just lucky.', 'P:happy@.22 GV:letter@.62*1.12 MS:stand_wait@.82*.8 D@.5^.34', { cue: 'sorrow', i: 0.5, p: { memory: false, zoom: 1.5, focusX: 0.6 } }),
-    GF('Courier. Sit.', 'P:idle@.22 GV:letter@.62*1.12 MS:stand_wait@.82*.8 D@.5^.34', { cue: 'mercy', i: 0.6, m: 'glow' }),
-    N('Pokey stood very still. After a while, Dot landed on his head.', 'P:idle@.22 GV:sit@.62*1.12 D:perch@.22^.32', { cue: 'tender', i: 0.4, p: { zoom: 1.3, focusX: 0.4 } }),
-    P('I thought you came around because you liked me.', 'P:idle@.22 GV:sit@.62*1.12 D:perch@.22^.32', { cue: 'tender', i: 0.3, p: { zoom: 1.3, focusX: 0.3 } }),
+    D('She always had the kettle on when I got there. Every time. However late I was. I thought she was just lucky.', 'P:happy@.22 GV:letter@.62*1.12 MS:stand_wait@.82*.8 DF@.5^.34', { cue: 'sorrow', i: 0.5, p: { memory: false, zoom: 1.5, focusX: 0.6 } }),
+    GF('Courier. Sit.', 'P:idle@.22 GV:letter@.62*1.12 MS:stand_wait@.82*.8 DF@.5^.34', { cue: 'mercy', i: 0.6, m: 'glow' }),
+    N('Pokey stood very still. After a while, Dot landed on his head.', 'P:idle@.22 GV:sit@.62*1.12 DF:perch@.22^.32', { cue: 'tender', i: 0.4, p: { zoom: 1.3, focusX: 0.4 } }),
+    P('I thought you came around because you liked me.', 'P:idle@.22 GV:sit@.62*1.12 DF:perch@.22^.32', { cue: 'tender', i: 0.3, p: { zoom: 1.3, focusX: 0.3 } }),
     // Pokey answers her, to her face (2026-10-29 story report): he counted the times help came anyway
     D('I did! I do! It was both. I came because I owed you, and I stayed because... I stayed. You\'re mine, Pokey. You\'ve been mine since you were this big and couldn\'t reach the low branch.', '=', { cue: 'sorrow', i: 0.4 }),
     // (all six things from her lost pocket found: she says the rest of it)
     ...when(allOf(POCKET_FINDS, found), [D('I kept your map. I kept all of it. I\'ve had you in my pocket the whole time.', '=', { cue: 'sorrow', i: 0.4 })]),
     P('You were late every time, you know.', '=', { cue: 'tender', i: 0.3 }),
-    D('I know.', 'P:idle@.22 GV:sit@.62*1.12 D:sad@.22^.32', { cue: 'sorrow', i: 0.3 }),
-    P('And you came back every time. I was counting.', 'P:idle@.22 GV:sit@.62*1.12 D:perch@.22^.32', { cue: 'tender', i: 0.45 }),
-    N('Dot\'s wing went to the pouch at her side, which was empty, and she left it there.', 'P:idle@.22 GV:sit@.62*1.12 D:perch@.22^.32', { cue: 'hush', i: 0.2, p: { zoom: 1.6, focusX: 0.3 } }),
+    D('I know.', 'P:idle@.22 GV:sit@.62*1.12 DF:sad@.22^.32', { cue: 'sorrow', i: 0.3 }),
+    P('And you came back every time. I was counting.', 'P:idle@.22 GV:sit@.62*1.12 DF:perch@.22^.32', { cue: 'tender', i: 0.45 }),
+    N('Dot\'s wing went to the pouch at her side, which was empty, and she left it there.', 'P:idle@.22 GV:sit@.62*1.12 DF:perch@.22^.32', { cue: 'hush', i: 0.2, p: { zoom: 1.6, focusX: 0.3 } }),
   ]);
 
   // ───────────── THE WEEKS AFTER ─────────────
@@ -324,13 +324,13 @@ export function finalePanels(found: string[] = []): StoryPanel[] {
     ...when(has('w8_keepsake'), [
       N('Pokey took a paper packet out of his satchel, the one he\'d found in a fern in the Twilight Treetops. Meeca read the label. "For the hill," she said. "Plant when it is quiet." It was. They sat down in the grass together. Dot sat on Pokey\'s head and, for once, didn\'t say a word.', 'P:happy@.34*.9 M:happy@.54*.9 GV:sit@.74*1.12 D:perch@.34^.5', { cue: 'tender', i: 0.5, sting: 'bloom', p: { plate: 'hill', zoom: 1.35 } }),
     ]),
-    N('Home was exactly the way they\'d left it, except that the Heartbloom was open, and a snail who had set off across the garden path on the morning they took Meeca was half an inch from the finish line.', 'PH:arm_around@.34*1.1 H:epic@.68^.8', { cue: 'tender', i: 0.5, w: 1, p: { zoom: 1.2 } }),
-    P('He\'s gonna make it. He trained for it.', 'PH:cheek_glad@.34*1.1 H:epic@.68^.8', { sting: 'laugh' }),
-    N('Meeca sat down on the garden path beside the snail. After a while, Pokey sat down too.', 'PH:sit_hug@.4*1.1 H:epic@.7^.8', { cue: 'finale', i: 0.8, sting: 'bloom', p: { zoom: 1.2 } }),
+    N('Home was exactly the way they\'d left it, except that the Heartbloom was open, and a snail who had set off across the garden path on the morning they took Meeca was half an inch from the finish line.', 'PH:arm_around@.3 H:epic@.72^.8 SN@.52*1.5', { cue: 'tender', i: 0.5, w: 1, p: { zoom: 1 } }),
+    P('He\'s gonna make it. He trained for it.', 'PH:cheek_glad@.3 H:epic@.72^.8 SN@.52*1.5', { sting: 'laugh', p: { zoom: 1 } }),
+    N('Meeca sat down on the garden path beside the snail. After a while, Pokey sat down too.', 'PH:sit_hug@.32*1.1 H:epic@.74^.8 SN@.54*1.5', { cue: 'finale', i: 0.8, sting: 'bloom', p: { zoom: 1 } }),
     // SR-36: her prologue snacks, and her "early for something, once": the game ends on a laugh, and on Dot healed
-    N('Dot went to get snacks. She was back before they\'d finished sitting down.', 'PH:sit_hug@.4*1.1 H:epic@.7^.8 D:cheer@.62^.46', { sting: 'laugh', p: { zoom: 1.15 } }),
+    N('Dot went to get snacks. She was back before they\'d finished sitting down.', 'PH:sit_hug@.32*1.1 H:epic@.74^.8 SN@.54*1.5 D:cheer@.58^.46', { sting: 'laugh', p: { zoom: 1 } }),
     // (every snail found, one in each world: SNAIL_FINDS)
-    ...when(allOf(SNAIL_FINDS, found), [P('I saw him every day, you know. He never once stopped for tea.', 'PH:sit_hug@.4*1.1 H:epic@.7^.8', { cue: 'tender', i: 0.5 })]),
+    ...when(allOf(SNAIL_FINDS, found), [P('I saw him every day, you know. He never once stopped for tea.', 'PH:sit_hug@.32*1.1 H:epic@.74^.8 SN@.54*1.5', { cue: 'tender', i: 0.5, p: { zoom: 1 } })]),
   ]);
 
   return [...tower, ...seam, ...morning, ...end];

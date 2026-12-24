@@ -30,6 +30,8 @@ export type ActorKind =
   | 'statue'
   /** 7-3's ten friends on their chairs, two rows, looking up at the Golem behind them (storyTen.ts) */
   | 'ten'
+  /** the small ones: a squirrel, the squirrels' sign, the snail (`small`: who; storySmall.ts) */
+  | 'small'
   /** a painted figure from Matt's story sheets (Grandma, Lieutenant Pell, the General's forms, the pairs...): its frames come from `seq`; see storyCels.ts */
   | 'cel';
 
@@ -50,6 +52,10 @@ export interface SceneActor {
   silhouette?: boolean;
   /** on a plate: x and y are shares of the plate's own scene (its 1024:572 bottom), so a figure at a window stays at it in any shape of screen */
   pinned?: boolean;
+  /** dot only: white with flour (storyFlour.ts) */
+  floury?: boolean;
+  /** small only: who */
+  small?: import('./storySmallWho.ts').Small;
   /** giant only: what he does */
   giant?: import('./storyGiant.ts').GiantMood;
   /** boss only: attack pose */

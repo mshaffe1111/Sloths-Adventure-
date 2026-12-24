@@ -20,6 +20,8 @@
  *   SO a soldier, :clip is one of his painted clips (idle_a, idle_b, turn_a, hold_b, march_a...; _a dark fur, _b cinnamon with a blanket)
  *   GI the Golem as he sat in 7-10, big, behind the rest (put him first), :mood is what he does (listens, talks, happy, shows: storyGiant.ts)
  *   TN the ten friends of 7-3 on their chairs, at the Golem's feet (put them after him: storyTen.ts)
+ *   DF Dot white with flour (storyFlour.ts), her poses as D's
+ *   SQ a squirrel: :shocked (he calls), :laughing, :hammering, :kids; SG their sign; SN the snail (storySmall.ts)
  *   ST the standing stone Pokey asks the way in World 7: it does nothing (storyStatue.ts)
  *   FL Flicker the firefly, :clip is one of his clips (blink, talk, glow, happy, sad, doze, smug, startled, worried, shrug, lead), or :stutter
  *      (talking, his light going off and on: his tell when he is not telling the whole truth).   T  Thornbark.   H  the Heartbloom, :bud|bloom|epic|ultimate
@@ -38,6 +40,7 @@ import { PLATES, isPlate } from './plateData.ts';
 import { FLICKER_SEQ } from './flickerAnimData.ts';
 import { SOLDIER_SEQ } from './soldierAnimData.ts';
 import { GIANT_MOODS, type GiantMood } from './storyGiant.ts';
+import { SMALL_WHO, type Small } from './storySmallWho.ts';
 
 export interface Beat {
   /** who speaks ('Narrator' for the storyteller) */
@@ -196,10 +199,12 @@ function actor(tok: string): SceneActor {
       if (m.beaten) a.beaten = true;
       return a;
     }
-    case 'D': {
+    case 'D':
+    case 'DF': {
       if (m.mood !== undefined && !isDotPose(m.mood)) throw new Error(`cast "${tok}": ${m.mood} is not a Dot pose (${DOT_POSES.join(', ')})`);
       const a: SceneActor = { kind: 'dot', x: m.x ?? 0.62, y: m.y ?? 0.46, scale, facing: m.face ?? -1 };
       if (m.mood && m.mood !== 'hover') a.dotPose = m.mood as DotPose;
+      if (kind === 'DF') a.floury = true;
       return a;
     }
     case 'SO': {
@@ -215,6 +220,15 @@ function actor(tok: string): SceneActor {
       return { kind: 'giant', x: m.x ?? 0.62, scale, giant: does };
     }
     case 'TN': return { kind: 'ten', x: m.x ?? 0.5, scale };
+    case 'SQ':
+    case 'SG':
+    case 'SN': {
+      const small = (kind === 'SG' ? 'sign' : kind === 'SN' ? 'snail' : m.mood ?? 'shocked') as Small;
+      if (!SMALL_WHO.includes(small)) throw new Error(`cast "${tok}": ${small} is not one of the small ones (${SMALL_WHO.join(', ')})`);
+      const a: SceneActor = { kind: 'small', small, x: m.x ?? 0.5, scale, facing: m.face ?? 1 };
+      if (m.y !== undefined) a.y = m.y;
+      return a;
+    }
     case 'ST': return { kind: 'statue', x: m.x ?? 0.6, scale };
     case 'FL': {
       const stutter = m.mood === 'stutter';
@@ -266,6 +280,7 @@ function speaks(a: SceneActor, speaker: string): boolean {
     case 'Dot': return a.kind === 'dot';
     case 'Flicker': return a.kind === 'flicker';
     case 'Soldier': return a.kind === 'soldier';
+    case 'Squirrel': return a.kind === 'small' && (a.small === 'shocked' || a.small === 'laughing');
     case 'Stone Idol Golem': return a.kind === 'giant' || (a.kind === 'boss' && a.world === 7);
     case 'Thornbark': return a.kind === 'thornbark';
     default: {
