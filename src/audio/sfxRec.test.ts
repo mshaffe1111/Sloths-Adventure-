@@ -46,7 +46,7 @@ test('every effect the game asks for has recorded takes, and every take its leve
 const OWN = ['jump', 'doubleJump', 'megaPunch', 'flower', 'leaf', 'fruit', 'heart', 'superHeart', 'relic', 'critter', 'hurt', 'eagle', 'climb', 'checkpoint', 'oneUp', 'uiTap', 'uiConfirm', 'uiBack',
   'pauseIn', 'pauseOut', 'respawn', 'vine', 'rock', 'rockWarn', 'windChime', 'bounce', 'log', 'crumble', 'thorns', 'gate', 'bossSlam', 'bossTell', 'glide', 'power', 'star', 'landing', 'splash'];
 /** ... and these borrow another's, on purpose: who, and whose. Nobody but `knock` sounds like the log */
-const BORROWED: Readonly<Record<string, string>> = { punch: 'swish', kick: 'swish', whoosh: 'swish', shrine: 'pz_solved', bossAppear: 'bossSlam', land: 'landing', knock: 'log', stoneMoves: 'crumble', stoneClick: 'pz_press', rockFalls: 'rock' };
+const BORROWED: Readonly<Record<string, string>> = { punch: 'swish', kick: 'swish', whoosh: 'swish', shrine: 'pz_solved', bossAppear: 'bossSlam', land: 'landing', knock: 'log', stoneMoves: 'crumble', stoneClick: 'pz_press', rockFalls: 'rock', stoneDoor: 'crumble', giantFist: 'hit_generic' };
 
 test('every effect plays its OWN recording (from 11-15 to 12-24 the jump, the petal, his hurt and 23 more all played the log knock: its case stood in the middle of their list)', () => {
   const arg = (n: string) => (n === 'bossTell' ? 1 : undefined);

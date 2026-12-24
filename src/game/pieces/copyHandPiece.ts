@@ -100,7 +100,7 @@ export class CopyHandPiece implements StagePiece {
     host.shake(hop ? 0.75 : 0.3);
     this.jolt = hop ? 13 : 5;
     sound.playKnock();
-    if (hop) { sound.playLand(1); sound.playCrumble(); } else sound.playHitImpact(true);
+    if (hop) { sound.playLand(1); sound.playCrumble(); } else sound.playGiantFist();
     const puff = (n: number, make: (k: number) => Dust) => { for (let k = 0; k < n; k++) this.dust.push(make(k)); };
     if (hop) {
       puff(10, (k) => ({ x: e.x + (k - 4.5) * 11, y: e.y - 5, vx: (k - 4.5) * 46, vy: -90 - 60 * (k % 3), t: 0.8, r: 5 }));
