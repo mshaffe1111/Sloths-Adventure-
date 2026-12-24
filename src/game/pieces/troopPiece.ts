@@ -8,6 +8,7 @@ import { drawMonkey } from '../troopArt.ts';
 import { drawHeroSloth } from '../vectorArt.ts';
 import { sound } from '../audio.ts';
 import { CHAIN } from '../chain.ts';
+import { FreshThumb } from '../freshThumb.ts';
 import { ChainRun, drawLink } from './chainRun.ts';
 import { LINGERS, TEACH, TROOP, caughtBy, eyesOpen, flown, onward, flyStep, leanIn, openFor, handsAt, hangAt, throwAt, wayAt, whirlAt, type Fly, type MonkeyRow, type TroopRow } from '../troop.ts';
 
@@ -73,8 +74,11 @@ export class TroopPiece implements StagePiece {
   private cam = { x: 0, y: 0, t: -9 };
   constructor(readonly row: TroopRow, private readonly tall: number) { row.monkeys.forEach((m, i) => { if (m.chain) this.chains.set(i, new ChainRun(m, m.chain, 1)); }); this.freeAt = row.monkeys.map(() => -9); this.up = row.monkeys.map(() => 0); }
 
-  holdsHim(): boolean { return this.by >= 0 || !!this.fly; }
-  carries(): boolean { return this.holdsHim(); }
+  private get has(): boolean { return this.by >= 0 || !!this.fly; }
+  /** set back with the thumb still down he stands till a fresh one moves him (freshThumb.ts) */
+  private stands: FreshThumb | null = null;
+  holdsHim(): boolean { return this.has || !!this.stands?.holds(); }
+  carries(): boolean { return this.has; }
   respawn() { this.by = -1; this.fly = null; this.next = -1; }
 
   /** how far he hangs out now */
@@ -198,13 +202,13 @@ export class TroopPiece implements StagePiece {
         this.whole = null;
         this.fly = null; this.say(floor ? 'down' : 'miss', this.from);
         const h = floor ? undefined : this.home;
-        if (h) { host.setBack(h.at, h.y); this.say('set', this.begun); return; }
+        if (h) { host.setBack(h.at, h.y); (this.stands ??= new FreshThumb(host)).setBack(); this.say('set', this.begun); return; }
       }
     } else {
       // (lost: back at once to the last bough he stood on)
       if (p.grounded) this.home = (this.row.rests ?? []).find((q) => Math.abs(q.y - p.y) < 6 && p.x > q.x0 - 24 && p.x < q.x1 + 24) ?? this.home;
       const h = this.home;
-      if (h && !p.grounded && p.y > h.y + TROOP.lost) { this.fly = null; host.setBack(h.at, h.y); this.say('set', this.begun); return; }
+      if (h && !p.grounded && p.y > h.y + TROOP.lost) { this.fly = null; host.setBack(h.at, h.y); (this.stands ??= new FreshThumb(host)).setBack(); this.say('set', this.begun); return; }
       // (the first of them reaches down for him as he comes under it)
       const i = rows.findIndex((m, k) => m.first && host.t >= this.freeAt[k] && eyesOpen(m, host.t) && Math.hypot(p.x - m.x, p.y - HANG_DROP - (m.y + TROOP.L)) < TROOP.scoop && Math.abs(p.x - m.x) < 46);
       // (it winds up first: back, and then on)
@@ -259,7 +263,7 @@ export class TroopPiece implements StagePiece {
 
   /** the picture holds him, the bough he hangs from, and whoever is a throw away */
   private look(host: PieceHost) {
-    if (!this.holdsHim()) return;
+    if (!this.has) return;
     const rows = this.row.monkeys, m = rows[this.by >= 0 ? this.by : this.from], p = host.player;
     BOX.x0 = m.x - 226; BOX.x1 = m.x + 226; BOX.y0 = Math.min(m.y - 10, p.y - 110); BOX.y1 = Math.max(m.y + TROOP.L + 95, p.y + 6);
     const c = this.chain, open = c || this.whole ? 2.1 : 1.6;
@@ -280,7 +284,7 @@ export class TroopPiece implements StagePiece {
   }
   /** the picture stands on the two of them, and he moves in it: it goes over to them slowly, and never swings with him */
   layView(host: PieceHost, cam: { x: number; y: number }) {
-    if (!this.holdsHim()) return;
+    if (!this.has) return;
     const v = host.view, dt = Math.min(0.1, Math.max(0, host.t - this.cam.t));
     if (host.t - this.cam.t > 0.3) { this.cam.x = cam.x; this.cam.y = cam.y; }
     this.cam.t = host.t;
@@ -304,7 +308,7 @@ export class TroopPiece implements StagePiece {
 
   /** hung from its hands, he swings as they do; thrown, he turns over once, slowly, looking exactly as calm */
   drawHero(ctx: CanvasRenderingContext2D, host: PieceHost): boolean {
-    if (!this.holdsHim()) return false;
+    if (!this.has) return false;
     const p = host.player, was = { hanging: p.hanging, x: p.x, y: p.y, vx: p.vx };
     const a = this.by >= 0 ? this.chain?.at().a ?? this.angle() : this.whole ? this.wholeAt() : 0, hx = p.x - Math.sin(a) * HANG_DROP, hy = p.y - Math.cos(a) * HANG_DROP;
     ctx.save();
