@@ -31,5 +31,13 @@ The short push only on a wall he dug. 5-2 x 7,416 and 1-5 x 6,340: a resting thu
 # 376cf9239, e23be3af5, and "straight up never steers" (4:53 PM ET)
 - **376cf9239: GO.** Up held from the floor goes round hall 3's dead-end corner and out on top; on 1b0f0663c he stops in it (`up-under-a-roof.txt`). On both: hanging from a dug roof, a fresh slow up is not heard, a quick one lets him fall.
 - **e23be3af5: GO.** About 45 kinds of move, old (aa0ab20bf) against new: nothing lost. It wins one narrow case (`lazy-flick.txt`): 60 px in 0.12 s, stays, the other thumb down 0.04 s later. Still not heard, the same before it: a slower flick (0.2 s and more for 60 px) while the other thumb is already down.
-- **"A touch that starts straight up never steers": not so**, on 0.10.23 nor e23be3af5 (`up-then-lean.txt`). He steers from about 18 px of lean; 14 px does nothing. Waiting costs air: leaning at once moves him 120 to 148 px before he lands, after 0.3 s 28 to 56, after 0.45 s 2 to 19.
+- "A touch that starts straight up never steers": my first answer here, "not so", was WRONG for the middle and right half of the screen. See below.
 - Recorded touches: not counted, I do not have them.
+
+# Corrected: up, then over, with one finger (5:02 PM ET; W8-PITCH-1's moves)
+Left half of the screen (starts left of the middle): steers at once, every speed tried.
+Middle or right half, after a QUICK flick up (56 px in about 70 ms or less, 80 px in 85):
+- 0.10.23: deaf to every sideways push until it lifts.
+- aa0ab20bf and e23be3af5: heard only if the lean begins about 0.17 s after the flick or later. Sooner: that push is lost; on e23be3af5 a second push of 30 px or more wakes it, 20 does not.
+- Pages (`up-and-over.txt`): W8-PITCH-1's A1 moves him 0 px on 0.10.23 and 0 px on e23be3af5.
+Middle or right half, slightly slower (56 px in 96 ms) and over at once: he runs but the JUMP is lost in 7 of 20, on both. Left half: 0 of 30 (at 48 ms).

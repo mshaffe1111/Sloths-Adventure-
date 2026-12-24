@@ -1,0 +1,24 @@
+== 0.10.23 LEFT half  | up 56 px in 51 ms, waits, leans 60 px in 34/85/150/300 ms, held 1.2 s: ms till right is heard
+    0ms: 29/45/61/93 | 17ms: 29/45/61/93 | 34ms: 29/45/61/93 | 51ms: 29/45/61/93 | 68ms: 29/45/61/93 | 85ms: 29/45/61/93 | 102ms: 29/45/61/93 | 136ms: 29/45/61/93 | 170ms: 29/45/61/93 | 250ms: 29/45/61/93
+== 0.10.23 LEFT half  | up 56 px in 85 ms, waits, leans 60 px in 34/85/150/300 ms, held 1.2 s: ms till right is heard
+    0ms: 27/43/59/91 | 17ms: 27/43/59/91 | 34ms: 27/43/59/91 | 51ms: 27/43/59/91 | 68ms: 27/43/59/91 | 85ms: 27/43/59/91 | 102ms: 27/43/59/91 | 136ms: 27/43/59/91 | 170ms: 27/43/59/91 | 250ms: 27/43/59/91
+== 0.10.23 LEFT half  | up 56 px in 150 ms, waits, leans 60 px in 34/85/150/300 ms, held 1.2 s: ms till right is heard
+    0ms: 23/39/55/87 | 17ms: 23/39/55/87 | 34ms: 23/39/55/87 | 51ms: 23/39/55/87 | 68ms: 23/39/55/87 | 85ms: 23/39/55/87 | 102ms: 23/39/55/87 | 136ms: 23/39/55/87 | 170ms: 23/39/55/87 | 250ms: 23/39/55/87
+== 0.10.23 RIGHT half | up 56 px in 51 ms, waits, leans 60 px in 34/85/150/300 ms, held 1.2 s: ms till right is heard
+    0ms: DEAD/DEAD/DEAD/DEAD | 17ms: DEAD/DEAD/DEAD/DEAD | 34ms: DEAD/DEAD/DEAD/DEAD | 51ms: DEAD/DEAD/DEAD/DEAD | 68ms: DEAD/DEAD/DEAD/DEAD | 85ms: DEAD/DEAD/DEAD/DEAD | 102ms: DEAD/DEAD/DEAD/DEAD | 136ms: DEAD/DEAD/DEAD/DEAD | 170ms: DEAD/DEAD/DEAD/DEAD | 250ms: DEAD/DEAD/DEAD/DEAD
+== 0.10.23 RIGHT half | up 56 px in 85 ms, waits, leans 60 px in 34/85/150/300 ms, held 1.2 s: ms till right is heard
+    0ms: 123/123/123/123 | 17ms: 107/107/107/107 | 34ms: 91/91/91/91 | 51ms: 75/75/75/91 | 68ms: 59/59/59/91 | 85ms: 43/43/59/91 | 102ms: 27/43/59/91 | 136ms: 27/43/59/91 | 170ms: 27/43/59/91 | 250ms: 27/43/59/91
+== 0.10.23 RIGHT half | up 56 px in 150 ms, waits, leans 60 px in 34/85/150/300 ms, held 1.2 s: ms till right is heard
+    0ms: 55/55/55/87 | 17ms: 39/39/55/87 | 34ms: 23/39/55/87 | 51ms: 23/39/55/87 | 68ms: 23/39/55/87 | 85ms: 23/39/55/87 | 102ms: 23/39/55/87 | 136ms: 23/39/55/87 | 170ms: 23/39/55/87 | 250ms: 23/39/55/87
+== e23be3af5 LEFT half  | up 56 px in 51 ms, waits, leans 60 px in 34/85/150/300 ms, held 1.2 s: ms till right is heard
+    0ms: 29/45/61/93 | 17ms: 29/45/61/93 | 34ms: 29/45/61/93 | 51ms: 29/45/61/93 | 68ms: 29/45/61/93 | 85ms: 29/45/61/93 | 102ms: 29/45/61/93 | 136ms: 29/45/61/93 | 170ms: 29/45/61/93 | 250ms: 29/45/61/93
+== e23be3af5 LEFT half  | up 56 px in 85 ms, waits, leans 60 px in 34/85/150/300 ms, held 1.2 s: ms till right is heard
+    0ms: 27/43/59/91 | 17ms: 27/43/59/91 | 34ms: 27/43/59/91 | 51ms: 27/43/59/91 | 68ms: 27/43/59/91 | 85ms: 27/43/59/91 | 102ms: 27/43/59/91 | 136ms: 27/43/59/91 | 170ms: 27/43/59/91 | 250ms: 27/43/59/91
+== e23be3af5 LEFT half  | up 56 px in 150 ms, waits, leans 60 px in 34/85/150/300 ms, held 1.2 s: ms till right is heard
+    0ms: 23/39/55/87 | 17ms: 23/39/55/87 | 34ms: 23/39/55/87 | 51ms: 23/39/55/87 | 68ms: 23/39/55/87 | 85ms: 23/39/55/87 | 102ms: 23/39/55/87 | 136ms: 23/39/55/87 | 170ms: 23/39/55/87 | 250ms: 23/39/55/87
+== e23be3af5 RIGHT half | up 56 px in 51 ms, waits, leans 60 px in 34/85/150/300 ms, held 1.2 s: ms till right is heard
+    0ms: DEAD/DEAD/DEAD/DEAD | 17ms: DEAD/DEAD/DEAD/DEAD | 34ms: DEAD/DEAD/DEAD/DEAD | 51ms: DEAD/DEAD/DEAD/DEAD | 68ms: DEAD/DEAD/DEAD/DEAD | 85ms: DEAD/DEAD/DEAD/DEAD | 102ms: DEAD/DEAD/DEAD/DEAD | 136ms: DEAD/DEAD/DEAD/DEAD | 170ms: 29/61/93/173 | 250ms: 29/61/93/173
+== e23be3af5 RIGHT half | up 56 px in 85 ms, waits, leans 60 px in 34/85/150/300 ms, held 1.2 s: ms till right is heard
+    0ms: 123/123/123/123 | 17ms: 107/107/107/107 | 34ms: 91/91/91/91 | 51ms: 75/75/75/91 | 68ms: 59/59/59/91 | 85ms: 43/43/59/91 | 102ms: 27/43/59/91 | 136ms: 27/43/59/91 | 170ms: 27/43/59/91 | 250ms: 27/43/59/91
+== e23be3af5 RIGHT half | up 56 px in 150 ms, waits, leans 60 px in 34/85/150/300 ms, held 1.2 s: ms till right is heard
+    0ms: 55/55/55/87 | 17ms: 39/39/55/87 | 34ms: 23/39/55/87 | 51ms: 23/39/55/87 | 68ms: 23/39/55/87 | 85ms: 23/39/55/87 | 102ms: 23/39/55/87 | 136ms: 23/39/55/87 | 170ms: 23/39/55/87 | 250ms: 23/39/55/87
