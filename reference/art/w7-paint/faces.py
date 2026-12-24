@@ -101,8 +101,8 @@ def stone(k):
     @part(f'climb{k}', -50, -14, 100, 62)
     def _(o):
         G = o.groove; m = o.mask(SHAPE[k], .45); shadow(o, m, 3, 4.5, 2.2, .5); cuts = [[('M31 7 L26 14 L31 21', 1.2)], [('M-41 27 L-22 26', 1.2), ('M-30 6 L-31 13', 1.1)], [('M-37 7 L-32 13', 1.2), ('M-13 35 Q0 38 13 35', 1.)], [('M37 7 L31 15 L34 22', 1.3), ('M-36 9 L-32 18', 1.2)]][k]
-        carve(o, m, dome(o, m, 10, 13, 1.6), TINT[k], 61 + k * 7, cuts=[(G(d, w, .3), 3) for d, w in cuts], planes=.55, line=1.15); sk = skin(o, 5 + k); edge = 4.6 + o.noise(16) * .5
-        top = m * smooth(edge + .7, edge - .7, o.gy); o.over(lerp(np.array((218, 211, 190.)), np.clip(np.array(TINT[k], np.float32) * 1.5, 0, 230), .3) * (.55 + .45 * sk) * (1 + o.noise(14)[..., None] * .03), top * smooth(-.3, 1.4, o.gy)); paint(o, m * smooth(edge, edge + .6, o.gy) * smooth(edge + 2.6, edge + 1.2, o.gy), (60, 54, 48), .55)
+        carve(o, m, dome(o, m, 10, 13, 1.6), TINT[k], 61 + k * 7, cuts=[(G(d, w, .3), 3) for d, w in cuts], planes=.55, line=1.15); sk = skin(o, 5 + k); edge = 6. + o.noise(16) * .5
+        top = m * smooth(edge + .7, edge - .7, o.gy); o.over(lerp(np.array((248, 243, 224.)), np.clip(np.array(TINT[k], np.float32) * 1.6, 0, 240), .16) * (.75 + .25 * sk) * (1 + o.noise(14)[..., None] * .03), top * smooth(-.3, 1.4, o.gy)); paint(o, m * smooth(edge, edge + .6, o.gy) * smooth(edge + 2.6, edge + 1.2, o.gy), (60, 54, 48), .55)
         if k == 0: hang(o, [(-42, 8), (-39, 2), (-30, -2), (-11, -1)], 33, .5, .8, 2)
         if k == 2: hang(o, [(18, 0), (31, -1), (42, 3)], 59, .42, .7, 2)
         if k == 1: hang(o, [(-6, 0), (8, 0)], 61, .3, .6, 1.5)
@@ -127,10 +127,9 @@ def _(o): paint(o, smooth(1.35, 1, np.hypot(o.gx / 3.8, (o.gy - .9) / 4.2)), (19
 @part('frown', -30, -10, 60, 22)
 def _(o):
     for d in (-1, 1): m = o.mask([[(x * d, y) for x, y in points('M3 5 L5 0 L26 -7 L28 -2 L6 7.5 Z')[0]]], .3); shadow(o, m, .6, 1.8, 1, .6); carve(o, m, dome(o, m, 4, 4, .6), (138, 116, 103), 71 + d, planes=.4, line=1., grain=.6)
-if __name__ == '__main__':
+def go(n): f, b = FN[n]; o = Sheet(*b, seed=sum(map(ord, n))); f(o); o.save(f'{OUT}/{n}.png'); return n
+def run():
     from multiprocessing import Pool
-    names = [n for n in FN if not ONLY or n in ONLY]
-    def go(n): f, b = FN[n]; o = Sheet(*b, seed=sum(map(ord, n))); f(o); o.save(f'{OUT}/{n}.png'); return n
-    globals()['go'] = go
-    with Pool(8) as p: [print(n, end=' ', flush=True) for n in p.imap_unordered(go, names)]
+    with Pool(4) as p: [print(n, end=' ', flush=True) for n in p.imap_unordered(go, [n for n in FN if not ONLY or n in ONLY])]
     json.dump({n: FN[n][1] for n in FN}, open(f'{OUT}/boxes.json', 'w'))
+if __name__ == '__main__': run()
