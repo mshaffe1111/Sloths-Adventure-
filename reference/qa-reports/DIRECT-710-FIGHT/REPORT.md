@@ -109,4 +109,9 @@ ART-W6's (t-art-w6 2851fba42, `reference/art/w7-hall`): what a sideways screen s
 - Sideways the words box stands over most of the hollow in his chest; upright all of it shows.
 - **In the real app** (looked at from the start, upright and sideways): the card at the start says "7-76, The Open Door, reach the shrine", and the bar at the top never moves and hides the top of his face. Both belong to the level's place in the list, which it does not have yet.
 - No real phone has measured the frame time.
-- The whole suite: begun on an older hash and stopped by me at 3,933 passed; six failed, the same six as on World 7's base without any of this (`artUse`, and five with no `takeThumbs`, which REL-52's version 3 is said to cure). It has not run on this hash.
+- **The whole suite has NOT finished on the counted hash, 25b0d5ae8eeb860304581d6c61dd51fbb2c94793.** 632 of its 1,221 files are through and 589 have not run (stopped 1:49 AM ET, 12-24, on the lead's word).
+  - Through: every file of the seven folders in plain ASCII order (`LC_ALL=C sort`) up to and with `src/game/groundInk.test.ts`. The first run was cut off by its own 7,000 s limit after 592 files; the group of 40 after it ran to its end, 273 of 273.
+  - One red: `artCutin.test.ts:134`. `src/assets/w6to10/props-made/w7c.webp` is 134,412 bytes and `manifest.json` says 101,120. It is World 7's base's (already so in b5df56410); REL-52 and the lead have it. (`R-165.312` in the log is a marked TODO, not a new red.)
+  - **Not run in it: `src/game/groundSeams.test.ts` to `src/game/zones.test.ts`**, all straight in `src/game/`. golemFight, giantBoss, stageBackdrops, storyDirect and victoryScenes are among them; the near tests (390 of 390 on this hash) are not a stand-in for the rest.
+  - The lead: the rest runs when Matt starts us again, best on World 7's joined base. In groups with a total each: the whole list in one command outlasts a two-hour limit, and a cut-off run looks like a green one unless its closing totals are looked for.
+  - Neither fb23261912fd8d47ea934fa755e9c29d09d942cf (the hall's walls) nor 32c5c236e213cc293708efc258a5660458e1cb4f (two catalog rows) has had the whole suite.
