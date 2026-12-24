@@ -1,0 +1,213 @@
+diff --git a/src/game/handMadePace.test.ts b/src/game/handMadePace.test.ts
+index 0830b03fa5..4aeabcf5cb 100644
+--- a/src/game/handMadePace.test.ts
++++ b/src/game/handMadePace.test.ts
+@@ -20,9 +20,11 @@ import { TIDE_TOYS } from './direct/tideHarness.ts';
+ import { PACE, paceFaults, paceOf, quietOf, Watch, watched, type Pace } from '../../tools/inspect/wayPace.ts';
+ 
+ const ALL = generateAllLevels().filter((l) => !l.secret), MINE = ALL.filter((l) => l.worldIndex >= 6 && DIRECT_LEVELS[l.id]), SETTINGS = ['normal', 'easy'] as const;
++/** (a guardian's fight was never held to two minutes, in no world: nobody is made to fight on for the clock's sake) */
++const guardian = (l: { objectiveType: string }): boolean => l.objectiveType === 'boss_lair';
+ 
+-for (const l of MINE) for (const s of SETTINGS) test(`${l.id} ${s}: two minutes or more for the quick player, and never over 4 s with nothing to do`, () => {
+-  assert.deepEqual(paceFaults(paceOf(l.id, s), s), []);
++for (const l of MINE) for (const s of SETTINGS) test(`${l.id} ${s}: ${guardian(l) ? 'a guardian, as long as it is' : 'two minutes or more for the quick player'}, and never over 4 s with nothing to do`, () => {
++  assert.deepEqual(paceFaults(paceOf(l.id, s), s, guardian(l)), []);
+ });
+ 
+ /** the animals of a level nobody has met: each must have its line, on the way to the first of its kind */
+@@ -44,6 +46,11 @@ test('a first meeting: an animal no earlier level has shown has its line before
+   assert.deepEqual(bad, []);
+ });
+ 
++test('planted: a guardian of 68 s is no fault, and any other level of 68 s is; 5 s with nothing to do are one for both', () => {
++  const q: Pace = { bot: 'expert', end: 'shrine', rescues: 0, time: 68, quiet: [] }, idle: Pace = { ...q, quiet: [{ x0: 0, x1: 9, y: 0, t0: 3, s: 5 }] };
++  assert.deepEqual([paceFaults(q, 'normal', true), paceFaults(q, 'normal').length, paceFaults(idle, 'normal', true).length], [[], 1, 1]);
++});
++
+ test('planted: a new animal with no line, and one whose line comes late', () => {
+   const st = { spawnX: 100, enemies: [{ type: 'frog', x: 2000 }, { type: 'snake', x: 900 }] } as unknown as GeneratedStage, say = (x: number): Say[] => [{ x, text: 'Look.', meets: 'frog' }], known = new Set(['snake']);
+   assert.deepEqual([meetFaults(st, [], known).length, meetFaults(st, say(1900), known).length, meetFaults(st, say(1500), known).length, meetFaults(st, [], new Set()).length], [1, 1, 0, 2]);
+diff --git a/src/game/wayMovers.test.ts b/src/game/wayMovers.test.ts
+index 64ae42e152..4c2a3cbb1c 100644
+--- a/src/game/wayMovers.test.ts
++++ b/src/game/wayMovers.test.ts
+@@ -32,6 +32,12 @@ test('his friends coming after him, the head or the hand that carries him, a cha
+   assert.deepEqual([now({ kind: 'picture', run: {} }), now({ kind: 'picture', run: null }), now({ kind: 'dugHall' })], ['watch', null, null]);
+   assert.deepEqual([[], [{ what: 'click' }], [{ what: 'click' }, { what: 'stands' }]].map((log) => now({ kind: 'twoBodies', log })), [null, 'watch', null]);
+ });
++test('the Golem: a wave that runs at him and the sentence he holds still for are deeds; what comes back to him, and what he has laid, he waits for; asleep, or the wave gone by, nothing', () => {
++  const golem = (part: string, o: { todo?: number; wave?: [number, number]; said?: [string, number] } = {}) => ({ kind: 'copyHand', it: { todo: Array(o.todo ?? 0).fill(0) }, fight: { part, waves: o.wave ? [{ x: o.wave[0], d: o.wave[1] }] : [] }, said: o.said ? { mode: o.said[0], knocks: Array(o.said[1]).fill(0) } : null });
++  assert.deepEqual([now(golem('game')), now(golem('game', { todo: 1 })), now(golem('one', { wave: [800, 1] })), now(golem('one', { wave: [1200, 1] })), now(golem('one', { wave: [300, 1] }))], [null, 'watch', 'deed', null, null]);
++  assert.deepEqual([now(golem('three', { said: ['says', 2] })), now(golem('three', { said: ['ear', 1] })), now(golem('three', { said: ['ear', 0] })), now(golem('broken'))], ['deed', 'watch', null, 'watch']);
++  assert.equal(closing([golem('end')]), true);
++});
+ test('on the slide: what lies ahead of him, soon enough; and a petal he must lean over to, never one in his own line', () => {
+   const at = (obstacles: number[], petals: Array<[number, number]>) => stirs([], HIM, 0, -1, () => undefined, { sliding: true, sim: { z: 100, x: 0, c: { speed: 10, obstacles: obstacles.map((z) => ({ z })), petals: petals.map(([z, x]) => ({ z, x })) } } });
+   assert.deepEqual([at([115], []), at([90], []), at([100 + 10 * STIRS.slide + 5], []), at([], [[110, 1.5]]), at([], [[110, 0.2]]), at([], [])], ['deed', null, null, 'deed', null, null]);
+diff --git a/tools/inspect/golemRing.ts b/tools/inspect/golemRing.ts
+index fa00386a5f..1fb0cec030 100644
+--- a/tools/inspect/golemRing.ts
++++ b/tools/inspect/golemRing.ts
+@@ -7,7 +7,7 @@ import '../../src/game/headlessDom.ts';
+ import { chairToy } from '../../src/game/direct/chairsToy.ts';
+ import { GOLEM_RING_TOY, RING_ROW, golemRingLayout } from '../../src/game/direct/golemRingHarness.ts';
+ import type { GolemPiece } from '../../src/game/pieces/golemPiece.ts';
+-import type { Pad } from '../../src/game/realPlay.ts';
++import type { Pad, RealPlay } from '../../src/game/realPlay.ts';
+ 
+ const DT = 1 / 30;
+ /** `react`: how long after he sees it he does something (s); `stays`: how long he looks at the rune he has knocked on (s); `off`: how far he then goes; `plays`: what he tries first; `slab`: he uses it */
+@@ -27,8 +27,8 @@ const dice = (seed: number) => { let s = (seed * 2654435761) >>> 0; return () =>
+ /** the room, and a Pokey who can be hurt: RealPlay's own cannot (`safe`), and then no wave ever touches him and every hand looks better than it is */
+ function mortal(setting: 'normal' | 'easy') { const r = chairToy(GOLEM_RING_TOY, golemRingLayout, setting); r.safe = false; r.p.invincibleTimer = 0; return r; }
+ 
+-export function ringPlay(name: string, setting: 'normal' | 'easy', seed: number, most = 150): RingPlay {
+-  const h = HANDS[name], d = dice(seed), r = mortal(setting), p = r.p, R = RING_ROW, G = (r.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((q) => q.kind === 'copyHand') as GolemPiece, f = G.fight, it = G.it;
++export function ringPlay(name: string, setting: 'normal' | 'easy', seed: number, most = 150, /** the whole fight's own room, at this round already */ own?: RealPlay): RingPlay {
++  const h = HANDS[name], d = dice(seed), r = own ?? mortal(setting), p = r.p, R = RING_ROW, G = (r.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((q) => q.kind === 'copyHand') as GolemPiece, f = G.fight, it = G.it;
+   const rune = R.x0 + 34, jit = (v: number) => v * (0.75 + 0.5 * d());
+   let mode: 'play' | 'go' | 'look' | 'leave' | 'wait' = h.plays ? 'play' : 'go', left = jit(1), did = 0, stays = h.stays, seen = NaN, waves = 0, wasWaves = 0, before: RingPlay['before'] = null, game = 0, to = 0, lives = 0, hp = p.hp, air = 0;
+   let t = 0;
+@@ -68,9 +68,9 @@ export const HANDS2: Record<string, { react: number; stays: number; plan: boolea
+   'looks on': { react: 0.5, stays: 2.4, plan: false, dark: 1, over: 0.7 },
+   'does nothing': { react: 0, stays: 0, plan: false, dark: 0, over: 0, never: true },
+ };
+-export function holesPlay(name: string, setting: 'normal' | 'easy', seed: number, most = 120): RingPlay & { holes: number; tocks: number } {
+-  const h = HANDS2[name], d = dice(seed), r = mortal(setting), p = r.p, F = RING_ROW.floor, G = (r.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((q) => q.kind === 'copyHand') as GolemPiece, f = G.fight, it = G.it, H = G.holes!;
+-  f.awake = true; f.part = 'broken' as typeof f.part;
++export function holesPlay(name: string, setting: 'normal' | 'easy', seed: number, most = 120, own?: RealPlay): RingPlay & { holes: number; tocks: number } {
++  const h = HANDS2[name], d = dice(seed), r = own ?? mortal(setting), p = r.p, F = RING_ROW.floor, G = (r.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((q) => q.kind === 'copyHand') as GolemPiece, f = G.fight, it = G.it, H = G.holes!;
++  if (!own) { f.awake = true; f.part = 'broken' as typeof f.part; }
+   for (let i = 0; i < 400 && f.part !== 'two'; i++) r.frame({});
+   const t0 = it.t, from = it.count.copied;
+   let left = h.react, over = 0, rest = 0, tock = -1, pick = -1, planned = false, before: RingPlay['before'] = null, lives = 0, hp = p.hp, x0 = p.x, stuck = 0;
+@@ -117,12 +117,14 @@ export const HANDS3: Record<string, { react: number; order: number; stone: numbe
+   'never knocks': { react: 0.3, order: 0, stone: 0, still: 9, never: 'knocks' },
+   'never stops': { react: 0.3, order: 0, stone: 0, still: 0, never: 'stops' },
+ };
+-export function saidPlay(name: string, setting: 'normal' | 'easy', seed: number, most = 150): RingPlay & { tries: number[]; hops: number } {
+-  const h = HANDS3[name], d = dice(seed), r = mortal(setting), p = r.p, R = RING_ROW, F = R.floor, G = (r.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((q) => q.kind === 'copyHand') as GolemPiece, f = G.fight, it = G.it, S = G.said!;
+-  f.awake = true; f.part = 'broken' as typeof f.part;
+-  for (let i = 0; i < 400 && f.part !== 'two'; i++) r.frame({});
+-  // (down through a hole, and all three places done)
+-  G.holes!.done = true; f.part = 'after' as typeof f.part;
++export function saidPlay(name: string, setting: 'normal' | 'easy', seed: number, most = 150, own?: RealPlay): RingPlay & { tries: number[]; hops: number } {
++  const h = HANDS3[name], d = dice(seed), r = own ?? mortal(setting), p = r.p, R = RING_ROW, F = R.floor, G = (r.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((q) => q.kind === 'copyHand') as GolemPiece, f = G.fight, it = G.it, S = G.said!;
++  if (!own) {
++    f.awake = true; f.part = 'broken' as typeof f.part;
++    for (let i = 0; i < 400 && f.part !== 'two'; i++) r.frame({});
++    // (down through a hole, and all three places done)
++    G.holes!.done = true; f.part = 'after' as typeof f.part;
++  }
+   for (let i = 0; i < 400 && f.part !== 'three'; i++) r.frame({});
+   const t0 = it.t, X = (x: number) => R.x0 + x;
+   let order: number[] = [], /** what he has knocked on in this order */ laid: number[] = [], side = 1, rest = h.react, lost = 0, stand = 220, stood = 0, hops = 0, lives = 0, hp = p.hp, set = -1, air = 0;
+@@ -152,6 +154,15 @@ export function saidPlay(name: string, setting: 'normal' | 'easy', seed: number,
+   }
+   return { home: f.part === 'end', t: it.t - t0, game: 0, hearts: S.count.hearts, free: S.count.free, oofs: it.count.oofs, lives, before: null, tries: [...S.tries], hops, told: G.told.filter((q) => q.t >= t0).map((q) => `${(q.t - t0).toFixed(1)} ${q.what}`).join(', ') };
+ }
++/** ALL THREE ROUNDS IN ONE GO, from the sleeping giant to the end (ENG-BOTS2, for the pace test): the hand of each round goes on from where the last one left him */
++export function fightPlay(name: 'knows it' | 'ordinary' | 'child', setting: 'normal' | 'easy', seed: number): { home: boolean; at: string } {
++  const r = mortal(setting), G = (r.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((q) => q.kind === 'copyHand') as GolemPiece, end = (at: string, home = false) => ({ home, at: `${at} (x ${Math.round(r.p.x)}, y ${Math.round(r.p.y)}, ${G.fight.part})` });
++  if (!ringPlay(name, setting, seed, 150, r).home) return end('round one');
++  if (!holesPlay(name, setting, seed, 120, r).home) return end('round two');
++  if (!saidPlay(name, setting, seed, 150, r).home) return end('round three');
++  return end('the end', true);
++}
++
+ if (process.argv[1]?.endsWith('golemRing.ts')) {
+   const a = process.argv.slice(2);
+   if (a[0] === '--trace') console.log(ringPlay(a[1], a[2] as 'normal', Number(a[3])));
+diff --git a/tools/inspect/wayHands.ts b/tools/inspect/wayHands.ts
+index a4c5df6b77..96548bc0fa 100644
+--- a/tools/inspect/wayHands.ts
++++ b/tools/inspect/wayHands.ts
+@@ -18,6 +18,7 @@ import type { Setting } from '../../src/game/direct/lay.ts';
+ import { HALL75_TOY, hall75Layout, MARKS_75 } from '../../src/game/direct/hall75Harness.ts';
+ import { pilot } from '../engine/d75pilot.mjs';
+ import { HANDS } from '../difficulty/hand.ts';
++import { fightPlay } from './golemRing.ts';
+ import { play72 } from '../difficulty/climb72.ts';
+ import { play79 } from '../difficulty/hall79Hand.ts';
+ import { ride74 } from '../difficulty/level74Hand.ts';
+@@ -46,6 +47,7 @@ export const WAY_HANDS: Readonly<Record<string, (setting: Setting, w: Pace2, see
+   '7-6': (s, w, n) => play76(s, who(w), n),
+   '7-7': (s, w, n) => { const q = playHeavy(s, who(w), n); return { out: q.done, at: q.log.join('; ') }; },
+   '7-9': (s, w, n) => { const q = play79(s, who(w), n); return { out: q.done, at: q.at }; },
++  '7-10': (s, w, n) => { const q = fightPlay(w === 'quick' ? 'knows it' : 'ordinary', s, n); return { out: q.home, at: q.at }; },
+ };
+ /** the hand's run: at the door or not, the hearts it cost, and the level in play */
+ export interface HandRun extends Played { hearts: number; seconds: number }
+@@ -57,9 +59,9 @@ export function handRun(stage: string, setting: Setting, w: Pace2, seed = 1, onF
+     const step = r.frame.bind(r); r.frame = (pad) => { step(pad); frames++; onFrame?.(r); };
+   }, () => play(setting, w, seed));
+   // (his last steps to the door, if his owner's hand stops before it)
+-  const e = sim!.e as unknown as { exitOn: boolean; statHeartsLost: number };
+-  for (let k = 0; q.out && !e.exitOn && k < 240; k++) sim!.frame({ right: true });
+-  return { out: q.out && e.exitOn, at: q.out && !e.exitOn ? `he stands before the door (x ${Math.round(sim!.p.x)}, y ${Math.round(sim!.p.y)})` : q.at, hearts: e.statHeartsLost, seconds: frames / 30 };
++  const e = sim!.e as unknown as { exitOn: boolean; fightWon?: boolean; statHeartsLost: number }, there = () => e.exitOn || !!e.fightWon; // (a guardian's level is won, and ends by itself)
++  for (let k = 0; q.out && !there() && k < 1500; k++) sim!.frame(k < 240 ? { right: true } : {});
++  return { out: q.out && there(), at: q.out && !there() ? `he stands before the door (x ${Math.round(sim!.p.x)}, y ${Math.round(sim!.p.y)})` : q.at, hearts: e.statHeartsLost, seconds: frames / 30 };
+ }
+ 
+ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+diff --git a/tools/inspect/wayMovers.ts b/tools/inspect/wayMovers.ts
+index c0f5637863..49d580b04c 100644
+--- a/tools/inspect/wayMovers.ts
++++ b/tools/inspect/wayMovers.ts
+@@ -46,6 +46,10 @@ const OF: Record<string, (q: never, p: Him, dir: number, on: number) => Stir> =
+   // the chairs of a wall on their way out, or the one under him about to go (chairWall.ts)
+   chairWall: (q: { walls: ReadonlyArray<{ laid: { row: { x: number } }; run: { seats: ReadonlyArray<{ k: number; trod: number }> } }>; lone: ReadonlyArray<{ run: { seat: { trod: number } } }> }, p) =>
+     (q.walls.some((w) => w.run.seats.some((s) => s.trod >= 0)) || q.lone.some((l) => l.run.seat.trod >= 0) ? 'deed' : q.walls.some((w) => Math.abs(w.laid.row.x - p.x) < STIRS.near && w.run.seats.some((s) => s.k > 0 && s.k < 1)) ? 'watch' : null),
++  // the Golem (copyHand.ts, golemFight.ts, golemSentence.ts): while the giant says his sentence the deed is to hold still, as under the basket's ears (wayPace.ts watched); a wave that runs at him; and
++  // what he did himself comes back to him, or the round he has won gives way to the next
++  copyHand: (q: { it: { todo: readonly unknown[] }; fight: { part: string; waves: ReadonlyArray<{ x: number; d: number }> }; said?: { mode: string; knocks: readonly unknown[] } | null }, p) =>
++    (q.fight.part === 'three' && q.said?.mode === 'says') || q.fight.waves.some((w) => (p.x - w.x) * w.d > 0 && Math.abs(p.x - w.x) < STIRS.near / 2) ? 'deed' : q.it.todo.length || q.fight.part === 'broken' || q.fight.part === 'after' || (q.fight.part === 'three' && !!q.said?.knocks.length) ? 'watch' : null,
+   // a carving, before it begins for him and after it is done
+   picture: (q: { run?: unknown }) => (q.run ? 'watch' : null),
+ };
+@@ -61,7 +65,7 @@ export function stirs(pieces: readonly { kind: string }[], p: Him, dir: number,
+   }
+   return out;
+ }
+-/** the level is over and shows him its last picture by itself: from here on it is no play (7-9: the brow lies level, and he opens his eyes) */
+-export const closing = (pieces: readonly { kind: string }[]): boolean => pieces.some((q) => q.kind === 'hall' && !!(q as unknown as { brow?: { run: { done: unknown } } }).brow?.run.done);
++/** the level is over and shows him its last picture by itself: from here on it is no play (7-9: the brow lies level, and he opens his eyes; 7-10: the giant is won) */
++export const closing = (pieces: readonly { kind: string }[]): boolean => pieces.some((q) => (q.kind === 'hall' && !!(q as unknown as { brow?: { run: { done: unknown } } }).brow?.run.done) || (q.kind === 'copyHand' && (q as unknown as { fight?: { part: string } }).fight?.part === 'end'));
+ /** the kinds it knows (for its test) */
+ export const KNOWN = Object.keys(OF);
+diff --git a/tools/inspect/wayPace.ts b/tools/inspect/wayPace.ts
+index 1eca1a4535..8798778be2 100644
+--- a/tools/inspect/wayPace.ts
++++ b/tools/inspect/wayPace.ts
+@@ -13,6 +13,7 @@
+ import { pathToFileURL } from 'node:url';
+ import { firstTimer } from './firsttimer.ts';
+ import { CAST_BOTS } from './castBots.ts';
++import { generateAllLevels } from '../../src/game/worldsData.ts';
+ import { closing, stirs } from './wayMovers.ts';
+ import { handRun, WAY_HANDS, type Pace2 } from './wayHands.ts';
+ import type { RealPlay } from '../../src/game/realPlay.ts';
+@@ -146,10 +147,10 @@ export function timeOf(stage: string, setting: 'normal' | 'easy', w: Pace2, seed
+   return { by: bot, out: r.end === 'shrine' && !r.rescues, time: r.time + steps.pictures };
+ }
+ /** what is wrong, in words */
+-export function paceFaults(q: Pace, setting: 'normal' | 'easy'): string[] {
++export function paceFaults(q: Pace, setting: 'normal' | 'easy', /** a guardian, by its kind: none of them was ever held to two minutes, a fight is as long as it is and is not padded (the lead, 12-24). Nothing to do for 4 s is as bad there as anywhere */ guardian = false): string[] {
+   if (q.end !== 'shrine' || q.rescues) return [`the quick player's run ends ${q.end}${q.rescues ? `, lifted on ${q.rescues} times` : ''}: nothing can be read off it`];
+   const idle = q.quiet.reduce((a, k) => a + (k.s > PACE.gap[setting] ? k.s : 0), 0);
+-  return [...(q.time < PACE.least ? [`${q.time.toFixed(0)} s for a quick player: ${PACE.least} or more`] : []), ...q.quiet.filter((k) => k.s > PACE.quiet).map((k) => `nothing to do for ${k.s} s, from x ${k.x0} to ${k.x1} at y ${k.y} (${k.t0} s in): ${PACE.quiet} at the most`),
++  return [...(q.time < PACE.least && !guardian ? [`${q.time.toFixed(0)} s for a quick player: ${PACE.least} or more`] : []), ...q.quiet.filter((k) => k.s > PACE.quiet).map((k) => `nothing to do for ${k.s} s, from x ${k.x0} to ${k.x1} at y ${k.y} (${k.t0} s in): ${PACE.quiet} at the most`),
+     ...(idle > PACE.share * q.time ? [`${idle.toFixed(0)} of its ${q.time.toFixed(0)} s with nothing to do: a fifth at the most`] : [])];
+ }
+ 
+@@ -157,7 +158,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)
+   const arg = (k: string) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : undefined; };
+   if (arg('--time')) console.log(JSON.stringify(timeOf(arg('--stage')!, (arg('--setting') ?? 'normal') as 'normal', arg('--time') as Pace2, Number(arg('--seed') ?? 1))));
+   else for (const s of (arg('--setting') ? [arg('--setting')] : ['normal', 'easy']) as Array<'normal' | 'easy'>) {
+-    const q = paceOf(arg('--stage')!, s, Number(arg('--seed') ?? 1)), bad = paceFaults(q, s);
++    const q = paceOf(arg('--stage')!, s, Number(arg('--seed') ?? 1)), bad = paceFaults(q, s, generateAllLevels().find((l) => l.id === arg('--stage'))?.objectiveType === 'boss_lair');
+     console.log(`${arg('--stage')} ${s}: ${q.end}, ${q.time.toFixed(0)} s, lifted on ${q.rescues}x; quiet: ${q.quiet.slice(0, 5).map((k) => `${k.s} s at x ${k.x0}-${k.x1}`).join(', ')}\n  ${bad.length ? `RED: ${bad.join('\n       ')}` : 'whole'}`);
+   }
+ }
