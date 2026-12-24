@@ -105,7 +105,7 @@ export function level76Layout(s: Setting): DirectLayout {
     faces: [{ x: a + d.finger / 2, floor: F, w: d.finger, bends: d.bends, hand: true, rise: base - F + P.up, speed: d.speed, ...palmSoon(s), shines: { from: height, to: F, out: height + 120 }, answer: { x: b + w / 2, floor: base, w: w - 4 }, groove: [{ x: a + d.finger / 2, y: F + 20 }, { x: a + d.finger / 2, y: base }] }],
     cracks: Array.from({ length: d.tiles }, (_, k) => ({ x0: b + k * d.tile + 1, x1: b + (k + 1) * d.tile - 1, y: F, lands: base })),
     // (the great voice's word for this level: it lights as the palm has him up in the light; ENG-W6HERD's, litWord.ts)
-    words: [{ word: 'IS', x: end + P.out / 2, y: up - 215, on: faceTop(0) }],
+    words: [{ word: 'IS', x: end + P.out / 2, y: up - 150, on: faceTop(0) }],
   });
   for (const [x0, x1] of drops) {
     const q = beats.find((e) => x0 >= e.x0 && x1 <= e.x1)!;
