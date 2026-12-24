@@ -15,6 +15,7 @@
 import type { FirstClear, PlayRecord } from './playRecords.ts';
 import { isPetalStage } from './stagePlan.ts';
 import { dotPresent } from './wayside.ts';
+import { word710 } from './words710.ts';
 
 export const POKEY_JOURNAL: Record<number, string> = {
   1: "Left home. Dot says I forgot something. I didn't. I checked.",
@@ -122,8 +123,8 @@ export const STAGE_LINES: Record<string, string> = {
   '7-5': "The stone sentries don't talk either. I'm starting to miss being interrupted.",
   '7-6': "The old floors fell in a step behind me. I've never been a step ahead of anything before.",
   '7-7': "Old things in the ruins, wrapped with care for somebody's family. Big hands did the wrapping. I didn't ask whose.",
-  '7-8': 'Climbed to the top of the temple. Turned to tell Dot the view was good. Told the view instead.',
-  '7-9': "Fought through the Golem's hall. Everything I've met since home was in there, and they'd all heard of me.",
+  '7-8': word710('journal78'),
+  '7-9': word710('journal79'),
   '7-10': 'The Golem called me fast. It took him a while to say it. I made him say it twice.',
   'S-1': "Thornbark fought exactly like me, only meaner. I'd always wondered what I look like angry. Not great.",
   // World 8 · Twilight Treetops

@@ -1,0 +1,82 @@
+/** 7-10 IN ITS PLACE (DIRECT-65): World 7's guardian is the room where nobody is beaten, on the map, in the story, in the save. What happens in it: golemFight.test.ts. */
+import './headlessDom.ts';
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { generateAllLevels, stageDescription } from './worldsData.ts';
+import { generateStage } from './stageGenerator.ts';
+import { DIRECT_LEVELS } from './direct/registry.ts';
+import { RealPlay } from './realPlay.ts';
+import { setDifficulty } from './difficulty.ts';
+import { bossPanels, bossSpeaksFirst, BOSS_STORIES } from './storyBosses.ts';
+import { sceneList, scenePanels, unlockedScenes } from './sceneList.ts';
+import { AFTER_BOSS, nextAfterBoss } from './storyChapters.ts';
+import { GOLEM_TALK, golemTalk, MATT_SAID_YES, word710 } from './words710.ts';
+import { storyBefore } from '../components/screenFlow.ts';
+import { goalInfo } from '../components/hud/goalInfo.ts';
+
+const LVL = () => generateAllLevels().find((l) => l.id === '7-10')!;
+
+test('the level the map opens is the room, on both settings: no guardian to strike, no arena, no door', () => {
+  assert.ok(DIRECT_LEVELS['7-10']);
+  for (const s of ['normal', 'easy'] as const) {
+    const st = generateStage(LVL(), s);
+    assert.ok(st.fight && st.copies, `${s}: the fight is laid`);
+    assert.equal(st.boss ?? null, null); assert.equal(st.arena ?? null, null);
+  }
+  assert.equal(LVL().objectiveType, 'boss_lair', "it is still World 7's guardian: its medal, its stars and World 8 hang on that");
+});
+
+test('the map and the start card ask what the level asks, and nobody is told to hit back', () => {
+  const l = LVL();
+  assert.equal(stageDescription(l, 'normal'), 'Find out what the big one wants.');
+  assert.equal(goalInfo(l).line, 'This stage: Find out what the big one wants');
+  // (every other guardian's level says what it said, and has no card)
+  for (const q of generateAllLevels().filter((k) => k.objectiveType === 'boss_lair' && k.worldIndex !== 7)) { assert.match(q.description, /^Face .*hit back\.$/); assert.equal(goalInfo(q).line, ''); }
+});
+
+test('no scene and no card before it: the level opens on him, asleep; every other guardian still speaks first', () => {
+  assert.equal(storyBefore(LVL(), { firstStage: false, worldSeen: true }), null);
+  for (const l of generateAllLevels().filter((k) => k.objectiveType === 'boss_lair' && k.worldIndex !== 7)) assert.equal(storyBefore(l, { firstStage: false, worldSeen: true }), 'boss_intro', l.id);
+  assert.equal(bossSpeaksFirst({ worldIndex: 7, secret: 'thornbark' }), true, "Thornbark, World 7's secret, still does");
+  assert.equal(BOSS_STORIES[7].intro.length, 0);
+  // (and the page of scenes offers none that never plays)
+  const ids = sceneList().map((e) => e.id); assert.ok(!ids.includes('boss7') && ids.includes('beaten7') && ids.includes('boss6') && ids.includes('boss8'));
+});
+
+test('won, the save opens World 8, keeps the better time, and the photograph comes after it, once', () => {
+  assert.deepEqual(AFTER_BOSS[7], ['photograph']);
+  assert.equal(nextAfterBoss(7, []), 'photograph'); assert.equal(nextAfterBoss(7, ['photograph']), undefined);
+  const open = unlockedScenes({ cleared: new Set(['7-9', '7-10']), memories: [], gateFound: false, thornHeart: false }).map((e) => e.id);
+  assert.ok(open.includes('beaten7') && open.includes('mem_photograph') && open.includes('open8'));
+});
+
+test('it starts on the first try and on every one after it: he is asleep, and nothing costs a heart yet', () => {
+  for (const easy of [false, true]) for (const variant of [1, 2]) {
+    setDifficulty(easy ? 'easy' : 'normal'); const r = new RealPlay('7-10', variant), q = (r.e as unknown as { pieces: Array<{ kind: string; fight?: { part: string; awake: boolean } }> }).pieces.find((k) => k.kind === 'copyHand')!;
+    assert.ok(q.fight); assert.equal(q.fight!.part, 'game'); assert.equal(q.fight!.awake, false);
+    for (let i = 0; i < 90; i++) r.frame({});
+    assert.equal(r.p.hp, r.p.maxHp);
+  }
+  setDifficulty('normal');
+});
+
+test('won, the level ends by itself, once, with points on its card for the finding out and for every heart left', () => {
+  const r = new RealPlay('7-10', 1), e = r.e as unknown as { pieces: Array<{ kind: string; fight?: { part: string; awake: boolean; hearts: boolean }; since?: number }>; runScore: number; fightWon: boolean }, q = e.pieces.find((k) => k.kind === 'copyHand')!;
+  for (let i = 0; i < 20; i++) r.frame({});
+  q.fight!.awake = q.fight!.hearts = true; q.fight!.part = 'end';
+  let score = -1; for (let i = 0; i < 30 * 30 && score < 0; i++) { r.frame({}); if (e.fightWon) score = e.runScore; }
+  assert.equal(score, 20000 + 2000 * r.p.hp);
+});
+
+// ── the words that wait for Matt (words710.ts) ──
+test('every word that waits for Matt comes from the one table, and his yes is one line of it', () => {
+  const src = readFileSync(new URL('./words710.ts', import.meta.url), 'utf8');
+  assert.equal(src.match(/MATT_SAID_YES: boolean = /g)?.length, 1);
+  assert.deepEqual(BOSS_STORIES[7].defeat, GOLEM_TALK[MATT_SAID_YES ? 'next' : 'now']); assert.deepEqual(golemTalk(true), GOLEM_TALK.next);
+  assert.equal(bossPanels(7, 'defeat', 'Stone Idol Golem')[0].chapter, `${MATT_SAID_YES ? 'MUCH BETTER' : 'VICTORY'} · STONE IDOL GOLEM`);
+  assert.equal(bossPanels(7, 'defeat', 'Stone Idol Golem', false, true)[0].chapter, 'MUCH BETTER · STONE IDOL GOLEM');
+  const list = sceneList(), ctx = { finds: [], thornHeart: false, bossName: () => 'Stone Idol Golem' }, text = (id: string) => scenePanels(list.find((e) => e.id === id)!, ctx).map((p) => p.text).join(' ');
+  assert.equal(list.find((e) => e.id === 'beaten7')!.title, word710('scene')); assert.equal(list.find((e) => e.id === 'beaten7')!.hint, word710('hint')); assert.equal(list.find((e) => e.id === 'mem_photograph')!.hint, word710('hint'));
+  assert.ok(text('mem_photograph').includes(word710('hollow'))); assert.ok(text('boss8').includes(word710('eighth')));
+});
