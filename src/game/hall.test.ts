@@ -536,6 +536,17 @@ test('ONE RULE, ALWAYS: he stands on it, one breath, it goes. A hand that never 
   assert.ok(t.s().ride && t.sim.t - from > HALL.quick - 0.1 && t.sim.t - from < HALL.quick + 1.2, `${t.sim.t - from}`);
 });
 
+test('he may think: the piece that has just brought him lies still for 5 s and more under who stands on it, in every hall; its fingers count slowly the while, and then it does go', () => {
+  for (const setting of ['normal', 'easy'] as const) for (const hall of [1, 2, 3, 6, 7, 8] as const) {
+    const t = toy(setting, hall), see = watch(t, `hall ${hall}`);
+    while (!t.s().rides.length && t.sim.t < 30) { t.sim.frame(good(t)); see(); }
+    const q = hisPiece(t.r, t.s(), t.x()), from = t.sim.t; let up = 0;
+    assert.ok(q, `${setting}, hall ${hall}: he is on no piece`);
+    while (!t.s().ride && t.sim.t - from < 12) { t.sim.frame({}); see(); if (t.sim.t - from < 5) up = Math.max(up, ...[q.up.filter((u) => u > 0.5).length]); }
+    assert.ok(t.s().ride && t.sim.t - from > 5.2 && t.sim.t - from < 8, `${setting}, hall ${hall}: after ${(t.sim.t - from).toFixed(1)} s`);
+  }
+});
+
 test('a floor he can see is a floor he can stand on: down through a hole he walks about, its door stays shut with one eye open, and the hand under the hole takes him back up to the three', () => {
   for (const setting of ['normal', 'easy'] as const) for (const [hall, col] of [[2, 2], [6, 1], [8, 1]] as const) {
     const t = toy(setting, hall), see = watch(t, `hall ${hall}`), r = t.r;
