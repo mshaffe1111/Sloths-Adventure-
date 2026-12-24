@@ -188,7 +188,7 @@ export function build71(s: Setting, from: Start71 = 'foot'): DirectLayout {
         cracks: [{ x0: t0, x1: t1, y: TOP, lands: TOP + K.deep, home }],
       },
       nine,
-      { name: '10 the quiet end', x0: q0 - 50, x1: RX, floors: quiet, houses: [...STANDS_71], words: [{ word: 'MIND', x: Y71.door, y: Y71.last - 195, near: 170 }], afar: [{ what: 'chairs', x: QX + 440, y: Y71.last - 40, par: 0, from: q0, to: RX, over: Y71.last }] },
+      { name: '10 the quiet end', x0: q0 - 50, x1: RX, floors: quiet, houses: [...STANDS_71, /* (and the two great blocks over K's gate, which hung by their left end: hangcheck.ts. ENG-W6MUD) */ { x0: RX - 300, x1: RX - 30, y0: roof, y1: roof, legs: [RX - 300, RX - 30], foot: TOP, plain: true }], words: [{ word: 'MIND', x: Y71.door, y: Y71.last - 195, near: 170 }], afar: [{ what: 'chairs', x: QX + 440, y: Y71.last - 40, par: 0, from: q0, to: RX, over: Y71.last }] },
     ] as Beat[]).map(courts).map((b, k) => (k ? b : { ...b, petals: [...(b.petals ?? []), ...PETALS_71.map(([x, y]) => ({ x, floor: y + 34, n: 1 }))] })),
   };
 }
