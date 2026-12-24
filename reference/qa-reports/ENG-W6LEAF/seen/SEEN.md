@@ -14,8 +14,8 @@ what can be seen of it. A whole flag with its ring shows about 4,000 px, a heart
 | 7-4 | in | with gray off nothing (before ART-W6's paint: to be run again) |
 | 7-9 | out | it lays no flag, heart, petal or find in the engine's lists at all: nothing to judge |
 
-Run on Normal and Easy with the softer limits first; the table's numbers and the final limits are from Normal, both ways up. In 7-2, 25 petals under stone birds and the great bird at the end are
-drawn by their own pieces: the tool counts them and does not judge them; on the stills I opened, the petals show.
+Run on Normal and Easy with the softer limits first; the table's numbers and the final limits are from Normal, both ways up. In 7-2 the great bird at the end, which is the way out, is
+drawn by its own piece: the tool counts it and does not judge it. The 25 petals under the stone birds are judged since (below).
 
 ## The root, cured (seenorder.bundle, on 425ad109e)
 
@@ -42,3 +42,6 @@ Whole frames compared, the old order against the new, upright, over each level's
   he digs free. Both settings, both ways up. With a planted wall, 93 of 93 red.
 - Not judged: Meeca's ribbon in 7-6 (w7_pocket) is buried on purpose and the sure hand does not dig there.
 - 7-6 as painted (joined in bdf58f083): sideways, three of its seven flags were behind the dug hall's lit way out. Same rule, one word: 7 of 7, both settings, both ways up.
+- 7-2's 25 petals under the stone birds, one by one (7-2-birds-one-by-one.jpg: upright above, sideways below; asleep, awake, in flight): a bird never walks off its petal, it flies away with it a breath after he lands, unless
+  he touches it first. The petal itself, without its light: 270 to 315 px asleep, 286 to 332 awake, 724 to 775 in flight, on both settings; with its light 997 or more at every moment. thingsee judges them now (66 of 67 things of 7-2 seen,
+  the 67th is the great bird).
