@@ -1,11 +1,11 @@
-# World 7's paint, level by level (ART-W6, Thu 12-24, 12:15 PM ET)
+# World 7's paint, level by level (ART-W6, Thu 12-24, 12:09 PM ET)
 
 **The short of it**
 1. **Most of World 7 is painted already.** The gray is a switch. With it off, sky, ruins, ground, ledges, climbs and flags are the paint we own: `gray-switched-off.jpg`, all ten.
 2. **7-2 is finished.** It has no gray in it. Matt can look at it now.
 3. **7-7 is the one to finish today.** Its evening light is the best picture World 7 has (`7-7-now.jpg`), and five things in it are still gray.
 4. **I believe nothing in World 7 has to be painted new.** I carved 7-2's great faces, 7-4's bodies and the Golem's hand for $0; the Golem's face should come from the same hand, or it will not fit them. Then Matt sits at no screen for World 7: he looks at one picture, the face, and says yes or no.
-5. All of it is about **13 hours of my work**, one level after the other. That is reckoned at 15 to 25 minutes a thing with its tests, as last night's went. Two painters would halve it.
+5. All of it is about **14 hours of my work**, one level after the other. That is reckoned at 15 to 25 minutes a thing with its tests, as last night's went. Two painters would halve it.
 
 | | Gray today, with the switch off | What I carve or cut, in order | Hours |
 |---|---|---|---|
@@ -28,7 +28,7 @@
 | The Golem's face | if my carved one does not please him | one small run with the five sentry looks and Pokey looking up: 7 pictures, 16 tries, all edits, 22 to 33 minutes: **$1.01 to $1.52; $1.83 with a 40-minute limit** | the tap, and the first picture 7 to 16 minutes later |
 | Pokey looking up on a vine (7-6) | it is he himself, I can't carve him | in the same run | no |
 
-Run 1 as it stands (31 pictures, $2.45 to $3.90) is mostly World 6, and World 6 has shipped without it. I would drop it. The small run is not written yet.
+Run 1 as it stands (31 pictures, $2.45 to $3.90) is mostly World 6, and World 6 goes to Matt's merge without it. I would drop it. The small run is not written yet.
 
 **For ENG-W6A, before a level's switch goes off**
 - **Its hour.** `stageBackdrops.ts` has an hour for 7-1, 7-2, 7-3, 7-5, 7-7, 7-8 and 7-9; none for 7-4, 7-6 and 7-10, which stand in gray fog. PROPOSED: 7-4 `w7court`, 7-6 `w7dusk`; 7-8 `w7dusk` in place of `w7court` (it is an evening tower). A toy shows the fog until its own number is in that list.
