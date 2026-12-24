@@ -49,7 +49,9 @@ export class TroopPiece implements StagePiece {
   private idle = 0;
   /** since when she has him (s): from TEACH.fidgets on she grows impatient, and gives him a shake */
   private held = 0;
-  private shakes(): number { const u = (this.held - TEACH.fidgets) % TEACH.fidgets; return this.held > TEACH.fidgets && u < 0.5 && this.shows < 0 && !this.row.monkeys[this.by]?.back ? 0.07 * Math.sin(u * 38) * Math.sin((u / 0.5) * Math.PI) : 0; }
+  /** how far into a shake she is (s; -1 not) */
+  private get shaking(): number { const u = (this.held - TEACH.fidgets) % TEACH.fidgets; return this.by >= 0 && this.held > TEACH.fidgets && u < 0.6 && this.shows < 0 && !this.row.monkeys[this.by].back ? u : -1; }
+  private shakes(): number { const u = this.shaking; return u < 0 ? 0 : 0.17 * Math.sin(u * 38) * Math.sin((u / 0.6) * Math.PI); }
   /** he has got on by leaning */
   private knows = false;
   /** what is left of a lean he has let go of (s) */
@@ -132,7 +134,7 @@ export class TroopPiece implements StagePiece {
       const side = this.walked ? 0 : thumb.steer;
       if (side || this.rocks < 0) { this.idle = 0; if (this.shows >= 0) { this.phase = this.side() > 0 ? 0 : Math.PI; this.shows = -1; } } else this.idle += dt;
       this.held += dt;
-      const hers = this.shows < 0 && this.idle > TEACH.does;
+      const hers = this.shows < 0 && this.idle > (m.does ?? TEACH.does);
       if (side) this.lingers = LINGERS; else this.lingers = Math.max(0, this.lingers - dt);
       this.steer = side || (hers ? this.side() : 0);
       // (the lean `s` from now: it grows while a thumb holds it, stays a little after, and goes)
@@ -355,8 +357,14 @@ export class TroopPiece implements StagePiece {
       if (m.chain) { const c = this.chains.get(i); if (c) c.draw(ctx, p, host.t, i === this.by); else { ctx.fillStyle = '#4a4a55'; ctx.fillRect(m.x - 95, m.y - 18, 190, 18); } return; }
       const has = i === this.by, a = has ? this.angle() : i === this.rocks && this.by >= 0 && this.lean < 0.5 ? 0.55 * Math.sin(host.t * 4.2) : 0.05 * Math.sin(host.t * 1.3 + i * 2), up = has ? 1 : this.up[i], open = has || eyesOpen(m, host.t);
       let lx = p.x - m.x, ly = p.y - 60 - (m.y + 78);
-      if (has) { const f = throwAt(m, this.phase, this.lean); lx = f.vx; ly = f.vy; if (this.shows >= 0 && this.shows < TEACH.slow * 0.6) { const q = this.row.monkeys[this.rocks]; lx = q.x - m.x; ly = q.y - m.y; } else if (this.kept || this.shows >= 0) { lx = p.x - m.x; ly = p.y - m.y; } }
+      if (has) { const f = throwAt(m, this.phase, this.lean); lx = f.vx; ly = f.vy; if (this.shows >= 0 && this.shows < TEACH.slow * 0.6) { const q = this.row.monkeys[this.rocks]; lx = q.x - m.x; ly = q.y - m.y; } else if (this.kept || this.shows >= 0 || this.shaking >= 0) { lx = p.x - m.x; ly = p.y - m.y; } }
       drawMonkey(ctx, m, { a, up, open, has, lx, ly, ox: has ? this.off.x : 0, oy: has ? this.off.y : 0, back: m.back, rest: has || this.by >= 0 || this.fly ? 0 : m.first ? 8 : -26, t: host.t, i });
+      // (impatient: she looks at him, and shakes him so that it is to be seen)
+      if (has && this.shaking >= 0) {
+        const h = handsAt(m, a); ctx.save(); ctx.translate(h.x, h.y); ctx.rotate(-a); ctx.strokeStyle = '#f4ead0'; ctx.lineWidth = 6; ctx.lineCap = 'round'; ctx.beginPath();
+        for (const d of [-1, 1]) for (const k of [0, 1]) { const x = d * (50 + 20 * k), l = 26 + 10 * k; ctx.moveTo(x, 34 - l); ctx.quadraticCurveTo(x + d * 9, 34, x, 34 + l); }
+        ctx.stroke(); ctx.restore();
+      }
     });
     // the whole chain in the air, from his hands back; and in a heap where it came down
     if (this.whole && this.fly) {
