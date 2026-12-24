@@ -367,7 +367,7 @@ export class GolemPiece extends CopyHandPiece {
   protected drawUnder(ctx: CanvasRenderingContext2D, host: PieceHost) {
     const part = this.fight.part;
     this.drawShoulders(ctx, host);
-    if (part !== 'three') this.drawChest(ctx, host);
+    if (part !== 'three' && part !== 'after') this.drawChest(ctx, host);
     if (part === 'after' && this.glee > 0) this.drawLaugh(ctx, host); else if (this.sigh > 0 || (part === 'end' && this.since > RUNE.end.waits && this.since < RUNE.end.says)) this.drawSigh(ctx, host);
     if (this.dawn > 0) this.drawStorey(ctx, host);
     if (part === 'three' || part === 'end') { if (this.sigh <= 0) this.drawEyes(ctx, host); this.drawSaid(ctx); } else this.drawRune(ctx);
