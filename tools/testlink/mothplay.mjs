@@ -1,6 +1,6 @@
 /**
  * 8-5's MOTH PLAYED ON THE BUILT PAGE, by touch (ENG-W5F; the page's clock held, as crownsplay.mjs): python3 tools/testlink/build.py --toy w85, then
- *   node tools/testlink/mothplay.mjs <out dir> [--wide] [--react 300] [--seed 1] [--way bud|first|free] [--off] [--mash] [--limit 90] [--shots]
+ *   node tools/testlink/mothplay.mjs <out dir> [--wide] [--react 300] [--seed 1] [--way whole|stairs|last] [--off] [--mash] [--limit 90] [--shots]
  * `--url http://127.0.0.1:5785/`: a dev server (`TOY=w85 npx vite -c tools/testlink/vite.testlink.config.ts --port 5785`), while no page can be built.
  * One thumb: it leans by dragging, flicks up to jump and to kick off, stays on the glass to hold the leaf, and lifts to flick again. It acts on what it saw `react` ms ago, and never aims truer than some px.
  * Prints every take, kick and miss. Exit 1: not over in time, or the page threw.
@@ -25,31 +25,51 @@ await page.clock.install({ time: T0 }); await page.clock.pauseAt(T0 + 1000);
 await page.goto(arg('url', '') || `http://127.0.0.1:${server.address().port}/index.html`, { timeout: 180000 });
 for (let i = 0; i < 900 && !(await page.evaluate(() => !!window.__toy?.engine?.()?.pieces?.length)); i++) { await page.clock.runFor(100); await sleep(50); }
 for (let i = 0; i < 25; i++) { await page.clock.runFor(100); await sleep(20); }
-const way = arg('way', 'bud'), NAME = { bud: 'The last gap, with buds', first: 'The first gap', free: 'The last gap, no buds: she comes back by herself' }[way];
-if (way !== 'bud') { await page.evaluate(() => document.querySelector('.ft-chip').click()); await page.clock.runFor(200); if (!(await page.evaluate((w) => { const b = [...document.querySelectorAll('.ft-pick button')].find((q) => q.textContent === w); b?.click(); return !!b; }, NAME))) throw new Error(`no button '${NAME}'`); for (let i = 0; i < 30; i++) { await page.clock.runFor(100); await sleep(20); } }
-const see = () => page.evaluate(() => { const e = window.__toy.engine(), p = e.player, q = e.pieces.find((z) => z.kind === 'moth'), m = q.moths[0]; return { t: e.gameTime, x: p.x, y: p.y, vx: p.vx, g: !!p.grounded, on: !!q.on, hung: q.on ? m.t : 0, mx: m.x, my: m.y, mv: m.vx, mode: m.mode, buds: m.row.buds?.map((b, i) => ({ x: b.x, spent: m.spent[i] })) ?? null, wx: m.row.x, end: m.row.x1, log: q.log.map((l) => [l.what, +l.t.toFixed(1), Math.round(l.x), Math.round(l.y)]), done: !!document.querySelector('.ft-again') }; });
+const way = arg('way', 'whole'), NAME = { whole: 'The whole toy', stairs: 'The stairs', last: 'The last gap, and the moon' }[way];
+if (way !== 'whole') { await page.evaluate(() => document.querySelector('.ft-chip').click()); await page.clock.runFor(200); if (!(await page.evaluate((w) => { const b = [...document.querySelectorAll('.ft-pick button')].find((q) => q.textContent === w); b?.click(); return !!b; }, NAME))) throw new Error(`no button '${NAME}'`); for (let i = 0; i < 30; i++) { await page.clock.runFor(100); await sleep(20); } }
+const see = () => page.evaluate(() => {
+  const e = window.__toy.engine(), p = e.player, q = e.pieces.find((z) => z.kind === 'moth'), ends = e.platforms.map((z) => z.x + z.width).sort((a, b) => a - b);
+  let i = q.moths.findIndex((m) => p.x < m.row.x1 + 20); if (q.on) i = q.moths.indexOf(q.on); const m = q.moths[i] ?? q.moths[q.moths.length - 1];
+  return { t: e.gameTime, x: p.x, y: p.y, vx: p.vx, g: !!p.grounded, on: !!q.on, hung: q.on ? m.t : 0, i, mx: m.x, my: m.y, mv: m.vx, mode: m.mode, bud: m.row.buds[m.bud] ?? null, kicks: m.kicks, enough: m.row.enough ?? 99, buds: m.row.buds.map((b, k) => ({ x: b.x, near: b.near ?? 42, spent: m.spent[k] })),
+    far: m.row.x1 + 40, edge: ends.find((z) => z > p.x) ?? ends[ends.length - 1], stands: !!q.stops?.(), moon: q.moon ? q.moon.t : NaN, hearts: p.hp, lives: e.lives, log: q.log.map((l) => [l.what, +l.t.toFixed(1), Math.round(l.x), Math.round(l.y)]), done: !!document.querySelector('.ft-again') };
+});
 let r = Number(arg('seed', 1)) * 7919 + 13; const rnd = () => (r = (Math.imul(r, 1664525) + 1013904223) >>> 0) / 4294967296;
 const cdp = await ctx.newCDPSession(page), T = { x: W * 0.5, y: H * 0.74, home: W * 0.5, down: false };
 const send = (type) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x: T.x, y: T.y, id: 1 }] });
 let played = 0, shot = 0; const seen = [];
-const wait = async () => { await page.clock.runFor(STEP); played += STEP; const s = await see(); seen.push(s); if (has('shots') && !s.g && seen.length % 9 === 0 && shot < 60) await page.screenshot({ path: path.join(out, `${String(++shot).padStart(2, '0')}.png`) }); return s; };
+const wait = async () => { await page.clock.runFor(STEP); played += STEP; const s = await see(); seen.push(s); if (has('shots') && seen.length % Number(arg('every', 9)) === 0 && shot < 170) await page.screenshot({ path: path.join(out, `${String(++shot).padStart(3, '0')}.png`) }); return s; };
 const old = () => seen[Math.max(0, seen.length - 1 - Math.round(react / STEP))];
 const lean = async (d) => { if (!T.down) { T.down = true; T.x = T.home; T.y = H * 0.74; await send('touchStart'); await wait(); } const to = T.home + 36 * d; if (Math.abs(T.x - to) > 2) { T.x = to; } T.x += seen.length % 2 ? 0.5 : -0.5; await send('touchMove'); };
 const lift = async () => { if (T.down) { T.down = false; await send('touchEnd'); await wait(); } };
 /** a flick up, leaning that way, and the thumb stays where it ends */
 const flick = async (d) => { await lift(); T.down = true; T.x = T.home; T.y = H * 0.76; await send('touchStart'); await wait(); if (d) { T.x += 30 * d; await send('touchMove'); await wait(); } for (let k = 0; k < 3; k++) { T.y -= 20; T.x += 2 * d; await send('touchMove'); await wait(); } };
-let s = await see(), wish = 0.35 + rnd() * 0.5, err = (rnd() - 0.5) * 44, told = 0;
-const edge = 620;
-while (played < limit) {
-  s = seen.at(-1) ?? s; const o = seen.length ? old() : s;
-  for (; told < s.log.length; told++) console.log(`${(played / 1000).toFixed(1).padStart(5)} s  ${s.log[told].join(' ')}`);
-  if (s.g && s.x > s.end + 30) { await wait(); break; }
-  if (s.g) { wish = 0.35 + rnd() * 0.5; err = (rnd() - 0.5) * 44; if (o.mode !== 'wait' && s.x > edge - 70) { await lift(); await wait(); continue; } if (s.x > edge - 60 - rnd() * 14) { await flick(1); for (let k = 0; k < 8; k++) { await lean(1); await wait(); } } else { if (T.y < H * 0.72) await lift(); await lean(1); await wait(); } continue; }
-  if (s.on) { const b = o.buds?.find((q) => !q.spent && q.x > o.mx - 60), ready = o.buds && !has('off') && !has('mash') ? s.hung > 0.12 && o.on && o.mx + o.mv * (react / 1000) * 0.6 > (b ? b.x - 30 : s.end - 80) + err * 0.8 : s.hung > Math.max(react / 1000, has('mash') ? 0 : wish); if (ready) { await flick(1); wish = 0.35 + rnd() * 0.5; err = (rnd() - 0.5) * 44; } else { await lean(1); await wait(); } continue; }
+let s = await see(), wish = 0.35 + rnd() * 0.5, err = (rnd() - 0.5) * 44, told = 0; const missed = {};
+while (played < limit && !s.done) {
+  s = seen.at(-1) ?? s; const o = seen.length ? old() : s, late = react / 1000;
+  for (; told < s.log.length; told++) { console.log(`${(played / 1000).toFixed(1).padStart(5)} s  ${s.log[told].join(' ')}`); if (s.log[told][0] === 'miss') missed[s.i] = (missed[s.i] ?? 0) + 1; }
+  if (s.moon >= 0 || s.stands) { await lift(); await wait(); continue; }
+  if (s.g) {
+    wish = 0.35 + rnd() * 0.5; err = (rnd() - 0.5) * 44;
+    if (o.i >= 0 && o.mode !== 'wait' && s.x > s.edge - 90) { await lift(); await wait(); continue; }
+    if (s.x > s.edge - 60 - rnd() * 14) { await flick(1); for (let k = 0; k < 8; k++) { await lean(1); await wait(); } } else { if (T.y < H * 0.72) await lift(); await lean(1); await wait(); }
+    continue;
+  }
+  if (s.on) {
+    // (the nearest open bud, where she will be when the flick comes; once she has had enough, and it has cost a try, he looks which way she flies first)
+    const will = o.mx + o.mv * late * 0.6, over = o.buds.some((q) => !q.spent && Math.abs(will - q.x + err * 0.8) < 30 * q.near / 42), looks = s.kicks + 1 >= s.enough && missed[s.i] ? late + 0.15 : 0.12, last = !s.buds.some((q) => !q.spent && q.x > o.mx - 10) && o.mx > s.far - 250 && s.hung > late;
+    const kick = has('mash') ? s.hung > 0.05 : has('off') ? s.hung > Math.max(late, wish) : o.on && s.hung > looks && (over || last || will > s.far - 110);
+    if (kick) { await flick(1); wish = 0.35 + rnd() * 0.5; err = (rnd() - 0.5) * 44; } else { await lean(1); await wait(); }
+    continue;
+  }
   if (has('mash')) { await flick(1); continue; }
-  const goes = o.mode === 'drop' || o.mode === 'bud' ? 110 : o.mode === 'thrown' ? o.mv * 0.25 : o.mv * (react / 1000 + 0.15), to = o.mx + goes + err - o.x - s.vx * 0.12;
-  await lean((o.x > s.end - 150 || (way === 'first' && s.x > 850)) ? 1 : to > 14 ? 1 : to < -34 ? -1 : 0); await wait();
+  const ahead = s.buds.some((q) => !q.spent && q.x > s.x - 20);
+  if (s.i < 0 || (!ahead && o.x > s.far - 300)) { await lean(1); await wait(); continue; }
+  if (o.on) { await lean(0); await wait(); continue; }
+  const b = s.bud, goes = b && (o.mode === 'drop' || o.mode === 'bud') ? b.on * 0.55 : o.mode === 'thrown' ? o.mv * 0.25 : o.mv * (late + 0.15), to = (b && o.mode === 'drop' ? b.x : o.mx) + goes + err - o.x - s.vx * 0.12;
+  await lean(to > 14 ? 1 : to < -34 ? -1 : 0); await wait();
 }
-const L = s.log.map((l) => l[0]), over = s.g && s.x > s.end + 30;
-console.log(`${has('mash') ? 'MASH' : `react ${react}`} ${has('wide') ? 'sideways' : 'upright'}: ${over ? 'OVER' : 'NOT over'} in ${(played / 1000).toFixed(1)} s, ${L.filter((q) => q === 'miss').length} misses${errors.length ? `, ERRORS ${errors[0]}` : ''}`);
+s = await see();
+for (; told < s.log.length; told++) console.log(`${(played / 1000).toFixed(1).padStart(5)} s  ${s.log[told].join(' ')}`);
+const L = s.log.map((l) => l[0]), over = s.done;
+console.log(`${way} ${has('mash') ? 'MASH' : `react ${react}`} ${has('wide') ? 'sideways' : 'upright'}: ${over ? 'OVER' : 'NOT over'} in ${(played / 1000).toFixed(1)} s, misses ${L.filter((q) => q === 'miss').length} (${Object.entries(missed).map(([k, v]) => `moth ${Number(k) + 1}: ${v}`).join(', ') || 'none'})${errors.length ? `, ERRORS ${errors[0]}` : ''}`);
 await browser.close(); server.close(); process.exit(over && !errors.length ? 0 : 1);

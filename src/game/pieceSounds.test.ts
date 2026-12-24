@@ -68,6 +68,9 @@ const SAYS: ReadonlyArray<readonly [piece: string, word: Word, n: number, why: s
   ['twoBodiesPiece', 'VineGrab', 1, 'the vine is down'],
   ['twoBodiesPiece', 'Knock', 1, 'it sits (was a landing rock)'],
   ['waysPiece', 'Knock', 3, 'a stone is out, it is shut, the door (were a landing rock)'],
+  // World 8's toys
+  ['mothPiece', 'Bounce', 1, 'the bud throws her back up: soft and fleshy, as the recording is'],
+  ['mothPiece', 'Knock', 4, 'his hands close, on her feet, on the moon, on an edge; he kicks off her (the grips were a creaking vine: there is none)'],
 ];
 
 /** what stands in the code: piece -> word -> how often */

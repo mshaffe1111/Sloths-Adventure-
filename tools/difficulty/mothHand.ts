@@ -1,75 +1,79 @@
 /**
- * 8-5's MOTH PLAYED BY A HUMAN HAND (ENG-W5F), on the real engine, in its gray toy (direct/mothHarness.ts). `wait`: he kicks, opens his leaf and comes down where she comes up, his thumb `late` s behind what
- * he sees; and the ways that must not do: `mash` (flicks as fast as he can, on and on), `run` (thumb held right, the leaf held, a flick the moment he hangs).
- *   npx tsx tools/difficulty/mothHand.ts [--n 12] [--row bud] [--trace row way late seed]
+ * 8-5's MOTHS PLAYED BY A HUMAN HAND (ENG-W5F), on the real engine, in the gray toy (direct/mothHarness.ts). `wait`: he kicks as a bud is under her and flies to where it throws her, his thumb `late` s behind
+ * what he sees; and the ways that must not do: `off` (kicks when it suits him), `mash` (flicks as fast as he can), `mashleaf` (the same, the leaf held), `run` (thumb held right, the leaf held, a flick as
+ * soon as he hangs). The page is harder than this: tools/testlink/mothplay.mjs is what counts.
+ *   npx tsx tools/difficulty/mothHand.ts [--n 12] [--part last] [--trace part way late seed]
  */
 import '../../src/game/headlessDom.ts';
 import { DT, type Pad } from '../../src/game/realPlay.ts';
 import { chairToy } from '../../src/game/direct/chairsToy.ts';
-import { FIRST_GAP, firstGapLayout, MOTH_GAP, MOTH_TOY, mothGapLayout } from '../../src/game/direct/mothHarness.ts';
+import { MOTH_TOY, mothLayout, type MothPart } from '../../src/game/direct/mothHarness.ts';
 import type { MothPiece } from '../../src/game/pieces/mothPiece.ts';
 
-/** the row: `free` she comes back by herself, `bud` the buds throw her, `first` the first gap. `off`: he kicks when it suits him, never mind the buds */
-export type Row = 'free' | 'bud' | 'first';
-export type Way = 'wait' | 'off' | 'mash' | 'run' | 'mashleaf' | 'none';
-export function playMoth(row: Row, way: Way, late: number, seed: number, cap = 90, trace = false) {
-  const sim = chairToy(MOTH_TOY, (z) => (row === 'first' ? firstGapLayout(z) : mothGapLayout(z, row === 'bud')), 'normal'), piece = (sim.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'moth') as unknown as MothPiece, p = sim.p, m = piece.moths[0];
+export type Way = 'wait' | 'off' | 'mash' | 'run' | 'mashleaf';
+export function playMoth(part: MothPart, way: Way, late: number, seed: number, cap = 120, trace = false) {
+  const sim = chairToy(MOTH_TOY, (z) => mothLayout(part, z), 'normal'), piece = (sim.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'moth') as unknown as MothPiece, p = sim.p, B = piece.moths;
   let r = seed * 7919 + 13; const rnd = () => (r = (Math.imul(r, 1664525) + 1013904223) >>> 0) / 4294967296;
-  const edge = MOTH_GAP.bank, far = edge + (row === 'first' ? FIRST_GAP.gap : MOTH_GAP.gap), buds = m.row.buds;
-  sim.stand(edge - 200, 1000);
-  // what he sees is `late` old
-  const seen: Array<{ x: number; y: number; mx: number; my: number; mvx: number; mode: string; on: boolean }> = [], lag = Math.max(1, Math.round(late / DT));
-  // (his place under the leaf: his hands a little over her as she comes up)
-  let hung = 0, wish = 0.4 + rnd() * 0.5, hold = false, flick = 0, t0 = 0, err = (rnd() - 0.5) * 40, idle = 0;
+  const ends = sim.platforms.map((q) => q.x + q.width).sort((a, b) => a - b), lag = Math.max(1, Math.round(late / DT)), end = ends[ends.length - 1];
+  sim.stand(ends[0] - 200, sim.platforms[0].y);
+  interface Seen { x: number; y: number; mx: number; my: number; mvx: number; mode: string; on: boolean }
+  const seen: Seen[] = [], misses = B.map(() => 0);
+  let hung = 0, wish = 0.4 + rnd() * 0.5, hold = false, flick = 0, err = (rnd() - 0.5) * 40, at = 0, told = 0;
+  const done = (over: boolean) => ({ over, t: sim.t, misses, total: misses.reduce((a, b) => a + b, 0), log: piece.log });
   for (let k = 0; k < cap / DT; k++) {
+    if (p.grounded) { p.hp = 5; at = B.findIndex((m) => p.x < m.row.x1 + 20); } // (his hearts are not what is asked here)
+    for (; told < piece.log.length; told++) if (piece.log[told].what === 'miss') misses[Math.max(0, at)]++;
+    const m = B[at] ?? B[B.length - 1];
     seen.push({ x: p.x, y: p.y, mx: m.x, my: m.y, mvx: m.vx, mode: m.mode, on: !!piece.on });
-    if (p.grounded) p.hp = 5; // (his hearts are not what is asked here)
     const s = seen[Math.max(0, seen.length - 1 - lag)], pad: Pad = {};
     flick -= DT;
     const flickNow = () => { pad.press = pad.jump = true; hold = true; flick = 0.18 + rnd() * 0.05; };
-    if (p.grounded && p.x > far) { const n = piece.log; return { over: true, t: sim.t - t0, misses: n.filter((l) => l.what === 'miss').length, takes: n.filter((l) => l.what === 'take').length, log: n }; }
+    if (piece.moon ? piece.moon.t > 1 : p.grounded && at < 0) return done(true);
     if (p.grounded) {
       hold = false; hung = 0; wish = 0.35 + rnd() * 0.5; err = (rnd() - 0.5) * 40;
-      const ready = s.mode === 'wait';
+      const edge = at < 0 ? end : ends.find((q) => q > p.x)!, ready = at < 0 || s.mode === 'wait';
       if (ready || p.x < edge - 60) pad.right = true;
       if (ready && p.x > edge - 34 - rnd() * 14) flickNow();
-      if (!t0 && p.x > edge - 190) t0 = sim.t;
     } else if (piece.on) {
       hung += DT;
       pad.right = true; hold = false;
+      const far = m.row.x1 + 40;
       if (way === 'mash' || way === 'mashleaf') { if (flick <= 0) flickNow(); }
-      else if (buds && way === 'wait') {
-        // (he looks for the bud lighting up under her; his flick comes `late` after)
-        const b = buds.find((q, i) => !m.spent[i] && q.x > s.mx - 60);
-        if (hung > 0.12 && s.mx + s.mvx * late * 0.6 > (b ? b.x - 30 : far - 120) + err * 0.8) { flickNow(); hung = 0; }
-      }
-      else if (hung > (way === 'run' ? late : Math.max(late, wish))) { flickNow(); hung = 0; }
+      else if (way === 'wait') {
+        // (the nearest open bud: he looks where she will be when his flick comes)
+        const will = s.mx + s.mvx * late * 0.6, b = m.row.buds.some((q, i) => !m.spent[i] && Math.abs(will - q.x + err * 0.8) < 30 * (q.near ?? 42) / 42);
+        // (she has had enough by now: he looks which way she flies before he does anything, once it has cost him a try)
+        const looks = m.row.enough && m.kicks + 1 >= m.row.enough && misses[Math.max(0, at)] > 0 ? late + 0.15 : 0.12;
+        if (hung > looks && s.on && (b || will > far - 110 || (!m.row.buds.some((q, i) => !m.spent[i] && q.x > s.mx - 10) && s.mx > far - 250 && hung > late))) { flickNow(); hung = 0; }
+      } else if (hung > (way === 'run' ? late : Math.max(late, wish))) { flickNow(); hung = 0; }
     } else {
       hung = 0; wish = 0.35 + rnd() * 0.5;
       if (way === 'mash') { pad.right = true; if (flick <= 0) flickNow(); }
       else if (way === 'mashleaf') { pad.right = true; if (flick <= 0) flickNow(); else pad.jump = true; }
       else {
         pad.jump = hold;
-        if (way === 'run' || way === 'none') pad.right = true;
-        else if (s.x > far - 210) pad.right = true;
-        else { const goes = s.mode === 'drop' || s.mode === 'bud' ? 110 : s.mode === 'thrown' ? s.mvx * 0.25 : s.mvx * (late + 0.15), lead = s.mx + goes + err - s.x - p.vx * 0.12; if (lead > 14) pad.right = true; else if (lead < -34) pad.left = true; }
+        const b = m.row.buds[m.bud], left = m.row.buds.some((q, i) => !m.spent[i] && q.x > s.x - 20);
+        if (way === 'run' || at < 0 || (!left && s.x > m.row.x1 - 260)) pad.right = true;
+        else if (s.on) { /* (he has only just kicked: straight up) */ }
+        else {
+          const goes = b && (s.mode === 'drop' || s.mode === 'bud') ? b.on * 0.55 : s.mode === 'thrown' ? s.mvx * 0.25 : s.mvx * (late + 0.15), lead = (b && s.mode === 'drop' ? b.x : s.mx) + goes + err - s.x - p.vx * 0.12;
+          if (lead > 14) pad.right = true; else if (lead < -34) pad.left = true;
+        }
       }
     }
     sim.frame(pad);
-    if (trace && k % 3 === 0) console.log(`${sim.t.toFixed(2)} he ${Math.round(p.x)},${Math.round(p.y)} v ${Math.round(p.vx)},${Math.round(p.vy)} ${piece.on ? 'ON' : p.grounded ? 'floor' : 'air'} she ${m.mode} ${Math.round(m.x)},${Math.round(m.y)} ${pad.right ? 'R' : pad.left ? 'L' : '.'}${pad.press ? '!' : pad.jump ? '^' : ''} hp ${p.hp}`);
-    idle++;
+    if (trace && k % 3 === 0) console.log(`${sim.t.toFixed(2)} he ${Math.round(p.x)},${Math.round(p.y)} v ${Math.round(p.vx)},${Math.round(p.vy)} ${piece.on ? 'ON' : p.grounded ? 'floor' : 'air'} she ${m.mode} ${Math.round(m.x)},${Math.round(m.y)} line ${Math.round(m.line)} bud ${m.bud} ${pad.right ? 'R' : pad.left ? 'L' : '.'}${pad.press ? '!' : pad.jump ? '^' : ''}`);
   }
-  const n = piece.log;
-  return { over: false, t: cap, misses: n.filter((l) => l.what === 'miss').length, takes: n.filter((l) => l.what === 'take').length, log: n };
+  return done(false);
 }
 if (process.argv[1]?.endsWith('mothHand.ts')) {
   const i = process.argv.indexOf('--trace');
-  if (i > 0) { const [row, way, late, seed] = process.argv.slice(i + 1), q = playMoth(row as Row, way as Way, Number(late), Number(seed), 14, true); console.log(q.over, q.log.map((l) => `${l.what} ${l.t.toFixed(1)} ${Math.round(l.x)},${Math.round(l.y)}`).join(' | ')); }
+  if (i > 0) { const [part, way, late, seed] = process.argv.slice(i + 1), q = playMoth(part as MothPart, way as Way, Number(late), Number(seed), 40, true); console.log(q.over, q.log.map((l) => `${l.what} ${l.t.toFixed(1)} ${Math.round(l.x)},${Math.round(l.y)}`).join(' | ')); }
   else {
-    const n = Number(process.argv[process.argv.indexOf('--n') + 1]) || 12, mid = (a: number[]) => a.sort((x, y) => x - y)[Math.floor(a.length / 2)], only = process.argv.includes('--row') ? [process.argv[process.argv.indexOf('--row') + 1] as Row] : (['bud', 'first', 'free'] as const);
-    for (const row of only) for (const [way, late] of [['wait', 0.3], ['wait', 0.5], ['off', 0.3], ['mash', 0.3], ['mashleaf', 0.3], ['run', 0.3]] as const) {
-      const q = Array.from({ length: n }, (_, k) => playMoth(row, way, late, k + 1));
-      process.stdout.write(`${row} ${way} ${late}: over ${q.filter((z) => z.over).length} of ${n}, first go ${q.filter((z) => z.over && !z.misses).length}, misses middle ${mid(q.map((z) => z.misses))} most ${Math.max(...q.map((z) => z.misses))}, s middle ${mid(q.map((z) => z.t)).toFixed(1)}\n`);
+    const n = Number(process.argv[process.argv.indexOf('--n') + 1]) || 12, mid = (a: number[]) => [...a].sort((x, y) => x - y)[Math.floor(a.length / 2)], only = process.argv.includes('--part') ? [process.argv[process.argv.indexOf('--part') + 1] as MothPart] : (['first', 'stairs', 'last'] as const);
+    for (const part of only) for (const [way, late] of [['wait', 0.3], ['wait', 0.5], ['off', 0.3], ['mash', 0.3], ['mashleaf', 0.3], ['run', 0.3]] as const) {
+      const q = Array.from({ length: n }, (_, k) => playMoth(part, way, late, k + 1));
+      console.log(`${part} ${way} ${late}: over ${q.filter((z) => z.over).length} of ${n}, first go ${q.filter((z) => z.over && !z.total).length}, misses middle ${mid(q.map((z) => z.total))} most ${Math.max(...q.map((z) => z.total))}, s middle ${mid(q.map((z) => z.t)).toFixed(1)}`);
     }
   }
 }
