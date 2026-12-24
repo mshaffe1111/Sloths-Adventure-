@@ -1,5 +1,7 @@
 # 7-4's two friends, in gray (ENG-STEPFOOT, 12-23)
 
+**The palms no longer move: read the last section first, it replaces points 4 and 5 of "What happens".**
+
 **DO NOT MERGE THE BRANCH t-eng-stepfoot WHOLE.** Take the commit: **a460025844764d9a5b86b041823d3a59366101b5** (on b7e2e91b0, which World 7's base has: three commits of its own).
 
 Matt's pick "Two heads, one sloth", SCOUT-W7's page `w7-4-two-heads` as the lead ruled it at 7:12 PM. Picture: `two-friends.jpg`.
@@ -71,3 +73,28 @@ ART-W6's carved friends and green vine, ENG-W6BASKET's painted heads (d77d36dc9)
 - The round one's arm round its friend's shoulders, asleep: kept, in ART-W6's parts.
 - If the picture does not come: plain shapes, palms and vine; he can still climb out (looked at with the picture blocked).
 **Checked:** level, heads, friends and art tests green on it. On 7b722a7ee, before the last join: played whole by two scripted hands, Normal and Easy, out both times; draw limits 3 of 4, 7-54 sideways fails by the same one gradient in the hall before the slide. **Not checked:** frame time on a phone; the lock.
+
+## The palms stay still (ab64a2d862e6b54b7c31f27ed9d157736da269b1, one commit on t-direct-58's 314e8f975a; 9:22 PM)
+SCOUT-W7's new rule, yes by the lead at 8:57 PM. Picture: `still-palms.jpg` (the real 7-4, both ways).
+
+1. **Palm one** is held out at 120 as soon as both are home, the round one sitting. It waits as long as he likes.
+2. **Palm two** is held out at 260 as he stands on palm one (0.5 s).
+3. **The vine** comes down as he lands on palm two: the round one stands up, now that he is off its palm, and takes hold; the end is at 400, in 1.7 s at the most. The fist stays at 508.
+4. Out. The way up takes 8 s, and it is less code than before.
+
+Everything else is as it was: the pat, the head's last turn, two fists, the petals on the vine, the arm round the shoulders, the snores, the view that draws back.
+
+**Two small things I changed when I saw it:** the vine keeps a small curl at its end, or the end was lost before the round one's elbow; and the round one's hand goes up close by its own head, not past Pokey's face.
+
+**Flown, as SCOUT-W7 asked**
+- 240 plays by hand (sure, ordinary, child; Normal and Easy; either head first): 240 out, no fall, no heart.
+- The highest he gets hold of a vine over his feet, in steps of 20: 180 on Normal, 200 on Easy. A step is 140. From palm one past palm two to the vine is 280: nobody, by at least 60 px.
+- From the floor nobody reaches palm two or the drawn vine; from palm two nobody reaches the curled one.
+- 150 random plays, treading and leaving at will: nothing is ever taken from under him.
+- 7-4 whole, from the hall to the door: a child on Normal, a sure hand on Easy, an ordinary one on Normal. All out, no heart lost.
+
+**Tests:** 18 of the friends', 35 of 7-4's and the heads', green. The ones about rising palms were rewritten, because the rule changed. Of 9 faults planted 8 were caught; the ninth (the curled vine at 560 instead of 680) is no fault, he can't reach that either.
+**The other levels:** 34 levels built 32 ways each, before and after: nothing moved.
+**Draw check: NOT RUN YET** (it has to run alone; result follows).
+
+**Rough:** the round one's wrist shows a pale band under its fist (its forearm is wider than the fist's cuff; ART-W6's to say). **Not checked:** a real phone, a real thumb.
