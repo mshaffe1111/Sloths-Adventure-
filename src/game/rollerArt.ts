@@ -130,7 +130,7 @@ export function drawWorn(ctx: CanvasRenderingContext2D, x: number, floor: number
 }
 /** a slope over the fine stair he walks on, and the earth under the thin end of the floor it goes down from (roller.ts HEAD) */
 export function drawSlope(ctx: CanvasRenderingContext2D, q: { x0: number; x1: number; y0: number; y1: number }) {
-  const foot = Math.max(q.y0, q.y1) + 420, down = q.y1 > q.y0;
+  const foot = Math.max(q.y0, q.y1) + 900, down = q.y1 > q.y0;
   ctx.fillStyle = '#74747c'; ctx.beginPath(); ctx.moveTo(q.x0, q.y0); ctx.lineTo(q.x1, q.y1); ctx.lineTo(q.x1, foot); ctx.lineTo(q.x0, foot); ctx.closePath(); ctx.fill();
   ctx.fillRect(down ? q.x0 - HEAD - 1 : q.x1 - 1, Math.min(q.y0, q.y1) + 9, HEAD + 2, foot - Math.min(q.y0, q.y1) - 9);
   ctx.strokeStyle = '#8e8e97'; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(q.x0, q.y0 + 4); ctx.lineTo(q.x1, q.y1 + 4); ctx.stroke();

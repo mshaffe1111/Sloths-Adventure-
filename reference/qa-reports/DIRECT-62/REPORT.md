@@ -1,9 +1,20 @@
 # DIRECT-62: 6-2 "Flat Water", the report
 
-**State (10:56 PM ET, Wed 12-23): BOTH LEVELS DONE.** 6-2 accepted whole by the lead on 882f5717a3b0f21b0e80707795f612c2ddf48ee1 (World 6 only). **7-7 COUNTS (gray, with the painted sleepers): the lead played it whole by thumb in the real game on
-ee205ef6d67c9b2ed033bb1734ee2b72ee565af7.** Since then joined with main's release by REL-52's dedb59b60, and every check run again on the join: tests, draw check, lock, hands, thumb both ways up on both settings (`7-7/`).
-**Exact next step:** none, unless ENG-BOTS2 (wrong pushes a room) or READ-1 (a cold reading after 7-5) finds something. Then paint: ground, vines, hollows, the great hand, the arms, petals, the tree with the face, the Thorn Gate, Dot's ledge;
-and two lines in finds.ts that still put the bear behind a fern. NOT RUN: the full suite on t-direct-62, clipcheck, a real phone; bots over the live levels with the new landing help (engine.ts, ENG-LANDWALL).
+**State (12:11 PM ET, Thu 12-24): 7-7's ONE HASH is 338fa02402b07f720bd14cfcff73fa2efca89931** (only papers after it): READ-1's finds 1 to 5 cured (ENG-W6HERD ec6da74d7, find 4 mine), room 4's endless wait too, main's release in it. 6-2 is accepted whole on 882f5717a3b0f21b0e80707795f612c2ddf48ee1.
+**Exact next step:** READ-1 rereads the end. Then, if the lead wants it, the silence below; then paint.
+
+| Checked on it | Result |
+|---|---|
+| Tests around it; types; generality; art check | 177 green; clean |
+| Draw check 7-57 | PASS both ways up |
+| Lock | 3,200 builds of 100 stages, nothing changed since the join with main |
+| The road by thumb, one wrong push in rooms 1 and 3 | Normal 288 s upright, 316 sideways; Easy 302 and 326; no fault, 5 hearts |
+| Scripted hand; the double-jumper | 24 of 24 (192 to 212 s); over no wall |
+| THE END WITH NOBODY BROUGHT, looked at both ways up (7-7/nobody-brought-*.jpg) | he sits up and looks after Pokey; the giant opens its eyes, points back up the way, looks there and at Pokey. The view does not jump as Pokey leaves the slope |
+
+**One silence left:** whoever comes back from the giant for him stands on his RIGHT, and leaning left on him gets no answer at all (played 5 s). Hop over and lean right, and he goes. No trap, but it is the same kind of nothing as find 1.
+**NOT RUN:** the full suite on t-direct-62, clipcheck, a real phone; nobody has heard the new sounds; bots over the live levels by me (ENG-LANDWALL has a report of theirs).
+**After that:** paint (ground, vines, hollows, the great hand, the arms), petals, the tree with the face, the Thorn Gate, Dot's ledge; two lines in finds.ts that still put the bear behind a fern.
 
 ## The last round: its lines, and the shallows in paint (882f5717a)
 | What | Result |
@@ -190,6 +201,9 @@ Open: the mud's shape. artUse is red on eight World 5 pictures (the lead: not th
 
 - A line that reads whole in the wrong place is still wrong: look at what stands on the screen while it is up before counting it.
 - A bot that knows the way never tries the wall. Let one loose that only wants OUT.
+
+- A proof must run on to the end state, not to the first good sign: mine stopped as the hop began, and the hop could hang in the air.
+- Bots that know the way passed the end 600 times. One reader who did not know it stood there 98 s. Have it read cold before calling it done.
 
 ## Hours and cost
 From 10:26 AM; laid whole and played end to end by 10:54 AM; the head to play at 12:18 PM. About $25.60 so far (get_session, 12:22 PM).

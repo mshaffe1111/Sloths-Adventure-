@@ -4,6 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { layRoom, type BrinkRoom } from './direct/brinkLay.ts';
 import { HEAVY_ROOMS, HEAVY_TOY, heavyLayout, isRest } from './direct/heavyHarness.ts';
+import { GameEngine } from './engine.ts';
 import { chairToy } from './direct/chairsToy.ts';
 import type { RollerPiece } from './pieces/rollerPiece.ts';
 import { pushed, type Lain } from '../../tools/difficulty/brinkMap.ts';
@@ -43,6 +44,27 @@ for (const s of ['normal', 'easy'] as const) test(`${s}: room 4 played by its ot
     }
     assert.equal(r.phase, 'in', `${name}: at ${Math.round(r.x - X)}`); assert.equal(w.log.filter((q) => q.what === 'laugh').length, 0, name);
   }
+});
+
+for (const s of ['normal', 'easy'] as const) test(`${s}: room 4: nothing Pokey does with his feet or his hands can hold the little one: standing in his way, leaning on him, backing off before him, standing under the edge he comes to; always home, no hop asked (they waited for each other for ever: ENG-BOTS2, 12-23)`, () => {
+  const i = HEAVY_ROOMS.findIndex((r) => r.n === '4'), held: string[] = [];
+  // (where Pokey leans, up, which way; then he is set down there, or stays where he is; then all he does is this)
+  const leans = [['on the ground to the right', 550, 0, 1], ['off the top to the left', 490, 480, -1], ['off the top to the right', 390, 480, 1], ['off the middle to the right', 230, 240, 1], ['off the middle to the left', 330, 240, -1]] as Array<[string, number, number, 1 | -1]>;
+  const does: Array<[string, object | ((dx: number) => object)]> = [['stands', {}], ['holds right', { right: true }], ['holds left', { left: true }], ['leans on him', (dx) => (dx > 0 ? { right: true } : { left: true })], ['backs off', (dx) => (dx > 0 ? { left: true } : { right: true })]];
+  for (const [name, x, up, d] of leans) for (const to of [null, 60, 100, 140, 180, 260, 300, 340, 380, 440, 500, 560, 580, 600, 620, 650, 680]) for (const [what, pad] of does) {
+    if (to !== null && what !== 'stands' && what !== 'leans on him') continue;
+    const sim = chairToy(HEAVY_TOY, (z) => heavyLayout(z), s), p = sim.p, w = (sim.e.pieces as Array<{ kind: string }>).find((k) => k.kind === 'roller') as unknown as RollerPiece, X = w.rows[i].edges!.bounds[0], F = w.rows[i].edges!.base, r = w.stones.find((q) => q.row === i)!.r;
+    if (name === 'on the ground to the right') Object.assign(r, { x: X + 600 - 26, y: F - 52 }); else if (up === 240) Object.assign(r, { x: X + 280 - 26, y: F - 240 - 52 });
+    const put = (px: number, u: number) => Object.assign(p, { x: X + px, y: F - u, vx: 0, vy: 0, grounded: true, climbing: false, hanging: false });
+    put(x, up); let k = 0; for (; k < 150 && r.phase !== 'roll'; k++) sim.frame(d > 0 ? { right: true } : { left: true });
+    assert.ok(k < 150, `${name}: it does not move`);
+    if (to !== null) put(to, 0);
+    // (one lean a floor: where he comes to lie and sleep he is not held, he is asleep)
+    for (k = 0; k < 30 * 30 && r.phase !== 'sleep' && r.phase !== 'in'; k++) sim.frame(typeof pad === 'function' ? pad(r.x + 26 - p.x) : pad);
+    if (k >= 30 * 30) held.push(`${name}, Pokey ${to === null ? 'where he was' : `at ${to}`}, ${what}: after 30 s he is at ${Math.round(r.x + 26 - X)}, ${Math.round(F - r.y - 52)} up, ${r.phase}`);
+    assert.equal(w.log.filter((q) => q.what === 'laugh').length, 0, `${name}, ${to}, ${what}: it laughs`);
+  }
+  assert.deepEqual(held, []);
 });
 
 test('the great hand: one lean, off the fingers and home; from wherever it lies on the hand it can still be done, so it never laughs there', () => {
@@ -93,4 +115,26 @@ test('the ground runs on from door to door: no step in it higher than one hop', 
 test('a hand that knows the way walks the whole of it, from any room too, and nothing hurts him', () => {
   for (const s of ['normal', 'easy'] as const) { const q = playHeavy(s, 'child', 1); assert.ok(q.done, `${s}: ${q.log.join(' | ')}`); assert.equal(q.laughs, 0); assert.ok(q.seconds > 120, `${q.seconds} s`); }
   HEAVY_ROOMS.forEach((_, i) => { const L = heavyLayout('normal', i); assert.ok(L.spawn.x < rows[i].edges!.bounds[0] && L.spawn.x > (rows[i - 1]?.edges!.bounds[1] ?? 0), `from room ${i}`); });
+});
+
+test('the slope: the place he has to stand, and the hollow before it, are in the clear part of the screen from the push till it lies still, wherever he is: not under the buttons, not at the edge; and so is the little one as he misses it (READ-1, 12-23)', () => {
+  const i = HEAVY_ROOMS.findIndex((r) => r.n === 'arms'), bad = new Set<string>();
+  for (const [w, h] of [[390, 844], [360, 640], [844, 390], [740, 360], [667, 375]]) for (const s of ['normal', 'easy'] as const) for (const what of ['stays', 'runs down', 'stops half way'] as const) {
+    const sim = chairToy(HEAVY_TOY, (z) => heavyLayout(z), s), p = sim.p, W = (sim.e.pieces as Array<{ kind: string }>).find((k) => k.kind === 'roller') as unknown as RollerPiece, E = W.rows[i].edges!, X = E.bounds[0], r = W.stones.find((q) => q.row === i)!.r, hx = W.rows[i].hollow!.x;
+    const e = sim.e as unknown as { updateCamera(): void; viewCssW: number; viewCssH: number; introT: number; zoom: number; applyZoom(): void; camera: { x: number; y: number; viewportWidth: number; viewportHeight: number } }, c = e.camera;
+    e.updateCamera = (GameEngine.prototype as unknown as { updateCamera(): void }).updateCamera.bind(e); e.viewCssW = w; e.viewCssH = h; e.introT = 99; e.applyZoom();
+    Object.assign(p, { x: X + 60, y: E.base - 160, vx: 0, vy: 0, grounded: true }); for (let k = 0; k < 60; k++) sim.frame({});
+    let k = 0; for (; k < 200 && !r.loose; k++) sim.frame({ right: true }); assert.ok(r.loose);
+    // (the buttons, PadController.tsx: three in the corner, this far from the edges)
+    const b = Math.max(54, Math.min(80, h * 0.15)), clear = (x0: number, x1: number, up: number) => { const l = (x0 - c.x) * e.zoom, q = (x1 - c.x) * e.zoom, foot = (E.base - up - c.y) * e.zoom; return l > 8 && q < w - 8 && foot < h - 8 && !(q > w - 12 - b * 2.55 && foot > h - 12 - b * 2.45); };
+    for (k = 0; k < 30 * 6 && r.phase !== 'laugh' && r.phase !== 'in'; k++) {
+      const x = p.x - X, go = what === 'runs down' ? x < 830 : what === 'stops half way' ? x < 480 : false;
+      sim.frame(go ? { right: true, ...(k > 8 && k < 24 ? { jump: true, press: k === 9 } : {}) } : {});
+      if (k < 20) continue; // (it opens out)
+      if (!clear(hx - 26, hx + 72, 0)) bad.add(`${w} by ${h}, ${s}, he ${what}: the place to stand is out of it`);
+      if (r.x > hx && !clear(r.x, r.x + 52, 0)) bad.add(`${w} by ${h}, ${s}, he ${what}: it rolls by out of sight`);
+      const px = (p.x - c.x) * e.zoom; if (px < 8 || px > w - 8) bad.add(`${w} by ${h}, ${s}, he ${what}: Pokey is out of it`);
+    }
+  }
+  assert.deepEqual([...bad], []);
 });

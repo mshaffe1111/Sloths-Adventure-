@@ -76,15 +76,16 @@ function lay73(s: Setting, seed = 1) {
       },
       {
         name: '6 the bank', x0: bank, x1: ten,
-        floors: [slab(bank, ten + W + 20, F), slab(bank - 6, bank - 6 + GATE.w, F - GATE.top, GATE.top - GATE.way)], flags: [{ x: bank + 60, floor: F }],
+        // (the flag, pole and cloth together, in the middle of the gate's arch: seen whole through it, and not before the second carving)
+        floors: [slab(bank, ten + W + 20, F), { ...slab(bank - 6, bank - 6 + GATE.w, F - GATE.top, GATE.top - GATE.way), stone: 'gate' }], flags: [{ x: bank - 6 + GATE.w / 2 - 23, floor: F }],
         pictures: [{ id: 'second', x: second, floor: F, kind: easy ? 'cross-water-easy' : 'cross-water', seed, keeps: true }],
       },
       {
         name: '8 the ten', x0: ten, x1: end,
         // (solid under the sill past the ten: walking right under them led to an empty end)
         floors: [
-          slab(ten, ten + W + 20, T0, 24), slab(ten + W + 20, ten + SHAFT.mass, T0), slab(ten + SHAFT.rim, ten + SHAFT.at - CHAIR.w / 2, eleventh.y, SHAFT.seat - ledgeUp(1)),
-          slab(ten + SHAFT.mass, end, room), slab(ten + SHAFT.mass, end, F - SHAFT.top, SHAFT.top - SHAFT.ceiling),
+          slab(ten, ten + W + 20, T0, 24), slab(ten + W + 20, ten + SHAFT.mass, T0), { ...slab(ten + SHAFT.rim, ten + SHAFT.at - CHAIR.w / 2, eleventh.y, SHAFT.seat - ledgeUp(1)), stone: 'shaft' },
+          slab(ten + SHAFT.mass, end, room), { ...slab(ten + SHAFT.mass, end, F - SHAFT.top, SHAFT.top - SHAFT.ceiling), stone: 'mass' },
         ],
         chairWalls: [{ x: ten, floor: F, from: ['first', 'second'], mode: 'asks', shows: true, beyond: eleventh }], loneChairs: [{ ...eleventh, animal: null, down: SHAFT.seat - SHAFT.floor }],
         petals: petals([ten + 500, room], [ten + 560, room]),

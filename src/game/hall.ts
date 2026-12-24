@@ -13,9 +13,9 @@ import type { Platform } from './types.ts';
 export const HALL = {
   /** a piece is this wide and thick, a ledge between two this wide, floors this far apart (px) */
   piece: 190, ledge: 22, thick: 44, floor: 200,
-  /** all four on it for this long and it goes (s); set down on it, or carried by it a moment ago: he stands still for one breath, which hall 1 teaches, from hall 2 on for a quick one (the lead, 9:50 PM: his thumb was off for half the level); and for a longer one where it would
-   *  only take them back (s) */
-  counts: 0.35, breath: 1.2, quick: 0.5, think: 3,
+  /** all four on it for this long and it goes (s); set down on it, or carried by it a moment ago: he stands still for one breath, which hall 1 teaches, from hall 2 on for a quick one (the lead, 9:50 PM: his thumb was off for half the level); and for a long one where it would
+   *  only take them back: a child who thinks for 2 to 5 s before he moves was carried to and fro while he thought (ENG-BOTS2: 28 rides in hall 7, which needs 3) (s) */
+  counts: 0.35, breath: 1.2, quick: 0.5, think: 6,
   /** on a ride the three copy his hop, one after the other: the first so long after him, each so long after the one before, so long and so high (s, s, s, px) */
   copy: { after: 0.16, each: 0.13, long: 0.42, high: 30 },
   /** he stands near a piece's end and there is no room behind him for all three: after this long those without go round to his other side (the lead, 5:38 PM: nobody should have to guess a pixel) (s) */

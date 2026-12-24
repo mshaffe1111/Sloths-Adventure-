@@ -20,7 +20,7 @@ if (!out || out.startsWith('--') || !(react >= 0) || [...CHAIRS].sort().join('')
 const live = arg('url', '');
 if (!live && !fs.existsSync(path.join(dist, 'index.html'))) { console.error(`no page at ${dist}: python3 tools/testlink/build.py --toy crowns`); process.exit(2); }
 // (a toy page swaps every picture it is not told to keep for a clear pixel: played to the door on 12-23 with no stone on it at all)
-if (!live && !fs.readdirSync(path.join(dist, 'assets')).some((f) => /^chairs.*\.webp$/.test(f))) { console.error('the page has no carved friends in it (TOY_PAINTED in vite.testlink.config.ts)'); process.exit(2); }
+if (!live && !fs.readdirSync(path.join(dist, 'assets')).some((f) => /^chairs.*\.webp$/.test(f))) { console.error('the page lacks its carved stone (TOY_PAINTED in vite.testlink.config.ts)'); process.exit(2); }
 fs.mkdirSync(out, { recursive: true });
 
 const TYPE = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.png': 'image/png', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };

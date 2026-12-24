@@ -4,7 +4,7 @@ import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece
 import type { Platform, Vine } from '../types.ts';
 import { sound } from '../audio.ts';
 import { breathNow } from '../faceStone.ts';
-import { headLook, Pair, palmUp, TWO, vineEnd, type PairEvent, type TwoBodiesLaid } from '../twoBodies.ts';
+import { headLook, Pair, TWO, vineEnd, type PairEvent, type TwoBodiesLaid } from '../twoBodies.ts';
 import { drawTwo } from '../twoBodiesArt.ts';
 import { loadTwoHeads } from '../twoHeadsArt.ts';
 
@@ -18,10 +18,9 @@ export class TwoBodiesPiece implements StagePiece {
   /** where each looks now (a direction, 0..1 long), eased */
   /** how often each has snored since they fell asleep */
   private snored: [number, number] = [0, 0];
-  /** how long he has been up there (s) */
-  private last = 0;
   private readonly eyes = [{ x: 0, y: 0 }, { x: 0, y: 0 }];
-  constructor(readonly row: TwoBodiesLaid, readonly vine: Vine, easy: boolean) { this.pair = new Pair(breathNow(easy)); loadTwoHeads(); }
+  /** `door`: how far from their middle the stage's door stands on their edge (px), or null: it is not on it */
+  constructor(readonly row: TwoBodiesLaid, readonly vine: Vine, easy: boolean, private readonly door: number | null = null) { this.pair = new Pair(breathNow(easy)); loadTwoHeads(); }
   private at(host: PieceHost, id: number): Platform | undefined { return host.platforms.find((q) => q.id === id); }
 
   step(dt: number, host: PieceHost) {
@@ -32,29 +31,23 @@ export class TwoBodiesPiece implements StagePiece {
       got[n] = true;
       this.came[n] = { turn: h.turn, off: h.x - (r.x + (n ? 1 : -1) * TWO.home) };
     }
-    const on = p.grounded ? r.palms.indexOf(host.standingOnId) : -1, climbs = !!p.climbing && Math.abs(p.x - this.vine.x) < 2, away = p.grounded && p.y < r.sky + 6 && Math.abs(p.x - r.x) < 900;
-    for (const e of pair.step(dt, got, on, climbs, away)) {
+    const on = p.grounded ? r.palms.indexOf(host.standingOnId) : -1, climbs = !!p.climbing && Math.abs(p.x - this.vine.x) < 2, away = p.grounded && p.y < r.sky + 6 && Math.abs(p.x - r.x) < Math.max(900, (this.door ?? 0) + 300);
+    for (const e of pair.step(dt, got, on, climbs, away, p.grounded && Math.abs(p.y - r.floor) < 6)) {
       this.log.push({ t: host.t, ...e });
       if (e.what === 'home') sound.playLand(0.5);
       else if (e.what === 'click') { sound.playRock(); host.shake(0.2); }
       else if (e.what === 'wakes') sound.playStoneHears();
       else if (e.what === 'stands' || e.what === 'again' || e.what === 'sits') { sound.playCrumble(); host.shake(0.15); }
       else if (e.what === 'trod') sound.playPuzzle('press');
-      else if (e.what === 'rises') sound.playStoneHears();
-      else if (e.what === 'up') sound.playLand(0.6);
+      else if (e.what === 'held') sound.playLand(0.5);
       else if (e.what === 'draws') sound.playWhoosh();
       else if (e.what === 'drawn') sound.playVineGrab();
     }
-    // (their knees while both sit there whole, never while a head may still roll past; a palm is a step while it is held out, and whoever stands on it goes with it; the vine's end where they have it)
+    // (their knees while both sit there whole, never while a head may still roll past; a palm is a step while it is held out; the vine's end where they have it)
     const sit = (pair.phase === 'waits' && pair.home(0) && pair.home(1)) || pair.phase === 'looks' || pair.phase === 'sleeps', neck = TWO.neck + (TWO.close - TWO.neck) * pair.close;
     r.laps.forEach((id, k) => { const q = this.at(host, id); if (q) { q.broken = !sit; q.x = r.x + (k ? 1 : -1) * neck - TWO.lapHalf; } });
     this.vine.bottomY = r.floor - vineEnd(pair);
-    r.palms.forEach((id, k) => {
-      const q = this.at(host, id); if (!q) return;
-      const y = r.floor - palmUp(pair, k), was = q.y;
-      q.broken = pair.phase !== 'holds' || pair.palms[k].phase === 'away'; q.y = y;
-      if (on === k && !q.broken) p.y += y - was;
-    });
+    r.palms.forEach((id, k) => { const q = this.at(host, id); if (q) q.broken = !pair.held(k as 0 | 1); });
     // (from the edge he hears them, two snores from below, and all the way to the door)
     if (pair.phase !== 'sleeps') this.snored = [0, 0];
     else for (const n of [0, 1] as const) { const [from, every, after] = TWO.snores; if (pair.t >= from + n * after + every * this.snored[n]) { this.snored[n]++; sound.playHeadSnore(n, Math.max(0, 1 - Math.hypot(p.x - r.x, p.y - r.floor) / TWO.heard)); } }
@@ -73,13 +66,13 @@ export class TwoBodiesPiece implements StagePiece {
   /** the two of them whole in the view while he is by them; as he climbs: him, and what he goes to next */
   private view(dt: number, host: PieceHost) {
     const r = this.row, p = host.player, ph = this.pair.phase, wide = TWO.neck + 122;
-    // (the last thing he sees: from the edge the two of them down there, sitting down and asleep; the view draws back as far as it takes, sideways too, till he goes on)
-    if ((ph === 'holds' || ph === 'sits' || ph === 'sleeps') && p.y < r.sky + 6 && !p.climbing) {
-      this.last += dt;
-      if (this.last < TWO.last && Math.abs(p.x - this.vine.x) < (host.view.w > host.view.h ? TWO.far[1] : TWO.far[0])) host.frame({ x0: Math.min(r.x - TWO.close - 114, p.x - 40), x1: Math.max(r.x + TWO.close + 114, p.x + 40), y0: p.y - 100, y1: r.floor - TWO.lap, wide: TWO.wideLast });
+    // (the last thing he sees, the lead's words after READ-1's cold play: from the last of his climb and his first step on the edge till he is at the door the two of them down there, sitting down and asleep, and him, in one picture;
+    //  the view draws back as he goes, as far as it takes. It eases, so it is asked for with the room he will have run in a moment, on their side, or a runner leaves them behind; at the door the view is the door's)
+    if ((ph === 'holds' || ph === 'sits' || ph === 'sleeps') && p.y < r.sky + (p.climbing ? TWO.nears : 6)) {
+      const goes = Math.abs(p.x - r.x), till = this.door === null ? TWO.far : this.door - TWO.byDoor, run = (p.vx ?? 0) * TWO.lead, half = TWO.neck + (TWO.close - TWO.neck) * this.pair.close + 114;
+      if (goes < till) host.frame({ x0: Math.min(r.x - half, p.x - TWO.ahead) - Math.max(0, run), x1: Math.max(r.x + half, p.x + TWO.ahead) - Math.min(0, run), y0: p.y - 100, y1: r.floor - TWO.lap, wide: TWO.wideLast });
       return;
     }
-    this.last = 0;
     if (Math.abs(p.x - r.x) > 640 || p.y < r.sky - 200 || p.y > r.floor + 60) return;
     const x0 = Math.min(r.x - wide, p.x - 60), x1 = Math.max(r.x + wide, p.x + 60);
     if (ph === 'looks' || ph === 'stands') host.show();
@@ -94,7 +87,7 @@ export class TwoBodiesPiece implements StagePiece {
     loadTwoHeads(); // (it asks once, and again if it was let go)
     const r = this.row, v = host.view;
     if (r.x + TWO.home + 120 < v.x || r.x - TWO.home - 120 > v.x + v.w || r.sky - 60 > v.y + v.h || r.floor + 60 < v.y) return;
-    drawTwo(ctx, r, this.pair, this.came, this.eyes, host.t);
+    drawTwo(ctx, r, this.pair, this.came, this.eyes, host.t, v.zoom < 0.4);
   }
 }
-export const TWO_BODIES_PIECE: PieceKind = { id: 'twoBodies', start: (stage, host) => { const r = stage.twoBodies, v = r && stage.vines.find((q) => q.id === r.vine); return r && v ? new TwoBodiesPiece(r, v, host.easy) : null; } };
+export const TWO_BODIES_PIECE: PieceKind = { id: 'twoBodies', start: (stage, host) => { const r = stage.twoBodies, v = r && stage.vines.find((q) => q.id === r.vine); const door = r && Math.abs(stage.exitTotemY - r.sky) < 60 ? Math.abs(stage.exitTotemX - r.x) : null; return r && v ? new TwoBodiesPiece(r, v, host.easy, door) : null; } };

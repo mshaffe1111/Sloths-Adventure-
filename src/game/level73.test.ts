@@ -40,7 +40,9 @@ test('the first chair that leaves him, the toucan\'s, stands over a dry dip, and
 });
 
 test('three flags: before each carving, and where the ground ends; a put-back never costs him a carving or the channel again', () => {
-  for (const s of SETTINGS) { const M = MARKS_73[s]; assert.deepEqual(all(s, 'flags').map((f) => f.x), [700, M.edge - 110, M.bank + 60]); assert.ok(M.bank + 60 < M.second); }
+  for (const s of SETTINGS) { const M = MARKS_73[s]; assert.deepEqual(all(s, 'flags').map((f) => f.x), [700, M.edge - 110, M.bank + 21]); assert.ok(M.bank + 21 < M.second - 134, 'he is put back out of the carving\'s reach');
+    // (the third in the middle of the gate's arch, 12-23: seen through it)
+    const g = all(s, 'floors').find((q) => q.stone === 'gate')!; assert.ok(M.bank + 21 > g.x0 + 24 && M.bank + 21 + 46 < g.x1 - 22, 'pole and cloth between its piers'); }
 });
 
 test('the lead\'s words, one place each', () => {
