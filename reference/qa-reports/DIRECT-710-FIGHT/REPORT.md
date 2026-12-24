@@ -163,7 +163,7 @@ Picture: `old-golem-gone.jpg` (before above, after below).
 - Left alone: the three old frames' pixels still lie in the shared story pages guard-0 and guard-1 (never drawn; taking them out means saving the other guardians' paintings again, a little worse), and `src/assets/w6to10/bosses/golem-anim.webp`, which does not ship.
 - In the opening his shadow is a plain block among ten murky shapes, as murky as before.
 
-## After the lead played it (2:21 to 2:32 PM ET 12-24; written 2:48 PM ET)
+## After the lead played it (2:13 to 2:24 PM ET 12-24; written 2:48 PM ET)
 
 Picture: `after-the-lead-played.jpg`: a cold start on a slow net, before and after; round three sideways, before and after; the flag; the light under the floor.
 
@@ -176,7 +176,7 @@ Picture: `after-the-lead-played.jpg`: a cold start on a slow net, before and aft
 
 - **The number coins** (SCOUT-W6's sweep; written 3:06 PM ET): round gold stones now, the number cut in, in the game's own font (`gold-stones.jpg`). His other two points, the dark panels over the side walls upright and the straight cuts, are in the walls' paint: ART-W6.
 
-## Round two could be stuck for good (the lead's play, Easy sideways by flick, 3:44 PM ET 12-24; written 3:35 PM ET)
+## Round two could be stuck for good (the lead's play, Easy sideways by flick, 3:13 PM ET 12-24; written 3:35 PM ET)
 
 Picture: `from-the-wall.jpg` (he only ever knocks from the left wall: nothing lights, the slab over it gives way, the next blow lights the place).
 
@@ -186,7 +186,7 @@ Picture: `from-the-wall.jpg` (he only ever knocks from the left wall: nothing li
 - **(c)** Nothing helped before. Now the giant helps after 2 blows running for nothing on Easy, 4 on Normal (two quick knocks are one). In the light his fist goes to the nearest place he can reach, and its ring on the floor with it from the start. In the dark the slab he knocks on gives way. Where no place is in reach at all, the nearest slab that opens the way to one does. A slab that falls so costs no heart.
 - **Now:** who only ever knocks, from either wall, the middle or anywhere: Easy 21 to 40 s, Normal 31 to 56 s, no heart lost (30 plays each; in the tests). By finger on the built page, Easy sideways by flick, only from the left wall: through, 99 s in all, five hearts (`golemfightshoot.mjs <out> side easy wall`).
 
-## The card that waits: its limit, and its price (the lead, 3:50 PM ET 12-24; written 4:12 PM ET)
+## The card that waits: its limit, and its price (the lead, 3:48 PM ET 12-24; written 4:12 PM ET)
 
 - **It could stay up for two minutes.** The stage waits at two points, and each had a minute of its own: with the line cut 3.5 s in, the card was still up when I stopped looking, after more than 100 s. Now both share one minute, and it lets go sooner when nothing at all has come in for 20 s; a picture that fails and is asked for again is no sign of life.
 - Checked in the real app, 7-10, empty cache: 3 Mbit/s opens at 33.7 s, whole (35.7 before; 25.0 with "his long clips come last"); the line cut 3.5 s in: 24.4 s (24.0 with that commit; 1-2 with it: 24.1); a line that goes silent: 29.1 s, measured one step earlier. Each time he walks at once, no page error. After a cut line the room is gray: there is nothing to draw it with.
@@ -197,7 +197,7 @@ Picture: `from-the-wall.jpg` (he only ever knocks from the left wall: nothing li
 - NOT measured: the first frame of a long clip that came in during play, on a real phone (it used to be drawn once under the card).
 - **The 14 levels** are not in: `fourteen-levels.patch` (git apply, on b64807ba5). With it, 11 levels ask for nothing further along (3-2, 5-7 and 8-2 were never late), and it costs by itself, at 10 Mbit/s: 1-2 0.0, 1-5 0.1, 2-2 0.6, 8-1 0.9 s.
 
-## On ENG-W6A's 944b38d48, with the lead's two conditions (4:19 PM ET 12-24; written 4:30 PM ET)
+## On ENG-W6A's 944b38d48, with the lead's two conditions (4:15 PM ET 12-24; written 4:30 PM ET)
 
 - **Joined.** REL-52 had cured the two-minute card at the same time (30 s for a whole start, the card up until the stage opens): theirs is kept, and mine adds one rule: 20 s without one picture coming in, and it lets go. So a slow line has 30 s now, not 60.
 - **The cheer** (1-2, 10 Mbit/s, walked in by finger 8 s after the opening; he was set down near the door and its petal count was lowered): his long clips are all in 3.1 s after the opening, and he cheers. At 1 Mbit/s and straight after the opening the clip is missing: the level clears at once, and he is drawn as he stands.
