@@ -1,0 +1,50 @@
+# 7-4's two friends, in gray (ENG-STEPFOOT, 12-23)
+
+**DO NOT MERGE THE BRANCH t-eng-stepfoot WHOLE.** Take the commit: **a460025844764d9a5b86b041823d3a59366101b5** (on b7e2e91b0, which World 7's base has: three commits of its own).
+
+Matt's pick "Two heads, one sloth", SCOUT-W7's page `w7-4-two-heads` as the lead ruled it at 7:12 PM. Picture: `two-friends.jpg`.
+**Play it:** `python3 tools/testlink/build.py --toy bodies`, then open `tools/testlink/dist-toy-bodies/index.html` through any small web server. Dev build: `window.__play('7-97')`.
+
+## What happens
+1. Headless they wait, a finger going round on a knee, one hand open on the floor. A head comes to lie in its own hand, rolls up the arm, sits. The three-cornered one sits crooked and has to turn once more (0.8 s). A breath (2.0 s, Easy 2.5), it opens its eyes.
+2. Alone it looks at the empty shoulders beside it, pats them twice, looks round at him, and again.
+3. Both home: they look at each other, the three-cornered one stands up.
+4. **Palm one**, the round one's, on the floor: he treads on it, a breath later the round one stands up and it goes 16 to 176. **Palm two**, the other's: 266 to 426. A petal over each.
+5. **The vine**, green and leafy, is curled up with its end at 680. As palm two goes up the round one holds its free hand out under it; it comes down in 0.8 s, the hand closes round it, its end is at 500. Once he climbs, the other lets its palm go and takes hold too.
+6. He climbs it himself, about 2.5 s with a thumb held up, to the edge. They sit down close together, heads leaning, asleep.
+He falls or goes back: no heart, their floor; a breath later they let go and it begins again.
+
+## Three things that are not word for word SCOUT-W7's page
+- **"Both stretch their free arms" is one arm first, then the other.** With ART-W6's arms (204 px from shoulder to wrist) only the two inner hands reach the middle, and the three-cornered one's is under him. So the round one draws the vine down, and its friend takes hold as soon as he has left its palm.
+- **Nobody reaches up to 680.** The round one's hand gets to 508; the vine uncurls down into it.
+- **The vine hangs 26 px right of the middle, and is caught from up to 86 px beside it** (a climb's own reach is 54). From the palm's outer end a flick straight up went past it; straight up must climb. One new field in the engine, `Vine.wide`, unset everywhere else.
+
+## For the level (DIRECT-58)
+Row: `twoBodies: { x, floor, sky }`. The floor in one piece from x - 394 to x + 394; `sky` 1010 to 1070 over it; the edge begins 20 to 40 px beside the vine (x + 26), on either side; no other floor between the two within 590 px. The lay refuses anything else, in words. No body, arm or vine is solid; their knees are a floor only once both heads are home, so a rolling head meets nothing.
+
+## For the drawing (ART-W6)
+Its sizes are in (`TWO` in `src/game/twoBodies.ts`: neck, sits, stands, shoulder, reach), and a test holds every pose inside its arm's length. Asked of it: the hand lying flat on the floor (palm at 16, the wrist beside it, not under it); a fist round the vine; an open hand held up; the head's way up the arm.
+
+## Checked
+| What | On | Result |
+|---|---|---|
+| Its own 16 tests | a46002584 | green |
+| 21 planted faults | bac5fffc8 | 18 red at once; 2 green ones were lines that did nothing, taken out; 1 had no test, it has one now and is red |
+| 156 neighbouring tests (climbs, vines, faces, tiles, the first door) | bac5fffc8 | green |
+| Level lock, 34 stages, 1,088 builds | bac5fffc8 | moved 0 |
+| Draw limits, 7-97, 7-81, 1-4, both ways up | bac5fffc8 | 6 of 6, PASS |
+| Hands: sure, ordinary, child, both settings, 40 plays each, either head first | 096f37e85 | 240 of 240 out, no fall, no hurt; from the palms to the edge 10 to 12 s |
+| The built page, by touch, upright and sideways, start to end; the vine by a real thumb: one flick up, held | 096f37e85 | out both times |
+
+bac5fffc8 differs from 096f37e85 by one word in when they let go as he stands on the edge; a46002584 from bac5fffc8 only by the knees.
+The hands know the way; no person has played it.
+
+## Rough or missing
+- The heads are my stand-ins, lying still on the road. ENG-W6BASKET's real ones come about 9 PM; then mine go.
+- All gray but the vine. ART-W6's drawing is not in.
+- Sideways the phone shows 390 px of height: on the vine and from the edge he does not see their faces, nor them asleep. Upright he does.
+- Asleep, their inner arms lie over one another and look tangled.
+- The sounds are borrowed ones (stone, crumble, vine); no voice of theirs.
+
+## The nine old World 1 tests
+Red before my work and after it: `tools/validate/validate.test.ts` 4 and `world1.test.ts` 5. The lead: nobody runs them and World 1 is not gone back over. Left alone.
