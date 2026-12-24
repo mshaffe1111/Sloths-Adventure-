@@ -1,0 +1,16 @@
+import '../../src/game/headlessDom.ts';
+import { RealPlay, withFixtureConfig } from '../../src/game/realPlay.ts';
+import { setDifficulty } from '../../src/game/difficulty.ts';
+import { DIRECT_LEVELS } from '../../src/game/direct/registry.ts';
+import { threadFixtureLevel } from '../../src/game/threadFixtureStage.ts';
+import { sketch65 } from '../../src/game/direct/sketch65Harness.ts';
+DIRECT_LEVELS['6-77'] = { id: '6-77', layouts: [{ normal: sketch65('normal').layout, easy: sketch65('easy').layout }] };
+withFixtureConfig(threadFixtureLevel('6-77'), () => { for (const set of ['normal', 'easy'] as const) {
+  setDifficulty(set); const s = new RealPlay('6-77', 1); s.safe = false; const w = (s.e as any).pieces.find((q: any) => q.kind === 'basket'), row = w.rows[w.rows.length - 1];
+  s.stand(13690, 872); s.wait(0.5); const bk = w.baskets.filter((b: any) => w.rows[b.row] === row).pop();
+  bk.x = s.p.x; bk.y = s.p.y; w.worn = bk; for (let i = 0; i < 240 && !row.done; i++) s.frame(row.phase === 'free' ? { right: true } : {});
+  console.log(set, 'broke at', Math.round(s.p.x), 'done', row.done);
+  s.stand(14000, 872); s.wait(0.3); s.p.x = 14075; s.p.y = 880; s.p.grounded = false; let caught = false, back = 0;
+  for (let i = 0; i < 300; i++) { s.frame({}); if (!back && s.p.grounded) { back = s.p.x; console.log('  put back at', Math.round(back), 'stretch ends', row.row.x1, 'done', row.done); } if (w.caught && !caught) { caught = true; console.log('  CAUGHT again', (i / 30).toFixed(1), 's later at', Math.round(s.p.x)); } }
+  if (!caught) console.log('  not caught in 10 s');
+} });

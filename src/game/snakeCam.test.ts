@@ -18,6 +18,7 @@ import { beatClock, beatDef } from './beat.ts';
 import { handsAlong } from './pieces/vineSnakePiece.ts';
 import type { Platform, Vine } from './types.ts';
 import { SNAKE, snakeFocusBox, snakeNow, snakeViewFaults, onVine, ROOMY_SITE, type SnakeSite, type VineSnake } from './vineSnake.ts';
+import { rolledSample } from './rolledSample.ts';
 
 const FLOOR = 900;
 type Eng = {
@@ -195,11 +196,11 @@ test('gen2\'s view verdict: a snake too quick to be seen 1 s on the squattest ph
   void FLOOR;
 });
 
-test('the level check leaves a FALSE liana out of the route (it drops him the step he takes it): 6-3 with every liana false has no swing edge; and the stage\'s snake faults name a quick snake, a swinging false liana and a missing beat', async () => {
+test('the level check leaves a FALSE liana out of the route (it drops him the step he takes it): a rolled stage of lianas (6-3, or 8-3) with every one false has no swing edge; and the stage\'s snake faults name a quick snake, a swinging false liana and a missing beat', async () => {
   const { validateStage } = await import('./levelCheck.ts');
-  const st = new RealPlay('6-3', 1).stage;
+  const id = rolledSample('6-3', '8-3', '8-5'), st = new RealPlay(id, 1).stage;
   const real = validateStage(st);
-  assert.ok(real.stats.swingEdges > 0, `6-3's lianas are a way on (${real.stats.swingEdges} swing edges)`);
+  assert.ok(real.stats.swingEdges > 0, `${id}'s lianas are a way on (${real.stats.swingEdges} swing edges)`);
   const lianas = st.vines.filter((v) => v.vineType !== 'tree_climb' && (v.swingAmp ?? 0) > 0);
   // (ENG-S4: its swing data left as laid, so only the check's own filter can leave it out: M9 in planted.out.txt)
   for (const v of lianas) v.snake = { route: 'still' };
@@ -219,7 +220,8 @@ test('the level check leaves a FALSE liana out of the route (it drops him the st
   st.clocks = [...st.clocks.filter((c) => c.id !== 'sn'), beatDef('sn', 14, 0.6, 7)];
   // (ENG-S4: 6-3's REAL liana hangs 124 px under the level's top: no view shows past it, so its tell is never under the HUD band on the
   // squattest phone, and a 7 s trip is refused there; hung 300 px down the same snake is seen)
-  assert.equal(Math.round(v.topY), 124, 'the first liana of 6-3 is the one ENG-S3 shot');
+  // (124 px is 6-3's first liana, the one ENG-S3 shot; on another stage it is hung there)
+  v.bottomY += 124 - Math.round(v.topY); v.topY = 124;
   assert.match(snakeFaults(st).join(' | '), /hung 124 px under the level's top, 782x288 sideways/);
   assert.match(snakeFaults(st).join(' | '), /hung 124 px under the level's top, \d+x\d+ upright: its tell is whole in the clear view 0 of/, 'upright is judged too');
   v.topY += 176;

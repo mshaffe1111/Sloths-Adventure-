@@ -1,0 +1,21 @@
+/** ENG-W6BASKET's hand (tools/difficulty/basketHand.ts, its habits unchanged) on 6-5's own hops and freezes: hop65.ts <normal|easy> [n] */
+import '../../src/game/headlessDom.ts';
+import { HABITS, HANDS, type Who } from '../difficulty/hand.ts';
+import { RealPlay, type Pad } from '../../src/game/realPlay.ts';
+import { setDifficulty } from '../../src/game/difficulty.ts';
+import type { BasketPiece } from '../../src/game/pieces/basketPiece.ts';
+import { shuffleEnd } from '../../src/game/basketRow.ts';
+const set = process.argv[2] as 'normal' | 'easy', N = Number(process.argv[3] ?? 100), DT = 1 / 30; let seed = 58; const rnd = () => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296;
+setDifficulty(set); const r = new RealPlay('6-5', 1), w = (r.e as any).pieces.find((q: any) => q.kind === 'basket') as BasketPiece, p = r.p, host = (r.e as any).pieceHost; r.safe = false;
+const total: Record<string, number> = {};
+for (const row of w.rows) { const mine = w.baskets.filter((b) => w.rows[b.row] === row).sort((a, b) => a.home.x - b.home.x), end = row.row.breaks ?? row.row.x1;
+  const start = (x: number, y: number, c: number) => { w.respawn(host); p.x = x; p.y = y; p.vx = p.vy = 0; p.grounded = true; p.hp = 5; p.invincibleTimer = 0; r.died = false; (r.e as any).lives = 9; const b = mine[0]; b.x = x; b.y = y; w.worn = b; w.wornT = 1; w.back = { x, y, basket: b, row } as never; for (const q of w.rows) q.slept = true; row.clock = c; };
+  for (const [i, b] of mine.entries()) { const lip = shuffleEnd(r.platforms as never, b.home.x, b.home.y, 1, end); const next = mine[i + 1]; if (lip.x >= end - 12 || !next || next.home.y < lip.y - 150) continue;
+    const o: string[] = []; for (const who of ['ordinary', 'child'] as Who[]) { const H = HANDS[who]; let miss = 0, caught = 0; const late = () => HABITS.see + rnd() * H.late, blind = () => rnd() < 1 / H.early;
+      for (let n = 0; n < N; n++) { start(lip.x - 8, lip.y, row.t.first + row.t.ears + row.t.look - 0.05); const go = blind() ? row.t.free * rnd() : late(), flick = rnd() * H.late * HABITS.flick, stop = late(); let t = -1, since = 0, freeze = -1, e = '';
+        for (let k = 0; k < 270 && !e; k++) { const pad: Pad = {}, was = t; if (row.since >= 0) since += DT; if (since > go && t < 0) t = 0; if (t >= 0) { t += DT; pad.right = true; if (was < flick && t >= flick) pad.press = true; if (t >= flick && t < flick + HABITS.hold) pad.jump = true; }
+          if (row.phase !== 'free' || freeze >= 0) { freeze = Math.max(0, freeze) + DT; if (freeze > stop && w.worn) pad.right = false; } r.frame(pad); if (w.caught || p.hp < 5 || r.died) { miss++; if (w.caught) caught++; e = 'bad'; } else if (freeze > row.t.ears + row.t.look && w.worn?.home.x === next.home.x) e = 'ok'; else if (p.x > next.home.x + 400) e = 'on'; }
+        if (!e) miss++; }
+      o.push(`${who} ${Math.round((100 * miss) / N)} (caught ${caught})`); total[who] = (total[who] ?? 0) + miss / N; }
+    console.log(set, `hop at ${Math.round(lip.x)} free ${row.t.free.toFixed(1)}: misses in 100: ${o.join(', ')}`); } }
+console.log(set, 'sum over the hops', JSON.stringify(total));

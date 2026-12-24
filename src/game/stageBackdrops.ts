@@ -10,6 +10,7 @@
  * (w5Backdrop.ts). Pure: no pictures here, so the tests can check every stage.
  */
 import { w5BackdropStem } from './w5Backdrop.ts';
+import { lightStem, type LightBy, type LightMood } from './w5LightRow.ts';
 
 /** the far strip of each world's stages, by stage number (1-9); a stage not listed plays in the world's own set */
 export const FAR_BY_STAGE: Record<number, Record<number, string>> = {
@@ -25,7 +26,9 @@ export const FAR_BY_STAGE: Record<number, Record<number, string>> = {
   2: { 1: 'w2mist', 3: 'w2mist', 4: 'w2rapids', 6: 'w2rapids', 7: 'w2evening', 8: 'w2rapids', 9: 'w2evening' },
   3: { 2: 'w3crystal', 4: 'w3sinkhole', 5: 'w3crystal', 6: 'w3sinkhole', 7: 'w3cavern', 8: 'w3crystal', 9: 'w3cavern' },
   4: { 1: 'w4terraces', 2: 'w4storm', 3: 'w4terraces', 5: 'w4storm', 7: 'w4mist', 8: 'w4storm', 9: 'w4mist' },
-  6: { 1: 'w6dawn', 3: 'w6dawn', 4: 'w6moon', 6: 'w6moon', 7: 'w6dusk', 8: 'w6moon', 9: 'w6dusk' },
+  // (World 6 is one day, noon to noon, an hour a level: ART-W6's nine sets, 12-23. w6gold, the ink's own trees at sunrise, waits for the top of the climb:
+  // no level names it yet)
+  6: { 1: 'w6noon', 2: 'w6white', 3: 'w6honey', 4: 'w6copper', 5: 'w6plum', 6: 'w6night', 7: 'w6predawn', 8: 'w6gold', 9: 'w6roof' },
   7: { 1: 'w7dawn', 2: 'w7court', 3: 'w7dawn', 5: 'w7court', 7: 'w7dusk', 8: 'w7court', 9: 'w7dusk' },
   8: { 1: 'w8dawn', 2: 'w8sunset', 3: 'w8dawn', 5: 'w8sunset', 7: 'w8night', 8: 'w8dawn', 9: 'w8night' },
   9: { 1: 'w9dawn', 2: 'w9ash', 3: 'w9dawn', 5: 'w9ash', 7: 'w9night', 8: 'w9ash', 9: 'w9night' },
@@ -34,6 +37,9 @@ export const FAR_BY_STAGE: Record<number, Record<number, string>> = {
   // rain ends with the storm: rain under a clear sky read wrong, the lead 2026-10-31)
   10: { 1: 'w10dusk', 2: 'w10gale', 3: 'w10dusk', 4: 'w10gale', 6: 'w10gale', 7: 'w10storm', 8: 'w10dusk', 9: 'w10storm' },
 };
+
+/** a toy's own sky, in no level's list: his climb paints the picture, on the sunrise that lies under its ink (ENG-W6STROKE) */
+const TOY_SKY: Record<number, Record<number, string>> = { 6: { 83: 'w6gold' } };
 
 /** every far-only strip set (it has a far strip of its own, and borrows its world's middle and near strips) */
 export const FAR_ONLY: readonly string[] = [...new Set(Object.values(FAR_BY_STAGE).flatMap((m) => Object.values(m)))];
@@ -44,5 +50,19 @@ export function stageBackdropStem(stageId: string): string | null {
   if (w5) return w5;
   const m = /^(\d+)-(\d+)$/.exec(stageId);
   if (!m) return null;
-  return FAR_BY_STAGE[Number(m[1])]?.[Number(m[2])] ?? null;
+  return FAR_BY_STAGE[Number(m[1])]?.[Number(m[2])] ?? TOY_SKY[Number(m[1])]?.[Number(m[2])] ?? null;
+}
+
+/**
+ * THE LIGHT A LEVEL WITH A LIGHT ROW OPENS IN (its first stop, and whether it goes by height), known before the level is built (REL-51, 12-23). The start card
+ * waited 2.5 s for the set of the stage's NUMBER, which such a level never shows; its own was asked for only once it was built, and on a slow phone the time
+ * was up before it came: the level opened on bare sky, for 4 s at a quarter of the speed (5-9). stageBackdrops.test.ts holds this to the levels' own rows.
+ */
+export const OPENS_IN: Readonly<Record<string, readonly [LightMood, LightBy?]>> = {
+  '5-1': ['gold'], '5-2': ['dusk'], '5-3': ['gold'], '5-4': ['gold'], '5-5': ['gold'], '5-6': ['hall'], '5-7': ['dusk', 'height'], '5-8': ['moon'], '5-9': ['candles'],
+};
+/** the strip set a stage's first view shows, if not its world's own: what is loaded for it before it is built */
+export function openingStem(stageId: string): string | null {
+  const light = OPENS_IN[stageId];
+  return light ? lightStem(...light) : stageBackdropStem(stageId);
 }

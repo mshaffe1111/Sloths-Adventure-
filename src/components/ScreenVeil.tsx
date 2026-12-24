@@ -1,9 +1,12 @@
 import React from 'react';
 import type { GameScreen } from '../game/types.ts';
+import { setVeilShut } from '../game/introCard.ts';
 import { PaintedIcon } from './icons/PaintedIcon.tsx';
 
 /** App.tsx sends this once a stage's first frames are drawing (the iris opens on it) */
 export const STAGE_LIVE_EVENT = 'sloth-stage-live';
+/** the longest the name card stays up: past all stageReady.ts may wait (READY_MS and FOREST_MS), and the slowest phone's work after it */
+export const VEIL_LIMIT_MS = 20000;
 
 /**
  * How one screen hands over to the next (2026-10-28):
@@ -19,6 +22,15 @@ export const ScreenVeil: React.FC<{ screen: GameScreen; stage: { kicker: string;
   const seq = React.useRef(0);
   const stageRef = React.useRef(stage);
   stageRef.current = stage;
+
+  // (said before any card of the stage is made: a layout effect runs before every other effect of the same change)
+  const was = React.useRef<GameScreen>(screen);
+  React.useLayoutEffect(() => {
+    const from = was.current;
+    was.current = screen;
+    if (screen === 'playing' && from !== 'playing' && from !== 'paused') setVeilShut(true);
+    else if (screen !== 'playing') setVeilShut(false);
+  }, [screen]);
 
   React.useEffect(() => {
     const from = prev.current;
@@ -37,10 +49,14 @@ export const ScreenVeil: React.FC<{ screen: GameScreen; stage: { kicker: string;
         // the stage's title stays up long enough to be read (about a second), and the iris waits two frames more, so the first
         // picture of the stage is on the screen before it starts to open
         const wait = Math.max(0, (reduced ? 500 : 1000) - (performance.now() - t0));
-        hold = window.setTimeout(() => requestAnimationFrame(() => requestAnimationFrame(() => setVeil((v) => (v && v.n === n ? { ...v, open: true } : v)))), wait);
+        hold = window.setTimeout(() => requestAnimationFrame(() => requestAnimationFrame(() => {
+          setVeil((v) => (v && v.n === n ? { ...v, open: true } : v));
+          setVeilShut(false);
+        })), wait);
       };
       window.addEventListener(STAGE_LIVE_EVENT, open, { once: true });
-      const limit = window.setTimeout(open, 8000);
+      // (a stage that never says it is live is shown all the same; a slow phone is still getting it ready at 8 s, and saw it unfinished: stageReady.ts)
+      const limit = window.setTimeout(open, VEIL_LIMIT_MS);
       return () => {
         window.removeEventListener(STAGE_LIVE_EVENT, open);
         window.clearTimeout(limit);
@@ -52,6 +68,7 @@ export const ScreenVeil: React.FC<{ screen: GameScreen; stage: { kicker: string;
       setVeil({ kind: 'dip', n, open: true, kicker: '', name: '' });
     } else if (screen !== 'playing') setVeil(null);
   }, [screen]);
+  React.useEffect(() => () => setVeilShut(false), []);
 
   if (!veil) return null;
   const end = () => setVeil((v) => (v && v.n === veil.n ? null : v));

@@ -1,0 +1,13 @@
+adult normal 1 shrine 133s fed 100 gave true feet at the fruit 163 low 0.24 burp at 1129
+adult normal 2 shrine 134s fed 100 gave true feet at the fruit 161 low 0.25 burp at 1143
+adult normal 3 shrine 133s fed 100 gave true feet at the fruit 161 low 0.25 burp at 1134
+child normal 1 shrine 195s fed 100 gave true feet at the fruit 177 low 0.52 burp at 870
+child normal 2 shrine 214s fed 100 gave true feet at the fruit 157 low 0.43 burp at 812
+child normal 3 shrine 203s fed 100 gave true feet at the fruit 126 low 0.43 burp at 319
+child normal 4 shrine 209s fed 100 gave true feet at the fruit 163 low 0.57 burp at 557
+kid normal 1 shrine 133s fed 100 gave true feet at the fruit 141 low 0.30 burp at 1175
+kid normal 2 shrine 131s fed 100 gave true feet at the fruit 150 low 0.23 burp at 1122
+kid normal 3 shrine 133s fed 100 gave true feet at the fruit 150 low 0.25 burp at 1136
+middle normal 1 shrine 151s fed 100 gave true feet at the fruit 109 low 0.43 burp at 940
+middle normal 2 shrine 151s fed 100 gave true feet at the fruit 150 low 0.39 burp at 1070
+middle normal 3 shrine 154s fed 100 gave true feet at the fruit 161 low 0.25 burp at 1003

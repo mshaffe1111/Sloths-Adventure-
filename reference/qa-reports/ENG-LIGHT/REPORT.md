@@ -1,15 +1,10 @@
 # ENG-LIGHT: the light of World 5 by his x (gold, dusk, lamps, evening, moon; hall and candles on stand-in backdrops)
 
-**WORLD 6'S UNLIT FLAGS, 12-23, 12:16 PM ET: e3d07540a32e348a9cab9e1b36e1a04d40c75a29, on ENG-W6A's 6634cc432, with ENG-W6A.** One soft light, no ring, less of it
-in the dark hours (`skyHours.ts` flag); in 6-6 from lightness 89 to 48, a lit pod is 93. Stills `pics-w6/` in that commit. 6-3, 6-7, 6-8 not looked at.
-
-**THE DROPS OF 5-5 TO 5-9, 12-23, 11:39 AM ET: code head 9f67f7f8e63d5e92b274ef754ff0bed9650a3be5; then, 12:08 PM, eafc49b6a559af479f72bc2b28a8b9b3f1c7e542, the last hash for release B, with ENG-W5JOIN.**
+**THE DROPS OF 5-5 TO 5-9, 12-23, 11:39 AM ET: code head 9f67f7f8e63d5e92b274ef754ff0bed9650a3be5, the last hash for release B, with ENG-W5JOIN.**
 Why: over a drop the painted bank, then the far meadow, read as ground to step on; then my own haze over it read as a flat floor.
 - **Now** (only on levels with `boughMist: true` in their data): two uneven banks of cloud that go down into the hour's violet, one behind the
   trees, one before their feet (`w5GapMist.ts` hazeBank, `scenery.ts` layHaze); the near garden slopes off at a drop (`slope`); a narrow ledge
   under higher ground counts as the drop's (`dropSpans`); no roots hang in that mist (they were the upright streaks).
-- **5-5's dusk end** (eafc49b6a): the haze stands among the forest's tops too, to past the glide (`scenery.ts` topped; `cut14-*`). 5-5 on DIRECT-55's
-  newest level: upright 1.09x, 1.15x, sideways 0.98x, 1.23x of 4-3; 222 tests pass; sideways 0 RED, upright 4 RED (one of them the far hill's edge).
 - **5-9**: the great trees stand to the door, out of the forest's tops (`crown.trees`). **5-6**: the forest ends at the clearing and begins
   again after it, between two trees (`clearings`, `glades`); one test was rewritten for it, by the lead's word.
 - **5-1 to 5-4**: the mist's line is live main's again; a test pins 1,001 lines of it. DIRECT-58 compares the pictures; I did not.

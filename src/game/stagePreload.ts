@@ -9,6 +9,7 @@
  * Memory (atlasLoader.ts): preloading a stage in another world counts as entering that world, so the last world's sheets are let go
  * first and two worlds' sheets are never held at once; only the one stage's sheets are asked for.
  */
+import { W6_DECK_URL, w6DeckReady } from './w6Deck.ts';
 import { w3CapsReady } from './w3CapsArt.ts';
 import { W3CAPS_URL } from './w3CapsData.ts';
 import { W17_URLS, w17Ready } from './w17Art.ts';
@@ -50,6 +51,7 @@ import { PETAL_SET_IDS, PETAL_SETS, petalsReady } from './petalSprites.ts';
 import { W5_PROPS_URL, W5B_PROPS_URL, w5ArtReady, w5bArtReady } from './w5Art.ts';
 import { KIT_ART_URL, kitArtReady } from './puzzleArt.ts';
 import { NIGHT_ART_URL, nightArtReady } from './meecaNightArt.ts';
+import { dropMoonflower, MOONFLOWER_URL, moonflowerReady } from './w5MoonArt.ts';
 import { jennifurSpriteReady, MEECA_STANDARD_URL } from './jennifurSprite.ts';
 import { MEECA_CARVE_URL } from './meecaCarveData.ts';
 import { MEECA_BLANKET_URL } from './meecaBlanketData.ts';
@@ -112,6 +114,7 @@ export function start(keys: readonly string[]): string[] {
       const w = Number(k.slice(4));
       warmKit(w);
       urls.push(kitUrl(w));
+      if (w === 6) { w6DeckReady(); urls.push(W6_DECK_URL); } // (its thin floors, w6Deck.ts)
     } else if (k === 'w2-props') {
       riverArtReady();
       urls.push(W2_PROPS_URL);
@@ -206,6 +209,9 @@ export function start(keys: readonly string[]): string[] {
       calmWaterReady();
       swimAtlasReady();
       urls.push(CALM_WATER_URL, SWIM_ATLAS_URL);
+    } else if (k === 'moonflower') {
+      moonflowerReady();
+      urls.push(MOONFLOWER_URL);
     } else if (k === 'meeca-night') {
       nightArtReady();
       urls.push(NIGHT_ART_URL);
@@ -416,6 +422,8 @@ let animalsHere: ReadonlySet<string> = new Set();
 export function letAnimalsGo(cfg: Cfg, keys: readonly string[]): number {
   if (cfg.id === animalsOf) return 0;
   animalsOf = cfg.id;
+  // (and the moonflower's sheet, once a stage has none: 4.6 MB)
+  if (!keys.includes('moonflower')) dropMoonflower();
   const plan = stageSheets(cfg, { hand: protoStageEnabled(), paint: paintedKitEnabled() });
   const keep = new Set([...plan, ...keys].filter((k) => k.startsWith('foe:')).map((k) => k.slice(4)));
   const here = new Set([...keep, ...askedAnims()]), both = new Set([...here, ...animalsHere, ...askedAnims(1)]);

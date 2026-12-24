@@ -76,16 +76,53 @@ test('the open door calls only while he is on its own floor, in every stage of e
   assert.ok(doors > 80, `${doors} doors`);
   // (the real engine: 5-9's door from the floor of a room before it, then on its own floor, a hop, and back)
   const { RealPlay } = await import('./realPlay.ts');
+  let seats = 0;
   for (const id of ['5-9', '1-2', '9-2']) {
     const sim = new RealPlay(id, 1), c = sim.collectibles.find((q) => q.type === 'exit_totem')!, plats = (sim.e as unknown as { platforms: Array<{ x: number; y: number; width: number; type: string }> }).platforms;
     const own = doorFloor(plats, c.x, c.y)!, dir = c.x - own.x0 > own.x1 - c.x ? -1 : 1;
     const other = plats.filter((q) => q.type === 'solid' && q.width > 120 && Math.abs(q.y - own.y) > 60).sort((a, b) => Math.abs(a.x + a.width / 2 - c.x) - Math.abs(b.x + b.width / 2 - c.x))[0];
     sim.stand(other.x + other.width / 2, other.y); sim.frame(); sim.frame();
     assert.equal(!!c.here, false, `${id}: on another floor it does not call`);
+    // (a level whose last room has his own chair: the door is quiet on its very floor till he has sat, and calls once he has: w5Rooms.ts free)
+    const rooms = (sim.e as unknown as { w5?: { rooms?: { free: boolean; row: { crowd?: { x: number; floor: number } } } } }).w5?.rooms, seat = rooms?.row.crowd;
+    if (seat) {
+      seats++;
+      sim.stand(c.x + dir * 80, own.y); sim.frame(); sim.frame();
+      assert.ok(sim.p.grounded && onDoorFloor(own, sim.p.x, sim.p.y) && !rooms!.free, `${id}: on the door's floor, and he has not sat`);
+      assert.equal(!!c.here, false, `${id}: before he has sat it does not call`);
+      // (he walks to his chair and stands, and nothing is done for him from here: he sits, sees what there is to see, and is up again)
+      sim.stand(seat.x, seat.floor);
+      let sat = 0;
+      for (; !rooms!.free && sat < 60 * 30; sat++) { sim.frame(); if (!rooms!.free) assert.equal(!!c.here, false, `${id}: nor while he sits`); }
+      assert.ok(rooms!.free, `${id}: he has sat, after ${(sat / 30).toFixed(1)} s`);
+    }
     sim.stand(c.x + dir * 80, own.y); sim.frame(); sim.frame();
-    assert.equal(c.here, true, `${id}: on its own it does`);
+    assert.equal(c.here, true, `${id}: on its own it does${seat ? ', once he has sat' : ''}`);
+    if (seat) assert.ok(doorCallShown(c), `${id}: and its words are drawn`);
     let air = 0;
     for (let i = 0; i < 12; i++) { sim.frame({ jump: true, press: i === 0 }); if (!sim.p.grounded) air++; assert.equal(c.here, true, `${id}: and through a hop`); }
     assert.ok(air > 3, `${id}: he hopped`);
+    // (off that floor again it is quiet, sat or not)
+    sim.stand(other.x + other.width / 2, other.y); sim.frame(); sim.frame();
+    assert.equal(!!c.here, false, `${id}: off it, quiet again`);
   }
+  assert.equal(seats, 1, 'one of the three is a level with a chair of his own');
+});
+
+// ENG-SWIM: sideways, "Touch the door!" came on under the score as the door came into view
+test('a label at the height of the score steps aside of it, and is back over its thing further in; at any other height it stays', async () => {
+  const { safeLabelX, SCORE_BOX, LABEL_MARGIN_CSS } = await import('./labelSafe.ts');
+  // a phone sideways: 844 css px at 2x, the door's local px 1.6 device px
+  const w = 1688, a = 1.6, textW = 110;
+  const at = (e: number, f: number): number => { const m: M = { a, b: 0, c: 0, d: a, e, f }; return e + a * safeLabelX(fakeCtx(m, w, textW), 'Touch the door!', 0, 0); };
+  const inTheRow = (SCORE_BOX.top + SCORE_BOX.bottom); // (device px at 2x: the row's middle)
+  for (const e of [1688, 1600, 1500, 1450]) assert.ok(at(e, inTheRow) + (a * textW) / 2 <= w - SCORE_BOX.w * 2 + 0.01, `the door at ${e}: the words end at ${(at(e, inTheRow) + (a * textW) / 2).toFixed(1)}`);
+  assert.equal(at(1200, inTheRow), 1200, 'further in: over the door');
+  // under the plate and over it: only the edge's own margin
+  for (const f of [(SCORE_BOX.bottom + 11) * 2, (SCORE_BOX.top - 11) * 2]) assert.ok(Math.abs(at(1688, f) + (a * textW) / 2 - (w - LABEL_MARGIN_CSS * 2)) < 0.01);
+  // and it never jumps as the camera moves up or down past the plate
+  let was = at(1688, 60);
+  for (let f = 60; f < 320; f += 2) { const now = at(1688, f); assert.ok(Math.abs(now - was) <= 24, `${f}: ${was.toFixed(1)} to ${now.toFixed(1)}`); was = now; }
+  // a label that gives no height is as it was
+  assert.ok(Math.abs(1688 + a * safeLabelX(fakeCtx({ a, b: 0, c: 0, d: a, e: 1688, f: inTheRow }, w, textW), 'x', 0) + (a * textW) / 2 - (w - LABEL_MARGIN_CSS * 2)) < 0.01);
 });

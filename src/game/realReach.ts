@@ -280,6 +280,7 @@ export class RealReach {
       if (this.opts.single && !p.grounded) p.jumpsLeft = 0;
       return frame(pad);
     };
+    for (const q of this.sim.platforms) if (q.mud) q.broken = true; // (soft mud starts dug: softMud.ts, ENG-W6MUD)
     // (a puzzle kit room's lift starts solved: its plank stands aside and a trunk stands where it rises, from the ground under it to the
     // top of the lift's climb. What is searched here is where he can get to; each room is worked through in the real engine in its own
     // test, w4Puzzles.test.ts for World 4's)
@@ -842,10 +843,10 @@ export class RealReach {
     }
     const moon = this.w5<W5Moon>('moon'), a = this.moonOf(on), b = this.moonOf(to);
     if (moon && (a || b)) {
-      const s = isEasy() ? 'easy' : 'normal', T = breathOf(s), all = [a, b].filter((q): q is MoonPlace => !!q);
-      const holds = (t: number) => all.every((q) => { const w = breathAt(t, q.m.phase, s); return q.petal ? w.petal : w.bark; });
+      const s = isEasy() ? 'easy' : 'normal', all = [a, b].filter((q): q is MoonPlace => !!q);
+      const holds = (t: number) => all.every((q) => { const w = breathAt(t, q.m.phase, q.m.turn ?? s); return q.petal ? w.petal : w.bark; });
       // (each flower's own clock, one started by its room included, moved on together: a wait. The longest time to come that keeps them all)
-      const m0 = all[0].m, now = moon.clock(m0);
+      const m0 = all[0].m, now = moon.clock(m0), T = breathOf(m0.turn ?? s);
       let best = 0, len = -1;
       for (let w = 0; w < T; w += 0.1) {
         let u = 0;
