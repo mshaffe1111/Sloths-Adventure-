@@ -20,3 +20,5 @@ Arms are round and lap at shoulder, elbow and wrist. The red one's shoulders are
 
 **Tried:** in the toy (`t-eng-stepfoot` 5b528775b), upright and sideways, from the empty bodies to asleep, 0 page errors; `twoBodies.test.ts` 16 of 16 with it. A frame is 63 to 108 `drawImage` calls (about 45 of them the curl of the vine), 0.3 to 0.4 ms on the machine here, which is no phone.
 **Not checked:** frame time on a phone, drawcheck, the real 7-4 (it does not exist yet); motion judged from stills.
+
+`at-game-size.jpg` (made by `scene.mjs`): the heads and bodies at the size of the game before the old wall, put together by hand.

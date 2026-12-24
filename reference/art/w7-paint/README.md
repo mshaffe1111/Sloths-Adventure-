@@ -39,3 +39,5 @@ Nothing changes in how she is called. Made by `bird.py` (`PARTS=<dir> python3 bi
 8. **Shadow:** on the wall behind (down and to the right), and a dark flat one on the floor it sits on. Without them it floats.
 9. **Where he stands is the brightest thing on it,** and nothing else is.
 10. **Judge it in the level,** at the game's size, beside the wall. Too much contrast looks dirty, too much grain looks like noise: first take half of both.
+
+`bird.webp`, `bird.json`: the great bird alone, as `atlas.py` packs her on the way. The game does not need them: `stone-faces.webp` holds her together with the faces.
