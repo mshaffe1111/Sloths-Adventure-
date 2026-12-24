@@ -1,5 +1,5 @@
 /**
- * 7-4's TWO BODIES PLAYED BY A HUMAN HAND (ENG-STEPFOOT; hand.ts HANDS), in the toy of direct/twoBodiesHarness.ts: both heads into their hands, then up the four palms and out. It knows the way.
+ * 7-4's TWO BODIES PLAYED BY A HUMAN HAND (ENG-STEPFOOT; hand.ts HANDS), in the toy of direct/twoBodiesHarness.ts: both heads into their hands, then up the two palms, on to the vine, and out. It knows the way.
  *   npx tsx tools/difficulty/twoBodiesHand.ts [--n 40]
  */
 import { pathToFileURL } from 'node:url';
@@ -23,8 +23,8 @@ export interface Out { out: boolean; at: string; seconds: number; hurt: number; 
 /** `first`: whose head he brings first; `idle`: he looks at each palm so long before he goes on (s) */
 export function playTwo(setting: Setting, who: Who, seed: number, first: 0 | 1 = 0, idle = 0): Out {
   const s = twoSim(setting), h = new Hand(s, HANDS[who].late, seed), { sim, two } = s, t0 = sim.t, B = BODIES;
-  let up0 = NaN, falls = 0;
-  const end = (at: string, out = false): Out => ({ out, at: `${at} (x ${Math.round(sim.p.x)}, ${Math.round(B.floor - sim.p.y)} up)`, seconds: sim.t - t0, hurt: h.hurt, climb: sim.t - up0, falls });
+  let up0 = NaN, falls = 0, ups = 0, rest = -99;
+  const end = (at: string, out = false): Out => ({ out, at: `${at} (x ${Math.round(sim.p.x)}, ${Math.round(B.floor - sim.p.y)} up, at most ${Math.round(ups)} on the vine)`, seconds: sim.t - t0, hurt: h.hurt, climb: sim.t - up0, falls });
   for (const n of [first, (1 - first) as 0 | 1]) {
     if (!h.walk(B.heads[n] + (n ? -50 : 50), 20, 14)) return end(`head ${n}`);
     h.see();
@@ -34,38 +34,40 @@ export function playTwo(setting: Setting, who: Who, seed: number, first: 0 | 1 =
   h.see(); up0 = sim.t;
   const row = two.row.palms.map((id) => topOf(sim, id)), sky = sim.platforms.find((q) => q.y === B.sky && q.x > B.x)!, floor = sim.platforms.find((q) => q.y === B.floor)!;
   for (const stop = sim.t + 90; sim.t < stop; ) {
+    if (sim.p.climbing) { ups = Math.max(ups, B.floor - sim.p.y); h.frame(sim.t - rest < idle ? {} : { up: true }); continue; }
     if (!sim.p.grounded) { h.frame({}); continue; }
     const at = row.findIndex((q) => h.on() === q.id);
     if (h.on() === sky.id) return end('out', true);
     if (at < 0) {
-      // (on their floor: up on the lowest palm, once it is down)
+      // (on their floor: up on the low palm, once it lies there)
       if (h.on() !== floor.id) return end('somewhere');
       if (two.pair.palms[0].phase !== 'low') { h.frame({}); continue; }
       h.hop(row[0]); continue;
     }
-    // (he waits for it to go up; then the next one, or the edge)
-    if (two.pair.palms[at].phase !== 'up') { h.frame({}); continue; }
+    // (he waits for it to go up; then the other's; from there, once they have the vine, straight up on to it)
+    if (two.pair.palms[at].phase !== 'up' || (at && two.pair.vine < 1)) { h.frame({}); continue; }
     if (idle) h.wait(idle); else h.wait(h.rnd() * h.late);
-    const was = at, next = row[at + 1] ?? sky;
-    if (at < 3 && two.pair.palms[at + 1].phase !== 'low') { h.frame({}); continue; }
-    h.hop(next);
+    if (!at) h.hop(row[1]);
+    else { h.frame({ press: true, jump: true, up: true }); for (let k = 0; k < 20 && !sim.p.climbing && !sim.p.grounded; k++) h.frame({ jump: k < 6, up: k < 6 }); rest = sim.t; continue; }
     while (!sim.p.grounded && sim.t < stop) h.frame({});
-    if (h.on() === floor.id && was >= 0) falls++;
+    if (h.on() === floor.id) falls++;
   }
   return end('the climb');
 }
 
-/** CHEATS: from every standing place on the floor given, by every take-off run, second flick, turn and leaf: does he come to stand on `to` or higher? `ready` puts the friends and their palms as they
+/** CHEATS: from every standing place on the floor given, by every take-off run, second flick and turn, up held all the way or not: does he come to stand on `to` or higher, or get hold of the vine? `ready` puts the friends and their palms as they
  *  are to be, before every frame. How many were tried, and the first few that got there */
 export function gets(s: SeenTwo, from: { x0: number; x1: number; y: number }, to: number, ready: () => void, step = 13, by = 2): { tries: number; there: string[] } {
   const { sim } = s, there: string[] = [];
   let tries = 0;
   for (let x = from.x0; x <= from.x1 + 0.1; x += step) for (const d of [-1, 0, 1]) for (const run of [0, 6]) for (let again = 5; again < 26; again += by) for (const turn of [0, 12]) {
+    const up = tries % 2 === 0;
     tries++; ready(); sim.stand(x, from.y);
     for (let k = 0; k < 75; k++) {
       const way = turn && k > run + turn ? -d : d;
       ready();
-      sim.frame({ ...(way < 0 ? { left: true } : way > 0 ? { right: true } : {}), jump: k >= run, press: k === run || k === run + again });
+      sim.frame({ ...(way < 0 ? { left: true } : way > 0 ? { right: true } : {}), jump: k >= run, press: k === run || k === run + again, ...(up ? { up: true } : {}) });
+      if (sim.p.climbing) { if (there.length < 4) there.push(`the vine, from ${Math.round(x)}, y ${from.y}`); break; }
       if (sim.p.grounded && sim.p.y <= to + 2) { if (there.length < 4) there.push(`from ${Math.round(x)}, y ${from.y}, toward ${d}, run ${run}, again at ${again}, turned at ${turn}`); break; }
       if (sim.p.grounded && k > run + 8) break;
     }

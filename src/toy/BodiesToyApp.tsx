@@ -18,7 +18,7 @@ import type { TwoBodiesPiece } from '../game/pieces/twoBodiesPiece.ts';
 type Setting = 'normal' | 'easy';
 interface Kept { when: string; setting: Setting; lines: string[] }
 interface Inside { pieces: Array<{ kind: string }>; gameTime: number }
-const SAYS: Record<string, string> = { home: 'lies in its hand', click: 'sits', wakes: 'opens its eyes', looks: 'they look at each other', stands: 'they stand up', holds: 'they hold out four palms', sits: 'they sit down', sleeps: 'they sleep', again: 'he is back: they stand up again', trod: 'he treads on it', rises: 'goes up', up: 'is up', falls: 'goes down', low: 'lies low' };
+const SAYS: Record<string, string> = { home: 'lies in its hand', click: 'sits', wakes: 'opens its eyes', looks: 'they look at each other', stands: 'one stands up', holds: 'they hold out two palms', sits: 'they sit down', sleeps: 'they sleep', again: 'he is back: they hold them out again', draws: 'they draw the vine down', drawn: 'they hold it', lets: 'they let the vine go', trod: 'he treads on it', rises: 'goes up', up: 'is up', falls: 'goes down', low: 'lies low', away: 'is off to the vine' };
 const KEY = 'bodies-toy-plays';
 const load = (): Kept[] => { try { return JSON.parse(localStorage.getItem(KEY) ?? '[]') as Kept[]; } catch { return []; } };
 function linesOf(e: Inside, done: boolean): string[] {
