@@ -9,6 +9,7 @@ import { PARTS } from '../brow.ts';
 import { BrowRoom } from './browRoom.ts';
 import { HUD_BAND } from '../cameraFollow.ts';
 import { sound } from '../audio.ts';
+import { introCardUp } from '../introCard.ts';
 import { eyesOf, HALL, headroom, hisPiece, hisWay, hopOf, left, placeKey, newHall, rideEnds, stepHall, wayAt, wide, type HallEvent, type HallLaid, type HallRun, type Piece } from '../hall.ts';
 import { drawHall, drawPalm, drawPetal, drawSentry, type Petal } from '../hallArt.ts';
 import { Palms } from '../hallPalm.ts';
@@ -18,9 +19,9 @@ const fresh = (r: HallLaid): HallLaid => ({ ...r, solid: [...r.solid] });
 const DOOR = { dark: 0.28, still: 0.12, light: 0.35 }, UP = { dark: 0.35, still: 0.1, light: 0.35 };
 /** a petal over a piece: this high (a hop); caught this near his middle (px) */
 export const HALL_PETAL = { up: 134, near: [27, 50], his: 42 } as const;
-/** THUMBS HAVE SOMETHING TO DO (the lead, 6:39 PM: he watched for six seconds in ten). A RIDE IS A SLALOM (DIRECT-54's): two petals hang in the shaft, side by side, the first where he is
- *  not, each at his middle as the floor goes by; there only while it moves. So far along it, so far to each side (px) */
-export const SLALOM = { down: [70, 165], up: [45, 140], side: 50 } as const;
+/** THUMBS HAVE SOMETHING TO DO (the lead, 6:39 PM: he watched for six seconds in ten). A RIDE IS A SLALOM (DIRECT-54's): four petals hang in the shaft, left and right in turn (two till
+ *  the lead's 9:50 PM: his thumb was off for half the level), the first where he is not, the last where the floor feels for its hand, each at his middle as the floor goes by; there only while it moves. So far along it, so far to each side; and his when he is this near its height: as he passes it, not long before (px) */
+export const SLALOM = { down: [58, 110, 162, 222], up: [28, 82, 136, 190], side: 62, near: 34 } as const;
 /** and while the three are still coming one lies at the far end of the piece he has stepped on (it draws him in, and there is room for them), then one hangs over it, a hop high. So far from
  *  the piece's middle, so high over it (px) */
 export const TRAIL = { up: 13, far: 62, over: 40 } as const;
@@ -91,7 +92,7 @@ export class HallPiece implements StagePiece {
     const way = hisWay(r, s, x), stands = p.grounded && way !== null && Math.abs(p.y - r.y - way) < 8, hops = this.stood && !p.grounded && p.vy < -100;
     this.stood = stands;
     const on = s.ride?.q ?? null, was = on ? on.g * HALL.floor + on.y : 0, rode = !!s.ride;
-    for (const what of stepHall(r, s, dt, { x, stands, moves: Math.abs(p.vx) > 20, hops, easy: host.easy, alone: this.palms.alone(s) })) this.heard(what, k, host);
+    for (const what of stepHall(r, s, dt, { x, stands, moves: Math.abs(p.vx) > 20, hops, easy: host.easy, alone: this.palms.alone(s), card: introCardUp() })) this.heard(what, k, host);
     // (down on a lower floor by himself: he goes where he likes; a hand lifts him back up)
     const up = this.palms.lifts;
     p.y += this.palms.step(r, s, dt, { x, y: p.y - r.y, stands: p.grounded, moves: Math.abs(p.vx) > 20, vy: p.vy });
@@ -281,7 +282,7 @@ export class HallPiece implements StagePiece {
     this.petals = this.petals.filter((q) => q.got > 0 || !q.q);
     if ((k !== 'down' && k !== 'up') || !r.petal?.includes(k)) return;
     const mid = left(R.q.c) + HALL.piece / 2, d = x < mid ? 1 : -1, y0 = r.y + R.q.g * HALL.floor - HALL_PETAL.his;
-    SLALOM[k].forEach((far, n) => this.petals.push({ q: null, run: true, t: 0, x: r.x + mid + d * (n % 2 ? -1 : 1) * SLALOM.side, y: y0 + (k === 'up' ? -far : far), got: 0 }));
+    SLALOM[k].forEach((far, n) => this.petals.push({ q: null, run: true, row: n + 1, t: 0, x: r.x + mid + d * (n % 2 ? -1 : 1) * SLALOM.side, y: y0 + (k === 'up' ? -far : far), got: 0 }));
   }
   private lands(r: HallLaid, s: HallRun) {
     this.petals = this.petals.filter((q) => q.got > 0 || !(q.q || q.run));
@@ -299,7 +300,7 @@ export class HallPiece implements StagePiece {
       q.x = r.x + left(q.q.c) + HALL.piece / 2 + (q.at ?? this.off + 12 * Math.sin(q.t * 2));
       q.y = r.y + q.q.g * HALL.floor + q.q.y - (q.up ?? P.up) + 4 * Math.sin(q.t * 3);
       }
-      if (Math.abs(q.x - p.x) < P.near[0] && Math.abs(q.y - (p.y - P.his)) < P.near[1]) { q.got = 0.01; this.caught++; host.petal?.(q.x, q.y); this.log.push({ t: host.t, hall: this.now, what: 'petal' }); }
+      if (Math.abs(q.x - p.x) < P.near[0] && Math.abs(q.y - (p.y - P.his)) < (q.run ? SLALOM.near : P.near[1])) { q.got = 0.01; this.caught++; host.petal?.(q.x, q.y, q.row); this.log.push({ t: host.t, hall: this.now, what: 'petal' }); }
     }
     if (this.petals.some((q) => q.got > 0.5)) this.petals = this.petals.filter((q) => q.got <= 0.5);
   }

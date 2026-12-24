@@ -223,6 +223,10 @@ async function playOne(browser, scen, orient) {
   if (process.env.PERF_SPOT_SPAWN && info.spawn) info.spots = [{ x: Math.round(info.spawn[0]), y: Math.round(info.spawn[1]) }];
   if (process.env.PERF_SPOT_AT) info.spots = process.env.PERF_SPOT_AT.split(',').map((s) => { const [x, y] = s.split(':').map(Number); return { x, y }; });
 
+  // A STAGE WITH CARVED PICTURES (pieces/picturePiece.ts) is counted with each of them OPEN too, a spot each after its own: the plain spots pin him in the air, so none ever opened, and a PASS said nothing about the
+  // dearest moment of the level (DIRECT-61 and the lead, 12-23). One that does not open is an error, never a pass
+  info.spots.push(...await page.evaluate(() => { const p = (window.__perf.engine().pieces || []).find((q) => q.kind === 'picture'); return p ? p.walls.map((w, i) => ({ x: Math.round(w.row.x), y: Math.round(w.row.floor), picture: i })) : []; }));
+
   const spotsOut = [];
   for (let si = 0; si < info.spots.length; si++) {
     const spot = info.spots[si];
@@ -232,6 +236,24 @@ async function playOne(browser, scen, orient) {
       if (e.quality !== q) { e.quality = q; e.resizeCanvas(); }
     }, { spot, si, q: QUALITY });
     for (let k = 0; k < 3; k++) { await page.clock.runFor(SETTLE_MS / 3); await sleep(200); }
+    // (a picture: his paw on it, then played a while with a thumb that goes round and round, so there is something dug or crossed in it)
+    if (spot.picture !== undefined) {
+      const opened = await page.evaluate((i) => {
+        const e = window.__perf.engine(), P = e.pieces.find((q) => q.kind === 'picture'), w = P.walls[i];
+        if (P.run) { P.run = null; e.closePicture(); }
+        w.stood = null;
+        for (let k = 0; k < 60 && !P.run; k++) { Object.assign(e.player, { x: w.row.x, y: w.row.floor, vx: 0, vy: 0, grounded: true }); P.step(1 / 30, e.pieceHost); }
+        return !!P.run && P.runs.at(-1).wall === i;
+      }, spot.picture);
+      for (let k = 0; k < 6; k++) { await page.clock.runFor(300); await sleep(60); }
+      const plays = opened && await page.evaluate(() => {
+        const P = window.__perf.engine().pieces.find((q) => q.kind === 'picture'), g = P.run && P.run.game;
+        for (let k = 0; g && k < 240 && !g.done; k++) g.step(1 / 30, ['right', 'down', 'left', 'down', 'right', 'up'][Math.floor(k / 20) % 6]);
+        return !!P.run && P.run.phase === 'play' && !g.done;
+      });
+      if (!plays) { await ctx.close(); return { scenario: scen.id, orient: orient.id, error: `its carved picture ${spot.picture + 1} did not open`, errors }; }
+      await page.clock.runFor(200);
+    }
     // (the sky's lip: stand still until it wakes and the look is at its widest: the zoom at its floor upright, the look-up full sideways)
     if (spot.lip) {
       for (let k = 0; k < 40; k++) {

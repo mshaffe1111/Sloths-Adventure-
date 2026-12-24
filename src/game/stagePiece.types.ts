@@ -78,6 +78,12 @@ export interface PieceHost {
    */
   frame(box: FocusBox): void;
   /**
+   * KEEP WHAT HE DOES OUT FROM UNDER THE DRAWN BUTTONS, this step (a room whose floor matters: he digs it, something comes up out of it). Upright the floor he is on, and a `frame`'s or `focus`'s foot, stand clear over
+   * the highest of them; sideways he and a `frame` are kept beside them: the whole view stands that much over to their side, the same whichever way he turns. Without the buttons, and in a boss arena (which has its
+   * own), nothing. Asked again every step it is wanted, as `focus` is; the view goes over to it and back slowly (engine.ts camFree)
+   */
+  clear(): void;
+  /**
    * THE CAMERA IS SHOWING SOMETHING this step (a giant's look back along its path, its head turned to him, its stamp): a moment to
    * watch. The guide keeps its asides and its chatter off the screen until it is over, as at any reveal, and says them after
    * (DotGuide.tsx hushReveal); a warning still comes. Asked again every step it lasts, as `focus` is
@@ -97,8 +103,9 @@ export interface PieceHost {
    * a host that has no guide (a test's)
    */
   say?(text: string): void;
-  /** he has caught a petal of the piece's own, at (x, y): it counts, sounds and shows its number as any petal does. Unset on a test's host */
-  petal?(x: number, y: number): void;
+  /** he has caught a petal of the piece's own, at (x, y): it counts, sounds and shows its number as any petal does. `row` (1, 2, 3 …): it is one of many
+   *  that hang in a row, and counts plain: 100, no chain feeds on it or is fed by it; its note is its place in the row. Unset on a test's host */
+  petal?(x: number, y: number, row?: number): void;
   /**
    * Dot's HELP when he is lost (lostWatch.ts, ENG-37B): struggle help in the level's own words, through her one queue (one voice at a
    * time), said on Help and Tips, never on Quiet. `key` is the rung's own (said once); `at` is where she flies to (world px), a little way
@@ -118,6 +125,8 @@ export interface PieceHost {
   waterHushed?(x: number): boolean;
   /** the root standing in the water at x shivers this step, `k` 0..1: something is under it (pieces/openWaterPiece.ts draws its roots). Unset: none does */
   waterShiver?(x: number, k: number): void;
+  /** the piece that brings a head home to a body waiting for it (twoBodies.ts HeadGiver). Unset, or null: none does */
+  headGiver?(): import('./twoBodies.ts').HeadGiver | null;
   /** (ENG-W6LEAF) the light named `id` on gray water goes where this piece says from now (OpenWaterPiece.drive); is the water at x lit now. Unset: no open water */
   waterLit?(x: number): boolean;
   /** [ENG-W6LIGHTS] the light of this name on the gray water goes here / is this far open from now (openWaterPiece.ts drive); null: by its own row. Unset: no water */
@@ -194,6 +203,8 @@ export interface PieceHost {
   readonly swings?: number;
   /** he is thrown up at `up` px/s, and across at `vx` (unset: as he goes): a launch, never cut short as a tapped jump is */
   toss?(up: number, vx?: number): void;
+  /** A FIGHT NOBODY IS STRUCK IN IS WON (7-10, the Golem; DIRECT-65): a boss's level with no boss to go down ends here, and his scenes begin. Any other level's door is still its door */
+  wins?(): void;
   // [/ENG-W6HERD]
   /** the view: its left and top AND ITS SIZE in world px (never divide it by the zoom again), and the zoom (a 'screen' piece maps world to screen by it) */
   readonly view: { readonly x: number; readonly y: number; readonly w: number; readonly h: number; readonly zoom: number };
@@ -211,6 +222,8 @@ export interface FocusBox {
   still?: true | 'both';
   /** (ENG-W6BASKET) `frame` only: the view may open this wide for it (times the usual), where the plain cap (bossCamera.ts GIANT_FRAME.max) would cut off the place he has to reach */
   wide?: number;
+  /** (ENG-W6HERD) `frame` only: how fast the view opens and closes for it (1/s; unset: bossCamera.ts GIANT_FRAME's) */
+  rate?: number;
 }
 
 /**
@@ -241,6 +254,8 @@ export interface StagePiece {
   readonly layers: readonly PieceLayer[];
   /** (ENG-W7HEAD) he may duck now with one thumb while the other steers (as in cover, or in open water) */
   ducks?(): boolean;
+  /** he ducks now by himself, thumb or none (7-4's first hanging club: so he has seen how) */
+  ducksHim?(): boolean;
   /** (ENG-W7HEAD) he rides on it, or is in a hop that ends on it again: no vine he passes is taken */
   carries?(): boolean;
   /** (ENG-W7SENTRY) a short moment of this piece's: his thumb does nothing while it lasts, and he stands (they hold the door for him, and he looks back) */

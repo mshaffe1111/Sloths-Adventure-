@@ -45,7 +45,7 @@ function toy(setting: 'normal' | 'easy') {
 }
 /** he walks in, to the middle, and it has begun */
 function walkIn(t: ReturnType<typeof toy>) { while (!t.room.log.length && t.sim.t < 20) t.sim.frame({ right: t.x() < -8 }); return t; }
-function play(name: keyof typeof HANDS, seed: number, setting: 'normal' | 'easy', each: (t: ReturnType<typeof toy>) => void = () => {}) {
+function play(name: keyof typeof HANDS, seed: number, setting: 'normal' | 'easy', each: (t: ReturnType<typeof toy>) => void = () => {}, walks = false) {
   const h = HANDS[name], rnd = roll(seed), g = () => (rnd() + rnd() + rnd() + rnd() - 2) * 1.73, t = toy(setting), dt = 1 / 30, saw: Array<[number, number]> = [];
   let n = -1, aim = 0, err = 0, skill = 1, lost = 0, still = 0, long = 0, moving = 0;
   walkIn(t);
@@ -56,8 +56,8 @@ function play(name: keyof typeof HANDS, seed: number, setting: 'normal' | 'easy'
     const tilt = saw[0][1];
     if (s.lost > lost) { lost = s.lost; skill *= 0.6; n = -1; }
     if (s.part && s.n !== n && s.part.t > b - h.lead) { n = s.n; err = g() * h.off * skill; aim = levelAt(n, -PARTS[n][1]) + err; }
-    // (before the hand comes, and while he is shown the last part: to where it is level without one)
-    if (s.rest > 0 || (s.part && s.part.t < b - h.lead && n !== s.n)) aim = side < 0 ? 48 : -48;
+    // (before the hand comes: to where it is level without one. `walks`: he sets off already while he is shown the last part; the others stand and look)
+    if ((walks && s.rest > 0) || (s.part && s.part.t < b - h.lead && n !== s.n)) aim = side < 0 ? 48 : -48;
     if (s.part && s.part.t > b + 0.5 && n === s.n && s.y > s.n * BROW.notch + 6) { aim = levelAt(n, side, gripAt(s) + 30 * h.late) + err; err += (-tilt * 110 * dt) / 0.5; }
     else if (s.part && s.part.t > b + 0.5 && Math.abs(tilt) > levelOf(s) * 0.8) aim += (-tilt * 110 * dt) / 0.35;
     aim = Math.max(-BROW.edge, Math.min(BROW.edge, aim));
@@ -72,6 +72,8 @@ function play(name: keyof typeof HANDS, seed: number, setting: 'normal' | 'easy'
 }
 const N = Number(process.env.BROW_PLAYS ?? 40);
 for (const setting of ['normal', 'easy'] as const) test(`${setting}, on the engine: ${N} plays each of a sure hand, an ordinary one and a child's all get him together; how often it tips over`, () => {
+  // (THE STRICT HAND IS THE MEASURE: it stands and looks while it is shown a part. Beside it, in the same bounds, the one that sets off already then: the lead, 9:42 PM)
+  for (const walks of [false, true]) {
   const say: string[] = [];
   for (const name of ['sure', 'ordinary', 'child'] as const) {
     const all = Array.from({ length: N }, (_, k) => play(name, k + 1, setting, ({ sim, room, x }) => {
@@ -80,7 +82,7 @@ for (const setting of ['normal', 'easy'] as const) test(`${setting}, on the engi
     if (s.t > 0.2) assert.ok(p.grounded, `${s.t.toFixed(2)} s: he has left the face, and he never hopped`);
       if (p.grounded) assert.ok(Math.abs(p.y - room.at.y - surface(s, x())) < 3, `${s.t.toFixed(2)} s: his feet at ${(p.y - room.at.y).toFixed(1)}, the face at ${surface(s, x()).toFixed(1)}`);
       for (const q of s.three) assert.ok(Math.abs(q.x) <= BROW.half, `a sentry off the face at ${q.x}`);
-    })), mean = (f: (q: (typeof all)[number]) => number) => all.reduce((a, q) => a + f(q), 0) / N;
+    }, walks)), mean = (f: (q: (typeof all)[number]) => number) => all.reduce((a, q) => a + f(q), 0) / N;
     assert.ok(all.every((q) => q.s.done), `${name}: ${all.filter((q) => !q.s.done).length} never`);
     say.push(`${name} ${mean((q) => q.at).toFixed(0)} s, tipped over ${mean((q) => q.s.lost).toFixed(1)}, longest standing ${mean((q) => q.long).toFixed(1)} s`);
     // (one that goes too far slides back softly since 7:44 PM: it costs 1 to 2 s where it cost 4 to 5, so there are more of them and the whole takes less: with the reset 30, 34 and 52 s on Normal.
@@ -88,7 +90,8 @@ for (const setting of ['normal', 'easy'] as const) test(`${setting}, on the engi
     const most = { normal: { sure: 1.3, ordinary: 2.4, child: 6.2 }, easy: { sure: 0.3, ordinary: 0.6, child: 2 } }[setting][name], long = { normal: { sure: 30, ordinary: 34, child: 46 }, easy: { sure: 30, ordinary: 31, child: 36 } }[setting][name];
     assert.ok(mean((q) => q.s.lost) <= most && mean((q) => q.at) <= long, `${name}: ${mean((q) => q.s.lost)}, ${mean((q) => q.at)} s`);
   }
-  console.log(`  ${setting}: ${say.join('; ')}`);
+  console.log(`  ${setting}, ${walks ? 'sets off while he is shown it' : 'stands and looks'}: ${say.join('; ')}`);
+  }
 });
 
 test('nobody stands where nothing comes: wherever he runs and stands, for every part, every kindness and both settings, something happens within 4 s, and within 9 it sinks or goes over', () => {

@@ -12,11 +12,11 @@ import { pathToFileURL } from 'node:url';
 import { DT, type Pad, type RealPlay } from '../../src/game/realPlay.ts';
 import { WALL, type PicturePiece } from '../../src/game/pieces/picturePiece.ts';
 import type { DugHallPiece } from '../../src/game/pieces/dugHallPiece.ts';
-import { DigGame } from '../../src/game/pictures/dig.ts';
-import { CrossGame } from '../../src/game/pictures/cross.ts';
+import type { DigGame } from '../../src/game/pictures/dig.ts';
+import type { CrossGame } from '../../src/game/pictures/cross.ts';
 import { DUG, dugCols, dugOver, leftOf, nodeKey, topOf, type DugNode } from '../../src/game/dugHall.ts';
 import type { Way } from '../../src/game/pictures/picture.ts';
-import { thumbFor, whereNow } from '../inspect/dugPlay.ts';
+import { lumpHop, thumbFor, whereNow } from '../inspect/dugPlay.ts';
 import { wayTo, type Step } from '../../src/game/dugFinds.ts';
 import { digHand, type Kind } from './digHand.ts';
 import { crossHand, NEAREST } from './crossHand.ts';
@@ -26,6 +26,9 @@ import type { Who } from './hand.ts';
 export interface PicturePlay { wall: number; seconds: number; done: boolean }
 export interface PictureHand { pad(): Pad | null; readonly plays: PicturePlay[]; readonly halls: number[] }
 export interface HandWays { /** how he digs (digHand.ts) */ dig?: Kind; /** which chair next (crossHand.ts) */ order?: readonly number[]; /** he is walked through the hall that fell, to its way out */ through?: boolean }
+
+const isDig = (g: unknown): g is DigGame => !!(g as DigGame).dug && !!(g as DigGame).beasts;
+const isCross = (g: unknown): g is CrossGame => !!(g as CrossGame).lanes;
 
 export function pictureHand(r: RealPlay, who: Who, seed: number, ways: HandWays = {}): PictureHand {
   const all = r.e.pieces as unknown as Array<{ kind: string }>, W = all.find((q) => q.kind === 'picture') as unknown as PicturePiece | undefined, halls = all.filter((q) => q.kind === 'dugHall') as unknown as DugHallPiece[];
@@ -40,8 +43,9 @@ export function pictureHand(r: RealPlay, who: Who, seed: number, ways: HandWays 
         const wall = W.runs.at(-1)!.wall, g = (run.game as unknown as { game: unknown }).game;
         plays.push({ wall, seconds: 0, done: false });
         // (each time he goes in he is another hand: another seed)
-        if (g instanceof DigGame) hand = digHand(g, who, seed + plays.length - 1, ways.dig);
-        else if (g instanceof CrossGame) hand = crossHand(g, who, seed + plays.length - 1, ways.order ?? NEAREST);
+        // (asked by what it is made of, not by its class: on the built page the game's classes are not this file's, tools/testlink/level76play.mjs)
+        if (isDig(g)) hand = digHand(g, who, seed + plays.length - 1, ways.dig);
+        else if (isCross(g)) hand = crossHand(g, who, seed + plays.length - 1, ways.order ?? NEAREST);
         else throw new Error(`no hand plays picture ${wall}`);
       }
     }
@@ -54,8 +58,8 @@ export function pictureHand(r: RealPlay, who: Who, seed: number, ways: HandWays 
     // (what he dug falls: he stands and looks)
     const h = halls.find((q) => q.holds || (q.mode === 'whole' && W.walls.some((w) => w.done && dugOver(q.hall, w.row))));
     if (h) return {};
-    // (in reach of a carving that is not done: he stands still, and it takes him in. Put out of it, or come out by himself, he takes a step away first)
-    const w = W.walls.find((q) => !q.done && p.grounded && Math.abs(p.y - q.row.floor) < 4 && Math.abs(p.x - q.row.x) < (q.stood === null ? WALL.near - 30 : WALL.near));
+    // (in reach of a carving that is not done: he stands still, and it takes him in. Put out of it, or come out by himself, he goes away first, till it would take him again)
+    const w = W.walls.find((q) => !q.done && p.grounded && Math.abs(p.y - q.row.floor) < 4 && Math.abs(p.x - q.row.x) < (q.stood === null ? WALL.near - 30 : WALL.near + WALL.away));
     if (w) return w.stood === null ? {} : p.x < w.row.x ? { left: true } : { right: true };
     if (!ways.through) return null;
     // (past its right side he is out of it, however he came there)
@@ -73,13 +77,13 @@ export function pictureHand(r: RealPlay, who: Who, seed: number, ways: HandWays 
 /** the hall that fell, walked from wherever he is in it to its way out, or to `goal` (then he leaps from wall to wall as well): a pad a frame, null when he stands there. Lost (he fell, a crust went under him), he looks where he is and goes on from there */
 export function hallHand(r: RealPlay, H: DugHallPiece, goal?: (q: DugNode) => boolean): () => Pad | null {
   const h = H.hall;
-  let road: Step[] | null = null, first = '', i = 0, t = 0, still = 0, flies: Pad | null = null;
+  let road: Step[] | null = null, first = '', i = 0, t = 0, still = 0, side = 0, flies: Pad | null = null;
   return () => {
     const row = h.falls!.door.r, at = whereNow(h, r);
     if (goal && at && goal(at)) return null;
     if (!goal && r.p.x > leftOf(h, dugCols(h)) - 10 && Math.abs(r.p.y - topOf(h, row + 1)) < 6 && r.p.grounded) return null;
     // (in a leap his thumb stays up and over till he has the wall across)
-    if (!at) { t++; return flies && !r.p.grounded ? flies : {}; }
+    if (!at) { t++; return (flies && !r.p.grounded ? flies : null) ?? lumpHop(h, r, side) ?? {}; }
     if (t > 3) flies = null;
     while (road && i < road.length && nodeKey(road[i].to) === nodeKey(at)) { i++; t = 0; }
     if (!road || i >= road.length || t > 240 || (t > 20 && nodeKey(at) !== (i ? nodeKey(road[i - 1].to) : first))) {
@@ -94,7 +98,7 @@ export function hallHand(r: RealPlay, H: DugHallPiece, goal?: (q: DugNode) => bo
       const hold = (r.e as unknown as { dugHold: { hy: number } | null }).dugHold;
       if (hold && topOf(h, at.r + 1) - hold.hy < DUG.foot - 6) return at.s === 'R' ? { right: true } : { left: true };
     }
-    if (s.how === 'along') return thumbFor(h, r, at, s.to, t);
+    if (s.how === 'along') { const q = thumbFor(h, r, at, s.to, t); side = q.right ? 1 : q.left ? -1 : 0; return q; }
     // (letting go: of a roof by a fresh thumb down; of a wall by climbing down it to its foot and past that)
     if (s.how === 'drop') return at.s === 'C' ? { down: t % 6 < 3 } : at.s === 'F' ? {} : { down: true };
     // (a leap: a press; held while he is on the wall still, it would be up it)

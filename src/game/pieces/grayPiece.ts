@@ -15,7 +15,7 @@ const EVERY = 240;
 class GrayPiece implements StagePiece {
   readonly kind = 'gray';
   readonly layers: readonly PieceLayer[] = ['world'];
-  constructor(private readonly out: { x: number; y: number } | null, private readonly look: typeof DAY, private readonly flags: ReadonlyArray<{ x: number; y: number; reached?: boolean }>, private readonly petals: readonly Collectible[], private readonly finds: ReadonlyArray<{ x: number; y: number; type: string; collected?: boolean }>, private readonly waters: ReadonlyArray<{ kind: 'clear' | 'gray'; x0: number; x1: number; y: number; bed: number }> = []) {}
+  constructor(private readonly out: { x: number; y: number } | null, private readonly look: typeof DAY, private readonly flags: ReadonlyArray<{ x: number; y: number; reached?: boolean }>, private readonly petals: readonly Collectible[], private readonly finds: ReadonlyArray<{ x: number; y: number; type: string; collected?: boolean }>, /** what he climbs: a green line with leaves (DIRECT-58: a way up nobody saw) */ private readonly vines: ReadonlyArray<{ x: number; topY: number; bottomY: number; rope?: boolean }> = [], private readonly waters: ReadonlyArray<{ kind: 'clear' | 'gray'; x0: number; x1: number; y: number; bed: number }> = []) {}
   step() {}
   draw(ctx: CanvasRenderingContext2D, _layer: PieceLayer, host: PieceHost) {
     const GRAY = this.look, v = host.view, w = v.w / v.zoom + 80, h = v.h / v.zoom + 80, x0 = v.x - 40, y0 = v.y - 40;
@@ -33,6 +33,12 @@ class GrayPiece implements StagePiece {
       ctx.fillRect(q.x, q.y, q.width, 8);
       ctx.fillStyle = GRAY.edge;
       ctx.fillRect(q.x, q.y + 8, q.width, 3);
+    }
+    for (const q of this.vines) {
+      if (q.rope || q.x > x0 + w || q.x < x0 || q.topY > y0 + h || q.bottomY < y0) continue;
+      ctx.fillStyle = '#4f8a45';
+      ctx.fillRect(q.x - 4, q.topY, 8, q.bottomY - q.topY);
+      for (let y = q.topY + 14, d = 1; y < q.bottomY - 6; y += 34, d = -d) { ctx.beginPath(); ctx.ellipse(q.x + d * 12, y, 11, 5, d * -0.4, 0, 7); ctx.fill(); }
     }
     // a flag: a pole and a pennant, whole once he has it
     for (const f of this.flags) {
@@ -74,6 +80,6 @@ class GrayPiece implements StagePiece {
 export const GRAY_PIECE: PieceKind = {
   id: 'gray',
   start(stage) {
-    return stage.gray ? new GrayPiece(stage.endsSelf || stage.golemHalls ? null : { x: stage.exitTotemX, y: stage.exitTotemY }, stage.gray === 'night' ? NIGHT : DAY, stage.checkpoints ?? [], stage.collectibles.filter((q) => q.type === 'flower' && !q.arc), stage.collectibles.filter((q) => q.type !== 'flower' && q.type !== 'exit_totem' && !q.arc && !q.own), stage.openWater ?? []) : null;
+    return stage.gray ? new GrayPiece(stage.endsSelf || stage.golemHalls ? null : { x: stage.exitTotemX, y: stage.exitTotemY }, stage.gray === 'night' ? NIGHT : DAY, stage.checkpoints ?? [], stage.collectibles.filter((q) => q.type === 'flower' && !q.arc), stage.collectibles.filter((q) => q.type !== 'flower' && q.type !== 'exit_totem' && !q.arc && !q.own), stage.vines, stage.openWater ?? []) : null;
   },
 };

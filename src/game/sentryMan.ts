@@ -51,6 +51,8 @@ export interface SentryRow {
   gift?: 1 | -1; rolls?: number;
   /** awake, he comes along behind Pokey */
   comes?: true;
+  /** that he thanked Pokey is kept in the save (friendThanked.ts): 7-8's friend is awake for him then */
+  keeps?: true;
   /** he sleeps, and wakes by the foot of a friend's spear too, as the friend walks past him */
   byFriend?: true;
   /** awake from the start */
@@ -178,7 +180,9 @@ export class Sentries {
   }
   /** those who come: where he WAS, one behind the other on his either side */
   private follow(dt: number, platforms: readonly Platform[], say: (w: number, e: SentryEvent['what']) => void, piece?: readonly [number, number]) {
-    const over = this.over(), seen = over ? { x: this.hisX, y: over.floor } : this.seen[0], go = new Set<Man>(); for (const m of this.men) m.blocked = false;
+    const over = this.over(), was = over ? { x: this.hisX, y: over.floor } : this.seen[0], go = new Set<Man>();
+    // (HE STANDS AT THE DOOR AND WAITS: they come on to its plate, wherever on it, or short of it, he has stopped. 32 px behind him was short of the plate too, and the door stayed shut for good: DIRECT-63, 12-23)
+    const seen = this.haste && this.plate && !over ? { x: Math.max(was.x, this.plate.x0 + 2 * SENTRY.gap), y: was.y } : was; for (const m of this.men) m.blocked = false;
     this.inWays(say); this.under(dt);
     for (const side of [-1, 1] as const) {
       const line = this.sill !== undefined ? [] : this.men.filter((m) => m.phase === 'awake' && m.row.comes && m.post === undefined && m.holds === undefined && Math.abs(m.y - seen.y) < 40 && (m.x < seen.x ? -1 : 1) === side).sort((a, b) => side * (a.x - b.x));
@@ -343,6 +347,7 @@ export function sentryFaults(rows: readonly SentryRow[], floors: ReadonlyArray<{
     const name = `the sentry at x ${r.x}`;
     if (!floors.some((q) => Math.abs(q.y - r.floor) < 1 && q.x0 <= r.x - 24 && q.x1 >= r.x + 24)) bad.push(`${name}: no floor under both his feet at y ${r.floor}`);
     if (r.dust && (r.comes || r.awake)) bad.push(`${name}: there is dust on his feet, and he wakes: who wakes has none`);
+    if (r.keeps && r.dust) bad.push(`${name}: the save is to keep his thanks, and there is dust on his feet: he sleeps on, and thanks nobody`);
     if (r.gift && !r.dust) bad.push(`${name}: a present, and no dust: only a sleeper has one in his arm`);
     if (r.gift && !floors.some((q) => Math.abs(q.y - r.floor) < 1 && q.x0 <= r.x + r.gift! * (r.rolls ?? SENTRY.gift.far) && q.x1 >= r.x + r.gift! * (r.rolls ?? SENTRY.gift.far))) bad.push(`${name}: his present rolls ${r.rolls ?? SENTRY.gift.far} px and off the floor`);
     if (r.rolls !== undefined && !(r.rolls >= 40 && r.rolls <= 200)) bad.push(`${name}: his present rolls ${r.rolls} px: 40 to 200`);

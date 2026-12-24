@@ -52,6 +52,20 @@ test('NOBODY STANDS AT THE DOOR FOR LONG: wherever they were and whatever they w
   for (const s of BOTH) { const q = along('past', s); assert.ok(q.out && q.still < 4.6, `${s}: ${q.still.toFixed(1)} s still at ${q.stillAt.toFixed(0)}`); }
 });
 
+test('WHEREVER HE STOPS AT A DOOR, IT OPENS: on every spot of the plate, short of it and right before the face; doors for one, two and three; he stands, and does nothing else (DIRECT-63, 12-23)', () => {
+  for (const s of BOTH) for (const n of [0, 1, 2]) {
+    const slow: string[] = [];
+    for (let off = -56; ; off += 4) {
+      const last = onAlong(s, () => {
+        const q = goer(undefined, []), p = q.r.p, M = q.k.men, h = q.k.halls[n], P = h.row.plate, x = P.x0 + off; q.wait(() => p.grounded, 1); for (let i = 0; i < n; i++) q.k.halls[i].staysOpen();
+        const put = (at: number) => Object.assign(p, { x: at, y: P.floor, vx: 0, vy: 0, grounded: true }); put(P.x0 - 140); M.men.forEach((m, i) => { m.row = { ...m.row, dust: undefined }; if (i <= n) Object.assign(m, { phase: 'awake', eyes: 1, dust: 0, x: P.x0 - 172 - 32 * i, y: P.floor }); }); q.wait(() => false, 1); assert.equal(q.k.hall, h);
+        q.to(x - 8, undefined, 4); put(x); let t = 0; while (!h.open && t < 12) { q.frame(); t += 1 / 30; } if (!(t < (s === 'easy' ? 4.6 : 4.35)) || Math.abs(p.x - x) > 2) slow.push(`${off}: ${t.toFixed(1)} s, he is at ${(p.x - P.x0).toFixed(0)}, they at ${M.men.slice(0, n + 1).map((m) => (m.x - P.x0).toFixed(0))}`); return x + 4 > h.row.door - 22;
+      }, true); if (last) break;
+    }
+    assert.deepEqual(slow, [], `${s}, the door for ${n + 1}`);
+  }
+});
+
 test('WHO WAS MINDED: each who comes clean shakes a petal out for him, and it comes down to him; who was in the sand sneezes, and has none; once', () => {
   for (const s of BOTH) onAlong(s, () => {
     const q = goer(); q.wait(() => q.r.p.grounded, 1); q.knock(ONE); q.knock(TWO); q.k.men.men[TWO].sandy = true; for (const i of [3, 4, 5]) { q.to(C[i][1] + 95); q.wait(() => q.k.men.men[ONE].x > C[i][1] && q.k.men.men[TWO].x > C[i][1], 6); }
