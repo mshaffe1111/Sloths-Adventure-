@@ -40,7 +40,7 @@ import { DEPTH_DARK, DEPTH_STRIP, END_TURF, lipShadeRows, endPieceIn, drawEnd, d
 import { drawLipShelf } from './lipShelf.ts';
 import { GROUND_FRAMES } from './groundAtlasData.ts';
 import { canvasLost } from './canvasLost.ts';
-import { css, hourAtPlace, layHour, skyHour, skyHourKey, type SkyHour } from './skyHours.ts'; // (ENG-W6A)
+import { css, hourAtPlace, hourId, hourNear, layHour, skyHour, skyHourKey, type SkyHour } from './skyHours.ts'; // (ENG-W6A)
 import { drawW8Fungus } from './w8FungusArt.ts';
 import { drawRoostBough } from './batArt.ts';
 import { ceilingsFor, ceilingsOver, ceilingsOverSpan, clipAbove, clipAboveLines, drawUnderside, underCeiling, underReach, viewFloor, type Ceiling, type StackZone, type UpperWater } from './groundStack.ts';
@@ -632,11 +632,11 @@ function frameOf(n: Name): { img: HTMLImageElement; f: ProtoFrame } {
  *  Raw while a square of ground is painted: the hour is laid over the whole square after (paintTile) */
 const dressed = new Map<string, HTMLCanvasElement>();
 let dressedIn = '', painting = false;
-function pieceOf(n: Name): { img: CanvasImageSource; f: { x: number; y: number; w: number; h: number } } {
-  const at = frameOf(n), hour = skyHour();
+function pieceOf(n: Name, x?: number): { img: CanvasImageSource; f: { x: number; y: number; w: number; h: number } } {
+  const at = frameOf(n), hour = x === undefined ? skyHour() : hourNear(x);
   if (!hour || painting || typeof document === 'undefined' || !(at.img?.naturalWidth > 0)) return at;
   if (dressedIn !== skyHourKey()) { dressedIn = skyHourKey(); dressed.clear(); }
-  const key = `${kitWorld}:${n}`, f = { x: 0, y: 0, w: Math.ceil(at.f.w), h: Math.ceil(at.f.h) };
+  const key = `${kitWorld}:${n}:${hourId(hour)}`, f = { x: 0, y: 0, w: Math.ceil(at.f.w), h: Math.ceil(at.f.h) };
   let c = dressed.get(key);
   if (!c) {
     c = document.createElement('canvas');
@@ -651,7 +651,8 @@ function pieceOf(n: Name): { img: CanvasImageSource; f: { x: number; y: number; 
 }
 /** draw frame `n` so it fills the box (x, y, w, h) */
 function blit(ctx: CanvasRenderingContext2D, n: Name, x: number, y: number, w: number, h: number) {
-  const { img, f } = pieceOf(n);
+  // (where its x is the world's: a canvas moved to the piece gives a place near 0, the level's first hour)
+  const { img, f } = pieceOf(n, x + w / 2);
   ctx.drawImage(img, f.x, f.y, f.w, f.h, x, y, w, h);
 }
 /** frame `n` at width w, keeping its shape, with its bottom at y and centred on cx */

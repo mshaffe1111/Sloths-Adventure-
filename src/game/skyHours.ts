@@ -109,7 +109,7 @@ export const SKY_HOURS: Readonly<Record<string, SkyHour>> = {
 };
 
 let now: { stem: string; hour: SkyHour } | null = null;
-let byPlace: ((x: number) => SkyHour) | null = null, shown: SkyHour | null = null;
+let byPlace: ((x: number, coarse?: boolean) => SkyHour) | null = null, shown: SkyHour | null = null;
 /** as a stage starts: the set of strips it plays in, or null */
 export function setSkyHour(stem: string | null): void { byPlace = shown = null; now = stem !== null && SKY_HOURS[stem] ? { stem, hour: SKY_HOURS[stem] } : null; }
 export const skyHour = (): SkyHour | null => now?.hour ?? null;
@@ -125,8 +125,8 @@ const mixRgba = (a: Rgba, b: Rgba, k: number): Rgba => a.map((v, i) => +(v + (b[
 const mixed = new Map<string, SkyHour>();
 /** the hour between two, `k` of the way (in steps no eye finds), for what stands where one passes into the other (hourRow.ts): the earth, its lit edge and the soft light behind
  *  him. All else is the nearer one's */
-export function mixHours(a: string, b: string, k: number): SkyHour {
-  const n = Math.round(k * 48), A = SKY_HOURS[a], B = SKY_HOURS[b];
+export function mixHours(a: string, b: string, k: number, coarse = false): SkyHour {
+  const n = coarse ? Math.round(k * 6) * 8 : Math.round(k * 48), A = SKY_HOURS[a], B = SKY_HOURS[b];
   if (n <= 0) return A;
   if (n >= 48) return B;
   const key = `${a}|${b}|${n}`, u = n / 48;
@@ -139,8 +139,13 @@ export function mixHours(a: string, b: string, k: number): SkyHour {
   return h;
 }
 /** as a stage starts: the hour by place, on a level whose hour turns (hourRow.ts); null: one hour, as ever */
-export function setHourByPlace(at: ((x: number) => SkyHour) | null): void { byPlace = at; }
+export function setHourByPlace(at: ((x: number, coarse?: boolean) => SkyHour) | null): void { byPlace = at; }
 export const hourAtPlace = (x: number): SkyHour | null => byPlace?.(x) ?? skyHour();
+/** ... for a picture stamped at many places: of a few hours only, each made once (`hourId`: a name for it in a list of pictures) */
+export const hourNear = (x: number): SkyHour | null => byPlace?.(x, true) ?? skyHour();
+const ids = new WeakMap<SkyHour, number>();
+let idCount = 0;
+export function hourId(h: SkyHour | null): number { if (!h) return 0; let n = ids.get(h); if (!n) ids.set(h, (n = ++idCount)); return n; }
 /** ... and the one shown now, for the soft light behind him */
 export function setHourShown(h: SkyHour | null): void { shown = h; }
 export const hourShown = (): SkyHour | null => shown ?? skyHour();

@@ -1719,7 +1719,7 @@ export class GameEngine {
     // (a level whose hour turns as he goes: what is baked stands in its own place's, hourRow.ts, ENG-LIGHT)
     const hours = this.currentStage.hours;
     this.hourSt = null;
-    setHourByPlace(hours ? (x) => hourOver(hours, x) : null);
+    setHourByPlace(hours ? (x, coarse) => hourOver(hours, x, coarse) : null);
     setBoughJoins(this.currentStage.groundLook ? this.platforms.filter((pl) => pl.type === 'solid') : []);
     // (the mixer's stages: the kapok trunks its boughs grow from, scenery only)
     setDecoTrunks(this.proto?.trunks, this.proto?.leaves, this.platforms, this.proto?.water);

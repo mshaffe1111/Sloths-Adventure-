@@ -54,3 +54,7 @@ test('a stage with one hour asks for that and nothing else, and a new stage forg
   setSkyHour(null);
   assert.equal(hourAtPlace(17000), null);
 });
+test('what is stamped at many places takes one of a few hours, never one of its own a px', () => {
+  const seen = new Set(Array.from({ length: 300 }, (_, i) => hourOver(row, 12900 + i * 11, true)));
+  assert.ok(seen.size >= 5 && seen.size <= 7, `${seen.size}`);
+});

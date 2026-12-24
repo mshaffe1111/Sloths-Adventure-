@@ -5,7 +5,8 @@
  *
  * ONE PLACE, LATER: the level keeps its own trees and near bank. Behind them the later hour's far strip and sky come in (paintedBackdrops.ts lateStem), then the trees and the
  * bank stand in its light, the same trees column on column, so no tree is ever seen twice (scenery.ts, the way World 5's climbs pass). No new picture.
- * What is baked by its place, the ground, stands in the hour of its own x (hourOver). What is stamped again and again (great trunks, wet roots, the water) keeps the first.
+ * What is baked by its place stands in the hour of its own x (hourOver): the ground in columns, each great trunk and claw root whole; what is stamped at many places (islets, the
+ * kit's grass) in one of a few hours between (hourNear). The water keeps the first: gray is gray in every hour.
  * Pure: no pictures here.
  */
 import { SKY_HOURS, mixHours, type SkyHour } from './skyHours.ts';
@@ -31,11 +32,18 @@ export function hourPlace(row: readonly HourStop[], x: number): number {
   return 0;
 }
 /** the hour what is baked at x stands in: smooth at both ends of a passage */
-export function hourOver(row: readonly HourStop[], x: number): SkyHour { return hourOf(row, hourPlace(row, x)); }
+export function hourOver(row: readonly HourStop[], x: number, coarse = false): SkyHour { return hourOf(row, hourPlace(row, x), coarse); }
 /** the hour `s` stops along the row */
-export function hourOf(row: readonly HourStop[], s: number): SkyHour {
+export function hourOf(row: readonly HourStop[], s: number, coarse = false): SkyHour {
   const i = Math.min(Math.floor(s), row.length - 1), u = s - i;
-  return u <= 0 ? SKY_HOURS[row[i].set] : mixHours(row[i].set, row[i + 1].set, u * u * (3 - 2 * u));
+  return u <= 0 ? SKY_HOURS[row[i].set] : mixHours(row[i].set, row[i + 1].set, u * u * (3 - 2 * u), coarse);
+}
+
+/** how far each strip of the backdrop has passed at `k`, smooth at both ends: nearly together, the sky a little first */
+export const HOUR_PARTS = { far: [0, 0.76], mid: [0.12, 0.88], near: [0.24, 1] } as const;
+export function hourPart(part: keyof typeof HOUR_PARTS, k: number): number {
+  const [a, b] = HOUR_PARTS[part], u = Math.min(1, Math.max(0, (k - a) / (b - a))), t = u * u * (3 - 2 * u);
+  return t < 0.012 ? 0 : t > 0.988 ? 1 : t;
 }
 
 /** the hour shown (`s`), and the stop whose strips are held, with the next one's too (`two`) */

@@ -27,6 +27,7 @@ import { drawHigh, dropHigh, highOf, highReady, type Climb } from './highBackdro
 import { backdropStage, canopyFor, paintedFor, peekPainted, onPaintedReady, hasPainted, keepOnly, onSetGone, setFailed, setIn, fetchSets, setNamed, showNamed, lateStem, FADE_IN_MS, type PaintedSet } from './paintedBackdrops.ts';
 import { hourShown, SKY_HOURS, skyHour } from './skyHours.ts'; // (ENG-W6A)
 import { w5Mood, type W5Mood } from './w5Backdrop.ts';
+import { hourPart } from './hourRow.ts';
 import { passPart, risePart, seamAt, type LightMood } from './w5LightRow.ts';
 import { W5_SEAMS } from './w5SeamData.ts';
 import { paintBiomeMid } from './biomes.ts';
@@ -2531,6 +2532,8 @@ export interface LightBackdrop {
   xA: number | null; xB: number | null;
   /** the light goes by height: the two are ONE forest in two paintings or two grades (w5LightRow.ts RISE), laid one over the other */
   rise?: true;
+  /** ... and every strip of it passes over nearly the whole of the way, all together (hourRow.ts: a warm sky never stands long over cold trees) */
+  even?: true;
   /** the moods the two sets are in (w5LightRow.ts), for what is laid over them */
   moodA?: LightMood; moodB?: LightMood;
 }
@@ -2609,7 +2612,7 @@ export function setLightBackdrop(world: number, want: LightBackdrop): void {
  *  is near) and its x; `k` how far it has come. The first stop's hour is the trees' own */
 export function setHourBackdrop(world: number, trees: string, at: string, xAt: number | null, next: string | null, x: number | null, k: number): void {
   const g = lookFor(world).grade, base = rgba(g[0], g[1]), stem = (h: string) => (h === trees ? trees : lateStem(trees, h)), grade = (h: string) => (h === trees ? base : `${LATE}${h}|${base}`), b = next ?? at;
-  setLightBackdrop(world, { a: stem(at), b: stem(b), k: next ? k : 0, gradeA: grade(at), gradeB: grade(b), xA: at === trees ? null : xAt, xB: next ? x : null, rise: true });
+  setLightBackdrop(world, { a: stem(at), b: stem(b), k: next ? k : 0, gradeA: grade(at), gradeB: grade(b), xA: at === trees ? null : xAt, xB: next ? x : null, rise: true, even: true });
 }
 /** the light's passage as it is drawn now, for the tests and the stills */
 export const lightBackdropNow = (): { a: string; b: string; k: number } | null => (light ? { a: light.pair.a, b: light.pair.b, k: light.k } : null);
@@ -2821,7 +2824,7 @@ export function renderScenery(ctx: CanvasRenderingContext2D, world: number, camX
         // (BY HEIGHT: the same trees twice, so each strip of the second mood comes in over the first's own, column on column: no ghosts)
         const one = !ltB || (ltA && mB === 'raw') ? 0 : !ltA || mA === 'raw' ? 1 : null;
         for (const part of ['far', 'mid', 'near'] as const) {
-          const t = one ?? risePart(part, lt.k);
+          const t = one ?? (lt.pair.even ? hourPart(part, lt.k) : risePart(part, lt.k));
           for (const [q, g, m, alpha] of [[ltA, gA, mA, t < 1 ? 1 : 0], [ltB, gB, mB, t]] as const) {
             if (!q || alpha <= 0) continue;
             fitGrade = g;

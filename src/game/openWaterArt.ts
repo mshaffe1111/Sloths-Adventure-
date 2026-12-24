@@ -976,13 +976,13 @@ let snapS = 0, snapE = 0, snapF = 0;
 export function snapWater(ctx: CanvasRenderingContext2D) { const m = ctx.getTransform?.(); snapS = m?.a || 0; snapE = m?.e || 0; snapF = m?.f || 0; }
 const snapY = (y: number) => (snapS ? (Math.round(y * snapS + snapF) - snapF) / snapS : y);
 /** a tall picture that is only so wide at each height (`wide(u)`, a share of its width, u down it 0..1), `half` px each side of x: laid in bands, so its empty
- *  sides are not painted; a..b: only that much of it; `foot`: no lower than this */
+ *  sides are not painted; a..b: only that much of it */
 const BANDS = 5;
-export function drawBands(ctx: CanvasRenderingContext2D, c: HTMLCanvasElement, x: number, half: number, y: number, h: number, wide: (u: number) => number, a = -Infinity, b = Infinity, foot = Infinity) {
+export function drawBands(ctx: CanvasRenderingContext2D, c: HTMLCanvasElement, x: number, half: number, y: number, h: number, wide: (u: number) => number, a = -Infinity, b = Infinity) {
   const s = c.width / (2 * half), q = c.height / h;
   for (let k = 0; k < BANDS; k++) {
     const w = Math.min(1, Math.max(wide(k / BANDS), wide((k + 1) / BANDS)) + 0.01) * half, x0 = snap(Math.max(a, x - w)), x1 = snap(Math.min(b, x + w));
-    const y0 = Math.max(y, snapY(y + (h * k) / BANDS)), y1 = Math.min(foot, k === BANDS - 1 ? y + h : Math.max(y, snapY(y + (h * (k + 1)) / BANDS)));
+    const y0 = Math.max(y, snapY(y + (h * k) / BANDS)), y1 = k === BANDS - 1 ? y + h : Math.max(y, snapY(y + (h * (k + 1)) / BANDS));
     if (x1 > x0 && y1 > y0) ctx.drawImage(c, Math.max(0, (x0 - x + half) * s), (y0 - y) * q, Math.min(c.width, (x1 - x0) * s), (y1 - y0) * q, x0, y0, x1 - x0, y1 - y0);
   }
 }
