@@ -21,7 +21,7 @@ const { setDifficulty } = await import('../../src/game/difficulty.ts');
 const { threadFixtureLevel, toyLayoutOf } = await import('../../src/game/threadFixtureStage.ts');
 const { DIRECT_LEVELS } = await import('../../src/game/direct/registry.ts');
 const { respawnPieces } = await import('../../src/game/pieces/index.ts');
-const { WALL_H } = await import('../../src/game/physics.ts');
+const { WALL_H, blockBeside } = await import('../../src/game/physics.ts');
 const { BODY_H } = await import('../../src/game/narrowBank.ts');
 
 const CELL = 60, ROW = 24;
@@ -30,9 +30,9 @@ export interface Suspect { x0: number; x1: number; y0: number; y1: number; place
 /** a pit, and how many plain moves lead off its floor: from its left end, its right end, and all other places on it */
 export interface Hard { x0: number; x1: number; y: number; left: number; right: number; middle: number }
 export interface Tried { out: number; runs: number; ways: number }
-export interface StuckReport { id: string; setting: Setting; places: number; tries: number; secs: number; whole: boolean; suspects: Suspect[]; hard: Hard[]; slips: Array<{ n: number; from: [number, number]; wall: string }> }
+export interface StuckReport { id: string; setting: Setting; places: number; tries: number; secs: number; whole: boolean; suspects: Suspect[]; /** not tried: a rock stands there once the pieces are back */ rocks: Array<[number, number]>; hard: Hard[]; slips: Array<{ n: number; from: [number, number]; wall: string; skips: Array<[number, number, number, number]> }> }
 
-function open(id: string, setting: Setting, layout: number) {
+export function openLevel(id: string, setting: Setting, layout: number) {
   setDifficulty(setting);
   const lay = toyLayoutOf(id) as ((s: Setting) => unknown) | undefined;
   if (!lay) return new RealPlay(id, layout, levelConfig(id));
@@ -44,7 +44,7 @@ function open(id: string, setting: Setting, layout: number) {
 const dice = (n: number) => () => { n = (n + 0x6d2b79f5) | 0; let t = Math.imul(n ^ (n >>> 15), 1 | n); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 
 export function stuckIn(id: string, setting: Setting, secs = 60, layout = 1): StuckReport {
-  let sim = open(id, setting, layout), e = sim.e as unknown as { pieces: never[]; pieceHost: never; crumbledWhole(): void; checkpoint: { x: number; y: number } };
+  let sim = openLevel(id, setting, layout), e = sim.e as unknown as { pieces: never[]; pieceHost: never; crumbledWhole(): void; checkpoint: { x: number; y: number } };
   const stage = sim.stage, t0 = Date.now(), spent = () => (Date.now() - t0) / 1000;
   const FREE = 'free', key = (x: number, y: number) => `${Math.floor(x / CELL)},${Math.round(y / ROW)}`, at = new Map<string, [number, number]>(), to = new Map<string, Set<string>>(), /** each plain move that led from a place to another: place, move */ by = new Map<string, Set<string>>(), goals: Array<[number, number]> = [];
   let door: [number, number] = [NaN, NaN]; // (his feet at the level's door are the end of it, whatever begins there)
@@ -58,7 +58,8 @@ export function stuckIn(id: string, setting: Setting, secs = 60, layout = 1): St
   const walked = new Map<number, Array<[number, number]>>(), pits: Array<{ a: string; b: string; x0: number; x1: number; y: number }> = [];
   const ends = (k: string, todo: string[]) => {
     const [x, y] = at.get(k)!;
-    back(x, y); sim.frame(); sim.frame();
+    back(x, y); if (inRock(k, x, y)) return;
+    sim.frame(); sim.frame();
     const q = byId.get(sim.standingOn);
     if (!sim.p.grounded || !still(q) || q!.width < 44) return;
     const had = walked.get(q!.id) ?? [];
@@ -82,12 +83,16 @@ export function stuckIn(id: string, setting: Setting, secs = 60, layout = 1): St
   let walls = wallsOf();
   const noEnd = () => { (sim.stage as unknown as { exitTotemX: number }).exitTotemX = 0; (e as unknown as { reachExit(): void }).reachExit = () => {}; sim.safe = false; };
   /** the level as he opens it: no wheel turned, no gate opened. The world the search has lived in is put back after */
-  const fresh = <T>(fn: () => T): T => { const was = [sim, e, byId, walls] as const; sim = open(id, setting, layout); e = sim.e as unknown as typeof e; byId = new Map(sim.platforms.map((q) => [q.id, q])); walls = wallsOf(); noEnd(); try { return fn(); } finally { [sim, e, byId, walls] = was as unknown as [typeof sim, typeof e, typeof byId, typeof walls]; } };
+  const fresh = <T>(fn: () => T): T => { const was = [sim, e, byId, walls] as const; sim = openLevel(id, setting, layout); e = sim.e as unknown as typeof e; byId = new Map(sim.platforms.map((q) => [q.id, q])); walls = wallsOf(); noEnd(); try { return fn(); } finally { [sim, e, byId, walls] = was as unknown as [typeof sim, typeof e, typeof byId, typeof walls]; } };
   const back = (x: number, y: number) => { sim.stand(x, y); respawnPieces(e.pieces, e.pieceHost); e.crumbledWhole(); sim.stand(x, y); wasX = x; wasY = y; };
   const link2 = (a: string, b: string, move: string) => { link(a, b); const k = `${a}>${b}`; let q = by.get(k); if (!q) by.set(k, (q = new Set())); q.add(move); };
   // (walls that stand: a body that comes into one of them FROM THE SIDE is a slip of the engine's, not a way. From under, his head may go into a ceiling: that is play)
-  const slips = new Map<string, { n: number; from: [number, number]; wall: string }>();
-  const inWall = (from: string) => { const p = sim.p, x = wasX, y = wasY; wasX = p.x; wasY = p.y; if (p.swim || p.climbing || p.hanging) return false; for (const q of walls) if (p.x > q.x + 2 && p.x < q.x + q.width - 2 && !(x > q.x + 2 && x < q.x + q.width - 2) && p.y > q.y + 16 && y > q.y + 16 && p.y - BODY_H < q.y + q.height - 4 && y - BODY_H < q.y + q.height - 4 && still(q)) { const w = `${Math.round(q.x)}-${Math.round(q.x + q.width)} y${Math.round(q.y)}-${Math.round(q.y + q.height)}`, had = slips.get(w); if (had) had.n++; else slips.set(w, { n: 1, wall: w, from: at.get(from)!.map(Math.round) as [number, number] }); return true; } return false; };
+  const slips = new Map<string, { n: number; from: [number, number]; wall: string; /** the places he came down at after it: where from, where to */ to: Array<[string, string]>; skips: Array<[number, number, number, number]> }>();
+  let slipped: string | null = null;
+  const inWall = (from: string) => { const p = sim.p, x = wasX, y = wasY; wasX = p.x; wasY = p.y; if (p.swim || p.climbing || p.hanging) return false; for (const q of walls) if (p.x > q.x + 2 && p.x < q.x + q.width - 2 && !(x > q.x + 2 && x < q.x + q.width - 2) && p.y > q.y + 16 && y > q.y + 16 && p.y - BODY_H < q.y + q.height - 4 && y - BODY_H < q.y + q.height - 4 && still(q)) { const w = `${Math.round(q.x)}-${Math.round(q.x + q.width)} y${Math.round(q.y)}-${Math.round(q.y + q.height)}`, had = slips.get(w); slipped = w; if (had) had.n++; else slips.set(w, { n: 1, wall: w, from: at.get(from)!.map(Math.round) as [number, number], to: [], skips: [] }); return true; } return false; };
+  /** a rock where he would be put, once the pieces are back (a gate he had come through open): from inside one the engine lets him walk out through it, so nothing is tried there (ENG-W6HERD, 12-24) */
+  const HALF = 19, rocks = new Set<string>();
+  const inRock = (k: string, x: number, y: number): boolean => { const hit = sim.platforms.some((q) => q.type === 'solid' && !q.broken && q.height >= WALL_H && x + HALF > q.x + 3 && x - HALF < q.x + q.width - 3 && blockBeside(y, BODY_H, q)); if (hit) rocks.add(k); return hit; };
   let tries = 0;
   // (what bites him costs nothing here, but water and mist do what they do in the game: they put him back at a flag. RealPlay's own safety would leave him standing on the river's bed)
   /** one frame; true when he was put back at a flag, or lost a life */
@@ -107,10 +112,13 @@ export function stuckIn(id: string, setting: Setting, secs = 60, layout = 1): St
   const leaps: Array<{ pad: Pad; flicks: number[]; edge: number }> = ([{ left: true }, { right: true }] as Pad[]).flatMap((pad) => [10, 22].map((edge) => ({ pad, flicks: [], edge })));
   // (down through or under what he stands on, and along: a thorn root's way; and up beside it)
   const under: Pad[] = [{ left: true }, { right: true }];
+  /** places come to only through a wall: not searched from, only named */
+  const lost = new Map<string, [number, number]>();
   const plain = (k: string) => {
     const [x, y] = at.get(k)!;
     for (const [mv, { pad, flicks: laid, first, edge }] of [...moves, ...under.map((pad) => ({ pad, flicks: [] as number[], first: { down: true } as Pad })), ...leaps].map((m) => ({ first: undefined as Pad | undefined, edge: 0, ...m })).entries()) {
       tries++; back(x, y);
+      if (inRock(k, x, y)) return;
       let last = k, high = 0, flicks = laid;
       for (let f = 0; f < (edge ? 260 : 150); f++) {
         if (edge && !flicks.length && f > 2) { const p = sim.p, q = byId.get(sim.standingOn), left = q ? (pad.right ? q.x + q.width - p.x : p.x - q.x) : 0; if (p.grounded && left < 4) flicks = [f, f + edge]; else if (!p.grounded || f > 110) break; }
@@ -119,7 +127,11 @@ export function stuckIn(id: string, setting: Setting, secs = 60, layout = 1): St
         const put = step(hangs ? (++high < 45 ? { up: true } : { ...pad, jump: true, press: high === 45 })   : first && f < 30 ? first : { ...pad, jump: flicks.length > 0 && f >= flicks[0], press: flicks.includes(f) });
         if (high > 48) high = 0;
         if (put) { link2(last, FREE, `${k}/${mv}`); break; }
-        if (inWall(k)) break;
+        if (inWall(k)) {
+          // (no way out: but where does it take him? He plays on, and the first place he stands on is noted: is there another way to it? The lead, for World 7's gates and locks)
+          for (let g = f + 1; g < f + 120; g++) { if (step({ ...pad, jump: flicks.length > 0, press: flicks.includes(g) })) break; const n = sim.p.grounded ? place() : null; if (n) { const z = slips.get(slipped!)!; if (z.to.length < 40) { z.to.push([k, n]); if (!at.has(n)) lost.set(n, [sim.p.x, sim.p.y]); } break; } }
+          break;
+        }
         if (f < 2) continue;
         const n = place();
         if (n && n !== last) { add(n, todo); link2(last, n, `${k}/${mv}`); last = n; }
@@ -134,6 +146,7 @@ export function stuckIn(id: string, setting: Setting, secs = 60, layout = 1): St
   const wild = (k: string, seed: number, i: number, ok: (k: string) => boolean, frames: number): string | null => {
     const r = dice(seed), [x, y] = at.get(k)!;
     tries++; back(x, y);
+    if (inRock(k, x, y)) return null;
     let last = k, f = 0, dir = r() < 0.5 ? -1 : 1;
     while (f < frames) {
       if (r() < 0.3) dir = -dir;
@@ -184,7 +197,7 @@ export function stuckIn(id: string, setting: Setting, secs = 60, layout = 1): St
   // (the rest, wild, 40 s from each place in turn: told, never a reason to call it free)
   {
     for (const [i, g] of parts.entries()) {
-      if (good.has(i) || spent() > secs * 4) continue;
+      if (good.has(i) || g.every((k) => rocks.has(k)) || spent() > secs * 4) continue;
       const attack = (own: boolean): Tried => {
         let out = 0, runs = 0; const from = new Set<string>();
         for (; runs < 24 && !(runs === 12 && !out); runs++) { const go = () => wild(g[(runs * 7) % g.length], 1000 + i * 31 + runs, i, isFree, 1200), w = own ? fresh(go) : go(); if (w) { out++; from.add(w); } if (out >= 8 && (from.size >= 2 || g.length === 1)) { runs++; break; } }
@@ -194,7 +207,7 @@ export function stuckIn(id: string, setting: Setting, secs = 60, layout = 1): St
     }
   }
   parts.forEach((g, i) => {
-    if (good.has(i)) return;
+    if (good.has(i) || g.every((k) => rocks.has(k))) return;
     const xs = g.map((k) => at.get(k)![0]), ys = g.map((k) => at.get(k)![1]), ways: Array<[number, number]> = [];
     for (const [a, all] of to) if (part.get(a) !== i && g.some((k) => all.has(k))) { const [x, y] = at.get(a)!.map(Math.round); if (!ways.some(([u, v]) => Math.abs(u - x) < 200 && Math.abs(v - y) < 200)) ways.push([x, y]); }
     suspects.push({ x0: Math.round(Math.min(...xs)), x1: Math.round(Math.max(...xs)), y0: Math.round(Math.min(...ys)), y1: Math.round(Math.max(...ys)), places: g.length, ...sum[i], from: ways });
@@ -207,7 +220,15 @@ export function stuckIn(id: string, setting: Setting, secs = 60, layout = 1): St
     const [a, b] = [off(q.a), off(q.b)], mid = [...at].filter(([k, [x, y]]) => !k.includes('@') && Math.abs(y - q.y) < 6 && x >= q.x0 - 6 && x <= q.x1 + 6).reduce((n, [k]) => n + off(k), 0);
     if (a < 3 && b < 3 && ![...goals, door].some(([x, y]) => Math.abs(y - q.y) < 60 && x > q.x0 - 60 && x < q.x1 + 60)) hard.push({ x0: q.x0, x1: q.x1, y: q.y, left: a, right: b, middle: mid });
   }
-  return { id, setting, hard, places: at.size, tries, secs: Math.round(spent()), whole, suspects: suspects.sort((a, b) => a.plain - b.plain || b.places - a.places), slips: [...slips.values()] };
+  // (each slip: could he have come there from where he stood without it? By plain moves, gates shut)
+  for (const z of slips.values()) for (const [a, b] of z.to) {
+    const seen = new Set([a]), open = [a];
+    while (open.length && !seen.has(b)) for (const n of to.get(open.pop()!) ?? []) if (n !== FREE && !seen.has(n)) { seen.add(n); open.push(n); }
+    if (seen.has(b)) continue;
+    const [x0, y0] = at.get(a)!, [x1, y1] = at.get(b) ?? lost.get(b)!;
+    if (!z.skips.some(([, , u, v]) => Math.abs(u - x1) < 100 && Math.abs(v - y1) < 100)) z.skips.push([x0, y0, x1, y1].map(Math.round) as [number, number, number, number]);
+  }
+  return { id, setting, rocks: [...rocks].map((k) => at.get(k)!.map(Math.round) as [number, number]), hard, places: at.size, tries, secs: Math.round(spent()), whole, suspects: suspects.sort((a, b) => a.plain - b.plain || b.places - a.places), slips: [...slips.values()].map(({ n, from, wall, skips }) => ({ n, from, wall, skips })) };
 }
 
 const args = process.argv.slice(2), opt = (k: string, d: string) => { const i = args.indexOf(`--${k}`); return i >= 0 ? args[i + 1] : d; };
@@ -221,8 +242,9 @@ if (args[0] && /stuckcheck\.ts$/.test(process.argv[1] ?? '')) {
     const slow = (q: Suspect) => q.places === 1 && [q.lived, q.fresh].every((t) => t.out * 2 >= t.runs), easy = r.suspects.filter(slow);
     if (easy.length) console.log(`   ${easy.length} single spots where one plain move is too short; at least half the wild runs get out, in both worlds: ${easy.slice(0, 8).map((q) => `${q.x0}, ${q.y0}`).join(' | ')}`);
     for (const q of r.suspects.filter((z) => !slow(z))) console.log(`   ${q.plain ? 'thin' : 'TRAP?'} x ${q.x0} to ${q.x1}, y ${q.y0} to ${q.y1} (${q.places} places): ${q.plain} plain moves out; wild runs out: ${q.lived.out} of ${q.lived.runs} by ${q.lived.ways} ways, in a fresh game ${q.fresh.out} of ${q.fresh.runs} by ${q.fresh.ways}; in from ${q.from.slice(0, 6).map((w) => w.join(', ')).join(' | ') || 'a start itself'}`);
+    if (r.rocks.length) console.log(`   NOT TRIED, a rock stands there when the pieces are back: ${r.rocks.slice(0, 10).map((q) => q.join(', ')).join(' | ')}${r.rocks.length > 10 ? ` and ${r.rocks.length - 10} more` : ''}`);
     for (const q of r.hard) console.log(`   PIT x ${q.x0} to ${q.x1}, y ${q.y}: plain moves off its floor: ${q.left} from the left end, ${q.right} from the right, ${q.middle} from between`);
-    for (const q of r.slips) console.log(`   SLIP into the wall ${q.wall}, ${q.n}x, first from ${q.from.join(', ')}`);
+    for (const q of r.slips) console.log(`   SLIP into the wall ${q.wall}, ${q.n}x, first from ${q.from.join(', ')}${q.skips.length ? `: SKIPS, no other way found from ${q.skips.slice(0, 4).map(([a, b, c, d]) => `${a}, ${b} to ${c}, ${d}`).join(' | ')}` : ''}`);
   }
   if (opt('json', '')) fs.writeFileSync(opt('json', ''), JSON.stringify(out, null, 1));
   process.exit(0);

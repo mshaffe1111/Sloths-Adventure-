@@ -96,6 +96,10 @@ export function build71(s: Setting, from: Start71 = 'foot'): DirectLayout {
   seven[3].floors = seven[3].floors!.map((f) => (f.x1 === SEVEN.seven.crack[0] ? { ...f, x1: CUT } : f));
   seven[4].floors = [...seven[4].floors!, stone(CUT + V.end, CUT + V.end + 50, G - V.tiles[3][2]), stone(CUT + V.end + 50, IN + SEVEN.seven.crack[0], G)];
   seven[6].floors = [...seven[6].floors!, stone(HOPS_71[0] - 20, HOPS_71[0] + 20, G - LOW_71, LOW_71)];
+  // (6's first gate: its stone is low, for he must get out over it, and open it hung in the open sky: it hangs in its own old gateway, two columns and a lintel behind him (oldHouse.ts,
+  //  ENG-W6MUD). Looks only)
+  const door = IN + SEVEN.six.nearGate, high = G - SEVEN.tall - LOW_71;
+  seven[5].houses = [{ x0: door - 126, x1: door + 126, y0: high, y1: high + 46, legs: [door - 72, door + 72], foot: G }];
   for (const k of [4, 5]) seven[k].faces = seven[k].faces!.map((f) => ({ ...f, answer: { ...f.answer!, rest: { normal: GATE.rest.normal, easy: GATE.rest.easy + (k === 4 ? LONGER_71.five : LONGER_71.six) } } }));
   // 8: its road goes on to R not to the room; and its ground ends at a wall, up to the road, which shuts R's gully off too
   const eight = moved(b8, EX, 0);
@@ -110,7 +114,8 @@ export function build71(s: Setting, from: Start71 = 'foot'): DirectLayout {
   const [t0, t1] = [KX + K.tile[0], KX + K.tile[1]], home = { x: KX + K.home, y: TOP };
   const q0 = QX - 400, /** (over the road: laid with Q, whose gate stands on it) */ over: Floor[] = [
     stone(QX + Q.last[1], RX - 340, Y71.last, 50), stone(q0, QX + Q.last[0], Y71.last, 50), stone(q0 - 50, q0, Y71.last - 260, 310),
-    stone(QX + Q.gate - 18, QX + Q.gate + 18, Y71.last - Q.tall - 300, 300),
+    // (up over the world's own top, 34 px: at 300 its end hung in the open sky over the way out. The lead, 12-24)
+    stone(QX + Q.gate - 18, QX + Q.gate + 18, Y71.last - Q.tall - 400, 400),
   ], quiet: Floor[] = [
     stone(RX - 240, RX, TOP - NINE.high, roof - TOP + NINE.high), stone(RX - 340, RX - 240, TOP - NINE.high + 30, roof - TOP + NINE.high - 30),
   ];
@@ -130,7 +135,7 @@ export function build71(s: Setting, from: Start71 = 'foot'): DirectLayout {
         ],
         cracks: V.tiles.map(([a, b, up]) => ({ x0: CUT + a, x1: CUT + b, y: G - up, lands: G + V.deep, home: { x: CUT + V.home, y: G } })),
       },
-      // (5: far off in an old tree the great face, asleep, behind him all the way along the light)
+      // (5: far off under an old broken tree 7-7's great hand, asleep in its roots, behind him all the way along the light)
       ...seven.slice(4).map((b, k) => (k ? b : { ...b, afar: [{ what: 'sleeper' as const, x: IN + SEVEN.five.face + 330, y: G + 6, par: 0.55, from: CUT + V.end - 60, to: IN + SEVEN.five.gate + 260 }] })),
       {
         name: 'W the wall', x0: WX, x1: JX, flags: [{ x: WX + 60, floor: G }],

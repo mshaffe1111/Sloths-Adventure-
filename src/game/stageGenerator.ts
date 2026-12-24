@@ -119,7 +119,7 @@ export interface GeneratedStage {
   arena?: { left: number; right: number; floor: number };
   /** mid-level respawn flags (Mario-style). `order`: the order he meets it in, on a stage laid as a LOOP (direct/lay.ts DirectLayout
    *  `flagsMet`: the way runs both ways in x, so a flag counts as further by this, never by x: gen2/tower.ts flagFurther). Unset: by x */
-  checkpoints?: Array<{ x: number; y: number; reached: boolean; order?: number; /** a swimmer passing under it takes it too, at any depth [ENG-W6TIDE] */ swim?: true; /** a golden orchid post, drawn by its own piece (w5Dare.ts) [ENG-W5F] */ post?: true; /** it saves nobody now: its orchid is taken, or it is wilted [ENG-W5F] */ closed?: true }>;
+  checkpoints?: Array<{ x: number; y: number; reached: boolean; order?: number; /** its piece draws it, when it is there to see (7-10's, in round two; ENG-W6LEAF) */ own?: true; /** a swimmer passing under it takes it too, at any depth [ENG-W6TIDE] */ swim?: true; /** a golden orchid post, drawn by its own piece (w5Dare.ts) [ENG-W5F] */ post?: true; /** it saves nobody now: its orchid is taken, or it is wilted [ENG-W5F] */ closed?: true }>;
   /** 5-5's golden orchid posts, teapot steam and hanging baskets (w5Dare.ts; pieces/darePiece.ts) [ENG-W5F] */
   dare?: import('./w5Dare.ts').DareLaid;
   /** y of the water/pit surface; falling below it costs a life */
@@ -324,6 +324,8 @@ export interface GeneratedStage {
   ceilings?: import('./pieces/ceilingPiece.ts').CeilingLaid[];
   /** the plain beams that stop his head (beam.ts; direct/lay.ts Beat.beams; pieces/beamPiece.ts) (ENG-W6LIGHTS) */
   beams?: import('./pieces/beamPiece.ts').BeamLaid[];
+  /** (ENG-W6MUD) oldHouse.ts */
+  houses?: import('./oldHouse.ts').HouseRow[];
   /** the tree of night animals (nightTree.ts; direct/lay.ts Beat.nightTree; pieces/nightTreePiece.ts) (ENG-W6LIGHTS) */
   nightTree?: import('./pieces/nightTreePiece.ts').NightTreeLaid;
   loneChairs?: import('./pieces/chairWallPiece.ts').ChairLaid[];

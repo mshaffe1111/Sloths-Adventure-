@@ -189,6 +189,8 @@ export interface PieceHost {
   readonly steer?: -1 | 0 | 1;
   /** the picture leaves him, goes this way and comes back; the world is held meanwhile, and any press ends it (lookAlong.ts) */
   travel?(row: import('./lookAlong.ts').TravelRow): void;
+  /** how long ago (s) this line of the level's was said, this run; Infinity: it was not (heard on another day it is not said again) (ENG-W7DIG) */
+  sinceSaid?(text: string): number;
   // [/ENG-W6TIDE]
   /** both his thumbs are this reader's from now on (thumbs.ts, inputEngine.ts takeThumbs), or given back (null) (ENG-W6LEAF) */
   thumbs?(reader: import('./thumbs.ts').ThumbReader | null): void;
@@ -266,6 +268,9 @@ export interface StagePiece {
   step(dt: number, host: PieceHost): void;
   /** it has him on his back: his thumb does nothing for this step, and what he holds is his again after (pieces/copyHandPiece.ts) */
   readonly limp?: boolean;
+  /** (ENG-W6LEAF) IT PAINTS WHAT STANDS BEHIND HIM OVER THE PICTURE: a wall, a hall, a house, a great tree, a storm sky; and in which of its layers. What he must see is then drawn after that layer,
+   *  whichever piece comes first (pieces/index.ts seenAfter): it hid flags in five levels, two of them live. A piece that paints such a thing on 'wall' need not say so: that lies behind the flags */
+  readonly paintsOver?: 'under' | 'back' | 'world';
   /** draw on one of its layers (ctx is in world px for 'back', 'world' and 'front', screen px for 'screen') */
   draw?(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost): void;
   /** he has respawned at a flag: put back what his run changed (a required piece is whole again, STAGE-RULES) */
@@ -280,6 +285,8 @@ export interface StagePiece {
   lifts?(x: number, y: number): boolean;
   /** (ENG-LIGHT) what of the view this piece paints over whole and solid, behind the ground (world px, pushed onto `out`): nothing of the backdrop is drawn under it */
   covers?(host: PieceHost, out: import('./protoArt.ts').WaterCover[]): void;
+  /** the one box of this view that is solid with this piece's own walls for certain (world px), or null: the backdrop is cut to what is open beside it (backdropOpen.ts), as beside a great tree's trunk */
+  hides?(view: { x0: number; x1: number; y0: number; y1: number }): { x0: number; x1: number; y0: number; y1: number } | null;
   /** (ENG-LIGHT) ... and how far down from the view's top it hangs solid before the backdrop, side to side (world y), or nothing */
   coversTo?(host: PieceHost): number | undefined;
   /** the lights this piece cuts in the dark veil this frame (world px, pushed onto `out`): Dot's lamp (pieces/lampPiece.ts). Returns the
@@ -309,6 +316,8 @@ export interface StagePiece {
   guideDangers?(out: Array<{ x0: number; y0: number; x1: number; y1: number }>): void;
   /** what Dot reads of the light this frame (3-4's hum, dotLight.ts): a piece that makes her light writes `out` (on: true); others leave it */
   dotLight?(host: PieceHost, out: import('./dotLight.ts').DotLight): void;
+  /** it helps who gets nowhere by itself, and to go to and fro is how it is played: the guide's back-and-forth watch ("Try over here.") keeps quiet on its stage */
+  readonly helps?: true;
   /** on a stage that ends by itself (GeneratedStage.endsSelf): it ends now, where he stands. The engine then does all that a touched door does */
   ends?(): boolean;
   /** the level's own ending is playing: the HUD steps aside (hearts, sign, all of it) till it is over */

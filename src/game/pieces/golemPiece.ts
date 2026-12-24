@@ -9,11 +9,13 @@ import { golemBack, golemBeam, golemChest, golemFloor, golemPacket, golemPlace, 
 import { HUD_BAND, PORTRAIT_VIEW_W } from '../cameraFollow.ts';
 import { controlStyle } from '../controlPrefs.ts';
 import { heartRow } from '../heartRow.ts';
+import { FONT_DISPLAY } from '../fonts.ts';
 import { padClear } from '../padControl.ts';
 import { COPY, type CopyRow } from '../copyHand.ts';
 import { GolemFight, POKEY_SAYS, RUNE, type FightRow, type Landed } from '../golemFight.ts';
 import { GolemHoles, HOLES } from '../golemHoles.ts';
 import { GolemSentence, SAID } from '../golemSentence.ts';
+import { drawCheckpointArt } from '../stageArt.ts';
 import type { PieceHost, PieceHurt, PieceKind, PieceLayer } from '../stagePiece.types.ts';
 import { drawSentryMan, warmSentries } from '../sentryArt.ts';
 import type { Man } from '../sentryMan.ts';
@@ -22,6 +24,13 @@ import { COPY_HAND_PIECE, CopyHandPiece } from './copyHandPiece.ts';
 
 const C = { asleep: '#4f5663', lit: '#5ee0d0', glow: '#5ee0d033', dark: '#191b21', wave: '#cfc6ae', bits: '#b9b09a' };
 interface Bit { x: number; y: number; vx: number; vy: number; t: number }
+/** a place he has knocked on: a round stone gone gold, its number cut into it in the game's own hand (SCOUT-W6, 12-24: in a page's font it looked like another game's coin) */
+function goldStone(g: CanvasRenderingContext2D, x: number, y: number, n: number, lit: boolean) {
+  const disc = (r: number, f: string, dy = 0) => { g.fillStyle = f; g.beginPath(); g.arc(x, y + dy, r, 0, 7); g.fill(); };
+  disc(20.5, C.dark); disc(18.5, lit ? '#e9c987' : '#b5853a'); disc(17, lit ? '#fff3d0' : '#f3c566', -1); disc(13.5, lit ? '#f1d79b' : '#cf9d4b'); disc(13, lit ? '#fff9e8' : '#ffd98a', 1);
+  g.font = `400 20px ${FONT_DISPLAY}`; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillStyle = '#ffffffb0'; g.fillText(String(n), x, y + 2.4); g.fillStyle = '#4a3416'; g.fillText(String(n), x, y + 1);
+}
 /** (two things of the hand's own piece that have no door: how he lies as he rides a slab down, and its arm, drawn again over the storey under the floor) */
 interface Inside { roll: { vx: number; up: boolean }; itch: unknown }
 /** SCOUT-W7's line, accepted by the lead (12-23, 6:34 PM): the first thing he has ever said without a stop in it */
@@ -112,6 +121,8 @@ export class GolemPiece extends CopyHandPiece {
     this.wasDown = below;
     if (two && H) for (const q of due) if (below.has(q) && q.at - it.t < COPY.goes + dt) q.y = H.fromAbove(q.k, q.k === 'punch' ? q.x + q.f * COPY.fist : q.x) ? F0 : F0 + this.fight.row.under!.deep;
     super.step(dt, host);
+    // (he has come down for nothing too often: this time his fist goes to the place itself, and the ring on the floor with it, from the start)
+    if (two && H?.helps) for (const q of it.todo) if (q.k === 'punch' && !due.includes(q) && q.y > F0 + 60) { const x = it.comesAt(q), to = H.aim(x); if (to !== x) { q.x += to - x; this.told.push({ t: it.t, what: 'he is helped' }); } }
     // (what has left the list has landed, in its order; he can be hit by one of them at the most)
     const landed: Landed[] = due.filter((q) => !it.todo.includes(q)).map((q) => ({ k: q.k, x: q.x, f: q.f, hit: false, did: q.t, at: it.t }));
     if (landed.length && it.count.oofs > oofs) (landed.find((q) => Math.abs(it.comesAt(q) - p.x) < COPY.hits + 8) ?? landed[0]).hit = true;
@@ -231,6 +242,8 @@ export class GolemPiece extends CopyHandPiece {
     try { draws(); } finally { Object.assign(H, was); it.awake = 0; }
   }
   private shut = false;
+  /** where the second round begins, and he comes back to: its flag, there until the third (from there on he comes back to the plain stone in the middle) */
+  private rest: { x: number; away: number; lit?: boolean } | null = null;
   /** both storeys, once there are two; before, no more than the floor he plays on */
   private view(host: PieceHost) {
     const f0 = this.fight, R = this.room, U = f0.row.under;
@@ -275,12 +288,13 @@ export class GolemPiece extends CopyHandPiece {
         f.part = 'two';
         f.hearts = false;
         host.savePlace?.(end, F, 'open');
+        this.rest = { x: end, away };
         this.told.push({ t: it.t, what: 'round two' });
       }
       return;
     }
     if (f.part === 'after') { this.dawn = Math.min(1, this.dawn + dt * 2); this.stepLift(dt, host, H); return; }
-    if (f.part === 'three' || f.part === 'end') { this.dawn = Math.max(0, this.dawn - dt * 2); this.inside = Math.min(1, this.inside + dt * 1.5); if (!this.dawn) this.glee = 0; this.stepSaid(dt, host); return; }
+    if (f.part === 'three' || f.part === 'end') { this.dawn = Math.max(0, this.dawn - dt * 2); this.inside = Math.min(1, this.inside + dt * 1.5); this.high = this.sized(host).lift > 0 ? 0 : Math.max(0, Math.min(1, this.high + (f.part === 'three' ? dt : -dt) * 1.5)); if (!this.dawn) this.glee = 0; this.stepSaid(dt, host); return; }
     if (f.part !== 'two') return;
     this.dawn = Math.min(1, this.dawn + dt * 2);
     for (const e of H.step(dt, landed, { x: p.x, down: p.y > F + 60, safe: p.invincibleTimer > 0 })) {
@@ -476,18 +490,21 @@ export class GolemPiece extends CopyHandPiece {
   /** every look of his face, in the order the gray ones are drawn (drawUnder): asleep, laughing, glad and sighing; in the third round his eyes go along the road and stop at Pokey */
   protected look(): GolemLook & { dy?: number } {
     const f = this.fight, part = f.part;
+    const up = -this.high * SAID.high;
     if (this.dozes) return { eyes: 'sleep', mouth: 'doze', open: Math.max(0, Math.sin(this.pulse * 1.5)) };
     if (part === 'after' && this.glee > 0) { const ha = Math.abs(Math.sin(this.since * 15)), k = this.since < RUNE.lift.waits ? 1 : 0.35; return { eyes: 'laugh', mouth: 'laugh', open: ha * k, dy: -10 * ha * k }; }
-    if (this.sigh > 0 || (part === 'end' && this.since > RUNE.end.waits && this.since < RUNE.end.says) || !!this.last) { const u = this.sigh > 0 ? 1 - this.sigh / RUNE.itch.sighs : 0.5; return { eyes: 'glad', mouth: 'smile', smile: this.happy, dy: 5 * Math.sin(Math.PI * u) }; }
+    if (this.sigh > 0 || (part === 'end' && this.since > RUNE.end.waits && this.since < RUNE.end.says) || !!this.last) { const u = this.sigh > 0 ? 1 - this.sigh / RUNE.itch.sighs : 0.5; return { eyes: 'glad', mouth: 'smile', smile: this.happy, dy: up + 5 * Math.sin(Math.PI * u) }; }
     const p = this.watched, e = part === 'three' && p ? this.said!.eyes({ x: p.x - this.room.x0, up: this.room.floor - p.y }) : null;
-    if (e) return { eyes: 'open', x: Math.max(-1, Math.min(1, (e.x - (this.middle - this.room.x0)) / 120)), y: 0.4, wide: e.on ? 1 : 0.45, blink: e.on && this.said!.still % 0.5 < 0.12 ? 1 : 0, mouth: 'smile', smile: this.happy * 0.6 };
-    return super.look();
+    if (e) return { eyes: 'open', x: Math.max(-1, Math.min(1, (e.x - (this.middle - this.room.x0)) / 120)), y: 0.4, wide: e.on ? 1 : 0.45, blink: e.on && this.said!.still % 0.5 < 0.12 ? 1 : 0, mouth: 'smile', smile: this.happy * 0.6, dy: up };
+    return up ? { ...super.look(), dy: up } : super.look();
   }
   /** Pokey, as the last frame saw him */
   private watched: { x: number; y: number } | null = null;
   /** the third ring: he sits in the middle, for the high place is between his eyes and not on one of them; he slides there as the round begins */
   protected aside(host: PieceHost) { return super.aside(host) * (1 - this.inside); }
   private inside = 0;
+  /** the third ring where he sits low (sideways, and over the buttons): his head stands higher, only its picture, so that no ledge lies across his mouth and no place in his eyes (golemSentence.ts SAID.high; the lead, 12-24) */
+  private high = 0;
   protected readonly vineOver = true;
   /** the storey under the floor: dark, but for what falls in through his holes; the slabs over it, and the places to knock on */
   protected drawUnder(ctx: CanvasRenderingContext2D, host: PieceHost) {
@@ -500,8 +517,20 @@ export class GolemPiece extends CopyHandPiece {
     // (the vine hangs over his shoulder, whole: sideways most of it was behind it, and it is the way out from the wave; READ-1, 12-23)
     this.drawVine(ctx);
     if (this.dawn > 0) this.drawStorey(ctx, host);
+    this.drawRest(ctx, host);
     if (part === 'three' || part === 'end') { if (this.sigh <= 0) this.drawEyes(ctx, host); this.drawSaid(ctx); } else this.drawRune(ctx);
     this.drawRings(ctx);
+  }
+  /** the flag of the second round, before the hall (the engine's own stands behind it: ENG-W6LEAF, 12-24), its pennant away from the wall */
+  private drawRest(ctx: CanvasRenderingContext2D, host: PieceHost) {
+    const q = this.rest;
+    if (!q || this.inside >= 1) return;
+    q.lit ||= host.flag?.()?.x === q.x;
+    ctx.save();
+    ctx.globalAlpha = 1 - this.inside;
+    ctx.translate(q.x, this.room.floor); if (q.away > 0) ctx.scale(-1, 1);
+    drawCheckpointArt(ctx, 0, 0, !!q.lit, this.pulse);
+    ctx.restore();
   }
   /** the third ring: its stairs, the plain stone, the places to knock on, and the road he has laid: gold what the giant will do, pale what he has walked since */
   private drawSaid(ctx: CanvasRenderingContext2D) {
@@ -518,7 +547,7 @@ export class GolemPiece extends CopyHandPiece {
       SAID.places.forEach(([px, up], q) => {
         const [x, y] = at(px, up), i = S.knocks.findIndex((k) => k.q === q), asks = S.asks.includes(q), beat = 0.5 + 0.5 * Math.sin(this.pulse * 3 + q);
         if (asks) { ctx.fillStyle = i >= 0 ? '#ffd98a55' : C.glow; ctx.beginPath(); ctx.arc(x, y, 30 + 4 * beat, 0, 7); ctx.fill(); }
-        if (i >= 0) { ctx.fillStyle = S.lit[q] ? '#fff6dc' : '#ffd98a'; ctx.beginPath(); ctx.arc(x, y, 19, 0, 7); ctx.fill(); ctx.strokeStyle = C.dark; ctx.lineWidth = 2; ctx.stroke(); ctx.fillStyle = C.dark; ctx.font = "700 21px 'Outfit', sans-serif"; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(String(i + 1), x, y + 1); return; }
+        if (i >= 0) { goldStone(ctx, x, y, i + 1, S.lit[q]); return; }
         if (golemPlace(ctx, x, y, 0)) { if (asks) { ctx.strokeStyle = C.lit; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(x, y, 24, 0, 7); ctx.stroke(); } return; }
         ctx.strokeStyle = asks ? C.lit : '#3f4753'; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(x, y, 19, 0.7, 5.6); ctx.stroke(); ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(x, y, 7, 0, 7); ctx.stroke();
       });
@@ -659,7 +688,7 @@ export class GolemPiece extends CopyHandPiece {
     const stone = golemBack(ctx, R.x0, R.x1, F, F + U.deep);
     if (stone) { ctx.fillStyle = 'rgba(12,12,16,0.45)'; ctx.fillRect(R.x0, F, wide, U.deep); } else { ctx.fillStyle = '#1d2129'; ctx.fillRect(R.x0, F, wide, U.deep); }
     // (the third one lit: the whole storey is light)
-    if (this.glee > 0) { ctx.globalAlpha = this.dawn * this.glee * 0.75; ctx.fillStyle = '#a8895a'; ctx.fillRect(R.x0, F, wide, U.deep); ctx.globalAlpha = this.dawn; }
+    if (this.glee > 0) { ctx.globalAlpha = this.dawn * this.glee * (stone ? 0.32 : 0.75); ctx.fillStyle = stone ? '#ffcf7e' : '#a8895a'; ctx.fillRect(R.x0, F, wide, U.deep); ctx.globalAlpha = this.dawn; }
     if (!stone) ctx.fillStyle = '#272c36'; if (!stone) for (let k = 0; k < 7; k++) ctx.fillRect(R.x0 + ((k * 83) % (wide - 60)), F + 60 + ((k * 47) % 170), 58, 3);
     // (the light falls on just what he reaches)
     for (let i = 0; i < HOLES.n; i++) if (!H.whole[i]) {

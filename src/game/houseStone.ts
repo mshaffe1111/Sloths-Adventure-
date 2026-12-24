@@ -125,5 +125,25 @@ export function drawHouse(g: G, h: House, [a, b, u, v]: readonly number[]): bool
   }
   return true;
 }
+/** the head that is out of the picture looks in through a round hole in the stone at its edge (its middle at (0, 0), its nose pointing to the side it is at); `head` draws it, inside the ring */
+export function houseSpy(g: G, side: -1 | 1, head: () => void): boolean {
+  if (!loadHouse()) return false;
+  g.save(); g.scale(side, 1); put(g, 'spy', 0, 0); g.restore(); g.save(); g.beginPath(); g.arc(0, 0, 24, 0, 7); g.clip(); head(); g.restore(); return true;
+}
+/** the biggest box of a view that is solid house for certain: beside, over or under all of its windows, its chute's mouth and its outside that are in the view. null: the picture is not in, or no box worth
+ *  a cut (a fifth of the view). The rain was painted in full behind stone, six pictures of it a frame */
+export function houseHides(h: House, v: Box, ready = loadHouse()): Box | null {
+  if (!ready) return null;
+  const last = h.rooms[h.rooms.length - 1], far = 1e6, open: Box[] = [
+    { x0: -far, x1: h.left + 24, y0: -far, y1: h.lip.y + 60 }, { x0: h.right - 24, x1: far, y0: -far, y1: h.lip.y + 60 }, { x0: -far, x1: far, y0: -far, y1: h.top + 60 },
+    { x0: last.x1 + 54, x1: last.x1 + 294, y0: h.lip.y - 319, y1: h.lip.y }, ...(h.mouth ? [{ x0: h.left, x1: h.mouth.x + 60, y0: h.mouth.y - 200, y1: h.mouth.y + 200 }] : []),
+    ...h.rooms.flatMap((r) => r.windows.map((x) => ({ x0: x - 120, x1: x + 120, y0: r.y1 - 319, y1: r.y1 }))),
+  ].filter((q) => q.x0 < v.x1 && q.x1 > v.x0 && q.y0 < v.y1 && q.y1 > v.y0);
+  // (the gaps between them, side to side and top to foot: a box runs through the whole view the other way)
+  const gap = (a: number, b: number, cuts: Array<readonly [number, number]>): [number, number] => { let best: [number, number] = [a, a], at = a; for (const [p, q] of [...cuts].sort((m, n) => m[0] - n[0]).concat([[b, b]])) { if (Math.min(p, b) - at > best[1] - best[0]) best = [at, Math.min(p, b)]; at = Math.max(at, q); } return best; };
+  const [x0, x1] = gap(v.x0, v.x1, open.map((q) => [q.x0, q.x1])), [y0, y1] = gap(v.y0, v.y1, open.map((q) => [q.y0, q.y1])), wide = (x1 - x0) / (v.x1 - v.x0), tall = (y1 - y0) / (v.y1 - v.y0);
+  return Math.max(wide, tall) < 0.2 ? null : wide >= tall ? { x0, x1, y0: v.y0, y1: v.y1 } : { x0: v.x0, x1: v.x1, y0, y1 };
+}
+interface Box { x0: number; x1: number; y0: number; y1: number }
 /** till the picture is in: its floors and walls plain */
 export function drawHousePlain(g: G, platforms: readonly Platform[]) { g.fillStyle = '#70707a'; for (const p of platforms) if (p.art === 'kit' && p.type === 'solid' && !p.broken) g.fillRect(p.x, p.y, p.width, Math.min(p.height, 1500)); }

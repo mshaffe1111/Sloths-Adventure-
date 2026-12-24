@@ -40,7 +40,7 @@ test('every part of both sheets lies inside its picture', () => {
   }
 });
 test('while they are not in, each says so and stamps nothing: the plain look stands', () => {
-  const p = pen(); assert.equal(drawBoard(p.g, new DigGame(DIG_SHORT)), false); assert.equal(crust(p.g, 0, 0, 320, 140, 0.5, 1), false); assert.equal(drawGoing(p.g, 1, 1, 0, 0, 9, 9, 1, false), false);
+  const p = pen(); assert.equal(drawBoard(p.g, new DigGame(DIG_SHORT)), false); assert.equal(crust(p.g, 0, 0, 320, 140, 0.5, 1), false); assert.equal(drawGoing(p.g, 1, 1, 0, 0, 9, 9, 1), false);
   drawCeiling(p.g, row, kindsOf(row).map(newStone), 1, him); assert.equal(p.out.length, 0); assert.ok(p.fills > 0);
   HALL.load(); DIG_SHEET.load();
 });
@@ -77,4 +77,32 @@ test('Dot\'s ribbon is one picture, no larger than its place, in the carving and
 test('a beam of old court stone is the same box as a plain one: looks only', () => {
   const put = (stone?: 'court') => { let was: Record<string, unknown> = {}; layBeam({ x0: 10, x1: 36, y: 5, thick: 400, ...(stone ? { stone } : {}) }, (p) => { was = { ...p }; return 1; }); const { stone: s, ...box } = was; return { s, box }; };
   assert.deepEqual(put().box, put('court').box); assert.deepEqual([put().s, put('court').s], [undefined, 'court']);
+});
+test('the old building behind a roof: its windows stand whole inside it, and none in one too narrow', async () => {
+  const { HOUSE, windowsOf } = await import('./oldHouse.ts'), W = HOUSE.window;
+  for (const w of [164, 318, 512, 868]) for (const h of [619, 645]) { const at = windowsOf({ x0: 0, x1: w, y0: 0, y1: h, legs: [], foot: h }); assert.equal(at.length > 0, w >= W.w + 2 * HOUSE.side, `${w}`); for (const q of at) assert.ok(q.x >= HOUSE.side - 1 && q.x + W.w <= w - HOUSE.side + 1 && q.y > 60 && q.y + W.h < h - 60, `${w} x ${h}: ${q.x}, ${q.y}`); }
+});
+test('no stone of the old building stands in the air: each broken one lies on stones that are left', async () => {
+  const { standing } = await import('./oldHouse.ts'), { wallStones } = await import('./courtWall.ts');
+  for (const [w, h, seed] of [[318, 619, 8536], [512, 645, 4354], [868, 576, 8880]] as const) {
+    let k = seed; const all = wallStones(w, h, seed), left = standing(all, () => (k = (k * 9301 + 49297) % 233280) / 233280), ys = [...new Set(all.map((s) => s.y))].sort((a, b) => a - b);
+    assert.ok(left.length < all.length); assert.equal(left.filter((s) => s.y >= ys[2]).length, all.filter((s) => s.y >= ys[2]).length);
+    for (const s of left) { const j = ys.indexOf(s.y); if (j < 2) for (const q of all) if (q.y === ys[j + 1] && q.x < s.x + s.w - 2 && q.x + q.w > s.x + 2) assert.ok(left.includes(q), `${w} x ${h}: ${s.x}, ${s.y}`); }
+  }
+});
+test('7-6: whatever hangs over his road stands on something: a leg under it on ground, or rock beside it', async () => {
+  const { level76Layout } = await import('./direct/level76.ts'), { thickOf } = await import('./beam.ts'), { LEG } = await import('./oldHouse.ts');
+  for (const set of ['normal', 'easy'] as const) {
+    const L = level76Layout(set), floors = L.beats.flatMap((b) => b.floors ?? []), beams = L.beats.flatMap((b) => b.beams ?? []), houses = L.beats.flatMap((b) => b.houses ?? []), legs = houses.flatMap((h) => h.legs.map((x) => ({ x, top: h.y1, foot: h.foot, deep: h.deep })));
+    for (const q of legs) if (!q.deep) assert.ok(floors.some((f) => Math.abs(f.y - q.foot) < 1 && f.x0 <= q.x - LEG.w / 2 && f.x1 >= q.x + LEG.w / 2), `${set}: the column at ${q.x} stands on no floor at ${q.foot}`);
+    const under = (x0: number, x1: number, y: number) => legs.some((q) => q.x > x0 - 8 && q.x < x1 + 8 && Math.abs(q.top - y) < 60);
+    for (const b of beams) if (thickOf(b) > 60) assert.ok(under(b.x0, b.x1, b.y + thickOf(b)), `${set}: the wall at ${b.x0} hangs`);
+    for (const f of floors) if (f.thin && f.x1 - f.x0 < 60) assert.ok(under(f.x0, f.x1, f.y + f.thin), `${set}: the wall at ${f.x0} hangs`);
+    for (const h of houses) assert.ok(h.legs.length ? h.foot > h.y1 : floors.some((f) => Math.abs(f.y - h.y1) < 1 && f.x0 <= h.x0 && f.x1 >= h.x1), `${set}: the building at ${h.x0}`);
+  }
+});
+test('what these two paint behind him they paint behind the flags too', async () => {
+  const { COURT_WALL_PIECE } = await import('./pieces/courtWallPiece.ts'), { DugHallPiece } = await import('./pieces/dugHallPiece.ts'), { seenAfter } = await import('./pieces/index.ts');
+  const wall = COURT_WALL_PIECE.start({ platforms: [{ id: 1, x: 0, y: 0, width: 100, height: 100, type: 'solid', stone: 'court' }] } as never, {} as never)!;
+  assert.equal(seenAfter([wall]), 'back'); assert.ok(/readonly paintsOver = 'back'/.test(readFileSync(new URL('./pieces/dugHallPiece.ts', import.meta.url), 'utf8')) && DugHallPiece);
 });

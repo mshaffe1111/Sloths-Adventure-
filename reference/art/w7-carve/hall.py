@@ -10,8 +10,9 @@ def split(o, xs, y, h, seed, t=1., c=4., crack=()): [block(o, a, y, b - a, h, se
 def wide(o, draw, seed, m=160):
     """drawn on a sheet that goes on past both sides, everything three times: so it meets itself"""
     B = Sheet(-m, o.y, o.w + 2 * m, o.h, seed); [draw(B, dx) for dx in (-W, 0, W)]; a = int((m + o.x) * S); o.rgb, o.a = B.rgb[:, a:a + o.W].copy(), B.a[:, a:a + o.W].copy()
-@part('earth', 0, 0, 480, 420)   # (laid at 640 x 560: one and a half px to one of the game's)
-def _(o): q = cv2.resize(EARTH, (o.W, o.H), interpolation=cv2.INTER_AREA if EARTH.shape[1] > o.W else cv2.INTER_CUBIC); o.rgb[:] = np.clip(lerp(q, lum(q)[..., None] * 255 * np.array((1.12, 1., .86)), .22) * .92, 0, 255); o.a[:] = 1
+@part('earth', 0, 0, 480, 420)   # (laid at 640 x 560: one and a half px to one of the game's. The whole soil tile: it meets itself at its sides, and half a tile on above and below, dugPaint.ts runOn)
+def _(o): q = cv2.resize(np.asarray(Image.open(ROOT + '/src/assets/ground/w7.webp').convert('RGB')).astype(np.float32)[:1024, :1024], (o.W, o.H), interpolation=cv2.INTER_AREA);  o.rgb[:] = np.clip(lerp(q, lum(q)[..., None] * 255 * np.array((1.12, 1., .86)), .22) * .92, 0, 255); o.a[:] = 1
+DARK = .54   # (how much light the old wall behind the hall has)
 @part('back', 0, 0, 320, 280)
 def _(o):
     def draw(B, dx):
@@ -19,8 +20,15 @@ def _(o):
         for i, (y, h, xs) in enumerate(((0, 68, (0, 112, 214)), (68, 76, (52, 150, 268)), (144, 64, (20, 96, 206)), (208, 72, (70, 176, 280)))):
             e = [*xs, xs[0] + W]
             for k, (a, b) in enumerate(zip(e, e[1:])):
-                if b + dx > -150 and a + dx < W + 150: block(B, a + dx, y, b - a, h, 7000 + i * 9 + k, (1., .9, .95)[(i + k) % 3], (i, k) in ((0, 1), (2, 0)), 7.)
-    wide(o, draw, 7001); o.rgb = lerp(o.rgb, lum(o.rgb)[..., None] * 255 * np.array((.98, 1.0, 1.04)), .6) * .36; o.a[:] = 1
+                if b + dx > -150 and a + dx < W + 150: block(B, a + dx, y, b - a, h, 7000 + i * 9 + k, (1., .9, .95)[(i + k) % 3], False, 7.)   # (no crack in it: in this level a crack gives, ART-W6)
+    wide(o, draw, 7001); o.rgb = lerp(o.rgb, lum(o.rgb)[..., None] * 255 * np.array((1.03, 1.0, .95)), .6) * DARK; o.a[:] = 1
+@part('crown', 0, 0, 320, 68)   # (where a shaft is open to the sky the old wall's first course is broken: it ends uneven a little under the road's height, in the shade of the brim, so that one looks into an opening; with gaps as high as stones it was a tower's battlements. In place of the `back`'s own first course)
+def _(o):
+    def draw(B, dx):
+        paint(B, B.mask(f'M{dx} 70 L{dx} 34 L{dx + W} 34 L{dx + W} 70 Z', .5), (12, 12, 14))
+        for k, (a, b, t) in enumerate(((0, 74, 13), (74, 112, 21), (112, 178, 10), (178, 214, 17), (214, 282, 23), (282, 320, 12))):
+            if b + dx > -150 and a + dx < W + 150: block(B, a + dx, t, b - a, 70 - t if 70 - t > 20 else 20, 7400 + k, (1., .92, 1.06)[k % 3], False, 6.)
+    wide(o, draw, 7401); o.rgb = np.clip(lerp(o.rgb, lum(o.rgb)[..., None] * 255 * np.array((1.03, 1.0, .95)), .6) * (DARK * (1 - .28 * smooth(52, 12, o.gy)))[..., None], 0, 255)
 @part('lip', 0, -7, 320, 40)
 def _(o):
     def draw(B, dx): split(B, [dx, dx + 74, dx + 168, dx + 240, dx + W], -.5, 25, 7101, 1.16, 4., (1,))
@@ -53,8 +61,10 @@ for n, col in (('Lit', (255, 232, 168)), ('Old', (74, 62, 50))):
 def _(o): shadow(o, o.mask(rr(-52, 0, 104, 30, 3)), 0, 5, 5., .6); split(o, [-54, 54], -6, 30, 7401, 1.12, 5.); [cut(o, rr(a, 23, 27, 13, 3), (104, 99, 88), 7405 + a, 4, 5, line=1.2) for a in (-41, -13, 15)]; hang(o, [(-52, -5), (-30, -6), (-6, -6)], 7411, .5, 1., 3.); hang(o, [(26, 24), (38, 24), (52, 22)], 7413, .5, 1., 2.)
 @part('dawn', 0, 0, 160, 70)   # (light that comes in by the way out: laid over its low hall, from its far end)
 def _(o): paint(o, smooth(0, 160, o.gx) ** 1.4 * (.75 + .25 * smooth(70, 20, np.abs(o.gy - 35) * 2)), (255, 226, 150), .86)
+@part('spill', 0, -10, 130, 90)   # (and on the air beyond the wall's end: from there outward, soft above and below)
+def _(o): paint(o, smooth(130, 0, o.gx) ** 1.3 * smooth(-10, 14, o.gy) * smooth(80, 58, o.gy), (255, 226, 150), .84)
 @part('sun', 0, 0, 80, 70)   # (the hall's light down a shaft: laid over it from its top to its foot, 320 wide)
-def _(o): e = np.abs(o.gx - 40); paint(o, smooth(38, 12, e) * (.62 + .38 * smooth(20, 6, e)), (255, 240, 200), .20)
+def _(o): e = np.abs(o.gx - 40); paint(o, smooth(39.5, 30, e), (255, 240, 200), .13)
 @part('pool', 0, -8, 160, 20)   # (and where it lies on the floor)
 def _(o): paint(o, smooth(78, 40, np.abs(o.gx - 80)) * smooth(-7, 0, o.gy) * smooth(11, 3, o.gy), (255, 238, 190), .62)
 @part('shut', -4, 0, 38, 240)
@@ -84,11 +94,11 @@ def _(o):
 # ---- a crust of earth over a hollow: brown, no crack in it like a tile's; laid in slices that bend under him
 @part('crust', 0, -6, 320, 62)
 def _(o):
-    q = cv2.resize(EARTH, None, fx=.9, fy=.9); e = tile(o, q, 1 / S * 1.1, 60, 200); g = lum(e)[..., None]; col = np.array((152, 112, 78)) * (.55 + 1.25 * g); low = 40 + 4 * np.sin(o.gx * .072) + 3 * np.sin(o.gx * .17 + 1); m = smooth(-1.5, 0, o.gy) * smooth(low + 1.5, low, o.gy)
-    paint(o, smooth(-3.5, -2, o.gy) * smooth(low + 4, low + 2.4, o.gy), (34, 23, 17)); o.over(np.clip(col, 0, 235), m); o.over(np.zeros_like(o.rgb) + np.array((198, 156, 110)), m * smooth(9 + 2 * o.noise(6, 3), 5, o.gy) * .85); paint(o, m * smooth(low - 14, low, o.gy), (54, 36, 26), .6)
+    q = cv2.resize(EARTH, None, fx=.9, fy=.9); e = tile(o, q, 1 / S * 1.1, 60, 200); g = lum(e)[..., None]; col = lerp(np.array((152, 112, 78.)), np.array((126, 116, 94.)), .42) * (.55 + 1.25 * g); low = 40 + 4 * np.sin(o.gx * .072) + 3 * np.sin(o.gx * .17 + 1); m = smooth(-1.5, 0, o.gy) * smooth(low + 1.5, low, o.gy)
+    paint(o, smooth(-3.5, -2, o.gy) * smooth(low + 4, low + 2.4, o.gy), (34, 23, 17)); o.over(np.clip(col, 0, 235), m); o.over(np.zeros_like(o.rgb) + np.array((190, 162, 122)), m * smooth(9 + 2 * o.noise(6, 3), 5, o.gy) * .85); paint(o, m * smooth(low - 14, low, o.gy), (54, 36, 26), .6)
 @part('loose', 0, 0, 320, 120)
 def _(o):
-    f = 108 + 6 * np.sin(o.gx * TAU / 80) + 4 * np.sin(o.gx * TAU / 32); m = smooth(f + 1.5, f, o.gy); e = tile(o, EARTH, .30, 10, 60); g = lum(e)[..., None]; o.rgb[:] = np.array((104, 80, 60)) * (.34 + .9 * g); o.a = m.astype(np.float32)
+    f = 108 + 6 * np.sin(o.gx * TAU / 80) + 4 * np.sin(o.gx * TAU / 32); m = smooth(f + 1.5, f, o.gy); e = tile(o, EARTH, .30, 10, 60); g = lum(e)[..., None]; o.rgb[:] = lerp(np.array((104, 80, 60.)), np.array((98, 90, 74.)), .42) * (.34 + .9 * g); o.a = m.astype(np.float32)
 @part('ray', -40, 0, 80, 160)   # (a thread of light through the crust, down into his tunnel; it is made as wide and as long as it is wanted)
 def _(o): w = lerp(7, 34, o.gy / 160); paint(o, smooth(w, w * .3, np.abs(o.gx)) * smooth(160, 30, o.gy), (255, 226, 150), .8)
 @part('rent', -16, -8, 32, 52)
@@ -119,4 +129,29 @@ def _(o):
     shadow(o, o.mask('M-20 24 L140 24 L146 31 L-26 31 Z'), 0, 1.5, 3., .5)
     for k, (x, w, h) in enumerate(((-28, 17, 12), (-12, 15, 18), (120, 15, 17), (134, 16, 11))): cut(o, f'M{x} 30.5 L{x + 3} {30 - h} L{x + w} {34 - h} L{x + w + 2} 30.5 Z', (112, 106, 94), 7881 + k, 5, 6, line=1.4)
     m = o.mask('M3 .6 L117 .6 L124 17 L117 30.5 L4 30.5 L-4 15 Z', .8); carve(o, m, dome(o, m, 9, 12, 1.), (122, 116, 103), 7891, planes=1., line=1.6, grain=1.2, edge=3., soft=.9, cuts=[(o.groove(d, w, .3), 3.) for d, w in (('M52 0 L64 11 L54 21 L62 31', 2.4), ('M64 11 L84 6 L96 12', 1.8), ('M54 21 L36 17 L22 24', 1.8))], **WARM); o.over(np.zeros_like(o.rgb) + np.array((214, 204, 176)), m * smooth(5., 2.4, o.gy) * .6)
+# ---- A LINTEL THAT CAME DOWN and lies across the way (level76.ts `fallen`, 104 x 54, its box to the px): one long stone of a doorway, its fret worn, a corner gone, the bits beside it
+@part('fallen', -22, -8, 148, 70)
+def _(o):
+    shadow(o, o.mask('M-14 50 L118 50 L122 55 L-18 55 Z'), 0, 1.2, 3., .5)
+    m = o.mask('M4 .6 C36 -.4 70 1.2 101 .6 Q103.6 1 103.4 4 L102.6 26 L103.4 38 L95 45 L92 53.4 C60 54 30 53 4 53.6 Q.6 53 .8 49 C1.6 34 .2 20 .8 5 Q1 1 4 .6 Z', .5)
+    fret = ['M10 13 L95 13', 'M10 42 L88 42'] + [f'M{x} 37 L{x} 19 L{x + 17} 19 L{x + 17} 31 L{x + 8} 31 L{x + 8} 25' for x in (13, 38, 63)]
+    cuts = [(o.groove(d, 1.7, .4), 2.4) for d in fret] + [(o.groove('M99 14 L90 22 L93 33 L84 41 L86 53', 1.7, .5), 3.4)]
+    carve(o, m, dome(o, m, 9, 12, 1.), (142, 134, 117), 7901, cuts=cuts, planes=.8, line=2.4, grain=1.3, edge=3.4, soft=.9, **WARM)
+    o.over(np.zeros_like(o.rgb) + np.array((240, 231, 204)), m * smooth(8., 4., o.gy) * .95)
+    for k, (x, w, h) in enumerate(((95, 13, 10), (108, 10, 7), (-13, 12, 8))): cut(o, f'M{x} 53.6 L{x + 2} {54 - h} L{x + w - 1} {56 - h} L{x + w} 53.6 Z', (116, 110, 98), 7911 + k, 4, 5, line=1.4)
+    hang(o, [(16 + 26 * u, 1) for u in np.linspace(0, 1, 5)], 7921, .5, .9, 3.); hang(o, [(74 + 14 * u, 1) for u in np.linspace(0, 1, 4)], 7922, .4, .7, 2.)
+# ---- THE POST THAT STOPS HIM (level76.ts beat 4, 60 x 135, from floor to roof): a wall's end, dark at its near edges, a head and a foot, one deep band of the court's fret; and its shadow on both sides
+@part('post', -26, -4, 112, 146)
+def _(o):
+    shadow(o, o.mask('M-8 124 L68 124 L74 131 L-14 131 Z'), 0, 1., 4., .75); shadow(o, o.mask('M-3 4 L63 4 L63 134 L-3 134 Z'), 0, 0, 5., .55)
+    for k, (y, h, w, t) in enumerate(((25, 41, 50, .98), (65, 45, 50, .9))): block(o, 30 - w / 2, y, w, h, 7961 + k, t, False, 5.)
+    block(o, 1, 109, 58, 26, 7965, 1.02, False, 4.); block(o, -1.5, -.4, 63, 27, 7966, 1.12, False, 4.)
+    for d, w in (('M12 40 L12 58 L48 58 L48 34 L22 34 L22 48 L38 48', 2.2), ('M12 98 L12 78 L48 78 L48 102 L22 102 L22 88 L38 88', 2.2)): g = np.clip(o.groove(d, w, .3), 0, 1); paint(o, g, (30, 26, 24), .95)
+    # (near edges dark: he sees it stands in his way, not behind)
+    e = nd.distance_transform_edt(o.a > .9) / S; paint(o, (o.a > .5) * smooth(3.4, 1.8, np.abs(np.minimum(o.gx + .8, 60.8 - o.gx))) * (o.gy > 1) * (o.gy < 134), (20, 17, 16), .9)
+    o.over(np.zeros_like(o.rgb) + np.array((240, 231, 204)), (o.a > .9) * smooth(6.5, 3., o.gy) * (o.gy > 0) * .8); hang(o, [(4 + 24 * u, 1) for u in np.linspace(0, 1, 5)], 7967, .5, 1., 3.); hang(o, [(36 + 20 * u, 27) for u in np.linspace(0, 1, 4)], 7968, .4, .8, 1.)
+# ---- moss alone, to be hung over a joint of a wall (courtWall.ts)
+for n in (0, 1):
+    @part(f'moss{n}', 0, -6, 112, 46)
+    def _(o, n=n): hang(o, [(5 + 102 * u, 1 + 2 * math.sin(9 * u + n)) for u in np.linspace(0, 1, 9)], 7951 + n, .82, 1.1, 3.)
 if __name__ == '__main__': F.run()

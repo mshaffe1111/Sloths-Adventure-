@@ -25,3 +25,15 @@ test("a wall that meets a higher bank's ground has the soil come in over it on t
   assert.deepEqual(meetsHigher(bed, banks), { underLeft: false, underRight: true });
   assert.ok(!isHighLedge(bed, banks), 'the bed has no wall: it is all soil, and nothing to cut');
 });
+
+test('a wall stands on the ground under it only where its level says so, and its paint ends at that ground\'s line; the earth beside it comes down over the turf\'s end', async () => {
+  const { groundUnder, highLedgeFoot, standLine } = await import('./w7TempleArt.ts');
+  const road = { x: 0, y: 1000, width: 600, height: 400 } as Platform, tower = { x: 100, y: 300, width: 150, height: 700 } as Platform, says = { ...tower, stands: true } as Platform;
+  assert.equal(groundUnder(tower, [road, tower]), undefined); assert.equal(highLedgeFoot(tower, [road, tower]), undefined, 'every other level as it was');
+  assert.equal(groundUnder(says, [road, says]), road); assert.equal(highLedgeFoot(says, [road, says]), 1000, 'the road is its foot');
+  assert.equal(groundUnder({ ...says, height: 660 } as Platform, [road, says]), undefined, 'it hangs 40 over it');
+  assert.equal(groundUnder({ ...says, x: 520 } as Platform, [road, says]), undefined, 'half of it over the edge');
+  assert.ok(standLine(says, road, {}).every(([, y]) => y <= 1000 + 12), 'nothing of it further down');
+  const deep = standLine(says, road, { underRight: true }).filter(([, y]) => y > 1000 + 12);
+  assert.ok(deep.length > 5 && deep.every(([x]) => x > 250 - 45), 'only at the earth\'s side');
+});

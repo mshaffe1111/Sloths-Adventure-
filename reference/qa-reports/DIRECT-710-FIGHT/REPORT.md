@@ -24,7 +24,7 @@
 **After it:** the talk, the photograph, the card with three stars and 20,000 points, 2,000 more a heart (it said SCORE 0), World 8.
 **The words** are Matt's yes to all eight points (REPORTED by the lead, 1:25 PM ET, 12-24): in their own places, no switch, the old ones gone.
 **The paint** is ART-W6's (t-art-w6 1401235ac and 52c777af7), merged by three-way against 9bc10f538. His face stands on the map, on his cards and beside his name too (`golem-crest.webp`, laid together from the same carving).
-**Out:** the old fight (his row in bossDefs.ts, lairGolem.ts, lairGolemObjects.ts, the crystal look, his lines on cards, his tests). **Kept:** giantArt.ts (3-3's walk) and golemSprite.ts (he stands small and blue in two old scenes, see below). The gray drawings stay as what is shown if a picture does not load.
+**Out:** the old fight (his row in bossDefs.ts, lairGolem.ts, lairGolemObjects.ts, the crystal look, his lines on cards, his tests). **Kept:** giantArt.ts (3-3's walk). The gray drawings stay as what is shown if a picture does not load.
 
 ### Played whole in the real app by a finger, from map to map, no page error
 | Play | On | What came of it |
@@ -49,7 +49,7 @@ On 15a043622: types; 821 tests of 76 files near it, three red, none of them 7-10
 
 ### Not done, not known
 - **The whole suite has not run on this hash.** No real phone. READ-1 has not played it.
-- He still stands small, blue and with a hammer in two scenes: World 7's arrival ("something very large began to speak", a shadow) and the ten guardians on the wall before World 10; and on his page in the satchel (`journalCardsData.ts` guardian_7). That is ART-W6's paint, not mine to invent.
+- (Done since: see "The old blue Golem is gone" at the end.)
 
 ## READ-1's four finds (f440ad823), cured
 | Find | Now |
@@ -150,3 +150,58 @@ ART-W6's (t-art-w6 2851fba42, `reference/art/w7-hall`): what a sideways screen s
   - **Not run in it: `src/game/groundSeams.test.ts` to `src/game/zones.test.ts`**, all straight in `src/game/`. golemFight, giantBoss, stageBackdrops, storyDirect and victoryScenes are among them; the near tests (390 of 390 on this hash) are not a stand-in for the rest.
   - The lead: the rest runs when Matt starts us again, best on World 7's joined base. In groups with a total each: the whole list in one command outlasts a two-hour limit, and a cut-off run looks like a green one unless its closing totals are looked for.
   - Neither fb23261912fd8d47ea934fa755e9c29d09d942cf (the hall's walls) nor 32c5c236e213cc293708efc258a5660458e1cb4f (two catalog rows) has had the whole suite.
+
+## The old blue Golem is gone (the lead, 2:06 PM ET 12-24; written 2:23 PM ET)
+
+Picture: `old-golem-gone.jpg` (before above, after below).
+
+- One small picture of ART-W6's carved Golem, his parts laid together by golemStone.ts ($0, no new paint): `src/assets/w7/golem-small.webp`, drawn by `golemSmall.ts`.
+- Where: his satchel card; the ten on the fortress wall before World 10; the shadow in World 7's arrival (bigger, his cracks faint in the dark, his eyes open); and two places not on the list: the ten shadows that end the opening story, and the ten on the wall in the ending ("I have waited a thousand years for—").
+- Found on the way: the ten on the fortress wall hung in the air beside it. Their places were measured on the painting but never pinned to it. Pinned now, their feet on the ledge, both ways up.
+- Deleted: golemSprite.ts, golemAtlasData.ts, its test, golem-atlas.webp (220 KB), his three story frames, his catalogue rows; and `colCrystal`, the crystal column of his old fight, which nobody has drawn since that fight went. (artUse.test.ts was red for it on 15a043622: not in my near list then, in it now.)
+- NEEDS NEW PAINT, not a cut: the ending card "He talks the slowest at the council now. The others wait." (`src/assets/story/cards/stone-golem.webp`). It is one flat painting of a council, and the golem in it is green and mossy with a sloth-like body, seated with his back to us. No cut of ours turns his back or sits at that table.
+- Left alone: the three old frames' pixels still lie in the shared story pages guard-0 and guard-1 (never drawn; taking them out means saving the other guardians' paintings again, a little worse), and `src/assets/w6to10/bosses/golem-anim.webp`, which does not ship.
+- In the opening his shadow is a plain block among ten murky shapes, as murky as before.
+
+## After the lead played it (2:13 to 2:24 PM ET 12-24; written 2:48 PM ET)
+
+Picture: `after-the-lead-played.jpg`: a cold start on a slow net, before and after; round three sideways, before and after; the flag; the light under the floor.
+
+- **Gray squares on a cold start: yes, in the real app, and worse than three squares.** With every picture 12 s late the whole room opened gray: the title card gave up after 6.5 s, whatever was missing. Cured in the engine, for every level: the card stays up while any picture the stage has asked for is still on its way (`pictureHold.ts`, used by stageReady.ts, App.tsx and ScreenVeil.tsx). A picture that fails is asked for again; after three failures the card stops waiting for that one; after 60 s it opens anyway, for a phone with no line at all. With every picture 9 s late, 7-10 now opens at 21 s, whole. On a phone that has the pictures already nothing changes.
+- **Not cured by it: what a level asks for only further along.** I drove the camera over all 102 levels (sideways, Normal, every floor) and wrote down each picture first asked for after the opening. 14 levels have some: 1-2 (w1-new.webp); 1-5 (props2-atlas.webp, w1-new.webp); 1-7 (w1-bed.webp, w1-drop.webp, w1-lip.webp, w1-new.webp); 2-1 (cels-4.webp); 2-2 (M-02-a.png, M-03-a.png, w2-pad-small.webp); 2-3 (w2-pad-small.webp); 2-9 (w2-pad-small.webp); 3-2 (w8fungus.webp); 3-9 (fruitbat-anim.webp, thread-lit.webp); 5-7 (w5high-back.webp, w5high-front.webp); 8-1 (fruitbat-anim.webp, meeca-night.webp, w8roost.webp); 8-2 (w8roost.webp); 8-5 (meeca-night.webp); 8-8 (fruitbat-anim.webp). (7-10 has one too, climb.webp, a column the hall stands in front of: never seen.) On a slow net each of these can still show its stand-in, or nothing, the first time he gets there. Each cure is a line in stageManifest.ts, by what the level holds; those levels are other people's, so I have not touched them. How often a player really meets one is NOT measured.
+- **Round three sideways:** only the picture of his head stands 78 px higher in that round (golemSentence.ts SAID.high). His whole smile is over the top ledge and his eyes are free. The "2" is under his nose. No ledge, place or time moved.
+- **The flag:** the real one, lit, where round two begins, drawn by the piece before the hall, its pennant away from the wall. As round three begins it fades: from there he comes back to the plain stone in the middle, and nothing says CHECKPOINT.
+- **The light under the floor as he laughs:** ART-W6's numbers (0.32, #ffcf7e). The stones and joints stay, and the glowing places stand out before it.
+- Played by finger in the real app after this: sideways Normal and upright Easy, whole, no page error.
+
+- **The number coins** (SCOUT-W6's sweep; written 3:06 PM ET): round gold stones now, the number cut in, in the game's own font (`gold-stones.jpg`). His other two points, the dark panels over the side walls upright and the straight cuts, are in the walls' paint: ART-W6.
+
+## Round two could be stuck for good (the lead's play, Easy sideways by flick, 3:13 PM ET 12-24; written 3:35 PM ET)
+
+Picture: `from-the-wall.jpg` (he only ever knocks from the left wall: nothing lights, the slab over it gives way, the next blow lights the place).
+
+- **Why.** The fist comes down 28 px ahead of where Pokey stood. At the left wall he stands at x 392, facing it: the fist lands at 364, the place is at 410, 46 px off, and only LESS than 46 counted, on Easy as on Normal. The fist's picture lay over the place's edge. (I could not repeat the lead's run itself: the same script went through twice for me, on both trees. I found it from the numbers.)
+- **And worse:** a child who only ever knocks, from anywhere, never got through at all, on either setting: after 150 s and 46 to 69 knocks still there. The second hole needs a hop, and nothing brought him to it.
+- **(a), (b)** A blow whose picture touches the place lights it: 72 px, on both settings (the fist reaches 42 to each side, the place 30). From the wall too, whichever way he faces.
+- **(c)** Nothing helped before. Now the giant helps after 2 blows running for nothing on Easy, 4 on Normal (two quick knocks are one). In the light his fist goes to the nearest place he can reach, and its ring on the floor with it from the start. In the dark the slab he knocks on gives way. Where no place is in reach at all, the nearest slab that opens the way to one does. A slab that falls so costs no heart.
+- **Now:** who only ever knocks, from either wall, the middle or anywhere: Easy 21 to 40 s, Normal 31 to 56 s, no heart lost (30 plays each; in the tests). By finger on the built page, Easy sideways by flick, only from the left wall: through, 99 s in all, five hearts (`golemfightshoot.mjs <out> side easy wall`).
+
+## The card that waits: its limit, and its price (the lead, 3:48 PM ET 12-24; written 4:12 PM ET)
+
+- **It could stay up for two minutes.** The stage waits at two points, and each had a minute of its own: with the line cut 3.5 s in, the card was still up when I stopped looking, after more than 100 s. Now both share one minute, and it lets go sooner when nothing at all has come in for 20 s; a picture that fails and is asked for again is no sign of life.
+- Checked in the real app, 7-10, empty cache: 3 Mbit/s opens at 33.7 s, whole (35.7 before; 25.0 with "his long clips come last"); the line cut 3.5 s in: 24.4 s (24.0 with that commit; 1-2 with it: 24.1); a line that goes silent: 29.1 s, measured one step earlier. Each time he walks at once, no page error. After a cut line the room is gray: there is nothing to draw it with.
+- 7-10 no longer waits for the ruins' own kit and strips: none of them is seen in his room.
+- **Its price.** First visit, empty cache, from the tap to the opening (s). At 10 Mbit/s: before the card waited / as it waits / with commit "his long clips come last":
+  1-2: 9.1 / 11.5 / 8.6. 1-5: 10.5 / 13.3 / 10.6. 7-10: 8.6 / 11.6 / 8.6. At 30 Mbit/s 7-10 is 4.9 before and as it waits.
+- **Why it can be free.** A first visit to 1-2 is 12.5 MB, and in the first four seconds the line carries Pokey's yawn, wave, look-around, belly-scratch and cheer: 3.1 MB he shows only after standing still 4 s, or at the exit. They are asked for once the stage is open now. One that is not in yet is not played.
+- NOT measured: the first frame of a long clip that came in during play, on a real phone (it used to be drawn once under the card).
+- **The 14 levels** are not in: `fourteen-levels.patch` (git apply, on b64807ba5). With it, 11 levels ask for nothing further along (3-2, 5-7 and 8-2 were never late), and it costs by itself, at 10 Mbit/s: 1-2 0.0, 1-5 0.1, 2-2 0.6, 8-1 0.9 s.
+
+## On ENG-W6A's 944b38d48, with the lead's two conditions (4:15 PM ET 12-24; written 4:30 PM ET)
+
+- **Joined.** REL-52 had cured the two-minute card at the same time (30 s for a whole start, the card up until the stage opens): theirs is kept, and mine adds one rule: 20 s without one picture coming in, and it lets go. So a slow line has 30 s now, not 60.
+- **The cheer** (1-2, 10 Mbit/s, walked in by finger 8 s after the opening; he was set down near the door and its petal count was lowered): his long clips are all in 3.1 s after the opening, and he cheers. At 1 Mbit/s and straight after the opening the clip is missing: the level clears at once, and he is drawn as he stands.
+- **One that is missing** never leaves him without a picture: standing for a minute and cheering, no clip is picked and his plain pose is drawn (lateClips.test.ts).
+- **A late clip's first drawing**, page slowed four times, frames in ms: as first written, the frame after it took 49 to 92 (usual frame 37); with the clips warmed under the card, 49 to 66. So each now gets its first drawing in a quiet frame: a second into his standing still, one every half second, all before the first of them plays. Measured again: look-around 51 to 56, yawn 30 to 34, wave 33 to 49, no more than the frames before them (usual 33). The two others fell into the first second after the opening, where frames are 60 to 110 whatever is drawn. NOT on a real phone.
+- **A gray room after a cut line**: when the line comes back, every picture is in 4.0 s later, without a restart.
+- roadBots.test.ts "a child who is put out of a carving" is green on this tree.

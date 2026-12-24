@@ -23,7 +23,7 @@ import { drawCutArt } from './w1CutArt.ts';
 import { drawCrumbleTile } from './crumbleArt.ts';
 import { SHOWS_BREAK, breaks, drawCrumbs, dryBough } from './dryBough.ts';
 import { shakeOffset as breakShake } from './spanArt.ts';
-import { drawW7SwingLiana, drawW7TempleWall, HIGH_LEDGE, highLedge, meetsHigher } from './w7TempleArt.ts';
+import { drawW7SwingLiana, drawW7TempleWall, groundUnder, HIGH_LEDGE, highLedge, meetsHigher, standLine } from './w7TempleArt.ts';
 import { drawW7Face } from './w7FaceArt.ts';
 import { drawW810Face } from './w810FaceArt.ts';
 import { shakeOffset } from './spanArt.ts';
@@ -77,6 +77,7 @@ let stageWorld = 1;
 /** `art: 'plain'`: the bare kapok (trunkPlain), so neighbouring trees never share one trunk picture and vine wrap (the mixer's 1-5, S-4) */
 import { fitTrunks, type DecoTrunk } from './trunkFit.ts';
 import { drawDrapedPair } from './pairArt.ts';
+import { drawHungVine } from './hungVine.ts';
 import { drawFieldVine } from './vineFieldArt.ts';
 import { cachedLinearGradient } from './gradCache.ts';
 import { devicePx, frameCopy } from './frameCopy.ts';
@@ -2384,7 +2385,11 @@ function drawGround(ctx: CanvasRenderingContext2D, platforms: Platform[], banks:
       return !q || q.y - p.y >= HIGH_LEDGE;
     };
     const wall = high && { ...high, left: drop('l'), right: drop('r'), ...meetsHigher(p, banks) };
+    // (one that stands on ground ends at its line)
+    const on = wall ? groundUnder(p, banks) : undefined;
+    if (on) { ctx.save(); ctx.beginPath(); standLine(p, on, wall!).forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.closePath(); ctx.clip(); }
     drawBankArt(ctx, p, how.open, false, view.y1 ?? 0, view, wall || undefined);
+    if (on) ctx.restore();
     if (over.length) {
       ctx.restore();
       // (its underside AFTER the ceiling's clip, over its own x span only: the painted strip's edge on the line and its roots hanging
@@ -3222,7 +3227,7 @@ export function drawProtoScene(
   ctx: CanvasRenderingContext2D,
   platforms: Platform[],
   trees: Array<{ x: number; topY: number }>,
-  vines: Array<{ vineType?: string; x: number; topY: number; bottomY?: number; rope?: boolean; pair?: number; field?: unknown; off?: boolean; kit?: boolean; holds?: true }>,
+  vines: Array<{ vineType?: string; x: number; topY: number; bottomY?: number; rope?: boolean; pair?: number; field?: unknown; off?: boolean; kit?: boolean; holds?: true; hung?: number }>,
   t: number,
   view: { x0: number; x1: number; y0?: number; y1?: number },
   st: ProtoSceneState,
@@ -3276,6 +3281,10 @@ export function drawProtoScene(
     // (a vine field's vines hang free from the bough, one vine a hand: vineFieldArt.ts)
     if (v.field) {
       drawFieldVine(ctx, v.x, v.topY, bottom);
+      continue;
+    }
+    if (v.hung !== undefined) {
+      drawHungVine(ctx, v.x, v.topY, bottom, v.hung);
       continue;
     }
     const tw = 84;
