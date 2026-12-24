@@ -14,6 +14,9 @@
  * places every walk (Flicker's sheet at x 24,526) that no walk with one page open has. A phone plays one page.
  * A SHORTER WALK GOES ROUND AGAIN until the longest is done (REL-51, 12-23): left standing, it gave the longest one's last part the machine to
  * itself, and 5-7 (10,001 frames beside 4-3's 2,106) read 1.23x where the part they shared read 1.38x.
+ * PUT BACK (ENG-W6LEAF, 12-23): he is set down by hand, so in deep or gray water, on thorns, he may lose a heart and be put back at a flag. The view cuts there, all of that place is
+ * painted in one frame, and the next frames look at the wrong place: 6-7 showed 85 to 168 ms frames that no player meets on his way. Such frames, from the cut till a second after he is in
+ * the view again, are counted and left out, with where it was; a stage with many of them is not measured there: walk that stretch another way.
  * A software renderer: read one side against another, never the ms alone. Compare a stage twice with itself to tell its own slow frames (the
  * same place both times) from the machine's.
  */
@@ -51,8 +54,8 @@ const pages = await Promise.all(who.map(async (w) => {
     window.__pair = (from, k) => { const r = []; for (let i = from; i < Math.min(path.length, from + k); i++) {
       if (e.lives < 9) e.lives = 9; const [px, py] = path[i], vx = i ? (px - path[i - 1][0]) * 30 : 0;
       Object.assign(e.player, { x: px, y: py, vx, vy: 0, grounded: true, climbing: false, hanging: false }); quiet();
-      const t = performance.now(); e.update(1 / 30); Object.assign(e.player, { x: px, y: py }); const u = performance.now();
-      e.render(); e.ctx.getImageData(0, 0, 1, 1); const z = performance.now(); r.push([+(z - t).toFixed(2), +(z - u).toFixed(2), Math.round(px), Math.round(py), `${e.ctx.canvas.width}x${e.ctx.canvas.height}@q${e.quality}`]); } return r; };
+      const t = performance.now(); e.update(1 / 30); const back = Math.hypot(e.player.x - px, e.player.y - py) > 160; Object.assign(e.player, { x: px, y: py }); const u = performance.now();
+      e.render(); e.ctx.getImageData(0, 0, 1, 1); const z = performance.now(); r.push([+(z - t).toFixed(2), +(z - u).toFixed(2), Math.round(px), Math.round(py), `${e.ctx.canvas.width}x${e.ctx.canvas.height}@q${e.quality}`, back ? 2 : px < e.camera.x - 40 || px > e.camera.x + e.camera.viewportWidth + 40 ? 1 : 0]); } return r; };
     // settle: the first pictures of a stage are not the walk's
     for (let i = 0; i < 45; i++) window.__pair(0, 1);
     return { frames: path.length, W, H, tall, canvas: [e.ctx.canvas.width, e.ctx.canvas.height] };
@@ -66,7 +69,10 @@ for (let i = 0, t = 0; i < n; i += BLOCK, t++) for (let k = 0; k < pages.length;
 const at = (a, f) => [...a].sort((x, y) => x - y)[Math.min(a.length - 1, Math.floor(a.length * f))];
 const sizes = pages.map((q) => [...new Set(q.r.map((x) => x[4]))]);
 if (new Set(sizes.flat()).size !== 1) { console.log(`${how} REFUSED: drawn at different sizes: ${pages.map((q, i) => `${q.name} ${sizes[i].join(' ')}`).join('; ')}`); process.exitCode = 3; }
-const S = pages.map((q) => { const m = q.r.map((x) => x[0]); return { name: q.name, id: q.id, n: m.length, p50: at(m, 0.5), p95: at(m, 0.95), max: Math.max(...m), over33: m.filter((v) => v > 33.4).length, over50: m.filter((v) => v > 50).length, over85: q.r.map((x, i) => [i, ...x]).filter((x) => x[1] > 85) }; });
+// (the second after it too: that place is painted column by column as the view comes back)
+for (const q of pages) { let last = -99; q.r.forEach((x, i) => { if (x[5]) last = i; else if (i - last <= 30) x[5] = 1; }); }
+const S = pages.map((q) => { const m = q.r.filter((x) => !x[5]).map((x) => x[0]); return { name: q.name, id: q.id, n: m.length, p50: at(m, 0.5), p95: at(m, 0.95), max: Math.max(...m), over33: m.filter((v) => v > 33.4).length, over50: m.filter((v) => v > 50).length, over85: q.r.map((x, i) => [i, ...x]).filter((x) => x[1] > 85 && !x[6]), back: q.r.filter((x) => x[5] === 2), away: q.r.filter((x) => x[5]).length }; });
 for (const s of S) console.log(`${how} ${s.name} ${s.id} x${thr}: middle ${s.p50} p95 ${s.p95} worst ${s.max} ms (${s.n} frames, every one drawn at ${sizes[0].join(' ')}) | over 33.4: ${s.over33} | over 50: ${s.over50} | over 85: ${s.over85.length}${s.over85.length ? ' at ' + s.over85.slice(0, 8).map((x) => `x${x[3]},y${x[4]} ${x[1]}`).join('; ') : ''} | to ${S[0].name}: ${(s.p50 / S[0].p50).toFixed(3)}x middle, ${(s.p95 / S[0].p95).toFixed(3)}x p95`);
+for (const s of S) if (s.away) console.log(`${how} ${s.name} ${s.id}: PUT BACK ${s.back.length} times (at ${[...new Set(s.back.map((x) => `x${x[2]},y${x[3]}`))].slice(0, 6).join('; ')}); ${s.away} frames that looked elsewhere are left out`);
 fs.writeFileSync(out, JSON.stringify(pages.map((q) => ({ name: q.name, id: q.id, how, thr, info: q.info, r: q.r }))));
 for (const b of browsers) await b.close();

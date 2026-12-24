@@ -41,3 +41,20 @@ Stills, the worst place of each: `w67/worlds-1-5-3-whole-cut-difference.jpg`. Th
 
 CHECKED: 80 tests of both, types, generality. Lock on ec5fd2a77: 102 of 102 live stages unchanged. Draw check on it with 6-7 in: 6-7, 4-3 and 4-42 pass. NOT run: a phone.
 Tools: `w67/mill.mjs.txt` (every drawing timed, and what of it is seen), `w67/cut.mjs.txt` (old against new).
+
+## 6-7's dear single frames (12-23, 9 PM; level t-direct-56 840a93a51)
+They were the measuring walk's own. `pairwalk.mjs` sets him down by hand, and in 6-7 that is in gray water: he loses a heart, is put back at a flag (202 times in one walk) and the
+view cuts there. All the ground of that place is painted in that one frame: 85 to 168 ms. A player meets it once a lost heart, as the picture cuts anyway.
+
+The tool now counts such cuts and leaves them out, with the second after each. What is left, against 4-3, which is live (ms; a machine without a graphics chip, so read side against side):
+
+| | middle | slowest twentieth from | worst | frames |
+|---|---|---|---|---|
+| 6-7 upright | 16.7 | 27.0 | 52.6 | 843 |
+| 4-3 upright | 20.1 | 32.4 | 65.5 | 1935 |
+| 6-7 sideways | 21.2 | 31.1 | 48.0 | 843 |
+| 4-3 sideways | 24.6 | 34.9 | 73.2 | 1978 |
+
+NOT MEASURED so: 1,269 of 6-7's 2,112 frames, those spent looking at the wrong place. The reeds (x 120 to 900) walked by themselves, on foot over their floors, never in the water: middle
+17 to 19, worst 39 to 44 upright, 46 to 52 sideways. The worst there are a square of ground with many steps in it, and a bank's end piece made the first time it is seen (576 thin stamps,
+about 15 ms). Both could be cut; neither is worth touching every world's ground for.
