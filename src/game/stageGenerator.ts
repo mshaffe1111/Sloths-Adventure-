@@ -299,6 +299,8 @@ export interface GeneratedStage {
   faces?: import('./faceStone.ts').FaceLaid[];
   /** the laid halls of the golem (hall.ts; direct/lay.ts Beat.golemHalls, run by pieces/hallPiece.ts) */
   golemHalls?: import('./hall.ts').HallLaid[];
+  /** the level check's alone (hallView.ts): the shut doors of those halls */
+  hallDoors?: import('./puzzleCheck.ts').KitWall[];
   /** the laid cracked tiles (crackTile.ts; direct/lay.ts Beat.cracks, run by pieces/crackPiece.ts) */
   cracks?: import('./crackTile.ts').CrackLaid[];
   /** the laid great doors (greatDoor.ts; direct/lay.ts Beat.greatDoor, run by pieces/greatDoorPiece.ts) */
