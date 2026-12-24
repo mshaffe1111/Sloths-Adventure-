@@ -8,6 +8,7 @@
  * A thing that its own piece draws and that stays in the picture when it is taken out of the engine's list (a petal under a stone bird, a bird that is the way out) is counted, not judged.
  * NOT judged: whether it is in the way he goes, or hidden by one of the page's own buttons.
  *   node tools/perf/thingsee.mjs 7-8,7-7 [--setting normal,easy] [--shape upright,sideways] [--shots 1] [--out dir] [--jobs 4] [--port 5731] [--gray ok] [--plant wall|veil] (a planted fault: must be RED)
+ *   ... 7-9,7-10 --played 1   the sure hand's run (thingroad.mts; World 7) is played again on the page, and each thing is looked at while it is there: a hall's petals, a fight's flag, a petal dug free
  * Exit 1 on a RED, on gray, or on a run that failed.
  */
 import { spawn } from 'node:child_process';
@@ -46,6 +47,7 @@ async function one(stage, shape, setting) {
   for (let i = 0; i < 16; i++) { if ((await now()) < START - 0.6) await page.clock.runFor(500); await sleep(120); }
   for (let i = 0; i < 400 && (await now()) < START - 1e-6; i++) await page.clock.runFor(16);
   await page.addScriptTag({ path: path.join(here, 'thingsee.page.js') });
+  if (arg('--played', '')) { await played(page, stage, shape, setting); await ctx.close(); return; }
   const gray = await page.evaluate(() => window.__thingsee.gray()), list = await page.evaluate(() => window.__thingsee.list()); if (plant) await page.evaluate((h) => window.__thingsee.plant(h), plant);
   const tag = `${stage} ${shape} ${setting}`, rows = [];
   for (const t of list) {
@@ -68,6 +70,18 @@ async function one(stage, shape, setting) {
   console.log(`${n('RED') ? 'RED ' : 'seen'} ${tag}: ${kinds}; ${n('ok')} seen, ${n('LOOK')} to look at, ${n('RED')} not seen, ${n('waits')} kept back (${[...new Set(rows.filter((r) => r.waits).map((r) => r.waits))].join('; ') || 'none'}), ${n('its own')} drawn by a piece of their own (not judged), ${n('NO FLOOR NEAR')} with no floor near`);
   all.push({ stage, shape, setting, gray, rows }); await ctx.close();
 }
+async function played(page, stage, shape, setting) {
+  const file = path.join(out, `road-${stage}-${setting}.json`), tag = `${stage} ${shape} ${setting}, played`;
+  await (roads.get(file) ?? roads.set(file, new Promise((res, rej) => { const q = spawn('npx', ['tsx', path.join(here, 'thingroad.mts'), stage, setting, file], { cwd: path.join(here, '..', '..'), stdio: ['ignore', 'pipe', 'pipe'] }); let said = ''; q.stdout.on('data', (d) => { said += d; }); q.on('exit', (c) => (c ? rej(new Error(`no road: ${said.trim().slice(-160)}`)) : res())); })).get(file));
+  await page.evaluate(([id, road]) => window.__thingsee.begin(id, road), [stage, JSON.parse(fs.readFileSync(file, 'utf8'))]); if (plant) await page.evaluate((h) => window.__thingsee.plant(h), plant);
+  let r; do { r = await page.evaluate(() => window.__thingsee.on(90)); await sleep(15); } while (!r.things);
+  const whole = Object.fromEntries([...new Set(r.things.map((q) => q.what))].map((k) => [k, own(r.things, k)])); let red = 0;
+  for (const q of r.things) { q.verdict = verdict(q, q, whole[q.what]); if (q.verdict === 'RED' && q.own) q.verdict = 'its own'; if (q.verdict === 'RED') red++; if (q.verdict === 'RED' || q.verdict === 'LOOK') console.log(q.verdict, tag, q.key, `x ${q.x}, y ${q.y}: ${q.area} px of about ${Math.round(whole[q.what])}, ${q.strong} strong, best of ${q.looks} looks, he at ${q.at}, frame ${q.frame}`); }
+  const made = r.things.filter((q) => q.made); reds += red;
+  console.log(`${red ? 'RED ' : 'seen'} ${tag}: ${r.i} frames, put back on the road ${r.set} times; ${r.things.length} things looked at, ${made.length} of them made as he went (${[...new Set(made.map((q) => q.key.replace(/ \d+$/, '')))].map((k) => `${made.filter((q) => q.key.startsWith(k)).length} ${k}`).join(', ') || 'none'}); ${r.things.filter((q) => q.verdict === 'ok').length} seen, ${r.things.filter((q) => q.verdict === 'LOOK').length} to look at, ${red} not seen, ${r.things.filter((q) => q.verdict === 'its own').length} drawn by a piece of their own (not judged)`);
+  all.push({ stage, shape, setting, played: true, rows: r.things });
+}
+const roads = new Map();
 const todo = stages.flatMap((s) => shapes.flatMap((h) => sets.map((d) => [s, h, d])));
 await Promise.all(Array.from({ length: jobs }, async () => { for (let q; (q = todo.shift());) try { await one(...q); } catch (x) { failed++; console.log('FAILED', q.join(' '), String(x).slice(0, 200)); } }));
 fs.writeFileSync(path.join(out, 'things.json'), JSON.stringify(all)); await browser.close(); stop();
