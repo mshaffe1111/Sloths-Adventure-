@@ -1,3 +1,25 @@
+# 10:28 PM: THE SLALOM COUNTS PLAIN, and the thumb measured by REAL TOUCH (the lead, 10:16 PM: yes to the section below, then this)
+
+**b20de1710683686cc78b850088361c1dfc3e06a7**, one commit on e2596fb596f40f171ccd52daaad14a8043684098.
+
+**To play it by touch, no toy page:** fixture `?fixture=golem-hall`; in a checkout of the hash `npx vite --port 5260 --host 127.0.0.1`, then `node touch79.mjs both petals x <folder for pictures>` (`touch79.mjs` lies beside this report; one way up at a time is steadier: `up`, `side`).
+
+1. **A slalom petal is 100, no more:** no chain feeds on it, none is fed by it; its note still climbs from the first to the fourth. A test holds it (four petals, 400). A whole level: 5,900 and 5,600 points. The other petals chain as in every level. For it `PieceHost.petal` takes a third word, `row`; engine.ts `pickedSmall` reads it, and without it nothing changes.
+2. **My 33 and 37 in 100 below were too good.** They were played with keys. By real touch the same rides gave 51.2 of 125 s = 41 in 100 upright and 61.0 of 132 s = 46 sideways. The rest was in the rides: he could have a petal long before he passed it, and then stood. Now it is his as he passes it, and the last hangs where the floor comes to rest.
+
+| real touches, goes for the petals | time on the card | thumb off | longest | petals |
+|---|---|---|---|---|
+| upright | 2:07 | 45.3 s = 36 in 100 | 2.5 s | 59 |
+| sideways | 2:16 | 52.8 s = 39 in 100 | 4.4 s | 56 |
+
+The hand gets about two thirds of the petals now (77 and 71 before): they ask for a bit more. No heart lost, no page error.
+
+**CHECKED on this hash:** 152 of 153 tests (halls, brow, sentry, HUD, held thumb, pickups, stone birds, story panels), types, generality; lock 816 of 816 the same as the base; draw check of 7-59 both ways up PASS.
+**The red one is not 7-9's:** pickups.test.ts, "6-4 designed: flower #13 in platform 48"; on the bare base 8c634cfbe7d47f5c5f5e93ae0014fbe10115b3f0 it is red with the same line.
+**NOT RUN:** clipcheck and paintcheck on this hash, the whole test set. No person's thumb, no real phone.
+
+---
+
 # 10:11 PM: THE THUMB IS OFF FOR A THIRD OF THE LEVEL, NOT HALF (the lead, 9:42 and 9:50 PM; bd5740c97 passed and counts)
 
 **e2596fb596f40f171ccd52daaad14a8043684098**, one commit on bd5740c972f8fdbf193c5d42927011b6f68d8fde (which is in World 7's base as 326a0700f8c98589c1e3e4cc4658c28f6f6f97f9). Fetch it as below; the bundle is new.
