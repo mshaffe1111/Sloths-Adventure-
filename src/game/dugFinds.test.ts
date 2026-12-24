@@ -100,3 +100,17 @@ test('no crust left for one: it lies in a room of his, off the short way first; 
   assert.deepEqual(dugFinds(h, 0), []);
   assert.equal(dug('dig', 'sure', 1).petals().length, 0);
 });
+
+test('the third: every seed he dug up in the picture is a petal in the hall, under the square it lay in; one he left is not there', () => {
+  let some = 0, left = 0;
+  for (const [who, way, seed] of [['ordinary', 'short', 1], ['child', 'greedy', 2], ['sure', 'greedy', 3], ['child', 'short', 4]] as const) {
+    const { r, H, petals, fall } = dug('dig-deep', who, seed, way), pic = (r.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'picture') as unknown as { walls: Array<{ game: { game: { seeds: Array<{ x: number; y: number; got: boolean }> } } }> };
+    assert.equal(petals().length, 5); assert.ok(petals().every((q) => q.hidden));
+    fall();
+    const seeds = pic.walls[0].game.game.seeds, up = seeds.filter((q) => q.got), out = petals().filter((q) => !q.hidden), h = H.hall;
+    assert.deepEqual(out.map((q) => cell(H, q).c).sort(), up.map((q) => q.x).sort(), `${who} ${way} ${seed}`);
+    for (const q of out) { const at = cell(H, q); assert.ok(!rockAt(h, at.c, at.r) && rockAt(h, at.c, at.r + 1), `on a floor (${at.c},${at.r})`); }
+    some += up.length; left += seeds.length - up.length;
+  }
+  assert.ok(some > 5 && left > 2, `${some} dug up, ${left} left`);
+});

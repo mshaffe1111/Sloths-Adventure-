@@ -60,6 +60,8 @@ export interface SentryRow {
   gift?: 1 | -1; rolls?: number;
   /** awake, he comes along behind Pokey */
   comes?: true;
+  /** that he thanked Pokey is kept in the save (friendThanked.ts): 7-8's friend is awake for him then */
+  keeps?: true;
   /** he sleeps, and wakes by the foot of a friend's spear too, as the friend walks past him */
   byFriend?: true;
   /** awake from the start */
@@ -377,6 +379,7 @@ export function sentryFaults(rows: readonly SentryRow[], floors: ReadonlyArray<{
     const name = `the sentry at x ${r.x}`;
     if (!floors.some((q) => Math.abs(q.y - r.floor) < 1 && q.x0 <= r.x - 24 && q.x1 >= r.x + 24)) bad.push(`${name}: no floor under both his feet at y ${r.floor}`);
     if (r.dust && (r.comes || r.awake)) bad.push(`${name}: there is dust on his feet, and he wakes: who wakes has none`);
+    if (r.keeps && r.dust) bad.push(`${name}: the save is to keep his thanks, and there is dust on his feet: he sleeps on, and thanks nobody`);
     if (r.swept && !r.dust) bad.push(`${name}: his feet are blown clean, and he has no dust: he wakes, so leave \`swept\` out`);
     if (r.gift && !r.dust) bad.push(`${name}: a present, and no dust: only a sleeper has one in his arm`);
     if (r.gift && !floors.some((q) => Math.abs(q.y - r.floor) < 1 && q.x0 <= r.x + r.gift! * (r.rolls ?? SENTRY.gift.far) && q.x1 >= r.x + r.gift! * (r.rolls ?? SENTRY.gift.far))) bad.push(`${name}: his present rolls ${r.rolls ?? SENTRY.gift.far} px and off the floor`);

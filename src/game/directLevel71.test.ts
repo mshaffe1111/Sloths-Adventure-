@@ -3,12 +3,13 @@
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { BACK_71, build71, KEEP_71, LINE_71, LONG_71, LOOSE_71, STARTS_71, WALL_71, WIDE_71, Y71 } from './direct/level71.ts';
+import { BACK_71, build71, LOW_71, KEEP_71, LINE_71, LONG_71, LOOSE_71, STARTS_71, WALL_71, WIDE_71, Y71 } from './direct/level71.ts';
 import { SEVEN } from './direct/openDoorHarness.ts';
 import { NINE } from './direct/crackHarness.ts';
 import { playRoad, road71, FACES } from '../../tools/difficulty/road71Hand.ts';
 import { floorAt, Hand } from '../../tools/difficulty/crackHand.ts';
-import { Runner } from '../../tools/difficulty/openDoorHand.ts';
+import { overUnasked, Runner } from '../../tools/difficulty/openDoorHand.ts';
+import { WALL_H } from './physics.ts';
 import { LESSON_DOT, lessonDotLine } from './lessons.ts';
 import type { Setting } from './direct/lay.ts';
 
@@ -30,6 +31,30 @@ test('what the join must keep (ENG-STEPFOOT): he starts between the petal and th
   for (const f of L.beats.flatMap((b) => b.faces ?? [])) if (f.answer?.gate) {
     const { x, floor, gate, w = 36 } = f.answer, over = floors.filter((q) => q.x0 < x && q.x1 > x && Math.abs(q.y + (q.thin ?? 0) - (floor - gate)) < 2);
     assert.ok(over.some((q) => q.x1 - q.x0 === w || q.x1 - q.x0 > 200), `the gate at ${x}: the stone over it is ${over.map((q) => q.x1 - q.x0)} wide, it is ${w}`);
+  }
+});
+
+test('no stone of a height the painter has none of, between 50 and 90 (paintcheck, REL-52); what he hops over is a wall to him still', () => {
+  for (const s of BOTH) {
+    const low = build71(s).beats.flatMap((b) => b.floors ?? []).filter((f) => f.thin !== undefined && f.thin > 50 && f.thin < 90);
+    assert.deepEqual(low.map((f) => `x ${f.x0}: ${f.thin}`), [], s);
+  }
+  assert.ok(LOW_71 >= WALL_H);
+});
+
+test('beat 6: from between its two gates, both shut, he gets back out over the first one\'s stone, by the step; and nobody gets in that way', () => {
+  const N = Y71.in + SEVEN.six.nearGate, S = Y71.in + SEVEN.six.out[0], G = Y71.ground;
+  for (const s of BOTH) {
+    const seen = road71(s), { sim } = seen, h = new Runner(seen, 0, 1), step = floorAt(sim, S + 35, G - 100);
+    sim.stand(N + 60, G);
+    assert.ok(h.hop(step), `${s}: not on to the step`);
+    let out = 0, n = 0;
+    for (let again = 6; again <= 20; again += 2) { sim.stand(S + 20, G - 100); n++; for (let k = 0; k < 90 && sim.p.x > N - 40; k++) h.frame({ left: true, jump: true, press: k === 0 || k === again }); if (sim.p.x <= N - 40) out++; }
+    assert.ok(out >= n - 1, `${s}: ${out} of ${n} plain double flicks take him back out`);
+    assert.equal(h.hurt, 0);
+    const q = overUnasked(seen, G, [{ x0: Y71.in + SEVEN.six.near - 40, x1: Y71.in + SEVEN.six.near + 40, up: SEVEN.up }, { x0: Y71.in + 4070, x1: Y71.in + 4262, up: 0 }], N + 60, 12, 2);
+    assert.deepEqual(q.over, [], `${s}, ${q.tries} tries`);
+    assert.ok(q.tries - q.asked > 100);
   }
 });
 

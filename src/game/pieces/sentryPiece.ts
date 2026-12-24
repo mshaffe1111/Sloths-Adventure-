@@ -5,6 +5,7 @@
  */
 import { dentsOf, HEAVY, HeavyHall, type HeavyLaid, type HeavyWhat } from '../heavyHall.ts';
 import { drawDoorway, drawHallDoor, drawHallPetal, drawPlate, drawTile } from '../heavyHallArt.ts';
+import { keepThanks } from '../friendThanked.ts';
 import type { Platform } from '../types.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import { sound } from '../audio.ts';
@@ -57,7 +58,7 @@ export class SentryPiece implements StagePiece {
       const m = this.men.men[e.who], id = m.row.id; say(e.what, e.who);
       if (e.what === 'heard') sound.playStoneHears();
       else if (e.what === 'opens') { sound.playPuzzle('lift'); if (id) host.moment?.(`sentry:awake:${id}`); }
-      else if (e.what === 'thanked') { if (id) host.moment?.(`sentry:thanked:${id}`); }
+      else if (e.what === 'thanked') { if (m.row.keeps) keepThanks(); if (id) host.moment?.(`sentry:thanked:${id}`); }
       else if (e.what === 'shivers') sound.playCrumble();
       else if (e.what === 'late') { sound.playPuzzle('lift'); if (id) host.moment?.(`sentry:late:${id}`); }
       else if (e.what === 'taps') sound.playStoneHears();

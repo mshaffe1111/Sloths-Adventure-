@@ -40,6 +40,9 @@ export const KEEP_71 = { step: [-330, -230, 100], shelf: [-225, -110, 200], tile
 /** K: px from its start; the tile lies right up against the gate, as T2 does in the hard room */
 export const BACK_71 = { home: 160, tile: [400, 520], deep: 180, ledge: 95, gate: 533, w: 26, tall: 200 } as const;
 
+/** px high, a low stone, to hop over: a wall to him (physics.ts WALL_H), and the painter's highest low one */
+export const LOW_71 = 50;
+
 /** the one line of the road (dotLinesData.ts) */
 export const LINE_71 = "Cracked tiles. Don't stand still.";
 
@@ -69,6 +72,9 @@ export type Start71 = keyof typeof STARTS_71;
 
 export function build71(s: Setting, from: Start71 = 'foot'): DirectLayout {
   const dy = G - SEVEN.floor, seven = openDoorLayout(s).beats.map((b) => moved(b, b.x0 >= CUT ? IN : 0, dy)), [b8, b9] = crackToyLayout(s).beats;
+  // (what stands on the ground is of a height the painter has, 1 to 50 or from 90 on: paintcheck. The hops 50, still a wall to him; the stone over beat 6's first gate 50 too: out over
+  //  it from between the two gates he gets the more easily, 144 of 152 plain double flicks for 104, and in over it still never)
+  for (const b of seven) b.floors = b.floors?.map((f) => (f.thin && f.thin > LOW_71 && f.thin < 90 ? { ...f, y: f.y + f.thin - LOW_71, thin: LOW_71 } : f));
   const V = WIDE_71, C = WALL_71, L = LONG_71, Z = LOOSE_71, Q = KEEP_71, K = BACK_71, /** the underside of the quiet end's floor */ roof = Y71.last + 50;
   // (beat 4's ground ran on under 5 to 7: it is cut where 4b comes in)
   seven[3].floors = seven[3].floors!.map((f) => (f.x1 === SEVEN.seven.crack[0] ? { ...f, x1: CUT } : f));
@@ -112,7 +118,7 @@ export function build71(s: Setting, from: Start71 = 'foot'): DirectLayout {
       {
         name: 'J down on to it, and run', x0: JX, x1: EX, flags: [{ x: JX + L.flag, floor: G }],
         floors: [
-          stone(JX, JX + L.tiles[0], G), stone(JX + L.tiles[0], JX + L.tiles[2], G + L.step), stone(JX + L.tiles[2], EX, G), ...L.hops.map((x) => stone(JX + x - 20, JX + x + 20, G - 56, 56)),
+          stone(JX, JX + L.tiles[0], G), stone(JX + L.tiles[0], JX + L.tiles[2], G + L.step), stone(JX + L.tiles[2], EX, G), ...L.hops.map((x) => stone(JX + x - 20, JX + x + 20, G - LOW_71, LOW_71)),
           stone(JX + L.gate - 18, JX + L.gate + 18, G - L.tall - 420, 420),
         ],
         cracks: [0, 1].map((k) => ({ x0: JX + L.tiles[k], x1: JX + L.tiles[k + 1], y: G, lands: G + L.step, home: { x: JX + L.face, y: G } })), faces: [longFace],

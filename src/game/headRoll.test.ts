@@ -67,20 +67,27 @@ test('IT KEEPS HIS LEAN FOR THE NEXT FLOOR: never the one it is on; its eyes go 
   });
 });
 
-test('THE BAR: the head goes under, he hops it, with a quarter of a second to spare; he who does not is off it, no heart, and up again in under two seconds', () => {
+/** he has met one already */
+const knows = (k: HeadPiece) => { (k as unknown as { shown: boolean }).shown = true; };
+test('THE CLUB: the head goes under; he ducks under it, or hops, with a quarter of a second to spare, and it swings away; the first he ever meets he ducks by himself, no thumb on it; he who does neither at the next is off it, no heart, and up again in under two seconds', () => {
   for (const s of BOTH) onToy(s, () => {
-    let ok = 0; for (let at = 0; at < 24; at++) { const q = play(); q.put(4, 60); q.go(1.4, {}, undefined); const z = play(); z.put(4, 60); for (let i = 0; i < 42; i++) z.r.frame({ press: i === at, jump: i >= at && i < at + 9 }); if (z.did('over') === 1 && z.did('bar') === 0) ok++; if (at === 0) assert.equal(q.did('bar'), 1); }
+    let ok = 0; for (let at = 0; at < 24; at++) { const q = play(); knows(q.k); q.put(4, 60); q.go(1.4, {}, undefined); const z = play(); knows(z.k); z.put(4, 60); for (let i = 0; i < 42; i++) z.r.frame({ press: i === at, jump: i >= at && i < at + 9 }); if (z.did('over') === 1 && z.did('bar') === 0) ok++; if (at === 0) assert.equal(q.did('bar'), 1); }
     assert.ok(ok / 30 >= 0.25, `${s}: the hop may begin in ${(ok / 30).toFixed(2)} s`); console.log(`    ${s}: the hop over a bar may begin in a window of ${(ok / 30).toFixed(2)} s`);
-    for (const pad of [{}, { left: true }, { right: true, jump: true, press: true }] as Pad[]) { const q = play(), hp = q.r.p.hp; q.put(4, 110); let t = 0; while (q.did('bar') === 0 && t < 2) { q.r.frame({}); t += 1 / 30; } const x = q.b().x; t = 0; while (q.k.on !== 'on' && t < 5) { q.r.frame(pad); t += 1 / 30; } assert.ok(Math.abs(q.b().x - x) < 30, `it waits for him: ${Math.round(q.b().x - x)} px on`); assert.ok(t < 2 && q.r.p.hp === hp, `${t.toFixed(1)} s`); q.go(1); assert.equal(q.did('bar'), 1, 'not twice'); }
+    for (const pad of [{}, { left: true }, { right: true, jump: true, press: true }] as Pad[]) { const q = play(), hp = q.r.p.hp; knows(q.k); q.put(4, 110); let t = 0; while (q.did('bar') === 0 && t < 2) { q.r.frame({}); t += 1 / 30; } const x = q.b().x; t = 0; while (q.k.on !== 'on' && t < 5) { q.r.frame(pad); t += 1 / 30; } assert.ok(Math.abs(q.b().x - x) < 30, `it waits for him: ${Math.round(q.b().x - x)} px on`); assert.ok(t < 2 && q.r.p.hp === hp, `${t.toFixed(1)} s`); q.go(1); assert.equal(q.did('bar'), 1, 'not twice'); }
+    // (thumb down: under it, from half a second before it on; let go before it is there, it has him)
+    for (const [upto, off] of [[40, 0], [10, 1]] as const) { const q = play(); knows(q.k); q.put(4, 60); for (let i = 0; i < 45; i++) q.r.frame({ down: i < upto }); assert.equal(q.did('bar'), off, `${s}: down for ${upto} frames`); if (!off) assert.equal(q.did('over'), 1); }
+    // (the first: he ducks by himself, and is under it; the second has him)
+    const q = play(); q.put(4, 60); let low = 0; for (let i = 0; i < 45; i++) { q.r.frame({}); low += Number(q.r.p.ducking); } assert.ok(low > 5 && q.did('bar') === 0 && q.did('over') === 1, `${s}: low for ${low} frames`); q.put(7, 60); q.go(1.5); assert.equal(q.did('bar'), 1);
   });
 });
 
-test('EVERYBODY GETS DOWN: who reads the next floor, who leans at the last moment, a first-time child, and who never leans again; who leans early is quickest', () => {
+test('EVERYBODY GETS DOWN: who reads the next floor, who leans at the last moment, a first-time child; who leans early is quickest. WHO NEVER LEANS AGAIN does not: it comes down one floor and waits there for a word, for ever; one lean, and it goes that way', () => {
   for (const s of BOTH) {
-    const [sure, late, child, never] = (['sure', 'late', 'child', 'never'] as const).map((w) => [1, 2, 3].map((seed) => ride(w, s, { seed, bars: seed === 3 ? 0 : 1 })));
-    for (const [n, L] of Object.entries({ sure, late, child, never })) for (const q of L) assert.ok(q.down && q.t < 90 && q.feet < 3 && q.aside < 10, `${s} ${n}: ${q.down} ${q.t.toFixed(0)} s, feet ${q.feet.toFixed(1)}, aside ${q.aside.toFixed(1)}`);
-    assert.ok(sure[0].t < late[0].t - 3 && late[0].t < never[0].t - 10 && sure[0].bumps === 0);
-    console.log(`    ${s}: ${Object.entries({ sure, late, child, never }).map(([n, L]) => `${n} ${L.map((q) => `${q.t.toFixed(0)} s`).join('/')} (wrong ends ${L.map((q) => q.bumps).join('/')})`).join(', ')}`);
+    const [sure, late, child] = (['sure', 'late', 'child'] as const).map((w) => [1, 2, 3].map((seed) => ride(w, s, { seed, bars: seed === 3 ? 0 : 1 })));
+    for (const [n, L] of Object.entries({ sure, late, child })) for (const q of L) assert.ok(q.down && q.t < 90 && q.feet < 3 && q.aside < 10, `${s} ${n}: ${q.down} ${q.t.toFixed(0)} s, feet ${q.feet.toFixed(1)}, aside ${q.aside.toFixed(1)}`);
+    assert.ok(sure[0].t < late[0].t - 3 && sure[0].bumps === 0);
+    onToy(s, () => { for (const way of [1, -1] as const) { const q = play(); q.go(0.2); q.go(0.1, way > 0 ? { right: true } : { left: true }); q.go(60); assert.equal(q.b().k, 1, `${s}: a minute with no thumb: floor ${q.b().k + 1}`); assert.ok(q.b().asks && q.b().vx === 0 && q.k.on === 'on'); const x = q.b().x; q.go(1.2, way > 0 ? { right: true } : { left: true }); assert.ok((q.b().x - x) * way > 40, 'and at a word it goes'); } });
+    console.log(`    ${s}: ${Object.entries({ sure, late, child }).map(([n, L]) => `${n} ${L.map((q) => `${q.t.toFixed(0)} s`).join('/')} (wrong ends ${L.map((q) => q.bumps).join('/')})`).join(', ')}`);
   }
 });
 
