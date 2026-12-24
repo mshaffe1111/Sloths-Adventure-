@@ -108,22 +108,30 @@ export function drawOwnShadow(ctx: CanvasRenderingContext2D, T: Treetops, x: num
   layShadow(ctx, T, x, (18 + 42 * k) * (0.55 + 0.75 * open), (u) => 4 + (7 + 13 * k) * Math.sqrt(Math.max(0, 1 - u * u)));
   ctx.globalAlpha = g;
 }
-/** THE SECOND SHADOW on the leaves at x, she `high` px over them: broad wings while he should hold, a dart when he should let go; a pale rim of moonlight round it */
-export function drawBigShadow(ctx: CanvasRenderingContext2D, T: Treetops, x: number, high: number, held: boolean, open: number, t: number): void {
-  const k = Math.max(0.6, 1 - high / 1100), w = (46 + 138 * open) * k * (1 + (held ? 0.05 * Math.sin(t * 5) : 0)), g = ctx.globalAlpha;
-  // (two wings to a side, a notch between them, and her body)
-  const deep = (u: number) => { const q = Math.abs(u); return k * (q < 0.13 ? 34 + 40 * open - 60 * q : (16 + 48 * open * Math.pow(Math.abs(Math.sin((q - 0.13) * 5.4)), 0.8)) * (1 - q * 0.55)); };
-  ctx.fillStyle = '#c5d6e8'; ctx.globalAlpha = g * 0.35; layShadow(ctx, T, x, w + 6, (u) => deep(u) + 6);
-  ctx.fillStyle = '#03050a'; ctx.globalAlpha = g * 0.86; layShadow(ctx, T, x, w, deep);
-  ctx.globalAlpha = g;
+/** THE SECOND SHADOW on the leaves at x, `high` px under the one who throws it. ONE WHOLE SHAPE, never bent to the leaves (the lead and W8-PITCH-2, 12-24: bent it read as a crack): two wings,
+ *  spread along the slope and tilted with it as a whole while he should hold; folded, a slim dart with its head down the slope when he should let go. Its edge is moonlit, and once in a while
+ *  the wings beat, so the eye knows it lives. Where the leaves lie under the picture it lies flat on the mist along the picture's foot: it is never out of sight */
+export function drawBigShadow(ctx: CanvasRenderingContext2D, T: Treetops, x: number, high: number, open: number, t: number, v: View): void {
+  const R = 95, a = T.at(x - R), b = T.at(x + R), lean = Math.max(-1.05, Math.min(1.05, Math.atan2(b - a, 2 * R))), on = (T.at(x) * 2 + a + b) / 4 + 50 * Math.cos(lean), foot = v.y + v.h - 50, tilt = lean * Math.max(0, 1 - Math.max(0, on - foot) / 90), k = Math.max(0.78, 1 - high / 2200);
+  const q = (t % 2.4) / 0.6, beat = q < 1 ? Math.sin(q * Math.PI) ** 2 : 0, o = 0.2 + 0.8 * open * (1 - 0.45 * beat), shut = 1 - open, down = lean >= 0 ? 1 : -1;
+  ctx.save();
+  // (in on the leaves, not out over the air beside them)
+  ctx.translate(x - Math.sin(tilt) * 50, Math.min(on, foot));
+  ctx.rotate(tilt + down * shut * (Math.PI / 2)); ctx.scale(k * 0.95, k * (0.86 + 0.45 * shut)); ctx.lineJoin = 'round';
+  wings(ctx, o);
+  const g = ctx.globalAlpha;
+  ctx.globalAlpha = g * 0.22; ctx.strokeStyle = '#a9c4de'; ctx.lineWidth = 16; ctx.stroke();
+  ctx.globalAlpha = g * 0.84; ctx.fillStyle = '#020407'; ctx.fill(); ctx.globalAlpha = g * 0.95;
+  ctx.strokeStyle = '#9db6cf'; ctx.lineWidth = 4; ctx.stroke();
+  // (its body, and the line where the wings meet it)
+  ctx.beginPath(); ctx.ellipse(0, 2, 9, 48, 0, 0, 7); ctx.fillStyle = '#0d141d'; ctx.fill();
+  ctx.restore();
 }
-/** her wings, seen from above: `flat` how squashed on the leaves */
-function bigShape(ctx: CanvasRenderingContext2D, open: number, beat: number, flat: number): void {
-  ctx.scale(1, flat); ctx.fillStyle = 'rgba(4, 6, 12, 0.82)'; ctx.strokeStyle = 'rgba(190, 212, 235, 0.5)'; ctx.lineWidth = 3;
-  const w = 150 * open * (1 + beat);
+/** the outline of the big one's wings, its head up the page; folding, the hind ones slip in behind the others */
+function wings(ctx: CanvasRenderingContext2D, open: number): void {
+  const w = 150 * open, h = Math.max(0, (open - 0.36) / 0.64);
   ctx.beginPath(); ctx.moveTo(0, -44);
-  for (const s of [1, -1]) { if (s < 0) ctx.moveTo(0, -44); ctx.bezierCurveTo(s * w * 0.4, -92, s * w * 1.05, -88, s * w, -30); ctx.bezierCurveTo(s * w * 0.9, 6, s * w * 0.55, 8, s * w * 0.42, 14); ctx.bezierCurveTo(s * w * 0.75, 36, s * w * 0.45, 84, s * (6 + w * 0.12), 52); ctx.lineTo(0, 34); }
-  ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.ellipse(0, 0, 13, 52, 0, 0, 7); ctx.fill();
+  for (const s of [1, -1]) { if (s < 0) ctx.moveTo(0, -44); ctx.bezierCurveTo(s * w * 0.4, -92, s * w * 1.05, -88, s * w, -30); ctx.bezierCurveTo(s * w * 0.9, 6, s * w * 0.55, 8, s * w * 0.42, 14); ctx.bezierCurveTo(s * w * (0.3 + 0.45 * h), 30 + 6 * h, s * w * (0.12 + 0.33 * h), 46 + 38 * h, s * (2 + 4 * h + w * 0.12 * h), 52); ctx.lineTo(0, 52 - 18 * h); }
 }
 /** a great trunk behind the last bed, the moon full on it: both their shadows fall there */
 export function drawMoonStone(ctx: CanvasRenderingContext2D, x: number, y: number, v: View): void {
@@ -131,15 +139,23 @@ export function drawMoonStone(ctx: CanvasRenderingContext2D, x: number, y: numbe
   const top = Math.min(y - 900, v.y - 40);
   for (const [col, a, b, c] of [['#3a4a5a', 232, 168, 196], ['#5a6e82', 176, 120, 142], ['#74899d', 130, 82, 100]] as const) { ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(x - a, y + 60); ctx.quadraticCurveTo(x - b, y - 120, x - c, y - 420); ctx.lineTo(x - c, top); ctx.lineTo(x + c, top); ctx.lineTo(x + c, y - 420); ctx.quadraticCurveTo(x + b, y - 120, x + a, y + 60); ctx.fill(); }
 }
-/** the end, on the trunk: his own small shadow, and `since` s after he came down the other hangs itself up beside it, upside down; then it is gone */
+/** the end, on the trunk: his own small shadow, and `since` s after he came down the other hangs itself up beside it, upside down. Hardly there: ONLY ITS EDGE CATCHES THE MOON, ONCE, running
+ *  down it from foot to head, and then it is gone (the lead, 12-24: a black shape read as a moth cut out) */
 export function drawHanging(ctx: CanvasRenderingContext2D, x: number, y: number, since: number): void {
-  const H = HANG, u = Math.max(0, Math.min(1, (since - H.from) / H.up)), a = u * (1 - Math.max(0, Math.min(1, (since - H.till) / H.gone)));
+  const H = HANG, k = (from: number, over: number) => { const u = Math.max(0, Math.min(1, (since - from) / over)); return u * u * (3 - 2 * u); }, folds = k(H.from, H.up), there = folds * (1 - k(H.till, H.gone));
   ctx.save(); ctx.fillStyle = 'rgba(12, 18, 26, 0.55)';
   ctx.beginPath(); ctx.ellipse(x - 34, y - 62, 24, 36, 0, 0, 7); ctx.fill(); ctx.beginPath(); ctx.arc(x - 30, y - 106, 21, 0, 7); ctx.fill();
-  if (a > 0) { ctx.globalAlpha *= a; ctx.translate(x + 66, y - 230 - 90 * (1 - u) * (1 - u)); ctx.rotate(Math.PI); ctx.scale(0.95, 1); bigShape(ctx, 0.36 + 0.64 * (1 - u), 0, 1.15); }
+  if (there > 0) {
+    ctx.translate(x + 66, y - 230 - 90 * (1 - folds) * (1 - folds)); ctx.rotate(Math.PI); ctx.scale(0.95, 1.15);
+    wings(ctx, 0.36 + 0.64 * (1 - folds)); ctx.globalAlpha *= there; ctx.fillStyle = 'rgba(20, 30, 44, 0.2)'; ctx.fill();
+    // (the light on its edge: a short bright stretch of it, going down)
+    const at = 110 - 230 * Math.max(0, Math.min(1, (since - H.glint) / H.runs)), g = ctx.createLinearGradient(0, at + 46, 0, at - 46);
+    g.addColorStop(0, 'rgba(226, 240, 255, 0)'); g.addColorStop(0.5, 'rgba(236, 246, 255, 1)'); g.addColorStop(1, 'rgba(226, 240, 255, 0)');
+    ctx.strokeStyle = g; ctx.lineWidth = 3.2; ctx.lineJoin = 'round'; ctx.stroke();
+  }
   ctx.restore();
 }
-export const HANG = { from: 0.9, up: 0.7, till: 3.4, gone: 0.5, ends: 4.6 } as const;
+export const HANG = { from: 0.9, up: 0.7, glint: 1.5, runs: 1.6, till: 3.4, gone: 0.5, ends: 5 } as const;
 /** A LIT WINDOW in a tree behind the highest crown, somebody walking up and down in it: eleven steps, a turn, eleven back. Seen from the wave before, and only from high up: `on` px along
  *  from that wave's crown he is `high` px over it. It is what a high swoop is for */
 export function drawWindow(ctx: CanvasRenderingContext2D, c: Crest, on: number, high: number, t: number): void {

@@ -63,6 +63,25 @@ test('gently down on a crown is on it, its very edge too: he rolls in, and no tr
   assert.ok(q.lost === 0 && q.crest === 1 && q.f.mode === 'perch' && q.f.x >= c.x - c.flat[0], `lost ${q.lost}, crest ${q.crest}, ${q.f.mode} ${(q.f.x - c.x).toFixed(0)}`);
 });
 
+test('the last bed missed, his thumb is not empty for long: thrown back he may let go again within a second and a half of his leap', () => {
+  const q = new SwoopPiece(WHOLE), n = q.crests.length - 1, L = q.crests[n], bed = bedsOn(L).reduce((a, b) => (b[1] - b[0] > a[1] - a[0] ? b : a));
+  // (he comes down too hard on it, and is thrown back)
+  const host = hostAt(), run = (held: boolean, until: () => boolean) => { let t = 0; if (held) q.thumb.down(1); else q.thumb.up(1); while (t < 9 && !until()) { host.t += DT; q.step(DT, host); t += DT; } return t; };
+  q.crest = n - 1; q.step(DT, host); Object.assign(q.f, { mode: 'dive', x: L.x, y: L.y - 200, vx: 100, vy: 900 }); run(false, () => q.lost === 1); run(false, () => q.f.mode === 'perch');
+  assert.equal(q.crest, n - 1);
+  const leapt = run(true, () => q.f.x + 60 > L.x + bed[0]); run(false, () => q.f.vy > 420); run(true, () => q.f.mode === 'perch' || q.lost > 1);
+  assert.ok(leapt <= 1.5, `${leapt.toFixed(2)} s of sailing`); assert.ok(q.lost === 1 && q.crest === n, `down on the bed: lost ${q.lost}, crest ${q.crest}`);
+});
+
+test('thrown back with the thumb still down he stands: it must lift before it means anything (every World 8 toy keeps this)', () => {
+  const q = new SwoopPiece(SIX), host = hostAt(); q.thumb.down(1);
+  while (host.t < 20 && q.lost === 0) { q.step(DT, host); host.t += DT; }
+  while (host.t < 30 && q.f.mode !== 'perch') { q.step(DT, host); host.t += DT; }
+  const x = q.f.x; for (let k = 0; k < 90; k++) { q.step(DT, host); host.t += DT; }
+  assert.ok(q.f.mode === 'perch' && q.f.x === x && q.lost === 1, `${q.f.mode}, ${(q.f.x - x).toFixed(0)} px on`);
+  q.thumb.up(1); q.step(DT, host); q.thumb.down(2); q.step(DT, host); assert.equal(q.f.mode, 'rise');
+});
+
 test('a tenth of a second costs a little: on every wave he may open for nearly a quarter of a second and more, wherever he let go', () => {
   SIX.waves.forEach((_, i) => { for (const fold of [-10, 30, 60, 100, 140]) { const w = windowOf(SIX, i, fold); assert.ok(w.last - w.first >= 0.19, `wave ${i + 1}, folded ${fold} px past the edge: ${(w.last - w.first).toFixed(2)} s`); } });
 });

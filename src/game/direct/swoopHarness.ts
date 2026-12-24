@@ -30,7 +30,7 @@ const WHOLE: readonly Wave[] = [
   // the second shadow: a long one, two short ones
   { air: 590, deep: 620, up: 10, crown: { flat: [70, 50] } }, { air: 390, deep: 370, up: -50, crown: { flat: [44, 60] } }, { air: 400, deep: 350, up: -40, crown: { flat: [60, 48] } },
   // the longest fall, one low bough, nine asleep, room for one
-  { air: 450, deep: 460, up: -640, crown: { flat: [200, 390], land: true, sleepers: [-172, -124, -76, 128, 174, 220, 266, 312, 358] } },
+  { air: 145, deep: 30, up: -600, crown: { flat: [150, 436], land: true, sleepers: [-124, -76, 128, 174, 220, 266, 312, 358, 404] } },
 ];
 const ROWS: Readonly<Record<SwoopWay, readonly Wave[]>> = { whole: WHOLE, six: SIX, on: [SIX, SIX, SIX, SIX].flat(), land: [FAMILY, HIGH, { ...FAMILY, air: 520, deep: 520, up: -40 }] };
 export const swoopRow = (what: SwoopWay = 'six'): SwoopRow => ({ x: X, y: Y, waves: ROWS[what], ...(what === 'whole' ? { shadow: 9, hill: 60 } : {}) });

@@ -46,9 +46,11 @@ export const SWOOP = {
   bump: 430,
   /** set down, he comes the last of it this fast (px/s) */
   down: 150,
+  /** and from high over the last bed so much faster for each px that is still under him (1/s): quick down, and gentle at the end */
+  sinks: 1.2,
   /** OPENED TOO EARLY HE IS NOT THROWN BACK (the lead's ruling, 12-24): he drifts into the hill's near side and slides up over it at this pace along the leaves (px/s), and stands on it this far in
    *  from its edge (px), his speed gone. Only after a real dive, at least this deep (px, a third of a second): who holds on, or only taps, is thrown back (with taps of 0.2 s let through, one steady beat crossed the whole level) */
-  climb: 150,
+  climb: 340,
   inside: 18,
   dared: 115,
 } as const;
@@ -126,7 +128,7 @@ export function swoopStep(f: Flight, held: boolean, T: Treetops, dt: number, out
     if (f.vy >= S.sink * 0.5) { f.mode = 'glide'; out.push({ what: 'top', v: 0 }); }
   } else if (f.mode === 'settle') {
     // (set down where he opened: he does not sail on over the bed he meant)
-    f.vy = Math.max(S.down, f.vy - S.stop * kind * kind * dt);
+    f.vy = Math.max(S.down + S.sinks * Math.max(0, T.at(f.x) - f.y - 40), f.vy - S.stop * kind * kind * dt);
     f.vx += (S.across * (T.last?.(f.x) ? 0.12 : 0.3) - f.vx) * Math.min(1, 6 * dt);
     if (!T.crown(f.x)) f.mode = 'glide';
   } else if (f.mode === 'glide') {
@@ -136,7 +138,7 @@ export function swoopStep(f: Flight, held: boolean, T: Treetops, dt: number, out
   f.x += f.vx * dt;
   f.y += f.vy * dt;
   if (f.mode !== 'dive' && T.crown(f.x)) f.dove = 0;
-  const climbs = (v: number) => { f.mode = 'climb'; f.t = 0; f.vx = f.vy = 0; f.y = Math.min(f.y, T.at(f.x) + S.brush); out.push({ what: 'climb', v }); };
+  const climbs = (v: number) => { f.mode = 'climb'; f.t = 0; f.vx = f.vy = 0; f.stale = held; f.y = Math.min(f.y, T.at(f.x) + S.brush); out.push({ what: 'climb', v }); };
   // ── the leaves
   const top = T.at(f.x), deep = f.y - top, steep = T.slope(f.x);
   const into = f.vy - steep * f.vx; // (how fast he goes into them)
@@ -168,12 +170,14 @@ export function swoopStep(f: Flight, held: boolean, T: Treetops, dt: number, out
 
 /** up the near side of the hill, slowly, his feet dragging through the leaves, to a stand just inside its crown */
 function climbOn(f: Flight, held: boolean, T: Treetops, dt: number, out: SwoopEvent[]): void {
-  const S = SWOOP, s = T.slope(f.x), v = S.climb * Math.min(1, 0.3 + f.t * 2), n = Math.hypot(1, s);
+  const S = SWOOP, s = T.slope(f.x), v = S.climb * Math.min(1, 0.45 + f.t * 3), n = Math.hypot(1, s);
   f.vx = v / n; f.vy = (v * s) / n;
+  // (a thumb lifted on the way and set down again is a hop: he leaps the moment he is up)
+  if (!held) f.stale = false;
   f.x += f.vx * dt;
   const deep = f.y - T.at(f.x - f.vx * dt);
   f.y = T.at(f.x) + deep * Math.max(0, 1 - 3 * dt);
-  if (T.crown(f.x) && T.crown(f.x - S.inside)) { Object.assign(f, { y: T.at(f.x), vx: 0, vy: 0, mode: 'perch', t: 0, dove: 0, stale: held }); out.push({ what: 'soft', v: 0 }); }
+  if (T.crown(f.x) && T.crown(f.x - S.inside)) { Object.assign(f, { y: T.at(f.x), vx: 0, vy: 0, mode: 'perch', t: 0, dove: 0, stale: held && f.stale }); out.push({ what: 'soft', v: 0 }); }
 }
 
 /** how round a crown's shoulder is, the n-th of them: 1 a plain wave, more a broader top and a steeper foot. Uneven, as trees are */
@@ -256,10 +260,12 @@ export function swoopFaults(r: SwoopRow): string[] {
   if (r.shadow !== undefined && !r.hill) bad.push('a second shadow, and no hill behind the last bed: he can sail on past it with his thumb down');
   r.waves.forEach((w, i) => {
     const n = `swoop wave ${i + 1}`, to = c[i + 1], was = r.waves[i - 1];
-    if (w.air < 360 || w.air > 640) bad.push(`${n} has ${w.air} px of air between its crowns: 360 to 640`);
+    // (straight down from a crest on to a bed far below there is nothing to swing round in: a cliff may be close)
+    const cliff = w.up <= -300 && !!w.crown?.land;
+    if ((w.air < 360 && !(cliff && w.air >= 140)) || w.air > 640) bad.push(`${n} has ${w.air} px of air between its crowns: 360 to 640`);
     if (was && r.waves[i - 2] && Math.max(w.deep, was.deep, r.waves[i - 2].deep) - Math.min(w.deep, was.deep, r.waves[i - 2].deep) < 60) bad.push(`${n} is the third in a row as deep as the last: one steady beat fits them all`);
     if (w.nest?.length && !((w.basin ?? 0) >= 70)) bad.push(`${n} has sleepers in its dip and no basin of 70 px to sweep across over them`);
-    if (w.deep < 340 || w.deep > 660) bad.push(`${n} is ${w.deep} px deep: 340 to 660`);
+    if (cliff ? w.deep < 0 || w.deep > 660 : w.deep < 340 || w.deep > 660) bad.push(`${n} is ${w.deep} px deep: 340 to 660`);
     if (w.deep < 440 && w.up > -20) bad.push(`${n} is only ${w.deep} px deep: so short a drop gives less back than it cost, and the next crown has to lie 20 px lower or more`);
     if (w.up > most && !c[i].spring) bad.push(`${n} climbs ${w.up} px: over ${most} no drop there gives it back, and no bough throws him`);
     if (c[i].spring && w.up > c[i].spring - 40) bad.push(`${n} climbs ${w.up} px, and the bough throws him ${c[i].spring}: he needs 40 more`);
