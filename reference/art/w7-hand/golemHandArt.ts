@@ -11,20 +11,25 @@ import BURIED from '../assets/w7/hand-buried.json' with { type: 'json' };
 type G = CanvasRenderingContext2D;
 type P = readonly [number, number];
 /** two pictures, so that a level fetches only the hand it shows. A part: in its picture x, y, w, h; its box in the game's px x, y, w, h */
-interface Sheet { url: string; at: Record<string, readonly number[]>; im: HTMLImageElement | null; there: boolean }
+interface Sheet { /** each part cut out once, into a small canvas of its own: the big sheet is never read in a frame */ cuts: Map<string, HTMLCanvasElement>; url: string; at: Record<string, readonly number[]>; im: HTMLImageElement | null; there: boolean }
 export const GOLEM_HAND: Record<'buried' | 'awake', Sheet> = {
-  buried: { url: new URL('../assets/w7/hand-buried.webp', import.meta.url).href, at: BURIED as unknown as Sheet['at'], im: null, there: false },
-  awake: { url: new URL('../assets/w7/hand-awake.webp', import.meta.url).href, at: AWAKE as unknown as Sheet['at'], im: null, there: false },
+  buried: { url: new URL('../assets/w7/hand-buried.webp', import.meta.url).href, at: BURIED as unknown as Sheet['at'], im: null, there: false, cuts: new Map() },
+  awake: { url: new URL('../assets/w7/hand-awake.webp', import.meta.url).href, at: AWAKE as unknown as Sheet['at'], im: null, there: false, cuts: new Map() },
 };
 /** asked by every draw too: whatever let it go, it comes back */
 export function loadGolemHand(which: keyof typeof GOLEM_HAND): boolean {
   const s = GOLEM_HAND[which];
   if (s.im || typeof Image === 'undefined') return s.there;
   const img = (s.im = new Image());
-  trackAtlas(img, s.url, () => { s.there = true; }, () => { s.im = null; }, () => { s.im = null; s.there = false; });
+  trackAtlas(img, s.url, () => { s.there = true; for (const n of Object.keys(s.at)) cutOf(s, n); }, () => { s.im = null; }, () => { s.im = null; s.there = false; s.cuts.clear(); });
   return s.there;
 }
-const put = (g: G, n: string, x: number, y: number, a = 1) => { const S = GOLEM_HAND.buried.at[n] ? GOLEM_HAND.buried : GOLEM_HAND.awake, p = S.at[n], im = S.im; if (!im || a <= 0.01) return; const was = g.globalAlpha; g.globalAlpha = was * a; g.drawImage(im, p[0], p[1], p[2], p[3], x + p[4], y + p[5], p[6], p[7]); g.globalAlpha = was; };
+function cutOf(s: Sheet, n: string): HTMLCanvasElement | null {
+  const had = s.cuts.get(n), p = s.at[n];
+  if (had || !s.im) return had ?? null;
+  const c = document.createElement('canvas'); c.width = p[2]; c.height = p[3]; c.getContext('2d')?.drawImage(s.im, p[0], p[1], p[2], p[3], 0, 0, p[2], p[3]); s.cuts.set(n, c); return c;
+}
+const put = (g: G, n: string, x: number, y: number, a = 1) => { const S = GOLEM_HAND.buried.at[n] ? GOLEM_HAND.buried : GOLEM_HAND.awake, p = S.at[n], c = cutOf(S, n); if (!c || a <= 0.01) return; const was = g.globalAlpha; g.globalAlpha = was * a; g.drawImage(c, x + p[4], y + p[5], p[6], p[7]); g.globalAlpha = was; };
 /** a part hung from (x, y), turned from straight down to (x1, y1) and drawn out from its own length `long` to reach it */
 const hang = (g: G, n: string, [x, y]: P, [x1, y1]: P, long: number) => { g.save(); g.translate(x, y); g.rotate(Math.atan2(x - x1, y1 - y)); g.scale(1, Math.hypot(x1 - x, y1 - y) / long); put(g, n, 0, 0); g.restore(); };
 

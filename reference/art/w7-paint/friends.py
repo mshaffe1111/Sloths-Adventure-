@@ -122,7 +122,19 @@ for n in HEAD:
         elif n == 'elephant': p.st('M-8 -9 C-3 -10 4 -10 8 -9 C9.4 -3 10.6 3 9.6 7.4 L-9.6 7.4 C-10.6 3 -9.4 -3 -8 -9 Z', FUR[n], t=1.03, tall=6, wide=7); [p.st(f'M{x - 2.4} 7 C{x - 2.2} 2.6 {x + 2.2} 2.6 {x + 2.4} 7 Z', PALE, t=1.04, tall=2, wide=2, fall=0, wob=0) for x in (-6, 0, 6)]
         else: p.st(P_, FUR[n], t=1.03, tall=5, wide=6, cuts=[('M2.7 5.4 L2 1', 1.1, 2.), ('M-2.8 5.4 L-2.6 1', 1.1, 2.)])
         wear(p, [(-2, -7, 6)])
+    # (what is seen of it when it gets up and goes: `trunk_` its body from in front, 54 x 44, (0, 0) its middle; `limb_` a leg, 14 thick, hung from (0, 0) 26 down; `knob_` a round of it, 40 across: a cheek, an ear, a back)
+    @part('trunk_' + n, -31, -27, 62, 54)
+    def _(o, n=n): p = Pen(o, 1., seed=713); p.st('M0 -22 C16 -22 27 -12 27 2 C27 15 16 22 0 22 C-16 22 -27 15 -27 2 C-27 -12 -16 -22 0 -22 Z', FUR[n], t=.95, tall=9, wide=14); p.st('M0 -13 C9 -13 15.6 -6 15.6 4 C15.6 13 9 18.6 0 18.6 C-9 18.6 -15.6 13 -15.6 4 C-15.6 -6 -9 -13 0 -13 Z', PALE if n != 'frog' else (206, 208, 142), t=.96, tall=5, wide=8, fall=.25, cuts=[('M-8 6 Q0 9 8 6', 1., 1.6)]); wear(p, [(-20, -14, 8), (18, -16, 7)])
+    @part('limb_' + n, -11, -10, 22, 48)
+    def _(o, n=n): p = Pen(o, 1., seed=715); p.st('M0 -7 C5 -7 7 -4 7 0 L7.6 26 C7.6 31 4 33.4 0 33.4 C-4 33.4 -7.6 31 -7.6 26 L-7 0 C-7 -4 -5 -7 0 -7 Z', FUR[n] if n not in ('owl', 'toucan') else (204, 146, 80), t=.96, tall=6, wide=7, cuts=[('M-6.6 23 Q0 26 6.6 23', 1.1, 1.8)]); wear(p, [(-3, 29, 6)])
+    @part('knob_' + n, -23, -23, 46, 46)
+    def _(o, n=n): p = Pen(o, 1., seed=717); p.st(ov(0, 0, 20, 20), FUR[n], t=.98, tall=9, wide=13); wear(p, [(-8, -12, 7)])
     e = EYES[n][0][2]; part('eye_' + n, -12, -12, 24, 24)(lambda o, e=e: eyeball(o, 0, 0, e, e, 1.7))
+@part('owlBack', -30, -34, 60, 66)  # (its head turned right round: no face, feathers)
+def _(o):
+    p = Pen(o, 1., seed=719); c = FUR['owl']; [p.st(f'M{23 * d} -28 C{22 * d} -20 {23 * d} -10 {22 * d} -3 L{4 * d} -13 C{11 * d} -17 {17 * d} -22 {23 * d} -28 Z', c, t=.9) for d in (-1, 1)]; p.st('M0 -19 C14 -19 24 -9 24 4 C24 18 13 27 0 27 C-13 27 -24 18 -24 4 C-24 -9 -14 -19 0 -19 Z', c, t=.94, tall=9, wide=15)
+    for r, y in enumerate((-9, 0, 9, 18)): [p.ink(f'M{x - 4} {y - 2} Q{x} {y + 3} {x + 4} {y - 2}', 1.4, .7) for x in np.arange(-15 + (r % 2) * 5, 16, 10) if abs(x) < 19 - abs(y - 4) * .35]
+    wear(p, [(-22, -25, 9), (22, -25, 9), (0, -16, 8)])
 part('pupil', -8, -8, 16, 16)(lambda o: (paint(o, smooth(1.12, .9, np.hypot(o.gx, o.gy) / 6), (24, 19, 18)), paint(o, smooth(1.2, .6, np.hypot(o.gx + 2, o.gy + 2.4) / 1.7), (240, 232, 208), .9)))  # (12 across: draw it at half its eye's width)
 # ---------------- the chair: (0, 0) the middle of the seat's top. `chairBack` 66 x 68 over it, `chairSeat` 84 x 16; `chairPlain` the eleventh's back. `column` 44 wide, one course every 60, from the seat down
 def back(o, plain):
@@ -138,6 +150,11 @@ def _(o):
 def _(o):
     paint(o, o.mask('M-21 0 L21 0 L21 60 L-21 60 Z'), LINE)
     for d, s, t in (('M-21 .8 L20.6 .8 C22 10 22 20 21 30 L-20.6 31 C-22 20 -22 10 -21 .8 Z', 751, .96), ('M-20.6 32.4 L3 31.8 L2 59.4 L-21 59.4 C-22 50 -22 40 -20.6 32.4 Z', 753, 1.), ('M4.6 31.8 L20.8 31.4 C22 40 22 50 21 59.4 L3.6 59.4 Z', 755, .9)): m = o.mask(d, .3); carve(o, m, dome(o, m, 7, 9, 1.), tuple(c * t for c in (120, 114, 101)), s, planes=.4, line=1., edge=2.6, soft=.7, **WARM)
+@part('niche', -26, -32, 52, 64)  # (the place in the wall of one that got up and went: (0, 0) its middle)
+def _(o):
+    m = o.mask('M-22 -28 L22 -28 L23 30 L-23 30 Z', .5); r = o.mask('M-17.5 28 L-17.5 -12 C-17 -21 -10 -24 0 -24 C10 -24 17 -21 17.5 -12 L17.5 28 Z', .4); carve(o, m, dome(o, m, 4, 5, .8), tuple(c * .9 for c in WALLC), 759, planes=.5, line=.8, edge=2., soft=.7, **WARM); o.over(lerp(np.array((30, 27, 26.)), np.array((60, 55, 49.)), smooth(-20, 30, o.gy + o.gx * .5)[..., None]), r); paint(o, o.groove('M-17.5 28 L-17.5 -12 C-17 -21 -10 -24 0 -24 C10 -24 17 -21 17.5 -12 L17.5 28', 1.6, .2, False), LINE, .9); paint(o, o.groove('M18.8 26 L18.8 -10', 1., .1), (176, 168, 148), .5)
+@part('leg', -8, -2, 16, 40)  # (a fallen chair's leg: (0, 0) the middle of its top, 36 long)
+def _(o): m = o.mask('M-5 0 L5 0 L4.4 26 L6 35 L-6 35 L-4.4 26 Z', .3); carve(o, m, dome(o, m, 5, 5, .8), (142, 136, 121), 760, planes=.3, line=1.1, edge=2., soft=.6, cuts=[(o.groove('M-4 24 Q0 26 4 24', 1.2, .1), 2.)], **WARM)
 for v, (seed, t, d, chips) in enumerate(((757, 1., None, [(24, 38, 5)]), (1757, .93, 'M24 -14 L15 -8 L17 2 L9 9', [(-24, -38, 4)]), (2763, 1.05, 'M-24 24 L-14 21 L-10 28', []))):  # (three stones for the wall, 48 x 78 in a joint of 50 x 80: mix them, turn them over)
     @part(f'wallStone{v}', -26, -41, 52, 82)
     def _(o, seed=seed, t=t, d=d, chips=chips): m = o.mask('M-22 -39 L22 -39 C24.4 -38 24.4 -36 24.2 -34 L24.2 35 C24.2 38 23 39 21 39 L-21 39 C-23.4 39 -24.2 38 -24.2 35 L-24.2 -34 C-24.4 -37 -24 -38.6 -22 -39 Z', .4, chips); carve(o, m, dome(o, m, 6, 8, 1.), tuple(c * t for c in WALLC), seed, cuts=[(o.groove(d, 1.5, .5), 3.2)] if d else (), planes=.7, line=.8, edge=2.6, soft=.8, **WARM)
