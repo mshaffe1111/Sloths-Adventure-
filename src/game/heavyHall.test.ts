@@ -162,6 +162,54 @@ test('ONE BY ONE out of their way, a pace apart; and whom somebody is brought pa
   k.bring(0, 1700); assert.deepEqual(k.men.map((m) => m.phase), ['awake', 'awake', 'hears', 'asleep']); assert.equal(k.men[0].x, 1700);
 });
 
+/** he falls, and is put back at x: on the ledge he left, or at his flag */
+function fell(q: ReturnType<typeof goer>, x: number) { Object.assign(q.r.p, { x, y: ROOMS.floor, vx: 0, vy: 0, grounded: true }); q.k.respawn((q.r.e as unknown as { pieceHost: Parameters<typeof q.k.respawn>[0] }).pieceHost); q.frame(); }
+/** on through the rooms from where he is, whatever it takes: over the hole, whoever still sleeps knocked on, and out */
+function goesOut(q: ReturnType<typeof goer>, most = 90): number {
+  const R = ROOMS, { men } = q.k.men; let t = 0, j = 0; const x = () => q.r.p.x, H = () => q.k.halls;
+  while (t < most && !(H()[2].through && q.k.halls[2].open)) {
+    const next = H().findIndex((h) => !h.through), door = R.doors[next], want = H()[next].wants, need = men.filter((m) => m.row.comes).slice(0, want).find((m) => m.phase === 'asleep'), to = need && Math.abs(need.x - x()) < 1400 ? need.x - 40 : H()[next].open ? door + 130 : door - 25;
+    if (need && Math.abs(x() - to) < 12) { q.frame({ right: true }); q.frame({ punch: true }); q.wait(() => need.phase === 'awake', 6); t += 5; continue; }
+    const d = Math.abs(to - x()) < 10 ? 0 : to > x() ? 1 : -1, lip = d > 0 ? R.hole[0] - x() : x() - R.hole[1], tile = d > 0 ? R.crack[0] - x() : x() - R.crack[1], deep = q.r.p.grounded && q.r.p.y > R.floor + 20, up = q.r.p.grounded && ((lip < 26 && lip > -6) || (tile < 28 && tile > -4) || deep); if (up) j = 26;
+    q.frame({ right: d > 0, left: d < 0, press: up || j === 13, jump: j-- > 0 }); t += 1 / 30;
+  }
+  return t;
+}
+test('HE FALLS AND IS PUT BACK: who came along is awake and with him, inside their way before a hole, else behind him; the doors he is through stay open; whoever sleeps sleeps on', () => {
+  for (const s of BOTH) onAlong(s, () => {
+    const R = ROOMS, q = goer(undefined, [R.crack as unknown as [number, number]]), { k } = q, m = (i: number) => k.men.men[i], apart = (a: number, b: number) => Math.abs(m(a).x - m(b).x) >= SENTRY.gap - 1; q.wait(() => q.r.p.grounded, 1);
+    // (before he has woken anybody all is as at first; and so it is when he is put back before the first of them)
+    q.knock(0); q.wait(() => m(0).phase === 'awake', 6); fell(q, 160); assert.ok(k.men.men.every((o) => o.phase === 'asleep') && k.halls.every((h) => !h.open));
+    q.knock(0); q.to(R.doors[0] - 25); assert.ok(q.wait(() => k.halls[0].open, 8)); q.to(R.doors[0] + 120); q.wait(() => m(0).x > R.doors[0] + 40, 8); const petals = did(q, 'petal');
+    q.to(R.two - 40); q.frame({ right: true }); q.frame({ punch: true }); q.wait(() => m(1).phase === 'awake', 7); q.to(R.hole[0] - 25);
+    // (a heart: back on the ledge he left. They are in the wall, and come out as he is over)
+    fell(q, R.hole[0] - 30); assert.deepEqual([m(0).phase, m(1).phase, m(2).phase], ['inside', 'inside', 'asleep']); assert.ok(k.halls[0].open && k.halls[0].door.broken && !k.halls[1].open && k.hall === k.halls[1], `${s}: the door behind him is open`);
+    for (let i = 0; i < 45 && !(q.r.p.grounded && q.r.p.x > R.hole[1]); i++) q.frame({ right: true, press: i === 1 || i === 13, jump: i < 26 }); q.to(R.way.x1 + 120); assert.ok(q.wait(() => m(0).phase === 'awake' && m(1).phase === 'awake', 4), `${s}: they come out beyond`); assert.ok(q.wait(() => apart(0, 1), 2), `${m(0).x.toFixed(0)} ${m(1).x.toFixed(0)}`);
+    // (his flag, before the hole he has crossed, before the door he is through, right after a door, on the far ledge)
+    for (const x of [1200, 1000, 620, R.doors[0] + 60, R.hole[1] + 30]) { fell(q, x); assert.ok(k.halls[0].open && k.halls[0].through, `${s}, back at ${x}`); assert.ok([0, 1].every((i) => m(i).phase === 'inside' || (m(i).phase === 'awake' && Math.abs(m(i).x - x) < 330 && m(i).y === R.floor)), `${s}, back at ${x}: ${[0, 1].map((i) => `${m(i).phase} ${m(i).x.toFixed(0)}`)}`); assert.ok(m(0).phase === 'inside' || apart(0, 1)); }
+    // (and from the first of them he goes on, and everything still opens; past the tile a put-back never sets one down on it, or in its sand)
+    fell(q, 1100); q.wait(() => false, 1); assert.ok(goesOut(q) < 90, `${s}: he gets out, at ${q.r.p.x.toFixed(0)}`); assert.equal(did(q, 'petal') >= petals + 2, true); const c = did(q, 'sinks');
+    // (the last door: who holds it stays there)
+    q.wait(() => did(q, 'goodbye') > 0, 5); fell(q, R.doors[2] + 200); assert.ok(k.men.men.every((o) => o.stands && o.phase !== 'asleep') && k.halls[2].open); q.wait(() => false, 3); assert.ok(did(q, 'goodbye') === 1 && did(q, 'sinks') === c);
+  }, true);
+});
+test('HE FALLS ANYWHERE, AT ANY TIME: forty hands that try anything and are put back eight times where they stood on sound floor, or at a flag; nobody is set down on a tile, in the sand, over the hole or on another; and then he gets out', () => {
+  const flags = [220, 900, 1010, 1300, 1720, 1900, 2200, 2400, 2650, 2830, 2960], bad: string[] = [];
+  for (let seed = 1; seed <= 40; seed++) onAlong(seed % 2 ? 'normal' : 'easy', () => {
+    let z = seed * 7717; const rnd = () => (z = (z * 16807) % 2147483647) / 2147483647, R = ROOMS, q = goer(undefined, [R.crack as unknown as [number, number]]); let d = 0, j = 0, far = 160;
+    for (let i = 0; i < 1600; i++) {
+      if (i % 14 === 0) d = rnd() < 0.68 ? 1 : rnd() < 0.6 ? -1 : 0; const press = rnd() < 0.05; if (press) j = 10; q.frame({ right: d > 0, left: d < 0, press, jump: j-- > 0, punch: rnd() < 0.12 }); far = Math.max(far, q.r.p.x);
+      if (i % 200 === 199) {
+        const was = q.k.men.men.map((m) => m.phase === 'awake' || m.phase === 'moss' || m.phase === 'inside' || !!m.pit), F = flags.filter((x) => x < far), at = F[Math.floor(rnd() * F.length)] ?? 220, open = q.k.halls.map((h) => h.through); if (at < 480) continue; fell(q, at); const M = q.k.men.men;
+        M.forEach((m, n) => { if (was[n] && m.phase === 'asleep') bad.push(`seed ${seed}: ${n} sleeps again`); if (m.phase !== 'asleep' && (m.pit || (m.phase !== 'inside' && ((m.x > R.hole[0] - 12 && m.x < R.hole[1] + 12) || (m.x > R.crack[0] - 14 && m.x < R.crack[1] + 14) || m.y !== R.floor)))) bad.push(`seed ${seed}, back at ${at}: ${n} ${m.phase} at ${m.x.toFixed(0)}, ${m.y}`); });
+        open.forEach((o, n) => { if (o !== q.k.halls[n].through) bad.push(`seed ${seed}: door ${n}`); });
+      }
+    }
+    if (!goesOut(q)) return; if (!q.k.halls[2].through) bad.push(`seed ${seed}: never out, at ${q.r.p.x.toFixed(0)}, doors ${q.k.halls.map((h) => `${+h.open}${+h.through}`)}, ${q.k.men.men.map((m) => `${m.phase} ${m.x.toFixed(0)}`)}`);
+  }, true);
+  assert.deepEqual(bad, []);
+});
+
 test('THREE ROOMS, any thumb: twenty hands that try anything for a minute, and nobody is lost: each is asleep, on a floor, in the sand, or in the wall, and Pokey can fetch them', () => {
   for (let seed = 1; seed <= 20; seed++) onAlong(seed % 2 ? 'normal' : 'easy', () => {
     let z = seed * 9173; const rnd = () => (z = (z * 16807) % 2147483647) / 2147483647, q = goer(undefined, [ROOMS.crack as unknown as [number, number]]), { men } = q.k.men; let d = 0, j = 0;

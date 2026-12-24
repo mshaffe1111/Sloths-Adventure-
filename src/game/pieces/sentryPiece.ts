@@ -114,7 +114,15 @@ export class SentryPiece implements StagePiece {
     // he is through: he stops, and looks back, and they are all in the picture
     if (h.through && !h.row.goOn) { if (p.grounded && this.stops()) { p.vx = 0; p.facing = -1; } host.frame({ x0: q.x0 - 10, x1: p.x + 60, y0: p.y - 130, y1: p.y + 60 }); }
   }
-  respawn() { const was = this.men; this.men = new Sentries(this.rows, this.easy); this.petals = []; this.enter(); was.men.forEach((m, i) => { if (m.gift?.got) { const n = this.men.men[i]; n.given = true; } }); this.looks = 0; }
+  respawn(host?: PieceHost) {
+    const p = host?.player; if (!p || p.x < Math.min(...this.rows.map((q) => q.x))) { this.anew(); return; }
+    // (put back somewhere on the way: the doors he is through stay open, and whoever stays at one; every tile is whole; and those who come along are with him)
+    const been = this.halls.map((h) => h.through), at = this.at, bye = this.bye; if (this.halls.length) { this.enter(); been.forEach((b, i) => { if (b) this.halls[i].staysOpen(); }); this.at = at; if (been[at] && this.halls[at].row.goOn) this.men.plate = undefined; else this.comesTo(); }
+    const done = this.halls.find((h, i) => been[i] && !h.row.goOn); this.men.putBack(p.x, p.y, this.floors.length ? this.floors : host.platforms, this.halls.flatMap((h) => h.tiles), (m) => !!done && m.stands && Math.abs(m.x - done.row.door) < 260);
+    this.bye = !!done && bye; this.looks = 0; this.doorT = 0; this.hit = false; for (const f of this.petals) if (!f.got) Object.assign(f, { x: p.x, y: p.y - 90, vy: 0 });
+  }
+  /** all as it was at first */
+  private anew() { const was = this.men; this.men = new Sentries(this.rows, this.easy); this.petals = []; this.enter(); was.men.forEach((m, i) => { if (m.gift?.got) { const n = this.men.men[i]; n.given = true; } }); this.looks = 0; }
 
   /** who is out of the picture and wanted, and on which side: a small round window at that edge shows him: down in the sand; walking on, while he is waited for at the door; and, when
    *  Pokey has stood there three seconds, the one who still sleeps */
