@@ -154,7 +154,10 @@ export class RollerPiece implements StagePiece {
       //  he was put 4 px into the one that lies there, and walked on through it. Right under it he bumps his head)
       const mid = plat.x + s.size / 2, off = p.x - mid, room = s.size / 2 + HALF, foot = r.y + s.size, under = p.y > foot + 1;
       if (E && (r.phase === 'sleep' || r.phase === 'think' || r.phase === 'no') && !p.climbing && !p.hanging && Math.abs(off) < room - 3 && p.y > r.y + 8 && p.y - p.height + 12 < foot) {
-        if (Math.abs(q.off) >= room - 3) { p.x = mid + Math.sign(q.off) * room; if (p.vx * q.off < 0) p.vx = 0; } else if (under && !p.grounded) { p.y = foot + p.height - 12; p.vy = Math.max(p.vy, 0); }
+        if (Math.abs(q.off) >= room - 3) { p.x = mid + Math.sign(q.off) * room; if (p.vx * q.off < 0) p.vx = 0; }
+        // (he came down over its shoulder, his middle past its side: beside it, not in it)
+        else if (Math.abs(off) > s.size / 2 - 6 && !under) { p.x += Math.sign(off) * Math.min(420 * dt, room - Math.abs(off)); if (p.vx * off < 0) p.vx = 0; }
+        else if (under && !p.grounded) { p.y = foot + p.height - 12; p.vy = Math.max(p.vy, 0); }
       }
       q.off = p.x - mid;
       // (between it and the wall that still stands there is no room for him: he was put through the wall. It lifts him on to its back)
