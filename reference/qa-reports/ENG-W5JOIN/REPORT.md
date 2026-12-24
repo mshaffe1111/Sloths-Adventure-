@@ -1,6 +1,8 @@
 # ENG-W5JOIN: one base for every World 5 level
 
-**STATE (12-23, 1:30 AM ET, STOPPED for the night): J7.1 IS OUT: `1e98c9f6942d09bb6448e080625ad0e476ec8283`** (code; later commits on the branch are reports). Release 0.10.20 with 5-5 to 5-9 looked at again. NOT a
+**STATE (12-23, 11:55 PM ET, stopped for the night): 0.10.21 is live's main (#98). The newest join is `824de44d353eccd875ab1b1b5f9226caedddb977`, 0.10.23's cures on World 6's third head: "0.10.23" below says what is proven and what is open. Nothing runs.**
+
+Before that: **STATE (12-23, 1:30 AM ET, STOPPED for the night): J7.1 IS OUT: `1e98c9f6942d09bb6448e080625ad0e476ec8283`** (code; later commits on the branch are reports). Release 0.10.20 with 5-5 to 5-9 looked at again. NOT a
 release, nothing goes to main. What is proven, red and not in it: "J7.1" below. NEXT WORK DAY, when Matt says so (the lead's order): 1. release 0.10.20's candidate into this tip
 (it holds World 5's flag glow, 4f2bc1710), 2. ENG-W5D's b89e3d260 (floorsee, farSky), then DIRECT-57's eb2dc1b1fef39239895dedb1c43a79aff0d2a6f4 (REPORTED: w5RealReachEasy 7 cured, level57.ts only), 3. heroMidRead 5 and 7, each with one line on why its read is safe; then the reds there; the seven test files and the code no stage lays (OLD-PIECES.md); clipcheck, kbdcheck and
 paintcheck; the whole suite on one head; then "To finish release B". A pushed join is never rewritten.
@@ -359,6 +361,32 @@ Before the pictures the head was `d9f4d86501a1b1b388415d2a08f3b6daf543b54f` (ove
 | the test page | 852382d71 | this lane | 417 files of 480, opens on 5-9 with no errors |
 
 Looked at besides: ENG-W6MUD's vines that top out inside wood (5-4, 5-7 Easy, 5-9): climbed on the page with UP held, eleven of eleven end standing on the bough, the vine tucked in under it; no fault.
+
+## 0.10.23, cures of the live game: `824de44d353eccd875ab1b1b5f9226caedddb977` (12-23, not released)
+0.10.21 went live as #98 (main e5ffee51b). On it: World 6's third head 9cbaa5b56 (0.10.22), then six cures, then the number and its What's New (the lead's yes to all five lines).
+| cure | from | here |
+|---|---|---|
+| a boss fight's floor stands clear over the buttons | ENG-STEPFOOT 3d66aa099 | db26d90bb |
+| a thumb put down on a card of words still steers; the slow phone's OK is 44 px | ENG-W6MUD 37cefe3e6, da47568dd | dbbc5e8d8, 0c1fd86ca |
+| the landing help never sets him into a wall | ENG-W6HERD 11eb0efa3 | 17a08cc63 |
+| 7-4's slide ends in daylight | ENG-LIGHT 2ee140597 | 5147024a7 |
+| the words over him in 4-9's tower | DIRECT-64 213193bd9 | 3a03fdc21 |
+| 3-9's bat never pushes him into the gate | DIRECT-68 f4f3bb66c | 36c7ee635 |
+
+Clashes, each settled so both work: engine.ts's import line from physics.ts, twice (pushTo, setInWall, inWall: all kept); drawPopups, World 6's (no words in a travel look; words that keep off a thing) and DIRECT-64's (words seen
+round the spire): both kept, and a thing kept off is taken as far round as its word (`round`, 0 on a flat stage).
+| check | on | result |
+|---|---|---|
+| lock against World 6's 082041f6f | 824de44d3 | 3,264 builds, 102 stages, nothing moved |
+| touched tests, the short ones; every-level tests | 824de44d3 | 204 of 204 files; 94 of 94 |
+| the ten long touched files | 824de44d3 | 9 green; darkBots NOT FINISHED, stopped at 11:55 PM by the clock after some 25 minutes, no red seen |
+| types, generality | 36c7ee635, types 824de44d3 | PASS |
+| build, chunkcheck, artcheck, knowncheck | 3a03fdc21 | PASS |
+| draw check, clip check | 3a03fdc21 (after it: no drawing code, only the bat's push, the number, the text) | 58 of 58; PASS (83 known) |
+| NOT run | | GitHub's whole run, paintcheck, kbdcheck, the bots on the levels |
+
+Open: World 6's final head under it and the checks again; ENG-W6HERD's ledge corner (442a8ea44 has a fault in 2-1, a new hash comes); ENG-STEPFOOT's second half; stepPanelLook losing a jump; the map card (edb231457)
+only on Matt's yes, with a sixth line; then GitHub's run, on the lead's word.
 
 ### After B
 heroMidRead's gate for every file, its three cured; after-B-share-tools.patch; touched.ts learns the tests that go over every level; stageQuality judges laid levels; ENG-BOTS2's four patches (71e2d97ac, w5/j8); ENG-W5D's two tools as files, not a merge, from t-eng-w5d 562aab8399adc41a1a59e879b3920b08f42488bf (tools/perf/floorsee.mjs, tools/perf/floorsee.page.js, tools/engine/heldUp.ts, tools/engine/heldcheck.ts, src/game/heldUp.test.ts; in place of 5f7347fd6 and 49e3056a5); a second row for stageTimeRooms (REL-52); 5-9 room 14: the lily or the door's lip a little nearer (a child went round for up to 87 s, DIRECT-59); What's New: a softer word than "never opens on an empty sky" (READ-2); ENG-BOTS2's bot that turns back in the air there; 5-7: "Warm steam! Open your leaf and ride it." comes back at the three swinging leaves, the steam behind him (the lead).
