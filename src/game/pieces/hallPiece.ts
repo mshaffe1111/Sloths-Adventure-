@@ -11,7 +11,8 @@ import { HUD_BAND } from '../cameraFollow.ts';
 import { sound } from '../audio.ts';
 import { introCardUp } from '../introCard.ts';
 import { comesInAt, eyesOf, HALL, headroom, hisPiece, hisWay, hopOf, left, placeKey, newHall, rideEnds, stepHall, wayAt, wide, type HallEvent, type HallLaid, type HallRun, type Piece } from '../hall.ts';
-import { drawHall, drawPalm, drawPetal, drawSentry, type Petal } from '../hallArt.ts';
+import { browHides } from '../browArt.ts';
+import { drawHall, drawPalm, hallHides, drawPetal, drawSentry, type Petal } from '../hallArt.ts';
 import { Palms } from '../hallPalm.ts';
 
 const fresh = (r: HallLaid): HallLaid => ({ ...r, solid: [...r.solid] });
@@ -335,6 +336,12 @@ export class HallPiece implements StagePiece {
     return !w ? 0 : w.t < T.dark ? w.t / T.dark : w.t < T.dark + T.still ? 1 : Math.max(0, 1 - (w.t - T.dark - T.still) / T.light);
   }
 
+  /** (ENG-LIGHT) behind his hall's stones nothing of the sky is drawn (hallArt.ts hallHides) */
+  hides(v: { x0: number; x1: number; y0: number; y1: number }) {
+    const r = this.rows[this.now], o = this.inBrow ? this.brow!.at : r; if (!o) return null;
+    const own = { x0: v.x0 - o.x, x1: v.x1 - o.x, y0: v.y0 - o.y, y1: v.y1 - o.y }, h = this.inBrow ? browHides(own) : hallHides(r, own);
+    return h && { x0: h.x0 + o.x, x1: h.x1 + o.x, y0: h.y0 + o.y, y1: h.y1 + o.y };
+  }
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
     const v = host.view;
     if (layer === 'screen') {
