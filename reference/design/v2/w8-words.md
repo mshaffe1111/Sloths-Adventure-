@@ -1,11 +1,11 @@
 # World 8: words in the code that no longer fit the picks (SCOUT-W7, Thu 12-24)
 
-Against `w8-picks.md` 3a2ceab7d. **Nothing in the code is changed.** The old words are copied from the code on this branch. New ones are drafts for the lead. Each goes in with its level, never before.
+Against `w8-picks.md` 07b434416 (with the changes of 4:10 PM). **Nothing in the code is changed.** The old words are copied from the code on this branch. New ones are drafts for the lead. Each goes in with its level, never before.
 
 ## Journal (`src/game/pokeyJournal.ts`)
 | | Old | New |
 |---|---|---|
-| 8-1 | Tiptoed past a boa asleep on the branch. I didn't wake him. I know exactly how that feels. | Chased the last of the sun up a tree. It turned out Dot had it. |
+| 8-1 | Tiptoed past a boa asleep on the branch. I didn't wake him. I know exactly how that feels. | Chased the last of the sun up a tree. It waited for me twice. I've never known the sun to do that. |
 | 8-2 | Picked night blooms by firefly light. They only open after dark. I respect a flower that keeps my hours. | Fell asleep on a flower and climbed a mountain. The mountain was me. I'm taller than I thought. |
 | 8-3 | Long swings through the dark. I couldn't see the next vine until I had it. That's faith, or bad planning. | Some monkeys threw me across the night. I've never been so fast. Nobody asked me. |
 | 8-4 | Carried a jar of fireflies through the dark. It kept going dim. The flowers helped. So did not dawdling, for once. | **Not wrong, can stay.** Better: Took some fireflies home to bed and came back in the dark. I was glad I'd left a few flowers. |
@@ -58,8 +58,8 @@ Against `w8-picks.md` 3a2ceab7d. **Nothing in the code is changed.** The old wor
 **Lines on the way and lines when he is hurt (`src/game/wayside.ts`, World 8's block), worst first:**
 | | Today | What must change |
 |---|---|---|
-| **Hurt, 8-6 to 8-9** | Dot: "One branch, then the next. You told me that. I'm telling you." | **Not in 8-9: she is asleep.** There, nobody says anything, or it is one of the words she says in her sleep |
-| **Hurt, 8-1 to 8-5** | Dot: "Ow. Oh, that was you..." and "I'm not counting your scratches..." | **Not in 8-1:** her voice would give the secret away (journey, hole 4) |
+| **Hurt, 8-6 to 8-9** | Dot: "One branch, then the next. You told me that. I'm telling you." | **Not in 8-9: she is asleep.** And there every bubble calls the moths, so nobody else may have one either (journey, hole 4) |
+| **Hurt, 8-1 to 8-5** | Dot: "Ow. Oh, that was you..." and "I'm not counting your scratches..." | **Not in 8-1:** her voice would give the secret away (journey, hole 4b) |
 | 8-7, `near` | Pokey: "I'm climbing slowly so Dot can rest. Turns out I've been training for this my whole life." | The words stay. **The place is wrong:** it is set near the end, and by then she must have fallen silent. To `start` |
 | 8-6, `half` | "Flicker's family blinks on along the branch ahead, one by one." | They went to bed in 8-4. "Flicker's cousins blink on ahead, one by one. The rest are asleep." |
 | 8-8, `near` | Dot: "Those hunters left a net behind, tied shut with a bow. A bow, Pokey. With loops." | The words stay. On one screen "near the end" is nowhere: to `start`, or on the small first tree if there is one |

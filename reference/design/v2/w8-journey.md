@@ -16,7 +16,7 @@
 >
 > **Three of the four are in the last half, and the fourth is built already. World 9 has none of them.** Second choices for 10-6 and 10-8 are in `w10-two.md`, a turning tower among them.
 
-**Against the lead's picks** (`w8-picks.md`, 3a2ceab7d). Those win over everything here. **Read, not played: nothing below has been in a hand.** The first telling, for Matt's old cards, is this file at c04671688; what was ruled there and still holds is said again here. Lines marked *(draft)* are for the lead. The words in the code that no longer fit: `w8-words.md`.
+**Against the lead's picks** (`w8-picks.md`, 07b434416, with the changes of 4:10 PM). Those win over everything here. **Read, not played: nothing below has been in a hand.** The first telling, for Matt's old cards, is this file at c04671688; what was ruled there and still holds is said again here. Lines marked *(draft)* are for the lead. The words in the code that no longer fit: `w8-words.md`.
 
 **THE LAW OF WORLD 8 (ruled 12-23): never frightening while he sleeps. Asleep is the safe place.**
 **The line, never said aloud:** all night somebody stays awake for him. Then he is the one.
@@ -25,8 +25,8 @@
 | | Hour, sky | Who is awake for whom | It ends with | So the next begins with |
 |---|---|---|---|---|
 | *story* | dusk | Dot, three days in the air, wakes him | "Then we should go." | the sun is going too |
-| **8-1** As the Light Goes | last light, `w8sunset` | **Dot,** holding the leaves aside | the light goes out, she drops through. **He yawns, and she catches it from him** *(new)* | a flower to hang on, and heavy eyes |
-| **8-2** Night Blooms | first stars, `w8night` | **Dot,** wings folded, beside him while he dreams | a sneeze wakes him at the door | two huge orange eyes, right there |
+| **8-1** As the Light Goes | last light, `w8sunset` | **Dot,** holding the leaves aside | the light goes out, the leaves fall shut behind him, a small shadow, one feather. Nobody says who | Dot, already sitting by the first flower, **one feather short.** He yawns, and she catches it from him *(new)* |
+| **8-2** Night Blooms | first stars, `w8night` | **Dot,** wings folded, beside him while he dreams | he pulls himself up by his own eyelid, and it opens | two other eyes, huge and orange, right there |
 | **8-3** Long Swings | night, `w8` | **the night monkeys:** it is their daytime | the smallest **lends** him her night light *(hole 2)* | the jar on his arm, half of its lights nodding |
 | **8-4** Lantern Run | deep blue, `w8` | **the seven lights,** as long as they can | they are in bed, and he comes back by the flowers he left | moths, who like a flower too |
 | **8-5** Next Branch | moon high *(hole 7)* | **a moth,** against its will | the real moon, small and far; Dot on his head | the halfway scene |
@@ -34,10 +34,10 @@
 | **8-6** Glide by Moonlight | moonlight, `w8night` | **he, for the first time:** nobody may wake. Far off somebody walks past a window. Above him somebody shows him how | the foot of the wood, not a sound | seven small ones, walking, eyes shut |
 | **8-7** The Tallest Tree | the darkest hour, `w8` | **he,** for seven, who never know; and for an eighth | "I was counting them." Smoke in the north | the same tree, and somebody growls below |
 | **8-8** Night Hunters | before dawn, `w8` | **he,** for those who hunted him. **Then Dot, one last time, for him** | he sleeps; she sits on the rim | *(hole 1)* |
-| **8-9** Monarch's Wood | gray, **a sky we don't have** | **he,** for Dot, and for the one who lent him her light | the light is home; something enormous lands, without a sound | "Good evening, little climber." |
+| **8-9** Monarch's Wood | gray, **a sky we don't have** | **he,** for Dot, and for the one who lent him her light | the light is home; he says good night, and something enormous comes *(hole 4)* | "Good evening, little climber." |
 | **8-10** The Monarch | the last of the dark | **they take turns** | she yawns too | a red morning |
 
-**Four things travel through it.** *The night light:* 8-3, 8-4, carried dark through 8-5 to 8-8, home in 8-9. *The yawn:* his in 8-1, Dot's a second later, the hunters' in 8-8 (it is in the toy), the Monarch's at the very end. *Dot's feet:* see below. *The one above:* a shadow on the moon (8-3), a shadow beside his (8-6), wingbeats (8-8), a torn page and a branch that bends (8-9).
+**Five things travel through it.** *The feather:* it comes down in 8-1, and lies pressed in the Monarch's first page. *The night light:* 8-3, 8-4, carried dark through 8-5 to 8-8, home in 8-9. *The yawn:* his at the first flower of 8-2, Dot's a second later, the hunters' in 8-8 (it is in the toy), the Monarch's at the very end. *Dot's feet:* see below. *The one above:* a shadow on the moon (8-3), a shadow beside his (8-6), wingbeats (8-8), a torn page and a branch that bends (8-9).
 
 ## The holes in the table, worst first
 **1. Nobody hands over the watch.** 8-8 ends with him asleep and her awake. 8-9 begins with her asleep and him walking. Between the two is the sentence the whole world is built on, and today it is a loading screen.
@@ -51,11 +51,15 @@ She wasn't resting. **She was waiting until he was up.** S, one drawing, and it 
 
 **3. 8-10's second round stands on something that is gone.** It is a sleepwalk over the drop, where a thumb only hops him (`w8-boss.md`). No level teaches that any more, and the ruling for 8-10 is that a thumb opens his eyes. **I'd make it 8-2 again:** a bloom on this side, a bloom on hers. Hang, let go, cross on the dream's branches, wake up beside her. As long as he dreams his eyes are shut, so she hangs still and reads. Known to every child, and one piece less to build. In rounds 1 and 3, without a bloom, shutting his eyes only shuts them. *Needs your yes.*
 
-**4. Dot has to be out of 8-1, and nobody sends her.** If she gives tips there, her voice comes from nowhere, or gives the secret away. If she simply drops in at the end, it looks as if she comes back a second time.
-- First second: "I'll look ahead. You just walk." *(draft)* Up and out of the picture. **Then no word from her until the end.** The level teaches itself, or it isn't right. *In the code she speaks up when he is hurt, in 8-1 as in the others: that has to be off there, and in 8-9, where she sleeps* (`w8-words.md`).
-- **She is hurt.** "You're bleeding." is said just before *(built)*. With that wing she holds the leaves.
-- What she holds must be **the roof,** so that the sun gets in. The leaves he walks on open by themselves, in the light. In the picks it can be read both ways.
-- Where the trunk shuts off the sun she is flying round behind it. That is why it takes two seconds.
+**4. In 8-9 a bubble is a thing in the world. So nobody else may have one.** The law is: whoever speaks, everybody comes. Today Dot tips, Flicker chats, and Dot speaks up when he is hurt. One such bubble that calls no moth, and the law is a lie.
+- **All of it off in 8-9.** Only his call, and what she says asleep.
+- **And then the law makes the ending.** The little door is closing. He whispers "Good night." *(draft)* A bubble goes up into the gray, as all of them have. And something enormous lands above, without a sound. **He spoke, and she came.** Her first words are built already: "Good evening, little climber."
+
+**4b. Dot has to be out of 8-1, and nobody sends her.** Now that nobody tells the secret before 8-10, one tip in her voice would spoil ten levels.
+- First second: "I'll look ahead. You just walk." *(draft)* Up and out of the picture, then **not a word from her until 8-2.** The level teaches itself, or it isn't right. *In the code she speaks up when he is hurt, in 8-1 as in the others: that has to be off* (`w8-words.md`).
+- In 8-2 she simply sits there, breathing hard, with a gap in her tail. Nobody asks. Her built line about three days of flying covers it.
+- Where a trunk shuts off the sun she is flying round behind it. That is why it takes two seconds.
+- **The answer comes nine levels later, so help the child remember the question:** when the Monarch reads page one, the feather is stuck to it, and Dot, on his head, looks the other way. One small picture. Without it "she held the light for him" may mean nothing to a child who played 8-1 a week ago.
 
 **5. In 8-4 he runs back, and the world only ever goes on.** Why does he go there at all? Because of them: **it is the lights he takes home, and their tree stands at the end of a side branch.** Show the gate first, shut in by dark, then the way off to the side. The goal says it: "Take the lights home to bed." *(draft)* And **Flicker:** a child will ask why he runs in the dark with a firefly on his strap. He sees his family to bed, flies ahead, and sits on the gate. One small light to run to.
 
@@ -65,24 +69,24 @@ She wasn't resting. **She was waiting until he was up.** S, one drawing, and it 
 
 **7. Two moons in 8-5.** All the night skies we have were painted with a full moon in them. For "that is not the moon" there must be none to see until the last picture: leaves in front of it the whole level, or a sky of its own.
 
-**8. In 8-8 a bump wakes whoever sleeps on that bough, and seven babies sleep in that tree.** They must never wake, and a child will worry. Hang the nest from a liana: it sways and never shakes. And the hunters are after Pokey, never after them.
+**8. In 8-8 the second bump wakes whoever sleeps on that bough, and seven babies sleep in that tree.** They must never wake, and a child will worry. Hang the nest from a liana: it sways and never shakes. And the hunters are after Pokey, never after them.
 
 **9. The shadow on the moon is not in 8-3 any more.** Without it the clue is wrong and she is first seen in 8-6. P2 has it and it plays: a wide shadow crosses, **all eyes shut for a breath, and shut eyes don't catch.** Not longer than your 1.5 s.
 
-**10. Two shadows, two people.** In 8-1 the shadow was Dot. In 8-6 a child will say "Dot!" That is good, if she is plainly sitting on his head, both wings over her own beak so as not to talk. The second shadow then can't be hers. In 8-1 hers is small, at the edge of the patch, and has a tail.
+**10. Two shadows, two people.** In 8-1 the shadow was Dot. In 8-6 a child will say "Dot!" That is good, if she is plainly sitting on his head, both wings over her own beak so as not to talk. The second shadow then can't be hers. In 8-1 hers is small, at the edge of the patch, and has a tail. If the child does think "that was Dot in 8-1!", here, then that is the best place to find it out.
 
 **11. How do the monkeys get to the Monarch's wood?** They wander at night. From the top of one swoop in 8-6: twelve pairs of orange eyes, going the same way as he is. One picture. And in the doorway of 8-9 lie nine, and three places are empty.
 
 **12. The big moths of 8-9 frighten more than they need to.** Let the one that carries a baby back be the one from 8-5's moon. The child knows it. One painting for two levels.
 
 ## Dot, level by level: watch her come down
-She drops through the leaves (8-1) · sits by him, wings folded, while he dreams (8-2) · "I'm resting." "You're hovering." *(built, 8-3)* · walks, for once, inside the light (8-4) · **sits on his head for the last gap, only as a picture** (8-5: the clue "It is sitting." needs it) · "I'm vibrating." *(built)* · both wings over her beak (8-6) · counts, and stops counting (8-7) · the last watch (8-8) · asleep (8-9) · "I'm up. I'm up. Shut your eyes. I've got this one." (8-10, ruled).
+Holds the light, and nobody knows (8-1) · sits by him, a feather short, wings folded, while he dreams (8-2) · "I'm resting." "You're hovering." *(built, 8-3)* · walks, for once, inside the light (8-4) · **sits on his head for the last gap, only as a picture** (8-5: the clue "It is sitting." needs it) · "I'm vibrating." *(built)* · both wings over her beak (8-6) · counts, and stops counting (8-7) · the last watch (8-8) · asleep (8-9) · "I'm up. I'm up. Shut your eyes. I've got this one." (8-10, ruled).
 **Not one step up in it.** If a level has her flying about, cheerful, after 8-5, the thread is broken.
 
 ## The Monarch's nine pages
 | | She reads | From |
 |---|---|---|
-| 8-1 | "She held the light for him. He thought it was the sun." | P3 |
+| 8-1 | "She held the light for him. He thought it was the sun." | P3, **ruled.** The feather is stuck to it |
 | 8-2 | "He asked a tapir to move over. In its own dream." | P2 |
 | 8-3 | "They threw him. He said thank you each time." | P2 |
 | 8-4 | "He let the lights go up to bed. He did not see that one stayed." | new, with hole 2. Without it: "He put the jar down. The lights went up to bed." |
@@ -95,8 +99,9 @@ She drops through the leaves (8-1) · sits by him, wings folded, while he dreams
 They fall three by three on her rounds: somebody carries him (1 to 3), he learns to be gentle (4 to 6), he stays awake for others (7 to 9). P4's "He followed very well." for 8-6 is good, but gives away what nobody was to say a word about.
 
 ## If something has to be cut
-Never: hole 1's five seconds; the roof in 8-1; the light that is lent and comes home; the eighth in 8-7; the empty hollow. First to go: 11, then 12, then the yawn.
+Never: hole 1's five seconds; Dot's silence in 8-1, and the feather; the light that is lent and comes home; the eighth in 8-7; the empty hollow. First to go: 11, then 12, then the yawn.
 
 ## What I am least sure of
 - **The seventh light.** If the child sees it lying there in 8-4 and shouts "there's one left!", is that a spoiled surprise or a better one? I think better: then he knows something Pokey doesn't, for five levels.
-- **8-1 without a word from Dot.** The first level after three without her, and she is silent. It is right for the secret. It may feel cold. The gray one will say.
+- **8-1 without a word from Dot.** The first level after a whole world without her, and she is silent, and now nobody even drops in at the end. It is right for the secret. It may feel cold. The gray one will say.
+- **"Good night."** If the bubble has flown to moths for three minutes, the child will expect a moth, and get her. If it isn't understood, nothing is lost: she lands all the same.
