@@ -3,7 +3,8 @@
  * stage with its picture on it as he left it. He puts his paw on it (walks up and stands still a moment: no button) and is in it. When
  * the picture is done, the row's real stone does what his did: it wobbles for a breath, falls, and is a step from then on. It names no stage.
  */
-import { drawCarvedFrame, drawOnWall, type OnWall } from '../pictures/crossPaint.ts'; // [ENG-W6MUD]
+import { drawCarvedFrame, drawOnWall, loadCross, type OnWall } from '../pictures/crossPaint.ts'; // [ENG-W6MUD]
+import { DIG_SHEET } from '../pictures/digPaint.ts'; // [ENG-W6MUD]
 import { breathNow } from '../faceStone.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import type { Platform } from '../types.ts';
@@ -42,6 +43,7 @@ export class PicturePiece implements StagePiece {
   readonly runs: Array<{ wall: number; run: PictureRun }> = [];
 
   constructor(rows: readonly PictureLaid[]) {
+    if (rows.some((r) => /^(cross|dig)/.test(r.kind))) { loadCross(); if (rows.some((r) => r.kind.startsWith('dig'))) DIG_SHEET.load(); } // [ENG-W6MUD]
     this.walls = rows.map((row) => ({ row, game: PICTURE_KINDS[row.kind].make(row.seed ?? 1, row.stands), done: false, paw: 0, stood: null, stone: 'up', t: 0, vy: 0 }));
   }
 

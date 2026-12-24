@@ -13,3 +13,5 @@ python3 ../w7-paint/atlas.py $P/all ../../../src/assets/w7/carve; cat ../../../s
 mkdir -p $P/cross; [ -n "$ONLY" ] && [ "$ONLY" != cross ] || PARTS=$P/cross python3 cross.py; [ -f $P/cross/boxes.json ] && python3 ../w7-paint/atlas.py $P/cross ../../../src/assets/w7/cross
 # the board of 7-6 (dig.py) into src/assets/w7/dig.webp and .json
 mkdir -p $P/dig; [ -n "$ONLY" ] && [ "$ONLY" != dig ] || PARTS=$P/dig python3 dig.py; [ -f $P/dig/boxes.json ] && python3 ../w7-paint/atlas.py $P/dig ../../../src/assets/w7/dig
+# the hall of 7-6 (hall.py) into src/assets/w7/hall76.webp and .json
+mkdir -p $P/hall; [ -n "$ONLY" ] && [ "$ONLY" != hall ] || PARTS=$P/hall python3 hall.py; [ -f $P/hall/boxes.json ] && python3 ../w7-paint/atlas.py $P/hall ../../../src/assets/w7/hall76

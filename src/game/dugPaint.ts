@@ -1,0 +1,71 @@
+/**
+ * dugPaint — THE HALL HE DUG, IN EARTH AND STONE (ENG-W6MUD; hall76.webp, how it is made: reference/art/w7-carve/hall.py): what pieces/dugHallPiece.ts asks for by name. Earth lies where he did not dig, the
+ * same as on his board; behind what he dug stands the old hall's wall, in the dark; what he can stand on is a course of flat lit stones, everywhere the same. Earth and wall run on by whole squares, so a
+ * hall that changes needs nothing laid anew. In a frame it is stamps alone: no clip, gradient or filter. It knows no rule: which square is rock stays the piece's.
+ */
+import AT from '../assets/w7/hall76.json' with { type: 'json' };
+import { CarvedSheet } from './carvedSheet.ts';
+import { BAY } from './dugHall.ts';
+import type { LumpLook } from './dugLumps.ts';
+
+export const HALL_URL = new URL('../assets/w7/hall76.webp', import.meta.url).href;
+export type HallPart = keyof typeof AT;
+export const HALL = new CarvedSheet<HallPart>(HALL_URL, AT as unknown as Record<HallPart, readonly number[]>, 1);
+type G = CanvasRenderingContext2D;
+interface Box { x0: number; y0: number; x1: number; y1: number }
+/** how many px of the game one picture of it covers before it begins again */
+const RUNS = { earth: [2 * BAY.w, 4 * BAY.h], back: [BAY.w, 2 * BAY.h] } as const;
+
+/** a picture that runs on into itself, over x, y, w, h, counted from the hall's own corner (ox, oy); only what is in the view */
+export function runOn(g: G, n: 'earth' | 'back', x: number, y: number, w: number, h: number, ox: number, oy: number, v: Box) {
+  const p = HALL.part(n); if (!p) return;
+  const [W, H] = RUNS[n], kx = p.c.width / W, ky = p.c.height / H, x0 = Math.max(x, v.x0), y0 = Math.max(y, v.y0), x1 = Math.min(x + w, v.x1), y1 = Math.min(y + h, v.y1);
+  for (let Y = oy + Math.floor((y0 - oy) / H) * H; Y < y1; Y += H) for (let X = ox + Math.floor((x0 - ox) / W) * W; X < x1; X += W) {
+    const a = Math.max(x0, X), b = Math.max(y0, Y), c = Math.min(x1, X + W), d = Math.min(y1, Y + H);
+    if (c > a && d > b) g.drawImage(p.c, (a - X) * kx, (b - Y) * ky, (c - a) * kx, (d - b) * ky, a, b, c - a, d - b);
+  }
+}
+/** a part laid over a box of any size (light, a falling square's rim) */
+export function over(g: G, n: HallPart, x: number, y: number, w: number, h: number, a = 1) {
+  const p = HALL.part(n); if (!p || w <= 0 || h <= 0) return;
+  const was = g.globalAlpha; g.globalAlpha = was * a; g.drawImage(p.c, x, y, w, h); g.globalAlpha = was;
+}
+/** the sides of one open square: `floor` under it, `roof` over it, a wall at its `left` and `right`. A roof first, then the walls, then the floor he stands on, over both */
+export function sides(g: G, X: number, Y: number, open: { floor: boolean; roof: boolean; left: boolean; right: boolean }) {
+  if (open.roof) HALL.put(g, 'under', X, Y);
+  if (open.left) HALL.put(g, 'side', X, Y, true);
+  if (open.right) HALL.put(g, 'side', X + BAY.w, Y);
+  if (open.floor) HALL.put(g, 'lip', X, Y + BAY.h);
+}
+/** the marks of his claws in an open square's roof and walls; bright on the way that leads out */
+export function claws(g: G, X: number, Y: number, at: 'roof' | 'left' | 'right', lit: boolean) {
+  if (at === 'roof') for (const x of [62, 168, 262]) HALL.put(g, lit ? 'clawLit' : 'clawOld', X + x, Y - 20, false, 0.9, lit ? 0.95 : 0.7);
+  else for (const y of [48, 104]) HALL.put(g, lit ? 'markLit' : 'markOld', at === 'left' ? X - 26 : X + BAY.w + 26, Y + y, at === 'left', 0.9, lit ? 0.95 : 0.7);
+}
+/** the wall right behind his carving, from floor to roof */
+export function shutWall(g: G, x: number, y: number, w: number, h: number, v: Box) {
+  const p = HALL.part('shut'); if (!p) return;
+  const k = p.c.height / p.h, wide = (p.w * w) / 30, left = x + (p.x * w) / 30;
+  for (let b = y + h; b > y; b -= p.h) { const top = Math.max(y, b - p.h, v.y0 - 40), foot = Math.min(b, v.y1 + 40); if (foot > top) g.drawImage(p.c, 0, (top - (b - p.h)) * k, p.c.width, (foot - top) * k, left, top, wide, foot - top); }
+}
+export const heap = (g: G, X: number, Y: number, k: number) => HALL.put(g, k % 2 ? 'heap1' : 'heap0', X, Y, k % 4 > 1);
+export const lump = (g: G, look: LumpLook, x: number, y: number) => HALL.put(g, `lump_${look}`, x, y);
+
+/** where the light finds a way through a crust: along it (0..1), how wide; the first four can be seen before he comes (pieces/crustArt.ts) */
+const RENTS: ReadonlyArray<readonly [number, number]> = [[0.11, 5], [0.34, 3.5], [0.67, 6], [0.77, 3.5], [0.23, 7], [0.47, 9], [0.57, 4], [0.89, 7], [0.4, 4]];
+const SLICES = 16;
+/** A THIN CRUST OF EARTH, its left and top at x, y: it sags under him, and light comes through it, more and more, until it goes. `u` how much of its time is gone, `under` how far its light falls below it (px) */
+export function crust(g: G, x: number, y: number, w: number, h: number, u: number, t: number, under = 0): boolean {
+  const c = HALL.part('crust'), l = HALL.part('loose'), r = HALL.part('ray'), o = HALL.part('rent'); if (!c || !l || !r || !o) return false;
+  const was = g.globalAlpha, dip = 2 + 6 * u, bend = (a: number) => 4 * a * (1 - a), X = x + (u ? Math.sin(t * 55) * 1.5 * u : 0), k = c.c.height / c.h, belly = 1 + 0.5 * u;
+  g.drawImage(l.c, X, y + 22, w, Math.max(1, h - 22) * (l.h / 108));
+  for (let i = 0; i < SLICES; i++) { const a = i / SLICES, d = dip * bend(a + 0.5 / SLICES), tall = c.h * (1 + (belly - 1) * bend(a + 0.5 / SLICES)); g.drawImage(c.c, a * c.c.width, 0, c.c.width / SLICES, c.h * k, X + a * w, y + c.y + d, w / SLICES + 0.6, tall); }
+  RENTS.forEach(([a, s], i) => {
+    const v = i < 4 ? 0.12 + 0.88 * u : Math.max(0, (u - 0.12 * (i - 3)) / (1 - 0.12 * (i - 3))); if (v <= 0) return;
+    const m = X + w * a, top = y + 9 + dip * bend(a), size = (s * (0.35 + 1.15 * v)) / 8, wide = s * (4 + 5 * v), long = h + under - (top - y);
+    g.globalAlpha = was * (0.12 + 0.6 * v); g.drawImage(r.c, m - wide / 2, top, wide, long);
+    g.globalAlpha = was * (0.55 + 0.45 * v); g.drawImage(o.c, m + o.x * size, top + 4 + o.y * 0.7, o.w * size, o.h * (0.62 + 0.3 * v));
+  });
+  if (u > 0 && under > 0) for (let i = 0; i < 9; i++) { const q = (t * 1.3 + i * 0.37) % 1; if (q <= u * 1.4) { g.globalAlpha = was * (1 - q * 0.5); g.drawImage(l.c, 40 + i * 30, 60, 14, 12, x + w * (0.08 + ((i * 29) % 84) / 100), y + h + 4 + under * q * q, 9 + (i % 3) * 2, 8); } }
+  g.globalAlpha = was; return true;
+}

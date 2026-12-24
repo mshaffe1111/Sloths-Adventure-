@@ -1,0 +1,98 @@
+"""7-6: THE HALL THAT FALLS WHERE HE DUG (ENG-W6MUD, 12-24). $0. PARTS=<dir> python3 hall.py   In px of the game; a square of the hall is 320 x 140 (dugHall.ts BAY), so earth and wall run on by whole squares.
+Where he did not dig lies the world's own earth (ground/w7.webp), as on his board. In what he dug stands the old hall's back wall, fitted stones in deep shade, one house with the Golem's room. What he can
+stand on is a course of flat lit stones, everywhere the same; a roof is ragged and has roots; a wall is earth cut through."""
+import sys, os
+H = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H + '/../w7-paint', H + '/../w7-court', H]
+import dig as DG
+from dig import *
+F.FN.clear(); part = F.part; W, D = 320, 140
+def split(o, xs, y, h, seed, t=1., c=4., crack=()): [block(o, a, y, b - a, h, seed + k, t * (1, .95, 1.04)[k % 3], k in crack, c) for k, (a, b) in enumerate(zip(xs, xs[1:])) if b > o.x + 12 and a < o.x + o.w - 12]
+def wide(o, draw, seed, m=160):
+    """drawn on a sheet that goes on past both sides, everything three times: so it meets itself"""
+    B = Sheet(-m, o.y, o.w + 2 * m, o.h, seed); [draw(B, dx) for dx in (-W, 0, W)]; a = int((m + o.x) * S); o.rgb, o.a = B.rgb[:, a:a + o.W].copy(), B.a[:, a:a + o.W].copy()
+@part('earth', 0, 0, 480, 420)   # (laid at 640 x 560: one and a half px to one of the game's)
+def _(o): q = cv2.resize(EARTH, (o.W, o.H), interpolation=cv2.INTER_AREA if EARTH.shape[1] > o.W else cv2.INTER_CUBIC); o.rgb[:] = np.clip(lerp(q, lum(q)[..., None] * 255 * np.array((1.12, 1., .86)), .22) * .92, 0, 255); o.a[:] = 1
+@part('back', 0, 0, 320, 280)
+def _(o):
+    def draw(B, dx):
+        if dx == -W: paint(B, np.ones_like(B.a), (12, 12, 14))
+        for i, (y, h, xs) in enumerate(((0, 68, (0, 112, 214)), (68, 76, (52, 150, 268)), (144, 64, (20, 96, 206)), (208, 72, (70, 176, 280)))):
+            e = [*xs, xs[0] + W]
+            for k, (a, b) in enumerate(zip(e, e[1:])):
+                if b + dx > -150 and a + dx < W + 150: block(B, a + dx, y, b - a, h, 7000 + i * 9 + k, (1., .9, .95)[(i + k) % 3], (i, k) in ((0, 1), (2, 0)), 7.)
+    wide(o, draw, 7001); o.rgb = lerp(o.rgb, lum(o.rgb)[..., None] * 255 * np.array((.98, 1.0, 1.04)), .6) * .36; o.a[:] = 1
+@part('lip', 0, -7, 320, 40)
+def _(o):
+    def draw(B, dx): split(B, [dx, dx + 74, dx + 168, dx + 240, dx + W], -.5, 25, 7101, 1.16, 4., (1,))
+    wide(o, draw, 7100); top = o.a * smooth(5.4, 2.6, o.gy); o.over(np.zeros_like(o.rgb) + np.array((214, 204, 176)), top * .72); paint(o, smooth(22, 32, o.gy) * smooth(33, 31, o.gy), (22, 17, 14), .5)
+    for a, w in ((18, 34), (128, 26), (252, 40)): hang(o, [(a + w * u, 1.5) for u in np.linspace(0, 1, 5)], 7110 + a, .42, .8, 3.)
+@part('under', 0, -26, 320, 56)
+def _(o):
+    # (stones of the earth that show from below, and the ends of its roots)
+    r = np.random.default_rng(72); x = 0; k = 0
+    paint(o, smooth(-24, 0, o.gy) * (o.gy < 1 + 2.5 * o.noise(9, 5)), (24, 18, 15), .78)
+    while x < W - 6:
+        w = r.uniform(26, 52); w = min(w, W - x); h = r.uniform(12, 20); m = o.mask([[(x + w / 2 + math.cos(t) * w * .5, -5 + math.sin(t) * h * .5 * (1 + .12 * math.sin(3 * t + k))) for t in np.linspace(0, TAU, 22, False)]], .6); carve(o, m, dome(o, m, 6, 8, 1.), tuple(np.array((104, 100, 88)) * r.uniform(.62, .86)), 7200 + k, planes=1., line=1.2, grain=1., edge=2., soft=.8, **WARM); x += w * .92; k += 1
+    for i, (x, L, w) in enumerate(((36, 20, 3.4), (92, 12, 2.6), (150, 26, 4.), (214, 14, 2.8), (278, 22, 3.6))): g = np.clip(o.groove(f'M{x} -12 Q{x + (-1) ** i * 6} {L * .3} {x + (-1) ** i * 3} {L}', w, .5) * 1.3, 0, 1); paint(o, np.clip(cv2.GaussianBlur(g, (0, 0), .7 * S) * 1.8, 0, 1), (28, 20, 16), .9); o.over(np.array((124, 84, 58.)) * (.8 + .25 * skin(o, 7230 + i)), g)
+@part('side', -8, 0, 44, 140)
+def _(o):
+    # (the air is at its left: cut earth, its stones standing out of it, lit a little)
+    r = np.random.default_rng(73); y = -8; k = 0; paint(o, smooth(30, 0, o.gx) * (o.gx > 1 + 2. * o.noise(9, 7)), (24, 18, 15), .74)
+    while y < D + 4:
+        h = r.uniform(22, 44); w = r.uniform(14, 24); m = o.mask([[(6 + r.uniform(0, 2) + math.cos(t) * w * .5, y + h / 2 + math.sin(t) * h * .5 * (1 + .1 * math.sin(3 * t + k))) for t in np.linspace(0, TAU, 22, False)]], .6); carve(o, m, dome(o, m, 6, 8, 1.), tuple(np.array((112, 107, 94)) * r.uniform(.8, 1.06)), 7300 + k, planes=1., line=1.2, grain=1., edge=2., soft=.8, **WARM); y += h * .93; k += 1
+def claw(o, col, side):
+    for i in (-1, 0, 1):
+        d = f'M{i * 9 - 2} 12 Q{i * 9 + 1} 0 {i * 9 + 4} {-13 - (3 if i == 0 else 0)}' if not side else f'M-12 {i * 9 - 2} Q0 {i * 9 + 1} {12 + (3 if i == 0 else 0)} {i * 9 + 4}'
+        g = o.groove(d, 4.2, .15); paint(o, np.clip(cv2.GaussianBlur(g, (0, 0), .7 * S) * 1.8, 0, 1), (20, 15, 13), .85); paint(o, g, col)
+for n, col in (('Lit', (255, 232, 168)), ('Old', (74, 62, 50))):
+    @part('claw' + n, -20, -20, 40, 40)
+    def _(o, col=col): claw(o, col, False)
+    @part('mark' + n, -20, -20, 40, 40)
+    def _(o, col=col): claw(o, col, True)
+@part('lintel', -62, -10, 124, 52)
+def _(o): shadow(o, o.mask(rr(-52, 0, 104, 30, 3)), 0, 5, 5., .6); split(o, [-54, 54], -6, 30, 7401, 1.12, 5.); [cut(o, rr(a, 23, 27, 13, 3), (104, 99, 88), 7405 + a, 4, 5, line=1.2) for a in (-41, -13, 15)]; hang(o, [(-52, -5), (-30, -6), (-6, -6)], 7411, .5, 1., 3.); hang(o, [(26, 24), (38, 24), (52, 22)], 7413, .5, 1., 2.)
+@part('dawn', 0, 0, 160, 70)   # (light that comes in by the way out: laid over its low hall, from its far end)
+def _(o): paint(o, smooth(0, 160, o.gx) ** 1.4 * (.75 + .25 * smooth(70, 20, np.abs(o.gy - 35) * 2)), (255, 226, 150), .86)
+@part('sun', 0, 0, 80, 70)   # (the hall's light down a shaft: laid over it from its top to its foot, 320 wide)
+def _(o): e = np.abs(o.gx - 40); paint(o, smooth(38, 12, e) * (.62 + .38 * smooth(20, 6, e)), (255, 240, 200), .20)
+@part('pool', 0, -8, 160, 20)   # (and where it lies on the floor)
+def _(o): paint(o, smooth(78, 40, np.abs(o.gx - 80)) * smooth(-7, 0, o.gy) * smooth(11, 3, o.gy), (255, 238, 190), .62)
+@part('shut', -4, 0, 38, 240)
+def _(o): [split(o, [0, 30], y, h, 7501 + i * 3, 1.08, 4., (0,) if i == 2 else ()) for i, (y, h) in enumerate(((0, 52), (52, 68), (120, 58), (178, 62)))]
+for n in (0, 1):
+    @part(f'heap{n}', 0, -8, 320, 152)
+    def _(o, n=n):
+        r = np.random.default_rng(75 + n); paint(o, o.mask('M3 8 L317 8 L320 140 L0 140 Z', 1.), (22, 18, 16))
+        rows = [(96, 44, 5, .78), (46, 52, 4, .9), (0, 50, 3 + n, 1.12)]
+        for j, (y, h, q, t) in enumerate(rows):
+            xs = np.linspace(0, W, q + 1); xs[1:-1] += r.uniform(-20, 20, q - 1)
+            for k, (a, b) in enumerate(zip(xs, xs[1:])):
+                top = y + (0 if j == 2 else r.uniform(-4, 6)); s = r.uniform(-7, 7); P = [(a + 2, top + 1), (b - 2, top + (1 if j == 2 else r.uniform(-2, 4))), (b - 1 + (0 if k == q - 1 else s), y + h), (a + 1 + (0 if k == 0 else -s), y + h + 1)]; m = o.mask([P], .9, [(P[r.integers(4)][0], P[r.integers(2) + 2][1] - 6, r.uniform(4, 8))]); carve(o, m, dome(o, m, 9, 12, 1.), tuple(np.array((116, 111, 98)) * t * r.uniform(.9, 1.06)), 7600 + n * 40 + j * 9 + k, planes=1.2, line=1.4, grain=1.2, edge=3., soft=.9, cuts=[(o.groove(f'M{(a + b) / 2} {y} L{(a + b) / 2 + 8} {y + h * .4} L{(a + b) / 2 - 3} {y + h * .8}', 1.6, .4), 2.8)] if (j + k + n) % 3 == 0 else (), **WARM)
+        o.over(np.zeros_like(o.rgb) + np.array((214, 204, 176)), o.a * smooth(5.4, 2.6, o.gy) * (o.gy > -1) * .66); hang(o, [(40, 1), (60, 0), (84, 1)], 7690 + n, .45, .8, 3.)
+# ---- what fell and lies in his way: 64 wide, 34 high, flat on top (dugLumps.ts LUMP)
+@part('lump_tile', -18, -6, 96, 46)
+def _(o): shadow(o, o.mask('M0 28 L66 28 L70 35 L-4 35 Z'), 0, 2, 3., .5); cut(o, rr(-13, 22, 16, 12, 3), (118, 112, 98), 7701, 4, 5, line=1.4); m = o.mask('M7 .6 L55 .6 L63 33.6 L1 33.6 Z', .6, [(58, 5, 4)]); carve(o, m, dome(o, m, 8, 10, 1.), (150, 142, 122), 7703, planes=1., line=1.6, grain=1.1, edge=3., soft=.8, cuts=[(o.groove('M22 0 L28 12 L20 22 L26 34', 1.8, .3), 3.)], **WARM); o.over(np.zeros_like(o.rgb) + np.array((222, 212, 184)), m * smooth(4.6, 2., o.gy) * .7)
+@part('lump_hat', -18, -6, 100, 46)
+def _(o):
+    shadow(o, o.mask('M-6 28 L72 28 L74 35 L-8 35 Z'), 0, 2, 3., .5); L = lambda d, c, s, **k: cut(o, d, c, s, 5, 6, line=1.6, **k)
+    L(rr(7, 6, 50, 20, 3), (128, 120, 102), 7711, cuts=[(o.groove(f'M{14 + k * 9} 24 L{18 + k * 9} 11 L{22 + k * 9} 24', 1.8, .1, False), 3.) for k in range(4)]); L(rr(-7, 23, 78, 11, 5), (156, 148, 126), 7713); L(rr(2, .6, 60, 9, 4), (166, 158, 136), 7715); o.over(np.zeros_like(o.rgb) + np.array((222, 212, 184)), o.a * smooth(4.4, 2., o.gy) * .7); cut(o, ov(76, 30, 4.4, 4.2), (128, 120, 102), 7717, 3, 3, line=1.3)
+@part('lump_root', -18, -10, 100, 50)
+def _(o):
+    d = 'M2 34 Q4 9 20 8.6 L44 8.6 Q60 9 62 34'; [paint(o, o.mask(ov(x, 33, 15, 5)), (70, 54, 40)) for x in (4, 60)]
+    g = o.groove(d, 17, .25, False); m = np.clip(g, 0, 1) * (o.gy < 34.4); carve(o, m, dome(o, m, 10, 8, 1.), (142, 98, 66), 7721, planes=.4, line=1.7, grain=1.2, edge=2.6, soft=.8, cuts=[(o.groove(q, 1.6, .3), 2.6) for q in ('M6 26 Q10 12 22 11 L38 10', 'M26 6 L42 6 Q56 8 58 24')], **WARM)
+    for q, w in (('M64 18 Q76 14 77 3', 3.4), ('M24 15 Q21 25 27 31', 2.8), ('M40 15 Q45 22 41 29', 2.6)): g = np.clip(o.groove(q, w, .2) * 1.3, 0, 1); paint(o, np.clip(cv2.GaussianBlur(g, (0, 0), .7 * S) * 1.8, 0, 1), (34, 24, 18), .95); paint(o, g, (128, 88, 60))
+# ---- a crust of earth over a hollow: brown, no crack in it like a tile's; laid in slices that bend under him
+@part('crust', 0, -6, 320, 62)
+def _(o):
+    q = cv2.resize(EARTH, None, fx=.9, fy=.9); e = tile(o, q, 1 / S * 1.1, 60, 200); g = lum(e)[..., None]; col = np.array((152, 112, 78)) * (.55 + 1.25 * g); low = 40 + 4 * np.sin(o.gx * .072) + 3 * np.sin(o.gx * .17 + 1); m = smooth(-1.5, 0, o.gy) * smooth(low + 1.5, low, o.gy)
+    paint(o, smooth(-3.5, -2, o.gy) * smooth(low + 4, low + 2.4, o.gy), (34, 23, 17)); o.over(np.clip(col, 0, 235), m); o.over(np.zeros_like(o.rgb) + np.array((198, 156, 110)), m * smooth(9 + 2 * o.noise(6, 3), 5, o.gy) * .85); paint(o, m * smooth(low - 14, low, o.gy), (54, 36, 26), .6)
+@part('loose', 0, 0, 320, 120)
+def _(o):
+    f = 108 + 6 * np.sin(o.gx * TAU / 80) + 4 * np.sin(o.gx * TAU / 32); m = smooth(f + 1.5, f, o.gy); e = tile(o, EARTH, .30, 10, 60); g = lum(e)[..., None]; o.rgb[:] = np.array((104, 80, 60)) * (.34 + .9 * g); o.a = m.astype(np.float32)
+@part('ray', -40, 0, 80, 160)   # (a thread of light through the crust, down into his tunnel; it is made as wide and as long as it is wanted)
+def _(o): w = lerp(7, 34, o.gy / 160); paint(o, smooth(w, w * .3, np.abs(o.gx)) * smooth(160, 30, o.gy), (255, 226, 150), .8)
+@part('rent', -16, -8, 32, 52)
+def _(o): m = o.mask('M-1 -6 L6 6 L4.6 14 L11 42 L-11 42 L-7 12 L-3 5 Z', .8); paint(o, np.clip(cv2.GaussianBlur(m, (0, 0), 2.2 * S) * 1.3, 0, 1), (255, 196, 96), .6); paint(o, m, (255, 240, 190))
+@part('broken', -4, -4, 328, 148)   # (a square that falls: its torn rim)
+def _(o): a = o.mask('M2 2 L318 2 L318 138 L2 138 Z', 1.6); b = nd.binary_erosion(a > .5, iterations=int(6 * S)); g = np.clip(a - cv2.GaussianBlur(b.astype(np.float32), (0, 0), 1.6 * S), 0, 1); paint(o, g, (24, 18, 15), .92)
+if __name__ == '__main__': F.run()
