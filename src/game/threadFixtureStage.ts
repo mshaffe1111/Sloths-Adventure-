@@ -69,7 +69,7 @@ import { PADS_TOY, padsToyLayout, RING_TOY, ringToyLayout, SILK_TOY, silkToyLayo
 import { TROLLEY_TOY, trolleyToyLayout } from './direct/trolleyHarness.ts';
 import { FALL_TOY, fallToyLayout } from './direct/fallHarness.ts'; // ENG-W5T
 import { FACE_TOY, faceToyLayout } from './direct/faceHarness.ts'; // ENG-W7FACE
-import { CRACK_TOY, crackToyLayout } from './direct/crackHarness.ts';
+import { CRACK_TOY, crackToyLayout, WAVE_CRACK_TOY, crackWaveLayout } from './direct/crackHarness.ts';
 import { build71, LEVEL71_TOY } from './direct/level71.ts';
 import { OPEN_DOOR_TOY, openDoorLayout } from './direct/openDoorHarness.ts';
 import { CATCH_TOY, catchToyLayout, LEAN_TOY, leanToyLayout } from './direct/leanHarness.ts'; // ENG-W6HERD
@@ -526,6 +526,7 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   faces: { id: FACE_TOY, layout: faceToyLayout, from: '7-1', cfg: { asides: false } },
   // (ENG-STEPFOOT: 7-1's hardest beats: a cracked tile, a gate that answers late)
   opendoor: { id: OPEN_DOOR_TOY, layout: (s) => openDoorLayout(s), from: '7-1', cfg: { asides: false } },
+  crackwave: { id: WAVE_CRACK_TOY, layout: (s) => crackWaveLayout(s), from: '7-1', cfg: { asides: false } },
   cracks: { id: CRACK_TOY, layout: (s) => crackToyLayout(s), from: '7-1', cfg: { asides: false, travel: 'up' } },
   // (DIRECT-64: 7-1 whole, one road in gray; its door is back over the climb, so it travels up, as 6-4)
   road71: { id: LEVEL71_TOY, layout: (s) => build71(s), from: '7-1', cfg: { asides: false, travel: 'up' }, qa: true },

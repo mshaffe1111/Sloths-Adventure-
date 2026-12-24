@@ -90,3 +90,21 @@ export function crackToyLayout(_s: Setting): DirectLayout {
     }],
   } as DirectLayout;
 }
+
+/** THE LOOSE ROAD (7-1 beat R; the lead's "the tiles go behind him in a wave, and he hears it"): `window.__play('7-98')`. Ten tiles side by side over a gully, the first one's fall sets off the rest;
+ *  the gully leads back to the flag */
+export const WAVE_CRACK_TOY = '7-98';
+export const WAVE = { floor: 900, flag: 160, road: 480, tile: 120, count: 10, deep: 180, ledge: 95, exit: 2300, width: 2460, /** px/s: how fast it comes */ pace: { normal: 320, easy: 300 } } as const;
+export function crackWaveLayout(_s: Setting): DirectLayout {
+  const W = WAVE, F = W.floor, on = W.road + W.tile * W.count, late = (k: number, v: number) => Math.round((k * W.tile * 1000) / v) / 1000;
+  return {
+    width: W.width, height: F + W.deep + 200, spawn: { x: 90, floor: F }, exit: { x: W.exit, floor: F }, gray: true,
+    beats: [{
+      name: 'the loose road', x0: 0, x1: W.width, flags: [{ x: W.flag, floor: F }],
+      floors: [plain(0, W.road, F), plain(0, on, F + W.deep, 40), plain(0, W.road - 250, F + W.ledge), plain(on, W.width, F, W.deep + 40)],
+      cracks: Array.from({ length: W.count }, (_, k): CrackRow => ({
+        x0: W.road + W.tile * k, x1: W.road + W.tile * (k + 1), y: F, lands: F + W.deep, home: { x: W.flag, y: F }, ...(k ? { wave: { of: W.road, after: { normal: late(k, W.pace.normal), easy: late(k, W.pace.easy) } } } : {}),
+      })),
+    }],
+  };
+}

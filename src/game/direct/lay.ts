@@ -95,7 +95,7 @@ import { layChair, layChairWall, type ChairLaid, type ChairWallLaid } from '../p
 import { greatDoorFaults, layGreatDoor, type GreatDoorLaid, type GreatDoorRow } from '../greatDoor.ts';
 import { wholeFaults, type WholeRoom } from '../pieces/wholePiece.ts';
 import { farGrayFaults, type FarGray } from '../pieces/farGrayPiece.ts';
-import { crackFaults, layCrack, type CrackLaid, type CrackRow } from '../crackTile.ts';
+import { crackFaults, layCrack, waveFaults, type CrackLaid, type CrackRow } from '../crackTile.ts';
 import { faceFaults, layFace, type FaceLaid, type FaceRow } from '../faceStone.ts';
 import { rollerFaults, type RollerLaid, type RollerRow } from '../roller.ts'; // (ENG-W6HERD)
 import type { Pool, Waterfall } from '../waterfalls.ts';
@@ -2134,9 +2134,10 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     greatDoors.push(layGreatDoor(b.greatDoor, (q) => { const pl = { id: pid++, ...q } as Platform; platforms.push(pl); return pl; }));
   }
   for (const b of L.beats) for (const c of b.cracks ?? []) {
-    const bad = crackFaults(c, L.beats.flatMap((q) => q.floors ?? []));
+    // (a wave: its first tile's place among the stage's; the tiles of a beat lie there in the beat's own order)
+    const row = b.cracks!, k = row.indexOf(c), base = cracks.length - k, bad = [...crackFaults(c, L.beats.flatMap((q) => q.floors ?? [])), ...(k ? [] : waveFaults(row))];
     if (bad.length) throw new Error(`direct level ${config.id}: beat '${b.name}': ${bad.join('; ')}`);
-    cracks.push(layCrack(c, (q) => { const pl = { id: pid++, ...q } as Platform; platforms.push(pl); return pl; }, faces.map((f) => platforms.find((q) => q.id === f.ask)!)));
+    cracks.push({ ...(c.wave ? { wave: { of: base + row.findIndex((q) => q.x0 === c.wave!.of && Math.abs(q.y - c.y) < 1), after: c.wave.after } } : {}), ...layCrack(c, (q) => { const pl = { id: pid++, ...q } as Platform; platforms.push(pl); return pl; }, faces.map((f) => platforms.find((q) => q.id === f.ask)!)) });
   }
   const made = {
     // (a goal the design sets (LevelConfig.countSet) is asked on Easy as the game asks it, round(goal x 0.6) (goals.ts heldEasyGoal,
