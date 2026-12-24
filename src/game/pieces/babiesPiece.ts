@@ -3,7 +3,7 @@ import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece
 import { drawHeroSloth } from '../vectorArt.ts';
 import { drawBaby, drawMonkey, eyePair } from '../troopArt.ts';
 import { sound } from '../audio.ts';
-import { TROOP, flyStep, hangAt, leanIn, type Fly } from '../troop.ts';
+import { TROOP, flyStep, hangAt, leanIn, openFor, type Fly } from '../troop.ts';
 import { BABIES, MOTHERS, babyThrow, beatFor, comesTo, nearMother, type BabiesRow } from '../babies.ts';
 
 export interface BabyLog { t: number; what: 'hangs' | 'asks' | 'throw' | 'caught' | 'bonk' | 'dropped' | 'holdsOn' | 'down' | 'home'; who: number }
@@ -42,6 +42,7 @@ export class BabiesPiece implements StagePiece {
   private up = [0, 0, 0, 0];
   private bonk = [0, 0, 0, 0];
   private order = 0;
+  private readonly least = { up: 1e9, side: 1e9 };
   private cam = { x: 0, y: 0, t: -9 };
   constructor(readonly row: BabiesRow, private readonly tall: number) {}
 
@@ -120,8 +121,8 @@ export class BabiesPiece implements StagePiece {
     MOTHERS.forEach((_, i) => { this.up[i] += ((i === this.open && (this.asks || this.fly?.to === i) ? 1 : 0) - this.up[i]) * Math.min(1, dt * 14); this.bonk[i] = Math.max(0, this.bonk[i] - dt * 2.5); });
     if (this.his) {
       const high = this.caught >= BABIES.high - 1;
-      BOX.x0 = r.x - 272; BOX.x1 = r.x + 272; BOX.y0 = r.y + (high ? -350 : -190); BOX.y1 = r.y + 205;
-      host.frame(BOX);
+      BOX.x0 = r.x - 272; BOX.x1 = r.x + 272; BOX.y0 = r.y + (high ? -300 : -128); BOX.y1 = r.y + 140;
+      host.frame(openFor(BOX, host.view, this.least));
     }
   }
 

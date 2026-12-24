@@ -8,7 +8,7 @@ import { TROOP, throwAt, flyStep, type Fly } from './troop.ts';
 export interface BabiesRow { /** the bough he hangs from */ x: number; y: number; /** the floor under it */ floor: number; count: number; /** their mother, who waits for the last one, by the way out */ home: number }
 export const BABIES = {
   /** from the bough to his paws; how hard he throws, plain and leaned */
-  arm: { L: 104, v: [745, 930] },
+  arm: { L: 104, v: [600, 860] },
   /** one swing, for the first and the last of them (s); on Easy so much longer */
   T: [1.5, 0.95], easy: 1.25,
   /** the high mothers wake after this many */
@@ -20,7 +20,7 @@ export const BABIES = {
   reach: 60,
 } as const;
 /** the mothers, from the bough's own place: low left, low right, high left, high right */
-export const MOTHERS = [{ x: -212, y: -165 }, { x: 212, y: -165 }, { x: -226, y: -330 }, { x: 226, y: -330 }] as const;
+export const MOTHERS = [{ x: -212, y: -118 }, { x: 212, y: -118 }, { x: -226, y: -290 }, { x: 226, y: -290 }] as const;
 export const beatFor = (caught: number, count: number, easy: boolean): number => (BABIES.T[0] + (BABIES.T[1] - BABIES.T[0]) * Math.min(1, caught / Math.max(1, count - 2))) * (easy ? BABIES.easy : 1);
 /** which mother a thrown baby comes to, and when (s); -1 none */
 export function comesTo(row: BabiesRow, q0: Fly, secs = 1.3): { by: number; at: number } {

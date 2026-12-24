@@ -48,8 +48,9 @@ test('in the engine: he is scooped up, a flick a little too soon is kept for the
     }
     return t.log.filter((q) => q.what !== 'asks').map((q) => `${q.what} ${q.who + 1}`).join(', ');
   };
-  // (it asks 0.34 s before the moment: flicked at once, it lets go at the moment)
-  assert.equal(play((t) => t.next === 1), 'catch 1, throw 1, catch 2');
+  // (it asks TROOP.sees before the moment: flicked a tenth of a second after, as fast as anybody can, it still waits for the moment)
+  let asked = NaN;
+  assert.equal(play((t, held) => { if (t.next === 1 && Number.isNaN(asked)) asked = held; return held > asked + 0.1; }), 'catch 1, throw 1, catch 2');
   // (long after the swing has turned: he goes where he goes)
   assert.match(play((_t, held) => held > 1.45), /^catch 1, throw 1, (down|miss) 1$/);
 });

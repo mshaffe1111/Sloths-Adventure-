@@ -33,11 +33,13 @@ export const TROOP = {
   /** its hands take him to its own swing this fast (1/s) */
   draw: 9,
   /** the one who is thrown to opens its eyes and holds up its hands this long before the moment (s): a thumb needs it */
-  sees: 0.34,
+  sees: 0.42,
   /** a flick this long (s) before the moment is kept, and it lets go AT the moment (the lead, 12-24: "let the monkey help, not the swing"). Late stays late */
   keeps: 0.35,
   /** a monkey that has just let go does not catch him again for this long (s) */
   after: 0.45,
+  /** this far under the bough a climb began on he is lost, and set back (px) */
+  lost: 330,
   /** the other troop: it has him this long (s) before it throws him back, and he is this long in the air (s) */
   gloats: 0.62, backIn: 0.6,
 } as const;
@@ -53,12 +55,22 @@ export interface MonkeyRow { x: number; y: number;
   back?: true;
   /** it scoops him off the ground */
   first?: true;
+  /** (with `first`) lost from here on, he is set down again here, at once: nothing to fall through and nothing to walk back (his x and feet) */
+  home?: { x: number; y: number };
   /** it doesn't hang and doesn't catch: an old one sits on the bough whose top is `y`, `w` to either side, and waves him in there */
   sits?: number }
 /** who it may throw him on to: rows of the troop (unset: the next one) */
 export const onward = (rows: readonly MonkeyRow[], i: number): number[] => (rows[i].to ?? [1]).map((k) => i + k).filter((k) => k < rows.length);
-/** `words`: a toy's own, at a place, till he has got as far as that monkey */
-export interface TroopRow { monkeys: MonkeyRow[]; words?: Array<{ x: number; y: number; text: string; till: number }> }
+/** `words`: a toy's own few, over the monkey who has him then */
+export interface TroopRow { monkeys: MonkeyRow[]; words?: Array<{ at: number; text: string }> }
+/**
+ * The view opened just as far as this box needs, with these two pieces placing the picture themselves (layView): the engine's own framing keeps the box clear of the HUD's band and over the thumbs, which
+ * sideways left half the height unused and him a third smaller. `least`: the narrowest the view has been this way up. A box as wide as that opening, and no height, is what PieceHost.frame is given
+ */
+export function openFor(b: { x0: number; x1: number; y0: number; y1: number; wide?: number }, v: { w: number; h: number }, least: { up: number; side: number }): { x0: number; x1: number; y0: number; y1: number; wide?: number } {
+  const way = v.h > v.w ? 'up' as const : 'side' as const, w0 = (least[way] = Math.min(least[way], v.w)), h0 = (w0 * v.h) / v.w, k = Math.max(1, (b.x1 - b.x0 + 16) / w0, (b.y1 - b.y0 + (way === 'up' ? 150 : 24)) / h0), mid = (b.x0 + b.x1) / 2, half = (k * w0 - 88) / 2, y = (b.y0 + b.y1) / 2;
+  return { x0: mid - half, x1: mid + half, y0: y - 5, y1: y + 5, wide: b.wide };
+}
 export interface Fly { x: number; y: number; vx: number; vy: number }
 
 /** the lean `s` from now, his thumb as it is */

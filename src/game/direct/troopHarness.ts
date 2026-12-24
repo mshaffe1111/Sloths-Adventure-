@@ -37,7 +37,7 @@ export function troopWholeLayout(s: Setting): DirectLayout {
   const x3 = l2 + 560, p3 = L2 - 330, L3 = p3 - UP + 270, l3 = x3 + D + 215;
   // 4
   const x4 = l3 + 560, p4 = L3 - 330, L4 = p4 - UP * 6 - 265 + 270, l4 = x4 + D + 215;
-  const W = l4 + 1540;
+  const W = l4 + 1640;
   floors.push(block(0, l2 + 200, F0, 300), block(l1, x2 + 330, L1, 40), block(l2, x3 + 110, L2, 40), block(l3, x4 + 110, L3, 40), block(l4, W, L4, 60));
   const every = easy ? 3.6 : 3;
   return {
@@ -48,16 +48,16 @@ export function troopWholeLayout(s: Setting): DirectLayout {
       troop: { monkeys: [
         { x: x1, y: p1, first: true }, { x: x1 + D, y: p1 - UP }, { x: x1, y: p1 - UP * 2 }, { x: l1 + 95, y: L1, sits: 95 },
         // 2
-        { x: x2, y: p2, first: true, to: [2] }, { x: x2 + D, y: p2 - 95, asleep: true }, { x: x2 + D, y: p2 - 265, to: [1, 2] },
+        { x: x2, y: p2, first: true, to: [2], home: { x: x2 - 170, y: L1 } }, { x: x2 + D, y: p2 - 95, asleep: true }, { x: x2 + D, y: p2 - 265, to: [1, 2] },
         { x: x2, y: p2 - 265 - UP, dozes: { every, open: every / 2 }, to: [2] }, { x: x2 + D * 2, y: p2 - 265 - UP, dozes: { every, open: every / 2, at: every / 2 }, to: [1] }, { x: x2 + D, y: p2 - 265 - UP * 2 }, { x: x2, y: p2 - 265 - UP * 3 }, { x: x2 + D, y: p2 - 265 - UP * 4 }, { x: l2 + 95, y: L2, sits: 95 },
         // 3
-        { x: x3, y: p3, first: true }, { x: x3 + D, y: p3 - UP, to: [1, 2] }, { x: x3 + D * 2, y: p3 - UP - 175, back: true }, { x: l3 + 200, y: L3, sits: 200 },
+        { x: x3, y: p3, first: true, home: { x: x3 - 170, y: L2 } }, { x: x3 + D, y: p3 - UP, to: [1, 2] }, { x: x3 + D * 2, y: p3 - UP - 175, back: true }, { x: l3 + 200, y: L3, sits: 200 },
         // 4
-        { x: x4, y: p4, first: true }, { x: x4 + D, y: p4 - UP }, { x: x4, y: p4 - UP * 2, to: [2] }, { x: x4 + D, y: p4 - UP * 2 - 95, asleep: true }, { x: x4 + D, y: p4 - UP * 2 - 265, to: [1, 2] },
+        { x: x4, y: p4, first: true, home: { x: x4 - 170, y: L3 } }, { x: x4 + D, y: p4 - UP }, { x: x4, y: p4 - UP * 2, to: [2] }, { x: x4 + D, y: p4 - UP * 2 - 95, asleep: true }, { x: x4 + D, y: p4 - UP * 2 - 265, to: [1, 2] },
         { x: x4, y: p4 - UP * 3 - 265, dozes: { every, open: every / 2 }, to: [2] }, { x: x4 + D * 2, y: p4 - UP * 3 - 265, dozes: { every, open: every / 2, at: every / 2 }, to: [1] }, { x: x4 + D, y: p4 - UP * 4 - 265 }, { x: x4, y: p4 - UP * 5 - 265 }, { x: x4 + D, y: p4 - UP * 6 - 265, to: [1, 2] }, { x: x4 + D * 2, y: p4 - UP * 6 - 265 - 175, back: true }, { x: l4 + 200, y: L4, sits: 200 },
-      ], words: [{ x: x2 + 60, y: p2 - 40, text: 'Hold to a side: wider!', till: 6 }, { x: x3 + D, y: p3 - UP * 2 - 60, text: 'Let go early, and low!', till: 16 }] },
+      ], words: [{ at: 4, text: 'Hold to a side: wider!' }, { at: 14, text: 'Let go early, and low!' }] },
       // 5
-      babies: { x: l4 + 900, y: L4 - 262, floor: L4, count: easy ? 9 : 12, home: W - 330 },
+      babies: { x: l4 + 1000, y: L4 - 262, floor: L4, count: easy ? 9 : 12, home: W - 330 },
     }],
   };
 }
