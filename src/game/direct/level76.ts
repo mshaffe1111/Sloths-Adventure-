@@ -13,8 +13,10 @@
 import type { Beat, DirectLayout, Floor, Setting } from './lay.ts';
 import { digHallLayout } from './digHarness.ts';
 import { PALM, PALM_ROW, palmRoom, palmSoon } from './palmHarness.ts';
+import { faceTop } from '../faceStone.ts';
+import { DIG_HELD } from '../pictures/dig.ts';
 import { CEIL } from '../ceilingStone.ts';
-import { BAY, topOf, type DugHall } from '../dugHall.ts';
+import { BAY, DUG_MOMENTS, topOf, type DugHall } from '../dugHall.ts';
 
 export const LEVEL_76 = '7-56';
 export const WORDS_76 = { name: 'Falling Floors', description: 'Dig your way down. The floors are old.' } as const;
@@ -35,6 +37,8 @@ export const S76 = {
    */
   rest: { a: 170, room: 141, stones: 'pcp', up: 135, sill: 60, tile: 100, n: 3, down: 'pc', b: 220 },
 } as const;
+/** the lead's lines (w7-words.md, ruled 12-23: never inside a picture): the first as he steps out of a dig in which he held a stone up, the second once the first hall has fallen */
+export const SAYS_76 = [[DIG_HELD, 'I hold it up. Then I go.'], [DUG_MOMENTS.fell, 'What I dig in there falls out here.']] as const;
 const HALL_WIDE = 9 * BAY.w;
 
 /** where things stand, for the tests, the stills and the practice hands */
@@ -58,6 +62,7 @@ export function level76Layout(s: Setting): DirectLayout {
     beat(name, next, {
       floors: [rock(x1, x1 + T.over, y0, topOf(h, r) - y0), rock(x1, next, out)],
       flags: [{ x: x0 - 90, floor: y0 }], dug: h, pictures: b.pictures!.map((q) => ({ ...q, x: x0 + BAY.w / 2, floor: y0 })),
+      ...(k === 0 ? { says: SAYS_76.map(([on, text]) => ({ x: x0, text, on, story: 'Pokey' as const, ...(on === DUG_MOMENTS.fell ? { after: 3, beforeX: x1 } : {}) })) } : {}),
     } as Omit<Beat, 'name' | 'x0' | 'x1'>);
     y = out;
   };
@@ -99,6 +104,8 @@ export function level76Layout(s: Setting): DirectLayout {
     petals: [1, 2, 3].map((k) => ({ x: (b + end) / 2, floor: F - 130 - 130 * k, n: 1 })),
     faces: [{ x: a + d.finger / 2, floor: F, w: d.finger, bends: d.bends, hand: true, rise: base - F + P.up, speed: d.speed, ...palmSoon(s), shines: { from: height, to: F, out: height + 120 }, answer: { x: b + w / 2, floor: base, w: w - 4 }, groove: [{ x: a + d.finger / 2, y: F + 20 }, { x: a + d.finger / 2, y: base }] }],
     cracks: Array.from({ length: d.tiles }, (_, k) => ({ x0: b + k * d.tile + 1, x1: b + (k + 1) * d.tile - 1, y: F, lands: base })),
+    // (the great voice's word for this level: it lights as the palm has him up in the light; ENG-W6HERD's, litWord.ts. So low, or the bar at the top lies over it, sideways)
+    words: [{ word: 'IS', x: end + P.out / 2, y: up - 150, on: faceTop(0) }],
   });
   for (const [x0, x1] of drops) {
     const q = beats.find((e) => x0 >= e.x0 && x1 <= e.x1)!;

@@ -545,6 +545,8 @@ export interface TreeStructure {
 }
 
 export interface Vine {
+  /** [ENG-W6HERD] a leap off it toward a ledge beside him is a step on to that ledge, never a flight over it (vineTop.ts stepOff) */
+  step?: boolean;
   /** phased to a runner's arrival (1-8 NEW 4; the `s` letter's dial phase: runner): its swing is eased to meet him at a full run off its
    *  lip, so he catches it in stride (runnerLiana.ts, pieces/runnerLianaPiece.ts). Unset: its plain self-swing */
   runner?: boolean;
@@ -602,6 +604,9 @@ export interface Vine {
    * `x` is between them): one grab takes both strands, from beside either (vinePair.ts climbReach). Unset: a single climb
    */
   pair?: number;
+  /** a climb held out to him (twoBodies.ts: two friends hold it over the palm he stands on): it is taken from this much further beside it (px), so that straight up takes it from anywhere on
+   *  what he stands on. Unset: a climb's own reach */
+  wide?: number;
   /** how fast a climb is climbed, up or down (px/s; vinePair.ts climbSpeedOf). Unset: CLIMB_SPEED, 220, every single climb */
   climbSpeed?: number;
   /**

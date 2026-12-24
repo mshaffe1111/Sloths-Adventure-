@@ -1,5 +1,5 @@
 /**
- * THE WHOLE OF 7-6 BY A FINGER, start to door (ENG-W7DIG; direct/level76.ts): node tools/testlink/level76play.mjs <out dir> [normal|easy] [ordinary|sure|child] [seed] [film] [why] [beat=5]
+ * THE WHOLE OF 7-6 BY A FINGER, start to door (ENG-W7DIG; direct/level76.ts): node tools/testlink/level76play.mjs <out dir> [normal|easy] [ordinary|sure|child] [seed] [film] [why] [beat=5] [app=<port>]
  * On the built page (build.py --toy palm, its "Whole level"), both ways up. The practice hand (tools/difficulty/level76Hand.ts) looks at the running game after each of its steps and says what
  * the thumb wants; one finger does it with real touch events through the browser: slides, flicks, lifts. It sets nothing in the game. A still at each beat, at each lump of what fell in his tunnels, as he slides down a shaft and every few seconds, how long each beat took,
  * any page error; `film`: the same as level76-<way up>.mp4, the game's picture with the finger on it and its own sound. `why`: what it wanted and what the game had of it, frame by frame, why-<way up>.txt. Ends 1 if he is not at the door or the page cried out.
@@ -11,10 +11,11 @@ import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 const need = createRequire(import.meta.url), { chromium } = need('playwright'), esbuild = need('esbuild');
-const here = path.dirname(fileURLToPath(import.meta.url)), dist = path.join(here, 'dist-toy-palm'), out = process.argv[2], easy = process.argv[3] === 'easy', who = process.argv[4] ?? 'ordinary', seed = Number(process.argv[5] ?? 1), film = process.argv.includes('film');
+const app = process.argv.find((q) => q.startsWith('app='))?.slice(4), here = path.dirname(fileURLToPath(import.meta.url)), dist = path.join(here, 'dist-toy-palm'), out = process.argv[2], easy = process.argv[3] === 'easy', who = process.argv[4] ?? 'ordinary', seed = Number(process.argv[5] ?? 1), film = process.argv.includes('film');
 /** `beat=5`: a still of that beat every 0.7 s */
 const dense = new Set(process.argv.filter((q) => q.startsWith('beat=')).map((q) => Number(q.slice(5))));
 fs.mkdirSync(out, { recursive: true });
+const lessons = app ? execFileSync('npx', ['tsx', '-e', "import './src/game/headlessDom.ts'; import('./src/game/lessons.ts').then((l) => console.log(JSON.stringify(Object.keys(l.LESSONS))))"], { cwd: path.join(here, '../..') }).toString().trim() : '';
 /** the hand, for the page. What it takes of the game's own files is only their numbers and rules: the game it looks at is the page's */
 const hand = (await esbuild.build({
   stdin: { contents: `import { hand76, level76Layout } from './level76Hand.ts'; window.__hand = { hand76, level76Layout };`, resolveDir: path.join(here, '../difficulty'), loader: 'ts' },
@@ -103,11 +104,12 @@ const shoot = async ([name, width, height]) => {
   await page.exposeFunction('__finger', (type, x, y) => { touches++; queue = queue.then(() => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y, id: 1 }] })).catch((e) => errors.push(`a touch: ${e.message}`)); });
   // (a picture some file of the hand's asks for in passing: it draws nothing)
   await page.route('http://hand.invalid/**', (r) => r.fulfill({ status: 204 }));
-  await page.goto(`http://127.0.0.1:${srv.address().port}/`);
-  const up = () => page.waitForFunction(() => window.__toy?.engine?.()?.player?.grounded, null, { timeout: 60000 });
+  // (`app=<port>`: in the real game, with its HUD and lines, on a dev server there; whoever comes to World 7 has had the first-time lessons. As level74play.mjs)
+  if (app) { await ctx.route(/script\.google\.com/, (r) => r.abort()); await page.addInitScript(([set, had]) => { window.__toy = { engine: () => (typeof window.__engine === 'function' ? window.__engine() : null) }; localStorage.setItem('sloth_difficulty', set); localStorage.setItem('sloth_lessons', had); }, [easy ? 'easy' : 'normal', lessons]); }
+  await page.goto(app ? `http://127.0.0.1:${app}/?fixture=level76` : `http://127.0.0.1:${srv.address().port}/`, { timeout: 180000 });
+  const up = () => page.waitForFunction(() => window.__toy?.engine?.()?.player?.grounded, null, { timeout: 120000 });
   await up();
-  await page.tap('.ft-chip');
-  await page.locator('.ft-row').nth(1).locator('button').nth(easy ? 1 : 0).tap();
+  if (!app) { await page.tap('.ft-chip'); await page.locator('.ft-row').nth(1).locator('button').nth(easy ? 1 : 0).tap(); }
   await page.waitForTimeout(300); await up(); await page.waitForTimeout(500);
   await page.addScriptTag({ content: hand, type: 'module' });
   await page.waitForFunction(() => window.__hand, null, { timeout: 20000 }).catch(() => { throw new Error(`no hand in the page: ${errors.join(' | ')}`); });

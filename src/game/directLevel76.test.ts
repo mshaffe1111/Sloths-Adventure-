@@ -3,8 +3,9 @@ import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { chairToy } from './direct/chairsToy.ts';
-import { LEVEL_76, level76Layout, MARKS_76 } from './direct/level76.ts';
-import { BAY } from './dugHall.ts';
+import { LEVEL_76, level76Layout, MARKS_76, SAYS_76 } from './direct/level76.ts';
+import { BAY, DUG_MOMENTS, FALLS } from './dugHall.ts';
+import { pictureHand } from '../../tools/difficulty/pictureHand.ts';
 import { play76 } from '../../tools/difficulty/level76Hand.ts';
 import type { DugHallPiece } from './pieces/dugHallPiece.ts';
 
@@ -125,5 +126,16 @@ test('7: a child\'s hand, as late as a real finger on the page or not, knowing t
   for (const late of [0, 2, 4]) for (const first of ['knows', 'runs'] as const) for (let seed = 1; seed <= 12; seed++) {
     const q = play76('normal', 'child', seed, 90, { first }, 6, late);
     assert.ok(q.out && (q.tries[7] ?? 0) <= 2, `${late} frames late, ${first}, seed ${seed}: ${q.tries[7]} hearts, ${q.out}`);
+  }
+});
+
+test('2: his two lines, the lead\'s words to the letter: the first as he steps out of the dig, the second not before the hall has fallen; each once', () => {
+  assert.deepEqual(SAYS_76.map((q) => q[1]), ['I hold it up. Then I go.', 'What I dig in there falls out here.']);
+  for (const s of BOTH) {
+    const r = chairToy(LEVEL_76, level76Layout, s), hand = pictureHand(r, 'ordinary', 1, { through: true }), moments = (r.e as unknown as { moments: string[] }).moments; let fell = NaN;
+    for (let k = 0; k < 45 * 30; k++) { r.frame(hand.pad() ?? { right: true }); if (Number.isNaN(fell) && moments.includes(DUG_MOMENTS.fell)) fell = r.t; }
+    // (the last piece of it is down FALLS.drop s after it begins to fall)
+    assert.deepEqual(r.said.map((q) => q.text), SAYS_76.map((q) => q[1]));
+    assert.ok(r.said[1].t > fell + FALLS.drop, `${s}: said at ${r.said[1].t.toFixed(1)}, it fell from ${fell.toFixed(1)} on`);
   }
 });

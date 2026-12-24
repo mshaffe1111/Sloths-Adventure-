@@ -290,6 +290,11 @@ export interface GeneratedStage {
   golemHalls?: import('./hall.ts').HallLaid[];
   /** the laid cracked tiles (crackTile.ts; direct/lay.ts Beat.cracks, run by pieces/crackPiece.ts) */
   cracks?: import('./crackTile.ts').CrackLaid[];
+  /** the laid great doors (greatDoor.ts; direct/lay.ts Beat.greatDoor, run by pieces/greatDoorPiece.ts) */
+  greatDoors?: import('./greatDoor.ts').GreatDoorLaid[];
+  /** two bodies waiting for their heads (twoBodies.ts; direct/lay.ts Beat.twoBodies, run by pieces/twoBodiesPiece.ts), and a toy's stand-in heads */
+  twoBodies?: import('./twoBodies.ts').TwoBodiesLaid;
+  standInHeads?: import('./pieces/standInHeadsPiece.ts').StandInHead[];
   /** rooms seen whole while he is in them (direct/lay.ts Beat.whole, run by pieces/wholePiece.ts) */
   wholes?: import('./pieces/wholePiece.ts').WholeRoom[];
   /** the walls of chairs, and chairs alone (chairWall.ts; direct/lay.ts Beat.chairWalls, Beat.loneChairs; pieces/chairWallPiece.ts) (ENG-W6LIGHTS) */
@@ -305,11 +310,17 @@ export interface GeneratedStage {
   /** the stone sentries (sentryMan.ts; direct/lay.ts Beat.sentries, run by pieces/sentryPiece.ts; ENG-W7SENTRY) */
   sentries?: import('./sentryMan.ts').SentryRow[];
   /** cracked tiles they are heavy on, a plate for two of them, a door that is a face (heavyHall.ts; direct/lay.ts Beat.heavy, run by pieces/sentryPiece.ts) */
-  heavy?: import('./heavyHall.ts').HeavyLaid;
+  heavy?: import('./heavyHall.ts').HeavyLaid[];
+  /** the sentries' own small doorways in the wall (sentryMan.ts SentryWay; direct/lay.ts Beat.ways) */
+  sentryWays?: import('./sentryMan.ts').SentryWay[];
+  /** stones in the floor with a letter in them (slabRow.ts; direct/lay.ts Beat.slabs, run by pieces/slabPiece.ts) */
+  slabs?: import('./slabRow.ts').SlabRow[];
   /** the rolling head he rides (headRoll.ts; direct/lay.ts Beat.heads, run by pieces/headPiece.ts; ENG-W7HEAD) */
   heads?: import('./headRoll.ts').HeadLaid[];
   /** the laid rooms of stones that sleep and roll (roller.ts; direct/lay.ts Beat.rollers, run by pieces/rollerPiece.ts; ENG-W6HERD) */
   rollers?: import('./roller.ts').RollerLaid[];
+  /** the great voice's words, cut and lit (litWord.ts, ENG-W6HERD) */
+  words?: import('./litWord.ts').LitWordLaid[];
   /** the laid carved walls he can go into (pieces/picturePiece.ts; direct/lay.ts Beat.pictures) */
   pictures?: import('./pieces/picturePiece.ts').PictureLaid[];
   /** a gray toy: drawn flat, with no paint (pieces/grayPiece.ts) */

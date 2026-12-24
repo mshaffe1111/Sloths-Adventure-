@@ -304,8 +304,14 @@ class SoundEngine {
   playStoneHears() { this.c.fx('stoneHears'); this.c.puzzleFx('press'); }
   /** a very old stone sighs: it is not him it was waiting for (pieces/chairWallPiece.ts) [ENG-W6LIGHTS] */
   playStoneSigh() { this.c.fx('stoneSigh'); }
+  /** one word out of a very great stone (the arms) [ENG-W6HERD] */
+  playStoneWord() { this.c.fx('stoneWord'); }
   /** a small stone in its hollow: a breath out this long (s) (pieces/rollerPiece.ts) [ENG-W6HERD] */
   playStoneSighs(secs: number) { this.c.fx('stoneSighs', Math.round(secs * 10)); }
+  /** a great stone head calls down to him: two notes, the second one's higher (pieces/headPiece.ts) [ENG-W7HEAD] */
+  playHeadCall(n: 0 | 1, loud: number) { const v = Math.round(loud * 9); if (v > 0) this.c.fx('headCall', n * 10 + v); }
+  /** a great stone head asleep: the first one low, the second higher, with a whistle; `loud` 0..1 (pieces/headPiece.ts) [ENG-W7HEAD] */
+  playHeadSnore(n: 0 | 1, loud: number) { const v = Math.round(loud * 9); if (v > 0) this.c.fx('headSnore', n * 10 + v); }
   /** a jackfruit whistling: 0, up and away; else coming down for this many seconds, louder till it lands (pieces/jackfruitPiece.ts) [ENG-W6MUD] */
   playFruitWhistle(secs: number) { this.c.fx('fruitWhistle', Math.round(secs * 10)); }
   /** the lunch bell, far off, once, and the birds go quiet with it; and both cut now (pieces/bellPiece.ts) [ENG-W6MUD] */
