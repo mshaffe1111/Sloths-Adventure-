@@ -16,7 +16,7 @@ setDifficulty(s);
 withFixtureConfig(threadFixtureLevel(HALL75_TOY), () => {
   const M: any = MARKS_75[s];
   if (process.argv.includes('--climb')) { // the steps after the last door: from each to the next, running from its far end, one flick (or two) at x: does he land on it?
-    const Z = M.sill, S: Array<[number, number, number]> = [[0, 160, 60], [160, 560, 130], [-70, 90, 180], [-300, -90, 215], [60, 330, 295], [400, 560, 365], [170, 330, 440], [-60, 100, 505], [170, 560, 580]];
+    const Z = M.sill, S: Array<[number, number, number]> = [[0, 160, 60], [160, 560, 130], [-70, 90, 180], [-300, -90, 215], [5, 330, 295], [400, 560, 365], [170, 330, 440], [-60, 100, 505], [170, 560, 580]];
     S.slice(1).forEach(([a, z, up], i) => {
       const [a0, z0, up0] = S[i], dir = (a + z) / 2 > (a0 + z0) / 2 ? 1 : -1, edge = dir > 0 ? (i === 0 ? z0 : Math.min(z0, i === 1 ? z0 : z0)) : a0, ok: number[] = []; let n = 0;
       for (let before = 200; before >= -45; before -= 5) {

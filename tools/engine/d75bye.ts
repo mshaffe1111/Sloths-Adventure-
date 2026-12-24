@@ -9,7 +9,7 @@ import { setDifficulty } from '../../src/game/difficulty.ts';
 import { pilot } from './d75pilot.mjs';
 /* eslint-disable @typescript-eslint/no-explicit-any */
 DIRECT_LEVELS[HALL75_TOY] = { id: HALL75_TOY, layouts: [{ normal: hall75Layout('normal'), easy: hall75Layout('easy') }] };
-const STEPS: Array<[string, number, number, number]> = [['1st step, 60 up', 0, 160, 60], ['2nd, 130 up', 160, 560, 130], ['3rd, 180 up', -70, 90, 180], ['4th, 215 up, over them', -300, -90, 215], ['5th, 295 up', 60, 330, 295]]; let bad = 0;
+const STEPS: Array<[string, number, number, number]> = [['1st step, 60 up', 0, 160, 60], ['2nd, 130 up', 160, 560, 130], ['3rd, 180 up', -70, 90, 180], ['4th, 215 up, over them', -300, -90, 215], ['5th, 295 up', 5, 330, 295]]; let bad = 0;
 for (const s of ['normal', 'easy'] as const) if (!process.argv[2] || process.argv[2] === s) { setDifficulty(s); const M: any = MARKS_75[s];
   withFixtureConfig(threadFixtureLevel(HALL75_TOY), () => {
     const r: any = new RealPlay(HALL75_TOY, 1), k = r.e.pieces.find((q: any) => q.kind === 'sentry'), go = pilot(M, { looks: 0 } as any); r.safe = false; let T = 0;
