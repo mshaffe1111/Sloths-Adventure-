@@ -276,6 +276,6 @@ Code: ed5e7d5b7595891a3d62c8b0225e4dcdd998bf65, one commit on World 7's base fa6
 - **The slide is the same to the frame.** Every step taken down on the base before a line was touched, both settings, three players (all right, nothing, only steers), 3,285 to 3,364 frames each; w7SlideRow.test.ts holds its own stage, the toy and a level 5,300 deep to it. On the page, sideways Normal and upright Easy, two places in the slide: 0 px differ (slide-1223/).
 - **One more flag, at 80.8 s**, not 82: the climax's first thing stands at 82.0 itself. No dice are spent on it; 40 rolls of each setting are otherwise the course they were.
 - **Lock:** 101 of 102 stages unchanged on 2 layouts; 7-4 alone moved: its slide record (flag, where it breaks), and its platforms' fields in another order, the same value for value.
-- **Tests:** 7 of 7 new. The whole suite was stopped for the machine after about 2,746 tests, not finished: 10 red lines, every one red on the untouched base in the same trimmed checkout.
+- **Tests:** 7 of 7 new. The whole suite was stopped for the machine after about 2,746 tests, not finished: 9 red lines, every one red on the untouched base in the same trimmed checkout.
 - **Not done:** a player's own thumb through DIRECT-58's level; the Android app's return to a flag after a phone call (engine.ts leaves out every stage with a slide: he would begin at the hall again).
 - buildSlideStage (today's 7-4) stays till DIRECT-58's level takes its place; then it goes, with its hall and chamber.
