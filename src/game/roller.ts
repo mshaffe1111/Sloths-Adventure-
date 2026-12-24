@@ -260,11 +260,12 @@ export function stepRoller(row: RollerRow, s: RollerStone, r: RollerRun, dt: num
     if (E && r.lost >= 0) { if (!push) r.hold += dt; else if (r.hold > 0.15) { r.lost = NaN; go('wake', 'wake'); return ev; } return null; }
     if (!push) return null;
     r.dir = push; r.slack = 0;
-    if (space(push) < 1 || (E && a.loaded())) go('no', 'no');
+    // (up a slope it can't go: it thought about it 2 s, rolled one frame, slept, and thought again, for ever)
+    if (space(push) < 1 || (E && a.loaded()) || (onSlope() && push === (slope!.y1 > slope!.y0 ? -1 : 1))) go('no', 'no');
     else { r.breath = breath; r.face = face; r.lost = NaN; r.turned = false; r.waits = undefined; r.last = { x: r.x, floor: r.y + s.size }; go('think', 'lean'); }
   } else if (r.phase === 'no') {
     // (it has said no: it says it again only to a new shove)
-    if (r.t >= LEAN.no && r.slack > 0.1) { if (E) settle('settle'); else go('sleep'); }
+    if (r.t >= LEAN.no && r.slack > 0.1) { if (E && !onSlope()) settle('settle'); else go('sleep'); }
   } else if (r.phase === 'think') {
     // (let go in the first half of its breath he has not woken it yet)
     if (r.slack > LEAN.slack || push === -r.dir) { if (r.t > r.breath / 2) r.met++; go('sleep', 'let'); }
@@ -398,7 +399,8 @@ export function rollerLook(r: RollerRun): RollerLook {
     else if (r.face === 'hard') { o.near = u < 0.3 ? opens : 1 - ease((u - 0.3) / 0.08); o.squeeze = ease((u - 0.36) / 0.1) * (1 - ease((u - 0.92) / 0.08)); }
     // (one eye opens and looks at him, or at him and then a long look at the one beside it: it thinks; it thinks better of it)
     else { o.near = u < 0.72 ? opens : 1 - ease((u - 0.72) / 0.2); o.other = r.face === 'other' && u > 0.22; o.at = o.other || u < 0.5 ? 1 : 1 - ease((u - 0.5) / 0.12); }
-  } else if (r.phase === 'no') { const u = Math.min(1, r.t / LEAN.no); o.near = o.far = u < 1 ? 0.55 : 0; o.rock = 0.09 * Math.sin(u * Math.PI * 4) * (1 - u); }
+  } else if (r.phase === 'roll' && r.v === 0 && r.waits !== undefined) { o.near = o.far = ease((r.waits - 0.1) / 0.15); } // (it waits for him to get out of its way, and looks at him)
+  else if (r.phase === 'no') { const u = Math.min(1, r.t / LEAN.no); o.near = o.far = u < 1 ? 0.55 : 0; o.rock = 0.09 * Math.sin(u * Math.PI * 4) * (1 - u); }
   else if (r.phase === 'wake') { o.near = o.far = ease(r.t / 0.15); o.swell = 1; }
   else if (r.phase === 'laugh') { o.laugh = r.short ? 0.7 : 1; o.rock = (r.short ? 0.06 : 0.12) * Math.sin(r.t * 22); }
   else if (r.phase === 'home') { o.laugh = 0.7; o.near = o.far = 1; }
@@ -419,6 +421,16 @@ export const noseNow = (t: number): number => (!(t >= 0) || t >= NOSE.up ? 0 : t
 export const SITS = { past: 60, up: 0.35, blink: 3.1, shut: 0.13, hops: 2.4, hop: 0.3, high: 9 } as const;
 /** how far off his seat he is, `t` s after he sat up (px) */
 export const sitHop = (t: number): number => { const u = (t % SITS.hops) / SITS.hop; return u < 1 ? SITS.high * Math.sin(u * Math.PI) : 0; };
+/** HE LIES IN HIS HOLLOW and is leaned on where he can't go: his no, `shakes` s; one who sits up (SITS) then looks where he does want to go and leans that way, till `looks` s after it began; pushed on, he
+ *  says it `again` */
+export const WANTS = { shakes: LEAN.no, looks: 1.6, again: 1.5, half: 0.55, tilt: 0.12, /** and hops on the spot that way, twice: from, for (s), how high, how far over (px) */ hops: 0.55, hopping: 0.7, high: 10, over: 5 } as const;
+/** how far he rocks `t` s after his no began (radians); `to`: the way he wants (0: he only sleeps on) */
+export const wantsRock = (t: number, to: -1 | 0 | 1): number => {
+  const u = Math.min(1, t / WANTS.shakes);
+  return u < 1 ? (to ? 0.13 : 0.09) * Math.sin(u * Math.PI * 4) * (1 - u * 0.5) : to * WANTS.tilt * ease((t - WANTS.shakes) / 0.18) * (1 - ease((t - WANTS.looks + 0.2) / 0.2));
+};
+/** those two hops, `t` s after his no began: up, and over that way (px) */
+export const wantsHop = (t: number): number => { const u = (t - WANTS.hops) / WANTS.hopping; return u > 0 && u < 1 ? Math.abs(Math.sin(u * Math.PI * 2)) : 0; };
 export const NAP = { turn: 0.8, in: 0.4, out: 1.9, sinks: 14, snore: 3.4, /** where it ran by itself: turned over, it looks up at him this long, before it breathes in (s) */ looks: 0.8 } as const;
 /** the nap's own time, `t` s after it rolled in; where it looks up at him first, that stands still meanwhile */
 export const napTime = (t: number, looks: boolean): number => (!looks || t < NAP.turn ? t : Math.max(NAP.turn, t - NAP.looks));
