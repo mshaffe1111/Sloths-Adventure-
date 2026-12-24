@@ -324,6 +324,8 @@ class SoundEngine {
   /** the breath of a stone with a face: in, asked every step with how far through it is and how long is left; out, once, as it moves; all of them cut (pieces/facePiece.ts) [ENG-W6MUD] */
   breathIn(key: string, u: number, left: number, side = 0) { this.c.breathIn(key, u, left, side); }
   breathOut(key: string, side = 0) { this.c.breathOut(key, side); }
+  /** water runs down a wall beside him: this wide (px), this near (0..1), on this side; asked several times a second while it does (pieces/wallWaterPiece.ts) [ENG-W5T] */
+  waterRuns(wide: number, near: number, side: number) { this.c.waterRuns(wide, near, side); }
   cutBreath() { this.c.cutBreath(); }
   /** a war horn far above (World 4: the General's, no words; pieces/hornPiece.ts) */
   playHorn() { this.c.fx('horn'); }

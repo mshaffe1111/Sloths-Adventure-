@@ -3,6 +3,7 @@
  * and how high it was, and asks the engine's one heart when he comes down too far. It draws nothing: the flinch, the sound and the heart on the bar say it. Names no stage.
  */
 import type { PieceHost, PieceHurt, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
+import { sound } from '../audio.ts';
 import { newMissRun, stepMiss, type MissFloorRow, type MissHim } from '../missFall.ts';
 
 export class MissFallPiece implements StagePiece {
@@ -22,7 +23,8 @@ export class MissFallPiece implements StagePiece {
     const p = host.player, h = this.him;
     h.x = p.x; h.y = p.y; h.grounded = p.grounded; h.held = !!(p.climbing || p.hanging || p.swim); h.nose = p.grounded && this.noses.has(host.standingOnId);
     this.due = stepMiss(this.run, this.rows, h, host.easy);
-    if (this.due) this.log.push({ t: host.t, y: p.y });
+    // (he comes down hard: the engine's own landing says nothing of a fall this short, and without it only the flinch was heard)
+    if (this.due) { this.log.push({ t: host.t, y: p.y }); sound.playLand(1); }
     // (one that he has earned while the last still lay there is kept for him; none comes up under his feet)
     for (const [i, q] of this.rows.entries()) {
       if (!q.heart) continue; const c = this.lies[i];

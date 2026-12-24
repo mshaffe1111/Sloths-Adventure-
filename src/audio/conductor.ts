@@ -15,6 +15,7 @@ import { PHRASE_VOICE, type PhraseName } from './phrases.ts';
 import { Ambience, type AmbientType } from './ambience.ts';
 import { FarBell } from './farBell.ts'; // (ENG-W6MUD)
 import { StoneBreath } from './stoneBreath.ts'; // (ENG-W6MUD)
+import { WaterRun } from './waterRun.ts'; // (ENG-W5T)
 import { COMBO_WINDOW, nextVariant } from './combat.ts';
 import { AudioCore, SFX_BUS } from './core.ts';
 import type { KeyInfo } from './music.ts';
@@ -103,6 +104,7 @@ export class Conductor {
   private amb: Ambience | null = null;
   private bell: FarBell | null = null; // (ENG-W6MUD)
   private breath: StoneBreath | null = null; // (ENG-W6MUD)
+  private water: WaterRun | null = null; // (ENG-W5T)
   private loops: LoopPlayer | null = null;
   private timer: ReturnType<typeof setInterval> | null = null;
 
@@ -422,6 +424,11 @@ export class Conductor {
   breathOut(key: string, side: number) { this.breathing()?.out(key, side); }
   /** every breath over now: a put-back, another level */
   cutBreath() { this.breath?.stop(); }
+  /** water runs down beside him, `wide` px of it, `near` 0..1, on this side (-1..1): asked again and again while it does, silent by itself when nobody asks (waterRun.ts; ENG-W5T). No sound: nothing */
+  waterRuns(wide: number, near: number, side: number) {
+    const core = this.core;
+    if (core && !this.muted && core.ctx.state === 'running') (this.water ??= new WaterRun(core)).at(wide, near, side);
+  }
   private breathing(): StoneBreath | null {
     const core = this.core;
     return !core || this.muted || core.ctx.state !== 'running' ? null : (this.breath ??= new StoneBreath(core));
