@@ -208,12 +208,15 @@ test('straight up takes the vine from anywhere on the second palm, end to end; i
   }
 });
 
-test('their knees are a floor while both sit, a palm only while they hold it out; no head or shoulder ever; a palm takes him up with it, his feet on it at every step', () => {
+test('their knees are a floor while both sit there whole (never in the way of a head), a palm only while they hold it out; no head or shoulder ever; a palm takes him up with it, his feet on it at every step', () => {
   for (const setting of BOTH) {
     const s = twoSim(setting, noHeads), h = new Hand(s, 0, 1), { sim, two } = s, r = two.row, there = (ids: readonly number[]) => ids.map((id) => !topOf(sim, id).broken);
     h.wait(1);
-    assert.deepEqual([there(r.laps), there(r.palms)], [[true, true], [false, false]]);
-    two.pair.since = [60, 60];
+    assert.deepEqual([there(r.laps), there(r.palms)], [[false, false], [false, false]]);
+    two.pair.since = [60, NaN]; h.wait(1);
+    assert.deepEqual(there(r.laps), [false, false], 'one is home, the other head may still roll past');
+    two.pair.since = [60, 0]; h.wait(0.1);
+    assert.deepEqual(there(r.laps), [true, true]);
     sim.stand(B.x - TWO.neck, B.floor - TWO.lap); h.wait(0.3);
     assert.ok(Math.abs(sim.p.y - B.floor + TWO.lap) < 2, 'he may sit on a knee');
     for (let k = 0; (two.pair.phase as string) !== 'holds' && k < 300; k++) { assert.deepEqual(there(r.palms), [false, false], two.pair.phase); h.frame({}); }

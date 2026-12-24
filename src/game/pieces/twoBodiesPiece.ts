@@ -40,8 +40,8 @@ export class TwoBodiesPiece implements StagePiece {
       else if (e.what === 'draws') sound.playWhoosh();
       else if (e.what === 'drawn') sound.playVineGrab();
     }
-    // (their knees while both sit; a palm is a step while it is held out, and whoever stands on it goes with it; the vine's end where they have it)
-    const sit = pair.phase === 'waits' || pair.phase === 'looks' || pair.phase === 'sleeps', neck = TWO.neck + (TWO.close - TWO.neck) * pair.close;
+    // (their knees while both sit there whole, never while a head may still roll past; a palm is a step while it is held out, and whoever stands on it goes with it; the vine's end where they have it)
+    const sit = (pair.phase === 'waits' && pair.home(0) && pair.home(1)) || pair.phase === 'looks' || pair.phase === 'sleeps', neck = TWO.neck + (TWO.close - TWO.neck) * pair.close;
     r.laps.forEach((id, k) => { const q = this.at(host, id); if (q) { q.broken = !sit; q.x = r.x + (k ? 1 : -1) * neck - TWO.lapHalf; } });
     this.vine.bottomY = r.floor - vineEnd(pair);
     r.palms.forEach((id, k) => {

@@ -22,7 +22,7 @@ export const TWO = {
   shoulder: 100, under: 14, reach: 204,
   /** the open hand on the floor, where a head comes to rest: this far from the middle */
   home: 330,
-  /** their knees, over the floor, and half as wide (a floor while both sit) */
+  /** their knees, over the floor, and half as wide (a floor while both sit there whole: till then a head may still roll past) */
   lap: 112, lapHalf: 84,
   /** the two palms, the round one's and the three-cornered one's: how high each lies over the floor, and how much it goes up. The second's low place is out of reach from the first while that is
    *  low, by any jump (his highest on Easy 214), and one plain hop over it once it is up; this far from the middle; half as wide */
@@ -50,7 +50,7 @@ export const side = (k: number): -1 | 1 => (k ? 1 : -1);
 
 /** `x`: the middle between them; `floor`: what they sit on; `sky`: the edge he climbs out by (the beat's own floor) */
 export interface TwoBodiesRow { x: number; floor: number; sky: number }
-/** the ids of their platforms: knees (while both sit), and the two palms (there while they are held out); the vine's id; and on which side of it the edge begins */
+/** the ids of their platforms: knees (while both sit there whole), and the two palms (there while they are held out); the vine's id; and on which side of it the edge begins */
 export interface TwoBodiesLaid extends TwoBodiesRow { laps: readonly number[]; palms: readonly number[]; vine: number; lip: -1 | 1 }
 
 type Span = { x0: number; x1: number; y: number };
@@ -74,7 +74,7 @@ export function twoBodiesFaults(r: TwoBodiesRow, floors: ReadonlyArray<Span>): s
 
 export function layTwoBodies(r: TwoBodiesRow, floors: ReadonlyArray<Span>, put: (p: Omit<Platform, 'id'>) => Platform, hang: (v: Omit<Vine, 'id'>) => Vine): TwoBodiesLaid {
   const top = (x: number, y: number, half: number, more: object) => put({ x: x - half, y, width: half * 2, height: 18, type: 'solid', art: 'kit', ...more } as Omit<Platform, 'id'>).id;
-  return { ...r, laps: [-1, 1].map((d) => top(r.x + d * TWO.neck, r.floor - TWO.lap, TWO.lapHalf, {})), palms: TWO.low.map((y, k) => top(r.x + side(k) * TWO.col, r.floor - y, TWO.half, { broken: true, rises: true })),
+  return { ...r, laps: [-1, 1].map((d) => top(r.x + d * TWO.neck, r.floor - TWO.lap, TWO.lapHalf, { broken: true, rises: true })), palms: TWO.low.map((y, k) => top(r.x + side(k) * TWO.col, r.floor - y, TWO.half, { broken: true, rises: true })),
     // (a climb like any other; its piece draws it: Vine.rope)
     vine: hang({ x: r.x + TWO.vine, topY: r.sky, bottomY: r.floor - TWO.curled, swaySpeed: 0, swayPhase: 0, vineType: 'tree_climb', rope: true, wide: TWO.wide }).id, lip: lipSide(r, floors) || 1 };
 }
