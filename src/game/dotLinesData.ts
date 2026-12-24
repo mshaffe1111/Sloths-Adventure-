@@ -315,12 +315,13 @@ export const DOT_LINES: readonly DotLineRow[] = [
   ["say.6-2.jack", "6-2", "stage hint", "story", "Was that ours? It didn't come down.", "Was that ours? It didn't come down.", null, null, null],
   ["say.6-2.stroll", "6-2", "stage hint", "story", "He's just walking. Under us. In step with us.", "He's just walking. Under us. In step with us.", null, null, null],
   ["say.6-2.fruit", "6-2", "stage hint", "info", "He's hungry. Knock it in.", "He's hungry. Knock it in.", null, null, null],
-  ["say.6-2.still", "6-2", "stage hint", "info", "Hang still. He tucks his feet up.", "Hang still. He tucks his feet up.", null, null, null],
+  ["say.6-2.still", "6-2", "stage hint", "info", "Hang still. Tuck your feet up.", "Hang still. Tuck your feet up.", null, null, null],
   ["say.6-2.inch", "6-2", "stage hint", "story", "That was close to my good foot.", "That was close to my good foot.", null, null, null],
   ["say.6-2.cross", "6-2", "stage hint", "story", "He ate the last one. He wants another.", "He ate the last one. He wants another.", null, null, null],
   ["say.6-2.catch", "6-2", "stage hint", "info", "Hop. Grab it from underneath.", "Hop. Grab it from underneath.", null, null, null],
   ["say.6-2.sorry", "6-2", "stage hint", "story", "He said excuse me. Why is that worse?", "He said excuse me. Why is that worse?", null, null, null],
   // (6-6 "Lights in the Roots", direct/level66.ts: the lead's words, 12-23, reference/handoffs/briefs-1223/direct-66.txt)
+  ["say.6-6.dot", "6-6", "stage hint", "story", "Dot's looking for a way in. Flicker's just passing. He says.", "Dot's looking for a way in. Flicker's just passing. He says.", null, null, null],
   ["say.6-6.slow", "6-6", "stage hint", "story", "You're slow. I like it.", "You're slow. I like it.", null, null, null],
   // (6-8 "Stilt Climb", direct/level68.ts: the lead's words, 12-23, reference/handoffs/briefs-1223/direct-68.txt)
   ["say.6-8.line", "6-8", "stage hint", "story", "It's coming out of your foot!", "It's coming out of your foot!", null, null, null],
@@ -637,6 +638,7 @@ export const DOT_LINES: readonly DotLineRow[] = [
   ["way.6.hurt0", "", "wayside", "story", "The water's watching. Don't give it anything to talk about.", "The water's watching. Don't give it anything to talk about.", null, null, null],
   ["way.6.hurt1", "", "wayside", "story", "Up, up, before the mangrove gets ideas.", "Up, up, before the mangrove gets ideas.", null, null, null],
   ["way.6.hurt2", "", "wayside", "story", "The petal warms against his wrist until he is on his feet again.", "The petal warms on his wrist until he's back on his feet.", null, null, null],
+  ["way.6.hurt3", "", "wayside", "story", "Something smells like lunch. I hope it isn't me.", "Something smells like lunch. I hope it isn't me.", null, null, null],
   ["say.6-2.black", "6-2", "stage hint", "story", "The gray doesn't scare me.", "The gray doesn't scare me.", null, null, null],
   ["way.6-6", "6-6", "wayside", "story", "Don't look at me. Look where I'm lighting.", "Don't look at me. Look where I'm lighting.", null, null, null],
   ["way.6-7", "6-7", "wayside", "story", "The sealed note sits in the satchel. He doesn't touch it. He knows exactly where it is.", "He doesn't touch the sealed note. He knows exactly where it is.", null, null, null],
