@@ -109,6 +109,8 @@ export function stirStone(r: StoneRun, dt: number, want: boolean): void {
 export function slyStone(r: StoneRun, p: StonePlace, x: number, y: number): void {
   const d = Math.abs(x - p.x), under = y - p.y;
   if (r.phase !== 'rest' || r.on) { r.mood = 'cross'; return; }
+  // (found out once, it is found out: polite again as he came back, it fooled one who had stood on it already; played by touch, 12-23)
+  if (r.mood === 'cross') return;
   if (under > STONE.over && under <= STONE.under && d <= STONE.near) r.mood = 'polite';
   else if (r.mood === 'polite' && (d > STONE.away || under > STONE.under)) r.mood = 'cross';
 }
