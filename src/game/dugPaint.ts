@@ -55,15 +55,19 @@ export function over(g: G, n: HallPart, x: number, y: number, w: number, h: numb
 /** where a shaft is open to the sky the old wall's first course is broken, under the road's height, so that one looks into an opening: that course (so high, px) of the square whose corner is X, y */
 export const CROWN = 68;
 export const crown = (g: G, X: number, y: number) => HALL.put(g, 'crown', X, y);
-/** the way out: daylight comes in over the old wall from where it ends, x + w, and lies on the air beyond it as well, or the wall ended there as if cut with a knife */
+/** the way out, w wide: the old wall behind it is gone, softly, while there is still rock over it, over so much of its end (px, or half of it); and daylight comes in over it, brightest where the wall begins to go,
+ *  and dies away outward and upward with it. Both once went on into the open: a pale box, cut with a ruler above and where the rock ended (ENG-W6LEAF's eye, 12-24) */
+export const MOUTH = { wall: 130, light: 170 } as const;
+export const mouth = (w: number, n: keyof typeof MOUTH) => Math.min(MOUTH[n], Math.round(w * 0.55));
 export function dawn(g: G, x: number, y: number, w: number, h: number) {
-  const p = HALL.part('dawn'), q = HALL.part('spill'), k = h / 70; if (!p || !q || w <= 0) return;
-  g.drawImage(p.c, x, y, w, h); g.drawImage(q.c, x + w, y + q.y * k, q.w * k, q.h * k);
+  const q = HALL.part('spill'), k = h / 70; if (!q || w <= 0) return;
+  // (one picture both ways from its brightest: of two there was a line between them)
+  const m = mouth(w, 'light'), X = x + w - m; g.drawImage(q.c, X, y + q.y * k, m, q.h * k); g.save(); g.translate(X, 0); g.scale(-1, 1); g.drawImage(q.c, 0, y + q.y * k, w - m, q.h * k); g.restore();
 }
-/** stones and roots from a rock's underside over x, w wide */
+/** stones and roots from a rock's underside over x, w wide: the row ends with a whole stone at the right, where it comes out into the open; what is cut lies at the left, behind the wall's own stones */
 export function underside(g: G, x: number, y: number, w: number) {
   const p = HALL.part('under'); if (!p) return;
-  for (let a = 0; a < w; a += p.w) { const b = Math.min(p.w, w - a), k = p.c.width / p.w; g.drawImage(p.c, 0, 0, b * k, p.c.height, x + a + p.x, y + p.y, b, p.h); }
+  for (let b = w; b > 0; b -= p.w) { const a = Math.max(0, b - p.w), k = p.c.width / p.w, cut = p.w - (b - a); g.drawImage(p.c, cut * k, 0, (b - a) * k, p.c.height, x + a + p.x, y + p.y, b - a, p.h); }
 }
 /** the sides of one open square: `floor` under it, `roof` over it, a wall at its `left` and `right`. A roof first, then the walls, then the floor he stands on, over both */
 export function sides(g: G, X: number, Y: number, open: { floor: boolean; roof: boolean; left: boolean; right: boolean }) {
