@@ -55,4 +55,4 @@ export const ROOMS_77: ReadonlyArray<BrinkRoom & { way: readonly Way77[] }> = [
 /** THE SLOPE, the level's one catch: it gets away from his hands, and he has to be ahead of it */
 export const SLOPE_77: BrinkRoom = { n: 'slope', w: 960, floors: [[0, 240, 160], [720, 960, 0]], slope: [240, 720, 160, 0], stones: [{ id: 'little', mid: 120, up: 160, size: 52, little: true }], hollow: [760, 0], enter: 160, out: 0 };
 /** the slope, and behind its wall the long way down to THE ARMS (SCOUT-W7's w7-7-arms): the level's end */
-export const ARMS_77: BrinkRoom = { ...SLOPE_77, n: 'arms', arms: { long: 960, down: 120, flat: 260 }, out: 0 };
+export const ARMS_77: BrinkRoom = { ...SLOPE_77, n: 'arms', arms: { long: 960, down: 120, flat: 260, word: 'NOT' }, out: 0 };

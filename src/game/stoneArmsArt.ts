@@ -3,7 +3,6 @@
  * one thing moves: the open hand, which turns up at the wrist and folds over the little stone, evenly. Flat fills, nothing made a frame. Its paint comes later: the body, the
  * right hand, the left one open, half way, closed.
  */
-import { FONT_DISPLAY } from './fonts.ts';
 import { ARMS, type ArmsRow, type ArmsRun } from './stoneArms.ts';
 
 const INK = '#55555d', STONE = '#8f8f97', DEEP = '#7b7b84', SHADE = '#5f5f68', HAND = '#a3a3ab';
@@ -56,11 +55,23 @@ export function drawLeftHand(ctx: CanvasRenderingContext2D, a: ArmsRow, u: numbe
   const w = thick - 9, dx = (tip[0] - knuckle[0]) / 47, dy = (tip[1] - knuckle[1]) / 47;
   if (w > 9) { ctx.strokeStyle = INK; ctx.lineWidth = 2.2; ctx.beginPath(); for (const k of [-0.27, 0.27]) { const ox = x + knuckle[0] - dy * w * k, oy = f + knuckle[1] + dx * w * k; ctx.moveTo(ox + dx * 20, oy + dy * 20); ctx.lineTo(ox + dx * 50, oy + dy * 50); } ctx.stroke(); }
 }
-/** the word on the wall, `u` 0..1 as it lights */
-export function drawWord(ctx: CanvasRenderingContext2D, a: ArmsRow, word: string, u: number) {
-  if (u <= 0) return;
-  const was = ctx.globalAlpha;
-  ctx.globalAlpha = was * Math.min(1, u); ctx.fillStyle = '#fff3c2'; ctx.strokeStyle = '#5b5b63'; ctx.lineWidth = 5; ctx.lineJoin = 'round'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.font = `46px ${FONT_DISPLAY}`;
-  ctx.strokeText(word, a.x + 172, a.floor - 318); ctx.fillText(word, a.x + 172, a.floor - 318);
-  ctx.globalAlpha = was;
+let creeper: HTMLCanvasElement | null = null;
+/** the curtain of creeper: one flat dark leaf shape, its foot a fringe of hanging ends, none lower than ARMS.veil.up. Behind him, before the body. Made once and kept */
+export function drawCurtain(ctx: CanvasRenderingContext2D, a: ArmsRow, k: number) {
+  if (k <= 0) return;
+  const { x0, x1, up } = ARMS.veil, w = x1 - x0, FRINGE = 150;
+  if (!creeper) {
+    creeper = document.createElement('canvas'); creeper.width = w * 2; creeper.height = FRINGE * 2;
+    const g = creeper.getContext('2d'); if (!g) return;
+    g.scale(2, 2); g.lineCap = 'round'; g.fillStyle = '#4b564e'; g.fillRect(0, 0, w, FRINGE - 62);
+    // (a few lighter ones hang before it, from halfway down)
+    for (const [shade, off, from] of [['#4b564e', 0, 12], ['#59655b', 9, FRINGE - 84]] as const) for (let i = 0; i * 17 + off < w; i++) {
+      // (each strand its own length: the ends make the fringe)
+      const x = i * 17 + off + 4, end = FRINGE - 6 - ((i * 37 + off * 5) % 58);
+      g.strokeStyle = shade; g.fillStyle = shade; g.lineWidth = 9; g.beginPath(); g.moveTo(x, from - 6 + ((i * 23) % 19)); g.quadraticCurveTo(x + (i % 2 ? 5 : -5), end * 0.6, x, end - 5); g.stroke();
+      for (let y = from + ((i * 23) % 19); y < end; y += 15) for (const d of [-1, 1]) { g.beginPath(); g.ellipse(x + d * 8, y + (d > 0 ? 6 : 0), 9, 5, d * 0.7, 0, Math.PI * 2); g.fill(); }
+    }
+  }
+  const was = ctx.globalAlpha, foot = a.floor - up;
+  ctx.globalAlpha = was * k; ctx.fillStyle = '#4b564e'; ctx.fillRect(a.x + x0, foot - 1300, w, 1300 - FRINGE); ctx.drawImage(creeper, a.x + x0, foot - FRINGE, w, FRINGE); ctx.globalAlpha = was;
 }

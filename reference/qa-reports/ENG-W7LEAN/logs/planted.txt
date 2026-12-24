@@ -71,3 +71,12 @@ RED   half way over, it does not wait for him | 2 | not ok 9 - normal: he stands
 RED   he comes down inside the hand | 1 | not ok 11 - a restless one, sixty times over: he runs, hops, stands 
 RED   it stops at the open hand | 11 | not ok 1 - normal: he is there, behind the hand: the bump, two seconds 
 RED   he can not lean it out again | 11 | not ok 1 - normal: he is there, behind the hand: the bump, two secon
+-- the curtain and the lit word (7:20 PM ET)
+RED   he goes back and the curtain hangs half gone | 2
+RED   it goes before he has seen the hands | 2
+RED   painted over by the backdrop | 1
+RED   on Easy it waits no longer than on Normal | 1
+RED   it says it every frame | 1
+RED   it does not wait | 3
+RED   no moment comes with it | 2
+RED   a moment nobody knows is let by | 1

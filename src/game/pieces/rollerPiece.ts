@@ -6,8 +6,10 @@
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import type { Platform, Vine } from '../types.ts';
 import { sound } from '../audio.ts';
-import { ARMS, clearOf, nearOf, newArmsRun, stepArms, type ArmsRun } from '../stoneArms.ts';
-import { drawArmsBody, drawLeftHand, drawRightHand, drawWord } from '../stoneArmsArt.ts';
+import { ARMS, clearOf, nearOf, newArmsRun, stepArms, stepVeil, type ArmsRun } from '../stoneArms.ts';
+import { drawArmsBody, drawCurtain, drawLeftHand, drawRightHand } from '../stoneArmsArt.ts';
+import { drawLitWord, warmLitWords } from '../litWordArt.ts';
+import { LIT, wordLit } from '../litWord.ts';
 import { breathNow } from '../faceStone.ts';
 import { CATCH, NAP, napNow, STIR, givesNow, LEAN, leanBreath, leanFace, newRollerRun, rollerLook, solidNow, stepRoller, inHollow, lies, onMoss, slopeAt, type Around, type RollerEvent, type RollerLaid, type RollerRun, type RollerStone } from '../roller.ts';
 import { drawGate, drawHollow, drawRim, drawSigh, drawMoss, drawRoller, drawSlip, drawSlope, drawVine, drawWorn } from '../rollerArt.ts';
@@ -53,6 +55,7 @@ export class RollerPiece implements StagePiece {
     this.hung = rows.flatMap((l, row) => (l.edges?.vines ?? []).flatMap((v) => { const vine = vines.find((q) => q.vineType === 'tree_climb' && Math.abs(q.x - v.x) < 1 && Math.abs(q.topY - v.top) < 1); if (vine) vine.step = true; return vine ? [{ row, vine, top: v.top, bottom: v.bottom }] : []; }));
     this.stones = rows.flatMap((l, row) => l.stones.map((s) => ({ s, r: newRollerRun(s), face: 0, was: 0, quarter: 0, row, gives: 0, wait: 0 })));
     this.ways = rows.map(() => ({ t: 0, k: 0 }));
+    if (rows.some((l) => l.edges?.arms)) warmLitWords();
     this.arms = rows.map((l) => (l.edges?.arms ? newArmsRun() : null));
     this.stir = rows.map(() => ({ at: '', wrong: 0, to: 1, t: 0 }));
   }
@@ -212,6 +215,7 @@ export class RollerPiece implements StagePiece {
     const a = l.edges?.arms, ids = l.armIds;
     if (!a || !ids) return;
     const o = this.arms[i]!, p = host.player, q = this.stones.find((z) => z.row === i && z.s.id === l.hollow!.of)!, plat = (id: number) => host.platforms.find((z) => z.id === id);
+    if (this.ways[i].k >= 1) stepVeil(o, dt, a, p.x);
     const ev = stepArms(o, dt, q.r.gone && q.r.phase === 'in', nearOf(a, p.x), clearOf(a, p.x, p.y, HALF));
     // (it moves: no floor to walk on any more, and nobody walks in under it)
     const moves = o.lift > 0, fist = plat(ids.fist), gate = plat(ids.gate);
@@ -220,7 +224,7 @@ export class RollerPiece implements StagePiece {
     if (fist) fist.broken = !moves;
     if (moves && q.plat) q.plat.broken = true;
     if (gate) { gate.y = a.gate.floor - a.gate.h * (1 - o.k); gate.height = Math.max(1, a.gate.floor - gate.y); gate.broken = o.k >= 1; }
-    if (ev === 'word') sound.playStoneWord(); else if (ev === 'wall') sound.playPuzzle('lift');
+    if (ev === 'word') { sound.playStoneWord(); host.moment?.(wordLit(a.word)); } else if (ev === 'wall') sound.playPuzzle('lift');
   }
   /** THE RIGHT ONE STIRS (roller.ts STIR): all lie still, and he has been wrong from here before. A push on anybody shuts the eye; a new arrangement starts the count again */
   private stirs(dt: number, host: PieceHost) {
@@ -243,7 +247,7 @@ export class RollerPiece implements StagePiece {
     this.find(host);
     const p = host.player;
     this.his.x = p.x; this.his.y = p.y - 50;
-    this.rows.forEach((l, i) => { const a = l.edges?.arms; if (a) { drawSlope(ctx, a.way); drawArmsBody(ctx, a, host.t, this.arms[i]!); drawGate(ctx, a.gate.x, a.gate.floor - a.gate.h * (1 - this.arms[i]!.k), a.gate.w, a.gate.floor); if (!this.arms[i]!.lift) drawLeftHand(ctx, a, 0); } });
+    this.rows.forEach((l, i) => { const a = l.edges?.arms; if (a) { drawSlope(ctx, a.way); drawLitWord(ctx, a.word, a.x + ARMS.slab.x, a.floor - ARMS.slab.up, Math.max(0, Math.min(1, (this.arms[i]!.shut - ARMS.word) / LIT.rise))); drawArmsBody(ctx, a, host.t, this.arms[i]!); drawGate(ctx, a.gate.x, a.gate.floor - a.gate.h * (1 - this.arms[i]!.k), a.gate.w, a.gate.floor); drawCurtain(ctx, a, this.arms[i]!.veil); if (!this.arms[i]!.lift) drawLeftHand(ctx, a, 0); } });
     for (const l of this.rows) {
       if (l.hollow) { const of = l.stones.find((s) => s.id === l.hollow!.of)!; drawHollow(ctx, l.hollow.x, l.hollow.floor ?? (of.bed ?? of).floor, of.size / 2); }
       if (l.edges?.slope) drawSlope(ctx, l.edges.slope);
@@ -269,7 +273,7 @@ export class RollerPiece implements StagePiece {
       drawRoller(ctx, r.x + q.gives, r.y + sunk, s.size, !!s.little, look, flat + (nap ? nap.turn * r.dir : 0), q.face + (nap ? nap.turn * r.dir : 0), next ? stir.to : -r.dir as 1 | -1, this.at, nap);
       if (nap) { drawRim(ctx, r.x + s.size / 2, r.y + s.size, s.size / 2); drawSigh(ctx, r.x + s.size / 2 + r.dir * 4, r.y + sunk + s.size * 0.62, r.dir, (r.t - NAP.turn - NAP.in) / NAP.out, nap.bubble); }
     }
-    this.rows.forEach((l, i) => { const a = l.edges?.arms, o = this.arms[i]; if (a && o) { drawRightHand(ctx, a); if (o.lift) drawLeftHand(ctx, a, o.lift); drawWord(ctx, a, 'NOT', (o.shut - ARMS.word) / 0.35); } });
+    this.rows.forEach((l, i) => { const a = l.edges?.arms, o = this.arms[i]; if (a && o) { drawRightHand(ctx, a); if (o.lift) drawLeftHand(ctx, a, o.lift); } });
     // (the tufts stand in front of a stone's foot: it lies in them)
     for (const l of this.rows) for (const m of l.catch?.moss ?? []) drawMoss(ctx, m[0], m[1], l.catch!.hollow.floor);
   }
