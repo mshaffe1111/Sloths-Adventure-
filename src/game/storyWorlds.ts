@@ -84,7 +84,7 @@ const W1_MID = chapter({ name: MID[1], w: 1, m: 'day', cue: 'tender', i: 0.35, b
   D('I\'ve got another one. I was saving it. You looked like you needed it.', 'P:tired@.3 D@.62^.4'),
   D('"Pokey. I\'m fine. I have a window, a chair, a blanket that smells like mothballs, and a lieutenant who says sorry every time he brings the oatmeal. Everyone is very polite. I am fine. Love, M."',
     'P:happy@.3 D@.62^.4', { cue: 'tender', i: 0.4 }),
-  N('Far away, in a tower, a sloth sat up straight at a desk by a window. She had been sitting that way for an hour.', 'MS:wait@.5', { w: 10, m: 'dusk', cue: 'tender', i: 0.35, p: { particles: 'none', zoom: 1.35, focusX: 0.5 } }),
+  N('Far away, in a tower, a sloth sat up straight at a desk by a window. She had been sitting that way for an hour.', 'MS:write@.41*.8%', { w: 10, m: 'dusk', cue: 'tender', i: 0.35, p: { plate: 'cell', plateX: 0.72, particles: 'none', zoom: 1, focusX: 0.5 } }),
   P('Let me see it.', 'P:talk@.3 D@.62^.4', { w: 1, m: 'day', p: { particles: 'petals' } }),
   N('He ran a claw under the writing. The words sat on the line, evenly, from one edge of the paper to the other.', 'P:think@.3 D@.62^.4'),
   P('She falls off the end of the line. Always. She runs out of room and writes the last word on top.', 'P:worried@.3 D@.62^.4', { cue: 'sorrow', i: 0.3 }),
@@ -425,7 +425,7 @@ const W10 = chapter({ name: C10, w: 10, m: 'storm', cue: 'dread', i: 0.4, base: 
 const W10_MID = chapter({ name: MID[10], w: 10, m: 'storm', cue: 'sorrow', i: 0.3, base: { particles: 'rain' } }, [
   N('Halfway up the mountain, the thunder stopped for a while. In the gap, from far above, Pokey heard something that wasn\'t thunder.', 'P:tired@.3 FL@.385^.44*.8>', { cue: 'hush', i: 0.15, p: pan(1.1, 0.3, 0.6, 1.3, 0.5, 0.3, 8) }),
   N('It was a voice, singing softly, and the tune was one he knew.', 'PF:surprised@.4', { cue: 'meeca', i: 0.4, sting: 'bloom' }),
-  N('At a barred window at the top of the mountain, Meeca was singing with her eyes closed and her back straight. She had sung it every night since they brought her up.', 'MF:drowsy+weary@.5', { cue: 'meeca', i: 0.5 }),
+  N('At a window at the top of the mountain, Meeca was singing with her eyes closed. She had sung it every night since they brought her up.', 'MS:sing_heart@.66*.9%', { cue: 'meeca', i: 0.5, p: { plate: 'cell', plateX: 1, particles: 'none', zoom: 1.25, focusX: 0.7 } }),
   P('Meeca.', 'PF:happy@.4', { cue: 'meeca', i: 0.5 }),
   N('He couldn\'t make out the words from this far away. He took the next step, and the next, and found that he was humming. Up on the wall, one collar went dark for a moment, and came on again.', 'P:determined@.3 FL@.385^.44*.8>', { cue: 'resolve', i: 0.6, p: { particles: 'petals' } }),
   // Dot comes back halfway up (STORY-REVIEW-2026-10-27.md item 10): the night before, she asked Flicker not to let her stop halfway

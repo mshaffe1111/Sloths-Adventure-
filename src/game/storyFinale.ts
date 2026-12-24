@@ -179,7 +179,8 @@ export function finalePanels(found: string[] = []): StoryPanel[] {
     MONARCH('Once more, please. I slept through the middle.', WALL, { p: zoomOn(wallX(8)), cue: 'finale', i: 0.7 }),
     N('Far away, down in his hollow, the old tree Thornbark lifted his branches to listen.', 'T@.6', { w: 7, m: 'night', cue: 'mercy', i: 0.6, p: { ...OUT, zoom: 1.3, focusX: 0.6 } }),
     N('The iron collars cracked and fell. They rang on the stones, and kept ringing.',
-      WALL, { cue: 'mercy', i: 0.7, sting: 'bloom', p: { ...OUT, particles: 'petals', zoom: 1.1, focusX: 0.5, fx: [{ at: 1.5, kind: 'shake', amount: 6, dur: 0.8 }] } }),
+      // (back from Thornbark's hollow: without the place named, all of this to the sunrise stood in World 7's night, till 12-24)
+      WALL, { w: 10, m: 'day', cue: 'mercy', i: 0.7, sting: 'bloom', p: { ...OUT, particles: 'petals', zoom: 1.1, focusX: 0.5, fx: [{ at: 1.5, kind: 'shake', amount: 6, dur: 0.8 }] } }),
     N('In the courtyard, the General got to his feet. He did it slowly and without help, and he did not take his eyes off the hand.',
       'PN:sing_reach@.24*.95 GN:ready@.62*.95', { cue: 'tender', i: 0.4, p: { particles: 'petals', zoom: 1.05, focusX: 0.46, focusY: 0.66 } }),
     N('Up in the window, Meeca began the verse again. The red in his eyes went down a little with every line, until there was only brown.',
