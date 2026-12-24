@@ -2,13 +2,54 @@
 
 **TAKE COMMITS, NEVER THIS BRANCH'S HEAD.** `t-direct-56` keeps my work; its newest tree is World 7's base with my reports, and that base does not hold 6-7's last cures yet. Merging the head would take them out again.
 
+## The whole tower (12-23, 10:39 PM ET)
+
+`src/game/direct/level78.ts`, commit `20270ca3a68815cd764fc2a57e3a306066be716d`, one file on ENG-W6BASKET's `5e27c8f21`. In gray, not in the registry. Stills of the new part: `storeys-5-8-upright.jpg`, `storeys-5-8-sideways.jpg`. The hands: `tower78.mts`.
+
+Fifteen flights, four windows, 6,840 high.
+
+| Storey | Flights | What it asks |
+|---|---|---|
+| 1, 2 | 2 | both sentences |
+| 3 | 2 | hold on for him, in the wind |
+| 4 | 2 | ask and be gone, from a cracked sill. Then the first window, flag |
+| 5, inside | 2 | he lights my way: the ledges after the stone lie in the bar of light; the second time there are two, and one is wrong |
+| 6, inside | 3 | ask while he is still coming: a cracked sill, then the next knock is on the very stone he has just pushed, twice running. Then the room, flag |
+| 7 | 3 | him first, and they change sides at every flight: in; out, with the face off the way; in, with the knocking place half-way up on a cracked sill |
+| 8, outside | 1 | the hard place, as DIRECT-68 flew it, with the heart that comes again. Flag |
+| the top | a stair | nothing. Over to him, the look down, the door |
+
+60 plays each, my own made-up hands (not ENG-BOTS2's, and no person), his friend asleep at the foot. A fall is more than 100 px.
+
+| | time, middle | falls | hearts lost |
+|---|---|---|---|
+| Normal, sure | 120 s | 0 | 0 |
+| Normal, ordinary | 168 s | 1.12 | 0.08 |
+| Normal, child | 259 s (worst 461) | 8.57 | 0.83 |
+| Easy, sure | 124 s | 0 | 0 |
+| Easy, ordinary | 170 s | 0.53 | 0 |
+| Easy, child | 252 s (worst 307) | 4.68 | 0 |
+
+All 360 got to the door. If he was thanked in 7-5 it takes 2 to 3 s less: the sure hand 118 s on Normal, 121 on Easy. After 20 to 80 s of nonsense begun on every flight 400 of 400 got home. The longest stand anybody is made to take at the foot is 2.6 s, 3.2 on Easy (4.3 and 4.8 before).
+
+NOT CHECKED: up without the stone in storeys 5 to 8; the flags after a lost life; a thumb on the page; the draw check and the frame time.
+
+**Rough, worst first**
+1. WHO RUNS AT THE HARD PLACE FALLS EVERY TIME. Knocking there while his friend is still on his way up brings the stone later than usual, and the tile goes: a sure hand that never looks fell 12.3 times on Normal. ENG-W6BASKET lets his floor go up by itself after the window; then the face there goes.
+2. THE ORDINARY HAND LOSES 1.12, the aim is 1.5 to 3. Most of it is one ledge, the cracked one in storey 7's second flight (0.42).
+3. THE TIME IS JUST AT THE LINE: 120 s, and 118 for whoever was thanked.
+4. IN THE DARK THE LEDGES ARE STILL SEEN, faintly, without the light.
+5. His friend is up long before Pokey on the last stair: not side by side yet. ENG-W6BASKET builds it.
+6. While Pokey is inside, the outside is bare: his friend's plain floors and nothing else.
+7. Some petals hang half hidden under a sill.
+
 ## His friend remembers 7-5 (12-23, 10:14 PM ET)
 
-Commit `043a5efd037456291819e7a878915ceac8318e48`, on `7b49d351d` (it holds the storeys too). Whoever was thanked in 7-5 finds him awake, and he goes in with no knock (`THANKED=1` in `fly78.mts`). 40 plays each: all home both ways. Awake, nobody waits more than 1.2 s at the foot; asleep it is still 4.3 s, 4.8 on Easy. ENG-W6BASKET is shortening that.
+Commit `043a5efd037456291819e7a878915ceac8318e48`, on `7b49d351d` (it holds the storeys too). Whoever was thanked in 7-5 finds him awake, and he goes in with no knock (`THANKED=1`). 40 plays each: all home both ways. Awake, nobody waits more than 1.2 s at the foot; asleep it is still 4.3 s, 4.8 on Easy. ENG-W6BASKET is shortening that.
 
 ## The foot and storeys 1 to 4 (12-23, about 10:10 PM ET)
 
-`src/game/direct/level78.ts`, commit `153667ae260c1ed94e681d025f16d199e1f9b269`, one file on `2571c5d95`. Not in the registry. Stills: `storeys-1-4-upright.jpg`, `storeys-1-4-sideways.jpg`. The hands: `fly78.mts` (`WILD=1` for the last two checks).
+`src/game/direct/level78.ts`, commit `153667ae260c1ed94e681d025f16d199e1f9b269`, one file on `2571c5d95`. Not in the registry. Stills: `storeys-1-4-upright.jpg`, `storeys-1-4-sideways.jpg`. The hands of that hour: `fly78.mts` in c27c9bc8d.
 
 Six flights of 400, so 2,400 high. Storeys 3 and 4 have two flights each: the first shows the thing, the second asks it harder.
 
