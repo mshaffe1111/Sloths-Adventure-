@@ -29,7 +29,7 @@ test('a late sheet and a late plain picture are both waited for, long past the o
   let c: Pic | null = null, held = false;
   const k = clock([[8000, () => { held = waitsForPictures(); a.in(); }], [14000, () => b.in()], [20000, () => c!.in()]]);
   assert.equal(await picturesIn(() => { if (a.complete && b.complete && !c) c = sheet('c.webp'); }, () => false, PICTURES_MS, k.now, k.sleep), true);
-  assert.ok(held && !waitsForPictures(), 'the card knows it is only pictures'); assert.ok(k.now() >= 20000 && k.now() < 20400, `${k.now()}`); off();
+  assert.ok(held && waitsForPictures(), 'the card knows it is only pictures, and waits on while they are baked'); assert.ok(k.now() >= 20000 && k.now() < 20400, `${k.now()}`); off(); assert.ok(!waitsForPictures(), 'till the stage opens');
 });
 
 test('one that failed is asked for again and waited for; one that never comes is given up after a few tries; and nothing holds the card for ever', async () => {
@@ -60,7 +60,8 @@ test('it is wired: the stage waits under its card, and the card\'s own limit wai
   const read = (p: string) => readFileSync(new URL(p, import.meta.url), 'utf8');
   assert.equal(read('./stageReady.ts').match(/await picturesIn\(frame, live\);/g)?.length, 2);
   assert.match(read('../components/ScreenVeil.tsx'), /if \(waitsForPictures\(\)\) \{ again = window\.setTimeout\(open, 250\); return; \}/);
-  assert.match(read('../App.tsx'), /const unwatch = watchPictures\(\);/);
+  // (every way out of a start ends the watch: he may leave while it loads)
+  const app = read('../App.tsx'); assert.match(app, /const unwatch = watchPictures\(\);/); assert.equal(app.match(/unwatch\(\);/g)?.length, 4);
   // (the leaf on the card moves as long as the card is up, with less motion asked for too: up to half a minute, and never looking frozen)
   const css = read('../index.css'); assert.match(css, /\.sv-leaf \.ic \{ animation: sv-leaf [^;]*infinite; \}/); assert.match(css, /\.sv-leaf \.ic \{ animation: sv-breathe [^;]*infinite; \}/); assert.ok(!/\.sv-leaf \.ic[^{]*\{ animation: none/.test(css));
   // (and it is in the page itself, never a picture that may come late)

@@ -271,6 +271,22 @@ def greatface():
     C, a = down(o.rgb, o.a); C = C / np.maximum(a, .004)[..., None]
     for n, w in (('W', 1.), ('C', 0.)): save('gface' + n, grade(C, w, 1.24), a)
 FN['greatface'] = greatface
+def corbel():
+    """what carries a small ledge inside: a stone let into the wall under it, 26 wide and 24 deep, (0, 0) the middle of its top; darker than the ledge, so nobody takes it for a step"""
+    for v_, seed, half in (('a', 971, 13), ('b', 977, 11)):
+        o = Sheet(-20, -4, 40, 36, seed); m = o.mask(f'M{-half} -2 L{half} -2 L{half - .6} 4 C{half - 3} 7 {half - 3.4} 9 {half - 4} 12 C{half - 5} 18 5 21 2.6 24 L-2.6 24 C-5 21 {5 - half} 18 {4 - half} 12 C{3.4 - half} 9 {3 - half} 7 {.6 - half} 4 Z', .35, [(half, 3, 2.2)])
+        carve(o, m, dome(o, m, 6, 7, .9), (128, 121, 106), seed, planes=.5, line=1.5, grain=1.1, edge=2.6, soft=.7, cuts=[(o.groove(f'M{1 - half} 6.4 L{half - 1} 6.4', 1.2, .3), 2.8)], **WARM); paint(o, smooth(7, 0, o.gy) * m, (20, 14, 26), .55)  # (in the ledge's shade)
+        if v_ == 'a': hang(o, [(-6, 20), (0, 23), (5, 20)], seed + 3, .36, .7, 1.)
+        C, a = down(o.rgb, o.a); save('corbel' + v_, grade(C / np.maximum(a, .004)[..., None], 0., .92), a)
+FN['corbel'] = corbel
+def beam():
+    """what his lift hangs on: an old beam let into the wall, 116 long and 13 high, two iron rings under it for the cords, 80 apart. (0, 0): on the wall where the lift's left edge would be, at the cords' upper end"""
+    o = Sheet(-16, -26, 132, 40, 983)
+    for x in (10, 90): paint(o, np.clip(2.1 - np.abs(np.hypot(o.gx - x, o.gy + 1.4) - 5) * 1.3, 0, 1), (22, 18, 26)); paint(o, np.clip(1.1 - np.abs(np.hypot(o.gx - x, o.gy + 1.4) - 5) * 1.5, 0, 1) * smooth(3, -5, o.gy), (150, 142, 152), .8)  # (the rings)
+    m = o.mask('M-7.4 -18 L107 -18.6 C108.8 -15 108.6 -9 107.4 -5.4 L-7 -5 C-8.6 -9 -8.8 -14 -7.4 -18 Z', .4, [(107, -8, 2.2)]); carve(o, m, dome(o, m, 5, 6, .9), (118, 92, 68), 983, planes=.3, line=1.5, grain=1.5, edge=2.4, soft=.7, cuts=[(o.groove('M-4 -13.4 Q40 -11.6 72 -13 L104 -12.4', 1., .3), 1.8), (o.groove('M8 -8.6 Q50 -10 96 -8.4', .9, .3), 1.6)], **WARM); paint(o, smooth(-12, -5, o.gy) * m, (18, 13, 22), .4)
+    for x in (10, 90): paint(o, o.mask(f'M{x - 3.4} -19.4 L{x + 3.4} -19.4 L{x + 3.4} -4.4 L{x - 3.4} -4.4 Z', .15), (30, 26, 34)); paint(o, o.mask(f'M{x - 2.2} -18.4 L{x + 1.2} -18.4 L{x + 1.2} -5.6 L{x - 2.2} -5.6 Z', .1), (104, 98, 112), .8)  # (the straps they hang from)
+    C, a = down(o.rgb, o.a); save('beam', grade(C / np.maximum(a, .004)[..., None], 0., 1.3), a)
+FN['beam'] = beam
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True); todo = sys.argv[2:] or list(FN); L = [n for n in todo if (n[0] in 'WC' and n[1].isdigit()) or n in ('sill', 'cap', 'lintel', 'lamp', 'flame', 'arch', 'leaf', 'crown')]; [FN[n]() for n in todo if n not in L]
     if L:
