@@ -59,8 +59,8 @@ const WAYS: Record<Who74, Way> = {
   never: { says: [0.4, 1], over: [1, 2.5], wrong: 0.05, fetch: true, bars: 0.8, far: 0, waits: 0, here: false, idle: 0 },
 };
 /** THE RIDE ON THE TWO OF THEM, one pad a step: ENG-W6BASKET's hands (tools/inspect/headsPlay.ts bringsDown), for the running game as well */
-function* rides74(q: Q, who: Who74, seed: number): Generator<Pad, void, void> {
-  let z = seed * 6151; const rnd = () => (z = (z * 16807) % 2147483647) / 2147483647, h = WAYS[who], span = ([a, b]: [number, number]) => Math.round((a + rnd() * (b - a)) * 30);
+function* rides74(q: Q, who: Who74, seed: number, pace?: [number, number]): Generator<Pad, void, void> {
+  let z = seed * 6151; const rnd = () => (z = (z * 16807) % 2147483647) / 2147483647, h: Way = pace ? { ...WAYS[who], says: pace, over: pace } : WAYS[who], span = ([a, b]: [number, number]) => Math.round((a + rnd() * (b - a)) * 30);
   const memo = { j: 0, n: 0 }; let hop = 0, since = 0, last = '', says = 8, wrong = false, bars = true, waits = false, misses = 0, stood = 0;
   while (!q.both()) {
     const { k } = q, [a, b] = q.balls(), me = k.ball, o = me === a ? b : a, path = k.row.path; since++;
@@ -96,9 +96,9 @@ function* rides74(q: Q, who: Who74, seed: number): Generator<Pad, void, void> {
 }
 
 /** THE HAND, asked once a step for its pad: the hall, his slide, the ride down */
-export function hand74(r: Seen74, set: Setting, who: Who74, seed = 1): { pad(): Pad } {
+export function hand74(r: Seen74, set: Setting, who: Who74, seed = 1, /** he thinks so long before every word (s, from and to) */ pace?: [number, number]): { pad(): Pad } {
   const e = r.e as Eng & { slideRun?: SlideNow | null }, k = e.pieces.find((q) => q.kind === 'head') as unknown as HeadPiece, M = MARKS_74[set];
-  const q: Q = { r, k, balls: () => k.pair.balls, both: () => k.pair.balls.every((o) => o.ended) }, ride = rides74(q, who, seed);
+  const q: Q = { r, k, balls: () => k.pair.balls, both: () => k.pair.balls.every((o) => o.ended) }, ride = rides74(q, who, seed, pace);
   const two = e.pieces.find((q) => q.kind === 'twoBodies') as unknown as TwoBodiesPiece | undefined, B = M.bottom, after = who === 'sure' ? 9 : 27;
   let n = 0, wait = 0;
   const slide = (run: SlideNow): Pad => {
@@ -152,8 +152,8 @@ export function hand74(r: Seen74, set: Setting, who: Who74, seed = 1): { pad(): 
 
 export interface Ride74 { /** out by the door */ out: boolean; /** s of the whole run; when he first rode on each floor; when each landing opened */ s: number; floors: number[]; opens: number[]; lost: number; /** how often */ did: Record<string, number>; at: string }
 /** the whole of it, or from the first head on, till he is out along the edge */
-export function ride74(set: Setting, who: Who74, whole = false, seed = 1, cap = 420): Ride74 {
-  const r = open74(set, whole), k = headOf(r), h = hand74(r, set, who, seed), e = r.e as unknown as Eng, floors: number[] = [], did: Record<string, number> = {};
+export function ride74(set: Setting, who: Who74, whole = false, seed = 1, cap = 420, pace?: [number, number]): Ride74 {
+  const r = open74(set, whole), k = headOf(r), h = hand74(r, set, who, seed, pace), e = r.e as unknown as Eng, floors: number[] = [], did: Record<string, number> = {};
   let n = 0;
   for (; n < cap * 30 && !e.exitOn; n++) { r.frame(h.pad()); if (k.log.length) for (const far = k.ball.k; floors.length <= far; ) floors.push(n / 30); }
   for (const q of k.log) did[q.what] = (did[q.what] ?? 0) + 1;

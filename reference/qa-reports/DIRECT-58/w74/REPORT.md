@@ -16,7 +16,19 @@ New hand `slow`: two to four seconds before every word, one in five on a landing
 | **Normal, slow** | 292 s | **139 s** | **7.3** |
 | Easy, slow | 211 s | 57 s | 2.4 |
 
-**What is left:** seven yawns are too many for a slow child on Normal. The eye stays open 0.5 s longer after each miss. TRIED in a copy only, not in the game: the first miss adds 0.5 s as now, the second 1.5, the third 2.5 and so on. Slow on Normal: 292 -> 222 s, 7.3 -> 3.4 yawns; slow on Easy 211 -> 203 s, 2.4 -> 2.0; ordinary (0.55) and child (1.1) as they were; 40 of 40 out each. It is ENG-W6BASKET's rule and the lead's call.
+ENG-BOTS2 ran theirs again on 36609a460: 264 of 264 out; the word trap is taken back.
+
+**The giant's patience grows (the lead's yes, 12-23):** the first miss keeps his eye open 0.5 s longer as before, the second 1.5 more, the third 2.5 more, and so on (headRoll.ts `stays`, ENG-W6BASKET's file, a commit of its own with its test).
+
+| Normal, 16 rides a row, all out | whole ride | he takes them back | most |
+|---|---|---|---|
+| 1 s before every word | 136 s | 0.4 | 2 |
+| 2 s | 193 s | 3.1 | 4 |
+| 2 to 4 s | 214 s | 3.2 | 5 |
+| 2.5 to 5 s | 241 s | 3.7 | 4 |
+| 5 s | 267 s | 4.1 | 5 |
+
+Easy: 142 to 258 s, 0.1 to 3.3, at most 5. The level's test holds it: 0.3 to 5 s, even and uneven, both settings, a hand that is always right and one that is now and then wrong: out of every floor, no heart, five yawns at the most.
 
 ## After READ-1's cold play: the lead's six (1ac4612d5)
 

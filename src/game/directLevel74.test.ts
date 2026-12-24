@@ -67,8 +67,11 @@ test("A WALL WHERE ANYBODY COULD LEAP OUT (ENG-W6BASKET's rule): at the closed e
   }
 });
 
-test('WHO THINKS TWO TO FOUR SECONDS BEFORE EVERY WORD, and says one in five on a landing wrong, still comes out: no floor goes round for ever (ENG-BOTS2)', () => {
-  for (const s of BOTH) for (const seed of [1, 2, 3]) { const q = ride74(s, 'slow', false, seed, 600); assert.ok(q.out, `${s}, ${seed}: ${q.at}`); }
+test('HOWEVER LONG HE THINKS, he comes off every floor (the lead, 12-23): 0.3 to 5 s before every word, even and uneven, now and then a wrong one; and the giant takes the two back five times at the most, where it was twelve', () => {
+  const even = [0.3, 0.7, 1, 1.4, 1.7, 2, 2.3, 2.6, 3, 3.5, 4, 5].map((t) => [t, t] as [number, number]), uneven: Array<[number, number]> = [[0.3, 2], [0.3, 5], [1.6, 2.4], [2, 3], [2, 4], [2.5, 5]];
+  for (const s of BOTH) for (const who of ['sure', 'slow'] as const) for (const pace of [...even, ...uneven]) for (const seed of [1, 2]) {
+    const q = ride74(s, who, false, seed, 600, pace), name = `${s}, ${who}, ${pace.join(' to ')} s, ${seed}`; assert.ok(q.out, `${name}: ${q.at}`); assert.equal(q.lost, 0, name); assert.ok((q.did.yawn ?? 0) <= 5, `${name}: taken back ${q.did.yawn} times`);
+  }
 });
 
 test('THE BOTTOM: both bodies whole, any hand goes up by their palms and their vine to the broken edge and out along it (stand-in heads)', () => {
