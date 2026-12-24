@@ -29,3 +29,8 @@ The sloth statues in the ground and in 7-2's halls: they wait for Matt's answer.
 
 1 cured by ENG-LIGHT's lean on the ten levels (measured on 7-7: red over blue 19 sideways, 20 upright); the toys 7-51 to 7-59 do not get it. 2, 6 (7-8), 8: ENG-W6LEAF, 3bc52e313. 3, 4, 5: fbe2e4008, in the game. 6 (7-2), 9: 19ff5bc35, with 7-10's walls, 7-4's chute, light and
 spy-holes (SCOUT-W6's half), w7-far's ruled edge and the Golem's ending card. 7: handed to DIRECT-52, who has the cure (a piece of its own at the wall's foot, d9b99917d).
+
+## The rule for all ten: no bright red or orange root in World 7's ground (the lead, 12-24)
+
+Two sources. (1) `w7FaceArt.ts` laid old fig roots over the soil: out since fbe2e4008. (2) The ground's own sheets have brick-red roots PAINTED in them: `ground/w7.webp` (all ten levels), `kits/w7.webp`, and 7-6's copies of the soil in `w7/hall76.webp` and `w7/dig.webp`.
+`rootcolour.py` brings them down to an old gray-brown bark, their light kept, the fallen leaves kept: 95814c39a. `roots-before-after.jpg`. **Whoever paints or cuts a new piece of World 7's soil runs it through that script.** Not touched: the friezes of the temple wall (stone, not roots), `w7/vine-anchors.webp` (no level draws it).

@@ -126,7 +126,10 @@ part('doorGlow', -90, -140, 180, 180)(lambda o: paint(o, smooth(1, 0, np.hypot(o
 for n, h in (('palm', 85), ('palmS', 38)):
     @part(n, -h - 6, -6, 2 * h + 12, 42)
     def _(o, h=h): m = his(o, f'M{-h + 8} .5 L{h - 8} .5 C{h} 2 {h + .5} 10 {h - 3} 18 C{h - 10} 27 {h - 20} 28 {h - 28} 28 L{-h + 28} 28 C{-h + 20} 28 {-h + 10} 27 {-h + 3} 18 C{-h - .5} 10 {-h} 2 {-h + 8} .5 Z', 6471 + h, 1.08, 9, 14, [(f'M{-h * .5} 8 Q0 16 {h * .5} 8', 1.5, .3, 2.8)]); tread(o, m, -h + 6, h - 6, 0, 3.4)
-part('arm', -30, 0, 60, 100)(lambda o: his(o, 'M-24 -3 C-27 20 -23 40 -25 60 C-27 80 -23 90 -24 103 L24 103 C23 90 27 80 25 60 C23 40 27 20 24 -3 Z', 6475, .84, 11, 20, [('M-24 48 Q0 58 24 48', 1.6, .3, 3.)]))
+@part('arm', -30, 0, 60, 100)
+def _(o):  # (a piece out of the middle of a longer one, its end run over into its beginning: carved alone it had a dark dash at every joint, DIRECT-59)
+    q = Sheet(-30, -60, 60, 230, 6475); his(q, 'M-24.4 -80 L-24.4 0 C-27 20 -23 40 -25 60 C-27 80 -24.4 90 -24.4 100 L-24.4 190 L24.4 190 L24.4 100 C24.4 90 27 80 25 60 C23 40 27 20 24.4 0 L24.4 -80 Z', 6475, .84, 11, 20, [('M-24 48 Q0 58 24 48', 1.6, .3, 3.)])
+    a, n, f = 60 * S, 100 * S, 14 * S; k = np.linspace(0, 1, f)[:, None]; A = np.dstack([q.rgb * q.a[..., None], q.a]); t = A[a:a + n].copy(); t[:f] = A[a + n:a + n + f] * (1 - k[..., None]) + t[:f] * k[..., None]; o.a[:] = t[..., 3]; o.rgb[:] = t[..., :3] / np.maximum(t[..., 3:], 1e-4)
 part('ledge', -4, -5, 108, 48)(lambda o: (st(o, rr(0, 20, 88, 34, 5), 6481, .56, 4, 6), tread(o, st(o, rr(0, .4, 100, 23, 5), 6482, .92, 7, 10), 0, 100, 0, 3.4)))
 part('pilaster', -4, 0, 30, 156)(lambda o: ([st(o, rr(2, y + .8, 20, y + h - .8, 3), 6485 + i, (.34, .31, .35)[i], 5, 7) for i, (y, h) in enumerate(((-4, 58), (54, 50), (104, 58)))], st(o, rr(-2, -4, 24, 13, 3), 6489, .4, 4, 5)))
 part('fade', 0, 0, 160, 8)(lambda o: paint(o, smooth(0, 1, 1 - o.gx / 160), (9, 10, 14)))
