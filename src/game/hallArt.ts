@@ -2,6 +2,7 @@
  * THE GOLEM'S HALL, DRAWN (hall.ts; pieces/hallPiece.ts), in the great sleeper's own stone (holdStone.ts; ART-W6). Till that picture is in, gray: SCOUT-W7's figures from the gray page (design/v2/w7-halls-page, b87c687f1), in the hall's own px. Stand-ins: the
  * sentries' looks and the golem's stone come painted from the world's art. A piece that can go has a gold rim, so it is told from plain floor (the lead, 12-23).
  */
+import { solidBand } from './backdropOpen.ts';
 import { drawSentryMan } from './sentryArt.ts';
 import { shaft, type Palm } from './hallPalm.ts';
 import type { Man, SentryRow } from './sentryMan.ts';
@@ -135,7 +136,8 @@ function house(c: Ctx, r: HallLaid, [a0, b0, u0, v0]: readonly number[]) {
   }
   // (under it all; and a hole in the lowest floor goes down into the dark)
   if (v0 > y1) {
-    c.fillStyle = '#0a0b0f'; c.fillRect(Math.max(A, 0), y1, Math.min(B, W) - Math.max(A, 0), foot - y1);
+    // (from a little higher than the lowest floor's foot, which is uneven: a hairline of evening showed under it, DIRECT-59)
+    c.fillStyle = '#0a0b0f'; c.fillRect(Math.max(A, 0), y1 - 4, Math.min(B, W) - Math.max(A, 0), foot - y1 + 4);
     mass(A, 0, y1, foot); mass(W, B, y1, foot); holdDim(c, 0, -1, -A, y1, foot); holdDim(c, W, 1, B - W, y1, foot);
     for (const [a, b] of floorRuns(r, low)) if (b - a < 46) for (let y = y1; y < Math.min(foot, y1 + 400); y += 200) holdPut(c, 'postLong', a, y, (b - a) / 22, 1); else mass(Math.max(0, a), Math.min(W, b), y1, foot);
     holdPut(c, 'dark', A, y1, (B - A) / 8, 1.2);
@@ -148,6 +150,14 @@ function house(c: Ctx, r: HallLaid, [a0, b0, u0, v0]: readonly number[]) {
 const APART = 960;
 /** and to the right right up to the next: after the last hall no other house takes over, and lying down, on a long phone, he saw the sky behind the end of the wall */
 const BEYOND = 1700;
+/** (ENG-LIGHT) the largest band of a view (the hall's own px) that is its solid stone: no sky and no hills are drawn behind it (stagePiece.types.ts hides). Its windows in the top storey, what is over
+ *  its broken roof, and what is past its two ends are open */
+export function hallHides(r: HallLaid, v: { x0: number; x1: number; y0: number; y1: number }) {
+  if (!loadHold()) return null;
+  const far = 1e6;
+  return solidBand(v, [{ x0: -far, x1: far, y0: -far, y1: -OVER + 40 }, { x0: -far, x1: -APART + 2, y0: -far, y1: far }, { x0: wide(r) + BEYOND - 2, x1: far, y0: -far, y1: far }, { x0: -far, x1: far, y0: (r.floors - 1) * FH + TH + 890, y1: far },
+    ...r.cols.map((_, k) => ({ x0: left(k) + PW / 2 - 46, x1: left(k) + PW / 2 + 46, y0: -182, y1: -58 }))]);
+}
 /** the dark inside, its hands in the walls, and the pieces */
 export function drawHall(c: Ctx, r: HallLaid, s: HallRun, eyes: readonly number[], his: number, see: readonly number[] = [-APART, APART * 2, -900, 1800]) {
   const W = wide(r), y1 = (r.floors - 1) * FH + TH, stone = loadHold();

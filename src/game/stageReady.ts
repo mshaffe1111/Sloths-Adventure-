@@ -102,7 +102,7 @@ export async function readyBuiltStage(
   // (ENG-LIGHT: a level whose light passes by his x: the backdrop it opens in, and the next one's where a turn is near, in place of the
   //  stage's own: w5LightRow.ts HOLD)
   const light = lightSets(stage, engine);
-  const back = Promise.all([light ? setsReady(light) : backdropReady(cfg.worldIndex, cfg.id, stageUsesCanopy(cfg)), reveal ? revealReady(reveal, deadline) : null]);
+  const back = Promise.all([stage.ownLight ? null : light ? setsReady(light) : backdropReady(cfg.worldIndex, cfg.id, stageUsesCanopy(cfg)), reveal ? revealReady(reveal, deadline) : null]);
   const left = () => deadline - performance.now();
   // the first frame, drawn here under the card: whatever it asks for starts loading now (a boss and its lair, a sheet a module loads
   // the first time something draws it), and everything asked for so far is waited for
@@ -125,7 +125,7 @@ export async function readyBuiltStage(
   letAnimalsGo(cfg, keys);
   await waitAll(urls);
   // (the time is up on a slow phone: the first view's forest stands all the same, or is waited for while its files are still coming)
-  if (!live()) await firstViewStands(light?.[0] ?? backdropStem(cfg.worldIndex, cfg.id), FOREST_MS);
+  if (!live() && !stage.ownLight) await firstViewStands(light?.[0] ?? backdropStem(cfg.worldIndex, cfg.id), FOREST_MS);
   // (and no figure opens as its plain stand-in: past the deadline too, as long as its picture is on its way: pictureHold.ts; what came so late still gets its first draw under the card)
   await picturesIn(frame, live);
   deadline = Math.max(deadline, performance.now() + 1500);

@@ -12,6 +12,9 @@ import { thornbarkSprite } from './thornbarkSprite.ts';
 import { drawMilo } from './miloVariants.ts';
 import type { StoryScene, SceneActor, ScenePhoto, BloomStage } from './story.ts';
 import { drawGiant, giantK } from './storyGiant.ts';
+import { drawStatue, statueK } from './storyStatue.ts';
+import { drawTen } from './storyTen.ts';
+import { tallStrips } from './storyTall.ts';
 import { drawCastleBackdrop, FORTRESS_CASTLE } from './castleSprites.ts';
 import { drawDotStoryFrame, poseFrame, warmStoryDot } from './dotSprite.ts';
 import { leaveStoryGuardians, warmStoryGuardians } from './storyGuard.ts';
@@ -934,6 +937,8 @@ function drawActor(ctx: CanvasRenderingContext2D, a: SceneActor, w: number, h: n
   if (a.kind === 'flicker') { drawFlickerActor(ctx, a, w, h, t, scroll); return; }
   if (a.kind === 'soldier') { drawSoldierActor(ctx, a, w, h, t, ground, scroll); return; }
   if (a.kind === 'giant') { const pokey = giantLooksAt === null ? -0.8 : Math.max(-1, Math.min(1, (giantLooksAt - a.x) * 2.2)); drawGiant(ctx, a.x * w - scroll, ground * h + SINK, giantK(w) * (a.scale ?? 1), a.giant ?? 'listens', pokey, t); return; }
+  if (a.kind === 'ten') { drawTen(ctx, w, ground * h + SINK, a.scale ?? 1, a.x * w - scroll, ground * h - 235 * giantK(w), t); return; }
+  if (a.kind === 'statue') { drawStatue(ctx, a.x * w - scroll, ground * h + SINK, statueK(w) * (a.scale ?? 1)); return; }
   if (a.kind === 'cel') { drawCelActor(ctx, a, w, h, t, ground, scroll); return; }
   // Pokey and Meeca: the painted characters, one engine (moods, moves, ground, shadow)
   if (a.kind === 'milo' && a.portrait) { drawPortrait(ctx, a, w, h, t, ground, scroll); return; }
@@ -1136,41 +1141,7 @@ function drawSetPiece(ctx: CanvasRenderingContext2D, world: number, mood: StoryS
       }
       break;
     }
-    case 7: {
-      // ancient temple gate with a glowing rune
-      const gx = w * 0.68;
-      const gy = h * 0.8;
-      ctx.fillStyle = '#6b7a69';
-      ctx.fillRect(gx - 150, gy - 280, 56, 280);
-      ctx.fillRect(gx + 94, gy - 280, 56, 280);
-      ctx.fillRect(gx - 170, gy - 310, 340, 40);
-      ctx.fillStyle = '#4e5c4e';
-      ctx.fillRect(gx - 90, gy - 240, 180, 240);
-      const gl = 0.55 + Math.sin(t * 2.4) * 0.25;
-      const rg = ctx.createRadialGradient(gx, gy - 130, 4, gx, gy - 130, 110);
-      rg.addColorStop(0, `rgba(255, 190, 90, ${gl})`);
-      rg.addColorStop(1, 'rgba(255, 190, 90, 0)');
-      ctx.fillStyle = rg;
-      ctx.beginPath();
-      ctx.arc(gx, gy - 130, 110, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.strokeStyle = `rgba(255, 220, 140, ${0.6 + gl * 0.4})`;
-      ctx.lineWidth = 4;
-      ctx.beginPath();
-      ctx.arc(gx, gy - 130, 30, 0, Math.PI * 2);
-      ctx.moveTo(gx - 44, gy - 130);
-      ctx.lineTo(gx + 44, gy - 130);
-      ctx.moveTo(gx, gy - 174);
-      ctx.lineTo(gx, gy - 86);
-      ctx.stroke();
-      ctx.fillStyle = 'rgba(100, 190, 80, 0.85)';
-      for (let i = 0; i < 6; i++) {
-        ctx.beginPath();
-        ctx.ellipse(gx - 160 + i * 64, gy - 308, 30, 10, 0, Math.PI, 0);
-        ctx.fill();
-      }
-      break;
-    }
+    // (World 7 has none: its painting's own ruins are the picture. No last case for whoever has none: World 7 fell into World 1's sun shafts for an afternoon, 12-24)
     case 8: {
       // huge moon
       const mx = w * 0.78;
@@ -1383,7 +1354,7 @@ function drawSetPiece(ctx: CanvasRenderingContext2D, world: number, mood: StoryS
       });
       break;
     }
-    default: {
+    case 1: {
       // Emerald Canopy: warm sun shafts (from the top of the view, upright too)
       ctx.translate(0, -top);
       h += top;
@@ -1615,7 +1586,10 @@ function drawPlanned(ctx: CanvasRenderingContext2D, scene: StoryScene, t: number
   } else {
     ctx.save();
     ctx.translate(0, -top);
-    withBakeScale(STORY_BAKE, () => renderScenery(ctx, scene.world, camX, 0, w, vh * (1 + lift) + 4, t, true));
+    // (upright, World 7: the painting is not blown up to the tall screen, where only a few leaves of it were left, but as near as in the levels, its land behind the ground he stands on and its sky over it)
+    //  (its nearest trees end just at the top of the screen, however tall that is: past their end the painting is only stripes)
+    const tall = scene.world === 7 && vh > w * 1.3 ? tallStrips(top + h * ground) : null, view = tall?.view ?? vh * (1 + lift) + 4;
+    withBakeScale(STORY_BAKE, () => renderScenery(ctx, scene.world, camX, 0, w, view, t, true, tall?.strips ?? view));
     ctx.restore();
     drawSetPieceScrolled(ctx, scene.world, scene.mood, w, h, t, scene.castle, scroll, top);
   }

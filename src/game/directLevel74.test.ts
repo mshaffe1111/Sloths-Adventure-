@@ -246,3 +246,33 @@ test("EASY'S HEARTS lie on bare stone: none in a bed, over a hole, or in the way
   const st = open74('easy').e as unknown as { collectibles: Array<{ type: string; x: number; y: number }> }, L = MARKS_74.easy.landings, hearts = st.collectibles.filter((c) => c.type === 'heart'); assert.ok(hearts.length >= 3);
   for (const h of hearts) for (const l of L) if (Math.abs(h.y - l.y) < 120) { for (const b of l.beds) assert.ok(Math.abs(h.x - b) > 82 + 14, `the heart at ${h.x} lies in the bed at ${b}`); assert.ok(Math.abs(h.x - l.rest) > 80 + 18, `the heart at ${h.x} hangs over the hole`); }
 });
+
+test('NOBODY GOES OUT PAST THE TWO FRIENDS (DIRECT-58, 12-24: holding right in the last fall set him on the edge, and he walked out by the door): however he falls in, and however late, he comes down to them; the loose stones give way once they stand up with him there, and he gets out', () => {
+  const ways: Record<string, (i: number) => object> = { right: () => ({ right: true }), left: () => ({ left: true }), up: () => ({ up: true }), 'right, leaf': () => ({ right: true, jump: true }), 'up, jump': () => ({ up: true, jump: true }), 'right, twice': (i) => ({ right: true, jump: i % 10 < 7, press: i === 6 }), 'right, late': (i) => (i > 9 ? { right: true, jump: true, press: i === 10 } : {}) };
+  for (const s of BOTH) for (const late of [0, 14]) for (const from of [-60, 0, 60]) for (const [name, pad] of Object.entries(ways)) {
+    const r = open74(s), k = headOf(r), h = hand74(r, s, 'sure', 1), e = r.e as unknown as { exitOn: boolean; pieces: Array<{ kind: string }> }, two = e.pieces.find((q) => q.kind === 'twoBodies') as unknown as { row: { stones: number }; pair: import('./twoBodies.ts').Pair }, who = `${s}, ${name}, from ${from}, ${late} s late`;
+    let n = 0; while (n++ < 9000 && !k.pair.landings[1].open) r.frame(h.pad()); const L = MARKS_74[s].landings[1], B = MARKS_74[s].bottom, stones = r.platforms.find((q) => q.id === two.row.stones)!;
+    // (late: he stays up on the bare floor beside the hole while both go home, and they are whole and stand)
+    if (late) { r.stand(L.rest - 180, L.y); for (let i = 0; i < late * 30; i++) r.frame({}); assert.ok(two.pair.home(0) && two.pair.home(1), who); }
+    assert.ok(!stones.broken, `${who}: open before he has been down`); r.stand(L.rest + from, L.y + 4); let t = 0; for (; t < 300 && !(r.p.grounded && r.p.y > B.y - 6); t++) { r.frame(pad(t) as never); assert.ok(!e.exitOn && !r.p.climbing, `${who}: past them`); if (r.p.grounded && r.p.y < L.y + 60) r.stand(L.rest, L.y + 40); }
+    assert.ok(t < 300, `${who}: he is at ${(r.p.x - L.rest).toFixed(0)}, ${r.p.y.toFixed(0)}`);
+    if (from === 0) { for (t = 0; t < 1800 && !e.exitOn; t++) r.frame(h.pad()); assert.ok(e.exitOn && stones.broken, `${who}: not out`); }
+  }
+});
+
+test('BY THE LOOSE STONES NOBODY IS CAUGHT (the lead, 12-24): set down anywhere about them and over them he never hangs between them and the landing, and gets down; once fallen they stay fallen, through a lost life as well', () => {
+  for (const s of BOTH) {
+    const r = open74(s), k = headOf(r), h = hand74(r, s, 'sure', 1), e = r.e as unknown as { exitOn: boolean; lives: number; pieces: Array<{ kind: string }>; loseLife(why: string): void }, two = e.pieces.find((q) => q.kind === 'twoBodies') as unknown as { row: { stones: number }; pair: import('./twoBodies.ts').Pair };
+    let n = 0; while (n++ < 9000 && !k.pair.landings[1].open) r.frame(h.pad()); const L = MARKS_74[s].landings[1], B = MARKS_74[s].bottom, st = () => r.platforms.find((q) => q.id === two.row.stones)!;
+    assert.deepEqual([st().y, st().y + st().height], [L.y, B.edge], 'no room over them, none under');
+    // (the friends held still meanwhile, or they would stand up and the stones be gone; down there: on the floor, or on a head that lies on it)
+    const piece = two as unknown as { step?: unknown }, low = B.y - 134; piece.step = () => {};
+    for (let x = st().x - 60; x <= st().x + st().width + 60; x += 6) for (let y = L.y - 90; y < B.edge; y += 30) {
+      if (x > st().x - 22 && x < st().x + st().width + 22 && y > L.y) continue; if (x > st().x + 20 && y > L.y) continue; // (in the stones, or in the landing's own floor)
+      r.stand(x, y); for (let i = 0; i < 40; i++) r.frame({ right: true }); for (let i = 0; i < 120 && r.p.y < low; i++) r.frame({ left: r.p.x > L.rest + 6, right: r.p.x < L.rest - 6 }); assert.ok(r.p.y >= low && !st().broken, `${s}: set down at ${(x - L.rest).toFixed(0)}, ${y}, he is at ${(r.p.x - L.rest).toFixed(0)}, ${r.p.y.toFixed(0)}`);
+    }
+    delete piece.step; for (let i = 0; i < 3000 && !st().broken; i++) r.frame(h.pad()); assert.ok(st().broken && r.p.y > B.edge + 100, `${s}: they fell with him down there`);
+    const lives = e.lives; (Object.getPrototypeOf(r.e) as typeof e).loseLife.call(r.e, 'hurt'); for (let i = 0; i < 150; i++) r.frame({}); assert.ok(e.lives === lives - 1 && r.p.y < L.y && st().broken, `${s}: back at his flag, and they stand again`);
+    for (let i = 0; i < 4500 && !e.exitOn; i++) r.frame(h.pad()); assert.ok(e.exitOn && st().broken, s);
+  }
+});

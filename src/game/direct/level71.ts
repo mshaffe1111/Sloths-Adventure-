@@ -20,6 +20,7 @@
  */
 import type { Beat, DirectLayout, Floor, Setting } from './lay.ts';
 import { GATE, type FaceRow } from '../faceStone.ts';
+import type { HouseRow } from '../oldHouse.ts';
 import { openDoorLayout, SEVEN } from './openDoorHarness.ts';
 import { crackToyLayout, EIGHT, NINE } from './crackHarness.ts';
 
@@ -54,6 +55,16 @@ export const PETALS_71 = [
   [SEVEN.four.tiles[2] + 30, G - 140], [CUT + 580, G - 200], [HOPS_71[0], G - 160], [JX + 140, G - 430], [HOPS_71[1], G - 160], [EX + EIGHT.face, G - EIGHT.tile.up - 100], [HOPS_71[2], TOP - 160], [FX + 900, TOP + LOOSE_71.deep - 34],
   [QX - 60, TOP - KEEP_71.shelf[2] - 110], [RX - 220, TOP - 140],
 ] as const;
+
+/** what the last third STANDS on (oldHouse.ts, looks only: no box, pale behind him): the earth before K, K's pit and the hard room lay high over the ground on nothing at all, and upright one sees right in
+ *  under them (Matt: what should be fastened to the ground doesn't float; the lead's second look, 12-24). Three old arcades: under the earth and the pit, a column under each of its walls; under the
+ *  hard room's earth, down to its own floor; and under that floor. No two columns farther apart than an arch
+ *  spans, and the last ones a bracket's width in from the end, or it stuck out past the beam */
+export const STANDS_71: readonly HouseRow[] = [
+  { x0: KX - 701, x1: KX + 601, y0: TOP + 190, y1: TOP + 236, legs: [KX - 645, KX - 438, KX - 232, KX - 25, KX + 260, KX + 545], foot: G },
+  { x0: RX + 6, x1: RX + 752, y0: TOP + 70, y1: TOP + 112, legs: [RX + 66, RX + 276, RX + 486, RX + 696], foot: TOP + NINE.under.deep },
+  { x0: RX - 330, x1: RX + 960, y0: TOP + 350, y1: TOP + 392, legs: [RX - 274, RX - 38, RX + 198, RX + 434, RX + 669, RX + 904], foot: G },
+];
 
 /** the one line of the road (dotLinesData.ts) */
 export const LINE_71 = "Cracked tiles. Don't stand still.";
@@ -96,6 +107,10 @@ export function build71(s: Setting, from: Start71 = 'foot'): DirectLayout {
   seven[3].floors = seven[3].floors!.map((f) => (f.x1 === SEVEN.seven.crack[0] ? { ...f, x1: CUT } : f));
   seven[4].floors = [...seven[4].floors!, stone(CUT + V.end, CUT + V.end + 50, G - V.tiles[3][2]), stone(CUT + V.end + 50, IN + SEVEN.seven.crack[0], G)];
   seven[6].floors = [...seven[6].floors!, stone(HOPS_71[0] - 20, HOPS_71[0] + 20, G - LOW_71, LOW_71)];
+  // (6's first gate: its stone is low, for he must get out over it, and open it hung in the open sky: it hangs in its own old gateway, two columns and a lintel behind him (oldHouse.ts,
+  //  ENG-W6MUD). Looks only)
+  const door = IN + SEVEN.six.nearGate, high = G - SEVEN.tall - LOW_71;
+  seven[5].houses = [{ x0: door - 126, x1: door + 126, y0: high, y1: high + 46, legs: [door - 72, door + 72], foot: G }];
   for (const k of [4, 5]) seven[k].faces = seven[k].faces!.map((f) => ({ ...f, answer: { ...f.answer!, rest: { normal: GATE.rest.normal, easy: GATE.rest.easy + (k === 4 ? LONGER_71.five : LONGER_71.six) } } }));
   // 8: its road goes on to R not to the room; and its ground ends at a wall, up to the road, which shuts R's gully off too
   const eight = moved(b8, EX, 0);
@@ -173,7 +188,7 @@ export function build71(s: Setting, from: Start71 = 'foot'): DirectLayout {
         cracks: [{ x0: t0, x1: t1, y: TOP, lands: TOP + K.deep, home }],
       },
       nine,
-      { name: '10 the quiet end', x0: q0 - 50, x1: RX, floors: quiet, words: [{ word: 'MIND', x: Y71.door, y: Y71.last - 195, near: 170 }], afar: [{ what: 'chairs', x: QX + 440, y: Y71.last - 40, par: 0, from: q0, to: RX, over: Y71.last }] },
+      { name: '10 the quiet end', x0: q0 - 50, x1: RX, floors: quiet, houses: [...STANDS_71, /* (and the two great blocks over K's gate, which hung by their left end: hangcheck.ts. ENG-W6MUD) */ { x0: RX - 300, x1: RX - 30, y0: roof, y1: roof, legs: [RX - 300, RX - 30], foot: TOP, plain: true }], words: [{ word: 'MIND', x: Y71.door, y: Y71.last - 195, near: 170 }], afar: [{ what: 'chairs', x: QX + 440, y: Y71.last - 40, par: 0, from: q0, to: RX, over: Y71.last }] },
     ] as Beat[]).map(courts).map((b, k) => (k ? b : { ...b, petals: [...(b.petals ?? []), ...PETALS_71.map(([x, y]) => ({ x, floor: y + 34, n: 1 }))] })),
   };
 }

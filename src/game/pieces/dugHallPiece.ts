@@ -38,7 +38,7 @@ const HIM = 96;
 
 export class DugHallPiece implements StagePiece {
   readonly kind = 'dugHall';
-  /** the old wall and the daylight of his way out lay over the flag that stands in it (thingsee.mjs, 12-24) */
+  /** (its old wall and its way out, with the light in it, are painted over the ground: the flags stand before them; ENG-W6LEAF) */
   readonly paintsOver = 'back' as const;
   /** [ENG-W6MUD] what the view shows, for what is drawn by its rows */
   private sees = { x0: 0, y0: 0, x1: 0, y1: 0 };
@@ -356,7 +356,7 @@ export class DugHallPiece implements StagePiece {
       const w = this.hollow();
       if (w) {
         // (his way out runs on under the rock over it: the old wall stands behind him there too, stones over his head, and before the hall has fallen its earth beside him, broken, not cut)
-        P.runOn(ctx, 'back', right, w.y, w.w, BAY.h, h.x0, h.y, box); P.joinOn(ctx, 'r', right + w.w, w.y, BAY.h, h.x0, h.y, box, 'back'); P.underside(ctx, right, w.y, w.w);
+        const m = P.mouth(w.w, 'wall'); P.runOn(ctx, 'back', right, w.y, w.w - m, BAY.h, h.x0, h.y, box); P.joinOn(ctx, 'r', right + w.w - m, w.y, BAY.h, h.x0, h.y, box, 'back', m); P.joinOn(ctx, 'r', right - 1, w.y - 16, 17, h.x0, h.y, box, 'earth', Math.min(P.JOIN.deep, w.w)); P.underside(ctx, right, w.y, w.w);
         if (rockAt(h, n - 1, w.r)) P.dawn(ctx, right, w.y, w.w, BAY.h);
       }
       this.drawDoor(ctx);
