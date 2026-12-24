@@ -58,3 +58,10 @@ The lead's and SCOUT-W7's wishes. Picture: `last-look.jpg`, in DIRECT-58's own l
 
 **Checked:** 51 tests (the friends, 7-4's level, the heads, the tiles) green; DIRECT-58's child hand plays 7-4 whole, out by the door, with the real heads. Draw limits 7-97 both ways and 7-54 upright pass; **7-54 sideways fails by one**, in the hall before the slide, not mine: `w7SlideArt.ts` drawHallLight, 3 gradients a frame, limit 2. The level lock was NOT RUN on this commit.
 **Still to do:** the painted heads and bodies. Until then the face on the neck is mine and the rolling one ENG-W6BASKET's, so the look changes a little as a head comes home.
+
+## Cured after that (2f149bd3ca56ffaaa29843f96e3421a8349e7d55, on t-direct-58's 2396056573; 8:05 PM)
+**In aee0cdc4c the last look did not show in real play.** The heads' piece went on asking for the view after both heads had their bodies, and its box won; my pictures were from before the real heads were joined, and I had written that it worked. Now that piece stops asking once both are taken (one line in `headPiece.ts`). Played whole by DIRECT-58's child hand before and after, reading the view; a test in 7-4 itself is red without the line.
+- Sideways the wide view now ends 500 px from the vine, about halfway to the door, and eases back to its normal size from there (SCOUT-W7's wish). They sit down after 0.3 s.
+- **The two petals bloom on the vine.** Over the palms he missed the first from half of the palm and the second from either end, and then for good. On the vine he always passes them: tried from 32 starts.
+
+37 tests green before the petals (friends, 7-4's level, heads), 26 after them (friends, level). Draw check and lock NOT RUN on it.
