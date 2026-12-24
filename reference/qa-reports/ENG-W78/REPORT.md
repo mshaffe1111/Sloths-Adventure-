@@ -1,8 +1,8 @@
 # 7-8's tower: what its level needs (ENG-W78, on ENG-W6MUD's tower), Wed 12-23
 
-Newest: 2571c5d9508774ce7560a79923f42c62750d962f, `w78.bundle` (branch local-w7ways, on World 7's base 8c634cfbe). Toy 7-43 (`?fixture=foot`). Pictures: `foot-upright.webp`, `foot-sideways.webp`.
+Newest: 7b49d351d5dca0b196cc4958dfcf1a7e1be81b4d, `w78.bundle` (branch local-w7ways, on World 7's base 8c634cfbe). Toy 7-43 (`?fixture=foot`). Pictures: `foot-upright.webp`, `foot-sideways.webp`.
 
-**Worst first.** No person has played it. Who stands at the foot and watches instead of climbing has a still thumb for up to 6.0 s sideways on Easy; who climbs, 4.3 s at most (a child on Easy, waiting for his friend to wake). Whether he was thanked in 7-5 is not read from anywhere yet: the row says `asleep` or not.
+**Worst first.** No person has played it. Who stands at the foot and watches instead of climbing has a still thumb for up to 6.0 s sideways on Easy; who climbs, 4.3 s at most (a child on Easy, waiting for his friend to wake). The rows of 7-5 and 7-8 must each say one word for the thanks to count (below).
 
 ## 1. A knock at the foot of a small climb, the stone out at its end: `climb: true` on a stone
 The lead: "the breath in which the friend works is a climb of Pokey's". It comes a breath after the knock, as ever; not before it is in the picture (1.5 s later at the latest); as long as he is on the climb it stays, however slow he is; at the foot its 4 s run on. Held sideways the picture opens so that he sees it.
@@ -15,10 +15,21 @@ His floor may take him up from the foot by itself: `foot: 'up'` (DIRECT-56's ask
 His friend stands awake at that flag's place; the stones under it are out, the faces done, the windows shut.
 ## 4. Storey 9 (DIRECT-68's harness, toy 7-158)
 Plays on this base as they counted it: tries lost on Normal 1.0 / 0 / 0.4 / 4.6 (rush, sure, ordinary, child), on Easy 1.0 / 0 / 0 / 0.1. A fall from over 120 px costs the climb back and one heart on Normal, none on Easy (`missFloors`). The heart under it (`hearts`) stays while he is whole and comes once a run: not again after a fall, nor after a lost life. PROVEN by a test; no code needed.
-**To watch:** a child still loses 4 hearts of 5 there.
+**Too hard for a child, and cured** (the lead, 10:12 PM: 2 hearts or less for a child, the ordinary hand to go on missing): the heart under it comes again after every second fall that cost him one; one earned while the last still lies there is kept for him (`missFloors: [{ ..., heart: { x, every: 2 } }]`). DIRECT-68's hands, taught to fetch it, 100 goes each on Normal:
+
+| | tries lost | hearts it costs in the end | runs out of hearts |
+|---|---|---|---|
+| sure | 0 | 0 | 0 of 100 |
+| ordinary | 0.67 | 0.4 | 0 |
+| child, before (one heart, once) | 4.2 | 3.1 | 24 |
+| child, now | 4.2 | **2.0** (one in ten pays 3 or more) | 1 |
+
+Tried and left: the second tile 0.15 s longer. A child paid 2.2, but the ordinary hand never missed again (0.67 to 0). (DIRECT-68's 4.0 was a child who fetches no heart at all.)
+## 6. His friend remembers (the lead, 10:12 PM; settled with DIRECT-63)
+`keeps: true` on the sentry in 7-5, `asleep: 'unthanked'` on the tower's row in 7-8. Whoever stayed beside him till the moss was up finds him awake at his door, on his feet, looking for Pokey, and he goes in with no knock. Everybody else finds him there asleep. It counts at once and nothing takes it back. Kept as `sloth_w7_thanked` (`friendThanked.ts`): in the save file, gone with a new game.
 ## 5. The top: `ends: { stand, near, door: { x, edge } }` and `endsSelf: true` on the level
 Picture: `top-upright.webp`. Side by side he looks down over the edge once (1.1 s, his thumbs held), turns, and his friend looks at him; as the breath is over the moss goes up and his thumbs are his again; half a second later the door goes in, and the level is over as he walks into it. From the first look to the end 3.2 to 4.0 s. Nobody says a word. Moment: `ways:<id>:door`. The door is a gray slab: it wants paint.
 ## Found on the way
 The tower broke the draw check: nine gradients a frame, two allowed. Its glows are painted once now: one.
 
-CHECKED: 32 tests of the tower and the foot; planted faults red but two (one changes nothing to be seen, one is only a number moved); lock 3264 of 3264 against World 7's newest base, draw check PASS (7-96, 7-43, 7-158, 7-95), both on 23f81e0c9; the newest differs from it in one test line. The base's own ten changed stages (5-8, 6-1 to 6-9) build the same with the join as without.
+CHECKED: 32 tests of the tower and the foot; planted faults red but two (one changes nothing to be seen, one is only a number moved); lock 3264 of 3264 against World 7's newest base, draw check PASS (7-96, 7-43, 7-158, 7-95), the first on every hash, last on b0278e53c with 7-43, 7-158 and 7-75; the newest differs from that in tests only. The base's own ten changed stages (5-8, 6-1 to 6-9) build the same with the join as without.
