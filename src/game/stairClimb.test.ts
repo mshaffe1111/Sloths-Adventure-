@@ -4,6 +4,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { newWays, restWays, stepWays, WAYS, waysFaults, type Him, type WaysEvent, type WaysRow } from './twoWays.ts';
 import { STAIR, stairRow } from './direct/stairHarness.ts';
+import { TOWER_PARTS } from './towerStone.ts';
+import { readFileSync } from 'node:fs';
 import { climbStair, onStair, onStep } from '../../tools/inspect/stairPlay.ts';
 
 const DT = 1 / 30, { x, y } = STAIR, BOTH = [false, true];
@@ -59,4 +61,10 @@ test('rows laid wrong say so', () => {
   assert.match(waysFaults({ ...r, treads: [{ id: 'in', x0: 0, x1: 60, floor: y(0), by: 'out0' }, ...r.treads] }).join(), /face 'in' sends nobody up: he leaves 'out0' by himself/);
   assert.match(waysFaults({ ...r, changes: r.changes.map((c) => ({ ...c, up: undefined })) }).join(), /he would stay at 'out0' for good/); assert.match(waysFaults({ ...r, lifts: [{ ...r.lifts[0], through: ['out1', 'out2'] }] }).join(), /his floor is to take him up by itself: no lift goes up from 'out0'/);
   assert.match(waysFaults({ ...r, lifts: [{ ...r.lifts[0], through: ['out0', 'out1'] }] }).join(), /side by side to the top: no lift goes up to 'out2'/); assert.match(waysFaults({ ...r, stones: [{ ...r.stones[0], by: 'out2' }] }).join(), /he pushes it from the top, and is not up there before Pokey is/);
+});
+
+test('THE TOWER\'S PAINT: every part towerStone.ts draws is in its picture, whole, and each is in the catalog', () => {
+  const src = readFileSync(new URL('./towerStone.ts', import.meta.url), 'utf8'), cat = readFileSync(new URL('../../reference/art/CATALOG-MASTER.csv', import.meta.url), 'utf8'), used = new Set([...src.matchAll(/put\(g, ([^)]*?), /g)].flatMap((m) => [...m[1].matchAll(/'(\w+)'/g)].map((q) => q[1])));
+  for (const n of used) assert.ok(TOWER_PARTS[n], `'${n}' is in no picture`); assert.ok(used.size >= 15, `${used.size}`);
+  for (const [n, [px, py, w, h, , , bw, bh]] of Object.entries(TOWER_PARTS)) { assert.ok(px >= 0 && py >= 0 && px + w <= 1024 && py + h <= 330 && bw > 0 && bh > 0 && Math.abs(w / bw - h / bh) < 0.15, n); assert.ok(cat.includes(`game/w7/ways#${n},`), `${n} is not in the catalog`); }
 });
