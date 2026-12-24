@@ -31,7 +31,7 @@ About 27 minutes for a quick hand. The first six are six different verbs, and th
 **And one language for doors that count:** 7-5's face with eyes, not dots. One eye, two, three in 7-5; four in 7-9. "Now they count ME, too!"
 
 **4. THREE HOUSES CUT OPEN, one after the other: 7-7, 7-8, 7-9. (Two levels feel the same.)** Known since this afternoon; ruled then: 7-7 is OUTSIDE, no walls, a slope in gold light. Tonight its walls have grown, for good reasons: 360 over the highest ledge, so that no leap goes over. In gray it is now the most walled-in of the three.
-*Cure, only paint, but it must be in ART-W6's order before the walls are painted:* every wall in 7-7 is a tree trunk or a standing stone with sky on both sides of it, never masonry; 7-8 half sky, half dark; 7-9 black, and only what is his glows.
+*Cure, only paint, but it must be in ART-W6's order before the walls are painted:* every wall in 7-7 is a standing stone with a sleeping face, sky on both sides of it, trunks beside it as scenery, never masonry (9:42 PM: they sink, and only a face may); 7-8 half sky, half dark; 7-9 black, and only what is his glows.
 
 **5. THE LAUGH IN 7-7, told ten times. (A joke twice.)** A wrong push: one breath of nothing, the laugh, the way home, 8 s in all. It is the level's best joke the first time. Whoever tries things out meets it about ten times (SUM, DIRECT-62's model), 80 s of looking on.
 *Cure:* **whole the first time in each room, short after that:** half a breath, a chuckle, home at double speed, about 4 s. The first in the level stays as it is.
