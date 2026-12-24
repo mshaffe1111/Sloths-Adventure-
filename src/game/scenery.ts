@@ -10,7 +10,7 @@ import { dropSoft, stampSoft } from './softStamp.ts';
 import { newStillView, stillView } from './stillView.ts';
 import { getSceneSeed, onSceneSeedChange } from './sceneSeed.ts';
 import { canvasLost } from './canvasLost.ts';
-import { fitInkRow, inkTop } from './stripInk.ts';
+import { fitInkRow, inkFoot, inkTop } from './stripInk.ts';
 import { asideIn, drawAside, letAsideGo, makeHalf, spentCopies } from './stripAside.ts';
 import { FAR_WATER, drawFarLights } from './farWater.ts';
 import { drawPaintedLeaf } from './leafSprites.ts';
@@ -1833,7 +1833,7 @@ export const STRIP_FIT: Record<'far' | 'mid' | 'near', { k: number; a: number; a
 export function stripTop(part: keyof typeof STRIP_FIT, vh: number, s: number, yOff = 0): { top: number; dh: number } {
   const f = STRIP_FIT[part];
   const dh = H * s * f.k;
-  return { top: vh * f.at - f.a * dh + yOff, dh };
+  return { top: vh * f.at - f.a * dh + yOff + (part === 'far' ? letFar : letDown), dh };
 }
 
 /** where the painted backdrop's nearest strip ends in the view (its ground would be under it), as renderScenery lays it for this camera: what
@@ -1841,6 +1841,18 @@ export function stripTop(part: keyof typeof STRIP_FIT, vh: number, s: number, yO
 export function stripsFoot(world: number, camY: number, vh: number, stripVh = vh): number {
   const ps = Math.min(vh, stripVh) / H, { top, dh } = stripTop('near', vh, grown(world, 'near', ps), stripSlide(camY) * ps);
   return top + dh;
+}
+/** (ENG-W6LEAF) the painted strips let down (px of the view): in a flight over open air no ground covers the band under them. The far one no further than its sky has paint over the view */
+let letDown = 0, letFar = 0;
+/** let the backdrop down `k` (0 as ever .. 1) of the way to where the near strip's paint is whole to the bottom of the view: said for one drawing of it, and taken back (0) */
+export function letBackdropDown(k: number, world = 0, camY = 0, vh = 0, stripVh = vh): number {
+  letDown = letFar = 0;
+  if (!(k > 0)) return 0;
+  const set = ensure(world), ps = Math.min(vh, stripVh) / H, yo = stripSlide(camY) * ps, { top, dh } = stripTop('near', vh, grown(world, 'near', ps), yo);
+  const low = k * Math.max(0, vh - top - dh * inkFoot(set.near));
+  const room = !set.painted ? 0 : set.sky ? Math.max(0, -farCoverTop(set.far, set.sky, vh, ps, yo * 0.3)) : Infinity;
+  letFar = Math.min(low, room);
+  return (letDown = low);
 }
 /** how far the strips slide with the climb (design px): gentle, so the stretch that keeps their edges covered stays unnoticeable */
 const stripSlide = (camY: number): number => -Math.min(30, Math.max(-30, camY * 0.03));
@@ -1874,7 +1886,7 @@ export function farScale(sky: Layer | null | undefined, vh: number, s: number, y
   if (sky) return s;
   const f = STRIP_FIT.far;
   // top = vh * at - a * H * s * k + yOff <= 0
-  return Math.max(s, (vh * f.at + yOff) / (f.a * H * f.k));
+  return Math.max(s, (vh * f.at + yOff + letFar) / (f.a * H * f.k));
 }
 
 /**
@@ -3345,6 +3357,12 @@ export function setWeatherFloor(fn: ((x: number) => number) | null) {
   weatherFloor = fn;
 }
 
+/** a stage whose thunder is part of its play (hands.ts, ENG-W6LEAF): the sky's own flashes, which mean nothing, stay away, so a flash is always THE flash */
+let thunderOwned = false;
+export function setThunderOwned(on: boolean) {
+  thunderOwned = on;
+}
+
 function renderWeather(ctx: CanvasRenderingContext2D, look: Look, world: number, camX: number, vw: number, vh: number, time: number, lite = false, underVignette = false) {
   const wrap01 = (v: number) => ((v % 1) + 1) % 1;
   const count = Math.max(0, Math.round((WEATHER_COUNT[world] ?? 10) * (lite ? 0.5 : 1)));
@@ -3374,6 +3392,7 @@ function renderWeather(ctx: CanvasRenderingContext2D, look: Look, world: number,
         ctx.drawImage(streak, -2 - mid, 0, 4 + mid * 2, len);
       }
       ctx.restore();
+      if (heavy && thunderOwned) return; // (ENG-W6LEAF)
       if (heavy) {
         // lightning: two quick flashes every ~7s, with the painted bolt (bossFx.ts) forking down from the top
         const ph = time % 7.3;

@@ -1,9 +1,49 @@
 # DIRECT-62: 6-2 "Flat Water", the report
 
-**State (5:06 PM ET, Wed 12-23):** accepted by the lead "as a road and as a picture" (7099e722c, played whole); his last points of 4:39, 4:52 and 5:00 PM are in. Code head
-fb3dcacf5488652dfe4afad11134b7f39592322d, on World 6's 769c4a856 plus ENG-W6A's 916b9c396.
-**Exact next step:** World 6's 6 PM base, by the hash ENG-W6A sends (take its side of theV.ts, engine.ts, fallPrice.ts; `reference/qa-reports/ENG-W6A/PUSH-6.md`): merge, look at the gray mud heap upright and sideways,
-then lock, bots, drawcheck, frame time and the level's test once. Last hash to ENG-W6A by 6:30 PM. No full suite: once for all of World 6, on ENG-W6A's joined head (the lead).
+**State (10:56 PM ET, Wed 12-23): BOTH LEVELS DONE.** 6-2 accepted whole by the lead on 882f5717a3b0f21b0e80707795f612c2ddf48ee1 (World 6 only). **7-7 COUNTS (gray, with the painted sleepers): the lead played it whole by thumb in the real game on
+ee205ef6d67c9b2ed033bb1734ee2b72ee565af7.** Since then joined with main's release by REL-52's dedb59b60, and every check run again on the join: tests, draw check, lock, hands, thumb both ways up on both settings (`7-7/`).
+**Exact next step:** none, unless ENG-BOTS2 (wrong pushes a room) or READ-1 (a cold reading after 7-5) finds something. Then paint: ground, vines, hollows, the great hand, the arms, petals, the tree with the face, the Thorn Gate, Dot's ledge;
+and two lines in finds.ts that still put the bear behind a fern. NOT RUN: the full suite on t-direct-62, clipcheck, a real phone; bots over the live levels with the new landing help (engine.ts, ENG-LANDWALL).
+
+## The last round: its lines, and the shallows in paint (882f5717a)
+| What | Result |
+|---|---|
+| Story lines read whole, a phone's press (logs/lines-882f5717a.txt) | all of them 8 of 8, no word cut. Three more seeds: "just walking" 21 of 24, its three misses 4.8, 5.8 and 5.9 of 6 s |
+| Why two were not | on a fresh save "Flick up to hop up or over" cut into the jackfruit's line, and that one stood where "just walking" belongs. The hop is one bank sooner now (a step on the bank after the claws) and the jackfruit's line some steps later, only if the fruit flew |
+| Tried and thrown out | "just walking" after the fruit: whole in 8 of 8, and untrue: he sits 600 px or more behind, eating |
+| The shallows, the rings, the splash, the jackfruit and its root (ART-W6 a1caac9fa) | in, looked at both ways up (stills/the-shallows-upright.jpg, -sideways.jpg); frame time unchanged (11.3 / 11.2 ms, 18.1 / 18.2) |
+| Checks | types; 423 tests around it; 108 of 108 bots, nobody rescued; draw check 6-2, 6-6, 6-9; art check; generality. NOT RUN by me: the full suite |
+
+## The evening round, after READ-1 and SCOUT-W6
+| What | Result |
+|---|---|
+| 105 s of the same trunks and the same cream picture (READ-1) | **And then it got late:** from beat 8's bank on the hour turns from white to honey over 2,880 px, by where he is (`hours`, ENG-LIGHT). Accepted by the lead from the stills. Watched in motion, both ways up, both settings: no jump from one frame to the next inside the passage beyond what a trunk's edge makes anywhere (stills/then-it-got-late-in-motion.jpg). No long shadows |
+| Its cost (logs/roadwalk-6-2-late-light.txt, one walk each) | the turning stretch 0.73 of 4-3 upright, 1.01 sideways; the whole level 0.63 and 0.87 |
+| Every story line read whole in 7 of 8 plays (SCOUT-W6) | 8 of 8, but "He's just walking" 6 of 8: on Easy, on a save that has never had the first hop lesson, which nobody has by World 6 (logs/lines-ed2c74760.txt). A near passX had cut them |
+| "Hang still. Tuck your feet up." | in, the lead's yes: "he" was read as the otter |
+| First flag | at 2,280; the longest way between two is 2,296 |
+| On ed2c74760 | types clean; 235 tests around it green, one red that is 6-1's flags (levels.test.ts stops there); 108 of 108 bot plays home, quickest 135 s; drawcheck PASS. NOT RUN on it: lock, the full suite |
+| Open, not mine | rings on the moss (ENG-W6A); broken root ends in the air (ENG-STEPFOOT) |
+
+## The otter in paint: 419b82468d111dcb0ddf1eb837652bb31fd86692, one commit on ed2c74760
+ART-W6's sculpted Marsh Reaver in place of the flat drawing, wherever the V is laid (6-2, 6-6, 6-9), and the spear wherever it comes up. **He sulks for one second after a poke that had nobody**, inside the pause he makes anyway: when he pokes
+has not moved (theV.test.ts). Between two pokes in a row and at night he does not. His picture (166 KB) is asked for only as such a stage starts, not with the game as in the patch.
+| Check | Result |
+|---|---|
+| looks up, spear up, sulks: from one whole real play each way (a kid's bot, Normal) | stills/the-otter-in-a-real-play.jpg. Nothing of the roots shows through his face any more (READ-1) |
+| gives the fruit back; by night in 6-6 (eyes alone under a root) and 6-9 (his head on the water) | stills/the-otter-gives-and-by-night.jpg: Pokey was set down there, not played |
+| frame time with him in the picture, beside the old drawing | upright 12.1 and 12.1 ms, sideways 20.2 and 19.9 |
+| types; 106 tests around him; bots 72 of 72; drawcheck 6-2, 6-6, 6-9; artcheck; generality | green; the one red is artUse, eight World 5 pictures that wait for Matt |
+| NOT RUN | lock, the full suite |
+
+## The last round
+| What | Result |
+|---|---|
+| Two mends after a28ade248 | Four of Dot's lines were cut short on the real page (1.5 to 3.4 s of 4 to 6): the old line tool did not take a line down at its place. **So every "read whole" below, from before this, was too kind.** Now whole or within 0.2 s, but the jackfruit's in 6 plays of 8, and the gray's on Easy only 1.5 to 3.9 of 4 s (logs/lines-cf2c8004c.txt). And 2 of 13 slow plays on Easy leapt over the last bank and missed the ending: the first great step is 40 px higher, 59 of 59 get it (logs/fed-59-plays.txt) |
+| On cf2c8004c | types clean; 195 tests around the level; 108 of 108 bot plays home, 0 helped on, quickest 135 s; drawcheck 6-2 PASS |
+| On a28ade248, not run again | lock 3200 builds, only 6-2 moved; generality PASS; the mud in eight places and the new trunks looked at both ways |
+| Frame time against 4-3, a28ade248, three runs | **0.71 upright, 0.93 sideways; worst spot 0.86 and 0.78** (logs/frametime-a28ade248.txt) |
+| My own test changed | the gray line must be gone before the root he hangs under, "round" (it said before "over" ends, which cut it off) |
 
 ## The lead's last points
 | He asked | Now |
@@ -147,6 +187,9 @@ Open: the mud's shape. artUse is red on eight World 5 pictures (the lead: not th
 - Play the whole level through the lines tool the hour it is laid: it found the ending nobody ever heard.
 - What a bot loses here is time under a hungry spear, not the number of trees: measure by beat before moving anything.
 - A stills tool that jumps him about shows cards where no player sees them. Check by walking there.
+
+- A line that reads whole in the wrong place is still wrong: look at what stands on the screen while it is up before counting it.
+- A bot that knows the way never tries the wall. Let one loose that only wants OUT.
 
 ## Hours and cost
 From 10:26 AM; laid whole and played end to end by 10:54 AM; the head to play at 12:18 PM. About $25.60 so far (get_session, 12:22 PM).

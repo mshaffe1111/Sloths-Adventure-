@@ -1,0 +1,140 @@
+/** 7-2 "Brown Vines" (DIRECT-52; direct/level72.ts): it lays on both settings; both ways up every storey; each hop is one he can do; the crux cannot be skipped; and Easy asks no more than Normal */
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { FIRST_SET_72, FIRST_WALL, flight72, GROUND_72, layout72, places72, SECOND_SET_72, SECOND_WALL, SILLS_72, STARTS_72, WALL_72, WALL_TOY_72, type Storey, type WallAt } from './direct/level72.ts';
+import { STONE } from './climbStones.ts';
+import { NOSE } from './sneeze.ts';
+import { endFace } from './groundPaint.ts';
+import { layDirect } from './direct/lay.ts';
+import { buildThreadFixtureStage, threadFixtureLevel } from './threadFixtureStage.ts';
+
+/** what a tapped hop clears with room to spare (px; he rises 97); how far a hop with a flick to the side carries him while he rises 82, let go of (measured by touch, 12-23); how far he may
+ *  stand from a stone's middle; half his body where a wall stops him */
+const EASY_HOP = 85, GLIDE = 132, TOE = 11, BODY = 19;
+const walls = (s: 'normal' | 'easy'): Array<[string, readonly Storey[], WallAt]> => { const P = places72(s); return [['first', FIRST_WALL, P.A], ['second', SECOND_WALL, P.B]]; };
+const BOTH = ['normal', 'easy'] as const;
+
+test('it lays on both settings, from every start: every place of every stone, three noses, nothing refused', () => {
+  const places = [...FIRST_WALL, ...SECOND_WALL].reduce((a, q) => a + q.stones.length, 0);
+  for (const s of BOTH) {
+    const st = buildThreadFixtureStage(threadFixtureLevel(WALL_TOY_72), s);
+    assert.equal(st.climbStones!.flatMap((c) => c.stones).filter((q) => !q.home).reduce((a, q) => a + q.places.length, 0), places); // (without the forks' cross ones)
+    assert.equal(st.noses!.length, 3);
+    for (const from of STARTS_72) layDirect(threadFixtureLevel(WALL_TOY_72), layout72(s, from), s);
+  }
+});
+
+test('the stair: a foothold half way up every rise beside the open end of the beam over it, every step one easy hop, and out at the plank by the next door', () => {
+  for (const [name, storeys, W] of walls('normal')) storeys.forEach((s, k) => {
+    if (!s.beams) return;
+    const at = `${name} wall, storey ${k + 1}`, beams = W.beams.filter((b) => b.k === k), pegs = W.pegs.filter((q) => q.k === k);
+    assert.equal(s.beams % 2, 1, `${at}: an odd number of beams, or the stair ends at the far side`);
+    [...beams.map((b) => b.y), W.ys[k + 1]].forEach((y, i) => {
+      const from = i ? beams[i - 1].y : W.ys[k], q = pegs[i], over = beams[i];
+      assert.ok(from - q.y <= EASY_HOP && q.y - y <= EASY_HOP, `${at}, rise ${i + 1}: ${from - q.y} and ${q.y - y}`);
+      if (over) assert.ok(q.x + WALL_72.peg / 2 <= over.x0 || q.x - WALL_72.peg / 2 >= over.x1, `${at}, rise ${i + 1}: the beam lies over its foothold`);
+    });
+  });
+});
+
+test('the stones: from each to the next one hop up, and a plain flick from its middle comes down on it: he glides on in the air, so in the middle of the shaft they stand a real hop apart', () => {
+  for (const [name, storeys, W] of walls('normal')) storeys.forEach((s, k) => {
+    if (!s.stones.length || s.nose) return;
+    const hs = [0, ...s.stones.map((q) => q[1]), s.h];
+    for (let i = 1; i < hs.length; i++) assert.ok(hs[i] - hs[i - 1] <= EASY_HOP && hs[i] > hs[i - 1], `${name} wall, storey ${k + 1}, hop ${i}: ${hs[i] - hs[i - 1]} px`);
+    for (let i = 1; i < s.stones.length; i++) {
+      const [a] = s.stones[i - 1], [b] = s.stones[i], d = Math.sign(b - a), lands = Math.max(BODY, Math.min(WALL_72.shaft - BODY, a + d * GLIDE));
+      assert.ok(Math.abs(lands - b) <= STONE.w / 2 + TOE, `${name} wall, storey ${k + 1}, stone ${i} to ${i + 1}: a flick from ${a} comes down at ${lands}, the stone is at ${b}`);
+    }
+    assert.ok(W.x1 - W.x0 === WALL_72.shaft);
+  });
+});
+
+test('no nose repeats itself: sneezed up with no thumb at all he comes down on ground over it, and from there a hop or a stone that follows him leads on', () => {
+  for (const [name, storeys, W] of walls('normal')) storeys.forEach((s, k) => {
+    if (!s.nose) return;
+    const at = `${name} wall, storey ${k + 1}`, grounds: Array<readonly [number, number, number]> = [[0, WALL_72.shaft, s.h], ...(s.shelf ? [s.shelf] : [])], half = (NOSE.w * (s.nose.small ?? 1)) / 2;
+    const over = grounds.filter(([a, b, h]) => h > s.nose!.over + 200 && h <= s.nose!.up - 40 && a <= s.nose!.x - half && b >= s.nose!.x + half);
+    assert.ok(over.length, `${at}: thrown to ${s.nose.up} he comes down on the nose again`);
+    // (what waits over that ground: the floor itself, or the lowest place of a stone over it, one hop up. A stone goes to its own lowest place over his feet by itself: climbStones.ts own)
+    const g = Math.max(...over.map((q) => q[2])), next = Math.min(s.h, ...s.stones.map((q) => q[1]).filter((h) => h > g));
+    assert.ok(g === s.h || next - g <= EASY_HOP, `${at}: from ${g} the next hold is at ${next}`);
+  });
+});
+
+test('the crux: the stone he treads on below is the one that waits over the shelf, three places on; and neither a double hop nor the sneeze leads past the shelf', () => {
+  const s = SECOND_WALL[SECOND_WALL.length - 2], asked = 0, caught = s.stones.findIndex((q) => q[1] > s.shelf![2] && q[1] - s.shelf![2] <= EASY_HOP);
+  assert.equal(caught - asked, 3);
+  assert.ok(s.shelf![2] - s.stones[asked][1] > 200, 'no double hop from the stone to the shelf: the nose is the way');
+  assert.ok(s.nose!.up < s.stones[caught][1], 'the sneeze does not carry him past the shelf');
+});
+
+test('outside: six sills; Easy has them wider and nearer; under them the garden, and the way back up at its end', () => {
+  assert.ok(SILLS_72.easy.w > SILLS_72.normal.w && SILLS_72.easy.gap < SILLS_72.normal.gap);
+  for (const s of BOTH) {
+    const P = places72(s), L = layout72(s), out = L.beats.find((b) => b.name === 'outside')!;
+    assert.equal(P.sills.length, 6);
+    assert.ok(out.floors!.some((f) => f.x0 === P.out - 40 && f.x1 === P.inB && f.y === P.yA + GROUND_72.garden && f.thin === undefined), 'the garden lies under all of it');
+    assert.ok(out.climbs!.some((c) => c.x === P.inB && c.top === P.yA && c.bottom >= P.yA + GROUND_72.garden - 60), 'a vine up to the second wall, at the very corner of it: elsewhere it is drawn with a pale flat pillar behind it');
+  }
+});
+
+test('what a miss costs: nothing on the first wall; from the second on one heart, on every storey of it (missFloors)', () => {
+  for (const s of BOTH) {
+    const P = places72(s), rows = layout72(s).beats.flatMap((b) => (b.missFloors ?? []).map((m) => ({ ...m, beat: b.name })));
+    assert.deepEqual(rows.map((m) => m.y), P.B.ys.slice(0, -1));
+    assert.ok(rows.every((m) => m.beat === 'the second wall' && m.x0 === P.B.x0 && m.x1 === P.B.x1));
+  }
+});
+
+test('the last picture: nine seconds at most, up past both noses and the great water slowly enough to know them again', () => {
+  for (const s of BOTH) {
+    const P = places72(s), way = flight72(P), up = way.slice(-3), [low, high] = up;
+    assert.ok(way[way.length - 1].t <= 9, `${way[way.length - 1].t} s`);
+    for (const n of layout72(s).beats.flatMap((b) => b.noses ?? []).filter((q) => q.x > P.B.x0)) assert.ok(n.y < low.y && n.y > high.y && Math.abs(n.x - low.x) < 180, `the nose at ${n.y}: passed on the way up`);
+    assert.ok((low.y - high.y) / (high.t - low.t) < 1500, `${Math.round((low.y - high.y) / (high.t - low.t))} px a second`);
+  }
+});
+
+test('the walls: the rock of both faces is wide enough to be drawn at all; what stands in the old wall stands clear of every stone, and no storey has what the one below it has', () => {
+  for (const s of ['normal', 'easy'] as const) {
+    const P = places72(s), L = layout72(s), floors = L.beats.flatMap((b) => b.floors ?? []);
+    // (a bank open on both sides is painted between its two broken edges: 140 wide they crossed, and nothing was painted on five storeys, 12-24)
+    const faces = floors.filter((f) => f.thin && f.thin > 900 && f.x1 === P.A.far || f.thin && f.thin > 900 && f.x1 === P.B.far);
+    assert.equal(faces.length, 3, 'the first wall in two pieces, the second in one');
+    for (const f of faces) {
+      const l = endFace(7, f.x0, f.y, f.y + f.thin!, false, f.x1), r = endFace(7, f.x1, f.y, f.y + f.thin!, true, f.x0);
+      for (const [x, y] of l) if (y > f.y + 30) { const q = r.reduce((a, b) => (Math.abs(b[1] - y) < Math.abs(a[1] - y) ? b : a)); assert.ok(q[0] - x > 25, `${s}: the rock at x ${f.x0} is ${Math.round(q[0] - x)} px wide at y ${Math.round(y)}`); }
+    }
+    for (const [name, l, W, sets] of [['first', FIRST_WALL, P.A, FIRST_SET_72], ['second', SECOND_WALL, P.B, SECOND_SET_72]] as const) {
+      for (const [k, n, look, x, up, w] of sets) {
+        assert.ok(x - w / 2 >= 0 && x + w / 2 <= WALL_72.shaft, `${name} ${k}: the ${n} is out of the shaft`);
+const tall = w * { guardian: 1.86, urn: 1.75, arch: 1.12, bowl: 1.61, column: 0.52, roots: 0.88 }[n], low = n === 'roots' ? up - tall / 2 : up, high = low + tall;
+        const f = l[k].fork, cross: Array<readonly [number, number]> = f ? [[f.x, l[k].stones[f.at][1]]] : [];
+        for (const [sx, h] of [...l[k].stones, ...cross]) assert.ok(Math.abs(sx - x) >= w / 2 + 40 || h - 38 > high || h < low, `${name} ${k}: the ${n} stands behind the stone at ${sx}, ${h}`);
+        assert.ok(!sets.some((q) => q[0] === k + 1 && q[1] === n && q[2] === look), `${name}: the same ${n} on two storeys, one over the other`);
+        assert.ok(W.ys[k + 1] !== undefined);
+      }
+    }
+  }
+});
+
+test('the forks (the lead, 12-23): as high as the right stone, across the water from it, a hop away; from the wrong one nothing leads on and nobody falls far enough to lose a heart; taught off the floor on nine; Easy has two', () => {
+  const at = (s: 'normal' | 'easy') => layout72(s).beats.flatMap((b) => b.climbStones ?? []).map((r) => r.stones.filter((q) => q.home).length);
+  assert.deepEqual(at('normal'), [0, 5]); assert.deepEqual(at('easy'), [0, 2]);
+  assert.ok(FIRST_WALL.every((s) => !s.fork), 'none on the first wall');
+  const forks = SECOND_WALL.map((s, k) => [k + 7, s] as const).filter(([, s]) => s.fork);
+  assert.deepEqual(forks.map(([k]) => k), [9, 11, 13, 14, 16]);
+  assert.ok(forks.every(([, s]) => s.fork!.at === 0), 'off the floor: a wrong one costs the hop down');
+  assert.deepEqual(forks.filter(([, s]) => s.fork!.easy).map(([k]) => k), [11, 16]);
+  assert.deepEqual(forks.filter(([, s]) => s.fork!.sly).map(([k]) => k), [14, 16], 'three that frown, before one that hides it');
+  for (const [k, s] of forks) {
+    const { at: i, x } = s.fork!, [rx, h] = s.stones[i], from = s.stones[i - 1]?.[0], on = s.stones[i + 1];
+    assert.ok(h <= 200, `storey ${k}: ${h} px over its floor: a fall from there costs a heart`);
+    assert.ok(Math.sign(rx - 210) === -Math.sign(x - 210), `storey ${k}: both on one side of the water`);
+    if (from !== undefined) assert.ok(Math.abs(Math.max(BODY, Math.min(WALL_72.shaft - BODY, from + Math.sign(x - from) * GLIDE)) - x) <= STONE.w / 2 + TOE, `storey ${k}: the wrong one is no hop from ${from}`);
+    assert.ok(Math.abs(on[0] - x) > GLIDE + STONE.w / 2 + 25, `storey ${k}: from the wrong one the next stone is a hop away`);
+  }
+  // (and each rival is the very place it names: counted on what is laid)
+  for (const s of ['normal', 'easy'] as const) for (const r of layout72(s).beats.flatMap((b) => b.climbStones ?? [])) for (const q of r.stones) if (q.rival) assert.equal(r.stones[q.rival.stone].places[q.rival.place].y, q.places[0].y);
+});
