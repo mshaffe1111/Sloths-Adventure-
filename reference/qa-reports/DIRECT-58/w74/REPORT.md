@@ -5,8 +5,8 @@ Pictures: `real-game-upright.jpg`, `real-game-sideways.jpg` (the real game, a la
 
 **Worst first**
 - **No person has played it.** Every hand below is a program.
-- **The slide's hearts are not judged here.** On this machine the painted slide draws so slowly that a scripted touch comes late. On 8ac105c35 with the pictures, both ways up, all 8 hearts of the two runs went on the slide and none on the floors.
-- **A brand-new save** (opened by the link, no first-time lessons had) gets the beginner's tips over the ride, and they push his own lines 18 s late. A save that has come to World 7 the ordinary way does not (looked at, both).
+- **A scripted touch on the painted slide says nothing about hearts:** this machine draws it so slowly that the touch comes late. On 8ac105c35 with the pictures, both ways up, all 8 hearts of the two runs went on the slide, none on the floors. A late thumb is measured below instead.
+- **A brand-new save** (opened by the link, no first-time lessons had): the lessons now wait while a head carries him, so his own lines have the ride; on his own feet they still come, and by the door "Reach the shrine to finish the stage." lies over THE. Whoever comes to World 7 by playing has had them all.
 - Some walls of floors 4 to 7 hang in the air: gray, for whoever paints it.
 
 | Normal, from the first head to the door | plays | out | time | the hard face yawns |
@@ -34,5 +34,15 @@ All CHECKED on the real engine by the pad (`tools/difficulty/level74Hand.ts`). H
 | the on-screen Jump button (cd3fb5367, painted heads and friends) | 232 s | 229 s | 0, 0 | 0 |
 
 `page-whole-upright.jpg`, `page-whole-sideways.jpg`. Draw check on cd3fb5367: 7-4 and 7-6 pass, both ways up.
+
+**A late thumb on his slide** (`npx tsx tools/difficulty/slide74Thumb.ts 300`; hearts a slide, of five; 300 slides each)
+
+| thumb | Normal, whole (110 s) | Normal, now (61 s) | Easy, whole | Easy, now |
+|---|---|---|---|---|
+| grown (30 ms late, the house's) | 1.5 | 0.2 | 0.0 | 0.0 |
+| child (90 ms late, the house's) | 2.1 | 0.6 | 0.6 | 0.3 |
+| late (150 ms, a guess) | 3.9, a life in 27 of 100 | 1.2 | 2.1, a life in 5 of 100 | 1.0 |
+
+On the half-length slide nobody loses a life. What costs is a gap or a plank wall. No thumb here does the wrong thing or learns, so read it as rough.
 
 **Not run:** clipcheck, paintcheck, the whole suite; the bots on the road (ENG-W6LIGHTS).
