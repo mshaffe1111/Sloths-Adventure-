@@ -30,7 +30,7 @@ export interface Suspect { x0: number; x1: number; y0: number; y1: number; place
 /** a pit, and how many plain moves lead off its floor: from its left end, its right end, and all other places on it */
 export interface Hard { x0: number; x1: number; y: number; left: number; right: number; middle: number }
 export interface Tried { out: number; runs: number; ways: number }
-export interface StuckReport { id: string; setting: Setting; places: number; tries: number; secs: number; whole: boolean; suspects: Suspect[]; hard: Hard[]; slips: Array<{ n: number; from: [number, number]; wall: string }> }
+export interface StuckReport { id: string; setting: Setting; places: number; tries: number; secs: number; whole: boolean; suspects: Suspect[]; hard: Hard[]; slips: Array<{ n: number; from: [number, number]; wall: string; skips: Array<[number, number, number, number]> }> }
 
 function open(id: string, setting: Setting, layout: number) {
   setDifficulty(setting);
@@ -86,8 +86,9 @@ export function stuckIn(id: string, setting: Setting, secs = 60, layout = 1): St
   const back = (x: number, y: number) => { sim.stand(x, y); respawnPieces(e.pieces, e.pieceHost); e.crumbledWhole(); sim.stand(x, y); wasX = x; wasY = y; };
   const link2 = (a: string, b: string, move: string) => { link(a, b); const k = `${a}>${b}`; let q = by.get(k); if (!q) by.set(k, (q = new Set())); q.add(move); };
   // (walls that stand: a body that comes into one of them FROM THE SIDE is a slip of the engine's, not a way. From under, his head may go into a ceiling: that is play)
-  const slips = new Map<string, { n: number; from: [number, number]; wall: string }>();
-  const inWall = (from: string) => { const p = sim.p, x = wasX, y = wasY; wasX = p.x; wasY = p.y; if (p.swim || p.climbing || p.hanging) return false; for (const q of walls) if (p.x > q.x + 2 && p.x < q.x + q.width - 2 && !(x > q.x + 2 && x < q.x + q.width - 2) && p.y > q.y + 16 && y > q.y + 16 && p.y - BODY_H < q.y + q.height - 4 && y - BODY_H < q.y + q.height - 4 && still(q)) { const w = `${Math.round(q.x)}-${Math.round(q.x + q.width)} y${Math.round(q.y)}-${Math.round(q.y + q.height)}`, had = slips.get(w); if (had) had.n++; else slips.set(w, { n: 1, wall: w, from: at.get(from)!.map(Math.round) as [number, number] }); return true; } return false; };
+  const slips = new Map<string, { n: number; from: [number, number]; wall: string; /** the places he came down at after it: where from, where to */ to: Array<[string, string]>; skips: Array<[number, number, number, number]> }>();
+  let slipped: string | null = null;
+  const inWall = (from: string) => { const p = sim.p, x = wasX, y = wasY; wasX = p.x; wasY = p.y; if (p.swim || p.climbing || p.hanging) return false; for (const q of walls) if (p.x > q.x + 2 && p.x < q.x + q.width - 2 && !(x > q.x + 2 && x < q.x + q.width - 2) && p.y > q.y + 16 && y > q.y + 16 && p.y - BODY_H < q.y + q.height - 4 && y - BODY_H < q.y + q.height - 4 && still(q)) { const w = `${Math.round(q.x)}-${Math.round(q.x + q.width)} y${Math.round(q.y)}-${Math.round(q.y + q.height)}`, had = slips.get(w); slipped = w; if (had) had.n++; else slips.set(w, { n: 1, wall: w, from: at.get(from)!.map(Math.round) as [number, number], to: [], skips: [] }); return true; } return false; };
   let tries = 0;
   // (what bites him costs nothing here, but water and mist do what they do in the game: they put him back at a flag. RealPlay's own safety would leave him standing on the river's bed)
   /** one frame; true when he was put back at a flag, or lost a life */
@@ -107,6 +108,8 @@ export function stuckIn(id: string, setting: Setting, secs = 60, layout = 1): St
   const leaps: Array<{ pad: Pad; flicks: number[]; edge: number }> = ([{ left: true }, { right: true }] as Pad[]).flatMap((pad) => [10, 22].map((edge) => ({ pad, flicks: [], edge })));
   // (down through or under what he stands on, and along: a thorn root's way; and up beside it)
   const under: Pad[] = [{ left: true }, { right: true }];
+  /** places come to only through a wall: not searched from, only named */
+  const lost = new Map<string, [number, number]>();
   const plain = (k: string) => {
     const [x, y] = at.get(k)!;
     for (const [mv, { pad, flicks: laid, first, edge }] of [...moves, ...under.map((pad) => ({ pad, flicks: [] as number[], first: { down: true } as Pad })), ...leaps].map((m) => ({ first: undefined as Pad | undefined, edge: 0, ...m })).entries()) {
@@ -119,7 +122,11 @@ export function stuckIn(id: string, setting: Setting, secs = 60, layout = 1): St
         const put = step(hangs ? (++high < 45 ? { up: true } : { ...pad, jump: true, press: high === 45 })   : first && f < 30 ? first : { ...pad, jump: flicks.length > 0 && f >= flicks[0], press: flicks.includes(f) });
         if (high > 48) high = 0;
         if (put) { link2(last, FREE, `${k}/${mv}`); break; }
-        if (inWall(k)) break;
+        if (inWall(k)) {
+          // (no way out: but where does it take him? He plays on, and the first place he stands on is noted: is there another way to it? The lead, for World 7's gates and locks)
+          for (let g = f + 1; g < f + 120; g++) { if (step({ ...pad, jump: flicks.length > 0, press: flicks.includes(g) })) break; const n = sim.p.grounded ? place() : null; if (n) { const z = slips.get(slipped!)!; if (z.to.length < 40) { z.to.push([k, n]); if (!at.has(n)) lost.set(n, [sim.p.x, sim.p.y]); } break; } }
+          break;
+        }
         if (f < 2) continue;
         const n = place();
         if (n && n !== last) { add(n, todo); link2(last, n, `${k}/${mv}`); last = n; }
@@ -207,7 +214,15 @@ export function stuckIn(id: string, setting: Setting, secs = 60, layout = 1): St
     const [a, b] = [off(q.a), off(q.b)], mid = [...at].filter(([k, [x, y]]) => !k.includes('@') && Math.abs(y - q.y) < 6 && x >= q.x0 - 6 && x <= q.x1 + 6).reduce((n, [k]) => n + off(k), 0);
     if (a < 3 && b < 3 && ![...goals, door].some(([x, y]) => Math.abs(y - q.y) < 60 && x > q.x0 - 60 && x < q.x1 + 60)) hard.push({ x0: q.x0, x1: q.x1, y: q.y, left: a, right: b, middle: mid });
   }
-  return { id, setting, hard, places: at.size, tries, secs: Math.round(spent()), whole, suspects: suspects.sort((a, b) => a.plain - b.plain || b.places - a.places), slips: [...slips.values()] };
+  // (each slip: could he have come there from where he stood without it? By plain moves, gates shut)
+  for (const z of slips.values()) for (const [a, b] of z.to) {
+    const seen = new Set([a]), open = [a];
+    while (open.length && !seen.has(b)) for (const n of to.get(open.pop()!) ?? []) if (n !== FREE && !seen.has(n)) { seen.add(n); open.push(n); }
+    if (seen.has(b)) continue;
+    const [x0, y0] = at.get(a)!, [x1, y1] = at.get(b) ?? lost.get(b)!;
+    if (!z.skips.some(([, , u, v]) => Math.abs(u - x1) < 100 && Math.abs(v - y1) < 100)) z.skips.push([x0, y0, x1, y1].map(Math.round) as [number, number, number, number]);
+  }
+  return { id, setting, hard, places: at.size, tries, secs: Math.round(spent()), whole, suspects: suspects.sort((a, b) => a.plain - b.plain || b.places - a.places), slips: [...slips.values()].map(({ n, from, wall, skips }) => ({ n, from, wall, skips })) };
 }
 
 const args = process.argv.slice(2), opt = (k: string, d: string) => { const i = args.indexOf(`--${k}`); return i >= 0 ? args[i + 1] : d; };
@@ -222,7 +237,7 @@ if (args[0] && /stuckcheck\.ts$/.test(process.argv[1] ?? '')) {
     if (easy.length) console.log(`   ${easy.length} single spots where one plain move is too short; at least half the wild runs get out, in both worlds: ${easy.slice(0, 8).map((q) => `${q.x0}, ${q.y0}`).join(' | ')}`);
     for (const q of r.suspects.filter((z) => !slow(z))) console.log(`   ${q.plain ? 'thin' : 'TRAP?'} x ${q.x0} to ${q.x1}, y ${q.y0} to ${q.y1} (${q.places} places): ${q.plain} plain moves out; wild runs out: ${q.lived.out} of ${q.lived.runs} by ${q.lived.ways} ways, in a fresh game ${q.fresh.out} of ${q.fresh.runs} by ${q.fresh.ways}; in from ${q.from.slice(0, 6).map((w) => w.join(', ')).join(' | ') || 'a start itself'}`);
     for (const q of r.hard) console.log(`   PIT x ${q.x0} to ${q.x1}, y ${q.y}: plain moves off its floor: ${q.left} from the left end, ${q.right} from the right, ${q.middle} from between`);
-    for (const q of r.slips) console.log(`   SLIP into the wall ${q.wall}, ${q.n}x, first from ${q.from.join(', ')}`);
+    for (const q of r.slips) console.log(`   SLIP into the wall ${q.wall}, ${q.n}x, first from ${q.from.join(', ')}${q.skips.length ? `: SKIPS, no other way found from ${q.skips.slice(0, 4).map(([a, b, c, d]) => `${a}, ${b} to ${c}, ${d}`).join(' | ')}` : ''}`);
   }
   if (opt('json', '')) fs.writeFileSync(opt('json', ''), JSON.stringify(out, null, 1));
   process.exit(0);
