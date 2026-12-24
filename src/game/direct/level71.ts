@@ -20,7 +20,6 @@
  */
 import type { Beat, DirectLayout, Floor, Setting } from './lay.ts';
 import { GATE, type FaceRow } from '../faceStone.ts';
-import type { HouseRow } from '../oldHouse.ts';
 import { openDoorLayout, SEVEN } from './openDoorHarness.ts';
 import { crackToyLayout, EIGHT, NINE } from './crackHarness.ts';
 
@@ -87,9 +86,6 @@ export type Start71 = keyof typeof STARTS_71;
  *  stood on the air over it */
 export const isCourt71 = (f: Floor): boolean => { const w = f.x1 - f.x0, h = f.thin ?? 0; return (h >= 90 && w <= 100) || (h === LOW_71 && w > 70) || (h >= 50 && h < 130 && w > 200 && f.y < TOP) || (h === LOW_71 && w <= 40); };
 
-/** columns behind him under stone of the level's own, looks only (oldHouse.ts) */
-const columns = (legs: number[], y: number, foot: number): HouseRow => ({ x0: Math.min(...legs), x1: Math.max(...legs), y0: y, y1: y, legs, foot, plain: true });
-
 export function build71(s: Setting, from: Start71 = 'foot'): DirectLayout {
   const dy = G - SEVEN.floor, seven = openDoorLayout(s).beats.map((b) => moved(b, b.x0 >= CUT ? IN : 0, dy)), [b8, b9] = crackToyLayout(s).beats;
   // (what stands on the ground is of a height the painter has, 1 to 50 or from 90 on: paintcheck. The hops 50, still a wall to him; the stone over beat 6's first gate 50 too: out over
@@ -113,10 +109,7 @@ export function build71(s: Setting, from: Start71 = 'foot'): DirectLayout {
   // (no wall narrower than he is, no floor of a thickness the painter has none of: paintcheck. The room's right side and its roof 26 px on, the wall of the way round 50 wide, against K's.
   //  And the wall at its far end 300 over the road: at 130 two flicks took him over it, down behind it, and nothing brought him back: road71Stuck.ts)
   const U = NINE.under, wide = RX + NINE.w + 24;
-  nine.floors = nine.floors!.map((f) => (f.x1 === wide ? { ...f, x1: wide + 26 } : f.x0 === RX + U.left - 30 ? { ...f, x0: RX + U.left - 40, x1: RX + U.left + 10 } : f.x0 === RX + U.wall ? { ...f, y: TOP - 300, thin: 300 + U.deep } : f.thin === 60 ? { ...f, thin: 50 } : f)).map((f) => (f.y === TOP && f.thin === 100 ? { ...f, stone: 'court' as const } : f));
-  // (its floor was earth in the air too, and the way round under it hung on nothing: columns, one row under the floor and one from the way round to the ground. ENG-W6MUD, 12-24)
-  const under9 = [30, 265, 500, 730].map((x) => RX + x);
-  nine.houses = [columns(under9, TOP + 100, TOP + U.deep), columns([RX + U.left + 25, ...under9, RX + U.wall + 30], TOP + U.deep + 50, G)];
+  nine.floors = nine.floors!.map((f) => (f.x1 === wide ? { ...f, x1: wide + 26 } : f.x0 === RX + U.left - 30 ? { ...f, x0: RX + U.left - 40, x1: RX + U.left + 10 } : f.x0 === RX + U.wall ? { ...f, y: TOP - 300, thin: 300 + U.deep } : f.thin === 60 ? { ...f, thin: 50 } : f));
   const longFace: FaceRow = { x: JX + L.face, floor: G, rise: L.tall - 26, answer: { x: JX + L.gate, floor: G, gate: L.tall, rest: L.rest }, groove: [{ x: JX + L.face + 60, y: G + 100 }, { x: JX + L.gate, y: G + 100 }, { x: JX + L.gate, y: G + 4 }] };
   const [t0, t1] = [KX + K.tile[0], KX + K.tile[1]], home = { x: KX + K.home, y: TOP };
   const q0 = QX - 400, /** (over the road: laid with Q, whose gate stands on it) */ over: Floor[] = [
@@ -163,11 +156,8 @@ export function build71(s: Setting, from: Start71 = 'foot'): DirectLayout {
         floors: [
           // (the gully leads back to the left, up a ledge and through the road before the first tile;
           //  and it ends at 8's wall there: who went on to the left fell 700 px, in under the whole road, and never came out: road71Stuck.ts)
-          stone(FX, FX + Z.road, TOP, 24), stone(FX, FX + Z.on, TOP + Z.deep, 40), stone(FX, FX + Z.ledge, TOP + Z.up, 24), { ...stone(FX + Z.on, KX - 50, TOP, Z.deep + 40), stone: 'court' },
+          stone(FX, FX + Z.road, TOP, 24), stone(FX, FX + Z.on, TOP + Z.deep, 40), stone(FX, FX + Z.ledge, TOP + Z.up, 24), stone(FX + Z.on, KX - 50, TOP, Z.deep + 40),
         ],
-        // (it was a lump of earth, roots and all, 560 px up in the air: old court stone now, the same box, and it stands, and so does the pit beside it. Matt: "if it's a rock or something that should be
-        //  fastened, it doesn't float"; tools/engine/hangcheck.ts found it. Columns behind him, looks only: ENG-W6MUD, 12-24)
-        houses: [columns([FX + Z.on + 30, FX + Z.on + 245, FX + Z.on + 460, KX - 25, t1 + 25], TOP + Z.deep + 40, G)],
         cracks: Array.from({ length: Z.count }, (_, k) => ({ x0: FX + Z.road + Z.tile * k, x1: FX + Z.road + Z.tile * (k + 1), y: TOP, lands: TOP + Z.deep, home: { x: FX + Z.flag, y: TOP }, ...(k ? { wave: { of: FX + Z.road, after: { normal: (Z.tile * k) / Z.wave.normal, easy: (Z.tile * k) / Z.wave.easy } } } : {}) })),
       },
       {
@@ -187,7 +177,7 @@ export function build71(s: Setting, from: Start71 = 'foot'): DirectLayout {
         cracks: [{ x0: t0, x1: t1, y: TOP, lands: TOP + K.deep, home }],
       },
       nine,
-      { name: '10 the quiet end', x0: q0 - 50, x1: RX, floors: quiet, /* (its two great blocks hung by their left end alone: hangcheck.ts) */ houses: [columns([RX - 300, RX - 30], roof, TOP)], words: [{ word: 'MIND', x: Y71.door, y: Y71.last - 195, near: 170 }], afar: [{ what: 'chairs', x: QX + 440, y: Y71.last - 40, par: 0, from: q0, to: RX, over: Y71.last }] },
+      { name: '10 the quiet end', x0: q0 - 50, x1: RX, floors: quiet, words: [{ word: 'MIND', x: Y71.door, y: Y71.last - 195, near: 170 }], afar: [{ what: 'chairs', x: QX + 440, y: Y71.last - 40, par: 0, from: q0, to: RX, over: Y71.last }] },
     ] as Beat[]).map(courts).map((b, k) => (k ? b : { ...b, petals: [...(b.petals ?? []), ...PETALS_71.map(([x, y]) => ({ x, floor: y + 34, n: 1 }))] })),
   };
 }
