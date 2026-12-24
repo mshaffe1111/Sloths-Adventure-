@@ -1,4 +1,5 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { cardTrail } from '../game/dotCardHit.ts';
 import { InputEngine } from '../game/inputEngine.ts';
 import { PAD, PadInput, followAnchor, clampKnob, pickButton, BUTTON_REACH, type PadButtonSpot } from '../game/padControl.ts';
 import type { PadSide } from '../game/controlPrefs.ts';
@@ -100,29 +101,29 @@ export const PadController: React.FC<Props> = ({ inputEngine, side }) => {
     });
 
   // ---- the pad ----
-  const padStart = (e: React.TouchEvent) => {
+  const padFinger = (id: number, x: number, y: number) => {
     const s = st.current;
     if (s.padId !== -1) return;
-    const t = e.changedTouches[0];
-    s.padId = t.identifier;
-    s.ax = t.clientX;
-    s.ay = t.clientY;
+    s.padId = id;
+    s.ax = x;
+    s.ay = y;
     geo.current = { ax: s.ax, ay: s.ay, kx: 0, ky: 0 };
     setShown(true);
   };
-  const padMove = (e: React.TouchEvent) => {
+  const padStart = (e: React.TouchEvent) => padFinger(e.changedTouches[0].identifier, e.changedTouches[0].clientX, e.changedTouches[0].clientY);
+  const padTo = (id: number, x: number, y: number) => {
     const s = st.current;
-    for (let i = 0; i < e.changedTouches.length; i++) {
-      const t = e.changedTouches[i];
-      if (t.identifier !== s.padId) continue;
-      s.ax = followAnchor(s.ax, t.clientX);
-      const dx = t.clientX - s.ax;
-      const dy = t.clientY - s.ay;
-      P.pad(dx, dy);
-      const k = clampKnob(dx, dy);
-      geo.current = { ax: s.ax, ay: s.ay, kx: k.x, ky: k.y };
-      place();
-    }
+    if (id !== s.padId) return;
+    s.ax = followAnchor(s.ax, x);
+    const dx = x - s.ax;
+    const dy = y - s.ay;
+    P.pad(dx, dy);
+    const k = clampKnob(dx, dy);
+    geo.current = { ax: s.ax, ay: s.ay, kx: k.x, ky: k.y };
+    place();
+  };
+  const padMove = (e: React.TouchEvent) => {
+    for (let i = 0; i < e.changedTouches.length; i++) padTo(e.changedTouches[i].identifier, e.changedTouches[i].clientX, e.changedTouches[i].clientY);
   };
   const padEnd = (e: React.TouchEvent) => {
     for (let i = 0; i < e.changedTouches.length; i++) if (e.changedTouches[i].identifier === st.current.padId) padRelease();
@@ -148,33 +149,58 @@ export const PadController: React.FC<Props> = ({ inputEngine, side }) => {
     if (b === 'jump') P.jumpButton(false);
     else if (b === 'punch') P.punchButton(false);
   };
-  const btnsStart = (e: React.TouchEvent) => {
-    e.stopPropagation();
+  const btnFinger = (id: number, x: number, y: number) => {
     const spots: PadButtonSpot<Btn>[] = [];
     for (const [b, el] of Object.entries(btnEls.current) as Array<[Btn, HTMLDivElement | null]>) {
       if (!el) continue;
       const r = el.getBoundingClientRect();
       spots.push({ b, cx: r.left + r.width / 2, cy: r.top + r.height / 2, r: r.width / 2 });
     }
-    for (let i = 0; i < e.changedTouches.length; i++) {
-      const t = e.changedTouches[i];
-      const b = pickButton(t.clientX, t.clientY, spots);
-      if (!b) continue;
-      const again = [...fingerBtn.current.values()].includes(b);
-      fingerBtn.current.set(t.identifier, b);
-      if (!again) press(b);
-    }
+    const b = pickButton(x, y, spots);
+    if (!b) return;
+    const again = [...fingerBtn.current.values()].includes(b);
+    fingerBtn.current.set(id, b);
+    if (!again) press(b);
+  };
+  const btnsStart = (e: React.TouchEvent) => {
+    e.stopPropagation();
+    for (let i = 0; i < e.changedTouches.length; i++) btnFinger(e.changedTouches[i].identifier, e.changedTouches[i].clientX, e.changedTouches[i].clientY);
+  };
+  const btnOff = (id: number) => {
+    const b = fingerBtn.current.get(id);
+    if (!b) return;
+    fingerBtn.current.delete(id);
+    letGo(b);
   };
   const btnsEnd = (e: React.TouchEvent) => {
     e.stopPropagation();
-    for (let i = 0; i < e.changedTouches.length; i++) {
-      const id = e.changedTouches[i].identifier;
-      const b = fingerBtn.current.get(id);
-      if (!b) continue;
-      fingerBtn.current.delete(id);
-      letGo(b);
-    }
+    for (let i = 0; i < e.changedTouches.length; i++) btnOff(e.changedTouches[i].identifier);
   };
+
+  // ---- a thumb that went down on one of Dot's cards and is no tap (dotCardHit.ts setGame): the pad's, or the button's it went down by, as on the glass beside the card ----
+  const areas = useRef<{ pad: HTMLDivElement | null; btns: HTMLDivElement | null }>({ pad: null, btns: null });
+  useEffect(() => {
+    const inside = (el: HTMLDivElement | null, x: number, y: number) => {
+      const r = el?.getBoundingClientRect();
+      return !!r && x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
+    };
+    const off = (id: number) => {
+      if (id === st.current.padId) padRelease();
+      btnOff(id);
+    };
+    cardTrail.setGame({
+      down: (id, x, y) => {
+        inputEngine.source = 'pad';
+        if (inside(areas.current.pad, x, y)) padFinger(id, x, y);
+        else if (inside(areas.current.btns, x, y)) btnFinger(id, x, y);
+      },
+      move: padTo,
+      up: off,
+      cancel: off,
+    });
+    return () => cardTrail.setGame(null);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [inputEngine, side]);
 
   const hit = { onTouchStart: btnsStart, onTouchEnd: btnsEnd, onTouchCancel: btnsEnd };
 
@@ -193,6 +219,7 @@ export const PadController: React.FC<Props> = ({ inputEngine, side }) => {
     >
       {/* the pad's half of the screen */}
       <div
+        ref={(d) => { areas.current.pad = d; }}
         className="absolute top-[16%] bottom-0 w-1/2 pointer-events-auto"
         style={{ [side]: 0, touchAction: 'none', WebkitTouchCallout: 'none' }}
         onTouchStart={padStart}
@@ -220,6 +247,7 @@ export const PadController: React.FC<Props> = ({ inputEngine, side }) => {
 
       {/* the buttons' half of the screen: any touch there presses the nearest button */}
       <div
+        ref={(d) => { areas.current.btns = d; }}
         className="absolute top-[16%] bottom-0 w-1/2 pointer-events-auto"
         style={{ [btnSide]: 0, touchAction: 'none', WebkitTouchCallout: 'none' }}
         onTouchStart={btnsStart}
