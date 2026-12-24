@@ -59,7 +59,7 @@ for (const s of ['normal', 'easy'] as const) test(`${s}: room 4: nothing Pokey d
     assert.ok(k < 150, `${name}: it does not move`);
     if (to !== null) put(to, 0);
     // (one lean a floor: where he comes to lie and sleep he is not held, he is asleep)
-    for (k = 0; k < 30 * 30 && r.phase !== 'sleep' && r.phase !== 'in' && r.phase !== 'home'; k++) sim.frame(typeof pad === 'function' ? pad(r.x + 26 - p.x) : pad);
+    for (k = 0; k < 30 * 30 && r.phase !== 'sleep' && r.phase !== 'in'; k++) sim.frame(typeof pad === 'function' ? pad(r.x + 26 - p.x) : pad);
     if (k >= 30 * 30) held.push(`${name}, Pokey ${to === null ? 'where he was' : `at ${to}`}, ${what}: after 30 s he is at ${Math.round(r.x + 26 - X)}, ${Math.round(F - r.y - 52)} up, ${r.phase}`);
     assert.equal(w.log.filter((q) => q.what === 'laugh').length, 0, `${name}, ${to}, ${what}: it laughs`);
   }
