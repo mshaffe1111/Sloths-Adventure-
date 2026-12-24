@@ -87,6 +87,7 @@ import { SLOT, STEP_WALK, THIN_STEP, walkUnder } from './walkBand.ts';
 import { asIfThere } from './comesAndGoes.ts'; // (ENG-W5H)
 import { climbView, throwReach } from './climbView.ts'; // (ENG-W6LEAF)
 import { sleeperView, sleeperWalls } from './sleeperView.ts'; // (ENG-W6HERD)
+import { wallOpeners, type Opener } from './wallOpeners.ts'; // (ENG-W6HERD)
 
 type BeadRoomLight = NonNullable<ReturnType<typeof beadLight>>;
 /** a stage's bead rooms, each with where its bead can light (none: no kit, or no bead in any room) */
@@ -570,6 +571,14 @@ export interface CheckOptions {
    * finished stages only: a level's own test and tools/engine/slotcheck.ts (CI). Unset: on
    */
   slots?: boolean;
+  /**
+   * false: a floor is one piece from end to end also where a wall stands on it that he can't jump over (ENG-W6HERD, 12-24): he landed on its edge on this side of the wall and
+   * went on from the other. True: such a wall parts it. Unset: on for a finished level judged whole, a level's own test and the gates; off for whoever builds with this check or reads
+   * only a part of it (`rooms`, `slots` or `air` false, `walls` given): a new refusal there would lay live levels anew
+   */
+  parts?: boolean;
+  /** who takes a wall down (wallOpeners.ts), read off the stage as laid before any view of it loses them; validateStage's own */
+  openers?: readonly Opener[];
   /** the stage's bead rooms and where each one's bead can light (beadCheck.ts beadLight): handed by the puzzle-room path to its solved walk,
    *  which carries no kit (ENG-38C). Unset: read from the stage's own kit */
   beads?: () => BeadRoomLight[];
@@ -802,6 +811,8 @@ export function validateAsJudged(stage: GeneratedStage, opts: CheckOptions = {})
  * plays: 7-9 layout 2's Easy read as unfinishable). Inside a build the dials are already the stage's (R-165.258), so it changes nothing there.
  */
 export function validateStage(stage: GeneratedStage, opts: CheckOptions = {}): CheckResult {
+  opts = { ...opts, parts: opts.parts ?? (opts.rooms !== false && opts.slots !== false && opts.air !== false && !opts.walls) };
+  if (opts.parts && !opts.openers) opts.openers = wallOpeners(stage);
   // (a level with a tide is walked as the water lies, and again after each thing that moves it: ENG-W6MUD, tideCheck.ts)
   if (stage.tides?.length || stage.tanks?.length || (stage.buckets?.length && !opts.from /* (one of its own walks: it keeps its buckets, for the shelves he walks in under) */)) return tideCheck(stage, opts, validateStage);
   // (steps and pads that come and go are a way on, and only those: comesAndGoes.ts, ENG-W5H)
@@ -985,13 +996,28 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
   let plats: Platform[] = [];
   let blocks: Platform[] = [];
   const keys = new WeakMap<Platform, string>();
+  /** the walls that part a floor: solid, standing where they are, too high to get over from it with every jump he has and the lip's hoist. (A lower one he hops: the floor stays one) */
+  const openers = opts.parts ? opts.openers ?? [] : [], opened = new Set<number>();
+  const walls = opts.parts ? stage.platforms.filter((p) => p.type === 'solid' && p.height >= 50 && !p.broken && !p.push && !p.lift && !p.wheel) : [];
+  let standing = walls;
+  // (blocks piled one on another are one wall, where they lie over each other)
+  const tall = (y: number, top: number, x0: number, x1: number): boolean => top < y || standing.some((d) => d.y < top - 1 && d.y + d.height > top - BODY_H && Math.min(x1, d.x + d.width) - Math.max(x0, d.x) > 1 && tall(y, d.y, Math.max(x0, d.x), Math.min(x1, d.x + d.width)));
+  const parting = (p: Platform) => standing.filter((c) => c.id !== p.id && c.x < p.x + p.width && c.x + c.width > p.x && blockBeside(p.y, BODY_H, c) && tall(p.y - riseAll() + BODY_H, c.y, Math.max(c.x, p.x), Math.min(c.x + c.width, p.x + p.width)));
+  /** the ground for those who know a floor by its number alone (vines, ropes, nets): each piece of a parted one with a number of its own, `named` its real key */
+  let ground: Platform[] = [];
+  /** a parted piece as it stands: for the air and the walls it is one body, whatever part of its top he can stand on */
+  let bodies: Platform[] = [];
+  const stand = () => (bodies.length ? [...plats.filter((p) => !pieces.has(p.id)), ...bodies] : plats);
+  const named = new Map<string, string>(), pieces = new Map<number, string[]>();
   const layout = () => {
+    named.clear(); pieces.clear(); bodies = [];
+    standing = walls.filter((p) => !opened.has(p.id));
     pouring = falls.filter((w) => fallPours(w, (id) => (byId.has(id) ? boulderX(id) : undefined)));
     for (const w of [...(opts.walls ?? []), ...(opts.whole ?? [])]) pouring.push({ id: -1, x: w.x, width: w.width, top: w.top, bottom: w.bottom });
     plats = [];
     for (const p0 of stage.platforms) {
       // (a hollow's hurt floor, gen2 WorldManifest.hurtFloor, is never stood on: he is set back the moment he touches it)
-      if (p0.broken || p0.pit === 'hurt') continue;
+      if (p0.broken || p0.pit === 'hurt' || opened.has(p0.id)) continue;
       const p = rolledTo.has(p0.id) ? { ...p0, x: rolledTo.get(p0.id)! } : p0;
       // a lift (2-7) is one stop the player reaches at its top and at its bottom: two copies under one id, so riding it joins them
       if (p.lift) { plats.push({ ...p, y: p.lift.top }, { ...p, y: p.lift.bottom }); continue; }
@@ -1006,17 +1032,24 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
       let spans: Array<[number, number]> = [[p.x, p.x + p.width]];
       for (const b of rollers) if (b.id !== p.id && Math.abs(b.y + b.height - p.y) < 2) spans = cutSpans(spans, boulderX(b.id), boulderX(b.id) + b.width);
       for (const w of pouring) if (p.y > w.top && p.y - BODY_H < w.bottom) spans = cutSpans(spans, w.x - BODY_HALF, w.x + w.width + BODY_HALF);
+      const cut = p.type === 'bouncy' ? [] : parting(p);
+      for (const c of cut) spans = cutSpans(spans, c.x, c.x + c.width);
+      if (cut.length) { bodies.push(p); pieces.set(p.id, []); }
       const whole = spans.length === 1 && spans[0][0] === p.x && spans[0][1] === p.x + p.width;
       if (whole && p.x >= stripLo && p.x + p.width <= stripHi) { plats.push(p); continue; }
       spans.forEach(([s0, s1], k) => {
         const x0 = Math.max(s0, stripLo);
         const x1 = Math.min(s1, stripHi);
-        if (x1 - x0 < STAND_MIN) return;
+        // (at a wall's foot he stands on less: a foot on the floor, his side to the wall)
+        if (x1 - x0 < (cut.length ? 12 : STAND_MIN)) return;
         const piece = { ...p, x: x0, width: x1 - x0 };
         if (!whole) keys.set(piece, `p${p.id}~${k}`);
         plats.push(piece);
+        if (cut.length) pieces.get(p.id)!.push(`p${p.id}~${k}`);
       });
     }
+    let own = 8e6;
+    ground = pieces.size ? plats.map((p) => { const k = pieces.has(p.id) ? keys.get(p) : undefined; if (!k) return p; named.set(`p${own}`, k); return { ...p, id: own++ }; }) : plats;
   };
   /**
    * does a solid block stand between the take-off `a` and the landing `b`, its top higher than any jump from `a` rises? The engine's wall
@@ -1062,6 +1095,7 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
 
   const adj = new Map<string, Set<string>>();
   const link = (a: string, b: string) => {
+    a = named.get(a) ?? a; b = named.get(b) ?? b;
     if (!adj.has(a)) adj.set(a, new Set());
     adj.get(a)!.add(b);
   };
@@ -1137,7 +1171,7 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
    */
   // (made when a walk first asks it: a walk over a world already told, airTold, may never)
   let airMade: AirWorld | null = null;
-  const airNow = (): AirWorld => (airMade ??= airWorld({ walls: blocks, lids: plats.filter((p) => p.type === 'solid' && !p.broken && !p.push && !p.lift && !p.wheel), half: BODY_HALF, height: BODY_H, land: airSet.bound.land, lo: stripLo, hi: stripHi }, plats));
+  const airNow = (): AirWorld => (airMade ??= airWorld({ walls: blocks, lids: stand().filter((p) => p.type === 'solid' && !p.broken && !p.push && !p.lift && !p.wheel), half: BODY_HALF, height: BODY_H, land: airSet.bound.land, lo: stripLo, hi: stripHi }, plats));
   // (the reach by height and the floods, kept across checks by the moves this stage allows: airReachFor)
   const airArcGap = opts.arcs ? Math.max(opts.arcs.single.gap, opts.arcs.double.gap) : -Infinity;
   const airReachBy = { ledge: airReachFn(airSet, 'ledge', airArcGap), climb: airReachFn(airSet, 'climb', airArcGap) };
@@ -1224,7 +1258,7 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
     climbEdges = 0;
     const byX = [...plats].sort((a, b) => ext(a)[0] - ext(b)[0]);
     // (a boulder is the push's own wall, cut out of the ground it stands on above: World 4)
-    blocks = plats.filter((p) => p.type === 'solid' && p.height >= 50 && !p.broken && !p.push);
+    blocks = stand().filter((p) => p.type === 'solid' && p.height >= 50 && !p.broken && !p.push);
     // (the air between a take-off and a landing, airPath.ts: the walls as above, and every solid piece that stands where it is as a lid)
     floods.clear();
     roomMemo.clear();
@@ -1348,8 +1382,8 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
     swingSetup(sized);
     for (const v of sized) {
       if (v.vineType !== 'swing_liana') continue;
-      const pack = landingPack(v, plats);
-      for (const a of plats) {
+      const pack = landingPack(v, ground);
+      for (const a of ground) {
         if (a.type === 'moving' || a.type === 'drift' || a.type === 'bouncy') continue;
         const dirs: Array<1 | -1> = [];
         if (a.x + a.width <= v.x + 40 && v.x - (a.x + a.width) < 520) dirs.push(1);
@@ -1389,7 +1423,7 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
       swingEdges++;
     }
     // (ENG-W6CLAW: and a liana he lets go of for a marked root's underside, 6 frames of its swing or more)
-    if (stage.clawRoots?.length) for (const v of sized) if (v.vineType === 'swing_liana') for (const dir of [1, -1] as const) for (const [c, lines] of lianaRoots(v, dir, stage.clawRoots, plats, allowGlide)) {
+    if (stage.clawRoots?.length) for (const v of sized) if (v.vineType === 'swing_liana') for (const dir of [1, -1] as const) for (const [c, lines] of lianaRoots(v, dir, stage.clawRoots, ground, allowGlide)) {
       if (lines < 6) continue;
       link(vid(v), c);
       chained.add(v);
@@ -1397,13 +1431,13 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
       swingEdges++;
     }
     for (const v of chained) {
-      for (const a of plats) {
+      for (const a of ground) {
         if (a.type === 'moving' || a.type === 'drift' || a.type === 'bouncy') continue;
         if (a.x + a.width <= v.x + 40 && v.x - (a.x + a.width) < 520 && lianaCaught(a, v, 1, waterY)) link(`p${a.id}`, vid(v));
         if (a.x >= v.x - 40 && a.x - v.x < 520 && lianaCaught(a, v, -1, waterY)) link(`p${a.id}`, vid(v));
       }
       for (const dir of [1, -1] as const) {
-        for (const [id, lines] of heldCached(v, dir, landingPack(v, plats), waterY, allowDouble)) if (lines >= 6) link(vid(v), `p${id}`);
+        for (const [id, lines] of heldCached(v, dir, landingPack(v, ground), waterY, allowDouble)) if (lines >= 6) link(vid(v), `p${id}`);
       }
     }
 
@@ -1421,12 +1455,12 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
         if (!caught) continue;
         usedSwing.add(v.id);
         swingEdges++;
-        for (const [id, lines] of heldCached(v, 1, landingPack(v, plats), waterY, allowDouble)) if (lines >= 6) link(vid(v), `p${id}`);
+        for (const [id, lines] of heldCached(v, 1, landingPack(v, ground), waterY, allowDouble)) if (lines >= 6) link(vid(v), `p${id}`);
       }
     }
 
     // 3c. climbable nets (net.ts netJoins): a net joins every ledge he can take it from to every ledge he can leave it onto
-    for (const [a, b] of netJoins(stage.nets ?? [], plats)) link(pid(a), pid(b));
+    for (const [a, b] of netJoins(stage.nets ?? [], ground)) link(pid(a), pid(b));
 
     // 3b. shimmy ropes: a rope joins the two ledges it hangs over, but only counts where EVERY player has the skill (a stage
     // entered before that may have ropes as extras, and must be finishable without them)
@@ -1457,12 +1491,12 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
     }
 
     // (ENG-W6CLAW: the marked roots' undersides, clawReach.ts: rolled to, caught, let go of)
-    if (stage.clawRoots?.length) for (const [a, b] of clawLinks(stage.clawRoots, plats, allowGlide, allowDouble)) link(a, b);
+    if (stage.clawRoots?.length) for (const [a, b] of clawLinks(stage.clawRoots, ground, allowGlide, allowDouble)) link(a, b);
 
     // 3b'. the soldiers' lines over the white (4-4; lineLinks, ENG-44A): each line a node, linked by the hops and swings that reach it
     if (ropesCount) {
       const swingers = sized.filter((v) => v.vineType === 'swing_liana');
-      for (const [a, b] of lineLinks(stage.ropes ?? [], plats, swingers, stage.zones ?? [], waterY, allowGlide, allowDouble)) {
+      for (const [a, b] of lineLinks(stage.ropes ?? [], ground, swingers, stage.zones ?? [], waterY, allowGlide, allowDouble)) {
         link(a, b);
         if (a.startsWith('v') || b.startsWith('v')) { usedSwing.add(Number((a.startsWith('v') ? a : b).slice(1))); swingEdges++; }
       }
@@ -1543,7 +1577,7 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
     }
 
     // a scripted way on that is no jump or climb (7-4: the floor crumbles into the slide, and the slide comes out in the chamber)
-    for (const l of stage.links ?? []) link(`p${l.from}`, `p${l.to}`);
+    for (const l of stage.links ?? []) for (const from of pieces.get(l.from)?.length ? pieces.get(l.from)! : [`p${l.from}`]) for (const to of pieces.get(l.to)?.length ? pieces.get(l.to)! : [`p${l.to}`]) link(from, to);
 
     // 4. walk the graph
     const begins = opts.from ?? { x: stage.spawnX, y: stage.spawnY };
@@ -1585,6 +1619,12 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
         rolledTo.set(b.id, w.plug.atX);
         rolled = true;
       }
+    }
+    // (a wall somebody takes down, once he has been to them with it standing: wallOpeners.ts, ENG-W6HERD)
+    for (const o of openers) {
+      if (opened.has(o.wall)) continue;
+      const there = o.places.every((at) => plats.some((p) => Math.abs(p.y - at.y) < 6 && at.x >= p.x - 4 && at.x <= p.x + p.width + 4 && (at.to === undefined || (at.to >= p.x - 4 && at.to <= p.x + p.width + 4)) && seen.has(pid(p))));
+      if (there) { opened.add(o.wall); rolled = true; }
     }
     if (!rolled) break;
   }
