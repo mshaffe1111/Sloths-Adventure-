@@ -43,6 +43,19 @@ The machine runs unevenly from hour to hour: the middle numbers hold, the counts
 - **The ground painted again only near a floor that changed**: ENG-W6BASKET's.
 
 ## Waiting for the next release
+**7-9's stones kept in squares: DONE, 1c085116b805922e5bd9a9c73382799fb922184c on World 7's shipping head 281897ead** (the lead's yes, 6:27 PM; pictures in `great-face/`). Walked before and after beside 4-3, 6:41 PM:
+
+| 7-9 | before | after |
+|---|---|---|
+| sideways, whole | 1.12 | **0.86** |
+| over 50 ms (4-3 7.6 %) | 20.6 % | **4.4 %: MET** |
+| the great face | 1.35, 37 % over 50 ms | **0.84**, 0.7 % |
+| over 85 ms | 11 | none |
+| upright, whole (REFUSED after step 3,156 as above) | 0.88 | 0.73, one frame over 85 ms |
+
+tsc 0; the 62 tests of touched.ts's list, all of 7-1 to 7-8, halls, brow, handMade; build; chunk check; generality: PASS. **Lock, seeds, draw check: NOT RUN** (this session may not run them).
+
+Still to do:
 7-9's stones kept in squares too (another 3 to 10 ms, the great face 36 to 21; not the same to the px, so for the lead's eye first); 7-4's slide sideways; the long frames above.
 
 ---
