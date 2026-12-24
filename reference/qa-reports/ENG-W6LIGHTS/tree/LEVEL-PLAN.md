@@ -98,4 +98,4 @@ Tests: 41 of 41 (6 new). Three older ones named a hunter by its place in the lis
 | thumbs 0.2 s late | 149 / 132 s | 187 / 159 s |
 | thumbs 0.3 s late (a warning only; 48 starts) | 167 and 172 / 156 and 166 s | 213 / 215 s |
 
-All 192 ended. Tests: 49 of the tree and the nest, 4 others beside them, 0 fail. In three older ones that ask how she walks when nobody plays, the new nodding off is held back; it has its own test.
+All 192 ended. Tests: 45 of the tree and the nest, 8 beside them (freshThumb, ciTests), 0 fail. In three older ones that ask how she walks when nobody plays, the new nodding off is held back; it has its own test.
