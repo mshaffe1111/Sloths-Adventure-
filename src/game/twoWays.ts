@@ -191,8 +191,8 @@ export function stepWays(r: WaysRow, s: WaysRun, dt: number, him: Him, easy: boo
   if (k >= 0 && (him.taps || s.away[k])) {
     s.away[k] = false;
     const q = s.stones[k];
-    // (one that is out, or thinking about it, has heard him: another knock only keeps it out the longer)
-    if (q.good || q.heard >= 0 || s.push === k) { /* nothing new */ } else if (q.out > 0) { q.stay = 0; say('knock', r.stones[k].id); } else { q.heard = 0; q.pushed = false; q.kept = s.at !== r.stones[k].by || s.doing === 'rides' || s.doing === 'changes' || s.doing === 'sleeps'; say('knock', r.stones[k].id); if (q.kept) say('kept', r.stones[k].id); }
+    // (one that is out, or thinking about it, has heard him: another knock only keeps it out the longer. One on its way back in has not: ENG-BOTS2)
+    if (q.good || q.heard >= 0 || s.push === k) { /* nothing new */ } else if (q.out > 0 && q.pushed) { q.stay = 0; say('knock', r.stones[k].id); } else { q.heard = 0; q.pushed = false; q.kept = s.at !== r.stones[k].by || s.doing === 'rides' || s.doing === 'changes' || s.doing === 'sleeps'; say('knock', r.stones[k].id); if (q.kept) say('kept', r.stones[k].id); }
   }
   // ── he treads on a face
   r.treads.forEach((q, i) => {
