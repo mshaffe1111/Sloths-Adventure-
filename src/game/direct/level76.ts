@@ -25,8 +25,13 @@ export const S76 = {
   top: 1000, spawn: 160,
   /** the empty hall: 3 s of nothing (285 px/s), then the first carving's sill */
   hall: 1000,
+  /**
+   * A LINTEL THAT HAS COME DOWN lies across the way: in the empty hall (the floors are old, and he has seen it before anything falls), and past each hall's way out. He hops over it (under 50 high he would walk through it): ENG-BOTS2's pace test read
+   * 5.9 and 4.2 s there with nothing for the thumb to do, and a quarter of the level in such stretches (the lead, 12-24). `out`: this far past the hall's side; `first`: its place in the empty hall
+   */
+  fallen: { w: 104, h: 54, out: [16, 34, 40], first: 560 },
   /** the rock over each way out, and the road from there to the next hall's sill */
-  over: 200, road: [300, 220, 220], flag: 110,
+  over: 200, road: [300, 220, 220], flag: 175,
   /**
    * 5: ground `a`; a wall over a doorway, so nobody goes over the top; behind it a `quiet` step of floor; a real drop under a low roof (`room` px): three tiles with gaps one plain hop wide, little room for a high one. At 141 a press 30 to 50 px early landed 2 times in 3 (READ-2 lost four hearts in a row here); now 95 in 100, on Easy all. Then ground and THE ROOF HE KNOCKS ON,
    * two storeys of it (`up` each): in the first the near stone is cracked, in the second the far one, a petal on each; he goes up through what he brought down, twice, then `b` along and down again
@@ -56,6 +61,8 @@ const rock = (x0: number, x1: number, y: number, thin?: number): Floor => ({ x0,
 
 export function level76Layout(s: Setting): DirectLayout {
   const T = S76, beats: Beat[] = [], marks: Marks76 = { beats: [], halls: [], once: { door: 0, a: 0, c: 0, k0: 0, k1: 0 }, rest: { k0: 0, k1: 0, e: 0 }, friend: { a: 0, h: 0, b: 0, F: 0 }, palm: { a: 0, b: 0, end: 0, F: 0 }, width: 0 };
+  /** a fallen lintel on the floor at y */
+  const lintel = (x0: number, y: number): Floor => ({ ...rock(x0, x0 + T.fallen.w, y - T.fallen.h, T.fallen.h), stone: 'court' });
   /** the drops off the world's foot, by their two sides: what falls there lies where nobody comes */
   const drops: Array<[number, number]> = [];
   let x = 0, y: number = T.top, foot = 0;
@@ -67,7 +74,7 @@ export function level76Layout(s: Setting): DirectLayout {
     foot = Math.max(foot, topOf(h, h.rows.length));
     marks.halls.push({ x0, y: y0, out });
     beat(name, next, {
-      floors: [rock(x1, x1 + T.over, y0, topOf(h, r) - y0), rock(x1, next, out)],
+      floors: [rock(x1, x1 + T.over, y0, topOf(h, r) - y0), rock(x1, next, out), lintel(x1 + T.fallen.out[k], out)],
       // (a flag before it on its sill, and one where it ends, under its way out: a lost life never costs a hall; ENG-W6A in the lead's name, 12-24. After the first the next sill's own does it, 210 px on)
       flags: [{ x: x0 - 90, floor: y0 }, ...(k ? [{ x: x1 + T.flag, floor: out }] : [])], dug: h, pictures: b.pictures!.map((q) => ({ ...q, x: x0 + BAY.w / 2, floor: y0 })),
       ...(k === 0 ? { says: SAYS_76.map(([on, text]) => ({ x: x0, text, on, story: 'Pokey' as const, ...(on === DUG_MOMENTS.fell ? { after: 3, beforeX: x1 } : {}) })) } : {}),
@@ -75,7 +82,7 @@ export function level76Layout(s: Setting): DirectLayout {
     y = out;
   };
 
-  beat('1 the empty hall', T.hall, { floors: [rock(0, T.hall, y)] });
+  beat('1 the empty hall', T.hall, { floors: [rock(0, T.hall, y), lintel(T.fallen.first, y)] });
   dig('2 the first dig, hall 1, down', 'dig-short', 0);
   dig('3 the second dig, hall 2, through', 'dig-second', 1);
 
