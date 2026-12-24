@@ -5,7 +5,7 @@ import './headlessDom.ts';
 import { layDirect, type DirectLayout } from './direct/lay.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { validateStage, type CheckGraph } from './levelCheck.ts';
-import { hallView, hallWays } from './hallView.ts';
+import { hallDoorsThrough, hallRests, hallView, hallWays } from './hallView.ts';
 import { chairToy } from './direct/chairsToy.ts';
 import { HALL_TOYS, LEVEL_79_TOY } from './direct/hallHarness.ts';
 import { HALL, hisPiece, left, walkRun, type HallRow } from './hall.ts';
@@ -97,4 +97,27 @@ test('a stage without halls is handed back as it is, and one that has been seen 
   assert.equal(hallView(s), s);
   const v = hallView(layDirect(threadFixtureLevel(LEVEL_79_TOY), ALL.lay('normal'), 'normal'));
   assert.equal(hallView(v), v); assert.equal(v.hallDoors!.length, ROW.length);
+});
+
+test('where its halls put him back: where the level begins, inside every other hall, before the great face; each on a floor; a stage without halls says it has none', () => {
+  for (const s of SETTINGS) {
+    const st = layDirect(threadFixtureLevel(LEVEL_79_TOY), ALL.lay(s), s), at = hallRests(st)!;
+    assert.equal(at.length, ROW.length + 1);
+    assert.deepEqual(at[0], { x: st.spawnX, y: st.spawnY });
+    for (const [i, q] of at.entries()) assert.ok(st.platforms.some((p) => !p.broken && Math.abs(p.y - q.y) < 2 && q.x > p.x + 8 && q.x < p.x + p.width - 8), `${s}, place ${i + 1}: no floor at ${q.x}, ${q.y}`);
+  }
+  assert.equal(hallRests({ spawnX: 0, spawnY: 0 }), null);
+});
+
+test('the doors he goes through: one out of each hall, on to where he is put back in the next; on the engine he is never between the two', () => {
+  const st = layDirect(threadFixtureLevel(LEVEL_79_TOY), ALL.lay('normal'), 'normal'), doors = hallDoorsThrough(st), at = hallRests(st)!;
+  assert.deepEqual(doors.map((q) => q.to), at.slice(1).map((q) => q.x));
+  assert.ok(doors.every((q) => q.to - q.from > 1400), `${doors.map((q) => q.to - q.from)}`);
+  const sim = chairToy(LEVEL_79_TOY, ALL.lay, 'normal'), piece = (sim.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((q) => q.kind === 'hall') as unknown as HallPiece;
+  // (hall 1 to hall 2: on to the hand, down, out)
+  let most = 0, x = sim.p.x;
+  while (piece.now === 0 && sim.t < 30) { const s = piece.runs[0], stay = s && !s.rides.length && sim.p.x > doors[0].from - 340; sim.frame(stay ? {} : { right: true }); if (piece.now === 0) { most = Math.max(most, sim.p.x); x = sim.p.x; } }
+  assert.equal(piece.now, 1);
+  assert.ok(most < doors[0].from + 40 && Math.abs(sim.p.x - doors[0].to) < 12, `out at ${x}, in at ${sim.p.x}, the door ${doors[0].from} to ${doors[0].to}`);
+  assert.deepEqual(hallDoorsThrough({}), []);
 });

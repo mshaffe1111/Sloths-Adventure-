@@ -27,7 +27,7 @@ export const WORLD_FALL: Readonly<Record<number, FallPrice>> = { 5: 'heart', 7: 
  * Only her words: the later rungs keep their counts. Unset: the ladder's own 3. A hand-made level may say its own (DirectLayout.helpAt)
  */
 export const HEART_HELP_AT = 2;
-export const WORLD_HELP_AT: Readonly<Record<number, number>> = { 5: HEART_HELP_AT };
+export const WORLD_HELP_AT: Readonly<Record<number, number>> = { 5: HEART_HELP_AT, 7: HEART_HELP_AT };
 
 export const fallPriceAt = (f: FallPrices | undefined, x: number): FallPrice => f?.at?.find((q) => x >= q.x0 && x < q.x1)?.price ?? f?.all ?? 'life';
 

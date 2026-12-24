@@ -14,7 +14,7 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { TOY_ROOMS } from '../../src/game/direct/brinkHarness.ts';
-import { HEAVY_ROOMS } from '../../src/game/direct/heavyHarness.ts';
+import { HEAVY_ROOMS } from '../../src/game/direct/level77.ts';
 import { LEAN, NAP } from '../../src/game/roller.ts';
 import { lain, pushed, roomMap, route } from '../difficulty/brinkMap.ts';
 

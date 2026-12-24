@@ -40,6 +40,7 @@ export class TwoBodiesPiece implements StagePiece {
       else if (e.what === 'stands' || e.what === 'again' || e.what === 'sits') { sound.playCrumble(); host.shake(0.15); }
       else if (e.what === 'trod') sound.playPuzzle('press');
       else if (e.what === 'held') sound.playLand(0.5);
+      else if (e.what === 'lets') sound.playStoneMoves(0.5); // (his palm opens)
       else if (e.what === 'draws') sound.playWhoosh();
       else if (e.what === 'drawn') sound.playVineGrab();
     }

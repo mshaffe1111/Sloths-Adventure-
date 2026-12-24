@@ -4,6 +4,8 @@
  * from his picture is made once, as his sheet comes in, never in a frame.
  */
 import { canvasLost } from './canvasLost.ts';
+import { SENTRY } from './sentryMan.ts';
+import { hallCrown, hallDust, hallParcel, loadHall } from './hallStone.ts';
 import { SENTRY_FRAMES, SENTRY_SEQ, type SentryFrame } from './sentryAnimData.ts';
 import { SENTRY_H, sentryReady, sentrySheet } from './sentrySprite.ts';
 import type { Gift, Man } from './sentryMan.ts';
@@ -25,9 +27,9 @@ function pose(name: string): HTMLCanvasElement | null {
 /** all he shows, awake: made as the level is, never in a frame of play */
 const SHOWN = [AWAKE, 'idle_05', ...SENTRY_SEQ.walk];
 interface Made { asleep: HTMLCanvasElement; bald: HTMLCanvasElement; moss: HTMLCanvasElement }
-let made: Made | null = null;
+let made: Made | null = null, crowned = false;
 function make(): Made | null {
-  if (made && !canvasLost(made.asleep, 'sentry') && !canvasLost(made.bald, 'sentry') && !canvasLost(made.moss, 'sentry')) return made;
+  if (made && crowned === loadHall() && !canvasLost(made.asleep, 'sentry') && !canvasLost(made.bald, 'sentry') && !canvasLost(made.moss, 'sentry')) return made;
   if (!sentryReady() || typeof document === 'undefined') return null;
   const cut = (name: string, edit: (d: Uint8ClampedArray, w: number, h: number) => void) => {
     const f = F[name], a = cv(f.w, f.h), g = a.getContext('2d', { willReadFrequently: true }); if (!g) return null;
@@ -46,9 +48,12 @@ function make(): Made | null {
   if (!asleep || !moss || !bald) return null;
   // (his bald crown: round, smooth, and a little shiny)
   const g = bald.getContext('2d')!, x0 = HEAD.x + 3, x1 = HEAD.x + HEAD.w - 14, y1 = HEAD.y + HEAD.moss + 1; g.scale(CUT, CUT);
+  crowned = hallCrown(g, x0 - 7, y1 - 34);
+  if (!crowned) {
   g.beginPath(); g.moveTo(x0, y1); g.bezierCurveTo(x0 + 2, HEAD.y - 14, x1 - 2, HEAD.y - 14, x1, y1); g.closePath(); g.fillStyle = '#6f706a'; g.fill();
   g.beginPath(); g.moveTo(x0, y1); g.bezierCurveTo(x0 + 2, HEAD.y - 14, x1 - 2, HEAD.y - 14, x1, y1); g.lineWidth = 7; g.strokeStyle = '#14120f'; g.stroke();
   g.beginPath(); g.ellipse(x0 + 40, HEAD.y + 10, 20, 6, -0.25, 0, 7); g.fillStyle = 'rgba(235, 238, 226, 0.75)'; g.fill();
+  }
   return (made = { asleep, moss, bald });
 }
 export function warmSentries(): void { zed(); if (make()) for (const n of SHOWN) pose(n); }
@@ -60,12 +65,31 @@ function zed(): HTMLCanvasElement | null {
   g.lineJoin = g.lineCap = 'round'; for (const [w, q] of [[21, '#fffbe8'], [9.5, '#26262b']] as const) { g.lineWidth = w; g.strokeStyle = q; g.beginPath(); g.moveTo(17, 17); g.lineTo(47, 17); g.lineTo(17, 47); g.lineTo(47, 47); g.stroke(); }
   return (z1 = c);
 }
+/** (ENG-W6LEAF) HE STANDS IN THE LIGHT OF WHERE HE IS: in 7-8 the evening outside, the cold inside. The same picture, its stone laid out in the hour's own colours (SCOUT-W6's, as the tower's are); his eyes and
+ *  his rune shine on, his moss stays moss. Made once a pose, as the level is made; null: as he is painted */
+export type SentryLight = 'sun' | 'room';
+const HOURS: Record<SentryLight, ReadonlyArray<readonly [number, number, number, number]>> = { sun: [[0, 28, 12, 32], [0.16, 51, 24, 46], [0.36, 106, 52, 68], [0.58, 179, 98, 80], [0.8, 240, 160, 112], [1, 255, 214, 164]], room: [[0, 18, 10, 28], [0.16, 31, 20, 48], [0.36, 58, 44, 84], [0.58, 104, 90, 140], [0.8, 163, 150, 196], [1, 217, 208, 238]] };
+let stands: SentryLight | null = null;
+export const sentryLight = (q: SentryLight | null): void => { stands = q; };
+const lit = new WeakMap<HTMLCanvasElement, Partial<Record<SentryLight, HTMLCanvasElement>>>();
+function inLight(c: HTMLCanvasElement): HTMLCanvasElement {
+  const q = stands; if (!q) return c; const all = lit.get(c) ?? lit.set(c, {}).get(c)!, had = all[q]; if (had && !canvasLost(had, 'sentry')) return had;
+  const o = cv(c.width, c.height), g = o.getContext('2d', { willReadFrequently: true }); if (!g) return c; g.drawImage(c, 0, 0); const im = g.getImageData(0, 0, o.width, o.height), d = im.data, R = HOURS[q];
+  for (let i = 0; i < d.length; i += 4) {
+    if (!d[i + 3]) continue; const r = d[i], e = d[i + 1], b = d[i + 2]; if (b > r + 34 && e > r + 28) continue; // (what shines)
+    const u = Math.min(1, ((0.3 * r + 0.59 * e + 0.11 * b) / 255) * 2.05), k = Math.max(1, R.findIndex((z) => z[0] >= u)), A = R[k - 1], B = R[k], f = (u - A[0]) / (B[0] - A[0]), moss = Math.max(0, Math.min(1, (e - (r * 0.55 + b * 0.45) - 6) / 16)) * 0.7, own = 0.24 + moss * 0.76, gain = moss > 0.05 ? 1.25 : 1.1;
+    d[i] = own * r * gain + (1 - own) * (A[1] + (B[1] - A[1]) * f); d[i + 1] = own * e * gain + (1 - own) * (A[2] + (B[2] - A[2]) * f); d[i + 2] = own * b * gain + (1 - own) * (A[3] + (B[3] - A[3]) * f);
+  }
+  g.putImageData(im, 0, 0); const p = cv(o.width, o.height); p.getContext('2d')!.drawImage(o, 0, 0); o.width = o.height = 0; all[q] = p; return p;
+}
+/** all he shows, in both lights: made as the level is, never in a frame of play */
+export function warmLights(): void { const m = make(); if (!m) return; for (const q of ['sun', 'room'] as const) { stands = q; for (const c of [m.asleep, m.bald, m.moss, ...SHOWN.map(pose)]) if (c) inLight(c); } stands = null; }
 
 /** a small white flower, its middle at (x, y) */
 function flower(g: G, x: number, y: number) { g.strokeStyle = '#4c6b2f'; g.lineWidth = 1.6; g.beginPath(); g.moveTo(x, y + 6); g.lineTo(x, y); g.stroke(); g.fillStyle = '#fffdf2'; for (let i = 0; i < 5; i++) { const a = i * 1.257 - 1.57; g.beginPath(); g.arc(x + Math.cos(a) * 2.9, y - 1 + Math.sin(a) * 2.9, 2.3, 0, 7); g.fill(); } g.fillStyle = '#f0b93a'; g.beginPath(); g.arc(x, y - 1, 1.7, 0, 7); g.fill(); }
 /** dust at his feet, 1 to 3 deep; `k` how much of it is still on him as he shivers */
 function dust(g: G, deep: number) {
-  if (!deep) return;
+  if (!deep || hallDust(g, deep)) return;
   const w = 24 + 5 * deep, h = 3 + 5 * deep; g.fillStyle = '#c9bfa6'; g.beginPath(); g.moveTo(-w, 1); g.bezierCurveTo(-w * 0.6, -h * 1.1, -4, -h * 0.7, 2, -h); g.bezierCurveTo(w * 0.4, -h * 1.2, w * 0.7, -h * 0.4, w, 1); g.closePath(); g.fill();
   g.fillStyle = '#e4dcc6'; g.beginPath(); g.ellipse(-w * 0.32, -h * 0.55, w * 0.3, h * 0.24, -0.1, 0, 7); g.fill(); g.beginPath(); g.ellipse(w * 0.36, -h * 0.6, w * 0.24, h * 0.2, 0.1, 0, 7); g.fill();
 }
@@ -73,7 +97,7 @@ function dust(g: G, deep: number) {
 /** him: his feet at (m.x, m.y); `t` the game's time */
 export function drawSentryMan(g: G, m: Man, t: number): void {
   const pic = make(); if (!pic) { g.fillStyle = '#6f706a'; g.fillRect(m.x - 17, m.y - 74, 34, 74); return; }
-  const shiver = m.phase === 'shivers' ? Math.sin(m.t * 70) * 1.5 * (1 - m.t / 0.7) : m.phase === 'hears' && m.t < 0.18 ? Math.sin(m.t * 60) * 0.8 : m.ears > 0 ? Math.sin(m.ears * 45) * 2.4 : 0, ah = m.sneeze > 0 ? 1 - m.sneeze / 0.8 : 0, stir = m.stir > 0 ? Math.sin((1 - m.stir / 0.7) * Math.PI) : 0, yawn = m.yawn ? Math.sin((1 - m.yawn / 1.3) * Math.PI) ** 0.7 : 0;
+  const shiver = m.phase === 'shivers' ? Math.sin(m.t * 70) * 1.5 * (1 - m.t / 0.7) : m.phase === 'hears' && m.t < 0.18 ? Math.sin(m.t * 60) * 0.8 : m.ears > 0 ? Math.sin(m.ears * 45) * 2.4 : 0, ah = m.sneeze > 0 ? 1 - m.sneeze / 0.8 : 0, stir = m.stir > 0 ? Math.sin((1 - m.stir / 0.7) * Math.PI) : 0, yawn = m.yawn ? Math.sin((1 - m.yawn / SENTRY.yawn) * Math.PI) ** 0.7 : 0;
   g.save(); g.translate(m.x + shiver, m.y);
   // (his shadow stays on the floor when he hops)
   const up = m.up ?? 0; g.fillStyle = 'rgba(0, 0, 0, 0.22)'; g.beginPath(); g.ellipse(0, 1 + up, 26 - up * 0.2, 4.5, 0, 0, 7); g.fill();
@@ -81,7 +105,7 @@ export function drawSentryMan(g: G, m: Man, t: number): void {
   const awake = m.eyes > 0.5 && !(ah > 0.2 && ah < 0.7), name = !awake ? ASLEEP : m.goes ? SENTRY_SEQ.walk[Math.floor((((m.gone / CYCLE) % 1) + 1) % 1 * SENTRY_SEQ.walk.length)] : t % 3.4 < 0.13 || yawn > 0.25 ? 'idle_05' : AWAKE, f = F[name];
   if (!awake) g.rotate(0.035 + 0.008 * Math.sin(t * 1.5) + 0.075 * stir); else if (ah > 0) g.rotate(ah < 0.45 ? -0.16 * (ah / 0.45) : 0.24 * (1 - (ah - 0.45) / 0.55)); else if (yawn > 0) g.rotate(-0.11 * yawn); else if (m.down > 0.02) g.rotate(0.07 * m.down);
   const lifted = m.moss > 0.02 && awake, x0 = -f.ax * K, y0 = -f.ay * K, src = !awake ? pic.asleep : lifted ? pic.bald : pose(name);
-  if (src) g.drawImage(src, x0, y0, f.w * K, f.h * K);
+  if (src) g.drawImage(inLight(src), x0, y0, f.w * K, f.h * K);
   // (one eye half open: he has heard something)
   if (m.peeks > 0.05) { const ex = x0 + EYE1.x * K, ey = y0 + EYE1.y * K, k = m.peeks; g.fillStyle = 'rgba(120, 240, 255, 0.16)'; for (const r of [12, 9]) { g.beginPath(); g.arc(ex, ey, r * k, 0, 7); g.fill(); } g.fillStyle = '#14120f'; g.beginPath(); g.ellipse(ex, ey, 6.6, 1.5 + 4 * k, 0, 0, 7); g.fill(); g.fillStyle = '#7cecff'; g.beginPath(); g.ellipse(ex, ey + 0.4, 5, 0.5 + 3 * k, 0, 0, 7); g.fill(); }
   // (he yawns: his mouth comes open, wide)
@@ -91,7 +115,7 @@ export function drawSentryMan(g: G, m: Man, t: number): void {
     // his free arm, up with the moss
     my = -17 * m.moss; const hx = x0 + (HEAD.x + 12) * K, hy = y0 + (HEAD.y + 16) * K + my;
     g.lineCap = 'round'; for (const [c, w] of [['#14120f', 8], ['#6b6d64', 5]] as const) { g.strokeStyle = c; g.lineWidth = w; g.beginPath(); g.moveTo(-11, -34); g.quadraticCurveTo(-23, -44, hx - 3, hy); g.stroke(); }
-    g.save(); g.translate(x0 + (HEAD.x + HEAD.w / 2) * K, y0 + (HEAD.y + 14) * K + my); g.rotate(-0.16 * m.moss); g.drawImage(pic.moss, -(HEAD.x + HEAD.w / 2) * K, -(HEAD.y + 14) * K, f.w * K, f.h * K); g.restore();
+    g.save(); g.translate(x0 + (HEAD.x + HEAD.w / 2) * K, y0 + (HEAD.y + 14) * K + my); g.rotate(-0.16 * m.moss); g.drawImage(inLight(pic.moss), -(HEAD.x + HEAD.w / 2) * K, -(HEAD.y + 14) * K, f.w * K, f.h * K); g.restore();
     g.fillStyle = '#6b6d64'; g.strokeStyle = '#14120f'; g.lineWidth = 1.5; g.beginPath(); g.arc(hx, hy, 4, 0, 7); g.fill(); g.stroke();
   }
   if (m.row.flower) flower(g, x0 + 62 * K, y0 + (HEAD.y - 6) * K + my);
@@ -118,5 +142,5 @@ export function drawWindow(g: G, m: Man, x: number, y: number, side: -1 | 1, t: 
 /** a present out of his arm: a small parcel, a knot of vine round it */
 export function drawGift(g: G, q: Gift): void {
   if (q.got) return;
-  g.save(); g.translate(q.x, q.y); g.rotate(((q.x * 0.11) % 6.28) * Math.min(1, Math.abs(q.to - q.x) / 20)); g.fillStyle = '#2b2019'; g.fillRect(-10, -9, 20, 18); g.fillStyle = '#d98a4a'; g.fillRect(-8, -7, 16, 14); g.fillStyle = '#5f8a3a'; g.fillRect(-2, -7, 4, 14); g.fillRect(-8, -2, 16, 4); g.restore();
+  g.save(); g.translate(q.x, q.y); g.rotate(((q.x * 0.11) % 6.28) * Math.min(1, Math.abs(q.to - q.x) / 20)); if (hallParcel(g)) { g.restore(); return; } g.fillStyle = '#2b2019'; g.fillRect(-10, -9, 20, 18); g.fillStyle = '#d98a4a'; g.fillRect(-8, -7, 16, 14); g.fillStyle = '#5f8a3a'; g.fillRect(-2, -7, 4, 14); g.fillRect(-8, -2, 16, 4); g.restore();
 }

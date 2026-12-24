@@ -750,7 +750,7 @@ export default function App() {
   if (import.meta.env.DEV && typeof window !== 'undefined') {
     (window as unknown as { __story?: (id: string, screen: string) => void }).__story = (id: string, scr: string) => {
       const lvl = id === THORNBARK_LEVEL.id ? THORNBARK_LEVEL : allLevels.find((l) => l.id === id);
-      if (!lvl) return;
+      if (!lvl || (/^boss_(intro|card)$/.test(scr) && !bossSpeaksFirst(lvl))) return;
       setActiveLevel(lvl);
       // ('boss_card': the guardian's card that follows its scene)
       setBossCard(scr === 'boss_card');
@@ -1382,7 +1382,7 @@ export default function App() {
             activeLevel.secret
               ? thornbarkPanels('defeat')
               : victoryPanels(activeLevel.worldIndex, (WORLDS_DATA[activeLevel.worldIndex - 1] || WORLDS_DATA[0]).bossName) ??
-                bossPanels(activeLevel.worldIndex, 'defeat', (WORLDS_DATA[activeLevel.worldIndex - 1] || WORLDS_DATA[0]).bossName, false, activeLevel.newTalk)
+                bossPanels(activeLevel.worldIndex, 'defeat', (WORLDS_DATA[activeLevel.worldIndex - 1] || WORLDS_DATA[0]).bossName)
           }
           finishLabel="Onward"
           onFinish={() => {

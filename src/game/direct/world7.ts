@@ -9,7 +9,7 @@ import { LEVEL_73 } from './level73.ts';
 import { level74Layout } from './level74.ts';
 import { hall75Layout } from './hall75Harness.ts';
 import { level76Layout } from './level76.ts';
-import { heavyLayout } from './heavyHarness.ts';
+import { heavyLayout } from './level77.ts';
 import { LEVEL_78 } from './level78.ts';
 import { build79 } from './level79.ts';
 import { LEVEL_710 } from './level710.ts';
@@ -27,3 +27,5 @@ export const WORLD_7: readonly DirectLevel[] = [
   level('7-9', build79),
   LEVEL_710,
 ];
+// (ENG-LIGHT) every level of this world is drawn lean (lean.ts: the lead, 12-24)
+for (const l of WORLD_7) for (const q of l.layouts) q.normal.lean = q.easy.lean = true;

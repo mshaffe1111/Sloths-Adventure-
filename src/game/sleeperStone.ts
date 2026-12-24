@@ -64,6 +64,6 @@ export function stoneSleeper(g: G, size: number, little: boolean, look: RollerLo
 export function stoneStander(g: G, x: number, y: number, foot: number): boolean {
   if (!loadSleepers()) return false;
   g.save(); g.beginPath(); g.rect(x - 44, y - 12, 88, foot - y + 12); g.clip();
-  for (let q = y + 128; q < foot; q += 120) put(g, 'standerBody', x, q);
+  for (let q = y + 128; q < foot; q += 240) put(g, 'standerBody', x, q);
   put(g, 'stander', x, y); g.restore(); return true;
 }

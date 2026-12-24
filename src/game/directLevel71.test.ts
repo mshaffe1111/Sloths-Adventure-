@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { BACK_71, build71, LOW_71, KEEP_71, LINE_71, LONG_71, LOOSE_71, STARTS_71, WALL_71, WIDE_71, Y71 } from './direct/level71.ts';
 import { SEVEN } from './direct/openDoorHarness.ts';
 import { NINE } from './direct/crackHarness.ts';
-import { playRoad, road71, FACES } from '../../tools/difficulty/road71Hand.ts';
+import { longRun, playRoad, road71, FACES } from '../../tools/difficulty/road71Hand.ts';
 import { floorAt, Hand } from '../../tools/difficulty/crackHand.ts';
 import { overUnasked, Runner } from '../../tools/difficulty/openDoorHand.ts';
 import { WALL_H } from './physics.ts';
@@ -82,13 +82,18 @@ test('who runs past Q finds its gate shut at the end, and the last tile under hi
   for (const s of BOTH) assert.ok(playRoad(s, 'ordinary', 4, undefined, true, true).done, s);
 });
 
-test('J: an ordinary hand is late about once in two on Normal, and never late nine times; on Easy never; a hand that is late sees the gate shut before it, it does not fall', () => {
-  const lost = (s: Setting) => Array.from({ length: 24 }, (_, k) => playRoad(s, 'ordinary', k + 1, undefined, true).lost);
-  const n = lost('normal'), first = n.filter((q) => q > 0).length / n.length;
-  assert.ok(first > 0.25 && first < 0.75, `late the first time in ${(first * 100).toFixed(0)} of 100`);
-  assert.ok(Math.max(...n) <= 3, `${Math.max(...n)} times late`);
-  assert.equal(Math.max(...lost('easy')), 0);
+test('J: no one frame decides it for a sure hand (0.15 s more on the face is still in time); it stays a place to judge: an ordinary hand is late now and then, a child about once in two; on Easy never', () => {
+  const late = (s: Setting, who: 'sure' | 'ordinary' | 'child', n: number, more = 0) => Array.from({ length: n }, (_, k) => longRun(s, who, k + 1, more)).filter((q) => !q).length;
+  for (const more of [0, 1 / 30, 0.1, 0.15]) assert.ok(late('normal', 'sure', 40, more) <= 1, `a sure hand, ${more.toFixed(2)} s more: ${late('normal', 'sure', 40, more)} of 40 late`);
+  const o = late('normal', 'ordinary', 100), c = late('normal', 'child', 60) / 60;
+  assert.ok(o >= 1 && o <= 20, `an ordinary hand: ${o} of 100 late`);
+  assert.ok(c > 0.25 && c < 0.65, `a child: ${(c * 100).toFixed(0)} of 100 late`);
+  for (const who of ['ordinary', 'child'] as const) assert.equal(late('easy', who, 24), 0, who);
   assert.ok(LONG_71.rest.easy > LONG_71.rest.normal);
+});
+
+test('J: who is late sees the gate shut before him, goes back and asks again; never late nine times', () => {
+  for (const who of ['ordinary', 'child'] as const) { const n = Array.from({ length: 12 }, (_, k) => playRoad('normal', who, k + 1, undefined, true).lost); assert.ok(Math.max(...n) <= 3, `${who}: ${Math.max(...n)} times late`); }
 });
 
 test('K: who waits on the tile goes down with it, holds the face down, and comes up again to where the tile is whole: never stuck', () => {

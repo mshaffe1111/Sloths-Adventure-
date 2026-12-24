@@ -1,0 +1,40 @@
+/** A CHILD WHO WAITS DOES NOT STAND STILL (pieces/sentryPiece.ts ABOUT; READ-1 and DIRECT-63 in 7-5, 12-24), on the real engine in 7-5 itself: he forgot his friends, and at the shut door he hops, punches or wanders to
+ *  and fro over the floor there. It opens all the same. Before, only his standing counted, and a fall
+ *  into the hole behind him began it again: who wandered was held there for good, and there is no way back over the holes. */
+import './headlessDom.ts';
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { DIRECT_LEVELS } from './direct/registry.ts';
+import { HALL75_TOY, hall75Layout } from './direct/hall75Harness.ts';
+import { RealPlay, withFixtureConfig } from './realPlay.ts';
+import { threadFixtureLevel } from './threadFixtureStage.ts';
+import { setDifficulty } from './difficulty.ts';
+import type { Pad } from './realPlay.ts';
+import type { SentryPiece } from './pieces/sentryPiece.ts';
+
+const F = 1000, hop = (t: number, every: number): Pad => ({ jump: t % every < 0.2, press: t % every < 1 / 30 });
+/** to and fro between two places, by their distance from the plate */
+const pace = (a: number, b: number, jumps: boolean) => { let d = -1; return (t: number, x: number): Pad => { if (x < a) d = 1; else if (x > b) d = -1; return { left: d < 0, right: d > 0, ...(jumps ? hop(t, 1.1) : {}) }; }; };
+const WAYS: Record<string, () => (t: number, x: number, y: number) => Pad> = {
+  stands: () => () => ({}), 'hops against it': () => (t) => ({ right: true, ...hop(t, 0.9) }), punches: () => (t) => ({ right: true, punch: t % 0.7 < 1 / 30 }),
+  'wanders, and hops': () => pace(-90, 30, true), 'walks to and fro': () => pace(-90, 30, false), 'into the hole behind him, twice': () => { const over = pace(-400, 30, false), then = pace(-90, 30, true); let falls = 0, inIt = false; return (t, x, y) => { if (y > F + 60) { if (!inIt) falls++; inIt = true; } else inIt = false; return (falls < 2 ? over : then)(t, x); }; },
+  'any thumb': () => { let s = 7, d = 0, n = 0; return (t, x) => { if (n-- <= 0) { s = (s * 48271) % 2147483647; d = s % 3 - 1; n = 6 + (s >> 4) % 20; } return { left: (d < 0 && x > -90) || x > 60, right: x < -100 || (d > 0 && x <= 60), ...hop(t, 0.7 + 0.1 * (s % 5)) }; }; },
+};
+/** he was put back just now */
+const last = new WeakMap<RealPlay, number>(), put = (r: RealPlay): boolean => { const y = last.get(r) ?? F; last.set(r, r.p.y); return y > F + 60 && r.p.y <= F; };
+for (const s of ['normal', 'easy'] as const) test(`${s}: whatever he does at each of 7-5's three doors, and whomever he forgot, it opens within fifteen seconds of his coming near, and nobody comes in the picture out of nowhere`, () => {
+  const had = DIRECT_LEVELS[HALL75_TOY]; setDifficulty(s); DIRECT_LEVELS[HALL75_TOY] = { id: HALL75_TOY, layouts: [{ normal: hall75Layout('normal'), easy: hall75Layout('easy') }] }; const bad: string[] = []; let most = 0, plays = 0;
+  try {
+    withFixtureConfig(threadFixtureLevel(HALL75_TOY), () => {
+      for (const door of [0, 1, 2]) for (let mask = 1; mask < 1 << (door + 1); mask++) for (const [name, way] of Object.entries(WAYS)) {
+        const r = new RealPlay(HALL75_TOY, 1), k = (r.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((q) => q.kind === 'sentry') as unknown as SentryPiece; r.safe = false; for (const h of k.halls.slice(0, door)) h.staysOpen();
+        const open = () => k.halls[door].open, x0 = k.halls[door].row.plate.x0, men = k.men.men.filter((m) => m.row.comes), does = way();
+        r.stand(x0 - 90, F); r.frame({}); men.forEach((m, i) => { if (i <= door && !(mask & (1 << i))) { Object.assign(m, { phase: 'awake', eyes: 1 }); k.men.bring(k.men.men.indexOf(m), x0 - 140 - 32 * i); } });
+        let t = 0; const was = men.map((m) => ({ x: m.x, wall: m.phase === 'inside' }));
+        while (!open() && t < 30) { r.frame(does(t, r.p.x - x0, r.p.y)); t += 1 / 30; const back = put(r); men.forEach((m, i) => { if (Math.abs(m.x - was[i].x) > 40 && m.phase !== 'inside' && !was[i].wall && !back && Math.abs(m.x - r.p.x) < 240) bad.push(`${name}, door ${door + 1}: he is there out of nowhere, ${Math.round(m.x - r.p.x)}`); was[i] = { x: m.x, wall: m.phase === 'inside' }; }); }
+        plays++; most = Math.max(most, t); if (t > 15) bad.push(`${name}, door ${door + 1}, forgot ${mask}: ${open() ? t.toFixed(1) : 'NEVER'}`);
+      }
+    });
+  } finally { setDifficulty('normal'); if (had) DIRECT_LEVELS[HALL75_TOY] = had; else delete DIRECT_LEVELS[HALL75_TOY]; }
+  assert.equal(plays, 11 * 7); assert.deepEqual(bad, [], `the longest ${most.toFixed(1)} s`); console.log(`# ${s}: the longest ${most.toFixed(1)} s`);
+});

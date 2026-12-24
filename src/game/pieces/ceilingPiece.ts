@@ -71,7 +71,7 @@ export class CeilingPiece implements StagePiece {
         const mid = stoneLeft(f, i) + CEIL.w / 2, rides = host.standingOnId === r.laid.ids[i].mid && p.grounded, under = !rides && Math.abs(p.x - mid) < CEIL.falls / 2 + CEIL.half && p.y > s.fall.y + CEIL.thick;
         const lies = stepFall(s, dt, under ? p.y - CEIL.tall - CEIL.thick : Infinity);
         if (rides) { p.y = s.fall.y; p.vy = 0; }
-        if (lies) { this.log.push({ t: host.t, row: k, stone: i, what: 'lies' }); sound.playRock(); host.shake(0.25); host.moment?.(CEILING_MOMENTS.lies); }
+        if (lies) { this.log.push({ t: host.t, row: k, stone: i, what: 'lies' }); sound.playRockFalls(); host.shake(0.25); host.moment?.(CEILING_MOMENTS.lies); }
       });
       for (const q of r.petals) {
         const s = r.stones[q.on], y = (s.fall?.y ?? f.y) - PETAL_OVER;
@@ -101,7 +101,7 @@ export class CeilingPiece implements StagePiece {
         else if (ev === 'bump') { sound.playKnock(); host.moment?.(CEILING_MOMENTS.bump); }
         else if (ev === 'cracks') { sound.playKnock(); sound.playRockWarn(); host.shake(0.1); host.moment?.(CEILING_MOMENTS.cracks); }
         else if (ev === 'falls') { const x = stoneLeft(f, i) + CEIL.w / 2; s.fall = { y: f.y, v: 0, to: this.floorUnder(host, x, f.y), lies: false }; host.moment?.(CEILING_MOMENTS.falls); }
-        else { sound.playPuzzle('lift'); host.shake(0.12); host.moment?.(CEILING_MOMENTS.open); }
+        else { sound.playStoneMoves(0.55); host.shake(0.12); host.moment?.(CEILING_MOMENTS.open); }
       });
     });
     this.falling(dt, host);

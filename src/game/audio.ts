@@ -269,6 +269,7 @@ class SoundEngine {
     if (isBackButton(btn)) this.playUiBack();
     else this.playUiTap();
   }
+  /** a star's own warm note, rising: 0 the first, 1 the second, 2 the third. (The end card asked for 1, 2, 3 till 12-24: the first star's note was never heard there, and the third's came twice) */
   playStar(i: number) { this.c.fx('star', i); }
   playPause(on: boolean) { this.c.fx(on ? 'pauseIn' : 'pauseOut'); }
 
@@ -299,8 +300,18 @@ class SoundEngine {
   /** a drifting log slides out from under its bank (river.ts logKnocks): soft on Normal, louder on Easy (sfxRec.ts KNOCK_DB) */
   playLogKnock(easy: boolean) { this.c.fx('knock', easy ? 1 : 0); }
   /** a soft wooden knock, for a thing that has no recording of its own: a wheel that comes round, ears that go up, a small laugh. What every piece built from 11-15 to 12-24 was heard and passed with
-   *  (sfxRec.ts recFor); which piece says which word, and why: pieces/pieceSounds.test.ts (ENG-W5T) */
+   *  (sfxRec.ts recFor); which piece says which word, and why: pieceSounds.test.ts (ENG-W5T) */
   playKnock() { this.c.fx('knock', 0); }
+  /** a stone moves, stone on stone: `size` 0 (a tile, high and soft) to 1 (a great wall, low and full). Never faster than twice a second, however many move (sfxRec.ts) [ENG-W5T] */
+  playStoneMoves(size: number) { this.c.fx('stoneMoves', size); }
+  /** one great stone comes down, once (World 4's rocks, many and soft, are playRock); `more`: so many dB louder, in a hall with loud music (7-10) [ENG-W5T] */
+  playRockFalls(more = 0) { this.c.fx('rockFalls', more); }
+  /** a small stone clicks back into its place [ENG-W5T] */
+  playStoneClick() { this.c.fx('stoneClick'); }
+  /** what a stone that is somebody says without a word: the giant's laugh (beat by beat), his waking, a small one's grumble, its waking, its going home (audio/stoneVoice.ts) [ENG-W5T] */
+  /** the giant asleep: one breath out, soft (pieces/golemPiece.ts) [ENG-W5T] */
+  playGiantSleeps() { this.c.fx('giantBreath', 1); }
+  stoneSays(say: 'ha' | 'wakes' | 'no' | 'stirs' | 'home', beat = 0) { if (say === 'wakes') this.c.fx('giantBreath'); this.c.stoneSays(say, beat); }
   /** a teapot's lid tapping and its whistle rising before it pours (`step` 0..7: pieces/darePiece.ts) [ENG-W5F] */
   playPot(step: number) { this.c.fx('kettle', step); }
   playRoadStep(semi: number) { this.c.fx('roadStep', semi); }
@@ -324,6 +335,8 @@ class SoundEngine {
   /** the breath of a stone with a face: in, asked every step with how far through it is and how long is left; out, once, as it moves; all of them cut (pieces/facePiece.ts) [ENG-W6MUD] */
   breathIn(key: string, u: number, left: number, side = 0) { this.c.breathIn(key, u, left, side); }
   breathOut(key: string, side = 0) { this.c.breathOut(key, side); }
+  /** water runs down a wall beside him: this wide (px), this near (0..1), on this side; asked several times a second while it does (pieces/wallWaterPiece.ts) [ENG-W5T] */
+  waterRuns(wide: number, near: number, side: number) { this.c.waterRuns(wide, near, side); }
   cutBreath() { this.c.cutBreath(); }
   /** a war horn far above (World 4: the General's, no words; pieces/hornPiece.ts) */
   playHorn() { this.c.fx('horn'); }

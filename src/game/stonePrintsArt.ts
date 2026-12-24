@@ -3,6 +3,7 @@
  * made once, as the level is, and stamped: no path, no gradient in a frame. A painted one takes the place of `makeDust` or `makeWindow`, and nothing else changes.
  */
 import { canvasLost } from './canvasLost.ts';
+import { hallWindow, loadHall } from './hallStone.ts';
 import { feetAtWindow, feetOf, STONE_PRINT, type StoneFoot, type StonePrints } from './stonePrints.ts';
 
 type G = CanvasRenderingContext2D;
@@ -49,6 +50,8 @@ function makeWindow(x: number, floor: number): Pic | null {
   const hole = (d: number) => { g.beginPath(); g.moveTo(x - half - d, low + d); g.lineTo(x - half - d, top + 44); g.bezierCurveTo(x - half - d, top + 6 - d, x - 24, top - d, x, top - d); g.bezierCurveTo(x + 24, top - d, x + half + d, top + 6 - d, x + half + d, top + 44); g.lineTo(x + half + d, low + d); g.closePath(); };
   // (its light falls the way the wind blows: down to the floor, a patch there)
   const l = g.createLinearGradient(0, top, 0, floor); l.addColorStop(0, 'rgba(255, 243, 200, 0.5)'); l.addColorStop(1, 'rgba(255, 243, 200, 0.16)'); g.fillStyle = l; g.beginPath(); g.moveTo(x - half, low - 40); g.lineTo(x + half, top + 30); g.lineTo(x + half + 66, floor); g.lineTo(x - half + 20, floor); g.closePath(); g.fill();
+  // (its paint: hallStone.ts's)
+  if (hallWindow(g, x, low)) return pic;
   // the stones round it, each a little other
   g.fillStyle = '#2b2b30'; hole(17); g.fill(); g.save(); hole(15); g.clip(); g.fillStyle = '#8d8d95'; g.fillRect(pic.x, pic.y, pic.w, pic.h);
   g.strokeStyle = '#4a4a51'; g.lineWidth = 2; for (let i = 0; i < 17; i++) { const u = Math.PI * (0.04 + i / 17.4), c = top + 58; g.beginPath(); g.moveTo(x - Math.cos(u) * 40, c - Math.sin(u) * 40); g.lineTo(x - Math.cos(u) * 130, c - Math.sin(u) * 130); g.stroke(); }
@@ -63,9 +66,11 @@ function makeWindow(x: number, floor: number): Pic | null {
 /** a trail's pictures, made once and stamped */
 export class StoneTrail {
   private pics: Pic[] = [];
+  private painted = false;
   constructor(private readonly row: StonePrints) {}
   warm(): void {
-    if (typeof document === 'undefined' || (this.pics.length && !this.pics.some((q) => canvasLost(q.cv, 'stone prints')))) return;
+    if (typeof document === 'undefined' || (this.pics.length && this.painted === loadHall() && !this.pics.some((q) => canvasLost(q.cv, 'stone prints')))) return;
+    this.painted = loadHall();
     const p = this.row, w = p.window; this.pics = w === undefined ? [] : [makeWindow(w, p.floor)].filter((q): q is Pic => !!q);
     // (the dust under the window and the first stretch's are one: he walked out of it)
     p.stretches.forEach((s, i) => { const first = i === 0 && w !== undefined; this.pics.push(...makeDust(p, first ? w + (s[1] < s[0] ? 34 : -34) : s[0], s[1], [...(first ? feetAtWindow(p) : []), ...feetOf(s)])); });

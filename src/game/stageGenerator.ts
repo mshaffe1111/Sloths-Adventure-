@@ -21,7 +21,7 @@ import { builtOnArcs, linkArcs } from './gen2/reach.ts';
 import { buildPlayStage, playSeedFor } from './gen2/seedList.ts';
 import { listedStage, playFinish, type ListedStage } from './gen2/listed.ts';
 import { w1Finish, w1World } from './gen2/worlds/w1.ts';
-import { capFlagSpans, heartBy } from './easyMode.ts';
+import { capFlagSpans, handFlagHearts, heartBy } from './easyMode.ts';
 import { dipWayOut } from './dipWayOut.ts';
 import type { Difficulty } from './difficulty.ts';
 import { buildW2Stage, W2_STAGES, dryBanks, W2_FLAG_SPAN, W2_LAST_SPAN } from './w2Stages.ts';
@@ -190,6 +190,10 @@ export interface GeneratedStage {
   dotAway?: true;
   /** the hour turns as he goes (hourRow.ts, ENG-LIGHT) */
   hours?: readonly import('./hourRow.ts').HourStop[];
+  /** ... or at a moment, once: as he comes out (hourRow.ts HourOut, SCOUT-W6) */
+  hourOut?: import('./hourRow.ts').HourOut;
+  /** where a first-time lesson waits (lay.ts Beat.lessonsWait) */
+  lessonsWait?: ReadonlyArray<{ x0: number; x1: number }>;
   /** the shrine says nothing as he steps in (lay.ts) */
   shrineQuiet?: true;
   /** or far off from here to here (dotAway.ts) */
@@ -312,8 +316,8 @@ export interface GeneratedStage {
   standInHeads?: import('./pieces/standInHeadsPiece.ts').StandInHead[];
   /** rooms seen whole while he is in them (direct/lay.ts Beat.whole, run by pieces/wholePiece.ts) */
   wholes?: import('./pieces/wholePiece.ts').WholeRoom[];
-  /** what stands far off in a gray toy (direct/lay.ts Beat.farGray; pieces/farGrayPiece.ts) */
-  farGray?: import('./pieces/farGrayPiece.ts').FarGray[];
+  /** what stands far off (direct/lay.ts Beat.afar; pieces/afarPiece.ts) */
+  afar?: import('./pieces/afarPiece.ts').Afar[];
   /** the walls of chairs, and chairs alone (chairWall.ts; direct/lay.ts Beat.chairWalls, Beat.loneChairs; pieces/chairWallPiece.ts) (ENG-W6LIGHTS) */
   chairWalls?: import('./pieces/chairWallPiece.ts').ChairWallLaid[];
   /** the ceilings that stop his head (ceilingStone.ts; direct/lay.ts Beat.ceilings; pieces/ceilingPiece.ts) (ENG-W6LIGHTS) */
@@ -350,6 +354,8 @@ export interface GeneratedStage {
   golemBrow?: import('./brow.ts').BrowLaid;
   /** a gray toy: drawn flat, with no paint (pieces/grayPiece.ts) */
   gray?: true | 'night';
+  /** A ROOM WITH ITS OWN LIGHT, its whole view painted by its piece: the world's sky is not drawn under it, and none of its haze, hanging leaves or edge shade is laid over it (7-10: upright they lay brown over the giant and over his one line; DIRECT-65) */
+  ownLight?: true;
   /** it has no door: a piece of it says when it is over (StagePiece.ends); its exit is only the place the way leads to */
   endsSelf?: true;
   /** the laid amber eye pairs (eyes.ts; scenery far back, run by pieces/eyesPiece.ts) */
@@ -3154,7 +3160,7 @@ function generateStageOn(config: LevelConfig, difficulty: Difficulty): Generated
   // a DIRECT level (direct/registry.ts): one hand-made file is the whole stage, asked first. Nothing below touches it: no roll, no
   // finishing pass moves what its file placed. An id that is not listed there falls through to exactly what it got before
   const direct = directStage(config, difficulty);
-  if (direct) return direct;
+  if (direct) return difficulty === 'easy' ? handFlagHearts(direct) : direct;
   if (config.id === '1-1' && !config.secret && pick11() === 'play' && ahead.size) {
     const k = aheadKey('1-1', play11Seed(layoutVariant ?? 1), difficulty);
     const got = ahead.get(k);

@@ -36,6 +36,10 @@ const BASE: Rule = { gap: 0.03, cap: 3, pitch: 0.03, gain: 1 };
 /** the effects that fire often get firmer rules; rewards are tuned, so they get almost no pitch jitter */
 export const RULES: Readonly<Record<string, Partial<Rule>>> = {
   rock: { gap: 0.12, cap: 3, pitch: 0.05, gain: 1.5 },
+  /** a stone that moves: never faster than twice a second (the lead, 12-24); one that clicks home */
+  stoneMoves: { gap: 0.5, cap: 1, pitch: 0.04, gain: 1 },
+  stoneClick: { gap: 0.25, cap: 1, pitch: 0.06, gain: 1.5 },
+  rockFalls: { gap: 0.5, cap: 1, pitch: 0.05, gain: 1.5 },
   rockWarn: { gap: 0.8, cap: 1, pitch: 0.04 },
   flower: { gap: 0.09, cap: 3, pitch: 0.004, gain: 1.5 },
   stepMoss: { gap: 0.17, cap: 2, pitch: 0.04, gain: 1.5 },
@@ -77,6 +81,8 @@ export const ruleFor = (fx: string): Rule => ({ ...BASE, ...(RULES[fx] ?? (fx.st
 /** one recorded effect to play: which effect, and which of its takes it may use (all when left out) */
 export interface RecCall {
   fx: string;
+  /** whose rule it goes by (how often, how many at once), when that is not the recording's own */
+  as?: string;
   takes?: number[];
   /** a level on top of the take's own and the mix's (dB): one recording played softer or louder by what it means (the log's knock) */
   db?: number;
@@ -91,6 +97,12 @@ export const REC_SPEED = [0.5, 1.8] as const;
  * Normal (a beat under the music, never a cue that shouts) and louder on Easy (2-1.md: "the knock louder"), so a child hears when to hop.
  */
 export const KNOCK_DB = { normal: -9, easy: -3 } as const;
+
+/**
+ * The three stars (dB on each one's own level); the third is the door's chime and 7-10's third place too. Set where they play (ENG-W5T, 12-24; Matt, 11-11: "too loud, especially the sound effects"):
+ * on the end card the third stands 3 dB over the second and about 1 under the victory's loudest, and as the door's chime it stays 1.4 under 1-1's music (it stood 2 over).
+ */
+export const STAR_DB: readonly number[] = [-3, -9, -16];
 
 const PUZZLE: Readonly<Record<string, string>> = { gate: 'gate', chime: 'windChime' };
 
@@ -137,6 +149,16 @@ export function recFor(name: string, arg: number | undefined, surface: Surface =
     // (one that borrows another's recording stands on its own, never inside the list above: from 11-15 to 12-24 it stood there, and everything before it knocked like the log)
     case 'knock':
       return { fx: 'log', db: a >= 1 ? KNOCK_DB.easy : KNOCK_DB.normal };
+    // (stone on stone, the crumbling's recording as the faces' is: the greater the stone, the lower, the longer and the louder; ENG-W5T)
+    case 'stoneMoves': {
+      const k = Math.max(0, Math.min(1, a));
+      return { fx: 'crumble', as: 'stoneMoves', speed: 1.4 - 0.75 * k, db: -5 * (1 - k) };
+    }
+    // (one great stone that comes down once, World 7: the falling rock's recording, 10 dB over World 4's many, which are kept soft; `arg`: so much more, dB, where the music is louder; ENG-W5T)
+    case 'rockFalls':
+      return { fx: 'rock', as: 'rockFalls', db: 10 + a };
+    case 'stoneClick':
+      return { fx: 'pz_press', as: 'stoneClick', speed: 1.2, db: -2 };
     case 'punch':
     case 'kick':
     case 'whoosh':
@@ -153,7 +175,7 @@ export function recFor(name: string, arg: number | undefined, surface: Surface =
     case 'power':
       return { fx: 'power', takes: [Math.max(0, Math.min(2, Math.round(a)))] };
     case 'star':
-      return { fx: 'star', takes: [Math.max(0, Math.min(2, Math.round(a)))] };
+      return { fx: 'star', takes: [Math.max(0, Math.min(2, Math.round(a)))], db: STAR_DB[Math.max(0, Math.min(2, Math.round(a)))] };
     case 'land':
     case 'landing': {
       const s = arg ?? 0.4;
@@ -240,11 +262,11 @@ export function playRec(core: AudioCore, call: RecCall, opts: { pan?: number; db
   if (!list || list.length === 0) return false;
   const c = core.ctx;
   const t = c.currentTime;
-  if (!gate.allow(call.fx, t)) return false;
+  if (!gate.allow(call.as ?? call.fx, t)) return false;
   const all = list.map((_, i) => i);
   const takes = (call.takes ?? all).filter((i) => i < list.length);
   const k = bags.next(`${call.fx}:${takes.join(',')}`, takes.length ? takes : all);
-  const r = ruleFor(call.fx);
+  const r = ruleFor(call.as ?? call.fx);
   const src = c.createBufferSource();
   src.buffer = list[k];
   src.playbackRate.value = Math.max(REC_SPEED[0], Math.min(REC_SPEED[1], call.speed ?? 1)) * (1 + (Math.random() * 2 - 1) * r.pitch);
