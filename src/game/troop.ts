@@ -48,6 +48,8 @@ export const TROOP = {
 
 export interface MonkeyRow { x: number; y: number;
   /** its eyes are shut but for `open` s of every `every` s (from `at`): shut eyes don't catch */
+  /** where only a lean gets him on: she does it for him no sooner than this (s; TEACH.does) */
+  does?: number;
   dozes?: { every: number; open: number; at?: number };
   /** she is the first of A CHAIN (chain.ts): caught by her, he does not fly on till so many more have grabbed on */
   chain?: import('./chain.ts').ChainRow;
@@ -86,7 +88,7 @@ export const leanIn = (lean: number, steer: number, s: number): number => Math.m
  * flicks or leans. Any lean of his own ends it at once. Once he has got on by leaning she no longer shows him. Whoever has him longer than `fidgets` s grows impatient and gives him a shake (the lead,
  * 12-24: nothing for the thumb never longer than 4 s).
  */
-export const TEACH = { far: 1.5, slow: 1.7, times: 1, does: 2.6, fidgets: 2.8 } as const;
+export const TEACH = { far: 1.5, slow: 1.7, times: 1, does: 2.6, fidgets: 2.4 } as const;
 /** a lean let go stays on this long (s): one thumb alone can hold to the side, and then flick */
 export const LINGERS = 0.6;
 export const eyesOpen = (m: MonkeyRow, t: number): boolean => !m.asleep && (!m.dozes || (((t - (m.dozes.at ?? 0)) % m.dozes.every) + m.dozes.every) % m.dozes.every < m.dozes.open);

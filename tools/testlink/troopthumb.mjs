@@ -14,7 +14,7 @@ for (const end = Date.now() + 15000; Date.now() < end; await page.waitForTimeout
 await up(); const t0 = s.t; let done = false, held = false;
 for (const end = Date.now() + 16000; Date.now() < end; await page.waitForTimeout(12)) {
   s = await S();
-  if (how !== 'hold' && (s.t - t0) * 3 > n) { await page.screenshot({ path: `${out}/${shape}-${String(n).padStart(2, '0')}.jpg`, type: 'jpeg', quality: 80 }); n++; }
+  if (how !== 'hold' && (s.t - t0) * 6 > n) { await page.screenshot({ path: `${out}/${shape}-${String(n).padStart(2, '0')}.jpg`, type: 'jpeg', quality: 80 }); n++; }
   if (how === 'hold' && !held && s.t - t0 > 0.6) { held = true; await down(X, Y); for (let i = 1; i <= 4; i++) await move(X + 14 * i, Y); }
   if (!done && s.next >= 0 && (how !== 'hold' || held)) { done = true; await page.waitForTimeout(250); if (how === 'hold') { for (let i = 1; i <= 3; i++) await move(X + 56, Y - 36 * i); await up(); } else { await down(X, Y); for (let i = 1; i <= 3; i++) await move(X, Y - 36 * i); await up(); } }
   if (s.log.some((l) => ['catch', 'down', 'miss'].includes(l.what) && l.t > t0 + 0.1)) break;
