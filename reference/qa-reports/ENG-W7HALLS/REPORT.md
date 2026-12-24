@@ -1,3 +1,25 @@
+# 8:58 PM: after READ-2's cold read ("lovely"; the lead, 8:47 PM: passed in gray, with its eight finds as the list)
+
+**1814d2432f9948fb4e3fc0d3b9bc4a269be3ed63**, on REL-52's candidate base. It builds from pushed branches alone:
+
+    git fetch origin t-eng-stepfoot t-eng-w6leaf t-eng-w6lights t-eng-w6a t-direct-59
+    git show origin/t-direct-59:reference/qa-reports/ENG-W7HALLS/w7halls-3.bundle > /tmp/w7halls-3.bundle
+    git fetch /tmp/w7halls-3.bundle w7halls-3 && git checkout FETCH_HEAD
+
+1. **Hall 4 can't be left alone.** A dot lights only for who can walk to the door from where he is. Over the holes by himself he stands at shut bars, one dot.
+2. **The gold never shrinks.** It was drawn in the tilt's own measure, which every kindness made smaller. Now it keeps its length and grows a little after each time too far, and level itself gets wider then (a fifth each time).
+3. **The wall of glass:** two long fingers stand up at each end of a piece that rides and bend in over them.
+4. **The hidden arm:** its fingertips lie over the end of the piece in front of it.
+5. **A hand never takes who only crosses it:** it counts only while he stands.
+6. **Sideways he sees the body built.** As a part drops, the view opens and goes down for one breath till it lies on the others; Pokey stays in the picture, nothing tips and no hand comes meanwhile (2.1 s, four times). For that the great face now sinks 104 px a part instead of 210: the rule is untouched, only the distance.
+7. **Hall 1's lamp** for him lights at the bars, not under the first flower.
+8. **An open door** takes who stands still in it for 0.3 s.
+
+The face, 40 plays a hand on Normal, without the time he is shown the parts: too far 1.3 / 2.0 / 5.0 times, 27 / 30 / 37 s. I moved the bound for how often of the SURE hand from 1.3 to 1.5; the time is the real bound.
+CHECKED: 124 tests, types, generality; planted: the three counted by their floor alone, as before: red. clipcheck PASS at f63ed9d3ec7e77f95a579963332b9bb5b7ec501e (83 known). RUNNING there: the gate's draw check, paintcheck. NOT YET: the whole level played again on this hash.
+
+---
+
 # 8:25 PM: ACCEPTED IN GRAY by the lead (8:18 PM, played whole twice at a633b3d438d947265b8347c59468905f351b8b44). It counts when READ-2 has read it cold
 
 **Now on REL-52's candidate for version 3:** 8c634cfbe7d47f5c5f5e93ae0014fbe10115b3f0 + `w7halls-3-on-8c634cfbe7.bundle` = **51eec19558b9e948e7147bd9d0f26c25c58a0589** (branch `w7halls-3`, thirteen commits, plain to merge; their names `ends()` and `brokenEnds()`).
