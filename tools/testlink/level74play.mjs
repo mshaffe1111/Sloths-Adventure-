@@ -105,6 +105,7 @@ const play = ([set, whose, n, why, button]) => {
   };
   window.__from = performance.now(); if (why) window.__log = [];
 };
+const lessons = app ? execFileSync('npx', ['tsx', '-e', "import './src/game/headlessDom.ts'; import('./src/game/lessons.ts').then((l) => console.log(JSON.stringify(Object.keys(l.LESSONS))))"], { cwd: path.join(here, '../..') }).toString().trim() : '';
 let bad = 0;
 const shoot = async ([name, width, height]) => {
   const ctx = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1, isMobile: true, hasTouch: true }), page = await ctx.newPage(), errors = [], cdp = await ctx.newCDPSession(page);
@@ -119,8 +120,8 @@ const shoot = async ([name, width, height]) => {
   if (!process.argv.includes('painted')) await page.route(/\/assets\/(chamber|chute-|flume-|crumble-)[^/]*\.webp/, (r) => r.fulfill({ contentType: 'image/png', body: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNgYGBgAAAABQABpfZFQAAAAABJRU5ErkJggg==', 'base64') }));
   // (a picture some file of the hand's asks for in passing: it draws nothing)
   await page.route('http://hand.invalid/**', (r) => r.fulfill({ status: 204 }));
-  // (`app=5211`: in the real game, with its HUD, its goal line and Dot, on a dev server on that port: npx vite --port 5211)
-  if (app) { await ctx.route(/script\.google\.com/, (r) => r.abort()); await page.addInitScript((set) => { window.__toy = { engine: () => (typeof window.__engine === 'function' ? window.__engine() : null) }; if (set) localStorage.setItem('sloth_difficulty', set); }, easy ? 'easy' : ''); }
+  // (`app=5211`: in the real game, with its HUD, its goal line and Dot, on a dev server on that port: npx vite --port 5211; the first-time lessons had, unless `fresh`)
+  if (app) { await ctx.route(/script\.google\.com/, (r) => r.abort()); await page.addInitScript(([set, LESSONS]) => { window.__toy = { engine: () => (typeof window.__engine === 'function' ? window.__engine() : null) }; if (set) localStorage.setItem('sloth_difficulty', set); /* whoever comes to World 7 has had the first-time lessons */ if (LESSONS) localStorage.setItem('sloth_lessons', LESSONS); }, [easy ? 'easy' : '', process.argv.includes('fresh') ? '' : lessons]); }
   await page.goto(app ? `http://127.0.0.1:${app}/?fixture=level74` : `http://127.0.0.1:${srv.address().port}/`, { timeout: 180000 });
   const up = () => page.waitForFunction(() => window.__toy?.engine?.()?.player?.grounded, null, { timeout: 120000 });
   await up();
