@@ -305,6 +305,8 @@ export interface GeneratedStage {
   faces?: import('./faceStone.ts').FaceLaid[];
   /** the laid halls of the golem (hall.ts; direct/lay.ts Beat.golemHalls, run by pieces/hallPiece.ts) */
   golemHalls?: import('./hall.ts').HallLaid[];
+  /** two worlds on one tree (dream.ts; direct/lay.ts Beat.dreams, run by pieces/dreamPiece.ts) */
+  dream?: import('./dream.ts').DreamLaid;
   /** the level check's alone (hallView.ts): the shut doors of those halls */
   hallDoors?: import('./puzzleCheck.ts').KitWall[];
   /** the laid cracked tiles (crackTile.ts; direct/lay.ts Beat.cracks, run by pieces/crackPiece.ts) */
