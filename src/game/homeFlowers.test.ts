@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { breathOf, HOME, type Hero, type HomeEvent, type HomeRow, homeFaults, type HomeRun, lightAt, newHome, stepHome } from './homeFlowers.ts';
 import { homeFlowersLayout } from './direct/homeFlowersHarness.ts';
 
-const DT = 1 / 30, ROW: HomeRow = { id: 't', door: { x: 0, floor: 0 }, bed: { x: 2000, floor: 0 }, flowers: [{ x: 500, floor: 0, kind: 'low', lift: { x: 440, floor: -270 } }, { x: 750, floor: 0, kind: 'high' }, { x: 1200, floor: 0, kind: 'old' }] };
+const DT = 1 / 30, ROW: HomeRow = { id: 't', door: { x: 0, floor: 0 }, bed: { x: 2000, floor: 0 }, flowers: [{ x: 500, floor: 0, kind: 'low', road: [{ x: 380, floor: -290, under: 0 }, { x: 240, floor: -290, under: 0 }], down: { x: 60, floor: 0 } }, { x: 750, floor: 0, kind: 'high' }, { x: 1200, floor: 0, kind: 'old' }] };
 const at = (x: number, y = 0): Hero => ({ x, y, grounded: y === 0 });
 /** a hop into flower i, where its head hangs */
 const into = (r: HomeRow, i: number): Hero => ({ x: r.flowers[i].x, y: r.flowers[i].floor - HOME.head[r.flowers[i].kind] + HOME.chest, grounded: false });
@@ -21,6 +21,11 @@ test('nobody can take the old one, not even right in its head', () => { const s 
 test('home: a flower he left lifts him, one he took does not', () => {
   const kept = home([1]); assert.equal(kept.phase, 'home'); assert.ok(steps(ROW, kept, at(500), 0.1).includes('lifts')); assert.equal(kept.lift, 0);
   const greedy = home([0]); assert.ok(!steps(ROW, greedy, at(500), 0.3).includes('lifts')); assert.equal(greedy.lift, -1);
+});
+test('home on the beat: a flick on each head throws him on to the next and down at the end; none lets him down on the bough under it', () => {
+  const ride = (flicks: boolean) => { const s = home([1]), ev: HomeEvent[] = []; for (let t = 0; t < 6 && (s.lift >= 0 || !ev.length); t += DT) stepHome(ROW, s, DT, at(500), false, (e) => ev.push(e), flicks && s.sits); return { s, ev }; };
+  const on = ride(true); assert.equal(on.s.beats, 2); assert.equal(on.s.missed, 0); assert.deepEqual(on.s.to, { x: 60, floor: 0 }); assert.ok(on.ev.includes('down'));
+  const off = ride(false); assert.equal(off.s.beats, 0); assert.equal(off.s.missed, 1); assert.deepEqual(off.s.to, { x: 380, floor: 0 }); assert.deepEqual(off.s.lost, [0, 0], 'a storey, never a try');
 });
 test('home: in the dark his breath goes, in the light it comes back; the dark shut, he is put back and one light comes down, twice at the most', () => {
   const s = home([0]); assert.equal(lightAt(ROW, s, at(500)), -1);

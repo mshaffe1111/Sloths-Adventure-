@@ -5,24 +5,24 @@
  *   'road'  the long road alone
  */
 import type { DirectLayout, Floor, Setting } from './lay.ts';
-import type { Flower, HomeRow, Place } from '../homeFlowers.ts';
+import { type Flower, HOME, type HomeRow, type Pad, type Place } from '../homeFlowers.ts';
 
 export const HOME_TOY = '8-54';
 export const HOME_WORDS = { name: 'Home by the Flowers', description: 'Seven lights in a jar.' } as const;
 export type HomeWay = 'whole' | 'road';
-const F = 1200, HIGH = 270;
-/** a road, everything as far from the door as it lies on the way out: its boughs [from, to, how much higher], the high roads over its hard stretches, its flowers, the tree, who sleeps on it */
-interface Road { boughs: ReadonlyArray<readonly [number, number, number]>; high: ReadonlyArray<readonly [number, number]>; flowers: ReadonlyArray<readonly [number, Flower['kind'], /** which high road it hands him to */ number?]>; bed: number; asleep?: readonly number[]; awake?: number; turns?: true }
+const F = 1200, TALL = 290;
+/** a road, everything as far from the door as it lies on the way out: its boughs [from, to, how much higher], its flowers, the tree, who sleeps on it */
+interface Road { boughs: ReadonlyArray<readonly [number, number, number]>; flowers: ReadonlyArray<{ u: number; kind: Flower['kind']; up?: number; /** where the tall heads of its road home stand (a flower's own u: that one), and where it ends */ road?: readonly number[]; to?: number }>; bed: number; asleep?: readonly number[]; awake?: number; turns?: true }
 /** THE DEAD END, with half a jar (Matt's start: the first flower just ahead): a step, a flower he hardly needs, one at the end, and a trunk. He turns round, and what he took is dark (the lead, 12-24) */
-const DEAD_END: Road = { boughs: [[440, 560, 0], [660, 860, -75], [960, 1580, 0]], high: [[440, 995]], flowers: [[290, 'low'], [1050, 'low', 0], [1340, 'low']], bed: 1445, awake: 4, turns: true };
+const DEAD_END: Road = { boughs: [[440, 560, 0], [660, 860, -75], [960, 1610, 0]], flowers: [{ u: 290, kind: 'low' }, { u: 1050, kind: 'low', road: [760], to: 400 }, { u: 1340, kind: 'low' }], bed: 1445, awake: 4, turns: true };
 /** THE LONG ROAD: three hard stretches; after each a low flower and a high one in one picture, over each a light nobody can reach */
 const LONG: Road = {
   // (each hard stretch goes down and up again: down is quick, up is two leaps from one bough's end to the next)
-  boughs: [[540, 740, -70], [840, 1080, -140], [1180, 1380, -75], [1480, 2140, 0], [2250, 2450, -75], [2560, 2800, -150], [2910, 3110, -70], [3220, 3880, 0], [3990, 4190, -75], [4355, 4595, -150], [4705, 4905, -75], [5015, 5915, 0]],
-  high: [[460, 1515], [2290, 3255], [4030, 5050]],
-  flowers: [[960, 'old'], [1570, 'low', 0], [1820, 'high'], [2680, 'old'], [3310, 'low', 1], [3560, 'high'], [4475, 'old'], [5105, 'low', 2], [5355, 'high']],
-  // (somebody sleeps by the door, in its light; nobody on the high roads: they come too quick up there to see him in time)
-  bed: 5605, asleep: [150],
+  boughs: [[540, 740, -70], [840, 1080, -140], [1180, 1380, -75], [1480, 1860, 0], [1970, 2170, -75], [2280, 2520, -150], [2630, 2830, -70], [2940, 3600, 0], [3710, 3910, -75], [4020, 4260, -150], [4370, 4570, -75], [4680, 5580, 0]],
+  // (the first high one hangs out over the end of a bough, where the leap he makes there anyway goes: a second flick, early or late, has it)
+  flowers: [{ u: 960, kind: 'old' }, { u: 1570, kind: 'low', road: [1280, 960, 640], to: 60 }, { u: 2030, kind: 'high', up: 260 }, { u: 2400, kind: 'old' }, { u: 3030, kind: 'low', road: [2730, 2400, 2030], to: 1570 }, { u: 3280, kind: 'high' }, { u: 4140, kind: 'old' }, { u: 4770, kind: 'low', road: [4470, 4140, 3810, 3280], to: 3030 }, { u: 5020, kind: 'high' }],
+  // (somebody sleeps by the door, in its light)
+  bed: 5270, asleep: [150],
 };
 const roadsOf = (way: HomeWay): ReadonlyArray<readonly [Road, 1 | -1]> => (way === 'road' ? [[LONG, -1]] : [[DEAD_END, 1], [LONG, -1]]);
 export function homeFlowersLayout(way: HomeWay = 'whole'): DirectLayout {
@@ -31,10 +31,10 @@ export function homeFlowersLayout(way: HomeWay = 'whole'): DirectLayout {
   roads.forEach(([r, d], k) => {
     const x = (u: number) => X + d * u, span = (a: number, b: number) => ({ x0: Math.min(x(a), x(b)), x1: Math.max(x(a), x(b)) }), own = 440;
     const at = (u: number): Place => { const b = r.boughs.find((q) => u >= q[0] && u <= q[1]); if (!b && u > own) throw new Error(`nothing under ${u}`); return { x: x(u), floor: F - (b?.[2] ?? 0) }; };
-    floors.push(...r.boughs.map(([a, b, up]) => ({ ...span(a, b), y: F - up, thin: 60, style: 'moss_stone' as const })), ...r.high.map(([a, b]) => ({ ...span(a, b), y: F - HIGH, thin: 24, style: 'moss_stone' as const })));
+    floors.push(...r.boughs.map(([a, b, up]) => ({ ...span(a, b), y: F - up, thin: 60, style: 'moss_stone' as const })));
     // (behind the last flower, and behind the tree, stands a trunk: no edge to run off)
-    floors.push({ ...span(r.bed + 60, r.bed + 130), y: F - 760, thin: 760, style: 'moss_stone' });
-    homeFlowers.push({ id: `${way} ${k + 1}`, door: at(0), bed: at(r.bed), flowers: r.flowers.map(([u, kind, h]) => ({ ...at(u), kind, ...(h !== undefined ? { lift: { x: x(r.high[h][1] - 30), floor: F - HIGH } } : {}) })), ...(r.asleep ? { asleep: r.asleep.map(at) } : {}), ...(r.awake ? { awake: r.awake } : {}), ...(r.turns ? { turns: true as const } : {}) });
+    floors.push({ ...span(r.bed + 60, r.bed + 260), y: F - 760, thin: 760, style: 'moss_stone' });
+    homeFlowers.push({ id: `${way} ${k + 1}`, door: at(0), bed: at(r.bed), flowers: r.flowers.map((f) => ({ ...at(f.u), kind: f.kind, ...(f.up ? { up: f.up } : {}), ...(f.road ? { road: f.road.map((u): Pad => { const of = r.flowers.findIndex((q) => q.u === u), b = at(u), q = r.flowers[of]; return { x: b.x, under: b.floor, floor: b.floor - (q ? q.up ?? HOME.head[q.kind] : TALL), ...(q ? { of } : {}) }; }), down: at(f.to!) } : {}) })), ...(r.asleep ? { asleep: r.asleep.map(at) } : {}), ...(r.awake ? { awake: r.awake } : {}), ...(r.turns ? { turns: true as const } : {}) });
   });
   return { width, height: F + 900, view: { land: 540, port: 380 }, spawn: { x: X + 20, floor: F }, exit: { x: width - 80, floor: F }, gray: 'night', endsSelf: true, beats: [{ name: 'out and home', x0: 0, x1: width, floors, homeFlowers }] };
 }
