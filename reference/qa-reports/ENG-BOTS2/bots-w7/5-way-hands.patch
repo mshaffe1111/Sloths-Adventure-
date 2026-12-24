@@ -1,0 +1,562 @@
+diff --git a/src/game/direct/chairsToy.ts b/src/game/direct/chairsToy.ts
+index 5f3a6d317f..acd9540738 100644
+--- a/src/game/direct/chairsToy.ts
++++ b/src/game/direct/chairsToy.ts
+@@ -16,5 +16,17 @@ export function onChairToy<X>(id: string, lay: (s: Setting) => DirectLayout, set
+     delete DIRECT_LEVELS[id];
+   }
+ }
+-export const chairToy = (id: string, lay: (s: Setting) => DirectLayout, setting: Setting): RealPlay => onChairToy(id, lay, setting, () => new RealPlay(id, 1));
++/** while `fn` runs, a hand that asks for its toy is given the level itself, in its own place in the world (tools/inspect/wayHands.ts); `made` sees it before he does */
++let place: { id: string; seed: number; made: (r: RealPlay) => void } | null = null;
++export function inPlace<X>(id: string, seed: number, made: (r: RealPlay) => void, fn: () => X): X {
++  place = { id, seed, made };
++  try { return fn(); } finally { place = null; }
++}
++export const chairToy = (id: string, lay: (s: Setting) => DirectLayout, setting: Setting): RealPlay => {
++  if (!place) return onChairToy(id, lay, setting, () => new RealPlay(id, 1));
++  setDifficulty(setting);
++  const r = new RealPlay(place.id, place.seed);
++  place.made(r);
++  return r;
++};
+ export const w5Of = (sim: RealPlay) => (sim.e as unknown as { w5: { held: boolean; softNow: SoftState; chairs: ChairsPlay; stumpView: { spotFull(i: number): boolean } } }).w5;
+diff --git a/src/game/stageQuality.test.ts b/src/game/stageQuality.test.ts
+index 521db49abc..ea0dfefcf8 100644
+--- a/src/game/stageQuality.test.ts
++++ b/src/game/stageQuality.test.ts
+@@ -98,8 +98,25 @@ function oldStage(l: (typeof levels)[number], variant: number | null): Generated
+  * model reads a few steps of it. No level leaves the test for that: such a one is PLAYED, by the typical bot and by the quick one, and held to the same seconds
+  */
+ const outAndHome = (l: (typeof levels)[number]): boolean => !!DIRECT_LEVELS[l.id] && l.travel === 'up' && l.objectiveType !== 'ascent';
++/**
++ * and it knows a floor, a hop, a climb and an animal: of a stone that answers, a head he rides, a carving, a friend's floor it knows nothing (it read 7-8 as 16 s, and 7-1 as none at all).
++ * From World 7 on every level laid by hand is PLAYED too, in its own place, by the bots or its owner's hand (tools/inspect/wayPace.ts timeOf, wayHands.ts), and held to the same seconds
++ */
++const isPlayed = (l: (typeof levels)[number]): boolean => outAndHome(l) || byHand(l);
++const byHand = (l: (typeof levels)[number]): boolean => !!DIRECT_LEVELS[l.id] && l.worldIndex >= 7;
++const PLAYED = new Map<string, number>();
+ /** in a process of its own: the bots bring a page with them (headlessDom.ts), and with a page the level list hands this file other stages */
+ function playedSeconds(id: string, bot: 'middle' | 'expert'): number {
++  const had = PLAYED.get(`${id} ${bot}`), t = had ?? played(id, bot);
++  PLAYED.set(`${id} ${bot}`, t);
++  return t;
++}
++function played(id: string, bot: 'middle' | 'expert'): number {
++  if (byHand(levels.find((l) => l.id === id)!)) {
++    const r = spawnSync(process.execPath, ['--import', 'tsx', fileURLToPath(new URL('../../tools/inspect/wayPace.ts', import.meta.url)), '--stage', id, '--time', bot === 'expert' ? 'quick' : 'typical'], { encoding: 'utf8', maxBuffer: 1 << 26 });
++    const row = r.stdout.split('\n').find((l) => l.startsWith('{')), q = row ? (JSON.parse(row) as { out: boolean; time: number }) : undefined;
++    return q?.out ? q.time : NaN;
++  }
+   const r = spawnSync(process.execPath, ['--import', 'tsx', fileURLToPath(new URL('../../tools/inspect/castBots.ts', import.meta.url)), '--stage', id, '--bots', bot, '--setting', 'normal', '--seeds', '1', '--input', 'touch', '--json'], { encoding: 'utf8', maxBuffer: 1 << 26 });
+   const row = r.stdout.split('\n').find((l) => l.startsWith('{')), q = row ? (JSON.parse(row) as { end: string; rescues: number; time: number }) : undefined;
+   return q?.end === 'shrine' && !q.rescues ? q.time : NaN;
+@@ -108,7 +125,7 @@ function playedSeconds(id: string, bot: 'middle' | 'expert'): number {
+ test('every ordinary stage takes the typical player at least 125 s and the quick player at least 95 s (all 100 stages, several layouts)', () => {
+   const bad: string[] = [];
+   for (const l of levels) {
+-    if (outAndHome(l)) {
++    if (isPlayed(l)) {
+       const t = playedSeconds(l.id, 'middle'), f = playedSeconds(l.id, 'expert');
+       if (!(t >= FLOOR_TYPICAL)) bad.push(`${l.id} played: typical ${t.toFixed(0)} s`);
+       if (!(f >= FLOOR_FAST)) bad.push(`${l.id} played: fast ${f.toFixed(0)} s`);
+@@ -186,7 +203,7 @@ function playedWorlds(): Array<Array<Timed & { id: string }>> {
+     const all = generateAllLevels().filter((l) => l.objectiveType !== 'boss_lair' && !l.secret);
+     return Array.from({ length: 10 }, (_, i) => all.filter((l) => l.worldIndex === i + 1).map((l) => {
+       const st = stage(l, null);
+-      return builtOnGen2(l) ? { id: l.id, gen2: true, t: gen2Model(st, MODEL_TYPICAL) } : { id: l.id, gen2: false, t: outAndHome(l) ? playedSeconds(l.id, 'middle') : modelPlayed(st, MODEL_TYPICAL) };
++      return builtOnGen2(l) ? { id: l.id, gen2: true, t: gen2Model(st, MODEL_TYPICAL) } : { id: l.id, gen2: false, t: isPlayed(l) ? playedSeconds(l.id, 'middle') : modelPlayed(st, MODEL_TYPICAL) };
+     }));
+   }));
+ }
+@@ -278,7 +295,8 @@ test('ascents take at least two minutes and ten seconds from World 1 on, and eve
+       const s = stage(l, v);
+       const res = validateStage(s);
+       assert.equal(res.ok, true, `${l.id}@${v}: ${res.errors.slice(0, 3).join('; ')}`);
+-      assert.ok(modelStage(s, MODEL_TYPICAL).total >= 130, `${l.id}@${v}: climbs in ${modelStage(s, MODEL_TYPICAL).total.toFixed(0)} s`);
++      const t = byHand(l) ? playedSeconds(l.id, 'middle') : modelStage(s, MODEL_TYPICAL).total;
++      assert.ok(t >= 130, `${l.id}@${v}: climbs in ${t.toFixed(0)} s`);
+     }
+   }
+ });
+diff --git a/src/game/wayMovers.test.ts b/src/game/wayMovers.test.ts
+new file mode 100644
+index 0000000000..64ae42e152
+--- /dev/null
++++ b/src/game/wayMovers.test.ts
+@@ -0,0 +1,49 @@
++/** The pace test's eye for World 7's things (tools/inspect/wayMovers.ts, ENG-BOTS2): each is something to do only while it is, and a thing that only stands there is nothing. */
++import './headlessDom.ts';
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import { closing, KNOWN, STIRS, stirs, type Stir } from '../../tools/inspect/wayMovers.ts';
++import { PACE, Watch } from '../../tools/inspect/wayPace.ts';
++import { WAY_HANDS } from '../../tools/inspect/wayHands.ts';
++import { DIRECT_LEVELS } from './direct/registry.ts';
++
++const HIM = { x: 1000, y: 600, vx: 0, grounded: true }, GATE = 77;
++const now = (q: object, dir = 0, on = -1): Stir => stirs([q as { kind: string }], HIM, dir, on, (id) => (id === GATE ? 1400 : undefined));
++
++test('a face: the moment he treads on it he has asked; then he waits for it; its open gate is a race, but only on the way to it; shut, or once he is past, nothing', () => {
++  const face = (phase: string, t: number, gate = false) => ({ kind: 'face', rows: [{ ask: 5, stone: GATE, ...(gate ? { gate: {} } : {}) }], runs: [{ phase, t, on: true }] });
++  assert.deepEqual([now(face('shut', 9), 0, 5), now(face('breath', 0.03), 0, 5), now(face('breath', 1), 0, 5), now(face('move', 1), 0, 5), now(face('rest', 1), 0, 5), now(face('move', 1), 0, 6)], [null, 'deed', 'watch', 'watch', null, null]);
++  assert.deepEqual([now(face('rest', 1, true), 1), now(face('rest', 1, true), -1), now(face('rest', 1, true), 0), now(face('shut', 1, true), 1)], ['deed', null, null, null]);
++});
++test('a stone he leans on, rolls, brings home: asleep it is nothing, and in its hollow with the wall down neither; far off it is not his business', () => {
++  const stone = (phase: string, t: number, k = 0, x = 1200) => ({ kind: 'roller', stones: [{ row: 0, r: { phase, t, x, y: 600 } }], ways: [{ k }] });
++  assert.deepEqual([now(stone('sleep', 5)), now(stone('think', 0)), now(stone('think', 1)), now(stone('roll', 1)), now(stone('in', 0)), now(stone('in', 1)), now(stone('in', 9, 1)), now(stone('roll', 1, 0, 5000))], [null, 'deed', 'watch', 'watch', 'deed', 'watch', null, null]);
++});
++test('his friends coming after him, the head or the hand that carries him, a chair, a tile, a door, a carving: while they do something, and no longer', () => {
++  const man = (goes: boolean, comes?: object) => ({ kind: 'sentry', men: { men: [{ x: 800, y: 600, goes, row: { comes } }] } }), hall = (ride: object | null, goes = false) => ({ kind: 'hall', now: 0, runs: [{ ride, three: [{ goes }] }] });
++  assert.deepEqual([now(man(true, {})), now(man(false, {})), now(man(true))], ['watch', null, null]);
++  assert.deepEqual([now(hall({})), now(hall(null, true)), now(hall(null))], ['watch', 'watch', null]);
++  assert.deepEqual([now({ kind: 'head', on: 'on', carries: () => true }), now({ kind: 'head', on: 'waits', carries: () => false })], ['watch', null]);
++  const wall = (trod: number, k: number) => ({ kind: 'chairWall', walls: [{ laid: { row: { x: 1100 } }, run: { seats: [{ k, trod }] } }], lone: [] });
++  assert.deepEqual([now(wall(0.2, 1)), now(wall(-1, 0.5)), now(wall(-1, 1)), now(wall(-1, 0))], ['deed', 'watch', null, null]);
++  const crack = { kind: 'crack', rows: [{ tile: 9 }] };
++  assert.deepEqual([now(crack, 1, 9), now(crack, 1, 8)], ['deed', null]);
++  assert.deepEqual(['asleep', 'eye', 'awake'].map((phase) => now({ kind: 'greatDoor', runs: [{ phase, t: 1 }] })), [null, 'watch', null]);
++  assert.deepEqual([now({ kind: 'picture', run: {} }), now({ kind: 'picture', run: null }), now({ kind: 'dugHall' })], ['watch', null, null]);
++  assert.deepEqual([[], [{ what: 'click' }], [{ what: 'click' }, { what: 'stands' }]].map((log) => now({ kind: 'twoBodies', log })), [null, 'watch', null]);
++});
++test('on the slide: what lies ahead of him, soon enough; and a petal he must lean over to, never one in his own line', () => {
++  const at = (obstacles: number[], petals: Array<[number, number]>) => stirs([], HIM, 0, -1, () => undefined, { sliding: true, sim: { z: 100, x: 0, c: { speed: 10, obstacles: obstacles.map((z) => ({ z })), petals: petals.map(([z, x]) => ({ z, x })) } } });
++  assert.deepEqual([at([115], []), at([90], []), at([100 + 10 * STIRS.slide + 5], []), at([], [[110, 1.5]]), at([], [[110, 0.2]]), at([], [])], ['deed', null, null, 'deed', null, null]);
++});
++test('what he only waits for counts for 4 s between two deeds, however long it takes', () => {
++  const w = new Watch(), view = { x0: 0, y0: 0, x1: 1, y1: 1 }; let s = 0;
++  for (let k = 0; k < 300; k++) if (w.step([], 0, k / 30, 1 / 30, true, view, true)) s += 1 / 30;
++  assert.ok(Math.abs(s - PACE.quiet) < 0.05, `${s}`);
++  w.deed(); assert.ok(w.step([], 0, 11, 1 / 30, true, view, true));
++});
++test('the last picture of a level that ends by itself is no play; every hand on the list is for a level laid by hand', () => {
++  assert.deepEqual([closing([{ kind: 'hall', brow: { run: { done: 5 } } } as never]), closing([{ kind: 'hall', brow: { run: { done: 0 } } } as never]), closing([{ kind: 'hall' }])], [true, false, false]);
++  for (const id of Object.keys(WAY_HANDS)) assert.ok(DIRECT_LEVELS[id], id);
++  assert.ok(KNOWN.length >= 10);
++});
+diff --git a/tools/difficulty/climb72.ts b/tools/difficulty/climb72.ts
+index b2a167f30e..f5fd49db91 100644
+--- a/tools/difficulty/climb72.ts
++++ b/tools/difficulty/climb72.ts
+@@ -7,9 +7,9 @@
+  * AT A FORK it does not know: with `--wrong 0.5` it takes the cross stone that often (`--sly 1`: a sly one so often), until the right one has stirred for it (STONE.tries), and then climbs on from wherever that left it.
+  */
+ import '../../src/game/headlessDom.ts';
+-import { DT, type Pad } from '../../src/game/realPlay.ts';
++import { DT, type Pad, type RealPlay } from '../../src/game/realPlay.ts';
+ import { chairToy } from '../../src/game/direct/chairsToy.ts';
+-import { FIRST_WALL, layout72, places72, SECOND_WALL, WALL_TOY_72, type Storey, type WallAt } from '../../src/game/direct/level72.ts';
++import { FIRST_WALL, GROUND_72, layout72, places72, SECOND_WALL, WALL_TOY_72, type Storey, type WallAt } from '../../src/game/direct/level72.ts';
+ import { STONE } from '../../src/game/climbStones.ts';
+ import type { ClimbStonesPiece } from '../../src/game/pieces/climbStonesPiece.ts';
+ import { HABITS, HANDS, type Who } from './hand.ts';
+@@ -18,13 +18,20 @@ type Setting = 'normal' | 'easy';
+ export interface Climb { done: boolean; seconds: number; /** by storey: hops tried, hops missed, stones that went from under him, hearts it cost (counted at the piece that takes them: on this stand nobody is hurt) */ hops: number[]; missed: number[]; dropped: number[]; hearts: number[]; /** the wrong stone taken */ lured: number[]; where: string[] }
+ /** one wall, from its floor to its top */
+ export function climb(setting: Setting, who: Who, seed: number, row: 0 | 1, wide = false, cap = 400, wrong = 0): Climb {
+-  const sim = chairToy(WALL_TOY_72, (s) => layout72(s), setting), e = sim.e as unknown as Record<string, unknown> & { pieces: Array<{ kind: string }> };
+-  delete e.updateCamera; e.viewCssW = wide ? 844 : 390; e.viewCssH = wide ? 390 : 844;
++  const sim = chairToy(WALL_TOY_72, (s) => layout72(s), setting), W = row ? places72(setting).B : places72(setting).A, p = sim.p;
++  look(sim, wide);
++  p.x = W.x0 + 120; p.y = W.ys[0]; p.vx = p.vy = 0;
++  for (let i = 0; i < 10; i++) sim.frame({});
++  return climbOn(sim, setting, who, seed, row, cap, wrong);
++}
++/** the real camera, on a phone this way up: a stone sets off only once its next place is on his screen */
++const look = (sim: RealPlay, wide: boolean) => { const e = sim.e as unknown as Record<string, unknown>; delete e.updateCamera; e.viewCssW = wide ? 844 : 390; e.viewCssH = wide ? 390 : 844; };
++/** up this wall, from where he stands on its ground */
++export function climbOn(sim: RealPlay, setting: Setting, who: Who, seed: number, row: 0 | 1, cap = 400, wrong = 0): Climb {
++  const e = sim.e as unknown as { pieces: Array<{ kind: string }> };
+   const piece = e.pieces.find((q) => q.kind === 'climbStones') as unknown as ClimbStonesPiece, P = places72(setting), W: WallAt = row ? P.B : P.A, S: readonly Storey[] = row ? SECOND_WALL : FIRST_WALL, H = HANDS[who], p = sim.p, price = e.pieces.find((q) => q.kind === 'missFall') as unknown as { log: unknown[] };
+   let r = seed * 7919 + 13;
+   const rnd = () => (r = (Math.imul(r, 1664525) + 1013904223) >>> 0) / 4294967296, zero = () => S.map(() => 0), o: Climb = { done: false, seconds: 0, hops: zero(), missed: zero(), dropped: zero(), hearts: zero(), lured: zero(), where: [] };
+-  p.x = W.x0 + 120; p.y = W.ys[0]; p.vx = p.vy = 0;
+-  for (let i = 0; i < 10; i++) sim.frame({});
+   const t0 = sim.t, out = () => sim.t - t0 > cap, frame = (pad: Pad) => sim.frame(pad), wait = (s: number) => { for (let q = 0; q < s / DT && p.grounded; q++) frame({}); }, land = () => { while (!p.grounded && !out()) frame({}); };
+   const every = piece.rows[row].stones.flatMap((s, i) => s.places.map((q, at) => ({ x: q.x, y: q.y, i, at, s }))), cross = every.filter((q) => q.s.home), tried = new Map<number, number>(), all = every.filter((q) => !q.s.home).sort((a, b) => b.y - a.y), top = W.ys[S.length];
+   while (p.y > top + 3 && !out()) {
+@@ -71,6 +78,40 @@ export function climb(setting: Setting, who: Who, seed: number, row: 0 | 1, wide
+ }
+ 
+ const argv = process.argv.slice(2), arg = (k: string, d: string) => (argv.includes(`--${k}`) ? argv[argv.indexOf(`--${k}`) + 1] : d);
++/** THE WHOLE LEVEL, from its first step to its door: the foot and up into the shaft, the first wall, the six sills, the second wall, the gate (ENG-BOTS2, for the tests that ask how long it is) */
++export function play72(setting: Setting, who: Who, seed: number): { done: boolean; at: string } {
++  const sim = chairToy(WALL_TOY_72, (s) => layout72(s), setting), P = places72(setting), G = GROUND_72, p = sim.p, H = HANDS[who], e = sim.e as unknown as { exitOn: boolean };
++  let r = seed * 104729 + 7; const rnd = () => (r = (Math.imul(r, 1664525) + 1013904223) >>> 0) / 4294967296;
++  look(sim, false);
++  const end = (at: string, done = false) => ({ done, at: `${at} (x ${Math.round(p.x)}, y ${Math.round(p.y)})` });
++  const see = () => { for (let k = (HABITS.see + rnd() * H.late) / DT; k > 0; k--) sim.frame({}); };
++  const walk = (x: number, cap = 14) => { const d = Math.sign(x - p.x); for (let k = cap / DT; k > 0 && (x - p.x) * d > 0; k--) sim.frame(d > 0 ? { right: true } : { left: true }); return (x - p.x) * d <= 0; };
++  /** one leap on to the floor from x0 to x1 at y: off his own floor's end `edge` (unset: from where he stands), the second jump at the top of the first if he is short */
++  const leap = (x0: number, x1: number, y: number, edge?: number): boolean => {
++    const mid = (x0 + x1) / 2, d = Math.sign(mid - p.x) || 1, side: Pad = d > 0 ? { right: true } : { left: true }, late = rnd() * H.late * HABITS.flick;
++    if (edge !== undefined) for (let k = 0; k < 200 && p.grounded && (edge - p.x) * d > 26 - late * 100; k++) sim.frame(side);
++    let two = false, t = 0;
++    for (let k = 0; k < 90; k++, t += DT) { const more = (mid - p.x) * d > 14, again = !two && k > 3 && p.vy > -40 && (p.y > y - 10 || (x0 - p.x) * d > 60 || (p.x - x1) * d > 60 || Math.abs(mid - p.x) > 120); if (again) { two = true; t = 0; } sim.frame({ ...(more ? side : {}), press: k === 0 || again, jump: t < HABITS.hold }); if (k > 5 && p.grounded) break; }
++    return Math.abs(p.y - y) < 4;
++  };
++  const tries = (go: () => boolean, n = 6) => { for (let k = 0; k < n; k++) if (go()) return true; return false; };
++  // the foot; the one step in the shaft's mouth, and up through its floor
++  if (!walk(P.A.x0 + 60)) return end('the foot');
++  see();
++  // (by the step, or past it in one: the floor over it is thin)
++  if (!tries(() => leap(P.A.x0 + 95, P.A.x0 + 150, P.path - G.step) || p.y < P.base + 4)) return end('the step');
++  if (!tries(() => p.y < P.base + 4 || leap(P.A.x0, P.A.x0 + 150, P.base))) return end('the plank');
++  const a = climbOn(sim, setting, who, seed, 0); if (!a.done) return end('the first wall');
++  // the sills: who falls goes on through the garden and up the vine at its end
++  if (!walk(P.out - 90)) return end('the landing');
++  const row = [{ x0: P.out - 100, x1: P.out, y: P.yA }, ...P.sills, { x0: P.inB, x1: P.inB + 120, y: P.yA }];
++  for (let k = 1; k < row.length; k++) { see(); if (!leap(row[k].x0, row[k].x1, row[k].y, row[k - 1].x1)) return end(`the sills, leap ${k}`); }
++  if (!walk(P.B.x0 + 120)) return end('the way into the second wall');
++  const b = climbOn(sim, setting, who, seed + 1, 1); if (!b.done) return end('the second wall');
++  for (let k = 0; k < 20 / DT && !e.exitOn; k++) sim.frame({ right: true });
++  return end('the door', e.exitOn);
++}
++
+ if (process.argv[1]?.endsWith('climb72.ts')) {
+   const n = Number(arg('n', '20')), set: Setting = argv.includes('--easy') ? 'easy' : 'normal', whos = (argv.includes('--who') ? [arg('who', 'ordinary')] : ['sure', 'ordinary', 'child']) as Who[];
+   for (const who of whos) for (const row of [0, 1] as const) {
+diff --git a/tools/difficulty/hall79Hand.ts b/tools/difficulty/hall79Hand.ts
+new file mode 100644
+index 0000000000..99d7946b74
+--- /dev/null
++++ b/tools/difficulty/hall79Hand.ts
+@@ -0,0 +1,82 @@
++/**
++ * 7-9 PLAYED WHOLE, from the first step to the opened eyes (ENG-BOTS2, for the tests that ask how long a level is): DIRECT-59's two hands, the one that knows the halls (hall.test.ts `good`) and the one
++ * on the brow (brow.test.ts `play`), one after the other, by the shared hand's lateness (hand.ts HANDS). It knows every hall; how long somebody looks for the way it cannot say.
++ *   npx tsx tools/difficulty/hall79Hand.ts [normal|easy] [sure|ordinary|child] [seed]
++ */
++import { pathToFileURL } from 'node:url';
++import '../../src/game/headlessDom.ts';
++import type { Pad, RealPlay } from '../../src/game/realPlay.ts';
++import { DT } from '../../src/game/realPlay.ts';
++import { chairToy } from '../../src/game/direct/chairsToy.ts';
++import { hallsToyLayout, LEVEL_79_TOY } from '../../src/game/direct/hallHarness.ts';
++import type { Setting } from '../../src/game/direct/lay.ts';
++import { colAt, hisPiece, left, walkRun, wayAt, wayOut, type HallRow, type HallRun } from '../../src/game/hall.ts';
++import { shaft } from '../../src/game/hallPalm.ts';
++import { breathOf, BROW, gripAt, levelAt, levelOf, PARTS } from '../../src/game/brow.ts';
++import type { HallPiece } from '../../src/game/pieces/hallPiece.ts';
++import { HABITS, HANDS, type Who } from './hand.ts';
++
++/** the next step of one who knows this hall: on to the next piece with the three behind him, stand, hop if it lies still; then out. null: he is stuck */
++function next(h: HallPiece, r: HallRow, s: HallRun, x: number, vx: number): Pad | null {
++  if (h.palms.alone(s)) {
++    // (down on a lower floor by himself: on to the hand under the hole he came through, and still)
++    const f = h.palms.f, q = h.palms.list.find((o) => o.ph === 'lies' && o.from === f);
++    if (!q) return null;
++    const [a, b] = shaft(r, q.c), to = (a + b) / 2, d = Math.sign(to - x);
++    if (Math.abs(to - x) < 12) return {};
++    return { right: d > 0, left: d < 0, ...(colAt(r, x + d * 26) !== q.c && wayAt(r, { ...s, g: f }, x + d * 26) === null ? { press: true, jump: true } : {}) };
++  }
++  const go = (to: number): Pad => ({ right: x < to - 4, left: x > to + 4 }), out = wayOut(r, s.pieces, s.g, x), k = out?.next ?? null, [a, b] = walkRun(r, s.pieces, s.g, x), them = s.three[0].x, [c, d] = walkRun(r, s.pieces, s.g, them);
++  // (over a hole from them: back to them, through it if need be)
++  if (c !== a || d !== b) return go(them);
++  if (!out) return null;
++  // (up the stair behind the wall, while somebody is left up there to ride)
++  if (r.stair && s.g === r.floors - 1 && out.rides) return { right: true };
++  if (k === null) return r.out[0] < 0 ? { left: true } : { right: true };
++  const on = hisPiece(r, s, x), to = left(k) + 95 + (them < left(k) + 95 ? 12 : -12);
++  if (on?.c === k && Math.abs(x - to) <= 8 && Math.abs(vx) < 20) return s.three.every((q) => colAt(r, q.x) === k && !q.goes) && (!on.armed || s.first === k) ? { press: true, jump: true } : {};
++  return go(to);
++}
++/** on the brow: how far off he guesses the right place, and how long before the hand he sets off (s) */
++const OFF: Record<Who, { off: number; lead: number }> = { sure: { off: 18, lead: 0.9 }, ordinary: { off: 45, lead: 0.5 }, child: { off: 75, lead: 0.2 } };
++
++export function play79(setting: Setting, who: Who, seed: number, cap = 900): { done: boolean; at: string } {
++  const sim: RealPlay = chairToy(LEVEL_79_TOY, hallsToyLayout, setting), e = sim.e as unknown as { pieces: Array<{ kind: string }>; exitOn: boolean }, h = e.pieces.find((q) => q.kind === 'hall') as unknown as HallPiece, p = sim.p, late = HANDS[who].late;
++  let z = seed * 7919 + 13; const rnd = () => (z = (Math.imul(z, 1664525) + 1013904223) >>> 0) / 4294967296, end = (at: string, done = false) => ({ done, at: `${at} (x ${Math.round(p.x)}, y ${Math.round(p.y)})` });
++  // ── the halls. After every ride, and in every new hall, he looks first
++  let t = 0, look = 0, busy = false, was = -1;
++  for (; t < cap && !h.brow!.log.length && !e.exitOn; t += DT) {
++    const r = h.rows[h.now], s = h.runs[h.now], x = p.x - r.x, rides = !!s.ride || !!h.palms.lifts;
++    if ((busy && !rides) || was !== h.now) look = t + HABITS.see + rnd() * late;
++    busy = rides; was = h.now;
++    if (!p.grounded) { sim.frame({ jump: true }); continue; }
++    if (rides || t < look) { sim.frame({}); continue; }
++    const last = h.now === h.rows.length - 1 && !!wayOut(r, s.pieces, s.g, x) && wayOut(r, s.pieces, s.g, x)!.next === null && x > left(r.cols.length), pad = last ? { right: p.x < h.brow!.at.x - 8 } : next(h, r, s, x, p.vx);
++    if (!pad) return end(`hall ${h.now + 1}: no way on`);
++    sim.frame(pad);
++  }
++  if (!h.brow!.log.length) return end(`hall ${h.now + 1}`);
++  // ── the brow
++  const room = h.brow!, H = OFF[who], g = () => (rnd() + rnd() + rnd() + rnd() - 2) * 1.73, saw: Array<[number, number]> = [];
++  let n = -1, aim = 0, err = 0, skill = 1, lost = 0, moving = 0;
++  for (; t < cap && !room.run.done; t += DT) {
++    const s = room.run, x = p.x - room.at.x, side = s.three.reduce((a, q) => a + Math.sign(q.x - x), 0) > 0 ? 1 : -1, b = breathOf(s);
++    saw.push([s.t, s.tilt]);
++    while (saw.length > 1 && saw[1][0] <= s.t - HABITS.see - late / 2) saw.shift();
++    const tilt = saw[0][1];
++    if (s.lost > lost) { lost = s.lost; skill *= 0.6; n = -1; }
++    if (s.part && s.n !== n && s.part.t > b - H.lead) { n = s.n; err = g() * H.off * skill; aim = levelAt(n, -PARTS[n][1]) + err; }
++    // (before the hand comes: to where it is level without one)
++    if (s.part && s.part.t < b - H.lead && n !== s.n) aim = side < 0 ? 48 : -48;
++    if (s.part && s.part.t > b + 0.5 && n === s.n && s.y > s.n * BROW.notch + 6) { aim = levelAt(n, side, gripAt(s) + 30 * late) + err; err += (-tilt * 110 * DT) / 0.5; } else if (s.part && s.part.t > b + 0.5 && Math.abs(tilt) > levelOf(s) * 0.8) aim += (-tilt * 110 * DT) / 0.35;
++    aim = Math.max(-BROW.edge, Math.min(BROW.edge, aim));
++    const m = aim - x, dir = s.back > 0 ? 0 : Math.abs(m) < (moving ? 6 : 24) ? 0 : Math.sign(m);
++    moving = dir;
++    sim.frame({ left: dir < 0, right: dir > 0 });
++  }
++  if (!room.run.done) return end('the brow');
++  for (let k = 0; k < 40 / DT && !e.exitOn; k++) sim.frame({});
++  return end('the end', e.exitOn);
++}
++
++if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) console.log(play79((process.argv[2] ?? 'normal') as Setting, (process.argv[3] ?? 'ordinary') as Who, Number(process.argv[4] ?? 1)));
+diff --git a/tools/inspect/wayHands.ts b/tools/inspect/wayHands.ts
+new file mode 100644
+index 0000000000..a4c5df6b77
+--- /dev/null
++++ b/tools/inspect/wayHands.ts
+@@ -0,0 +1,71 @@
++/**
++ * THE HAND-MADE LEVELS A BOT CANNOT READ, PLAYED WHOLE BY THEIR OWNERS' OWN HANDS (ENG-BOTS2; the lead, 12-24: "until a bot can read a level, its owner's recorded hand through the whole level is
++ * the proof, played by the test with its time in it"). One place for all who ask how long a level is: handMadePace.test.ts (wayPace.ts) and stageQuality.test.ts.
++ *
++ *   quick     the owner's sure hand, who knows the way and never waits for himself
++ *   typical   his ordinary one
++ *
++ * Each plays the level in its OWN PLACE in the world, from its start to its door, by the game's own touch, hearts and all: chairToy (direct/chairsToy.ts) hands him that in place of the toy.
++ * A level leaves this list the day the bots can play it (castBots.ts). 7-3 and 7-8 never stood on it: their bots play them.
++ *
++ *   npx tsx tools/inspect/wayHands.ts --stage 7-1 [--who quick|typical] [--setting normal|easy] [--seed 1] [--json]
++ */
++import { pathToFileURL } from 'node:url';
++import '../../src/game/headlessDom.ts';
++import { chairToy, inPlace } from '../../src/game/direct/chairsToy.ts';
++import type { Pad, RealPlay } from '../../src/game/realPlay.ts';
++import type { Setting } from '../../src/game/direct/lay.ts';
++import { HALL75_TOY, hall75Layout, MARKS_75 } from '../../src/game/direct/hall75Harness.ts';
++import { pilot } from '../engine/d75pilot.mjs';
++import { HANDS } from '../difficulty/hand.ts';
++import { play72 } from '../difficulty/climb72.ts';
++import { play79 } from '../difficulty/hall79Hand.ts';
++import { ride74 } from '../difficulty/level74Hand.ts';
++import { play76 } from '../difficulty/level76Hand.ts';
++import { playHeavy } from '../difficulty/heavyHand.ts';
++import { playRoad } from '../difficulty/road71Hand.ts';
++
++export type Pace2 = 'quick' | 'typical';
++/** he is at the door, or where he was when he stopped */
++type Played = { out: boolean; at: string };
++const who = (w: Pace2) => (w === 'quick' ? 'sure' : 'ordinary') as 'sure' | 'ordinary';
++/** 7-5 by DIRECT-63's pilot, which plays the page and the engine alike (d75pilot.mjs): it wants to see where the sentries are, and says what the thumb does */
++function play75(s: Setting, w: Pace2, seed: number): Played {
++  const r = chairToy(HALL75_TOY, hall75Layout, s), e = r.e as unknown as { exitOn: boolean; pieces: Array<{ kind: string }> }, M = MARKS_75[s], p = r.p;
++  const k = e.pieces.find((q) => q.kind === 'sentry') as unknown as { halls?: unknown[]; hall?: unknown; men: { men: Array<{ x: number; phase: string; moss: number; given: number; row: { id: string; dust?: unknown; comes?: unknown } }> } };
++  let z = seed * 7919; const rnd = () => (z = (z * 16807) % 2147483647) / 2147483647, late = HANDS[who(w)].late;
++  const go = pilot(M as never, { rnd, sloppy: late, looks: w === 'quick' ? 0 : 2 }) as (q: object) => Pad;
++  for (let n = 0; n < 420 * 30 && !e.exitOn; n++) r.frame(go({ x: p.x, y: p.y, vy: p.vy, g: p.grounded, heavy: !!k.halls?.length || !!k.hall, doors: k.halls ?? (k.hall ? [k.hall] : []), men: k.men.men.map((m) => ({ x: m.x, id: m.row.id, dust: m.row.dust, comes: !!m.row.comes, phase: m.phase, moss: m.moss, given: m.given })) }));
++  return { out: e.exitOn, at: `x ${Math.round(p.x)}, y ${Math.round(p.y)}` };
++}
++export const WAY_HANDS: Readonly<Record<string, (setting: Setting, w: Pace2, seed: number) => Played>> = {
++  '7-1': (s, w, n) => { const q = playRoad(s, who(w), n); return { out: q.done, at: q.at }; },
++  '7-2': (s, w, n) => { const q = play72(s, who(w), n); return { out: q.done, at: q.at }; },
++  '7-4': (s, w, n) => ride74(s, w === 'quick' ? 'sure' : 'late', true, n),
++  '7-5': play75,
++  '7-6': (s, w, n) => play76(s, who(w), n),
++  '7-7': (s, w, n) => { const q = playHeavy(s, who(w), n); return { out: q.done, at: q.log.join('; ') }; },
++  '7-9': (s, w, n) => { const q = play79(s, who(w), n); return { out: q.done, at: q.at }; },
++};
++/** the hand's run: at the door or not, the hearts it cost, and the level in play */
++export interface HandRun extends Played { hearts: number; seconds: number }
++export function handRun(stage: string, setting: Setting, w: Pace2, seed = 1, onFrame?: (sim: RealPlay) => void): HandRun {
++  const play = WAY_HANDS[stage];
++  let sim: RealPlay | undefined, frames = 0;
++  const q = inPlace(stage, seed, (r) => {
++    sim = r; r.useRealInput(undefined, true); r.safe = false;
++    const step = r.frame.bind(r); r.frame = (pad) => { step(pad); frames++; onFrame?.(r); };
++  }, () => play(setting, w, seed));
++  // (his last steps to the door, if his owner's hand stops before it)
++  const e = sim!.e as unknown as { exitOn: boolean; statHeartsLost: number };
++  for (let k = 0; q.out && !e.exitOn && k < 240; k++) sim!.frame({ right: true });
++  return { out: q.out && e.exitOn, at: q.out && !e.exitOn ? `he stands before the door (x ${Math.round(sim!.p.x)}, y ${Math.round(sim!.p.y)})` : q.at, hearts: e.statHeartsLost, seconds: frames / 30 };
++}
++
++if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
++  const arg = (k: string) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : undefined; };
++  for (const id of arg('--stage') ? [arg('--stage')!] : Object.keys(WAY_HANDS)) for (const s of (arg('--setting') ? [arg('--setting')] : ['normal', 'easy']) as Setting[]) for (const w of (arg('--who') ? [arg('--who')] : ['quick', 'typical']) as Pace2[]) {
++    const q = handRun(id, s, w, Number(arg('--seed') ?? 1));
++    console.log(process.argv.includes('--json') ? JSON.stringify({ stage: id, setting: s, who: w, ...q }) : `${id} ${s} ${w}: ${q.out ? 'at the door' : `NOT at the door: ${q.at}`}, ${q.seconds.toFixed(0)} s, ${q.hearts} hearts`);
++  }
++}
+diff --git a/tools/inspect/wayMovers.ts b/tools/inspect/wayMovers.ts
+new file mode 100644
+index 0000000000..c0f5637863
+--- /dev/null
++++ b/tools/inspect/wayMovers.ts
+@@ -0,0 +1,67 @@
++/**
++ * WHAT WORLD 7'S THINGS ASK OF HIM WHILE HIS THUMB IS STILL OR HE WALKS ON (ENG-BOTS2, for wayPace.ts Doing; the lead, 12-24: "so that 'never 4 s with nothing to do' is read and not assumed"). Read off
++ * each piece as it stands this step, never off a level's name or place:
++ *
++ *   deed    something has a clock on him now: the tile under him goes, a gate he has opened sags again and he is on his way to it, the slide has something ahead of him
++ *   watch   a thing HE set going is on its way, and he waits for it: a stone he has asked, a stone he has rolled, his friends coming after him, the floor or the head that carries him, a chair. It counts as
++ *           Watch counts everything he watches: for 4 s at the most between two real deeds. Longer is idle as ever
++ *   null    nothing. A piece that only stands there, breathes or blinks is nothing
++ */
++export type Stir = 'deed' | 'watch' | null;
++type Him = { x: number; y: number; vx: number; grounded: boolean };
++type Any = Record<string, never>;
++/** how near a thing must be for him to have to do with it (px); how long before he comes to it a thing on the slide is something to do (s): his eye, and his thumb */
++export const STIRS = { near: 900, slide: 2.2, /** a petal this far to the side of him on it he has to lean over to (m) */ lean: 0.6, /** what he has done counts as done this long (s) */ now: 0.1 } as const;
++
++/** by a piece's kind. `dir`: the way his thumb pushes; `on`: the platform he stands on */
++const OF: Record<string, (q: never, p: Him, dir: number, on: number) => Stir> = {
++  // a stone with a face: asked, it takes a breath and moves; a gate stands open for a while (faceStone.ts)
++  face: (q: { rows: ReadonlyArray<{ ask: number; stone: number; gate?: unknown }>; runs: ReadonlyArray<{ phase: string; on: boolean; t: number }>; xOf?: (id: number) => number | undefined }, p, dir, on) => {
++    let out: Stir = null;
++    q.rows.forEach((l, i) => {
++      const r = q.runs[i];
++      if (r.phase === 'shut') return;
++      // (he has trodden on it this very moment: he has asked)
++      if (r.phase === 'breath' && r.t < STIRS.now) { out = 'deed'; return; }
++      if (on === l.ask && (r.phase === 'breath' || r.phase === 'move')) out ??= 'watch';
++      const x = l.gate ? q.xOf?.(l.stone) : undefined;
++      if (x !== undefined && dir && r.phase !== 'breath' && (x - p.x) * dir > 0 && Math.abs(x - p.x) < STIRS.near * 2) out = 'deed';
++    });
++    return out;
++  },
++  // the great door: he treads on its doorstep, its eye opens, it yawns (greatDoor.ts)
++  greatDoor: (q: { runs: ReadonlyArray<{ phase: string; t: number }> }) => { const r = q.runs.find((k) => k.phase === 'breath' || k.phase === 'eye' || k.phase === 'yawn'); return !r ? null : r.phase === 'breath' && r.t < STIRS.now ? 'deed' : 'watch'; },
++  // a cracked tile under his feet (crackTile.ts: the engine lets it go)
++  crack: (q: { rows: ReadonlyArray<{ tile: number }> }, _p, _d, on) => (q.rows.some((c) => c.tile === on) ? 'deed' : null),
++  // his friends, on their way to where he is (sentryMan.ts)
++  sentry: (q: { men: { men: ReadonlyArray<{ x: number; y: number; goes: boolean; row: { comes?: unknown } }> } }, p) => (q.men.men.some((m) => m.row.comes && m.goes && Math.abs(m.x - p.x) < STIRS.near && Math.abs(m.y - p.y) < 400) ? 'watch' : null),
++  // a stone he has rolled, till it lies again; home in its hollow is a moment of the level, and then the wall goes down (roller.ts)
++  roller: (q: { stones: ReadonlyArray<{ row: number; r: { phase: string; t: number; x: number; y: number } }>; ways?: ReadonlyArray<{ k: number }> }, p) => (q.stones.some((s) => (s.r.phase === 'think' || s.r.phase === 'in') && s.r.t < STIRS.now) ? 'deed' : q.stones.some((s) => s.r.phase === 'in' && (q.ways?.[s.row]?.k ?? 1) < 1 && Math.abs(s.r.x - p.x) < STIRS.near) || q.stones.some((s) => s.r.phase !== 'sleep' && !(s.r.phase === 'in') && !(s.r.phase === 'bed') && Math.abs(s.r.x - p.x) < STIRS.near && Math.abs(s.r.y - p.y) < 500) ? 'watch' : null),
++  // the head under him, on its way (headPiece.ts)
++  head: (q: { on: string; carries(): boolean }) => (q.carries() ? 'watch' : null),
++  // the two bodies at the bottom, from the moment a head he has brought clicks home till they stand (twoBodies.ts)
++  twoBodies: (q: { log: ReadonlyArray<{ what: string }> }) => { const w = q.log.at(-1)?.what; return w && w !== 'stands' ? 'watch' : null; },
++  // the hand that carries all four, and the three on their way on to it (hall.ts)
++  hall: (q: { now: number; runs: ReadonlyArray<{ ride: unknown; three: ReadonlyArray<{ goes: boolean }> }>; palms?: { lifts?: unknown } }) => (q.runs[q.now]?.ride || q.palms?.lifts || q.runs[q.now]?.three.some((t) => t.goes) ? 'watch' : null),
++  // the chairs of a wall on their way out, or the one under him about to go (chairWall.ts)
++  chairWall: (q: { walls: ReadonlyArray<{ laid: { row: { x: number } }; run: { seats: ReadonlyArray<{ k: number; trod: number }> } }>; lone: ReadonlyArray<{ run: { seat: { trod: number } } }> }, p) =>
++    (q.walls.some((w) => w.run.seats.some((s) => s.trod >= 0)) || q.lone.some((l) => l.run.seat.trod >= 0) ? 'deed' : q.walls.some((w) => Math.abs(w.laid.row.x - p.x) < STIRS.near && w.run.seats.some((s) => s.k > 0 && s.k < 1)) ? 'watch' : null),
++  // a carving, before it begins for him and after it is done
++  picture: (q: { run?: unknown }) => (q.run ? 'watch' : null),
++};
++/** the strongest of them all this step */
++export function stirs(pieces: readonly { kind: string }[], p: Him, dir: number, on: number, xOf: (id: number) => number | undefined, slide?: { sliding: boolean; sim: { z: number; x: number; c: { speed: number; obstacles: ReadonlyArray<{ z: number }>; petals: ReadonlyArray<{ z: number; x: number }> } } } | null): Stir {
++  // (on the slide: something to get by, or a petal to lean over to. One in his own line he slides through, as he walks through one on a floor: that is nothing)
++  if (slide?.sliding) { const { z, x, c } = slide.sim, ahead = (o: { z: number }) => o.z > z && o.z < z + STIRS.slide * c.speed; if (c.obstacles.some(ahead) || c.petals.some((q) => ahead(q) && Math.abs(q.x - x) > STIRS.lean)) return 'deed'; }
++  let out: Stir = null;
++  for (const q of pieces) {
++    const s = OF[q.kind]?.(q.kind === 'face' ? ({ rows: (q as unknown as Any).rows, runs: (q as unknown as Any).runs, xOf } as never) : (q as never), p, dir, on) ?? null;
++    if (s === 'deed') return s;
++    out ??= s;
++  }
++  return out;
++}
++/** the level is over and shows him its last picture by itself: from here on it is no play (7-9: the brow lies level, and he opens his eyes) */
++export const closing = (pieces: readonly { kind: string }[]): boolean => pieces.some((q) => q.kind === 'hall' && !!(q as unknown as { brow?: { run: { done: unknown } } }).brow?.run.done);
++/** the kinds it knows (for its test) */
++export const KNOWN = Object.keys(OF);
+diff --git a/tools/inspect/wayPace.ts b/tools/inspect/wayPace.ts
+index 316a46e1e5..1eca1a4535 100644
+--- a/tools/inspect/wayPace.ts
++++ b/tools/inspect/wayPace.ts
+@@ -8,17 +8,20 @@
+  *   nothing  walking or swimming one way, or standing, with none of that. Petals and words do not count: he walks on through both
+  *
+  *   npx tsx tools/inspect/wayPace.ts --stage 6-4 [--setting easy] [--seed 1]
++ *   npx tsx tools/inspect/wayPace.ts --stage 7-1 --time quick|typical [--setting easy]        its seconds alone, as one line of JSON
+  */
+ import { pathToFileURL } from 'node:url';
+ import { firstTimer } from './firsttimer.ts';
+ import { CAST_BOTS } from './castBots.ts';
++import { closing, stirs } from './wayMovers.ts';
++import { handRun, WAY_HANDS, type Pace2 } from './wayHands.ts';
+ import type { RealPlay } from '../../src/game/realPlay.ts';
+ 
+ export const PACE = { /** a quick player's shortest, and the longest he may have nothing to do (s): eraRoll.ts RULES */ least: 120, quiet: 4, /** the most of a level that may be such stretches, and how long one is before it counts for that (s; analyze.ts NORMAL_GAP, EASY_GAP) */ share: 0.2, gap: { normal: 2, easy: 3 }, /** an animal is close (px) */ foe: { x: 260, y: 200 } } as const;
+ export interface Quiet { x0: number; x1: number; y: number; t0: number; s: number }
+ export interface Pace { bot: string; end: string; rescues: number; time: number; /** the longest first */ quiet: Quiet[] }
+ 
+-interface Live { gameTime: number; camera: { x: number; y: number; viewportWidth: number; viewportHeight: number }; moments: readonly string[]; pieces: readonly { kind: string }[]; enemies?: ReadonlyArray<{ x: number; y: number; hp?: number; dead?: boolean; defeated?: boolean }>; currentStage: { zones?: ReadonlyArray<{ kind: string; x0: number; x1: number; top: number; bottom: number }> }; input: { state: { left: boolean; right: boolean; up: boolean; down: boolean } } }
++interface Live { gameTime: number; camera: { x: number; y: number; viewportWidth: number; viewportHeight: number }; moments: readonly string[]; pieces: readonly { kind: string }[]; enemies?: ReadonlyArray<{ x: number; y: number; hp?: number; dead?: boolean; defeated?: boolean }>; currentStage: { zones?: ReadonlyArray<{ kind: string; x0: number; x1: number; top: number; bottom: number }>; platforms?: ReadonlyArray<{ id: number; x: number; width: number }> }; standingOnId?: number; slideRun?: Parameters<typeof stirs>[5]; input: { state: { left: boolean; right: boolean; up: boolean; down: boolean } } }
+ /** a box of the world (px) */
+ interface Box { x0: number; y0: number; x1: number; y1: number }
+ type Piece = { kind: string; guideDangers?(out: Box[]): void };
+@@ -51,9 +54,9 @@ export class Watch {
+   /** a real deed: he may rest again */
+   deed(): void { this.spent = 0; }
+   /** is this step of waiting something to do? Asked every step, `still` or not: `t` now, `view` his picture (world px) */
+-  step(pieces: readonly Piece[], x: number, t: number, dt: number, still: boolean, view: Box): boolean {
++  step(pieces: readonly Piece[], x: number, t: number, dt: number, still: boolean, view: Box, /** something he has set going is on its way (wayMovers.ts) */ stir = false): boolean {
+     const now: typeof this.seen = [];
+-    let on = watched(pieces, x);
++    let on = stir || watched(pieces, x);
+     pieces.forEach((q, piece) => {
+       if (!q.guideDangers) return;
+       this.out.length = 0;
+@@ -88,9 +91,12 @@ export class Doing {
+     if (e.moments.length !== this.moments) { this.moments = e.moments.length; on = true; }
+     if (e.enemies?.some((q) => !q.dead && !q.defeated && Math.abs(q.x - p.x) < PACE.foe.x && Math.abs(q.y - p.y) < PACE.foe.y)) on = true;
+     if (e.currentStage.zones?.some((z) => z.kind !== 'dark' && p.x > z.x0 - 120 && p.x < z.x1 + 120 && p.y > z.top - 60 && p.y - 80 < z.bottom)) on = true;
++    // (World 7's things: wayMovers.ts. Carried, he stands still though he moves)
++    const stir = stirs(e.pieces, p, dir, e.standingOnId ?? -1, (id) => { const q = e.currentStage.platforms?.find((z) => z.id === id); return q && q.x + q.width / 2; }, e.slideRun);
++    if (stir === 'deed') on = true;
+     const c = e.camera, dt = Number.isNaN(this.t) ? 0 : e.gameTime - this.t;
+     if (on) this.watch.deed();
+-    if (this.watch.step(e.pieces, p.x, e.gameTime, dt, moved < 1.5, { x0: c.x, y0: c.y, x1: c.x + c.viewportWidth, y1: c.y + c.viewportHeight }) && !on) on = true;
++    if (this.watch.step(e.pieces, p.x, e.gameTime, dt, moved < 1.5 || (stir === 'watch' && !dir), { x0: c.x, y0: c.y, x1: c.x + c.viewportWidth, y1: c.y + c.viewportHeight }, stir === 'watch') && !on) on = true;
+     this.t = e.gameTime;
+     this.was = { x: p.x, y: p.y };
+     return on;
+@@ -105,11 +111,39 @@ export function quietOf(steps: ReadonlyArray<{ t: number; x: number; y: number;
+   shut(steps.length);
+   return out.sort((a, b) => b.s - a.s);
+ }
+-/** the quick player's run: the expert, on Easy with Easy's rules (he has no Easy self of his own) */
++/** a carving he plays (pieces/picturePiece.ts): the stage's clock stands while he is in it, his does not */
++const inPicture = (e: Live): boolean => e.pieces.some((q) => q.kind === 'picture' && !!(q as unknown as { run?: unknown }).run);
++/** every step of a run, on his own clock: the stage's, and the time in a carving with it. In a carving he is doing something while his thumb is */
++class Steps {
++  readonly list: Array<{ t: number; x: number; y: number; on: boolean }> = [];
++  /** seconds in carvings */ pictures = 0;
++  private readonly doing = new Doing(); private was = NaN;
++  add(sim: Pick<RealPlay, 'p' | 'e'>): void {
++    const e = sim.e as unknown as Live, p = sim.p, pad = e.input.state, pic = inPicture(e);
++    if (closing(e.pieces)) return;
++    if (pic && e.gameTime === this.was) this.pictures += 1 / 30;
++    this.was = e.gameTime;
++    const on = this.doing.step(p, e);
++    this.list.push({ t: e.gameTime + this.pictures, x: p.x, y: p.y, on: on || (pic && !!(pad.left || pad.right || pad.up || pad.down)) });
++  }
++}
++/** the quick player's run: the expert, on Easy with Easy's rules (he has no Easy self of his own); a level no bot can read yet by its owner's sure hand (wayHands.ts) */
+ export function paceOf(stage: string, setting: 'normal' | 'easy', seed = 1): Pace {
+-  const who = { ...CAST_BOTS.expert.normal!, setting }, d = new Doing(), steps: Array<{ t: number; x: number; y: number; on: boolean }> = [];
+-  const r = firstTimer(stage, seed, who, { cap: 1200, dotSetting: true, realInput: true, taps: true, onFrame: (sim) => { const e = sim.e as unknown as Live; steps.push({ t: e.gameTime, x: sim.p.x, y: sim.p.y, on: d.step(sim.p, e) }); } });
+-  return { bot: 'expert', end: r.end, rescues: r.rescues, time: r.time, quiet: quietOf(steps) };
++  const steps = new Steps();
++  if (WAY_HANDS[stage]) {
++    const q = handRun(stage, setting, 'quick', seed, (sim) => steps.add(sim));
++    return { bot: "its owner's hand", end: q.out ? 'shrine' : q.at, rescues: 0, time: steps.list.at(-1)?.t ?? 0, quiet: quietOf(steps.list) };
++  }
++  const who = { ...CAST_BOTS.expert.normal!, setting }, r = firstTimer(stage, seed, who, { cap: 1200, dotSetting: true, realInput: true, taps: true, onFrame: (sim) => steps.add(sim) });
++  return { bot: 'expert', end: r.end, rescues: r.rescues, time: r.time + steps.pictures, quiet: quietOf(steps.list) };
++}
++/** how long a hand-made level takes a quick and a typical player, the time in its carvings with it (stageQuality.test.ts asks): the expert and the middle bot, or its owner's sure and his ordinary hand */
++export function timeOf(stage: string, setting: 'normal' | 'easy', w: Pace2, seed = 1): { by: string; out: boolean; time: number } {
++  const steps = new Steps();
++  if (WAY_HANDS[stage]) { const q = handRun(stage, setting, w, seed, (sim) => steps.add(sim)); return { by: "its owner's hand", out: q.out, time: steps.list.at(-1)?.t ?? 0 }; }
++  const bot = w === 'quick' ? 'expert' : 'middle', who = { ...(CAST_BOTS[bot][setting] ?? CAST_BOTS[bot].normal!), setting };
++  const r = firstTimer(stage, seed, who, { cap: 1200, dotSetting: true, realInput: true, taps: true, onFrame: (sim) => steps.add(sim) });
++  return { by: bot, out: r.end === 'shrine' && !r.rescues, time: r.time + steps.pictures };
+ }
+ /** what is wrong, in words */
+ export function paceFaults(q: Pace, setting: 'normal' | 'easy'): string[] {
+@@ -121,7 +155,8 @@ export function paceFaults(q: Pace, setting: 'normal' | 'easy'): string[] {
+ 
+ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+   const arg = (k: string) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : undefined; };
+-  for (const s of (arg('--setting') ? [arg('--setting')] : ['normal', 'easy']) as Array<'normal' | 'easy'>) {
++  if (arg('--time')) console.log(JSON.stringify(timeOf(arg('--stage')!, (arg('--setting') ?? 'normal') as 'normal', arg('--time') as Pace2, Number(arg('--seed') ?? 1))));
++  else for (const s of (arg('--setting') ? [arg('--setting')] : ['normal', 'easy']) as Array<'normal' | 'easy'>) {
+     const q = paceOf(arg('--stage')!, s, Number(arg('--seed') ?? 1)), bad = paceFaults(q, s);
+     console.log(`${arg('--stage')} ${s}: ${q.end}, ${q.time.toFixed(0)} s, lifted on ${q.rescues}x; quiet: ${q.quiet.slice(0, 5).map((k) => `${k.s} s at x ${k.x0}-${k.x1}`).join(', ')}\n  ${bad.length ? `RED: ${bad.join('\n       ')}` : 'whole'}`);
+   }
