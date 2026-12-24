@@ -678,11 +678,13 @@ test('a view that stands off and comes back paints no square of the ground twice
       releaseGroundChunks();
       const rest = 780 / 440, made = new Map<string, Set<unknown>>(), scales = new Set<number>();
       for (let i = 0; i < 160; i++) {
-        // (40 frames at rest, 20 out to a view 1.45 times as wide, held, and eased back)
-        const u = i < 40 ? 0 : i < 60 ? (i - 40) / 20 : i < 100 ? 1 : i < 155 ? 0.8 ** (i - 100) : 0, k = rest / (1 + 0.45 * u), w = 780 / k, h = 1688 / k, x = 8000 - w / 2, y = 3000 - h / 2;
+        // (the intro's dolly in, at rest to frame 40, 20 out to a view 1.45 times as wide, held, and eased back)
+        const u = i < 20 ? 0.25 * 0.8 ** i : i < 40 ? 0 : i < 60 ? (i - 40) / 20 : i < 100 ? 1 : i < 155 ? 0.8 ** (i - 100) : 0, k = rest / (1 + 0.45 * u), w = 780 / k, h = 1688 / k, x = 8000 - w / 2, y = 3000 - h / 2;
         setRestView(rest, k);
         setDepthView(h);
-        main.setTransform(k, 0, 0, k, -x * k, -y * k);
+        // (the page's own transform is read back in single precision)
+        const f = Math.fround(k);
+        main.setTransform(f, 0, 0, f, -x * k, -y * k);
         drawProtoScene(main, plats, [], [], 0, { x0: x, x1: x + w, y0: y, y1: y + h }, st);
         for (const q of groundSquaresInk()) { if (!made.has(q.k)) made.set(q.k, new Set()); made.get(q.k)!.add(q.cv); scales.add(+q.s.toFixed(4)); }
       }

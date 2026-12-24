@@ -795,6 +795,9 @@ export function drawDarkness(
   d.globalCompositeOperation = 'source-over';
   d.clearRect(0, 0, vw, vh);
   const sh = opts.shade, strength = (opts.depth ?? 0.9) * level;
+  // (with a picture to lie under it and no shade over it the dark is laid at its strength at once: a hole cut in that is the hole cut and then brought to it, one full pass less)
+  const once = !!opts.under && !!opts.even && !(sh && sh.a > 0.01);
+  if (once) d.globalAlpha = strength;
   d.fillStyle = opts.ink ?? 'rgb(3, 6, 22)';
   d.fillRect(0, 0, vw, vh);
   d.globalCompositeOperation = 'destination-out';
@@ -844,10 +847,12 @@ export function drawDarkness(
   // picture laid UNDER it, so one draw at full strength is the picture and then the veil over it ("over" twice, in one picture)
   const under = opts.under ?? null;
   if (under) {
-    d.globalCompositeOperation = 'destination-in';
-    d.globalAlpha = strength;
-    d.fillStyle = '#000';
-    d.fillRect(0, 0, vw, vh);
+    if (!once) {
+      d.globalCompositeOperation = 'destination-in';
+      d.globalAlpha = strength;
+      d.fillStyle = '#000';
+      d.fillRect(0, 0, vw, vh);
+    }
     d.globalCompositeOperation = 'destination-over';
     d.globalAlpha = 1;
     d.imageSmoothingEnabled = true;

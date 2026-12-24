@@ -2808,8 +2808,8 @@ function drawGroundChunks(ctx: CanvasRenderingContext2D, platforms: Platform[], 
   // (in an hour of its own every square is painted for the view AT REST, and drawn smaller while the view stands off: 6-9 stands off at each leaf he hangs on, and every square on
   //  the screen was painted anew each time it held, three a frame. restView.ts)
   const off = skyHour() ? standOff() : 1, was = chunks?.last ?? 0, atDepth = depthView / off;
-  // (the very number they were painted at, or the last place of it paints them all again)
-  const paintAt = off !== 1 && Math.abs(scale * off - was) <= 1e-6 * was ? was : scale * off;
+  // (the very number they were painted at: a view that comes back to rest comes back a ten-millionth off, and every square on the screen was painted again for that)
+  const paintAt = skyHour() && Math.abs(scale * off - was) <= 1e-6 * was ? was : scale * off;
   const dvNow = Math.round(atDepth);
   const key = `${kitWorld}|${groundLook ?? ''}|${bankSig(banks)}|${skyHourKey()}`;
   // (the soil's darkening goes by the view's height: a square for the view at rest is darkened for that one)
