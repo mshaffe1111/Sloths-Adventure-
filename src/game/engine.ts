@@ -1040,7 +1040,7 @@ export class GameEngine {
       e.camFocus = { x0: b.x0, x1: b.x1, y0: b.y0, y1: b.y1 };
     },
     frame: (b) => {
-      e.camFrame = { x0: b.x0, x1: b.x1, y0: b.y0, y1: b.y1, ...(b.foot ? { foot: b.foot } : {}), ...(b.wide ? { wide: b.wide } : {}), ...(b.still ? { still: true } : {}) }; // (ENG-W6HERD: `foot`)
+      e.camFrame = { x0: b.x0, x1: b.x1, y0: b.y0, y1: b.y1, ...(b.foot ? { foot: b.foot } : {}), ...(b.wide ? { wide: b.wide } : {}), ...(b.still ? { still: true } : {}), ...(b.rate ? { rate: b.rate } : {}) }; // (ENG-W6HERD: `foot`, `rate`)
     },
     // (the guide reads it as any reveal, guideView `reveal`: held a moment past the step that asked, so a frame between two steps
     //  does not let an aside up)
@@ -8530,7 +8530,7 @@ export class GameEngine {
     const upright = this.viewCssH > this.viewCssW;
     // (the USUAL view's size and band: what it shows at wide 1; the view now is `was` times that)
     const want = fb ? frameWideOf(this.camera.viewportWidth / was, this.camera.viewportHeight / was, (upright ? HUD_BAND.port : HUD_BAND.land) / this.zoom / was, FRAME_FOOT, fb) : 1;
-    this.frameWide = frameWideEase(was, want, dt);
+    this.frameWide = frameWideEase(was, want, dt, fb?.rate);
     if (this.frameWide === was) return;
     // (the view opens about him: where he is on the screen holds as it widens, as the swing's does)
     const p = this.player, sx = p.x - this.camera.x, sy = p.y - this.camera.y;

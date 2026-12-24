@@ -1,10 +1,11 @@
 /**
- * 7-7 "HEAVY SLEEPER" WHOLE, IN GRAY, `7-57`, `?fixture=heavy` (DIRECT-62; the beat list with the lead's GO: reference/design/v2/w7-7-beats.md). DIRECT-54's six rooms and
- * ENG-W6HERD's slope and arms (rooms77.ts) from door to door in the ruled order, with the rest between the two hard rooms. DEV only; in no world's list. A toy HARNESS
+ * 7-7 "HEAVY SLEEPER" WHOLE, IN GRAY, `7-57`, `?fixture=heavy` (DIRECT-62; the beat list with the lead's GO: reference/design/v2/w7-7-beats.md). five of DIRECT-54's six rooms and
+ * ENG-W6HERD's slope and arms (rooms77.ts) from door to door in the ruled order, with the rest before the judged room. DEV only; in no world's list. A toy HARNESS
  * (generalitycheck.ts exempts *Harness.ts): it names its id. The rooms are laid by brinkLay.ts; the ground between them is this file's.
  *
  *   0 THE GREAT HAND: he stands on it behind the little one and leans once: off the fingers, straight into its hollow. Nothing in it can go wrong
- *   1 two edges, 2 a floor, 3 on his back, 4 he goes alone, 5 the whole road, THE REST, 6 the other way (the judged place), the slope, and behind it the arms
+ *   1 two edges, 2 a floor, 3 on his back, 4 he goes alone, THE REST, 6 the other way (the judged place), the slope, and behind it the arms. DIRECT-54's room 5, the whole road,
+ *   is out of the level (the lead, 12-23: room 2 at the end of room 4, and nothing after it needs it); its numbers stay in rooms77.ts
  *   THE REST: Meeca's mended bear on a shelf 230 up. From the ground his best jump ends at 180 (Easy 200); from the back of the one big stone there he has it. Or he walks by
  *   Not here yet: the hand as a hand (ENG-W7DIG's palm, painted), the tree with the face
  */
@@ -22,16 +23,15 @@ export const HAND_77: HeavyRoom = {
   n: 'hand', w: 560, floors: [[0, 400, 160], [400, 560, 0]], stones: [{ id: 'little', mid: 200, up: 160, size: 52, little: true }], hollow: [440, 0], enter: 160, out: 0,
   way: [{ stone: 'little', mid: 200, up: 160, to: 1 }],
 };
-export const HEAVY_ROOMS: readonly HeavyRoom[] = [HAND_77, ...ROOMS_77.slice(0, 5), BIG_ROOM, ...ROOMS_77.slice(5), ARMS_77];
+/** DIRECT-54's rooms that are in the level, before the rest and after it, by their names: one that goes is taken out here and nowhere else */
+const BEFORE = ['1', '2', '3', '4'], AFTER = ['6'], named = (ns: string[]) => ROOMS_77.filter((r) => ns.includes(r.n));
+export const HEAVY_ROOMS: readonly HeavyRoom[] = [HAND_77, ...named(BEFORE), BIG_ROOM, ...named(AFTER), ARMS_77];
 /** the ground before a room, from the wall behind him (px): 100 px back out of a room it begins again, so there is more than that */
 const WAY = 220;
 /** after the rest, before room 6: its ground this long, the flag this far in */
 const REST = { w: 480, flag: 170 } as const;
 /** the bear, in the middle of its shelf, behind a fern (crouch: finds.ts's own hint). To lie there in plain sight it needs a picture of its own (plainFindArt.ts PLAIN_FINDS) */
 const BEAR = { x: 40, up: 230 } as const;
-/** A WALL NOBODY LEAPS: this far over the room's highest ledge (px). Off a vine's top (84 over the ledge) his double jump makes 200 more on Easy; brinkLay.ts's own 290 he cleared from any
- *  ledge in every room, and no puzzle was left (12-23) */
-const OVER = 360;
 const F = 1000, STEP = 80;
 
 /** `from`: the room he starts before (its place in HEAVY_ROOMS) */
@@ -44,7 +44,7 @@ export function heavyLayout(_s: Setting, from = 0): DirectLayout {
     // (at the top of the slope a flag, and ONE LOOK DOWN IT to the hollow he has to run to: upright he can't see it from there. Once, any press ends it, never after a put-back: the lead, 12-23)
     const top = r.slope ? { x: X - 60, floor: F - r.enter } : null;
     if (i === from) spawn = { x: X - 60, floor: F - r.enter };
-    beats.push({ name: `room ${r.n}`, x0: x, x1: laid.x1, floors: [...ground, ...laid.floors], climbs: laid.climbs, rollers: laid.rollers.map((q) => (q.gate ? { ...q, gate: { ...q.gate, h: Math.max(...r.floors.map((f) => f[2])) + OVER } } : q)), ...(rest ? { flags: [{ x: x + REST.flag, floor: F - up }] } : {}),
+    beats.push({ name: `room ${r.n}`, x0: x, x1: laid.x1, floors: [...ground, ...laid.floors], climbs: laid.climbs, rollers: laid.rollers, ...(rest ? { flags: [{ x: x + REST.flag, floor: F - up }] } : {}),
       ...(top ? { flags: [top], lookAlong: [{ at: top.x, floor: top.floor, path: [[X + ARMS_77.hollow[0], F - ARMS_77.hollow[1] - 100]], sideways: true as const }] } : {}),
       ...(isRest(r) ? { finds: [{ id: 'w7_keepsake', x: X + BEAR.x, floor: F - BEAR.up }] } : {}) });
     x = laid.x1; up = r.out - (r.arms?.down ?? 0);

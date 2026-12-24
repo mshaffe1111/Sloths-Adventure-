@@ -13,11 +13,11 @@ const rows = heavyLayout('normal').beats.flatMap((b) => b.rollers ?? []);
 /** a room's stones, hollow, wall and vines, from its own left end */
 const own = (r: (typeof rows)[number]) => { const x = r.edges!.bounds[0], v = (r.edges!.vines ?? []).map((q) => ({ ...q, x: Math.round(q.x - x) })), s = r.edges!.slope; return JSON.stringify([r.stones.map((q) => ({ ...q, x: q.x - x })), r.hollow && r.hollow.x - x, r.gate && r.gate.x - x, r.edges!.bounds[1] - x, r.edges!.keeps, r.edges!.next, v, s && [s.x0 - x, s.x1 - x]]); };
 
-test('the great hand and seven rooms in the ruled order, each the proved one, moved along and nothing else; the rest and its flag between the two hard ones', () => {
-  assert.deepEqual(HEAVY_ROOMS.map((q) => q.n), ['hand', '1', '2', '3', '4', '5', 'rest', '6', 'arms']);
+test('the great hand and its rooms in the ruled order, each the proved one, moved along and nothing else; the rest and its flag before the judged one', () => {
+  assert.deepEqual(HEAVY_ROOMS.map((q) => q.n), ['hand', '1', '2', '3', '4', 'rest', '6', 'arms']);
   HEAVY_ROOMS.forEach((q, i) => assert.equal(own(rows[i]), own(layRoom(q, 500, 1000).rollers[0]), `room ${q.n}`));
-  const flags = heavyLayout('normal').beats.flatMap((b) => b.flags ?? []);
-  assert.ok(flags.length === 2 && flags[0].x > rows[6].edges!.bounds[1] + 60 && flags[0].x < rows[7].edges!.bounds[0] - 60);
+  const rest = HEAVY_ROOMS.findIndex(isRest), flags = heavyLayout('normal').beats.flatMap((b) => b.flags ?? []);
+  assert.ok(flags.length === 2 && flags[0].x > rows[rest].edges!.bounds[1] + 60 && flags[0].x < rows[rest + 1].edges!.bounds[0] - 60);
 });
 
 test('room 1: he comes up behind the little one the way he walks, so the push that offers itself is the wrong edge', () => {

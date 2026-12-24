@@ -90,3 +90,9 @@ RED  he never lies still -> roller.test, on his nose
 RED  a hop does not get him up -> roller.test, on foot; on a slope; on his nose
 RED  set down elsewhere, he is pulled back -> roller.test, caught half way down
 RED  a room of big ones may have a wall -> roller.test, laid wrong
+-- walls and stones hold a double jump (8:42 PM ET)
+RED  walls 290 high -> roller.test, nobody jumps over
+RED  the wall at a hole's edge without its guard -> one hop short; between it and the wall
+RED  a stone at a hole's edge without its guard -> one hop short (green at first: the test broke off at 70 px up)
+RED  no head bump under a stone on a thin ledge -> nobody jumps over
+RED  no lift on to its back beside the wall -> between it and the wall
