@@ -42,7 +42,7 @@ export class FistVinePiece implements StagePiece {
       if (!ev) return;
       this.log.push({ t: host.t, row: i, what: ev });
       if (ev === 'heard') sound.playStoneHears();
-      else if (ev === 'opens') sound.playRock();
+      else if (ev === 'opens') sound.playKnock();
       else if (ev === 'down') { const v = this.vines[i]; if (v) v.off = false; sound.playVineGrab(); }
     });
   }

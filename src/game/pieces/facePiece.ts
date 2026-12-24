@@ -85,7 +85,7 @@ export class FacePiece implements StagePiece {
         if (ev === 'top') host.moment?.(faceTop(i));
         if (ev === 'heard' || ev === 'peek') sound.playStoneHears();
         else if (ev === 'move' || ev === 'back') sound.playCrumble(); // (stone on stone: 'lift' is a rope and leaves; SCOUT-W7, the lead)
-        else if (ev === 'top' || ev === 'shut') sound.playRock();
+        else if (ev === 'top' || ev === 'shut') sound.playKnock();
       }
     });
   }

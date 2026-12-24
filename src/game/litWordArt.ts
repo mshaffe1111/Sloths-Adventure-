@@ -1,13 +1,13 @@
 /**
  * litWordArt — a word cut in a slab of stone, and lit (litWord.ts): one look for every level of World 7. Both pictures of a word, dark and lit, are made once and kept (its glow is
- * many soft strokes: never made in a frame); a frame draws one of them, or while it lights the lit one over the dark. The slab is hallStone.ts's carved plate, as long as the word; drawn only till its picture is in.
+ * many soft strokes: never made in a frame); a frame draws one of them, or while it lights the lit one over the dark. A stand-in until the slab is painted: the letters stay.
  */
 import { FONT_UI } from './fonts.ts';
-import { loadHall, wordPlate } from './hallStone.ts';
 import { LIT } from './litWord.ts';
+import { loadClimb, stoneTablet } from './climbStone.ts';
 
 const FACE = `800 ${LIT.size}px ${FONT_UI}`, GAP = 3, GLOW = 26, SCALE = 3;
-interface Made { dark: HTMLCanvasElement; lit: HTMLCanvasElement; w: number; h: number; /** on the carved plate */ carved: boolean }
+interface Made { /** cut in the carved slab */ stone: boolean; dark: HTMLCanvasElement; lit: HTMLCanvasElement; w: number; h: number }
 const made = new Map<string, Made>();
 /** each letter's own place, a little air between them: cut letters stand apart */
 function letters(ctx: CanvasRenderingContext2D, word: string): { at: Array<[string, number]>; w: number } {
@@ -25,10 +25,11 @@ function make(word: string): Made | null {
   if (!probe) return null;
   probe.font = FACE;
   const { at, w: tw } = letters(probe, word), w = Math.ceil(tw) + 2 * LIT.padX, h = LIT.size + 2 * LIT.padY;
+  const stone = loadClimb();
   const one = (lit: boolean): HTMLCanvasElement => {
     const c = document.createElement('canvas'); c.width = (w + 2 * GLOW) * SCALE; c.height = (h + 2 * GLOW) * SCALE;
     const g = c.getContext('2d')!; g.scale(SCALE, SCALE); g.translate(GLOW, GLOW); g.lineJoin = 'round';
-    if (!wordPlate(g, w, h)) {
+    if (!stone || !stoneTablet(g, w, h)) {
     slab(g, w, h); g.fillStyle = '#7f7a74'; g.fill(); g.save(); g.clip();
     g.fillStyle = 'rgba(255,255,255,0.13)'; g.fillRect(0, 0, w, 5); g.fillStyle = 'rgba(0,0,0,0.18)'; g.fillRect(0, h - 6, w, 6);
     // (a few old scratches, the same on every one)
@@ -46,14 +47,14 @@ function make(word: string): Made | null {
     g.strokeStyle = '#5a4424'; g.lineWidth = 4.5; each((ch, x, y) => g.strokeText(ch, x, y)); g.fillStyle = '#fff1b8'; each((ch, x, y) => g.fillText(ch, x, y));
     return c;
   };
-  return { dark: one(false), lit: one(true), w, h, carved: loadHall() };
+  return { stone, dark: one(false), lit: one(true), w, h };
 }
 /** is the face it is cut in here yet: made before that it would keep the wrong letters */
 const faceHere = (): boolean => typeof document !== 'undefined' && (!document.fonts || document.fonts.check(FACE));
 /** `word` with the middle of its slab at x, y; `u` how lit (0..1) */
 export function drawLitWord(ctx: CanvasRenderingContext2D, word: string, x: number, y: number, u: number): void {
-  let m = made.get(word);
-  if (!m || m.carved !== loadHall()) { if (!faceHere()) { void document.fonts?.load(FACE); return; } const q = make(word); if (!q) return; made.set(word, (m = q)); }
+  let m = made.get(word); if (m && !m.stone && loadClimb()) m = undefined; // (the slab's picture has come: cut once more, in stone)
+  if (!m) { if (!faceHere()) { void document.fonts?.load(FACE); return; } const q = make(word); if (!q) return; made.set(word, (m = q)); }
   const w = m.w + 2 * GLOW, h = m.h + 2 * GLOW, k = u * u * (3 - 2 * u), was = ctx.globalAlpha;
   if (k < 1) ctx.drawImage(m.dark, x - w / 2, y - h / 2, w, h);
   if (k > 0) { ctx.globalAlpha = was * k; ctx.drawImage(m.lit, x - w / 2, y - h / 2, w, h); ctx.globalAlpha = was; }
@@ -61,4 +62,4 @@ export function drawLitWord(ctx: CanvasRenderingContext2D, word: string, x: numb
 /** as wide as its slab is (px), once it is made */
 export const slabOf = (word: string): { w: number; h: number } | undefined => made.get(word);
 /** ask for the face as a stage starts, never in play */
-export function warmLitWords(): void { loadHall(); if (typeof document !== 'undefined') void document.fonts?.load(FACE); }
+export function warmLitWords(): void { if (typeof document !== 'undefined') { void document.fonts?.load(FACE); loadClimb(); } }

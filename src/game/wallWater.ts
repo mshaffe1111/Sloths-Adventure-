@@ -28,6 +28,19 @@ export const across = (w: WallWaterRow, floors: readonly Platform[]): Platform[]
 /** the part of the water a ledge breaks */
 export const broken = (w: WallWaterRow, q: Pick<Platform, 'x' | 'width'>): { a: number; b: number } => ({ a: Math.max(w.x0, q.x), b: Math.min(w.x1, q.x + q.width) });
 
+/** how far off it is heard (px): all of it this near to its side, none of it this far; and past its top or foot, none this far */
+export const WATER_HEARD = { all: 160, none: 900, over: 420 } as const;
+/** the water he hears, standing here: the one that is loudest to him, how wide, how near (0..1) and on which side (-1..1). Null: none is near enough */
+export function loudest(rows: readonly WallWaterRow[], x: number, y: number): { wide: number; near: number; side: number } | null {
+  let best: { wide: number; near: number; side: number } | null = null;
+  for (const w of rows) {
+    const dx = Math.max(w.x0 - x, x - w.x1, 0), dy = Math.max(w.top - y, y - w.bottom, 0);
+    const near = Math.min(1, Math.max(0, 1 - (dx - WATER_HEARD.all) / (WATER_HEARD.none - WATER_HEARD.all))) * Math.max(0, 1 - dy / WATER_HEARD.over), wide = w.x1 - w.x0;
+    if (near > 0 && (!best || near * wide > best.near * best.wide)) best = { wide, near, side: Math.max(-1, Math.min(1, ((w.x0 + w.x1) / 2 - x) / 600)) };
+  }
+  return best;
+}
+
 /** what is wrong with a row, in words (none: it may be laid) */
 export function wallWaterFaults(w: WallWaterRow, world: { width: number; height: number }): string[] {
   const at = `the wall's water at x ${w.x0}..${w.x1}`, wide = w.x1 - w.x0, out: string[] = [];

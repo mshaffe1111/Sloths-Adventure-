@@ -40,6 +40,8 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].filter(([n]) =
   page.on('pageerror', (e) => errs.push(e.message));
   // (whoever comes to World 7 has had the first-time lessons. As ENG-W7DIG's level76play.mjs)
   if (app) await page.addInitScript(([set, had]) => { window.__toy = { engine: () => (typeof window.__engine === 'function' ? window.__engine() : null) }; localStorage.setItem('sloth_difficulty', set); localStorage.setItem('sloth_lessons', had); }, [easy ? 'easy' : 'normal', lessons]);
+  // (in the real game: every line that stood on the screen, and for how long; his thumb never taps one away)
+  if (app) await page.addInitScript(() => { const L = (window.__lines = []); let now = null; setInterval(() => { const b = document.querySelector('.dg-root:not([data-off="1"]) .dg-bub'), s = b && +getComputedStyle(b).opacity > 0.5 ? b.textContent.trim() : ''; if (s !== (now?.s ?? '')) { now = s ? { s, at: performance.now(), n: 0 } : null; if (now) L.push(now); } if (now) now.n = performance.now() - now.at; }, 100); });
   let row = 0;
   /** he and the stones of this room, px from its left end and over its floor */
   const S = () => page.evaluate((row) => {
@@ -166,6 +168,7 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].filter(([n]) =
     } catch (e) { bad++; console.log(`${name.padEnd(8)} room ${room.n} FAILED: ${e.message.slice(0, 600)}`); await page.screenshot({ path: `${out}/failed-${room.n}-${name}.png` }).catch(() => {}); await lift().catch(() => {}); if (road) break; }
     if (road && i === ROOMS.length - 1) { const z = await S(); console.log(`${name.padEnd(8)} THE WHOLE ROAD, first door to the way out: ${((Date.now() - began) / 1000).toFixed(0)} s, ${z.set ? 'Easy' : 'Normal'}${app ? ', in the real game' : ''}, ${z.hp} hearts at the end`); }
   }
+  if (app) for (const q of await page.evaluate(() => window.__lines)) console.log(`${name.padEnd(8)} said, ${(q.n / 1000).toFixed(1)} s: ${q.s}`);
   if (errs.length) { bad++; console.log(name, 'page errors:', errs.join(' | ').slice(0, 400)); }
   await ctx.close();
 }));

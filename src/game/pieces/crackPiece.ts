@@ -64,12 +64,12 @@ export class CrackPiece implements StagePiece {
       if (!ev) return;
       this.log.push({ t: host.t, row: i, what: ev });
       if (ev === 'falls') this.since[i] = 0;
-      if (ev === 'home') { this.since[i] = NaN; tile.broken = false; tile.fragileTimer = undefined; slab.broken = true; }
+      if (ev === 'home') { this.since[i] = NaN; tile.broken = false; tile.fragileTimer = undefined; slab.broken = true; sound.playStoneClick(); }
       else if (ev === 'lands') {
         slab.broken = false;
         // (under it, he comes up on to it: it is no higher than a step)
         if (p.x + HALF > slab.x && p.x - HALF < slab.x + slab.width && p.y > slab.y && p.y <= slab.y + CRACK.h + 2 && !p.climbing) { p.y = slab.y; p.vy = 0; }
-        if (w) { sound.playFar('rock', soft, pan); host.shake(0.2 * near); } else { host.shake(0.3); sound.playRock(); }
+        if (w) { sound.playFar('rock', soft, pan); host.shake(0.2 * near); } else { host.shake(0.3); sound.playKnock(); }
       }
     });
   }

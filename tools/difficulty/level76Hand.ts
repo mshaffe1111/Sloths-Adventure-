@@ -22,10 +22,10 @@ export interface Whole76 { out: boolean; s: number; real: number; lost: number; 
 /** what the hand needs of a run: the real engine without a screen (RealPlay), or the one on the built page (tools/testlink/level76play.mjs) */
 export { level76Layout };
 export type Seen76 = Pick<RealPlay, 'e' | 'p' | 't' | 'platforms'>;
-export interface Ways76 { /** his leaf at the end or not */ leaf?: boolean; /** he runs straight on over the last floor the first time, not knowing */ first?: 'knows' | 'runs' }
+export interface Ways76 { /** his leaf at the end or not */ leaf?: boolean; /** he runs straight on over the last floor the first time, not knowing */ first?: 'knows' | 'runs'; /** he goes for Dot's ribbon in the second dig */ seeks?: boolean }
 /** the hand itself: `pad()` once a frame, just before it; `tries`: hearts lost (Easy: put back), by beat */
-export function hand76(r: Seen76, set: Setting, who: Who, seed: number, { leaf = true, first = 'knows' }: Ways76 = {}): { pad(): Pad; look(): void; tries: Record<number, number> } {
-  const hand = pictureHand(r as RealPlay, who, seed, { through: true }), e = r.e as unknown as { pieces: Array<{ kind: string }>; standingOnId: number; statHeartsLost: number }, M = MARKS_76[set], d = PALM[set], P = M.palm;
+export function hand76(r: Seen76, set: Setting, who: Who, seed: number, { leaf = true, first = 'knows', seeks }: Ways76 = {}): { pad(): Pad; look(): void; tries: Record<number, number> } {
+  const hand = pictureHand(r as RealPlay, who, seed, { through: true, seeks }), e = r.e as unknown as { pieces: Array<{ kind: string }>; standingOnId: number; statHeartsLost: number }, M = MARKS_76[set], d = PALM[set], P = M.palm;
   const tiles = (e.pieces.find((q) => q.kind === 'crack') as unknown as CrackPiece).rows.map((c) => c.tile);
   const O = M.once, L = M.rest, ceil = e.pieces.find((q) => q.kind === 'ceiling') as unknown as { rows: Array<{ stones: Array<{ phase: string }> }> }, solid = r.platforms.filter((q) => Math.abs(q.y - M.beats[3].y) < 1);
   /** floor right under him, or just before him as he comes down: no thumb jumps there */

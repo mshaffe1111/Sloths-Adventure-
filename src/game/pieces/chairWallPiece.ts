@@ -103,9 +103,9 @@ export class ChairWallPiece implements StagePiece {
         else if (e.what === 'trod') { if (r.mode === 'goes') sound.playStoneHears(); }
         else if (e.what === 'asks') sound.playStoneHears();
         else if (e.what === 'notme') { sound.playStoneSigh(); if (w.run.wrong.reduce((a, b) => a + b, 0) === 3) host.moment?.(CHAIR_MOMENTS.wrong3); }
-        else if (e.what === 'right') { if (r.mode === 'asks' && e.seat % CHAIR.cols) sound.playFlowerPickup(e.seat % CHAIR.cols); }
+        else if (e.what === 'right') { if (r.mode === 'asks' && e.seat % CHAIR.cols) sound.playLogKnock(true); }
         // (the wrong one goes in with its sigh and no thud over it)
-        else if (e.what === 'out' || (e.what === 'in' && !leavesUp(r) && !ev.some((q) => q.what === 'notme'))) sound.playRock();
+        else if (e.what === 'out' || (e.what === 'in' && !leavesUp(r) && !ev.some((q) => q.what === 'notme'))) sound.playKnock();
       }
       // (going down, they get up and go, on the side he does not)
       if (leavesUp(r)) w.run.seats.forEach((s, i) => {
@@ -131,7 +131,7 @@ export class ChairWallPiece implements StagePiece {
     for (const l of this.lone) {
       if (l.his) { this.his(l, l.his, dt, host, on === l.laid.seat, breath); continue; }
       const rides = on === l.laid.seat, low = l.run.low, e = stepLone(l.run, l.laid, dt, rides, breath, l.laid.animal === null, p.grounded && !this.lone.some((q) => q.laid.seat === on) && !this.walls.some((w) => w.laid.seats.includes(on)) && Math.abs(p.y - l.laid.y) < 200);
-      if (e) { this.log.push({ t: host.t, wall: -1, what: e, seat: this.lone.indexOf(l) }); if (e === 'trod') { sound.playStoneHears(); l.on = p.vx < 0 ? -1 : 1; } else if (e === 'in' && l.laid.down === undefined && l.laid.animal !== null) this.goes(l, animalOf(l.laid.animal), l.laid.x, l.laid.y, l.on > 0 ? -1 : 1, l.laid.water, l.laid.foot); else { sound.playRock(); this.stays(l); } }
+      if (e) { this.log.push({ t: host.t, wall: -1, what: e, seat: this.lone.indexOf(l) }); if (e === 'trod') { sound.playStoneHears(); l.on = p.vx < 0 ? -1 : 1; } else if (e === 'in' && l.laid.down === undefined && l.laid.animal !== null) this.goes(l, animalOf(l.laid.animal), l.laid.x, l.laid.y, l.on > 0 ? -1 : 1, l.laid.water, l.laid.foot); else { sound.playKnock(); this.stays(l); } }
       if (l.laid.animal !== null && l.laid.down === undefined) this.knock(animalOf(l.laid.animal), l.run.seat.trod, dt, breath);
       if (l.laid.animal !== null) peepSeat(l.run.seat, dt, rides, p.x - l.laid.x);
       l.seat.y = l.laid.y + l.run.low;
@@ -142,7 +142,7 @@ export class ChairWallPiece implements StagePiece {
       // (he stands on it: it lets him)
       const s = f.run, on1 = on === f.laid.seat && s.mode !== 'up', e = on1 ? null : stepFallen(s, dt, f.side, p.x, breath);
       f.side = 0;
-      if (e) { this.log.push({ t: host.t, wall: -2, what: e, seat: this.fallen.indexOf(f) }); if (e === 'pushed') sound.playTreeClimb(); else if (e === 'gets') sound.playLog(); else { sound.playLand(0.7); host.shake(0.12); } }
+      if (e) { this.log.push({ t: host.t, wall: -2, what: e, seat: this.fallen.indexOf(f) }); if (e === 'pushed') sound.playKnock(); else if (e === 'gets') sound.playLog(); else { sound.playLand(0.7); host.shake(0.12); } }
       if (s.mode === 'up') { f.seat.x = s.x - CHAIR.w / 2; f.seat.y = f.laid.floor - CHAIR.fallen.seat; }
       f.seat.broken = s.mode === 'gets';
     }
@@ -156,7 +156,7 @@ export class ChairWallPiece implements StagePiece {
     const p = host.player, low = h.low, x = l.laid.x;
     rides ||= !h.there && p.grounded && Math.abs(p.y - l.seat.y) < 1.5 && Math.abs(p.x - x) <= HIS.beside;
     const e = stepHis(h, l.laid.down!, dt, rides, p.vx, breath, p.x - x), w = this.walls.find((q) => q.laid.row.beyond?.x === l.laid.x && q.laid.row.beyond.y === l.laid.y);
-    if (e) { this.log.push({ t: host.t, wall: -1, what: e, seat: this.lone.findIndex((q) => q.laid === l.laid) }); if (e === 'sits') sound.playStoneHears(); else if (e === 'sinks') sound.playPuzzle('lift'); else { sound.playLand(0.5); host.shake(0.08); } }
+    if (e) { this.log.push({ t: host.t, wall: -1, what: e, seat: this.lone.findIndex((q) => q.laid === l.laid) }); if (e === 'sits') sound.playStoneHears(); else if (e === 'sinks') sound.playStoneMoves(0.4); else { sound.playLand(0.5); host.shake(0.08); } }
     if (w && e === 'sits') w.run.sit(true); else if (w?.run.looks && !rides) w.run.sit(false);
     if (w) w.turn = Math.max(0, Math.min(1, w.turn + (w.run.looks ? dt / 0.22 : -dt / 0.3)));
     l.seat.y = l.laid.y + h.low;

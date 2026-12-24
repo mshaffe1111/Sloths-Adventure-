@@ -1,4 +1,4 @@
-/** 7-5's HALL IN PAINT (hallStone.ts, sentryHall.ts, litWordArt.ts; SCOUT-W6, 12-24): looks only, each picture as big as the thing it stands for, and no wall lies over a hole like a bridge. */
+/** 7-5's HALL IN PAINT (hallStone.ts, sentryHall.ts; SCOUT-W6, 12-24): looks only, each picture as big as the thing it stands for, and no wall lies over a hole like a bridge. */
 import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -7,11 +7,13 @@ import { GATE_75, HALL_PARTS, HALL_URL, loadHall } from './hallStone.ts';
 import { dentsOf, HEAVY, plateRoom } from './heavyHall.ts';
 import { SLAB } from './slabRow.ts';
 import { GALLERY, galleryWall } from './sentryHall.ts';
-import { MARKS_75 } from './direct/hall75Harness.ts';
+import { hall75Layout, MARKS_75 } from './direct/hall75Harness.ts';
+import { standsOver } from './courtWall.ts';
+import type { Platform } from './types.ts';
 
 const box = (n: string) => { const p = HALL_PARTS[n]; assert.equal(p?.length, 8, n); return { x0: p[4], y0: p[5], x1: p[4] + p[6], y1: p[5] + p[7] }; };
 test('every part the hall asks for is in the picture, and the picture is there and small', () => {
-  for (const n of ['niche', 'nicheLit', 'doorway', 'gate75', 'jaw75', 'light75', 'eye75', 'lid75', 'brow75', 'plate1', 'plate2', 'plate3', 'plate1On', 'plate2On', 'plate3On', 'pit', 'heavyA', 'heavyB', 'heavyAOpen', 'heavyBOpen', 'letter', 'word', 'ledge', 'window', 'dust1', 'dust2', 'dust3', 'crown', 'parcel']) box(n);
+  for (const n of ['niche', 'nicheLit', 'doorway', 'gate75', 'jaw75', 'light75', 'eye75', 'lid75', 'brow75', 'plate1', 'plate2', 'plate3', 'plate1On', 'plate2On', 'plate3On', 'pit', 'heavyA', 'heavyB', 'heavyAOpen', 'heavyBOpen', 'letter', 'ledge', 'window', 'dust1', 'dust2', 'dust3', 'crown', 'parcel']) box(n);
   assert.ok(fs.statSync(new URL(HALL_URL)).size < 200 * 1024); assert.equal(loadHall(), false, 'and until it is in, the drawn ones stand');
 });
 test('each plate is as wide as the plate he steps on, for one, two and three', () => {
@@ -27,5 +29,14 @@ test('the wall behind the niches runs from doorway to doorway and past them, and
   for (const s of ['normal', 'easy'] as const) for (const w of MARKS_75[s].ways) {
     const q = galleryWall({ ...w } as Parameters<typeof galleryWall>[0]); assert.ok(q.x < w.x0 - 40 && q.x + q.w > w.x1 + 40); assert.ok(q.y <= w.floor - GALLERY.high - 7 && q.y + q.h >= w.floor + 100, 'its foot far under the floor');
     assert.ok(q.gone && q.dark !== undefined && q.y + q.dark < w.floor, 'and it darkens from over the floor down');
+  }
+});
+
+test('7-5 stands without its gray, and its fallen wall is old court wall as far as the ground it goes down into, on both settings; no box is another for it', () => {
+  for (const s of ['normal', 'easy'] as const) {
+    const L = hall75Layout(s), floors = L.beats.flatMap((b) => b.floors ?? []), court = floors.filter((f) => f.stone === 'court'); assert.equal(L.gray, undefined);
+    assert.equal(court.length, MARKS_75[s].walls.length); assert.ok(court.length > 0);
+    const all = floors.map((f, i) => ({ id: i, x: f.x0, y: f.y, width: f.x1 - f.x0, height: f.thin ?? L.height - f.y, type: 'solid', style: f.style, ...(f.stone ? { stone: f.stone } : {}) }) as Platform);
+    for (const q of MARKS_75[s].walls) { const p = all.find((f) => f.stone === 'court' && f.x === q.x)!; assert.equal(p.width, 70); assert.equal(p.y, 1000 - q.up); assert.equal(p.height, L.height - p.y); assert.equal(standsOver(p, all), q.up, 'seen down to the floor'); }
   }
 });

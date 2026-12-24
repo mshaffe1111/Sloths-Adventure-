@@ -14,6 +14,7 @@ The level is `src/game/direct/level72.ts`, its tests `src/game/directLevel72.tes
 - **How high he is** shows in the water (50 px wide at the foot, 264 at the top), in what stands beside the shaft, and in one painted thing of its own on 14 storeys (6 has the great face, 16 the great water).
 - **Counted** (`tools/difficulty/climb72.ts`, 40 climbs, second wall, the wrong stone taken half the time; `level/forks-*.txt`): ordinary hand 91 s, 1.0 miss, 0.1 heart; slow child 133 s, 4.3 misses, 2.5 hearts.
 - **Played by touch on the built page** (`tools/testlink/climbplay.mjs`, aaf429a51), path to top, without the ride: upright 130.5 s, sideways 163.4 s.
+- **OPEN, for later (ENG-W6LIGHTS, 10:22 PM, their bots; the lead has it, 7-2 stays as passed)**: a light tap on the Jump BUTTON rises 62 px, the stones stand 80 to 95 over each other. A child who never learns to hold it longer loses about 13 hits and lives a run on Normal instead of 1.2, and needs twice as long; on Easy only time. My thumb (`climbplay`, `climb72`) always flicks and so never saw it. `reference/qa-reports/ENG-W6LIGHTS/bots/JUMP-BUTTON.md` on t-eng-w6lights, 9ece93507.
 ### What the look taught
 - A bank open on both sides must be about 200 px wide or more: narrower, its two broken edges cross and nothing is painted, though he still bumps into it.
 - A bank right under another's corner gets no painted edge; let it stand out a hand (16 px).

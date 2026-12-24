@@ -1,7 +1,7 @@
 /**
  * hallStone — 7-5's HALL OF THE STONE SENTRIES, carved out of World 7's own wall (SCOUT-W6; hall75.webp; how it is made: reference/art/w7-asks/hall.py): the niches they trot along in, their small doorways,
- * the face in its wall that opens for so many of them, its plate, the tile over sand, the stone a letter is cut in, the slab that comes, the window; dust, bald crown and present of a sentry; and the
- * plate of the great voice's word for all of World 7. heavyHallArt.ts, sentryHall.ts, slabArt.ts, stonePrintsArt.ts, sentryArt.ts and litWordArt.ts say when and where. Every function says whether it
+ * the face in its wall that opens for so many of them, its plate, the tile over sand, the stone a letter is cut in, the slab that comes, the window; dust, bald crown and present of a
+ * sentry. heavyHallArt.ts, sentryHall.ts, slabArt.ts, stonePrintsArt.ts and sentryArt.ts say when and where. Every function says whether it
  * drew: false while the picture is not in yet.
  */
 import AT from '../assets/w7/hall75.json' with { type: 'json' };
@@ -67,12 +67,3 @@ export function hallDust(g: G, deep: number): boolean { if (!S.load()) return fa
 /** his bald crown, in his picture's own px: his left ear at (x, y) */
 export function hallCrown(g: G, x: number, y: number): boolean { if (!S.load()) return false; S.put(g, 'crown', x, y); return true; }
 export function hallParcel(g: G): boolean { if (!S.load()) return false; S.put(g, 'parcel', 0, 0); return true; }
-/** the great voice's plate, `w` by `h`: its two ends whole, what is between them as long as the word is */
-export function wordPlate(g: G, w: number, h: number): boolean {
-  if (!S.load()) return false;
-  const p = HALL_PARTS.word, k = h / 90, L = w / k, W = 360, half = Math.min(W / 2, L / 2); g.save(); g.scale(k, k);
-  // (longer than it was carved: the left part goes on to under the right one)
-  if (L <= W) { S.putAcross(g, 'word', p[4], 0, p[4], half); S.putAcross(g, 'word', L - half, 0, W - half, p[4] + p[6]); }
-  else { g.save(); g.scale(L / W, 1); S.put(g, 'word', 0, 0); g.restore(); }
-  g.restore(); return true;
-}

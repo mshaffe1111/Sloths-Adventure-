@@ -31,7 +31,7 @@ export class GreatDoorPiece implements StagePiece {
       if (ev === 'trod') sound.playPuzzle('press');
       else if (ev === 'eye') sound.playStoneHears();
       else if (ev === 'yawn') sound.playCrumble();
-      else if (ev === 'open') { sound.playRock(); host.shake(0.2); }
+      else if (ev === 'open') { sound.playKnock(); host.shake(0.2); }
     });
   }
   /** it has heard him once: it stays awake */

@@ -72,16 +72,16 @@ export class NightTreePiece implements StagePiece {
     const m = TREE_MOMENTS;
     switch (e.what) {
       case 'bump': sound.playLog(); host.shake(0.06); break;
-      case 'over': sound.playBounce(); host.moment?.(m.over); break;
+      case 'over': sound.playKnock(); host.moment?.(m.over); break;
       case 'startled': case 'cross': sound.playPunch(); break;
-      case 'full': sound.playRock(); host.moment?.(m.full); break;
+      case 'full': sound.playKnock(); host.moment?.(m.full); break;
       case 'tucked': { const q = this.petals[e.who!], h = this.tree.hollows.find((k) => k.full === e.who); if (q && h) { q.from = { x: h.x, y: h.y, end: h.end }; q.at = host.t; q.it.x = h.x; q.it.y = h.y - PETAL.lies; q.it.collected = false; } }
         sound.playPuzzle('lift'); host.moment?.(m.tucked); break;
-      case 'log': case 'split': sound.playRock(); sound.playLog(); host.shake(0.5); break;
+      case 'log': case 'split': sound.playKnock(); sound.playLog(); host.shake(0.5); break;
       case 'yawn': askYawn(host.t); sound.playWhoosh(); break;
-      case 'through': case 'out': sound.playLeafPickup(); break;
+      case 'through': case 'out': sound.playKnock(); break;
       case 'his': sound.playExitChime(); host.moment?.(m.his); break;
-      case 'bounce': sound.playBounce(); break;
+      case 'bounce': sound.playKnock(); break;
       case 'climbs': sound.playTreeClimb(); break;
     }
   }

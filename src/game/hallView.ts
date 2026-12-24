@@ -9,7 +9,7 @@
  * What it does not say: which order. A floor stands in every place it can come to at once, so a way read off the check's graph may use two that never lie there together.
  */
 import { comesInAt, HALL, left, STAIR, walkRun, wide, would, type HallLaid, type HallRow, type Piece } from './hall.ts';
-import type { BrowLaid } from './brow.ts';
+import { COMES_IN, type BrowLaid } from './brow.ts';
 import type { KitWall } from './puzzleCheck.ts';
 import type { Platform } from './types.ts';
 
@@ -95,4 +95,15 @@ export function hallView<S extends Seen>(stage: S): S {
     if (to !== undefined) links.push({ from: outside[i], to });
   });
   return { ...stage, platforms, links, hallDoors: doors };
+}
+
+/**
+ * THIS LEVEL PUTS HIM BACK BY ITS OWN HALLS: it has no flags, and a lost life brings him to where he came into the hall he was in, the hall as it was at its start (pieces/hallPiece.ts `rest`,
+ * `respawn`; proven in the real engine hall by hall, Continue too: hall.test.ts "a life lost"). Those places in the order he meets them, the first of them where the level begins, the last on the ledge
+ * before the great face. null: a stage without halls
+ */
+export function hallRests(stage: { golemHalls?: HallLaid[]; golemBrow?: BrowLaid; spawnX: number; spawnY: number }): Array<{ x: number; y: number }> | null {
+  const halls = stage.golemHalls, b = stage.golemBrow;
+  if (!halls?.length) return null;
+  return [{ x: stage.spawnX, y: stage.spawnY }, ...halls.slice(1).map((n) => ({ x: n.x + comesInAt(n), y: n.y + n.in[1] * HALL.floor })), ...(b ? [{ x: b.x + COMES_IN, y: b.y }] : [])];
 }

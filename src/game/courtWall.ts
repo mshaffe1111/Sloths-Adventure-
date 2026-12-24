@@ -34,7 +34,9 @@ export function wallStones(w: number, h: number, seed: number): WallStone[] {
   }
   return out;
 }
-export interface CourtWall { p: Platform; /** its top can be stood on, and shows it */ top: boolean; c?: HTMLCanvasElement }
+/** how much of a wall stands over the ground it goes down into (px): the ground's own paint is what is seen from there down */
+export const standsOver = (p: Platform, all: readonly Platform[]): number => all.reduce((h, q) => (q !== p && q.type === 'solid' && q.stone !== 'court' && q.x <= p.x && q.x + q.width >= p.x + p.width && q.y >= p.y + 30 && q.y < p.y + h ? q.y - p.y : h), p.height);
+export interface CourtWall { p: Platform; /** what is seen of it, from its top down */ h: number; /** its top can be stood on, and shows it */ top: boolean; c?: HTMLCanvasElement }
 /** a wall for whoever stamps it himself: the same canvas again while it is whole. Its box begins WALL_OUT in from its corner, two px of it for one of the game's */
 export function layWall(had: HTMLCanvasElement | null | undefined, w: number, h: number, seed: number, top: boolean): HTMLCanvasElement {
   if (had && !canvasLost(had, 'courtWall')) return had;
@@ -48,7 +50,7 @@ export function layWall(had: HTMLCanvasElement | null | undefined, w: number, h:
 /** all of it that is in the view. False while the stones are not in */
 export function drawCourtWall(g: CanvasRenderingContext2D, q: CourtWall): boolean {
   if (!loadAsks()) return false;
-  q.c = layWall(q.c, q.p.width, q.p.height, q.p.id, q.top);
+  q.c = layWall(q.c, q.p.width, q.h, q.p.id, q.top);
   g.drawImage(q.c, q.p.x - WALL_OUT, q.p.y - WALL_OUT, q.c.width / 2, q.c.height / 2); return true;
 }
 /** WHAT A LINE OF LIGHT IS CUT INTO WHERE IT CROSSES OPEN AIR: the last of an old wall far behind him, worn away at both sides, pale with the air between, no line round it: nothing to stand on */
