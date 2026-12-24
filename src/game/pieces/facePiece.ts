@@ -8,7 +8,7 @@ import type { Platform } from '../types.ts';
 import { sound } from '../audio.ts';
 import { loadGolemHand } from '../golemHandArt.ts';
 import { drawGreatFinger, drawGreatPalm, drawGreatTips } from './greatHandArt.ts';
-import { FACE, GATE, breathNow, faceLook, stoneLook, shineHead, shineWalls, handTips, TIPS, SHINE, newFaceRun, stepFace, drowse, faceTop, type FaceEvent, type FaceLaid, type FaceRun } from '../faceStone.ts';
+import { FACE, GATE, breathNow, faceLook, stoneLook, shineHead, shineWalls, handTips, TIPS, HURRY, SHINE, newFaceRun, stepFace, drowse, faceTop, type FaceEvent, type FaceLaid, type FaceRun } from '../faceStone.ts';
 import { drawDust, drawFaceStone, drawGate, drawGroove, drawOwnGroove, drawShine, drawWallShine } from '../faceArt.ts';
 import { liftOver } from '../puzzlePlay.ts';
 
@@ -93,6 +93,9 @@ export class FacePiece implements StagePiece {
     const y = this.tip[i] + (l.bends === undefined || r.phase === 'shut' ? 0 : TIP_SINKS * (r.phase === 'breath' ? Math.min(1, r.t / l.bends) : 1)), dy = y - a.y;
     if (dy) { a.y = y; if (on) host.player.y += dy; }
     const gone = r.phase === 'move' || (r.phase === 'breath' && host.platforms.some((q) => q.type === 'fragile' && q.broken && q.id !== l.ask && Math.abs(q.y - this.tip[i]) < 2 && q.x + q.width > s.x && q.x < s.x + s.width));
+    // (its fingers climb, and he falls: it comes for him)
+    const sh = l.shines, q = host.player;
+    if (sh && r.phase === 'move' && r.up >= TIPS.climbs * (l.baseY - sh.out) && !q.grounded && q.vy > 0 && q.y > sh.to + HURRY.under && q.x > s.x - HALF && q.x < s.x + s.width + HALF) r.up = Math.max(r.up, Math.min(l.baseY - q.y - HURRY.room, r.up + HURRY.speed * dt));
     this.reach[i] = gone || (this.reach[i] > 0 && r.phase !== 'shut' && r.phase !== 'back') ? (this.reach[i] ?? 0) + dt : 0;
   }
   /** where a finger's tip stands before he comes (y); since when the first tile over the palm has been gone (s; 0: none has) */
