@@ -1,7 +1,9 @@
 # 8:25 PM: ACCEPTED IN GRAY by the lead (8:18 PM, played whole twice at a633b3d438d947265b8347c59468905f351b8b44). It counts when READ-2 has read it cold
 
-**Now on REL-52's candidate for version 3:** 8c634cfbe7d47f5c5f5e93ae0014fbe10115b3f0 + `w7halls-3-on-8c634cfbe7.bundle` = **f63ed9d3ec7e77f95a579963332b9bb5b7ec501e** (branch `w7halls-3`, eleven commits, plain to merge; their names `ends()` and `brokenEnds()`).
-Two things are newer in it than what the lead played:
+**Now on REL-52's candidate for version 3:** 8c634cfbe7d47f5c5f5e93ae0014fbe10115b3f0 + `w7halls-3-on-8c634cfbe7.bundle` = **51eec19558b9e948e7147bd9d0f26c25c58a0589** (branch `w7halls-3`, thirteen commits, plain to merge; their names `ends()` and `brokenEnds()`).
+Three things are newer in it than what the lead played:
+- **A piece goes wherever he stands on it.** ENG-BOTS2 found places where it never went (65 to 68 px in, halls 4, 6, 7, 8; my own test then found one in hall 3 too, 33 px in): one of the three could stop up to 4 px short of his place and stand beside the piece. Cured with one number (`goRound` in hall.ts). My old test stopped every 5 px and only
+  in hall 3. Now two tests: every pixel of the first piece of halls 3, 4, 6, 7, 8 in the engine (915 places), and by the rule alone every pixel of every piece in all 27 places the halls can come to, from the left and from the right (15,170). Both are red with the old number. At the latest it goes after 3.6 s.
 - **The great face never slides and tips for ever** (DIRECT-54's question). At a633b3d438 it did: on Normal, of those who moved and then stood still, 5 to 18 in 100 places. Now the three help at once from the second slide on, and keep the steps they made: home after 25 s at the latest, 4 slides at the most, from every place, both settings.
   Who has not touched his thumb at all since the hand showed is slid back twice; then the face stays tipped, the three look at him and it waits. Nothing plays itself (the lead, 6:11 PM; asked for by DIRECT-54). `still.ts`; the test holds both.
 - **The light of the nine words is made once.** It was a blur drawn in every frame, which the rules forbid, and the draw check never sees the end of a level.
