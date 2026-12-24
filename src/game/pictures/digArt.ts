@@ -128,6 +128,9 @@ export function drawStand(ctx: CanvasRenderingContext2D, what: 'petal' | 'heart'
   ctx.restore();
 }
 
+/** the same, carved: gray in the gray stone. In colour it was run at for a heart that nobody can take in here (READ-2, 12-23): the colour is out in the hall */
+const drawCarved = (ctx: CanvasRenderingContext2D, what: 'petal' | 'heart', x: number, y: number, r: number, C: Material) => drawStand(ctx, what, x, y, r, { ...C, ink: C.edge, petal: C.ground, heart: C.ground, pick: C.hard });
+
 /** a cat's head, or his own, as it is carved on the face's brow: `r` half its width */
 function mark(ctx: CanvasRenderingContext2D, who: 'beast' | 'him', x: number, y: number, r: number, left: boolean, lit: number, C: Material) {
   ctx.save(); ctx.translate(x, y); ctx.scale(r, r);
@@ -213,6 +216,8 @@ function scratches(ctx: CanvasRenderingContext2D, g: DigGame, C: Material, wide:
   });
 }
 
+/** a seed he dug up opens for this long (s) */
+const SEED_OPENS = 0.9;
 export function drawDig(ctx: CanvasRenderingContext2D, g: DigGame, cell: number, C: Material, show?: PictureShow) {
   const wide = show?.wide ?? 1;
   ctx.save();
@@ -239,8 +244,15 @@ export function drawDig(ctx: CanvasRenderingContext2D, g: DigGame, cell: number,
     if (t > STAND_FALL) continue;
     ctx.save(); ctx.translate(s.x, g.start.y + 0.2 + 5 * t * t + (loose ? 0.05 : 0)); ctx.scale(1 / wide, 1);
     if (loose) ctx.rotate(0.4 + Math.sin((g.t + t) * 13) * 0.09);
-    ctx.globalAlpha = was * (1 - t / STAND_FALL); drawStand(ctx, s.what, 0, 0, 0.2, C); ctx.restore();
+    ctx.globalAlpha = was * (1 - t / STAND_FALL); drawCarved(ctx, s.what, 0, 0, 0.2, C); ctx.restore();
   }
+  // (dug up: a carved flower opens out of it. It lies in colour out in the hall, where it lay here)
+  for (const s of g.seeds) if (s.got && s.at !== undefined && g.t - s.at < SEED_OPENS) {
+    const u = (g.t - s.at) / SEED_OPENS, was = ctx.globalAlpha;
+    ctx.save(); ctx.translate(s.x, s.y - 0.75 * Math.sqrt(u)); ctx.scale(1 / wide, 1); ctx.globalAlpha = was * Math.min(1, 3 * (1 - u)); drawStand(ctx, 'petal', 0, 0, 0.12 + 0.2 * Math.min(1, u * 4), { ...C, petal: C.loose, pick: C.pick }); ctx.restore(); ctx.globalAlpha = was;
+  }
+  scratches(ctx, g, C, wide);
+  // (over the marks: one lay unseen under the first of them)
   for (const s of g.seeds) if (!s.got) {
     ctx.save(); ctx.translate(s.x, s.y); ctx.scale(1 / wide, 1);
     const b = Math.sin(g.t * 3 + s.x) * 0.03;
@@ -248,7 +260,6 @@ export function drawDig(ctx: CanvasRenderingContext2D, g: DigGame, cell: number,
     ctx.fillStyle = C.pick; ctx.beginPath(); ctx.ellipse(0, 0.03, 0.14 + b, 0.21 + b, 0.5, 0, TAU); ctx.fill();
     ctx.restore();
   }
-  scratches(ctx, g, C, wide);
   face(ctx, g, C, wide);
   stones(ctx, g, C, wide); beasts(ctx, g, C, wide); stands(ctx, g, C, wide);
   if (!show) sloth(ctx, g, C);

@@ -67,15 +67,15 @@ export function hand76(r: Seen76, set: Setting, who: Who, seed: number, { leaf =
       } else if (p.x > O.a && p.x < O.c + 30 && !p.grounded && !second && !over76(p.x) && p.y > M.beats[3].y - 8 && p.vy > -60) { second = true; pad.press = true; hold = 9; }
       else if ((p.x > O.k0 + 20 && p.x < O.k1 && p.y > M.beats[3].y - 250) || (p.x > L.k0 - 10 && p.x < L.k1 && p.y > M.beats[4].y - 100)) {
         // (which storey he is in, and its cracked stone)
-        // (and beat 5's one roof, its middle stone)
-        const lit = p.x > L.k0 - 10, k = lit || p.y > floorIn + 100 || p.y > M.beats[3].y - 100 ? 0 : 1, c = lit ? L.k0 + 1.5 * CEIL.w : O.k0 + (k ? 2.5 : 0.5) * CEIL.w, st = lit ? ceil.rows[2].stones[1] : ceil.rows[k].stones[k ? 2 : 0], away = k ? -1 : 1;
+        // (and beat 4's one roof, its middle stone)
+        const lit = p.x < L.k1, k = lit || p.y > floorIn + 100 || p.y > M.beats[3].y - 100 ? 0 : 1, c = lit ? L.k0 + 1.5 * CEIL.w : O.k0 + (k ? 2.5 : 0.5) * CEIL.w, st = lit ? ceil.rows[0].stones[1] : ceil.rows[2 + k].stones[k ? 2 : 0], away = k ? -1 : 1;
         if (st.phase === 'shut') pad = p.grounded && Math.abs(p.x - c) < 14 ? { press: true, jump: true } : p.grounded ? { right: p.x < c - 10, left: p.x > c + 10 } : { jump: true };
         else if (st.phase === 'breath') pad = Math.abs(p.x - c) < CEIL.w - 8 ? { right: away > 0, left: away < 0 } : {};
         else { pad = { right: p.x < c - 2, left: p.x > c + 2 }; if (p.grounded && Math.abs(p.x - c) < 24 && f - up > 40) up = f; if (f - up < 24) pad = { press: f === up || f === up + 11, jump: true, right: f - up > 12 }; }
         if (p.grounded) floorIn = M.beats[3].y - 135 * k;
       }
       stuck = Math.abs(p.x - lx) < 1 ? stuck + 1 : 0; lx = p.x;
-      // (beat 5's last stone: he stands against the wall on it and rides it down)
+      // (beat 4's last stone: he stands against the wall on it and rides it down)
       if (p.x > L.e - 2 * CEIL.w && p.x < L.e) stuck = 0;
       if (stuck > 6 && p.grounded && p.x < P.a - 900) { pad.press = true; hold = 9; stuck = 0; }
       if (hold-- > 0) pad.jump = true;

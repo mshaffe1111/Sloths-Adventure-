@@ -23,10 +23,10 @@ test('it lays on both settings: three digs, each with its own hall, each hall un
 
 test('a miss on the three tiles is a heart and the ledge he left (Easy: only the ledge)', () => {
   for (const s of BOTH) {
-    const r = chairToy(LEVEL_76, level76Layout, s), b = MARKS_76[s].beats.find((q) => q.name.startsWith('4'))!, O = MARKS_76[s].once, hp = r.p.hp, tile = r.platforms.find((q) => q.type === 'fragile' && q.x > O.a && q.x < O.c)!;
-    // (from the ground on to the first tile: a hop, and a second in the air; there he stays)
+    const r = chairToy(LEVEL_76, level76Layout, s), b = MARKS_76[s].beats.find((q) => q.name.startsWith('5'))!, O = MARKS_76[s].once, hp = r.p.hp, tile = r.platforms.find((q) => q.type === 'fragile' && q.x > O.a && q.x < O.c)!;
+    // (from the ground on to the first tile, one hop; there he stays)
     r.stand(O.a - 60, b.y);
-    for (let k = 0, j = 0; k < 60 && !(r.p.grounded && r.p.x > tile.x); k++) { if (r.p.x > O.a - 14) j++; r.frame({ right: r.p.x < tile.x + 40, jump: j > 0 && j < 18, press: j === 1 || j === 9 }); }
+    for (let k = 0, j = 0; k < 60 && !(r.p.grounded && r.p.x > tile.x); k++) { if (r.p.x > O.a - 14) j++; r.frame({ right: r.p.x < tile.x + 40, jump: j > 0 && j < 10, press: j === 1 }); }
     assert.equal(r.e.standingOnId, tile.id);
     let fell = false;
     for (let k = 0; k < 150; k++) { r.frame({}); fell ||= r.p.y > b.y + 300; }
@@ -35,13 +35,13 @@ test('a miss on the three tiles is a heart and the ledge he left (Easy: only the
   }
 });
 
-test('4: nobody goes over the low roof; the cracked stone is the only way on, and it takes his own head to bring it down', () => {
+test('5: nobody goes over the low roof; the cracked stone is the only way on, and it takes his own head to bring it down', () => {
   for (const s of BOTH) {
     const r = chairToy(LEVEL_76, level76Layout, s), M = MARKS_76[s], O = M.once, y = M.beats[3].y;
     // from the ground before it, the highest he gets, at the wall over the doorway: he stays on this side of it
-    r.stand(O.a - 90, y);
+    r.stand(O.door - 90, y);
     let up = 0;
-    for (let k = 0; k < 40; k++) { r.frame({ right: r.p.y < y - 60, jump: true, press: k === 0 || k === 12 }); up = Math.max(up, y - r.p.y); if (r.p.y < y - 150) assert.ok(r.p.x < O.a, 'over the top'); }
+    for (let k = 0; k < 40; k++) { r.frame({ right: r.p.y < y - 60, jump: true, press: k === 0 || k === 12 }); up = Math.max(up, y - r.p.y); if (r.p.y < y - 150) assert.ok(r.p.x < O.door, 'over the top'); }
     assert.ok(up > 150);
     // under the cracked stones, running right with a hop now and then at the far wall: he never gets on
     r.stand(O.k1 - 60, y);
@@ -67,7 +67,7 @@ test('7: a child who runs straight on, never opens his leaf and has the latest t
   }
 });
 
-test('4: one plain hop takes him from tile to tile under the low roof, from anywhere in the last steps before the edge, held short or long', () => {
+test('5: one plain hop takes him from tile to tile under the low roof, from anywhere in the last steps before the edge, held short or long', () => {
   const O = MARKS_76.normal.once, y = MARKS_76.normal.beats[3].y;
   let over = 0, all = 0;
   for (const d of [4, 12, 20, 28, 36]) for (const hold of [3, 6, 10]) {
@@ -79,7 +79,7 @@ test('4: one plain hop takes him from tile to tile under the low roof, from anyw
   assert.ok(over >= all - 1, `${over} of ${all}`);
 });
 
-test('5: up into the light by his own knock and no other way; down again on the last stone; whoever misses a tile stands on a floor and is never shut in', () => {
+test('4: up into the light by his own knock and no other way; down again on the last stone; whoever misses a tile stands on a floor and is never shut in', () => {
   for (const s of BOTH) {
     const r = chairToy(LEVEL_76, level76Layout, s), M = MARKS_76[s], R = M.rest, y = M.beats[4].y, up = y - 135, W = 140, hp = r.p.hp, run = (n: number, pad: (k: number) => Record<string, boolean | undefined>, until: () => boolean = () => false) => { for (let k = 0; k < n && !until(); k++) r.frame(pad(k)); };
     // from outside, hopping at the wall over the doorway: he does not get over it
@@ -95,5 +95,28 @@ test('5: up into the light by his own knock and no other way; down again on the 
     assert.ok(rode, 'he rides it down'); assert.ok(r.p.x > R.e + 60 && Math.abs(r.p.y - y) < 2 && r.p.hp === hp, `on his way (${r.p.x.toFixed(0)}, ${r.p.y.toFixed(0)})`);
     // (off a tile, on to the floor under them: on under the wall, or back up by the roof he opened)
     const q = chairToy(LEVEL_76, level76Layout, s); q.stand(R.k1 + 200, y); for (let k = 0; k < 200 && q.p.x < R.e + 60; k++) q.frame({ right: true }); assert.ok(q.p.x >= R.e + 60, `out under the wall (${q.p.x.toFixed(0)})`);
+  }
+});
+
+test('5: a hop pressed 30 to 50 px too early, from the bank or from a tile, held short or long, still lands: 85 in 100 on Normal, 9 in 10 on Easy; and there is a quiet step between the door and the edge', () => {
+  for (const s of BOTH) {
+    let ok = 0, all = 0;
+    for (const bank of [true, false]) for (let d = 30; d <= 50; d += 4) for (const hold of [2, 3, 4, 6, 8, 10, 14]) {
+      const r = chairToy(LEVEL_76, level76Layout, s), O = MARKS_76[s].once, y = MARKS_76[s].beats[4].y, t = r.platforms.filter((q) => q.type === 'fragile' && q.x > O.a && q.x < O.c).sort((a, b) => a.x - b.x)[0], edge = bank ? O.a : t.x + t.width;
+      if (bank) r.stand(O.a - 170, y); else { r.stand(t.x + 8, y); r.p.vx = 285; }
+      for (let k = 0, j = -1; k < 70 && r.p.y < y + 40; k++) { if (j < 0 && edge - r.p.x <= d) j = 0; r.frame({ right: true, press: j === 0, jump: j >= 0 && j < hold }); if (j >= 0) j++; if (j > 4 && r.p.grounded) { if (r.p.x > edge + 10) ok++; break; } }
+      all++;
+    }
+    assert.ok(ok / all >= (s === 'normal' ? 0.85 : 0.9), `${s}: ${ok} of ${all}`);
+    const O = MARKS_76[s].once; assert.ok(O.a - O.door >= 150);
+  }
+});
+
+test('the first cracked tiles of the level cost nothing: a floor is right under every one of them, and they come before the ones over the drop', () => {
+  for (const s of BOTH) {
+    const r = chairToy(LEVEL_76, level76Layout, s), M = MARKS_76[s], y = M.beats[3].y, t = r.platforms.filter((q) => q.type === 'fragile' && q.x > M.beats[3].x0 && q.x < M.palm.a).sort((a, b) => a.x - b.x);
+    assert.equal(t.length, 6);
+    t.slice(0, 3).forEach((q) => { assert.ok(q.x < M.rest.e && q.y === y - 135); assert.ok(r.platforms.some((k) => k.type === 'solid' && k.y === y && k.x <= q.x && k.x + k.width >= q.x + q.width), 'a floor under it'); });
+    t.slice(3).forEach((q) => assert.ok(q.x > M.once.a && q.y === y));
   }
 });

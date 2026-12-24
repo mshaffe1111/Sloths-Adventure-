@@ -98,7 +98,7 @@ export interface Beast extends Mover { state: 'sleep' | 'yawn' | 'walk' | 'eyes'
 export interface Stone { x: number; y: number; state: 'still' | 'wobble' | 'fall' | 'lie' | 'gone'; t: number; hit: number; /** how long he has held it up, and how long it shivers before it falls (s) */ hold: number; wait: number }
 /** what stands on the hall over a column (the top line shows it), and since when it is falling, as he hollowed under it (-1: it stands) */
 export interface Standing { x: number; what: NonNullable<Stand>; fell: number }
-export interface Seed { x: number; y: number; got: boolean }
+export interface Seed { x: number; y: number; got: boolean; /** when he dug it up (s) */ at?: number }
 
 /** the moment he let go of the first stone he held up */
 export const DIG_HELD = 'dig:held';
@@ -298,7 +298,7 @@ export class DigGame {
         // at a middle: the only place he starts, turns aside, picks up
         h.x = mx; h.y = my;
         const s = this.seeds.find((q) => !q.got && q.x === mx && q.y === my);
-        if (s) { s.got = true; this.out.push('seed'); }
+        if (s) { s.got = true; s.at = this.t; this.out.push('seed'); }
         way ??= this.next;
         this.next = null;
         if (way) h.facing = way;

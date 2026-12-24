@@ -50,6 +50,7 @@ const play = ([set, whose, n, why]) => {
   const e = window.__toy.engine(), W = innerWidth, H = innerHeight, { hand76, level76Layout } = window.__hand, marks = window.__marks = [];
   level76Layout('normal'); level76Layout('easy');
   const r = { e, get p() { return e.player; }, get t() { return e.gameTime; }, get platforms() { return e.platforms; } }, H76 = hand76(r, set, whose, n);
+  window.__tries = H76.tries;
   // (the finger: on the left half, where a thumb steers at once)
   const f = { on: false, x: 0, y: 0, way: '', held: false, owned: false }, home = { x: W * 0.3, y: H * 0.68 };
   const send = (type) => window.__finger(type, Math.round(f.x), Math.round(f.y));
@@ -113,7 +114,7 @@ const shoot = async ([name, width, height]) => {
   const names = await page.evaluate((set) => { const L = window.__hand.level76Layout(set); window.__beats = L.beats.map((b) => b.x0); return L.beats.map((b) => b.name); }, easy ? 'easy' : 'normal');
   if (film) await page.evaluate(() => window.__roll());
   await page.evaluate(play, [easy ? 'easy' : 'normal', who, seed, process.argv.includes('why')]);
-  const stills = [], t0 = Date.now(), look = () => page.evaluate(() => { const e = window.__toy.engine(), P = e.pieces.find((q) => q.kind === 'picture'); return { x: Math.round(e.player.x), y: Math.round(e.player.y), hp: e.player.hp, lost: e.statHeartsLost, beat: window.__marks.length, phase: P.run?.phase ?? '', out: !!window.__out, over: e.isGameOver, cry: window.__cry, slide: (e.player.dugHold?.slide ?? 0) > 300, lump: e.pieces.filter((k) => k.kind === 'dugHall').flatMap((k) => k.hall.lies ?? []).findIndex((k) => Math.abs((k.x0 + k.x1) / 2 - e.player.x) < 70 && Math.abs(e.player.y - 40 - k.y) < 60) }; });
+  const stills = [], t0 = Date.now(), look = () => page.evaluate(() => { const e = window.__toy.engine(), P = e.pieces.find((q) => q.kind === 'picture'); return { x: Math.round(e.player.x), y: Math.round(e.player.y), hp: e.player.hp, lost: e.statHeartsLost, tries: window.__tries, beat: window.__marks.length, phase: P.run?.phase ?? '', out: !!window.__out, over: e.isGameOver, cry: window.__cry, slide: (e.player.dugHold?.slide ?? 0) > 300, lump: e.pieces.filter((k) => k.kind === 'dugHall').flatMap((k) => k.hall.lies ?? []).findIndex((k) => Math.abs((k.x0 + k.x1) / 2 - e.player.x) < 70 && Math.abs(e.player.y - 40 - k.y) < 60) }; });
   let q, was = '', still = Date.now(), beat = 0, last = 0;
   for (;;) {
     q = await look();
@@ -127,7 +128,7 @@ const shoot = async ([name, width, height]) => {
   stills.push({ t: Date.now() - t0, n: beat, b: (await page.screenshot({ type: 'jpeg', quality: 80 })).toString('base64') });
   const m = await page.evaluate(() => ({ from: window.__from, out: window.__out, marks: window.__marks, plays: window.__toy.engine().pieces.find((k) => k.kind === 'picture').runs?.length }));
   const at = (r) => ((r - m.from) / 1000).toFixed(0);
-  console.log(`${name}: ${q.out ? `AT THE DOOR after ${at(m.out)} s real, ${q.lost ?? 0} hearts lost` : `NOT AT THE DOOR: ${JSON.stringify(q)}`}; ${touches} touches; page errors ${errors.length}${errors.length ? `: ${errors.slice(0, 3).join(' | ')}` : ''}`);
+  console.log(`${name}: ${q.out ? `AT THE DOOR after ${at(m.out)} s real, ${q.lost ?? 0} hearts lost (by beat ${JSON.stringify(q.tries ?? {})})` : `NOT AT THE DOOR: ${JSON.stringify(q)}`}; ${touches} touches; page errors ${errors.length}${errors.length ? `: ${errors.slice(0, 3).join(' | ')}` : ''}`);
   m.marks.forEach((b, i) => console.log(`   ${at(b.real).padStart(4)} s  ${names[i]}`));
   if (process.argv.includes('why')) fs.writeFileSync(path.join(out, `why-${name}.txt`), (await page.evaluate(() => window.__log)).join('\n'));
   if (!q.out || errors.length) bad++;

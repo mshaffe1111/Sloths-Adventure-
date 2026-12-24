@@ -39,7 +39,7 @@ export const THREE_GAP = 900;
  */
 export function digHallLayout(_s: Setting, kind = 'dig', seed = 1, material: MaterialId = 'stone'): DirectLayout {
   if (kind === THREE) return threeDigsLayout(_s, seed, material);
-  const { spec, door, stands, cracks, finds } = DIGS[kind], g = new DigGame(spec), L = fallLayout({ door, stands, cracks, ...(finds ? { finds } : {}), shut: true, rock: spec.rows.flatMap((_, y) => (y ? [...Array(g.cols)].flatMap((_q, x) => (g.rock[g.at(x, y)] ? [{ x, y }] : [])) : [])) }, spec.rows.length - 1);
+  const { spec, door, stands, cracks, finds } = DIGS[kind], g = new DigGame(spec), seeds = g.seeds.length, L = fallLayout({ door, stands, cracks, ...(seeds ? { seeds } : {}), ...(finds ? { finds } : {}), shut: true, rock: spec.rows.flatMap((_, y) => (y ? [...Array(g.cols)].flatMap((_q, x) => (g.rock[g.at(x, y)] ? [{ x, y }] : [])) : [])) }, spec.rows.length - 1);
   return { ...L, gray: true, spawn: { x: DUG_ROW.x0 - 240, floor: DUG_ROW.y }, beats: L.beats.map((b) => ({ ...b, pictures: [{ x: DUG_ROW.x0 + BAY.w / 2, floor: DUG_ROW.y, kind, seed, material, stands }] })) };
 }
 

@@ -49,7 +49,7 @@ export function palmToyLayout(s: Setting, dials: PalmDials = PALM[s]): DirectLay
         block(a, end, base, 100),
       ],
       flags: [{ x: T.flag, floor: F - T.sill }], whole: palmRoom(a, end, F),
-      petals: [1, 2, 3].map((k) => ({ x: end - 36, floor: F - 60 - 150 * k, n: 1 })),
+      petals: [1, 2, 3].map((k) => ({ x: (b + end) / 2, floor: F - 130 - 130 * k, n: 1 })),
       faces: [{ x: a + d.finger / 2, floor: F, w: d.finger, bends: d.bends, hand: true, rise: base - F + T.up, speed: d.speed, ...palmSoon(s), shines: { from: height, to: F, out: height + 120 }, answer: { x: b + w / 2, floor: base, w: w - 4 }, groove: [{ x: a + d.finger / 2, y: F + 20 }, { x: a + d.finger / 2, y: base }] }],
       cracks: Array.from({ length: d.tiles }, (_, k) => ({ x0: b + k * d.tile + 1, x1: b + (k + 1) * d.tile - 1, y: F, lands: base })),
     }],

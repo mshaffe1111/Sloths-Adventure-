@@ -23,6 +23,8 @@ export const DUG = {
   slide: { after: 210, hold: 0.25, gain: 900, v: 460, ease: 5 },
   /** round a corner of rock: onto a wall, under a roof, up on a floor (s) */
   turn: 0.3,
+  /** pushed at a wall for this long (s) he looks down over his shoulder, his head round in `turnHead` (s) */
+  look: 1, turnHead: 0.25,
   /** on a floor, a wall this near his middle can be taken (px); in the air, this near */
   near: 40,
   reach: 34,
@@ -59,7 +61,7 @@ export interface Dug { readonly x: number; readonly y: number }
  * the hall's side, `wide`, and `high` over its floor, far over any leap. It stands so near that whoever only holds right comes to rest against it in reach of the carving, and goes in. It goes as the hall falls. A second one, at the hall's far side, stays for good: over the hall is no way past what he dug, after it either
  */
 export const SHUT = { at: 290, wide: 30, high: 720 } as const;
-export interface DugFalls { /** a wall behind the carving till it has fallen (SHUT) */ shut?: true; squares?: readonly Dug[]; rock?: readonly Dug[]; door: { c: number; r: number }; stands?: ReadonlyArray<DugStand | null>; /** so many petals lie in the rock: when it has fallen they are on his crusts and in his rooms (dugFinds.ts, ENG-W7DIG) */ finds?: number; /** a floor between two of his own tunnels is thin as the hall's floor is: he can ride it down */ cracks?: boolean }
+export interface DugFalls { /** a wall behind the carving till it has fallen (SHUT) */ shut?: true; squares?: readonly Dug[]; rock?: readonly Dug[]; door: { c: number; r: number }; stands?: ReadonlyArray<DugStand | null>; /** so many seeds lie in its picture: each one he dug up is a petal in the hall, where it lay (PictureLook.found); one he left is not there */ seeds?: number; /** so many petals lie in the rock: when it has fallen they are on his crusts and in his rooms (dugFinds.ts, ENG-W7DIG) */ finds?: number; /** a floor between two of his own tunnels is thin as the hall's floor is: he can ride it down */ cracks?: boolean }
 export type DugStand = 'petal' | 'heart';
 /** the column of the sill he steps out on */
 export const SILL = 0;
@@ -193,6 +195,7 @@ export function dugFaults(h: DugHall): string[] {
     if (f.door.r < 1 || f.door.r >= h.rows.length || f.door.c < 0 || f.door.c >= n) out.push(`the dug hall: no square at the door's ${f.door.c}, ${f.door.r}`);
     if (f.stands && f.stands.length !== n) out.push(`the dug hall: ${f.stands.length} things for ${n} bays (null for none)`);
     if ((f.finds ?? 0) < 0 || (f.finds ?? 0) > 6) out.push(`the dug hall: ${f.finds} petals in its rock: six at most`);
+    if ((f.seeds ?? 0) < 0 || (f.seeds ?? 0) > 6) out.push(`the dug hall: ${f.seeds} seeds in its picture: six at most`);
     if (f.stands?.[SILL]) out.push('the dug hall: nothing stands on the sill, he steps out there');
     if (!out.length && f.squares) { const g = fallen(h); if (g.opened) out.push(`the dug hall: its first dig leaves no road: ${g.why}`); }
   }
@@ -231,6 +234,9 @@ export interface DugHold {
   /** how fast he slides down it now (px/s), and how long down has been held on it (s) */
   slide?: number;
   down?: number;
+  /** a thumb that pushes at the wall he holds moves nothing; after DUG.look of it he looks back over his shoulder and down (s: how long it has; how far his head has turned, 0..1) */
+  press?: number;
+  look?: number;
   /** how long down has been held on under a roof by the thumb that brought him (s) */
   under?: number;
   /** a jump pressed as he turned on to it, and the way it leaned: his as soon as he holds */
@@ -332,6 +338,7 @@ export function dugStep(h: DugHall, s: DugHold, pad: DugPad, dt: number): DugPla
   const was = s.turn ? null : feet(s), at = (off: DugPlace['off'] = null): DugPlace => { const p = feet(s); return { ...p, vx: was ? (p.x - was.x) / dt : 0, vy: was ? (p.y - was.y) / dt : 0, off }; };
   if (s.turn) {
     s.slide = s.down = s.under = undefined;
+    s.press = s.look = 0;
     const q = s.turn;
     q.u = Math.min(1, q.u + dt / DUG.turn);
     const k = q.u * q.u * (3 - 2 * q.u), b = Math.sin(q.u * Math.PI);
@@ -379,6 +386,9 @@ export function dugStep(h: DugHall, s: DugHold, pad: DugPad, dt: number): DugPla
   // (steered toward the rock at its foot, where there is room under it: round it)
   if (pad.x === s.d && !pad.y) { const r = rowAt(h, s.hy + 0.01); if (!rockAt(h, c + s.d, r + 1) && !rockAt(h, c, r + 1) && topOf(h, r + 1) - s.hy < DUG.foot) pad = { ...pad, y: 1 }; }
   if (pad.y !== 1) s.slide = s.down = undefined;
+  // (holding on is always safe: a push at the wall is only a look down; the lead, 12-23)
+  s.press = pad.x === s.d && !pad.y ? (s.press ?? 0) + dt : 0;
+  s.look = pad.y ? 0 : Math.max(0, Math.min(1, (s.look ?? 0) + (s.press >= DUG.look ? dt : -dt) / DUG.turnHead));
   if (!pad.y) return at();
   const ny = s.hy + (pad.y < 0 ? -DUG.climb : slides(h, s, c, wall, dt)) * dt;
   if (pad.y < 0) {

@@ -30,6 +30,13 @@ export function wayTo(h: DugHall, start: DugNode, goal: (q: DugNode) => boolean,
   }
   return null;
 }
+/** a seed he dug up, as a petal in the hall: on the floor under the square it lay in (where a shaft of his broke that floor, further down; where what fell fills it, on top of that) */
+export function seedFind(h: DugHall, q: { x: number; y: number }): Find {
+  let r = q.y;
+  while (r > 0 && rockAt(h, q.x, r)) r--;
+  while (!rockAt(h, q.x, r + 1)) r++;
+  return { c: q.x, r };
+}
 const START: DugNode = { c: SILL, r: 0, s: 'F' };
 /** the squares of the short way from the sill to the door */
 export const shortWay = (h: DugHall): Set<string> => new Set([START, ...(wayTo(h, START, (q) => q.c === h.falls!.door.c && q.r === h.falls!.door.r, false) ?? []).map((q) => q.to)].map((q) => `${q.c},${q.r}`));

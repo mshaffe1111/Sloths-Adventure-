@@ -16,8 +16,9 @@ import { BAY, DUG, DUG_MOMENTS, SHUT, colAt, dugBlocks, dugCols, dugOver, fallen
 import { CEIL } from '../ceilingStone.ts';
 import { drawCrust } from './crustArt.ts';
 import { drawLump } from './lumpArt.ts';
+import { warmLookDown } from '../heroClips.ts';
 import { dugLumps, LUMP, lumpBox, type Lump } from '../dugLumps.ts';
-import { dugFinds, findAt, FIND_UP, waysOut, type Find } from '../dugFinds.ts';
+import { dugFinds, findAt, FIND_UP, seedFind, waysOut, type Find } from '../dugFinds.ts';
 
 /** the hall's rock is the picture's own (pictures/materials.ts) */
 const GRAY = { rock: MATERIALS.stone.ground, deep: '#6c6c75', line: MATERIALS.stone.edge, mark: 'rgba(240, 240, 243, 0.8)', worn: 'rgba(240, 240, 243, 0.2)', door: '#e8d59a' } as const;
@@ -57,6 +58,7 @@ export class DugHallPiece implements StagePiece {
   lumps: Lump[] = [];
   constructor(private readonly stage: GeneratedStage, private readonly easy: boolean, private readonly which = 0) {
     this.hall = { ...stage.dug![which] };
+    warmLookDown();
     this.his = this.hall;
     if (this.hall.falls) {
       this.mode = 'whole';
@@ -266,7 +268,11 @@ export class DugHallPiece implements StagePiece {
     this.hall.rubble = g.hall.rubble;
     this.set(g.hall.rows, g.hall.out);
     // (and what lay in the rock lies there now, on his crusts and in his rooms)
-    dugFinds(this.hall, this.finds.length).forEach((at, k) => { const q = this.finds[k]; q.at = at; Object.assign(q.it, findAt(this.hall, at), { hidden: false }); });
+    // (and each seed he dug up in his picture, where it lay)
+    const n = this.hall.falls!.finds ?? 0, up = (this.look?.found ?? []).slice(0, this.finds.length - n).map((q) => seedFind(this.hall, q));
+    const lies = (k: number, at: Find) => { const q = this.finds[k]; q.at = at; Object.assign(q.it, findAt(this.hall, at), { hidden: false }); };
+    dugFinds(this.hall, n).forEach((at, k) => lies(k, at));
+    up.forEach((at, k) => lies(n + k, at));
     this.layLumps();
     // (and the wall behind his carving goes with it)
     { const w = this.walls[0]; if (w) w.broken = true; }
