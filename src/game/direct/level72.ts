@@ -195,7 +195,8 @@ export function layout72(s: Setting, from: Start72 = 'foot'): DirectLayout {
         flags: [{ x: A.x0 + 330, floor: base }, ...first.flags, { x: A.x1 + 110, floor: yA }],
         // (the old wall ends at the sixth floor's own line, under the open sky: a hand higher it read as one more floor. ENG-W5D, 12-23)
         // (a thread of it at the foot, out of the nose; and wider with every few storeys, all the way up both walls)
-        wallWater: waters(FIRST_BANDS_72, A, behind(FIRST_WALL, 130), FIRST_SET_72),
+        // (and behind the great face it stands on, broken: to the floor's line alone the bright sky under his chin was a pale box, seen from the storey below. The lead, 12-23)
+        wallWater: waters(FIRST_BANDS_72, A, behind(FIRST_WALL, 130), FIRST_SET_72).map((w, i, l) => (i === l.length - 1 ? { ...w, crown: { x0: A.x0 - 170, x1: A.x1, h: 190, fall: 190 } } : w)),
         says: [{ x: A.x0 + 60, text: WORDS_72.bless, story: 'Pokey', band: [yA - 260, yA + 30] }],
       },
       {

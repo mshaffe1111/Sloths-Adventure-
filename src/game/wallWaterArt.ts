@@ -170,6 +170,25 @@ function wallEnd(x: number, d: 1 | -1): HTMLCanvasElement | null {
     g.strokeStyle = 'rgba(8, 14, 13, 0.3)'; g.lineWidth = 15; g.stroke(); g.strokeStyle = '#14201c'; g.lineWidth = 5; g.stroke();
   });
 }
+/** THE BROKEN CROWN over a row's top (wallWater.ts `crown`): the same strips as the wall under it, its upper line fallen in steps from both sides to the middle */
+function wallCrown(w: WallWaterRow): HTMLCanvasElement | null {
+  const c = w.crown!, wide = Math.round(c.x1 - c.x0), key = `crown${Math.round(c.x0)}:${wide}:${c.h}`, had = baked.get(key);
+  if (had) return had;
+  if (!waterPic('strip', 0)) return null;
+  return make(key, wide, c.h, (g) => {
+    // (its courses go on from the wall's: the strips count their rows from the world's own zero)
+    const foot = (((w.top % SH) + SH) % SH) - c.h;
+    for (let x = Math.floor(c.x0 / SW) * SW; x < c.x1; x += SW) for (const y of [-foot, -foot - SH]) g.drawImage(waterPic('strip', stripAt(x))!, x - c.x0, y);
+    const line: Array<[number, number]> = [];
+    for (let x = 0, k = 0; x < wide; k++) {
+      const s = 34 + 30 * hash(k * 4.7 + wide), side = Math.min(1, Math.abs((x + s / 2) / wide - 0.5) / 0.5), y = Math.max(6 + (c.h - 40) * (1 - side) ** 0.8 * 0.8 + 26 * hash(k * 2.9 + 1), c.fall ? c.h * (1 - (x + s / 2) / c.fall) : 0);
+      line.push([x, y + 4], [x + 5, y], [Math.min(wide, x + s - 6), y + 5 * (hash(k * 8.3) - 0.5)], [Math.min(wide, x + s), y + 6]); x += s;
+    }
+    const path = () => { g.beginPath(); g.moveTo(-6, line[0][1]); for (const q of line) g.lineTo(q[0], q[1]); g.lineTo(wide + 6, line[line.length - 1][1]); };
+    g.globalCompositeOperation = 'destination-out'; path(); g.lineTo(wide + 6, -6); g.lineTo(-6, -6); g.closePath(); g.fill();
+    g.globalCompositeOperation = 'source-atop'; g.lineJoin = 'round'; path(); g.strokeStyle = 'rgba(8, 14, 13, 0.3)'; g.lineWidth = 15; g.stroke(); g.strokeStyle = '#14201c'; g.lineWidth = 5; g.stroke();
+  });
+}
 /** THE SHADE UNDER A LEDGE this wide: darkest at its foot and gone below; it frays out sideways, never a straight edge, and two threads of water cross it */
 const SHADE = { h: 124, fray: 14 } as const;
 function shade(wide: number): HTMLCanvasElement | null {
@@ -195,7 +214,7 @@ const ALL = ['water0', 'water1', 'water2', 'film0', 'splash00', 'splash10', 'mis
 export function warmWallWater(rows: readonly WallWaterRow[], ledges: ReadonlyArray<readonly Platform[]> = []): void {
   if (!ALL.every((k) => baked.has(k)) && (!sheets.falls || !sheets.walls)) return;
   for (const k of ALL) waterPic(k.slice(0, -1) as Parameters<typeof waterPic>[0], Number(k.slice(-1)));
-  rows.forEach((w, i) => { channel(w); if (ends(w.stone?.[0] ?? 0)) wallEnd(w.x0 - w.stone![0], 1); if (ends(w.stone?.[1] ?? 0)) wallEnd(w.x1 + w.stone![1], -1); for (const q of ledges[i] ?? []) { const { a, b } = broken(w, q); shade(b - a); } });
+  rows.forEach((w, i) => { channel(w); if (w.crown) wallCrown(w); if (ends(w.stone?.[0] ?? 0)) wallEnd(w.x0 - w.stone![0], 1); if (ends(w.stone?.[1] ?? 0)) wallEnd(w.x1 + w.stone![1], -1); for (const q of ledges[i] ?? []) { const { a, b } = broken(w, q); shade(b - a); } });
   delete sheets.falls; delete sheets.walls;
 }
 let tended = 0;
@@ -224,6 +243,7 @@ export interface Seen { x0: number; x1: number; y0: number; y1: number }
 /** the old stone and the channel in it */
 export function drawOldWall(ctx: G, w: WallWaterRow, v: Seen): void {
   const c = channel(w), E = WALL_WATER.edge, y0 = Math.max(w.top, v.y0), y1 = Math.min(w.bottom, v.y1), [L, R] = w.stone ?? [0, 0];
+  if (w.crown && w.top > v.y0 && w.top - w.crown.h < v.y1) { const k = wallCrown(w); if (k) ctx.drawImage(k, w.crown.x0, w.top - w.crown.h, k.width, k.height + 0.5); }
   if (!c || y1 <= y0) return;
   // (the channel's own worn stone, no further than the row's stone reaches: unset, its lit edge alone)
   const l = Math.min(E, L || 40), r = Math.min(E, R || 40), wide = w.x1 - w.x0;

@@ -8,7 +8,7 @@ import type { WallThing } from './w7FaceArt.ts';
 
 /** ONE ROW: the channel (x0..x1, top down to its foot; `foot` 'pool': it lands with a splash, 'off': it runs on out of the picture), and how far the old
  *  stone reaches either side of it (px; unset 0: the level has its own wall there and the channel only its own worn edge) */
-export interface WallWaterRow { x0: number; x1: number; top: number; bottom: number; foot?: 'pool' | 'off'; stone?: readonly [number, number]; /** things set into that stone, behind everything (w7FaceArt.ts): its middle x, its foot y (roots and a column: the middle), how wide */ set?: readonly WallSet[] }
+export interface WallWaterRow { x0: number; x1: number; top: number; bottom: number; foot?: 'pool' | 'off'; stone?: readonly [number, number]; /** things set into that stone, behind everything (w7FaceArt.ts): its middle x, its foot y (roots and a column: the middle), how wide */ set?: readonly WallSet[]; /** the old stone stands on over its top from x0 to x1, a broken wall: so high at its two sides, lower between (px). No water in it. `fall`: over so many px at its left end it comes down to nothing, where no post hides its side */ crown?: { x0: number; x1: number; h: number; fall?: number } }
 export interface WallSet { n: WallThing; look: 0 | 1; x: number; y: number; w: number; flip?: true }
 
 export const WALL_WATER = {
@@ -35,6 +35,7 @@ export function wallWaterFaults(w: WallWaterRow, world: { width: number; height:
   if (!(w.bottom - w.top >= wide * WALL_WATER.tall)) out.push(`${at}: ${w.bottom - w.top} px tall: it is a tall and narrow thing`);
   if (w.x0 < 0 || w.x1 > world.width || w.top < 0 || w.bottom > world.height) out.push(`${at}: outside the world`);
   for (const q of w.set ?? []) if (q.x - q.w / 2 < w.x0 - (w.stone?.[0] ?? 0) || q.x + q.w / 2 > w.x1 + (w.stone?.[1] ?? 0) || q.y > w.bottom || q.y < w.top) out.push(`${at}: the ${q.n} at x ${q.x}, y ${q.y} is not in its stone`);
+  if (w.crown && !(w.crown.x1 - w.crown.x0 >= 200 && w.crown.x1 - w.crown.x0 <= 700 && w.crown.h >= 60 && w.crown.h <= 260 && w.top - w.crown.h > 0)) out.push(`${at}: a crown ${w.crown.x1 - w.crown.x0} wide and ${w.crown.h} high`);
   if (w.stone?.some((s) => s < 0)) out.push(`${at}: stone of ${w.stone.join(' and ')} px`);
   return out;
 }
