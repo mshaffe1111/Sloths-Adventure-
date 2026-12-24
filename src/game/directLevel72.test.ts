@@ -7,6 +7,7 @@ import { off72, stonePlaces } from '../../tools/difficulty/off72.ts';
 import type { ClimbStonesPiece } from './pieces/climbStonesPiece.ts';
 import { FIRST_SET_72, FIRST_WALL, FLAG_72, flight72, GROUND_72, layout72, places72, SECOND_SET_72, SECOND_WALL, SILLS_72, STARTS_72, WALL_72, WALL_TOY_72, WORDS_72, type Storey, type WallAt } from './direct/level72.ts';
 import { STONE } from './climbStones.ts';
+import { CLIMB_CLEAR } from './vineTop.ts';
 import { NOSE } from './sneeze.ts';
 import { endFace } from './groundPaint.ts';
 import { layDirect } from './direct/lay.ts';
@@ -79,7 +80,7 @@ test('outside: six sills; Easy has them wider and nearer; under them the garden,
     const P = places72(s), L = layout72(s), out = L.beats.find((b) => b.name === 'outside')!;
     assert.equal(P.sills.length, 6);
     assert.ok(out.floors!.some((f) => f.x0 === P.out - 40 && f.x1 === P.inB && f.y === P.yA + GROUND_72.garden && f.thin === undefined), 'the garden lies under all of it');
-    assert.ok(out.climbs!.some((c) => c.x === P.inB && c.top === P.yA && c.bottom >= P.yA + GROUND_72.garden - 60), 'a vine up to the second wall, at the very corner of it: elsewhere it is drawn with a pale flat pillar behind it');
+    assert.ok(out.climbs!.some((c) => c.x === P.inB - CLIMB_CLEAR && c.top === P.yA && c.bottom >= P.yA + GROUND_72.garden - 60), 'a vine up to the second wall, clear in front of its very corner: on the face he climbs inside the wood');
   }
 });
 

@@ -7,4 +7,5 @@
 - A line of light that crosses open air gets the pale rest of an old wall behind it.
 - No wall stone, gate or door carries a crack: in World 7 a crack gives.
 - `in-7-1.jpg`: 7-1 with the gray switched off, both ways up.
-- Still gray in 7-1: the great voice's word plate ("MIND"), which every level of World 7 has.
+- Nothing gray is left in 7-1 (`far.py`: the face asleep in its tree and the window over the chairs, cut from paint we own; `src/game/pieces/afarPiece.ts`). The great voice's word plate is `word` in `hall.py`, one for all of World 7.
+- `hall.py` is 7-5's hall (`src/game/hallStone.ts`, `src/assets/w7/hall75.webp`); `rows.py` writes the catalog rows.

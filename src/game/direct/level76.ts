@@ -1,5 +1,5 @@
 /**
- * 7-6 "FALLING FLOORS" IN GRAY (DIRECT-58; Matt's pick: Dig Dug). He digs in a carving, steps out, and the hall falls where he dug. The plan: DIRECT-52's
+ * 7-6 "FALLING FLOORS" (painted 12-24, ENG-W6MUD: digPaint.ts, dugPaint.ts; laid by DIRECT-58; Matt's pick: Dig Dug). He digs in a carving, steps out, and the hall falls where he dug. The plan: DIRECT-52's
  * (reference/qa-reports/DIRECT-76/PLAN.md on t-direct-52), as the lead ruled it on 12-23. Not in World 7's list yet: `window.__play('7-56')` or `?fixture=level76`, DEV only.
  *
  *   1 an empty hall: nothing gives, nothing answers, nobody     2 FLAG, the first dig, HALL 1: down, by hand
@@ -131,5 +131,5 @@ export function level76Layout(s: Setting): DirectLayout {
   }
   marks.width = x;
   MARKS_76[s] = marks;
-  return { width: x, height, spawn: { x: T.spawn, floor: T.top }, exit: { x: x - P.beyond, floor: up }, gray: true, fall: 'heart', beats };
+  return { width: x, height, spawn: { x: T.spawn, floor: T.top }, exit: { x: x - P.beyond, floor: up }, fall: 'heart', beats };
 }

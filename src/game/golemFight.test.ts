@@ -311,11 +311,13 @@ test('in the engine: the third place lit, and within a breath the giant laughs a
   g.it.awake = 1;
   g.it.todo.push({ k: 'punch', x: H.mid(4), y: R.floor + U.deep, f: 1, t: g.it.t - 2, at: g.it.t + DT });
   const ha: Array<[number, number]> = [], was = sound.stoneSays; sound.stoneSays = (say, beat = 0) => { if (say === 'ha') ha.push([beat, g.it.t]); };
+  let sighed = 0; const sigh = sound.playStoneSigh; sound.playStoneSigh = () => { sighed++; };
   let done = -1, held = -1;
   for (let i = 0; i < 300 && g.fight.part !== 'three'; i++) { r.frame({}); if (done < 0 && g.fight.part === 'after') done = g.it.t; if (held < 0 && g.stops()) held = g.it.t; }
   assert.ok(done > 0 && held - done < SAID.breath, `lit at ${done}, by the hand at ${held}`);
   assert.ok(g.told.some((q) => q.what === 'he laughs'));
-  sound.stoneSays = was;
+  sound.stoneSays = was; sound.playStoneSigh = sigh;
+  assert.equal(sighed, 0, 'he does not sigh and laugh at once (heard on the page, 12-24)');
   assert.deepEqual(ha.map(([n]) => n), [0, 1, 2, 3, 4, 5], 'and he is heard laughing, every beat once');
   for (let i = 1; i < ha.length; i++) assert.ok(Math.abs(ha[i][1] - ha[i - 1][1] - (2 * Math.PI) / 15) < DT + 1e-6, 'on every second bob of his face');
   assert.deepEqual([g.fight.part, H.whole.every(Boolean)], ['three', true]);
