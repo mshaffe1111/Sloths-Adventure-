@@ -319,6 +319,13 @@ export const SFX: Record<string, Fx> = {
     noise(core, { t: t + 0.02, type: 'bandpass', f0: f * 2, q: 6, peak: 0.03 + 0.008 * i, dec: 0.16, attack: 0.03, dst: d });
   },
 
+  /** a step on the road he walks asleep (sleepWalk.ts): one soft note (`arg`: its semitones over middle C) */
+  roadStep(core, _k, arg = 0) {
+    const t = core.ctx.currentTime, d = out(core, 0.7), f = 261.6 * 2 ** (arg / 12);
+    tone(core, { t, f0: f, dec: 0.8, attack: 0.012, peak: 0.13, dst: d });
+    tone(core, { t, f0: f * 2, dec: 0.4, attack: 0.012, peak: 0.04, dst: d });
+  },
+
   /** a stone with a face hears him (pieces/facePiece.ts): one low note from inside the stone, at once, with a knock of grit on its front */
   stoneHears(core) {
     const t = core.ctx.currentTime, d = out(core, 0.8);
@@ -354,6 +361,13 @@ export const SFX: Record<string, Fx> = {
       v.connect(f); f.connect(g); g.connect(d);
     }
     os.start(a); os.stop(end);
+  },
+  /** [ENG-W6HERD] one word out of a very great stone (pieces/rollerPiece.ts, the arms): far down, it swells, opens and is shut off */
+  stoneWord(core) {
+    const t = core.ctx.currentTime, d = out(core, 0.85);
+    for (const [r, peak, dec] of [[1, 0.42, 1.1], [2, 0.26, 0.9], [3, 0.16, 0.7], [5.02, 0.05, 0.5]] as const) tone(core, { t, f0: 58 * r, f1: 49 * r, sweep: 0.9, attack: 0.16, dec, peak, dst: d });
+    noise(core, { t: t + 0.05, type: 'bandpass', f0: 240, f1: 460, q: 2.2, peak: 0.12, attack: 0.18, dec: 0.5, dst: d, pink: true });
+    noise(core, { t: t + 0.78, type: 'lowpass', f0: 700, peak: 0.14, dec: 0.06, dst: d, pink: true });
   },
   /** [ENG-W6HERD] a small stone lies down for good (pieces/rollerPiece.ts): one long breath out through its nose, falling, `arg` tenths of a second */
   stoneSighs(core, _k, arg = 19) {

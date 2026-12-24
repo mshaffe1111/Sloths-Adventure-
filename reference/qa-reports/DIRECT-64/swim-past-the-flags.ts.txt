@@ -1,0 +1,7 @@
+import '../src/game/headlessDom.ts';
+import { RealPlay } from '../src/game/realPlay.ts';
+import { mudOpen } from '../src/game/softMud.ts';
+const B = 1560;
+for (const deep of [0, 230]) { const S = new RealPlay('6-4', 1), e = S.e as any; S.useRealInput(); e.moments.push(mudOpen('sea')); S.stand(15000, B - 247); for (let i = 0; i < 240; i++) S.frame({}); S.safe = true; const out: string[] = [];
+  for (const [i, x] of [14660, 13310, 11180, 9540, 7285, 5930, 3960].entries()) { S.fly(x + 260, B - (deep ? 694 - deep : 700), 0, 0, 0); for (let k = 0; k < 60 && S.p.x > x - 160; k++) S.frame({ left: true, down: deep > 0 && S.p.y < B - 694 + deep }); out.push(`${x}: ${Math.round(B - S.p.y)} up, ${e.checkpoint ? Math.round(e.checkpoint.x) : 'none'}`); }
+  console.log(deep ? 'deep' : 'at the top', '|', out.join(' | ')); }

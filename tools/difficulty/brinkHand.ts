@@ -9,7 +9,8 @@ import '../../src/game/headlessDom.ts';
 import { pathToFileURL } from 'node:url';
 import { DT, type Pad, type RealPlay } from '../../src/game/realPlay.ts';
 import { chairToy } from '../../src/game/direct/chairsToy.ts';
-import { BRINK_ROOMS, BRINK_TOY, brinkRooms, type BrinkRoom } from '../../src/game/direct/brinkHarness.ts';
+import { BRINK_ROOMS, BRINK_TOY, brinkRooms } from '../../src/game/direct/brinkHarness.ts';
+import type { BrinkRoom } from '../../src/game/direct/brinkLay.ts';
 import type { Way77 } from '../../src/game/direct/rooms77.ts';
 import type { RollerPiece } from '../../src/game/pieces/rollerPiece.ts';
 import { cellAt, lies } from '../../src/game/roller.ts';
@@ -18,16 +19,18 @@ import { HANDS, HABITS, type Who } from './hand.ts';
 
 type Setting = 'normal' | 'easy';
 const F = 1000;
-export interface BrinkPlay { done: boolean; seconds: number; laughs: number; rows: number; /** frames he was inside a stone */ inStone: number; /** what he did, and where it stopped */ log: string[] }
-export function playBrink(room: BrinkRoom & { way?: readonly Way77[] }, setting: Setting, who: Who, seed: number, wrong = 0, eye?: (sim: RealPlay, w: RollerPiece) => void): BrinkPlay {
+export interface BrinkPlay { done: boolean; seconds: number; laughs: number; rows: number; /** frames he was inside a stone */ inStone: number; /** how often he landed in a hole */ holes: number; /** what he did, and where it stopped */ log: string[] }
+export function playBrink(room: BrinkRoom & { way?: readonly Way77[] }, setting: Setting, who: Who, seed: number, wrong = 0, eye?: (sim: RealPlay, w: RollerPiece) => void, held = false): BrinkPlay {
   const sim = chairToy(BRINK_TOY, () => brinkRooms([room]), setting), piece = (sim.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'roller') as unknown as RollerPiece;
   const E = piece.rows[0].edges!, X = E.bounds[0], H = HANDS[who], t0 = sim.t, log: string[] = [], p = sim.p;
+  let holes = 0, inHole = false;
   let r = seed * 7919 + 13, slip = 0, inStone = 0;
   const rnd = () => (r = (Math.imul(r, 1664525) + 1013904223) >>> 0) / 4294967296, out = () => sim.t - t0 > (wrong ? 900 : 240);
   const frame = (pad: Pad) => {
     if (slip <= 0 && rnd() < DT * H.late * 0.25) slip = 0.08 + rnd() * 0.4;
     if (slip > 0) { slip -= DT; if (p.grounded) pad = {}; }
     sim.frame(pad); eye?.(sim, piece);
+    const low = p.grounded && p.y > F + 40; if (low && !inHole) holes++; if (p.grounded) inHole = low;
     for (const q of piece.stones) if (!q.plat!.broken && q.plat!.height >= 50 && p.y > q.r.y + 8 && p.y - 40 < q.r.y + q.s.size && p.x + 19 > q.plat!.x + 6 && p.x - 19 < q.plat!.x + q.s.size - 6) inStone++;
   };
   const until = (pad: () => Pad, done: () => boolean, s = 12) => { for (const end = sim.t + s; sim.t < end && !done() && !out(); ) frame(pad()); return done(); };
@@ -64,6 +67,8 @@ export function playBrink(room: BrinkRoom & { way?: readonly Way77[] }, setting:
         until(() => steer(to), land, 2);
       } else {
         if (step.how === 'hop') { if (Math.abs(step.to.x - a.x) > 80) until(() => side(d), () => (p.x - X - a.x) * d > 24, 2); else until(() => steer(X + a.x), () => Math.abs(p.x - X - a.x) < 22, 2); const end = sim.t + 0.3; frame({ ...side(d), press: true, jump: true }); until(() => ({ ...steer(to), ...(sim.t < end ? { jump: true } : {}) }), () => p.grounded, 1.6); }
+        // (`held`: his thumb stays down till he has landed, as a child's does)
+        if (held && step.how === 'drop' && step.to.up < a.up - 90) { const y0 = p.y; until(() => side(d), () => p.y > y0 + 6, 2); until(() => side(d), () => p.grounded, 2); }
         until(() => steer(to), land, 1.6);
       }
       wait(0.05);
@@ -82,7 +87,7 @@ export function playBrink(room: BrinkRoom & { way?: readonly Way77[] }, setting:
       // (nothing left but the last push home)
       const home = was.some((_, i) => [1, -1].some((d) => pushed(room, was, i, d)?.won));
       if (!home) log.push(`WRONG nothing he can push, ${lies(E, piece.stones)}, he at ${a.x},${a.up}`);
-      return { done: home, seconds: sim.t - t0, laughs: piece.log.filter((e) => e.what === 'laugh').length, rows: n, inStone, log };
+      return { done: home, seconds: sim.t - t0, laughs: piece.log.filter((e) => e.what === 'laugh').length, rows: n, inStone, holes, log };
     }
     const k = can[Math.floor(rnd() * can.length)], q = piece.stones[k.i], x0 = q.r.x, want = k.next.undone ? was : k.next.stones, laughed = piece.log.filter((e) => e.what === 'laugh').length;
     const came = go(k.b.x, k.b.up, was[k.i].mid - k.d * (q.s.size / 2 + 30));
@@ -98,8 +103,17 @@ export function playBrink(room: BrinkRoom & { way?: readonly Way77[] }, setting:
     if (piece.log.filter((e) => e.what === 'laugh').length - laughed !== (k.next.undone ? 1 : 0)) { log.push(`WRONG ${say}: it laughed ${piece.log.filter((e) => e.what === 'laugh').length - laughed} times`); break; }
     log.push(say);
   }
-  if (wrong) return { done: !log.some((l) => l.startsWith('WRONG')), seconds: sim.t - t0, laughs: piece.log.filter((e) => e.what === 'laugh').length, rows: wrong, inStone, log };
-  for (const w of room.way ?? []) {
+  if (wrong) return { done: !log.some((l) => l.startsWith('WRONG')), seconds: sim.t - t0, laughs: piece.log.filter((e) => e.what === 'laugh').length, rows: wrong, inStone, holes, log };
+  // (his thumb held, he shoves one in passing now and then: he looks again, and does what is next from there)
+  const table = held && room.next;
+  for (let n = 0; table && n < 20 && !home() && !out(); n++) {
+    const key = lies(E, piece.stones), next = table[key]; if (!next) { until(() => ({}), still, 9); if (lies(E, piece.stones) === key && !home()) { log.push(`nothing is next from ${key}`); break; } continue; }
+    const q = piece.stones.find((z) => lies(E, [z]) === next[0])!, [mid, up] = at(q), d = next[1];
+    if (!go(mid - d * 80, up, mid - d * (q.s.size / 2 + 30))) { until(() => ({}), still, 9); continue; }
+    see(); if (lies(E, piece.stones) !== key) continue;
+    until(() => side(d), () => (q.r.x + q.s.size / 2 - X - mid) * d > 48 || q.r.phase === 'tip' || q.r.phase === 'fall' || q.r.phase === 'in', 9); until(() => ({}), still, 12); log.push(`${next[0]} ${d > 0 ? 'right' : 'left'} -> ${lies(E, piece.stones)} ${(sim.t - t0).toFixed(0)} s`);
+  }
+  for (const w of table ? [] : room.way ?? []) {
     const q = piece.stones.find((z) => at(z)[0] === w.mid && at(z)[1] === w.up && !!z.s.little === (w.stone === 'little'));
     if (!q) { log.push(`no ${w.stone} one at ${w.mid},${w.up}`); break; }
     let ok = false;
@@ -122,7 +136,7 @@ export function playBrink(room: BrinkRoom & { way?: readonly Way77[] }, setting:
   }
   const open = until(() => ({}), () => piece.ways[0].k >= 1, 4), done = open && go(room.w + 40, room.out);
   if (open && !done) log.push(`the way is open and he is not out of it (${Math.round(p.x - X)},${Math.round(F - p.y)})`);
-  return { done, seconds: sim.t - t0, laughs: piece.log.filter((e) => e.what === 'laugh').length, rows: piece.log.filter((e) => e.what === 'lean').length, inStone, log };
+  return { done, seconds: sim.t - t0, laughs: piece.log.filter((e) => e.what === 'laugh').length, rows: piece.log.filter((e) => e.what === 'lean').length, inStone, holes, log };
 }
 async function main() {
   const i = process.argv.indexOf('--n'), n = i > 0 ? Number(process.argv[i + 1]) : 10, say = process.argv.includes('--say'); let bad = 0, all = 0;
@@ -131,6 +145,13 @@ async function main() {
     all += n; bad += n - ok.length;
     console.log(`room ${room.n.padEnd(5)} ${s.padEnd(6)} ${who.padEnd(8)} out ${ok.length} of ${n}; ${mean((q) => q.seconds)} s; laughs ${mean((q) => q.laughs)}; in a stone ${plays.reduce((x, q) => x + q.inStone, 0)} frames`);
     const fail = plays.find((q) => !q.done); if (fail) console.log(`    ${fail.log.join('\n    ')}`); else if (say) console.log(`    ${plays[0].log.join('\n    ')}`);
+  }
+  // (a child's thumb stays down till he has landed: what that costs, the holes above all)
+  if (!process.argv.includes('--wrong')) for (const room of BRINK_ROOMS) if (!room.slope) {
+    const both = [false, true].map((held) => Array.from({ length: n }, (_, k) => playBrink(room, 'normal', 'child', k + 1, 0, undefined, held))), m = (v: BrinkPlay[], f: (q: BrinkPlay) => number) => (v.reduce((x, q) => x + f(q), 0) / v.length).toFixed(1);
+    all += n; bad += both[1].filter((q) => !q.done).length;
+    console.log(`room ${room.n.padEnd(5)} normal child, his thumb held through every drop: out ${both[1].filter((q) => q.done).length} of ${n}; ${m(both[1], (q) => q.seconds)} s (${m(both[0], (q) => q.seconds)}); lands in a hole ${m(both[1], (q) => q.holes)} times (${m(both[0], (q) => q.holes)})`);
+    const f = both[1].find((q) => !q.done); if (f) console.log(`    ${f.log.slice(-4).join('\n    ')}`);
   }
   for (const room of BRINK_ROOMS) if (!room.slope) for (const s of ['normal', 'easy'] as const) {
     const plays = Array.from({ length: n }, (_, k) => playBrink(room, s, (['sure', 'ordinary', 'child'] as const)[k % 3], k + 1, 12)), ok = plays.filter((q) => q.done);

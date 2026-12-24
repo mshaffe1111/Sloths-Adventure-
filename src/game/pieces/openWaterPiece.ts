@@ -10,12 +10,13 @@ import { sound } from '../audio.ts';
 import { drawOpenSwim, swimAtlasReady } from '../heroSwim.ts';
 import { drawHeroSloth } from '../vectorArt.ts';
 import { GRAY_ANKLE, GRAY_HOLD, GRAY_UNDER, graySwum, MUD, mudStart, mudStep, OPEN_FEEL, poolOf, swimView, type OpenWaterRow } from '../openWater.ts';
+import { MOVED } from '../ringsUp.ts';
 import { drawFx } from '../bossFx.ts';
 import { skyHour } from '../skyHours.ts';
-import { bodyPast, bodyUnder, drawBankToes, drawClearBed, drawClearBody, drawClearEnds, drawSand, sandPast, drawClearFront, drawClearBehind, drawGray, drawCones, drawDeep, drawGrayBody, drawMud, drawMudEnds, drawMudLaps, warmMudLap, drawPatchTop, snapWater, letMirrorGo, warmRow, warmTails, stamp, warmOpenWater, WATER_FRAMES, type Bed, type LampOn, type Stand } from '../openWaterArt.ts';
+import { dropTails, murkTop, MURK_ROWS, warmMurkEnds, type Face, type MurkFaces, FACE_ROWS, FACE_STEP, SAND_UP, bodyPast, bodyUnder, drawBankToes, drawClearBed, drawClearBody, drawClearEnds, drawSand, sandPast, drawClearFront, drawClearBehind, drawGray, drawCones, drawDeep, drawGrayBody, drawMud, drawMudBehind, drawMudLaps, warmMudLap, drawPatchTop, snapWater, letMirrorGo, warmRow, warmTails, stamp, warmOpenWater, WATER_FRAMES, type Bed, type LampOn, type Stand, UNDER_BED, drawUnderDeep, drawClearSteps } from '../openWaterArt.ts';
 import type { WaterCover } from '../protoArt.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
-import { bankOpen, groundBanks, protoArtReady } from '../protoArt.ts';
+import { bankOpen, bankSoil, groundBanks, groundCeilings, protoArtReady } from '../protoArt.ts';
 import { depthAt, SWIM, type CalmPool } from '../swim.ts';
 import type { Platform, PlayerState } from '../types.ts';
 import type { VeilLight } from '../lightField.ts';
@@ -43,6 +44,10 @@ interface Fish { row: number; kind: number; hx: number; hy: number; x: number; y
 
 /** a lit stretch of gray water at its top (patches) */
 interface Patch { a: number; b: number }
+
+/** what hangs over a water (px): it begins to be drawn up at the first depth and is gone at the second; `edge`: how far from the water's end it hangs whole again; `seen`: how much of the water shows before it counts */
+export const HANG_LIFT = { depth: [120, 200], edge: 220, seen: 80 } as const;
+const part = (v: number, of: number): number => Math.max(0, Math.min(1, v / of));
 
 /** where a piece holds a light: its middle, how far open; `later`: the same, s from now (unset: as it is now) */
 export interface Driven { x?: number; k?: number; later?: (s: number) => { x?: number; k?: number } }
@@ -98,6 +103,7 @@ export class OpenWaterPiece implements StagePiece {
   private tilt = 0;
 
   constructor(stage: GeneratedStage, private readonly easy = false) {
+    dropTails();
     this.rows = stage.openWater!;
     this.swims = this.rows.map((r) => swimsGray(r, this.rows));
     this.lit = this.rows.map((r) => (r.lights ?? []).map((l) => lightNow(l, 0, this.easy)));
@@ -140,7 +146,7 @@ export class OpenWaterPiece implements StagePiece {
   private bake() {
     if (this.swims.some(Boolean)) warmLight();
     warmOpenWater(this.rows.some((r) => r.kind === 'gray' || r.mud));
-    this.rows.forEach((r, i) => { if (r.mud) warmMudLap(r); if (this.swims[i]) warmRow(r, { l: !this.joins(r, r.x0), r: !this.joins(r, r.x1) }); });
+    this.rows.forEach((r, i) => { if (r.mud) warmMudLap(r, this.beds[i]); if (this.swims[i]) warmRow(r, { l: !this.joins(r, r.x0), r: !this.joins(r, r.x1) }); });
   }
   /** under the title card, its strips in: the gray's pictures made again with the trees in them, never in play (its first gray cost a slow phone a quarter of a second as he came to it; REL-51) */
   settle() {
@@ -158,8 +164,17 @@ export class OpenWaterPiece implements StagePiece {
     if (this.fitted || !protoArtReady()) return;
     this.fitted = true;
     this.rows.forEach((r, i) => { fitBeds(r, this.beds[i], this.platforms); warmTails(this.beds[i]); });
+    const banks = groundBanks(this.platforms), cs = groundCeilings(this.platforms, banks);
+    this.rows.forEach((r, i) => {
+      if (!this.swims[i]) return;
+      const at = (x: number, dir: 1 | -1) => faceAt(x, dir, r.bed, murkTop(r), MURK_ROWS, banks, () => cs), l = this.joins(r, r.x0) ? undefined : at(r.x0, -1), q = this.joins(r, r.x1) ? undefined : at(r.x1, 1);
+      this.murkFaces[i] = { ...(l ? { l } : {}), ...(q ? { r: q } : {}) };
+      warmMurkEnds(r, this.murkFaces[i]);
+    });
   }
 
+  /** the banks' painted faces at each lit gray's two ends */
+  private readonly murkFaces: MurkFaces[] = [];
   /** each clear water's fish, where they live */
   private school() {
     this.fish.length = 0;
@@ -322,11 +337,23 @@ export class OpenWaterPiece implements StagePiece {
     for (const p of this.platforms) if (p.height >= 90 && x >= p.x && x <= p.x + p.width && p.y < y) y = p.y;
     return y;
   }
+  /** how far what hangs into the view's top at x is drawn up out of it, 0..1: nothing hangs over deep open water (life.ts setHangLift; ENG-LIGHT).
+   *  It goes with the place and the water's height alone, so a tide coming in draws it up slowly; `half`: how far it reaches to its sides, `foot`: the view's bottom (world y) */
+  hangLift(x: number, half: number, foot: number): number {
+    let up = 0;
+    for (const r of this.rows) {
+      const deep = part(r.bed - r.y - HANG_LIFT.depth[0], HANG_LIFT.depth[1] - HANG_LIFT.depth[0]);
+      if (deep > 0) up = Math.max(up, deep * part(foot - r.y, HANG_LIFT.seen) * (1 - part(Math.max(r.x0 - x, x - r.x1) - half, HANG_LIFT.edge)));
+    }
+    return up;
+  }
   /** he is on his feet in clear water too shallow to swim */
   wading(p: Pick<PlayerState, 'x' | 'y' | 'grounded'>): CalmPool | undefined {
     const w = p.grounded ? this.pool(p.x) : undefined;
     return w && p.y > w.surfaceY + 4 && p.y < w.surfaceY + SWIM.minDepth ? w : undefined;
   }
+  /** where he was put back, till he moves from there */
+  private spared = NaN;
   front(i: number): number | undefined {
     return Number.isNaN(this.mudAt[i]) ? undefined : this.mudAt[i];
   }
@@ -376,8 +403,11 @@ export class OpenWaterPiece implements StagePiece {
     } else this.tn = 0;
     this.swum = open && Math.abs(p.vx) > SCHOOL.from ? this.swum + dt : wet ? this.swum : 0;
     // the mud starts as he passes its point
+    // (put back, he may stand there as long as he likes: it does not come till he has moved. It came on under a deck he waited on and filled the picture, and his next leap cost him
+    //  another heart: 6-4, READ-2. As the V and what comes up through rings do, ringsUp.ts MOVED)
+    if (!Number.isNaN(this.spared) && (Math.abs(p.x - this.spared) > MOVED || !!p.swim || (!p.grounded && p.vy < 0 && p.invincibleTimer <= 0))) this.spared = NaN;
     this.rows.forEach((r, i) => {
-      if (!r.mud) return;
+      if (!r.mud || !Number.isNaN(this.spared)) return;
       if (!Number.isNaN(this.mudAt[i])) { this.mudAt[i] = mudStep(r, this.mudAt[i], p.x, dt, host.easy); return; }
       if (p.x <= r.x0 || p.x >= r.x1) return;
       if (r.mud.from === 'left' ? p.x < r.mud.at : p.x > r.mud.at) return;
@@ -502,8 +532,9 @@ export class OpenWaterPiece implements StagePiece {
   }
 
   /** the mud is gone and the fish are home: the water he met */
-  respawn() {
+  respawn(host?: PieceHost) {
     this.mudAt.fill(NaN);
+    this.spared = host ? host.player.x : NaN;
     this.school();
     this.lightT = this.darkT = this.ankleT = 0;
     this.wet = false;
@@ -547,8 +578,10 @@ export class OpenWaterPiece implements StagePiece {
   covers(host: PieceHost, out: WaterCover[]) {
     const v = this.view(host);
     this.rows.forEach((r, i) => {
-      if (this.swims[i] || r.x1 < v.x0 || r.x0 > v.x1 || r.y > v.y1 || r.bed + 60 < v.y0) return; // (one whose bed is over the view is not drawn: drawRows)
-      out.push({ x0: r.x0 - bodyPast(r), x1: r.x1 + bodyPast(r), top: r.y + 2, foot: r.kind === 'gray' ? Infinity : r.y + Math.min(r.bed + bodyUnder(r) - r.y, WATER_FRAMES.clearBody.h) });
+      if (r.x1 < v.x0 || r.x0 > v.x1 || r.y > v.y1 || r.bed + 60 < v.y0) return; // (one whose bed is over the view is not drawn: drawRows)
+      // (a gray that lights open is solid too, gray, lit water and murk together, from end to end of it; in under its banks the plain gray goes on, but never where clear water meets it)
+      if (this.swims[i]) out.push({ x0: r.x0 - (this.joins(r, r.x0) ? 0 : bodyPast(r)), x1: r.x1 + (this.joins(r, r.x1) ? 0 : bodyPast(r)), top: r.y + 2, foot: r.bed + UNDER_BED });
+      else out.push({ x0: r.x0 - bodyPast(r), x1: r.x1 + bodyPast(r), top: r.y + 2, foot: r.kind === 'gray' ? Infinity : r.y + Math.min(r.bed + bodyUnder(r) - r.y, WATER_FRAMES.clearBody.h) });
     });
   }
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
@@ -569,13 +602,15 @@ export class OpenWaterPiece implements StagePiece {
       }
       const front = this.front(i), left = r.mud?.from === 'left';
       if (layer === 'under') {
-        if (r.kind === 'clear') { drawClearBody(ctx, r, v); if (!this.late.has(i)) { if (!r.trough) drawClearEnds(ctx, r, this.beds[i], t, v, { l: !this.meets(r, r.x0), r: !this.meets(r, r.x1) }); drawClearBehind(ctx, r, this.stands[i], t, v); } if (front !== undefined) drawMudEnds(ctx, r, front, left ? 1 : -1, v); }
+        if (r.kind === 'clear') { drawClearBody(ctx, r, v); if (!this.late.has(i)) { if (!r.trough) drawClearEnds(ctx, r, this.beds[i], t, v, { l: !this.meets(r, r.x0), r: !this.meets(r, r.x1) }); drawClearBehind(ctx, r, this.stands[i], t, v); if (!r.trough) drawClearSteps(ctx, r, this.beds[i], v); } if (front !== undefined && !this.late.has(i)) drawMudBehind(ctx, r, front, left ? 1 : -1, t, v, this.beds[i], this.stands[i]); }
         if (r.kind === 'gray') {
           if (!this.swims[i]) drawGrayBody(ctx, r, v, r.x0, r.x1);
           else {
             // (behind the banks' faces at each end: the gray, and what of a light's water reaches in there; the rest over its bed, next layer)
             // (never where clear water meets it: that end is the clear water's own)
             const on = this.lamps(i, v);
+            // (and behind the ground's first blades, down to where its soil is whole: nothing of the backdrop is under this water either, covers)
+            drawUnderDeep(ctx, r, v, r.x0 - (this.joins(r, r.x0) ? 0 : bodyPast(r)), r.x1 + (this.joins(r, r.x1) ? 0 : bodyPast(r)));
             if (!this.joins(r, r.x0)) { drawGrayBody(ctx, r, v, r.x0, r.x0 + 1); drawCones(ctx, r, on, v, r.x0 - 70, r.x0); }
             if (!this.joins(r, r.x1)) { drawGrayBody(ctx, r, v, r.x1 - 1, r.x1); drawCones(ctx, r, on, v, r.x1, r.x1 + 70); }
           }
@@ -609,7 +644,7 @@ export class OpenWaterPiece implements StagePiece {
         drawClearFront(ctx, r, this.beds[i], t, v, this.stands[i]);
         const past = front === undefined ? undefined : sandPast(r, front, left);
         drawSand(ctx, r, this.bedsSeen(i), t, v, undefined, past);
-        if (front !== undefined) { drawMud(ctx, r, front, left ? 1 : -1, t, v); drawMudLaps(ctx, r, past!, v); }
+        if (front !== undefined) { drawMud(ctx, r, front, left ? 1 : -1, t, v, this.beds[i], this.stands[i]); drawMudLaps(ctx, r, past!, v, this.beds[i]); }
         drawBankToes(ctx, this.beds[i], v);
       }
     }
@@ -672,7 +707,7 @@ export class OpenWaterPiece implements StagePiece {
     // (soft pictures near their own size: plain smoothing looks the same, at two thirds of the time)
     const q = ctx.imageSmoothingQuality;
     ctx.imageSmoothingQuality = 'low';
-    drawDeep(ctx, r, this.beds[i], on, t, v, { l: !this.joins(r, r.x0), r: !this.joins(r, r.x1) });
+    drawDeep(ctx, r, this.beds[i], on, t, v, { l: !this.joins(r, r.x0), r: !this.joins(r, r.x1) }, this.murkFaces[i]);
     drawCones(ctx, r, on, v, r.x0, r.x1);
     ctx.imageSmoothingQuality = q;
     r.lights?.forEach((l, k) => {
@@ -846,6 +881,47 @@ export function fitBeds(r: OpenWaterRow, all: Bed[], platforms: readonly Platfor
     if (b.y !== a.y) { const m = (end + b.w0) / 2, w = WATER_FRAMES.sandUnder.w; a.x1 = m + w; b.x0 = m - w; continue; }
     a.x1 = b.x0 = b.w0;
     a.endR = b.endL = undefined;
+  }
+  faces(laid, all, banks, platforms, r.kind === 'gray');
+}
+
+/** where the paint of the banks that stand over a bed at y `bed` begins, the way in (`dir`) past x `from`: `rows` rows from `top` down (openWaterArt.ts Face); nothing: no bank's near */
+function faceAt(from: number, dir: 1 | -1, bed: number, top: number, rows: number, banks: readonly Platform[], cs: () => ReturnType<typeof groundCeilings>): Face | undefined {
+  const walls = banks.filter((p) => p.y < bed - 4 && p.y + p.height > bed - SAND_UP && (dir === 1 ? p.x < from + UNDER_FACE && p.x + p.width > from + 4 : p.x < from - 4 && p.x + p.width > from - UNDER_FACE));
+  const soils = walls.map((p) => bankSoil(p, banks, bed + 120, cs())).filter((q) => q !== null);
+  if (!soils.length) return undefined;
+  const at = Array.from({ length: rows }, (_, k) => {
+    const y = top + k * FACE_STEP + 0.25;
+    let best = Infinity;
+    for (const pts of soils) {
+      const xs: number[] = [];
+      for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) if ((pts[i][1] > y) !== (pts[j][1] > y)) xs.push((pts[i][0] + ((y - pts[i][1]) / (pts[j][1] - pts[i][1])) * (pts[j][0] - pts[i][0]) - from) * dir);
+      xs.sort((p, q) => p - q);
+      // (its stretches of soil at this height, counted the way in: the first that goes on in past the floor's end)
+      for (let i = 0; i + 1 < xs.length; i += 2) if (xs[i + 1] > 2) { best = Math.min(best, Math.max(-30, xs[i])); break; }
+    }
+    return best < UNDER_FACE ? Math.round(best * 2) / 2 : Infinity;
+  }), on = Math.ceil((bed - top) / FACE_STEP);
+  // (under the bed the outline steps out to the floor's end, where the two earths are one: no face there, the sand's foot goes on in as far as over it)
+  for (let k = on; k < rows; k++) if (at[k] < at[k - 1] - 4) at[k] = at[k - 1];
+  const seen = at.slice(Math.max(0, on - 7), on + 17), least = Math.min(...seen);
+  return Number.isFinite(least) ? { at, from, least, most: Math.max(...seen) } : undefined;
+}
+/** each end that runs in under a bank: where that bank's paint begins, and the sand's own end no further in than it needs */
+function faces(beds: readonly Bed[], all: readonly Bed[], banks: readonly Platform[], platforms: readonly Platform[], gray: boolean): void {
+  let cs: ReturnType<typeof groundCeilings> | undefined;
+  for (const b of beds) for (const [end, dir] of [['L', -1], ['R', 1]] as const) {
+    if (b[`end${end}`] !== 'under') continue;
+    // (a run of several floors ends where its last one does; one that goes on past a narrow hill's foot has no face)
+    const slab = b[end === 'L' ? 'endR' : 'endL'] === 'open', from = end === 'L' ? (b.w0 - b.x0 <= UNDER_FACE ? b.w0 : NaN) : Math.max(...all.filter((k) => k.y === b.y && k.w1 <= b.x1 && k.w1 > b.x1 - UNDER_FACE - 1).map((k) => k.w1));
+    const face = Number.isFinite(from) ? faceAt(from, dir, b.y, b.y - SAND_UP, FACE_ROWS, banks, () => (cs ??= groundCeilings(platforms, banks))) : undefined;
+    if (!face) continue;
+    if (gray) face.murk = true;
+    b[`face${end}`] = face;
+    // (its picture begins on whole sand, well before the rock, and reaches it)
+    const far = Math.max(dir === 1 ? b.x1 - from : from - b.x0, Math.round(Math.min(face.most, UNDER_FACE - 4) + 4));
+    if (dir === 1) b.x1 = from + far; else b.x0 = from - far;
+    face.wide = far - Math.round(face.least) + 32;
   }
 }
 

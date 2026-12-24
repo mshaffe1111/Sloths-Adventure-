@@ -5,7 +5,7 @@ import './headlessDom.ts';
 import { DT } from './realPlay.ts';
 import { chairToy } from './direct/chairsToy.ts';
 import { DIG_ROW, DIG_TOY, digToyLayout } from './direct/digHarness.ts';
-import { DIG, DIG_DEEP, DIG_FIRST, DIG_SECOND, DigGame, type DigEvent, type DigSpec } from './pictures/dig.ts';
+import { DIG, DIG_DEEP, DIG_FIRST, DIG_SECOND, DIG_SHORT, DigGame, type DigEvent, type DigSpec } from './pictures/dig.ts';
 import { BOARD, WAYS, type Way } from './pictures/picture.ts';
 import { FRAME, PictureRun, pictureRect } from './pictures/pictureRun.ts';
 import { MATERIALS } from './pictures/materials.ts';
@@ -142,7 +142,7 @@ test('a way out is always there: pushed on out of the edge for a moment he asks 
   run(g, null, 0.1);
   assert.equal(run(g, 'left', DIG.leave + 0.05).filter((e) => e === 'leave').length, 1);
   // (a wild thumb, five minutes a seed: he is never where no way is free, whatever has been dug)
-  for (const spec of [DIG_FIRST, DIG_SECOND, DIG_DEEP]) for (let seed = 1; seed <= 6; seed++) {
+  for (const spec of [DIG_FIRST, DIG_SHORT, DIG_SECOND, DIG_DEEP]) for (let seed = 1; seed <= 6; seed++) {
     const d = new DigGame(spec, seed);
     let r = seed; const rnd = () => (r = (Math.imul(r, 1664525) + 1013904223) >>> 0) / 4294967296;
     let way: Way = 'right', shut = 0;
@@ -520,4 +520,15 @@ test('the one that stays away in the end is the one that caught him; pushed at, 
   assert.deepEqual(g.beasts.map((q) => q.state as string), ['home', 'sleep', 'gone']);
   const k = own(['P========', 'O........', '#.......Z']);
   assert.deepEqual(run(k, 'down', 0.5), ['bump']); assert.equal(k.shrug.s, k.stones[0]); assert.equal(k.him.y, 0);
+});
+
+test('the first dig four rows deep: it is done by every hand, about as kind as the deeper one, and nobody gets under its fourth row but one', () => {
+  for (const [who, most] of [['sure', 0.05], ['ordinary', 0.4], ['child', 1.3]] as const) {
+    const q = Array.from({ length: 60 }, (_, k) => play(DIG_SHORT, who, k + 1)), rubs = q.reduce((a, p) => a + p.rubs, 0) / 60, t = q.map((p) => p.seconds).sort((a, b) => a - b);
+    assert.ok(q.every((p) => p.done), who);
+    assert.ok(rubs <= most, `${who}: put out ${rubs.toFixed(2)} times`);
+    assert.ok(t[30] < 27, `${who}: half are done in ${t[30].toFixed(0)} s`);
+  }
+  const g = new DigGame(DIG_SHORT, 1);
+  assert.ok([6, 7, 8].every((y) => [...Array(9)].every((_, x) => g.rock[g.at(x, y)])) && [...Array(9)].every((_, x) => !g.rock[g.at(x, 5)]));
 });
