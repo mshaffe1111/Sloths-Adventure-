@@ -1,7 +1,16 @@
 # 8-6 "Glide by Moonlight", the whole toy (ENG-SWIM, 12-24, 5:36 PM ET)
 
-Third hash, 6:11 PM: code `4ec71174e0cfc1513df17fd7788e97dd3a7bbaf6` on t-eng-swim. Page: `python3 tools/testlink/build.py --toy w86`. It opens on the PLAIN GRAY SKETCH (no paint, no bar, no hearts); the switch has six empty waves, landing alone, on and on, and the whole flight on the painted wood for the workshop.
-Pictures: `sketch-upright.webp`, `sketch-sideways.webp` (Matt's page), `whole-upright.webp` (painted, the big shadow still a butterfly in it), `parachute.jpg`. Numbers: `hands.txt`.
+Fourth hash, 6:28 PM: code `6bbd57d0dead59c35263682d49232e9b0853835e` on t-eng-swim. Page: `python3 tools/testlink/build.py --toy w86`. It opens on the PLAIN GRAY SKETCH (no paint, no bar, no hearts); the switch has six empty waves, landing alone, on and on, and the whole flight on the painted wood for the workshop.
+Pictures: `dips-sideways.webp` (the two dips with sleepers, the phone turned), `sketch-upright.webp`, `sketch-sideways.webp`, `whole-upright.webp` (painted, the big shadow still a butterfly in it), `parachute.jpg`. Numbers: `hands.txt`.
+
+## New since 7054257b4: never blind, the phone turned
+W8-PITCH-2 woke the family in the fifth dip seven times running and never saw it. `tools/inspect/swoopSeen.ts` measures it now: every sleeper, bed and dip's bottom, how long it had been whole in the picture, without a break, when he let go and when he was lowest; the worst of 80 flights.
+- **Before, sideways, seen under a second before he was lowest, 14 of 20 things:** who sleeps in dips 5 and 7, the last bed and its sleepers, and the bottoms of dips 3 to 12. Upright on an ordinary phone only the last bed's far sleepers, beyond the picture's right.
+- **The cure:** from a little before each crest the picture goes down over the next dip, he and his leaf high in it; the deep dips are shallower (500 px at most under his crest, they went to 620; the fifth 365), and the last fall is 520, not 600. Who sleeps under the picture throws a shadow on the mist, as the beds do.
+- **Now, sideways:** the fifth dip's family 5.9 s before he lets go, the seventh's 0.3 s before he lets go and 1.1 s before he is down there (its shadow on the mist 2.2 s before he lets go). The last bed: its shadow 5.6 s before; the bed itself, when he comes very high, only 0.6 s before he is down.
+- **Still under a second, sideways, named:** the bare bottoms of dips 4, 9, 10, 11 and 12, 0.3 to 0.4 s before he is lowest, in his highest flights. Nobody sleeps there. It would take a view that widens as he rises.
+- A test keeps it (swoop.test, 16 now). Hands: 0.3 s alone 1 lost in the middle, 6 at most in 9 of 10, following 0 and 4; 0.5 s alone 2 and 5, following 1 and 2. All 160 there.
+- In real time, sideways, on the built page: 0.3 s alone 57.3 s, 2 lost; 0.5 s alone 68.3 s, 5 lost; 0.5 s following 79.7 s, 5 lost.
 
 ## New since a0dd950fc
 - **The big shadow is a bat:** pointed wings, a scalloped edge between the fingers, two ears; folded, a slim bat with its head down the slope; at the end it hangs by its feet.
