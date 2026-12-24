@@ -83,33 +83,6 @@
    "owner": "menu-polish job (next week, lead)"
   },
   {
-   "kind": "cut",
-   "sel": ".wm-name > .kit-plaque.wm-plaque > span",
-   "text": "Orchid Sanctuary",
-   "why": "right cut by its own box (overflow hidden)",
-   "seen": "world map: World 5 of 10 @ up/done",
-   "group": "G5 World Map plaque: long world names cut (upright)",
-   "owner": "menu-polish job (next week, lead)"
-  },
-  {
-   "kind": "cut",
-   "sel": ".wm-name > .kit-plaque.wm-plaque > span",
-   "text": "Stormy Highlands Fortress",
-   "why": "right cut by its own box (overflow hidden)",
-   "seen": "world map: World 10 of 10 @ up/done",
-   "group": "G5 World Map plaque: long world names cut (upright)",
-   "owner": "menu-polish job (next week, lead)"
-  },
-  {
-   "kind": "cut",
-   "sel": ".wm-name > .kit-plaque.wm-plaque > span",
-   "text": "Twilight Treetops",
-   "why": "right cut by its own box (overflow hidden)",
-   "seen": "world map: World 8 of 10 @ up/done",
-   "group": "G5 World Map plaque: long world names cut (upright)",
-   "owner": "menu-polish job (next week, lead)"
-  },
-  {
    "kind": "small",
    "sel": ".fr-card.fr-note > .fr-foot > .fr-btn.fr-close",
    "text": "Close",
