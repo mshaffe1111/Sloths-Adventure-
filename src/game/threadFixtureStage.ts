@@ -587,7 +587,7 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   hall1: { id: HALL1_TOY, layout: hall1ToyLayout, from: '7-1', cfg: { objectiveType: 'sprint', targetCount: 0, travel: 'stay', asides: false } },
   hall2: { id: HALL2_TOY, layout: hall2ToyLayout, from: '7-1', cfg: { objectiveType: 'sprint', targetCount: 0, travel: 'stay', asides: false } },
   hall4: { id: HALL4_TOY, layout: hall4ToyLayout, from: '7-1', cfg: { objectiveType: 'sprint', targetCount: 0, travel: 'stay', asides: false } },
-  'golem-hall': { id: LEVEL_79_TOY, layout: hallsToyLayout, from: '7-9', cfg: { objectiveType: 'sprint', goalWords: 'wake him up', targetCount: 0, travel: 'stay', asides: false } }, // (7-9 whole)
+  'golem-hall': { id: LEVEL_79_TOY, layout: hallsToyLayout, from: '7-9', cfg: { objectiveType: 'sprint', goalWords: 'all four through the\u00a0hall', targetCount: 0, travel: 'stay', asides: false } }, // (7-9 whole)
   halls: { id: HALLS_TOY, layout: hallsToyLayout, from: '7-1', cfg: { objectiveType: 'sprint', targetCount: 0, travel: 'stay', asides: false } },
   hall7: { id: HALL7_TOY, layout: hall7ToyLayout, from: '7-1', cfg: { objectiveType: 'sprint', targetCount: 0, travel: 'stay', asides: false } },
   hall8: { id: HALL8_TOY, layout: hall8ToyLayout, from: '7-1', cfg: { objectiveType: 'sprint', targetCount: 0, travel: 'stay', asides: false } },

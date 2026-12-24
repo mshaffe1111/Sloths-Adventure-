@@ -10,7 +10,7 @@ import { BrowRoom } from './browRoom.ts';
 import { HUD_BAND } from '../cameraFollow.ts';
 import { sound } from '../audio.ts';
 import { introCardUp } from '../introCard.ts';
-import { eyesOf, HALL, headroom, hisPiece, hisWay, hopOf, left, placeKey, newHall, rideEnds, stepHall, wayAt, wide, type HallEvent, type HallLaid, type HallRun, type Piece } from '../hall.ts';
+import { comesInAt, eyesOf, HALL, headroom, hisPiece, hisWay, hopOf, left, placeKey, newHall, rideEnds, stepHall, wayAt, wide, type HallEvent, type HallLaid, type HallRun, type Piece } from '../hall.ts';
 import { drawHall, drawPalm, drawPetal, drawSentry, type Petal } from '../hallArt.ts';
 import { Palms } from '../hallPalm.ts';
 
@@ -183,7 +183,7 @@ export class HallPiece implements StagePiece {
         this.inBrow = true;
         this.brow!.enter(host.easy, -285);
       } else if (w.kind === 'door') {
-        const k = this.now + 1, n = this.laid[k], d = n.in[0], in0 = d < 0 ? 0 : wide(n), at = in0 - d * (n.big ? 56 : HALL.ledge + HALL.piece / 2 + 34);
+        const k = this.now + 1, n = this.laid[k], d = n.in[0], at = comesInAt(n);
         host.setBack(n.x + at, n.y + n.in[1] * HALL.floor);
         host.respawnAt(n.x + at, n.y + n.in[1] * HALL.floor);
         // (a walk through a door is no mishap: he does not blink)
