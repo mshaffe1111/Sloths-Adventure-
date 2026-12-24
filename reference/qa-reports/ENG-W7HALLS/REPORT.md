@@ -6,8 +6,8 @@ Two things are newer in it than what the lead played:
   at the most (`still.ts`; the test holds it). So somebody who never touches his thumb gets him together too, slowly.
 - **The light of the nine words is made once.** It was a blur drawn in every frame, which the rules forbid, and the draw check never sees the end of a level.
 - The bound on TIME is the real one for the face, the number of slides only beside it (the lead, 8:18 PM).
-CHECKED on this base: 119 tests, types, generality; lock 832beaaab7e74bf26b8b21f536b4fa40096640ab against 8c634cfbe7: 816 of 816 builds the same (after it only the words' light); draw check of 7-61, 62, 64, 68, 69 and 7-59 itself, both ways up: PASS, worst 3.6 of 7.5 screens of pictures, 72 of 400 pictures, 249 of 1800 fills in what I
-read. RUNNING: the gate's own draw check, clipcheck, paintcheck.
+CHECKED on this base: 119 tests, types, generality; lock 832beaaab7e74bf26b8b21f536b4fa40096640ab against 8c634cfbe7: 816 of 816 builds the same (after it only the words' light); draw check of 7-61, 62, 64, 68, 69 and 7-59 itself, both ways up: PASS, the worst of all twelve: 4.46 of 7.5 screens of pictures, 78 of 400
+pictures, 358 of 1800 fills and strokes. RUNNING: the gate's own draw check, clipcheck, paintcheck.
 
 ---
 
