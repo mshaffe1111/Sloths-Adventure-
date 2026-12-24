@@ -25,6 +25,8 @@ export function hand(far = 5, /** false: it never stands in anybody's way; 'grou
     const r = new Sleepwalk(s.row, s.easy); r.t = s.t; r.walkers = s.walkers.map((w) => ({ ...w })); r.eighth = r.walkers.find((w) => w.den < 0) ?? null; s.crossed.forEach((n, i) => { r.crossed[i] = n; });
     // (two rows asleep, one on either side of a gap: he turns the right one about, then hangs)
     for (const my of s.row.meets ?? []) {
+      // (somebody still under that floor: first those)
+      if (s.walkers.some((w) => w.den >= 0 && w.how !== 'home' && w.y > my + (w.how === 'climbs' ? 60 : 40))) continue;
       const g = s.row.gaps.find((q) => q.y === my)!, in_: Job = { gap: s.row.gaps.indexOf(g), x: (g.x0 + g.x1) / 2, y: my }, row = s.walkers.filter((w) => w.slot !== undefined && w.how === 'in'), right = row.filter((w) => w.back.dir < 0), left = row.length - right.length;
       if (s.walkers.some((w) => w.back.dir > 0 && w.turn > 0) && s.walkers.some((w) => w.back.dir < 0 && w.turn > 0)) seen = true; // (it looks at that once: how is it to know before?)
       if (may && seen && right.length && left && !s.walkers.some((w) => w.how === 'walks') && right[0].dir < 0) return { x: Math.min(...right.map((w) => w.x)) - 22, y: my }; if (row.length || s.walkers.some((w) => w.how === 'walks' && w.across < w.rung && Math.abs(w.y - my) < 45)) return in_;

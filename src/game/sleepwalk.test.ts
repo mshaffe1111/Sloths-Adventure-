@@ -71,9 +71,20 @@ test('two bunches from both sides meet on him, go back to their places and sleep
   assert.ok(most >= 6); assert.ok(r.log.some((e) => e.what === 'bump' && e.n === 2)); assert.equal(r.crossed[0], 0); assert.equal(count(r, 'falls'), 0);
   run(r, 12, hang); assert.equal(r.crossed[0], 0); assert.equal(count(r, 'falls'), 0);
 });
-test('he walks into one of the two rows: it faces the wall and comes second, and all seven get over him', () => {
-  const r = new Sleepwalk({ boxes: [box(0, 270), box(386, 656), { x0: -20, x1: 0, y: -200, bottom: 40 }, { x0: 656, x1: 676, y: -200, bottom: 40 }], gaps: [{ x0: 270, x1: 386, y: 0 }], dens: [{ x: 196, y: 0, dir: 1, n: 3, waits: true }, { x: 460, y: 0, dir: -1, n: 4, waits: true }], meets: [0], nest: { x: 2000, y: 0 }, enough: 7,
-    ladders: [{ x: 426, y0: 0, y1: -400, dir: 1, from: 1, over: true }, { x: 230, y0: 0, y1: -400, dir: -1, from: -1, over: true }] }), mid: Him = { x: 328, y: 6, vx: 0, vy: 90, grounded: false };
-  r.step(DT, { x: 438, y: 0, vx: 0, vy: 0, grounded: true }); assert.deepEqual(r.walkers.map((w) => w.dir), [1, 1, 1, 1, 1, 1, 1]);
-  r.take(0, mid); run(r, 9, mid); assert.equal(r.crossed[0], 7); assert.equal(count(r, 'falls'), 0); assert.ok(!r.log.some((e) => e.what === 'bump' && e.n === 2), 'they never met');
+test('he stands beside one of the two rows, on either side: it answers, turns to the wall and comes second, and all seven get over him', () => {
+  for (const x of [415, 560]) {
+    const r = new Sleepwalk({ boxes: [box(0, 270), box(386, 656), { x0: -20, x1: 0, y: -200, bottom: 40 }, { x0: 656, x1: 676, y: -200, bottom: 40 }], gaps: [{ x0: 270, x1: 386, y: 0 }], dens: [{ x: 206, y: 0, dir: 1, n: 3, waits: true }, { x: 450, y: 0, dir: -1, n: 4, waits: true }], meets: [0], nest: { x: 2000, y: 0 }, enough: 7,
+      ladders: [{ x: 426, y0: 0, y1: -400, dir: 1, from: 1, over: true }, { x: 230, y0: 0, y1: -400, dir: -1, from: -1, over: true }] }), mid: Him = { x: 328, y: 6, vx: 0, vy: 90, grounded: false };
+    r.met = 1; run(r, 0.4, away); run(r, 2, { x, y: 0, vx: 0, vy: 0, grounded: true }); assert.deepEqual(r.walkers.map((w) => w.dir), [1, 1, 1, 1, 1, 1, 1]);
+    run(r, 0.5, { x: 440, y: 0, vx: -285, vy: 0, grounded: true }); assert.equal(r.walkers[4].dir, 1, 'he runs back through them and undoes nothing');
+    r.take(0, mid); run(r, 9, mid); assert.equal(r.crossed[0], 7); assert.equal(count(r, 'falls'), 0); assert.ok(!r.log.some((e) => e.what === 'bump' && e.n === 2), 'they never met');
+  }
+});
+test('he stands in their bed: they bump into him, turn at the edge and come again, and nobody falls', () => {
+  const r = new Sleepwalk(row({ boxes: [box(0, 200), box(300, 420)], nest: { x: 370, y: 0 } })); r.take(0, hang); while (r.crossed[0] < 3) r.step(DT, hang); r.leave();
+  run(r, 12, { x: 370, y: 0, vx: 0, vy: 0, grounded: true }); assert.ok(count(r, 'bump') > 3); run(r, 8, away); assert.equal(count(r, 'falls'), 0); assert.equal(r.home, 3);
+});
+test('a gap takes him only from above: hopping by under it, he goes on', () => {
+  const r = new Sleepwalk(row()); r.step(DT, { x: 250, y: 150, vx: 0, vy: 0, grounded: true }); r.step(DT, { x: 250, y: 60, vx: -285, vy: -10, grounded: false });
+  assert.equal(r.into({ x: 240, y: 62, vx: -285, vy: 40, grounded: false }), -1); r.step(DT, { x: 250, y: -20, vx: 0, vy: 0, grounded: false }); assert.equal(r.into(hang), 0);
 });
