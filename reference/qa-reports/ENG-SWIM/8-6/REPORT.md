@@ -1,7 +1,14 @@
 # 8-6 "Glide by Moonlight", the whole toy (ENG-SWIM, 12-24, 5:36 PM ET)
 
-Second hash, 6:00 PM: code `2d2951b83e4a6a3245a3d70cd5c3cb436fece07c` on t-eng-swim. Page: `python3 tools/testlink/build.py --toy w86` (its switch: the whole flight, six empty waves, landing alone, on and on).
-Pictures: `shadow-upright.webp`, `shadow-sideways.webp` (the big shadow, eight stills), `whole-upright.webp`, `parachute.jpg`. Numbers: `hands.txt`.
+Third hash, 6:11 PM: code `4ec71174e0cfc1513df17fd7788e97dd3a7bbaf6` on t-eng-swim. Page: `python3 tools/testlink/build.py --toy w86`. It opens on the PLAIN GRAY SKETCH (no paint, no bar, no hearts); the switch has six empty waves, landing alone, on and on, and the whole flight on the painted wood for the workshop.
+Pictures: `sketch-upright.webp`, `sketch-sideways.webp` (Matt's page), `whole-upright.webp` (painted, the big shadow still a butterfly in it), `parachute.jpg`. Numbers: `hands.txt`.
+
+## New since a0dd950fc
+- **The big shadow is a bat:** pointed wings, a scalloped edge between the fingers, two ears; folded, a slim bat with its head down the slope; at the end it hangs by its feet.
+- **The gray sketch is the default:** the same shapes and the same play on a flat night, a plain disc for the moon.
+- **Over the last bed the shadow is 0.7 s ahead of him, not 0.5:** it folds a beat earlier there, so the picture says "wait", then "now".
+- On the page in real time, 0.3 s alone, upright: 48.5 s, none lost. Tests: 60 pass, 0 fail in the six files this touches.
+- Drawing, counted over a whole painted flight: 5.3 screens of picture a frame in the middle, 8.1 at the worst single frame, by the great trunk (the gate's limit is 7.5, on the average of a spot). To be trimmed when it is painted. drawcheck on 8-60 itself: PASS, but it only stands him at the start and the end.
 
 ## New since 874195194 (the lead's list and W8-PITCH-2's)
 - **The big shadow is one whole winged shape,** lying on the slope and tilted with it, its edge moonlit, a slow beat every 2.4 s. When he should let go it folds to a slim dart, head down the slope. Where the leaves lie under the picture it lies on the mist: never out of sight.
@@ -44,6 +51,6 @@ On the built page in real time, by touch: 0.3 s following, sideways 48.3 s, none
 
 ## Checked
 tsc clean. Nine test files (swoop, openWater, w6Swim, and the backdrop and picture ones, for the new sky): 79 pass, 0 fail (swoop.test 15). generalitycheck and artcheck PASS. Lock, Worlds 1 to 7, run on 874195194's code, before this hash: 72 stages, two layouts, both settings, against 944b38d48: 72 unchanged; since then no layout code was touched. The 453 test files that touch the shared code are running on 874195194: 128 done, 0 red.
-**Not run:** drawcheck, frame time on a phone, paintcheck, clipcheck. The planner takes 0.3 to 1 s here for the shadow's way at the start of the level; the baked treetops take memory. Easy plays like Normal.
+**Not run:** frame time on a phone, paintcheck, clipcheck. The planner takes 0.3 to 1 s here for the shadow's way at the start of the level; the baked treetops take memory. Easy plays like Normal.
 **Tests changed:** the beat test now flies all 289 beats, not 81 (stricter); chance is measured on 200 runs, not 40, at the same limit of 1 in 20.
 **Stand-ins:** leaf, treetops, sleepers, window, trunk, both shadows, his poses (rope sheet, 6-7's swim).
