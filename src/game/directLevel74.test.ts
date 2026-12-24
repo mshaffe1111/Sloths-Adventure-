@@ -14,6 +14,7 @@ import { flagFurther } from './gen2/tower.ts';
 import { rowExtras } from './petals.ts';
 import { leanFilter } from './lean.ts';
 import { buildCourse, checkSlide, cutCourse, cutFaults, KINDS } from './w7Slide.ts';
+import { HOUR_OUT_DEEP } from './hourRow.ts';
 import { CUTS_74, LEVEL_74, MARKS_74, SAYS_74, SECOND_74, STOREYS_74, level74Layout } from './direct/level74.ts';
 import { climb74, hand74, headOf, open74, out74, ride74 } from '../../tools/difficulty/level74Hand.ts';
 
@@ -164,6 +165,13 @@ test('IN THE HALL THE PICTURE IS HIS: no head far down the level asks for it bef
   }
 });
 
+test('RAIN TO NOON AS HE COMES OUT (the lead, 12-24; hourRow.ts HourOut): every floor of his ride stands in the rain, the way out in noon, and the line is under the broken edge, over all he falls onto below', () => {
+  for (const s of BOTH) {
+    const L = level74Layout(s), M = MARKS_74[s], o = L.hourOut!, B = M.bottom;
+    assert.ok(M.all.every((f) => f.y + 26 <= o.from), `${s}: a floor of the ride past ${o.from}`); assert.ok(o.to < B.edge && o.from < o.to);
+    assert.ok(o.over > B.edge + 30 && o.over < B.edge + 200, `${s}: his head at the edge`); assert.ok(B.y > o.over + HOUR_OUT_DEEP + 300, `${s}: and the floor well below it`);
+  }
+});
 test('IN ITS PLACE THE LEVEL CHECK NAMES NOTHING, both settings: every wall is one piece, no seam of two that reads as a ledge (ENG-W6A, 12-24: it had named seven)', () => {
   const had = DIRECT_LEVELS['7-4'], cfg = { ...generateAllLevels().find((l) => l.id === '7-4')!, objectiveType: 'sprint' as const };
   try {

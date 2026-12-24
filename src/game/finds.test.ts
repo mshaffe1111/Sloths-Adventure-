@@ -100,7 +100,8 @@ test('each find sits in its own stage, on ground the player can reach, clear of 
     //  those he stands on, never a bed)
     const swum = plat!.bed && swimsTo(stageAt(mudDug(stage), () => true))(c.x, c.y);
     assert.ok(res.reachableIds.includes(plat!.id) || swum, `${l.id}: the platform is reachable`);
-    assert.ok(Math.abs(c.x - stage.spawnX) > 320 && Math.abs(c.x - stage.exitTotemX) > 320, `${l.id}: away from the start and the exit`);
+    // (320 px away, whichever way: in a tower the door stands straight over what lies far below it, 7-8's album; the lead, 12-24)
+    assert.ok(Math.hypot(c.x - stage.spawnX, c.y - stage.spawnY) > 320 && Math.hypot(c.x - stage.exitTotemX, c.y - stage.exitTotemY) > 320, `${l.id}: away from the start and the exit`);
   }
 });
 

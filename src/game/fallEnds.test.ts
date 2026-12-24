@@ -324,7 +324,7 @@ test('planted: the put-back taken out of the engine: a hole he never comes back 
 });
 
 test('planted: one of the floors that keep a hole shut taken out: he comes down somewhere else and it is caught, on every level and both settings', () => {
-  for (const id of PRICED) for (const s of ['normal', 'easy']) assert.ok(fallFaults(id, 'a floor taken out').some((f) => f.startsWith(`${s}: the floor at`) || f.startsWith(`${s}: the edge at`)), `${id} ${s}`);
+  for (const id of PRICED) for (const s of ['normal', 'easy']) assert.ok(fallFaults(id, 'a floor taken out').some((f) => f.startsWith(`${s}: the floor at`) || f.startsWith(`${s}: the edge at`) || f.startsWith(`${s}: nothing to let him go over`) /* (7-10's one room: with its ground gone no edge has a floor under it, and the test says it proves nothing) */), `${id} ${s}`);
 });
 
 test('planted: a dry bed laid in a hole, far under both lips, no way out: he lands on it and it is caught, never called an end', () => {

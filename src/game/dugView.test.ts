@@ -17,7 +17,7 @@ const stage = (s: (typeof SETS)[number]) => layDirect({ ...threadFixtureLevel(LE
 const errors = (st: GeneratedStage) => validateStage(st).errors;
 const row = (y: number, but: number[] = []): Dug[] => Array.from({ length: 9 }, (_, x) => ({ x, y })).filter((q) => !but.includes(q.x));
 
-test('7-6 whole, both settings: through its three halls as he digs them, up by the palm, every petal and what Dot lost within reach', () => {
+test('7-6 whole, both settings: through its three halls as he digs them, out of the hole by the hand, up by the palm, every petal and what Dot lost within reach', () => {
   for (const s of SETS) assert.deepEqual(errors(stage(s)), [], s);
 });
 
@@ -35,7 +35,7 @@ test('planted, each in its own words: hard rock across a hall shuts the way on; 
       st.dug[k] = { ...h, falls: { ...h.falls!, rock: [...(h.falls!.rock ?? []), q] } };
       assert.ok(errors(st).some((e) => e.includes(`${what} #${id}`)), `${s}: the ${what} in hard rock: ${errors(st).join('; ')}`);
     }
-    // (the palm of the last floor. Not the friend's hand in its hole: he can leap over that hole)
+    // (the palm of the last floor. Not the friend's hand: the check reads no low roof, and takes the leap over its hole for good; directLevel76.test.ts plays that nobody makes it)
     { const st = stage(s); st.faces = st.faces.slice(0, -1); assert.ok(errors(st).some((e) => /exit platform/.test(e)), `${s}: no palm`); }
   }
 });

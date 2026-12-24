@@ -5,7 +5,10 @@
 import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { ALBUM, CROSSINGS, FLIGHTS, footOf, HARD, LAST, layout78, LEVEL_78, ROOM, SHAFT, STAIR, TOP, TOWER78, towerRow, type Flight, type Ledge } from './direct/level78.ts';
+import { ALBUM, CROSSINGS, FLIGHTS, footOf, HARD, LAST, layout78, LEVEL_78, LINE_78, ROOM, SHAFT, STAIR, TOP, TOWER78, towerRow, type Flight, type Ledge } from './direct/level78.ts';
+import { DOT_LINES } from './dotLinesData.ts';
+import { keepThanks } from './friendThanked.ts';
+import { memStorage, withLocalStorage } from './saveFill.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
 import { waysFaults } from './twoWays.ts';
 import { RealPlay } from './realPlay.ts';
@@ -130,6 +133,24 @@ test('up the last stair without having called his friend: over the wall he stand
     for (let k = 0; k < 60; k++) sim.frame({});
     assert.ok(p.x < X(300) && p.y > Y(TOP) + 40, 'and he can go down again to the face');
   });
+});
+
+test('one line in the whole level, Pokey\'s, as his friend is in at his own door, whether he was thanked in 7-5 or not, and it is in the line list', () => {
+  for (const s of SETTINGS) assert.deepEqual(layout78(s).beats[0].says!.map((q) => [q.text, q.story, q.on]), [[LINE_78, 'Pokey', 'ways:tower:there:door']]);
+  assert.ok(DOT_LINES.some((q) => q[1] === '7-8' && q[5] === LINE_78));
+  for (const thanked of [false, true]) {
+    const mem = memStorage(); if (thanked) keepThanks(mem as never);
+    withLocalStorage(mem, () => play(false, (sim, w) => {
+      const p = sim.p, said = () => sim.said.filter((q) => q.text === LINE_78).length;
+      for (let k = 0; k < 200 && p.x < X(268); k++) sim.frame({ right: true });
+      for (let k = 0; k < 14; k++) sim.frame({ right: true });
+      let before = 0;
+      for (let k = 0; k < 400 && !w.log.some((q) => q.what === 'there' && q.id === 'door'); k++) { before = said(); sim.frame({}); }
+      assert.equal(before, 0, 'not a word before he is in');
+      for (let k = 0; k < 90; k++) sim.frame({});
+      assert.equal(said(), 1, `${thanked ? 'thanked' : 'not thanked'}: he says it, once`);
+    }));
+  }
 });
 
 test('Easy: nothing cracks but the last tile of the hard place, every stone waits while he is on its climb, and the wind is weaker and carries nobody over an edge (the hand that thinks 2 to 5 s before every move)', () => {

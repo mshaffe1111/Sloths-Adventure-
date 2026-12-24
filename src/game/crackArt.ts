@@ -1,7 +1,8 @@
 /**
- * crackArt — a cracked tile, code-drawn and gray: the toy's look, until its paint. Told from plain stone by shape: a pale slab with a dark crack right through it,
+ * crackArt — a cracked tile: its paint is askStone.ts's; code-drawn and gray, the toy's look, only till the picture is in. Told from plain stone by shape: a pale slab with a dark crack right through it,
  * and light showing at both its ends, where a plain floor has none. As it goes the crack opens, it shivers and grit falls from under it.
  */
+import { askPuff, askTile } from './askStone.ts';
 import { CRACK } from './crackTile.ts';
 
 const INK = '#26262b', EDGE = '#5b5b63', BODY = '#c2b9a4', TOP = '#e4dcc8', PALE = '#fffbe8';
@@ -10,6 +11,7 @@ export interface CrackLook { /** 0 whole .. 1 letting go */ going: number; t: nu
 /** its top's left at (x, y), `w` wide */
 export function drawCrack(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, q: CrackLook) {
   const h = CRACK.h, k = q.going, dx = k ? Math.sin(q.t * 74) * (0.8 + 2.2 * k) : 0, dy = k * 3, l = x + dx + 3, wide = w - 6;
+  if (askTile(ctx, x + dx, y + dy, w, k, q.seed, q.ledge, y, q.t, k > 0 ? 6 : 0)) return;
   y += dy;
   // (a ledge's bracket: the wall holds it at one side)
   if (q.ledge) {
@@ -55,6 +57,7 @@ export function drawCrackDust(ctx: CanvasRenderingContext2D, x: number, foot: nu
   ctx.fillStyle = '#b4b4bc';
   for (let i = 0; i < 8; i++) {
     const d = i % 2 ? 1 : -1, r = 7 + 8 * u + (i % 3) * 3;
+    if (askPuff(ctx, (d > 0 ? x + w : x) + d * u * (18 + i * 7), foot - 5 - u * (6 + (i * 7) % 20), r)) continue;
     ctx.beginPath();
     ctx.arc((d > 0 ? x + w : x) + d * u * (18 + i * 7), foot - 5 - u * (6 + (i * 7) % 20), r, 0, Math.PI * 2);
     ctx.fill();
