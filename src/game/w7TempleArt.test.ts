@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { highLedge, isHighLedge } from './w7TempleArt.ts';
+import { highLedge, isHighLedge, meetsHigher } from './w7TempleArt.ts';
 import type { Platform } from './types.ts';
 
 test('a high ledge is a bank 90 px or more over the bank beside it', () => {
@@ -15,4 +15,13 @@ test('a high ledge is a bank 90 px or more over the bank beside it', () => {
   // (its wall hangs from the run's highest top, the same for every bank of the run, and ends at the floor beside it)
   assert.deepEqual(highLedge(step, banks), { foot: 600, runTop: 440 });
   assert.deepEqual(highLedge(high, banks), { foot: 600, runTop: 440 });
+});
+
+test("a wall that meets a higher bank's ground has the soil come in over it on that side, and on no other (7-3's court beside the wall of the ten: a ruler's cut from its floor to the foot of the screen)", () => {
+  const b = (x: number, y: number, width: number) => ({ x, y, width, height: 2100 - y }) as Platform;
+  const bed = b(2160, 2000, 952), court = b(3112, 1700, 640), wall = b(3752, 1220, 162), top = b(3914, 1190, 568), banks = [bed, court, wall, top];
+  assert.deepEqual(meetsHigher(court, banks), { underLeft: false, underRight: true });
+  assert.deepEqual(meetsHigher(wall, banks), { underLeft: false, underRight: false }, 'a step of 30 px is the same wall');
+  assert.deepEqual(meetsHigher(bed, banks), { underLeft: false, underRight: true });
+  assert.ok(!isHighLedge(bed, banks), 'the bed has no wall: it is all soil, and nothing to cut');
 });

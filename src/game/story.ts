@@ -24,6 +24,8 @@ export type ActorKind =
   | 'flicker'
   /** one of the General's soldiers (the two from the garden): his painted clips (`clip`: idle_a, turn_b...), feet on the ground */
   | 'soldier'
+  /** the Golem as he sat in 7-10's fight, big, behind the others (`giant`: what he does; storyGiant.ts) */
+  | 'giant'
   /** a painted figure from Matt's story sheets (Grandma, Lieutenant Pell, the General's forms, the pairs...): its frames come from `seq`; see storyCels.ts */
   | 'cel';
 
@@ -44,6 +46,8 @@ export interface SceneActor {
   silhouette?: boolean;
   /** on a plate: x and y are shares of the plate's own scene (its 1024:572 bottom), so a figure at a window stays at it in any shape of screen */
   pinned?: boolean;
+  /** giant only: what he does */
+  giant?: import('./storyGiant.ts').GiantMood;
   /** boss only: attack pose */
   angry?: boolean;
   /** boss only: defeated and dizzy */
@@ -197,7 +201,7 @@ export { INTRO_PANELS } from './storyIntro.ts';
 export { WORLD_STORIES, WORLD_MID, WORLD_GATE } from './storyWorlds.ts';
 export type { WorldStory } from './storyWorlds.ts';
 
-export { BOSS_STORIES, bossPanels, thornbarkPanels } from './storyBosses.ts';
+export { BOSS_STORIES, bossPanels, bossSpeaksFirst, thornbarkPanels } from './storyBosses.ts';
 export type { BossStory, BossLine } from './storyBosses.ts';
 
 /** the ending as it plays when nothing has been found in the Library (the game builds it with the player's finds, see storyChapters.ts) */

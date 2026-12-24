@@ -114,7 +114,7 @@ test("pacer behind the banks 1: drawn BEFORE the bank's face, where a bank stand
   const body = src.slice(src.indexOf('  public render() {'));
   const under = body.indexOf("drawPieces(this.pieces, ctx, 'under', this.pieceHost)");
   assert.ok(under > 0, "render() draws layer 'under'");
-  assert.ok(under < body.indexOf('else renderWorldObjects(') && under < body.indexOf('drawProtoScene(ctx, this.platforms'), "'under' before the platforms and the painted ground");
+  assert.ok(under < body.indexOf('else renderWorldObjects(') && under < body.indexOf('drawProtoScene(ctx, ownFloors ? [] : this.platforms'), "'under' before the platforms and the painted ground");
   assert.ok(under < body.indexOf('this.drawRivers(ctx, world, true)') && under > body.indexOf('this.drawRivers(ctx, world, false)'), "'under' over the water's body, under its sheet");
 });
 
