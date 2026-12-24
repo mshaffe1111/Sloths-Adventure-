@@ -115,7 +115,7 @@ function lay75(s: Setting) {
   // they stop at the sill, a step they do not climb; the steps turn back over the hall, and he comes up over their heads, facing them; then right, to the door (nobody goes past the shrine's x: it stands last)
   beat('10 the sill');
   const sill = x, S = (a: number, z: number, up: number, thin?: number): Floor => ({ x0: sill + a, x1: sill + z, y: F - up, style, ...(thin ? { thin } : {}) });
-  const steps: Floor[] = [S(0, 160, 60), S(160, 560, 130), S(-70, 90, 180, 24), S(-300, -90, 215, 24), S(60, 330, 295, 24),
+  const steps: Floor[] = [S(0, 160, 60), S(160, 560, 130), S(-70, 90, 180, 24), S(-300, -90, 215, 24), S(5, 330, 295, 24) /* (it begins 55 px nearer than it did: one flick from over his friends had 0.18 s, and a child was sent back down 61 times in 200, right after the goodbye; now 0.37 s, and 2; the lead, 12-24) */,
     // (and on: right, back left over them once more, and right to the door. Whoever ran past the goodbye turns round to them here)
     S(400, 560, 365, 24), S(170, 330, 440, 24), S(-60, 100, 505, 24), S(170, 560, 580, 24)]; // (low: held sideways he must see all of them under him)
   const exit = { x: sill + 430, floor: F - 580 };
