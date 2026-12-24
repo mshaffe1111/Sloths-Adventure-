@@ -736,13 +736,15 @@ export function stamp(ctx: CanvasRenderingContext2D, name: WaterFrame, i: number
   ctx.restore();
 }
 
-/** a bank's painted face leans back under its top: the water behind the ground runs on this far under it (px) */
-export const UNDER_BANK = 70;
+/** a bank's painted face leans back under its top: the water behind the ground runs on this far under it (px). In an hour of its own (World 6) to past where the deepest face's
+ *  soil counts as whole (73 px back, and protoArt.ts COVER.edge): 70 left a slit of the backdrop there, and all of the backdrop under the water drawn for it (6-9, ENG-LIGHT) */
+const UNDER_BANK = 70, UNDER_FACE = 84;
+export const underBank = (): number => (skyHour() ? UNDER_FACE : UNDER_BANK);
 
 /** the water behind the ground goes on this far under its bed: past where the ground's own soil is whole (protoArt.ts COVER.top), so no strip between the two is open */
 export const UNDER_BED = 44;
 /** how far that body goes on past the water's ends and under its bed: in a channel of planks no further than into the wood (trough.ts) */
-export const bodyPast = (r: Pick<OpenWaterRow, 'trough'>): number => (r.trough ? 14 : UNDER_BANK);
+export const bodyPast = (r: Pick<OpenWaterRow, 'trough'>): number => (r.trough ? 14 : underBank());
 export const bodyUnder = (r: Pick<OpenWaterRow, 'trough'>): number => (r.trough ? 14 : UNDER_BED);
 /** behind the ground: a clear water's body */
 export function drawClearBody(ctx: CanvasRenderingContext2D, r: OpenWaterRow, v: WaterView) {
@@ -937,7 +939,7 @@ const clearTop = (ctx: CanvasRenderingContext2D, r: OpenWaterRow, a: number, b: 
 /** behind the ground, on from where it ends over him: the same veil and the same top in under a bank whose face leans back from its lip (`l`, `r`: which ends lie at
  *  one). Without them both stopped in an upright line a hand short of the earth (DIRECT-63) */
 export function drawClearEnds(ctx: CanvasRenderingContext2D, r: OpenWaterRow, beds: readonly Bed[], time: number, v: WaterView, at: { l: boolean; r: boolean }) {
-  for (const [on, x0, x1, q] of [[at.l, r.x0 - UNDER_BANK, r.x0, beds.find((b) => b.w0 <= r.x0 + 1)], [at.r, r.x1, r.x1 + UNDER_BANK, beds.findLast((b) => b.w1 >= r.x1 - 1)]] as const) {
+  for (const [on, x0, x1, q] of [[at.l, r.x0 - underBank(), r.x0, beds.find((b) => b.w0 <= r.x0 + 1)], [at.r, r.x1, r.x1 + underBank(), beds.findLast((b) => b.w1 >= r.x1 - 1)]] as const) {
     const a = Math.max(v.x0, x0), b = Math.min(v.x1, x1);
     if (!on || b <= a) continue;
     ctx.fillStyle = veilNow();
@@ -955,7 +957,7 @@ export function drawClearSteps(ctx: CanvasRenderingContext2D, r: OpenWaterRow, b
   for (let i = 0; i + 1 < beds.length; i++) {
     const p = beds[i], q = beds[i + 1];
     if (Math.abs(p.w1 - q.w0) > 1 || Math.abs(p.y - q.y) < 40 || p.top !== undefined || q.top !== undefined) continue;
-    const at = p.w1, high = Math.max(Math.min(p.y, q.y) + 8, r.y + 4, v.y0), low = Math.min(Math.max(p.y, q.y) + 8, v.y1), a = Math.max(v.x0, p.y < q.y ? Math.max(at - UNDER_BANK, p.w0) : at), b = Math.min(v.x1, p.y < q.y ? at : Math.min(at + UNDER_BANK, q.w1));
+    const at = p.w1, high = Math.max(Math.min(p.y, q.y) + 8, r.y + 4, v.y0), low = Math.min(Math.max(p.y, q.y) + 8, v.y1), a = Math.max(v.x0, p.y < q.y ? Math.max(at - underBank(), p.w0) : at), b = Math.min(v.x1, p.y < q.y ? at : Math.min(at + underBank(), q.w1));
     if (px(b) > px(a) && low > high) ctx.fillRect(px(a), high, px(b) - px(a), low - high);
   }
 }
@@ -966,7 +968,7 @@ export function drawGray(ctx: CanvasRenderingContext2D, r: OpenWaterRow, v: Wate
 }
 /** behind the ground: gray water's body from a to b, running on under a bank it meets, and down past the view's foot */
 export function drawGrayBody(ctx: CanvasRenderingContext2D, r: OpenWaterRow, v: WaterView, a: number, b: number) {
-  const x0 = Math.max(v.x0, a <= r.x0 ? r.x0 - UNDER_BANK : a), x1 = Math.min(v.x1, b >= r.x1 ? r.x1 + UNDER_BANK : b), H = WATER_FRAMES.grayBody.h;
+  const x0 = Math.max(v.x0, a <= r.x0 ? r.x0 - underBank() : a), x1 = Math.min(v.x1, b >= r.x1 ? r.x1 + underBank() : b), H = WATER_FRAMES.grayBody.h;
   tile(ctx, 'grayBody', x0, x1, r.y, H);
   if (r.kind === 'gray' && x1 > x0 && v.y1 > r.y + H) {
     ctx.fillStyle = `rgb(${grayFoot().join(', ')})`;
@@ -1254,10 +1256,10 @@ const mudBoxed = new WeakMap<readonly Bed[], { key: string; seen: MudBox[]; behi
  * `behind`: all the rest of the water's box and in under its two banks, drawn before the ground: the banks' faces lean back from their lips, and it shows there
  */
 export function mudBoxes(r: OpenWaterRow, beds: readonly Bed[], stands: readonly Stand[] = NONE): { seen: readonly MudBox[]; behind: readonly MudBox[] } {
-  const top = r.y + 3, end = r.bed + MUD_FOOT, key = `${r.y}|${r.bed}|${r.x0}|${r.x1}|${beds.length}`, had = mudBoxed.get(beds);
+  const top = r.y + 3, end = r.bed + MUD_FOOT, past = bodyPast(r), key = `${r.y}|${r.bed}|${r.x0}|${r.x1}|${past}|${beds.length}`, had = mudBoxed.get(beds);
   // (a tide's list of floors is the same list all along, and changes as it comes)
   if (had && had.key === key) return had;
-  const seen: MudBox[] = [], behind: MudBox[] = [], past = bodyPast(r), out = shore(r.y, stands);
+  const seen: MudBox[] = [], behind: MudBox[] = [], out = shore(r.y, stands);
   for (const b of beds) {
     const y1 = Math.min(end, b.y + (b.wood ? 0 : MUD_THICK)), add = (a: number, q: number, y0: number) => { if (q - a > 0.5 && b.y - y0 > 12) seen.push({ a, b: q, y0, y1, soft: true }); };
     let x = b.w0;
