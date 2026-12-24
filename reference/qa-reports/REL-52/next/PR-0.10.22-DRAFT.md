@@ -1,6 +1,6 @@
 # Release 0.10.22: the water, and everybody in it (World 6, 6-1 to 6-9 made by hand)
 
-**Candidate:** `t-eng-w6a`, frozen at `6a522919172e312d994ffb815602969c296c9859`. Its full candidate run: 51504999277, [CI: jobs, tests]. Built on 0.10.21 (PR #98, main `e5ffee51bfb4151fccb9281b3a3a0d6dbf02b432`).
+**Candidate:** `t-eng-w6a`, frozen at `ad9b386a5169a6bb69b342c62c424974ead841a3`. Its full candidate run: [CI: run number, jobs, tests]. Built on 0.10.21 (PR #98, main `e5ffee51bfb4151fccb9281b3a3a0d6dbf02b432`).
 **Merging:** please use **"Create a merge commit"** (the other two buttons would stop the live site from publishing).
 
 ## What a player gets
@@ -26,6 +26,7 @@ Nine new hand-made stages in the great swamp. They take the place of the old 6-1
   the same, the nine others are 6-1 to 6-9).
 - **The General counts every fall now**, hearts and put-backs too, not lives alone. An old save's hearts are added once; nothing is taken away.
 - World 6's pink-bell note lies in 6-7 now (it was in 6-2). Whoever has it keeps it. The journal lines and end cards of World 6 are new.
+- **A jump pressed while the view comes home from a slow look is his now:** he stands till the picture is back, then takes off. Before, it was lost, and cost a heart in 6-1 held upright.
 - A card of Dot's that must lie over him goes faint. While she is away from him, her words and her picture stay away too.
 
 ## Known, and left for later
@@ -46,7 +47,8 @@ Nine new hand-made stages in the great swamp. They take the place of the old 6-1
 ## The checks
 | Check | On | By | Result |
 |---|---|---|---|
-| the whole test suite and every gate, CI 51504999277 | `6a5229191` | CI | [CI] |
+| the whole test suite and every gate, CI [CI: run number] | `ad9b386a5` | CI | [CI] |
+| the same before it, CI 51504999277 | `6a5229191` | CI | 29 of 31 jobs green, test part 6 still running at 11:43 PM on 12-23 [CI: its end]; one red, greencheck: 6-9's far forest had been painted over and its line still named the old count; looked at and named, green on `ad9b386a5` (CHECKED) |
 | the same before it, CI 51483423177 | `228fb277e` | CI | 29 of 31 jobs green; the two reds were named beforehand: artUse (cured by 0.10.21 under it) and vineSelfSwing (the test learned which way a level goes, the lead's yes) (REPORTED, ENG-W6A) |
 | test players of every kind, both settings, all nine levels | `718559c09`, `1625f809a` | ENG-BOTS2 | 972 of 972 home; 13 plays were helped on the way, 6-8 twelve, 6-9 one (REPORTED) |
 | the same again after the last changes: all nine, then 6-2 and 6-8 | `77d851ac4`, `082041f6f` | ENG-W6A, ENG-BOTS2 | everybody home, 216 of 216 on the last; five plays of 6-8 were helped once (REPORTED) |
@@ -54,18 +56,18 @@ Nine new hand-made stages in the great swamp. They take the place of the old 6-1
 | the layout lock against 0.10.21 | `db30da2f7`, only drawings since | ENG-W6A | 93 of 102 stages the same, 2,976 of 3,264 builds; only 6-1 to 6-9 differ (REPORTED) |
 | draw check, all nine, both shapes, both seas | `1101ee5f4` | ENG-W6A | PASS, 22 of 22; then 6-1, 6-4 and 6-7 again on `d90dd59fb`, PASS (REPORTED); all of it once more in the CI run |
 | paint check, 6-1 to 6-9 | World 7's base over `c24db5753` | REL-52 | PASS, no known breach left |
-| the store build | `6a5229191` | REL-52 | "Store build check passed" (CHECKED) |
-| played start to door | `6a5229191` | the lead, Matt | [PLAYED: who, which levels, what they said] |
+| the store build | `ad9b386a5` | REL-52 | "Store build check passed" (CHECKED) |
+| played start to door | `ad9b386a5` | the lead, Matt | [PLAYED: who, which levels, what they said] |
 
 ## Play Store §6
 | # | Item | Proof |
 |---|---|---|
 | 1, 2 | Insets; Back on a new screen | [CI: clipcheck]; no new screen |
 | 3, 4 | Nothing sent, nothing loaded from the web | the store build's check, above |
-| 5 | Sound stops in the background | 6-1 to 6-9 on the page of `6a5229191`: on while he plays, stopped while the app is away, on again after Resume (`play-store/sound22.txt`) (CHECKED) |
+| 5 | Sound stops in the background | 6-1 to 6-9 on the page of `ad9b386a5`: on while he plays, stopped while the app is away, on again after Resume (`play-store/sound22.txt`) (CHECKED) |
 | 6 | Leaving, coming back and rotating keep the place | 6-1 to 6-9 at a flag, turned sideways and back, sent away, brought back: place, flag, lives, hearts, score and petals stay in all nine, no page error (`play-store/turned22.txt`) (CHECKED) |
 | 7 | No dead ends | the test players above; [PLAYED] |
-| 8 | Saves survive | a finished 0.10.21 save (100 stages, 47 finds, 100 trophies) opened on the store build of `6a5229191`: World 6 reads 10 of 10 cleared, every find and medal is there, no key lost, no page error (`play-store/oldsave22.txt`) (CHECKED) |
+| 8 | Saves survive | a finished 0.10.21 save (100 stages, 47 finds, 100 trophies) opened on the store build of `ad9b386a5`: World 6 reads 10 of 10 cleared, every find and medal is there, no key lost, no page error (`play-store/oldsave22.txt`) (CHECKED) |
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
 

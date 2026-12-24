@@ -1,2 +1,2 @@
-Store build check passed: dist has no tracking, ads, collector, service worker or outside addresses.
-EXIT 0
+ad9b386a5169a6bb69b342c62c424974ead841a3
+Store build check passed: /tmp/claude-0/s/814435744300/scratchpad/old77/dist has no tracking, ads, collector, service worker or outside addresses.
