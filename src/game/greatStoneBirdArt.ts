@@ -181,6 +181,8 @@ const headSide = () => bake('headSide', -62, -86, 134, 142, (g) => {
   } });
 });
 
+/** how narrow she is in the middle of a turn: never the edge of a flat picture (the lead, 12-23) */
+const THIN = 0.66;
 const clamp = (v: number) => Math.max(0, Math.min(1, v)), ease = (v: number) => v * v * (3 - 2 * v);
 /** a wing: its shoulder at (x, y), `turn` 0 pointing up and turning back over her tail, `bend` what the hand is bent by */
 function wing(ctx: C, x: number, y: number, turn: number, bend: number, far: boolean, k = 1) {
@@ -225,14 +227,14 @@ function flight(ctx: C, b: GreatBirdPose, t: number) {
  */
 export function drawGreatStoneBird(ctx: C, x: number, y: number, b: GreatBirdPose, t: number, dir: 1 | -1, side: number) {
   ctx.save(); ctx.translate(x, y); if (b.lean) ctx.rotate(b.lean);
-  const turned = side >= 0.5, w = Math.max(0.12, Math.abs(1 - side * 2));
+  const turned = side >= 0.5, w = THIN + (1 - THIN) * Math.abs(1 - side * 2);
   ctx.save(); if (side > 0 && side < 1) ctx.scale(w, 1); if (turned) { ctx.scale(dir, 1); flight(ctx, b, t); } else front(ctx, b, t); ctx.restore();
   at(ctx, bar(), 0, 0);
   // (her toes lie over the bar)
   ctx.save(); if (side > 0) ctx.scale(turned ? dir * w : w, 1); if (turned) for (const q of [26, -34]) toes(ctx, q, q < 0 ? 1 : -1); else for (const d of [-1, 1] as const) toes(ctx, d * 40, d); ctx.restore();
   ctx.restore();
 }
-const post = () => bake('post', -36, -112, 72, 118, (g) => {
+const post = () => bake('post', -36, -126, 72, 132, (g) => {
   stone(g, 'M-21 -92 L21 -92 L24 -46 L26 0 L-26 0 L-23 -50 Z', [-28, -94, 28, 2], { seed: 47, ink: 3.6, more: () => { crack(g, 'M-23 -62 L24 -60 M-25 -30 L25 -31', 2.2); triangles(g, [[0, -45, 0]], 9); crack(g, 'M14 -90 L9 -80 L13 -72', 1.7); } });
   stone(g, 'M-31 -106 L30 -107 L32 -91 L-32 -90 Z', [-34, -108, 34, -88], { seed: 53, ink: 3.4 });
   moss(g, [[-31, -104], [-14, -108], [4, -108]], 12, 21);
