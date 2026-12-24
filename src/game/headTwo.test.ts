@@ -3,10 +3,10 @@ import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { layDirect, type DirectLayout } from './direct/lay.ts';
-import { HEADS_HARD, HEADS_TOY, headsHardLayout, headsToyLayout } from './direct/headHarness.ts';
+import { HEADS_HARD, HEADS_TOY, headsHardLayout, headsHouseLayout, headsToyLayout } from './direct/headHarness.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
-import { HEAD, TWO, place, type Ball } from './headRoll.ts';
-import { anyHand, bringsDown, onHeads, rider, rides, type Toy } from '../../tools/inspect/headsPlay.ts';
+import { Ball, HEAD, TWO, place, type HeadRow } from './headRoll.ts';
+import { anyHand, bringsDown, fetching, onHeads, rider, rides, type Toy } from '../../tools/inspect/headsPlay.ts';
 
 const BOTH = ['normal', 'easy'] as const, FREE = { vx: 0, vy: 0, air: false, asleep: false, bed: false, glide: null, hole: null, stun: 0, bumped: false, kept: null, edge: false, ended: false };
 /** both on their floors, `d` px along each one's open way (on a landing: from where they come down), rolling `way` (1: the open way); he on the first of them */
@@ -60,10 +60,32 @@ test('WHERE ITS FRIEND SLEEPS the one he rides stops, and looks at him for a bre
   });
 });
 
+test('THEY KNOW EACH OTHER after the first bump: every other one costs a second, not a breath; a lean toward the sleeper is enough, he wakes and comes round in front; away from him it looks its whole breath. Without its friend it goes heavily: who leaves one behind is not the quicker', () => {
+  for (const s of BOTH) {
+    onHeads('ride', s, () => {
+      const down = (knows: boolean) => { const q = laid('ride', [2, 200], [3, -HEAD.shut], { two: true }), P = q.k.pair as unknown as { met: boolean; bumped: boolean }; P.met = true; P.bumped = knows; assert.ok(q.wait(() => q.a.k === 3 && !q.a.air, 4)); q.go(0.3); return q; }, to = (q: ReturnType<typeof down>, toward: boolean) => (q.b.x > q.a.x) === toward ? { right: true } : { left: true };
+      const goes = (q: ReturnType<typeof down>, n: 0 | 1) => { let t = 0; const b = n ? q.b : q.a; while ((b.stun > 0 || b.glide || Math.abs(b.vx) < 1) && t < 6) { q.frame(); t += 1 / 30; } return t; };
+      const c = down(true); c.frame(to(c, true)); assert.ok(c.did('meet') === 1 && !c.b.asleep, `${s}: called, and he wakes where he lies`); const t = goes(c, 1); assert.ok(t > 0.8 && t < 1.25, `${s}: ${t.toFixed(2)} s`); assert.ok((c.b.x - c.a.x) * c.a.way > TWO.gap - 2, 'he is in front'); assert.ok(Math.abs(c.r.p.x - c.a.x) < 14 && c.k.on === 'on');
+      const f = down(false); f.frame(to(f, true)); assert.ok(f.did('meet') === 0 && f.b.asleep, 'they do not know each other yet: it rolls over to him');
+      const w = down(true); w.frame(to(w, false)); const u = goes(w, 0); assert.ok(u > HEAD.breath[s] - 0.5, `${s}: away from him, after ${u.toFixed(2)} s`); w.go(0.8); assert.ok(w.b.asleep && Math.abs(Math.abs(w.a.vx) - w.a.roll) < 1, 'on the same floor yet'); w.wait(() => w.a.k === 4 && !w.a.air, 5); w.go(1.2); assert.ok(Math.abs(Math.abs(w.a.vx) - w.a.roll * TWO.misses) < 2 && w.k.looks[0].sorry >= 0.5, `${s}: heavily, ${w.a.vx.toFixed(0)}`);
+    });
+    // (the sure hand, and the same one who always leans away: from the meeting to the open landing. An ordinary hand's plays differ by ten seconds and more: five hundred of each, `npx tsx tools/inspect/headsPlay.ts --fetch 500`)
+    const T = fetching(['sure', 'sureleaves'], s, 1); console.log(`    ${s}: brings him ${T[0].middle.toFixed(1)} s, leaves him ${T[1].middle.toFixed(1)}`); assert.ok(T[0].middle < T[1].middle);
+  }
+});
+
+test('DOWN THROUGH THE HOLE, and no word from him: it goes for the open end of the floor under it, from whichever side it rolled in; his word there counts all the same; down over an edge it keeps its way', () => {
+  for (const way of [1, -1] as const) for (const from of [-200, 200]) for (const word of [0, 1, -1] as const) for (const easy of [true, false]) {
+    const row: HeadRow = { path: [{ x: 1000, y: 500, way: 1, land: { beds: [800, 1200], rest: 1000 } }, { x: 1000, y: 845, way }, { x: 1000 + way * 350, y: 1190, way: 1 }], end: { x: 2000, y: 1535 } }, b = new Ball(row, easy);
+    Object.assign(b, { asleep: false, x: 1000 + from }); b.leaves(0); for (let i = 0; i < 400 && !(b.k === 1 && !b.air); i++) b.step(1 / 30, i === 3 ? word : 0);
+    assert.equal(b.k, 1); assert.equal(b.dir, word || way, `${from} ${word}`); if (word) continue; let n = 0; while (!(b.y > 1100 && !b.air) && n++ < 400) b.step(1 / 30, 0); assert.ok(n < 400); assert.equal(b.dir, way);
+  }
+});
+
 test('NOBODY IS LEFT FOR GOOD: one behind him goes after him, to the open ends; one he leaves asleep wakes, comes down to the floor over his and waits there at the edge, awake, and calls; he hops off, climbs up, on to it, and both are there: under 8 seconds', () => {
   for (const s of BOTH) onHeads('house', s, () => {
     // (he rides the front one; the other is a floor behind: no wall gets it)
-    const q = laid('house', [7, 0], [6, 0]); q.b.k = 5; q.b.x = q.k.row.path[5].x + 250; q.b.y = q.k.row.path[5].y - HEAD.r; q.k.pair.met = true; q.go(12); assert.ok(!q.b.asleep && q.b.k > 6, `${s}: it lies on floor ${q.b.k + 1}`);
+    const q = laid('house', [7, 0], [5, 250]); q.k.pair.met = true; for (let i = 0; i < 300 && q.a.k < 12; i++) { const n = q.k.row.path[Math.min(q.a.k + 1, 11)].way; q.frame({ right: n > 0, left: n < 0 }); } assert.ok(!q.k.log.some((e) => e.n === 1 && e.what === 'sleeps') && q.b.k > 6, `${s}: it lies on floor ${q.b.k + 1}`);
     // (left asleep on the eleventh: he goes down on the landing)
     const L = laid('house', [11, 200], [10, -HEAD.shut], { two: true }); L.k.pair.met = true; assert.ok(L.wait(() => L.a.k === 12 && !L.a.air, 5)); const t0 = L.t; assert.ok(L.did('after') === 1); let i = 0;
     // (off, to the side the vine is on, and up)
@@ -73,13 +95,15 @@ test('NOBODY IS LEFT FOR GOOD: one behind him goes after him, to the open ends; 
     assert.ok(L.b.k === 12 && L.k.who === 1 && L.k.on === 'on' && L.t - t0 < (s === 'easy' ? 9 : 8), `${s}: ${(L.t - t0).toFixed(1)} s, he ${L.k.on} at ${L.r.p.x.toFixed(0)},${L.r.p.y.toFixed(0)}, it on floor ${L.b.k + 1}`);
     // (it stands where he can see it: at the edge, over the landing, its eyes open; and never comes down by itself)
     const w = laid('house', [12, 0], [10, -HEAD.shut], { two: true }); w.k.pair.met = true; assert.ok(w.wait(() => w.b.k === 11 && w.b.edge, 9)); w.go(6); assert.ok(w.b.k === 11 && w.b.edge && !w.b.asleep && w.k.looks[1].open[0] > 0.9);
+    // (he is up on it: time for a word before it goes over the edge)
+    Object.assign(w.a, { x: w.k.row.path[12].land!.beds[0], bed: true }); w.k.who = 1; w.k.on = 'on'; Object.assign(w.r.p, { x: w.b.x, y: w.b.top, vx: 0, vy: 0, grounded: true }); let up = 0; while (!w.b.air && up < 4) { w.frame(); up += 1 / 30; } assert.ok(up > TWO.up - 0.05 && up < TWO.up + 0.4, `${s}: ${up.toFixed(2)} s`);
   });
 });
 
 test('OVER TO THE OTHER: a hop with his thumb toward it, up to 210 px; further off, or the other way, he comes down where he was; between two that roll a fall is a heart on Normal, none on Easy, and he stands on the floor', () => {
   for (const s of BOTH) onHeads('ride', s, () => {
     const hop = (d: number, lean: 1 | -1) => { const q = laid('ride', [2, -60], [2, -60 + d]), dir = (q.k.row.path[2].way * lean) as 1 | -1, pad = { right: dir > 0, left: dir < 0, jump: true }; q.frame({ ...pad, press: true }); for (let i = 0; i < 10; i++) q.frame(pad); q.wait(() => q.k.on === 'on' || q.k.on === 'waits', 2); return q; };
-    for (const d of [140, 170, 205]) assert.equal(hop(d, 1).k.who, 1, `${s}, ${d} px`); assert.equal(hop(240, 1).k.who, 0); assert.equal(hop(170, -1).k.who, 0);
+    for (const d of [140, 170, 205]) { const q = hop(d, 1); assert.equal(q.k.who, 1, `${s}, ${d} px`); q.frame(); assert.ok(q.k.pair.met); } assert.equal(hop(240, 1).k.who, 0); assert.equal(hop(170, -1).k.who, 0);
     const q = laid('ride', [2, -60], [2, 100]); q.k.on = 'over'; Object.assign(q.r.p, { x: q.a.x + (q.a.dir > 0 ? 90 : -90), y: q.a.top - 20, vy: 0, grounded: false }); q.b.k = 4; q.b.y = q.k.row.path[4].y - HEAD.r; const f = q.k.row.path[2]; assert.ok(q.wait(() => q.did('missed') === 1, 2)); q.go(0.8); assert.ok(Math.abs(q.r.p.y - f.y) < 2 && q.k.on !== 'over', `${s}: he stands at ${q.r.p.y}`); assert.equal(q.r.p.hp, s === 'normal' ? 4 : 5);
   });
 });
@@ -113,6 +137,8 @@ test('THE FACE: a bed opens its eye a breath later; both open together, and the 
 test('OUT OF THE PICTURE: the one he is not on shows in a round window at that edge and that height; not while it is in it, nor the one under him', () => {
   onHeads('ride', 'normal', () => {
     const q = laid('ride', [6, 0], [2, 100], { two: true }), v = (x: number, y: number) => ({ x, y, w: 390 / 0.89, h: 844 / 0.89, zoom: 0.89 }) as Parameters<typeof q.k.behind>[0]; assert.deepEqual(q.k.behind(v(q.a.x - 200, q.a.y - 400)).map((b) => [b.n, b.side]), [[1, q.b.x < q.a.x ? -1 : 1]]); assert.deepEqual(q.k.behind(v(q.b.x - 200, q.b.y - 400)), []);
+    // (none before he has come to the ride)
+    const h = rider('ride'); Object.assign(h.r.p, { x: h.k.row.path[0].x - 1600, y: h.k.row.path[0].y }); h.frame(); assert.deepEqual(h.k.behind(v(h.r.p.x, h.r.p.y - 400)), []); const s = q.k.behind({ x: q.b.x - 3000, y: q.b.y - 480, w: 844 / 0.6, h: 390 / 0.6, zoom: 0.6 })[0]; assert.ok(s.side === 1 && s.y * 0.6 <= 195 + 1, 'sideways never down where the buttons are');
     const far = q.k.behind(v(q.b.x + 200, q.b.y - 400)); assert.ok(far[0].side === -1 && Math.abs(far[0].y - 400) < 2); assert.ok(q.k.behind(v(q.b.x - 200, q.b.y + 300))[0].y === 150 / 0.89 && Math.abs(q.k.behind(v(q.b.x - 200, q.b.y - 2000))[0].y - (844 - 120) / 0.89) < 1); assert.equal(q.k.behind(v(q.b.x - 430, q.b.y - 400)).length, 0); assert.equal(q.k.behind(v(q.b.x - 470, q.b.y - 400))[0].side, 1, 'out on the right');
   });
 });
@@ -127,7 +153,7 @@ test('HE FALLS, AND IS PUT BACK at a flag: both heads sleep on his floor, a shut
 test('AT THE BOTTOM each lies down in its own place, and is taken from there once: no longer drawn, moved, or a floor', () => {
   onHeads('hard', 'normal', () => {
     const q = rider('hard'); q.on(); assert.equal(q.k.takeHead(0), null); assert.ok(bringsDown(q, 120) < 120); const h = q.k.row.homes!, e = q.k.row.end; for (const n of [0, 1] as const) { const t = q.k.takeHead(n)!; assert.ok(t.x === h[n] && t.y === e.y - HEAD.r && Number.isFinite(t.turn)); assert.equal(q.k.takeHead(n), null, 'once'); }
-    for (let i = 0; i < 40; i++) q.frame(); assert.equal(q.r.p.y, e.y, 'he stands on the floor');
+    let asked = 0; const H = q.e.pieceHost as unknown as { frame: (b: unknown) => void }, was = H.frame; H.frame = (b) => { asked++; was(b); }; for (let i = 0; i < 40; i++) q.frame(); H.frame = was; assert.equal(asked, 0, 'the view is no longer its own'); assert.equal(q.r.p.y, e.y, 'he stands on the floor');
   });
 });
 
@@ -145,6 +171,6 @@ test('two laid wrong throw, in words', () => {
   bad('ride', (L) => { L.beats[0].climbs!.splice(3, 1); }, /floor 4: no vine under its open end/); bad('ride', (L) => { h(L).second!.at = 60; }, /the second head: on floor 3, 60 px along/); bad('ride', (L) => { h(L).homes = [h(L).end.x - 90, h(L).end.x + 330]; }, /the two heads' homes/);
   bad('ride', (L) => { delete h(L).second; }, /it wants two heads, and there is one/); bad('ride', (L) => { const f = h(L).path[8].land!; f.beds = [f.beds[0] + 80, f.beds[1]]; }, /206 px or more from the middle to a bed/); bad('hard', (L) => { const f = h(L).path[3]; f.land!.beds = [f.land!.beds[0], f.x + 60]; }, /they come down at/);
   bad('ride', (L) => { floors(L).push({ x0: h(L).end.x - 90, x1: h(L).end.x + 90, y: h(L).path[8].y, thin: 26, style: 'moss_stone' }); }, /no hole in the floor/); bad('ride', (L) => { const y = h(L).path[8].y; L.beats[0].floors = floors(L).filter((f) => !((f.thin ?? 0) > 200 && f.y + f.thin! === y + HEAD.slab)); }, /no wall beside its bed/);
-  bad('ride', (L) => { const y = h(L).path[4].y; L.beats[0].floors = floors(L).filter((f) => !((f.thin ?? 0) > 200 && f.y + f.thin! === y + HEAD.slab)); }, /floor 5: no wall at its closed end/); bad('ride', (L) => { h(L).path[4].roll = 250; }, /it rolls 250 px\/s/);
+  bad('ride', (L) => { const y = h(L).path[4].y; L.beats[0].floors = floors(L).filter((f) => !((f.thin ?? 0) > 200 && f.y + f.thin! === y + HEAD.slab)); }, /floor 5: no wall at its closed end/); bad('ride', (L) => { h(L).path[4].roll = 250; }, /it rolls 250 px\/s/); bad('ride', (L) => { h(L).path[4].shut = 60; }, /floor 5 at x \d+: its closed end 60 px from the landing: 90 to 180/); assert.doesNotThrow(() => layDirect(threadFixtureLevel(HEADS_TOY), headsHouseLayout('normal', 100), 'normal'));
   const line = (on: string) => (L: DirectLayout) => { L.beats[0].says = [{ x: 1800, text: 'Hm.', on }]; }; bad('hard', line('heads:open:2'), /no moment/); for (const on of ['heads:heard', 'heads:wrong', 'heads:met', 'heads:one', 'heads:missed', 'heads:open:1']) { const L = headsHardLayout('normal'); line(on)(L); assert.doesNotThrow(() => layDirect(threadFixtureLevel(HEADS_HARD), L, 'normal'), on); }
 });
