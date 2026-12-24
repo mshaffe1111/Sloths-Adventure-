@@ -2152,7 +2152,7 @@ export class GameEngine {
   public stop() {
     // (left with a picture open: its thumbs go back)
     if (this.picture) { this.closePicture(); this.input.takeThumbs(null); }
-    this.input.takeThumbs?.(null); // (ENG-W6LEAF: left with a piece owning his thumbs: they go back)
+    if (this.input.thumbs) this.input.takeThumbs(null); // (ENG-W6LEAF: left with a piece owning his thumbs: they go back)
     // left with the run under way (the pause menu's exits, Restart; also in the last life's beat, before its Game Over report): what
     // it did is filed, so a medal that popped in play is kept. A run that already ended was filed then; a stopped engine is not again.
     if (this.isRunning && (!this.isGameOver || this.down?.last)) this.report(false, 0, true);
