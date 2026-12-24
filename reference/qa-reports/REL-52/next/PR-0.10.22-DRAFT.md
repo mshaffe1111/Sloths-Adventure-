@@ -1,6 +1,6 @@
-# Release 0.10.22: out of the gray (World 6, 6-1 to 6-9 made by hand)
+# Release 0.10.22: the water, and everybody in it (World 6, 6-1 to 6-9 made by hand)
 
-**Candidate:** `t-eng-w6a`, [HEAD: the hash that ships; this text was read against `082041f6f71d2774ff6f19977159ef4ebbc911f9`]. Its full candidate run: [CI: run, jobs, tests]. Built on 0.10.21 (PR #98, main `e5ffee51bfb4151fccb9281b3a3a0d6dbf02b432`).
+**Candidate:** `t-eng-w6a`, frozen at `9cbaa5b5629ba8d99c28d226fb8a5e69678c6d6a`. Its full candidate run: 51496389616, [CI: jobs, tests]. Built on 0.10.21 (PR #98, main `e5ffee51bfb4151fccb9281b3a3a0d6dbf02b432`).
 **Merging:** please use **"Create a merge commit"** (the other two buttons would stop the live site from publishing).
 
 ## What a player gets
@@ -15,7 +15,9 @@ Nine new hand-made stages in the great swamp. They take the place of the old 6-1
 - **6-7, The Old Mill.** Three wheels, in any order. Each one moves water and makes another way easier.
 - **6-8, Stilt Climb.** Bare paper and black ink: his climb paints the picture, colour where he has been.
 - **6-9, Everybody Was There.** The roof of leaves is shut. He pulls, a leaf as big as a house opens, and somebody was already sitting there.
-- **What's New, 0.10.22:** [WORDS: the lead's yes to the lines in `next/WHATS-NEW-0.10.22.md`, and the version number, which still says 0.10.21]
+- **What's New, 0.10.22, "The water, and everybody in it"** (the lead's words): "World 6: nine new stages down in the mangroves. And I can swim!" / "6-1, 6-2: clear water is lovely. Gray water bites. So I keep my toes
+  up." / "6-3: they were running! Really slowly! And I ran on their backs." / "6-4: I let the sea in. Then I swam home over everything I had just walked." / "6-5: Dot and I, two in one basket. Her giggle is the warning." /
+  "6-6: the roots go dark. I stand still, and the light comes to me." / "6-7: three old wheels, and something Dot left me." / "6-8: I climb, and the picture turns to color. 6-9: everybody was there."
 
 ## What else changes
 - **No other level's layout moves.** Against release 0.10.21 every level outside World 6 lays exactly the same, 3,264 builds (REPORTED, ENG-W5T, `aafcbe42cd`; CHECKED, REL-52, on World 7's working base: 93 of 102 stages the same, the
@@ -25,13 +27,14 @@ Nine new hand-made stages in the great swamp. They take the place of the old 6-1
 - A card of Dot's that must lie over him goes faint. While she is away from him, her words and her picture stay away too.
 
 ## Known, and left for later
-- **6-7, two drawings:** thick roots that hang into the pool end in a round stub in open water; as the cellar fills, new blue stands beside old gray on an upright line for a third of a second.
+- **6-7:** as the cellar fills, new blue stands beside old gray on an upright line for a third of a second.
+- **6-8:** one story line (Flicker's "That bit of paper just flew off.") is read whole in 6 plays of 8: a first lesson about a crumbling floor may come in over it, as in every world.
 - **6-9 on Easy:** in 360 test plays one child missed the same leap three times and was lifted over. The other 359 got home alone.
 - **6-8's brave way** costs the most hearts there: a last cracked branch, 9 of 25 hearts in 72 test plays. The root over it is free.
 - **6-2:** a child who trusts the wrong side of a wet root may lose about two hearts on those roots; that number is a guess, not a count.
 - **6-9's goal card** has a long title: held sideways, the "Normal" chip goes to a second line.
 - **Frame time was read on a machine with no graphics chip.** It can say "no dearer than before", not how a phone feels.
-- [OPEN: what ENG-W6A's page still names on the day]
+- **buildcheck may go red by chance:** 1-1's build time stands at its line on the live game too, red about one time in five; run it once more before hunting. (REPORTED, ENG-W6A)
 
 **Speed**, of 4-3, upright / sideways; our bar is 1.2: 6-1 0.80 / 0.92, 6-2 0.63 / 0.87, 6-3 1.05 / 1.02, 6-4 0.98 / 1.04, 6-5 1.10 / 0.93, 6-6 1.01 / 1.03, 6-7 0.93 / 0.96, 6-8 1.13 / 0.96, 6-9 1.09 / 0.99.
 (REPORTED: ENG-W6MUD, DIRECT-62, ENG-W6A, ENG-LIGHT; walked before the last small changes. 6-8 upright has little room left.)
@@ -39,13 +42,15 @@ Nine new hand-made stages in the great swamp. They take the place of the old 6-1
 ## The checks
 | Check | On | By | Result |
 |---|---|---|---|
-| the whole test suite and every gate | [HEAD] | CI | [CI] |
+| the whole test suite and every gate, CI 51496389616 | `9cbaa5b56` | CI | [CI] |
+| the same before it, CI 51483423177 | `228fb277e` | CI | 29 of 31 jobs green; the two reds were named beforehand: artUse (cured by 0.10.21 under it) and vineSelfSwing (the test learned which way a level goes, the lead's yes) (REPORTED, ENG-W6A) |
 | test players of every kind, both settings, all nine levels | `718559c09`, `1625f809a` | ENG-BOTS2 | 972 of 972 home; 13 plays were helped on the way, 6-8 twelve, 6-9 one (REPORTED) |
-| the same again after the flags and ropes moved | `77d851ac4` | ENG-W6A | 1,296 plays with the two runs above, everybody home |
+| the same again after the last changes: all nine, then 6-2 and 6-8 | `77d851ac4`, `082041f6f` | ENG-W6A, ENG-BOTS2 | everybody home, 216 of 216 on the last; five plays of 6-8 were helped once (REPORTED) |
+| the layout lock against 0.10.21 | `fe873bdbf` | ENG-W6A | 93 of 102 stages the same, 2,976 of 3,264 builds; only 6-1 to 6-9 differ (REPORTED) |
 | draw check, all nine, both shapes, both seas | `da4deee8a` | ENG-W6A | PASS, 20 of 20 |
 | paint check, 6-1 to 6-9 | World 7's base over `c24db5753` | REL-52 | PASS, no known breach left |
 | the store build | `082041f6f` | REL-52 | "Store build check passed" (CHECKED) |
-| played start to door | [HEAD] | the lead, Matt | [PLAYED: who, which levels, what they said] |
+| played start to door | `9cbaa5b56` | the lead, Matt | [PLAYED: who, which levels, what they said] |
 
 ## Play Store §6
 | # | Item | Proof |
