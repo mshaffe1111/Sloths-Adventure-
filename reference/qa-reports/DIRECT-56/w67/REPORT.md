@@ -1,3 +1,21 @@
+# 6-7 "The Old Mill": where it stands (DIRECT-56, 12-23, 8:10 PM ET)
+**The level is commit bde669307743b83651e9e1d416474d1adf173dd0**, one commit on World 6's join b3f5ad4565e4190d9cb4ccec13d79766b4a81ca2. The sections below are of the cuts before it, kept as history.
+
+**What this cut changed**
+- The letting go (x about 9,290, Normal): the lower root begins right under the upper one's end and lies 234 lower. His thumb may go to the side up to 3 frames after he lets go (before: only in the same frame). A second place like it at the last roots (x about 15,150). Easy has neither. A test holds both.
+- Flags under 2,300 px apart, first counted from x 0; on Easy a heart by each of the ten.
+- Five walls 44 px wide or more (paintcheck PASS). The first try squeezed two gaps he swims and hops through, and 27 of 108 plays never got home; laid again so that every gap keeps its size.
+- What the high wheel shows: the picture went to the cellar and came home before any water was in it. It looks lower now, and he sees it come in.
+- The first raft's shaft is 150 wide, like the second.
+
+**CHECKED:** directLevel67, wayside, handMade, handMadePace, finds, fallEnds, ciTests 89 of 89 (before the last petal was taken out; directLevel67 again after it). Pace in all six orders, both settings: no lift, 127 s the quickest, 3.8 s the longest quiet. 72 plays (kid, adult, child, 2 seeds): all home, 15 of them lifted by the tool, 14 at the one place below the high wheel. petals, easyMode, levels tests: four reds, naming 6-3, 6-4 and 6-6; three of them stop before they come to 6-7, whose validator, hearts and flags I read by themselves: right.
+
+**NOT CLEAN:** the letting go is fair, not easy: 4 frames late he still falls past. The first wheel's look was not photographed on this cut. The thick roots hanging into water end in a stub (drawing, with ENG-W6A). Not played on the built page by me; draw check, whole suite and frame time not run on this commit.
+
+Pictures: letting-go-*.jpg (before the shafts were made alike), what-the-wheels-show-*.jpg.
+
+---
+
 # 6-7 "The Old Mill": where it stands (DIRECT-56, 12-23, 6:45 PM ET)
 **The level is commit 9849a6c64b038e7075dfe52d7453634d7a0cebd3**, on World 6's join 5635de26ef988f5c0410a7ea3feb7d173e7b7456. What follows below this section was written of the first cut (385789b73) and is kept as history.
 
