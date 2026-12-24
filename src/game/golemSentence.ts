@@ -5,7 +5,7 @@
  * nothing that was laid; in the way of his walk the sentence is lost; where a knock lands a heart goes (Easy: none). Pure of drawing and of the engine. `x` from the room's left, `up` from its floor.
  */
 export const SAID = {
-  breath: 2, says: 1.9, knock: 0.28, scratches: 1.6, /** so long after its last knock a sentence is over (s) */ last: 0.15,
+  breath: 2, says: 1.9, knock: 0.28, scratches: 1.6, /** so long after its last knock a sentence is over (s) */ last: 0.15, /** his eyes set off along the road so long after Pokey stands, and take so long (s) */ eyes: { from: 0.25, takes: 1.1 },
   /** the plain stone in the middle, low, walked up on: it has no face, and never moves */
   stone: { x0: 168, x1: 272, h: 24 },
   /** they rise toward the middle: off the ledge with the thumb down he lands at a low place, never on the stone, where his own road would lie. (Each goes in under the next, further than DIRECT-54's:
@@ -125,6 +125,18 @@ export class GolemSentence {
     out.push({ what: 'scratches' });
   }
   private stops(why: 'moved' | 'walked' | null, out: SaidEvent[]) { this.mode = 'back'; this.back = 0.6; this.plan = null; this.still = 0; if (!this.done) this.lit = [false, false, false]; if (why) { this.count[why]++; out.push({ what: why }); } }
+  /** THE GIANT'S EYES (the lead's wish; DIRECT-54): while Pokey stands for the breath they run along the road he has laid, as the hand will. Is he on it, they stop at him, wide: so he is told
+   *  before anything goes wrong. `x` from the room's left; null: they look where they like */
+  eyes(him: { x: number; up: number }): { x: number; on: boolean } | null {
+    const n = this.knocks.length, E = SAID.eyes;
+    if (this.mode !== 'ear' || this.still < E.from || !n) return null;
+    const P = this.road.slice(0, this.knocks[n - 1].i + 1), near = (a: number, b: number, q: readonly [number, number]) => Math.abs(a - him.x) < q[0] && Math.abs(b - him.up) < q[1];
+    let k = P.findIndex(([a, b], i) => i >= (P.length > 1 ? 1 : 0) && near(a, b, SAID.walk));
+    const hit = this.knocks.find((q) => near(q.x, q.up, SAID.hit));
+    if (hit && (k < 0 || hit.i < k)) k = hit.i;
+    const u = Math.min(1, (this.still - E.from) / E.takes) * (P.length - 1), on = k >= 0 && u >= k;
+    return { x: P[Math.round(on ? k : u)][0], on };
+  }
   /** back at the flag: what he has said stays said, what was laid is gone */
   again() { this.knocks = []; this.road = []; this.mode = 'ear'; this.plan = null; this.still = 0; this.bad = null; this.itch = 0; this.lit = [false, false, false]; }
 }

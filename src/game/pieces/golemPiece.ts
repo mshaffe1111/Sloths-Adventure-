@@ -305,7 +305,7 @@ export class GolemPiece extends CopyHandPiece {
     this.drawRings(ctx);
     if (part === 'after' && this.glee > 0) this.drawLaugh(ctx, host);
     if (this.dawn > 0) this.drawStorey(ctx, host);
-    if (part === 'three' || part === 'end') this.drawSaid(ctx); else this.drawRune(ctx);
+    if (part === 'three' || part === 'end') { this.drawEyes(ctx, host); this.drawSaid(ctx); } else this.drawRune(ctx);
   }
   /** the third ring: its stairs, the plain stone, the places to knock on, and the road he has laid: gold what the giant will do, pale what he has walked since */
   private drawSaid(ctx: CanvasRenderingContext2D) {
@@ -313,8 +313,8 @@ export class GolemPiece extends CopyHandPiece {
     ctx.save();
     ctx.lineCap = ctx.lineJoin = 'round';
     ctx.strokeStyle = '#3a3f49'; ctx.lineWidth = 2;
-    if (!over) for (const [a, b, up] of SAID.steps) { const [x, y] = at(a, up); ctx.fillStyle = '#6d7582'; ctx.beginPath(); ctx.roundRect(x, y, b - a, 20, 4); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#a9b1bd'; ctx.fillRect(x + 3, y, b - a - 6, 5); }
-    { const Q = SAID.stone, [x, y] = at(Q.x0, 0); ctx.fillStyle = '#8f97a3'; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + 20, y - Q.h); ctx.lineTo(x + Q.x1 - Q.x0 - 20, y - Q.h); ctx.lineTo(x + Q.x1 - Q.x0, y); ctx.fill(); ctx.stroke(); }
+    if (!over) for (const [a, b, up] of SAID.steps) { const [x, y] = at(a, up); ctx.fillStyle = '#6d7582'; ctx.beginPath(); ctx.moveTo(x + 2, y); ctx.lineTo(x + b - a - 2, y); ctx.lineTo(x + b - a + 11, y + 21); ctx.lineTo(x - 11, y + 21); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#a9b1bd'; ctx.fillRect(x + 3, y, b - a - 6, 5); }
+    { const Q = SAID.stone, [x, y] = at(Q.x0, 0); ctx.fillStyle = '#8f97a3'; ctx.beginPath(); ctx.moveTo(x - 13, y); ctx.lineTo(x + 12, y - Q.h - 1); ctx.lineTo(x + Q.x1 - Q.x0 - 12, y - Q.h - 1); ctx.lineTo(x + Q.x1 - Q.x0 + 13, y); ctx.fill(); ctx.stroke(); }
     if (!over) {
       const n = S.knocks.length ? S.knocks[S.knocks.length - 1].i + 1 : 0, dots = (from: number, to: number, r: number, c: string, alpha: number) => { ctx.fillStyle = c; ctx.globalAlpha = alpha; let far = 0; for (let i = Math.max(1, from); i < to; i++) { far += Math.hypot(S.road[i][0] - S.road[i - 1][0], S.road[i][1] - S.road[i - 1][1]); if (far < 17) continue; far = 0; const [x, y] = at(S.road[i][0], S.road[i][1] + 7); ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); } ctx.globalAlpha = 1; };
       dots(1, n, 4, '#ffd98a', 0.95);
@@ -336,6 +336,21 @@ export class GolemPiece extends CopyHandPiece {
     const ring = (x: number, y: number) => { ctx.beginPath(); ctx.ellipse(x, y + 8, 46, 12, 0, 0, 7); ctx.stroke(); };
     for (const q of this.it.prints) ring(q.k === 'punch' ? q.x + q.f * COPY.fist : q.x, q.y);
     for (const q of this.stood) { ctx.globalAlpha = Math.min(1, q.t * 5); ring(q.x, q.y); }
+    ctx.restore();
+  }
+  /** the third ring: his eyes go along the road, and stop at Pokey if he stands on it, wide, and blink; over the ones he has */
+  private drawEyes(ctx: CanvasRenderingContext2D, host: PieceHost) {
+    const R = this.room, p = host.player, e = this.fight.part === 'three' ? this.said!.eyes({ x: p.x - R.x0, up: R.floor - p.y }) : null;
+    if (!e) return;
+    const { k: big, lift, aside } = CopyHandPiece.size(host), look = Math.max(-1, Math.min(1, (e.x - (this.middle - R.x0)) / 120)), blink = e.on && this.said!.still % 0.5 < 0.12 ? 0.15 : 1, r = e.on ? 19 : 15;
+    ctx.save();
+    ctx.translate(this.middle - aside, R.floor - lift); ctx.scale(big, big);
+    for (const s of [-1, 1]) {
+      ctx.fillStyle = '#5d6470'; ctx.beginPath(); ctx.ellipse(s * 70, -330, 42, 33, 0, 0, 7); ctx.fill();
+      ctx.fillStyle = '#23262d'; ctx.beginPath(); ctx.ellipse(s * 70, -330, e.on ? 42 : 40, (e.on ? 34 : 23) * blink, 0, 0, 7); ctx.fill();
+      ctx.fillStyle = e.on ? '#fff6dc' : '#ffd98a'; ctx.beginPath(); ctx.ellipse(s * 70 + look * 18, -330 + (e.on ? 5 : 2), r, r * blink, 0, 0, 7); ctx.fill();
+      if (e.on) { ctx.fillStyle = '#23262d'; ctx.beginPath(); ctx.ellipse(s * 70 + look * 18, -325, 6, 6 * blink, 0, 0, 7); ctx.fill(); }
+    }
     ctx.restore();
   }
   /** his mouth open and his eyes shut, over the ones he has */
