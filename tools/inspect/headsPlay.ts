@@ -16,7 +16,7 @@ import { HEAD, shutOf, TWO, type Ball } from '../../src/game/headRoll.ts';
 import type { HeadPiece } from '../../src/game/pieces/headPiece.ts';
 
 export type Toy = 'ride' | 'hard' | 'even' | 'house';
-export type Hand = 'sure' | 'ordinary' | 'child' | 'forgets' | 'never';
+export type Hand = 'sure' | 'ordinary' | 'child' | 'forgets' | 'never' | 'leaves' | 'sureleaves';
 /** how long an eye of the face stays open (s), for a count: --open 1.8 */
 let SHUT7: number | undefined; export const shut7 = (s?: number) => { SHUT7 = s; };
 let OPEN: readonly [number, number] | undefined; export const opens = (s?: number) => { OPEN = s ? [s, s] : undefined; };
@@ -62,6 +62,9 @@ const WAYS: Record<Hand | 'patient', Way> = {
   ordinary: { says: [0.5, 1.5], over: [0.4, 1.4], wrong: 0.15, fetch: true, bars: 0.8, far: 0.5, waits: 0.4, here: false, idle: 0.02 },
   child: { says: [0.5, 2.2], over: [0.7, 2.6], wrong: 0.2, fetch: true, bars: 0.5, far: 0.5, waits: 0.3, here: true, idle: 0.05 },
   forgets: { says: [0.4, 1], over: [0.4, 1], wrong: 0.05, fetch: false, bars: 0.8, far: 0.5, waits: 0.4, here: false, idle: 0.02 },
+  // (an ordinary and a sure hand who lean AWAY from the one who sleeps, and fetch it at the landing: is forgetting quicker?)
+  leaves: { says: [0.5, 1.5], over: [0.4, 1.4], wrong: 0.15, fetch: false, bars: 0.8, far: 0.5, waits: 0.4, here: false, idle: 0.02 },
+  sureleaves: { says: [0.25, 0.5], over: [0.2, 0.4], wrong: 0, fetch: false, bars: 1, far: 1, waits: 1, here: false, idle: 0 },
   never: { says: [0.4, 1], over: [1, 2.5], wrong: 0.05, fetch: true, bars: 0.8, far: 0, waits: 0, here: false, idle: 0 },
 };
 /** ANY STATE THERE IS, AND BOTH ARE BROUGHT DOWN by this hand, for as long as it takes (s): the time it took */
@@ -132,6 +135,13 @@ export function losing(who: Hand, s: 'normal' | 'easy', n: number): { wall: numb
   }
   return { wall: wall / n, both: both / n, at, fetch, t: t / n };
 }
+/** IS FORGETTING THE QUICKER WAY? From the meeting to the open landing (s), `n` plays of each hand */
+export function fetching(hands: readonly Hand[], s: 'normal' | 'easy', n: number): Array<{ who: Hand; middle: number; mean: number; give: number; slow: number }> {
+  return hands.map((who) => {
+    const T: number[] = []; for (let i = 1; i <= n; i++) { const L = rides(who, 'house', s, i).log; T.push(L.find((e) => e.what === 'opens')!.t - (L.find((e) => e.what === 'meet') ?? L.find((e) => e.what === 'changes'))!.t); }
+    T.sort((a, b) => a - b); const mean = T.reduce((a, b) => a + b, 0) / n; return { who, middle: T[n >> 1], mean, give: Math.sqrt(T.reduce((a, b) => a + (b - mean) ** 2, 0)) / n, slow: T[Math.floor(n * 0.9)] };
+  });
+}
 export interface Rode { down: boolean; t: number; yawns: number; meets: number; changes: number; bars: number; missed: number; sleeps: number; hearts: number; log: HeadPiece['log'] }
 export function rides(who: Hand | 'patient', toy: Toy, s: 'normal' | 'easy', seed = 1, most = 240): Rode {
   return onHeads(toy, s, () => { const q = rider(toy); q.on(); const t = bringsDown(q, most, who, seed); return { down: q.both(), t, yawns: q.did('yawn'), meets: q.did('meet'), changes: q.did('changes'), bars: q.did('bar'), missed: q.did('missed'), sleeps: q.did('sleeps'), hearts: 0, log: q.k.log }; });
@@ -142,6 +152,10 @@ if (process.argv[1]?.endsWith('headsPlay.ts')) {
     const [from, to] = arg('hands', '').split('-').map(Number), bad: string[] = []; let n = 0, most = 0;
     for (let i = from; i <= to; i++) { const q = anyHand((['ride', 'hard', 'even'] as const)[i % 3], i % 2 ? 'normal' : 'easy', i); n += Number(q.down); most = Math.max(most, q.t); bad.push(...q.bad); if (!q.down) bad.push(`hand ${i}: NOT DOWN, he at ${q.q.r.p.x.toFixed(0)},${q.q.r.p.y.toFixed(0)} ${q.q.k.on}; ${q.q.balls().map((b) => `${b.n}: floor ${b.k + 1} x ${b.x.toFixed(0)} ${b.asleep ? 'asleep' : b.bed ? 'in bed' : 'awake'}`).join(', ')}; ${q.q.k.log.slice(-6).map((e) => `${e.t.toFixed(1)} ${e.n ? 'B' : 'A'}${e.k + 1} ${e.what}`).join(' | ')}`); }
     console.log(`any hand, ${from} to ${to}: ${n} of ${to - from + 1} have both down after it (the longest took ${most.toFixed(0)} s)`); console.log(bad.slice(0, 40).join('\n')); process.exit(bad.length ? 1 : 0);
+  }
+  if (process.argv.includes('--fetch')) {
+    for (const s of ['normal', 'easy'] as const) for (const r of fetching(['sure', 'sureleaves', 'ordinary', 'leaves'], s, Number(arg('fetch', '500')))) console.log(`${s} ${r.who.padEnd(10)} from the meeting to the open landing: middle ${r.middle.toFixed(1)} s, mean ${r.mean.toFixed(1)} +- ${r.give.toFixed(2)}, the slowest tenth over ${r.slow.toFixed(1)}`);
+    process.exit(0);
   }
   if (process.argv.includes('--losing')) {
     const N = Number(arg('seeds', '40')); if (arg('shut7', '')) shut7(Number(arg('shut7', '')));

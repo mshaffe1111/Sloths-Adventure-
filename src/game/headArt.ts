@@ -1,5 +1,6 @@
 /** headArt — the rolling stone head, gray and code-drawn (headRoll.ts): the stone turns, the face stays upright, so that he can read it (DIRECT-52); lamps, bars, the light of its breath. Flat fills only. */
 import { HEAD } from './headRoll.ts';
+import { FONT_DISPLAY } from './fonts.ts';
 type G = CanvasRenderingContext2D;
 const INK = '#26262b', EDGE = '#5b5b63', BODY = '#a2a2aa', LIGHT = '#c9c9cf', DARK = '#83838c', BODY2 = '#b09a90', DARK2 = '#8f7a70', EYE = '#fffbe8', LAMP = '#ffcf6b';
 
@@ -99,6 +100,6 @@ export function drawWallFace(g: G, x: number, y: number, eyes: readonly [number,
 export function drawHeadWindow(g: G, x: number, y: number, size: number, side: -1 | 1, head: () => void, asleep: boolean, t: number) {
   const r = 27; g.save(); g.translate(x, y); g.scale(size, size); g.fillStyle = INK; g.beginPath(); g.moveTo(side * (r + 10), 0); g.lineTo(side * (r - 5), -11); g.lineTo(side * (r - 5), 11); g.closePath(); g.fill(); g.beginPath(); g.arc(0, 0, r, 0, 7); g.fill();
   g.beginPath(); g.arc(0, 0, r - 3, 0, 7); g.fillStyle = '#fffbe8'; g.fill(); g.save(); g.clip(); g.scale(0.4, 0.4); g.translate(0, 4); head(); g.restore();
-  if (asleep) { const u = (t * 0.5) % 1; g.globalAlpha = Math.sin(u * Math.PI); g.fillStyle = INK; g.font = 'bold 15px sans-serif'; g.textAlign = 'center'; g.fillText('z', -side * (16 + 6 * u), -20 - 12 * u); g.globalAlpha = 1; }
+  if (asleep) { const u = (t * 0.5) % 1; g.globalAlpha = Math.sin(u * Math.PI); g.fillStyle = INK; g.font = `15px ${FONT_DISPLAY}`; g.textAlign = 'center'; g.fillText('z', -side * (16 + 6 * u), -20 - 12 * u); g.globalAlpha = 1; }
   g.restore();
 }
