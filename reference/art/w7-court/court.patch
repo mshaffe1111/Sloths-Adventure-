@@ -1,0 +1,84 @@
+--- a/src/game/types.ts
++++ b/src/game/types.ts
+@@ -454,6 +454,8 @@
+   moves?: true;
+   /** drawn by a painted piece instead of the platform look: the lift's basket, a step of the carved steps, a porch deck (riverArt.ts), World 4's fern bridge, a bud's pad (patience.ts), a pushed boulder and a pool's floating log (w4Play.ts), and World 4's little mossy rocks to hop (`rock`, protoArt drawRockArt), the mailbox post at a porch's dead end in 2-6 (`post`, a knot: `lip`), and 6-8's ledges in World 6's pieces (`stilt`, w6StiltArt.ts), and a direct level's lip rock under a laid lip's picture (`lipRock`, direct/lay.ts lipRocks) */
+   art?: 'lift' | 'steps' | 'porch' | 'frond' | 'boulder' | 'poolLog' | 'orchid' | 'kit' | 'rock' | 'post' | 'stilt' | 'hidden' | 'crownLily' | 'snapStone' | 'lipRock' | 'bud' | 'deck' | 'stumps' | 'limb' | 'claw';
++  /** (World 7) one of the old court wall's carved stones lies on it (courtStone.ts): looks only */
++  stone?: 'gate' | 'shaft' | 'mass';
+   /** a piece's own block that IS the level's ground (the feast's tablecloth and cake, w5Feast.ts): a fall may set him back on it (fallPrice.ts), though a
+    *  piece draws it (`art` 'kit') */
+   ground?: true;
+--- a/src/game/direct/lay.ts
++++ b/src/game/direct/lay.ts
+@@ -212,7 +212,8 @@
+ export type Animal = keyof typeof BODY;
+ 
+ export interface Floor { x0: number; x1: number; y: number; /** a ROOF (roofHold.ts): its underside stops his drawn head, as no other block's does */ roof?: true; style?: 'log' | 'moss_stone' | 'branch' | 'fungus_shelf'; /** a thin shelf this deep (px), not a block down to the bed */ thin?: number; /** (World 5) it hangs by silk from over the screen (Platform.hung): drawn only; 'board' (World 6): old boards on two lianas (plankWalk.ts) */ hung?: true | 'board'; /** [ENG-W6TIDE] (World 6) old boards on a thin floor, held up: by the wall beside it, or on posts down to the ground (boards.ts) */ boards?: true; /** [ENG-W6TIDE] (World 6) a wreck's wood, `thin` 90 or more: drawn as a ship's side, one with the hull it touches (hull.ts) */ hull?: true; /** a wall or the floor of a trough: laid by `troughs`, never by hand (trough.ts, ENG-W6A) */ trough?: true; /** (World 5) drawn as two old mossy stumps standing on the bough under it (Platform.art 'stumps') */ stumps?: true; /** (World 5's great tree) a limb is drawn along it (Beat.limbs, limbLine.ts): no look of its own */ limb?: true; /** (World 5) low between two banks, and plainly a floor: no pit's shade on it (Platform.lit) */ lit?: true; /** a CRUMBLING shelf (the engine's 'fragile': it breaks under him and grows back) */ crumble?: true; /** a crumbling one that is OLD PLANKS ON TWO ROPES (plankWalk.ts): looks and sound only, the hold and the rule are the same */ planks?: true; /** `planks` and a hung board: on old brown rope, never on leafy lianas (Platform.ropes). A number: tied there (y), to a wall or a wreck he can see */ ropes?: true | number; /** a crumbling shelf holds this long once he lands on it (seconds; absent: the engine's 1.1). Laid as Platform.hold (the hold only: never Platform.crumbleAfter, World 7's ruin tile). Checked: only on a crumbling shelf, more than 0, and on Easy never under 1.1 (Easy never harder) */ crumbleAfter?: number; /** a DARK LEDGE's faint glints along its lip (glint.ts, ENG-37A; 3-7): seen from afar in the dark, gone in a light */ glints?: true;
+-  /** SOFT ground (World 5's rule, w5Kit.ts SOFT: a cushion, a moss bed): his eyes droop on it; stopped on it, he sits until he wiggles free */ soft?: true }
++  /** SOFT ground (World 5's rule, w5Kit.ts SOFT: a cushion, a moss bed): his eyes droop on it; stopped on it, he sits until he wiggles free */ soft?: true;
++  /** (World 7) one of the old court wall's carved stones lies on it (courtStone.ts, drawn by pieces/chairWallPiece.ts): looks only, the box is this floor's own */ stone?: 'gate' | 'shaft' | 'mass' }
+ /** a root under the roof: its two ends, the floor it hangs over and how far over it (the rope he hangs and creeps under) */
+ /** (each end is set under a giant glow-cap, CAP, unless `bare`) */
+ export interface Root { x0: number; x1: number; floor: number; up: number; bare?: true; /** the only way on (a root over water) */ required?: boolean; /** petals along it, this many, evenly */ petals?: number }
+@@ -1335,7 +1336,7 @@
+       }
+       if (f.boards || f.hull) { const no = f.hull ? hullFault(f) : boardsFault(f); if (no) throw new Error(`direct level ${config.id}: floor at x ${f.x0}..${f.x1} (y ${f.y}) in beat '${b.name}': ${no}`); } // [ENG-W6TIDE]
+       if (f.planks || f.hung === 'board' || f.ropes !== undefined) { const no = plankFault(f); if (no) throw new Error(`direct level ${config.id}: floor at x ${f.x0}..${f.x1} (y ${f.y}) in beat '${b.name}': ${no}`); } // (the plank walk)
+-      platforms.push({ id: pid++, x: f.x0, y: f.y, width: f.x1 - f.x0, height: f.thin ?? Math.max(L.height - f.y, GROUND_MIN), type: f.crumble ? 'fragile' : 'solid', style: f.style ?? 'log', ...(f.planks ? { planks: true, ownCrumbs: true } : {}), ...(f.ropes !== undefined ? { ropes: f.ropes } : {}), ...(f.hung ? { hung: f.hung } : {}), ...(f.stumps ? { art: 'stumps' } : f.limb ? { art: 'limb' } : f.boards || f.hull || f.trough ? { art: 'stilt', ...(f.hull || f.trough ? { hull: true } : {}) } : {}), ...(f.lit ? { lit: true } : {}), ...(f.crumble && f.crumbleAfter !== undefined ? { hold: f.crumbleAfter } : {}), ...(f.soft ? { soft: true } : {}), ...(f.roof ? { roof: true } : {}) } as Platform);
++      platforms.push({ id: pid++, x: f.x0, y: f.y, width: f.x1 - f.x0, height: f.thin ?? Math.max(L.height - f.y, GROUND_MIN), type: f.crumble ? 'fragile' : 'solid', style: f.style ?? 'log', ...(f.planks ? { planks: true, ownCrumbs: true } : {}), ...(f.ropes !== undefined ? { ropes: f.ropes } : {}), ...(f.hung ? { hung: f.hung } : {}), ...(f.stumps ? { art: 'stumps' } : f.limb ? { art: 'limb' } : f.boards || f.hull || f.trough ? { art: 'stilt', ...(f.hull || f.trough ? { hull: true } : {}) } : {}), ...(f.lit ? { lit: true } : {}), ...(f.crumble && f.crumbleAfter !== undefined ? { hold: f.crumbleAfter } : {}), ...(f.soft ? { soft: true } : {}), ...(f.roof ? { roof: true } : {}), ...(f.stone ? { stone: f.stone } : {}) } as Platform);
+       floorPlats.push(platforms[platforms.length - 1]);
+       if (f.boards || f.hull) (f.hull ? hullOwn : boardOwn).push(platforms[platforms.length - 1]); // [ENG-W6TIDE]
+       if (f.glints) glints.ledges.push({ x0: f.x0, x1: f.x1, y: f.y });
+--- a/src/game/direct/level73.ts
++++ b/src/game/direct/level73.ts
+@@ -76,15 +76,15 @@
+       },
+       {
+         name: '6 the bank', x0: bank, x1: ten,
+-        floors: [slab(bank, ten + W + 20, F), slab(bank - 6, bank - 6 + GATE.w, F - GATE.top, GATE.top - GATE.way)], flags: [{ x: bank + 60, floor: F }],
++        floors: [slab(bank, ten + W + 20, F), { ...slab(bank - 6, bank - 6 + GATE.w, F - GATE.top, GATE.top - GATE.way), stone: 'gate' }], flags: [{ x: bank + 60, floor: F }],
+         pictures: [{ id: 'second', x: second, floor: F, kind: easy ? 'cross-water-easy' : 'cross-water', seed, keeps: true }],
+       },
+       {
+         name: '8 the ten', x0: ten, x1: end,
+         // (solid under the sill past the ten: walking right under them led to an empty end)
+         floors: [
+-          slab(ten, ten + W + 20, T0, 24), slab(ten + W + 20, ten + SHAFT.mass, T0), slab(ten + SHAFT.rim, ten + SHAFT.at - CHAIR.w / 2, eleventh.y, SHAFT.seat - ledgeUp(1)),
+-          slab(ten + SHAFT.mass, end, room), slab(ten + SHAFT.mass, end, F - SHAFT.top, SHAFT.top - SHAFT.ceiling),
++          slab(ten, ten + W + 20, T0, 24), slab(ten + W + 20, ten + SHAFT.mass, T0), { ...slab(ten + SHAFT.rim, ten + SHAFT.at - CHAIR.w / 2, eleventh.y, SHAFT.seat - ledgeUp(1)), stone: 'shaft' },
++          slab(ten + SHAFT.mass, end, room), { ...slab(ten + SHAFT.mass, end, F - SHAFT.top, SHAFT.top - SHAFT.ceiling), stone: 'mass' },
+         ],
+         chairWalls: [{ x: ten, floor: F, from: ['first', 'second'], mode: 'asks', shows: true, beyond: eleventh }], loneChairs: [{ ...eleventh, animal: null, down: SHAFT.seat - SHAFT.floor }],
+         petals: petals([ten + 500, room], [ten + 560, room]),
+--- a/src/game/pieces/chairWallPiece.ts
++++ b/src/game/pieces/chairWallPiece.ts
+@@ -12,6 +12,7 @@
+ import { drawChair, drawCarvingGlow, drawColumn, drawFallenChair, drawHollow, drawLedge, drawLoosePetal, drawSigh, drawWall, drawWave } from '../chairArt.ts';
+ 
+ import { CEIL } from '../ceilingStone.ts';
++import { drawCourtStone, loadCourt } from '../courtStone.ts';
+ import { drawLeaving, isGone, KNOCKS, leaves, moodOf, stepLeaving, type Leaving } from '../chairLeaves.ts';
+ 
+ /** a wall as the stage holds it: which picture fills each flight (-1: its order is in the row), its seats' platforms, and its petals */
+@@ -57,7 +58,12 @@
+   /** what each chair did, and when (game time): for the tests and a toy's play log */
+   readonly log: Array<{ t: number; wall: number; what: string; seat: number }> = [];
+ 
++  /** the old court wall's own stones (Platform.stone) */
++  private readonly court: readonly Platform[];
++
+   constructor(private readonly stage: GeneratedStage, easy: boolean) {
++    this.court = stage.platforms.filter((q) => q.stone);
++    if (this.court.length) loadCourt();
+     const by = (id: number) => stage.platforms.find((q) => q.id === id) as Platform;
+     this.walls = (stage.chairWalls ?? []).map((laid) => ({ laid, run: new ChairWall(laid.row, easy), seats: laid.seats.map(by), guest: laid.guest < 0 ? undefined : by(laid.guest), petals: laid.petals.map((id) => stage.collectibles.find((q) => q.id === id)), falls: [], near: false, went: [], seen: [], turn: 0, hung: false }));
+     this.lone = (stage.loneChairs ?? []).map((laid) => ({ laid, run: newLone(), seat: by(laid.seat), on: 1 as const, ...(laid.animal === null && laid.down !== undefined ? { his: newHis() } : {}) }));
+@@ -254,6 +260,7 @@
+     const v = host.view, x0 = v.x - 140, x1 = v.x + v.w / v.zoom + 140, p = host.player, breath = breathNow(host.easy);
+     // (the wall stands behind the ledges he walks on; a gray toy's flat ground is drawn over all that is behind, so there the wall comes after it, and its ledges once more)
+     if (layer === 'back') { if (!this.stage.gray) for (const w of this.walls) if (w.laid.row.x < x1 && w.laid.row.x + CHAIR.cols * CHAIR.col > x0) drawWall(ctx, w.laid.row, w.laid.bed); return; }
++    for (const q of this.court) if (q.x < x1 && q.x + q.width > x0) drawCourtStone(ctx, q.stone!, q.x, q.y, q.width, q.height);
+     for (const w of this.walls) {
+       const r = w.laid.row, wide = CHAIR.cols * CHAIR.col;
+       if (w.near) for (const c of w.laid.carvings) drawCarvingGlow(ctx, c.x, c.floor, host.t);
