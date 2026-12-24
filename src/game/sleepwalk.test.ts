@@ -43,8 +43,8 @@ test('all in bed: one more comes, by herself, and it is over when she is in bed 
 });
 test('they walk into him and into one another: the whole line turns about, though he is gone after the first', () => {
   const r = new Sleepwalk(row({ gaps: [], boxes: [box(0, 600)] })), at: Him = { x: 250, y: 0, vx: 0, vy: 0, grounded: true };
-  while (!count(r, 'bump')) r.step(DT, at); run(r, 0.7, away);
-  assert.equal(count(r, 'bump'), 3); assert.deepEqual(r.walkers.map((w) => w.dir), [-1, -1, -1]);
+  while (!count(r, 'bump')) r.step(DT, at); run(r, 0.25, away); assert.ok(r.pile && r.walkers.filter((w) => w.turn > 0).length === 2, 'the first two stand there still'); run(r, 1.5, away);
+  assert.equal(count(r, 'bump'), 3); assert.ok(r.walkers[2].x < r.walkers[1].x && r.walkers[1].x < r.walkers[0].x, 'the hindmost leads, nose to tail'); assert.deepEqual(r.walkers.map((w) => w.dir), [-1, -1, -1]);
 });
 test('a bough that ends in the air: turned past the pegs they find them on the way back; nobody there, and they fall', () => {
   const bough = row({ gaps: [], boxes: [box(0, 400), { x0: 0, x1: 600, y: -150, bottom: -130 }], ladders: [{ x: 280, y0: 0, y1: -150, dir: 1, from: -1 }], nest: { x: 560, y: -150 } });
@@ -55,4 +55,11 @@ test('one of three falls while the others are over: it is taken up to them, and 
   const r = new Sleepwalk(row({ boxes: [box(0, 200), box(300, 600), { x0: 300, x1: 600, y: -150, bottom: -130 }], ladders: [{ x: 400, y0: 0, y1: -150, dir: 1 }], nest: { x: 560, y: -150 } }));
   r.take(0, hang); while (r.walkers[1].x < 200 + 100 * (BRIDGE.safe + 0.02)) r.step(DT, away); r.leave(); run(r, 25, away);
   assert.equal(count(r, 'falls'), 1); assert.equal(count(r, 'back'), 0); assert.equal(r.home, 3);
+});
+test('two fell, one is asleep on the pegs: he is told where to go, and it is down to the two', () => {
+  const r = new Sleepwalk(row({ boxes: [box(0, 200), box(300, 600), { x0: 300, x1: 600, y: -150, bottom: -130 }], ladders: [{ x: 400, y0: 0, y1: -150, dir: 1 }], nest: { x: 560, y: -150 } }));
+  r.take(0, hang); while (r.walkers[0].x < 200 + 100 * (BRIDGE.safe + 0.02)) r.step(DT, away); r.leave(); const up: Him = { x: 500, y: -150, vx: 0, vy: 0, grounded: true };
+  for (let t = 0; t < 20 && r.idle < 1.5; t += DT) r.step(DT, up);
+  assert.ok(r.idle >= 1.5); assert.ok(r.walkers[0].nap); const q = r.want(up)!; assert.equal(q.gap, 0); assert.equal(q.who.how, 'floats'); assert.ok(q.waits);
+  r.take(0, hang); r.step(DT, hang); assert.equal(r.idle, 0, 'he is there: nobody is told anything');
 });

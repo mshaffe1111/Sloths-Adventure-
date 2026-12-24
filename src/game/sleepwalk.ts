@@ -14,15 +14,15 @@ export const WALK = {
   /** so far it falls (px) before the fireflies have it; how long they take to bring it back (s) */
   drop: 120, back: 1.4, /** and first it sits on its leaf a moment, sound asleep (s) */ rest: 0.6, g: 1500,
   /** he stands still under this (px/s); how near his middle they bump him; how long his tummy shakes */
-  still: 45, bump: 27, shake: 0.35,
+  still: 45, bump: 31, shake: 0.35,
   /** he has to have settled so long where they wait for him, hanging or standing: one who only comes by lets nobody fall again (s) */
   calm: 0.45,
   /** who has just come over him goes by him this long: he hops off, stops for breath a step on, and was a wall to the last of them, who turned and walked back into the gap (s) */
   by: 2.2,
   /** the first of a bunch holds on, asleep, at the top peg till he is on that floor, but no longer than this (Normal, Easy: s) */ patience: [9, 99],
   /** and till the last of the other bunch is over his middle: so long after that does it set out, on the lowest floor and on the highest (s), and that much later on Easy */ pause: [1.5, 0.3], ease: 0.8,
-  /** he was a wall to the other bunch: so long after the last of those has turned (s: he has the whole floor to run) */ dash: 0.7,
-  /** it has walked into him: so long it stands there, flat against him, and so does whoever walks into it, before it turns about (s) */ turn: 0.3,
+  /** he was a wall to the other bunch: so long after the last of those has turned (s: he has the whole floor to run) */ dash: 1,
+  /** they walk into him and into one another, and stand there, squashed: from one to the next (px); so long after the last bump (s); then they peel off, the hindmost first, one every so often (s) */ pile: 16, beat: 0.7, peel: 0.24,
   /** the fireflies take one that fell up to its own, when most of them are over (s) */ join: 1.3,
 } as const;
 export const BRIDGE = {
@@ -44,7 +44,7 @@ export interface Den { x: number; y: number; dir: 1 | -1; n: number; wait?: numb
 export interface Ladder { x: number; y0: number; y1: number; dir: 1 | -1 | 0; /** only who walks that way finds them */ from?: 1 | -1 }
 export interface SleepRow { boxes: readonly Box[]; gaps: readonly Gap[]; ladders?: readonly Ladder[]; dens: readonly Den[]; /** their bed: whoever comes to it is in it */ nest: { x: number; y: number }; /** so many in bed open the way */ enough: number; /** the eighth, when enough are in bed: she comes out of this den by herself */ last?: Den; /** the tree's two sides: the view keeps to them */ tree?: { x0: number; x1: number }; /** boughs that end in the air, `dir` the way out: his claws hold there, nobody else's do */ ends?: readonly { x: number; y: number; dir: 1 | -1 }[] }
 
-export interface Walker { den: number; x: number; y: number; dir: 1 | -1; vy: number; how: 'in' | 'walks' | 'climbs' | 'hops' | 'falls' | 'floats' | 'joins' | 'home'; /** s since that began */ t: number; from: { x: number; y: number }; /** its feet, for the picture (px walked) */ way: number; /** falls so far */ fell: number; /** so long yet it goes by him, whether he stands there or not (s) */ by: number; /** where the fireflies bring it: the way on to this floor */ back: { x: number; y: number; dir: 1 | -1 }; ladder: number; /** which way it walked when it came to the vine */ side: 1 | -1; /** how many floors it has climbed; it holds on at the pegs and waits for the rest of its bunch */ rung: number; nap?: boolean; waits: number; /** s since the way was clear; how many floors it had climbed when it last came over him */ clear: number; across: number; /** the other bunch is over: its turn */ next?: boolean; dash?: boolean; /** so long it has stood over the edge (s) */ edge: number; teeters?: boolean; /** so long yet it stands flat against him, or against the one before it (s) */ turn: number }
+export interface Walker { den: number; x: number; y: number; dir: 1 | -1; vy: number; how: 'in' | 'walks' | 'climbs' | 'hops' | 'falls' | 'floats' | 'joins' | 'home'; /** s since that began */ t: number; from: { x: number; y: number }; /** its feet, for the picture (px walked) */ way: number; /** falls so far */ fell: number; /** so long yet it goes by him, whether he stands there or not (s) */ by: number; /** where the fireflies bring it: the way on to this floor */ back: { x: number; y: number; dir: 1 | -1 }; ladder: number; /** which way it walked when it came to the vine */ side: 1 | -1; /** how many floors it has climbed; it holds on at the pegs and waits for the rest of its bunch */ rung: number; nap?: boolean; waits: number; /** s since the way was clear; how many floors it had climbed when it last came over him */ clear: number; across: number; /** the other bunch is over: its turn */ next?: boolean; dash?: boolean; /** so long it has stood over the edge (s) */ edge: number; teeters?: boolean; /** so long it has stood flat against him, or against the one before it (s; 0: it does not) */ turn: number }
 export interface Him { x: number; y: number; vx: number; vy: number; grounded: boolean }
 export type SleepEvent = { t: number; what: 'takes' | 'leaves' | 'on' | 'off' | 'bump' | 'falls' | 'back' | 'home' | 'eighth'; who?: number; n?: number };
 
@@ -57,6 +57,8 @@ export class Sleepwalk {
   hangs: { gap: number; t: number; s: number; v: number; from: { x: number; y: number } } | null = null;
   shook = 0; /** how long he has hung in one gap, or stood still on one floor (s) */ calm = 0; readonly log: SleepEvent[] = [];
   /** how many have crossed each gap; the gap he has just let go of downward (it does not take him again on his way past) */
+  /** who stands squashed against him, in the order they came; s since the last bump, and since one peeled off */ pile: { who: Walker[]; t: number; off: number } | null = null;
+  /** so long somebody has waited for him, asleep on a leaf, on its pegs or in its door, with nobody else on the move and him not there (s) */ idle = 0;
   readonly crossed: number[]; skip = -1; /** the eighth is on her way; she is in bed too */ eighth: Walker | null = null;
   constructor(readonly row: SleepRow, readonly easy = false) {
     this.crossed = row.gaps.map(() => 0);
@@ -98,6 +100,20 @@ export class Sleepwalk {
   private heads(w: Walker): 1 | -1 { return w.how === 'climbs' ? this.row.ladders![w.ladder].dir || (-w.side as 1 | -1) : w.dir; }
   /** he is where one who sets out there has need of him: in the next gap on its way, if there is one */
   private kept(d: Walker['back']): boolean { const k = this.ahead(d); return k < 0 || this.hangs?.gap === k; }
+  /** he is there already */
+  at(q: { gap: number; x: number; y: number }, him: Him): boolean { return q.gap >= 0 ? this.hangs?.gap === q.gap : Math.abs(him.y - q.y) < 20 && Math.abs(him.x - q.x) < 90; }
+  /** where he is needed next: the gap (or the bough's end) before the bunch lowest down, and of two on one floor the nearer. `waits`: it stands still till he comes. Null: nobody asks for him */
+  want(him: Him): { gap: number; x: number; y: number; who: Walker; waits: boolean } | null {
+    const out: Array<{ gap: number; x: number; y: number; who: Walker; waits: boolean }> = [];
+    for (const w of this.walkers) {
+      if (w.den < 0) continue; const own = this.walkers.filter((m) => m.den === w.den && m !== w), behind = own.some((m) => m.how !== 'home' && m.how !== 'climbs' && m.rung <= w.rung);
+      const first = w.how === 'climbs' && !behind && !own.some((m) => m.how === 'climbs' && m.ladder === w.ladder && m.y < w.y) && !own.some((m) => m.rung > w.rung), held = w.how === 'floats' && w.t > WALK.rest + WALK.back, door = w.how === 'in' && !!w.nap;
+      if (!first && !held && !door) continue;
+      const from = first ? { x: w.x, y: this.row.ladders![w.ladder].y1, dir: this.heads(w) } : w.back, gap = this.ahead(from), g = this.row.gaps[gap], end = this.row.ends?.find((e) => Math.abs(e.y - from.y) < 20 && e.dir === from.dir);
+      out.push({ gap, x: g ? (g.x0 + g.x1) / 2 : end ? end.x - 30 * end.dir : from.x, y: from.y, who: w, waits: held || door || (first && !!w.nap) });
+    }
+    return out.sort((a, b) => (Math.abs(a.y - b.y) > 20 ? b.y - a.y : Math.abs(a.x - him.x) - Math.abs(b.x - him.x)))[0] ?? null;
+  }
   /** the next gap on its way, or -1 */
   private ahead(d: Walker['back']): number { let k = -1; this.row.gaps.forEach((g, i) => { if (Math.abs(g.y - d.y) < 20 && (g.x0 - d.x) * d.dir > 0 && (k < 0 || Math.abs(g.x0 - d.x) < Math.abs(this.row.gaps[k].x0 - d.x))) k = i; }); return k; }
 
@@ -112,6 +128,13 @@ export class Sleepwalk {
     const g = this.hangs && gaps[this.hangs.gap], wall = !this.hangs && him.grounded && Math.abs(him.vx) < WALK.still;
     this.calm = this.hangs ? this.hangs.t : wall ? this.calm + dt : 0;
     if (this.hangs) { const h = this.hangs, to = BRIDGE.sag + BRIDGE.each * this.over().length; h.t += dt; h.v += ((to - h.s) * BRIDGE.spring - h.v * BRIDGE.drag) * dt; h.s += h.v * dt; }
+    // (they peel off the way they came, the hindmost first, nose to tail; sooner, if he is gone from under them; never before all of them are there)
+    const P = this.pile; if (P) {
+      P.t += dt; P.off += dt; const front = P.who[0]; const come = this.walkers.some((m) => m.how === 'walks' && !m.turn && m.den === front.den && m.dir === front.dir && Math.abs(m.y - front.y) < 20 && (front.x - m.x) * m.dir > 0 && (front.x - m.x) * m.dir < 170);
+      if (come) P.t = Math.min(P.t, WALK.beat - 0.3); else if (Math.abs(him.x - front.x) > 60 || Math.abs(him.y - front.y) > 40) P.t = Math.max(P.t, WALK.beat);
+      if (P.t >= WALK.beat && P.off >= WALK.peel) { const w = P.who.pop()!; P.off = 0; w.turn = 0; w.dir = -w.dir as 1 | -1; w.by = Math.max(w.by, 1); if (!P.who.length) this.pile = null; }
+    }
+    const want = this.want(him); this.idle = want?.waits && !this.at(want, him) && !this.pile && !this.walkers.some((w) => w.den >= 0 && ((w.how === 'walks' && w.across < w.rung && w.dir === w.back.dir) || w.how === 'falls')) ? this.idle + dt : 0;
     this.walkers.forEach((w, i) => {
       w.t += dt; w.by = Math.max(0, w.by - dt); const d = w.back;
       if (w.how === 'in') {
@@ -157,10 +180,10 @@ export class Sleepwalk {
       if (w.how !== 'walks') return;
       const x0 = w.x, was = !!g && x0 > g.x0 && x0 < g.x1 && Math.abs(w.y - g.y) < 60; let x = x0 + w.dir * this.speed * dt;
       // (it stands flat against him, or against the one before it; then it turns about)
-      if (w.turn > 0) { w.turn -= dt; if (w.turn > 0) return; w.turn = 0; w.dir = -w.dir as 1 | -1; w.by = Math.max(w.by, 0.5); return; }
+      if (w.turn > 0) { w.turn += dt; return; }
       // (he stands on its way: it bumps his tummy; and whoever comes after it bumps into that one)
-      const pile = this.walkers.some((q) => q !== w && q.how === 'walks' && q.turn > 0 && q.dir === w.dir && Math.abs(q.y - w.y) < 20 && (q.x - x0) * w.dir > 0 && (q.x - x) * w.dir < 10);
-      if (pile || (wall && w.by <= 0 && Math.abs(him.y - w.y) < 24 && (him.x - x0) * w.dir > 0 && Math.abs(him.x - x) < WALK.bump)) { w.turn = WALK.turn; if (!pile) this.shook = WALK.shake; this.say('bump', i, pile ? 1 : 0); return; }
+      const pile = this.walkers.some((q) => q !== w && q.how === 'walks' && q.turn > 0 && q.dir === w.dir && Math.abs(q.y - w.y) < 20 && (q.x - x0) * w.dir > 0 && (q.x - x) * w.dir < WALK.pile);
+      if (pile || (wall && w.by <= 0 && Math.abs(him.y - w.y) < 24 && (him.x - x0) * w.dir > 0 && Math.abs(him.x - x) < WALK.bump)) { w.turn = dt; this.pile = { who: [...(this.pile?.who.filter((q) => q.den === w.den) ?? []), w], t: 0, off: 0 }; if (!pile) this.shook = WALK.shake; this.say('bump', i, pile ? 1 : 0); return; }
       if (this.rock(x + w.dir * WALK.half, w.y)) { w.dir = -w.dir as 1 | -1; x = x0; }
       // (a gap and nobody in it, or the bough's end: one foot over the edge, it wavers; and those behind it stop)
       const out = !was && !(g && x > g.x0 && x < g.x1 && Math.abs(w.y - g.y) < 60) && this.floor(x, w.y) === undefined;

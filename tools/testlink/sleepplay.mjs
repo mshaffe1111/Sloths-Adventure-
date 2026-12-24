@@ -41,7 +41,7 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].filter(([n]) =
       if (act.do === 'run') await run(act.dir); else if (act.do === 'flick') { await flick(act.dir); await page.waitForTimeout(110); await lift(); act = next = { do: 'stand' }; } else if (act.do === 'twice') { await flick(0); await page.waitForTimeout(230); await flick(0); await page.waitForTimeout(250); act = next = { do: 'stand' }; await lift(); } else if (act.do === 'down') { await pull(); await page.waitForTimeout(120); await lift(); act = next = { do: 'stand' }; } else await lift();
     }
     if (act.do === 'run' && act.stop !== undefined && (act.stop - s.x) * act.dir < 25) { await lift(); act = next = { do: 'stand' }; }
-    if (shots && s.t > shot * 1.25) { await page.screenshot({ path: path.join(out, `${name}-${String(shot).padStart(2, '0')}.png`) }); shot++; }
+    if (shots && s.t > shot * +opt('every', 1.25)) { await page.screenshot({ path: path.join(out, `${name}-${String(shot).padStart(3, '0')}.png`) }); shot++; }
   }
   await lift(); const s = await S(); await page.waitForTimeout(1300); await page.screenshot({ path: path.join(out, `${name}-end.png`) });
   const log = await page.evaluate(() => window.__toy.engine().pieces.find((q) => q.kind === 'sleepwalk').run.log);
