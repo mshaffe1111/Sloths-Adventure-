@@ -451,6 +451,11 @@ export class Conductor {
     playRec(core, recForPuzzle(kind));
   }
 
+  /** a recorded effect, softer and to one side: how far off a thing is */
+  far(fx: string, db: number, pan: number) {
+    const core = this.core;
+    if (core && !this.muted && core.ctx?.state === 'running') playRec(core, { fx, db }, { pan });
+  }
   fx(name: string, arg?: number) {
     const core = this.core;
     if (!core || this.muted || !core.ctx || core.ctx.state !== 'running') return;

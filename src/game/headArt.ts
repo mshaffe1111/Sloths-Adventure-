@@ -1,5 +1,6 @@
 /** headArt — the rolling stone head, gray and code-drawn (headRoll.ts): the stone turns, the face stays upright, so that he can read it (DIRECT-52); lamps, bars, the light of its breath. Flat fills only. */
 import { HEAD } from './headRoll.ts';
+import { FONT_DISPLAY } from './fonts.ts';
 type G = CanvasRenderingContext2D;
 const INK = '#26262b', EDGE = '#5b5b63', BODY = '#a2a2aa', LIGHT = '#c9c9cf', DARK = '#83838c', BODY2 = '#b09a90', DARK2 = '#8f7a70', EYE = '#fffbe8', LAMP = '#ffcf6b';
 
@@ -74,7 +75,7 @@ export function drawBar(g: G, x: number, y: number, from: number) {
 }
 /** an empty bed, or one waiting: a hollow in a low stone, in its head's own shape. Drawn before what lies in it is; `glow` 0..1, it is wanted */
 export function drawBed(g: G, x: number, y: number, n: 0 | 1, glow: number, /** only the stone in front of it: over the head that lies in it */ front = false) {
-  const cut = () => { if (n) { g.moveTo(x - 58, y - 30); g.lineTo(x + 58, y - 30); g.lineTo(x + 9, y - 3); g.quadraticCurveTo(x, y + 1, x - 9, y - 3); g.closePath(); } else { g.arc(x, y - HEAD.r, HEAD.r + 2, 0.98, Math.PI - 0.98); g.closePath(); } };
+  const cut = () => { if (n) { g.moveTo(x - 58, y - 30); g.lineTo(x + 58, y - 30); g.lineTo(x + 9, y - 3); g.quadraticCurveTo(x, y + 1, x - 9, y - 3); g.closePath(); } else { g.moveTo(x + Math.cos(0.541) * (HEAD.r + 2), y - 30); g.arc(x, y - HEAD.r, HEAD.r + 2, 0.541, Math.PI - 0.541); g.closePath(); } };
   if (front) { g.fillStyle = '#7b7b84'; g.beginPath(); g.roundRect(x - 82, y - 30, 164, 30, 7); cut(); g.fill('evenodd'); return; }
   const w = 82, h = 30; g.fillStyle = INK; g.beginPath(); g.roundRect(x - w - 3, y - h - 3, 2 * w + 6, h + 6, 9); g.fill(); g.fillStyle = '#7b7b84'; g.beginPath(); g.roundRect(x - w, y - h, 2 * w, h, 7); g.fill();
   g.fillStyle = '#3a3a42'; g.beginPath(); cut(); g.fill();
@@ -96,9 +97,9 @@ export function drawWallFace(g: G, x: number, y: number, eyes: readonly [number,
   const open = Math.max(yawn * 0.8, mouth); g.fillStyle = INK; g.beginPath(); g.ellipse(x, top + 212, 74 - 26 * yawn, 6 + 54 * open, 0, 0, 7); g.fill();
 }
 /** a head out of the picture: a round window at that edge, an arrow out of it; its face in it, open or shut; `size` 1 over the zoom, so that it is as big whatever the view */
-export function drawHeadWindow(g: G, x: number, y: number, size: number, side: -1 | 1, n: 0 | 1, turn: number, open: readonly [number, number], look: number, asleep: boolean, t: number) {
+export function drawHeadWindow(g: G, x: number, y: number, size: number, side: -1 | 1, head: () => void, asleep: boolean, t: number) {
   const r = 27; g.save(); g.translate(x, y); g.scale(size, size); g.fillStyle = INK; g.beginPath(); g.moveTo(side * (r + 10), 0); g.lineTo(side * (r - 5), -11); g.lineTo(side * (r - 5), 11); g.closePath(); g.fill(); g.beginPath(); g.arc(0, 0, r, 0, 7); g.fill();
-  g.beginPath(); g.arc(0, 0, r - 3, 0, 7); g.fillStyle = '#fffbe8'; g.fill(); g.save(); g.clip(); g.scale(0.4, 0.4); drawHead(g, 0, 4, turn, open, look, 0, 0, n); g.restore();
-  if (asleep) { const u = (t * 0.5) % 1; g.globalAlpha = Math.sin(u * Math.PI); g.fillStyle = INK; g.font = 'bold 15px sans-serif'; g.textAlign = 'center'; g.fillText('z', -side * (16 + 6 * u), -20 - 12 * u); g.globalAlpha = 1; }
+  g.beginPath(); g.arc(0, 0, r - 3, 0, 7); g.fillStyle = '#fffbe8'; g.fill(); g.save(); g.clip(); g.scale(0.4, 0.4); g.translate(0, 4); head(); g.restore();
+  if (asleep) { const u = (t * 0.5) % 1; g.globalAlpha = Math.sin(u * Math.PI); g.fillStyle = INK; g.font = `15px ${FONT_DISPLAY}`; g.textAlign = 'center'; g.fillText('z', -side * (16 + 6 * u), -20 - 12 * u); g.globalAlpha = 1; }
   g.restore();
 }

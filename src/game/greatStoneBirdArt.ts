@@ -17,15 +17,19 @@ export type Part = { c: HTMLCanvasElement; x: number; y: number; w: number; h: n
 const parts = new Map<string, Part>();
 /** where a part lies in its picture (x, y, w, h), and its box in the game's px */
 export type PaintAt = Record<string, number[]>;
-let paint: { img: CanvasImageSource; at: PaintAt } | null = null, waits: PaintAt | null = null;
-/** these parts' picture is on its way (null: it did not come): till then they are not drawn at all, so nobody sees the flat ones first */
-export function awaitParts(at: PaintAt | null) { waits = at; }
-/** parts out of the wall's own stone (stonePaint.ts), in place of the flat ones drawn here; null: its world is left, and everything baked here is let go */
-export function paintParts(p: { img: CanvasImageSource; at: PaintAt } | null) { paint = p; if (p) { waits = null; for (const n of Object.keys(p.at)) parts.delete(n); } else parts.clear(); }
+/** the pictures that are in, and the tables of those on their way: each level's own, several side by side (7-2's faces, 7-4's heads); a name is in one table only */
+const paints = new Map<PaintAt, CanvasImageSource>(), waits = new Set<PaintAt>();
+/** these parts' picture is on its way (false: it does not come): till then they are not drawn at all, so nobody sees the flat ones first */
+export function awaitParts(at: PaintAt, on = true): void { if (on) waits.add(at); else waits.delete(at); }
+const letGo = (at: PaintAt) => { for (const n of Object.keys(at)) parts.delete(n); };
+/** parts out of the wall's own stone (stonePaint.ts), in place of the flat ones drawn here */
+export function paintParts(img: CanvasImageSource, at: PaintAt): void { waits.delete(at); paints.set(at, img); letGo(at); }
+/** their world is left: this picture goes, and what is baked of it; the others stay */
+export function dropParts(at: PaintAt): void { paints.delete(at); letGo(at); }
 export function bake(name: string, x: number, y: number, w: number, h: number, draw: (g: C) => void): Part | null {
   const had = parts.get(name);
   if (had && !canvasLost(had.c, `carved stone ${name}`)) return had;
-  if (waits?.[name]) return null;
+  for (const at of waits) if (at[name]) return null;
   // (the tests' canvas knows no paths of its own)
   if (typeof document === 'undefined' || typeof Path2D === 'undefined') return null;
   const c = document.createElement('canvas');
@@ -33,8 +37,9 @@ export function bake(name: string, x: number, y: number, w: number, h: number, d
   const g = c.getContext('2d');
   if (!g) return null;
   g.scale(Q, Q); g.translate(-x, -y); g.lineJoin = g.lineCap = 'round';
-  const p0 = paint?.at[name];
-  if (paint && p0) { g.imageSmoothingQuality = 'high'; g.drawImage(paint.img, p0[0], p0[1], p0[2], p0[3], p0[4], p0[5], p0[6], p0[7]); } else draw(g);
+  let painted = false;
+  for (const [at, img] of paints) { const q = at[name]; if (!q) continue; g.imageSmoothingQuality = 'high'; g.drawImage(img, q[0], q[1], q[2], q[3], q[4], q[5], q[6], q[7]); painted = true; break; }
+  if (!painted) draw(g);
   const p = { c, x, y, w, h };
   parts.set(name, p);
   return p;
@@ -219,20 +224,34 @@ function flight(ctx: C, b: GreatBirdPose, t: number) {
   wing(ctx, -4, -176, turn, bend, false);
   ctx.restore();
 }
-/**
- * The whole bird with the bar in her feet; the bar's top middle at (x, y). `dir`: the way she flies. `side`: 0 from the front .. 1 from the side: as she turns she goes narrow and wide
- * again (greatBird.ts turnAt).
- */
-export function drawGreatStoneBird(ctx: C, x: number, y: number, b: GreatBirdPose, t: number, dir: 1 | -1, side: number) {
-  ctx.save(); ctx.translate(x, y); if (b.lean) ctx.rotate(b.lean);
-  const turned = side >= 0.5, w = Math.max(0.12, Math.abs(1 - side * 2));
-  ctx.save(); if (side > 0 && side < 1) ctx.scale(w, 1); if (turned) { ctx.scale(dir, 1); flight(ctx, b, t); } else front(ctx, b, t); ctx.restore();
-  at(ctx, bar(), 0, 0);
-  // (her toes lie over the bar)
-  ctx.save(); if (side > 0) ctx.scale(turned ? dir * w : w, 1); if (turned) for (const q of [26, -34]) toes(ctx, q, q < 0 ? 1 : -1); else for (const d of [-1, 1] as const) toes(ctx, d * 40, d); ctx.restore();
+/** half turned, between her front and her side: (`bake` has no drawn stand-in for these two: without the painted picture she shows her front's) */
+const breastTurn = () => bake('breastTurn', -112, -268, 224, 230, (g) => { const p = breast(); if (p) g.drawImage(p.c, p.x, p.y, p.w, p.h); });
+const headTurn = () => bake('headTurn', -66, -86, 140, 144, (g) => { const p = headFront(); if (p) g.drawImage(p.c, p.x, p.y, p.w, p.h); });
+/** her half turned to the right, her wings out: the near one behind her, the far one before her, short */
+function halfway(ctx: C, b: GreatBirdPose) {
+  const shut = 1 - ease(clamp(b.wings)), up = ease(clamp(b.open)), rise = up * 6 + (1 - shut) * 7;
+  ctx.save(); ctx.translate(60, -208 - rise); ctx.scale(-0.62, 0.9); wing(ctx, 0, 0, -1.02 - shut * 1.2, 0.02 + shut * 0.8, true, 0.86); ctx.restore();
+  for (const d of [-1, 1]) at(ctx, leg(), d * 36 - 2, 0, 0, d);
+  ctx.save(); ctx.translate(0, -rise); at(ctx, breastTurn(), 0, 0);
+  ctx.save(); ctx.translate(26, -258); at(ctx, headTurn(), 0, 0); at(ctx, mossHead(), -6, 0); const k = b.open < 0.25 ? 0 : b.open < 0.6 ? 1 : 2; at(ctx, eye(k), -5, -4); at(ctx, eye(k), 39, -5, 0, 0.74, 0.94); ctx.restore();
+  wing(ctx, -52, -196, -1.06 - shut * 1.1, 0.0 + shut * 0.5, false, 0.9);
   ctx.restore();
 }
-const post = () => bake('post', -36, -112, 72, 118, (g) => {
+/**
+ * The whole bird with the bar in her feet; the bar's top middle at (x, y). `dir`: the way she flies. `side`: 0 from the front .. 1 from the side (greatBird.ts turnAt): between them she
+ * stands half turned; each of the three goes a little narrow as it gives way to the next, never to her edge. Round in the air (1 .. 0.5 .. 1) she comes to face us half turned, and goes.
+ */
+export const TURN = { from: 0.26, to: 0.74, narrow: 0.84 } as const;
+export function drawGreatStoneBird(ctx: C, x: number, y: number, b: GreatBirdPose, t: number, dir: 1 | -1, side: number) {
+  ctx.save(); ctx.translate(x, y); if (b.lean) ctx.rotate(b.lean);
+  const s = clamp(side), how = s < TURN.from ? 0 : s < TURN.to ? 1 : 2, thin = (u: number) => 1 - (1 - TURN.narrow) * clamp(u), w = how === 0 ? thin(s / TURN.from) : how === 1 ? thin(Math.abs(s - 0.5) / 0.24) : thin((1 - s) / (1 - TURN.to)), kx = how ? dir * w : w;
+  ctx.save(); ctx.scale(kx, 1); if (how === 2) flight(ctx, b, t); else if (how) halfway(ctx, b); else front(ctx, b, t); ctx.restore();
+  at(ctx, bar(), 0, 0);
+  // (her toes lie over the bar)
+  ctx.save(); ctx.scale(kx, 1); for (const [q, d] of how === 2 ? [[26, -1], [-34, 1]] : how ? [[34, 1], [-38, -1]] : [[40, 1], [-40, -1]]) toes(ctx, q, d as 1 | -1); ctx.restore();
+  ctx.restore();
+}
+const post = () => bake('post', -36, -126, 72, 132, (g) => {
   stone(g, 'M-21 -92 L21 -92 L24 -46 L26 0 L-26 0 L-23 -50 Z', [-28, -94, 28, 2], { seed: 47, ink: 3.6, more: () => { crack(g, 'M-23 -62 L24 -60 M-25 -30 L25 -31', 2.2); triangles(g, [[0, -45, 0]], 9); crack(g, 'M14 -90 L9 -80 L13 -72', 1.7); } });
   stone(g, 'M-31 -106 L30 -107 L32 -91 L-32 -90 Z', [-34, -108, 34, -88], { seed: 53, ink: 3.4 });
   moss(g, [[-31, -104], [-14, -108], [4, -108]], 12, 21);
@@ -240,4 +259,4 @@ const post = () => bake('post', -36, -112, 72, 118, (g) => {
 /** the gate she sleeps on: two posts, their feet on the floor at (x, y), their tops 104 px up under the bar's ends */
 export function drawGreatGate(ctx: C, x: number, y: number) { at(ctx, post(), x - 88, y); at(ctx, post(), x + 88, y, 0, -1); }
 /** bakes everything before she is seen */
-export function warmGreatStoneBird() { for (const f of [bar, leg, breast, fold, headFront, mossHead, mossShoulder, tail, body, headSide, post]) f(); for (const q of [true, false]) { arm(q); hand(q); } eye(0); eye(1); eye(2); }
+export function warmGreatStoneBird() { for (const f of [breastTurn, headTurn, bar, leg, breast, fold, headFront, mossHead, mossShoulder, tail, body, headSide, post]) f(); for (const q of [true, false]) { arm(q); hand(q); } eye(0); eye(1); eye(2); }

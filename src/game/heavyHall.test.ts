@@ -9,6 +9,8 @@ import { dentsOf, HEAVY, heavyOver, type HeavyRow } from './heavyHall.ts';
 import type { DirectLayout } from './direct/lay.ts';
 import { along, AT, goer, onAlong } from '../../tools/inspect/alongPlay.ts';
 import { SENTRY, Sentries } from './sentryMan.ts';
+import { archesOf, GALLERY, litBy } from './sentryHall.ts';
+import type { Platform } from './types.ts';
 
 const BOTH = ['normal', 'easy'] as const, ONE = 0, DUSTY = 1, TWO = 2, C = ALONG.cracks;
 const did = (q: ReturnType<typeof goer>, w: string) => q.k.log.filter((e) => e.what === w).length;
@@ -193,8 +195,8 @@ test('HE FALLS AND IS PUT BACK: who came along is awake and with him, inside the
     q.wait(() => did(q, 'goodbye') > 0, 5); fell(q, R.doors[2] + 200); assert.ok(k.men.men.every((o) => o.stands && o.phase !== 'asleep') && k.halls[2].open); q.wait(() => false, 3); assert.ok(did(q, 'goodbye') === 1 && did(q, 'sinks') === c);
   }, true);
 });
-test('ON A LEDGE HIGH OVER THE HOLE he is put back: 84, 168 and 252 px over their floor, they are inside their way all the same, and come out as he is over', () => {
-  for (const s of BOTH) for (const up of [84, 168, 252]) onAlong(s, () => {
+test('ON A LEDGE HIGH OVER THE HOLE, OR A POST DOWN IN IT, he is put back: 84, 168 and 252 px over their floor or under it, they are inside their way all the same, and come out as he is over', () => {
+  for (const s of BOTH) for (const up of [84, 168, 252, -84, -168, -252]) onAlong(s, () => {
     const R = ROOMS, q = goer(undefined, [R.crack as unknown as [number, number]]), { men } = q.k.men; q.wait(() => q.r.p.grounded, 1); q.knock(0); Object.assign(q.r.p, { x: 1540, y: R.floor - up, vx: 0, vy: 0, grounded: true });
     q.k.respawn((q.r.e as unknown as { pieceHost: Parameters<typeof q.k.respawn>[0] }).pieceHost); assert.equal(men[0].phase, 'inside', `${s}, ${up} over it`); fell(q, R.way.x1 + 60); assert.ok(q.wait(() => men[0].phase === 'awake', 3));
   }, true);
@@ -202,14 +204,49 @@ test('ON A LEDGE HIGH OVER THE HOLE he is put back: 84, 168 and 252 px over thei
 test('THE SILL: through the last door they walk on to it by themselves, however high and far he is, and stand side by side; a breath after he looks at them, their mosses; not before all of them are there; and again after a fall', () => {
   for (const s of BOTH) onAlong(s, () => {
     const R = ROOMS, q = goer(undefined, [R.crack as unknown as [number, number]]), { k } = q, last = k.halls[2].row as { goOn?: true; sill?: number }; last.goOn = true; last.sill = 3900; q.wait(() => q.r.p.grounded, 1); q.knock(0); q.wait(() => k.men.men[0].phase === 'awake', 6);
-    for (const m of k.men.men) Object.assign(m, { phase: 'awake', eyes: 1 }); fell(q, R.crack[1] + 200); const at = [3880, 3848, 3816]; q.wait(() => false, 0.5);
+    for (const m of k.men.men) Object.assign(m, { phase: 'awake', eyes: 1 }); fell(q, R.crack[1] + 200); const at = [3880, 3800, 3720]; q.wait(() => false, 0.5);
     // (it is his third door; the two before it are behind him)
-    for (const h of k.halls.slice(0, 2)) h.staysOpen(); q.wait(() => k.hall === k.halls[2], 2); q.to(R.doors[2] - 25); assert.ok(q.wait(() => k.halls[2].open, 9)); q.to(R.doors[2] + 120); const high = () => { Object.assign(q.r.p, { x: 4100, y: R.floor - 220, vx: 0, vy: 0, grounded: true, facing: -1 }); }; [...k.men.men].sort((a, b) => b.x - a.x)[2].x -= 420; // (one of them a good way behind)
+    for (const h of k.halls.slice(0, 2)) h.staysOpen(); q.wait(() => k.hall === k.halls[2], 2); q.to(R.doors[2] - 25); assert.ok(q.wait(() => k.halls[2].open, 9)); q.to(R.doors[2] + 120); const high = () => { Object.assign(q.r.p, { x: 4100, y: R.floor - 220, vx: 0, vy: 0, grounded: true, facing: -1 }); }; k.men.men.find((m) => m.row.flower)!.x -= 420; // (one of them a good way behind)
     // (he is up on the stairs: 220 px over them, looking back)
     let t = 0, first = NaN; while (did(q, 'goodbye') === 0 && t < 20) { high(); q.frame(); t += 1 / 30; const n = k.men.men.filter((m) => at.some((x) => Math.abs(m.x - x) < 1)).length; if (n === 3 && Number.isNaN(first)) first = t; if (n < 3) assert.equal(did(q, 'goodbye'), 0); }
-    assert.ok(did(q, 'goodbye') === 1 && t - first > k.men.breath - 0.1 && t - first < k.men.breath + 0.3, `${s}: ${(t - first).toFixed(2)} s after the last of them stood there (${first.toFixed(1)} s)`); assert.deepEqual(k.men.men.map((m) => Math.round(m.x)).sort((a, b) => b - a), at);
+    assert.ok(did(q, 'goodbye') === 1 && t - first > k.men.breath - 0.1 && t - first < k.men.breath + 0.3, `${s}: ${(t - first).toFixed(2)} s after the last of them stood there (${first.toFixed(1)} s)`); assert.deepEqual(k.men.men.map((m) => Math.round(m.x)).sort((a, b) => b - a), at); assert.ok(Math.abs(k.men.men.find((m) => m.row.flower)!.x - at[0]) < 1, 'the one with the flower the nearest');
     q.wait(() => false, 3); fell(q, 3600); assert.ok(k.halls[2].open && k.men.men.every((m) => m.phase === 'awake')); assert.ok(q.wait(() => k.men.men.every((m) => at.some((x) => Math.abs(m.x - x) < 1)), 6), 'there again'); t = 0; while (did(q, 'goodbye') === 1 && t < 6) { high(); q.frame(); t += 1 / 30; } assert.equal(did(q, 'goodbye'), 2);
   }, true);
+});
+test('THE GALLERY: seen in the wall they trot along under him, one behind the other, never quicker than they can; he stands, they stand; as they come out they were behind the last bit of wall; and when they come out is as it was', () => {
+  for (const s of BOTH) onAlong(s, () => {
+    const R = ROOMS, q = goer(undefined, [R.crack as unknown as [number, number]]), { k } = q, M = k.men.men, W = R.way, end = W.x1 - GALLERY.in; q.wait(() => q.r.p.grounded, 1); q.knock(0); q.wait(() => M[0].phase === 'awake', 6);
+    for (const m of M.slice(0, 2)) Object.assign(m, { phase: 'awake', eyes: 1, x: W.x0 - 30, y: R.floor }); fell(q, W.x0 - 20); for (const h of k.halls.slice(0, 1)) h.staysOpen(); for (const m of M.slice(0, 2)) m.row = { ...m.row, comes: true };
+    // (he goes over the hole a bit at a time, on air: only where they are seen is asked)
+    const put = (x: number) => { Object.assign(q.r.p, { x, y: R.floor - 100, vx: 0, vy: 0, grounded: true }); }; for (let i = 0; i < 90 && !M.slice(0, 2).every((m) => m.phase === 'inside'); i++) { put(W.x0 + 100); q.frame(); } assert.ok(M.slice(0, 2).every((m) => m.phase === 'inside'), `${s}: in the wall: ${M.map((m) => `${m.phase} ${m.x.toFixed(0)} ${m.y} ${m.post}`)}, he ${q.r.p.x.toFixed(0)} ${q.r.p.y.toFixed(0)}`);
+    for (let i = 0; i < 30; i++) { put(W.x0 + 100); q.frame(); } const at = () => M.slice(0, 2).map((m) => m.way!.at!); assert.ok(at().every((x, i) => Math.abs(x - Math.max(W.x0, W.x0 + 100 + SENTRY.under.ahead - i * SENTRY.under.gap)) < 17) && M.slice(0, 2).every((m) => !m.way!.trots), `${s}: under him, and they stand: ${at()}`);
+    let was = at(), x = W.x0 + 100, fast = 0, trot = 0, t = 0; const out = [0, 0], last = [0, 0];
+    while (out.some((v) => !v) && t < 9) { x = Math.min(W.x1 - 50, x + 285 / 30); put(x); M.slice(0, 2).forEach((m, i) => { if (m.phase === 'inside') last[i] = m.way!.at!; }); q.frame(); t += 1 / 30; M.slice(0, 2).forEach((m, i) => { if (m.phase !== 'inside') { out[i] ||= t; return; } const d = Math.abs(m.way!.at! - was[i]) * 30; was[i] = m.way!.at!; fast = Math.max(fast, d); if (d > 100) trot++; assert.equal(m.x, W.x0, 'by the rule he is where he went in'); }); }
+    assert.ok(fast <= SENTRY.under.v + 1 && trot > 4, `${s}: ${fast.toFixed(0)} px/s, ${trot}`); assert.ok(last.every((v) => v > end - 40), `${s}: seen at ${last}, the last arch ends at ${end}`);
+  }, true);
+});
+test('THEY STOP WHERE HE SEES THEM: never behind a pillar, but in the next arch, side by side; and past the last arch they go on to the doorway', () => {
+  const F = 800, W = { x0: 1000, x1: 1800, floor: F }, arches = [[1130, 110], [1330, 110], [1530, 110], [1680, 90]].map(([x, w]) => ({ x, w })), m = new Sentries([{ x: 900, floor: F, comes: true, awake: true }, { x: 830, floor: F, comes: true, awake: true }, { x: 760, floor: F, comes: true, awake: true }], false), floors = [{ id: 1, x: 0, y: F, width: 1040, height: 400, type: 'solid' }, { id: 2, x: 1760, y: F, width: 900, height: 400, type: 'solid' }] as Platform[];
+  m.ways = [W]; m.arches = [arches]; for (let i = 0; i < 200; i++) m.step(1 / 30, { x: 1190, y: F - 100, grounded: true }, floors); assert.ok(m.men.every((q) => q.phase === 'inside'));
+  // (he stands on a pillar from 1190 to 1270, then on the next)
+  for (const [x, arch] of [[1230, 1], [1430, 2]] as const) { for (let i = 0; i < 90; i++) m.step(1 / 30, { x, y: F - 100, grounded: true }, floors); const at = m.men.map((q) => q.way!.at!), first = at[0]; assert.ok(Math.abs(first - arches[arch].x) < arches[arch].w / 2 - 12 && m.men.every((q) => !q.way!.trots), `he is at ${x}, they at ${at}`); for (const v of at) assert.ok(arches.some((a) => Math.abs(v - a.x) < a.w / 2 - 8), `he is at ${x}, one stands at ${v}, behind a pillar`); assert.ok(Math.abs(at[0] - at[1]) > 25 && Math.abs(at[1] - at[2]) > 25, `${at}`); }
+  let last = 0; for (let i = 0; i < 200 && m.men[0].phase === 'inside'; i++) { last = m.men[0].way!.at!; m.step(1 / 30, { x: 1790, y: F, grounded: true }, floors); } assert.ok(last > 1725, `${last}`);
+});
+test('HE LEAPS, AND WHO IS FAR BEHIND HAS COME NEARER: out of the picture, to its edge or into the wall; never in the picture, never out of the sand, off a door, awake if he sleeps, or onto a tile; and not while he only walks', () => {
+  const F = 800, W = { x0: 1000, x1: 1800, floor: F }, floors = [{ id: 1, x: -2000, y: F, width: 3040, height: 400, type: 'solid' }, { id: 2, x: 1760, y: F, width: 900, height: 400, type: 'solid' }] as Platform[], up = { x: 1200, y: F - 100, grounded: true };
+  const at = (x: number, him: { x: number; y: number; grounded: boolean }, from: number, change: (m: Sentries) => void = () => {}) => { const m = new Sentries([{ x, floor: F, comes: true, awake: true }, { x: x - 40, floor: F, comes: true, awake: true }], false); m.ways = [W]; m.step(1 / 30, him, floors); change(m); m.trail(from); return m.men; };
+  const [a, b] = at(100, up, 800); assert.ok(Math.abs(a.x - 800) < 1 && Math.abs(b.x - 768) < 1 && a.phase === 'awake', `${a.x}, ${b.x}`); const [c] = at(100, up, 1070); assert.ok(c.phase === 'inside' && c.x === W.x0 && c.way!.at === 1070 && c.t === 0, 'his time in the wall begins');
+  assert.ok(Math.abs(at(840, up, 800)[0].x - 840) < 11, 'he is in the picture'); assert.ok(Math.abs(at(100, { x: 900, y: F, grounded: true }, 700)[0].x - 100) < 11, 'he only walks');
+  const still = (f: (m: Sentries) => void) => Math.abs(at(100, up, 800, f)[0].x - 100) < 11; assert.ok(still((m) => { m.men[0].pit = { x0: 60, floor: F, deep: 90, out: 40 }; })); assert.ok(still((m) => { m.men[0].post = 0; })); assert.ok(still((m) => { m.men[0].holds = 99; })); assert.ok(still((m) => { m.men[0].phase = 'asleep'; })); assert.ok(still((m) => { m.men[0].row = { x: 100, floor: F }; })); assert.ok(still((m) => { m.tiles = [{ x0: 760, x1: 850, floor: F, gone: false }]; }));
+  // (the stage's piece asks for it, by its own picture)
+  for (const s of BOTH) onAlong(s, () => { const R = ROOMS, q = goer(undefined, [R.crack as unknown as [number, number]]), M = q.k.men.men; q.wait(() => q.r.p.grounded, 1); for (const h of q.k.halls.slice(0, 1)) h.staysOpen(); q.wait(() => false, 0.2); Object.assign(M[0], { phase: 'awake', eyes: 1, x: 500 }); for (let i = 0; i < 2; i++) { Object.assign(q.r.p, { x: R.way.x0 + 100, y: R.floor - 100, vx: 0, vy: 0, grounded: true }); q.frame(); } assert.ok(M[0].x > 1000, `${s}: ${M[0].x.toFixed(0)}`); }, true);
+  // (and on foot they hurry in after him)
+  const m = new Sentries([{ x: 700, floor: F, comes: true, awake: true }], false); m.ways = [W]; let t = 0; while (m.men[0].phase !== 'inside' && t < 9) { m.step(1 / 30, up, floors); t += 1 / 30; } assert.ok(Math.abs(t - 300 / SENTRY.hurry) < 0.15, `${t.toFixed(2)} s`);
+});
+test('ITS ARCHES stand between the pillars of the hole, each whole, none before a pillar or past the hole; the one he is in is lit; sound floor is no pillar, nor is a slab high over it', () => {
+  const p = (x: number, w: number, y: number, h = 600) => ({ id: 1, x, y, width: w, height: h, type: 'solid' }) as Platform, W = { x0: 1000, x1: 1770, floor: 800 }, A = archesOf(W, [p(500, 560, 800), p(1200, 90, 716), p(1430, 90, 632), p(1330, 60, 600, 24), p(1710, 900, 800)]);
+  assert.equal(A.length, 3); for (const a of A) { assert.ok(a.x - a.w / 2 >= 1048 && a.x + a.w / 2 <= 1722 && a.w > 80); for (const x of [1200, 1430]) assert.ok(a.x + a.w / 2 <= x - 10 || a.x - a.w / 2 >= x + 100, `an arch at ${a.x}, ${a.w} wide, before the pillar at ${x}`); }
+  assert.ok(litBy(A[1], [A[1].x]) === 1 && litBy(A[0], [A[1].x]) === 0 && litBy(A[0], []) === 0); assert.equal(archesOf({ x0: 0, x1: 700, floor: 800 }, []).length, 4);
 });
 test('HE FALLS ANYWHERE, AT ANY TIME: forty hands that try anything and are put back eight times where they stood on sound floor, or at a flag; nobody is set down on a tile, in the sand, over the hole or on another; and then he gets out', () => {
   const flags = [220, 900, 1010, 1300, 1720, 1900, 2200, 2400, 2650, 2830, 2960], bad: string[] = [];
@@ -245,6 +282,6 @@ test('a bad hall throws, in words', () => {
   // (a line may wait on what they do: a door, by its number; one woken, one thanked. On no other)
   const line = (on: string) => (L: DirectLayout) => { L.beats[2].says = [{ x: 2350, text: 'Hm.', on }]; }; for (const on of ['heavy:open:1', 'heavy:open:3', 'sentry:awake:first', 'sentry:thanked:third', 'sentry:goodbye']) { const L = structuredClone(alongRoomsLayout('normal')); line(on)(L); assert.doesNotThrow(() => layDirect(threadFixtureLevel(ALONG_TOY), L, 'normal'), on); }
   room(line('heavy:open:4'), /waits on 'heavy:open:4', no moment/); room(line('sentry:awake:nobody'), /no moment/);
-  room((L) => { L.beats[2].sentries = []; }, /wants three who come along, and there are 2/); room((L) => { L.beats[2].heavy!.plate.x0 += 60; }, /95 px, on the floor: 150 or more/); const door = (f: (h: { goOn?: true; sill?: number }) => void) => (L: DirectLayout) => f(L.beats[2].heavy!); room(door((h) => { h.sill = 3900; }), /they stay at the door: goOn/); room(door((h) => { h.goOn = true; h.sill = 3300; }), /3 of them stand before it, back to x 3216/); room(door((h) => { h.goOn = true; h.sill = 4900; }), /no floor on their way to it/);
+  room((L) => { L.beats[2].sentries = []; }, /wants three who come along, and there are 2/); room((L) => { L.beats[2].heavy!.plate.x0 += 60; }, /95 px, on the floor: 150 or more/); const door = (f: (h: { goOn?: true; sill?: number }) => void) => (L: DirectLayout) => f(L.beats[2].heavy!); room(door((h) => { h.sill = 3900; }), /they stay at the door: goOn/); room(door((h) => { h.goOn = true; h.sill = 3300; }), /3 of them stand before it, back to x 3120/); room(door((h) => { h.goOn = true; h.sill = 4900; }), /no floor on their way to it/);
   room((L) => { L.beats[1].ways![0].x1 = 1700; }, /no floor before its doorway at x 1700/); room((L) => { L.beats[1].ways![0].x0 = 300; }, /1490 px long: 140 to 1000/);
 });

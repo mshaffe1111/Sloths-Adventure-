@@ -97,6 +97,8 @@ export interface PieceHost {
    * a host that has no guide (a test's)
    */
   say?(text: string): void;
+  /** he has caught a petal of the piece's own, at (x, y): it counts, sounds and shows its number as any petal does. Unset on a test's host */
+  petal?(x: number, y: number): void;
   /**
    * Dot's HELP when he is lost (lostWatch.ts, ENG-37B): struggle help in the level's own words, through her one queue (one voice at a
    * time), said on Help and Tips, never on Quiet. `key` is the rung's own (said once); `at` is where she flies to (world px), a little way
@@ -290,6 +292,10 @@ export interface StagePiece {
   dotLight?(host: PieceHost, out: import('./dotLight.ts').DotLight): void;
   /** on a stage that ends by itself (GeneratedStage.endsSelf): it ends now, where he stands. The engine then does all that a touched door does */
   ends?(): boolean;
+  /** the level's own ending is playing: the HUD steps aside (hearts, sign, all of it) till it is over */
+  ending?(): boolean;
+  /** how far he is, 0 to 1, for the bar at the top, where his place cannot say it (halls one beside the other, entered by doors); unset: the travel mode's */
+  far?(): number;
   /** he has reached the open exit (the door's own moment begins): a piece's exit moment starts here */
   exit?(host: PieceHost): void;
   /** a tap during the exit's moment: a piece's exit moment ends now, at its end state */
@@ -310,6 +316,8 @@ export interface StagePiece {
   readonly oneScreen?: FocusBox;
   /** while a piece carries him: it lays the picture's top left corner (world px) after the view has eased on, or leaves it (ENG-W6LEAF: pieces/greatBirdPiece.ts) */
   layView?(host: PieceHost, cam: { x: number; y: number }): void;
+  /** while it carries him through open air: how far the painted backdrop is let down to the bottom of the view (0..1, scenery.ts letBackdropDown) (ENG-W6LEAF) */
+  backdropLow?(host: PieceHost): number;
   /**
    * draws HIM this frame in a pose of this piece's own (4-7's moss: his painted slide frames turned to the slope, pieces/mossPiece.ts), in
    * place of the standard hero: true when it drew him. Asked where the engine draws him, after a kit's own poses; the first piece that

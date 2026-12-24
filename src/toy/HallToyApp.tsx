@@ -34,7 +34,7 @@ function next(this: { engine(): unknown }) {
     return { brow: true, x, n: q.n, tilt: q.tilt, back: q.back, done: q.done, lost: q.lost, caught: b.caught, t, w, aim: !q.part || t < w - 0.7 ? 0 : q.y > q.n * BROW.notch + 6 ? levelAt(q.n, side, gripAt(q)) : levelAt(q.n, -PARTS[q.n][1]) };
   }
   const r = h.rows[h.now], s = h.runs[h.now], x = e.player.x - r.x, c = wayOut(r, s.pieces, s.g, x)?.next ?? null, on = hisPiece(r, s, x);
-  return { c, mid: c === null ? 0 : left(c) + HALL.piece / 2, on: on !== null && on.c === c, hop: on !== null && on.c === c && (!on.armed || s.first === c), out: r.out[0], stair: !!r.stair && s.g === r.floors - 1 && s.pieces.some((q) => q.g === 0) ? r.stair : 0, hall: h.now, halls: h.rows.length };
+  return { c, mid: c === null ? 0 : left(c) + HALL.piece / 2, on: on !== null && on.c === c, hop: on !== null && on.c === c && (!on.armed || s.first === c), out: r.out[0], petals: h.petals.filter((q) => !q.got && q.t > 0).map((q) => ({ dx: q.x - e.player.x, up: e.player.y - q.y, lies: q.at !== undefined, run: !!q.run })), stair: !!r.stair && s.g === r.floors - 1 && s.pieces.some((q) => q.g === 0) ? r.stair : 0, hall: h.now, halls: h.rows.length };
 }
 
 /** one play, written down as it goes */
@@ -42,6 +42,14 @@ class Watch {
   lines: string[] = [];
   constructor(readonly name = '') {}
   off = 0; longest = 0; run = 0; hops = 0;
+  /** the thumb is off, he stands: for what, and how long (s) */
+  why: Record<string, number> = {};
+  private because(h: HallPiece): string {
+    if (h.inBrow) { const q = h.brow!.run; return !q.part ? 'brow, between' : q.back > 0 ? 'brow, tipped over' : q.part.t < breathOf(q) ? 'brow, his fingertips show' : 'brow, a part slides in and he sinks'; }
+    const s = h.runs[h.now], on = s && s.three.filter((q) => Math.abs(q.x - (this.x ?? 0)) < 130).length;
+    return !s ? '?' : s.ride ? (s.ride.ph === 'feel' ? 'ride, it feels for a hand' : `ride, ${s.ride.kind === 'up' ? 'up' : 'down'}`) : on === 3 ? 'all are there, before it goes or he hops' : 'the three are coming';
+  }
+  private x = 0;
   private seen = 0;
   private seenBrow = 0;
   private last = 0;
@@ -52,11 +60,11 @@ class Watch {
     if (dt <= 0 || dt > 1) return;
     for (; this.seen < h.log.length; this.seen++) { const q = h.log[this.seen]; if (SAY[q.what]) this.lines.push(`${q.t.toFixed(1).padStart(6)} s  ${SAY[q.what]}`); }
     for (; this.seenBrow < (h.brow?.log.length ?? 0); this.seenBrow++) { const q = h.brow!.log[this.seenBrow]; if (SAY[q.what]) this.lines.push(`${q.t.toFixed(1).padStart(6)} s  ${SAY[q.what]}`); }
-    if (!thumb && e.player.grounded && (h.log.length || h.inBrow) && !h.brow?.run.done) { this.off += dt; this.run += dt; this.longest = Math.max(this.longest, this.run); } else this.run = 0;
+    if (!thumb && e.player.grounded && (h.log.length || h.inBrow) && !h.brow?.run.done) { this.x = e.player.x - (h.rows[h.now]?.x ?? 0); const w = this.because(h); this.why[w] = (this.why[w] ?? 0) + dt; this.off += dt; this.run += dt; this.longest = Math.max(this.longest, this.run); } else this.run = 0;
     if (!e.player.grounded && !this.air) this.hops++;
     this.air = !e.player.grounded;
   }
-  end(t: number) { this.lines.push(`${t.toFixed(1).padStart(6)} s  OUT. Hops ${this.hops}; standing with the thumb off ${this.off.toFixed(1)} s, the longest ${this.longest.toFixed(1)} s`); }
+  end(t: number) { this.lines.push(`${t.toFixed(1).padStart(6)} s  OUT. Hops ${this.hops}; standing with the thumb off ${this.off.toFixed(1)} s, the longest ${this.longest.toFixed(1)} s. For: ${Object.entries(this.why).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k} ${v.toFixed(1)}`).join('; ')}`); }
 }
 
 export default function App() {

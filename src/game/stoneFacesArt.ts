@@ -59,8 +59,16 @@ const lift = () => bake('lift', -26, -6, 52, 12, (g) => { for (const d of [-1, 1
 const chip = () => bake('faceChip', -5, -5, 10, 10, (g) => stone(g, 'M-3.4 -1.6 L1 -3.4 L3.6 0.6 L0 3.4 L-2.6 2 Z', [-5, -5, 5, 5], { ink: 1.2, seed: 3 }));
 
 /** a stone's two eyes, brow and mouth, their middle at (0, 0) */
-function face(ctx: C, m: number, open: number, warn: number, yawn: number, dx: number, dy: number, inHole: boolean) {
+function face(ctx: C, m: number, open: number, warn: number, yawn: number, dx: number, dy: number, inHole: boolean, sly?: 'asleep' | 'polite') {
   const heavy = m === 2, k = open <= 0.02 || yawn > 0.02 ? 0 : heavy || open < 0.75 ? 1 : 2;
+  // (a sly one, not found out: no frown; and politely it opens the one eye that is nearer to him)
+  if (sly) {
+    const see = dx < 0 ? -1 : 1;
+    for (const d of [-1, 1]) at(ctx, eye(sly === 'polite' && d === see ? 1 : 0), d * 12.5, 0);
+    if (sly === 'polite') at(ctx, pupil(), see * 12.5 + see * 2, 2.6, 0, 1, 0.8);
+    at(ctx, mouth('calm'), 0, 13.4);
+    return;
+  }
   for (const d of [-1, 1]) at(ctx, eye(k), d * 12.5, 0);
   if (k) { const far = Math.max(1, Math.hypot(dx, dy)), s = 1 - 0.35 * warn; for (const d of [-1, 1]) at(ctx, pupil(), d * 12.5 + (dx / far) * 3, k === 1 ? 2.6 : (dy / far) * 3, 0, s, k === 1 ? s * 0.8 : s); }
   if (m === 3) at(ctx, frown(), 0, -7.5 + (k ? 0 : 2.5) - warn * 2.5);
@@ -68,7 +76,7 @@ function face(ctx: C, m: number, open: number, warn: number, yawn: number, dx: n
   if (yawn > 0.02) at(ctx, mouth('oh'), 0, 13, 0, 0.8 + yawn * 0.9, 0.6 + yawn * 1.4);
   else if (!inHole) at(ctx, warn > 0.35 ? mouth('oh') : mouth(m === 3 ? 'cross' : 'calm'), 0, 13.4);
 }
-export interface StoneState { /** how far out of the wall (0..1) */ out?: number; /** eyes: 0 shut .. 1 open */ open?: number; /** the last of its breath, before it goes (0..1): startled, it shivers, grit falls */ shiver?: number; yawn?: number; /** seconds, for the shiver and the grit */ t?: number }
+export interface StoneState { /** the cross one, not found out yet: asleep like any other, or one eye open at him */ sly?: 'asleep' | 'polite'; /** how far out of the wall (0..1) */ out?: number; /** eyes: 0 shut .. 1 open */ open?: number; /** the last of its breath, before it goes (0..1): startled, it shivers, grit falls */ shiver?: number; yawn?: number; /** seconds, for the shiver and the grit */ t?: number }
 /** a climbing stone as it is now; `him`: whom it looks at */
 export function drawClimbStone(ctx: C, mark: number, x: number, y: number, s: StoneState, him: Him) {
   const k = s.out ?? 1, warn = clamp(s.shiver ?? 0), t = s.t ?? 0;
@@ -76,7 +84,7 @@ export function drawClimbStone(ctx: C, mark: number, x: number, y: number, s: St
   const m = Math.min(3, mark), kx = 0.72 + 0.28 * k, ky = 0.25 + 0.75 * k;
   ctx.save(); ctx.translate(x, y + (1 - k) * 9 + warn * 1.6 * Math.sin(t * 70)); ctx.scale(kx, ky);
   at(ctx, body(m), 0, 0);
-  if (k > 0.6) { ctx.translate(0, m === 2 ? 18.5 : 17.5); face(ctx, m, s.open ?? 0, warn, s.yawn ?? 0, him.x - x, him.y - y - 17, false); }
+  if (k > 0.6) { ctx.translate(0, m === 2 ? 18.5 : 17.5); face(ctx, m, s.open ?? 0, warn, s.yawn ?? 0, him.x - x, him.y - y - 17, false, s.sly); }
   ctx.restore();
   // (grit shaken out of the wall it stands in: it falls away from him)
   if (warn > 0) for (let i = 0; i < 5; i++) { const u = (t * 2.6 + i * 0.37) % 1; ctx.globalAlpha *= 1 - u; at(ctx, chip(), x - 30 + i * 15, y + 34 + u * u * 34, i + t * 4, 0.8, 0.8); ctx.globalAlpha /= 1 - u || 1; }

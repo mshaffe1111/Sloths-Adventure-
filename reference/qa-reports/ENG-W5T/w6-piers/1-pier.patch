@@ -1,0 +1,166 @@
+From d15a8fb2d637ebe1fc1495a55f1e0c4f345fc582 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 21:01:22 +0000
+Subject: [PATCH] A narrow pier in open water is one root all the way down:
+ held wherever the stage lays open water, hour or none; World 6's rock laid by
+ its painted edge; no corners under it [skip ci]
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01FhBbYNPXPHK3rPFZSTBsJV
+---
+ src/game/engine.ts          |  4 +++-
+ src/game/groundPaint.ts     |  8 +++++++-
+ src/game/narrowBank.test.ts | 32 +++++++++++++++++++++++++++++---
+ src/game/protoArt.ts        | 13 +++++++++----
+ 4 files changed, 48 insertions(+), 9 deletions(-)
+
+diff --git a/src/game/engine.ts b/src/game/engine.ts
+index 58cf80b7c1..f5ecc00a08 100644
+--- a/src/game/engine.ts
++++ b/src/game/engine.ts
+@@ -282,7 +282,7 @@ import { releaseDecorPics } from './envKit.ts';
+ import { trunkHides } from './greatTreeArt.ts'; // ENG-W5G
+ import { setBackdropHidden, type Hidden } from './backdropOpen.ts';
+ import { backdropBox } from './backdrop.ts';
+-import { bushHeight, drawBranchArt, drawBushArt, drawEarthWall, earthWallCovers, setLianaTops, drawCurtainArt, drawHollowArt, drawProtoScene, drawSeedArt, groundCoverTop, hasKit, releaseGroundChunks, paintedKitEnabled, setDecoTrunks, setDepthView, setGroundPaint, setKitWorld, setRockLooks, setGroundLook, setBoughJoins, paintedPlatforms, protoArtReady, type ProtoSceneState , setGroundStacks, riverLid, riverUnderside, drawKitColumn, setClimbFeet, stackViewFloor } from './protoArt.ts';
++import { bushHeight, drawBranchArt, drawBushArt, drawEarthWall, earthWallCovers, setLianaTops, drawCurtainArt, drawHollowArt, drawProtoScene, drawSeedArt, groundCoverTop, hasKit, releaseGroundChunks, paintedKitEnabled, setDecoTrunks, setDepthView, setGroundPaint, setKitWorld, setOpenWaterBanks, setRockLooks, setGroundLook, setBoughJoins, paintedPlatforms, protoArtReady, type ProtoSceneState , setGroundStacks, riverLid, riverUnderside, drawKitColumn, setClimbFeet, stackViewFloor } from './protoArt.ts';
+ import { dressFeet } from './columnDress.ts';
+ import { drawPorchPosts, porchPosts, type PorchPost } from './porchPosts.ts';
+ import { drawFx, fxFrame, PARTICLE_TINTS } from './bossFx.ts';
+@@ -1700,6 +1700,8 @@ export class GameEngine {
+     setRockLooks(this.platforms);
+     // (the ground's look from the stage's world data: The Long Branch's bough, ENG-LOOK2; what its banks join: every solid, its chase's too)
+     setGroundLook(this.currentStage.groundLook);
++    // (and whether its banks stand in open water: a narrow one is a pillar there, protoArt.ts pillarHold)
++    setOpenWaterBanks(!!this.currentStage.openWater?.length);
+     setBoughJoins(this.currentStage.groundLook ? this.platforms.filter((pl) => pl.type === 'solid') : []);
+     // (the mixer's stages: the kapok trunks its boughs grow from, scenery only)
+     setDecoTrunks(this.proto?.trunks, this.proto?.leaves, this.platforms, this.proto?.water);
+diff --git a/src/game/groundPaint.ts b/src/game/groundPaint.ts
+index ea97eda78a..0ea47d11f2 100644
+--- a/src/game/groundPaint.ts
++++ b/src/game/groundPaint.ts
+@@ -710,7 +710,8 @@ export function endFace(w: number, x: number, y: number, bottom: number, right:
+   // that side, the soil's outline crossed itself, and past the floor's end nothing was painted from about 240 under the wall's foot down:
+   // the lead's corner still, ENG-GROUND-e. Its centre keeps FACE_CLEAR out from that side, eased in over FACE_EASE, the wobble kept)
+   const base = inner === undefined ? lx : right ? Math.max(lx, inner + FACE_CLEAR) : Math.min(lx, inner - FACE_CLEAR);
+-  for (let yy = ly + 24; yy < bottom + 24; yy += 24) {
++  const down = (hold === undefined ? undefined : HELD_DOWN[w]) ?? 24;
++  for (let yy = ly + down; yy < bottom + 24; yy += down) {
+     const t = yy - ly;
+     const wob = 10 * Math.sin(t / 41 + lookHash(seed, 3) * 6) + 6 * Math.sin(t / 17 + lookHash(seed, 5) * 6) + (lookHash(seed + yy, 9) - 0.5) * 6;
+     const u = Math.min(1, t / FACE_EASE), at = lx + (base - lx) * u * u * (3 - 2 * u);
+@@ -734,7 +735,12 @@ export function heldBack(back: number, hold: number): number {
+ const HELD_TOP = 46.35, HELD_STEP = 6.25;
+ const HELD_EDGE: Readonly<Record<number, readonly number[]>> = {
+   5: [3.1, 8.9, 14.1, 18.8, 20.8, 20.8, 24, 27.6, 28.7, 28.7, 27.1, 25, 25, 23.4, 21.9, 21.9, 24.5, 28.7, 30.7, 37, 38, 39.1, 41.7, 42.2, 40.6, 38, 36.5, 37.5, 40.1, 38.5, 38.5, 39.9],
++  // (measured as World 5's was: each row's last pixel of its body, the median of 25 rows; it gives World 5's own row back within 0.5 on average)
++  6: [5.2, 11.5, 15.1, 16.2, 25.0, 25.0, 24.0, 24.5, 28.7, 33.4, 33.4, 31.3, 30.2, 29.7, 27.1, 27.6, 28.7, 29.7, 35.4, 40.6, 40.6, 40.6, 42.2, 45.3, 46.9, 45.9, 42.7, 42.2, 44.8, 45.3, 44.8, 42.2],
+ };
++/** how far apart the points of a held face's edge stand under its rock (world units; 24 where none is named): World 6's hang in clear and gray water to the screen's
++ *  end, and at 24 their corners read as cut paper */
++const HELD_DOWN: Readonly<Record<number, number>> = { 6: 6 };
+ /** how far back from its end the painted face of piece `e` stands, `d` under the walking line */
+ function paintedBack(w: number, e: GroundSheet['end'], d: number): number {
+   const fine = HELD_EDGE[w], line = (t: readonly number[], f: number) => { const i = Math.max(0, Math.min(t.length - 1, Math.floor(f))), n = Math.min(t.length - 1, i + 1); return t[i] + (t[n] - t[i]) * Math.max(0, Math.min(1, f - i)); };
+diff --git a/src/game/narrowBank.test.ts b/src/game/narrowBank.test.ts
+index aaca7b63e1..f9501b41a3 100644
+--- a/src/game/narrowBank.test.ts
++++ b/src/game/narrowBank.test.ts
+@@ -16,8 +16,8 @@ import assert from 'node:assert/strict';
+   decode() { return { then: (ok: () => void) => ok() }; }
+ };
+ const { setSkyHour } = await import('./skyHours.ts');
+-const { bankOpen, drawBankArt, floorThrough, protoArtReady, setKitWorld, shadeSteps, GAPS_MENDED, pillarHold, pitsOf, soilOutline } = await import('./protoArt.ts');
+-const { END_H, END_TURF, endPieceIn, warmGround } = await import('./groundPaint.ts');
++const { bankOpen, drawBankArt, floorThrough, protoArtReady, setKitWorld, shadeSteps, GAPS_MENDED, pillarHold, pitsOf, setOpenWaterBanks, soilOutline } = await import('./protoArt.ts');
++const { END_H, END_TURF, endFace, endPieceIn, warmGround } = await import('./groundPaint.ts');
+ type Platform = import('./types.ts').Platform;
+ type Box = [number, number, number, number];
+ 
+@@ -198,11 +198,16 @@ test('in an hour of its own (World 6, banks alone in deep gray water) no bank ge
+   protoArtReady(); warmGround(6); setKitWorld(6);
+   try {
+     assert.ok(least(130) < 0.1, 'as painted it ends in a string (and this test can see it)');
++    // (and where the stage lays open water, in whatever hour or none: toy 6-87, two roots over the gray under no hour of its own, hung on ribbons)
++    setOpenWaterBanks(true);
++    for (const width of [50, 70, 90, 100, 116, 130, 180, 240, 280, 319, 321, 400]) assert.ok(least(width) >= 0.5, `open water, ${width} wide: ${least(width).toFixed(2)} of its top`);
++    setOpenWaterBanks(false);
++    assert.ok(least(130) < 0.1, 'with neither it is drawn as it was');
+     for (const stem of ['w6noon', 'w6copper', 'w6night']) {
+       setSkyHour(stem);
+       for (const width of [50, 70, 90, 130, 180, 240, 280, 319, 321, 400]) assert.ok(least(width) >= 0.5, `${stem}, ${width} wide: ${least(width).toFixed(2)} of its top`);
+     }
+-  } finally { setSkyHour(null); }
++  } finally { setSkyHour(null); setOpenWaterBanks(false); }
+ });
+ 
+ test('in an hour of its own, no pit is seen between a ledge and a pillar that hang in the air over a far floor (6-4: a brown block smeared across its sky); a real pit still is', () => {
+@@ -219,3 +224,24 @@ test('in an hour of its own, no pit is seen between a ledge and a pillar that ha
+     assert.equal(pitsOf(pit, []).size, 1, 'a floor sunk between two banks is a pit');
+   } finally { setSkyHour(null); }
+ });
++
++test("World 6's held pier has no corners under its rock: its edge turns a little at a time", () => {
++  protoArtReady(); warmGround(6); setKitWorld(6);
++  setOpenWaterBanks(true);
++  try {
++    for (const width of [60, 100, 116, 180, 240]) for (let x = 1000; x < 3000; x += 137) {
++      const p = { ...bank(width), x }, R = endFace(6, p.x + width, p.y, p.y + 900, true, p.x, pillarHold(6, p, { left: true, right: true })), slope = (i: number) => (R[i + 1][0] - R[i][0]) / (R[i + 1][1] - R[i][1]);
++      for (let i = R.findIndex((q) => q[1] >= p.y + 250); i < R.length - 2; i++) assert.ok(R[i + 1][1] - R[i][1] <= 7 && Math.abs(slope(i + 1) - slope(i)) < 1, `${width} at ${x}: a corner at ${Math.round(R[i][1] - p.y)}`);
++    }
++  } finally { setOpenWaterBanks(false); }
++});
++
++test("World 6's held rock is slid by where its paint really ends, so its earth meets it: laid by the frame's `face` the rock stood out past it, a ledge at its foot", () => {
++  protoArtReady(); warmGround(6); setKitWorld(6);
++  // (how far back from its end the rock's own edge is painted, at some depths under the walking line: src/assets/ground/w6.webp)
++  const hold = 34, p = { ...bank(300), x: 2000 }, R = endFace(6, p.x + 300, p.y, p.y + 900, true, p.x, hold);
++  for (const [d, painted] of [[52.6, 11.5], [90.1, 24.5], [140.1, 27.6], [190.1, 45.3], [215.1, 42.2]] as const) {
++    const q = R.reduce((a, b) => (Math.abs(b[1] - p.y - d) < Math.abs(a[1] - p.y - d) ? b : a)), held = p.x + 300 - q[0] - 1.2;
++    assert.ok(Math.abs(-hold * Math.log(1 - held / hold) - painted) < 3.5, `${d} down: taken as ${(-hold * Math.log(1 - held / hold)).toFixed(1)} back, painted ${painted}`);
++  }
++});
+diff --git a/src/game/protoArt.ts b/src/game/protoArt.ts
+index aed6bcf7a7..073ac4e0b0 100644
+--- a/src/game/protoArt.ts
++++ b/src/game/protoArt.ts
+@@ -1323,10 +1323,15 @@ const underY = (x: number, foot: number) => foot - UNDER_WOB * (0.5 + 0.28 * Mat
+ const PILLAR_WIDE = 240;
+ /** in open water: a bank this wide keeps over half its top at any depth with its faces as painted; and the most a held one's face stands back */
+ const WATER_BANK = 320, PILLAR_BACK = 34;
++let openWater = false;
++/** the stage starting lays open water (GeneratedStage.openWater): its narrow banks stand in deep water, whatever hour it has or none (engine.ts) */
++export function setOpenWaterBanks(on: boolean): void { openWater = on; }
++/** most banks stand alone in open water here: they are held as pillars (pillarHold) */
++const standsInWater = (): boolean => openWater || !!skyHour();
+ export function pillarHold(w: number, p: Platform, open: { left: boolean; right: boolean; bare?: boolean }): number | undefined {
+-  // (a stage in an hour of its own, where most banks stand alone in open water: held at every width whose two faces would take half of it, and
++  // (a stage of open water, or in an hour of its own, where most banks stand alone in it: held at every width whose two faces would take half of it, and
+   //  closer, ENG-W6A)
+-  if (skyHour() && open.left && open.right && !open.bare) return p.width < WATER_BANK ? Math.max(4, Math.min(PILLAR_BACK, Math.round(0.12 * p.width))) : undefined;
++  if (standsInWater() && open.left && open.right && !open.bare) return p.width < WATER_BANK ? Math.max(4, Math.min(PILLAR_BACK, Math.round(0.12 * p.width))) : undefined;
+   if (!GAPS_MENDED.has(w) || !open.left || !open.right || open.bare || p.width >= PILLAR_WIDE) return undefined;
+   return Math.max(4, Math.round((0.12 * p.width) / Math.min(1, (PILLAR_WIDE - p.width) / (PILLAR_WIDE - 130))));
+ }
+@@ -1588,7 +1593,7 @@ export function drawBankArt(
+     // (GAPS_MENDED: on a bank shorter than the piece, each end's turf keeps to its own half; the rock under it, close along its face, is
+     //  whole: cut too, it left a straight edge down the bank's middle; and under a low step on its other side, whose piece stops there,
+     //  it takes the bank's whole width, or the soil showed between them as a thin line)
+-    const own = (GAPS_MENDED.has(w) || !!skyHour()) && open.left && open.right && p.width < endPieceIn(w, x), hold = pillarHold(w, p, open);
++    const own = (GAPS_MENDED.has(w) || standsInWater()) && open.left && open.right && p.width < endPieceIn(w, x), hold = pillarHold(w, p, open);
+     // (and a wide bank's rock goes over into the earth in clods, on a bank against a higher one no further in than its own back)
+     const room = endRoom(w, p, open, right, hold);
+     if (own) {
+@@ -2614,7 +2619,7 @@ export function lipUnder(p: Platform, banks: readonly Platform[], right: boolean
+   if (!q) return 0;
+   // (its face stops at a step standing on p, never down at p itself: stepDownTo)
+   // (under a pillar it stops short of the other side's face: run on as far as elsewhere it came out there, a loose square of earth, 5-8 x 1690)
+-  const o = (GAPS_MENDED.has(kitWorld) && q.width < PILLAR_WIDE) || skyHour() ? bankOpen(q, banks)?.open : undefined, hold = o && pillarHold(kitWorld, q, o);
++  const o = (GAPS_MENDED.has(kitWorld) && q.width < PILLAR_WIDE) || standsInWater() ? bankOpen(q, banks)?.open : undefined, hold = o && pillarHold(kitWorld, q, o);
+   const most = hold === undefined ? q.width : q.width * 0.6;
+   if (stepDownTo(q, banks, right ? 'l' : 'r') !== p.y) return Math.min(LIP_UNDER, most);
+   // (as far as its face stands back from its end, and 4 past it: World 1's by 94 at the foot of a 400 step)
+-- 
+2.43.0
+

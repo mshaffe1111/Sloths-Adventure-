@@ -45,6 +45,7 @@ import {
   boxOn,
   cardKeeps,
   cardOnHim,
+  cardHidesHim,
   dotOnHim,
   easeAside,
   flyLift,
@@ -1685,6 +1686,8 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
         if (hopped && !bubOut) bub.animate?.([{ opacity: 0, scale: '.94' }, { opacity: 1, scale: '1' }], { duration: HOP_MS, delay: run.clock - run.hopAt < 900 ? 400 : 0, fill: 'backwards', easing: 'ease-out' });
         if (hopped) run.hopAt = run.clock;
         bub.style.transform = `translate3d(${bx.toFixed(1)}px, ${by.toFixed(1)}px, 0)`;
+        // (nowhere on the screen was clear of him: faint till it is off him, never a card between him and where he comes down; ENG-W6BASKET)
+        bub.classList.toggle('faint', cardHidesHim(v, bx, by, run.bw, run.bh));
         run.lastBx = bx;
         run.lastBy = by;
         run.trailN = cur.n;
@@ -1769,6 +1772,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
         bubIn = toggle(bub, 'in', false, bubIn);
         bubOut = toggle(bub, 'out', false, bubOut);
         bubSlow = toggle(bub, 'slow', false, bubSlow);
+        bub?.classList.remove('faint');
         // (its last boxes age out of the trail on their own, TRAIL_MS after it was last on screen)
       }
 

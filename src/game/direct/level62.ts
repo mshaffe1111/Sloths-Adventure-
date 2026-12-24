@@ -51,6 +51,8 @@ type Row = { x: number; floor: number; n: number };
 type VRowOf = NonNullable<Beat['theV']>[number];
 export interface Marks62 { beats: number[]; roots: Record<string, readonly [number, number]>; fruit: number[]; crux: number }
 
+/** the light takes this long a walk to turn (px): beat 8 and its three wet roots */
+const LATE = 2880;
 /** the level from beat `from` to beat `to`, a bank before and after (the tests and the bots take one beat at a time; the game takes them all) */
 export function build62(s: Setting, from = 1, to = 10): { layout: DirectLayout; marks: Marks62 } {
   const easy = s === 'easy', beats: Beat[] = [];
@@ -117,14 +119,16 @@ export function build62(s: Setting, from = 1, to = 10): { layout: DirectLayout; 
     x += 80;
     b.water!.push({ kind: 'clear', x0, x1: x, y: WATER, bed: BED, fish: 9, dress: [{ n: 'root-arch', x: x0 + 640, b: BED + 6, w: 340 }], petals: [[x0 + 420, WATER + 120], [x0 + 900, WATER + 90]] });
     b.floors!.push({ x0, x1: x, y: BED });
-    const c = bank(220, 66); flag(c[0] + 70, 66);
+    // (a hop up on the bank itself: a save that has never had "Flick up to hop up or over" has it here, and not over the jackfruit's line and "just walking" after it)
+    const c = bank(50, 66); bank(170, 126); flag(c[0] + 78, 126);
   }
 
   if (on(2)) {
     beat('2 the jackfruit');
     const a = bank(370, 66); petal(a[0] + 50, 66); petal(a[0] + 300, 66, 90);
     b.jackfruit = [{ x: a[0] + 150, floor: Y(66), way: 'up' }];
-    b.says!.push({ x: a[0], text: LINES_62.jack, story: 'Dot', on: JACK_UP, passX: a[0] + 1400 });
+    // (only if it flew; said a few steps on, when the hop's lesson has had its moment: at the root itself it was over in half a second, its place off the screen)
+    b.says!.push({ x: a[0] + 350, text: LINES_62.jack, story: 'Dot', on: JACK_UP, passX: a[0] + 2900 });
     // (up, and two hollows to hop or to drop into: her line has its time, and his feet have something to do. It was a plain walk: 13 s for a child)
     const c = bank(170, 126); petal(c[0] + 90, 126, 90);
     const h = bank(128, 20); petal(h[0] + 64, 126, 100); const e = bank(120, 106);
@@ -151,8 +155,8 @@ export function build62(s: Setting, from = 1, to = 10): { layout: DirectLayout; 
     const half = root(82, 360, 20, 'half'); petal(half[0] + 70, 20); petal(half[0] + 290, 20);
     const bare = root(82, 250, 26, 'bare');
     const stub = root(88, 110, DRY);
-    // (begun on the bank, a step before he sees him at it again: six seconds to read, and the fruit's lesson takes its place at the next)
-    b.says!.push({ x: f[0] + 20, text: LINES_62.stroll, story: 'Dot', passX: stub[0] + 780 });
+    // (begun on the last hop to the bank, before he sees him at it again: six seconds to read, and the fruit's lesson takes its place at the next)
+    b.says!.push({ x: f[0] - 100, text: LINES_62.stroll, story: 'Dot', passX: stub[0] + 780 });
     // (the third: mud under its last strides only, so he crosses the wet part between two pokes)
     const last = root(82, 270, 20, 'last'); petal(bare[0] + 125, 26);
     gray!.v = { mud: [{ x0: half[0] + 180, x1: half[1] }, { x0: last[1] - 80, x1: last[1] }] };
@@ -168,7 +172,7 @@ export function build62(s: Setting, from = 1, to = 10): { layout: DirectLayout; 
     b.says!.push({ x: f[1] - 150, text: LINES_62.fruit, teach: true, unless: V_MOMENTS.eats, passX: f[1] + 260 });
     // (his own line, the first time the spear stops under him, wherever that is from here on: it waits from the first place it can happen, so it is always said at
     //  the poke and never long after)
-    b.says!.push({ x: f[1], text: LINES_62.inch, story: 'Pokey', on: V_MOMENTS.short, passX: f[1] + 4000 });
+    b.says!.push({ x: f[1], text: LINES_62.inch, story: 'Pokey', on: V_MOMENTS.short, passX: f[1] + 5000 });
     const over = x + 420, low = root(82, 560, WET, 'low', true);
     for (const dx of [130, 330]) petal(low[0] + dx, WET);
     const mid = root(82, 260, WET, 'mid'); petal(x - 130, WET); root(96, 220, 26, undefined, true); petal(x - 110, 26); root(82, 230, 30, undefined, true); petal(x - 115, 30); root(82, 130, DRY, undefined, true); petal(x - 65, DRY);
@@ -197,8 +201,9 @@ export function build62(s: Setting, from = 1, to = 10): { layout: DirectLayout; 
     // (high enough that he comes down ON the first root and not under it: this one is for going over)
     const f = bank(280, 124); flag(f[0] + 210, 124);
     // (said here, just after the inch: at the first gray it stood in the way of "just walking", once the low hops were cut.
-    //  It begins on the root before this bank and is gone before he hangs again: it stood over a whole hang, the lead, 12-23)
-    b.says!.push({ x: f[0] - 290, text: LINES_62.black, story: 'Dot', passX: f[0] + 770 });
+    //  It begins on the last of the root before this bank (Normal: 210 px sooner two of four plays dropped it unread) and goes by itself once it is read (dotGuide.ts storyOver): a nearer passX cut it short, SCOUT-W6.
+    //  Easy: a step later, when "my good foot" has left; a waiting line is dropped 600 px past its place)
+    b.says!.push({ x: f[0] - (easy ? 0 : 80), text: LINES_62.black, story: 'Dot', passX: f[0] + 1900 });
     petal(f[0] + 60, 124); petal(f[0] + 140, 124, 90);
     open();
     const over = claw(70, 350, SHORT, { from: 'left', name: 'over' }); petal(over[0] + 70, SHORT); petal(over[0] + 200, SHORT); petal(over[0] + 334, SHORT);
@@ -288,7 +293,10 @@ export function build62(s: Setting, from = 1, to = 10): { layout: DirectLayout; 
   if (to < 10) { beat('11 the far bank'); bank(1100, 66); }
   for (const q of beats) for (const k of ['petals', 'flags', 'says', 'hearts', 'water', 'theV', 'floors'] as const) if (!q[k]!.length) delete q[k];
   const last = beats[beats.length - 1].floors!.at(-1)!;
-  return { layout: { width: x, height: HEIGHT, spawn: { x: 160, floor: beats[0].floors![0].y }, exit: { x: last.x1 - 340, floor: last.y }, deeds: true, beats }, marks };
+  // AND THEN IT GOT LATE (the lead, 12-23, on READ-1's "the same trunks and the same cream picture" for 105 s): the hour turns from the white one to 6-3's honey, by where he is, beginning
+  //  on beat 8's bank, where nothing is under him yet. Only the whole level is long enough for it
+  const hours = from === 1 && to === 10 ? { hours: [{ set: 'w6white', x: 0 }, { set: 'w6honey', x: marks.beats[7] + LATE, over: LATE }] } : {};
+  return { layout: { width: x, height: HEIGHT, spawn: { x: 160, floor: beats[0].floors![0].y }, exit: { x: last.x1 - 340, floor: last.y }, deeds: true, ...hours, beats }, marks };
 }
 
 const N = build62('normal'), E = build62('easy');

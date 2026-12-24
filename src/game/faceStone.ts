@@ -241,7 +241,7 @@ export function faceFaults(f: FaceRow, floors: ReadonlyArray<{ x0: number; x1: n
 }
 
 /** a row's platforms (pushed by the lay, drawn by the face's own art) and the row as the stage holds it */
-export function layFace<P>(f: FaceRow, put: (p: { x: number; y: number; width: number; height: number; type: 'solid'; art: 'kit'; rises?: true }) => P & { id: number }, after?: number, easy = false): FaceLaid {
+export function layFace<P>(f: FaceRow, put: (p: { x: number; y: number; width: number; height: number; type: 'solid'; art: 'kit'; rises?: true; shuts?: true }) => P & { id: number }, after?: number, easy = false): FaceLaid {
   const w = f.w ?? FACE.w, up = f.up ?? 0;
   const stone = (x: number, y: number, width: number, height: number = FACE.h) => put({ x: x - width / 2, y, width, height, type: 'solid', art: 'kit', rises: true }).id;
   const ask = stone(f.x, f.floor - up, w, up ? FACE.shelf : FACE.h);
@@ -249,7 +249,7 @@ export function layFace<P>(f: FaceRow, put: (p: { x: number; y: number; width: n
   if (!a) return { ask, stone: ask, baseY: f.floor, rise: f.rise, ...(f.speed ? { speed: f.speed } : {}), groove: [], ...(after !== undefined ? { after } : {}) };
   if (a.gate !== undefined) {
     const gw = a.w ?? GATE.w, foot = f.floor + FACE.groove;
-    const gate = put({ x: a.x - gw / 2, y: a.floor - a.gate, width: gw, height: a.gate, type: 'solid', art: 'kit' }).id;
+    const gate = put({ x: a.x - gw / 2, y: a.floor - a.gate, width: gw, height: a.gate, type: 'solid', art: 'kit', shuts: true }).id;
     return {
       ask, stone: gate, baseY: a.floor - a.gate, rise: f.rise, gate: { h: a.gate, rest: (a.rest ?? GATE.rest)[easy ? 'easy' : 'normal'] }, ...(after !== undefined ? { after } : {}),
       groove: (f.groove ?? (Math.abs(a.floor - f.floor) < 1 ? [{ x: f.x + ((a.x > f.x ? 1 : -1) * w) / 2, y: foot }, { x: a.x, y: foot }, { x: a.x, y: a.floor }] : [])).map((q) => ({ ...q })),

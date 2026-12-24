@@ -9,6 +9,7 @@ import type { Platform } from '../types.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import { sound } from '../audio.ts';
 import { drawGift, drawSentryMan, drawWindow, warmSentries } from '../sentryArt.ts';
+import { archesOf, drawGallery, type Arch } from '../sentryHall.ts';
 import { SENTRY, Sentries, type Man, type SentryWay, type SentryEvent, type SentryRow } from '../sentryMan.ts';
 
 /** at the door he stands no longer than this till it opens (s) */
@@ -28,9 +29,10 @@ export class SentryPiece implements StagePiece {
   private readonly told = new Set<string>(); /** he has stood at the door this long (s) */ private doorT = 0; private bits: Array<{ x: number; y: number; vx: number; vy: number; t: number; sand?: true }> = [];
   /** what the clean ones shake out of their moss for him: it floats down to him; how many he has */
   petals: Array<{ x: number; y: number; vy: number; t: number; got: boolean }> = [];
-  constructor(readonly rows: readonly SentryRow[], private readonly easy: boolean, private readonly laid: readonly HeavyLaid[] = [], private readonly floors: readonly Platform[] = [], readonly ways: readonly SentryWay[] = []) { this.men = new Sentries(rows, easy); this.enter(); warmSentries(); }
+  constructor(readonly rows: readonly SentryRow[], private readonly easy: boolean, private readonly laid: readonly HeavyLaid[] = [], private readonly floors: readonly Platform[] = [], readonly ways: readonly SentryWay[] = []) { this.arches = ways.map((w) => archesOf(w, floors)); this.men = new Sentries(rows, easy); this.enter(); warmSentries(); }
+  /** the gallery over each way's hole */ readonly arches: readonly Arch[][];
   private enter() {
-    if (this.ways.length) this.men.ways = this.ways;
+    if (this.ways.length) { this.men.ways = this.ways; this.men.arches = this.arches; }
     this.halls = [...this.laid].sort((a, b) => a.door - b.door).map((h) => new HeavyHall(h, this.floors, this.men.breath)); this.at = 0; if (!this.halls.length) return;
     // (they say goodbye to him who is through a door they stay at; where there is none, at an edge they cannot follow over)
     const stay = this.halls.find((h) => !h.row.goOn); this.men.byeFrom = stay && stay.row.door + HEAVY.past; this.men.tiles = this.halls.flatMap((h) => h.tiles); this.comesTo();
@@ -45,7 +47,7 @@ export class SentryPiece implements StagePiece {
     const p = host.player, tap = (p.punching || p.kicking) && !this.hit, say = (what: (typeof this.log)[number]['what'], who: number) => this.log.push({ t: host.t, what, who });
     this.hit = !!(p.punching || p.kicking);
     if (tap) { const i = this.men.near(p.x, p.y, p.facing); if (i >= 0) { say('knock', i); this.men.knock(i); } else { const j = this.men.near(p.x, p.y, p.facing, SENTRY.close); if (j >= 0 && this.men.men[j].phase === 'asleep') { say('stirs', j); this.men.stirs(j); sound.playLand(0.15); } } }
-    const had = this.men.men.map((m) => !!m.gift?.got);
+    const had = this.men.men.map((m) => !!m.gift?.got); if (this.ways.length) this.men.trail(this.leftOf(host) - 30);
     for (const e of this.men.step(dt, p, host.platforms, this.piece)) {
       const m = this.men.men[e.who], id = m.row.id; say(e.what, e.who);
       if (e.what === 'heard') sound.playStoneHears();
@@ -94,6 +96,8 @@ export class SentryPiece implements StagePiece {
     }
     for (const b of this.bits) { b.t += dt; b.vy += 900 * dt; b.x += b.vx * dt; b.y += b.vy * dt; } while (this.bits.length && this.bits[0].t > 0.8) this.bits.shift();
   }
+  /** the picture's left edge (no picture drawn yet, a test: the most a sideways phone shows behind him) */
+  private leftOf(host: PieceHost): number { const v = host.view, x = host.player.x; return v.x <= x && x <= v.x + v.w / v.zoom ? v.x : x - 465; }
   private inHall(h: HeavyHall, dt: number, host: PieceHost) {
     const p = host.player;
     this.tilesOf(h, dt, host, true);
@@ -104,7 +108,7 @@ export class SentryPiece implements StagePiece {
     // (nobody stands with a still thumb: who is waited for at the door hurries; and whoever is still out of the picture as it gets late has come nearer meanwhile, whatever he was
     //  doing: the first in time for the face to take its breath, the last at four seconds. The lead, 12-23)
     this.men.haste = this.doorT > 0.3;
-    if (at) { const v = host.view, edge = (v.x <= p.x && p.x <= v.x + v.w / v.zoom ? v.x : p.x - 465) - 30; /* (no picture drawn yet, a test: the most a sideways phone shows behind him) */ const from = Math.min(edge, q.x0 - 100), need = (q.x0 + dentsOf(h.wants)[h.wants - 1] - from) / SENTRY.hurry; this.men.men.forEach((m, i) => {
+    if (at) { const edge = this.leftOf(host) - 30, from = Math.min(edge, q.x0 - 100), need = (q.x0 + dentsOf(h.wants)[h.wants - 1] - from) / SENTRY.hurry; this.men.men.forEach((m, i) => {
       if (!m.row.comes || m.stands || m.phase === 'asleep' || m.x > from - 20) return; const by = m.phase === 'awake' || m.phase === 'inside' || m.pit ? DOOR - this.men.breath : DOOR; if (this.doorT <= by - need) return;
       this.men.bring(i, from - (this.men.men.some((o) => o !== m && Math.abs(o.x - from) < SENTRY.gap) ? SENTRY.gap : 0));
     }); }
@@ -141,6 +145,7 @@ export class SentryPiece implements StagePiece {
     if (layer === 'screen') { if (this.hall && !(this.hall.through && !this.hall.row.goOn)) this.drawLeft(ctx, host); return; }
     const v = host.view, a = v.x - 80, b = v.x + v.w / v.zoom + 80;
     if (layer === 'world') {
+      for (const [i, w] of this.ways.entries()) if (w.x0 < b && w.x1 > a) drawGallery(ctx, this.arches[i], this.men.men.filter((m) => m.phase === 'inside' && m.way!.i === i), host.t, a, b);
       for (const w of this.ways) for (const x of [w.x0, w.x1]) if (x > a && x < b) drawDoorway(ctx, x, w.floor);
       for (const h of this.halls) {
       if (h.row.door < b && h.row.door + 240 > a) drawHallDoor(ctx, h);
