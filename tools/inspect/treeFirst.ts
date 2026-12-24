@@ -9,7 +9,7 @@ import { NIGHT_TREE_TOY, nightTreeLayout, type TreeToy } from '../../src/game/di
 import type { NightTreePiece } from '../../src/game/pieces/nightTreePiece.ts';
 import { TreeHand } from './treeHand.ts';
 const arg = (k: string, d: string) => { const i = process.argv.indexOf(`--${k}`); return i > 0 ? process.argv[i + 1] : d; };
-const from = Number(arg('from', '0')), ways = arg('ways', 'three,all,first').split(',') as TreeToy[], most = arg('most', '60,180,240').split(',').map(Number), starts = Number(arg('starts', '24')), CAP = 300, [part, parts] = arg('part', '1/1').split('/').map(Number);
+const from = Number(arg('from', '0')), ways = arg('ways', 'three,all,first').split(',') as TreeToy[], most = arg('most', '60,180,240').split(',').map(Number), starts = Number(arg('starts', '24')), CAP = Number(arg('cap', '300')), [part, parts] = arg('part', '1/1').split('/').map(Number);
 let red = 0, j = 0;
 for (const [w, way] of ways.entries()) for (const react of arg('react', '15').split(',').map(Number)) for (const set of ['normal', 'easy'] as const) {
   if (j++ % parts !== part - 1) continue;

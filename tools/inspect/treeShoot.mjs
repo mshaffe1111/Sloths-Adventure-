@@ -19,7 +19,7 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390], ['lowest', 782
     const up = () => page.waitForFunction(() => window.__toy?.engine?.()?.player?.grounded, null, { timeout: 180000 });
     await up();
     if (easy) { await page.tap('.ft-chip'); await page.getByText('Normal').tap(); await up(); }
-    if (what !== 'w88') { await page.tap('.ft-chip'); await page.locator('.ft-pick > button').nth(['w88', 'quiet', 'light7', 'first'].indexOf(what)).tap(); await up(); }
+    if (what !== 'w88') { await page.tap('.ft-chip'); await page.locator('.ft-pick > button').nth(['w88', 'quiet', 'crown', 'light7', 'nest', 'first'].indexOf(what)).tap(); await up(); }
     await page.waitForTimeout(400);
     const view = await page.evaluate(async () => {
       const m = await import('/tools/inspect/treeHand.ts'), e = window.__toy.engine(), i = e.input, P = e.pieces.find((q) => q.kind === 'nightTree'); e.isPaused = true;

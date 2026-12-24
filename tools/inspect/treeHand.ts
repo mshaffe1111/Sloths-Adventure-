@@ -47,6 +47,7 @@ export class TreeHand {
   private minds = (globalThis as { process?: { env: Record<string, string | undefined> } }).process?.env?.HEED !== '0';
   /** would a bump there wake somebody */
   private loud(up: number, x: number): boolean { return this.minds && this.P.tree.hears(up, x).length > 0; }
+  private waits = (globalThis as { process?: { env: Record<string, string | undefined> } }).process?.env?.FRIEND === '1';
   /** how often he found no quiet place, and bumped a loud one */
   forced = 0;
   /** steps a real touch takes longer than the pad: he has got used to it (treeTouch.mjs) */
@@ -114,6 +115,8 @@ export class TreeHand {
     if (!b || b.up < 0) return this.dodge(p, seen, b ? {} : this.idle(p, me));
     if (b.mode === 'over') {
       if (b.up !== me) return this.dodge(p, seen, this.travel(p, me, b.up, b.x));
+      // (FRIEND=1: he has seen that her friend comes and lies down by her, and waits for it before he rolls her)
+      const o = T.beasts[b.twin]; if (this.waits && o?.wings && o.mode === 'stroll' && b.t > 1.2) { const c = b.x - p.x; return Math.abs(c) < 62 ? (c > 0 ? { left: true } : { right: true }) : {}; }
       const side = this.plan(b.up, b.x).d, d = b.x - p.x;
       const on: Pad = side > 0 ? { right: true } : { left: true }, back: Pad = side > 0 ? { left: true } : { right: true };
       if (d * side > 0) return on;
