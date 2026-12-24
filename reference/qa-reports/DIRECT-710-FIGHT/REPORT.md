@@ -189,7 +189,7 @@ Picture: `from-the-wall.jpg` (he only ever knocks from the left wall: nothing li
 ## The card that waits: its limit, and its price (the lead, 3:50 PM ET 12-24; written 4:12 PM ET)
 
 - **It could stay up for two minutes.** The stage waits at two points, and each had a minute of its own: with the line cut 3.5 s in, the card was still up when I stopped looking, after more than 100 s. Now both share one minute, and it lets go sooner when nothing at all has come in for 20 s; a picture that fails and is asked for again is no sign of life.
-- Checked in the real app, 7-10, empty cache: 3 Mbit/s opens at 25.0 s, whole (35.7 before); the line cut 3.5 s in: 24.0 s (1-2: 24.1); a line that goes silent: 29.1 s, measured one step earlier. Each time he walks at once, no page error. After a cut line the room is gray: there is nothing to draw it with.
+- Checked in the real app, 7-10, empty cache: 3 Mbit/s opens at 33.7 s, whole (35.7 before; 25.0 with "his long clips come last"); the line cut 3.5 s in: 24.4 s (24.0 with that commit; 1-2 with it: 24.1); a line that goes silent: 29.1 s, measured one step earlier. Each time he walks at once, no page error. After a cut line the room is gray: there is nothing to draw it with.
 - 7-10 no longer waits for the ruins' own kit and strips: none of them is seen in his room.
 - **Its price.** First visit, empty cache, from the tap to the opening (s). At 10 Mbit/s: before the card waited / as it waits / with commit "his long clips come last":
   1-2: 9.1 / 11.5 / 8.6. 1-5: 10.5 / 13.3 / 10.6. 7-10: 8.6 / 11.6 / 8.6. At 30 Mbit/s 7-10 is 4.9 before and as it waits.
