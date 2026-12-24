@@ -168,16 +168,22 @@ export class CopyHandPiece implements StagePiece {
     for (const q of host.platforms) if (q.type === 'solid' && !q.broken && q.y < F && q.x < R.x1 && q.x + q.width > R.x0) { ctx.fillStyle = C.slab; ctx.beginPath(); ctx.moveTo(q.x - 10, q.y + q.height); ctx.lineTo(q.x + 3, q.y); ctx.lineTo(q.x + q.width - 3, q.y); ctx.lineTo(q.x + q.width + 10, q.y + q.height); ctx.fill(); }
     ctx.fillStyle = C.post; ctx.fillRect(x0, y0, R.x0 - x0, F - y0 + 5); ctx.fillRect(R.x1, y0, x0 + w - R.x1, F - y0 + 5);
     ctx.fillStyle = C.ink; ctx.fillRect(R.x0 - 6, y0, 6, F - y0); ctx.fillRect(R.x1, y0, 6, F - y0);
-    if (R.vine) {
-      const { x, high } = R.vine;
-      ctx.strokeStyle = C.vine; ctx.lineWidth = 9; ctx.beginPath(); ctx.moveTo(x, F); for (let y = 0; y <= high; y += 20) ctx.lineTo(x + Math.sin(y * 0.06) * 4, F - y); ctx.stroke();
-      ctx.fillStyle = C.leaf; for (let y = 18; y < high; y += 30) for (const s of [-1, 1]) { ctx.beginPath(); ctx.ellipse(x + s * 12, F - y - (s > 0 ? 12 : 0), 10, 5, s * 0.5, 0, 7); ctx.fill(); }
-    }
+    if (!this.vineOver) this.drawVine(ctx);
     // HIS PRINTS: each burns down for exactly one breath, and when it is out the hand is there
     for (const q of it.prints) {
       const k = Math.max(0, (q.at - it.t) / it.breath), px = q.k === 'punch' ? q.x + q.f * COPY.fist : q.x;
       ctx.strokeStyle = C.eye; ctx.lineWidth = 5; ctx.globalAlpha = 0.95; ctx.beginPath(); ctx.ellipse(px, q.y + 8, 9 + 36 * k, 3 + 8 * k, 0, 0, 7); ctx.stroke();
       ctx.globalAlpha = 0.35; ctx.fillStyle = C.eye; ctx.beginPath(); ctx.ellipse(px, q.y + 8, 9 + 36 * k, 3 + 8 * k, 0, 0, 7); ctx.fill(); ctx.globalAlpha = 1;
+    }
+  }
+  /** a piece laid over this one draws the vine itself, over what it adds (DIRECT-65: his shoulder hid it) */
+  protected readonly vineOver: boolean = false;
+  protected drawVine(ctx: CanvasRenderingContext2D) {
+    const R = this.row, F = R.floor;
+    if (R.vine) {
+      const { x, high } = R.vine;
+      ctx.strokeStyle = C.vine; ctx.lineWidth = 9; ctx.beginPath(); ctx.moveTo(x, F); for (let y = 0; y <= high; y += 20) ctx.lineTo(x + Math.sin(y * 0.06) * 4, F - y); ctx.stroke();
+      ctx.fillStyle = C.leaf; for (let y = 18; y < high; y += 30) for (const s of [-1, 1]) { ctx.beginPath(); ctx.ellipse(x + s * 12, F - y - (s > 0 ? 12 : 0), 10, 5, s * 0.5, 0, 7); ctx.fill(); }
     }
   }
   /** how much bigger than in a sideways view he is, how much higher his head, and how far it is to the left (px): the hand going up the vine has the wall behind it, not his face (the lead, 12-23) */
