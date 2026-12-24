@@ -287,7 +287,7 @@ export class GolemPiece extends CopyHandPiece {
       if (e.what === 'slab') { this.floors[e.i].broken = true; sound.playCrumble(); host.shake(0.6); this.puff(H.mid(e.i), F + 10, 12); this.feels = { i: e.i, t: 4 };
         // (standing on it still, he rides it down, on his back: he is not thrown clear)
         if (this.limp && p.y < F + 8 && Math.abs(p.x - H.mid(e.i)) < U.w) { (this as unknown as Inside).roll = { vx: (H.mid(e.i) - p.x) * 3, up: false }; p.vx = 0; p.vy = 40; } }
-      else if (e.what === 'lies') { for (const q of this.fallen[e.i]) q.broken = false; sound.playRockFalls(); this.puff(H.mid(e.i), F + U.deep - 14, 8); }
+      else if (e.what === 'lies') { for (const q of this.fallen[e.i]) q.broken = false; sound.playRockFalls(2); this.puff(H.mid(e.i), F + U.deep - 14, 8); }
       else if (e.what === 'bursts') { sound.playKnock(); sound.playCrumble(); for (const s of [-1, 1]) this.puff(H.mid(e.i) + s * 24, F + U.deep - 14, 7); }
       else if (e.what === 'gives') { this.gives = { i: e.i, t: 2.6 }; sound.playCrumble(); host.shake(0.3); for (const k of [-1, 0, 1]) this.bits.push({ x: H.mid(e.i) + k * 16, y: F + 36, vx: k * 6, vy: 10 + 20 * Math.abs(k), t: 1.1 }); }
       else if (e.what === 'bits') { for (const q of this.fallen[e.i]) q.broken = true; sound.playCrumble(); this.puff(H.mid(e.i), F + U.deep - 14, 12); }
