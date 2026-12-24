@@ -100,7 +100,7 @@ import { treeFaults, type NightTreeRow } from '../nightTree.ts'; // (ENG-W6LIGHT
 import { layNightTree, type NightTreeLaid } from '../pieces/nightTreePiece.ts'; // (ENG-W6LIGHTS)
 import { chairWallFaults, loneChairFaults, type ChairRow, type ChairWallRow, type FallenChairRow } from '../chairWall.ts'; // (ENG-W6LIGHTS)
 import { layChair, layChairWall, layFallenChair, type ChairLaid, type ChairWallLaid, type FallenChairLaid } from '../pieces/chairWallPiece.ts'; // (ENG-W6LIGHTS)
-import { layTwoBodies, side, TWO as BODIES, twoBodiesFaults, type TwoBodiesLaid, type TwoBodiesRow } from '../twoBodies.ts';
+import { layTwoBodies, TWO as BODIES, twoBodiesFaults, type TwoBodiesLaid, type TwoBodiesRow } from '../twoBodies.ts';
 import type { StandInHead } from '../pieces/standInHeadsPiece.ts';
 import { greatDoorFaults, layGreatDoor, type GreatDoorLaid, type GreatDoorRow } from '../greatDoor.ts';
 import { wholeFaults, type WholeRoom } from '../pieces/wholePiece.ts';
@@ -825,7 +825,7 @@ export interface Beat extends Omit<FeastBeat, 'cloths'>, Omit<RudeBeat, 'cloths'
   /** THE FIRST DOOR (greatDoor.ts): a great face in a wall, its toe the doorstep before it. Checked: greatDoorFaults */
   greatDoor?: GreatDoorRow;
   /** TWO BODIES waiting for their heads (twoBodies.ts, 7-4): side by side, an open hand each on the floor; both whole they hold out two palms, and then a green vine that he climbs himself. Their floor and
-   *  the edge he goes out by are the beat's own floors; the two petals come with them. One a level. Checked: twoBodiesFaults */
+   *  the edge he goes out by are the beat's own floors; two petals on the vine come with them. One a level. Checked: twoBodiesFaults */
   twoBodies?: TwoBodiesRow;
   /** (a toy's stand-in for the heads that roll home to them: pieces/standInHeadsPiece.ts) */
   standInHeads?: StandInHead[];
@@ -2294,8 +2294,8 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     const ground = L.beats.flatMap((q) => q.floors ?? []), bad = [...twoBodiesFaults(b.twoBodies, ground), ...(twoBodies ? ['two more bodies: one pair a level'] : [])];
     if (bad.length) throw new Error(`direct level ${config.id}: beat '${b.name}': ${bad.join('; ')}`);
     twoBodies = layTwoBodies(b.twoBodies, ground, (q) => { const pl = { id: pid++, ...q } as Platform; platforms.push(pl); return pl; }, (q) => { const v = { id: vines.length + 1, ...q } as Vine; vines.push(v); return v; });
-    // (a petal over each palm, for the breath he waits on it)
-    BODIES.low.forEach((y, k) => pick({ type: 'flower', botanicalVariant: 'hibiscus', x: b.twoBodies!.x + side(k) * (BODIES.col - BODIES.beside[k]), y: b.twoBodies!.floor - y - BODIES.petal }));
+    // (two petals on their vine)
+    for (const [d, y] of BODIES.petals) pick({ type: 'flower', botanicalVariant: 'hibiscus', x: b.twoBodies.x + BODIES.vine + d, y: b.twoBodies.floor - y });
   }
   for (const b of L.beats) if (b.greatDoor) {
     const bad = greatDoorFaults(b.greatDoor, L.beats.flatMap((q) => q.floors ?? []));

@@ -27,8 +27,8 @@ export const TWO = {
   /** the two palms, the round one's and the three-cornered one's: how high each lies over the floor, and how much it goes up. The second's low place is out of reach from the first while that is
    *  low, by any jump (his highest on Easy 214), and one plain hop over it once it is up; this far from the middle; half as wide */
   low: [16, 266], rise: 160, col: 58, half: 42,
-  /** a petal over each low palm, and so far toward the middle, clear of the arm (px) */
-  petal: 100, beside: [36, 0],
+  /** two petals in bloom on the vine, one on each side of it, and over the floor (px): he passes both as he climbs, wherever he stood before; over the palms he missed them from half of the first and either end of the second */
+  petals: [[-20, 760], [20, 900]],
   /** the vine: this far from the middle toward the second palm; taken from so much further beside it, so that straight up takes it from either end of that palm; its end over the floor while it is curled up, and drawn down: out of reach but from the second palm, up, and then one hop */
   vine: 26, wide: 32, curled: 680, drawn: 500,
   /** the fists on it, over the floor: the round one's, and the other's under it; the round one's open hand waits for it here */
@@ -42,7 +42,7 @@ export const TWO = {
   rolls: 0.9, settle: 0.45, crooked: 0.55, turns: 0.8, opens: 0.35, looks: 1.1, stand: 1.0, moves: 0.5, grips: 0.45, draws: 0.8,
   /** he stands on the edge so long, and they sit down (s). The last look down at them, from his first step up there: at most so long (s), while he is no further from the vine than this
    *  (px: upright, sideways), the view at most so many times as wide as it is */
-  leaves: 0.5, last: 6.5, far: [300, 760], wideLast: 3.2,
+  leaves: 0.3, last: 6.5, far: [300, 500], wideLast: 3.2,
   /** asleep they snore, the low one and then the high one: the first so long after they sleep, so long between one's two, the other so long after it (s); heard this far (px) */
   snores: [0.5, 3.4, 1.6], heard: 2200,
   /** alone: so often it pats the empty shoulders (twice), and looks round at him for so long (s) */

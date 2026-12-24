@@ -10,6 +10,7 @@ import { chairToy } from './direct/chairsToy.ts';
 import type { DirectLayout, Setting } from './direct/lay.ts';
 import { gets, playTwo, topOf, twoSim, type SeenTwo } from '../../tools/difficulty/twoBodiesHand.ts';
 import { Hand } from '../../tools/difficulty/crackHand.ts';
+import { headOf, open74 } from '../../tools/difficulty/level74Hand.ts';
 
 const DT = 1 / 30, BOTH = ['normal', 'easy'] as const, NO = [false, false] as const, LOW = TWO.low, UP = LOW.map((y) => y + TWO.rise);
 const near = (a: number, b: number, by: number, say: string) => assert.ok(Math.abs(a - b) <= by, `${say}: ${a.toFixed(2)}, not ${b.toFixed(2)}`);
@@ -128,10 +129,10 @@ test('their arms are as long as ART-W6 draws them: at every step no palm and no 
   assert.ok(most > 180, `${most.toFixed(0)} px at the most`);
 });
 
-test('he is out: half a second, and they let go, sit down close together and sleep, their heads leaning; back down to them, a breath, and they are there for him again; a hop that touches the edge changes nothing', () => {
+test('he is out: a moment, and they let go, sit down close together and sleep, their heads leaning; back down to them, a breath, and they are there for him again; a hop that touches the edge changes nothing', () => {
   const p = ready();
   run(p, 4, { on: () => 0 }); run(p, 5, { on: () => 1 }); run(p, 3, { climbs: () => true });
-  run(p, 6, { away: (t) => t % 1.5 < 0.4, climbs: (t) => t % 1.5 >= 0.4 });
+  run(p, 6, { away: (t) => t % 1.5 < 0.2, climbs: (t) => t % 1.5 >= 0.2 });
   assert.equal(p.phase, 'holds', 'on it and off it');
   const l = run(p, 8, { away: () => true });
   near(when(l, 'sits'), TWO.leaves, 0.07, 'at once');
@@ -205,6 +206,8 @@ test('straight up takes the vine from anywhere on the second palm, end to end; i
     assert.ok(sim.p.climbing && Math.abs(sim.p.x - vineX) < 1, `${say}: not on it, x ${Math.round(sim.p.x)}`);
     for (let k = 0; k < 150 && !(sim.p.grounded && Math.abs(sim.p.y - B.sky) < 2); k++) h.frame(sim.p.climbing ? { up: true } : {});
     h.wait(0.5);
+    const bloom = (sim.e as unknown as { collectibles: Array<{ x: number; y: number; collected?: boolean }> }).collectibles.filter((q) => Math.abs(q.x - vineX) < 21 && q.y < B.floor - 700);
+    assert.deepEqual(bloom.map((q) => !!q.collected), [true, true], `${say}: a petal left behind`);
     assert.ok(sim.p.grounded && Math.abs(sim.p.y - B.sky) < 2 && (sim.p.x - vineX) * lip > 0, `${say}: at x ${Math.round(sim.p.x - B.x)}, ${Math.round(B.floor - sim.p.y)} up`);
   }
 });
@@ -254,7 +257,7 @@ test('while he is on the vine its end never leaves him, however low he hangs and
   }
 });
 
-test('a head is asked for till it comes, taken once, and rolls up from where it lay; and a petal hangs over each palm, one hop up', () => {
+test('a head is asked for till it comes, taken once, and rolls up from where it lay; and two petals bloom on the vine', () => {
   const s = twoSim('normal', noHeads), h = new Hand(s, 0, 1), { sim, two } = s, host = (sim.e as unknown as { pieceHost: { headGiver: () => HeadGiver | null } }).pieceHost, asked = [0, 0];
   let ready = false;
   host.headGiver = () => ({ takeHead: (n) => { asked[n]++; return n || !ready ? null : { x: B.x - TWO.home + 4, y: B.floor - 64, turn: 7.1 }; } });
@@ -265,7 +268,7 @@ test('a head is asked for till it comes, taken once, and rolls up from where it 
   assert.deepEqual([two.pair.home(0), asked[0]], [true, n0], 'it is the body\'s now');
   assert.ok(asked[1] > n0, 'and the other is still waited for');
   const petals = (sim.e as unknown as { collectibles?: Array<{ x: number; y: number; type: string }>; currentStage: { collectibles: Array<{ x: number; y: number; type: string }> } }).currentStage.collectibles;
-  assert.deepEqual(LOW.map((y, k) => petals.some((q) => Math.abs(q.x - palmX(k) + side(k) * TWO.beside[k]) < 1 && Math.abs(q.y - (B.floor - y - TWO.petal)) < 1)), [true, true]);
+  assert.deepEqual(TWO.petals.map(([d, y]) => petals.some((q) => Math.abs(q.x - vineX - d) < 1 && Math.abs(q.y - (B.floor - y)) < 1)), [true, true]);
 });
 
 test('the view holds both of them from the first, whole; as he climbs, him, and what he goes to next; far off it is his own', () => {
@@ -286,10 +289,10 @@ test('the view holds both of them from the first, whole; as he climbs, him, and 
       seen.length = 0; h.frame(go && sim.p.x < 1900 ? { right: true } : {});
       const b = seen.at(-1) as unknown as { x0: number; x1: number; y0: number; y1: number; wide?: number } | undefined, t = k * DT;
       if (s.two.pair.phase === 'sleeps' && b) slept += DT;
-      if (t > 0.1 && t < (go ? 2.4 : 6)) assert.ok(b && b.wide === TWO.wideLast && b.y0 < sim.p.y - 80 && b.y1 >= B.floor - TWO.lap && b.x0 < B.x - TWO.close - 100 && b.x1 > sim.p.x, `${go ? 'he runs on' : 'he stands'}, ${t.toFixed(1)} s: ${JSON.stringify(b)}`);
-      if (t > 7) assert.ok(!b, `still held at ${t.toFixed(1)} s`);
+      if (t > 0.1 && t < (go ? 1.6 : 6)) assert.ok(b && b.wide === TWO.wideLast && b.y0 < sim.p.y - 80 && b.y1 >= B.floor - TWO.lap && b.x0 < B.x - TWO.close - 100 && b.x1 > sim.p.x, `${go ? 'he runs on' : 'he stands'}, ${t.toFixed(1)} s: ${JSON.stringify(b)}`);
+      if (t > 7 || sim.p.x > vineX + TWO.far[1] + 12) assert.ok(!b, `still held at ${t.toFixed(1)} s`);
     }
-    assert.ok(slept > 0.8, `asleep in the picture for ${slept.toFixed(1)} s`);
+    assert.ok(slept > (go ? 0.3 : 4), `asleep in the picture for ${slept.toFixed(1)} s`);
   }
 });
 
@@ -307,4 +310,18 @@ test('asleep they snore, the low one, the high one, turn about, heard from the e
     const n = heard.length; sim.stand(1950, B.sky); h.wait(4); assert.ok(heard.length > n && heard.at(-1)!.loud < heard[0].loud - 0.05, 'fainter');
     sim.stand(B.x, B.floor); h.wait(4); const m = heard.length; h.wait(5); assert.equal(heard.length, m, 'awake');
   } finally { sound.playHeadSnore = was; }
+});
+
+test('in 7-4 itself, both real heads at home: from the edge the view is the friends\', wide, till he is well on his way to the door, then his own; the heads\' piece asks for it no more', () => {
+  const r = open74('normal', true), k = headOf(r), e = r.e as unknown as { camFrame: { wide?: number; y1: number } | null; pieces: Array<{ kind: string }>; pieceHost: object }, two = e.pieces.find((q) => q.kind === 'twoBodies') as unknown as SeenTwo['two'];
+  Object.defineProperty(e.pieceHost, 'view', { configurable: true, value: { x: 0, y: 0, w: 844, h: 390, zoom: 1 } });
+  k.pair.balls.forEach((b) => { b.ended = true; });
+  for (const n of [0, 1] as const) assert.ok(k.takeHead(n));
+  Object.assign(two.pair, { since: [60, 60], phase: 'holds', t: 0, out: 1, up: [1, 1] });
+  r.stand(two.vine.x + 45, two.row.sky);
+  for (let t = 0; t < 2.6; t += DT) {
+    r.frame({ right: true }); const on = r.p.x - two.vine.x, f = e.camFrame;
+    if (t > 0.1 && on < TWO.far[1] - 20) assert.ok(f?.wide === TWO.wideLast && f.y1 >= two.row.floor - TWO.lap, `${t.toFixed(1)} s, ${Math.round(on)} px on: ${JSON.stringify(f)}`);
+    if (on > TWO.far[1] + 20) assert.equal(f, null, `${Math.round(on)} px on`);
+  }
 });
