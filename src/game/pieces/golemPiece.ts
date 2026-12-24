@@ -544,7 +544,7 @@ export class GolemPiece extends CopyHandPiece {
     if (this.fight.part === 'end' && this.since >= RUNE.end.says && this.since < RUNE.end.says + RUNE.end.for) {
       const v = host.view, words = GOLEM_ITCH.split(' '), half = v.w > 700 ? words.length : 5;
       ctx.fillStyle = '#ffe9b8'; ctx.font = "700 27px 'Outfit', sans-serif"; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; ctx.lineWidth = 6; ctx.strokeStyle = '#23262dcc';
-      [words.slice(0, half), words.slice(half)].forEach((w, i) => { const y = v.y + v.h * 0.16 + i * 34; ctx.strokeText(w.join(' '), this.middle, y); ctx.fillText(w.join(' '), this.middle, y); });
+      [words.slice(0, half), words.slice(half)].forEach((w, i) => { const y = v.y + v.h * (v.w > v.h ? 0.225 : 0.16) + i * 34; // (under the bar at the top) ctx.strokeText(w.join(' '), this.middle, y); ctx.fillText(w.join(' '), this.middle, y); });
     }
     ctx.fillStyle = C.bits;
     for (const b of this.bits) { ctx.globalAlpha = Math.min(1, b.t * 2); ctx.beginPath(); ctx.arc(b.x, b.y, 4.5, 0, 7); ctx.fill(); }

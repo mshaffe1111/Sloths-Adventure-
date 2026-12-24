@@ -57,5 +57,6 @@
 - **Length:** READ-1 needed 3:02 and 3:42 with time to think left out. The lead: the length is right, add nothing.
 - A light tap (47 px) does not climb a stair (86): he has to hold it. It costs nothing but the try.
 - Dying was tried by finger in rounds 1 and 3 (both come back to the same round), not in round 2.
+- **In the real app** (looked at from the start, upright and sideways): the card at the start says "7-76, The Open Door, reach the shrine", and the bar at the top never moves and hides the top of his face. Both belong to the level's place in the list, which it does not have yet.
 - No real phone has measured the frame time.
 - The whole suite, not quite through yet (2,773 passed when I read it): six tests fail, and fail the same way on World 7's base fa69c7ebd without any of this. `artUse.test.ts` (eight unused World 5 pieces); and five in `continueDoubleCountSaved`, `flagResumeRun` and `frameErrors`, whose stand-in input has no `takeThumbs`. It started before the last cures; the near tests ran after them.
