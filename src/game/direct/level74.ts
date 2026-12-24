@@ -28,22 +28,22 @@ export const HOUSE_74 = {
 } as const;
 /** ONE FLOOR of the ride: its open side, a bar over the way there (px along it), its speed from here on. Or A LANDING, both ends shut: its two beds (the round head's, the three-cornered one's)
  *  and the hole between, `rest`, px from where they come down, `d` the side the floor above opens to; `eyes`: the face, both at the same time */
-export interface Storey74 { way?: 1 | -1; bar?: number; roll?: number; land?: { round: number; cornered: number; rest: number; eyes?: true } }
+export interface Storey74 { way?: 1 | -1; bar?: number; roll?: number; /** its closed end stands so near (px; unset HEAD.shut) */ shut?: number; land?: { round: number; cornered: number; rest: number; eyes?: true } }
 /**
  * The rule (DIRECT-52): no floor without a question: a bar on it, or the next one goes the other way; no bar before the eighth, away from everything new.
  * 4 THE MEETING: the second one sleeps on his way, in the picture from floor 2 on; after the bump both go right, so on 5 and 6 (which ask nothing else) the empty one runs on ahead of him, below, where he sees it, and
- * on 7 the wall is before it. From 8 to 12 each turns against the one before: it snores at the closed end, and he has to lean toward the snoring. (SCOUT-W7 has the meeting on 7; the lead, 7:28
+ * on 7 the wall is before it, and so near where they come down that he lands against it (33 of 40 hands had lost it there). From 8 to 12 each turns against the one before: it snores at the closed end, and he has to lean toward the snoring. (SCOUT-W7 has the meeting on 7; the lead, 7:28
  * PM: the second must be seen early.) 13 THE LANDING, no clock. 14 to 17 quick, a bar on each, 15 against the one before; 17 goes on as 16 does, so both come to 18 on the move (turned, it put the empty one to sleep right before the hard place). 18 THE HARD PLACE (ENG-W6BASKET's numbers).
  */
 export const STOREYS_74: readonly Storey74[] = [
   { way: 1 }, { way: -1 }, { way: 1 },
-  { way: 1 }, { way: 1 }, { way: 1 }, { way: -1 }, { way: 1, bar: 160 }, { way: -1 }, { way: 1 }, { way: -1, bar: 170 }, { way: 1, bar: 150 },
+  { way: 1 }, { way: 1 }, { way: 1 }, { way: -1, shut: 100 }, { way: 1, bar: 160 }, { way: -1 }, { way: 1 }, { way: -1, bar: 170 }, { way: 1, bar: 150 },
   { land: { round: -250, cornered: 250, rest: 0 } },
   { way: 1, bar: 170, roll: 190 }, { way: -1, bar: 160 }, { way: -1, bar: 180 }, { way: -1, bar: 150 },
   { land: { round: -420, cornered: 140, rest: -210, eyes: true } },
 ];
 /** the lead's lines, to the letter, each once: his first lean has come true; the first closed end; the two have met; three seconds on a landing with only one; the face has yawned twice */
-export const SAYS_74 = [[HEAD_MOMENTS.heard, 'Lean now, for the next floor.'], [HEAD_MOMENTS.wrong, 'No, no. My fault.'], [HEAD_MOMENTS.met, 'Oh. There are two of you.'], [HEAD_MOMENTS.one, "Somebody's still snoring."], [HEAD_MOMENTS.missed, 'Both at the same time.']] as const;
+export const SAYS_74 = [[HEAD_MOMENTS.heard, 'Lean now, for the next floor.'], [HEAD_MOMENTS.wrong, 'No, no. My fault.'], [HEAD_MOMENTS.met, 'Oh. There are two of you.'], [HEAD_MOMENTS.one, "Somebody's still up there."], [HEAD_MOMENTS.missed, 'Both at the same time.']] as const;
 /** the second head sleeps on this floor (0 is the first), so far along its open way (px) */
 export const SECOND_74 = { k: 3, at: 150 } as const;
 
@@ -61,7 +61,7 @@ export function level74Layout(s: Setting, ride0 = false): DirectLayout {
   /** a wall from this floor up to the one over it */
   const wall = (x0: number, d: number, y: number, up = room) => { floors.push(stone(x0, x0 + d * H.wall, y - up, up + slab)); };
   let x: number = H.x, from: 1 | -1 = 1;
-  STOREYS_74.forEach(({ way, bar, roll, land }, k) => {
+  STOREYS_74.forEach(({ way, bar, roll, shut, land }, k) => {
     const y = H.y + k * FLOORS;
     if (land) {
       const at = (d: number) => x + from * d, beds: [number, number] = [at(land.round), at(land.cornered)], rest = at(land.rest), [l, r] = [Math.min(...beds) - H.past, Math.max(...beds) + H.past];
@@ -73,11 +73,12 @@ export function level74Layout(s: Setting, ride0 = false): DirectLayout {
       return;
     }
     const w = way!; from = w;
-    all.push({ x, y, way: w, ...(bar ? { bar } : {}) }); path.push({ x, y, way: w, ...(bar ? { bar } : {}), ...(roll ? { roll } : {}) });
-    floors.push(stone(x - w * H.closed, x + w * H.open, y, slab));
+    all.push({ x, y, way: w, ...(bar ? { bar } : {}) }); path.push({ x, y, way: w, ...(bar ? { bar } : {}), ...(roll ? { roll } : {}), ...(shut ? { shut } : {}) });
+    const closed = H.closed - HEAD.shut + (shut ?? HEAD.shut);
+    floors.push(stone(x - w * closed, x + w * H.open, y, slab));
     // (the first floor's walls go up past the ledge he comes from; where the next floor turns, its closed wall is this storey's outer one as well, in one piece: ENG-W6BASKET's rule, as at a landing)
     const next = STOREYS_74[k + 1], over = k ? room : room + 400, turned = k > 0 && STOREYS_74[k - 1].way === -w;
-    wall(x - w * H.closed, -w, y, turned ? room + FLOORS + (k === 1 ? 400 : 0) : over); if (!next.land && next.way === w) wall(x + w * H.outer, w, y, over);
+    wall(x - w * closed, -w, y, turned ? room + FLOORS + (k === 1 ? 400 : 0) : over); if (!next.land && next.way === w) wall(x + w * H.outer, w, y, over);
     vines.push({ x: x + w * H.vine, top: y - H.over, bottom: y + FLOORS - 8, from: k });
     x += w * STEP;
   });

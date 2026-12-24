@@ -75,10 +75,13 @@ function* rides74(q: Q, who: Who74, seed: number): Generator<Pad, void, void> {
     let lean = 0; if (me.k < path.length && !me.air && me.hole === null) {
       if (f.land) {
         const beside = o.k === me.k && !o.air && o.asleep && Math.abs(o.x - me.x) <= TWO.over, long = (y: Ball) => Math.abs(f.land!.beds[y.n] - y.x), over = beside && ((me.asleep && long(o) > long(me) + 20 && since < 200 && (h.far === 1 || (M > 1 && h.far > 0))) || (!me.asleep && !me.bed && me.stun > 0));
-        if (me.asleep && o.asleep === false && !o.bed && o.k === me.k - 1) { yield {}; since = 0; continue; }
+        // (the other calls from up there: off, and up to it; or it is only just coming down)
+        if (o.k < me.k && !o.air && (o.after || o.asleep) && since > says) { const d = me.dir || 1; yield { right: d < 0, left: d > 0, jump: true, press: (since - says) % 14 === 1 }; continue; }
+        if (me.asleep && o.asleep === false && !o.bed && o.k === me.k - 1) { yield {}; if (!o.after) since = 0; continue; }
         if (over && since > says) { const d = Math.sign(o.x - me.x); yield { right: d > 0, left: d < 0, jump: true, press: (since - says) % 12 === 1 }; continue; }
         if (me.asleep && since > says) lean = wayOn(q, me, me.k);
-      } else if (me.asleep) lean = since > says ? wayOn(q, me, me.k) : 0;
+      } else if (me.friend !== null) lean = since > says ? ((h.fetch && !(h.here && wrong) ? me.friend > me.x : f.way > 0) ? 1 : -1) * (wrong && !h.here ? -1 : 1) : 0;
+      else if (me.asleep) lean = since > says ? wayOn(q, me, me.k) : 0;
       else if (since > says && !waits) lean = path[me.k + 1] ? (h.here && rnd() < 0.5 ? f.way : wayOn(q, me, me.k + 1, h.fetch)) * (wrong ? -1 : 1) : 0;
     }
     const near = f?.bar && !me.air && me.dir === f.way && me.stun <= 0 ? f.bar - (me.x - f.x) * f.way : 1e9, up = (bars && near > 0 && near < Math.abs(me.vx) * 0.3 && Math.abs(me.vx) > 60) || (hop > 0 && hop < 8) || rnd() < h.idle; hop = up ? hop + 1 : 0;
@@ -154,7 +157,8 @@ export function climb74(set: Setting, vine: number): number {
   let off = 0;
   for (let t = 0; t < 15 * 30; t++) {
     const p = r.p as unknown as { x: number; y: number; grounded: boolean; climbing: boolean; isVineSwinging: boolean };
-    if (p.grounded && Math.abs(p.y - f.y) < 4) return t / 30;
+    // (up on that floor, or on the head that has come to its edge for him)
+    if ((p.grounded && Math.abs(p.y - f.y) < 4) || (k.on === 'on' && k.ball.k === v.from)) return t / 30;
     const back: Pad = way > 0 ? { left: true } : { right: true }, d = v.x - p.x;
     let pad: Pad;
     if (p.climbing || p.isVineSwinging) pad = p.y > f.y - 40 ? { up: true } : { ...back, press: off++ === 0, jump: true };

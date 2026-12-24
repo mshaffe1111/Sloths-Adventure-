@@ -56,7 +56,7 @@ test("A WALL WHERE ANYBODY COULD LEAP OUT (ENG-W6BASKET's rule): at the closed e
     M.all.forEach((f, k) => {
       if (!k) return;
       const over = M.all[k - 1], land = M.landings.find((q) => q.y === f.y);
-      const at = land ? [Math.min(...land.beds) - 94, Math.max(...land.beds) + 94] : [f.x - f.way * 274];
+      const at = land ? [Math.min(...land.beds) - 94, Math.max(...land.beds) + 94] : [f.x - f.way * (274 - 180 + (STOREYS_74[k].shut ?? 180))];
       for (const x of at) {
         const d = x < f.x ? -1 : 1, top = over.way === d ? over.y - 220 : over.y + 26;
         for (let y = f.y - 1; y > top; y -= 20) assert.ok(stones.some((q) => (d < 0 ? q.x1 === x : q.x0 === x) && q.y <= y && q.y + q.thin! >= y), `${s}, floor ${k + 1}: no wall at ${x}, ${y}`);
@@ -70,7 +70,7 @@ test('THE BOTTOM: both bodies whole, any hand goes up by their palms and their v
 });
 
 test("his five lines, the lead's words to the letter, each once and on its moment", () => {
-  assert.deepEqual(SAYS_74.map((q) => q[1]), ['Lean now, for the next floor.', 'No, no. My fault.', 'Oh. There are two of you.', "Somebody's still snoring.", 'Both at the same time.']);
+  assert.deepEqual(SAYS_74.map((q) => q[1]), ['Lean now, for the next floor.', 'No, no. My fault.', 'Oh. There are two of you.', "Somebody's still up there.", 'Both at the same time.']);
   const heard = new Set<string>();
   for (const seed of [1, 3, 5]) {
     const r = open74('normal'), h = hand74(r, 'normal', 'child', seed), e = r.e as unknown as { exitOn: boolean };
