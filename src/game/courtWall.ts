@@ -35,22 +35,26 @@ export function wallStones(w: number, h: number, seed: number): WallStone[] {
   return out;
 }
 export interface CourtWall { p: Platform; /** its top can be stood on, and shows it */ top: boolean; c?: HTMLCanvasElement }
-function lay(q: CourtWall): HTMLCanvasElement {
-  const { width: w, height: h } = q.p, c = document.createElement('canvas'), g = c.getContext('2d'), O = WALL_OUT; c.width = Math.ceil(2 * (w + 2 * O)); c.height = Math.ceil(2 * (h + 2 * O)); if (!g) return c;
+/** a wall for whoever stamps it himself: the same canvas again while it is whole. Its box begins WALL_OUT in from its corner, two px of it for one of the game's */
+export function layWall(had: HTMLCanvasElement | null | undefined, w: number, h: number, seed: number, top: boolean): HTMLCanvasElement {
+  if (had && !canvasLost(had, 'courtWall')) return had;
+  const c = document.createElement('canvas'), g = c.getContext('2d'), O = WALL_OUT; c.width = Math.ceil(2 * (w + 2 * O)); c.height = Math.ceil(2 * (h + 2 * O)); if (!g) return c;
   g.scale(2, 2); g.translate(O, O);
   g.fillStyle = '#211d1b'; g.fillRect(1, 1, w - 2, h - 2);
-  for (const s of wallStones(w, h, q.p.id)) { const p = ASK_PARTS[s.n], b = askPart(s.n), kx = s.w / (p[6] - 6), ky = s.h / TALL; if (b) g.drawImage(b, s.x + p[4] * kx, s.y + p[5] * ky, p[6] * kx, p[7] * ky); }
-  if (q.top) { const p = ASK_PARTS.lipTop, b = askPart('lipTop'); if (b) for (let x = 0; x < w; x += 120) { const part = Math.min(120, w - x); g.drawImage(b, 0, 0, (p[2] * part) / 120, p[3], x, p[5], part, p[7]); } }
+  for (const s of wallStones(w, h, seed)) { const p = ASK_PARTS[s.n], b = askPart(s.n), kx = s.w / (p[6] - 6), ky = s.h / TALL; if (b) g.drawImage(b, s.x + p[4] * kx, s.y + p[5] * ky, p[6] * kx, p[7] * ky); }
+  if (top) { const p = ASK_PARTS.lipTop, b = askPart('lipTop'); if (b) for (let x = 0; x < w; x += 120) { const part = Math.min(120, w - x); g.drawImage(b, 0, 0, (p[2] * part) / 120, p[3], x, p[5], part, p[7]); } }
   return c;
 }
 /** all of it that is in the view. False while the stones are not in */
 export function drawCourtWall(g: CanvasRenderingContext2D, q: CourtWall): boolean {
   if (!loadAsks()) return false;
-  if (!q.c || canvasLost(q.c, 'courtWall')) q.c = lay(q);
+  q.c = layWall(q.c, q.p.width, q.p.height, q.p.id, q.top);
   g.drawImage(q.c, q.p.x - WALL_OUT, q.p.y - WALL_OUT, q.c.width / 2, q.c.height / 2); return true;
 }
 /** WHAT A LINE OF LIGHT IS CUT INTO WHERE IT CROSSES OPEN AIR: the last of an old wall far behind him, worn away at both sides, pale with the air between, no line round it: nothing to stand on */
-export interface LineBack { x: number; y: number; w: number; h: number; seed: number; c?: HTMLCanvasElement }
+export interface LineBack { x: number; y: number; w: number; h: number; seed: number; /** the air between him and it (unset: dawn's) */ air?: string; /** the most of its top and foot course that is gone at either side */ worn?: number; /** stones of its top course are missing, too: nobody takes it for a way */ gone?: true; /** it goes down into the dark, from so many px down to its foot */ dark?: number; c?: HTMLCanvasElement }
+/** what a dark hole goes down into */
+export const SHAFT = '#181211';
 const BACK = { half: 58, least: 30, step: 10, ragged: 30 } as const;
 export function lineBacks(lines: ReadonlyArray<ReadonlyArray<{ x: number; y: number }>>, solids: readonly Platform[]): LineBack[] {
   const out: LineBack[] = [], open = (x: number, y: number) => !solids.some((p) => p.type === 'solid' && p.x <= x && p.x + p.width >= x && p.y <= y && p.y + p.height >= y), B = BACK;
@@ -72,9 +76,10 @@ export function drawLineBack(g: CanvasRenderingContext2D, q: LineBack): boolean 
     const c = (q.c = document.createElement('canvas')), k = c.getContext('2d'); c.width = Math.ceil(q.w); c.height = Math.ceil(q.h); if (!k) return false;
     let r = (q.seed * 7919 + 71) % 233280; const rnd = () => (r = (r * 9301 + 49297) % 233280) / 233280, tall = q.h >= q.w, rows = Math.max(1, Math.round(q.h / TALL));
     // (each course as far out as it pleases; one that lies flat is gone in places along its top and foot instead)
-    for (let j = 0; j < rows; j++) { const l = tall ? rnd() * BACK.ragged : (j === 0 || j === rows - 1 ? rnd() * 0.3 * q.w : 0), e = tall ? rnd() * BACK.ragged : (j === 0 || j === rows - 1 ? rnd() * 0.3 * q.w : 0), h = q.h / rows, w = q.w - l - e;
-      for (const s of wallStones(w, h, q.seed + j)) { const p = ASK_PARTS[s.n], b = askPart(s.n), kx = s.w / (p[6] - 6), ky = h / TALL; if (b) k.drawImage(b, l + s.x + p[4] * kx, j * h + p[5] * ky, p[6] * kx, p[7] * ky); } }
-    k.globalCompositeOperation = 'source-atop'; k.fillStyle = 'rgba(92, 74, 78, 0.62)'; k.fillRect(0, 0, c.width, c.height);
+    for (let j = 0; j < rows; j++) { const l = tall ? rnd() * BACK.ragged : (j === 0 || j === rows - 1 ? rnd() * (q.worn ?? 0.3) * q.w : 0), e = tall ? rnd() * BACK.ragged : (j === 0 || j === rows - 1 ? rnd() * (q.worn ?? 0.3) * q.w : 0), h = q.h / rows, w = q.w - l - e;
+      for (const s of wallStones(w, h, q.seed + j)) { if (q.gone && rnd() < (j === 0 ? 0.5 : j === 1 ? 0.12 : 0)) continue; const p = ASK_PARTS[s.n], b = askPart(s.n), kx = s.w / (p[6] - 6), ky = h / TALL; if (b) k.drawImage(b, l + s.x + p[4] * kx, j * h + p[5] * ky, p[6] * kx, p[7] * ky); } }
+    k.globalCompositeOperation = 'source-atop'; k.fillStyle = q.air ?? 'rgba(92, 74, 78, 0.62)'; k.fillRect(0, 0, c.width, c.height);
+    if (q.dark !== undefined) { const d = k.createLinearGradient(0, q.dark, 0, q.h); d.addColorStop(0, 'rgba(24, 18, 17, 0)'); d.addColorStop(0.55, 'rgba(24, 18, 17, 0.72)'); d.addColorStop(1, SHAFT); k.globalCompositeOperation = 'source-over'; k.fillStyle = d; k.fillRect(0, q.dark, q.w, q.h - q.dark); }
     k.globalCompositeOperation = 'source-over';
   }
   g.drawImage(q.c, q.x, q.y); return true;

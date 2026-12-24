@@ -1507,7 +1507,7 @@ export function footingOf(p: Platform, f: FootingInput): Footing {
     if (p.push) return { drawn: 'painted push', bodyBottom: base };
     if (p.hollow) return { drawn: 'painted hollow log', bodyBottom: base };
     // (a painted rock is its boulder, drawn to 3 px under its collider: protoArt.ts drawProtoScene)
-    if ((p.height === 50 && p.style === 'moss_stone') || p.art === 'rock') return { drawn: 'painted rock', bodyBottom: base + 3 };
+    if ((p.height === 50 && p.style === 'moss_stone' && p.art !== 'kit') || p.art === 'rock') return { drawn: 'painted rock', bodyBottom: base + 3 };
     return { drawn: 'painted thin piece', bodyBottom: base };
   }
   if (f.rivers && (p.lily || p.type === 'drift')) return { drawn: 'river art', bodyBottom: base };

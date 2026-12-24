@@ -299,7 +299,7 @@ class SoundEngine {
   /** a drifting log slides out from under its bank (river.ts logKnocks): soft on Normal, louder on Easy (sfxRec.ts KNOCK_DB) */
   playLogKnock(easy: boolean) { this.c.fx('knock', easy ? 1 : 0); }
   /** a soft wooden knock, for a thing that has no recording of its own: a wheel that comes round, ears that go up, a small laugh. What every piece built from 11-15 to 12-24 was heard and passed with
-   *  (sfxRec.ts recFor); which piece says which word, and why: pieces/pieceSounds.test.ts (ENG-W5T) */
+   *  (sfxRec.ts recFor); which piece says which word, and why: pieceSounds.test.ts (ENG-W5T) */
   playKnock() { this.c.fx('knock', 0); }
   /** a stone moves, stone on stone: `size` 0 (a tile, high and soft) to 1 (a great wall, low and full). Never faster than twice a second, however many move (sfxRec.ts) [ENG-W5T] */
   playStoneMoves(size: number) { this.c.fx('stoneMoves', size); }

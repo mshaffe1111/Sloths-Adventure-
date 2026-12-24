@@ -326,6 +326,7 @@ export class HallPiece implements StagePiece {
     this.runs[k].pieces.forEach((q, i) => { this.plats[k][i].y = r.y + q.g * HALL.floor; });
   }
 
+  allDark() { return this.way?.kind === 'door' && this.dark() >= 1; }
   /** how dark it is on the way through (0..1) */
   private dark(): number {
     const w = this.way, T = w?.kind === 'door' ? DOOR : UP;
@@ -355,11 +356,11 @@ export class HallPiece implements StagePiece {
       return;
     }
     this.rows.forEach((r, k) => {
-      if (r.x + wide(r) + r.pass[0] + r.pass[1] < x0 || r.x - r.pass[0] - r.pass[1] > x1) return;
+      if (r.x + wide(r) + 960 < x0 || r.x - 960 > x1) return;
       const s = this.runs[k];
       ctx.save();
       ctx.translate(r.x, r.y);
-      drawHall(ctx, r, s, k === this.now ? this.eyes : SHUT, host.player.x - r.x);
+      drawHall(ctx, r, s, k === this.now ? this.eyes : SHUT, host.player.x - r.x, [v.x - r.x - 4, v.x + v.w / v.zoom - r.x + 4, v.y - r.y - 4, v.y + v.h / v.zoom - r.y + 4]);
       if (k === this.now) for (const q of this.palms.list) drawPalm(ctx, r, q, s.t);
       for (const q of [...s.three].sort((a, b) => a.x - b.x)) drawSentry(ctx, q, (wayAt(r, s, q.x) ?? s.g * HALL.floor) - hopOf(q), s.t);
       ctx.restore();

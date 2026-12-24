@@ -1,9 +1,10 @@
 /**
- * pieces/helpSlabPiece — THE SLAB THAT COMES FOR WHOEVER FALLS AGAIN (helpSlab.ts has the rule; direct/lay.ts Beat.helps lays it) on the piece hook. Gray, code-drawn, till its paint. `help:<n>` is a
+ * pieces/helpSlabPiece — THE SLAB THAT COMES FOR WHOEVER FALLS AGAIN (helpSlab.ts has the rule; direct/lay.ts Beat.helps lays it) on the piece hook. Its paint is hallStone.ts's. `help:<n>` is a
  * moment as the n-th comes. A put-back leaves it out; only the level begun anew takes it in again.
  */
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import { sound } from '../audio.ts';
+import { hallLedge, loadHall } from '../hallStone.ts';
 import { HELP, helpLong, newHelp, stepHelp, type HelpLaid, type HelpRun } from '../helpSlab.ts';
 
 const INK = '#26262b';
@@ -11,7 +12,7 @@ export class HelpSlabPiece implements StagePiece {
   readonly kind = 'helpSlab';
   readonly layers: readonly PieceLayer[] = ['world'];
   readonly runs: HelpRun[];
-  constructor(readonly rows: readonly HelpLaid[]) { this.runs = rows.map(newHelp); }
+  constructor(readonly rows: readonly HelpLaid[]) { loadHall(); this.runs = rows.map(newHelp); }
   step(dt: number, host: PieceHost) {
     const v = host.view;
     this.rows.forEach((r, i) => {
@@ -26,6 +27,7 @@ export class HelpSlabPiece implements StagePiece {
     this.rows.forEach((r, i) => {
       const s = this.runs[i], w = helpLong(r, s), h = r.thin ?? HELP.thin; if (s.out <= 0 || r.x0 > b || r.x0 + w < a) return;
       const shake = s.out < 1 ? Math.sin(host.t * 60) * 0.9 : 0;
+      if (hallLedge(ctx, r.x0, r.y + shake, w)) return;
       ctx.save(); ctx.translate(r.x0, r.y + shake);
       ctx.fillStyle = INK; ctx.fillRect(0, 0, w, h); ctx.fillStyle = '#c9c4b8'; ctx.fillRect(0, 2.5, Math.max(0, w - 2.5), 8); ctx.fillStyle = '#a39d90'; ctx.fillRect(0, 10.5, Math.max(0, w - 2.5), h - 13);
       // (its joints move out with it)
