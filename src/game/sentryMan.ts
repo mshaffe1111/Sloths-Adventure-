@@ -31,6 +31,8 @@ export const SENTRY = {
   sneeze: 0.8,
   /** so far over their heads at the last sill he sees them all under him, whichever way he looks (px) */
   above: 120,
+  /** those who say goodbye on sight set out for the sill so soon after he is through (s; else a breath) */
+  heels: 0.25,
   /** nobody woke him, and he came by himself: he yawns as he comes, and once more on the plate: his mouth opens once, as the gates' in 7-1 (s) */
   yawn: 0.9,
   /** has Pokey stood still so long right behind a cracked tile, they come over it all the same, and past him if there is no room behind him (s) */
@@ -148,7 +150,7 @@ export class Sentries {
   rouse(i: number) { const m = this.men[i]; if (this.knock(i)) m.late = true; }
   knock(i: number): boolean { const m = this.men[i]; if (m.phase !== 'asleep') return false; m.phase = 'hears'; m.t = 0; return true; }
   /** through the last door, and all of them stand before the sill */
-  private atSill(): boolean { const all = this.men.filter((m) => m.row.comes && m.phase !== 'asleep'); return this.sill !== undefined && all.length > 0 && all.every((m) => !m.goes && Math.abs(m.y - all[0].y) < 5 && m.x > this.sill! - SENTRY.sill - all.length * SENTRY.apart && m.blocked); }
+  atSill(): boolean { const all = this.men.filter((m) => m.row.comes && m.phase !== 'asleep'); return this.sill !== undefined && all.length > 0 && all.every((m) => !m.goes && Math.abs(m.y - all[0].y) < 5 && m.x > this.sill! - SENTRY.sill - all.length * SENTRY.apart && m.blocked); }
   /** he stands over them (DIRECT-63's cure, 12-24: on the slab right over the three he looked left, and no goodbye ever came): well above their heads, and no further than a step to the side of the first or the last */
   overThem(him: { x: number; y: number }, left: readonly Man[]): boolean { return this.atSill() && left.length > 0 && left.every((m) => m.y - him.y > SENTRY.above) && him.x > Math.min(...left.map((m) => m.x)) - 130 && him.x < Math.max(...left.map((m) => m.x)) + 130; }
   /** those who come along and stand at an edge he has crossed */
@@ -320,7 +322,7 @@ export class Sentries {
     }
   }
   /** Pokey is through their door: a breath, and those who held it come along again */
-  release() { for (const m of this.men) if (m.post !== undefined) { m.holds = this.t + this.breath; m.post = undefined; } }
+  release(after = this.breath) { for (const m of this.men) if (m.post !== undefined) { m.holds = this.t + after; m.post = undefined; } }
   /** he is brought to x, out of whatever he was in: out of the picture, never in it (pieces/sentryPiece.ts) */
   bring(i: number, x: number) {
     const m = this.men[i], q = this.plate; if (!q) return;

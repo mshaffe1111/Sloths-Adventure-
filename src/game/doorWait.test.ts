@@ -9,6 +9,8 @@ import { HALL75_TOY, hall75Layout, MARKS_75 } from './direct/hall75Harness.ts';
 import { RealPlay, withFixtureConfig } from './realPlay.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { setDifficulty } from './difficulty.ts';
+import { GameEngine } from './engine.ts';
+import { pilot } from '../../tools/engine/d75pilot.mjs';
 import type { Pad } from './realPlay.ts';
 import type { SentryPiece } from './pieces/sentryPiece.ts';
 
@@ -54,4 +56,26 @@ for (const s of ['normal', 'easy'] as const) test(`${s}: his three friends stand
     });
   } finally { setDifficulty('normal'); if (had) DIRECT_LEVELS[HALL75_TOY] = had; else delete DIRECT_LEVELS[HALL75_TOY]; }
   assert.equal(tried, 12); assert.deepEqual(no, []);
+});
+
+const RUNS: ReadonlyArray<readonly [number, number]> = [[390, 844], [844, 390], [360, 640], [640, 360], [820, 1180], [1180, 820]];
+for (const s of ['normal', 'easy'] as const) test(`${s}: who runs on through the last door and up the steps and never stops sees his three friends say goodbye all the same, once, all of them in his picture, for most of a second; on six screens, a sure thumb and a slow one (the lead, 12-24: 0 of 24 did)`, () => {
+  const had = DIRECT_LEVELS[HALL75_TOY]; setDifficulty(s); DIRECT_LEVELS[HALL75_TOY] = { id: HALL75_TOY, layouts: [{ normal: hall75Layout('normal'), easy: hall75Layout('easy') }] }; const M = MARKS_75[s], bad: string[] = []; let plays = 0, least = 9;
+  try {
+    withFixtureConfig(threadFixtureLevel(HALL75_TOY), () => {
+      for (const [w, h] of RUNS) for (const sloppy of [0, 0.6]) {
+        const r = new RealPlay(HALL75_TOY, 1), e = r.e as unknown as { pieces: Array<{ kind: string }>; updateCamera(): void; viewCssW: number; viewCssH: number; introT: number; applyZoom(): void; camera: { x: number; y: number; viewportWidth: number; viewportHeight: number } }, k = e.pieces.find((q) => q.kind === 'sentry') as unknown as SentryPiece; r.safe = false;
+        // (the page's own camera, as it is on that phone)
+        e.updateCamera = (GameEngine.prototype as unknown as { updateCamera(): void }).updateCamera.bind(e); e.viewCssW = w; e.viewCssH = h; e.introT = 99; e.applyZoom();
+        for (const q of k.halls.slice(0, 2)) q.staysOpen(); const men = k.men.men.filter((m) => m.row.comes), x0 = k.halls[2].row.plate.x0; r.stand(x0 - 40, F); r.frame({}); men.forEach((m, i) => { Object.assign(m, { phase: 'awake', eyes: 1 }); k.men.bring(k.men.men.indexOf(m), x0 - 140 - 32 * i); });
+        let z = 11, t = 0, seen = 0, out = false; const go = pilot(M, { sloppy, rnd: () => (z = (z * 48271) % 2147483647) / 2147483647 }) as (q: unknown) => Pad, sees = () => { const c = e.camera; return men.every((m) => m.x > c.x + 20 && m.x < c.x + c.viewportWidth - 20 && m.y - 110 > c.y && m.y < c.y + c.viewportHeight); };
+        while (t < 60 && !out) {
+          r.frame(go({ x: r.p.x, y: r.p.y, vy: r.p.vy, g: r.p.grounded, heavy: true, doors: k.halls, men: k.men.men.map((m) => ({ x: m.x, id: m.row.id, dust: m.row.dust, comes: !!m.row.comes, phase: m.phase, moss: m.moss, given: m.given })) })); t += 1 / 30;
+          if (men.some((m) => m.phase === 'moss' && m.moss > 0.2) && sees()) seen += 1 / 30; out = Math.abs(r.p.x - M.exit.x) < 60 && Math.abs(r.p.y - M.exit.floor) < 8;
+        }
+        plays++; const n = k.log.filter((q) => q.what === 'goodbye').length; least = Math.min(least, seen); if (!out || n !== 1 || seen < 0.6) bad.push(`${w} x ${h}, ${sloppy}: out ${out}, ${n} goodbyes, seen for ${seen.toFixed(1)} s`);
+      }
+    });
+  } finally { setDifficulty('normal'); if (had) DIRECT_LEVELS[HALL75_TOY] = had; else delete DIRECT_LEVELS[HALL75_TOY]; }
+  assert.equal(plays, 12); assert.deepEqual(bad, []); console.log(`# ${s}: seen for ${least.toFixed(1)} s at the least`);
 });
