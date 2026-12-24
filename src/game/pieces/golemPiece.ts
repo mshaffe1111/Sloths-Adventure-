@@ -3,6 +3,7 @@
  * what lands, and adds the rune, the wave and what costs a heart. A level that lays `fight` beside `copies` has this one hand and not two (pieces/index.ts). NAMED STAND-INS, code-drawn.
  */
 import { sound } from '../audio.ts';
+import { drawHallSides, loadHallSides } from '../hallSides.ts';
 import { HUD_BAND, PORTRAIT_VIEW_W } from '../cameraFollow.ts';
 import { controlStyle } from '../controlPrefs.ts';
 import { heartRow } from '../heartRow.ts';
@@ -77,6 +78,7 @@ export class GolemPiece extends CopyHandPiece {
     super(copies, host.easy, host);
     this.room = copies;
     this.it.fists = true;
+    loadHallSides();
     this.fight = new GolemFight(row, copies, host.easy);
     const F = copies.floor;
     this.slab = host.platforms.filter((q) => q.type === 'solid' && q.y < F && q.y > F - 60 && q.x >= row.slab.x0 - 1 && q.x + q.width <= row.slab.x1 + 1);
@@ -602,7 +604,7 @@ export class GolemPiece extends CopyHandPiece {
     for (const i of H.places) if (H.broken[i]) sign(i);
     for (const q of H.falling) slab(U.x + q.i * w, F + (U.deep - 34) * (1 - q.t / HOLES.fall) ** 2);
     ctx.fillStyle = '#777f8c'; if (U.x > R.x0) ctx.fillRect(R.x0, F, U.x - R.x0, 34); ctx.fillRect(U.x + HOLES.n * w, F, R.x1 - U.x - HOLES.n * w, 34);
-    ctx.fillStyle = '#323742'; const v = host.view; ctx.fillRect(v.x - 60, F, R.x0 - v.x + 60, U.deep + 620); ctx.fillRect(R.x1, F, v.x + v.w + 60 - R.x1, U.deep + 620);
+    const v = host.view; if (!drawHallSides(ctx, R.x0, R.x1, F, v.x - 60, v.x + v.w + 60, F, F + U.deep + 620)) { ctx.fillStyle = '#323742'; ctx.fillRect(v.x - 60, F, R.x0 - v.x + 60, U.deep + 620); ctx.fillRect(R.x1, F, v.x + v.w + 60 - R.x1, U.deep + 620); }
     ctx.restore();
   }
   private drawWaves(ctx: CanvasRenderingContext2D, host: PieceHost) {
