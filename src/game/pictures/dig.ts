@@ -14,6 +14,8 @@ export const DIG = {
   dig: 4, walk: 5, beast: 2.6, eyes: 1.1, fall: 9,
   /** a turn asked this far past a middle still takes it (cells) */
   late: 0.4,
+  /** he calls no oftener than this; and whoever yawns has shut its mouth and comes this soon after (s) */
+  call: 0.6, heard: 0.25,
   /** he stands right under a stone and holds it up; come up to from below, or held this long (s), it comes down `let` s after he steps out. One he only
    *  ran across under shivers for `wobble` first. It lies `lie` where it lands */
   held: 0.3, let: 0.5, wobble: 1.2, lie: 0.9,
@@ -50,8 +52,8 @@ export const DIG_FIRST: DigSpec = { end: 'beasts', keep: 1, yawn: 3, rows: [
   '.........',
   '.........',
 ] };
-/** the first one again for 7-6's first hall, four rows deep instead of six (DIRECT-58's plan, the lead's yes, 12-23): the same lesson, a shorter climb after it. The temple's hard rock
- *  begins three rows higher.
+/** the first one again for 7-6's first hall, four rows deep instead of six (DIRECT-58's plan, the lead's yes, 12-23): the same lesson, a shorter climb after it, and
+ *  a lower board, 9 by 6 (the lead, 6:18 PM: the same one both ways up as ever, no dead rock, and sideways its squares are half as big again).
  *  The two sleep as far from each other as they can, or in so little room they were on him too soon (digHand.ts: put out as seldom as by the deeper one) */
 export const DIG_SHORT: DigSpec = { end: 'beasts', keep: 1, yawn: 3, rows: [
   'P========',
@@ -60,9 +62,6 @@ export const DIG_SHORT: DigSpec = { end: 'beasts', keep: 1, yawn: 3, rows: [
   '.........',
   '=Z.....Z@',
   '.........',
-  '#########',
-  '#########',
-  '#########',
 ] };
 /** the second: two in one room, across the only way to the face, and one stone for the two of them; the lone one on the left shows it first */
 export const DIG_SECOND: DigSpec = { end: 'face', keep: 0, yawn: 2, rows: [
@@ -89,7 +88,7 @@ export const DIG_DEEP: DigSpec = { end: 'face', keep: 0, yawn: 1.5, rows: [
   '#.......#',
 ] };
 
-export type DigEvent = 'dig' | 'seed' | 'wobble' | 'fall' | 'land' | 'one' | 'two' | 'rub' | 'drawn' | 'eyes' | 'out' | 'wake' | 'carve' | 'away' | 'leave' | 'done' | 'face' | 'bump';
+export type DigEvent = 'dig' | 'seed' | 'wobble' | 'fall' | 'land' | 'one' | 'two' | 'rub' | 'drawn' | 'eyes' | 'out' | 'wake' | 'carve' | 'away' | 'leave' | 'done' | 'face' | 'bump' | 'call';
 export type DigEnd = 'beasts' | 'face';
 interface Mover { x: number; y: number; way: Way | null }
 export interface Beast extends Mover { state: 'sleep' | 'yawn' | 'walk' | 'eyes' | 'home' | 'gone'; until: number; fromX: number; fromY: number; /** its own room */ readonly homeX: number; readonly homeY: number; /** under a stone: which */ under: number; /** a stone shivers right over it: it stands still and looks up */ look?: boolean }
@@ -98,6 +97,8 @@ export interface Stone { x: number; y: number; state: 'still' | 'wobble' | 'fall
 export interface Standing { x: number; what: NonNullable<Stand>; fell: number }
 export interface Seed { x: number; y: number; got: boolean }
 
+/** the moment he let go of the first stone he held up */
+export const DIG_HELD = 'dig:held';
 export class DigGame {
   readonly cols: number;
   readonly rows: number;
@@ -115,6 +116,8 @@ export class DigGame {
   readonly stands: Standing[] = [];
   readonly start: { x: number; y: number };
   done = false;
+  /** he has held a stone up and gone (DIG_HELD) */
+  readonly moments: string[] = [];
   readonly squares: Square[] = [];
   readonly spec: DigSpec;
   /** the sleeping face, if there is one, and the hollow beside it */
@@ -221,6 +224,12 @@ export class DigGame {
     }
     return all;
   }
+  /** when he last called (s; -9: never), and is there a call to be heard this step */
+  called = -9;
+  private calls = false;
+  /** HE CALLS THEM (a tap; DIRECT-52's plan for 7-6): with a stone held up over his head he may be sick of waiting. Whoever is awake and yawning yawns no more and comes. One still asleep in its
+   *  shut room hears nothing, and anywhere else a tap is only a tap, so that a child's tapping never brings them on */
+  call() { this.calls = true; }
   /** the stone he is holding up, standing still right under it */
   get holding(): Stone | undefined { const h = this.him; return h.state === 'in' ? this.stones.find((s) => s.state === 'still' && Math.abs(h.x - s.x) < 0.2 && Math.abs(h.y - s.y - 1) < 0.2) : undefined; }
   /** a stone that is there to bump into, in this cell */
@@ -238,6 +247,12 @@ export class DigGame {
     this.out = [];
     if (this.done) return this.out;
     this.t += dt;
+    if (this.calls && this.holding && this.t - this.called > DIG.call) {
+      this.called = this.t;
+      this.out.push('call');
+      for (const b of this.beasts) if (b.state === 'yawn' && b.under < 0) b.until = Math.min(b.until, this.t + DIG.heard);
+    }
+    this.calls = false;
     this.stepHim(dt, way);
     this.stepStones(dt);
     for (const b of this.beasts) this.stepBeast(b, dt);
@@ -337,7 +352,7 @@ export class DigGame {
       const h = this.him, below = h.state === 'in' && ((Math.abs(h.x - s.x) < 0.75 && h.y > s.y) || Math.hypot(h.x - s.x, h.y - s.y - 1) < 0.98);
       // (come up to it from below, he has it in his paws at once)
       if (s === this.holding) s.hold = Math.max(s.hold + dt, h.way === 'up' ? DIG.held : 0);
-      if (s.state === 'still' && under(s.y) && !below) { s.state = 'wobble'; s.t = 0; s.wait = s.hold >= DIG.held ? DIG.let : DIG.wobble; this.out.push('wobble'); }
+      if (s.state === 'still' && under(s.y) && !below) { s.state = 'wobble'; s.t = 0; s.wait = s.hold >= DIG.held ? DIG.let : DIG.wobble; this.out.push('wobble'); if (s.hold >= DIG.held && !this.moments.length) this.moments.push(DIG_HELD); }
       else if (s.state === 'wobble' && s.t >= s.wait) {
         s.state = 'fall'; s.t = 0; s.hit = 0;
         this.dug[this.at(s.x, s.y)] = 1;

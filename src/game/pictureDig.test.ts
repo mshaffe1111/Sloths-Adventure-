@@ -159,8 +159,9 @@ test('a way out is always there: pushed on out of the edge for a moment he asks 
   }
 });
 
-test('every picture is the one square board, and hands back one thing: the squares he dug, in order, each once', () => {
-  for (const [id, k] of Object.entries(PICTURE_KINDS)) { const g = k.make(1); assert.deepEqual([g.cols, g.rows, g.squares.length], [BOARD, BOARD, 0], id); }
+// (9 by 9; the four-row dig alone is 9 by 6: the lead, 12-23, 6:18 PM)
+test('every picture is the one board, and hands back one thing: the squares he dug, in order, each once', () => {
+  for (const [id, k] of Object.entries(PICTURE_KINDS)) { const g = k.make(1); assert.deepEqual([g.cols, g.rows, g.squares.length], [BOARD, id === 'dig-short' ? 6 : BOARD, 0], id); }
   const g = new DigGame(DIG_FIRST, 1), was = [...g.dug];
   road(g, [[3, 0], [3, 2], [1, 2], [3, 2], [3, 4]], 0);
   assert.deepEqual(g.squares.map((q) => `${q.x},${q.y}`), ['3,1', '3,2', '2,2', '1,2', '3,3', '3,4']);
@@ -530,5 +531,30 @@ test('the first dig four rows deep: it is done by every hand, about as kind as t
     assert.ok(t[30] < 27, `${who}: half are done in ${t[30].toFixed(0)} s`);
   }
   const g = new DigGame(DIG_SHORT, 1);
-  assert.ok([6, 7, 8].every((y) => [...Array(9)].every((_, x) => g.rock[g.at(x, y)])) && [...Array(9)].every((_, x) => !g.rock[g.at(x, 5)]));
+  assert.equal(g.rows, 6); assert.ok([...Array(9)].every((_, x) => !g.rock[g.at(x, 5)]));
+});
+
+test('he calls: a tap with a stone held over his head ends their yawning, and they come; anywhere else, and to one asleep behind its earth, it is nothing', () => {
+  const under = () => { const g = new DigGame(DIG_SHORT, 1); road(g, [[2, 0], [2, 4], [2, 5], [4, 5], [4, 3]], 0); return g; };
+  const g = under(), left = g.beasts[0], right = g.beasts[1];
+  assert.ok(g.holding); assert.deepEqual([left.state, right.state], ['yawn', 'sleep']);
+  const was = left.until; assert.ok(was - g.t > 0.5, 'it would yawn on');
+  g.call(); assert.ok(g.step(DT, null).includes('call'));
+  assert.ok(left.until <= g.t + DIG.heard); assert.equal(right.state, 'sleep');
+  run(g, null, 0.4); assert.equal(left.state, 'walk');
+  // (not twice in a breath)
+  g.call(); assert.ok(!g.step(DT, null).includes('call')); run(g, null, 0.4); g.call(); assert.ok(g.step(DT, null).includes('call'));
+  // (walking in his tunnels: a tap is a tap)
+  const h = new DigGame(DIG_SHORT, 1); road(h, [[2, 0], [2, 4]], 0);
+  const y = h.beasts[0].until; h.call(); assert.ok(!h.step(DT, null).includes('call')); assert.equal(h.beasts[0].until, y);
+  // (and one tapped there is not saved up for the stone)
+  const k = under(); assert.ok(!k.step(DT, null).includes('call'));
+});
+
+test('the thumb: down and up at once is a tap, a flick and a held thumb are not, and a tap says no way', () => {
+  const t = new FourWay();
+  t.down(1, 100, 100, 0); t.move(1, 103, 98); t.up(1, 120); assert.equal(t.read(), null); assert.equal(t.readTap(), true); assert.equal(t.readTap(), false);
+  t.down(1, 100, 100, 1000); t.move(1, 100, 60); t.up(1, 1080); assert.equal(t.read(), 'up'); assert.equal(t.readTap(), false);
+  t.down(1, 100, 100, 2000); t.up(1, 2600); assert.equal(t.readTap(), false);
+  t.down(1, 100, 100, 3000); t.reset(); t.up(1, 3050); assert.equal(t.readTap(), false);
 });

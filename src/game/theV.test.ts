@@ -21,7 +21,7 @@ import { threadFixtureConfig, threadFixtureFor, threadFixtureLevel } from './thr
 import { V_AT, V_TOY, vRow, vToyLayout } from './direct/theVHarness.ts';
 import { hangOf, inMud, MUD_OFF, pokeTimes, standFor, TOES, V, V_HELP, V_MOMENTS, type VRow } from './theV.ts';
 import { RINGS_HELP } from './ringsUp.ts';
-import { drawMudBank, paintV, V_FRAMES, WAKE_LONG, type VFrame } from './theVArt.ts';
+import { paintV, V_FRAMES, WAKE_LONG, type VFrame } from './theVArt.ts';
 import type { PieceHost } from './stagePiece.types.ts';
 import { ROPE_FRAMES } from './heroRopeData.ts';
 import { ROPE_K } from './heroRope.ts';
@@ -271,7 +271,7 @@ test('feed him: he goes and eats as long as the row says, burps, and only then p
       let gap = 0;
       while (q.since < 0 && gap < 400) { r.frame({}); gap++; }
       assert.ok(gap / 30 > V.burp + V.first - 0.1, `${s}: ${gap / 30} s from the burp to his next rings`);
-      piece(r).respawn();
+      piece(r).respawn({ player: r.p } as PieceHost);
       assert.equal(q.fruit[0].state, 'hang');
     });
   }
@@ -298,6 +298,19 @@ test('cross: two in a row with 1.2 s between them, then a rest; never on Easy', 
   }
 });
 
+test('one Pokey has met on a level before (known) comes to his first poke sooner; his rings are as long as ever', () => {
+  for (const s of BOTH) {
+    setDifficulty(s);
+    const first = (known: boolean) => onToy(() => {
+      const T = vRow(s), r = at(T.road[0] + 280, LOW), q = piece(r).now[1], n = until(r, 400, {}, () => q.since >= 0);
+      return { at: n / 30, rings: until(r, 200, {}, () => q.phase === 'rise') / 30 };
+    }, (k) => { const L = vToyLayout(k); if (known) for (const b of L.beats) b.theV = b.theV?.map((v) => ({ ...v, known: true as const })); return L; });
+    const was = first(false), now = first(true);
+    assert.ok(was.at >= V.notice && now.at < was.at - 1.5 && now.at >= V.first, `${s}: ${was.at.toFixed(1)} s, known ${now.at.toFixed(1)} s`);
+    assert.ok(Math.abs(was.rings - now.rings) < 0.05, `${s}: rings ${was.rings} and ${now.rings}`);
+  }
+});
+
 test('he stopped when Pokey stopped: noticed once, before his first poke, with time for a line; never when Pokey only stood there', () => {
   setDifficulty('normal');
   onToy(() => {
@@ -314,6 +327,33 @@ test('he stopped when Pokey stopped: noticed once, before his first poke, with t
     assert.ok(piece(s).now[1].since >= 0 || piece(s).now[1].t < 6, 'he pokes all the same');
     assert.ok(!moments(s).includes(V_MOMENTS.stops), 'standing there from the first, nobody stopped with anybody');
   });
+});
+
+test('a fruit in the arc of a leap, `bump`: his body flying into it knocks it in, on the same fall as a punch, and he goes to eat it; without the word it only hangs there', () => {
+  for (const s of BOTH) for (const bump of [true, undefined] as const) {
+    setDifficulty(s);
+    let x = 0, edge = 0;
+    const layout = (q: Setting): DirectLayout => {
+      const L = vToyLayout(q), T = vRow(q);
+      // (the road's root: the fruit stands over the water just past its end, where a leap off it goes)
+      edge = T.road[1]; x = edge + T.g / 2;
+      const b = L.beats.find((k) => k.theV?.some((v) => v.x0 < x && v.x1 > x))!;
+      b.theV = b.theV!.map((v) => (v.x0 < x && v.x1 > x ? { ...v, fruit: [{ x, up: 190, ...(bump ? { bump } : {}) }] } : v));
+      return L;
+    };
+    if (!bump) { assert.throws(() => onToy(() => at(0, 0), layout), /no root near it to knock it down from/, 'a hand cannot reach it: only a leap'); continue; }
+    onToy(() => {
+      const r = at(edge - 60, LOW), w = piece(r), q = w.now.find((k) => k.fruit.length)!, f = q.fruit[0];
+      run(r, 20, {});
+      assert.equal(f.state, 'hang');
+      // (a jump, held, and on: no fist in it)
+      r.frame({ press: true, jump: true, right: true });
+      const n = until(r, 60, { jump: true, right: true }, () => f.state !== 'hang');
+      assert.ok(n > 0 && !r.p.punching && Math.abs(r.p.x - f.x) <= 34, `${s}: knocked in by him at ${Math.round(r.p.x - f.x)} px after ${n} frames`);
+      assert.ok(until(r, 40, {}, () => f.state === 'in') >= 0, 'in the water');
+      assert.ok(until(r, 400, {}, () => { r.p.x = edge - 40; r.p.y = Math.min(r.p.y, LOW); return q.mode === 'eat'; }) >= 0, `${s}: he goes to it`);
+    }, layout);
+  }
 });
 
 test('he gives the last fruit back: on the bank, once, slowly, beside his ear, with none of the warning; it never hurts; then he is gone', () => {
@@ -360,6 +400,19 @@ test('he is there to give it: from a good way short of the bank he leaves his fr
   }
 });
 
+test('one who lands well in on the bank is given it too, where the row says how far (`near`): on the land side alone; unset, only by the place', () => {
+  for (const s of BOTH) for (const near of [180, undefined]) {
+    setDifficulty(s);
+    const layout = (q: Setting): DirectLayout => { const L = vToyLayout(q), T = vRow(q), b = L.beats[L.beats.length - 1]; b.water = b.water!.map((w) => ({ ...w, lights: undefined })); b.theV = [{ ...b.theV![0], fruit: undefined, gives: { x: T.e[1] + 34, floor: 770, ...(near ? { near } : {}) } }]; return L; };
+    onToy(() => {
+      const T = vRow(s), g = T.e[1] + 34, given = (x: number) => { const r = at(x, 765), q = piece(r).now[4]; until(r, 60, {}, () => q.given); return q.given; };
+      assert.equal(given(g + 166), !!near, `${s}, near ${near}: landed 166 px in`);
+      assert.equal(given(g + 200), false, 'further in than the row says');
+      assert.ok(given(g + 40), 'by the place, as ever');
+    }, layout);
+  }
+});
+
 test("had by the spear a few times, Dot's help is about him: hang still, or watch for rings; never a jump's; both settings the same", () => {
   for (const s of BOTH) {
     setDifficulty(s);
@@ -372,7 +425,7 @@ test("had by the spear a few times, Dot's help is about him: hang still, or watc
         cb.onGuide = (t, ms, down) => { if (!down) said.push(t); was?.(t, ms, down); };
         const q = piece(first).now[how === 'hung' ? 2 : 1];
         for (let n = 0; n < 4; n++) {
-          if (how === 'hung') { put(first, T.hang[0] + 70, 740); until(first, 20, { up: true, jump: true, press: true }, () => !!first.p.hanging); } else put(first, T.road2[0] + 100, LOW);
+          if (how === 'hung') { put(first, T.hang[0] + 70, 740); until(first, 20, { up: true, jump: true, press: true }, () => !!first.p.hanging); } else { put(first, T.road2[0] + 100, LOW); run(first, 12, {}); run(first, 8, { right: true }); } // (a step each time: one who stands still where he was put back is left alone)
           until(first, 400, {}, () => q.phase === 'rings');
           until(first, 120, how === 'hung' ? { right: true } : {}, () => first.p.invincibleTimer > 0);
           run(first, 40, {});
@@ -380,6 +433,44 @@ test("had by the spear a few times, Dot's help is about him: hang still, or watc
         assert.ok(said.includes(want), `${s}, ${how}: she says '${want}', not ${JSON.stringify(said)}`);
         assert.ok(!said.some((t) => /[Jj]ump|flick/.test(t)), `${s}, ${how}: nothing about a jump`);
       }
+    });
+  }
+});
+
+test('had by the spear, Pokey is put back on the last ground it does not reach; and wherever Pokey is put back, standing still costs nothing, half a minute and more; one step, and he is hunted again', () => {
+  for (const s of BOTH) {
+    setDifficulty(s);
+    onToy(() => {
+      const T = vRow(s), wet: Array<readonly [string, number, number]> = [['the wet half', T.half[0] + 60, 0], ['the long road', T.road[0] + 280, 1], ['the short road', T.road2[0] + 130, 1], ['by the marked root', T.on0[0] + 60, 2], ...T.crossRoots.map((q, i) => [`cross ${i}`, (q[0] + q[1]) / 2, 3] as const), ['by the light', T.eOn[0] + 80, 4]];
+      const safe = (r: RealPlay) => (piece(r) as unknown as { safe(x: number, y: number): boolean }).safe(r.p.x, r.p.y), life = (r: RealPlay) => r.p.hp + 100 * lives(r);
+      for (const [name, x, k] of wet) {
+        // (he has stood on the bank before the stretch, then on this root)
+        const bank = [T.a, T.b, T.c, T.d, T.e][k][0] - 60, r = at(bank, 770);
+        run(r, 12, {});
+        assert.ok(r.p.grounded && safe(r), `${s}, ${name}: the bank is out of his reach`);
+        put(r, x, LOW);
+        run(r, 10, {});
+        assert.ok(r.p.grounded && !safe(r), `${s}, ${name}: the root is in it`);
+        const was = life(r);
+        assert.ok(until(r, 400, {}, () => r.p.invincibleTimer > 1) >= 0, `${s}, ${name}: he has him`);
+        run(r, 20, {});
+        const now = life(r), at0 = r.p.x;
+        assert.ok(s === 'easy' ? now === was : now === was - 1, `${s}, ${name}: one heart (Easy: none)`);
+        assert.ok(safe(r), `${s}, ${name}: put back at x ${Math.round(at0)}, in his reach`);
+        run(r, 1000, {});
+        assert.ok(life(r) === now && Math.abs(r.p.x - at0) < 3, `${s}, ${name}: nothing more, standing there`);
+      }
+      // (a fall into the gray off a wet root: back on that root, and left alone there till he steps)
+      const r = at(T.road2[0] + 130, LOW), q = piece(r).now[1];
+      run(r, 10, {});
+      put(r, T.road2[0] - 40, 790);
+      assert.ok(until(r, 60, {}, () => r.p.grounded && r.p.x > T.road2[0]) >= 0, `${s}: back on the root he fell from`);
+      const had = life(r);
+      let pokes = 0;
+      run(r, 1000, {}, () => { if (q.since >= 0) pokes++; });
+      assert.ok(!safe(r) && life(r) === had && pokes === 0, `${s}: 33 s still on a wet root after a fall: ${pokes} frames of a poke`);
+      run(r, 8, { right: true });
+      assert.ok(until(r, 400, {}, () => q.since >= 0) >= 0, `${s}: one step, and he is there again`);
     });
   }
 });
@@ -464,6 +555,7 @@ test('the rows: every bad row throws, in words; the toy is right on both setting
     [/the fruit at x 645 hangs 160 px over the water: no root near it to knock it down from/, ({ r }) => (r.fruit = [{ x: 645, up: 160 }])],
     [/the fruit at x 1450 would fall on the mud/, ({ r }) => { r.mud = [{ x0: 1420, x1: 1490 }]; r.fruit = [{ x: 1450, up: 62 }]; }],
     [/he gives the fruit back at x 1400, not on the bank within 60 px of his stretch/, ({ r }) => (r.gives = { x: 1400, floor: 714 })],
+    [/he gives the fruit back at x 1530, to one who stands up to 400 px from it: 60 to 200/, ({ r }) => (r.gives = { x: 1530, floor: 714, near: 400 })],
     [/he gives the fruit back at x 1530, where no ground lies at y 700/, ({ r }) => (r.gives = { x: 1530, floor: 700 })],
     [/he prods 'calf' at x 2000, not in his stretch/, ({ r }) => (r.prods = { name: 'calf', x: 2000, from: 700 })],
   ];
@@ -487,6 +579,8 @@ test('his wake ends clear of the light, whichever way he whips round; by night h
   onToy(() => {
     const T = vRow('normal'), r = at(T.eOn[1] - 40, LOW), q = piece(r).now[4], w = r.e as unknown as { openW: { hushed(x: number): boolean } };
     run(r, 60, {});
+    // (nothing has him here: had, he would be back at his flag, and this is about the wake)
+    r.safe = true;
     // (a light that goes to and fro past him, as fast as one may, with room for him at both its sides)
     let f = 0, seen = 0, whips = 0, was = q.dir, tail = q.tail;
     const mid = (T.e[0] + T.e[1]) / 2, half = (T.e[1] - T.e[0]) / 2 - 90, light = () => mid + Math.sin((f / 30) * (140 / half)) * half;
@@ -513,15 +607,19 @@ test('his wake ends clear of the light, whichever way he whips round; by night h
   });
 });
 
-test('a mud bank by night is the night\'s own colour and by day its own brown: two pictures, and at the edge of the dark a little of both', () => {
-  const made: string[] = [], real = (globalThis as { document?: unknown }).document, pic = () => { const c = { width: 0, height: 0, getContext: () => new Proxy({} as Record<string, unknown>, { get: (t, k) => t[k as string] ?? (() => ({ addColorStop() {} })), set: (t, k, v) => { if (k === 'globalCompositeOperation') made.push(v as string); t[k as string] = v; return true; } }) }; return c; };
-  (globalThis as { document?: unknown }).document = { createElement: pic };
-  try {
-    const seen: Array<[unknown, number]> = [], ctx = { globalAlpha: 1, drawImage(this: { globalAlpha: number }, c: unknown) { seen.push([c, this.globalAlpha]); } } as unknown as CanvasRenderingContext2D;
-    drawMudBank(ctx, 0, 97, 0); assert.deepEqual(made, [], 'by day nothing is painted over');
-    drawMudBank(ctx, 0, 97, 0, 1); assert.deepEqual(made, ['color', 'destination-in']);
-    drawMudBank(ctx, 0, 97, 0, 0.25); drawMudBank(ctx, 0, 97, 0);
-    assert.deepEqual(seen.map((q) => q[1]), [1, 1, 0.75, 0.25, 1]);
-    assert.ok(seen[0][0] !== seen[1][0] && seen[2][0] === seen[0][0] && seen[3][0] === seen[1][0] && seen[4][0] === seen[0][0], 'each baked once');
-  } finally { (globalThis as { document?: unknown }).document = real; }
+test('THE MUD BANK is one solid gray heap before the roots\' legs: no brown in it, nothing seen through its upper half (READ-2 on 6-2: a see-through brown one read as a stain)', () => {
+  const colours: string[] = [], body: Array<[number, string]> = [];
+  let grads = 0;
+  const set = new Map<PropertyKey, unknown>();
+  const g = new Proxy({}, {
+    get: (_, k) => (k === 'createLinearGradient' || k === 'createRadialGradient' ? () => { const n = grads++; return { addColorStop: (u: number, c: string) => { colours.push(c); if (n === 0) body.push([u, c]); } }; } : set.has(k) ? set.get(k) : () => undefined),
+    set: (_, k, v) => { if ((k === 'fillStyle' || k === 'strokeStyle') && typeof v === 'string') colours.push(v); set.set(k, v); return true; },
+  }) as unknown as CanvasRenderingContext2D;
+  paintV('mudBank', 0, g);
+  const rgba = (c: string) => (c[0] === '#' ? [1, 3, 5].map((k) => parseInt(c.slice(k, k + 2), 16)) : c.match(/[\d.]+/g)!.map(Number));
+  assert.ok(colours.length > 40, `${colours.length} colours`);
+  // (brown: red well over blue; the old heap's paints were up to 0.46)
+  for (const c of colours) { const [r, gr, b] = rgba(c); assert.ok((r - b) / Math.max(r, gr, b) <= 0.2, `${c} is brown`); }
+  for (const [u, c] of body.filter(([u]) => u <= 0.4)) assert.equal(rgba(c)[3], 1, `see-through at ${u}: ${c}`);
+  onToy(() => assert.ok(!piece(at(vRow('normal').dry[0] + 120, DRY)).layers.includes('back'), 'it is not laid behind the roots'));
 });

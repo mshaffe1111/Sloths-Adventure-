@@ -48,10 +48,32 @@ with every cracked floor gone.
 - **The hand for the test bots:** `tools/difficulty/pictureHand.ts`. A bot that only runs right gets from the first step through three digs and three halls to the door: 48 of 48 runs, no heart lost.
 - **Hall 2's petals** lie in the rock till it falls; then one lies on each of three crusts he left, 99 of 108 beside the short way out. Left on a crust that goes, a petal goes down with it. From the sill
   a hand gets any one of them by phone touch (54 of 54). All three in one go in most digs, not all: a crust that has gone may have been the way to the next. `dugFinds.test.ts`.
-- **The first dig four rows deep** (`dig-short`). A child's hand is put out 0.9 times, an ordinary one 0.2 (the six-row dig: 0.8 and 0.1). Its board is 9 by 9 as ruled, with three rows of hard rock at
-  the foot. A board of 9 by 6 looks better: `four-rows-A-or-B.jpg`; that is the lead's to say.
+- **The first dig four rows deep** (`dig-short`). A child's hand is put out 0.9 times, an ordinary one 0.2 (the six-row dig: 0.8 and 0.1). Its board is 9 by 6 (the lead's yes to B, 6:18 PM;
+  `four-rows-A-or-B.jpg`): no dead rock, and sideways a square is 62 px instead of 41.
+- **He calls:** with a stone held over his head a tap ends their yawning and they come. Anywhere else a tap is nothing. By practice hands it changes next to nothing (1.6 s at most): an answer for a
+  thumb that waits, not a new skill.
 - **Out of the hall under its roof he lets go where the hall ends** (DIRECT-58's find: he hung on along thin air).
-- Not yet: a finger on the three-dig page, the great hand (waits for DIRECT-58's numbers), a tap that calls a sleeper.
+- **The great hand** of the last floor (`pieces/greatHandArt.ts`; a faces row with `hand: true`): the finger he drops on to stands on its own joints with its print to him, bends back into its hole;
+  the palm comes up flat like a hand under a tray. DIRECT-58's rule and numbers are untouched, and the row plays frame for frame as it did in stone. No face on it; print and creases glow as it hears.
+  `great-hand.png`, `great-hand-upright.jpg`, `great-hand-sideways.jpg` (a hand in the page plays it).
+- On the page by finger: the four-row dig, the first dig of the three-dig road and dig 2, both ways up. Nobody has played the three-dig road through by finger.
+
+### What fell lies in his way
+On a flat stretch of more than three squares in a hall that has fallen lies one lump of what fell, a hop high (34 px, 64 wide): a stone of his carving on its edge, the stone hat off a sleeper's head, a root; never the same twice
+running. One is enough up to seven squares, then a second. Never beside a wall, on a crust, on the heap, under a drop, where a petal lies, or in the way out. A crust that comes down on one breaks it.
+**What is left:** in 7 of 180 dug halls a stretch longer than three squares still lies bare, because the rules leave no place on it; before it was 143 (`tools/inspect/lumpGaps.ts`; dig-short 5 of 60, up to 7 squares; dig-second 2, dig-deep 0).
+In hall 3 the longest thing left is the climb down his own first shaft, 5.9 s when he climbs all of it; whoever lets go is down in one.
+**One change to the hands:** a hop to the side near a lump does not take the tunnel's roof, though the thumb stays up on the glass; straight up still does. Without it every hop there ended hanging from the roof.
+CHECKED: a hop takes him over from either side, thumb lifted or left up; 90 dug halls walked out and back, 0 red; right held through 210 halls, 0 red, 82 times he stops at a lump and a flick up takes him over; 36 plays
+of the three digs, 36 at the door. `src/game/dugLumps.test.ts`, 5 pass.
+The lumps' pictures are stand-ins, drawn by code (`pieces/lumpArt.ts`).
+
+### The whole of 7-6 by a finger
+`python3 tools/testlink/build.py --toy palm`, then `node tools/testlink/level76play.mjs <out dir> [normal|easy] [ordinary|sure|child] [seed] [film]`. The practice hand of DIRECT-58 looks at the running page and one finger does
+it with real touches. Played start to door both ways up, Normal, the ordinary hand, seed 1: 139 s and 140 s, no page errors (`level76-finger-upright.jpg`, `level76-finger-sideways.jpg`).
+**He lost three hearts, all on beat 4's tiles over the drop; the same hand without a screen lost none** (with the lumps in, 7:14 PM: none upright, three sideways). The finger's hop comes one step (1/30 s) later than the screenless one's, and there that is enough to miss. Only one seed and Normal played so.
+**The print lights before the finger moves** (the lead's wish). It did NOT until 7:05 PM: it filled over the whole breath of 2 s, and the finger bends away after 0.5 s, a quarter lit. Now it is full 0.2 s before; a test holds it. `print-before-finger.jpg`.
+**Three moments a line may wait on:** `dug:fell` (the first hall he digs has fallen), `dig:held` (he held a stone up and let go of it; it comes as he steps out of the picture, never in it), `face:<n>:top` (a face's stone is up; the level's faces from 0).
 
 ## What DIRECT-52 met by touch, and what was done
 | Met | Now |

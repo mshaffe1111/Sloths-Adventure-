@@ -27,9 +27,6 @@ export function pictureBotStep(bot: unknown): { pad: Pad; wait: true } | null {
     hands.set(b, h); last = h?.plays ?? [];
   }
   const h = hands.get(b), W = h ? (b.e.pieces!.find((q) => q.kind === 'picture') as unknown as PicturePiece) : null, p = b.sim.p;
-  // (put out of one at the very edge of its reach, a small step back is out of it and not yet `away`, and it never took him again: he steps back till it would)
-  const back = W && !W.run && p.grounded ? W.walls.find((q) => !q.done && q.stood !== null && Math.abs(p.y - q.row.floor) < 4) : undefined;
-  if (back) return { pad: p.x < back.row.x ? { left: true } : { right: true }, wait: true };
   const pad = h?.pad();
   // (the stage's clock stands while he is in one, so no run ends by itself there)
   const now = h?.plays.at(-1);

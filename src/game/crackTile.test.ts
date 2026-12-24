@@ -3,10 +3,11 @@ import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { CRACK, crackFaults, newCrackRun, stepCrack } from './crackTile.ts';
-import { FACE, GATE, newFaceRun, stepFace } from './faceStone.ts';
+import { FACE, GATE, faceLook, newFaceRun, stepFace } from './faceStone.ts';
 import { roofHold, ROOF_HEAD } from './roofHold.ts';
-import { wholeFaults } from './pieces/wholePiece.ts';
+import { CLEAR, wholeBox, wholeFaults } from './pieces/wholePiece.ts';
 import { EIGHT, NINE } from './direct/crackHarness.ts';
+import { GameEngine } from './engine.ts';
 import type { Setting } from './direct/lay.ts';
 import type { Platform } from './types.ts';
 import { crackSim, fastEight, floorAt, Hand, nineFloors, playEight, playNine, runNine, type Seen } from '../../tools/difficulty/crackHand.ts';
@@ -83,8 +84,10 @@ test('what a level may not lay, in words', () => {
   assert.match(crackFaults({ ...c, y: 740 }, floors).join(), /no room for him/);
   assert.match(crackFaults({ ...c, hold: 0.3 }, floors).join(), /a trap/);
   assert.match(crackFaults({ ...c, x1: 230 }, floors).join(), /no footing/);
-  assert.deepEqual(wholeFaults({ x0: 0, x1: 620, y0: 0, y1: 670 }), []);
-  assert.equal(wholeFaults({ x0: 0, x1: 900, y0: 0, y1: 670 }).length, 1);
+  assert.deepEqual(wholeFaults({ x0: 0, x1: 620, y0: 200, y1: 870 }, 1000), []);
+  assert.equal(wholeFaults({ x0: 0, x1: 900, y0: 200, y1: 870 }).length, 1);
+  assert.match(wholeFaults({ x0: 0, x1: 620, y0: 90, y1: 760 }).join(), /under the progress bar upright/);
+  assert.match(wholeFaults({ x0: 0, x1: 620, y0: 200, y1: 870 }, 700).join(), /under the progress bar sideways/);
 });
 
 test('a gate: opens a breath after its face hears him, he fits under it for 3.4 s more (Easy 4.3), it sags and drops; a weight holds it open for good, and opens it even as it sags', () => {
@@ -107,6 +110,59 @@ test('a gate: opens a breath after its face hears him, he fits under it for 3.4 
   for (let t = 0; t < 12; t += DT) { stepFace({ rise: 230 }, r, DT, t < 0.2, false, 2); top = Math.max(top, r.up); }
   assert.deepEqual([top, r.phase], [230, 'shut']);
   assert.equal(FACE.rest, 2);
+});
+
+test('the light runs back: whole as the gate stands open, out evenly from the gate to the face, gone as he no longer fits; a weight keeps it; asked again it is lit from the face, and the gate opens as it arrives', () => {
+  for (const [breath, rest, from, to] of [[2, GATE.rest.normal, 2.4, 5.8], [2.5, GATE.rest.easy, 2.9, 7.2]] as const) {
+    const l = { rise: 174, gate: { h: 200, rest } };
+    let r = newFaceRun();
+    for (let t = 0; t < 9; t += DT) {
+      stepFace(l, r, DT, t < 0.2, false, breath);
+      const light = faceLook(r, l.gate).light;
+      if (t > from + 0.1 && t < to) near(light, 1 - (t - from) / (to - from), 0.03, `the light at ${t.toFixed(1)} s`);
+      if (t > to + 0.1) assert.equal(light, 0, `dark at ${t.toFixed(1)} s`);
+      if (light > 0.02 && t > from) assert.ok(r.up >= GATE.fits - 8, `lit at ${t.toFixed(1)} s and he does not fit`);
+    }
+    r = newFaceRun();
+    for (let t = 0; t < 30; t += DT) { stepFace(l, r, DT, false, false, breath, false, true); if (t > from + 0.1) assert.equal(faceLook(r, l.gate).light, 1, 'a tile on the face'); }
+    // asked again at every moment from the gate's opening on: heard at once, open a breath later whatever it did meanwhile, and a round like the first after it
+    for (let at = from + 0.2; at < to + 0.4; at += 0.23) {
+      r = newFaceRun();
+      let heard = 0, opens = 0;
+      for (let t = 0; t < at + breath + 0.6; t += DT) {
+        const ev = stepFace(l, r, DT, t < 0.2 || (t >= at && t < at + 0.2), false, breath), light = faceLook(r, l.gate).light;
+        if (ev === 'heard') heard++;
+        if (ev === 'move') opens++;
+        if (t > at + 0.1 && t < at + breath - 0.1) near(light, (t - at) / breath, 0.05, `asked again at ${at.toFixed(1)}, the light at ${t.toFixed(1)} s`);
+      }
+      assert.deepEqual([heard, opens, r.up], [2, 2, l.rise], `asked again at ${at.toFixed(1)}`);
+    }
+  }
+  // (a lift's light is as it was)
+  const r = newFaceRun(); r.phase = 'rest'; r.t = 1;
+  assert.equal(faceLook(r).light, 1);
+});
+
+test('the room stands clear of the progress bar: under it upright, to its right sideways, and asks the view for no more than it can give', () => {
+  const room = { x0: 1700, x1: 2320, y0: 200, y1: 870 };
+  assert.deepEqual(wholeBox(room, { w: 708, h: 1532 }), room, 'the engine keeps a framed box under the HUD band');
+  const v = { w: 1928, h: 891 }, b = wholeBox(room, v), wide = v.w, left = b.x0 - 44;
+  near((room.x0 - left) / wide, CLEAR.across, 0.001, 'its left edge across the view');
+  assert.ok((room.x1 - left) / wide < 0.94, 'and it ends before the menu leaf');
+  assert.ok(b.x1 - b.x0 + 80 + 8 <= wide + 0.01, 'no wider a view than there is');
+  assert.deepEqual(wholeBox(room, { w: 1168, h: 540 }), room, 'not while the view is still too narrow');
+});
+
+test('in the engine, sideways, the room comes to stand to the bar\'s right, and upright under it', () => {
+  for (const [w, h] of [[844, 390], [390, 844]] as const) {
+    const s = crackSim('normal'), { sim } = s, e = sim.e as unknown as { viewCssW: number; viewCssH: number; introT: number; zoom: number; camera: { x: number; y: number }; applyZoom(): void; updateCamera: () => void };
+    // (the camera stands still in a headless play: the real one)
+    e.updateCamera = (GameEngine.prototype as unknown as Record<string, () => void>).updateCamera.bind(e);
+    sim.stand(X(NINE.flag), Y);
+    for (let k = 0; k < 240; k++) { e.viewCssW = w; e.viewCssH = h; e.introT = 99; sim.frame({}); e.applyZoom(); }
+    const left = (X(0) - e.camera.x) * e.zoom / w, top = (Y - NINE.tall - e.camera.y) * e.zoom;
+    if (w > h) near(left, CLEAR.across, 0.02, 'its left edge across the view'); else assert.ok(top > 125, `its roof ${top.toFixed(0)} px down the screen`);
+  }
 });
 
 test('a gate never comes down on him: it waits over him, and shuts when he is out', () => {

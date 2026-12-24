@@ -14,7 +14,7 @@ export const BACK: Readonly<Record<Way, Way>> = { left: 'right', right: 'left', 
 /** a square of a picture's grid */
 export interface Square { x: number; y: number }
 
-/** every picture is one square board, the same however the phone is held: turned, only its frame moves */
+/** every picture is one board, the same however the phone is held: turned, only its frame moves. It is this many squares wide, and as many high; one alone is lower (dig.ts DIG_SHORT, the lead, 12-23) */
 export const BOARD = 9;
 
 /** a picture that falls in on the stage (pieces/dugHallPiece.ts): he is not in it, `since`: how long a column has been gone (s), under 0 while it stands */
@@ -29,6 +29,10 @@ export interface PictureGame<E extends string = string> {
   /** one fixed step: `way` is where the thumb says to go now (null: nowhere). What happened, for the sounds and the log; 'leave' is his
    *  asking to go out by the edge he came in at. Gone back into, it goes on from where he left it */
   step(dt: number, way: Way | null): readonly E[];
+  /** moments that have come in it: a line of the stage's may wait on them, and goes once he is out (pieces/picturePiece.ts) */
+  readonly moments?: readonly string[];
+  /** he tapped, just before this step; a rule that has nothing for it leaves it out */
+  tap?(): void;
   /** draw it whole, a cell `cell` px a side, its top left at 0, 0, in its material. */
   draw(ctx: CanvasRenderingContext2D, cell: number, m: Material, show?: PictureShow): void;
   /** the ground of one square with its piece of the carving on it, the square one px (what breaks off carries it) */

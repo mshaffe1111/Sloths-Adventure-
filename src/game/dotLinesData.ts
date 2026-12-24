@@ -308,6 +308,8 @@ export const DOT_LINES: readonly DotLineRow[] = [
   ["say.4-9.turn", "4-9", "stage hint", "info", "Walk on. Her spire turns as you go!", "Walk on. Her spire turns as you go!", null, null, "the spire"],
   ["say.4-9.fern", "4-9", "stage hint", "info", "A fern! Stand still beside it, and it grows.", "A fern! Stand still beside it, and it grows.", null, null, "the curled fern"],
   ["say.4-9.door", "4-9", "stage hint", "info", "A door! Slide your thumb up to go through.", "A door! Slide your thumb up to go through.", null, null, "the door"],
+  // (6-6 "Lights in the Roots", direct/level66.ts: the lead's words, 12-23, reference/handoffs/briefs-1223/direct-66.txt)
+  ["say.6-6.slow", "6-6", "stage hint", "story", "You're slow. I like it.", "You're slow. I like it.", null, null, null],
   // (5-8 "Where She Stopped", direct/level58.ts: the lead's words, 12-22, reference/handoffs/briefs-1222/direct-58.txt)
   ["say.5-8.stare", "5-8", "stage hint", "story", "Anyway! Did I tell you about my cousin's nest?", "Anyway! Did I tell you about my cousin's nest?", null, null, null],
   ["say.5-8.stare2", "5-8", "stage hint", "story", "It's a very bad nest. Keep walking.", "It's a very bad nest. Keep walking.", null, null, null],
@@ -580,7 +582,7 @@ export const DOT_LINES: readonly DotLineRow[] = [
   ["way.6.hurt0", "", "wayside", "story", "The water's watching. Don't give it anything to talk about.", "The water's watching. Don't give it anything to talk about.", null, null, null],
   ["way.6.hurt1", "", "wayside", "story", "Up, up, before the mangrove gets ideas.", "Up, up, before the mangrove gets ideas.", null, null, null],
   ["way.6.hurt2", "", "wayside", "story", "The petal warms against his wrist until he is on his feet again.", "The petal warms on his wrist until he's back on his feet.", null, null, null],
-  ["way.6-2", "6-2", "wayside", "story", "I'm not afraid of black water. I'm afraid of what lives in it and has opinions.", "Not afraid of black water. Just what lives in it, with opinions.", null, null, null],
+  ["way.6-2", "6-2", "wayside", "story", "The gray doesn't scare me. What lives in it has opinions.", "The gray doesn't scare me. What lives in it has opinions.", null, null, null],
   ["way.6-3", "6-3", "wayside", "story", "From up here the water looks like a mirror. It looks back, mostly.", "From up here the water's a mirror. It looks back, mostly.", null, null, null],
   ["way.6-5", "6-5", "wayside", "story", "I'm saving a joke for the halfway. A real one. Don't let me forget it.", "I'm saving a joke for halfway. A real one. Remind me.", null, null, null],
   ["way.6-6", "6-6", "wayside", "story", "Don't look at me. Look where I'm lighting.", "Don't look at me. Look where I'm lighting.", null, null, null],
