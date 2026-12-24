@@ -233,6 +233,58 @@ if (process.env.LIST) {
   writeFileSync(process.env.LIST, out.join('\n'));
 }
 
+// CURL=1: after a flick's jump on the ground, how thumbs really end. Totals only, no player's name. A: a lone finger on the other half that goes over (past 16 px from where it landed): how long it stays after that, and
+// how far over it ends. B: a thumb that was running him as it jumped, 120 ms later: how far back from where it jumped, and whether it stays
+if (process.env.CURL) {
+  const held = [40, 80, 120, 180, 260, 400, 1e9], far = [16, 26, 36, 50, 80, 1e9], back = [-1e9, 5, 10, 16, 20, 26, 32, 40, 60, 1e9];
+  const lab = (b: number[], i: number) => (b[i] >= 1e9 ? `>${b[i - 1]}` : `<=${b[i]}`), idx = (b: number[], v: number) => b.findIndex((q) => v <= q);
+  const at = (tc: Touch, t: number) => { let q = tc.pts[0]; for (const r of tc.pts) if (r.t <= t) q = r; return q; };
+  const A = held.map(() => far.map(() => 0)), rises = held.map(() => 0), B = back.map(() => [0, 0, 0]); let lone = 0, over = 0;
+  for (const tc of touches) {
+    const j = tc.jt[0]; if (tc.cancelled || tc.up === undefined || j === undefined || tc.st0 !== 'g' || !tc.did.includes('jump')) continue;
+    const before = tc.did.slice(0, tc.did.indexOf('jump')).filter((d) => d.startsWith('move:')).pop();
+    const end = tc.pts[tc.pts.length - 1], x0 = tc.pts[0].x;
+    if (!tc.second && !tc.near && (!before || before === 'move:none')) {
+      lone++; const c = tc.pts.find((q) => q.t >= j && Math.abs(q.x - x0) > 16); if (!c) continue; over++;
+      const h = idx(held, tc.up - c.t); A[h][idx(far, Math.abs(end.x - x0))]++;
+      const last = at(tc, tc.up - 1), prev = at(tc, tc.up - 50); if (Math.hypot(last.x - prev.x, last.y - prev.y) < 6) rises[h]++;
+    } else if (before && before !== 'move:none' && tc.up > j + 120) {
+      const s = before === 'move:right' ? 1 : -1, b = idx(back, (at(tc, j).x - at(tc, j + 120).x) * s), stays = tc.up - j - 120; B[b][stays < 60 ? 0 : stays < 200 ? 1 : 2]++;
+    }
+  }
+  console.log(`A: ${lone} lone flicks from the other half, ${over} go over 16 px. Rows: ms it stays after that; columns: px over at the end`);
+  console.log(['', ...far.map((_, i) => lab(far, i)), 'at rest as it lifts'].join('\t')); held.forEach((_, h) => console.log([lab(held, h), ...A[h], rises[h]].join('\t')));
+  console.log('B: a running thumb, 120 ms after its jump. Rows: px back from where it jumped; columns: lifts within 60 ms, within 200, stays'); back.forEach((_, i) => { if (i) console.log([lab(back, i), ...B[i]].join('\t')); });
+  process.exit(0);
+}
+
+// PUSH=1: the other half's lone flicks from the ground, told apart by their path alone, and what the rules did with each kind. Totals only, no player's name. The line (12-24): a push goes on 150 ms after the flick's
+// end, 30 px and mostly sideways, or lies still for 300 ms, 30 px over; a curl lifts within 150 ms of that end; the rest is between
+if (process.env.PUSH) {
+  const kinds: Record<string, { n: number; steers: number; short: number; wait: number[] }> = {}, deaf: Record<string, number> = {}, turn = { n: 0, turned: 0 };
+  const at = (tc: Touch, t: number) => { let q = tc.pts[0]; for (const r of tc.pts) if (r.t <= t) q = r; return q; };
+  for (const tc of touches) {
+    const j = tc.jt[0]; if (tc.cancelled || tc.up === undefined || j === undefined || tc.st0 !== 'g' || !tc.did.includes('jump')) continue;
+    const k0 = tc.did.indexOf('jump'), before = tc.did.slice(0, k0).filter((d) => d.startsWith('move:')).pop() ?? 'move:none', after = tc.did.slice(k0).filter((d) => d.startsWith('move:'));
+    if (before !== 'move:none') { const s = before === 'move:right' ? 1 : -1, p = at(tc, j), q = at(tc, j + 150); if (tc.up > j + 350 && (p.x - q.x) * s >= 30 && (p.x - at(tc, j + 350).x) * s >= 30) { turn.n++; if (after.length && after[0] !== before) turn.turned++; } }
+    if (tc.second || tc.near || before !== 'move:none') continue;
+    const e = bestFlick(tc.pts).tEnd, pe = at(tc, e), x0 = tc.pts[0].x; let kind = tc.up - e <= 150 ? 'curl, lifts within 150 ms' : 'between';
+    if (kind === 'between') for (const q of [...tc.pts, { t: tc.up, x: at(tc, tc.up).x, y: at(tc, tc.up).y }]) {
+      if (q.t >= e + 150 && Math.abs(q.x - pe.x) >= 30 && Math.abs(q.x - pe.x) >= 1.2 * Math.abs(q.y - pe.y)) { kind = 'push, goes on'; break; }
+      const r = at(tc, q.t - 300); if (q.t - 300 >= e && Math.abs(q.x - x0) >= 30 && tc.pts.every((z) => z.t < q.t - 300 || z.t > q.t || Math.hypot(z.x - r.x, z.y - r.y) < 6)) { kind = 'push, lies there'; break; }
+    }
+    if (kind === 'between' && Math.max(...tc.pts.map((q) => Math.abs(q.x - x0))) < 30) kind = 'never 30 px over';
+    const c = (kinds[kind] ??= { n: 0, steers: 0, short: 0, wait: [] }); c.n++;
+    if (!after.some((d) => d !== 'move:none') && kind.startsWith('push')) { const over = Math.max(...tc.pts.filter((q) => q.t >= e + 150).map((q) => Math.abs(q.x - x0)), 0), l = tc.up - e, w = `${over < 30 ? 'under 30 px from where it landed' : tc.did.some((d) => d.startsWith('climb')) ? 'on a vine' : l < 200 ? 'lifts within 200 ms' : l < 260 ? 'within 260' : l < 400 ? 'within 400' : 'stays longer'}`; deaf[w] = (deaf[w] ?? 0) + 1; }
+    if (after.some((d) => d !== 'move:none')) { c.steers++; const w = tc.pts[0].t + (tc.mt ?? 0) - e; c.wait.push(w); if (tc.up - e - w < 100) c.short++; }
+  }
+  const jumps = touches.reduce((a, tc) => a + tc.jt.length, 0), punches = touches.reduce((a, tc) => a + tc.pt.length, 0);
+  console.log(`${process.env.TUNE ?? 'as it is'}: ${jumps} jumps, ${punches} punches; a running thumb slid back 30 px and stayed: ${turn.n}, stopped or turned: ${turn.turned}`);
+  for (const [k, c] of Object.entries(kinds).sort()) { c.wait.sort((a, b) => a - b); console.log(`  ${k}: ${c.n}, he steers in ${c.steers} (for under 100 ms in ${c.short}), ms after the flick's end, middle and 90%: ${Math.round(c.wait[c.wait.length >> 1] ?? NaN)}, ${Math.round(c.wait[Math.floor(c.wait.length * 0.9)] ?? NaN)}`); }
+  if (Object.keys(deaf).length) console.log(`  pushes he did not hear: ${Object.entries(deaf).map(([k, n]) => `${k} ${n}`).join(', ')}`);
+  process.exit(0);
+}
+
 // ───────────────────────────── counting ─────────────────────────────
 
 interface Tally { n: number; miss: number; punch: number }
