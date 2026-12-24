@@ -172,7 +172,8 @@ function mill(easy: boolean): { beat: Beat; end: number } {
   if (!easy) { on2 += 340; y2 += 234; thorn(on2, y2); }
   petal([on2 + 280, y2 - 34]);
   x = on2 + 340 + (easy ? 90 : 160); floors.push(board(x, x + 110, y2 - (easy ? 16 : 76)));
-  b.buckets!.push({ id: 'last', wheel: 'reed', x: x + 195, w: 96, bottom: U + 80, top: DOOR - 170, speed: 90, every: 230 }); petal([x + 195, DOOR + 160]);
+  // (Normal: one bucket's length more of rope, 346 under the board: who misses one comes down in the next. It came out 116 under him, and there was often none)
+  b.buckets!.push({ id: 'last', wheel: 'reed', x: x + 195, w: 96, bottom: U + 80 + (easy ? 0 : 230), top: DOOR - 170, speed: 90, every: 230 }); petal([x + 195, DOOR + 160]);
   x += 260; grayAt(g1, x);
   floors.push(step(x, x + 420, DOOR));
   b.x1 = x + 420;
