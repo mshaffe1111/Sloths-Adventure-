@@ -120,3 +120,18 @@ test('MIND stays dark while he runs along under the door, and lights as he comes
     assert.ok(lit(), `${s}: he is at the door, and it is dark`);
   }
 });
+
+test('R: the tiles go behind him in a wave: straight on he gets over, one stop of 0.4 s too, one of a second not; Easy forgives more', () => {
+  const Z = LOOSE_71, over = (s: Setting, stop: number): boolean => {
+    const { sim } = road71(s);
+    Object.assign(sim.p, { x: Y71.loose + 200, y: Y71.top, vx: 0, vy: 0, grounded: true });
+    let left = Math.round(stop * 30);
+    for (let k = 0; k < 400 && sim.p.y < Y71.top + 40; k++) {
+      if (sim.p.x > Y71.loose + Z.on + 10) return true;
+      sim.frame(sim.p.x > Y71.loose + Z.road + Z.tile * 5.5 && left-- > 0 ? {} : { right: true });
+    }
+    return false;
+  };
+  for (const s of BOTH) assert.deepEqual([over(s, 0), over(s, 0.4), over(s, 1)], [true, true, false], s);
+  assert.ok(over('easy', 0.7) && !over('normal', 0.7));
+});

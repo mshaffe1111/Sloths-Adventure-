@@ -9,7 +9,7 @@
  *   W        THE WALL. Six steps of 112 up it, four of them cracked and one plain, half way: he goes up, and what he stood on goes down. Then he drops off its far side
  *   J        on to a face he had not seen: he has asked, and a run lies before him. On, or back and ask again? The one place where an ordinary hand has to judge
  *   8        the gate nobody reaches: seven ledges up; a weight, on purpose
- *   R        THE LOOSE ROAD. Ten cracked tiles side by side over a gully: he runs, and they go behind him in a wave (the lead's; the wave itself is ENG-STEPFOOT's, coming)
+ *   R        THE LOOSE ROAD. Ten cracked tiles side by side over a gully: he runs, and they go behind him in a wave (the lead's; ENG-STEPFOOT's row), each crack nearer than the last. Who stops goes down, and round, and tries again
  *   Q        THE ONE HE LEAVES OPEN BEHIND HIM (the lead's). A face across his road, and its gate up on the quiet end, over his head, where he cannot get to. A loose tile hangs
  *            over the face, out of his way. Who goes up and lets it down on it finds that gate open when he comes back over. Who did not, stands before it on one more cracked
  *            tile, over the same face: BACK, once more, and it opens
@@ -33,7 +33,7 @@ export const WALL_71 = { /** at its flag: nothing comes down there */ home: 60, 
 /** J: px from its start */
 export const LONG_71 = { flag: 60, face: 260, hops: [660, 1240], tiles: [860, 980, 1100], step: 40, gate: 1540, tall: 200, /** (s) its gate stands open for less than the others */ rest: { normal: 1.5, easy: 3 } } as const;
 /** R: px from its start; the tiles lie from `road` on, side by side; `ledge`: up out of the gully, under the road's own thin end */
-export const LOOSE_71 = { flag: 60, road: 300, tile: 120, count: 10, on: 1500, ledge: 90, deep: 180, up: 85 } as const;
+export const LOOSE_71 = { flag: 60, road: 300, tile: 120, count: 10, on: 1500, ledge: 90, deep: 180, up: 85, /** px/s: they go behind him in a wave; he runs 285, with 1.1 s before the first lets go */ wave: { normal: 295, easy: 265 } } as const;
 /** Q: px from its face's middle. The step, the shelf and the loose tile on it, up from the road; the gate, up on the quiet end, and the cracked tile before it. From the shelf up
  *  to the quiet end it is 230: nobody gets up there by it (194, Easy 214), he has to come round by the hard room */
 export const KEEP_71 = { step: [-330, -230, 100], shelf: [-225, -110, 200], tile: [-110, -10], line: -118, gate: -14, tall: 200, last: [10, 110] } as const;
@@ -121,7 +121,7 @@ export function build71(s: Setting, from: Start71 = 'foot'): DirectLayout {
           // (the gully leads back to the left, up a ledge and through the road before the first tile)
           stone(FX, FX + Z.road, TOP, 24), stone(FX, FX + Z.on, TOP + Z.deep, 40), stone(FX, FX + Z.ledge, TOP + Z.up, 24), stone(FX + Z.on, KX - 24, TOP, Z.deep + 40), stone(KX - 24, KX, TOP, 24),
         ],
-        cracks: Array.from({ length: Z.count }, (_, k) => ({ x0: FX + Z.road + Z.tile * k, x1: FX + Z.road + Z.tile * (k + 1), y: TOP, lands: TOP + Z.deep, home: { x: FX + Z.flag, y: TOP } })),
+        cracks: Array.from({ length: Z.count }, (_, k) => ({ x0: FX + Z.road + Z.tile * k, x1: FX + Z.road + Z.tile * (k + 1), y: TOP, lands: TOP + Z.deep, home: { x: FX + Z.flag, y: TOP }, ...(k ? { wave: { of: FX + Z.road, after: { normal: (Z.tile * k) / Z.wave.normal, easy: (Z.tile * k) / Z.wave.easy } } } : {}) })),
       },
       {
         name: 'Q the one he leaves open', x0: QX - 340, x1: QX + 236, whole: { x0: QX - 340, x1: QX + 270, y0: TOP - 610, y1: TOP + 30 },
