@@ -309,14 +309,14 @@ test('the rows: every bad one throws, in words; the toys are right on both setti
 
 /** a page's canvas that says what it is asked to draw: each picture's box as it lands, through every move, turn and stretch */
 type Mat = [number, number, number, number, number, number];
-interface Drawn { of: unknown; x0: number; x1: number; y0: number; y1: number }
+interface Drawn { of: unknown; x0: number; x1: number; y0: number; y1: number; /** where its foot's two corners land, left and right */ foot: [[number, number], [number, number]] }
 const pencil = (into: Drawn[]): CanvasRenderingContext2D => {
   let m: Mat = [1, 0, 0, 1, 0, 0];
   const kept: Mat[] = [], mul = (n: Mat): Mat => [m[0] * n[0] + m[2] * n[1], m[1] * n[0] + m[3] * n[1], m[0] * n[2] + m[2] * n[3], m[1] * n[2] + m[3] * n[3], m[0] * n[4] + m[2] * n[5] + m[4], m[1] * n[4] + m[3] * n[5] + m[5]];
   const does: Record<string, (...a: number[]) => void> = {
     save: () => kept.push(m), restore: () => { m = kept.pop() ?? m; }, translate: (x, y) => { m = mul([1, 0, 0, 1, x, y]); }, scale: (x, y) => { m = mul([x, 0, 0, y, 0, 0]); },
     rotate: (a) => { m = mul([Math.cos(a), Math.sin(a), -Math.sin(a), Math.cos(a), 0, 0]); }, transform: (...n) => { m = mul(n as Mat); },
-    drawImage: (of, ...n) => { const [x, y, w, h] = n.slice(-4), at = [[x, y], [x + w, y], [x, y + h], [x + w, y + h]].map(([p, q]) => [m[0] * p + m[2] * q + m[4], m[1] * p + m[3] * q + m[5]]); into.push({ of, x0: Math.min(...at.map((q) => q[0])), x1: Math.max(...at.map((q) => q[0])), y0: Math.min(...at.map((q) => q[1])), y1: Math.max(...at.map((q) => q[1])) }); },
+    drawImage: (of, ...n) => { const [x, y, w, h] = n.slice(-4), at = [[x, y], [x + w, y], [x, y + h], [x + w, y + h]].map(([p, q]) => [m[0] * p + m[2] * q + m[4], m[1] * p + m[3] * q + m[5]]); into.push({ of, x0: Math.min(...at.map((q) => q[0])), x1: Math.max(...at.map((q) => q[0])), y0: Math.min(...at.map((q) => q[1])), y1: Math.max(...at.map((q) => q[1])), foot: [at[2], at[3]] as Drawn['foot'] }); },
   };
   return new Proxy({ globalAlpha: 1 } as Record<string, unknown>, { get: (o, k) => does[k as string] ?? o[k as string] ?? (() => ({})), set: (o, k, v) => { o[k as string] = v; return true; } }) as unknown as CanvasRenderingContext2D;
 };
@@ -488,6 +488,27 @@ test('the bots reach the door by the leaves, on both settings; with the skill of
     ROOF_SKILL.on = false;
     try { assert.ok(!castRun('expert', 'normal', id, 1, 'touch').pass, `${id}: crossed with no eye for the leaf`); } finally { ROOF_SKILL.on = true; }
   });
+});
+
+test('between two leaves the roof slopes from the one height to the other: its underside goes on with no gap and no step, however high they hang (a straight cut down through the leaves was seen beside a light, 6-9)', () => {
+  withCanvas(() => toy(ROOF_TOY, 'normal', (t) => {
+    const { r, e, q } = t, roof = (q as unknown as { roof: Array<{ a: number; b: number; y: number }> }).roof, canopy = pic('canopy');
+    // (set by hand, wide enough apart: a high one, a low one, nearly the same, and high again)
+    const heights = [400, 586, 578, 420];
+    roof.splice(0, roof.length, ...heights.map((y, i) => ({ a: i ? i * 700 : -1e5, b: i < 3 ? (i + 1) * 700 : 1e6, y })));
+    for (let x = 300; x < 2500; x += 90) {
+      const view = { x, y: 100, w: 440, h: 950, zoom: 0.89 }, into: Drawn[] = [];
+      q.draw(pencil(into), 'world', { ...e.pieceHost, player: r.p, view } as unknown as PieceHost);
+      const l = into.filter((c) => c.of === canopy).map((c) => c.foot).sort((a, b) => a[0][0] - b[0][0]);
+      assert.ok(l.length && l[0][0][0] <= x && l[l.length - 1][1][0] >= x + 440, `at ${x}: roof from side to side`);
+      for (let i = 1; i < l.length; i++) {
+        const [, end] = l[i - 1], [from] = l[i];
+        assert.ok(from[0] <= end[0] + 0.01, `at ${x}: a gap at ${end[0]}`);
+        assert.ok(Math.abs(from[1] - end[1]) < 5, `at ${x}: a step of ${from[1] - end[1]} px at ${end[0]}`);
+      }
+      assert.ok(q.coversTo({ ...e.pieceHost, view } as unknown as PieceHost)! + 94 <= Math.min(...l.flat().filter(([u]) => u > x - 25 && u < x + 465).map(([, y]) => y - 34)) + 2 /* (ROOF_SOLID keeps two to spare) */, `at ${x}: the backdrop is left out where the roof does not reach`);
+    }
+  }));
 });
 
 test('the shut roof hides what is behind it down to where its underside begins, and the backdrop is told so; not once noon lifts it (ENG-LIGHT)', () => {

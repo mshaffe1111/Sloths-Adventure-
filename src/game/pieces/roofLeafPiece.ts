@@ -9,7 +9,7 @@ import type { VeilLight } from '../lightField.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
 import type { Vine } from '../types.ts';
 import { MANGROVE_DARK } from '../mangroveDark.ts';
-import { ROOF_SOLID, drawCanopy, drawDeep, drawEarth, drawNoon, drawRoof, drawRoofVine, drawShade, drawStays, drawTail, drawTie, drawWarmth, stampLean, stampRoof, stampWho, warmRoof } from '../roofLeafArt.ts';
+import { ROOF_SOLID, drawCanopy, drawCanopyLean, roofSlope, ROOF_SLOPE, drawDeep, drawEarth, drawNoon, drawRoof, drawRoofVine, drawShade, drawStays, drawTail, drawTie, drawWarmth, stampLean, stampRoof, stampWho, warmRoof } from '../roofLeafArt.ts';
 import { goesAt, HAUL_ROOM, holds, holdsFor, jerk, leafBack, leafLight, leafNew, leafStep, PULL, pullAt, ROOF, ROOF_MOMENTS, sunk, tug, type InDark, type LeafNow, type RoofLeaf, type Who } from '../roofLeaf.ts';
 import { LIGHT } from '../waterLight.ts';
 import { BELL_RANG } from '../lunchBell.ts';
@@ -232,7 +232,7 @@ export class RoofLeafPiece implements StagePiece {
     if (this.warm > 0 || !this.roof.length) return undefined;
     const x0 = host.view.x, x1 = x0 + host.view.w;
     let y = Infinity;
-    for (const q of this.roof) if (q.b > x0 && q.a < x1) y = Math.min(y, q.y);
+    for (const q of this.roof) if (q.b + ROOF_SLOPE > x0 && q.a - ROOF_SLOPE < x1) y = Math.min(y, q.y); // (and one just past the side: the slope up to it is in the picture)
     return y - ROOF_SOLID;
   }
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
@@ -254,7 +254,12 @@ export class RoofLeafPiece implements StagePiece {
       // (noon: the whole roof draws up out of the way)
       const lift = LIFT * this.warm * this.warm * (3 - 2 * this.warm);
       if (this.warm > 0) { const i = this.leaves.findIndex((r) => r.kind === 'stuck'); if (i >= 0) drawNoon(ctx, this.leaves[i].light.x, Math.max(y0, this.leaves[i].vine.top - lift - 40), this.leaves[i].waterY, this.warm, x0, x1); }
-      for (const q of this.roof) if (q.b > x0 && q.a < x1 && q.y - lift + 34 > y0) drawCanopy(ctx, Math.max(q.a, x0 - 20), Math.min(q.b, x1 + 20), q.y - lift, y0 - 20);
+      // (where one hangs lower than the next it slopes over to it: a straight step was a cut down through the leaves, plain to see beside the bright shaft, x 15,892)
+      this.roof.forEach((q, i) => {
+        const next = this.roof[i + 1], l = i ? roofSlope(q.y - this.roof[i - 1].y) : 0, r = next ? roofSlope(next.y - q.y) : 0;
+        if (r && q.b + r > x0 && q.b - r < x1 && Math.max(q.y, next.y) - lift + 34 > y0) drawCanopyLean(ctx, q.b - r, q.b + r, q.y - lift, next.y - lift, y0 - 20, x0 - 20, x1 + 20);
+        if (q.b - r > x0 && q.a + l < x1 && q.y - lift + 34 > y0) drawCanopy(ctx, Math.max(q.a + l, x0 - 20), Math.min(q.b - r, x1 + 20), q.y - lift, y0 - 20);
+      });
       this.leaves.forEach((r, i) => {
         const s = this.now[i], stays = r.kind === 'shut', k = s.k + jerk(s) + (stays ? this.rattle(t) * 0.018 : 0), top = r.vine.top - (stays ? 0 : lift), jog = stays ? this.rattle(t) * 4 : 0;
         // (the dark still under the one that stays shut: behind its leaves and its vine)

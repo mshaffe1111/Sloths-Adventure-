@@ -123,12 +123,12 @@ const PAINT: Record<RoofFrame, (g: G, w: number, h: number, i: number) => void> 
   },
   bigHole(g, w, h) {
     const m = w / 2, y = HOLE_Y, sun = skyHour()?.sun ?? '#fbefb4';
-    // (the roof round it: long dark leaves reaching in from every side but below, each a different way, so no gap is like another)
-    for (const [x, dy, l, th, a, c] of [[-6, -62, 250, 74, 0.3, '#1a3522'], [w + 6, -58, 246, 72, Math.PI - 0.34, '#1c3825'], [120, -122, 190, 62, 0.62, '#1f3f28'], [w - 104, -124, 186, 60, Math.PI - 0.7, '#234630'], [m - 12, -128, 150, 54, 1.32, '#1a3522'], [-8, 6, 214, 66, 0.04, '#1f3f28'], [w + 8, 10, 206, 64, Math.PI + 0.02, '#234630']] as const) leaf(g, x, y + dy, l, th, a, c, '#3f6b41');
+    // (the roof round it: long dark leaves reaching in from every side but below, each a different way, so no gap is like another; each whole inside the picture: begun past its side one was cut flat)
+    for (const [x, dy, l, th, a, c] of [[6, -62, 240, 74, 0.3, '#1a3522'], [w - 6, -58, 236, 72, Math.PI - 0.34, '#1c3825'], [120, -122, 190, 62, 0.62, '#1f3f28'], [w - 104, -124, 186, 60, Math.PI - 0.7, '#234630'], [m - 12, -128, 150, 54, 1.32, '#1a3522'], [6, 6, 202, 66, 0.04, '#1f3f28'], [w - 6, 10, 194, 64, Math.PI + 0.02, '#234630']] as const) leaf(g, x, y + dy, l, th, a, c, '#3f6b41');
     inHour(g, w, h);
     // (behind them the hour's own light: brightest high up, and at every side gone to nothing before the picture ends)
     g.globalCompositeOperation = 'destination-over';
-    for (const [dx, dy, rx, ry, a] of [[0, -14, 176, 92, 1], [-16, -8, 226, 118, 0.9], [14, 8, 262, 158, 0.55]] as const) {
+    for (const [dx, dy, rx, ry, a] of [[0, -14, 176, 92, 1], [-16, -8, 226, 118, 0.9], [14, 8, 262, 136, 0.55]] as const) {
       const s = g.createRadialGradient(0, 0, 0, 0, 0, 1);
       s.addColorStop(0, a === 1 ? '#fffdf0' : thin(sun, a)); s.addColorStop(0.4, a === 1 ? thin('#fffdf0', 0.86) : thin(sun, a * 0.76)); s.addColorStop(0.75, thin(sun, a * 0.24)); s.addColorStop(1, thin(sun, 0));
       g.save(); g.translate(m + dx, y + dy); g.scale(rx, ry); g.fillStyle = s; g.fillRect(-1, -1, 2, 2); g.restore();
@@ -287,6 +287,18 @@ export function drawCanopy(ctx: G, a: number, b: number, y: number, up: number):
   const dark = up < top ? pic('dark') : null;
   if (dark) ctx.drawImage(dark, a, up, b - a, top - up + 1);
   ctx.imageSmoothingQuality = q0;
+}
+/** how far to either side of the line between two roofs the one slopes into the other (px), `dy` how far apart they hang */
+export const roofSlope = (dy: number): number => (dy ? Math.min(ROOF_SLOPE, Math.max(90, Math.abs(dy) * 1.3)) : 0);
+export const ROOF_SLOPE = 160;
+/** the shut roof from (`a`, `ya`) down or up to (`b`, `yb`): the same leaves, the picture leaning; seen from `x0` to `x1` */
+export function drawCanopyLean(ctx: G, a: number, b: number, ya: number, yb: number, up: number, x0: number, x1: number): void {
+  const m = (yb - ya) / (b - a), from = Math.max(a - 2, x0), to = Math.min(b + 2, x1); // (2 px under the level ones at both ends: no light between)
+  if (to <= from) return;
+  ctx.save();
+  ctx.transform(1, m, 0, 1, 0, ya - m * a);
+  drawCanopy(ctx, from, to, 0, up - Math.max(ya, yb));
+  ctx.restore();
 }
 /** the vine's end pulled tight, from his hold's foot to the mouth that has it */
 export function drawTail(ctx: G, x: number, y: number, tx: number, ty: number): void {
