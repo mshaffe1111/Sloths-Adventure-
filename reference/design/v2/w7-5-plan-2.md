@@ -22,19 +22,19 @@ Stands on `w7-5-shared.md` (SCOUT-W7, accepted) and `w7-words.md`. It takes the 
 | 1 | 0:00 | 3,110 px, one hall | "I'm the loudest thing in these ruins. That has never happened before." It is read over the first 700 px. Then his loud step shakes the dust out of a letter in each of five slabs: F, L, O, O, R. Four fallen blocks to hop between them | the hall; the floor has something to say |
 | 2 | 0:11 | 330 px | One sleeper, thick dust. He knocks, a breath, the present drops one step beside him (ruled) | the knock |
 | 3 | 0:15 | 1,690 px, four cracked tiles, 110 px each, over soft sand; then a pit of the same sand, 370 px, one slab over it | Runs over the tiles, alone. Then **the leap, once where it costs nothing**: whoever falls walks out under the slab. FLAG | cracks; the leap |
-| 4 | 0:22 | 2,580 px, three sleepers, all dusty, two blocks, a flag, a second sand pit with two slabs | The narrator, read walking: "Every statue faces the temple, waiting for someone to finish a sentence." Nobody has to knock. The pit comes when the line has been read | the way they look |
-| 5 | 0:32 | 485 px | Two, 175 px apart, in one upright picture: one dusty, one clean. The clean one opens his eyes, the moss goes up. "Good afternoon. Don't get up." **From here he comes along** | who is awake |
-| 6 | 0:38 | 3,010 px: three tiles, a dusty sleeper, **a fallen wall**, a dark hole | The wall: up on a slab, right, back left, and over. His friend walks through it by a small doorway: seen here first, where nothing is lost. Then the first dark hole, **a stair**. **A door for one** | friends at a tile; the way round |
-| 7 | 1:01 | 3,350 px: three stand there, one is clean; a tile, two holes and an island | He reads feet, wakes one. **A hill**, then **down into the dark and up again**. **A door for two** | a wrong knock costs time |
-| 8 | 1:24 | 3,670 px: **the prints** (SCOUT-W7's second reading): a window, all feet blown clean, prints that go to it and come back, two blocks, a bare stretch, two who stand there; a tile, a heart, two holes | He follows the prints to the one who walks. Then **a wide leap first and a short one last**, and **up, low, up, low** | feet say nothing here, the floor does |
-| 9 | 1:45 | 2,480 px: a flag, a heart, two holes and in the middle an island with **one tile and three friends** | **The way that is not plain:** the next post is 206 px up and his best leap 169; three petals lead him back up to a slab, and from there he is over. The judged tile. Then **hanging slabs**. A fall is back at the flag. **A door for three** | |
-| 10 | 2:06 | the sill, five steps that **turn back over the hall**, 295 px up | They stop at the sill. He climbs back over their heads, so all three stand in his picture both ways up. He looks: three mosses go up, the flower first | the goodbye |
+| 4 | 0:22 | 2,580 px, three sleepers, all dusty, two blocks, a flag, a second sand pit with a small hill of five slabs | The narrator, read walking: "Every statue faces the temple, waiting for someone to finish a sentence." Nobody has to knock. The pit comes when the line has been read | the way they look |
+| 5 | 0:36 | 485 px | Two, 175 px apart, in one upright picture: one dusty, one clean. The clean one opens his eyes, the moss goes up. "Good afternoon. Don't get up." **From here he comes along** | who is awake |
+| 6 | 0:41 | 3,010 px: three tiles, a dusty sleeper, **a fallen wall**, a dark hole | The wall: up on a slab, right, back left, and over. His friend walks through it by a small doorway: seen here first, where nothing is lost. Then the first dark hole, **a stair**. **A door for one** | friends at a tile; the way round |
+| 7 | 1:03 | 3,350 px: three stand there, one is clean; a tile, two holes and an island | He reads feet, wakes one. **A hill**, then **down into the dark and up again**. **A door for two** | a wrong knock costs time |
+| 8 | 1:26 | 4,110 px: **the prints** (SCOUT-W7's second reading): a window, all feet blown clean, prints that go to it and come back, three blocks, a bare stretch, two who stand there; a heart, two holes | He follows the prints to the one who walks. Then **a wide leap first and a short one last**, and **up, low, up, low** | feet say nothing here, the floor does |
+| 9 | 1:46 | 2,480 px: a flag, a heart, two holes and in the middle an island with **one tile and three friends** | **The way that is not plain:** the next post is 206 px up and his best leap 169; three petals lead him back up to a slab, and from there he is over. The judged tile. Then **hanging slabs**. A fall is back at the flag. **A door for three** | |
+| 10 | 2:05 | the sill, nine steps that **turn back over the hall**, 580 px up | They stop at the sill. He climbs back over their heads, so all three stand in his picture both ways up. He looks: three mosses go up, the flower first. Then on: right, back out over them once more, and right to the door | the goodbye |
 
-**The scripted player: 2:13 on Normal, 2:17 on Easy, 4 s more if he looks at his friends.** Quick real fingers: 2:11 to 2:15 (with two falls in the one). 21,377 px, 14 flags, two hearts, seven holes, each of its own shape (the lead, 8:57 PM).
+**The scripted player: 2:17 on Normal, 2:24 on Easy, 4 s more if he looks at his friends; who waits for nobody, 2:10 and 2:15.** The quickest real fingers there are, who never wait and never look back: 2:13. 22,267 px, 14 flags, two hearts, seven holes, each of its own shape (the lead, 8:57 PM).
 
 **Changed from the plan, and why.** The greeting moved from before the three sleepers to after them: a friend climbs no block, and two lines near each other cut each other off. Two sand pits are new: his first leap that needs both jumps stood over a dark hole that cost a heart. The door at the top does not yet answer his knock, and the word on the wall behind it is not built. The third reading (feet to be read only in the light) stays out.
 
-**Whose pieces it waits for:** the gallery behind the holes, the sill with 80 px between them, and the put-back in the valley (ENG-W6BASKET); the prints, the window and sleepers with clean feet (ENG-W6LEAF). Until then the swept sleepers lie in dust and the trail is only marks in `MARKS_75`.
+**In since 9:40 PM:** the gallery behind the holes, where they trot along and he sees them, the sill with 80 px between them, the put-back in the valley (ENG-W6BASKET 5a4e6ea24); the prints, the window and the sleepers with clean feet (ENG-W6LEAF 62d279795). Prints, dust and window are code-drawn, for the gray hall only: they need painting before Matt sees them.
 
 **The leap:** 140 px across, 84 up, a ledge 90 wide; it needs both jumps. By the shared hand an ordinary player misses one in ten, a child one in six. No other shape tried costs an ordinary player more.
 
@@ -54,10 +54,11 @@ Stands on `w7-5-shared.md` (SCOUT-W7, accepted) and `w7-words.md`. It takes the 
 
 ## With his friends: what the floor must obey
 He runs 285, they walk 190, they stand still while he stands higher than they do, and they go round a hole by their own way.
-- Whatever he leaps begins right behind a tile, where he has waited for them. No tile right behind a door: they start 2 s late there.
+- Whatever he leaps begins where they have gathered: right behind a tile, or behind a knock. No tile right behind a door: they start 2 s late there.
+- A tile with three friends stands once in the level, at the judged place. A second one in beat 8 held a late hand 5.2 s, and is gone.
 - From one tile to the next no more than 700 px of floor. Every 100 px more he waits half a second longer.
 - A climb without a way of theirs under it leaves them standing where they are. So the wall's way begins before its first slab.
-- As laid he waits 4.8 s at the judged tile (three over one tile takes 3 s in itself; neither faster friends nor a shorter way brought it down), 3.9 s at the most elsewhere.
+- As laid a sure hand waits 3.8 s at the most on Normal; a late one, and Easy, 5.1 to 5.5 s at the judged tile. The lead, 9:25 PM: leave it, he watches what the level is about; but he may not be HELD. He is not: who runs on has all three with him at the last door, 24 runs of 24.
 
 ## Hardness, tries lost in a whole run (the shared hand, 200 crossings of each hole, Normal)
 | hole | 1 stair | 2 hill | 3 valley | 4 wide, short | 5 up, low | 6 back and over | 7 slabs | in all |
