@@ -28,6 +28,8 @@ export const SUN = {
   kind: 60, kinds: 3,
   /** he waited at a tree, or on its vine, till both ways were shut: so long after it (s) the sun comes out once more, and the shadow goes back so fast (times its own pace) */
   again: { after: 0.8, by: 5 },
+  /** ground under a way goes on so far past the next bough's middle (px): who leaps at the first shut leaf there falls a step, not the whole way */
+  past: 270,
   /** he takes a petal so near (px) */
   near: 46,
   /** a leaf is so wide unless it says otherwise, and so thick (px) */
@@ -97,7 +99,7 @@ export class Sun {
   lights(x: number, y: number): boolean { const d = x - this.edge(y), t = this.trunk; return d > 0 && !(t && d > t.ahead && d < t.ahead + t.wide); }
   private settle(): void { for (const l of this.leaves) { if (l.row.kept) { l.is = 'shut'; l.t = 9; continue; } l.is = this.lights(l.row.x, l.row.y) ? 'open' : 'shut'; l.t = 9; l.waited = 0; } }
   /** it waits for his thumb; not where a trunk's shadow lies on his way: he waits for THAT to go by */
-  private waitsFor(t: SunTree): number { return t.trunk ? SUN.looks : Infinity; }
+  private waitsFor(t: SunTree): number { return t.trunk && !t.trunk.stays ? SUN.looks : Infinity; }
   /** all as it was when he came to his last tree */
   again(): void { const t = this.row.trees[this.tree]; this.last?.again(); this.lean = t.lean ?? SUN.lean; this.foot = this.footAt(t, this.lean) - Math.min(SUN.kinds, this.fell++) * SUN.kind * Math.max(1, this.lean / SUN.lean); this.v = t.v ?? SUN.v; this.trunk = t.trunk; this.sweeps = 0; this.stands = this.waitsFor(t); this.draws = false; this.lost = 0; this.settle(); }
   /** he stands on this tree for the first time */

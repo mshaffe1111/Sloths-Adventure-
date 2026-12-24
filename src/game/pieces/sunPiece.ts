@@ -43,9 +43,9 @@ export class SunPiece implements StagePiece {
       sound.playBounce(); this.say('leaps', host, this.stood);
     }
     const over = p.grounded || p.vy < -620 ? -1 : S.leaves.findIndex((l) => l.is === 'folds' && Math.abs(p.x - l.row.x) < (l.row.w ?? SUN.wide) / 2 + 6 && p.y <= l.row.y + 4 && p.y > l.row.y - 210);
-    const own = trees[S.tree], /* (the last way's ground ends under this bough) */ foot = Math.max(own.y, trees[S.tree - 1]?.ground ?? 0), home = on < 0 && Math.abs(p.x - own.x) < (own.w ?? 150) / 2 + 60 && p.y < foot + 8 && p.y > own.y - 260;
+    const own = trees[S.tree], /* (the last way's ground ends under this bough) */ foot = Math.max(own.y, trees[S.tree - 1]?.ground ?? 0), home = on < 0 && p.x > own.x - (own.w ?? 150) / 2 - 60 && p.x < own.x + (foot > own.y ? SUN.past + 20 : (own.w ?? 150) / 2 + 60) && p.y < foot + 8 && p.y > own.y - 260;
     S.on = on;
-    S.step(dt, !!host.steer || p.vy < -100, over, home || (p.climbing && own.vine ? 'vine' : false));
+    S.step(dt, !!host.steer || p.vy < -100, over, home || (on < 0 && own.vine && Math.abs(p.x - own.vine.x) < 70 && p.y > own.vine.top - 120 && p.y < own.vine.bottom ? 'vine' : false));
     const last = trees.length - 1;
     // the end: he stands in the last patch of sun, it goes out, a star; then somebody small holds the leaves open for him, one after another
     const E = S.last, sun = S.row.last;
@@ -68,7 +68,7 @@ export class SunPiece implements StagePiece {
     if (p.grounded) this.floor = p.y;
     const tall = from.y - to.y > 500, mine = S.leaves.filter((l) => l.row.of === S.tree).map((l) => l.row.y), upright = host.view.h > host.view.w;
     const y0 = tall ? this.floor - 400 : Math.min(from.y, to.y, ...mine) - (S.tree === last ? 440 : 110), y1 = tall ? this.floor + 130 : Math.max(from.y, to.y, ...mine, from.ground ?? 0) + 80;
-    host.frame({ x0: p.x - (tall ? 260 : 110), x1: p.x + (tall ? 260 : 590), y0, y1, foot: upright ? 0.72 : 0.95, still: 'both' });
+    host.frame({ x0: p.x - (tall ? 330 : 110), x1: p.x + (tall ? 330 : 590), y0, y1, foot: upright ? 0.72 : 0.95, still: 'both' });
   }
   private back(): void { this.sun.again(); this.stood = -1; this.floors(); }
   respawn(): void { this.back(); }

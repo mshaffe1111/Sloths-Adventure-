@@ -45,6 +45,7 @@ export class SunHand {
       const here = i >= 0 ? this.leaf(i) : last && p.x < last.land ? { x: last.x, y: S.row.trees[S.tree].y, half: 90, leaf: -1, tree: S.tree } : t >= 0 ? this.bough(t) : null;
       if (i !== this.on) { this.on = i; if (i >= 0 && this.looks) this.wait = this.looks; }
       if (!here) { // on the ground under it all: on to the next bough, and up
+        const own = this.bough(S.tree); if (S.tree && S.row.trees[S.tree - 1].ground && p.x > own.x - 80 && p.y > own.y + 20) { if (p.x > own.x + 50) return { left: true }; this.to = own; this.off = 0; this.held = 1; this.wasOn = false; this.fell = true; return { press: true, jump: true }; } // (he leapt at a shut leaf: back up, and the other way)
         const n = this.bough(Math.min(S.tree + 1, S.row.trees.length - 1)); if (p.y < n.y + 20 || Math.abs(p.x - n.x) > n.half + 10) return { right: true };
         this.to = n; this.off = 0; this.held = 1; return { press: true, jump: true };
       }
@@ -73,7 +74,7 @@ export class SunHand {
       if (S.trunk && to.leaf >= 0 && seen[to.leaf] === 'shut' && !(i >= 0 && seen[i] === 'folds')) { if (S.trunk.stays && here.tree >= 0 && ++this.dark > 30 && S.leaves.find((l) => l.row.of === S.tree && l.row.way !== this.way)?.is === 'open') { this.dark = 0; this.way = this.way === 'on' ? 'up' : 'on'; } return {}; } // (the trunk's shadow lies on it: it will pass)
       if (lifts(to) && !folds) return Math.abs(p.x - here.x) < 14 ? {} : p.x < here.x ? { right: true } : { left: true };
       if (folds && (this.way === 'on' || lifts(to))) { // it goes under him: up, to the high way, if there is one near; else on
-        const high = L.map((l, n) => ({ l, n })).filter(({ l }) => l.way === 'up' && l.y < p.y - 90 && l.y > p.y - 330 && l.x > p.x - 40 && l.x < p.x + 330).sort((a, b) => Math.abs(a.l.x - p.x - 150) - Math.abs(b.l.x - p.x - 150))[0];
+        const high = L.map((l, n) => ({ l, n })).filter(({ l, n }) => l.way === 'up' && seen[n] !== 'shut' && l.y < p.y - 90 && l.y > p.y - 330 && l.x > p.x - 40 && l.x < p.x + 330).sort((a, b) => Math.abs(a.l.x - p.x - 150) - Math.abs(b.l.x - p.x - 150))[0];
         this.to = lifts(to) ? to : high && !to.vine && to.tree < 0 && seen[to.leaf] !== 'open' ? this.leaf(high.n) : to; this.flung = true; this.held = 1; this.off = 0; return { press: true, jump: true, ...(this.to.x > p.x + 20 ? { right: true } : this.to.x < p.x - 20 ? { left: true } : {}) };
       }
       if (this.style === 'stay' && this.falls === this.upto && i >= 0 && L[i].way === 'on' && L[i].x < S.row.trees[S.tree].x + 400) return Math.abs(p.x - here.x) < 14 ? {} : p.x < here.x ? { right: true } : { left: true };
