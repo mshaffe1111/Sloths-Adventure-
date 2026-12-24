@@ -291,12 +291,15 @@ test('he stands on one: its head comes out beside him, on the side he leaves fre
   assert.ok(s.every((q) => q.lean === 0));
   assert.equal(C.lone[0].laid.foot, COURT.floor);
 });
-test('a chair alone: it goes in a breath after he treads, or down with him, and is whole again; it never comes up under him nor shuts on him', () => {
+test('a chair alone: its animal goes a breath after he treads, and is back the moment he stands where he may want it, not before; or it goes down with him, and is whole again; it never comes up under him nor shuts on him', () => {
   const { r, C } = given('climb', 'stays', [[0, 1, 2, 3, 4]]), l = C.lone[0];
   r.stand(l.laid.x, l.laid.y); let f = 0; for (; f < 200 && !l.seat.broken; f++) r.frame({});
   assert.ok(Math.abs(f / 30 - breathNow(false)) < 0.4, `${(f / 30).toFixed(1)} s`);
-  for (f = 0; f < 200 && l.seat.broken; f++) r.frame({});
-  assert.ok(f / 30 < 3, `back after ${(f / 30).toFixed(1)} s`);
+  // (he falls to the court, 480 under it: nobody is back up there; up on the terrace again, it is)
+  for (f = 0; f < 150; f++) { r.frame({}); assert.ok(l.seat.broken); }
+  assert.equal(r.p.y, COURT.floor);
+  r.stand(l.laid.x - 160, COURT.terrace); for (f = 0; f < 30 && l.seat.broken; f++) r.frame({});
+  assert.ok(f / 30 < 0.4, `back after ${(f / 30).toFixed(1)} s`);
   const d = newLone(); let on = true, low = 0;
   for (let i = 0; i < 300; i++) { stepLone(d, { down: 80 }, DT, on, 2); low = Math.max(low, d.low); if (i > 200) on = false; }
   assert.equal(low, 80);
