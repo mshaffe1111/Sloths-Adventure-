@@ -12,7 +12,7 @@ export const WALK = {
   /** px/s (Normal, Easy); from one to the next; half its width; its height; what it steps up without turning */
   speed: [120, 98], apart: 35, /** up its pegs, times its pace */ climb: 0.6, half: 11, tall: 30, step: 28,
   /** so far it falls (px) before the fireflies have it; how long they take to bring it back (s) */
-  drop: 120, back: 1.9, g: 1500,
+  drop: 120, back: 1.4, g: 1500,
   /** he stands still under this (px/s); how near his middle they bump him; how long his tummy shakes */
   still: 45, bump: 27, shake: 0.35,
   /** he has to have settled so long where they wait for him, hanging or standing: one who only comes by lets nobody fall again (s) */
@@ -39,7 +39,7 @@ export const BRIDGE = {
 export interface Box { x0: number; x1: number; y: number; /** its underside */ bottom: number }
 export interface Gap { x0: number; x1: number; y: number }
 /** where they come out: one every `apart` px of their way, the first `wait` s from the start */
-export interface Den { x: number; y: number; dir: 1 | -1; n: number; wait?: number; /** the first comes so much ahead of the others (s); should it fall, they wait till it is back */ first?: number; /** they come when he is on their floor and the other bunch is over, as from the pegs */ waits?: boolean; /** they come once so many have crossed this gap (`wait` counts from then) */ after?: { gap: number; n: number }; /** they come once that bunch is off the ground */ up?: number }
+export interface Den { x: number; y: number; dir: 1 | -1; n: number; wait?: number; /** the first comes so much ahead of the others (s); should it fall, they wait till it is back */ first?: number; /** they come when he is on their floor and the other bunch is over, as from the pegs */ waits?: boolean; /** they come once so many have crossed this gap (`wait` counts from then) */ after?: { gap: number; n: number }; /** they come once he has turned that bunch, or it is off the ground */ up?: number }
 /** pegs in the bark they climb in their sleep: from the floor at y0 to the one at y1, and on from there `dir`; 0: back out to the side it came from */
 export interface Ladder { x: number; y0: number; y1: number; dir: 1 | -1 | 0; /** only who walks that way finds them */ from?: 1 | -1 }
 export interface SleepRow { boxes: readonly Box[]; gaps: readonly Gap[]; ladders?: readonly Ladder[]; dens: readonly Den[]; /** their bed: whoever comes to it is in it */ nest: { x: number; y: number }; /** so many in bed open the way */ enough: number; /** the eighth, when enough are in bed: she comes out of this den by herself */ last?: Den; /** the tree's two sides: the view keeps to them */ tree?: { x0: number; x1: number }; /** boughs that end in the air, `dir` the way out: his claws hold there, nobody else's do */ ends?: readonly { x: number; y: number; dir: 1 | -1 }[] }
@@ -116,8 +116,8 @@ export class Sleepwalk {
       w.t += dt; w.by = Math.max(0, w.by - dt); const d = w.back;
       if (w.how === 'in') {
         const D = dens[w.den], q = D.after, lead = this.walkers.find((m) => m.den === w.den)!;
-        if ((q && this.crossed[q.gap] < q.n) || (D.up !== undefined && this.walkers.some((m) => m.den === D.up && !m.rung && m.how !== 'climbs')) || (D.first && (lead.how === 'falls' || lead.how === 'floats')) || (D.waits && (w === lead ? w.t >= 0 && !this.may(w, w.y, dt, him) : lead.how === 'in' && lead.t >= 0))) { w.t -= dt; return; }
-        if (w.t >= 0) { w.how = 'walks'; w.t = 0; } return;
+        if ((q && this.crossed[q.gap] < q.n) || (D.up !== undefined && this.walkers.some((m) => m.den === D.up && !m.rung && m.how !== 'climbs' && !(m.how === 'walks' && m.dir !== m.back.dir))) || (D.first && (lead.how === 'falls' || lead.how === 'floats')) || (D.waits && (w === lead ? w.t >= 0 && !this.may(w, w.y, dt, him) : lead.how === 'in' && lead.t >= 0))) { w.t -= dt; w.nap = !!D.waits && w === lead && w.waits > 0; return; }
+        w.nap = false; if (w.t >= 0) { w.how = 'walks'; w.t = 0; } return;
       }
       if (w.how === 'hops') {
         const gap = gaps.find((q) => w.from.x > q.x0 && w.from.x < q.x1 && Math.abs(q.y - w.from.y) < 60)!, to = w.dir > 0 ? gap.x1 + 8 : gap.x0 - 8, u = Math.min(1, w.t / 0.32);
