@@ -18,6 +18,8 @@ const HALF = 19;
 const HOIST = 26;
 /** a finger that gives sinks this far under him before it bends away (px) */
 const TIP_SINKS = 9;
+/** the hand's fingers by how high they stand over its palm (px): standing, half way down, nearly flat, flat; and as he falls to it they are flat with his feet still `clear` over it, `down` px for each he falls */
+const FOLD = { stands: 95, half: 48, lies: 10, clear: 60, down: 0.8, /** higher than this they stand as wide as the hole; from there down they close by this share of it */ open: 330, close: 0.36 } as const;
 
 export class FacePiece implements StagePiece {
   readonly kind = 'face';
@@ -96,6 +98,8 @@ export class FacePiece implements StagePiece {
   readonly reach: number[] = [];
   /** where the fingertips were drawn last, and when */
   private readonly tips: Array<{ y: number; t: number } | undefined> = [];
+  /** the palm's fingers lie, till the hand has gone home */
+  private readonly flat: boolean[] = [];
 
   /** he has come up to a gate: shut, it opens its eyes, looks at the stone he should ask, and shuts them (as an answering stone trodden on does) */
   private atGate(l: FaceLaid, s: Platform, p: PieceHost['player']): boolean {
@@ -130,7 +134,7 @@ export class FacePiece implements StagePiece {
     this.rows.forEach((l, i) => {
       if (this.runs[i].phase === 'breath' || this.runs[i].phase === 'move') this.missed[i] = (this.missed[i] ?? 0) + 1;
       this.runs[i] = newFaceRun();
-      this.reach[i] = 0;
+      this.reach[i] = 0; this.flat[i] = false;
       if (this.tip[i] !== undefined && this.ask[i]) this.ask[i]!.y = this.tip[i];
       const s = this.stone[i];
       if (s) { s.y = l.baseY; s.height = l.gate?.h ?? FACE.h; }
@@ -176,8 +180,18 @@ export class FacePiece implements StagePiece {
     const to = handTips(l, this.runs[i], this.reach[i] ?? 0), sh = l.shines, was = this.tips[i], since = Math.max(0, Math.min(0.1, host.t - (was?.t ?? host.t)));
     const top = to === null ? null : was && was.y > to ? Math.max(to, was.y - TIPS.fast * since) : to;
     this.tips[i] = top === null ? undefined : { y: top, t: host.t };
-    if (top !== null && sh) drawGreatTips(ctx, s.x, s.width, top, Math.min(s.y, sh.from + 80), Math.max(0, Math.min(1, 1 - (top - sh.to - TIPS.near) / (TIPS.seen - TIPS.near))), host.t);
-    drawGreatPalm(ctx, s.x, s.y, s.width, l.baseY + FACE.h, heard);
+    // (THE FINGERS LIE DOWN for him: how high they still stand over the palm; as he comes down on it they fold, flat before his feet are there, and so they stay)
+    const p = host.player, falls = !p.grounded && p.vy > 0 && p.y < s.y + 4 && p.x > s.x - HALF && p.x < s.x + s.width + HALF;
+    let high = top === null ? 0 : s.y - top;
+    if (falls) high = Math.min(high, Math.max(0, (s.y - p.y - FOLD.clear) * FOLD.down));
+    if (this.runs[i].phase === 'shut') this.flat[i] = false; else if (high < FOLD.lies && this.runs[i].phase === 'move' && (falls || host.standingOnId === l.stone || top === null)) this.flat[i] = true;
+    if (this.flat[i]) high = 0;
+    // (while they stand they are drawn over the hand half folded, whose own are behind them: its flat ones as well made eight)
+    const fold = high < FOLD.lies ? undefined : high >= FOLD.half ? 0 : 1;
+    drawGreatPalm(ctx, s.x, s.y, s.width, l.baseY + FACE.h, heard, fold);
+    // (from as wide as the hole they draw together over the hand they belong to, where its half folded ones stand)
+    const near = FOLD.close * Math.max(0, Math.min(1, (FOLD.open - high) / (FOLD.open - FOLD.stands)));
+    if (high >= FOLD.stands && sh && top !== null) drawGreatTips(ctx, s.x + s.width * near, s.width * (1 - near), s.y - high, Math.min(s.y, sh.from + 80), Math.max(0, Math.min(1, 1 - (top - sh.to - TIPS.near) / (TIPS.seen - TIPS.near))), host.t);
     if (sunk > SHINE.sinks) return;
     const foot = l.shines?.from ?? a.y + 460, fall = 0.5 * SHINE.g * sunk * sunk;
     ctx.save();

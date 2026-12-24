@@ -3,7 +3,7 @@
  * like a hand under a tray: its fingers long to the left, its arm going down into the dark. One finger of it stands up out of the floor by itself, on its own long joints, its print to him: so that anybody sees before he jumps that this is no stone. It has no face; that it has heard him is seen in its print and its creases: they glow, line by line, as
  * the breath runs. The tops are flat where he stands. NAMED STAND-INS, code-drawn, gray.
  */
-import { paintedFinger, paintedTips } from '../golemHandArt.ts';
+import { paintedFinger, paintedPalm, paintedTips } from '../golemHandArt.ts';
 
 export const HAND = { skin: '#8b93a0', pale: '#a8b0bc', under: '#737c89', deep: '#5c6470', ink: '#3a3f49', light: '#ffd98a' } as const;
 
@@ -79,8 +79,9 @@ function lying(ctx: CanvasRenderingContext2D, tip: number, root: number, y: numb
   });
 }
 /** the palm, seen from its side, as one holds a tray: the arm straight up out of the dark (down to `foot`), the hand bent back flat over it, four fingers long to the left, one under the
- *  other as they lie behind each other, the thumb before them. Its top's left at (x, y), `w` wide, flat all along where he stands. `light`: how far its creases glow */
-export function drawGreatPalm(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, foot: number, light: number) {
+ *  other as they lie behind each other, the thumb before them. Its top's left at (x, y), `w` wide, flat all along where he stands. `light`: how far its creases glow. `fold`: its fingers on their way down from standing (0), nearly flat (1), flat (unset) */
+export function drawGreatPalm(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, foot: number, light: number, fold?: 0 | 1) {
+  if (paintedPalm(ctx, x, y, w, foot, light, fold)) return;
   const right = x + w, root = x + w * 0.56, a = x + w * 0.62, b = right - 8;
   // the arm and the wrist
   if (foot > y + 60) {
