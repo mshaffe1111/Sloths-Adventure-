@@ -2,7 +2,7 @@
  * 7-2 CLIMBED ON THE BUILT PAGE, by touch, from the path to the door (DIRECT-52): build it first (`python3 tools/testlink/build.py --toy climb`), then
  *   node tools/testlink/climbplay.mjs <out dir> [--wide] [--easy] [--react 300] [--from foot|nose|garden|second|crux|last] [--stair] [--ride]
  * `--react`: how long the thumb looks before each move (ms; 300 an ordinary one, 100 in a hurry, 700 a slow child's); `--stair`: up behind the walls instead of by the stones.
- * `--ride`: and then away with the great bird, a picture every half second.
+ * `--ride`: and then away with the great bird, a picture every half second, and of her turns every other frame.
  * A thumb, not a bot: it drags, flicks and lifts, sees only what stands where, misses, falls and goes on. The page's clock is held and run step by step, so a slow machine plays the same.
  * It prints when he is where, every miss and the hearts, and leaves pictures in <out dir>. Exit 1: he did not get to the top, or the page threw.
  */
@@ -186,7 +186,13 @@ if (ok && has('ride')) {
   let t0 = -1; for (let i = 0; i < 400 && t0 < 0; i++) { s = await wait(STEP); if ((await phase()) === 'flies') t0 = played; }
   await lift();
   if (t0 < 0) { say(`the bird does not take him: he is at ${s.x}, ${s.y}`); ok = false; }
-  for (let i = 0; t0 >= 0 && i < 24; i++) { await picture(`ride ${((played - t0) / 1000).toFixed(1)}`); s = await wait(500); }
+  // (every half second; and while she turns, every other frame the game draws, or a flicker is never seen)
+  const turning = () => page.evaluate(() => { const n = window.__toy.engine().pieces.find((r) => r.kind === 'greatBird')?.now; return !!n && n.phase === 'fly' && n.side > 0 && n.side < 1; });
+  for (let last = -1e9; t0 >= 0 && played - t0 < 12_000; ) {
+    const at = played - t0, turn = await turning();
+    if (turn || at - last >= 500) { await picture(`${turn ? 'turn' : 'ride'} ${(at / 1000).toFixed(2)}`); if (!turn) last = at; }
+    s = await wait(turn ? 68 : 34);
+  }
   if (t0 >= 0) say(`the ride: ${((played - t0) / 1000).toFixed(1)} s on, he is at ${s.x}, ${s.y}`);
 }
 if (errors.length) console.log('PAGE ERRORS', errors.slice(0, 5));
