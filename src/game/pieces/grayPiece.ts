@@ -88,6 +88,6 @@ class GrayPiece implements StagePiece {
 export const GRAY_PIECE: PieceKind = {
   id: 'gray',
   start(stage) {
-    return stage.gray ? new GrayPiece(stage.endsSelf || stage.golemHalls ? null : { x: stage.exitTotemX, y: stage.exitTotemY }, stage.gray === 'night' ? NIGHT : DAY, stage.checkpoints ?? [], stage.collectibles.filter((q) => q.type === 'flower' && !q.arc), stage.collectibles.filter((q) => q.type !== 'flower' && q.type !== 'exit_totem' && !q.arc && !q.own), (stage.vines ?? []).filter((v) => !(stage.rollers ?? []).some((r) => r.edges?.vines?.some((q) => Math.abs(q.x - v.x) < 1))), stage.openWater ?? []) : null;
+    return stage.gray ? new GrayPiece(stage.endsSelf || stage.golemHalls ? null : { x: stage.exitTotemX, y: stage.exitTotemY }, stage.gray === 'night' ? NIGHT : DAY, stage.checkpoints ?? [], stage.collectibles.filter((q) => q.type === 'flower' && !q.arc), stage.collectibles.filter((q) => q.type !== 'flower' && q.type !== 'exit_totem' && !q.arc && !q.own), /* (a climb no piece of the stage draws itself) */ (stage.vines ?? []).filter((v) => !(stage.rollers ?? []).some((q) => q.edges?.vines?.some((k) => Math.abs(k.x - v.x) < 1))), stage.openWater ?? []) : null;
   },
 };

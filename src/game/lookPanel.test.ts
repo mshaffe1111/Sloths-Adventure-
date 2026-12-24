@@ -6,6 +6,7 @@
  *     still held walks him on, with no new press; once a visit;
  *   - a new press in its first PANEL_LOOK.free s changes nothing; after that it brings the view home in PANEL_LOOK.quick s, he is off only
  *     then, and the press is spent; letting go is no press;
+ *   - a jump pressed after that press, on the view's way home, is kept: he takes off once it is home (it was thrown away);
  *   - a spot with no panel keeps its own rule (spireTop.test.ts holds it whole).
  * Plants (reference/qa-reports/ENG-SPIREFOOT/logs): the old rule (nothing plays as the panel closes).
  */
@@ -91,6 +92,22 @@ for (const s of ['normal', 'easy'] as const) {
     assert.ok(cut.rows[look.length + 20].x > look[0].x + 80, `${s}: then he walks on`);
   });
 }
+
+test('a press ends it and a jump comes on its way home: he stands till the view is home, then jumps; a jump that ended it, alone, is still spent', () => {
+  for (const s of ['normal', 'easy'] as const) {
+    // (the first press at 1 s, the jump `late` s after it, both held on, as a thumb does)
+    for (const late of [0.1, 0.2, 0.3]) {
+      const { rows } = walk(s, (t) => ({ right: true, ...(Math.abs(t - 1) < DT / 2 ? { punch: true } : {}), ...(t > 1 + late - DT / 2 ? { jump: true, ...(t < 1 + late + DT / 2 ? { press: true } : {}) } : {}) }));
+      const look = rows.filter((q) => q.look), then = rows.slice(look.length, look.length + 12);
+      assert.equal(new Set(look.map((q) => `${q.x} ${q.y}`)).size, 1, `${s}: he stands while it comes home`);
+      const up = look[0].y - Math.min(...then.map((q) => q.y));
+      assert.ok(up > 60, `${s}: a jump ${late} s after the press: he rises ${Math.round(up)} px`);
+    }
+    const { rows } = walk(s, (t) => (t > 1 - DT / 2 ? { jump: true, ...(t < 1 + DT / 2 ? { press: true } : {}) } : {}));
+    const look = rows.filter((q) => q.look), then = rows.slice(look.length, look.length + 12);
+    assert.ok(look[0].y - Math.min(...then.map((q) => q.y)) < 1, `${s}: the jump that ended it is spent`);
+  }
+});
 
 test('a spot with no panel keeps its own piece; one a panel stands on is the panel\'s; 4-9\'s look is its panel\'s on both settings', () => {
   const spot = { x: 350, y: 700, id: 'p' }, on = { x0: 300, x1: 420, floor: 700, down: 1700 }, off = { ...on, x0: 900, x1: 1000 };

@@ -10,6 +10,9 @@ import { playRoad, road71, FACES } from '../../tools/difficulty/road71Hand.ts';
 import { floorAt, Hand } from '../../tools/difficulty/crackHand.ts';
 import { overUnasked, Runner } from '../../tools/difficulty/openDoorHand.ts';
 import { WALL_H } from './physics.ts';
+import { stuck71 } from '../../tools/difficulty/road71Stuck.ts';
+import { walkUnderSlotsAll } from './levelCheck.ts';
+import type { GeneratedStage } from './stageGenerator.ts';
 import { LESSON_DOT, lessonDotLine } from './lessons.ts';
 import type { Setting } from './direct/lay.ts';
 
@@ -123,6 +126,19 @@ test('from every fall he gets back: he stands still on each tile of 4b, of the w
     assert.ok(h.wait(3, () => v.crack.runs.every((q) => q.phase !== 'down' && q.phase !== 'fall')), `${at}: a tile is not whole again`);
     assert.equal(sim.p.hp, 5);
   }
+});
+
+test('there is no place he cannot get out of: every place he can stand on, tried with every plain move, leads back to the road (road71Stuck.ts; two pockets were found so)', () => {
+  for (const s of BOTH) {
+    const r = stuck71(s);
+    assert.deepEqual(r.traps, [], s);
+    assert.ok(r.places > 500, `${s}: only ${r.places} places tried`);
+  }
+});
+
+test('the level check has nothing to say of a floor he walks in under, and no two flags are 2,300 px apart as he meets them', () => {
+  for (const s of BOTH) assert.deepEqual(walkUnderSlotsAll((road71(s).sim.e as unknown as { currentStage: GeneratedStage }).currentStage).map((q) => q.text), [], s);
+  assert.ok(Y71.k + BACK_71.home - (Y71.loose + LOOSE_71.flag) < 2300);
 });
 
 test('Q: who rides the tile down stands on the face, and its gate is open for good; so is it for who waits on the last tile', () => {

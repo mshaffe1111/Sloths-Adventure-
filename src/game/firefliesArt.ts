@@ -15,7 +15,7 @@ export const BUG_FRAMES = {
   pod: { w: 72, h: 92, ax: 0.5, ay: 0.55, what: 'a dry seed pod torn open in front, EMPTY: a twig to sit on in it, its husk leaves turned down, a knot of cord on its stem' },
   podLit: { w: 72, h: 92, ax: 0.5, ay: 0.55, what: 'the same pod with a light in it: its walls glow' },
   cord: { w: 10, h: 150, ax: 0.5, ay: 1, what: 'the root it hangs by, running up out of the picture' },
-  rootBars: { w: 76, h: 280, ax: 0.5, ay: 1, what: 'mangrove roots standing close across the way, light between them: a firefly fits, a sloth does not. Solid 32 px wide in its middle' },
+  rootBars: { w: 108, h: 332, ax: 0.5, ay: 1, what: 'mangrove roots standing close across the way, crossed and leaning on each other, light between them, their feet gripping the ground: a firefly fits, a sloth does not. Solid 32 px wide in its middle and 280 high; over that their tips run out' },
   boat: { w: 104, h: 34, ax: 0.5, ay: 0.4, what: 'a curled seed shell that floats, no bigger than a hat: it carries one lantern' },
 } as const;
 export type BugFrame = keyof typeof BUG_FRAMES;
@@ -51,17 +51,63 @@ const PAINT: Record<BugFrame, (g: G, w: number, h: number) => void> = {
     const way = () => { g.beginPath(); g.moveTo(w / 2, h); g.bezierCurveTo(w / 2 + 3, h * 0.66, w / 2 - 3, h * 0.33, w / 2, 0); g.stroke(); };
     g.lineCap = 'butt'; g.strokeStyle = '#1b1512'; g.lineWidth = 6; way(); g.strokeStyle = '#7d6650'; g.lineWidth = 3.4; way();
   },
-  rootBars(g, w, h) {
-    // (four roots from the ground up, leaning into one another; dark, pale-edged, as the root shelves are)
-    const root = (x0: number, x1: number, wide: number, bend: number) => { for (const [c, k] of [['#1b1512', wide + 4], ['#5b4634', wide], ['#8a7054', wide * 0.34]] as const) { g.strokeStyle = c; g.lineWidth = k; g.lineCap = 'butt'; g.beginPath(); g.moveTo(x0 - (k < wide ? wide * 0.2 : 0), h); g.bezierCurveTo(x0 + bend, h * 0.7, x1 - bend, h * 0.32, x1 - (k < wide ? wide * 0.2 : 0), 0); g.stroke(); } };
-    root(w * 0.12, w * 0.3, 8, 5); root(w * 0.38, w * 0.44, 10, -5); root(w * 0.64, w * 0.58, 9, 5); root(w * 0.9, w * 0.72, 8, -4);
-  },
+  rootBars(g, w, h) { g.save(); rootBars(g, w, h); g.restore(); },
   boat(g, w, h) {
     g.beginPath(); g.moveTo(3, h * 0.3); g.quadraticCurveTo(w * 0.5, h * 0.52, w - 3, h * 0.2); g.bezierCurveTo(w * 0.9, h * 1.02, w * 0.16, h * 1.06, 3, h * 0.3); g.closePath();
     g.fillStyle = '#6d4e33'; g.fill(); g.strokeStyle = '#1b1512'; g.lineWidth = 2.6; g.lineJoin = 'round'; g.stroke();
     g.strokeStyle = '#94704a'; g.lineWidth = 2; g.beginPath(); g.moveTo(w * 0.14, h * 0.62); g.quadraticCurveTo(w * 0.5, h * 0.84, w * 0.86, h * 0.56); g.stroke();
   },
 };
+/** THE ROOT BARS: five mangrove roots grown up through one another, the thin ones behind. Each a limb with bark on it: thicker at its knuckles, light down one side and shade down the
+ *  other, and a foot that parts into toes on the ground. `w` x `h` px, its foot at h, the top of what is solid BAR_TIPS under its own; the hour colours it (IN_HOUR). Baked once */
+const BAR_TIPS = 52;
+function rootBars(g: G, w: number, high: number) {
+  const m = w / 2, h = high - BAR_TIPS, INKED = '#1b1512';
+  g.translate(0, BAR_TIPS);
+  g.lineJoin = g.lineCap = 'round';
+  type Way = readonly [number, number, number, number, number, number, number, number];
+  const at = (q: Way, u: number): [number, number] => { const v = 1 - u, a = v * v * v, b = 3 * v * v * u, c = 3 * v * u * u, d = u * u * u; return [a * q[0] + b * q[2] + c * q[4] + d * q[6], a * q[1] + b * q[3] + c * q[5] + d * q[7]]; };
+  /** a limb along `q`, `r0` px to a side at its start and `r1` at its end, swelling at each of `knots`; it winds `sway` px as it goes */
+  const limb = (q: Way, r0: number, r1: number, knots: readonly number[], tone: readonly [string, string, string], seed: number, sway = 0) => {
+    const N = 60, way = (u: number): [number, number] => { const [x, y] = at(q, u); return [x + sway * Math.sin(u * 8.6 + seed) * Math.sin(Math.PI * Math.min(1, u * 1.15)), y]; }, L: Array<[number, number]> = [], R: Array<[number, number]> = [], C: Array<[number, number]> = [];
+    for (let i = 0; i <= N; i++) {
+      const u = i / N, [x, y] = way(u), [x2, y2] = way(Math.min(1, u + 0.012)), [x1, y1] = way(Math.max(0, u - 0.012)), n = Math.hypot(x2 - x1, y2 - y1) || 1, nx = -(y2 - y1) / n, ny = (x2 - x1) / n;
+      let r = r0 + (r1 - r0) * Math.pow(u, 0.55) + 0.4 * Math.sin(u * 17 + seed);
+      for (const k of knots) r += 1.7 * Math.exp(-(((u - k) / 0.055) ** 2));
+      if (q[7] < 0) r *= 0.16 + 0.84 * Math.pow(Math.min(1, (1 - u) / 0.24), 0.8); // (a tip)
+      const s = nx > 0 ? 1 : -1; // (L is always its left side in the picture, where the light falls)
+      L.push([x - nx * r * s, y - ny * r * s]); R.push([x + nx * r * s, y + ny * r * s]); C.push([x, y]);
+    }
+    const shape = () => { g.beginPath(); for (const [x, y] of L) g.lineTo(x, y); for (let i = N; i >= 0; i--) g.lineTo(R[i][0], R[i][1]); g.closePath(); };
+    const along = (k: number, from: number, to: number) => { g.beginPath(); for (let i = Math.round(from * N); i <= Math.round(to * N); i++) g.lineTo(L[i][0] + (R[i][0] - L[i][0]) * k, L[i][1] + (R[i][1] - L[i][1]) * k); };
+    shape(); g.strokeStyle = INKED; g.lineWidth = 3.4; g.stroke(); g.fillStyle = tone[1]; g.fill();
+    g.save(); shape(); g.clip();
+    g.strokeStyle = tone[2]; g.lineWidth = r0 * 0.95; along(0.98, 0, 1); g.stroke();
+    g.strokeStyle = tone[0]; g.lineWidth = r0 * 0.5; along(0.13, 0.02, 0.98); g.stroke();
+    // (bark: short lines that follow it, none the whole way, and a ring under each knuckle)
+    g.strokeStyle = 'rgba(27, 21, 18, 0.55)'; g.lineWidth = 0.95;
+    for (let i = 0; i < 9; i++) { const f = (i * 0.117 + seed * 0.071) % 0.9; along(0.34 + 0.13 * ((i * 2 + seed) % 4), f, Math.min(1, f + 0.05 + 0.03 * (i % 3))); g.stroke(); }
+    // (an eye in the bark at a swelling)
+    for (const k of knots) { const [x, y] = C[Math.round(k * N)]; g.lineWidth = 1; g.beginPath(); g.ellipse(x - 0.6, y, r1 * 0.34, r1 * 0.62, 0.2, 0, 7); g.stroke(); }
+    g.restore();
+  };
+  const far = ['#7d6b5a', '#5f4f42', '#43372f'] as const, near = ['#c0ad94', '#8d7a66', '#5c4c40'] as const;
+  // (behind: three thin ones, winding)
+  limb([m - 44, h + 1, m - 12, h * 0.86, m - 30, h * 0.4, m + 13, -28], 4.2, 2.6, [], far, 1, 5);
+  limb([m + 42, h + 1, m + 12, h * 0.82, m + 34, h * 0.42, m - 20, -20], 4.4, 2.8, [], far, 4, 5);
+  limb([m + 4, h + 1, m + 16, h * 0.7, m - 16, h * 0.3, m + 34, -14], 3.4, 2.4, [], far, 2, 6);
+  // (in front: each runs down into a foot of its own that parts in two, spread to grip)
+  const toe = (x: number, y: number, dx: number, r: number, seed: number) => limb([x, y, x + dx * 0.1, y + (h - y) * 0.55, x + dx * 0.45, h - 3, x + dx, h + 1], r, 1.4, [], near, seed);
+  toe(m + 23, h * 0.84, 25, 5, 3); toe(m - 20, h * 0.82, -27, 5.2, 8); toe(m + 1, h * 0.86, 15, 4.6, 5);
+  limb([m - 7, h + 1, m + 6, h * 0.8, m - 16, h * 0.34, m - 5, -47], 6.6, 4.8, [0.62], near, 7, 5);
+  // (two that go over the middle one, from the left into the right and back: they hold the rest together, their ends behind the outer two)
+  limb([m - 21, h * 0.655, m - 14, h * 0.5, m + 10, h * 0.5, m + 17, h * 0.31], 3.7, 2.2, [], near, 6, 1.5);
+  limb([m + 18, h * 0.385, m + 10, h * 0.24, m - 8, h * 0.24, m - 22, h * 0.07], 3, 1.9, [], near, 12, 1.5);
+  limb([m + 12, h + 1, m + 34, h * 0.82, m + 2, h * 0.36, m + 33, -34], 5.4, 4.2, [0.44], near, 3, 4);
+  limb([m - 32, h + 1, m - 14, h * 0.84, m - 28, h * 0.42, m - 30, -30], 5.8, 4.2, [0.33], near, 10, 4);
+  // (root hairs)
+  for (const [x, y, dx, dy] of [[m - 23, h * 0.44, -8, 17], [m + 22, h * 0.52, 8, 15], [m - 22, h * 0.72, -7, 12]] as const) { g.strokeStyle = INKED; g.lineWidth = 1.7; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + dx, y + dy * 0.3, x + dx * 0.8, y + dy); g.stroke(); }
+}
 /** THE POD: a dry seed pod on a knotted cord, ribbed, its husk leaves turned down over its shoulders, its front torn open and the torn lip curling out, a twig across it to sit
  *  on. Lit, its walls glow through and the ribs stand dark in them. `w` x `h` px; the hole's middle is (w / 2, 0.57 h): Flicker sits there. Baked once: its gradients are never made in a frame */
 function pod(g: G, w: number, h: number, lit: boolean) {

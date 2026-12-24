@@ -130,7 +130,7 @@ const play = async (name, width, height, start) => {
       await run(T.two.face - 70); await hop([T.two.face - 60, T.two.face + 60, G - T.up]); await run(T.two.gate - 60); await gate(0); await run(T.two.gate + 100); await mark('2');
       await run(T.three.crack[1] + 60); await run((T.four.tiles[2] + T.four.tiles[3]) / 2); await lean(0); await wait(300); await run(T.four.tiles[4] + 60); await mark('4');
       const X = Y.cut, tile = (k) => [X + V.tiles[k][0], X + V.tiles[k][1], G - V.tiles[k][2]], plain = [X + V.plain[0], X + V.plain[1], G - V.plain[2]];
-      await walk(X + V.thin - 30); await climb([[X, X + V.thin, G], tile(0), tile(1), plain, tile(2), [X + V.tiles[3][0], X + V.tiles[3][1], G - V.tiles[3][2]], [X + V.end, X + V.end + 90, G]]); await mark('4b');
+      await walk(X + V.thin - 30); await climb([[X, X + V.thin, G], tile(0), tile(1), plain, tile(2), [X + V.tiles[3][0], X + V.tiles[3][1], G - V.tiles[3][2]], [X + V.end, X + V.end + 50, G - V.tiles[3][2]]]); await mark('4b');
       await walk(D + T.five.face, 40); await run(D + T.five.gate - 60); await gate(1); await run(D + T.five.gate + 90); await mark('5');
       const near = [D + T.six.near - 60, D + T.six.near + 60, G - T.up], far = [D + T.six.far - 60, D + T.six.far + 60, G - T.up];
       for (let n = 0; ; n++) {

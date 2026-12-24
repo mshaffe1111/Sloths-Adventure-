@@ -39,7 +39,7 @@ export const DIG = {
 } as const;
 
 /** how a dug carving is laid: `.` earth, `#` hard rock (never dug), `=` a hollow, `Z` a beast asleep in one till its room is opened, `B` one
- *  awake there, `@` a face asleep, `O` a stone, `s` a seed, `P` the edge he comes in at. What ends it: the beasts all gone, or his standing in
+ *  awake there, `@` a face asleep, `O` a stone, `s` a seed, `r` the one thing somebody lost (a ribbon), `P` the edge he comes in at. What ends it: the beasts all gone, or his standing in
  *  the hollow beside the face, whoever is left. How many stones there always are to use (0: only the ones laid) */
 export interface DigSpec { rows: readonly string[]; end: DigEnd; keep: number; /** a beast woken, or sent home, yawns this long before it comes (s) */ yawn: number }
 /** the first (SCOUT-W7, reference/design/v2/w7-carvings/, all three): open air along the top, one stone, two sleepers in their little rooms. Down the
@@ -66,7 +66,8 @@ export const DIG_SHORT: DigSpec = { end: 'beasts', keep: 1, yawn: 3, rows: [
   '=Z.....Z@',
   '.........',
 ] };
-/** the second: two in one room, across the only way to the face, and one stone for the two of them; the lone one on the left shows it first */
+/** the second: two in one room, across the only way to the face, and one stone for the two of them; the lone one on the left shows it first, and
+ *  sleeps over what Dot lost, off every way to the face (the lead, 12-24) */
 export const DIG_SECOND: DigSpec = { end: 'face', keep: 0, yawn: 2, rows: [
   'P========',
   '#........',
@@ -76,7 +77,7 @@ export const DIG_SECOND: DigSpec = { end: 'face', keep: 0, yawn: 2, rows: [
   '.........',
   '=Z.......',
   '......ZZ@',
-  '.........',
+  'r........',
 ] };
 /** the deep one: the stone under the little hole beside the face is its lock, and the stone he drops for the door drops on whoever followed him in */
 export const DIG_DEEP: DigSpec = { end: 'face', keep: 0, yawn: 1.5, rows: [
@@ -98,7 +99,7 @@ export interface Beast extends Mover { state: 'sleep' | 'yawn' | 'walk' | 'eyes'
 export interface Stone { x: number; y: number; state: 'still' | 'wobble' | 'fall' | 'lie' | 'gone'; t: number; hit: number; /** how long he has held it up, and how long it shivers before it falls (s) */ hold: number; wait: number }
 /** what stands on the hall over a column (the top line shows it), and since when it is falling, as he hollowed under it (-1: it stands) */
 export interface Standing { x: number; what: NonNullable<Stand>; fell: number }
-export interface Seed { x: number; y: number; got: boolean; /** when he dug it up (s) */ at?: number }
+export interface Seed { x: number; y: number; got: boolean; /** not a seed: the one thing somebody lost */ prize?: true; /** when he dug it up (s) */ at?: number }
 
 /** the moment he let go of the first stone he held up */
 export const DIG_HELD = 'dig:held';
@@ -168,7 +169,7 @@ export class DigGame {
       if (c === 'P') start = { x, y };
       if (c === '@') this.face = { x, y };
       if (c === 'O') this.stones.push({ x, y, state: 'still', t: 0, hit: 0, hold: 0, wait: 0 });
-      if (c === 's') this.seeds.push({ x, y, got: false });
+      if (c === 's' || c === 'r') this.seeds.push({ x, y, got: false, ...(c === 'r' ? { prize: true as const } : {}) });
       if (c === 'B' || c === 'Z') this.beasts.push({ x, y, way: null, state: c === 'Z' ? 'sleep' : 'walk', until: this.roam() + 5, fromX: x, fromY: y, homeX: x, homeY: y, under: -1 });
     }));
     // (cells laid open side by side are one tunnel)

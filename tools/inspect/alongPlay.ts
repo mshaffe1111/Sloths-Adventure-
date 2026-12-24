@@ -25,6 +25,8 @@ export function onAlong<R>(s: 'normal' | 'easy', fn: () => R, rooms = false): R 
 /** him in the hall, and a thumb for him; `each` after every frame */
 export function goer(each?: () => void, cracks: ReadonlyArray<readonly [number, number]> = ALONG.cracks) {
   const r = new RealPlay(ALONG_TOY, 1), k = (r.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((q) => q.kind === 'sentry') as unknown as SentryPiece; r.safe = false;
+  // (no picture here: what a sideways phone shows at the most. A piece that can speak starts the camera, realPlay.ts)
+  (r.e as unknown as { updateCamera: () => void }).updateCamera = () => { /* none */ };
   const q = { r, k, t: 0, still: 0, most: 0, at: 0,
     frame(pad: Pad = {}) { r.frame(pad); q.t += 1 / 30; if (Math.abs(r.p.vx) < 8 && r.p.grounded && !k.hall!.through) { q.still += 1 / 30; if (q.still > q.most) { q.most = q.still; q.at = r.p.x; } } else q.still = 0; each?.(); },
     wait(f: () => boolean, most = 12) { let n = 0; while (!f() && n++ < most * 30) q.frame(); return f(); },

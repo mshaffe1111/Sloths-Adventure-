@@ -260,7 +260,7 @@ export class TidePiece implements StagePiece {
     for (const m of q.masts) {
       const up = mastUp(m.row, q.y);
       if (up === m.up) continue;
-      if (host && (m.up === 0 || up === 1)) { sound.playRock(); if (up === 1) host.shake(0.12); }
+      if (host && (m.up === 0 || up === 1)) { sound.playKnock(); if (up === 1) host.shake(0.12); }
       m.up = up;
       m.lying.broken = up > 0;
       m.nest.broken = up < 1;

@@ -52,7 +52,7 @@ const BEAR = { x: 600, up: 230 } as const;
  *  over a leap (off the hand's fingers, over room 2's gap), on a stone's far side (1, 3), at the top of the climb (4), down the slope he has to run. NONE in the judged room (6), at the rest's shelf (the bear's
  *  place), by the Thorn Gate (whoever follows it in leaves the level) or in sight of the giant. A minus is the walk before the room */
 export const PETALS_77: Readonly<Record<string, ReadonlyArray<readonly [number, number]>>> = {
-  hand: [[500, 110]], 1: [[520, 240]], 2: [[360, 290]], 3: [[600, 240]], 4: [[530, 480]], 6: [[-150, 0]], arms: [[-170, 80], [560, 54], [1090, 0]],
+  hand: [[500, 110]], 1: [[520, 240]], 2: [[360, 290]], 3: [[600, 240]], 4: [[530, 480]], 6: [[-150, 0]], arms: [[-196, 80], [560, 54], [1090, 0]],
 };
 const F = 1000, STEP = 80;
 /** the last ground runs on past the level's end (px): cut there, its rounded end and the dark under it stood in the picture */
@@ -71,6 +71,7 @@ export function heavyLayout(_s: Setting, from = 0): DirectLayout {
     beats.push({ name: `room ${r.n}`, x0: x, x1: laid.x1, floors: [...ground, ...laid.floors, ...(gate ? [{ x0: x + GATE.ledge[0], x1: x + GATE.ledge[1], y: F - up - GATE.up, thin: 40, style: 'moss_stone' as const }] : [])], climbs: [...laid.climbs, ...(gate ? [{ x: x + GATE.vine, top: F - up - GATE.up, bottom: F - up - GATE.hangs }] : [])], rollers: gate ? laid.rollers.map((q) => ({ ...q, edges: { ...q.edges!, walk: { from: x - 40, over: 40 } } })) : laid.rollers, ...(rest ? { flags: [{ x: x + REST.flag, floor: F - up }] } : FLAG.before.some((n) => n === r.n) ? { flags: [{ x: X - FLAG.door, floor: F - up }] } : {}),
       ...(top ? { flags: [top, { x: X + r.w + FLAG.past, floor: F - r.out }], lookAlong: [{ at: top.x, floor: top.floor, path: [[X + ARMS_77.hollow[0], F - ARMS_77.hollow[1] - 100]], sideways: true as const }] } : {}),
       // (as he comes to the shelf with the bear; 7.5 s to read: whoever runs by has the end of it on his first steps in room 6)
+      ...(gate ? { thornGate: { x: x + GATE.ledge[1] - 85, floor: F - up - GATE.up } } : {}),
       ...(isRest(r) ? { says: [{ x: X - 150, text: LINES_77.ledge, story: 'Pokey' as const, passX: laid.x1 + REST.w + 620 }] } : {}),
       ...(PETALS_77[r.n] ? { petals: PETALS_77[r.n].map(([px, h]) => ({ x: X + px, floor: F - h, n: 1 })) } : {}),
       ...(isRest(r) ? { finds: [{ id: 'w7_keepsake', x: X + BEAR.x, floor: F - BEAR.up, plain: true as const }] } : {}) });

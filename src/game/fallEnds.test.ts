@@ -34,10 +34,11 @@ import { RealPlay } from './realPlay.ts';
 import type { Platform } from './types.ts';
 import { validateStage, type CheckGraph } from './levelCheck.ts';
 import { ROOM, type RoomRow } from './w5Rooms.ts';
+import { hallRests } from './hallView.ts';
 import { stageAt, TIDE, type TideRow } from './tide.ts';
 import type { TideNow } from './pieces/tidePiece.ts';
 
-const PRICED = generateAllLevels().filter((l) => { const s = generateStage(l); return !!s.fallPrice && s.waterY === undefined; }).map((l) => l.id);
+const PRICED = generateAllLevels().filter((l) => { const s = generateStage(l); return !!s.fallPrice && s.waterY === undefined && !hallRests(s) /* (the Golem's halls put him back by themselves, each to its own start: hall.test.ts "every fall ends") */; }).map((l) => l.id);
 const HOLE = 120;
 /** a wall he cannot jump (px: 5-9's own, its lowest) */
 const WALL = 220;

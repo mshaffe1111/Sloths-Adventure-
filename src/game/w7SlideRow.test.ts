@@ -14,11 +14,11 @@ import { buildCourse, checkSlide, SLIDE, SlideSim, type SlideRow } from './w7Sli
 import { digest, slideTape, type SlideHand } from './slideTape.ts';
 
 type S = 'normal' | 'easy';
-/** taken on World 7's base fa69c7ebd6b1 (12-23, 7:07 PM ET), before a line of the slide was touched: frames on the slide, its own steps, and the whole run from the hall's first step to two
- *  seconds in the chamber. Flags are not in it. NEVER take it again to make this pass: the slide is Matt's */
-const BOOK: Record<string, readonly [frames: number, slide: string, all: string]> = {
-  'normal sure': [3343, '8858d7ddc93dadf8', '357c0a7f44a4eea1'], 'normal idle': [3285, '8800733d98aba561', '2c826bf1a5fffa9c'], 'normal steers': [3285, '6d53f2e176222910', 'e7d071d1b5261976'],
-  'easy sure': [3364, 'f0befc64cb17e337', 'f07122395a7f4749'], 'easy idle': [3321, 'd16988c196f789ad', 'ef71ae35ba5bec5e'], 'easy steers': [3321, 'e81d0b2f48896d41', 'bc1baff132fc34cd'],
+/** taken on World 7's base fa69c7ebd6b1 (12-23, 7:07 PM ET), before a line of the slide was touched: frames on the slide, and its own steps. (The old stage's hall and
+ *  chamber round it went with that stage, 12-24, and the digest of the whole run with them.) Flags are not in it. NEVER take it again to make this pass: the slide is Matt's */
+const BOOK: Record<string, readonly [frames: number, slide: string]> = {
+  'normal sure': [3343, '8858d7ddc93dadf8'], 'normal idle': [3285, '8800733d98aba561'], 'normal steers': [3285, '6d53f2e176222910'],
+  'easy sure': [3364, 'f0befc64cb17e337'], 'easy idle': [3321, 'd16988c196f789ad'], 'easy steers': [3321, 'e81d0b2f48896d41'],
 };
 const COURSES = 'f659e01868ce2bf8';
 const HANDS: readonly SlideHand[] = ['sure', 'idle', 'steers'];
@@ -29,7 +29,8 @@ function laid(s: S, L: DirectLayout): RealPlay {
   DIRECT_LEVELS[SLIDE_TOY] = { id: SLIDE_TOY, layouts: [{ normal: L, easy: L }] };
   try { return withFixtureConfig(threadFixtureLevel(SLIDE_TOY), () => new RealPlay(SLIDE_TOY, 1)); } finally { delete DIRECT_LEVELS[SLIDE_TOY]; }
 }
-const old = (s: S) => { setDifficulty(s); return new RealPlay('7-4', 1); };
+/** the slide in the hall it had in the old 7-4, where BOOK was taken */
+const old = (s: S) => laid(s, slideToyLayout(s));
 type Inside = { slideRun: { phase: string; sim: SlideSim; say: { text: string } | null }; checkpoint: { x: number; y: number }; lives: number };
 const inside = (sim: RealPlay) => sim.e as unknown as Inside;
 /** DIRECT-58's place for 7-4: today's hall high in a level 5,300 deep, a shaft beside it, the flag on a ledge under the chute's mouth */
@@ -40,17 +41,17 @@ const tall = (slide = TALL): DirectLayout => ({
   beats: [{ name: 'the hall', x0: 0, x1: 5000, floors: [f(0, 3300, 580, 200), f(3700, 4700, 580, 200)], slide }, { name: 'the shaft', x0: 5000, x1: 6400, floors: [f(5180, 5330, 510, 40), f(5330, 6400, 700, 60), f(0, 6400, 5000)] }],
 });
 
-test('the slide is the one it was, to the frame: its own stage, both settings, one who does it all right, one who does nothing, one who only steers', () => {
+test('the slide is the one it was, to the frame: its own hall, both settings, one who does it all right, one who does nothing, one who only steers', () => {
   for (const s of ['normal', 'easy'] as const) for (const h of HANDS) {
-    const t = slideTape(old(s), h), [frames, slide, all] = BOOK[`${s} ${h}`];
-    assert.deepEqual([t.slide.length, digest(t.slide), digest(t.all)], [frames, slide, all], `${s} ${h}`);
+    const t = slideTape(old(s), h), [frames, slide] = BOOK[`${s} ${h}`];
+    assert.deepEqual([t.slide.length, digest(t.slide)], [frames, slide], `${s} ${h}`);
   }
 });
 
-test('laid as a row in a level it is the same slide, every step of it: in its own hall, and high in a level 5,300 deep', () => {
+test('laid as a row in a level it is the same slide, every step of it, high in a level 5,300 deep (7-4 as it ships cuts pieces out of it: level74.ts CUTS_74, its own test)', () => {
   for (const s of ['normal', 'easy'] as const) for (const h of HANDS) {
     const a = slideTape(old(s), h);
-    for (const [name, L, row] of [['its own hall', slideToyLayout(s), TODAYS_SLIDE], ['a tall level', tall(), TALL]] as const) {
+    for (const [name, L, row] of [['a tall level', tall(), TALL]] as const) {
       const b = slideTape(laid(s, L), h), at = a.slide.findIndex((q, i) => q !== b.slide[i]);
       assert.equal(at, -1, `${s} ${h}, ${name}: other at frame ${at}: ${a.slide[at]} | ${b.slide[at]}`);
       assert.equal(b.slide.length, a.slide.length);

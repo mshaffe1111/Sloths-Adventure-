@@ -79,7 +79,7 @@ export class HandsPiece implements StagePiece {
   }
   private say(s: HandsSay, host: PieceHost) {
     const w = this.wall, last = [...w.hands].sort((a, b) => a.took - b.took)[0];
-    if (s === 'grip' || s === 'caught') { sound.playVineGrab(); vibrate(14); this.bits.push({ x: last.x, y: last.y + 12, t: 0 }); }
+    if (s === 'grip' || s === 'caught') { sound.playKnock(); vibrate(14); this.bits.push({ x: last.x, y: last.y + 12, t: 0 }); }
     else if (s === 'miss') sound.playStep();
     else if (s === 'slide') { sound.playWhoosh(); }
     else if (s === 'slip') { sound.playSplash(1); vibrate([10, 20, 10]); }
