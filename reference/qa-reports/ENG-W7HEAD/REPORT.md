@@ -106,3 +106,22 @@ Pictures: `painted-sideways.webp`, `painted-upright.webp`. ART-W6's heads, every
 **One thing that finding shows:** he who forgets his friend is QUICKER: 42 s against 55 for the ride. Each bump costs two breaths, fetching costs 5 s once. If that bothers: after the first meeting a bump could cost one second instead of two. Not done; the lead's to say.
 
 Lock 3264 of 3264 and draw check PASS (7-41, 7-42, 7-94, 7-95, both ways up) on d77d36dc9, CHECKED 8:28 PM.
+
+## Fetching is never the slower way (the lead's order of 8:32 PM), and the floor under the hole (DIRECT-58): 5e1bfbb16877e4bace9692ca9060a1540ca7ced8
+
+**Worst first: on Easy the ordinary hand is only level, not quicker, by the mean** (58.0 against 58.0 s); by the middle play it is 1.4 s quicker. From the meeting to the open landing, 500 made-up plays each (`npx tsx tools/inspect/headsPlay.ts --fetch 500`):
+
+| middle / mean, s | brings his friend | leaves him behind |
+|---|---|---|
+| Normal, sure | 54.9 / 54.9 | 59.1 / 59.1 |
+| Normal, ordinary | 56.7 / 55.4 | 58.2 / 56.7 |
+| Easy, sure | 55.9 / 55.9 | 61.1 / 61.1 |
+| Easy, ordinary | 57.9 / 58.0 | 59.3 / 58.0 |
+
+The means of the ordinary hand are good to about 0.55 s either way.
+
+**What does it:** 1. A bump after the first costs one second. 2. Once they know each other a lean toward the sleeper is enough: he wakes where he lies, no rolling over. Away from him the head still looks a whole breath. 3. Without its friend the head he rides goes at 0.4 of its pace and looks sorry (not on a landing). **The third is new and mine; one second a bump alone was not enough. The lead should say if it feels like a punishment.**
+**Down through a landing's hole, with no word from him,** a head goes for the open end (DIRECT-58's line). A lean on the way to the hole counts, the way it is already looking too.
+The z is drawn in the game's own font.
+
+CHECKED: 29 tests, 2,000 of 2,000 random hands, 12 planted faults all red, lock 3264 of 3264. Draw check: see the lead's message.
