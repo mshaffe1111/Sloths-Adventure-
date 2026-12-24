@@ -62,7 +62,7 @@ Nine new hand-made stages in the great swamp. They take the place of the old 6-1
 ## Play Store §6
 | # | Item | Proof |
 |---|---|---|
-| 1, 2 | Insets; Back on a new screen | [CI: clipcheck]; no new screen |
+| 1, 2 | Insets; Back on a new screen | clipcheck PASS on `6a5229191`, every menu, both ways up, three kinds of save (CI 51504999277, its log read) [CI: the same in the last run]; no new screen |
 | 3, 4 | Nothing sent, nothing loaded from the web | the store build's check, above |
 | 5 | Sound stops in the background | 6-1 to 6-9 on the page of `ad9b386a5`: on while he plays, stopped while the app is away, on again after Resume (`play-store/sound22.txt`) (CHECKED) |
 | 6 | Leaving, coming back and rotating keep the place | 6-1 to 6-9 at a flag, turned sideways and back, sent away, brought back: place, flag, lives, hearts, score and petals stay in all nine, no page error (`play-store/turned22.txt`) (CHECKED) |
