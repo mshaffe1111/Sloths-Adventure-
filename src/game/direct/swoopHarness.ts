@@ -21,16 +21,16 @@ const SIX: readonly Wave[] = [
 const FAMILY: Wave = { air: 560, deep: 500, up: 0, crown: { flat: [130, 280], land: true, sleepers: [160, 206, 250], spring: 480 } };
 const HIGH: Wave = { air: 540, deep: 460, up: 220, crown: { flat: [60, 50] } };
 const WHOLE: readonly Wave[] = [
-  { ...SIX[0], deep: 450 }, SIX[1], FAMILY, HIGH,
+  { ...SIX[0], deep: 450 }, { ...SIX[1], air: 470 }, FAMILY, HIGH,
   // sleepers at the bottom of the dips: up again over their heads. The last crown here is the highest of all, and a window is lit
   { air: 420, deep: 345, up: -20, nest: [-20, 24], basin: 80, crown: { flat: [50, 64] } }, { air: 390, deep: 370, up: -20, crown: { flat: [46, 54] } },
   { air: 440, deep: 500, up: 45, nest: [0], basin: 80, crown: { flat: [76, 60] } },
   // a bed between two families
   { air: 420, deep: 360, up: -130, crown: { flat: [170, 300], land: true, sleepers: [-140, -94, 168, 214, 260], spring: 480 } }, { ...HIGH, up: 120 },
   // the second shadow: a long one, two short ones
-  { air: 590, deep: 500, up: 10, crown: { flat: [70, 50] } }, { air: 390, deep: 370, up: -50, crown: { flat: [44, 60] } }, { air: 400, deep: 350, up: -40, crown: { flat: [60, 48] } },
+  { air: 590, deep: 500, up: 10, crown: { flat: [70, 50] } }, { air: 390, deep: 370, up: -50, crown: { flat: [44, 60] } }, { air: 400, deep: 350, up: -40, crown: { flat: [90, 70], land: true, rest: true, spring: 45 } },
   // the longest fall, one low bough, nine asleep, room for one
-  { air: 145, deep: 30, up: -520, crown: { flat: [150, 436], land: true, sleepers: [-124, -76, 128, 174, 220, 266, 312, 358, 404] } },
+  { air: 145, deep: 30, up: -580, crown: { flat: [150, 436], land: true, sleepers: [-124, -76, 128, 174, 220, 266, 312, 358, 404] } },
 ];
 const ROWS: Readonly<Record<SwoopWay, readonly Wave[]>> = { whole: WHOLE, painted: WHOLE, six: SIX, on: [SIX, SIX, SIX, SIX].flat(), land: [FAMILY, HIGH, { ...FAMILY, air: 520, deep: 520, up: -40 }] };
 export const swoopRow = (what: SwoopWay = 'six'): SwoopRow => ({ x: X, y: Y, waves: ROWS[what], ...(what === 'whole' || what === 'painted' ? { shadow: 9, hill: 60 } : {}) });

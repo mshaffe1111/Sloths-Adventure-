@@ -36,6 +36,13 @@ export function wayOver(row: SwoopRow, from = 0): WayPoint[] | null {
   ways.get(row)!.set(from, way);
   return way;
 }
+/** THE SECOND SHADOW'S OWN WAY: from the crest it comes in over to the last crest, never on over the last bed. Worked out once a row, however often he starts again */
+export function shadowWay(row: SwoopRow): WayPoint[] | null {
+  if (row.shadow === undefined) return null;
+  if (!short.has(row)) short.set(row, { ...row, waves: row.waves.slice(0, -1) });
+  return wayOver(short.get(row)!, row.shadow);
+}
+const short = new WeakMap<SwoopRow, SwoopRow>();
 /** worked out once a row */
 const ways = new WeakMap<SwoopRow, Map<number, WayPoint[] | null>>();
 function workOut(row: SwoopRow, from: number): WayPoint[] | null {
@@ -75,11 +82,9 @@ function workOut(row: SwoopRow, from: number): WayPoint[] | null {
   };
   return on(from, newFlight(c[from].x - 20, c[from].y), 0);
 }
-/** over the last bed it is a beat further ahead (s): "just past the crest" is wrong there, so the picture says "wait", then "now", sooner */
-export const BEAT = 0.2;
 /** where the shadow is while he is at x: his place on the way, AHEAD s on */
-export function shadowAt(way: readonly WayPoint[], x: number, /** how far ahead (s) */ ahead = AHEAD): WayPoint {
+export function shadowAt(way: readonly WayPoint[], x: number): WayPoint {
   let lo = 0, hi = way.length - 1;
   while (lo < hi) { const m = (lo + hi) >> 1; if (way[m].x < x) lo = m + 1; else hi = m; }
-  return way[Math.min(way.length - 1, lo + Math.round(ahead / DT))];
+  return way[Math.min(way.length - 1, lo + Math.round(AHEAD / DT))];
 }

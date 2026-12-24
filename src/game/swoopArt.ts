@@ -175,23 +175,41 @@ export function drawMoonStone(ctx: CanvasRenderingContext2D, x: number, y: numbe
   const top = Math.min(y - 900, v.y - 40);
   for (const [col, a, b, c] of flat ? [[SKETCH.trunk, 200, 140, 166]] as const : [['#3a4a5a', 232, 168, 196], ['#5a6e82', 176, 120, 142], ['#74899d', 130, 82, 100]] as const) { ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(x - a, y + 60); ctx.quadraticCurveTo(x - b, y - 120, x - c, y - 420); ctx.lineTo(x - c, top); ctx.lineTo(x + c, top); ctx.lineTo(x + c, y - 420); ctx.quadraticCurveTo(x + b, y - 120, x + a, y + 60); ctx.fill(); }
 }
-/** the end, on the trunk: his own small shadow, and `since` s after he came down the other hangs itself up beside it, upside down. Hardly there: ONLY ITS EDGE CATCHES THE MOON, ONCE, running
- *  down it from foot to head, and then it is gone (the lead, 12-24: a black shape read as a moth cut out) */
-export function drawHanging(ctx: CanvasRenderingContext2D, x: number, y: number, since: number): void {
-  const H = HANG, k = (from: number, over: number) => { const u = Math.max(0, Math.min(1, (since - from) / over)); return u * u * (3 - 2 * u); }, folds = k(H.from, H.up), there = folds * (1 - k(H.till, H.gone));
-  ctx.save(); ctx.fillStyle = 'rgba(12, 18, 26, 0.55)';
-  ctx.beginPath(); ctx.ellipse(x - 34, y - 62, 24, 36, 0, 0, 7); ctx.fill(); ctx.beginPath(); ctx.arc(x - 30, y - 106, 21, 0, 7); ctx.fill();
-  if (there > 0) {
-    ctx.translate(x + 66, y - 230 - 90 * (1 - folds) * (1 - folds)); ctx.rotate(Math.PI); ctx.scale(1.15, 1.1);
-    wings(ctx, 0.2 + 0.8 * (1 - folds)); ctx.globalAlpha *= there; ctx.fillStyle = 'rgba(20, 30, 44, 0.2)'; ctx.fill();
+/** ON THE GREAT TRUNK, x: the big one comes up it as he comes to the last crest (`up` s since), beats its wings, folds, hangs itself up by its feet and waits, a pale shape: nobody lies over the
+ *  bed he has to find (the lead, 12-24). `home` s after he came down, his own small shadow beside it at `his`: ITS EDGE CATCHES THE MOON, ONCE, from foot to head, and then it is gone */
+export function drawHanging(ctx: CanvasRenderingContext2D, x: number, y: number, up: number, home: number, his: number): void {
+  const H = HANG, k = (since: number, from: number, over: number) => { const u = Math.max(0, Math.min(1, (since - from) / over)) || 0; return u * u * (3 - 2 * u); }, here = k(up, 0.15, 0.5) * (1 - k(home, H.till, H.gone));
+  ctx.save();
+  if (!Number.isNaN(his)) { ctx.fillStyle = 'rgba(12, 18, 26, 0.55)'; ctx.beginPath(); ctx.ellipse(his - 34, y - 62, 24, 36, 0, 0, 7); ctx.fill(); ctx.beginPath(); ctx.arc(his - 30, y - 106, 21, 0, 7); ctx.fill(); }
+  if (here > 0) {
+    // (up the trunk with three beats, its head up; then over, head down, and folded)
+    const rise = k(up, 0, H.climbs), over = k(up, H.climbs, H.turns), folds = k(up, H.climbs + H.turns * 0.6, H.up), beat = Math.sin(Math.min(up, H.climbs) * 11) * (1 - over);
+    ctx.translate(x, y - 170 - 240 * rise + 70 * over); ctx.rotate(Math.PI * over); ctx.scale(1.15, 1.1);
+    wings(ctx, 0.2 + (0.45 + 0.2 * beat) * (1 - folds)); ctx.globalAlpha *= here; ctx.fillStyle = `rgba(14, 20, 32, ${0.62 - 0.4 * folds})`; ctx.fill();
     // (the light on its edge: a short bright stretch of it, going down)
-    const at = 110 - 230 * Math.max(0, Math.min(1, (since - H.glint) / H.runs)), g = ctx.createLinearGradient(0, at + 46, 0, at - 46);
-    g.addColorStop(0, 'rgba(226, 240, 255, 0)'); g.addColorStop(0.5, 'rgba(236, 246, 255, 1)'); g.addColorStop(1, 'rgba(226, 240, 255, 0)');
-    ctx.strokeStyle = g; ctx.lineWidth = 3.2; ctx.lineJoin = 'round'; ctx.stroke();
+    if (home > H.glint) {
+      const at = 110 - 230 * Math.max(0, Math.min(1, (home - H.glint) / H.runs)), g = ctx.createLinearGradient(0, at + 46, 0, at - 46);
+      g.addColorStop(0, 'rgba(226, 240, 255, 0)'); g.addColorStop(0.5, 'rgba(236, 246, 255, 1)'); g.addColorStop(1, 'rgba(226, 240, 255, 0)');
+      ctx.strokeStyle = g; ctx.lineWidth = 3.2; ctx.lineJoin = 'round'; ctx.stroke();
+    }
   }
   ctx.restore();
 }
-export const HANG = { from: 0.9, up: 0.7, glint: 1.5, runs: 1.6, till: 3.4, gone: 0.5, ends: 5 } as const;
+export const HANG = { climbs: 0.9, turns: 0.5, up: 0.5, glint: 0.8, runs: 1.6, till: 2.7, gone: 0.5, ends: 4.3 } as const;
+/** THE LAST GAP is the brightest thing down there and shows how wide it is: the moon falls into it, on the leaves between the sleepers and up in a pale shaft */
+export function drawGap(ctx: CanvasRenderingContext2D, c: Crest, v: View): void {
+  const [a, b] = bedsOn(c).reduce((p, q) => (q[1] - q[0] > p[1] - p[0] ? q : p)), x0 = c.x + a, x1 = c.x + b;
+  if (x1 < v.x || x0 > v.x + v.w || c.y - 420 > v.y + v.h) return;
+  ctx.save();
+  const g = ctx.createLinearGradient(0, c.y, 0, c.y - 420); g.addColorStop(0, 'rgba(255, 246, 214, 0.5)'); g.addColorStop(1, 'rgba(255, 246, 214, 0)');
+  ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(x0, c.y); ctx.lineTo(x0 + 26, c.y - 420); ctx.lineTo(x1 + 26, c.y - 420); ctx.lineTo(x1, c.y); ctx.fill();
+  ctx.restore();
+}
+/** and on the leaves themselves, over them: a bright pillow from sleeper to sleeper */
+export function drawBedLight(ctx: CanvasRenderingContext2D, c: Crest): void {
+  const [a, b] = bedsOn(c).reduce((p, q) => (q[1] - q[0] > p[1] - p[0] ? q : p));
+  ctx.save(); ctx.fillStyle = '#fff3c4'; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 3; ctx.beginPath(); ctx.roundRect(c.x + a + 3, c.y - 7, b - a - 6, 22, 11); ctx.fill(); ctx.stroke(); ctx.restore();
+}
 /** A LIT WINDOW in a tree behind the highest crown, somebody walking up and down in it: eleven steps, a turn, eleven back. Seen from the wave before, and only from high up: `on` px along
  *  from that wave's crown he is `high` px over it. It is what a high swoop is for */
 export function drawWindow(ctx: CanvasRenderingContext2D, c: Crest, on: number, high: number, t: number, flat = false): void {
