@@ -7,7 +7,7 @@ At t-direct-58 cd3fb53671971a2a781288bc8e4605d6d3b34bc0. The ride alone, from th
 - THE HOP OVER A BAR: right from 0.25 to 0.8 s before it (0.8 was the longest tried). At 0.2 s floors 8, 11, 12 and 17 throw him off, at 0.15 all seven with a bar.
 
 ## Floor 14: the one place where everybody goes wrong
-The face at 13 lets the second head fall in rolling left; 14 opens to the right. Whoever leans right on 13, or while he falls, goes the right way. 0.1 s after he is down it is too late: wrong end, about 6 s lost, no heart. DIRECT-58's hand never leans on a landing, so all its plays have it. On 13 nothing has asked him to lean yet.
+The face at 13 lets the second head fall in rolling left; 14 opens to the right. Whoever leans right on 13, or while he falls, goes the right way. 0.1 s after he is down it is too late: wrong end, about 6 s lost, no heart. DIRECT-58's hand never leans on a landing, so all its plays have it. On 13 he has only ever leaned to bring a head to its bed; that a lean there also counts for the next floor, nothing has told him.
 
 ## The three hands, 40 plays each, everybody out
 
