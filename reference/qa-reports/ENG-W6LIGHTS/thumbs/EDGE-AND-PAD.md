@@ -4,13 +4,15 @@
 
 **A correction.** The replays reported at 12:55 and 1:41 PM were made with jump help ON; the game has had it OFF since 10-31 (`jumpHelp.ts`). `tools/qa/touchReplay.ts` now follows the game's default (`HELP=on` for the old numbers). Made again with it off, both cures change the same: the noon one 1 gesture (78606, 78613), the gripping hand 131 touches.
 
-**The lost flick** (ENG-W5JOIN's, seen under load; READ-1's "corner 1"): beside a thumb that runs him, a flick up slower than 0.6 px/ms that STAYED on the glass did nothing with jump help off. It jumps now as the steering thumb's does (26 px up at 0.35 px/ms). Under load 5 of 90 lost before, 0 of 160 since. In the recordings, clear flicks from the ground that did not jump: 16 of 8,365 before, 6 now.
+**The lost flick** (ENG-W5JOIN's, seen under load; READ-1's "corner 1"): beside a thumb that runs him, a flick up slower than 0.6 px/ms that STAYED on the glass did nothing with jump help off. It jumps now as the steering thumb's does (26 px up at 0.35 px/ms). Under load 5 of 90 lost before, 0 of 160 since. In the recordings, clear flicks from the ground that did not jump: 16 of 8,365 before, 8 now.
 
 **READ-1's random orders** (`two-thumbs.ts`, 40,000 games, seeds 7 and 99): left thumb dead 0 of 23,532, right thumb 0 of 8,086 (12 on 0.10.23), nothing left held. A flick that stays and does not jump: 1,255 of 11,681 (4,814 on 0.10.23); what is left is a thumb that jumped, stays high and flicks higher without coming down first: as before.
 
 **A thumb held quite still while a level loads** never said its push again after the game cleared its inputs (READ-1's push at 1-10 that did nothing fits it: he had landed, pushed and held). It is said again at once now, the push sideways only.
 
-**All 79403 recorded touches** (both control-test sheets, 10-23 to 12-11, 228 player sessions), as the players had it set, jump help off. Against d820fc7a4, 169 read differently; 79 of them did nothing at all before. Lost a jump: 15176, 15191 (short flicks 45 degrees over, which run him, as a lone thumb's do) and 45620 (a slow slide well over). A quick one as slanted still jumps (a test). Gripping fingers that ran him and no longer do: 32185, 45619, 45637, 75669. Nobody lost a punch.
+**All 79403 recorded touches** (both control-test sheets, 10-23 to 12-11, 228 player sessions), as the players had it set, jump help off. Against d820fc7a4, 168 read differently; 78 of them did nothing at all before. Gripping fingers that ran him and no longer do: 32185, 45619, 45637, 75669. Nobody lost a punch. Two lost a jump, both Matt's, held upright, in the air, in one stretch of play while two fingers of his left hand lay at the edge: 15176 (79 px left and 37 up in 0.23 s) runs him left, 15191 (24 right and 27 up in 0.13 s) right, for the length of the touch, as a lone thumb's always did.
+
+**The honest duck** (the lead, 3:33 PM). A duck held by the thumb of the other half ends with 60 px on purpose, not 30. On the engine, on 16 pieces of ground in 4-3 and 22 in 7-1 (not under the hazards themselves): drifts of 15 to 55 px in 0.3 to 4 s ended 0 of 38 ducks each; 70 and 120 px all 38. In the recordings: 66 ducks held half a second and more by that thumb, 6 end now, by 68 to 181 px of push; one that drifted 41 px in 6 s (16130) is held. The STEERING thumb that ducks stays ducked however far it pushes sideways, till it comes up: as it always was.
 
 **May a new touch win over one that has not moved for 2 s?** No. A finger landed 164 times on a steering thumb that had lain still 2 s or longer, and all 164 of those thumbs moved again or lifted later: alive. Not built.
 
@@ -57,7 +59,6 @@
 | 15197 | Matt | punching | (a jab taken back), jump | jump |
 | 15198 | Matt | punching | (a jab taken back), jump | jump |
 | 15199 | Matt | punching | (a jab taken back), runs right, jump, stops | runs right, jump, stops |
-| 16130 | Matt | punching | duck | duck, runs right, stops |
 | 17314 | Matt | punching | nothing | (a jab taken back), runs right, stops, climb:-1 |
 | 18913 | Matt | punching | jump | jump, runs left, stops, runs left, stops |
 | 19836 | others | punching | punch, jump | punch, jump |
@@ -112,7 +113,7 @@
 | 45591 | Matt | punching | (a jab taken back) | runs left, stops |
 | 45592 | Matt | punching | (a jab taken back), runs left, stops | runs left, stops |
 | 45619 | Matt | steering | (a jab taken back), runs right, stops | (a jab taken back) |
-| 45620 | Matt | punching | jump, mega | (a jab taken back), runs right, stops |
+| 45620 | Matt | punching | jump, mega | (a jab taken back), jump, runs left, stops |
 | 45621 | Matt | punching | nothing | runs right, jump, stops |
 | 45622 | Matt | punching | jump | runs right, jump, stops, runs left, stops |
 | 45623 | Matt | punching | nothing | runs left, stops, runs right, jump, stops |
