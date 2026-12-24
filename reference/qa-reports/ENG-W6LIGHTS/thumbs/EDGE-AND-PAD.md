@@ -1,26 +1,40 @@
-# The hand that holds the phone, and the Pad style (ENG-W6LIGHTS, 12-24)
+# No thumb is dead: the gripping hand, the Pad, the spent thumb, the lost flick (ENG-W6LIGHTS, 12-24)
 
-**The rule** (the lead, 12-24, 1:13 PM): a finger resting at the glass's edge (never further in than 32 px, down 0.4 s) counts as not there when another lands, until it pushes itself; and of two fingers on one half, the one that pushes beats the one that only rests. Both control styles. Code: `touchGestures.ts` (takesOver, grips, wakes), `padControl.ts` (PadFingers).
+**The rules** (the lead, 12-24): a finger resting at the glass's edge (never further in than 32 px, down 0.4 s) counts as not there when another lands, until it pushes itself. Of two fingers on one half, the one that pushes beats the one that only rests. With nobody steering, any finger that has flicked or ducked and stays on the glass runs him once it has rested and pushes 30 px. Both control styles. Code: `touchGestures.ts` (takesOver, grips, wakes), `padControl.ts` (PadFingers).
 
-**All 79403 recorded touches** (both control-test sheets, 10-23 to 12-11, 228 player sessions), as the players had it set. Against d820fc7a4, 131 read differently; 58 of them did nothing at all before and run, jump or punch now. Sideways pushes of 60 px and more that did nothing, off the vines: 51 before, 17 now (quick flicks under a quarter second, and pushes on the punching half beside a thumb that steers). Read as left-handed: 86 differ.
+**A correction.** The replays reported at 12:55 and 1:41 PM were made with jump help ON; the game has had it OFF since 10-31 (`jumpHelp.ts`). `tools/qa/touchReplay.ts` now follows the game's default (`HELP=on` for the old numbers). Made again with it off, both cures change the same: the noon one 1 gesture (78606, 78613), the gripping hand 131 touches.
 
-**May a new touch win over one that has not moved for 2 s?** No. A finger landed 164 times on a steering thumb that had lain still 2 s or longer, and all 164 of those thumbs moved again or lifted later: alive. It would take the steering away in plain two-thumb play. Narrower (only a clear push, only on the same half) it changes not one touch. Not built. A finger the phone has stopped reporting is let go when the next one lands: the Screen style had that, the Pad has it now.
+**The lost flick** (ENG-W5JOIN's, seen under load; READ-1's "corner 1"): beside a thumb that runs him, a flick up slower than 0.6 px/ms that STAYED on the glass did nothing with jump help off. It jumps now as the steering thumb's does (26 px up at 0.35 px/ms). Under load 5 of 90 lost before, 0 of 120 since. In the recordings, clear flicks from the ground that did not jump: 16 of 8,365 before, 6 now.
 
-**Looked at one by one, what is not simply a dead touch come alive:** 32185, 45619, 45637, 75669 are gripping fingers that ran him and no longer do. 15175 and 15191 (short flicks 45 degrees over) run him now, as they do for a lone thumb; the first still jumps. 45620, a slow slide well over (0.6 s), runs him right and does not jump. 15170 and 45651, second fingers of a gripping hand, punch once as they land. A jab taken back at once is never seen.
+**READ-1's random orders** (`two-thumbs.ts`, 40,000 games, seeds 7 and 99): left thumb dead 0 of 23,532, right thumb 0 of 8,086 (12 on 0.10.23), nothing left held. A flick that stays and does not jump: 1,255 of 11,681 (4,814 on 0.10.23); what is left is a thumb that jumped, stays high and flicks higher without coming down first: as before.
+
+**A thumb held quite still while a level loads** never said its push again after the game cleared its inputs (READ-1's push at 1-10 that did nothing fits it: he had landed, pushed and held). It is said again at once now, the push sideways only.
+
+**All 79403 recorded touches** (both control-test sheets, 10-23 to 12-11, 228 player sessions), as the players had it set, jump help off. Against d820fc7a4, 169 read differently; 79 of them did nothing at all before. Lost a jump: 15176, 15191 (short flicks 45 degrees over, which run him, as a lone thumb's do) and 45620 (a slow slide well over). A quick one as slanted still jumps (a test). Gripping fingers that ran him and no longer do: 32185, 45619, 45637, 75669. Nobody lost a punch.
+
+**May a new touch win over one that has not moved for 2 s?** No. A finger landed 164 times on a steering thumb that had lain still 2 s or longer, and all 164 of those thumbs moved again or lifted later: alive. Not built.
 
 | touch | player | half | before | now |
 |---|---|---|---|---|
+| 915 | Matt | punching | punch | punch, jump |
+| 7051 | Cheddarbob | punching | jump | jump, runs right, stops |
+| 7172 | others | punching | duck | duck, runs right, stops |
 | 7383 | Matt | punching | nothing | runs right, jump, stops |
 | 7400 | Matt | punching | jump | (a jab taken back), jump |
+| 7451 | Matt | punching | duck | duck, runs right, jump, stops |
 | 7939 | Matt | punching | nothing | runs right, stops |
 | 7945 | Matt | punching | nothing | runs right, stops |
+| 8456 | Matt | punching | duck | duck, runs right, stops |
+| 10474 | Matt | punching | jump | jump, climb:-1, runs right, stops |
+| 10527 | Matt | punching | jump | jump, climb:-1, runs right, stops |
+| 10607 | Matt | punching | jump | jump, runs right, stops |
 | 15168 | Matt | punching | jump | (a jab taken back), runs right, jump, stops |
 | 15170 | Matt | steering | nothing | punch |
 | 15172 | Matt | punching | (a jab taken back) | runs right, stops |
 | 15173 | Matt | punching | (a jab taken back), jump | runs right, jump, stops |
 | 15174 | Matt | punching | (a jab taken back) | runs right, jump, stops |
-| 15175 | Matt | punching | (a jab taken back), jump, jump | runs right, stops, jump, runs left, stops |
-| 15176 | Matt | punching | (a jab taken back), jump | runs left, jump, stops |
+| 15175 | Matt | punching | (a jab taken back) | runs right, stops, jump, runs left, stops |
+| 15176 | Matt | punching | (a jab taken back), jump | runs left, stops |
 | 15177 | Matt | punching | (a jab taken back), jump | jump |
 | 15178 | Matt | punching | (a jab taken back), jump | runs right, jump, stops |
 | 15179 | Matt | punching | (a jab taken back), jump | jump |
@@ -43,7 +57,16 @@
 | 15197 | Matt | punching | (a jab taken back), jump | jump |
 | 15198 | Matt | punching | (a jab taken back), jump | jump |
 | 15199 | Matt | punching | (a jab taken back), runs right, jump, stops | runs right, jump, stops |
-| 17314 | Matt | punching | nothing | climb:-1 |
+| 16130 | Matt | punching | duck | duck, runs right, stops |
+| 17314 | Matt | punching | nothing | (a jab taken back), runs right, stops, climb:-1 |
+| 18913 | Matt | punching | jump | jump, runs left, stops, runs left, stops |
+| 19836 | others | punching | punch, jump | punch, jump |
+| 21111 | Matt | punching | jump | jump, runs left, stops |
+| 24690 | Matt | punching | jump | jump, runs left, stops, runs right, stops |
+| 25127 | Mike | punching | jump | jump, runs right, stops |
+| 25133 | Mike | punching | jump | jump, runs right, stops |
+| 26381 | Matt | punching | jump | jump, runs left, stops |
+| 27737 | Matt | punching | jump | jump, runs left, stops, runs left, stops |
 | 32169 | Sasa | steering | punch, mega | punch, mega, runs right, stops |
 | 32170 | Sasa | steering | punch | runs right, stops |
 | 32185 | Sasa | steering | punch, mega, runs left, stops | punch, mega |
@@ -78,18 +101,20 @@
 | 32256 | Sasa | punching | nothing | punch |
 | 32257 | Sasa | punching | nothing | punch |
 | 32258 | Sasa | punching | nothing | jump |
+| 45115 | Matt | punching | (a jab taken back), punch | (a jab taken back), jump |
 | 45553 | Matt | punching | jump | runs right, jump, stops |
 | 45585 | Matt | punching | (a jab taken back) | runs right, stops |
 | 45586 | Matt | punching | (a jab taken back) | runs right, jump, stops |
 | 45587 | Matt | punching | (a jab taken back) | runs right, jump, stops |
 | 45588 | Matt | punching | (a jab taken back), jump | runs right, jump, stops |
-| 45589 | Matt | punching | punch, jump | runs left, jump, stops |
+| 45589 | Matt | punching | punch | runs left, jump, stops |
 | 45590 | Matt | punching | (a jab taken back) | runs left, stops |
 | 45591 | Matt | punching | (a jab taken back) | runs left, stops |
 | 45592 | Matt | punching | (a jab taken back), runs left, stops | runs left, stops |
 | 45619 | Matt | steering | (a jab taken back), runs right, stops | (a jab taken back) |
 | 45620 | Matt | punching | jump, mega | (a jab taken back), runs right, stops |
 | 45621 | Matt | punching | nothing | runs right, jump, stops |
+| 45622 | Matt | punching | jump | runs right, jump, stops, runs left, stops |
 | 45623 | Matt | punching | nothing | runs left, stops, runs right, jump, stops |
 | 45624 | Matt | punching | nothing | runs right, jump, stops |
 | 45625 | Matt | punching | nothing | runs right, jump, stops, runs left, stops, runs right, stops |
@@ -99,7 +124,6 @@
 | 45636 | Matt | punching | nothing | (a jab taken back), runs left, jump, stops |
 | 45637 | Matt | steering | runs right, stops, runs right, stops | stops |
 | 45640 | Matt | punching | (a jab taken back), jump | runs right, jump |
-| 45642 | Matt | punching | punch, runs left, jump, stops, runs right, stops | punch, runs left, jump, stops, runs right, stops |
 | 45645 | Matt | punching | jump | (a jab taken back), jump |
 | 45648 | Matt | punching | nothing | runs left, stops |
 | 45650 | Matt | punching | nothing | runs left, jump, stops |
@@ -109,35 +133,55 @@
 | 45655 | Matt | punching | (a jab taken back), jump | jump |
 | 45656 | Matt | punching | (a jab taken back), jump | runs right, jump, stops |
 | 45658 | Matt | punching | (a jab taken back), jump | runs right, jump, stops |
-| 45659 | Matt | punching | (a jab taken back), jump | runs right, jump, stops |
+| 45659 | Matt | punching | (a jab taken back) | runs right, jump, stops |
 | 45660 | Matt | punching | (a jab taken back), jump | jump |
 | 45661 | Matt | punching | (a jab taken back), jump | jump |
 | 45662 | Matt | punching | (a jab taken back), jump | jump |
-| 45663 | Matt | punching | (a jab taken back), jump | runs right, jump, stops |
+| 45663 | Matt | punching | (a jab taken back) | runs right, jump, stops |
 | 45664 | Matt | punching | (a jab taken back), jump | jump |
-| 45665 | Matt | punching | (a jab taken back), jump | runs left, jump, stops |
+| 45665 | Matt | punching | (a jab taken back) | runs left, jump, stops |
 | 45666 | Matt | punching | (a jab taken back), jump | jump |
 | 45667 | Matt | punching | (a jab taken back) | runs right, stops |
 | 45668 | Matt | punching | (a jab taken back) | runs right, jump, stops |
 | 45669 | Matt | punching | (a jab taken back), jump | runs right, jump, stops |
-| 45670 | Matt | punching | (a jab taken back), jump | runs right, jump, stops |
-| 45671 | Matt | punching | (a jab taken back), jump | runs right, jump, stops |
+| 45670 | Matt | punching | (a jab taken back) | runs right, jump, stops |
+| 45671 | Matt | punching | (a jab taken back) | runs right, jump, stops |
 | 45672 | Matt | punching | (a jab taken back), jump | runs right, jump, stops |
 | 45673 | Matt | punching | punch, mega, jump | runs right, jump, stops |
+| 45694 | Matt | steering | (a jab taken back), jump | (a jab taken back), jump |
+| 45747 | Matt | steering | (a jab taken back) | (a jab taken back), jump |
+| 49214 | Steph | punching | jump | jump, climb:-1, runs left, stops |
+| 49294 | Steph | punching | jump | jump, runs left, stops |
+| 49309 | Steph | punching | jump | jump, runs right, stops |
+| 50869 | Steph | punching | duck | duck, runs left, stops |
+| 55299 | Matt | punching | jump | jump, runs left, stops |
+| 63661 | Steph | punching | (a jab taken back) | (a jab taken back), jump |
+| 67286 | Matt | punching | duck | duck, runs right, stops |
+| 68706 | Steph | punching | jump | jump, runs right, stops |
+| 69320 | Matt | punching | jump | jump, runs right, stops |
+| 73110 | others | punching | punch | punch, jump |
 | 74466 | Sally | punching | nothing | punch |
 | 74470 | Sally | steering | punch | runs right, stops |
 | 74471 | Sally | steering | punch | runs right, stops |
 | 74472 | Sally | steering | punch | runs right, jump, stops |
 | 74473 | Sally | steering | punch | runs right, stops |
 | 74474 | Sally | steering | punch | runs right, stops |
-| 74529 | Sally | steering | punch, mega, jump | runs right, jump, stops |
+| 74529 | Sally | steering | punch, mega | runs right, jump, stops |
 | 74530 | Sally | steering | punch | runs right, jump, stops |
-| 74532 | Sally | steering | (a jab taken back), jump | runs right, jump, stops |
+| 74532 | Sally | steering | (a jab taken back) | runs right, jump, stops |
 | 74533 | Sally | steering | punch | runs right, jump, stops |
 | 74536 | Sally | steering | punch | runs right, jump, stops |
 | 74537 | Sally | steering | punch | runs right, stops |
-| 74539 | Sally | steering | (a jab taken back), jump | runs right, jump, stops |
+| 74539 | Sally | steering | (a jab taken back) | runs right, jump, stops |
 | 74540 | Sally | steering | punch | runs right, stops |
 | 75669 | Sasa | steering | runs left, stops | nothing |
 | 75671 | Sasa | punching | (a jab taken back) | runs right, stops |
 | 75672 | Sasa | punching | punch | duck, runs right, stops |
+| 76168 | Matt | punching | jump | jump, runs right, stops |
+| 76352 | Matt | punching | duck | duck, runs right, jump, stops |
+| 77011 | Matt | steering | jump, runs right, stops, runs left, stops, runs right, stops | jump, runs right, stops, runs left, stops, runs right, stops |
+| 77015 | Matt | steering | (a jab taken back), climb:-1 | (a jab taken back), jump |
+| 77020 | Matt | steering | (a jab taken back) | (a jab taken back), jump |
+| 77115 | Matt | steering | (a jab taken back) | (a jab taken back), jump |
+| 78668 | Matt | punching | jump | jump, runs left, stops |
+| 78680 | Matt | steering | punch | punch, jump |
