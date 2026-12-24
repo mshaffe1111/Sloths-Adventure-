@@ -30,7 +30,7 @@ const ROAD: DreamRow = {
     [60, 700, 440], /* (three to hop, no flat run) */ [1370, 690, 250], [1690, 630, 190], [1950, 690, 330],
     /* past the trunk: low ground, and a ledge too high */ [2600, 900, 900], [3500, 660, 420, 1500],
     /* the gap: a twig that leads nowhere, a stump, and the far side */ [4030, 900, 150], [4825, 870, 130, 1300],
-    /* THE LEDGE WITH NO FLOWER BY IT: the floor under it, the ledge, a twig in the hole behind it, and the last floor */ [5185, 640, 1065, 1500], [6250, 400, 190, 1800], [6465, 900, 160], [6645, 400, 1015, 1800],
+    /* THE LEDGE WITH NO FLOWER BY IT: the floor under it, the ledge, a twig in the hole behind it, and the last floor */ [5060, 640, 1190, 1500], [6250, 400, 190, 1800], [6465, 900, 160], [6645, 400, 1015, 1800],
   ],
   dream: [
     [560, 740, 320], [940, 660, 330], [2040, 690, 240],

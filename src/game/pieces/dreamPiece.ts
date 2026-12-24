@@ -380,7 +380,7 @@ export class DreamPiece implements StagePiece {
     c.beginPath(); c.moveTo(f.x, f.y - 190); c.quadraticCurveTo(f.x + 16, f.y - 90, f.x, f.y - 30); c.stroke();
     const n = this.eats && w === 'dream' ? 0.5 + 0.5 * Math.sin(host.t * 9) : 0;
     c.beginPath(); c.ellipse(f.x + n * 3, f.y, 25, 32, 0, 0, 7);
-    if (w === 'awake') { c.save(); c.setLineDash([0.1, 9]); c.lineCap = 'round'; c.lineWidth = 3.5; c.stroke(); c.beginPath(); c.ellipse(f.x + 14, f.y - 36, 17, 8, -0.5, 0, 7); c.moveTo(f.x + 1, f.y - 30); c.lineTo(f.x + 26, f.y - 43); c.stroke(); c.restore(); return; }
+    if (w === 'awake') { c.fillStyle = 'rgba(255, 179, 71, 0.26)'; c.fill(); c.save(); c.setLineDash([0.1, 9]); c.lineCap = 'round'; c.lineWidth = 3.5; c.stroke(); c.beginPath(); c.ellipse(f.x + 14, f.y - 36, 17, 8, -0.5, 0, 7); c.moveTo(f.x + 1, f.y - 30); c.lineTo(f.x + 26, f.y - 43); c.stroke(); c.restore(); return; }
     c.fillStyle = '#ffb347'; c.fill(); c.fillStyle = '#ffe2a6'; c.beginPath(); c.ellipse(f.x - 8, f.y - 10, 7, 11, 0.4, 0, 7); c.fill();
     c.fillStyle = '#7fb069'; c.beginPath(); c.ellipse(f.x + 12, f.y - 34, 15, 7, -0.5, 0, 7); c.fill();
   }
