@@ -2,6 +2,21 @@
 
 **TAKE COMMITS, NEVER THIS BRANCH'S HEAD.** `t-direct-56` keeps my work; its newest tree is World 7's base with my reports, and that base does not hold 6-7's last cures yet. Merging the head would take them out again.
 
+## The album, and no place he cannot get out of (12-24, 1:16 PM ET)
+
+`35104d6fce0f267a181bd99199ee4c3c26795ff5`, one commit straight on `w7base-3rc10` (`5f64c2b238691eca5018d860af17600fdf210d8c`): `level78.ts` and its test.
+
+- **Meeca's album** (`w7_book`): in the room of the ten friends, on a shelf in the far corner, 150 over the floor, hidden by a fern. World x 1056, y 2495.
+- **Three ways to be shut in for good, all real, none of them found by my own checks of 12-23:** out through a window before his friend is there, and down the empty lift's hole (a child's hand of mine, DIRECT-64, ENG-BOTS2); up the last stair without having touched the last face, and down his friend's empty shaft (ENG-BOTS2). My nonsense test let the sure hand play on from wherever the nonsense ended, and it seldom ended at a window.
+  Cured: his friend's floor at every window, the one under it and the one at the top go from wall to wall; the last face is as wide as its floor and the last stair begins behind it; and old steps lead out of the last shaft.
+- **Walk-under slots:** ENG-BOTS2's six, none left (check run with their 1c7fd6a3b in).
+
+**Checked:** 7-8's test 12 of 12, 68 of 68 with its neighbours. ENG-BOTS2's level check: no fault, both settings. DIRECT-64's trap finder: 132 places on Normal, nothing he does not get out of, Easy the same. All my hands home, 40 plays each; 160 of 160 after nonsense; none past a stone.
+
+**Red, and not mine to change:**
+1. `finds.test.ts`, "each find sits": a find has to be 320 px to the side of the exit. The whole inside of the tower is 300 wide and the exit is in it; the album lies about 2,100 px under it.
+2. Two of ENG-BOTS2's six tests in `waysCheck.test.ts` plant the old faults and look for them.
+
 ## The one hash (12-23, 11:46 PM ET). Stopped here for tonight
 
 `5f87fea52807bd70aad5c563258bc85271c31847`, eight commits straight on World 7's base `9cded6b270eb4017bec5569b3158c953f7b55156`: ENG-W6BASKET's paint and lost knock, 7-8's data, the registry with the level's own test, ENG-W6LEAF's sky and "only what is in the picture", the Easy change, and ENG-BOTS2's quick player (tools only; everything below but the pace test was run one commit earlier, on `32ee0746c`).
