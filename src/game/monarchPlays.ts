@@ -25,6 +25,8 @@ export function monarchPlay(h: MonarchHand, setting: 'normal' | 'easy' = 'normal
   const { sim, q } = monarchToy(setting), m = q.m, p = sim.p, R = q.row, A = R.boughs[0].y;
   let due = -1, want = false, off = 0, press = 0, hold = 0, touchedAsleep = 0;
   let since = 0, seed = h.seed ?? 1; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, late = () => Math.max(0.08, h.late + (h.wobble ?? 0) * (rnd() + rnd() + rnd() - 1.5) * 1.6);
+  // (no two of them begin on the same spot)
+  if (h.wobble) p.x += Math.round((rnd() + rnd() - 1) * 150);
   const steer = (x: number, near = 10): Pad => (Math.abs(x - p.x) < near ? {} : x > p.x ? { right: true } : { left: true });
   for (let i = 0; i < most * 30 && m.mode !== 'won'; i++) {
     const t = i / 30;
@@ -36,17 +38,17 @@ export function monarchPlay(h: MonarchHand, setting: 'normal' | 'easy' = 'normal
     else if (!want && off > 0 && (m.mode === 'settles' || m.mode === 'hangs') && m.off < h.shut + 0) thumb = false;
     if (hold > 0) hold--;
     since = thumb ? since + 1 / 30 : 0;
-    // (who only blinked has not seen where she hangs: he runs to the side he guesses, till his light reaches her)
-    const knows = !!m.perch && (m.seen || Math.hypot(m.perch.x - p.x, m.perch.y + 60 - p.y) < 190), guess = Math.floor(m.count.comes * 1.7) % 2 ? 1 : -1;
+    // (who only blinked has not seen where she hangs: he runs to the side she came from, hopping)
+    const knows = !!m.perch && m.seen, guess = m.side;
     if (thumb) {
       if ((m.mode === 'hangs' || m.mode === 'breath' || m.mode === 'settles') && m.perch) {
         pad = since < h.late ? {} : knows ? steer(m.perch.x, 40) : guess > 0 ? { right: true } : { left: true };
-        if (knows && Math.abs(m.perch.x - p.x) < 70 && p.grounded && !press) { press = 6; hold = 8; }
+        if ((knows ? Math.abs(m.perch.x - p.x) < 70 : since > h.late) && p.grounded && !press) { press = 6; hold = 8; }
       } else if (h.climbs && m.pages >= 2 && p.y > A + 2 && !m.has) {
         // outward from the middle, a hop at each step
-        const left = p.x < 1340, at = left ? 1340 - p.x : p.x - 1340, rise = R.floor - p.y, inside = rise < 20 && at > 440;
+        const left = p.x < 1480, at = left ? 1480 - p.x : p.x - 1480, rise = R.floor - p.y, inside = rise < 20 && at > 580;
         pad = left !== inside ? { left: true } : { right: true };
-        if (!inside && p.grounded && at > [215, 390, 590, 780][Math.round(rise / 59)] && !press) { press = 6; hold = 5; }
+        if (!inside && p.grounded && at > [355, 530, 730, 920][Math.round(rise / 59)] && !press) { press = 6; hold = 5; }
       } else if (m.mode === 'comes' && h.runs) pad = m.x > p.x ? { right: true } : { left: true };
       if (press > 0) { press--; if (press === 5) pad = { ...pad, press: true, jump: true, up: true }; }
       if (hold > 0) pad = { ...pad, jump: true };
@@ -57,5 +59,5 @@ export function monarchPlay(h: MonarchHand, setting: 'normal' | 'easy' = 'normal
     sim.frame(pad);
     watch?.(t, m, p, pad);
   }
-  return { won: m.mode === 'won', t: q.log.at(-1)?.t ?? 0, pages: m.pages, taken: m.count.taken, far: m.count.far, comes: m.count.comes, hurts: q.log.filter((e) => e.what === 'hurt').length, hp: p.hp, touchedAsleep, log: q.log };
+  return { won: m.mode === 'won', t: q.log.at(-1)?.t ?? 0, pages: m.pages, taken: m.count.taken, far: m.count.far, dared: m.count.dared, comes: m.count.comes, hurts: q.log.filter((e) => e.what === 'hurt').length, hp: p.hp, touchedAsleep, log: q.log };
 }

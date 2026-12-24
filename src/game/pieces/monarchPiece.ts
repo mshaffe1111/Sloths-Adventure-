@@ -2,7 +2,7 @@
  * pieces/monarchPiece — HOW NEAR DO YOU LET HER COME? on the piece hook (monarch.ts has the rule; direct/lay.ts Beat.monarch lays it). Gray: shapes only, but for Pokey himself.
  *   AWAKE he sees what his small light reaches; she is never in it. What tells him is Dot on his head, facing backward, and her three feathers; and the fireflies that go out where somebody passes.
  *   ASLEEP the whole wood is there in points of light, with himself and her. It is painted behind his eyelids: a picture of its own, never a move of the view.
- *   Awake again, a dotted line stands where he saw her, as 8-2's other world does. Who opened them before he saw has no line.
+ *   Awake again, she is there where he saw her, in a dotted line, as 8-2's other world is. Who opened them before he saw, sees nothing.
  */
 import type { PieceHost, PieceHurt, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import type { PlayerState } from '../types.ts';
@@ -78,14 +78,14 @@ export class MonarchPiece implements StagePiece {
       sound.playWhoosh(); this.swung = { x: p.x, y: p.y };
       if (!host.easy) { this.hurt = { amount: 1, fromX: p.x, hold: true }; this.log.push({ t: host.t, what: 'hurt', near: 0 }); }
     } else if (e === 'down') { host.setDown?.(this.row.start, this.row.floor, p.facing as 1 | -1); this.fresh.setBack(); }
-    else if (e === 'beside') { this.side = p.x < m.x ? -1 : 1; this.swing = 0; this.swung = { x: p.x, y: p.y }; this.page = { i: m.pages, left: 1.6, x: m.x, y: m.y, side: this.side }; sound.playLand(0.3); }
+    else if (e === 'beside') { if (this.swing <= 0 || !this.page || this.page.i === m.pages) { this.side = p.x < m.x ? -1 : 1; this.swing = 0; this.swung = { x: p.x, y: p.y }; } this.page = { i: m.pages, left: 1.6, x: m.x, y: m.y, side: this.side }; sound.playLand(0.3); }
     else if (e === 'page') this.sheets.push({ x: m.x + 20, y: m.y + 90, p: m.pages });
   }
   holdsHim() { return this.m.has || this.fresh.holds(); }
   /** (asked before the pieces step: the heart goes first, and only then is he carried, or the last one costs him nothing) */
   hurts() { const h = this.hurt; this.hurt = null; return h; }
-  /** nobody strikes anybody here: a tap is nothing, and a thumb that rests on the glass only keeps his eyes open (ENG-W6BASKET's hook) */
-  takesTap() {}
+  /** nobody strikes anybody here: a tap only turns her page, and a thumb that rests on the glass only keeps his eyes open (ENG-W6BASKET's hook) */
+  takesTap() { this.m.turn(); }
   places(host: PieceHost): boolean {
     const m = this.m, p = host.player;
     if (m.mode === 'carries') {
@@ -144,7 +144,8 @@ export class MonarchPiece implements StagePiece {
     if (m.mode === 'carries') { this.her(c, m.x, m.y, { open: 1, flap: host.t * 9, f: -m.side as 1 | -1 }); return; }
     if (m.mode === 'reads' || m.mode === 'won') { this.upside(c, m.perch!.x, m.perch!.y, { open: 0, flap: 0, reads: m.mode === 'reads', f: this.side }); return; }
     if (m.mode === 'stands') { const u = Math.min(1, m.t * 4, (MONARCH.stands - m.t) * 4), s = -p.facing; this.her(c, p.x + s * (62 + (1 - u) * 170), p.y - 34 + Math.sin(host.t * 4) * 4, { open: 0.75, flap: host.t * 5, f: -s as 1 | -1 }); return; }
-    if ((m.mode === 'breath' || m.mode === 'hangs') && m.perch) this.upside(c, m.perch.x, m.perch.y, { open: m.mode === 'breath' ? Math.max(0, (m.t / m.breath - 0.35) / 0.65) * 0.8 : 0, flap: 0, f: p.x < m.perch.x ? -1 : 1 });
+    // (eyes open he cannot see her, near as she may hang: only once he has seen her asleep)
+    if ((m.mode === 'breath' || m.mode === 'hangs') && m.perch && m.seen) this.upside(c, m.perch.x, m.perch.y, { open: m.mode === 'breath' ? Math.max(0, (m.t / m.breath - 0.35) / 0.65) * 0.8 : 0, flap: 0, f: p.x < m.perch.x ? -1 : 1 });
     if (m.mode === 'leaves' && m.perch) { const u = m.t / MONARCH.leaves; this.her(c, m.perch.x + m.side * u * 300, m.perch.y + 60 - u * 30, { open: 1, flap: host.t * 9, f: m.side }); }
   }
   /** his own small light, and the dark round it */
@@ -237,15 +238,17 @@ export class MonarchPiece implements StagePiece {
   private sheet(c: Ctx, x: number, y: number, a: number) { c.save(); c.translate(x, y); c.rotate(a); c.fillStyle = C.page; c.strokeStyle = '#8a8468'; c.lineWidth = 1.5; c.beginPath(); c.roundRect(-17, -12, 34, 24, 3); c.fill(); c.stroke(); for (let i = 0; i < 3; i++) { c.beginPath(); c.moveTo(-11, -6 + i * 6); c.lineTo(i ? 11 : 4, -6 + i * 6); c.stroke(); } c.restore(); }
   /** Dot on his head, facing BACKWARD; her three feathers */
   private bird(c: Ctx, x: number, y: number, f: 1 | -1, host: PieceHost) {
-    const t = host.t, stop = this.feather[2] > 0.5;
+    const t = host.t, stop = this.feather[2] > 0.5, q = host.player, dares = this.m.dares({ x: q.x, y: q.y, grounded: q.grounded }), shake = dares ? Math.sin(t * 55) * 4 : 0;
     for (let i = 0; i < 3; i++) {
-      const u = this.feather[i], bx = x - f * (5 - i * 4), lean = f * (i - 1) * (9 - 1 * u), len = 5 + 37 * u;
+      const u = this.feather[i], bx = x - f * (5 - i * 4), lean = f * (i - 1) * (9 - 1 * u) + shake * (i % 2 ? -1 : 1), len = 5 + 37 * u;
       c.strokeStyle = C.ink; c.lineWidth = 6 + 4 * u; c.beginPath(); c.moveTo(bx, y - 22); c.lineTo(bx + lean, y - 22 - len); c.stroke();
-      c.strokeStyle = u > 0.4 ? C.gold : C.dot; c.lineWidth = 3.4 + 3.6 * u; c.beginPath(); c.moveTo(bx, y - 22); c.lineTo(bx + lean, y - 22 - len); c.stroke();
+      c.strokeStyle = dares ? '#ffffff' : u > 0.4 ? C.gold : C.dot; c.lineWidth = 3.4 + 3.6 * u; c.beginPath(); c.moveTo(bx, y - 22); c.lineTo(bx + lean, y - 22 - len); c.stroke();
     }
     this.el(c, x, y - 7, 13, 11, C.dot, C.ink); this.el(c, x - f * 6, y - 18, 9, 8.5, C.dot, C.ink);
+    // (so near that she looks no more: both wings over her eyes, and all three feathers shake)
     this.poly(c, [[x - f * 13, y - 20], [x - f * 24, y - 16], [x - f * 13, y - 14]], '#f0b04a', C.ink);
-    this.el(c, x - f * 8, y - 20, 3.4, 3.8, '#ffffff'); this.el(c, x - f * 9, y - 20, 1.8, 2.2, C.ink);
+    if (dares) for (const k of [-1, 1]) this.el(c, x - f * 8 + k * 5, y - 19, 6.5, 8.5, '#3f93a3', C.ink);
+    else { this.el(c, x - f * 8, y - 20, 3.4, 3.8, '#ffffff'); this.el(c, x - f * 9, y - 20, 1.8, 2.2, C.ink); }
     // (she talks all the while, faster and faster; at the third feather she stops)
     if (this.m.mode === 'comes' && !stop && !this.word && this.dream <= 0) {
       const n = this.m.up, w = 52 + n * 12, bx = x - f * 6, by = y - 92;

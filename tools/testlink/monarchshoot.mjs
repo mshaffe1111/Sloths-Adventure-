@@ -1,5 +1,5 @@
 /**
- * THE MONARCH BY A FINGER (8-10's gray toy; DIRECT-65): node tools/testlink/monarchshoot.mjs <out dir> [up|side] [normal|easy] [feather=3] [late=0.3] [shut=2.3] [below] [strip]
+ * THE MONARCH BY A FINGER (8-10's gray toy; DIRECT-65): node tools/testlink/monarchshoot.mjs <out dir> [up|side] [normal|easy] [feather=3; 4: he dares, till Dot hides her eyes] [late=0.3] [shut=2.3] [below] [strip]
  * On the built page (build.py --toy w810), real touch events in real time, ONE thumb: it rests on the glass (his eyes are open), lifts at the feather, comes back when he has seen, and drags to where
  * she hangs, flicking up as it goes. `feather=0` never lifts. `below`: he does not go up for the third page. `strip`: a picture every 400 ms.
  */
@@ -19,7 +19,7 @@ const cdp = await ctx.newCDPSession(page), f = { x: w * 0.6, y: h * 0.78 }; let 
 const send = (type) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x: f.x, y: f.y, id: 1 }] }), wait = (ms) => page.waitForTimeout(ms);
 const down = async () => { if (on) return; f.x = w * 0.6; f.y = h * 0.78; dir = 0; on = true; await send('touchStart'); }, up = async () => { if (!on) return; on = false; dir = 0; await send('touchEnd'); };
 const steer = async (d) => { await down(); if (d === dir) return; if (!d) { await up(); await down(); return; } dir = d; for (let i = 0; i < 3; i++) { f.x += d * 18; await send('touchMove'); } }, flick = async () => { await down(); for (let i = 0; i < 3; i++) { f.y -= 24; await send('touchMove'); await wait(12); } await wait(140); f.y += 72; await send('touchMove'); };
-const st = () => page.evaluate(() => { const e = window.__toy.engine(), q = e.pieces.find((k) => k.kind === 'monarch'), m = q.m; return { t: e.gameTime, x: e.player.x, y: e.player.y, g: e.player.grounded, hp: e.player.hp, mode: m.mode, up: m.up, off: m.off, pages: m.pages, at: m.perch, seen: m.seen, floor: m.row.floor, taken: m.count.taken, far: m.count.far, comes: m.count.comes, n: q.log.length }; });
+const st = () => page.evaluate(() => { const e = window.__toy.engine(), q = e.pieces.find((k) => k.kind === 'monarch'), m = q.m; return { t: e.gameTime, x: e.player.x, y: e.player.y, g: e.player.grounded, hp: e.player.hp, mode: m.mode, up: m.up + (m.dares(e.player) ? 1 : 0), off: m.off, pages: m.pages, at: m.perch, seen: m.seen, floor: m.row.floor, taken: m.count.taken, far: m.count.far, comes: m.count.comes, n: q.log.length }; });
 let k = 0; const shot = async (name) => page.screenshot({ path: path.join(out, `${how}-${set === 'easy' ? 'easy-' : ''}${String(k++).padStart(3, '0')}-${name}.jpg`), type: 'jpeg', quality: 84 });
 let lives = -1; let last = '', pic = 0, saw = null; const t0 = Date.now();
 await shot('start'); await down();
@@ -33,9 +33,9 @@ for (;;) {
   if ((s.mode === 'settles' || s.mode === 'hangs') && !on) { if (s.off >= SHUT) { await wait(150); saw = s.at; await down(); } else await wait(20); continue; }
   if ((s.mode === 'hangs' || s.mode === 'breath') && s.at) { const d = s.at.x - s.x; if (Math.abs(d) > 45) await steer(Math.sign(d)); if (Math.abs(d) < 75 && s.g) await flick(); await wait(16); continue; }
   if ((s.mode === 'comes' || s.mode === 'waits' || s.mode === 'leaves') && s.pages >= 2 && !below && s.y > s.floor - 230) {
-    const rise = s.floor - s.y, left = s.x < 1340, at = left ? 1340 - s.x : s.x - 1340 /* from the middle, outward */, inside = rise < 20 && at > 440;
-    await steer((left ? -1 : 1) * (inside ? -1 : 1)); if (!inside && s.g && at > [215, 390, 590, 780][Math.round(rise / 59)]) await flick(); await wait(16); continue;
+    const rise = s.floor - s.y, left = s.x < 1480, at = left ? 1480 - s.x : s.x - 1480 /* from the middle, outward */, inside = rise < 20 && at > 580;
+    await steer((left ? -1 : 1) * (inside ? -1 : 1)); if (!inside && s.g && at > [355, 530, 730, 920][Math.round(rise / 59)]) await flick(); await wait(16); continue;
   }
   if (!on && s.mode !== 'reads' && s.mode !== 'carries') await down(); if (dir) await steer(0); await wait(20);
 }
-await wait(1340); await shot('after'); if (last.startsWith('won')) { const ok = await page.waitForSelector('.mt-over', { timeout: 9000 }).then(() => 'yes', () => 'NO'); console.log('THE LEVEL ENDS:', ok); await shot('over'); } if (bad) process.exitCode = 1; await b.close(); srv.close();
+await wait(1480); await shot('after'); if (last.startsWith('won')) { const ok = await page.waitForSelector('.mt-over', { timeout: 9000 }).then(() => 'yes', () => 'NO'); console.log('THE LEVEL ENDS:', ok); await shot('over'); } if (bad) process.exitCode = 1; await b.close(); srv.close();
