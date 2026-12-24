@@ -5,7 +5,7 @@ import { ToyPage, type Toy } from './ToyPage.tsx';
 
 const TOY: Toy = {
   id: HOME_TOY,
-  ways: [['six', 'Six flowers, there and back']],
+  ways: [['whole', 'A dead end, then the long road'], ['six', 'Six flowers, there and back']],
   lay: (way) => homeFlowersLayout(way as HomeWay),
   line: 'Hop into a flower.',
   gone: (pieces) => !!(pieces.find((q) => q.kind === 'homeFlowers') as unknown as HomeFlowersPiece | undefined)?.log.some((e) => e.what === 'wakes'),

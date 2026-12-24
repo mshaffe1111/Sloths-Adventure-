@@ -5,7 +5,7 @@
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import { sound } from '../audio.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
-import { backTo, breathOf, headOf, HOME, type HomeEvent, type HomeRow, type HomeRun, lose, newHome, nextLight, stepHome } from '../homeFlowers.ts';
+import { backTo, breathOf, dirOf, headOf, HOME, type HomeEvent, type HomeRow, type HomeRun, lose, newHome, nextLight, stepHome } from '../homeFlowers.ts';
 
 type G = CanvasRenderingContext2D;
 const TAU = Math.PI * 2;
@@ -21,8 +21,8 @@ export class HomeFlowersPiece implements StagePiece {
   private after = 0;
   private readonly easy: boolean;
   private cover: HTMLCanvasElement | null = null;
-  private flies = Array.from({ length: HOME.friends }, () => ({ x: NaN, y: 0 }));
-  /** where he fell from: the ground he last stood on */
+  /** the light that comes down out of its bed to a flower he took: where to, and since when (s) */
+  private down: { x: number; y: number; t: number } | null = null;
   constructor(private readonly stage: GeneratedStage, host: PieceHost) { this.rows = stage.homeFlowers!; this.runs = this.rows.map((r) => newHome(r)); this.easy = host.easy; }
   get row(): HomeRow { return this.rows[this.at]; }
   get run(): HomeRun { return this.runs[this.at]; }
@@ -30,22 +30,29 @@ export class HomeFlowersPiece implements StagePiece {
   step(dt: number, host: PieceHost) {
     const p = host.player, r = this.row, s = this.run;
     this.flash = Math.max(0, this.flash - dt * 2.5);
-    this.flies.forEach((f, k) => { const a = host.t * 1.7 + k * 2.1, tx = p.x + Math.cos(a) * 40, ty = p.y - 60 + Math.sin(a * 1.3) * 26; if (Number.isNaN(f.x)) { f.x = tx; f.y = ty; } f.x += (tx - f.x) * Math.min(1, dt * 5); f.y += (ty - f.y) * Math.min(1, dt * 5); });
+if (this.down && (this.down.t += dt) > 1) this.down = null;
     // (a fall costs a try and no more: back beside the last light)
-    if (s.phase !== 'done' && p.y > Math.max(...r.flowers.map((q) => q.floor), r.door.floor, r.bed.floor) + 300) { this.note('fell', s.last, p.x); lose(s); s.shutT = NaN; this.putBack(host); return; }
+    if (s.phase !== 'done' && p.y > Math.max(...r.flowers.map((q) => q.floor), r.door.floor, r.bed.floor) + 300) { this.note('fell', s.last, p.x); lose(r, s, this.easy, false, () => {}); s.shutT = NaN; this.putBack(host); return; }
     stepHome(r, s, dt, p, this.easy, (e, i) => {
       this.note(e, i, p.x);
       if (e === 'wakes') { this.flash = 1; sound.playFlowerPickup(3); } else if (e === 'nods') sound.playPot(s.awake); else if (e === 'last') sound.playWhoosh();
       else if (e === 'bed') sound.playWindChime(); else if (e === 'lit' && i >= 0 && s.phase === 'home') sound.playPot(5); else if (e === 'dark') sound.playWhoosh(); else if (e === 'home') sound.playExitChime();
+      else if (e === 'spark') sound.playFlowerPickup(1); else if (e === 'bumps') { sound.playLogKnock(this.easy); host.shake(0.12); }
+      if (e === 'heals') this.down = { ...{ x: r.flowers[i].x, y: headOf(r.flowers[i]).floor }, t: 0 };
       if (e === 'shut') this.putBack(host);
     });
-    if (s.phase === 'done') { if (this.at + 1 < this.rows.length) this.at++; else this.after += dt; }
+    // (he ran into somebody: held where he is, a hand's breadth back)
+    if (s.held > 0) { p.vx = 0; if (s.over >= 0) { const q = r.asleep![s.over], side = Math.sign(p.x - q.x) || 1; p.x = q.x + side * (HOME.back_.w / 2 + 17); } if (s.held <= dt) s.held = 0; }
+    if (s.phase === 'done') {
+      if (this.at + 1 < this.rows.length) this.at++;
+      else { if (!this.after) { const far = r.flowers.at(-1)!; host.travel?.({ path: [[far.x, far.floor - 60]], go: 2.6, hold: 0.3, back: 0.9, runs: true }); } this.after += dt; }
+    }
   }
   private note(what: HomeEvent | 'fell', i: number, x: number) { this.log.push({ t: this.run.t, what, i, x }); }
   private putBack(host: PieceHost) { const b = backTo(this.row, this.run); host.setBack(b.x, b.floor); }
   respawn() { this.runs[this.at] = newHome(this.row); }
   /** home, and a breath to look back at who is still awake */
-  ends(): boolean { return this.runs.at(-1)!.phase === 'done' && this.after > 1.4; }
+  ends(): boolean { return this.runs.at(-1)!.phase === 'done' && this.after > 1.2; }
 
   draw(ctx: G, layer: PieceLayer, host: PieceHost) {
     if (layer === 'world') { this.drawRoad(ctx, host); return; }
@@ -54,11 +61,21 @@ export class HomeFlowersPiece implements StagePiece {
   private drawRoad(ctx: G, host: PieceHost) {
     this.rows.forEach((r, k) => {
       const s = this.runs[k];
-      r.flowers.forEach((p, i) => this.flower(ctx, p, s.taken[i], s.bows[i], host.t + i, s.phase === 'home' ? Math.sign(host.player.x - p.x) || 1 : 1));
+      const bye = s.phase === 'done' && k === this.rows.length - 1 ? this.lookAt(host) : NaN;
+      for (const q of r.asleep ?? []) this.sleeper(ctx, q, host.t, s.over >= 0 && r.asleep![s.over] === q);
+      r.flowers.forEach((p, i) => this.flower(ctx, p, s.taken[i], Number.isNaN(bye) ? s.bows[i] : Math.max(0, 1 - Math.abs(bye - p.x) / 200), host.t + i, s.phase === 'home' ? Math.sign(host.player.x - p.x) || 1 : 1));
       this.tree(ctx, r, s, host.t);
       ctx.fillStyle = '#3a3a42'; ctx.fillRect(r.door.x - 40, r.door.floor - 126, 80, 126);
       ctx.fillStyle = '#ffe9a8'; ctx.fillRect(r.door.x - 28, r.door.floor - 112, 56, 112);
     });
+  }
+  /** the look back over the road: the middle of the picture */
+  private lookAt(host: PieceHost): number { return host.view.x + host.view.w / 2; }
+  /** somebody asleep on the road: a round back that breathes */
+  private sleeper(ctx: G, p: { x: number; floor: number }, t: number, bumped: boolean) {
+    const { w, h } = HOME.back_, b = Math.sin(t * 1.6 + p.x) * 2 + (bumped ? 6 : 0);
+    ctx.fillStyle = '#6b6472'; ctx.beginPath(); ctx.ellipse(p.x, p.floor, w / 2, h + b, 0, Math.PI, TAU); ctx.fill();
+    ctx.fillStyle = '#857d8e'; ctx.beginPath(); ctx.ellipse(p.x - w * 0.34, p.floor - 8, 11, 9, 0, 0, TAU); ctx.fill();
   }
   private flower(ctx: G, p: { x: number; floor: number }, taken: boolean, bow: number, t: number, side: number) {
     // (it grows beside the road and hangs its head over it)
@@ -76,7 +93,7 @@ export class HomeFlowersPiece implements StagePiece {
     ctx.fillStyle = '#4d4d57'; ctx.fillRect(x + 60, floor - 330, 40, 330);
     ctx.beginPath(); ctx.arc(x + 80, floor - 350, 120, 0, TAU); ctx.fill();
     const up = s.phase === 'home' || s.phase === 'done' ? 1 : s.phase === 'bed' ? s.bedT / HOME.bed : 0;
-    if (up > 0) for (let k = 0; k < HOME.lights; k++) {
+    if (up > 0) for (let k = 0; k < HOME.lights - s.healed.length; k++) {
       const u = Math.max(0, Math.min(1, up * 1.7 - k * 0.1)), e = u * u * (3 - 2 * u), a = (k / HOME.lights) * TAU, tx = x + 80 + Math.cos(a) * 66, ty = floor - 350 + Math.sin(a) * 60;
       this.dot(ctx, x + (tx - x) * e + Math.sin(u * 9 + k) * 18 * (1 - e), floor - 50 + (ty - floor + 50) * e, 5 + Math.sin(t * 2 + k), 1);
     }
@@ -91,7 +108,7 @@ export class HomeFlowersPiece implements StagePiece {
     if (s.phase === 'before' || s.phase === 'done') return 330;
     if (s.phase === 'bed') return 330 - 150 * (s.bedT / HOME.bed);
     if (s.phase === 'out') return (s.awake > 0 ? 100 + 32 * (s.awake - Math.min(1, s.nod / 0.7) * 0.4) + this.flash * 40 : 44 + 56 * s.breath) * (1 - shut * 0.7);
-    return (breathOf(s, this.easy) === Infinity ? 150 : 40 + 110 * s.breath) * (1 - shut * 0.8);
+    return (40 + (s.spark ? 135 : 110) * s.breath) * (1 - shut * 0.8);
   }
   private drawDark(ctx: G, host: PieceHost) {
     const v = host.view, p = host.player, r = this.row, s = this.run, W = Math.ceil(v.w) + 4, H = Math.ceil(v.h) + 4, x0 = v.x - 2, y0 = v.y - 2;
@@ -128,13 +145,17 @@ export class HomeFlowersPiece implements StagePiece {
       ctx.strokeStyle = 'rgba(220, 230, 255, 0.85)'; ctx.lineWidth = 2; ctx.strokeRect(jx - 13, jy - 17, 26, 32); ctx.fillStyle = 'rgba(200, 215, 255, 0.16)'; ctx.fillRect(jx - 13, jy - 17, 26, 32);
       if (s.phase === 'out') for (let k = 0; k < HOME.lights; k++) { if (k < s.awake) this.dot(ctx, jx + Math.sin(host.t * 2.3 + k * 1.9) * 9, jy - 5 + Math.cos(host.t * 1.9 + k * 2.6) * 8, 2.4, 1); else { ctx.fillStyle = '#6d6a5a'; ctx.beginPath(); ctx.arc(jx - 9 + (k % 7) * 3, jy + 12, 2, 0, TAU); ctx.fill(); } }
     }
-    for (let k = 0; k < s.friends; k++) this.dot(ctx, this.flies[k].x, this.flies[k].y, 3.4, 1);
+    if (s.spark) this.dot(ctx, p.x + Math.cos(host.t * 2.2) * 34, p.y - 64 + Math.sin(host.t * 3.1) * 14, 3.6, 1);
+    if (this.down) { const u = this.down.t, e = u * u * (3 - 2 * u), fx = r.bed.x + 80, fy = r.bed.floor - 350; this.dot(ctx, fx + (this.down.x - fx) * e, fy + (this.down.y - fy) * e - Math.sin(u * Math.PI) * 60, 5, 1); }
+    // (and who sleeps there keeps his own thin line)
+    ctx.strokeStyle = 'rgba(170, 180, 230, 0.6)'; ctx.lineWidth = 2;
+    for (const q of r.asleep ?? []) if (q.x > x0 - 40 && q.x < x0 + W + 40) { ctx.beginPath(); ctx.ellipse(q.x, q.floor, HOME.back_.w / 2, HOME.back_.h, 0, Math.PI, TAU); ctx.stroke(); }
     // the next light, out of the picture: a warm breath on that edge, stronger as it comes nearer
     const n = nextLight(r, s, p.x);
     if (n && s.phase !== 'before' && s.phase !== 'bed' && s.phase !== 'done') {
       const right = n.x > x0 + W, left = n.x < x0;
       if (right || left) {
-        const far = right ? n.x - (x0 + W) : x0 - n.x, k = Math.max(0.12, 1 - far / 700), ex = right ? x0 + W : x0, ey = Math.max(y0 + 120, Math.min(y0 + H - 120, n.floor - 90)), q = ctx.createRadialGradient(ex, ey, 4, ex, ey, 90);
+        const far = right ? n.x - (x0 + W) : x0 - n.x, k = Math.max(0, 1 - far / HOME.gleam), ex = right ? x0 + W : x0, ey = Math.max(y0 + 120, Math.min(y0 + H - 120, n.floor - 90)), q = ctx.createRadialGradient(ex, ey, 4, ex, ey, 90);
         q.addColorStop(0, `rgba(255, 216, 115, ${0.75 * k})`); q.addColorStop(1, 'rgba(255, 216, 115, 0)'); ctx.fillStyle = q; ctx.fillRect(ex - 90, ey - 90, 180, 180);
       }
     }
