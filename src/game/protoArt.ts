@@ -41,6 +41,7 @@ import { DEPTH_DARK, DEPTH_STRIP, END_TURF, lipShadeRows, endPieceIn, drawEnd, d
 import { drawLipShelf } from './lipShelf.ts';
 import { GROUND_FRAMES } from './groundAtlasData.ts';
 import { canvasLost } from './canvasLost.ts';
+import { isLean } from './lean.ts'; // (ENG-LIGHT)
 import { standOff } from './restView.ts'; // (ENG-LIGHT)
 import { unwalled } from './courtWall.ts';
 import { css, hourAtPlace, hourId, hourNear, layHour, skyHour, skyHourKey, type SkyHour } from './skyHours.ts'; // (ENG-W6A)
@@ -2476,7 +2477,9 @@ function coverBuild(platforms: readonly Platform[]) {
 }
 /** (ENG-LIGHT) SOLID WATER covers as soil does: a water's painted body is drawn over the backdrop from its top to `foot`, solid (openWaterPiece.ts covers). Between two banks
  *  their soil and its water together hide all of it: a third of an upright view in World 6, drawn in full and then covered. World px, live: a tide moves its top */
-export interface WaterCover { x0: number; x1: number; top: number; foot: number }
+export interface WaterCover { x0: number; x1: number; top: number; foot: number; /** (ENG-W6LEAF) it is painted over the floors too, not only over the backdrop (7-8's tower draws its own): a water never says so, floors stand in front of it */ floors?: true }
+/** (ENG-W6LEAF) does one thing painted over the floors hide the whole view: then no ground and no ledge is painted under it for nobody */
+export const hidesFloors = (covers: readonly WaterCover[], x: number, y: number, w: number, h: number): boolean => covers.some((q) => q.floors === true && q.top <= y && q.foot >= y + h && q.x0 <= x && q.x1 >= x + w);
 /** how far down the view, x0..x1, soil and water together hide everything: soil spans in threes (x0, x1, top), `n` of them; Infinity: somewhere they do not */
 export function coverLow(soil: ArrayLike<number>, n: number, gone: (i: number) => boolean, water: readonly WaterCover[], x0: number, x1: number, y1: number): number {
   const at = (x: number): number => {
@@ -2750,6 +2753,8 @@ const CHUNK_BYTES = 40 * 1024 * 1024;
 const CHUNK_BUDGET = 3;
 /** how many squares past each edge of the view are painted ahead of it with the budget left over (drawGroundChunks: the ring) */
 const CHUNK_RING = 1;
+/** a view is held once it has stood quite still for this many frames (a level drawn lean) */
+const HELD = 4;
 interface GroundChunks {
   key: string;
   plats: Platform[];
@@ -2764,6 +2769,8 @@ interface GroundChunks {
   /** the scale and view height the last frame was drawn at: squares of another are painted again only once the zoom holds */
   last: number;
   lastDv: number;
+  /** for how many frames both have been the very same (a level drawn lean) */
+  still?: number;
   /** the ring of squares painted ahead of the view: what it was last looked at for, and whether it was whole then */
   ring: { cx0: number; cx1: number; cy0: number; cy1: number; epoch: number; scale: number; dv: number; whole: boolean; pace: RingPace };
 }
@@ -2863,7 +2870,11 @@ function drawGroundChunks(ctx: CanvasRenderingContext2D, platforms: Platform[], 
     chunks = { key, plats: platforms, tiles: new Map(), order: [], epoch: new Map(), at: new Map(), dv: new Map(), last: paintAt, lastDv: dvNow, ring: { cx0: NaN, cx1: NaN, cy0: NaN, cy1: NaN, epoch: -1, scale: 0, dv: NaN, whole: false, pace: { x0: view.x0, y0: view.y0, x1: view.x1, y1: view.y1, fast: 0, settled: false } } };
   }
   const c = chunks;
-  const held = Math.abs(paintAt - c.last) <= 1e-4 * paintAt && dvNow === c.lastDv;
+  // (drawn lean, lean.ts: held is HELD, some frames at the very same scale. A view eases to its end by less each frame, and long before it is there it moved less than a ten-thousandth a
+  //  frame: 7-4's was taken for held 6 frames too soon, every square in sight painted, and all of them again when it was there: 20 frames of 55 ms)
+  const lean = isLean();
+  c.still = Math.abs(paintAt - c.last) <= 1e-7 * paintAt && dvNow === c.lastDv ? (c.still ?? 0) + 1 : 0;
+  const held = lean ? c.still >= HELD : Math.abs(paintAt - c.last) <= 1e-4 * paintAt && dvNow === c.lastDv;
   c.last = paintAt;
   c.lastDv = dvNow;
   const cx0 = Math.floor(view.x0 / CHUNK), cx1 = Math.floor(view.x1 / CHUNK);
@@ -2891,7 +2902,7 @@ function drawGroundChunks(ctx: CanvasRenderingContext2D, platforms: Platform[], 
       c.at.set(k, paintAt);
       c.dv.set(k, dvNow);
     }
-  let left = sheetsSince(c, stale, Math.max(0, Math.min(CHUNK_BUDGET, budget)), (cx, cy) => (c.dv.set(cx + ',' + cy, dvNow), square(cx, cy)), paintAt);
+  let left = sheetsSince(c, stale, Math.max(0, Math.min(lean ? 1 : CHUNK_BUDGET, budget)), (cx, cy) => (c.dv.set(cx + ',' + cy, dvNow), square(cx, cy)), paintAt);
   // (the oldest squares out of view go once too many are kept)
   const side = Math.ceil((CHUNK + 2 * CHUNK_PAD) * paintAt);
   const keep = Math.max(8, Math.floor(CHUNK_BYTES / (side * side * 4)));
@@ -2989,6 +3000,10 @@ function drawGroundChunks(ctx: CanvasRenderingContext2D, platforms: Platform[], 
     else drawGround(ctx, platforms, banks, view);
     ctx.restore();
   }
+  // (drawn lean: a square lands between two px of the screen, and is drawn a little smaller or larger while the view moves, so it went through the finest filter: plain, no eye tells
+  //  the two apart, 3 to 6 ms of 7-4's tower)
+  const fine = ctx.imageSmoothingQuality;
+  if (lean) ctx.imageSmoothingQuality = 'low';
   for (let cy = cy0; cy <= cy1; cy++)
     for (let cx = cx0; cx <= cx1; cx++) {
       const k = cx + ',' + cy;
@@ -3003,6 +3018,7 @@ function drawGroundChunks(ctx: CanvasRenderingContext2D, platforms: Platform[], 
       // (one that is mostly air, only where its paint is: ENG-W6LEAF)
       stampParts(ctx, cv, squareParts.get(cv), m, CHUNK_PAD * s, CHUNK_PAD * s, CHUNK * s, CHUNK * s, cx * CHUNK, cy * CHUNK, CHUNK, CHUNK);
     }
+  ctx.imageSmoothingQuality = fine;
   return true;
 }
 

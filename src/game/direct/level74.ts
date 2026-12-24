@@ -26,6 +26,8 @@ export const HOUSE_74 = {
    *  nothing of mine within 590 px of its middle between floor and edge) */
   deep: 1420, edge: 1040, gap: 60, side: 600, home: 330,
 } as const;
+/** so far from a floor's middle hangs the vine under its open end (px): the first one clear of the loose stones that stop that end till a head pushes them out (ENG-W6A, 12-24: it hung in them) */
+export const vineAt = (k: number): number => HOUSE_74.vine + (k ? 0 : HEAD.plug.wide - 8);
 /** ONE FLOOR of the ride: its open side, a bar over the way there (px along it), its speed from here on. Or A LANDING, both ends shut: its two beds (the round head's, the three-cornered one's)
  *  and the hole between, `rest`, px from where they come down, `d` the side the floor above opens to; `eyes`: the face, both at the same time */
 export interface Storey74 { way?: 1 | -1; bar?: number; roll?: number; /** its closed end stands so near (px; unset HEAD.shut) */ shut?: number; land?: { round: number; cornered: number; rest: number; eyes?: true } }
@@ -85,7 +87,7 @@ export function level74Layout(s: Setting, ride0 = false): DirectLayout {
     // (the first floor's walls go up past the ledge he comes from; where the next floor turns, its closed wall is this storey's outer one as well, in one piece: ENG-W6BASKET's rule, as at a landing)
     const next = STOREYS_74[k + 1], over = k ? room : room + 400, turned = k > 0 && STOREYS_74[k - 1].way === -w;
     wall(x - w * closed, -w, y, turned ? room + FLOORS + (k === 1 ? 400 : 0) : over); if (!next.land && next.way === w) wall(x + w * H.outer, w, y, over);
-    vines.push({ x: x + w * H.vine, top: y - H.over, bottom: y + FLOORS - 8, from: k, ...(STOREYS_74[k + 1].land ? { straight: true as const } : {}) });
+    vines.push({ x: x + w * vineAt(k), top: y - H.over, bottom: y + FLOORS - 8, from: k, ...(STOREYS_74[k + 1].land ? { straight: true as const } : {}) });
     x += w * STEP;
   });
   // THE BOTTOM: under the last landing's hole, high and empty for the two bodies; the broken edge over it runs right to the door, right of all the ride (the engine ends the run for whoever
@@ -94,6 +96,11 @@ export function level74Layout(s: Setting, ride0 = false): DirectLayout {
   floors.push(stone(M - H.side, M + H.side, foot, 300), stone(M - H.side, M - H.side - H.wall, last.y + slab, foot - last.y - slab), stone(M + H.gap, right + 500, lip, 60), stone(M + H.side, M + H.side + H.wall, lip + 60, foot - lip - 60));
   // (the ledge under the chute's mouth: his flag after the slide; one step on and he is over the head)
   floors.push(stone(H.x - H.closed, H.x - 62, H.y - H.ledge, 26));
+  // (EVERY WALL ONE PIECE: a storey's wall stood on the next one's, and the seam between them read as a ledge 30 px wide in the middle of the stone: the level check named seven, ENG-W6A)
+  for (let i = 0; i < floors.length; i++) for (let j = floors.length - 1; j > i; j--) {
+    const a = floors[i], b = floors[j], end = (q: Floor) => q.y + q.thin!; if (a.x0 !== b.x0 || a.x1 !== b.x1 || a.x1 - a.x0 !== H.wall || Math.max(a.y, b.y) > Math.min(end(a), end(b))) continue;
+    floors[i] = stone(a.x0, a.x1, Math.min(a.y, b.y), Math.max(end(a), end(b)) - Math.min(a.y, b.y)); floors.splice(j, 1); j = floors.length;
+  }
   const width = right + 500, height = foot + 300;
   // (petals: one under each bar, in the gap he ducks through; one in each fall, where the way goes down)
   const petals = all.flatMap((f) => !f.way ? [] : [...(f.bar ? [{ x: f.x + f.way * f.bar, floor: f.y - 2 * HEAD.r + 7, n: 1 }] : []), { x: f.x + f.way * (STEP - 6), floor: f.y + 60, n: 1 }]);
@@ -110,10 +117,13 @@ export function level74Layout(s: Setting, ride0 = false): DirectLayout {
   const G = 580, S = { x0: 3300, x1: 3700, y: G }, block = (x0: number, x1: number, up: number) => stone(x0, x1, G - up, 90 + up), hop = [990, 1895, 2680];
   const hall: Omit<Beat, 'name' | 'x0' | 'x1'> = {
     floors: [block(0, 900, 0), block(900, 1080, 70), block(1080, 1800, 0), block(1800, 1990, 90), block(1990, 2600, 0), block(2600, 2760, 70), block(2760, S.x0, 0), block(S.x1, S.x1 + 400, 0)],
-    petals: [...[400, 480, 560, 640, 720].map((px) => ({ x: px, floor: G, n: 1 })), ...hop.map((px) => ({ x: px, floor: G - 130, n: 1 }))],
+    petals: [...[400, 480, 560].map((px) => ({ x: px, floor: G, n: 1 })), ...hop.map((px) => ({ x: px, floor: G - 130, n: 1 }))],
+    // (one at the hall's end, before the floor that breaks: from the start to the slide's first flag were 32 s, and 30 are the most a lost life may cost: the lead, 12-24)
+    // (820 px before the floor that breaks: no two flags, nor the start and the first, stand 2,300 apart, and 24 s from here to the slide's own first one)
+    flags: [{ x: S.x0 - 820, floor: G }],
     slide: { cuts: CUTS_74, breaks: S, out: { x: H.x - H.closed, y: H.y - 400 }, flag: { x: H.x - H.closed + 42, floor: H.y - H.ledge } },
   };
   return { width, height, spawn: ride0 ? { x: H.x - 230, floor: H.y - H.ledge } : { x: 220, floor: G }, exit: { x: right, floor: lip }, gray: true,
     // (it rains over the court while he is in the halls; as his head comes over the broken edge the rain stops and it is noon, for good: the lead, 12-24)
-    hourOut: { set: 'w7noon', over: lip + 90, from: last.y + slab, to: lip - 20 }, beats: [{ name: 'the hall and his slide', x0: 0, x1: START_74, ...hall }, { name: 'the ride and the way up', x0: START_74, x1: width, ...ride }] };
+    hourOut: { set: 'w7noon', over: lip + 90, from: last.y + slab, to: lip - 20 }, lean: true, /* (his way winds: by x the flag on floor 17 lies left of the one on 13, and by height the hall's is no further than the start) */ flagsMet: true, beats: [{ name: 'the hall and his slide', x0: 0, x1: START_74, ...hall }, { name: 'the ride and the way up', x0: START_74, x1: width, ...ride }] };
 }

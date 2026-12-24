@@ -107,3 +107,12 @@ export function hallRests(stage: { golemHalls?: HallLaid[]; golemBrow?: BrowLaid
   if (!halls?.length) return null;
   return [{ x: stage.spawnX, y: stage.spawnY }, ...halls.slice(1).map((n) => ({ x: n.x + comesInAt(n), y: n.y + n.in[1] * HALL.floor })), ...(b ? [{ x: b.x + COMES_IN, y: b.y }] : [])];
 }
+
+/**
+ * THE DOORS HE GOES THROUGH: from the door out of each hall to where he stands in the next one (px in the level), the last to the ledge before the great face. What lies between is wall: he never runs it,
+ * and whoever measures his way in px (petals, flags) leaves it out. Empty: a stage without halls
+ */
+export function hallDoorsThrough(stage: { golemHalls?: HallLaid[]; golemBrow?: BrowLaid }): Array<{ from: number; to: number }> {
+  const halls = stage.golemHalls ?? [], b = stage.golemBrow;
+  return halls.flatMap((h, i) => { const n = halls[i + 1], from = h.x + (h.out[0] < 0 ? 0 : wide(h)); return n ? [{ from, to: n.x + comesInAt(n) }] : b ? [{ from, to: b.x + COMES_IN }] : []; });
+}

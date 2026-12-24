@@ -304,3 +304,26 @@ He sees a strip of ribbon carved in the picture, bottom left, under the cat that
 - 74 other checks (every hand-laid level in the registry and 7-4, both settings) say the same, word for word, with the views and without.
 - Left red, not mine: 7-8 lays no find; 7-4 has seven walk-under slots in this check.
 - CHECKED: types, generality, dugView 4 of 4, finds.test and findsPlaced.test with 7-6 in its place (only 7-8 red), the shipping build and chunkcheck.
+
+## The friend's hole has a roof, and the carved ribbon is blue (the lead's yes and READ-1's look, 12-24)
+
+- **READ-1, cold, on one still:** the carved ribbon was the LAST thing they saw, yellow, "a ribbon, a banana skin or a little pair of trousers", and the blue one in the hall was "another one". Now it is carved in the same blue, with a faint light that comes and goes, and dug up it goes up over his head for 1.6 s. **Nobody cold has seen the new one yet.** READ-1 would not go for it on a first play: it lies away from the goal, and that is meant.
+- **Beat 7:** a low roof (115 over the road) and a wider hole (433; before, 248): a `step` of floor, then the hand. The roof alone was not enough: under the lowest one a well-timed double jump still got over. Now 0 of 2,475 timings on each setting, by the phone's own touch; a smaller set of them is in directLevel76.test.ts.
+- Whoever goes back over the edge while the hand is up does not get under it, and loses nothing as it comes down (tested).
+- The level check reads no low roof, so it does not know that the friend must be met; the level's own test does.
+- By finger, real app, both ways up: child Normal seed 2 (216 / 197 s, slow machine) and ordinary Easy seed 1 (147 / 154 s): ribbon fetched, through the hand, at the door, no heart lost, no page error.
+- Pictures: `second-dig.jpg`, `ribbon-and-roof.jpg` (they replace ribbon-in-the-rock.jpg).
+
+## Flags in 7-6 (ENG-W6A in the lead's name, 12-24)
+
+- **For the lead to say yes to: the flag test counts a hall he digs differently now.** A hall is 2,880 px wide and stands whole till he has dug it, so no flag can stand in it, and the rule is under 2,300 px along x. In levels.test.ts `flagGaps` leaves out the hall's own width, of one hall between two flags and no more; two halls in one gap, or too much road beside one, stay red (planted). The reason it may: nothing in a hall costs him anything. Proof in directLevel76.test.ts: a minute of wild thumbs in each of the three halls, dug by three hands, both settings, 18 halls: no heart, no fall out of it.
+- New flags: where the second hall ends, where the third ends, and before beat 5 (its drop is the first that costs). Where the first hall ends the second's own flag stands, 210 px on. Seven in all.
+- Put back past the halls they are as he dug them; only a crust that went under him is whole again (tested: a life lost in beat 5).
+- With 7-6 in its real place the flag test is green. levels.test.ts is red for 7-8 (its exit, on this older base) and for a missing seed row for 7-6, which ENG-W6A's registration brings or not.
+- By finger, real app, both ways up: ordinary Normal seed 2 142 / 140 s, child Easy seed 3 164 / 256 s; no heart lost, no page error.
+
+### The flag test, as the lead ruled it (12-24)
+
+**What I first gave as the proof was weak.** The "minute of wild thumbs in 18 halls" ran from the sill, and the thumbs ran about on the hall's roof: in the run I looked into he was never lower than one row in 20 s. My planted hurt in the second row did not go red, and that is how I found it (eab8f5ca4 was pushed with that test red). Now he is set down on EVERY floor of the hall he dug, and goes wild from each.
+
+A hall's width is left out of a gap only when (a) nothing in it can cost him: `direct/hallCosts.ts` digs every hall of every stage in the list, two hands, both settings, and lets his thumb go wild for 3 s from every floor in it, in levels.test.ts itself; (b) a flag stands within 300 px past its way out; (c) it is the only hall in the gap. Planted red: something that hurts from the second row down, or in one single square of the lowest row; its foot gone; something that puts him back; no flag past it; two halls in one gap. directLevel76.test.ts keeps the long run, 10 s from every floor, three hands: no heart, no fall out of it, no set-back. On this branch no hall is in the list, for 7-6 is registered in ENG-W6A's tree; I put it in its place for the run and took it out again.

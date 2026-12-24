@@ -72,6 +72,8 @@ export const HARD = FLIGHTS.findIndex((f) => f.storey === 8), ROOM = FLIGHTS.fin
 export const ALBUM = { flight: ROOM, shelf: [0, 50] as Span, up: 150, u: 24 } as const;
 /** his friend's last floor behind the last window */
 export const SHAFT = footOf(HARD) + TOWER78.his;
+/** what Pokey says, at the foot */
+export const LINE_78 = "You take that side. I'll knock.";
 /** a stretch of the picture, on the side a flight is on */
 const sided = (inside: boolean | undefined, a: Span): Span => (inside ? [640 - a[1], 640 - a[0]] : a);
 
@@ -114,6 +116,8 @@ export function towerRow(s: Setting): WaysRow {
       ...CROSSINGS.map(window),
     ],
     rests: [CROSSINGS[0], ROOM, HARD].map((i) => ({ floor: y(footOf(i)), at: CROSSINGS.includes(i) ? `through ${i}` : `s${i - 1}` })),
+    // (one thing to see in storeys 3, 4, 5 and 7, clear of every floor, stone, spot and face; ENG-W6LEAF, the lead's yes 12-24)
+    sights: [{ what: 'flag', x: x(-14), y: y(footOf(2) + 490), dir: -1 }, (n ? { what: 'flag', x: x(0), y: y(footOf(4) + 204), dir: 1 } : { what: 'flag', x: x(-14), y: y(footOf(4) + 204), dir: -1 }), { what: 'nest', x: x(541), y: y(footOf(4) + 300) }, { what: 'crack', x: x(592), y: y(footOf(6) + 262) }, { what: 'marks', x: x(432), y: y(footOf(11) + 192) }],
     winds, cracks, dark: { x0: x(340), x1: x(640), y0: y(footOf(HARD)), y1: y(footOf(CROSSINGS[0])) },
   };
 }
@@ -131,7 +135,7 @@ export function layout78(s: Setting): DirectLayout {
   const his = stands().filter((q) => q.h && !q.through).flatMap((q) => { const l = LIFTS[q.kind], shut = under.includes(q.id); return q.kind === 'outside' ? [ledge([0, shut ? 300 : l.x0], q.h)] : shut ? [ledge([340, 640], q.h)] : [ledge([340, l.x0], q.h), ledge([l.x1, 640], q.h)]; });
   const heights = CROSSINGS.map(footOf);
   return {
-    width: TOWER78.width, height: TOWER78.foot + 340, spawn: { x: x(-300), floor: y(0) }, exit: { x: x(588), floor: y(TOP) }, gray: true, endsSelf: true,
+    width: TOWER78.width, height: TOWER78.foot + 340, spawn: { x: x(-300), floor: y(0) }, exit: { x: x(588), floor: y(TOP) }, endsSelf: true,
     beats: [{
       name: 'you go one way, he goes the other', x0: 0, x1: TOWER78.width,
       floors: [
@@ -147,6 +151,8 @@ export function layout78(s: Setting): DirectLayout {
         // (whoever goes through a window before he has called his friend up to it comes down where his friend is: a step back up)
         ...CROSSINGS.map((i) => ledge(FLIGHTS[i].inside ? [575, 630] : [90, 160], footOf(i) - 80)),
       ],
+      // (the one line of the whole level: his friend is in at his own door, thanked in 7-5 or knocked awake; SCOUT-W7, the lead's yes 12-24. After it nobody speaks, and nothing at all at the top)
+      says: [{ x: 0, text: LINE_78, story: 'Pokey', on: 'ways:tower:there:door' }],
       flags: [{ x: x(-240), floor: y(0) }, { x: x(540), floor: y(heights[0]) }, { x: x(482), floor: y(footOf(ROOM)) }, { x: x(60), floor: y(footOf(HARD)) }],
       missFloors: [{ x0: x(0), x1: x(300), y: y(footOf(HARD)), from: 120, heart: { x: x(170), every: 2 } }], hearts: [{ x: x(170), floor: y(footOf(HARD)) }],
       finds: [{ id: 'w7_book', x: x(640 - ALBUM.u), floor: y(footOf(ALBUM.flight) + ALBUM.up) }],
