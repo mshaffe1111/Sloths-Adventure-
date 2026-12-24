@@ -62,7 +62,7 @@ export class CopyHandPiece implements StagePiece {
     this.jolt = Math.max(0, this.jolt - dt * 22);
     this.oof = Math.max(0, this.oof - dt);
     // (the giant's belly, on the side Pokey is not: he would stand before it)
-    { const { k, lift } = CopyHandPiece.size(host), R = this.row, mid = (R.x0 + R.x1) / 2; it.belly.y = R.floor - 92 * k - lift * 0.45; if (it.hand.act !== 'scratch') it.belly.x = mid + (p.x < mid ? 1 : -1) * 78; }
+    { const { k, lift } = this.sized(host), R = this.row, mid = (R.x0 + R.x1) / 2; it.belly.y = R.floor - 92 * k - lift * 0.45; if (it.hand.act !== 'scratch') it.belly.x = mid + (p.x < mid ? 1 : -1) * 78; }
     for (const e of ev) {
       if (e.what === 'itches') { askIdle('belly-scratch', host.t); this.told.push({ t: it.t, what: 'he scratches' }); continue; }
       if (e.what === 'scratches') { sound.playCrumble(); this.told.push({ t: it.t, what: 'the hand scratches' }); continue; }
@@ -141,7 +141,7 @@ export class CopyHandPiece implements StagePiece {
     ctx.save();
     ctx.translate(mid + Math.sin(t * 90) * this.jolt * 0.5, F + Math.cos(t * 70) * this.jolt * 0.4);
     // (as big as the view has room for: upright he goes up and up)
-    const { k: big, lift } = CopyHandPiece.size(host), aside = this.aside(host);
+    const { k: big, lift } = this.sized(host), aside = this.aside(host);
     const round = (x: number, y: number, ww: number, hh: number, r: number, f: string, o?: string) => { ctx.fillStyle = f; ctx.beginPath(); ctx.roundRect(x, y, ww, hh, r); ctx.fill(); if (o) { ctx.strokeStyle = o; ctx.lineWidth = 2; ctx.stroke(); } };
     round(-200 * big, -180 * big - lift, 400 * big, 180 * big + lift, 50, C.far, C.ink);
     ctx.translate(-aside, -lift); ctx.scale(big, big);
@@ -180,11 +180,13 @@ export class CopyHandPiece implements StagePiece {
   }
   /** how much bigger than in a sideways view he is, how much higher his head, and how far it is to the left (px): the hand going up the vine has the wall behind it, not his face (the lead, 12-23) */
   /** how far to the side he sits (px): a piece laid over this one may have him sit elsewhere (DIRECT-65's round 3) */
-  protected aside(host: PieceHost): number { return CopyHandPiece.size(host).aside; }
+  protected aside(host: PieceHost): number { return this.sized(host).aside; }
+  /** (and how big he is, and how high: DIRECT-65, where the view stands over the buttons) */
+  protected sized(host: PieceHost) { return CopyHandPiece.size(host); }
   static size(host: PieceHost) { const k = Math.max(0, Math.min(1, (host.view.h - 560) / 400)); return { k: 1 + 0.4 * k, lift: 200 * k, aside: 80 * (1 - k) }; }
   /** his arm, from the shoulder on the hand's side */
   private drawArm(ctx: CanvasRenderingContext2D, host: PieceHost) {
-    const it = this.it, H = it.hand, R = this.row, F = R.floor, mid = (R.x0 + R.x1) / 2, a = H.x, b = H.y - H.up, l = a < mid ? -1 : 1, { k, lift } = CopyHandPiece.size(host), sh = [mid + l * 190, F - 158 * k - lift * 0.6 + (b - F) * 0.2] as const;
+    const it = this.it, H = it.hand, R = this.row, F = R.floor, mid = (R.x0 + R.x1) / 2, a = H.x, b = H.y - H.up, l = a < mid ? -1 : 1, { k, lift } = this.sized(host), sh = [mid + l * 190, F - 158 * k - lift * 0.6 + (b - F) * 0.2] as const;
     const { line, both } = pens(ctx);
     if (it.awake <= 0) { both([[a + 34, b - 16], [a + 104, b - 40], sh], 34, C.arm); return; }
     // (turning over and up: it comes up out of that)
