@@ -1,5 +1,5 @@
 # 7-4's two heads and their bodies (ART-W6, Wed 12-23)
-`twoHeadsArt.ts` draws, `../w7-paint/heads.webp` + `heads.json` (about 310 KB) are its parts, made from the wall's own stone (`../w7-paint/heads.py`). $0. Look: `at-game-size.jpg`, `states.jpg`, `rolling.jpg`.
+`twoHeadsArt.ts` draws, `../w7-paint/heads.webp` + `heads.json` (357 KB) are its parts, made from the wall's own stone (`../w7-paint/heads.py`). $0. Look: `story-upright.jpg`, `story-sideways.jpg` (the whole of 7-4's end in ENG-STEPFOOT's toy, in World 7's own look), `states.jpg`, `rolling.jpg`.
 **Who is who:** 0 the ROUND one, 1 the THREE-CORNERED one. Told apart by shape; the hollow between a body's shoulders has the shape of its own head.
 
 ## The heads (headArt.ts, headPiece.ts)
@@ -8,11 +8,15 @@
 - New: `sorry` 0..1 after a bump; `glad` 0..1 once it has its body; `tilt` (rad), asleep against its friend.
 - It lies best on a flat side: `turn` 0 (it starts there). In its body it lies with a corner down: `SEAT[1]`, 60 degrees. Bring the turn there as it rolls up the arm.
 
-## The bodies
-- `drawKeeper(g, kind, x, y, { up, hands, t }, (hx, hy, turn) => drawRoller(g, kind, hx, hy, turn, state))`; (x, y) the floor under its middle; without the last part it has no head yet.
-- `up` 0 sits, 1 stands. The rim of its shoulders is 228 over the floor sitting, 328 standing; the top of its head 326 to 340 and 426 to 440.
-- `hands: [left, right]`, each `{ x, y }`: the middle of a palm's flat top, 84 wide, to stand on. `null`: that hand lies on its knee. `keeperHand(...)` gives the way from the knee to a place.
-- **How far a palm can go:** 194 px from its shoulder (`keeperAt(...).shoulder(d)`, `.far`; the wrist is 32 under the palm). So over the floor: sitting from about 50, standing up to about 535, and that only straight over the shoulder.
-- Call `warmTwoHeads()` as the level loads, after the picture is in (`paintParts`).
+## The bodies: `twoBodiesArt.ts`, in place of the gray one (ENG-STEPFOOT, `t-eng-stepfoot`)
+It has the same two calls (`drawTwo`, `drawHomeHead`) with the same arguments; `twoBodies.ts`, the piece and the level stay as they are. **To put it in:**
+1. `twoBodiesArt.ts` and `twoHeadsArt.ts` into `src/game/` (in `twoHeadsArt.ts` the two imports of `../w7-greatbird/greatStoneBirdArt.ts` become `./greatStoneBirdArt.ts`: ENG-W6LEAF's file, with `canvasLost`).
+2. `heads.webp` + `heads.json` into `src/assets/w7/`, loaded as `stonePaint.ts` loads the faces (**both pictures must be in one `paintParts` table**: its `paintParts(p)` replaces the last one. Let it add to it, as mine does).
+3. `warmTwo()` once the picture is in, under the title card. The pictures' rows in the inventory.
 
-**Not checked:** frame time, drawcheck, no tests; the bodies have been seen in put-together stills only, never moving; the head's way up the arm is not drawn or tried.
+What is new since the first bodies: a palm has a thumb, curling fingers and a wrist; a hand can lie on the floor palm up (`lay`), be held up (`palm`), shut round the vine (`fist`), or rest on a knee or on a friend (`knee`).
+Arms are round and lap at shoulder, elbow and wrist. The red one's shoulders are round. The belly hangs over the legs as they stand. Glad for 1.4 s as it wakes in its body.
+**The vine** is World 7's own painted liana turned green (`../w7-paint/vine.py`): it curls, comes down with its leaves on it, and tapers over the ledge. World 7 has no green climbing vine of its own; `drawVineRun` lays it along any way.
+
+**Tried:** in the toy (`t-eng-stepfoot` 5b528775b), upright and sideways, from the empty bodies to asleep, 0 page errors; `twoBodies.test.ts` 16 of 16 with it. A frame is 63 to 108 `drawImage` calls (about 45 of them the curl of the vine), 0.3 to 0.4 ms on the machine here, which is no phone.
+**Not checked:** frame time on a phone, drawcheck, the real 7-4 (it does not exist yet); motion judged from stills.

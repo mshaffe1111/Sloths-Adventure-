@@ -12,7 +12,8 @@ await p.evaluate(() => { const g = document.getElementById('c').getContext('2d')
   const floor = (x, w) => { g.fillStyle = '#6a6358'; g.fillRect(x, 1480, w, 6); }, keep = (k, x, s, h) => B.drawKeeper(g, k, x, 1480, s, h && ((hx, hy, turn) => B.drawRoller(g, k, hx, hy, turn, h)));
   const pair = (t, x, a, b) => { say(t, x - 60, 880); floor(x - 140, 580); keep(0, x, ...a); keep(1, x + 300, ...b); };
   pair('they wait', 170, [{}], [{}]); pair('click: the round one; the other tries again', 780, [{}, { open: [1, 1], glad: 1 }], [{}, { open: [1, 1], sorry: 1 }]);
-  { const h = (y) => ({ x: 1590, y: 1480 - y }); pair('they stand up; four hands, one after the other', 1430, [{ up: 1, hands: [null, { x: 1560, y: 1310 }] }, { open: [1, 1], look: 1 }], [{ up: 1, hands: [{ x: 1625, y: 1180 }, null] }, { open: [1, 1], look: -1 }]); }
-  pair('the last one, high over both heads', 2060, [{ up: 1, hands: [null, { x: 2190, y: 960 }] }, { open: [1, 1], look: 1 }], [{ up: 1, hands: [{ x: 2290, y: 1100 }, null] }, { glad: 1 }]);
-  say('asleep again, side by side', 2560, 880); floor(2520, 470); keep(0, 2650, {}, { tilt: 0.14, glad: 0 }); keep(1, 2870, {}, { tilt: -0.14 }); });
+  pair('1: its palm, low, while it sits', 1430, [{ hands: [null, { x: 1590, y: 1464 }] }, { open: [1, 1], look: 1 }], [{ up: 0.5 }, { open: [1, 1], look: -1 }]);
+  { g.strokeStyle = '#3d5a24'; g.lineWidth = 13; g.beginPath(); g.moveTo(2230, 700); g.quadraticCurveTo(2236, 860, 2222, 1080); g.stroke(); g.strokeStyle = '#6d8f3a'; g.lineWidth = 8; g.stroke(); }
+  pair('2: the vine between two fists; the other palm', 2060, [{ up: 1, hands: [null, { x: 2228, y: 1030, fist: true }] }, { open: [1, 1], look: 1 }], [{ up: 1, hands: [{ x: 2232, y: 960, fist: true }, { x: 2510, y: 1200 }] }, { glad: 1 }]);
+  say('asleep again', 2690, 880); floor(2590, 410); keep(0, 2700, {}, { tilt: 0.14, glad: 0 }); keep(1, 2900, {}, { tilt: -0.14 }); });
 await p.screenshot({ path: process.argv[2] }); await b.close();
