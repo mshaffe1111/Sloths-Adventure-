@@ -47,7 +47,6 @@ export class MonarchPiece implements StagePiece {
   private say(text: string, secs: number) { this.word = { text, left: secs, t: 0 }; }
   step(dt: number, host: PieceHost) {
     const m = this.m, p = host.player, G = host.glass?.(), thumb = !!G?.on;
-    this.hurt = null;
     if (!this.told.whisper && (this.age += dt) > 0.7) { this.told.whisper = true; this.say(DOT_SAYS.whisper, 3.4); host.flagAt?.(this.row.start, this.row.floor); }
     if (this.word) { this.word.t += dt; if ((this.word.left -= dt) <= 0) this.word = null; }
     for (const e of m.step(dt, { x: p.x, y: p.y, grounded: p.grounded }, thumb, p.facing as 1 | -1)) this.does(e, host);
@@ -83,10 +82,14 @@ export class MonarchPiece implements StagePiece {
     else if (e === 'page') this.sheets.push({ x: m.x + 20, y: m.y + 90, p: m.pages });
   }
   holdsHim() { return this.m.has || this.fresh.holds(); }
-  hurts() { return this.hurt; }
+  /** (asked before the pieces step: the heart goes first, and only then is he carried, or the last one costs him nothing) */
+  hurts() { const h = this.hurt; this.hurt = null; return h; }
+  /** nobody strikes anybody here: a tap is nothing, and a thumb that rests on the glass only keeps his eyes open (ENG-W6BASKET's hook) */
+  takesTap() {}
   places(host: PieceHost): boolean {
     const m = this.m, p = host.player;
     if (m.mode === 'carries') {
+      if (this.hurt) return false;
       const u = Math.min(1, m.t / MONARCH.carries), e = u * u * (3 - 2 * u), R = this.row;
       Object.assign(p, { x: this.swung.x + (R.start - this.swung.x) * e, y: this.swung.y + (R.floor - this.swung.y) * e - 120 * Math.sin(Math.PI * u), vx: 0, vy: 0, grounded: true });
       m.x = p.x; m.y = p.y - 88;
