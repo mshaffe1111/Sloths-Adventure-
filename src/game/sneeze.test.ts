@@ -6,7 +6,7 @@ import { chairToy } from './direct/chairsToy.ts';
 import { SNEEZE_ROW as T, SNEEZE_TOY, sneezePlaces, sneezeToyLayout } from './direct/sneezeHarness.ts';
 import { layDirect } from './direct/lay.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
-import { NOSE, newNoseRun, noseFaults, noseLook, stepNose, type NoseRow } from './sneeze.ts';
+import { NOSE, coldNow, newNoseRun, noseFaults, noseLook, stepNose, type NoseRow } from './sneeze.ts';
 import { setBreath } from './faceStone.ts';
 import { SneezePiece } from './pieces/sneezePiece.ts';
 import type { Setting } from './direct/lay.ts';
@@ -108,4 +108,18 @@ test('the petals on a face are drawn over it again, each on its own face: the en
   const rows = [{ x: 1000, y: 800, rise: 420, id: 1 }, { x: 1500, y: 800, rise: 420, id: 2, small: 0.72 }] as never;
   const on = at(960, 780), high = at(1000, 640), piece = new SneezePiece(rows, [on, high, at(1000, 560), at(1200, 780), at(1500, 780), at(1640, 780), at(1000, 700, { arc: true }), at(1000, 710, { type: 'heart' })]);
   assert.deepEqual(piece.petals.map((q) => q.map((c) => [c.x, c.y])), [[[960, 780], [1000, 640]], [[1500, 780]]]);
+});
+
+test('it feels better: its relieved face stands as the last of the water falls and a second longer, whether he was on it or not; then its cold runs down again, slowly; trodden on, it is over at once', () => {
+  for (const on of [true, false]) {
+    const r = newNoseRun(), dt = 1 / 30; assert.deepEqual([noseLook(r).relief, coldNow(r) > 0.6], [0, true]);
+    stepNose(r, dt, true, 2);
+    while (r.phase === 'breath') { assert.equal(noseLook(r).relief, 0); stepNose(r, dt, on, 2); }
+    assert.deepEqual([coldNow(r), noseLook(r).relief], [0, 0]);
+    let glad = 0, was = 0;
+    for (let k = 0; k < 120; k++) { stepNose(r, dt, false, 2); if (noseLook(r).relief) { glad += dt; assert.equal(coldNow(r), 0); } const c = coldNow(r); assert.ok(c - was < 0.06, 'it does not jump out'); was = c; }
+    assert.ok(glad > NOSE.glad + 0.15 && glad < NOSE.glad + 0.4, `relieved ${glad.toFixed(2)} s`); assert.ok(was > 0.6);
+  }
+  const r = newNoseRun(); stepNose(r, 1 / 30, true, 2); while (r.phase !== 'puff') stepNose(r, 1 / 30, true, 2); while (r.phase === 'puff') stepNose(r, 1 / 30, false, 2);
+  assert.equal(noseLook(r).relief, 1); stepNose(r, 1 / 30, true, 2); assert.deepEqual([r.phase, noseLook(r).relief, noseLook(r).open], ['breath', 0, 1]);
 });

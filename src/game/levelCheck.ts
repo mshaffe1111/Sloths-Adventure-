@@ -13,6 +13,7 @@ import { asLaid, isDeck, swimView } from './openWater.ts'; // (ENG-SWIM)
 import { clawLinks, lianaRoots } from './clawReach.ts'; // (ENG-W6CLAW)
 import { neighbourView } from './neighbours.ts'; // (ENG-W6HERD)
 import { driftView } from './basketRow.ts'; // (ENG-W6BASKET)
+import { chairView } from './chairWall.ts'; // (ENG-W6LIGHTS)
 import { spireKindFaults } from './spire/spireKinds.ts';
 import { spireDoorFaults } from './spire/spireDoor.ts';
 import { netJoins, netsHeld, netTouches } from './net.ts';
@@ -806,6 +807,7 @@ export function validateStage(stage: GeneratedStage, opts: CheckOptions = {}): C
   stage = asIfThere(stage);
   stage = climbView(stage); // (ENG-W6LEAF: the stones that climb with him, and the noses that sneeze: climbView.ts)
   stage = swimView(neighbourView(driftView(stage))); // (ENG-SWIM: clear water is a floor to him, openWater.ts; ENG-W6HERD: and the backs that carry him, neighbours.ts; ENG-W6BASKET: and the raft that drifts)
+  stage = chairView(stage as never) as never; // (ENG-W6LIGHTS: the chairs of a wall, out, chairWall.ts)
   stage = mudDug(stage); // (ENG-W6MUD: soft mud is a way through, softMud.ts)
   // (a friends' chimney is walked with every friend come: its steps whole, its roots hung; friends.ts friendsFaults makes that so first)
   stage = friendsSolved(stage);

@@ -81,7 +81,7 @@ export function drawNeighbour(ctx: CanvasRenderingContext2D, b: Back, L: Neighbo
 }
 
 /** the arch he hangs from: a heavy pale root lying between two stilts, its underside worn by claws. `y`: where his hands go, `water`: the water's top */
-export function drawArch(ctx: CanvasRenderingContext2D, x: number, y: number, water: number): void { put(ctx, 'arch', x, y, 1, water + 2); }
+export function drawArch(ctx: CanvasRenderingContext2D, x: number, y: number, water: number): void { put(ctx, 'arch', x, y, Math.floor(x / 472) & 1 ? 1 : -1, water + 2); }
 /** her breath: going in, dashes run down to her nose; going out, they stream up all the way it lifts him, thinning at the top */
 export function drawBreath(ctx: CanvasRenderingContext2D, b: Back, high: number, air: BreathPhase, u: number, t: number): void {
   if (air === 'still') return;
@@ -186,6 +186,8 @@ export const heronHead = (b: Back, dip = 0): { x: number; y: number; f: 1 | -1; 
 function heron(ctx: CanvasRenderingContext2D, b: Back, L: NeighbourLook, t: number, cut: number, yawn: boolean): void {
   const f = b.face, low = 1 - L.lift, dip = b.on ? 0 : Math.max(0, Math.sin(t * 1.1 + b.x)) * 5 * low;
   const nx = b.x - f * 58, ny = b.y - 92, head = heronHead(b, dip), k = head.k, hx = head.x - f * 14 * k, hy = head.y + 16 * k;
+  // (the sunken root he stands on: seen where the water is clear)
+  put(ctx, 'heron-root', nx + f * 4, ny, -f as 1 | -1, cut);
   put(ctx, 'heron-body', nx + f * 4, ny, -f as 1 | -1, cut);
   // (the neck: out and down to the water when it is low, a long S when it is high)
   const c1x = nx + f * (18 + 30 * low), c1y = ny - 46 + 16 * L.lift, c2x = hx - f * (20 - 26 * low), c2y = hy + (hy < ny ? 34 : -46);
