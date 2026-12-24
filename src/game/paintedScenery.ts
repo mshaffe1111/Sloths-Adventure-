@@ -88,11 +88,12 @@ export function groundFlora(world: number, kind: 'plant' | 'flower'): number[] {
   return kind === 'plant' ? sceneryPlants(world) : sceneryFlowers(world);
 }
 
-/** where a painted plant `size` wide may stand on its ground: all of it over it, and at least 30 from an end, clear of the high tip a painted end has. One 9 px from the end stood half out in the air, its foot cut
- *  straight, the other half under the ground's own end (7-6, ENG-W6MUD, 12-24). null: it would have to come in, and is too small to be seen there over the moss: rather none (the lead, 12-24) */
-export const onGround = (x: number, size: number, p: { x: number; width: number }): number | null => {
+/** where a painted plant `size` wide may stand on its ground: all of it over it, and at least 30 from an end. One 9 px from the end stood half out in the air, its foot cut straight, the other half under the
+ *  ground's own end (7-6, ENG-W6MUD, 12-24). `high`: that ground's painted end rises higher than so tall a plant (envKit.ts Kit.endMoss): one that would have to come in and is no taller is null, rather none than
+ *  a top behind the moss (the lead, 12-24) */
+export const onGround = (x: number, size: number, p: { x: number; width: number }, high = 0): number | null => {
   const half = Math.min(p.width / 2, Math.max(30, size * 0.5 + 6)), at = Math.max(p.x + half, Math.min(p.x + p.width - half, x));
-  return at !== x && size < 28 ? null : at;
+  return at !== x && size < high ? null : at;
 };
 
 /** draw a painted flower or plant standing on (x, y), `size` units tall-ish; false when the art is not loaded (draw something else) */
