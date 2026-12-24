@@ -3,25 +3,35 @@
  * python3 tools/testlink/build.py --toy w87. DEV only; in no world's list. A toy HARNESS (generalitycheck.ts exempts *Harness.ts): it names its id.
  *   tree     the toy: seven floors, one screen wide. The ground: a gap, and an open end where only a wall helps. Then on every floor a gap on either side, and two bunches, three and four: out to the
  *            sides, up, in to the middle, up. On two floors one bunch has a bough's end in place of its gap: he is its wall, and runs the whole floor to be the other's bridge. A push takes him from one bridge to the other, a flick to one a floor up. A bed at the top, and one more who comes by herself
+ *   meet     two bunches at one gap, from both sides: they meet on him and turn each other round; he holds one off first, and lets the other over
  *   bridge   the bridge alone: four little ones, two gaps, a bed. He hangs in the first till they are over, and runs ahead of them to the second
  */
 import type { DirectLayout, Floor, Setting } from './lay.ts';
 import type { Box, SleepRow } from '../sleepwalk.ts';
 
 export const SLEEP_TOY = '8-70';
-export type SleepWay = 'tree' | 'bridge';
+export type SleepWay = 'tree' | 'bridge' | 'meet';
 /** the tree: its left side; how wide its two ledges, its two gaps and the middle are; floor to floor; the ground; how many floors. From the middle of one gap to the middle of the other is one hop of his */
 export const TREE = { x: 400, ledge: 84, gap: 116, mid: 130, storey: 150, foot: 1500, floors: 7, /** the floor with the bough on the left, and on the right */ walls: [3, 5] } as const;
 const stone = (x0: number, x1: number, y: number, thin?: number): Floor => ({ x0, x1, y, style: 'moss_stone', ...(thin ? { thin } : {}) });
 const F = 1000, GAP = 116;
 const boxes = (floors: readonly Floor[], height: number): Box[] => floors.map((f) => ({ x0: f.x0, x1: f.x1, y: f.y, bottom: f.y + (f.thin ?? height - f.y) }));
 export function sleepLayout(way: SleepWay = 'tree', _s: Setting = 'normal'): DirectLayout {
-  if (way === 'tree') return treeLayout();
+  if (way === 'tree') return treeLayout(); if (way === 'meet') return meetLayout();
   const width = 1500, height = 1500, a = 420, b = a + GAP + 290, floors: Floor[] = [[0, a], [a + GAP, b], [b + GAP, width]].map(([x0, x1]) => ({ x0, x1, y: F, style: 'moss_stone', thin: 60 }));
   const sleepwalk: SleepRow = { boxes: boxes(floors, height), gaps: [{ x0: a, x1: a + GAP, y: F }, { x0: b, x1: b + GAP, y: F }], dens: [{ x: 190, y: F, dir: 1, n: 4, wait: 0.2 }], nest: { x: b + GAP + 260, y: F }, enough: 4 };
   return { width, height, spawn: { x: 60, floor: F }, exit: { x: width - 60, floor: F }, gray: true, endsSelf: true, sleepwalk, beats: [{ name: 'the bridge', x0: 0, x1: width, floors }] };
 }
 
+/** the meeting alone: one gap, three from the left and four from the right. Walls on both sides, so nobody falls for being turned round. Each bunch's pegs stand just beyond the gap, for who has come over him */
+function meetLayout(): DirectLayout {
+  const X = 400, L = 230, G = 116, W = 2 * L + G, width = W + 2 * X, height = 1700, y0 = 1200, y1 = y0 - 150, a = X + L, b = a + G, WALL = 24, mid = a + G / 2;
+  const floors: Floor[] = [stone(X, a, y0, 24), stone(b, X + W, y0, 24), stone(X, X + W, y1, 24), stone(X - WALL, X, y1 - 200, 374), stone(X + W, X + W + WALL, y1 - 200, 374), stone(0, width, y0 + 200)];
+  const sleepwalk: SleepRow = { boxes: boxes(floors, height), gaps: [{ x0: a, x1: b, y: y0 }], tree: { x0: X - WALL, x1: X + W + WALL }, meets: [y0],
+    dens: [{ x: a - 64, y: y0, dir: 1, n: 3, waits: true }, { x: b + 64, y: y0, dir: -1, n: 4, waits: true }],
+    ladders: [{ x: b + 40, y0, y1, dir: -1, from: 1, over: true }, { x: a - 40, y0, y1, dir: 1, from: -1, over: true }], nest: { x: mid, y: y1 }, enough: 7 };
+  return { width, height, spawn: { x: mid, floor: y0 }, exit: { x: X + W - 60, floor: y1 }, gray: true, endsSelf: true, sleepwalk, beats: [{ name: 'the meeting', x0: 0, x1: width, floors }] };
+}
 function treeLayout(): DirectLayout {
   const { x: X, ledge: E, gap: G, mid: M, storey: H, foot, floors: N } = TREE, W = 2 * (E + G) + M, width = W + 2 * X, height = foot + 500, y = (k: number) => foot - k * H, top = y(N - 1), WALL = 24;
   const l0 = X + E, l1 = l0 + G, r0 = l1 + M, r1 = r0 + G, left = X + 30, right = X + W - 30, mid = (l1 + r0) / 2;

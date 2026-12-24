@@ -32,6 +32,6 @@ for (const [set, late, far] of [['normal', 0.2, 4], ['normal', 0.3, 4], ['normal
   }
   const mid = (f: (a: (typeof all)[0]) => number) => all.map(f).sort((a, b) => a - b)[Math.floor(all.length / 2)];
   console.log(`${way} ${set}, hand ${late} s: ${all.filter((a) => a.done).length} of ${all.length} home, ${mid((a) => a.t).toFixed(0)} s, fell ${mid((a) => a.fell)} (${all.map((a) => a.fell).sort((a, b) => a - b).join(' ')}), longest without a move ${mid((a) => a.idle).toFixed(1)} s (from ${mid((a) => a.at).toFixed(0)} s), bed ${mid((a) => a.bed).toFixed(0)} s, hung ${mid((a) => a.hung).toFixed(1)} s at a time, ${mid((a) => a.hungMax).toFixed(1)} at most`);
-  if (argv.includes('--say') && all[0].end) console.log('   not done:', all[0].end);
+  if (argv.includes('--say')) for (const a of all) if (a.end) console.log('   not done:', a.end, '\n     ', a.log.slice(0, 700));
   if (argv.includes('--say')) console.log('  ', all[0].log);
 }

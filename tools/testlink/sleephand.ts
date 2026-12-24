@@ -10,7 +10,7 @@ interface Job { gap?: number; x: number; y: number }
 const RUN = 285, UP = 0.95, DOWN = 0.5;
 
 export function hand(far = 5, /** false: it never stands in anybody's way; 'ground': only there */ may: boolean | 'ground' = true) {
-  let job: Job | null = null, next = 0; const fine = (q: Job, row: SleepRow): boolean => q.gap !== undefined || may === true || (may === 'ground' && Math.abs(q.y - row.gaps[0].y) < 20);
+  let job: Job | null = null, next = 0, seen = false; const fine = (q: Job, row: SleepRow): boolean => q.gap !== undefined || may === true || (may === 'ground' && Math.abs(q.y - row.gaps[0].y) < 20);
   /** how long from where he is to that job (s): a hop or a run on the same floor; to another, up or down the column of gaps he hangs in */
   const way = (s: Look, to: Job): number => {
     const floors = Math.round((s.y - to.y) / 150), side = Math.abs(s.x - to.x), hangs = s.hangs !== null; if (!floors) return side < 8 ? 0 : side / RUN + 0.15;
@@ -23,6 +23,12 @@ export function hand(far = 5, /** false: it never stands in anybody's way; 'grou
   };
   const think = (s: Look): Job => {
     const r = new Sleepwalk(s.row, s.easy); r.t = s.t; r.walkers = s.walkers.map((w) => ({ ...w })); r.eighth = r.walkers.find((w) => w.den < 0) ?? null; s.crossed.forEach((n, i) => { r.crossed[i] = n; });
+    // (two rows asleep, one on either side of a gap: he turns the right one about, then hangs)
+    for (const my of s.row.meets ?? []) {
+      const g = s.row.gaps.find((q) => q.y === my)!, in_: Job = { gap: s.row.gaps.indexOf(g), x: (g.x0 + g.x1) / 2, y: my }, row = s.walkers.filter((w) => w.slot !== undefined && w.how === 'in'), right = row.filter((w) => w.back.dir < 0), left = row.length - right.length;
+      if (s.walkers.some((w) => w.back.dir > 0 && w.turn > 0) && s.walkers.some((w) => w.back.dir < 0 && w.turn > 0)) seen = true; // (it looks at that once: how is it to know before?)
+      if (may && seen && right.length && left && !s.walkers.some((w) => w.how === 'walks') && right[0].dir < 0) return { x: Math.min(...right.map((w) => w.x)) - 22, y: my }; if (row.length || s.walkers.some((w) => w.how === 'walks' && w.across < w.rung && Math.abs(w.y - my) < 45)) return in_;
+    }
     const needs: Array<{ t: number; job: Job }> = [], nobody = { x: -9999, y: -9999, vx: 0, vy: 0, grounded: false };
     for (let t = 0; t < far; t += 1 / 15) for (const e of r.step(1 / 15, nobody)) if (e.what === 'falls') { const w = r.walkers[e.who!]; const job = place(s.row, w.from.x, w.from.y, w.dir); if (fine(job, s.row)) needs.push({ t, job }); }
     const same = (a: Job, b: Job | null) => !!b && a.y === b.y && Math.abs(a.x - b.x) < 8, here: Job | null = s.hangs !== null ? { gap: s.hangs, x: (s.row.gaps[s.hangs].x0 + s.row.gaps[s.hangs].x1) / 2, y: s.row.gaps[s.hangs].y } : job && s.g && Math.abs(job.x - s.x) < 60 && Math.abs(job.y - s.y) < 20 ? job : null;
