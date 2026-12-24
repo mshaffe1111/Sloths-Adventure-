@@ -11568,7 +11568,8 @@ export class GameEngine {
     ctx.textAlign = 'center';
     // (a boss fight is zoomed out to show both fighters: the words grow back to a readable size on the phone, QA gate)
     // (World 5's words, a tray knocked away or a cake eaten, are as large as upright on a short landscape screen too: cardScale)
-    const fs = this.boss && !this.boss.defeated && this.zoom < 1 ? Math.round(Math.max(15, (15 / this.zoom) * 0.85)) : this.w5 ? Math.round(15 * cardScale(this.zoom)) : 15;
+    // (and where the view has opened, a room seen whole, a word is as large on the phone as in the level's usual view: 7-1's last words at its door, DIRECT-64)
+    const fs = this.boss && !this.boss.defeated && this.zoom < 1 ? Math.round(Math.max(15, (15 / this.zoom) * 0.85)) : Math.round(15 * Math.max(this.w5 ? cardScale(this.zoom) : 1, Math.min(2, this.roomUsual / this.zoom)));
     ctx.font = `bold ${fs}px ${FONT_UI}`;
     ctx.lineJoin = 'round';
     const cam = this.camera;
@@ -11583,9 +11584,10 @@ export class GameEngine {
     for (const ft of this.floatingTexts) {
       const half = ctx.measureText(ft.text).width / 2 + 6;
       const x0 = cam.x + half, x1 = cam.x + cam.viewportWidth - half;
-      // (words that keep off a thing stand over it where the view has clear air there, else beside it, where they were first drawn)
+      // (words that keep off a thing stand over it where the view has clear air there, else beside it, on the side with more room, where they were first drawn: with less, the
+      //  picture still moving pushed them back over the door)
       const off = ft.off;
-      if (off) off.side ??= off.top - cam.y > cam.viewportHeight / 4 ? 0 : off.x0 - half >= x0 ? -1 : off.x1 + half <= x1 ? 1 : 0;
+      if (off) off.side ??= off.top - cam.y > cam.viewportHeight / 4 ? 0 : off.x0 - half >= x0 && off.x0 - x0 >= x1 - off.x1 ? -1 : off.x1 + half <= x1 ? 1 : off.x0 - half >= x0 ? -1 : 0;
       const at = !off ? ft.x : off.side ? (off.side < 0 ? off.x0 - half : off.x1 + half) : (off.x0 + off.x1) / 2;
       const x = x0 > x1 ? cam.x + cam.viewportWidth / 2 : Math.max(x0, Math.min(x1, at));
       let y = Math.max(cam.y + 22, Math.min(cam.y + cam.viewportHeight - 8, off?.side === 0 ? Math.min(ft.y, off.top - 8) : ft.y));

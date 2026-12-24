@@ -8,6 +8,7 @@ import { SEVEN } from './direct/openDoorHarness.ts';
 import { NINE } from './direct/crackHarness.ts';
 import { playRoad, road71, FACES } from '../../tools/difficulty/road71Hand.ts';
 import { floorAt, Hand } from '../../tools/difficulty/crackHand.ts';
+import { lessonDotLine } from './lessons.ts';
 import type { Setting } from './direct/lay.ts';
 
 const BOTH = ['normal', 'easy'] as const;
@@ -134,4 +135,22 @@ test('R: the tiles go behind him in a wave: straight on he gets over, one stop o
   };
   for (const s of BOTH) assert.deepEqual([over(s, 0), over(s, 0.4), over(s, 1)], [true, true, false], s);
   assert.ok(over('easy', 0.7) && !over('normal', 0.7));
+});
+
+test('on a new save the lesson about them says tiles here, and branches where they are branches', () => {
+  assert.equal(lessonDotLine('crumble', 'screen', false, 7)?.text, "Cracked tiles drop. Don't stand still.");
+  assert.equal(lessonDotLine('crumble', 'screen', false, 6)?.text, "Shaky branches drop. Don't stop on them!");
+});
+
+test('a word over him is as large on the phone where the view has opened as in the usual view', () => {
+  const { sim } = road71('normal'), e = sim.e as unknown as { zoom: number; roomUsual: number; addFloatingText(t: string, x: number, y: number, c: string): void; drawPopups(c: unknown): void };
+  const size = (zoom: number): number => {
+    const fonts: string[] = [], c = new Proxy({} as Record<string, unknown>, { get: (o, k) => (k === 'measureText' ? () => ({ width: 80 }) : k in o ? o[k as string] : () => {}), set: (o, k, v) => { if (k === 'font') fonts.push(String(v)); o[k as string] = v; return true; } });
+    e.zoom = zoom;
+    e.drawPopups(c);
+    return Number(/(\d+)px/.exec(fonts[0])![1]) * zoom;
+  };
+  e.addFloatingText('The old stones let you pass.', sim.p.x, sim.p.y - 60, '#34d399');
+  const usual = size(e.roomUsual);
+  assert.ok(Math.abs(size(e.roomUsual * 0.6) - usual) < 1, `${size(e.roomUsual * 0.6)} against ${usual}`);
 });

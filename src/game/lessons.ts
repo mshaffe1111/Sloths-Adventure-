@@ -608,7 +608,7 @@ export const LESSON_DOT: Record<LessonId, { ids: string[]; topic: TopicId; pad?:
   // (World 5's bounce is a flower: the lead, 12-22)
   bounce: { ids: ['lesson.bounce'], topic: 'mushroom', inWorld: { 5: ['lesson.bounce.bloom'] } },
   // (a crumbling piece in a look that names its own tip says that instead: the turning spire's stone ledges, spire/spireArt.ts LEDGE_LOOK)
-  crumble: { ids: ['lesson.crumble'], topic: 'crumble' },
+  crumble: { ids: ['lesson.crumble'], topic: 'crumble', inWorld: { 7: ['lesson.crumble.tile'] } },
   moving: { ids: ['lesson.moving'], topic: 'moving' },
   water: { ids: ['lesson.water'], topic: 'gap' },
   fruit: { ids: ['lesson.fruit'], topic: 'petal' },
