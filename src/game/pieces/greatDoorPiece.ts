@@ -4,6 +4,7 @@ import type { Platform } from '../types.ts';
 import { sound } from '../audio.ts';
 import { breathNow } from '../faceStone.ts';
 import { DOOR, greatDoorLook, newGreatDoorRun, stepGreatDoor, type GreatDoorEvent, type GreatDoorLaid, type GreatDoorRun } from '../greatDoor.ts';
+import { loadAsks } from '../askStone.ts';
 import { drawGreatDoor } from '../greatDoorArt.ts';
 
 export class GreatDoorPiece implements StagePiece {
@@ -11,7 +12,7 @@ export class GreatDoorPiece implements StagePiece {
   readonly layers: readonly PieceLayer[] = ['world'];
   readonly runs: GreatDoorRun[];
   readonly log: Array<{ t: number; row: number; what: Exclude<GreatDoorEvent, null> }> = [];
-  constructor(readonly rows: readonly GreatDoorLaid[]) { this.runs = rows.map(newGreatDoorRun); }
+  constructor(readonly rows: readonly GreatDoorLaid[]) { loadAsks(); this.runs = rows.map(newGreatDoorRun); }
   private jaw(host: PieceHost, l: GreatDoorLaid): Platform | undefined { return host.platforms.find((q) => q.id === l.jaw); }
   step(dt: number, host: PieceHost) {
     const p = host.player;

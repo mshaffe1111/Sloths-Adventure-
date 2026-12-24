@@ -6,6 +6,7 @@ import { TWO as BODIES } from './twoBodies.ts';
 import { chairToy } from './direct/chairsToy.ts';
 import { GameEngine } from './engine.ts';
 import { buildCourse, checkSlide, cutCourse, cutFaults, KINDS } from './w7Slide.ts';
+import { HOUR_OUT_DEEP } from './hourRow.ts';
 import { CUTS_74, LEVEL_74, MARKS_74, SAYS_74, SECOND_74, STOREYS_74, level74Layout } from './direct/level74.ts';
 import { climb74, hand74, headOf, open74, out74, ride74 } from '../../tools/difficulty/level74Hand.ts';
 
@@ -153,5 +154,13 @@ test('IN THE HALL THE PICTURE IS HIS: no head far down the level asks for it bef
     k.step = (dt, h) => was(dt, new Proxy(h, { get: (o, p) => (p === 'frame' ? () => { asked++; } : Reflect.get(o, p)) }));
     for (let i = 0; i < 240; i++) r.frame({ right: true, press: i % 36 === 0, jump: i % 36 < 12 }); assert.ok(r.p.x > 1500 && r.p.x < 3300, `${r.p.x}`); assert.equal(asked, 0, s);
     const o = open74(s), a = (o.e as unknown as typeof e).pieces.find((q) => q.kind === 'head')!, go = a.step.bind(a); let near = 0; a.step = (dt, h) => go(dt, new Proxy(h, { get: (q, p) => (p === 'frame' ? () => { near++; } : Reflect.get(q, p)) })); for (let i = 0; i < 30; i++) o.frame({}); assert.ok(near > 20, 'and on the ledge over them it does');
+  }
+});
+
+test('RAIN TO NOON AS HE COMES OUT (the lead, 12-24; hourRow.ts HourOut): every floor of his ride stands in the rain, the way out in noon, and the line is under the broken edge, over all he falls onto below', () => {
+  for (const s of BOTH) {
+    const L = level74Layout(s), M = MARKS_74[s], o = L.hourOut!, B = M.bottom;
+    assert.ok(M.all.every((f) => f.y + 26 <= o.from), `${s}: a floor of the ride past ${o.from}`); assert.ok(o.to < B.edge && o.from < o.to);
+    assert.ok(o.over > B.edge + 30 && o.over < B.edge + 200, `${s}: his head at the edge`); assert.ok(B.y > o.over + HOUR_OUT_DEEP + 300, `${s}: and the floor well below it`);
   }
 });
