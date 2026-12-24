@@ -13,7 +13,7 @@
     for (const c of g.collectibles) {
       if (c.collected || (c.type === 'exit_totem' && s.endsSelf)) continue;
       // (kept back till something happens: buried in rock, held by a piece)
-      const waits = c.held ? 'held by a piece' : c.hidden && c.type === 'flower' ? 'buried' : g.w5?.shut?.(c) ? 'in a shut flower' : '';
+      const waits = c.held ? 'held by a piece' : c.hidden && (c.type === 'flower' || c.plain) ? 'buried' : g.w5?.shut?.(c) ? 'in a shut flower' : '';
       things.push({ own: !!c.own, what: c.findId ? 'find' : c.type === 'flower' ? 'petal' : c.type, of: c, from: g.collectibles, x: c.x, y: c.y, waits, say: `${c.findId ?? c.type} #${c.id}` });
     }
     (s.searchFerns ?? []).forEach((f, i) => things.push({ what: 'fern', of: f, from: s.searchFerns, x: f.x, y: f.y, say: `search fern ${i}` }));
@@ -59,8 +59,43 @@
     for (let q = 0; q < A.length; q += 4) { const d = Math.max(Math.abs(A[q] - B[q]), Math.abs(A[q + 1] - B[q + 1]), Math.abs(A[q + 2] - B[q + 2])); if (d > 26) { n++; sum += d; } }
     e().render(); return { area: Math.round(n / (b.k * b.k)), strong: n ? Math.round(sum / n) : 0, at: [Math.round(at.x), at.y], moved };
   }
+  /** AS HE PLAYS (--played): the page's picture handed to the bots' harness (realPlay.ts), whose recorded buttons are pressed again, frame by frame; every thing is looked at while it is there, by the game's own
+   *  camera: what the stage lays, once it is free, and what a piece makes as it goes (a hall's petals: `petals` with `got`; a fight's own flag: `rest`) */
+  async function begin(id, road) {
+    const mine = e(), { RealPlay } = await import('/src/game/realPlay.ts'); mine.stop?.(); globalThis.__headlessCtx = mine.ctx;
+    const sim = new RealPlay(id, 1), g = sim.e; sim.safe = false; for (const k of Object.getOwnPropertyNames(g)) if (typeof Object.getPrototypeOf(g)[k] === 'function' && !['guide', 'loseLife', 'helpAsk'].includes(k)) delete g[k];
+    g.canvas = mine.ctx.canvas; g.ctx = mine.ctx; g.loseLife = () => {}; window.__engine = () => g; g.resizeCanvas(); sim.useRealInput(undefined, true); play = { sim, road, i: 0, set: 0, seen: new Map() }; g.render(); return road.length;
+  }
+  let play = null;
+  const KEYS = ['left', 'right', 'up', 'down', 'jump', 'press', 'punch', 'hold'], padOf = (n) => ({ ...Object.fromEntries(KEYS.filter((_, i) => n & (1 << i)).map((k) => [k, true])), ...(n >> 8 ? { kick: (n >> 8) - 2 } : {}) });
+  /** what is there now: { key, what, x, y, take(fn): draws without it } */
+  function present() {
+    const g = e(), out = [], s = g.currentStage;
+    for (const c of g.collectibles) if (!c.collected && !c.held && !(c.hidden && (c.type === 'flower' || c.plain)) && c.type !== 'exit_totem' && !g.w5?.shut?.(c)) out.push({ key: `${c.findId ?? c.type} #${c.id}`, what: c.findId ? 'find' : c.type === 'flower' ? 'petal' : c.type, x: c.x, y: c.y, own: !!c.own, take: (fn) => without({ of: c, from: g.collectibles }, fn) });
+    (s.checkpoints ?? []).forEach((c, i) => { if (!c.post && !c.own && !c.reached) out.push({ key: `flag ${i}`, what: 'flag', x: c.x, y: c.y, take: (fn) => without({ of: c, from: s.checkpoints }, fn) }); });
+    for (const q of g.pieces) {
+      if (Array.isArray(q.petals) && q.petals.some((z) => 'got' in z)) for (const z of q.petals) if (!z.got && z.t > 0.3) { z.__n ??= (play.n = (play.n ?? 0) + 1); out.push({ key: `${q.kind}'s petal ${z.__n}`, what: 'petal', x: z.x, y: z.y, made: true, take: (fn) => { const had = q.petals; q.petals = had.filter((w) => w !== z); try { return fn(); } finally { q.petals = had; } } }); }
+      if (q.rest && typeof q.rest.x === 'number' && q.room && !(q.inside >= 0.5)) out.push({ key: `${q.kind}'s flag`, what: 'flag', x: q.rest.x, y: q.room.floor, made: true, take: (fn) => { const had = q.rest; q.rest = undefined; try { return fn(); } finally { q.rest = had; } } });
+    }
+    return out;
+  }
+  /** `n` frames on; whatever is whole in the picture and has not been well seen yet is looked at, every sixth frame, six times at the most; what is still hidden, till he has come to it */
+  function on(n) {
+    const g = e(), p = g.player;
+    for (let k = 0; k < n && play.i < play.road.length; k++, play.i++) {
+      const [x, y, pad] = play.road[play.i]; if (g.lives < 9) g.lives = 9; p.invincibleTimer = 0; if (p.maxHp) p.hp = p.maxHp; play.sim.frame(padOf(pad)); if (Math.abs(p.x - x) > 4 || Math.abs(p.y - y) > 4) { p.x = x; p.y = y; play.set++; }
+      if (play.i % 6) continue;
+      const v = g.camera;
+      for (const t of present()) {
+        const had = play.seen.get(t.key) ?? { key: t.key, what: t.what, own: t.own, made: t.made, looks: 0, area: 0, strong: 0 }; if (had.looks >= (had.area > 300 ? 6 : 80) || had.area > 1500 || t.x < v.x + 30 || t.x > v.x + v.viewportWidth - 30 || t.y < v.y + (t.what === 'flag' ? 110 : 30) || t.y > v.y + v.viewportHeight - 20 || (Math.abs(t.x - p.x) < 50 && Math.abs(t.y - p.y + 40) < 90)) continue;
+        const b = boxOf(t), A = shot(b), B = t.take(() => shot(b)), C = shot(b); let m = 0, sum = 0; for (let q = 0; q < A.length; q += 4) { const d = Math.max(Math.abs(A[q] - B[q]), Math.abs(A[q + 1] - B[q + 1]), Math.abs(A[q + 2] - B[q + 2])); if (d > 26 && A[q] === C[q] && A[q + 1] === C[q + 1]) { m++; sum += d; } }
+        had.looks++; const area = Math.round(m / (b.k * b.k)); if (area >= had.area) Object.assign(had, { area, strong: m ? Math.round(sum / m) : 0, x: Math.round(t.x), y: Math.round(t.y), at: [Math.round(p.x), Math.round(p.y)], frame: play.i }); play.seen.set(t.key, had);
+      }
+    }
+    return { i: play.i, set: play.set, things: play.i >= play.road.length ? [...play.seen.values()] : null };
+  }
   const still = () => e().canvas.toDataURL('image/jpeg', 0.85);
   /** THE PLANTED FAULTS: a piece that paints the whole view after them, as the gray look does and 7-8's tower did ('wall'); a veil over all ('veil') */
   function plant(how) { const g = e(); g.pieces = [...g.pieces, { kind: 'plant', layers: ['world'], step() {}, draw(c, _l, host) { const v = host.view; c.save(); c.globalAlpha = how === 'veil' ? 0.93 : 1; c.fillStyle = '#6a6470'; c.fillRect(v.x - 80, v.y - 80, v.w * 2 + 200, v.h * 2 + 200); c.restore(); } }]; }
-  window.__thingsee = { list, look, still, plant, gray: () => !!e().currentStage.gray };
+  window.__thingsee = { begin, on, list, look, still, plant, gray: () => !!e().currentStage.gray };
 })();
