@@ -25,6 +25,7 @@ export const WHATS_NEW: Release[] = [
     title: 'A few bumps, smoothed out',
     items: [
       'My jump sounds like a jump again. Everything has its own sound!',
+      'Both my thumbs listen now, whichever one goes down first.',
       'My thumb can rest on a card of words now. I just keep walking.',
       'Walls are walls again. A short jump or a bat can\'t pop me inside one.',
       'In a boss fight, the floor stays up above the buttons. I can see my feet!',
