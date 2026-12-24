@@ -12,6 +12,8 @@ import { drawPaperBird, type PaperBird } from './strokeBirds.ts';
 import { STROKE, type InkClimb, type InkRoot, type StrokeLine } from './stroke.ts';
 
 type Ctx = CanvasRenderingContext2D;
+/** the ink water's ripples (px): one try in every `cell` along, at each depth under its top, so often */
+const RIPPLE = { cell: 88, deep: [14, 27, 43, 64, 90], often: [0.62, 0.5, 0.36, 0.24, 0.14] } as const;
 /** clear water over bare paper (thinWater): how far under its top it begins, and how much of the paper comes through */
 const THIN = { under: 10, paper: 0.34 } as const;
 export const INK = { paper: '#e4e1da', blotch: ['#d9d5cc', '#eeece6'], ink: '#24222b', water: 'rgba(46, 48, 62, 0.13)' } as const;
@@ -512,19 +514,33 @@ export class PaperSheet {
     ctx.fillRect(x0, y0, x1 - x0, y1 - y0);
     ctx.imageSmoothingQuality = q;
     if (r.y < v.y0 - 30) { ctx.globalAlpha = 1; return; }
-    ctx.strokeStyle = INK.ink;
-    ctx.lineCap = 'round';
-    for (const [dy, w, gap] of [[0, 3.6, 0], [17, 2.4, 0.4], [36, 1.8, 0.58]] as const) {
-      ctx.lineWidth = w;
-      ctx.beginPath();
-      for (let x = Math.floor(x0 / 24) * 24, on = false; x < x1; x += 24) {
-        const want = k(x, r.y) < 0.5 && rnd((Math.floor(x / 72) + dy * 7)) >= gap, y = r.y + dy + wander(x * 0.013 + dy) * 1.1;
-        if (want && on) ctx.lineTo(x, y); else if (want) ctx.moveTo(x, y);
-        on = want;
+    ctx.fillStyle = INK.ink;
+    // (its top: one long pull of the brush, pressed here and lifted there, run out to nothing where colour begins)
+    const inked = (x: number) => k(x, r.y) < 0.5, thick = (x: number) => 2.7 + 1.9 * wander(x * 0.0071 + 3);
+    ctx.beginPath();
+    for (let x = Math.floor(x0 / 24) * 24, on = inked(x - 24), now = inked(x); x < x1; x += 24) {
+      const next = inked(x + 24);
+      if (now) {
+        const t0 = on ? thick(x) : 0.4, t1 = next ? thick(x + 24) : 0.4, w0 = r.y + wander(x * 0.013) * 1.1, w1 = r.y + wander((x + 24) * 0.013) * 1.1;
+        ctx.moveTo(x - 0.4, w0 - t0 * 0.4); ctx.lineTo(x + 24.4, w1 - t1 * 0.4); ctx.lineTo(x + 24.4, w1 + t1 * 0.6); ctx.lineTo(x - 0.4, w0 + t0 * 0.6); ctx.closePath();
       }
-      ctx.stroke();
+      on = now; now = next;
     }
-    ctx.lineCap = 'butt';
+    ctx.fill();
+    // (its ripples: short strokes that swell and run out, thick by the top and fewer and finer the deeper they lie, the long ones over a paler, wider touch of the same brush)
+    for (const wash of [true, false]) {
+      ctx.globalAlpha = a * (wash ? 0.12 : 0.74);
+      ctx.beginPath();
+      for (let c = Math.floor((x0 - 150) / RIPPLE.cell); c * RIPPLE.cell < x1; c++) for (let i = 0; i < RIPPLE.deep.length; i++) {
+        const n = c * 31 + i * 977;
+        if (rnd(n) > RIPPLE.often[i]) continue;
+        const long = (34 + 104 * rnd(n + 1) * rnd(n + 2)) * (1 - i * 0.08), x = c * RIPPLE.cell + rnd(n + 3) * RIPPLE.cell, y = r.y + RIPPLE.deep[i] + (rnd(n + 4) - 0.5) * 9, mid = x + long * (0.3 + 0.35 * rnd(n + 5));
+        if ((wash && long < 58) || x < r.x0 || x + long > r.x1 || !inked(x) || !inked(x + long)) continue;
+        const t = wash ? 5 + 3 * rnd(n + 6) : (1.5 + 2.3 * rnd(n + 6)) * (1 - i * 0.12), sag = (rnd(n + 7) - 0.35) * 5, end = y + (rnd(n + 8) - 0.5) * 3, dy = wash ? 2 : 0;
+        ctx.moveTo(x, y + dy); ctx.quadraticCurveTo(mid, y + dy + sag - t, x + long, end + dy); ctx.quadraticCurveTo(mid + long * 0.08, y + dy + sag + t, x, y + dy); ctx.closePath();
+      }
+      ctx.fill();
+    }
     ctx.globalAlpha = 1;
   }
   /** CLEAR water where he has painted nothing yet: the hour's own colours laid thin, the paper warm in them, thinner the further from his colour. No line, no gray wash:
