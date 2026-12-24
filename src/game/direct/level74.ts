@@ -106,7 +106,7 @@ export function level74Layout(s: Setting, ride0 = false): DirectLayout {
   const petals = all.flatMap((f) => !f.way ? [] : [...(f.bar ? [{ x: f.x + f.way * f.bar, floor: f.y - 2 * HEAD.r + 7, n: 1 }] : []), { x: f.x + f.way * (STEP - 6), floor: f.y + 60, n: 1 }]);
   // (his flags: on the first landing, and on the floor before the hard place, 130 px toward its opening: ENG-W6BASKET)
   const hard = all.length - 1;
-  const row: HeadRow = { house: { left: 4440, right: 7600, top: H.y - 719, lip: { x: M + H.gap, y: lip }, mouth: { x: H.x - H.closed + 2, y: H.y - 396 } }, shut: true, path, end: { x: M, y: foot }, roll: HEAD.roll, second: SECOND_74, homes: [M - H.home, M + H.home], hollow: path[0].x - 190 };
+  const row: HeadRow = { house: { wall: H.wall, left: 4440, right: 7600, top: H.y - 719, lip: { x: M + H.gap, y: lip }, mouth: { x: H.x - H.closed + 2, y: H.y - 396 } }, shut: true, path, end: { x: M, y: foot }, roll: HEAD.roll, second: SECOND_74, homes: [M - H.home, M + H.home], hollow: path[0].x - 190 };
   const ride: Omit<Beat, 'name' | 'x0' | 'x1'> = { floors: floors.map((f) => ({ ...f, kit: true as const })), climbs: vines.map(({ from: _k, ...v }) => v), petals, heads: [row], says: SAYS_74.map(([on, text]) => ({ x: START_74, text, on, story: 'Pokey' as const })), flags: [{ x: landings[0].x + 200, floor: landings[0].y }, { x: all[hard - 1].x + (all[hard - 1].way || 1) * 130, floor: all[hard - 1].y }],
     // THE TWO BODIES, their palms and the green vine (ENG-STEPFOOT's, twoBodies.ts)
     twoBodies: { x: M, floor: foot, sky: lip },

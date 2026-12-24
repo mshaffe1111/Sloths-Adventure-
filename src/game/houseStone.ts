@@ -48,15 +48,15 @@ function edge(g: G, x: number, d: 1 | -1, y0: number, y1: number, oy: number) {
 }
 
 /** where the house ends: its left and right outer faces, the top of its first storey, and the edge he climbs out by (its left end, its height; it runs out through the right face to the door) */
-export interface HouseRow { left: number; right: number; top: number; lip: { x: number; y: number }; /** the chute's mouth in its first wall: where he comes out of his slide */ mouth?: { x: number; y: number } }
+export interface HouseRow { left: number; right: number; top: number; /** how thick its walls are laid: by that they are known */ wall: number; lip: { x: number; y: number }; /** the chute's mouth in its first wall: where he comes out of his slide */ mouth?: { x: number; y: number } }
 export interface House extends HouseRow { /** storey by storey: from wall to wall, ceiling to floor; the last is the hall at the bottom */ rooms: Array<{ x0: number; x1: number; y0: number; y1: number }>; floors: Array<{ x0: number; x1: number; y: number; free: [boolean, boolean] }>; thick: number }
 export function houseOf(row: HouseRow, path: ReadonlyArray<{ x: number; y: number }>, end: { x: number; y: number }, platforms: readonly Platform[]): House {
-  const mine = platforms.filter((p) => p.art === 'kit' && p.type === 'solid' && !p.broken && (p.width === 30 || p.height === 26 || p.y === row.lip.y || p.y === end.y) && p.x + p.width > row.left && p.x < row.right + 900), walls = mine.filter((p) => p.width === 30), flat = mine.filter((p) => p.width !== 30), thick = 26;
+  const mine = platforms.filter((p) => p.art === 'kit' && p.type === 'solid' && !p.broken && (p.width === row.wall || p.height === 26 || p.y === row.lip.y || p.y === end.y) && p.x + p.width > row.left && p.x < row.right + 900), walls = mine.filter((p) => p.width === row.wall), flat = mine.filter((p) => p.width !== row.wall), thick = 26;
   const rooms = [...path, end].map((f, k) => {
     const y = f.y - 170, by = walls.filter((w) => w.y <= y && w.y + w.height >= y);
-    return { x0: Math.max(row.left, ...by.filter((w) => w.x < f.x).map((w) => w.x + 30)), x1: Math.min(row.right, ...by.filter((w) => w.x > f.x).map((w) => w.x)), y0: k ? path[k - 1].y + thick : row.top, y1: f.y };
+    return { x0: Math.max(row.left, ...by.filter((w) => w.x < f.x).map((w) => w.x + row.wall)), x1: Math.min(row.right, ...by.filter((w) => w.x > f.x).map((w) => w.x)), y0: k ? path[k - 1].y + thick : row.top, y1: f.y };
   });
-  const floors = flat.map((p) => ({ x0: p.x, x1: p.x + p.width, y: p.y, free: [-1, 1].map((d) => { const x = d < 0 ? p.x - 4 : p.x + p.width + 4; return !walls.some((w) => w.x <= x && w.x + 30 >= x && w.y <= p.y + 8 && w.y + w.height >= p.y); }) as [boolean, boolean] }));
+  const floors = flat.map((p) => ({ x0: p.x, x1: p.x + p.width, y: p.y, free: [-1, 1].map((d) => { const x = d < 0 ? p.x - 4 : p.x + p.width + 4; return !walls.some((w) => w.x <= x && w.x + row.wall >= x && w.y <= p.y + 8 && w.y + w.height >= p.y); }) as [boolean, boolean] }));
   return { ...row, rooms, floors, thick };
 }
 /** how dark a storey is (0..1): none by the windows, more and more under the ground; the hall at the bottom has the light of the edge */
