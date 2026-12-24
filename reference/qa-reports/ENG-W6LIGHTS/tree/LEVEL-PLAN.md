@@ -99,3 +99,10 @@ Tests: 41 of 41 (6 new). Three older ones named a hunter by its place in the lis
 | thumbs 0.3 s late (a warning only; 48 starts) | 167 and 172 / 156 and 166 s | 213 / 215 s |
 
 All 192 ended. Tests: 45 of the tree and the nest, 8 beside them (freshThumb, ciTests), 0 fail. In three older ones that ask how she walks when nobody plays, the new nodding off is held back; it has its own test.
+
+## 12-24, 6:50 PM: the nest in the picture, and what the tree costs to draw (195ce8e33cdbd65f5bdebba14c05afbdb95fbf20)
+
+**The nest** was above the picture sideways, its foot under the words. Where a nest hangs the view now reaches 225 px over the topmost bough, not 150: the whole nest however wide it swings, on four phone sizes both ways up, he 40 px or more (a test holds it; end-sideways.jpg). The words stand at the left sideways, and go when he sleeps.
+
+**Draw cost.** Every call counted in whole games, the worst frame (the gate's limit): fills and strokes 413 upright, 560 sideways (1,800); pictures 60 and 73 (400); no blur, no readback; gradients 3 in one frame while something is baked (the limit of 2 is for the average frame; 0 there). The perf gate on 8-88: pass.
+Time, on this machine without a graphics chip, painting forced: a whole frame 12 ms upright, 17 ms sideways, nearly all of it the world's own backdrop; the tree's own dearest single paint 0.5 ms. NOT a phone's time: that is not measured.
