@@ -86,6 +86,8 @@ export interface FaceRow {
   shines?: { from: number; to: number; out: number };
   /** it is no stone: a finger of the great hand asks, its palm answers (pieces/greatHandArt.ts, ENG-W7DIG). The rule is the same; no face */
   hand?: true;
+  /** MERCY: after so many misses here (he was put back while his answer was on its way) it sets off this much further up (px), and does so until he is through: nobody is stuck for good */
+  soon?: { after: number; up: number };
   /** how far the answering stone rises (px) */
   rise: number;
   /** how fast it rises and sinks (px/s), where he has to step from one moving stone to another (FACE.speed) */
@@ -113,6 +115,8 @@ export interface FaceLaid {
   gate?: { h: number; rest: number };
   /** drawn as the great hand (FaceRow.hand) */
   hand?: true;
+  /** its mercy (FaceRow.soon) */
+  soon?: { after: number; up: number };
   /** the light ahead of it (FaceRow.shines) */
   shines?: { from: number; to: number; out: number };
   /** it sleeps till this row (its index in the stage's faces) hears him */
@@ -284,7 +288,7 @@ export function layFace<P>(f: FaceRow, put: (p: { x: number; y: number; width: n
   }
   const dir = a.x > f.x ? 1 : -1, y = Math.max(f.floor, a.floor) + FACE.groove;
   return {
-    ask, stone: stone(a.x, a.floor, a.w ?? FACE.w), baseY: a.floor, rise: f.rise, ...(f.speed ? { speed: f.speed } : {}), ...(f.shines ? { shines: { ...f.shines } } : {}), ...(f.hand ? { hand: true as const } : {}), ...(after !== undefined ? { after } : {}),
+    ask, stone: stone(a.x, a.floor, a.w ?? FACE.w), baseY: a.floor, rise: f.rise, ...(f.speed ? { speed: f.speed } : {}), ...(f.shines ? { shines: { ...f.shines } } : {}), ...(f.soon ? { soon: { ...f.soon } } : {}), ...(f.hand ? { hand: true as const } : {}), ...(after !== undefined ? { after } : {}),
     groove: f.groove ? f.groove.map((q) => ({ ...q })) : [{ x: f.x + (dir * w) / 2, y }, { x: a.x - (dir * (a.w ?? FACE.w)) / 2, y }],
   };
 }

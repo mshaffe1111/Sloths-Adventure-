@@ -10,6 +10,7 @@
  * Nothing runs on a clock without him: the finger, each tile and the palm start by his own foot. px over the floor of the hall (F).
  */
 import type { DirectLayout, Floor, Setting } from './lay.ts';
+import { BREATH_START } from '../faceStone.ts';
 
 export const PALM_TOY = '7-96';
 const F = 1400;
@@ -26,6 +27,8 @@ export const PALM: Readonly<Record<Setting, PalmDials>> = {
 /** px over the floor F: the `sill` he comes from, the shaft's far `wall` hanging to `head`, the way out `up`, its stone on past the door (`beyond`: the opened view looks that far) */
 export const PALM_ROW = { floor: F, hole: 460, spawn: 180, flag: 330, bank: 560, sill: 230, wall: 22, head: 120, up: 620, out: 420, beyond: 700 } as const;
 
+/** after the third miss it comes as soon as on Easy, and so till he is through (the lead, 12-23): what Normal's way up is longer by, less Easy's longer breath */
+export const palmSoon = (s: Setting) => (s === 'normal' ? { soon: { after: 3, up: PALM.normal.deep - PALM.easy.deep - (BREATH_START.easy - BREATH_START.normal) * PALM.normal.speed } } : {});
 /** seen whole as he nears the edge: the finger, the four tiles and the black hole under them (the lead, 12-23) */
 export const palmRoom = (a: number, end: number, F: number) => ({ x0: a - 150, x1: end + 16, y0: F - PALM_ROW.sill - 95, y1: F + 160 });
 
@@ -47,7 +50,7 @@ export function palmToyLayout(s: Setting, dials: PalmDials = PALM[s]): DirectLay
       ],
       flags: [{ x: T.flag, floor: F - T.sill }], whole: palmRoom(a, end, F),
       petals: [1, 2, 3].map((k) => ({ x: end - 36, floor: F - 60 - 150 * k, n: 1 })),
-      faces: [{ x: a + d.finger / 2, floor: F, w: d.finger, bends: d.bends, hand: true, rise: base - F + T.up, speed: d.speed, shines: { from: height, to: F, out: height + 120 }, answer: { x: b + w / 2, floor: base, w: w - 4 }, groove: [{ x: a + d.finger / 2, y: F + 20 }, { x: a + d.finger / 2, y: base }] }],
+      faces: [{ x: a + d.finger / 2, floor: F, w: d.finger, bends: d.bends, hand: true, rise: base - F + T.up, speed: d.speed, ...palmSoon(s), shines: { from: height, to: F, out: height + 120 }, answer: { x: b + w / 2, floor: base, w: w - 4 }, groove: [{ x: a + d.finger / 2, y: F + 20 }, { x: a + d.finger / 2, y: base }] }],
       cracks: Array.from({ length: d.tiles }, (_, k) => ({ x0: b + k * d.tile + 1, x1: b + (k + 1) * d.tile - 1, y: F, lands: base })),
     }],
   };

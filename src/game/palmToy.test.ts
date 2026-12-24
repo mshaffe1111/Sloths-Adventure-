@@ -86,3 +86,23 @@ test('seen before he drops: from the edge of the sill the finger, all four tiles
     assert.deepEqual(wholeFaults(r), []);
   }
 });
+
+test('nobody is stuck there for good: after the third miss the palm comes as soon as on Easy, and so till he is through; not before, and a miss on the bank is none', () => {
+  // when it can catch him, after so many misses (s after his foot on the finger): each miss a stand on the finger till it goes
+  const soonest = (s: Setting, misses: number) => {
+    const sim = chairToy(PALM_TOY, (q) => palmToyLayout(q), s), T = PALM_ROW, face = (sim.e.pieces as unknown as FacePiece[]).find((q) => q.kind === 'face')!, l = face.rows[0], palm = sim.platforms.find((q) => q.id === l.stone)!;
+    for (let m = 0; m <= misses; m++) {
+      sim.p.hp = 5; // (his last heart would be a life: another put-back)
+      sim.stand(T.bank - 60, T.floor - T.sill);
+      while (sim.e.standingOnId !== l.ask) sim.frame({ right: sim.p.x < T.bank + 40 });
+      const t = sim.t;
+      if (m === misses) { while (palm.y > T.floor + T.hole + 120 && sim.t - t < 12) { sim.p.y = T.floor - 200; sim.p.vy = 0; sim.frame({}); } return sim.t - t; }
+      for (let k = 0; k < 90 && !(sim.p.grounded && sim.p.x < T.bank); k++) sim.frame({});
+    }
+    return NaN;
+  };
+  const easy = soonest('easy', 0);
+  for (const m of [0, 1, 2]) assert.ok(Math.abs(soonest('normal', m) - soonest('normal', 0)) < 0.05, `${m} misses: as ever`);
+  for (const m of [3, 4, 6]) assert.ok(Math.abs(soonest('normal', m) - easy) < 0.1, `${m} misses: ${soonest('normal', m).toFixed(2)} s, Easy ${easy.toFixed(2)}`);
+  assert.ok(soonest('normal', 0) - easy > 0.8);
+});

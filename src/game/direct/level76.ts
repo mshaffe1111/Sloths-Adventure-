@@ -11,7 +11,7 @@
  */
 import type { Beat, DirectLayout, Floor, Setting } from './lay.ts';
 import { digHallLayout } from './digHarness.ts';
-import { PALM, PALM_ROW, palmRoom } from './palmHarness.ts';
+import { PALM, PALM_ROW, palmRoom, palmSoon } from './palmHarness.ts';
 import { CEIL } from '../ceilingStone.ts';
 import { BAY, topOf, type DugHall } from '../dugHall.ts';
 
@@ -29,7 +29,7 @@ export const S76 = {
    */
   once: { a: 150, gap: 150, tile: 92, n: 3, room: 141, land: 120, stones: ['cpp', 'ppc'], up: 135, b: 200, after: 120 },
   /** 5: the shaft of light: three tiles a row over the floor, and the step up to them */
-  rest: { a: 120, step: 90, tile: 100, n: 3, up: 140, b: 180 },
+  rest: { a: 260, step: 90, tile: 100, n: 3, up: 140, b: 340 },
 } as const;
 const HALL_WIDE = 9 * BAY.w;
 
@@ -88,7 +88,7 @@ export function level76Layout(s: Setting): DirectLayout {
     floors: [rock(x, a, y), rock(b - P.wall, b, up - 260, P.up + 260 - P.head), rock(end, end + P.out + P.beyond, up), rock(a, end, base, 100)],
     flags: [{ x: a - 200, floor: y }], whole: palmRoom(a, end, F),
     petals: [1, 2, 3].map((k) => ({ x: end - 36, floor: F - 60 - 150 * k, n: 1 })),
-    faces: [{ x: a + d.finger / 2, floor: F, w: d.finger, bends: d.bends, hand: true, rise: base - F + P.up, speed: d.speed, shines: { from: height, to: F, out: height + 120 }, answer: { x: b + w / 2, floor: base, w: w - 4 }, groove: [{ x: a + d.finger / 2, y: F + 20 }, { x: a + d.finger / 2, y: base }] }],
+    faces: [{ x: a + d.finger / 2, floor: F, w: d.finger, bends: d.bends, hand: true, rise: base - F + P.up, speed: d.speed, ...palmSoon(s), shines: { from: height, to: F, out: height + 120 }, answer: { x: b + w / 2, floor: base, w: w - 4 }, groove: [{ x: a + d.finger / 2, y: F + 20 }, { x: a + d.finger / 2, y: base }] }],
     cracks: Array.from({ length: d.tiles }, (_, k) => ({ x0: b + k * d.tile + 1, x1: b + (k + 1) * d.tile - 1, y: F, lands: base })),
   });
   for (const [x0, x1] of drops) {
