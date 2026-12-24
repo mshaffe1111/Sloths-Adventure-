@@ -15,7 +15,7 @@ const dot = (c: G, x: number, y: number, r: number, f: string, ry = r) => { c.fi
 
 export class SleepwalkPiece implements StagePiece {
   readonly kind = 'sleepwalk'; readonly layers: readonly PieceLayer[] = ['world', 'front'];
-  run: Sleepwalk; /** the way his thumb already pushed when he came into the gap (0: let go since); how fast he flies to the gap he is off to (px/s) */ private came = 0; private fly = 0; /** s into the lullaby, from when the last of them is in bed (-1: not yet) */ private sung = -1; /** how many stand against him, one behind the other */ private bumps = 0; /** which ways off a bridge he has gone once: till then the way he needs is shown */ private readonly done = { up: false, side: false, down: false }; /** s till they mumble again */ private mumble = 0;
+  run: Sleepwalk; /** the way his thumb already pushed when he came into the gap (0: let go since); how fast he flies to the gap he is off to (px/s) */ private came = 0; private fly = 0; /** s into the lullaby, from when the last of them is in bed (-1: not yet) */ private sung = -1; /** how many stand against him, one behind the other */ private bumps = 0; /** which ways off a bridge he has gone once: till then the way he needs is shown */ private readonly done = { up: false, side: false, down: false }; /** lights on their way from him to where he is needed: each flies straight there, wherever he goes meanwhile */ private lights: Array<{ x: number; y: number; tx: number; ty: number; t: number; secs: number }> = []; private spark = 0; /** s till they mumble again */ private mumble = 0;
   constructor(readonly row: Sleepwalk['row'], easy: boolean) { this.run = new Sleepwalk(row, easy); }
   /** he hangs across: no thumb but a flick moves him */
   places(host: PieceHost): boolean {
@@ -53,6 +53,8 @@ export class SleepwalkPiece implements StagePiece {
     const P = this.run.pile; if (P && p.grounded && Math.abs(p.vx) < WALK.still && Math.abs(p.x - P.who[0].x) < 60) p.facing = P.who[0].x < p.x ? -1 : 1;
     // (somebody waits, and he is not on his way: they mumble in their sleep)
     this.mumble = this.run.idle > SIGN ? this.mumble - dt : 0; if (this.run.idle > SIGN && this.mumble <= 0) { this.mumble = 2; sound.playSleepNote(-8, true); }
+    for (const l of this.lights) l.t += dt; this.lights = this.lights.filter((l) => l.t < l.secs); this.spark = Math.max(0, this.spark - dt);
+    if (this.run.idle > SIGN && !this.spark) { const q = this.run.want(p); if (q) { this.spark = 0.2; const y = p.y - 34, ty = q.y - 6; this.lights.push({ x: p.x, y, tx: q.x, ty, t: 0, secs: Math.max(0.5, Math.min(2, Math.hypot(q.x - p.x, ty - y) / 230)) }); } }
     for (const e of this.run.step(dt, p)) {
       if (e.what === 'on') sound.playSleepNote(this.note(this.run.walkers[e.who!]));
       else if (e.what === 'bump') { this.bumps = e.n ? this.bumps + 1 : 0; sound.playSleepNote(BUMP[Math.min(3, this.bumps)]); }
@@ -66,7 +68,7 @@ export class SleepwalkPiece implements StagePiece {
     if (w.den < 0) return 0; const own = this.run.walkers.filter((m) => m.den === w.den && m !== w), before = own.filter((m) => m.how !== 'home' && m.rung === w.rung && (m.across >= w.rung || (m.how === 'walks' && this.run.over().includes(m) && ((m.x - w.x) * w.dir > 0 || (m.x === w.x && this.run.walkers.indexOf(m) < this.run.walkers.indexOf(w)))))).length;
     return own.length === 2 ? SONG[Math.min(2, before)] : SONG[3 + Math.min(3, before)];
   }
-  respawn(host: PieceHost) { this.fly = 0; this.sung = -1; this.run = new Sleepwalk(this.row, host.easy); }
+  respawn(host: PieceHost) { this.fly = 0; this.lights = []; this.sung = -1; this.run = new Sleepwalk(this.row, host.easy); }
   ends(): boolean { return this.run.done && this.run.walkers.every((w) => w.how !== 'home' || w.t > (this.row.last ? 2.6 : 0.6)) && (this.sung < 0 || this.sung > BEAT[BEAT.length - 1] + 0.8); }
 
   drawHero(c: G, host: PieceHost): boolean {
@@ -109,10 +111,10 @@ export class SleepwalkPiece implements StagePiece {
   /** nobody moves till he comes: whoever is first on the pegs looks down to its own, they mumble on their leaf, and fireflies run from him to where he is needed. And a way off a bridge that he has not gone
    *  yet is shown the first time it is the one he needs: himself, faint, in the gap it takes him to, and a thumb that does it */
   private sign(c: G, host: PieceHost) {
+    for (const l of this.lights) { const u = l.t / l.secs, x = l.x + (l.tx - l.x) * u, y = l.y + (l.ty - l.y) * u; c.save(); c.globalAlpha = Math.min(1, u * 6, (1 - u) * 6); dot(c, x, y, 7, 'rgba(246,216,96,.45)'); dot(c, x, y, 3.4, '#f0c020'); c.restore(); }
     const r = this.run, p = host.player, q = r.want(p); if (!q || r.at(q, p)) return;
     if (r.idle > SIGN) {
       const a = Math.min(1, (r.idle - SIGN) * 3); c.save(); c.globalAlpha = a;
-      for (let k = 0; k < 9; k++) { const u = (k / 9 + host.t * 0.45) % 1, x = p.x + (q.x - p.x) * u, y = p.y - 34 + (q.y - 6 - p.y + 34) * u - Math.sin(Math.PI * u) * 26; c.globalAlpha = a * Math.sin(Math.PI * u); dot(c, x, y, 7, 'rgba(246,216,96,.45)'); dot(c, x, y, 3.4, '#f0c020'); }
       c.globalAlpha = a; if ((host.t * 0.5) % 1 < 0.7) { const x = q.who.x + 26, y = q.who.y - 58; c.fillStyle = '#fffdf4'; c.beginPath(); c.ellipse(x, y, 23, 13, 0, 0, 7); c.fill(); dot(c, x - 16, y + 15, 3.5, '#fffdf4'); c.fillStyle = INK; c.font = 'bold 15px sans-serif'; c.textAlign = 'center'; c.fillText('mm…', x, y + 4); } c.restore();
     }
     const h = r.hangs; if (!h || h.t < 0.35 || r.over().length || r.walkers.some((w) => w.how === 'walks' && w.den >= 0 && w.across < w.rung && Math.abs(w.y - r.row.gaps[h.gap].y) < 20)) return;

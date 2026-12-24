@@ -10,4 +10,6 @@ const TOY: Toy = {
   line: 'Get them to bed.',
   gone: (pieces) => !!(pieces.find((q) => q.kind === 'sleepwalk') as unknown as SleepwalkPiece | undefined)?.run.log.some((e) => e.what === 'takes' || e.what === 'falls'),
 };
-export default function App() { return <ToyPage toy={TOY} />; }
+// (sideways the line stands in the empty sky beside the tree: at the foot it lay over the pegs)
+const CSS = '@media (orientation: landscape) { .ft .ft-line { left: auto; right: calc(env(safe-area-inset-right, 0px) + 24px); bottom: auto; top: calc(env(safe-area-inset-top, 0px) + 20px); transform: none; } }';
+export default function App() { return <><style>{CSS}</style><ToyPage toy={TOY} /></>; }
