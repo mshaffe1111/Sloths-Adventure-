@@ -15,6 +15,7 @@ import { drawGiant, giantK } from './storyGiant.ts';
 import { drawStatue, statueK } from './storyStatue.ts';
 import { drawTen } from './storyTen.ts';
 import { tallStrips } from './storyTall.ts';
+import { drawThreads } from './storyThreads.ts';
 import { drawCastleBackdrop, FORTRESS_CASTLE } from './castleSprites.ts';
 import { drawDotStoryFrame, poseFrame, warmStoryDot } from './dotSprite.ts';
 import { leaveStoryGuardians, warmStoryGuardians } from './storyGuard.ts';
@@ -1214,37 +1215,6 @@ function drawSetPiece(ctx: CanvasRenderingContext2D, world: number, mood: StoryS
       }
       break;
     }
-    case 4: {
-      // great waterfall
-      const wx = w * 0.7;
-      const wg = ctx.createLinearGradient(0, 0, 0, h * 0.8);
-      wg.addColorStop(0, 'rgba(255, 255, 255, 0.85)');
-      wg.addColorStop(1, 'rgba(200, 235, 255, 0.55)');
-      ctx.fillStyle = wg;
-      ctx.beginPath();
-      ctx.moveTo(wx - 70, 0);
-      ctx.lineTo(wx + 70, 0);
-      ctx.lineTo(wx + 100, h * 0.8);
-      ctx.lineTo(wx - 100, h * 0.8);
-      ctx.closePath();
-      ctx.fill();
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.7)';
-      ctx.lineWidth = 3;
-      for (let i = 0; i < 9; i++) {
-        const sx = wx - 60 + i * 15;
-        const off = (t * 220 + i * 70) % 160;
-        ctx.beginPath();
-        ctx.moveTo(sx, off);
-        ctx.lineTo(sx + 2, off + 90);
-        ctx.stroke();
-      }
-      const mist = ctx.createRadialGradient(wx, h * 0.8, 10, wx, h * 0.8, 200);
-      mist.addColorStop(0, 'rgba(255, 255, 255, 0.7)');
-      mist.addColorStop(1, 'rgba(255, 255, 255, 0)');
-      ctx.fillStyle = mist;
-      ctx.fillRect(wx - 220, h * 0.5, 440, h * 0.4);
-      break;
-    }
     case 5: {
       // giant orchid-draped spider webs (hung from the top of the view: upright, the old top is mid-screen, and its straight strand showed)
       ctx.strokeStyle = 'rgba(255, 255, 255, 0.65)';
@@ -1294,43 +1264,8 @@ function drawSetPiece(ctx: CanvasRenderingContext2D, world: number, mood: StoryS
       ctx.fillRect(0, h * 0.66, w, h * 0.14);
       break;
     }
-    case 3: {
-      // limestone sinkhole cave: stalagmites rising from the floor and glowworm threads hanging from the roof
-      const floorY = h * 0.8;
-      [[0.06, 120, 46], [0.16, 70, 30], [0.84, 150, 52], [0.95, 90, 34], [0.58, 46, 22]].forEach(([px, ph, pw]) => {
-        const x = (px as number) * w;
-        const hh = ph as number;
-        const ww = pw as number;
-        const g = ctx.createLinearGradient(x - ww, 0, x + ww, 0);
-        g.addColorStop(0, '#6f8c8a');
-        g.addColorStop(1, '#1d3a40');
-        ctx.fillStyle = g;
-        ctx.beginPath();
-        ctx.moveTo(x - ww, floorY + 8);
-        ctx.quadraticCurveTo(x - ww * 0.35, floorY - hh * 0.6, x, floorY - hh);
-        ctx.quadraticCurveTo(x + ww * 0.35, floorY - hh * 0.6, x + ww, floorY + 8);
-        ctx.fill();
-      });
-      for (let i = 0; i < 30; i++) {
-        const x = ((i * 0.6180339) % 1) * w;
-        const len = 40 + ((i * 67) % 150);
-        ctx.strokeStyle = 'rgba(190, 240, 230, 0.4)';
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.moveTo(x, 0);
-        ctx.lineTo(x, len);
-        ctx.stroke();
-        for (let y = 12 + (i % 5); y < len; y += 10 + (i % 4) * 3) {
-          const tw = 0.5 + 0.5 * Math.sin(t * 1.4 + i * 1.7 + y * 0.2);
-          const gg = ctx.createRadialGradient(x, y, 0, x, y, 7);
-          gg.addColorStop(0, `rgba(125, 255, 224, ${0.35 + 0.4 * tw})`);
-          gg.addColorStop(1, 'rgba(125, 255, 224, 0)');
-          ctx.fillStyle = gg;
-          ctx.fillRect(x - 7, y - 7, 14, 14);
-        }
-      }
-      break;
-    }
+    // (the grotto's glowworms, World 3's own painted strand. World 4 has none: its painting has its own falls)
+    case 3: drawThreads(ctx, w, -top, h * 0.8, t); break;
     case 2: {
       // river with stepping stones
       const wg = ctx.createLinearGradient(0, h * 0.58, 0, h * 0.8);
@@ -1586,9 +1521,9 @@ function drawPlanned(ctx: CanvasRenderingContext2D, scene: StoryScene, t: number
   } else {
     ctx.save();
     ctx.translate(0, -top);
-    // (upright, World 7: the painting is not blown up to the tall screen, where only a few leaves of it were left, but as near as in the levels, its land behind the ground he stands on and its sky over it)
+    // (upright, storyTall.ts's worlds: the painting is not blown up to the tall screen, where only a few leaves of it were left, but as near as in the levels, its land behind the ground he stands on and its sky over it)
     //  (its nearest trees end just at the top of the screen, however tall that is: past their end the painting is only stripes)
-    const tall = scene.world === 7 && vh > w * 1.3 ? tallStrips(top + h * ground) : null, view = tall?.view ?? vh * (1 + lift) + 4;
+    const tall = vh > w * 1.3 ? tallStrips(scene.world, top + h * ground) : null, view = tall?.view ?? vh * (1 + lift) + 4;
     withBakeScale(STORY_BAKE, () => renderScenery(ctx, scene.world, camX, 0, w, view, t, true, tall?.strips ?? view));
     ctx.restore();
     drawSetPieceScrolled(ctx, scene.world, scene.mood, w, h, t, scene.castle, scroll, top);
