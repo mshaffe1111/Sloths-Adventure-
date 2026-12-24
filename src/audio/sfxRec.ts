@@ -73,8 +73,6 @@ export const RULES: Readonly<Record<string, Partial<Rule>>> = {
  */
 export const MIX_DB: Readonly<Record<string, number>> = {
   stepMoss: -6, stepWood: -6, stepStone: -6, stepWater: -6, landing: -5, jump: -5, doubleJump: -3, flower: -4, swish: -3,
-  // (in 1-1 these three stood 0.1 to 1.2 dB over the music's loudest moment, at the output; ENG-W5T, 12-24)
-  eagle: -3, checkpoint: -3, oneUp: -3,
 };
 
 export const ruleFor = (fx: string): Rule => ({ ...BASE, ...(RULES[fx] ?? (fx.startsWith('hit_') ? { gap: 0.04 } : fx.startsWith('ko_') ? { gap: 0.1, cap: 2 } : {})) });
