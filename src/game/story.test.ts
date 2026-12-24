@@ -338,3 +338,8 @@ test('HOME IS HOME: from "Home was exactly the way they\'d left it" on, the endi
   const P = finalePanels([]), at = P.findIndex((p) => p.text.startsWith('Home was exactly the way')); assert.ok(at > 0);
   for (const p of P.slice(at)) assert.equal(p.scene.world, 1, p.text);
 });
+
+test('THE COLLARS FALL WHERE THE GUARDIANS STAND: after Thornbark\'s one picture in World 7 the ending is back in World 10 by day, to the sunrise and past it', () => {
+  const P = finalePanels([]), of = (t: string) => P.findIndex((p) => p.text.startsWith(t)), a = of('The iron collars cracked'), b = of('The sun was just coming up'); assert.ok(a > 0 && b > a);
+  assert.equal(P[a - 1].scene.world, 7); for (const p of P.slice(a, b + 1)) assert.deepEqual([p.scene.world, p.scene.mood], [10, 'day'], p.text);
+});
