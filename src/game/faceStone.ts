@@ -220,15 +220,15 @@ export function shineWalls(l: Pick<FaceLaid, 'baseY' | 'shines'>, r: Pick<FaceRu
 }
 /**
  * THE GREAT HAND'S OWN FINGERTIPS come up out of the hole ahead of its palm (READ-2 took the light on the walls for warning tape, then for a ladder; the lead, 12-23): from the moment the first tile over it
- * goes (`reach`: since then, s) they rise out of the dark to `seen` under the floor, where they are in sight whichever way he holds the phone, and from there on they climb as the palm comes: under his feet when he
- * may fall. The y of the highest, or null: none (nothing has gone yet, or the palm has them)
+ * goes (`reach`: since then, s) they rise out of the dark to `seen` under the floor, where they are just in sight whichever way he holds the phone, and from there on they climb as the palm comes, slowly and then faster: far and dark is not yet, right under his feet and light is now, when he
+ * may fall (high from the start they said 'I have you', and he fell through them). The y of the highest, or null: none (nothing has gone yet, or the palm has them)
  */
-export const TIPS = { rise: 0.8, seen: 135, near: 22 } as const;
+export const TIPS = { rise: 0.8, seen: 172, near: 20 } as const;
 export function handTips(l: Pick<FaceLaid, 'baseY' | 'shines'>, r: Pick<FaceRun, 'phase' | 'up'>, reach: number): number | null {
   const s = l.shines;
   if (!s || reach <= 0 || (r.phase !== 'breath' && r.phase !== 'move')) return null;
-  const q = Math.min(1, reach / TIPS.rise), seen = TIPS.seen - Math.min(30, 15 * Math.max(0, reach - TIPS.rise)), u = r.phase === 'move' ? Math.min(1, r.up / (l.baseY - s.out)) : 0;
-  const y = s.from + 40 + (s.to + seen - s.from - 40) * q * (2 - q) - (seen - TIPS.near) * u;
+  const q = Math.min(1, reach / TIPS.rise), seen = TIPS.seen - Math.min(12, 6 * Math.max(0, reach - TIPS.rise)), u = r.phase === 'move' ? Math.min(1, r.up / (l.baseY - s.out)) : 0;
+  const y = s.from + 40 + (s.to + seen - s.from - 40) * q * (2 - q) - (seen - TIPS.near) * u ** 1.6;
   return l.baseY - r.up > y ? y : null;
 }
 /** the walls' light: how far up it stands at once, how much faster than the floor's it climbs, how strong it begins; and a finger that has bent away sinks with its pole for this long (s), so fast (px/s²) */

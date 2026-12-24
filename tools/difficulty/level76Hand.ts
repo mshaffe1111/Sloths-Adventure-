@@ -30,7 +30,8 @@ export function hand76(r: Seen76, set: Setting, who: Who, seed: number, { leaf =
   const O = M.once, L = M.rest, ceil = e.pieces.find((q) => q.kind === 'ceiling') as unknown as { rows: Array<{ stones: Array<{ phase: string }> }> }, solid = r.platforms.filter((q) => Math.abs(q.y - M.beats[3].y) < 1);
   /** floor right under him, or just before him as he comes down: no thumb jumps there */
   const over76 = (x: number) => solid.some((q) => !q.broken && x > q.x - 34 && x < q.x + q.width + 12);
-  const edge = (x: number) => { const on = solid.find((q) => !q.broken && x >= q.x && x <= q.x + q.width); return on ? on.x + on.width - x : 999; };
+  // (a foot still on it, his middle already past its end: he is at the very edge, not on ground without one)
+  const edge = (x: number) => { const on = solid.find((q) => !q.broken && x >= q.x && x <= q.x + q.width) ?? solid.find((q) => !q.broken && r.p.grounded && x > q.x && x <= q.x + q.width + 19); return on ? Math.max(0, on.x + on.width - x) : 999; };
   const late = HANDS[who].late, face = e.pieces.find((q) => q.kind === 'face') as unknown as FacePiece, palm = r.platforms.find((q) => q.id === face.rows[0].stone)!, tries: Record<number, number> = {};
   let rs = seed * 7919 + 13; const rnd = () => (rs = (Math.imul(rs, 1664525) + 1013904223) >>> 0) / 4294967296;
   let misses = 0, on76 = -1, go = 0, over = 0, jumps = 0, flick = 0, dare = 0, trod = NaN, lag = 0, wait = -1, second = true;

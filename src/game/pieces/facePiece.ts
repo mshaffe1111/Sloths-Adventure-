@@ -169,7 +169,7 @@ export class FacePiece implements StagePiece {
   private drawHand(ctx: CanvasRenderingContext2D, l: FaceLaid, a: Platform, s: Platform, i: number, light: number, t: number, host: PieceHost) {
     const sunk = a.broken ? this.sunk[i] ?? 0 : 0, heard = this.runs[i].phase === 'shut' ? 0 : this.runs[i].phase === 'breath' ? light : 1;
     const top = handTips(l, this.runs[i], this.reach[i] ?? 0), sh = l.shines;
-    if (top !== null && sh) drawGreatTips(ctx, s.x, s.width, top, Math.min(s.y, sh.from + 80), Math.max(0, Math.min(1, 1 - (top - sh.to - TIPS.near) / (TIPS.seen + 60))), host.t);
+    if (top !== null && sh) drawGreatTips(ctx, s.x, s.width, top, Math.min(s.y, sh.from + 80), Math.max(0, Math.min(1, 1 - (top - sh.to - TIPS.near) / (TIPS.seen - TIPS.near))), host.t);
     drawGreatPalm(ctx, s.x, s.y, s.width, l.baseY + FACE.h, heard);
     if (sunk > SHINE.sinks) return;
     const foot = l.shines?.from ?? a.y + 460, fall = 0.5 * SHINE.g * sunk * sunk;

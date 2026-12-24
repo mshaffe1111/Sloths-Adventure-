@@ -53,7 +53,7 @@ test('the hand is seen coming from the first tile on: its fingertips are up out 
     assert.equal(handTips(l, { phase: 'breath', up: 0 }, 0), null, 'nothing has gone yet');
     assert.equal(handTips(l, { phase: 'shut', up: 0 }, 3), null); assert.equal(handTips(l, { phase: 'back', up: 300 }, 3), null);
     const y = (up: number, reach: number) => handTips(l, { phase: up ? 'move' : 'breath', up }, reach)!;
-    assert.ok(y(0, 0.05) > T.floor + 300, 'out of the dark'); assert.ok(y(0, TIPS.rise) <= T.floor + 160 - 20, 'in sight in the picture of the row, palmRoom');
+    assert.ok(y(0, 0.05) > T.floor + 300, 'out of the dark'); assert.ok(y(0, TIPS.rise) <= T.floor + 180, 'just in sight'); assert.ok(y(out / 2, 3) - T.floor > 90, 'half way it is still far: not yet');
     let was = Infinity; for (let k = 1; k <= 60; k++) { const up = Math.max(0, (k - 30) / 30) * out, v = y(up, k * 0.05); assert.ok(v < was && v > T.floor, `step ${k}`); was = v; }
     assert.ok(was - T.floor < 30, `${was - T.floor} px under his feet`);
     assert.equal(handTips(l, { phase: 'move', up: l.baseY - T.floor }, 5), null, 'the palm has them');
