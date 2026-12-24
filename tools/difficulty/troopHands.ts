@@ -51,7 +51,7 @@ for (const h of hands) {
       if (on > part) { secs[part].push(r.t - at0); lost[part].push(loss[part]); through[part]++; at0 = r.t; part = on; }
     }
     if (b.part === 'home') { secs[part].push(r.t - at0); lost[part].push(0); through[part]++; }
-    if (process.env.LOG) console.log(b.log.map((q) => `${q.t.toFixed(2)} ${q.what} ${q.who + 1}`).join(' | '));
+    if (process.env.LOG) console.log(t.log.map((q, i) => (q.what === 'down' || q.what === 'set' || q.what === 'miss') ? `${q.what} off ${q.who + 1} (asked ${(t.log.slice(0, i).reverse().find((z) => z.what === 'throw')!.t - (t.log.slice(0, i).reverse().find((z) => z.what === 'asks')?.t ?? NaN)).toFixed(2)} before, for ${(t.log.slice(0, i).reverse().find((z) => z.what === 'asks')?.who ?? -2) + 1})` : '').filter(Boolean).join(' | '), '\n   ',b.log.map((q) => `${q.t.toFixed(2)} ${q.what} ${q.who + 1}`).join(' | '));
     backs.push(t.log.filter((q) => q.what === 'back').length); bonks.push(b.log.filter((q) => q.what === 'bonk').length); drops.push(b.log.filter((q) => q.what === 'dropped').length);
   }
   const avg = (l: number[]) => (l.length ? (l.reduce((a, q) => a + q, 0) / l.length).toFixed(1) : '-');

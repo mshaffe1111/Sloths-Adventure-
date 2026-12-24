@@ -33,7 +33,7 @@ export const TROOP = {
   /** its hands take him to its own swing this fast (1/s) */
   draw: 9,
   /** the one who is thrown to opens its eyes and holds up its hands this long before the moment (s): a thumb needs it */
-  sees: 0.34,
+  sees: 0.42,
   /** a flick this long (s) before the moment is kept, and it lets go AT the moment (the lead, 12-24: "let the monkey help, not the swing"). Late stays late */
   keeps: 0.35,
   /** a monkey that has just let go does not catch him again for this long (s) */
@@ -63,6 +63,14 @@ export interface MonkeyRow { x: number; y: number;
 export const onward = (rows: readonly MonkeyRow[], i: number): number[] => (rows[i].to ?? [1]).map((k) => i + k).filter((k) => k < rows.length);
 /** `words`: a toy's own few, over the monkey who has him then */
 export interface TroopRow { monkeys: MonkeyRow[]; words?: Array<{ at: number; text: string }> }
+/**
+ * The view opened just as far as this box needs, with these two pieces placing the picture themselves (layView): the engine's own framing keeps the box clear of the HUD's band and over the thumbs, which
+ * sideways left half the height unused and him a third smaller. `least`: the narrowest the view has been this way up. A box as wide as that opening, and no height, is what PieceHost.frame is given
+ */
+export function openFor(b: { x0: number; x1: number; y0: number; y1: number; wide?: number }, v: { w: number; h: number }, least: { up: number; side: number }): { x0: number; x1: number; y0: number; y1: number; wide?: number } {
+  const way = v.h > v.w ? 'up' as const : 'side' as const, w0 = (least[way] = Math.min(least[way], v.w)), h0 = (w0 * v.h) / v.w, k = Math.max(1, (b.x1 - b.x0 + 16) / w0, (b.y1 - b.y0 + (way === 'up' ? 150 : 24)) / h0), mid = (b.x0 + b.x1) / 2, half = (k * w0 - 88) / 2, y = (b.y0 + b.y1) / 2;
+  return { x0: mid - half, x1: mid + half, y0: y - 5, y1: y + 5, wide: b.wide };
+}
 export interface Fly { x: number; y: number; vx: number; vy: number }
 
 /** the lean `s` from now, his thumb as it is */

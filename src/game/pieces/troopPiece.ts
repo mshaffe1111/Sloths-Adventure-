@@ -7,7 +7,7 @@ import { HANG_DROP } from '../rope.ts';
 import { drawMonkey } from '../troopArt.ts';
 import { drawHeroSloth } from '../vectorArt.ts';
 import { sound } from '../audio.ts';
-import { TROOP, caughtBy, eyesOpen, flown, onward, flyStep, leanIn, handsAt, hangAt, throwAt, wayAt, type Fly, type MonkeyRow, type TroopRow } from '../troop.ts';
+import { TROOP, caughtBy, eyesOpen, flown, onward, flyStep, leanIn, openFor, handsAt, hangAt, throwAt, wayAt, type Fly, type MonkeyRow, type TroopRow } from '../troop.ts';
 
 /** what happened, for the toy's page and the tests */
 export interface TroopLog { t: number; what: 'catch' | 'throw' | 'miss' | 'down' | 'asks' | 'back' | 'set'; who: number }
@@ -47,6 +47,7 @@ export class TroopPiece implements StagePiece {
   kept = 0;
   private best = -1;
   private t = 0;
+  private readonly least = { up: 1e9, side: 1e9 };
   private cam = { x: 0, y: 0, t: -9 };
   constructor(readonly row: TroopRow, private readonly tall: number) { this.freeAt = row.monkeys.map(() => -9); this.up = row.monkeys.map(() => 0); }
 
@@ -116,11 +117,13 @@ export class TroopPiece implements StagePiece {
       const by = caughtBy(rows, q, (i) => host.t >= this.freeAt[i] && eyesOpen(rows[i], host.t));
       const y1 = q.y + HANG_DROP, floor = q.vy > 0 ? host.platforms.find((f) => !f.broken && q.x > f.x && q.x < f.x + f.width && f.y >= y0 - 1 && f.y <= y1) : undefined;
       if (by >= 0) this.take(by, q.x, q.y, q.vx);
-      else if (floor || q.vy > 1100) {
+      else if (floor || q.vy > 900) {
         // (down: on something, or past every hand: he falls as ever from here)
         Object.assign(p, { x: q.x, y: floor ? floor.y - 1 : y1, vx: floor ? 0 : q.vx, vy: floor ? 40 : q.vy, hanging: false });
         if (floor && rows.some((m) => m.sits && Math.abs(q.x - m.x) <= m.sits + 40 && Math.abs(floor.y - m.y) < 4)) this.falls = 0; else this.falls++;
         this.fly = null; this.say(floor ? 'down' : 'miss', this.from);
+        const h = floor || this.begun < 0 ? undefined : rows[this.begun].home;
+        if (h) { host.setBack(h.x, h.y); this.say('set', this.begun); return; }
       }
     } else {
       // (lost: back at once to where this climb began)
@@ -150,7 +153,8 @@ export class TroopPiece implements StagePiece {
     BOX.x0 = m.x - 180; BOX.x1 = m.x + 180; BOX.y0 = Math.min(m.y - 10, p.y - 110); BOX.y1 = Math.max(m.y + TROOP.L + 95, p.y + 6);
     // (everyone he may go on to from here)
     for (const k of onward(rows, rows.indexOf(m))) { const q = rows[k]; BOX.x0 = Math.min(BOX.x0, q.x - (q.sits ? q.sits : 60)); BOX.x1 = Math.max(BOX.x1, q.x + 70); BOX.y0 = Math.min(BOX.y0, q.y - (q.sits ? 110 : 16)); }
-    host.frame(BOX);
+    if (this.fly) { BOX.x0 = Math.min(BOX.x0, p.x - 50); BOX.x1 = Math.max(BOX.x1, p.x + 50); }
+    host.frame(openFor(BOX, host.view, this.least));
   }
   /** the picture stands on the two of them, and he moves in it: it goes over to them slowly, and never swings with him */
   layView(host: PieceHost, cam: { x: number; y: number }) {
