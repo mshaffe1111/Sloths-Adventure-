@@ -30,7 +30,7 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].map(async ([id
   await page.waitForTimeout(1500);
   const far = await page.evaluate(async (set) => {
     const { pilot } = await import('/tools/engine/d75pilot.mjs'), { MARKS_75 } = await import('/src/game/direct/hall75Harness.ts');
-    const e = window.__engine(), i = e.input, p = e.player, k = e.pieces.find((q) => q.kind === 'sentry'), go = pilot(MARKS_75[set], {}); e.isPaused = true; let held = 0;
+    const e = window.__engine(), i = e.input, p = e.player, k = e.pieces.find((q) => q.kind === 'sentry'), go = pilot(MARKS_75[set], { looks: 4 }); e.isPaused = true; let held = 0;
     window.__marks = MARKS_75[set];
     window.__go = (n) => {
       let w;
@@ -41,18 +41,20 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].map(async ([id
         if (pad.punch) i.triggerTouchPunch();
         e.update(1 / 30);
       }
-      e.render(); return { x: Math.round(p.x), up: Math.round(1000 - p.y), hp: p.hp, men: w.men.map((m) => m.phase), moss: w.men.some((m) => m.moss > 0.9), gift: w.men[0].given };
+      e.render(); return { x: Math.round(p.x), up: Math.round(1000 - p.y), hp: p.hp, men: w.men.map((m) => m.phase), moss: w.men.some((m) => m.moss > 0.9), gift: w.men[0].given, bye: k.log.some((q) => q.what === 'goodbye') && w.men.filter((m) => m.moss > 0.6).length >= 3 };
     };
     return MARKS_75[set].exit.x;
   }, setting);
   const marks = await page.evaluate(() => { const M = window.__marks; return { holes: M.holes, doors: M.doors.map((d) => d.door), beats: M.beats.map((b) => b.x0), sill: M.sill }; });
-  const want = [['1-slabs', 700], ['2-present', 'gift'], ['3-cracks', 2960], ['4-look-there', 3640], ['5-pair', 5570], ['5-moss', 'moss'], ['6-tile', 6120], ['6-door', marks.doors[0] - 60], ['7-three', marks.beats[6] + 330], ['7-hole', marks.holes[0][0] + 230], ['7-over', marks.holes[0][1] + 60], ['7-door', marks.doors[1] - 60], ['8-five', marks.beats[7] + 420],
-    ['8-hole', marks.holes[1][0] + 480], ['9-hole', marks.holes[2][0] + 480], ['9-hole-end', marks.holes[2][0] + 1200], ['9-tile', marks.holes[2][1] + 340], ['9-door', marks.doors[2] - 60], ['10-sill', marks.sill - 30], ['10-over', 'over'], ['10-end', far - 60]].filter((q) => !process.env.WHAT || process.env.WHAT.split(',').some((z) => q[0].startsWith(z)));
+  const H = marks.holes, B = marks.beats, Hn = H.length;
+  const want = [['1-line', 500], ['1-letters', 2080], ['2-present', 'gift'], ['3-cracks', B[2] + 420], ['4-look-there', B[3] + 380], ['5-pair', B[4] + 130], ['5-moss', 'moss'], ['6-tile', B[5] + 330], ['6-hole', H[0][0] + 330], ['6-out', H[0][1] + 130], ['6-door', marks.doors[0] - 60], ['7-three', B[6] + 200], ['7-hole', H[1][0] + 400], ['7-island', H[1][1] + 90],
+    ['7-door', marks.doors[1] - 60], ['8-five', B[7] + 300], ['8-hole', H[3][0] + 480], ['8-island', H[3][1] + 220], ['9-hole', H[Hn - 2][0] + 640], ['9-island', H[Hn - 2][1] + 100], ['9-one-by-one', H[Hn - 2][1] + 215], ['9-hole-two', H[Hn - 1][0] + 640], ['9-door', marks.doors[2] - 60], ['10-sill', marks.sill - 30], ['10-goodbye', 'bye'], ['10-end', far - 60]].filter((q) => !process.env.WHAT || process.env.WHAT.split(',').some((z) => q[0].startsWith(z)));
   let t = 0, still = 0, most = 0, was = 0; const film = !!process.env.CLIP; let k = 0;
   for (let n = 0; t < 400 && (n < want.length || film); t += 2 / 30) {
     const r = await page.evaluate(() => window.__go(2)); still = Math.abs(r.x - was) < 2 ? still + 2 / 30 : 0; most = Math.max(most, still); was = r.x;
+    if (process.env.WHAT === 'end' && r.x < marks.sill - 40) continue;
     if (film) { await page.screenshot({ path: path.join(out, `${id}-${String(k++).padStart(5, '0')}.jpg`), type: 'jpeg', quality: 75 }); if (r.x > far - 70) break; continue; }
-    const w = want[n][1]; if (w === 'over' ? r.up > 262 && r.x < marks.sill - 60 : typeof w === 'number' ? r.x >= w : r[w]) { await page.waitForTimeout(400); await page.screenshot({ path: path.join(out, `${id}-${String(n).padStart(2, '0')}-${want[n][0]}.png`) }); n++; }
+    const w = want[n][1]; if (typeof w === 'number' ? r.x >= w : r[w]) { await page.waitForTimeout(w === 'bye' ? 0 : 300); await page.screenshot({ path: path.join(out, `${id}-${String(n).padStart(2, '0')}-${want[n][0]}.png`) }); n++; }
     if (r.x > far - 40) break;
   }
   console.log(id, setting, `${was > far - 90 ? 'OUT' : 'at x ' + was} after ${t.toFixed(1)} s, thumb still at most ${most.toFixed(1)} s`);
