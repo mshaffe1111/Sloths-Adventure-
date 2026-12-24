@@ -610,6 +610,12 @@ for (const s of ['normal', 'easy'] as const) test(`${s}: the little one's run: o
   // (Pokey stands in his way: he waits against his feet, and is off again as Pokey hops out of it; never through him)
   put(b, X + 650, E.base); run(b, { left: true }, () => z.phase === 'roll', 4); put(b, X + 300, E.base); for (let k = 0; k < 90; k++) b.frame({}); assert.equal(z.phase, 'roll'); assert.ok(Math.abs(z.x - b.p.x - 19) < 3, `${z.x - b.p.x}`); const x = z.x; for (let k = 0; k < 60; k++) b.frame({}); assert.equal(z.x, x);
   put(b, X + 500, E.base); run(b, {}, () => z.phase === 'in', 5);
+  // (leaned the wrong way on the ground: the far wall turns him round, once, and he rolls home past where he lay, waiting at Pokey's feet till Pokey is out of his way. Nobody laughs)
+  const e = chairToy(BRINK_TOY, () => brinkRooms([RUN_ROOM]), s), ep = (e.e.pieces as Array<{ kind: string }>).find((k) => k.kind === 'roller') as unknown as RollerPiece, er = ep.stones[0].r;
+  put(e, X + 390, E.base - 480); run(e, R, () => er.phase === 'roll', 4); run(e, {}, () => er.phase === 'sleep', 9); put(e, X + 550, E.base); run(e, R, () => er.phase === 'roll', 4); run(e, {}, () => ep.log.some((k) => k.what === 'turn'), 4); assert.ok(er.x + 52 > X + 718);
+  for (let k = 0; k < 75; k++) e.frame({}); assert.equal(er.phase, 'roll'); assert.ok(Math.abs(er.x - e.p.x - 19) < 3, 'at his feet'); put(e, X + 600, E.base - 200); e.p.grounded = false; run(e, {}, () => er.phase === 'in', 9); assert.equal(lies(E, ep.stones), 'L40,0');
+  assert.deepEqual(ep.log.filter((k) => k.what === 'turn' || k.what === 'laugh').map((k) => k.what), ['turn']);
+  assert.deepEqual(pushed(RUN_ROOM, [{ mid: 360, up: 0, size: 52 }], 0, 1), { stones: [{ mid: 40, up: 0, size: 52 }], won: true, undone: false });
   // (under the edge he is about to fall from: he waits up there)
   const c = chairToy(BRINK_TOY, () => brinkRooms([RUN_ROOM]), s), w = (c.e.pieces as Array<{ kind: string }>).find((k) => k.kind === 'roller') as unknown as RollerPiece, u = w.stones[0].r;
   put(c, X + 490, E.base - 480); run(c, { left: true }, () => u.phase === 'roll', 4); put(c, X + 280, E.base - 240); for (let k = 0; k < 90; k++) c.frame({}); assert.ok(Math.abs(E.base - u.y - 52 - 480) < 1, 'he fell on him'); put(c, X + 180, E.base - 240); run(c, {}, () => u.phase === 'sleep', 5); assert.equal(lies(E, w.stones), 'L280,240');
