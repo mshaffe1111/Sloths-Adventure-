@@ -9,7 +9,7 @@ import { canvasLost } from './canvasLost.ts';
 import { wallStones, type WallStone } from './courtWall.ts';
 import { layHour, skyHour, skyHourKey } from './skyHours.ts';
 
-export interface HouseRow { x0: number; x1: number; y0: number; y1: number; /** the middles of the columns it stands on, and how deep they go: each on ground, or down into a pit's dark. `y1` at `y0`: columns alone, under something else's stone */ legs: readonly number[]; foot: number; /** its columns go on down out of sight */ deep?: true }
+export interface HouseRow { x0: number; x1: number; y0: number; y1: number; /** the middles of the columns it stands on, and how deep they go: each on ground, or down into a pit's dark. `y1` at `y0`: columns alone, under something else's stone */ legs: readonly number[]; foot: number; /** its columns go on down out of sight */ deep?: true; /** columns alone, put under another level's own stone (7-1, 7-2): the court walls round them keep their look */ plain?: true }
 export interface House extends HouseRow { c?: HTMLCanvasElement; hour?: string }
 /** a window: how wide and high, how far from one to the next and from a storey to the next, its sill over the building's foot (px) */
 export const HOUSE = { window: { w: 66, h: 104 }, every: 210, storey: 262, sill: 92, side: 58 } as const;

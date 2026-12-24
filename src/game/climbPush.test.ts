@@ -33,9 +33,12 @@ const vine = (id: number, x: number, more = {}): Vine => ({ id, x, topY: 900, bo
 const bare = (vines: Vine[]) => (w: number) => { const r = new TouchRig('1-1', 1, w); r.r.bare([floor], vines); return r; };
 /** the dug hall: a hollow with rock over it and to its right, he on that right wall right under the roof, or on the roof */
 const HALL = ['........', '.######.', '.######.', '.######.', '.....##.', '.....##.', '.....##.', '........'];
+/** the same with one shaft, on the far side of the wall: that roof leads up nowhere */
+const CLOSED = HALL.map((q, r) => (r > 0 && r < 4 ? '#######.' : q));
+let rows = HALL;
 function dug(on: 'wall' | 'roof') {
   return (w: number) => {
-    const r = new TouchRig(DUG_TOY, 1, w), h = { x0: DUG_ROW.x0, y: DUG_ROW.y, rows: HALL }, X = leftOf(h, 4) + 320, Y = topOf(h, 4), e = r.r.e as unknown as { dugHold: DugHold | null; dugFrom: unknown };
+    const r = new TouchRig(DUG_TOY, 1, w), h = { x0: DUG_ROW.x0, y: DUG_ROW.y, rows }, X = leftOf(h, 4) + 320, Y = topOf(h, 4), e = r.r.e as unknown as { dugHold: DugHold | null; dugFrom: unknown };
     const s: DugHold = on === 'wall' ? { on, d: 1, hx: X, hy: Y + 1, fresh: true } : { on, d: 1, hx: X - 160, hy: Y, fresh: true };
     Object.assign(r.p, { vx: 0, vy: 0, grounded: false, climbing: on === 'wall', hanging: on === 'roof', x: on === 'wall' ? X - DUG.body : s.hx, y: s.hy + HANG_DROP });
     e.dugHold = s; e.dugFrom = { x: r.p.x, y: r.p.y };
@@ -53,10 +56,11 @@ const HOLDS: Record<string, { make: (w: number) => TouchRig; ready?: (r: TouchRi
   'a dug roof': { make: dug('roof'), done: (r, x, d) => !!r.p.hanging && (r.p.x - x) * d > 20 },
 };
 const DUGS = ['a dug wall, under its roof', 'a dug roof'];
-function all<T>(fn: () => T): T {
+function all<T>(fn: () => T, hall = HALL): T {
+  rows = hall;
   DIRECT_LEVELS[NET_TOY] = { id: NET_TOY, layouts: [{ normal: netToyLayout('normal'), easy: netToyLayout('easy') }] };
-  const lay = dugLayout(HALL); DIRECT_LEVELS[DUG_TOY] = { id: DUG_TOY, layouts: [{ normal: lay, easy: lay }] };
-  try { return withFixtureConfig(threadFixtureLevel(NET_TOY), () => withFixtureConfig(threadFixtureLevel(DUG_TOY), fn)); } finally { delete DIRECT_LEVELS[NET_TOY]; delete DIRECT_LEVELS[DUG_TOY]; }
+  const lay = dugLayout(hall); DIRECT_LEVELS[DUG_TOY] = { id: DUG_TOY, layouts: [{ normal: lay, easy: lay }] };
+  try { return withFixtureConfig(threadFixtureLevel(NET_TOY), () => withFixtureConfig(threadFixtureLevel(DUG_TOY), fn)); } finally { rows = HALL; delete DIRECT_LEVELS[NET_TOY]; delete DIRECT_LEVELS[DUG_TOY]; }
 }
 function push(what: string, way: Way, w: number, d: 1 | -1, px: number, ms: number): { did: boolean; words: string } {
   const H = HOLDS[what], r = H.make(w); H.ready?.(r); r.clear(); r.run(200);
@@ -114,13 +118,27 @@ test('at the claw wall under its roof: up and then to the side in one touch take
     assert.ok(on, `${way} ${w}: ${r.words().join(' ')}`);
   }
 }));
-test('up the wall he dug a thumb that leans 20 or 25 degrees, or begins with a hook, climbs and stays on it, and does not slide off along the roof; up and over still leaps, the Pad too', () => all(() => {
+const LEANS: Record<string, Array<[number, number, number]>> = { straight: [[300, 0, -90]], '20 over': [[300, -33, -90]], '25 over': [[300, -42, -90]], 'a hook': [[60, -18, -4], [260, -24, -90]] };
+test('up the wall he dug a thumb that leans 20 or 25 degrees, or begins with a hook, climbs and stays on it; up and over still leaps, the Pad too', () => all(() => {
   for (const [way, w] of WAYS) {
-    for (const [name, pts] of Object.entries({ '20 over': [[300, -33, -90]], '25 over': [[300, -42, -90]], 'a hook': [[60, -18, -4], [260, -24, -90]] } as Record<string, Array<[number, number, number]>>)) {
+    for (const [name, pts] of Object.entries(LEANS)) {
       const r = low(w), x = r.p.x, y = r.p.y, e = r.r.e as unknown as { dugHold: DugHold | null }; let off = false;
       thumb(r, way, pts, 1200, () => { off ||= e.dugHold?.on !== 'wall'; });
       assert.ok(!off && r.p.x === x && r.p.y < y - 40, `${way} ${w}, ${name}: ${off ? 'off the wall' : ''} ${Math.round(r.p.x - x)}, up ${Math.round(y - r.p.y)}`);
     }
     const r = low(w), e = r.r.e as unknown as { dugHold: DugHold | null }; let go = false; thumb(r, way, [[90, -60, -60]], 500, () => { go ||= !e.dugHold; }); assert.ok(go, `${way} ${w}: up and over lets go`);
+  }
+}, CLOSED));
+test('where that roof leads up, up held goes on along it (dugHall.ts, the dead corners), and a thumb that leans or hooks does just what a straight one does, no more', () => all(() => {
+  for (const [way, w] of WAYS) {
+    const to: Record<string, number> = {};
+    for (const [name, pts] of Object.entries(LEANS)) {
+      const r = low(w), x = r.p.x, e = r.r.e as unknown as { dugHold: DugHold | null };
+      let back = 0; thumb(r, way, pts, 1200, () => { if (e.dugHold?.on === 'roof' && !e.dugHold.turn && r.p.vx < -1 && r.p.facing > 0) back++; });
+      assert.equal(back, 0, `${way} ${w}, ${name}: he looks the way he goes`);
+      to[name] = r.p.x - x; assert.ok(e.dugHold, `${way} ${w}, ${name}: he holds on`);
+    }
+    // (the hook's px up come a moment later or sooner: 0.2 s of the roof at the most)
+    for (const [name, far] of Object.entries(to)) assert.ok(far < -60 && Math.abs(far - to.straight) < 32, `${way} ${w}, ${name}: ${Math.round(far)}, straight ${Math.round(to.straight)}`);
   }
 }));
