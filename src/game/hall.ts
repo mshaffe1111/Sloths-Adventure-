@@ -400,6 +400,9 @@ export interface HallPlace extends HallRow { x: number; y: number; pass: readonl
 export interface HallLaid extends HallPlace { /** each piece's platform (id), in newHall's order */ plats: number[]; /** its floors that shut: column, floor, platform */ lids: Array<{ c: number; g: number; id: number }>; /** its walls and the ground under it, drawn by the hall: left, top, right, bottom */ walls: Array<[number, number, number, number]>; /** the narrow posts between two shafts (left, right, top): narrower than he is, so no painter lays them, the hall draws them itself, top and all */ posts: Array<[number, number, number]>; /** a hand that may lift him back up, by column (platforms; hallPalm.ts) */ palms: number[] }
 /** how long the passage outside a floor's side is (px); 0: a wall */
 export const passOf = (r: HallPlace, d: -1 | 1, f: number): number => Math.max(r.stair === d && (f === 0 || f === r.floors - 1) ? STAIR : 0, ...[r.in, r.out].map((q, i) => (q[0] === d && q[1] === f ? r.pass[i] : 0)));
+/** is this one of a hall's bare ledges, the stone between two shafts: a hand goes up and down on either side of it. It is where he waits for one, never a landing over a gap that a leap is asked for
+ *  (each hall is solved and every fall in it ends unhurt: hall.test.ts) */
+export const isLedge = (h: Pick<HallPlace, 'x' | 'y' | 'cols' | 'floors'>, p: Platform): boolean => p.width === LW && p.y >= h.y - 1 && p.y <= h.y + h.floors * FH && Array.from({ length: h.cols.length + 1 }, (_, k) => h.x + k * (PW + LW)).some((x) => Math.abs(p.x - x) < 1);
 /** a floor's ledges, plain floor and passages, in as few pieces as they make, left to right (as it is now: one that has shut is in it) */
 export function floorRuns(r: HallPlace, f: number): Array<[number, number]> {
   const W = wide(r), runs: Array<[number, number]> = [], span = (a: number, b: number) => { const l = runs[runs.length - 1]; if (l && l[1] >= a) l[1] = b; else runs.push([a, b]); };

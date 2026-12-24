@@ -3,7 +3,7 @@ import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { chairToy } from './direct/chairsToy.ts';
-import { LEVEL_76, level76Layout, MARKS_76, SAYS_76 } from './direct/level76.ts';
+import { LEVEL_76, level76Layout, MARKS_76, S76, SAYS_76 } from './direct/level76.ts';
 import { BAY, DUG_MOMENTS, FALLS, leftOf, topOf, type DugHall } from './dugHall.ts';
 import { hallCosts } from './direct/hallCosts.ts';
 import { pictureHand } from '../../tools/difficulty/pictureHand.ts';
@@ -136,7 +136,7 @@ test('2: his two lines, the lead\'s words to the letter: the first as he steps o
   assert.deepEqual(SAYS_76.map((q) => q[1]), ['I hold it up. Then I go.', 'What I dig in there falls out here.']);
   for (const s of BOTH) {
     const r = chairToy(LEVEL_76, level76Layout, s), hand = pictureHand(r, 'ordinary', 1, { through: true }), moments = (r.e as unknown as { moments: string[] }).moments; let fell = NaN;
-    for (let k = 0; k < 45 * 30; k++) { r.frame(hand.pad() ?? { right: true }); if (Number.isNaN(fell) && moments.includes(DUG_MOMENTS.fell)) fell = r.t; }
+    for (let k = 0; k < 45 * 30; k++) { const hop = r.p.grounded && k > 10 && r.p.vx < 1 && r.p.x < 900; /* (over the lintel in the empty hall) */ r.frame(hand.pad() ?? { right: true, press: hop, jump: hop }); if (Number.isNaN(fell) && moments.includes(DUG_MOMENTS.fell)) fell = r.t; }
     // (the last piece of it is down FALLS.drop s after it begins to fall)
     assert.deepEqual(r.said.map((q) => q.text), SAYS_76.map((q) => q[1]));
     assert.ok(r.said[1].t > fell + FALLS.drop, `${s}: said at ${r.said[1].t.toFixed(1)}, it fell from ${fell.toFixed(1)} on`);
@@ -210,4 +210,20 @@ test('planted: something in the hall that hurts, its foot gone, or something tha
   assert.match(red((r, H) => { const foot = topOf(H.hall, H.hall.rows.length); if (H.mode === 'open') for (const p of r.platforms) if (Math.abs(p.y - foot) < 1 && p.x < H.hall.x0 + 100 && p.x + p.width > H.hall.x0 + 100) p.y += 4000; if (H.mode === 'open' && r.p.y > topOf(H.hall, 2)) r.p.y = Math.max(r.p.y, foot + 6); }), /fell under its foot/);
   assert.match(red((r, H) => { const rows = H.hall.rows, y = rows.length - 1 - [...rows].reverse().findIndex((q) => q.includes('.')), x = rows[y].indexOf('.'); if (H.mode === 'open' && Math.abs(r.p.x - leftOf(H.hall, x) - BAY.w / 2) < 60 && Math.abs(r.p.y - topOf(H.hall, y + 1)) < 40) hurt(r); }), /he lost a heart at/);
   let done = false; assert.match(red((r, H) => { if (!done && H.mode === 'open' && r.p.y > topOf(H.hall, 2)) { done = true; r.stand(H.hall.x0 + 100, H.hall.y); } }), /put back \d+ px/);
+});
+
+test('a fallen lintel in the empty hall and past each hall: a thumb only held on comes to a stand at it, one plain hop has him over, and no flag stands on one; ENG-BOTS2\'s pace test read nothing to do there for up to 5.9 s', () => {
+  for (const s of BOTH) {
+    const M = MARKS_76[s], w = S76.fallen.w, at = [{ x: M.beats[0].x0 + S76.fallen.first, y: M.beats[0].y }, ...M.halls.map((h, k) => ({ x: h.x0 + 9 * BAY.w + S76.fallen.out[k], y: h.out }))];
+    for (const q of at) {
+      // (the first from before it; the others from past it, for the hall on their near side still stands)
+      const r = chairToy(LEVEL_76, level76Layout, s), d = q === at[0] ? 1 : -1, near = d > 0 ? q.x : q.x + w, go = d > 0 ? { right: true } : { left: true }; r.useRealInput(); r.stand(near - d * 90, q.y); const hp = r.p.hp;
+      assert.ok((r.e as unknown as { currentStage: { checkpoints: Array<{ x: number }> } }).currentStage.checkpoints.every((c) => c.x < q.x - 20 || c.x > q.x + w + 20), `${s}: a flag on the lintel at ${q.x}`);
+      for (let f = 0; f < 40; f++) r.frame(go);
+      assert.ok((near - r.p.x) * d > 0 && Math.abs(r.p.y - q.y) < 2, `${s}: held on he stands before it, at ${r.p.x.toFixed(0)}`);
+      if (d > 0) { for (let f = 0; f < 45; f++) r.frame({ ...go, press: f === 0, jump: f < 5 }); assert.ok(r.p.x > q.x + w && Math.abs(r.p.y - q.y) < 2, `${s}: over it, at ${r.p.x.toFixed(0)}`); }
+      else { let on = false; for (let f = 0; f < 45; f++) { r.frame({ ...go, press: f === 0, jump: f < 5 }); on ||= r.p.grounded && Math.abs(r.p.y - q.y + S76.fallen.h) < 2; } assert.ok(on, `${s}: one hop has him on it`); }
+      assert.ok(r.p.hp === hp, `${s}: at ${r.p.x.toFixed(0)}, ${r.p.y.toFixed(0)}`);
+    }
+  }
 });

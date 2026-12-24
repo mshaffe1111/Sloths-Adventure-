@@ -1,7 +1,7 @@
 /**
  * hallStone — 7-5's HALL OF THE STONE SENTRIES, carved out of World 7's own wall (SCOUT-W6; hall75.webp; how it is made: reference/art/w7-asks/hall.py): the niches they trot along in, their small doorways,
- * the face in its wall that opens for so many of them, its plate, the tile over sand, the stone a letter is cut in, the slab that comes, the window; dust, bald crown and present of a sentry.
- * heavyHallArt.ts, sentryHall.ts, slabArt.ts, stonePrintsArt.ts and sentryArt.ts say when and where. Every function says whether it
+ * the face in its wall that opens for so many of them, its plate, the tile over sand, the stone a letter is cut in, the slab that comes, the window; dust, bald crown and present of a
+ * sentry. heavyHallArt.ts, sentryHall.ts, slabArt.ts, stonePrintsArt.ts and sentryArt.ts say when and where. Every function says whether it
  * drew: false while the picture is not in yet.
  */
 import AT from '../assets/w7/hall75.json' with { type: 'json' };

@@ -81,7 +81,7 @@ function lay73(s: Setting, seed = 1) {
         pictures: [{ id: 'second', x: second, floor: F, kind: easy ? 'cross-water-easy' : 'cross-water', seed, keeps: true }],
       },
       {
-        name: '8 the ten', x0: ten, x1: end,
+        name: '8 the ten', x0: ten, x1: end, lessonsWait: true, /* (ten friends look at him, and then his own chair: nobody says "Reach the shrine" over that; the lead's play, 12-24) */
         // (solid under the sill past the ten: walking right under them led to an empty end)
         floors: [
           slab(ten, ten + W + 20, T0, 24), slab(ten + W + 20, ten + SHAFT.mass, T0), { ...slab(ten + SHAFT.rim, ten + SHAFT.at - CHAIR.w / 2, eleventh.y, SHAFT.seat - ledgeUp(1)), stone: 'shaft' },

@@ -132,7 +132,7 @@ export class BrowRoom {
   }
 
   draw(c: CanvasRenderingContext2D, host: PieceHost) {
-    const s = this.run, his = host.player.x - this.at.x, v = host.view, see = [v.x - this.at.x - 4, v.x + v.w / v.zoom - this.at.x + 4, v.y - this.at.y - 4, v.y + v.h / v.zoom - this.at.y + 4];
+    const s = this.run, his = host.player.x - this.at.x, v = host.view, see = [v.x - this.at.x - 4, v.x + v.w - this.at.x + 4, v.y - this.at.y - 4, v.y + v.h - this.at.y + 4];
     c.save();
     c.translate(this.at.x, this.at.y);
     drawBrow(c, s, this.look, his, see);

@@ -571,7 +571,7 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   // (ENG-W7DIG: the giant whose hand does what he did)
   golem: { id: GOLEM_TOY, layout: golemToyLayout, from: '7-1', cfg: { travel: 'right', asides: false } },
   // (DIRECT-65: the Golem's whole fight, on the live 7-10's own row: his level, his scenes after it)
-  golemring: { id: GOLEM_RING_TOY, layout: golemRingLayout, from: '7-10', cfg: { asides: false, miniIndex: 10, goalWords: 'Find out what the big one wants', newTalk: true } },
+  golemring: { id: GOLEM_RING_TOY, layout: golemRingLayout, from: '7-10', cfg: { asides: false, miniIndex: 10, goalWords: 'Find out what the big one wants' } },
   head: { id: HEAD_TOY, layout: headToyLayout, from: '7-1', cfg: { travel: 'right', asides: false } },
   heads: { id: HEADS_TOY, layout: headsToyLayout, from: '7-1', cfg: { travel: 'right', asides: false } },
   'heads-hard': { id: HEADS_HARD, layout: (s) => headsHardLayout(s), from: '7-1', cfg: { travel: 'right', asides: false } },

@@ -5,7 +5,7 @@
  * The log, the rock, the golden seed, the leaf curtain, the branches (whole, creaking, snapped), the perch, the earth banks, the moss
  * floor and the root wall. Every draw returns false until the atlas has loaded, and the caller then draws the old shapes.
  */
-import { stoneColumn } from './climbStone.ts';
+import { climbLook, loadClimb, stoneColumn } from './climbStone.ts';
 import { w6Deck } from './w6Deck.ts';
 import { drawW6Trunk, warmW6Trunk } from './w6TrunkArt.ts'; // (ENG-W6HERD)
 import { drawLeafPiece } from './leafSprites.ts';
@@ -23,7 +23,7 @@ import { drawCutArt } from './w1CutArt.ts';
 import { drawCrumbleTile } from './crumbleArt.ts';
 import { SHOWS_BREAK, breaks, drawCrumbs, dryBough } from './dryBough.ts';
 import { shakeOffset as breakShake } from './spanArt.ts';
-import { drawW7SwingLiana, drawW7TempleWall, HIGH_LEDGE, highLedge } from './w7TempleArt.ts';
+import { drawW7SwingLiana, drawW7TempleWall, HIGH_LEDGE, highLedge, meetsHigher } from './w7TempleArt.ts';
 import { drawW7Face } from './w7FaceArt.ts';
 import { drawW810Face } from './w810FaceArt.ts';
 import { shakeOffset } from './spanArt.ts';
@@ -69,6 +69,7 @@ export function setKitWorld(w: number) {
   kitWorld = hasKit(w) ? w : 1;
   stageWorld = w;
   if (w === 6) warmW6Trunk(); // (ENG-W6HERD)
+  if (w === 7) loadClimb(); // (its green way up is in before the first climb comes into view: asked for only then, 7-2's one climb stood there in the kit's brown vines first)
 }
 /** the world being played (World 1 paints its pits: w1Pits.ts) */
 let stageWorld = 1;
@@ -1572,7 +1573,7 @@ export function soilHangs(p: Platform, open: BankOpen, banks: readonly Platform[
  */
 export function drawBankArt(
   ctx: CanvasRenderingContext2D, p: Platform, open: BankOpen, moss: boolean, viewBottom = 0, view?: { x0: number; x1: number; y0?: number },
-  high?: { foot: number; runTop: number; left: boolean; right: boolean },
+  high?: { foot: number; runTop: number; left: boolean; right: boolean; underLeft?: boolean; underRight?: boolean },
 ): boolean {
   if (!protoArtReady()) return false;
   if (moss) {
@@ -2376,7 +2377,7 @@ function drawGround(ctx: CanvasRenderingContext2D, platforms: Platform[], banks:
       const q = banks.find((o) => o !== p && (side === 'l' ? Math.abs(o.x + o.width - p.x) < 2 : Math.abs(p.x + p.width - o.x) < 2));
       return !q || q.y - p.y >= HIGH_LEDGE;
     };
-    const wall = high && { ...high, left: drop('l'), right: drop('r') };
+    const wall = high && { ...high, left: drop('l'), right: drop('r'), ...meetsHigher(p, banks) };
     drawBankArt(ctx, p, how.open, false, view.y1 ?? 0, view, wall || undefined);
     if (over.length) {
       ctx.restore();
@@ -3279,7 +3280,7 @@ export function drawProtoScene(
     const cut = foot ? footCut(foot) : null;
     const end = cut ? cut.solid : bottom + 14;
     // (World 7's own: an old column with two roots wound round it, climbStone.ts; the kit's pillar was cut flat at both ends)
-    if (kitWorld === 7 && !cut && !st.pillars && stoneColumn(ctx, v.x, top, bottom, vy0, vy1, under !== undefined)) continue;
+    if (climbLook(v, kitWorld, !!cut || !!st.pillars) === 'column' && stoneColumn(ctx, v.x, top, bottom, vy0, vy1, under !== undefined)) continue;
     ctx.save();
     ctx.beginPath();
     ctx.rect(v.x - tw, top, tw * 2, end - top);

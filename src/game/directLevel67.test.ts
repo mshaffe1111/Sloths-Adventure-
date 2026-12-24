@@ -134,6 +134,23 @@ test('who walks off the board over the first raft is one hop under it and under 
   }
 });
 
+test('the plank closes the whole of that place, wall to wall: from the board, the plank and the raft, walking, dropping, one flick or two, either way and along, he is never under it', () => {
+  for (const s of SETTINGS) {
+    setDifficulty(s);
+    try {
+      const sim = new RealPlay('6-7', 1), at = sim.platforms.find((q) => q.y === MILL_LOW && q.width === 30 && q.height > 200)!, plank = sim.platforms.find((q) => q.y === MILL_LOW + 90 && q.x + q.width === at.x)!;
+      const left = sim.platforms.find((q) => q.type === 'solid' && q.height >= 200 && q.x + q.width === plank.x && q.y === MILL_LOW)!;
+      assert.ok(left && plank.width === at.x - left.x - left.width, `${s}: it touches the wall on both sides`);
+      let far = 0;
+      for (const [y, x0, x1] of [[MILL_LOW, left.x - 60, plank.x + 80], [MILL_LOW + 90, plank.x + 24, at.x - 24]] as const) for (let x = x0; x <= x1; x += 6) for (const go of [-1, 1, 0]) for (const flicks of [[], [0], [0, 9], [10], [10, 19]]) for (const turn of [999, 14]) {
+        sim.stand(x, y);
+        for (let f = 0; f < 60; f++) { const d = f < turn ? go : -go; sim.frame({ left: d < 0, right: d > 0, jump: flicks.length > 0, press: flicks.includes(f) }); if (sim.p.x > left.x + left.width && sim.p.x < at.x) far = Math.max(far, sim.p.y); }
+      }
+      assert.ok(far > MILL_LOW + 80 && far <= MILL_LOW + 91, `${s}: he got down to y ${Math.round(far)}`);
+    } finally { setDifficulty('normal'); }
+  }
+});
+
 test('the letter lies at the bottom of the pool: with every wheel turned by hand he dives to it and has it; with two of the three he cannot have it', () => {
   const have = (turn: readonly string[]): boolean => {
     const sim = new RealPlay('6-7', 1), at = stage('normal').wheels!;
