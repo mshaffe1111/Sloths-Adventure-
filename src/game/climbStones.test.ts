@@ -5,7 +5,7 @@ import { DT, type Pad, type RealPlay } from './realPlay.ts';
 import { CLIMB_FORK, FORK_HOME, forkLayout, CLIMB_ROW as T, CLIMB_TOY, FOURTEEN, climbPlaces, climbToyLayout, fourteenLayout as fourteen, type ClimbToy } from './direct/climbStonesHarness.ts';
 import { layDirect } from './direct/lay.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
-import { STONE, climbFaults, nextShown, outNow, own, stoneFace, wallBreath, type ClimbRow } from './climbStones.ts';
+import { STONE, climbFaults, nextShown, outNow, own, stoneFace, wallBreath, type ClimbRow, newStoneRun, slyStone } from './climbStones.ts';
 import { setBreath } from './faceStone.ts';
 import { climbSim, play } from '../../tools/difficulty/climbHand.ts';
 import { chairToy } from './direct/chairsToy.ts';
@@ -258,4 +258,18 @@ test('a rival is a place of a stone that climbs, as high as the one that stays h
   assert.match(as({ rival: { stone: 1, place: 5 } }), /rival is no place of a stone that climbs/);
   assert.match(as({ rival: { stone: 3, place: 0 } }), /rival is no place of a stone that climbs/);
   assert.match(as({ home: undefined }), /has a rival, yet does not stay home/);
+});
+
+test('a sly one sleeps like any other; he comes near under it and it opens one eye; he steps back and it frowns, and goes on; trodden on it is cross at once; a new try begins from nothing', () => {
+  const p = { x: 400, y: 300 }, r = newStoneRun(), look = (x: number, y: number) => { slyStone(r, p, x, y); return [r.mood ?? 'asleep', stoneFace({ home: true }, r).open]; }, floor = p.y + 82;
+  assert.deepEqual(look(700, floor), ['asleep', 0]);
+  assert.deepEqual(look(p.x + STONE.away - 10, floor), ['asleep', 0], 'not yet near');
+  assert.deepEqual(look(p.x + STONE.near - 1, floor), ['polite', 0.5]);
+  assert.deepEqual(look(p.x + STONE.near + 10, floor), ['polite', 0.5], 'a toe back is no step back');
+  assert.deepEqual(look(p.x + STONE.away + 1, floor), ['cross', 0]); assert.deepEqual(look(700, floor), ['cross', 0], 'it goes on frowning');
+  assert.deepEqual(look(p.x, floor + 400), ['cross', 0], 'a storey further down he is not near');
+  const on = newStoneRun(); on.phase = 'breath'; on.on = true; slyStone(on, p, p.x, p.y); assert.equal(on.mood, 'cross');
+  const L = forkLayout('normal'), c = L.beats[0].climbStones![0];
+  assert.match(climbFaults({ ...c, stones: [{ ...c.stones[0], sly: true }, ...c.stones.slice(1)] }, [], L).join(), /is sly, yet does not stay home/);
+  assert.deepEqual(climbFaults({ ...c, stones: [...c.stones.slice(0, 3), { ...c.stones[3], sly: true }] }, [], L), []);
 });

@@ -7,7 +7,7 @@ import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece
 import type { Platform } from '../types.ts';
 import { sound } from '../audio.ts';
 import { breathNow } from '../faceStone.ts';
-import { STONE, ledgeAt, newStoneRun, nextShown, outNow, stepStone, stirStone, type ClimbLaid, type StoneEvent, type StoneRun } from '../climbStones.ts';
+import { STONE, ledgeAt, newStoneRun, nextShown, outNow, slyStone, stepStone, stirStone, type ClimbLaid, type StoneEvent, type StoneRun } from '../climbStones.ts';
 import { askStones, drawNextEyes, drawStone, warmStones } from '../climbStonesArt.ts';
 
 /** the bar at the top of the screen covers this much of the view (css px, upright and sideways: cameraFollow.ts's band) */
@@ -71,6 +71,7 @@ export class ClimbStonesPiece implements StagePiece {
         const r = this.runs[k][i], to = r.phase === 'breath' ? r.to : Math.min(r.at + 1, s.places.length - 1), seen = to === r.at || this.sees(s.places[to], host);
         if (r.phase === 'breath' && r.trod && r.t === 0 && !seen) this.waited += dt;
         const ev = stepStone(s, r, dt, { y: this.feet, on: mine === i, ground: p.grounded && !home && mine < 0, other: mine >= 0 && mine !== i && !home, seen, breath: breathNow(host.easy), storey });
+        if (s.sly) slyStone(r, s.places[0], p.x, p.y);
         this.place(k, i);
         const right = s.home ? undefined : this.forks[k].find((f) => f.stone === i && f.place === r.at);
         if (right) {

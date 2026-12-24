@@ -123,3 +123,15 @@ test('she turns to her side as she sets off and looks where she flies; round in 
   for (let u = 0; u < w.secs; u += 1 / 30) { const q = at(u), v = onWay(w, u); if (v.vy > 1500 && q.side > 0.99) dive = Math.max(dive, q.lean * q.dir); if (v.vy < -600 && Math.abs(v.vx) < 100) climb = Math.min(climb, q.lean * q.dir); }
   assert.ok(dive > 0.35 && dive <= 0.45, `nose down ${dive.toFixed(2)}`); assert.ok(climb < -0.05 && climb > -0.2, `nose up ${climb.toFixed(2)}`);
 });
+
+test('its door says nothing: she opens her eyes (quietDoor; the lead, 12-23); on any other stage the door says its line as before', () => {
+  const said = (quiet: boolean) => {
+    const q = toy('normal'), e = q.sim.e as unknown as { addFloatingText: (...a: unknown[]) => void; currentStage: { quietDoor?: true } }, heard: string[] = [], was = e.addFloatingText.bind(e);
+    e.addFloatingText = (...a) => { heard.push(String(a[0])); was(...a); };
+    assert.equal(e.currentStage.quietDoor, true, 'laid with the bird');
+    if (!quiet) delete e.currentStage.quietDoor;
+    reach(q); q.sim.wait(1);
+    return heard.filter((t) => /pass|Onward|through|on\.$/.test(t));
+  };
+  assert.deepEqual(said(true), []); assert.equal(said(false).length, 1);
+});

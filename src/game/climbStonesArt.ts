@@ -28,7 +28,7 @@ export function drawNextEyes(ctx: G, l: Stone, r: StoneRun, i: number, him: { x:
 export function drawStone(ctx: G, l: Stone, r: StoneRun, i: number, him: { x: number; y: number }): void {
   const k = outNow(r), p = l.places[r.at], look = stoneFace(l, r);
   if (k <= 0.02) return;
-  wide(ctx, l, p.x, () => drawClimbStone(ctx, markOf(l, i), p.x, p.y, { out: k, open: look.open, shiver: look.shiver, yawn: look.yawn, t: r.t + r.stir }, him));
+  wide(ctx, l, p.x, () => drawClimbStone(ctx, markOf(l, i), p.x, p.y, { out: k, open: look.open, shiver: look.shiver, yawn: look.yawn, t: r.t + r.stir, ...(l.sly && r.mood !== 'cross' ? { sly: r.mood ?? 'asleep' } : {}) }, him));
   // (the cross one huffs out of both cheeks as he lands)
   const u = l.home && r.phase === 'breath' ? r.t / 0.7 : 1;
   if (u < 1) { const a = ctx.globalAlpha; ctx.globalAlpha = a * (1 - u) * 0.95; for (const d of [-1, 1]) at(ctx, puff(), p.x + d * ((l.w ?? STONE.w) / 2 + 4 + 24 * Math.sqrt(u)), p.y + 22 - 8 * u, 0, d * (0.5 + 0.6 * u), 0.5 + 0.6 * u); ctx.globalAlpha = a; }
