@@ -9,8 +9,12 @@ import { PartSheet } from './partSheet.ts';
 import { STONE_PRINT } from './stonePrints.ts';
 import { SLAB } from './slabRow.ts';
 import { GALLERY, galleryWall } from './sentryHall.ts';
-import { hall75Layout, MARKS_75 } from './direct/hall75Harness.ts';
+import { DIRECT_LEVELS } from './direct/registry.ts';
+import { HALL75_TOY, hall75Layout, MARKS_75 } from './direct/hall75Harness.ts';
 import { standsOver } from './courtWall.ts';
+import { PIECE_LAYERS, type PieceHost, type StagePiece } from './stagePiece.types.ts';
+import { RealPlay, withFixtureConfig } from './realPlay.ts';
+import { threadFixtureLevel } from './threadFixtureStage.ts';
 import type { Platform } from './types.ts';
 
 const box = (n: string) => { const p = HALL_PARTS[n]; assert.equal(p?.length, 8, n); return { x0: p[4], y0: p[5], x1: p[4] + p[6], y1: p[5] + p[7] }; };
@@ -49,4 +53,17 @@ test('7-5 stands without its gray, and its fallen wall is old court wall as far 
     const all = floors.map((f, i) => ({ id: i, x: f.x0, y: f.y, width: f.x1 - f.x0, height: f.thin ?? L.height - f.y, type: 'solid', style: f.style, ...(f.stone ? { stone: f.stone } : {}) }) as Platform);
     for (const q of MARKS_75[s].walls) { const p = all.find((f) => f.stone === 'court' && f.x === q.x)!; assert.equal(p.width, 70); assert.equal(p.y, 1000 - q.up); assert.equal(p.height, L.height - p.y); assert.equal(standsOver(p, all), q.up, 'seen down to the floor'); }
   }
+});
+
+test('the arches and the faces are drawn on the wall layer, before the flags, the finds and the hearts; over those only what lies in his way', () => {
+  const had = DIRECT_LEVELS[HALL75_TOY]; DIRECT_LEVELS[HALL75_TOY] = { id: HALL75_TOY, layouts: [{ normal: hall75Layout('normal'), easy: hall75Layout('easy') }] };
+  try { withFixtureConfig(threadFixtureLevel(HALL75_TOY), () => {
+    const r = new RealPlay(HALL75_TOY, 1), P = (r.e as unknown as { pieces: StagePiece[]; pieceHost: PieceHost }), put = PartSheet.prototype.put, load = PartSheet.prototype.load, across = PartSheet.prototype.putAcross, down = PartSheet.prototype.putDown;
+    const by: Record<string, Set<string>> = {}; let on = ''; const note = (_g: unknown, n: string) => { (by[on] ??= new Set()).add(n); };
+    Object.assign(PartSheet.prototype, { load: () => true, put: note, putAcross: note, putDown: note });
+    try { const host = { ...P.pieceHost, t: 1, view: { x: 0, y: 0, w: 30000, h: 1500, zoom: 1 } } as PieceHost, g = document.createElement('canvas').getContext('2d')!; for (const layer of PIECE_LAYERS) { on = layer; for (const q of P.pieces) if (q.kind === 'sentry' && q.layers.includes(layer)) q.draw?.(g, layer, host); } }
+    finally { Object.assign(PartSheet.prototype, { load, put, putAcross: across, putDown: down }); }
+    for (const n of ['niche', 'doorway', 'gate75', 'jaw75', 'brow75']) { assert.ok(by.wall?.has(n), `${n} on 'wall'`); for (const l of PIECE_LAYERS) if (l !== 'wall') assert.ok(!by[l]?.has(n), `${n} on '${l}'`); }
+    assert.ok(by.world?.has('pit') && by.world.has('plate1'));
+  }); } finally { if (had) DIRECT_LEVELS[HALL75_TOY] = had; else delete DIRECT_LEVELS[HALL75_TOY]; }
 });
