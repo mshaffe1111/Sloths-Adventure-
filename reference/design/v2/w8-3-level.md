@@ -3,7 +3,7 @@
 **Law:** all four in a line across the moon; and his turn, the babies, with the last one who won't let go.
 
 ## The clock: 2:10 for the hand that knows it (the lead)
-In the toy my quick hand takes 1:23, the ordinary one 1:33, the slow one 1:53 (scripts in the real engine, `0ba9b1fa3`). I add 0:47, all of it at the two ends and in one rest: **about 2:10 for a hand that knows it, 2:20 for an ordinary one, 2:40 for a slow one.** No new climb: the middle is full.
+In the toy my quick hand takes 1:23, the ordinary one 1:33, the slow one 1:55 (scripts in the real engine, `0ba9b1fa3`). I add 0:47, all of it at the two ends and in one rest: **about 2:10 for a hand that knows it, 2:20 for an ordinary one, 2:42 for a slow one.** No new climb: the middle is full.
 
 | | What | Time | |
 |---|---|---|---|
