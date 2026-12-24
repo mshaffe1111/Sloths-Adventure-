@@ -35,6 +35,8 @@ const LISTS = [
   { file: 'src/game/heroBody.known.json', ids: (j) => j.known.map((k) => k.sheet) },
   // (ENG-SLOT: the live walk-under slots the day levelCheck's rule landed; walkUnderSlot.test.ts fails one that is gone, still listed)
   { file: 'src/game/walkUnderSlot.known.json', ids: (j) => j.known.map((k) => k.id) },
+  // (ENG-W6HERD: live places he falls into and never leaves, the day the level check first asked; wayBack.test.ts fails one that is mended, still listed)
+  { file: 'src/game/wayBack.known.json', ids: (j) => j.known.map((k) => k.id) },
   { file: 'src/game/artUse.allow.json', ids: (j) => (Array.isArray(j) ? j : Object.keys(j)).map((x) => (typeof x === 'string' ? x : x.id ?? JSON.stringify(x))) },
 ];
 

@@ -60,6 +60,7 @@ The lists:
 - `src/game/playerText.known.json` (`key`, `kind`, `owner`).
 - `tools/perf/limits.json` (`art.knownOver4096`, `blends.allowlist`).
 - `src/game/artUse.allow.json`.
+- `src/game/wayBack.known.json` (`id`, `setting`, `what`): live places he falls into and never leaves (levelCheck.ts, wayBack.ts); `wayBack.test.ts` fails a mended one still listed.
 - `tools/engine/generality.known.json` (`file`, `kind`, `code`, `count`, `why`, `owner`): one entry per literal's code in a file, counted; knowncheck sees each counted occurrence as its own id.
 
 When you fix a known defect, delete its entry in the same commit, or the gate fails.
