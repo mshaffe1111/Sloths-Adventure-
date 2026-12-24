@@ -8,10 +8,11 @@ import type { Platform, Vine } from '../types.ts';
 import { sound } from '../audio.ts';
 import { ARMS, clearOf, nearOf, newArmsRun, stepArms, stepVeil, type ArmsRun } from '../stoneArms.ts';
 import { drawArmsBody, drawCurtain, drawLeftHand, drawRightHand } from '../stoneArmsArt.ts';
+import { drawHeroSloth } from '../vectorArt.ts';
 import { drawLitWord, warmLitWords } from '../litWordArt.ts';
 import { LIT, wordLit } from '../litWord.ts';
 import { breathNow } from '../faceStone.ts';
-import { CATCH, NAP, napNow, STIR, givesNow, LEAN, leanBreath, leanFace, newRollerRun, rollerLook, solidNow, stepRoller, inHollow, lies, onMoss, slopeAt, type Around, type RollerEvent, type RollerLaid, type RollerRun, type RollerStone } from '../roller.ts';
+import { CATCH, NAP, napNow, NOSE, noseNow, STIR, givesNow, LEAN, leanBreath, leanFace, newRollerRun, rollerLook, solidNow, stepRoller, inHollow, lies, onMoss, slopeAt, type Around, type RollerEvent, type RollerLaid, type RollerRun, type RollerStone } from '../roller.ts';
 import { drawGate, drawHollow, drawRim, drawSigh, drawMoss, drawRoller, drawSlip, drawSlope, drawVine, drawWorn } from '../rollerArt.ts';
 
 /** half his body, as the walls hold him (engine.ts) */
@@ -49,6 +50,8 @@ export class RollerPiece implements StagePiece {
   /** the ways up in its rooms: a stone that lies across a vine's foot is what the vine ends on (he climbed
    *  down through it), and one that lies at the end of the ledge it goes to is what he comes off it on to (it stood where he comes up, and shut him out) */
   private readonly hung: ReadonlyArray<{ row: number; vine: Vine; top: number; bottom: number }>;
+  /** it got away from his hands: s since (roller.ts NOSE), which way he fell, and where he lies */
+  readonly nose = { t: NaN, d: 1, x: 0, y: 0 };
   private readonly his = { x: 0, y: 0 };
   private readonly at = { x: 0, y: 0 };
   constructor(readonly rows: readonly RollerLaid[], vines: readonly Vine[] = []) {
@@ -100,17 +103,19 @@ export class RollerPiece implements StagePiece {
 
   step(dt: number, host: PieceHost) {
     this.find(host);
-    const p = host.player;
+    const p = host.player, fell = this.nose.t;
+    if (fell >= 0) { this.nose.t = p.grounded && Math.abs(p.x - this.nose.x) < 24 && fell + dt < NOSE.up ? fell + dt : NaN; if (fell < NOSE.down && this.nose.t >= NOSE.down) sound.playLand(0.35); if (this.nose.t < NOSE.lies) { p.x = this.nose.x; p.y = this.nose.y; p.vx = 0; } }
     for (const q of this.stones) {
       const { s, r, plat } = q;
       if (!plat) continue;
-      const push = plat.lean?.push ?? 0, x = r.x, was = r.phase, t = r.t;
+      const push = plat.lean?.push ?? 0, x = r.x, was = r.phase, t = r.t, held = !r.loose;
       if (plat.lean) plat.lean.push = 0;
       const clear = Math.abs(p.x - r.home.x - s.size / 2) > s.size / 2 + HALF + 2 || p.y <= r.home.floor - s.size + 2;
       const caught = !!this.rows[q.row].catch, all = this.stones.filter((z) => z.row === q.row);
       // (shove and catch: a whole breath every time, and the three looks in turn)
       const play = caught ? { easy: host.easy, off: this.off(host, q) } : null;
       const ev = stepRoller(this.rows[q.row], s, r, dt, push, leanBreath(host.easy, caught ? 0 : r.met), this.around(host, q), clear, p.x, caught ? leanFace(0, all.reduce((n, z) => n + z.r.met, 0)) : leanFace(r.met, all.filter((z) => z !== q && z.r.met).length), play);
+      if (held && r.loose && push && !r.gone && p.grounded) Object.assign(this.nose, { t: 0, d: r.dir, x: p.x, y: p.y });
       if (caught && (was === 'roll' || was === 'think')) { q.wait = play!.off < Infinity && Math.abs(p.vx) < 30 ? q.wait + dt : 0; if (ev === 'caught') this.waits.push(q.wait); } else q.wait = 0;
       // (home, and he stands in its bed: it eases him out by the side he is nearer, it never waits on him)
       if (r.phase === 'home' && !clear && r.x === r.home.x) { const mid = r.x + s.size / 2, d = p.x < mid ? -1 : 1, to = mid + d * (s.size / 2 + HALF + 3); p.x += Math.sign(to - p.x) * Math.min(Math.abs(to - p.x), 260 * dt); }
@@ -209,6 +214,13 @@ export class RollerPiece implements StagePiece {
     }
   }
 
+  /** flat on his nose, and up again */
+  drawHero(ctx: CanvasRenderingContext2D, host: PieceHost): boolean {
+    const u = noseNow(this.nose.t), p = host.player; if (!(u > 0) || p.climbing || p.hanging) return false;
+    ctx.save(); ctx.translate(p.x - this.nose.d * NOSE.back * u, p.y - NOSE.belly * u); ctx.rotate(this.nose.d * NOSE.tilt * u); ctx.translate(-p.x, -p.y);
+    drawHeroSloth(ctx, { ...p, facing: this.nose.d as 1 | -1, vx: this.nose.d * 150, pushing: false, noShadow: true }, host.t); ctx.restore();
+    return true;
+  }
   /** the little one, home in a room with edges: it naps (roller.ts NAP) */
   private naps(q: Live): boolean { const l = this.rows[q.row]; return !!l.edges && !l.edges.arms && q.r.phase === 'in' && q.s.id === l.hollow?.of; }
   /** THE ARMS (stoneArms.ts): the little one lies there, and he has come to see it */

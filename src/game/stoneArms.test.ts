@@ -27,7 +27,7 @@ function away(s: 'normal' | 'easy') {
   const trail: string[] = [];
   for (let k = 0; k < 4; k++) sim.frame({});
   p.x = X + 73; run(R, () => r.loose); sim.frame({ right: true, press: true, jump: true }); run({ right: true, jump: true }, () => p.grounded, 2); run(R, () => p.x > X + 806); run({}, () => r.phase === 'in'); run({}, () => piece.ways[0].k >= 1);
-  assert.equal(r.gone, false); Object.assign(p, { x: r.x - 21, vx: 0 }); run(R, () => r.loose, 9); run({}, () => Math.abs(p.vx) < 1);
+  assert.equal(r.gone, false); assert.ok(!(piece.nose.t >= 0)); Object.assign(p, { x: r.x - 21, vx: 0 }); run(R, () => r.loose, 9); assert.ok(!(piece.nose.t >= 0), 'here he lets it go, he does not fall'); run({}, () => Math.abs(p.vx) < 1);
   return { sim, p, piece, q, r, a, o, l, put, run, t0: sim.t };
 }
 

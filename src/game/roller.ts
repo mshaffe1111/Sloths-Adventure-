@@ -365,6 +365,11 @@ export function rollerLook(r: RollerRun): RollerLook {
  * HOME, the better joke of the two (DIRECT-54, 12-23): it rolls into its hollow, turns over once as in a bed (`turn` s), breathes in (`in`), and sinks `sinks` px on one long
  * breath out (`out`); the wall goes down on that same breath. Then it sleeps: a bubble at its nose, in and out (`snore` s)
  */
+/** ON HIS NOSE (7-7's slope): it gets away from his hands, and there is nothing left to lean on. Down in `down` s, there till `lies`, on
+ *  his feet again by `up` (s). Down there he doesn't run; a hop, and he is up at once: over it is where he has to go anyway */
+export const NOSE = { down: 0.2, lies: 0.5, up: 0.68, tilt: 1.5, belly: 17, back: 30 } as const;
+/** how far down he is, `t` s after it went (0 up .. 1 flat) */
+export const noseNow = (t: number): number => (!(t >= 0) || t >= NOSE.up ? 0 : t < NOSE.down ? (t / NOSE.down) ** 2 : t < NOSE.lies ? 1 : 1 - ease((t - NOSE.lies) / (NOSE.up - NOSE.lies)));
 export const NAP = { turn: 0.8, in: 0.4, out: 1.9, sinks: 14, snore: 3.4 } as const;
 export interface NapLook { /** how far it has turned over (radians) */ turn: number; /** under the floor (px) */ sunk: number; /** the breath in it: 0 .. 1 in, and out again */ air: number; /** blowing (0..1) */ blow: number; /** the breath out, 0..1: the wall */ gone: number; /** its bubble (0..1) */ bubble: number }
 /** `t` s after it rolled in */

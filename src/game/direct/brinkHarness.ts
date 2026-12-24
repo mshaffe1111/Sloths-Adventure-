@@ -28,8 +28,9 @@ export function brinkRooms(rooms: ReadonlyArray<BigRoom & Partial<BrinkRoom>>, f
 /** ENG-W6HERD's own, for the tests: two big ones off a ledge, one on the other, level with it, and the little one over their backs, down on the far side into its hollow */
 export const STACK_ROOM: BrinkRoom = { n: 'stack', w: 800, floors: [[0, 480, 160], [480, 800, 0]], stones: [{ id: 'little', mid: 40, up: 160, size: 52, little: true }, { id: 'two', mid: 200, up: 160, size: 80 }, { id: 'one', mid: 360, up: 160, size: 80 }], hollow: [600, 0], enter: 160, out: 0 };
 export const SLOPE_ROOM = SLOPE_77;
-/** one big one and nothing to bring home (7-7's rest: DIRECT-62's numbers): over to the shelf, and he gets up there by its back. From one back he comes 177 px up, no higher: a shelf lies at 170 or lower */
-export const BIG_ROOM: BigRoom = { n: 'rest', w: 640, floors: [[0, 640, 0], [0, 80, 160, 40]], stones: [{ id: 'big1', mid: 360, up: 0, size: 80 }], enter: 0, out: 0 };
+/** one big one and nothing to bring home (7-7's rest: DIRECT-62's numbers): over to the shelf, and he gets up there by its back. The shelf
+ *  lies higher than his double jump from the ground (180, Easy 200: DIRECT-62 measured it), or nobody needs the stone */
+export const BIG_ROOM: BigRoom = { n: 'rest', w: 640, floors: [[0, 640, 0], [0, 80, 230, 40]], stones: [{ id: 'big1', mid: 360, up: 0, size: 80 }], enter: 0, out: 0 };
 /** the toy: DIRECT-54's rooms, and the slope before the last */
 export const BRINK_ROOMS: readonly BrinkRoom[] = [...ROOMS_77, SLOPE_ROOM];
 /** the page's: the slope goes on to the arms */

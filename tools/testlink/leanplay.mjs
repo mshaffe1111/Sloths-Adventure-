@@ -91,7 +91,8 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].filter(([n]) =
   const push = async (room, stone, d) => {
     const q = await S(), z = q.st.find((s) => s.id === stone), mid = Math.round(z.mid), up = Math.round(z.up);
     await go(room, mid - d * 80, up); await walk(mid - d * (z.size / 2 + 28), 9); if (key(await S()) !== key(q)) return;
-    await slide(d); await until((w) => { const s = w.st.find((k) => k.id === stone); return (s.mid - mid) * d > 46 || ['tip', 'fall', 'in'].includes(s.k); }, 9); await lift(); await still();
+    await slide(d); await until((w) => { const s = w.st.find((k) => k.id === stone); return (s.mid - mid) * d > (room.next ? 46 : Infinity) || // (one push and no choice: he leans on till it goes over)
+      ['tip', 'fall', 'in'].includes(s.k); }, 9); await lift(); await still();
   };
   const flat = (q) => q.st.map((z) => ({ mid: Math.round(z.mid), up: Math.round(z.up), size: z.size }));
   /** the fewest pushes from here to one the room can't be done from, each from a place he can get to: [stone, way] */
@@ -138,7 +139,7 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].filter(([n]) =
         }
         for (; pushes < 24; pushes++) {
           const q = await still(); if (q.L.k === 'in') break;
-          const next = room.next?.[key(q)] ?? (!room.next && !pushes && room.way?.[0] && [`L${room.way[0].mid},${room.way[0].up}`, room.way[0].to]); if (!next) throw new Error(`nothing is next from ${key(q)}`);
+          const next = room.next?.[key(q)] ?? (!room.next && room.way?.length === 1 && [`L${Math.round(q.L.mid)},${Math.round(q.L.up)}`, room.way[0].to]); if (!next) throw new Error(`nothing is next from ${key(q)}`);
           await push(room, q.st.find((z) => `${z.id === 'little' ? 'L' : 'S'}${Math.round(z.mid)},${Math.round(z.up)}` === next[0]).id, next[1]);
         }
         await until((q) => q.open, 6, 'the wall is shut'); await go(room, room.w + 40, room.out);

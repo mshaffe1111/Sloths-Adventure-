@@ -1,6 +1,6 @@
 /**
  * Stills of THE LEAN TOY (ENG-W6HERD; direct/leanHarness.ts) on the real page at phone size, upright 390x844 and sideways 844x390, 2x:
- *   node tools/engine/leanshoot.mjs <out dir> <scene: breath|room|catch|brink|arms|heavy> [port] [easy]
+ *   node tools/engine/leanshoot.mjs <out dir> <scene: breath|room|catch|brink|arms|nose|heavy> [port] [easy]
  * (faceshoot.mjs's harness.) Each shot's line: his place and every stone's state.
  */
 import { spawn } from 'node:child_process';
@@ -18,7 +18,7 @@ const port = Number(portArg || 5591);
 const setting = which === 'easy' ? 'easy' : 'normal';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 fs.mkdirSync(outDir, { recursive: true });
-const toyId = { catch: '7-71', brink: '7-72', arms: '7-72', heavy: '7-57' }[toyName] ?? '7-70';
+const toyId = { catch: '7-71', brink: '7-72', arms: '7-72', nose: '7-72', heavy: '7-57' }[toyName] ?? '7-70';
 
 const vite = spawn('npx', ['vite', '--port', String(port), '--host', '127.0.0.1', '--strictPort'], { cwd: root, stdio: ['ignore', 'pipe', 'pipe'], detached: true });
 let vout = '';
@@ -131,6 +131,13 @@ const SCENES = {
     const S = X.length - 1; L = of(S, 'little'); await h.stand(X[S] - 20, 840, 3000); await h.shot('s1-starts', st);
     await lean(L, X[S] + 73, 160, 1, 'roll', 0.9); await off(); await h.step(300); await h.shot('s2-gets-away', st); await h.stand(X[S] + 600, 962, 100); await h.shot('s3-ahead-of-it', st);
     await h.stand(X[S] + 806, 1000, 100); await till(h, L, 'in', 0.6); await h.shot('s4-there', st);
+  },
+  /** on his nose, as it gets away on the slope (toy 7-72) */
+  async nose(h) {
+    const st = state(h), kb = h.page.keyboard, G = await h.read(() => { const f = window.__engine().pieces.find((q) => q.kind === 'roller'), i = f.rows.findIndex((l) => l.edges.slope); return { X: f.rows[i].edges.bounds[0], i: f.stones.findIndex((q) => q.row === i) }; });
+    await h.stand(G.X + 73, 840, 3000); await kb.down('ArrowRight'); const at = [0.06, 0.15, 0.3, 0.48, 0.62, 0.72]; let k = 0;
+    for (let n = 0; n < 400 && k < at.length; n++) { await h.step(34); const t = await h.read(() => window.__engine().pieces.find((q) => q.kind === 'roller').nose.t); if (t >= at[k]) await h.shot(`nose-${at[k++]}`, st); }
+    await kb.up('ArrowRight');
   },
   /** the arms (toy 7-72's last room): from the shove to the wall. FILM=1: a frame a step from 5 s before the bump, for the film */
   async arms(h) {

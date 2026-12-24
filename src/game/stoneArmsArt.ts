@@ -64,9 +64,9 @@ const LEAF = '#4b564e', PALE = '#59655b', TALL = 1300;
 export function drawCurtain(ctx: CanvasRenderingContext2D, a: ArmsRow, k: number) {
   if (k <= 0) return;
   const { x0, x1, up, side } = ARMS.veil, w = x1 - x0 - side * 2, FRINGE = 150;
-  const strand = (g: CanvasRenderingContext2D, shade: string, x: number, from: number, end: number, lean: number) => {
-    g.strokeStyle = shade; g.fillStyle = shade; g.lineWidth = 9; g.beginPath(); g.moveTo(x, from - 6); g.quadraticCurveTo(x + lean, from + (end - from) * 0.6, x, end - 5); g.stroke();
-    for (let y = from; y < end; y += 15) for (const d of [-1, 1]) { g.beginPath(); g.ellipse(x + d * 8, y + (d > 0 ? 6 : 0), 9, 5, d * 0.7, 0, Math.PI * 2); g.fill(); }
+  const strand = (g: CanvasRenderingContext2D, shade: string, x: number, from: number, end: number, lean: number, leaf = 1) => {
+    g.strokeStyle = shade; g.fillStyle = shade; g.lineWidth = 9 * leaf; g.beginPath(); g.moveTo(x, from - 6); g.quadraticCurveTo(x + lean, from + (end - from) * 0.6, x, end - 5); g.stroke();
+    for (let y = from; y < end; y += 15) for (const d of [-1, 1]) { g.beginPath(); g.ellipse(x + d * 8 * leaf, y + (d > 0 ? 6 : 0), 9 * leaf, 5, d * 0.7, 0, Math.PI * 2); g.fill(); }
   };
   if (!creeper || !edge) {
     const cut = (cw: number, ch: number, s: number) => { const c = document.createElement('canvas'); c.width = cw * s; c.height = ch * s; const g = c.getContext('2d'); if (g) { g.scale(s, s); g.lineCap = 'round'; } return { c, g }; };
@@ -75,12 +75,12 @@ export function drawCurtain(ctx: CanvasRenderingContext2D, a: ArmsRow, k: number
     // (a few lighter ones hang before it, from halfway down; each strand its own length: the ends make the fringe)
     for (const [shade, off, from] of [[LEAF, 0, 12], [PALE, 9, FRINGE - 84]] as const) for (let i = 0; i * 17 + off < w; i++) strand(mid.g, shade, i * 17 + off + 4, from + ((i * 23) % 19), FRINGE - 6 - ((i * 37 + off * 5) % 58), i % 2 ? 5 : -5);
     // (the end of it, from the closed part outward: more light between them, and not one as long as the next)
-    for (const [i, [x, short]] of ([[8, 26], [30, 92], [52, 8], [78, 150]] as const).entries()) strand(rim.g, i === 1 ? PALE : LEAF, x, 0, TALL - 6 - short, i % 2 ? 6 : -6);
+    for (const [i, [x, short]] of ([[3, 22], [35, 118], [74, 44]] as const).entries()) strand(rim.g, i === 1 ? PALE : LEAF, x, 0, TALL - 6 - short, i % 2 ? 6 : -6, 0.75);
     creeper = mid.c; edge = rim.c;
   }
   const was = ctx.globalAlpha, foot = a.floor - up, left = a.x + x0 + side, right = a.x + x1 - side;
-  ctx.globalAlpha = was * k; ctx.fillStyle = LEAF; ctx.fillRect(left, foot - TALL, w, TALL - FRINGE); ctx.drawImage(creeper, left, foot - FRINGE, w, FRINGE);
-  ctx.drawImage(edge, right, foot - TALL, side + 12, TALL);
-  ctx.save(); ctx.translate(left, 0); ctx.scale(-1, 1); ctx.drawImage(edge, 0, foot - TALL, side + 12, TALL); ctx.restore();
+  ctx.globalAlpha = was * k; ctx.fillStyle = LEAF; ctx.fillRect(left, foot - TALL, w, TALL - FRINGE + 1); ctx.drawImage(creeper, left, foot - FRINGE, w, FRINGE);
+  ctx.drawImage(edge, right - 1, foot - TALL, side + 12, TALL);
+  ctx.save(); ctx.translate(left + 1, 0); ctx.scale(-1, 1); ctx.drawImage(edge, 0, foot - TALL, side + 12, TALL); ctx.restore();
   ctx.globalAlpha = was;
 }
