@@ -3,6 +3,28 @@
 **STOPPED for the night, 11:56 PM ET, 12-23, on Matt's word. Everything is pushed; nothing is half done.** READ-1's finds 1 to 3 are in and joined with DIRECT-62's acebf0871 (find 4): 154 tests around it green, tsc, generality. One thumb played the whole road in the real game on e82605757, one step before this join: no fault, 5 hearts at the end.
 **EXACT NEXT STEP (DIRECT-62's round on this hash):** draw check on 7-57; the lock; the road by thumb both ways up, Normal and Easy; look at the end with nobody brought along, and that the view does not open wide again as Pokey leaves the slope (he sits up in phase `in`, so their frame should end; not looked at on the join); then the one hash, and READ-1 reads the end again. **Places:** the hand and the pointing `stoneArms.ts` stepArms, stepPoint, nearOf, armsView, drawn in `stoneArmsArt.ts` drawPointing, gaze; sitting up `rollerPiece.ts` sits, lookOf, `roller.ts` SITS; the room going home `rollerPiece.ts` `outside`. Sounds not heard by anyone. The second wall cure: `../ENG-LANDWALL/REPORT.md`, after the pause.
 
+## The level check sees the sleepers (Thu 12-24)
+It said of 7-7 "exit platform is not reachable": it reads a stage standing still, with every wall up. Now nothing to say, both settings. `sleeperView.ts`, one line in `levelCheck.ts` beside climbView's.
+**No wall is given.** Each room is read back from what is LAID in the stage (floors, ledges, vines, stones, hollow, never from the drawing) and played on the map my hand uses (`brinkMap.ts`, moved from tools into `src/game`; the old path hands it on). Its wall is down only if the little one gets home from the door. Slope and arms: only if the way goes down without a gap to its hollow. In the rest, the big stone is one step beside the shelf, if he can lean it there.
+**Proof, 27 cuts:** in every room its vine, its ledge, each stone or the hollow taken away: that wall stands, that one alone, and the check says there is no way out. Seven planted faults red.
+**The check itself was blind too:** two floors that meet at a wall's foot it walked along, right through the wall. Walls of these rooms that still stand are now handed to it as walls (`whole`). For other kinds of gate I have not looked.
+**A find for the level:** with room 4's wall down, a double jump off its highest ledge lands on the shelf in the rest, without the big stone: 6 of 24 tries on Normal, 7 on Easy, in the engine. (The try: `RealPlay`, from the ledge's end, for instance the second jump 16 frames after the first on Normal, 12 on Easy.)
+NOT covered: the level bots' own route (`tools/inspect/route.ts`) does not use this view; they can't lean stones.
+
+## Leaned on, and nothing answers (Thu 12-24, on DIRECT-62's a371dfa7d)
+DIRECT-62 went back from the giant and leaned on the little one from the wrong side: 5 s of nothing. Now he shakes his no (0.45 s), looks past Pokey down to the giant, leans that way and hops twice; pushed on, again every 1.5 s. `not-that-way.webp`; `NO=1 leanshoot.mjs <out> left`.
+
+Then every stone of 7-7's nine rooms, in every arrangement, from both sides, both settings (a test now: it must answer within half a second). **Every sleeping stone answered already.** The other silences:
+
+| where | before | now |
+|---|---|---|
+| the little one just home in his hollow, before the wall is down (every room, up to 3 s) | nothing | half opens his eyes, a small shake, sleeps on; the wall goes down at the same moment as before |
+| the little one between the giant's hands, until they close (2 s) | nothing | the same |
+| room 4: he waits at Pokey's feet or over him (2 s, Easy 2.5) | eyes shut, face on its side | after a quarter second he looks at Pokey, face upright, till he hops |
+| NOT SILENCE, WORSE: leaned on uphill, on the slope and on the way down | thought about it 2 s, rolled one frame, slept, thought again, for ever | says no at once and lies where he lies |
+
+Left as they are: a stone in the wrong hole with the thumb still on it from that push (it laughs within a breath); after its no a sleeping stone waits for a new shove; asleep in his hollow with the wall down he is no wall, Pokey walks by. Seven planted faults red. NOT RUN on this: draw check, the lock, the whole suite. No new sound.
+
 **EARLIER, 8:54 PM ET, 12-23.** DIRECT-62's whole road (toy 7-57, their 52993c205) is played by one thumb on the built page from the great hand to the word NOT, never put anywhere, a wrong push in rooms 1, 3 and 5: upright 337 s, sideways 389 s, no fault (`logs/road-7-57.txt`); Easy too, on the code before the walls. The thumb knows the answers: it proves that it can be done, not that a child will.
 **THE WALLS HOLD NOW.** With a double jump he could skip every room but the last (DIRECT-62's find; my hands only hop once). A restless double-jumper (40 players, two minutes in each room, both settings) found two more ways through a wall and one through a stone. All mended (`rollerPiece.ts`, `brinkLay.ts` wallH). No room gets shorter by jumping: the fewest pushes are the same wherever he can stand.
 **OPEN, NOT MINE:** the engine's landing help (`engine.ts` `p.x += missL + 1`) draws him in over an edge without asking whether a wall stands there; I guard my own piece only.
