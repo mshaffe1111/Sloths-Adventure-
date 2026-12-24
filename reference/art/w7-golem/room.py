@@ -5,6 +5,7 @@ low steps of the stone that saves him; `stone` 130 x 25 the plain stone; `step` 
 import sys, os
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../w7-heavy'))
 import heavy as HV
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from heavy import *
 F.FN.clear(); part = F.part; HV.GREENS = HV.GREENS[:1] + (((58, 92, 38), (92, 136, 52), (34, 54, 28)), ((84, 128, 46), (142, 180, 74), (48, 74, 32)))
 COLD = dict(dark=(40, 40, 46), lit=(1.22, 1.2, 1.16), light=(-.42, -.76, .55))

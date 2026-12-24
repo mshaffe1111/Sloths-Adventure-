@@ -15,7 +15,7 @@ ART-W6, Thu 12-24. All tools are on `t-art-w6`; Hugging Face is not used, and a 
 
 ## Who paints what (the lead, 12:14 PM ET)
 
-ART-W6: 7-7, the Golem's face, 7-10, 7-9, 7-4. ENG-W6MUD: 7-3 (water first), 7-6, 7-8. SCOUT-W6: the hours of all ten, then 7-1, 7-5.
+ART-W6: 7-7, the Golem's face, 7-10, 7-9, 7-4. ENG-W6MUD: 7-3 (water first), 7-6. ENG-W6LEAF: 7-8. SCOUT-W6: the hours of all ten, then 7-1, 7-5.
 
 ## Pieces more than one level uses: take, don't build again
 
@@ -27,8 +27,15 @@ ART-W6: 7-7, the Golem's face, 7-10, 7-9, 7-4. ENG-W6MUD: 7-3 (water first), 7-6
 | Stone eyes and faces that open, shut, look | `w7-paint/faces.py`, `stonePaint.ts` | ART-W6, done. For 7-1's stones and 7-9's doors |
 | Sitting and standing stone sleepers | in 7-7; `w7-chairs/sleeperStone.ts` | ART-W6, done |
 | The Golem's hand, buried and awake | in 7-2; `w7-hand/golemHandArt.ts` | ART-W6, done. For 7-7's start and 7-9's floors |
-| The Golem's face: open, shut, smiling | not begun | ART-W6. For 7-10 and 7-9's brow |
-| Hollow in a floor with its near rim, slope, hanging creeper curtain | in work today | ART-W6, for 7-7 |
+| The Golem's face (open, shut, laughing), his body, his room: wall, floor, steps, the round knocking stone, his way up | in 7-10; `w7-golem/golemStone.ts` | ART-W6, done |
+| 7-9's house by night: great stones and an inner wall that run on into themselves, windows, floors any length, a broken roof, the door that counts with four eyes, his hands and fingers | in 7-9; `w7-hold/holdStone.ts` | ART-W6, done. For 7-4's walls; the door for any door that counts |
+| Leafy ways up | in 7-7; `w7-heavy/climbStone.ts` | ART-W6, done |
+| Old court wall of any size in one draw; lines of light; cracked tiles | in 7-1; `src/game/courtWall.ts`, `askStone.ts` (t-w6-scout) | SCOUT-W6, done |
+| The great voice's word plate | `word` in `w7-asks/hall.py`, `litWordArt.ts` (t-w6-scout) | SCOUT-W6, done. One for all of World 7 |
+| Hollow in a floor with its near rim, slope, hanging creeper curtain | in 7-7; `w7-heavy/heavyStone.ts` | ART-W6, done |
 | Niche in a wall | not begun | SCOUT-W6 (7-5), out of the court wall's blocks |
 | Water in a channel | not begun | ENG-W6MUD (7-3), from the green water we own |
 | Dug earth: great blocks, floor, sides | not begun | ENG-W6MUD (7-6) |
+
+**In World 7 a crack gives** (SCOUT-W6, 12-24): no crack marks on plain stone, floors, gates or doors that hold.
+**The draw check counts only with the gray switched off.** With the stand-ins on it measures them, not the paint.
