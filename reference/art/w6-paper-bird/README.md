@@ -6,4 +6,4 @@
 The ink stroke it stands on dries away in 0.9 s as it flies (the lead's yes); put back, it is there again.
 
 Made by `bird.py` (`bash pack.sh <a folder>`), $0, no painter. Ten parts, each cut once into its own small canvas.
-Checked on 9cbaa5b56: tsc; stroke, directLevel68, art, stageBackdrops, stageClue and treeFold tests 72 of 72; artcheck, generalitycheck, knowncheck pass; 0 page errors upright and sideways. The draw check on 6-8: see the end of this file. Not checked: a real phone.
+Checked on 9cbaa5b56: tsc; stroke, directLevel68, art, stageBackdrops, stageClue and treeFold tests 72 of 72; artcheck, generalitycheck, knowncheck pass; 0 page errors upright and sideways. The draw check on 6-8 (birds in view, both ways up), the shipping build and chunkcheck: PASS. Not checked: a real phone.
