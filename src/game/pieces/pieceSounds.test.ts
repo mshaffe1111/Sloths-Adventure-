@@ -51,7 +51,7 @@ const SAYS: ReadonlyArray<readonly [piece: string, word: Word, n: number, why: s
   ['golemPiece', 'Rock', 1, 'the slab falls into its hole and lies: one for each great blow', 1],
   ['browRoom', 'RelicFound', 1, 'the face is whole: one clear warm sound, the fight is won'],
   ['golemPiece', 'RelicFound', 1, 'the last petal is his'],
-  ['golemPiece', 'Knock', 5, 'it taps, it sweeps, a slab bursts, one that is shut, the rune comes off: each with its own crumble or shake (were a landing rock)'],
+  ['golemPiece', 'Knock', 6, 'his hand falls back in his sleep, it taps, it sweeps, a slab bursts, one that is shut, the rune comes off: each with its own crumble or shake (were a landing rock)'],
   ['greatDoorPiece', 'Knock', 1, 'the door is open (was a landing rock)'],
   ['hallPiece', 'Knock', 2, 'a stone holds, or is at its top; one misses (were a landing rock, grit)'],
   ['handsPiece', 'Checkpoint', 1, 'he is up, and saved'],
@@ -90,7 +90,7 @@ test('a rock that lands is heavy: no piece says it faster than twice a second', 
 const LIFTS: Readonly<Record<string, number>> = { nightTreePiece: 1, sentryPiece: 1 };
 /** ... and how big each stone is that moves (0..1), as written */
 const MOVES: Readonly<Record<string, readonly string[]>> = {
-  browRoom: ['0.5', '0.4'], ceilingPiece: ['0.55'], chairWallPiece: ['0.4'], climbStonesPiece: ['0.25'], hallPiece: ['0.8', '0.8'], headPiece: ['0.5 + 0.4 * loud', '0.35'],
+  browRoom: ['0.5', '0.4'], ceilingPiece: ['0.55'], chairWallPiece: ['0.4'], climbStonesPiece: ['0.25'], golemPiece: ['0.35'], hallPiece: ['0.8', '0.8'], headPiece: ['0.5 + 0.4 * loud', '0.35'],
   rollerPiece: ['0.7', '1'], sentryPiece: ['0.3', '0.4'], twoBodiesPiece: ['0.5'], waysPiece: ['0.6', '0.5', '0.8'],
 };
 test('no stone that moves goes by a rope and leaves; each says how big it is', () => {
