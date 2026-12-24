@@ -223,7 +223,7 @@ export function shineWalls(l: Pick<FaceLaid, 'baseY' | 'shines'>, r: Pick<FaceRu
  * goes (`reach`: since then, s) they rise out of the dark to `seen` under the floor, where they are just in sight whichever way he holds the phone, and from there on they climb as the palm comes, slowly and then faster: far and dark is not yet, right under his feet and light is now, when he
  * may fall (high from the start they said 'I have you', and he fell through them). The y of the highest, or null: none (nothing has gone yet, or the palm has them)
  */
-export const TIPS = { rise: 0.8, seen: 172, near: 20 } as const;
+export const TIPS = { rise: 0.8, seen: 172, near: 20, /** and never faster than this (px/s) */ fast: 900 } as const;
 export function handTips(l: Pick<FaceLaid, 'baseY' | 'shines'>, r: Pick<FaceRun, 'phase' | 'up'>, reach: number): number | null {
   const s = l.shines;
   if (!s || reach <= 0 || (r.phase !== 'breath' && r.phase !== 'move')) return null;

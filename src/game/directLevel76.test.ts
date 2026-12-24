@@ -120,3 +120,10 @@ test('the first cracked tiles of the level cost nothing: a floor is right under 
     t.slice(3).forEach((q) => assert.ok(q.x > M.once.a && q.y === y));
   }
 });
+
+test('7: a child\'s hand, as late as a real finger on the page or not, knowing the floor or running straight on: twelve plays each, never more than two hearts there (the lead, 12-23)', () => {
+  for (const late of [0, 2, 4]) for (const first of ['knows', 'runs'] as const) for (let seed = 1; seed <= 12; seed++) {
+    const q = play76('normal', 'child', seed, 90, { first }, 6, late);
+    assert.ok(q.out && (q.tries[7] ?? 0) <= 2, `${late} frames late, ${first}, seed ${seed}: ${q.tries[7]} hearts, ${q.out}`);
+  }
+});

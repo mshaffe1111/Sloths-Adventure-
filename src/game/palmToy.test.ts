@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { PALM, PALM_ROW, PALM_TOY, palmToyLayout } from './direct/palmHarness.ts';
 import { chairToy } from './direct/chairsToy.ts';
-import { faceFaults, handTips, TIPS } from './faceStone.ts';
+import { BREATH_START, faceFaults, handTips, TIPS } from './faceStone.ts';
 import type { FacePiece } from './pieces/facePiece.ts';
 import { wholeFaults } from './pieces/wholePiece.ts';
 import { playPalm, type Way } from '../../tools/difficulty/palmHand.ts';
@@ -90,7 +90,7 @@ test('seen before he drops: from the edge of the sill the finger, all four tiles
   }
 });
 
-test('nobody is stuck there for good: after the third miss the palm comes as soon as on Easy, and so till he is through; not before, and a miss on the bank is none', () => {
+test('two misses at the most: after the second the palm is there as its breath is out, and so till he is through; not before, and a miss on the bank is none', () => {
   // when it can catch him, after so many misses (s after his foot on the finger): each miss a stand on the finger till it goes
   const soonest = (s: Setting, misses: number) => {
     const sim = chairToy(PALM_TOY, (q) => palmToyLayout(q), s), T = PALM_ROW, face = (sim.e.pieces as unknown as FacePiece[]).find((q) => q.kind === 'face')!, l = face.rows[0], palm = sim.platforms.find((q) => q.id === l.stone)!;
@@ -104,8 +104,13 @@ test('nobody is stuck there for good: after the third miss the palm comes as soo
     }
     return NaN;
   };
-  const easy = soonest('easy', 0);
-  for (const m of [0, 1, 2]) assert.ok(Math.abs(soonest('normal', m) - soonest('normal', 0)) < 0.05, `${m} misses: as ever`);
-  for (const m of [3, 4, 6]) assert.ok(Math.abs(soonest('normal', m) - easy) < 0.1, `${m} misses: ${soonest('normal', m).toFixed(2)} s, Easy ${easy.toFixed(2)}`);
-  assert.ok(soonest('normal', 0) - easy > 0.8);
+  for (const m of [0, 1]) assert.ok(Math.abs(soonest('normal', m) - soonest('normal', 0)) < 0.05, `${m} misses: as ever`);
+  for (const m of [2, 3, 5]) assert.ok(soonest('normal', m) < BREATH_START.normal + 0.1, `${m} misses: ${soonest('normal', m).toFixed(2)} s`);
+  assert.ok(soonest('normal', 0) - BREATH_START.normal > 2);
+  // (played, the third time: whoever waits on the first tile till it goes, and whoever runs straight over all four)
+  for (const way of ['waits', 'runs'] as const) {
+    const sim = chairToy(PALM_TOY, (q) => palmToyLayout(q), 'normal'), T = PALM_ROW, face = (sim.e.pieces as unknown as FacePiece[]).find((q) => q.kind === 'face')!, l = face.rows[0], end = palmToyLayout('normal').beats[0].cracks!.at(-1)!.x1;
+    const go = () => { sim.p.hp = 5; sim.stand(T.bank - 60, T.floor - T.sill); while (sim.e.standingOnId !== l.ask) sim.frame({ right: sim.p.x < T.bank + 40 }); for (let k = 0; k < 150; k++) { sim.frame({ right: sim.p.x < (way === 'waits' ? T.bank + PALM.normal.finger + 26 : end - 24) }); if (sim.p.x < T.bank) return false; if (sim.p.grounded && sim.e.standingOnId === l.stone) return true; } return false; };
+    assert.deepEqual([go(), go(), go()], [false, false, true], way);
+  }
 });

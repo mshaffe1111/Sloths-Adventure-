@@ -85,16 +85,19 @@ export function hand76(r: Seen76, set: Setting, who: Who, seed: number, { leaf =
     return pad;
   } };
 }
-export function play76(set: Setting, who: Who, seed: number, cap = 400, /** how he plays the last floor: his leaf at the end or not, and whether he runs straight on the first time, not knowing */ { leaf = true, first = 'knows' }: { leaf?: boolean; first?: 'knows' | 'runs' } = {}, /** begin at this beat (from 0) instead of the start */ from?: number): Whole76 {
+export function play76(set: Setting, who: Who, seed: number, cap = 400, /** how he plays the last floor: his leaf at the end or not, and whether he runs straight on the first time, not knowing */ { leaf = true, first = 'knows' }: { leaf?: boolean; first?: 'knows' | 'runs' } = {}, /** begin at this beat (from 0) instead of the start */ from?: number, /** what he does comes this many frames late, as by a finger on the page (2 to 4 there: level76play.mjs `why`) */ late = 0): Whole76 {
   const r = chairToy(LEVEL_76, level76Layout, set), hand = hand76(r, set, who, seed, { leaf, first }), e = r.e as unknown as { pieces: Array<{ kind: string }>; exitOn: boolean; isGameOver: boolean; standingOnId: number; statHeartsLost: number }, M = MARKS_76[set], pics = e.pieces.find((q) => q.kind === 'picture') as unknown as PicturePiece;
   // (the engine's own losing of a life, which the headless play stands in for: without it his last heart falls on for ever)
   delete (r.e as unknown as { loseLife?: unknown }).loseLife;
   const beats: Whole76['beats'] = [], trace: string[] = [];
   if (from !== undefined) r.stand(M.beats[from].x0 + 60, M.beats[from].y);
+  const queue: Pad[] = [];
   let f = 0;
   for (; f < cap * 30 && !e.exitOn && !e.isGameOver; f++) {
     const p = r.p;
-    const pad = hand.pad();
+    queue.push(hand.pad());
+    // (his pictures he plays without it: there the way held is all that counts)
+    const pad = pics.run ? queue.splice(0).at(-1)! : queue.length > late ? queue.shift()! : {};
     r.frame(pad);
     if (from !== undefined && f % 6 === 0) trace.push(`${(f / 30).toFixed(1)} x ${(p.x - M.beats[from].x0).toFixed(0)} up ${(M.beats[from].y - p.y).toFixed(0)} hp ${p.hp} on ${e.standingOnId} ${JSON.stringify(pad)}`);
     const at = M.beats.findLastIndex((q) => r.p.x >= q.x0 - 95);

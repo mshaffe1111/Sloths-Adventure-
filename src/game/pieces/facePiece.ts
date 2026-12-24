@@ -94,6 +94,8 @@ export class FacePiece implements StagePiece {
   /** where a finger's tip stands before he comes (y); since when the first tile over the palm has been gone (s; 0: none has) */
   private readonly tip: number[] = [];
   readonly reach: number[] = [];
+  /** where the fingertips were drawn last, and when */
+  private readonly tips: Array<{ y: number; t: number } | undefined> = [];
 
   /** he has come up to a gate: shut, it opens its eyes, looks at the stone he should ask, and shuts them (as an answering stone trodden on does) */
   private atGate(l: FaceLaid, s: Platform, p: PieceHost['player']): boolean {
@@ -170,7 +172,10 @@ export class FacePiece implements StagePiece {
   /** the great hand: its finger, which bends away under him and goes down into the hole, and its palm coming up out of it */
   private drawHand(ctx: CanvasRenderingContext2D, l: FaceLaid, a: Platform, s: Platform, i: number, light: number, t: number, host: PieceHost) {
     const sunk = a.broken ? this.sunk[i] ?? 0 : 0, heard = this.runs[i].phase === 'shut' ? 0 : this.runs[i].phase === 'breath' ? light : 1;
-    const top = handTips(l, this.runs[i], this.reach[i] ?? 0), sh = l.shines;
+    // (they climb, they never leap: a palm that comes sooner brings them up quicker)
+    const to = handTips(l, this.runs[i], this.reach[i] ?? 0), sh = l.shines, was = this.tips[i], since = Math.max(0, Math.min(0.1, host.t - (was?.t ?? host.t)));
+    const top = to === null ? null : was && was.y > to ? Math.max(to, was.y - TIPS.fast * since) : to;
+    this.tips[i] = top === null ? undefined : { y: top, t: host.t };
     if (top !== null && sh) drawGreatTips(ctx, s.x, s.width, top, Math.min(s.y, sh.from + 80), Math.max(0, Math.min(1, 1 - (top - sh.to - TIPS.near) / (TIPS.seen - TIPS.near))), host.t);
     drawGreatPalm(ctx, s.x, s.y, s.width, l.baseY + FACE.h, heard);
     if (sunk > SHINE.sinks) return;
