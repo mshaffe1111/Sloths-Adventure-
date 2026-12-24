@@ -2,13 +2,23 @@
 
 The bar: a frame costs at most 1.2 times 4-3's. A software renderer: read the ratios, not the ms.
 
-## So far (middle frame against 4-3; the whole table on one head is being walked)
-| Level | Head | Upright | Sideways |
-|---|---|---|---|
-| 6-8, before its cure | 74d9f5d34 | 1.25 | 1.03 |
-| 6-8, with it (4be199c92) | 74d9f5d34 | 1.13 | 0.93 |
-| 6-7 | 74d9f5d34 | 0.94 | 0.99 |
-| 6-4 | 45f09b55f | 0.93 | 1.00 |
+## The table (middle frame against 4-3 / the slowest twentieth against 4-3's)
+All played with a bot's own buttons, everything on each level's list set off, never put back, no jump, never off the road.
+
+| Level | Upright | Sideways | Set off | Head |
+|---|---|---|---|---|
+| 6-1 | 0.80 / 0.79 | 0.92 / 0.84 | 4 of 4 | da4deee8a |
+| 6-4 (the sea in) | 0.98 / 1.02 | 1.04 / 0.98 | 6 of 6 | da4deee8a |
+| 6-6 | 1.01 / 0.91 | 1.03 / 0.97 | 28 of 28 | da4deee8a |
+| 6-7 | 0.93 / 0.88 | 0.96 / 0.93 | 9 of 9 | bde669307 |
+| 6-8 | 1.18 / 0.93 | 0.96 / 0.84 | 2 of 2 | da4deee8a with 4be199c92 |
+| **6-9** | **1.30 / 1.19** | 1.16 / 1.11 | 18 of 18 | da4deee8a |
+
+Every level but 6-7 was walked on one tree, da4deee8a with 4be199c92, which only 6-8 uses. 6-2, 6-3 and 6-5 are ENG-W5T's.
+
+- **6-9 upright is over.** Nearly every leaf costs 1.6 to 1.8 as it opens, the great haul at noon 1.84; between them mostly 0.95 to 1.25. ENG-LIGHT has it.
+- **6-8 upright is under with little to spare:** 1.13 in one walk, 1.18 in the next, the same cure. So two walks can differ by 0.05. Before the cure it read 1.25 and 1.27.
+- **6-7** from the last wheel to the door: 0.88 upright, 0.91 sideways. Its slow single frames are at the start, x 3,840 to 3,910, 60 to 80 ms; none over 45 ms at the reeds (x 400 to 520). Its first recording had one put-back, and the walk refused it; the second is whole.
 
 ## The walk these numbers come from
 `tools/perf/roadwalk.mjs`. The pair walk of REL-52 goes along the floor. On World 6 that is into the gray: he was put back every 24 frames or so, and much of a reading was the flag's picture. A road without his buttons was wrong too: 6-4's sea never came in, 6-7's wheels never turned, and nothing showed it. So:
