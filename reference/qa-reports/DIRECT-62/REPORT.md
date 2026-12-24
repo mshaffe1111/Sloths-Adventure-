@@ -5,7 +5,7 @@
 | What | Now |
 |---|---|
 | the stone post by the Thorn Gate ended 70 px over the ground | a leafy creeper over the slab's end (hungVine.ts, `Climb.hung`; 7-7/the-gate-creeper.jpg). It begins over his head so that nobody climbs to the gate by accident; what he climbs has not moved. It was the only such post in World 7 |
-| the flat gray door frame behind Thornbark | gone, and from every World 7 story picture without a plate of its own: 30 counted, the Golem's farewell and five of the ending's among them (7-7/the-gray-gate-gone.jpg, before and after; the-ending-without-the-gate.jpg). OPEN, not mine: the ending's line about the Golem and the ten full chairs stands over empty ruins. It carried a glowing cross |
+| the flat gray door frame behind Thornbark | gone, and from every World 7 story picture without a plate of its own: 30 counted, the Golem's farewell and five of the ending's among them (7-7/the-gray-gate-gone.jpg, all 30 before and after, each looked at with its words: none needed a door). OPEN, not mine: the ending's line about the Golem and the ten full chairs stands over empty ruins; and in the middle chapter Pokey asks a statue the way ("The statue said nothing.") and none stands before him. It carried a glowing cross |
 | Checks | levels.test.ts whole, 7-7, stones, 7-2, story: 263 green; slotcheck 3,264 builds, 0 slots; lock: only 7-7's own 32 of 3,200 changed; draw check PASS |
 
 The state before it:
