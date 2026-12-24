@@ -176,7 +176,7 @@ test('wherever he stops on the piece, it goes: where there is no room behind him
     assert.ok(t.s().ride, `${setting}: he stands ${(at - left(1)).toFixed(0)} px in, the three at ${t.s().three.map((q) => q.x.toFixed(0))}`);
     if (side()) round++;
     // (only those for whom there is no room go round)
-    const inn = at - left(1), fit = inn - 13 >= 66 ? 3 : Math.floor((inn - 1) / HALL.gap);
+    const inn = at - left(1), fit = inn - 13 >= 66 ? 3 : Math.max(0, Math.floor((inn - 5) / HALL.gap));
     if (!already && inn > 0 && inn < HALL.piece - 40) assert.equal(side(), 3 - fit, `${inn.toFixed(0)} px in`);
     // (nobody is still behind him as it goes: each has his own place)
     const xs = t.s().three.map((q) => q.x).sort((a, b) => a - b);
@@ -187,6 +187,26 @@ test('wherever he stops on the piece, it goes: where there is no room behind him
   console.log(`  ${waits.join('; ')}`);
   assert.ok(round > 10, `${round}`);
   assert.ok(longest < 5, `${longest}`);
+});
+
+test('no pixel where a piece never goes: in every hall, on the first piece he comes to, wherever he stands (ENG-BOTS2 found four, 65 to 68 px in)', () => {
+  const by = Number(process.env.HALL_PX ?? 1);
+  let most = 0, n = 0;
+  for (const hall of [3, 4, 6, 7, 8] as const) {
+    const first = toy('normal', hall), r = first.r, d = -r.in[0], g = r.in[1], cs = r.cols.map((a, c) => (a.includes(g) ? c : -1)).filter((c) => c >= 0).sort((a, b) => (a - b) * d), c = cs[0];
+    for (let o = 4; o <= HALL.piece - 4; o += by) {
+      const t = toy('normal', hall), to = d > 0 ? left(c) + o : left(c) + HALL.piece - o;
+      while ((to - t.x()) * d > 24 && t.sim.t < 8) t.sim.frame({ right: d > 0, left: d < 0 });
+      while (Math.abs(t.sim.p.vx) > 1) t.sim.frame({});
+      t.sim.p.x += to - t.x();
+      const from = t.sim.t;
+      while (!t.s().ride && t.sim.t - from < 9) t.sim.frame({});
+      assert.ok(t.s().ride, `hall ${hall}: he stands ${o} px in and nothing goes; the three at ${t.s().three.map((q) => q.x.toFixed(0))}, the piece from ${left(c)}`);
+      most = Math.max(most, t.sim.t - from); n++;
+    }
+  }
+  console.log(`  ${n} places, the longest till it goes ${most.toFixed(1)} s`);
+  assert.ok(most < 6, `${most}`);
 });
 
 test('he walks on while one goes round: they fall in behind him as ever', () => {

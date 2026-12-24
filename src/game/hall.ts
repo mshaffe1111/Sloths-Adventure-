@@ -291,7 +291,7 @@ function goRound(r: HallRow, s: HallRun, dt: number, i: HallIn) {
   if ((s.short += dt) > HALL.round) {
     const run = String(walkRun(r, s.pieces, s.g, i.x));
     for (const side of [-1, 1] as const) {
-      const room = side < 0 ? i.x - left(pk.c) : left(pk.c) + PW - i.x, fit = room - 13 >= HALL.tight * 3 ? 3 : Math.max(0, Math.floor((room - 1) / HALL.gap));
+      const room = side < 0 ? i.x - left(pk.c) : left(pk.c) + PW - i.x, fit = room - 13 >= HALL.tight * 3 ? 3 : Math.max(0, Math.floor((room - 5) / HALL.gap));
       s.three.filter((q) => !(q.wait > 0) && !q.round && side * (q.x - i.x) > 0).sort((a, b) => side * (a.x - b.x))
         .forEach((q, k) => { if (k >= fit && colAt(r, q.x) !== pk.c && String(walkRun(r, s.pieces, s.g, q.x)) === run) q.round = -side as -1 | 1; });
     }
