@@ -55,14 +55,18 @@ test('the room it reads back out of the stage is the room that was drawn: the sa
 });
 
 test('the rest: the big one is a step beside the shelf, if it can be leaned there, and by its back he gets on to the shelf; without it the shelf is out of reach', () => {
-  const st = stage('normal'), i = HEAVY_ROOMS.findIndex((r) => r.n === 'rest'), l = st.rollers[i], X = l.edges!.bounds[0], F = l.edges!.base, shelf = st.platforms.find((p) => p.x >= X - 1 && p.x < X + 40 && Math.abs(p.y - F + 230) < 1)!;
-  const v = sleeperView(st), backs = v.platforms.filter((p) => Math.abs(p.y - F + 80) < 1 && p.width === 80 && p.x > X && p.x < X + 640).map((p) => Math.round(p.x + 40 - X)).sort((a, b) => a - b); assert.deepEqual(backs, [120, 360], 'where it lies, and one step beside the shelf');
-  // (a pit it falls into on the way there: it can't be leaned to the shelf any more, so there is no step)
-  const F0 = st.platforms.find((p) => solidAt(p, X + 200, F))!, pit = { ...st, platforms: [...st.platforms.filter((p) => p !== F0), { ...F0, width: X + 160 - F0.x }, { ...F0, id: 9001, x: X + 160, y: F + 80, width: 80 }, { ...F0, id: 9002, x: X + 240, width: F0.x + F0.width - X - 240 }] }; assert.ok(!sleeperView(pit).platforms.some((p) => p.width === 80 && Math.abs(p.x + 40 - X - 120) < 1 && Math.abs(p.y - F + 80) < 1));
-  // (a block hangs low over it: he can't get over to its other side, and from this one it only goes away from the shelf)
-  const under = { ...st, platforms: [...st.platforms, { id: 9003, x: X + 320, y: F - 600, width: 80, height: 470, type: 'solid', style: 'moss_stone' } as Platform] }; assert.ok(!sleeperView(under).platforms.some((p) => p.width === 80 && Math.abs(p.x + 40 - X - 120) < 1 && Math.abs(p.y - F + 80) < 1));
-  // (from the floor of the room itself: off room 4's highest ledge, its wall down, he flies over to that shelf with a second jump, in the check and in the engine alike, 12-24)
-  const from = { x: X + 300, y: F }, high = st.platforms.filter((p) => p.x < X && p.x > X - 800 && p.y < F - 400 && p.height < 60), low = { ...st, platforms: st.platforms.filter((p) => !high.includes(p)) }; assert.ok(high.length);
+  // (all of it read off the room's own row: the shelf may stand at either end, and the stone lie anywhere between)
+  const st = stage('normal'), i = HEAVY_ROOMS.findIndex((r) => r.n === 'rest'), row = HEAVY_ROOMS[i], l = st.rollers[i], X = l.edges!.bounds[0], F = l.edges!.base;
+  const f = row.floors.find((q) => q[2] > 0)!, shelf = st.platforms.find((p) => solidAt(p, X + (f[0] + f[1]) / 2, F - f[2]))!, { mid, size } = row.stones[0], half = size / 2, far = f[0] > mid, step = far ? f[0] - half : f[1] + half, d = far ? 1 : -1;
+  assert.ok(shelf); assert.ok(Math.abs(step - mid) >= 2 * size, 'one place at least between the stone and its step');
+  const backs = (t: Stage) => sleeperView(t).platforms.filter((p) => Math.abs(p.y - F + size) < 1 && p.width === size && p.x > X - 1 && p.x < X + row.w).map((p) => Math.round(p.x + half - X)).sort((a, b) => a - b);
+  assert.deepEqual(backs(st), [mid, step].sort((a, b) => a - b), 'where it lies, and one step beside the shelf');
+  // (a pit it falls into on the way there, the last place before the step: it can't be leaned to the shelf any more, so there is no step)
+  const p0 = X + step - d * size - half, F0 = st.platforms.find((p) => solidAt(p, p0 + half, F))!, pit = { ...st, platforms: [...st.platforms.filter((p) => p !== F0), { ...F0, width: p0 - F0.x }, { ...F0, id: 9001, x: p0, y: F + size, width: size }, { ...F0, id: 9002, x: p0 + size, width: F0.x + F0.width - p0 - size }] }; assert.ok(!backs(pit).includes(step), 'a pit');
+  // (he can't come to the side he has to lean it from. The shelf behind him as he comes: a block hangs low over the stone, and from this side it only goes away from the shelf. The shelf ahead: a wall before the stone)
+  const under = { ...st, platforms: [...st.platforms, { id: 9003, x: X + (far ? mid - 3 * size : mid) - half, y: F - 600, width: size, height: far ? 600 : 600 - size - 50, type: 'solid', style: 'moss_stone' } as Platform] }; assert.ok(!backs(under).includes(step), 'no way to its other side');
+  // (from the floor of the room itself: off room 4's highest ledge, its wall down, he flies over to a shelf at that end with a second jump, in the check and in the engine alike, 12-24)
+  const from = { x: X + (far ? half : 300), y: F }, high = st.platforms.filter((p) => p.x < X && p.x > X - 800 && p.y < F - 400 && p.height < 60), low = { ...st, platforms: st.platforms.filter((p) => !high.includes(p)) }; assert.ok(high.length);
   const got = (t: Stage) => validateStage(t, { from }).reachableIds.includes(shelf.id), none = { ...low, platforms: low.platforms.filter((p) => p.id !== l.ids.big1) };
   assert.ok(got(low)); assert.ok(!got(none)); assert.ok(!noWay({ ...st, platforms: st.platforms.filter((p) => p.id !== l.ids.big1) }), 'the way on needs no step there');
 });
