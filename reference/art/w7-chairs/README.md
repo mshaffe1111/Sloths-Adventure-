@@ -14,3 +14,12 @@ Till the picture is in, the gray ones are drawn, so the tests see what they alwa
 **Cost:** each part is cut once into its own small canvas as the picture comes in, the wall and the columns are laid once; the big picture is never read in a frame. With all ten sitting up on one wall: about 50 small stamps a frame.
 
 **Not done:** the eleventh chair's door and the new court wall (DIRECT-61, 9:38 PM); a phone; `drawcheck`; inventory rows; `drawSigh`, the petals and the water rings are still the gray ones.
+
+## 7-7: the two sleepers and the standing stones (for DIRECT-62; against t-direct-62 9d9c98a02)
+
+- **Take:** `sleeperStone.ts` to `src/game/`, `../w7-paint/sleepers.webp` and `.json` to `src/assets/w7/`, then `patch -p1 < reference/art/w7-chairs/sleepers.patch` (only `rollerArt.ts`: two calls, one line moved up). While the picture is not in, the gray ones stay, so every test that reads them still does.
+- `stoneSleeper`: the little one and the big ones, in `drawRoller`'s own transforms. The body turns, the light and the face stay. The near eye opens, whichever side he comes from. Every look there is: `sleepers-poses.jpg`.
+- `stoneStander`: the wall between two rooms (`drawGate`), 58 wide in the picture. It goes down whole, so its sleeping face comes down to him (`sleepers-play.jpg`, `in-7-7.jpg`).
+- **One number is DIRECT-62's to choose:** `WALL.w` in `brinkLay.ts` is 26, so his shoulder is 16 px inside the stone when he stands against it. At **56** he stands against it as he should; the pictures `sleepers-play.jpg` show that. Tests at 26 and at 56: 88 of 88 (roller, heavyHarness).
+- Checked in a copy: tsc clean, 0 page errors upright and sideways, 13 to 32 stamps a frame in all, none from the big sheet, 0.17 ms at most here. NOT checked: a phone, drawcheck, the inventory rows.
+- Sideways the standing stone's face is above the picture until it sinks: then it comes down through it.

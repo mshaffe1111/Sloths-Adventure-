@@ -1,0 +1,37 @@
+--- a/src/game/rollerArt.ts
++++ b/src/game/rollerArt.ts
+@@ -4,6 +4,7 @@
+  * still the face comes upright again by itself. A shut eye is a line, an open one a round hole with light in it (faceArt.ts). Flat fills, nothing made a frame.
+  */
+ import { HEAD, type NapLook, type RollerLook } from './roller.ts';
++import { stoneSleeper, stoneStander } from './sleeperStone.ts';
+ 
+ const INK = '#26262b', EDGE = '#5b5b63', BODY = '#a6a6ae', TOP = '#c9c9cf', RAISED = '#bcbcc4', LIGHT = '#fffbe8';
+ 
+@@ -54,6 +55,9 @@
+   if (nap) ctx.scale(1 - 0.02 * nap.air + 0.05 * nap.gone, 1 + 0.06 * nap.air - 0.07 * nap.gone);
+   ctx.rotate(little ? look.rock * 1.6 : look.rock);
+   ctx.translate(-px, -half - up);
++  // (one eye, the one on his side, opens; it looks at him, then up and away: it thinks)
++  const gx0 = him.x - cx, gy0 = him.y - (y + half), far = Math.max(1, Math.hypot(gx0, gy0)), gx = (gx0 / far) * look.at + side * -0.5 * (1 - look.at), gy = (gy0 / far) * look.at - 0.9 * (1 - look.at);
++  if (stoneSleeper(ctx, size, little, look, turn, face, side, gx, gy, nap)) { ctx.restore(); return; }
+   ctx.save();
+   ctx.rotate(turn);
+   block(ctx, half, corner); ctx.fillStyle = BODY; ctx.fill();
+@@ -69,8 +73,6 @@
+   const k = size / 80, r = 9.5 * k * (little ? 1.15 : 1), ex = 17 * k, ey = -5 * k, s = look.swell;
+   ctx.fillStyle = RAISED;
+   for (const d of [-1, 1]) { ctx.beginPath(); ctx.ellipse(d * 24 * k, 13 * k, (7 + 2 * s) * k, (5 + 2 * s) * k, 0, 0, Math.PI * 2); ctx.fill(); }
+-  // (one eye, the one on his side, opens; it looks at him, then up and away: it thinks)
+-  const gx0 = him.x - cx, gy0 = him.y - (y + half), far = Math.max(1, Math.hypot(gx0, gy0)), gx = (gx0 / far) * look.at + side * -0.5 * (1 - look.at), gy = (gy0 / far) * look.at - 0.9 * (1 - look.at);
+   for (const d of [-1, 1] as const) {
+     const open = d === side ? look.near : look.far;
+     ctx.fillStyle = TOP; ctx.fillRect(d * ex - r - 2 * k, ey - r - (6 + 4 * open + 2 * s + 5 * look.yawn - 4 * look.squeeze * (1 - look.yawn)) * k, 2 * r + 4 * k, 4 * k);
+@@ -149,6 +151,7 @@
+ }
+ export function drawGate(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, foot: number) {
+   if (foot - y < 2) return;
++  if (stoneStander(ctx, x + w / 2, y, foot)) return;
+   ctx.fillStyle = EDGE; ctx.fillRect(x, y, w, foot - y);
+   ctx.fillStyle = '#74747c'; ctx.fillRect(x + 3, y + 3, w - 6, foot - y - 3);
+ }

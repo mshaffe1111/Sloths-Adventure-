@@ -228,4 +228,30 @@ part('bigMouth', -11, -6, 22, 12)(lambda o: (paint(o, o.mask(ov(0, 0, 6.6, 2.8))
 def _(o): m = o.mask('M-10.4 -.8 L10.4 -.8 C10 8.6 5 13 0 13 C-5 13 -10 8.6 -10.4 -.8 Z', .1); paint(o, m, LINE); paint(o, o.mask(ov(0, 10, 5.6, 3.6)) * m, (186, 96, 84)); paint(o, o.mask('M-7 -.8 L-2 -.8 L-2.4 3.2 L-6.4 3 Z') * m, (236, 224, 196))
 part('bigSmile', -13, -5, 26, 14)(lambda o: paint(o, o.groove('M-9 -1 Q0 6.6 9 -1', 2.7, .08), LINE))
 part('bigYawn', -13, -12, 26, 26)(lambda o: (paint(o, o.mask(ov(0, 1, 8.4, 9.6)), LINE), paint(o, o.mask(ov(0, 5.6, 5.4, 4)), (170, 90, 78), .95), paint(o, o.mask('M-3.4 -8 L1.6 -8.4 L1.2 -4.8 L-2.8 -4.8 Z'), (236, 224, 196))))
+# ================ THE STANDING STONES of 7-7: the sleepers' tall kin, one at each room's end; it sinks into the ground on a long breath out. (0, 0) the middle of its top. `stander` 58 wide, its first 132 px; `standerBody` 120 of it, over and over from 128 down
+TALL = (112, 107, 95)
+def long(o, y0, seed, m, cuts, moss=()):
+    """its body on the sheet, plain and quiet: what is carved, and the moss, comes with it"""
+    carve(o, m, dome(o, m, 14, 20, 1.6), TALL, seed, planes=.35, line=1.35, grain=1.3, edge=3., soft=1.4, cuts=cuts, **WARM)
+    if moss: hang(o, moss, seed + 2, .6, 1., 1.)
+def join(o, y, h=22):
+    """its last `h` px before y run over into what lies over the top of the body: one goes on into the other without a seam"""
+    q = Sheet(-36, -h, 72, h + 40); m = q.mask('M-28.6 -60 L28.6 -60 L28.6 90 L-28.6 90 Z'); long(q, 0, 811, m, [(q.groove(TOPCUT, 1.6, .6), 3.2)]); i = int((y - o.y) * S); n = h * S; t = smooth(0, 1, np.linspace(0, 1, n))[:, None]
+    A = o.a[i - n:i]; B = q.a[:n]; P = o.rgb[i - n:i] * A[..., None] * (1 - t[..., None]) + q.rgb[:n] * B[..., None] * t[..., None]; k = A * (1 - t) + B * t; o.rgb[i - n:i] = P / np.maximum(k, 1e-4)[..., None]; o.a[i - n:i] = k; o.a[i:] = 0
+    return q
+TOPCUT = 'M-18 26 L-12 31 L-14 37'
+@part('stander', -36, -6, 72, 134)
+def _(o):
+    m = o.mask('M-19 6 C-13 -1 6 -3 15 2 C22 6 25 18 26 34 C28 62 28.6 90 28.6 150 L-28.6 150 C-28.6 100 -28 64 -26 36 C-25 22 -24 12 -19 6 Z', .5, [(27, 58, 3)]); long(o, 0, 791, m, [(o.groove('M-23 76 Q0 80 23 76', 1.7, .2), 2.4), (o.groove('M-23 83 Q0 87 23 83', 1.4, .2), 2.)])
+    e = 9 + 2.4 * np.abs(np.sin(o.gx * .42 + 1.)) + o.noise(4, 783) * 1. + .012 * o.gx ** 2; q = smooth(e + .5, e - .5, o.gy) * m; edge = smooth(e + 1.9, e + .9, o.gy) * m; shadow(o, q, 0, 2, 1.6, .5); paint(o, np.clip(edge - q, 0, 1), (34, 40, 20), .9); t = .94 + .1 * np.clip(o.noise(1.9, 767), -1, 1) + .1 * np.clip(o.noise(5, 768), -1, 1) - .34 * smooth(e - 5, e, o.gy); o.over(np.array((116, 132, 56.)) * t[..., None], q)
+    c = (142, 136, 121)
+    for d in (-1, 1):
+        x = 11 * d; bit(o, f'M{x - 8} 34 C{x - 7} 26 {x + 7} 26 {x + 8} 34 C{x + 5.4} 39.6 {x - 5.4} 39.6 {x - 8} 34 Z', c, 4, 5, t=1.04); paint(o, o.groove(f'M{x - 8} 34.4 Q{x} 41 {x + 8} 34.4', 2., .05), LINE); bit(o, f'M{x - 7.6 * d} 24.4 C{x - 4 * d} 20 {x + 4 * d} 20 {x + 8 * d} 24.6 C{x + 4 * d} 24.6 {x - 3 * d} 24.6 {x - 7.6 * d} 24.4 Z', c, 3, 3, t=1.1); bit(o, ov(17 * d, 47, 5, 3.8), (168, 134, 112), 3, 4)
+    bit(o, 'M-2.4 38 C-1 37 1 37 2.4 38 C3.4 42 7.4 44 7.4 48 C6 51.4 -6 51.4 -7.4 48 C-7.4 44 -3.4 42 -2.4 38 Z', c, 5, 5, t=1.05); paint(o, o.mask(ov(0, 59, 4.6, 2.6)), LINE)
+    join(o, 128)
+@part('standerBody', -36, 0, 72, 240)
+def _(o):
+    m = o.mask('M-28.6 -60 L28.6 -60 L28.6 300 L-28.6 300 Z')
+    long(o, 0, 811, m, [(o.groove('M26 92 L18 97 L20 106 L15 111', 1.6, .6), 3.2), (o.groove('M-23 158 Q0 162 23 158', 1.6, .2), 2.2)], [(-28, 176), (-21, 178), (-13, 179)])
+    q = join(o, 240); n = 40 * S; h = 22 * S; t = smooth(0, 1, np.linspace(1, 0, n))[:, None, None]; o.rgb[:n] = o.rgb[:n] * (1 - t) + q.rgb[h:h + n] * t
 if __name__ == '__main__': F.run()
