@@ -341,9 +341,16 @@ export class NightTree {
       // (she stays on her bough: turns at its edge. On the lowest one so long too, when from the foot she would only come back to it: off its short end she was down there half the time, and he waited)
       const stays = b.up > 0 && !goes && !this.gives(b) && (b.up === this.r.nest?.up || shut || (b.up === 1 && b.here <= TREE.walks && !this.hollows.some((h) => h.up > 1 && h.full === null))), room = stays && b.hop < 0 ? this.room(b, rim) : Infinity;
       if (room < 24 && this.room({ ...b, d: -b.d as -1 | 1 }, rim) > room) b.d = -b.d as -1 | 1;
+      let lure = Infinity;
+      // THE LAST ONE OUT, among light sleepers, is a curious one: he stands under her bough where nobody snores, and she comes to look, right over him: so he lures her. And she turns back where somebody
+      // snores, unless she is on her way to the bark. (He stood there and waited for her, half a minute: W8-PITCH-1)
+      if (this.r.light && b.up > 0 && b.hop < 0 && !home && !goes && this.beasts.every((q) => q === b || q.mode === 'bed')) {
+        const q = this.r.boughs.find((k) => k.up === b.up && b.x - l >= k.x0 - 1 && b.x - l <= k.x1 + 1), under = him.grounded && Math.abs(him.y - b.y - TREE.storey) < 12 && !!q && him.x - l > q.x0 && him.x - l < q.x1 && !this.hears(b.up, him.x).length, far = q ? Math.max(l + q.x0 + 34, Math.min(l + q.x1 - 34, him.x)) - b.x : 0;
+        if (under) { lure = Math.abs(far); if (lure > 24) b.d = far < 0 ? -1 : 1; } else if (this.hears(b.up, b.x + b.d * 14).length && !this.hears(b.up, b.x - b.d * 14).length) b.d = -b.d as -1 | 1;
+      }
       if (b.kind === 'ocelot' && b.up > 0 && !stays && !b.hits && b.peek >= 0 && this.room(b, 0) < 10 && !this.under(b.x + b.d * 14, b.y - 1, b.y + 1)) { b.peek = b.peek ? b.peek - dt : TREE.peeks; if (b.peek > 0) return this.touch(b, i, him, away, out, hold); b.peek = -1; }
       if (!K.hop) b.x += b.d * this.speed(b) * (b.up === 0 ? TREE.trot : 1) * dt;
-      else if (b.hop < 0) { if ((b.sat += dt) >= K.hop.down[this.set] / ((this.set === 'easy' ? 1 : b.quick * AGAIN[Math.min(b.times, 2)]) * (b.up === 0 ? 2 * TREE.trot : 1) * (b.drowsy ? TREE.drowsy : 1))) { b.hop = 0; b.from = b.x; b.far = stays ? Math.max(0, Math.min(K.hop.far, this.room(b, rim) - 10)) : K.hop.far; } }
+      else if (b.hop < 0) { if ((b.sat += dt) >= K.hop.down[this.set] / ((this.set === 'easy' ? 1 : b.quick * AGAIN[Math.min(b.times, 2)]) * (b.up === 0 ? 2 * TREE.trot : 1) * (b.drowsy ? TREE.drowsy : 1))) { b.hop = 0; b.from = b.x; b.far = stays ? Math.max(0, Math.min(K.hop.far, this.room(b, rim) - 10)) : Math.min(K.hop.far, lure); } }
       else {
         b.hop = Math.min(K.hop.t, b.hop + dt);
         const u = b.hop / K.hop.t, rimAt = b.d < 0 ? l + (side ? 2 : rim) : l + w - (side ? 2 : rim);

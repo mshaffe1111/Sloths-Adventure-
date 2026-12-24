@@ -96,12 +96,14 @@ const mouth = (c: C, h: Hollow, grow = 0) => { const m = h.x + h.end * 27; c.beg
 
 /** he is under the stretch where a bump would wake who sleeps in it: its ear goes up */
 const stirs = (t: NightTree, h: Hollow, him: { x: number; y: number }): boolean => him.y > h.y + 1 && him.y < h.y + TREE.storey + 6 && t.hears(h.up, him.x).includes(h);
-/** the stretch of bough it snores over: he can't bump there and not wake it. Along the bough, in the blanket's colour, with its z's going out along it */
+/** the stretch of bough it snores through: he can't bump there and not wake it. It hangs UNDER the bough, where his head would hit (on top it said: don't walk here), and its z's drift down from there */
 function snored(c: C, t: NightTree, h: Hollow, i: number, time: number, up: boolean) {
-  const n = 12, x = (k: number) => h.x - h.end * t.reach(h) * k / n, lift = (k: number) => boughLift(t, h.up, x(k));
-  for (const [o, w, f, a] of [[9, 17, '#3d5a7a', 0.92], [2, 4, up || h.eye > 0 ? G.eye : '#8fb2d6', 1]] as const) { c.globalAlpha = a; c.strokeStyle = f; c.lineWidth = w; c.lineCap = 'butt'; c.beginPath(); for (let k = 0; k <= n; k++) { const y = h.y + o - lift(k); if (k) c.lineTo(x(k), y); else c.moveTo(x(k), y); } c.stroke(); }
-  c.globalAlpha = 1; oval(c, x(n), h.y + 9 - lift(n), 5, 9, '#3d5a7a');
-  for (const k of [0, 1, 2]) { const u = up ? 0.5 : (time * 0.16 + i * 0.37 + k / 3) % 1, X = up ? x(3 + k * 3) : x(1 + u * 10); c.globalAlpha = up ? 0.35 : Math.min(1, u * 6, (1 - u) * 4); const q = 4.2; line(c, [[X - q, h.y + 5], [X + q, h.y + 5], [X - q, h.y + 13], [X + q, h.y + 13]], 2.6, G.cream); }
+  const n = 12, x = (k: number) => h.x - h.end * t.reach(h) * k / n, lift = (k: number) => boughLift(t, h.up, x(k)), foot = TREE.thick, awake = up || h.eye > 0;
+  c.fillStyle = '#3d5a7a'; c.beginPath(); for (let k = 0; k <= n; k++) { const y = h.y + foot - 9 - lift(k); if (k) c.lineTo(x(k), y); else c.moveTo(x(k), y); }
+  for (let k = n; k >= 0; k--) c.lineTo(x(k), h.y + foot - lift(k) + (k % 2 ? 11 : 5) + Math.sin(time * 1.9 + k + i) * 1.5);
+  c.closePath(); c.fill();
+  c.strokeStyle = awake ? G.eye : '#8fb2d6'; c.lineWidth = 3; c.lineCap = 'round'; c.beginPath(); for (let k = 0; k <= n; k++) { const y = h.y + foot - 9 - lift(k); if (k) c.lineTo(x(k), y); else c.moveTo(x(k), y); } c.stroke();
+  for (const k of [0, 1, 2, 3]) { const u = (time * 0.3 + i * 0.37 + k / 4) % 1, X = x(1.5 + ((k * 5 + i) % 4) * 2.8) + Math.sin(u * 5 + k) * 4, Y = h.y + foot + 8 + u * 38, q = 4 + u * 2; c.globalAlpha = awake ? 0 : Math.min(1, u * 6, (1 - u) * 2.4); line(c, [[X - q, Y - q], [X + q, Y - q], [X - q, Y + q], [X + q, Y + q]], 2.8, '#a9c8e8'); }
   c.globalAlpha = 1;
 }
 

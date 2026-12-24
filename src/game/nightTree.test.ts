@@ -244,3 +244,13 @@ test('one hop up a storey at a bough\'s end; but over one who lies there by the 
   const hop = (lies: boolean) => { T.beasts.forEach((q) => { q.mode = 'wait'; }); if (lies) Object.assign(b, { mode: 'over', t: 9, up: 1, x: W.x + 135, y: boughY(W, 1), vx: 0, vy: 0 }); r.stand(W.x + 205, boughY(W, 1)); let top = 0; for (let f = 0; f < 45; f++) { r.frame({ left: f < 24, press: f === 0, jump: f < 14 }); top = Math.max(top, W.floor - r.p.y); if (r.p.grounded && f > 6) break; } return { up: Math.round((W.floor - r.p.y) / TREE.storey), x: r.p.x - W.x }; };
   assert.equal(hop(false).up, 2); const q = hop(true); assert.equal(q.up, 1); assert.ok(q.x < 135 + TREE.push, `by her: ${q.x}`);
 });
+
+test('THE LAST ONE OUT is curious: he stands under her bough where nobody snores, and she comes right over him, a harpy too, never to its very tip; with another one still out she strolls as ever; and where somebody snores she turns', () => {
+  for (const kind of ['tayra', 'ocelot', 'harpy'] as const) for (const [from, at] of [[200, 480], [500, 400], [340, 281]]) {
+    const { t, bed } = light(), b = t.beasts[4], r = t.r, up = 2, him = (x: number): TreeHim => ({ x: r.x + x, y: boughY(r, up - 1), vx: 0, vy: 0, grounded: true, steer: 0 });
+    if (from < 270 || at < 270) continue; [0, 1, 2, 3].forEach((i) => { const h = [t.hollowAt(3, -1)!, t.hollowAt(3, 1)!, t.hollowAt(1, -1)!, t.hollowAt(2, -1)!][i]; bed(i, h.up, h.end); });
+    Object.assign(b, { kind, mode: 'stroll', up, x: r.x + from, y: boughY(r, up), d: from > at ? 1 : -1, awake: 0 }); let near = 999; for (let f = 0; f < 150; f++) { t.step(DT, him(at)); if (b.up === up && b.hop < 0) near = Math.min(near, Math.abs(b.x - r.x - Math.max(304, at))); }
+    assert.ok(near <= 26, `${kind} from ${from} to ${at}: ${near}`); assert.ok(b.up !== up || b.x - r.x > 270 + 8);
+  }
+  const { t, bed } = light(), b = t.beasts[4], r = t.r; bed(0, 3, 1); Object.assign(b, { mode: 'stroll', up: 3, x: r.x + 420, y: boughY(r, 3), d: 1 }); [1, 2, 3].forEach((i) => bed(i, [3, 2, 2][i - 1], ([-1, -1, 1] as const)[i - 1])); let far = 0; for (let f = 0; f < 90; f++) { t.step(DT, FAR); if (b.up === 3) far = Math.max(far, b.x - r.x); } assert.ok(far < r.w - t.reach(t.hollowAt(3, 1)!) + 16, `${far}`);
+});
