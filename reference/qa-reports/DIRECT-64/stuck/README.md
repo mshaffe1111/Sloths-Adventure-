@@ -22,6 +22,13 @@ places each (6-10: the foot of its fight only, 50 and 54). The pit in 6-7 is sti
 Walls he can slip into from below, listed as "skips" and none of them one: 6-1's stone steps (he lands inside a step's end and walks out), 6-7 x 10,464 (from the right back to the left, where he came from),
 6-8 Easy x 1,284 (the same way up as beside it).
 
+## World 5, main 406ed7d66, Normal and Easy (12-24, `w5-main-406ed7d66-whole/`)
+
+**No place found that he cannot leave, in any of the ten.** Every place found was tried, 446 to 1,237 places a level and setting, all with today's finder. Three were tried by hand on the engine as a child would
+(5-3 Easy x 10,512; 5-5 Normal x 4,620 to 4,960 and x 14,583 to 14,963): out in 0.6 to 2.5 s. No wall he can rise through skips anything.
+NOT TRIED: single spots in 5-6 (22 on Easy, 24 on Normal) and 5-7 (12 and 10) where a stone stands once the pieces are back on their marks; 5-10's fight (51 and 55 places round it only).
+(A first round this morning, with the first finder, named 36 places; none of them held him.)
+
 ## World 7, the tree t-eng-w6a at 52fb9dbef1e060f3d8f608e96005dd70b998fa18, Normal and Easy (12-24, today's finder; `w7-52fb9dbef/`)
 
 **No place found that he cannot leave. No wall found that he can rise through and so skip a lesson, a flag or a locked door.** For what was searched, and that is not everything:
