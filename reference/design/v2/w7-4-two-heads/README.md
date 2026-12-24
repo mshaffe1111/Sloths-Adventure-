@@ -1,6 +1,7 @@
 # 7-4 "Two heads, one sloth" (SCOUT-W7, Wed 12-23, 7 PM ET). Matt's pick, 6:43 PM. For DIRECT-58 (level; the lead, 7:12 PM), ENG-W6BASKET (heads), ENG-STEPFOOT (bodies), ART-W6 (drawing)
 
-**ACCEPTED by the lead, 6:58 PM, with five rulings, all in the text now:** two floors out (12 and 16 of the first count: it is 18 now), floor 10's bump goes too if 7 and 8 have taught it when flown · the three lines as they stand · **floor 18 is flown ALONE first;** if an ordinary hand loses more than 1.2 there, or a cold reader says he guesses, near-and-far goes and "both at the same time" stays · on Normal a fall between two moving heads costs a heart, and he always lands on the floor below, never in nothing · the round window at the edge is one habit for the whole world.
+**ACCEPTED by the lead, 6:58 PM, with five rulings, all in the text now:** two floors out (12 and 16 of the first count: it is 18 now), floor 7's bump for nothing (10 in the first count) goes too if 4 has taught it when flown · the three lines as they stand · **floor 18 is flown ALONE first;** if an ordinary hand loses more than 1.2 there, or a cold reader says he guesses, near-and-far goes and "both at the same time" stays · on Normal a fall between two moving heads costs a heart, and he always lands on the floor below, never in nothing · the round window at the edge is one habit for the whole world.
+**RULED by the lead, tonight, DIRECT-58's proposal: THE MEETING IS ON FLOOR 4, not 7.** With his slide before it, the level's own idea began too late. The table below is the new order; the level stands in gray on t-direct-58, src/game/direct/level74.ts.
 
 Picture: `sketch.png`, five moments, upright, roughly to scale. Stands on PLAN-SHARED.md (DIRECT-52) and the built head (ENG-W6BASKET, 0610ea9eb). His slide stays whole before it.
 **Not smaller, only one thing at a time.** All numbers marked SUM are reckoned, none is flown. **A child says: "They're friends! I have to bring them BOTH!"**
@@ -23,19 +24,20 @@ Under the slide's hole one sleeps in the floor, in a round hollow. **Beside it i
 | Floors | What | New for him | Seconds, quick (SUM) |
 |---|---|---|---|
 | **1** | One sleeps, the second bed is empty. He leans, a breath, it rolls | it does what I say, late | 5 |
-| **2 to 6** | One head alone, 150 px/s. Lamps at the open end. From 4 on a bar or a turn on every floor. At the first closed end: "No, no. My fault." | lean for the NEXT floor | 14 |
-| **7 THE MEETING** | Both ends of the road lead into the other one, asleep in the middle. His head bumps it, whatever he does. A breath. It opens its eyes. They look at each other, and both roll off, the new one ahead | **a bump wakes** | 6 |
-| **8 to 10** | The new one rolls ahead, BELOW him, where he sees it. On 10 it has a wall before it, and sleeps, and snores. The road leads him into it once more, for nothing | it keeps going until a wall | 9 |
-| **11, 12** | First real choice: petals and the open end one way, the snoring the other. **Who forgets it learns it at the next landing** | lean toward the snoring | 8 |
+| **2, 3** | One head alone, 150 px/s, no bar. Lamps at the open end. **From 2 on the second one is in the picture, asleep, below, on his way.** At the first closed end: "No, no. My fault." | lean for the NEXT floor | 6 |
+| **4 THE MEETING** (at about 2:20 with the slide) | Both ends of the road lead into the other one. His head bumps it, whatever he does. A breath. It opens its eyes. They look at each other, and both roll off, the new one ahead | **a bump wakes** | 6 |
+| **5, 6** | The new one rolls ahead, BELOW him, where he sees it. Nothing else is new here. If a child's hand gets lost on 5 to 7, floor 5 asks nothing at all | it goes by itself, the same way on | 5 |
+| **7** | It has a wall before it, and sleeps, and snores. The road leads him into it once more, for nothing | it keeps going until a wall | 4 |
+| **8 to 12** | **Toward the lamps, or toward the snoring: four times.** Petals and the open end one way, the snoring the other. **Who forgets it learns it at the next landing** | lean toward the snoring | 16 |
 | **13 THE LANDING** | Both ends shut, the two beds at the two ends. The two bump in the middle, and because no end is open both fall asleep again, side by side. **So he has to get on each of them once and lean it to its bed.** In the wrong bed it doesn't fit, looks sorry and rolls over to the right one. Both in: the floor opens. FLAG. **No clock.** It is floor 18 without the hurry | hop over to the other | 8 |
 | **14 to 17** | 190 px/s, bars, both on the move. On 15 a wall for the front one just where the bar hangs for him | all of it | 11 |
 | **18 THE HARD PLACE** | below. FLAG on 17 | both words at once | 10 |
 | **The bottom** | the bodies, two palms, the vine, the sky | | 20 |
 
-**With the slide about 3:35 for a quick one (SUM: hall 6, slide 113, this 91, a look here and there);** 3:30 if floor 10 goes.
+**With the slide about 3:35 for a quick one (SUM: hall 6, slide 113, this 91, a look here and there);** a little less if floor 7 goes.
 
 ## Forgotten? Never lost, never a dead end
-- **It sleeps at the wall, and he can hear where.** The landings stop him: without both nothing opens. So a head is never more than six floors behind him, mostly one or two.
+- **It sleeps at the wall, and he can hear where.** The landings stop him: without both nothing opens. So a head is never more than five floors behind him, mostly one or two.
 - **He always gets back: under every opening hangs a vine,** from the edge down to the floor below, behind where the heads land. Wherever a head can come down, he can climb up. Then on foot to the sleeper, up on it, lean: a sleeping one takes his lean for THIS floor. About 6 s up and 8 s down for two floors (SUM).
 - **Why nothing can be stuck:** every floor but the two landings has an open end; every open end has a vine; a sleeper goes when he leans on it; a ridden one turns by itself at a wall. So from any place both can come down.
 - **Easy:** the empty one waits at the edge of each floor until he is on the same floor or below it. So on Easy it is always near.
@@ -71,14 +73,14 @@ He looks back down: they sit side by side, heads leaning together, asleep. (Rule
 |---|---|---|---|
 | first lean has come true | Pokey | Lean now, for the next floor. | stays |
 | first closed end | Pokey | No, no. My fault. | stays |
-| floor 7, both eyes open | Pokey | **Oh. There are two of you.** | NEW, 4.5 s |
+| floor 4, both eyes open | Pokey | **Oh. There are two of you.** | NEW, 4.5 s |
 | landing with one, 3 s, once | Pokey | **Somebody's still snoring.** | NEW, 4 s, can't find it |
 | floor 18, missed twice, once | Pokey | **Both at the same time.** | NEW, 4 s, can't find it |
 | the click | | nothing | the click is the joke |
 Out: "Sorry. I didn't see you there." (the empty bed must be silent), and whatever of mine still stood at the doorkeeper.
 
 ## What is new for each of you
-- **ENG-W6BASKET:** a head without a rider keeps its direction until a wall, sleeps, snores; the bump; changing heads by a hop (210 px); a sleeper takes the lean for this floor; beds that hold only their own; a floor that opens with both; the face with two eyes and its time; the window at the edge; Easy's waiting. **First to be flown: floors 6 to 10, and 18 alone.**
+- **ENG-W6BASKET:** a head without a rider keeps its direction until a wall, sleeps, snores; the bump; changing heads by a hop (210 px); a sleeper takes the lean for this floor; beds that hold only their own; a floor that opens with both; the face with two eyes and its time; the window at the edge; Easy's waiting. **First to be flown: floors 3 to 8, and 18 alone.**
 - **DIRECT-58:** the 18 floors, lamps, bars, vines under every opening, the two flags. A test player that forgets one, and one that never changes heads: both must get to 18.
 - **ENG-STEPFOOT:** two bodies, sitting, standing; heads that roll up the arm; two palms, a breath late; the vine they draw down and hold.
 - **ART-W6:** drawing as you wrote it; poses are in my message of 6:54.
