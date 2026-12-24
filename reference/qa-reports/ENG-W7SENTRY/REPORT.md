@@ -125,4 +125,4 @@ Before, with the drawing alone: 0 % at several. By DIRECT-63's scripted player, 
 
 **The goodbye:** 80 px apart, the one with the flower nearest. **DIRECT-63's dead end** (put back on a post under the floor, his friends set down beside him): cured, 48 of 48 of their runs come out, 24 on each setting (counted just before the last small rule, the last bit of wall; the 8 plays after it come out too).
 
-CHECKED: 37 tests; 16 of 17 planted faults red, the one green is no fault (a second guard for the same thing). Lock and draw check: see the lead's message. The prints and the clean feet are ENG-W6LEAF's now and are not in this hash.
+CHECKED: 37 tests; 16 of 17 planted faults red, the one green is no fault (a second guard for the same thing). Lock 3264 of 3264 and draw check PASS (7-75, 7-95, 7-42) on e2b0aeb13; 5a4e6ea24 differs from it in two tests only. The prints and the clean feet are ENG-W6LEAF's now and are not in this hash.
