@@ -41,3 +41,10 @@ Middle or right half, after a QUICK flick up (56 px in about 70 ms or less, 80 p
 - aa0ab20bf and e23be3af5: heard only if the lean begins about 0.17 s after the flick or later. Sooner: that push is lost; on e23be3af5 a second push of 30 px or more wakes it, 20 does not.
 - Pages (`up-and-over.txt`): W8-PITCH-1's A1 moves him 0 px on 0.10.23 and 0 px on e23be3af5.
 Middle or right half, slightly slower (56 px in 96 ms) and over at once: he runs but the JUMP is lost in 7 of 20, on both. Left half: 0 of 30 (at 48 ms).
+
+# Turning back in the air with one finger (5:03 PM ET; W8-PITCH-1's second report)
+Pushes right, flicks up (56 px in 51 ms), slides back left, holds. Both halves of the screen, the same on 0.10.23, d372647be and e23be3af5 (`b2.mts`, `b3.mts`, `turn-back.txt`):
+- A fast slide back (34 ms) begun within about 35 ms of the flick, 30 to 120 px: he RUNS ON right for as long as the finger holds (1 s tried), and a tremble of 0.5 to 2 px does not free it.
+- The same slide in 120 ms: only 30 px begun at once runs on.
+- Begun 85 ms or more after the flick: he stops, or turns from about 60 to 90 px.
+Recogniser only; not seen on the page.
