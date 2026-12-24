@@ -120,6 +120,8 @@ export class DreamPiece implements StagePiece {
     const H = this.row.hill, p = host.player;
     this.ear += dt;
     if (!H || this.world !== 'hill' || this.lid >= 0) return;
+    // (his back is as far as it goes: who runs off it slides down it on to his hip, and does not fall past him to his feet)
+    if (p.x < H.x + 30 && p.y < H.y + (HILL.mid + 24) * H.k && p.y > H.y) { p.x = H.x + 30; p.vx = Math.max(0, p.vx); }
     H.boughs.forEach((q, k) => {
       if (q[3]) return;
       const id = this.row.ids.hill[k], b = this.plat(host, id), y = q[1] - breathe((q[1] - H.y) / H.k, host.t), on = p.grounded && host.standingOnId === id;
