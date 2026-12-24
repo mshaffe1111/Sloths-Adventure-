@@ -34,7 +34,7 @@ For DIRECT-52 (7-2, 7-4, 7-6), DIRECT-54 (7-3, 7-7, 7-8, 7-9), DIRECT-63 (7-5), 
 | | the first lean has come true one floor down | Pokey ★ | **Lean now, for the next floor.** | 4.5 | NEW. **③** |
 | | the first closed end; it bumps, and looks sorry | Pokey | No, no. My fault. | 4 | NEW, once |
 | | floor 4 (was 7; the lead, tonight): his head has bumped the second one, both eyes open | Pokey | Oh. There are two of you. | 4.5 | NEW, YES 6:58 PM |
-| | a landing with only one head, 3 s, once; he can't find it | Pokey | Somebody's still up there. | 4 | NEW LINE 8:00 PM, waits for the lead (was: Somebody's still snoring. It is awake now and calls) |
+| | a landing with only one head, 3 s, once; he can't find it | Pokey | Somebody's still up there. | 4 | NEW LINE, YES 8 PM (was: Somebody's still snoring. It is awake now and calls) |
 | | floor 18, missed twice, once; he can't find it | Pokey | Both at the same time. | 4 | NEW, YES 6:58 PM |
 | | up in the daylight, out of the hole | Pokey | Out! I did that. Me. | 4 | BUILT, moved here from the foot of the slide |
 | | on the way on | the stone | THE | lit | |

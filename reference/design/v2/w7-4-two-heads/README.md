@@ -84,7 +84,7 @@ He looks back down: they sit side by side, heads leaning together, asleep. (Rule
 | first lean has come true | Pokey | Lean now, for the next floor. | stays |
 | first closed end | Pokey | No, no. My fault. | stays |
 | floor 4, both eyes open | Pokey | **Oh. There are two of you.** | NEW, 4.5 s |
-| landing with one, 3 s, once | Pokey | ~~Somebody's still snoring.~~ **Somebody's still up there.** (it isn't asleep any more, it stands at the edge and calls; the new line waits for the lead) | NEW, 4 s, can't find it |
+| landing with one, 3 s, once | Pokey | ~~Somebody's still snoring.~~ **Somebody's still up there.** (it isn't asleep any more, it stands at the edge and calls; YES by the lead, 8 PM) | NEW, 4 s, can't find it |
 | floor 18, missed twice, once | Pokey | **Both at the same time.** | NEW, 4 s, can't find it |
 | the click | | nothing | the click is the joke |
 Out: "Sorry. I didn't see you there." (the empty bed must be silent), and whatever of mine still stood at the doorkeeper.
