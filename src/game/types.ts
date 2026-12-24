@@ -601,6 +601,8 @@ export interface Vine {
    */
   kit?: boolean;
   /** not there now (a ladder still rolled up, a sapling bent over): it cannot be grabbed */
+/** (7-4: a vine beside a place he jumps about in) taken only by a thumb straight up: a jump with any lean to a side goes past it */
+  straight?: true;
   off?: boolean;
   /** `off` now, and a piece of the stage's own turns it on in play (a dark glowworm thread its fuse lights: thread.ts `needsLight`): the
    *  level check counts it as the climb it will be (levelCheck.ts); that the light reaches it is the bots' to prove on the stage */

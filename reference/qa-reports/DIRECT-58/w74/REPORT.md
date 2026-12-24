@@ -3,20 +3,60 @@
 Design: SCOUT-W7's (`t-w7-scout`, w7-4-two-heads). Data: `src/game/direct/level74.ts`. Page: `python3 tools/testlink/build.py --toy way`; in the real game: `?fixture=level74`.
 Pictures: `real-game-upright.jpg`, `real-game-sideways.jpg` (the real game, a late hand by touch, from the first head to the door).
 
+## Slow players on floor 18 (ENG-BOTS2's find, 12-23)
+
+ENG-BOTS2 found that whoever thinks two seconds before every lean never leaves floor 18 on Normal. **That was my scripted hand, not the floor.** To hop over to the other head it leaned and jumped, but the lean woke the head it stood on, it thought afresh at that and let go after one step (1/30 s), so it never got across, and with slow answers it did so for ever. The hand now holds the hop for up to 0.4 s, as a thumb does. Nothing in the game was changed.
+
+New hand `slow`: two to four seconds before every word, one in five on a landing the wrong way; it is in the level's test (3 rides a setting).
+
+| first head to the door, 40 rides each, all 40 out | time | on floor 18 | he takes them back there |
+|---|---|---|---|
+| Normal: sure / ordinary / child | 121 / 132 / 167 s | 8 / 12 / 22 s | 0 / 0.6 / 1.1 |
+| Easy: ordinary / child | 140 / 163 s | 12 / 16 s | 0.2 / 0.5 |
+| **Normal, slow** | 292 s | **139 s** | **7.3** |
+| Easy, slow | 211 s | 57 s | 2.4 |
+
+**What is left:** seven yawns are too many for a slow child on Normal. The eye stays open 0.5 s longer after each miss. TRIED in a copy only, not in the game: the first miss adds 0.5 s as now, the second 1.5, the third 2.5 and so on. Slow on Normal: 292 -> 222 s, 7.3 -> 3.4 yawns; slow on Easy 211 -> 203 s, 2.4 -> 2.0; ordinary (0.55) and child (1.1) as they were; 40 of 40 out each. It is ENG-W6BASKET's rule and the lead's call.
+
+## After READ-1's cold play: the lead's six (1ac4612d5)
+
+| | What stands now | Proof |
+|---|---|---|
+| 1 | Once both heads lie at home the giant cannot breathe any more; both eyes open, and the floor opens after 0.8 s, as in the room above. He takes them back only if one lies there alone for 4.2 s (Easy 6.3) | test: every distance between the two, by 0.3 s |
+| 2 | The head he rides waits, eyes half shut, looking to one side and the other, on every new floor he gave no word for. A press since the floor above, or a thumb that is on as it lands, is a word and costs no wait | test: a minute with no thumb never gets past floor 2, both settings, three ways of letting go |
+| 3 | The club hangs with a gap under it and a petal in the gap: he ducks (as under the slide's low beam) or hops, and it swings away. The first one Pokey ducks by himself. Who does nothing is knocked off, no heart, and it hangs swung out till he is past | `club.jpg`: the first; a thumb that does nothing (it stops just before it hits); thumb down |
+| 4 | The vines into the two rooms are taken only by a thumb straight up; any lean goes past | test: 48 leaning jumps a room, none caught |
+| 5 | Both rooms stand in the middle of the picture | measured on the page at every step of a whole ride, upright and sideways: no nest under a button |
+| 6 | Both friends and he are in one picture from the vine to the door (ENG-STEPFOOT) | `page-whole-*.jpg`, the last stills. He is about 22 px high just before the door on a 390 px phone |
+
+Also: a waiting head that he leaves shuts its eyes and comes after him (ENG-W6BASKET's find: it would have asked for ever). 2,000 of 2,000 random hands bring both home.
+
+| Normal, first head to the door | plays | out | time | in the giant's room | he takes them back |
+|---|---|---|---|---|---|
+| sure | 10 | 10 | 121 s | 8 s | 0 |
+| ordinary | 40 | 40 | 128 and 136 s | 12 and 11 s | 0.7 and 0.4 |
+| child | 20 | 20 | 167 s | 20 s | 1.1 |
+
+Wrong ends, ordinary: 1.95 a ride, 35 of 40 at least one (the lead's aim 1.5 to 2). Whole level by touch, flick, late hand on the floors: 224 s upright, 215 sideways, 0 hearts, 0 page errors. Draw check: 7-4 and 7-6 pass.
+
+**Left out or not known:** nobody has played this version; floors, long walls and the house's vines are gray; a punch does nothing to a club; the speed ENG-LIGHT measured (the slide and the tower are over the bar upright) is not touched; the whole suite is running on this hash; clip and paint checks neither.
+
+---
+# Before READ-1 (kept as it was written)
+
 **Worst first**
 - **No person has played it.** Every hand below is a program.
 - **A scripted touch on the painted slide says nothing about hearts:** this machine draws it so slowly that the touch comes late. On 8ac105c35 with the pictures, both ways up, all 8 hearts of the two runs went on the slide, none on the floors. A late thumb is measured below instead.
 - **A brand-new save** (opened by the link, no first-time lessons had): the lessons now wait while a head carries him, so his own lines have the ride; on his own feet they still come, and by the door "Reach the shrine to finish the stage." lies over THE. Whoever comes to World 7 by playing has had them all.
 - Some walls of floors 4 to 7 hang in the air: gray, for whoever paints it.
 
-| Normal, from the first head to the door | plays | out | time | the hard face yawns |
+| Normal, from the first head to the door (80371a524) | plays | out | time | the hard face yawns |
 |---|---|---|---|---|
-| sure | 10 | 10 | 137 s | 0.2 |
-| ordinary | 40 | 40 | 149 s | 1.0 to 1.1 (the lead's limit: 1.2) |
-| child | 20 | 20 | 194 s | 2.6 |
-| never changes heads by itself | 20 | 20 | 187 s | 3.5 |
-| forgets a head | 20 | 20 | not averaged | 1.0 to 1.1 |
-| Easy, ordinary | 20 | 20 | 147 s | 0.5 |
+| sure | 10 | 10 | 125 s | 0.1 |
+| ordinary | 40 | 40 | 135 and 146 s (two times 20) | 0.8 and 1.0 (the lead's limit: 1.2) |
+| child | 20 | 20 | 192 s | 2.6 |
+
+Wrong ends, ordinary: 1.95 a ride, 36 of 40 meet at least one; none on floor 14 (was: nearly everybody one). Older counts, before the heads' last rules: never changes heads by itself 20 of 20 out, 187 s; forgets a head 20 of 20 out; Easy, ordinary 20 of 20 out, 147 s.
 
 All CHECKED on the real engine by the pad (`tools/difficulty/level74Hand.ts`). Hearts lost on the floors: 0.1 a play at most.
 
@@ -32,8 +72,10 @@ All CHECKED on the real engine by the pad (`tools/difficulty/level74Hand.ts`). H
 |---|---|---|---|---|
 | flick (7600ca10d) | 226 s | 208 s | 0, 0 | 0 |
 | the on-screen Jump button (cd3fb5367, painted heads and friends) | 232 s | 229 s | 0, 0 | 0 |
+| flick (73d19fe7e, everything painted, still palms) | 230 s | 254 s | 3 (all on the slide), 0 | 0 |
+| in the real game, from the first head, the Jump button (9dbd201c3) | 146 s | 135 s | 0, 0 | 0 |
 
-`page-whole-upright.jpg`, `page-whole-sideways.jpg`. Draw check on cd3fb5367: 7-4 and 7-6 pass, both ways up.
+`page-whole-upright.jpg`, `page-whole-sideways.jpg`. Draw check: 7-4 and 7-6 pass, both ways up, on 73d19fe7e.
 
 **A late thumb on his slide** (`npx tsx tools/difficulty/slide74Thumb.ts 300`; hearts a slide, of five; 300 slides each)
 
@@ -45,4 +87,6 @@ All CHECKED on the real engine by the pad (`tools/difficulty/level74Hand.ts`). H
 
 On the half-length slide nobody loses a life. What costs is a gap or a plank wall. No thumb here does the wrong thing or learns, so read it as rough.
 
-**Not run:** clipcheck, paintcheck, the whole suite; the bots on the road (ENG-W6LIGHTS).
+**The whole suite** on 314e8f975, stopped before its last few files: 2,803 green, 7 red seen, none from this level: 5 from the base's thumbs line (REL-52 has the cure), 1 World 5's pictures (the same), 1 the heads' font (cured since by ENG-W6BASKET). NOT run again on the last hash.
+
+**Not run:** clipcheck, paintcheck.

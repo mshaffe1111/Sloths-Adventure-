@@ -15,7 +15,7 @@ export const HEAD = {
   /** from where it lands to the open end, where it drops, and to the closed one, where it bumps (px); a floor's lamps hang along the open way; the next floor's landing is this far past the drop */
   open: 290, shut: 180, near: 90, past: 58,
   /** a bar: it touches him who is under this high over its top (px) while it is this near its middle (px) */
-  bar: { feet: 26, near: 22 },
+  bar: { feet: 26, near: 22, /** its foot hangs so high over the head's top: he ducks under it, and there he sees the gap (px) */ gap: 54, /** the first he ever meets he ducks by himself, from so near on (px): so it is shown */ shows: 78 },
   /** a bar has him off: up and back (px/s); it waits for him, and has him up again after so long, in so long (s) */
   off: { x: 150, y: 330 }, sits: 0.9, up: 0.4,
   /** the first floor's stopper (px): higher than he hops from anywhere near it; the head pushes it out as it rolls */
@@ -34,6 +34,7 @@ export const TWO = {
   glide: 330,
   /** he hops over to the other when it is this near (px) */
   over: 210, /** off one, clear of it, no slower than this (px/s) */ off: 240, /** and his lean toward it just before that hop was no word to the one he leaves (s) */ took: 0.45,
+  /** after his word it goes so soon, when it has waited for one (s) */ heeds: 0.35,
   /** a landing: both in their beds so long, and it opens (s); an eye of the face stays open this long, and longer after each miss (s) */
   opens: 0.8, eye: { normal: 2.2, easy: 3.8, more: 0.5 }, yawn: 0.9,
   /** the hole in a landing's floor (px); a bed is this far from where they come down, from the middle, and from its fellow's place (px) */
@@ -56,7 +57,7 @@ export interface SecondHead { k: number; at: number }
 export interface HeadRow { path: HeadFloor[]; end: { x: number; y: number }; /** the second head; and where each of the two lies down on the last floor, one on either side of the landing (their middles, px) */ second?: SecondHead; homes?: readonly [number, number]; /** an empty bed on the first floor, in the second one's shape: its middle (px) */ hollow?: number;
   /** a stopper in the first floor's open end, till the head pushes it out: whoever hops past the head asleep has not lost his ride */ shut?: true; /** how fast it rolls (px/s; unset HEAD.roll) */ roll?: number }
 export interface HeadLaid extends HeadRow { /** the top he stands on, by its platform's id */ id: number; /** the stopper's */ plug?: number; /** the second one's top */ id2?: number; /** the stones that open, one a landing, in the path's order */ traps?: number[] }
-export type HeadEvent = 'lean' | 'wakes' | 'waits' | 'goes' | 'drop' | 'land' | 'bump' | 'turns' | 'end' | 'sleeps' | 'edge' | 'meet' | 'bed' | 'eye' | 'yawn' | 'opens' | 'after' | 'calls';
+export type HeadEvent = 'lean' | 'wakes' | 'waits' | 'goes' | 'drop' | 'land' | 'bump' | 'turns' | 'end' | 'sleeps' | 'edge' | 'meet' | 'bed' | 'eye' | 'yawn' | 'opens' | 'asks' | 'after' | 'calls';
 /** how it goes when he is not on it. `stay`: Easy, it waits at the edge till he is as far down as it is; `taken`: its fellow lies where it would come down; `trails`: he is on that floor already, or
  *  under it: it goes after him, to the open end (one that runs ahead of him keeps its way) */
 export interface Alone { alone?: boolean; stay?: boolean; taken?: boolean; trails?: boolean; /** he rides it, and its friend was left behind up there: it goes heavily */ misses?: boolean }
@@ -77,11 +78,13 @@ export class Ball {
   edge = false; bed = false; glide: { to: number; sleep: boolean } | null = null;
   /** it has come down where its fellow sleeps, and stops to look at him: a breath, and his lean now is for THIS floor; where he lies (px) */
   friend: number | null = null;
+  /** he has given it no word since the floor over this one: it lies down and waits for one, and that is for THIS floor (READ-1, the lead, 12-23: it played itself) */
+  asks = false; /** the floor he last pressed a word on, any way, his waking it not counted */ private word = -1;
   /** left behind, it has woken and comes after him by itself, down to the floor over his, and waits there at the edge where he sees it */
   after = false; /** where it comes down next, beside its sleeping fellow (px) */ beside: number | null = null;
   /** the landing is open: here it drops */
   hole: number | null = null;
-  /** as it was before his last word, and when he gave it: a word he takes back */ private before: { t: number; kept: Ball['kept']; look: Ball['look']; asleep: boolean; dir: 1 | -1; stun: number; said: number } | null = null;
+  /** as it was before his last word, and when he gave it: a word he takes back */ private before: { t: number; kept: Ball['kept']; look: Ball['look']; asleep: boolean; dir: 1 | -1; stun: number; said: number; asks: boolean } | null = null;
   private leant = 0; /** the floor he last gave it a word on */ private said = -1;
   /** `n`: the first or the second of the row */
   constructor(readonly row: HeadRow, readonly easy: boolean, readonly n: 0 | 1 = 0) {
@@ -99,7 +102,7 @@ export class Ball {
   /** where it comes down on the floor under this one: on a landing it falls into the middle of, on its own side */
   get lands(): number { if (this.beside !== null) return this.beside; const n = this.floor(this.k + 1); return n.land && Math.abs(n.x - n.land.rest) < 1 ? place(n.land, this.n) : n.x; }
   /** how much of its breath is out, for the light that creeps round it (0 to 1), or -1 */
-  get out(): number { return this.kept ? Math.min(1, (this.t - this.kept.at) / this.breath) : this.stun > 0 && !this.bumped ? 1 - this.stun / Math.max(this.stun, this.whole || this.breath) : -1; }
+  get out(): number { return this.asks ? -1 : this.kept ? Math.min(1, (this.t - this.kept.at) / this.breath) : this.stun > 0 && !this.bumped ? 1 - this.stun / Math.max(this.stun, this.whole || this.breath) : -1; }
 
   /** one step; `lean`: his thumb now (-1, 0, 1); `held`: he is off it, and it waits */
   step(dt: number, lean: number, held = false, o: Alone = {}): HeadEvent[] {
@@ -107,9 +110,11 @@ export class Ball {
     this.t += dt;
     // (a new way is a new word to it; the one it looks already is none)
     if (lean && !this.bed && !this.glide) {
-      const was = { t: this.t, kept: this.kept, look: this.look, asleep: this.asleep, dir: this.dir, stun: this.stun, said: this.said }; if (!this.asleep) this.said = this.k;
+      const was = { t: this.t, kept: this.kept, look: this.look, asleep: this.asleep, dir: this.dir, stun: this.stun, said: this.said, asks: this.asks }; if (!this.asleep) { this.said = this.k; if (lean !== this.leant) this.word = this.k; }
       // (it has stopped beside its friend: a lean now is for this floor. Toward him: it goes soon, or, once they know each other, calls, and he wakes. Away from him: it looks its whole breath)
-      if (this.friend !== null && lean !== this.leant) { const to = (this.friend - this.x) * lean > 0; this.dir = this.look = lean > 0 ? 1 : -1; this.friend = null; out.push('lean'); if (to) { this.stun = Math.min(this.stun, TWO.nod); out.push('calls'); } this.leant = lean; }
+      if (this.friend !== null && lean !== this.leant) { const to = (this.friend - this.x) * lean > 0; this.dir = this.look = lean > 0 ? 1 : -1; this.friend = null; if (this.asks) { this.before = was; this.asks = false; this.stun = this.breath; } out.push('lean'); if (to) { this.stun = Math.min(this.stun, TWO.nod); out.push('calls'); } this.leant = lean; }
+      // (it has waited for his word: a thumb held on is one)
+      if (this.asks) { this.before = was; this.asks = false; this.dir = this.look = lean > 0 ? 1 : -1; this.stun = TWO.heeds; this.leant = lean; out.push('lean'); }
       // (rolling to the hole it looks that way only because the hole is there: a lean the same way is a word)
       if (lean !== this.leant && (lean !== this.look || this.hole !== null)) {
         this.before = was; this.look = lean > 0 ? 1 : -1; out.push('lean');
@@ -128,7 +133,9 @@ export class Ball {
     else if (this.k >= this.row.path.length) this.goesHome(dt, out);
     else if (this.stun > 0) {
       this.vx = 0; if (!held) this.stun -= dt; if (this.stun <= 0) this.whole = 0;
-      if (this.stun <= 0) { this.stun = 0; this.friend = null; if (this.bumped) { this.bumped = false; this.dir = -this.dir as 1 | -1; if (!this.kept) this.look = this.dir; out.push('turns'); } else out.push('goes'); }
+      // (it has looked at its friend, and no word: it asks)
+      if (this.stun <= 0 && this.friend !== null && !o.alone) { if (lean) { this.dir = this.look = lean > 0 ? 1 : -1; this.friend = null; this.stun = 0; } else this.waitsFor(out); }
+      else if (this.stun <= 0) { this.stun = 0; this.friend = null; if (this.bumped) { this.bumped = false; this.dir = -this.dir as 1 | -1; if (!this.kept) this.look = this.dir; out.push('turns'); } else out.push('goes'); }
     } else {
       const f = this.row.path[this.k], want = held ? 0 : this.dir * this.roll * (this.after ? TWO.hurries : o.misses && !f.land ? TWO.misses : 1), L = f.land;
       this.vx += Math.sign(want - this.vx) * Math.min(Math.abs(want - this.vx), (held ? 4 : 1) * HEAD.gain * dt); this.x += this.vx * dt;
@@ -148,18 +155,21 @@ export class Ball {
     return out;
   }
   /** his thumb went over with him to the other one: that was no word to this one, if it was only just now (s) */
-  unsay(within: number, /** only one that woke it */ woke = false) { const b = this.before; if (!b || (woke && !b.asleep) || this.air || this.t - b.t > within) return; this.before = null; Object.assign(this, { kept: b.kept, look: b.look, asleep: b.asleep, dir: b.dir, stun: b.asleep ? 0 : this.stun, said: b.said }); if (b.asleep) this.vx = 0; }
+  unsay(within: number, /** only one that woke it */ woke = false) { const b = this.before; if (!b || (woke && !b.asleep) || this.air || this.t - b.t > within) return; this.before = null; Object.assign(this, { kept: b.kept, look: b.look, asleep: b.asleep, dir: b.dir, stun: b.asleep ? 0 : this.stun, said: b.said, asks: b.asks }); if (b.asks) this.stun = Infinity; if (b.asleep || b.asks) this.vx = 0; }
+  /** no word from him: it lies there and waits for one */
+  private waitsFor(out: HeadEvent[]) { this.asks = true; this.stun = Infinity; this.vx = 0; this.look = 0; out.push('asks'); }
+  dozes() { this.sleeps([]); }
   /** it sees its friend asleep on this floor, and stops */
-  sees(x: number) { if (this.dir === (x > this.x ? 1 : -1)) return; this.friend = x; this.stun = this.breath; this.bumped = false; }
-  bumps(out: HeadEvent[]) { this.vx = 0; this.bumped = true; this.stun = this.breath; out.push('bump'); }
+  sees(x: number) { if (this.dir === (x > this.x ? 1 : -1) && !this.asks) return; this.friend = x; this.stun = this.breath; this.bumped = this.asks = false; }
+  bumps(out: HeadEvent[]) { this.vx = 0; this.asks = false; this.bumped = true; this.stun = this.breath; out.push('bump'); }
   /** eyes shut, no lean kept: it is as it was before he first came */
-  private sleeps(out: HeadEvent[]) { this.asleep = true; this.after = false; this.friend = null; this.vx = 0; this.stun = 0; this.bumped = false; this.kept = null; this.look = 0; this.leant = 0; this.dir = this.way; out.push('sleeps'); }
+  private sleeps(out: HeadEvent[]) { this.asleep = true; this.after = this.asks = false; this.friend = null; this.vx = 0; this.stun = 0; this.bumped = false; this.kept = null; this.look = 0; this.leant = 0; this.dir = this.way; out.push('sleeps'); }
   /** its fellow has run into it, or it into its fellow: a breath, and then to the open end */
-  meets(knows: boolean) { this.asleep = false; this.after = false; this.friend = null; this.vx = 0; this.stun = this.whole = knows ? TWO.again : this.breath; this.bumped = false; this.edge = false; this.dir = this.way; if (!this.kept) this.look = this.dir; }
+  meets(knows: boolean) { this.asleep = false; this.after = this.asks = false; this.friend = null; this.vx = 0; this.stun = this.whole = knows ? TWO.again : this.breath; this.bumped = false; this.edge = false; this.dir = this.way; if (!this.kept) this.look = this.dir; }
   /** on a landing: over to its own side of the middle, and to sleep */
-  lies() { this.bed = false; this.asleep = false; this.stun = 0; this.bumped = false; this.kept = null; this.look = 0; this.glide = { to: place(this.land!, this.n), sleep: true }; }
+  lies() { this.bed = false; this.asleep = this.asks = false; this.stun = 0; this.bumped = false; this.kept = null; this.look = 0; this.glide = { to: place(this.land!, this.n), sleep: true }; }
   /** the landing has opened */
-  leaves(late: number) { this.bed = this.asleep = false; this.hole = this.land!.rest; this.dir = this.hole > this.x ? 1 : -1; this.look = this.dir; this.stun = late; }
+  leaves(late: number) { this.bed = this.asleep = this.asks = false; this.hole = this.land!.rest; this.dir = this.hole > this.x ? 1 : -1; this.look = this.dir; this.stun = late; }
   private glides(dt: number, out: HeadEvent[]) {
     const g = this.glide!, d = g.to - this.x, v = Math.min(TWO.glide, 40 + Math.abs(d) * 5); this.vx = 0;
     if (Math.abs(d) > v * dt) { this.vx = Math.sign(d) * v; this.x += this.vx * dt; return; }
@@ -177,6 +187,8 @@ export class Ball {
     const fell = this.hole !== null; this.k++; this.y = n.y - HEAD.r; this.air = false; this.vy = 0; this.vx = 0; this.hole = null; this.beside = null; out.push('land');
     if (this.k >= this.row.path.length) { if (!this.row.homes) { this.ended = true; out.push('end'); } return; }
     if (this.after) { this.dir = this.look = this.row.path[this.k].way; this.kept = null; return; }
+    // (a word is a press since it came to the floor over this one, or a thumb that is on it now)
+    if (!o.alone && !n.land && !this.kept && !this.leant && this.word !== this.k - 1) { this.dir = this.way; this.waitsFor(out); return; }
     if (this.kept) { this.dir = this.kept.way; this.stun = Math.max(0, this.breath - (this.t - this.kept.at)); this.kept = null; if (this.stun > 0) out.push('waits'); }
     // (down through a landing that opened, and no word from him: the open way, not the way it happened to roll to the hole)
     else if (fell && !n.land) this.dir = this.look = n.way!;
@@ -218,6 +230,8 @@ export class Pair {
     if (on === 1 || his > this.row.second!.k) this.met = true;
     // (one left behind asleep wakes, and comes after him: to the floor over his, and there it waits at the edge; to fetch it he climbs up and hops on. He is up again, or on it: that is over)
     for (const q of this.balls) {
+      // (one that asks, and he has left it: it shuts its eyes, and is one left asleep like any other; it would have asked for ever, floors above him: ENG-W6BASKET's find)
+      if (q.n !== on && q.asks) q.dozes();
       if (q.n === on) { if (q.after) { q.after = false; q.stun = Math.max(q.stun, TWO.up); q.edge = false; } continue; }
       if (q.after && his <= q.k && !q.edge) q.after = false;
       if (q.asleep && !q.land && this.met && his >= q.k + TWO.behind && !this.balls[1 - q.n].air) { q.asleep = false; q.after = true; q.dir = q.look = q.way; q.stun = TWO.wakes; out.push({ n: q.n, what: 'after' }); }
@@ -268,12 +282,12 @@ export class Pair {
   private lands(l: LandingNow, dt: number, on: number, out: HeadSaid[]) {
     const L = this.row.path[l.k].land!, here = this.balls.filter((q) => q.k === l.k && !q.air), y = this.yawns.get(l.k); l.yawn = y === undefined || l.open ? 0 : Math.max(0, Math.sin(Math.min(1, (this.t - y) / TWO.yawn) * Math.PI)); if (l.open) { l.eyes = [1, 1]; return; }
     const at = this.beds.get(l.k) ?? [NaN, NaN]; for (const q of this.balls) at[q.n] = q.k === l.k && q.bed ? (Number.isNaN(at[q.n]) ? this.t : at[q.n]) : NaN; this.beds.set(l.k, at);
-    const breath = this.balls[0].breath, stay = this.stays(l), up = [0, 1].map((n) => { const s = this.t - at[n] - breath; return L.eyes ? s >= 0 && s <= stay : !Number.isNaN(at[n]); });
+    const breath = this.balls[0].breath, stay = this.stays(l), home = !Number.isNaN(at[0]) && !Number.isNaN(at[1]), up = [0, 1].map((n) => { const s = this.t - at[n] - breath; return L.eyes ? home || (s >= 0 && s <= stay) : !Number.isNaN(at[n]); });
     for (const n of [0, 1] as const) { if (L.eyes && up[n] && l.eyes[n] === 0) out.push({ n, what: 'eye' }); l.eyes[n] = L.eyes ? Math.max(0, Math.min(1, l.eyes[n] + (up[n] ? 7 : -7) * dt)) : 0; }
-    // (both open at the same time, be it for a moment: that is it)
+    // (BOTH HOME: that is it. He looks, both eyes open, he cannot breathe any more, and it opens as fast as every other landing: READ-1 had both in bed nine times, laughing, and he took them back)
     if ((up[0] && up[1]) || this.both.has(l.k)) {
       const since = this.both.get(l.k) ?? this.t; this.both.set(l.k, since);
-      if (this.t - since >= (L.eyes ? 0.3 : TWO.opens)) { l.open = true; for (const q of this.balls) q.leaves(q.n === on ? 0.5 : 0.25); out.push({ n: 0, what: 'opens' }); }
+      if (this.t - since >= TWO.opens) { l.open = true; for (const q of this.balls) q.leaves(q.n === on ? 0.5 : 0.25); out.push({ n: 0, what: 'opens' }); }
       return;
     }
     // (one eye has shut again, and the other is not open: the face yawns, the floor tips to the middle, and there they sleep, side by side)
@@ -282,7 +296,7 @@ export class Pair {
   /** as he is put back on floor k: both lie on it, asleep (whoever was left behind too); on the first floor all is as it was */
   putBack(k: number) {
     if (!this.two) return; for (const l of this.landings) if (l.k >= k) { l.open = false; l.eyes = [0, 0]; this.both.delete(l.k); this.beds.delete(l.k); }
-    for (const q of this.balls) { const f = this.row.path[k], x = f.land ? place(f.land, q.n) : f.x - f.way * (shutOf(f) - (q.n ? 0 : 1) * (TWO.gap + 8)); Object.assign(q, { k, x, y: f.y - HEAD.r, vx: 0, vy: 0, air: false, asleep: true, bed: false, glide: null, hole: null, friend: null, after: false, beside: null, stun: 0, bumped: false, kept: null, look: 0, edge: false, ended: false, dir: f.way }); }
+    for (const q of this.balls) { const f = this.row.path[k], x = f.land ? place(f.land, q.n) : f.x - f.way * (shutOf(f) - (q.n ? 0 : 1) * (TWO.gap + 8)); Object.assign(q, { k, x, y: f.y - HEAD.r, vx: 0, vy: 0, air: false, asleep: true, bed: false, glide: null, hole: null, friend: null, after: false, beside: null, asks: false, word: -1, stun: 0, bumped: false, kept: null, look: 0, edge: false, ended: false, dir: f.way }); }
   }
 }
 /** what is wrong with one, in words */

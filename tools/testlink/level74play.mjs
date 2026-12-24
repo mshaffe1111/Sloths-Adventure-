@@ -1,6 +1,6 @@
 /**
  * THE WHOLE OF 7-4 BY A FINGER, from the hall down (DIRECT-58, after ENG-W7DIG's level76play.mjs; direct/level74.ts):
- *   node tools/testlink/level74play.mjs <out dir> [normal|easy] [sure|late|child|forgets|never] [seed] [flick|button] [ride] [painted] [app=<port>] [film] [why]
+ *   node tools/testlink/level74play.mjs <out dir> [normal|easy] [sure|late|child|forgets|never] [seed] [flick|button] [ride|bottom (with app)] [painted] [app=<port>] [cap=<s>] [film] [why]
  * On the built page (build.py --toy way), both ways up. The practice hand (tools/difficulty/level74Hand.ts) looks at the running game after each of its steps and says what the thumb wants; real
  * touch events do it. `flick`: one finger, anywhere (the game's own gestures); `button`: the drawn pad under the left thumb, the Jump button under the right. `ride`: from the first head, without
  * the slide. `late` is the ordinary one. It sets nothing in the game. A still at each floor and every few seconds, how long it took, any page error. Ends 1 if he does not get as far as the level goes.
@@ -13,7 +13,7 @@ import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 const need = createRequire(import.meta.url), { chromium } = need('playwright'), esbuild = need('esbuild');
 const here = path.dirname(fileURLToPath(import.meta.url)), dist = path.join(here, 'dist-toy-way'), out = process.argv[2], easy = process.argv[3] === 'easy', who = process.argv[4] ?? 'late', seed = Number(process.argv[5] ?? 1), film = process.argv.includes('film');
-const app = process.argv.find((q) => q.startsWith('app='))?.slice(4), button = process.argv.includes('button'), ride = process.argv.includes('ride');
+const cap = 1000 * Number(process.argv.find((q) => q.startsWith('cap='))?.slice(4) ?? 560), app = process.argv.find((q) => q.startsWith('app='))?.slice(4), button = process.argv.includes('button'), ride = process.argv.includes('ride');
 fs.mkdirSync(out, { recursive: true });
 /** the hand, for the page. What it takes of the game's own files is only their numbers and rules: the game it looks at is the page's */
 const hand = (await esbuild.build({
@@ -58,7 +58,7 @@ const play = ([set, whose, n, why, button]) => {
   // (sideways far enough to turn a thumb that steered the other way: touchGestures.ts reanchor and moveDead)
   const V = { left: [-60, 0], right: [60, 0], up: [0, -50], down: [0, 50] };
   const act = (pad) => {
-    if (window.__log) window.__log.push(`${e.gameTime.toFixed(2)} ${Math.round(e.player.x)} ${Math.round(e.player.y)} vy${Math.round(e.player.vy)} ${e.player.grounded ? 'g' : ''} ${JSON.stringify(pad)} | ${f.on ? `${Math.round(f.x)},${Math.round(f.y)}` : 'off'} ${f.way} ${f.held} | in ${Object.entries(e.input.state).filter(([, v]) => v === true).map(([k]) => k)}`);
+    if (window.__log) window.__log.push(`l${+e.input.state.left} r${+e.input.state.right} u${+e.input.state.up} d${+e.input.state.down} j${+e.input.state.jumpHeld} ${e.gameTime.toFixed(2)} ${Math.round(e.player.x)} ${Math.round(e.player.y)} vy${Math.round(e.player.vy)} ${e.player.grounded ? 'g' : ''} ${JSON.stringify(pad)} | ${f.on ? `${Math.round(f.x)},${Math.round(f.y)}` : 'off'} ${f.way} ${f.held} | in ${Object.entries(e.input.state).filter(([, v]) => v === true).map(([k]) => k)}`);
     const owned = !!e.input.thumbs, way = pad.up ? 'up' : pad.down ? 'down' : pad.left ? 'left' : pad.right ? 'right' : '', side = way === 'left' || way === 'right';
     if (owned !== f.owned) { f.owned = owned; up(); }
     if (owned) { if (way === f.way) return; if (!way) up(); else { slide(...V[way], 1); f.way = way; } return; }
@@ -66,7 +66,8 @@ const play = ([set, whose, n, why, button]) => {
     if (pad.press) {
       // (straight up from a thumb that steers: put down afresh, or he goes on that way)
       if (!side && !pad.up && (f.way === 'left' || f.way === 'right')) { up(); down(); }
-      if (f.held) slide(0, 30, 1);
+      // (again in the air: lifted and put down afresh; a sink and a flick all at once is no flick, and no thumb does it)
+      if (f.held) { up(); down(); }
       else if (!f.on) down();
       slide(0, -58); f.held = true;
       if (side && f.way !== way) slide(...V[way]);
@@ -84,7 +85,8 @@ const play = ([set, whose, n, why, button]) => {
   const B = { x: W * 0.22, y: T * 0.74, way: '', on: false, jump: false }, J = () => { const q = document.querySelector('[aria-label="Jump"]').getBoundingClientRect(); return [Math.round(q.x + q.width / 2), Math.round(q.y + q.height / 2)]; };
   const press = (pad) => {
     if (window.__log) window.__log.push(`${e.gameTime.toFixed(2)} ${Math.round(e.player.x)} ${Math.round(e.player.y)} vy${Math.round(e.player.vy)} ${e.player.grounded ? 'g' : ''} ${JSON.stringify(pad)} | ${B.way} ${B.jump} l${+e.input.state.left} r${+e.input.state.right} u${+e.input.state.up} d${+e.input.state.down} j${+e.input.state.jumpHeld}`);
-    const way = pad.up ? 'up' : pad.down ? 'down' : pad.left ? 'left' : pad.right ? 'right' : '';
+    // (off the ground up is the Jump button's alone: the stick pushed up is a jump of its own on the drawn pad, and with the button both would go at once)
+    const way = pad.up && (e.player.climbing || !pad.jump) ? 'up' : pad.down ? 'down' : pad.left ? 'left' : pad.right ? 'right' : '';
     if (way !== B.way) {
       if (!way) { window.__finger('touchEnd', 0, 0, 1); B.on = false; }
       else { if (!B.on) { window.__finger('touchStart', Math.round(B.x), Math.round(B.y), 1); B.on = true; } const [dx, dy] = V[way]; window.__finger('touchMove', Math.round(B.x + dx), Math.round(B.y + dy), 1); }
@@ -93,7 +95,7 @@ const play = ([set, whose, n, why, button]) => {
     if (pad.press) { if (B.jump) window.__finger('touchEnd', 0, 0, 2); window.__finger('touchStart', ...J(), 2); B.jump = true; }
     else if (B.jump && !pad.jump) { window.__finger('touchEnd', 0, 0, 2); B.jump = false; }
   };
-  const was = e.update.bind(e), gone = window.__gone = [];
+  const was = e.update.bind(e), gone = window.__gone = [], hid = window.__hid = {}; let nest = 0;
   e.update = (dt) => {
     was(dt);
     // (asked as soon as a step is done, so what the finger does is there before the next one: a real touch needs a few ms on its way)
@@ -102,6 +104,10 @@ const play = ([set, whose, n, why, button]) => {
     const at = head.on !== 'waits' || marks.length > 2 ? 2 + head.ball.k : e.slideRun && e.slideRun.phase !== 'hall' ? 1 : 0;
     // (each heart he loses: when, and where)
     if ((e.statHeartsLost ?? 0) > gone.length) { const run = e.slideRun; gone.push(`${e.gameTime.toFixed(0)} s ${run && run.phase === 'slide' ? `on his slide, ${(run.sim.z / run.sim.c.speed).toFixed(1)} s down it, by the ${run.sim.c.obstacles.filter((o) => o.z <= run.sim.z + 1.5).sort((a, b) => b.z - a.z)[0]?.kind}` : `floor ${head.ball.k + 1} (${head.log.slice(-2).map((l) => l.what).join(', ')})`}`); }
+    // (`button`: on a landing, once the view stands: is a bed under a drawn button)
+    if (button && head.on !== 'waits' || button && head.pair.balls.some((b) => b.bed)) { const L = head.row.path[head.floorOf(e.player.y)]?.land; if (L && ++nest > 45) for (const [n, x] of L.beds.entries()) { const c = e.camera, z = innerWidth / c.viewportWidth, y = head.row.path[head.floorOf(e.player.y)].y, box = [(x - 82 - c.x) * z, (y - 128 - c.y) * z, (x + 82 - c.x) * z, (y - c.y) * z];
+      for (const w of ['Jump', 'Punch', 'Kick']) { const q = document.querySelector(`[aria-label="${w}"]`)?.getBoundingClientRect(); if (q && box[0] < q.right && box[2] > q.left && box[1] < q.bottom && box[3] > q.top) hid[`${n ? 'three-cornered' : 'round'} bed on floor ${head.floorOf(e.player.y) + 1} under ${w}`] = (hid[`${n ? 'three-cornered' : 'round'} bed on floor ${head.floorOf(e.player.y) + 1} under ${w}`] ?? 0) + 1; }
+      if (box[0] < 0 || box[2] > innerWidth) hid[`${n ? 'three-cornered' : 'round'} bed on floor ${head.floorOf(e.player.y) + 1} off the side`] = (hid[`${n ? 'three-cornered' : 'round'} bed on floor ${head.floorOf(e.player.y) + 1} off the side`] ?? 0) + 1; } else if (!L) nest = 0; }
     while (at >= marks.length) marks.push({ s: e.gameTime, real: performance.now() });
     if (e.exitOn && !window.__out) { window.__out = performance.now(); if (!button) up(); }
   };
@@ -128,6 +134,7 @@ const shoot = async ([name, width, height]) => {
   const up = () => page.waitForFunction(() => window.__toy?.engine?.()?.player?.grounded, null, { timeout: 120000 });
   await up();
   if (!app) { await page.tap('.ft-chip'); await page.locator('.ft-row').nth(ride ? 0 : 1).locator('button').nth(easy ? 1 : 0).tap(); }
+  else if (process.argv.includes('bottom')) await page.evaluate(() => { const e = window.__toy.engine(), h = e.pieces.find((q) => q.kind === 'head'), n = h.row.path.length, y = h.row.end.y; h.pair.balls.forEach((q, i) => Object.assign(q, { k: n, x: h.row.end.x + (i ? 60 : -60), y: y - 64, asleep: false, asks: false, stun: 0, air: false, ended: false, dir: i ? 1 : -1 })); h.log.push({ t: 0, what: 'on', k: 0 }); h.on = 'waits'; Object.assign(e.player, { x: h.row.end.x + 100, y, vx: 0, vy: 0, grounded: true }); });
   else if (ride) await page.evaluate(() => { const p = window.__toy.engine().player; Object.assign(p, { x: 5280, y: 510, vx: 0, vy: 0 }); });
   await page.waitForTimeout(300); await up(); await page.waitForTimeout(500);
   await page.addScriptTag({ content: hand, type: 'module' });
@@ -142,15 +149,16 @@ const shoot = async ([name, width, height]) => {
     const now = `${q.x} ${q.y} ${q.phase}`;
     if (now !== was || q.phase) { was = now; still = Date.now(); }
     if ((q.lump >= 0 && Date.now() - last > 250) || q.beat !== beat || Date.now() - last > 4000) { beat = q.beat; last = Date.now(); stills.push({ t: last - t0, n: beat, b: (await page.screenshot({ type: 'jpeg', quality: 80 })).toString('base64') }); }
-    if (q.out || q.over || q.cry || Date.now() - still > 40000 || Date.now() - t0 > 560000) break;
+    if (q.out || q.over || q.cry || Date.now() - still > 40000 || Date.now() - t0 > cap) break;
     await page.waitForTimeout(100);
   }
   await page.waitForTimeout(700);
   stills.push({ t: Date.now() - t0, n: beat, b: (await page.screenshot({ type: 'jpeg', quality: 80 })).toString('base64') });
-  const m = await page.evaluate(() => ({ from: window.__from, out: window.__out, marks: window.__marks, gone: window.__gone }));
+  const m = await page.evaluate(() => ({ from: window.__from, out: window.__out, marks: window.__marks, gone: window.__gone, hid: window.__hid }));
   const at = (r) => ((r - m.from) / 1000).toFixed(0);
   console.log(`${name}: ${q.out ? `AS FAR AS IT GOES after ${at(m.out)} s real, ${q.lost ?? 0} hearts lost` : `NOT THERE: ${JSON.stringify(q)}`}; ${touches} touches; page errors ${errors.length}${errors.length ? `: ${errors.slice(0, 3).join(' | ')}` : ''}`);
   m.marks.forEach((b, i) => console.log(`   ${at(b.real).padStart(4)} s  ${names[i]}`));
+  if (button) console.log(`   beds under buttons (steps): ${JSON.stringify(m.hid)}`);
   if (m.gone.length) console.log(`   hearts: ${m.gone.join('; ')}`);
   if (process.argv.includes('why')) fs.writeFileSync(path.join(out, `why-${name}.txt`), (await page.evaluate(() => window.__log)).join('\n'));
   if (!q.out || errors.length) bad++;

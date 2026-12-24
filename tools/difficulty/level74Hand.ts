@@ -21,7 +21,7 @@ export const headOf = (r: RealPlay): HeadPiece => (r.e as unknown as Eng).pieces
 export interface Seen74 { e: unknown; p: { x: number; y: number; vx: number; grounded: boolean; climbing?: boolean }; t: number; platforms: ReadonlyArray<{ id: number; x: number; y: number; width: number }> }
 /** `sure` reads the next floor as it lands and fetches the one who snores; `late` is the ordinary one: half a second to a second and a half, now and then the wrong way; `child` leans the way of the floor
  *  he is ON half the time, and hops for nothing; `forgets` never fetches the other, till a landing wants it; `never` changes heads only there */
-export type Who74 = 'sure' | 'late' | 'child' | 'forgets' | 'never';
+export type Who74 = 'sure' | 'late' | 'child' | 'forgets' | 'never' | 'slow';
 interface SlideNow { phase: string; sim: { z: number; x: number; c: { speed: number }; sorted: ReadonlyArray<{ z: number; len: number; kind: keyof typeof KINDS; lanes: readonly number[] }> } }
 
 interface Q { r: Seen74; k: HeadPiece; balls(): Ball[]; both(): boolean }
@@ -46,14 +46,16 @@ function walks(q: Q, to: Ball, memo: { j: number; n: number }): Pad {
   const d = to.x + to.vx * 0.4 - p.x, near = Math.abs(d) < 130; if (memo.j > 0) memo.j--; else if (near && p.grounded) memo.j = 26;
   return { right: d > 14, left: d < -14, press: near && (memo.j === 26 || memo.j === 14), jump: memo.j > 0 };
 }
-/** how he plays: how long he takes to say a word on a floor, and a second one on a landing (s, from and to); how often it is the wrong one; whether he leans toward the one who snores; hops the bars; on a
+/** `slow`: thinks two to four seconds before every word, and one in five on a landing is the wrong way.
+ *  how he plays: how long he takes to say a word on a floor, and a second one on a landing (s, from and to); how often it is the wrong one; whether he leans toward the one who snores; hops the bars; on a
  *  landing takes the one with the longer way first (1), or whichever he is on (0); gives no word for the face's floor, since he has looked (1) */
-interface Way { says: [number, number]; over: [number, number]; wrong: number; fetch: boolean; bars: number; far: number; waits: number; here: boolean; idle: number }
+interface Way { says: [number, number]; over: [number, number]; wrong: number; fetch: boolean; bars: number; far: number; waits: number; here: boolean; idle: number; /** a wrong word on a landing, so often */ lost?: number }
 const WAYS: Record<Who74, Way> = {
   sure: { says: [0.25, 0.5], over: [0.2, 0.4], wrong: 0, fetch: true, bars: 1, far: 1, waits: 1, here: false, idle: 0 },
   late: { says: [0.5, 1.5], over: [0.4, 1.4], wrong: 0.15, fetch: true, bars: 0.8, far: 0.5, waits: 0.4, here: false, idle: 0.02 },
   child: { says: [0.5, 2.2], over: [0.7, 2.6], wrong: 0.2, fetch: true, bars: 0.5, far: 0.5, waits: 0.3, here: true, idle: 0.05 },
   forgets: { says: [0.4, 1], over: [0.4, 1], wrong: 0.05, fetch: false, bars: 0.8, far: 0.5, waits: 0.4, here: false, idle: 0.02 },
+  slow: { says: [2, 4], over: [2, 4], wrong: 0.1, fetch: true, bars: 0.8, far: 0.5, waits: 0.4, here: false, idle: 0, lost: 0.2 },
   never: { says: [0.4, 1], over: [1, 2.5], wrong: 0.05, fetch: true, bars: 0.8, far: 0, waits: 0, here: false, idle: 0 },
 };
 /** THE RIDE ON THE TWO OF THEM, one pad a step: ENG-W6BASKET's hands (tools/inspect/headsPlay.ts bringsDown), for the running game as well */
@@ -78,8 +80,12 @@ function* rides74(q: Q, who: Who74, seed: number): Generator<Pad, void, void> {
         // (the other calls from up there: off, and up to it; or it is only just coming down)
         if (o.k < me.k && !o.air && (o.after || o.asleep) && since > says) { const d = me.dir || 1; yield { right: d < 0, left: d > 0, jump: true, press: (since - says) % 14 === 1 }; continue; }
         if (me.asleep && o.asleep === false && !o.bed && o.k === me.k - 1) { yield {}; if (!o.after) since = 0; continue; }
-        if (over && since > says) { const d = Math.sign(o.x - me.x); yield { right: d > 0, left: d < 0, jump: true, press: (since - says) % 12 === 1 }; continue; }
-        if (me.asleep && since > says) lean = wayOn(q, me, me.k);
+        // (the whole hop over, thumb held: his lean wakes this one, and a hand that thought afresh at that let go after one step, never got across, and with slow answers did so for ever: ENG-BOTS2's floor 18)
+        if (over && since > says) { const d = Math.sign(o.x - me.x); for (let i = 0; i < 12 && (k.on === 'on' || k.on === 'hop') && k.ball === me; i++) yield { right: d > 0, left: d < 0, jump: true, press: i === 0 }; continue; }
+        if (me.asleep && since > says) { lean = wayOn(q, me, me.k); if (h.lost && rnd() < h.lost) lean = -lean; }
+      } else if (me.asks) {
+        // (it waits for a word, and that is for this floor: toward the friend who sleeps there, else its open end)
+        lean = since > says ? wayOn(q, me, me.k, h.fetch) * (wrong ? -1 : 1) : 0;
       } else if (me.friend !== null) lean = since > says ? ((h.fetch && !(h.here && wrong) ? me.friend > me.x : f.way > 0) ? 1 : -1) * (wrong && !h.here ? -1 : 1) : 0;
       else if (me.asleep) lean = since > says ? wayOn(q, me, me.k) : 0;
       else if (since > says && !waits) lean = path[me.k + 1] ? (h.here && rnd() < 0.5 ? f.way : wayOn(q, me, me.k + 1, h.fetch)) * (wrong ? -1 : 1) : 0;
@@ -108,21 +114,27 @@ export function hand74(r: Seen74, set: Setting, who: Who74, seed = 1): { pad(): 
     }
     return pad;
   };
-  /** AT THE BOTTOM (after ENG-STEPFOOT's twoBodiesHand.ts): both home, on to the low palm, from there to the other, up on to the vine, and out along the edge */
+  /** AT THE BOTTOM (after ENG-STEPFOOT's twoBodiesHand.ts): both home, on to the low palm, from there to the other, up on to the vine, and out along the edge; every step of it a double jump */
+  let air = 0, hopped = -99;
   const up = (): Pad => {
     const pair = two!.pair, walk = (x: number, near = 6): Pad => (Math.abs(x - r.p.x) < near ? {} : x > r.p.x ? { right: true } : { left: true });
     if (r.p.climbing) return { up: true };
     if (r.p.y <= B.edge + 2) return { right: true };
     const palms = two!.row.palms.map((id) => r.platforms.find((q) => q.id === id)!), at = r.p.grounded ? palms.findIndex((q) => Math.abs(r.p.y - q.y) < 4 && Math.abs(r.p.x - q.x - q.width / 2) < q.width / 2 + 12) : -1;
-    if (!r.p.grounded) return wait < 0 ? { ...walk(palms[-wait - 1].x + palms[-wait - 1].width / 2, 12), jump: true } : { up: true, jump: true };
-    const hop = (k: number): Pad => { const q = palms[k], c = q.x + q.width / 2, d = c - r.p.x; wait = -k - 1; return { ...(d > 0 ? { right: true } : { left: true }), press: true, jump: true }; };
+    air = r.p.grounded ? 0 : air + 1;
+    const again = air === 11 ? { press: true } : {};
+    if (!r.p.grounded) return wait < 0 ? { ...walk(palms[-wait - 1].x + palms[-wait - 1].width / 2, 12), jump: true, ...again } : { up: true, jump: true, ...again };
+    const hop = (k: number): Pad => { const q = palms[k], c = q.x + q.width / 2, d = c - r.p.x; wait = -k - 1; hopped = n; return { ...(d > 0 ? { right: true } : { left: true }), press: true, jump: true }; };
+    // (a real touch comes a step or two after he meant it: until then he stands, and still goes for that palm)
+    if (wait < 0 && n - hopped < 5) return { ...walk(palms[-wait - 1].x + palms[-wait - 1].width / 2, 12), jump: true };
+    if (wait > 0 && n - hopped < 5) return { up: true, jump: true };
     if (wait < 0) wait = 0;
     if (pair.phase !== 'holds') return walk(B.x);
-    if (at < 0) { const c = palms[0].x + palms[0].width / 2; if (pair.palms[0].phase !== 'low') return {}; return Math.abs(c - r.p.x) > 100 ? walk(c) : hop(0); }
-    if (pair.palms[at].phase !== 'up' || (at && pair.vine < 1)) { wait = 0; return {}; }
+    if (at < 0) { const c = palms[0].x + palms[0].width / 2; if (!pair.held(0)) return {}; return Math.abs(c - r.p.x) > 100 ? walk(c) : hop(0); }
+    if (at ? pair.vine < 1 : !pair.held(1)) { wait = 0; return {}; }
     if (wait++ < after) return {};
     if (!at) return hop(1);
-    wait = 1; return { up: true, press: true, jump: true };
+    wait = 1; hopped = n; return { up: true, press: true, jump: true };
   };
   const pad = (): Pad => {
     n++;
@@ -178,7 +190,7 @@ export function out74(set: Setting, who: Who74, seed = 1): number {
     if ((r.e as unknown as Eng).exitOn) return t / 30;
     r.frame(!two.pair.home(0) ? { left: true } : !two.pair.home(1) ? { right: true } : h.pad());
   }
-  console.log(`not out: ${r.p.x.toFixed(0)}, ${r.p.y.toFixed(0)}, ${two.pair.phase} ${two.pair.palms.map((q) => q.phase).join(' ')}`);
+  console.log(`not out: ${r.p.x.toFixed(0)}, ${r.p.y.toFixed(0)}, ${two.pair.phase} palms ${two.pair.held(0)} ${two.pair.held(1)}, vine ${two.pair.vine}`);
   return NaN;
 }
 
