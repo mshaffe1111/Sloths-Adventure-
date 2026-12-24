@@ -234,7 +234,7 @@ export function build68(s: Setting, to = 9): { layout: DirectLayout; marks: Mark
     // (a storey before the sea, on the first of the last holds: at the sea's own moment it stood on till the door, and the next was dropped behind it; the lead, 12-23)
     say(930, SHY[0][2], LINES_68.sun, { band: [Y(SHY_TOP + 260), Y(SHY[0][2] - 5)] });
     // (as he swims for the steps, the water risen under him; the next one on the last step before the door)
-    say(480, CARRY.high, LINES_68.sleep, { band: [Y(CARRY.high + 260), Y(CARRY.high + 2)] }); // (from the first step to the door: no jump from the holds comes so high)
+    say(110, CARRY.high, LINES_68.sleep, { band: [Y(CARRY.high + 260), Y(CARRY.high + 2)] }); // (from the first step to the door: no jump from the holds comes so high)
     for (const [x, up] of [[1420, 4080], [1150, 4105]] as const) petal(x, up, 0);
     beat('12 the ruins');
     // (out of the water he goes on the way he swam, up broad steps into the sun; the door stands before it. Sleep and she: said before the last floor, nobody speaks over the look back)
@@ -242,7 +242,7 @@ export function build68(s: Setting, to = 9): { layout: DirectLayout; marks: Mark
     // (each step begins over the one before: no gap to walk into, nothing to miss. The lowest ends under the second, not at the world's edge: the check looks for its drowned petals past its end)
     root(500, 860, T, 'shelf'); flag(780, T);
     root(500, 712, T + 84, 'arch'); petal(520, T + 168, 60);
-    say(0, T + 168, LINES_68.she, { story: 'Pokey' });
+    say(0, T + 168, LINES_68.she, { story: 'Pokey', band: [Y(T + 168) - 130, Y(T + 168) + 62] }); // (the engine reads his body's height, 48 px, under his feet: on the band every line has by itself she was never said on this floor, 12-23)
     // (THE STAIR ON THE LEFT, for whoever swims straight at the door he sees and in under its floor: there was no way up on that side, READ-1 and SCOUT-W6, 12-23. He swims up onto the
     //  first, at the water's edge; deeper, he comes up at the world's edge under the second, which hangs clear of the water: a flick out of still water lifts him 80 px. Each is one plain
     //  hop from the last, the third beside the door's floor, and nothing hangs over them)

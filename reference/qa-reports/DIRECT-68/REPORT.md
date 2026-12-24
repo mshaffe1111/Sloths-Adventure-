@@ -47,6 +47,9 @@ Bots by touch, seeds 1 to 40, on 0c29afe5f:
 - "It's coming out of your foot!" was gone after 1.5 s: its band was too low. `linesSaid`: all five lines read whole in 8 of 8 plays.
 - The bots in the join (8d495191e) lose their way at 6-8's end. With the four bot files from just before it: 160 of 160 home, 154 never lifted on; the kid on Easy, on the lay a step before, 16 of 16 without a lift. The quick player: Normal 124 to 159 s, Easy 119 to 133 s, one of eight runs a second under 2:00.
 
+- 12-23, evening: whoever swam straight at the door had no way up on that side (READ-1, SCOUT-W6). A stair of three small roots stands there now; a hand that knows no other way: 0 and 2 of 20 before, 20 and 20 of 20 now. The door moved 120 px right and 44 lower with it, and that silenced "She's waiting." for one hash (139877484): the band of a line is read 48 px under his feet. Cured; both ways in now have a test that asks the last two lines.
+- The crux's liana took him through the board over it, 42 of 720 goes: its top hangs 50 px under the board, not 26; 0 now.
+
 ## Faults that are other builders'
 | What | Where | With |
 |---|---|---|
