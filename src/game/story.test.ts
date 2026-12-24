@@ -331,5 +331,5 @@ test('the ending: the Golem has his company: he is there, and all ten sit at his
 test('what stands behind a story picture belongs to its own world: World 1\'s sun shafts are World 1\'s alone, and no last case takes in whoever has none (World 7 had them for an afternoon, 12-24)', () => {
   const s = readFileSync(new URL('./storyArt.ts', import.meta.url), 'utf8'), a = s.indexOf('function drawSetPiece('), body = s.slice(a, s.indexOf('\n}\n', a)); assert.ok(a > 0 && body.length > 2000);
   assert.ok(!/\bdefault\s*:/.test(body), 'a last case'); assert.equal(body.split('sun shafts (').length - 1, 1); assert.match(body, /case 1: \{\s*\/\/ Emerald Canopy: warm sun shafts/);
-  const cases = [...body.matchAll(/^ {4}case (\d+):/gm)].map((m) => Number(m[1])); assert.equal(new Set(cases).size, cases.length); assert.ok(!cases.includes(7) && !cases.includes(4), 'World 7 and World 4: their paintings alone');
+  const cases = [...body.matchAll(/^ {4}case (\d+):/gm)].map((m) => Number(m[1])); assert.equal(new Set(cases).size, cases.length); for (const w of [2, 4, 6, 7, 9]) assert.ok(!cases.includes(w), `World ${w}: its painting alone`);
 });

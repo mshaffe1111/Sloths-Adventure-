@@ -1193,51 +1193,10 @@ function drawSetPiece(ctx: CanvasRenderingContext2D, world: number, mood: StoryS
       });
       break;
     }
-    case 6: {
-      // hanging mangrove roots + still water
-      ctx.strokeStyle = '#3b2a1a';
-      ctx.lineCap = 'round';
-      for (let i = 0; i < 26; i++) {
-        const rx = (i / 25) * w;
-        const len = 80 + ((i * 53) % 140);
-        ctx.lineWidth = 3 + (i % 3) * 1.5;
-        ctx.beginPath();
-        ctx.moveTo(rx, 0);
-        ctx.quadraticCurveTo(rx + Math.sin(t * 0.8 + i) * 8, len * 0.5, rx + Math.sin(i) * 10, len);
-        ctx.stroke();
-      }
-      const wg = ctx.createLinearGradient(0, h * 0.66, 0, h * 0.8);
-      wg.addColorStop(0, 'rgba(70, 120, 90, 0.0)');
-      wg.addColorStop(1, 'rgba(70, 120, 90, 0.6)');
-      ctx.fillStyle = wg;
-      ctx.fillRect(0, h * 0.66, w, h * 0.14);
-      break;
-    }
+    // (World 6 has none: its painting's own roots and water. Straight drawn sticks hung before them till 12-24)
     // (the grotto's glowworms, World 3's own painted strand. World 4 has none: its painting has its own falls)
     case 3: drawThreads(ctx, w, -top, h * 0.8, t); break;
-    case 2: {
-      // river with stepping stones
-      const wg = ctx.createLinearGradient(0, h * 0.58, 0, h * 0.8);
-      wg.addColorStop(0, 'rgba(120, 225, 235, 0.5)');
-      wg.addColorStop(1, 'rgba(30, 150, 190, 0.7)');
-      ctx.fillStyle = wg;
-      ctx.fillRect(0, h * 0.58, w, h * 0.22);
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.6)';
-      ctx.lineWidth = 2;
-      for (let i = 0; i < 12; i++) {
-        const rx = (i / 12) * w + ((t * 24 + i * 40) % 80);
-        ctx.beginPath();
-        ctx.ellipse(rx % w, h * 0.62 + (i % 4) * 14, 26, 4, 0, 0, Math.PI * 2);
-        ctx.stroke();
-      }
-      ctx.fillStyle = '#7d8a85';
-      [[0.08, 24], [0.4, 18], [0.58, 28], [0.92, 20]].forEach(([sx, sr]) => {
-        ctx.beginPath();
-        ctx.ellipse(sx * w, h * 0.74, sr * 1.7, sr, 0, Math.PI, 0);
-        ctx.fill();
-      });
-      break;
-    }
+    // (World 2 has none: its painting's own river, wide and brown as the words say. A flat bright blue band lay over it till 12-24)
     case 1: {
       // Emerald Canopy: warm sun shafts (from the top of the view, upright too)
       ctx.translate(0, -top);
