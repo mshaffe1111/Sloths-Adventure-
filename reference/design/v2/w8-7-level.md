@@ -1,5 +1,5 @@
 # 8-7 The Tallest Tree: from the toy to a level (ENG-W6HERD, Thu 12-24, 6:15 PM, for the lead)
-**One sentence a child says:** "They walk in their sleep: stand and they turn, hang and they cross." Toy: `39e58c07f` (the tree). **Nothing on this page is built.** Times marked "as it is" are measured with my quick hand; all others are guesses until they are in a hand.
+**One sentence a child says:** "They walk in their sleep: stand and they turn, hang and they cross." Toy: `39e58c07f` (the tree). **Page: yes from the lead, 6:16 PM; when I wrote it, nothing on it was built.** Times marked "as it is" are measured with my quick hand; all others are guesses until they are in a hand.
 **Law:** the bridge, the pile-up, all seven on his tummy, him in their bed, the end. W8-PITCH-1: "don't touch it".
 
 ## The idea in one breath
@@ -18,6 +18,8 @@
 | **6. The higher meeting** | As the first, but with boughs' ends instead of walls: being second at the wrong time costs a fall. Only if W8-PITCH-2 finds the turning alone | 0:10 | new |
 | **7. The bed, the lullaby, the eighth** | Law | 0:16 | as it is |
 
+**Measured in gray since (6:30 PM, "The ground" in the toy, quick hand, real touches): parts 2 and 3 together 37 s with all seven, 26 s with only the five.** So the whole is about 2:01 with seven and 1:50 with five, as long as parts 1 and 4 are guesses.
+
 **An ordinary hand:** my slow hand needs up to a tenth more in the tree, on Easy a third more; I guess 2:20 to 2:50 in all, a real child longer.
 
 ## What is taught where
@@ -27,7 +29,7 @@ Wall alone, nothing at stake (the log) → wall in time (the pond) → bridge al
 **Five are on the way. Two are not.** Dot counts aloud, slower and slower, and after five not at all; nobody mentions it (ruled). So nobody tells him that two are missing. He could know: seven hollows in the nest, seven prints at the start, and twice a small print that leaves the path.
 - **The sixth** stands asleep on top of the log he ran past, behind the leaves: only from the log's far side can he get up.
 - **The seventh** has walked furthest: past the pond, on the bough over the water. He sees it on the way out, too far for one leap, and reaches it only by letting the others wait.
-- Five open the way, seven are the find. **In bed there are always seven:** the fireflies bring the last two (ruled, or 8-8's nest is short of somebody).
+- Five open the way, seven are the find. **In bed there are always seven:** the two he did not find come in on fireflies at the very end; nobody is ever left out in the night (ruled).
 - **The price:** the tree has to work with five (two and three), six and seven. The rule can do it. I have played it with seven only.
 
 ## Flags, Dot, words
@@ -46,7 +48,7 @@ Wall alone, nothing at stake (the log) → wall in time (the pond) → bridge al
 | The leaf that catches them | `w8c` firefly-leaf, laid flat |
 
 ## New pictures, in the order I would buy them
-1. **The little one:** walking with its arms out and eyes shut, squashed, asleep on its feet, climbing. One animal, seven tints or seven small differences. It is on the screen every second. **Which animal is it? I found no ruling.** The night monkeys' babies would tie it to 8-3, but they know the smallest one there; owl monkeys that sleep at night would also be wrong. I would take baby sloths: slow, his own kind, and it says why he goes. Yours, or Matt's.
+1. **The little one:** walking with its arms out and eyes shut, squashed, asleep on its feet, climbing. One animal, seven tints or seven small differences. It is on the screen every second. **Ruled by the lead (6:16 PM): baby sloths, each with a small blanket of its own color,** so that seven stay seven in a heap.
 2. **Pokey as the bridge,** belly up, seen from the side, with a middle that bends. In the toy he is drawn by code, and the bend, the shaking and the dents under their feet have to live on in the paint. **This is the hardest picture of the level.** First one still, beside the gray one.
 3. **Pokey bending over them.** Today his standing picture, tilted.
 4. **The nest with seven hollows,** empty and full.
@@ -56,6 +58,7 @@ By code, and it should stay so: prints, fireflies, the "mm?", the faint picture 
 
 ## Work, and what I am not sure of
 - **New engine pieces, small:** they wait asleep at a gap's edge on the ground (today only on their pegs and in their rows); the bunches in the tree are filled with whoever he brings. The rest of the ground is the rule as it stands.
+- **Going back, tried in gray:** it is a parade, not a danger. The third gap in a row was the same thing again; so now one of the pond's two cannot pass the stump on its way home and goes round it, and he has to be the wall once more. No person has played it yet.
 - **Is going back dull?** The same ground twice is the risk of the page. It holds only if the gaps on the way back are the fun of it. That is what the gray ground half has to prove, before anything else. If it is dull, the wood runs one way and ends at the tree's other side.
 - **Can he pass a line on a narrow bough** without turning somebody? Running he may (built); standing still among them he is a wall. A child will do that by mistake. It may be funny, or a nuisance.
 - **8-9 is an errand with little ones too, and 7-3 and 2-3 were.** Here they never listen, never follow and never wake; there they come when he calls. That difference has to be seen in the first ten seconds.
