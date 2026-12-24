@@ -7,7 +7,7 @@ import { build71 } from './level71.ts';
 import { LEVEL_72 } from './level72.ts';
 import { LEVEL_73 } from './level73.ts';
 import { level74Layout } from './level74.ts';
-import { sentryToyLayout } from './sentryHarness.ts';
+import { hall75Layout } from './hall75Harness.ts';
 import { level76Layout } from './level76.ts';
 import { heavyLayout } from './heavyHarness.ts';
 import { LEVEL_78 } from './level78.ts';
@@ -20,8 +20,7 @@ export const WORLD_7: readonly DirectLevel[] = [
   LEVEL_72,
   LEVEL_73,
   level('7-4', (s) => level74Layout(s)),
-  // (A STAND-IN, never to ship: 7-5 whole is on t-direct-63 and comes with World 7's base once the lead has played it; until then the sentries' toy, so that the world builds)
-  level('7-5', (q) => sentryToyLayout(q)),
+  level('7-5', hall75Layout),
   level('7-6', level76Layout),
   level('7-7', (s) => heavyLayout(s)),
   LEVEL_78,

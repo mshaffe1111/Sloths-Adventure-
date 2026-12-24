@@ -113,6 +113,8 @@ import { faceFaults, faceTop, layFace, type FaceLaid, type FaceRow } from '../fa
 import { layWays, waysFaults, waysMoments, type WaysLaid, type WaysRow } from '../twoWays.ts'; // (ENG-W6MUD)
 import { sentryFaults, wayFaults, type SentryRow, type SentryWay } from '../sentryMan.ts'; // (ENG-W7SENTRY)
 import { slabFaults, type SlabRow } from '../slabRow.ts'; // (ENG-W7SENTRY)
+import { stonePrintFaults, type StonePrints } from '../stonePrints.ts'; // (ENG-W6LEAF)
+import { helpFaults, layHelp, type HelpLaid, type HelpRow } from '../helpSlab.ts'; // (ENG-W7SENTRY)
 import { HEAVY, heavyFaults, type HeavyLaid, type HeavyRow } from '../heavyHall.ts'; // (ENG-W7SENTRY)
 import { HEAD, TWO, headFaults, type HeadLaid, type HeadRow } from '../headRoll.ts';
 import { HEAD_MOMENTS, headOpens } from '../headMoments.ts'; // (ENG-W7HEAD)
@@ -389,8 +391,9 @@ const MOMENT_NAMERS: ReadonlyArray<(beats: readonly Beat[]) => readonly string[]
   () => LESSON_IDS.map(lessonMoment), // a general lesson taught here (lessons.ts)
   stoneMoments, // a stone he stood on comes out again over his head: 'stones:again:<floor>' (climbStones.ts, DIRECT-52)
   roofMomentNames, // a roof leaf open, shut, stuck, the whole roof open (roofLeaf.ts, ENG-W6LEAF)
-  (beats) => (beats.some((b) => b.sentries?.length) ? ['sentry:goodbye', ...beats.flatMap((b) => b.sentries ?? []).flatMap((q) => (q.id ? ['awake', 'thanked', 'gift'].map((w) => `sentry:${w}:${q.id}`) : [])), ...beats.flatMap((b) => (b.heavy ? [b] : [])).map((_, i) => `heavy:open:${i + 1}`)] : []), // a sentry up, thanked, his present had, their mosses; the doors, by x (ENG-W7SENTRY)
+  (beats) => (beats.some((b) => b.sentries?.length) ? ['sentry:goodbye', ...beats.flatMap((b) => b.sentries ?? []).flatMap((q) => (q.id ? ['awake', 'thanked', 'gift', ...(q.comes ? ['late'] : [])].map((w) => `sentry:${w}:${q.id}`) : [])), ...beats.flatMap((b) => (b.heavy ? [b] : [])).map((_, i) => `heavy:open:${i + 1}`)] : []), // a sentry up, thanked, his present had, their mosses; the doors, by x (ENG-W7SENTRY)
   (beats) => (beats.some((b) => b.slabs?.length) ? ['slabs:all', ...beats.flatMap((b) => b.slabs ?? []).map((_, i) => `slab:${i + 1}`)] : []), // the stones with a letter (slabRow.ts, ENG-W7SENTRY)
+  (beats) => beats.flatMap((b) => b.helps ?? []).map((_, i) => `help:${i + 1}`), // a slab that comes for whoever falls again (helpSlab.ts, ENG-W7SENTRY)
   (beats) => beats.flatMap((b) => b.heads ?? []).flatMap((h) => [HEAD_MOMENTS.heard, HEAD_MOMENTS.wrong, ...(h.second ? [HEAD_MOMENTS.met, HEAD_MOMENTS.one, HEAD_MOMENTS.missed] : []), ...h.path.filter((f) => f.land).map((_, i) => headOpens(i))]), // the rolling heads (headMoments.ts, ENG-W7HEAD)
   mudMoments, jackMoments, bellMoments, dotMoments, // mud dug through, what it held taken; the jackfruit gone, and come down (softMud.ts, jackfruit.ts, ENG-W6MUD)
   (beats) => (beats.some((b) => b.chairWalls?.some((r) => r.mode === 'asks')) ? Object.values(CHAIR_MOMENTS) : []), // (ENG-W6LIGHTS)
@@ -884,8 +887,13 @@ export interface Beat extends Omit<FeastBeat, 'cloths'>, Omit<RudeBeat, 'cloths'
   /** YOU GO ONE WAY, HE GOES THE OTHER (twoWays.ts, ENG-W6MUD): a tower with a wall down its middle, the stone sentry on the other side of it, his plates and Pokey's hatches, the
    *  stones Pokey knocks on. The walls, landings and ledges are the beat's own floors, a hole left for every hatch. Checked: waysFaults */
   twoWays?: WaysRow[];
+  /** PRINTS OF STONE FEET in the dust (stonePrints.ts StonePrints; ENG-W6LEAF): one row a trail: the window he looked out of, and the way he went from there to where he stands now. Only to be
+   *  read. Checked: stonePrintFaults */
+  stonePrints?: StonePrints[];
   /** STONES WITH A LETTER (slabRow.ts SlabRow; ENG-W7SENTRY): set flush in the floor, 220 px wide; his step shakes the dust out of the letter. They never move. Checked: slabFaults */
   slabs?: SlabRow[];
+  /** (ENG-W7SENTRY) A SLAB COMES OUT OF THE WALL over a hole, from its near lip, after his `after`-th fall into it, and stays till the level begins anew (helpSlab.ts). Checked: helpFaults */
+  helps?: HelpRow[];
   /** THE HEAD (headRoll.ts HeadRow; ENG-W7HEAD): the floors it goes down, each with its open end and its bar. The floors themselves are the beat's own rows. One a level. Checked: headFaults */
   heads?: HeadRow[];
   /** ROOMS OF STONES THAT SLEEP, AND ROLL WHILE HE LEANS (roller.ts RollerRow; ENG-W6HERD): one row is a room, its floors and its holes' floors the beat's own. Checked: rollerFaults */
@@ -1269,7 +1277,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   const kinds = new Set<string>();
   const wantRows: Array<WantLaid & { beat: string }> = [];
   const parades: ParadeRow[] = [], halls: HallRow[] = [];
-  const friendRows: Array<FriendsRow & { beat: string }> = [], friends: FriendsLaid[] = [], golemHalls: HallLaid[] = [], pictures: PictureLaid[] = [], chairWalls: ChairWallLaid[] = [], loneChairs: ChairLaid[] = [], fallenChairs: FallenChairLaid[] = [], ceilings: CeilingLaid[] = [] /* (ENG-W6LIGHTS) */, faces: FaceLaid[] = [], cracks: CrackLaid[] = [], sentries: SentryRow[] = [], heavies: HeavyLaid[] = [], sentryWays: SentryWay[] = [], ways: WaysLaid[] = [] /* (ENG-W6MUD) */, slabs: SlabRow[] = [], heads: HeadLaid[] = [], rollers: RollerLaid[] = [], golemBrows: BrowLaid[] = [], greatDoors: GreatDoorLaid[] = [], faceIds = new Map<string, number>();
+  const helps: HelpLaid[] = [], friendRows: Array<FriendsRow & { beat: string }> = [], friends: FriendsLaid[] = [], golemHalls: HallLaid[] = [], pictures: PictureLaid[] = [], chairWalls: ChairWallLaid[] = [], loneChairs: ChairLaid[] = [], fallenChairs: FallenChairLaid[] = [], ceilings: CeilingLaid[] = [] /* (ENG-W6LIGHTS) */, faces: FaceLaid[] = [], cracks: CrackLaid[] = [], sentries: SentryRow[] = [], heavies: HeavyLaid[] = [], sentryWays: SentryWay[] = [], ways: WaysLaid[] = [] /* (ENG-W6MUD) */, slabs: SlabRow[] = [], heads: HeadLaid[] = [], rollers: RollerLaid[] = [], golemBrows: BrowLaid[] = [], greatDoors: GreatDoorLaid[] = [], faceIds = new Map<string, number>();
   const threads: Thread[] = [], fuses: Fuse[] = [], eyes: EyePair[] = [];
   const frogLines: FrogLine[] = [], walkers: BeatScript[] = [];
   const lianas: Vine[] = [], pods: PodColumn[] = [], caps: Platform[] = [], ledges: ListeningLedge[] = [], checked: CheckedLedge[] = [];
@@ -1463,6 +1471,10 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     }
     sentries.push(...(b.sentries ?? [])); // (ENG-W7SENTRY)
     slabs.push(...(b.slabs ?? [])); // (ENG-W7SENTRY)
+    for (const h of b.helps ?? []) { // (ENG-W7SENTRY)
+      const all = L.beats.flatMap((q) => q.floors ?? []), bad = helpFaults(h, all); if (bad.length) throw new Error(`direct level ${config.id}: beat '${b.name}': ${bad.join('; ')}`);
+      helps.push(layHelp(h, all, (p) => { platforms.push({ id: pid++, type: 'solid', art: 'kit', broken: true, rises: true, ...p } as Platform); return pid - 1; }));
+    }
     sentryWays.push(...(b.ways ?? [])); // (ENG-W7SENTRY)
     for (const q of b.twoWays ?? []) { // (ENG-W6MUD)
       const bad = waysFaults(q);
@@ -2211,6 +2223,8 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     if (bad.length) throw new Error(`direct level ${config.id}: ${bad.join('; ')}`);
   }
   // [/ENG-W6LIGHTS]
+  const stonePrints = L.beats.flatMap((q) => q.stonePrints ?? []); // (ENG-W6LEAF)
+  if (stonePrints.length) { const bad = stonePrintFaults(stonePrints, L.beats.flatMap((q) => q.sentries ?? []), L.beats.flatMap((q) => q.floors ?? [])); if (bad.length) throw new Error(`direct level ${config.id}: ${bad.join('; ')}`); }
   if (slabs.length) { const bad = slabFaults(slabs, L.beats.flatMap((q) => (q.floors ?? []).filter((f) => !f.crumble).map((f) => ({ x0: f.x0, x1: f.x1, y: f.y, deep: f.thin ?? L.height - f.y })))); if (bad.length) throw new Error(`direct level ${config.id}: ${bad.join('; ')}`); } // (ENG-W7SENTRY)
   if (sentryWays.length) { const bad = wayFaults(sentryWays, L.beats.flatMap((q) => q.floors ?? []), heavies.flatMap((h) => h.cracks)); if (bad.length) throw new Error(`direct level ${config.id}: ${bad.join('; ')}`); } // (ENG-W7SENTRY)
   if (sentries.length) { const bad = sentryFaults(sentries, L.beats.flatMap((q) => q.floors ?? [])); if (bad.length) throw new Error(`direct level ${config.id}: ${bad.join('; ')}`); } // (ENG-W7SENTRY)
@@ -2395,7 +2409,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     config: { ...config, levelWidth: L.width, levelHeight: L.height, ...(setting === 'easy' && config.countSet ? { targetCount: heldEasyGoal(config.targetCount) } : {}) }, trees: [], platforms, vines, ropes, enemies, boss: null, collectibles,
     spawnX: L.spawn.x, spawnY: L.spawn.floor, exitTotemX: L.exit.x, exitTotemY: L.exit.floor, checkpoints: L.flagsMet ? checkpoints : checkpoints.sort((a, b) => a.x - b.x),
     ...(quiet.length ? { quiet } : {}), ...(zones.length ? { zones } : {}), ...(lamp.length ? { lamp } : {}), ...(panels.length ? { panels } : {}), ...(claw.stretches.length ? { claw } : {}), ...(horns.length ? { horns: horns.sort((a, b) => a - b) } : {}), ...(winches.length ? { winches } : {}), ...(notches.length ? { notches } : {}), ...(views.length ? { views } : {}), ...(winchGates.length ? { winchGates } : {}), ...(L.sky ? { sky: L.sky } : {}), ...(hungRows.length ? { hung: hungRows.map((h) => ({ x0: h.x0, x1: h.x1, y: h.y, line: h.line })) } : {}), ...(gorge.faces.length || gorge.lips.length || gorge.mists.length ? { gorge } : {}), ...(cascades.length ? { cascades } : {}), ...(shows.length ? { shows } : {}), ...(feathers.length ? { feathers } : {}), ...(sprays.length ? { sprays } : {}), ...(sprays.length || dives.length ? { updrafts: dives.length ? [...updrafts, ...dives.map(wakeDraft)] : updrafts } : {}), ...(dives.length ? { dives } : {}), ...(moss.length ? { moss } : {}), ...(slideRocks.length ? { slideRocks } : {}), ...(edgeExit ? { edgeExit } : {}), ...(gaits.length ? { gaits } : {}), ...(L.waterY !== undefined ? { waterY: L.waterY } : {}), ...(safeWater.length ? { safeWater } : {}), ...(looks.length ? { looks } : {}),
-    ...(L.clocks?.length ? { clocks: L.clocks } : {}), ...(threads.length ? { threads } : {}), ...(fuses.length ? { fuses } : {}), ...(eyes.length ? { eyes } : {}), ...(parades.length ? { parades } : {}), ...(halls.length ? { halls } : {}), ...(golemHalls.length ? { golemHalls } : {}), ...(friends.length ? { friends } : {}), ...(faces.length ? { faces } : {}), ...(cracks.length ? { cracks } : {}), ...(greatDoors.length ? { greatDoors } : {}), ...(twoBodies ? { twoBodies } : {}), ...(L.beats.some((b) => b.standInHeads) ? { standInHeads: L.beats.flatMap((b) => b.standInHeads ?? []) } : {}), ...(L.beats.some((b) => b.whole) ? { wholes: L.beats.flatMap((b) => (b.whole ? [{ ...b.whole }] : [])) } : {}), ...(L.beats.some((b) => b.farGray) ? { farGray: L.beats.flatMap((b) => b.farGray ?? []) } : {}), ...(chairWalls.length ? { chairWalls } : {}), ...(golemBrows.length ? { golemBrow: golemBrows[0] } : {}), ...(L.endsSelf ? { endsSelf: true as const } : {}), ...(loneChairs.length ? { loneChairs } : {}), ...(fallenChairs.length ? { fallenChairs } : {}), ...(ceilings.length ? { ceilings } : {}), ...(nightTree ? { nightTree } : {}) /* (ENG-W6LIGHTS) */, ...(beams.length ? { beams } : {}) /* (ENG-W6LIGHTS) */, ...(sentries.length ? { sentries } : {}), ...(heavies.length ? { heavy: heavies } : {}), ...(sentryWays.length ? { sentryWays } : {}), ...(ways.length ? { ways } : {}), ...(slabs.length ? { slabs } : {}), ...(heads.length ? { heads } : {}), ...(rollers.length ? { rollers } : {}), ...(words.length ? { words: words.map((q) => ({ ...q, floor: floorOf(q, wordFloors) })) } : {}), ...(pictures.length ? { pictures } : {}), ...(L.gray ? { gray: L.gray } : {}), ...(frogLines.length ? { frogLines } : {}), ...(walkers.length ? { walkers } : {}),
+    ...(helps.length ? { helps } : {}), ...(stonePrints.length ? { stonePrints } : {}), ...(L.clocks?.length ? { clocks: L.clocks } : {}), ...(threads.length ? { threads } : {}), ...(fuses.length ? { fuses } : {}), ...(eyes.length ? { eyes } : {}), ...(parades.length ? { parades } : {}), ...(halls.length ? { halls } : {}), ...(golemHalls.length ? { golemHalls } : {}), ...(friends.length ? { friends } : {}), ...(faces.length ? { faces } : {}), ...(cracks.length ? { cracks } : {}), ...(greatDoors.length ? { greatDoors } : {}), ...(twoBodies ? { twoBodies } : {}), ...(L.beats.some((b) => b.standInHeads) ? { standInHeads: L.beats.flatMap((b) => b.standInHeads ?? []) } : {}), ...(L.beats.some((b) => b.whole) ? { wholes: L.beats.flatMap((b) => (b.whole ? [{ ...b.whole }] : [])) } : {}), ...(L.beats.some((b) => b.farGray) ? { farGray: L.beats.flatMap((b) => b.farGray ?? []) } : {}), ...(chairWalls.length ? { chairWalls } : {}), ...(golemBrows.length ? { golemBrow: golemBrows[0] } : {}), ...(L.endsSelf ? { endsSelf: true as const } : {}), ...(loneChairs.length ? { loneChairs } : {}), ...(fallenChairs.length ? { fallenChairs } : {}), ...(ceilings.length ? { ceilings } : {}), ...(nightTree ? { nightTree } : {}) /* (ENG-W6LIGHTS) */, ...(beams.length ? { beams } : {}) /* (ENG-W6LIGHTS) */, ...(sentries.length ? { sentries } : {}), ...(heavies.length ? { heavy: heavies } : {}), ...(sentryWays.length ? { sentryWays } : {}), ...(ways.length ? { ways } : {}), ...(slabs.length ? { slabs } : {}), ...(heads.length ? { heads } : {}), ...(rollers.length ? { rollers } : {}), ...(words.length ? { words: words.map((q) => ({ ...q, floor: floorOf(q, wordFloors) })) } : {}), ...(pictures.length ? { pictures } : {}), ...(L.gray ? { gray: L.gray } : {}), ...(frogLines.length ? { frogLines } : {}), ...(walkers.length ? { walkers } : {}),
     ...(L.crown ? { crown: { ...L.crown } } : {}), ...(L.boughMist ? { boughMist: true as const } : {}), ...(L.tempo ? { tempo: L.tempo } : {}), ...(pods.length ? { pods } : {}), ...(ledges.length ? { ledges } : {}), ...(limbs.length ? { limbs } : {}), ...(backdrops.length ? { backdrops } : {}),
     ...(lanterns.length || leaves.length || border ? { hush: { lanterns, leaves, ...(border ? { border } : {}) } } : {}),
     ...(kit ? { kit } : {}),

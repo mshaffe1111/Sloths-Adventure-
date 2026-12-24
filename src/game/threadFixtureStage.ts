@@ -100,6 +100,7 @@ import { SENTRY_TOY, sentryToyLayout } from './direct/sentryHarness.ts'; // ENG-
 import { HEAD_TOY, HEADS_HARD, HEADS_TOY, headsHardLayout, headsToyLayout, headToyLayout } from './direct/headHarness.ts'; // ENG-W7HEAD
 import { SLAB_TOY, slabToyLayout } from './direct/slabHarness.ts'; // ENG-W7SENTRY
 import { ALONG_TOY, alongToyLayout } from './direct/alongHarness.ts'; // ENG-W7SENTRY
+import { HALL75_TOY, hall75Layout } from './direct/hall75Harness.ts'; // DIRECT-63
 import { VOICE_TOY, voiceToyLayout } from './direct/voiceHarness.ts'; // ENG-W5T
 import * as CH from './direct/chairsHarness.ts'; // ENG-W5C
 import { RUDE_TOYS } from './direct/rudeHarness.ts'; // ENG-W5G
@@ -553,7 +554,8 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   voice: { id: VOICE_TOY, layout: voiceToyLayout, from: '5-1', cfg: { asides: false } },
   // (ENG-W7FACE: three stones with a face, on 7-1's config)
   // (ENG-W7DIG: the carved wall he goes into and digs)
-  dig: { id: DIG_TOY, layout: (s) => digToyLayout(s), from: '7-1', cfg: { asides: false } },
+  // (7-1's own door is back over its climb, so it travels up: a toy on its ground says its own way)
+  dig: { id: DIG_TOY, layout: (s) => digToyLayout(s), from: '7-1', cfg: { travel: 'right', asides: false } },
   'climb-stones': { id: CLIMB_TOY, layout: (s) => climbToyLayout(s), from: '7-2', cfg: { asides: false } }, // (ENG-W6LEAF)
   'stone-birds': { id: BIRD_TOY, layout: birdToyLayout, from: '7-2', cfg: { asides: false } }, // (ENG-W6LEAF)
   'great-bird': { id: GREAT_BIRD_TOY, layout: greatBirdLayout, from: '7-2', cfg: { asides: false } }, // (ENG-W6LEAF)
@@ -565,22 +567,23 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   slide: { id: SLIDE_TOY, layout: (s) => slideToyLayout(s), from: '7-1', cfg: { objectiveType: 'sprint', targetCount: 0, travel: 'stay', asides: false } }, // (ENG-W5D)
   sneeze: { id: SNEEZE_TOY, layout: (s) => sneezeToyLayout(s), from: '7-2', cfg: { asides: false } }, // (ENG-W6LEAF)
   'wall-water': { id: WALL_WATER_TOY, layout: wallWaterLayout, from: '7-2', cfg: { asides: false } }, // (ENG-W6LEAF)
-  fists: { id: FIST_TOY, layout: (s) => fistToyLayout(s), from: '7-1', cfg: { asides: false } }, // (ENG-W6LEAF)
+  fists: { id: FIST_TOY, layout: (s) => fistToyLayout(s), from: '7-1', cfg: { travel: 'right', asides: false } }, // (ENG-W6LEAF)
   // (ENG-W7DIG: the giant whose hand does what he did)
-  golem: { id: GOLEM_TOY, layout: golemToyLayout, from: '7-1', cfg: { asides: false } },
+  golem: { id: GOLEM_TOY, layout: golemToyLayout, from: '7-1', cfg: { travel: 'right', asides: false } },
   // (DIRECT-65: the Golem's whole fight, on the live 7-10's own row: his level, his scenes after it)
   golemring: { id: GOLEM_RING_TOY, layout: golemRingLayout, from: '7-10', cfg: { asides: false, miniIndex: 10, goalWords: 'Find out what the big one wants', newTalk: true } },
-  head: { id: HEAD_TOY, layout: headToyLayout, from: '7-1', cfg: { asides: false } },
-  heads: { id: HEADS_TOY, layout: headsToyLayout, from: '7-1', cfg: { asides: false } },
-  'heads-hard': { id: HEADS_HARD, layout: (s) => headsHardLayout(s), from: '7-1', cfg: { asides: false } },
+  head: { id: HEAD_TOY, layout: headToyLayout, from: '7-1', cfg: { travel: 'right', asides: false } },
+  heads: { id: HEADS_TOY, layout: headsToyLayout, from: '7-1', cfg: { travel: 'right', asides: false } },
+  'heads-hard': { id: HEADS_HARD, layout: (s) => headsHardLayout(s), from: '7-1', cfg: { travel: 'right', asides: false } },
   nine: { id: NINE_TOY, layout: nineLayout, from: '7-1', cfg: { asides: false, travel: 'up' } }, // (DIRECT-68: 7-8's storey 9 alone)
   foot: { id: FOOT_TOY, layout: footLayout, from: '7-1', cfg: { asides: false, travel: 'up' } }, // (ENG-W78: the tower's storey 400 high)
   stair: { id: STAIR_TOY, layout: stairLayout, from: '7-1', cfg: { asides: false, travel: 'up' } }, // (ENG-W78: a window he is taken up behind, and the last stair side by side)
   ways: { id: WAYS_TOY, layout: waysToyLayout, from: '7-1', cfg: { asides: false, travel: 'up' } }, // (ENG-W6MUD: you go one way, he goes the other)
-  sentry: { id: SENTRY_TOY, layout: sentryToyLayout, from: '7-1', cfg: { asides: false } },
-  slab: { id: SLAB_TOY, layout: slabToyLayout, from: '7-1', cfg: { asides: false } },
-  along: { id: ALONG_TOY, layout: alongToyLayout, from: '7-1', cfg: { asides: false } },
-  faces: { id: FACE_TOY, layout: faceToyLayout, from: '7-1', cfg: { asides: false } },
+  sentry: { id: SENTRY_TOY, layout: sentryToyLayout, from: '7-1', cfg: { travel: 'right', asides: false } },
+  whoawake: { id: HALL75_TOY, layout: hall75Layout, from: '7-1', cfg: { travel: 'right', asides: false } }, // (DIRECT-63: 7-5 in gray, without its heart)
+  slab: { id: SLAB_TOY, layout: slabToyLayout, from: '7-1', cfg: { travel: 'right', asides: false } },
+  along: { id: ALONG_TOY, layout: alongToyLayout, from: '7-1', cfg: { travel: 'right', asides: false } },
+  faces: { id: FACE_TOY, layout: faceToyLayout, from: '7-1', cfg: { travel: 'right', asides: false } },
   hall3: { id: HALL3_TOY, layout: hall3ToyLayout, from: '7-1', cfg: { objectiveType: 'sprint', targetCount: 0, travel: 'stay', asides: false } },
   hall6: { id: HALL6_TOY, layout: hall6ToyLayout, from: '7-1', cfg: { objectiveType: 'sprint', targetCount: 0, travel: 'stay', asides: false } },
   brow: { id: BROW_TOY, layout: browToyLayout, from: '7-1', cfg: { objectiveType: 'sprint', targetCount: 0, travel: 'stay', asides: false } },
@@ -592,23 +595,23 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   hall7: { id: HALL7_TOY, layout: hall7ToyLayout, from: '7-1', cfg: { objectiveType: 'sprint', targetCount: 0, travel: 'stay', asides: false } },
   hall8: { id: HALL8_TOY, layout: hall8ToyLayout, from: '7-1', cfg: { objectiveType: 'sprint', targetCount: 0, travel: 'stay', asides: false } },
   // (ENG-STEPFOOT: 7-1's hardest beats: a cracked tile, a gate that answers late)
-  opendoor: { id: OPEN_DOOR_TOY, layout: (s) => openDoorLayout(s), from: '7-1', cfg: { asides: false } },
-  crackwave: { id: WAVE_CRACK_TOY, layout: (s) => crackWaveLayout(s), from: '7-1', cfg: { asides: false } },
+  opendoor: { id: OPEN_DOOR_TOY, layout: (s) => openDoorLayout(s), from: '7-1', cfg: { travel: 'right', asides: false } },
+  crackwave: { id: WAVE_CRACK_TOY, layout: (s) => crackWaveLayout(s), from: '7-1', cfg: { travel: 'right', asides: false } },
   // (DIRECT-58: 7-6's last floor: a finger, his tiles, and the palm that comes a breath late)
   level74: { id: LEVEL_74, layout: level74Layout, from: '7-4', cfg: { asides: false, miniIndex: 4, objectiveType: 'sprint', travel: 'down', ...WORDS_74 }, qa: true }, // (DIRECT-58: 7-4 in gray)
   level76: { id: LEVEL_76, layout: level76Layout, from: '7-6', cfg: { asides: false, miniIndex: 6, objectiveType: 'sprint', ...WORDS_76 }, qa: true }, // (DIRECT-58: 7-6 in gray)
-  palm: { id: PALM_TOY, layout: (s) => palmToyLayout(s), from: '7-1', cfg: { asides: false } },
-  bodies: { id: TWO_BODIES_TOY, layout: (s) => twoBodiesLayout(s), from: '7-1', cfg: { asides: false } },
+  palm: { id: PALM_TOY, layout: (s) => palmToyLayout(s), from: '7-1', cfg: { travel: 'right', asides: false } },
+  bodies: { id: TWO_BODIES_TOY, layout: (s) => twoBodiesLayout(s), from: '7-1', cfg: { travel: 'right', asides: false } },
   cracks: { id: CRACK_TOY, layout: (s) => crackToyLayout(s), from: '7-1', cfg: { asides: false, travel: 'up' } },
   // (ENG-W6HERD: he leans, and the row goes)
-  lean: { id: LEAN_TOY, layout: leanToyLayout, from: '7-1', cfg: { asides: false } },
-  catch: { id: CATCH_TOY, layout: catchToyLayout, from: '7-1', cfg: { asides: false } },
-  words: { id: WORDS_TOY, layout: litWordToyLayout, from: '7-1', cfg: { asides: false } }, // ENG-W6HERD
-  brink: { id: BRINK_TOY, layout: brinkToyLayout, from: '7-1', cfg: { asides: false } },
+  lean: { id: LEAN_TOY, layout: leanToyLayout, from: '7-1', cfg: { travel: 'right', asides: false } },
+  catch: { id: CATCH_TOY, layout: catchToyLayout, from: '7-1', cfg: { travel: 'right', asides: false } },
+  words: { id: WORDS_TOY, layout: litWordToyLayout, from: '7-1', cfg: { travel: 'right', asides: false } }, // ENG-W6HERD
+  brink: { id: BRINK_TOY, layout: brinkToyLayout, from: '7-1', cfg: { travel: 'right', asides: false } },
   // (DIRECT-64: 7-1 whole, one road in gray; its door is back over the climb, so it travels up, as 6-4)
   road71: { id: LEVEL71_TOY, layout: (s) => build71(s), from: '7-1', cfg: { asides: false, travel: 'up' }, qa: true },
   // (DIRECT-62: 7-7 whole, in gray)
-  heavy: { id: HEAVY_TOY, layout: (s) => heavyLayout(s), from: '7-1', cfg: { asides: false } },
+  heavy: { id: HEAVY_TOY, layout: (s) => heavyLayout(s), from: '7-1', cfg: { travel: 'right', asides: false } },
 };
 /** may this build open this toy: every one in a DEV build, a `qa` one in the test link's build too; none in the shipped game */
 const opens = (t: { qa?: true } | undefined): boolean => !!t && (devBuild() || (!!t.qa && qaBuild()));

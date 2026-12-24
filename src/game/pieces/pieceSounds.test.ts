@@ -56,6 +56,7 @@ const SAYS: ReadonlyArray<readonly [piece: string, word: Word, n: number, why: s
   ['handsPiece', 'Checkpoint', 1, 'he is up, and saved'],
   ['handsPiece', 'Knock', 1, 'each grip on the stone, hand over hand (was a creaking vine)'],
   ['headPiece', 'Knock', 3, 'the head lands from each hop; he is tossed off, and hops back on (were a landing rock, the mushroom\'s boing)'],
+  ['helpSlabPiece', 'Knock', 1, 'the slab that comes to help is out (was a landing rock)'],
   ['nightTreePiece', 'TreeClimb', 1, 'one of them climbs the bark'],
   ['nightTreePiece', 'Knock', 5, 'one rolls over; a hollow is full; the tree\'s log, over the log\'s own; through a hollow; he bounces (were a landing rock, the boing, leaves)'],
   ['picturePiece', 'RockWarn', 1, 'the stone over the way shivers: the grit that comes before it'],
