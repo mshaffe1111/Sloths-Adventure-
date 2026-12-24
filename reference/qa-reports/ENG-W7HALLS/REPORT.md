@@ -1,9 +1,9 @@
 # 8:25 PM: ACCEPTED IN GRAY by the lead (8:18 PM, played whole twice at a633b3d438d947265b8347c59468905f351b8b44). It counts when READ-2 has read it cold
 
-**Now on REL-52's candidate for version 3:** 8c634cfbe7d47f5c5f5e93ae0014fbe10115b3f0 + `w7halls-3-on-8c634cfbe7.bundle` = **c0c5d77185292ad2d47e89d8b7a93607f0936dac** (branch `w7halls-3`, ten commits, plain to merge; their names `ends()` and `brokenEnds()`).
+**Now on REL-52's candidate for version 3:** 8c634cfbe7d47f5c5f5e93ae0014fbe10115b3f0 + `w7halls-3-on-8c634cfbe7.bundle` = **f63ed9d3ec7e77f95a579963332b9bb5b7ec501e** (branch `w7halls-3`, eleven commits, plain to merge; their names `ends()` and `brokenEnds()`).
 Two things are newer in it than what the lead played:
-- **The great face never slides and tips for ever** (DIRECT-54's question). At a633b3d438 it did: on Normal, of those who moved and then stood still, 5 to 18 in 100 places. Now the three help at once from the second slide on (the third, for one who has not moved at all). Every place, both settings: home after 25 s at the latest, 4 slides
-  at the most (`still.ts`; the test holds it). So somebody who never touches his thumb gets him together too, slowly.
+- **The great face never slides and tips for ever** (DIRECT-54's question). At a633b3d438 it did: on Normal, of those who moved and then stood still, 5 to 18 in 100 places. Now the three help at once from the second slide on, and keep the steps they made: home after 25 s at the latest, 4 slides at the most, from every place, both settings.
+  Who has not touched his thumb at all since the hand showed is slid back twice; then the face stays tipped, the three look at him and it waits. Nothing plays itself (the lead, 6:11 PM; asked for by DIRECT-54). `still.ts`; the test holds both.
 - **The light of the nine words is made once.** It was a blur drawn in every frame, which the rules forbid, and the draw check never sees the end of a level.
 - The bound on TIME is the real one for the face, the number of slides only beside it (the lead, 8:18 PM).
 CHECKED on this base: 119 tests, types, generality; lock 832beaaab7e74bf26b8b21f536b4fa40096640ab against 8c634cfbe7: 816 of 816 builds the same (after it only the words' light); draw check of 7-61, 62, 64, 68, 69 and 7-59 itself, both ways up: PASS, the worst of all twelve: 4.46 of 7.5 screens of pictures, 78 of 400
