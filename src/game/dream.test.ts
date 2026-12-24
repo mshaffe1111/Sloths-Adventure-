@@ -102,3 +102,32 @@ test('up on his own eyelid it opens, and he is awake by the door; the door is no
   t.run(4);
   assert.ok(world() === 'awake' && exit() === door && t.sim.p.grounded, `${t.h.world} ${exit()}`);
 });
+test('no pit: from the twig under the wrong flower, the tapir far off, he hops back up to the ledge; Easy has neither the flower nor the twig', () => {
+  const t = toy('road'), twig = t.h.row.awake.find((q) => q[0] === 4030)!, ledge = t.h.row.awake.find((q) => q[0] === 3500)!;
+  t.h.doors = 5;
+  t.h.hangs = null;
+  const up = (y: number, x: number) => {
+    for (let k = 0; k < 6 && !(t.sim.p.grounded && Math.abs(t.sim.p.y - y) < 2); k++) for (let f = 0; f < 45; f++) t.sim.frame({ left: t.sim.p.x > x, press: f === 2 || f === 13, jump: (f >= 2 && f < 12) || (f >= 13 && f < 30) });
+    assert.ok(t.sim.p.grounded && Math.abs(t.sim.p.y - y) < 2, `at ${t.sim.p.x.toFixed(0)}, ${t.sim.p.y.toFixed(0)}, not up at ${y}`);
+  };
+  t.sim.stand(4060, twig[1]);
+  up(1685, 3972);
+  up(ledge[1], 3890);
+  assert.ok(!toy('road', 'easy').h.row.awake.some((q) => q[0] === 4030 || q[0] === 6465));
+});
+test('let go over nothing: he falls, and hangs on that flower again as he came to it, and a flick takes him off it', () => {
+  const t = toy('road'), q = t.h.row.blooms[1];
+  const world = (): string => t.h.world;
+  t.h.doors = 2;
+  t.sim.stand(q.x + 60, 1590);
+  t.h['last'] = 1;
+  t.h.hangs = { i: 1, t: 0, bend: 0 };
+  t.run(1.3);
+  assert.equal(world(), 'dream');
+  for (let i = 0; i < 90 && !t.h.falls; i++) t.sim.frame({});
+  assert.ok(t.h.falls === 1 && world() === 'awake' && t.h.hangs?.i === 1);
+  t.run(0.3, { right: true });
+  t.run(0.1, { right: true, press: true, jump: true });
+  t.run(0.8);
+  assert.ok(t.sim.p.grounded && world() === 'awake' && !t.h.hangs, `${t.sim.p.x} ${t.sim.p.y}`);
+});

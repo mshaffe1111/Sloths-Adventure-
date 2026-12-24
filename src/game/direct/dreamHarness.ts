@@ -29,7 +29,7 @@ const ROAD: DreamRow = {
   awake: [
     [60, 700, 440], /* (three to hop, no flat run) */ [1370, 690, 250], [1690, 630, 190], [1950, 690, 330],
     /* past the trunk: low ground, and a ledge too high */ [2600, 900, 900], [3500, 660, 420, 1500],
-    /* the gap: a twig that leads nowhere, a stump, and the far side */ [4030, 900, 150], [4825, 870, 130, 1300],
+    /* the gap: a twig that leads nowhere but back up its step to the ledge (it was a pit: W8-PITCH-2), a stump, and the far side */ [3934, 785, 76], [4030, 900, 150], [4825, 870, 130, 1300],
     /* THE LEDGE WITH NO FLOWER BY IT: the floor under it, the ledge, a twig in the hole behind it, and the last floor */ [5060, 640, 1190, 1500], [6250, 400, 190, 1800], [6465, 900, 160], [6645, 400, 1015, 1800],
   ],
   dream: [
@@ -55,7 +55,7 @@ const down = (r: DreamRow, dy: number): DreamRow => {
   return { ...r, both: r.both.map(m), awake: r.awake.map(m), dream: r.dream.map(m), blooms: r.blooms.map((q) => ({ ...q, y: q.y + dy })), mist: r.mist + dy, ...(r.fruit ? { fruit: { ...r.fruit, y: r.fruit.y + dy } } : {}), ...(r.tapir ? { tapir: { ...r.tapir, floor: r.tapir.floor + dy } } : {}), ...(r.hill ? { hill: { ...r.hill, y: r.hill.y + dy, boughs: r.hill.boughs.map(m), lid: m(r.hill.lid), wakes: [r.hill.wakes[0], r.hill.wakes[1] + dy] } } : {}) };
 };
 export function dreamLayout(s: Setting, way: DreamWay = 'road'): DirectLayout {
-  const DY = 900, all = way === 'door' ? DOOR : down(way === 'hill' ? { ...ROAD, blooms: ROAD.blooms.slice(-1), opens: 0 } : ROAD, DY), /* (Easy: one flower fewer to choose from) */ r = s === 'easy' ? { ...all, blooms: all.blooms.filter((q) => !q.decoy) } : all, y = way === 'door' ? 0 : DY;
+  const DY = 900, all = way === 'door' ? DOOR : down(way === 'hill' ? { ...ROAD, blooms: ROAD.blooms.slice(-1), opens: 0 } : ROAD, DY), /* (Easy: one flower fewer to choose from) */ twigs = all.blooms.filter((q) => q.decoy).map((q) => q.x), r = s === 'easy' ? { ...all, blooms: all.blooms.filter((q) => !q.decoy), /* (nor what lies under it: a pit without its flower) */ awake: all.awake.filter((q) => !twigs.some((x) => x > q[0] && x < q[0] + q[2] && q[2] < 200)) } : all, y = way === 'door' ? 0 : DY;
   const width = way === 'door' ? 2300 : 7860, at = way === 'hill' ? { x: 6860, floor: 400 + y } : { x: 400, floor: 700 + y };
   return { width, height: 2000 + y, spawn: at, exit: way === 'door' ? { x: 2080, floor: 690 } : { x: 7510, floor: 400 + y }, gray: 'night', beats: [{ name: 'the dream', x0: 0, x1: width, floors: [], dreams: r }] };
 }
