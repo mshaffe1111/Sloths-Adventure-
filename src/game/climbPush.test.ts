@@ -134,7 +134,8 @@ test('where that roof leads up, up held goes on along it (dugHall.ts, the dead c
     const to: Record<string, number> = {};
     for (const [name, pts] of Object.entries(LEANS)) {
       const r = low(w), x = r.p.x, e = r.r.e as unknown as { dugHold: DugHold | null };
-      thumb(r, way, pts, 1200);
+      let back = 0; thumb(r, way, pts, 1200, () => { if (e.dugHold?.on === 'roof' && !e.dugHold.turn && r.p.vx < -1 && r.p.facing > 0) back++; });
+      assert.equal(back, 0, `${way} ${w}, ${name}: he looks the way he goes`);
       to[name] = r.p.x - x; assert.ok(e.dugHold, `${way} ${w}, ${name}: he holds on`);
     }
     // (the hook's px up come a moment later or sooner: 0.2 s of the roof at the most)

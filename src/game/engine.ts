@@ -7154,7 +7154,8 @@ export class GameEngine {
     const q = dugStep(h, s, { x: dir, y: ((inp.down ? 1 : 0) - (inp.up ? 1 : 0)) as -1 | 0 | 1, jump, lean }, dt);
     // (going round a corner he turns to the side he is coming to early on, so a hand of his is always on the rock)
     const n = s.turn && s.turn.u > 0.1 ? s.turn : null, wall = (n ? n.then !== 'roof' : s.on === 'wall');
-    if (wall) p.facing = n ? n.d : s.d; else if (dir) p.facing = dir;
+    // (under a roof the way he goes, which is not the thumb's where up takes him along it: he went backwards)
+    if (wall) p.facing = n ? n.d : s.d; else if (Math.abs(q.vx) > 1) p.facing = q.vx > 0 ? 1 : -1; else if (dir) p.facing = dir;
     // (sliding down it his paws are still: they drag. ENG-W7DIG)
     if ((s.slide ?? 0) <= DUG.climb) p.walkCycle += Math.abs(q.vx || q.vy) * dt * 0.08;
     Object.assign(p, { x: q.x, y: q.y, vx: q.vx, vy: 0, grounded: false, climbing: wall, hanging: !wall });
