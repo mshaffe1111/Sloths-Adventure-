@@ -2,5 +2,5 @@
 import { DREAM_TOY, dreamLayout, type DreamWay } from '../game/direct/dreamHarness.ts';
 import { ToyPage, type Toy } from './ToyPage.tsx';
 
-const TOY: Toy = { id: DREAM_TOY, ways: [['door', 'The first door']], lay: (way, setting) => dreamLayout(setting, way as DreamWay), line: '', gone: () => true };
+const TOY: Toy = { id: DREAM_TOY, ways: [['road', 'The whole road'], ['door', 'The first door'], ['hill', 'The last dream']], lay: (way, setting) => dreamLayout(setting, way as DreamWay), line: '', gone: () => true };
 export default function App() { return <ToyPage toy={TOY} />; }
