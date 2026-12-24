@@ -95,6 +95,6 @@ Everything else is as it was: the pat, the head's last turn, two fists, the peta
 
 **Tests:** 18 of the friends', 35 of 7-4's and the heads', green. The ones about rising palms were rewritten, because the rule changed. Of 9 faults planted 8 were caught; the ninth (the curled vine at 560 instead of 680) is no fault, he can't reach that either.
 **The other levels:** 34 levels built 32 ways each, before and after: nothing moved.
-**Draw check: NOT RUN YET** (it has to run alone; result follows).
+**Draw check:** passed, 4 of 4: the friends' toy and the real 7-4, both ways up.
 
-**Rough:** the round one's wrist shows a pale band under its fist (its forearm is wider than the fist's cuff; ART-W6's to say). **Not checked:** a real phone, a real thumb.
+**Rough in this hash:** a pale band under the round one's fist, and the open palm reads as a bowl (SCOUT-W7). ART-W6 has painted both anew (207532dc8 on t-art-w6); DIRECT-58 has the files. I have not seen the two together. **Not checked:** a real phone, a real thumb.
