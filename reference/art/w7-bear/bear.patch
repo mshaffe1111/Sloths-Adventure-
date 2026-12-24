@@ -1,0 +1,81 @@
+--- a/src/game/direct/heavyHarness.ts
++++ b/src/game/direct/heavyHarness.ts
+@@ -46,7 +46,7 @@
+     if (i === from) spawn = { x: X - 60, floor: F - r.enter };
+     beats.push({ name: `room ${r.n}`, x0: x, x1: laid.x1, floors: [...ground, ...laid.floors], climbs: laid.climbs, rollers: laid.rollers, ...(rest ? { flags: [{ x: x + REST.flag, floor: F - up }] } : {}),
+       ...(top ? { flags: [top], lookAlong: [{ at: top.x, floor: top.floor, path: [[X + ARMS_77.hollow[0], F - ARMS_77.hollow[1] - 100]], sideways: true as const }] } : {}),
+-      ...(isRest(r) ? { finds: [{ id: 'w7_keepsake', x: X + BEAR.x, floor: F - BEAR.up }] } : {}) });
++      ...(isRest(r) ? { finds: [{ id: 'w7_keepsake', x: X + BEAR.x, floor: F - BEAR.up, plain: true as const }] } : {}) });
+     x = laid.x1; up = r.out - (r.arms?.down ?? 0);
+   });
+   beats.push({ name: 'the way out', x0: x, x1: x + 460, floors: [{ x0: x, x1: x + 460, y: F - up, style: 'moss_stone' }] });
+--- a/src/game/pieces/grayPiece.ts
++++ b/src/game/pieces/grayPiece.ts
+@@ -5,6 +5,7 @@
+  */
+ import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
+ import { drawLoosePetal } from '../chairArt.ts'; // (ENG-W6LIGHTS)
++import { drawPlainFind } from '../plainFindArt.ts';
+ import type { Collectible } from '../types.ts'; // (ENG-W6LIGHTS)
+ 
+ const DAY = { back: '#d9d9de', upright: '#cdcdd3', stone: '#74747c', edge: '#55555c', top: '#8e8e97' };
+@@ -15,7 +16,7 @@
+ class GrayPiece implements StagePiece {
+   readonly kind = 'gray';
+   readonly layers: readonly PieceLayer[] = ['world'];
+-  constructor(private readonly out: { x: number; y: number } | null, private readonly look: typeof DAY, private readonly flags: ReadonlyArray<{ x: number; y: number; reached?: boolean }>, private readonly petals: readonly Collectible[] = []) {}
++  constructor(private readonly out: { x: number; y: number } | null, private readonly look: typeof DAY, private readonly flags: ReadonlyArray<{ x: number; y: number; reached?: boolean }>, private readonly petals: readonly Collectible[] = [], private readonly finds: readonly Collectible[] = []) {}
+   step() {}
+   draw(ctx: CanvasRenderingContext2D, _layer: PieceLayer, host: PieceHost) {
+     const GRAY = this.look, v = host.view, w = v.w / v.zoom + 80, h = v.h / v.zoom + 80, x0 = v.x - 40, y0 = v.y - 40;
+@@ -48,6 +49,8 @@
+       ctx.stroke();
+     }
+     // (ENG-W6LIGHTS: the petals, over this flat ground: painted under it nobody ever saw them. Those a piece hangs and drops itself (`arc`) it draws itself)
++    // (a find in plain sight, as itself: this backdrop is painted over the engine's own)
++    for (const f of this.finds) if (!f.collected) { ctx.save(); ctx.translate(f.x, f.y); drawPlainFind(ctx, f, host.t); ctx.restore(); }
+     for (const q of this.petals) if (!q.collected && q.x > x0 && q.x < x0 + w && q.y > y0 && q.y < y0 + h) drawLoosePetal(ctx, q.x, q.y, host.t * 0.6 + q.id);
+     // the way out: a plain arch (a hall lights its own, hallArt.ts)
+     const e = this.out;
+@@ -62,6 +65,6 @@
+ export const GRAY_PIECE: PieceKind = {
+   id: 'gray',
+   start(stage) {
+-    return stage.gray ? new GrayPiece(stage.golemHalls ? null : { x: stage.exitTotemX, y: stage.exitTotemY }, stage.gray === 'night' ? NIGHT : DAY, stage.checkpoints ?? [], stage.collectibles.filter((q) => q.type === 'flower' && !q.arc)) : null;
++    return stage.gray ? new GrayPiece(stage.golemHalls ? null : { x: stage.exitTotemX, y: stage.exitTotemY }, stage.gray === 'night' ? NIGHT : DAY, stage.checkpoints ?? [], stage.collectibles.filter((q) => q.type === 'flower' && !q.arc), stage.collectibles.filter((q) => q.type === 'find' && q.plain)) : null;
+   },
+ };
+--- a/src/game/plainFindArt.ts
++++ b/src/game/plainFindArt.ts
+@@ -7,11 +7,13 @@
+ import { drawPickup, pickupReady } from './pickupSprites.ts';
+ type G = CanvasRenderingContext2D;
+ /** which finds have a picture of their own, and what it shows */
+-export const PLAIN_FINDS: Readonly<Record<string, { frame: PlainFrame }>> = { w6_pocket: { frame: 'feather' }, w6_keepsake: { frame: 'rattle' } };
++export const PLAIN_FINDS: Readonly<Record<string, { frame: PlainFrame }>> = { w6_pocket: { frame: 'feather' }, w6_keepsake: { frame: 'rattle' }, w7_keepsake: { frame: 'bear' } };
+ export const PLAIN_FRAMES = {
+   feather: { w: 96, h: 96, what: 'a big soft grey feather, curled at its tip, down at its foot, a pale light round it' },
+   /** (painted: the cut-out of the picture on its own card. It lies on the ground, `down` px under where it is touched, and now and then it gives a small rattle by itself) */
+   rattle: { w: 96, h: 96, what: 'an old wooden rattle on its side, a pale light round it', painted: { name: 'rattle', size: 58, lies: 0.62, down: 10 } },
++  /** (painted: cut whole out of the picture on its own card, reference/art/w7-bear on t-art-w6. It sits, its feet on the floor) */
++  bear: { w: 104, h: 104, what: 'a small worn toy bear, sitting, one eye sewn, a pale light round it', painted: { name: 'teddy', size: 60, lies: 0, down: 0, still: true } },
+ } as const;
+ export type PlainFrame = keyof typeof PLAIN_FRAMES;
+ const DENSITY = 2, INK = '#2a3134';
+@@ -32,6 +34,7 @@
+     for (let i = 0; i < 16; i++) g.drawImage(ink, Math.cos((i / 8) * Math.PI) * 1.7, Math.sin((i / 8) * Math.PI) * 1.7, w, h);
+     g.translate(w / 2, h / 2); drawPickup(g, q.name, q.size, q.lies);
+   },
++  bear(g, w, h) { light(g, w, h, 1.2); const q = PLAIN_FRAMES.bear.painted; g.translate(w / 2, h / 2); drawPickup(g, q.name, q.size, q.lies); },
+   feather(g, w, h) {
+     const m = w / 2;
+     light(g, w, h);
+@@ -74,7 +77,7 @@
+   if (!c) return;
+   const f = PLAIN_FRAMES[row.frame];
+   if ('painted' in f) {
+-    const q = f.painted, u = (time + item.id) % 3.4, shake = u < 0.5 ? Math.sin(u * 50) * 0.09 * (1 - u / 0.5) : 0;
++    const q = f.painted, u = (time + item.id) % 3.4, shake = u < 0.5 && !('still' in q) ? Math.sin(u * 50) * 0.09 * (1 - u / 0.5) : 0;
+     ctx.save();
+     ctx.translate(0, q.down);
+     ctx.rotate(shake);
