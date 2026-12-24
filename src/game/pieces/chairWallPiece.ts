@@ -25,6 +25,9 @@ const PETAL = { fall: 230, sway: 26, lies: 30, /** one that hangs over a chair: 
 /** the first animal of the second flight, of a wall or a carving, is the sixth */
 export const animalOf = (i: number): number => i % 10;
 
+/** of `n` chairs, `of` shake a petal loose, spread from the first to the last: which of those this one is, or -1 */
+const shaker = (of: number, n: number, i: number): number => Array.from({ length: of }, (_, k) => Math.round(((k + 0.5) * n) / of - 0.5)).indexOf(i);
+
 export function layChairWall(r: ChairWallRow, pictures: ReadonlyArray<{ id?: string; x: number; floor: number }>, put: Put, petal: (x: number, y: number) => number, floors: ReadonlyArray<{ x0: number; x1: number; y: number }> = [], alone: readonly ChairRow[] = [], waters: ReadonlyArray<{ x0: number; x1: number; y: number; bed: number }> = []): ChairWallLaid {
   const of = r.from.map((q) => (typeof q === 'string' ? pictures.findIndex((p) => p.id === q) : -1)), n = r.from.length * CHAIR.cols;
   const mid = r.x + (CHAIR.cols * CHAIR.col) / 2, wet = floors.some((q) => Math.abs(q.y - r.floor) < 1 && mid >= q.x0 && mid <= q.x1) ? undefined : waters.find((q) => mid > q.x0 && mid < q.x1);
@@ -33,7 +36,7 @@ export function layChairWall(r: ChairWallRow, pictures: ReadonlyArray<{ id?: str
     row: r, ...(wet ? { water: wet.y, bed: wet.bed } : {}), ...(r.way === 'down' && off !== undefined ? { on: off < mid ? 1 : -1 } as const : {}), ...(begins === undefined ? {} : { begins }), pictures: of, carvings: of.filter((k) => k >= 0).map((k) => ({ x: pictures[k].x, floor: pictures[k].floor })),
     seats: Array.from({ length: n }, (_, i) => { const q = seatAt(r, i, 0); return put({ x: q.x - CHAIR.w / 2, y: q.y, width: CHAIR.w, height: CHAIR.lip }); }),
     guest: r.mode === 'asks' ? put({ x: r.x, y: r.floor - CHAIR.row, width: CHAIR.w, height: CHAIR.lip }) : -1,
-    petals: r.shows || r.petals ? Array.from({ length: n }, (_, i) => { const q = seatAt(r, i, 2); return petal(q.x, q.y); }) : [],
+    petals: r.shows || r.petals ? Array.from({ length: n }, (_, i) => { const q = seatAt(r, i, 2); return r.shakes === undefined || shaker(r.shakes, n, i) >= 0 ? petal(q.x, q.y) : -1; }) : [],
   };
 }
 export const layChair = (r: ChairRow, floors: ReadonlyArray<{ x0: number; x1: number; y: number }>, put: Put, waters: ReadonlyArray<{ x0: number; x1: number; y: number; bed: number }> = []): ChairLaid => ({ ...r, ...((w) => (w ? { water: w.y } : {}))(waters.find((q) => q.y > r.y && r.x > q.x0 && r.x < q.x1)), foot: Math.min(...[...floors, ...waters.map((q) => ({ ...q, y: q.bed }))].filter((q) => q.y > r.y && r.x > q.x0 && r.x < q.x1).map((q) => q.y)), seat: put({ x: r.x - CHAIR.w / 2, y: r.y, width: CHAIR.w, height: CHAIR.lip }) });
@@ -234,7 +237,8 @@ export class ChairWallPiece implements StagePiece {
     const q = seatAt(w.laid.row, i, c);
     it.x = q.x; it.y = q.y + 6; it.collected = false;
     // (they come down beside each other, not in a heap: each a little out from the wall's middle, its own way)
-    w.falls.push({ it, x: q.x, at: t, lies: q.x + (i % 2 ? 1 : -1) * 18 });
+    const r = w.laid.row, k = r.shakes;
+    w.falls.push({ it, x: q.x, at: t, lies: k === undefined ? q.x + (i % 2 ? 1 : -1) * 18 : r.x + ((shaker(k, w.petals.length, i) + 0.5) * CHAIR.cols * CHAIR.col) / k });
   }
   /** they sway down and lie where they land, till he has them */
   private drop(w: WallNow, t: number) {

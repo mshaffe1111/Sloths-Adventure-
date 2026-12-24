@@ -46,7 +46,7 @@ const petals = (...at: Array<readonly [number, number]>) => at.map(([x, y]) => (
 function lay73(s: Setting, seed = 1) {
   const easy = s === 'easy', C = CHANNEL[s], up = 1060, dip = 1540, edge = dip + DIP.w + 210;
   const low = F - rowsUp(CHAIR.cols - 1) * CHAIR.row - 60, frog = { x: edge + C.hops[0], y: low, animal: FROG }, elephant = { x: frog.x + C.hops[1], y: low - 20, animal: ELEPHANT }, monkey = { x: elephant.x + C.hops[2], y: low, animal: MONKEY };
-  const down = monkey.x + C.wall, bank = down + W + 17, second = down + W + 227, ten = second + 160, end = ten + SHAFT.end, room = F - SHAFT.floor, eleventh = { x: ten + SHAFT.at, y: F - SHAFT.seat };
+  const down = monkey.x + C.wall, bank = down + W + 17, second = down + W + 297, ten = second + 160, end = ten + SHAFT.end, room = F - SHAFT.floor, eleventh = { x: ten + SHAFT.at, y: F - SHAFT.seat };
   const layout: DirectLayout = {
     width: end, height: F + 400, spawn: { x: 200, floor: F }, exit: { x: ten + 860, floor: room }, gray: true, dotAway: true, fall: 'heart',
     beats: [
@@ -76,8 +76,8 @@ function lay73(s: Setting, seed = 1) {
       },
       {
         name: '6 the bank', x0: bank, x1: ten,
-        // (the flag, pole and cloth together, in the middle of the gate's arch: seen whole through it, and not before the second carving)
-        floors: [slab(bank, ten + W + 20, F), { ...slab(bank - 6, bank - 6 + GATE.w, F - GATE.top, GATE.top - GATE.way), stone: 'gate' }], flags: [{ x: bank - 6 + GATE.w / 2 - 23, floor: F }],
+        // (the flag stands clear between the gate and the second carving, out of its reach: the painted cloth went behind the arch's pier, 12-24)
+        floors: [slab(bank, ten + W + 20, F), { ...slab(bank - 6, bank - 6 + GATE.w, F - GATE.top, GATE.top - GATE.way), stone: 'gate' }], flags: [{ x: bank + 106, floor: F }],
         pictures: [{ id: 'second', x: second, floor: F, kind: easy ? 'cross-water-easy' : 'cross-water', seed, keeps: true }],
       },
       {
@@ -87,12 +87,12 @@ function lay73(s: Setting, seed = 1) {
           slab(ten, ten + W + 20, T0, 24), slab(ten + W + 20, ten + SHAFT.mass, T0), { ...slab(ten + SHAFT.rim, ten + SHAFT.at - CHAIR.w / 2, eleventh.y, SHAFT.seat - ledgeUp(1)), stone: 'shaft' },
           slab(ten + SHAFT.mass, end, room), { ...slab(ten + SHAFT.mass, end, F - SHAFT.top, SHAFT.top - SHAFT.ceiling), stone: 'mass' },
         ],
-        chairWalls: [{ x: ten, floor: F, from: ['first', 'second'], mode: 'asks', shows: true, beyond: eleventh }], loneChairs: [{ ...eleventh, animal: null, down: SHAFT.seat - SHAFT.floor }],
+        chairWalls: [{ x: ten, floor: F, from: ['first', 'second'], mode: 'asks', shows: true, shakes: 3, beyond: eleventh }], loneChairs: [{ ...eleventh, animal: null, down: SHAFT.seat - SHAFT.floor }],
         petals: petals([ten + 500, room], [ten + 560, room]),
         // (THE SNAIL: "Ten chairs, and not one is for him." On the sill between the two fives, at the foot of the shaft's wall: the way on goes straight up past him, nothing moves over him, and a fall ends there unhurt)
         finds: [{ x: ten + W + 14, floor: T0, id: 'w7_snail' }],
         // (the great voice's third word, as he steps off his own chair)
-        words: [{ word: 'STEP.', x: ten + 640, y: room - 200, near: 150 }],
+        words: [{ word: 'STEP.', x: ten + 584, y: room - 160, near: 150 }],
         // (only for one who can't find it: three wrong ones)
         says: [{ x: ten - 40, text: WORDS_73.next, story: 'Pokey', on: CHAIR_MOMENTS.wrong3 }],
       },
