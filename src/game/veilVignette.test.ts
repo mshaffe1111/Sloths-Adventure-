@@ -156,3 +156,9 @@ test('in a stage with an hour of its own the shade lies on the edges upright too
   assert.equal(vignetteAlpha(0, 0, 880, 400), was, 'sideways nothing moved');
   setLean(false);
 });
+
+test("World 7's levels are drawn lean, on both settings, each in its own place", async () => {
+  const { WORLD_7 } = await import('./direct/world7.ts'), { DIRECT_LEVELS } = await import('./direct/registry.ts');
+  assert.equal(WORLD_7.length, 10);
+  for (const l of WORLD_7) for (const q of DIRECT_LEVELS[l.id].layouts) assert.ok(q.normal.lean && q.easy.lean, l.id);
+});
