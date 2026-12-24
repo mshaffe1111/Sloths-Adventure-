@@ -25,3 +25,18 @@ export function alongToyLayout(_s: Setting): DirectLayout {
     }],
   };
 }
+
+/** THREE ROOMS OF IT, as 7-5 lays them (DIRECT-63's asks, 12-23): a door for one friend, who comes on through it; their own way round a hole he has to leap, and a door for two; a door for three,
+ *  and there they stay */
+export const ROOMS = { floor: F, one: 480, two: 1200, three: 2500, hole: [1490, 1690], way: { x0: 1420, x1: 1790, floor: F }, crack: [2700, 2810], doors: [775, 2125, 3170], width: 4200 } as const;
+export function alongRoomsLayout(_s: Setting): DirectLayout {
+  const A = ROOMS, style = 'moss_stone' as const, words = ALONG_ROW.words, at = (x: number, w: number) => ({ x0: x, x1: x + w, y: F, style }), plate = (door: number, w: number) => ({ x0: door - 15 - w, x1: door - 15, floor: F });
+  return {
+    width: A.width, height: 1300, spawn: { x: 160, floor: F }, exit: { x: 4050, floor: F }, gray: true,
+    beats: [
+      { name: 'one friend', x0: 0, x1: 1000, floors: [at(0, 1000)], heavy: { cracks: [], plate: plate(A.doors[0], 60), door: A.doors[0], wants: 1, goOn: true, words }, sentries: [{ x: A.one, floor: F, flower: true, comes: true, id: 'first' }] },
+      { name: 'two, and a hole', x0: 1000, x1: 2300, floors: [at(1000, 490), at(1690, 610), { x0: 1490, x1: 1690, y: F + 160, style }], ways: [A.way], heavy: { cracks: [], plate: plate(A.doors[1], 110), door: A.doors[1], goOn: true, words }, sentries: [{ x: A.two, floor: F, comes: true, byFriend: true, id: 'second' }] },
+      { name: 'three', x0: 2300, x1: A.width, floors: [at(2300, 400), { x0: 2700, x1: 2810, y: F + HEAVY.deep, style }, at(2810, A.width - 2810)], heavy: { cracks: [{ x0: 2700, x1: 2810, floor: F }], plate: plate(A.doors[2], 155), door: A.doors[2], wants: 3, words }, sentries: [{ x: A.three, floor: F, comes: true, byFriend: true, id: 'third' }] },
+    ],
+  };
+}

@@ -11,9 +11,9 @@ export const SENTRY = {
   /** his walk (px/s, ruled); how late he sees where Pokey is (s: SCOUT-W7's page); one behind the other this far apart (px), shoved up to `tight` when the last lacks a little */
   walk: 190, late: 0.5, gap: 32, tight: 22, room: [66, 96],
   /** a knock is for the nearest this near, on the side Pokey faces (px) */
-  knock: 70,
-  /** a knock into the air this near before a sleeper: he stirs, so a child knows he is close (px; s) */
-  close: 190, stirs: 0.45,
+  knock: 95,
+  /** a knock into the air this near before a sleeper: he stirs, so a child knows he is close (px; s). One without dust half opens an eye: he is the one to knock on. A z over a head is only for one who was knocked on, shivered, and sleeps on (READ-2, the lead) */
+  close: 190, stirs: 0.7,
   /** the moss goes up and down (s); it goes up this long after the eyes open (s, ruled); a dusty one shivers (s); he nods off (s) */
   moss: 1.1, eyes: 0.8, shiver: 0.7, nods: 0.8,
   /** Pokey still this near as the moss goes up: he is thanked (px) */
@@ -53,8 +53,10 @@ export interface SentryRow {
   /** his name, for the moments a line or a piece may wait on: 'sentry:awake:<id>', 'sentry:thanked:<id>', 'sentry:gift:<id>' */
   id?: string;
 }
-export type SentryPhase = 'asleep' | 'hears' | 'shivers' | 'opens' | 'moss' | 'awake' | 'nods' | 'sinks' | 'climbs';
-export type SentryEvent = { who: number; what: 'heard' | 'shivers' | 'gift' | 'opens' | 'moss' | 'thanked' | 'sets off' | 'stops' | 'nods off' | 'taps' | 'sinks' | 'is out' | 'stirs' | 'petal' | 'sneezes' };
+export type SentryPhase = 'asleep' | 'hears' | 'shivers' | 'opens' | 'moss' | 'awake' | 'nods' | 'sinks' | 'climbs' | 'inside';
+export type SentryEvent = { who: number; what: 'heard' | 'shivers' | 'gift' | 'opens' | 'moss' | 'thanked' | 'sets off' | 'stops' | 'nods off' | 'taps' | 'sinks' | 'is out' | 'stirs' | 'petal' | 'sneezes' | 'goes in' | 'comes out' };
+/** THEIR OWN WAY ROUND: a small doorway in the wall, too low for Pokey: they go in at the one end and come out at the other, on the same floor (px) */
+export interface SentryWay { x0: number; x1: number; floor: number }
 export interface Gift { x: number; y: number; v: number; to: number; t: number; got: boolean }
 export interface Man {
   row: SentryRow; x: number; y: number; face: 1 | -1; phase: SentryPhase; t: number;
@@ -64,7 +66,13 @@ export interface Man {
   goes: boolean; gone: number;
   dust: number; gift: Gift | null; given: boolean;
   /** the soft sand he is down in, and where he comes out of it; his place on a plate that wants two of them (0 the left dent, 1 the right); he stands in it */
-  pit?: { x0: number; floor: number; deep: number; out: number }; post?: 0 | 1; stands: boolean;
+  pit?: { x0: number; floor: number; deep: number; out: number }; post?: number; stands: boolean;
+  /** he holds a door Pokey is through, until then (the sentries' own clock), and comes along again */
+  holds?: number;
+  /** in the wall: which way, and in which direction */
+  way?: { i: number; dir: 1 | -1 };
+  /** he stands at an edge he cannot follow over */
+  blocked: boolean;
   /** a friend walked past him: he shivers a little dust off, no present, and it was that friend who woke him (his x) */
   brushed: boolean; by?: number;
   /** he shakes the sand out of his ears: left of it (s) */
@@ -75,6 +83,8 @@ export interface Man {
   peer?: { x0: number; at: number };
   /** he stirs in his sleep: left of it (s) */
   stir: number;
+  /** no dust on him, and stirred: one eye comes half open (0..1) */
+  peeks: number; snores: boolean;
 }
 
 /** the top he stands on at x, as he stands at y: within a step of it, the highest */
@@ -89,13 +99,14 @@ export class Sentries {
   readonly men: Man[];
   private readonly seen: Array<{ x: number; y: number; t: number }> = [];
   private readonly on: Array<Platform | undefined>;
-  private t = 0; private stood?: number; private hisX = NaN; /** Pokey stands, now */ private still = false; /** the tile one of them has just stepped on, and when */ private went = { x0: NaN, at: -9 };
+  private t = 0; private stood?: number; private hisX = NaN; /** Pokey stands, now; his feet are on something */ private still = false; private down = true; /** the tile one of them has just stepped on, and when */ private went = { x0: NaN, at: -9 };
   constructor(rows: readonly SentryRow[], readonly easy: boolean) {
-    this.men = rows.map((row) => ({ row, x: row.x, y: row.floor, face: row.looks ?? 1, phase: row.awake ? 'awake' : 'asleep', t: 0, eyes: row.awake ? 1 : 0, moss: 0, down: 0, looksDown: false, goes: false, gone: 0, dust: row.dust ?? 0, gift: null, given: false, stands: false, brushed: false, ears: 0, sandy: false, sneeze: 0, stir: 0 }));
+    this.men = rows.map((row) => ({ row, x: row.x, y: row.floor, face: row.looks ?? 1, phase: row.awake ? 'awake' : 'asleep', t: 0, eyes: row.awake ? 1 : 0, moss: 0, down: 0, looksDown: false, goes: false, gone: 0, dust: row.dust ?? 0, gift: null, given: false, stands: false, blocked: false, brushed: false, ears: 0, sandy: false, sneeze: 0, stir: 0, peeks: 0, snores: false }));
     this.on = rows.map(() => undefined);
   }
   /** a plate that wants two of them: they stop on it and stay; its dents (px). They say goodbye only to him who is past `byeFrom` */
-  plate?: { x0: number; x1: number; floor: number; dents: readonly [number, number] }; byeFrom?: number;
+  plate?: { x0: number; x1: number; floor: number; dents: readonly number[] }; byeFrom?: number;
+  ways?: readonly SentryWay[]; private readonly lastOut: number[] = [];
   /** cracked tiles in their way (heavyHall.ts): each bears one of them, not two. He waits for them: they have manners, and come one by one. He runs: they all run after him.
    *  `haste`: they are waited for at the door: no manners, and out of the sand at once */
   tiles?: ReadonlyArray<{ x0: number; x1: number; floor: number; gone: boolean }>; haste = false;
@@ -107,10 +118,13 @@ export class Sentries {
     return best;
   }
   /** a knock that is a step too far off */
-  stirs(i: number) { const m = this.men[i]; if (m.phase === 'asleep') m.stir = SENTRY.stirs; }
+  stirs(i: number) { const m = this.men[i]; if (m.phase === 'asleep') { m.stir = SENTRY.stirs; m.snores = false; } }
   knock(i: number): boolean { const m = this.men[i]; if (m.phase !== 'asleep') return false; m.phase = 'hears'; m.t = 0; return true; }
   /** those who come along and stand at an edge he has crossed */
-  left(him: { x: number; y: number }): Man[] { return this.byeFrom !== undefined && him.x < this.byeFrom ? [] : this.men.filter((m) => (m.phase === 'awake' || m.phase === 'moss') && m.row.comes && !m.goes && Math.abs(m.x - him.x) > 90 && Math.abs(m.x - him.x) < 460 && m.y - him.y > -120 && m.y - him.y < SENTRY.over); }
+  left(him: { x: number; y: number }): Man[] {
+    if (this.byeFrom !== undefined ? him.x < this.byeFrom : (this.tiles || this.ways) && !this.men.some((m) => m.blocked && m.phase !== 'asleep')) return [];
+    return this.men.filter((m) => (m.phase === 'awake' || m.phase === 'moss') && m.row.comes && !m.goes && Math.abs(m.x - him.x) > 90 && Math.abs(m.x - him.x) < 460 && m.y - him.y > -120 && m.y - him.y < SENTRY.over);
+  }
   /** everybody awake lifts his moss, the one with the flower first (a piece that found no hand; the goodbye); looks down; nods off, standing */
   hats() { let k = 0; for (const m of [...this.men].sort((a, b) => Number(!!b.row.flower) - Number(!!a.row.flower))) if (m.phase === 'awake') { m.phase = 'moss'; m.t = -0.22 * k++; m.goes = false; } }
   lookDown(on: boolean) { for (const m of this.men) m.looksDown = on; }
@@ -126,7 +140,7 @@ export class Sentries {
     const out: SentryEvent[] = [], say = (who: number, what: SentryEvent['what']) => out.push({ who, what });
     this.t += dt;
     if (him.grounded !== false || this.stood === undefined) this.stood = him.y;
-    this.seen.push({ x: him.x, y: this.stood, t: this.t }); this.still = him.grounded !== false && Math.abs(him.x - this.hisX) < 20 * dt; this.hisX = him.x;
+    this.seen.push({ x: him.x, y: this.stood, t: this.t }); this.down = him.grounded !== false; this.still = him.grounded !== false && Math.abs(him.x - this.hisX) < 20 * dt; this.hisX = him.x;
     while (this.seen.length > 1 && this.seen[1].t <= this.t - SENTRY.late) this.seen.shift();
     // (each stands on his floor, and goes with it: down with a piece, and up)
     this.men.forEach((m, i) => { if (m.pit) return; const p = this.on[i]; if (p && !p.broken && m.x >= p.x - 1 && m.x <= p.x + p.width + 1 && Math.abs(p.y - m.y) < 60) m.y = p.y; const f = floorAt(platforms, m.x, m.y); this.on[i] = f; if (f) m.y = f.y; });
@@ -137,11 +151,11 @@ export class Sentries {
   private one(m: Man, i: number, dt: number, him: { x: number; y: number }, say: (w: number, e: SentryEvent['what']) => void) {
     const go = (p: SentryPhase) => { m.phase = p; m.t = 0; }, was = m.t;
     m.t += dt; m.stir = Math.max(0, m.stir - dt); m.ears = Math.max(0, m.ears - dt); m.sneeze = Math.max(0, m.sneeze - dt);
-    const eyes = m.phase === 'opens' ? Math.min(1, m.t / 0.35) : m.phase === 'moss' || m.phase === 'awake' || m.pit ? 1 : m.phase === 'nods' ? 1 - Math.min(1, m.t / SENTRY.nods) : 0;
-    m.eyes = eyes; m.down += (((m.looksDown || (!!m.peer && !m.goes)) && m.eyes > 0.5 ? 1 : 0) - m.down) * Math.min(1, dt * 9);
+    const eyes = m.phase === 'opens' ? Math.min(1, m.t / 0.35) : m.phase === 'moss' || m.phase === 'awake' || m.phase === 'inside' || m.pit ? 1 : m.phase === 'nods' ? 1 - Math.min(1, m.t / SENTRY.nods) : 0;
+    m.eyes = eyes; m.peeks = m.stir > 0 && !m.dust && m.phase === 'asleep' ? Math.sin((1 - m.stir / SENTRY.stirs) * Math.PI) : 0; m.down += (((m.looksDown || (!!m.peer && !m.goes)) && m.eyes > 0.5 ? 1 : 0) - m.down) * Math.min(1, dt * 9);
     m.moss = m.phase === 'moss' ? Math.sin(Math.max(0, Math.min(1, m.t / SENTRY.moss)) * Math.PI) ** 0.6 : 0;
     if (m.phase === 'hears') { if (was === 0) say(i, 'heard'); if (m.t >= this.breath) { if (m.dust) { go('shivers'); say(i, 'shivers'); } else { go('opens'); say(i, 'opens'); m.face = (m.by ?? him.x) < m.x ? -1 : 1; } } }
-    else if (m.phase === 'shivers') { if (!m.given && !m.brushed && m.row.gift && m.t > SENTRY.shiver * 0.5) { m.given = true; m.gift = { x: m.x + m.row.gift * 16, y: m.y - SENTRY.gift.from, v: 0, to: m.x + m.row.gift * (m.row.rolls ?? SENTRY.gift.far), t: 0, got: false }; say(i, 'gift'); } if (m.t >= SENTRY.shiver) { m.brushed = false; go('asleep'); } }
+    else if (m.phase === 'shivers') { if (!m.given && !m.brushed && m.row.gift && m.t > SENTRY.shiver * 0.5) { m.given = true; m.gift = { x: m.x + m.row.gift * 16, y: m.y - SENTRY.gift.from, v: 0, to: m.x + m.row.gift * (m.row.rolls ?? SENTRY.gift.far), t: 0, got: false }; say(i, 'gift'); } if (m.t >= SENTRY.shiver) { m.brushed = false; m.stir = SENTRY.stirs; m.snores = true; go('asleep'); } }
     else if (m.phase === 'opens') { if (m.t >= SENTRY.eyes) { go('moss'); say(i, 'moss'); if (Math.abs(him.x - m.x) < SENTRY.thanks && Math.abs(him.y - m.y) < 60) say(i, 'thanked'); } }
     else if (m.phase === 'moss') { if (m.t >= SENTRY.moss) go('awake'); }
     else if (m.phase === 'nods' && m.t >= SENTRY.nods) { go('asleep'); say(i, 'nods off'); }
@@ -155,17 +169,19 @@ export class Sentries {
   }
   /** those who come: where he WAS, one behind the other on his either side */
   private follow(dt: number, platforms: readonly Platform[], say: (w: number, e: SentryEvent['what']) => void, piece?: readonly [number, number]) {
-    const seen = this.seen[0], go = new Set<Man>();
+    const seen = this.seen[0], go = new Set<Man>(); for (const m of this.men) m.blocked = false;
+    this.inWays(say);
     for (const side of [-1, 1] as const) {
-      const line = this.men.filter((m) => m.phase === 'awake' && m.row.comes && m.post === undefined && Math.abs(m.y - seen.y) < 40 && (m.x < seen.x ? -1 : 1) === side).sort((a, b) => side * (a.x - b.x));
+      const line = this.men.filter((m) => m.phase === 'awake' && m.row.comes && m.post === undefined && m.holds === undefined && Math.abs(m.y - seen.y) < 40 && (m.x < seen.x ? -1 : 1) === side).sort((a, b) => side * (a.x - b.x));
       const room = piece ? (side < 0 ? seen.x - piece[0] : piece[1] - seen.x) - 13 : 0, gap = piece && room >= SENTRY.room[0] && room < SENTRY.room[1] ? room / 3 : SENTRY.gap;
       let edge = seen.x;
       for (const m of line) {
-        const to = this.tiles ? this.firm(m, edge + side * gap, -side as 1 | -1, seen.x) : edge + side * gap, d = to - m.x;
+        const to = this.byWay(m, this.tiles ? this.firm(m, edge + side * gap, -side as 1 | -1, seen.x) : edge + side * gap, -side as 1 | -1, say), d = to - m.x;
+        if (m.phase !== 'awake') continue;
         if (Math.sign(d) === -side && Math.abs(d) > (gap < SENTRY.gap ? 1 : 4)) {
           const n = m.x - side * Math.min((this.haste ? SENTRY.hurry : SENTRY.walk) * dt, Math.abs(d)), i = this.men.indexOf(m);
           m.face = -side as 1 | -1;
-          if (floorAt(platforms, n - side * SENTRY.edge, m.y)) { m.gone += Math.abs(n - m.x); m.x = n; go.add(m); const f = floorAt(platforms, n, m.y); if (f) { this.on[i] = f; m.y = f.y; } }
+          if (floorAt(platforms, n - side * SENTRY.edge, m.y)) { m.gone += Math.abs(n - m.x); m.x = n; go.add(m); const f = floorAt(platforms, n, m.y); if (f) { this.on[i] = f; m.y = f.y; } } else m.blocked = !this.tiles?.some((c) => Math.abs(m.x - c.x0) < 40 || Math.abs(m.x - c.x1) < 40);
         }
         edge = side < 0 ? Math.min(edge, m.x) : Math.max(edge, m.x);
       }
@@ -199,19 +215,42 @@ export class Sentries {
     }
     return to;
   }
+  /** the end of a way he comes to first is where he goes in */
+  private byWay(m: Man, to: number, dir: 1 | -1, say: (w: number, e: SentryEvent['what']) => void): number {
+    for (const [i, w] of (this.ways ?? []).entries()) {
+      const mouth = dir > 0 ? w.x0 : w.x1, out = dir > 0 ? w.x1 : w.x0; if (Math.abs(m.y - w.floor) > 12 || (m.x - mouth) * dir > 4 || (out - m.x) * dir <= 0 || (to - mouth) * dir <= 0) continue;
+      // (only after him who IS over there: where he was half a second ago, a friend just come out would turn round and go in again)
+      if (Math.abs(m.x - mouth) < 6 && (this.hisX - mouth) * dir > 0) { m.phase = 'inside'; m.t = 0; m.way = { i, dir }; m.x = mouth; say(this.men.indexOf(m), 'goes in'); } return mouth;
+    }
+    return to;
+  }
+  /** they walk along inside the wall, and come out one behind the other as soon as Pokey stands on their far side; or where they went in, if he has gone back */
+  private inWays(say: (w: number, e: SentryEvent['what']) => void) {
+    for (const m of this.men) if (m.phase === 'inside') {
+      const { i, dir } = m.way!, w = this.ways![i], mouth = dir > 0 ? w.x0 : w.x1, out = dir > 0 ? w.x1 : w.x0; if (!this.down || this.t - (this.lastOut[i] ?? -9) < SENTRY.gap / SENTRY.walk) continue;
+      const over = (this.hisX - (out - dir * 60)) * dir >= 0 && m.t >= (w.x1 - w.x0) / SENTRY.walk, back = (this.hisX - mouth) * dir < -10 && m.t > 0.3; if (!over && !back) continue;
+      m.x = over ? out : mouth; m.y = w.floor; m.face = (over ? dir : -dir) as 1 | -1; m.phase = 'awake'; m.t = 0; m.way = undefined; this.lastOut[i] = this.t; say(this.men.indexOf(m), 'comes out');
+    }
+  }
+  /** Pokey is through their door: a breath, and those who held it come along again */
+  release() { for (const m of this.men) if (m.post !== undefined) { m.holds = this.t + this.breath; m.post = undefined; } }
   /** he is brought to x, out of whatever he was in: out of the picture, never in it (pieces/sentryPiece.ts) */
   bring(i: number, x: number) {
     const m = this.men[i], q = this.plate; if (!q) return;
     // (whom he would have walked past on the way he has woken)
     this.men.forEach((o, k) => { if (o.row.byFriend && !o.dust && o.by === undefined && o.phase === 'asleep' && o.x > m.x && o.x < x) { o.by = o.x - 60; this.knock(k); } });
-    m.pit = undefined; m.phase = 'awake'; m.t = 0; m.x = x; m.y = q.floor; m.post = undefined; this.on[i] = undefined;
+    // (never over the hole they have a way round: he comes out of its far end, one behind the other)
+    const w = (this.ways ?? []).findIndex((o) => Math.abs(o.floor - q.floor) < 1 && x > o.x0 && x < o.x1); m.pit = undefined; m.post = undefined; this.on[i] = undefined; m.y = q.floor;
+    if (w >= 0) { m.phase = 'inside'; m.way = { i: w, dir: 1 }; m.t = 99; m.x = this.ways![w].x0; return; }
+    m.way = undefined; m.phase = 'awake'; m.t = 0; m.x = x;
   }
   /** the first on the plate goes to its far dent, the next to the near one, and there they stay; one alone comes along again if Pokey goes back for the other */
   private onPlate(dt: number, go: Set<Man>, say: (w: number, e: SentryEvent['what']) => void) {
+    for (const m of this.men) if (m.holds !== undefined && this.t >= m.holds) { m.holds = undefined; m.stands = false; m.paid = undefined; m.sandy = false; }
     const q = this.plate; if (!q) return;
     const on = this.men.filter((m) => m.post !== undefined);
-    if (on.length === 1 && this.seen[0].x < q.x0 - 130) { on[0].post = undefined; on[0].stands = false; on.length = 0; }
-    for (const m of this.men) if (m.post === undefined && m.phase === 'awake' && m.row.comes && on.length < 2 && m.x > q.x0 + 4 && m.x < q.x1 + 20 && Math.abs(m.y - q.floor) < 12 && this.seen[0].x > q.x0 - 100) { m.post = on.some((o) => o.post === 1) ? 0 : 1; on.push(m); }
+    if (on.length && on.length < q.dents.length && this.seen[0].x < q.x0 - 130) { for (const m of on) { m.post = undefined; m.stands = false; } on.length = 0; }
+    for (const m of this.men) if (m.post === undefined && m.holds === undefined && m.phase === 'awake' && m.row.comes && on.length < q.dents.length && m.x > q.x0 + 4 && m.x < q.x1 + 20 && Math.abs(m.y - q.floor) < 12 && this.seen[0].x > q.x0 - 100) { let k = q.dents.length - 1; while (on.some((o) => o.post === k)) k--; m.post = k; on.push(m); }
     for (const m of on) { if (m.phase !== 'awake') continue; const d = q.dents[m.post!] - m.x; if (Math.abs(d) > 1) { const n = Math.sign(d) * Math.min(Math.abs(d), (this.haste ? SENTRY.hurry : SENTRY.walk) * dt); m.x += n; m.gone += Math.abs(n); m.face = d > 0 ? 1 : -1; go.add(m); } else {
       // (who comes clean shakes a petal out for him; who was in the sand sneezes, and has none. Once)
       if (!m.stands && !m.paid) { m.paid = true; if (m.sandy) { m.sneeze = SENTRY.sneeze; say(this.men.indexOf(m), 'sneezes'); } else say(this.men.indexOf(m), 'petal'); }
@@ -219,6 +258,16 @@ export class Sentries {
   }
 }
 
+/** what is wrong with their ways, in words */
+export function wayFaults(ways: readonly SentryWay[], floors: ReadonlyArray<{ x0: number; x1: number; y: number }>, tiles: ReadonlyArray<{ x0: number; x1: number }>): string[] {
+  const bad: string[] = [];
+  for (const w of ways) {
+    const name = `the sentries' way from x ${w.x0} to ${w.x1}`;
+    if (!(w.x1 - w.x0 >= 140 && w.x1 - w.x0 <= 1000)) bad.push(`${name}: ${w.x1 - w.x0} px long: 140 to 1000`);
+    for (const x of [w.x0, w.x1]) { if (!floors.some((q) => Math.abs(q.y - w.floor) < 1 && q.x0 <= x - 34 && q.x1 >= x + 34)) bad.push(`${name}: no floor before its doorway at x ${x}, y ${w.floor}`); if (tiles.some((c) => x > c.x0 - 60 && x < c.x1 + 60)) bad.push(`${name}: a cracked tile within 60 px of its doorway at x ${x}`); }
+  }
+  return bad;
+}
 /** what is wrong with them, in words */
 export function sentryFaults(rows: readonly SentryRow[], floors: ReadonlyArray<{ x0: number; x1: number; y: number }>): string[] {
   const bad: string[] = [];

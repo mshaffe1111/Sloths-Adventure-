@@ -17,7 +17,7 @@ export const HEAVY = {
   /** spare on a tile for his heel, one of them alone (s) */
   spare: 0.12,
   /** the plate's dents, from its left end (px); the door's width and height; so far past it he stops and looks back */
-  dents: [34, 80], door: { wide: 40, high: 420 }, past: 70,
+  dent: { first: 34, on: 46, alone: 29, room: 24 }, door: { wide: 40, high: 420 }, past: 70,
 } as const;
 
 export interface HeavyRow {
@@ -25,26 +25,34 @@ export interface HeavyRow {
   plate: { x0: number; x1: number; floor: number };
   /** the face's left side (px) */
   door: number;
+  /** how many of them the plate wants, and as many eyes has the face (unset: 2) */
+  wants?: 1 | 2 | 3;
+  /** a breath after Pokey is through they leave the plate and come along; unset, they stay and hold it */
+  goOn?: true;
   /** what is said: at the first moss; when he has stood at the door three seconds with too few */
   words?: { moss: string; two: string };
 }
 export interface HeavyLaid extends HeavyRow { /** the tiles' platforms, and the door's */ ids: number[]; doorId: number }
+/** the dents in a plate for so many of them, from its left end (px), and how long it must be */
+export const dentsOf = (wants: number): number[] => (wants === 1 ? [HEAVY.dent.alone] : Array.from({ length: wants }, (_, i) => HEAVY.dent.first + i * HEAVY.dent.on));
+export const plateRoom = (wants: number): number => (wants === 1 ? 2 * HEAVY.dent.alone : dentsOf(wants)[wants - 1] + HEAVY.dent.room);
 export type HeavyWhat = 'cracks' | 'settles' | 'breaks' | 'whole' | 'one eye' | 'both' | 'opens' | 'through';
 export interface Tile { x0: number; x1: number; floor: number; plat: Platform; /** since the first foot (s; NaN: nobody yet) */ t: number; gone: boolean; since: number; /** it was Pokey's foot: it goes, whoever is on it; two of them on it now (s) */ his: boolean; two: number }
 
 export class HeavyHall {
   readonly tiles: Tile[];
   readonly door: Platform;
-  /** the two eyes, 0 shut to 1 open; the mouth */
-  readonly eyes = [0, 0]; mouth = 0; count = 0; open = false; through = false;
+  /** its eyes, 0 shut to 1 open; the mouth */
+  readonly wants: number; readonly eyes: number[]; mouth = 0; count = 0; open = false; through = false;
   /** since the first of them stepped on the plate (s): the face takes its breath from then on */
   private first = 0;
   constructor(readonly row: HeavyLaid, platforms: readonly Platform[], readonly breath: number) {
+    this.wants = row.wants ?? 2; this.eyes = Array.from({ length: this.wants }, () => 0);
     this.tiles = row.cracks.map((c, i) => { const plat = platforms.find((p) => p.id === row.ids[i])!; plat.broken = false; return { ...c, plat, t: NaN, gone: false, since: 0, his: false, two: 0 }; });
     this.door = platforms.find((p) => p.id === row.doorId)!; this.door.broken = false;
   }
   /** he and they, one step; `him.down`: his feet are on something */
-  step(dt: number, him: { x: number; y: number; down: boolean }, men: Sentries): Array<{ what: HeavyWhat; at: number }> {
+  step(dt: number, him: { x: number; y: number; down: boolean }, men: Sentries, /** this is the door he is at now, or comes to next */ now = true): Array<{ what: HeavyWhat; at: number }> {
     const out: Array<{ what: HeavyWhat; at: number }> = [];
     for (const [i, c] of this.tiles.entries()) {
       const on = (x: number, y: number, half: number) => Math.abs(y - c.floor) < 5 && x + half > c.x0 && x - half < c.x1;
@@ -63,11 +71,11 @@ export class HeavyHall {
         if (c.since >= (men.haste ? 0.1 : waits ? HEAVY.waited : HEAVY.whole)) { c.gone = false; c.t = NaN; c.his = false; c.two = 0; c.plat.broken = false; out.push({ what: 'whole', at: i }); }
       }
     }
-    const n = men.men.filter((m) => m.stands).length;
-    if (n !== this.count) { if (n > this.count) out.push({ what: n > 1 ? 'both' : 'one eye', at: n }); this.count = n; }
+    const n = now ? men.men.filter((m) => m.stands && m.holds === undefined).length : this.count;
+    if (n !== this.count) { if (n > this.count) out.push({ what: n >= this.wants ? 'both' : 'one eye', at: n }); this.count = n; }
     this.first = n > 0 ? this.first + dt : 0;
-    if (!this.open && n > 1 && this.first >= this.breath) { this.open = true; this.door.broken = true; out.push({ what: 'opens', at: 0 }); }
-    for (const e of [0, 1]) this.eyes[e] += ((this.open || n > e ? 1 : 0) - this.eyes[e]) * Math.min(1, dt * 7);
+    if (!this.open && n >= this.wants && this.first >= this.breath) { this.open = true; this.door.broken = true; out.push({ what: 'opens', at: 0 }); }
+    for (const e of this.eyes.keys()) this.eyes[e] += ((this.open || n > e ? 1 : 0) - this.eyes[e]) * Math.min(1, dt * 7);
     this.mouth += ((this.open ? 1 : 0) - this.mouth) * Math.min(1, dt * 6);
     if (this.open && !this.through && him.down && him.x > this.row.door + HEAVY.past) { this.through = true; out.push({ what: 'through', at: 0 }); }
     return out;
@@ -87,11 +95,11 @@ export function heavyFaults(h: HeavyRow, floors: ReadonlyArray<{ x0: number; x1:
     if (!on(c.x0 - 90, c.floor) || !on(c.x1 + 90, c.floor)) bad.push(`${name}: under 90 px of floor beside it: he has to stand past it, and they before it`);
     if (C[i + 1] && C[i + 1].x0 - c.x1 < 110) bad.push(`${name}: the next one is ${C[i + 1].x0 - c.x1} px on: 110 or more, to come down on and hop again`);
   });
-  const p = h.plate, last = C[C.length - 1];
-  if (p.x1 - p.x0 < HEAVY.dents[1] + 24 || !on(p.x0, p.floor) || !on(p.x1, p.floor)) bad.push(`the plate at x ${p.x0}: ${p.x1 - p.x0} px, on the floor: ${HEAVY.dents[1] + 24} or more`);
+  const p = h.plate, last = C[C.length - 1], wants = h.wants ?? 2;
+  if (p.x1 - p.x0 < plateRoom(wants) || !on(p.x0, p.floor) || !on(p.x1, p.floor)) bad.push(`the plate at x ${p.x0}: ${p.x1 - p.x0} px, on the floor: ${plateRoom(wants)} or more`);
   if (last && p.x0 - last.x1 < 90) bad.push(`the plate at x ${p.x0}: ${p.x0 - last.x1} px past the last tile: 90 or more`);
   if (!(h.door - p.x1 >= 0 && h.door - p.x1 <= 60)) bad.push(`the door at x ${h.door}: right beside the plate, 0 to 60 px`);
   if (!on(h.door + HEAVY.past + 60, p.floor)) bad.push(`the door at x ${h.door}: no floor past it`);
-  if (comes.filter((x) => x < p.x0).length < 2) bad.push(`the plate at x ${p.x0} wants two who come along, and there are ${comes.filter((x) => x < p.x0).length} before it`);
+  if (comes.filter((x) => x < p.x0).length < wants) bad.push(`the plate at x ${p.x0} wants ${wants === 1 ? 'one who comes' : `${wants === 2 ? 'two' : 'three'} who come`} along, and there are ${comes.filter((x) => x < p.x0).length} before it`);
   return bad;
 }
