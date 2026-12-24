@@ -284,15 +284,18 @@ export class RollerPiece implements StagePiece {
     this.find(host);
     const p = host.player;
     this.his.x = p.x; this.his.y = p.y - 50;
-    this.rows.forEach((l, i) => { const a = l.edges?.arms; if (a) { drawSlope(ctx, a.way); drawLitWord(ctx, a.word, a.x + ARMS.slab.x, a.floor - ARMS.slab.up, Math.max(0, Math.min(1, (this.arms[i]!.shut - ARMS.word) / LIT.rise))); drawArmsBody(ctx, a, host.t, this.arms[i]!); drawGate(ctx, a.gate.x, a.gate.floor - a.gate.h * (1 - this.arms[i]!.k), a.gate.w, a.gate.floor); drawCurtain(ctx, a, this.arms[i]!.veil); if (!this.arms[i]!.lift) drawLeftHand(ctx, a, 0); } });
+    // (only what is in the picture: a whole level's stones and hollows made 20 clips a frame. 90 px of room: a sigh, a rock, a curtain's strand)
+    const v0 = host.view.x - 90, v1 = host.view.x + host.view.w + 90, on = (x0: number, x1 = x0) => x1 > v0 && x0 < v1;
+    this.rows.forEach((l, i) => { const a = l.edges?.arms; if (a && on(a.way.x0, a.gate.x + a.gate.w)) { drawSlope(ctx, a.way); drawLitWord(ctx, a.word, a.x + ARMS.slab.x, a.floor - ARMS.slab.up, Math.max(0, Math.min(1, (this.arms[i]!.shut - ARMS.word) / LIT.rise))); drawArmsBody(ctx, a, host.t, this.arms[i]!); drawGate(ctx, a.gate.x, a.gate.floor - a.gate.h * (1 - this.arms[i]!.k), a.gate.w, a.gate.floor); drawCurtain(ctx, a, this.arms[i]!.veil); if (!this.arms[i]!.lift) drawLeftHand(ctx, a, 0); } });
     for (const l of this.rows) {
-      if (l.hollow) { const of = l.stones.find((s) => s.id === l.hollow!.of)!; drawHollow(ctx, l.hollow.x, l.hollow.floor ?? (of.bed ?? of).floor, of.size / 2); }
-      if (l.edges?.slope) drawSlope(ctx, l.edges.slope);
-      for (const v of l.edges?.vines ?? []) drawVine(ctx, v.x, v.top, v.bottom);
-      if (l.catch) drawWorn(ctx, l.catch.hollow.x, l.catch.hollow.floor, CATCH.worn);
+      if (l.hollow && on(l.hollow.x)) { const of = l.stones.find((s) => s.id === l.hollow!.of)!; drawHollow(ctx, l.hollow.x, l.hollow.floor ?? (of.bed ?? of).floor, of.size / 2); }
+      if (l.edges?.slope && on(l.edges.slope.x0, l.edges.slope.x1)) drawSlope(ctx, l.edges.slope);
+      for (const v of l.edges?.vines ?? []) if (on(v.x)) drawVine(ctx, v.x, v.top, v.bottom);
+      if (l.catch && on(l.catch.hollow.x)) drawWorn(ctx, l.catch.hollow.x, l.catch.hollow.floor, CATCH.worn);
     }
-    this.rows.forEach((l, i) => { const w = l.gate ?? l.catch?.gate; if (w) drawGate(ctx, w.x, w.floor - w.h * (1 - this.ways[i].k), w.w, w.floor); });
+    this.rows.forEach((l, i) => { const w = l.gate ?? l.catch?.gate; if (w && on(w.x, w.x + w.w)) drawGate(ctx, w.x, w.floor - w.h * (1 - this.ways[i].k), w.w, w.floor); });
     for (const q of this.stones) {
+      if (!on(q.r.x, q.r.x + q.s.size)) continue;
       const { s, r } = q, look = rollerLook(r), turn = r.rolled / (s.little ? s.size / 2 : (s.size * 2) / Math.PI);
       const still = r.phase !== 'roll' && r.phase !== 'home' && r.phase !== 'fall' && r.phase !== 'tip' && r.phase !== 'bed';
       // (lying still, the square ones lie flat: their body looks the same at any quarter, so it eases to the nearest)
@@ -312,9 +315,9 @@ export class RollerPiece implements StagePiece {
       drawRoller(ctx, r.x + q.gives, r.y + sunk, s.size, !!s.little, look, flat + (nap ? nap.turn * r.dir : 0), q.face + (nap ? nap.turn * r.dir : 0), next ? stir.to : -r.dir as 1 | -1, this.at, nap);
       if (nap) { drawRim(ctx, r.x + s.size / 2, r.y + s.size, s.size / 2); drawSigh(ctx, r.x + s.size / 2 + r.dir * 4, r.y + sunk + s.size * 0.62, r.dir, (this.nap(q) - NAP.turn - NAP.in) / NAP.out, nap.bubble); }
     }
-    this.rows.forEach((l, i) => { const a = l.edges?.arms, o = this.arms[i]; if (a && o) { drawRightHand(ctx, a); if (o.lift) drawLeftHand(ctx, a, o.lift); } });
+    this.rows.forEach((l, i) => { const a = l.edges?.arms, o = this.arms[i]; if (a && o && on(a.x)) { drawRightHand(ctx, a); if (o.lift) drawLeftHand(ctx, a, o.lift); } });
     // (the tufts stand in front of a stone's foot: it lies in them)
-    for (const l of this.rows) for (const m of l.catch?.moss ?? []) drawMoss(ctx, m[0], m[1], l.catch!.hollow.floor);
+    for (const l of this.rows) for (const m of l.catch?.moss ?? []) if (on(m[0], m[1])) drawMoss(ctx, m[0], m[1], l.catch!.hollow.floor);
   }
 }
 
