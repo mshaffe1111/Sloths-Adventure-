@@ -1,0 +1,14 @@
+import json,glob,collections
+R={}
+for d in('h77','h77r'):
+  for f in glob.glob(f'/tmp/claude-0/s/827842345022/scratchpad/{d}/*.jsonl'):
+    for l in open(f): p=json.loads(l); R[(p['set'],p['how'],p['who'],p['s'])]=p
+R=list(R.values()); N=['hand','1','2','3','4','rest','6','arms']; print(len(R),'plays, out',sum(p['done'] for p in R),'hearts lost',sum(p['hp']<5 for p in R),[p['log'][:3] for p in R if not p['done']])
+for s in('normal','easy'):
+  for h in('knows','tries','thinks'):
+    for w in('sure','ordinary','child'):
+      P=[p for p in R if (p['set'],p['how'],p['who'])==(s,h,w)]; n=len(P); T=sorted(p['t'] for p in P); L=sorted(p['laughs'] for p in P); st=sorted(((p['still'][0][0],p['still'][0][1]) for p in P))
+      no4=sorted(max([a for a,b,c in p['still'] if not b.startswith('4: else')] or [0]) for p in P)
+      print(f"{s:6} {h:6} {w:8} out {sum(p['done'] for p in P)}/{n} wrong {sum(L)/n:.1f} (worst in 20: {L[int(.95*n)]}) by room",{N[i]:round(sum((p['by']+[0]*8)[i] or 0 for p in P)/n,1) for i in range(8) if any((p['by']+[0]*8)[i] for p in P)},f"time {T[n//2]} s (worst in 20: {T[int(.95*n)]}), longest still middle {st[n//2][0]} worst {st[-1][0]} ({st[-1][1]}), without room 4's standoff {no4[-1]}")
+for s in('normal','easy'):
+  P=[p for p in R if p['set']==s and p['how']!='knows']; print(s,'new, stood against his feet in room 4:',sum(any(q[0].startswith('it stood') for q in p['notes']) for p in P),'of',len(P))
