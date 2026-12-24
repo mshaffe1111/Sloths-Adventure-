@@ -1,6 +1,6 @@
 /**
  * THE WHOLE OF 7-4 BY A FINGER, from the hall down (DIRECT-58, after ENG-W7DIG's level76play.mjs; direct/level74.ts):
- *   node tools/testlink/level74play.mjs <out dir> [normal|easy] [sure|late|child|forgets|never] [seed] [flick|button] [ride] [painted] [app=<port>] [film] [why]
+ *   node tools/testlink/level74play.mjs <out dir> [normal|easy] [sure|late|child|forgets|never] [seed] [flick|button] [ride] [painted] [app=<port>] [cap=<s>] [film] [why]
  * On the built page (build.py --toy way), both ways up. The practice hand (tools/difficulty/level74Hand.ts) looks at the running game after each of its steps and says what the thumb wants; real
  * touch events do it. `flick`: one finger, anywhere (the game's own gestures); `button`: the drawn pad under the left thumb, the Jump button under the right. `ride`: from the first head, without
  * the slide. `late` is the ordinary one. It sets nothing in the game. A still at each floor and every few seconds, how long it took, any page error. Ends 1 if he does not get as far as the level goes.
@@ -13,7 +13,7 @@ import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 const need = createRequire(import.meta.url), { chromium } = need('playwright'), esbuild = need('esbuild');
 const here = path.dirname(fileURLToPath(import.meta.url)), dist = path.join(here, 'dist-toy-way'), out = process.argv[2], easy = process.argv[3] === 'easy', who = process.argv[4] ?? 'late', seed = Number(process.argv[5] ?? 1), film = process.argv.includes('film');
-const app = process.argv.find((q) => q.startsWith('app='))?.slice(4), button = process.argv.includes('button'), ride = process.argv.includes('ride');
+const cap = 1000 * Number(process.argv.find((q) => q.startsWith('cap='))?.slice(4) ?? 560), app = process.argv.find((q) => q.startsWith('app='))?.slice(4), button = process.argv.includes('button'), ride = process.argv.includes('ride');
 fs.mkdirSync(out, { recursive: true });
 /** the hand, for the page. What it takes of the game's own files is only their numbers and rules: the game it looks at is the page's */
 const hand = (await esbuild.build({
@@ -84,7 +84,8 @@ const play = ([set, whose, n, why, button]) => {
   const B = { x: W * 0.22, y: T * 0.74, way: '', on: false, jump: false }, J = () => { const q = document.querySelector('[aria-label="Jump"]').getBoundingClientRect(); return [Math.round(q.x + q.width / 2), Math.round(q.y + q.height / 2)]; };
   const press = (pad) => {
     if (window.__log) window.__log.push(`${e.gameTime.toFixed(2)} ${Math.round(e.player.x)} ${Math.round(e.player.y)} vy${Math.round(e.player.vy)} ${e.player.grounded ? 'g' : ''} ${JSON.stringify(pad)} | ${B.way} ${B.jump} l${+e.input.state.left} r${+e.input.state.right} u${+e.input.state.up} d${+e.input.state.down} j${+e.input.state.jumpHeld}`);
-    const way = pad.up ? 'up' : pad.down ? 'down' : pad.left ? 'left' : pad.right ? 'right' : '';
+    // (off the ground up is the Jump button's alone: the stick pushed up is a jump of its own on the drawn pad, and with the button both would go at once)
+    const way = pad.up && (e.player.climbing || !pad.jump) ? 'up' : pad.down ? 'down' : pad.left ? 'left' : pad.right ? 'right' : '';
     if (way !== B.way) {
       if (!way) { window.__finger('touchEnd', 0, 0, 1); B.on = false; }
       else { if (!B.on) { window.__finger('touchStart', Math.round(B.x), Math.round(B.y), 1); B.on = true; } const [dx, dy] = V[way]; window.__finger('touchMove', Math.round(B.x + dx), Math.round(B.y + dy), 1); }
@@ -142,7 +143,7 @@ const shoot = async ([name, width, height]) => {
     const now = `${q.x} ${q.y} ${q.phase}`;
     if (now !== was || q.phase) { was = now; still = Date.now(); }
     if ((q.lump >= 0 && Date.now() - last > 250) || q.beat !== beat || Date.now() - last > 4000) { beat = q.beat; last = Date.now(); stills.push({ t: last - t0, n: beat, b: (await page.screenshot({ type: 'jpeg', quality: 80 })).toString('base64') }); }
-    if (q.out || q.over || q.cry || Date.now() - still > 40000 || Date.now() - t0 > 560000) break;
+    if (q.out || q.over || q.cry || Date.now() - still > 40000 || Date.now() - t0 > cap) break;
     await page.waitForTimeout(100);
   }
   await page.waitForTimeout(700);

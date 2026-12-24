@@ -109,7 +109,7 @@ export function hand74(r: Seen74, set: Setting, who: Who74, seed = 1): { pad(): 
     return pad;
   };
   /** AT THE BOTTOM (after ENG-STEPFOOT's twoBodiesHand.ts): both home, on to the low palm, from there to the other, up on to the vine, and out along the edge; every step of it a double jump */
-  let air = 0;
+  let air = 0, hopped = -99;
   const up = (): Pad => {
     const pair = two!.pair, walk = (x: number, near = 6): Pad => (Math.abs(x - r.p.x) < near ? {} : x > r.p.x ? { right: true } : { left: true });
     if (r.p.climbing) return { up: true };
@@ -118,14 +118,17 @@ export function hand74(r: Seen74, set: Setting, who: Who74, seed = 1): { pad(): 
     air = r.p.grounded ? 0 : air + 1;
     const again = air === 11 ? { press: true } : {};
     if (!r.p.grounded) return wait < 0 ? { ...walk(palms[-wait - 1].x + palms[-wait - 1].width / 2, 12), jump: true, ...again } : { up: true, jump: true, ...again };
-    const hop = (k: number): Pad => { const q = palms[k], c = q.x + q.width / 2, d = c - r.p.x; wait = -k - 1; return { ...(d > 0 ? { right: true } : { left: true }), press: true, jump: true }; };
+    const hop = (k: number): Pad => { const q = palms[k], c = q.x + q.width / 2, d = c - r.p.x; wait = -k - 1; hopped = n; return { ...(d > 0 ? { right: true } : { left: true }), press: true, jump: true }; };
+    // (a real touch comes a step or two after he meant it: until then he stands, and still goes for that palm)
+    if (wait < 0 && n - hopped < 5) return { ...walk(palms[-wait - 1].x + palms[-wait - 1].width / 2, 12), jump: true };
+    if (wait > 0 && n - hopped < 5) return { up: true, jump: true };
     if (wait < 0) wait = 0;
     if (pair.phase !== 'holds') return walk(B.x);
     if (at < 0) { const c = palms[0].x + palms[0].width / 2; if (!pair.held(0)) return {}; return Math.abs(c - r.p.x) > 100 ? walk(c) : hop(0); }
     if (at ? pair.vine < 1 : !pair.held(1)) { wait = 0; return {}; }
     if (wait++ < after) return {};
     if (!at) return hop(1);
-    wait = 1; return { up: true, press: true, jump: true };
+    wait = 1; hopped = n; return { up: true, press: true, jump: true };
   };
   const pad = (): Pad => {
     n++;
