@@ -73,11 +73,11 @@ test('THE FORGOTTEN FRIEND: with too few at the door for six seconds the nearest
     const go = () => { Object.assign(p, { x: P.x0 - 140, y: P.floor, vx: 0, vy: 0, grounded: true }); q.wait(() => false, 1); q.to(h.row.door - 30, undefined, 5); };
     go(); q.wait(() => false, 5); assert.ok(slept.every((i) => M.men[i].phase === 'asleep'), 'not at once'); fell(q, P.x0 - 140); q.wait(() => false, 0.5); assert.ok(slept.every((i) => M.men[i].phase === 'asleep') && M === q.k.men, 'put back: it begins again');
     go(); let t = 0; const seen = new Set<number>(); const H = q.k.halls[n]; while (!H.open && t < 20) { q.frame(); t += 1 / 30; slept.forEach((i) => { const m = M.men[i]; if (m.phase === 'awake' && !seen.has(i)) { seen.add(i); assert.ok((m.yawn ?? 0) > 1 && m.x < p.x, `he yawns: ${s} door ${n + 1} forgot ${slept}, ${i}: ${m.yawn} ${m.x.toFixed(0)} ${p.x.toFixed(0)}`); } assert.notEqual(m.phase, 'moss'); }); }
-    assert.ok(H.open && t < 6 + M.breath + SENTRY.eyes + 4.4, `${s}, door ${n + 1}, forgot ${slept}: ${t.toFixed(1)} s`);
+    assert.ok(H.open && t > 5.9 + M.breath && t < 6 + M.breath + SENTRY.eyes + 4.4, `${s}, door ${n + 1}, forgot ${slept}: ${t.toFixed(1)} s`);
     slept.forEach((i) => assert.ok(had(`sentry:late:f${i}`) && !had(`sentry:awake:f${i}`) && !had(`sentry:thanked:f${i}`) && M.men[i].late === undefined, `${i}`)); assert.equal(did(q, 'late'), slept.length); assert.equal(did(q, 'petal'), n + 1 - slept.length, 'no petal from him');
   }, true);
   // (he turns round again and again and never stands there for long: it counts together; and nobody past the door wakes for it)
-  onAlong('normal', () => { const q = goer(undefined, []), P = q.k.halls[0].row.plate; q.wait(() => q.r.p.grounded, 1); let n = 0; while (!q.k.halls[0].open && n++ < 14) { q.to(P.x1 - 10, undefined, 4); q.wait(() => false, 1.5); q.to(P.x0 - 160, undefined, 4); } assert.ok(did(q, 'late') === 1 && n < 12, `${n}`); assert.ok(q.k.men.men.slice(1).every((m) => m.phase === 'asleep')); }, true);
+  onAlong('normal', () => { const q = goer(undefined, []), P = q.k.halls[0].row.plate; q.k.men.men[1].x = 420; q.wait(() => q.r.p.grounded, 1); let n = 0; while (!q.k.halls[0].open && n++ < 14) { q.to(P.x1 - 10, undefined, 4); q.wait(() => false, 1.5); q.to(P.x0 - 160, undefined, 4); } assert.ok(did(q, 'late') === 1 && n < 12, `${n}`); assert.ok(q.k.men.men.slice(1).every((m) => m.phase === 'asleep')); }, true);
 });
 
 test('HIS FACE is what his line points at: only the late one\'s, awake, on his way and in the picture', () => {
@@ -90,7 +90,7 @@ test('HIS FACE is what his line points at: only the late one\'s, awake, on his w
 
 test('A KNOCK IS FOR WHO SLEEPS: the friend right behind him does not take it, whichever way round he stands; with nobody asleep in reach it goes to whoever is there; a sleeper a step too far stirs, friend or no friend', () => {
   const s = new Sentries([{ x: 100, floor: 800, comes: true, awake: true }, { x: 150, floor: 800, comes: true }, { x: 60, floor: 800, dust: 2 }], false); assert.equal(s.near(105, 800, 1), 1); assert.equal(s.near(95, 800, 1), 1); assert.equal(s.near(105, 800, -1), 2); s.men[1].phase = 'awake'; assert.equal(s.near(105, 800, 1), 0);
-  onAlong('normal', () => { const q = goer(), M = q.k.men.men; q.wait(() => q.r.p.grounded, 1); Object.assign(M[ONE], { phase: 'awake', eyes: 1 }); const x = M[DUSTY].x; q.to(x - 130); q.wait(() => false, 1.5); q.frame({ right: true }); q.frame({ punch: true }); q.frame(); assert.ok(did(q, 'stirs') === 1 && did(q, 'knock') === 0); q.to(x - 45); q.wait(() => false, 1.5); assert.ok(Math.abs(M[ONE].x - q.r.p.x) < 45, 'his friend is right behind him'); q.frame({ right: true }); q.frame({ punch: true }); q.frame(); assert.equal(q.k.log.filter((e) => e.what === 'knock').at(-1)?.who, DUSTY); });
+  onAlong('normal', () => { const q = goer(), M = q.k.men.men; q.wait(() => q.r.p.grounded, 1); Object.assign(M[ONE], { phase: 'awake', eyes: 1 }); const x = M[DUSTY].x; q.to(x - 130); q.wait(() => false, 1.5); M[ONE].x = q.r.p.x + 40; q.frame({ right: true }); q.frame({ punch: true }); q.frame(); assert.ok(did(q, 'stirs') === 1 && did(q, 'knock') === 0); q.to(x - 45); q.wait(() => false, 1.5); assert.ok(Math.abs(M[ONE].x - q.r.p.x) < 45, 'his friend is right behind him'); q.frame({ right: true }); q.frame({ punch: true }); q.frame(); assert.equal(q.k.log.filter((e) => e.what === 'knock').at(-1)?.who, DUSTY); });
 });
 
 test('PUT BACK PAST A DOOR he only flew through, it stands open behind him: it is never shut on him', () => {
