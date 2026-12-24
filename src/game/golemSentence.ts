@@ -1,6 +1,6 @@
 /**
  * golemSentence — LET HIM FINISH (7-10, the Golem's third ring; the idea SCOUT-W7's, the rule, its stairs and its numbers DIRECT-54's: qa-reports/DIRECT-710/round3; one, two, three: DIRECT-65).
- * He has never finished a sentence in his life, because nobody ever waited. Pokey knocks on the places that are lit, and nothing comes of it. He takes the thumb off, and after one breath the
+ * He has never finished a sentence in his life, because nobody ever waited. Pokey knocks on all the places that are lit, in his own time, and nothing comes of it. He takes the thumb off, and after one breath the
  * giant does all of it, in order, by the road Pokey took. First one place, then two, then all three. So: not on your own road, and don't move while he speaks. Moving loses him his place and
  * nothing that was laid; in the way of his walk the sentence is lost; where a knock lands a heart goes (Easy: none). Pure of drawing and of the engine. `x` from the room's left, `up` from its floor.
  */
@@ -96,6 +96,9 @@ export class GolemSentence {
   constructor(readonly easy: boolean) {}
   get done() { return this.set >= SAID.sets.length; }
   get asks(): readonly number[] { return SAID.sets[this.set] ?? []; }
+  /** HE WAITS TILL ALL OF IT IS LAID: as many knocks as places are lit. He took the first one for the whole sentence as soon as Pokey had stood for a breath, so whoever thinks 2.5 s between two
+   *  knocks never got past the second (ENG-BOTS2, 0 of 12 on both settings; the lead, 12-24) */
+  get laid() { return this.knocks.length > 0 && this.knocks.length >= this.asks.length; }
   /** the place he can knock on from here, or -1 */
   at(x: number, up: number) { return up < 40 && x < 98 ? 0 : up < 40 && x > 342 ? 2 : up > 240 && x > 140 && x < 300 ? 1 : -1; }
 
@@ -114,7 +117,7 @@ export class GolemSentence {
     else {
       if (this.mode === 'back' && (this.back -= dt) <= 0) this.mode = 'ear';
       if (him.calm && this.mode === 'ear') this.still += dt; else if (!him.calm) this.still = 0;
-      if (this.still >= SAID.breath && this.knocks.length && this.mode === 'ear' && this.itch <= 0) { this.plan = this.plans(); this.mode = 'says'; this.bad = null; this.lit = [false, false, false]; this.tries[this.set]++; out.push({ what: 'speaks' }); }
+      if (this.still >= SAID.breath && this.laid && this.mode === 'ear' && this.itch <= 0) { this.plan = this.plans(); this.mode = 'says'; this.bad = null; this.lit = [false, false, false]; this.tries[this.set]++; out.push({ what: 'speaks' }); }
     }
     return out;
   }
@@ -239,6 +242,8 @@ export class GolemSentence {
   eyes(him: { x: number; up: number }): { x: number; on: boolean } | null {
     const n = this.knocks.length, E = SAID.eyes;
     if (this.mode !== 'ear' || this.still < E.from || !n) return null;
+    // (one is missing yet: he looks over to it, and waits)
+    if (!this.laid) return { x: SAID.places[this.asks.find((q) => !this.knocks.some((k) => k.q === q))!][0], on: false };
     const P = this.road.slice(0, this.knocks[n - 1].i + 1), near = (a: number, b: number, q: readonly [number, number]) => Math.abs(a - him.x) < q[0] && Math.abs(b - him.up) < q[1];
     let k = P.findIndex(([a, b], i) => i >= (P.length > 1 ? 1 : 0) && near(a, b, SAID.walk));
     const hit = this.knocks.find((q) => near(q.x, q.up, SAID.hit));

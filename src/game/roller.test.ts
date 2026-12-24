@@ -8,7 +8,7 @@ import { CATCH_ROOMS, catchToyLayout, LEAN_ROW as T, leanToyLayout, roomX } from
 import { CATCH, EDGE, LEAN, lies, lookNow, NAP, napNow, napTime, NOSE, noseNow, STIR, slopeAt, givesNow, leanBreath, leanFace, newRollerRun, rollerFaults, rollerLook, runView, SHORT, type RollerRow } from './roller.ts';
 import { breathNow } from './faceStone.ts';
 import { chairToy } from './direct/chairsToy.ts';
-import { HAND_77, HEAVY_ROOMS } from './direct/heavyHarness.ts';
+import { HAND_77, HEAVY_ROOMS } from './direct/level77.ts';
 import { BIG_ROOM, BRINK_ROOMS, BRINK_TOY, brinkRooms, RUN_ROOM, SLOPE_ROOM as SLOPE, STACK_ROOM as STACK } from './direct/brinkHarness.ts';
 import type { BrinkRoom } from './direct/brinkLay.ts';
 import { ARMS_77, ROOMS_77 } from './direct/rooms77.ts';

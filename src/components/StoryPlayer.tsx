@@ -6,6 +6,7 @@ import { noticed } from '../game/storyNotice.ts';
 import { loadFinds } from '../game/finds.ts';
 import { loadBadgeStore } from '../game/badgeStore.ts';
 import { withWorldPlate } from '../game/plateData.ts';
+import { warmGiant } from '../game/storyGiant.ts';
 import { drawStoryScene, preloadSceneCards, preloadScenePhotos, preloadScenePlates, releaseStoryArt, SCENE_H, warmStoryCast } from '../game/storyArt.ts';
 import { sound } from '../game/audio.ts';
 import { buzz } from '../game/haptics.ts';
@@ -108,6 +109,8 @@ export const StoryPlayer: React.FC<StoryPlayerProps> = ({ panels: script, onFini
     const side = typeof window !== 'undefined' && window.innerWidth / Math.max(1, window.innerHeight) >= 1.3;
     preloadScenePlates(ahead.slice(1).map((p) => withWorldPlate(p.scene, side).plate));
     preloadSceneCards(ahead.slice(1).map((p) => p.scene.card));
+    // (the Golem as he sits in 7-10: with his level gone, a scene watched again from the satchel has to ask for him)
+    if (panels.some((p) => p.scene.actors.some((a) => a.kind === 'giant'))) warmGiant();
   }, [panels, idx]);
   // the cast's paintings load as the story opens, and a closed story lets its pictures go
   useEffect(() => {
