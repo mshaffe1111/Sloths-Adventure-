@@ -39,11 +39,11 @@ for (const style of arg('style', 'screen,pad,default').split(',')) for (const [n
   const t0 = Date.now();
   await page.evaluate(async ([s, slow, lead, until, logs]) => {
     const { pilot } = await import('/tools/engine/d75pilot.mjs'), { MARKS_75 } = await import('/src/game/direct/hall75Harness.ts');
-    const e = window.__engine(), p = e.player, k = e.pieces.find((q) => q.kind === 'sentry'), M = MARKS_75[s], go = pilot(M, { looks: 4, sloppy: slow / 1000 }), F = { d: 0, held: false, t: 0, falls: [], jumps: 0, hp: p.hp, done: false, log: [] }; window.__f = F; window.__marks = M;
+    const e = window.__engine(), p = e.player, k = e.pieces.find((q) => q.kind === 'sentry'), M = MARKS_75[s], go = pilot(M, { looks: 4, sloppy: slow / 1000 }), F = { d: 0, held: false, t: 0, falls: [], jumps: 0, hp: p.hp, done: false, log: [], at: [] }; window.__f = F; window.__marks = M;
     const priced = e.pricedFall?.bind(e); if (priced) e.pricedFall = (...a) => { F.log.push('  FALLS'); F.falls.push(`${F.t.toFixed(0)}s x${Math.round(p.x)}`); return priced(...a); };
     const was = e.update.bind(e);
     e.update = (dt) => {
-      const j0 = p.vy, m0 = k.log.length; was(dt); if (F.done) return; F.t += dt; F.src = e.input.source; const say = (what) => logs && F.log.push(`${F.t.toFixed(2)} ${what} x${Math.round(p.x)} up${Math.round(1000 - p.y)} vx${Math.round(p.vx)}`);
+      const j0 = p.vy, m0 = k.log.length; was(dt); if (F.done) return; F.t += dt; F.src = e.input.source; while (F.at.length < M.beats.length && p.x >= M.beats[F.at.length].x0) F.at.push(+F.t.toFixed(1)); const say = (what) => logs && F.log.push(`${F.t.toFixed(2)} ${what} x${Math.round(p.x)} up${Math.round(1000 - p.y)} vx${Math.round(p.vx)}`);
       if (p.vy < j0 - 150) say('  HE JUMPS'); for (const q of k.log.slice(m0)) say(`  ${q.what}#${q.who}`);
       const w = { x: p.x + p.vx * lead, y: p.y, vy: p.vy + (p.grounded ? 0 : 1400 * lead), g: p.grounded && !(F.wait > 0), heavy: !!k.halls?.length || !!k.hall, doors: k.halls ?? (k.hall ? [k.hall] : []), men: k.men.men.map((m) => ({ x: m.x, id: m.row.id, dust: m.row.dust, comes: !!m.row.comes, phase: m.phase, moss: m.moss, given: m.given })) };
       // (a flick takes about a tenth of a second to reach him: he aims so far ahead, and does not flick twice for one jump)
@@ -52,7 +52,7 @@ for (const style of arg('style', 'screen,pad,default').split(',')) for (const [n
       if (pad.press) { if (p.grounded) F.wait = 5; F.held = true; F.jumps++; say('flick'); void window.__thumb('jump'); } else if (F.held && !pad.jump) { F.held = false; void window.__thumb('lift'); }
       if (pad.punch) { say('knock'); void window.__thumb('knock'); }
       const out = p.x > M.exit.x - 60 && p.y < 760, lost = p.hp <= 0 || e.stageDone === 'lost';
-      if (out || lost || F.t > until) { F.done = true; void window.__thumb('lean', 0); void window.__thumb('lift'); void window.__thumb('end', { out, t: F.t, x: Math.round(p.x), up: Math.round(1000 - p.y), hp: p.hp, falls: F.falls, jumps: F.jumps, src: F.src, bye: k.log.some((q) => q.what === 'goodbye'), thanked: k.log.filter((q) => q.what === 'thanked').length, phases: k.men.men.map((m) => m.phase) }); }
+      if (out || lost || F.t > until) { F.done = true; void window.__thumb('lean', 0); void window.__thumb('lift'); void window.__thumb('end', { out, t: F.t, x: Math.round(p.x), up: Math.round(1000 - p.y), hp: p.hp, falls: F.falls, jumps: F.jumps, at: F.at, src: F.src, bye: k.log.some((q) => q.what === 'goodbye'), thanked: k.log.filter((q) => q.what === 'thanked').length, phases: k.men.men.map((m) => m.phase) }); }
     };
   }, [set, late, Number(arg('lead', '0.08')), Number(arg('until', '300')), process.argv.includes('--log')]);
   // stills by the clock, every 6 s
@@ -60,7 +60,7 @@ for (const style of arg('style', 'screen,pad,default').split(',')) for (const [n
   const r = await Promise.race([over, sleep(420000).then(() => null)]); clearInterval(eye); const real = (Date.now() - t0) / 1000;
   const q = r ?? await page.evaluate(() => { const e = window.__engine(); return { stuck: true, t: window.__f.t, x: Math.round(e.player.x), up: Math.round(1000 - e.player.y), hp: e.player.hp, falls: window.__f.falls, src: window.__f.src }; });
   if (!q.out || !q.bye) bad++;
-  console.log(`${style} (${pads ? 'Jump button on the glass' : 'no buttons, flicks'}, engine reads "${q.src}") ${name} ${set}: ${q.out ? 'OUT' : 'NOT OUT at x ' + q.x + ' up ' + q.up} ${q.t.toFixed(1)} s of play in ${real.toFixed(1)} s, hearts ${q.hp}, falls ${q.falls.length} ${q.falls.join(', ')}, jumps ${q.jumps}, goodbye ${q.bye ? 'yes' : 'NO'}, ${(q.phases ?? []).join(' ')}`);
+  console.log(`${style} (${pads ? 'Jump button on the glass' : 'no buttons, flicks'}, engine reads "${q.src}") ${name} ${set}: ${q.out ? 'OUT' : 'NOT OUT at x ' + q.x + ' up ' + q.up} ${q.t.toFixed(1)} s of play in ${real.toFixed(1)} s, hearts ${q.hp}, falls ${q.falls.length} ${q.falls.join(', ')}, jumps ${q.jumps}, goodbye ${q.bye ? 'yes' : 'NO'}, ${(q.phases ?? []).filter((z) => z === 'awake').length} awake, beats begin ${(q.at ?? []).join(' ')}`);
   if (process.argv.includes('--log')) console.log((await page.evaluate(() => window.__f.log)).join('\n'));
   await line; await ctx.close();
 }
