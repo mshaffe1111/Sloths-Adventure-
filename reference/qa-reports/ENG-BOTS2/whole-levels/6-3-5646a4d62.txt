@@ -1,0 +1,51 @@
+6-3 WHOLE, as it lies in the join t-eng-w6a 5646a4d62ec752a88afcf31e423b0ab601200b4e, written 8:33 PM ET. --input touch.
+ONE WHO KNOWS IT, Normal, tries a run, sure / ordinary / child: 0.35 / 0.75 / 1.95 = leaps 0 / 0.26 / 1.7 (a few of them strolls, at x 23,394) + the backs and the otter 0.35 / 0.5 / 0.23 (late bots, 40 plays each).
+OF THE BOTS' PART 0.25 (sure, x 21,400 to 21,600) and 0.3 (ordinary, x 16,980) sit where I traced the bot gliding past a back that was up (on 1625f809a, the same floors): its own fault, most likely not a person's. Without them 0.1 / 0.45 / 1.95.
+It was 0.5 / 0.7 / 2.4 on 9257647ad.
+EASY, ordinary / child: 0.04 / 0.36 (leaps 0.04 / 0.07, bots 0 / 0.29, 24 plays each; the sure hand's leaps 0, its bot not run).
+NO PLACE where the sure hand misses a leap. The herd's times (a back holds 4 s, says so 1 s before, the next is up a second before the last goes) leave more than a frame; worked out, not swept.
+NOT READ BY THE HAND: hops between backs that move, the three roots he hangs from, climbs.
+
+normal x 9682-10207 y 1570 (2) | sure   0.0 (0/0) | ordinary   6.3 (19/0) | child  37.3 (112/0)  {'leap 2': 112}
+normal x 10207-10428 y 1497 (1) | sure   0.0 (0/0) | ordinary   0.0 (0/0) | child   0.0 (0/0)  {}
+normal x 11522-11983 y 1580 (2) | sure   0.0 (0/0) | ordinary   6.3 (19/0) | child  35.7 (107/0)  {'leap 2': 107}
+normal x 11983-12263 y 1497 (1) | sure   0.0 (0/0) | ordinary   7.7 (23/0) | child  33.0 (99/0)  {'leap 1': 99}
+normal x 12263-12478 y 1420 (1) | sure   0.0 (0/0) | ordinary   0.0 (0/0) | child   0.0 (0/0)  {}
+normal x 870-1682 y 1538 (2) | sure   0.0 (0/0) | ordinary   0.0 (0/0) | child   0.0 (0/0)  {}
+normal x 3544-3942 y 1440 (2) | sure   0.0 (0/0) | ordinary   0.0 (0/0) | child   0.0 (0/0)  {}
+normal x 4122-4377 y 1536 (2) | sure   0.0 (0/0) | ordinary   0.0 (0/0) | child   0.0 (0/0)  {}
+normal x 14684-15516 y 1534 (4) | sure   0.0 (0/0) | ordinary   0.0 (0/0) | child   0.0 (0/0)  {}
+normal x 16036-16384 y 1360 (2) | sure   0.0 (0/0) | ordinary   0.0 (0/0) | child   0.0 (0/0)  {}
+normal x 23394-23574 y 1126 (1) | sure   0.0 (0/0) | ordinary   3.7 (0/11) | child   6.7 (0/20)  {'leap 1': 20}
+easy x 9350-9831 y 1570 (2) | sure   0.0 (0/0) | ordinary   0.0 (0/0) | child   0.0 (0/0)  {}
+easy x 9831-10034 y 1497 (1) | sure   0.0 (0/0) | ordinary   0.0 (0/0) | child   0.0 (0/0)  {}
+easy x 11088-11515 y 1580 (2) | sure   0.0 (0/0) | ordinary   0.0 (0/0) | child   0.0 (0/0)  {}
+easy x 11515-11768 y 1497 (1) | sure   0.0 (0/0) | ordinary   0.0 (0/0) | child   0.0 (0/0)  {}
+easy x 11768-11961 y 1420 (1) | sure   0.0 (0/0) | ordinary   0.0 (0/0) | child   0.0 (0/0)  {}
+easy x 870-1655 y 1538 (2) | sure   0.0 (0/0) | ordinary   0.0 (0/0) | child   0.0 (0/0)  {}
+easy x 3452-3789 y 1440 (2) | sure   0.0 (0/0) | ordinary   0.0 (0/0) | child   0.0 (0/0)  {}
+easy x 3969-4224 y 1536 (1) | sure   0.0 (0/0) | ordinary   0.0 (0/0) | child   0.0 (0/0)  {}
+easy x 14113-14904 y 1534 (4) | sure   0.0 (0/0) | ordinary   0.0 (0/0) | child   0.0 (0/0)  {}
+easy x 15423-15630 y 1360 (1) | sure   0.0 (0/0) | ordinary   0.0 (0/0) | child   0.0 (0/0)  {}
+easy x 21583-21763 y 1126 (1) | sure   0.0 (0/0) | ordinary   3.7 (0/11) | child   6.7 (0/20)  {'leap 1': 20}
+{'normal sure': 0.0, 'normal ordinary': 0.26, 'normal child': 1.71, 'easy sure': 0.0, 'easy ordinary': 0.04, 'easy child': 0.07}
+
+63d-eye {'expert': 40, 'adult': 40, 'child': 40} tries {'expert': 0.35, 'adult': 0.5, 'child': 0.23} warnings {'expert': 45.1, 'adult': 46.6, 'child': 47.1} put past {'expert': 0, 'adult': 0, 'child': 1}
+   (5000, 'PUT PAST: the bot could not do it') [0.0, 0.0, 0.03]
+   (9500, 'soft fall, set back') [0.03, 0.03, 0.05]
+   (11000, 'a storey lost, climbed again (jumped)') [0.03, 0.0, 0.0]
+   (12000, 'soft fall, set back') [0.03, 0.0, 0.0]
+   (15000, 'soft fall, set back') [0.03, 0.03, 0.0]
+   (16500, 'soft fall, set back') [0.0, 0.0, 0.07]
+   (17000, 'soft fall, set back') [0.0, 0.3, 0.0]
+   (20000, 'soft fall, set back') [0.0, 0.1, 0.0]
+   (21500, 'soft fall, set back') [0.25, 0.0, 0.05]
+   (22500, 'soft fall, set back') [0.0, 0.03, 0.03]
+   (23000, 'soft fall, set back') [0.0, 0.03, 0.0]
+63d-eyeE {'adult': 24, 'child': 24} tries {'adult': 0.0, 'child': 0.29} warnings {'adult': 46.1, 'child': 45.1} put past {'adult': 0, 'child': 0}
+   (10500, 'a storey lost, climbed again (jumped)') [0.0, 0.04]
+   (11500, 'soft fall, set back') [0.0, 0.04]
+   (14500, 'soft fall, set back') [0.0, 0.04]
+   (15000, 'soft fall, set back') [0.0, 0.04]
+   (19000, 'soft fall, set back') [0.0, 0.08]
+   (21000, 'soft fall, set back') [0.0, 0.04]

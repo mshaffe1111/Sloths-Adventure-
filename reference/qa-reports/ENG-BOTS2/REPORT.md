@@ -1,4 +1,4 @@
-# ENG-BOTS2, 12-23: WORLD 6 IN ONE LOOK, Normal, tries one run costs a player who KNOWS the level (last change 8:17 PM ET)
+# ENG-BOTS2, 12-23: WORLD 6 IN ONE LOOK, Normal, tries one run costs a player who KNOWS the level (last change 8:33 PM ET)
 
 What it costs him to learn a new rule the first time comes on top; no tool here knows that. sure / ordinary / child. Tables: `whole-levels/`. READ AS ROUGH: every habit of the hand is a guess.
 
@@ -6,7 +6,7 @@ What it costs him to learn a new rule the first time comes on top; no tool here 
 |---|---|---|---|---|---|
 | 6-1 | b279d1588 | 0.9 / 0.65 / 1.8 (2.8 / 2.2 / 2.3 more for one who never looks at a ring) | all but 0.4 of the child's | 1, 3: stays as it is (the lead) | the crux's otters, x 24,266 and 24,443: 0.55 / 0.2 / 0.25 tries |
 | 6-2 | fb3dcacf5 | 0.4 / 0.5 / 1.7 (more for one who misreads the wet roots: not measured, 4 at the worst) | all | child 2 | the wet roots of beat 8: 0.07 / 0 / 0.5 tries |
-| 6-3 | 9257647ad | 0.5 / 0.7 / 2.4 | 0.5 / 0.65 / 2.0 | 1 to 1.5, 3.5 | beat 5's three leaps, each 0 / 6 / 35 |
+| 6-3 | 5646a4d62 (the join) | 0.35 / 0.75 / 1.95 (0.25 and 0.3 of the first two are the bot gliding past a back) | nearly all | 1 to 1.5, 3.5: UNDER, both | the leaps at x 9,914, 11,690 and 11,983: 0 / 6 to 8 / 33 to 37 |
 | 6-4 | 244f45765 | 0 / 0.4 / 3.5 (0.3 / 0 / 1.4 more for one who never looks at a piranha's rings) | 0 / 0.4 / 3.1 | 1, 3.5 | the two leaps past a piranha, x 13,421 and 14,136: 0 / 5 / 39 and 0 / 6 / 35 |
 | 6-5 | a4cb19588 | 0.2 / 0.35 / 2.6 | all | 1, 2 to 3 | ONE BREATH, x 13,085: 0 / 0 / 0.95 tries |
 | 6-6 | e7cfd4dcd | 0.9 / 0.6 / 2.4 | nearly all | 1, 2 to 3 | the circle that goes with him: 0.35 / 0.5 / 1.4 tries |
