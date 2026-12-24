@@ -2,7 +2,7 @@
 import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { MARKS_74, STOREYS_74, level74Layout } from './direct/level74.ts';
+import { MARKS_74, SECOND_74, STOREYS_74, level74Layout } from './direct/level74.ts';
 import { climb74, headOf, open74, ride74 } from '../../tools/difficulty/level74Hand.ts';
 
 const BOTH = ['normal', 'easy'] as const;
@@ -13,8 +13,8 @@ test('eighteen floors: no floor without a question (a bar on it, or the next one
   STOREYS_74.forEach((q, k) => {
     if (q.land || k === STOREYS_74.length - 1) return;
     const next = STOREYS_74[k + 1];
-    // (7 to 9 ask in another way: there the second head wakes, and runs on ahead)
-    assert.ok(q.bar || next.land || next.way !== q.way || (k >= 6 && k <= 8), `floor ${k + 1}`);
+    // (the meeting and the two after it ask in another way: there the second head wakes, and runs on ahead)
+    assert.ok(q.bar || next.land || next.way !== q.way || (k >= SECOND_74.k - 1 && k <= SECOND_74.k + 2), `floor ${k + 1}`);
     if (k < 3) assert.equal(q.bar, undefined);
   });
 });
