@@ -18,9 +18,9 @@ export const WOOD = {
   /** a little one: how fast it runs, climbs and slides down (px/s), how high a step it climbs (px: no branch), and side by side so far apart */
   kid: { run: 215, climb: 200, slide: 420, step: 62, gap: 28 },
   /** a moth: it lifts its feelers this long (s), flies so fast (px/s) but never quicker than this (s), looks this long (Easy shorter); its reach to each side, up and down (px) */
-  moth: { feelers: 0.45, fly: 520, least: 0.85, looks: 2.2, easy: 1.7, reach: 86, tall: 70, carry: 400 },
+  moth: { feelers: 0.45, fly: 520, least: 0.85, looks: 2.2, easy: 1.7, reach: 86, tall: 70, carry: 400, beside: 74 },
   /** the next word no sooner than this (s), and how long it stands in the air */
-  word: { again: 0.3, stands: 1.5, /** called so near over a hollow, they gather in it (px); and who is so far off (times the hearing) has heard something, and asks */ hollow: 70, hm: 2.4, /** and who is on its feet already hears him this much further: nobody is lost for being the slowest */ running: 1.6 },
+  word: { again: 0.3, stands: 1.25, /** called so near over a hollow, they gather in it (px); and who is so far off (times the hearing) has heard something, and asks */ hollow: 70, hm: 2.4, /** and who is on its feet already hears him this much further: nobody is lost for being the slowest */ running: 1.6 },
 } as const;
 /** what she says goes with what he has just done: over something with a second hop, down off something, or nothing at all (W8-PITCH-2, 12-24) */
 export const MUMBLES = { hop: ['...mind the gap...', '...left. No. Left...', '...two hops, Pokey...'], drop: ['...next branch...', '...that one\u2019s a leaf...', '...hold on tight...'], dream: ['...next branch...'] } as const;
@@ -82,7 +82,7 @@ export class Wood {
     this.words.push({ x, y, t: 0, dot, far, text: dot ? MUMBLES[why][this.uttered[why]++ % MUMBLES[why].length] : 'Come!' });
     const nest = this.row.hollows?.find((h) => Math.abs(h - x) < WOOD.word.hollow) ?? x; // (they gather in the hollow, if there is one right there)
     let i = 0; for (const k of [...this.kids].sort((a, b) => Math.abs(a.x - x) - Math.abs(b.x - x))) if ((k.mode === 'sits' ? hears(k) : k.mode === 'comes' && Math.hypot(k.x - x, k.y - y) < far * WOOD.word.running)) { k.mode = 'comes'; k.t = 0; const B = this.row.bloom, over = this.hang && !dot && B; k.to = over ? (k.x < B.x ? B.hole[1] + 46 + WOOD.kid.gap * (this.kids.length - i++) : k.x) : nest + (k.x < nest ? -1 : 1) * WOOD.kid.gap * (i % 2 ? -1 : 1) * (1 + (i++ >> 1)); k.hm = 0; } /* (beside him, never behind him: on the side it came from, the next on the other) */ else if ((k.mode === 'sits') && Math.hypot(k.x - x, k.y - y) < far * WOOD.word.hm) k.hm = 1.3;
-    this.moths.forEach((m, j) => { if (m.at === 'carries' || !hears(m)) return; const top = this.hang && this.row.bloom ? this.row.bloom.y - 6 : y; /* (on the bloom itself, over his head) */ m.to = [x, top]; if (m.at === 'flies' || m.at === 'back') this.send(m, x, top, 'flies'); else { m.at = 'feelers'; m.t = 0; } out.push({ what: 'feelers', who: j, x: m.x, y: m.y }); });
+    let sat = 0; [...this.moths.entries()].sort((a, b) => Math.abs(a[1].x - x) - Math.abs(b[1].x - x)).forEach(([j, m]) => { if (m.at === 'carries' || !hears(m)) return; /* (one of them right there; the next beside it, on the side it comes from) */ const beside = sat++ * WOOD.moth.beside * (m.x < x ? -1 : 1), top = this.hang && this.row.bloom ? this.row.bloom.y - 6 : y; /* (on the bloom itself, over his head) */ m.to = [x + beside, top - (this.hang ? Math.abs(beside) / 2 : 0)]; if (m.at === 'flies' || m.at === 'back') this.send(m, m.to[0], m.to[1], 'flies'); else { m.at = 'feelers'; m.t = 0; } out.push({ what: 'feelers', who: j, x: m.x, y: m.y }); });
     return out;
   }
   private send(m: Moth, x: number, y: number, at: Moth['at'], speed: number = WOOD.moth.fly) { m.from = [m.x, m.y]; m.to = [x, y]; m.long = Math.max(WOOD.moth.least, Math.hypot(x - m.x, y - m.y) / speed); m.t = 0; m.at = at; m.face = x < m.x ? -1 : 1; }

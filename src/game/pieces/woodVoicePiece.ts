@@ -65,7 +65,7 @@ export class WoodVoicePiece implements StagePiece {
       for (const w of W.words) {
         const far = w.far, u = w.t / WOOD.word.stands; ctx.strokeStyle = w.dot ? '#57b9c9' : C.word; for (const lag of [0, 0.1, 0.2]) { const r = (w.t - lag) * (w.dot ? 1500 : 900); if (r > 0 && r < far) { ctx.globalAlpha = 0.95 * (1 - (r / far) ** 2); ctx.lineWidth = w.dot ? 7 : 4; ctx.beginPath(); ctx.arc(w.x, w.y - 40, r, 0, 7); ctx.stroke(); } }
         // (the word comes down on the place where it was said, and lies there: that is where they all go)
-        ctx.globalAlpha = Math.min(1, (1 - u) * 4); this.bubble(ctx, w.text, w.x, w.y - 26 - 100 * Math.max(0, 1 - w.t * 2.2) ** 2, w.dot ? 20 : 17, w.dot ? '#57b9c9' : C.word);
+        ctx.globalAlpha = Math.min(1, (1 - u) * 4); this.bubble(ctx, w.text, w.x, w.y - (w.y > W.row.door.floor ? 26 : 122) /* (over his head; hanging, that is where the flower is) */ - 60 * Math.max(0, 1 - w.t * 2.2) ** 2, w.dot ? 20 : 17, w.dot ? '#57b9c9' : C.word);
       } ctx.globalAlpha = 1;
     } else {
       // (who is out of the picture: a small mark at that edge)
