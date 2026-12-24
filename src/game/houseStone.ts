@@ -125,6 +125,11 @@ export function drawHouse(g: G, h: House, [a, b, u, v]: readonly number[]): bool
   }
   return true;
 }
+/** the head that is out of the picture looks in through a round hole in the stone at its edge (its middle at (0, 0), its nose pointing to the side it is at); `head` draws it, inside the ring */
+export function houseSpy(g: G, side: -1 | 1, head: () => void): boolean {
+  if (!loadHouse()) return false;
+  g.save(); g.scale(side, 1); put(g, 'spy', 0, 0); g.restore(); g.save(); g.beginPath(); g.arc(0, 0, 24, 0, 7); g.clip(); head(); g.restore(); return true;
+}
 /** the biggest box of a view that is solid house for certain: beside, over or under all of its windows, its chute's mouth and its outside that are in the view. null: the picture is not in, or no box worth
  *  a cut (a fifth of the view). The rain was painted in full behind stone, six pictures of it a frame */
 export function houseHides(h: House, v: Box, ready = loadHouse()): Box | null {

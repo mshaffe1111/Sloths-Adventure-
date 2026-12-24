@@ -5,7 +5,7 @@
  */
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import type { WaterCover } from '../protoArt.ts';
-import type { Platform } from '../types.ts';
+import type { Collectible, Platform } from '../types.ts';
 import { drawCheckpointArt } from '../stageArt.ts';
 import { sound } from '../audio.ts';
 import { WORLD_VIEW_H } from '../cameraFollow.ts';
@@ -14,10 +14,10 @@ import { wasThanked } from '../friendThanked.ts';
 import type { Man } from '../sentryMan.ts';
 import { drawSentryMan, sentryLight, warmLights, warmSentries } from '../sentryArt.ts';
 import { atTop, WAYS, crackHolds, harks, newWays, restWays, shutHolds, inWind, showNow, slotLit, spotNear, stepWays, stoneHolds, windOf, windOn, type Him, type WaysEvent, type WaysLaid, type WaysRun } from '../twoWays.ts';
-import { drawHeroSloth } from '../vectorArt.ts';
-import { drawCrack, drawDark, drawEndDoor, drawFloorFace, drawHalo, drawPetal, drawShutter, drawSlot, drawLift, drawSpot, drawStone, drawTower, TOWER_SEES, drawSpray, drawWave, drawWind, painted, pushing } from '../waysArt.ts';
+import { drawCollectible, drawHeroSloth } from '../vectorArt.ts';
+import { drawCrack, drawDark, drawEndDoor, drawFloorFace, drawHalo, drawShutter, drawSlot, drawLift, drawSpot, drawStone, drawTower, TOWER_SEES, drawSpray, drawWave, drawWind, painted, pushing } from '../waysArt.ts';
 import { loadTower } from '../towerStone.ts';
-import { loadWalls, towerSight } from '../towerWalls.ts';
+import { loadWalls, towerBeam, towerSight } from '../towerWalls.ts';
 
 /** the picture opens this wide for the tower, times the usual upright one */
 const WIDE = 1.7;
@@ -48,7 +48,7 @@ export class WaysPiece implements StagePiece {
   /** how far each of them leans to look: down 1, up -1 */
   private readonly leans: number[] = [];
   readonly rows: readonly WaysLaid[];
-  constructor(laid: readonly WaysLaid[], private readonly out: { x: number; y: number }, private readonly petals: ReadonlyArray<{ type: string; x: number; y: number; collected: boolean; own?: true }> = [], private readonly flags: ReadonlyArray<{ x: number; y: number; reached?: boolean }> = []) { const rows = laid.map((r) => (r.asleep === 'unthanked' ? { ...r, asleep: wasThanked() ? undefined : (true as const) } : r)); this.rows = rows; /* (it draws its petals itself, over its dark: never a second one from the engine) */ for (const c of petals) if (rows.some((r) => c.x > r.x0 && c.x < r.x1)) c.own = true; this.runs = rows.map(newWays); this.men = rows.map((r, i) => this.man(r, i)); this.rung = rows.map((r) => r.stones.map(() => NaN)); warmSentries(); loadTower(); loadWalls(); }
+  constructor(laid: readonly WaysLaid[], private readonly out: { x: number; y: number }, private readonly petals: readonly Collectible[] = [], private readonly flags: ReadonlyArray<{ x: number; y: number; reached?: boolean }> = [], private readonly at: { worldIndex: number; miniIndex: number } = { worldIndex: 1, miniIndex: 1 }) { const rows = laid.map((r) => (r.asleep === 'unthanked' ? { ...r, asleep: wasThanked() ? undefined : (true as const) } : r)); this.rows = rows; /* (a petal in the dark is drawn by the tower, over its dark, as the engine draws all the others) */ for (const c of petals) if (rows.some((r) => r.dark && c.x > r.dark.x0 && c.x < r.dark.x1 && c.y > r.dark.y0 && c.y < r.dark.y1)) c.own = true; this.runs = rows.map(newWays); this.men = rows.map((r, i) => this.man(r, i)); this.rung = rows.map((r) => r.stones.map(() => NaN)); warmSentries(); loadTower(); loadWalls(); }
   settle() { warmSentries(); warmLights(); loadTower(); loadWalls(); }
   private man(_r: WaysLaid, i: number): Man { const s = this.runs[i]; return { row: { x: s.x, floor: s.y, flower: true }, x: s.x, y: s.y, face: s.face, phase: 'awake', t: 0, eyes: 1, moss: 0, down: 0, looksDown: false, goes: false, gone: 0, dust: 0, gift: null, given: false, ...REST }; }
   /** the thick wall, from its outer face to its inner one: what they push at from each side */
@@ -150,7 +150,7 @@ export class WaysPiece implements StagePiece {
         if (r.dark) drawDark(ctx, r, r.dark, s, p);
         for (const w of winds) drawSpray(ctx, w, s.t, p, Math.abs(this.bent));
         r.stones.forEach((q, k) => seen(q.y - 24, q.y + WAYS.thick + 24) && drawSlot(ctx, q.x0, q.x1, q.y, q.from, slotLit(s, k, host.easy), s.t));
-        for (const c of this.petals) if (!c.collected && c.x > r.x0 && c.x < r.x1 && seen(c.y - 32, c.y + 32)) drawPetal(ctx, c.x, c.y, s.t);
+        for (const c of this.petals) if (c.own && !c.collected && c.x > r.x0 && c.x < r.x1 && seen(c.y - 32, c.y + 32)) drawCollectible(ctx, c, host.t, this.at.worldIndex, this.at.miniIndex);
         // (a flag that stands in the dark, over it too: under it, it was all but gone. Near him it is in his own light, and he stands before it)
         const d = r.dark; if (d) for (const q of this.flags) if (q.x > d.x0 && q.x < d.x1 && q.y > d.y0 && q.y <= d.y1 && seen(q.y - 130, q.y + 10) && Math.hypot(q.x - p.x, q.y - p.y) > 78) drawCheckpointArt(ctx, q.x, q.y, !!q.reached, host.t);
         // (and the gap the evening comes in by: daylight is not dimmed by the dark)
@@ -164,7 +164,7 @@ export class WaysPiece implements StagePiece {
         drawTower(ctx, r, this.wall(r), host.platforms, r.ends.door ? null : this.out, { x0: v.x - 60, y0, x1: v.x + v.w + 60, y1 }, host.t);
         if (r.ends.door) drawEndDoor(ctx, r.ends.door.x, r.stands.find((q) => q.id === r.ends.stand)!.floor, s.inward, host.t);
         r.changes.forEach((c, k) => { if (c.shut && s.shut[k] > 0 && seen(c.shut.y - 8, c.floor + 8)) drawShutter(ctx, c.shut, c.floor, s.shut[k]); });
-        r.lifts.forEach((l, k) => { const y = s.liftY[k], up = l === inner ? r.stands.find((q) => q.id === l.through.at(-1))!.floor - 150 : y; if (seen(Math.min(up, y - 4), y + 32)) drawLift(ctx, l.x0, l.x1, y, Math.min(y, Math.max(y0, up)), y1); });
+        r.lifts.forEach((l, k) => { const y = s.liftY[k], up = l === inner ? r.stands.find((q) => q.id === l.through.at(-1))!.floor - 150 : y; if (seen(Math.min(up, y - 4), y + 32)) drawLift(ctx, l.x0, l.x1, y, Math.min(y, Math.max(y0, up)), y1); if (painted() && y - up > 2 && up > y0 - 30) towerBeam(ctx, l.x0, up, l.x1 - l.x0); });
         r.cracks.forEach((c, k) => seen(c.y - 6, c.y + 30 + (s.cracks[k].gone ? 230 : 0)) && drawCrack(ctx, c.x0, c.x1, c.y, s.cracks[k].t, s.cracks[k].gone));
         r.treads.forEach((q, k) => seen(q.floor - 10, q.floor + 96) && drawFloorFace(ctx, q.x0 + stirs(s, k), q.x1 + stirs(s, k), q.floor, s.first === k ? 0.42 + 0.22 * Math.sin(s.t * 5) : s.treads[k].eyes, s.treads[k].on, !s.treads[k].done && p.grounded && Math.abs(p.y - q.floor) < 12 && Math.abs(p.x - (q.x0 + q.x1) / 2) < 260, p.x, q.hold ? windOf(r, q) : 0, s.t));
         r.stones.forEach((q, k) => {
@@ -190,4 +190,4 @@ export class WaysPiece implements StagePiece {
     });
   }
 }
-export const WAYS_PIECE: PieceKind = { id: 'ways', start(stage) { return stage.ways?.length ? new WaysPiece(stage.ways, { x: stage.exitTotemX, y: stage.exitTotemY }, stage.collectibles.filter((c) => c.type === 'flower'), stage.checkpoints ?? []) : null; } };
+export const WAYS_PIECE: PieceKind = { id: 'ways', start(stage) { return stage.ways?.length ? new WaysPiece(stage.ways, { x: stage.exitTotemX, y: stage.exitTotemY }, stage.collectibles.filter((c) => c.type === 'flower'), stage.checkpoints ?? [], stage.config) : null; } };

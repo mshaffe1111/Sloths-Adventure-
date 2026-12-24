@@ -70,7 +70,8 @@ function lay73(s: Setting, seed = 1) {
       {
         name: '5 the channel', x0: edge, x1: bank,
         // (the bed is the one floor under it all: chairs and wall stand in the water, ENG-W6LIGHTS' chairWall.ts. Whoever misses is back at the flag, a heart poorer)
-        floors: [slab(edge, bank, BED)], water: [{ kind: 'gray', x0: edge, x1: bank, y: F + 40, bed: BED, look: 'channel', drains: [(edge + frog.x) / 2, (elephant.x + monkey.x) / 2] /* (ENG-W6MUD: in its far wall, between the chairs) */ }],
+        // (its soil stood out past the water's end under the bank's ragged side, a pale strip: SCOUT-W6, 12-24)
+        floors: [{ ...slab(edge, bank, BED), stone: 'sunk' as const }], water: [{ kind: 'gray', x0: edge, x1: bank, y: F + 40, bed: BED, look: 'channel', drains: [(edge + frog.x) / 2, (elephant.x + monkey.x) / 2] /* (ENG-W6MUD: in its far wall, between the chairs) */ }],
         loneChairs: [frog, elephant, monkey],
         chairWalls: [{ x: down, floor: F, from: ['first'], mode: 'goes', way: 'down', petals: true, shakes: 3 /* (over the first, the middle and the last: with the ten's three never more than six on a screen, petals.ts PER_SCREEN) */ }],
       },
@@ -93,6 +94,8 @@ function lay73(s: Setting, seed = 1) {
         finds: [{ x: ten + W + 14, floor: T0, id: 'w7_snail' }],
         // (the great voice's third word, as he steps off his own chair)
         words: [{ word: 'STEP.', x: ten + 584, y: room - 160, near: 150 }],
+        // (three columns behind him carry the roof over his last door, and two of them this slab: nothing of stone hangs in the air; none at the roof's left end, where he comes down on his own chair. ENG-W6MUD, DIRECT-61; oldHouse.ts)
+        houses: [{ x0: ten + 534, x1: ten + 955, y0: room - 300, y1: room - 300, legs: [ten + 534, ten + 634, ten + 955], foot: room }],
         // (only for one who can't find it: three wrong ones)
         says: [{ x: ten - 40, text: WORDS_73.next, story: 'Pokey', on: CHAIR_MOMENTS.wrong3 }],
       },
