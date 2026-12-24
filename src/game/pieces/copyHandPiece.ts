@@ -4,6 +4,7 @@
  * is heard (audio/stoneBreath.ts, ENG-W6MUD's): one breath in, however many things he does in it, out as the last of them lands. NAMED STAND-INS, code-drawn, for a gray toy.
  */
 import { sound } from '../audio.ts';
+import { drawHallSides } from '../hallSides.ts';
 import { breathNow } from '../faceStone.ts';
 import { askIdle } from '../heroClips.ts';
 import { COPY, CopyHand, type CopyRow } from '../copyHand.ts';
@@ -166,7 +167,7 @@ export class CopyHandPiece implements StagePiece {
     ctx.fillStyle = C.floor; ctx.fillRect(x0, F, w, h);
     ctx.fillStyle = C.edge; ctx.fillRect(x0, F, w, 5);
     for (const q of host.platforms) if (q.type === 'solid' && !q.broken && q.y < F && q.x < R.x1 && q.x + q.width > R.x0) { ctx.fillStyle = C.slab; ctx.beginPath(); ctx.moveTo(q.x - 10, q.y + q.height); ctx.lineTo(q.x + 3, q.y); ctx.lineTo(q.x + q.width - 3, q.y); ctx.lineTo(q.x + q.width + 10, q.y + q.height); ctx.fill(); }
-    ctx.fillStyle = C.post; ctx.fillRect(x0, y0, R.x0 - x0, F - y0 + 5); ctx.fillRect(R.x1, y0, x0 + w - R.x1, F - y0 + 5);
+    if (!drawHallSides(ctx, R.x0, R.x1, F, x0, x0 + w, y0, y0 + h)) { ctx.fillStyle = C.post; ctx.fillRect(x0, y0, R.x0 - x0, F - y0 + 5); ctx.fillRect(R.x1, y0, x0 + w - R.x1, F - y0 + 5); }
     ctx.fillStyle = C.ink; ctx.fillRect(R.x0 - 6, y0, 6, F - y0); ctx.fillRect(R.x1, y0, 6, F - y0);
     if (!this.vineOver) this.drawVine(ctx);
     // HIS PRINTS: each burns down for exactly one breath, and when it is out the hand is there

@@ -95,7 +95,11 @@ The built scenes showed him as the old fight's heap of rubble. Nobody has broken
 ## On World 7's newest base
 REL-52's b5df56410 joined (the card's words are `goalWords` now), and ENG-W6LEAF's sentries (979044bd6): each pose is cut once in `sentryArt.ts` itself, so my own drawing of them (`drawMan`) is gone. The draw check passes: 30 to 36 ms a frame upright and 55 to 67 sideways on a machine slowed four times, beside 7-3's 30 and 74.
 
+## The hall's two walls (hall-walls.jpg)
+ART-W6's (t-art-w6 2851fba42, `reference/art/w7-hall`): what a sideways screen shows beside the room is old stone now and not plain gray. Looked at in all six moments, both ways up; nothing in them looks like a step, a sign or a door. Draw check passes: two pictures more a frame. Played to the end by buttons sideways. This came after the lead's play of 25b0d5ae8.
+
 ## Not done, not known
+- The two walls have no rows in the art catalog yet. When the three sentries turn round at the end, sideways, their spears stand a little over the right wall.
 - **Length:** READ-1 needed 3:02 and 3:42 with time to think left out. The lead: the length is right, add nothing.
 - A light tap (47 px) does not climb a stair (86): he has to hold it. It costs nothing but the try.
 - Dying was tried by finger in rounds 1 and 3 (both come back to the same round), not in round 2.
