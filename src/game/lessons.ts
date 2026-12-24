@@ -275,6 +275,8 @@ function forced(): 'off' | 'all' | null {
   }
 }
 
+/** the moment a lesson gives as it is taught (a level's own words that say the same are not said then: direct/lay.ts Say.unless) */
+export const lessonMoment = (id: LessonId): string => `lesson:${id}`;
 export function lessonsSeen(): Set<LessonId> {
   if (forced() === 'all') return new Set();
   try {
@@ -679,6 +681,9 @@ export function lessonDotLine(id: LessonId, mode: InputMode = lessonInputMode(),
   const tip = lookTips.get(id);
   return lessonStep(id, tip ? [tip.tip, ...d.ids.slice(1)] : d.inWorld?.[world] ?? d.ids, 0, mode);
 }
+
+/** every lesson's name */
+export const LESSON_IDS = Object.keys(LESSON_DOT) as readonly LessonId[];
 
 /**
  * the lesson said by whoever is with Pokey: Dot's lines are hers while she is there, his own thought while she is away (wayside.ts

@@ -90,8 +90,8 @@ export function build71(s: Setting, from: Start71 = 'foot'): DirectLayout {
     width: Y71.width, height: Y71.height, spawn: { ...STARTS_71[from] }, exit: { x: Y71.door, floor: Y71.last }, gray: true, flagsMet: true,
     beats: [
       ...seven.slice(0, 2),
-      // (his own words, once, off the first tile and on plain stone again: SCOUT-W7's, ruled)
-      { ...seven[2], says: [{ x: SEVEN.three.crack[1] + 16, text: LINE_71, story: 'Pokey', beforeX: SEVEN.four.home }] }, seven[3],
+      // (his own words, once, off the first tile and on plain stone again: SCOUT-W7's, ruled. On a brand-new save the lesson says it, and he does not: never both, the lead)
+      { ...seven[2], says: [{ x: SEVEN.three.crack[1] + 16, text: LINE_71, story: 'Pokey', beforeX: SEVEN.four.home, unless: 'lesson:crumble' }] }, seven[3],
       {
         name: '4b a wider shaft', x0: CUT, x1: CUT + IN, flags: [{ x: CUT + V.home, floor: G }],
         floors: [
