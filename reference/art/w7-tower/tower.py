@@ -104,12 +104,11 @@ def ledge(name, W, seed, warm, old=False):
     if old: gx, gy = grid(C); C = C * (.74 - .1 * smooth(4, 20, gy - 6))[..., None]  # (steps nobody needs: as dark as the wall behind, no light edge that calls him)
     elif not warm: gx, gy = grid(C); C = lerp(C, hexes('#e4e2f0')[0] * (.86 + .14 * np.clip(C.mean(-1, keepdims=True) / 190, 0, 1.1)), (smooth(4.5, 3.4, gy - 6) * .92)[..., None])  # (cool white-gray along its top: away from his own light it was lost in the wall, ART-W6)
     save(name, C, a)
-LONG_W = (60, 70, 80, 82, 85, 88, 90, 95, 98, 100, 115, 150, 210, 225); LONG_C = (50, 55, 60, 65, 70, 75, 80, 85, 88, 90, 120, 135, 150, 165, 300); TWICE = {70, 80, 150, 225, 120}
+LONG_W = (60, 70, 80, 82, 85, 88, 90, 95, 98, 100, 115, 150, 210, 225, 300); LONG_C = (50, 55, 60, 65, 70, 75, 80, 85, 88, 90, 120, 135, 150, 165, 170, 300); TWICE = {70, 80, 150, 225, 120, 300}
 for side_, L_ in (('W', LONG_W), ('C', LONG_C)):
     for w_ in L_:
         for v_ in range(2 if w_ in TWICE else 1): FN[f'{side_}{w_}{"ab"[v_]}'] = lambda n=f'{side_}{w_}{"ab"[v_]}', w=w_, q=1000 * (side_ == 'C') + w_ * 2 + v_, s=side_: ledge(n, w, q, s == 'W')
-LONG_O = (50, 60, 70)
-for w_ in LONG_O: FN[f'O{w_}a'] = lambda n=f'O{w_}a', w=w_: ledge(n, w, 3000 + w * 2, False, True)
+for v_ in 'ab': FN['C52' + v_] = lambda n='C52' + v_, q=3100 + ord(v_): ledge(n, 52, q, False, True)  # (the old steps in the last shaft: nobody needs them, plain and forgotten; DIRECT-56)
 def one(n): FN[n]()
 def flat(name, W, H, seed, mix, top=4.6, hangs=0):
     """a broad stone: where the thick wall stops (its sill, its lintel)"""
@@ -273,6 +272,6 @@ def greatface():
     for n, w in (('W', 1.), ('C', 0.)): save('gface' + n, grade(C, w, 1.24), a)
 FN['greatface'] = greatface
 if __name__ == '__main__':
-    os.makedirs(OUT, exist_ok=True); todo = sys.argv[2:] or list(FN); L = [n for n in todo if (n[0] in 'WCO' and n[1].isdigit()) or n in ('sill', 'cap', 'lintel', 'lamp', 'flame', 'arch', 'leaf', 'crown')]; [FN[n]() for n in todo if n not in L]
+    os.makedirs(OUT, exist_ok=True); todo = sys.argv[2:] or list(FN); L = [n for n in todo if (n[0] in 'WC' and n[1].isdigit()) or n in ('sill', 'cap', 'lintel', 'lamp', 'flame', 'arch', 'leaf', 'crown')]; [FN[n]() for n in todo if n not in L]
     if L:
         with Pool(4) as p: p.map(one, L)
