@@ -1,6 +1,6 @@
 /**
  * THE WHOLE OF 7-4 BY A FINGER, from the hall down (DIRECT-58, after ENG-W7DIG's level76play.mjs; direct/level74.ts):
- *   node tools/testlink/level74play.mjs <out dir> [normal|easy] [sure|late|child|forgets|never] [seed] [flick|button] [ride] [painted] [app=<port>] [cap=<s>] [film] [why]
+ *   node tools/testlink/level74play.mjs <out dir> [normal|easy] [sure|late|child|forgets|never] [seed] [flick|button] [ride|bottom (with app)] [painted] [app=<port>] [cap=<s>] [film] [why]
  * On the built page (build.py --toy way), both ways up. The practice hand (tools/difficulty/level74Hand.ts) looks at the running game after each of its steps and says what the thumb wants; real
  * touch events do it. `flick`: one finger, anywhere (the game's own gestures); `button`: the drawn pad under the left thumb, the Jump button under the right. `ride`: from the first head, without
  * the slide. `late` is the ordinary one. It sets nothing in the game. A still at each floor and every few seconds, how long it took, any page error. Ends 1 if he does not get as far as the level goes.
@@ -58,7 +58,7 @@ const play = ([set, whose, n, why, button]) => {
   // (sideways far enough to turn a thumb that steered the other way: touchGestures.ts reanchor and moveDead)
   const V = { left: [-60, 0], right: [60, 0], up: [0, -50], down: [0, 50] };
   const act = (pad) => {
-    if (window.__log) window.__log.push(`${e.gameTime.toFixed(2)} ${Math.round(e.player.x)} ${Math.round(e.player.y)} vy${Math.round(e.player.vy)} ${e.player.grounded ? 'g' : ''} ${JSON.stringify(pad)} | ${f.on ? `${Math.round(f.x)},${Math.round(f.y)}` : 'off'} ${f.way} ${f.held} | in ${Object.entries(e.input.state).filter(([, v]) => v === true).map(([k]) => k)}`);
+    if (window.__log) window.__log.push(`l${+e.input.state.left} r${+e.input.state.right} u${+e.input.state.up} d${+e.input.state.down} j${+e.input.state.jumpHeld} ${e.gameTime.toFixed(2)} ${Math.round(e.player.x)} ${Math.round(e.player.y)} vy${Math.round(e.player.vy)} ${e.player.grounded ? 'g' : ''} ${JSON.stringify(pad)} | ${f.on ? `${Math.round(f.x)},${Math.round(f.y)}` : 'off'} ${f.way} ${f.held} | in ${Object.entries(e.input.state).filter(([, v]) => v === true).map(([k]) => k)}`);
     const owned = !!e.input.thumbs, way = pad.up ? 'up' : pad.down ? 'down' : pad.left ? 'left' : pad.right ? 'right' : '', side = way === 'left' || way === 'right';
     if (owned !== f.owned) { f.owned = owned; up(); }
     if (owned) { if (way === f.way) return; if (!way) up(); else { slide(...V[way], 1); f.way = way; } return; }
@@ -66,7 +66,8 @@ const play = ([set, whose, n, why, button]) => {
     if (pad.press) {
       // (straight up from a thumb that steers: put down afresh, or he goes on that way)
       if (!side && !pad.up && (f.way === 'left' || f.way === 'right')) { up(); down(); }
-      if (f.held) slide(0, 30, 1);
+      // (again in the air: lifted and put down afresh; a sink and a flick all at once is no flick, and no thumb does it)
+      if (f.held) { up(); down(); }
       else if (!f.on) down();
       slide(0, -58); f.held = true;
       if (side && f.way !== way) slide(...V[way]);
@@ -133,6 +134,7 @@ const shoot = async ([name, width, height]) => {
   const up = () => page.waitForFunction(() => window.__toy?.engine?.()?.player?.grounded, null, { timeout: 120000 });
   await up();
   if (!app) { await page.tap('.ft-chip'); await page.locator('.ft-row').nth(ride ? 0 : 1).locator('button').nth(easy ? 1 : 0).tap(); }
+  else if (process.argv.includes('bottom')) await page.evaluate(() => { const e = window.__toy.engine(), h = e.pieces.find((q) => q.kind === 'head'), n = h.row.path.length, y = h.row.end.y; h.pair.balls.forEach((q, i) => Object.assign(q, { k: n, x: h.row.end.x + (i ? 60 : -60), y: y - 64, asleep: false, asks: false, stun: 0, air: false, ended: false, dir: i ? 1 : -1 })); h.log.push({ t: 0, what: 'on', k: 0 }); h.on = 'waits'; Object.assign(e.player, { x: h.row.end.x + 100, y, vx: 0, vy: 0, grounded: true }); });
   else if (ride) await page.evaluate(() => { const p = window.__toy.engine().player; Object.assign(p, { x: 5280, y: 510, vx: 0, vy: 0 }); });
   await page.waitForTimeout(300); await up(); await page.waitForTimeout(500);
   await page.addScriptTag({ content: hand, type: 'module' });

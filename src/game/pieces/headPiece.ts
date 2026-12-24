@@ -230,7 +230,8 @@ export class HeadPiece implements StagePiece {
 
   /** the one he is not on, while it is out of the picture: at which edge of it, and how high (world px from the view's top: the 'screen' layer is drawn in those, zoom and all) */
   behind(v: PieceHost['view']): Array<{ n: 0 | 1; side: -1 | 1; y: number }> {
-    if (!this.pair.two || !this.begun) return []; const a = v.x, b = v.x + v.w, c = v.y, d = v.y + v.h, low = v.h > v.w ? 150 : 116; // (under the signs at the top; and sideways clear of the thumbs' corners, where the drawn buttons are)
+    // (nor where the ride is nowhere near: back in a hall before it, or past it)
+    if (!this.pair.two || !this.begun || !this.row.path.some((f) => f.x > v.x - 900 && f.x < v.x + v.w + 900)) return []; const a = v.x, b = v.x + v.w, c = v.y, d = v.y + v.h, low = v.h > v.w ? 150 : 116; // (under the signs at the top; and sideways clear of the thumbs' corners, where the drawn buttons are)
     return this.pair.balls.filter((q) => (q.n !== this.who || !this.riding) && !q.bed && !q.ended && (q.x < a - 20 || q.x > b + 20 || q.y < c - 20 || q.y > d + 20)).map((q) => ({ n: q.n, side: q.x < (a + b) / 2 ? -1 : 1, y: Math.max(low / v.zoom, Math.min(v.h > v.w ? v.h - 120 / v.zoom : v.h * 0.5, q.y - v.y)) }));
   }
   /** the three-cornered one rocks to rest as it lies down: in its bed with a corner down, on a floor on its flat side (only how it looks: it is 128 high however it lies) */
