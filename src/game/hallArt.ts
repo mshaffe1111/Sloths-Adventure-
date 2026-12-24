@@ -179,7 +179,7 @@ export function drawSentry(c: Ctx, q: Sentry, y: number, t: number) {
 }
 
 /** a petal of the hall's own: on the piece it floats over (null: free in the hall), at x, y in the world; got: since it was caught (s) */
-export interface Petal { q: Piece | null; /** it lies on the piece, so far from its middle, so high (px); unset: it hangs at a hop's height */ at?: number; up?: number; /** one of a ride's slalom: in the shaft, there only while the piece moves */ run?: true; t: number; x: number; y: number; got: number }
+export interface Petal { q: Piece | null; /** it lies on the piece, so far from its middle, so high (px); unset: it hangs at a hop's height */ at?: number; up?: number; /** one of a ride's slalom: in the shaft, there only while the piece moves */ run?: true; /** which of its row (1, 2, 3 …) */ row?: number; t: number; x: number; y: number; got: number }
 /** Two looks, so a thumb knows which it is: one that LIES on the floor is small and flat with its shadow under it (run over it), and one of a ride's slalom small too (be there); the one that HANGS a hop high is a whole flower, bigger, turning, in a light of its own */
 export function drawPetal(c: Ctx, q: Petal) {
   const lies = !!q.run || (q.at !== undefined && (q.up ?? 0) < 60), pop = q.at === undefined ? 1 : Math.min(1, q.t * 6), k = (lies ? 0.8 : 1.3) * pop, floor = lies && !q.run, flat = floor ? 0.5 : 1;

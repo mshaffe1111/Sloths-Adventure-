@@ -1055,7 +1055,7 @@ export class GameEngine {
     },
     // (a piece's line, a must on every help setting: engine.ts GuideOpts `warn`)
     say: (text) => e.guide(text, TIP_SAY_S, WARN_LINE),
-    petal: (x, y) => e.pickedSmall('flower', x, y),
+    petal: (x, y, row) => e.pickedSmall('flower', x, y, row),
     // [ENG-W5F: the golden orchid posts' three words, pieces/darePiece.ts]
     tip: (key, text, seconds) => {
       const id = e.currentStage.config.id;
@@ -11822,15 +11822,17 @@ export class GameEngine {
     }
   }
 
-  /** a petal, a leaf or a fruit is his: counted, its sound, its number (a piece's own petal too: PieceHost.petal) */
-  private pickedSmall(type: 'flower' | 'leaf' | 'fruit', x: number, y: number) {
+  /** a petal, a leaf or a fruit is his: counted, its sound, its number (a piece's own petal too: PieceHost.petal). `row`: it counts plain, no chain feeds on it, and its note is its place in its row */
+  private pickedSmall(type: 'flower' | 'leaf' | 'fruit', x: number, y: number, row = 0) {
     this.player.fruitsCollected++;
-    this.comboCount++;
-    this.comboResetTimer = 2.5;
+    if (!row) {
+      this.comboCount++;
+      this.comboResetTimer = 2.5;
+    }
     this.runScore += 100;
 
     if (type === 'flower') {
-      sound.playFlowerPickup(this.comboCount);
+      sound.playFlowerPickup(row || this.comboCount);
     } else {
       sound.playLeafPickup();
     }
@@ -11838,7 +11840,7 @@ export class GameEngine {
     const pColor = type === 'flower' ? '#f43f5e' : '#4ade80';
     this.spawnSparkBurst(x, y, pColor);
     // one small number per pickup, the combo's bonus inside it (AN-3: no names or words over every flower)
-    const comboBonus = this.comboCount > 1 ? this.comboCount * 50 : 0;
+    const comboBonus = !row && this.comboCount > 1 ? this.comboCount * 50 : 0;
     this.runScore += comboBonus;
     this.addFloatingText(`+${100 + comboBonus}`, x, y - 20, comboBonus ? '#facc15' : pColor);
   }

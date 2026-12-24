@@ -152,6 +152,8 @@ for (const setting of ['normal', 'easy'] as const) test(`${setting}: he walks on
   assert.deepEqual(t.s().rides.map((q) => q.kind), ['up']);
   assert.equal(t.h.caught, 4);
   assert.ok(stood < 2.4, `he waited ${stood.toFixed(1)} s for them on the piece`);
+  // (in a chain the four gave 700, and a whole level of them 34,800 points: the lead, 10:16 PM)
+  assert.equal((t.sim.e as unknown as { runScore: number }).runScore, 400, 'a petal of the slalom counts plain');
 });
 
 test('up there he hops: down with them, no hand, back up; they look down, then at him; nothing is lost, and the way out is as it was', () => {
