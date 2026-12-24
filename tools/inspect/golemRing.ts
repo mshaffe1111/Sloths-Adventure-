@@ -77,11 +77,11 @@ export function holesPlay(name: string, setting: 'normal' | 'easy', seed: number
   while (it.t - t0 < most && f.part !== 'after') {
     const pad: Pad = {}, far = (x: number) => { const m = x - p.x; if (Math.abs(m) > 9) pad[m > 0 ? 'right' : 'left'] = true; return Math.abs(m) <= 9; }, hop = () => { pad.jump = pad.press = true; rest = h.stays * (0.7 + 0.6 * d()) + 0.5; };
     left -= DT; rest -= DT;
-    const down = p.y > F + 60, due = it.todo.find((q) => Math.abs(q.x - p.x) < 64 && (down === q.y > F + 60 || (q.k === 'hop' && down))), landed = p.grounded && rest <= 0;
+    const down = p.y > F + 60, /* (he keeps off the RING on the floor, not off where he stood) */ due = it.todo.find((q) => Math.abs(it.comesAt(q) - p.x) < 64 && (down === q.y > F + 60 || (q.k === 'hop' && down))), landed = p.grounded && rest <= 0;
     if (!G.limp && !h.never && left <= 0) {
       if (!H.open && !it.todo.length && p.x > 700) { pad.left = true; if (p.grounded) { hop(); over = 0.5; } else pad.jump = over > 0.2; over -= DT; }
       else if (!p.grounded) { if (p.x > 690) pad.left = true; }
-      else if (due && due.at - it.t < 2 - h.stays) { const i = H.at(due.x), to = [i - 1, i + 1].filter((k) => k >= 0 && k < 5 && (down || H.whole[k])).sort((a, b) => Math.abs(H.mid(a) - p.x) - Math.abs(H.mid(b) - p.x))[0] ?? 2; far(H.mid(to) + (to < i ? -14 : 14)); }
+      else if (due && due.at - it.t < 2 - h.stays) { const i = H.at(it.comesAt(due)), to = [i - 1, i + 1].filter((k) => k >= 0 && k < 5 && (down || H.whole[k])).sort((a, b) => Math.abs(H.mid(a) - p.x) - Math.abs(H.mid(b) - p.x))[0] ?? 2; far(H.mid(to) + (to < i ? -14 : 14)); }
       else if (!landed) { /* he looks */ }
       else if (!down) {
         if (h.plan && !planned) { const to = H.whole[3] ? (H.at(it.todo[0]?.x ?? p.x) >= 3 ? 1 : 3) : 1; if (far(H.mid(to))) { planned = true; hop(); } }

@@ -78,6 +78,7 @@ export class GolemPiece extends CopyHandPiece {
     const copies = { ...laid };
     super(copies, host.easy, host);
     this.room = copies;
+    this.it.fists = true;
     this.fight = new GolemFight(row, copies, host.easy);
     const F = copies.floor;
     this.slab = host.platforms.filter((q) => q.type === 'solid' && q.y < F && q.y > F - 60 && q.x >= row.slab.x0 - 1 && q.x + q.width <= row.slab.x1 + 1);
@@ -106,7 +107,7 @@ export class GolemPiece extends CopyHandPiece {
     super.step(dt, host);
     // (what has left the list has landed, in its order; he can be hit by one of them at the most)
     const landed: Landed[] = due.filter((q) => !it.todo.includes(q)).map((q) => ({ k: q.k, x: q.x, f: q.f, hit: false, did: q.t, at: it.t }));
-    if (landed.length && it.count.oofs > oofs) (landed.find((q) => Math.abs(q.x - p.x) < COPY.hits + 8) ?? landed[0]).hit = true;
+    if (landed.length && it.count.oofs > oofs) (landed.find((q) => Math.abs(it.comesAt(q) - p.x) < COPY.hits + 8) ?? landed[0]).hit = true;
     this.hurt = null;
     this.pulse += dt;
     this.flash = Math.max(0, this.flash - dt * 1.4);
@@ -419,11 +420,14 @@ export class GolemPiece extends CopyHandPiece {
   /** the third ring: he sits in the middle, for the high place is between his eyes and not on one of them; he slides there as the round begins */
   protected aside(host: PieceHost) { return super.aside(host) * (1 - this.inside); }
   private inside = 0;
+  protected readonly vineOver = true;
   /** the storey under the floor: dark, but for what falls in through his holes; the slabs over it, and the places to knock on */
   protected drawUnder(ctx: CanvasRenderingContext2D, host: PieceHost) {
     const part = this.fight.part;
     this.drawShoulders(ctx, host);
     this.drawMen(ctx, host);
+    // (the vine hangs over his shoulder, whole: sideways most of it was behind it, and it is the way out from the wave; READ-1, 12-23)
+    this.drawVine(ctx);
     if (part !== 'three' && part !== 'after') this.drawChest(ctx, host);
     if (part === 'after' && this.glee > 0) this.drawLaugh(ctx, host); else if (this.sigh > 0 || (part === 'end' && this.since > RUNE.end.waits && this.since < RUNE.end.says) || !!this.last) this.drawSigh(ctx, host);
     if (this.dawn > 0) this.drawStorey(ctx, host);

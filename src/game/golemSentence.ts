@@ -24,15 +24,36 @@ export const SAID = {
   free: 2,
 } as const;
 /** where he can stand: the plain stone, the floor to each side of it, the stairs, the ledge (x from the room's left, up from its floor) */
-export const STANDS: ReadonlyArray<readonly [x: number, up: number]> = [[220, 24], [130, 0], [310, 0], [80, 86], [360, 86], [130, 172], [310, 172], [220, 258]];
+export const STANDS: ReadonlyArray<readonly [x: number, up: number]> = [[220, 24], [130, 0], [310, 0], [100, 86], [340, 86], [130, 172], [310, 172], [220, 258]];
 type Way = ReadonlyArray<readonly [number, number]>;
-/** THE SHORT WAY from one place to the next, as one who knows the stairs goes: up the stairs on the low place's own side, close by the wall; from low to low along the floor, or `over` the top */
-export function shortWay(from: number, to: number, over: boolean): Array<[number, number]> {
-  const m = (q: number, x: number) => (q === 0 ? x : 440 - x), up = (q: number): Array<[number, number]> => [[m(q, 30), 0], [m(q, 60), 0], [m(q, 60), 86], [m(q, 90), 86], [m(q, 90), 172], [m(q, 142), 172], [m(q, 142), 258], [220, 258]];
-  const P = from === 1 ? up(to).reverse() : to === 1 ? up(from) : over ? [...up(from), ...up(to).reverse().slice(1)] : [[m(from, 30), 0], [m(from, 160), 0], [220, SAID.stone.h], [m(from, 280), 0], [m(from, 410), 0]] as Array<[number, number]>;
+/** which stairs a way takes up to the high place, and which down from it (0 left, 2 right); null: neither, it stays below */
+export interface Sides { up: 0 | 2 | null; down: 0 | 2 | null }
+/** THE SHORT WAY from one place to the next, as one who knows the stairs goes: along the floor to those stairs, close by the wall, and up; or down them; or, from low to low, along the floor only */
+export function shortWay(from: number, to: number, by: Sides): Array<[number, number]> {
+  const m = (q: number, x: number) => (q === 0 ? x : 440 - x), up = (s: number): Array<[number, number]> => [[m(s, 60), 0], [m(s, 60), 86], [m(s, 90), 86], [m(s, 90), 172], [m(s, 142), 172], [m(s, 142), 258], [220, 258]];
+  // (from a low place to the foot of either stairs, or to the other low place: over the plain stone, if it lies between)
+  const floor = (q: number, x: number): Array<[number, number]> => [[m(q, 30), 0], ...((x - 220) * (m(q, 30) - 220) < 0 ? [[m(q, 160), 0], [220, SAID.stone.h], [m(q, 280), 0]] as Array<[number, number]> : []), [x, 0]];
+  const rises = (q: number, s: number) => [...floor(q, m(s, 60)), ...up(s).slice(1)], falls = (q: number, s: number) => rises(q, s).reverse();
+  const P = from === 1 ? falls(to, by.down ?? to) : to === 1 ? rises(from, by.up ?? from) : by.up === null ? floor(from, m(to, 30)) : [...rises(from, by.up), ...falls(to, by.down ?? to).slice(1)];
   const out: Array<[number, number]> = [P[0]];
   for (let i = 1; i < P.length; i++) { const [a, b] = P[i - 1], [c, d] = P[i], n = Math.max(1, Math.ceil(Math.hypot(c - a, d - b) / 7)); for (let k = 1; k <= n; k++) out.push([a + ((c - a) * k) / n, b + ((d - b) * k) / n]); }
   return out;
+}
+/** which stairs he took, the last time he was up there: the side he came up by, and the one he went down by */
+export function sidesOf(way: Way, from: number, to: number): Sides {
+  const low = 200, side = (q: readonly [number, number] | undefined): 0 | 2 | null => (q ? (q[0] < 220 ? 0 : 2) : null);
+  let top = -1;
+  for (let i = 0; i < way.length; i++) if (way[i][1] > 240) top = i;
+  if (from === 1) top = Math.max(top, 0);
+  if (to === 1) top = way.length - 1;
+  if (top < 0) return { up: null, down: null };
+  let first = top;
+  while (first > 0 && way[first - 1][1] > low) first--;
+  const down = to === 1 ? null : side(way.slice(top).find((q) => q[1] <= low));
+  // (up there and down on the side he came from: he has only looked, and his way is the floor)
+  const up = from === 1 ? null : side(way[first - 1]);
+  if (from !== 1 && to !== 1 && up === down) return { up: null, down: null };
+  return { up, down };
 }
 /** where nothing of a sentence comes: no step of its road, no knock of it */
 export function freeStands(road: Way, knocks: ReadonlyArray<{ q: number; up: number }>): Array<readonly [x: number, up: number]> {
@@ -50,6 +71,8 @@ export class GolemSentence {
   road: Array<[number, number]> = [];
   /** the way to each knock from the one before, as he went (the first has none) */
   private ways: Array<Array<[number, number]>> = [];
+  /** how many of his ways go by other stairs than Pokey took: only where nothing else leaves room to stand */
+  corners = 0;
   /** he stood wrong: here he may stand, and it is lit softly, till this sentence is said */
   stand: readonly [x: number, up: number] | null = null;
   mode: 'ear' | 'says' | 'back' = 'ear';
@@ -120,19 +143,30 @@ export class GolemSentence {
     this.bad = null;
   }
   /** HIS LINE, from the knocks: each way as Pokey went it. But a long clumsy one lay over the floor and both stairs, and there was nowhere to stand (READ-1: 13 hits in 48 s). So as long as fewer than two
-   *  places are free the longest way is made short: he finds the short way himself, on the same side of the plain stone or over the same top */
+   *  places are free the longest way is made short: BY THE STAIRS POKEY TOOK, for he does what Pokey did (READ-1, 12-23: up on the right, and the gold went up on the left). Only if that still leaves
+   *  nowhere to stand does he cut a corner, and go by the stairs of the low place's own side */
   private lines() {
-    const K = this.knocks, ways = this.ways.map((w) => w), done = new Set<number>([0]);
+    const K = this.knocks, ways = this.ways.map((w) => w), by = K.map((q, k): Sides => (k ? sidesOf(ways[k], K[k - 1].q, q.q) : { up: null, down: null })), done = new Set<number>([0]);
+    const own = (k: number): Sides => { const a = K[k - 1].q, b = K[k].q; return a === 1 ? { up: null, down: b as 0 | 2 } : b === 1 ? { up: a as 0 | 2, down: null } : by[k].up === null ? by[k] : { up: a as 0 | 2, down: b as 0 | 2 }; };
+    const cuts = K.map((_, k) => k > 0 && (by[k].up !== own(k).up || by[k].down !== own(k).down));
+    this.corners = 0;
     const lay = () => { const road: Array<[number, number]> = [[K[0].x, K[0].up]]; K[0].i = 0; for (let k = 1; k < K.length; k++) { road.push(...ways[k]); K[k].i = road.length - 1; } return road; };
     this.road = lay();
     while (freeStands(this.road, K).length < SAID.free && done.size < K.length) {
       let far = -1, at = 0;
       for (let k = 1; k < K.length; k++) if (!done.has(k) && ways[k].length > far) { far = ways[k].length; at = k; }
       done.add(at);
-      // (did he cross the middle over the top, the last time he crossed it?)
-      let over = false;
-      for (let i = 1; i < ways[at].length; i++) if ((ways[at][i - 1][0] - 220) * (ways[at][i][0] - 220) <= 0) over = ways[at][i][1] > 200;
-      ways[at] = [...shortWay(K[at - 1].q, K[at].q, over), [K[at].x, K[at].up]];
+      ways[at] = [...shortWay(K[at - 1].q, K[at].q, by[at]), [K[at].x, K[at].up]];
+      this.road = lay();
+    }
+    // (as few corners as will do, and the one that leaves him the most room)
+    while (freeStands(this.road, K).length < SAID.free && cuts.some(Boolean)) {
+      const short = (k: number) => [...shortWay(K[k - 1].q, K[k].q, own(k)), [K[k].x, K[k].up]] as Array<[number, number]>;
+      let best = -1, most = -1;
+      for (let k = 1; k < K.length; k++) if (cuts[k]) { const was = ways[k]; ways[k] = short(k); const n = freeStands(lay(), K).length; ways[k] = was; if (n > most) { most = n; best = k; } }
+      cuts[best] = false;
+      this.corners++;
+      ways[best] = short(best);
       this.road = lay();
     }
   }

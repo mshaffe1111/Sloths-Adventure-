@@ -64,6 +64,9 @@ export class CopyHand {
   private air: { jumped: boolean; top: number; x: number; y: number; f: 1 | -1; mine: boolean } | null = null;
   private swings = -1;
 
+  /** where a deed of his takes someone in: a punch where he stood as he threw it; or, `fists` (DIRECT-65, for the fight): where the FIST comes down, for that is where its ring lies and what one sees */
+  fists = false;
+  comesAt(q: { k: Deed; x: number; f: 1 | -1 }) { return this.fists && q.k === 'punch' ? q.x + q.f * COPY.fist : q.x; }
   /** `breath` (s); `ground`: the height of what one stands on at x (px, down); `off`: a hop is remembered where he took off (the sheet's open question), not where he landed */
   constructor(readonly row: CopyRow, readonly breath: number, private readonly ground: (x: number) => number, public off = false) {
     this.hand = { x: row.lies, y: ground(row.lies), f: -1, up: 0, act: 'lies', k: 0, walk: 0 };
@@ -124,7 +127,7 @@ export class CopyHand {
       Object.assign(H, { x, y: q.y, up: 0, f: q.f, act: q.k, k: 1 });
       this.landedAt = this.t;
       this.count.copied++;
-      const hit = !rolling && this.rolled <= 1e-9 && this.safe <= 0 && !him.climbing && Math.abs(him.x - q.x) < COPY.hits && Math.abs(him.y - q.y) < COPY.tall;
+      const hit = !rolling && this.rolled <= 1e-9 && this.safe <= 0 && !him.climbing && Math.abs(him.x - this.comesAt(q)) < COPY.hits && Math.abs(him.y - q.y) < COPY.tall;
       if (hit) { this.throws(); this.count.oofs++; }
       out.push({ what: 'landed', k: q.k, x, y: q.y, f: q.f, hit, more: this.todo.length > 0 });
     }
