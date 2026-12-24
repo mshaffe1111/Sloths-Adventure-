@@ -39,6 +39,7 @@ test('a painted house needs its legs, a column its foot (7-6; 7-7, the post by t
   const house = (legs: number[]) => ({ houses: [{ x0: 400, x1: 900, y0: 300, y1: 800, legs, foot: 1000 }] });
   assert.deepEqual(names(of([ground()], house([]))), ['painted building']); assert.deepEqual(of([ground()], house([420, 880])), []);
   const vine = (bottomY: number) => ({ vines: [{ id: 3, x: 600, topY: 700, bottomY }] }), by = [ground(), slab(1500, 900, 30, 100)];
+  assert.deepEqual(names(of(by, vine(930))), ["vine 3's top"], 'a creeper that hangs from nothing'); assert.deepEqual(of([...by, slab(470, 690, 110, 24)], vine(930)), [], 'over the end of a slab');
   assert.deepEqual(of(by, vine(930), true).map((q) => [q.name, q.gap]), [["vine 3's column", 70]]); assert.deepEqual(of(by, vine(1000), true), []);
 });
 test('a gone or hidden stone is none, and a box says what it is', () => {

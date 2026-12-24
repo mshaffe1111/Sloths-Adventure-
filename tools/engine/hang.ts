@@ -67,10 +67,10 @@ export function overAir(q: Box, all: readonly Box[]): Run | undefined {
   const free: Array<[Run, number]> = [[[q.x, on[0][0]], HANG.out], [[on[on.length - 1][1], x1], HANG.out], ...on.slice(1).map((r, i): [Run, number] => [[on[i][1], r[0]], HANG.span])];
   return free.filter(([r, most]) => r[1] - r[0] > most).sort((a, b) => b[0][1] - b[0][0] - a[0][1] + a[0][0])[0]?.[0];
 }
-/** everything that may not float and is held by nothing, or only by stone too thin for it; the largest first */
+/** everything that may not float and is held by nothing, or only by stone too thin for it; the largest first. (A creeper may hang from a slab that floats) */
 export function hanging(all: readonly Box[]): Hang[] {
   const held = reach(all, true), touched = reach(all, false);
-  return all.map((q) => ({ q, over: held.has(q) ? overAir(q, all) : undefined })).filter(({ q, over }) => q.look && (over || !held.has(q))).map(({ q, over }) => {
+  return all.map((q) => ({ q, over: held.has(q) ? overAir(q, all) : undefined })).filter(({ q, over }) => q.look && (over || !held.has(q)) && !(q.look === 'vine' && all.some((b) => b !== q && b.holds && touch(b, q)))).map(({ q, over }) => {
     const below = all.filter((b) => b !== q && b.y >= q.y + q.h - HANG.near && lap(q.x, q.x + q.w, b.x, b.x + b.w) > 4).sort((a, b) => a.y - b.y)[0];
     return { id: q.id, name: q.name, look: q.look!, x: Math.round(q.x), y: Math.round(q.y), w: Math.round(q.w), h: Math.round(q.h), ...(over ? { over: [Math.round(over[0]), Math.round(over[1])] as const } : touched.has(q) ? { thin: true as const } : {}), gap: below ? Math.round(below.y - q.y - q.h) : Infinity, under: below?.name ?? 'nothing' };
   }).sort((a, b) => b.w * b.h - a.w * a.h);
@@ -117,8 +117,8 @@ export function boxesOf(st: Rows, runsOn: ReadonlySet<number>, column: (v: never
   if (st.exitTotemX !== undefined && st.exitTotemY !== undefined) boxes.push({ id: 'way out', x: st.exitTotemX - 70, y: st.exitTotemY - 190, w: 140, h: 190, holds: true, name: 'the way out' });
   // (the old wall behind a stair and its water, wallWater.ts: what lies before it is let into it; it has to stand itself)
   st.wallWater?.forEach((q, i) => { if (q.stone) boxes.push({ id: `old wall ${i + 1}`, x: q.x0 - q.stone[0], y: q.top, w: q.x1 - q.x0 + q.stone[0] + q.stone[1], h: q.bottom - q.top, holds: true, name: 'the old wall behind', look: 'rock' }); });
-  // (a way up: a stone column from top to foot, climbStone.ts, or a liana that hangs by its top. A stage without one box of its own has them drawn by its piece)
-  if (boxes.some((b) => b.look && b.held !== 'ground')) st.vines?.forEach((q) => { const c = column(q as never); boxes.push({ id: `vine ${q.id}`, x: q.x - (c ? 20 : 10), y: q.topY, w: c ? 40 : 20, h: c ? q.bottomY - q.topY : Math.min(24, q.bottomY - q.topY), holds: c, name: c ? `vine ${q.id}'s column` : `vine ${q.id}'s top`, look: c ? 'skinny' : 'vine' }); });
+  // (a way up: a stone column from top to foot, climbStone.ts, or a creeper that hangs by its top, thrown over the end of a slab up to a hand beside it (7-7). A stage without one box of its own has them drawn by its piece)
+  if (boxes.some((b) => b.look && b.held !== 'ground')) st.vines?.forEach((q) => { const c = column(q as never); boxes.push({ id: `vine ${q.id}`, x: q.x - (c ? 20 : 30), y: q.topY, w: c ? 40 : 60, h: c ? q.bottomY - q.topY : Math.min(24, q.bottomY - q.topY), holds: c, name: c ? `vine ${q.id}'s column` : `vine ${q.id}'s top`, look: c ? 'skinny' : 'vine' }); });
   // (a slab with a word: as wide as its letters, litWordArt.ts, near enough)
   st.words?.forEach((q) => { const w = 46 * q.word.length + 52; boxes.push({ id: `word ${q.word}`, x: q.x - w / 2, y: q.y - 45, w, h: 90, holds: false, name: `the slab ${q.word}`, look: 'slab of a word' }); });
   return { boxes, rooms };
