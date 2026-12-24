@@ -1,4 +1,4 @@
-# 7-6 read cold, on 269191e16 (READ-1, 12-24, 3:22 PM ET)
+# 7-6 read cold, on 269191e16 (READ-1, 12-24, 3:17 PM ET)
 
 Left out, as asked: the box in the sky, the shaft's rim, the slate round the picture, toy Pokey, the floors.
 
