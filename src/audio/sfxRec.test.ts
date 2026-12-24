@@ -42,6 +42,20 @@ test('every effect the game asks for has recorded takes, and every take its leve
   for (const n of ['roar', 'ocelotCall', 'levelStart', 'heartbeat']) assert.equal(recFor(n, 0), null, n);
 });
 
+/** the effects that borrow another's recording, on purpose: who, and whose. Every other one plays its own */
+const BORROWED: Readonly<Record<string, string>> = { punch: 'swish', kick: 'swish', whoosh: 'swish', shrine: 'pz_solved', bossAppear: 'bossSlam', land: 'landing', knock: 'log' };
+
+test('every effect plays its OWN recording (from 11-15 to 12-24 the jump, the petal, his hurt and 23 more all played the log knock: its case stood in the middle of their list)', () => {
+  const src = fs.readFileSync(new URL('./sfxRec.ts', import.meta.url), 'utf8'), body = src.slice(src.indexOf('export function recFor'), src.indexOf('export function recForPuzzle'));
+  const names = [...body.matchAll(/^ {4}case '(\w+)':/gm)].map((m) => m[1]).filter((n) => !['step', 'hit', 'defeat', 'puzzle'].includes(n));
+  assert.ok(names.length >= 40, `${names.length} effects read off recFor`);
+  for (const n of names) assert.equal(recFor(n, n === 'bossTell' ? 1 : undefined)?.fx, BORROWED[n] ?? n, n);
+  // and the other way round: no recording lies there that nothing asks for by its name (the puzzle kits' are asked for by their event, recForPuzzle)
+  const asked = new Set(names.map((n) => recFor(n, 1)!.fx));
+  const idle = Object.keys(TAKE_DB).filter((fx) => !asked.has(fx) && !/^(pz_|hit_|ko_|step|shot)/.test(fx));
+  assert.deepEqual(idle, [], 'recordings nobody plays');
+});
+
 test('the effects that fire often have three or more takes, and every hit is its own body (no shared generic hit)', () => {
   for (const fx of ['jump', 'doubleJump', 'swish', 'flower', 'stepMoss', 'stepWood', 'stepStone', 'stepWater', 'rock', 'vine', 'leaf', 'climb', 'uiTap', 'windChime']) {
     assert.ok(takes(fx) >= 3, `${fx}: ${takes(fx)} takes`);
