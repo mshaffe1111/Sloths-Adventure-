@@ -10,7 +10,7 @@ Walk to the big carving, stand still, and he is in. Thumb anywhere. The "••�
 
 ## 7-6, a fresh push up under his own roof (12-24, 5:18 PM): for the release after World 7, not in d8424dcd8
 READ-1's find: he hangs from his own roof, the thumb has lifted and pushes up again. A slow push was not heard, a quick one let him fall. Now, where that roof leads up, a fresh push, slow or quick, does what the held one does.
-1. **What it takes away:** under such a roof a quick flick straight up no longer lets him go. Down does, a flick that leans does, the Jump button does. Under a roof that leads up nowhere all is as before.
+1. **What it takes away:** under such a roof a quick flick straight up no longer lets him go. Down does, the Jump button does, and a leaning flick only when it is fast (READ-1: 50 px over and up in 150 ms, not in 180; on the Pad at any speed). Down is the way off: no tip should count on the lean. Under a roof that leads up nowhere all is as before.
 2. The touch code is not changed: the engine tells the thumb that such a roof is a climb (`roofLeadsUp`, engine.ts onVine).
 CHECKED: a child's finger, Normal seed 3, both ways up, at the door (upright one heart lost on the last floor); pace whole; 193 tests. NOT run: Easy by finger, DIRECT-64's holds, READ-1.
 
