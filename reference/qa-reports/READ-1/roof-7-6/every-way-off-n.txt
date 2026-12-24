@@ -1,0 +1,40 @@
+sideways beat 3 5134,2486 L up slow held   off at 2977 ms | 5134,2486 roof > 5118,2120 floor
+upright beat 3 4494,1926 L up slow held   off at 2976 ms | 4494,1926 roof > 4478,1560 floor
+sideways beat 3 5134,2486 L up quick held  HOLDS | 5134,2486 roof > 5166,2242 wall
+sideways beat 3 5134,2486 L UP FLICK       HOLDS | 5134,2486 roof > 5166,2482 wall
+sideways beat 3 5134,2486 L UP FLICK x3    HOLDS | 5134,2486 roof > 5166,2402 wall
+sideways beat 3 5134,2486 L down held      off at 624 ms | 5134,2486 roof > 5134,2540 floor
+sideways beat 3 5134,2486 L down flick     off at 514 ms | 5134,2486 roof > 5134,2540 floor
+sideways beat 3 5134,2486 L lean 45 right  HOLDS | 5134,2486 roof > 5166,2482 wall
+sideways beat 3 5134,2486 L lean 45 left   HOLDS | 5134,2486 roof > 5166,2482 wall
+sideways beat 3 5134,2486 L lean 20 right  HOLDS | 5134,2486 roof > 5166,2482 wall
+sideways beat 3 5134,2486 L lean 20 left   HOLDS | 5134,2486 roof > 5166,2482 wall
+sideways beat 3 5134,2486 L lean 45R held  HOLDS | 5134,2486 roof > 5166,2412 wall
+sideways beat 3 5134,2486 L lean 45L held  HOLDS | 5134,2486 roof > 5166,2397 wall
+sideways beat 3 5134,2486 L tap            HOLDS | 5134,2486 roof > 5134,2486 roof
+sideways beat 3 5134,2486 L side left      HOLDS | 5134,2486 roof > 5030,2486 roof
+sideways beat 3 5134,2486 L side right     HOLDS | 5134,2486 roof > 5166,2482 wall
+sideways beat 3 5134,2486 R up slow held   off at 2912 ms | 5134,2486 roof > 5118,2120 floor
+sideways beat 3 5134,2486 R up quick held  HOLDS | 5134,2486 roof > 5166,2257 wall
+sideways beat 3 5134,2486 R UP FLICK       HOLDS | 5134,2486 roof > 5166,2482 wall
+sideways beat 3 5134,2486 R UP FLICK x3    HOLDS | 5134,2486 roof > 5166,2407 wall
+sideways beat 3 5134,2486 R down held      off at 527 ms | 5134,2486 roof > 5134,2540 floor
+sideways beat 3 5134,2486 R down flick     off at 458 ms | 5134,2486 roof > 5134,2540 floor
+sideways beat 3 5134,2486 R lean 45 right  HOLDS | 5134,2486 roof > 5166,2482 wall
+sideways beat 3 5134,2486 R lean 45 left   HOLDS | 5134,2486 roof > 5166,2482 wall
+sideways beat 3 5134,2486 R lean 20 right  HOLDS | 5134,2486 roof > 5166,2482 wall
+sideways beat 3 5134,2486 R lean 20 left   HOLDS | 5134,2486 roof > 5166,2482 wall
+sideways beat 3 5134,2486 R lean 45R held  HOLDS | 5134,2486 roof > 5166,2412 wall
+sideways beat 3 5134,2486 R lean 45L held  HOLDS | 5134,2486 roof > 5166,2412 wall
+sideways beat 3 5134,2486 R tap            HOLDS | 5134,2486 roof > 5134,2486 roof
+sideways beat 3 5134,2486 R side left      HOLDS | 5134,2486 roof > 5034,2486 roof
+sideways beat 3 5134,2486 R side right     HOLDS | 5134,2486 roof > 5166,2482 wall
+sideways beat 6 12108,3046 L up slow held   HOLDS | 12108,3046 roof > 12140,2712 wall
+sideways beat 6 13368,3466 L up slow held   HOLDS | 13356,3466 roof > 13048,3422 wall
+sideways beat 6 13368,3466 L up quick held  HOLDS | 13368,3466 roof > 13152,3466 roof
+sideways beat 6 13368,3466 L UP FLICK       HOLDS | 13368,3466 roof > 13340,3466 roof
+sideways beat 6 13368,3466 L UP FLICK x3    HOLDS | 13368,3466 roof > 13296,3466 roof
+sideways beat 6 13368,3466 L down held      off at 581 ms | 13368,3466 roof > 13368,3520 floor
+sideways beat 6 13368,3466 L down flick     off at 519 ms | 13368,3466 roof > 13368,3520 floor
+sideways beat 6 13368,3466 L lean 45 right  HOLDS | 13368,3466 roof > 13340,3466 roof
+sideways beat 6 13368,3466 L lean 45 left   HOLDS | 13368,3466 roof > 13340,3466 roof
