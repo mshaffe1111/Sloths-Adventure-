@@ -5,13 +5,13 @@ Matt can say yes to one without the other. **Nothing is spent. Every run is Matt
 
 | | Buys | Price | On the machine |
 |---|---|---|---|
-| **Run 1: Worlds 6 and 7** | 53 pictures (twelve struck at 8 PM: sculpted for $0, in the levels). All the animals and mud of World 6; for World 7 the Golem's sleeping face, the sentries (dust, moss in hand, bald), the three ledges, the great nose, the great hand | **$4.32 to $5.96** | 113 to 150 min |
+| **Run 1: Worlds 6 and 7** | 32 pictures; first the Golem's sleeping face. World 6's mud, basket, roof leaves, root bars; for World 7 the sentries (dust, moss in hand, bald) and the great hand. (33 were struck on 12-23: sculpted for $0 and in the levels) | **$2.50 to $3.90** | 55 to 77 min |
 | **Run 3: the ten friends, and repairs** | 8 pictures: the ten stone heads, awake and asleep; and whatever of run 1 must be painted again | **$0.84 to $2.06** | 18 to 30 min, the rest is for repairs |
 | **Run 8: World 8** | 8 pictures and his walk: Pokey walking asleep, letting go of the flower, the flower, the bed of fireflies | **$1.58 to $2.75** | 35 to 57 min |
-| Run 2: World 6 nicer | 33 pictures nobody waits for: in-between faces, the mill, the river bed, the giant under 6-9, the ship's parts in paint | $2.46 to $3.67 | 54 to 74 min |
+| Run 2: World 6 nicer | 27 pictures nobody waits for: in-between faces, the mill, the river bed, the giant under 6-9, the ship's parts in paint | $1.96 to $2.98 | 43 to 60 min |
 
 The high figure is each run's whole time limit, which is what we have charged since 12-17. Run 3 is the repair run: nearly every past job needed one.
-**Matt is needed for the tap and the first two pictures of run 1:** the manatee about 6 to 15 minutes in, the Golem's sleeping face about 15 to 20 minutes after her. The rest paints without him.
+**Matt is needed for the tap and the first picture of run 1:** the Golem's sleeping face, about 7 to 16 minutes in. The rest paints without him; nothing else in run 1 is made from it.
 The lead: runs 1 and 8 now, 3 after them. Run 2 is not asked for; only if something still bothers us in the levels.
 
 ## 1. What we already own
@@ -49,12 +49,9 @@ clearness at each level's own places. I shot one place, on a toy level.
 Sizes come from the engine lanes' own stand-ins (herd, basket, leaf, lights, mud, tide, stroke, claw), read from their branches this morning. A painted piece drops in by its name.
 Edits start from a picture picked in the same run, or from one we own, so an animal stays the same animal.
 
-### Run 1: everything Worlds 6 and 7 need: 53 pictures, 128 tries
+### Run 1: everything Worlds 6 and 7 need: 32 pictures, 78 tries
 | Picture | Kind | Size in the game, px | First level | Does he stand on it? | Tries |
 |---|---|---|---|---|---|
-| manatee | new | 336x176 | 6-3 | yes: 156 px of flat back, 26 over the water | 4 |
-| calf | new | 221x113 | 6-3 | yes: 100 px, 20 over the water | 3 |
-| heron | new | 104x200 body, head 86x40 | 6-3 | yes: his crown is the floor | 3 |
 | mudwall | new | 170x185 round a 100x150 box | 6-1, 6-4 | he digs through it | 3 |
 | mudmound | new | 196x98 round a 120x86 box | 6-1, 6-4 | he digs through it | 3 |
 | mudplug | new | 120x70 box, 25 more down both sides, 35 of belly | 6-4 | yes, on its top edge; it sinks as he digs | 3 |
@@ -73,38 +70,20 @@ Edits start from a picture picked in the same run, or from one we own, so an ani
 | rootbars | new | 32x270 | 6-6 | no: a firefly fits through, he does not | 3 |
 | lunch | new | lunch 52x46, spoon 22x64 | 6-1, 6-4 | no | 3 |
 | farstilts | new | 264x400, far away | 6-1 | no: a far view | 2 |
-| manateewide | edit | 336x176 | 6-3 | yes | 2 |
-| manateeblink | edit | 336x176 | 6-3 | yes | 2 |
-| manateevine | edit | 250x160 of her | 6-9 | no | 2 |
-| manateechew | edit | 336x176 | 6-3 | yes | 2 |
 | mudbite1 | edit | 170x185 | 6-1, 6-4 | he digs through it | 2 |
 | mudbite2 | edit | 170x185 | 6-1, 6-4 | he digs through it | 2 |
 | moundbite1 | edit | 196x98 | 6-1, 6-4 | he digs through it | 2 |
 | moundbite2 | edit | 196x98 | 6-1, 6-4 | he digs through it | 2 |
-| calfwide | edit | 221x113 | 6-3 | yes | 2 |
-| calfblink | edit | 221x113 | 6-3 | yes | 2 |
 | caimanwide | edit | 262x96 | 6-3 | yes: not on the open jaw | 2 |
-| calfhaul | edit | 136x104 | 6-9 | no | 2 |
-| heronhaul | edit | 150x104 | 6-9 | no | 2 |
-| turtlesit | edit | 96x60 | 6-9 | no | 2 |
-| turtlesitshut | edit | 96x60 | 6-9 | no | 2 |
-| turtlehaul | edit | 104x66 | 6-9 | no | 2 |
 | sentrysleep | edit | 96 tall with the spear | 7-5 | no | 2 |
 | dustheavy | edit | 96 tall | 7-5 | no | 2 |
 | dustlight | edit | 96 tall | 7-5 | no | 2 |
-| ledges | new | three, each 84x34 | 7-2 | yes | 4 |
-| noseface | new | 370x270 and 265 wide; its nose 140 wide, 70 up | 7-2 | yes: on the upper side of the tip of its nose, nostrils under his feet | 4 |
-| ledgesawake | edit | three, 84 wide | 7-2 | yes | 2 |
-| noseopen | edit | 370x270 | 7-2 | yes | 2 |
-| nosebreath | edit | 370x270 | 7-2 | yes | 2 |
-| nosesneeze | edit | 370x270 | 7-2 | no: he is in the air by then | 2 |
 | mossoff | edit | 96 tall with the spear | 7-5, 7-9 | no | 2 |
 | bald | edit | 96 tall with the spear | 7-5, 7-9 | no | 2 |
 | golemface | edit | 340x640 far off; 505 wide near | 7-1, 7-3, 7-7 | no | 3 |
 | greathand | new | 300x110 | 7-6 | yes: in its palm | 3 |
 | brokenends | new | 60x300, two of them | 7-3, 7-6 | no | 3 |
 | pokeylookup | edit | his own size, 89 standing | 7-6 | he himself | 3 |
-| calfup | edit | 136x104 of it | 6-9 | no | 2 |
 
 ### Run 3: the ten friends, and what must be painted again: 8 pictures, 20 tries
 | Picture | Kind | Size in the game, px | First level | Does he stand on it? | Tries |
@@ -118,18 +97,13 @@ Edits start from a picture picked in the same run, or from one we own, so an ani
 | friends3shut | edit | each 58 | 7-3, 7-8 | no | 2 |
 | friends4shut | edit | each 58 | 7-3, 7-8 | no | 2 |
 
-### Run 2: World 6 nicer: 32 pictures, 72 tries
+### Run 2: World 6 nicer: 27 pictures, 62 tries
 | Picture | Kind | Size in the game, px | First level | Does he stand on it? | Tries |
 |---|---|---|---|---|---|
 | ribs | new | 512x300, repeats | 6-4 | no: behind him | 2 |
-| manateehalf | edit | 336x176 | 6-3 | yes | 2 |
-| manateein | edit | 336x176 | 6-3 | yes | 2 |
-| manateeout | edit | 336x176 | 6-3 | yes | 2 |
-| calfhalf | edit | 221x113 | 6-3 | yes | 2 |
 | turtlekind | edit | 160x110 | 6-3 | yes: 108 px of shell | 2 |
 | turtlewide | edit | 181x149 | 6-3 | yes | 2 |
 | caimanhalf | edit | 262x96 | 6-3 | yes | 2 |
-| heronwide | edit | 86x40 | 6-3 | yes | 2 |
 | dotthree | edit | 46 tall | 6-4 | no | 3 |
 | dotasleep | edit | 46 tall | 6-4 | no | 3 |
 | mill | new | 640x420, behind | 6-7 | no: behind him | 3 |
@@ -190,17 +164,16 @@ Folder `day/`: `mkspec.py` (every prompt), `spec-1` (`1a` to `1d`), `-2, -3, -8.
 - **Run 1 paints in four parts** (`mkspec.py`): the manatee and five that others are made from; the Golem's face and every edit of a picture we own; the other new pictures; the other edits.
   The Golem's face comes on a sheet of its own (sheet 1). Nothing in the run hangs on it, so his yes holds nothing up; if he wants it different, `extra.json` paints it again at once as long
   as part b runs (about half an hour), later in part d.
-- **Matt sees the first picture before all else:** the manatee in run 1, Pokey walking asleep in run 8. Four tries each. As soon as sheet 0 is whole, fetch it, push it and show him.
-  - **He likes it:** its line in `picks.txt` ("manatee 37", "sleepkey 23"). That line is his yes. Only then is painted what is made from it: her calf and all their faces; Pokey's walk.
+- **Matt sees the first picture before all else:** the Golem's sleeping face in run 1 (three tries), Pokey walking asleep in run 8 (four). As soon as sheet 0 is whole, fetch it, push it and show him.
+  - **He likes it:** its line in `picks.txt` ("golemface 37", "sleepkey 23"). That line is his yes. In run 8 only then is painted what is made from it, Pokey's walk.
   - **He wants it different:** new words in `extra.json` (the spec's own form, new seeds). It is painted again next, on the same machine.
   - **He says stop:** `touch stop`. Nothing more is painted after the try in hand. Then end the machine, or it is charged to its limit.
   - **No answer yet:** everything that does not hang on it goes on. What does waits to the end, five minutes more, and is then left out.
-- **While it paints:** each other sheet comes as soon as its pictures are whole (`cat sheet-<k>.jpg.b64`). **What others are made from is picked then, by eye:** calf, heron, fish,
-  mudwall, mudmound, turtlesit, doorhead, headside, doorbody, sentrysleep, ledges (run 1), bloom (run 8). No line: it takes try 23. In part b `turtlesit` and `sentrysleep` are needed first,
-  about 20 minutes after the Golem's face; the others not before part d.
+- **While it paints:** each other sheet comes as soon as its pictures are whole (`cat sheet-<k>.jpg.b64`). **What others are made from is picked then, by eye:** sentrysleep
+  (early, right after the Golem's face), mudwall, mudmound (run 1), bloom (run 8). No line: it takes try 23.
 - **His walk (run 8)** is made by Wan, as his idles were on 11-26: the picked picture is its first and its last frame, so it closes on itself. 33 frames, every second one is ours: 16.
 - **Bring back:** `python grab.py <tag> <take> ...`, then cat its parts and check the md5; the walk's parts are ready as `walk-s<seed>.p<k>`. Fetch as they land, never at the end: twice a run was lost that way.
-- **Run 2 needs run 1's picks** pushed first as `day/refs/pick-manatee.png`, `pick-calf.png`, `pick-heron.png`.
+- **Run 2 needs nothing of run 1 any more.**
 - **Rehearsed here with a stand-in painter,** run 1 with yes, no answer, stop, a different manatee and a different Golem; run 3; run 8 with yes, no answer and "different". Each did what it should. The real painter has not seen these prompts.
 
 **Where the price comes from** (HF-SPEND's real runs, the same machine at $2.75 an hour): 21 new pictures in 513 s (24 s each) on 12-09, 22 at about 21 s on 11-15, 16 tall ones at
@@ -209,9 +182,9 @@ about 33 s; edits 62 s on 12-21, about 70 s on 11-14; Wan 79 to 98 s for 33 fram
 
 | Run | Pictures | Tries: new, edits | Minutes | Limit | Price |
 |---|---|---|---|---|---|
-| 1 | 53 | 66, 62 | 94 to 126 | 130 | $4.32 to $5.96 |
+| 1 | 32 | 48, 30 | 55 to 77 | 85 | $2.50 to $3.90 |
 | 3 | 8, and repairs | 12, 8 | 18 to 30 | 45 | $0.84 to $2.06 |
-| 2 | 32 | 40, 32 | 53 to 72 | 80 | $2.41 to $3.67 |
+| 2 | 27 | 40, 22 | 43 to 60 | 65 | $1.96 to $2.98 |
 | 8 | 8 and 4 walks | 6, 16 | 35 to 57 | 60 | $1.58 to $2.75 |
 
 **Left at Hugging Face:** the log stands at about $52.66 on 12-19. World 5's two runs of 12-21 are not in it (about $4.35 by their reports), so about $48. That is worked out, not
@@ -226,7 +199,7 @@ read from the bill. World 5's painting day, if it is still to come, takes up to 
 1. **No picture has been painted from these prompts.** I ran the whole run script here with a stand-in for the painter. The prompts themselves are untested.
 2. **Edits may move the animal.** On 12-08 some came back mirrored or re-framed, and one long edit took 176 s instead of 65. If they are that slow, run 1 loses its last edits.
 3. **The bright pink behind green things** can leave a pink rim. The cutter handles it, but the leaves will need a look.
-4. **The manatee must be kind and also flat enough to stand on.** That is the hardest single picture. Hence four tries and first place.
+4. (The manatee: no longer painted.)
 5. **Two things in one picture** (lunch and spoon; clods; three weeds; three fish) sometimes run together. They are cheap to paint again alone.
 6. **World 7's round head must read as a friendly doorkeeper, not as anybody's holy figure.** The prompts say so; I look at each take for it before anybody else sees it.
 7. **The Golem's sleeping face is made from the painted face in his lair.** If Matt does not like that face, nothing else of him should be painted.

@@ -14,78 +14,6 @@
    ]
   },
   {
-   "name": "manateehalf",
-   "src": "file:refs/pick-manatee.png",
-   "prompt": "The same animal as in the picture, exactly: the same body, size, place, colours, outline and moss, on the same flat plain background. Change only this: a yawn beginning: her mouth a little open, her eye half shut",
-   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, teeth",
-   "w": 1344,
-   "h": 768,
-   "margin": 0,
-   "pad": [
-    200,
-    200,
-    200
-   ],
-   "seeds": [
-    11,
-    23
-   ]
-  },
-  {
-   "name": "manateein",
-   "src": "file:refs/pick-manatee.png",
-   "prompt": "The same animal as in the picture, exactly: the same body, size, place, colours, outline and moss, on the same flat plain background. Change only this: she has taken a very deep breath: both her cheeks blown up round and full, her lips shut tight, her eye open",
-   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, teeth, open mouth",
-   "w": 1344,
-   "h": 768,
-   "margin": 0,
-   "pad": [
-    200,
-    200,
-    200
-   ],
-   "seeds": [
-    11,
-    23
-   ]
-  },
-  {
-   "name": "manateeout",
-   "src": "file:refs/pick-manatee.png",
-   "prompt": "The same animal as in the picture, exactly: the same body, size, place, colours, outline and moss, on the same flat plain background. Change only this: she blows out one great breath straight up: her muzzle lifted to the sky, her lips a small round O, her eye shut",
-   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, teeth, water, spray",
-   "w": 1344,
-   "h": 768,
-   "margin": 0,
-   "pad": [
-    200,
-    200,
-    200
-   ],
-   "seeds": [
-    11,
-    23
-   ]
-  },
-  {
-   "name": "calfhalf",
-   "src": "file:refs/pick-calf.png",
-   "prompt": "The same animal as in the picture, exactly: the same body, size, place, colours, outline and moss, on the same flat plain background. Change only this: a yawn beginning: its mouth a little open, its eye half shut",
-   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, teeth",
-   "w": 1152,
-   "h": 704,
-   "margin": 0,
-   "pad": [
-    200,
-    200,
-    200
-   ],
-   "seeds": [
-    11,
-    23
-   ]
-  },
-  {
    "name": "turtlekind",
    "src": "file:refs/turtle.png",
    "prompt": "The same animal as in the picture, exactly: the same body, size, place, colours, outline and moss, on the same flat plain background. Change only this: it is asleep and content: its eye softly shut, its brow smooth and not cross, its mouth a small gentle smile, the top of its shell a little flatter",
@@ -129,24 +57,6 @@
    "w": 1344,
    "h": 768,
    "margin": 0.1,
-   "pad": [
-    200,
-    200,
-    200
-   ],
-   "seeds": [
-    11,
-    23
-   ]
-  },
-  {
-   "name": "heronwide",
-   "src": "file:refs/pick-heron.png",
-   "prompt": "The same animal as in the picture, exactly: the same body, size, place, colours, outline and moss, on the same flat plain background. Change only this: a YAWN: its long bill wide open, its eye shut; the crown stays level",
-   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, flying, water",
-   "w": 832,
-   "h": 1216,
-   "margin": 0,
    "pad": [
     200,
     200,

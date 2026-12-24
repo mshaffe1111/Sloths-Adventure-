@@ -1,15 +1,13 @@
 {
- "gate": "manatee",
- "wait": [
-  "calf"
- ],
+ "gate": "golemface",
+ "wait": [],
  "items": [
   {
-   "name": "calf",
-   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, clean dark brown outline, soft rounded shading, one soft light from the upper left, muted mossy mangrove swamp colours, one small baby manatee calf floating level in exact side profile, facing RIGHT, a short plump soft grey body, a flat little back, a big round head and a big shining curious eye, small whiskery muzzle, one little paddle flipper, a round paddle tail at the left, very sweet, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain bright magenta pink background",
-   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, sloth, monkey, sky, clouds, cropped, cut off, gradient background, scenery behind, floor, cast shadow, three-quarter view, perspective, top view, walrus, tusks, seal, ears, teeth, moss hat, back legs",
-   "w": 1152,
-   "h": 704,
+   "name": "mudwall",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, clean dark brown outline, soft rounded shading, one soft light from the upper left, muted mossy mangrove swamp colours, one tall slumped wall of dark wet river mud: at the top a thick torn clinging edge where it hangs on, a straight heavy body, bulging and sagging outward at the foot on both sides, heavy soft folds sliding down over one another, dark grey-brown, glistening wet highlights, a few slow drips, rounded and heavy everywhere, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain bright magenta pink background",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, sloth, monkey, sky, clouds, cropped, cut off, gradient background, scenery behind, floor, cast shadow, three-quarter view, perspective, top view, rock, stone, bricks, holes, sponge, cork, bread, wood, roots, plants, face, animal, dessert, dry, cracked",
+   "w": 960,
+   "h": 1056,
    "seeds": [
     11,
     23,
@@ -188,19 +186,6 @@
    "seeds": [
     11,
     23
-   ]
-  },
-  {
-   "name": "ledges",
-   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, clean dark brown outline, soft rounded shading, one soft light from the upper left, old temple colours, weathered stone with moss and hairline cracks, three separate small thick stone ledges far apart from one another in a row, each with one small simple sleeping face carved low in the middle of its front, eyelids shut: the first is a long ROUND stone like a loaf with fully rounded ends, the second is a SQUARE-cut block with sharp corners, the third is a soft slumped stone with very big heavy drooping eyelids and a tiny yawn-tired mouth; every one has a flat level top, and all three are equally wide and equally high, about two and a half times as wide as high, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain bright magenta pink background",
-   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, sloth, monkey, sky, clouds, cropped, cut off, gradient background, scenery behind, floor, cast shadow, three-quarter view, perspective, top view, human, man, woman, real religious figure, buddha, topknot, hair curls, long earlobes, crown, halo, moai, easter island, totem, open eyes, body, water, two faces on one stone, sloping top, four stones",
-   "w": 1536,
-   "h": 640,
-   "seeds": [
-    11,
-    23,
-    37,
-    51
    ]
   },
   {

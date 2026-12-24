@@ -1,6 +1,6 @@
 """Whose turn it is (ART-W6): the painter asks this before every try, so what is written from outside while it paints is obeyed at once.
   stop                     a file of this name: nothing more is painted
-  picks.txt                lines "manatee 37": the take the edits start from. THE FIRST PICTURE'S LINE IS MATT'S YES (the spec's gate: run 1 the manatee, run 8 Pokey
+  picks.txt                lines "manatee 37": the take the edits start from. THE FIRST PICTURE'S LINE IS MATT'S YES (the spec's gate: run 1 the Golem's sleeping face, run 8 Pokey
                            walking asleep): without it nothing made after it is painted
   extra.json               {"items": [...]} in the spec's own form: painted next (she again, with other words); renamed extra-done-<n>.json once read
 What waits for her yes goes to the end of the queue; there it waits `patience` s, then it is left out. Every other pick with no line: take 23."""

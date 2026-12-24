@@ -1,8 +1,6 @@
 {
- "gate": "manatee",
- "wait": [
-  "calf"
- ],
+ "gate": "golemface",
+ "wait": [],
  "items": [
   {
    "name": "golemface",
@@ -65,42 +63,6 @@
    "prompt": "The same animal as in the picture, exactly: the same body, size, place, colours, outline and moss, on the same flat plain background. Change only this: a huge slow YAWN: its upper jaw is lifted straight up, its mouth wide open and pink inside with a few small blunt teeth, its eye still shut; body, legs and tail do not move",
    "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, angry, open eye, roaring, blood",
    "w": 1344,
-   "h": 768,
-   "margin": 0.1,
-   "pad": [
-    200,
-    200,
-    200
-   ],
-   "seeds": [
-    11,
-    23
-   ]
-  },
-  {
-   "name": "turtlesit",
-   "src": "file:refs/turtle.png",
-   "prompt": "The same animal as in the picture, exactly: the same body, size, place, colours, outline and moss, on the same flat plain background. Change only this: he is a very old turtle sitting comfortably and looking up at the sky with a mild eye wide open, his brow smooth and not cross, his neck a little stretched up",
-   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, angry, frown, teeth",
-   "w": 1024,
-   "h": 768,
-   "margin": 0.1,
-   "pad": [
-    200,
-    200,
-    200
-   ],
-   "seeds": [
-    11,
-    23
-   ]
-  },
-  {
-   "name": "turtlehaul",
-   "src": "file:refs/turtle.png",
-   "prompt": "The same animal as in the picture, exactly: the same body, size, place, colours, outline and moss, on the same flat plain background. Change only this: he pulls with all his might: his neck stretched straight forward, the end of one thin pale vine held tight in his closed mouth, the vine running straight ahead out of the picture, his feet braced wide, his eye squeezed shut, his brow not angry",
-   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, angry, teeth, open mouth",
-   "w": 1024,
    "h": 768,
    "margin": 0.1,
    "pad": [
@@ -185,24 +147,6 @@
     11,
     23,
     37
-   ]
-  },
-  {
-   "name": "turtlesitshut",
-   "src": "file:out/pick-turtlesit.png",
-   "prompt": "The same animal as in the picture, exactly: the same body, size, place, colours, outline and moss, on the same flat plain background. Change only this: his eye is peacefully shut",
-   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, open eye",
-   "w": 1024,
-   "h": 768,
-   "margin": 0,
-   "pad": [
-    200,
-    200,
-    200
-   ],
-   "seeds": [
-    11,
-    23
    ]
   },
   {

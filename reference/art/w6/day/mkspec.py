@@ -146,20 +146,22 @@ I = [
 ]
 assert len({i['name'] for i in I}) == len(I)
 # (struck, 12-23 8 PM, the lead: sculpted in $0 and in the levels, reference/art/w7-heads, w6-friends)
-STRUCK = {'doorhead', 'doorbody', 'headside', 'headback', 'headeye', 'headeyeside', 'doorstand', 'fish', 'fishlook', 'jackfruit', 'rootsprung', 'spear', 'arch'}
+STRUCK = {'doorhead', 'doorbody', 'headside', 'headback', 'headeye', 'headeyeside', 'doorstand', 'fish', 'fishlook', 'jackfruit', 'rootsprung', 'spear', 'arch',
+          # (the lead, 8:26 PM: and what the accepted sculpted ones have taken the place of; from run 2 what would have been made from them)
+          'noseface', 'noseopen', 'nosebreath', 'nosesneeze', 'ledges', 'ledgesawake', 'manatee', 'manateewide', 'manateeblink', 'manateevine', 'manateechew', 'calf', 'calfwide', 'calfblink', 'calfhaul', 'calfup',
+          'heron', 'heronhaul', 'turtlesit', 'turtlesitshut', 'turtlehaul', 'manateehalf', 'manateein', 'manateeout', 'calfhalf', 'heronwide'}
 if os.environ.get('ALSO'): STRUCK |= set(os.environ['ALSO'].split(','))
 assert STRUCK <= {i['name'] for i in I}; I = [i for i in I if i['name'] not in STRUCK]
-GATE = {1: ('manatee', ['calf']), 2: ('', []), 3: ('', []), 8: ('sleepkey', [])}  # (the first picture, Matt's to like; what else waits for his yes, beside the edits made from it)
+GATE = {1: ('golemface', []), 2: ('', []), 3: ('', []), 8: ('sleepkey', [])}  # (the first picture, Matt's to like; what else waits for his yes, beside the edits made from it)
 for r in (1, 2, 3, 8): json.dump({'gate': GATE[r][0], 'wait': GATE[r][1], 'items': [{k: v for k, v in i.items() if k not in ('run', 'game', 'level', 'on')} for i in I if i['run'] == r]}, open(f'{H}/spec-{r}.json', 'w'), indent=1)
 B8 = ('bloom', 'bloomhalf', 'bloomshut', 'firebed')  # (run 8 in two halves: Pokey first, so Matt sees him first; then the flower and the bed of lights)
 x = json.load(open(H + '/spec-8.json')); [json.dump({**x, 'items': [i for i in x['items'] if (i['name'] in B8) == b]}, open(f'{H}/spec-8{k}.json', 'w'), indent=1) for k, b in (('a', False), ('b', True))]
-# (run 1 in four: the manatee and what others are made from, so his answer to her is obeyed at once; then the edit painter: the Golem's face, the second picture Matt sees, and every edit
-# of a picture we own, those made from a take of the same part last, so there is time to pick; then the other new pictures; then the other edits)
-x = json.load(open(H + '/spec-1.json')); N = {i['name']: i for i in x['items']}; EARLY = [n for n in ('manatee', 'heron', 'mudwall', 'noseface') if n in N]
+# (run 1 in three: the edit painter first, for the Golem's sleeping face, the first picture Matt sees, and every edit of a picture we own; then the new pictures; then the edits made from those)
+x = json.load(open(H + '/spec-1.json')); N = {i['name']: i for i in x['items']}
 own = [n for n, i in N.items() if i.get('src', '').startswith('file:refs/')]; own = ['golemface'] + [n for n in own if n != 'golemface']; own += [n for n, i in N.items() if i.get('src', '')[14:-4] in own]
-part = {'a': EARLY, 'b': own, 'c': [n for n, i in N.items() if 'src' not in i and n not in EARLY], 'd': [n for n, i in N.items() if 'src' in i and n not in own]}
+part = {'b': own, 'c': [n for n, i in N.items() if 'src' not in i], 'd': [n for n, i in N.items() if 'src' in i and n not in own]}
 assert sorted(sum(part.values(), [])) == sorted(N)
-json.dump({**x, 'alone': ['golemface'], 'items': [N[n] for v in part.values() for n in v]}, open(H + '/spec-1.json', 'w'), indent=1)
+json.dump({**x, 'items': [N[n] for v in part.values() for n in v]}, open(H + '/spec-1.json', 'w'), indent=1)
 for k, v in part.items(): json.dump({**x, 'items': [N[n] for n in v]}, open(f'{H}/spec-1{k}.json', 'w'), indent=1); print('1' + k, len(v), sum(len(N[n]['seeds']) for n in v), 'tries')
 with open(os.environ.get('LIST', os.devnull), 'w') as f:
     for r, t in ((1, 'Run 1: everything Worlds 6 and 7 need'), (3, 'Run 3: the ten friends, and what must be painted again'), (2, 'Run 2: World 6 nicer'), (8, 'Run 8: World 8')):

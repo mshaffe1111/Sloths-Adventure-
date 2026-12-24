@@ -1,7 +1,7 @@
 """World 7's two little sloth statues (ART-W6, 12-23), carved out of Matt's own pictures (props-made/w7c.webp and w7c-b.webp, `sloth-statue`): his drawing stays, line for line. His lines become cuts
 in the stone, every part between them gets its own roundness, the light and the skin of the wall's stone; old chips, a little moss. python3 statues.py <out dir>  -> w7c.webp, w7c-b.webp, same places. The urn, the column, the archway and the
 brazier beside them go the same way (`mixed`): his roots, moss and leaves keep their colour. (The green family of props/dressnew-w7.webp is no work for it: it is shaded already, and carving
-it twice is mush. It wants quieter colours only.)"""
+it twice is mush. Its monkey gets quieter colours only.)"""
 from sculpt import *
 import sys, json
 P = ROOT + '/src/assets/w6to10/props-made/'
@@ -38,3 +38,7 @@ if __name__ == '__main__':
             if f in ('sloth-statue', 'fig-roots'): continue
             b = (q['x'], q['y'], q['x'] + q['w'], q['y'] + q['h']); keep(A, b, carved(np.asarray(A.crop(b)), dict(moss=[], cracks=[], chips=[]), 61 + z * 7 + len(n), True), f'{sys.argv[1]}/{n}-{f}.png')
         q = json.load(open(P + n + '.json'))['frames']['sloth-statue']; b = (q['x'], q['y'], q['x'] + q['w'], q['y'] + q['h']); im = np.asarray(A.crop(b)); o = carved(im, k, 41 + len(n)); keep(A, b, o, f'{sys.argv[1]}/{n}-statue.png'); A.save(f'{sys.argv[1]}/{n}.webp', quality=90, method=6, alpha_quality=95); print(n, os.path.getsize(P + n + '.webp') // 1024, '->', os.path.getsize(f'{sys.argv[1]}/{n}.webp') // 1024, 'KB')
+    # the green monkey (props/dressnew-w7.webp, `w7MonkeyStatue`): shaded well already, so nothing is cut; only his colours come down to the ruin's: the blue out of his stone, his moss like the wall's
+    f = ROOT + '/src/assets/props/dressnew-w7.webp'; A = Image.open(f).convert('RGBA'); b = (0, 508, 250, 849); a = np.asarray(A.crop(b)).astype(np.float32); c = a[..., :3]; g = (c @ np.array((.3, .59, .11), np.float32))[..., None]
+    green = smooth(18, 60, c[..., 1] - np.maximum(c[..., 0] * .86, c[..., 2]))[..., None]; q = lerp(g * np.array((1.05, 1., .89)) * .84 + (c - g) * np.array((.3, .3, .18)), g * np.array((.98, .99, .84)) * .8 + (c - g) * np.array((.6, .6, .5)), green); warm = smooth(4, 26, c[..., 0] - c[..., 2])[..., None] * (1 - green); q = lerp(q, g * np.array((1.04, 1., .88)) * .9 + (c - g) * .5, warm)
+    out = Image.fromarray(np.dstack([np.clip(q, 0, 255), a[..., 3]]).astype(np.uint8), 'RGBA'); out.save(sys.argv[1] + '/monkey.png'); A.paste(out, b[:2]); A.save(f'{sys.argv[1]}/dressnew-w7.webp', quality=90, method=6, alpha_quality=95); print('dressnew-w7', os.path.getsize(f) // 1024, '->', os.path.getsize(f'{sys.argv[1]}/dressnew-w7.webp') // 1024, 'KB')

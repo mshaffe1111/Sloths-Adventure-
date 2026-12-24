@@ -2,6 +2,7 @@
 Names and sizes are RINGS_FRAMES' (ringsArt.ts) and V_FRAMES' (theVArt.ts) own. The warning keeps what makes it seen: a bright line between two dark ones, thicker toward us, on any water."""
 from cows import *
 DEEP, MID, HIGH, WHITE = (34, 44, 48), (128, 143, 146), (196, 209, 209), (250, 253, 251)
+CATCH = (203, 215, 216)  # (the ring's own white, a fifth down: water that catches light, not the whitest thing there is; the lead, 12-23)
 def ell(cx, cy, rx, ry, n=60, wob=0., r=None): return [[(cx + math.cos(t) * rx * (1 + (r.normal(0, wob) if r is not None else 0)), cy + math.sin(t) * ry * (1 + (r.normal(0, wob) if r is not None else 0))) for t in np.linspace(0, TAU, n, False)]]
 def tear(o, x, y, k, lean=0.):
     """a drop, its point up"""
@@ -23,22 +24,22 @@ def ring(o, i):
     # (one whole dark line under all of it, so that it is seen on any water, wherever the strokes run thin)
     whole = [(cx + math.cos(t) * rx, cy + math.sin(t) * ry) for t in np.linspace(0, TAU, 160)]; c = np.zeros((o.H, o.W), np.uint8); cv2.polylines(c, [np.round((np.array(whole) - (o.x, o.y)) * S * 16).astype(np.int32)], True, 255, round(5.4 * S), cv2.LINE_AA, 4); paint(o, cv2.GaussianBlur(c / 255., (0, 0), .35 * S).astype(np.float32), DEEP, .86)
     for a0, a1, near, P in A: paint(o, cv2.GaussianBlur(stroke(o, P, lerp(7.2, 10.4, near)).astype(np.float32), (0, 0), .3 * S), DEEP, .92)
-    c = np.zeros((o.H, o.W), np.uint8); cv2.polylines(c, [np.round((np.array(whole) - (o.x, o.y)) * S * 16).astype(np.int32)], True, 255, round(2. * S), cv2.LINE_AA, 4); paint(o, c / 255., (206, 218, 219))
-    for a0, a1, near, P in A: w = lerp(3.7, 6.2, near); b = stroke(o, P, w); paint(o, b, (150, 168, 172)); up = [(x, y - w * .13) for x, y in P]; paint(o, stroke(o, up, w * .74), WHITE)
+    c = np.zeros((o.H, o.W), np.uint8); cv2.polylines(c, [np.round((np.array(whole) - (o.x, o.y)) * S * 16).astype(np.int32)], True, 255, round(2. * S), cv2.LINE_AA, 4); paint(o, c / 255., (176, 190, 192))
+    for a0, a1, near, P in A: w = lerp(3.7, 6.2, near); b = stroke(o, P, w); paint(o, b, (128, 147, 152)); up = [(x, y - w * .13) for x, y in P]; paint(o, stroke(o, up, w * .74), CATCH)
     # the light it throws inward on its near side, and what flies off it
     for z in ((.8, .52, 2.1), (1.62, .7, 1.6), (2.5, .55, 1.7)):
-        if i > 1: t = np.linspace(z[0] - .3, z[0] + .3, 16); f = z[1] + .16; paint(o, stroke(o, [(cx + math.cos(u) * rx * f, cy + math.sin(u) * ry * f) for u in t], z[2]), (222, 231, 231), .8)
+        if i > 1: t = np.linspace(z[0] - .3, z[0] + .3, 16); f = z[1] + .16; paint(o, stroke(o, [(cx + math.cos(u) * rx * f, cy + math.sin(u) * ry * f) for u in t], z[2]), (196, 208, 209), .8)
     for _ in range(2 + 2 * i):
         t = r.uniform(0, TAU); u = r.uniform(3.4, 5.6); k = r.uniform(.6, 1.1); x, y = cx + math.cos(t) * (rx + u), cy + math.sin(t) * (ry + u * .5)
-        if abs(y - cy) < o.h / 2 - 1.6 and abs(x - cx) < o.w / 2 - 1.6: m = o.mask(ell(x, y, k * 1.5, k * .75, 16)); paint(o, cv2.dilate(m, np.ones((3, 3)), iterations=2), DEEP, .7); paint(o, m, WHITE)
+        if abs(y - cy) < o.h / 2 - 1.6 and abs(x - cx) < o.w / 2 - 1.6: m = o.mask(ell(x, y, k * 1.5, k * .75, 16)); paint(o, cv2.dilate(m, np.ones((3, 3)), iterations=2), DEEP, .7); paint(o, m, CATCH)
 def glass(o, m, H, seed, foam=.5):
     """standing water: its height lit from the upper left, long lights in it, bright along its upper edge"""
     h = cv2.GaussianBlur(H + o.noise(7, seed) * .5, (0, 0), .7 * S); nx, ny = -np.gradient(h, axis=1) * S, -np.gradient(h, axis=0) * S; d = (nx * -.5 + ny * -.62 + .6) / np.sqrt(nx * nx + ny * ny + 1); col = np.where(d[..., None] < .5, lerp(np.array((70, 86, 91.)), np.array(MID, float), smooth(.05, .5, d)[..., None]), lerp(np.array(MID, float), np.array((236, 243, 242.)), smooth(.5, .95, d)[..., None])); o.over(col, m)
 def hump(o):
     d = 'M0 26 C20 26 25 4 48 4 C71 4 76 26 96 26 Z'; m = o.mask(d, .4); paint(o, cv2.dilate(m, np.ones((3, 3)), iterations=round(1.5 * S)) * smooth(0, 1.5, o.gy), DEEP, .9); glass(o, m, dome(o, m, 15, 20, 2.4), 5)
-    for x, k, w in ((-17, .9, 2.4), (-8, .8, 1.7), (3, .9, 1.3), (12, .8, 1.)): paint(o, stroke(o, points(f'M{48 + x * .5} 7 C{48 + x * .9} 12 {48 + x * 1.5} 18 {48 + x * 2.3} 25', 20)[0], w) * m, WHITE if x < 5 else (92, 110, 116), k)
-    paint(o, stroke(o, points('M3 25 C22 25 27 5.4 48 5.4 C69 5.4 74 25 93 25', 40)[0], 3.7), WHITE); paint(o, stroke(o, points('M50 5.6 C66 6 73 24 90 25', 30)[0], 1.3), (150, 168, 172), .7)
-    for x, y, k in ((41, 2.6, 1.1), (52, 2.2, 1.4), (58, 4.4, .9), (34, 7, .8)): paint(o, o.mask(ell(x, y, k * 1.3, k * .8, 16)), WHITE)
+    for x, k, w in ((-17, .9, 2.4), (-8, .8, 1.7), (3, .9, 1.3), (12, .8, 1.)): paint(o, stroke(o, points(f'M{48 + x * .5} 7 C{48 + x * .9} 12 {48 + x * 1.5} 18 {48 + x * 2.3} 25', 20)[0], w) * m, CATCH if x < 5 else (92, 110, 116), k)
+    paint(o, stroke(o, points('M3 25 C22 25 27 5.4 48 5.4 C69 5.4 74 25 93 25', 40)[0], 3.7), CATCH); paint(o, stroke(o, points('M50 5.6 C66 6 73 24 90 25', 30)[0], 1.3), (150, 168, 172), .7)
+    for x, y, k in ((41, 2.6, 1.1), (52, 2.2, 1.4), (58, 4.4, .9), (34, 7, .8)): paint(o, o.mask(ell(x, y, k * 1.3, k * .8, 16)), CATCH)
 def crown(o):
     """a ring of water thrown up: one torn sheet, its points drawn out thin and breaking into drops"""
     r = np.random.default_rng(12); tips = [(3, 24), (17, 15), (30, 3.5), (45, 13), (59, 6), (73, 2.5), (86, 16), (94, 26)]; foot = [(14 + 68 * k / 7) for k in range(8)]

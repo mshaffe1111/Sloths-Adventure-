@@ -1,59 +1,7 @@
 {
- "gate": "manatee",
- "wait": [
-  "calf"
- ],
+ "gate": "golemface",
+ "wait": [],
  "items": [
-  {
-   "name": "manatee",
-   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, clean dark brown outline, soft rounded shading, one soft light from the upper left, muted mossy mangrove swamp colours, one big old gentle manatee floating level in exact side profile, facing RIGHT, a long heavy round grey body like a smooth rock, a very broad back that is straight and level as a table along the whole middle half of its length, with a thin low even mat of patchy green moss lying flat on that level part, small kind dark eye, soft whiskery muzzle, one paddle flipper, one round paddle tail at the left, wrinkled soft skin, calm and kind, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain bright magenta pink background",
-   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, sloth, monkey, sky, clouds, cropped, cut off, gradient background, scenery behind, floor, cast shadow, three-quarter view, perspective, top view, walrus, tusks, seal, hippo, whale, ears, teeth, smile with teeth, back legs, sad, humped back, arched back, round back, tall moss, grass",
-   "w": 1344,
-   "h": 768,
-   "seeds": [
-    11,
-    23,
-    37,
-    51
-   ]
-  },
-  {
-   "name": "heron",
-   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, clean dark brown outline, soft rounded shading, one soft light from the upper left, muted mossy mangrove swamp colours, one tall grey-blue heron standing in exact side profile, facing LEFT, a long straight dagger bill, a flat black-capped crown, a long thin S-shaped neck held clear of the body, shaggy breast feathers, two very long thin straight yellow-brown legs side by side, dignified and a little insulted, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain bright magenta pink background",
-   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, sloth, monkey, sky, clouds, cropped, cut off, gradient background, scenery behind, floor, cast shadow, three-quarter view, perspective, top view, water, reeds, rock, post, flying, spread wings, one leg",
-   "w": 832,
-   "h": 1216,
-   "seeds": [
-    11,
-    23,
-    37
-   ]
-  },
-  {
-   "name": "mudwall",
-   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, clean dark brown outline, soft rounded shading, one soft light from the upper left, muted mossy mangrove swamp colours, one tall slumped wall of dark wet river mud: at the top a thick torn clinging edge where it hangs on, a straight heavy body, bulging and sagging outward at the foot on both sides, heavy soft folds sliding down over one another, dark grey-brown, glistening wet highlights, a few slow drips, rounded and heavy everywhere, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain bright magenta pink background",
-   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, sloth, monkey, sky, clouds, cropped, cut off, gradient background, scenery behind, floor, cast shadow, three-quarter view, perspective, top view, rock, stone, bricks, holes, sponge, cork, bread, wood, roots, plants, face, animal, dessert, dry, cracked",
-   "w": 960,
-   "h": 1056,
-   "seeds": [
-    11,
-    23,
-    37
-   ]
-  },
-  {
-   "name": "noseface",
-   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, clean dark brown outline, soft rounded shading, one soft light from the upper left, old temple colours, weathered stone with moss and hairline cracks, one very BROAD low stone face, much wider than it is high, like a great squashed toad-shaped boulder set in a wall, seen exactly from the FRONT, sorry for itself and stuffed up with a bad cold: smooth dark brown-green river stone, two thick bushy tufts of green moss for eyebrows slanting sadly, two big puffy closed eyelids, a small unhappy crooked mouth, and in the middle low down one ENORMOUS swollen nose like a broad flat potato, with hardly any bridge, its thick round tip sticking out toward us: the upper side of that tip is a wide FLAT level shelf, and right under the shelf are two round dark nostrils, moss all over its head, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain bright magenta pink background",
-   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, sloth, monkey, sky, clouds, cropped, cut off, gradient background, scenery behind, floor, cast shadow, three-quarter view, perspective, top view, human, man, woman, real religious figure, buddha, topknot, hair curls, long earlobes, crown, halo, moai, easter island, totem, tall face, long face, solemn, noble, gray blocks, cracks in a grid, teeth, body, neck, ears, angry, open eyes, pointed nose, long nose bridge, side view, water, statue",
-   "w": 1408,
-   "h": 1024,
-   "seeds": [
-    11,
-    23,
-    37,
-    51
-   ]
-  },
   {
    "name": "golemface",
    "src": "file:refs/golem.png",
@@ -115,42 +63,6 @@
    "prompt": "The same animal as in the picture, exactly: the same body, size, place, colours, outline and moss, on the same flat plain background. Change only this: a huge slow YAWN: its upper jaw is lifted straight up, its mouth wide open and pink inside with a few small blunt teeth, its eye still shut; body, legs and tail do not move",
    "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, angry, open eye, roaring, blood",
    "w": 1344,
-   "h": 768,
-   "margin": 0.1,
-   "pad": [
-    200,
-    200,
-    200
-   ],
-   "seeds": [
-    11,
-    23
-   ]
-  },
-  {
-   "name": "turtlesit",
-   "src": "file:refs/turtle.png",
-   "prompt": "The same animal as in the picture, exactly: the same body, size, place, colours, outline and moss, on the same flat plain background. Change only this: he is a very old turtle sitting comfortably and looking up at the sky with a mild eye wide open, his brow smooth and not cross, his neck a little stretched up",
-   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, angry, frown, teeth",
-   "w": 1024,
-   "h": 768,
-   "margin": 0.1,
-   "pad": [
-    200,
-    200,
-    200
-   ],
-   "seeds": [
-    11,
-    23
-   ]
-  },
-  {
-   "name": "turtlehaul",
-   "src": "file:refs/turtle.png",
-   "prompt": "The same animal as in the picture, exactly: the same body, size, place, colours, outline and moss, on the same flat plain background. Change only this: he pulls with all his might: his neck stretched straight forward, the end of one thin pale vine held tight in his closed mouth, the vine running straight ahead out of the picture, his feet braced wide, his eye squeezed shut, his brow not angry",
-   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, angry, teeth, open mouth",
-   "w": 1024,
    "h": 768,
    "margin": 0.1,
    "pad": [
@@ -238,24 +150,6 @@
    ]
   },
   {
-   "name": "turtlesitshut",
-   "src": "file:out/pick-turtlesit.png",
-   "prompt": "The same animal as in the picture, exactly: the same body, size, place, colours, outline and moss, on the same flat plain background. Change only this: his eye is peacefully shut",
-   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, open eye",
-   "w": 1024,
-   "h": 768,
-   "margin": 0,
-   "pad": [
-    200,
-    200,
-    200
-   ],
-   "seeds": [
-    11,
-    23
-   ]
-  },
-  {
    "name": "dustheavy",
    "src": "file:out/pick-sentrysleep.png",
    "prompt": "The same small sleeping stone sentry as in the picture, exactly: the same body, spear, colours, outline, size and place, on the same flat plain background. Change only this: he has stood here for a hundred years: a high soft heap of pale grey dust has gathered over both his feet up to his knees, dust lies thick on his head, on his arm and on his hand, and one cobweb hangs from his elbow to his spear",
@@ -292,11 +186,11 @@
    ]
   },
   {
-   "name": "calf",
-   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, clean dark brown outline, soft rounded shading, one soft light from the upper left, muted mossy mangrove swamp colours, one small baby manatee calf floating level in exact side profile, facing RIGHT, a short plump soft grey body, a flat little back, a big round head and a big shining curious eye, small whiskery muzzle, one little paddle flipper, a round paddle tail at the left, very sweet, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain bright magenta pink background",
-   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, sloth, monkey, sky, clouds, cropped, cut off, gradient background, scenery behind, floor, cast shadow, three-quarter view, perspective, top view, walrus, tusks, seal, ears, teeth, moss hat, back legs",
-   "w": 1152,
-   "h": 704,
+   "name": "mudwall",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, clean dark brown outline, soft rounded shading, one soft light from the upper left, muted mossy mangrove swamp colours, one tall slumped wall of dark wet river mud: at the top a thick torn clinging edge where it hangs on, a straight heavy body, bulging and sagging outward at the foot on both sides, heavy soft folds sliding down over one another, dark grey-brown, glistening wet highlights, a few slow drips, rounded and heavy everywhere, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain bright magenta pink background",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, sloth, monkey, sky, clouds, cropped, cut off, gradient background, scenery behind, floor, cast shadow, three-quarter view, perspective, top view, rock, stone, bricks, holes, sponge, cork, bread, wood, roots, plants, face, animal, dessert, dry, cracked",
+   "w": 960,
+   "h": 1056,
    "seeds": [
     11,
     23,
@@ -478,19 +372,6 @@
    ]
   },
   {
-   "name": "ledges",
-   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, clean dark brown outline, soft rounded shading, one soft light from the upper left, old temple colours, weathered stone with moss and hairline cracks, three separate small thick stone ledges far apart from one another in a row, each with one small simple sleeping face carved low in the middle of its front, eyelids shut: the first is a long ROUND stone like a loaf with fully rounded ends, the second is a SQUARE-cut block with sharp corners, the third is a soft slumped stone with very big heavy drooping eyelids and a tiny yawn-tired mouth; every one has a flat level top, and all three are equally wide and equally high, about two and a half times as wide as high, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain bright magenta pink background",
-   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, sloth, monkey, sky, clouds, cropped, cut off, gradient background, scenery behind, floor, cast shadow, three-quarter view, perspective, top view, human, man, woman, real religious figure, buddha, topknot, hair curls, long earlobes, crown, halo, moai, easter island, totem, open eyes, body, water, two faces on one stone, sloping top, four stones",
-   "w": 1536,
-   "h": 640,
-   "seeds": [
-    11,
-    23,
-    37,
-    51
-   ]
-  },
-  {
    "name": "greathand",
    "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, clean dark brown outline, soft rounded shading, one soft light from the upper left, old temple colours, weathered stone with moss and hairline cracks, one enormous old stone hand lying half buried in rubble with its palm UP, thick blunt fingers a little curled like the rim of a boat, the palm flat and wide enough to sit in, gray stone blocks with moss and cracks, seen exactly from the side at the height of the palm, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain bright magenta pink background",
    "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, sloth, monkey, sky, clouds, cropped, cut off, gradient background, scenery behind, floor, cast shadow, three-quarter view, perspective, top view, human, man, woman, real religious figure, buddha, topknot, hair curls, long earlobes, crown, halo, moai, easter island, totem, arm, body, face, fingernails, skin, two hands, pointing, scary",
@@ -512,78 +393,6 @@
     11,
     23,
     37
-   ]
-  },
-  {
-   "name": "manateewide",
-   "src": "file:out/pick-manatee.png",
-   "prompt": "The same animal as in the picture, exactly: the same body, size, place, colours, outline and moss, on the same flat plain background. Change only this: she is in the middle of a huge slow sleepy YAWN: her mouth wide open, round and pink inside, no teeth, her muzzle lifted a little, her eye squeezed shut",
-   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, teeth, tusks, angry, roaring",
-   "w": 1344,
-   "h": 768,
-   "margin": 0,
-   "pad": [
-    200,
-    200,
-    200
-   ],
-   "seeds": [
-    11,
-    23
-   ]
-  },
-  {
-   "name": "manateeblink",
-   "src": "file:out/pick-manatee.png",
-   "prompt": "The same animal as in the picture, exactly: the same body, size, place, colours, outline and moss, on the same flat plain background. Change only this: her eye is peacefully shut, her mouth closed in a small content line",
-   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, open eye, open mouth",
-   "w": 1344,
-   "h": 768,
-   "margin": 0,
-   "pad": [
-    200,
-    200,
-    200
-   ],
-   "seeds": [
-    11,
-    23
-   ]
-  },
-  {
-   "name": "manateevine",
-   "src": "file:out/pick-manatee.png",
-   "prompt": "The same animal as in the picture, exactly: the same body, size, place, colours, outline and moss, on the same flat plain background. Change only this: she is holding the end of one pale rope-like vine in her closed mouth; the vine goes straight up from her lips out of the top of the picture; her eye is open and mild",
-   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, teeth, open mouth, many vines",
-   "w": 1344,
-   "h": 768,
-   "margin": 0,
-   "pad": [
-    200,
-    200,
-    200
-   ],
-   "seeds": [
-    11,
-    23
-   ]
-  },
-  {
-   "name": "manateechew",
-   "src": "file:out/pick-manatee.png",
-   "prompt": "The same animal as in the picture, exactly: the same body, size, place, colours, outline and moss, on the same flat plain background. Change only this: she is chewing: her lower jaw pushed out to one side, one green leaf sticking out of her lips, her eye half shut",
-   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, teeth, open mouth",
-   "w": 1344,
-   "h": 768,
-   "margin": 0,
-   "pad": [
-    200,
-    200,
-    200
-   ],
-   "seeds": [
-    11,
-    23
    ]
   },
   {
@@ -657,171 +466,6 @@
     11,
     23
    ]
-  },
-  {
-   "name": "calfwide",
-   "src": "file:out/pick-calf.png",
-   "prompt": "The same animal as in the picture, exactly: the same body, size, place, colours, outline and moss, on the same flat plain background. Change only this: a big YAWN: its little mouth wide open, round and pink inside, no teeth, its eye squeezed shut",
-   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, teeth, angry",
-   "w": 1152,
-   "h": 704,
-   "margin": 0,
-   "pad": [
-    200,
-    200,
-    200
-   ],
-   "seeds": [
-    11,
-    23
-   ]
-  },
-  {
-   "name": "calfblink",
-   "src": "file:out/pick-calf.png",
-   "prompt": "The same animal as in the picture, exactly: the same body, size, place, colours, outline and moss, on the same flat plain background. Change only this: its eye is peacefully shut, its mouth closed",
-   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, open eye, open mouth",
-   "w": 1152,
-   "h": 704,
-   "margin": 0,
-   "pad": [
-    200,
-    200,
-    200
-   ],
-   "seeds": [
-    11,
-    23
-   ]
-  },
-  {
-   "name": "calfhaul",
-   "src": "file:out/pick-calf.png",
-   "prompt": "The same animal as in the picture, exactly: the same body, size, place, colours, outline and moss, on the same flat plain background. Change only this: it pulls with all its might: it holds the end of one thin pale vine tight in its closed mouth, the vine running up and to the right out of the picture, its eye squeezed tight shut, its little body leaning back",
-   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, teeth, open eye, many vines",
-   "w": 1152,
-   "h": 704,
-   "margin": 0,
-   "pad": [
-    200,
-    200,
-    200
-   ],
-   "seeds": [
-    11,
-    23
-   ]
-  },
-  {
-   "name": "heronhaul",
-   "src": "file:out/pick-heron.png",
-   "prompt": "The same heron as in the picture, exactly: the same colours, outline, cap, bill and legs, on the same flat plain background. Change only this: he pulls with all his might: he leans far back on his heels, his long neck stretched forward and level, the end of one thin pale vine held in his closed bill, the vine running straight ahead out of the picture, both wings half open for balance, his eye squeezed shut",
-   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, flying, water, open bill",
-   "w": 1152,
-   "h": 832,
-   "margin": 0,
-   "pad": [
-    200,
-    200,
-    200
-   ],
-   "seeds": [
-    11,
-    23
-   ]
-  },
-  {
-   "name": "ledgesawake",
-   "src": "file:out/pick-ledges.png",
-   "prompt": "The same three small stone ledges as in the picture, exactly: the same stones, places, colours and outline, on the same flat plain background. Change only this: the three little faces have woken up: the eyes of the round one and of the square one are wide open, round and warm amber; the third, sleepy one has its eyes only HALF open under its heavy eyelids",
-   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, closed eyes, angry, blue light",
-   "w": 1536,
-   "h": 640,
-   "margin": 0,
-   "pad": [
-    200,
-    200,
-    200
-   ],
-   "seeds": [
-    11,
-    23
-   ]
-  },
-  {
-   "name": "noseopen",
-   "src": "file:out/pick-noseface.png",
-   "prompt": "The same great stone face as in the picture, exactly: the same stone, nose, moss eyebrows, outline, size and place, on the same flat plain background. Change only this: it has just woken up, surprised: both eyes are wide OPEN, big, round and warm amber, both looking at the tip of its own nose; the moss eyebrows are pulled up",
-   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, closed eyes, angry, blue light, water",
-   "w": 1408,
-   "h": 1024,
-   "margin": 0,
-   "pad": [
-    200,
-    200,
-    200
-   ],
-   "seeds": [
-    11,
-    23
-   ]
-  },
-  {
-   "name": "nosebreath",
-   "src": "file:out/pick-noseface.png",
-   "prompt": "The same great stone face as in the picture, exactly: the same stone, nose, moss eyebrows, outline, size and place, on the same flat plain background. Change only this: it is just about to SNEEZE and draws a long breath: both eyes narrowed to thin slits, the moss eyebrows pulled up high, both nostrils blown up very wide and round, the mouth a little open; the flat upper side of its nose tip stays exactly where it is",
-   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, wide open eyes, angry, teeth, water, spray",
-   "w": 1408,
-   "h": 1024,
-   "margin": 0,
-   "pad": [
-    200,
-    200,
-    200
-   ],
-   "seeds": [
-    11,
-    23
-   ]
-  },
-  {
-   "name": "nosesneeze",
-   "src": "file:out/pick-noseface.png",
-   "prompt": "The same great stone face as in the picture, exactly: the same stone, nose, moss eyebrows, outline, size and place, on the same flat plain background. Change only this: it SNEEZES: both eyes squeezed tight shut with wrinkles round them, the moss eyebrows pressed down, the nostrils wide, the mouth pulled crooked; no water and no spray, only the face",
-   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, open eyes, angry, teeth, water, spray, drops",
-   "w": 1408,
-   "h": 1024,
-   "margin": 0,
-   "pad": [
-    200,
-    200,
-    200
-   ],
-   "seeds": [
-    11,
-    23
-   ]
-  },
-  {
-   "name": "calfup",
-   "src": "file:out/pick-calf.png",
-   "prompt": "The same animal as in the picture, exactly: the same body, size, place, colours, outline and moss, on the same flat plain background. Change only this: it looks up, its head and muzzle lifted toward the sky, its eye shining",
-   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, teeth, open mouth",
-   "w": 1152,
-   "h": 704,
-   "margin": 0,
-   "pad": [
-    200,
-    200,
-    200
-   ],
-   "seeds": [
-    11,
-    23
-   ]
   }
- ],
- "alone": [
-  "golemface"
  ]
 }
