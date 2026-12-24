@@ -58,11 +58,11 @@ test('the tapir lies in the only way; asleep it is up and he goes by; he wakes, 
 });
 test('up on his own eyelid it opens, and he is awake by the door; the door is nowhere in a dream', () => {
   const t = toy('hill'), exit = () => (t.sim.stage as { exitTotemX: number }).exitTotemX;
-  const door = exit();
+  const door = exit(), world = (): string => t.h.world;
   t.run(3);
-  assert.ok(t.h.world === 'hill' && exit() > 1e5);
+  assert.ok(world() === 'hill' && exit() > 1e5);
   const l = t.h.row.hill!.lid;
   t.sim.stand(l[0] + l[2] / 2, l[1]);
   t.run(4);
-  assert.ok(t.h.world === 'awake' && exit() === door && t.sim.p.grounded, `${t.h.world} ${exit()}`);
+  assert.ok(world() === 'awake' && exit() === door && t.sim.p.grounded, `${t.h.world} ${exit()}`);
 });

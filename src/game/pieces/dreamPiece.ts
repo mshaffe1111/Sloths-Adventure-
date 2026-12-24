@@ -142,7 +142,7 @@ export class DreamPiece implements StagePiece {
     const H = this.row.hill;
     if (this.world === 'hill' && H) { const mid = H.x + 0.52 * HILL.from[2] * H.k; host.frame({ x0: mid - 330, x1: mid + 330, y0: p.y - 440, y1: p.y + 110, foot: 0.8, wide: 1.6, rate: 2.2 }); }
     const d = this.row.way?.(p.x, p.y) ?? 1, y = this.hangs ? b[this.hangs.i].y + 130 : p.y;
-    if (this.world !== 'hill') host.frame({ x0: p.x - (d > 0 ? 80 : 520), x1: p.x + (d > 0 ? 520 : 80), y0: y - 300, y1: y + 190, foot: 0.74, wide: 1.64, rate: 2.2 });
+    if (this.world !== 'hill') host.frame({ x0: p.x - (d > 0 ? 120 : 500), x1: p.x + (d > 0 ? 500 : 120), y0: y - 300, y1: y + 190, foot: 0.74, wide: 1.64, rate: 2.2 });
   }
   /** the other world is all there is, and his hands open */
   private goThrough(host: PieceHost) {
@@ -196,7 +196,7 @@ export class DreamPiece implements StagePiece {
       this.log.push({ t: host.t, what: 'hops off', at: h.i });
       return false;
     }
-    const q = this.row.blooms[h.i], u = this.through(), a = 0.24 * h.bend + 0.05 * Math.sin(host.t * 1.9), slip = u > 0.75 ? ((u - 0.75) / 0.25) ** 2 * 16 : 0;
+    const q = this.row.blooms[h.i], u = this.through(), a = 0.1 * h.bend + 0.05 * Math.sin(host.t * 1.9), slip = u > 0.75 ? ((u - 0.75) / 0.25) ** 2 * 16 : 0;
     Object.assign(p, { x: q.x + 14 * h.bend + Math.sin(a) * DREAM.arm, y: q.y + Math.cos(a) * DREAM.arm + slip, vx: 0, vy: 0, drawDx: 0, grounded: true, grips: a });
     if (host.steer) p.facing = host.steer;
     return true;
