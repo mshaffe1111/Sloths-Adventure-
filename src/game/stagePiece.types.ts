@@ -292,6 +292,8 @@ export interface StagePiece {
   dotLight?(host: PieceHost, out: import('./dotLight.ts').DotLight): void;
   /** on a stage that ends by itself (GeneratedStage.endsSelf): it ends now, where he stands. The engine then does all that a touched door does */
   ends?(): boolean;
+  /** the level's own ending is playing: the HUD steps aside (hearts, sign, all of it) till it is over */
+  ending?(): boolean;
   /** how far he is, 0 to 1, for the bar at the top, where his place cannot say it (halls one beside the other, entered by doors); unset: the travel mode's */
   far?(): number;
   /** he has reached the open exit (the door's own moment begins): a piece's exit moment starts here */

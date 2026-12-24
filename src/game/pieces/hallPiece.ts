@@ -282,6 +282,7 @@ export class HallPiece implements StagePiece {
     const n = this.rows.length + (this.brow ? 1 : 0), b = this.inBrow ? (this.brow!.run.done ? 1 : this.brow!.run.n / (PARTS.length + 1)) : 0;
     return ((this.inBrow ? this.rows.length : this.now) + b) / n;
   }
+  ending(): boolean { return this.inBrow && this.brow!.run.done > 0; }
   ends(): boolean { return this.inBrow && this.brow!.ends(); }
 
   /** he is back at a rest: the hall he is in is as he found it, with the three at his heels */
