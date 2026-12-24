@@ -21,6 +21,13 @@ for (const seed of only ? [+only] : Array.from({ length: runs }, (_, k) => k + 1
     if (r.p.grounded) far = Math.max(far, r.p.x);
     // (the hand does nothing for a whole minute: any thumb, till he stands farther along the level than ever before, for ten minutes at the most; then the hand again)
     if (still > 60) {
+      const mode = arg('--thumb', '');
+      if (mode && r.p.climbing) {
+        // (--thumb r|u|ur|jr|jl|d: what ONE plain thing does from there, for 20 s)
+        busy = true; const row = [w], x9 = r.p.x, y9 = r.p.y; let first = -1;
+        for (let f = 0; f < 600; f++) { const c = f % 45; r.frame({ left: mode.includes('l'), right: mode.includes('r'), up: mode.includes('u'), down: mode.includes('d'), jump: mode.includes('j') && c < 40, press: mode.includes('j') && (c === 0 || c === 12) }); if (first < 0 && Math.hypot(r.p.x - x9, r.p.y - y9) > 6) first = f; if ([5, 15, 30, 60, 120, 240, 420, 599].includes(f)) row.push(`${Math.round(r.p.x)},${Math.round(r.p.y)}${r.p.grounded ? '' : r.p.climbing ? 'c' : '~'}`); }
+        console.log(`  ${set} ${seed} ${mode.padEnd(2)} ${first < 0 ? 'NOTHING HAPPENS IN 20 s' : `moves after ${(first / 30).toFixed(1)} s`}: ${row.join(' ')}`); process.exit(0);
+      }
       busy = true; still = 0; const p = r.p as never as Record<string, unknown>, from = w, how = p.grounded ? 'stands' : p.climbing ? 'climbs' : p.hanging ? 'hangs' : 'is in the air'; let n = 0, f = 0, pad: Pad = {}, out = false;
       for (; f < 600 * 30 && !out; f++) { if (n-- <= 0) { n = 4 + Math.floor(rnd() * 26); const d = rnd(), u = rnd(); pad = { left: d < 0.4, right: d >= 0.4 && d < 0.8, up: u < 0.4, down: u > 0.93, jump: rnd() < 0.6, press: false }; if (pad.jump) pad.press = true; } r.frame(pad); pad = { ...pad, press: n % 12 === 0 && !!pad.jump }; out = r.p.grounded && r.p.x > far + 30; }
       lost.push(`${Math.round(t)} s: the hand ${how} at ${from} and does nothing; any thumb: ${out ? `on after ${Math.round(f / 30)} s, at ${where(r)}` : `NOT ON IN 600 s, at ${where(r)}, never past x ${Math.round(far)}`}`); if (!out) never++;

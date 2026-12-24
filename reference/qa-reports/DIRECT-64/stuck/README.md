@@ -63,3 +63,11 @@ Nobody is put anywhere: the level's own hand (or its bot) plays from the first s
 is not to be reached in play.
 NOTHING LEARNED this way of 7-1, 7-2 and 7-7: their hands stop when they are thrown off their way. Those three were searched whole by the finder (above). 7-10's fight: DIRECT-65's.
 A first count of 7-5 Normal (16 of 24 not home) was the tool's: RealPlay has no way back from a life lost, he fell on for ever. Hearts are filled up now.
+
+### 7-6's ten holds: what ONE plain thing does there (the lead's question, 12-24; ca0a30f00; `w7-play-ca0a30f00/7-6-ten-holds.txt`)
+
+He hangs on a wall he dug. Seven thumbs, each held 20 s: right, left, up, up and right, double jumps right, double jumps left, down.
+- A sideways push alone does NOTHING, either way, in eight of the ten; in the other two (seed 16) the push away from the wall lets go, the push at it does nothing.
+- Up moves him at once in eight of the ten; in six of those he is up on the sill in 2 to 4 s (up alone at x 13,368; up and right at x 12,780).
+- Two real corners: **seed 16, both settings, x 13,368, y 3,466** (up, right, up-right, jumps right all dead; left, down, jumps left work) and **seed 7 Normal, x 6,714** (up as far as y 2,206, then up, right, jumps right all dead).
+Run one: `stuckplay.ts 7-6 normal --every 9 --seed 16 --thumb ur`.
