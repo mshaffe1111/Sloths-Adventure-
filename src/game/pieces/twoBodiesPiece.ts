@@ -6,6 +6,7 @@ import { sound } from '../audio.ts';
 import { breathNow } from '../faceStone.ts';
 import { headLook, Pair, palmUp, TWO, vineEnd, type PairEvent, type TwoBodiesLaid } from '../twoBodies.ts';
 import { drawTwo } from '../twoBodiesArt.ts';
+import { loadTwoHeads } from '../twoHeadsArt.ts';
 
 export class TwoBodiesPiece implements StagePiece {
   readonly kind = 'twoBodies';
@@ -20,7 +21,7 @@ export class TwoBodiesPiece implements StagePiece {
   /** how long he has been up there (s) */
   private last = 0;
   private readonly eyes = [{ x: 0, y: 0 }, { x: 0, y: 0 }];
-  constructor(readonly row: TwoBodiesLaid, readonly vine: Vine, easy: boolean) { this.pair = new Pair(breathNow(easy)); }
+  constructor(readonly row: TwoBodiesLaid, readonly vine: Vine, easy: boolean) { this.pair = new Pair(breathNow(easy)); loadTwoHeads(); }
   private at(host: PieceHost, id: number): Platform | undefined { return host.platforms.find((q) => q.id === id); }
 
   step(dt: number, host: PieceHost) {
@@ -90,6 +91,7 @@ export class TwoBodiesPiece implements StagePiece {
   respawn() {}
 
   draw(ctx: CanvasRenderingContext2D, _layer: PieceLayer, host: PieceHost) {
+    loadTwoHeads(); // (it asks once, and again if it was let go)
     const r = this.row, v = host.view;
     if (r.x + TWO.home + 120 < v.x || r.x - TWO.home - 120 > v.x + v.w || r.sky - 60 > v.y + v.h || r.floor + 60 < v.y) return;
     drawTwo(ctx, r, this.pair, this.came, this.eyes, host.t);
