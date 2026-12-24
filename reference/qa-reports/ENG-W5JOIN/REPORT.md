@@ -1,6 +1,6 @@
 # ENG-W5JOIN: one base for every World 5 level
 
-**STATE (12-23, 11:55 PM ET, stopped for the night): 0.10.21 is live's main (#98). The newest join is `824de44d353eccd875ab1b1b5f9226caedddb977`, 0.10.23's cures on World 6's third head: "0.10.23" below says what is proven and what is open. Nothing runs.**
+**STATE (12-24, 2:03 PM ET): 0.10.21 (#98) and 0.10.22 (#99) are live. 0.10.23 stands on them, all in: its game is `21f8efa6c72a644dce58ca31b10a66dc4a729b06`, this report lies on top and GitHub runs the whole set on that commit. "0.10.23, the head that ships" below.**
 
 Before that: **STATE (12-23, 1:30 AM ET, STOPPED for the night): J7.1 IS OUT: `1e98c9f6942d09bb6448e080625ad0e476ec8283`** (code; later commits on the branch are reports). Release 0.10.20 with 5-5 to 5-9 looked at again. NOT a
 release, nothing goes to main. What is proven, red and not in it: "J7.1" below. NEXT WORK DAY, when Matt says so (the lead's order): 1. release 0.10.20's candidate into this tip
@@ -362,7 +362,41 @@ Before the pictures the head was `d9f4d86501a1b1b388415d2a08f3b6daf543b54f` (ove
 
 Looked at besides: ENG-W6MUD's vines that top out inside wood (5-4, 5-7 Easy, 5-9): climbed on the page with UP held, eleven of eleven end standing on the bough, the vine tucked in under it; no fault.
 
-## 0.10.23, cures of the live game: `824de44d353eccd875ab1b1b5f9226caedddb977` (12-23, not released)
+## 0.10.23, the head that ships: `21f8efa6c72a644dce58ca31b10a66dc4a729b06` and this report on top (12-24)
+On main 406ed7d66 (0.10.22). The six cures of 12-23 (next section), and since then:
+| what | from | here |
+|---|---|---|
+| a jump pressed as 4-9's look down comes home is kept, stepTravel's rule (red 2 of 8 before) | this lane, by the lead's order | 001a8badc |
+| 6-6's root bars, by the text of f4ac8d878, five checksums the same | ENG-W6A | 796efc58f |
+| 26 sounds play their own recordings, not the log knock; Worlds 5 and 6 keep the soft click by name | ENG-W5T 0b19bd52e, 57dfac7e1, a5ca599bd | 29286a4ea, 07a58a919, e689f7012 |
+| the steering hand's thumb is never dead | ENG-W6LIGHTS d820fc7a4 | 6c5682b17 |
+| Continue after the last life opens at once, not after 20 s | DIRECT-65 2425fede9 | d4944a24e |
+| each release's APK has a name of its own (44 were called app-debug.apk; the lead: saved and worked on Matt's phone under a new name) | this lane, by the lead's order | a4d5e81b8 |
+| the map's card and its sideways view, eight commits as one; Matt's yes, told by the lead | ENG-W6MUD edb231457 | 8f7029bf8 |
+| 6-7: a plank beside the first raft, where he stood between two walls for good | DIRECT-64 1d175cce9 | 8580d551e |
+
+Clashes: spire.ts's and lookDownPiece.ts's import lines in engine.ts, both kept whole; What's New holds eight lines, so the slide's line went for the map's and the two thumb lines are one.
+Found on the way and cured: pieceSounds.test.ts stood in src/game/pieces, where no workflow looks (90e328300); the card check asked for a line of Flicker's on 4-3, where he is not (c4c19a319).
+| check | on | result |
+|---|---|---|
+| lock against 0.10.22 | 8580d551e | 3,264 builds, 102 stages; moved: 6-6 (the root bars' mark) and 6-7 (one plank, the ids after it), seen platform by platform |
+| touched tests | 001a8badc; e689f7012 to 2b926e525 | 205 of 205 files; 30 of 30 |
+| the 94 every-level files | 001a8badc | 94 of 94; again on 8580d551e, running |
+| the ten long files | e689f7012 | 10 of 10, darkBots with them |
+| the tests that read a whole folder | a4d5e81b8 | 26 of 27; stageQuality cut by a 10-minute limit, no red; again without one on 8580d551e, running |
+| draw check | e689f7012; 6-7 on 21f8efa6c | 58 of 58, and 6-6, 4-9; 2 of 2 |
+| clip check, keyboard | d4fc64c1b | PASS (46 known, 83 before); PASS |
+| build, chunk, art, known, green, generality, coverage | d4fc64c1b | PASS |
+| slot check | 001a8badc | PASS |
+| the map on the page | d4fc64c1b | mapnames, six sizes: 0 of 112 names cut; mapside at 568, 667, 844: clean. With 48 px off both sides 568 x 320 alone is not (ten small finds; the lead: ships) |
+| two thumbs on the page | 2b926e525, 1-1 and 6-3 | he steers right every time; a flick was lost in 3 of 128 checks, and without the cure in 4 of 56: older, w0.10.23/lost-flick.mjs.txt, to ENG-W6LIGHTS |
+| a thumb on every card | c4c19a319 | screen, both ways up: 109 of 109 each; pad, running |
+| Continue on the page | 2b926e525 | 1-3 and in 1-10's fight: open at 1.1 s, gone at 2.0 |
+| NOT run here | | paintcheck, roadmapcheck, timecheck, the seed lists, the rolled units, the level bots: GitHub runs all but the last |
+
+For after: the strike under the title after Continue in 1-10; the boss's name over the lives upright; the right thumb's rest (READ-1: 12 of 8,086 orders); the map on 568 px with a wide notch and on 320 px upright.
+
+## 0.10.23, cures of the live game: `824de44d353eccd875ab1b1b5f9226caedddb977` (12-23)
 0.10.21 went live as #98 (main e5ffee51b). On it: World 6's third head 9cbaa5b56 (0.10.22), then six cures, then the number and its What's New (the lead's yes to all five lines).
 | cure | from | here |
 |---|---|---|
