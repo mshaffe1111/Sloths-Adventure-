@@ -25,9 +25,9 @@ test('it lays on both settings: three digs, each with its own hall, each hall un
 test('a miss on the three tiles is a heart and the ledge he left (Easy: only the ledge)', () => {
   for (const s of BOTH) {
     const r = chairToy(LEVEL_76, level76Layout, s), b = MARKS_76[s].beats.find((q) => q.name.startsWith('4'))!, O = MARKS_76[s].once, hp = r.p.hp, tile = r.platforms.find((q) => q.type === 'fragile' && q.x > O.a && q.x < O.c)!;
-    // (from the ground on to the first tile: a hop, and a second in the air; there he stays)
+    // (from the ground on to the first tile: one short hop; there he stays. Under Easy's higher roof a second one, or one held till his leaf opens, carries him past it)
     r.stand(O.a - 60, b.y);
-    for (let k = 0, j = 0; k < 60 && !(r.p.grounded && r.p.x > tile.x); k++) { if (r.p.x > O.a - 14) j++; r.frame({ right: r.p.x < tile.x + 40, jump: j > 0 && j < 18, press: j === 1 || j === 9 }); }
+    for (let k = 0, j = 0; k < 60 && !(r.p.grounded && r.p.x > tile.x); k++) { if (r.p.x > O.a - 14) j++; r.frame({ right: r.p.x < tile.x + 40, jump: j > 0 && j < 9, press: j === 1 }); }
     assert.equal(r.e.standingOnId, tile.id);
     let fell = false;
     for (let k = 0; k < 150; k++) { r.frame({}); fell ||= r.p.y > b.y + 300; }

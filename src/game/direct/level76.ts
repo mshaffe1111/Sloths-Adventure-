@@ -29,7 +29,8 @@ export const S76 = {
    * 4: ground `a`; a wall over a doorway, so nobody goes over the top; a real drop under a low roof (`room` px): three tiles with gaps one plain hop wide, no room for a high one (150 needed a second jump on the beat: a finger lost three hearts there). Then ground and THE ROOF HE KNOCKS ON,
    * two storeys of it (`up` each): in the first the near stone is cracked, in the second the far one, a petal on each; he goes up through what he brought down, twice, then `b` along and down again
    */
-  once: { a: 150, gap: 80, tile: 88, n: 3, room: 141, land: 120, stones: ['cpp', 'ppc'], up: 135, b: 200, after: 120 },
+  // (Easy's roof is higher, 180: a press 30 to 50 px early lands 97 in 100 and not 83, and the first crossing has a fall in 23 of 100 and not 71; the lead, 12-23; ENG-W6LIGHTS counted)
+  once: { a: 150, gap: 80, tile: 88, n: 3, room: { normal: 141, easy: 180 }, land: 120, stones: ['cpp', 'ppc'], up: 135, b: 200, after: 120 },
   /**
    * 5: UP INTO THE LIGHT (the lead, 12-23; ENG-W7DIG): a doorway, one low roof of three stones with its middle one cracked; what he learned in 4 brings it down, and he goes up through it. Up there the
    * three tiles with a petal each, a floor right under them; then a wall, and before it (`down`) a cracked stone again: this one he stands on, and rides it down to the way on, under the wall
@@ -70,12 +71,12 @@ export function level76Layout(s: Setting): DirectLayout {
   dig('2 the first dig, hall 1, down', 'dig-short', 0);
   dig('3 the second dig, hall 2, through', 'dig-second', 1);
 
-  { const O = T.once, a = x + O.a, c = a + O.gap + O.n * (O.tile + O.gap), k0 = c + O.land, k1 = k0 + O.stones[0].length * CEIL.w, end = k1 + O.b + O.after; drops.push([a, c]);
+  { const O = T.once, room = O.room[s], a = x + O.a, c = a + O.gap + O.n * (O.tile + O.gap), k0 = c + O.land, k1 = k0 + O.stones[0].length * CEIL.w, end = k1 + O.b + O.after; drops.push([a, c]);
     beat('4 everything at once', end, {
       // (seen whole over the drop: upright he fell out of a picture that showed neither the next tile nor the far bank; the lead, 12-23)
-      whole: { x0: a - 24, x1: c + 20, y0: y - O.room, y1: y + 150 },
+      whole: { x0: a - 24, x1: c + 20, y0: y - room, y1: y + 150 },
       floors: [rock(x, a, y), rock(c, end, y), rock(k1, k1 + O.b, y - 2 * O.up, 2 * O.up)],
-      beams: [{ x0: a - 26, x1: a, y: y - 760, thick: 760 - O.room }, { x0: a, x1: k0 - 26, y: y - O.room - 24, thick: 24 }, { x0: k0 - 26, x1: k0, y: y - 760, thick: 760 - O.room }],
+      beams: [{ x0: a - 26, x1: a, y: y - 760, thick: 760 - room }, { x0: a, x1: k0 - 26, y: y - room - 24, thick: 24 }, { x0: k0 - 26, x1: k0, y: y - 760, thick: 760 - room }],
       cracks: Array.from({ length: O.n }, (_, k) => ({ x0: a + O.gap + k * (O.tile + O.gap), x1: a + (k + 1) * (O.gap + O.tile), y, lands: NaN })),
       petals: Array.from({ length: O.n }, (_, k) => ({ x: a + O.gap + k * (O.tile + O.gap) + O.tile / 2, floor: y, n: 1 })),
       ceilings: O.stones.map((stones, k) => ({ x: k0, y: y - (k + 1) * O.up, stones, petals: [stones.indexOf('c')] })),

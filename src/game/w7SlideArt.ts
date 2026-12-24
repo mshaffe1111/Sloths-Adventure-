@@ -1147,16 +1147,17 @@ export function drawFall(ctx: CanvasRenderingContext2D, x: number, y: number, t:
 export function drawHallLight(ctx: CanvasRenderingContext2D, W: number, H: number, at: (x: number, y: number) => [number, number], t: number, breakX: number) {
   ctx.save();
   ctx.globalCompositeOperation = 'lighter';
+  // (every shaft has the same light, from the top of the picture to its foot: one a frame)
+  const g = ctx.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, 'rgba(255, 214, 140, 0.22)');
+  g.addColorStop(0.75, 'rgba(255, 214, 140, 0.06)');
+  g.addColorStop(1, 'rgba(255, 214, 140, 0)');
+  ctx.fillStyle = g;
   // (so far before the place where the floor breaks)
   for (const [far, k] of [[2600, 0], [1800, 1], [950, 2], [250, 3]] as const) {
     const [sx] = at(breakX - far, 0);
     if (sx < -W * 0.5 || sx > W * 1.5) continue;
     const sway = Math.sin(t * 0.4 + k) * 0.03;
-    const g = ctx.createLinearGradient(0, 0, 0, H);
-    g.addColorStop(0, 'rgba(255, 214, 140, 0.22)');
-    g.addColorStop(0.75, 'rgba(255, 214, 140, 0.06)');
-    g.addColorStop(1, 'rgba(255, 214, 140, 0)');
-    ctx.fillStyle = g;
     ctx.beginPath();
     ctx.moveTo(sx - W * 0.03, 0);
     ctx.lineTo(sx + W * 0.04, 0);
