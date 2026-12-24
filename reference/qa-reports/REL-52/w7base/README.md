@@ -15,6 +15,8 @@ In a shallow checkout the bundle asks for commits you do not have. Fetch those f
 
 **For 7-7 on version 2: merge ENG-W6HERD's ea1fa741b16218d5a6ac8a993767d834fa28013e on top** (two faults of 794061cda cured). Version 3 has it.
 
+**Known in versions 1 and 2, cured in 3:** in 7-9's halls his thumb is not held while a door opens (the engine never asked for `holdsHim`); eight older tests are red in the whole suite (`takeThumbs`).
+
 ### 2 (written 6:19 PM ET, 12-23): build on this one
 
 fa69c7ebd6b185ace4f37e10b05a85b6a5e6e0cd. It holds version 1 whole, and:
@@ -58,7 +60,7 @@ NOT RUN: the whole suite, paintcheck, drawcheck, clipcheck.
 7-61 to 7-69 the halls (3, 6, 7, 8 are in as 7-63, 7-66, 7-67, 7-68). 7-70 the lean, 7-71 shove and catch, 7-72 the lean with edges.
 7-73 fist vine, 7-74 green water, 7-75 the stone sentries, 7-76 the Golem's first ring, 7-77 the stone with a letter. 7-80 faces, 7-81 the dig, 7-82 to 7-84 the hall he dug, 7-85 wall of chairs,
 7-86 cracked tile, 7-87 the minute before the Golem, 7-88, 7-89 and 7-91 climbing stones, 7-90 noses, 7-92 the third, 7-93 ceiling,
-7-94 the head, 7-95 whoever wakes comes along, 7-96 two ways, 7-97 the small stone bird. A new toy: ask REL-52 for a number first.
+7-94 the head, 7-95 whoever wakes comes along, 7-96 two ways, 7-97 the small stone bird, 7-98 the great bird, 7-99 a fork's stone that stays home, 7-79 7-1's first door. 7-40 to 7-49 is a new empty block: 7-41 and 7-42 the two heads of 7-4 (7-43, 7-44 kept for them). A new toy: ask REL-52 for a number first.
 
 ## Never
 
