@@ -5,7 +5,7 @@ import './headlessDom.ts';
 import { layDirect, type DirectLayout } from './direct/lay.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { validateStage, type CheckGraph } from './levelCheck.ts';
-import { hallView, hallWays } from './hallView.ts';
+import { hallRests, hallView, hallWays } from './hallView.ts';
 import { chairToy } from './direct/chairsToy.ts';
 import { HALL_TOYS, LEVEL_79_TOY } from './direct/hallHarness.ts';
 import { HALL, hisPiece, left, walkRun, type HallRow } from './hall.ts';
@@ -97,4 +97,14 @@ test('a stage without halls is handed back as it is, and one that has been seen 
   assert.equal(hallView(s), s);
   const v = hallView(layDirect(threadFixtureLevel(LEVEL_79_TOY), ALL.lay('normal'), 'normal'));
   assert.equal(hallView(v), v); assert.equal(v.hallDoors!.length, ROW.length);
+});
+
+test('where its halls put him back: where the level begins, inside every other hall, before the great face; each on a floor; a stage without halls says it has none', () => {
+  for (const s of SETTINGS) {
+    const st = layDirect(threadFixtureLevel(LEVEL_79_TOY), ALL.lay(s), s), at = hallRests(st)!;
+    assert.equal(at.length, ROW.length + 1);
+    assert.deepEqual(at[0], { x: st.spawnX, y: st.spawnY });
+    for (const [i, q] of at.entries()) assert.ok(st.platforms.some((p) => !p.broken && Math.abs(p.y - q.y) < 2 && q.x > p.x + 8 && q.x < p.x + p.width - 8), `${s}, place ${i + 1}: no floor at ${q.x}, ${q.y}`);
+  }
+  assert.equal(hallRests({ spawnX: 0, spawnY: 0 }), null);
 });

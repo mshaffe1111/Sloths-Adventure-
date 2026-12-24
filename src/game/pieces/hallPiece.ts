@@ -5,7 +5,7 @@
  */
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import type { Platform } from '../types.ts';
-import { PARTS } from '../brow.ts';
+import { COMES_IN, PARTS } from '../brow.ts';
 import { BrowRoom } from './browRoom.ts';
 import { HUD_BAND } from '../cameraFollow.ts';
 import { sound } from '../audio.ts';
@@ -166,6 +166,8 @@ export class HallPiece implements StagePiece {
     }
     this.pass(dt, host);
   }
+  /** he is through a door: here he stands, and here a lost life brings him back from now on, whichever way the level runs (hallView.ts hallRests) */
+  private rest(host: PieceHost, x: number, y: number) { host.setBack(x, y); host.flagAt?.(x, y); }
   private pass(dt: number, host: PieceHost) {
     const w = this.way!, T = w.kind === 'door' ? DOOR : UP, p = host.player, r = this.rows[this.now], s = this.runs[this.now], W = r ? wide(r) : 0;
     w.t += dt;
@@ -175,17 +177,15 @@ export class HallPiece implements StagePiece {
       if (w.kind === 'door' && this.now === this.rows.length - 1) {
         // (into the last room: on the ledge before the great face, the three behind him)
         const b = this.brow!.at;
-        host.setBack(b.x - 285, b.y);
-        host.respawnAt(b.x - 285, b.y);
+        this.rest(host, b.x + COMES_IN, b.y);
         p.invincibleTimer = 0;
         p.facing = 1;
         this.petals = [];
         this.inBrow = true;
-        this.brow!.enter(host.easy, -285);
+        this.brow!.enter(host.easy, COMES_IN);
       } else if (w.kind === 'door') {
         const k = this.now + 1, n = this.laid[k], d = n.in[0], at = comesInAt(n);
-        host.setBack(n.x + at, n.y + n.in[1] * HALL.floor);
-        host.respawnAt(n.x + at, n.y + n.in[1] * HALL.floor);
+        this.rest(host, n.x + at, n.y + n.in[1] * HALL.floor);
         // (a walk through a door is no mishap: he does not blink)
         p.invincibleTimer = 0;
         p.facing = -d as -1 | 1;
@@ -316,10 +316,13 @@ export class HallPiece implements StagePiece {
   /** he is back at a rest: the hall he is in is as he found it, with the three at his heels */
   respawn(host: PieceHost) {
     this.way = null;
-    if (this.inBrow) { this.brow!.enter(host.easy, host.player.x - this.brow!.at.x); return; }
+    if (this.inBrow) { this.brow!.again(host); return; }
     this.find(host);
     const k = this.now, r = this.laid[k];
-    this.enter(k, host.player.x - r.x);
+    // (at the door he came in by: as he came in by it, the three through it behind him. With them at his side at once the hand he stands on took him down before he had seen where he was)
+    const x = host.player.x - r.x, door = Math.abs(x - comesInAt(r)) < 4;
+    host.player.facing = -r.in[0] as -1 | 1;
+    this.enter(k, x, door);
     this.runs[k].pieces.forEach((q, i) => { this.plats[k][i].y = r.y + q.g * HALL.floor; });
   }
 
