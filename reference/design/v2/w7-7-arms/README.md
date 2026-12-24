@@ -55,5 +55,7 @@ From t about 4 on the view holds H-170 to H+270 (440 px) and the floor to 380 up
 - **Tests worth having:** 1. a hand that does nothing after the shove: closed, word, wall open. 2. One that stands in its way: gets it in with one lean. 3. One that stands in the hollow for 10 s: nothing closes; it does when he goes. 4. One that stays at the top: nothing closes until he comes. 5. Never a frame with him inside a hand. 6. From the bump to the word 3.6 s, never over 4, on both settings, when he is there.
 - **Please send me** a film of the last 12 seconds, upright, as soon as it stands. Whether it is too slow or too quick can only be seen.
 
-## My own doubt
-That he sees the body too early and it is a riddle before it is a place. Then the way down must be bent so that only the hands come into the picture first, and the rest over them. To be looked at in gray.
+## BUILT in gray, 12-23, 7 PM (ENG-W6HERD, 5affdb7bf, film arms-upright.mp4 in qa-reports/ENG-W7LEAN), and looked at
+The sums held: the bump at 6.9 s, the word 3.6 s after it. Changed, rightly: past the hands he counts as there all the way to the wall; if he steps in while the hand is half way over, it holds still and goes on when he is out; the left hand has an arm of its own; after a pause it goes on where it was.
+**The body came too early, before he had seen a hand.** Cure: a curtain of hanging creeper in front, from the top of the picture to 110 px over the floor, from H-320 to H+340. Under it he sees only the hands and the light hollow. When he is past H-150 it fades in 0.8 s, and only then the one they belong to is there. It never hides him, the stone or a floor, and it stays gone.
+Not in it yet, the level's (DIRECT-62): the red light, the music going out, the three petals.
