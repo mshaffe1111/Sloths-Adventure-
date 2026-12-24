@@ -931,8 +931,22 @@ export function drawClearFront(ctx: CanvasRenderingContext2D, r: OpenWaterRow, b
     for (const k of s) { fill(x, k.x0, Math.max(q.top ?? 0, r.y + 4)); fill(Math.max(x, k.x0), Math.min(e, k.x1), k.foot); x = Math.max(x, Math.min(e, k.x1)); }
     fill(x, e, Math.max(q.top ?? 0, r.y + 4));
   }
+  // (a floor that ends over a deeper one: its turf's lip hangs past its end, half of it veiled and half not, parted by an upright line. The veil goes on in over the lip, thinning out)
+  if (skyHour()) for (let i = 0; i + 1 < beds.length; i++) {
+    const p = beds[i], q = beds[i + 1];
+    if (Math.abs(p.w1 - q.w0) > 1 || Math.abs(p.y - q.y) < 40 || p.top !== undefined || q.top !== undefined || p.w1 < a || p.w1 > b) continue;
+    const dir = p.y < q.y ? -1 : 1, y = Math.min(p.y, q.y) + 8, g = ctx.globalAlpha;
+    for (let c = 0; c < LIP.cols; c++) for (let n = 0; n < LIP.rows; n++) {
+      const x0 = p.w1 + dir * LIP.w * (c / LIP.cols), x1 = p.w1 + dir * LIP.w * ((c + 1) / LIP.cols), l = px(Math.min(x0, x1)), w = px(Math.max(x0, x1)) - l;
+      ctx.globalAlpha = g * (1 - (c + 0.5) / LIP.cols) * (n < LIP.rows - 2 ? 1 : (LIP.rows - n - 0.5) / 2);
+      ctx.fillRect(l, y + (LIP.h * n) / LIP.rows, w, LIP.h / LIP.rows);
+    }
+    ctx.globalAlpha = g;
+  }
   for (const [l, e] of topRuns(r, beds, out, a, b)) clearTop(ctx, r, l, e, time);
 }
+/** a drowned floor's turf hangs so far in from its end and so far down (px), and the veil over it thins out in so many steps */
+const LIP = { w: 48, h: 56, cols: 8, rows: 6 } as const;
 /** the water's own thin colour over what is in it: by day, or the hour's (skyHours.ts) */
 const veilNow = (): string => { const h = skyHour(); return h ? thin(h.clear[2], 0.2) : 'rgba(58, 150, 150, 0.2)'; };
 const clearTop = (ctx: CanvasRenderingContext2D, r: OpenWaterRow, a: number, b: number, time: number) => tile(ctx, 'clearTop', a, b, r.y - 9 + Math.sin(time * 1.1) * 1.4, WATER_FRAMES.clearTop.h, Math.sin(time * 0.45) * 22 + time * 6);
