@@ -15,7 +15,7 @@
 | W8-PITCH-2 | the last dream could be run past | its flower hangs low and takes a runner too, and there is no door till he has dreamed it | real touch: one running thumb from the last floor hangs on it, lifted, he dreams |
 | W8-PITCH-2 | the gap could be hopped awake | a flick off a flower is a small hop with no second one (that was the way over) | 10 places, 160 leaps each, both settings: 0 get past |
 | W8-PITCH-2 | the tapir looked away | it looks at him | stills |
-| W8-PITCH-2 | the fourth flower missed from the bough's tip | nearer and lower; the sixth too | hops from the last 90 px before each of seven flowers: 879 of 912 caught. The misses start 60 px or more before the edge |
+| W8-PITCH-2 | the fourth flower missed from the bough's tip | nearer and lower; the sixth too | hops from the last 90 px before each of seven flowers: 879 of 912 caught. No miss from the last 40 px |
 | both | set back at the edge, and off again | two bodies in, or the bough's middle, and a fresh thumb first | a test |
 | the lead | the outlines looked like ground | dotted, and they breathe | stills |
 | W8-PITCH-2 | hopped into the tunnel's roof | the roof ends 70 px before the floor does | not tried again |
