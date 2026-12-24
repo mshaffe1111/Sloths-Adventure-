@@ -7,6 +7,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { jumpsOf, readWalk, MOST, TOGETHER } from '../../tools/perf/walkjumps.mjs';
 import { packPad, padOf } from '../../tools/perf/walkpad.mjs';
+import { LIST, readList, setOff } from '../../tools/perf/walklist.mjs';
 import { RealPlay, type Pad } from './realPlay.ts';
 
 type At = [number, number, number] | null;
@@ -75,4 +76,17 @@ test('the buttons come back as they were, and pressed again on a fresh engine th
   const once = play(hand);
   assert.ok(once.at(-1)![0] > once[0][0] + 1000, 'he got somewhere');
   assert.deepEqual(play((i) => padOf(packPad(hand(i))) as Pad), once);
+});
+
+test('what he set off is named out of the level\'s own list; one missing says so, and a level without a list is no better', () => {
+  const list = ['open:first', 'sea:sea:0', 'bell'];
+  assert.deepEqual(readList('x', new Set(['bell', 'open:first', 'sea:sea:0', 'found:spoon']), list).missing, []);
+  const r = readList('x', new Set(['open:first', 'bell']), list);
+  assert.deepEqual(r.missing, ['sea:sea:0']);
+  assert.match(r.line, /set off 2 of 3: open:first bell; MISSING: sea:sea:0/);
+  assert.equal(readList('9-9', new Set(['bell'])).missing, null);
+  for (const [id, names] of Object.entries(LIST) as Array<[string, string[]]>) { assert.ok(names.length >= 2 && new Set(names).size === names.length, id); assert.ok(names.every((n) => /^[a-z]+:[\w:]+$|^bell$/.test(n)), `${id}: ${names.join(' ')}`); }
+  const e = { moments: ['bell'], pieces: [{ kind: 'tide', tides: [{ row: { id: 'sea' }, done: 1 }] }], openW: { rows: [{}, { mud: {} }, { lights: [{ id: 'a', r: 100 }, { id: 'b', r: 100 }] }], front: (i: number) => (i === 1 ? 40 : undefined), lit: [[], [], [{ r: 90 }, { r: 10 }]] } };
+  assert.deepEqual(setOff(e), ['bell', 'sea:sea:0', 'mud:0', 'lit:a']);
+  assert.match(readFileSync(new URL('../../tools/perf/roadwalk.mjs', import.meta.url), 'utf8'), /q\.list\.missing\.length\) \{ seen\.lines\.push/);
 });

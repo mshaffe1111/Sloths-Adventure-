@@ -6,6 +6,7 @@
  *                     page, on an engine of its own at its first frame, so the sea comes in, the wheels turn and the scenes play as they do for a player; where he strays more than
  *                     4 px from the road he is set back on it, and how often is printed. None: along the floor, as before
  *   nobody put back   gray water has no price and no heart is lost; how often one would have been is printed
+ *   what he set off   the sea, the wheels, the leaves, by name out of the level's own list (walklist.mjs); one missing, or no list: no number
  *   the jumps         how often the picture jumped is counted and printed (walkjumps.mjs); over 3, and that side gets no number: REFUSED, exit 4
  *   without a piece   name=port:stage:theV leaves that kind of piece undrawn (theV+clawRoot: two): what it costs, side by side
  *     npx tsx tools/perf/roadof.mts 6-6
@@ -15,6 +16,7 @@ import fs from 'node:fs';
 import { createRequire } from 'node:module';
 import { readWalk } from './walkjumps.mjs';
 import { padOf } from './walkpad.mjs';
+import { readList } from './walklist.mjs';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const [out, how, thr, max, ...who] = process.argv.slice(2), BLOCK = 12, sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const browsers = [];
@@ -42,7 +44,7 @@ const pages = await Promise.all(who.map(async (w) => {
     const mine = window.__engine(), { RealPlay } = await import('/src/game/realPlay.ts'); mine.stop?.(); globalThis.__headlessCtx = mine.ctx;
     const sim = new RealPlay(id, 1), e = sim.e; sim.safe = false; // (kept from harm he would blink)
     for (const k of Object.getOwnPropertyNames(e)) if (typeof Object.getPrototypeOf(e)[k] === 'function' && !['guide', 'loseLife', 'helpAsk'].includes(k)) delete e[k];
-    e.canvas = mine.ctx.canvas; e.ctx = mine.ctx; window.__sim = sim; window.__pads = pads; window.__engine = () => e; e.resizeCanvas(); }, [road, pads, id]);
+    e.canvas = mine.ctx.canvas; e.ctx = mine.ctx; window.__sim = sim; window.__pads = pads; window.__setOff = (await import('/tools/perf/walklist.mjs')).setOff; window.__seen = new Set(); window.__engine = () => e; e.resizeCanvas(); }, [road, pads, id]);
   await p.evaluate(() => { const e = window.__engine(); if (e.openW) e.openW.costs = () => undefined; e.loseLife = () => { window.__lost = (window.__lost || 0) + 1; }; });
   await p.evaluate(() => { const e = window.__engine(); for (const q of e.pieces) if (window.__off?.[q.kind]) { q.draw = () => {}; console.log('off', q.kind); } if (window.__off?.kinds) console.log('KINDS', e.pieces.map((q) => q.kind).join(' ')); });
   const info = await p.evaluate((n) => {
@@ -63,6 +65,7 @@ const pages = await Promise.all(who.map(async (w) => {
       if (sim) {
         if (e.lives < 9) e.lives = 9; quiet(); const [px, py] = path[i], t = performance.now(), p = e.player; p.invincibleTimer = 0; if (p.maxHp) p.hp = p.maxHp; sim.frame(pads[i]);
         if (Math.abs(p.x - px) > 4 || Math.abs(p.y - py) > 4) { p.x = px; p.y = py; window.__set++; }
+        if (i % 5 === 0 || i === path.length - 1) for (const m of window.__setOff(e)) window.__seen.add(m);
         const c = e.camera; window.__cams.push([Math.round(c.x), Math.round(c.y), Math.round(px)]); if (px < c.x || px > c.x + c.viewportWidth || py < c.y || py - 90 > c.y + c.viewportHeight) window.__gone++;
         const u = performance.now(); e.render(); e.ctx.getImageData(0, 0, 1, 1); const z = performance.now(); r.push([+(z - t).toFixed(2), +(z - u).toFixed(2), Math.round(px), Math.round(py), `${e.ctx.canvas.width}x${e.ctx.canvas.height}@q${e.quality}`]); continue;
       }
@@ -83,6 +86,8 @@ for (const q of pages) console.log(q.name, q.id, how, JSON.stringify(q.info));
 const played = pages.filter((q) => q.info.played).map((q) => q.info.frames), n = Math.min(+max, played.length ? Math.min(...played) : Math.max(...pages.map((q) => q.info.frames)));
 for (let i = 0, t = 0; i < n; i += BLOCK, t++) for (let k = 0; k < pages.length; k++) { const q = pages[(k + t) % pages.length]; const lap = Math.floor(q.info.frames / BLOCK) * BLOCK || q.info.frames, j = i % lap; if (i && !j) await q.p.evaluate(() => { const was = window.__cams; for (let g = 0; g < 45; g++) window.__pair(0, 1); window.__cams = [...was, null]; }); q.r.push(...await q.p.evaluate(([a, c]) => window.__pair(a, c), [j, BLOCK])); }
 const seen = readWalk(await Promise.all(pages.map(async (q) => ({ name: q.name, id: q.id, ...(await q.p.evaluate(() => ({ at: window.__cams, lost: window.__lost ?? 0, set: window.__set, gone: window.__gone, played: !!window.__sim }))) }))));
+for (const q of pages) if (q.info.played) q.list = readList(q.id, new Set(await q.p.evaluate(() => [...window.__seen])));
+for (const q of pages) if (q.list) { console.log(how, `${q.name} ${q.id}: ${q.list.line}`); if (!q.list.missing || q.list.missing.length) { seen.lines.push(`${q.name} ${q.id} REFUSED: ${q.list.missing ? 'not all of the level was set off' : 'its list is not written yet'}`); if (!seen.refused.includes(q.name)) seen.refused.push(q.name); } }
 for (const l of seen.lines) console.log(how, l);
 if (seen.refused.length) process.exitCode = 4;
 const at = (a, f) => [...a].sort((x, y) => x - y)[Math.min(a.length - 1, Math.floor(a.length * f))];
