@@ -38,7 +38,7 @@ function lay75(s: Setting) {
   const beat = (name: string) => { if (b) b.x1 = x; b = { name, x0: x, x1: x, floors: [], flags: [], petals: [], hearts: [], says: [], sentries: [], slabs: [] }; beats.push(b); };
   const go = (px: number) => { x += px; }, flag = (d = 0) => b.flags!.push({ x: x + d, floor: F });
   const say = (px: number, text: string, more: Partial<Say> = {}) => b.says!.push({ x: px, text, story: 'Pokey', ...more });
-  const block = () => { blocks.push(x); }, tile = (w = 110) => { tiles.push([x, x + w]); x += w; };
+  /** a fallen block; `p`: a petal over it (nowhere two screens without one, petals.test.ts) */ const block = (p = false) => { blocks.push(x); if (p) petal(x, 126); }, tile = (w = 110) => { tiles.push([x, x + w]); x += w; };
   let n = 0;
   /** he who stands here: `dust` he sleeps on, none and he wakes and comes along */
   const man = (dust: 0 | 1 | 2 | 3, more: Partial<SentryRow> = {}) => { b.sentries!.push({ x, floor: F, looks: 1, id: `s${n++}`, ...(dust ? { dust, gift: 1 as const, rolls: 50 } : { comes: true as const }), ...more }); };
@@ -71,18 +71,18 @@ function lay75(s: Setting) {
     petal(x - 85, 186); /* (46 px of air under the top slab: closer it looks stuck to its belly, flowerReach.test.ts) */ petal(x - 295, 278); ways.push({ x0: x - 505, x1: x + 110, floor: F }); x += 70;
   };
   /** an island of sound floor between two holes: they come out of one doorway, and into the next (a way through the wall is 1,000 px at the most) */
-  const island = (crack = false) => { if (!crack) { go(240); return; } go(100); tile(70); petal(x + 40, 60); go(130); };
+  const island = (crack = false, home = false) => { if (!crack) { if (home) flag(150); go(240); return; } go(100); tile(70); petal(x + 40, 60); go(130); };
   // (whom he forgot wakes by himself at the door and comes late, yawning, without a word: the sentries never speak; the lead, 12-24)
   const door = (wants: 1 | 2 | 3) => { const w = 12 + 46 * wants; doors.push({ plate: { x0: x, x1: x + w, floor: F }, door: x + w + 15, wants }); x += w + 55; };
 
   beat('1 the loudest thing');
   // (his line first, over the empty hall; then the letters: held sideways the card lies on the floor, right where he spells. Between two stones, where there is room, a fallen block)
-  say(160, LINES_75.loud); go(700); block(); go(560); block(); go(100); flag(); go(140);
-  for (const [l, on] of [['F', 300], ['L', 215], ['O', 300], ['O', 215], ['R', 150]] as const) { b.slabs!.push({ x, floor: F, letter: l }); go(on); if (on === 215) { block(); go(215); } }
+  say(160, LINES_75.loud); go(700); block(); go(560); block(true); go(100); flag(); go(140);
+  for (const [l, on] of [['F', 300], ['L', 215], ['O', 300], ['O', 215], ['R', 150]] as const) { b.slabs!.push({ x, floor: F, letter: l }); go(on); if (on === 215) { block(b.slabs!.length === 4); go(215); } }
   beat('2 the first sleeper'); say(x - 160, LINES_75.knock, { passX: x + 900, unless: 'sentry:gift:s0' }); go(30); flag(); go(200); man(3); go(100);
   beat('3 the first cracks'); go(160); tile(); go(60); block(); x += 60; tile(); go(120); tile(); go(60); block(); x += 60; tile(); go(130); pit([1]); go(130); flag(); go(100);
   beat('4 they all look there'); say(x - 70, LINES_75.temple, { story: 'Petal' });
-  go(200); man(3); go(350); block(); go(400); man(2); go(200); block(); go(220); man(3); go(280); flag(); go(180); pit([1, 2, 3, 2, 1]); go(150);
+  go(200); man(3); go(350); block(true); go(400); man(2); go(200); block(); go(220); man(3); go(280); flag(); go(180); pit([1, 2, 3, 2, 1]); go(150);
   beat('5 who is awake'); go(20); flag(); go(180); man(2); go(175); man(0, { flower: true, id: 'first', keeps: true }); say(x - 60, LINES_75.moss, { on: 'sentry:awake:first' }); go(110);
 
   beat('6 a door for one'); go(170); tile(); petal(x - 55, 100); go(180); man(3); go(140); tile(90); petal(x - 45, 100); go(40); flag();
@@ -94,13 +94,13 @@ function lay75(s: Setting) {
 
   beat('7 a door for two'); go(170); man(1); go(170); man(0, { id: 'second' }); go(170); man(1); go(230); tile(70); go(40); flag(); go(90);
   // a hill; then down into the dark and up again
-  hole([{ gap: 140, up: 84 }, { gap: 140, up: 168, p: 100 }, { gap: 140, up: 84 }], 140); island(); hole([{ gap: 140, up: -252 }, { gap: 140, up: -168, p: 60 }, { gap: 140, up: -84 }], 140, 60); go(150); door(2); go(120); flag(); go(80);
+  hole([{ gap: 140, up: 84 }, { gap: 140, up: 168, p: 100 }, { gap: 140, up: 84 }], 140); island(false, true); /* (a flag on it: a lost life costs 30 s at the most, levels.test.ts) */ hole([{ gap: 140, up: -252 }, { gap: 140, up: -168, p: 60 }, { gap: 140, up: -84 }], 140, 60); go(150); door(2); go(120); flag(); go(80);
 
   // (the second reading, SCOUT-W7's: the wind from a window has blown all feet clean; one of them walked to it and back, and his prints lead to him. `swept`: asleep, though his feet are clean. ENG-W6LEAF's prints, window and sleepers)
   // (statues can't hop: they go round a block by a small doorway of their own)
-  const round = () => { ways.push({ x0: x - 75, x1: x + 75, floor: F }); block(); };
+  const round = (p = false) => { ways.push({ x0: x - 75, x1: x + 75, floor: F }); block(p); };
   beat('8 the prints'); go(60); round(); go(200); windows.push(x); let from = x + 40; const trail = (to: number) => { prints.push([from, to]); };
-  go(90); swept(1); go(300); trail(x - 50); round(); from = x + 50; go(160); swept(2); go(330);
+  go(90); swept(1); go(300); trail(x - 50); round(true); from = x + 50; go(160); swept(2); go(330);
   trail(x - 50); round(); from = x + 50; go(160); swept(1); go(180); trail(x); go(250); from = x - 50; swept(1); go(175); trail(x - 50); man(0, { id: 'third' });
   b.stonePrints = [{ floor: F, window: windows[0], stretches: prints }];
   // (HE RUNS 285, THEY WALK 190, and stand still while he is up: whatever he leaps begins where they have gathered: right behind a tile, or behind a knock; and no tile right behind a door, they are still coming)
