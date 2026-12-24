@@ -2,8 +2,9 @@
 import './headlessDom.ts';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { Sun, SUN, sunFaults, type SunRow } from './sunLeaves.ts';
-import { sunHop, sunPlay } from '../../tools/inspect/sunGames.ts';
+import { FORKS } from './direct/sunHarness.ts';
+import { LastSun, Sun, SUN, sunFaults, type SunRow } from './sunLeaves.ts';
+import { sunHop, sunPlay, sunStand } from '../../tools/inspect/sunGames.ts';
 
 const row: SunRow = { floor: 1000, trees: [{ x: 100, y: 1000, edge: 200 }, { x: 900, y: 1000, edge: 690 }], leaves: [{ x: 300, y: 1000, way: 'on' }, { x: 300, y: 800, way: 'up' }, { x: 600, y: 1000, way: 'on' }] };
 const run = (s: Sun, secs: number, thumb = true, over = -1) => { for (let i = 0; i < Math.round(secs * 30); i++) s.step(1 / 30, thumb, over, true); };
@@ -61,6 +62,24 @@ test('the lesson costs nothing, whatever he does there; and Easy is easier, for 
   }
   assert.ok(easy < normal * 0.7, `easy ${easy}, normal ${normal}`);
 });
+test('on every bough of the level: who stands there and does nothing is in the dark for 2 seconds at most, then the sun is back', () => {
+  let dark = 0;
+  FORKS.forEach((f, i) => { const r = sunStand(i); assert.equal(r.tree, i, f.is); assert.equal(r.falls, 0); assert.ok(r.most <= 2, `tree ${i} (${f.is}): every way shut for ${r.most.toFixed(1)} s`); if (r.was) dark++; });
+  assert.ok(dark >= 8, `it got dark at ${dark} of ${FORKS.length}`);
+});
+test('the last climb: who looks 0.3 s before each hop gets up it at the first try', () => {
+  for (const react of [9, 15]) for (const seed of [1, 2, 3]) { const q = sunPlay('all', react, 'read', seed, 240, false, 'normal', 9); assert.ok(q.home); assert.equal(q.falls, 0, `${react} ${seed}: lost ${q.falls}`); }
+});
+test('the end: the last sun waits till he has stood in it; then a star; then the leaves are held open one after another; a fall there brings them back', () => {
+  const e = new LastSun(3), go = (secs: number, inIt: boolean, on = -1) => { const said: string[] = []; for (let i = 0; i < Math.round(secs * 30); i++) { const q = e.step(1 / 30, inIt, on); if (q) said.push(q); } return said; };
+  assert.deepEqual(go(30, false), [], 'he runs past, or never comes: it shines');
+  assert.deepEqual(go(SUN.end.stand + SUN.end.go + 0.2, true), ['out', 'star', 'holds']);
+  assert.deepEqual([0, 1, 2].map((i) => e.open(i)), [true, false, false]);
+  assert.deepEqual(go(1, false, 0), ['holds']); assert.deepEqual([0, 1, 2].map((i) => e.open(i)), [true, true, false]);
+  assert.deepEqual(go(1, false, 1), ['holds']); assert.deepEqual([0, 1, 2].map((i) => e.open(i)), [false, true, true]);
+  e.again(); assert.deepEqual([0, 1, 2].map((i) => e.open(i)), [true, false, false]);
+  go(1, false, 0); go(1, false, 1); assert.deepEqual(go(1, false, 2), ['away']);
+});
 test('a row that cannot be played is named', () => { assert.deepEqual(sunFaults(row), []); assert.equal(sunFaults({ ...row, trees: [row.trees[0]] }).length, 1); });
 test('the first fork twice: who looks loses nothing; who always goes low pays for it; who always goes up has no petals', () => {
   for (const react of [9, 15]) {
@@ -75,4 +94,10 @@ test('all of it: every hand gets to the treetop, a child among them, and nobody 
     const q = sunPlay('all', react, style, seed, 240, true); // (a child's thumbs, whatever it chooses)
     assert.ok(q.home, `${style} ${react} ${seed} did not get there`); assert.ok(q.falls <= 14, `${style} ${react} ${seed} lost ${q.falls}`); assert.ok(q.still < 4, `${style} ${react} ${seed}: ${q.still} s`);
   }
+});
+test('the last climb is laid for a thumb that leans late: every step he must make has its near edge within 60 px of straight up', () => {
+  FORKS.filter((f) => (f.lean ?? 0) > 4).forEach((f) => {
+    const must = [...(f.both ?? f.up), f.next] as ReadonlyArray<readonly [number, number]>; let from = f.both ? must[0][0] : 0;
+    must.slice(f.both ? 1 : 0).forEach(([x, up], i, all) => { const half = i === all.length - 1 ? 75 : SUN.wide / 2; assert.ok(Math.abs(x - from) - half <= 60, `${f.is}: to ${x}, ${up} from ${from}`); from = x; });
+  });
 });

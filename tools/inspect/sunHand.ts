@@ -13,11 +13,11 @@ export type Style = 'on' | 'up' | 'read' | 'new' | 'stay';
 interface Spot { x: number; y: number; half: number; leaf: number; tree: number; vine?: true }
 export class SunHand {
   private past: LeafIs[][] = [];
-  private held = 0; private seed: number; private off = 0; private wait = 0; private to: Spot | null = null; private way: 'on' | 'up' = 'on'; private asked = -1; private flung = false; private late = 0; private wasOn = false; private fell = false; private last: 'on' | 'up' = 'on'; private falls = 0; private upto = 0; private hang = 0; private slip = 0;
+  private held = 0; private seed: number; private off = 0; private wait = 0; private to: Spot | null = null; private way: 'on' | 'up' = 'on'; private asked = -1; private flung = false; private late = 0; private wasOn = false; private fell = false; private last: 'on' | 'up' = 'on'; private falls = 0; private upto = 0; private hang = 0; private slip = 0; private dark = 0; private on = -1;
   /** steps it did nothing, the longest of them; what it chose at each tree */
   still = 0; most = 0; readonly chose: string[] = [];
   /** `clumsy`: a child's thumbs, whatever it chooses */
-  constructor(private readonly P: SunPiece, private readonly react = 9, readonly style: Style = 'read', seed = 1, private readonly clumsy = style === 'new') { this.seed = seed * 7919 + 13; }
+  constructor(private readonly P: SunPiece, private readonly react = 9, readonly style: Style = 'read', seed = 1, private readonly clumsy = style === 'new', /** it looks so many steps on every leaf before it hops on */ private readonly looks = 0) { this.seed = seed * 7919 + 13; }
   private rnd(): number { this.seed = (this.seed * 48271) % 2147483647; return this.seed / 2147483647; }
   pad(p: Me): Pad {
     const q = this.think(p); if (q.left || q.right || q.press || q.jump || q.up) this.still = 0; else this.most = Math.max(this.most, ++this.still);
@@ -41,12 +41,13 @@ export class SunHand {
     if (p.grounded) {
       this.held = 0;
       const i = L.findIndex((l, n) => Math.abs(l.x - p.x) < this.leaf(n).half + 20 && Math.abs(l.y - p.y) < 6), t = S.row.trees.findIndex((q, n) => p.x > (n ? q.x - 100 : -1e9) && p.x < q.x + (q.w ?? 150) / 2 + 20 && Math.abs(q.y - p.y) < 6);
-      const here = i >= 0 ? this.leaf(i) : t >= 0 ? this.bough(t) : null;
+      const last = S.row.last && S.tree === S.row.trees.length - 1 ? S.row.last : null;
+      const here = i >= 0 ? this.leaf(i) : last && p.x < last.land ? { x: last.x, y: S.row.trees[S.tree].y, half: 90, leaf: -1, tree: S.tree } : t >= 0 ? this.bough(t) : null;
+      if (i !== this.on) { this.on = i; if (i >= 0 && this.looks) this.wait = this.looks; }
       if (!here) { // on the ground under it all: on to the next bough, and up
         const n = this.bough(Math.min(S.tree + 1, S.row.trees.length - 1)); if (p.y < n.y + 20 || Math.abs(p.x - n.x) > n.half + 10) return { right: true };
         this.to = n; this.off = 0; this.held = 1; return { press: true, jump: true };
       }
-      if (here.tree === S.row.trees.length - 1) return { right: true };
       if (i >= 0) { this.way = L[i].way ?? this.way; this.flung = false; }
       if (here.tree >= 0 && !this.wasOn) { // which way? he looks, and that takes him a moment
         this.wasOn = true;
@@ -62,8 +63,14 @@ export class SunHand {
       if (this.wait > 0) { this.wait--; return {}; }
       const lifts = (q: Spot) => q.y < p.y - 188;
       const folds = i >= 0 && seen[i] === 'folds' && S.leaves[i].is === 'folds';
+      if (last && S.last) { // the end: into the sun, and stand; then from leaf to leaf, as they open
+        const K = S.kept, j = i >= 0 ? K.indexOf(S.leaves[i]) : -1; if (p.x >= last.land) return { right: true };
+        const next = j + 1 < K.length ? this.leaf(S.leaves.indexOf(K[j + 1])) : { x: last.land + 60, y: here.y, half: 60, leaf: -1, tree: -1 };
+        if (next.leaf >= 0 && seen[next.leaf] !== 'open') return Math.abs(p.x - here.x) < 16 ? {} : p.x < here.x ? { right: true } : { left: true };
+        this.to = next; this.off = 0; if (p.x < here.x + here.half - 16) return { right: true }; this.held = 1; return { right: true, press: true, jump: true };
+      }
       const to = this.after(here); if (!to) return { right: true };
-      if (S.trunk && to.leaf >= 0 && seen[to.leaf] === 'shut' && !(i >= 0 && seen[i] === 'folds')) return {}; // (the trunk's shadow lies on it: it will pass)
+      if (S.trunk && to.leaf >= 0 && seen[to.leaf] === 'shut' && !(i >= 0 && seen[i] === 'folds')) { if (S.trunk.stays && here.tree >= 0 && ++this.dark > 30 && S.leaves.find((l) => l.row.of === S.tree && l.row.way !== this.way)?.is === 'open') { this.dark = 0; this.way = this.way === 'on' ? 'up' : 'on'; } return {}; } // (the trunk's shadow lies on it: it will pass)
       if (lifts(to) && !folds) return Math.abs(p.x - here.x) < 14 ? {} : p.x < here.x ? { right: true } : { left: true };
       if (folds && (this.way === 'on' || lifts(to))) { // it goes under him: up, to the high way, if there is one near; else on
         const high = L.map((l, n) => ({ l, n })).filter(({ l }) => l.way === 'up' && l.y < p.y - 90 && l.y > p.y - 330 && l.x > p.x - 40 && l.x < p.x + 330).sort((a, b) => Math.abs(a.l.x - p.x - 150) - Math.abs(b.l.x - p.x - 150))[0];

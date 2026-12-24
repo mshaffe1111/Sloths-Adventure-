@@ -4,11 +4,17 @@ import { chairToy } from '../../src/game/direct/chairsToy.ts';
 import { SUN_TOY, sunLayout, type SunToy } from '../../src/game/direct/sunHarness.ts';
 import type { SunPiece } from '../../src/game/pieces/sunPiece.ts';
 import { SunHand, type Style } from './sunHand.ts';
-export function sunPlay(what: SunToy, react: number, style: Style, seed: number, cap = 240, clumsy = style === 'new', setting: 'normal' | 'easy' = 'normal') {
-  const r = chairToy(SUN_TOY, (s) => sunLayout(what, s), setting), P = (r.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'sun') as unknown as SunPiece, h = new SunHand(P, react, style, seed, clumsy);
-  let t = 0; for (; t < cap * 30 && P.sun.tree < P.sun.row.trees.length - 1; t++) r.frame(h.pad(r.p as never));
+export function sunPlay(what: SunToy, react: number, style: Style, seed: number, cap = 240, clumsy = style === 'new', setting: 'normal' | 'easy' = 'normal', looks = 0) {
+  const r = chairToy(SUN_TOY, (s) => sunLayout(what, s), setting), P = (r.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'sun') as unknown as SunPiece, h = new SunHand(P, react, style, seed, clumsy, looks);
+  let t = 0; for (; t < cap * 30 && (P.sun.tree < P.sun.row.trees.length - 1 || (P.sun.row.last && !(r.p.grounded && r.p.x > P.sun.row.last.land))); t++) r.frame(h.pad(r.p as never));
   const n = (w: string) => P.log.filter((q) => q.what === w).length;
   return { t: t / 30, home: t < cap * 30, falls: n('falls'), leaps: n('leaps'), still: h.most / 30, petals: P.has.size, P, h, p: r.p };
+}
+/** he is put on this tree's bough and does nothing at all for so long: the longest time (s) that every way on was shut */
+export function sunStand(tree: number, secs = 20) {
+  const r = chairToy(SUN_TOY, (s) => sunLayout('all', s), 'normal'), P = (r.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'sun') as unknown as SunPiece, T = P.sun.row.trees[tree]; r.p.x = T.x; r.p.y = T.y; r.p.vx = r.p.vy = 0; let now = 0, most = 0, was = false;
+  for (let t = 0; t < secs * 30; t++) { r.frame({}); const own = P.sun.leaves.filter((l) => l.row.of === tree), mine = ['on', 'up'].map((w) => own.find((l) => l.row.way === w)).filter((l) => !!l); now = mine.every((l) => l.is === 'shut') ? now + 1 / 30 : 0; was ||= now > 0; most = Math.max(most, now); }
+  return { most, was, tree: P.sun.tree, falls: P.log.filter((q) => q.what === 'falls').length };
 }
 /** he only hops, up and down on his first bough, for 40 s: does it get dark, and light again */
 export function sunHop() {
@@ -19,7 +25,7 @@ export function sunHop() {
 if (process.argv[1]?.includes('sunGames')) {
   const what = (process.argv[2] ?? 'all') as SunToy, plays = Number(process.argv[3] ?? 8), only = process.argv[4];
   for (const [react, clumsy] of [[9, false], [15, false], [9, true], [15, true]] as const) for (const style of (['new', 'on', 'up', 'read', 'stay'] as const).filter((q) => (!only || q === only) && (clumsy ? q !== 'stay' : q !== 'new'))) {
-    const q = Array.from({ length: plays }, (_, i) => sunPlay(what, react, style, i + 1, 240, clumsy, process.env.EASY ? 'easy' : 'normal')), avg = (f: (z: (typeof q)[0]) => number) => (q.reduce((a, z) => a + f(z), 0) / q.length).toFixed(1);
+    const q = Array.from({ length: plays }, (_, i) => sunPlay(what, react, style, i + 1, 240, clumsy, process.env.EASY ? 'easy' : 'normal', Number(process.env.LOOKS ?? 0))), avg = (f: (z: (typeof q)[0]) => number) => (q.reduce((a, z) => a + f(z), 0) / q.length).toFixed(1);
     const at = new Map<number, number>(); for (const z of q) { let k = 0; for (const e of z.P.log) { if (e.what === 'tree') k = e.leaf!; if (e.what === 'falls') at.set(k, (at.get(k) ?? 0) + 1); } }
     console.log(`${react === 9 ? 'ordinary' : 'slow    '} ${clumsy ? 'child   ' : 'grown-up'} ${style.padEnd(4)}: home ${q.filter((z) => z.home).length}/${plays}, tries lost ${avg((z) => z.falls)}, ${avg((z) => z.t)} s, flung ${avg((z) => z.leaps)}, petals ${avg((z) => z.petals)}, longest still ${avg((z) => z.still)} s; lost after tree ${[...at].sort((a, b) => a[0] - b[0]).map(([k, n]) => `${k}:${n}`).join(' ')}`);
   }
