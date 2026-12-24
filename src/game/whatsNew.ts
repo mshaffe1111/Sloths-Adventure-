@@ -31,6 +31,7 @@ export const WHATS_NEW: Release[] = [
       'In a boss fight, the floor stays up above the buttons. I can see my feet!',
       'On her round tower, the words over my head show up at last. CHECKPOINT!',
       'The big slide comes out into the sunshine, not into the dark.',
+      'When I use my last life and continue, I\'m right back. No more waiting behind a sign!',
     ],
   },
   {
