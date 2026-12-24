@@ -1,6 +1,6 @@
 7-10 AS ONE PAGE: index.html, one file, no engine. The harmless minute, rounds 1, 2, 3, the end. For Matt, if the lead says so (6:25 PM). SCOUT-W7 and DIRECT-54, 12-23.
 rule01.cjs, draw01.js  the minute and round 1 (SCOUT-W7; the order of the knocks and the numbers DIRECT-65's, from the engine). check.cjs plays it without a picture, check.txt is what it said
-part2.js, part3.js     rounds 2 and 3, DIRECT-54's (part3: t-direct-54 42f4cdd7d, a stumble is no part of the road, his eyes run along the road, wider stairs). drawRingFalls in part3.js is mine
+part2.js, part3.js     rounds 2 and 3, DIRECT-54's (part3: t-direct-54 1068f0cf3, a doubled tap keeps the knocks before it, a stumble is no part of the road, his eyes run along the road, wider stairs). drawRingFalls in part3.js is mine
 hand3.js, ../w7-boss2-page/hand.js, ../w7-brow-page/brow.js, ../films.js  the drawing. end.js the end. shell.js the thumb, the chips, one part after the other
 The shell draws everything turned round (FLIP -1), the engine's way: ring left, slab right. Words go through upright().
 python3 build.py makes index.html.
