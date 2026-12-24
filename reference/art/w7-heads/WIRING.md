@@ -22,3 +22,20 @@ Arms are round and lap at shoulder, elbow and wrist. The red one's shoulders are
 **Not checked:** frame time on a phone, drawcheck, the real 7-4 (it does not exist yet); motion judged from stills.
 
 `at-game-size.jpg` (made by `scene.mjs`): the heads and bodies at the size of the game before the old wall, put together by hand.
+
+## What stands round the heads: `../w7-paint/round.webp` + `round.json` (28 parts, 156 KB, 2 to 1; `round.py`), for ENG-W7HEAD's `headArt.ts`
+Look: `round.jpg` (put together by hand by `round.mjs`, which is also a working example of the order). Each part: `[x, y, w, h in the picture, its box x, y, w, h in the game's px]`, drawn at the place named here.
+| Part | (0, 0) is | How |
+|---|---|---|
+| `bedBack0/1`, `bedGlow0/1`, `bedFront0/1` | the middle of its foot, on the floor | back, glow (0..1, it is wanted), the head, front. 0 the round one, honey; 1 the three-cornered one, red; each with its owner's sign. Hollows: a circle of 66, 114 wide at the top; a V, 116 wide |
+| `wallFace` | the middle of its foot | the wall's own stone, little light on it. It carries both signs, each on its bed's side |
+| `wallEye0..3` | an eye's middle: (-88, -208) and (88, -208) | shut, a third, two thirds, open. No pupil in them |
+| `wallPupil` | an eye's middle, 6 lower; to 8 px to a side it looks | with `wallEye2` and `wallEye3` |
+| `wallBrow` | (-88 or 88, -261), lifts by 10 | mirrored (scale -1) on the left |
+| `wallMouth0/1/2` | (0, -88) | shut 148 wide; a yawn 92 x 76; open 148 x 120 |
+| `trap0/1` | the middle of the hole, on the floor's top | its two halves, with both signs: that is what it waits for. Move each 80 to its side, cut at the hole's edges; dark behind them |
+| `lampGlow`, `lampDark`, `lampLit` | the flame's middle | glow (108 across, scale it), dark, lit over it with the brightness as its alpha. The hook ends 25 over it |
+| `barRod`, `barBlock` | the middle of the block's top | the rod is 250 long: draw only its lower part when it is shorter (from the foot up), the block over it |
+| `plug0..3` | a stone's left upper corner | 30 x 60; four of them, take them in turn |
+| `post` | the middle of its top | 28 wide, a run of 120 that repeats without a seam; cut the last one |
+**Tried:** only in `round.jpg`, with the painted heads at the engine's sizes. **Not checked:** the toy, frame time.
