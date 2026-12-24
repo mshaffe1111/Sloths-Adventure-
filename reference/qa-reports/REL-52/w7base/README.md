@@ -31,7 +31,7 @@ It holds candidate 2 whole, **main e5ffee51bfb4151fccb9281b3a3a0d6dbf02b432** (0
 | 7-9 | on bd5740c97 or later: the base merges without a clash | the base itself |
 | 7-10 | t-direct-65 cc05ecd95298f72424ee67fcf301e10707eb7a77 | b5df5641086fa3b689430cf19ee5bfcb46b586a9 |
 
-**Since then, kept safe in w7base-after-3rc3.bundle (name w7trial6; needs candidate 3 and t-eng-w7face), for the next candidate:** 117f2f6bece872c71e7e13d5a1556f7c2c916bed: 7-6 as the lead played and passed it (13f43088912b68d64eba0875284a5eb9937ee012), with the boss fights' view over the drawn buttons.
+**Since then, kept safe in w7base-after-3rc3.bundle (name w7trial6; needs candidate 3 and t-eng-w7face), for the next candidate:** 117f2f6bece872c71e7e13d5a1556f7c2c916bed: 7-6 as the lead played and passed it (13f43088912b68d64eba0875284a5eb9937ee012), with the boss fights' view over the drawn buttons. Lock against World 6's head 9cbaa5b5629ba8d99c28d226fb8a5e69678c6d6a, four layouts, both settings: 101 of the 102 shipped levels are the same. The one that is not: today's 7-4 has a fourth flag in Matt's slide, 1.2 s before the climax (ed5e7d5b7, the lead's order of 12-23); length, obstacles and petals are as they were.
 
 **What was settled on the way, please look at your own line**
 - 7-10: the card's words are `goalWords` (7-9 had brought the same field under that name; your `goal` is gone from types.ts and goalInfo.ts, and the boss card reads `goalWords`). Your three sentries on the shoulder got the fields the newer `Man` asks for.
