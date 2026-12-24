@@ -48,6 +48,8 @@ export function build66(s: Setting, to = 9): { layout: DirectLayout; marks: Mark
   /** ground, `w` px on, `up` over the level's own (under it: a dip he walks through, and steps out of) */
   const bank = (w: number, up = 0): readonly [number, number] => { const x0 = x; x += w; b.floors!.push({ x0, x1: x, y: LAND - up }); return [x0, x]; };
   const flag = (px: number, up = 0) => { b.flags!.push({ x: px, floor: LAND - up }); if (easy) b.hearts!.push({ x: px + 80, floor: LAND - up }); };
+  /** the same on a root in the water; the heart `to` px past it, still on the root */
+  const rootFlag = (px: number, floor: number, to: number) => { b.flags!.push({ x: px, floor }); if (easy) b.hearts!.push({ x: px + to, floor }); };
   const bunch = (px: number, y: number, o: { light?: string } = {}) => { (b.fireflies!.bunches as unknown[]).push({ x: px, y, ...o }); marks.bunches.push(px); };
   /** (`stand`: to the lip and TOES past it: he can stand with half of him over the edge, and there too the light comes) */
   const pod = (px: number, light: string, stand: readonly [number, number], y = POD) => { (b.fireflies!.lanterns as unknown[]).push({ x: px, y, light, stand }); marks.pods[light] = { x: px, stand }; };
@@ -99,7 +101,7 @@ export function build66(s: Setting, to = 9): { layout: DirectLayout; marks: Mark
     // (each pool clear in its bunch's glow. The first bunch hangs over him: he drops in and swims beneath. The second sits on the water: he dives. THE THIRD GOES TO AND FRO,
     //  the first light that does: he stands on the root till it comes by, gets in under it and keeps step. Its way is short: upright too he never loses sight of it)
     const [c] = gray('fly', 1970, [['w1', 300, 330], ['w2', 1030, 340], ['w3', 1500, easy ? 166 : 200]], [['fly1', 600, 90], ['fly2', 1310, 150, 50]]);
-    bunch(c + 320, OVER, { light: 'w1' }); bunch(c + 1040, LOW, { light: 'w2' }); bunch(c + 1500, OVER, { light: 'w3' }); drift('w3', 245); b.flags!.push({ x: c + 1350, floor: WATER - 50 });
+    bunch(c + 320, OVER, { light: 'w1' }); bunch(c + 1040, LOW, { light: 'w2' }); bunch(c + 1500, OVER, { light: 'w3' }); drift('w3', 245); rootFlag(c + 1350, WATER - 50, 70);
     const w = b.water!.at(-1)!; b.water![b.water!.length - 1] = { ...w, petals: [[c + 210, WATER + 40], [c + 320, WATER + 64], [c + 430, WATER + 40], [c + 900, WATER + 60], [c + 1040, WATER + 130], [c + 1180, WATER + 60]] };
   }
 
@@ -182,7 +184,7 @@ export function build66(s: Setting, to = 9): { layout: DirectLayout; marks: Mark
     const q = b.water!.at(-1)!; b.water![b.water!.length - 1] = { ...q, lights: q.lights!.map((k, i) => ({ ...k, to: i % 2 ? k.x - way : k.x + way, secs: way / 99, wait: 0.3 })) };
     // (over the third it rides ahead of him; over the last it is low, too)
     from.forEach((u, i) => { bunch(a0 + u + (i === 2 ? 84 : 0), OVER, { light: `v${i}a` }); bunch(a0 + u + way + (i === 3 ? 84 : 0), i === 3 ? LOW : OVER, { light: `v${i}b` }); });
-    b.flags!.push({ x: a0 + 2 * W + 1.5 * R, floor: WATER - ROOT });
+    rootFlag(a0 + 2 * W + 1.5 * R, WATER - ROOT, 40);
     b.theV = [{ x0: a0 + 20, x1: a0 + w - 20, reach: 40, mud: roots.map(([, at, rw]) => ({ x0: a0 + at + 20, x1: a0 + at + rw - 20 })) }];
     // (nothing to do for a long root's length: he looks to his shoulder. The ground itself is quiet)
     petal(a0 + W + R / 2, 42);
@@ -195,7 +197,7 @@ export function build66(s: Setting, to = 9): { layout: DirectLayout; marks: Mark
     const [d] = gray('first', 2300, [['g1', 528, 262], ['g3', 1250, 340], ['g5', 1880, 200]], [['g0', 126, 170], ['g2', 760, 160], ['g4', 1580, 160], ['g5', 2020, 150]]);
     petal(d + 211, 8); pale(d + 430, 140, 150); petal(d + 1660, 8); petal(d + 2095, 8);
     b.clawRoots!.push({ x0: d + 1060, x1: d + 1440, y: LAND - 132, roll: true, from: 'left', stumps: [{ x0: d + 1200, x1: d + 1290, up: 300 }] }); petal(d + 1100, 132); petal(d + 1245, 10); petal(d + 1400, 132);
-    b.flags!.push({ x: d + 840, floor: WATER - ROOT });
+    rootFlag(d + 840, WATER - ROOT, 55);
     const sits = ([at, up, light]: readonly [number, number, string?]) => ({ x: d + at, y: LAND - up - 112, ...(light ? { light } : {}) });
     b.fireflies!.guides = [{ x0: d - 140, stops: ([[211, 0], [500, 150, 'g1'], [840, 0], [1120, 132, 'g3'], [1390, 132], [1660, 0], [2095, 0, 'g5'], [2360, 8]] as const).map(sits) }];
   }
@@ -209,7 +211,7 @@ export function build66(s: Setting, to = 9): { layout: DirectLayout; marks: Mark
     const [a] = gray('wide', w, [['boat', 170, r]], [['half', mid[0], mid[1] - mid[0]]]);
     const q = b.water!.at(-1)!; b.water![b.water!.length - 1] = { ...q, lights: [{ ...q.lights![0], to: a + w - 170, secs: (w - 340) / 98 }] };
     pod(a + 170, 'boat', [a - 130, a + TOES], WATER - 66);
-    b.flags!.push({ x: a + 1840, floor: WATER - ROOT });
+    rootFlag(a + 1840, WATER - ROOT, 40);
     for (const [at, y] of easy ? [[640, LOW], [960, HIGH], [1300, LOW], [2230, LOW], [2580, HIGH], [2920, LOW]] : [[480, LOW], [750, LOW], [935, HIGH], [1120, LOW], [1390, LOW], [2120, LOW], [2380, LOW], [2570, HIGH], [2760, LOW], [3020, LOW], [3280, LOW]]) (b.fireflies!.bunches as unknown[]).push({ x: a + at, y, dims: 'boat' }), marks.bunches.push(a + at);
   }
 
