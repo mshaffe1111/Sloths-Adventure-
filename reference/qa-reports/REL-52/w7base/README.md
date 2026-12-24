@@ -3,17 +3,41 @@
 Every builder of World 7 works on this. It is kept as a git bundle because this lane may push only to its own branch.
 A new version gets a new file here; the newest is at the top of the list.
 
-## How to get it (one line, in your own checkout)
+## How to get it: one command (since candidate 3)
 
-    git fetch origin t-eng-w6a t-eng-w7face t-direct-52 t-eng-w6leaf t-eng-w6lights t-eng-w6herd t-eng-w6basket t-eng-stepfoot release-0.10.20 && git show origin/release-0.10.20:reference/qa-reports/REL-52/w7base/w7base-2.bundle > /tmp/w7.bundle && git fetch /tmp/w7.bundle w7base-2
+In your own checkout, on your own branch, everything committed; the word at the end is your level (7-1 to 7-10, or `base`):
 
-Then merge the hash you want (FETCH_HEAD), or start a new branch on it. (Version 1: the file w7base-1.bundle and the name w7base.)
+    git fetch -q origin release-0.10.20 && git show FETCH_HEAD:reference/qa-reports/REL-52/w7base/get.sh | bash -s -- 7-5
 
-In a shallow checkout the bundle asks for commits you do not have. Fetch those first by hash, depth 40 (DIRECT-62 did it this way): `git fetch --depth 40 origin 97c33f3a0092058166cd09bb65b25f05787cc81d 112f92b07621b408034e413fc99729cd1a5a10b4 1b9e187dba2ffe2537bffdef2d8b91734662ccb1 f8fbbb03eaa159820e20592ffee12421b231032e 26674c9a3595ab7fb53a334948befadf3eef0240 ebd018f1b7931111ae9b632a60427b7b7639fdf5 d6268bde1048b06a1181129c7ed65e967cf42cce b921f72f092e71bea84f90bba5bac9d1ffd6b551 53b14502d2c1d5989b251aab23b460e74d7f9e83 794061cda8a5bef017dff135cfeb41c68220c91c`.
+It fetches what your checkout lacks (a shallow one too), merges, says what it did, and pushes nothing. Never merge main itself into a World 7 branch: it clashes in seven to ten files; this base holds main already.
 
 ## Versions
 
-### 3, CANDIDATE 2 (written 9:53 PM ET, 12-23): whoever is at a quiet moment may lay on it; nobody has to stop for it
+### 3, CANDIDATE 3 (written 10:19 PM ET, 12-23): main's last release is in it, so the test-link builder takes your branch again
+
+14454885b6a2be518db06c0149f287bb662bed07. File w7base-3rc3.bundle, name w7base-3rc3.
+It holds candidate 2 whole, **main e5ffee51bfb4151fccb9281b3a3a0d6dbf02b432** (0.10.21 as Matt merged it), 7-1 ff16a59c2a037fccb506145402208ebda856752c, 7-9 bd5740c972f8fdbf193c5d42927011b6f68d8fde, and World 6 as release 0.10.22 stood at 9cbaa5b5629ba8d99c28d226fb8a5e69678c6d6a (6-8's paper birds come later).
+**Each lane's newest pushed work, already merged with it.** These are for the lane itself, to work on; they are NOT in the base before the lead has passed them:
+
+| Level | Lane's hash inside | Merged |
+|---|---|---|
+| 7-2 | t-direct-52 39ced0e3cef9b77654a4a7aba51e83839f688ba8 is inside the base | the base itself |
+| 7-3 | t-direct-61 b9c7a370e0366a73903300328d4991cc3ca04f49 | 9b4816fc0517fa41df0b965c3a9754e4029ee203 |
+| 7-4 | t-direct-58 f771a0050f1062c92dd3e0fe5d0f7084ac96caa8 (with 7-6 as it stood there) | 1dd50505039eb31c56dd2f1e61cbdd5e42388f16 |
+| 7-5 | t-direct-63 afd9078aa6180565ddd93960082f7038e391c7a4 | cf64cbb6b4f79cfdeef42a21f597beff2c639858 |
+| 7-6 | t-eng-w7face 24630ca4193d657bf9a9213ad200941e8a4a6353 (with 7-4 as in the line above) | 2d0b78cc112924d94d9d4a81803ef3928e2ff7a7 |
+| 7-7 | t-direct-62 ee205ef6d67c9b2ed033bb1734ee2b72ee565af7 | dedb59b60af18bf40e7b913a2aa262c25f85bf8a |
+| 7-8 | the four commits a7263e918, 0dd8fde62, a2c70e642, 6db478f92 of t-direct-56, never its head | 424a5b932c51d8ccaee117f3b69a477a436f4867 |
+| 7-9 | on bd5740c97 or later: the base merges without a clash | the base itself |
+| 7-10 | t-direct-65 cc05ecd95298f72424ee67fcf301e10707eb7a77 | b5df5641086fa3b689430cf19ee5bfcb46b586a9 |
+
+**What was settled on the way, please look at your own line**
+- 7-10: the card's words are `goalWords` (7-9 had brought the same field under that name; your `goal` is gone from types.ts and goalInfo.ts, and the boss card reads `goalWords`). Your three sentries on the shoulder got the fields the newer `Man` asks for.
+- 7-4 and 7-6: `BODIES` in direct/lay.ts is twoBodies' `TWO`; the picture and chair bots are ENG-BOTS2's newer ones, not your older copies.
+- 7-3: chairLeaves, chairWall and their art are yours whole.
+- 7-7: your landing help (11eb0efa3) and the view of the arms (750365574) lie on the newer engine; 6-2 is World 6's.
+
+### 3, CANDIDATE 2, older (written 9:53 PM ET, 12-23): whoever is at a quiet moment may lay on it; nobody has to stop for it
 
 5b1082375895967e45fbf7a496a8a40edac2e083. File w7base-3rc2.bundle, name w7base-3rc2. Fetch these branches first: t-eng-w6a t-eng-w7face t-direct-52 t-eng-w6leaf t-eng-w6lights t-eng-w6herd t-eng-w6basket t-eng-stepfoot t-direct-64 t-eng-w5t release-0.10.20.
 It holds version 2 and the first candidate (8c634cfbe7d47f5c5f5e93ae0014fbe10115b3f0) whole; the final version 3 will hold it. What is missing to the final: World 6's proof (ENG-W6A), 7-9 (the lead's last yes), 7-4 and 7-6.

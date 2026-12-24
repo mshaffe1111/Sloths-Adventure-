@@ -4,6 +4,8 @@ SP=/tmp/claude-0/s/814435744300/scratchpad; H=$(git rev-parse "$1^{commit}") || 
 while [ -s $L ]; do c=$(head -1 $L); git -c merge.conflictStyle=diff3 cherry-pick -n $c > $SP/rp.out 2>&1; U=$(git diff --name-only --diff-filter=U)
   HAD=$U
   # (a lane's own files, OWN=<regex>: their last version, not merged)
+  # (files whose standing version stays, KEEP=<regex>)
+  for f in $U; do [ -n "$KEEP" ] && [[ "$f" =~ $KEEP ]] && { git checkout -q --ours -- "$f" 2>/dev/null; git add "$f"; echo "kept: $f ($(git log -1 --format=%h $c))"; }; done; U=$(git diff --name-only --diff-filter=U)
   for f in $U; do [ -n "$OWN" ] && [[ "$f" =~ $OWN ]] && { git checkout -q $H -- "$f" 2>/dev/null || git rm -qf "$f"; }; done; U=$(git diff --name-only --diff-filter=U)
   if [ -n "$U" ]; then W=$(for f in $U; do [ -f "$f" ] && grep -lIE "^<<<<<<<" "$f"; done); [ -n "$W" ] && python3 $SP/tools/wordmerge.py $W > $SP/rp.wm; X=$(for f in $W; do grep -lE "^<<<<<<< " $f; done); R=$(grep -A2 "READ" $SP/rp.wm 2>/dev/null | cut -c1-200)
     [ -n "$R" ] && echo "$(git log -1 --format='%h %s' $c | cut -c1-80)" && echo "$R"
