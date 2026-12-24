@@ -308,3 +308,9 @@ test('every stage has a real name and line of its own (no generic mission names 
     assert.ok(l.description && !/Exit Shrine|sanctuary|reach the exit/i.test(l.description), `${l.id}: "${l.description}"`);
   }
 });
+
+test('World 7, the quiet: Pokey asks a statue that is there: the same one, in the same place, as long as he speaks to it, he looks up at it, and it is gone when he goes further in', () => {
+  const p = WORLD_MID[7], stone = p.map((q) => q.scene.actors.find((a) => a.kind === 'statue')), n = p.findIndex((q) => q.text === 'The statue said nothing.');
+  assert.equal(n, 1); assert.ok(stone[0]); for (const k of [1, 2]) assert.deepEqual(stone[k], stone[0]); assert.ok(stone.slice(3).every((a) => !a));
+  for (const k of [0, 1]) { const him = p[k].scene.actors.find((a) => a.kind === 'milo')!; assert.deepEqual(him.seq, [{ at: 0, frame: 'look_up' }]); assert.ok(him.x < stone[0]!.x && him.facing !== -1); }
+});

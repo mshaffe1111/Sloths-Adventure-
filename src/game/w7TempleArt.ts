@@ -91,13 +91,18 @@ export function isHighLedge(p: Platform, banks: readonly Platform[]): boolean {
 export function highLedgeFoot(p: Platform, banks: readonly Platform[]): number | undefined {
   return highLedge(p, banks)?.foot;
 }
+/**
+ * the ground a wall STANDS ON (Platform.stands: its level says so): a bank that lies right under its own bottom from side to side. Such a wall ends at that ground's line (drawGround clips it there): run on down as a wall whose floor lies
+ * beside it, it stood in front of the road and stopped in the earth on a cut (7-2's two towers; SCOUT-W6's sweep, 12-24)
+ */
+export const groundUnder = (p: Platform, banks: readonly Platform[]): Platform | undefined => (!p.stands ? undefined : banks.find((q) => q !== p && q.y - p.y >= HIGH_LEDGE && Math.abs(p.y + p.height - q.y) < 4 && q.x <= p.x + 2 && q.x + q.width >= p.x + p.width - 2));
 /** a high ledge's foot, and the top of its run's highest bank (where its wall hangs from) */
 export function highLedge(p: Platform, banks: readonly Platform[]): { foot: number; runTop: number } | undefined {
   const run = runOf(p, banks);
   const a = run[0], z = run[run.length - 1];
   const left = banks.filter((q) => !run.includes(q) && q.x + q.width <= a.x + 2 && q.x + q.width > a.x - 400).sort((u, v) => v.x - u.x)[0];
   const right = banks.filter((q) => !run.includes(q) && q.x >= z.x + z.width - 2 && q.x < z.x + z.width + 400).sort((u, v) => u.x - v.x)[0];
-  const feet = [left, right].filter((q): q is Platform => !!q && q.y - p.y >= HIGH_LEDGE).map((q) => q.y);
+  const feet = [left, right, groundUnder(p, banks)].filter((q): q is Platform => !!q && q.y - p.y >= HIGH_LEDGE).map((q) => q.y);
   return feet.length ? { foot: Math.min(...feet), runTop: Math.min(...run.map((q) => q.y)) } : undefined;
 }
 
@@ -121,6 +126,23 @@ const WORN_FROM = 34;
 const LEAN_MOST = 110;
 /** how wide the soil wraps round a high ledge's corner (px), give or take its wobble */
 const WRAP_W = 26;
+
+/** where that soil's inner edge runs at height y; `d`: the way in from the wall's edge */
+const wrapAt = (edge: number, d: number, y: number): number => edge + d * (WRAP_W + 9 * Math.sin(y * 0.031 + edge) + 6 * Math.sin(y * 0.083 + edge * 0.7));
+/**
+ * a wall that stands on ground (groundUnder) is painted down to this line and no further: the ground's own, a little uneven, a hand in behind its turf. Where it meets a higher bank's earth, that earth
+ * comes on down over the turf's end with the same broken edge. A closed path round all that may show
+ */
+export function standLine(p: Platform, ground: Platform, meets: { underLeft?: boolean; underRight?: boolean }): Array<[number, number]> {
+  const l = p.x, r = p.x + p.width, up = p.y - 400, low = ground.y + 64, at = (x: number) => ground.y + 7 + 3 * Math.sin(x * 0.11) + 2 * Math.sin(x * 0.31), out: Array<[number, number]> = [[l - 400, up], [r + 400, up]];
+  const down = (edge: number, d: number) => Array.from({ length: 11 }, (_, i): [number, number] => { const y = ground.y + 8 + i * 5.6; return [wrapAt(edge, d, y), y]; });
+  let x0 = l - 400, x1 = r + 400;
+  if (meets.underRight) { const e = down(r, -1); out.push([r + 400, low], ...e.reverse()); x1 = e[e.length - 1][0]; }
+  if (meets.underLeft) x0 = wrapAt(l, 1, ground.y + 8);
+  for (let x = x1; x > x0; x -= 9) out.push([x, at(x)]);
+  if (meets.underLeft) out.push(...down(l, 1), [l - 400, low]); else out.push([x0, at(x0)]);
+  return out;
+}
 
 /**
  * a high ledge's face, from under its top band down to `bottom` (or to FOOT_DEEP under the floor beside it, `foot`), between view.x0
@@ -184,7 +206,7 @@ export function drawW7TempleWall(
     // (beside a higher bank the soil begins under this floor's top band)
     const edge = right ? p.x + p.width : p.x, d = right ? -1 : 1, from = over ? p.y - 4 : top - 6;
     const pts: Array<[number, number]> = [];
-    for (let y = from; y <= end + 24; y += 24) pts.push([edge + d * (WRAP_W + 9 * Math.sin(y * 0.031 + edge) + 6 * Math.sin(y * 0.083 + edge * 0.7)), y]);
+    for (let y = from; y <= end + 24; y += 24) pts.push([wrapAt(edge, d, y), y]);
     for (const q of pts) q[0] += leans(right, q[1], edge);
     ctx.save();
     ctx.beginPath();
