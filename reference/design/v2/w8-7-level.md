@@ -30,7 +30,7 @@ Wall alone, nothing at stake (the log) → wall in time (the pond) → bridge al
 - **The sixth** stands asleep on top of the log he ran past, behind the leaves: only from the log's far side can he get up.
 - **The seventh** has walked furthest: past the pond, on the bough over the water. He sees it on the way out, too far for one leap, and reaches it only by letting the others wait.
 - Five open the way, seven are the find. **In bed there are always seven:** the two he did not find come in on fireflies at the very end; nobody is ever left out in the night (ruled).
-- **The price:** the tree has to work with five (two and three), six and seven. The rule can do it. I have played it with seven only.
+- **The price:** the tree has to work with five (two and three), six and seven. Built in gray and played by touch with my hand only: five 69 s, six 71 s, seven 69 s ("The tree with five", "with six" in the toy). Whom he did not find the fireflies bring when the others are in bed, one after the other, then Dot.
 
 ## Flags, Dot, words
 - **Four flags:** the liana's foot, the pond, the quiet place, after the meeting. Nothing in the level hurts him; the flags are for the child who puts the phone away. A bunch he has brought to a flag stays brought.

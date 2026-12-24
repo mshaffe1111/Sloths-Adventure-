@@ -75,7 +75,7 @@ export class SleepwalkPiece implements StagePiece {
   /** its note over him: by its place in its bunch as they come, not by who it is, so that the line is right in any order. Three are the first line, four the second */
   private note(w: Walker): number {
     if (w.den < 0) return 0; const own = this.run.walkers.filter((m) => m.den === w.den && m !== w), before = own.filter((m) => m.how !== 'home' && m.rung === w.rung && (m.across >= w.rung || (m.how === 'walks' && this.run.over().includes(m) && ((m.x - w.x) * w.dir > 0 || (m.x === w.x && this.run.walkers.indexOf(m) < this.run.walkers.indexOf(w)))))).length;
-    return own.length === 2 ? SONG[Math.min(2, before)] : SONG[3 + Math.min(3, before)];
+    return w.den === 0 && own.length <= 2 ? SONG[Math.min(2, before)] : SONG[3 + Math.min(3, before)];
   }
   respawn(host: PieceHost) { this.fly = 0; this.lights = []; this.sung = -1; this.run = this.fresh(host.easy); this.dot = null; }
   ends(): boolean { return this.run.done && this.run.walkers.every((w) => w.how !== 'home' || w.t > (this.row.last ? 2.6 : 2.2)) && (this.sung < 0 || this.sung > BEAT[BEAT.length - 1] + 0.8); }

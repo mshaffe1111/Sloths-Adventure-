@@ -20,7 +20,7 @@ function below(row: SleepRow, from: Box): Set<number> {
   }
   return gaps;
 }
-for (const way of ['tree', 'meet', 'bridge', 'ground'] as const) test(`${way}: from every floor there is a way down to every gap below it`, () => {
+for (const way of ['tree', 'five', 'six', 'meet', 'bridge', 'ground'] as const) test(`${way}: from every floor there is a way down to every gap below it`, () => {
   const row = rowOf(way), tops = row.boxes.filter((b) => b.x1 - b.x0 > 40 && !row.boxes.some((q) => q !== b && q.x0 <= b.x0 && q.x1 >= b.x1 && q.y < b.y && q.bottom > b.y));
   for (const b of tops) { const can = below(row, b); row.gaps.forEach((g, i) => { if (g.y > b.y + 10) assert.ok(can.has(i), `${way}: from the floor at ${b.x0}..${b.x1}, ${b.y} down to the gap at ${g.x0}, ${g.y}`); }); }
 });
@@ -50,4 +50,11 @@ for (const [side, last] of [['left', 0], ['right', 1], ['neither', 2]] as const)
   if (last < 2) { assert.ok(r.done, 'he only had to stay where he was'); return; }
   assert.ok(!r.done); assert.equal(r.log.filter((e) => e.what === 'falls').length, 0, 'she never steps out'); const q = r.want(him)!; assert.equal(q.gap, gs[0].i); assert.ok(q.waits); assert.ok(r.idle > 1.5, 'and he is told');
   const go = hang(q.gap); r.take(q.gap, go); for (let t = 0; t < 4; t += DT) r.step(DT, go); assert.ok(r.done);
+});
+for (const [way, n] of [['five', 5], ['six', 6]] as const) test(`${way}: the fireflies bring whom he did not find, one after the other, and only then comes Dot`, () => {
+  const r = new Sleepwalk(rowOf(way)), g = r.row.gaps.findIndex((q) => q.y === r.row.nest.y), G = r.row.gaps[g], him: Him = { x: (G.x0 + G.x1) / 2, y: G.y + 6, vx: 0, vy: 90, grounded: false }; assert.equal(r.walkers.length, n);
+  // (not before the last of his own is in bed)
+  r.walkers.forEach((w, i) => { if (i) Object.assign(w, { how: 'home', t: 2 }); }); r.walkers[0].t = -99; r.take(g, him); for (let t = 0; t < 3; t += DT) r.step(DT, him); assert.equal(r.brought, 0);
+  Object.assign(r.walkers[0], { how: 'home', t: 0 }); for (let t = 0; t < 12; t += DT) r.step(DT, him);
+  const at = (what: string) => r.log.filter((e) => e.what === what).map((e) => e.t); assert.equal(r.brought, 7 - n); assert.equal(r.walkers.filter((w) => w.how === 'home' && w.den >= 0).length, 7); assert.equal(at('eighth').length, 1); assert.ok(at('home').slice(0, 7 - n).every((t) => t < at('eighth')[0])); assert.ok(r.done);
 });
