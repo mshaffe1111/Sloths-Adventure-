@@ -58,6 +58,7 @@ export class SunPiece implements StagePiece {
     trees.forEach((t, i) => { if (i > S.tree && p.grounded && ((Math.abs(p.x - t.x) < (t.w ?? 150) / 2 + 20 && Math.abs(p.y - t.y) < 8) || /* (down from the high way he may come to its first leaf before its bough) */ (on >= 0 && (S.leaves[on].row.of ?? -1) >= i))) { const was = S.trunk; S.reach(i); if (was && !S.trunk) this.fades = { ahead: was.ahead, wide: was.wide, t: 0 }; this.say('tree', host, i); } });
     if (on >= 0 && on !== this.stood) { const w = S.leaves[on].row.way, last = [...this.log].reverse().find((q) => q.what === 'on' || q.what === 'up' || q.what === 'tree' || q.what === 'falls'); if (w && last?.what !== w) this.say(w, host, on); }
     S.leaves.forEach((l, i) => { if (!l.row.petal || this.has.has(i) || l.is === 'shut') return; if (Math.hypot(p.x - l.row.x, p.y - p.height / 2 - (l.row.y - 46)) < SUN.near) { this.has.add(i); this.say('petal', host, i); host.petal?.(l.row.x, l.row.y - 46); } });
+    S.row.air?.forEach((q, i) => { const k = 1000 + i, up = q.y - (p.y - p.height / 2); if (!this.has.has(k) && !p.climbing && Math.abs(p.x - q.x) < SUN.beside.side && up > -SUN.beside.under && up < SUN.beside.over) { this.has.add(k); this.say('petal', host, k); host.petal?.(q.x, q.y); } });
     if (this.fades && (this.fades.t += dt) > 0.6) this.fades = null;
     this.stood = on;
     this.floors();
@@ -80,7 +81,7 @@ export class SunPiece implements StagePiece {
         const { x, y } = l.row, w = l.row.w ?? SUN.wide;
         if (x + w < v.x || x - w > v.x + v.w) return;
         // (shut: rolled up, hanging; open: flat; folding: it shivers and droops)
-        const k = l.is === 'shut' ? Math.max(0, 1 - l.t / 0.16) : 1, shake = l.is === 'folds' ? Math.sin(l.t * 60) * 3 : 0, dip = l.is === 'folds' ? 10 * (l.t / SUN.droop) : 0;
+        const k = l.is === 'shut' ? Math.max(0, 1 - l.t / 0.16) : 1, shake = l.is === 'folds' ? Math.sin(l.t * 60) * 3 : 0, dip = l.is === 'folds' ? 10 * (l.t / (SUN.droop + (l.row.holds ?? 0))) : 0;
         ctx.save();
         ctx.translate(x + shake, y);
         ctx.strokeStyle = '#4a4a55'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(0, 6); ctx.quadraticCurveTo(-10, 40, 0, 74); ctx.stroke();
@@ -91,6 +92,7 @@ export class SunPiece implements StagePiece {
         if (l.row.petal && !this.has.has(i) && l.is !== 'shut') { ctx.fillStyle = '#e8568a'; ctx.beginPath(); ctx.ellipse(0, -46 + Math.sin(host.t * 3 + i) * 4, 13, 9, 0.5, 0, 7); ctx.fill(); ctx.stroke(); }
         ctx.restore();
       });
+      S.row.air?.forEach((q, i) => { if (this.has.has(1000 + i)) return; const x = q.x + Math.sin(host.t * 1.6) * 5; ctx.save(); ctx.strokeStyle = '#4a4a55'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(q.x, q.y - 70); ctx.quadraticCurveTo(q.x, q.y - 30, x, q.y - 8); ctx.stroke(); ctx.fillStyle = '#e8568a'; ctx.strokeStyle = '#26262b'; ctx.beginPath(); ctx.ellipse(x, q.y, 13, 9, 0.5, 0, 7); ctx.fill(); ctx.stroke(); ctx.restore(); });
       return;
     }
     const E = S.last, sun = S.row.last, dusk = E && sun && S.tree === S.row.trees.length - 1 ? Math.min(1, this.up_ / 0.7) : 0;

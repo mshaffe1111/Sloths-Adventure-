@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { FORKS } from './direct/sunHarness.ts';
 import { LastSun, Sun, SUN, sunFaults, type SunRow } from './sunLeaves.ts';
-import { sunHop, sunPlay, sunStand } from '../../tools/inspect/sunGames.ts';
+import { sunAfterFall, sunHop, sunPlay, sunStand, sunVine } from '../../tools/inspect/sunGames.ts';
 
 const row: SunRow = { floor: 1000, trees: [{ x: 100, y: 1000, edge: 200 }, { x: 900, y: 1000, edge: 690 }], leaves: [{ x: 300, y: 1000, way: 'on' }, { x: 300, y: 800, way: 'up' }, { x: 600, y: 1000, way: 'on' }] };
 const run = (s: Sun, secs: number, thumb = true, over = -1) => { for (let i = 0; i < Math.round(secs * 30); i++) s.step(1 / 30, thumb, over, true); };
@@ -97,7 +97,18 @@ test('all of it: every hand gets to the treetop, a child among them, and nobody 
 });
 test('the last climb is laid for a thumb that leans late: every step he must make has its near edge within 60 px of straight up', () => {
   FORKS.filter((f) => (f.lean ?? 0) > 4).forEach((f) => {
-    const must = [...(f.both ?? f.up), f.next] as ReadonlyArray<readonly [number, number, number?]>; let from = f.on[f.on.length - 1]?.[0] ?? 0;
+    const must = [...(f.both ?? f.up), f.next] as ReadonlyArray<readonly [number, number, number?, number?]>; let from = f.on[f.on.length - 1]?.[0] ?? 0;
     must.forEach(([x, up], i, all) => { const half = i === all.length - 1 ? 75 : SUN.wide / 2; assert.ok(Math.abs(x - from) - half <= 60, `${f.is}: to ${x}, ${up} from ${from}`); from = x; });
   });
+});
+test('after a fall at any tree of the level, who looks 0.3 s before every hop gets to the next one at once by the high way; and so by the low way, but where low is the wrong answer', () => {
+  const wrong = new Set<number>();
+  FORKS.forEach((f, i) => { for (const react of [9, 15]) for (const looks of [9, 12]) for (const seed of [1, 2]) {
+    assert.ok(sunAfterFall(i, react, 'up', seed, looks).there, `tree ${i} (${f.is}): up, react ${react}, looks ${looks}`);
+    if (!f.trunk && !sunAfterFall(i, react, 'on', seed, looks).there) wrong.add(i);
+  } });
+  assert.deepEqual([...wrong].map((i) => FORKS[i].comes === true), [true, true], `low goes wrong at ${[...wrong]}`);
+});
+test('the petal beside the first vine: a straight climb goes by it, a leap that leans gets it', () => {
+  assert.equal(sunVine('straight').petal, false); for (const up of [90, 150, 210, 280]) assert.equal(sunVine('leans', up).petal, true, `a leap from ${up} over the bough`);
 });

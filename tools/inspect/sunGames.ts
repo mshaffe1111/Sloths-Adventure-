@@ -16,6 +16,20 @@ export function sunStand(tree: number, secs = 20) {
   for (let t = 0; t < secs * 30; t++) { r.frame({}); const own = P.sun.leaves.filter((l) => l.row.of === tree), mine = ['on', 'up'].map((w) => own.find((l) => l.row.way === w)).filter((l) => !!l); now = mine.every((l) => l.is === 'shut') ? now + 1 / 30 : 0; was ||= now > 0; most = Math.max(most, now); }
   return { most, was, tree: P.sun.tree, falls: P.log.filter((q) => q.what === 'falls').length };
 }
+/** as it is after a fall at this tree: he is on its bough, the shadow at its place; does the hand get to the next tree without falling, and which leaves folded under him */
+export function sunAfterFall(tree: number, react: number, style: Style, seed: number, looks: number, falls = 1) {
+  const r = chairToy(SUN_TOY, (s) => sunLayout('all', s), 'normal'), P = (r.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'sun') as unknown as SunPiece, T = P.sun.row.trees[tree]; r.p.x = T.x; r.p.y = T.y; r.p.vx = r.p.vy = 0;
+  for (let t = 0; t < 4; t++) r.frame({}); for (let i = 0; i < falls; i++) P.sun.again();
+  const h = new SunHand(P, react, style, seed, false, looks), n = () => P.log.filter((q) => q.what === 'falls').length; let t = 0; for (; t < 60 * 30 && P.sun.tree === tree && !n(); t++) r.frame(h.pad(r.p as never));
+  return { there: P.sun.tree > tree, t: t / 30, folded: P.log.filter((q) => q.what === 'leaps').map((q) => q.leaf! - P.sun.leaves.findIndex((l) => l.row.of === tree)) };
+}
+/** on the first vine, so far over its bough: he climbs straight on to the top, or leaps off it with a lean: has he the petal beside it */
+export function sunVine(how: 'straight' | 'leans', up = 90) {
+  const r = chairToy(SUN_TOY, (s) => sunLayout('all', s), 'normal'), P = (r.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'sun') as unknown as SunPiece, T = P.sun.row.trees.find((t) => t.vine)!, V = T.vine!; r.p.x = V.x; r.p.y = T.y - up; r.p.vx = r.p.vy = 0;
+  for (let t = 0; t < 8; t++) r.frame({ up: t < 2 }); const held = !!r.p.climbing;
+  for (let t = 0; t < 30; t++) r.frame(how === 'straight' ? { up: r.p.y > V.top + 60 } : { right: true, press: t === 0, jump: t < 8 });
+  return { held, petal: P.log.some((q) => q.what === 'petal' && (q.leaf ?? 0) >= 1000) };
+}
 /** he only hops, up and down on his first bough, for 40 s: does it get dark, and light again */
 export function sunHop() {
   const r = chairToy(SUN_TOY, () => sunLayout('all'), 'normal'), P = (r.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'sun') as unknown as SunPiece; let dark = false, light = false;
