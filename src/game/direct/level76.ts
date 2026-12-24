@@ -90,7 +90,8 @@ export function level76Layout(s: Setting): DirectLayout {
     beat('4 the first cracked floors, in the light', end, {
       floors: [rock(x, end, y), { ...rock(k1, t, up, R.up), stone: 'court' }],
       beams: [{ x0: k0 - 26, x1: k0, y: y - 760, thick: 760 - R.room, stone: 'court' as const }, { x0: e, x1: e + 26, y: y - 760, thick: 760 - R.room, stone: 'court' as const }],
-      houses: [{ x0: x - T.road[1] + T.over, x1: k0 - 26, y0: y - 760, y1: y - R.room, worn: true }, { x0: e + 26, x1: end + T.once.a - 26, y0: y - 760, y1: y - R.room, worn: true }],
+      // (the building its two walls belong to stands on columns behind the road; one more carries the row he rides down on)
+      houses: [{ x0: x - T.road[1] + T.over, x1: k0 - 26, y0: y - 760, y1: y - R.room, legs: [k0 - 13], foot: y }, { x0: b + 14, x1: b + 14, y0: up + CEIL.thick, y1: up + CEIL.thick, legs: [b + 14], foot: y }, { x0: e + 26, x1: end + T.once.a - 26, y0: y - 760, y1: y - R.room, legs: [e + 13, (e + end + T.once.a) / 2, end + T.once.a - 13], foot: y }],
       ceilings: [{ x: k0, y: up, stones: R.stones }, { x: b, y: up, stones: R.down }],
       cracks: Array.from({ length: R.n }, (_, k) => ({ x0: t + k * R.tile + 2, x1: t + (k + 1) * R.tile - 2, y: up, lands: y })),
       petals: Array.from({ length: R.n }, (_, k) => ({ x: t + (k + 0.5) * R.tile, floor: up, n: 1 })),
@@ -104,7 +105,7 @@ export function level76Layout(s: Setting): DirectLayout {
       whole: { x0: a - 24, x1: c + 20, y0: y - room, y1: y + 150 },
       floors: [rock(x, a, y), rock(c, end, y), rock(k1, k1 + O.b, y - 2 * O.up, 2 * O.up)],
       beams: [{ x0: door - 26, x1: door, y: y - 760, thick: 760 - room, stone: 'court' as const }, { x0: door, x1: k0 - 26, y: y - room - 24, thick: 24, stone: 'court' as const }, { x0: k0 - 26, x1: k0, y: y - 760, thick: 760 - room, stone: 'court' as const }],
-      houses: [{ x0: door, x1: k0 - 26, y0: y - 760, y1: y - room }],
+      houses: [{ x0: door, x1: k0 - 26, y0: y - 760, y1: y - room, legs: [a - 24, c + 24, k0 - 13], foot: y }],
       cracks: Array.from({ length: O.n }, (_, k) => ({ x0: a + O.gap + k * (O.tile + O.gap), x1: a + (k + 1) * (O.gap + O.tile), y, lands: NaN })),
       petals: Array.from({ length: O.n }, (_, k) => ({ x: a + O.gap + k * (O.tile + O.gap) + O.tile / 2, floor: y, n: 1 })),
       ceilings: O.stones.map((stones, k) => ({ x: k0, y: y - (k + 1) * O.up, stones, petals: [stones.indexOf('c')] })),
@@ -113,11 +114,11 @@ export function level76Layout(s: Setting): DirectLayout {
 
   dig('6 the deep dig, hall 3, save, then up', 'dig-deep', 2);
 
-  { const H = T.friend, a = x + H.a, h0 = a + H.step, b = h0 + H.w, F = y + H.deep, r0 = a - H.lip, r1 = b + H.lip;
+  { const H = T.friend, a = x + H.a, h0 = a + H.step, b = h0 + H.w, F = y + H.deep, r0 = a - H.lip, r1 = b + H.lip, last = b + H.b + PALM_ROW.bank - 200 + PALM[s].finger;
     beat('7 the hand lies open', b + H.b, {
-      floors: [rock(x, a, y), rock(a, h0, F), rock(h0, b, F + OPEN_HAND), rock(b, b + H.b, y)], whole: { x0: a - 115, x1: b + 70, y0: y - 150, y1: F + 90 },
+      floors: [rock(x, a, y), { ...rock(a, h0, F), stone: 'court' }, { ...rock(h0, b, F + OPEN_HAND), stone: 'court' }, rock(b, b + H.b, y)], whole: { x0: a - 115, x1: b + 70, y0: y - 150, y1: F + 90 },
       beams: [{ x0: r0, x1: r0 + 26, y: y - 760, thick: 760 - H.room, stone: 'court' as const }, { x0: r0 + 26, x1: r1 - 26, y: y - H.room - 24, thick: 24, stone: 'court' as const }, { x0: r1 - 26, x1: r1, y: y - 760, thick: 760 - H.room, stone: 'court' as const }],
-      houses: [{ x0: r0 + 26, x1: r1 - 26, y0: y - 760, y1: y - H.room }, { x0: r1, x1: b + H.b + PALM_ROW.bank - 200 + PALM[s].finger - PALM_ROW.wall, y0: y - 760, y1: y - H.room, worn: true }],
+      houses: [{ x0: r0 + 26, x1: r1 - 26, y0: y - 760, y1: y - H.room, legs: [r0 + 13, r1 - 13], foot: y }, { x0: r1, x1: last - PALM_ROW.wall, y0: y - 760, y1: y - H.room, legs: [r1 + 165, r1 + 330], foot: y }],
       petals: [{ x: (h0 + b) / 2, floor: F, n: 1 }], faces: [{ x: (h0 + b) / 2, floor: F, w: H.w - 4, hand: true, rise: H.deep, speed: H.speed }],
     });
     marks.friend = { a, h: h0, b, F }; }
@@ -128,6 +129,8 @@ export function level76Layout(s: Setting): DirectLayout {
   beat('8 the last floor', end + P.out + P.beyond, {
     floors: [rock(x, a, y), { ...rock(b - P.wall, b, up - 260, P.up + 260 - P.head), stone: 'court' }, rock(end, end + P.out + P.beyond, up), rock(a, end, base, 100)],
     flags: [{ x: a - 200, floor: y }], whole: palmRoom(a, end, F),
+    // (the hanging wall's own column, behind the finger, down into the pit)
+    houses: [{ x0: b - 11, x1: b - 11, y0: F - P.head, y1: F - P.head, legs: [b - 11], foot: F + 1100, deep: true }, /* (and the word's slab stands on two) */ { x0: end + P.out / 2 - 34, x1: end + P.out / 2 + 34, y0: up - 124, y1: up - 124, legs: [end + P.out / 2 - 34, end + P.out / 2 + 34], foot: up }],
     petals: [1, 2, 3].map((k) => ({ x: (b + end) / 2, floor: F - 130 - 130 * k, n: 1 })),
     faces: [{ x: a + d.finger / 2, floor: F, w: d.finger, bends: d.bends, hand: true, rise: base - F + P.up, speed: d.speed, ...palmSoon(s), shines: { from: height, to: F, out: height + 120 }, answer: { x: b + w / 2, floor: base, w: w - 4 }, groove: [{ x: a + d.finger / 2, y: F + 20 }, { x: a + d.finger / 2, y: base }] }],
     cracks: Array.from({ length: d.tiles }, (_, k) => ({ x0: b + k * d.tile + 1, x1: b + (k + 1) * d.tile - 1, y: F, lands: base })),

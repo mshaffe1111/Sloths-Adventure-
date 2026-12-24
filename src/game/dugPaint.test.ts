@@ -80,13 +80,24 @@ test('a beam of old court stone is the same box as a plain one: looks only', () 
 });
 test('the old building behind a roof: its windows stand whole inside it, and none in one too narrow', async () => {
   const { HOUSE, windowsOf } = await import('./oldHouse.ts'), W = HOUSE.window;
-  for (const w of [164, 318, 512, 868]) for (const h of [619, 645]) { const at = windowsOf({ x0: 0, x1: w, y0: 0, y1: h }); assert.equal(at.length > 0, w >= W.w + 2 * HOUSE.side, `${w}`); for (const q of at) assert.ok(q.x >= HOUSE.side - 1 && q.x + W.w <= w - HOUSE.side + 1 && q.y > 60 && q.y + W.h < h - 60, `${w} x ${h}: ${q.x}, ${q.y}`); }
+  for (const w of [164, 318, 512, 868]) for (const h of [619, 645]) { const at = windowsOf({ x0: 0, x1: w, y0: 0, y1: h, legs: [], foot: h }); assert.equal(at.length > 0, w >= W.w + 2 * HOUSE.side, `${w}`); for (const q of at) assert.ok(q.x >= HOUSE.side - 1 && q.x + W.w <= w - HOUSE.side + 1 && q.y > 60 && q.y + W.h < h - 60, `${w} x ${h}: ${q.x}, ${q.y}`); }
 });
-test('no stone of the old building stands in the air: each broken one lies on, or hangs from, stones that are left', async () => {
+test('no stone of the old building stands in the air: each broken one lies on stones that are left', async () => {
   const { standing } = await import('./oldHouse.ts'), { wallStones } = await import('./courtWall.ts');
-  for (const [w, h, seed] of [[318, 619, 8536], [512, 645, 4354], [868, 576, 8880]] as const) for (const worn of [true, false]) {
-    let k = seed; const all = wallStones(w, h, seed), left = standing(all, worn, () => (k = (k * 9301 + 49297) % 233280) / 233280), ys = [...new Set(all.map((s) => s.y))].sort((a, b) => a - b);
-    assert.ok(left.length < all.length); if (!worn) assert.equal(left.filter((s) => s.y === ys.at(-1)).length, all.filter((s) => s.y === ys.at(-1)).length);
-    for (const s of left) { const j = ys.indexOf(s.y), on = j < 2 ? j + 1 : j > ys.length - 3 ? j - 1 : -1; if (on < 0) continue; for (const q of all) if (q.y === ys[on] && q.x < s.x + s.w - 2 && q.x + q.w > s.x + 2) assert.ok(left.includes(q), `${w} x ${h}: ${s.x}, ${s.y}`); }
+  for (const [w, h, seed] of [[318, 619, 8536], [512, 645, 4354], [868, 576, 8880]] as const) {
+    let k = seed; const all = wallStones(w, h, seed), left = standing(all, () => (k = (k * 9301 + 49297) % 233280) / 233280), ys = [...new Set(all.map((s) => s.y))].sort((a, b) => a - b);
+    assert.ok(left.length < all.length); assert.equal(left.filter((s) => s.y >= ys[2]).length, all.filter((s) => s.y >= ys[2]).length);
+    for (const s of left) { const j = ys.indexOf(s.y); if (j < 2) for (const q of all) if (q.y === ys[j + 1] && q.x < s.x + s.w - 2 && q.x + q.w > s.x + 2) assert.ok(left.includes(q), `${w} x ${h}: ${s.x}, ${s.y}`); }
+  }
+});
+test('7-6: whatever hangs over his road stands on something: a leg under it on ground, or rock beside it', async () => {
+  const { level76Layout } = await import('./direct/level76.ts'), { thickOf } = await import('./beam.ts'), { LEG } = await import('./oldHouse.ts');
+  for (const set of ['normal', 'easy'] as const) {
+    const L = level76Layout(set), floors = L.beats.flatMap((b) => b.floors ?? []), beams = L.beats.flatMap((b) => b.beams ?? []), houses = L.beats.flatMap((b) => b.houses ?? []), legs = houses.flatMap((h) => h.legs.map((x) => ({ x, top: h.y1, foot: h.foot, deep: h.deep })));
+    for (const q of legs) if (!q.deep) assert.ok(floors.some((f) => Math.abs(f.y - q.foot) < 1 && f.x0 <= q.x - LEG.w / 2 && f.x1 >= q.x + LEG.w / 2), `${set}: the column at ${q.x} stands on no floor at ${q.foot}`);
+    const under = (x0: number, x1: number, y: number) => legs.some((q) => q.x > x0 - 8 && q.x < x1 + 8 && Math.abs(q.top - y) < 60);
+    for (const b of beams) if (thickOf(b) > 60) assert.ok(under(b.x0, b.x1, b.y + thickOf(b)), `${set}: the wall at ${b.x0} hangs`);
+    for (const f of floors) if (f.thin && f.x1 - f.x0 < 60) assert.ok(under(f.x0, f.x1, f.y + f.thin), `${set}: the wall at ${f.x0} hangs`);
+    for (const h of houses) assert.ok(h.legs.length && h.foot > h.y1);
   }
 });
