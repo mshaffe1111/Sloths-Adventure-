@@ -31,6 +31,7 @@
 /* a story panel holding play (StagePanel.tsx): her card is hidden at once, with no fade, so nothing of it lies over the story's words;
    the line comes back after the panel closes (DotGuide.tsx `story`, ENG-CAM39 job 15) */
 .dg-root[data-story='1'] .dg-bub { visibility: hidden !important; animation: none !important; }
+.dg-bub.faint { opacity: .16 !important; }
 .dg-bub.out { visibility: visible; animation: dg-out .3s ease-in both; }
 @keyframes dg-in { from { opacity: 0; scale: .86; } to { opacity: 1; scale: 1; } }
 @keyframes dg-out { from { opacity: 1; } to { opacity: 0; } }
