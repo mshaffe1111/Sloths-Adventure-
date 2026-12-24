@@ -108,15 +108,19 @@ function flagGaps(s: GeneratedStage, safe: ReadonlyArray<{ x0: number; x1: numbe
     if (Math.abs(s.exitTotemX - prev) >= 2000) out.push(`last flag ${Math.round(prev)} too far from the exit ${Math.round(s.exitTotemX)} (${Math.round(Math.abs(s.exitTotemX - prev))})`);
     return out;
   }
-  // (A HALL HE DIGS, 7-6: 2,880 px wide, it stands whole till he has dug it in its carving, so no flag can stand in it; and nothing in it can cost him anything, dug or not: directLevel76.test.ts
-  //  proves it by a minute of wild thumbs in each. So between two flags its own width does not count, that of one hall and no more; all the ground on both sides of it does)
-  const halls = ((s as unknown as { dug?: DugHall[] }).dug ?? []).filter((h) => h.falls), dug = (a: number, b: number) => { const h = halls.find((q) => q.x0 >= a && leftOf(q, dugCols(q)) <= b); return h ? leftOf(h, dugCols(h)) - h.x0 : 0; };
+  // (A HALL HE DIGS, 7-6; the lead's ruling, 12-24: the rule's sense is what a lost life costs him, not px. Such a hall is 2,880 px wide and stands whole till he has dug it, so no flag can stand in it. Its own
+  //  width is left out while (a) nothing in it can take a heart or drop him out of it: this file's last test plays that, in the same run, for every hall of every stage; (b) a flag stands within 300 px past its
+  //  way out; (c) it is the only one between the two flags. All the ground on both sides of it counts)
+  const dug = (a: number, b: number) => { const own = hallsIn(s).filter((h) => h.x0 >= a && h.x1 <= b); return own.length === 1 && cps.some((c) => c.x > own[0].x1 && c.x <= own[0].x1 + 300) ? own[0].x1 - own[0].x0 : 0; };
   let prev = 0;
   if (slide) prev = slide.chamberFlag.x;
   for (const c of cps) { if (slide && c.x <= slide.chamberFlag.x) continue; if (c.x - prev - dug(prev, c.x) >= 2300 && !safe.some((q) => q.x0 === prev && q.x1 === c.x)) out.push(`flag gap ${c.x - prev}`); prev = c.x; }
   if (s.exitTotemX - prev >= 2000) out.push('last flag too far from goal');
   return out;
 }
+
+/** the halls a stage lets fall where he dug, each from side to side */
+function hallsIn(s: GeneratedStage): Array<{ x0: number; x1: number }> { return ((s as unknown as { dug?: DugHall[] }).dug ?? []).filter((h) => h.falls).map((h) => ({ x0: h.x0, x1: leftOf(h, dugCols(h)) })); }
 
 test('flagGaps: a loop is walked in its met order from the spawn (a 2400 gap in that order is RED); a stage without order by x as before', () => {
   const st = (cps: Array<{ x: number; order?: number }>, spawnX: number, exit: number) => ({ spawnX, exitTotemX: exit, checkpoints: cps.map((c) => ({ y: 0, reached: false, ...c })) }) as unknown as GeneratedStage;
@@ -131,9 +135,9 @@ test('flagGaps: a loop is walked in its met order from the spawn (a 2400 gap in 
   const course = (flags: number[]) => ({ speed: 8.5, length: 518, flags }), slid = (flags: number[]) => ({ ...st([{ x: 2200 }, { x: 5278 }], 220, 6000), proto: { slide: { breaks: { x0: 3300 }, chamberFlag: { x: 5278 }, normal: course(flags), easy: course(flags) } } }) as unknown as GeneratedStage;
   assert.deepEqual(flagGaps(slid([172, 225, 275, 307])), []);
   assert.equal(flagGaps(slid([])).length, 2);
-  // (a hall he digs between two flags: its own width is spared, once; two of them in one gap, or too much road beside it, are RED)
-  const hall = (x0: number) => ({ x0, y: 0, rows: ['.........', '#########'], falls: { door: { c: 7, r: 1 } } }), with_ = (cps: number[], ...halls: number[]) => flagGaps({ ...st(cps.map((x) => ({ x })), 0, cps.at(-1)! + 100), dug: halls.map(hall) } as unknown as GeneratedStage);
-  assert.deepEqual([with_([900, 4000], 1000), with_([900, 6100], 1000), with_([900, 6900], 1000, 3890), with_([900, 4000], 5000)], [[], ['flag gap 5200'], ['flag gap 6000'], ['flag gap 3100']]);
+  // (a hall he digs, 1000 to 3880, between two flags: spared with a flag right past it. RED: too much road beside it, no flag within 300 px of its way out, two of them in one gap)
+  const hall = (x0: number) => ({ x0, y: 0, rows: ['.........', '#########'], falls: { door: { c: 7, r: 1 } } }), dugBy = (cps: number[], ...halls: number[]) => flagGaps({ ...st(cps.map((x) => ({ x })), 0, cps.at(-1)! + 100), dug: halls.map(hall) } as unknown as GeneratedStage);
+  assert.deepEqual([dugBy([900, 4000], 1000), dugBy([900, 4181], 1000), dugBy([4000], -1400), dugBy([900, 6900], 1000, 3890)], [[], ['flag gap 3281'], ['flag gap 4000'], ['flag gap 6000']]);
 });
 
 test('every level has a flag every ~1500px (never more than 2300 apart) and a lives-safe spawn', () => {
@@ -324,4 +328,13 @@ test('a stretch longer than 2300 px is spared only while nothing on it can put h
   const st = (a: number, b: number) => ({ spawnX: 0, exitTotemX: b + 100, checkpoints: [2000, a, b].map((x) => ({ x, y: 0, reached: false })) }) as unknown as GeneratedStage;
   assert.deepEqual(flagGaps(st(4000, 7000), [{ x0: 4000, x1: 7000 }]), []);
   assert.deepEqual(flagGaps(st(4000, 7001), [{ x0: 4000, x1: 7000 }]), ['flag gap 3001']);
+});
+
+test('a hall he digs is left out of the flag gaps only while nothing in it can cost him anything: every such hall of every stage, dug by two hands on both settings, and then wild thumbs from every floor in it (direct/hallCosts.ts; planted red in directLevel76.test.ts)', async () => {
+  const own = levels.filter((l) => l.objectiveType !== 'boss_lair').map((l) => ({ id: l.id, n: hallsIn(generateStage(l)).length })).filter((q) => q.n);
+  const { HALL_PLAYS, hallCosts } = await import('./direct/hallCosts.ts'), { RealPlay: Play } = await import('./realPlay.ts'), { setDifficulty } = await import('./difficulty.ts');
+  try {
+    for (const setting of ['normal', 'easy'] as const) for (const { id, n } of own) for (let k = 0; k < n; k++) for (const q of HALL_PLAYS) { setDifficulty(setting); assert.deepEqual(hallCosts(new Play(id, 1), k, q), [], `${id} ${setting}`); }
+  } finally { setDifficulty('normal'); }
+  console.log(`# halls he digs: ${own.map((q) => `${q.id} ${q.n}`).join(', ') || 'none in the list'}`);
 });
