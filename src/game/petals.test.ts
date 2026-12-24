@@ -12,6 +12,7 @@ import { withGoals } from './goals.ts';
 import { easyStage } from './easyMode.ts';
 import { pickupCheck } from './petalPass.ts';
 import { dugView } from './dugView.ts';
+import { hallDoorsThrough } from './hallView.ts';
 import { HALL, left } from './hall.ts';
 import type { SlideStage } from './w7Slide.ts';
 import type { GeneratedStage } from './stageGenerator.ts';
@@ -86,7 +87,9 @@ test('spread out (Matt, 2026-10-30): the long petal-free stretches are few; ever
       setLayoutVariant(null);
     }
     // (every bare stretch of the stage is named at once, not the longest alone)
-    for (const g of petalGaps(st, met(st))) if (g[1] - g[0] > 2 * 840 + 400) long.push(`${l.id}: ${Math.round(g[1] - g[0])} px from ${Math.round(g[0])}`);
+    // (a hall's door he steps through sets him down in the next hall: what lies between is wall, and no way of his. The way to it and on from it counts, whichever way he goes: hallView.ts)
+    const doors = hallDoorsThrough(st), way = ([a, b]: [number, number]) => { const d = doors.find((q) => q.from <= b && q.to >= a); return d ? Math.abs(a - d.from) + Math.abs(b - d.to) : b - a; };
+    for (const g of petalGaps(st, met(st))) if (way(g) > 2 * 840 + 400) long.push(`${l.id}: ${Math.round(way(g))} px from ${Math.round(g[0])}`);
   }
   assert.deepEqual(long, []);
 });
