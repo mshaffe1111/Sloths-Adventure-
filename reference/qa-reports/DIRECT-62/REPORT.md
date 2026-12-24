@@ -1,9 +1,25 @@
 # DIRECT-62: 6-2 "Flat Water", the report
 
-**State (10:56 PM ET, Wed 12-23): BOTH LEVELS DONE.** 6-2 accepted whole by the lead on 882f5717a3b0f21b0e80707795f612c2ddf48ee1 (World 6 only). **7-7 COUNTS (gray, with the painted sleepers): the lead played it whole by thumb in the real game on
-ee205ef6d67c9b2ed033bb1734ee2b72ee565af7.** Since then joined with main's release by REL-52's dedb59b60, and every check run again on the join: tests, draw check, lock, hands, thumb both ways up on both settings (`7-7/`).
-**Exact next step:** none, unless ENG-BOTS2 (wrong pushes a room) or READ-1 (a cold reading after 7-5) finds something. Then paint: ground, vines, hollows, the great hand, the arms, petals, the tree with the face, the Thorn Gate, Dot's ledge;
-and two lines in finds.ts that still put the bear behind a fern. NOT RUN: the full suite on t-direct-62, clipcheck, a real phone; bots over the live levels with the new landing help (engine.ts, ENG-LANDWALL).
+**State (11:38 PM ET, Wed 12-23): STOPPED for the night on Matt's word ("Lets stop at 12"). Everything is pushed and clean.** 6-2 is accepted whole on 882f5717a3b0f21b0e80707795f612c2ddf48ee1. 7-7 counts for the lead (ee205ef6d) and is joined with main (6293210f7);
+since then two cures are in, and three are missing before its one hash.
+
+### What is left for 7-7's one hash, in this order
+1. **ENG-W6HERD's finds 1 to 3** of READ-1's cold reading (t-read-1 42753aa4f, `READ-1/heavy-7-7/README.md`), to be built on my c77d1eb54295fde9a5325960e1b1b89e50eed5ea, red tests first; their own time was 45 minutes:
+   - 1, the worst: THE GIANT WITH NOBODY TO HOLD. Left behind in his hollow under the slope, the little one sits up and looks after Pokey; before the giant without him, its open hand points back up the slope and its eyes go that way. No words.
+   - 2: THE HAND takes him from wherever Pokey stands on his own side (today a strip 37 px wide), palm or floor; whoever is in its way is eased off to the left.
+   - 3: A ROOM UNDOES ITSELF only when all of it is off the screen (today 100 px to its left, after 2 s).
+2. **My round on it, about 35 minutes:** merge their hash; the tests; draw check on 7-57; the lock (3,200 builds); `build.py --toy heavy` and `leanplay.mjs --road` both ways up, Normal and Easy; the double-jumper; LOOK at the end with nobody brought along, both ways up; look that
+   the view does not open wide again as Pokey leaves the slope (its frame ends when he is `in`).
+3. **The one hash** to the lead and to REL-52 (their base: 9cded6b270eb4017bec5569b3158c953f7b55156; they still have 6293210f7). READ-1 rereads the end only.
+
+### In since 6293210f7
+| What | Checked |
+|---|---|
+| Room 4: he waited for ever at Pokey's feet, on a ledge over him, between him and the wall (ENG-BOTS2, and my proof). Now a breath, and he hops over (ENG-W6HERD 0b9837640) | the proof green, both settings; the road by thumb on 78bb95a47, one step before the last mend: Normal 272 and 302 s, Easy 292 and 317 |
+| Find 4: the catch on the slope is in the clear part of the screen, and so is he as he rolls by (`slideView`; 7-7/the-catch-in-sight.jpg) | red before, green on five phone sizes, both settings, three ways of playing; looked at with the drawn buttons on |
+
+**On c77d1eb54:** 120 tests around it, types, generality, the scripted hand 12 of 12. **NOT RUN on it:** draw check, lock, the thumb. Never run on t-direct-62: the full suite, clipcheck, a real phone; bots over the live levels with the new landing help (engine.ts).
+**After that:** paint (ground, vines, hollows, the great hand, the arms), petals, the tree with the face, the Thorn Gate, Dot's ledge; two lines in finds.ts that still put the bear behind a fern; READ-1's find 5 (seen from the left, the word lights behind the curtain).
 
 ## The last round: its lines, and the shallows in paint (882f5717a)
 | What | Result |
@@ -190,6 +206,9 @@ Open: the mud's shape. artUse is red on eight World 5 pictures (the lead: not th
 
 - A line that reads whole in the wrong place is still wrong: look at what stands on the screen while it is up before counting it.
 - A bot that knows the way never tries the wall. Let one loose that only wants OUT.
+
+- A proof must run on to the end state, not to the first good sign: mine stopped as the hop began, and the hop could hang in the air.
+- Bots that know the way passed the end 600 times. One reader who did not know it stood there 98 s. Have it read cold before calling it done.
 
 ## Hours and cost
 From 10:26 AM; laid whole and played end to end by 10:54 AM; the head to play at 12:18 PM. About $25.60 so far (get_session, 12:22 PM).
