@@ -31,6 +31,8 @@ export const SENTRY = {
   sneeze: 0.8,
   /** nobody woke him, and he came by himself: he yawns as he comes, and once more on the plate (s) */
   yawn: 1.3,
+  /** has Pokey stood still so long right behind a cracked tile, they come over it all the same, and past him if there is no room behind him (s) */
+  patient: 1,
   /** before a cracked tile he stops and looks down at it (s) */
   peer: 0.45,
   /** they lift their mosses to him who has left them, up to this high over them (px: the stairs of 7-5's end) */
@@ -117,7 +119,7 @@ export class Sentries {
   readonly men: Man[];
   private readonly seen: Array<{ x: number; y: number; t: number }> = [];
   private readonly on: Array<Platform | undefined>;
-  private t = 0; private stood?: number; private hisX = NaN; /** Pokey stands, now; his feet are on something */ private still = false; private down = true; /** the tile one of them has just stepped on, and when */ private went = { x0: NaN, at: -9 };
+  private t = 0; private stood?: number; private hisX = NaN; /** Pokey stands, now; his feet are on something */ private still = false; /** and for so long (s) */ private rests = 0; /** the side they have come over a tile from to him who stands there (0: no such thing) */ private lined: -1 | 0 | 1 = 0; private down = true; /** the tile one of them has just stepped on, and when */ private went = { x0: NaN, at: -9 };
   constructor(rows: readonly SentryRow[], readonly easy: boolean) {
     this.men = rows.map((row) => ({ row, x: row.x, y: row.floor, face: row.looks ?? 1, phase: row.awake ? 'awake' : 'asleep', t: 0, eyes: row.awake ? 1 : 0, moss: 0, down: 0, looksDown: false, goes: false, gone: 0, dust: row.dust ?? 0, gift: null, given: false, stands: false, blocked: false, brushed: false, ears: 0, sandy: false, sneeze: 0, stir: 0, peeks: 0, snores: false }));
     this.on = rows.map(() => undefined);
@@ -161,7 +163,7 @@ export class Sentries {
     const out: SentryEvent[] = [], say = (who: number, what: SentryEvent['what']) => out.push({ who, what });
     this.t += dt;
     if (him.grounded !== false || this.stood === undefined) this.stood = him.y;
-    this.seen.push({ x: him.x, y: this.stood, t: this.t }); this.down = him.grounded !== false; this.still = him.grounded !== false && Math.abs(him.x - this.hisX) < 20 * dt; this.hisX = him.x;
+    this.seen.push({ x: him.x, y: this.stood, t: this.t }); this.down = him.grounded !== false; this.still = him.grounded !== false && Math.abs(him.x - this.hisX) < 20 * dt; this.rests = this.still ? this.rests + dt : 0; this.hisX = him.x;
     while (this.seen.length > 1 && this.seen[1].t <= this.t - SENTRY.late) this.seen.shift();
     // (each stands on his floor, and goes with it: down with a piece, and up)
     this.men.forEach((m, i) => { if (m.pit) return; const p = this.on[i]; if (p && !p.broken && m.x >= p.x - 1 && m.x <= p.x + p.width + 1 && Math.abs(p.y - m.y) < 60) m.y = p.y; const f = floorAt(platforms, m.x, m.y); this.on[i] = f; if (f) m.y = f.y; });
@@ -194,11 +196,12 @@ export class Sentries {
     const over = this.over(), was = over ? { x: this.hisX, y: over.floor } : this.seen[0], go = new Set<Man>();
     // (HE STANDS AT THE DOOR AND WAITS: they come on to its plate, wherever on it, or short of it, he has stopped. 32 px behind him was short of the plate too, and the door stayed shut for good: DIRECT-63, 12-23)
     const seen = this.haste && this.plate && !over ? { x: Math.max(was.x, this.plate.x0 + 2 * SENTRY.gap), y: was.y } : was; for (const m of this.men) m.blocked = false;
+    const theirs = this.sill !== undefined ? [] : this.men.filter((m) => m.phase === 'awake' && m.row.comes && m.post === undefined && m.holds === undefined && Math.abs(m.y - seen.y) < 40), tight = over ? null : this.overTile(theirs, platforms), mid = tight ? tight.from : seen.x;
     this.inWays(say); this.under(dt);
     for (const side of [-1, 1] as const) {
-      const line = this.sill !== undefined ? [] : this.men.filter((m) => m.phase === 'awake' && m.row.comes && m.post === undefined && m.holds === undefined && Math.abs(m.y - seen.y) < 40 && (m.x < seen.x ? -1 : 1) === side).sort((a, b) => side * (a.x - b.x));
-      const room = piece ? (side < 0 ? seen.x - piece[0] : piece[1] - seen.x) - 13 : 0, gap = piece && room >= SENTRY.room[0] && room < SENTRY.room[1] ? room / 3 : SENTRY.gap;
-      let edge = seen.x;
+      const line = theirs.filter((m) => m.phase === 'awake' && (m.x < mid ? -1 : 1) === side).sort((a, b) => side * (a.x - b.x));
+      const room = piece ? (side < 0 ? seen.x - piece[0] : piece[1] - seen.x) - 13 : 0, gap = tight?.side === side ? tight.gap : piece && room >= SENTRY.room[0] && room < SENTRY.room[1] ? room / 3 : SENTRY.gap;
+      let edge = mid;
       for (const m of line) {
         const to = this.byWay(m, this.tiles ? this.firm(m, edge + side * gap, -side as 1 | -1, seen.x) : edge + side * gap, -side as 1 | -1, say), d = to - m.x;
         if (m.phase !== 'awake') continue;
@@ -219,6 +222,22 @@ export class Sentries {
     });
     this.men.forEach((m, i) => { const g = go.has(m); if (g !== m.goes) { m.goes = g; say(i, g ? 'sets off' : 'stops'); } });
   }
+  /** HE STANDS RIGHT BEHIND A TILE AND WAITS FOR THEM: there is no room for them between it and him, and they stood before it for good (DIRECT-63, 12-24). After a second of it they come over, one by one
+   *  as ever, and line up beyond the tile, the first of them past him if need be, as close as the floor there wants. Null: there is room, or he has only just stopped */
+  private overTile(men: readonly Man[], platforms: readonly Platform[]): { from: number; gap: number; side: -1 | 1 } | null {
+    if (!this.tiles || !men.length || this.haste || this.rests < SENTRY.patient) { this.lined = 0; return null; }
+    const y = this.stood ?? NaN, E = 18, n = men.length, found: Array<{ from: number; gap: number; side: -1 | 1; wait: number }> = [];
+    for (const side of [-1, 1] as const) {
+      const dir = -side, behind = (q: { x0: number; x1: number }) => (dir > 0 ? q.x1 + E : q.x0 - E);
+      const c = this.tiles.filter((q) => Math.abs(q.floor - y) < 40 && (this.hisX - (dir > 0 ? q.x1 : q.x0)) * dir >= 0 && (this.hisX - behind(q)) * dir < n * SENTRY.gap).sort((a, b) => (behind(b) - behind(a)) * dir)[0]; if (!c) continue;
+      // (so much sound floor is there beyond it: to the next tile, a doorway of theirs, or its end)
+      const far = behind(c), mouths = (this.ways ?? []).filter((w) => Math.abs(w.floor - c.floor) < 12).map((w) => (dir > 0 ? w.x0 : w.x1)).filter((x) => (x - far) * dir > 0), bad = (at: number) => !floorAt(platforms, at + dir * SENTRY.edge, c.floor) || this.tiles!.some((q) => q !== c && Math.abs(q.floor - c.floor) < 40 && at > q.x0 - E && at < q.x1 + E) || mouths.some((x) => (at - x) * dir > 0);
+      let long = 0; while (long < (n - 1) * SENTRY.gap && !bad(far + dir * (long + 2))) long += 2;
+      const gap = n > 1 ? Math.min(SENTRY.gap, long / (n - 1)) : SENTRY.gap; found.push({ from: far + dir * n * gap, gap, side, wait: men.filter((m) => (m.x - far) * dir < 0).length });
+    }
+    // (from the side somebody waits on; and once they are over they stay lined up as long as he stands. A tile he has not come over yet is none of theirs)
+    const f = found.sort((a, b) => b.wait - a.wait)[0]; if (f?.wait) this.lined = f.side; return found.find((q) => q.side === this.lined) ?? null;
+  }
   private toSill(dt: number, platforms: readonly Platform[], go: Set<Man>, say: (w: number, e: SentryEvent['what']) => void) {
     const all = this.men.filter((m) => m.row.comes && m.phase !== 'asleep' && m.phase !== 'hears' && m.phase !== 'nods').sort((a, b) => Number(!!b.row.flower) - Number(!!a.row.flower) || b.x - a.x); let there = 0;
     all.forEach((m, i) => {
@@ -229,7 +248,7 @@ export class Sentries {
     if (all.length && there === all.length) for (const m of all) m.blocked = true;
   }
   /** where he is bound, with cracked tiles in his way (`dir`: the way he walks): he looks down at one before he steps on it, and never stands on one. Waited for, he does not step on one that is gone, that another is on, or
-   *  that he would have to stop on, but stays before it; ran after, he just goes */
+   *  that he would have to stop on, but stays before it (till Pokey has waited for him a second: overTile); ran after, he just goes */
   private firm(m: Man, to: number, dir: 1 | -1, hisX: number): number {
     const E = 18; // (his toes off it)
     for (const c of dir > 0 ? this.tiles! : [...this.tiles!].reverse()) {
@@ -245,7 +264,7 @@ export class Sentries {
       const goes = this.went.x0 === c.x0 && this.t - this.went.at < 0.8; if (!goes && this.t - m.peer.at < SENTRY.peer) return near;
       if (!this.still) continue;
       if (c.gone || this.men.some((q) => q !== m && !q.pit && q.x > c.x0 - 14 && q.x < c.x1 + 14 && Math.abs(q.y - c.floor) < 5)) return near;
-      if (ends) return (hisX - far) * dir >= SENTRY.tight ? far : near;
+      if (ends) return (hisX - far) * dir >= SENTRY.tight || this.rests >= SENTRY.patient ? far : near;
     }
     return to;
   }
@@ -310,7 +329,7 @@ export class Sentries {
   putBack(x: number, y: number, platforms: readonly Platform[], tiles: ReadonlyArray<{ x0: number; x1: number; floor: number }>, keep: (m: Man) => boolean) {
     const E = 18, soft = (at: number) => tiles.some((c) => Math.abs(c.floor - y) < 12 && at > c.x0 - E && at < c.x1 + E), mouth = (at: number) => (this.ways ?? []).findIndex((w) => Math.abs(w.floor - y) < SENTRY.ledge && at > w.x0 && at < w.x1);
     const sound = (at: number) => !soft(at) && [-SENTRY.edge, 0, SENTRY.edge].every((d) => floorAt(platforms, at + d, y)), taken: number[] = [];
-    this.seen.length = 0; this.stood = undefined; this.hisX = x; this.haste = false; this.went = { x0: NaN, at: -9 }; this.lastOut.length = 0;
+    this.seen.length = 0; this.stood = undefined; this.hisX = x; this.rests = 0; this.haste = false; this.went = { x0: NaN, at: -9 }; this.lastOut.length = 0;
     this.men.forEach((m, i) => {
       const up = m.phase !== 'asleep' && m.phase !== 'nods' && m.phase !== 'shivers' && !(m.phase === 'hears' && m.dust > 0);
       Object.assign(m, { goes: false, stir: 0, ears: 0, sneeze: 0, yawn: 0, blocked: false, looksDown: false, peer: undefined }); if (m.gift?.got) m.gift = null;
