@@ -1,0 +1,5 @@
+const t = process.argv[2]; const W = `/tmp/claude-0/s/827842345022/scratchpad/${t}/`; await import(W+'src/game/headlessDom.ts'); const { handRun } = await import(W+'tools/inspect/wayHands.ts');
+// the same good hand, but it does not look (lift) after a door: it keeps the push it came in with
+let last: any = null, prev = -1, hold = 0, n = 0, x0 = 0; const out: string[] = [];
+handRun('7-9', 'normal', 'quick', 1, (s: any) => { n++; const h = s.e.pieces.find((q: any) => q.kind === 'hall'); if (!h) return; if (!s.__w) { s.__w = 1; const f = s.frame.bind(s); s.frame = (pad: any) => { if (h.now !== prev) { if (prev >= 0) { hold = 45; x0 = s.p.x; } prev = h.now; } if (hold > 0) { hold--; f(last); if (hold === 0) out.push(`hall ${h.now + 1}: ${Math.round(s.p.x - x0)} px in 1.5 s`); return; } if (pad.left || pad.right) last = { ...pad, press: false }; f(pad); }; } });
+console.log(t, out.join(' | '));
