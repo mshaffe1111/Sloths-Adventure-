@@ -1,0 +1,28 @@
+out  7-6 easy seed 2: 317 s, 0 hearts, thumb taken 21 times
+out  7-6 easy seed 5: 251 s, 0 hearts, thumb taken 16 times
+out  7-6 easy seed 8: 281 s, 0 hearts, thumb taken 19 times
+out  7-6 easy seed 11: 244 s, 0 hearts, thumb taken 15 times
+out  7-6 easy seed 14: 343 s, 0 hearts, thumb taken 18 times
+     103 s: the hand stands at 1065,1000 and does nothing; any thumb: on after 39 s, at 1210,1000
+out  7-6 easy seed 17: 355 s, 0 hearts, thumb taken 22 times
+out  7-6 easy seed 20: 383 s, 0 hearts, thumb taken 25 times
+out  7-6 easy seed 23: 254 s, 0 hearts, thumb taken 16 times
+out  7-6 easy seed 26: 276 s, 0 hearts, thumb taken 18 times
+out  7-6 easy seed 29: 299 s, 0 hearts, thumb taken 18 times
+out  7-6 easy seed 32: 283 s, 0 hearts, thumb taken 19 times
+out  7-6 easy seed 35: 601 s, 0 hearts, thumb taken 26 times
+out  7-6 easy seed 38: 360 s, 0 hearts, thumb taken 23 times
+out  7-6 easy seed 41: 226 s, 0 hearts, thumb taken 14 times
+out  7-6 easy seed 44: 262 s, 0 hearts, thumb taken 14 times
+out  7-6 easy seed 47: 322 s, 0 hearts, thumb taken 21 times
+out  7-6 easy seed 50: 283 s, 0 hearts, thumb taken 19 times
+out  7-6 easy seed 53: 256 s, 0 hearts, thumb taken 16 times
+out  7-6 easy seed 56: 461 s, 0 hearts, thumb taken 19 times
+     448 s: the hand climbs at 13368,3046 and does nothing; any thumb: on after 111 s, at 14349,2820
+out  7-6 easy seed 59: 363 s, 0 hearts, thumb taken 26 times
+out  7-6 easy seed 62: 289 s, 0 hearts, thumb taken 17 times
+out  7-6 easy seed 65: 225 s, 0 hearts, thumb taken 15 times
+out  7-6 easy seed 68: 273 s, 0 hearts, thumb taken 16 times
+out  7-6 easy seed 71: 300 s, 0 hearts, thumb taken 19 times
+7-6 easy: 24 runs, 0 did not come to the door, 0 times no thumb found the way on; thumb taken 452 times, 39 s
+   440 holds on a wall asked: r 206, u 220, DEAD 14; DEAD at 5114,1930 (seed 17) | 12408,3190 (seed 20 29 44 62) | 6074,2070 (seed 23 38) | 13368,3050 (seed 56)

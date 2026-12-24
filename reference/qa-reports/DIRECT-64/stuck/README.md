@@ -78,3 +78,11 @@ He hangs on a wall he dug. Seven thumbs, each held 20 s: right, left, up, up and
 - Up moves him at once in eight of the ten; in five of those (x 13,368) he is up on the sill in 2 to 4 s, in a sixth (x 12,780, up and right) within 14 s.
 - Two real corners: **seed 16, both settings, x 13,368, y 3,466** (up, right, up-right, jumps right all dead; left, down, jumps left work) and **seed 7 Normal, x 6,714** (up as far as y 2,206, then up, right, jumps right all dead).
 Run one: `stuckplay.ts 7-6 normal --every 9 --seed 16 --thumb ur`.
+
+### After ENG-W7DIG's cure, 376cf9239850d669ea86e6ecba6be0095d2069f1 (12-24, 4:45 PM; `7-6-holds/`)
+
+- The 144 runs again: 144 at the door, thumb taken 2,534 times. Six times the hand still hung on a wall and did nothing for a minute (it only pushes right).
+- At each of those six one plain thumb gets him on: up and right, or jumps right, 1 to 14 s. No dead corner is left at any of them.
+- **Every hold asked** (`stuckplay.ts 7-6 normal --every 9 --holds`: on a wall, every few seconds, right, up, up and right, jumps right, 1.5 s each): **0 dead of 2,590.** The same question on ca0a30f00: 72 dead of 2,556,
+  at eight walls (x 3,854, 5,114, 6,074, 6,394, 6,714, 7,034, 12,408, 13,368). In that round 3 runs of 144 did not come home: the hand's own clock ran out at the last wall; nothing was dead there.
+- What stays, and is the lead's rule: a push away from a wall, alone, half way up it, does not let go. A push at the wall in the low corner (x 13,368, y 3,466) does nothing either; up does.

@@ -1,0 +1,35 @@
+out  7-6 normal seed 2: 271 s, 5 hearts, thumb taken 17 times
+out  7-6 normal seed 5: 253 s, 3 hearts, thumb taken 16 times
+out  7-6 normal seed 8: 240 s, 0 hearts, thumb taken 16 times
+out  7-6 normal seed 11: 250 s, 1 hearts, thumb taken 14 times
+out  7-6 normal seed 14: 339 s, 2 hearts, thumb taken 19 times
+     103 s: the hand stands at 1065,1000 and does nothing; any thumb: on after 39 s, at 1238,1000
+out  7-6 normal seed 17: 239 s, 0 hearts, thumb taken 15 times
+out  7-6 normal seed 20: 341 s, 0 hearts, thumb taken 22 times
+out  7-6 normal seed 23: 215 s, 0 hearts, thumb taken 13 times
+out  7-6 normal seed 26: 245 s, 0 hearts, thumb taken 17 times
+out  7-6 normal seed 29: 324 s, 1 hearts, thumb taken 19 times
+???? 7-6 normal seed 32: 697 s, 0 hearts, thumb taken 20 times; ended: 13368, 3059, stood at 13368,3059 for 1 s
+     252 s any 5 s: 11590,2540 -> 11808,2605
+     263 s stand 3 s: 12893,3520 -> 12900,3520
+     276 s down 4 s: 13410,2820 -> 13368,3520
+     513 s left 8 s: 13410,2820 -> 12783,2779
+out  7-6 normal seed 35: 310 s, 5 hearts, thumb taken 20 times
+out  7-6 normal seed 38: 239 s, 1 hearts, thumb taken 14 times
+out  7-6 normal seed 41: 289 s, 1 hearts, thumb taken 19 times
+out  7-6 normal seed 44: 316 s, 1 hearts, thumb taken 21 times
+???? 7-6 normal seed 47: 694 s, 0 hearts, thumb taken 24 times; ended: 13368, 3466, stood at 13368,3466 for 0 s
+     303 s down 5 s: 10785,2540 -> 10785,2540
+     320 s any 7 s: 12780,3660 -> 12791,3660
+     334 s right 5 s: 13090,3100 -> 13375,3082
+     352 s any 9 s: 13428,2766 -> 13368,3469
+out  7-6 normal seed 50: 280 s, 2 hearts, thumb taken 18 times
+out  7-6 normal seed 53: 364 s, 1 hearts, thumb taken 18 times
+out  7-6 normal seed 56: 282 s, 1 hearts, thumb taken 18 times
+out  7-6 normal seed 59: 357 s, 4 hearts, thumb taken 24 times
+out  7-6 normal seed 62: 287 s, 1 hearts, thumb taken 18 times
+out  7-6 normal seed 65: 309 s, 5 hearts, thumb taken 19 times
+out  7-6 normal seed 68: 269 s, 0 hearts, thumb taken 15 times
+out  7-6 normal seed 71: 264 s, 0 hearts, thumb taken 17 times
+7-6 normal: 24 runs, 2 did not come to the door, 0 times no thumb found the way on; thumb taken 433 times, 44 s
+   582 holds on a wall asked: r 211, u 371
