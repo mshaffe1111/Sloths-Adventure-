@@ -69,7 +69,7 @@ The bar holds for this level only: a puzzle is judged by thinking. And: 3:46 is 
   (SCOUT-W7).
 
 ## LAID IN GRAY, first room to door: toy 7-57, `src/game/direct/heavyHarness.ts` (in no world's list)
-THE GREAT HAND, rooms 1, 2, 3, 4, the rest with its flag and the BEAR, room 6, the slope with one look down it, the arms with their curtain and the lit word; on ENG-W6HERD's d7977a55f. In a DEV build: `?fixture=heavy`;
+THE GREAT HAND, rooms 1, 2, 3, 4, the rest with its flag and the BEAR, room 6, the slope with one look down it, the arms with their curtain and the lit word; on ENG-W6HERD's 2f552c198. In a DEV build: `?fixture=heavy`;
 as a page: `python3 tools/testlink/build.py --toy heavy` (a shallow checkout first needs `git fetch --deepen=600 origin main t-direct-62`).
 | PLAYED by a hand that knows the way, first door to last (`qa-reports/DIRECT-62/7-7/whole-road.txt`) | sure | ordinary | child |
 |---|---|---|---|
@@ -83,6 +83,6 @@ is ENG-W7DIG's palm, painted.
 settings (red at 290), and a restless double-jumper let loose in every room gets over none.
 **The bear** sits in plain sight (ART-W6's cut of Meeca's own mended bear, `teddy.webp`) on a shelf 230 up in the rest; one big stone, no little one, no hollow, no way to lose it. From the ground the best jump falls short; from the big one's
 back he gets there. When 7-7 joins World 7's list, two lines in finds.ts still speak of a fern.
-**By touch:** the first wrong push in a room takes 8 to 8.5 s from the lean till it lies where it lay before. The whole road by thumb (ENG-W6HERD's `tools/testlink/leanplay.mjs --road`, one wrong push in rooms 1 and 3), no fault, both ways up: **282 s upright, 303 s sideways** (`by-thumb.txt`; 324 and 392 with room 5). Pictures from that run:
+**By touch:** the first wrong push in a room takes 8 to 8.5 s from the lean till it lies where it lay before. The whole road by thumb (ENG-W6HERD's `tools/testlink/leanplay.mjs --road`, one wrong push in rooms 1 and 3), no fault, both ways up: **275 s upright, 303 s sideways** (`by-thumb.txt`; 324 and 392 with room 5). Pictures from that run:
 `the-road-upright.jpg`, `the-road-sideways.jpg`.
 **Rough:** all of it is gray. No petals laid. No old tree with a face, no Thorn Gate, no Dot's ledge, no painted hand.
