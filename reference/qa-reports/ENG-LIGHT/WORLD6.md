@@ -30,6 +30,19 @@ Built on ENG-W6A's base, one commit a look. Stills: `pics-w6/`. World 5's part i
 | no edge shade in its clear middle, no backdrop behind a shut roof | only what shows is stamped | `scenery.ts` vignetteClear, `roofLeafPiece.ts` coversTo | 830aa6a63 |
 | the even dark laid plain | between the lights it is one colour: rectangles, not a stretch | `veilEven.ts` | d66a50349 |
 | no slit at a water's end | 4 to 12 open px kept the whole backdrop drawn at 5 of 24 places | `openWaterArt.ts` underBank | d66a50349 |
+| the ground painted once for a view that stands off | every square on the screen was painted anew each time the view held, 6-9 at every leaf; and all of them at the end of the opening dolly, frames of 60 to 118 ms, now 17 | `restView.ts`, `protoArt.ts` | 6fe3b32d1, a3383d02a |
+| the veil's canvas keeps one size | it was made anew, and bigger, at each step of a zoom; and it left a bright line 3 px wide down the right side | `zoneArt.ts` | 6fe3b32d1 |
+| soft light through the plain filter | the shaft, noon's earth and deep water, Flicker's halo; the water of a view that stands off | `waterLightArt.ts`, `roofLeafArt.ts`, `firefliesArt.ts`, `plainDraw.ts` WATER_PLAIN | 6fe3b32d1 |
+| noon's beams only where they are | a third of each picture is empty: three slices | `roofLeafArt.ts` drawNoon | 6fe3b32d1 |
+| the veil's dark laid at its strength at once | one full pass less | `zoneArt.ts` once | a3383d02a |
+
+6-9 AS IT IS PLAYED, beside 4-3 on the same machine, 12-23 (roadwalk.mjs, 5,724 frames a side, no picture jump in 6-9, no heart lost, 18 of 18 set off). 4-3 is walked along the floor, not played.
+| | before (ENG-W6MUD) | now | middle, 6-9 and 4-3 | frames over 50 ms | on |
+|---|---|---|---|---|---|
+| upright | 1.30 | 1.150 | 20.7 and 18.0 ms | 10, none over 85 | a3383d02a, `69-walk-upright.log` |
+| sideways | 1.16 | 1.047 | 24.4 and 23.3 ms | 43, one of 101 at x 28,132 | 6fe3b32d1, `69-walk-sideways.log`; not walked again on a3383d02a |
+
+The picture: old beside new at 11 steps upright and 6 sideways, `pics-w6/69-speed-old-new-*.jpg`. More than 8 of 255 apart: at most 0.32% of the px upright, over half of those the bright line that is gone; 0.02% sideways. Live levels at 4 places each (1-1, 2-6, 3-3, 4-3, 5-2, 8-1; upright only): 2-6, 3-3, 4-3 and 5-2 the same to the px. 1-1 and 8-1 differ in some runs, and by the same px when old is set beside old.
 
 THE EARLY WALKS OF 6-9 DO NOT COUNT (1.35, 1.28, 1.11 upright; 1.20 sideways): along the floor he fell into the gray, and the picture jumped to a flag 132 times. 6-1's 0.98 and 1.01 were walked the same way and are not checked. With roadwalk.mjs, no hearts lost, but nothing pressed, so the roof shut: 6-9 upright 1.17, sideways 1.13 of 4-3. The pressed walk is ENG-W6MUD's.
 6-2's passage (DIRECT-62, beside 4-3): 0.73 upright, 1.01 sideways.
@@ -41,7 +54,7 @@ THE EARLY WALKS OF 6-9 DO NOT COUNT (1.35, 1.28, 1.11 upright; 1.20 sideways): a
 - The dim lights under the backdrop anywhere but 6-1.
 
 ## Not run
-The lock, seeds, drawcheck, the full test list. The first three were refused in this session on 12-22; only Matt can allow them there.
+The lock, seeds and drawcheck: refused in this session on 12-22; only Matt can allow them there.
 
 ## Learned
 - A picture laid over another to give it shape gives it its colour too. Daylight's trees made the night's gray brown: lend light and shade only.
@@ -52,3 +65,5 @@ The lock, seeds, drawcheck, the full test list. The first three were refused in 
 - A saving that asks "is ALL of the width covered?" is lost to one open column. Ask it column by column and look at what the narrow ones are.
 - A speed walk must show the level. Count how often its picture jumps, and look at stills of it, before its number is told.
 - A cure is looked at in the state that showed the fault. My first cure for the haze passed its tests and drew worse corners than the line.
+- What is painted ahead for a scale must ask whether the scale is only passing. And a scale is never compared with `===`: the page reads it back in single precision, a ten-millionth off.
+- Code is not touched while a walk runs on it: the page reloads. The walk gets a copy of its own.
