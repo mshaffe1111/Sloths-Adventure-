@@ -47,3 +47,19 @@ Recorded on the running page with each level's own music. The first six were bro
 **7-7 on the page: 7-7-in-its-level.mp3** (ENG-W6A's 9d1684c259, with my voice files over it; 12-24). 0:00 the great hand: he leans, the little one rolls home, the gate opens on its long breath. 0:11 a small one wakes, laughs and goes home (its clock set to the moment just before). 0:18 the grumble (asked for by hand, over the level's music). The small voices stand 2 to 4 under the music's average. Three bots played the level through and set off the grumble, the waking and the going home by themselves.
 
 **The Golem's slab in his own hall (DIRECT-65's 15a043622 with my sound commits over it):** his music averages -15 there. With the landing rock as it was, -23 to -25, lost in the blow before it. Now 12 dB up in all (`playRockFalls(2)`), measured three times: -19, -21 and -21, so 4 to 6 under his average.
+
+## 7-5 whole, and 7-10 whole with Matt's words: 7-5-and-7-10.mp3 (ENG-W6A's 906b7e55c2, all my sounds in it, nothing laid over; 12-24)
+
+He was set down at each spot; the pieces did the rest, but for the guards put before the plate and 7-10's moments, set to just before.
+
+| at | what | loudest effect, against the music's average there |
+|---|---|---|
+| 0:00 | 7-5: four letter stones shake their dust out under his feet | 7 to 9 under |
+| 0:09 | 7-5: a guard hears him and wakes | 3 under |
+| 0:14 | 7-5: a cracked tile cracks, and breaks | 8, and 11 under |
+| 0:21 | 7-5: two guards step on the plate, an eye opens, the great door is open | 13 to 15 under; the door 3 under |
+| 0:31 | 7-10: asleep, his hand falls back, he wakes at 0:36, the first blow | the breath 6 under, the blow 4 under |
+| 0:40 | 7-10: a slab breaks, and lands in its hole | 2 under |
+| 0:47 | 7-10: the third place lit, and he laughs | level; the blow before it 2 over the music's loudest (it was 5) |
+
+7-5 played through by three bots: every sound its pieces have was set off, but the guard who hears a knock (heard on the page). Nothing in it moves, breaks or answers in silence.
