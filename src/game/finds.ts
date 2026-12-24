@@ -46,7 +46,7 @@ export const FIND_STAGE: Record<FindKind, number> = { note: 2, keepsake: 5, book
 /** a world whose stages hide a find somewhere else, by design (World 4: the ribbon on the highest ledge of 4-2, The Falls, up the spray:
  *  direct/level42.ts; Grandma's note on 4-3, Not in a Hurry, where its story belongs: the lead's ruling 12-14; on Meeca's leaf,
  *  direct/level43.ts) */
-export const FIND_STAGE_IN: Record<number, Partial<Record<FindKind, number>>> = { 4: { keepsake: 2, note: 3, snail: 9 }, 5: { note: 7 }, 6: { note: 7 } };
+export const FIND_STAGE_IN: Record<number, Partial<Record<FindKind, number>>> = { 4: { keepsake: 2, note: 3, snail: 9 }, 5: { note: 7 } };
 /** the stage of world `world` that hides each kind of find */
 export const findStage = (world: number, kind: FindKind): number => FIND_STAGE_IN[world]?.[kind] ?? FIND_STAGE[kind];
 
@@ -181,7 +181,7 @@ export const FINDS: FindDef[] = [
   {
     id: 'w6_keepsake', world: 6, kind: 'keepsake', icon: 'rattle',
     title: 'A wooden rattle',
-    hint: 'World 6, in plain sight, up on the high boards.',
+    hint: 'World 6, hidden. Crouch beside a fern.',
     pages: [{ text: 'A small wooden rattle, chewed at one end by someone with no teeth yet. It still rattles, very faintly, like a secret.' }],
   },
   {
@@ -448,10 +448,10 @@ export const DOT_HINTS: Record<string, string> = {
   w5_book: "Where She Stopped. Find the stump the light can't reach.",
   w5_pocket: 'No Tea, Thank You. My pin! It rolled under a tablecloth.',
   w5_snail: "Not One Crumb. He's by the sugar. Just looking, he says.",
-  w6_note: "Somewhere under the old mill there's a pink bell. Keep looking!",
-  w6_keepsake: 'The Spear. Look up. Nobody ever does.',
-  w6_book: 'Stilt Climb: out over open air, past the rest shelf.',
-  w6_pocket: "Lights in the Roots. There's a feather down there. Don't ask.",
+  w6_note: "Somewhere in Flat Water there's a pink bell. Keep looking!",
+  w6_keepsake: 'The Spear. Crouch by every fern, even the boring ones.',
+  w6_book: 'Stilt Climb: the wide rest shelf, far from its flag.',
+  w6_pocket: "Lights in the Roots. My feather's down there. Don't laugh.",
   w6_snail: "Root to Root, he's taking his time. Check the start too.",
   w7_note: 'Brown Vines: look along the bottom before you start climbing.',
   w7_keepsake: 'Past the Stone Sentries, a fern is keeping a secret.',
