@@ -63,7 +63,7 @@ export class SentryPiece implements StagePiece {
       for (const h of this.halls) if (h !== this.hall) this.tilesOf(h, dt, host, false);
       this.inHall(this.hall!, dt, host);
       // (through a door they need not hold: a breath, and they come along; and the next one is before him)
-      if (this.hall!.through && this.hall!.row.goOn) { this.men.release(); if (this.at < this.halls.length - 1) { this.at++; this.comesTo(); } else this.men.plate = undefined; }
+      if (this.hall!.through && this.hall!.row.goOn) { this.men.release(); if (this.at < this.halls.length - 1) { this.at++; this.comesTo(); } else { this.men.plate = undefined; this.men.sill = this.hall!.row.sill; } }
     }
     this.shaken(dt, host);
     this.men.men.forEach((m, i) => { if (m.gift?.got && !had[i]) { say('got', i); sound.playFlowerPickup(1); if (m.row.id) host.moment?.(`sentry:gift:${m.row.id}`); } });
