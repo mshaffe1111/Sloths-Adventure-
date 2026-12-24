@@ -1,7 +1,7 @@
-"""7-5's HALL (SCOUT-W6, 12-24; heavyHallArt.ts's, sentryHall.ts's, slabArt.ts's and stonePrintsArt.ts's outlines, carved), and the plate of the great voice's words for all of World 7: PARTS=<dir> python3 hall.py [name ...]
+"""7-5's HALL (SCOUT-W6, 12-24; heavyHallArt.ts's, sentryHall.ts's, slabArt.ts's and stonePrintsArt.ts's outlines, carved): PARTS=<dir> python3 hall.py [name ...]
 `niche` a low arch in the back wall, 124 wide, (0, 0) the floor under its middle, `nicheLit` its inside by lamp light; `doorway` the small one they come out of. `gate75` the face in its wall, 176 x 214, (0, 0) its foot's
 middle; its eye, lid, brow, teeth, and the light behind them. `plate1` to `plate3` for so many of them, `..On` pressed. `pit` the sand under a tile, `heavyA`, `heavyB` the tile, 110 x 26, and `..Open`. `letter` the
-stone a letter is cut in, 220 x 110. `word` the great voice's plate, 360 x 90, cut to a word's length. `ledge` 120 of a slab, end to end. `window`. `dust1` to `dust3` round his feet, `crown` his bald head, `parcel`."""
+stone a letter is cut in, 220 x 110. `ledge` 120 of a slab, end to end. `window`. `dust1` to `dust3` round his feet, `crown` his bald head, `parcel`."""
 import asks as A
 from asks import *
 F.FN.clear(); part = F.part
@@ -69,10 +69,6 @@ heavy('heavyB', 873, [('M62 0 L54 8 L65 16 L58 26', 2.7), ('M28 0 L35 8 L27 17 L
 def _(o):
     sill = o.mask(box(-109, 106, 109, 119, 3), .4); carve(o, sill, dome(o, sill, 4, 5, .7), (158, 150, 131), 881, planes=.4, line=1.3, grain=1.1, edge=2.2, soft=.7, **WARM); m = o.mask(box(-109.4, .4, 109.4, 109, 6), .6, [(-109, 80, 5), (108, 24, 5)]); shadow(o, m, 0, 2.6, 1.6, .5)
     carve(o, m, dome(o, m, 8, 12, 1.4), (146, 139, 122), 883, planes=.7, line=1.5, grain=1.25, edge=3.6, soft=.9, **WARM); top(o, m, 7., .8, 110, 885); hang(o, [(-108, 4), (-92, 1), (-70, 1), (-56, 2)], 887, .6, 1., 3.); hang(o, [(62, 2), (80, 1), (104, 3)], 889, .55, .8, 2.6)
-@part('word', -6, -6, 372, 104)
-def _(o):
-    m = o.mask(box(.6, .6, 359.4, 89.4, 9), .7, [(359, 8, 7), (0, 70, 5), (346, 90, 5)]); shadow(o, m, 1.4, 3.6, 2.4, .5); carve(o, m, dome(o, m, 7, 9, 1.2), (128, 121, 107), 891, planes=.5, line=1.7, grain=1.2, edge=3.8, soft=.9, **WARM); r = o.mask(box(11, 11, 349, 79, 6)) ; edge = np.clip(cv2.GaussianBlur(r, (0, 0), .8 * S) * (1 - r) * 2.4, 0, 1); paint(o, edge, (44, 38, 34), .8); paint(o, r, (24, 20, 19), .2)
-    hang(o, [(4, 3), (16, 0), (36, 0)], 893, .5, .9, 2.4)
 @part('ledge', 0, -8, 120, 38)
 def _(o):
     m = o.mask('M-9 0 L129 0 L129 24 L-9 24 Z', .0); y = 24 + o.noise(16, 895) * .8 * calm(o.gx); m = m * smooth(y + .5, y - .5, o.gy); carve(o, m, dome(o, m, 0, 5, .8) + 5 * np.sqrt(np.clip(1 - ((o.gy - 12) / 13) ** 2, 0, 1)), (150, 143, 126), 897, planes=0, line=0, grain=1., edge=.1, soft=.7, cuts=[(o.groove('M60 7 L60 23', 1.8, .2, False), 3.)], **WARM)

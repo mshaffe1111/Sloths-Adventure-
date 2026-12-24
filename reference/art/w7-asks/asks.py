@@ -95,7 +95,15 @@ def _(o):
     n = o.mask('M-11 -276 C-6 -280 6 -280 11 -276 C13 -250 20 -222 26 -200 C27 -186 16 -180 0 -180 C-16 -180 -27 -186 -26 -200 C-20 -222 -13 -250 -11 -276 Z', .5); shadow(o, n, 3, 5, 4, .55); carve(o, n, dome(o, n, 15, 16, 1.6), tuple(v * 1.05 for v in STONE), 673, planes=.7, line=1.4, grain=1.1, edge=3.4, soft=.9, **WARM)
     for d in (-1, 1): paint(o, o.mask(ov(d * 9, -186, 5, 3.2)), LINE, .85)
     # (its mouth: a dark way in, worn round at its corners, its upper lip a long stone)
-    k = o.mask(f'M-109 0 L-109 {-MO + 18} C-108 {-MO + 4} -98 {-MO - 1} -84 {-MO - 1} L84 {-MO - 1} C98 {-MO - 1} 108 {-MO + 4} 109 {-MO + 18} L109 0 Z', .5); paint(o, np.clip(cv2.GaussianBlur(k, (0, 0), 1.6 * S) * 1.8, 0, 1), LINE); o.over(lerp(np.array((13, 11, 14.)), np.array((40, 33, 33.)), smooth(-MO, 0, o.gy + o.noise(20) * 6)[..., None]), k)
+    k = o.mask(f'M-109 0 L-109 {-MO + 18} C-108 {-MO + 4} -98 {-MO - 1} -84 {-MO - 1} L84 {-MO - 1} C98 {-MO - 1} 108 {-MO + 4} 109 {-MO + 18} L109 0 Z', .5); paint(o, np.clip(cv2.GaussianBlur(k, (0, 0), 1.6 * S) * 1.8, 0, 1), LINE); # (far in, the wall's own stones at a quarter of their light, and a floor that goes in to them: ART-W6, 12-24)
+    fl = -26 - o.noise(18, 701) * .4; c = np.array((58, 51, 47.)) * (.62 + .38 * skin(o, 703)); rows = np.zeros_like(o.a); r = np.random.default_rng(705)
+    for i, y in enumerate(range(-MO, -20, 25)):
+        rows = np.maximum(rows, smooth(1.7, .5, np.abs(o.gy - y + o.noise(16, 707 + i) * .5)))
+        for x in np.arange(-126 + (i % 2) * 21, 126, 42): rows = np.maximum(rows, smooth(1.6, .5, np.abs(o.gx - x - r.uniform(-7, 7))) * (o.gy > y) * (o.gy < y + 25))
+    side = smooth(112, 60, np.abs(o.gx)); c = c * (1 - .55 * rows)[..., None] * ((.34 + .5 * side) * (.5 + .5 * smooth(-MO, -MO + 60, o.gy)))[..., None]
+    f = np.array((104, 92, 80.)) * (.7 + .3 * skin(o, 709)) * (.3 + .7 * smooth(-27, 0, o.gy))[..., None]
+    for x in range(-100, 101, 40): f = f * (1 - .4 * smooth(1.5, .5, np.abs(o.gx - x * (.74 + .26 * smooth(-27, 0, o.gy)))))[..., None]
+    o.over(np.where((o.gy > fl)[..., None], f, c), k); paint(o, smooth(1.5, .4, np.abs(o.gy - fl)) * k, (16, 13, 13), .9)
     u = o.mask(f'M-114 {-MO - 15} C-60 {-MO - 22} 60 {-MO - 22} 114 {-MO - 15} C119 {-MO - 8} 118 {-MO + 2} 112 {-MO + 5} C60 {-MO + 1} -60 {-MO + 1} -112 {-MO + 5} C-118 {-MO + 2} -119 {-MO - 8} -114 {-MO - 15} Z', .5, [(40, -MO + 3, 4)]); shadow(o, u, 0, 5, 4, .7); carve(o, u, dome(o, u, 8, 9, 1.2), (156, 148, 130), 675, planes=.6, line=1.5, grain=1.1, edge=3., soft=.8, **WARM)
     top(o, o.mask('M-116 -338 C-70 -343 70 -343 116 -338 L116 -328 L-116 -328 Z', .9) * 1., -331.5, 0., 120, 677); hang(o, [(-122, -326), (-112, -337), (-84, -340), (-50, -341)], 679, .85, 1.1, 4.); hang(o, [(70, -340), (100, -338), (122, -330)], 681, .7, .9, 3.); hang(o, [(98, -MO - 12), (112, -MO - 13)], 683, .5, .8, 2.)
 @part('doorBrow', -112, -14, 224, 66)
