@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { chairToy } from './direct/chairsToy.ts';
 import { LEVEL_76, level76Layout, MARKS_76, SAYS_76 } from './direct/level76.ts';
-import { BAY } from './dugHall.ts';
+import { BAY, DUG_MOMENTS, FALLS } from './dugHall.ts';
 import { pictureHand } from '../../tools/difficulty/pictureHand.ts';
 import { play76 } from '../../tools/difficulty/level76Hand.ts';
 import type { DugHallPiece } from './pieces/dugHallPiece.ts';
@@ -83,8 +83,10 @@ test('4: one plain hop takes him from tile to tile under the low roof, from anyw
 test('2: his two lines, the lead\'s words to the letter: the first as he steps out of the dig, the second not before the hall has fallen; each once', () => {
   assert.deepEqual(SAYS_76.map((q) => q[1]), ['I hold it up. Then I go.', 'What I dig in there falls out here.']);
   for (const s of BOTH) {
-    const r = chairToy(LEVEL_76, level76Layout, s), hand = pictureHand(r, 'ordinary', 1, { through: true }), hall = r.e.pieces.find((q: { kind: string }) => q.kind === 'dugHall') as unknown as DugHallPiece, was: string[] = [];
-    for (let k = 0, n = 0; k < 45 * 30; k++) { r.frame(hand.pad() ?? { right: true }); for (; n < r.said.length; n++) was.push(`${r.said[n].text} ${hall.mode}`); }
-    assert.equal(was.length, 2); assert.match(was[0], /^I hold it up/); assert.match(was[1], /^What I dig.*open$/);
+    const r = chairToy(LEVEL_76, level76Layout, s), hand = pictureHand(r, 'ordinary', 1, { through: true }), moments = (r.e as unknown as { moments: string[] }).moments; let fell = NaN;
+    for (let k = 0; k < 45 * 30; k++) { r.frame(hand.pad() ?? { right: true }); if (Number.isNaN(fell) && moments.includes(DUG_MOMENTS.fell)) fell = r.t; }
+    // (the last piece of it is down FALLS.drop s after it begins to fall)
+    assert.deepEqual(r.said.map((q) => q.text), SAYS_76.map((q) => q[1]));
+    assert.ok(r.said[1].t > fell + FALLS.drop, `${s}: said at ${r.said[1].t.toFixed(1)}, it fell from ${fell.toFixed(1)} on`);
   }
 });

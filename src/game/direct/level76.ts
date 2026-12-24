@@ -57,7 +57,7 @@ export function level76Layout(s: Setting): DirectLayout {
     beat(name, next, {
       floors: [rock(x1, x1 + T.over, y0, topOf(h, r) - y0), rock(x1, next, out)],
       flags: [{ x: x0 - 90, floor: y0 }], dug: h, pictures: b.pictures!.map((q) => ({ ...q, x: x0 + BAY.w / 2, floor: y0 })),
-      ...(k === 0 ? { says: SAYS_76.map(([on, text]) => ({ x: x0, text, on, story: 'Pokey' as const, ...(on === DUG_MOMENTS.fell ? { after: 2 } : {}) })) } : {}),
+      ...(k === 0 ? { says: SAYS_76.map(([on, text]) => ({ x: x0, text, on, story: 'Pokey' as const, ...(on === DUG_MOMENTS.fell ? { after: 3, beforeX: x1 } : {}) })) } : {}),
     } as Omit<Beat, 'name' | 'x0' | 'x1'>);
     y = out;
   };
