@@ -95,9 +95,8 @@ export function drawStonePlace(ctx: C, mark: number, x: number, y: number, s: Pl
   const m = Math.min(3, mark), k = 1 + 0.14 * (s.start ?? 0) + 0.1 * (s.chest ?? 0), near = clamp(s.near ?? 0);
   ctx.save(); ctx.translate(x, y); ctx.translate(0, 17); ctx.scale(k, k); ctx.translate(0, -17);
   at(ctx, hole(m), 0, 0);
-  // (the light runs round it from its middle out)
-  const l = near > 0.02 ? lit(m) : null;
-  if (l) { const w = l.c.width * near; ctx.drawImage(l.c, (l.c.width - w) / 2, 0, w, l.c.height, (l.x + l.w / 2) - (l.w * near) / 2, l.y, l.w * near, l.h); }
+  // (light comes up all round it as its coming nears; drawn from its middle out it was two straight bars of gold)
+  if (near > 0.02) { const was = ctx.globalAlpha; ctx.globalAlpha = was * near; at(ctx, lit(m), 0, 0); ctx.globalAlpha = was; }
   ctx.translate(0, 17); ctx.scale(0.9, 0.9); face(ctx, m, s.open ?? 0, 0, s.yawn ?? 0, him.x - x, him.y - y - 17, true); ctx.restore();
 }
 

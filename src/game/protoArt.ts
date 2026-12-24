@@ -77,6 +77,7 @@ let stageWorld = 1;
 /** `art: 'plain'`: the bare kapok (trunkPlain), so neighbouring trees never share one trunk picture and vine wrap (the mixer's 1-5, S-4) */
 import { fitTrunks, type DecoTrunk } from './trunkFit.ts';
 import { drawDrapedPair } from './pairArt.ts';
+import { drawHungVine } from './hungVine.ts';
 import { drawFieldVine } from './vineFieldArt.ts';
 import { cachedLinearGradient } from './gradCache.ts';
 import { devicePx, frameCopy } from './frameCopy.ts';
@@ -3222,7 +3223,7 @@ export function drawProtoScene(
   ctx: CanvasRenderingContext2D,
   platforms: Platform[],
   trees: Array<{ x: number; topY: number }>,
-  vines: Array<{ vineType?: string; x: number; topY: number; bottomY?: number; rope?: boolean; pair?: number; field?: unknown; off?: boolean; kit?: boolean; holds?: true }>,
+  vines: Array<{ vineType?: string; x: number; topY: number; bottomY?: number; rope?: boolean; pair?: number; field?: unknown; off?: boolean; kit?: boolean; holds?: true; hung?: number }>,
   t: number,
   view: { x0: number; x1: number; y0?: number; y1?: number },
   st: ProtoSceneState,
@@ -3276,6 +3277,10 @@ export function drawProtoScene(
     // (a vine field's vines hang free from the bough, one vine a hand: vineFieldArt.ts)
     if (v.field) {
       drawFieldVine(ctx, v.x, v.topY, bottom);
+      continue;
+    }
+    if (v.hung !== undefined) {
+      drawHungVine(ctx, v.x, v.topY, bottom, v.hung);
       continue;
     }
     const tw = 84;
