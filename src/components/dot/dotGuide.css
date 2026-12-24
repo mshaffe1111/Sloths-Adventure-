@@ -98,7 +98,7 @@
 }
 /* R-165.175: her card takes a tap while it is up (it clears it); one left unread fades slowly over its last 1.2 s (DotGuide.tsx
    SLOW_FADE_MS); +N for the cards waiting; 1-1's lesson for the tap under her words */
-.dg-bub.in { pointer-events: auto; cursor: pointer; touch-action: none; /* (a slide on it steers: dotCardHit.ts) */ -webkit-tap-highlight-color: transparent; min-height: 44px; }
+.dg-bub.in { pointer-events: auto; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; min-height: 44px; }
 .dg-bub.out.slow { animation-duration: 1.2s; animation-timing-function: linear; }
 .dg-hint { font-size: 14px !important; font-weight: 600; font-style: italic; color: #6b4421; opacity: .92; }
 .dg-more { position: absolute; top: -12px; right: 8px; min-width: 26px; padding: 1px 7px 2px; border-radius: 11px; font: 700 13px/1.3 var(--font-ui);

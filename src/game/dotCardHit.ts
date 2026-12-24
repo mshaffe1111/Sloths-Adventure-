@@ -9,23 +9,11 @@
  * So the card's view (DotGuide.tsx) notes each box it draws the card in, and the touch layer (TouchController.tsx) asks, for each finger
  * that goes down, whether it is inside a box the card was in over the last TRAIL_MS. Such a finger is the card's: it never steers,
  * jumps or punches, and when it lifts the card is tapped (the card's own rules decide what a tap does: dotGuide.ts tap).
- *
- * A FINGER THAT SLIDES WAS STEERING (ENG-W7DIG, 12-23: in 7-6 a thumb came down on Pokey's own line and pushed right, and stayed dead for as long as it was held, long after the card had gone: a touch
- * belongs to what it began on). A tap is the card's; once the finger has gone CARD_SLIDE from where it came down it is the game's, from there and from then (`slid`), and the card is not tapped.
  * Pure: the node tests drive it with hand-made boxes and times.
  */
 
 /** how far back a box counts: a reaction's worth of frames (about 9 at 30 fps); longer would eat a real jump or punch near a card */
 export const TRAIL_MS = 300;
-/** a finger that began on a card and has gone this far (px) is no tap: a thumb's own roll is under 12 */
-export const CARD_SLIDE = 16;
-/** the touch layer, for a finger that began on a card (TouchController.tsx, PadController.tsx): css px, ms */
-export interface FingerSink {
-  down(id: number, x: number, y: number, t: number): void;
-  move(id: number, x: number, y: number, t: number): void;
-  up(id: number, x: number, y: number, t: number): void;
-  cancel(id: number, t: number): void;
-}
 /** boxes kept: one a frame at up to 120 Hz over TRAIL_MS, with room */
 const KEEP = 48;
 
@@ -44,10 +32,6 @@ export class CardTrail {
   private onTap: ((n: number) => void) | null = null;
   /** each claimed finger, and the card it went down on */
   private claimed = new Map<number, number>();
-  /** where and when each finger on a card came down */
-  private began = new Map<number, { x: number; y: number; t: number }>();
-  /** who takes a finger that turned out to steer (the touch layer on screen now) */
-  sink: FingerSink | null = null;
 
   /**
    * card `n` was on screen at (x, y), w x h CSS px, at time t (ms, performance.now's clock): each frame it is drawn, and each frame of
@@ -101,27 +85,12 @@ export class CardTrail {
       return false;
     }
     this.claimed.set(id, n);
-    this.press(id, x, y, t);
     return true;
-  }
-
-  /** a finger came down on a card (on its own box: DotGuide.tsx; or where it just was: claim) */
-  press(id: number, x: number, y: number, t: number): void {
-    this.began.set(id, { x, y, t });
-  }
-  /** it is at (x, y) now: once it has slid, where and when it began, said once, and it is the card's no more; until then null */
-  slid(id: number, x: number, y: number): { x: number; y: number; t: number } | null {
-    const b = this.began.get(id);
-    if (!b || Math.hypot(x - b.x, y - b.y) < CARD_SLIDE) return null;
-    this.began.delete(id);
-    this.claimed.delete(id);
-    return b;
   }
 
   /** the fingers still on the glass: any other claimed one lifted unseen and is let go without a tap (TouchController CT-16) */
   keepOnly(ids: readonly number[]): void {
     for (const id of [...this.claimed.keys()]) if (!ids.includes(id)) this.claimed.delete(id);
-    for (const id of [...this.began.keys()]) if (!ids.includes(id)) this.began.delete(id);
   }
 
   /** is this finger the card's (from claim until it lifts) */
@@ -131,7 +100,6 @@ export class CardTrail {
 
   /** a claimed finger lifted: the card is tapped. A cancelled one (a system gesture took it) is let go without a tap */
   release(id: number, tapped: boolean): void {
-    this.began.delete(id);
     const n = this.claimed.get(id);
     if (n === undefined) return;
     this.claimed.delete(id);

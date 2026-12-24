@@ -616,42 +616,6 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
     e.stopPropagation();
     cardDown.current = true;
   };
-  // a finger that comes down on her card: a tap is the card's, but one that slides was steering, and is the game's from where it came down (dotCardHit.ts). Listened to on the very thing it touched: a
-  // touch goes on reporting there though the card has gone from the page, and nowhere else
-  const onCardTouch = (e: React.TouchEvent) => {
-    e.stopPropagation();
-    const at = e.target as HTMLElement, last = e.changedTouches[e.changedTouches.length - 1];
-    if (!last) return;
-    const id = last.identifier, mine = (q: TouchEvent) => Array.from(q.changedTouches).find((k) => k.identifier === id);
-    let given = false;
-    cardTrail.press(id, last.clientX, last.clientY, performance.now());
-    const move = (q: TouchEvent) => {
-      const t = mine(q);
-      if (!t) return;
-      const now = performance.now();
-      if (!given) {
-        const from = cardTrail.slid(id, t.clientX, t.clientY);
-        if (!from) return;
-        given = true;
-        cardDown.current = false;
-        cardTrail.sink?.down(id, from.x, from.y, from.t);
-      }
-      cardTrail.sink?.move(id, t.clientX, t.clientY, now);
-    };
-    const off = (q: TouchEvent) => {
-      const t = mine(q);
-      if (!t) return;
-      at.removeEventListener('touchmove', move);
-      at.removeEventListener('touchend', off);
-      at.removeEventListener('touchcancel', off);
-      if (!given) cardTrail.release(id, false);
-      else if (q.type === 'touchend') cardTrail.sink?.up(id, t.clientX, t.clientY, performance.now());
-      else cardTrail.sink?.cancel(id, performance.now());
-    };
-    at.addEventListener('touchmove', move, { passive: true });
-    at.addEventListener('touchend', off);
-    at.addEventListener('touchcancel', off);
-  };
   const onCard = (e: React.MouseEvent) => {
     e.stopPropagation();
     e.preventDefault();
@@ -1993,7 +1957,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
           onClick={onCard}
           onPointerDown={onCardDown}
           onPointerUp={swallow}
-          onTouchStart={onCardTouch}
+          onTouchStart={swallow}
           onTouchEnd={swallow}
           onMouseDown={swallow}
         >

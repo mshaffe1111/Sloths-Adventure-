@@ -8,7 +8,7 @@ import { refinedControls } from '../game/refinedControls.ts';
 import { CircleTrace } from '../game/circleTrace.ts';
 import { TouchMarks, touchMarksOn, showTouches, subscribeShowTouches } from '../game/touchMarks.ts';
 import { TouchFeedback } from './TouchFeedback.tsx';
-import { cardTrail, type FingerSink } from '../game/dotCardHit.ts';
+import { cardTrail } from '../game/dotCardHit.ts';
 
 /** a finger that stays within this many CSS px of where it went down, for this long, is held still (the carving's slow way) */
 const STILL_PX = 14;
@@ -144,37 +144,6 @@ export const TouchController: React.FC<TouchControllerProps> = ({ inputEngine, w
     return ts > 0 && ts <= now + 5 && now - ts < 2000 ? ts : now;
   };
 
-  // a finger that began on Dot's card and slid (DotGuide.tsx gives it here, dotCardHit.ts): the game's from where it came down
-  const sink: FingerSink = {
-    down(id, x, y, t) {
-      inputEngine.source = 'gesture';
-      recorder.touch('d', id, x, y, t, 0);
-      G.down(id, x, y, t);
-      trace.current.down(id, x, y);
-    },
-    move(id, x, y, t) {
-      recorder.touch('m', id, x, y, t);
-      G.move(id, x, y, t);
-    },
-    up(id, x, y, t) {
-      recorder.touch('u', id, x, y, t);
-      G.up(id, x, y, t);
-      trace.current.up(id);
-    },
-    cancel(id, t) {
-      recorder.touch('c', id, 0, 0, t);
-      G.cancelFinger(id, t);
-      trace.current.up(id);
-    },
-  };
-  useEffect(() => {
-    cardTrail.sink = sink;
-    return () => {
-      cardTrail.sink = null;
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [G, inputEngine]);
-
   const onStart = (e: React.TouchEvent) => {
     inputEngine.source = 'gesture';
     const now = stamp(e);
@@ -195,12 +164,7 @@ export const TouchController: React.FC<TouchControllerProps> = ({ inputEngine, w
     const now = stamp(e);
     for (let i = 0; i < e.changedTouches.length; i++) {
       const t = e.changedTouches[i];
-      if (cardTrail.owns(t.identifier)) {
-        // (it slid: it was steering, from where it came down, dotCardHit.ts)
-        const from = cardTrail.slid(t.identifier, t.clientX, t.clientY);
-        if (!from) continue;
-        sink.down(t.identifier, from.x, from.y, from.t);
-      }
+      if (cardTrail.owns(t.identifier)) continue;
       recorder.touch('m', t.identifier, t.clientX, t.clientY, now);
       const sf = still.current.get(t.identifier);
       if (sf && Math.hypot(t.clientX - sf.x, t.clientY - sf.y) > STILL_PX) still.current.delete(t.identifier);
