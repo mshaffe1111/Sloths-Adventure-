@@ -10,6 +10,7 @@ import type { Collectible, Platform } from '../types.ts';
 import { drawLoosePetal } from '../chairArt.ts';
 import { FreshThumb } from '../freshThumb.ts';
 import { CEIL, holdUnder } from '../ceilingStone.ts';
+import { NEST } from '../cradle.ts';
 import { boughY, NightTree, sideAt, topOf, TREE, treeSlabs, type NightTreeRow, type TreeEvent, type TreeHold } from '../nightTree.ts';
 import { drawNightTree, drawTreeFront } from '../nightTreeArt.ts';
 
@@ -47,7 +48,7 @@ export class NightTreePiece implements StagePiece {
     const r = laid.row;
     this.laid = laid; this.tree = new NightTree(r, this.easy);
     this.petals = laid.petals.flatMap((id) => { const it = this.things.find((q) => q.id === id); return it ? [{ it, from: null, at: 0, given: false }] : []; });
-    this.oneScreen = { x0: r.x - TREE.side - 4, x1: r.x + r.w + TREE.side + 4, y0: boughY(r, topOf(r)) - TREE.over, y1: r.floor + 18, foot: 0.64 };
+    this.oneScreen = { x0: r.x - TREE.side - 4, x1: r.x + r.w + TREE.side + 4, y0: boughY(r, topOf(r)) - (r.nest ? NEST.view : TREE.over), y1: r.floor + 18, foot: 0.64 };
   }
 
   step(dt: number, host: PieceHost) {

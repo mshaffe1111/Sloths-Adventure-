@@ -6,6 +6,7 @@ import { Cradle, NEST } from './cradle.ts';
 import { NightTree, TREE, type TreeEvent, type TreeHim } from './nightTree.ts';
 import { NIGHT_TREE_TOY, nightTreeLayout, TREES } from './direct/nightTreeHarness.ts';
 import { chairToy } from './direct/chairsToy.ts';
+import { oneScreenView } from './oneScreen.ts';
 import type { NightTreePiece } from './pieces/nightTreePiece.ts';
 
 const DT = 1 / 30, FAR: TreeHim = { x: -9999, y: 9999, vx: 0, vy: 0, grounded: false, steer: 0 }, R = TREES.nest, Y = R.floor - 2 * TREE.storey;
@@ -58,4 +59,9 @@ test('ONLY THE NEST GETS THE HARPY: before anybody has touched anything it swing
     for (; s < 120 && end < 0; s += DT) { const o = t.step(DT, FAR).out; if (b.look > look) look = b.look; else if (look && b.look <= 0) { looks.push(look); look = 0; } if (shown < 0 && b.look > 0.5) shown = s; if (o.some((e) => e.what === 'lulled')) end = s; else if (o.some((e) => e.what === 'over')) over++; if (s < 11) assert.equal(b.mode, 'stroll', 'the first look alone does not do it'); }
     assert.ok(shown >= 0 && shown < 9, `${x} ${up}: first look ${shown}`); assert.ok(end > 11 && end < 75, `${x} ${up} ${easy}: asleep after ${end}`); assert.equal(over, 0); assert.equal(t.nest!.shoves, 0);
   }
+});
+
+test('THE WHOLE NEST IS IN THE PICTURE, however wide it swings, on every phone, both ways up; and he is 40 px or more', () => {
+  const r = chairToy(NIGHT_TREE_TOY, () => nightTreeLayout('crown'), 'normal'), P = (r.e.pieces as unknown as NightTreePiece[]).find((q) => q.kind === 'nightTree')!, n = P.tree.nest!, b = P.oneScreen;
+  for (const [w, h] of [[390, 844], [360, 640], [844, 390], [782, 288]]) { const v = oneScreenView(b, w, h); assert.ok(89 * v.zoom >= 40, `${w} x ${h}: ${(89 * v.zoom).toFixed(1)}`); for (const th of [-NEST.most, 0, NEST.most]) { const x = n.x + Math.sin(th) * NEST.long, y = n.y + Math.cos(th) * NEST.long; assert.ok(y - NEST.tall - 26 >= v.y && y + NEST.tall <= v.y + h / v.zoom && x - NEST.wide >= v.x && x + NEST.wide <= v.x + w / v.zoom, `${w} x ${h} at ${th}: ${Math.round(y - v.y)}`); } }
 });
