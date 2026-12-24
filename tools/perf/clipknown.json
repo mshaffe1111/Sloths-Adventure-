@@ -2,33 +2,6 @@
  "about": "Breaches on main when the clip check was built (2026-11-01), each in a defect group with an owner. Shrink-only (LAWS.md law 5): clipcheck fails when an entry no longer shows up (delete it), and tools/perf/knowncheck.mjs fails when an entry is added. Groups are ranked by how visible they are on a phone (G1 most).",
  "known": [
   {
-   "kind": "inset",
-   "sel": ".wm.fixed > .relative.z-10 > .map-node.done",
-   "text": "1",
-   "why": "inside the left inset",
-   "seen": "world map: World 2 of 10 @ side/old",
-   "group": "G2 World Map sideways: first and last stage nodes under the notch bands",
-   "owner": "menu-polish job (next week, lead)"
-  },
-  {
-   "kind": "inset",
-   "sel": ".wm.fixed > .relative.z-10 > .map-node.locked",
-   "text": "Stage 1-10: Venom Fang's Lair, Boss, locked",
-   "why": "inside the right inset",
-   "seen": "world map: World 1 of 10 @ side/fresh",
-   "group": "G2 World Map sideways: first and last stage nodes under the notch bands",
-   "owner": "menu-polish job (next week, lead)"
-  },
-  {
-   "kind": "inset",
-   "sel": ".wm.fixed > .relative.z-10 > .map-node.ready",
-   "text": "1",
-   "why": "inside the left inset",
-   "seen": "world map: World 1 of 10 @ side/fresh",
-   "group": "G2 World Map sideways: first and last stage nodes under the notch bands",
-   "owner": "menu-polish job (next week, lead)"
-  },
-  {
    "kind": "small",
    "sel": ".pm-sound > .pm-row > .pm-vol",
    "text": "",

@@ -1,6 +1,6 @@
 /**
  * NO LEVEL'S NAME IS CUT ON THE MAP'S CARD (SCOUT-W7's find, 12-23: held upright on a 390 px phone 29 names ended in "...", all ten lairs' among them), on the real page and in the
- * real font: every level's name, and the ones still to come, laid on the card as it stands, at five sizes of phone.
+ * real font: every level's name, and the ones still to come, laid on the card as it stands, at six sizes of phone.
  *   npx vite --port 5391 --host 127.0.0.1 --strictPort        (another window)
  *   node tools/perf/mapnames.mjs [port] [stills dir] [--table src/components/nav/mapNameWidths.json]
  * A line per size: names cut, names on two lines, the card's height (lowest to highest). Exit 1 on a name that is cut. `--table`: writes how wide each letter of the name's font is,
@@ -12,7 +12,7 @@ import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const argv = process.argv.slice(2), ti = argv.indexOf('--table'), table = ti >= 0 ? argv.splice(ti, 2)[1] : '', [port = '5391', out = ''] = argv;
 const { levels: LEVELS, worlds: WORLDS } = JSON.parse(execFileSync('npx', ['tsx', new URL('./mapnames.ts', import.meta.url).pathname], { encoding: 'utf8' }));
-const SIZES = [['upright', 390, 844], ['upright', 360, 740], ['upright', 320, 640], ['sideways', 844, 390], ['sideways', 667, 375]];
+const SIZES = [['upright', 390, 844], ['upright', 360, 740], ['upright', 320, 640], ['sideways', 844, 390], ['sideways', 667, 375], ['sideways', 568, 320]];
 const browser = await chromium.launch(); let bad = 0;
 for (const [how, width, height] of SIZES) {
   const ctx = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }), page = await ctx.newPage();
@@ -28,6 +28,8 @@ for (const [how, width, height] of SIZES) {
     fs.mkdirSync(out, { recursive: true });
     for (const id of ['1-10', '7-5', '4-3']) { while (Number((await page.locator('.wm-card-k span').innerText()).match(/(\d+)-/)?.[1]) !== Number(id.split('-')[0])) { const b = Number((await page.locator('.wm-card-k span').innerText()).match(/(\d+)-/)[1]) < Number(id.split('-')[0]) ? 'Next' : 'Previous'; await page.locator(`.wm-arrow[aria-label="${b} world"]`).evaluate((e) => e.click()); await page.waitForTimeout(700); } await page.locator('.map-node').nth(Number(id.split('-')[1]) - 1).evaluate((e) => { if (!e.classList.contains('sel')) e.click(); }); await page.waitForTimeout(900); await page.screenshot({ path: `${out}/${width}-${id}.png` });}
   }
+  // (measured on a stage with a best time: the map opens on the next one to play, a hidden room, which has none)
+  await page.locator('.map-node.done').first().evaluate((e) => { if (!e.classList.contains('sel')) e.click(); }); await page.waitForTimeout(700);
   const rows = await page.evaluate((levels) => {
     const card = document.querySelector('.wm-card'), n = card.querySelector('.wm-card-name'), k = card.querySelector('.wm-card-k span'), d = card.querySelector('.wm-card-desc'), keep = [n.textContent, k.textContent, d?.textContent], o = [];
     for (const l of levels) {

@@ -140,14 +140,16 @@ export const WorldMap: React.FC<WorldMapProps> = ({
   const nodes = useMemo(() => {
     const n = worldLevels.length || 10;
     const { w, h } = box;
-    const wide = w >= 640 && w > h * 1.25;
+    // (a phone on its side, the smallest too: one row. In three it folded over itself in the 74 px a 568 x 320 screen left it)
+    const wide = w >= 440 && w > h * 1.25;
     // room at the ends for the big boss crest (and its picked outline) so it never touches the screen edge
     const padX = wide ? Math.max(40, Math.min(60, w * 0.06)) : 46;
     const pts: { x: number; y: number }[] = [];
     if (wide) {
       for (let i = 0; i < n; i++) {
         const t = i / (n - 1);
-        pts.push({ x: padX + t * (w - padX * 2), y: h * 0.56 + Math.sin(i * 0.95 + 0.5) * h * 0.17 });
+        // (on a low strip it winds a little less, a little higher: the stars under the stages stay off the card)
+        pts.push({ x: padX + t * (w - padX * 2), y: h * (h < 130 ? 0.5 : 0.56) + Math.sin(i * 0.95 + 0.5) * h * (h < 130 ? 0.13 : 0.17) });
       }
     } else {
       // upright: three rows (4/3/3 for ten stages, Matt 2026-11-01), winding back and forth so the trail fills the screen
@@ -259,7 +261,7 @@ export const WorldMap: React.FC<WorldMapProps> = ({
       </header>
 
       {/* the trail */}
-      <div ref={trailRef} className="relative z-10 flex-1 min-h-0">
+      <div ref={trailRef} className="wm-trail relative z-10 flex-1 min-h-0">
         <svg key={activeWorldId} className="map-trail absolute inset-0 w-full h-full pointer-events-none" viewBox={`0 0 ${box.w} ${box.h}`} aria-hidden="true">
           {/* the road: this world's own painted pieces laid along the path (Matt, 2026-10-30: vine rope, stepping stones, glowworm
               roots, clouds, orchid stems, boardwalk, temple steps, moonlit roots, cooled lava, iron chain), in full colour where Pokey
@@ -280,7 +282,7 @@ export const WorldMap: React.FC<WorldMapProps> = ({
           const type = stageTypeInfo(lvl.objectiveType);
           const isNext = i === nextIdx;
           // Pokey stands on the node's top edge; near the top of the trail he is drawn a little smaller so he never rides up under the title
-          const pokeyH = Math.round(Math.max(44, Math.min(70, p.y - size / 2 + 6)));
+          const pokeyH = Math.round(Math.max(nodes.wide && box.h < 130 ? 36 : 44, Math.min(70, p.y - size / 2 + 6)));
           return (
             <React.Fragment key={lvl.id}>
               {isNext && <span className={`map-ring ${isBoss ? 'boss' : ''}`} style={{ left: p.x - size / 2, top: p.y - size / 2, width: size, height: size }} aria-hidden="true" />}
