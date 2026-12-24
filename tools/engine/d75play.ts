@@ -1,6 +1,6 @@
 /**
  * 7-5's gray hall played on the bare engine by d75pilot.mjs (DIRECT-63): how long, hearts lost, the longest time his thumb is still or he walks with nothing to do, and what was said.
- *   npx tsx tools/engine/d75play.ts [--setting normal|easy] [--seeds 5] [--sloppy 0.3] [--miss 0.2] [--trace x0:x1]
+ *   npx tsx tools/engine/d75play.ts [--setting normal|easy] [--seeds 5] [--sloppy 0.3] [--miss 0.2] [--input keys|gesture|pad] [--trace x0:x1]
  */
 import '../../src/game/headlessDom.ts';
 import { RealPlay, withFixtureConfig } from '../../src/game/realPlay.ts';
@@ -19,7 +19,7 @@ const M = MARKS_75[s], beatAt = (x: number) => M.beats.filter((b) => b.x0 <= x).
 for (let seed = 1; seed <= seeds; seed++) {
   setDifficulty(s);
   withFixtureConfig(threadFixtureLevel(HALL75_TOY), () => {
-    const r: any = new RealPlay(HALL75_TOY, seed), e = r.e, k = e.pieces.find((q: any) => q.kind === 'sentry'), men = () => k.men.men; r.safe = false;
+    const r: any = new RealPlay(HALL75_TOY, seed), e = r.e, k = e.pieces.find((q: any) => q.kind === 'sentry'), src = arg('--input', 'keys'), men = () => k.men.men; r.safe = false; r.input.source = src;
     let z = seed * 7919; const rnd = () => (z = (z * 16807) % 2147483647) / 2147483647, go = pilot(M as any, { sloppy, rnd, miss, looks: Number(arg('--looks', '0')) }), d = new Doing(), steps: any[] = [], said: string[] = [], falls: string[] = [], waits: Record<string, number> = {}; let T = 0, hp = r.p.hp, out = false, fell = 0;
     const old = e.callbacks.onGuide; e.callbacks.onGuide = (text: string, ...a: any[]) => { if (a[1] === undefined || a[1] === false) said.push(`${T.toFixed(0)}s "${text.slice(0, 22)}"`); return old?.(text, ...a); };
     const priced = e.pricedFall?.bind(e); if (priced) e.pricedFall = (...a: any[]) => { fell++; falls.push(`${T.toFixed(0)}s x${Math.round(r.p.x)}(${beatAt(r.p.x)})`); return priced(...a); };
@@ -33,6 +33,6 @@ for (let seed = 1; seed <= seeds; seed++) {
     if (!out) console.log('   his friends:', men().filter((m: any) => m.row.comes).map((m: any) => `${m.row.id} x${Math.round(m.x)} ${m.phase}${m.way ? ` in way ${m.way.i} (${Math.round(k.men.ways[m.way.i].x0)}..${Math.round(k.men.ways[m.way.i].x1)}) dir ${m.way.dir}` : ''}${m.pit ? ' in the sand' : ''}${m.blocked ? ' blocked' : ''}${m.goes ? ' walks' : ' stands'}`).join(' | '));
     if (process.argv.includes('--log')) console.log('   log:', k.log.map((q: any) => `${q.what}${q.who >= 0 ? '#' + q.who : ''}`).join(' ').slice(-900));
     const quiet = quietOf(steps, 2).slice(0, 5).map((q: any) => `${q.s.toFixed(1)}s at ${Math.round(q.x0)}(${beatAt(q.x0)})`).join(' '), at = M.beats.map((b) => `${b.name.split(' ')[0]}:${(steps.find((q) => q.x >= b.x0)?.t ?? NaN).toFixed(0)}`).join(' ');
-    console.log(`${s} seed ${seed}: ${out ? 'OUT' : r.p.y > 2000 ? 'A LIFE LOST, at x ' + Math.round(r.p.x) : 'NOT OUT, at x ' + Math.round(r.p.x) + ' up ' + Math.round(1000 - r.p.y)} ${T.toFixed(1)} s, falls ${fell} ${falls.join(' ')} | beats begin ${at}\n   longest nothing: ${quiet}\n   said: ${said.join(' | ')}`); void waits;
+    console.log(`${s} ${src} seed ${seed}: ${out ? 'OUT' : r.p.y > 2000 ? 'A LIFE LOST, at x ' + Math.round(r.p.x) : 'NOT OUT, at x ' + Math.round(r.p.x) + ' up ' + Math.round(1000 - r.p.y)} ${T.toFixed(1)} s, falls ${fell} ${falls.join(' ')} | beats begin ${at}\n   longest nothing: ${quiet}\n   said: ${said.join(' | ')}`); void waits;
   });
 }

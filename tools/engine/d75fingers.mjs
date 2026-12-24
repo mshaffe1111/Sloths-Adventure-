@@ -1,0 +1,67 @@
+/**
+ * 7-5's gray hall PLAYED BY TWO REAL FINGERS on the page, in real time (DIRECT-63, toy 7-55): the left thumb leans, the right one flicks up to jump and taps to knock (touch), or presses the Jump and Punch buttons (pad). Every touch goes through the phone's own touch events.
+ *   node tools/engine/d75fingers.mjs <out dir> [--style screen,pad,default] [--only upright|sideways] [--setting normal|easy] [--late 0] (seconds a thumb may come late at a leap) [--lead 0.08]
+ * `default`: nothing chosen in the menu, as on a phone that is new. Exit 1 if a play does not get out. Prints the time, his falls, the friends at the end, and how fast the page ran beside the clock.
+ */
+import { spawn } from 'node:child_process'; import fs from 'node:fs'; import path from 'node:path'; import { createRequire } from 'node:module';
+const { chromium } = createRequire(import.meta.url)('playwright');
+const out = process.argv[2], arg = (k, d) => { const i = process.argv.indexOf(`--${k}`); return i > 0 ? process.argv[i + 1] : d; }, port = Number(process.env.PORT || 5276), set = arg('setting', 'normal');
+fs.mkdirSync(out, { recursive: true });
+const live = async () => { try { return (await fetch(`http://127.0.0.1:${port}/`)).ok; } catch { return false; } };
+const vite = (await live()) ? null : spawn('npx', ['vite', '--port', String(port), '--strictPort', '--host', '127.0.0.1'], { stdio: 'ignore', detached: true });
+for (let i = 0; i < 120 && !(await live()); i++) await new Promise((r) => setTimeout(r, 500));
+const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required'] }); let bad = 0;
+for (const style of arg('style', 'screen,pad,default').split(',')) for (const [name, width, height] of [['upright', 390, 844], ['sideways', 844, 390]].filter((q) => !arg('only', '') || q[0] === arg('only', ''))) {
+  const ctx = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1, isMobile: true, hasTouch: true }), page = await ctx.newPage(); page.on('pageerror', (e) => { bad++; console.log('page error', e.message.slice(0, 200)); });
+  await page.addInitScript(([d, s]) => { try { localStorage.setItem('sloth_difficulty', d); if (s !== 'default') localStorage.setItem('sloth_ctl_style', s); } catch { /* none */ } }, [set, style]);
+  await page.goto(`http://127.0.0.1:${port}/?lessons=off&layout=1`, { timeout: 200000 }); let ok = false;
+  for (let n = 0; n < 6 && !ok; n++) {
+    await page.waitForFunction(() => typeof window.__play === 'function', null, { timeout: 200000 }).catch(() => {}); await page.waitForTimeout(2500); await page.evaluate(() => window.__play('7-55', 1)).catch(() => {});
+    ok = await page.waitForFunction(() => typeof window.__engine === 'function' && window.__engine()?.currentStage?.config?.id === '7-55', null, { timeout: 40000 }).then(() => true, () => false);
+  }
+  if (!ok) { bad++; console.log(style, name, 'NOT BUILT'); await ctx.close(); continue; }
+  await page.waitForTimeout(1500);
+  // the two fingers. A touch end names the finger that is lifted; one event is sent after the other
+  const cdp = await ctx.newCDPSession(page), pts = new Map(), one = (id) => ({ id, x: pts.get(id)[0], y: pts.get(id)[1] }), all = () => [...pts.keys()].map(one); let line = Promise.resolve();
+  const send = (type, touchPoints) => { line = line.then(() => cdp.send('Input.dispatchTouchEvent', { type, touchPoints })).catch((e) => console.log('touch', String(e.message).slice(0, 90))); };
+  const down = (id, x, y) => { pts.set(id, [x, y]); send('touchStart', all()); }, move = (id, x, y) => { if (pts.has(id)) { pts.set(id, [x, y]); send('touchMove', all()); } }, up = (id) => { if (!pts.has(id)) return; const t = [one(id)]; pts.delete(id); send('touchEnd', t); };
+  const btn = async (l) => { const b = page.locator(`[aria-label="${l}"]`).first(); if (!(await b.count())) return null; const r = await b.boundingBox(); return r && [r.x + r.width / 2, r.y + r.height / 2]; };
+  const J = await btn('Jump'), P = await btn('Punch'), pads = !!J && !!P;
+  const L = [width * 0.25, height * 0.78], R = [width * 0.78, height * 0.72], late = Number(arg('late', '0')) * 1000, sleep = (ms) => new Promise((r) => setTimeout(r, ms)); let dir = 0;
+  const thumbs = {
+    lean: (d) => { if (d === dir) return; dir = d; if (!d) { up(1); return; } if (!pts.has(1)) down(1, ...L); move(1, L[0] + 24 * d, L[1]); move(1, L[0] + 52 * d, L[1]); },
+    jump: async () => { up(2); if (pads) { down(2, ...J); return; } down(2, ...R); for (const k of [30, 70, 110]) move(2, R[0], R[1] - k); },
+    lift: () => up(2),
+    knock: async () => { up(2); down(2, ...(pads ? P : R)); await sleep(50); up(2); },
+  };
+  const said = []; let end = null; const over = new Promise((r) => { end = r; });
+  await page.exposeFunction('__thumb', (what, d) => { if (what === 'end') end(d); else if (what === 'say') said.push(d); else void thumbs[what]?.(d); });
+  const t0 = Date.now();
+  await page.evaluate(async ([s, slow, lead, until, logs]) => {
+    const { pilot } = await import('/tools/engine/d75pilot.mjs'), { MARKS_75 } = await import('/src/game/direct/hall75Harness.ts');
+    const e = window.__engine(), p = e.player, k = e.pieces.find((q) => q.kind === 'sentry'), M = MARKS_75[s], go = pilot(M, { looks: 4, sloppy: slow / 1000 }), F = { d: 0, held: false, t: 0, falls: [], jumps: 0, hp: p.hp, done: false, log: [] }; window.__f = F; window.__marks = M;
+    const priced = e.pricedFall?.bind(e); if (priced) e.pricedFall = (...a) => { F.log.push('  FALLS'); F.falls.push(`${F.t.toFixed(0)}s x${Math.round(p.x)}`); return priced(...a); };
+    const was = e.update.bind(e);
+    e.update = (dt) => {
+      const j0 = p.vy, m0 = k.log.length; was(dt); if (F.done) return; F.t += dt; F.src = e.input.source; const say = (what) => logs && F.log.push(`${F.t.toFixed(2)} ${what} x${Math.round(p.x)} up${Math.round(1000 - p.y)} vx${Math.round(p.vx)}`);
+      if (p.vy < j0 - 150) say('  HE JUMPS'); for (const q of k.log.slice(m0)) say(`  ${q.what}#${q.who}`);
+      const w = { x: p.x + p.vx * lead, y: p.y, vy: p.vy + (p.grounded ? 0 : 1400 * lead), g: p.grounded && !(F.wait > 0), heavy: !!k.halls?.length || !!k.hall, doors: k.halls ?? (k.hall ? [k.hall] : []), men: k.men.men.map((m) => ({ x: m.x, id: m.row.id, dust: m.row.dust, comes: !!m.row.comes, phase: m.phase, moss: m.moss, given: m.given })) };
+      // (a flick takes about a tenth of a second to reach him: he aims so far ahead, and does not flick twice for one jump)
+      F.wait = p.grounded ? (F.wait ?? 0) - 1 : 0; const pad = go(w), d = pad.right ? 1 : pad.left ? -1 : 0;
+      if (d !== F.d) { F.d = d; say(`lean ${d}`); void window.__thumb('lean', d); }
+      if (pad.press) { if (p.grounded) F.wait = 5; F.held = true; F.jumps++; say('flick'); void window.__thumb('jump'); } else if (F.held && !pad.jump) { F.held = false; void window.__thumb('lift'); }
+      if (pad.punch) { say('knock'); void window.__thumb('knock'); }
+      const out = p.x > M.exit.x - 60 && p.y < 760, lost = p.hp <= 0 || e.stageDone === 'lost';
+      if (out || lost || F.t > until) { F.done = true; void window.__thumb('lean', 0); void window.__thumb('lift'); void window.__thumb('end', { out, t: F.t, x: Math.round(p.x), up: Math.round(1000 - p.y), hp: p.hp, falls: F.falls, jumps: F.jumps, src: F.src, bye: k.log.some((q) => q.what === 'goodbye'), thanked: k.log.filter((q) => q.what === 'thanked').length, phases: k.men.men.map((m) => m.phase) }); }
+    };
+  }, [set, late, Number(arg('lead', '0.08')), Number(arg('until', '300')), process.argv.includes('--log')]);
+  // stills by the clock, every 6 s
+  let n = 0; const eye = setInterval(() => { void page.screenshot({ path: path.join(out, `${style}-${name}-${String(n++).padStart(2, '0')}.jpg`), type: 'jpeg', quality: 80 }).catch(() => {}); }, 6000);
+  const r = await Promise.race([over, sleep(420000).then(() => null)]); clearInterval(eye); const real = (Date.now() - t0) / 1000;
+  const q = r ?? await page.evaluate(() => { const e = window.__engine(); return { stuck: true, t: window.__f.t, x: Math.round(e.player.x), up: Math.round(1000 - e.player.y), hp: e.player.hp, falls: window.__f.falls, src: window.__f.src }; });
+  if (!q.out || !q.bye) bad++;
+  console.log(`${style} (${pads ? 'Jump button on the glass' : 'no buttons, flicks'}, engine reads "${q.src}") ${name} ${set}: ${q.out ? 'OUT' : 'NOT OUT at x ' + q.x + ' up ' + q.up} ${q.t.toFixed(1)} s of play in ${real.toFixed(1)} s, hearts ${q.hp}, falls ${q.falls.length} ${q.falls.join(', ')}, jumps ${q.jumps}, goodbye ${q.bye ? 'yes' : 'NO'}, ${(q.phases ?? []).join(' ')}`);
+  if (process.argv.includes('--log')) console.log((await page.evaluate(() => window.__f.log)).join('\n'));
+  await line; await ctx.close();
+}
+await browser.close(); if (vite) { try { process.kill(-vite.pid); } catch { /* gone */ } } process.exit(bad ? 1 : 0);
