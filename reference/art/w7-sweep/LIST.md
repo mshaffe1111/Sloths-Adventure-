@@ -24,3 +24,8 @@ Still gray on this tree. ENG-W6MUD's paint (0cecfc041) went back with five point
 
 ## Not judged
 The sloth statues in the ground and in 7-2's halls: they wait for Matt's answer.
+
+## Where each stands (3:57 PM)
+
+1 cured by ENG-LIGHT's lean on the ten levels (measured on 7-7: red over blue 19 sideways, 20 upright); the toys 7-51 to 7-59 do not get it. 2, 6 (7-8), 8: ENG-W6LEAF, 3bc52e313. 3, 4, 5: fbe2e4008, in the game. 6 (7-2), 9: 19ff5bc35, with 7-10's walls, 7-4's chute, light and
+spy-holes (SCOUT-W6's half), w7-far's ruled edge and the Golem's ending card. 7: handed to DIRECT-52, who has the cure (a piece of its own at the wall's foot, d9b99917d).

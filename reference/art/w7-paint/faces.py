@@ -108,8 +108,10 @@ def stone(k):
         if k == 1: hang(o, [(-6, 0), (8, 0)], 61, .3, .6, 1.5)
     @part(f'hole{k}', -50, -14, 100, 62)
     def _(o):
-        m = o.mask(SHAPE[k], .5); paint(o, np.clip(cv2.GaussianBlur(nd.shift(m, (1.9 * S, .9 * S), order=1), (0, 0), .5 * S), 0, 1), (160, 152, 132), .6); paint(o, np.clip(cv2.GaussianBlur(m, (0, 0), 1.2 * S) * 1.7, 0, 1), (22, 19, 19), .8)
-        o.over(lerp(np.array((11, 10, 11.)), np.array((58, 52, 47.)), smooth(4, 40, o.gy + o.noise(9) * 3 + (o.gx * .12))[..., None]) * (.6 + .4 * skin(o, 7)), m)
+        # (a hole in a thick wall: a ring of the wall's stone chipped by all its goings, the wall's own thickness lit on its sill and far side, and back in the dark the brow of who sleeps in there)
+        m = o.mask(SHAPE[k], .5); rim = np.clip(cv2.GaussianBlur(m, (0, 0), 1.6 * S) * 2.4, 0, 1); paint(o, np.clip(cv2.GaussianBlur(rim, (0, 0), .7 * S) * 1.5, 0, 1), (20, 21, 20), .75); carve(o, rim * (1 - m), dome(o, rim, 3, 4, .8), (104, 103, 94), 87 + k, planes=.6, line=.8, grain=1.2, edge=1.6, soft=.6)
+        back = m * np.clip(nd.shift(m, (-6 * S, -3.4 * S), order=1), 0, 1); o.over(lerp(np.array((52, 50, 46.)), np.array((142, 136, 120.)), smooth(16, 33, o.gy + o.noise(7) * 2)[..., None]) * (.8 + .2 * skin(o, 7)), m); paint(o, np.clip(cv2.GaussianBlur(back, (0, 0), .5 * S) * 1.5, 0, 1) * m, (9, 9, 10), .96)
+        him = back * smooth(7, 10, o.gy - .005 * o.gx ** 2) * smooth(37, 31, np.abs(o.gx + 1.6)); o.over(lerp(np.array((58, 56, 52.)), np.array((26, 25, 25.)), smooth(8, 26, o.gy + o.noise(8) * 3)[..., None]) * (.7 + .3 * skin(o, 9 + k)), cv2.GaussianBlur(him, (0, 0), .5 * S)); paint(o, him * smooth(3.2, .6, np.abs(o.gy - .005 * o.gx ** 2 - 10)), (92, 90, 80), .55)
         if k == 0: hang(o, [(-42, 8), (-39, 2), (-30, -2), (-11, -1)], 33, .5, .7, 2)
 for k in range(4): stone(k)
 def small(k):

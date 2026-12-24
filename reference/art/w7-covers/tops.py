@@ -38,3 +38,21 @@ sign(a, [(108, 282), (118, 270), (200, 268), (214, 282), (232, 370), (250, 450),
 sign(a, [(640, 92), (656, 84), (752, 82), (764, 96), (758, 160), (738, 236), (716, 250), (706, 290), (652, 338), (622, 306), (614, 284), (616, 232), (628, 160)], (690, 168), 46, -.18, (6, 10, 14))
 sign(a, [(806, 112), (826, 108), (858, 130), (850, 200), (862, 214), (846, 250), (812, 228), (796, 236), (794, 200)], (828, 168), 1, 0, (40, 44, 34))
 save('w7dusk-far', mode, a)
+# ---- the stone panel in the great tree (w7-far, and w7blue and w7long out of it): its right side was one ruled line from top to foot (SCOUT-W6's sweep): the old stones it is set in stand out of it there too, as on its left
+mode, a = load('w7-far'); K = 4; h, w = a.shape[:2]; X0, Y0, X1, Y1 = 900, 130, 1020, 700; big = np.zeros(((Y1 - Y0) * K, (X1 - X0) * K, 4), np.float32); r = np.random.default_rng(17); P = lambda q: ((np.array(q, float) - (X0, Y0)) * K).astype(np.int32)
+def round_(q, n=5):
+    q = np.array(q, float); out = []
+    for i in range(len(q)): p, c, e = q[i - 1], q[i], q[(i + 1) % len(q)]; f = min(.38, 7 / max(1, np.hypot(*(p - c)))), min(.38, 7 / max(1, np.hypot(*(e - c)))); s, t = c + (p - c) * f[0], c + (e - c) * f[1]; u = np.linspace(0, 1, n)[:, None]; out += list(s * (1 - u) ** 2 + 2 * c * u * (1 - u) + t * u ** 2)
+    return np.array(out)
+def fill(q, c, line=3.2):
+    global big; q = P(round_(q)); m = np.zeros(big.shape[:2], np.uint8); cv2.fillPoly(m, [q], 255, cv2.LINE_AA); o = np.zeros_like(m); cv2.polylines(o, [q], True, 255, int(line * K), cv2.LINE_AA); m = m[..., None] / 255.; o = o[..., None] / 255.
+    ys = np.linspace(0, 1, 9); box = q[:, 1].min() / K, q[:, 1].max() / K; yy = (np.mgrid[0:big.shape[0], 0:big.shape[1]][0] / K - box[0]) / max(1, box[1] - box[0]); xx = np.mgrid[0:big.shape[0], 0:big.shape[1]][1] / K; tone = np.where((yy < .2 + .05 * np.sin(xx / 5))[..., None], 1.22, np.where((yy > .74 + .06 * np.sin(xx / 7 + 1))[..., None], .8, 1.)); big[..., :3] = big[..., :3] * (1 - m) + np.array(c, float) * tone * m; big[..., 3:] = np.maximum(big[..., 3:], m); big[..., :3] = big[..., :3] * (1 - o) + np.array((17, 20, 21)) * o; big[..., 3:] = np.maximum(big[..., 3:], o)
+ys = [206, 262, 300, 362, 398, 462, 503, 566]; outs = [968, 980, 966, 984, 971, 988, 974]
+for i, (y0, y1) in enumerate(zip(ys, ys[1:])): j = lambda q=3: r.uniform(-q, q); fill([(938 + j(5), y0 + j(2)), (outs[i] - 3 + j(), y0 + 2 + j(2)), (outs[i] + j(2), (y0 + y1) / 2), (outs[i] - 4 + j(), y1 - 1 + j(2)), (936 + j(5), y1 + j(2))], np.array((63, 71, 73)) * r.uniform(.84, 1.1))
+fill([(944, 570), (978, 571), (984, 590), (979, 632), (942, 634)], (60, 66, 70))
+for q in ([(958, 226), (963, 240), (959, 250)], [(966, 378), (972, 388)], [(964, 480), (957, 494), (962, 502)], [(961, 590), (967, 604), (960, 616)]): o = np.zeros(big.shape[:2], np.uint8); cv2.polylines(o, [P(q)], False, 255, int(1.8 * K), cv2.LINE_AA); o = o[..., None] / 255.; big[..., :3] = big[..., :3] * (1 - o) + np.array((17, 20, 21)) * o
+# (and a root of the tree down over them)
+q = np.array([(948, 150), (962, 200), (957, 262), (972, 330), (962, 396), (975, 452), (968, 520), (978, 560)], float); t = np.linspace(0, len(q) - 1, 200); c = nd.gaussian_filter1d(np.stack([np.interp(t, range(len(q)), q[:, i]) for i in (0, 1)], 1), 8, axis=0, mode='nearest'); wd = np.linspace(9, 1.4, 200)
+for extra, col, dx in ((3.2, (15, 18, 18), 0), (0, (40, 46, 40), 0), (-3.4, (58, 66, 54), -1.2)):
+    o = np.zeros(big.shape[:2], np.uint8); [cv2.circle(o, tuple(int(v) for v in P((x + dx, y))), max(1, int((ww + extra) * K / 2)), 255, -1, cv2.LINE_AA) for (x, y), ww in zip(c, wd) if ww + extra > .6]; o = o[..., None] / 255.; big[..., :3] = big[..., :3] * (1 - o) + np.array(col) * o; big[..., 3:] = np.maximum(big[..., 3:], o)
+s = cv2.resize(np.dstack([big[..., :3] * big[..., 3:], big[..., 3]]), (X1 - X0, Y1 - Y0), interpolation=cv2.INTER_AREA); m = s[..., 3:]; a[Y0:Y1, X0:X1, :3] = a[Y0:Y1, X0:X1, :3] * (1 - m) + s[..., :3]; save('w7-far', mode, a)
