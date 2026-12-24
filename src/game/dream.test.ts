@@ -113,7 +113,7 @@ test('no pit: from the twig under the wrong flower, the tapir far off, he hops b
   t.sim.stand(4060, twig[1]);
   up(1685, 3972);
   up(ledge[1], 3890);
-  assert.ok(!toy('road', 'easy').h.row.awake.some((q) => q[0] === 4030 || q[0] === 6465));
+  assert.ok(!toy('road', 'easy').h.row.awake.some((q) => q[0] === 3934 || q[0] === 4030 || q[0] === 6465));
 });
 test('let go over nothing: he falls, and hangs on that flower again as he came to it, and a flick takes him off it', () => {
   const t = toy('road'), q = t.h.row.blooms[1];
