@@ -551,10 +551,11 @@ test('a row or an arc of flowers is one species', () => {
   assert.ok(mixed / pairs < 0.03, `${mixed} of ${pairs} neighbours in a row differ in species`);
 });
 
-test('every kind of animal the game defines turns up in the stages (the frog too: the Naturalist badge needs it)', () => {
+// (every animal with a card in the journal, and its world: journalMet.test.ts)
+test('the animals of the stages turn up in them', () => {
   const seen = new Set<string>();
   for (const l of horizontal) for (const e of stage(l, null).enemies) seen.add(e.type);
-  for (const t of ['ocelot', 'jaguar', 'boa', 'caiman', 'tayra', 'snake', 'eagle', 'harpy', 'frog']) assert.ok(seen.has(t), `${t} never spawns`);
+  for (const t of ['ocelot', 'jaguar', 'boa', 'caiman', 'tayra', 'snake', 'eagle', 'harpy']) assert.ok(seen.has(t), `${t} never spawns`);
 });
 
 // ---- the generator itself --------------------------------------------------------------------------------------------------------------

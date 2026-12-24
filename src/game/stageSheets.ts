@@ -169,7 +169,7 @@ export function genFoes(world: number): string[] {
 }
 
 /** the minions a world's boss calls into its lair mid-fight (bossDefs.ts spawnMinion / dropMinion) */
-const BOSS_MINIONS: Record<number, readonly string[]> = { 1: ['goldsnake'], 5: ['spider'], 6: ['tayra'], 10: ['ocelot'] };
+export const BOSS_MINIONS: Record<number, readonly string[]> = { 1: ['goldsnake'], 5: ['spider'], 6: ['tayra'], 10: ['ocelot'] };
 
 /** the gen2 stages that hold puzzle rooms (6-3, 6-6 and 6-7's rooms; 8-1,
  *  8-2 and 8-5's) */
