@@ -1,0 +1,13 @@
+upright m2 5-2 x1: middle 20.7 p95 30.1 worst 88.7 | over 60: x2152 81.1; x4831 60.3; x14578 67.8; x15015 88.7
+upright 5-2: pictures unpacked on the main thread inside a frame: 11, 233 ms in all; off it or between frames: 2
+   f28 x 831 frame 33.1 ms: 13.9 ms 1024x452 | plants-atlas.webp 1024x452, never drawn before in the walk
+   f39 x 936 frame 31.4 ms: 14.4 ms 1024x485 | flowers-atlas.webp 1024x485, never drawn before in the walk
+   f167 x 2152 frame 81.1 ms: 59.4 ms 2048x1782 | props-atlas.webp 2048x1782, never drawn before in the walk
+   f198 x 2446 frame 40.3 ms: 23.1 ms 2048x498 | no picture came back in it
+   f425 x 4603 frame 40.3 ms: 19.5 ms 1024x1003 | no picture came back in it
+   f687 x 7092 frame 27.4 ms: 6.6 ms 1024x269 | no picture came back in it
+   f708 x 7291 frame 30.6 ms: 2.8 ms 448x196 | w5-tabletop.webp 448x196, never drawn before in the walk
+   f1475 x 14578 frame 67.8 ms: 21.9 ms 1856x840 | no picture came back in it
+   f1521 x 15015 frame 88.7 ms: 62.5 ms 2048x1782 | no picture came back in it
+   f2013 x 19689 frame 35.7 ms: 5.4 ms 633x399 | dry-bough.webp 633x399, never drawn before in the walk
+   f2085 x 20373 frame 30.6 ms: 3.6 ms 1024x146 | w4-grit.webp 1024x146, never drawn before in the walk

@@ -1,3 +1,4 @@
+import './headlessDom.ts'; // (first: without a page the level list hands out stages nobody plays)
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { BONUS_FIND, FINDS, FIND_BY_ID, FIND_STAGE, FIND_STAGE_IN, allFound, findForStage, findStage, parseFinds, stageFinds, withFind, type FindKind } from './finds.ts';
@@ -30,7 +31,8 @@ test('finds never share a stage with a boss or the Thorn Gate', () => {
   for (const [w, kinds] of Object.entries(FIND_STAGE_IN)) {
     const at = Object.keys(FIND_STAGE).map((k) => findStage(Number(w), k as FindKind));
     assert.equal(new Set(at).size, at.length, `world ${w}: a different stage for each kind`);
-    for (const m of Object.values(kinds)) assert.ok(m! >= 1 && m! <= 9 && m !== 7, `world ${w}: not the boss or the Thorn Gate`);
+    // (the Thorn Gate is World 7's stage 7 and no other world's: World 5's note is on 5-7, the lead's ruling 12-22)
+    for (const m of Object.values(kinds)) assert.ok(m! >= 1 && m! <= 9 && !(Number(w) === 7 && m === 7), `world ${w}: not the boss or the Thorn Gate`);
   }
 });
 

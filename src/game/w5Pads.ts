@@ -17,6 +17,7 @@ import { PHYS, SWING, TIMED } from './physics.ts';
 import type { HumCue } from './humMusic.ts';
 import type { LessonPlace } from './dotGuide.ts';
 import type { Platform, PlayerState as Player, Vine } from './types.ts';
+import { inSight, onHisLevel } from './w5Sight.ts';
 
 // ───────────────────────────── the leaf pads ─────────────────────────────
 
@@ -71,7 +72,7 @@ export const PADS = {
 export interface PadAt { x: number; y: number; n?: number; with?: true }
 /** a row: the pads in the order he WALKS them. `echo`: another group's tune the other way round (same pads, same notes, the far one opens
  *  first). `ring`: shut and silent until its silk line is pulled, then so many rounds (1), then asleep again */
-export interface PadRow { id: string; at: PadAt[]; echo?: string; ring?: { line: string; rounds?: number } }
+export interface PadRow { id: string; at: PadAt[]; echo?: string; ring?: { line: string; rounds?: number }; /** its round starts as he comes this near its first pad (px, 160 to PADS.near; default PADS.near): near enough that the first leaf opens as he reaches the lip, and he may go at once (5-8, the lead 12-22: never 15 s of standing) */ wake?: number }
 
 /** a group as laid: every note filled in, the beat each pad opens on, the way across, its lips, and its platforms' ids */
 export interface PadGroup {
@@ -82,6 +83,8 @@ export interface PadGroup {
   from: PadEnd;
   to: PadEnd;
   ring?: { line: string; rounds: number };
+  /** PadRow.wake */
+  wake?: number;
 }
 export type PadEnd = { by: 'bark'; x: number; y: number } | { by: 'liana'; x: number; y: number };
 /** a liana's swing there and back (s): physics.ts TIMED.period on Normal and Easy (setTimedSwing), kept here by setting: a group's times never
@@ -310,8 +313,9 @@ export function layPads(rows: readonly PadRow[], plats: ReadonlyArray<readonly P
     const to = endOf(r.at[n - 1], dir, w.platforms, w.vines, own);
     if (!from) return bad(`nothing to come from: no hard bark within ${PADS.lip} px before its first pad, and no liana`);
     if (!to) return bad(`nothing to go to: no hard bark within ${PADS.lip} px after its last pad, and no liana`);
+    if (r.wake !== undefined && !(r.wake >= 160 && r.wake <= PADS.near)) bad(`it wakes at ${r.wake} px (160 to ${PADS.near})`);
     const g: PadGroup = {
-      id: r.id, dir, from, to,
+      id: r.id, dir, from, to, ...(r.wake !== undefined ? { wake: r.wake } : {}),
       pads: r.at.map((a, k) => ({ x: a.x, y: a.y, n: notes[k]!, beat: src ? b - beats[k] : beats[k], plat: plats[i][k].id })),
       ...(r.ring ? { ring: { line: r.ring.line, rounds: r.ring.rounds ?? 1 } } : {}),
     };
@@ -696,7 +700,7 @@ export class W5Pads {
     this.silk.forEach((r, i) => {
       const s = this.silkSt[i], v = this.vines[i];
       const mine = !!p.isVineSwinging && p.swingVineId === v.id;
-      if (r.id === undefined && Math.abs(r.x - p.x) < 520 && r.x > p.x - 40 && Math.abs(r.bottom - p.y) < 300) h.tip('tip:' + this.words.silkline, this.words.silkline, 4, undefined, { x0: r.x, x1: r.x, y: r.bottom });
+      if (r.id === undefined && inSight(p, r.x, r.bottom, 520, true)) h.tip('tip:' + this.words.silkline, this.words.silkline, 4, undefined, { x0: r.x, x1: r.x, y: r.bottom });
       const was = silkStretch(s, !!h.easy);
       if (mine) {
         if (s.phase !== 'held') {
@@ -722,14 +726,14 @@ export class W5Pads {
     this.groups.forEach((g, i) => {
       const s = this.st[i], T = this.times[i], a = g.pads[0], z = g.pads[g.pads.length - 1];
       const dx = Math.max(0, Math.min(a.x, z.x) - p.x, p.x - Math.max(a.x, z.x)), dy = Math.abs(p.y - a.y);
-      const r = stepPads(g, T, s, { near: dx < PADS.near && dy < 420, far: dx > PADS.far, rung: !!g.ring && rung.has(g.ring.line) }, dt);
+      const r = stepPads(g, T, s, { near: dx < (g.wake ?? PADS.near) && dy < 420, far: dx > PADS.far, rung: !!g.ring && rung.has(g.ring.line) }, dt);
       s.landed = Math.min(9, s.landed + dt);
       s.rang.forEach((v, k) => { s.rang[k] = Math.min(9, v + dt); });
       for (const k of r.opened) {
         s.rang[k] = 0;
         if (dx < 900) this.note(h.t, 'band', g.pads[k].n);
       }
-      if (!g.ring && dx < 520 && (a.x - p.x) * g.dir > -40) h.tip('tip:' + this.words.pads, this.words.pads, 4, undefined, { x0: Math.min(a.x, z.x), x1: Math.max(a.x, z.x), y: a.y });
+      if (!g.ring && dx < 520 && (a.x - p.x) * g.dir > -40 && onHisLevel(p.y, g.from.y)) h.tip('tip:' + this.words.pads, this.words.pads, 4, undefined, { x0: Math.min(a.x, z.x), x1: Math.max(a.x, z.x), y: a.y });
       if (r.played && dx < 420 && s.trod < 0 && down) { s.heard = true; h.moment?.(`pads:${g.id}:heard`); }
       // (he plays it himself: a leaf plucks its note again as he lands on it; across, the web hums the tune back, quick)
       if (s.sang >= 0 && (s.sang += dt) > 3) s.sang = -1;

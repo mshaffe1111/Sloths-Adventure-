@@ -216,7 +216,7 @@ export const FRAME = {
   runBack: 0.28,
   /**
    * but the view ahead of his middle never drops under these (px of world), at a full run and standing: a snake ahead is on screen 0.8 s
-   * before it bites (cameraLead.test.ts) and a World 5 spider ahead crouches in full view in time (w5SpiderView.test.ts). On the
+   * before it bites (cameraLead.test.ts). On the
    * narrowest phones (a 320 x 782 view is only 368 px of world) the margin behind gives way first. (Standing, a little less: the run
    * lead adds the rest as he sets off, and a stop lets the view settle back only the difference, slowly)
    */

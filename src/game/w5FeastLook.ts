@@ -74,11 +74,17 @@ export function farShown(row: FeastPlay['row'], v: FeastView): Array<{ n: FeastF
   return out;
 }
 const SMALL: readonly FeastFrame[] = ['farPlate', 'farCup', 'farCakes', 'farCup', 'farTeapot', 'farPlate', 'farSpoon', 'farCakes'];
+/** where the far table's lengths lie across this view (each one's left end, world px): one unbroken table, whatever stands on it (farSky.test.ts) */
+export function farTables(v: Pick<FeastView, 'x0' | 'x1'>): number[] {
+  const tw = FEAST_FRAMES.farTable[0], cx = (v.x0 + v.x1) / 2, o = cx - cx * FAR.par, out: number[] = [];
+  for (let i = Math.floor((v.x0 - o) / tw); o + i * tw < v.x1; i++) out.push(o + i * tw);
+  return out;
+}
 export function drawFeastFar(ctx: CanvasRenderingContext2D, f: FeastPlay, v: FeastView): void { enlarging(ctx, () => layFar(ctx, f, v)); }
 function layFar(ctx: CanvasRenderingContext2D, f: FeastPlay, v: FeastView): void {
   if (!f.row.far.length) return;
-  const [tw, th] = FEAST_FRAMES.farTable, cx = (v.x0 + v.x1) / 2, top = v.y0 + (v.y1 - v.y0) * FAR.line, o = cx - cx * FAR.par;
-  for (let i = Math.floor((v.x0 - o) / tw); o + i * tw < v.x1; i++) drawFeast(ctx, 'farTable', o + i * tw, top, tw, th);
+  const [tw, th] = FEAST_FRAMES.farTable, top = v.y0 + (v.y1 - v.y0) * FAR.line;
+  for (const x of farTables(v)) drawFeast(ctx, 'farTable', x, top, tw, th);
   for (const { n, x, y0, w, h, flip } of farShown(f.row, v)) drawFeast(ctx, n, x - w / 2, y0, w, h, { flip });
 }
 

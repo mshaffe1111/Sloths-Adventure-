@@ -15,7 +15,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { RealPlay } from './realPlay.ts';
-import { w5Orchids } from './w5FindHarness.ts';
+import { stepToy } from './w5FindHarness.ts';
 import { G } from './protoStage.ts';
 import { HERO_KEEP, keepHeroX } from './cameraFollow.ts';
 import { TouchGestures, type GestureEnv, type GestureSink } from './touchGestures.ts';
@@ -23,7 +23,6 @@ import { BUBBLE_TAG_H, fallbackSafeArea, placeBubble, type Rect } from './dotGui
 import { SEAMSTRESS } from './w5Kit.ts';
 import { SEAM_STILL, seamTop } from './w5Creatures.ts';
 import { SEAMSTRESS_FRAMES } from './seamstressAtlasData.ts';
-import { W5_LESSON_ORCHID } from './w5Stages.ts';
 import { MEECA_CARD, MEECA_SAY } from './meecaLines.ts';
 import { LEVEL_54 } from './direct/level54.ts';
 import type { Platform } from './types.ts';
@@ -91,59 +90,6 @@ test('5-4 upright (320 x 782): pumping a long liana and letting go at any moment
   }
   assert.deepEqual(bad, []);
   assert.ok(worst >= HERO_KEEP - 1, `he came ${Math.round(worst)} px from the edge of the view`);
-});
-
-// ───────────────────────────── 2. 5-3's orchids ─────────────────────────────
-
-const lessonOf = (sim: RealPlay) => (sim.e as Engine).proto.w5.orchids.find((o: { lesson?: boolean }) => o.lesson);
-
-// (5-7 and 5-9 hold the closing orchids since the direct 5-3, 12-22: found by property, w5FindHarness.ts w5Orchids)
-test('a closing orchid over the ground: a plain hop up from the ground lands on it, with its cup\'s petals, whenever it is open', () => {
-  for (const q of w5Orchids(4)) {
-    for (const s of [0.2, q.o.open / 2, q.o.open]) {
-      const sim = new RealPlay(q.id, q.seed);
-      upright(sim);
-      const o = (sim.e as Engine).proto.w5.orchids[q.k];
-      const at = `${q.id} layout ${q.seed}`;
-      assert.ok(q.ground - o.y <= 96, `${at}: the orchid ${q.ground - o.y} px up`);
-      sim.stand(o.x - o.w / 2 - 90, q.ground);
-      sim.t = o.period * 20 + ((((s - 0.5 - o.offset) % o.period) + o.period) % o.period);
-      let on = false;
-      for (let i = 0; i < 60 && !on; i++) {
-        sim.frame({ right: i < 14, press: i === 3, jump: i >= 3 && i < 10 });
-        on = i > 5 && sim.p.grounded && Math.abs(sim.p.y - o.y) < 2;
-      }
-      const cup = sim.collectibles.filter((c) => o.petalIds.includes(c.id));
-      assert.ok(on, `${at}: setting off ${s} s into its beat, he did not land on it (y ${Math.round(sim.p.y)})`);
-      assert.ok(cup.every((c) => c.collected), `${at}: setting off ${s} s into its beat, its cup not picked`);
-    }
-  }
-});
-
-test('by a closing orchid: standing still on the ground before it and under it, no silk creeps up him', () => {
-  for (const q of w5Orchids(2)) {
-    const sim = new RealPlay(q.id, q.seed);
-    for (const dx of [-120, 0]) {
-      sim.stand(q.o.x + dx, q.ground);
-      // (he has moved this run: standing at the start never counts)
-      sim.frame({ right: true });
-      for (let i = 0; i < 30 * 12; i++) sim.frame();
-      assert.equal((sim.e as Engine).w5.silk, 0, `${q.id} layout ${q.seed}: ${dx} px from it, the silk crept`);
-    }
-  }
-});
-
-test("an open orchid's cup gives up its petals to a hop that lands anywhere in it, even at the bloom's far end", () => {
-  for (const q of w5Orchids(3)) {
-    const sim = new RealPlay(q.id, q.seed);
-    const o = (sim.e as Engine).proto.w5.orchids[q.k];
-    sim.t = o.period * 20 + ((((0.2 - o.offset) % o.period) + o.period) % o.period);
-    // (coming down onto its last few px, well past the 34 px the engine picks up within)
-    sim.fly(o.x + o.w / 2 - 8, o.y - 60, 0, 200, 1);
-    for (let i = 0; i < 12; i++) sim.frame();
-    assert.ok(Math.abs(sim.p.y - o.y) < 2, `${q.id} layout ${q.seed}: he landed on it`);
-    assert.ok(sim.collectibles.filter((c) => o.petalIds.includes(c.id)).every((c) => c.collected), `${q.id} layout ${q.seed}: the whole cup picked`);
-  }
 });
 
 // ───────────────────────────── 3. one-step ledges, steering and flicking ─────────────────────────────
@@ -240,12 +186,12 @@ function stepsOf(sim: RealPlay): Array<{ q: Platform; floor: number }> {
   return out;
 }
 
-for (const id of ['5-5']) {
-  test(`${id} in the real engine: walking into every one-step face and flicking with the steer still held lands on it, at any lean`, () => {
+{
+  test('in the real engine: walking into every one-step face (the step toy: 40 to 95 px, 260 px across) and flicking with the steer still held lands on it, at any lean', () => {
     const bad: string[] = [];
     let n = 0;
-    for (const seed of [1, 38]) {
-      const sim = new RealPlay(id, seed);
+    for (const seed of [1, 2]) {
+      const { sim } = stepToy(seed === 1 ? [40, 50, 60, 64, 70] : [76, 80, 84, 88, 95], 260);
       (sim.input as unknown as { source: string }).source = 'gesture';
       for (const { q, floor } of stepsOf(sim)) {
         for (const lean of [-1, 0, 1] as const) {
@@ -268,7 +214,7 @@ for (const id of ['5-5']) {
         }
       }
     }
-    assert.ok(n > 100, `${n} tries`);
+    assert.ok(n >= 60, `${n} tries`);
     assert.deepEqual(bad, []);
   });
 }
@@ -307,12 +253,9 @@ test('the Seamstress reads as a figure: a head over Pokey, knitting standing up 
   assert.notEqual(SEAM_STILL.idle, 'idle', 'the web-disc still reads as a chair');
   assert.ok(SEAMSTRESS_FRAMES[SEAM_STILL.idle] && SEAMSTRESS_FRAMES[SEAM_STILL.tell] && SEAMSTRESS_FRAMES[SEAM_STILL.attack]);
   assert.ok(seamTop('tell') > SEAMSTRESS.h * 1.15, 'her tell stands taller');
-  // Dot's line about her rings her
-  // (the Seamstress who throws her rings is 5-7's: the new 5-4's only sits and knits, scenery, figures.ts)
-  const sim = new RealPlay('5-7', 1);
-  const w5 = (sim.e as Engine).w5;
-  const sm = (sim.e as Engine).proto.w5.seamstresses[0];
-  assert.ok(w5.guideThings.some((g: { kind: string; x: number }) => g.kind === 'seamstress' && g.x === sm.x));
+  // (the rings she threw, and Dot's line about her, went with her row, 12-23: she sits and knits in 5-4's scene, figures.ts)
+  const her = ((new RealPlay('5-4', 1).e as Engine).proto.w5.figures as Array<{ name: string; size: number }>).filter((f) => f.name === 'seamstress');
+  assert.ok(her.length > 0 && her.every((f) => f.size >= SEAMSTRESS.h), 'laid at her own height or more');
 });
 
 // ───────────────────────────── 7. 5-M's words in the page ─────────────────────────────

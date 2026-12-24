@@ -28,6 +28,8 @@ import { drawMonarchBack, drawMonarchFront, drawMonarchWorld } from './lairMonar
 import { drawMonarchObjects } from './lairMonarchObjects.ts';
 import { drawWarcampBack, drawWarcampFront, drawWarcampWorld } from './lairWarcamp.ts';
 import { drawWarcampObjects } from './lairWarcampObjects.ts';
+import { breath, glowLine, unitLine, vignette } from './lairKit.ts';
+import { fillAlong, fillAt, keptGradient } from './artKit.ts';
 import type { Platform, TreeStructure, Vine } from './types.ts';
 
 export type LairKind = 'drake' | 'venom' | 'croc' | 'prowler' | 'sovereign' | 'queen' | 'reaver' | 'golem' | 'monarch' | 'warcamp';
@@ -95,6 +97,11 @@ function rand(i: number): number {
   return s - Math.floor(s);
 }
 
+/** the volcano lair's kept gradients (PERFORMANCE-RULES §2.3): made once, laid by the view, a glow's breathing in the steps of `breath` */
+const VOLCANO = {};
+const CRATER = {};
+const EGG = {};
+
 /** 1. over the world backdrop: it is darkened and re-lit so the fight happens in front of the creature's own volcano */
 export function drawLairBack(ctx: CanvasRenderingContext2D, kind: LairKind, v: LairView, a: LairArena, time: number, bossX: number, phase = 1) {
   if (kind === 'prowler') return drawProwlerBack(ctx, v, a, time, bossX, phase);
@@ -118,17 +125,14 @@ export function drawLairBack(ctx: CanvasRenderingContext2D, kind: LairKind, v: L
   const baseY = a.floor - v.y + 20;
   const h = Math.max(420, v.vh * 0.95);
   const wBase = Math.max(900, v.vw * 1.25);
-  const body = ctx.createLinearGradient(0, baseY - h, 0, baseY);
-  body.addColorStop(0, '#1a0a06');
-  body.addColorStop(1, '#0b0403');
-  ctx.fillStyle = body;
+  const body = keptGradient(VOLCANO, 0, () => unitLine(ctx, [[0, '#1a0a06'], [1, '#0b0403']]));
   ctx.beginPath();
   ctx.moveTo(cx - wBase / 2, baseY);
   ctx.lineTo(cx - wBase * 0.07, baseY - h);
   ctx.lineTo(cx + wBase * 0.07, baseY - h);
   ctx.lineTo(cx + wBase / 2, baseY);
   ctx.closePath();
-  ctx.fill();
+  fillAlong(ctx, body, 0, baseY - h, 0, baseY);
   // lava seams running down the slopes
   ctx.strokeStyle = `rgba(${r},${g},${b},${0.55 + 0.2 * Math.sin(time * 2)})`;
   ctx.lineWidth = 3;
@@ -141,38 +145,44 @@ export function drawLairBack(ctx: CanvasRenderingContext2D, kind: LairKind, v: L
     ctx.stroke();
   }
   // the crater's glow, and the sky it lights
-  const cr = ctx.createRadialGradient(cx, baseY - h, 6, cx, baseY - h, h * 0.9);
-  cr.addColorStop(0, `rgba(255, 220, 140, ${0.85 + 0.1 * Math.sin(time * 3)})`);
-  cr.addColorStop(0.18, `rgba(${r},${g},${b},0.6)`);
-  cr.addColorStop(1, `rgba(${r},${g},${b},0)`);
-  ctx.fillStyle = cr;
-  ctx.fillRect(0, 0, v.vw, v.vh);
+  const hot = breath(0.85 + 0.1 * Math.sin(time * 3));
+  const cr = keptGradient(CRATER, hot, () => {
+    const gl = ctx.createRadialGradient(0, 0, 0.012, 0, 0, 1);
+    gl.addColorStop(0, `rgba(255, 220, 140, ${hot / 128})`);
+    gl.addColorStop(0.18, `rgba(${r},${g},${b},0.6)`);
+    gl.addColorStop(1, `rgba(${r},${g},${b},0)`);
+    return gl;
+  });
+  ctx.beginPath();
+  ctx.rect(0, 0, v.vw, v.vh);
+  fillAt(ctx, cr, cx, baseY - h, h * 0.9);
 
   // light shafts from the top, slowly breathing
+  const shaft = keptGradient(VOLCANO, 1, () => unitLine(ctx, [[0, 'rgba(255, 200, 120, 0.9)'], [1, 'rgba(255, 200, 120, 0)']]));
   for (let i = 0; i < 4; i++) {
     const sx = v.vw * (0.12 + i * 0.26) + Math.sin(time * 0.25 + i) * 30;
     ctx.globalAlpha = 0.1 + 0.05 * Math.sin(time * 0.7 + i * 2);
-    const gr = ctx.createLinearGradient(sx, 0, sx + 90, v.vh * 0.85);
-    gr.addColorStop(0, `rgba(255, 200, 120, 0.9)`);
-    gr.addColorStop(1, `rgba(255, 200, 120, 0)`);
-    ctx.fillStyle = gr;
     ctx.beginPath();
     ctx.moveTo(sx - 26, 0);
     ctx.lineTo(sx + 26, 0);
     ctx.lineTo(sx + 160, v.vh * 0.85);
     ctx.lineTo(sx + 10, v.vh * 0.85);
     ctx.closePath();
-    ctx.fill();
+    fillAlong(ctx, shaft, sx, 0, sx + 90, v.vh * 0.85);
   }
 
   // heat around the boss
   ctx.globalAlpha = 0.22;
   const bx = bossX - v.x;
-  const hg = ctx.createRadialGradient(bx, a.floor - v.y - 120, 20, bx, a.floor - v.y - 120, 420);
-  hg.addColorStop(0, `rgba(${r},${g},${b},0.9)`);
-  hg.addColorStop(1, `rgba(${r},${g},${b},0)`);
-  ctx.fillStyle = hg;
-  ctx.fillRect(0, 0, v.vw, v.vh);
+  const hg = keptGradient(VOLCANO, 2, () => {
+    const gl = ctx.createRadialGradient(0, 0, 20, 0, 0, 420);
+    gl.addColorStop(0, `rgba(${r},${g},${b},0.9)`);
+    gl.addColorStop(1, `rgba(${r},${g},${b},0)`);
+    return gl;
+  });
+  ctx.beginPath();
+  ctx.rect(0, 0, v.vw, v.vh);
+  fillAt(ctx, hg, bx, a.floor - v.y - 120);
 
   // embers rising through the whole view
   ctx.globalAlpha = 1;
@@ -207,10 +217,13 @@ export function drawLairWorld(ctx: CanvasRenderingContext2D, kind: LairKind, a: 
   ctx.save();
   const x2 = a.left - 30;
   const x3 = a.right + 30;
-  const dais = ctx.createLinearGradient(0, f - 14, 0, f + 28);
-  dais.addColorStop(0, '#5a4034');
-  dais.addColorStop(1, '#1b0e09');
-  ctx.fillStyle = dais;
+  // (the arena never moves: its dais and pillars keep their gradients with it)
+  ctx.fillStyle = keptGradient(a, 0, () => {
+    const dais = ctx.createLinearGradient(0, f - 14, 0, f + 28);
+    dais.addColorStop(0, '#5a4034');
+    dais.addColorStop(1, '#1b0e09');
+    return dais;
+  });
   ctx.fillRect(x2, f - 10, x3 - x2, 38);
   ctx.fillStyle = k.stone[1];
   ctx.fillRect(x2 - 14, f + 10, 14, 18);
@@ -219,13 +232,11 @@ export function drawLairWorld(ctx: CanvasRenderingContext2D, kind: LairKind, a: 
   ctx.strokeStyle = k.rune;
   ctx.globalAlpha = pulse;
   ctx.lineWidth = 3;
-  ctx.shadowColor = k.rune;
-  ctx.shadowBlur = 10;
+  glowLine(ctx, x2, x3, f - 9, 3, k.rune, 10);
   ctx.beginPath();
   ctx.moveTo(x2, f - 9);
   ctx.lineTo(x3, f - 9);
   ctx.stroke();
-  ctx.shadowBlur = 0;
   ctx.globalAlpha = 0.9;
   for (let x = x2 + 70; x < x3 - 20; x += 110) {
     if (x < x0 || x > x1) continue;
@@ -255,15 +266,17 @@ export function drawLairWorld(ctx: CanvasRenderingContext2D, kind: LairKind, a: 
     for (let i = 0; i < 5; i++) {
       const gx = ex - 90 + i * 44 + (rand(i) - 0.5) * 12;
       const gy = f - 14 - (i % 2) * 8;
-      const glow = 0.5 + 0.4 * Math.sin(time * 1.6 + i * 1.3);
-      const eg = ctx.createRadialGradient(gx - 5, gy - 8, 3, gx, gy, 24);
-      eg.addColorStop(0, '#ffe9b8');
-      eg.addColorStop(0.4, `rgba(251, 146, 60, ${0.55 + glow * 0.4})`);
-      eg.addColorStop(1, '#5a1d0a');
-      ctx.fillStyle = eg;
+      const glow = breath(0.55 + (0.5 + 0.4 * Math.sin(time * 1.6 + i * 1.3)) * 0.4);
+      const eg = keptGradient(EGG, glow, () => {
+        const gl = ctx.createRadialGradient(-5, -8, 3, 0, 0, 24);
+        gl.addColorStop(0, '#ffe9b8');
+        gl.addColorStop(0.4, `rgba(251, 146, 60, ${glow / 128})`);
+        gl.addColorStop(1, '#5a1d0a');
+        return gl;
+      });
       ctx.beginPath();
       ctx.ellipse(gx, gy, 17, 23, 0, 0, Math.PI * 2);
-      ctx.fill();
+      fillAt(ctx, eg, gx, gy);
       ctx.strokeStyle = 'rgba(0,0,0,.45)';
       ctx.lineWidth = 2;
       ctx.stroke();
@@ -296,11 +309,13 @@ export function drawLairWorld(ctx: CanvasRenderingContext2D, kind: LairKind, a: 
     const px = side < 0 ? a.left - 250 : a.right + 110;
     if (px + 140 < view.x - 40 || px > view.x + view.vw + 40) continue;
     const top = view.y - 40;
-    const gr = ctx.createLinearGradient(px, 0, px + 140, 0);
-    gr.addColorStop(0, k.stone[0]);
-    gr.addColorStop(0.5, '#241410');
-    gr.addColorStop(1, k.stone[1]);
-    ctx.fillStyle = gr;
+    ctx.fillStyle = keptGradient(a, side < 0 ? 1 : 2, () => {
+      const gr = ctx.createLinearGradient(px, 0, px + 140, 0);
+      gr.addColorStop(0, k.stone[0]);
+      gr.addColorStop(0.5, '#241410');
+      gr.addColorStop(1, k.stone[1]);
+      return gr;
+    });
     ctx.fillRect(px, top, 140, f - top + 30);
     ctx.strokeStyle = `rgba(255,120,40,${0.5 + 0.25 * Math.sin(time * 2 + side)})`;
     ctx.lineWidth = 2.5;
@@ -331,19 +346,13 @@ export function drawLairFront(ctx: CanvasRenderingContext2D, kind: LairKind, v: 
   const k = KITS[kind];
   const [r, g, b] = k.glow;
   ctx.save();
-  const vg = ctx.createRadialGradient(v.vw / 2, v.vh * 0.62, Math.min(v.vw, v.vh) * 0.35, v.vw / 2, v.vh * 0.62, Math.max(v.vw, v.vh) * 0.75);
-  vg.addColorStop(0, 'rgba(8, 2, 1, 0)');
-  vg.addColorStop(1, 'rgba(8, 2, 1, 0.62)');
-  ctx.fillStyle = vg;
-  ctx.fillRect(0, 0, v.vw, v.vh);
+  const shape = v.vw / v.vh;
+  vignette(ctx, v.vw, v.vh, 0.62, Math.min(shape, 1) * 0.35, Math.max(shape, 1) * 0.75, '8,2,1', 0.62, '8,2,1');
   // the ceiling: dark rock with a few teeth, lit from below by the lava
   const cy = Math.min(v.vh * 0.2, 150);
-  const cg = ctx.createLinearGradient(0, 0, 0, cy + 40);
-  cg.addColorStop(0, 'rgba(8, 3, 2, 0.92)');
-  cg.addColorStop(0.7, 'rgba(8, 3, 2, 0.5)');
-  cg.addColorStop(1, 'rgba(8, 3, 2, 0)');
-  ctx.fillStyle = cg;
-  ctx.fillRect(0, 0, v.vw, cy + 40);
+  ctx.beginPath();
+  ctx.rect(0, 0, v.vw, cy + 40);
+  fillAlong(ctx, keptGradient(VOLCANO, 3, () => unitLine(ctx, [[0, 'rgba(8, 3, 2, 0.92)'], [0.7, 'rgba(8, 3, 2, 0.5)'], [1, 'rgba(8, 3, 2, 0)']])), 0, 0, 0, cy + 40);
   ctx.fillStyle = 'rgba(10, 4, 2, 0.95)';
   for (let i = 0; i < 12; i++) {
     const tx = (i + rand(i + 1) * 0.6) * (v.vw / 11);

@@ -137,27 +137,6 @@ export function drawW5Box(ctx: CanvasRenderingContext2D, n: W5Piece, x: number, 
 }
 
 /**
- * The closing orchid's look at `open` (1 open, 0 shut): open, half or closed, whichever is nearest, with a little squash and spring as
- * it passes from one to the next (two different shapes crossfaded read as a ghost). Bottom middle at (x, bottom), `w` wide (the half
- * bloom and the closed bud are drawn narrower, as painted). `take`: 1 or 2, the second open and half blooms.
- */
-export function drawW5Orchid(ctx: CanvasRenderingContext2D, x: number, bottom: number, w: number, open: number, take: 1 | 2 = 1): boolean {
-  if (!w5ArtReady()) return false;
-  const k = Math.max(0, Math.min(1, open));
-  const n: W5Piece = k > 0.66 ? (take === 2 ? 'orchidOpen2' : 'orchidOpen') : k > 0.33 ? (take === 2 ? 'orchidHalf2' : 'orchidHalf') : 'orchidClosed';
-  const ww = n === 'orchidClosed' ? w * 0.55 : k > 0.66 ? w : w * 0.75;
-  // (how near the next change it is: 0 at a change, 1 well away from one)
-  const edge = Math.min(Math.abs(k - 0.66), Math.abs(k - 0.33)) / 0.12;
-  const squash = 1 - 0.08 * Math.max(0, 1 - Math.min(1, edge));
-  ctx.save();
-  ctx.translate(x, bottom);
-  ctx.scale(2 - squash, squash);
-  drawW5(ctx, n, 0, 0, ww);
-  ctx.restore();
-  return true;
-}
-
-/**
  * The sleepy steam from a warm teapot (DON'T DRINK): puffs of the painted dust strip (bossFx.ts) rising and unfurling from the spout at
  * (x, y), re-coloured to steam: `k` 0 to 1 how strong the puff is now (the hazard's own rhythm), `t` the game time in seconds. `strong`
  * 0..1: the hazard's puff, thicker and a sleepy lilac so it reads against the pale gold garden at a glance (the old flat discs with a

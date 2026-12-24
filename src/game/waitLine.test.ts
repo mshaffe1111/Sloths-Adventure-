@@ -14,7 +14,7 @@ import { layDirect, type DirectLayout, type Say } from './direct/lay.ts';
 import { withFixtureConfig, RealPlay } from './realPlay.ts';
 import { setDifficulty } from './difficulty.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
-import { engineGuideLine } from './dotLines.ts';
+import { engineGuideLine, passedKeys } from './dotLines.ts';
 import { laidSoon } from './dotTips.ts';
 import { waitDue, waitFault, waitStep, type WaitLine } from './waitLine.ts';
 import { BUTLER_ROW as B, BUTLER_TOY, butlerToyLayout } from './direct/rudeHarness.ts';
@@ -79,8 +79,9 @@ for (const s of ['normal', 'easy'] as const) {
     if (!moments(late).includes('rude:flower')) moments(late).push('rude:flower');
     late.frame();
     assert.equal(late.passed.filter((l) => l.text === TEXT).length, 1, 'taken down, up or waiting');
-    // (and the guide finds it by that word: the same key as the line it queued)
-    assert.equal(engineGuideLine(TEXT, BUTLER_TOY, { dot: true })!.key, engineGuideLine(TEXT, BUTLER_TOY, { dot: true, who: 'Dot', laid: true })!.key);
+    // (and the guide finds it by its words, whether or not they have a row of their own in the switchboard: DotGuide.tsx passedLine)
+    assert.ok(passedKeys(TEXT, BUTLER_TOY, true).has(engineGuideLine(TEXT, BUTLER_TOY, { dot: true, who: 'Dot', laid: true })!.key));
+    assert.ok(passedKeys(TEXT, BUTLER_TOY, true).has(engineGuideLine(TEXT, BUTLER_TOY, { dot: true })!.key));
   });
 }
 

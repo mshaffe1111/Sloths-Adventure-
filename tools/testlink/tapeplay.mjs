@@ -9,6 +9,8 @@
 //    the same calls RealPlay.useRealInput made headless), so a frame the loop holds (a hitstop, a pause) takes no thumbs;
 //    every 30 steps his x, y is held to the track: the first drift over 8 px stops the run, both tracks printed;
 // 3. it ends at the exit door (the engine's own exitTotemReached): hearts and lives lost (the engine's statHeartsLost / statLivesLost),
+//    (`CARDS=1`: also cards.json, Dot's card on the page frame by frame as it changes, with the one-screen room he is in; no stills. `SAVE=file`: a JSON
+//    of localStorage keys to start on, e.g. a save that has played the levels before)
 //    frames, game seconds, a still every ~3 game seconds and the last one, in the out folder (result.json). Exit 0 only at the door.
 // The page's engine is found through React's own tree (the built page has no test hook; no game code is changed for this tool).
 import http from 'node:http';
@@ -58,12 +60,13 @@ const browser = await chromium.launch();
 const ctx = await browser.newContext({ viewport, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
 await ctx.route(/script\.google\.com/, (r) => r.abort());
 // (the setting, and the world's arrival scene seen: the stage opens straight into play, as a player who has met World `WORLD` gets it)
-await ctx.addInitScript(({ setting, world }) => {
+await ctx.addInitScript(({ setting, world, save }) => {
   try {
     localStorage.setItem('sloth_difficulty', setting);
     localStorage.setItem(`sloth_story_w${world}`, '1');
+    for (const [k, v] of Object.entries(save)) localStorage.setItem(k, v);
   } catch { /* */ }
-}, { setting, world: WORLD });
+}, { setting, world: WORLD, save: process.env.SAVE ? JSON.parse(fs.readFileSync(process.env.SAVE, 'utf8')) : {} });
 const page = await ctx.newPage();
 const errors = [];
 page.on('pageerror', (e) => errors.push(e.message.slice(0, 200)));
@@ -119,7 +122,7 @@ const startDrift = Math.max(Math.abs(ready.x - tape.track[0].x), Math.abs(ready.
 console.log(`page ready at game ${ready.t.toFixed(2)} s: Pokey (${ready.x.toFixed(1)}, ${ready.y.toFixed(1)}), headless start (${tape.track[0].x}, ${tape.track[0].y}), drift ${startDrift.toFixed(1)} px`);
 
 // the tape, given to the engine's own update steps
-await page.evaluate(({ tape, track, every, max, startT }) => {
+await page.evaluate(({ tape, track, every, max, startT, cards }) => {
   const e = window.__tapeEngine;
   const inp = e.input;
   const T = (window.__tape = { started: false, f: 0, last: { dir: 0, climb: 0, jump: false }, track: [], drift: null, done: false, heart0: e.statHeartsLost ?? 0, life0: e.statLivesLost ?? 0, t0: e.gameTime, pauses: 0 });
@@ -159,16 +162,20 @@ await page.evaluate(({ tape, track, every, max, startT }) => {
     T.last = { dir, climb, jump: J || P };
     upd(dt);
     T.f++;
+    if (cards) {
+      const q = document.querySelector('.dg-bub.in'), t = q ? q.textContent.trim() : '', room = e.w5?.rooms?.at ?? null, L = (T.cards ??= []), was = L[L.length - 1];
+      if (!was || was.t !== t || was.room !== room) L.push({ f: T.f, t, room, x: Math.round(p.x), y: Math.round(p.y) });
+    }
     if (e.exitTotemReached) { T.done = true; T.track.push({ f: T.f, x: r1(e.player.x), y: r1(e.player.y), door: true }); }
   };
-}, { tape: tape.tape, track: tape.track, every: 30, max: DRIFT_MAX, startT: tape.startT });
+}, { tape: tape.tape, track: tape.track, every: 30, max: DRIFT_MAX, startT: tape.startT, cards: !!process.env.CARDS });
 
 const state = () => page.evaluate(() => {
   const T = window.__tape, e = window.__tapeEngine;
   return { f: T.f, done: T.done, drift: T.drift, paused: !!e.isPaused, running: !!e.isRunning, hearts: (e.statHeartsLost ?? 0) - T.heart0, lives: (e.statLivesLost ?? 0) - T.life0, secs: e.gameTime - T.t0, x: e.player.x, y: e.player.y };
 });
 const stills = [];
-const shoot = async (name) => { const f = path.join(out, name); await page.screenshot({ path: f, type: 'jpeg', quality: 55 }); stills.push(name); };
+const shoot = async (name) => { if (process.env.CARDS) return; const f = path.join(out, name); await page.screenshot({ path: f, type: 'jpeg', quality: 55 }); stills.push(name); };
 let s = await state();
 let nextStill = 0, stuck = 0, lastF = -1;
 const wall = Date.now();
@@ -196,6 +203,7 @@ const result = {
   drift: s.drift, hang: !s.done && !s.drift ? `stopped at frame ${s.f} of ${tape.frames} (${stuck > 40 ? 'no frames for 40 steps' : 'past the tape'}), paused ${s.paused}, running ${s.running}` : null,
   startDrift: Math.round(startDrift * 10) / 10, pageErrors: errors, stills, wallSeconds: Math.round((Date.now() - wall) / 1000), track: T.track,
 };
+if (T.cards) fs.writeFileSync(path.join(out, 'cards.json'), JSON.stringify(T.cards));
 fs.writeFileSync(path.join(out, 'result.json'), JSON.stringify(result, null, 1));
 console.log(`${stage} ${setting} layout ${layout} (seed ${tape.seed}) ${orient}: ${result.reached ? 'DOOR REACHED' : 'NOT reached'} frame ${s.f}/${tape.frames}, ${result.gameSeconds} game s, hearts lost ${s.hearts}, lives lost ${s.lives}, max drift ${result.maxDrift} px${s.drift ? `, DRIFT ${s.drift.d} px at frame ${s.drift.f}: page (${s.drift.page.x}, ${s.drift.page.y}) headless (${s.drift.headless.x}, ${s.drift.headless.y})` : ''}${result.hang ? `, HANG: ${result.hang}` : ''}${errors.length ? `, ${errors.length} page errors` : ''}`);
 if (s.drift) {

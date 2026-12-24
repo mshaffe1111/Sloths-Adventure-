@@ -1,0 +1,101 @@
+TAP version 13
+# Subtest: there is a boss definition for every world, each with moves that make sense
+ok 1 - there is a boss definition for every world, each with moves that make sense
+  ---
+  duration_ms: 0.99993
+  type: 'test'
+  ...
+# Subtest: boss hit points grow with the world and phases fall at 70% and 35%
+ok 2 - boss hit points grow with the world and phases fall at 70% and 35%
+  ---
+  duration_ms: 0.104354
+  type: 'test'
+  ...
+# Subtest: a boss roars, walks, winds up, attacks, then gives you an opening
+ok 3 - a boss roars, walks, winds up, attacks, then gives you an opening
+  ---
+  duration_ms: 2.485373
+  type: 'test'
+  ...
+# Subtest: light hits bounce off an attacking boss; heavy ones break the attack; openings are open
+ok 4 - light hits bounce off an attacking boss; heavy ones break the attack; openings are open
+  ---
+  duration_ms: 0.307654
+  type: 'test'
+  ...
+# Subtest: the golem cannot be interrupted out of its fist slam
+ok 5 - the golem cannot be interrupted out of its fist slam
+  ---
+  duration_ms: 0.087911
+  type: 'test'
+  ...
+# Subtest: dropping hp across a threshold makes the boss roar and enter the next phase
+ok 6 - dropping hp across a threshold makes the boss roar and enter the next phase
+  ---
+  duration_ms: 0.383297
+  type: 'test'
+  ...
+# Subtest: the croc crashes into the wall at the end of its death roll and is left stunned
+ok 7 - the croc crashes into the wall at the end of its death roll and is left stunned
+  ---
+  duration_ms: 0.301065
+  type: 'test'
+  ...
+# Subtest: warnings come first: a column or a drop cannot hurt until its warning is over
+ok 8 - warnings come first: a column or a drop cannot hurt until its warning is over
+  ---
+  duration_ms: 0.23387
+  type: 'test'
+  ...
+# Subtest: spit lands as a puddle that slows but does not hurt
+ok 9 - spit lands as a puddle that slows but does not hurt
+  ---
+  duration_ms: 0.371694
+  type: 'test'
+  ...
+# Subtest: an hour of fighting every boss never breaks anything
+ok 10 - an hour of fighting every boss never breaks anything
+  ---
+  duration_ms: 352.838061
+  type: 'test'
+  ...
+# Subtest: hazards that leave the arena or run out are removed
+ok 11 - hazards that leave the arena or run out are removed
+  ---
+  duration_ms: 0.271031
+  type: 'test'
+  ...
+# Subtest: Thornbark has his own tougher move set, and the secret level picks him
+ok 12 - Thornbark has his own tougher move set, and the secret level picks him
+  ---
+  duration_ms: 1.169675
+  type: 'test'
+  ...
+# Subtest: the secret level builds an arena fight with Thornbark and no Daisy
+ok 13 - the secret level builds an arena fight with Thornbark and no Daisy
+  ---
+  duration_ms: 99.746367
+  type: 'test'
+  ...
+# Subtest: stage 7-7 hides a reachable Thorn Gate, and no other stage does
+ok 14 - stage 7-7 hides a reachable Thorn Gate, and no other stage does
+  ---
+  duration_ms: 1773.918029
+  type: 'test'
+  ...
+# Subtest: hearts: five to start, six with the Thorn Heart
+ok 15 - hearts: five to start, six with the Thorn Heart
+  ---
+  duration_ms: 0.202746
+  type: 'test'
+  ...
+1..15
+# tests 15
+# suites 0
+# pass 15
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3689.698841
+EXIT 0 (4 s)

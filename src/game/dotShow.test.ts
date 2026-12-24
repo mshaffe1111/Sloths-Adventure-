@@ -12,7 +12,7 @@ import { DIRECT_LEVELS } from './direct/registry.ts';
 import { layDirect } from './direct/lay.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { LEAF_ROW as T, LEAF_TOY, leafGaps, leafToyLayout } from './direct/leafHarness.ts';
-import { SHOW, showAt, type ShowSpot } from './pieces/showPiece.ts';
+import { SHOW, SHOW_PIECE, showAt, type ShowSpot } from './pieces/showPiece.ts';
 import { offLight } from './dotLight.ts';
 
 type Setting = 'normal' | 'easy';
@@ -86,3 +86,26 @@ for (const s of ['normal', 'easy'] as const) {
     }
   });
 }
+
+test('he runs on to the next spot while she is still out from the last (DIRECT-55, 5-5): she flies the new one, and the view frames the new one\'s landing, on every frame', () => {
+  // (5-5's own two at 15c44b3ac: 544 px apart, under 2 s at a run, and a flight is 3 s)
+  const shows: ShowSpot[] = [{ x: 17669, floor: 900, to: { x: 18100, floor: 1046 } }, { x: 18213, floor: 1046, to: { x: 18813, floor: 1192 } }];
+  const piece = SHOW_PIECE.start({ shows } as never, {} as never) as unknown as { at: number[]; dot: { x: number; y: number } | null; step(dt: number, h: unknown): void };
+  const player = { x: 17500, y: 900 };
+  let view: { x0: number; x1: number; y0: number; y1: number } | null = null, both = 0, t = 0;
+  const secs = SHOW.out + SHOW.hover + SHOW.back;
+  for (let k = 0; k < 30 * 9; k++) {
+    t += 1 / 30;
+    if (player.x < 18213) player.x += 285 / 30;
+    if (player.x > 18150) player.y = 1046;
+    view = null;
+    piece.step(1 / 30, { player, t, frame: (v: typeof view) => { view = v; } });
+    const out = shows.map((_, i) => t - piece.at[i] < secs), now = out[1] ? 1 : out[0] ? 0 : -1;
+    if (out[0] && out[1]) both++;
+    if (now < 0) { assert.equal(view, null, 'she is home: the view is let go'); continue; }
+    const v = view as unknown as { x0: number; x1: number; y0: number; y1: number }, to = shows[now].to;
+    assert.ok(v, 'a view while she is out');
+    assert.ok(v.x0 <= Math.min(player.x, to.x) && v.x1 >= Math.max(player.x, to.x) && v.y1 >= to.floor, `${t.toFixed(2)} s, show ${now + 1}: the view ${Math.round(v.x0)} to ${Math.round(v.x1)} leaves out ${to.x}`);
+  }
+  assert.ok(both > 20, `both were out for ${both} frames`);
+});

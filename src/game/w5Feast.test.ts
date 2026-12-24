@@ -140,6 +140,8 @@ test('what the feast stands on: a cake is a few layers deep, its foot on a table
   for (const l of Object.values(DIRECT_LEVELS)) for (const o of l.layouts) for (const s of ['normal', 'easy'] as const) {
     if (!o[s].beats.some((q) => q.cloths?.length)) continue;
     const own = levels.find((q) => q.id === l.id), st = layDirect(own ? { ...own, unlocked: true } : threadFixtureLevel(l.id), o[s], s) as unknown as { platforms: Platform[]; proto: { w5: { feast: FeastRow } } }, row = st.proto.w5.feast;
+    // (a beat's `cloths` are ENG-W5G's tables to creep under on 5-6: no feast there)
+    if (!row) continue;
     const on = standings(row), laid = tables(row, on);
     for (const c of on) { cakes++; assert.ok(c.foot - c.y >= CAKE.deep, `${l.id} ${s}: the cake at ${c.x0} is ${c.foot - c.y} deep`); }
     // (neighbours never in the same cloth, and every floor of cloth has its table at its own height)

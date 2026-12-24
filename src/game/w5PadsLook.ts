@@ -7,6 +7,7 @@
  */
 import { drawW5, type W5Piece } from './w5Art.ts';
 import { drawLeafPiece } from './leafSprites.ts';
+import { silkEnd } from './hungSilk.ts';
 import { drawHangingSpider } from './w5Creatures.ts';
 import { drawFx } from './bossFx.ts';
 import { MOOD_LOOK } from './w5LightLook.ts';
@@ -355,7 +356,7 @@ export function drawPadsBack(ctx: CanvasRenderingContext2D, web: W5Pads, t: numb
         ctx.quadraticCurveTo(p.x + d * part * 0.8 + sway, p.y - KNOT * 0.6, p.x, p.y - KNOT);
       }
       // (and the one they make goes on up out of sight, as the web does: nothing here hangs from the air)
-      ctx.lineTo(p.x, p.y - 1400);
+      ctx.lineTo(p.x, silkEnd(p.x, p.y, p.y - 1400));
     }
     ctx.strokeStyle = 'rgba(58, 44, 84, 0.5)';
     ctx.lineWidth = 3.4;
