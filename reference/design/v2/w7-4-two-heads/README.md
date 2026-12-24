@@ -70,7 +70,7 @@ Both ends shut. A bed at each end. Between them, big, **a face in the wall with 
 Both bodies sit, hands on their knees, 300 px apart, both in the upright picture. Each head rolls up its own arm. The round one: click, a sigh. The three-cornered one doesn't fit, turns once more, again, click. A breath. They stand up and look at each other.
 **RULED by the lead, 7:12 PM: two palms and a GREEN VINE, not four palms.** (Not a dead root: in this game only a green leafy vine is climbed.) ART-W6's two friends (dd8b40390) reach about 535 px over the floor, standing and stretched; my palms 3 and 4 would have hung in the air.
 1. **The round one's palm,** while it still sits: he treads on it, a breath later it goes up, 16 to 176.
-2. **The three-cornered one's palm,** it stands by now: he hops over, a breath, 266 to 426. A petal over each.
+2. **The three-cornered one's palm,** it stands by now: he hops over, a breath, 266 to 426. (The two petals bloom on the vine, one on each side; the lead, 8 PM: over the palms he could miss one for good.)
 3. **The vine.** A green vine is curled up high under the broken edge, its lowest leaf at 680, out of everybody's reach. As the second palm goes up, BOTH stretch their free arms and draw it down between them, 0.8 s, till its end is at 500. **It stays taut between their two fists while he climbs,** and they look up.
 4. **He climbs it himself,** 510 px, to the broken edge (1010 to 1070), the sky. THE.
 *The rule of the way down now carries him up, all four hands have something to do, and one friend alone couldn't.* Nobody lifts him (list C): the bird flies him, 7-6's hand rises once, here two hold a vine. If he falls, no heart; a breath after he is off, they let go, and it begins again.
