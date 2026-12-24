@@ -446,7 +446,7 @@ export interface GameEngineCallbacks {
    */
   onStagePanel?: (view: StagePanelView | null) => void;
   onBossUpdate?: (info: { name: string; hp: number; maxHp: number; phase: number; hits?: number; color?: string; entering?: boolean } | null) => void;
-  /** Meeca's stage: its title card or its ending is up (the HUD steps aside), or not */
+  /** Meeca's stage: its title card or its ending is up (the HUD steps aside), or not; or a level's own ending (StagePiece.ending) */
   onCinematic?: (on: boolean) => void;
 }
 
@@ -1056,6 +1056,7 @@ export class GameEngine {
     },
     // (a piece's line, a must on every help setting: engine.ts GuideOpts `warn`)
     say: (text) => e.guide(text, TIP_SAY_S, WARN_LINE),
+    petal: (x, y) => e.pickedSmall('flower', x, y),
     // [ENG-W5F: the golden orchid posts' three words, pieces/darePiece.ts]
     tip: (key, text, seconds) => {
       const id = e.currentStage.config.id;
@@ -4522,23 +4523,7 @@ export class GameEngine {
         recorder.event('pickup', `${c.type} ${Math.round(c.x)}`);
 
         if (c.type === 'flower' || c.type === 'leaf' || c.type === 'fruit') {
-          p.fruitsCollected++;
-          this.comboCount++;
-          this.comboResetTimer = 2.5;
-          this.runScore += 100;
-
-          if (c.type === 'flower') {
-            sound.playFlowerPickup(this.comboCount);
-          } else {
-            sound.playLeafPickup();
-          }
-
-          const pColor = c.type === 'flower' ? '#f43f5e' : '#4ade80';
-          this.spawnSparkBurst(c.x, c.y, pColor);
-          // one small number per pickup, the combo's bonus inside it (AN-3: no names or words over every flower)
-          const comboBonus = this.comboCount > 1 ? this.comboCount * 50 : 0;
-          this.runScore += comboBonus;
-          this.addFloatingText(`+${100 + comboBonus}`, c.x, c.y - 20, comboBonus ? '#facc15' : pColor);
+          this.pickedSmall(c.type, c.x, c.y);
         } else if (c.type === 'relic') {
           p.relicsFound++;
           this.runScore += 500;
@@ -4580,10 +4565,12 @@ export class GameEngine {
     if (this.mc) {
       this.mc.after();
       this.mc.step(dt);
-      if (this.mc.cinematic !== this.mcCinematic) {
-        this.mcCinematic = this.mc.cinematic;
-        this.callbacks.onCinematic?.(this.mc.cinematic);
-      }
+    }
+    // (her ending, or a level's own played by a piece, StagePiece.ending: the HUD steps aside)
+    const ending = this.mc ? this.mc.cinematic : this.pieces.some((q) => q.ending?.());
+    if (ending !== this.mcCinematic) {
+      this.mcCinematic = ending;
+      this.callbacks.onCinematic?.(ending);
     }
 
     if (this.currentStage.searchFerns || this.currentStage.hollows) this.stepFerns(dt);
@@ -4851,7 +4838,7 @@ export class GameEngine {
     }
     // (a stage of legs: along its route, where he stands or climbs, never back; routeBar.ts)
     if (this.routeBar && !shown && (p.grounded || p.climbing)) this.routeBar.stood(p);
-    const distanceRatio = this.mc ? this.mc.ratio() : this.routeBar ? this.routeBar.ratio() : this.mode.progress(this.startAt, this.exitAt, this.bestAt);
+    const distanceRatio = this.mc ? this.mc.ratio() : this.routeBar ? this.routeBar.ratio() : this.pieces.find((q) => q.far)?.far?.() ?? this.mode.progress(this.startAt, this.exitAt, this.bestAt);
 
     // Notify HUD
     this.callbacks.onProgressUpdate(
@@ -11880,6 +11867,27 @@ export class GameEngine {
       } else if (!drawBoaSprite(ctx, e, this.gameTime)) drawBoa(ctx, e, this.gameTime);
       e.y = y0;
     }
+  }
+
+  /** a petal, a leaf or a fruit is his: counted, its sound, its number (a piece's own petal too: PieceHost.petal) */
+  private pickedSmall(type: 'flower' | 'leaf' | 'fruit', x: number, y: number) {
+    this.player.fruitsCollected++;
+    this.comboCount++;
+    this.comboResetTimer = 2.5;
+    this.runScore += 100;
+
+    if (type === 'flower') {
+      sound.playFlowerPickup(this.comboCount);
+    } else {
+      sound.playLeafPickup();
+    }
+
+    const pColor = type === 'flower' ? '#f43f5e' : '#4ade80';
+    this.spawnSparkBurst(x, y, pColor);
+    // one small number per pickup, the combo's bonus inside it (AN-3: no names or words over every flower)
+    const comboBonus = this.comboCount > 1 ? this.comboCount * 50 : 0;
+    this.runScore += comboBonus;
+    this.addFloatingText(`+${100 + comboBonus}`, x, y - 20, comboBonus ? '#facc15' : pColor);
   }
 
   /** step 8-4's jar (w8LanternRun.ts): its light, the moths, Dot's lines, the dark's setback, the firefly tree */

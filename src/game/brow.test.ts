@@ -9,28 +9,33 @@ import { readFileSync } from 'node:fs';
 import { GameEngine } from './engine.ts';
 import { chairToy } from './direct/chairsToy.ts';
 import { BROW_TOY, browToyLayout } from './direct/hallHarness.ts';
-import { breathOf, BROW, END, FACE, FLOOR, gripAt, levelAt, levelOf, newBrow, PARTS, slopeOf, stepBrow, surface, topOf } from './brow.ts';
+import { PLACE } from './browArt.ts';
+import { beadAt, goldOf, breathOf, BROW, END, FACE, FLOOR, gripAt, levelAt, levelOf, newBrow, PARTS, SHOWN, slopeOf, stepBrow, surface, topOf } from './brow.ts';
 import type { HallPiece } from './pieces/hallPiece.ts';
 
 const roll = (k: number) => { let r = k * 7919 + 13; return () => (r = (Math.imul(r, 1664525) + 1013904223) >>> 0) / 4294967296; };
 
-test("the rule is DIRECT-54's: twelve plays, a third of them on Easy, everything where it was each half second", () => {
+test("the rule is DIRECT-54's: twelve plays, a third of them on Easy, everything where it was each half second, till one goes too far (from there it is the lead's of 7:44 PM: it slides back softly)", () => {
   const book = JSON.parse(readFileSync(new URL('./brow.book.json', import.meta.url), 'utf8')) as Array<{ k: number; easy: boolean; done: number; marks: number[][] }>;
+  let held = 0;
   for (const b of book) {
     const rnd = roll(b.k), s = newBrow(b.easy);
     // (his feet, as their file has them)
     let x = 0, h = 0, vy = 0, air = false, dir = 0, n = 0, hop = false, m = 0;
     for (let i = 1; i <= 60 * 40 && !s.done; i++) {
       if (n-- <= 0) { const aim = s.part ? levelAt(s.n, -PARTS[s.n][1], gripAt(s)) : 0; dir = rnd() < 0.8 ? (Math.abs(aim - x) < 14 ? 0 : Math.sign(aim - x)) : Math.floor(rnd() * 3) - 1; n = Math.floor(rnd() * 14); hop = rnd() < 0.08; }
-      x = Math.max(-BROW.edge, Math.min(BROW.edge, x + (dir * 285 + slopeOf(s, 1 / 60)) / 60));
+      x = Math.max(-BROW.edge, Math.min(BROW.edge, x + (dir * 285 + slopeOf(s)) / 60));
       if (hop && !air) { air = true; vy = -640; }
       if (air) { h += vy / 60; vy += (vy < 0 ? 1900 : 2500) / 60; if (h >= 0) { h = 0; air = false; vy = 0; } }
       hop = false;
       stepBrow(s, 1 / 60, x, air, dir !== 0);
+      if (s.lost) break;
       if (i % 30 === 0) { const want = b.marks[m++], got = [x, s.tilt, s.y, s.n, s.lost, s.three[0].x, s.three[2].x]; got.forEach((v, j) => assert.ok(Math.abs(v - want[j]) < 0.01, `play ${b.k}, ${(i / 60).toFixed(1)} s, ${['his x', 'tilt', 'y', 'part', 'lost', 'the first', 'the last'][j]}: ${v}, theirs ${want[j]}`)); }
     }
-    assert.equal(m, b.marks.length); assert.equal(+!!s.done, b.done);
+    held += m;
+    if (!s.lost) { assert.equal(m, b.marks.length); assert.equal(+!!s.done, b.done); }
   }
+  assert.ok(held > 150, `${held} half seconds held against theirs`);
 });
 
 const HANDS = { sure: { off: 18, late: 0.2, lead: 0.9 }, ordinary: { off: 45, late: 0.35, lead: 0.5 }, child: { off: 75, late: 0.55, lead: 0.2 } } as const;
@@ -51,7 +56,8 @@ function play(name: keyof typeof HANDS, seed: number, setting: 'normal' | 'easy'
     const tilt = saw[0][1];
     if (s.lost > lost) { lost = s.lost; skill *= 0.6; n = -1; }
     if (s.part && s.n !== n && s.part.t > b - h.lead) { n = s.n; err = g() * h.off * skill; aim = levelAt(n, -PARTS[n][1]) + err; }
-    if (s.part && s.part.t < b - h.lead && n !== s.n) aim = side < 0 ? 48 : -48;
+    // (before the hand comes, and while he is shown the last part: to where it is level without one)
+    if (s.rest > 0 || (s.part && s.part.t < b - h.lead && n !== s.n)) aim = side < 0 ? 48 : -48;
     if (s.part && s.part.t > b + 0.5 && n === s.n && s.y > s.n * BROW.notch + 6) { aim = levelAt(n, side, gripAt(s) + 30 * h.late) + err; err += (-tilt * 110 * dt) / 0.5; }
     else if (s.part && s.part.t > b + 0.5 && Math.abs(tilt) > levelOf(s) * 0.8) aim += (-tilt * 110 * dt) / 0.35;
     aim = Math.max(-BROW.edge, Math.min(BROW.edge, aim));
@@ -61,7 +67,8 @@ function play(name: keyof typeof HANDS, seed: number, setting: 'normal' | 'easy'
     each(t);
     still = dir ? 0 : still + dt; long = Math.max(long, still);
   }
-  return { t, s: t.room.run, long, at: t.sim.t };
+  // (sideways, as here, he is shown four times how a part goes on: his thumb has nothing to do with that time)
+  return { t, s: t.room.run, long, at: t.sim.t - SHOWN.first - 3 * SHOWN.long };
 }
 const N = Number(process.env.BROW_PLAYS ?? 40);
 for (const setting of ['normal', 'easy'] as const) test(`${setting}, on the engine: ${N} plays each of a sure hand, an ordinary one and a child's all get him together; how often it tips over`, () => {
@@ -76,8 +83,10 @@ for (const setting of ['normal', 'easy'] as const) test(`${setting}, on the engi
     })), mean = (f: (q: (typeof all)[number]) => number) => all.reduce((a, q) => a + f(q), 0) / N;
     assert.ok(all.every((q) => q.s.done), `${name}: ${all.filter((q) => !q.s.done).length} never`);
     say.push(`${name} ${mean((q) => q.at).toFixed(0)} s, tipped over ${mean((q) => q.s.lost).toFixed(1)}, longest standing ${mean((q) => q.long).toFixed(1)} s`);
-    const most = { normal: { sure: 0.9, ordinary: 2, child: 4.5 }, easy: { sure: 0.3, ordinary: 0.6, child: 2 } }[setting][name];
-    assert.ok(mean((q) => q.s.lost) <= most, `${name}: ${mean((q) => q.s.lost)}`);
+    // (one that goes too far slides back softly since 7:44 PM: it costs 1 to 2 s where it cost 4 to 5, so there are more of them and the whole takes less: with the reset 30, 34 and 52 s on Normal.
+    //  THE BOUND ON TIME IS THE REAL ONE: a slide back is not a miss, 2.0 of them at under two seconds; the lead, 8:18 PM, 12-23)
+    const most = { normal: { sure: 1.3, ordinary: 2.4, child: 6.2 }, easy: { sure: 0.3, ordinary: 0.6, child: 2 } }[setting][name], long = { normal: { sure: 30, ordinary: 34, child: 46 }, easy: { sure: 30, ordinary: 31, child: 36 } }[setting][name];
+    assert.ok(mean((q) => q.s.lost) <= most && mean((q) => q.at) <= long, `${name}: ${mean((q) => q.s.lost)}, ${mean((q) => q.at)} s`);
   }
   console.log(`  ${setting}: ${say.join('; ')}`);
 });
@@ -95,12 +104,16 @@ test('nobody stands where nothing comes: wherever he runs and stands, for every 
       let dir = 0;
       const y = s.y, lost = s.lost;
       if (!there && s.part && s.part.t > breathOf(s) + wait) { dir = Math.sign(to - x); if (Math.abs(to - x) < 10) { there = true; dir = 0; } }
-      x = Math.max(-BROW.edge, Math.min(BROW.edge, x + (dir * 285 + slopeOf(s, dt)) * dt));
+      x = Math.max(-BROW.edge, Math.min(BROW.edge, x + (dir * 285 + slopeOf(s)) * dt));
       const ev = stepBrow(s, dt, x, false, dir !== 0), news = (s.still >= BROW.still && !s.moved) || s.y !== y || s.lost !== lost || s.back > 0 || (!!s.part && s.part.t < breathOf(s) + 0.4) || !there;
       quiet = news ? 0 : quiet + dt; nothing = news || ev.includes('step') ? 0 : nothing + dt;
       if (!first && (s.lost || s.n > n)) first = s.t;
       ends = Math.max(ends, quiet); worst = Math.max(worst, nothing);
     }
+    // (and it never slides and tips for ever, and nobody waits for ever: wherever he stands and does nothing more, he gets home; who has not tried anything at all since the hand showed, too: after 8 s off level the three
+    //  walk across by themselves (the lead, 9:12 PM))
+    const untouched = !moves || s.lost > 2;
+    assert.ok(s.n > n && s.t < (untouched ? 34 : 30) && s.lost <= 4, `${easy ? 'Easy' : 'Normal'}, ${PARTS[n][0]}, at ${to} after ${wait}, ${moves ? 'moved' : 'never moved'}: ${s.lost} slides in ${s.t.toFixed(0)} s, part ${s.n}`);
     // (one who never moves at all: it has gone home or over by itself)
     if (!moves) never = Math.max(never, first || 60);
   }
@@ -112,9 +125,10 @@ test('nobody stands where nothing comes: wherever he runs and stands, for every 
 test('on the engine: who walks to the middle and stands there is helped by the three, or it goes over and comes again; never hurt, never off it', () => {
   const t = toy('normal'), hp = t.sim.p.hp;
   while (t.x() < 0) t.sim.frame({ right: true });
-  for (let i = 0; i < 30 * 90; i++) { t.sim.frame({}); assert.ok(Math.abs(t.x()) <= BROW.edge + 0.01); }
+  // (from here on he never touches his thumb: the three do it all)
+  for (let i = 0; i < 30 * 150; i++) { t.sim.frame({}); assert.ok(Math.abs(t.x()) <= BROW.edge + 0.01); }
   assert.ok((t.room.run.lost >= 2 || t.room.run.done) && t.sim.p.hp === hp, `${t.room.run.lost}`);
-  assert.ok(t.room.log.some((q) => q.what === 'slides') && t.room.log.some((q) => q.what === 'again'));
+  assert.ok(t.room.log.some((q) => q.what === 'slides') && t.room.log.some((q) => q.what === 'again') && t.room.run.done > 0, `${t.room.run.n}`);
 });
 
 test('he comes in on the ledge, level with the face: nothing begins till all four are on it; then the ledge is gone and he is kept on the face', () => {
@@ -152,25 +166,70 @@ test('the end: he is whole, no thumb moves Pokey till the eyes are open; two sec
   const x = t.x();
   while (t.room.run.done < END.eyes[1] - 0.1) { t.sim.frame({ right: true, press: Math.floor(t.sim.t * 30) % 20 === 0 }); assert.ok(!e.exitTotemReached); }
   assert.ok(Math.abs(t.x() - x) < 6, `${x} ${t.x()}`);
-  while (t.room.run.done < END.over - 0.1) { t.sim.frame({ right: true }); assert.ok(!e.exitTotemReached); }
-  assert.ok(t.x() > x + 60);
+  // (to the side where there is room)
+  const d = x > 0 ? -1 : 1;
+  while (t.room.run.done < END.over - 0.1) { t.sim.frame(d > 0 ? { right: true } : { left: true }); assert.ok(!e.exitTotemReached); }
+  assert.ok((t.x() - x) * d > 60);
   for (let i = 0; i < 20; i++) t.sim.frame({});
   assert.ok(e.exitTotemReached);
 });
 
+test('sideways he sees his body built: each part goes on to the others in the picture, he in it too, and nothing begins or tips till the view is in again (READ-2)', () => {
+  for (const [w, h] of [[844, 390], [740, 360], [667, 375]]) {
+    let set = false, feet = 0; const seen = new Set<number>();
+    const { s } = play('ordinary', 4, 'normal', (t) => {
+      const e = t.sim.e as unknown as { updateCamera(): void; viewCssW: number; viewCssH: number; introT: number; zoom: number; applyZoom(): void; camera: { x: number; y: number; viewportWidth: number; viewportHeight: number } }, c = e.camera, r = t.room, q = r.run;
+      if (!set) { set = true; e.updateCamera = (GameEngine.prototype as unknown as { updateCamera(): void }).updateCamera.bind(e); e.viewCssW = w; e.viewCssH = h; e.introT = 99; e.applyZoom(); return; }
+      if (q.rest <= 0) return;
+      assert.ok(!q.part && !q.over && c.y < t.sim.p.y - 80, `${w}: he is out of it`);
+      assert.ok(Math.abs(c.x + c.viewportWidth / 2 - r.at.x) < 60, `${w}: the view slides off to the side, ${(c.x + c.viewportWidth / 2 - r.at.x).toFixed(0)}`);
+      // (it lies: 1 s after it dropped; all of it is in the picture)
+      const fell = (r as unknown as { look: { fell: number[] } }).look.fell[q.n - 1], [n] = PARTS[q.n - 1], high = { foot: 64, knee: 84, belt: 54, chest: 150, hand: 58 }[n];
+      if (q.t - fell >= 1 && c.y + c.viewportHeight > r.at.y + PLACE[n] + high * 0.6) seen.add(q.n);
+      // (the feet, the first of all: a full second, whole, and clear of the edge)
+      if (q.n === 1 && q.t - fell >= 1 && c.y + c.viewportHeight > r.at.y + FLOOR + 60) feet += 1 / 30;
+    });
+    assert.ok(s.done); assert.deepEqual([...seen], [1, 2, 3, 4], `${w} by ${h}`); assert.ok(feet >= 1, `${w} by ${h}: the feet for ${feet.toFixed(2)} s`);
+  }
+});
+
 test('the view: the whole face, him and both walls in it all the way down, still beside it; and at the end all of him, both ways up', () => {
-  for (const [w, h] of [[360, 640], [390, 844], [844, 390], [740, 360]]) {
-    let set = false;
+  for (const [w, h] of [[360, 640], [390, 844], [844, 390], [740, 360], [667, 375]]) {
+    let set = false, feet = 0;
     const see = (t: ReturnType<typeof toy>) => {
-      const e = t.sim.e as unknown as { updateCamera(): void; viewCssW: number; viewCssH: number; introT: number; applyZoom(): void; camera: { x: number; y: number; viewportWidth: number; viewportHeight: number } }, c = e.camera, r = t.room;
+      const e = t.sim.e as unknown as { updateCamera(): void; viewCssW: number; viewCssH: number; introT: number; zoom: number; applyZoom(): void; camera: { x: number; y: number; viewportWidth: number; viewportHeight: number } }, c = e.camera, r = t.room;
       if (!set) { set = true; e.updateCamera = (GameEngine.prototype as unknown as { updateCamera(): void }).updateCamera.bind(e); e.viewCssW = w; e.viewCssH = h; e.introT = 99; e.applyZoom(); return; }
       if (r.run.t < 2) return;
       const at = `${w} by ${h}, ${r.run.t.toFixed(1)} s`, y = r.at.y + topOf(r.run), whole = r.run.done > END.eyes[0];
       assert.ok(c.x <= r.at.x - FACE.hall / 2 + 4 && c.x + c.viewportWidth >= r.at.x + FACE.hall / 2 - 4, `${at}: a wall is out of it: ${(c.x - r.at.x).toFixed(0)}, ${c.viewportWidth.toFixed(0)}`);
       assert.ok(c.y < y - 95 && c.y + c.viewportHeight > y + FACE.h + 40, `${at}: the face is cut: ${(c.y - y).toFixed(0)}, ${c.viewportHeight.toFixed(0)}`);
+      // (sideways the board with the way hangs over him, 68 px of the screen: his head and the three's spears, 88 px over the stone, stay out from under it, the view wide open too)
+      const clear = (y - 88 - c.y) * e.zoom - 68;
+      if (w > h && !r.run.done) { assert.ok(clear > 0, `${at}: his head is ${(-clear).toFixed(0)} px under the board`); if (r.run.n === 1 && c.y + c.viewportHeight * 0.97 > r.at.y + FLOOR) feet += 1 / 30; }
       if (whole) assert.ok(c.y < y - 200 && c.y + c.viewportHeight > r.at.y + FLOOR, `${at}: he is not whole in it: ${(c.y - y).toFixed(0)}, foot ${(c.y + c.viewportHeight - r.at.y - FLOOR).toFixed(0)}`);
     };
     const { t } = play('sure', 5, 'normal', see);
     while (t.room.run.done < END.over - 0.1) { t.sim.frame({}); see(t); }
+    // (the lead, 9:12 PM: a full second)
+    if (w > h) assert.ok(feet >= 1, `${w} by ${h}: the giant's feet are in it for ${feet.toFixed(1)} s`);
   }
+});
+
+test('how level it lies is seen: the bead rolls to the low side and lies in the gold exactly while it is level; too far slides back softly, the hand stays and little is lost; still for two seconds and not level, the gold blinks; a petal hangs over the face while he waits on the ledge', () => {
+  const t = toy('normal');
+  t.sim.frame({}); t.sim.frame({});
+  const look = (t.room as unknown as { look: { blink: number } }).look;
+  const q = t.room.petalAt(); assert.ok(q && Math.abs(q.x - t.room.at.x) < BROW.edge);
+  walkIn(t);
+  let blinks = 0, was = 9, slid = 0, gold = 0;
+  while (t.x() < 170) t.sim.frame({ right: true });
+  for (let i = 0; i < 30 * 40 && !t.room.run.done; i++) {
+    const s = t.room.run, y = s.y, n = s.n, lost = s.lost, part = s.part;
+    t.sim.frame({});
+    assert.equal(Math.abs(beadAt(s)) < goldOf(s), Math.abs(s.tilt) < Math.min(0.95, levelOf(s))); assert.ok(goldOf(s) >= gold || s.n > n, 'the gold gets shorter'); gold = goldOf(s);
+    if (s.lost > lost) { slid++; assert.equal(s.part, part); assert.ok(s.toY >= n * BROW.notch && s.toY >= y - BROW.less - 2); }
+    if (look.blink < was - 1) blinks++;
+    was = look.blink;
+  }
+  assert.ok(slid >= 1 && blinks >= 1, `${slid}, ${blinks}`);
 });

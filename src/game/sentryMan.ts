@@ -90,6 +90,8 @@ export interface Man {
   stir: number;
   /** no dust on him, and stirred: one eye comes half open (0..1) */
   peeks: number; snores: boolean;
+  /** he is this far off the floor (px): his shadow stays down */
+  up?: number;
 }
 
 /** the top he stands on at x, as he stands at y: within a step of it, the highest */
