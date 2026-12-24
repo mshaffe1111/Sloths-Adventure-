@@ -97,7 +97,7 @@ export function hall75Layout(s: Setting): DirectLayout {
   const home = (q: number) => L.beats.flatMap((b) => b.flags ?? []).filter((f) => f.x > q)[0], at = (name: string) => L.beats.find((b) => b.name.startsWith(name))!;
   // (the first three tiles are his alone; from the greeting on they belong to the next door's row: a tile bears one of them, not two)
   at('3').cracks = L.tiles.slice(0, 3).map(([x0, x1]) => ({ x0, x1, y: F, lands: F + SAND, home: { x: home(x0)?.x ?? x0 - 300, y: F } }));
-  L.doors.forEach((d, i) => { const from = L.doors[i - 1]?.door ?? L.tiles[2][1]; at(['6', '7', '9'][i]).heavy = { cracks: L.tiles.filter(([a, z]) => a > from && z < d.plate.x0).map(([x0, x1]) => ({ x0, x1, floor: F })), plate: d.plate, door: d.door, wants: d.wants, goOn: true }; });
+  L.doors.forEach((d, i) => { const from = L.doors[i - 1]?.door ?? L.tiles[2][1]; at(['6', '7', '9'][i]).heavy = { cracks: L.tiles.filter(([a, z]) => a > from && z < d.plate.x0).map(([x0, x1]) => ({ x0, x1, floor: F })), plate: d.plate, door: d.door, wants: d.wants, goOn: true, ...(i === L.doors.length - 1 ? { sill: L.sill } : {}) }; });
   for (const w of L.ways) { const b = L.beats.find((q) => q.x0 <= w.x0 && q.x1 > w.x0)!; b.ways = [...(b.ways ?? []), w]; }
   return { width: L.width, height: 1500, spawn: { x: 90, floor: F }, exit: L.exit, gray: true, fall: 'heart', beats: L.beats };
 }
