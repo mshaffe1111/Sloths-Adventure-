@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { chairToy } from './direct/chairsToy.ts';
 import { LEVEL_74, level74Layout } from './direct/level74.ts';
-import { HOUSE_PARTS, houseOf } from './houseStone.ts';
+import { HOUSE_PARTS, houseHides, houseOf } from './houseStone.ts';
 import type { Platform } from './types.ts';
 import type { HeadPiece } from './pieces/headPiece.ts';
 
@@ -23,4 +23,16 @@ test("every storey lies between two walls of the level, its floor inside it, one
     for (const p of solid) if ([26, 50, 300].includes(p.height) && !p.broken) assert.equal(h.floors.filter((f) => f.x0 === p.x && f.y === p.y).length, 1, `${s}: the floor at (${p.x}, ${p.y}) is drawn once`);
   }
   for (const [n, q] of Object.entries(HOUSE_PARTS)) assert.ok(q[0] + q[2] <= 1024 && q[2] > 0 && q[3] > 0, n);
+});
+
+test('NOTHING OF THE JUNGLE IS DRAWN BEHIND ITS STONE, and all of it where he can see out: at every step over the whole house, both ways up', () => {
+  const sim = chairToy(LEVEL_74, (q) => level74Layout(q, true), 'normal'), row = (sim.e.pieces.find((q: { kind: string }) => q.kind === 'head') as unknown as HeadPiece).row, h = houseOf(row.house!, row.path, row.end, sim.e.platforms), last = h.rooms.at(-1)!;
+  const open = [...h.rooms.flatMap((r) => r.windows.map((x) => [x - 120, x + 120, r.y1 - 319, r.y1])), [last.x1 + 54, last.x1 + 294, h.lip.y - 319, h.lip.y]]; let whole = 0, some = 0, past = 0;
+  for (const [w, t] of [[650, 1405], [1169, 540]]) for (let x = h.left - 700; x < h.right + 700; x += 90) for (let y = h.top - 500; y < last.y1; y += 90) {
+    const see = [x, x + w, y, y + t], q = houseHides(h, see, true), out = x < h.left && y < h.top + 1400 || y < h.top || x + w > h.right && y + t > last.y0 - 480;
+    assert.equal(q === null, out, `${see}`); if (!q) { past++; continue; }
+    // (a window in the picture lies between the two lines, whole)
+    const seen = open.filter(([a, b, u, v]) => b > x && a < x + w && v > y && u < y + t); assert.equal(q.to === Infinity, !seen.length, `${see}`); for (const [, , u, v] of seen) assert.ok(q.from <= u && q.to >= v, `${see}`); if (seen.length) some++; else whole++;
+  }
+  assert.ok(whole > 100 && some > 100 && past > 100, `${whole}, ${some}, ${past}`); assert.equal(houseHides(h, [5600, 6200, 3000, 4000], false), null, 'till its picture is in, all is drawn');
 });

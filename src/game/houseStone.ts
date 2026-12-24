@@ -67,6 +67,15 @@ const OUT = 480;
 /** and so far down its left one goes: under that nobody is outside of it (px) */
 const FACE = 1400;
 
+/**
+ * WHAT OF THE VIEW IT HIDES (left, right, top, foot): nothing of the jungle behind it need be drawn there (DIRECT-58, 12-24: two and a half screens of it lay under the wall). null: he sees past the house.
+ * Else the highest and the lowest line of the windows in the picture, which are open to the rain: over `from` and under `to` it is all stone; no window: from = to = Infinity, stone everywhere
+ */
+export function houseHides(h: House, [a, b, u, v]: readonly number[], ready = there): { from: number; to: number } | null {
+  const n = h.rooms.length, last = h.rooms[n - 1]; if (!ready || u < h.top || (a < h.left && u < h.top + FACE) || (b > h.right && v > last.y0 - OUT)) return null;
+  const open = [...h.rooms.flatMap((r) => r.windows.map((x) => [x, r.y1] as const)), [last.x1 + 174, h.lip.y] as const].filter(([x, y]) => x + 120 > a && x - 120 < b && y > u && y - 319 < v);
+  return open.length ? { from: Math.min(...open.map(([, y]) => y - 319)), to: Math.max(...open.map(([, y]) => y)) } : { from: Infinity, to: Infinity };
+}
 /** the house, in the world's px; `see`: what of the world is in the picture (left, right, top, foot) */
 export function drawHouse(g: G, h: House, [a, b, u, v]: readonly number[]): boolean {
   if (!loadHouse()) return false;
