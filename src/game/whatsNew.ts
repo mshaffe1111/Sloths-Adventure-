@@ -28,7 +28,7 @@ export const WHATS_NEW: Release[] = [
       'Both my thumbs listen now, even the one that rests on a card of words.',
       'Walls are walls again. A short jump or a bat can\'t pop me inside one.',
       'In a boss fight, the floor stays up above the buttons. I can see my feet!',
-      'In 6-7 you can no longer get stuck beside the first raft.',
+      'In 6-7 I can\'t get stuck beside the first raft any more.',
       'On her round tower, the words over my head show up at last. CHECKPOINT!',
       'My map fits! No name is cut off, and held sideways it is one long road.',
       'When I use my last life and continue, I\'m right back. No more waiting behind a sign!',
