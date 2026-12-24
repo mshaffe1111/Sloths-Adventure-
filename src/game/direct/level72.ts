@@ -12,12 +12,12 @@
  * NOT REGISTERED YET (registry.ts; the old 7-2 is still the game's): played as the toy 7-52 (`?fixture=climb`, `window.__play('7-52')`; as a page `build.py --toy climb`) till the lead says so.
  */
 import type { Beat, DirectLayout, DirectLevel, Floor, Setting } from './lay.ts';
-import type { ClimbRow, StonePlace } from '../climbStones.ts';
+import { stoneAgain, type ClimbRow, type StonePlace } from '../climbStones.ts';
 import type { WallSet } from '../wallWater.ts';
 
 /** its toy, till it is registered */
 export const WALL_TOY_72 = '7-52';
-export const WORDS_72 = { goal: "Climb the old wall. Don't get comfortable.", bless: 'Bless you.' } as const;
+export const WORDS_72 = { goal: "Climb the old wall. Don't get comfortable.", bless: 'Bless you.', again: "That's the one I just stood on." } as const;
 /** a wall's parts (px): the shaft; the wall behind it; the plank at the end of a stair, the foothold half way up each rise, a doorway; how thick a floor and a beam are; the sleepy stone's time in the wall (s) */
 export const WALL_72 = { shaft: 420, wall: 26, plank: 72, peg: 44, door: 132, floor: 20, beam: 16, sleepy: 0.8, face: 140, petal: 48 } as const;
 /** THE STONES STAND A REAL HOP APART: let go of, he glides on (engine.ts: the air brakes only with Down held), so a hop with a flick to the side carries him about 130 px while he rises 82. In the
@@ -37,6 +37,8 @@ export const FIRST_WALL: readonly Storey[] = [
   // (its first petal lies on the nose, to the left of him as he comes up: nothing else says that a nose is ground)
   { h: 420, stones: [], beams: 0, nose: { x: 210, over: 70, up: 490, petals: [[170, 70], [210, 280], [210, 350]] } },
 ];
+/** the storey (index) of the first wall that has its flag */
+export const FLAG_72 = FIRST_WALL.findIndex((s) => s.flag);
 export const SECOND_WALL: readonly Storey[] = [
   { h: 330, stones: left(RIGHT), beams: 1, room: 650, petals: [1] },
   { h: 660, stones: [[378, 82], [255, 165], [130, 248], [45, 330], [165, 412], [290, 495], [378, 577]], beams: 3, room: 650, petals: [2, 4], birds: [1] },
@@ -197,7 +199,9 @@ export function layout72(s: Setting, from: Start72 = 'foot'): DirectLayout {
         // (a thread of it at the foot, out of the nose; and wider with every few storeys, all the way up both walls)
         // (and behind the great face it stands on, broken: to the floor's line alone the bright sky under his chin was a pale box, seen from the storey below. The lead, 12-23)
         wallWater: waters(FIRST_BANDS_72, A, behind(FIRST_WALL, 130), FIRST_SET_72).map((w, i, l) => (i === l.length - 1 ? { ...w, crown: { x0: A.x0 - 170, x1: A.x1, h: 190, fall: 190 } } : w)),
-        says: [{ x: A.x0 + 60, text: WORDS_72.bless, story: 'Pokey', band: [yA - 260, yA + 30] }],
+        // (at the wall's first flag, as the stone he came up from comes out again over his head: SCOUT-W7's words, the lead's yes, 12-24. The narrator's line at the foot is wayside.ts's; nothing else is said here.
+        // The engine reads a band 48 px under his feet: without that he heard it only once he hopped, and who stood and looked never did)
+        says: [{ x: A.x0, text: WORDS_72.again, story: 'Pokey', on: stoneAgain(A.ys[FLAG_72]), band: [A.ys[FLAG_72 + 1] + 68, A.ys[FLAG_72] + 60] }, { x: A.x0 + 60, text: WORDS_72.bless, story: 'Pokey', band: [yA - 260, yA + 30] }],
       },
       {
         name: 'outside', x0: P.out, x1: P.inB,

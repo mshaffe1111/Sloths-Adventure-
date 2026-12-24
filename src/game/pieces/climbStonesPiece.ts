@@ -7,7 +7,7 @@ import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece
 import type { Platform } from '../types.ts';
 import { sound } from '../audio.ts';
 import { breathNow } from '../faceStone.ts';
-import { STONE, ledgeAt, newStoneRun, nextShown, outNow, slyStone, stepStone, stirStone, type ClimbLaid, type StoneEvent, type StoneRun } from '../climbStones.ts';
+import { STONE, ledgeAt, newStoneRun, nextShown, outNow, slyStone, stepStone, stoneAgain, wholeFloor, stirStone, type ClimbLaid, type StoneEvent, type StoneRun } from '../climbStones.ts';
 import { askStones, drawNextEyes, drawStone, warmStones } from '../climbStonesArt.ts';
 
 /** the bar at the top of the screen covers this much of the view (css px, upright and sideways: cameraFollow.ts's band) */
@@ -31,6 +31,11 @@ export class ClimbStonesPiece implements StagePiece {
   private readonly shaft: Array<{ top: number; foot: number; rise: number }>;
   /** the last ground he stood on: where his feet are, as the stones take it while he is in the air. One that stays home is none (Stone.home) */
   private feet = NaN;
+  /** the last of the shafts' whole floors he stood on (its top): stoneAgain's */
+  private floor = NaN;
+  /** the last stone he trod on, and the one he came to that floor from: only THAT one is "the one I just stood on" */
+  private last: StoneRun | null = null;
+  private from: StoneRun | null = null;
 
   /** each shaft's whole floors, from wall to wall (their tops), and the noses of the stage (sneeze.ts): on one of those a stone of this storey is left alone */
   private floors: number[][] = [];
@@ -45,7 +50,7 @@ export class ClimbStonesPiece implements StagePiece {
   settle() { warmStones(); }
   private find(host: PieceHost) {
     if (this.plats.length && this.plats.every((q) => q.every((p) => host.platforms.includes(p)))) return;
-    this.floors = this.rows.map((c) => host.platforms.filter((q) => q.x <= c.x0 + 4 && q.x + q.width >= c.x1 - 4).map((q) => q.y));
+    this.floors = this.rows.map((c) => host.platforms.filter((q) => wholeFloor(c, q.x, q.x + q.width)).map((q) => q.y));
     this.plats = this.rows.map((c) => c.ids.map((id) => host.platforms.find((q) => q.id === id)!));
   }
   /** the eyes at this place are on his screen now, clear of the bar at its top */
@@ -66,6 +71,8 @@ export class ClimbStonesPiece implements StagePiece {
       BOX.x0 = c.x0 + INSET; BOX.x1 = c.x1 - INSET; BOX.y0 = p.y - Math.max(170, Math.min(S.rise, RISE)) - 24; BOX.y1 = p.y + 24;
       host.frame(BOX); host.focus(BOX);
       const mine = p.grounded ? this.plats[k].findIndex((q) => q && q.id === host.standingOnId) : -1;
+      if (mine >= 0 && !home) this.last = this.runs[k][mine];
+      else if (p.grounded) { const y = this.floors[k].find((q) => Math.abs(q - p.y) < 2); if (y !== undefined) { this.floor = y; this.from = this.last; } }
       const storey = p.grounded && this.noses.has(host.standingOnId) ? this.floors[k].reduce((a, y) => (y < p.y - 8 && y > a ? y : a), -Infinity) : undefined;
       c.stones.forEach((s, i) => {
         const r = this.runs[k][i], to = r.phase === 'breath' ? r.to : Math.min(r.at + 1, s.places.length - 1), seen = to === r.at || this.sees(s.places[to], host);
@@ -79,6 +86,8 @@ export class ClimbStonesPiece implements StagePiece {
           stirStone(r, dt, right.tries >= STONE.tries[host.easy ? 0 : 1] && p.grounded && !home && s.places[r.at].y < p.y - STONE.over && this.sees(s.places[r.at], host));
         }
         if (!ev) return;
+        // (the one he stood on, out again over his head)
+        if (ev === 'out' && r === this.from && r.trod && s.places[r.at].y < p.y - STONE.over && p.y <= this.floor + 1) host.moment?.(stoneAgain(this.floor));
         if (ev === 'heard' && s.rival) this.forks[k].find((f) => f.stone === s.rival!.stone && f.place === s.rival!.place)!.tries++;
         this.log.push({ t: host.t, row: k, stone: i, what: ev, at: r.at });
         if (ev === 'heard') { sound.playStoneHears(); if (s.home) sound.playWhoosh(); } else if (ev === 'in') sound.playPuzzle('lift'); else sound.playRock();
@@ -91,7 +100,7 @@ export class ClimbStonesPiece implements StagePiece {
     if (!q) return;
     q.x = at.x; q.y = s.places[r.at].y; q.broken = outNow(r) < STONE.solid;
   }
-  respawn(host: PieceHost) { this.find(host); this.feet = NaN; this.runs = this.rows.map((c) => c.stones.map(newStoneRun)); this.rows.forEach((c, k) => c.stones.forEach((_, i) => this.place(k, i))); }
+  respawn(host: PieceHost) { this.find(host); this.feet = this.floor = NaN; this.last = this.from = null; this.runs = this.rows.map((c) => c.stones.map(newStoneRun)); this.rows.forEach((c, k) => c.stones.forEach((_, i) => this.place(k, i))); }
 
   /** no card over the eyes that show him where */
   guideWants(out: Array<{ x0: number; y0: number; x1: number; y1: number }>) {
