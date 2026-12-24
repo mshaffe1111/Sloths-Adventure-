@@ -135,7 +135,8 @@ function house(c: Ctx, r: HallLaid, [a0, b0, u0, v0]: readonly number[]) {
   }
   // (under it all; and a hole in the lowest floor goes down into the dark)
   if (v0 > y1) {
-    c.fillStyle = '#0a0b0f'; c.fillRect(Math.max(A, 0), y1, Math.min(B, W) - Math.max(A, 0), foot - y1);
+    // (from a little higher than the lowest floor's foot, which is uneven: a hairline of evening showed under it, DIRECT-59)
+    c.fillStyle = '#0a0b0f'; c.fillRect(Math.max(A, 0), y1 - 4, Math.min(B, W) - Math.max(A, 0), foot - y1 + 4);
     mass(A, 0, y1, foot); mass(W, B, y1, foot); holdDim(c, 0, -1, -A, y1, foot); holdDim(c, W, 1, B - W, y1, foot);
     for (const [a, b] of floorRuns(r, low)) if (b - a < 46) for (let y = y1; y < Math.min(foot, y1 + 400); y += 200) holdPut(c, 'postLong', a, y, (b - a) / 22, 1); else mass(Math.max(0, a), Math.min(W, b), y1, foot);
     holdPut(c, 'dark', A, y1, (B - A) / 8, 1.2);
