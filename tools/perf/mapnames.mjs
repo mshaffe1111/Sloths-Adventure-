@@ -28,6 +28,8 @@ for (const [how, width, height] of SIZES) {
     fs.mkdirSync(out, { recursive: true });
     for (const id of ['1-10', '7-5', '4-3']) { while (Number((await page.locator('.wm-card-k span').innerText()).match(/(\d+)-/)?.[1]) !== Number(id.split('-')[0])) { const b = Number((await page.locator('.wm-card-k span').innerText()).match(/(\d+)-/)[1]) < Number(id.split('-')[0]) ? 'Next' : 'Previous'; await page.locator(`.wm-arrow[aria-label="${b} world"]`).evaluate((e) => e.click()); await page.waitForTimeout(700); } await page.locator('.map-node').nth(Number(id.split('-')[1]) - 1).evaluate((e) => { if (!e.classList.contains('sel')) e.click(); }); await page.waitForTimeout(900); await page.screenshot({ path: `${out}/${width}-${id}.png` });}
   }
+  // (measured on a stage with a best time: the map opens on the next one to play, a hidden room, which has none)
+  await page.locator('.map-node.done').first().evaluate((e) => { if (!e.classList.contains('sel')) e.click(); }); await page.waitForTimeout(700);
   const rows = await page.evaluate((levels) => {
     const card = document.querySelector('.wm-card'), n = card.querySelector('.wm-card-name'), k = card.querySelector('.wm-card-k span'), d = card.querySelector('.wm-card-desc'), keep = [n.textContent, k.textContent, d?.textContent], o = [];
     for (const l of levels) {
