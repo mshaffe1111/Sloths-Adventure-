@@ -1,0 +1,4 @@
+RED   he is sucked up into a channel over him  <- a channel in the air: its bed is the floor it stands on; what lies below is a floor like a
+RED   the landing under a channel is its bed  <- a channel in the air: its bed is the floor it stands on; what lies below is a floor like a
+RED   the map loses what lies under  <- a channel in the air: its bed is the floor it stands on; what lies below is a floor like a
+3 of 3 planted faults turn the test red

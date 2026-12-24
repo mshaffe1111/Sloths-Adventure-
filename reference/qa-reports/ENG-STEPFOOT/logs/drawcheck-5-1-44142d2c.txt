@@ -1,0 +1,22 @@
+draw check: 5-1 at q0, upright and sideways, 4 spots each
+[land 19:40:22] 5-1 land 49s 4 spots, 32 counted frames, 150 sites 
+[port 19:40:28] 5-1 port 54s 4 spots, 32 counted frames, 174 sites 
+
+✓ 5-1 port
+  note shrunkOver2_5x 6.00 at spot 3 (x 32910) (reported; fails over 32)
+      src/game/bossFx.ts:67 (drawFx) 1.50/frame  | if (src) ctx.drawImage(src, 0, 0, f.w, f.h, -w * ax, -h * ay, w, h);
+      src/game/protoArt.ts:996 (drawBranchArt) 0.50/frame  | for (const c of branchSlices(p, own ? measureFrame(own, 'dry') : measure(name), fr.w, fr.h
+      src/game/w5Art.ts:65 (drawW5) 0.25/frame  | else ctx.drawImage(img!, f.x, f.y, f.w, f.h, -w / 2, -h, w, h);
+      src/game/sheetBake.ts:127 (drawSheet) 0.03/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+✓ 5-1 land
+  note shrunkOver2_5x 13.00 at spot 3 (x 32910) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 2.69/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/bossFx.ts:67 (drawFx) 1.50/frame  | if (src) ctx.drawImage(src, 0, 0, f.w, f.h, -w * ax, -h * ay, w, h);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.75/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/protoArt.ts:996 (drawBranchArt) 0.75/frame  | for (const c of branchSlices(p, own ? measureFrame(own, 'dry') : measure(name), fr.w, fr.h
+      src/game/w5Art.ts:65 (drawW5) 0.50/frame  | else ctx.drawImage(img!, f.x, f.y, f.w, f.h, -w / 2, -h, w, h);
+
+played 2 of 2 asked (scenario x orientation)
+
+PASS (70 s; raw results in /tmp/drawcheck-xpTXx9)
+EXIT 0
