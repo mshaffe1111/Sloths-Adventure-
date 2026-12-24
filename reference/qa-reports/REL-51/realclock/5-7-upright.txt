@@ -1,0 +1,7 @@
+5-7 upright (tall): 25779 screen frames, gap middle 16.7 p95 16.8 p99 33.4 worst 166.6 ms, quality ended at 0
+  gaps of 80 ms or more: 166.6@2399,890 116.7@2427,888 83.4@2456,886
+  166 ms at x 2399 y 890: drawImage 131 | renderScenery scenery.ts 92 | lightStrip scenery.ts 54 | drawStrip scenery.ts 53 | stripFoot scenery.ts 47 | drawHigh highBackdrop.ts 38 | draw limbArt.ts 36 | paint pieces/backdropPiece.ts 36 | draw stillTiles.ts 36
+  117 ms at x 2456 y 886: drawImage 101 | drawStrip scenery.ts 81 | lightStrip scenery.ts 81 | renderScenery scenery.ts 81 | drawFitted scenery.ts 80 | planned scenery.ts 80 | plan scenery.ts 80 | makeFit scenery.ts 79 | stripFoot scenery.ts 77
+  77 ms at x 2456 y 886: drawImage 54 | renderScenery scenery.ts 33 | plan scenery.ts 32 | drawFitted scenery.ts 31 | drawStrip scenery.ts 31 | lightStrip scenery.ts 31 | makeFit scenery.ts 31 | planned scenery.ts 31 | sinkInDark scenery.ts 21
+  77 ms at x 2079 y 568: drawW5 w5Art.ts 30 | restore 29 | drawImage 22 | stampSoft softStamp.ts 22 | (program) 20 | drawBack w5Play.ts 20 | bell w5RudeLook.ts 19 | drawRude w5RudeLook.ts 19 | (anon) w5RudePlay.ts 19
+  72 ms at x 2007 y 4734: restore 54 | drawW5 w5Art.ts 36 | bell w5RudeLook.ts 36 | drawRude w5RudeLook.ts 36 | (anon) w5RudePlay.ts 36 | drawCamp w5RudePlay.ts 36 | drawBack w5RudePlay.ts 36 | drawBack w5Play.ts 36 | drawLightRow w5LightLook.ts 17
