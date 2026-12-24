@@ -10,7 +10,7 @@
  *   - each state of the water a walk of its own, in the order he brings them about: he goes to the wheel, turns it, sees the picture run and come back, and goes on from there; what
  *     calls a sea and is carried by it waits for it to come (tide.ts).
  * It is the QUICKEST way with nothing lost: no look about, no wait for a shadow under him, no second try. Against the typical bot, Normal, 12-23 (routeTime.test.ts holds them together):
- * 6-1 -6%, 6-2 -25% (about 40 s: it does not know the waits for the hungry one who strolls under him), 6-6 +3%, 6-7 +6%, 6-8 +5%, 6-9 -13%. So it can read a little long, and never says by
+ * 6-1 -6%, 6-2 -25% (about 40 s: it does not know the waits for the hungry one who strolls under him), 6-4 +6%, 6-6 +3%, 6-7 +6%, 6-8 -5%, 6-9 -13%. So it can read a little long, and never says by
  * how much a level must be longer. A level with neither claw root nor moving water never comes here: its number is what it was.
  */
 import type { GeneratedStage } from './stageGenerator.ts';

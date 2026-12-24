@@ -1,4 +1,4 @@
-/** The way he really goes, in seconds (routeTime.ts), held to the bots that play it (castBots, Normal, touch, seeds 1 to 4, 12-23, on t-w6-scout c5ae6e1dd). */
+/** The way he really goes, in seconds (routeTime.ts), held to the bots that play it (castBots, Normal, touch, seeds 1 to 4, 12-23 8:12 PM, on t-w6-scout 9324bd941: all nine levels with their last cures; a level that is laid anew is PLAYED anew here). */
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { generateAllLevels } from './worldsData.ts';
@@ -11,15 +11,15 @@ import { CLAW } from './clawRoot.ts';
 const config = (id: string) => generateAllLevels().find((l) => l.id === id)!;
 const made = new Map<string, GeneratedStage>(), build = (id: string): GeneratedStage => made.get(id) ?? made.set(id, generateStage(config(id))).get(id)!;
 /** the typical bot's runs and the quick one's (s): nobody lifted, every one at the door.
- *  TWO LIMITS, known (the lead, 12-23): 6-2 reads about 40 s SHORT (130 against 173: the waits for the hungry one under him are not in the model), and 6-7 and 6-8 read up to 6% LONG
- *  (144 against 136, 139 against 133). So a level this model passes by less than 6% is played before it is called long enough */
+ *  TWO LIMITS, known (the lead, 12-23): 6-2 reads about 40 s SHORT (130 against 173: the waits for the hungry one under him are not in the model), and 6-4, 6-6 and 6-7 read up to 6% LONG
+ *  (164 against 155, 149 against 145, 149 against 141). So a level this model passes by less than 6% is played before it is called long enough */
 const PLAYED: Record<string, { middle: number[]; expert: number[] }> = {
   '6-1': { middle: [173, 165, 164, 172], expert: [158, 160, 156, 167] },
   '6-2': { middle: [177, 173, 172, 170], expert: [165, 163, 163, 175] },
   '6-4': { middle: [155, 154, 155, 155], expert: [152, 153, 152, 148] },
   '6-6': { middle: [142, 141, 146, 150], expert: [138, 141, 138, 144] },
-  '6-7': { middle: [129, 128, 144, 142], expert: [126, 128, 137, 135] },
-  '6-8': { middle: [125, 141, 137, 130], expert: [132, 131, 151, 135] },
+  '6-7': { middle: [148, 135, 142, 139], expert: [133, 136, 133, 140] },
+  '6-8': { middle: [129, 140, 162, 154], expert: [129, 140, 116, 138] },
   '6-9': { middle: [194, 194, 190, 185], expert: [188, 187, 181, 190] },
 };
 
