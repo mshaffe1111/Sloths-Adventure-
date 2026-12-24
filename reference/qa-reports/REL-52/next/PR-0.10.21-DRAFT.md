@@ -1,6 +1,6 @@
 # Release 0.10.21: all the way up to her parlour (5-5 to 5-9 rebuilt)
 
-**Candidate:** `t-eng-w5join`, frozen at `bdaed9ed4564bb327565a753442e2fab9ffb48d4`. Its full candidate run: 51469868033, {{CI_LINE}} Built on 0.10.20 (PR #97, main `ba83039a1708e9db2fc63feadcbb327c9171e13c`).
+**Candidate:** `t-eng-w5join`, frozen at `bdaed9ed4564bb327565a753442e2fab9ffb48d4`. Its full candidate run: 51469868033, {{CI_LINE}} The branch's tip, `4e3c255cb`, is one commit further: it writes this result into a report and touches no file of the game, so GitHub runs nothing on it. Built on 0.10.20 (PR #97, main `ba83039a1708e9db2fc63feadcbb327c9171e13c`).
 **Merging:** please use **"Create a merge commit"** (the other two buttons would stop the live site from publishing).
 
 ## What a player gets
