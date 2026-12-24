@@ -10,6 +10,8 @@
  */
 import { INK, at, bake, crack, line, moss, rand, stone } from '../w7-greatbird/greatStoneBirdArt.ts';
 
+export { paintParts } from '../w7-greatbird/greatStoneBirdArt.ts';
+
 type C = CanvasRenderingContext2D;
 type P2 = readonly [number, number];
 export type Kind = 0 | 1;
@@ -55,11 +57,15 @@ const ball = (kind: Kind) => bake(`roller${kind}`, -80, -80, 160, 160, (g) => {
   else for (let i = 0; i < 3; i++) { g.save(); g.rotate(i * THIRD); crack(g, 'M-7 -48 L0 -59 L7 -48 Z', 2.4); crack(g, 'M-30 44 L-20 47 M20 47 L30 44', 2.2); g.restore(); }
   crack(g, kind ? 'M-46 40 L-36 30 L-40 22' : 'M58 14 L48 18 L44 28 L36 30', 2);
   g.restore();
-  g.save(); if (!kind) { g.rotate(-0.5); moss(g, [[-38, -47], [-24, -58], [0, -63], [22, -59], [34, -52]], 11, 211); } else moss(g, [[-22, -56], [-12, -68], [0, -72], [12, -68], [19, -58]], 10, 223); g.restore();
   g.strokeStyle = INK; g.lineWidth = 4.2; g.stroke(p);
 });
-/** the light that stays where it is: from the upper left, and the dark at its foot. It fades out inside the smaller of the two stones, whichever way that is turned */
-const light = () => bake('rollerLight', -64, -64, 128, 128, (g) => { glow(g, -17, -21, 38, 32, 'rgba(255, 248, 220, 0.62)'); glow(g, 12, 25, 42, 28, 'rgba(48, 34, 26, 0.46)'); });
+/** the moss on it: it turns with the stone, over the light */
+const grown = (kind: Kind) => bake(`rollerMoss${kind}`, -80, -80, 160, 160, (g) => {
+  g.save(); if (!kind) { g.rotate(-0.5); moss(g, [[-38, -47], [-24, -58], [0, -63], [22, -59], [34, -52]], 11, 211); } else moss(g, [[-22, -56], [-12, -68], [0, -72], [12, -68], [19, -58]], 10, 223); g.restore();
+});
+/** the light and the line, which stay where they are while the stone turns under them. The three-cornered one's edge moves, so it has eight, each for a piece of a third of a turn */
+const LIGHTS = [1, 8] as const;
+const light = (kind: Kind, i: number) => bake(`rollerLight${kind}${i}`, -72, -74, 144, 146, (g) => { glow(g, -17, -21, 38, 32, 'rgba(255, 248, 220, 0.62)'); glow(g, 12, 25, 42, 28, 'rgba(48, 34, 26, 0.46)'); });
 /** an eye: 0 shut, a lid cut in stone; 1 half; 2 open; 3 shut and glad */
 const eye = (kind: Kind, k: 0 | 1 | 2 | 3) => bake(`rollerEye${kind}${k}`, -20, -20, 40, 40, (g) => {
   if (k === 3) { crack(g, 'M-12 5 Q0 -12 12 5', 4); return; }
@@ -86,13 +92,15 @@ const brow = (kind: Kind) => bake(`rollerBrow${kind}`, -18, -8, 36, 16, (g) => s
 
 export interface HeadState {
   /** each eye: 0 shut .. 1 open */ open?: readonly [number, number]; /** the way it means to go (-1..1) */ look?: number; /** how flat a landing has it (0..1) */ press?: number; /** its mouth, open (0..1) */ oh?: number;
-  /** it bumped its nose (0..1) */ sorry?: number; /** it has its body again (0..1) */ glad?: number;
+  /** it bumped its nose (0..1) */ sorry?: number; /** it has its body again (0..1) */ glad?: number; /** how it leans on its body, asleep against its friend (rad) */ tilt?: number;
 }
 /** a head as it is now: (x, y) as the engine's ball has it, `turn` how far round it has gone (rad) */
 export function drawRoller(ctx: C, kind: Kind, x: number, y: number, turn: number, s: HeadState = {}) {
   const press = s.press ?? 0, look = s.look ?? 0, glad = clamp(s.glad ?? 0), sorry = clamp(s.sorry ?? 0), open = s.open ?? [0, 0], oh = s.oh ?? 0, m = middle(kind, turn);
-  ctx.save(); ctx.translate(x, y + R); ctx.scale(1 + 0.1 * press, 1 - 0.13 * press); ctx.translate(0, m - R);
-  at(ctx, ball(kind), 0, 0, turn); at(ctx, light(), 0, 0);
+  ctx.save(); ctx.translate(x, y + R); if (s.tilt) ctx.rotate(s.tilt); ctx.scale(1 + 0.05 * press, 1 - 0.05 * press); ctx.translate(0, m - R);
+  at(ctx, ball(kind), 0, 0, turn);
+  if (kind) { const step = THIRD / LIGHTS[1], u = ((turn % THIRD) + THIRD) % THIRD, i = Math.round(u / step); at(ctx, light(1, i % LIGHTS[1]), 0, 0, u - i * step); } else at(ctx, light(0, 0), 0, 0);
+  at(ctx, grown(kind), 0, 0, turn);
   // the face stays upright, and slides over to the side it looks
   const f = look * 10, sit = kind ? 20 : 22, ey = kind ? -9 : -11; ctx.translate(f, 0);
   if (!kind) for (const d of [-1, 1]) at(ctx, cheek(), d * 31, 10);
@@ -109,8 +117,9 @@ export function drawRoller(ctx: C, kind: Kind, x: number, y: number, turn: numbe
 
 // ---------------- a body
 /** sitting it is 228 to its rim and 356 with its head on; it gets up by `rise`; its arms: shoulder, elbow, palm */
-export const KEEPER = { rise: 100, seat: 228, upper: 76, fore: 84, palm: 84 } as const;
-export interface KeeperPose { /** 0 sits .. 1 stands */ up?: number; /** 0 its hands on its knees .. 1 both palms up beside its head */ arms?: number; /** its breath (s) */ t?: number }
+export const KEEPER = { rise: 100, seat: 228, upper: 100, fore: 104, palm: 84 } as const;
+export interface At { x: number; y: number }
+export interface KeeperPose { /** 0 sits .. 1 stands */ up?: number; /** its left and its right hand (as we see them): where the middle of the palm's flat top is; none: on its knee */ hands?: readonly [At | null, At | null]; /** its breath (s) */ t?: number }
 const DEPTH = [30, 46] as const; // (how deep the hollow between its shoulders is)
 /** the lower part of a head as it sits in its hollow: the hollow's own edge, from the left rim to the right one; (0, 0) its lowest point */
 function hollow(kind: Kind): P2[] {
@@ -131,6 +140,8 @@ const torso = (kind: Kind) => bake(`keeperBody${kind}`, -140, -64, 280, 270, (g)
   } });
   if (kind) { moss(g, [[-113, -14], [-108, -20], [-90, -31], [-70, -39]], 13, 181); moss(g, [[84, -34], [100, -26], [112, -18]], 9, 183); } else { moss(g, [[-114, 4], [-102, -14], [-84, -26], [-66, -30]], 14, 185); moss(g, [[76, -28], [96, -18], [108, -4]], 9, 187); }
 });
+/** the head's shade on its own chest */
+const chin = () => bake('keeperChin', -80, -30, 160, 100, (g) => glow(g, 0, 6, 60, 30, 'rgba(24, 18, 16, 0.5)'));
 /** shin and foot, the knee at the top: (0, 0) on the floor */
 const leg = (kind: Kind) => bake(`keeperLeg${kind}`, -52, -126, 104, 132, (g) => {
   stone(g, kind ? 'M-32 -112 L30 -112 L34 -30 L44 -22 L46 0 L-40 0 L-38 -24 L-34 -32 Z' : 'M-34 -84 C-36 -122 34 -122 34 -84 L34 -32 C50 -26 50 -6 42 0 L-38 0 C-46 -10 -44 -26 -34 -32 Z', [-46, -118, 48, 0], { base: BASE[kind], seed: 191 + kind, ink: 4, more: () => { glow(g, -6, -92, 32, 24, 'rgba(255, 246, 214, 0.45)'); line(g, 'M-33 -32 Q0 -24 35 -31', 2.4, 'rgba(23, 25, 26, 0.6)'); for (const x of [-14, 8, 28]) crack(g, `M${x} -12 L${x + 1} -1`, 2.2); if (kind) crack(g, 'M-32 -74 L32 -74', 2.2); } });
@@ -139,8 +150,8 @@ const leg = (kind: Kind) => bake(`keeperLeg${kind}`, -52, -126, 104, 132, (g) =>
 /** what shows of its thigh once it stands, behind the body: from the knee (0, 0) up */
 const thigh = (kind: Kind) => bake(`keeperThigh${kind}`, -34, -70, 68, 104, (g) => stone(g, kind ? 'M-27 -66 L27 -66 L27 30 L-27 30 Z' : 'M-29 -66 L29 -66 C32 -30 30 0 28 30 L-28 30 C-30 0 -32 -30 -29 -66 Z', [-32, -68, 32, 32], { base: BASE[kind], seed: 217 + kind, ink: 4, dim: 0.22 }));
 /** the upper arm and the forearm: from (0, 0) down */
-const upper = (kind: Kind) => bake(`keeperUpper${kind}`, -30, -28, 60, 142, (g) => stone(g, kind ? 'M-24 -18 L22 -20 L21 82 L-20 84 Z' : 'M-25 0 C-25 -30 25 -30 25 0 C27 36 23 70 20 86 L-20 86 C-23 70 -27 36 -25 0 Z', [-28, -26, 28, 88], { base: BASE[kind], seed: 195 + kind, ink: 3.8, more: () => { crack(g, 'M-23 46 Q0 54 23 45', 2.2); } }));
-const fore = (kind: Kind) => bake(`keeperFore${kind}`, -28, -26, 56, 130, (g) => { stone(g, kind ? 'M-21 -16 L20 -17 L18 86 L-18 86 Z' : 'M-21 0 C-21 -25 21 -25 21 0 C22 34 20 70 17 88 L-17 88 C-20 70 -22 34 -21 0 Z', [-24, -22, 24, 90], { base: BASE[kind], seed: 197 + kind, ink: 3.8, more: () => { for (const y of [66, 75]) line(g, `M-19 ${y} Q0 ${y + 6} 19 ${y}`, 2.6, 'rgba(23, 25, 26, 0.55)'); } }); });
+const upper = (kind: Kind) => bake(`keeperUpper${kind}`, -30, -28, 60, 142, (g) => stone(g, kind ? 'M-24 -18 L22 -20 L21 106 L-20 108 Z' : 'M-25 0 C-25 -30 25 -30 25 0 C27 40 23 80 20 110 L-20 110 C-23 80 -27 40 -25 0 Z', [-28, -26, 28, 112], { base: BASE[kind], seed: 195 + kind, ink: 3.8, more: () => { crack(g, 'M-23 46 Q0 54 23 45', 2.2); } }));
+const fore = (kind: Kind) => bake(`keeperFore${kind}`, -28, -26, 56, 150, (g) => { stone(g, kind ? 'M-21 -16 L20 -17 L18 104 L-18 104 Z' : 'M-21 0 C-21 -25 21 -25 21 0 C22 40 20 84 17 104 L-17 104 C-20 84 -22 40 -21 0 Z', [-24, -22, 24, 106], { base: BASE[kind], seed: 197 + kind, ink: 3.8, more: () => { for (const y of [80, 90]) line(g, `M-19 ${y} Q0 ${y + 6} 19 ${y}`, 2.6, 'rgba(23, 25, 26, 0.55)'); } }); });
 /** its hand on its knee, from the front; the right one */
 const paw = (kind: Kind) => bake(`keeperPaw${kind}`, -34, -20, 68, 54, (g) => { for (const [i, x] of [-20, -6, 8, 21].entries()) stone(g, `M${x - 7} 0 L${x + 7} 0 L${x + 6} ${22 - i} Q${x} ${29 - i} ${x - 6} ${22 - i} Z`, [x - 8, -2, x + 8, 29], { base: BASE[kind], ink: 3, seed: 201 + i, edge: 4 }); stone(g, kind ? 'M-28 -14 L28 -15 L29 6 L-29 7 Z' : 'M-28 4 C-32 -20 32 -20 29 4 Q0 13 -28 4 Z', [-30, -17, 30, 10], { base: PALE[kind], ink: 3.4, seed: 207, edge: 5 }); });
 /** its open palm, a thing to stand on: (0, 0) the middle of its flat top, `KEEPER.palm` wide; the thumb on the side of its head */
@@ -149,25 +160,33 @@ const palm = (kind: Kind) => bake(`keeperPalm${kind}`, -56, -22, 112, 66, (g) =>
   stone(g, 'M-46 2 L-43 0 L42 0 L45 3 C46 18 30 34 16 38 L-16 38 C-32 34 -48 20 -46 2 Z', [-48, -1, 47, 40], { base: PALE[kind], ink: 3.6, seed: 213, edge: 5, more: () => { g.fillStyle = 'rgba(255, 250, 228, 0.92)'; g.fillRect(-50, 0, 100, 6); g.fillStyle = 'rgba(58, 42, 30, 0.35)'; g.fillRect(-50, 6, 100, 1.8); for (const x of [-26, -8, 10]) line(g, `M${x} 9 Q${x + 1} 20 ${x + 5} 29`, 2.2, 'rgba(23, 25, 26, 0.55)'); } });
 });
 
-/** where things are on it now: the lowest point of its hollow, its shoulders, its palms (their flat tops), its brow is the top of the head */
+/** where things are on it now: the lowest point of its hollow, its head's ball, a shoulder (d -1 left, 1 right), a hand on its knee, how far its palm can go from the shoulder */
 export function keeperAt(kind: Kind, x: number, y: number, s: KeeperPose = {}) {
-  const up = ease(clamp(s.up ?? 0)), arms = clamp(s.arms ?? 0), sigh = Math.sin((s.t ?? 0) * 1.5) * 1.4, rest = y - KEEPER.seat - KEEPER.rise * up + DEPTH[kind] - 30 + sigh, a = ease(arms);
-  // (from the knee out and round, then up: never through its own face)
-  const hand = (d: 1 | -1) => ({ x: x + d * (mix(62, 112, a) + 52 * Math.sin(a * Math.PI)), y: mix(y - 116, rest - 162, a) }), shoulder = (d: 1 | -1) => ({ x: x + d * 104, y: rest + 14 });
-  return { /** the head's ball: its middle, and how it is turned */ head: { x, y: rest - R, turn: SEAT[kind] }, rest, shoulder, hand };
+  const up = ease(clamp(s.up ?? 0)), sigh = Math.sin((s.t ?? 0) * 1.5) * 1.4, rest = y - KEEPER.seat - KEEPER.rise * up + DEPTH[kind] - 30 + sigh;
+  return { /** the head's ball: its middle, and how it is turned */ head: { x, y: rest - R, turn: SEAT[kind] }, rest, shoulder: (d: 1 | -1): At => ({ x: x + d * 100, y: rest + 14 }), knee: (d: 1 | -1): At => ({ x: x + d * 60, y: y - 116 }), far: KEEPER.upper + KEEPER.fore - 6 };
+}
+/** a hand on its way from the knee (u 0) to `to` (u 1): out and round, never through its own belly. Under 0.3 give the pose no hand at all: it still lies on the knee */
+export function keeperHand(kind: Kind, x: number, y: number, s: KeeperPose, d: 1 | -1, to: At, u: number): At | null {
+  if (u < 0.3) return null;
+  const a = keeperAt(kind, x, y, s).knee(d), k = ease((u - 0.3) / 0.7), side = Math.sign(to.x - x) || d; return { x: mix(a.x + d * 44, to.x, k) + side * 46 * Math.sin(k * Math.PI), y: mix(a.y - 10, to.y, k) };
 }
 /** the body as it is now. `head`: draw it between (the arms go in front of it); it gets the ball's middle and turn */
 export function drawKeeper(ctx: C, kind: Kind, x: number, y: number, s: KeeperPose = {}, head?: (x: number, y: number, turn: number) => void) {
-  const q = keeperAt(kind, x, y, s), raised = (s.arms ?? 0) > 0.4;
+  const q = keeperAt(kind, x, y, s);
   if ((s.up ?? 0) > 0.05) for (const d of [-1, 1] as const) at(ctx, thigh(kind), x + d * 54, y - 96, 0, d, 1);
   at(ctx, torso(kind), x, q.rest, 0);
-  if (head) head(q.head.x, q.head.y, q.head.turn);
+  if (head) { at(ctx, chin(), x, q.rest); head(q.head.x, q.head.y, q.head.turn); }
   for (const d of [-1, 1] as const) at(ctx, leg(kind), x + d * 54, y, 0, d, 1);
   for (const d of [-1, 1] as const) {
-    const a = q.shoulder(d), h = q.hand(d), wrist = raised ? h.y + 34 : h.y - 8, dx = h.x - a.x, dy = wrist - a.y, U = KEEPER.upper, F = KEEPER.fore - 8, far = Math.min(U + F - 0.5, Math.hypot(dx, dy)), to = Math.atan2(dy, dx), bend = Math.acos(clamp((U * U + far * far - F * F) / (2 * U * far))), u = to + (raised ? 1 : -1) * d * bend, ex = a.x + Math.cos(u) * U, ey = a.y + Math.sin(u) * U;
-    at(ctx, upper(kind), a.x, a.y, u - Math.PI / 2, d, 1); at(ctx, fore(kind), ex, ey, Math.atan2(wrist - ey, h.x - ex) - Math.PI / 2, d, 1);
-    if (raised) at(ctx, palm(kind), h.x, h.y, 0, -d, 1); else at(ctx, paw(kind), h.x, h.y, 0, d, 1);
+    const to = s.hands?.[d < 0 ? 0 : 1] ?? null, a = q.shoulder(d), h = to ?? q.knee(d), wy = to ? h.y + 32 : h.y - 8, dx = h.x - a.x, dy = wy - a.y,
+      // (a near hand: the elbow comes toward us, and the arm looks shorter; it never sticks out like a wing)
+      near = Math.max(0.66, Math.min(1, (Math.hypot(dx, dy) / (KEEPER.upper + KEEPER.fore)) * 1.3)), U = KEEPER.upper * near, F = (KEEPER.fore - 4) * near, far = Math.min(U + F - 0.5, Math.max(Math.abs(U - F) + 1, Math.hypot(dx, dy))), way = Math.atan2(dy, dx), bend = Math.acos(clamp((U * U + far * far - F * F) / (2 * U * far)));
+    // (its elbow out and down, the way elbows hang)
+    let u = 0, best = -Infinity; for (const b of [-bend, bend]) { const v = (to ? 1 : -0.4) * Math.sin(way + b) + 0.9 * d * Math.cos(way + b); if (v > best) { best = v; u = way + b; } }
+    const ex = a.x + Math.cos(u) * U, ey = a.y + Math.sin(u) * U;
+    at(ctx, upper(kind), a.x, a.y, u - Math.PI / 2, d, near); at(ctx, fore(kind), ex, ey, Math.atan2(wy - ey, h.x - ex) - Math.PI / 2, d, near);
+    if (to) at(ctx, palm(kind), h.x, h.y, 0, h.x > x ? -1 : 1, 1); else at(ctx, paw(kind), h.x, h.y, 0, d, 1);
   }
 }
 /** bakes everything before it is seen */
-export function warmTwoHeads(kinds: ReadonlyArray<Kind> = [0, 1]) { light(); pupil(); cheek(); for (const k of kinds) { ball(k); nose(k); brow(k); for (const e of [0, 1, 2, 3] as const) eye(k, e); for (const m of ['calm', 'oh', 'glad', 'sorry'] as const) mouth(k, m); torso(k); thigh(k); leg(k); upper(k); fore(k); paw(k); palm(k); } }
+export function warmTwoHeads(kinds: ReadonlyArray<Kind> = [0, 1]) { pupil(); cheek(); chin(); for (const k of kinds) { ball(k); grown(k); for (let i = 0; i < LIGHTS[k]; i++) light(k, i); nose(k); brow(k); for (const e of [0, 1, 2, 3] as const) eye(k, e); for (const m of ['calm', 'oh', 'glad', 'sorry'] as const) mouth(k, m); torso(k); thigh(k); leg(k); upper(k); fore(k); paw(k); palm(k); } }
