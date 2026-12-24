@@ -268,3 +268,14 @@ After that: 6-3 at 44c9668503 (the heron's floor follows her painted head: seen 
 ### 6:53 PM ET: stopped for the release; what is measured and what is open
 **Measured, 0 RED on the hashes named in floorsee-1223/:** World 5's 5-5 to 5-9 on J9 (twice); World 6's 6-1 to 6-6, 6-8, 6-9; World 7's toys 7-92 (7-2's third), 7-60 (halls, standing, and six of its seven halls riding), 7-81 to 7-84 (dug earth, two halls after they fell), 7-70, 7-71 (rolling stones, Normal).
 **Open:** 7-2 whole (7-52 at 40015b2d84, stopped part way; DIRECT-52's branch has moved on); 7-72's two RED (hollows, x 2,160 and 4,160), not looked at yet; the ceilings toy; 7-81 to 7-84 on Easy; 6-7; 6-6 with the glow; --false on World 6, whose tool must first learn a water's own top (6-1-false-trial.txt; x 2,220, 2,560 and 5,350 sideways want an eye).
+
+## 12-23, the evening: Matt's slide as one row of a laid level (7-4; 7:31 PM ET)
+Code: ed5e7d5b7595891a3d62c8b0225e4dcdd998bf65, one commit on World 7's base fa69c7ebd6b185ace4f37e10b05a85b6a5e6e0cd. Take that, not this branch's head (a merge with World 5's release). User: DIRECT-58.
+`slide: { breaks: { x0, x1, y }, out: { x, y }, flag: { x, floor } }` on the hall's beat (direct/lay.ts Beat.slide, w7Slide.ts SlideRow). The piece of floor that breaks and the flag are the row's own. Toy: 7-57, `?fixture=slide`.
+
+- **The slide is the same to the frame.** Every step taken down on the base before a line was touched, both settings, three players (all right, nothing, only steers), 3,285 to 3,364 frames each; w7SlideRow.test.ts holds its own stage, the toy and a level 5,300 deep to it. On the page, sideways Normal and upright Easy, two places in the slide: 0 px differ (slide-1223/).
+- **One more flag, at 80.8 s**, not 82: the climax's first thing stands at 82.0 itself. No dice are spent on it; 40 rolls of each setting are otherwise the course they were.
+- **Lock:** 101 of 102 stages unchanged on 2 layouts; 7-4 alone moved: its slide record (flag, where it breaks), and its platforms' fields in another order, the same value for value.
+- **Tests:** 7 of 7 new. The whole suite was stopped for the machine after about 2,746 tests, not finished: 10 red lines, every one red on the untouched base in the same trimmed checkout.
+- **Not done:** a player's own thumb through DIRECT-58's level; the Android app's return to a flag after a phone call (engine.ts leaves out every stage with a slide: he would begin at the hall again).
+- buildSlideStage (today's 7-4) stays till DIRECT-58's level takes its place; then it goes, with its hall and chamber.
