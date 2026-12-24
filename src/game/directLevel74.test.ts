@@ -19,12 +19,15 @@ test('eighteen floors: no floor without a question (a bar on it, or the next one
   });
 });
 
-test('from the hall, down the whole of his slide, on to the head in its middle, and down to the first landing: no heart lost, both settings', () => {
+test('THE WHOLE OF IT, from the hall to the door: his slide, both heads down 18 floors, both landings open, up by the bodies, out; no heart lost, both settings', () => {
   for (const s of BOTH) {
-    const q = ride74(s, 'late', true);
-    assert.ok(q.down, `${s}: at ${q.at}`); assert.equal(q.lost, 0); assert.equal(q.wrong, 0); assert.equal(q.bars, 0);
-    assert.equal(q.hopped, STOREYS_74.slice(0, 12).filter((f) => f.bar).length);
+    const q = ride74(s, 'sure', true);
+    assert.ok(q.out, `${s}: at ${q.at}`); assert.equal(q.lost, 0); assert.equal(q.opens.length, 2); assert.equal(q.floors.length, 19);
   }
+});
+
+test('ONE THAT FORGETS A HEAD, ONE THAT NEVER CHANGES OVER, an ordinary hand and a child: all of them get out, both settings', () => {
+  for (const s of BOTH) for (const who of ['forgets', 'never', 'late', 'child'] as const) { const q = ride74(s, who, false, 2, 900); assert.ok(q.out, `${s}, ${who}: at ${q.at} after ${q.s.toFixed(0)} s`); }
 });
 
 test('UNDER EVERY OPENING A VINE: wherever a head can come down he climbs up again, floor by floor, in six seconds or so', () => {
