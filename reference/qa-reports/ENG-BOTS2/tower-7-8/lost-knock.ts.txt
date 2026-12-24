@@ -1,0 +1,10 @@
+// he knocks for the first stone, stays at the foot till it goes in again, and knocks once more that many ms after it began to go
+import '../../src/game/headlessDom.ts';
+import { DT, RealPlay, withFixtureConfig } from '../../src/game/realPlay.ts'; import { threadFixtureLevel } from '../../src/game/threadFixtureStage.ts'; import { DIRECT_LEVELS } from '../../src/game/direct/registry.ts';
+import { TOWER78, layout78, towerRow } from '../../src/game/direct/level78.ts'; import { setDifficulty } from '../../src/game/difficulty.ts'; import { newWays, stepWays } from '../../src/game/twoWays.ts';
+// 1. the rule alone
+for (const after of [-0.2, -0.03, 0.03, 0.1, 0.2, 0.3, 0.37, 0.43, 0.6]) { const r = towerRow('normal'), s = newWays({ ...r, asleep: undefined, starts: 'in0' } as any), log: string[] = []; const spot = r.stones[0].spot; let t = 0, tIn = NaN, second = NaN, out2 = NaN;
+  const him = (at: number, pushes: boolean) => ({ x: at, y: spot.floor, grounded: true, facing: 1, pushes, taps: false, stone: -1, crack: -1 });
+  for (; t < 30; t += 1 / 30) { const go = t < 0.2, k = !Number.isNaN(tIn) ? t - tIn : NaN; const at2 = after < 0 ? (s.stones[0].pushed && s.stones[0].stay >= 4 + after) : k >= after; const p2 = Number.isNaN(second) && at2 && t > 1; if (p2) second = t;
+    stepWays(r, s, 1 / 30, him(go || t > 3 ? spot.x : spot.x - 120, go || p2 || (!Number.isNaN(second) && t - second < 6)), false, (w, id) => { log.push(`${t.toFixed(2)} ${w}`); if (w === 'in' && Number.isNaN(tIn)) tIn = t; if (w === 'out' && !Number.isNaN(second) && t > second) out2 = t; }); }
+  console.log(`second knock ${after} s from the stone turning back: at ${second.toFixed(2)}, then pushing on for 6 s -> ${Number.isNaN(out2) ? 'NOTHING COMES in ' + (30 - second).toFixed(0) + ' s' : 'the stone is out ' + (out2 - second).toFixed(1) + ' s later'}   [${log.slice(-5).join(' | ')}]`); }

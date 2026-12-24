@@ -1,0 +1,111 @@
+/**
+ * 7-8's TOWER CLIMBED BY THE SHARED HAND (ENG-BOTS2, 12-23; a CANDIDATE): _t78.ts <normal|easy> <sure|ordinary|child> <knows|new> <from seed> <plays>. Real engine, the game's own touch.
+ * What he does next is DIRECT-56's (fly78.mts); HOW he does it is hand.ts 1.2: he goes 0.2 s and 0 to his lateness after he may, one time in HANDS.early without looking; one jump or two by the height and
+ * the gap, the second on its beat; short, he flicks again. In the wind he knows of he leans back once he is 14 px off, 0 to his lateness late, and for as long as that takes, a quarter of his lateness off either way (a GUESS).
+ * `new`: he stands still in the first wind till it has blown him off once; beside a face he did not step on he knocks and climbs on (MISSES), and turns back when nothing comes for 3 s.
+ */
+import '../../src/game/headlessDom.ts';
+import { DT, RealPlay, withFixtureConfig } from '../../src/game/realPlay.ts';
+import { threadFixtureLevel } from '../../src/game/threadFixtureStage.ts';
+import { DIRECT_LEVELS } from '../../src/game/direct/registry.ts';
+import { TOWER78, layout78, FLIGHTS, footOf } from '../../src/game/direct/level78.ts';
+import { setDifficulty } from '../../src/game/difficulty.ts';
+import { HANDS, HABITS as B, type Who } from './hand.ts';
+const [set, who, how, from, plays] = process.argv.slice(2) as [string, Who, string, string, string], easy = set === 'easy', H = HANDS[who], MISSES = { sure: 0.05, ordinary: 0.25, child: 0.5 }[who], N = FLIGHTS.length, ID = '7-96';
+const ramp = (v: number, [a, b]: readonly [number, number]) => Math.max(0, Math.min(1, (v - a) / (b - a)));
+type Hold = { x0: number; x1: number; h: number };
+type Node = Hold & { i: number; k: 'spot' | 'ledge' | 'stone' | 'floor'; j?: number };
+const nodes: Node[] = FLIGHTS.flatMap((q, i): Node[] => [
+  ...(i === 0 ? [{ i, k: 'spot', x0: -400, x1: 300, h: 0 } as Node] : q.sill ? [{ i, k: 'spot', x0: q.sill[0], x1: q.sill[1], h: footOf(i) } as Node] : []),
+  ...q.ledges.map((l, j): Node => ({ i, k: 'ledge', j, x0: l.at[0], x1: l.at[1], h: footOf(i) + l.up })), { i, k: 'stone', x0: q.stone[0], x1: q.stone[1], h: footOf(i) + 275 }, { i, k: 'floor', x0: q.floor[0], x1: q.floor[1], h: footOf(i + 1) }]);
+function climb(seed: number) {
+  const sim = new RealPlay(ID, 1) as any; sim.safe = false; sim.useRealInput(); const p = sim.p, w = sim.e.pieces.find((q: any) => q.kind === 'ways'), lives = sim.e.lives; let r0 = seed * 7919 + 58;
+  const rnd = () => (r0 = (Math.imul(r0, 1664525) + 1013904223) >>> 0) / 4294967296, X = () => p.x - TOWER78.x0, h = () => TOWER78.foot - p.y, s = () => w.runs[0];
+  let t = 0, still = 0, high = 0, act = '', knew = how === 'knows', blind = false, waitedNow = 0, turned = 0, idleAt = '', dead = 0, mute = 0, caughtBy = 0; const fell: Array<[number, string, number, number]> = [], at: number[] = [], stills: Array<[number, string]> = [], tried: Record<string, [number, number]> = {}; let leapName = '';
+  const over = () => s().ended || t > 400;
+  const f = (pad: any) => { sim.frame(pad); t += DT; const none = !Object.keys(pad).length && p.grounded; if (none) { still += DT; if (still <= 1.0) idleAt = `flight ${Math.min(N, Math.floor((h() + 5) / 400) + 1)}, ${act}`; } else { if (still > 1.5) stills.push([+still.toFixed(1), idleAt]); still = 0; }
+    if (p.grounded) { if (h() < high - 100) { fell.push([Math.min(N, Math.floor((high + 5) / 400) + 1), act, Math.round(high), Math.round(h())]); if (leapName) tried[leapName][1]++; } high = h(); const k = Math.round(h() / 400); if (Math.abs(h() - k * 400) < 5 && k > at.length) at.push(+t.toFixed(1)); } };
+  const pause = (n: number) => { for (let k = 0; k < n / DT && !over(); k++) f({}); }, side = (d: number) => (d > 0 ? { right: true } : { left: true });
+  const go = (x: number, near = 8) => { for (let k = 0; k < 150 && !over() && Math.abs(X() - x) > near && p.grounded; k++) f(side(x - X())); };
+  const think = () => { if (rnd() < 1 / H.early) pause(B.stood); else pause(B.see + rnd() * H.late); };
+  /** hand.ts cross(), one leap: from the floor he is on to `to`; it ends when he is down again */
+  const leap = (now: Hold, to: Hold) => {
+    const d = (to.x0 + to.x1) / 2 >= (now.x0 + now.x1) / 2 ? 1 : -1, edge = d > 0 ? now.x1 : now.x0, gap = d > 0 ? to.x0 - edge : edge - to.x1, wideOne = to.x1 - to.x0 > 110, aim = wideOne ? (d > 0 ? to.x0 + 38 : to.x1 - 38) : (to.x0 + to.x1) / 2, rise = to.h - now.h;
+    const high2 = rnd() < ramp(rise, B.high), wide = rnd() < ramp(gap, B.wide), beat = B.beat + (rnd() - 0.5) * H.late, flick = rnd() * H.late * B.flick; let off = 0, hold = 0, press = 0, air = 0;
+    leapName = `F${Math.min(N, Math.floor((now.h + 5) / 400) + 1)} ${act}`; (tried[leapName] ??= [0, 0])[0]++;
+    for (let k = 0; k < 200 && !over(); k++) {
+      const pad: any = {}, x = X(), left = (aim - x) * d;
+      if (left > 8) Object.assign(pad, side(d)); else if (left < -14 && !p.grounded) Object.assign(pad, side(-d));
+      press += DT; const atEdge = (x - edge) * d >= -B.edge + flick * 2 * B.off, moving = Math.abs(p.vx) > 20, reach = (d > 0 ? to.x0 - x : x - to.x1) <= B.reach || atEdge;
+      if (off === 0 && (!p.grounded || (gap > B.hop ? atEdge : press > flick && reach && (moving || press > 1.2 || left <= 8)))) { pad.press = true; off = 1; hold = 0; }
+      if (off >= 1 && off !== 2) { hold += DT; if (hold < B.hold) pad.jump = true; }
+      if (off === 1 && !p.grounded) air += DT;
+      const near = (d > 0 ? to.x0 - x : x - to.x1) - 6, up = to.h - h(), v = p.vy * DT, isShort = up > 0 || (near > 0 && near > Math.max(0, p.vx * d * DT) * ((-v + Math.sqrt(v * v + 4.8 * -up)) / 2.4));
+      if (off === 1 && high2 && !p.grounded && air >= beat) { pad.press = true; off = 3; }
+      else if (off === 1 && !high2 && !p.grounded && p.vy > 0 && (wide || isShort)) { off = 2; hold = -((wide ? B.top : B.again) + rnd() * H.late * 0.5); }
+      else if (off === 2) { hold += DT; if (hold >= 0) { pad.press = true; off = 3; } }
+      else if (off === 3) pad.jump = true;
+      f(pad); if (off >= 1 && p.grounded && (air > 0.1 || hold > 0.5)) break;
+    }
+    leapName = '';
+  };
+  const push = () => { const T = B.see + rnd() * H.late * 0.5; for (let k = 0; k < (0.25 + T) / DT && !over() && p.grounded; k++) f({ right: true }); };
+  const mid = (a: readonly [number, number]) => (a[0] + a[1]) / 2, slidAt: boolean[] = []; let lean = NaN, back = 0, seenLog = 0;
+  while (!over()) {
+    if (!p.grounded) { f({}); continue; }
+    const x = X(), y = h(), was = act, here = nodes.find((q) => Math.abs(q.h - y) < 14 && x > q.x0 - 20 && x < q.x1 + 20);
+    const called = (i: number) => { const q = s().stones[i]; return q.heard >= 0 || s().push === i || q.pushed || q.good; }, out = (i: number) => { const q = s().stones[i]; return q.out >= 1 && (q.good || h() > footOf(i) + 24 || q.stay < 3.4); };
+    const trod = (i: number) => s().treads[i].done || (!FLIGHTS[i].wind && s().treads[i].heard >= 0), first = (i: number): Node => nodes.find((q) => q.i === i && q.k === 'ledge')!;
+    const knock = (): [string, () => void] => ['knocks', () => { go(272); const n = w.log.length, i = here!.k === 'floor' ? here!.i + 1 : here!.i, going = s().stones[i].out > 0; push(); const said = w.log.slice(n).some((q: any) => q.what === 'knock');
+      // (nothing comes: he gives it two seconds and his own lateness, walks off a little, and knocks again)
+      if (!called(i)) { if (going && said) dead++; else mute++; pause(2 + rnd() * H.late); if (!called(i) && p.grounded) go(Math.max(here!.x0 + 10, 180)); } }];
+    const next = (): [string, () => void] => {
+      if (x > 300 && !trod(N - 1)) return ['out again to the face', () => go(mid(FLIGHTS[N - 1].face))];
+      if (x > 300) return s().at === 'top' ? ['beside him', () => { go(445); pause(0.1); }] : ['waits inside', () => pause(0.1)];
+      if (!here) return ['lost', () => go(x + (rnd() < 0.5 ? -40 : 40))];
+      const i = here.i, F = FLIGHTS[i];
+      if (here.k === 'floor') { waitedNow = 0;
+        if (!trod(i)) {
+          if (!F.wind) return ['the face', () => go(mid(F.face))];
+          const d = F.wind.dir, aim = mid(F.face) - d * 14;
+          if (s().treads[i].heard >= 0 || Math.abs(x - mid(F.face)) < 34) {
+            if (!knew) { knew = s().slid >= 0; return ['stands in the wind', () => f({})]; }
+            return ['against the wind', () => { const o = (x - aim) * d; if (back > 0) { back -= DT; f(side(-d)); return; } if (o > 14) { if (Number.isNaN(lean)) lean = rnd() * H.late; lean -= DT; if (lean <= 0) { lean = NaN; back = process.env.HEAVY ? o / 285 + 0.07 + rnd() * H.late * 0.5 : Math.max(0.067, o / 285 + 0.05 + (rnd() - 0.5) * H.late * 0.5); f(side(-d)); return; } } f({}); }];
+          }
+          if (s().slid >= 0) knew = true;
+          return ['the face', () => { lean = NaN; back = 0; go(aim); }];
+        }
+        blind = false;
+        if (i === N - 1) return ['in to him', () => { think(); leap(here, { x0: 340, x1: 460, h: footOf(N) }); }];
+        if (['out', 'door', `in${i}`].includes(s().at)) return ['watches him', () => (F.wind && Math.abs(x - mid(F.face)) > 20 ? go(mid(F.face)) : pause(0.1))];
+        const G = FLIGHTS[i + 1], sill = G.sill && { x0: G.sill[0], x1: G.sill[1], h: footOf(i + 1) };
+        if ((out(i + 1) || called(i + 1)) && (x > first(i + 1).x0 - 40 || !sill)) return ['ledge 1 again', () => { think(); leap(here, first(i + 1)); }];
+        if (!sill) return knock();
+        if (F.floor[1] >= 300) return knock();
+        return ['to the sill', () => { think(); leap(here, sill); if (p.grounded && Math.abs(h() - first(i + 1).h) < 14) caughtBy++; }];
+      }
+      if (i > 0 && !trod(i - 1) && here.k !== 'stone') {
+        if (how === 'new' && was === 'the floor' ) blind = rnd() < MISSES;
+        if (!blind || waitedNow > 3) { if (blind) turned++; blind = false; waitedNow = 0; const G = FLIGHTS[i - 1]; return ['back to the face', () => { think(); const m = mid(G.face); if (here.k === 'spot') leap(here, { x0: G.floor[0], x1: G.floor[1], h: footOf(i) }); else { const dd = m > here.x0 && m < here.x1 ? 1 : Math.sign(m - x); for (let k = 0; k < 60 && !over() && h() > here.h - 6; k++) f(side(dd)); for (let k = 0; k < 40 && !over() && !p.grounded; k++) f(Math.abs(X() - m) < 8 ? {} : side(m - X())); } }]; }
+      }
+      if (here.k === 'spot') return !called(i) ? knock() : ['ledge 1', () => { think(); leap(here, first(i)); }];
+      if (here.k === 'stone') return ['the floor', () => { think(); leap(here, { x0: F.floor[0], x1: F.floor[1], h: footOf(i + 1) }); }];
+      // (a hop for the knocking place that this ledge caught: he has not knocked, so he steps off toward it; from the second ledge, down on to the floor)
+      if (!called(i)) return ['back down to knock', () => { think(); const spot = i === 0 ? 268 : F.sill ? (F.sill[0] + F.sill[1]) / 2 : 268, under = i > 0 ? FLIGHTS[i - 1].floor : [-400, 300], near = here.j === 0 || !F.sill, to = near ? spot : (Math.max(under[0], here.x0) + Math.min(under[1], here.x1)) / 2, d = Math.sign((near ? here.x1 : to < here.x0 + 20 ? here.x0 : here.x1) - x) || 1;
+        for (let k = 0; k < 60 && !over() && p.grounded && h() > here.h - 6; k++) f(side(d)); for (let k = 0; k < 60 && !over() && !p.grounded; k++) f(Math.abs(to - X()) < 10 ? {} : side(to - X())); }];
+      const more = F.ledges[here.j! + 1];
+      if (more) return ['ledge 2', () => { think(); leap(here, { x0: more.at[0], x1: more.at[1], h: footOf(i) + more.up }); }];
+      if (out(i)) return ['onto the stone', () => { think(); leap(here, { x0: F.stone[0], x1: F.stone[1], h: footOf(i) + 275 }); }];
+      if (called(i)) return ['waits for the stone', () => { waitedNow += 0.1; pause(0.1); }];
+      return ['back down to knock', () => { think(); go(here.x1); for (let k = 0; k < 45 && !over() && h() > footOf(i) + 14; k++) f(X() < 262 ? { right: true } : {}); }];
+    };
+    const [name, act_] = next(); if (name !== 'against the wind') { back = 0; lean = NaN; } act = name; const t9 = t; act_(); if (t === t9) f({});
+    void seenLog; void slidAt;
+  }
+  if (still > 1.5) stills.push([+still.toFixed(1), idleAt]);
+  const knocks = Array(N).fill(0); for (const q of w.log) if (q.what === 'knock') knocks[Number(q.id.slice(1))]++;
+  const by = Array(N).fill(0); for (const q of fell) by[q[0] - 1]++;
+  return { set, who, how, seed, done: s().ended, t: +t.toFixed(1), by, fell, knocks, blown: w.log.filter((q: any) => q.what === 'left it').length, gone: w.log.filter((q: any) => q.what === 'gone').length, turned, dead, mute, caughtBy, still: stills.sort((a, b) => b[0] - a[0]).slice(0, 4), at, tried, hearts: lives - sim.e.lives, end: s().ended ? '' : `${Math.round(X())},h${Math.round(h())} ${act} he ${s().at} ${s().doing}` };
+}
+const had = DIRECT_LEVELS[ID]; DIRECT_LEVELS[ID] = { id: ID, layouts: [{ normal: layout78('normal'), easy: layout78('easy') }] } as any; setDifficulty(easy ? 'easy' : 'normal');
+withFixtureConfig(threadFixtureLevel(ID), () => { for (let k = +from; k < +from + +plays; k++) console.log(JSON.stringify(climb(k))); }); if (had) DIRECT_LEVELS[ID] = had;
