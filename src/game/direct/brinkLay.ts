@@ -23,6 +23,8 @@ export interface BigRoom {
   out: number;
 }
 export interface BrinkRoom extends BigRoom {
+  /** one lean a floor: the little one rolls on by himself (roller.ts edges.runs) */
+  runs?: true;
   /** the hollow's middle, up */
   hollow: readonly [number, number];
   /** every arrangement it can still be done from (roller.ts lies) */
@@ -56,7 +58,7 @@ export function layRoom(r: BigRoom & Partial<BrinkRoom>, X: number, F: number, s
     way: 1, holes: [], stones: r.stones.map((s) => ({ id: s.id, x: X + s.mid - s.size / 2, floor: F - s.up, size: s.size, ...(s.little ? { little: true as const } : {}) })),
     ...(r.hollow ? { hollow: { x: X + r.hollow[0], floor: F - r.hollow[1], of: r.stones.find((s) => s.little)?.id ?? '' }, gate: { x: X + r.w, w: WALL.w, h: wallH(r), floor: F - r.out } } : {}),
     edges: {
-      bounds: [X, X + r.w], cell: 80, base: F, view: [F - Math.max(...r.floors.map((f) => f[2])) - 90, F], ...(climbs.length ? { vines: climbs } : {}), ...(r.keeps ? { keeps: r.keeps } : {}), ...(r.next ? { next: r.next } : {}),
+      bounds: [X, X + r.w], cell: 80, base: F, view: [F - Math.max(...r.floors.map((f) => f[2])) - 90, F], ...(climbs.length ? { vines: climbs } : {}), ...(r.keeps ? { keeps: r.keeps } : {}), ...(r.next ? { next: r.next } : {}), ...(r.runs ? { runs: true as const } : {}),
       ...(r.slope ? { slope: { x0: X + r.slope[0], x1: X + r.slope[1], y0: F - r.slope[2], y1: F - r.slope[3] } } : {}),
     },
   };

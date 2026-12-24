@@ -96,3 +96,5 @@ RED  the wall at a hole's edge without its guard -> one hop short; between it an
 RED  a stone at a hole's edge without its guard -> one hop short (green at first: the test broke off at 70 px up)
 RED  no head bump under a stone on a thin ledge -> nobody jumps over
 RED  no lift on to its back beside the wall -> between it and the wall
+-- the little one's run (9:03 PM ET)
+RED  it stops as the thumb goes; RED  it rolls through him; RED  no look before the breath; RED  the view stays where it was; RED  he falls on Pokey -> roller.test, the little one's run

@@ -1,7 +1,9 @@
 # 7-7, THE LEAN WITH EDGES: DIRECT-54's six rooms and the slope, on the gray toy (7-72; it was 7-87)
 
-**STATE, 8:22 PM ET, 12-23.** DIRECT-62's whole road (toy 7-57, their 52993c205) is played by one thumb on the built page from the great hand to the word NOT, never put anywhere, a wrong push in rooms 1, 3 and 5: upright 324 s, sideways 392 s, no fault (`logs/road-7-57.txt`). The thumb knows the answers: it proves that it can be done, not that a child will.
-**EXACT NEXT STEP:** the lead plays that road. Mine: the heron's legs in 6-3 (READ-1).
+**STATE, 8:54 PM ET, 12-23.** DIRECT-62's whole road (toy 7-57, their 52993c205) is played by one thumb on the built page from the great hand to the word NOT, never put anywhere, a wrong push in rooms 1, 3 and 5: upright 337 s, sideways 389 s, no fault (`logs/road-7-57.txt`); Easy too, on the code before the walls. The thumb knows the answers: it proves that it can be done, not that a child will.
+**THE WALLS HOLD NOW.** With a double jump he could skip every room but the last (DIRECT-62's find; my hands only hop once). A restless double-jumper (40 players, two minutes in each room, both settings) found two more ways through a wall and one through a stone. All mended (`rollerPiece.ts`, `brinkLay.ts` wallH). No room gets shorter by jumping: the fewest pushes are the same wherever he can stand.
+**OPEN, NOT MINE:** the engine's landing help (`engine.ts` `p.x += missL + 1`) draws him in over an edge without asking whether a wall stands there; I guard my own piece only.
+**EXACT NEXT STEP:** the lead plays the road; room 5 goes from it, room 4 is being weighed.
 
 ## Worst first
 1. Room 3's hole catches a thumb held off the ledge's end. It stays: DIRECT-54 and the lead want it there.
@@ -33,10 +35,10 @@
 | 1,440 scripted plays on foot (`logs/rooms.txt`) | none left in a room: 1,008 by the right rows, 288 of twelve random pushes, 144 with the thumb held through every drop; 0 frames inside a stone |
 | a child's hand that knows the way, rooms 1 to 6, Normal | 19, 26, 32, 24, 39, 39 s; thumb held: 32, 43, 52, 30, 64, 56 |
 | every arrangement times every place he can stand, 1,094 | it can always still be done from there |
-| DIRECT-62's road by one thumb, `python3 tools/testlink/build.py --toy heavy && npx tsx tools/testlink/leanplay.mjs --road` | above. It was played before he fell on his nose and before the curtain's sides |
+| DIRECT-62's road by one thumb, `python3 tools/testlink/build.py --toy heavy && npx tsx tools/testlink/leanplay.mjs --road` | above. Sideways it needs up to 17 s more a room: that is the script finding its place behind a stone; walking, leaning, hopping and the stones take the same time both ways up (`logs/room5-timed.txt`) |
 | the built page by one thumb, `npx tsx tools/testlink/leanplay.mjs`, both ways up, Normal and Easy | all six rooms (2 with the wrong push first), the slope and the arms to the way out: 28 of 28, no page error. That was before the curtain and the slab of stone |
-| `roller.test.ts`, `stoneArms.test.ts` | 70 of 70, 15 of 15; `litWord.test.ts` 7 of 7 |
-| planted faults (`logs/planted.txt`) | 59 of 59 red in the end; four were green at first |
+| `roller.test.ts`, `stoneArms.test.ts` | 73 of 73, 16 of 16; `litWord.test.ts` 7 of 7 |
+| planted faults (`logs/planted.txt`) | 64 of 64 red in the end; five were green at first |
 | the lock, 16 layouts | 100 of 100 live stages unchanged, with the vine change in |
 | tsc, generality, the audio tests | clean; PASS; 210 of 210 |
 | 54 vine, climb, ledge, touch and swing test files | 390 tests, none red |

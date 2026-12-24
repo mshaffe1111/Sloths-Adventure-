@@ -41,7 +41,7 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].filter(([n]) =
     const e = window.__toy.engine(), p = e.player, f = e.pieces.find((q) => q.kind === 'roller'), n = row; row = f.rows.findIndex((q, i) => q.hollow && f.rows.slice(0, i).filter((z) => z.hollow).length === n); // (a room of big ones only is none to be done)
     const l = f.rows[row], X = l.edges.bounds[0], F = l.edges.base, a = l.edges.arms, o = f.arms[row];
     const st = f.stones.filter((q) => q.row === row).map((q) => ({ id: q.s.id, k: q.r.phase, loose: q.r.loose, gone: q.r.gone, lost: q.r.lost >= 0, mid: q.r.x + q.s.size / 2 - X, up: F - q.r.y - q.s.size, size: q.s.size }));
-    return { x: p.x - X, up: F - p.y, g: p.grounded, c: !!p.climbing, v: p.vx, st, L: st.find((q) => q.id === 'little'), open: f.ways[row].k >= 1, laughs: f.log.filter((q) => q.what === 'laugh').length, arms: a && { x: a.x - X, up: F - a.floor, lift: o.lift, shut: o.shut, k: o.k }, done: !!document.querySelector('.ft-again') };
+    return { gt: e.gameTime, x: p.x - X, up: F - p.y, g: p.grounded, c: !!p.climbing, v: p.vx, st, L: st.find((q) => q.id === 'little'), open: f.ways[row].k >= 1, laughs: f.log.filter((q) => q.what === 'laugh').length, arms: a && { x: a.x - X, up: F - a.floor, lift: o.lift, shut: o.shut, k: o.k }, done: !!document.querySelector('.ft-again') };
   }, row);
   const until = async (fn, s, what) => { let q; for (const end = Date.now() + s * 1000; Date.now() < end; await page.waitForTimeout(12)) { q = await S(); if (fn(q)) return q; } if (what) throw new Error(`${what}: ${JSON.stringify(q).slice(0, 420)}`); return q; };
   // ── one thumb
@@ -79,7 +79,7 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].filter(([n]) =
       // (where he can walk the two cells he walks them: a hop past a vine takes him up it)
       const mid = m.spots.find((z) => Math.abs(step.to.x - a.x) > 80 && z.x === (a.x + step.to.x) / 2 && m.next.get(a).some((k) => k.to === z && k.how === 'walk') && m.next.get(z).some((k) => k.to === step.to && k.how === 'walk'));
       if (step.how === 'hop' && mid) step = { to: step.to, how: 'walk' };
-      const d = Math.sign(step.to.x - a.x); if (say) console.log(name, room.n, `${a.x},${a.up} ${step.how} ${step.to.x},${step.to.up}`, 'he', Math.round(q.x), Math.round(q.up));
+      const d = Math.sign(step.to.x - a.x); if (say) console.log(name, room.n, `${a.x},${a.up} ${step.how} ${step.to.x},${step.to.up}`, 'he', Math.round(q.x), Math.round(q.up), `@${q.gt.toFixed(2)}`);
       if (step.how === 'walk') await walk(step.to.x);
       else if (step.how === 'vine') { await walk(step.vine, 18); await flick(0); await until((z) => z.up >= step.to.up - 4 && z.g && !z.c, 9); await lift(); }
       else if (step.how === 'drop') { await slide(d); await until((z) => z.up < a.up - 4, 3); await lift(); await until((z) => z.g || z.c, 3); }
@@ -90,9 +90,9 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].filter(([n]) =
   };
   const push = async (room, stone, d) => {
     const q = await S(), z = q.st.find((s) => s.id === stone), mid = Math.round(z.mid), up = Math.round(z.up);
-    await go(room, mid - d * 80, up); await walk(mid - d * (z.size / 2 + 28), 9); if (key(await S()) !== key(q)) return;
-    await slide(d); await until((w) => { const s = w.st.find((k) => k.id === stone); return (s.mid - mid) * d > (room.next ? 46 : Infinity) || // (one push and no choice: he leans on till it goes over)
-      ['tip', 'fall', 'in'].includes(s.k); }, 9); await lift(); await still();
+    await go(room, mid - d * 80, up); if (say) console.log(name, room.n, `${mid},${up} behind-it ${d}`, `@${(await S()).gt.toFixed(2)}`); await walk(mid - d * (z.size / 2 + 28), 9); if (key(await S()) !== key(q)) return;
+    if (say) console.log(name, room.n, `${mid},${up} leans ${d}`, `@${(await S()).gt.toFixed(2)}`); await slide(d); await until((w) => { const s = w.st.find((k) => k.id === stone); return (s.mid - mid) * d > (room.next ? 46 : Infinity) || // (one push and no choice: he leans on till it goes over)
+      ['tip', 'fall', 'in'].includes(s.k); }, 9); await lift(); if (say) console.log(name, room.n, `${mid},${up} let-go ${d}`, `@${(await S()).gt.toFixed(2)}`); await still(); if (say) console.log(name, room.n, `${mid},${up} lies ${d}`, `@${(await S()).gt.toFixed(2)}`);
   };
   const flat = (q) => q.st.map((z) => ({ mid: Math.round(z.mid), up: Math.round(z.up), size: z.size }));
   /** the fewest pushes from here to one the room can't be done from, each from a place he can get to: [stone, way] */
@@ -130,7 +130,7 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].filter(([n]) =
     try {
       if (!road || i === from) { await page.goto(`http://127.0.0.1:${srv.address().port}/`); await page.waitForFunction(() => window.__toy?.engine?.()?.player?.grounded, null, { timeout: 60000 }); }
       if (!road) await pick(i); else { if (i === from && easy) await setEasy(); if (i === from && from) { await page.tap('.ft-chip'); await page.waitForTimeout(150); await page.locator('.ft-pick > button').nth(from).tap(); await page.waitForTimeout(500); } row = i; await toDoor(); await page.screenshot({ path: `${out}/door-${room.n}-${name}.png` }); }
-      const laughed = (await S()).laughs, t = Date.now(), sec = () => `${((Date.now() - t) / 1000).toFixed(0)} s`; let pushes = 0;
+      const q0 = await S(), laughed = q0.laughs, t = Date.now(), sec = () => `${((Date.now() - t) / 1000).toFixed(0)} s`; let pushes = 0;
       if (!room.arms) {
         if (wrong.includes(room.n)) {
           const did = wrongWay(room, await S()); for (const [stone, d] of did.slice(0, -1)) await push(room, stone, d);
@@ -143,7 +143,7 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].filter(([n]) =
           await push(room, q.st.find((z) => `${z.id === 'little' ? 'L' : 'S'}${Math.round(z.mid)},${Math.round(z.up)}` === next[0]).id, next[1]);
         }
         await until((q) => q.open, 6, 'the wall is shut'); await go(room, room.w + 40, room.out);
-        const q = await S(); console.log(`${name.padEnd(8)} room ${room.n}: out in ${sec()}, ${pushes} pushes, ${q.laughs - laughed} laughed at`);
+        const q = await S(); console.log(`${name.padEnd(8)} room ${room.n}: out in ${sec()}, ${pushes} pushes, ${q.laughs - laughed} laughed at; by the game's own clock ${(q.gt - q0.gt).toFixed(0)} s`);
       } else {
         // the slope: lean, over it, and be behind the hollow
         for (let n = 0; n < 5 && (await S()).L.k !== 'in'; n++) {
@@ -155,7 +155,7 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].filter(([n]) =
         const H = (await S()).arms.x; await until((q) => q.x > H - 80, 9, 'he does not get down'); await flick(1); await until((q) => q.x > H + 90, 3); await lift(); await page.screenshot({ path: `${out}/taken-${name}.png` });
         const before = await S(); await until((q) => q.L.k === 'in', 9, 'it does not come'); const bump = Date.now(); await until((q) => q.arms.lift > 0.5, 5, 'the hand does not move'); await page.screenshot({ path: `${out}/hand-${name}.png` });
         await until((q) => q.arms.shut > 0.6, 4, 'no word'); const word = (Date.now() - bump) / 1000; await until((q) => q.arms.k >= 1, 5, 'the wall is shut'); await slide(1); await until((q) => q.done, 6, 'no way out'); await lift();
-        console.log(`${name.padEnd(8)} the slope in ${slope}; the arms: he was ${before.L.k === 'roll' ? 'there before it' : 'late'}, the word ${word.toFixed(1)} s after the bump; out in ${sec()}`);
+        console.log(`${name.padEnd(8)} the slope in ${slope}; the arms: he was ${before.L.k === 'roll' ? 'there before it' : 'late'}, the word ${word.toFixed(1)} s after the bump; out in ${sec()}; by the game's own clock ${((await S()).gt - q0.gt).toFixed(0)} s`);
       }
     } catch (e) { bad++; console.log(`${name.padEnd(8)} room ${room.n} FAILED: ${e.message.slice(0, 600)}`); await page.screenshot({ path: `${out}/failed-${room.n}-${name}.png` }).catch(() => {}); await lift().catch(() => {}); if (road) break; }
     if (road && i === ROOMS.length - 1) console.log(`${name.padEnd(8)} THE WHOLE ROAD, first door to the way out: ${((Date.now() - began) / 1000).toFixed(0)} s`);
