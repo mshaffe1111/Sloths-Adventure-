@@ -3,9 +3,10 @@ import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { layRoom, type BrinkRoom } from './direct/brinkLay.ts';
-import { HEAVY_ROOMS, HEAVY_TOY, heavyLayout, isRest } from './direct/heavyHarness.ts';
+import { HEAVY_ROOMS, HEAVY_TOY, heavyLayout, isRest, LINES_77, thornGateSpot } from './direct/heavyHarness.ts';
 import { GameEngine } from './engine.ts';
 import { chairToy } from './direct/chairsToy.ts';
+import { grayLook } from './pieces/grayPiece.ts';
 import type { RollerPiece } from './pieces/rollerPiece.ts';
 import { pushed, type Lain } from '../../tools/difficulty/brinkMap.ts';
 import { playHeavy } from '../../tools/difficulty/heavyHand.ts';
@@ -95,12 +96,18 @@ test('the rest: the bear on its shelf is out of reach from the ground, both sett
   const i = HEAVY_ROOMS.findIndex(isRest);
   for (const s of ['normal', 'easy'] as const) {
     const sim = chairToy(HEAVY_TOY, (z) => heavyLayout(z), s), p = sim.p, w = (sim.e.pieces as Array<{ kind: string }>).find((k) => k.kind === 'roller') as unknown as RollerPiece, X = w.rows[i].edges!.bounds[0], F = w.rows[i].edges!.base;
-    for (const from of [-60, -30, 110, 130, 160, 200, 260]) for (const second of [7, 9, 11, 13, 15, 18]) {
+    for (const from of [700, 670, 530, 510, 480, 440, 380]) for (const second of [7, 9, 11, 13, 15, 18]) {
       Object.assign(p, { x: X + from, y: F, vx: 0, vy: 0, grounded: true }); for (let k = 0; k < 4; k++) sim.frame({});
-      for (let k = 0; k < 80; k++) { sim.frame({ jump: k !== second - 1, press: k === 0 || k === second, ...(k > second - 3 ? (from < 40 ? { right: p.x < X + 40 } : { left: p.x > X + 40 }) : {}) }); if (k > 20 && p.grounded) break; }
+      for (let k = 0; k < 80; k++) { sim.frame({ jump: k !== second - 1, press: k === 0 || k === second, ...(k > second - 3 ? (from < 600 ? { right: p.x < X + 600 } : { left: p.x > X + 600 }) : {}) }); if (k > 20 && p.grounded) break; }
       assert.ok(p.y > F - 100, `${s}: from ${from}, the second jump after ${second}: he stands ${Math.round(F - p.y)} up`);
     }
     const q = playHeavy(s, 'ordinary', 2, true); assert.ok(q.done && q.bear, `${s}: ${q.log.join(' | ')}`);
+    // (nor from the ledges before and behind it, their walls down: a run off the end, a second jump at any moment, the leaf after it; from a vine's top too)
+    for (const [n, x, up, d] of [['4', 560, 480, 1], ['4', 360, 564, 1], ['6', 160, 240, -1], ['6', 420, 324, -1]] as const) for (const back of [4, 20]) for (const second of [6, 10, 14, 18, 22, 26, 30]) for (const hold of [true, false]) {
+      const far = chairToy(HEAVY_TOY, (z) => heavyLayout(z), s), h = far.p, W = (far.e.pieces as Array<{ kind: string }>).find((k) => k.kind === 'roller') as unknown as RollerPiece, row = HEAVY_ROOMS.findIndex((k) => k.n === n), g = far.e.platforms.find((k: { id: number }) => k.id === W.rows[4].gateId)!;
+      W.ways[4].k = 1; g.broken = true; g.y += g.height - 1; g.height = 1; Object.assign(h, { x: W.rows[row].edges!.bounds[0] + x - d * back, y: W.rows[row].edges!.base - up, vx: 285 * d, vy: 0, grounded: true });
+      for (let k = 0; k < 160; k++) { far.frame({ ...(d > 0 ? { right: true } : { left: true }), jump: hold ? k !== second - 1 : k < 5 || (k >= second && k < second + 40), press: k === 0 || k === second }); assert.ok(!(h.grounded && Math.abs(h.y - F + 230) < 3 && Math.abs(h.x - X - 600) < 70), `${s}: from room ${n}'s ledge, ${up} up, the second jump after ${second}: he is on the shelf`); if (h.grounded && k > 20 && h.y > F - 100) break; }
+    }
   }
 });
 
@@ -137,4 +144,73 @@ test('the slope: the place he has to stand, and the hollow before it, are in the
     }
   }
   assert.deepEqual([...bad], []);
+});
+
+test("the Thorn Gate's place: ground of its own, no room's, no flag by it; nobody on the way comes near it, and no leap from under it, both settings", () => {
+  const g = thornGateSpot(), touch = (p: { x: number; y: number }) => Math.hypot(p.x - g.x, p.y - 20 - (g.floor - 40));
+  for (const s of ['normal', 'easy'] as const) {
+    const L = heavyLayout(s), under = L.beats.flatMap((b) => b.floors ?? []).filter((f) => Math.abs(f.y - g.floor) < 1 && f.x0 <= g.x - 60 && f.x1 >= g.x + 60);
+    assert.equal(under.length, 1); assert.ok(!L.beats.flatMap((b) => b.flags ?? []).some((f) => Math.abs(f.x - g.x) < 200)); assert.ok(!rows.some((r) => g.x > r.edges!.bounds[0] - 200 && g.x < r.edges!.bounds[1] + 60), 'in no room');
+    let near = Infinity;
+    for (const who of ['sure', 'ordinary', 'child'] as const) for (const seed of [1, 2]) { const q = playHeavy(s, who, seed, true, (p) => { near = Math.min(near, touch(p)); }); assert.ok(q.done); }
+    assert.ok(near > 150, `${s}: a hand on the way comes to ${near.toFixed(0)} px of it`);
+    // (a thumb that jumps for joy under it: a run, a jump, a second one at any moment. He is taken in at 46 px)
+    let leap = Infinity;
+    for (let x = g.x - 260; x <= g.x + 60; x += 20) for (const second of [6, 9, 12, 16, 20]) for (const run of [{}, { right: true }, { left: true }]) {
+      const sim = chairToy(HEAVY_TOY, (z) => heavyLayout(z), s), p = sim.p; Object.assign(p, { x, y: 1000, vx: 'right' in run ? 285 : 'left' in run ? -285 : 0, vy: 0, grounded: true });
+      for (let k = 0; k < 50; k++) { sim.frame({ ...run, jump: k !== second - 1, press: k === 0 || k === second }); if (!p.climbing) leap = Math.min(leap, touch(p)); }
+    }
+    assert.ok(leap > 60, `${s}: a leap from under it comes to ${leap.toFixed(0)} px`);
+  }
+});
+
+test("the Thorn Gate's climb: a jump up into the vine, up it, off to the left and a few steps: an ordinary thumb is there, both settings; and from up there nobody gets over a wall", () => {
+  const g = thornGateSpot();
+  for (const s of ['normal', 'easy'] as const) for (const from of [-40, -20, 0, 20]) {
+    const sim = chairToy(HEAVY_TOY, (z) => heavyLayout(z), s), p = sim.p, vine = (sim.e as unknown as { currentStage: { vines: Array<{ x: number; topY: number }> } }).currentStage.vines.find((v) => Math.abs(v.x - g.x - 109) < 2)!;
+    Object.assign(p, { x: vine.x + from, y: 1000, vx: 0, vy: 0, grounded: true });
+    let k = 0; for (; k < 90 && !p.climbing; k++) sim.frame({ up: true, jump: k < 12, press: k === 0, ...(from < -4 ? { right: p.x < vine.x - 3 } : from > 4 ? { left: p.x > vine.x + 3 } : {}) });
+    assert.ok(p.climbing, `${s}, from ${from}: he does not catch the vine`);
+    for (k = 0; k < 150 && p.climbing && p.y > g.floor + 4; k++) sim.frame({ up: true });
+    // (a flick to the side; he lets go over the ledge, comes down, and walks)
+    const there = () => Math.hypot(p.x - g.x, p.y - 20 - (g.floor - 40)) <= 46;
+    sim.frame({ left: true, press: true, jump: true }); for (k = 0; k < 60 && !p.grounded && !there(); k++) sim.frame({ jump: k < 6, ...(p.x > g.x + 50 ? { left: true } : {}) });
+    assert.ok(there() || Math.abs(p.y - g.floor) < 2, `${s}, from ${from}: he comes down at ${Math.round(p.x - g.x)}, ${Math.round(g.floor - p.y)} over its floor`);
+    for (k = 0; k < 60 && !there(); k++) sim.frame(p.x > g.x ? { left: true } : { right: true });
+    assert.ok(Math.hypot(p.x - g.x, p.y - 20 - (g.floor - 40)) <= 46, `${s}, from ${from}: he is at ${Math.round(p.x - g.x)}, ${Math.round(g.floor - p.y)} over its floor`);
+    const far = chairToy(HEAVY_TOY, (z) => heavyLayout(z), s), q = far.p, end = rows[HEAVY_ROOMS.findIndex((r) => r.n === '2')].edges!.bounds[1];
+    for (const second of [8, 12, 16, 22]) { Object.assign(q, { x: g.x + 40, y: g.floor, vx: 285, vy: 0, grounded: true }); for (let n = 0; n < 200; n++) { far.frame({ right: true, jump: n !== second - 1, press: n === 0 || n === second }); assert.ok(q.x < end + 20, `${s}: over room 2's wall`); } }
+  }
+});
+
+test('a gray stage shows a find that lies in plain sight as itself, and the Thorn Gate as the gate (a join left five leaves where the bear sat: 12-24)', () => {
+  const sim = chairToy(HEAVY_TOY, (z) => heavyLayout(z), 'normal'), bear = (sim.e as unknown as { collectibles: Array<Parameters<typeof grayLook>[0]> }).collectibles.find((c) => c.findId === 'w7_keepsake')!;
+  assert.equal(grayLook(bear), 'plain'); assert.equal(grayLook({ ...bear, type: 'thorn_gate' }), 'gate'); assert.equal(grayLook({ ...bear, type: 'heart' }), 'leaves');
+});
+
+test("Pokey's three lines: each once, in this order for whoever pushes the wrong way first, and time to read one before the next; none on the slope", () => {
+  for (const s of ['normal', 'easy'] as const) {
+    const sim = chairToy(HEAVY_TOY, (z) => heavyLayout(z), s), p = sim.p, w = (sim.e.pieces as Array<{ kind: string }>).find((k) => k.kind === 'roller') as unknown as RollerPiece, i = 1, X = w.rows[i].edges!.bounds[0], F = w.rows[i].edges!.base, r = w.stones.find((q) => q.row === i)!.r;
+    const from = (x: number, up: number) => Object.assign(p, { x: X + x, y: F - up, vx: 0, vy: 0, grounded: true, climbing: false }), said = (t: string) => sim.said.find((q) => q.text === t)?.t ?? NaN;
+    from(310, 240); for (let k = 0; k < 300 && r.phase !== 'fall'; k++) sim.frame({ right: true });
+    for (let k = 0; k < 400 && !(r.phase === 'sleep' && Math.abs(r.x + 26 - X - 360) < 2); k++) sim.frame({}); sim.frame({});
+    assert.ok(said(LINES_77.funny) > 0, `${s}: nothing about the laugh`);
+    from(410, 240); for (let k = 0; k < 90; k++) sim.frame({ left: true }); for (let k = 0; k < 240; k++) sim.frame({});
+    assert.ok(said(LINES_77.pull) - said(LINES_77.funny) >= 6, `${s}: ${(said(LINES_77.pull) - said(LINES_77.funny)).toFixed(1)} s after it`);
+    const rest = HEAVY_ROOMS.findIndex(isRest); Object.assign(p, { x: w.rows[rest].edges!.bounds[0] - 100, y: 1000, vx: 0, vy: 0 }); for (let k = 0; k < 10; k++) sim.frame({});
+    assert.ok(said(LINES_77.ledge) > 0); for (const t of Object.values(LINES_77)) assert.equal(sim.said.filter((q) => q.text === t).length, 1, t);
+    const slope = w.rows[HEAVY_ROOMS.findIndex((q) => q.n === 'arms')].edges!.bounds[0]; for (const b of heavyLayout(s).beats) for (const q of b.says ?? []) assert.ok(q.passX! <= slope, q.text);
+  }
+});
+
+test('the Thorn Gate is seen from the way: whoever walks by under it has all of it in the picture for a second and more, clear of the board at the top, on every phone, both ways up', () => {
+  const g = thornGateSpot();
+  for (const [w, h] of [[390, 844], [360, 640], [844, 390], [740, 360], [667, 375]]) {
+    const sim = chairToy(HEAVY_TOY, (z) => heavyLayout(z), 'normal'), p = sim.p, W = (sim.e.pieces as Array<{ kind: string }>).find((k) => k.kind === 'roller') as unknown as RollerPiece, E = W.rows[1].edges!, gate = sim.e.platforms.find((k: { id: number }) => k.id === W.rows[1].gateId)!;
+    const e = sim.e as unknown as { updateCamera(): void; viewCssW: number; viewCssH: number; introT: number; zoom: number; applyZoom(): void; camera: { x: number; y: number } };
+    e.updateCamera = (GameEngine.prototype as unknown as { updateCamera(): void }).updateCamera.bind(e); e.viewCssW = w; e.viewCssH = h; e.introT = 99; e.applyZoom(); W.ways[1].k = 1; gate.broken = true; gate.y += gate.height - 1; gate.height = 1;
+    Object.assign(p, { x: E.bounds[1] - 120, y: 1000, vx: 0, vy: 0, grounded: true }); for (let k = 0; k < 60; k++) sim.frame({});
+    let seen = 0; for (let k = 0; k < 150 && p.x < W.rows[2].edges!.bounds[0]; k++) { sim.frame({ right: true }); const x = (g.x - e.camera.x) * e.zoom, y = (g.floor - 40 - e.camera.y) * e.zoom, r = 43 * e.zoom; if (x > r && x < w - r && y - r > (w > h ? 68 : 118)) seen += 1 / 30; }
+    assert.ok(seen >= 1, `${w} by ${h}: ${seen.toFixed(1)} s`);
+  }
 });

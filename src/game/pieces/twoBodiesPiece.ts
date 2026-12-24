@@ -35,7 +35,7 @@ export class TwoBodiesPiece implements StagePiece {
     for (const e of pair.step(dt, got, on, climbs, away, p.grounded && Math.abs(p.y - r.floor) < 6)) {
       this.log.push({ t: host.t, ...e });
       if (e.what === 'home') sound.playLand(0.5);
-      else if (e.what === 'click') { sound.playRock(); host.shake(0.2); }
+      else if (e.what === 'click') { sound.playKnock(); host.shake(0.2); }
       else if (e.what === 'wakes') sound.playStoneHears();
       else if (e.what === 'stands' || e.what === 'again' || e.what === 'sits') { sound.playCrumble(); host.shake(0.15); }
       else if (e.what === 'trod') sound.playPuzzle('press');

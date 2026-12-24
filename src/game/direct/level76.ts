@@ -39,7 +39,7 @@ export const S76 = {
   rest: { a: 170, room: 141, stones: 'pcp', up: 135, sill: 60, tile: 100, n: 3, down: 'pc', b: 220 },
   /**
    * 7: A FRIEND BEFORE HE HAS TO TRUST IT (ENG-W6MUD read the hand of the last floor as something that grabs, and fell four times; the lead, 12-23): a hole in the road as wide as the hand and too deep to jump out of (`deep`). At its
-   * bottom the great hand lies open, a petal over its palm. He drops in, it glows, and a breath later it lifts him out. Nothing to lose, and no other way on
+   * bottom the great hand lies open, a petal over its palm. He drops in, it glows, and a breath later it lifts him out. Nothing to lose, and no other way out of it (a double jump at a run clears the hole)
    */
   friend: { a: 190, w: 248, deep: 280, speed: 220, b: 160 },
 } as const;

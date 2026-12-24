@@ -14,7 +14,7 @@ import { WALL, type PicturePiece } from '../../src/game/pieces/picturePiece.ts';
 import type { DugHallPiece } from '../../src/game/pieces/dugHallPiece.ts';
 import type { DigGame } from '../../src/game/pictures/dig.ts';
 import type { CrossGame } from '../../src/game/pictures/cross.ts';
-import { DUG, dugCols, dugOver, leftOf, nodeKey, topOf, type DugNode } from '../../src/game/dugHall.ts';
+import { BAY, DUG, dugCols, dugOver, leftOf, nodeKey, topOf, type DugNode } from '../../src/game/dugHall.ts';
 import type { Way } from '../../src/game/pictures/picture.ts';
 import { lumpHop, thumbFor, whereNow } from '../inspect/dugPlay.ts';
 import { wayTo, type Step } from '../../src/game/dugFinds.ts';
@@ -25,14 +25,14 @@ import type { Who } from './hand.ts';
 /** what came of each picture he was in, in order: which of the stage's, how long (s), done or put out of it; and of each hall he was walked through */
 export interface PicturePlay { wall: number; seconds: number; done: boolean }
 export interface PictureHand { pad(): Pad | null; readonly plays: PicturePlay[]; readonly halls: number[] }
-export interface HandWays { /** how he digs (digHand.ts) */ dig?: Kind; /** which chair next (crossHand.ts) */ order?: readonly number[]; /** he is walked through the hall that fell, to its way out */ through?: boolean }
+export interface HandWays { /** how he digs (digHand.ts) */ dig?: Kind; /** which chair next (crossHand.ts) */ order?: readonly number[]; /** he is walked through the hall that fell, to its way out */ through?: boolean; /** he goes for what somebody lost in the rock (DugFalls.prize): digs to it, and fetches it out of the hall before he goes on */ seeks?: boolean }
 
 const isDig = (g: unknown): g is DigGame => !!(g as DigGame).dug && !!(g as DigGame).beasts;
 const isCross = (g: unknown): g is CrossGame => !!(g as CrossGame).lanes;
 
 export function pictureHand(r: RealPlay, who: Who, seed: number, ways: HandWays = {}): PictureHand {
   const all = r.e.pieces as unknown as Array<{ kind: string }>, W = all.find((q) => q.kind === 'picture') as unknown as PicturePiece | undefined, halls = all.filter((q) => q.kind === 'dugHall') as unknown as DugHallPiece[];
-  const plays: PicturePlay[] = [], out: number[] = [], walkers = new Map<DugHallPiece, () => Pad | null>();
+  const plays: PicturePlay[] = [], out: number[] = [], walkers = new Map<DugHallPiece, () => Pad | null>(), seekers = new Map<DugHallPiece, () => Pad | null>();
   let run: PicturePiece['run'] = null, hand: ((dt: number) => Way | null) | null = null;
   const pad = (): Pad | null => {
     if (!W) return null;
@@ -44,7 +44,7 @@ export function pictureHand(r: RealPlay, who: Who, seed: number, ways: HandWays 
         plays.push({ wall, seconds: 0, done: false });
         // (each time he goes in he is another hand: another seed)
         // (asked by what it is made of, not by its class: on the built page the game's classes are not this file's, tools/testlink/level76play.mjs)
-        if (isDig(g)) hand = digHand(g, who, seed + plays.length - 1, ways.dig);
+        if (isDig(g)) hand = digHand(g, who, seed + plays.length - 1, ways.seeks && g.seeds.some((q) => q.prize) ? 'greedy' : ways.dig);
         else if (isCross(g)) hand = crossHand(g, who, seed + plays.length - 1, ways.order ?? NEAREST);
         else throw new Error(`no hand plays picture ${wall}`);
       }
@@ -66,6 +66,13 @@ export function pictureHand(r: RealPlay, who: Who, seed: number, ways: HandWays 
     halls.forEach((k, i) => { if (walkers.has(k) && !out.includes(i) && p.x > leftOf(k.hall, dugCols(k.hall)) - 10) out.push(i); });
     const q = halls.find((k) => k.mode === 'open' && k.hall.falls && !out.includes(halls.indexOf(k)) && k.away(p.x, p.y) === 0);
     if (!q) return null;
+    // (what lay in the rock, first: to its square, and there up to it)
+    const own = q.hall.finds?.at(-1), lost = ways.seeks ? r.e.collectibles.find((k: { id: number; type: string; hidden?: boolean; collected: boolean }) => k.id === own && k.type === 'find' && !k.hidden && !k.collected) : undefined;
+    if (lost) {
+      const c = Math.floor((lost.x - leftOf(q.hall, 0)) / BAY.w);
+      if (!seekers.has(q)) seekers.set(q, hallHand(r, q, (k) => k.c === c && k.s === 'F' && Math.abs(topOf(q.hall, k.r + 1) - lost.y) < BAY.h));
+      return seekers.get(q)!() ?? { right: p.x < lost.x - 6, left: p.x > lost.x + 6 };
+    }
     if (!walkers.has(q)) walkers.set(q, hallHand(r, q));
     const go = walkers.get(q)!();
     if (!go) out.push(halls.indexOf(q));

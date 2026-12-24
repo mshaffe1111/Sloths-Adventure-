@@ -24,6 +24,6 @@ export function climbView<S extends { platforms: Platform[]; climbStones?: Climb
   const stones = new Set((stage.climbStones ?? []).flatMap((c) => c.ids)), noses = new Map((stage.noses ?? []).map((n) => [n.id, n]));
   let id = 1 + Math.max(0, ...stage.platforms.map((p) => p.id));
   const platforms = stage.platforms.filter((p) => !stones.has(p.id)).map((p) => { const n = noses.get(p.id); return n ? { ...p, type: 'bouncy' as const, throwUp: n.rise } : p; });
-  for (const c of stage.climbStones ?? []) c.stones.forEach((s, i) => { const own = stage.platforms.find((p) => p.id === c.ids[i]); for (const q of s.places) { const at = ledgeAt(s, q); platforms.push({ ...own, id: id++, x: at.x, y: q.y, width: at.w, height: STONE.thin, type: 'solid', broken: false } as Platform); } });
+  for (const c of stage.climbStones ?? []) c.stones.forEach((s, i) => { const own = stage.platforms.find((p) => p.id === c.ids[i]); for (const q of s.places) { const at = ledgeAt(s, q); platforms.push({ ...own, id: id++, x: at.x, y: q.y, width: at.w, height: STONE.thin, type: 'solid', broken: false, climbPlace: true } as Platform); } });
   return { ...stage, platforms };
 }

@@ -75,6 +75,8 @@ export interface WorldInfo {
   bossName: string;
   bossTitle: string;
   bossQuote: string;
+  /** its guardian's level, where nobody is to be fought: what it asks, on its card and on the map */
+  lair?: { goalWords: string; description: string };
   ambientType: 'gentle_breeze' | 'river_flow' | 'deep_cave' | 'waterfall' | 'tropical_birds' | 'swamp_croaks' | 'ancient_echo' | 'twilight_crickets' | 'volcanic_hum' | 'thunderstorm';
 }
 
@@ -90,9 +92,9 @@ export interface LevelConfig {
   countSet?: true;
   name: string;
   objectiveType: ObjectiveType;
-  /** what its card asks for in the level's own words, after "This stage:", where it is not the shrine ("wake him up") */
+  /** what its card asks for in the level's own words, after "This stage:", where it is not the shrine ("all four through the hall") */
   goalWords?: string;
-  /** its scene after the fight says the words proposed for it and not the live ones (storyBosses.ts PROPOSED): only a gray toy, till Matt has said yes to them */
+  /** its scene after the fight says the words proposed for it and not the live ones (words710.ts): only a gray toy, till Matt has said yes to them */
   newTalk?: true;
   targetCount: number;
   timeLimit: number;  // seconds (0 = no limit)
@@ -396,6 +398,8 @@ export interface Platform {
   bed?: true;
   /** [ENG-W6TIDE] a floor a tide comes over (tide.ts): ground like any while the water is out, and no place to put him back on while it is under */
   tide?: 'out' | 'under';
+  /** a wall of root bars (fireflies.ts layBars): its top is over his reach, so nothing there may tell him to stand on it */
+  bars?: true;
   /** drawn as bare bark: the branch picture without its bromeliad and moss (draw only) */
   bare?: boolean;
   /** a painted piece draws the rock under this shelf itself (its own floor: the rest nook under its roof): the shelf painter draws its
@@ -409,6 +413,8 @@ export interface Platform {
   /** a boss ledge that starts cracking (becomes fragile) from this phase of the fight */
   crackFrom?: number;
   broken?: boolean;
+  /** in the level check's view alone (climbView.ts): one of the places a climbing stone waits at, no road he walks along */
+  climbPlace?: true;
   /** what flies up as it breaks is drawn by its own piece (a cookie's crumbs, w5FeastLook.ts): the engine throws no earth there */
   ownCrumbs?: true;
   /** it gets up and flies when its time is out (a paper bird, strokeBirds.ts): wings are heard, no crumbling */
@@ -699,7 +705,7 @@ export interface Collectible {
   searchFern?: true;
   /** a hidden find sits in a Hush Fern and is found by crouching beside it; otherwise it is a Keeper's Bell flower you just touch */
   hidden?: boolean;
-  /** [ENG-W6LIGHTS] a find that lies in plain sight, as itself (plainFindArt.ts), where nobody could crouch: in the water, say. Taken at a touch */
+  /** [ENG-W6LIGHTS] a find that lies in plain sight, as itself (plainFindArt.ts), where nobody could crouch: in the water, say. Taken at a touch. With `hidden` too: buried in the rock of a hall till he digs it up (dugHall.ts DugFalls.prize): not drawn, not taken */
   plain?: true;
   /** how far the search has got, 0..1 (hidden finds) */
   search?: number;
