@@ -5,7 +5,7 @@ import { layDirect, type DirectLayout } from './direct/lay.ts';
 import { PIECE_KINDS } from './pieces/index.ts';
 import { StonePrintsPiece } from './pieces/stonePrintsPiece.ts';
 import type { PieceHost } from './stagePiece.types.ts';
-import { Sentries, type SentryRow } from './sentryMan.ts';
+import { SENTRY, Sentries, type SentryRow } from './sentryMan.ts';
 import { feetAtWindow, feetOf, STONE_PRINT, stonePrintFaults, type StonePrints } from './stonePrints.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 
@@ -48,4 +48,11 @@ test('CLEAN FEET: one whom the wind has swept answers a knock like any dusty one
   const said = (swept: boolean) => { const m = new Sentries([{ x: 200, floor: F, dust: 1, gift: 1, ...(swept ? { swept: true as const } : {}) }], false), L: string[] = []; m.knock(0); for (let i = 0; i < 200; i++) for (const e of m.step(1 / 30, { x: 150, y: F }, [])) L.push(`${i} ${e.what}`); return [...L, m.men[0].phase]; };
   const w = said(true); assert.ok(w.some((l) => l.endsWith('gift')) && !w.some((l) => l.endsWith('opens')) && w[w.length - 1] === 'asleep', w.join()); assert.deepEqual(w, said(false));
   assert.throws(() => { const L = structuredClone(alongRoomsLayout('normal')); L.beats[0].sentries!.find((q) => q.comes && !q.dust)!.swept = true; layDirect(threadFixtureLevel(ALONG_TOY), L, 'normal'); }, /blown clean, and he has no dust/);
+});
+test('HE SNORES, AND ONLY FROM NEAR: one blown clean, while Pokey is within 240 px of him on his floor; from further off nothing tells him from the one who wakes, and that one never snores, nor does one in his dust', () => {
+  const rows: SentryRow[] = [{ x: 1000, floor: F, dust: 1, swept: true, gift: 1 }, { x: 1010, floor: F, comes: true }, { x: 1020, floor: F, dust: 2 }], m = new Sentries(rows, false), at = (x: number, y = F, n = 15) => { for (let i = 0; i < n; i++) m.step(1 / 30, { x, y }, []); return m.men.map((q) => +(q.naps ?? 0).toFixed(2)); };
+  assert.deepEqual(at(700), [0, 0, 0]); assert.deepEqual(at(1000 - SENTRY.naps - 5), [0, 0, 0]); assert.deepEqual(at(1000 - SENTRY.naps + 5), [1, 0, 0]); assert.deepEqual(at(1230), [1, 0, 0]); assert.deepEqual(at(1000, F - 252), [0, 0, 0], 'not from a ledge high over him'); assert.deepEqual(at(700), [0, 0, 0]);
+  const one = at(900, F, 3)[0]; assert.ok(one > 0.2 && one < 0.6, `it comes softly: ${one}`);
+  // (knocked on he hears, shivers, and snores on)
+  at(950); m.knock(0); assert.equal(at(950)[0], 0); at(950, F, 90); assert.equal(m.men[0].phase, 'asleep'); assert.equal(at(950)[0], 1);
 });
