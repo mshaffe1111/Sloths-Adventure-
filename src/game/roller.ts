@@ -194,7 +194,7 @@ export function stepRoller(row: RollerRow, s: RollerStone, r: RollerRun, dt: num
     if (far) { r.v = 0; r.from = { x: r.x, y: r.y }; r.to = Math.abs(r.x + s.size / 2 - arms.x) < 30 ? arms.x - s.size / 2 : r.x; if (Math.abs(r.to - r.x) < 0.5) down(e); else go('bed'); return; }
     r.v = 0; r.from = { x: r.x, y: r.y }; r.to = cellAt(E!, r.x + s.size / 2) - s.size / 2; if (Math.abs(r.to - r.x) < 0.5) { r.x = r.to; down(e); } else go('bed'); };
   // (one that got away and was not caught: no riddle to look at, it laughs at once)
-  const rest = (e: RollerEvent) => { const ran = r.loose; r.v = 0; r.loose = false; if (E && ran && !far) { go('sleep', e); r.lost = 0; } else if (E) settle(e); else if (stuck(row, s, r, a)) go('wake', 'wake'); else go('sleep', e); };
+  const rest = (e: RollerEvent) => { const ran = r.loose; r.v = 0; r.loose = false; if (E && ran) { go('sleep', e); r.lost = 0; } else if (E) settle(e); else if (stuck(row, s, r, a)) go('wake', 'wake'); else go('sleep', e); };
   // (past its own hollow, on the way to the arms: another slope, another hollow, and no cells)
   const arms = E?.arms, far = !!arms && r.gone && r.x + s.size / 2 > arms.way.x0 - 40, slope = far ? arms.way : E?.slope, onSlope = () => !!slope && r.x + s.size / 2 > slope.x0 && r.x + s.size / 2 < slope.x1;
   r.slack = push === r.dir ? 0 : r.slack + dt;

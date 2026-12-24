@@ -23,7 +23,8 @@ function away(s: 'normal' | 'easy') {
   /** no frame with him inside a hand or the stone */
   const box = (id: number) => sim.platforms.find((z) => z.id === id)!;
   const inside = () => [box(l.armIds!.right), box(l.armIds!.fist), q.plat!].filter((b) => !b.broken && p.y > b.y + 8 && p.y - 60 < b.y + b.height && p.x + 19 > b.x + 6 && p.x - 19 < b.x + b.width - 6);
-  const run = (pad: Pad | (() => Pad), done: () => boolean, cap = 20) => { const t = sim.t; while (!done() && sim.t - t < cap) { sim.frame(typeof pad === 'function' ? pad() : pad); assert.deepEqual(inside().map((b) => b.id), [], `he is inside a hand, ${Math.round(p.x - a.x)}, ${Math.round(a.floor - p.y)}`); } assert.ok(done(), `not within ${cap} s: he ${Math.round(p.x - a.x)}, the stone ${Math.round(r.x + 26 - a.x)} ${r.phase}, lift ${o.lift}`); return sim.t - t; };
+  const run = (pad: Pad | (() => Pad), done: () => boolean, cap = 20) => { const t = sim.t; while (!done() && sim.t - t < cap) { sim.frame(typeof pad === 'function' ? pad() : pad); trail.push(`${sim.t.toFixed(2)} he ${Math.round(p.x - a.x)},${Math.round(a.floor - p.y)} vy ${Math.round(p.vy)} ${p.grounded ? 'g' : ''} lift ${o.lift.toFixed(2)} still ${o.still.toFixed(2)}`); assert.deepEqual(inside().map((b) => b.id), [], `he is inside a hand: ${trail.slice(-5).join(' | ')}`); } assert.ok(done(), `not within ${cap} s: he ${Math.round(p.x - a.x)}, the stone ${Math.round(r.x + 26 - a.x)} ${r.phase}, lift ${o.lift}`); return sim.t - t; };
+  const trail: string[] = [];
   for (let k = 0; k < 4; k++) sim.frame({});
   p.x = X + 73; run(R, () => r.loose); sim.frame({ right: true, press: true, jump: true }); run({ right: true, jump: true }, () => p.grounded, 2); run(R, () => p.x > X + 806); run({}, () => r.phase === 'in'); run({}, () => piece.ways[0].k >= 1);
   assert.equal(r.gone, false); Object.assign(p, { x: r.x - 21, vx: 0 }); run(R, () => r.loose, 9); run({}, () => Math.abs(p.vx) < 1);
@@ -46,6 +47,13 @@ for (const s of BOTH) test(`${s}: he does nothing after the shove: it gets there
   put(a.x - 185); for (let k = 0; k < 45; k++) sim.frame({}); assert.ok(o.still > 1.3); put(a.x - 260); sim.frame({}); assert.equal(o.still, 0); put(a.x - 185); const t = run({}, () => o.lift > 0); assert.ok(Math.abs(t - ARMS.waits) < 0.1); run({}, () => o.k >= 1, 5);
 });
 
+for (const s of BOTH) test(`${s}: he runs on past the hands and stands anywhere up to the wall, against it too: it closes for him there as well (DIRECT-62's find)`, () => {
+  for (const at of [90, 201, 260, 'the wall'] as const) {
+    const { a, o, r, p, run, put } = away(s); if (at === 'the wall') { put(a.x + 200); run(R, () => p.x > a.gate.x - 20.5, 3); run(R, () => r.phase === 'in', 12); } else { put(a.x + at); run({}, () => r.phase === 'in', 12); }
+    const t = run(at === 'the wall' ? R : {}, () => o.shut >= ARMS.word, 5); assert.ok(Math.abs(t - 3.6) < 0.15, `${at}: ${t}`); run(R, () => p.x > a.gate.x + 60, 5);
+  }
+});
+
 for (const s of BOTH) test(`${s}: he stands in its way, on the slope or before the hollow: it sleeps at his feet, and never moves him; he steps round, leans, and it is in`, () => {
   for (const at of [-600, -170, -40, 0]) {
     const { a, o, r, p, run, put } = away(s), up = at < -260 ? a.floor - (a.way.y0 + ((a.way.y1 - a.way.y0) * (a.x + at - a.way.x0)) / (a.way.x1 - a.way.x0)) : palmAt(at); put(a.x + at, up); const x = p.x;
@@ -64,8 +72,8 @@ for (const s of BOTH) test(`${s}: he stands on the stone, in the way of the hand
   const { a, o, r, run, put } = away(s); put(a.x + 46, 70); run({}, () => r.phase === 'in', 12); run({}, () => o.k >= 1, 6);
 });
 
-test('a restless one, twenty times over: he runs, hops, stands about and turns back all the while; never inside a hand, and in the end it closes and he is out', () => {
-  for (let seed = 1; seed <= 20; seed++) {
+test('a restless one, sixty times over: he runs, hops, stands about and turns back all the while; never inside a hand, and in the end it closes and he is out', () => {
+  for (let seed = 1; seed <= 60; seed++) {
     const { a, o, p, r, run, sim } = away(seed % 2 ? 'normal' : 'easy'); let n = seed * 7919 + 13, pad: Pad = {}, left = 0; const rnd = () => (n = (Math.imul(n, 1664525) + 1013904223) >>> 0) / 4294967296, end = sim.t + 45;
     run(() => { left -= 1 / 30; if (left <= 0) { left = 0.15 + rnd() * 1.1; const k = rnd(), to: Pad = p.x < a.x - 260 ? R : p.x > a.x + 260 ? L : k < 0.35 ? R : k < 0.7 ? L : {}; pad = rnd() < 0.4 ? { ...to, press: true, jump: true } : to; } else if (pad.press) pad = { ...pad, press: false }; return pad; }, () => sim.t > end, 50);
     // (then he waits to see)
