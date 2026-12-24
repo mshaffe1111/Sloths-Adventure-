@@ -12,6 +12,7 @@ import { GolemHoles, HOLES, type HoleLanded } from './golemHoles.ts';
 import { freeStands, GolemSentence, SAID, STANDS, type SaidHim } from './golemSentence.ts';
 import { waves } from '../../tools/inspect/golemWave.ts';
 import { HANDS, HANDS2, HANDS3, holesPlay, ringPlay, saidPlay } from '../../tools/inspect/golemRing.ts';
+import { bossPanels } from './storyBosses.ts';
 
 const R = RING_ROW, ROW = { side: -1 as const, high: 62, slab: { x0: 566, x1: 714 } }, AT = R.x0 + 34, DT = 1 / 30;
 const punch = (at: number, o: Partial<Landed> = {}): Landed => ({ k: 'punch', x: AT, f: -1, hit: false, did: at - 2, at, ...o });
@@ -351,4 +352,19 @@ test('after it: the rune comes off, he says it, his open hand takes Pokey to wha
 test('the wave that has to be hopped is fair: the shared hand, 100 waves a time. An ordinary thumb that hops as it looks near loses few, on the glass and on the button (the lead: no more than 25)', () => {
   assert.ok(waves('ordinary', 'touch', 85, 100) <= 10, 'a flick'); assert.ok(waves('ordinary', 'touch', 100, 100) <= 10, 'a flick, earlier');
   assert.ok(waves('ordinary', 'pad', 85, 100) <= 25, 'the Jump button'); assert.ok(waves('sure', 'pad', 70, 100) <= 25, 'a sure thumb, late');
+});
+
+test('in the scenes after it he is no heap of stones: he sits there whole and big, behind Pokey, and does what the line asks', () => {
+  const cards = bossPanels(7, 'defeat', 'Stone Idol Golem').filter((c) => c.speaker);
+  assert.ok(cards.length >= 5);
+  for (const c of cards) {
+    const who = c.scene.actors, him = who.findIndex((a) => a.kind === 'giant'), pokey = who.findIndex((a) => a.kind === 'milo');
+    assert.ok(him === 0 && pokey > him, `${c.text}: he is drawn first, Pokey before him`);
+    assert.ok(!who.some((a) => a.kind === 'boss'), `${c.text}: nobody has beaten him`);
+    assert.equal(who[him].giant === 'listens', c.speaker === 'Pokey', c.text);
+  }
+  assert.equal(cards.find((c) => /photograph/.test(c.text ?? ''))?.scene.actors[0].giant, 'shows', 'he looks down at what he has kept');
+  // (before a fight, and in every other world, the guardians stand as they stood)
+  assert.ok(bossPanels(7, 'intro', 'Stone Idol Golem').every((c) => !c.scene.actors.some((a) => a.kind === 'giant')));
+  assert.ok(bossPanels(6, 'defeat', 'Marsh Reaver').some((c) => c.scene.actors.some((a) => a.kind === 'boss' && a.beaten)));
 });

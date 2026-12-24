@@ -82,11 +82,16 @@ The shared hand (version 1.2), 100 waves each, `tools/inspect/golemWave.ts`. "Be
 ## Found by the finger, not by the bots
 **A quick second tap on the last place threw away every knock before it.** The finger never got past the third sentence, seven tries running. Twice on one place is once now, and the wandering since is forgotten.
 
+## The scenes after it: he sits there whole (scenes-after.jpg)
+The built scenes showed him as the old fight's heap of rubble. Nobody has broken him now, so he sits behind Pokey as he sat in the fight, near two and a half Pokeys high upright and near two sideways: his eyes on Pokey, his mouth slow while he speaks, his eyes shut when he is pleased ("I... always... do."), looking down at the cloth when he speaks of the photograph. New figure `GI` in the scenes' own language (`src/game/storyGiant.ts`); only World 7's scenes after the fight use it. `storyFaces.test.ts` caught him too big for a 667 x 375 phone (his eyes out of the top): cured by the size sideways, not in the test. Looked at in the real app at 390 x 844, 844 x 390, 667 x 375 and 1024 x 768, and through to the last card upright.
+
 ## Not done, not known
 - **Length:** READ-1 needed 3:02 and 3:42 with time to think left out. The lead: the length is right, add nothing.
 - A light tap (47 px) does not climb a stair (86): he has to hold it. It costs nothing but the try.
 - Dying was tried by finger in rounds 1 and 3 (both come back to the same round), not in round 2.
-- In the built scenes after it he lies there as the old fight's heap of rubble, the hammer sticking out, while he speaks. It no longer fits: nobody broke him.
+- The scenes' words are still the live ones, every one. Which of them no longer fit is on a list with the lead; none is changed.
+- The scenes' picture of him is code-drawn gray, a stand-in: ART-W6 has no Golem's face in the new look yet (eyes open, shut and a smile are on their list; 7-4's great face is not his).
+- Sideways the words box stands over most of the hollow in his chest; upright all of it shows.
 - **In the real app** (looked at from the start, upright and sideways): the card at the start says "7-76, The Open Door, reach the shrine", and the bar at the top never moves and hides the top of his face. Both belong to the level's place in the list, which it does not have yet.
 - No real phone has measured the frame time.
 - The whole suite: begun on an older hash and stopped by me at 3,933 passed; six failed, the same six as on World 7's base without any of this (`artUse`, and five with no `takeThumbs`, which REL-52's version 3 is said to cure). It has not run on this hash.
