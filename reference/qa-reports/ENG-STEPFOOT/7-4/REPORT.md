@@ -52,7 +52,7 @@ Red before my work and after it: `tools/validate/validate.test.ts` 4 and `world1
 ## The last look and the snores (aee0cdc4c834b11c80c8acdc2ba31c32b16919b3, on t-direct-58's 8b4c09a93; 7:57 PM)
 The lead's and SCOUT-W7's wishes. Picture: `last-look.jpg`, in DIRECT-58's own level.
 - **From his first step on the edge the view draws back** till both friends are seen down there. They now sit down after 0.5 s and not after a breath, so sideways he sees them asleep even when he runs straight on to the door (tried: 760 px away). Upright, a runner sees them sitting down; who stands sees them asleep. At most 6.5 s.
-- **It is not "a little" sideways:** 1,040 px have to fit on a phone held flat, so the view opens about three times as wide, and he is about 25 px tall on the glass for that moment. The wide view is not in the draw check, and 7-4 has no paint yet: **its cost on a phone is NOT CHECKED.**
+- **It is not "a little" sideways:** 1,040 px have to fit on a phone held flat, so the view opens about three times as wide, and he is about 20 px tall on the glass for that moment. The wide view is not in the draw check, and 7-4 has no paint yet: **its cost on a phone is NOT CHECKED.**
 - **Asleep, the round one's arm lies round its friend's shoulders.** The tangle is gone.
 - **They snore,** the low one, then the high one (ENG-W6BASKET's sounds), heard from the edge to the door. Nobody has heard it on a phone.
 
