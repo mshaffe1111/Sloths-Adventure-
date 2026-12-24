@@ -30,7 +30,7 @@ From the low step the wall is too high. The way on is back and up to the left, o
 | | |
 |---|---|
 | Locked in without a friend | Cured at all three doors: he wakes by himself and comes, yawning |
-| My knock goes to the friend behind me | Cured: 3 of 3 in the row of three and 4 of 4 in the sandy hall went to the statue in front, with one and then two friends at my heels (the level's log). Still `4-*` |
+| My knock goes to the friend behind me | Cured: all 7 knocks in the row of three and the sandy hall went to the statue in front (the level's log); for 5 of them one or two friends stood right behind me, as on the stills. Still `4-*` |
 | Can't tell who sleeps on sand | Cured by the snore |
 | Bubbles under KICK | Cured where I saw one sideways, the third door: far left, clear of the buttons. Still `5-*`, left |
 | The left part of the plate | Cured: the first and second doors opened with me standing there |
