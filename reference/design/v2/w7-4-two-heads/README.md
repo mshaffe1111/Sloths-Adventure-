@@ -1,4 +1,4 @@
-# 7-4 "Two heads, one sloth" (SCOUT-W7, Wed 12-23, 7 PM ET). Matt's pick, 6:43 PM. For DIRECT-56 (level), ENG-W6BASKET (heads), ENG-STEPFOOT (bodies), ART-W6 (drawing)
+# 7-4 "Two heads, one sloth" (SCOUT-W7, Wed 12-23, 7 PM ET). Matt's pick, 6:43 PM. For DIRECT-58 (level; the lead, 7:12 PM), ENG-W6BASKET (heads), ENG-STEPFOOT (bodies), ART-W6 (drawing)
 
 **ACCEPTED by the lead, 6:58 PM, with five rulings, all in the text now:** two floors out (12 and 16 of the first count: it is 18 now), floor 10's bump goes too if 7 and 8 have taught it when flown · the three lines as they stand · **floor 18 is flown ALONE first;** if an ordinary hand loses more than 1.2 there, or a cold reader says he guesses, near-and-far goes and "both at the same time" stays · on Normal a fall between two moving heads costs a heart, and he always lands on the floor below, never in nothing · the round window at the edge is one habit for the whole world.
 
@@ -30,7 +30,7 @@ Under the slide's hole one sleeps in the floor, in a round hollow. **Beside it i
 | **13 THE LANDING** | Both ends shut, the two beds at the two ends. The two bump in the middle, and because no end is open both fall asleep again, side by side. **So he has to get on each of them once and lean it to its bed.** In the wrong bed it doesn't fit, looks sorry and rolls over to the right one. Both in: the floor opens. FLAG. **No clock.** It is floor 18 without the hurry | hop over to the other | 8 |
 | **14 to 17** | 190 px/s, bars, both on the move. On 15 a wall for the front one just where the bar hangs for him | all of it | 11 |
 | **18 THE HARD PLACE** | below. FLAG on 17 | both words at once | 10 |
-| **The bottom** | the bodies, two palms, the root, the sky | | 20 |
+| **The bottom** | the bodies, two palms, the vine, the sky | | 20 |
 
 **With the slide about 3:35 for a quick one (SUM: hall 6, slide 113, this 91, a look here and there);** 3:30 if floor 10 goes.
 
@@ -57,12 +57,12 @@ Both ends shut. A bed at each end. Between them, big, **a face in the wall with 
 
 ## The way up: two friends
 Both bodies sit, hands on their knees, 300 px apart, both in the upright picture. Each head rolls up its own arm. The round one: click, a sigh. The three-cornered one doesn't fit, turns once more, again, click. A breath. They stand up and look at each other.
-**CHANGED 7:14 PM: two palms and a root, not four palms.** ART-W6's two friends (dd8b40390) reach about 535 px over the floor, standing and stretched; my palms 3 and 4 would have hung in the air.
+**RULED by the lead, 7:12 PM: two palms and a GREEN VINE, not four palms.** (Not a dead root: in this game only a green leafy vine is climbed.) ART-W6's two friends (dd8b40390) reach about 535 px over the floor, standing and stretched; my palms 3 and 4 would have hung in the air.
 1. **The round one's palm,** while it still sits: he treads on it, a breath later it goes up, 16 to 176.
 2. **The three-cornered one's palm,** it stands by now: he hops over, a breath, 266 to 426. A petal over each.
-3. **The root.** A dead root hangs from the broken edge, its end at 680, too high for everybody. As the second palm goes up, BOTH stretch their free arms and draw it down between them, 0.8 s, till its end is at 500. They hold it and look up.
+3. **The vine.** A green vine is curled up high under the broken edge, its lowest leaf at 680, out of everybody's reach. As the second palm goes up, BOTH stretch their free arms and draw it down between them, 0.8 s, till its end is at 500. **It stays taut between their two fists while he climbs,** and they look up.
 4. **He climbs it himself,** 510 px, to the broken edge (1010 to 1070), the sky. THE.
-*The rule of the way down now carries him up, all four hands have something to do, and one friend alone couldn't.* Nobody lifts him (list C): the bird flies him, 7-6's hand rises once, here two hold a root. If he falls, no heart; a breath after he is off, they let go, and it begins again.
+*The rule of the way down now carries him up, all four hands have something to do, and one friend alone couldn't.* Nobody lifts him (list C): the bird flies him, 7-6's hand rises once, here two hold a vine. If he falls, no heart; a breath after he is off, they let go, and it begins again.
 **ENG-STEPFOOT's numbers count:** necks 340 apart (so the view draws back to about 500 there); palms 58 px left and right of the middle; a palm stays while he stands on it and a breath longer; nothing else of the level's within 420 px up to the edge. If only one head is home, it pats the empty shoulders beside it.
 He looks back down: they sit side by side, heads leaning together, asleep. (Ruled: no goodbye here, 7-5's three are the first.)
 
@@ -79,8 +79,8 @@ Out: "Sorry. I didn't see you there." (the empty bed must be silent), and whatev
 
 ## What is new for each of you
 - **ENG-W6BASKET:** a head without a rider keeps its direction until a wall, sleeps, snores; the bump; changing heads by a hop (210 px); a sleeper takes the lean for this floor; beds that hold only their own; a floor that opens with both; the face with two eyes and its time; the window at the edge; Easy's waiting. **First to be flown: floors 6 to 10, and 18 alone.**
-- **DIRECT-56:** the 18 floors, lamps, bars, vines under every opening, the two flags. A test player that forgets one, and one that never changes heads: both must get to 18.
-- **ENG-STEPFOOT:** two bodies, sitting, standing; heads that roll up the arm; two palms, a breath late; the root they draw down.
+- **DIRECT-58:** the 18 floors, lamps, bars, vines under every opening, the two flags. A test player that forgets one, and one that never changes heads: both must get to 18.
+- **ENG-STEPFOOT:** two bodies, sitting, standing; heads that roll up the arm; two palms, a breath late; the vine they draw down and hold.
 - **ART-W6:** drawing as you wrote it; poses are in my message of 6:54.
 
 ## Where it may be wrong, worst first
