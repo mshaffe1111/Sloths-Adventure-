@@ -1248,14 +1248,18 @@ function mudTrees(ctx: CanvasRenderingContext2D, front: number, dir: 1 | -1, a: 
 interface MudBox { a: number; b: number; y0: number; y1: number; /** thinning out from y1 on, over MUD_SOFT px */ soft?: true }
 /** the gray thins out over a floor's earth, just under its sand: it ended there on a ruled line, right across the hill */
 const MUD_SOFT = 30, MUD_THICK = MUD_FOOT - 16, SOFT = [[0, 1], [0.25, 0.88], [0.5, 0.5], [0.75, 0.13], [1, 0]] as const, /** and ahead of its front, step by step out */ SOFT_AHEAD = 7;
-const mudBoxed = new WeakMap<readonly Bed[], { key: string; seen: MudBox[]; behind: MudBox[] }>();
+/** where a floor in the sea ends at a higher one: its x, which side the higher one is, and the low floor's height. The low one's own top shows on there, under the higher one's face */
+interface MudNook { x: number; dir: 1 | -1; y: number }
+/** how far in the gray goes there, thinning out in this many steps; from this far over the floor */
+const NOOK = { w: 48, steps: 8, over: 10 } as const;
+const mudBoxed = new WeakMap<readonly Bed[], { key: string; seen: MudBox[]; behind: MudBox[]; nooks: MudNook[] }>();
 /**
  * WHERE THE COMING GRAY LIES. `seen`: over him, in the open water alone: over each floor, from the top (or from the foot of what hangs over it) to that floor's sand. What stands
  * out of the water at its end is land (`shore`): the gray goes behind it.
  * It went from the waves to the sea's deepest bed everywhere before, a flat pane over the earth of every hill in it (6-4's door, READ-1).
  * `behind`: all the rest of the water's box and in under its two banks, drawn before the ground: the banks' faces lean back from their lips, and it shows there
  */
-export function mudBoxes(r: OpenWaterRow, beds: readonly Bed[], stands: readonly Stand[] = NONE): { seen: readonly MudBox[]; behind: readonly MudBox[] } {
+export function mudBoxes(r: OpenWaterRow, beds: readonly Bed[], stands: readonly Stand[] = NONE): { seen: readonly MudBox[]; behind: readonly MudBox[]; nooks: readonly MudNook[] } {
   const top = r.y + 3, end = r.bed + MUD_FOOT, past = bodyPast(r), key = `${r.y}|${r.bed}|${r.x0}|${r.x1}|${past}|${beds.length}`, had = mudBoxed.get(beds);
   // (a tide's list of floors is the same list all along, and changes as it comes)
   if (had && had.key === key) return had;
@@ -1279,7 +1283,14 @@ export function mudBoxes(r: OpenWaterRow, beds: readonly Bed[], stands: readonly
       y = Math.max(y, q.y1);
     }
   }
-  const now = { key, seen, behind };
+  const nooks: MudNook[] = [], floor = beds.filter((b) => b.top === undefined && !b.wood).sort((p, q) => p.w0 - q.w0);
+  for (let i = 0; i + 1 < floor.length; i++) {
+    const p = floor[i], q = floor[i + 1];
+    if (Math.abs(p.w1 - q.w0) > 1 || Math.abs(p.y - q.y) < 40) continue;
+    const low = p.y > q.y ? p : q;
+    if (low.y - top > 40) nooks.push({ x: p.w1, dir: low === p ? 1 : -1, y: low.y });
+  }
+  const now = { key, seen, behind, nooks };
   mudBoxed.set(beds, now);
   return now;
 }
@@ -1342,6 +1353,7 @@ export function drawMudLaps(ctx: CanvasRenderingContext2D, r: OpenWaterRow, past
 export function drawMud(ctx: CanvasRenderingContext2D, r: OpenWaterRow, front: number, dir: 1 | -1, time: number, v: WaterView, beds: readonly Bed[] = NO_BEDS, stands: readonly Stand[] = NONE) {
   const top = r.y + 3, h = r.bed + MUD_FOOT - top, boxes = beds.length ? mudBoxes(r, beds, stands).seen : [{ a: r.x0, b: r.x1, y0: top, y1: top + h }];
   const W = mudIn(ctx, r, front, dir, time, v, boxes);
+  if (beds.length) mudNooks(ctx, front, dir, v, mudBoxes(r, beds, stands).nooks, top, h);
   if (!W) return;
   const g = ctx.globalAlpha;
   for (let k = 0; k < BILLOWS; k++) {
@@ -1357,6 +1369,23 @@ export function drawMud(ctx: CanvasRenderingContext2D, r: OpenWaterRow, front: n
   ctx.globalAlpha = g;
 }
 const NO_BEDS: readonly Bed[] = [];
+/** over a low floor's top where it runs on in under a higher one's face: the gray goes in there with it and thins out (it stopped on the lip's upright line) */
+function mudNooks(ctx: CanvasRenderingContext2D, front: number, dir: 1 | -1, v: WaterView, nooks: readonly MudNook[], top: number, h: number): void {
+  const b = pic('mudBody'), g = ctx.globalAlpha, one = NOOK.w / NOOK.steps;
+  if (!b) return;
+  for (const q of nooks) {
+    const y0 = q.y - NOOK.over, y1 = q.y + MUD_THICK, come = Math.min(1, ((q.x - front) * -dir) / 60);
+    if (come <= 0 || q.x + NOOK.w < v.x0 || q.x - NOOK.w > v.x1 || y0 > v.y1 || y1 + MUD_SOFT < v.y0) continue;
+    const f = mudFoot(h, y1 - top);
+    for (let n = 0; n < NOOK.steps; n++) {
+      const x = q.dir > 0 ? q.x + n * one : q.x - (n + 1) * one;
+      ctx.globalAlpha = g * come * (1 - (n + 0.5) / NOOK.steps);
+      ctx.drawImage(b, 8, ((y0 - top) / h) * b.height, b.width - 16, ((y1 - y0) / h) * b.height, x, y0, one, y1 - y0);
+      if (f) ctx.drawImage(f, 1, 0, f.width - 2, f.height, x, y1, one, MUD_SOFT);
+    }
+  }
+  ctx.globalAlpha = g;
+}
 /** the gray's own colour from `at` px down it (of `h`), thinning out to nothing over MUD_SOFT px */
 function mudFoot(h: number, at: number): HTMLCanvasElement | null {
   sameHour();
