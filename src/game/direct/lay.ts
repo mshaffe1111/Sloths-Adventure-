@@ -506,6 +506,8 @@ export interface Beat extends Omit<FeastBeat, 'cloths'>, Omit<RudeBeat, 'cloths'
   /** A QUIET PLACE (quietPlace.ts; ENG-W5E): from x0 to x1 the level's music sinks away over 2 s and the forest's sounds stay; `line` (audio/phrases.ts:
    *  'lullaby.thorn' ...) plays alone, soft, once, as he reaches `at` (default the middle) or once the moment `on` has come. At least 640 across */
   quiet?: import('../quietPlace.ts').QuietRow[];
+  /** a quiet moment lies in this beat: no first-time lesson is said while he is in it. It comes at the next chance after it, or never (engine.ts lessonTick; ENG-W6A, for 7-3's ten chairs) */
+  lessonsWait?: true;
   // ── ENG-W5H ──
   /** MOONFLOWERS and their LIGHT AND SHADE STEPS (World 5; w5Moon.ts MoonRow): each flower's foot, its phase in the one breath, its steps;
    *  `dark` the one the firefly lights, `follow` the great one whose light walks on with him. Checked by moonFaults */
@@ -2435,6 +2437,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     ...(L.hourOut ? { hourOut: L.hourOut } : {}), // (SCOUT-W6)
     ...(L.dotAway ? { dotAway: true as const } : {}), // (ENG-W6LIGHTS)
     ...(L.lean ? { lean: true as const } : {}), // (ENG-LIGHT)
+    ...(L.beats.some((b) => b.lessonsWait) ? { lessonsWait: L.beats.filter((b) => b.lessonsWait).map((b) => ({ x0: b.x0, x1: b.x1 })) } : {}), // (ENG-W6A)
     ...(L.shrineQuiet ? { shrineQuiet: true as const } : {}), // (ENG-W6A)
     ...(L.dotFar?.length ? { dotFar: L.dotFar } : {}),
     ...(lunch.length ? { lunch } : {}), ...(sitters.length ? { sitters } : {}), ...(naps.length ? { naps } : {}), // (ENG-W6BASKET)

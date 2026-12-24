@@ -9381,6 +9381,8 @@ export class GameEngine {
     // (nor while something carries him, 7-4's rolling heads: that ride is taught by his own lines, and a first-time lesson about a vine or an edge he rolls past put them 18 s back on a
     //  brand-new save; the lead, 12-23. It comes at the next one he meets on his own feet)
     if (this.pieces.some((q) => q.carries?.())) { this.lessonWaiting = null; return; }
+    // (nor where the level asks for a quiet moment, lay.ts Beat.lessonsWait: what is not said there comes at the next one he meets, or never)
+    if (this.currentStage.lessonsWait?.some((q) => this.player.x >= q.x0 && this.player.x < q.x1)) { this.lessonWaiting = null; return; }
     // (the breather after a lesson: the swing's lesson cuts it short, see below)
     const quiet = this.gameTime < this.lessonQuietUntil;
     if (quiet && this.gameTime - this.lessonAt < 1) return;
@@ -9409,6 +9411,7 @@ export class GameEngine {
     const cam = this.camera;
     const picked = pickLesson(
       {
+        ...(st.endsSelf || st.shrineQuiet ? { noGoal: true as const } : {}), // (no shrine to walk into, or one that has nothing to say)
         px: p.x,
         py: p.y,
         view: { x0: cam.x, x1: cam.x + cam.viewportWidth, y0: cam.y, y1: cam.y + cam.viewportHeight },

@@ -192,6 +192,8 @@ export interface GeneratedStage {
   hours?: readonly import('./hourRow.ts').HourStop[];
   /** ... or at a moment, once: as he comes out (hourRow.ts HourOut, SCOUT-W6) */
   hourOut?: import('./hourRow.ts').HourOut;
+  /** where a first-time lesson waits (lay.ts Beat.lessonsWait) */
+  lessonsWait?: ReadonlyArray<{ x0: number; x1: number }>;
   /** the shrine says nothing as he steps in (lay.ts) */
   shrineQuiet?: true;
   /** or far off from here to here (dotAway.ts) */
