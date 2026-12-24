@@ -3,7 +3,7 @@ import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { MARKS_74, SECOND_74, STOREYS_74, level74Layout } from './direct/level74.ts';
-import { climb74, headOf, open74, ride74 } from '../../tools/difficulty/level74Hand.ts';
+import { climb74, headOf, open74, out74, ride74 } from '../../tools/difficulty/level74Hand.ts';
 
 const BOTH = ['normal', 'easy'] as const;
 
@@ -60,4 +60,8 @@ test("A WALL WHERE ANYBODY COULD LEAP OUT (ENG-W6BASKET's rule): at the closed e
       }
     });
   }
+});
+
+test('THE BOTTOM: both bodies whole, any hand goes up by their palms and their vine to the broken edge and out along it (stand-in heads)', () => {
+  for (const s of BOTH) for (const who of ['sure', 'late'] as const) { const t = out74(s, who); assert.ok(t < 40, `${s}, ${who}: ${t}`); }
 });

@@ -10,6 +10,7 @@ import { LEVEL_74, level74Layout, MARKS_74 } from '../../src/game/direct/level74
 import type { Setting } from '../../src/game/direct/lay.ts';
 import type { HeadPiece } from '../../src/game/pieces/headPiece.ts';
 import { HEAD } from '../../src/game/headRoll.ts';
+import type { TwoBodiesPiece } from '../../src/game/pieces/twoBodiesPiece.ts';
 import { KINDS, SLIDE } from '../../src/game/w7Slide.ts';
 
 type Eng = { pieces: Array<{ kind: string }>; exitOn: boolean; statHeartsLost: number };
@@ -17,7 +18,7 @@ export const open74 = (set: Setting, whole = false): RealPlay => chairToy(LEVEL_
 export const headOf = (r: RealPlay): HeadPiece => (r.e as unknown as Eng).pieces.find((q) => q.kind === 'head') as unknown as HeadPiece;
 
 /** what a hand looks at: the headless play, or the running game on the page (tools/testlink/level74play.mjs) */
-export interface Seen74 { e: unknown; p: { x: number; y: number; grounded: boolean }; t: number }
+export interface Seen74 { e: unknown; p: { x: number; y: number; grounded: boolean; climbing?: boolean }; t: number; platforms: ReadonlyArray<{ id: number; x: number; y: number; width: number }> }
 /** `sure` looks 0.3 s before he leans, `late` 0.9 (DIRECT-52's two); a child leans a moment late too, and one time in three the way of the floor he is ON, and misses one bar in five */
 export type Who74 = 'sure' | 'late' | 'child';
 interface SlideNow { phase: string; sim: { z: number; x: number; c: { speed: number }; sorted: ReadonlyArray<{ z: number; len: number; kind: keyof typeof KINDS; lanes: readonly number[] }> } }
@@ -26,7 +27,8 @@ interface SlideNow { phase: string; sim: { z: number; x: number; c: { speed: num
 export function hand74(r: Seen74, set: Setting, who: Who74, seed = 1): { pad(): Pad } {
   const e = r.e as Eng & { slideRun?: SlideNow | null }, k = e.pieces.find((q) => q.kind === 'head') as unknown as HeadPiece, M = MARKS_74[set];
   let rs = seed * 7919 + 13; const rnd = () => (rs = (Math.imul(rs, 1664525) + 1013904223) >>> 0) / 4294967296;
-  let n = 0, floor = -1, since = 0, pressed = 0, plan = 0, sees = true, look = 9;
+  const two = e.pieces.find((q) => q.kind === 'twoBodies') as unknown as TwoBodiesPiece | undefined, B = M.bottom, after = who === 'sure' ? 9 : 27;
+  let n = 0, wait = 0, floor = -1, since = 0, pressed = 0, plan = 0, sees = true, look = 9;
   const slide = (run: SlideNow): Pad => {
     // (slideTape.ts's sure one)
     const s = run.sim, v = s.c.speed, ahead = s.sorted.filter((o) => o.z + o.len > s.z && o.z < s.z + v * 1.3), block = ahead.find((o) => o.kind === 'head' || o.kind === 'column');
@@ -40,8 +42,25 @@ export function hand74(r: Seen74, set: Setting, who: Who74, seed = 1): { pad(): 
     }
     return pad;
   };
+  /** AT THE BOTTOM (after ENG-STEPFOOT's twoBodiesHand.ts): both home, on to the low palm, from there to the other, up on to the vine, and out along the edge */
+  const up = (): Pad => {
+    const pair = two!.pair, walk = (x: number, near = 6): Pad => (Math.abs(x - r.p.x) < near ? {} : x > r.p.x ? { right: true } : { left: true });
+    if (r.p.climbing) return { up: true };
+    if (r.p.y <= B.edge + 2) return { right: true };
+    const palms = two!.row.palms.map((id) => r.platforms.find((q) => q.id === id)!), at = r.p.grounded ? palms.findIndex((q) => Math.abs(r.p.y - q.y) < 4 && Math.abs(r.p.x - q.x - q.width / 2) < q.width / 2 + 12) : -1;
+    if (!r.p.grounded) return wait < 0 ? { ...walk(palms[-wait - 1].x + palms[-wait - 1].width / 2, 12), jump: true } : { up: true, jump: true };
+    const hop = (k: number): Pad => { const q = palms[k], c = q.x + q.width / 2, d = c - r.p.x; wait = -k - 1; return { ...(d > 0 ? { right: true } : { left: true }), press: true, jump: true }; };
+    if (wait < 0) wait = 0;
+    if (pair.phase !== 'holds') return walk(B.x);
+    if (at < 0) { const c = palms[0].x + palms[0].width / 2; if (pair.palms[0].phase !== 'low') return {}; return Math.abs(c - r.p.x) > 100 ? walk(c) : hop(0); }
+    if (pair.palms[at].phase !== 'up' || (at && pair.vine < 1)) { wait = 0; return {}; }
+    if (wait++ < after) return {};
+    if (!at) return hop(1);
+    wait = 1; return { up: true, press: true, jump: true };
+  };
   const pad = (): Pad => {
     n++;
+    if (two && r.p.y > M.all[M.all.length - 1].y + 200) return up();
     const run = e.slideRun;
     if (run && run.phase === 'slide') return slide(run);
     if (run && run.phase === 'hall' && r.p.x < 3300) return { right: true, press: n % 36 === 0, jump: n % 36 < 12 };
@@ -85,6 +104,19 @@ export function climb74(set: Setting, vine: number): number {
     else pad = off ? ((p.x - f.x) * way < HEAD.open - 30 ? {} : { ...back, jump: true }) : { up: true }; // (over the floor he lets go: held on, his leaf carries him to the next vine, and up another floor)
     r.frame(pad);
   }
+  return NaN;
+}
+
+/** both heads home by stand-ins (pieces/standInHeadsPiece.ts), he stands on the bottom floor: seconds till he is out along the edge, or NaN */
+export function out74(set: Setting, who: Who74, seed = 1): number {
+  const r = chairToy(LEVEL_74, (q) => { const L = level74Layout(q, true), B = MARKS_74[q].bottom; L.beats[1].standInHeads = [{ n: 0, x: B.x - 200, home: B.x - 330, floor: B.y }, { n: 1, x: B.x + 200, home: B.x + 330, floor: B.y }]; return L; }, set);
+  const B = MARKS_74[set].bottom, two = (r.e as unknown as Eng).pieces.find((q) => q.kind === 'twoBodies') as unknown as TwoBodiesPiece, h = hand74(r, set, who, seed);
+  r.stand(B.x, B.y);
+  for (let t = 0; t < 60 * 30; t++) {
+    if ((r.e as unknown as Eng).exitOn) return t / 30;
+    r.frame(!two.pair.home(0) ? { left: true } : !two.pair.home(1) ? { right: true } : h.pad());
+  }
+  console.log(`not out: ${r.p.x.toFixed(0)}, ${r.p.y.toFixed(0)}, ${two.pair.phase} ${two.pair.palms.map((q) => q.phase).join(' ')}`);
   return NaN;
 }
 
