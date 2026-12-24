@@ -1852,7 +1852,8 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   }
   if (golemBrows.length > 1 || (golemBrows.length && !L.endsSelf)) throw new Error(`direct level ${config.id}: a brow ends its level by itself: one of them, and endsSelf`);
   if (L.endsSelf && !golemBrows.length) throw new Error(`direct level ${config.id}: it ends by itself, and nothing in it does`);
-  pick({ type: 'exit_totem', x: L.exit.x, y: L.exit.floor - SHRINE_UP, ...(great ? { own: true as const } : {}) });
+  // (a level that ends by itself has no shrine: nothing to reach, and nobody tells him to)
+  if (!L.endsSelf) pick({ type: 'exit_totem', x: L.exit.x, y: L.exit.floor - SHRINE_UP, ...(great ? { own: true as const } : {}) });
   const badThreads = checkThreads(threads, fuses, (L.clocks ?? []).map((c) => c.id), { ledges, tempo: !!L.tempo });
   if (badThreads.length) throw new Error(`direct level ${config.id}: ${badThreads.join('; ')}`);
   // (every writer of a footfall beat the level lays goes into this list: one writer a beat, footBeat.ts)

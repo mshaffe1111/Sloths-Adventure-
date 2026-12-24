@@ -97,6 +97,8 @@ export interface PieceHost {
    * a host that has no guide (a test's)
    */
   say?(text: string): void;
+  /** he has caught a petal of the piece's own, at (x, y): it counts, sounds and shows its number as any petal does. Unset on a test's host */
+  petal?(x: number, y: number): void;
   /**
    * Dot's HELP when he is lost (lostWatch.ts, ENG-37B): struggle help in the level's own words, through her one queue (one voice at a
    * time), said on Help and Tips, never on Quiet. `key` is the rung's own (said once); `at` is where she flies to (world px), a little way
@@ -290,6 +292,8 @@ export interface StagePiece {
   dotLight?(host: PieceHost, out: import('./dotLight.ts').DotLight): void;
   /** on a stage that ends by itself (GeneratedStage.endsSelf): it ends now, where he stands. The engine then does all that a touched door does */
   ends?(): boolean;
+  /** how far he is, 0 to 1, for the bar at the top, where his place cannot say it (halls one beside the other, entered by doors); unset: the travel mode's */
+  far?(): number;
   /** he has reached the open exit (the door's own moment begins): a piece's exit moment starts here */
   exit?(host: PieceHost): void;
   /** a tap during the exit's moment: a piece's exit moment ends now, at its end state */

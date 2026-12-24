@@ -99,7 +99,7 @@ export class BrowRoom {
     if (this.coming || !s.part || s.done || (s.n > 0 && !s.easy) || s.part.t > breathOf(s) + 4 || q.n === s.n) return;
     q.t += dt;
     const x = petalOver(s, levelAt);
-    if (Math.abs(x - (p.x - this.at.x)) < 27 && Math.abs(this.at.y + surface(s, x) - 122 - (p.y - 42)) < 50) { q.got = 0.01; q.n = s.n; this.caught++; sound.playFlowerPickup(this.caught); this.log.push({ t: host.t, what: 'petal' }); }
+    if (Math.abs(x - (p.x - this.at.x)) < 27 && Math.abs(this.at.y + surface(s, x) - 122 - (p.y - 42)) < 50) { q.got = 0.01; q.n = s.n; this.caught++; host.petal?.(this.at.x + x, this.at.y + surface(s, x) - 122); this.log.push({ t: host.t, what: 'petal' }); }
   }
   /** over the right spot now, or null (px in the world) */
   petalAt(): { x: number; y: number; t: number; got: number } | null {

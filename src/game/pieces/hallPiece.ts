@@ -5,6 +5,7 @@
  */
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import type { Platform } from '../types.ts';
+import { PARTS } from '../brow.ts';
 import { BrowRoom } from './browRoom.ts';
 import { HUD_BAND } from '../cameraFollow.ts';
 import { sound } from '../audio.ts';
@@ -271,11 +272,16 @@ export class HallPiece implements StagePiece {
       q.x = r.x + left(q.q.c) + HALL.piece / 2 + (q.at !== undefined ? q.at : q.hangs ? this.off + 12 * Math.sin(q.t * 2) : q.from * P.side * (1 - 2 * Math.min(1, q.t / P.across)));
       q.y = r.y + q.q.g * HALL.floor + q.q.y - (q.up ?? P.up) + 4 * Math.sin(q.t * 3);
       }
-      if (Math.abs(q.x - p.x) < P.near[0] && Math.abs(q.y - (p.y - P.his)) < P.near[1]) { q.got = 0.01; this.caught++; sound.playFlowerPickup(this.caught); this.log.push({ t: host.t, hall: this.now, what: 'petal' }); }
+      if (Math.abs(q.x - p.x) < P.near[0] && Math.abs(q.y - (p.y - P.his)) < P.near[1]) { q.got = 0.01; this.caught++; host.petal?.(q.x, q.y); this.log.push({ t: host.t, hall: this.now, what: 'petal' }); }
     }
     if (this.petals.some((q) => q.got > 0.5)) this.petals = this.petals.filter((q) => q.got <= 0.5);
   }
 
+  /** hall by hall; on the brow part by part; the end when he is whole. It never goes back: a lost ride is no way lost */
+  far(): number {
+    const n = this.rows.length + (this.brow ? 1 : 0), b = this.inBrow ? (this.brow!.run.done ? 1 : this.brow!.run.n / (PARTS.length + 1)) : 0;
+    return ((this.inBrow ? this.rows.length : this.now) + b) / n;
+  }
   ends(): boolean { return this.inBrow && this.brow!.ends(); }
 
   /** he is back at a rest: the hall he is in is as he found it, with the three at his heels */

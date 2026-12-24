@@ -363,7 +363,10 @@ for (const [hall, want] of [[7, ['0down', '1up', '2up']], [8, ['2down', '1up', '
 test('all seven, one after the other: through every door into the next with the three at his heels, and out; how long it takes a hand that never hesitates', () => {
   const t = toy('normal', 0), see = watch(t, 'all'), at: string[] = [];
   let now = 0, from = 0, stood = 0, most = 0;
+  let far = -1;
   while (!t.h.inBrow && t.sim.t < 240) {
+    // (the bar at the top: a step on with every door, never back)
+    assert.ok(t.h.far() >= far && Math.abs(t.h.far() - t.h.now / 8) < 1e-9); far = t.h.far();
     const pad = good(t); t.sim.frame(pad); if (t.h.inBrow) break; see();
     stood = t.sim.p.grounded && !Object.values(pad).some(Boolean) ? stood + 1 / 30 : 0; most = Math.max(most, stood);
     if (t.h.now !== now) {
@@ -371,8 +374,12 @@ test('all seven, one after the other: through every door into the next with the 
       const n = t.r, d = n.in[0], x = t.x(); assert.equal(t.sim.p.facing, -d); assert.ok(wayAt(n, t.s(), x - d * 30) !== null, `hall ${t.h.now}: a wall or a hole before him`); assert.ok(!t.s().ride);
       at.push(`${(t.sim.t - from).toFixed(1)}`); from = t.sim.t; now = t.h.now; }
   }
+  assert.equal(t.h.far(), 7 / 8);
   assert.ok(t.h.inBrow, `hall ${t.h.now}, x ${t.x().toFixed(0)}, floor ${t.s().g}, ${t.sim.t.toFixed(0)} s`);
   assert.equal(t.h.now, 6);
+  // (a petal of the hall's counts as any petal does; and nothing on the level is a shrine to reach: it ends by itself)
+  assert.ok(t.h.caught > 0 && t.sim.p.fruitsCollected === t.h.caught, `${t.sim.p.fruitsCollected} of ${t.h.caught}`);
+  assert.ok(!(t.sim.e as unknown as { collectibles: Array<{ type: string }> }).collectibles.some((c) => c.type === 'exit_totem'));
   // (and through the last door on to the ledge before the great face, the three behind him)
   for (let i = 0; i < 20; i++) t.sim.frame({});
   const b = t.h.brow!; assert.ok(t.sim.p.grounded && Math.abs(t.sim.p.x - b.at.x + 285) < 20 && b.run.three.every((q) => q.x < t.sim.p.x - b.at.x));
