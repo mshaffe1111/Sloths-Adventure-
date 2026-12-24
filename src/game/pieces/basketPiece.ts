@@ -70,8 +70,6 @@ export class BasketPiece implements StagePiece {
   readonly rows: RowNow[];
   readonly baskets: BasketNow[] = [];
   readonly sitters: SitNow[] = [];
-  /** the water's top round each otter's post */
-  private readonly posts = new Map<object, number>();
   /** who sleeps on the water, and its top there */
   readonly naps: Array<{ row: NapRow; y: number; /** the petal on his nose; how long it has been off it (s), or -1; how much it flutters, 0 to 1 */ petal?: Collectible; off: number; stir: number }> = [];
   /** the basket he is in, or null; how long he has been in it (s) */
@@ -110,7 +108,6 @@ export class BasketPiece implements StagePiece {
   constructor(stage: GeneratedStage, host: PieceHost) {
     this.floors = stage.platforms;
     const easy = (this.easy = host.easy), water = stage.openWater ?? [];
-    for (const row of stage.lunch ?? []) for (const o of row.otters) { const g = o.post ? grayAt(water, o.x, 20) : undefined; if (g) this.posts.set(o, g.y); }
     this.rows = (stage.lunch ?? []).map((row) => ({ row, t: lookTimes(row, easy), clock: NaN, phase: 'free', s: 0, u: 0, since: -1, who: -1, side: 1, mild: false, slept: false, seen: 0, done: false, pull: 0, bites: 0, ...(row.roll ? { roll: { at: 'before' as const, s: 0, v: 0, t: 0, y: 0, vy: 0 } } : {}), ...(row.gift !== undefined ? { gift: { done: false, t: -1, x: 0, to: 0 } } : {}), ...(row.dash ? { dashes: runsOf(row, stage.platforms).filter((q) => q.to.x - q.from.x > plainReach(lookTimes(row, easy))) } : {}), ...(row.sweep ? { lights: row.otters.map((_, i) => lightAt(row.sweep!, i, 0, easy)), lies: row.otters.map((o) => litSpans(stage.platforms, water, o.x, feetOf(o, row.floor), row.sweep!.reach)) } : {}) }));
     this.rows.forEach((r, i) => { for (const p of r.row.at) { const h = placeOf(p, r.row.floor); this.baskets.push({ row: i, home: h, x: h.x, y: h.y, left: false, gone: false, fish: 0, fishT: 9 }); } });
     this.rows.forEach((r, i) => {
@@ -650,7 +647,7 @@ export class BasketPiece implements StagePiece {
       const out: 1 | -1 = this.px < o.x ? -1 : 1, lx = o.x + out * (o.post ? 17 : 32), lit = mine && hot;
       if (lit) put(ctx, 'glow', 0, lx + out * LAMP.out, y - LAMP.up + 90, 1, 1, r.phase === 'ears' ? Math.min(1, r.s * 6) : 1);
       putLantern(ctx, lit, lx, y, out);
-      if (o.post) putPost(ctx, o.x, y, (this.posts.get(o) ?? w.floor + BASKET_FRAMES.raft.h - 4) - y);
+      if (o.post) putPost(ctx, o.x, y, o.post + BASKET_FRAMES.raft.h - 4);
       if (this.caught?.row === r && this.caught.who === i) { const u = this.caught.t; putOtter(ctx, 'caught', o.x, y - Math.max(0, 26 * (1 - Math.abs(u * 5 - 1))), away === 1 ? -1 : 1); put(ctx, 'start', 0, o.x, y - 100, 1.1, 1.1, Math.max(0, 1 - u)); return; }
       if (mine && r.phase === 'ears') {
         // (ears first: he starts up a little, and they spring over his head; the sleepy one gets to his feet for it)

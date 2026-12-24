@@ -106,7 +106,7 @@ export function build64(s: Setting): DirectLayout {
     [3215, 420], [560, 815],
   ];
   // ── and the petals he walks by on the way out, on the dry floor: [x, up]
-  const OUT: Array<[number, number]> = [[2340, 250], [4210, 220], [5000, 299], [8190, 400], [8440, 250], [8680, 250], [9000, 160], [9280, 170], [9520, 170], [10650, 440], [12256, 170], [12820, 170], [13060, 170], [13380, 190], [14590, 170], [14870, 170]];
+  const OUT: Array<[number, number]> = [[2340, 250], [4210, 220], [5000, 299], [8190, 400], [8440, 250], [8680, 250], [9000, 160], [9280, 170], [9520, 170], [10650, 440], [12210, 170], [12820, 170], [13060, 170], [13380, 190], [14590, 170], [14870, 170]];
   const outFlags = [f(1740, 340), f(KEEL_64.x0 + 120, KEEL_64.top), f(4120, 220), f(5550, 510), f(7130, 288), f(7356, 305), f(9166, 240), f(10421, 440), f(11421, 200), f(13286, 260)];
   const homeFlags = [{ ...f(14026, 763), swim: true as const }, { ...f(12676, 780), swim: true as const }, { ...f(10546, 763), swim: true as const }, { ...f(8906, 770), swim: true as const }, { ...f(7285, 763), swim: true as const }, { ...f(5930, 763), swim: true as const }, { ...f(CRUX_64.flag, 763), swim: true as const }, { ...f(CRUX_64.last, 763), swim: true as const }];
   const beats: Beat[] = [

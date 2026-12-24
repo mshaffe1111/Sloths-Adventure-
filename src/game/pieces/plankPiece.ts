@@ -15,7 +15,6 @@ import type { Platform } from '../types.ts';
 import { drawRope, drawRopeBent, stiltArtReady } from '../w6StiltArt.ts';
 import { drawAfter } from '../ringsArt.ts';
 import { putPost, warmBaskets } from '../basketArt.ts';
-import { POST_DEEP } from '../postInWater.ts';
 import { BOARD, dipAt, fallenAt, holdOf, letGo, loadAt, odd, plankAt, plankCount, planksOf, PLANKS, sagAt, type PlankPose } from '../plankWalk.ts';
 
 const DENSITY = 2;
@@ -205,7 +204,7 @@ export class PlankPiece implements StagePiece {
         else poses.push({ ...plankAt(p, i, w.s, w.at, w.load), down: -1, loose: false });
       }
       for (const e of w.ends) if (e.by === 'liana') this.liana(ctx, e.x, p.y + 4, Math.max(e.up, v.y - 20), p);
-      if (gone) this.ends(ctx, w); else this.rope(ctx, w, poses, 1);
+      if (gone) this.brokenEnds(ctx, w); else this.rope(ctx, w, poses, 1);
       poses.forEach((q, i) => { if (q.a > 0.01 && q.x > x0 && q.x < x1) this.plank(ctx, p, i, q, p.width / n); });
       if (!gone) this.rope(ctx, w, poses, 21);
       for (const e of w.ends) if (e.by === 'post') this.post(ctx, e.x, p.y, w.below);
@@ -236,7 +235,7 @@ export class PlankPiece implements StagePiece {
   /** an old post in the water (the game's own painted mooring post, slim), the ropes made fast round its head */
   private post(ctx: CanvasRenderingContext2D, x: number, y: number, below: number) {
     const k = 0.5;
-    ctx.save(); ctx.translate(x, y - 14); ctx.scale(k, k); putPost(ctx, 0, 0, (below + 14) / k, POST_DEEP / k); ctx.restore();
+    ctx.save(); ctx.translate(x, y - 14); ctx.scale(k, k); putPost(ctx, 0, 0, (below + 14 + 2) / k); ctx.restore();
   }
   /** a liana from (x, y) up to `up`: its picture laid end to end, never a loop in it */
   private liana(ctx: CanvasRenderingContext2D, x: number, y: number, up: number, p: Platform) {
@@ -281,7 +280,7 @@ export class PlankPiece implements StagePiece {
     ctx.strokeStyle = '#b89f76'; ctx.lineWidth = 3; ctx.stroke();
   }
   /** what is left: two rope ends at each side, swung down and hanging */
-  private ends(ctx: CanvasRenderingContext2D, w: WalkNow) {
+  private brokenEnds(ctx: CanvasRenderingContext2D, w: WalkNow) {
     const p = w.p, t = w.broke;
     if (p.ropes !== undefined) {
       // (the very rope it hung on, one at each side)

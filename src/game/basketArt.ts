@@ -6,7 +6,6 @@
  */
 import { trackAtlas } from './atlasLoader.ts';
 import { canvasLost } from './canvasLost.ts';
-import { footInWater, POST_DEEP } from './postInWater.ts';
 
 /** the stand-ins by the painted frame's name: size in game px (Pokey stands 89), how many pictures (its states), what it is */
 export const BASKET_FRAMES = {
@@ -345,14 +344,11 @@ export function putSleeper(ctx: G, x: number, y: number, face: 1 | -1, t: number
   }
   if (up > 0.04) { const k = 0.18 + 0.82 * up, w = BASKET_FRAMES.snore.w; put(ctx, 'snore', 0, x + face * (34 - (w / 2) * k), y - 45 * sy + (w / 2) * k * 0.35, k, k, Math.min(1, up * 4)); }
 }
-/** a mooring post, its top (where his feet are) at (x, y), the water's top `down` px under that: from there on it goes down into the water and is gone `deep` px lower (postInWater.ts) */
-export function putPost(ctx: G, x: number, y: number, down: number, deep = POST_DEEP): void {
+/** a mooring post, its top (where his feet are) at (x, y), drawn `down` px of it: the rest is under the rafts and the water */
+export function putPost(ctx: G, x: number, y: number, down: number): void {
   const s = props(), f = PROPS.post, h = Math.min(f.h / 2, down);
   if (!s) { ctx.fillStyle = '#6d4f36'; ctx.fillRect(x - 24, y, 48, h); return; }
-  const left = x - f.foot / 2, top = y - f.top / 2, wet = down + f.top / 2;
-  ctx.drawImage(s, f.x, f.y, f.w, Math.min(f.h, wet * 2), left, top, f.w / 2, Math.min(f.h / 2, wet));
-  const foot = footInWater('basket', f.w, f.h, wet * 2, deep * 2, (g) => g.drawImage(s, f.x, f.y, f.w, f.h, 0, 0, f.w, f.h));
-  if (foot) ctx.drawImage(foot, left, top + wet, f.w / 2, deep);
+  ctx.drawImage(s, f.x, f.y, f.w, h * 2, x - f.foot / 2, y - f.top / 2, f.w / 2, h);
 }
 /** a watcher's lantern, its stick's foot at (x, y), the lamp hung out to `side` */
 export function putLantern(ctx: G, lit: boolean, x: number, y: number, side: 1 | -1): void {

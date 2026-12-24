@@ -931,22 +931,8 @@ export function drawClearFront(ctx: CanvasRenderingContext2D, r: OpenWaterRow, b
     for (const k of s) { fill(x, k.x0, Math.max(q.top ?? 0, r.y + 4)); fill(Math.max(x, k.x0), Math.min(e, k.x1), k.foot); x = Math.max(x, Math.min(e, k.x1)); }
     fill(x, e, Math.max(q.top ?? 0, r.y + 4));
   }
-  // (a floor that ends over a deeper one: its turf's lip hangs past its end, half of it veiled and half not, parted by an upright line. The veil goes on in over the lip, thinning out)
-  if (skyHour()) for (let i = 0; i + 1 < beds.length; i++) {
-    const p = beds[i], q = beds[i + 1];
-    if (Math.abs(p.w1 - q.w0) > 1 || Math.abs(p.y - q.y) < 40 || p.top !== undefined || q.top !== undefined || p.w1 < a || p.w1 > b) continue;
-    const dir = p.y < q.y ? -1 : 1, y = Math.min(p.y, q.y) + 8, g = ctx.globalAlpha;
-    for (let c = 0; c < LIP.cols; c++) for (let n = 0; n < LIP.rows; n++) {
-      const x0 = p.w1 + dir * LIP.w * (c / LIP.cols), x1 = p.w1 + dir * LIP.w * ((c + 1) / LIP.cols), l = px(Math.min(x0, x1)), w = px(Math.max(x0, x1)) - l;
-      ctx.globalAlpha = g * (1 - (c + 0.5) / LIP.cols) * (n < LIP.rows - 2 ? 1 : (LIP.rows - n - 0.5) / 2);
-      ctx.fillRect(l, y + (LIP.h * n) / LIP.rows, w, LIP.h / LIP.rows);
-    }
-    ctx.globalAlpha = g;
-  }
   for (const [l, e] of topRuns(r, beds, out, a, b)) clearTop(ctx, r, l, e, time);
 }
-/** a drowned floor's turf hangs so far in from its end and so far down (px), and the veil over it thins out in so many steps */
-const LIP = { w: 48, h: 56, cols: 8, rows: 6 } as const;
 /** the water's own thin colour over what is in it: by day, or the hour's (skyHours.ts) */
 const veilNow = (): string => { const h = skyHour(); return h ? thin(h.clear[2], 0.2) : 'rgba(58, 150, 150, 0.2)'; };
 const clearTop = (ctx: CanvasRenderingContext2D, r: OpenWaterRow, a: number, b: number, time: number) => tile(ctx, 'clearTop', a, b, r.y - 9 + Math.sin(time * 1.1) * 1.4, WATER_FRAMES.clearTop.h, Math.sin(time * 0.45) * 22 + time * 6);
@@ -1157,38 +1143,6 @@ export function drawUnderDeep(ctx: CanvasRenderingContext2D, r: OpenWaterRow, v:
   ctx.fillStyle = `rgb(${grayFoot().join(', ')})`;
   ctx.fillRect(x0, y0, x1 - x0, y1 - y0);
 }
-/** how much of the murk over the bed is left at x, 0..1: none in the middle of a light, all of it past its sides (the `gap`'s own fall-off, at the bed) */
-export function murkLeft(lamps: readonly LampOn[], x: number): number {
-  let left = 1;
-  for (const l of lamps) if (l.r > 0) left = Math.min(left, ease((Math.abs(x - l.x) / l.r - CONE.foot * 0.5) / (CONE.foot * 0.5)));
-  return left;
-}
-/** the murk under a bank a light reaches, in so many columns: 6 px each, a step no eye finds */
-const END_COLUMNS = 14;
-/** behind the ground: the lit water's bright top on in under a bank its light reaches, to where the light ends (`dir`: 1 a bank at the right). Over him it stops at the water's own
- *  end, and a bank's face leans back from there: the scallops stopped dead in the air, and a flat line went on to the rock (the lead, 6-9) */
-export function drawPatchEnds(ctx: CanvasRenderingContext2D, r: OpenWaterRow, lamps: readonly LampOn[], x: number, dir: 1 | -1, soft: number, time: number, v: WaterView) {
-  let far = 0;
-  for (const l of lamps) if (Math.abs(l.x - x) < l.r) far = Math.max(far, dir * (l.x - x) + l.r);
-  const past = Math.min(far, underBank());
-  if (past < 2) return;
-  const w = far > underBank() + soft ? 0 : Math.min(soft, past);
-  if (dir > 0) drawPatchTop(ctx, r, x, x + past - w, false, w > 0, w, time, v);
-  else drawPatchTop(ctx, r, x - past + w, x, w > 0, false, w, time, v);
-}
-/** behind the ground, over the gray there and under the light's water (drawCones): the clear water over the bed on in under a bank, as much of it as the murk is parted there. The
- *  light's own thins out over the bed, and the plain gray stood under it as a dark wedge */
-export function drawBedEnds(ctx: CanvasRenderingContext2D, r: OpenWaterRow, lamps: readonly LampOn[], x: number, dir: 1 | -1, v: WaterView) {
-  if (!lamps.some((l) => Math.abs(l.x - x) < l.r)) return;
-  const depth = r.bed - r.y, one = DEEP_W.end / END_COLUMNS, g = ctx.globalAlpha;
-  for (let k = 0; k < END_COLUMNS; k++) {
-    const a = dir > 0 ? x + k * one : x - (k + 1) * one, u = 1 - murkLeft(lamps, a + one / 2);
-    if (u <= 0.004) continue;
-    ctx.globalAlpha = g * u;
-    tile(ctx, 'clearBody', snap(Math.max(v.x0, a)), snap(Math.min(v.x1, a + one)), r.y, depth, 0, depth - MURK.up);
-  }
-  ctx.globalAlpha = g;
-}
 /** under and round the lights (`soil`: which ends lie at a bank; at the others clear water meets it and the gray comes in softly): the bed's own water, weed and sand lying still, the murk over them parted under each light, the gray over all of it */
 export function drawDeep(ctx: CanvasRenderingContext2D, r: OpenWaterRow, beds: readonly Bed[], lamps: readonly LampOn[], time: number, v: WaterView, soil: { l: boolean; r: boolean }, faces: MurkFaces = {}) {
   const depth = r.bed - r.y, x0 = snap(Math.max(v.x0, r.x0)), x1 = snap(Math.min(v.x1, r.x1)), top = r.bed - MURK.up, high = MURK.up + MURK.down;
@@ -1216,21 +1170,8 @@ export function drawDeep(ctx: CanvasRenderingContext2D, r: OpenWaterRow, beds: r
   // (in under a bank that leans back over it, thinning out as the sand does)
   if (end) for (const [on, x, dir, face] of [[soil.l, r.x0, 1, faces.l], [soil.r, r.x1, -1, faces.r]] as const) {
     if (!on || x < v.x0 - DEEP_W.end || x > v.x1 + DEEP_W.end) continue;
-    const own = face && murkEnd(depth, dir === 1 ? -1 : 1, face), W = DEEP_W.end;
-    // (a light that reaches in under the bank parts it there too, column by column, as the gap does over the water: it stood by the lit sand as a dark box with a ruled side; the lead)
-    if (lamps.some((l) => dir === 1 ? l.x - l.r < x : l.x + l.r > x)) {
-      const g = ctx.globalAlpha, pic = own ?? end, one = W / END_COLUMNS;
-      for (let k = 0; k < END_COLUMNS; k++) {
-        const a = dir === 1 ? x - (k + 1) * one : x + k * one, p = snap(a), q = snap(a + one), u = murkLeft(lamps, a + one / 2), from = dir === 1 ? W - (k + 1) * one : own ? k * one : W - (k + 1) * one;
-        if (u <= 0.004 || q <= p) continue;
-        ctx.globalAlpha = g * u;
-        if (own || dir === 1) { ctx.drawImage(pic, from * DENSITY, 0, one * DENSITY, pic.height, p, top, q - p, high); continue; }
-        ctx.save(); ctx.translate(q, top); ctx.scale(-1, 1); ctx.drawImage(pic, from * DENSITY, 0, one * DENSITY, pic.height, 0, 0, q - p, high); ctx.restore();
-      }
-      ctx.globalAlpha = g;
-      continue;
-    }
-    if (own) { ctx.drawImage(own, dir === 1 ? snap(x) - W : snap(x), top, W, high); continue; }
+    const own = face && murkEnd(depth, dir === 1 ? -1 : 1, face);
+    if (own) { ctx.drawImage(own, dir === 1 ? snap(x) - DEEP_W.end : snap(x), top, DEEP_W.end, high); continue; }
     ctx.save();
     ctx.translate(snap(x), top);
     ctx.scale(dir, 1);
@@ -1307,18 +1248,14 @@ function mudTrees(ctx: CanvasRenderingContext2D, front: number, dir: 1 | -1, a: 
 interface MudBox { a: number; b: number; y0: number; y1: number; /** thinning out from y1 on, over MUD_SOFT px */ soft?: true }
 /** the gray thins out over a floor's earth, just under its sand: it ended there on a ruled line, right across the hill */
 const MUD_SOFT = 30, MUD_THICK = MUD_FOOT - 16, SOFT = [[0, 1], [0.25, 0.88], [0.5, 0.5], [0.75, 0.13], [1, 0]] as const, /** and ahead of its front, step by step out */ SOFT_AHEAD = 7;
-/** where a floor in the sea ends at a higher one: its x, which side the higher one is, and the low floor's height. The low one's own top shows on there, under the higher one's face */
-interface MudNook { x: number; dir: 1 | -1; y: number }
-/** how far in the gray goes there, thinning out in this many steps; from this far over the floor */
-const NOOK = { w: 48, steps: 8, over: 10 } as const;
-const mudBoxed = new WeakMap<readonly Bed[], { key: string; seen: MudBox[]; behind: MudBox[]; nooks: MudNook[] }>();
+const mudBoxed = new WeakMap<readonly Bed[], { key: string; seen: MudBox[]; behind: MudBox[] }>();
 /**
  * WHERE THE COMING GRAY LIES. `seen`: over him, in the open water alone: over each floor, from the top (or from the foot of what hangs over it) to that floor's sand. What stands
  * out of the water at its end is land (`shore`): the gray goes behind it.
  * It went from the waves to the sea's deepest bed everywhere before, a flat pane over the earth of every hill in it (6-4's door, READ-1).
  * `behind`: all the rest of the water's box and in under its two banks, drawn before the ground: the banks' faces lean back from their lips, and it shows there
  */
-export function mudBoxes(r: OpenWaterRow, beds: readonly Bed[], stands: readonly Stand[] = NONE): { seen: readonly MudBox[]; behind: readonly MudBox[]; nooks: readonly MudNook[] } {
+export function mudBoxes(r: OpenWaterRow, beds: readonly Bed[], stands: readonly Stand[] = NONE): { seen: readonly MudBox[]; behind: readonly MudBox[] } {
   const top = r.y + 3, end = r.bed + MUD_FOOT, past = bodyPast(r), key = `${r.y}|${r.bed}|${r.x0}|${r.x1}|${past}|${beds.length}`, had = mudBoxed.get(beds);
   // (a tide's list of floors is the same list all along, and changes as it comes)
   if (had && had.key === key) return had;
@@ -1342,14 +1279,7 @@ export function mudBoxes(r: OpenWaterRow, beds: readonly Bed[], stands: readonly
       y = Math.max(y, q.y1);
     }
   }
-  const nooks: MudNook[] = [], floor = beds.filter((b) => b.top === undefined && !b.wood).sort((p, q) => p.w0 - q.w0);
-  for (let i = 0; i + 1 < floor.length; i++) {
-    const p = floor[i], q = floor[i + 1];
-    if (Math.abs(p.w1 - q.w0) > 1 || Math.abs(p.y - q.y) < 40) continue;
-    const low = p.y > q.y ? p : q;
-    if (low.y - top > 40) nooks.push({ x: p.w1, dir: low === p ? 1 : -1, y: low.y });
-  }
-  const now = { key, seen, behind, nooks };
+  const now = { key, seen, behind };
   mudBoxed.set(beds, now);
   return now;
 }
@@ -1412,7 +1342,6 @@ export function drawMudLaps(ctx: CanvasRenderingContext2D, r: OpenWaterRow, past
 export function drawMud(ctx: CanvasRenderingContext2D, r: OpenWaterRow, front: number, dir: 1 | -1, time: number, v: WaterView, beds: readonly Bed[] = NO_BEDS, stands: readonly Stand[] = NONE) {
   const top = r.y + 3, h = r.bed + MUD_FOOT - top, boxes = beds.length ? mudBoxes(r, beds, stands).seen : [{ a: r.x0, b: r.x1, y0: top, y1: top + h }];
   const W = mudIn(ctx, r, front, dir, time, v, boxes);
-  if (beds.length) mudNooks(ctx, front, dir, v, mudBoxes(r, beds, stands).nooks, top, h);
   if (!W) return;
   const g = ctx.globalAlpha;
   for (let k = 0; k < BILLOWS; k++) {
@@ -1428,23 +1357,6 @@ export function drawMud(ctx: CanvasRenderingContext2D, r: OpenWaterRow, front: n
   ctx.globalAlpha = g;
 }
 const NO_BEDS: readonly Bed[] = [];
-/** over a low floor's top where it runs on in under a higher one's face: the gray goes in there with it and thins out (it stopped on the lip's upright line) */
-function mudNooks(ctx: CanvasRenderingContext2D, front: number, dir: 1 | -1, v: WaterView, nooks: readonly MudNook[], top: number, h: number): void {
-  const b = pic('mudBody'), g = ctx.globalAlpha, one = NOOK.w / NOOK.steps;
-  if (!b) return;
-  for (const q of nooks) {
-    const y0 = q.y - NOOK.over, y1 = q.y + MUD_THICK, come = Math.min(1, ((q.x - front) * -dir) / 60);
-    if (come <= 0 || q.x + NOOK.w < v.x0 || q.x - NOOK.w > v.x1 || y0 > v.y1 || y1 + MUD_SOFT < v.y0) continue;
-    const f = mudFoot(h, y1 - top);
-    for (let n = 0; n < NOOK.steps; n++) {
-      const x = q.dir > 0 ? q.x + n * one : q.x - (n + 1) * one;
-      ctx.globalAlpha = g * come * (1 - (n + 0.5) / NOOK.steps);
-      ctx.drawImage(b, 8, ((y0 - top) / h) * b.height, b.width - 16, ((y1 - y0) / h) * b.height, x, y0, one, y1 - y0);
-      if (f) ctx.drawImage(f, 1, 0, f.width - 2, f.height, x, y1, one, MUD_SOFT);
-    }
-  }
-  ctx.globalAlpha = g;
-}
 /** the gray's own colour from `at` px down it (of `h`), thinning out to nothing over MUD_SOFT px */
 function mudFoot(h: number, at: number): HTMLCanvasElement | null {
   sameHour();

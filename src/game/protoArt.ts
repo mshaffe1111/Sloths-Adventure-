@@ -1326,18 +1326,8 @@ const PILLAR_WIDE = 240;
 /** in open water: a bank this wide keeps over half its top at any depth with its faces as painted; and the most a held one's face stands back */
 const WATER_BANK = 320, PILLAR_BACK = 34;
 let openWater = false;
-/** a slim pillar of open water that hangs, open on both sides, is a ROOT: from `from` px over its foot at the most (a share of its height on a short one) it grows thin to a tip `past` px
- *  under it. It ended in a round stub in the open water (6-7's roots; READ-1 and the lead, 12-23). Up to `wide` px wide and from `tall` px tall. */
-const ROOT_TIP = { wide: 100, tall: 160, from: 64, share: 0.4, past: 36 } as const;
-function rootTip(w: number, p: Platform, open: BankOpen): number | undefined {
-  if (!standsInWater() || !open.underside || standsOnThin(p) || p.width > ROOT_TIP.wide || p.height < ROOT_TIP.tall || pillarHold(w, p, open) === undefined) return undefined;
-  return Math.min(ROOT_TIP.from, p.height * ROOT_TIP.share);
-}
 /** the stage starting lays open water (GeneratedStage.openWater): its narrow banks stand in deep water, whatever hour it has or none (engine.ts) */
-export function setOpenWaterBanks(on: boolean, platforms: readonly Platform[] = []): void { openWater = on; thinFloors = on ? platforms.filter((p) => p.type === 'solid' && p.height < 50) : []; }
-/** the thin floors of that stage (a channel's planks): what comes down onto one stands on it. They are no banks, so `bankOpen` never sees them */
-let thinFloors: readonly Platform[] = [];
-const standsOnThin = (p: Platform): boolean => thinFloors.some((q) => Math.abs(q.y - p.y - p.height) < 6 && q.x < p.x + p.width / 2 && q.x + q.width > p.x + p.width / 2);
+export function setOpenWaterBanks(on: boolean): void { openWater = on; }
 /** most banks stand alone in open water here: they are held as pillars (pillarHold) */
 const standsInWater = (): boolean => openWater || !!skyHour();
 export function pillarHold(w: number, p: Platform, open: { left: boolean; right: boolean; bare?: boolean }): number | undefined {
@@ -1382,8 +1372,6 @@ export function soilOutline(w: number, p: Platform, open: BankOpen, viewBottom: 
   pts: Array<[number, number]>; x0: number; x1: number; bottom: number;
   /** with `open.underside`: where the underside runs, and its line */
   under?: { xl: number; xr: number; edge: (x: number) => number };
-  /** a hung root (rootTip): where it begins to grow thin */
-  thin?: number;
 } {
   const foot = p.y + p.height;
   const bottom = open.underside ? foot : Math.max(foot, viewBottom);
@@ -1425,7 +1413,7 @@ export function soilOutline(w: number, p: Platform, open: BankOpen, viewBottom: 
     return { pts, x0: Math.min(...L.map((q) => q[0])), x1: Math.max(...R.map((q) => q[0])), bottom };
   }
   // (the underside: each side down to where it meets it, an open end's face rounding into it UNDER_CORNER up, a closed side at its line)
-  const tip = rootTip(w, p, open), room = tip ?? underRoom(p);
+  const room = underRoom(p);
   const upTo = (pts: Array<[number, number]>, openSide: boolean): Array<[number, number]> => {
     const out: Array<[number, number]> = [];
     for (let i = 0; i < pts.length; i++) {
@@ -1446,28 +1434,9 @@ export function soilOutline(w: number, p: Platform, open: BankOpen, viewBottom: 
   const dR = yr - underY(xr, foot), dL = yl - underY(xl, foot);
   // (a pillar's two corners each round over its own half, as one round foot: over UNDER_ROUND both lifted its middle, a notch with a horn
   //  either side, 5-9 x 1720)
-  // (one that stands on a channel's planks goes down to them, and a hand in behind their edge)
-  if (standsInWater() && standsOnThin(p) && open.left && open.right) {
-    const low = foot + 3, all: Array<[number, number]> = [L[0], ...R, [xr + 3, low], [xl - 3, low]];
-    for (let i = L.length - 1; i >= 0; i--) all.push(L[i]);
-    return { pts: all, x0: Math.min(...all.map((q) => q[0])), x1: Math.max(...all.map((q) => q[0])), bottom: low, under: { xl, xr, edge: () => low }, thin: foot - room };
-  }
   const slim = pillarHold(w, p, open) !== undefined, round = slim ? Math.min(UNDER_ROUND, Math.max(4, (xr - xl) / 2)) : UNDER_ROUND;
   const ease = (t: number) => (t >= 1 ? 0 : slim ? 1 - Math.sqrt(1 - (1 - Math.max(0, t)) ** 2) : 0.5 + 0.5 * Math.cos(Math.PI * t));
   const edge = (x: number) => Math.max(soilTop + 4, underY(x, foot) + dR * ease((xr - x) / round) + dL * ease((x - xl) / round));
-  // (a root hanging in the water grows thin to its tip, a little to one side, and the tip hangs on under the wood he meets)
-  if (tip !== undefined) {
-    // (its middle goes on swaying as it did, then bends off; it keeps its body a good way down, with a knot or two, and is thin only near the end)
-    const mid = (xl + xr) / 2, half = (xr - xl) / 2, y0 = (yl + yr) / 2, low = foot + ROOT_TIP.past, way = Math.sin(p.x * 0.37) < 0 ? -1 : 1;
-    const at = (u: number, side: -1 | 1): [number, number] => [mid + way * (half * 0.75 * u ** 1.7 - 4 * Math.sin(u * 5)) + side * (half * (1 - u) ** 0.62 * (1 + 0.09 * Math.sin(u * 11 + side + p.x)) + 1.5 * (1 - u)), y0 + (low - y0) * u];
-    const line: Array<[number, number]> = [];
-    for (let n = 1; n < 28; n++) line.push(at(n / 28, 1));
-    for (let n = 28; n > 0; n--) line.push(at(n / 28, -1));
-    const point = (x: number) => { const u = Math.max(0, 1 - Math.abs(x - mid) / Math.max(1, half)); return y0 + (low - y0) * u ** 1.4; };
-    const all: Array<[number, number]> = [L[0], ...R, ...line];
-    for (let i = L.length - 1; i >= 0; i--) all.push(L[i]);
-    return { pts: all, x0: Math.min(...all.map((q) => q[0])), x1: Math.max(...all.map((q) => q[0])), bottom: low, under: { xl, xr, edge: point }, thin: foot - tip };
-  }
   const under: Array<[number, number]> = [];
   for (let x = xr - (slim ? 1 : 4); x > xl + (slim ? 0.5 : 2); x -= slim ? 1.5 : 4) under.push([x, edge(x)]);
   const pts: Array<[number, number]> = [L[0], ...R, ...under];
@@ -1550,7 +1519,7 @@ export function drawBankArt(
   // (its underside: the lip's own turf underside and roots along the soil's bottom edge, under the soil drawn next, whose edge covers where
   // it starts)
   const un = outline.under;
-  if (un && outline.thin === undefined) drawHungUnderside(ctx, w, [p.x, p.y, p.width, p.height, un.xl, un.xr].map(Math.round).join(','), un.xl, un.xr, un.edge, UNDER_HIDE);
+  if (un) drawHungUnderside(ctx, w, [p.x, p.y, p.width, p.height, un.xl, un.xr].map(Math.round).join(','), un.xl, un.xr, un.edge, UNDER_HIDE);
   ctx.save();
   ctx.beginPath();
   ctx.moveTo(...outline.pts[0]);
@@ -1622,7 +1591,7 @@ export function drawBankArt(
     const cut = step === undefined ? undefined : short ? step : step + 26;
     // (over an underside the rock fades into the soil by where the face rounds into it: the piece runs 300 down, and is not cut to the
     // soil's outline, so below that it hung in the air)
-    const lift = open.underside ? outline.thin ?? outline.bottom - underRoom(p) : undefined;
+    const lift = open.underside ? outline.bottom - underRoom(p) : undefined;
     // (GAPS_MENDED: on a bank shorter than the piece, each end's turf keeps to its own half; the rock under it, close along its face, is
     //  whole: cut too, it left a straight edge down the bank's middle; and under a low step on its other side, whose piece stops there,
     //  it takes the bank's whole width, or the soil showed between them as a thin line)

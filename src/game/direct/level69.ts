@@ -102,7 +102,7 @@ export function build69(s: Setting): { layout: DirectLayout; marks: Marks69 } {
   // 2 THE FIRST LEAF: over solid ground. It teaches itself: one vine, in his way
   beat('2 the first leaf');
   { const [, c] = ground([110, 90], [200, 66]); petal(c[0] + 60, 66); open(); const t = root(120, 170, 24), u = root(110, 130, 24); swim(t[0] - 90, t[0] + 370, 4, 130);
-    leaf('first', c[1] - 90, 158, w!.x0 - 30, u[1] + 190, 'light'); sits('turtle', t[1] - 72, 24, true); sits('turtle', t[1] - 10, 24); /* (shell to shell, looking both ways, at the root's far end: there is room for him before them, and he hides no face. READ-1: nose to nose their two heads lay on one spot) */ shut(130); }
+    leaf('first', c[1] - 90, 158, w!.x0 - 30, u[1] + 190, 'light'); sits('turtle', t[0] + 45, 24, true); sits('turtle', t[1] - 35, 24); /* (back to back: nose to nose their two heads lay on one spot, READ-1) */ shut(130); }
   { const [a, c] = ground([150, 66], [120, 128]); petal(c[0] + 60, 128); }
 
   // 3 LIGHT TO LIGHT: three vines, each foot lower. Somebody; nobody, only the water and his own shadow; somebody very large
@@ -147,7 +147,7 @@ export function build69(s: Setting): { layout: DirectLayout; marks: Marks69 } {
     b.rings!.push({ at: [at(rs[1], rs[2]), at(rs[3], rs[4])], up: 'spear', turn: 1.7 });
     shut(120, { lights: rs.map((r, i) => ({ x: mid(r), r: 100, id: `g${i}`, from: 'none' as const })) });
     b.fireflies = { guides: [{ x0: a[1] - 120, stops: [...rs.map((r, i) => ({ x: mid(r), y: Y(150), light: `g${i}` })), { x: x + 70, y: Y(190) }] }] }; }
-  { const [a, c] = ground([190, 66], [150, 140]); flag(a[0] + 30, 66); petal(c[0] + 80, 140); }
+  { const [a, c] = ground([190, 66], [150, 140]); flag(a[0] + 50, 66); petal(c[0] + 80, 140); }
 
   // 6b OLD FRIENDS: he hears it creak, and this time he knows what is under it. Then somebody's wall
   beat('6b old friends');

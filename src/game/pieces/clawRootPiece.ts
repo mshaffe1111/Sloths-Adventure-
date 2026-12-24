@@ -5,7 +5,7 @@
  */
 import { canvasLost } from '../canvasLost.ts';
 import { hourAtPlace, layHour, skyHour } from '../skyHours.ts'; // (ENG-W6A)
-import { CLAW, earthFoot, roundsAt, TREE_TALL, TREE_TOP, type ClawRoot, type StiltRoot } from '../clawRoot.ts';
+import { CLAW, roundsAt, TREE_TALL, TREE_TOP, type ClawRoot, type StiltRoot } from '../clawRoot.ts';
 import { drawRopeTuck } from '../heroRope.ts';
 import { drawHeroSprite } from '../heroSprite.ts';
 import { inkContext } from '../inkBox.ts';
@@ -65,8 +65,6 @@ const curve = (a: P, b: P, d: P, e: P, n = 18): P[] => Array.from({ length: n + 
 
 /** A STILT: its body is one tile of STEP px over and over, its bends periodic in it, from its splayed foot up out of the picture, or into a floor */
 const STEP = 640, FOOT = 170;
-/** over the foot of the earth it stands before, a trunk pales over so many px, from this far over that foot, in so many steps */
-const SOFT = { px: 40, over: 22, steps: 10 } as const;
 const waver = (s: StiltRoot, y: number): number => { const a = (y / STEP) * Math.PI * 2, k = s.x * 0.013; return s.w * (0.13 * Math.sin(a + k) + 0.06 * Math.sin(a * 2 + k * 3)); };
 const swell = (s: StiltRoot, y: number): number => s.w * (1 + 0.07 * Math.sin((y / STEP) * Math.PI * 4 + s.x));
 /** `part`: 'foot' its end piece, 'body' the tile. y is measured UP from the foot piece's top (0 there), so the pieces meet */
@@ -249,9 +247,6 @@ function stilts(r: ClawRoot): Pic {
 
 /** upright wood growing out of the root, x0 to x1: `kind` a stump broken off at y0; a trunk's foot; or a length of trunk that follows on itself */
 const RUN = 340;
-/** its bark follows on itself every so many px, and one is laid that far over the other: each runs on 3 px under the next one down. Edge to edge a hair of sky stood between them whenever the
- *  view was not at its plain size */
-const ON = RUN - 3;
 interface Upright { x0: number; x1: number; up: number; broken?: true }
 const uprights = (r: ClawRoot): Upright[] => [...(r.trunk ? [{ ...r.trunk, up: Infinity }] : []), ...(r.stumps ?? [])];
 /** how far its foot runs out into the root on side d: about its own width, short of the root's end, and of the next tree's foot */
@@ -269,9 +264,9 @@ function upright(r: ClawRoot, q: Upright, y0: number, y1: number, kind: 'stump' 
   // (a length of trunk is as wide as its wood and its ink, no air beside it)
   return sheet(x0 - L - pad, y0 - (kind === 'stump' ? PAD : 0), x1 + R + pad, y1 + (flare ? deep + 16 : 0), (c) => {
     // ONE BODY WITH THE ROOT: every line of its bark comes down the tree, turns, and runs on along the root, the outer ones along its top, the inner ones deeper. u: -1 its left side .. 1 its right
-    const wob = (y: number, i: number, a: number) => Math.sin(((y - y0) / ON) * Math.PI * 2 * (1 + (i % 3)) + a * 6) * 3;
+    const wob = (y: number, i: number, a: number) => Math.sin(((y - y0) / RUN) * Math.PI * 2 * (1 + (i % 3)) + a * 6) * 3;
     const line = (u: number, i = 0, a = 0, k = 0): P[] => {
-      const x = cx + u * (w / 2 - 2), sway = (y: number) => (w < 110 ? 0 : 3.2 * Math.sin(((y - y0) / ON) * Math.PI * 2) + u * 2.4 * Math.sin(((y - y0) / ON) * Math.PI * 4)), d = u < 0 ? -1 : 1, v = Math.abs(u), out = d < 0 ? L : R, rise = Math.min(34 + out * 0.62, (y1 - y0) * 0.62) * (0.45 + 0.55 * v);
+      const x = cx + u * (w / 2 - 2), sway = (y: number) => (w < 110 ? 0 : 3.2 * Math.sin(((y - y0) / RUN) * Math.PI * 2) + u * 2.4 * Math.sin(((y - y0) / RUN) * Math.PI * 4)), d = u < 0 ? -1 : 1, v = Math.abs(u), out = d < 0 ? L : R, rise = Math.min(34 + out * 0.62, (y1 - y0) * 0.62) * (0.45 + 0.55 * v);
       const ys = flare ? y1 - rise : y1 + 8, yr = y1 + 1 + (1 - v) * deep * 0.86, pts: P[] = [];
       for (let y = y0 - 10; y < ys; y += 10) pts.push([x + sway(y) + k * wob(y, i, a), y]);
       const xs = x + sway(ys) + k * wob(ys, i, a);
@@ -459,7 +454,7 @@ class ClawRootPiece implements StagePiece {
           if (q.up <= TREE_TALL || q.broken) return [{ x0: q.x0 - L, x1: q.x1 + R, y0: r.y - q.up - PAD, y1: r.y + r.thick + 16, make: () => upright(r, q, r.y - q.up, r.y, 'stump', n), pic: null }];
           return [
             ...dressOf(r, q).filter((g) => g.kind === 'bough').map((g, k) => ({ x0: q.x0 - HALF.bough[0], x1: q.x1 + HALF.bough[0], y0: g.y - HALF.bough[1], y1: g.y + HALF.bough[2], behind: r.y - q.up > TREE_TOP, make: () => grownOn(r, q, g.kind, g.y, n * 20 + 10 + k), pic: null })),
-            { x0: q.x0, x1: q.x1, y0: r.y - q.up > TREE_TOP ? r.y - q.up - 15 : -Infinity, y1: foot, run: foot, behind: r.y - q.up > TREE_TOP, make: () => upright(r, q, foot - ON, foot - ON + RUN, 'run', n), pic: null },
+            { x0: q.x0, x1: q.x1, y0: r.y - q.up > TREE_TOP ? r.y - q.up - 12 : -Infinity, y1: foot, run: foot, behind: r.y - q.up > TREE_TOP, make: () => upright(r, q, foot - RUN, foot, 'run', n), pic: null },
             { x0: q.x0 - L, x1: q.x1 + R, y0: foot, y1: r.y + r.thick + 16, make: () => upright(r, q, foot, r.y, 'foot', n), pic: null },
             ...(onTip(r, q) ? [{ x0: q.x0 - 44, x1: q.x1 + 44, y0: r.y - 84, y1: r.y + 92, make: () => grownOn(r, q, 'toe', r.y, n * 20 + 19), pic: null }] : []),
             ...dressOf(r, q).filter((g) => g.kind !== 'bough').map((g, k) => ({ x0: q.x0 - HALF[g.kind][0], x1: q.x1 + HALF[g.kind][0], y0: g.y - HALF[g.kind][1], y1: g.y + HALF[g.kind][2], behind: r.y - q.up > TREE_TOP, make: () => grownOn(r, q, g.kind, g.y, n * 20 + k), pic: null })),
@@ -480,7 +475,7 @@ class ClawRootPiece implements StagePiece {
     for (const q of this.stilts) { q.foot ??= stilt(q.s, 'foot'); q.body ??= stilt(q.s, 'body'); }
     for (const q of [...this.held, ...this.rows]) {
       const p = (q.pic ??= q.make()), run = (q as { run?: number }).run;
-      if (this.paper && c) host.inked?.(c, p.cv, p.x, run === undefined ? p.y : run - ON, p.w, p.h);
+      if (this.paper && c) host.inked?.(c, p.cv, p.x, run === undefined ? p.y : run - RUN, p.w, p.h);
     }
     one.width = 0;
   }
@@ -506,22 +501,19 @@ class ClawRootPiece implements StagePiece {
       if (q.wet) { this.wet(ctx, host, q.pic, 0, 0, q.wet); continue; }
       // (a tree that ends in a storey over it stops there: only that much of its last length)
       if (q.run === undefined) stamp(ctx, this.paper ? host : null, cv, x, y, w, h);
-      else for (let b = q.run; b > Math.max(y0, q.y0); b -= ON) if (b - ON < y1) stamp(ctx, this.paper ? host : null, cv, x, b - ON, w, h, q.y0);
+      else for (let b = q.run; b > Math.max(y0, q.y0); b -= RUN) if (b - RUN < y1) stamp(ctx, this.paper ? host : null, cv, x, b - RUN, w, h, q.y0);
     }
     ctx.imageSmoothingQuality = fine;
   }
   private readonly fades = new WeakMap<Pic, { cv: HTMLCanvasElement; key: number; ink?: boolean }>();
   /** a picture standing in water, as the water stands NOW: whole over its top; under it paler and down to the foot in clear water, and lost a hand under the top in gray */
-  private wet(ctx: CanvasRenderingContext2D, host: PieceHost, p: Pic, x: number, y: number, water: StiltRoot['water'], cut = 0, earth: StiltRoot['earth'] = undefined) {
-    const live = water?.tide !== undefined ? this.waters[water.tide] : undefined, top = live?.y ?? water?.y ?? Infinity, before = earthFoot(earth, top), W = before === undefined ? top : before - SOFT.over, clear = live ? live.kind === 'clear' : water?.clear;
+  private wet(ctx: CanvasRenderingContext2D, host: PieceHost, p: Pic, x: number, y: number, water: StiltRoot['water'], cut = 0) {
+    const live = water?.tide !== undefined ? this.waters[water.tide] : undefined, W = live?.y ?? water?.y ?? Infinity, clear = live ? live.kind === 'clear' : water?.clear;
     const a = y + p.y + cut, b = y + p.y + p.h, was = ctx.globalAlpha;
     const strip = (from: number, to: number, how: PieceHost | null = this.paper ? host : null) => stamp(ctx, how, p.cv, x + p.x, y + p.y, p.w, p.h, from, to);
     strip(a, Math.min(b, W));
     if (b <= W) return;
-    // (before a bank that hangs down into the water it is whole as far as that earth goes, and pales over its ragged foot: paled from the water's height it stood on the earth as a dark box
-    //  with a ruled top, 6-7; READ-1)
-    if (clear && before !== undefined) for (let i = 0; i < SOFT.steps; i++) { const y0 = Math.max(a, W + (SOFT.px * i) / SOFT.steps), y1 = Math.min(b, W + (SOFT.px * (i + 1)) / SOFT.steps); if (y1 > y0) { ctx.globalAlpha = was * (1 - (0.5 * (i + 0.5)) / SOFT.steps); strip(y0, y1, null); } }
-    if (clear) { ctx.globalAlpha = was * 0.5; strip(Math.max(a, before === undefined ? W : W + SOFT.px), b, null); ctx.globalAlpha = was; return; } // (the ink's stamp sets the alpha itself)
+    if (clear) { ctx.globalAlpha = was * 0.5; strip(Math.max(a, W), b, null); ctx.globalAlpha = was; return; } // (the ink's stamp sets the alpha itself)
     // (its last hand's breadth, faded, is a small picture of its own: made again only as the water moves, and on a stage in ink six times a second, as its colour comes)
     const deep = 60, k = p.cv.width / p.w, from = W - y - p.y, wide = Math.round(from * 2);
     let f = this.fades.get(p);
@@ -546,7 +538,7 @@ class ClawRootPiece implements StagePiece {
       if (canvasLost(q[part]?.cv, 'clawRoot')) q[part] = null;
       const p = (q[part] ??= stilt(s, part));
       // (a top that runs into a floor stops there)
-      this.wet(ctx, host, p, s.x, y, s.water, cut, s.earth);
+      this.wet(ctx, host, p, s.x, y, s.water, cut);
     };
     for (let y = join; y > tip; y -= STEP) if (y - STEP < y1 && y > y0) put('body', y, Math.max(0, tip - (y - STEP)));
     if (s.foot + 20 > y0 && join < y1) put('foot', join);

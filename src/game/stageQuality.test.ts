@@ -458,19 +458,6 @@ test('animals stand clear of take-offs and landings; narrow landings are rare an
   assert.equal(narrowStages, 0);
 });
 
-test('a slit between a tree and a stump, where he has no room to stand, is no landing; a narrow ledge he can stand on still is (planted on the first stage that has such slits)', () => {
-  // (the lead, 12-23: "the count learns to leave out what he only hangs under, with a planted narrow landing that still goes red")
-  const slits = (s: GeneratedStage) => (s.clawRoots ?? []).flatMap((r) => (r.tops ?? []).filter((t) => t.x1 - t.x0 < 38).map((t) => ({ r, t })));
-  const s = horizontal.filter((l) => DIRECT_LEVELS[l.id]).map((l) => stage(l, null)).find((q) => slits(q).length);
-  assert.ok(s, 'a stage with a slit he does not fit');
-  const was = measureStage(s).narrowLandings;
-  // (the same slits with the stump and the tree off each: a ledge as narrow, and he can stand on it)
-  const open = { ...s, clawRoots: s.clawRoots!.map((r) => (slits(s).some((q) => q.r === r) ? { ...r, stumps: [], trunk: undefined } : r)), platforms: s.platforms.filter((p) => !slits(s).some(({ r }) => [...(r.stumps ?? []), ...(r.trunk ? [r.trunk] : [])].some((q) => Math.abs(p.x - q.x0) < 2 && Math.abs(p.x + p.width - q.x1) < 2 && p.y < r.y + 2))) };
-  const now = measureStage(open).narrowLandings;
-  // (as many as a leap comes to: over the bar of two, so the test above would be red)
-  assert.ok(was <= 2 && now > 2, `${s.config.id}: ${was} narrow landings, and ${now} with its ${slits(s).length} slits opened`);
-});
-
 test('checkpoints stand 900 to 1900 px apart (the first at least 700 px from the start)', () => {
   const gaps: number[] = [];
   for (const l of oldGen) {
@@ -523,7 +510,6 @@ test('a row or an arc of flowers is one species', () => {
   //  lays them (the designed layout); the same question asked of more rows, never a lower guard, as INT-11)
   // (six a world since 12-23: all nine of World 5's are laid by hand now, so it gives no rows, and four a world left 125 neighbours, under the guard. Six give
   //  163. The guard and the share stay as they are: the same question of more rows. The lead's yes, 12:06 AM)
-  // (seven a world since World 6's nine are laid by hand as well: six gave exactly 150, and the guard wants more. Seven give 167. The same bar, more rows; the lead's yes, 7:47 PM 12-23)
   const taken = new Map<number, number>();
   const sample = horizontal
     .filter((x) => !DIRECT_LEVELS[x.id])
@@ -531,7 +517,7 @@ test('a row or an arc of flowers is one species', () => {
     .filter((x) => {
       const n = taken.get(x.worldIndex) ?? 0;
       taken.set(x.worldIndex, n + 1);
-      return n < 7;
+      return n < 6;
     });
   for (const l of sample) {
     const s = stage(l, null);

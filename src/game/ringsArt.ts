@@ -6,7 +6,6 @@
  * hopping off their middle, and the water itself standing up in a hump, higher and higher. Dark line and light line side by side, so it shows on any water, and with no colour at all.
  */
 import { trackAtlas } from './atlasLoader.ts';
-import { drawFriend, wearFriends } from './friendsPaint.ts'; // (ART-W6)
 import { RISERS, type Riser, type RingsPhase } from './ringsUp.ts';
 
 /** the stand-ins by the painted frame's name: size in game px (Pokey stands 89), how many pictures, what it is */
@@ -49,16 +48,13 @@ function pic(name: RingsFrame, i = 0): HTMLCanvasElement | null {
   const g = c.getContext('2d');
   if (!g) return null;
   g.scale(DENSITY, DENSITY);
-  if (!drawFriend(g, name, i, f.w, f.h)) PAINT[name](g, f.w, f.h, i);
+  PAINT[name](g, f.w, f.h, i);
   baked.set(key, c);
   return c;
 }
 /** bake what a stage's rows need as it starts, never in play */
-/** the Marsh Reaver's spear in paint (ART-W6), once */
-let painted = false;
 export function warmRings(ups: Iterable<Riser>): void {
   for (const n of ['warnRing', 'hump', 'crown', 'hop'] as const) for (let i = 0; i < RINGS_FRAMES[n].n; i++) pic(n, i);
-  if (!painted && [...ups].includes('spear')) wearFriends(() => { if (!painted) { painted = true; baked.delete('spear0'); pic('spear'); } });
   for (const u of new Set(ups)) { sheetOf(u); for (let i = 0; i < RINGS_FRAMES[u].n; i++) pic(u, i); }
 }
 export function paintRings(name: RingsFrame, i: number, g: CanvasRenderingContext2D): void {

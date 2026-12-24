@@ -71,7 +71,7 @@ export class StrokePiece implements StagePiece {
     this.brush = new Brush(this.line, row);
     this.sheet = new PaperSheet(world.width, world.height, row);
     this.flock = new PaperBirds(row.roots ?? [], floors, row.climbs ?? []);
-    this.others = new Inked(this.sheet.paper, this.grid, this.sheet.log);
+    this.others = new Inked(this.sheet.paper, this.grid);
     warmBlots();
     this.baked = warmInk(this.pieces);
     if (WALKED.road) this.walk(WALKED.road);

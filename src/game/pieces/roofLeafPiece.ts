@@ -274,8 +274,6 @@ export class RoofLeafPiece implements StagePiece {
         stampWho(ctx, q.who, blink, q.x, q.y, q.left ? -1 : 1, u);
         ctx.globalAlpha = g;
       });
-      // (they who pull: behind him where he stands among them, for he began it and is seen whole; over him only as he hangs in their midst. The lead, 12-23)
-      this.leaves.forEach((_, i) => { if (this.hung !== i) this.drawCrowd(ctx, i, t); });
       return;
     }
     if (layer === 'front') {
@@ -287,7 +285,7 @@ export class RoofLeafPiece implements StagePiece {
           if (seen(x, 10, y - 10, y)) { ctx.globalAlpha = g * Math.min(1, (1 - u) * 3); stampRoof(ctx, 'bit', 0, x, y, n & 1 ? 1 : -1); }
         }
         ctx.globalAlpha = g;
-        if (this.hung === i) this.drawCrowd(ctx, i, t);
+        this.drawCrowd(ctx, i, t);
       });
       // (the water under the one that stays shut: the darkest there is)
       if (this.warm > 0.01) this.leaves.forEach((r, i) => { const w = this.pools[i]; if (r.kind === 'shut' && w && seen((w.x0 + w.x1) / 2, (w.x1 - w.x0) / 2, w.y, w.bed)) drawDeep(ctx, w.x0, w.x1, w.y + 2, w.bed, this.warm); });
@@ -326,15 +324,15 @@ export class RoofLeafPiece implements StagePiece {
       ctx.globalAlpha = g * Math.min(1, u * 2.5);
       if (who === 'firefly') stampRoof(ctx, 'firefly', 0, x + off * 160 + Math.sin(t * 2.3) * (fell ? 9 : 1), foot - 128 - off * 120 + tugs * 3 + (fell ? Math.cos(t * 1.9) * 6 : 0), dir as 1 | -1);
       else if (who === 'heron') {
-        const hx = x - dir * (62 + heave * 7) - dir * off * 220, hy = wood - off * 240;
+        const hx = x - dir * (72 + heave * 7) - dir * off * 220, hy = wood - off * 240;
         if (on) stampLean(ctx, 'heronPull', 0, hx, hy, dir as 1 | -1, -0.05 - 0.13 * heave, 8);
         else stampLean(ctx, 'heron', 0, hx - dir * (over * 26 + step * 20), hy - up, dir as 1 | -1, -1.15 * over, -8);
       } else if (who === 'turtle') {
-        const tx = x - dir * (176 + heave * 10 + over * 14) - dir * off * 60, ty = wood + off * 46;
+        const tx = x - dir * (186 + heave * 10 + over * 14) - dir * off * 60, ty = wood + off * 46;
         if (on) stampLean(ctx, 'turtlePull', 0, tx, ty, dir as 1 | -1, -0.04 - 0.14 * heave, -20);
         else stampLean(ctx, 'turtle', fell && gone < 0.9 ? 1 : 0, tx - dir * step * 16, ty - over * 4 - up * 0.5, dir as 1 | -1, -Math.PI * over + (over >= 1 ? Math.sin(t * 13) * 0.12 : 0), 0, 30);
       } else if (who === 'calf') {
-        const cx = x - dir * (282 + heave * 12 + over * 16) - dir * off * 70;
+        const cx = x - dir * (292 + heave * 12 + over * 16) - dir * off * 70;
         stampLean(ctx, 'calf', on ? 1 : 0, cx - dir * step * 26, r.waterY + 38 + off * 80 + over * 34, dir as 1 | -1, -0.1 * u - 0.12 * heave + 0.3 * over, 0, 50);
       } else {
         // (her mouth is 91 px before her middle, 72 over her foot; the vine's end goes to it, and tight)
@@ -348,6 +346,6 @@ export class RoofLeafPiece implements StagePiece {
   }
 }
 /** where each one's eyes are, from its middle and foot (px) */
-const EYES: Record<Who, { dx: number; up: number }> = { turtle: { dx: 21, up: 26 }, heron: { dx: 19, up: 131 }, calf: { dx: 27, up: 71 }, manatee: { dx: 61, up: 110 }, firefly: { dx: 0, up: 16 }, otter: { dx: 18, up: 60 }, otterBasket: { dx: 12, up: 76 } };
+const EYES: Record<Who, { dx: number; up: number }> = { turtle: { dx: 32, up: 25 }, heron: { dx: 17, up: 117 }, calf: { dx: 30, up: 71 }, manatee: { dx: 53, up: 112 }, firefly: { dx: 0, up: 16 }, otter: { dx: 18, up: 60 }, otterBasket: { dx: 12, up: 76 } };
 
 export const ROOF_LEAF_PIECE: PieceKind = { id: 'roofLeaf', start: (stage, host) => (stage.roofLeaves?.length || stage.inDark?.length ? new RoofLeafPiece(stage, host) : null) };
