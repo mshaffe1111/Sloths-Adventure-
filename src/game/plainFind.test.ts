@@ -39,7 +39,7 @@ test('one without a picture of its own is refused in words; every one that has a
   assert.throws(() => layDirect(cfg, withFind('w7_pocket', 170, true)('normal'), 'normal'), /'w7_pocket' lies in plain sight and has no picture/);
   for (const [id, r] of Object.entries(PLAIN_FINDS)) assert.ok(FIND_BY_ID[id] && PLAIN_FRAMES[r.frame], id);
   // (one that is painted: its cut-out is there, and it is the thing on the find's own card)
-  for (const [id, r] of Object.entries(PLAIN_FINDS)) { const f = PLAIN_FRAMES[r.frame]; if ('painted' in f) { assert.ok(fs.existsSync(`src/assets/pickups/${f.painted.name}.webp`), id); assert.equal((FIND_BY_ID[id] as { icon?: string }).icon, f.painted.name.replace(/-whole$/, '')); } } // (`-whole`: the same thing cut anew, beside the old file until the lead has seen where that one is live, ART-W6 12-23)
+  for (const [id, r] of Object.entries(PLAIN_FINDS)) { const f = PLAIN_FRAMES[r.frame]; if ('painted' in f) { assert.ok(fs.existsSync(`src/assets/pickups/${f.painted.name}.webp`), id); assert.equal((FIND_BY_ID[id] as { icon?: string }).icon, f.painted.name); } }
 });
 test('on dry ground he takes it walking over it, no crouch, both settings', () => {
   for (const s of ['normal', 'easy'] as const) {
