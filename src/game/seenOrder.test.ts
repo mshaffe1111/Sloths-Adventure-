@@ -12,10 +12,11 @@ test('the flags come after the LAST layer a piece paints a wall in, whichever pi
   assert.equal(seenAfter([]), 'wall'); assert.equal(seenAfter([{}, {}]), 'wall'); assert.equal(seenAfter([{ paintsOver: 'under' }, {}]), 'under');
   for (const L of [['under', 'back', 'world'], ['world', 'under', 'back'], ['back', 'world', 'under']] as const) assert.equal(seenAfter(L.map((paintsOver) => ({ paintsOver }))), 'world');
   assert.equal(seenAfter([{ paintsOver: 'back' }, { paintsOver: 'under' }]), 'back');
+  assert.equal(seenAfter([], { paintsOver: 'under' }), 'under'); assert.equal(seenAfter([{ paintsOver: 'back' }], { paintsOver: 'under' }), 'back'); assert.equal(seenAfter([{}], {}), 'wall'); assert.equal(seenAfter([], null), 'wall');
 });
 test("render() draws them there, once, and after 'world' the hearts, petals and finds too", () => {
   const src = readFileSync(new URL('./engine.ts', import.meta.url), 'utf8'), from = src.indexOf('  public render() {'), body = src.slice(from, src.indexOf('\n  }\n', from)), at = (q: string) => { const i = body.indexOf(q); assert.ok(i > 0 && body.indexOf(q, i + 1) < 0, `once: ${q}`); return i; };
-  const says = at('const seenAt = seenAfter(this.pieces);'), water = at("this.drawWaterAndFlags(ctx, world, seenAt === 'wall');"), under = at("drawPieces(this.pieces, ctx, 'under', this.pieceHost);\n    if (seenAt === 'under') this.drawFlags(ctx, world);");
+  const says = at('const seenAt = seenAfter(this.pieces, this.w5);'), water = at("this.drawWaterAndFlags(ctx, world, seenAt === 'wall');"), under = at("drawPieces(this.pieces, ctx, 'under', this.pieceHost);\n    if (seenAt === 'under') this.drawFlags(ctx, world);");
   const back = at("drawPieces(this.pieces, ctx, 'back', this.pieceHost); if (seenAt === 'back') this.drawFlags(ctx, world);"), items = at("this.drawCollectibles(ctx, seenAt === 'world' ? true : undefined);"), world = at("drawPieces(this.pieces, ctx, 'world', this.pieceHost);\n    if (seenAt === 'world') { this.drawFlags(ctx, world); this.drawCollectibles(ctx, false); }");
   assert.ok(says < water && water < under && back < under && items < world);
   assert.equal(src.split('this.drawFlags(').length - 1, 4, 'with the water, after under, after back, after world: nowhere else');
