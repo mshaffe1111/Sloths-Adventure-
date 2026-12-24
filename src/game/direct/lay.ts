@@ -989,6 +989,8 @@ export interface DirectLayout {
   /** STOREYS stand over one another (World 5): a thread of silk stops at the first floor over it, never drawn on through the storeys above (hungSilk.ts). A level
    *  of rooms (`rooms`) has it without asking. Unset: a thread runs on up out of the picture */
   storeys?: true;
+  /** (ENG-LIGHT) DRAWN LEAN: the same picture for less work (lean.ts says what). For a level that is not live yet: a px here and there comes out a step or two different */
+  lean?: true;
   /** a GRAY TOY: drawn flat with none of the world's paint (pieces/grayPiece.ts). Never a level */
   gray?: true | 'night';
   /** the level is one room: the view never goes past its sides (cameraFollow.ts roomXRange) */
@@ -2333,6 +2335,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     ...(slideLinks.length ? { links: slideLinks } : {}), // (ENG-W5D)
     ...(copies ? { copies } : {}), ...(L.room ? { room: L.room } : {}), // (ENG-W7DIG)
     ...(L.dotAway ? { dotAway: true as const } : {}), // (ENG-W6LIGHTS)
+    ...(L.lean ? { lean: true as const } : {}), // (ENG-LIGHT)
     ...(L.shrineQuiet ? { shrineQuiet: true as const } : {}), // (ENG-W6A)
     ...(L.dotFar?.length ? { dotFar: L.dotFar } : {}),
     ...(lunch.length ? { lunch } : {}), ...(sitters.length ? { sitters } : {}), ...(naps.length ? { naps } : {}), // (ENG-W6BASKET)
