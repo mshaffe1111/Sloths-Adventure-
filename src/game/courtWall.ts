@@ -5,6 +5,7 @@
  */
 import { ASK_PARTS, askPart, loadAsks } from './askStone.ts';
 import { canvasLost } from './canvasLost.ts';
+import { layHour, skyHour, skyHourKey } from './skyHours.ts'; // [ENG-W6MUD]
 import type { Platform } from './types.ts';
 
 /** the stones it is laid of: how wide each kind was carved, how many of it there are */
@@ -34,19 +35,20 @@ export function wallStones(w: number, h: number, seed: number): WallStone[] {
   }
   return out;
 }
-export interface CourtWall { p: Platform; /** its top can be stood on, and shows it */ top: boolean; c?: HTMLCanvasElement }
+export interface CourtWall { p: Platform; /** (ENG-W6MUD) the hour it was laid in: a beam of these stones wears it as the ground beside it does; a floor's wall keeps its own look */ hour?: string; /** its top can be stood on, and shows it */ top: boolean; c?: HTMLCanvasElement }
 function lay(q: CourtWall): HTMLCanvasElement {
   const { width: w, height: h } = q.p, c = document.createElement('canvas'), g = c.getContext('2d'), O = WALL_OUT; c.width = Math.ceil(2 * (w + 2 * O)); c.height = Math.ceil(2 * (h + 2 * O)); if (!g) return c;
   g.scale(2, 2); g.translate(O, O);
   g.fillStyle = '#211d1b'; g.fillRect(1, 1, w - 2, h - 2);
   for (const s of wallStones(w, h, q.p.id)) { const p = ASK_PARTS[s.n], b = askPart(s.n), kx = s.w / (p[6] - 6), ky = s.h / TALL; if (b) g.drawImage(b, s.x + p[4] * kx, s.y + p[5] * ky, p[6] * kx, p[7] * ky); }
   if (q.top) { const p = ASK_PARTS.lipTop, b = askPart('lipTop'); if (b) for (let x = 0; x < w; x += 120) { const part = Math.min(120, w - x); g.drawImage(b, 0, 0, (p[2] * part) / 120, p[3], x, p[5], part, p[7]); } }
+  const hour = q.p.art === 'kit' ? skyHour() : null; if (hour) { g.setTransform(1, 0, 0, 1, 0, 0); layHour(g, hour.earth, 0, 0, c.width, c.height, hour.pale); }
   return c;
 }
 /** all of it that is in the view. False while the stones are not in */
 export function drawCourtWall(g: CanvasRenderingContext2D, q: CourtWall): boolean {
   if (!loadAsks()) return false;
-  if (!q.c || canvasLost(q.c, 'courtWall')) q.c = lay(q);
+  if (!q.c || q.hour !== skyHourKey() || canvasLost(q.c, 'courtWall')) { q.c = lay(q); q.hour = skyHourKey(); }
   g.drawImage(q.c, q.p.x - WALL_OUT, q.p.y - WALL_OUT, q.c.width / 2, q.c.height / 2); return true;
 }
 /** WHAT A LINE OF LIGHT IS CUT INTO WHERE IT CROSSES OPEN AIR: the last of an old wall far behind him, worn away at both sides, pale with the air between, no line round it: nothing to stand on */

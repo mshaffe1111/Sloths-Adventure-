@@ -64,6 +64,14 @@ export function drawSquare(g: G, q: DigGame, x: number, y: number): boolean {
   const b = boards.get(q); if (!b || b.epoch !== DIG_SHEET.epoch) return false;
   g.drawImage(b.cv, x * PX, y * PX, PX, PX, 0, 0, 1, 1); return true;
 }
+/** a square he dug as it goes back to rock before it falls: the earth's own picture comes over it (`u`), a crack runs down it ahead of that. Into the box X, Y, w, h; `flip`: the crack the other way round */
+export function drawGoing(g: G, x: number, y: number, X: number, Y: number, w: number, h: number, u: number, flip: boolean): boolean {
+  if (!DIG_SHEET.load()) return false;
+  const e = DIG_SHEET.part('ground')!, r = DIG_SHEET.part('rift')!, was = g.globalAlpha, k = e.c.width / 9, v = Math.min(1, u * 1.6);
+  g.globalAlpha = was * u * 0.6; g.drawImage(e.c, (x % 9) * k, (y % 9) * k, k, k, X, Y, w + 0.5, h + 0.5); g.globalAlpha = was;
+  if (v > 0) { if (flip) { g.save(); g.translate(X * 2 + w, 0); g.scale(-1, 1); } g.drawImage(r.c, 0, 0, r.c.width, Math.max(1, r.c.height * v), X, Y, w, h * v); if (flip) g.restore(); }
+  return true;
+}
 /** its frame on the wall (`r` the picture's place there, px of the world) and the light in it; of the six rows, or false: a square one is the crossings' (crossPaint.ts) */
 export function drawDigFrame(g: G, r: { x: number; y: number; w: number; h: number }, lit: number): boolean {
   if (!DIG_SHEET.load() || Math.abs(r.h / r.w - 2 / 3) > 0.01) return false;
