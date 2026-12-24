@@ -242,6 +242,9 @@ function stilts(r: ClawRoot): Pic {
 
 /** upright wood growing out of the root, x0 to x1: `kind` a stump broken off at y0; a trunk's foot; or a length of trunk that follows on itself */
 const RUN = 340;
+/** its bark follows on itself every so many px, and one is laid that far over the other: each runs on 3 px under the next one down. Edge to edge a hair of sky stood between them whenever the
+ *  view was not at its plain size */
+const ON = RUN - 3;
 interface Upright { x0: number; x1: number; up: number; broken?: true }
 const uprights = (r: ClawRoot): Upright[] => [...(r.trunk ? [{ ...r.trunk, up: Infinity }] : []), ...(r.stumps ?? [])];
 /** how far its foot runs out into the root on side d: about its own width, short of the root's end, and of the next tree's foot */
@@ -259,9 +262,9 @@ function upright(r: ClawRoot, q: Upright, y0: number, y1: number, kind: 'stump' 
   // (a length of trunk is as wide as its wood and its ink, no air beside it)
   return sheet(x0 - L - pad, y0 - (kind === 'stump' ? PAD : 0), x1 + R + pad, y1 + (flare ? deep + 16 : 0), (c) => {
     // ONE BODY WITH THE ROOT: every line of its bark comes down the tree, turns, and runs on along the root, the outer ones along its top, the inner ones deeper. u: -1 its left side .. 1 its right
-    const wob = (y: number, i: number, a: number) => Math.sin(((y - y0) / RUN) * Math.PI * 2 * (1 + (i % 3)) + a * 6) * 3;
+    const wob = (y: number, i: number, a: number) => Math.sin(((y - y0) / ON) * Math.PI * 2 * (1 + (i % 3)) + a * 6) * 3;
     const line = (u: number, i = 0, a = 0, k = 0): P[] => {
-      const x = cx + u * (w / 2 - 2), sway = (y: number) => (w < 110 ? 0 : 3.2 * Math.sin(((y - y0) / RUN) * Math.PI * 2) + u * 2.4 * Math.sin(((y - y0) / RUN) * Math.PI * 4)), d = u < 0 ? -1 : 1, v = Math.abs(u), out = d < 0 ? L : R, rise = Math.min(34 + out * 0.62, (y1 - y0) * 0.62) * (0.45 + 0.55 * v);
+      const x = cx + u * (w / 2 - 2), sway = (y: number) => (w < 110 ? 0 : 3.2 * Math.sin(((y - y0) / ON) * Math.PI * 2) + u * 2.4 * Math.sin(((y - y0) / ON) * Math.PI * 4)), d = u < 0 ? -1 : 1, v = Math.abs(u), out = d < 0 ? L : R, rise = Math.min(34 + out * 0.62, (y1 - y0) * 0.62) * (0.45 + 0.55 * v);
       const ys = flare ? y1 - rise : y1 + 8, yr = y1 + 1 + (1 - v) * deep * 0.86, pts: P[] = [];
       for (let y = y0 - 10; y < ys; y += 10) pts.push([x + sway(y) + k * wob(y, i, a), y]);
       const xs = x + sway(ys) + k * wob(ys, i, a);
@@ -437,7 +440,7 @@ class ClawRootPiece implements StagePiece {
           if (q.up <= TREE_TALL || q.broken) return [{ x0: q.x0 - L, x1: q.x1 + R, y0: r.y - q.up - PAD, y1: r.y + r.thick + 16, make: () => upright(r, q, r.y - q.up, r.y, 'stump', n), pic: null }];
           return [
             ...dressOf(r, q).filter((g) => g.kind === 'bough').map((g, k) => ({ x0: q.x0 - HALF.bough[0], x1: q.x1 + HALF.bough[0], y0: g.y - HALF.bough[1], y1: g.y + HALF.bough[2], behind: r.y - q.up > TREE_TOP, make: () => grownOn(r, q, g.kind, g.y, n * 20 + 10 + k), pic: null })),
-            { x0: q.x0, x1: q.x1, y0: r.y - q.up > TREE_TOP ? r.y - q.up - 12 : -Infinity, y1: foot, run: foot, behind: r.y - q.up > TREE_TOP, make: () => upright(r, q, foot - RUN, foot, 'run', n), pic: null },
+            { x0: q.x0, x1: q.x1, y0: r.y - q.up > TREE_TOP ? r.y - q.up - 12 : -Infinity, y1: foot, run: foot, behind: r.y - q.up > TREE_TOP, make: () => upright(r, q, foot - ON, foot - ON + RUN, 'run', n), pic: null },
             { x0: q.x0 - L, x1: q.x1 + R, y0: foot, y1: r.y + r.thick + 16, make: () => upright(r, q, foot, r.y, 'foot', n), pic: null },
             ...(onTip(r, q) ? [{ x0: q.x0 - 44, x1: q.x1 + 44, y0: r.y - 84, y1: r.y + 92, make: () => grownOn(r, q, 'toe', r.y, n * 20 + 19), pic: null }] : []),
             ...dressOf(r, q).filter((g) => g.kind !== 'bough').map((g, k) => ({ x0: q.x0 - HALF[g.kind][0], x1: q.x1 + HALF[g.kind][0], y0: g.y - HALF[g.kind][1], y1: g.y + HALF[g.kind][2], behind: r.y - q.up > TREE_TOP, make: () => grownOn(r, q, g.kind, g.y, n * 20 + k), pic: null })),
@@ -458,7 +461,7 @@ class ClawRootPiece implements StagePiece {
     for (const q of this.stilts) { q.foot ??= stilt(q.s, 'foot'); q.body ??= stilt(q.s, 'body'); }
     for (const q of [...this.held, ...this.rows]) {
       const p = (q.pic ??= q.make()), run = (q as { run?: number }).run;
-      if (this.paper && c) host.inked?.(c, p.cv, p.x, run === undefined ? p.y : run - RUN, p.w, p.h);
+      if (this.paper && c) host.inked?.(c, p.cv, p.x, run === undefined ? p.y : run - ON, p.w, p.h);
     }
     one.width = 0;
   }
@@ -484,7 +487,7 @@ class ClawRootPiece implements StagePiece {
       if (q.wet) { this.wet(ctx, host, q.pic, 0, 0, q.wet); continue; }
       // (a tree that ends in a storey over it stops there: only that much of its last length)
       if (q.run === undefined) stamp(ctx, this.paper ? host : null, cv, x, y, w, h);
-      else for (let b = q.run; b > Math.max(y0, q.y0); b -= RUN) if (b - RUN < y1) stamp(ctx, this.paper ? host : null, cv, x, b - RUN, w, h, q.y0);
+      else for (let b = q.run; b > Math.max(y0, q.y0); b -= ON) if (b - ON < y1) stamp(ctx, this.paper ? host : null, cv, x, b - ON, w, h, q.y0);
     }
     ctx.imageSmoothingQuality = fine;
   }
