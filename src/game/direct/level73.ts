@@ -22,8 +22,9 @@ export const CROWNS_TOY = '7-53';
 /** the lead's words (reference/design/v2/w7-words.md), one place each */
 export const WORDS_73 = { name: 'The Hollow Crowns', goal: 'Give everybody back their chair.', court: "That's this court. That's me.", first: 'First one in, first one up.', next: 'Who did I sit down next?' } as const;
 
-/** the court's floor; the terrace, a flight over it; the wall's width */
-const F = 1400, BED = 1700, T0 = F - ledgeUp(1), W = CHAIR.cols * CHAIR.col;
+/** (300 px of sky over the last ledge: held upright, the last word hung behind the goal sign, for the view stops at the world's top)
+ *  the court's floor; the terrace, a flight over it; the wall's width */
+const F = 1700, BED = F + 300, T0 = F - ledgeUp(1), W = CHAIR.cols * CHAIR.col;
 /** the ten, in the order he carries them */
 const FROG = 5, ELEPHANT = 6, PARROT = 7, MONKEY = 8, PIG = 9;
 /** THE CHANNEL's hops (px, middle to middle): the terrace's end to the frog, on to the elephant, on to the monkey; and how far left of the wall the monkey sits, its seat 60 over the top chair: so the
@@ -40,7 +41,7 @@ function lay73(s: Setting, seed = 1) {
   const low = F - rowsUp(CHAIR.cols - 1) * CHAIR.row - 60, frog = { x: edge + C.hops[0], y: low, animal: FROG }, elephant = { x: frog.x + C.hops[1], y: low - 20, animal: ELEPHANT }, monkey = { x: elephant.x + C.hops[2], y: low, animal: MONKEY };
   const down = monkey.x + C.wall, bank = down + W + 17, second = down + W + 227, ten = second + 160, end = ten + 980, top = F - 1051, eleventh = { x: ten + 390, y: F - 1011 };
   const layout: DirectLayout = {
-    width: end, height: 1800, spawn: { x: 200, floor: F }, exit: { x: ten + 800, floor: top }, gray: true, dotAway: true, fall: 'heart',
+    width: end, height: F + 400, spawn: { x: 200, floor: F }, exit: { x: ten + 800, floor: top }, gray: true, dotAway: true, fall: 'heart',
     beats: [
       {
         name: '1 the chair on its back', x0: 0, x1: up,
@@ -81,7 +82,7 @@ function lay73(s: Setting, seed = 1) {
       },
     ],
   };
-  return { layout, marks: { up, dip: [dip, dip + DIP.w] as const, edge, frog, elephant, monkey, down, bank, second, ten, eleventh, top } };
+  return { layout, marks: { court: F, terrace: T0, up, dip: [dip, dip + DIP.w] as const, edge, frog, elephant, monkey, down, bank, second, ten, eleventh, top } };
 }
 export const layout73 = (s: Setting, seed = 1): DirectLayout => lay73(s, seed).layout;
 export const MARKS_73 = { normal: lay73('normal').marks, easy: lay73('easy').marks } as const;

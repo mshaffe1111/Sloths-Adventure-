@@ -29,7 +29,7 @@ test('the first chair that leaves him stands over dry ground he can hop out of; 
     const M = MARKS_73[s], floors = all(s, 'floors'), parrot = all(s, 'loneChairs').find((c) => c.animal === 7)!, under = floors.find((f) => f.x0 < parrot.x && f.x1 > parrot.x)!;
     assert.ok(parrot.x < M.edge && under.y - parrot.y <= 120, `${under.y - parrot.y} px down`);
     for (const c of [M.frog, M.elephant, M.monkey]) assert.ok(all(s, 'water').some((w) => w.kind === 'gray' && w.x0 < c.x && w.x1 > c.x));
-    assert.ok(!floors.some((f) => f.x1 > M.edge && f.x0 < M.bank && f.y < 1440), 'no floor over the water');
+    assert.ok(!floors.some((f) => f.x1 > M.edge && f.x0 < M.bank && f.y < M.court + 40), 'no floor over the water');
   }
 });
 
@@ -46,9 +46,9 @@ test('a thumb that never looks, holding right and jumping from the flag, ends in
   for (const s of SETTINGS) {
     const M = MARKS_73[s]; let wet = 0, n = 0;
     for (const o of FIVE) for (let k = 0; k < 6; k++) {
-      const r = sim(s, o); r.useRealInput(); r.safe = false; r.stand(M.edge - 90, 920); for (let i = 0; i < 6; i++) r.frame({});
+      const r = sim(s, o); r.useRealInput(); r.safe = false; r.stand(M.edge - 90, M.terrace); for (let i = 0; i < 6; i++) r.frame({});
       const hp = r.p.hp!; let air = 0, last = r.p.x, back = false;
-      for (let f = 0; f < 400 && !back && !(r.p.grounded && r.p.x > M.bank - 12 && r.p.y > 1390); f++) { const g = r.p.grounded; air = g ? 0 : air + 1; const press = g ? f % 3 === 0 : air === 10 + k; r.frame({ right: true, press, jump: press || r.p.vy < 0 }); back = r.p.x < last - 200; last = r.p.x; }
+      for (let f = 0; f < 400 && !back && !(r.p.grounded && r.p.x > M.bank - 12 && r.p.y > M.court - 10); f++) { const g = r.p.grounded; air = g ? 0 : air + 1; const press = g ? f % 3 === 0 : air === 10 + k; r.frame({ right: true, press, jump: press || r.p.vy < 0 }); back = r.p.x < last - 200; last = r.p.x; }
       n++; if (back) { wet++; assert.ok(Math.abs(r.p.x - (M.edge - 110)) < 40, `back at ${r.p.x}`); assert.equal(hp - r.p.hp!, s === 'easy' ? 0 : 1, `${s}: ${hp} to ${r.p.hp}`); }
     }
     assert.ok(wet >= n * 0.9, `${s}: ${wet} of ${n} in the water`);

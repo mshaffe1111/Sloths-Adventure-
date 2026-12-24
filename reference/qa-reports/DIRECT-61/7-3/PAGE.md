@@ -69,3 +69,30 @@ Seven animals, seven small ways of leaving, the same one breath. He goes DOWN, a
 | | owl | shuts the eye again, turns its head right round, and then the rest follows |
 | | hare | thumps with one foot, twice, and is gone |
 | | crocodile | yawns, wide, and slides under backward, eyes last |
+
+## LAID, in gray, with the real chairs (8:55 PM, 12-23)
+`src/game/direct/level73.ts`, number 7-53; test `src/game/level73.test.ts` (6 of 6). Play it by touch: `python3 tools/testlink/build.py --toy crowns`, then `node tools/testlink/crownsplay.mjs <out> [--wide] [--easy] [--react ms] [--order 42608] [--wrong n]`. Bots: `npx tsx tools/inspect/crownsBots.ts --seeds 1-12`.
+
+**What changed against the page above, and why**
+- **All five who sit alone stand in the road; no brave way.** The seven were too cheap (0.08 hearts a run for the ordinary hand) and too short (the quickest 1:51). This is the lead's standing go for that case.
+- **The parrot's chair stands in a dry dip on the terrace.** Else the first chair that leaves him would have been over deadly water, untaught. Over the water: frog, elephant, monkey, then his own five.
+- **The danger was decoration, and is not any more.** A thumb that held right and jumped, never looking, came over dry in 80 of 120 runs. His five chairs fill all five columns, so the wall catches whoever falls onto it, and no gate
+  cures that (tried, and taken out). So the hops before it are uneven now, 200, 150, 260: 88 of 90 blind rhythms end in the water. A test holds 9 in 10, both settings.
+- From the flag the picture goes along the whole row once, if he stands still.
+
+**Counted** (the team's bots, on the level; put back = a heart on Normal, nothing on Easy)
+| Normal | runs | at the door | time | put back a run |
+|---|---|---|---|---|
+| expert | 12 | 12 | 2:00 to 2:24 | 0 |
+| adult | 20 | 20 | 2:13 to 3:13 | 0 |
+| child | 12 | 12 | 3:38 to 5:08 | 2.1 |
+| kid, the clumsiest | 28 | **25** (3 lifted on after three misses) | 2:46 to 5:10 | not counted cleanly |
+| Easy: kid | 14 | 14 | 2:46 to 3:55 | 0.3 |
+The bots know at once which chair is next. An ordinary PERSON will pay more than 0; how much, only a hand can say.
+
+**Open**
+- 3 of 28 of the clumsiest are lifted on Normal.
+- In the real app the hearts and the goal sign lie over the open carving's row of chairs, and Pokey's line lies over the open carving (stills/real-app-*). The carving's owner.
+- In gray one can't see that it is water. The goal card says "reach the shrine" till the level has its row in stagePlan.
+- "Who did I sit down next?" waits on a moment the chairs do not give yet. The giants' shins are not built.
+- NOT RUN: the lock, draw cost, frame time, the lines check, the whole suite.
