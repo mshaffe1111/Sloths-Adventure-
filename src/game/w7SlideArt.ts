@@ -1141,11 +1141,12 @@ export function drawFall(ctx: CanvasRenderingContext2D, x: number, y: number, t:
 }
 
 /** the temple hall's light (css px): soft shafts of gold daylight falling through the cracked roof, drifting a little (a small touch) */
-export function drawHallLight(ctx: CanvasRenderingContext2D, W: number, H: number, at: (x: number, y: number) => [number, number], t: number) {
+export function drawHallLight(ctx: CanvasRenderingContext2D, W: number, H: number, at: (x: number, y: number) => [number, number], t: number, breakX: number) {
   ctx.save();
   ctx.globalCompositeOperation = 'lighter';
-  for (const [wx, k] of [[700, 0], [1500, 1], [2350, 2], [3050, 3]] as const) {
-    const [sx] = at(wx, 0);
+  // (so far before the place where the floor breaks)
+  for (const [far, k] of [[2600, 0], [1800, 1], [950, 2], [250, 3]] as const) {
+    const [sx] = at(breakX - far, 0);
     if (sx < -W * 0.5 || sx > W * 1.5) continue;
     const sway = Math.sin(t * 0.4 + k) * 0.03;
     const g = ctx.createLinearGradient(0, 0, 0, H);

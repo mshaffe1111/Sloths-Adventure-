@@ -12,8 +12,9 @@
 import type { Beat, DirectLayout, Floor, Setting } from './lay.ts';
 import { digHallLayout } from './digHarness.ts';
 import { PALM, PALM_ROW, palmRoom, palmSoon } from './palmHarness.ts';
+import { DIG_HELD } from '../pictures/dig.ts';
 import { CEIL } from '../ceilingStone.ts';
-import { BAY, topOf, type DugHall } from '../dugHall.ts';
+import { BAY, DUG_MOMENTS, topOf, type DugHall } from '../dugHall.ts';
 
 export const LEVEL_76 = '7-56';
 export const WORDS_76 = { name: 'Falling Floors', description: 'Dig your way down. The floors are old.' } as const;
@@ -24,13 +25,15 @@ export const S76 = {
   /** the rock over each way out, and the road from there to the next hall's sill */
   over: 200, road: [300, 220, 220],
   /**
-   * 4: ground `a`; a wall over a doorway, so nobody goes over the top; a real drop under a low roof (`room` px): three tiles with gaps, no room for a high hop. Then ground and THE ROOF HE KNOCKS ON,
+   * 4: ground `a`; a wall over a doorway, so nobody goes over the top; a real drop under a low roof (`room` px): three tiles with gaps one plain hop wide, no room for a high one (150 needed a second jump on the beat: a finger lost three hearts there). Then ground and THE ROOF HE KNOCKS ON,
    * two storeys of it (`up` each): in the first the near stone is cracked, in the second the far one, a petal on each; he goes up through what he brought down, twice, then `b` along and down again
    */
-  once: { a: 150, gap: 150, tile: 92, n: 3, room: 141, land: 120, stones: ['cpp', 'ppc'], up: 135, b: 200, after: 120 },
+  once: { a: 150, gap: 80, tile: 88, n: 3, room: 141, land: 120, stones: ['cpp', 'ppc'], up: 135, b: 200, after: 120 },
   /** 5: the shaft of light: three tiles a row over the floor, and the step up to them */
   rest: { a: 260, step: 90, tile: 100, n: 3, up: 140, b: 340 },
 } as const;
+/** the lead's lines (w7-words.md, ruled 12-23: never inside a picture): the first as he steps out of a dig in which he held a stone up, the second once the first hall has fallen */
+export const SAYS_76 = [[DIG_HELD, 'I hold it up. Then I go.'], [DUG_MOMENTS.fell, 'What I dig in there falls out here.']] as const;
 const HALL_WIDE = 9 * BAY.w;
 
 /** where things stand, for the tests, the stills and the practice hands */
@@ -54,6 +57,7 @@ export function level76Layout(s: Setting): DirectLayout {
     beat(name, next, {
       floors: [rock(x1, x1 + T.over, y0, topOf(h, r) - y0), rock(x1, next, out)],
       flags: [{ x: x0 - 90, floor: y0 }], dug: h, pictures: b.pictures!.map((q) => ({ ...q, x: x0 + BAY.w / 2, floor: y0 })),
+      ...(k === 0 ? { says: SAYS_76.map(([on, text]) => ({ x: x0, text, on, story: 'Pokey' as const, ...(on === DUG_MOMENTS.fell ? { after: 3, beforeX: x1 } : {}) })) } : {}),
     } as Omit<Beat, 'name' | 'x0' | 'x1'>);
     y = out;
   };
@@ -64,6 +68,8 @@ export function level76Layout(s: Setting): DirectLayout {
 
   { const O = T.once, a = x + O.a, c = a + O.gap + O.n * (O.tile + O.gap), k0 = c + O.land, k1 = k0 + O.stones[0].length * CEIL.w, end = k1 + O.b + O.after; drops.push([a, c]);
     beat('4 everything at once', end, {
+      // (seen whole over the drop: upright he fell out of a picture that showed neither the next tile nor the far bank; the lead, 12-23)
+      whole: { x0: a - 24, x1: c + 20, y0: y - O.room, y1: y + 150 },
       floors: [rock(x, a, y), rock(c, end, y), rock(k1, k1 + O.b, y - 2 * O.up, 2 * O.up)],
       beams: [{ x0: a - 26, x1: a, y: y - 760, thick: 760 - O.room }, { x0: a, x1: k0 - 26, y: y - O.room - 24, thick: 24 }, { x0: k0 - 26, x1: k0, y: y - 760, thick: 760 - O.room }],
       cracks: Array.from({ length: O.n }, (_, k) => ({ x0: a + O.gap + k * (O.tile + O.gap), x1: a + (k + 1) * (O.gap + O.tile), y, lands: NaN })),

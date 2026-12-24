@@ -1,0 +1,100 @@
+/**
+ * 7-4 "THE WAY UP", Two heads, one sloth, IN GRAY (DIRECT-58; Matt's pick: Super Mario Land). The design: SCOUT-W7's (reference/design/v2/w7-4-two-heads on t-w7-scout, b8993b69d), as the
+ * lead ruled it on 12-23. Not in World 7's list yet: `window.__play('7-54')` or `?fixture=level74`, DEV only.
+ *
+ * HERE SO FAR: the hall, his slide whole, the house of 18 floors down to the bottom; ridden on ONE head (headRoll.ts) as far as the first landing. Still to come: the second head from floor 7 on
+ * and the landings that open (ENG-W6BASKET), the two bodies, their palms and the vine (ENG-STEPFOOT).
+ *
+ * ONE STOREY is FLOORS px: a floor, its closed end (a wall), its open end, and past that the outer wall of the storey, so that whoever leaves the road lands on the floor below and nowhere
+ * else. UNDER EVERY OPENING HANGS A VINE, behind where the heads come down: wherever a head can come down, he can climb up again. All px from a floor's middle, `way` its open side.
+ */
+import type { Beat, Climb, DirectLayout, Floor, Setting } from './lay.ts';
+import { HEAD, type HeadFloor } from '../headRoll.ts';
+
+export const LEVEL_74 = '7-54';
+export const WORDS_74 = { name: 'The Way Up', description: 'It says THE WAY UP. It goes down.' } as const;
+const FLOORS = 345, STEP = HEAD.open + HEAD.past;
+export const HOUSE_74 = {
+  x: 5510, y: 700, ledge: 190,
+  /** a floor's two ends, its closed wall's far side, where its vine hangs, its storey's outer wall */
+  closed: HEAD.shut + HEAD.r + 30, open: HEAD.open - 6, wall: 30, vine: STEP + 104, outer: STEP + HEAD.shut + HEAD.r + 30,
+  /** the vine reaches so far over the floor he climbs back to */
+  over: 78,
+  /** a landing: its walls so far past its beds, the hole in its floor, half as wide */
+  past: 94, hole: 80,
+  /** the bottom: its floor so far under the last landing, the broken edge so high over it (ENG-STEPFOOT: 1010 to 1070), and the way out along it */
+  deep: 1420, edge: 1040, gap: 60,
+} as const;
+/** ONE FLOOR of the ride: its open side, a bar over the way there (px along it), its speed from here on. Or A LANDING, both ends shut: its two beds (the round head's, the three-cornered one's)
+ *  and the hole between, `rest`, px from where they come down, `d` the side the floor above opens to; `eyes`: the face, both at the same time */
+export interface Storey74 { way?: 1 | -1; bar?: number; roll?: number; land?: { round: number; cornered: number; rest: number; eyes?: true } }
+/**
+ * The rule (DIRECT-52): no floor without a question: a bar on it, or the next one goes the other way; no bar before the fourth.
+ * 4 THE MEETING: the second one sleeps on his way, in the picture from floor 2 on; after the bump both go right, so on 5 and 6 the empty one runs on ahead of him, below, where he sees it, and
+ * on 7 the wall is before it. From 8 to 12 each turns against the one before: it snores at the closed end, and he has to lean toward the snoring. (SCOUT-W7 has the meeting on 7; the lead, 7:28
+ * PM: the second must be seen early.) 13 THE LANDING, no clock. 14 to 17 quick, a bar on each, 15 and 17 against the one before. 18 THE HARD PLACE (ENG-W6BASKET's numbers).
+ */
+export const STOREYS_74: readonly Storey74[] = [
+  { way: 1 }, { way: -1 }, { way: 1 },
+  { way: 1 }, { way: 1, bar: 170 }, { way: 1 }, { way: -1 }, { way: 1, bar: 160 }, { way: -1 }, { way: 1 }, { way: -1, bar: 170 }, { way: 1, bar: 150 },
+  { land: { round: -250, cornered: 250, rest: 0 } },
+  { way: 1, bar: 170, roll: 190 }, { way: -1, bar: 160 }, { way: -1, bar: 180 }, { way: 1, bar: 150 },
+  { land: { round: -420, cornered: 140, rest: -210, eyes: true } },
+];
+/** the second head sleeps on this floor (0 is the first), so far along its open way (px) */
+export const SECOND_74 = { k: 3, at: 150 } as const;
+
+const stone = (x0: number, x1: number, y: number, thin: number): Floor => ({ x0: Math.min(x0, x1), x1: Math.max(x0, x1), y, thin, style: 'moss_stone' });
+
+export interface Landing74 { x: number; y: number; /** the round one's bed, the three-cornered one's, the hole's middle */ beds: [number, number]; rest: number; eyes: boolean }
+export interface Marks74 { /** the floors down to the first landing, ridden on one head so far */ path: HeadFloor[]; end: { x: number; y: number }; /** every floor, the landings among them */ all: Array<{ x: number; y: number; way: 1 | -1 | 0; bar?: number }>; landings: Landing74[]; vines: Array<Climb & { from: number }>; bottom: { x: number; y: number; edge: number }; door: number }
+export const MARKS_74 = {} as Record<Setting, Marks74>;
+
+/** where the hall's beat ends and the ride's begins (px) */
+const START_74 = 4300;
+/** `ride0`: he starts on the ledge over the first head, without the slide (for the tests and the page's switch) */
+export function level74Layout(s: Setting, ride0 = false): DirectLayout {
+  const H = HOUSE_74, floors: Floor[] = [], vines: Marks74['vines'] = [], landings: Landing74[] = [], all: Marks74['all'] = [], slab = HEAD.slab, room = FLOORS - slab;
+  /** a wall from this floor up to the one over it */
+  const wall = (x0: number, d: number, y: number, up = room) => { floors.push(stone(x0, x0 + d * H.wall, y - up, up + slab)); };
+  let x: number = H.x, from: 1 | -1 = 1;
+  STOREYS_74.forEach(({ way, bar, land }, k) => {
+    const y = H.y + k * FLOORS;
+    if (land) {
+      const at = (d: number) => x + from * d, beds: [number, number] = [at(land.round), at(land.cornered)], rest = at(land.rest), [l, r] = [Math.min(...beds) - H.past, Math.max(...beds) + H.past];
+      all.push({ x, y, way: 0 }); landings.push({ x, y, beds, rest, eyes: !!land.eyes });
+      floors.push(stone(l, rest - H.hole, y, slab), stone(rest + H.hole, r, y, slab)); wall(l, -1, y); wall(r, 1, y);
+      x = rest;
+      return;
+    }
+    const w = way!; from = w;
+    all.push({ x, y, way: w, ...(bar ? { bar } : {}) });
+    floors.push(stone(x - w * H.closed, x + w * H.open, y, slab));
+    // (the first floor's walls go up past the ledge he comes from)
+    wall(x - w * H.closed, -w, y, k ? room : room + 400); wall(x + w * H.outer, w, y, k ? room : room + 400);
+    vines.push({ x: x + w * H.vine, top: y - H.over, bottom: y + FLOORS - 8, from: k });
+    x += w * STEP;
+  });
+  const first = all.findIndex((f) => !f.way), path = all.slice(0, first) as HeadFloor[], end = { x: all[first].x, y: all[first].y };
+  // THE BOTTOM: under the last landing's hole, high and empty for the two bodies; the broken edge over it runs right to the door, right of all the ride (the engine ends the run for whoever
+  // passes the door's x, at any height)
+  const last = landings.at(-1)!, M = last.rest, foot = last.y + H.deep, lip = foot - H.edge, right = Math.max(...floors.map((f) => f.x1)) + 200;
+  floors.push(stone(M - 560, M + 560, foot, 300), stone(M - 560, M - 590, last.y + slab, foot - last.y - slab), stone(M + H.gap, right + 500, lip, 60), stone(M + 560, M + 590, lip + 60, foot - lip - 60));
+  // (the ledge under the chute's mouth: his flag after the slide; one step on and he is over the head)
+  floors.push(stone(H.x - H.closed, H.x - 62, H.y - H.ledge, 26));
+  const width = right + 500, height = foot + 300;
+  // (petals: one over each bar, for the hop; one in each fall, where the way goes down)
+  const petals = all.flatMap((f) => !f.way ? [] : [...(f.bar ? [{ x: f.x + f.way * f.bar, floor: f.y - 2 * HEAD.r - 60, n: 1 }] : []), { x: f.x + f.way * (STEP - 6), floor: f.y + 60, n: 1 }]);
+  const ride: Omit<Beat, 'name' | 'x0' | 'x1'> = { floors, climbs: vines.map(({ from: _k, ...v }) => v), petals, heads: [{ shut: true, path, end, roll: HEAD.roll }], flags: landings.slice(0, 1).map((q) => ({ x: q.x + 200, floor: q.y })) };
+  // (until the second head stands, ENG-W6BASKET's: the first landing's hole is stopped, and the ride ends on it)
+  floors.push(stone(end.x - H.hole, end.x + H.hole, end.y, slab));
+  MARKS_74[s] = { path, end, all, landings, vines, bottom: { x: M, y: foot, edge: lip }, door: right };
+  // HIS SLIDE, whole: the hall at the very places of the old 7-4's (w7Slide.ts buildSlideStage), so its light and its falling picture need no new numbers; the piece that breaks is the row's own
+  const G = 580, S = { x0: 3300, x1: 3700, y: G }, block = (x0: number, x1: number, up: number) => stone(x0, x1, G - up, 90 + up), hop = [990, 1895, 2680];
+  const hall: Omit<Beat, 'name' | 'x0' | 'x1'> = {
+    floors: [block(0, 900, 0), block(900, 1080, 70), block(1080, 1800, 0), block(1800, 1990, 90), block(1990, 2600, 0), block(2600, 2760, 70), block(2760, S.x0, 0), block(S.x1, S.x1 + 400, 0)],
+    petals: [...[400, 480, 560, 640, 720].map((px) => ({ x: px, floor: G, n: 1 })), ...hop.map((px) => ({ x: px, floor: G - 130, n: 1 }))],
+    slide: { breaks: S, out: { x: H.x - H.closed, y: H.y - 400 }, flag: { x: H.x - H.closed + 42, floor: H.y - H.ledge } },
+  };
+  return { width, height, spawn: ride0 ? { x: H.x - 230, floor: H.y - H.ledge } : { x: 220, floor: G }, exit: { x: right, floor: lip }, gray: true, beats: [{ name: 'the hall and his slide', x0: 0, x1: START_74, ...hall }, { name: 'the ride and the way up', x0: START_74, x1: width, ...ride }] };
+}
