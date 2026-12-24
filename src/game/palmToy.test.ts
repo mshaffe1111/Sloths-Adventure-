@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { PALM, PALM_ROW, PALM_TOY, palmToyLayout } from './direct/palmHarness.ts';
 import { chairToy } from './direct/chairsToy.ts';
-import { faceFaults, handTips, TIPS } from './faceStone.ts';
+import { BREATH_START, faceFaults, handTips, TIPS } from './faceStone.ts';
 import type { FacePiece } from './pieces/facePiece.ts';
 import { wholeFaults } from './pieces/wholePiece.ts';
 import { playPalm, type Way } from '../../tools/difficulty/palmHand.ts';
@@ -32,17 +32,18 @@ test('the finger bends away under him, so nobody waits on it; the tiles and the 
   }
 });
 
-test('HIS TILES ARE HIS MONEY: spent one by one the palm has him; run over, stood still on or hopped on, there is no floor left when it comes', () => {
+test('HIS TILES ARE HIS MONEY: spent one by one the palm has him; run over or hopped on, there is no floor left when it comes; stood still on, only Easy forgives', () => {
   for (const s of BOTH) {
     assert.equal(outs(s, 'spend', 'sure'), N, `${s}: a sure hand who spends them always goes out`);
     assert.equal(outs(s, 'both', 'ordinary'), N, `${s}: and an ordinary one who opens his leaf at the end`);
-    for (const w of ['run', 'stay', 'still', 'hops'] as const) assert.equal(playPalm(s, w, 'ordinary', 1).out, false, `${s}: ${w}`);
+    for (const w of ['run', 'stay', 'hops'] as const) assert.equal(playPalm(s, w, 'ordinary', 1).out, false, `${s}: ${w}`);
+    assert.equal(playPalm(s, 'still', 'ordinary', 1).out, s === 'easy', `${s}: still`);
   }
-  // Normal is a place to judge, Easy forgives
+  // (an ordinary hand that spends them is caught nearly always on both since the hand comes for whoever falls once its fingers climb: before, on Normal, half fell through fingers they saw. 12-23)
   const n = outs('normal', 'spend', 'ordinary'), e = outs('easy', 'spend', 'ordinary');
-  assert.ok(n >= N * 0.3 && n <= N * 0.75, `Normal, an ordinary hand, no leaf: ${n} of ${N}`);
+  assert.ok(n >= N * 0.85, `Normal, an ordinary hand, no leaf: ${n} of ${N}`);
   assert.ok(e >= N * 0.9, `Easy, the same: ${e} of ${N}`);
-  assert.equal(outs('normal', 'leaf', 'ordinary'), 0, 'the leaf after a run does not pay for all of it');
+  assert.equal(outs('normal', 'leaf', 'ordinary'), N, 'his leaf at the end of a run is money too: he hangs there till the fingers climb');
   // (planted: a palm that starts just under the world's foot is there for whoever runs)
   assert.equal(playPalm('normal', 'run', 'ordinary', 1, { ...PALM.normal, deep: 260 }).out, true);
 });
@@ -53,8 +54,10 @@ test('the hand is seen coming from the first tile on: its fingertips are up out 
     assert.equal(handTips(l, { phase: 'breath', up: 0 }, 0), null, 'nothing has gone yet');
     assert.equal(handTips(l, { phase: 'shut', up: 0 }, 3), null); assert.equal(handTips(l, { phase: 'back', up: 300 }, 3), null);
     const y = (up: number, reach: number) => handTips(l, { phase: up ? 'move' : 'breath', up }, reach)!;
-    assert.ok(y(0, 0.05) > T.floor + 300, 'out of the dark'); assert.ok(y(0, TIPS.rise) <= T.floor + 180, 'just in sight'); assert.ok(y(out / 2, 3) - T.floor > 90, 'half way it is still far: not yet');
-    let was = Infinity; for (let k = 1; k <= 60; k++) { const up = Math.max(0, (k - 30) / 30) * out, v = y(up, k * 0.05); assert.ok(v < was && v > T.floor, `step ${k}`); was = v; }
+    assert.ok(y(0, 0.05) > T.floor + 300, 'out of the dark'); assert.ok(y(0, TIPS.rise) <= T.floor + 180, 'just in sight'); assert.ok(y(out / 2, 3) - T.floor > 90, 'half way it is still far');
+    let was = Infinity; for (let k = 1; k <= 60; k++) { const up = Math.max(0, (k - 30) / 30) * out, v = y(up, k * 0.05); assert.ok(v <= was && v > T.floor, `step ${k}`); was = v; }
+    // (pale and still at the bottom till the hand can have him; then they climb)
+    assert.ok(y(TIPS.climbs * out, 5) > T.floor + 150 && y((TIPS.climbs + 0.2) * out, 5) < y(TIPS.climbs * out, 5) - 30);
     assert.ok(was - T.floor < 30, `${was - T.floor} px under his feet`);
     assert.equal(handTips(l, { phase: 'move', up: l.baseY - T.floor }, 5), null, 'the palm has them');
   }
@@ -90,7 +93,7 @@ test('seen before he drops: from the edge of the sill the finger, all four tiles
   }
 });
 
-test('nobody is stuck there for good: after the third miss the palm comes as soon as on Easy, and so till he is through; not before, and a miss on the bank is none', () => {
+test('two misses at the most: after the second the palm is there as its breath is out, and so till he is through; not before, and a miss on the bank is none', () => {
   // when it can catch him, after so many misses (s after his foot on the finger): each miss a stand on the finger till it goes
   const soonest = (s: Setting, misses: number) => {
     const sim = chairToy(PALM_TOY, (q) => palmToyLayout(q), s), T = PALM_ROW, face = (sim.e.pieces as unknown as FacePiece[]).find((q) => q.kind === 'face')!, l = face.rows[0], palm = sim.platforms.find((q) => q.id === l.stone)!;
@@ -104,8 +107,26 @@ test('nobody is stuck there for good: after the third miss the palm comes as soo
     }
     return NaN;
   };
-  const easy = soonest('easy', 0);
-  for (const m of [0, 1, 2]) assert.ok(Math.abs(soonest('normal', m) - soonest('normal', 0)) < 0.05, `${m} misses: as ever`);
-  for (const m of [3, 4, 6]) assert.ok(Math.abs(soonest('normal', m) - easy) < 0.1, `${m} misses: ${soonest('normal', m).toFixed(2)} s, Easy ${easy.toFixed(2)}`);
-  assert.ok(soonest('normal', 0) - easy > 0.8);
+  for (const m of [0, 1]) assert.ok(Math.abs(soonest('normal', m) - soonest('normal', 0)) < 0.05, `${m} misses: as ever`);
+  for (const m of [2, 3, 5]) assert.ok(soonest('normal', m) < BREATH_START.normal + 0.1, `${m} misses: ${soonest('normal', m).toFixed(2)} s`);
+  assert.ok(soonest('normal', 0) - BREATH_START.normal > 2);
+  // (played, the third time: whoever waits on the first tile till it goes, and whoever runs straight over all four)
+  for (const way of ['waits', 'runs'] as const) {
+    const sim = chairToy(PALM_TOY, (q) => palmToyLayout(q), 'normal'), T = PALM_ROW, face = (sim.e.pieces as unknown as FacePiece[]).find((q) => q.kind === 'face')!, l = face.rows[0], end = palmToyLayout('normal').beats[0].cracks!.at(-1)!.x1;
+    const go = () => { sim.p.hp = 5; sim.stand(T.bank - 60, T.floor - T.sill); while (sim.e.standingOnId !== l.ask) sim.frame({ right: sim.p.x < T.bank + 40 }); for (let k = 0; k < 150; k++) { sim.frame({ right: sim.p.x < (way === 'waits' ? T.bank + PALM.normal.finger + 26 : end - 24) }); if (sim.p.x < T.bank) return false; if (sim.p.grounded && sim.e.standingOnId === l.stone) return true; } return false; };
+    assert.deepEqual([go(), go(), go()], [false, false, true], way);
+  }
+});
+
+test('what is seen coming is there: whoever falls once the fingers climb is caught, wherever over the hole, however early; before that nobody is (READ-2 and ENG-W6MUD fell through fingers they saw)', () => {
+  for (const s of BOTH) for (const share of [0.1, TIPS.climbs - 0.06, TIPS.climbs + 0.01, 0.5, 0.7, 0.9]) for (const at of [0.1, 0.5, 0.9]) {
+    const sim = chairToy(PALM_TOY, (q) => palmToyLayout(q), s), T = PALM_ROW, face = (sim.e.pieces as unknown as FacePiece[]).find((q) => q.kind === 'face')!, l = face.rows[0], C = palmToyLayout(s).beats[0].cracks!, x = C[0].x0 + (C.at(-1)!.x1 - C[0].x0) * at, out = l.baseY - l.shines!.out;
+    sim.p.hp = 5; sim.stand(T.bank - 60, T.floor - T.sill); while (sim.e.standingOnId !== l.ask) sim.frame({ right: sim.p.x < T.bank + 40 }); sim.frame({}); sim.frame({});
+    // (held over the hole till then, and let go of at the floor's own height)
+    for (let k = 0; k < 400 && !(face.runs[0].phase === 'move' && face.runs[0].up >= share * out); k++) { Object.assign(sim.p, { x, y: T.floor - 60, vx: 0, vy: 0, grounded: false }); sim.frame({}); }
+    for (const q of sim.platforms) if (q.type === 'fragile') q.broken = true;
+    Object.assign(sim.p, { x, y: T.floor, vx: 0, vy: 0 });
+    let got = false; for (let k = 0; k < 90 && !got && sim.p.x > T.bank; k++) { sim.frame({}); got = sim.p.grounded && sim.e.standingOnId === l.stone; }
+    if (share > TIPS.climbs) assert.ok(got, `${s}: at ${share} of its way, over ${at} of the hole: caught`); else if (share < 0.2 && s === 'normal') assert.ok(!got, `${s} ${share}: not yet`);
+  }
 });

@@ -170,18 +170,19 @@ test('no leap is blind: beside his shaft the view sinks till where he would land
   }
 });
 
-test('his thumb still held right as the hall falls takes him to the edge of his shaft, not over it; pressed anew it does; so does a jump', () => {
-  for (const how of ['anew', 'jump'] as const) {
+test('his thumb still held right as the hall falls takes him to the edge of his shaft and keeps him there a moment; held on it takes him over; so does pressing anew, and a jump, at once', () => {
+  for (const how of ['held', 'anew', 'jump'] as const) {
     const { sim, W, H } = set('normal'), edge = DUG_ROW.x0 + 3 * BAY.w;
     sim.useRealInput();
     // (a thumb held on from the picture is not his any more, inputEngine.ts takeThumbs: this one came down while it fell)
     for (let i = 0; i < 30 && W.run; i++) sim.frame({});
     for (let i = 0; i < 200 && H.mode !== 'open'; i++) sim.frame({ right: true });
-    for (let i = 0; i < 90; i++) { sim.frame({ right: true }); assert.ok(sim.p.grounded && sim.p.x < edge, `frame ${i}: ${edge - sim.p.x}`); }
-    assert.ok(edge - sim.p.x < 30, `right at it: ${edge - sim.p.x}, ${sim.p.vx}`);
+    // (there he sees where he stands before anything can happen to him)
+    let there = 0; for (let i = 0; i < 90 && there < FALLS.lip * 30 - 4; i++) { sim.frame({ right: true }); assert.ok(sim.p.grounded && sim.p.x < edge, `frame ${i}: ${edge - sim.p.x}`); if (edge - sim.p.x < 18) there++; }
+    assert.ok(there > 15, `right at it: ${edge - sim.p.x}, ${sim.p.vx}`);
     if (how === 'anew') sim.frame({});
-    for (let i = 0; i < 40; i++) sim.frame({ right: true, jump: how === 'jump' && i < 12, press: how === 'jump' && i === 0 });
-    assert.ok(sim.p.x > edge + 30, `${how}: over it (${sim.p.x - edge})`);
+    for (let i = 0; i < (how === 'held' ? 50 : 14); i++) sim.frame({ right: true, jump: how === 'jump' && i < 12, press: how === 'jump' && i === 0 });
+    assert.ok(sim.p.x > edge + 6 || !sim.p.grounded, `${how}: over it (${sim.p.x - edge})`);
   }
 });
 

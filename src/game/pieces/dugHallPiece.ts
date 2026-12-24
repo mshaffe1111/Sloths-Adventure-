@@ -96,6 +96,8 @@ export class DugHallPiece implements StagePiece {
   private above = false;
   /** the hall is his, and the thumb that came down while it fell has not been let go of */
   private brink = false;
+  /** how long it has kept him at that edge (s) */
+  private lipped = 0;
   private get breath(): number { return this.easy ? FALLS.breath.easy : FALLS.breath.normal; }
   /** all holds still, and he with it */
   /** how far this place is from the hall and the way out of it (px): 0 in it */
@@ -187,6 +189,8 @@ export class DugHallPiece implements StagePiece {
     this.rides(host);
     this.scrapes(dt, host);
     this.fresh = Math.max(0, this.fresh - dt);
+    // (the buttons he presses never lie over the floors of his own digging: ENG-STEPFOOT's, READ-2's find 7)
+    if (p.x > h.x0 - 40 && this.away(p.x, p.y) < 40) host.clear();
     if (!f) return;
     this.falling(host.t);
     if (this.mode === 'whole') {
@@ -202,14 +206,15 @@ export class DugHallPiece implements StagePiece {
       // (it opens: out here the first shaft still goes, from its foot up, the last of it before his eyes)
       if (this.mode === 'fall') this.lookDown(host);
       if (this.t < this.long) return;
-      this.mode = 'open'; this.look = null; this.brink = true;
+      this.mode = 'open'; this.look = null; this.brink = true; this.lipped = 0;
     }
     this.lookDown(host);
     // (his thumb came down while it fell, and is down still: that takes him to the edge of his own shaft and no further. Let go of once, or off his feet by a press, it is his again)
     if (this.brink) {
       const c = firstShaft(h), edge = leftOf(h, c) - FALLS.brink;
       if (c < 0 || !host.steer || !p.grounded || Math.abs(p.y - h.y) > 4) this.brink = false;
-      else if (p.x > edge) { p.x = edge; p.vx = Math.min(0, p.vx); }
+      // (long enough to see where he stands: held on, he goes. Till he let go he stood there for good, and ENG-W6MUD did not know why, twice)
+      else if (p.x > edge) { p.x = edge; p.vx = Math.min(0, p.vx); if ((this.lipped += dt) >= FALLS.lip) this.brink = false; }
     }
     // the thin squares
     for (const [k, q] of this.thin) {
@@ -347,7 +352,8 @@ export class DugHallPiece implements StagePiece {
     for (const b of this.blocks) if (b.x < x1 && b.x + b.w > x0 && b.y < y1 && b.y + b.h > y0) ctx.fillRect(b.x, b.y - (b.y > h.y ? 1 : 0), b.w, b.h + 1);
     for (const w of this.walls) if (!w.broken && w.x < x1 && w.x + w.width > x0) this.drawShut(ctx, w);
     ctx.fillStyle = GRAY.deep;
-    ctx.fillRect(h.x0, foot, right - h.x0, 400);
+    // (deeper than any screen shows under his feet: upright a strip of sky lay under the ground)
+    ctx.fillRect(h.x0, foot, right - h.x0, 1200);
     // the edge, side by side, and the marks of his claws on it
     ctx.lineCap = 'round';
     // (a column that has still to fall looks whole)

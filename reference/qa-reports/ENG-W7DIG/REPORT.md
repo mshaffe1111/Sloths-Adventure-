@@ -8,6 +8,25 @@ A page that opens on the crossing, for Matt: `--toy dig --first cross`, in `dist
 the water. Matt's is built at 7062a1498.
 Walk to the big carving, stand still, and he is in. Thumb anywhere. The "•••" chip holds the pictures, stone or fireflies, sound, and the plays written down.
 
+## 7-6 after ENG-W6MUD's two reads (12-23, 9:45 to 10:00 PM), worst first
+1. **The friend's hole and the honest fingers have been read by nobody cold.** Both come from ENG-W6MUD's reads; they know the level now.
+2. **Left as it was:** the brown crust does not break from below (6 s of trying); the low step in a tunnel says nothing; in the slab room the way back up on the right of a fallen slab took 5 tries.
+3. **The great hand over the drop is easier than it was meant to be:** an ordinary hand that spends its tiles is caught 38 times in 40 on Normal (it was about half). Running straight over never works, standing still only on Easy.
+4. The draw check does not count the hall falling, nor the hand coming up.
+
+| ENG-W6MUD's find | now |
+|---|---|
+| The hand: 7 of 14 losses, "nothing says it is a friend" | **Beat 7, new:** a hole in the road as wide as the hand, too deep to jump out of; the hand lies open in it under a petal, glows, and lifts him out. Nothing to lose. `open-hand-upright.jpg`, `open-hand-sideways.jpg` |
+| He fell through fingers he saw | They wait pale at the bottom; once they climb, the hand comes for whoever falls (`HURRY`). After two misses on Normal it is there as its breath is out: a child, twelve plays each way, never more than two hearts. |
+| "Held right he stops at the lip" | After 0.9 s it takes him over. |
+| Under a pocket's roof "up" did nothing, 12 s | Up takes him to the end of the roof that leads up, and round it. |
+| Tiles and fingers behind PUNCH and KICK | ENG-STEPFOOT's `host.clear()` in the dug halls and on the last floor. `last-floor-buttons-sideways.jpg` |
+| A strip of sky under the ground | Gone. |
+
+**The great hand is carved stone now** (ART-W6): finger, fingertips, palm, and the fingers fold down flat before his feet are there (`hand-folds-for-him.jpg`).
+**The draw check opens every carved picture of a level by itself** and plays in it (`tools/perf/run.mjs`); one that does not open is an error, tried with a planted one.
+**The dead thumb** (a thumb that came down on a line's card was dead for as long as it was held; found here in the real app): ENG-W6MUD's cure is in, mine is out.
+
 ## 7-6 after READ-2's cold read (12-23, 8:30 to 9:10 PM), worst first
 1. **A child's finger still loses hearts on the last floor:** 4 sideways, 0 upright in the last run (2 and 3 in earlier ones). Three of the four: he waits on the first tile a moment too long and goes down with it.
    After his third miss the palm comes sooner, and he gets through. That is the floor's own rule, untouched. Nowhere else did he lose one.
@@ -248,3 +267,14 @@ Before the merge:
 Pictures: `first-stone-upright.jpg`, `first-fireflies-upright.jpg`, `first-stone-sideways.jpg`, `second-upright.jpg`, `second-sideways.jpg`,
 `crossing-upright.jpg`, `crossing-sideways.jpg`, `water-upright.jpg`, `water-sideways.jpg`, `third-upright.jpg`,
 `third-sideways.jpg`, `hall-round-it.jpg`, the six `fall-*.jpg`, `answers.jpg`.
+
+## The landing in 7-3's second carving (DIRECT-61's ask, 10:13 PM ET)
+
+`CROSS_WATER.landing = { y: 4, x0: 0, x1: 3 }`: the last bank is ground on its left four squares only; beside it open water, a hop into it is a splash and a chip and he is back on the last ground he stood on. Easy has it too. 7-6 has no crossing in it.
+
+- **What is not known:** nobody has played it by finger in the real app yet; these are practice hands on the real rule, and a picture of the crossing alone at a phone's upright size.
+- 60 runs each, quickest / middle / longest seconds, chips a run. Normal: sure hand 28 / 43 / 52, 0.20; ordinary 36 / 45 / 76, 1.17; child 44 / 60 / 86, 2.80. Easy: 34 / 54 / 79, 0.32; 44 / 55 / 95, 1.22; child 45 / 64 / 98, 1.92. All 360 finish.
+- With the whole bank as it was (same hands): sure 25 / 31 / 64, ordinary 27 / 44 / 67, child 43 / 54 / 83. So it costs a sure hand 12 s in the middle, a child 6 s, and hardly a chip.
+- The hand as it was (to the chair's column along the bank, then up) finishes 0 of 360 with the landing: the rows have to be read now.
+- The edge: thick, unseamed, the bank's own colour, a dark line both sides of it and still water after; the slabs above have seams and a dark front. It reads as ground that ends.
+- CHECKED: pictureCross 18 of 18, with the water beside the landing taken out of the rule one test falls; types, generality.
