@@ -1,0 +1,36 @@
+7-1 on dd6dc7611, 12-24: the check's own four spots, then four in front of the arcades (PERF_SPOT_AT=13480:1176,14255:1326,12700:1780,14000:1780)
+draw check: 7-1 at q0, upright and sideways, 4 spots each
+[port 21:51:42] 7-1 port 79s 4 spots, 33 counted frames, 96 sites 
+[land 21:51:45] 7-1 land 79s 4 spots, 32 counted frames, 74 sites 
+
+✓ 7-1 port
+  note shrunkOver2_5x 7.00 at spot 2 (x 12480) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 1.24/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 1.03/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/litWordArt.ts:59 (drawLitWord) 0.24/frame  | if (k < 1) ctx.drawImage(m.dark, x - w / 2, y - h / 2, w, h);
+✓ 7-1 land
+  note shrunkOver2_5x 10.50 at spot 0 (x 880) (reported; fails over 32)
+      src/game/sheetBake.ts:126 (drawSheet) 2.78/frame  | ctx.drawImage(b.cv, sx * r + ex, sy * r + ey, bw - 2 * ex, bh - 2 * ey, dx + ex * kx, dy +
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 1.50/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 1.25/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/stageArt.ts:355 (drawGateArt) 0.25/frame  | if (c) ctx.drawImage(c, -f.ax * k, ground + (foot.sinks ?? 4) - foot.y * k, f.w * k, foot.
+      src/game/litWordArt.ts:59 (drawLitWord) 0.25/frame  | if (k < 1) ctx.drawImage(m.dark, x - w / 2, y - h / 2, w, h);
+
+played 2 of 2 asked (scenario x orientation)
+
+PASS (127 s; raw results in /tmp/drawcheck-Phlu4c)
+
+draw check: 7-1 at q0, upright and sideways, 4 spots each
+[port 21:54:18] 7-1 port 69s 4 spots, 32 counted frames, 63 sites 
+[land 21:54:19] 7-1 land 69s 4 spots, 33 counted frames, 68 sites 
+
+✓ 7-1 port
+✓ 7-1 land
+  note shrunkOver2_5x 9.00 at spot 3 (x 14000) (reported; fails over 32)
+      src/game/sheetBake.ts:126 (drawSheet) 2.61/frame  | ctx.drawImage(b.cv, sx * r + ex, sy * r + ey, bw - 2 * ex, bh - 2 * ey, dx + ex * kx, dy +
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 1.76/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 1.45/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+
+played 2 of 2 asked (scenario x orientation)
+
+PASS (126 s; raw results in /tmp/drawcheck-vCNuJ6)
