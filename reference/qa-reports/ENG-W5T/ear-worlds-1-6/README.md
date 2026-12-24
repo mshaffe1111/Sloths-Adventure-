@@ -41,3 +41,15 @@ His words: "the sound is too loud, especially the sound effects". The answer to 
 1. **It is the same sound he shipped.** The recordings (`takes.mp3`), every recording's level (`sfxRecLevels.ts`), the volume curve and its starting points (`volumeCurve.ts`) and the mixer (`core.ts`) are byte for byte those of 0.9.7 (`d8d6a973`). In `sfxRec.ts` the mix levels are unchanged too; what was added since is the knock and the playing speed.
 2. **No effect is louder than the music's loudest moment** at the output. The eagle's cry reaches it.
 3. **What this does NOT prove.** The engineer's note of 11-12 aimed at effects "about 5 dB under" the music's loudest. Taken one by one, 12 of the 26 stand nearer than that: the eagle, checkpoint, extra life, back, found treasure, super heart, his hurt, both pause sounds, heart, friend freed and leaf. They did in 0.9.7 as well. The music here was 7-2's; in a level with softer music (1-1's is about 2 dB softer) the eagle, the checkpoint and the extra life would come out a little over it. Whether any is too loud is for Matt's ears.
+
+## Measured in 1-1 too, against its own music (12-24, the lead's ask)
+
+1-1's music alone reaches -8.7 at its loudest (eight takes of 5 s). Alone, three takes of three plays each, loudest of all:
+
+| effect | as it ships | with the 3 dB commit |
+|---|---|---|
+| the eagle's cry | 1.2 over | 0.1 over at most, 0.5 under in two takes of three |
+| checkpoint | 0.5 over | 2.2 under |
+| extra life | 0.1 over | 2.4 under |
+
+The lead's ruling, 1:28 PM: it ships as it is, the sound Matt had after 11-11, and he hears it before he merges. The commit that takes 3 dB off these three lies ready on t-eng-w5t and is undone by the commit after it, so nobody who merges the branch gets it by accident. If Matt asks: cherry-pick `1927843810f088d1db9f8babbdfdce8bf1410fb2`.
