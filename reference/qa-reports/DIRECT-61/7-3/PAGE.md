@@ -92,7 +92,9 @@ The bots know at once which chair is next. An ordinary PERSON will pay more than
 
 **Open**
 - 3 of 28 of the clumsiest are lifted on Normal.
-- In the real app the hearts and the goal sign lie over the open carving's row of chairs, and Pokey's line lies over the open carving (stills/real-app-*). The carving's owner.
+- CURED (ENG-W7DIG c0b5d03d2, 9:10 PM): nothing lies over an open carving any more, and Pokey's line waits till he is out (stills/open-carving-*). Under the picture it cannot stand: that is his thumb's place.
 - In gray one can't see that it is water. The goal card says "reach the shrine" till the level has its row in stagePlan.
 - "Who did I sit down next?" waits on a moment the chairs do not give yet. The giants' shins are not built.
-- NOT RUN: the lock, draw cost, frame time, the lines check, the whole suite.
+- **PASSED IN GRAY by the lead, 9:03 PM,** played whole both ways up on 5808d161c: 2:34 upright with one heart lost at the second chair over the water, 2:45 sideways with two wrong answers and none. READ-1 reads it cold next.
+- drawcheck 7-53 PASS both ways up (four spots each; whether a carving was open at one is not known). Lines: both whole in 8 of 8 (tools/inspect/crownsLines.ts).
+- NOT RUN: frame time, the whole suite. The lock is running.

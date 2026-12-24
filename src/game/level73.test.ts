@@ -62,3 +62,16 @@ test('back at the flag everybody sits again, and his order is kept', () => {
   for (let i = 0; i < 30; i++) r.frame({});
   assert.ok(w.walls[1].seats.every((q) => !q.broken)); assert.deepEqual(w.walls[1].run.order, FIVE[2]);
 });
+
+test('nothing lies over the open carving: the page hides the hearts and the goal, and a card waits, from the moment it opens till he is out of it (ENG-W7DIG c0b5d03d2)', () => {
+  const root = document.documentElement as unknown as { dataset?: Record<string, string> }, had = root.dataset; root.dataset ??= {};
+  try {
+    const r = chairToy(CROWNS_TOY, (s) => layout73(s), 'normal'), e = r.e as unknown as { guideView(o: object): { storyPanel?: boolean }; pieces: Array<{ kind: string }> }, pic = e.pieces.find((q) => q.kind === 'picture') as unknown as { run: unknown };
+    const told = () => [root.dataset!.pictureOpen === '1', !!e.guideView({}).storyPanel];
+    r.stand(820, MARKS_73.normal.court); assert.deepEqual(told(), [false, false]);
+    for (let f = 0; f < 200 && !pic.run; f++) r.frame({});
+    assert.ok(pic.run); assert.deepEqual(told(), [true, true]);
+    for (let f = 0; f < 200 && pic.run; f++) r.frame(f < 40 ? {} : { down: true });
+    assert.ok(!pic.run, 'he is out'); assert.deepEqual(told(), [false, false]);
+  } finally { if (had) root.dataset = had; else delete root.dataset; }
+});
