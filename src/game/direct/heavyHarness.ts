@@ -52,5 +52,5 @@ export function heavyLayout(_s: Setting, from = 0): DirectLayout {
     x = laid.x1; up = r.out - (r.arms?.down ?? 0);
   });
   beats.push({ name: 'the way out', x0: x, x1: x + 460, floors: [{ x0: x, x1: x + 460, y: F - up, style: 'moss_stone' }] });
-  return { width: x + 460, height: 1400, spawn, exit: { x: x + 260, floor: F - up }, gray: true, beats };
+  return { width: x + 460, height: 1800, spawn, exit: { x: x + 260, floor: F - up }, gray: true, beats };
 }
