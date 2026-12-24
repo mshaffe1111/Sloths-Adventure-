@@ -83,7 +83,7 @@ Stills: `reference/qa-reports/ENG-W5F/w85/sky/sky-upright.jpg`, `sky-sideways.jp
 **Drawn by code, and it should stay so:** the faces, the scribbles out of the bud, the beam over the first two buds.
 
 ## Work, and what I am not sure of
-- **New engine pieces:** one moth who goes from gap to gap (small); holding on over ground (middle: it changes the end of every gap); the see-saw (middle; I have not looked whether a tipping floor exists already); the quiet place (small).
+- **New engine pieces:** one moth who goes from gap to gap (small); holding on over ground (middle: it changes the end of every gap); the see-saw (middle to large: no tipping floor is built today; old 1-6 had see-saws, and they went with its hand-built rooms); the quiet place (small).
 - **Three levels in the air** (8-3, 8-5, 8-6): with ideas 1 and 2 a third of this one is played on foot. I think that helps all three.
 - **The quiet place comes right after the ride:** two rests in a row, about 0:17 with little for the thumb. If it drags, she looks round while he walks.
 - **Easy:** in the toy she bends to him from the first try in every gap; nothing else is different.
