@@ -104,3 +104,5 @@ Pictures: `painted-sideways.webp`, `painted-upright.webp`. ART-W6's heads, every
 
 **By real touch on the built page:** Normal and Easy, the hard place upright, the ride sideways by a player who always leans AWAY from the sleeper: all down.
 **One thing that finding shows:** he who forgets his friend is QUICKER: 42 s against 55 for the ride. Each bump costs two breaths, fetching costs 5 s once. If that bothers: after the first meeting a bump could cost one second instead of two. Not done; the lead's to say.
+
+Lock 3264 of 3264 and draw check PASS (7-41, 7-42, 7-94, 7-95, both ways up) on d77d36dc9, CHECKED 8:28 PM.
