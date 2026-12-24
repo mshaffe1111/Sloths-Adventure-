@@ -26,3 +26,14 @@ Matt picked the nine old games; four writers pitched all nine, alone; "I will le
 - **Not taken, though good:** the tower of animals (8-1, P4), the leaf Dot sits on (8-5, P3: it would feel like a fault), snores that push (8-8, P4: it would fight the better rule), paying for buds (8-4, P1), glowing when you wait (8-9, P3), the wind (8-9, P4). Moths he gave a light to and who come back for him (8-4, P2) is what we take if "the flowers he left" is no fun.
 - **8-3, 8-5 and 8-6 are all in the air.** If two feel alike in gray, 8-3 changes.
 - **How hard,** tries lost child / grown-up, aims: 4/1 · 5/2 · 6/2 · 6/2 · 8/3 · 5/2 · 7/3 · 7/3 · 9/4 · 8-10 under 8-9.
+
+## CHANGED AT 4:10 PM, after SCOUT-W6's hard read (138dd1827, w8-hard-read.md). These win over the table above
+- **8-1: "Up or on?"** The higher the bough, the longer it keeps the sun, as in a real sunset: at every fork he chooses, on along the low bough or up to the one that stays gold. That is the reason to think, not only to follow. **The end is quieter:** the light goes out, the leaves he ran under fall shut one after another, a small shadow slips away, one feather comes down. Nobody says who it was. The Monarch's page says it in 8-10: "She held the light for him. He thought it was the sun." So Dot's first real ending is 8-7.
+- **8-2: few doors, each one worth it.** The end is not a sneeze (7-2 has the nose): the last ledge in the beetle's dream is **his own eyelid. He pulls himself up on it, and it opens.** Awake.
+- **8-3: his turn to throw is a game too:** the catchers' eyes open and shut, he throws the babies to the open ones.
+- **8-4: two flowers in sight, one is enough,** always; and in each stretch one that nobody can take, so no way home is ever black.
+- **8-5: the first gap is wider than any double jump,** and the bud he knocks the moth on to throws it back up to him: that is how one moth lasts four hops.
+- **8-6: landings show as shadows on the mist below,** so no swoop starts blind upright. The big shadow follows HIS place, half a second ahead, not a clock.
+- **8-7: he is never furniture.** Three from one side, four from the other; the second bunch is walking while he still holds the first. A bridge is under 3 s because they trot.
+- **8-8: the first bump only opens one eye, the second wakes;** the middle of a bough is always free to bump. One bad bump never undoes a good minute.
+- **8-9: ONE LAW: whoever speaks, everybody comes, little ones and moths alike.** Every word is a bubble that flies there, so nothing is only a sound. He calls, and is gone from there before the moth is. Three little ones stay (the card promised a few); the smallest is the one with the night light.
