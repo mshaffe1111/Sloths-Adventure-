@@ -46,3 +46,30 @@ The toy's first choice, "The whole tree": the foot, the light sleepers, the crow
 **Found unasked:** the nest stirs by itself when he comes near, till he has shoved it once, and her eyes go with it. He shoves it by passing through the gap, so nobody can miss doing it once. Whether a child sees what it does to her, only a child can say.
 **Also in, by the lead:** the snore hangs under the bough (under.png). The last one out, among light sleepers, is curious: he stands under her bough where nobody snores and she comes over him. The longest wait for the last one 47 s before, 23 now.
 **Not yet:** the crown by real touches; all beds with room breathing beside one who lies; Dot on the rim; the fern at the foot; the draw cost.
+
+## 12-24, 5:47 PM: the middle tree has its new thing: two friends (0a3a946b1744a31138beaaf9d3bc225310708dcb)
+
+**Not proved, first**
+- No person has played it. Times below are from hands I wrote, and from those hands by real touches on the page.
+- The order was about 30 s more. A steady hand needs 16 to 19 s more, one 0.2 s late 12 to 19 s more. A person who has to find out about the harpy will lose more than that; how much, only a person can say.
+- One of five real-touch games took 289 s (sideways, late thumbs, the tree's hunters woken again five times). The other four 156 to 195 s.
+- Draw cost with the caps is not measured. A real phone neither.
+
+**The one idea** (friends.jpg, friends-bed.jpg). Two wear the same nightcap: they are friends. One goes over, and the other comes to look, yawns, and lies down by her. They share one bed.
+1. Shown safely: the first two out are friends, both easy, nobody asleep yet, nobody else about. One bump, and both lie.
+2. Needed: later a tayra comes with the harpy who has wings. A bump only sends the harpy up. Her friend goes over, and the harpy flies to her from anywhere on the tree, yawns, lies down. He has to wait for the yawn; who rolls the friend off at once has the harpy alone, till she sits down tired (about 10 s lost).
+3. So the crown's harpy is known before the crown, where the nest does what her friend did here.
+
+Eight hunters in seven beds and one for him. In at any door, the second friend comes out in the first one's bed, so a bed for him is always left. Woken, both are up.
+
+**The small first tree** had no end for very late thumbs: its last one went over up to 15 times and got up again; one game took 423 s, 251 of them there. Over four times she now goes home of herself.
+
+| whole level, 24 starts each, Normal / Easy | middle | longest |
+|---|---|---|
+| steady | 103 / 93 s | 115 / 120 s |
+| thumbs 0.2 s late | 138 / 138 s | 190 / 167 s |
+| thumbs 0.3 s late (a warning only; 48 starts) | 186 and 177 / 167 and 169 s | 269 / 233 s |
+
+Every one of these 192 games ended. Before the friends (e801bd099, same hands): steady 87 / 74 s, 0.2 s late 119 / 126 s.
+Real touches, whole level: upright 195 and 164 s, sideways 169 and 289 s, upright Easy 156 s; all in bed each time.
+Tests: 40 of 40 (5 new). Three older ones named a hunter by its place in the list; they now name the same hunter in the new list, and check what they checked.
