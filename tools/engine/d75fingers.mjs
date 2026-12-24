@@ -45,6 +45,8 @@ for (const style of arg('style', 'screen,pad,default').split(',')) for (const [n
   // (a slower phone, so many times; and from here on only, his friends left behind)
   if (arg('slow', '')) await cdp.send('Emulation.setCPUThrottlingRate', { rate: Number(arg('slow', '1')) });
   if (arg('from', '')) await page.evaluate((x) => { const e = window.__toy?.engine() ?? window.__engine(), p = e.player; p.x = x; p.y = 1000; p.vx = p.vy = 0; }, Number(arg('from', '0')));
+  // (--end: only the last steps: he stands before the third door, his three friends awake behind him, the first two doors behind them all)
+  if (process.argv.includes('--end')) await page.evaluate(async (s) => { const { MARKS_75 } = await import('/src/game/direct/hall75Harness.ts'), e = window.__toy?.engine() ?? window.__engine(), k = e.pieces.find((q) => q.kind === 'sentry'), P = MARKS_75[s].doors[2].plate; let n = 0; Object.assign(e.player, { x: P.x0 - 60, y: 1000, vx: 0, vy: 0 }); for (const h of k.halls.slice(0, 2)) h.staysOpen(); for (const m of k.men.men) if (m.row.comes) Object.assign(m, { phase: 'awake', eyes: 1, moss: 0, dust: 0, face: 1, y: 1000, x: P.x0 - 130 - 34 * n++, way: undefined, pit: undefined }); }, set);
   const said = []; let end = null; const over = new Promise((r) => { end = r; });
   await page.exposeFunction('__thumb', (what, d) => { if (what === 'end') end(d); else if (what === 'say') said.push(d); else void thumbs[what]?.(d); });
   const t0 = Date.now();
