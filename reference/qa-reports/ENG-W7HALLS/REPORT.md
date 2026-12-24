@@ -1,3 +1,17 @@
+# 7:25 PM: 7-59 on World 7's base, with the real sentries, played in the REAL app
+
+World 7's base fa69c7ebd6b185ace4f37e10b05a85b6a5e6e0cd + `w7halls-next-on-fa69c7ebd6.bundle` = **c05e004b91f60ba006e559b140f7d46e0f459b7a** (`git fetch <bundle> w7halls-next`). NOT the hash to play: READ-1's five cures come first.
+- **The level is a file of its own,** `src/game/direct/level79.ts`, played as 7-59 (`?fixture=golem-hall` in the app; first on the toy page). Not in the registry.
+- **The real sentries,** 75 px, in the halls and on the brow: walk, look down, moss, the flower, the copied hop (the shadow stays on the floor).
+- **Petals:** two a ride, small and flat on the floor; the one a hop high is a bigger flower in its own light. Never more than six to see (a test holds it).
+- **Thumb off, by real touches, whole level (about 140 s):** 47.9 s upright, 52.4 s sideways, never over 1.9 s at once. **A hand that never goes for a petal: 84.0 / 84.2 s of 140, 3.8 s at the longest** (measured with three a ride; that hand takes none).
+- **What only the real app showed, and it is mended** (`app-upright.jpg`, `app-sideways.jpg`, by `app79.mjs`, arrow keys): "Reach the shrine to finish the stage." lay over his face as his eyes opened (a level that ends by itself lays no shrine now); sideways the goal sign
+  covered GOOD. (the HUD steps aside for the ending, as for Meeca's); the bar at the top never moved (hall by hall now); the petals counted for nothing (they count now).
+- **OPEN, a word:** the card before the level still says "This stage: reach the shrine". There is none. SCOUT-W7's or the lead's to say.
+- CHECKED: 47 tests, types, generality; lock at d076d60c47fe3b3dcd1e56375d37dc7d89ba162d against the base: 816 of 816 builds the same (after it only the HUD's step aside). NOT RUN: the whole test set, drawcheck, paintcheck, clipcheck. No person's thumb.
+
+---
+
 # 7-9 in gray on the engine, from the first step to the open eyes (DIRECT-59, 12-23)
 
 **6:29 PM: the whole level plays.** Seven halls (1, 2, 3, 4, 6, 7, 8), each through its door into the next, and the brow; it ends by itself. By real touches in Chromium, both ways up: **139 s**, 6 petals, no page error,
