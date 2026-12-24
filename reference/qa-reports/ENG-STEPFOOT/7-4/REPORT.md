@@ -65,3 +65,9 @@ The lead's and SCOUT-W7's wishes. Picture: `last-look.jpg`, in DIRECT-58's own l
 - **The two petals bloom on the vine.** Over the palms he missed the first from half of the palm and the second from either end, and then for good. On the vine he always passes them: tried from 32 starts.
 
 37 tests green before the petals (friends, 7-4's level, heads), 26 after them (friends, level). Draw check and lock NOT RUN on it.
+
+## Painted (7320ec7a3e16759f01838ff9f846b78b05c49e52, on t-direct-58's 7600ca10d; 8:31 PM)
+ART-W6's carved friends and green vine, ENG-W6BASKET's painted heads (d77d36dc9), one picture for all. Picture: `painted.jpg`; the level's floors are still gray.
+- The round one's arm round its friend's shoulders, asleep: kept, in ART-W6's parts.
+- If the picture does not come: plain shapes, palms and vine; he can still climb out (looked at with the picture blocked).
+**Checked:** level, heads, friends and art tests green on it. On 7b722a7ee, before the last join: played whole by two scripted hands, Normal and Easy, out both times; draw limits 3 of 4, 7-54 sideways fails by the same one gradient in the hall before the slide. **Not checked:** frame time on a phone; the lock.
