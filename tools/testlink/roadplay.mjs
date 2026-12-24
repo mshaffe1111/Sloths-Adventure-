@@ -1,7 +1,7 @@
 /**
  * 7-1's PAGE, PLAYED BY TWO THUMBS on the built page in real time, both ways up (DIRECT-64; after ENG-W7DIG's digplay.mjs): only touches on the glass, through the game's own
  * touch layer: the left thumb steers, the right one flicks up for a jump. The thumbs move inside the page (a hand on a slow wire was late for every second hop). It says whether each start gets to the door, how long it took, any page error, and leaves stills.
- *   python3 tools/testlink/build.py --toy road && node tools/testlink/roadplay.mjs <out dir> [--from foot,J,eight,K,room,last] [--setting normal|easy] [--forgets]
+ *   python3 tools/testlink/build.py --toy road && node tools/testlink/roadplay.mjs <out dir> [--from foot,J,eight,K,room,last] [--setting normal|easy] [--input touch|pad|keys] [--forgets]
  */
 import fs from 'node:fs';
 import http from 'node:http';
@@ -10,7 +10,7 @@ import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const arg = (k, d) => { const i = process.argv.indexOf(`--${k}`); return i > 0 ? process.argv[i + 1] : d; };
-const dist = path.join(path.dirname(fileURLToPath(import.meta.url)), 'dist-toy-road'), out = process.argv[2], from = arg('from', 'foot,J,eight,K,room,last').split(','), setting = arg('setting', 'normal'), forgets = process.argv.includes('--forgets');
+const dist = path.join(path.dirname(fileURLToPath(import.meta.url)), 'dist-toy-road'), out = process.argv[2], from = arg('from', 'foot,J,eight,K,room,last').split(','), setting = arg('setting', 'normal'), input = arg('input', 'touch'), forgets = process.argv.includes('--forgets');
 fs.mkdirSync(out, { recursive: true });
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2', '.mp3': 'audio/mpeg' };
 const srv = http.createServer((q, r) => { const f = path.join(dist, decodeURIComponent(q.url.split('?')[0]).replace(/^\/$/, '/index.html')); if (!f.startsWith(dist) || !fs.existsSync(f)) { r.writeHead(404); r.end(); return; } r.writeHead(200, { 'content-type': TYPES[path.extname(f)] ?? 'application/octet-stream' }); fs.createReadStream(f).pipe(r); });
@@ -19,13 +19,15 @@ const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader', '-
 let bad = 0;
 const LOG = process.argv.includes('--log');
 /** the two thumbs, in the page: each frame they look and move */
-function thumbs() {
+function thumbs(input) {
   const W = innerWidth, H = innerHeight, L = { id: 11, x: W * 0.25, y: H * 0.8, dir: 0, el: null }, R = { id: 12, x: W * 0.75, y: H * 0.8, el: null };
   const touch = (f) => new Touch({ identifier: f.id, target: f.el, clientX: f.x, clientY: f.y, radiusX: 8, radiusY: 8 }), send = (type, f) => { const all = [L, R].filter((q) => q.el && (type !== 'touchend' || q !== f)).map(touch); f.el.dispatchEvent(new TouchEvent(type, { bubbles: true, cancelable: true, touches: all, targetTouches: all, changedTouches: [touch(f)] })); };
   const down = (f) => { f.el = document.elementFromPoint(f.x, f.y); send('touchstart', f); }, end = (f) => { if (f.el) { send('touchend', f); f.el = null; } };
   const frame = () => new Promise((r) => requestAnimationFrame(r)), e = () => window.__toy.engine(), p = () => e().player, floors = () => e().platforms.filter((q) => !q.broken);
+  const key = (type, code) => window.dispatchEvent(new KeyboardEvent(type, { code, key: code, bubbles: true, cancelable: true })), KEYS = { '-1': 'ArrowLeft', 1: 'ArrowRight' };
   const lean = (dir) => {
     if (dir === L.dir) return;
+    if (input === 'keys') { if (L.dir) key('keyup', KEYS[L.dir]); L.dir = dir; if (dir) key('keydown', KEYS[dir]); return; }
     if (!dir) { L.dir = 0; end(L); L.x = W * 0.25; return; }
     if (L.el && (L.x < 60 || L.x > W * 0.42)) { end(L); L.x = W * 0.25; }
     if (!L.el) down(L);
@@ -33,8 +35,14 @@ function thumbs() {
     const by = L.dir ? 26 : 14;
     L.dir = dir; for (let i = 0; i < 3; i++) { L.x += dir * by; send('touchmove', L); }
   };
-  const lift = () => end(R);
-  const flick = async () => { lift(); R.y = H * 0.8; down(R); for (let i = 0; i < 2; i++) { await frame(); R.y -= 36; send('touchmove', R); } };
+  let up = false;
+  const lift = () => { if (input === 'keys') { if (up) key('keyup', 'ArrowUp'); up = false; } else end(R); };
+  const flick = async () => {
+    lift();
+    if (input === 'keys') { await frame(); up = true; key('keydown', 'ArrowUp'); return; }
+    // (the drawn pad: a press on its Jump, no flick)
+    if (input === 'pad') { const b = document.querySelector('[aria-label="Jump"]').getBoundingClientRect(); await frame(); R.x = b.left + b.width / 2; R.y = b.top + b.height / 2; down(R); return; }
+    R.y = H * 0.8; down(R); for (let i = 0; i < 2; i++) { await frame(); R.y -= 36; send('touchmove', R); } };
   /** he does this every frame till it says so (true, or a word), for s seconds of the game */
   const till = async (s, fn) => { const t0 = e().gameTime, w0 = performance.now(); while (e().gameTime - t0 < s && performance.now() - w0 < s * 4000) { const k = await fn(p()); if (k) return k; await frame(); } lift(); lean(0); return false; };
   const wait = (s) => till(s, () => false);
@@ -67,6 +75,7 @@ function thumbs() {
 }
 const play = async (name, width, height, start) => {
   const ctx = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1, isMobile: true, hasTouch: true }), page = await ctx.newPage(), errors = [], tag = `${start}-${name}`;
+  if (input === 'pad') await ctx.addInitScript(() => localStorage.setItem('sloth_ctl_style', 'pad'));
   page.on('pageerror', (e) => errors.push(e.message.slice(0, 200)));
   page.on('console', (m) => { if (m.type() === 'error' && !/404/.test(m.text())) errors.push(m.text().slice(0, 200)); });
   const shot = (n) => page.screenshot({ path: path.join(out, `${tag}-${n}.jpg`), type: 'jpeg', quality: 84 }), wait = (ms) => page.waitForTimeout(ms);
@@ -94,7 +103,7 @@ const play = async (name, width, height, start) => {
   try {
     await page.goto(`http://127.0.0.1:${srv.address().port}/`);
     await page.waitForFunction(() => window.__toy?.engine?.()?.player?.grounded, null, { timeout: 60000 });
-    await page.evaluate(thumbs);
+    await page.evaluate(thumbs, input);
     await page.tap('.ft-chip'); await wait(200); if (start === from[0]) await shot('0-switch');
     // (the choice is made on the switch, with a finger)
     const row = { foot: 'From the start', J: 'J: off the wall', eight: '8: seven ledges', K: 'K: step back', room: '9: the hard room', last: 'The last gate' };
