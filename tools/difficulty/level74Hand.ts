@@ -14,7 +14,7 @@ import type { TwoBodiesPiece } from '../../src/game/pieces/twoBodiesPiece.ts';
 import { KINDS, SLIDE } from '../../src/game/w7Slide.ts';
 
 type Eng = { pieces: Array<{ kind: string }>; exitOn: boolean; statHeartsLost: number };
-export const open74 = (set: Setting, whole = false): RealPlay => chairToy(LEVEL_74, (q) => level74Layout(q, !whole), set);
+export const open74 = (set: Setting, whole = false): RealPlay => { const r = chairToy(LEVEL_74, (q) => level74Layout(q, !whole), set); r.safe = false; return r; };
 export const headOf = (r: RealPlay): HeadPiece => (r.e as unknown as Eng).pieces.find((q) => q.kind === 'head') as unknown as HeadPiece;
 
 /** what a hand looks at: the headless play, or the running game on the page (tools/testlink/level74play.mjs) */
@@ -135,12 +135,12 @@ export function hand74(r: Seen74, set: Setting, who: Who74, seed = 1): { pad(): 
   return { pad };
 }
 
-export interface Ride74 { /** out by the door */ out: boolean; /** s of the whole run; when the first head came to each floor; when each landing opened */ s: number; floors: number[]; opens: number[]; lost: number; /** how often */ did: Record<string, number>; at: string }
+export interface Ride74 { /** out by the door */ out: boolean; /** s of the whole run; when he first rode on each floor; when each landing opened */ s: number; floors: number[]; opens: number[]; lost: number; /** how often */ did: Record<string, number>; at: string }
 /** the whole of it, or from the first head on, till he is out along the edge */
 export function ride74(set: Setting, who: Who74, whole = false, seed = 1, cap = 420): Ride74 {
   const r = open74(set, whole), k = headOf(r), h = hand74(r, set, who, seed), e = r.e as unknown as Eng, floors: number[] = [], did: Record<string, number> = {};
   let n = 0;
-  for (; n < cap * 30 && !e.exitOn; n++) { r.frame(h.pad()); if (k.log.length) for (const far = Math.max(...k.pair.balls.map((b) => b.k)); floors.length <= far; ) floors.push(n / 30); }
+  for (; n < cap * 30 && !e.exitOn; n++) { r.frame(h.pad()); if (k.log.length) for (const far = k.ball.k; floors.length <= far; ) floors.push(n / 30); }
   for (const q of k.log) did[q.what] = (did[q.what] ?? 0) + 1;
   return { out: e.exitOn, s: n / 30, floors, opens: k.log.filter((q) => q.what === 'opens').map((q) => q.t), lost: e.statHeartsLost, did, at: `${r.p.x.toFixed(0)}, ${r.p.y.toFixed(0)}, ${k.on}, heads ${k.pair.balls.map((b) => `${b.k + 1}${b.asleep ? ' asleep' : b.bed ? ' in bed' : ''}`).join(' and ')}` };
 }

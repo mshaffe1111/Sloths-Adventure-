@@ -32,13 +32,13 @@ export interface Storey74 { way?: 1 | -1; bar?: number; roll?: number; land?: { 
  * The rule (DIRECT-52): no floor without a question: a bar on it, or the next one goes the other way; no bar before the eighth, away from everything new.
  * 4 THE MEETING: the second one sleeps on his way, in the picture from floor 2 on; after the bump both go right, so on 5 and 6 (which ask nothing else) the empty one runs on ahead of him, below, where he sees it, and
  * on 7 the wall is before it. From 8 to 12 each turns against the one before: it snores at the closed end, and he has to lean toward the snoring. (SCOUT-W7 has the meeting on 7; the lead, 7:28
- * PM: the second must be seen early.) 13 THE LANDING, no clock. 14 to 17 quick, a bar on each, 15 and 17 against the one before. 18 THE HARD PLACE (ENG-W6BASKET's numbers).
+ * PM: the second must be seen early.) 13 THE LANDING, no clock. 14 to 17 quick, a bar on each, 15 against the one before; 17 goes on as 16 does, so both come to 18 on the move (turned, it put the empty one to sleep right before the hard place). 18 THE HARD PLACE (ENG-W6BASKET's numbers).
  */
 export const STOREYS_74: readonly Storey74[] = [
   { way: 1 }, { way: -1 }, { way: 1 },
   { way: 1 }, { way: 1 }, { way: 1 }, { way: -1 }, { way: 1, bar: 160 }, { way: -1 }, { way: 1 }, { way: -1, bar: 170 }, { way: 1, bar: 150 },
   { land: { round: -250, cornered: 250, rest: 0 } },
-  { way: 1, bar: 170, roll: 190 }, { way: -1, bar: 160 }, { way: -1, bar: 180 }, { way: 1, bar: 150 },
+  { way: 1, bar: 170, roll: 190 }, { way: -1, bar: 160 }, { way: -1, bar: 180 }, { way: -1, bar: 150 },
   { land: { round: -420, cornered: 140, rest: -210, eyes: true } },
 ];
 /** the second head sleeps on this floor (0 is the first), so far along its open way (px) */

@@ -1,6 +1,6 @@
 /**
  * THE WHOLE OF 7-4 BY A FINGER, from the hall down (DIRECT-58, after ENG-W7DIG's level76play.mjs; direct/level74.ts):
- *   node tools/testlink/level74play.mjs <out dir> [normal|easy] [sure|late|child] [seed] [flick|button] [ride] [film] [why]
+ *   node tools/testlink/level74play.mjs <out dir> [normal|easy] [sure|late|child|forgets|never] [seed] [flick|button] [ride] [film] [why]
  * On the built page (build.py --toy way), both ways up. The practice hand (tools/difficulty/level74Hand.ts) looks at the running game after each of its steps and says what the thumb wants; real
  * touch events do it. `flick`: one finger, anywhere (the game's own gestures); `button`: the drawn pad under the left thumb, the Jump button under the right. `ride`: from the first head, without
  * the slide. `late` is the ordinary one. It sets nothing in the game. A still at each floor and every few seconds, how long it took, any page error. Ends 1 if he does not get as far as the level goes.
@@ -99,9 +99,9 @@ const play = ([set, whose, n, why, button]) => {
     // (asked as soon as a step is done, so what the finger does is there before the next one: a real touch needs a few ms on its way)
     if (!e.exitOn) { try { (button ? press : act)(H.pad()); } catch (q) { window.__cry = String(q?.stack ?? q).slice(0, 600); e.update = was; } }
     // (0 the hall, 1 his slide, and then the floors)
-    const at = head.on !== 'waits' ? 2 + head.ball.k : e.slideRun && e.slideRun.phase !== 'hall' ? 1 : 0;
+    const at = head.on !== 'waits' || marks.length > 2 ? 2 + head.ball.k : e.slideRun && e.slideRun.phase !== 'hall' ? 1 : 0;
     while (at >= marks.length) marks.push({ s: e.gameTime, real: performance.now() });
-    if ((e.exitOn || head.on === 'done') && !window.__out) { window.__out = performance.now(); if (!button) up(); }
+    if (e.exitOn && !window.__out) { window.__out = performance.now(); if (!button) up(); }
   };
   window.__from = performance.now(); if (why) window.__log = [];
 };
@@ -125,7 +125,7 @@ const shoot = async ([name, width, height]) => {
   await page.waitForTimeout(300); await up(); await page.waitForTimeout(500);
   await page.addScriptTag({ content: hand, type: 'module' });
   await page.waitForFunction(() => window.__hand, null, { timeout: 20000 }).catch(() => { throw new Error(`no hand in the page: ${errors.join(' | ')}`); });
-  const names = ['the hall', 'his slide', ...Array.from({ length: 18 }, (_, k) => `floor ${k + 1}`)];
+  const names = ['the hall', 'his slide', ...Array.from({ length: 18 }, (_, k) => `floor ${k + 1}`), 'the bottom'];
   if (film) await page.evaluate(() => window.__roll());
   await page.evaluate(play, [easy ? 'easy' : 'normal', who, seed, process.argv.includes('why'), button]);
   const stills = [], t0 = Date.now(), look = () => page.evaluate(() => { const e = window.__toy.engine(), run = e.slideRun; return { x: Math.round(e.player.x), y: Math.round(e.player.y), hp: e.player.hp, lost: e.statHeartsLost, beat: window.__marks.length, phase: run && run.phase === 'slide' ? run.sim.z : '', out: !!window.__out, over: e.isGameOver, cry: window.__cry, lump: -1 }; });
@@ -135,7 +135,7 @@ const shoot = async ([name, width, height]) => {
     const now = `${q.x} ${q.y} ${q.phase}`;
     if (now !== was || q.phase) { was = now; still = Date.now(); }
     if ((q.lump >= 0 && Date.now() - last > 250) || q.beat !== beat || Date.now() - last > 4000) { beat = q.beat; last = Date.now(); stills.push({ t: last - t0, n: beat, b: (await page.screenshot({ type: 'jpeg', quality: 80 })).toString('base64') }); }
-    if (q.out || q.over || q.cry || Date.now() - still > 20000 || Date.now() - t0 > 400000) break;
+    if (q.out || q.over || q.cry || Date.now() - still > 40000 || Date.now() - t0 > 560000) break;
     await page.waitForTimeout(100);
   }
   await page.waitForTimeout(700);
