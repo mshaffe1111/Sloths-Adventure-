@@ -178,6 +178,8 @@ interface View {
   camY: number;
   camZ: number;
 }
+/** the daylight he slides out into, and the chamber opens out of (engine.ts drawIris) */
+export const SLIDE_LIGHT = '240, 248, 255';
 const CAM_BACK = 4.2;
 /** ... and it stops this far past the end of the flume, short of the painted daylight (at the end + END_AT): he slides on into it as the picture goes white. It went on through it: three
  *  frames of plain gray, then nothing left to draw the cave to, an error a frame, and half a second of black before he came out (DIRECT-58, 12-23; the live game too) */
@@ -581,7 +583,7 @@ export function drawSlide(ctx: CanvasRenderingContext2D, sim: SlideSim, W: numbe
     if (feet) drawBubble(ctx, say.text, feet[0], Math.min(H - 70, feet[1] + 24), W, Math.min(1, say.t * 3));
   }
   if (sim.outT >= 0) {
-    ctx.fillStyle = `rgba(240, 248, 255, ${Math.min(1, sim.outT / SLIDE.outro)})`;
+    ctx.fillStyle = `rgba(${SLIDE_LIGHT}, ${Math.min(1, sim.outT / SLIDE.outro)})`;
     ctx.fillRect(0, 0, W, H);
   }
   ctx.restore();

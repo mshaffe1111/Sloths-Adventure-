@@ -219,6 +219,7 @@ import { SILK } from './w5Pads.ts'; // (ENG-W5E)
 import { newQuiet, stepQuiet, type QuietState } from './quietPlace.ts';
 import { DotRun } from './dotFlightRun.ts';
 import { SlideRun } from './w7SlideRun.ts';
+import { SLIDE_LIGHT } from './w7SlideArt.ts';
 import { drawJarMeter, jarFrame, jarHeroImage, LanternRun } from './w8LanternRun.ts';
 import { LANTERN_LINES, LANTERN_NIGHT, LANTERN_VIEW, TREE_CROWN } from './w8Lantern.ts';
 import { MeecaPlay, MEECA_REACH, type MeecaControls } from './meecaPlay.ts';
@@ -350,6 +351,8 @@ const FREEZE_SLOW = 0.6;
 const HARD_LAND_VY = 560;
 /** the life-lost beat (AN-1): how long the world holds while he goes down and the dark closes in (s), and how long it takes to open at the flag */
 export const IRIS_OPEN_SECS = 0.45;
+/** ... and out of daylight, where he slid into it (w7SlideRun.ts comeOut): the light thins away over this long, with no dark circle */
+export const LIGHT_OPEN_SECS = 0.8;
 
 /** the banner that dodges Pokey (markWayDodge): on for everyone since Matt approved it (2026-10-24); `?waydodge=0` turns it off */
 function wayDodgeOn(): boolean {
@@ -1413,6 +1416,8 @@ export class GameEngine {
   private checkpoint = { x: 0, y: 0 };
   /** the dark circle opening on him at the flag after a respawn (s left): it replaced a white flash (AN-1) */
   private irisOpen = 0;
+  /** the picture opens out of daylight this time, not out of the dark circle */
+  private irisLight = false;
   /** a life just lost: the world holds while he goes down and the dark closes in, then he comes back at the flag (AN-1; null otherwise) */
   private down: { t: number; reason: 'water' | 'pit' | 'hurt'; last: boolean } | null = null;
   /** where he stood when the exit cheer began (heroClips.ts) */
@@ -2533,7 +2538,7 @@ export class GameEngine {
     //  read from heroPoint.ts breathFrom, the live game's point 22 px ahead of his middle, on purpose: ENG-BREATH)
     if (this.breathWatch.length) this.breathWatch = noteArrivals(this.breathWatch, breathFrom(this.player), this.clock.time(), this.breathLags);
     this.irisOpen = Math.max(0, this.irisOpen - dt);
-    if (this.irisOpen <= 0) this.tangleWarm = 0;
+    if (this.irisOpen <= 0) { this.tangleWarm = 0; this.irisLight = false; }
     // every liana swings on its own (the climbing vines hang still): it is drawn, and caught, where its swing puts it now
     for (const v of this.vines) {
       if (v.vineType === 'tree_climb') continue;
@@ -7385,9 +7390,14 @@ export class GameEngine {
     let k = 0;
     if (this.down) k = Math.min(1, Math.max(0, (this.down.t - DOWN_SECS * 0.3) / (DOWN_SECS * 0.7)));
     else if (this.tangle) k = Math.min(1, Math.max(0, (this.tangle.t - HUSH.tangle.curl) / DOWN_SECS));
-    else if (this.irisOpen > 0) k = this.irisOpen / IRIS_OPEN_SECS;
+    else if (this.irisOpen > 0) k = this.irisOpen / (this.irisLight ? LIGHT_OPEN_SECS : IRIS_OPEN_SECS);
     if (k <= 0) return;
     const e = k * k * (3 - 2 * k);
+    if (this.irisLight && !this.down && !this.tangle) {
+      ctx.fillStyle = `rgba(${SLIDE_LIGHT}, ${e.toFixed(3)})`;
+      ctx.fillRect(0, 0, vw, vh);
+      return;
+    }
     const p = this.player;
     const cx = Math.max(40, Math.min(vw - 40, p.x - this.camera.x));
     const cy = Math.max(40, Math.min(vh - 40, p.y - 40 - this.camera.y));
@@ -7809,6 +7819,7 @@ export class GameEngine {
     // (set back to a flag on a moss run, a valley's set-back: back riding it, mossPutBack)
     this.mossPutBack();
     this.irisOpen = IRIS_OPEN_SECS;
+    this.irisLight = false;
     this.inputGrace = 0.35;
     this.graceMoves = this.input.moves;
     this.swingWideCut();
@@ -8026,6 +8037,7 @@ export class GameEngine {
     // (a flag on a moss run: back riding it, mossPutBack)
     this.mossPutBack();
     this.irisOpen = IRIS_OPEN_SECS;
+    this.irisLight = false;
     // the respawn take starts with the iris opening, not before it (SN-13): the lost life's two-part sound, the hurt then this
     if (respawnTake) sound.playRespawn();
     // what he was carrying goes back to its source
@@ -11416,7 +11428,8 @@ export class GameEngine {
         this.checkpoint = { x: this.slideRun!.st.chamberFlag.x, y: this.slideRun!.st.chamberFlag.y };
         this.camera.x = x - this.camera.viewportWidth * 0.3;
         this.camera.y = y - this.camera.viewportHeight * 0.5;
-        this.irisOpen = IRIS_OPEN_SECS;
+        this.irisOpen = LIGHT_OPEN_SECS;
+        this.irisLight = true;
       },
     });
   }
@@ -13082,6 +13095,7 @@ export class GameEngine {
     this.dropPresses();
     if (!o.cut) return;
     this.irisOpen = IRIS_OPEN_SECS;
+    this.irisLight = false;
     const fr = framing(this.viewCssW, this.viewCssH, this.camera.viewportWidth);
     this.camera.x = this.camera.targetX = Math.max(0, x - this.camera.viewportWidth * FRAME.across);
     this.camera.y = this.camera.targetY = Math.max(0, y - this.camera.viewportHeight * travelFeet(fr.feetAt, towerLead(this.currentStage, this.mode)));

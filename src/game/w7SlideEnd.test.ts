@@ -47,3 +47,25 @@ test('every frame of the end draws, both settings and both ways up, and the whit
     assert.ok(white > 0.97 && frames > SLIDE.outro * 30, `${where}: ${white} after ${frames} frames`);
   }
 });
+
+test('the chamber opens out of that same daylight, thinning away, and a life lost after it opens out of the dark circle as ever', async () => {
+  const { RealPlay } = await import('./realPlay.ts');
+  const e = new RealPlay('7-4', 1).e as unknown as { slideRun: { phase: string; sim: InstanceType<typeof SlideSim> }; irisOpen: number; update(dt: number): void; drawIris(c: CanvasRenderingContext2D): void; respawnAtCheckpoint(why: string, say: boolean): void };
+  const { sim } = e.slideRun;
+  e.slideRun.phase = 'slide';
+  sim.z = sim.c.length;
+  for (let i = 0; i < 90 && e.slideRun.phase === 'slide'; i++) e.update(1 / 30);
+  assert.equal(e.slideRun.phase, 'out');
+  const seen: number[] = [], iris = () => { const { ctx, fills } = page(); e.drawIris(ctx); return { fills, ctx }; };
+  while (e.irisOpen > 0) {
+    const [f] = iris().fills;
+    seen.push(Number(/^rgba\(240, 248, 255, ([\d.]+)\)$/.exec(f ?? '')?.[1] ?? NaN));
+    e.update(1 / 30);
+  }
+  assert.ok(seen[0] > 0.97, `the first is all light: ${seen[0]}`);
+  assert.ok(seen.length >= 20 && seen.every((a, i) => i === 0 || a <= seen[i - 1]) && seen.at(-1)! < 0.05, seen.join(' '));
+  e.respawnAtCheckpoint('hurt', false);
+  const { fills, ctx } = iris();
+  assert.equal(fills.length, 0, 'no light');
+  assert.match(String((ctx as unknown as { fillStyle: string }).fillStyle), /5, 12, 9/);
+});
