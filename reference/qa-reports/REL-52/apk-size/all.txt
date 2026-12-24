@@ -1,0 +1,7 @@
+music now 56.2 MB, 64k 50.0, 56k 45.1, 48k 39.2
+story 131 now 23.6 | webp82 22.0 | webp75 18.8 | avif65 18.8 | avif50 12.9
+pieces 433 now 37.2 | webp82 30.3 | webp75 26.3 | avif65 24.1 | avif50 17.0
+creatures 62 now 32.9 | webp82 29.0 | webp75 26.0 | avif65 22.9 | avif50 16.3
+backdrops 239 now 32.4 | webp82 27.0 | webp75 23.0 | avif65 24.4 | avif50 17.1
+Pokey 27 now 6.9 | webp82 6.4 | webp75 5.7 | avif65 4.9 | avif50 3.5
+all 892 now 133.1 | webp82 114.8 | webp75 99.8 | avif65 95.0 | avif50 66.9
