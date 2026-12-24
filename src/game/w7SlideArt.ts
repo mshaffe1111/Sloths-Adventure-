@@ -178,12 +178,7 @@ interface View {
   camY: number;
   camZ: number;
 }
-/** the daylight he slides out into, and the chamber opens out of (engine.ts drawIris) */
-export const SLIDE_LIGHT = '240, 248, 255';
 const CAM_BACK = 4.2;
-/** ... and it stops this far past the end of the flume, short of the painted daylight (at the end + END_AT): he slides on into it as the picture goes white. It went on through it: three
- *  frames of plain gray, then nothing left to draw the cave to, an error a frame, and half a second of black before he came out (DIRECT-58, 12-23; the live game too) */
-const CAM_END = 2.4, END_AT = 3;
 const CAM_H = 1.7;
 /** as he shoots out, he and the camera come back to the middle, so the way out's picture fills the screen and he stays in it whatever
  * lane he left in */
@@ -203,7 +198,7 @@ function view(sim: SlideSim, W: number, H: number): View {
   // outer troughs' rails run just off the screen's edges beside him, and the camera follows him across further)
   const f = portrait ? W * 1.32 : Math.min(W * 0.7, H * 1.1);
   const hy = H * (portrait ? 0.36 : 0.36);
-  return { W, H, cx: W / 2, hy, f, camX: drawX(sim) * (portrait ? 0.75 : 0.55), camY: CAM_H + sim.y * 0.3, camZ: Math.min(sim.z - CAM_BACK, sim.c.length + CAM_END) };
+  return { W, H, cx: W / 2, hy, f, camX: drawX(sim) * (portrait ? 0.75 : 0.55), camY: CAM_H + sim.y * 0.3, camZ: sim.z - CAM_BACK };
 }
 function P(v: View, x: number, y: number, z: number): [number, number, number] | null {
   const dz = z - v.camZ;
@@ -363,7 +358,7 @@ export function drawSlide(ctx: CanvasRenderingContext2D, sim: SlideSim, W: numbe
   // 1a. the way out, far ahead near the end (behind everything; the cool daylight in the light map lights it, and the cave mouth
   // painted at the end frames it)
   if (c.length - sim.z < SLIDE.far + 10) {
-    const a = P(v, -CAVE_X * 0.75, 3.4, c.length + END_AT), b = P(v, CAVE_X * 0.75, -0.6, c.length + END_AT);
+    const a = P(v, -CAVE_X * 0.75, 3.4, c.length + 3), b = P(v, CAVE_X * 0.75, -0.6, c.length + 3);
     if (a && b) {
       ctx.globalAlpha = Math.max(0, Math.min(1, 1 - (c.length - sim.z - SLIDE.far) / 10));
       piece(ctx, 'end', a[0], a[1], b[0] - a[0], b[1] - a[1]);
@@ -583,7 +578,7 @@ export function drawSlide(ctx: CanvasRenderingContext2D, sim: SlideSim, W: numbe
     if (feet) drawBubble(ctx, say.text, feet[0], Math.min(H - 70, feet[1] + 24), W, Math.min(1, say.t * 3));
   }
   if (sim.outT >= 0) {
-    ctx.fillStyle = `rgba(${SLIDE_LIGHT}, ${Math.min(1, sim.outT / SLIDE.outro)})`;
+    ctx.fillStyle = `rgba(240, 248, 255, ${Math.min(1, sim.outT / SLIDE.outro)})`;
     ctx.fillRect(0, 0, W, H);
   }
   ctx.restore();
@@ -1146,12 +1141,11 @@ export function drawFall(ctx: CanvasRenderingContext2D, x: number, y: number, t:
 }
 
 /** the temple hall's light (css px): soft shafts of gold daylight falling through the cracked roof, drifting a little (a small touch) */
-export function drawHallLight(ctx: CanvasRenderingContext2D, W: number, H: number, at: (x: number, y: number) => [number, number], t: number, breakX: number) {
+export function drawHallLight(ctx: CanvasRenderingContext2D, W: number, H: number, at: (x: number, y: number) => [number, number], t: number) {
   ctx.save();
   ctx.globalCompositeOperation = 'lighter';
-  // (so far before the place where the floor breaks)
-  for (const [far, k] of [[2600, 0], [1800, 1], [950, 2], [250, 3]] as const) {
-    const [sx] = at(breakX - far, 0);
+  for (const [wx, k] of [[700, 0], [1500, 1], [2350, 2], [3050, 3]] as const) {
+    const [sx] = at(wx, 0);
     if (sx < -W * 0.5 || sx > W * 1.5) continue;
     const sway = Math.sin(t * 0.4 + k) * 0.03;
     const g = ctx.createLinearGradient(0, 0, 0, H);
