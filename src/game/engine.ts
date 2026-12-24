@@ -9282,7 +9282,8 @@ export class GameEngine {
     this.lessonLast = id;
     this.callbacks.onLesson?.(id, thingX);
     // (a level's own line that says the same waits on it: Say.unless 'lesson:crumble', 7-1's tiles, DIRECT-64)
-    if (!this.moments.includes(lessonMoment(id))) this.moments.push(lessonMoment(id));
+    const m = lessonMoment(id);
+    if (this.proto?.hints?.some((h) => h.unless === m || h.on === m) && !this.moments.includes(m)) this.moments.push(m);
   }
 
   /** what Dot's guide needs to see, filled into `out` in place (nothing is allocated: it runs every frame) */
