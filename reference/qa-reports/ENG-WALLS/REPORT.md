@@ -5,11 +5,13 @@
 **Nothing live can move by it:** it is on only where a finished level is judged whole (tests, gates). The generator, Easy, petals and whoever builds with the check have it as it was.
 **Who opens a wall has to be named** (`wallOpeners.ts`), and he has to get to them while it still stands: then the check takes it down and walks again. Known: 3-3's giant; 3-9's bat, pangolin mum, salamanders, cub; World 7's stone faces, great door, plate for two, dug hall, the giant after the fight; the old ambush ring. **A new kind of gate goes red until it is named there. That is meant.**
 
+**WHAT IT ANSWERS, and what not (corrected 12-24, 1:43 PM, the lead):** "none" below means: no wall stood across THE ROAD that the check had been walking through. It never asked about a fall off the road. I had written "no trap in any live level", and that was too wide: 6-7 had one, and 5-9 has one. That question is asked now: `../ENG-WAYBACK/REPORT.md`.
+
 ## What it says of the levels (w7base-3rc10, World 6 as in fa286f3ca)
 | Worlds | judged | new reds |
 |---|---|---|
 | 6 | 9 levels, both settings | **none** |
-| 1 to 5 | all levels, both settings, layouts 1 to 4 | **none now.** At first 3-3 and 3-9: no trap and no shortcut, the check did not know who opens the wall |
+| 1 to 5 | all levels, both settings, layouts 1 to 4 | **none now.** At first 3-3 and 3-9: neither has a shut road or a way through a wall, the check did not know who opens the wall |
 | 7, the new levels | 7-1, 7-2, 7-3, 7-4, 7-7, 7-9 as toys, 7-8 in its place, 7-10's ring | **nothing new now** (7-9 is BAD as before: its halls want their own view). At first 7-1 and 7-10's ring, the same reason |
 | 7-6 | as a toy | it was BAD before (15 lines) and has 26 more: its dug halls want a view of their own, as 7-7 had |
 | 8 to 10 | all, layouts 1 to 4 | none |
