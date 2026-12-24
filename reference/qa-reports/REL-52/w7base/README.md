@@ -3,13 +3,11 @@
 Every builder of World 7 works on this. It is kept as a git bundle because this lane may push only to its own branch.
 A new version gets a new file here; the newest is at the top of the list.
 
-## WHERE IT STANDS (11:54 AM ET, Thu 12-24)
+## WHERE IT STANDS (11:55 AM ET, Thu 12-24)
 
-**The base:** 8fb9a5d7cec565b299d517ff5450a38638302a4e, file w7base-3rc7.bundle, name w7base-3rc7. SEVEN of ten levels are in it as the lead played and passed them: 7-1, 7-2, 7-3, 7-6, 7-7, 7-9, 7-10. It holds main as Matt merged it (0.10.21) and World 6 as PR #99 brings it (0.10.22, fa286f3ca76f8df9f06b490adce24b19d0d3108f, its run green, 31 of 31).
+**The base:** b4d7f973645d15cd012ba8bfa5a800f3b22bfdf4, file w7base-3rc8.bundle, name w7base-3rc8. EIGHT of ten levels are in it as the lead played and passed them: 7-1, 7-2, 7-3, 7-6, 7-7, 7-8, 7-9, 7-10. 7-8 (5f87fea52807bd70aad5c563258bc85271c31847) stands in the registry in its real place; the others are toys still. It holds main as Matt merged it (0.10.21) and World 6 as PR #99 brings it (0.10.22, fa286f3ca76f8df9f06b490adce24b19d0d3108f, its run green, 31 of 31).
 CHECKED: types; 50 test files, 620 cases, green on 4598ce3532ca6dcbfce949f06be0a060c7212470, then 46 of 46 with 7-10's hall walls and 115 of 115 with 7-3's stone wall, 68 of 68 with 7-9's last commit, 175 of 175 with World 6 in (artCutin among them), greencheck; quick gates; the shipped levels as below.
 NOT RUN on it: the whole suite, GitHub's run, draw check, clipcheck, the bots over the live levels with 7-7's landing help (11eb0efa3) and with the boss fights' view.
-
-**The trial with 7-8 and 7-4 on top:** 7c77fda6e3e4ff33e6ce69a9c84fb29fb58d2fd5, file trial-ten.bundle, name trial-ten: no clash but the test-link's list, types, 129 of 129 tests, quick gates. Not the base before the lead has played both.
 
 **The whole suite is owed, before the base goes further.** On an earlier state (faf3b82ab, ENG-W6LEAF, REPORTED): 1,140 of 1,166 files ran, 8,304 tests passed, one red, artUse, cured since. 26 slow generator files never ran; their names and the command: reference/qa-reports/ENG-W6LEAF/tests/LIST-faf3b82ab.md on t-eng-w6leaf 89eea9c55131f4107ee44bb25983630b5a2e5e58.
 
@@ -17,10 +15,9 @@ NOT RUN on it: the whole suite, GitHub's run, draw check, clipcheck, the bots ov
 
 | Level | Where | Waits for |
 |---|---|---|
-| 7-4 | 1108e965ca41c9f48aa7ef40a011202d5b1eabc7 (t-direct-58), joined on a trial, see below | the lead's play |
+| 7-4 | 1108e965ca41c9f48aa7ef40a011202d5b1eabc7 (t-direct-58), joined on a trial here (types, tests, no clash) | the lead's play |
 | 7-5 | t-direct-63 a903189e17e822c8d9396a746078704de05e6888 | the lead's play (the lead, 11:45 PM: not played yet); it takes the base with the one command |
 | 7-7, once more | t-direct-62 acebf08714c106b0f48daa6decb2359369615349 | its one hash from DIRECT-62: 0b983764033997f83d827d4f7878151bf7d57143 and READ-1's four finds. NOT 25ef2cc4f. Until then the passed one stays in |
-| 7-8 | 5f87fea52807bd70aad5c563258bc85271c31847 (t-direct-56), joined on a trial, see below; it stands in the registry as 7-8 already, not as a toy | the lead's play |
 | Matt's word | the carved statues, urns and monkey (bdbce3f850be022078ace34cf92c7455310246c9 and the manifest commit after it) | in NO release before he has answered; the names of 7-2, 7-7 and 7-8 |
 | the day the levels get their places | 7-9's walls 22 px wide between the halls (`paintcheck --fixture 7-59`); SCOUT-W7's level cards; ART-W6's catalog rows (t-art-w6 3d8b37d64, a row only with its picture) | World 7's release |
 
@@ -35,6 +32,10 @@ In your own checkout, on your own branch, everything committed; the word at the 
 It fetches what your checkout lacks (a shallow one too), merges, says what it did, and pushes nothing. Never merge main itself into a World 7 branch: it clashes in seven to ten files; this base holds main already.
 
 ## Versions
+
+### w7base-3rc8 (11:55 AM ET, 12-24)
+
+b4d7f973645d15cd012ba8bfa5a800f3b22bfdf4. 7-8 whole is in, as the lead played it; World 6 hangs nothing from the screen's top either.
 
 ### 3, CANDIDATE 7, THE NEWEST
 
