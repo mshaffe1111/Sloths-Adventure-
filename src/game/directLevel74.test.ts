@@ -5,6 +5,11 @@ import assert from 'node:assert/strict';
 import { TWO as BODIES } from './twoBodies.ts';
 import { chairToy } from './direct/chairsToy.ts';
 import { GameEngine } from './engine.ts';
+import { DIRECT_LEVELS } from './direct/registry.ts';
+import { validateStage } from './levelCheck.ts';
+import { generateStage } from './stageGenerator.ts';
+import { generateAllLevels } from './worldsData.ts';
+import { leanFilter } from './lean.ts';
 import { buildCourse, checkSlide, cutCourse, cutFaults, KINDS } from './w7Slide.ts';
 import { CUTS_74, LEVEL_74, MARKS_74, SAYS_74, SECOND_74, STOREYS_74, level74Layout } from './direct/level74.ts';
 import { climb74, hand74, headOf, open74, out74, ride74 } from '../../tools/difficulty/level74Hand.ts';
@@ -154,4 +159,18 @@ test('IN THE HALL THE PICTURE IS HIS: no head far down the level asks for it bef
     for (let i = 0; i < 240; i++) r.frame({ right: true, press: i % 36 === 0, jump: i % 36 < 12 }); assert.ok(r.p.x > 1500 && r.p.x < 3300, `${r.p.x}`); assert.equal(asked, 0, s);
     const o = open74(s), a = (o.e as unknown as typeof e).pieces.find((q) => q.kind === 'head')!, go = a.step.bind(a); let near = 0; a.step = (dt, h) => go(dt, new Proxy(h, { get: (q, p) => (p === 'frame' ? () => { near++; } : Reflect.get(q, p)) })); for (let i = 0; i < 30; i++) o.frame({}); assert.ok(near > 20, 'and on the ledge over them it does');
   }
+});
+
+test('IN ITS PLACE THE LEVEL CHECK NAMES NOTHING, both settings: every wall is one piece, no seam of two that reads as a ledge (ENG-W6A, 12-24: it had named seven)', () => {
+  const had = DIRECT_LEVELS['7-4'], cfg = { ...generateAllLevels().find((l) => l.id === '7-4')!, objectiveType: 'sprint' as const };
+  try {
+    DIRECT_LEVELS['7-4'] = { id: '7-4', layouts: [{ normal: level74Layout('normal'), easy: level74Layout('easy') }] };
+    for (const s of BOTH) assert.deepEqual(validateStage(generateStage(cfg, s)).errors, [], s);
+  } finally { if (had) DIRECT_LEVELS['7-4'] = had; else delete DIRECT_LEVELS['7-4']; }
+});
+
+test('DRAWN LEAN: this level asks for it; its world goes through the plain filter while a px of it is about a px of the screen, and through the finest again once the view stands far off', () => {
+  for (const s of BOTH) assert.equal(level74Layout(s).lean, true);
+  // (upright 390 at two to one: the ride at 649 and 812 px wide, the last look over the whole house at 1169; sideways the hall)
+  assert.deepEqual([780 / 649, 780 / 812, 780 / 1169, 1688 / 1169].map(leanFilter), ['low', 'low', 'high', 'low']);
 });

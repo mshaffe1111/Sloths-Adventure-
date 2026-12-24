@@ -94,6 +94,11 @@ export function level74Layout(s: Setting, ride0 = false): DirectLayout {
   floors.push(stone(M - H.side, M + H.side, foot, 300), stone(M - H.side, M - H.side - H.wall, last.y + slab, foot - last.y - slab), stone(M + H.gap, right + 500, lip, 60), stone(M + H.side, M + H.side + H.wall, lip + 60, foot - lip - 60));
   // (the ledge under the chute's mouth: his flag after the slide; one step on and he is over the head)
   floors.push(stone(H.x - H.closed, H.x - 62, H.y - H.ledge, 26));
+  // (EVERY WALL ONE PIECE: a storey's wall stood on the next one's, and the seam between them read as a ledge 30 px wide in the middle of the stone: the level check named seven, ENG-W6A)
+  for (let i = 0; i < floors.length; i++) for (let j = floors.length - 1; j > i; j--) {
+    const a = floors[i], b = floors[j], end = (q: Floor) => q.y + q.thin!; if (a.x0 !== b.x0 || a.x1 !== b.x1 || a.x1 - a.x0 !== H.wall || Math.max(a.y, b.y) > Math.min(end(a), end(b))) continue;
+    floors[i] = stone(a.x0, a.x1, Math.min(a.y, b.y), Math.max(end(a), end(b)) - Math.min(a.y, b.y)); floors.splice(j, 1); j = floors.length;
+  }
   const width = right + 500, height = foot + 300;
   // (petals: one under each bar, in the gap he ducks through; one in each fall, where the way goes down)
   const petals = all.flatMap((f) => !f.way ? [] : [...(f.bar ? [{ x: f.x + f.way * f.bar, floor: f.y - 2 * HEAD.r + 7, n: 1 }] : []), { x: f.x + f.way * (STEP - 6), floor: f.y + 60, n: 1 }]);
