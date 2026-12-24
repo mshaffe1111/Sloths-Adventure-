@@ -5,6 +5,7 @@ const run = async (d) => { if (d === off) return; if (off) await h.do('up a'); i
 while (s.t - T < +secs) {
   s = await h.do('wait 34'); if (s.over) { console.log('over'); break; }
   const [B, H, night, bed, bo, floor, light, tx, tw] = await h.read(Q); const Y = (u) => floor - 155 * u, me = Math.round((floor - s.y) / 155), n = H.filter((q) => q[3] !== null).length;
+  if (process.env.STOPN && n >= +process.env.STOPN) { await run(0); console.log(ago(), 'stop at', n); break; }
   if (n !== beds) { beds = n; console.log(ago(), 'night', night, 'in bed', n, 'up:', B.filter((b) => b[0] !== 'bed').map((b) => b.join('/')).join(' ')); await h.pic(`${name}-n${night}-bed${n}`); }
   if (B.every((b) => b[0] === 'bed')) { await run(0); if (++nap > 70) { await h.pic(`${name}-all`); console.log(ago(), 'all in bed'); await h.do('wait 5000'); await h.pic(`${name}-his`); break; } continue; } nap = 0;
   if (!s.ground) continue;
