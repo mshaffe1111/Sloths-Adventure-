@@ -3,7 +3,7 @@
 **c725b4cd03a8e765ea7c4bc205c7631eb10b4fa1**, two small commits on 764c62c734.
 - **Out of the tunnel:** one flick failed 31 of 45 times from its last stretch (the bough after it was too high for one). It is lower now: from the last 40 px one flick always makes it, two always did.
 - **Poking the sleeping tapir:** it snorts.
-- **A slip on himself:** it did still go all the way down from the top of his back. Now he slides down his back on to his hip. From the lowest three steps he still lands at the feet, which is near; and off the eyelid's far side too, if he overshoots it.
+- **A slip on himself:** it did still go all the way down from the top of his back. Now he slides down his back on to his hip. From the lowest four steps and off the front of his hip he still lands at the feet, at most 340 px down; and off the eyelid's far side too, if he overshoots it.
 Played again on the built page: upright (0.3 s hand) and sideways (0.5 s hand) to the door, no fall. Its 6 tests pass.
 
 ---
