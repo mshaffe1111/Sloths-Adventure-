@@ -138,7 +138,7 @@ export function playRoad(setting: Setting, who: Who, seed: number, eye?: (s: See
   for (let n = 0; !flow(F + Z.on + 20); n++) {
     fell++;
     if (n > 5) return end('the loose road');
-    h.walk(F + Z.ledge[1] + 60, 12, 12); h.climb([floorAt(sim, F + 700, TOP + Z.deep), floorAt(sim, F + 570, TOP + Z.up), start], 10); h.walk(F + Z.flag, 30, 5);
+    h.walk(F + 45, 12, 12); h.climb([floorAt(sim, F + 45, TOP + Z.deep), floorAt(sim, F + 45, TOP + Z.up), start], 10); h.walk(F + Z.flag, 30, 5);
   }
   beat('R');
   // Q: across the face, its light goes up over his head; back, up on the shelf, on to the tile and BACK

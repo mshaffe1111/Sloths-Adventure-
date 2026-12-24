@@ -302,6 +302,10 @@ class SoundEngine {
   playPot(step: number) { this.c.fx('kettle', step); }
   /** a stone with a face hears him: one low stone note, and a short stone clunk on it: a small phone plays next to nothing of the note (pieces/facePiece.ts; SCOUT-W7) */
   playStoneHears() { this.c.fx('stoneHears'); this.c.puzzleFx('press'); }
+  /** one word out of a very great stone (the arms) [ENG-W6HERD] */
+  playStoneWord() { this.c.fx('stoneWord'); }
+  /** a small stone in its hollow: a breath out this long (s) (pieces/rollerPiece.ts) [ENG-W6HERD] */
+  playStoneSighs(secs: number) { this.c.fx('stoneSighs', Math.round(secs * 10)); }
   /** a jackfruit whistling: 0, up and away; else coming down for this many seconds, louder till it lands (pieces/jackfruitPiece.ts) [ENG-W6MUD] */
   playFruitWhistle(secs: number) { this.c.fx('fruitWhistle', Math.round(secs * 10)); }
   /** the lunch bell, far off, once, and the birds go quiet with it; and both cut now (pieces/bellPiece.ts) [ENG-W6MUD] */

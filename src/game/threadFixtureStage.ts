@@ -72,6 +72,9 @@ import { FACE_TOY, faceToyLayout } from './direct/faceHarness.ts'; // ENG-W7FACE
 import { CRACK_TOY, crackToyLayout } from './direct/crackHarness.ts';
 import { build71, LEVEL71_TOY } from './direct/level71.ts';
 import { OPEN_DOOR_TOY, openDoorLayout } from './direct/openDoorHarness.ts';
+import { CATCH_TOY, catchToyLayout, LEAN_TOY, leanToyLayout } from './direct/leanHarness.ts'; // ENG-W6HERD
+import { BRINK_TOY, brinkToyLayout } from './direct/brinkHarness.ts'; // ENG-W6HERD
+import { litWordToyLayout, WORDS_TOY } from './direct/litWordHarness.ts'; // ENG-W6HERD
 import { DIG_TOY, digToyLayout } from './direct/digHarness.ts'; // ENG-W7DIG
 import { GOLEM_TOY, golemToyLayout } from './direct/golemHarness.ts';
 import { VOICE_TOY, voiceToyLayout } from './direct/voiceHarness.ts'; // ENG-W5T
@@ -526,6 +529,11 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   cracks: { id: CRACK_TOY, layout: (s) => crackToyLayout(s), from: '7-1', cfg: { asides: false, travel: 'up' } },
   // (DIRECT-64: 7-1 whole, one road in gray; its door is back over the climb, so it travels up, as 6-4)
   road71: { id: LEVEL71_TOY, layout: (s) => build71(s), from: '7-1', cfg: { asides: false, travel: 'up' }, qa: true },
+  // (ENG-W6HERD: he leans, and the row goes)
+  lean: { id: LEAN_TOY, layout: leanToyLayout, from: '7-1', cfg: { asides: false } },
+  catch: { id: CATCH_TOY, layout: catchToyLayout, from: '7-1', cfg: { asides: false } },
+  words: { id: WORDS_TOY, layout: litWordToyLayout, from: '7-1', cfg: { asides: false } }, // ENG-W6HERD
+  brink: { id: BRINK_TOY, layout: brinkToyLayout, from: '7-1', cfg: { asides: false } },
 };
 /** may this build open this toy: every one in a DEV build, a `qa` one in the test link's build too; none in the shipped game */
 const opens = (t: { qa?: true } | undefined): boolean => !!t && (devBuild() || (!!t.qa && qaBuild()));

@@ -317,6 +317,20 @@ export const SFX: Record<string, Fx> = {
     tone(core, { t, f0: 331, dec: 0.22, peak: 0.05, dst: d });
     noise(core, { t, type: 'bandpass', f0: 420, f1: 260, q: 2, peak: 0.12, dec: 0.09, dst: d, pink: true });
   },
+  /** [ENG-W6HERD] one word out of a very great stone (pieces/rollerPiece.ts, the arms): far down, it swells, opens and is shut off */
+  stoneWord(core) {
+    const t = core.ctx.currentTime, d = out(core, 0.85);
+    for (const [r, peak, dec] of [[1, 0.42, 1.1], [2, 0.26, 0.9], [3, 0.16, 0.7], [5.02, 0.05, 0.5]] as const) tone(core, { t, f0: 58 * r, f1: 49 * r, sweep: 0.9, attack: 0.16, dec, peak, dst: d });
+    noise(core, { t: t + 0.05, type: 'bandpass', f0: 240, f1: 460, q: 2.2, peak: 0.12, attack: 0.18, dec: 0.5, dst: d, pink: true });
+    noise(core, { t: t + 0.78, type: 'lowpass', f0: 700, peak: 0.14, dec: 0.06, dst: d, pink: true });
+  },
+  /** [ENG-W6HERD] a small stone lies down for good (pieces/rollerPiece.ts): one long breath out through its nose, falling, `arg` tenths of a second */
+  stoneSighs(core, _k, arg = 19) {
+    const t = core.ctx.currentTime, d = out(core, 0.8), secs = arg / 10;
+    noise(core, { t, type: 'bandpass', f0: 1150, f1: 360, q: 1.1, peak: 0.13, attack: secs * 0.16, dec: secs * 0.84, dst: d, pink: true });
+    tone(core, { t, f0: 262, f1: 147, sweep: secs, attack: secs * 0.14, dec: secs * 0.8, peak: 0.085, dst: d });
+    tone(core, { t: t + secs * 0.94, f0: 98, dec: 0.4, attack: 0.02, peak: 0.2, dst: d });
+  },
   /** [ENG-W6MUD] a jackfruit whistling through the air (pieces/jackfruitPiece.ts). `arg` 0: off it goes, up and away, fainter; else it comes down for
    *  this many tenths of a second, lower and louder all the way to the ground */
   fruitWhistle(core, _k, arg = 0) {

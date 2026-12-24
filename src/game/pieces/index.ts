@@ -84,6 +84,8 @@ import { CRACK_PIECE } from './crackPiece.ts';
 import { WHOLE_PIECE } from './wholePiece.ts';
 import { GREAT_DOOR_PIECE } from './greatDoorPiece.ts';
 import { CHAIR_WALL_PIECE } from './chairWallPiece.ts'; // (ENG-W6LIGHTS)
+import { ROLLER_PIECE } from './rollerPiece.ts'; // (ENG-W6HERD)
+import { LIT_WORD_PIECE } from './litWordPiece.ts'; // (ENG-W6HERD)
 import { GRAY_PIECE } from './grayPiece.ts';
 import { FAR_GRAY_PIECE } from './farGrayPiece.ts'; // (DIRECT-64)
 import { PICTURE_PIECE } from './picturePiece.ts';
@@ -98,6 +100,8 @@ PIECE_KINDS.push(HULL_PIECE, BOARDS_PIECE, TROUGH_PIECE, LOOK_ALONG_PIECE, TURN_
 PIECE_KINDS.push(FOOTPRINTS_PIECE, MUD_PIECE, DOT_PLACE_PIECE, JACKFRUIT_PIECE, BELL_PIECE); // (ENG-W6MUD: Dot after what he digs and what is a danger this step)
 PIECE_KINDS.unshift(GRAY_PIECE, FAR_GRAY_PIECE); // (a gray toy's backdrop lies under every other piece: ENG-W7FACE)
 PIECE_KINDS.push(FACE_PIECE, CRACK_PIECE, WHOLE_PIECE, GREAT_DOOR_PIECE, PICTURE_PIECE, CHAIR_WALL_PIECE, COPY_HAND_PIECE); // (World 7: ENG-W7FACE)
+PIECE_KINDS.push(ROLLER_PIECE); // (ENG-W6HERD)
+PIECE_KINDS.splice(PIECE_KINDS.indexOf(GRAY_PIECE) + 1, 0, LIT_WORD_PIECE); // (ENG-W6HERD: behind what stands there, and never behind a gray toy's own backdrop)
 
 /** the stage's pieces: each kind its data lays, in the registry's order */
 export function startPieces(stage: GeneratedStage, host: PieceHost): StagePiece[] {

@@ -9,7 +9,7 @@
  *   W        THE WALL. Six steps of 112 up it, four of them cracked and one plain, half way: he goes up, and what he stood on goes down. Then he drops off its far side
  *   J        on to a face he had not seen: he has asked, and a run lies before him. On, or back and ask again? The one place where an ordinary hand has to judge
  *   8        the gate nobody reaches: seven ledges up; a weight, on purpose
- *   R        THE LOOSE ROAD. Five cracked tiles over a gully and one plain one: he runs, and jumps, and does not stop
+ *   R        THE LOOSE ROAD. Ten cracked tiles side by side over a gully: he runs, and they go behind him in a wave (the lead's; the wave itself is ENG-STEPFOOT's, coming)
  *   Q        THE ONE HE LEAVES OPEN BEHIND HIM (the lead's). A face across his road, and its gate up on the quiet end, over his head, where he cannot get to. A loose tile hangs
  *            over the face, out of his way. Who goes up and lets it down on it finds that gate open when he comes back over. Who did not, stands before it on one more cracked
  *            tile, over the same face: BACK, once more, and it opens
@@ -24,7 +24,7 @@ import { openDoorLayout, SEVEN } from './openDoorHarness.ts';
 import { crackToyLayout, EIGHT, NINE } from './crackHarness.ts';
 
 /** px. The ground's y; the top road's (beat 8's seventh ledge, K, the hard room's floor); where J, 8, K and the hard room begin */
-const G = EIGHT.floor, TOP = G - 7 * EIGHT.step, /** 4b comes in here, and moves 5 to 7 on */ CUT = 2760, IN = 900, WX = SEVEN.width + IN, JX = WX + 860, EX = JX + 1900, FX = EX + 1400, KX = FX + 2140, RX = KX + 900, /** Q's face, and all that hangs on it */ QX = KX - 260;
+const G = EIGHT.floor, TOP = G - 7 * EIGHT.step, /** 4b comes in here, and moves 5 to 7 on */ CUT = 2760, IN = 900, WX = SEVEN.width + IN, JX = WX + 860, EX = JX + 1900, FX = EX + 1400, KX = FX + 2200, RX = KX + 900, /** Q's face, and all that hangs on it */ QX = KX - 260;
 export const Y71 = { ground: G, top: TOP, height: G + 420, cut: CUT, in: IN, wall: WX, j: JX, eight: EX, loose: FX, k: KX, room: RX, width: RX + NINE.under.wall + 200, keep: QX, /** the quiet end's floor and its door */ last: TOP - 430, /** (so near its last gate that both stand in one picture, upright too, when he looks up from Q) */ door: QX - 262 } as const;
 /** 4b: px from its start; each tile and the plain one: [from, to, up] */
 export const WIDE_71 = { home: 60, thin: 130, tiles: [[130, 240, 0], [330, 440, 40], [630, 740, 80], [740, 850, 80]], plain: [440, 530, 40], deep: 180, ledge: 95, end: 850 } as const;
@@ -32,8 +32,8 @@ export const WIDE_71 = { home: 60, thin: 130, tiles: [[130, 240, 0], [330, 440, 
 export const WALL_71 = { /** at its flag: nothing comes down there */ home: 60, step: 112, up: [[480, 600], [300, 420], [120, 240], [300, 420], [480, 600]], plain: 2, wall: [660, 860] } as const;
 /** J: px from its start */
 export const LONG_71 = { flag: 60, face: 260, hops: [660, 1240], tiles: [860, 980, 1100], step: 40, gate: 1540, tall: 200, /** (s) its gate stands open for less than the others */ rest: { normal: 1.5, easy: 3 } } as const;
-/** R: px from its start; each tile and each plain one: [from, to] */
-export const LOOSE_71 = { flag: 60, road: 400, tiles: [[400, 520], [620, 730], [920, 1030], [1130, 1240], [1240, 1350]], plain: [820, 920], on: 1440, ledge: [530, 610], deep: 180, up: 85 } as const;
+/** R: px from its start; the tiles lie from `road` on, side by side; `ledge`: up out of the gully, under the road's own thin end */
+export const LOOSE_71 = { flag: 60, road: 300, tile: 120, count: 10, on: 1500, ledge: 90, deep: 180, up: 85 } as const;
 /** Q: px from its face's middle. The step, the shelf and the loose tile on it, up from the road; the gate, up on the quiet end, and the cracked tile before it. From the shelf up
  *  to the quiet end it is 230: nobody gets up there by it (194, Easy 214), he has to come round by the hard room */
 export const KEEP_71 = { step: [-330, -230, 100], shelf: [-225, -110, 200], tile: [-110, -10], line: -118, gate: -14, tall: 200, last: [10, 110] } as const;
@@ -118,11 +118,10 @@ export function build71(s: Setting, from: Start71 = 'foot'): DirectLayout {
       {
         name: 'R the loose road', x0: FX, x1: KX, flags: [{ x: FX + Z.flag, floor: TOP }],
         floors: [
-          // (the gully leads back to the left, up a ledge and on to the road before the first tile)
-          stone(FX, FX + Z.road, TOP, Z.deep + 40), stone(FX + Z.road, FX + Z.on, TOP + Z.deep, 40), stone(FX + Z.ledge[0], FX + Z.ledge[1], TOP + Z.up, 24),
-          stone(FX + Z.plain[0], FX + Z.plain[1], TOP, 24), stone(FX + Z.on, KX - 24, TOP, Z.deep + 40), stone(KX - 24, KX, TOP, 24),
+          // (the gully leads back to the left, up a ledge and through the road before the first tile)
+          stone(FX, FX + Z.road, TOP, 24), stone(FX, FX + Z.on, TOP + Z.deep, 40), stone(FX, FX + Z.ledge, TOP + Z.up, 24), stone(FX + Z.on, KX - 24, TOP, Z.deep + 40), stone(KX - 24, KX, TOP, 24),
         ],
-        cracks: Z.tiles.map(([a, b]) => ({ x0: FX + a, x1: FX + b, y: TOP, lands: TOP + Z.deep, home: { x: FX + Z.flag, y: TOP } })),
+        cracks: Array.from({ length: Z.count }, (_, k) => ({ x0: FX + Z.road + Z.tile * k, x1: FX + Z.road + Z.tile * (k + 1), y: TOP, lands: TOP + Z.deep, home: { x: FX + Z.flag, y: TOP } })),
       },
       {
         name: 'Q the one he leaves open', x0: QX - 340, x1: QX + 236, whole: { x0: QX - 340, x1: QX + 270, y0: TOP - 610, y1: TOP + 30 },
@@ -141,7 +140,7 @@ export function build71(s: Setting, from: Start71 = 'foot'): DirectLayout {
         cracks: [{ x0: t0, x1: t1, y: TOP, lands: TOP + K.deep, home }],
       },
       nine,
-      { name: '10 the quiet end', x0: q0 - 40, x1: RX, floors: quiet, farGray: [{ what: 'chairs', x: QX + 440, y: Y71.last - 40, par: 0, from: q0, to: RX, over: Y71.last }] },
+      { name: '10 the quiet end', x0: q0 - 40, x1: RX, floors: quiet, words: [{ word: 'MIND', x: Y71.door, y: Y71.last - 195, near: 170 }], farGray: [{ what: 'chairs', x: QX + 440, y: Y71.last - 40, par: 0, from: q0, to: RX, over: Y71.last }] },
     ],
   };
 }

@@ -40,7 +40,7 @@ import { postMoments } from './post.ts';
 import type { PostPiece } from './pieces/postPiece.ts';
 import type { DarePiece } from './pieces/darePiece.ts'; // [ENG-W5F]
 import { flagFurther, towerLead } from './gen2/tower.ts';
-import { VAULT, bareTop, vaultSide as vaultSideOf } from './vineTop.ts';
+import { VAULT, bareTop, stepOff, vaultSide as vaultSideOf } from './vineTop.ts';
 import { carry as settleCarry, climbEnd, drawnOff, newSettle, settleStep } from './vineFeel.ts';
 import type { Mark } from './stageKit.types.ts';
 import { HelpLadder, setGrownSteps, LINE_UP_S, LINE_WAIT_S, takeHelpOnScreen, moveLine, pieceMoveLaid, rungLinesClear, rungSaid, setHelpLadder, stepPlan, stepsFor, STEP_CUT, STEP_LINE, type HelpAct, type Piece } from './helpLadder.ts';
@@ -3244,6 +3244,11 @@ export class GameEngine {
         p.vy = 0;
       }
       // Natural Exit C: Deliberate Jump off Tree Trunk!
+      // (ENG-W6HERD: a `step` vine, and no room to land where he leaps: the flick takes him on up it: vineTop.ts stepOff)
+      else if (this.input.state.jumpPressed && nearTreeVine.step && stepOff(nearTreeVine, this.platforms, this.leapDir(p.facing) as 1 | -1, p.y) === 'up') {
+        this.input.state.jumpPressed = false;
+        this.climbAssist = 0.5;
+      }
       else if (this.input.state.jumpPressed) {
         p.climbing = false;
         this.input.state.jumpPressed = false;
@@ -3253,8 +3258,10 @@ export class GameEngine {
         // (the way a leaning flick leaned first: leapDir)
         const jumpDir = this.leapDir(p.facing);
         p.facing = jumpDir as 1 | -1;
-        p.vx = jumpDir * 330;
-        p.vy = -PHYS.treeLeapV;
+        // (ENG-W6HERD: off a `step` vine toward a ledge beside him he steps on to it: vineTop.ts stepOff)
+        const step = nearTreeVine.step ? stepOff(nearTreeVine, this.platforms, jumpDir as 1 | -1, p.y) : null;
+        p.vx = step && step !== 'up' ? step.vx : jumpDir * 330;
+        p.vy = step && step !== 'up' ? step.vy : -PHYS.treeLeapV;
         this.launched = true;
         p.jumpsLeft = 2; // Gives double-jump in air for full player control!
         p.isDoubleJumping = false;
@@ -3719,6 +3726,7 @@ export class GameEngine {
           }
           // (soft mud: his feet down and his thumb into it, he digs; softMud.ts, pieces/mudPiece.ts, ENG-W6MUD)
           if (plat.mud && p.grounded && thumb === (fromLeft ? 1 : -1)) { p.pushing = true; plat.mud.push = thumb; }
+          if (plat.lean && p.grounded && thumb === (fromLeft ? 1 : -1)) { p.pushing = true; plat.lean.push = thumb; } // (a roller: his shoulder to it; roller.ts, ENG-W6HERD)
           p.x = fromLeft ? plat.x - half : plat.x + plat.width + half;
           if (fromLeft && p.vx > 0) p.vx = 0;
           if (fromRight && p.vx < 0) p.vx = 0;
@@ -3893,7 +3901,7 @@ export class GameEngine {
         // back: from there the way on can be out of reach, and he walked straight off it again, the red team's F10 on gen2 1-1 Roll A Easy)
         const prev = this.softAt;
         const fellOnto = !!prev && g && g.y > prev.y + 100 && g.width < 400 && !(prev.x >= g.x && prev.x <= g.x + g.width);
-        if (g && g.type === 'solid' && !g.broken && !g.push && !g.chase && !g.mud && g.width >= 60 && !fellOnto && g.pit !== 'hurt') {
+        if (g && g.type === 'solid' && !g.broken && !g.push && !g.chase && !g.mud && !g.lean && g.width >= 60 && !fellOnto && g.pit !== 'hurt') {
           // (a stage with hurt floors: a pillar, a piece with a mushroom on it and hurt floor on both sides, is never the put-back spot, and
           // on a ledge with a mushroom he is put back short of it, never inside the cap, which would throw him at once)
           const hs = this.currentStage.heartFalls, r = g.x + g.width;

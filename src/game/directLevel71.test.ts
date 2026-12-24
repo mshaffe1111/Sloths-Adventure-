@@ -83,14 +83,14 @@ test('from every fall he gets back: he stands still on each tile of 4b, of the w
   const rows: Row[] = [
     { name: '4b', tiles: V.tiles.map((q) => [Y71.cut + mid(q), G - q[2]]), low: [[Y71.cut + 45, G + V.deep], [Y71.cut + 45, G + V.deep - V.ledge], [Y71.cut + 60, G]], home: [Y71.cut + V.home, G] },
     { name: 'the wall', tiles: C.up.flatMap((q, k) => (k === C.plain ? [] : [[Y71.wall + mid(q), G - C.step * (k + 1)] as [number, number]])), low: [[Y71.wall + 60, G]], home: [Y71.wall + C.home, G] },
-    { name: 'the loose road', tiles: Z.tiles.map((q) => [F + mid(q), T]), low: [[F + 700, T + Z.deep], [F + mid(Z.ledge), T + Z.up], [F + 100, T]], home: [F + Z.flag, T] },
+    { name: 'the loose road', tiles: [0, 4, 9].map((k) => [F + Z.road + Z.tile * (k + 0.5), T]), low: [[F + 45, T + Z.deep], [F + 45, T + Z.up], [F + 100, T]], home: [F + Z.flag, T] },
   ];
   for (const s of BOTH) for (const r of rows) for (const [x, y] of r.tiles) {
     const v = road71(s), { sim } = v, h = new Hand(v, 0.35, 1), at = `${s}, ${r.name}, the tile at ${x}`;
     Object.assign(sim.p, { x, y, vx: 0, vy: 0, grounded: true });
     assert.ok(h.wait(5, () => sim.p.grounded && sim.p.y > y + 40), `${at}: it did not let him down`);
     // (along the floor he fell on, over what lies there, to under the ledge)
-    if (r.low.length > 1) h.walk(r.low[1][0] + (r.name === '4b' ? 0 : 60), 12, 10);
+    if (r.low.length > 1) h.walk(r.low[1][0], 12, 10);
     assert.ok(h.climb(r.low.map(([a, b]) => floorAt(sim, a, b)), 14), `${at}: no way back up (x ${sim.p.x.toFixed(0)}, y ${sim.p.y.toFixed(0)})`);
     assert.ok(h.walk(r.home[0], 20, 8), `${at}: not home`);
     assert.ok(h.wait(3, () => v.crack.runs.every((q) => q.phase !== 'down' && q.phase !== 'fall')), `${at}: a tile is not whole again`);

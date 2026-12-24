@@ -36,7 +36,7 @@ const FROM: ReadonlyArray<readonly [From, string]> = [
 ];
 const FIRST: From = FROM.find(([f]) => f === __TOY_FIRST__)?.[0] ?? 'foot';
 const GATES = ['2: the gate', '5: the far gate', '6: the FAR gate', '6: the near gate', '7: the gate', 'J: the gate', '8: the gate', 'Q: the gate overhead', 'K: the gate', '9: gate A', '9: gate B'];
-const TILES = ['3: the tile', ...[1, 2, 4].map((k) => `4: tile ${k}`), ...[1, 2, 3, 4].map((k) => `4b: tile ${k}`), '7: the tile', ...[1, 2, 4, 5].map((k) => `the wall: step ${k}`), 'J: tile 1', 'J: tile 2', '8: the tile', ...[1, 2, 3, 4, 5].map((k) => `R: tile ${k}`), 'Q: the loose tile', 'Q: the last tile', 'K: the tile', 'T1', 'T2', 'T3', 'T4'];
+const TILES = ['3: the tile', ...[1, 2, 4].map((k) => `4: tile ${k}`), ...[1, 2, 3, 4].map((k) => `4b: tile ${k}`), '7: the tile', ...[1, 2, 4, 5].map((k) => `the wall: step ${k}`), 'J: tile 1', 'J: tile 2', '8: the tile', ...Array.from({ length: 10 }, (_, k) => `R: tile ${k + 1}`), 'Q: the loose tile', 'Q: the last tile', 'K: the tile', 'T1', 'T2', 'T3', 'T4'];
 const DOOR_SAYS: Record<string, string> = { trod: 'its toe is trodden on', eye: 'one eye opens', open: 'its mouth is open', blink: 'trodden on again, it blinks' };
 const FACE_SAYS: Record<string, string> = { heard: 'its face is trodden on', move: 'opens', back: 'sags', shut: 'is shut', peek: 'shut, he stands before it' };
 const TILE_SAYS: Record<string, string> = { trod: 'trodden on', lands: 'lies below', home: 'whole again' };
