@@ -10603,7 +10603,7 @@ export class GameEngine {
     const lightNow = gapLight(this.currentStage, this.w5?.lightDrawn);
     setWaterSinks(lightNow && this.w5?.lightView ? deepTone(lightNow, this.currentStage.boughMist) : null);
     if (lightNow) drawGapMist(ctx, this.platforms, dropFloor(this.currentStage), { x0: this.camera.x - 20, x1: this.camera.x + vw + 20, y0: this.camera.y, y1: this.camera.y + vh + 20 }, lightNow, heroMid(this.player), this.gameTime, this.w5?.webSpans, this.mistFloor());
-    const seenAt = seenAfter(this.pieces); // (ENG-W6LEAF: what he must see is drawn after the last wall, hall or tree a piece paints)
+    const seenAt = seenAfter(this.pieces, this.w5); // (ENG-W6LEAF: what he must see is drawn after the last wall, hall or tree a piece paints)
     this.drawWaterAndFlags(ctx, world, seenAt === 'wall');
     // 6-8: the root wall and the hides and arches behind the climb
     if (this.proto?.stilt) drawStiltDecor(ctx, this.proto.stilt, { x0: this.camera.x, x1: this.camera.x + this.camera.viewportWidth, y0: this.camera.y, y1: this.camera.y + this.camera.viewportHeight });
