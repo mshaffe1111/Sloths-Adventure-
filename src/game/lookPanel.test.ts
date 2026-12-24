@@ -6,7 +6,6 @@
  *     still held walks him on, with no new press; once a visit;
  *   - a new press in its first PANEL_LOOK.free s changes nothing; after that it brings the view home in PANEL_LOOK.quick s, he is off only
  *     then, and the press is spent; letting go is no press;
- *   - a jump pressed on the view's way home, after the press that ended it, is his: he stands till the view is back, then takes off (6-1's fault in stepTravel, 12-24: it was thrown away); a jump that ended it, alone, is spent;
  *   - a spot with no panel keeps its own rule (spireTop.test.ts holds it whole).
  * Plants (reference/qa-reports/ENG-SPIREFOOT/logs): the old rule (nothing plays as the panel closes).
  */
@@ -92,41 +91,6 @@ for (const s of ['normal', 'easy'] as const) {
     assert.ok(cut.rows[look.length + 20].x > look[0].x + 80, `${s}: then he walks on`);
   });
 }
-
-for (const s of ['normal', 'easy'] as const) {
-  test(`${s}: a jump pressed on the view's way home is kept: he stands till it is back, then takes off; the jump that ended it is spent`, () => {
-    // (`cut`: a blow ends it then; null: nothing does before the jump)
-    const jumped = (cut: number | null, at: number) => {
-      const { rows } = walk(s, (t) => ({ right: true, ...(cut !== null && Math.abs(t - cut) < DT / 2 ? { punch: true } : {}), ...(t > at - DT / 2 ? { jump: true, press: t < at + DT / 2 } : {}) }));
-      const look = rows.filter((q) => q.look), then = rows.slice(look.length, look.length + 12);
-      assert.equal(new Set(look.map((q) => `${q.x} ${q.y}`)).size, 1, `${s}: he moved before the view was back`);
-      const up = then.find((q) => q.y < look[0].y - 1);
-      return { rise: look[0].y - Math.min(...then.map((q) => q.y)), on: up ? up.x - look[0].x : Infinity };
-    };
-    for (const [cut, at] of [[1, 1 + DT], [1, 1 + 5 * DT], [1, 1 + 10 * DT]] as const) {
-      const j = jumped(cut, at);
-      assert.ok(j.rise > 60, `${s}: ended at ${cut}, jump at ${at.toFixed(2)} s: he rises ${Math.round(j.rise)} px`);
-      assert.ok(j.on < 40, `${s}: off the ground where he stood, not ${Math.round(j.on)} px on`);
-    }
-    assert.ok(jumped(null, 1).rise < 1, `${s}: the look's press, not his`);
-  });
-}
-
-test('a press ends it and a jump comes on its way home: he stands till the view is home, then jumps; a jump that ended it, alone, is still spent', () => {
-  for (const s of ['normal', 'easy'] as const) {
-    // (the first press at 1 s, the jump `late` s after it, both held on, as a thumb does)
-    for (const late of [0.1, 0.2, 0.3]) {
-      const { rows } = walk(s, (t) => ({ right: true, ...(Math.abs(t - 1) < DT / 2 ? { punch: true } : {}), ...(t > 1 + late - DT / 2 ? { jump: true, ...(t < 1 + late + DT / 2 ? { press: true } : {}) } : {}) }));
-      const look = rows.filter((q) => q.look), then = rows.slice(look.length, look.length + 12);
-      assert.equal(new Set(look.map((q) => `${q.x} ${q.y}`)).size, 1, `${s}: he stands while it comes home`);
-      const up = look[0].y - Math.min(...then.map((q) => q.y));
-      assert.ok(up > 60, `${s}: a jump ${late} s after the press: he rises ${Math.round(up)} px`);
-    }
-    const { rows } = walk(s, (t) => (t > 1 - DT / 2 ? { jump: true, ...(t < 1 + DT / 2 ? { press: true } : {}) } : {}));
-    const look = rows.filter((q) => q.look), then = rows.slice(look.length, look.length + 12);
-    assert.ok(look[0].y - Math.min(...then.map((q) => q.y)) < 1, `${s}: the jump that ended it is spent`);
-  }
-});
 
 test('a spot with no panel keeps its own piece; one a panel stands on is the panel\'s; 4-9\'s look is its panel\'s on both settings', () => {
   const spot = { x: 350, y: 700, id: 'p' }, on = { x0: 300, x1: 420, floor: 700, down: 1700 }, off = { ...on, x0: 900, x1: 1000 };

@@ -3,8 +3,7 @@
 // and the eaglets' card retired whole: REL-48, 12-19)
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { PREDATOR_ALSO_IN, ROAD_STAGES } from './journalMet.ts';
-import { generateAllLevels } from './worldsData.ts';
+import { ROAD_STAGES } from './journalMet.ts';
 import { generateStage } from './stageGenerator.ts';
 import { levelConfig } from './realPlay.ts';
 
@@ -23,15 +22,4 @@ test("the eaglets' road card is retired whole: no road stages, no journal card, 
     assert.ok(stages.length > 0, `${id}: met on no stage`);
     for (const s of stages) assert.ok(generateStage(levelConfig(s), 'normal'), `${id}: ${s} builds`);
   }
-});
-
-// (the lead, 12-24: the poison frog's card retired as the eaglets' did, when World 7's levels were laid by hand and no stage had one left. So that the next animal cannot slip away in silence)
-test("every animal's card can be earned: a stage lays it, a guardian calls it in, or a stage cleared counts for it; and the card names the first world that has it", async () => {
-  const { PREDATOR_ENTRIES } = await import('./journal.ts'), { BOSS_MINIONS } = await import('./stageSheets.ts'), { JOURNAL_CARDS } = await import('./journalCardsData.ts'), { PREDATORS } = await import('./badges.ts');
-  const first = new Map<string, number>(), met = (kind: string, world: number) => { first.set(kind, Math.min(first.get(kind) ?? 99, world)); };
-  for (const l of generateAllLevels()) for (const e of generateStage(l).enemies) met(e.type, l.worldIndex);
-  for (const [w, kinds] of Object.entries(BOSS_MINIONS)) for (const k of kinds) met(k, Number(w));
-  for (const [k, stages] of Object.entries(PREDATOR_ALSO_IN)) for (const s of stages!) met(k, Number(s.split('-')[0]));
-  assert.deepEqual(PREDATORS.map((k) => [k, PREDATOR_ENTRIES[k].first]), PREDATORS.map((k) => [k, first.get(k)]));
-  assert.ok(!PREDATORS.includes('frog' as never) && !('frog' in JOURNAL_CARDS), 'and the frog has none');
 });

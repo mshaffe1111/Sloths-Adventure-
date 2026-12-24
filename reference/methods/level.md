@@ -87,4 +87,3 @@ A level is DESIGNED by a person, then built as data, then PLAYED by the bots and
 | 1-6 | BUILD-16/16b/16c (Opus), 11-14 | Worse on time: four builders, bot skills built mid-level | Rule 21 (bots proven on a toy first); World 1 petal note (lead, 11-14) |
 
 Rule changes are proposed by builders in their REPORT's Learned section and approved by the lead after each level's retro.
-- (YES, lead 12-23; proposed by DIRECT-65 on 6-5) Run the bots on all three inputs, touch, Jump button and the default; a gap a light tap can't clear never shows by touch alone.

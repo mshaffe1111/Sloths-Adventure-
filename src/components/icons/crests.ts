@@ -7,6 +7,7 @@
 import { GUARDIANS } from '../../game/badges.ts';
 import { DRAKE_ATLAS_SIZE, DRAKE_FRAMES } from '../../game/drakeAtlasData.ts';
 import { CROC_ATLAS_SIZE, CROC_FRAMES } from '../../game/crocAtlasData.ts';
+import { GOLEM_ATLAS_SIZE, GOLEM_FRAMES } from '../../game/golemAtlasData.ts';
 import { IRONCLAW_ATLAS_SIZE, IRONCLAW_FRAMES } from '../../game/ironclawAtlasData.ts';
 import { MONARCH_ATLAS_SIZE, MONARCH_FRAMES } from '../../game/monarchAtlasData.ts';
 import { PROWLER_ATLAS_SIZE, PROWLER_FRAMES } from '../../game/prowlerAtlasData.ts';
@@ -47,7 +48,7 @@ const u = {
   sovereign: new URL('../../assets/enemies/sovereign-atlas.webp', import.meta.url).href,
   queen: new URL('../../assets/enemies/queen-atlas.webp', import.meta.url).href,
   reaver: new URL('../../assets/enemies/reaver-atlas.webp', import.meta.url).href,
-  golem: new URL('../../assets/w7/golem-crest.webp', import.meta.url).href,
+  golem: new URL('../../assets/enemies/golem-atlas.webp', import.meta.url).href,
   monarch: new URL('../../assets/enemies/monarch-atlas.webp', import.meta.url).href,
   drake: new URL('../../assets/enemies/drake-atlas.webp', import.meta.url).href,
   ironclaw: new URL('../../assets/enemies/ironclaw-atlas.webp', import.meta.url).href,
@@ -68,8 +69,7 @@ const spec = (name: string, url: string, atlas: { w: number; h: number }, frames
   s,
 });
 
-/** (7: his great face as he looks at Pokey, laid together by golemStone.ts out of ART-W6's carving and kept small; DIRECT-65)
- *  worlds 1 to 10 in order, then the secret guardian. Windows were framed by eye on the painted frames (see the crest sheet in the UI report). */
+/** worlds 1 to 10 in order, then the secret guardian. Windows were framed by eye on the painted frames (see the crest sheet in the UI report). */
 export const CRESTS: Record<string, CrestSpec> = {
   '1': spec(GUARDIANS[0], u.venom, VENOM_ATLAS_SIZE, VENOM_FRAMES, 'idle', 0.5, 0.5, 124),
   '2': spec(GUARDIANS[1], u.croc, CROC_ATLAS_SIZE, CROC_FRAMES, 'roar', 0.8, 0.4, 122),
@@ -77,7 +77,7 @@ export const CRESTS: Record<string, CrestSpec> = {
   '4': spec(GUARDIANS[3], u.sovereign, SOVEREIGN_ATLAS_SIZE, SOVEREIGN_FRAMES, 'idle', 0.68, 0.33, 88),
   '5': spec(GUARDIANS[4], u.queen, QUEEN_ATLAS_SIZE, QUEEN_FRAMES, 'idle2', 0.5, 0.45, 120),
   '6': spec(GUARDIANS[5], u.reaver, REAVER_ATLAS_SIZE, REAVER_FRAMES, 'idle', 0.55, 0.2, 100),
-  '7': spec(GUARDIANS[6], u.golem, { w: 260, h: 296 }, { face: { x: 0, y: 0, w: 260, h: 296 } }, 'face', 0.5, 0.52, 236),
+  '7': spec(GUARDIANS[6], u.golem, GOLEM_ATLAS_SIZE, GOLEM_FRAMES, 'roar', 0.5, 0.28, 84),
   '8': spec(GUARDIANS[7], u.monarch, MONARCH_ATLAS_SIZE, MONARCH_FRAMES, 'screech', 0.5, 0.42, 110),
   '9': spec(GUARDIANS[8], u.drake, DRAKE_ATLAS_SIZE, DRAKE_FRAMES, 'enrage', 0.82, 0.45, 100),
   '10': spec(GUARDIANS[9], u.ironclaw, IRONCLAW_ATLAS_SIZE, IRONCLAW_FRAMES, 'idle', 0.62, 0.3, 150),
