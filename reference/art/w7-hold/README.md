@@ -25,5 +25,5 @@ Nothing he stands on moves. Two things to know:
 
 ## Not done
 - Nobody has played it in paint; the pictures are stills.
-- The hand that lifts him back up (`drawPalm`) and the stuck piece are drawn but I have not seen them on the screen.
+- The hand that lifts him back up is seen only in a set pose (`lifting-hand.jpg`), not in a real lift; the stuck piece not at all.
 - Not looked at: Easy, a real phone, the whole test suite, `paintcheck`.
