@@ -81,9 +81,9 @@ export function drawSentryMan(g: G, m: Man, t: number): void {
   if (m.dust) { g.save(); g.translate(m.x, m.y); dust(g, m.dust); if (m.phase === 'shivers') { g.fillStyle = '#d9cfb8'; for (let i = 0; i < 9; i++) { const u = (m.t * 1.7 + i * 0.13) % 1; g.globalAlpha = 1 - u; g.fillRect(-20 + ((i * 17) % 41), -70 + 68 * u, 3, 3); } } g.restore(); }
 }
 /** a friend out of the picture: a round window at the edge of the screen, its point toward him (screen px) */
-export function drawWindow(g: G, m: Man, x: number, y: number, side: -1 | 1, t: number): void {
+export function drawWindow(g: G, m: Man, x: number, y: number, side: -1 | 1, t: number, size = 1): void {
   const r = 27, k = 0.72;
-  g.save(); g.translate(x, y);
+  g.save(); g.translate(x, y); g.scale(size, size);
   g.fillStyle = '#26262b'; g.beginPath(); g.moveTo(side * (r + 10), 0); g.lineTo(side * (r - 5), -11); g.lineTo(side * (r - 5), 11); g.closePath(); g.fill(); g.beginPath(); g.arc(0, 0, r, 0, 7); g.fill();
   g.beginPath(); g.arc(0, 0, r - 3, 0, 7); g.fillStyle = '#fffbe8'; g.fill(); g.clip();
   const low = m.pit ? 13 + 2 * Math.sin(t * 9) : 0; g.scale(k, k);

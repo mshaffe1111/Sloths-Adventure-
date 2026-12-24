@@ -127,13 +127,13 @@ export class SentryPiece implements StagePiece {
   /** who is out of the picture and wanted, and on which side: a small round window at that edge shows him: down in the sand; walking on, while he is waited for at the door; and, when
    *  Pokey has stood there three seconds, the one who still sleeps */
   behind(v: PieceHost['view']): Array<{ m: Man; side: -1 | 1 }> {
-    const a = v.x - 8, b = v.x + v.w / v.zoom + 8;
+    const a = v.x - 8, b = v.x + v.w + 8; // (the view is in world px, and so is the 'screen' layer, less its left and top)
     return this.men.men.filter((m) => m.row.comes && !m.stands && (!!m.pit || (this.men.haste && (m.phase === 'awake' || m.phase === 'inside')) || (this.doorT > 3 && m.phase === 'asleep')) && (m.x < a || m.x > b)).map((m) => ({ m, side: m.x < a ? -1 : 1 }));
   }
   private drawLeft(ctx: CanvasRenderingContext2D, host: PieceHost) {
     const v = host.view, seen = { [-1]: 0, [1]: 0 };
     for (const { m, side } of this.behind(v)) {
-      const y = Math.max(150, Math.min(v.h - 120, (this.hall!.row.plate.floor - v.y) * v.zoom - 74)), n = 40 + 60 * seen[side]++, x = side < 0 ? n : v.w - n; drawWindow(ctx, m, x, y, side, host.t);
+      const k = 1 / v.zoom, y = Math.max(150 * k, Math.min(v.h - 120 * k, this.hall!.row.plate.floor - v.y - 74 * k)), n = (40 + 60 * seen[side]++) * k, x = side < 0 ? n : v.w - n; drawWindow(ctx, m, x, y, side, host.t, k);
     }
   }
   /** (as he opens his eyes and lifts his moss he is drawn over Pokey: that is the second to see him in) */
