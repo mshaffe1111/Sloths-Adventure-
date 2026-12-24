@@ -113,6 +113,8 @@ and the tenth's chair is always the far right corner. Before, he walked along th
   By touch (`crownsplay.mjs --snail`): fetched, and on to the door, upright, sideways and on Easy, no hearts lost. In gray it is a dark flower; stills/snail-* are with the gray switched off.
 - **Speed:** ENG-LIGHT's switch is in (`lean: true`, with ENG-W6MUD's channel). NOT measured on this version.
 - **Painted:** PAINTED.md says what reads wrongly with the gray off, and what is cured.
+- **OPEN, the engine's (the lead, 12-24):** on a phone that has never seen it, the shrine's LESSON ("Reach the shrine to finish the stage.") comes on the tenth chair and stays up over his own chair and all ten looking. lessons.ts goalAskable asks it
+  599 to 748 px from the door as the crow flies; the tenth is 660 away, with a wall and a ride between. Cause and a tried diff are with ENG-W6A: tools/goalLesson.mts, tools/goal-lesson.trial.patch.
 - The giants' shins are not built.
 - "Who did I sit down next?" is in: said and read whole in all 5 of 12 child's runs with three wrong or more, never in the other 7 (`npx tsx tools/inspect/crownsLines.ts --wrong`).
 - **PASSED IN GRAY by the lead, 9:03 PM,** played whole both ways up on 5808d161c: 2:34 upright with one heart lost at the second chair over the water, 2:45 sideways with two wrong answers and none. READ-1 reads it cold next.
