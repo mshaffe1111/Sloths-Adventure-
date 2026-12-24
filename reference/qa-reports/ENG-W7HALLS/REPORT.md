@@ -1,3 +1,16 @@
+# 8:25 PM: ACCEPTED IN GRAY by the lead (8:18 PM, played whole twice at a633b3d438d947265b8347c59468905f351b8b44). It counts when READ-2 has read it cold
+
+**Now on REL-52's candidate for version 3:** 8c634cfbe7d47f5c5f5e93ae0014fbe10115b3f0 + `w7halls-3-on-8c634cfbe7.bundle` = **c0c5d77185292ad2d47e89d8b7a93607f0936dac** (branch `w7halls-3`, ten commits, plain to merge; their names `ends()` and `brokenEnds()`).
+Two things are newer in it than what the lead played:
+- **The great face never slides and tips for ever** (DIRECT-54's question). At a633b3d438 it did: on Normal, of those who moved and then stood still, 5 to 18 in 100 places. Now the three help at once from the second slide on (the third, for one who has not moved at all). Every place, both settings: home after 25 s at the latest, 4 slides
+  at the most (`still.ts`; the test holds it). So somebody who never touches his thumb gets him together too, slowly.
+- **The light of the nine words is made once.** It was a blur drawn in every frame, which the rules forbid, and the draw check never sees the end of a level.
+- The bound on TIME is the real one for the face, the number of slides only beside it (the lead, 8:18 PM).
+CHECKED on this base: 119 tests, types, generality; lock 832beaaab7e74bf26b8b21f536b4fa40096640ab against 8c634cfbe7: 816 of 816 builds the same (after it only the words' light); draw check of 7-61, 62, 64, 68, 69 and 7-59 itself, both ways up: PASS, worst 3.6 of 7.5 screens of pictures, 72 of 400 pictures, 249 of 1800 fills in what I
+read. RUNNING: the gate's own draw check, clipcheck, paintcheck.
+
+---
+
 # 8:03 PM: READ-1's finds cured. THE HASH TO PLAY
 
 World 7's base fa69c7ebd6b185ace4f37e10b05a85b6a5e6e0cd + `w7halls-next-on-fa69c7ebd6.bundle` = **a633b3d438d947265b8347c59468905f351b8b44** (`git fetch <bundle> w7halls-next`). The app: `?fixture=golem-hall` (7-59). The toy page: `python3 tools/testlink/build.py --toy hall3`.
