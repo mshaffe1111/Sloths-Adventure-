@@ -3,3 +3,7 @@ Rough scripts that played World 8's gray toys through `../handplay.mjs`. They re
 `me.mjs` the thumbs (two of them: one steers, one flicks; one finger alone fails today: a quick flick up that starts on the middle or right half goes deaf to sideways, a fault of the live touch code that READ-1 found, to be cured after World 7) · `run.mjs` leaf to leaf (8-1) · `moth.mjs` 8-5 · `troop.mjs` (two thumbs), `one.mjs` (one thumb), `babies2.mjs` 8-3 · `herd2.mjs` with `hb.mjs` 8-7 whole (`herd.mjs`: its first look) · `v.mjs` on to a vine · `push.mjs` off it: a held push hops him off, so does a slanted flick (`leave.mjs`); a straight one climbs · `tree.mjs`, `rock.mjs` (the cradle) 8-8.
 Start handplay.mjs on a port first; each script's arguments stand in its first lines. Some have a port or a level's place written in.
 A trap: `run.mjs` walks to the edge of anything wider than 130 px before it leaps, so on a wide leaf the look is longer than the number given (it cost 8-1 a false "too tight").
+
+`moth5.mjs <port> <name> <secs> <late ms> <jitter ms> [film|trace]`: the whole of 8-5 (the moth), or its last gap: takes her, throws her when a bud glows,
+meets her again, lands. `HOLD=1` keeps the thumb to the right while she drops; without it the hand leans back over her. `FIRST=1` stops at the first fall.
+`moon.mjs <port> <name> <lip x> one|two`: from the last bank, jumps at the lip into the moon and times it to the end.
