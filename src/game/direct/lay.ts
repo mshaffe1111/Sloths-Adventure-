@@ -2178,7 +2178,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     ...(digs.length ? { softMud: digs } : {}), ...(dotRows.length ? { dotPlaces: dotRows } : {}), ...(jacks.length ? { jackfruit: jacks } : {}), ...(bells.length ? { bells } : {}), ...(prints.length ? { footprints: prints } : {}), // (ENG-W6MUD)
     ...(tides.length ? { tides } : {}), ...(wheels.length ? { wheels } : {}), ...(buckets.length ? { buckets } : {}), ...(tanks.length ? { tanks } : {}), ...(lookAlong.length ? { lookAlong } : {}), ...(thorns.length ? { thorns } : {}), // [ENG-W6TIDE]
     ...(fists.length ? { fists } : {}), ...(wallWater.length ? { wallWater } : {}), ...(climbStones.length ? { climbStones } : {}), ...(noses.length ? { noses } : {}), // (ENG-W6LEAF)
-    ...(L.beats.some((b) => b.missFloors?.length) ? { missFloors: L.beats.flatMap((b) => b.missFloors ?? []) } : {}), ...(birds.length ? { birds } : {}), ...(great ? { greatBird: great } : {}), // (ENG-W6LEAF)
+    ...(L.beats.some((b) => b.missFloors?.length) ? { missFloors: L.beats.flatMap((b) => b.missFloors ?? []) } : {}), ...(birds.length ? { birds } : {}), ...(great ? { greatBird: great, quietDoor: true as const } : {}), // (ENG-W6LEAF)
     ...(L.beats.some((b) => b.hands) ? { hands: L.beats.find((b) => b.hands)!.hands } : {}), ...(roofs.length ? { roofLeaves: roofs } : {}), ...(inDark.length ? { inDark } : {}), // (ENG-W6LEAF)
     ...(L.stroke ? { stroke: L.stroke } : {}), // (ENG-W6STROKE)
     ...(neighbours ? { neighbours } : {}), // (ENG-W6HERD)

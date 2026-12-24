@@ -127,6 +127,7 @@ test('the forks (the lead, 12-23): as high as the right stone, across the water 
   assert.deepEqual(forks.map(([k]) => k), [9, 11, 13, 14, 16]);
   assert.ok(forks.every(([, s]) => s.fork!.at === 0), 'off the floor: a wrong one costs the hop down');
   assert.deepEqual(forks.filter(([, s]) => s.fork!.easy).map(([k]) => k), [11, 16]);
+  assert.deepEqual(forks.filter(([, s]) => s.fork!.sly).map(([k]) => k), [14, 16], 'three that frown, before one that hides it');
   for (const [k, s] of forks) {
     const { at: i, x } = s.fork!, [rx, h] = s.stones[i], from = s.stones[i - 1]?.[0], on = s.stones[i + 1];
     assert.ok(h <= 200, `storey ${k}: ${h} px over its floor: a fall from there costs a heart`);

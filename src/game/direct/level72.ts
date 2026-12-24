@@ -25,7 +25,7 @@ export const WALL_72 = { shaft: 420, wall: 26, plank: 72, peg: 44, door: 132, fl
 type At = readonly [number, number];
 /** a storey: how high; its stones in their one order [middle from the shaft's left side, px over its floor]; the beams of its stair (odd: in at the far end, out at the near one); over which stones a petal
  *  hangs; on which beams a bird sleeps at the far end; a nose: its middle, how high its ledge is, how high it throws him over the floor, and the petals over it */
-export interface Storey { h: number; stones: readonly At[]; beams: number; petals?: readonly number[]; birds?: readonly number[]; nose?: { x: number; over: number; up: number; small?: number; petals: readonly At[] }; /** a plain ledge across the shaft [from, to, px over the storey's floor] */ /** A FORK (the lead, 12-23: "a character, not a trap"): beside the right stone `at` (counted from 0) stands the cross one, as high, at x on the other side of the water, and leads nowhere. `easy`: on Easy too */ fork?: { at: number; x: number; easy?: true }; shelf?: readonly [number, number, number]; flag?: true; heart?: true; /** how wide the stair's room is (px; ROOM_72): as narrow as it can be with the stair still a third longer than the stones for the quickest thumb there is (water/cheat.mjs, 12-23) */ room?: number }
+export interface Storey { h: number; stones: readonly At[]; beams: number; petals?: readonly number[]; birds?: readonly number[]; nose?: { x: number; over: number; up: number; small?: number; petals: readonly At[] }; /** a plain ledge across the shaft [from, to, px over the storey's floor] */ /** A FORK (the lead, 12-23: "a character, not a trap"): beside the right stone `at` (counted from 0) stands the cross one, as high, at x on the other side of the water, and leads nowhere. `easy`: on Easy too */ fork?: { at: number; x: number; easy?: true; /** it sleeps without a frown, and frowns only once he has come near and stepped back */ sly?: true }; shelf?: readonly [number, number, number]; flag?: true; heart?: true; /** how wide the stair's room is (px; ROOM_72): as narrow as it can be with the stair still a third longer than the stones for the quickest thumb there is (water/cheat.mjs, 12-23) */ room?: number }
 const RIGHT: readonly At[] = [[285, 82], [378, 165], [285, 248]], FIVE: readonly At[] = [...RIGHT, [378, 330], [285, 412]], left = (l: readonly At[]): At[] => l.map(([x, h]) => [WALL_72.shaft - x, h]);
 export const ROOM_72 = 540;
 export const FIRST_WALL: readonly Storey[] = [
@@ -48,11 +48,11 @@ export const SECOND_WALL: readonly Storey[] = [
   { h: 495, stones: FIVE, beams: 3, room: 400, petals: [1, 4], birds: [0, 2], flag: true, fork: { at: 0, x: 135, easy: true } },
   { h: 600, stones: [], beams: 3, room: 380, birds: [1], nose: { x: 290, over: 70, up: 670, small: 0.72, petals: [[260, 300], [260, 400], [260, 500]] }, heart: true },
   { h: 495, stones: [[378, 82], [265, 165], [140, 248], [265, 330], [378, 412]], beams: 3, room: 465, petals: [2, 4], birds: [2], fork: { at: 0, x: 50 } },
-  { h: 495, stones: [[50, 82], [170, 165], [290, 248], [378, 330], [265, 412]], beams: 3, room: 530, petals: [1, 3], birds: [1], flag: true, fork: { at: 0, x: 378 } },
+  { h: 495, stones: [[50, 82], [170, 165], [290, 248], [378, 330], [265, 412]], beams: 3, room: 530, petals: [1, 3], birds: [1], flag: true, fork: { at: 0, x: 378, sly: true } },
   // THE CRUX: no stone leads up from the one at 82 but the nose. The sneeze alone always sets him down on a shelf (nothing in this world repeats itself without telling him why: READ-2 and the lead, 12-23;
   // before, who did not ask the stone first came down on the nose again, for ever). The stone at 82 is the one that comes out over the shelf: asked first it is there already, else it follows him, a breath later
   { h: 674, stones: [[378, 82], [378, 505], [285, 590], [295, 421]], beams: 3, room: 600, petals: [1, 3], birds: [0], nose: { x: 200, over: 70, up: 410, small: 0.7, petals: [] }, shelf: [110, 420, 337], heart: true },
-  { h: 825, stones: [[50, 82], [170, 165], [290, 248], [378, 330], [265, 412], [140, 495], [265, 577], [378, 660], [265, 742]], beams: 5, room: 650, petals: [1, 3, 5, 7], birds: [0, 3], flag: true, fork: { at: 0, x: 378, easy: true } },
+  { h: 825, stones: [[50, 82], [170, 165], [290, 248], [378, 330], [265, 412], [140, 495], [265, 577], [378, 660], [265, 742]], beams: 5, room: 650, petals: [1, 3, 5, 7], birds: [0, 3], flag: true, fork: { at: 0, x: 378, easy: true, sly: true } },
 ];
 
 export interface WallAt { /** the far side of its widest stair room, the wall behind the shaft, the shaft's two sides */ far: number; wall: number; x0: number; x1: number; /** the floors, lowest first; the last is the top */ ys: number[]; places: StonePlace[]; beams: Array<{ k: number; i: number; x0: number; x1: number; y: number }>; pegs: Array<{ k: number; x: number; y: number }>; /** where a small bird sleeps */ birds: Array<{ x: number; y: number; x0: number; x1: number }> }
@@ -98,7 +98,7 @@ type Laid = Required<Pick<Beat, 'floors' | 'beams' | 'petals' | 'flags' | 'heart
 /** the wall's rows. `turn`: which of the three stones the first place is (they go on in their one order from wall to wall) */
 function layWall(storeys: readonly Storey[], W: WallAt, turn: number, set: Setting): Laid {
   const T = WALL_72, out: Laid = { floors: [], beams: [], petals: [], flags: [], hearts: [], climbStones: [], noses: [], birds: [] };
-  const forks: Array<{ of: number; at: StonePlace }> = [];
+  const forks: Array<{ of: number; at: StonePlace; sly?: true }> = [];
   let n = 0;
   storeys.forEach((s, k) => {
     const y = W.ys[k], up = W.ys[k + 1], stair = W.wall - (s.room ?? ROOM_72);
@@ -119,7 +119,7 @@ function layWall(storeys: readonly Storey[], W: WallAt, turn: number, set: Setti
     if (s.shelf) out.floors.push(slab(W.x0 + s.shelf[0], W.x0 + s.shelf[1], y - s.shelf[2], T.floor));
     if (s.flag) out.flags.push({ x: W.x0 + 70, floor: y });
     if (s.heart) out.hearts.push({ x: W.x0 + 40, floor: y });
-    if (s.fork && (set === 'normal' || s.fork.easy)) forks.push({ of: n + s.fork.at, at: { x: W.x0 + s.fork.x, y: W.places[n + s.fork.at].y } });
+    if (s.fork && (set === 'normal' || s.fork.easy)) forks.push({ of: n + s.fork.at, at: { x: W.x0 + s.fork.x, y: W.places[n + s.fork.at].y }, sly: s.fork.sly });
     n += s.stones.length;
   });
   out.beams.push(...W.beams.map(({ x0, x1, y }) => ({ x0, x1, y, thick: T.beam })));
@@ -129,7 +129,7 @@ function layWall(storeys: readonly Storey[], W: WallAt, turn: number, set: Setti
   const row: ClimbRow = { x0: W.x0, x1: W.x1, stones: [
     ...[0, 1, 2].map((i) => ({ places: W.places.filter((_, j) => (j + turn) % 3 === i), ...(i === 2 ? { sleepy: T.sleepy } : {}) })),
     // (a fork's cross one, one each; its rival is the right stone's place there, counted among that stone's own)
-    ...forks.map(({ of, at }) => { const stone = (of + turn) % 3; return { places: [at], home: true as const, rival: { stone, place: W.places.slice(0, of).filter((_, j) => (j + turn) % 3 === stone).length } }; }),
+    ...forks.map(({ of, at, sly }) => { const stone = (of + turn) % 3; return { places: [at], home: true as const, ...(sly ? { sly } : {}), rival: { stone, place: W.places.slice(0, of).filter((_, j) => (j + turn) % 3 === stone).length } }; }),
   ] };
   out.climbStones.push(row);
   return out;

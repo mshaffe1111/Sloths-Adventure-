@@ -4,7 +4,7 @@
  *   npx tsx tools/difficulty/climb72.ts [--n 20] [--easy] [--who ordinary] [--wide]
  * What makes it miss is what makes a thumb miss: it looks and is late; it slides, and the flick comes a little after; it lets go when it thinks he will come down right, a little late too, and then
  * he glides on. It never steers back in the air. IT KNOWS WHICH STONE IS NEXT: it says nothing about looking for it, so of a storey that is hard by looking it sees only the hops.
- * AT A FORK it does not know: with `--wrong 0.5` it takes the cross stone that often, until the right one has stirred for it (STONE.tries), and then climbs on from wherever that left it.
+ * AT A FORK it does not know: with `--wrong 0.5` it takes the cross stone that often (`--sly 1`: a sly one so often), until the right one has stirred for it (STONE.tries), and then climbs on from wherever that left it.
  */
 import '../../src/game/headlessDom.ts';
 import { DT, type Pad } from '../../src/game/realPlay.ts';
@@ -36,7 +36,7 @@ export function climb(setting: Setting, who: Who, seed: number, row: 0 | 1, wide
     if (crossed) { const hurt = price.log.length; wait(HABITS.see + rnd() * H.late); const d: Pad = crossed.x - W.x0 < 210 ? { right: true } : { left: true }; for (let q = 0; q < 90 && p.grounded && Math.abs(p.y - crossed.y) < 4; q++) frame(d); land(); if (price.log.length > hurt) o.hearts[k]++; continue; }
     let next = all.find((q) => q.y < p.y - 8 && q.y > over);
     const lure = next && cross.find((q) => q.s.rival!.stone === next!.i && q.s.rival!.place === next!.at);
-    if (lure && p.y - lure.y <= 95 && (tried.get(lure.i) ?? 0) < STONE.tries[setting === 'easy' ? 0 : 1] && rnd() < wrong) { tried.set(lure.i, (tried.get(lure.i) ?? 0) + 1); o.lured[k]++; next = lure; }
+    if (lure && p.y - lure.y <= 95 && (tried.get(lure.i) ?? 0) < STONE.tries[setting === 'easy' ? 0 : 1] && rnd() < (lure.s.sly && wrong ? Number(arg('sly', String(wrong))) : wrong)) { tried.set(lure.i, (tried.get(lure.i) ?? 0) + 1); o.lured[k]++; next = lure; }
     const stone = next && p.y - next.y <= 95 ? next : null, paid = price.log.length;
     if (onNose) {
       const caught = all.find((q) => q.y < nose.y - 200 && q.y > over), to = caught?.x ?? nose.x + (nose.x - W.x0 < 250 ? 110 : -110), y = caught?.y ?? over;
