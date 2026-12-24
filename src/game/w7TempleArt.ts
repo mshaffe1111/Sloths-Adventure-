@@ -116,6 +116,8 @@ export function highLedge(p: Platform, banks: readonly Platform[]): { foot: numb
 /** a high ledge's wall runs this far under the floor beside it, the soil coming back over its last FOOT_FADE px */
 const FOOT_DEEP = 150;
 const FOOT_FADE = 110;
+/** how far under the walking line a high wall's outer side starts to be worn (px) */
+const WORN_FROM = 34;
 /** how wide the soil wraps round a high ledge's corner (px), give or take its wobble */
 const WRAP_W = 26;
 
@@ -140,6 +142,21 @@ export function drawW7TempleWall(
   // (to the bank's own edges: the painted end wraps the soil round its corner afterwards)
   const x0 = view ? Math.max(p.x, view.x0 - 20) : p.x, x1 = view ? Math.min(p.x + p.width, view.x1 + 20) : p.x + p.width;
   if (x1 <= x0) return true;
+  // (over a drop its outer side is worn, a few px in here and there: to the bank's own edge all the way down it was a ruler's cut against the open air. True for the first WORN_FROM px under the
+  // walking line, so the ground still ends where he falls)
+  const worn = (right: boolean): Array<[number, number]> => {
+    const edge = right ? p.x + p.width : p.x, on = right ? wrap.right : wrap.left, d = right ? -1 : 1, out: Array<[number, number]> = [[edge, p.y - 6]];
+    for (let y = p.y + WORN_FROM; y < end + 24; y += 14) out.push([on ? edge + d * Math.max(0, Math.min(1, (y - p.y - WORN_FROM) / 40) * (6 + 4 * Math.sin(y * 0.041 + edge) + 3.5 * Math.sin(y * 0.137 + edge * 0.3))) : edge, y]);
+    out.push([out[out.length - 1][0], end + 26]);
+    return out;
+  };
+  const sideL = worn(false), sideR = worn(true);
+  ctx.save();
+  ctx.beginPath();
+  sideL.forEach((q, i) => (i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1])));
+  for (let i = sideR.length - 1; i >= 0; i--) ctx.lineTo(sideR[i][0], sideR[i][1]);
+  ctx.closePath();
+  ctx.clip();
   ctx.save();
   ctx.beginPath();
   ctx.rect(x0, top, x1 - x0, end - top + 2);
@@ -186,6 +203,18 @@ export function drawW7TempleWall(
     }
     ctx.restore();
   }
+  // (its worn side's own ink, on the stone: gone with the wall where the soil takes over)
+  for (const [on, pts] of [[wrap.left, sideL], [wrap.right, sideR]] as const) {
+    if (!on) continue;
+    ctx.save();
+    ctx.strokeStyle = 'rgba(22, 18, 12, 0.85)';
+    ctx.lineWidth = 5;
+    ctx.lineJoin = 'round';
+    ctx.beginPath();
+    pts.filter((q) => q[1] >= p.y + WORN_FROM && (end >= bottom || q[1] <= end - FOOT_FADE)).forEach((q, i) => (i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1])));
+    ctx.stroke();
+    ctx.restore();
+  }
   // (the soil comes back over the wall's last FOOT_FADE px, in steps of rising strength)
   if (end < bottom) {
     // (the last step at full strength, overlapping the wall's end by a few px: no trace of the wall below it)
@@ -201,6 +230,7 @@ export function drawW7TempleWall(
       ctx.restore();
     }
   }
+  ctx.restore();
   return true;
 }
 
