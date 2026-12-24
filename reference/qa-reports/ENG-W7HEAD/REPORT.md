@@ -27,3 +27,46 @@ World 7 is a local branch, so the work is carried here as a bundle: `git fetch r
 The numbers are in `headRoll.ts` (HEAD). A bad row throws in words (`headFaults`).
 
 **For the level builder:** walls on the closed side of the first floor are yours to lay (a floor 50 px deep or more is a wall); the toy has one. The stopper is 420 px high, and the head pushes it out by itself.
+
+# TWO HEADS, ONE SLOTH (Matt's pick for 7-4; toys 7-41 the ride with both, 7-42 the hard place alone)
+
+`git fetch reference/qa-reports/ENG-W7HEAD/w7heads2.bundle local-w7head` (49907b3ca, on version 2 of World 7's one base; it holds the sentries' last commit too). Pictures: `two-heads-sideways.webp`, `two-heads-upright.webp`, gray.
+
+**Worst first**
+- **Nobody has played it by finger yet,** and there is no toy page for it yet. The hands below are programs I made up; how a real child takes to it is not known.
+- **I cannot hear.** The two snores (one low, one higher with a whistle) and the rumble in threes are written, not listened to.
+- **Most hands lose the second one at the wall** (my floor 6, floor 7 of the level) and come to the landing with only one: 33 of 40 ordinary hands, 24 of 40 children. That is what the landing is for, and all of them fetch it, up the vines; but whoever finds it a chore will find it so there.
+- **The painted heads (ART-W6) are not in yet;** these are my gray ones.
+- Both beds and the face are gray and code-drawn, and nobody has been asked to paint them.
+
+**The face, "both at the same time" (40 made-up hands each, Normal; how often it yawns before it opens; no heart lost by it)**
+
+| An eye stays open | near and far bed: sure / ordinary / child | both beds as far: sure / ordinary / child |
+|---|---|---|
+| 1.4 s (SCOUT-W7's sum) | 0 / 1.4 / 3.8 | 0 / 2.1 / 4.7 |
+| 1.8 s | 0 / 1.1 / 3.1 | 0 / 1.6 / 4.4 |
+| **2.2 s (built)** | **0 / 0.9 / 2.5** | 0 / 0.9 / 3.3 |
+
+So near-and-far STAYS: it is the easier one, not the harder, because whoever sends the far one first gets time back. Easy 3.8 s; every miss makes it 0.5 s longer.
+
+**What differs from SCOUT-W7's page, by my hand**
+- On a landing a head goes to a bed only by a word he gave it on the floor above. With none it lies down beside the middle, on its own bed's side. (On the page it kept its way there too; then both could find their beds with nobody having changed over.)
+- A sleeper that lies BEHIND the one that bumps it (at the wall) rolls round it during the breath, and then goes first, as the page says.
+
+| The lead's rules | |
+|---|---|
+| He can ride either: a hop with the thumb toward the other, up to 210 px; it is no word to the one he leaves | CHECKED |
+| The one he leaves rolls on the way he last leaned it, floor after floor, his word kept for the next floor | CHECKED |
+| A bump: both wait a breath, he stays on, both go to the open end, the sleeper first | CHECKED |
+| At a wall it stops, shuts its eyes, snores till he comes; on it, his lean is for THIS floor | CHECKED |
+| Never one on or in the other, never out of its floor; it waits at the edge till there is room | CHECKED, every frame of 2,000 random hands |
+| Never lost: a vine under every opening, a wall at every closed end, checked as the level is laid | CHECKED |
+| Easy: the empty one waits at the edge of each floor till he is on that floor or below | CHECKED |
+| Out of the picture: a round window at that edge and height, its eyes open or shut | CHECKED |
+| A fall between two that roll: a heart on Normal, none on Easy, and he stands on the floor | CHECKED |
+| Put back at a flag: both sleep on his floor; a shut landing is whole again | CHECKED |
+| **2,000 random hands,** 20 s each, put back now and then: both heads can always still be brought down | CHECKED, 2,000 of 2,000 (`npx tsx tools/inspect/headsPlay.ts --hands 1-2000`) |
+| 23 tests; 25 planted faults, all red | CHECKED |
+| Lock and draw check | running as this is written |
+
+**To lay two:** on the head's row `second: { k, at }`, `homes`, `hollow`; on a floor `roll`, `land: { beds: [round, three-cornered], rest, eyes }`. Moments: `heads:heard`, `heads:wrong`, `heads:met`, `heads:one` (three seconds on a landing with only one), `heads:missed` (the face has yawned twice), `heads:open:<n>`. For the bodies: `HeadPiece.takeHead(n)`; to draw one: `drawHead(g, x, y, turn, open, look, press, oh, n)` in `headArt.ts`.
