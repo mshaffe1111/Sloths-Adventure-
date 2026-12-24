@@ -33,5 +33,5 @@ He has just scratched himself, and said the one whole sentence of his life: *"I 
 ## For the builder (DIRECT-65), after Matt's yes
 - `victoryScenes.test.ts:20` wants every such card to begin with VICTORY. It changes only together with Matt's yes, and only for this one.
 - The hint stands twice: `storyChapters.ts:36` and `sceneList.ts:60` (there it is made for all ten; only 7 differs, the title too).
-- `worldsData.ts:162`, his boss quote "None... may... pass. Take... your time.", goes to the engine as `dialogueIntro`. If it is shown anywhere before the fight, he speaks too early. NOT CHECKED where it shows.
+- His boss quote in `worldsData.ts:162`, "None... may... pass. Take... your time.", is shown nowhere (searched: `bossQuote` and `dialogueIntro` are only handed on, never drawn). It may stay.
 - Tips: `storyBosses.ts:146`, `bossDefs.ts` BOSS_TIPS 7.
