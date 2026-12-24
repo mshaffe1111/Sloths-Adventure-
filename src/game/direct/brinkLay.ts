@@ -40,7 +40,7 @@ export interface BrinkRoom extends BigRoom {
 const STEP = 8;
 /** the wall at its far end: how wide, and how far over the highest ledge of its room. He comes 84 over a ledge at the top of its vine, and 200 more with a double jump on Easy: at 290 over
  *  the floor he went over it in every room but the last (DIRECT-62, 12-23) */
-export const WALL = { w: 26, over: 360 } as const;
+export const WALL = { w: 56, over: 360 } as const;
 /** how high a room's wall stands over the floor it stands on */
 export const wallH = (r: BigRoom): number => Math.max(r.enter, ...r.floors.map((f) => f[2]), ...(r.vines ?? []).map((v) => v[1])) - r.out + WALL.over;
 export function layRoom(r: BigRoom & Partial<BrinkRoom>, X: number, F: number, style: Floor['style'] = 'moss_stone'): { floors: Floor[]; climbs: Climb[]; rollers: RollerRow[]; x1: number } {
