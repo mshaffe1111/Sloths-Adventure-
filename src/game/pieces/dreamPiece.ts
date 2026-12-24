@@ -148,7 +148,7 @@ export class DreamPiece implements StagePiece {
       h.t += dt;
       h.bend += ((host.steer ?? 0) - h.bend) * Math.min(1, dt * 6);
       this.off = count(this.off, !on, this.need(), dt);
-      if (was === 0 && this.off > 0) sound.playWindChime();
+      if (was === 0 && this.off > 0) sound.playKnock();
       if (this.off >= this.need()) this.goThrough(host);
     } else {
       if (p.grounded) { this.free = 0; if (host.standingOnId >= 0 && host.standingOnId !== this.row.tapirId) this.spent = -1; }

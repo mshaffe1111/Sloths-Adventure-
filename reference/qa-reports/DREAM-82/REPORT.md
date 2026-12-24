@@ -1,3 +1,7 @@
+# The sounds judged, after 9f8e54820 (on this branch, NOT on the page Matt has)
+
+The list of judged sounds (`src/game/pieceSounds.test.ts`) was red on 2a7f723b1: this toy played three of its words with no line there. Now each has one. The vine grab stays: he takes hold of a flower on its stalk. The knock on the giant's ear stays. The wind chime as his eyes begin to close is now the soft knock: its recording is a wooden clatter, and in World 4 it says that a gust is coming. Judged by the list's own words for each recording, NOT by ear: I cannot hear. The page Matt has still plays the wind chime there, till it is built again.
+
 # 5:24 PM, 12-24: NO PIT (cb99ead35 had one, for good)
 
 **2b1a17b3b0780e7ad9b77e9272abc60b6b464055**
