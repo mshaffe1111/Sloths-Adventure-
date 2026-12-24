@@ -1,6 +1,6 @@
 # Is every thing he looks for really seen? World 7, 12-24 (ENG-W6LEAF)
 
-`node tools/perf/thingsee.mjs 7-8,7-7` (commit in thingsee.bundle, on t-eng-w6a 9d1684c25): each flag, heart, petal and find is drawn at the same moment with it and without it; what changes is
+`node tools/perf/thingsee.mjs 7-8,7-7` (in t-eng-w6a since 425ad109e): each flag, heart, petal and find is drawn at the same moment with it and without it; what changes is
 what can be seen of it. A whole flag with its ring shows about 4,000 px, a heart 2,200, a petal 1,300. Under a quarter is RED. Planted faults (a wall over all, a veil over all) come out red.
 
 | level | gray | not seen |
@@ -16,3 +16,21 @@ what can be seen of it. A whole flag with its ring shows about 4,000 px, a heart
 
 Run on Normal and Easy with the softer limits first; the table's numbers and the final limits are from Normal, both ways up. In 7-2, 25 petals under stone birds and the great bird at the end are
 drawn by their own pieces: the tool counts them and does not judge them; on the stills I opened, the petals show.
+
+## The root, cured (seenorder.bundle, on 425ad109e)
+
+The engine drew the flags before the pieces' layers 'under', 'back' and 'world'; a piece that painted a wall, a hall, a tree or a sky in one of them hid them. Now such a piece says in which layer it does
+(`StagePiece.paintsOver`), and the flags come after the last of them, whichever piece comes first; after 'world' the hearts, petals and finds too. A level with no such piece is drawn as before.
+
+| level | what hid them | seen now |
+|---|---|---|
+| 7-4 | the house ('back') | 4 of 4 flags (3 were hidden) |
+| 7-10 | the Golem's hall ('world') | 1 of 1 |
+| 5-7 LIVE | the great tree ('under') | 26 of 26 (6 were hidden) |
+| 4-4 LIVE | the storm sky ('under') | 12 of 12 (all were hidden) |
+| 3-7 LIVE | a painted backdrop ('under') | 14 of 14 (2 were hidden) |
+| 3-4 LIVE | a painted backdrop ('under') | 12 of 12 (1 was hidden) |
+| 3-8 LIVE | a painted backdrop ('under') | 11 of 11 (1 half covered before) |
+
+Whole frames compared, the old order against the new, upright, over each level's length: 0 px changed away from the flags in 3-4, 3-7, 3-8, 4-4 and 5-6; 543 px in two of 115 places of 5-7, which came from tiles still baking
+(looked at one of them again by itself: no difference).
