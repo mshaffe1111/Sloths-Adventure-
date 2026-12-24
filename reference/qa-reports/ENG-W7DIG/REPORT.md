@@ -8,9 +8,9 @@ A page that opens on the crossing, for Matt: `--toy dig --first cross`, in `dist
 the water. Matt's is built at 7062a1498.
 Walk to the big carving, stand still, and he is in. Thumb anywhere. The "•••" chip holds the pictures, stone or fireflies, sound, and the plays written down.
 
-## 7-6 after READ-2's cold read (12-23, 8:30 to 9:00 PM; 2cdd368fa), worst first
-1. **A child's finger on the last floor still loses hearts:** 2 and 3 a play in the runs before 2cdd368fa, 0 upright on it. He stands on the first tile till it goes, or runs straight over all four. That is
-   DIRECT-58's floor and its rule, untouched.
+## 7-6 after READ-2's cold read (12-23, 8:30 to 9:10 PM), worst first
+1. **A child's finger still loses hearts on the last floor:** 4 sideways, 0 upright in the last run (2 and 3 in earlier ones). Three of the four: he waits on the first tile a moment too long and goes down with it.
+   After his third miss the palm comes sooner, and he gets through. That is the floor's own rule, untouched. Nowhere else did he lose one.
 2. **The fingertips could still say "I have you" too soon.** They are far and dark until the palm is near, and at his feet when he may fall. Only somebody who has never seen it can tell. Whoever drops early goes through them.
 3. **The hand's flowers** hang in the middle, and he is mostly at the right as it lifts him: he has to walk to them. A practice hand walks past them.
 4. **ART-W6's frame of Pokey looking down** has not been seen by the lead yet.
@@ -26,6 +26,10 @@ Walk to the big carving, stand still, and he is in. Thumb anywhere. The "••�
 | 7 the Jump button's pad | Four arrows in a picture, no PUNCH and no KICK; a tap beside JUMP is the picture's tap; sideways the pad stands beside the picture. **Not done:** the buttons still lie over the dug rooms' floor. |
 | 8 one square short looks open | His own figure stands there (465177f69). |
 | the stone read as a coin | A boulder with broken faces. |
+
+**Played by finger on the built page, start to door, both ways up:** ordinary, Normal: 133 s, no heart lost, both. Child, Normal: 156 s upright, 158 s sideways. Child, Easy: 207 s and 156 s, no heart lost. No page error.
+
+**Nothing lies over an open picture** (DIRECT-61 found it in the real app): hearts, lives and goal fade, the menu leaf stays, a card that was up waits and comes back. `open-picture-real-app.jpg`
 
 **Holding on is safe:** pushed at, a wall keeps him where he is, and after a second he looks down over his shoulder (ART-W6's frame, `look-down.jpg`).
 CHECKED: `waysOut`, `wallLook`, `dugFinds`, `palmToy`, `greatHand`, `directLevel76` tests; the pad by real touches both ways up (four ways and the tap); stills of each looked at both ways up, the look-down upright only.
