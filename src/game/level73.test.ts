@@ -77,6 +77,16 @@ test('a thumb that never looks, holding right and jumping from the flag, ends in
   }
 });
 
+// (12-24: carved in stone, the terrace's end was no ground any more to be set back on, and whoever missed came back before the dip. A test that begins on it never saw that: he comes the way he comes)
+test('a miss in the channel costs the way back to the terrace\'s end and no further, though he has stood on the terrace before the dip', () => {
+  for (const s of SETTINGS) {
+    const M = MARKS_73[s], r = sim(s, FIVE[0]); r.safe = false;
+    for (const x of [M.dip[0] - 100, M.edge - 60]) { r.stand(x, M.terrace); for (let i = 0; i < 12; i++) r.frame({}); }
+    r.stand(M.frog.x, M.frog.y); let low = 0; for (let i = 0; i < 260 && !(low > M.court && r.p.grounded); i++) { r.frame({}); low = Math.max(low, r.p.y); }
+    assert.ok(low > M.court, 'he has been in the water'); assert.ok(r.p.x > M.dip[1] && r.p.y === M.terrace, `${s}: back at ${r.p.x}, ${r.p.y}`);
+  }
+});
+
 test('back at the flag everybody sits again, and his order is kept', () => {
   const r = sim('normal', FIVE[2]), M = MARKS_73.normal, w = (r.e.pieces as unknown as Array<{ kind: string }>).find((q) => q.kind === 'chairWall') as unknown as ChairWallPiece;
   r.safe = false; r.stand(M.frog.x, M.frog.y); for (let i = 0; i < 150; i++) r.frame({});
