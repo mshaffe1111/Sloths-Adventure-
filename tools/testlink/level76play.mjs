@@ -1,8 +1,8 @@
 /**
- * THE WHOLE OF 7-6 BY A FINGER, start to door (ENG-W7DIG; direct/level76.ts): node tools/testlink/level76play.mjs <out dir> [normal|easy] [ordinary|sure|child] [seed] [film]
- * On the built page (build.py --toy palm, its "Whole level"), both ways up. The practice hand (tools/difficulty/level76Hand.ts) looks at the running game before each of its steps and says what
+ * THE WHOLE OF 7-6 BY A FINGER, start to door (ENG-W7DIG; direct/level76.ts): node tools/testlink/level76play.mjs <out dir> [normal|easy] [ordinary|sure|child] [seed] [film] [why]
+ * On the built page (build.py --toy palm, its "Whole level"), both ways up. The practice hand (tools/difficulty/level76Hand.ts) looks at the running game after each of its steps and says what
  * the thumb wants; one finger does it with real touch events through the browser: slides, flicks, lifts. It sets nothing in the game. A still at each beat and every few seconds, how long each beat took,
- * any page error; `film`: the same as level76-<way up>.mp4, the game's picture with the finger on it and its own sound. Ends 1 if he is not at the door or the page cried out.
+ * any page error; `film`: the same as level76-<way up>.mp4, the game's picture with the finger on it and its own sound. `why`: what it wanted and what the game had of it, frame by frame, why-<way up>.txt. Ends 1 if he is not at the door or the page cried out.
  */
 import fs from 'node:fs';
 import http from 'node:http';
@@ -43,8 +43,8 @@ const tape = () => {
     window.__cut = () => new Promise((ok) => { r.onstop = async () => { const u = new Uint8Array(await new Blob(parts).arrayBuffer()); let t = ''; for (let i = 0; i < u.length; i += 0x8000) t += String.fromCharCode(...u.subarray(i, i + 0x8000)); ok(btoa(t)); }; r.stop(); });
   };
 };
-/** in the page: before each step of the game the hand says its pad, and this makes it a finger: what it must do goes out by `__finger` (real touches, sent from outside) */
-const play = ([set, whose, n]) => {
+/** in the page: after each step of the game the hand says its pad, and this makes it a finger: what it must do goes out by `__finger` (real touches, sent from outside) */
+const play = ([set, whose, n, why]) => {
   const e = window.__toy.engine(), W = innerWidth, H = innerHeight, { hand76, level76Layout } = window.__hand, marks = window.__marks = [];
   level76Layout('normal'); level76Layout('easy');
   const r = { e, get p() { return e.player; }, get t() { return e.gameTime; }, get platforms() { return e.platforms; } }, H76 = hand76(r, set, whose, n);
@@ -53,13 +53,17 @@ const play = ([set, whose, n]) => {
   const send = (type) => window.__finger(type, Math.round(f.x), Math.round(f.y));
   const down = () => { Object.assign(f, { on: true, x: home.x, y: home.y }); send('touchStart'); }, up = () => { if (f.on) { f.on = false; send('touchEnd'); } f.way = ''; f.held = false; };
   const slide = (dx, dy, k = 2) => { if (f.x + dx < 24 || f.x + dx > W * 0.94 || f.y + dy < 60 || f.y + dy > H - 24) { up(); down(); } if (!f.on) down(); for (let i = 0; i < k; i++) { f.x += dx / k; f.y += dy / k; send('touchMove'); } };
-  const V = { left: [-44, 0], right: [44, 0], up: [0, -50], down: [0, 50] };
+  // (sideways far enough to turn a thumb that steered the other way: touchGestures.ts reanchor and moveDead)
+  const V = { left: [-60, 0], right: [60, 0], up: [0, -50], down: [0, 50] };
   const act = (pad) => {
+    if (window.__log) window.__log.push(`${e.gameTime.toFixed(2)} ${Math.round(e.player.x)} ${Math.round(e.player.y)} vy${Math.round(e.player.vy)} ${e.player.grounded ? 'g' : ''} ${JSON.stringify(pad)} | ${f.on ? `${Math.round(f.x)},${Math.round(f.y)}` : 'off'} ${f.way} ${f.held} | in ${Object.entries(e.input.state).filter(([, v]) => v === true).map(([k]) => k)}`);
     const owned = !!e.input.thumbs, way = pad.up ? 'up' : pad.down ? 'down' : pad.left ? 'left' : pad.right ? 'right' : '', side = way === 'left' || way === 'right';
     if (owned !== f.owned) { f.owned = owned; up(); }
     if (owned) { if (way === f.way) return; if (!way) up(); else { slide(...V[way], 1); f.way = way; } return; }
     // (a jump: a flick up, leaning the way he goes; again in the air: a sink and a flick. It is held as long as the finger stays up there)
     if (pad.press) {
+      // (straight up from a thumb that steers: put down afresh, or he goes on that way)
+      if (!side && !pad.up && (f.way === 'left' || f.way === 'right')) { up(); down(); }
       if (f.held) slide(0, 30, 1);
       else if (!f.on) down();
       slide(0, -58); f.held = true;
@@ -77,13 +81,14 @@ const play = ([set, whose, n]) => {
   const was = e.update.bind(e);
   const M = window.__beats;
   e.update = (dt) => {
-    if (!e.exitOn) { try { act(H76.pad()); } catch (q) { window.__cry = String(q?.stack ?? q).slice(0, 600); e.update = was; } }
     was(dt);
+    // (asked as soon as a step is done, so what the finger does is there before the next one: a real touch needs a few ms on its way)
+    if (!e.exitOn) { try { act(H76.pad()); } catch (q) { window.__cry = String(q?.stack ?? q).slice(0, 600); e.update = was; } }
     const at = M.findLastIndex((x0) => e.player.x >= x0 - 95);
     if (at >= marks.length) marks.push({ s: e.gameTime, real: performance.now() });
     if (e.exitOn && !window.__out) { window.__out = performance.now(); up(); }
   };
-  window.__from = performance.now();
+  window.__from = performance.now(); if (why) window.__log = [];
 };
 let bad = 0;
 const shoot = async ([name, width, height]) => {
@@ -93,6 +98,8 @@ const shoot = async ([name, width, height]) => {
   page.on('console', (m) => { if (m.type() === 'error' && !/404/.test(m.text())) errors.push(m.text().slice(0, 300)); });
   let queue = Promise.resolve(), touches = 0;
   await page.exposeFunction('__finger', (type, x, y) => { touches++; queue = queue.then(() => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y, id: 1 }] })).catch((e) => errors.push(`a touch: ${e.message}`)); });
+  // (a picture some file of the hand's asks for in passing: it draws nothing)
+  await page.route('http://hand.invalid/**', (r) => r.fulfill({ status: 204 }));
   await page.goto(`http://127.0.0.1:${srv.address().port}/`);
   const up = () => page.waitForFunction(() => window.__toy?.engine?.()?.player?.grounded, null, { timeout: 60000 });
   await up();
@@ -103,7 +110,7 @@ const shoot = async ([name, width, height]) => {
   await page.waitForFunction(() => window.__hand, null, { timeout: 20000 }).catch(() => { throw new Error(`no hand in the page: ${errors.join(' | ')}`); });
   const names = await page.evaluate((set) => { const L = window.__hand.level76Layout(set); window.__beats = L.beats.map((b) => b.x0); return L.beats.map((b) => b.name); }, easy ? 'easy' : 'normal');
   if (film) await page.evaluate(() => window.__roll());
-  await page.evaluate(play, [easy ? 'easy' : 'normal', who, seed]);
+  await page.evaluate(play, [easy ? 'easy' : 'normal', who, seed, process.argv.includes('why')]);
   const stills = [], t0 = Date.now(), look = () => page.evaluate(() => { const e = window.__toy.engine(), P = e.pieces.find((q) => q.kind === 'picture'); return { x: Math.round(e.player.x), y: Math.round(e.player.y), hp: e.player.hp, lost: e.statHeartsLost, beat: window.__marks.length, phase: P.run?.phase ?? '', out: !!window.__out, over: e.isGameOver, cry: window.__cry }; });
   let q, was = '', still = Date.now(), beat = 0, last = 0;
   for (;;) {
@@ -120,6 +127,7 @@ const shoot = async ([name, width, height]) => {
   const at = (r) => ((r - m.from) / 1000).toFixed(0);
   console.log(`${name}: ${q.out ? `AT THE DOOR after ${at(m.out)} s real, ${q.lost ?? 0} hearts lost` : `NOT AT THE DOOR: ${JSON.stringify(q)}`}; ${touches} touches; page errors ${errors.length}${errors.length ? `: ${errors.slice(0, 3).join(' | ')}` : ''}`);
   m.marks.forEach((b, i) => console.log(`   ${at(b.real).padStart(4)} s  ${names[i]}`));
+  if (process.argv.includes('why')) fs.writeFileSync(path.join(out, `why-${name}.txt`), (await page.evaluate(() => window.__log)).join('\n'));
   if (!q.out || errors.length) bad++;
   if (film) {
     const b = path.join(out, `level76-${name}`);

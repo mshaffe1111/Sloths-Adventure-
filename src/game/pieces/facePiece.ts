@@ -7,7 +7,7 @@ import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece
 import type { Platform } from '../types.ts';
 import { sound } from '../audio.ts';
 import { drawGreatFinger, drawGreatPalm } from './greatHandArt.ts';
-import { FACE, GATE, breathNow, faceLook, stoneLook, shineHead, shineWalls, SHINE, newFaceRun, stepFace, drowse, type FaceEvent, type FaceLaid, type FaceRun } from '../faceStone.ts';
+import { FACE, GATE, breathNow, faceLook, stoneLook, shineHead, shineWalls, SHINE, newFaceRun, stepFace, drowse, faceTop, type FaceEvent, type FaceLaid, type FaceRun } from '../faceStone.ts';
 import { drawDust, drawFaceStone, drawGate, drawGroove, drawOwnGroove, drawShine, drawWallShine } from '../faceArt.ts';
 import { liftOver } from '../puzzlePlay.ts';
 
@@ -66,6 +66,7 @@ export class FacePiece implements StagePiece {
       if (dy) { if (l.gate) s.y = y; else this.move(s, l, y, dy, rides, host); }
       if (ev) {
         this.log.push({ t: host.t, row: i, what: ev });
+        if (ev === 'top') host.moment?.(faceTop(i));
         if (ev === 'heard' || ev === 'peek') sound.playStoneHears();
         else if (ev === 'move' || ev === 'back') sound.playCrumble(); // (stone on stone: 'lift' is a rope and leaves; SCOUT-W7, the lead)
         else if (ev === 'top' || ev === 'shut') sound.playRock();

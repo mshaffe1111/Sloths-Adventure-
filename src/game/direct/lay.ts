@@ -41,7 +41,7 @@ import { railEnds, railFaults, railY } from '../predators/rail.ts';
 import { HUSH, hushFaults, lanternPost, type Border, type Lantern, type LeafStrip } from '../hush.ts';
 import { FIND_BY_ID } from '../finds.ts';
 import type { CopyRow } from '../copyHand.ts'; // (ENG-W7DIG)
-import { dugBlocks, dugCols, dugOver, dugFaults, holeFaults, BAY as DUG_BAY, topOf as dugTop, type DugHall } from '../dugHall.ts'; // (ENG-W6LIGHTS)
+import { DUG_MOMENTS, dugBlocks, dugCols, dugOver, dugFaults, holeFaults, BAY as DUG_BAY, topOf as dugTop, type DugHall } from '../dugHall.ts'; // (ENG-W6LIGHTS)
 import { PLAIN_FINDS } from '../plainFindArt.ts'; // (ENG-W6LIGHTS)
 import { lampFaults } from '../lampCheck.ts';
 import { panelFaults, type PanelSpot } from '../stagePanel.ts';
@@ -101,7 +101,8 @@ import { chairWallFaults, loneChairFaults, type ChairRow, type ChairWallRow, typ
 import { layChair, layChairWall, layFallenChair, type ChairLaid, type ChairWallLaid, type FallenChairLaid } from '../pieces/chairWallPiece.ts'; // (ENG-W6LIGHTS)
 import { wholeFaults, type WholeRoom } from '../pieces/wholePiece.ts';
 import { crackFaults, layCrack, type CrackLaid, type CrackRow } from '../crackTile.ts';
-import { faceFaults, layFace, type FaceLaid, type FaceRow } from '../faceStone.ts';
+import { DIG_HELD } from '../pictures/dig.ts';
+import { faceFaults, faceTop, layFace, type FaceLaid, type FaceRow } from '../faceStone.ts';
 import { sentryFaults, type SentryRow } from '../sentryMan.ts'; // (ENG-W7SENTRY)
 import { HEAVY, heavyFaults, type HeavyLaid, type HeavyRow } from '../heavyHall.ts'; // (ENG-W7SENTRY)
 import { HEAD, headFaults, type HeadLaid, type HeadRow } from '../headRoll.ts'; // (ENG-W7HEAD)
@@ -369,6 +370,7 @@ const MOMENT_NAMERS: ReadonlyArray<(beats: readonly Beat[]) => readonly string[]
   (beats) => [...tideMomentNames(beats.flatMap((b) => b.tides ?? [])), ...beats.flatMap((b) => (b.wheels ?? []).map((w) => wheelTurned(w.id)))], // a water sets off, and rests: 'tide:<id>:0', 'tide:<id>:0:rest' (tide.ts, ENG-W6TIDE)
   roofMomentNames, // a roof leaf open, shut, stuck, the whole roof open (roofLeaf.ts, ENG-W6LEAF)
   mudMoments, jackMoments, bellMoments, dotMoments, // mud dug through, what it held taken; the jackfruit gone, and come down (softMud.ts, jackfruit.ts, ENG-W6MUD)
+  (beats) => (beats.some((b) => b.dug) ? Object.values(DUG_MOMENTS) : []), (beats) => (beats.some((b) => b.pictures?.some((q) => q.kind.startsWith('dig'))) ? [DIG_HELD] : []), (beats) => beats.flatMap((b) => b.faces ?? []).map((_, i) => faceTop(i)), // the hall he dug has fallen; he held a stone up and let go; a face's stone is up (dugHall.ts, pictures/dig.ts, faceStone.ts, ENG-W7DIG)
   (beats) => neighbourMoments(beats), // the neighbours have yawned; the herd sets off, he is over it (neighbours.ts, ENG-W6HERD)
 ];
 

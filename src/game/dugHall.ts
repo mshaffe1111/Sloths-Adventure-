@@ -420,3 +420,5 @@ export function dugRoad(h: DugHall, door?: { c: number; r: number }, can: DugCan
   }
   return '';
 }
+/** the moments a line may wait on, the same for every hall of a level (kept once they have come, so a line that waits goes at the first): it is about to fall, it has, a bay went under him, the road had to be opened (never, says the check) */
+export const DUG_MOMENTS = { breath: 'dug:breath', fell: 'dug:fell', bay: 'dug:bay', opened: 'dug:opened' } as const;

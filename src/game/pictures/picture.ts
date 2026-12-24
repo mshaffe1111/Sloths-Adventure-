@@ -29,6 +29,8 @@ export interface PictureGame<E extends string = string> {
   /** one fixed step: `way` is where the thumb says to go now (null: nowhere). What happened, for the sounds and the log; 'leave' is his
    *  asking to go out by the edge he came in at. Gone back into, it goes on from where he left it */
   step(dt: number, way: Way | null): readonly E[];
+  /** moments that have come in it: a line of the stage's may wait on them, and goes once he is out (pieces/picturePiece.ts) */
+  readonly moments?: readonly string[];
   /** he tapped, just before this step; a rule that has nothing for it leaves it out */
   tap?(): void;
   /** draw it whole, a cell `cell` px a side, its top left at 0, 0, in its material. */

@@ -97,6 +97,8 @@ export interface Stone { x: number; y: number; state: 'still' | 'wobble' | 'fall
 export interface Standing { x: number; what: NonNullable<Stand>; fell: number }
 export interface Seed { x: number; y: number; got: boolean }
 
+/** the moment he let go of the first stone he held up */
+export const DIG_HELD = 'dig:held';
 export class DigGame {
   readonly cols: number;
   readonly rows: number;
@@ -114,6 +116,8 @@ export class DigGame {
   readonly stands: Standing[] = [];
   readonly start: { x: number; y: number };
   done = false;
+  /** he has held a stone up and gone (DIG_HELD) */
+  readonly moments: string[] = [];
   readonly squares: Square[] = [];
   readonly spec: DigSpec;
   /** the sleeping face, if there is one, and the hollow beside it */
@@ -348,7 +352,7 @@ export class DigGame {
       const h = this.him, below = h.state === 'in' && ((Math.abs(h.x - s.x) < 0.75 && h.y > s.y) || Math.hypot(h.x - s.x, h.y - s.y - 1) < 0.98);
       // (come up to it from below, he has it in his paws at once)
       if (s === this.holding) s.hold = Math.max(s.hold + dt, h.way === 'up' ? DIG.held : 0);
-      if (s.state === 'still' && under(s.y) && !below) { s.state = 'wobble'; s.t = 0; s.wait = s.hold >= DIG.held ? DIG.let : DIG.wobble; this.out.push('wobble'); }
+      if (s.state === 'still' && under(s.y) && !below) { s.state = 'wobble'; s.t = 0; s.wait = s.hold >= DIG.held ? DIG.let : DIG.wobble; this.out.push('wobble'); if (s.hold >= DIG.held && !this.moments.length) this.moments.push(DIG_HELD); }
       else if (s.state === 'wobble' && s.t >= s.wait) {
         s.state = 'fall'; s.t = 0; s.hit = 0;
         this.dug[this.at(s.x, s.y)] = 1;

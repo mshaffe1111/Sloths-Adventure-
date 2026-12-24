@@ -156,6 +156,8 @@ export function drowse(r: FaceRun, first: FaceRun): void {
 }
 
 /** what a step made happen, for the sounds and the play log */
+/** the moment the stone face `i` moves has come to the top and rests (the level's faces in order, from 0) */
+export const faceTop = (i: number) => `face:${i}:top`;
 export type FaceEvent = 'heard' | 'blink' | 'move' | 'top' | 'back' | 'shut' | 'peek' | null;
 
 /**

@@ -22,6 +22,7 @@ class DigPicture implements PictureGame<DigEvent> {
   get rows() { return this.game.rows; }
   get done() { return this.game.done; }
   get squares() { return this.game.squares; }
+  get moments() { return this.game.moments; }
   step(dt: number, way: Way | null) { const ev = this.game.step(dt, way); for (const e of ev) DIG_SOUND[e](); return ev; }
   tap() { this.game.call(); }
   draw(ctx: CanvasRenderingContext2D, cell: number, m: Material, show?: PictureShow) { drawDig(ctx, this.game, cell, m, show); }
