@@ -92,9 +92,12 @@ test('beat 8, which side is dry: three times he drops on to wet bark that is dry
     assert.ok(drop(c3) > d[0] + 20 && drop(c3) < dm.x0 - 20 && dm.x0 - drop(c3) < 90 && d[1] - dm.x1 >= 60, `${s}: the third one step on, and wet again past it`);
     for (const m of v.mud!) assert.ok(flowers.some((q) => q.x > m.x0 && q.x < m.x1), `${s}: a flower on the mud at x ${m.x0}`);
   }
-  // (and the words: gone before he hangs again, which is under the next root, 'round': the page takes a story line down as he stands past passX, and
-  //  any nearer cut it off after 3.4 of its 4 s)
-  for (const s of SETTINGS) assert.ok(all(s, 'says').find((q) => q.text === WORDS.black)!.passX! < at(s, 'round').x0);
+  // (and the words: begun on the way out of the inch, before the next root he hangs under; they go by themselves once read, and no passX of a story line comes before its reading time: SCOUT-W6,
+  //  linesSaid.ts: whole in 8 of 8 plays, 'just walking' in 6)
+  for (const s of SETTINGS) {
+    const says = all(s, 'says'), black = says.find((q) => q.text === WORDS.black)!; assert.ok(black.x < at(s, 'over').x0);
+    for (const q of says.filter((z) => z.story && z.passX !== undefined && z.text !== WORDS.cross)) assert.ok(q.passX! - q.x >= 1800, `${s}: '${q.text}' is taken down ${q.passX! - q.x} px on`);
+  }
 });
 
 test('beat 9, both lessons at once: wet bark under the end he drops from, the next root out of reach from over it, and somebody still under him there', () => {
