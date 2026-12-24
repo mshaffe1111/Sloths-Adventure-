@@ -601,7 +601,7 @@ export class OpenWaterPiece implements StagePiece {
     this.fit();
     for (let i = 0; i < this.rows.length; i++) {
       const r = this.rows[i];
-      if (r.x1 + 80 < v.x0 || r.x0 - 80 > v.x1 || r.y - 40 > v.y1 || r.bed + 80 < v.y0) {
+      if (r.x1 + 80 < v.x0 || r.x0 - 80 > v.x1 || r.y - (r.look ? 540 : 40) /* [ENG-W6MUD] its far wall */ > v.y1 || r.bed + 80 < v.y0) {
         continue;
       }
       if (r.look && (layer === 'under' ? drawChannelBack(ctx, r, v, t, underBank()) : layer === 'front' && drawChannelFront(ctx, r, v, t))) continue; // [ENG-W6MUD] a painted channel

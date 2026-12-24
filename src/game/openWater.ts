@@ -88,6 +88,8 @@ export interface OpenWaterRow {
   past?: { l?: number; r?: number };
   /** [ENG-W6MUD] gray only, where nobody swims: which painted water it is (channelWater.ts); unset: World 6's gray. A look, nothing else */
   look?: 'channel';
+  /** where green water falls into a channel out of its far wall (px, x). A picture */
+  drains?: readonly number[];
 }
 
 /** a clear water as the pool he swims in */
