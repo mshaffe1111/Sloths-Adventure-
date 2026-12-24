@@ -15,6 +15,7 @@ import { drawGiant, giantK } from './storyGiant.ts';
 import { drawStatue, statueK } from './storyStatue.ts';
 import { drawTen } from './storyTen.ts';
 import { tallStrips } from './storyTall.ts';
+import { drawThreads } from './storyThreads.ts';
 import { drawCastleBackdrop, FORTRESS_CASTLE } from './castleSprites.ts';
 import { drawDotStoryFrame, poseFrame, warmStoryDot } from './dotSprite.ts';
 import { leaveStoryGuardians, warmStoryGuardians } from './storyGuard.ts';
@@ -318,8 +319,13 @@ function drawMood(ctx: CanvasRenderingContext2D, mood: StoryScene['mood'], w: nu
       break;
     }
     case 'night': {
-      ctx.fillStyle = 'rgba(10, 18, 70, 0.5)';
-      ctx.fillRect(0, 0, w, h);
+      if (!moonlit) { ctx.fillStyle = 'rgba(10, 18, 70, 0.5)'; ctx.fillRect(0, 0, w, h); break; }
+      // (upright, a night with no painting of its own: the strips' dark plants fill most of the picture, and under the veil Thornbark was not to be made out. A lighter veil and the moon over them, as the storms got)
+      ctx.fillStyle = 'rgba(14, 24, 84, 0.3)'; ctx.fillRect(0, 0, w, h);
+      ctx.save(); ctx.globalCompositeOperation = 'screen';
+      const mg = ctx.createRadialGradient(w * 0.55, h * 0.42, 20, w * 0.55, h * 0.42, h * 0.62);
+      mg.addColorStop(0, 'rgba(120, 140, 215, 0.42)'); mg.addColorStop(0.5, 'rgba(84, 100, 176, 0.24)'); mg.addColorStop(1, 'rgba(40, 50, 110, 0)');
+      ctx.fillStyle = mg; ctx.fillRect(0, 0, w, h); ctx.restore();
       break;
     }
     case 'glow': {
@@ -1103,12 +1109,12 @@ function drawFortress(ctx: CanvasRenderingContext2D, w: number, h: number, t: nu
   ctx.fill();
 }
 
-function drawSetPiece(ctx: CanvasRenderingContext2D, world: number, mood: StoryScene['mood'], w: number, h: number, t: number, castle?: number, top = 0) {
+function drawSetPiece(ctx: CanvasRenderingContext2D, world: number, mood: StoryScene['mood'], w: number, h: number, t: number, castle?: number, top = 0, tall?: { from: number; floor: number }) {
   ctx.save();
   switch (world) {
     case 10: {
       // the painted castle fills the picture when it is loaded; the drawn storm clouds and fortress are the fallback and the classic look
-      if (drawCastleBackdrop(ctx, castle ?? FORTRESS_CASTLE, w, h, t, top)) {
+      if (drawCastleBackdrop(ctx, castle ?? FORTRESS_CASTLE, w, h, t, top, tall)) {
         if (mood === 'storm') {
           const ph = (t % 5) / 5;
           if (ph < 0.1) {
@@ -1144,29 +1150,7 @@ function drawSetPiece(ctx: CanvasRenderingContext2D, world: number, mood: StoryS
     }
     // (World 7 has none: its painting's own ruins are the picture. No last case for whoever has none: World 7 fell into World 1's sun shafts for an afternoon, 12-24)
     case 8: {
-      // huge moon
-      const mx = w * 0.78;
-      const my = h * 0.2;
-      const mg = ctx.createRadialGradient(mx, my, 20, mx, my, 220);
-      mg.addColorStop(0, 'rgba(230, 235, 255, 0.55)');
-      mg.addColorStop(1, 'rgba(230, 235, 255, 0)');
-      ctx.fillStyle = mg;
-      ctx.beginPath();
-      ctx.arc(mx, my, 220, 0, Math.PI * 2);
-      ctx.fill();
-      const md = ctx.createRadialGradient(mx - 14, my - 14, 6, mx, my, 70);
-      md.addColorStop(0, '#fffff0');
-      md.addColorStop(1, '#cfd6ee');
-      ctx.fillStyle = md;
-      ctx.beginPath();
-      ctx.arc(mx, my, 66, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = 'rgba(150, 160, 200, 0.35)';
-      [[-20, -8, 12], [14, 16, 9], [8, -26, 7]].forEach(([dx, dy, r]) => {
-        ctx.beginPath();
-        ctx.arc(mx + dx, my + dy, r, 0, Math.PI * 2);
-        ctx.fill();
-      });
+      // fireflies (the moon is the painting's own: a drawn one hung beside it, a second moon, till 12-24)
       for (let i = 0; i < 26; i++) {
         const fx = ((Math.sin(i * 12.9) * 0.5 + 0.5) * w + Math.sin(t * 0.6 + i) * 18) % w;
         const fy = h * 0.25 + (Math.cos(i * 7.7) * 0.5 + 0.5) * h * 0.5;
@@ -1180,181 +1164,12 @@ function drawSetPiece(ctx: CanvasRenderingContext2D, world: number, mood: StoryS
       }
       break;
     }
-    case 9: {
-      // volcano + lava glow
-      const vx = w * 0.72;
-      ctx.fillStyle = '#2a1410';
-      ctx.beginPath();
-      ctx.moveTo(vx - 260, h * 0.8);
-      ctx.lineTo(vx - 50, h * 0.3);
-      ctx.lineTo(vx + 50, h * 0.3);
-      ctx.lineTo(vx + 260, h * 0.8);
-      ctx.closePath();
-      ctx.fill();
-      ctx.strokeStyle = '#ff7a1e';
-      ctx.lineWidth = 5;
-      ctx.lineCap = 'round';
-      [[-30, 0, -80, 0.7], [20, 0, 60, 0.75], [0, 0, -10, 0.78]].forEach(([a, , c, e]) => {
-        ctx.beginPath();
-        ctx.moveTo(vx + a, h * 0.31);
-        ctx.quadraticCurveTo(vx + (a + c) / 2, h * 0.5, vx + c * 1.6, h * e);
-        ctx.stroke();
-      });
-      const lg = ctx.createRadialGradient(vx, h * 0.3, 10, vx, h * 0.3, 220);
-      lg.addColorStop(0, 'rgba(255, 160, 40, 0.7)');
-      lg.addColorStop(1, 'rgba(255, 90, 20, 0)');
-      ctx.fillStyle = lg;
-      ctx.beginPath();
-      ctx.arc(vx, h * 0.3, 220, 0, Math.PI * 2);
-      ctx.fill();
-      for (let i = 0; i < 6; i++) {
-        ctx.fillStyle = `rgba(60, 40, 40, ${0.5 - i * 0.06})`;
-        ctx.beginPath();
-        ctx.arc(vx + Math.sin(t + i) * 20, h * 0.28 - i * 30 - (t * 10) % 30, 26 + i * 8, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      break;
-    }
-    case 4: {
-      // great waterfall
-      const wx = w * 0.7;
-      const wg = ctx.createLinearGradient(0, 0, 0, h * 0.8);
-      wg.addColorStop(0, 'rgba(255, 255, 255, 0.85)');
-      wg.addColorStop(1, 'rgba(200, 235, 255, 0.55)');
-      ctx.fillStyle = wg;
-      ctx.beginPath();
-      ctx.moveTo(wx - 70, 0);
-      ctx.lineTo(wx + 70, 0);
-      ctx.lineTo(wx + 100, h * 0.8);
-      ctx.lineTo(wx - 100, h * 0.8);
-      ctx.closePath();
-      ctx.fill();
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.7)';
-      ctx.lineWidth = 3;
-      for (let i = 0; i < 9; i++) {
-        const sx = wx - 60 + i * 15;
-        const off = (t * 220 + i * 70) % 160;
-        ctx.beginPath();
-        ctx.moveTo(sx, off);
-        ctx.lineTo(sx + 2, off + 90);
-        ctx.stroke();
-      }
-      const mist = ctx.createRadialGradient(wx, h * 0.8, 10, wx, h * 0.8, 200);
-      mist.addColorStop(0, 'rgba(255, 255, 255, 0.7)');
-      mist.addColorStop(1, 'rgba(255, 255, 255, 0)');
-      ctx.fillStyle = mist;
-      ctx.fillRect(wx - 220, h * 0.5, 440, h * 0.4);
-      break;
-    }
-    case 5: {
-      // giant orchid-draped spider webs (hung from the top of the view: upright, the old top is mid-screen, and its straight strand showed)
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.65)';
-      ctx.lineWidth = 1.6;
-      [[0.04, 0], [0.96, 0]].forEach(([cx, cy], k) => {
-        const ox = cx * w;
-        const oy = cy * h - top;
-        const dir = k ? -1 : 1;
-        for (let r = 1; r <= 6; r++) {
-          ctx.beginPath();
-          ctx.arc(ox, oy, r * 70, dir > 0 ? 0 : Math.PI / 2, dir > 0 ? Math.PI / 2 : Math.PI);
-          ctx.stroke();
-        }
-        for (let a = 0; a <= 6; a++) {
-          const ang = (a / 6) * (Math.PI / 2) + (dir > 0 ? 0 : Math.PI / 2);
-          ctx.beginPath();
-          ctx.moveTo(ox, oy);
-          ctx.lineTo(ox + Math.cos(ang) * 420, oy + Math.sin(ang) * 420);
-          ctx.stroke();
-        }
-        ctx.fillStyle = 'rgba(200, 240, 255, 0.85)';
-        for (let d = 0; d < 7; d++) {
-          ctx.beginPath();
-          ctx.arc(ox + dir * (60 + d * 48), oy + 30 + (d % 3) * 40, 3.2, 0, Math.PI * 2);
-          ctx.fill();
-        }
-      });
-      break;
-    }
-    case 6: {
-      // hanging mangrove roots + still water
-      ctx.strokeStyle = '#3b2a1a';
-      ctx.lineCap = 'round';
-      for (let i = 0; i < 26; i++) {
-        const rx = (i / 25) * w;
-        const len = 80 + ((i * 53) % 140);
-        ctx.lineWidth = 3 + (i % 3) * 1.5;
-        ctx.beginPath();
-        ctx.moveTo(rx, 0);
-        ctx.quadraticCurveTo(rx + Math.sin(t * 0.8 + i) * 8, len * 0.5, rx + Math.sin(i) * 10, len);
-        ctx.stroke();
-      }
-      const wg = ctx.createLinearGradient(0, h * 0.66, 0, h * 0.8);
-      wg.addColorStop(0, 'rgba(70, 120, 90, 0.0)');
-      wg.addColorStop(1, 'rgba(70, 120, 90, 0.6)');
-      ctx.fillStyle = wg;
-      ctx.fillRect(0, h * 0.66, w, h * 0.14);
-      break;
-    }
-    case 3: {
-      // limestone sinkhole cave: stalagmites rising from the floor and glowworm threads hanging from the roof
-      const floorY = h * 0.8;
-      [[0.06, 120, 46], [0.16, 70, 30], [0.84, 150, 52], [0.95, 90, 34], [0.58, 46, 22]].forEach(([px, ph, pw]) => {
-        const x = (px as number) * w;
-        const hh = ph as number;
-        const ww = pw as number;
-        const g = ctx.createLinearGradient(x - ww, 0, x + ww, 0);
-        g.addColorStop(0, '#6f8c8a');
-        g.addColorStop(1, '#1d3a40');
-        ctx.fillStyle = g;
-        ctx.beginPath();
-        ctx.moveTo(x - ww, floorY + 8);
-        ctx.quadraticCurveTo(x - ww * 0.35, floorY - hh * 0.6, x, floorY - hh);
-        ctx.quadraticCurveTo(x + ww * 0.35, floorY - hh * 0.6, x + ww, floorY + 8);
-        ctx.fill();
-      });
-      for (let i = 0; i < 30; i++) {
-        const x = ((i * 0.6180339) % 1) * w;
-        const len = 40 + ((i * 67) % 150);
-        ctx.strokeStyle = 'rgba(190, 240, 230, 0.4)';
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.moveTo(x, 0);
-        ctx.lineTo(x, len);
-        ctx.stroke();
-        for (let y = 12 + (i % 5); y < len; y += 10 + (i % 4) * 3) {
-          const tw = 0.5 + 0.5 * Math.sin(t * 1.4 + i * 1.7 + y * 0.2);
-          const gg = ctx.createRadialGradient(x, y, 0, x, y, 7);
-          gg.addColorStop(0, `rgba(125, 255, 224, ${0.35 + 0.4 * tw})`);
-          gg.addColorStop(1, 'rgba(125, 255, 224, 0)');
-          ctx.fillStyle = gg;
-          ctx.fillRect(x - 7, y - 7, 14, 14);
-        }
-      }
-      break;
-    }
-    case 2: {
-      // river with stepping stones
-      const wg = ctx.createLinearGradient(0, h * 0.58, 0, h * 0.8);
-      wg.addColorStop(0, 'rgba(120, 225, 235, 0.5)');
-      wg.addColorStop(1, 'rgba(30, 150, 190, 0.7)');
-      ctx.fillStyle = wg;
-      ctx.fillRect(0, h * 0.58, w, h * 0.22);
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.6)';
-      ctx.lineWidth = 2;
-      for (let i = 0; i < 12; i++) {
-        const rx = (i / 12) * w + ((t * 24 + i * 40) % 80);
-        ctx.beginPath();
-        ctx.ellipse(rx % w, h * 0.62 + (i % 4) * 14, 26, 4, 0, 0, Math.PI * 2);
-        ctx.stroke();
-      }
-      ctx.fillStyle = '#7d8a85';
-      [[0.08, 24], [0.4, 18], [0.58, 28], [0.92, 20]].forEach(([sx, sr]) => {
-        ctx.beginPath();
-        ctx.ellipse(sx * w, h * 0.74, sr * 1.7, sr, 0, Math.PI, 0);
-        ctx.fill();
-      });
-      break;
-    }
+    // (World 9 has none: its painting has a volcano of its own, smoking. A drawn cone with four straight lava lines stood before it till 12-24)
+    // (World 5 has none: its painting's own orchids. Webs of straight white lines and round dots hung in both corners, in Grandma's garden too, till 12-24)
+    // (World 6 has none: its painting's own roots and water. Straight drawn sticks hung before them till 12-24)
+    // (the grotto's glowworms, World 3's own painted strand. World 4 has none: its painting has its own falls)
+    case 3: drawThreads(ctx, w, -top, h * 0.8, t); break;
+    // (World 2 has none: its painting's own river, wide and brown as the words say. A flat bright blue band lay over it till 12-24)
     case 1: {
       // Emerald Canopy: warm sun shafts (from the top of the view, upright too)
       ctx.translate(0, -top);
@@ -1453,9 +1268,9 @@ function paintFinish(ctx: CanvasRenderingContext2D, w: number, h: number, mood: 
 }
 
 /** the set piece (the trees, the castle) goes by at a slower speed than the branch; tiles are laid side by side, every other one turned over so the seams match */
-function drawSetPieceScrolled(ctx: CanvasRenderingContext2D, world: number, mood: StoryScene['mood'], w: number, h: number, t: number, castle: number | undefined, scroll: number, top = 0) {
+function drawSetPieceScrolled(ctx: CanvasRenderingContext2D, world: number, mood: StoryScene['mood'], w: number, h: number, t: number, castle: number | undefined, scroll: number, top = 0, tall?: { from: number; floor: number }) {
   if (Math.abs(scroll) < 0.5) {
-    drawSetPiece(ctx, world, mood, w, h, t, castle, top);
+    drawSetPiece(ctx, world, mood, w, h, t, castle, top, tall);
     return;
   }
   const shift = scroll * 0.4;
@@ -1470,7 +1285,7 @@ function drawSetPieceScrolled(ctx: CanvasRenderingContext2D, world: number, mood
     ctx.beginPath();
     ctx.rect(0, -top, w, h + top);
     ctx.clip();
-    drawSetPiece(ctx, world, mood, w, h, t, castle, top);
+    drawSetPiece(ctx, world, mood, w, h, t, castle, top, tall);
     ctx.restore();
   }
 }
@@ -1587,12 +1402,12 @@ function drawPlanned(ctx: CanvasRenderingContext2D, scene: StoryScene, t: number
   } else {
     ctx.save();
     ctx.translate(0, -top);
-    // (upright, World 7: the painting is not blown up to the tall screen, where only a few leaves of it were left, but as near as in the levels, its land behind the ground he stands on and its sky over it)
+    // (upright, storyTall.ts's worlds: the painting is not blown up to the tall screen, where only a few leaves of it were left, but as near as in the levels, its land behind the ground he stands on and its sky over it)
     //  (its nearest trees end just at the top of the screen, however tall that is: past their end the painting is only stripes)
-    const tall = scene.world === 7 && vh > w * 1.3 ? tallStrips(top + h * ground) : null, view = tall?.view ?? vh * (1 + lift) + 4;
+    const tall = vh > w * 1.3 ? tallStrips(scene.world, top + h * ground) : null, view = tall?.view ?? vh * (1 + lift) + 4;
     withBakeScale(STORY_BAKE, () => renderScenery(ctx, scene.world, camX, 0, w, view, t, true, tall?.strips ?? view));
     ctx.restore();
-    drawSetPieceScrolled(ctx, scene.world, scene.mood, w, h, t, scene.castle, scroll, top);
+    drawSetPieceScrolled(ctx, scene.world, scene.mood, w, h, t, scene.castle, scroll, top, vh > w * 1.3 ? { from: h * ground - (h * ground + top - lift * vh) * 0.8, floor: h * ground } : undefined);
   }
 
   if (scene.lineup) {
@@ -1608,8 +1423,8 @@ function drawPlanned(ctx: CanvasRenderingContext2D, scene: StoryScene, t: number
   ctx.save();
   ctx.translate(0, -top);
   drawParticles(ctx, scene.particles, w, vh, t);
-  drawMood(ctx, scene.mood, w, vh, t, !!scene.plate && isPlate(scene.plate));
-  if (!plated) withBakeScale(STORY_BAKE, () => renderOverlay(ctx, scene.world, camX, w, vh * (1 + lift) + 4, t, true));
+  drawMood(ctx, scene.mood, w, vh, t, (!!scene.plate && isPlate(scene.plate) && scene.mood === 'storm') || (!scene.plate && scene.mood === 'night' && vh > w * 1.3));
+  if (!plated) withBakeScale(STORY_BAKE, () => renderOverlay(ctx, scene.world, camX, w, vh * (1 + lift) + 4, t, true, true, true, false));
   ctx.restore();
   ctx.restore();
   ctx.save();

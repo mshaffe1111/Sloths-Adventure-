@@ -323,7 +323,7 @@ export function finalePanels(found: string[] = []): StoryPanel[] {
     ...when(has('w8_keepsake'), [
       N('Pokey took a paper packet out of his satchel, the one he\'d found in a fern in the Twilight Treetops. Meeca read the label. "For the hill," she said. "Plant when it is quiet." It was. They sat down in the grass together. Dot sat on Pokey\'s head and, for once, didn\'t say a word.', 'P:happy@.34*.9 M:happy@.54*.9 GV:sit@.74*1.12 D:perch@.34^.5', { cue: 'tender', i: 0.5, sting: 'bloom', p: { plate: 'hill', zoom: 1.35 } }),
     ]),
-    N('Home was exactly the way they\'d left it, except that the Heartbloom was open, and a snail who had set off across the garden path on the morning they took Meeca was half an inch from the finish line.', 'PH:arm_around@.34*1.1 H:epic@.68^.8', { cue: 'tender', i: 0.5, p: { zoom: 1.2 } }),
+    N('Home was exactly the way they\'d left it, except that the Heartbloom was open, and a snail who had set off across the garden path on the morning they took Meeca was half an inch from the finish line.', 'PH:arm_around@.34*1.1 H:epic@.68^.8', { cue: 'tender', i: 0.5, w: 1, p: { zoom: 1.2 } }),
     P('He\'s gonna make it. He trained for it.', 'PH:cheek_glad@.34*1.1 H:epic@.68^.8', { sting: 'laugh' }),
     N('Meeca sat down on the garden path beside the snail. After a while, Pokey sat down too.', 'PH:sit_hug@.4*1.1 H:epic@.7^.8', { cue: 'finale', i: 0.8, sting: 'bloom', p: { zoom: 1.2 } }),
     // SR-36: her prologue snacks, and her "early for something, once": the game ends on a laugh, and on Dot healed

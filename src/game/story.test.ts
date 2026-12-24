@@ -318,7 +318,7 @@ test('World 7, the quiet: Pokey asks a statue that is there: the same one, in th
 test('World 7, an upright story picture: the painting is fitted so that its nearest trees end at the top of the screen, on a short phone and the tallest, never lower (past them it is stripes), and it is far less blown up than the whole screen', async () => {
   const { tallStrips } = await import('./storyTall.ts'); const { stripTop } = await import('./scenery.ts'); const { sceneSpace } = await import('./storyFaces.ts');
   for (const [cw, ch] of [[390, 844], [360, 640], [412, 915], [360, 800], [320, 568]]) {
-    const { h, top } = sceneSpace(cw, ch), floor = top + 0.8 * h, { strips, view } = tallStrips(floor), near = stripTop('near', view, (strips / 720) * 1.75);
+    const { h, top } = sceneSpace(cw, ch), floor = top + 0.8 * h, { strips, view } = tallStrips(7, floor)!, near = stripTop('near', view, (strips / 720) * 1.75);
     assert.ok(near.top <= 0 && near.top > -60, `${cw} x ${ch}: ${Math.round(near.top)}`); assert.ok(strips < 0.72 * (h + top)); assert.ok(near.top + near.dh > floor, 'and its land goes down behind the ground');
   }
 });
@@ -326,4 +326,15 @@ test('World 7, an upright story picture: the painting is fitted so that its near
 test('the ending: the Golem has his company: he is there, and all ten sit at his feet, each once', async () => {
   const p = finalePanels([]).find((q) => /all ten chairs were full/.test(q.text))!; assert.deepEqual(p.scene.actors.map((a) => a.kind), ['giant', 'ten']);
   const { TEN } = await import('./storyTen.ts'); assert.deepEqual([...TEN].sort((a, b) => a - b), [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]);
+});
+
+test('what stands behind a story picture belongs to its own world: World 1\'s sun shafts are World 1\'s alone, and no last case takes in whoever has none (World 7 had them for an afternoon, 12-24)', () => {
+  const s = readFileSync(new URL('./storyArt.ts', import.meta.url), 'utf8'), a = s.indexOf('function drawSetPiece('), body = s.slice(a, s.indexOf('\n}\n', a)); assert.ok(a > 0 && body.length > 2000);
+  assert.ok(!/\bdefault\s*:/.test(body), 'a last case'); assert.equal(body.split('sun shafts (').length - 1, 1); assert.match(body, /case 1: \{\s*\/\/ Emerald Canopy: warm sun shafts/);
+  const cases = [...body.matchAll(/^ {4}case (\d+):/gm)].map((m) => Number(m[1])); assert.equal(new Set(cases).size, cases.length); for (const w of [2, 4, 5, 6, 7, 9]) assert.ok(!cases.includes(w), `World ${w}: its painting alone`);
+});
+
+test('HOME IS HOME: from "Home was exactly the way they\'d left it" on, the ending stands in World 1, not before the General\'s castle in the rain (the hill before it is World 10\'s, and a place goes on till the next one is named)', () => {
+  const P = finalePanels([]), at = P.findIndex((p) => p.text.startsWith('Home was exactly the way')); assert.ok(at > 0);
+  for (const p of P.slice(at)) assert.equal(p.scene.world, 1, p.text);
 });
