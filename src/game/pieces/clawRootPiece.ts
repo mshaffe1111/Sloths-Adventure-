@@ -5,7 +5,7 @@
  */
 import { canvasLost } from '../canvasLost.ts';
 import { hourAtPlace, layHour, skyHour } from '../skyHours.ts'; // (ENG-W6A)
-import { CLAW, roundsAt, TREE_TALL, TREE_TOP, type ClawRoot, type StiltRoot } from '../clawRoot.ts';
+import { CLAW, earthFoot, roundsAt, TREE_TALL, TREE_TOP, type ClawRoot, type StiltRoot } from '../clawRoot.ts';
 import { drawRopeTuck } from '../heroRope.ts';
 import { drawHeroSprite } from '../heroSprite.ts';
 import { inkContext } from '../inkBox.ts';
@@ -65,6 +65,8 @@ const curve = (a: P, b: P, d: P, e: P, n = 18): P[] => Array.from({ length: n + 
 
 /** A STILT: its body is one tile of STEP px over and over, its bends periodic in it, from its splayed foot up out of the picture, or into a floor */
 const STEP = 640, FOOT = 170;
+/** over the foot of the earth it stands before, a trunk pales over so many px, from this far over that foot, in so many steps */
+const SOFT = { px: 40, over: 22, steps: 10 } as const;
 const waver = (s: StiltRoot, y: number): number => { const a = (y / STEP) * Math.PI * 2, k = s.x * 0.013; return s.w * (0.13 * Math.sin(a + k) + 0.06 * Math.sin(a * 2 + k * 3)); };
 const swell = (s: StiltRoot, y: number): number => s.w * (1 + 0.07 * Math.sin((y / STEP) * Math.PI * 4 + s.x));
 /** `part`: 'foot' its end piece, 'body' the tile. y is measured UP from the foot piece's top (0 there), so the pieces meet */
@@ -510,13 +512,16 @@ class ClawRootPiece implements StagePiece {
   }
   private readonly fades = new WeakMap<Pic, { cv: HTMLCanvasElement; key: number; ink?: boolean }>();
   /** a picture standing in water, as the water stands NOW: whole over its top; under it paler and down to the foot in clear water, and lost a hand under the top in gray */
-  private wet(ctx: CanvasRenderingContext2D, host: PieceHost, p: Pic, x: number, y: number, water: StiltRoot['water'], cut = 0) {
-    const live = water?.tide !== undefined ? this.waters[water.tide] : undefined, W = live?.y ?? water?.y ?? Infinity, clear = live ? live.kind === 'clear' : water?.clear;
+  private wet(ctx: CanvasRenderingContext2D, host: PieceHost, p: Pic, x: number, y: number, water: StiltRoot['water'], cut = 0, earth: StiltRoot['earth'] = undefined) {
+    const live = water?.tide !== undefined ? this.waters[water.tide] : undefined, top = live?.y ?? water?.y ?? Infinity, before = earthFoot(earth, top), W = before === undefined ? top : before - SOFT.over, clear = live ? live.kind === 'clear' : water?.clear;
     const a = y + p.y + cut, b = y + p.y + p.h, was = ctx.globalAlpha;
     const strip = (from: number, to: number, how: PieceHost | null = this.paper ? host : null) => stamp(ctx, how, p.cv, x + p.x, y + p.y, p.w, p.h, from, to);
     strip(a, Math.min(b, W));
     if (b <= W) return;
-    if (clear) { ctx.globalAlpha = was * 0.5; strip(Math.max(a, W), b, null); ctx.globalAlpha = was; return; } // (the ink's stamp sets the alpha itself)
+    // (before a bank that hangs down into the water it is whole as far as that earth goes, and pales over its ragged foot: paled from the water's height it stood on the earth as a dark box
+    //  with a ruled top, 6-7; READ-1)
+    if (clear && before !== undefined) for (let i = 0; i < SOFT.steps; i++) { const y0 = Math.max(a, W + (SOFT.px * i) / SOFT.steps), y1 = Math.min(b, W + (SOFT.px * (i + 1)) / SOFT.steps); if (y1 > y0) { ctx.globalAlpha = was * (1 - (0.5 * (i + 0.5)) / SOFT.steps); strip(y0, y1, null); } }
+    if (clear) { ctx.globalAlpha = was * 0.5; strip(Math.max(a, before === undefined ? W : W + SOFT.px), b, null); ctx.globalAlpha = was; return; } // (the ink's stamp sets the alpha itself)
     // (its last hand's breadth, faded, is a small picture of its own: made again only as the water moves, and on a stage in ink six times a second, as its colour comes)
     const deep = 60, k = p.cv.width / p.w, from = W - y - p.y, wide = Math.round(from * 2);
     let f = this.fades.get(p);
@@ -541,7 +546,7 @@ class ClawRootPiece implements StagePiece {
       if (canvasLost(q[part]?.cv, 'clawRoot')) q[part] = null;
       const p = (q[part] ??= stilt(s, part));
       // (a top that runs into a floor stops there)
-      this.wet(ctx, host, p, s.x, y, s.water, cut);
+      this.wet(ctx, host, p, s.x, y, s.water, cut, s.earth);
     };
     for (let y = join; y > tip; y -= STEP) if (y - STEP < y1 && y > y0) put('body', y, Math.max(0, tip - (y - STEP)));
     if (s.foot + 20 > y0 && join < y1) put('foot', join);

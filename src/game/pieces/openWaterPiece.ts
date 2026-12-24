@@ -588,7 +588,7 @@ export class OpenWaterPiece implements StagePiece {
     this.drawRows(ctx, layer, host);
     // THE ORDER: the pictures a water is dressed in, then the posts, and only then the floors (every one is drawn after this layer), and him. No floor is ever behind a picture
     // (each picture by its own place: it may stand past its water's ends, on the land beside it)
-    if (layer === 'back') for (const d of this.dress) if (d?.length) drawStiltDecor(ctx, d, this.v);
+    if (layer === 'back') for (let i = 0; i < this.dress.length; i++) { const d = this.dress[i], r = this.rows[i]; if (d?.length) drawStiltDecor(ctx, d, this.v, r.kind === 'gray' ? r.y : undefined); }
     if (this.stilts.length && (layer === 'under' || layer === 'back')) this.drawStilts(ctx, layer, this.v);
   }
   private drawRows(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
