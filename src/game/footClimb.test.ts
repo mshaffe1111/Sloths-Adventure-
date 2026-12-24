@@ -7,6 +7,11 @@ import assert from 'node:assert/strict';
 import { newWays, shutHolds, stepWays, WAYS, waysFaults, waysMoments, type Him, type WaysEvent, type WaysRow } from './twoWays.ts';
 import { FOOT, footRow } from './direct/footHarness.ts';
 import { breathNow } from './faceStone.ts';
+import { RealPlay, withFixtureConfig } from './realPlay.ts';
+import { DIRECT_LEVELS } from './direct/registry.ts';
+import { threadFixtureLevel } from './threadFixtureStage.ts';
+import { setDifficulty } from './difficulty.ts';
+import { NINE, NINE_TOY, nineLayout } from './direct/nineHarness.ts';
 import { cheat, climbs, climber, onFoot } from '../../tools/inspect/footPlay.ts';
 
 const DT = 1 / 30, { x, y } = FOOT, BOTH = [false, true];
@@ -16,7 +21,7 @@ function play(easy = false, change: Partial<WaysRow> = {}) {
   return { row, s, log, run, at: (w: WaysEvent, id?: string) => log.find((q) => q.what === w && (id === undefined || q.id === id))?.t ?? NaN, n: (w: WaysEvent) => log.filter((q) => q.what === w).length };
 }
 /** his friend is where he pushes from, awake, and nothing else has happened */
-function ready(easy = false) { const p = play(easy, { asleep: undefined }); Object.assign(p.s, { at: 'in1', x: x(510), y: y(FOOT.his) }); p.s.treads[0].done = true; p.s.liftY[0] = y(FOOT.his); return p; }
+function ready(easy = false) { const p = play(easy, { asleep: undefined }); Object.assign(p.s, { at: 'in1', x: x(510), y: y(FOOT.his) }); p.s.shut[0] = 1; p.s.liftY[0] = y(FOOT.his); return p; }
 const KNOCK = { x: x(272), y: y(0), facing: 1, pushes: true }, LEDGE = { x: x(50), y: y(150), facing: 1 };
 
 test('he sleeps until he is knocked on, or any wall by him is: a breath, his eyes, a look, and he goes in by himself; his door is shut to Pokey from the start, and shuts behind him', () => {
@@ -25,14 +30,14 @@ test('he sleeps until he is knocked on, or any wall by him is: a breath, his eye
     p.run(0.1, { x: x(100), taps: true }); p.run(0.1, { x: x(180), facing: -1, taps: true }); assert.equal(p.n('hears'), 0, 'too far off, or his back to him');
     p.run(DT, wall ? KNOCK : { x: x(180), facing: 1, taps: true }); assert.equal(p.n('hears'), 1); p.run(12, { x: x(180), facing: 1 });
     assert.ok(Math.abs(p.at('wakes') - p.at('hears') - breathNow(easy)) < 0.1 && Math.abs(p.at('changes') - p.at('wakes') - WAYS.looks) < 0.12, `${p.log.map((q) => `${q.t.toFixed(1)} ${q.what}`)}`);
-    assert.ok(p.s.at === 'in0' && (p.s.doing as string) === 'waits' && p.s.shut[0] === 1 && p.at('shut') >= p.at('there', 'in0'), `in, and it is shut: ${p.s.at} ${p.s.doing} ${p.s.shut[0]}, ${p.log.map((q) => `${q.t.toFixed(1)} ${q.what} ${q.id}`)}`); assert.equal(p.n('hears'), 1);
+    assert.ok(p.s.at === 'in1' && p.s.y === y(FOOT.his) && Math.abs(p.at('lifts') - p.at('there', 'in0')) < 0.05 && (p.s.doing as string) === 'waits' && p.s.shut[0] === 1 && p.at('shut') >= p.at('there', 'in0'), `in, and it is shut: ${p.s.at} ${p.s.doing} ${p.s.shut[0]}, ${p.log.map((q) => `${q.t.toFixed(1)} ${q.what} ${q.id}`)}`); assert.equal(p.n('hears'), 1);
   }
   // (awake already, thanked in 7-5: he looks at Pokey when he comes, and goes; not while he is far off)
-  const w = play(false, { asleep: undefined }); w.run(5, { x: x(-300) }); assert.equal(w.s.at, 'out0'); w.run(4, { x: x(110) }); assert.equal(w.s.at, 'in0'); assert.ok(!waysMoments([w.row]).includes('ways:foot:awake') && waysMoments([play().row]).includes('ways:foot:awake'));
+  const w = play(false, { asleep: undefined }); w.run(5, { x: x(-300) }); assert.equal(w.s.at, 'out0'); w.run(4, { x: x(110) }); assert.equal(w.s.at, 'in1'); assert.ok(!waysMoments([w.row]).includes('ways:foot:awake') && waysMoments([play().row]).includes('ways:foot:awake'));
 });
 
-test('whatever he is asked for while he sleeps, or before he is there, is kept: the face, and the stone', () => {
-  const p = play(); p.run(DT, KNOCK); assert.ok(p.n('kept') === 1 && p.n('hears') === 1, 'one knock for both'); p.run(0.2, { x: x(50) }); assert.equal(p.n('tread'), 1); p.run(14, LEDGE);
+test('whatever he is asked for while he sleeps, or before he is there, is kept: the stone; and, where his floor does not go by itself, the face', () => {
+  const q = footRow('normal'), p = play(false, { changes: q.changes.map((c) => ({ ...c, foot: true })), treads: [{ id: 'in', x0: x(20), x1: x(80), floor: y(0), by: 'in0' }, ...q.treads] }); p.run(DT, KNOCK); assert.ok(p.n('kept') === 1 && p.n('hears') === 1, 'one knock for both'); p.run(0.2, { x: x(50) }); assert.equal(p.n('tread'), 1); p.run(14, LEDGE);
   assert.ok(p.at('there', 'in1') > p.at('there', 'in0') && p.at('pushes', 'S') > p.at('there', 'in1') && p.s.stones[0].out === 1, p.log.map((q) => `${q.t.toFixed(1)} ${q.what} ${q.id}`).join(', '));
 });
 
@@ -68,6 +73,32 @@ test('NOBODY GETS UP WITHOUT IT: any thumb, the stone never out; on Easy neither
   for (const s of ['normal', 'easy'] as const) for (let i = 1; i <= 12; i++) { const c = cheat(s, i, 25); assert.ok(c.stood < FOOT.storey - 100 && c.stood > 100, `${s} ${i}: he stood ${c.stood} up`); assert.ok(c.right < 300, `${s} ${i}: he was at ${c.right.toFixed(0)}, in the wall`); }
 });
 
+test('PUT BACK AT A FLAG halfway up: his friend stands awake at that flag\'s place, and all under them is as they left it; at the foot all is as at first', () => {
+  onFoot('normal', () => {
+    const q = climber(), host = (q.r.e as unknown as { pieceHost: Parameters<typeof q.k.respawn>[0] }).pieceHost, back = (h: number) => { Object.assign(q.p, { x: x(120), y: y(h), vx: 0, vy: 0, grounded: true }); q.k.respawn(host); };
+    back(FOOT.storey); let s = q.s(); assert.ok(s.at === 'in1' && s.doing === 'waits' && s.eyes === 1 && s.shut[0] === 1 && s.liftY[0] === y(FOOT.his) && !s.stones[0].good, `${s.at} ${s.doing}`); for (let i = 0; i < 45; i++) q.frame(); assert.equal(q.s().at, 'in1');
+    // (and on they go: the face up there, and he comes)
+    for (let i = 0; i < 150 && q.s().at !== 'in2'; i++) q.frame(q.X() > 55 ? { left: true } : {}); assert.equal(q.s().at, 'in2'); assert.ok(q.s().stones[0].good); back(0); s = q.s(); assert.ok(s.at === 'out0' && s.doing === 'sleeps' && s.shut[0] === 0);
+  });
+});
+
+test('STOREY 9: down past its first tile costs the climb back, and a heart on Normal, none on Easy; the heart under it is there for whoever is hurt, once a run: not after a fall, nor after a life', () => {
+  for (const s of BOTH) {
+    setDifficulty(s ? 'easy' : 'normal'); DIRECT_LEVELS[NINE_TOY] = { id: NINE_TOY, layouts: [{ normal: nineLayout('normal'), easy: nineLayout('easy') }] };
+    try {
+      withFixtureConfig(threadFixtureLevel(NINE_TOY), () => {
+        const sim = new RealPlay(NINE_TOY, 1), p = sim.p, e = sim.e as unknown as { collectibles: Array<{ type: string; collected: boolean }>; loseLife: (w: string) => void }, G = NINE.foot, X = NINE.x, full = p.hp, H = () => e.collectibles.filter((c) => c.type === 'heart'); sim.safe = false; sim.wait(0.5);
+        const falls = (h: number) => { sim.stand(X(180), G - h); sim.frame({}); sim.wait(2.2); assert.ok(p.grounded && p.y === G, `down at ${G - p.y}`); };
+        // (at full health he walks past it, and it stays)
+        assert.equal(H().length, 1); const over = () => { sim.stand(X(80), G); for (let i = 0; i < 20; i++) sim.frame({ left: true }); }; over(); assert.equal(H()[0].collected, false);
+        falls(NINE.tiles[0][2]); assert.equal(p.hp, full, 'off the first tile nothing'); falls(NINE.tiles[2][2]); assert.equal(p.hp, s ? full : full - 1); p.hp = full - 2; over(); assert.ok(H()[0].collected && p.hp === full - 1, 'one heart back'); over(); assert.equal(p.hp, full - 1);
+        falls(NINE.tiles[2][2]); e.loseLife('pit'); sim.wait(3); assert.ok(H().every((c) => c.collected), 'it does not come again');
+      });
+    } finally { setDifficulty('normal'); delete DIRECT_LEVELS[NINE_TOY]; }
+  }
+});
+
 test('rows laid wrong say so', () => {
   const r = footRow('normal'); assert.deepEqual(waysFaults(r), []); assert.match(waysFaults({ ...r, starts: 'in0' }).join(), /his own door at the foot is at 'out0', and he waits at 'in0'/); assert.match(waysFaults({ ...r, stones: r.stones.map((q) => ({ ...q, climb: undefined })) }).join(), /over 151 he does not get up safely/);
+  assert.match(waysFaults({ ...r, lifts: [{ ...r.lifts[0], through: ['in1', 'in2'] }] }).join(), /no lift goes up from 'in0'/); assert.match(waysFaults({ ...r, rests: [{ floor: 0, at: 'no' }] }).join(), /the flag at y 0: he has no stand 'no'/); assert.match(waysFaults({ ...r, changes: r.changes.map((c) => ({ ...c, foot: true as const })) }).join(), /he would stay at 'in0' for good/);
 });
