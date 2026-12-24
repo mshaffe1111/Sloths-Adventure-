@@ -1,8 +1,8 @@
 # The whole suite on 1f42f8d56 (7-8 on t-eng-w6a 40f1b5c0f6), 12-24
 
-One process a file, three at a time. Stopped by my tool's two-hour limit at 3:33 PM ET with 1,191 of 1,264 files done; the other 73, nearly all slow generator files of gen2, are running since.
+One process a file, two or three at a time, 1:33 to 5:20 PM ET. All 1,264 files had their run: 9,287 tests passed, 24 files are not green. Two of those (`darkBots`, `w3Tower`) ran into my own limit of 1,700 s and say nothing yet; they run again alone.
 
-Red files so far, each with the first lines of its error. `darkBots` ran into my own limit of 1,700 s and says nothing yet.
+The files that are not green, each with the first lines of its error. `darkBots` ran into my own limit of 1,700 s and says nothing yet.
 
 ## src/game/artUse.test.ts (1 red, 1 green, 77 s)
 - every packed piece and art file is drawn, or on the reasoned allow-list (which only shrinks)
@@ -190,4 +190,97 @@ and without its rows the tower cannot be climbed
 - every zone stage passes the validator (waitable, jumpable, nothing hostile inside)
 
 ## src/game/gen2/darkBots.test.ts (? red, 0 green, 1700 s)
+
+## src/game/stageQuality.test.ts
+- every ordinary stage takes the typical player at least 125 s and the quick player at least 95 s (all 100 stages, several layouts)
+- the stages AS PLAYED grow from about two and a quarter minutes in World 1 to about four in World 10, and none runs past five
+- ascents take at least two minutes and ten seconds from World 1 on, and every ascent in every layout has a route up
+- animals stand clear of take-offs and landings; narrow landings are rare and late
+- every kind of animal the game defines turns up in the stages (the frog too: the Naturalist badge needs it)
+
+```
+'7-1 played: typical NaN s',
+'7-1 played: fast NaN s',
+'7-2@null: typical 121 s',
+'7-2@371001: typical 121 s',
+'7-2@664213: typical 121 s',
+'7-3@null: typical 23 s',
+'7-3@null: fast 18 s',
+'7-3@371001: typical 23 s',
+'7-3@371001: fast 18 s',
+'7-3@664213: typical 23 s',
+'7-3@664213: fast 18 s',
+'7-4@null: typical 98 s',
+'7-4@null: fast 86 s',
+'7-4@371001: typical 98 s',
+'7-4@371001: fast 86 s',
+'7-4@664213: typical 98 s',
+'7-4@664213: fast 86 s',
+'7-5@null: typical 120 s',
+'7-5@371001: typical 120 s',
+'7-5@664213: typical 120 s',
+'7-6@null: typical 82 s',
+'7-6@null: fast 67 s',
+'7-6@371001: typical 82 s',
+'7-6@371001: fast 67 s',
+'7-6@664213: typical 82 s',
+'7-6@664213: fast 67 s',
+'7-7@null: typical 71 s',
+'7-7@null: fast 59 s',
+'7-7@371001: typical 71 s',
+'7-7@371001: fast 59 s',
+'7-7@664213: typical 71 s',
+'7-7@664213: fast 59 s',
+'7-8@null: typical 16 s',
+'7-8@null: fast 13 s',
+'7-8@371001: typical 16 s',
+'7-8@371001: fast 13 s',
+'7-8@664213: typical 16 s',
+'7-8@664213: fast 13 s',
+'7-9@null: typical 106 s',
+'7-9@null: fast 86 s',
+'7-9@371001: typical 106 s',
+'7-9@371001: fast 86 s',
+'7-9@664213: typical 106 s',
+'7-9@664213: fast 86 s'
+'7-1'
+7-2@null: climbs in 121 s
+frog never spawns
+```
+
+## src/game/walkUnderSlot.test.ts
+- the known list: exact on layouts 1-2 of every live stage (a NEW slot and a listed one gone both fail); never 3-6, 3-7 or 3-8. Layouts 1-16: tools/engine/slotcheck.ts (CI)
+
+```
+'7-4|x5236|right|shelf x5236-5794 y700 normal L1',
+'7-4|x6132|left|shelf x5574-6132 y1045 normal L1',
+'7-4|x6280|right|shelf x6280-6838 y2425 normal L1',
+'7-4|x6280|right|shelf x6280-6838 y3115 normal L1',
+'7-4|x7176|left|shelf x6618-7176 y3460 normal L1',
+'7-4|x6280|right|shelf x6280-6838 y3805 normal L1',
+'7-4|x6628|right|shelf x6628-7186 y5185 normal L1',
+'7-4|x5236|right|shelf x5236-5794 y700 normal L2',
+'7-4|x6132|left|shelf x5574-6132 y1045 normal L2',
+'7-4|x6280|right|shelf x6280-6838 y2425 normal L2',
+'7-4|x6280|right|shelf x6280-6838 y3115 normal L2',
+'7-4|x7176|left|shelf x6618-7176 y3460 normal L2',
+'7-4|x6280|right|shelf x6280-6838 y3805 normal L2',
+'7-4|x6628|right|shelf x6628-7186 y5185 normal L2',
+'7-4|x5236|right|shelf x5236-5794 y700 easy L1',
+'7-4|x6132|left|shelf x5574-6132 y1045 easy L1',
+'7-4|x6280|right|shelf x6280-6838 y2425 easy L1',
+'7-4|x6280|right|shelf x6280-6838 y3115 easy L1',
+'7-4|x7176|left|shelf x6618-7176 y3460 easy L1',
+'7-4|x6280|right|shelf x6280-6838 y3805 easy L1',
+'7-4|x6628|right|shelf x6628-7186 y5185 easy L1',
+'7-4|x5236|right|shelf x5236-5794 y700 easy L2',
+'7-4|x6132|left|shelf x5574-6132 y1045 easy L2',
+'7-4|x6280|right|shelf x6280-6838 y2425 easy L2',
+'7-4|x6280|right|shelf x6280-6838 y3115 easy L2',
+'7-4|x7176|left|shelf x6618-7176 y3460 easy L2',
+'7-4|x6280|right|shelf x6280-6838 y3805 easy L2',
+'7-4|x6628|right|shelf x6628-7186 y5185 easy L2'
+```
+
+## src/game/gen2/worlds/w3Tower.test.ts
 
