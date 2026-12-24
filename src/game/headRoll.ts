@@ -84,7 +84,7 @@ export class Ball {
   after = false; /** where it comes down next, beside its sleeping fellow (px) */ beside: number | null = null;
   /** the landing is open: here it drops */
   hole: number | null = null;
-  /** as it was before his last word, and when he gave it: a word he takes back */ private before: { t: number; kept: Ball['kept']; look: Ball['look']; asleep: boolean; dir: 1 | -1; stun: number; said: number } | null = null;
+  /** as it was before his last word, and when he gave it: a word he takes back */ private before: { t: number; kept: Ball['kept']; look: Ball['look']; asleep: boolean; dir: 1 | -1; stun: number; said: number; asks: boolean } | null = null;
   private leant = 0; /** the floor he last gave it a word on */ private said = -1;
   /** `n`: the first or the second of the row */
   constructor(readonly row: HeadRow, readonly easy: boolean, readonly n: 0 | 1 = 0) {
@@ -110,7 +110,7 @@ export class Ball {
     this.t += dt;
     // (a new way is a new word to it; the one it looks already is none)
     if (lean && !this.bed && !this.glide) {
-      const was = { t: this.t, kept: this.kept, look: this.look, asleep: this.asleep, dir: this.dir, stun: this.stun, said: this.said }; if (!this.asleep) { this.said = this.k; if (lean !== this.leant) this.word = this.k; }
+      const was = { t: this.t, kept: this.kept, look: this.look, asleep: this.asleep, dir: this.dir, stun: this.stun, said: this.said, asks: this.asks }; if (!this.asleep) { this.said = this.k; if (lean !== this.leant) this.word = this.k; }
       // (it has stopped beside its friend: a lean now is for this floor. Toward him: it goes soon, or, once they know each other, calls, and he wakes. Away from him: it looks its whole breath)
       if (this.friend !== null && lean !== this.leant) { const to = (this.friend - this.x) * lean > 0; this.dir = this.look = lean > 0 ? 1 : -1; this.friend = null; if (this.asks) { this.asks = false; this.stun = this.breath; } out.push('lean'); if (to) { this.stun = Math.min(this.stun, TWO.nod); out.push('calls'); } this.leant = lean; }
       // (it has waited for his word: a thumb held on is one)
@@ -155,9 +155,10 @@ export class Ball {
     return out;
   }
   /** his thumb went over with him to the other one: that was no word to this one, if it was only just now (s) */
-  unsay(within: number, /** only one that woke it */ woke = false) { const b = this.before; if (!b || (woke && !b.asleep) || this.air || this.t - b.t > within) return; this.before = null; Object.assign(this, { kept: b.kept, look: b.look, asleep: b.asleep, dir: b.dir, stun: b.asleep ? 0 : this.stun, said: b.said }); if (b.asleep) this.vx = 0; }
+  unsay(within: number, /** only one that woke it */ woke = false) { const b = this.before; if (!b || (woke && !b.asleep) || this.air || this.t - b.t > within) return; this.before = null; Object.assign(this, { kept: b.kept, look: b.look, asleep: b.asleep, dir: b.dir, stun: b.asleep ? 0 : this.stun, said: b.said, asks: b.asks }); if (b.asks) this.stun = Infinity; if (b.asleep || b.asks) this.vx = 0; }
   /** no word from him: it lies there and waits for one */
   private waitsFor(out: HeadEvent[]) { this.asks = true; this.stun = Infinity; this.vx = 0; this.look = 0; out.push('asks'); }
+  dozes() { this.sleeps([]); }
   /** it sees its friend asleep on this floor, and stops */
   sees(x: number) { if (this.dir === (x > this.x ? 1 : -1) && !this.asks) return; this.friend = x; this.stun = this.breath; this.bumped = this.asks = false; }
   bumps(out: HeadEvent[]) { this.vx = 0; this.asks = false; this.bumped = true; this.stun = this.breath; out.push('bump'); }
@@ -229,6 +230,8 @@ export class Pair {
     if (on === 1 || his > this.row.second!.k) this.met = true;
     // (one left behind asleep wakes, and comes after him: to the floor over his, and there it waits at the edge; to fetch it he climbs up and hops on. He is up again, or on it: that is over)
     for (const q of this.balls) {
+      // (one that asks, and he has left it: it shuts its eyes, and is one left asleep like any other; it would have asked for ever, floors above him: ENG-W6BASKET's find)
+      if (q.n !== on && q.asks) q.dozes();
       if (q.n === on) { if (q.after) { q.after = false; q.stun = Math.max(q.stun, TWO.up); q.edge = false; } continue; }
       if (q.after && his <= q.k && !q.edge) q.after = false;
       if (q.asleep && !q.land && this.met && his >= q.k + TWO.behind && !this.balls[1 - q.n].air) { q.asleep = false; q.after = true; q.dir = q.look = q.way; q.stun = TWO.wakes; out.push({ n: q.n, what: 'after' }); }
