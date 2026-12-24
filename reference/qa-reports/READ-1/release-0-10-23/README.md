@@ -56,3 +56,13 @@ Not met in play, only checked by name: heart, fruit, leaf, extra life, rock, bou
 - **The thumb:** down on the pad's half at (200, 238), 46 ms still, then left to (58, 238) in 200 ms in steps of 16 ms, then held 120 ms. No other finger on the glass. After it the game held neither left nor right.
 - **What was different that time:** the stage was opened straight from the boss's VICTORY screen, where the run before had ended. The four tries that went well came from play, not from there. I have not tried that road again, so it is a lead to follow, not a cause.
 - **To run it:** a dev server of the tree on 5199; `OUTD=<folder> node th.mjs 5199 pad sideways 5432 ps`; beat the boss or open his victory screen; then `python3 padfuzz.py 5432 pad 12 31 1-10 900 560`. A bad push is printed with its whole trace. (`th.mjs` names my own clone's path in its third line.)
+
+## The last look, on 21f8efa6c (2:15 PM ET)
+
+**1. 6-7 beside the first raft: STOP.** The plank catches him when he walks right off the board, all four ways (upright and sideways, Normal and Easy). Then a plain walk LEFT off the plank drops him under the board, to y 1500 between x 5416 and 5568, all four ways. The plank began at x 5498, where the board ends. On Normal none of six double jumps from the pit's ends got out; from exact spots, 36 tries each: Normal upright 11 out, sideways 2, Easy upright 20, sideways 12. No help came in 48 s. Still `2-*`. The two sideways ones on Normal slid under the wall's foot and came out beneath the channel; a jump there put him up through its floor. Cure to weigh: the plank under the whole board, 5416 to 5568. (`r67.sh`, `pit.py`, `thf.sh`: the walks and the tries. I set him on the board; the rest is touch.)
+
+**2. The map: go.** 360x640, 390x844, 844x390, Worlds 1 to 6: no name is cut (on 2b926e525 it said "Dot's Netting..."), both arrows answer a tap. One small thing at 360x640 only: with a boss's card open, stage 8's stars lie under the card and stage 5's behind the boss's round picture. Still `3-*`. Stage 8's were half covered before, too.
+
+**3. 1-1 with the sound log: go.** To the first flag both ways up (and on the build before, the same but for one line of words, through to the end): step, jump, second jump, landing, punch, kick, petal, flag each asked for their own.
+
+**4. What's New: go.** Eight lines, all whole at the three sizes, the last one too when it is scrolled to. The line "In 6-7 I can't get stuck beside the first raft any more" is true only once 1 is cured.
