@@ -94,8 +94,8 @@ function lay73(s: Setting, seed = 1) {
         finds: [{ x: ten + W + 14, floor: T0, id: 'w7_snail' }],
         // (the great voice's third word, as he steps off his own chair)
         words: [{ word: 'STEP.', x: ten + 584, y: room - 160, near: 150 }],
-        // (and its slab stands on two columns: nothing of stone hangs in the air; ENG-W6MUD, oldHouse.ts)
-        houses: [{ x0: ten + 534, x1: ten + 634, y0: room - 118, y1: room - 118, legs: [ten + 534, ten + 634], foot: room }],
+        // (three columns behind him carry the roof over his last door, and two of them this slab: nothing of stone hangs in the air; none at the roof's left end, where he comes down on his own chair. ENG-W6MUD, DIRECT-61; oldHouse.ts)
+        houses: [{ x0: ten + 534, x1: ten + 955, y0: room - 300, y1: room - 300, legs: [ten + 534, ten + 634, ten + 955], foot: room }],
         // (only for one who can't find it: three wrong ones)
         says: [{ x: ten - 40, text: WORDS_73.next, story: 'Pokey', on: CHAIR_MOMENTS.wrong3 }],
       },

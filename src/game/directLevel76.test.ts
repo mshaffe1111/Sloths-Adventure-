@@ -227,3 +227,19 @@ test('a fallen lintel in the empty hall and past each hall: a thumb only held on
     }
   }
 });
+
+test('8: the wall that hangs over the finger stops his head: nobody rises into its foot, from either side, one jump or two', () => {
+  for (const s of BOTH) {
+    let r = chairToy(LEVEL_76, level76Layout, s), P = MARKS_76[s].palm, near = 0; const wall = r.platforms.find((q) => Math.abs(q.x + q.width - P.b) < 1 && q.y < P.F - 200)!, foot = wall.y + wall.height;
+    for (let n = 0; n < 160; n++) {
+      if (n % 20 === 0) { r = chairToy(LEVEL_76, level76Layout, s); r.useRealInput(); }
+      r.stand(P.b - 62 + (n % 12) * 9, P.F); let hold = 0;
+      for (let f = 0; f < 40; f++) {
+        const press = f === 1 || f === 6 + (n % 14); if (press) hold = 30;
+        r.frame({ right: n % 3 === 0, left: n % 3 === 1, press, jump: hold-- > 0 });
+        const p = r.p; if (p.x > wall.x && p.x < P.b && !p.grounded /* (the palm may have him up by then) */) { near++; assert.ok(p.y > foot + 30, `${s}, try ${n}: his feet ${(foot - p.y).toFixed(0)} over the wall's foot, inside it`); }
+      }
+    }
+    assert.ok(near > 200, `${near} steps under it`);
+  }
+});

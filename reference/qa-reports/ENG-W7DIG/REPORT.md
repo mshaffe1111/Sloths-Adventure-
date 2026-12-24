@@ -346,3 +346,9 @@ A hall's width is left out of a gap only when (a) nothing in it can cost him: `d
 ### His world stays dimmed round the picture (the lead's third cure, 12-24)
 
 From the picture's last frame till the hall opens, the stage lies round it just as it did while he dug: the same picture, at the same place, no darker (pictureRun.ts `world`; dugHallPiece.ts drawFall). It was one flat slate. And it is kept as sharp as the screen, up to two px a css px (it was half a px, the "big dots"); on a phone in lean it stays small and soft, as before. Tested (pictureWorld.test.ts), draw check 7-6 PASS both ways up with it. Finger: ordinary Normal seed 3, both ways up. The frame times on a real weak phone are not measured. Pictures: falls-in-its-world-upright.jpg, -sideways.jpg.
+
+### A slow thumb on his own walls (12-24, 3:20 PM)
+
+On a wall he dug, a slide to the side did nothing unless it was quick (the tree trunk's guard against a climbing thumb that drifts, CT-4), and a finger that then lay still never got anything. My finger hung on it sideways twice in four runs in hall 2 (child, seed 3); READ-1 found it cold in hall 3 (60 px left, held 1.5 s: nothing). Now such a wall reads a slide as a climbing net does (engine.ts `onNet`). dugTouch.test.ts plays it through the whole touch chain: 80, 300 and 700 ms, both widths; a drifting thumb still climbs straight up, a flick up and over still leaps; the cure taken out, it is red. After it: child Normal seed 3, both ways up, at the door, 213 / 219 s, no heart lost.
+
+Beat 8's hanging wall let him jump up into its foot: `roof: true` (tested, both settings).

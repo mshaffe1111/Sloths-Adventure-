@@ -88,10 +88,11 @@ export function level76Layout(s: Setting): DirectLayout {
 
   { const R = T.rest, k0 = x + R.a, k1 = k0 + R.stones.length * CEIL.w, t = k1 + R.sill, b = t + R.n * R.tile, e = b + R.down.length * CEIL.w, end = e + R.b, up = y - R.up;
     beat('4 the first cracked floors, in the light', end, {
-      floors: [rock(x, end, y), { ...rock(k1, t, up, R.up), stone: 'court' }],
+      floors: [rock(x, end, y), { ...rock(k1, t, up, R.up), stone: 'post' }],
       beams: [{ x0: k0 - 26, x1: k0, y: y - 760, thick: 760 - R.room, stone: 'court' as const }, { x0: e, x1: e + 26, y: y - 760, thick: 760 - R.room, stone: 'court' as const }],
       // (the building its two walls belong to stands on columns behind the road; one more carries the row he rides down on)
-      houses: [{ x0: x - T.road[1] + T.over, x1: k0 - 26, y0: y - 760, y1: y - R.room, legs: [k0 - 13], foot: y }, { x0: b + 14, x1: b + 14, y0: up + CEIL.thick, y1: up + CEIL.thick, legs: [b + 14], foot: y }, { x0: e + 26, x1: end + T.once.a - 26, y0: y - 760, y1: y - R.room, legs: [e + 13, (e + end + T.once.a) / 2, end + T.once.a - 13], foot: y }],
+      // (and behind the post that stops him a wall goes on, so that no road is seen past it: READ-1 took it for background)
+      houses: [{ x0: x - T.road[1] + T.over, x1: k0 - 26, y0: y - 760, y1: y - R.room, legs: [k0 - 13], foot: y }, { x0: t - 20, x1: b + 30, y0: up + 14, y1: y, legs: [], foot: y }, { x0: b + 14, x1: b + 14, y0: up + CEIL.thick, y1: up + CEIL.thick, legs: [b + 14], foot: y }, { x0: e + 26, x1: end + T.once.a - 26, y0: y - 760, y1: y - R.room, legs: [e + 13, (e + end + T.once.a) / 2, end + T.once.a - 13], foot: y }],
       ceilings: [{ x: k0, y: up, stones: R.stones }, { x: b, y: up, stones: R.down }],
       cracks: Array.from({ length: R.n }, (_, k) => ({ x0: t + k * R.tile + 2, x1: t + (k + 1) * R.tile - 2, y: up, lands: y })),
       petals: Array.from({ length: R.n }, (_, k) => ({ x: t + (k + 0.5) * R.tile, floor: up, n: 1 })),
@@ -127,7 +128,7 @@ export function level76Layout(s: Setting): DirectLayout {
   const P = PALM_ROW, d = PALM[s], F = y + P.sill, height = foot + 40, a = x + P.bank - 200, b = a + d.finger, w = d.tiles * d.tile, end = b + w, base = height + d.deep, up = F - P.up;
   marks.palm = { a, b, end, F };
   beat('8 the last floor', end + P.out + P.beyond, {
-    floors: [rock(x, a, y), { ...rock(b - P.wall, b, up - 260, P.up + 260 - P.head), stone: 'court' }, rock(end, end + P.out + P.beyond, up), rock(a, end, base, 100)],
+    floors: [rock(x, a, y), { ...rock(b - P.wall, b, up - 260, P.up + 260 - P.head), stone: 'court', roof: true /* (from the finger he jumped up into its foot) */ }, rock(end, end + P.out + P.beyond, up), rock(a, end, base, 100)],
     flags: [{ x: a - 200, floor: y }], whole: palmRoom(a, end, F),
     // (the hanging wall's own column, behind the finger, down into the pit)
     houses: [{ x0: b - 11, x1: b - 11, y0: F - P.head, y1: F - P.head, legs: [b - 11], foot: F + 1100, deep: true }, /* (and the word's slab stands on two) */ { x0: end + P.out / 2 - 34, x1: end + P.out / 2 + 34, y0: up - 124, y1: up - 124, legs: [end + P.out / 2 - 34, end + P.out / 2 + 34], foot: up }],
