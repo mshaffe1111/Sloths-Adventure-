@@ -302,6 +302,8 @@ export interface GeneratedStage {
   greatDoors?: import('./greatDoor.ts').GreatDoorLaid[];
   /** rooms seen whole while he is in them (direct/lay.ts Beat.whole, run by pieces/wholePiece.ts) */
   wholes?: import('./pieces/wholePiece.ts').WholeRoom[];
+  /** what stands far off in a gray toy (direct/lay.ts Beat.farGray; pieces/farGrayPiece.ts) */
+  farGray?: import('./pieces/farGrayPiece.ts').FarGray[];
   /** the walls of chairs, and chairs alone (chairWall.ts; direct/lay.ts Beat.chairWalls, Beat.loneChairs; pieces/chairWallPiece.ts) (ENG-W6LIGHTS) */
   chairWalls?: import('./pieces/chairWallPiece.ts').ChairWallLaid[];
   /** the ceilings that stop his head (ceilingStone.ts; direct/lay.ts Beat.ceilings; pieces/ceilingPiece.ts) (ENG-W6LIGHTS) */

@@ -1,0 +1,137 @@
+/**
+ * 7-1 THE OPEN DOOR, the road in gray (direct/level71.ts): what the join must keep, and that hands get through it. (DIRECT-64)
+ */
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { BACK_71, build71, KEEP_71, LONG_71, LOOSE_71, STARTS_71, WALL_71, WIDE_71, Y71 } from './direct/level71.ts';
+import { SEVEN } from './direct/openDoorHarness.ts';
+import { NINE } from './direct/crackHarness.ts';
+import { playRoad, road71, FACES } from '../../tools/difficulty/road71Hand.ts';
+import { floorAt, Hand } from '../../tools/difficulty/crackHand.ts';
+import type { Setting } from './direct/lay.ts';
+
+const BOTH = ['normal', 'easy'] as const;
+/** how high he gets, leaf and all (px): ENG-STEPFOOT flew it */
+const UP: Record<Setting, number> = { normal: 194, easy: 214 };
+
+test('it lays on both settings, and every place the toy page starts at stands on a floor', () => {
+  for (const s of BOTH) {
+    const { sim } = road71(s);
+    for (const [k, at] of Object.entries(STARTS_71)) assert.ok(sim.platforms.some((q) => Math.abs(q.y - at.floor) < 2 && at.x > q.x + 10 && at.x < q.x + q.width - 10), `${s}: no floor under the start '${k}'`);
+  }
+});
+
+test('what the join must keep (ENG-STEPFOOT): he starts between the petal and the toe; the stone over each gate is as wide as the gate; the hard room has its air', () => {
+  assert.ok(SEVEN.spawn > SEVEN.one.petal && SEVEN.spawn < SEVEN.one.toe);
+  assert.ok(Y71.top - NINE.tall >= 190 && Y71.width - (Y71.room + NINE.w) >= 160);
+  const L = build71('normal'), floors = L.beats.flatMap((b) => b.floors ?? []);
+  for (const f of L.beats.flatMap((b) => b.faces ?? [])) if (f.answer?.gate) {
+    const { x, floor, gate, w = 36 } = f.answer, over = floors.filter((q) => q.x0 < x && q.x1 > x && Math.abs(q.y + (q.thin ?? 0) - (floor - gate)) < 2);
+    assert.ok(over.some((q) => q.x1 - q.x0 === w || q.x1 - q.x0 > 200), `the gate at ${x}: the stone over it is ${over.map((q) => q.x1 - q.x0)} wide, it is ${w}`);
+  }
+});
+
+test('nobody gets on to the quiet end but by the hard room: over the road and over Q\'s shelf it is higher than he jumps', () => {
+  for (const s of BOTH) assert.ok(Y71.ground - Y71.last > 0 && Y71.top - KEEP_71.shelf[2] - Y71.last > UP[s] + 12, `${s}: ${Y71.top - KEEP_71.shelf[2] - Y71.last} px over the shelf`);
+});
+
+test('the wall: each step a hop, no two at once, and no way over it from the ground', () => {
+  for (const s of BOTH) assert.ok(WALL_71.step < UP[s] - 40 && WALL_71.step * 2 > UP[s], s);
+});
+
+test('hands play it from the start to the door: sure, ordinary and child, both settings; no heart lost; over two minutes for who knows it', () => {
+  for (const s of BOTH) for (const who of ['sure', 'ordinary', 'child'] as const) for (const seed of [1, 2, 3]) {
+    const r = playRoad(s, who, seed, undefined, true);
+    assert.ok(r.done, `${s} ${who} ${seed}: ended at ${r.at}`);
+    assert.equal(r.hurt, 0);
+    assert.ok(r.seconds > 120, `${s} ${who} ${seed}: ${r.seconds.toFixed(0)} s`);
+  }
+});
+
+test('who runs past Q finds its gate shut at the end, and the last tile under his feet opens it', () => {
+  for (const s of BOTH) assert.ok(playRoad(s, 'ordinary', 4, undefined, true, true).done, s);
+});
+
+test('J: an ordinary hand is late about once in two on Normal, and never late nine times; on Easy never; a hand that is late sees the gate shut before it, it does not fall', () => {
+  const lost = (s: Setting) => Array.from({ length: 24 }, (_, k) => playRoad(s, 'ordinary', k + 1, undefined, true).lost);
+  const n = lost('normal'), first = n.filter((q) => q > 0).length / n.length;
+  assert.ok(first > 0.25 && first < 0.75, `late the first time in ${(first * 100).toFixed(0)} of 100`);
+  assert.ok(Math.max(...n) <= 3, `${Math.max(...n)} times late`);
+  assert.equal(Math.max(...lost('easy')), 0);
+  assert.ok(LONG_71.rest.easy > LONG_71.rest.normal);
+});
+
+test('K: who waits on the tile goes down with it, holds the face down, and comes up again to where the tile is whole: never stuck', () => {
+  for (const s of BOTH) {
+    const v = road71(s), { sim } = v, X = Y71.k, top = Y71.top;
+    Object.assign(sim.p, { x: X + BACK_71.home, y: top, vx: 0, vy: 0, grounded: true });
+    const until = (pad: object, fn: () => boolean, t: number) => { for (let k = 0; k < t * 30 && !fn(); k++) sim.frame(pad); return fn(); };
+    assert.ok(until({ right: true }, () => sim.p.x > X + BACK_71.tile[0] + 40, 4), 'on to the tile');
+    assert.ok(until({}, () => sim.p.y > top + 100 && sim.p.grounded, 5), `${s}: he waited and it did not let him down`);
+    assert.ok(until({}, () => v.face.runs[FACES.back].phase === 'rest', 5), `${s}: the tile lies on the face and its gate is shut`);
+    // (round by the ledge on the left)
+    assert.ok(until({ left: true }, () => sim.p.x < X + 60, 6), 'to the ledge');
+    const h = new Hand(v, 0.35, 1);
+    assert.ok(h.climb([floorAt(sim, X + 50, top + BACK_71.deep), floorAt(sim, X + 40, top + BACK_71.deep - BACK_71.ledge), floorAt(sim, X + 60, top)], 12), `${s}: no way up out of the pit (y ${sim.p.y.toFixed(0)})`);
+    assert.ok(until({ right: true }, () => sim.p.x > X + BACK_71.home - 10, 4) && until({}, () => v.crack.runs.every((q) => q.phase !== 'down'), 3), `${s}: home, and the tile is not whole`);
+  }
+});
+
+test('from every fall he gets back: he stands still on each tile of 4b, of the wall and of the loose road, goes down with it, and the way back is there and every tile whole', () => {
+  type Row = { name: string; tiles: Array<[number, number]>; low: Array<[number, number]>; /** the floors back up, from the one he falls on */ home: [number, number] };
+  const G = Y71.ground, T = Y71.top, V = WIDE_71, C = WALL_71, Z = LOOSE_71, F = Y71.loose, mid = (q: readonly number[]) => (q[0] + q[1]) / 2;
+  const rows: Row[] = [
+    { name: '4b', tiles: V.tiles.map((q) => [Y71.cut + mid(q), G - q[2]]), low: [[Y71.cut + 45, G + V.deep], [Y71.cut + 45, G + V.deep - V.ledge], [Y71.cut + 60, G]], home: [Y71.cut + V.home, G] },
+    { name: 'the wall', tiles: C.up.flatMap((q, k) => (k === C.plain ? [] : [[Y71.wall + mid(q), G - C.step * (k + 1)] as [number, number]])), low: [[Y71.wall + 60, G]], home: [Y71.wall + C.home, G] },
+    { name: 'the loose road', tiles: [0, 4, 9].map((k) => [F + Z.road + Z.tile * (k + 0.5), T]), low: [[F + 45, T + Z.deep], [F + 45, T + Z.up], [F + 100, T]], home: [F + Z.flag, T] },
+  ];
+  for (const s of BOTH) for (const r of rows) for (const [x, y] of r.tiles) {
+    const v = road71(s), { sim } = v, h = new Hand(v, 0.35, 1), at = `${s}, ${r.name}, the tile at ${x}`;
+    Object.assign(sim.p, { x, y, vx: 0, vy: 0, grounded: true });
+    assert.ok(h.wait(5, () => sim.p.grounded && sim.p.y > y + 40), `${at}: it did not let him down`);
+    // (along the floor he fell on, over what lies there, to under the ledge)
+    if (r.low.length > 1) h.walk(r.low[1][0], 12, 10);
+    assert.ok(h.climb(r.low.map(([a, b]) => floorAt(sim, a, b)), 14), `${at}: no way back up (x ${sim.p.x.toFixed(0)}, y ${sim.p.y.toFixed(0)})`);
+    assert.ok(h.walk(r.home[0], 20, 8), `${at}: not home`);
+    assert.ok(h.wait(3, () => v.crack.runs.every((q) => q.phase !== 'down' && q.phase !== 'fall')), `${at}: a tile is not whole again`);
+    assert.equal(sim.p.hp, 5);
+  }
+});
+
+test('Q: who rides the tile down stands on the face, and its gate is open for good; so is it for who waits on the last tile', () => {
+  const Q = KEEP_71, X = Y71.keep;
+  for (const s of BOTH) for (const [x, y] of [[X + (Q.tile[0] + Q.tile[1]) / 2, Y71.top - Q.shelf[2]], [X + (Q.last[0] + Q.last[1]) / 2, Y71.last]]) {
+    const v = road71(s), h = new Hand(v, 0.35, 1);
+    Object.assign(v.sim.p, { x, y, vx: 0, vy: 0, grounded: true });
+    assert.ok(h.wait(8, () => v.face.runs[FACES.keep].phase === 'rest' && v.sim.p.grounded));
+    h.wait(9);
+    assert.equal(v.face.runs[FACES.keep].phase, 'rest', `${s}: it shut again`);
+  }
+});
+
+test('MIND stays dark while he runs along under the door, and lights as he comes to it', () => {
+  for (const s of BOTH) {
+    const v = road71(s), { sim } = v, h = new Hand(v, 0.35, 1), word = (sim.e.pieces as unknown as Array<{ kind: string; runs?: Array<{ u: number }> }>).find((q) => q.kind === 'litWord')!, lit = () => (word as unknown as { runs: Array<{ u: number }> }).runs[0].u > 0;
+    Object.assign(sim.p, { x: Y71.keep - 330, y: Y71.top, vx: 0, vy: 0, grounded: true });
+    h.walk(Y71.keep, 14, 8); h.wait(1);
+    assert.ok(!lit(), `${s}: it lit with him on the road below`);
+    Object.assign(sim.p, { x: Y71.door + 140, y: Y71.last, vx: 0, vy: 0, grounded: true });
+    h.wait(1.5);
+    assert.ok(lit(), `${s}: he is at the door, and it is dark`);
+  }
+});
+
+test('R: the tiles go behind him in a wave: straight on he gets over, one stop of 0.4 s too, one of a second not; Easy forgives more', () => {
+  const Z = LOOSE_71, over = (s: Setting, stop: number): boolean => {
+    const { sim } = road71(s);
+    Object.assign(sim.p, { x: Y71.loose + 200, y: Y71.top, vx: 0, vy: 0, grounded: true });
+    let left = Math.round(stop * 30);
+    for (let k = 0; k < 400 && sim.p.y < Y71.top + 40; k++) {
+      if (sim.p.x > Y71.loose + Z.on + 10) return true;
+      sim.frame(sim.p.x > Y71.loose + Z.road + Z.tile * 5.5 && left-- > 0 ? {} : { right: true });
+    }
+    return false;
+  };
+  for (const s of BOTH) assert.deepEqual([over(s, 0), over(s, 0.4), over(s, 1)], [true, true, false], s);
+  assert.ok(over('easy', 0.7) && !over('normal', 0.7));
+});
