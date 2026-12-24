@@ -25,6 +25,7 @@ Look: `in-6-2-shallows.jpg` (top: now; bottom left: the drawn ring and barnacles
 1. `friends69.webp` + `friends69.json` anew (290 KB, was 166; everything that was in it still is, by the same names).
 2. `git apply reference/art/w6-friends/shallows.patch`: `ringsArt.ts` (the rings, the hump, the splash, the drops, the fish ask for the paint too: on every stage with rings), `theVArt.ts`
    (barnacles, fruit, stalk, wake, nose, bubble, bones, burp), `pieces/jackfruitPiece.ts` (the whole fruit and the springy root). Names and sizes are the stand-ins' own.
-3. `neighbours.webp` anew (402 KB): the arch in it is one root now. `neighboursArt.patch`: every other arch is mirrored, so two side by side are no twins.
+3. `neighbours.webp` anew (427 KB): the arch in it is one root now. THE HERON HAS FEET (`heron-legs.jpg`: before, now; READ-1 found his legs cut off in clear water): his toes hold the top of a sunken root,
+   a new frame `heron-root` at (1736, 84), which `neighboursArt.patch` draws behind him and puts into neighboursAtlasData.ts. In gray water it is cut off at the surface as he is. Made by `heronroot.py`. `neighboursArt.patch`: every other arch is mirrored, so two side by side are no twins.
 **The ring's white is a fifth down** (the lead, 8:26 PM): water that catches light. **The warning is as easy to see as before:** its bright line is as thick as the drawn one's or thicker (3.7 to 6.2 px, was 3.4 to 5), with one whole dark line under it all round.
 **Checked:** the real 6-2, 6-3 and the rings toy, upright and sideways, 0 page errors; `ringsUp.test.ts` and `theV.test.ts` 38 of 38. **Not checked:** frame time, drawcheck, the inventory's rows.

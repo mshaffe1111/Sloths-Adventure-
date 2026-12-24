@@ -9,7 +9,7 @@
  /** her breath: going in, dashes run down to her nose; going out, they stream up all the way it lifts him, thinning at the top */
  export function drawBreath(ctx: CanvasRenderingContext2D, b: Back, high: number, air: BreathPhase, u: number, t: number): void {
    if (air === 'still') return;
-@@ -178,7 +178,8 @@
+@@ -178,21 +178,31 @@
    ctx.globalAlpha = g;
  }
  
@@ -19,7 +19,11 @@
  /** where a heron's head is drawn, by its frame's (ax, ay): which way, how big. The test lays his feet beside it (neighbours.test.ts) */
  export const heronHead = (b: Back, dip = 0): { x: number; y: number; f: 1 | -1; k: number } => ({ x: b.x - b.face * HERON_FLOOR.mid, y: b.y - b.up + dip, f: -b.face as 1 | -1, k: HERON_FLOOR.big });
  /** the heron: its body stands still on its leg, its head is where the back is, and the neck bends between them */
-@@ -188,11 +189,18 @@
+ function heron(ctx: CanvasRenderingContext2D, b: Back, L: NeighbourLook, t: number, cut: number, yawn: boolean): void {
+   const f = b.face, low = 1 - L.lift, dip = b.on ? 0 : Math.max(0, Math.sin(t * 1.1 + b.x)) * 5 * low;
+   const nx = b.x - f * 58, ny = b.y - 92, head = heronHead(b, dip), k = head.k, hx = head.x - f * 14 * k, hy = head.y + 16 * k;
++  // (the sunken root he stands on: seen where the water is clear)
++  put(ctx, 'heron-root', nx + f * 4, ny, -f as 1 | -1, cut);
    put(ctx, 'heron-body', nx + f * 4, ny, -f as 1 | -1, cut);
    // (the neck: out and down to the water when it is low, a long S when it is high)
    const c1x = nx + f * (18 + 30 * low), c1y = ny - 46 + 16 * L.lift, c2x = hx - f * (20 - 26 * low), c2y = hy + (hy < ny ? 34 : -46);
@@ -43,3 +47,13 @@
    put(ctx, yawn ? 'heron-wide' : 'heron-calm', head.x, head.y, head.f, cut, k, k);
  }
  
+--- a/src/game/neighboursAtlasData.ts
++++ b/src/game/neighboursAtlasData.ts
+@@ -24,6 +24,7 @@
+   'caiman-half': {x: 212, y: 1748, w: 524, h: 192, gw: 262, ax: 120, ay: 40, what: 'its mouth opening'},
+   'caiman-wide': {x: 740, y: 1748, w: 524, h: 192, gw: 262, ax: 120, ay: 40, what: 'the yawn: its upper jaw straight up, nothing there to stand on'},
+   'heron-body': {x: 844, y: 0, w: 208, h: 400, gw: 104, ax: 14, ay: 14, what: 'its body and legs, no neck: (ax, ay) is where the neck begins'},
++  'heron-root': {x: 1736, y: 84, w: 240, h: 360, gw: 120, ax: 19, ay: -144, what: 'the top of a sunken root under its feet, lost in the deep below: (ax, ay) is where its neck begins'},
+   'heron-calm': {x: 844, y: 1944, w: 172, h: 80, gw: 86, ax: 42, ay: 8, what: 'its head and bill, seen from the side, looking left; the crown is the floor'},
+   'heron-wide': {x: 0, y: 1944, w: 172, h: 92, gw: 86, ax: 42, ay: 8, what: 'its yawn'},
+   'lap': {x: 1868, y: 1944, w: 92, h: 24, gw: 46, ax: 23, ay: 5, what: 'the water lapping where a body meets it: short flat dashes, never a ring'},
