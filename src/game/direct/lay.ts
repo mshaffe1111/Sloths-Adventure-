@@ -101,6 +101,7 @@ import { chairWallFaults, loneChairFaults, type ChairRow, type ChairWallRow, typ
 import { layChair, layChairWall, layFallenChair, type ChairLaid, type ChairWallLaid, type FallenChairLaid } from '../pieces/chairWallPiece.ts'; // (ENG-W6LIGHTS)
 import { wholeFaults, type WholeRoom } from '../pieces/wholePiece.ts';
 import { crackFaults, layCrack, type CrackLaid, type CrackRow } from '../crackTile.ts';
+import { mostLumps } from '../dugLumps.ts';
 import { DIG_HELD } from '../pictures/dig.ts';
 import { faceFaults, faceTop, layFace, type FaceLaid, type FaceRow } from '../faceStone.ts';
 import { sentryFaults, type SentryRow } from '../sentryMan.ts'; // (ENG-W7SENTRY)
@@ -1723,16 +1724,18 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
       if (bad.length) throw new Error(`direct level ${config.id}: beat '${b.name}': ${bad.join('; ')}`);
       const lays = (q: { x: number; y: number; w: number; h: number }, off?: true) => { platforms.push({ id: pid++, x: q.x, y: q.y, width: q.w, height: q.h, type: 'solid', style: 'moss_stone', art: 'hidden', ...(off ? { broken: true } : {}) } as Platform); return pid - 1; };
       lays({ x: h.x0, y: dugTop(h, h.rows.length), w: dugCols(h) * DUG_BAY.w, h: 400 });
-      const ids = dugBlocks(h).map((q) => lays(q));
+      const ids = dugBlocks(h).map((q) => lays(q)), lumps: number[] = [];
       // (one that falls: as many blocks as any dig of it can need lie ready, off, and are laid as it goes; what stands on its bays is the stage's own)
       if (h.falls) {
         for (let k = ids.length; k < Math.ceil(dugCols(h) / 2) * (h.rows.length - 1); k++) ids.push(lays({ x: h.x0, y: dugTop(h, h.rows.length) + 40, w: 10, h: 10 }, true));
+        // (and the lumps of what falls: as many as any dig of it can leave, dugLumps.ts)
+        for (let k = 0; k < mostLumps(h); k++) lumps.push(lays({ x: h.x0, y: dugTop(h, h.rows.length) + 40, w: 10, h: 10 }, true));
         h.falls.stands?.forEach((what, c) => { if (what) pick(what === 'heart' ? { type: 'heart', x: h.x0 + (c + 0.5) * DUG_BAY.w, y: h.y - 34 } : { type: 'flower', botanicalVariant: 'orchid', x: h.x0 + (c + 0.5) * DUG_BAY.w, y: h.y - 34 }); });
       }
       // (petals in its rock: where they come to lie is known when it has fallen, dugFinds.ts)
       const finds = Array.from({ length: h.falls?.finds ?? 0 }, (_, k) => { pick({ type: 'flower', botanicalVariant: 'orchid', x: h.x0 + (k + 1.5) * DUG_BAY.w, y: dugTop(h, h.rows.length) - DUG_BAY.h / 2, hidden: true }); return cid - 1; });
-      dugs.push({ ...h, ...(h.falls ? { blocks: ids } : {}), ...(finds.length ? { finds } : {}) });
-      dugOwn.push(ids);
+      dugs.push({ ...h, ...(h.falls ? { blocks: ids, lumps } : {}), ...(finds.length ? { finds } : {}) });
+      dugOwn.push([...ids, ...lumps]);
     }
     if ((b.nights?.length ?? 0) > 1) throw new Error(`direct level ${config.id}: beat '${b.name}' has ${b.nights!.length} nights: one`);
     if (b.fireflies || b.nights?.length) fireflies.push({ ...b.fireflies, ...b.nights?.[0], x0: b.x0, x1: b.x1 });

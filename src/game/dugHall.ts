@@ -36,7 +36,7 @@ export const DUG = {
 } as const;
 
 /** a dig laid as a hall: `x0` its left side, `y` its floor (the top of row 1), rows of '.' dug and '#' rock. Row 0 is the hall's own air, all of it open */
-export interface DugHall { x0: number; y: number; rows: readonly string[]; falls?: DugFalls; /** a hall that falls: the stage's blocks it may use, by id (laid with it) */ blocks?: readonly number[]; /** the petals that lie in its rock, by id (DugFalls.finds) */ finds?: readonly number[]; /** the row whose way out is open through its right side (DugFalls.door), once it has fallen */ out?: number; /** what fell and lies there (rock, as `rows` says; it only looks its part) */ rubble?: readonly Dug[] }
+export interface DugHall { x0: number; y: number; rows: readonly string[]; falls?: DugFalls; /** a hall that falls: the stage's blocks it may use, by id (laid with it) */ blocks?: readonly number[]; /** the petals that lie in its rock, by id (DugFalls.finds) */ finds?: readonly number[]; /** the blocks for the lumps of what fell, by id (dugLumps.ts, ENG-W7DIG) */ lumps?: readonly number[]; /** where they lie now: their two sides, their top and their row */ lies?: ReadonlyArray<{ x0: number; x1: number; y: number; r: number }>; /** the row whose way out is open through its right side (DugFalls.door), once it has fallen */ out?: number; /** what fell and lies there (rock, as `rows` says; it only looks its part) */ rubble?: readonly Dug[] }
 /** a hall that still stands, `cols` across and `deep` rows under its air */
 export const wholeHall = (cols: number, deep: number): string[] => ['.'.repeat(cols), ...Array.from({ length: deep }, () => '#'.repeat(cols))];
 /**
@@ -272,6 +272,8 @@ export function dugGrab(h: DugHall, x: number, y: number, from: { x: number; y: 
   // (a roof: his hands came up to it, and the thumb is up)
   if (pad.up && c < dugCols(h)) {
     const a = from.y - HAND_REACH, b = y - HAND_REACH, r = rowAt(h, y - 20), roof = topOf(h, r);
+    // (hopping over a lump of what fell he is not reaching for the roof, though his thumb is up: straight up, he is)
+    if (pad.x && h.lies?.some((q) => q.r === r && x > q.x0 - 90 && x < q.x1 + 90)) return null;
     if (rockAt(h, c, r - 1) && !rockAt(h, c, r) && Math.min(a, b) <= roof + CLAW.under && Math.max(a, b) >= roof - CLAW.over) return { on: 'roof', d: 1, hx: clampRoof(h, c, r, x), hy: roof, fresh: true };
   }
   return null;
