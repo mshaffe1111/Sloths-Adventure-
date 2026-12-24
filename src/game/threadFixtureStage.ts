@@ -85,6 +85,7 @@ import { litWordToyLayout, WORDS_TOY } from './direct/litWordHarness.ts'; // ENG
 import { DIG_TOY, digToyLayout } from './direct/digHarness.ts'; // ENG-W7DIG
 import { GOLEM_TOY, golemToyLayout } from './direct/golemHarness.ts';
 import { WAYS_TOY, waysToyLayout } from './direct/waysHarness.ts'; // ENG-W6MUD
+import { FOOT_TOY, footLayout } from './direct/footHarness.ts'; // ENG-W78
 import { SENTRY_TOY, sentryToyLayout } from './direct/sentryHarness.ts'; // ENG-W7SENTRY
 import { HEAD_TOY, HEADS_HARD, HEADS_TOY, headsHardLayout, headsToyLayout, headToyLayout } from './direct/headHarness.ts'; // ENG-W7HEAD
 import { SLAB_TOY, slabToyLayout } from './direct/slabHarness.ts'; // ENG-W7SENTRY
@@ -555,6 +556,7 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   head: { id: HEAD_TOY, layout: headToyLayout, from: '7-1', cfg: { asides: false } },
   heads: { id: HEADS_TOY, layout: headsToyLayout, from: '7-1', cfg: { asides: false } },
   'heads-hard': { id: HEADS_HARD, layout: (s) => headsHardLayout(s), from: '7-1', cfg: { asides: false } },
+  foot: { id: FOOT_TOY, layout: footLayout, from: '7-1', cfg: { asides: false, travel: 'up' } }, // (ENG-W78: the tower's storey 400 high)
   ways: { id: WAYS_TOY, layout: waysToyLayout, from: '7-1', cfg: { asides: false, travel: 'up' } }, // (ENG-W6MUD: you go one way, he goes the other)
   sentry: { id: SENTRY_TOY, layout: sentryToyLayout, from: '7-1', cfg: { asides: false } },
   slab: { id: SLAB_TOY, layout: slabToyLayout, from: '7-1', cfg: { asides: false } },

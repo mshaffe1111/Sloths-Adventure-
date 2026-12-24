@@ -52,7 +52,7 @@ export class WaysPiece implements StagePiece {
     f.lifts.forEach((q, k) => { q.y = s.liftY[k]; });
     f.stones.forEach((q, k) => { q.broken = !stoneHolds(s, k); });
     f.cracks.forEach((q, k) => { q.broken = !crackHolds(s, k); });
-    f.shuts.forEach((q, k) => { if (q) q.broken = !shutHolds(s, k); });
+    f.shuts.forEach((q, k) => { if (q) q.broken = !shutHolds(s, k, this.rows[i]); });
   }
 
   step(dt: number, host: PieceHost) {
@@ -64,12 +64,13 @@ export class WaysPiece implements StagePiece {
     this.rows.forEach((r, i) => {
       const s = this.runs[i], f = this.floors[i];
       if (p.x < r.x0 - 420 || p.x > r.x1 + 420) return;
-      const thumb = host.steer ?? 0, him: Him = { x: p.x, y: p.y, grounded: p.grounded, facing: p.facing, taps: tap, pushes: thumb !== 0 && thumb === p.facing && Math.abs(p.vx) < 30, stone: f.stones.findIndex((q) => q.id === on), crack: f.cracks.findIndex((q) => q.id === on) };
+      const thumb = host.steer ?? 0, him: Him = { x: p.x, y: p.y, grounded: p.grounded, facing: p.facing, taps: tap, pushes: thumb !== 0 && thumb === p.facing && Math.abs(p.vx) < 30, stone: f.stones.findIndex((q) => q.id === on), crack: f.cracks.findIndex((q) => q.id === on), ...(host.view.y <= p.y && p.y <= host.view.y + host.view.h ? { sees: host.view.y } : {}) };
       stepWays(r, s, dt, him, host.easy, (what, id) => this.said(i, what, id, host));
       this.sync(i);
       p.x += windOn(r, p.x, p.y, p.grounded) * dt;
       this.rung[i].forEach((t, k) => { this.rung[i][k] = t + dt; });
       const m = this.men[i];
+      m.phase = s.doing === 'sleeps' ? (Number.isNaN(s.woken) ? 'asleep' : 'hears') : 'awake'; m.eyes = s.eyes; if (s.woken < dt * 1.5) m.t = 0;
       m.x = s.x; m.y = s.y; m.face = s.face; m.goes = s.going; m.gone = s.gone; m.t += dt;
       m.moss = s.ended ? Math.min(1, m.moss + dt * 2.2) : 0;
       if (s.going) { this.step_ -= dt; if (this.step_ <= 0) { this.step_ = 0.42; sound.playLand(0.1); } } else this.step_ = 0.1;
@@ -80,6 +81,8 @@ export class WaysPiece implements StagePiece {
       if (b.y1 - b.y0 > 520) b.y0 = p.y - 330;
       // (sideways never higher than the plain view: it would open wider, and the tower would leave the middle)
       if (host.view.w > host.view.h) { b.y0 = Math.min(p.y, s.y) - 130; b.y1 = Math.max(p.y, s.y) + 30; if (b.y1 - b.y0 > 400) { b.y0 = p.y - 130; b.y1 = p.y + 30; } }
+      // (a stone he has called to the end of his climb is in the picture with him, from its slot's first light on)
+      const c = r.stones.findIndex((q, k) => q.climb && (s.stones[k].heard >= 0 || (s.stones[k].out > 0 && !s.stones[k].good)) && p.y <= q.spot.floor + 4 && p.y > q.y - 20); if (c >= 0) b.y0 = Math.min(b.y0, r.stones[c].y - 104);
       host.frame(b);
     });
   }
@@ -91,6 +94,8 @@ export class WaysPiece implements StagePiece {
     else if (what === 'pushes' || what === 'lifts') sound.playPuzzle('lift');
     else if (what === 'out') { sound.playRock(); host.moment?.(`ways:${r.id}:out:${id}`); }
     else if (what === 'shut') sound.playRock();
+    else if (what === 'hears') sound.playStoneHears();
+    else if (what === 'wakes') { sound.playPuzzle('lift'); host.moment?.(`ways:${r.id}:awake`); }
     else if (what === 'gone') sound.playCrumble();
     else if (what === 'there') { sound.playLand(0.35); host.moment?.(`ways:${r.id}:there:${id}`); }
     else if (what === 'both up') { sound.playPuzzle('lift'); host.moment?.(`ways:${r.id}:both-up`); }
