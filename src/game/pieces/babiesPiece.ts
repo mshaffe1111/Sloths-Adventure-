@@ -32,6 +32,8 @@ export class BabiesPiece implements StagePiece {
   private got = 0;
   private flicks = 0;
   private kept = 0;
+  private idle = 0;
+  private long = 0;
   private fresh = false;
   private held = 0;
   private since = 0;
@@ -48,7 +50,8 @@ export class BabiesPiece implements StagePiece {
 
   private get his(): boolean { return this.part === 'climb' || this.part === 'throws' || this.part === 'slows'; }
   private get last(): boolean { return this.caught === this.row.count - 1; }
-  holdsHim(): boolean { return this.his; }
+  /** (and no thumb walks him past the moment she gives him her light) */
+  holdsHim(): boolean { return this.his || (this.part === 'home' && this.since < BABIES.still); }
   carries(): boolean { return this.his; }
   respawn() { if (this.part !== 'carries' && this.part !== 'home') { this.part = 'wait'; this.caught = 0; this.on.fill(0); this.fly = null; this.loose = []; this.open = 1; } }
   private say(what: BabyLog['what'], who: number, t: number) { this.log.push({ t, what, who }); }
@@ -71,12 +74,16 @@ export class BabiesPiece implements StagePiece {
       const T = beatFor(this.caught, r.count, host.easy), w = (Math.PI * 2) / T;
       this.phase = (this.phase + w * dt) % (Math.PI * 2);
       this.wide = Math.min(1, this.wide + dt * 2.2);
-      this.lean = leanIn(this.lean, thumb.steer, dt);
+      // (a high one is awake and he does not lean: she stretches down for him, and cannot; and after a long while he leans by himself)
+      if (this.open >= 2 && !thumb.steer && this.part === 'throws' && !this.last) this.idle += dt; else this.idle = 0;
+      if (this.idle > BABIES.does + BABIES.keep) this.idle = 0;
+      const steer = thumb.steer || (this.idle > BABIES.does ? 1 : 0);
+      this.lean = leanIn(this.lean, steer, dt);
       if (!this.fly) this.got += dt;
       const ready = !this.fly && this.got >= BABIES.drop;
       const heard = this.asks;
       // (she asks as the next one is still dropping into his arms; and one who drops in the middle of a moment is not asked for in that one: there is no time to see it)
-      const soon = this.part === 'throws' && !this.fly && [0, 0.25, 0.5, 0.75, 1].some((q) => comesTo(r, babyThrow(r, this.phase + w * q * TROOP.sees, leanIn(this.lean, thumb.steer, q * TROOP.sees))).by === this.open);
+      const soon = this.part === 'throws' && !this.fly && [0, 0.25, 0.5, 0.75, 1].some((q) => comesTo(r, babyThrow(r, this.phase + w * q * TROOP.sees, leanIn(this.lean, steer, q * TROOP.sees))).by === this.open);
       if (this.got < 0.1) this.fresh = soon; else if (!soon) this.fresh = false;
       this.asks = soon && !this.fresh;
       if (flick && !ready && !this.fly) this.kept = t + BABIES.drop + TROOP.keeps;
@@ -88,7 +95,7 @@ export class BabiesPiece implements StagePiece {
         if (this.flicks >= BABIES.holds || (this.held > BABIES.holdsFor && this.flicks > 0)) { this.part = 'slows'; this.since = 0; }
       } else if (ready && this.part === 'throws' && (flick || this.kept)) {
         // (flicked a little too soon: he holds on to it till the moment, as the monkeys do)
-        const lands = (s: number) => comesTo(r, babyThrow(r, this.phase + w * s, leanIn(this.lean, thumb.steer, s))).by === this.open;
+        const lands = (s: number) => comesTo(r, babyThrow(r, this.phase + w * s, leanIn(this.lean, steer, s))).by === this.open;
         if (!this.kept && !lands(0)) for (let s = 0.05; s <= TROOP.keeps && !this.kept; s += 0.05) if (lands(s)) this.kept = t + s + 0.1;
         if (this.kept && !lands(0) && t <= this.kept) return this.rest(dt, host);
         this.kept = 0;
@@ -99,7 +106,7 @@ export class BabiesPiece implements StagePiece {
         this.wide = Math.max(0, 1 - this.since / 1.3); this.lean = 0;
         if (this.since > 1.5) { this.part = 'carries'; Object.assign(p, { x: r.x, y: r.floor - 1, vx: 0, vy: 40, hanging: false }); this.say('down', 0, t); }
       }
-    } else if (this.part === 'carries' && p.grounded && Math.abs(p.x - r.home) < 74) { this.part = 'home'; this.since = 0; sound.playCheckpoint(); this.say('home', 0, t); }
+    } else if (this.part === 'carries' && p.grounded && p.x > r.home - 60) { this.part = 'home'; this.since = 0; sound.playCheckpoint(); this.say('home', 0, t); }
     this.rest(dt, host);
   }
   private rest(dt: number, host: PieceHost) {
@@ -118,6 +125,7 @@ export class BabiesPiece implements StagePiece {
     }
     for (const l of this.loose) { l.t += dt; l.vy += TROOP.g * dt; l.x += l.vx * dt; l.y += l.vy * dt; l.turn += dt * 7; if (l.y > r.floor - 14 && l.vy > 0) { l.y = r.floor - 14; l.vy *= -0.45; } }
     this.loose = this.loose.filter((l) => l.t < 1.4);
+    this.long += ((this.open >= 2 && this.part === 'throws' && !this.last && this.lean < 0.5 ? 1 : 0) - this.long) * Math.min(1, dt * 5);
     MOTHERS.forEach((_, i) => { this.up[i] += ((i === this.open && (this.asks || this.fly?.to === i) ? 1 : 0) - this.up[i]) * Math.min(1, dt * 14); this.bonk[i] = Math.max(0, this.bonk[i] - dt * 2.5); });
     if (this.his) {
       const high = this.caught >= BABIES.high - 1;
@@ -168,7 +176,7 @@ export class BabiesPiece implements StagePiece {
     // the mothers, each with the babies she has
     MOTHERS.forEach((m, i) => {
       const x = r.x + m.x, y = r.y + m.y, awake = this.part !== 'wait' && this.part !== 'climb' ? i === this.open && this.part === 'throws' : i === 1, a = 0.05 * Math.sin(t * 1.3 + i * 2) + this.bonk[i] * 0.22 * Math.sin(t * 26);
-      drawMonkey(ctx, { x, y }, { a, up: this.up[i], open: awake, lx: look.x - x, ly: look.y - y - 78, rest: -26, t, i });
+      drawMonkey(ctx, { x, y }, { a: a + (i === this.open ? this.long * ((m.x < 0 ? 0.3 : -0.3) + 0.05 * Math.sin(t * 17)) : 0), up: Math.max(this.up[i], i === this.open ? this.long * 0.9 : 0), long: i === this.open ? this.long * (BABIES.stretch + 5 * Math.sin(t * 19)) : 0, open: awake, lx: look.x - x, ly: look.y - y - 78, rest: -26, t, i });
       for (let k = 0; k < this.on[i]; k++) drawBaby(ctx, x + [-26, 26, 0, -30, 30][k % 5], y + [34, 30, 12, 60, 62][k % 5], Math.sin(t * 5 + k) * 0.2, look.x - x, look.y - y);
     });
     // the row of them that wait on his bough, and lean out to see
@@ -185,7 +193,7 @@ export class BabiesPiece implements StagePiece {
     ctx.fillStyle = '#857b8a'; ctx.beginPath(); ctx.ellipse(h + 44, r.floor - 26, 27, 27, 0, 0, 7); ctx.arc(h + 44, r.floor - 62, 24, 0, 7); ctx.fill();
     eyesOf(ctx, h + 44, r.floor - 64, p.x - h - 44, p.y - 45 - r.floor + 64);
     if (this.part === 'carries' || this.part === 'home') drawBaby(ctx, p.x + (h + 18 - p.x) * u, p.y - 96 + (r.floor - 22 - p.y + 96) * u - Math.sin(u * Math.PI) * 40, Math.sin(t * 3) * 0.12, u < 1 ? h - p.x : p.x - h, 4, u < 0.6);
-    if (this.part === 'home') { const g = Math.min(1, Math.max(0, (this.since - 0.7) / 0.6)), x = h + 18 + (p.x + 22 * p.facing - h - 18) * g, y = r.floor - 40 - 20 * g - Math.sin(g * Math.PI) * 50; ctx.fillStyle = 'rgba(255, 224, 140, 0.35)'; ctx.beginPath(); ctx.arc(x, y, 30, 0, 7); ctx.fill(); ctx.fillStyle = '#ffe9a8'; ctx.beginPath(); ctx.arc(x, y, 9, 0, 7); ctx.fill(); }
+    if (this.part === 'home' && u >= 0.6) { const g = Math.min(1, Math.max(0, (this.since - 0.7) / 0.6)), x = h + 18 + (p.x + 22 * p.facing - h - 18) * g, y = r.floor - 40 - 20 * g - Math.sin(g * Math.PI) * 50; ctx.fillStyle = 'rgba(255, 224, 140, 0.35)'; ctx.beginPath(); ctx.arc(x, y, 30, 0, 7); ctx.fill(); ctx.fillStyle = '#ffe9a8'; ctx.beginPath(); ctx.arc(x, y, 9, 0, 7); ctx.fill(); }
   }
 }
 const eyesOf = (ctx: CanvasRenderingContext2D, x: number, y: number, lx: number, ly: number) => { const n = Math.hypot(lx, ly) || 1; eyePair(ctx, x, y, 1, 13, true, (lx / n) * 5, (ly / n) * 5); };

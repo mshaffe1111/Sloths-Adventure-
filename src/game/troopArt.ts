@@ -1,5 +1,5 @@
 /** 8-3's monkeys in gray (ENG-W5E): rounds, two arms, and the eyes. A stand-in for paint; the eyes are what the level is read by. */
-export interface MonkeyLook { /** how it hangs out (rad) */ a: number; /** its hands up and its eyes wide, 0..1 */ up: number; open: boolean; has?: boolean; /** the way it looks */ lx: number; ly: number; ox?: number; oy?: number; back?: boolean; rest: number; t: number; i: number }
+export interface MonkeyLook { /** how it hangs out (rad) */ a: number; /** its hands up and its eyes wide, 0..1 */ up: number; open: boolean; has?: boolean; /** her arms stretched this much further (px) */ long?: number; /** the way it looks */ lx: number; ly: number; ox?: number; oy?: number; back?: boolean; rest: number; t: number; i: number }
 const ARM = 144;
 export function eyePair(ctx: CanvasRenderingContext2D, x: number, y: number, k: number, r: number, open: boolean, ex: number, ey: number, iris = '#f29a2e') {
   for (const d of [-1, 1]) {
@@ -16,7 +16,7 @@ export function drawMonkey(ctx: CanvasRenderingContext2D, m: { x: number; y: num
   ctx.lineWidth = 9; ctx.beginPath(); ctx.moveTo(-9, -4); ctx.lineTo(-6, 26); ctx.moveTo(9, -4); ctx.lineTo(6, 26); ctx.stroke();
   ctx.beginPath(); ctx.ellipse(0, 42, 19, 26, 0, 0, 7); ctx.fill();
   // its arms: down to its hands; wide apart, when he may come; asleep they hang limp
-  const c = Math.cos(a), s = Math.sin(a), rx = ox * c - oy * s, ry = ox * s + oy * c, hx = !has && up > 0.05 ? 9 + 17 * up : 9, hy = ARM + (open ? o.rest * (1 - up) : -34);
+  const c = Math.cos(a), s = Math.sin(a), rx = ox * c - oy * s, ry = ox * s + oy * c, hx = !has && up > 0.05 ? 9 + 17 * up : 9, hy = ARM + (open ? o.rest * (1 - up) : -34) + (o.long ?? 0);
   ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(-14, 52); ctx.quadraticCurveTo(-24, 100, -hx + rx, hy + ry); ctx.moveTo(14, 52); ctx.quadraticCurveTo(24, 100, hx + rx, hy + ry); ctx.stroke();
   ctx.beginPath(); ctx.arc(-hx + rx, hy + ry, 7, 0, 7); ctx.arc(hx + rx, hy + ry, 7, 0, 7); ctx.fill();
   ctx.beginPath(); ctx.arc(0, 78, 23, 0, 7); ctx.fill();

@@ -18,6 +18,10 @@ export const BABIES = {
   /** the last one: so many flicks, or so long (s), and he gives up */
   holds: 3, holdsFor: 5,
   reach: 60,
+  /** a high mother he cannot reach stretches so much further (px); nobody leans for `does` s: he does it by himself, for `keep` s */
+  stretch: 74, does: 8, keep: 4,
+  /** he stands still by himself while the last one goes to her mother and gives him her light (s) */
+  still: 2.3,
 } as const;
 /** the mothers, from the bough's own place: low left, low right, high left, high right */
 export const MOTHERS = [{ x: -212, y: -118 }, { x: 212, y: -118 }, { x: -226, y: -290 }, { x: 226, y: -290 }] as const;

@@ -79,6 +79,14 @@ export interface Fly { x: number; y: number; vx: number; vy: number }
 
 /** the lean `s` from now, his thumb as it is */
 export const leanIn = (lean: number, steer: number, s: number): number => Math.max(0, Math.min(1, lean + (steer ? TROOP.leanOn : -TROOP.leanOff) * s));
+/**
+ * THE LEAN IS TAUGHT BY HER WHO HAS HIM (W8-PITCH-1 hung 68 s at the first sleeper: the neighbour's rocking was never seen; the lead, 12-24). Where only a leaned throw reaches anybody and he does not
+ * lean: she leans over herself, slowly and far, to that side, looking there, comes back and looks at him; twice; then the words; and `does` s after she took him she leans for him, for `keep` s. Any lean of
+ * his own ends it at once. Once he has got on by leaning she waits `knows` s before she shows him again.
+ */
+export const TEACH = { far: 1.5, slow: 1.7, times: 2, does: 8, keep: 4.6, knows: 4 } as const;
+/** a lean let go stays on this long (s): one thumb alone can hold to the side, and then flick */
+export const LINGERS = 0.6;
 export const eyesOpen = (m: MonkeyRow, t: number): boolean => !m.asleep && (!m.dozes || (((t - (m.dozes.at ?? 0)) % m.dozes.every) + m.dozes.every) % m.dozes.every < m.dozes.open);
 /** how far it hangs out at phase `f` (rad; 0 the middle on its way to the right) */
 export const hangAt = (f: number, lean: number): number => (TROOP.wide[0] + (TROOP.wide[1] - TROOP.wide[0]) * lean) * Math.sin(f);
