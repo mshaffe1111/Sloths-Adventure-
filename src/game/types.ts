@@ -90,6 +90,8 @@ export interface LevelConfig {
   countSet?: true;
   name: string;
   objectiveType: ObjectiveType;
+  /** what its card asks for, where it is not the shrine ("wake him up"): the words after "This stage:" */
+  goal?: string;
   targetCount: number;
   timeLimit: number;  // seconds (0 = no limit)
   levelWidth: number;

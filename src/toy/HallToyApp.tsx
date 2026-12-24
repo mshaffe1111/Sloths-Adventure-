@@ -34,7 +34,7 @@ function next(this: { engine(): unknown }) {
     return { brow: true, x, n: q.n, tilt: q.tilt, back: q.back, done: q.done, lost: q.lost, caught: b.caught, t, w, aim: !q.part || t < w - 0.7 ? 0 : q.y > q.n * BROW.notch + 6 ? levelAt(q.n, side, gripAt(q)) : levelAt(q.n, -PARTS[q.n][1]) };
   }
   const r = h.rows[h.now], s = h.runs[h.now], x = e.player.x - r.x, c = wayOut(r, s.pieces, s.g, x)?.next ?? null, on = hisPiece(r, s, x);
-  return { c, mid: c === null ? 0 : left(c) + HALL.piece / 2, on: on !== null && on.c === c, hop: on !== null && on.c === c && (!on.armed || s.first === c), out: r.out[0], petals: h.petals.filter((q) => !q.got && q.t > 0).map((q) => ({ dx: q.x - e.player.x, up: e.player.y - q.y, lies: q.at !== undefined })), stair: !!r.stair && s.g === r.floors - 1 && s.pieces.some((q) => q.g === 0) ? r.stair : 0, hall: h.now, halls: h.rows.length };
+  return { c, mid: c === null ? 0 : left(c) + HALL.piece / 2, on: on !== null && on.c === c, hop: on !== null && on.c === c && (!on.armed || s.first === c), out: r.out[0], petals: h.petals.filter((q) => !q.got && q.t > 0).map((q) => ({ dx: q.x - e.player.x, up: e.player.y - q.y, lies: q.at !== undefined, run: !!q.run })), stair: !!r.stair && s.g === r.floors - 1 && s.pieces.some((q) => q.g === 0) ? r.stair : 0, hall: h.now, halls: h.rows.length };
 }
 
 /** one play, written down as it goes */

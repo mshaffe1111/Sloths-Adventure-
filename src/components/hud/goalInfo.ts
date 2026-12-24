@@ -47,6 +47,7 @@ interface Cfg {
   miniIndex: number;
   objectiveType: string;
   targetCount: number;
+  goal?: string;
 }
 
 const DIST: Record<string, string> = {
@@ -123,7 +124,7 @@ export function goalInfo(cfg: Cfg, dotStage = false, creature?: string, fern?: F
   }
   if (type in DIST) {
     const icon: GoalIcon = { kind: 'drawn', name: 'door' };
-    return { kind: 'distance', line: `This stage: ${stageSpec(w, cfg.miniIndex)?.end ?? DIST[type]}`, sub: '', icon, slotIcon: () => icon, noun: '' };
+    return { kind: 'distance', line: `This stage: ${cfg.goal ?? stageSpec(w, cfg.miniIndex)?.end ?? DIST[type]}`, sub: '', icon, slotIcon: () => icon, noun: '' };
   }
   const g = words(w, type);
   if (!g || cfg.targetCount <= 0) {

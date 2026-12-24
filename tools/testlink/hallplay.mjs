@@ -11,7 +11,7 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 const { chromium } = createRequire(import.meta.url)('playwright');
-const dist = path.join(path.dirname(fileURLToPath(import.meta.url)), 'dist-toy-hall3'), out = process.argv[2], arg = (k) => process.argv.indexOf(k), again = arg('--again') > 0, idle = arg('--still') > 0, six = arg('--hall') > 0 ? process.argv[arg('--hall') + 1] : '', wild = arg('--wild') > 0 ? Number(process.argv[arg('--wild') + 1]) : 0;
+const dist = path.join(path.dirname(fileURLToPath(import.meta.url)), 'dist-toy-hall3'), out = process.argv[2], arg = (k) => process.argv.indexOf(k), again = arg('--again') > 0, idle = arg('--still') > 0, calm = arg('--nohop') > 0, six = arg('--hall') > 0 ? process.argv[arg('--hall') + 1] : '', wild = arg('--wild') > 0 ? Number(process.argv[arg('--wild') + 1]) : 0;
 fs.mkdirSync(out, { recursive: true });
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2', '.mp3': 'audio/mpeg', '.webm': 'audio/webm' };
 const srv = http.createServer((q, r) => {
@@ -54,15 +54,15 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].map(async ([n,
     if (six) {
       const next = () => page.evaluate(() => window.__toy.next());
       let k = 0;
-      // (it goes for the petals on the piece, as a child does: runs to one that lies there, hops for one overhead. `--still`: never)
+      // (it goes for the petals on the piece, as a child does: runs to one that lies there, hops for one overhead. `--still`: never; `--nohop`: it never jumps on the spot)
       let dir = 0;
       const chase = async (while_, s) => {
         for (const end = Date.now() + s * 1000; Date.now() < end; await page.waitForTimeout(25)) {
           const q = await st(); if (!while_(q)) break;
-          const p = idle || q.brow ? null : (await next()).petals?.filter((z) => Math.abs(z.dx) < 150 && z.up > -10 && z.up < 200).sort((z, y) => Math.abs(z.dx) - Math.abs(y.dx))[0];
+          const p = idle || q.brow ? null : (await next()).petals?.filter((z) => Math.abs(z.dx) < 150 && (z.run || (z.up > -10 && z.up < 200 && !(calm && z.up > 95)))).sort((z, y) => (z.run && y.run ? Math.abs(z.up - 42) - Math.abs(y.up - 42) : Math.abs(z.dx) - Math.abs(y.dx)))[0];
           const d = !p || Math.abs(p.dx) < 14 ? 0 : Math.sign(p.dx);
           if (d !== dir) { if (d) await push(d); else await off(); dir = d; }
-          if (p && !q.air && p.up > 95 && Math.abs(p.dx) < 34 && q.ride) await hop();
+          if (p && !p.run && !q.air && p.up > 95 && Math.abs(p.dx) < 34 && q.ride) await hop();
         }
         if (dir) { await off(); dir = 0; }
       };
@@ -102,7 +102,7 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].map(async ([n,
         // (to its far half, seen from the three; there he stands, and hops if it lies still)
         const q = await st(), to = m.mid + (q.three[0] < m.mid ? 14 : -14);
         if (!m.on || Math.abs(q.x - to) > 22) { const d = q.x < to ? 1 : -1; await push(d); await until((z) => d * (z.x - to) > -14, 14, `to ${to}`); await off(); }
-        await page.waitForTimeout(200); await ride((await next()).hop);
+        await page.waitForTimeout(200); await ride(!calm && (await next()).hop);
         // (`--wrong`: straight back up and down again with the first one, twice)
         while (k && w) { await page.waitForTimeout(600); await ride(true); w--; }
         if (k === 5 && arg('--wrong') > 0) { await until((z) => z.stir > 0.95, 9, 'it stirs'); await shot('4-stirs'); }

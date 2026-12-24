@@ -3,6 +3,7 @@
  * sentries' looks and the golem's stone come painted from the world's art. A piece that can go has a gold rim, so it is told from plain floor (the lead, 12-23).
  */
 import { drawSentryMan } from './sentryArt.ts';
+import { shaft, type Palm } from './hallPalm.ts';
 import type { Man, SentryRow } from './sentryMan.ts';
 import { sentryReady } from './sentrySprite.ts';
 import { HALL, footOf, hopOf, left, wide, would, type HallLaid, type HallRun, type Piece, type Sentry } from './hall.ts';
@@ -41,11 +42,13 @@ const holds = (r: HallLaid, s: HallRun, q: Piece, d: -1 | 1): boolean => { const
 
 function piece(c: Ctx, r: HallLaid, s: HallRun, q: Piece) {
   const rides = !!s.ride?.ps.includes(q), kind = rides ? s.ride!.kind : would(r, s.pieces, q).kind, stands = kind === 'up' || kind === 'stuck', x = left(q.c), y = q.g * FH + q.y;
-  const shake = s.ride?.q === q && s.ride.ph === 'up' && s.ride.t < HALL.up.shove ? Math.sin(s.t * 80) * 1.3 : q.t > 0.05 ? Math.sin(s.t * 70) * 1.6 : 0;
+  const shake = s.ride?.q === q && s.ride.ph === 'up' && s.ride.t < HALL.up.shove ? Math.sin(s.t * 80) * 1.3 : q.t > 0.05 && q.need - q.t < 0.35 ? Math.sin(s.t * 70) * 1.6 : 0;
   c.save(); c.translate(x + shake, y);
   // (it stirs: one finger lifts, whatever it would do)
   const up = q.up.map((u, k) => Math.max(stands ? 0 : u, k === 1 ? q.stir : 0));
   for (let k = 0; k < 4; k++) if (up[k] > (stands ? 0.02 : 0.5)) box(c, PW - 80 + k * 19, -30 * up[k] + 4, 16, 34 * up[k] + 12, 8, LIGHT, INK);
+  // (while it goes a finger stands up at each of its ends: nobody falls off, and he sees what stops him)
+  if (s.ride?.q === q) { const e = Math.min(1, s.ride.t * 5); for (const fx of [5, PW - 21]) box(c, fx, -40 * e + 6, 16, 40 * e + 10, 8, LIGHT, INK); }
   box(c, 1, 0, PW - 2, TH, 15, STONE[q.c % 3], INK);
   if (q.id % 3 === 0) for (let k = 0; k < 3; k++) line(c, [[18 + k * 15, 14], [18 + k * 15, 37]], 3, INK);
   else if (q.id % 3 === 1) { dot(c, PW / 2 - 20, 23, 15, 12, 'rgba(28,32,40,.28)'); line(c, [[PW / 2 - 34, 23], [PW / 2 - 6, 23]], 3, INK); }
@@ -75,13 +78,18 @@ export function drawHall(c: Ctx, r: HallLaid, s: HallRun, here = 4) {
   }
   c.fillStyle = '#1d2129';
   for (let y = -OVER + 14, i = 0; y < y1 - 30; y += 100, i++) for (let x = i % 2 ? 40 : 0; x < W - 20; x += 80) { const h = 40, f = Math.floor((y - TH + FH) / FH), top = f > 0 ? (f - 1) * FH + TH : -OVER; if (y >= top && y + h <= f * FH) c.fillRect(x + 6, y, Math.min(62, W - x - 12), h); }
+  // (a hole in the lowest floor goes down into the dark)
+  c.fillStyle = '#0c0d11';
+  for (let k = 0; k < r.cols.length; k++) if (!r.solid.some((q) => q[0] === k && q[1] === r.floors - 1)) c.fillRect(left(k), y1, PW, 900);
   c.fillStyle = '#50505a';
   for (const [a, b, e, f] of r.walls) c.fillRect(a, b, e - a, f - b);
   // (the way out is lit, at the hall's own wall: upright the passage behind it is off the picture. One that wants all four is dark till they are there, a light over it for each)
   // (a hand's width into the hall, so that it is seen where the picture ends at the wall)
   const arch = (d: number, f: number, fill: string) => { const x = d < 0 ? -18 : W - 22; box(c, x - 6, f * FH - 124, 52, 124, 24, '#3a3f4a'); c.fillStyle = fill; c.beginPath(); c.roundRect(x, f * FH - 116, 40, 116, [20, 20, 0, 0]); c.fill(); };
-  arch(r.out[0], r.out[1], here === 4 ? '#ffd577' : '#1c2028');
-  if (r.four) for (let i = 0; i < 4; i++) dot(c, (r.out[0] < 0 ? -18 : W - 22) + 2 + i * 12, r.out[1] * FH - 138, 4.5, 4.5, i < here ? '#ffd577' : '#5b6272');
+  // (its light stands behind bars till all four are there: the bars go up)
+  arch(r.out[0], r.out[1], here === 4 ? '#ffd577' : '#8a6f3f');
+  if (here < 4) { const x = r.out[0] < 0 ? -18 : W - 22, f = r.out[1] * FH; for (let i = 0; i < 4; i++) line(c, [[x + 5 + i * 10, f - (i % 3 ? 112 : 100)], [x + 5 + i * 10, f]], 5, INK); line(c, [[x, f - 70], [x + 40, f - 70]], 5, INK); line(c, [[x, f - 28], [x + 40, f - 28]], 5, INK); }
+  for (let i = 0; i < 4; i++) dot(c, (r.out[0] < 0 ? -18 : W - 22) + 2 + i * 12, r.out[1] * FH - 138, 4.5, 4.5, i < here ? '#ffd577' : '#5b6272');
   // (the stair behind the wall: a dark door below and above, steps in it; shut when nobody is left up there to ride)
   if (r.stair) for (const f of [0, r.floors - 1]) { const open = s.pieces.some((q) => q.g === 0); arch(r.stair, f, '#1c2028'); for (let i = 0; i < 4; i++) { c.fillStyle = open ? '#8a92a1' : '#343943'; c.fillRect((r.stair < 0 ? 4 - i * 8 : W - 18 + i * 8), f * FH - 10 - i * 14, 13, 4); } }
   for (const q of s.pieces) legs(c, r, s, q);
@@ -100,6 +108,21 @@ export function drawHall(c: Ctx, r: HallLaid, s: HallRun, here = 4) {
   for (const q of s.pieces) piece(c, r, s, q);
 }
 const OVER = 200;
+
+/** the open hand that lifts him back up (hallPalm.ts), its top at y: flat on the floor, its fingers up at one side and its thumb at the other; they close a little as it goes */
+export function drawPalm(c: Ctx, r: HallLaid, q: Palm, t: number) {
+  const [a, b] = shaft(r, q.c), w = b - a, k = q.out, shut = q.ph === 'lifts' ? 0.35 : q.ph === 'lies' ? 0.06 * Math.sin(t * 3) + 0.25 * Math.min(1, q.t / HALL.breath) : 0;
+  if (k < 0.02) return;
+  c.save(); c.globalAlpha = Math.min(1, k * 1.4); c.translate(a + w / 2, q.y + 16 * (1 - k));
+  // (an arm under it as it goes up)
+  if (q.y < q.from * FH - 4) { const l = q.from * FH - q.y; box(c, -26, 18, 52, l - 10, 10, '#565f6e', INK); }
+  const h = w / 2 - 10;
+  for (let i = 0; i < 4; i++) { const x = -h + 7 + i * 9; line(c, [[x, 8], [x - 9 + 16 * shut, -20 - i * 4], [x - 6 + 34 * shut, -36 - i * 4]], 11, INK); line(c, [[x, 8], [x - 9 + 16 * shut, -20 - i * 4], [x - 6 + 34 * shut, -36 - i * 4]], 7.4, LIGHT); }
+  line(c, [[h - 8, 8], [h + 4 - 12 * shut, -18], [h + 2 - 26 * shut, -30]], 13, INK); line(c, [[h - 8, 8], [h + 4 - 12 * shut, -18], [h + 2 - 26 * shut, -30]], 9, LIGHT);
+  box(c, -h, 0, h * 2, 26, 13, '#8a94a5', INK); c.fillStyle = TOP; c.fillRect(-h + 10, 0, h * 2 - 20, 4);
+  c.strokeStyle = GOLD; c.lineWidth = 3; c.globalAlpha *= 0.7 + 0.3 * Math.sin(t * 4); c.beginPath(); c.roundRect(-h, 0, h * 2, 26, 13); c.stroke();
+  c.restore();
+}
 
 /** THE STONE SENTRY as he is painted (sentryArt.ts, 75 px to the top of his head), as the three need him: his walk goes by the ground he covers, he looks down over an edge, his moss goes
  *  up, the first in line wears the flower */
@@ -128,16 +151,16 @@ export function drawSentry(c: Ctx, q: Sentry, y: number, t: number) {
 }
 
 /** a petal of the hall's own: on the piece it floats over (null: free in the hall), at x, y in the world; got: since it was caught (s) */
-export interface Petal { q: Piece | null; /** it lies on the piece, so far from its middle, so high (px); unset: it floats or hangs at a hop's height */ at?: number; up?: number; t: number; from: 1 | -1; hangs: boolean; x: number; y: number; got: number }
-/** Two looks, so a thumb knows which it is: one that LIES on the floor is small and flat with its shadow under it (run over it); the one that HANGS a hop high is a whole flower, bigger, turning, in a light of its own */
+export interface Petal { q: Piece | null; /** it lies on the piece, so far from its middle, so high (px); unset: it hangs at a hop's height */ at?: number; up?: number; /** one of a ride's slalom: in the shaft, there only while the piece moves */ run?: true; t: number; x: number; y: number; got: number }
+/** Two looks, so a thumb knows which it is: one that LIES on the floor is small and flat with its shadow under it (run over it), and one of a ride's slalom small too (be there); the one that HANGS a hop high is a whole flower, bigger, turning, in a light of its own */
 export function drawPetal(c: Ctx, q: Petal) {
-  const lies = q.at !== undefined && (q.up ?? 0) < 60, pop = q.at === undefined ? 1 : Math.min(1, q.t * 6), k = (lies ? 0.8 : 1.3) * pop, flat = lies ? 0.5 : 1;
+  const lies = !!q.run || (q.at !== undefined && (q.up ?? 0) < 60), pop = q.at === undefined ? 1 : Math.min(1, q.t * 6), k = (lies ? 0.8 : 1.3) * pop, floor = lies && !q.run, flat = floor ? 0.5 : 1;
   const y = q.got ? q.y - q.got * 60 : q.y, a = q.got ? Math.max(0, 1 - q.got * 2) : 1;
   if (!lies && !q.got) { c.globalAlpha = 0.16; dot(c, q.x, y, 27, 27, '#fff3c4'); c.globalAlpha = 0.22; dot(c, q.x, y, 19, 19, '#fff3c4'); }
-  if (lies && !q.got) { c.globalAlpha = 0.28; dot(c, q.x, y + 9, 13 * pop, 3, '#14161c'); }
+  if (floor && !q.got) { c.globalAlpha = 0.28; dot(c, q.x, y + 9, 13 * pop, 3, '#14161c'); }
   c.globalAlpha = a;
   const turn = lies ? 0.4 : q.t;
-  for (let i = 0; i < 5; i++) dot(c, q.x + Math.cos(i * 1.257 + turn) * 7.5 * k, y + Math.sin(i * 1.257 + turn) * 7.5 * k * flat, 5.6 * k, 5.6 * k * (lies ? 0.7 : 1), '#ff9ec4');
-  dot(c, q.x, y, 4 * k, 4 * k * (lies ? 0.7 : 1), '#ffe9a0');
+  for (let i = 0; i < 5; i++) dot(c, q.x + Math.cos(i * 1.257 + turn) * 7.5 * k, y + Math.sin(i * 1.257 + turn) * 7.5 * k * flat, 5.6 * k, 5.6 * k * (floor ? 0.7 : 1), '#ff9ec4');
+  dot(c, q.x, y, 4 * k, 4 * k * (floor ? 0.7 : 1), '#ffe9a0');
   c.globalAlpha = 1;
 }

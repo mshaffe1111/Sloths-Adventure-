@@ -9,28 +9,32 @@ import { readFileSync } from 'node:fs';
 import { GameEngine } from './engine.ts';
 import { chairToy } from './direct/chairsToy.ts';
 import { BROW_TOY, browToyLayout } from './direct/hallHarness.ts';
-import { breathOf, BROW, END, FACE, FLOOR, gripAt, levelAt, levelOf, newBrow, PARTS, slopeOf, stepBrow, surface, topOf } from './brow.ts';
+import { BEAD, beadAt, breathOf, BROW, END, FACE, FLOOR, gripAt, levelAt, levelOf, newBrow, PARTS, slopeOf, stepBrow, surface, topOf } from './brow.ts';
 import type { HallPiece } from './pieces/hallPiece.ts';
 
 const roll = (k: number) => { let r = k * 7919 + 13; return () => (r = (Math.imul(r, 1664525) + 1013904223) >>> 0) / 4294967296; };
 
-test("the rule is DIRECT-54's: twelve plays, a third of them on Easy, everything where it was each half second", () => {
+test("the rule is DIRECT-54's: twelve plays, a third of them on Easy, everything where it was each half second, till one goes too far (from there it is the lead's of 7:44 PM: it slides back softly)", () => {
   const book = JSON.parse(readFileSync(new URL('./brow.book.json', import.meta.url), 'utf8')) as Array<{ k: number; easy: boolean; done: number; marks: number[][] }>;
+  let held = 0;
   for (const b of book) {
     const rnd = roll(b.k), s = newBrow(b.easy);
     // (his feet, as their file has them)
     let x = 0, h = 0, vy = 0, air = false, dir = 0, n = 0, hop = false, m = 0;
     for (let i = 1; i <= 60 * 40 && !s.done; i++) {
       if (n-- <= 0) { const aim = s.part ? levelAt(s.n, -PARTS[s.n][1], gripAt(s)) : 0; dir = rnd() < 0.8 ? (Math.abs(aim - x) < 14 ? 0 : Math.sign(aim - x)) : Math.floor(rnd() * 3) - 1; n = Math.floor(rnd() * 14); hop = rnd() < 0.08; }
-      x = Math.max(-BROW.edge, Math.min(BROW.edge, x + (dir * 285 + slopeOf(s, 1 / 60)) / 60));
+      x = Math.max(-BROW.edge, Math.min(BROW.edge, x + (dir * 285 + slopeOf(s)) / 60));
       if (hop && !air) { air = true; vy = -640; }
       if (air) { h += vy / 60; vy += (vy < 0 ? 1900 : 2500) / 60; if (h >= 0) { h = 0; air = false; vy = 0; } }
       hop = false;
       stepBrow(s, 1 / 60, x, air, dir !== 0);
+      if (s.lost) break;
       if (i % 30 === 0) { const want = b.marks[m++], got = [x, s.tilt, s.y, s.n, s.lost, s.three[0].x, s.three[2].x]; got.forEach((v, j) => assert.ok(Math.abs(v - want[j]) < 0.01, `play ${b.k}, ${(i / 60).toFixed(1)} s, ${['his x', 'tilt', 'y', 'part', 'lost', 'the first', 'the last'][j]}: ${v}, theirs ${want[j]}`)); }
     }
-    assert.equal(m, b.marks.length); assert.equal(+!!s.done, b.done);
+    held += m;
+    if (!s.lost) { assert.equal(m, b.marks.length); assert.equal(+!!s.done, b.done); }
   }
+  assert.ok(held > 150, `${held} half seconds held against theirs`);
 });
 
 const HANDS = { sure: { off: 18, late: 0.2, lead: 0.9 }, ordinary: { off: 45, late: 0.35, lead: 0.5 }, child: { off: 75, late: 0.55, lead: 0.2 } } as const;
@@ -76,8 +80,9 @@ for (const setting of ['normal', 'easy'] as const) test(`${setting}, on the engi
     })), mean = (f: (q: (typeof all)[number]) => number) => all.reduce((a, q) => a + f(q), 0) / N;
     assert.ok(all.every((q) => q.s.done), `${name}: ${all.filter((q) => !q.s.done).length} never`);
     say.push(`${name} ${mean((q) => q.at).toFixed(0)} s, tipped over ${mean((q) => q.s.lost).toFixed(1)}, longest standing ${mean((q) => q.long).toFixed(1)} s`);
-    const most = { normal: { sure: 0.9, ordinary: 2, child: 4.5 }, easy: { sure: 0.3, ordinary: 0.6, child: 2 } }[setting][name];
-    assert.ok(mean((q) => q.s.lost) <= most, `${name}: ${mean((q) => q.s.lost)}`);
+    // (one that goes too far slides back softly since 7:44 PM: it costs 1 to 2 s where it cost 4 to 5, so there are more of them and the whole takes less: with the reset 30, 34 and 52 s on Normal)
+    const most = { normal: { sure: 1.3, ordinary: 2.4, child: 6.2 }, easy: { sure: 0.3, ordinary: 0.6, child: 2 } }[setting][name], long = { normal: { sure: 30, ordinary: 34, child: 46 }, easy: { sure: 30, ordinary: 31, child: 36 } }[setting][name];
+    assert.ok(mean((q) => q.s.lost) <= most && mean((q) => q.at) <= long, `${name}: ${mean((q) => q.s.lost)}, ${mean((q) => q.at)} s`);
   }
   console.log(`  ${setting}: ${say.join('; ')}`);
 });
@@ -95,7 +100,7 @@ test('nobody stands where nothing comes: wherever he runs and stands, for every 
       let dir = 0;
       const y = s.y, lost = s.lost;
       if (!there && s.part && s.part.t > breathOf(s) + wait) { dir = Math.sign(to - x); if (Math.abs(to - x) < 10) { there = true; dir = 0; } }
-      x = Math.max(-BROW.edge, Math.min(BROW.edge, x + (dir * 285 + slopeOf(s, dt)) * dt));
+      x = Math.max(-BROW.edge, Math.min(BROW.edge, x + (dir * 285 + slopeOf(s)) * dt));
       const ev = stepBrow(s, dt, x, false, dir !== 0), news = (s.still >= BROW.still && !s.moved) || s.y !== y || s.lost !== lost || s.back > 0 || (!!s.part && s.part.t < breathOf(s) + 0.4) || !there;
       quiet = news ? 0 : quiet + dt; nothing = news || ev.includes('step') ? 0 : nothing + dt;
       if (!first && (s.lost || s.n > n)) first = s.t;
@@ -173,4 +178,23 @@ test('the view: the whole face, him and both walls in it all the way down, still
     const { t } = play('sure', 5, 'normal', see);
     while (t.room.run.done < END.over - 0.1) { t.sim.frame({}); see(t); }
   }
+});
+
+test('how level it lies is seen: the bead rolls to the low side and lies in the gold exactly while it is level; too far slides back softly, the hand stays and little is lost; still for two seconds and not level, the gold blinks; a petal hangs over the face while he waits on the ledge', () => {
+  const t = toy('normal');
+  t.sim.frame({}); t.sim.frame({});
+  const look = (t.room as unknown as { look: { blink: number } }).look;
+  const q = t.room.petalAt(); assert.ok(q && Math.abs(q.x - t.room.at.x) < BROW.edge);
+  walkIn(t);
+  let blinks = 0, was = 9, slid = 0;
+  while (t.x() < 170) t.sim.frame({ right: true });
+  for (let i = 0; i < 30 * 40 && !t.room.run.done; i++) {
+    const s = t.room.run, y = s.y, n = s.n, lost = s.lost, part = s.part;
+    t.sim.frame({});
+    assert.equal(Math.abs(beadAt(s)) < levelOf(s) * BEAD.far, Math.abs(s.tilt) < levelOf(s));
+    if (s.lost > lost) { slid++; assert.equal(s.part, part); assert.ok(s.toY >= n * BROW.notch && s.toY >= y - BROW.less - 2); }
+    if (look.blink < was - 1) blinks++;
+    was = look.blink;
+  }
+  assert.ok(slid >= 1 && blinks >= 1, `${slid}, ${blinks}`);
 });
