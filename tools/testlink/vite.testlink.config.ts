@@ -84,10 +84,10 @@ const artImports: Plugin = {
 const TOY = process.env.TOY ?? '';
 /** the one of a toy's pictures its page opens on (build.py --first), or '' for its own first */
 const TOY_FIRST = process.env.TOY_FIRST ?? '';
-const TOY_APP: Record<string, string> = { faces: 'src/toy/FaceToyApp.tsx', hall3: 'src/toy/HallToyApp.tsx', dig: 'src/toy/DigToyApp.tsx', wall: 'src/toy/WallToyApp.tsx', golem: 'src/toy/GolemToyApp.tsx', cracks: 'src/toy/CrackToyApp.tsx', ceiling: 'src/toy/CeilingToyApp.tsx', third: 'src/toy/ThirdToyApp.tsx', 'night-tree': 'src/toy/NightTreeToyApp.tsx', sentry: 'src/toy/SentryToyApp.tsx', along: 'src/toy/AlongToyApp.tsx', whoawake: 'src/toy/WhoAwakeToyApp.tsx', head: 'src/toy/HeadToyApp.tsx', lean: 'src/toy/LeanToyApp.tsx' };
+const TOY_APP: Record<string, string> = { faces: 'src/toy/FaceToyApp.tsx', hall3: 'src/toy/HallToyApp.tsx', dig: 'src/toy/DigToyApp.tsx', wall: 'src/toy/WallToyApp.tsx', golem: 'src/toy/GolemToyApp.tsx', cracks: 'src/toy/CrackToyApp.tsx', ceiling: 'src/toy/CeilingToyApp.tsx', third: 'src/toy/ThirdToyApp.tsx', 'night-tree': 'src/toy/NightTreeToyApp.tsx', sentry: 'src/toy/SentryToyApp.tsx', along: 'src/toy/AlongToyApp.tsx', whoawake: 'src/toy/WhoAwakeToyApp.tsx', head: 'src/toy/HeadToyApp.tsx', heads: 'src/toy/HeadsToyApp.tsx', lean: 'src/toy/LeanToyApp.tsx' };
 if (TOY && !TOY_APP[TOY]) throw new Error(`no toy '${TOY}' (${Object.keys(TOY_APP).join(', ')})`);
 if (TOY_FIRST && !(TOY && readFileSync(TOY_APP[TOY], 'utf8').includes(`['${TOY_FIRST}', '`))) throw new Error(`toy '${TOY}' has no picture '${TOY_FIRST}' to open on`);
-const TOY_KEEPS = /\/src\/assets\/(hero|sfx|sfxrec|fonts)\/|\/title\/slab\.webp$|\/creatures\/sentry-anim-/;
+const TOY_KEEPS = /\/src\/assets\/(hero|sfx|sfxrec|fonts)\/|\/title\/slab\.webp$|\/creatures\/sentry-anim-|\/w7\/head(s|round)\.webp$/;
 /** a toy that is NOT gray: the pictures its own world is painted with, besides those (7-2's first third: the green water shows only on the painted old wall; the list is what the page loads) */
 const TOY_PAINTED: Record<string, RegExp> = { third: /\/src\/assets\/(w7\/|ground\/w7|kits\/w7|props\/gates\/w7|props\/(dressnew-w7|stage-art|w4-grit)\.|proto\/props-atlas|w6to10\/props-made\/w7|w6to10\/gemini\/w7a|backdrops\/w7-|pickups\/|flora\/petals|w4\/falls\.)/ };
 const CLEAR_PIXEL = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNgYGBgAAAABQABpfZFQAAAAABJRU5ErkJggg==';
