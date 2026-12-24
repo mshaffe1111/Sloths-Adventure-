@@ -63,6 +63,7 @@ rows.forEach((m, i) => {
     return;
   }
   for (const lean of [0, 0.5, 1]) for (let k = 0; k < 24; k++) for (const later of m.dozes || rows.some((q, j) => j > i && j <= i + 2 && q.dozes) ? [0, 1.3, 2.6] : [0]) {
+    if (g.r.died) g = fresh();
     again();
     for (let z = 0; z < later * 30; z++) g.r.frame({});
     // (he has stood on the floor this climb begins on)
@@ -70,9 +71,8 @@ rows.forEach((m, i) => {
     Object.assign(g.r.p, { x: floors[fl].x0 + 60, y: floors[fl].y - 1, vx: 0, vy: 0 }); for (let z = 0; z < 6; z++) g.r.frame({});
     g.t.take(first, rows[first].x, rows[first].y + 150, 1); g.t.take(i, m.x, m.y + 150, 1);
     const wait = Math.round((k / 24) * 45);
-    if (m.back) { add(`m${i + 1}`, rest(() => ({}), `m${i + 1}`), 'she throws him'); break; }
+    if (m.back) { (g.t as unknown as { from: number }).from = i - 1; add(`m${i + 1}`, rest(() => ({}), `m${i + 1}`), 'she throws him'); break; }
     let gone = false;
-    if (g.r.died) g = fresh();
     const to = rest((f) => { if (!gone && f >= wait) { gone = true; g.t.lean = lean; return { press: true, right: lean > 0 }; } return { right: lean > 0 && !gone }; }, `m${i + 1}`);
     add(`m${i + 1}`, to, `at ${((wait / 45) * 1.5).toFixed(2)} s, lean ${lean}`);
   }
