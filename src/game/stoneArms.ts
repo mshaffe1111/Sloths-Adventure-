@@ -22,13 +22,18 @@ export const ARMS = {
   waits: 2, closes: 1,
   /** after it has closed: the word, and then the wall (s); it goes down in */
   word: 0.6, wall: 1.4, opens: 1.1,
+  /** the middle of the word's slab, and how it lights (s) */
+  slab: { x: 178, up: 352 },
+  /** a curtain of creeper before the body, `up` px over the floor and higher: he sees two hands and a light hollow, and only when he has come past `past` the one they belong to
+   *  (SCOUT-W7, 12-23: the head was in the picture before he had seen a hand). It goes in `fades` s, and stays gone */
+  veil: { x0: -320, x1: 340, up: 110, past: -150, fades: 0.8 },
   /** the picture: from, to, up */
-  view: { x0: -170, x1: 270, up: 380 },
+  view: { x0: -170, x1: 270, up: 392 },
 } as const;
 /** `way`: the long slope down to it; `x`, `floor`: its hollow's middle */
-export interface ArmsRow { way: Slope; x: number; floor: number; gate: Wall }
-export interface ArmsRun { /** s of nothing */ still: number; /** how far the other hand has come over (0..1) */ lift: number; /** s since it closed */ shut: number; /** the wall (0..1) */ k: number }
-export const newArmsRun = (): ArmsRun => ({ still: 0, lift: 0, shut: 0, k: 0 });
+export interface ArmsRow { way: Slope; x: number; floor: number; gate: Wall; /** the word it says, cut in a slab beside the bowed head (litWord.ts's look) */ word: string }
+export interface ArmsRun { /** s of nothing */ still: number; /** how far the other hand has come over (0..1) */ lift: number; /** s since it closed */ shut: number; /** the wall (0..1) */ k: number; /** the curtain (1 there .. 0 gone) */ veil: number }
+export const newArmsRun = (): ArmsRun => ({ still: 0, lift: 0, shut: 0, k: 0, veil: 1 });
 export type ArmsEvent = 'stirs' | 'shut' | 'word' | 'wall' | null;
 /** one step. `home`: the little one lies there; `near`: he is; `clear`: he is not where the hand comes */
 export function stepArms(o: ArmsRun, dt: number, home: boolean, near: boolean, clear: boolean): ArmsEvent {
@@ -51,6 +56,8 @@ export function stepArms(o: ArmsRun, dt: number, home: boolean, near: boolean, c
 }
 /** has he come to see: `x`, his middle */
 export const nearOf = (a: ArmsRow, x: number): boolean => x >= a.x - ARMS.near && x <= a.gate.x + a.gate.w;
+/** the curtain, a step on: he has come past it once, and it goes for good */
+export function stepVeil(o: ArmsRun, dt: number, a: ArmsRow, x: number): void { if (o.veil < 1 || x > a.x + ARMS.veil.past) o.veil = Math.max(0, o.veil - dt / ARMS.veil.fades); }
 /** is he out of the way of the hand that comes over: not on it, not on the stone, not in the hollow. On the other hand he may stand */
 export const clearOf = (a: ArmsRow, x: number, feet: number, half: number): boolean => {
   const d = x - a.x, up = a.floor - feet;

@@ -64,10 +64,19 @@ RED   the door takes his work at once | 4 | not ok 59 - normal: he asks for it a
 RED   he stays out, and nothing begins again | 2 | not ok 59 - normal: he asks for it again himself: out by the door he 
 RED   three short times add up to a breath | 2 | not ok 59 - normal: he asks for it again himself: out by the door he ca
 RED   on Easy it is no longer than on Normal | 1 | not ok 60 - easy: he asks for it again himself: out by the door he ca
--- the arms (7:05 PM ET); a seventh stayed green: the line it broke did nothing, and is gone
+-- the arms (6:58 PM ET); a seventh stayed green: the line it broke did nothing, and is gone
 RED   against the wall nothing happens | 2 | not ok 5 - normal: he runs on past the hands and stands anywhere 
 RED   it closes for nobody | 4 | not ok 3 - normal: he does nothing after the shove: it gets there by itself, 
 RED   half way over, it does not wait for him | 2 | not ok 9 - normal: he stands on the stone, in the way of t
 RED   he comes down inside the hand | 1 | not ok 11 - a restless one, sixty times over: he runs, hops, stands 
 RED   it stops at the open hand | 11 | not ok 1 - normal: he is there, behind the hand: the bump, two seconds 
 RED   he can not lean it out again | 11 | not ok 1 - normal: he is there, behind the hand: the bump, two secon
+-- the curtain and the lit word (7:20 PM ET)
+RED   he goes back and the curtain hangs half gone | 2
+RED   it goes before he has seen the hands | 2
+RED   painted over by the backdrop | 1
+RED   on Easy it waits no longer than on Normal | 1
+RED   it says it every frame | 1
+RED   it does not wait | 3
+RED   no moment comes with it | 2
+RED   a moment nobody knows is let by | 1
