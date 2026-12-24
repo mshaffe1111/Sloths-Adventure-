@@ -44,5 +44,7 @@ test('the card itself: the name has the whole width upright, and nothing in the 
   const rules = [...css.matchAll(/\.wm-card-name\s*\{([^}]*)\}/g)].map((m) => m[1]).join(' ');
   assert.ok(/font-size: 21px/.test(rules) && /font-size: 19px/.test(rules), 'the sizes this test counts with');
   assert.ok(!/ellipsis|nowrap|overflow|line-clamp/.test(rules), rules);
+  const said = [...css.matchAll(/\.(?:wm-card-desc|wm-name \.wm-plaque > span)\s*\{([^}]*)\}/g)].map((m) => m[1]).join(' ');
+  assert.ok(said.length > 40 && !/ellipsis|nowrap|overflow|line-clamp/.test(said), `the goal is a whole sentence and the world's name whole: ${said}`);
   assert.ok(css.includes('"crest kick kick" "crest name name"'), 'the name over the whole width, Play under it');
 });

@@ -227,12 +227,12 @@ export const WorldMap: React.FC<WorldMapProps> = ({
         <button type="button" className="wm-arrow" onClick={() => go(-1)} disabled={activeWorldId <= 1} aria-label="Previous world">
           <PaintedIcon name="back" size={28} />
         </button>
-        <button type="button" className="wm-name" onClick={() => setWorldsOpen(true)} aria-label={`World ${curWorld.id}, ${curWorld.name}. Choose a world`}>
+        <button type="button" className="wm-name" style={{ '--n': curWorld.name.length } as React.CSSProperties} onClick={() => setWorldsOpen(true)} aria-label={`World ${curWorld.id}, ${curWorld.name}. Choose a world`}>
           <span className="wm-kick">
             World {curWorld.id} of {WORLDS_DATA.length}
             {newLookSoon(curWorld.id) && <span className="map-soon">New look coming soon</span>}
           </span>
-          <Plaque as="h1" className={`wm-plaque${curWorld.name.length > 18 ? ' long' : ''}`}>
+          <Plaque as="h1" className="wm-plaque">
             {curWorld.name}
           </Plaque>
           <span className="wm-prog">
@@ -322,9 +322,9 @@ export const WorldMap: React.FC<WorldMapProps> = ({
       {/* the foot: the picked stage's card, and the big labelled ways on (the title's leaf tokens) */}
       <div className="wm-foot">
         {picked && (
-          <div className={`wm-card${picked.miniIndex === 10 ? ' wm-card-lair' : ''}`}>
+          <div className="wm-card">
             {picked.miniIndex === 10 && <Crest world={picked.worldIndex} size={50} locked={!pickedOpen} className="map-card-crest" />}
-            <div className="wm-card-t">
+            <div className="min-w-0 flex-1">
               <div className="wm-card-k">
                 {picked.miniIndex !== 10 && <PaintedIcon name={paint(stageTypeInfo(picked.objectiveType).icon)} size={20} />}
                 <span>
