@@ -21,8 +21,8 @@ await Promise.all([['up', 390, 844], ['side', 844, 390]].filter((q) => !process.
       if (s.ride) return go(0);
       if (r.stair && s.g === r.floors - 1 && w?.rides) return go(1); if (c === null) { const d = r.out[0]; if (e.player.grounded && x > 0 && x < M.wide(r) && M.wayAt(r, s, x + d * 34) === null) hop(); return go(d); }
       const mid = M.left(c) + M.HALL.piece / 2, here = on !== null && on.c === c;
-      if (here && (!on.armed || s.first === c) && s.three.every((z) => Math.abs(z.x - x) < 130) && performance.now() > hopAt) { hopAt = performance.now() + 1500; key(' ', true); setTimeout(() => key(' ', false), 200); }
-      go(Math.abs(mid + 30 - x) < 14 ? 0 : mid + 30 - x);
+      if (false && here && s.three.every((z) => Math.abs(z.x - x) < 130) && performance.now() > hopAt) { hopAt = performance.now() + 1500; key(' ', true); setTimeout(() => key(' ', false), 200); }
+      go(Math.abs(mid + 30 - x) < 14 || (here && s.three.every((z) => Math.abs(z.x - x) < 130)) ? 0 : mid + 30 - x);
     }, 16);
   });
   const t0 = Date.now(); let k = 0, last = -1, end = 0;

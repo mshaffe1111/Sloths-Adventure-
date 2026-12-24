@@ -1,3 +1,28 @@
+# 8:03 PM: READ-1's finds cured. THE HASH TO PLAY
+
+World 7's base fa69c7ebd6b185ace4f37e10b05a85b6a5e6e0cd + `w7halls-next-on-fa69c7ebd6.bundle` = **a633b3d438d947265b8347c59468905f351b8b44** (`git fetch <bundle> w7halls-next`). The app: `?fixture=golem-hall` (7-59). The toy page: `python3 tools/testlink/build.py --toy hall3`.
+Stills: `cures-upright.jpg`, `cures-sideways.jpg` (each cure), `app-upright.jpg`, `app-sideways.jpg` (the level through the real app).
+
+1. **One rule, always: he stands on it, one breath, it goes.** Set down on a hand, or carried by it a moment ago: he stands still 1.2 s, its four fingers come up one after another, it goes. Where it would only undo the last ride: 3 s. A hop only spares him the
+   breath. A hand that never jumps on the spot rides every hall out, both settings (test), and the whole level by touch with 0 hops.
+2. **A floor he can see is a floor he can stand on.** He falls, walks about down there, one dot is lit over the shut door. Under the hole lies an open hand: he stands on it, one breath, it lifts him up and sets him down beside the three. CHANGED from what I wrote at 7:28: the holes in
+   the LOWEST floor are not shallow, they are black shafts (with a floor in them hall 4 could be walked round); only there he is put back.
+3. **Every door has bars and four dots** and opens to all four. Where the unseen wall was, there is a shut door; and a riding piece shows a finger at each end, which is what stops him. The double jump over hall 4's last gap still works.
+4. **The great face, by the lead's 7:44 PM:** a bead rolls in a groove on his forehead, gold in the middle as wide as level is; the bead turns white when it holds. Too far slides back softly: the hand stays, at most a quarter of a step is lost. An eye opens a little and looks up at the bead. Still and not
+   level for 2 s: the gold blinks. A petal hangs over the face while he waits on the ledge. (No fingers that call him to the edge: that hint was wrong.)
+5. **The belt** is plain stone.
+6. **A ride is a slalom** (DIRECT-54's idea) of two petals, left and right in the shaft. Its other cure, a hop that makes the three run at 340, is NOT in: the walk of 190 is ruled.
+7. The card says "This stage: wake him up".
+
+**Numbers.** By touch, toy page, petals wanted: 139 s sideways, 141 s upright, thumb off **57.3 and 54.3 s**, 1.9 s at the longest (the aim was 55; the run before: 51.2 and 55.7). A hand that wants no petal and never hops: 85.4 and 87.3 s of 142, 8.8 s at the longest (rides one after another in hall 6; before the fingers' last change).
+In the real app, whole level: arrow keys both ways up, gamepad sideways, 2:08 to 2:09, no heart lost, no page error (at d87b077522a92dc765ead243ac627725f222be76; after it only two rare falls were mended).
+**The face, 40 plays a hand on Normal:** too far 1.1 (sure), 2.0 (ordinary), 5.4 (child); it was 0.8, 1.3, 3.9 with the reset. It happens MORE OFTEN and costs less: the whole takes 27, 30, 41 s, before 30, 34, 52. I moved the test's bound for how often (0.9 to 1.3, 2 to 2.4, 4.5 to 6.2)
+and added one for how long. These hands do not see the bead. DIRECT-54's twelve plays are held against its book up to the first time too far; from there the rule is the lead's new one.
+**CHECKED:** hall, brow, sentry, HUD tests green (114), types, generality; lock at d87b077522a92dc765ead243ac627725f222be76 against the base 816 of 816 builds the same; 1,000 hands that try anything in each of the seven halls, clean (they found two rare faults first, a hop pressed as he lands below and a step off the hand just short of the top: mended, then halls 2, 6, 7, 8 again). Planted: the palm never lifts, every door open, the hand waits for a jump: all red.
+**NOT RUN:** the whole test set, drawcheck, paintcheck, clipcheck. No person's thumb, no real phone. On a fresh save Pokey's own lesson "Flick up to hop up or over." stands over halls 1 and 2; not touched.
+
+---
+
 # 7:25 PM: 7-59 on World 7's base, with the real sentries, played in the REAL app
 
 World 7's base fa69c7ebd6b185ace4f37e10b05a85b6a5e6e0cd + `w7halls-next-on-fa69c7ebd6.bundle` = **c05e004b91f60ba006e559b140f7d46e0f459b7a** (`git fetch <bundle> w7halls-next`). NOT the hash to play: READ-1's five cures come first.
