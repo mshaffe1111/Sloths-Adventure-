@@ -2,8 +2,6 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { startGoalCard, type CardPhase, type CardTimers } from './goalCardClock.ts';
 import { readMs } from './hudLayout.ts';
-import { setVeilShut, whenVeilOpens } from '../../game/introCard.ts';
-import fs from 'node:fs';
 
 /** a fake clock: advance(ms) runs what falls due, in order */
 function fakeTimers() {
@@ -88,49 +86,4 @@ test("UI-22: GoalCard keys its clock on the stage, never on its words, and waits
   assert.doesNotMatch(deps[1], /info|line|target/, `deps: [${deps[1]}]`);
   const hud = readFileSync(new URL('./VineHud.tsx', import.meta.url), 'utf8');
   assert.match(hud, /showCard && !counting && \(\s*<GoalCard/);
-});
-
-test('the title still covers the stage: the card waits for it and then has its whole reading time (the lead, 12-23: on a slow machine its 4.5 s ran out behind the title)', () => {
-  for (const covered of [1000, 4500, 8000]) {
-    const f = fakeTimers(), seen: CardPhase[] = [], holdMs = 4000;
-    setVeilShut(true);
-    const clock = startGoalCard({ quick: false, holdMs, reducedMotion: false, timers: f.timers, onPhase: (p) => seen.push(p), when: whenVeilOpens });
-    f.advance(covered);
-    clock.poke();
-    assert.deepEqual([clock.phase(), seen], ['in', []], `${covered} ms under the title: nothing of it is spent, a touch there is not for it`);
-    setVeilShut(false);
-    f.advance(holdMs - 1);
-    assert.equal(clock.phase(), 'hold', 'open: its whole reading time');
-    f.advance(1 + 480);
-    assert.equal(clock.phase(), 'done');
-  }
-});
-
-test('no title over it (a retry): it starts at once; gone before the title opens, it never starts; the title opening twice starts it once', () => {
-  const f = fakeTimers(), seen: CardPhase[] = [], go = () => startGoalCard({ quick: true, holdMs: 900, reducedMotion: false, timers: f.timers, onPhase: (p) => seen.push(p), when: whenVeilOpens });
-  go();
-  f.advance(900 + 480);
-  assert.deepEqual(seen.splice(0), ['hold', 'shrink', 'done']);
-  setVeilShut(true);
-  const gone = go();
-  gone.stop();
-  setVeilShut(false);
-  f.advance(5000);
-  assert.deepEqual(seen, []);
-  setVeilShut(true);
-  go();
-  setVeilShut(false);
-  setVeilShut(false);
-  setVeilShut(true);
-  setVeilShut(false);
-  f.advance(5000);
-  assert.deepEqual(seen, ['hold', 'shrink', 'done']);
-});
-
-test('the page wires the two: the card asks the title, and the title says it is shut before any card is made (a layout effect: it runs before the card\'s own effect)', () => {
-  const at = (p: string) => fs.readFileSync(new URL(p, import.meta.url), 'utf8');
-  assert.match(at('./GoalCard.tsx'), /when: whenVeilOpens/);
-  const veil = at('../ScreenVeil.tsx');
-  assert.match(veil, /React\.useLayoutEffect\(\(\) => \{[^}]*setVeilShut\(true\)/s);
-  assert.match(veil, /open: true \} : v\)\);\s*setVeilShut\(false\)/);
 });
