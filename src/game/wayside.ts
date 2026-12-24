@@ -391,8 +391,8 @@ export function dotPresent(world: number, mini: number): boolean {
  * crouches for beside a fern, types.ts), never off a list of stages: so nobody can say a plant is odd where no fern stands (the lead, 12-23: 6-6's
  * feather lies in plain sight, and Pokey sent the player to look for a plant that was not there)
  */
-export function fernFind(laid: ReadonlyArray<{ type: string; findId?: string; hidden?: boolean }>): string | undefined {
-  return laid.find((c) => c.type === 'find' && c.hidden)?.findId;
+export function fernFind(laid: ReadonlyArray<{ type: string; findId?: string; hidden?: boolean; plain?: boolean }>): string | undefined {
+  return laid.find((c) => c.type === 'find' && c.hidden && !c.plain)?.findId;
 }
 
 /**

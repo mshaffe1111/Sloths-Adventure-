@@ -53,12 +53,13 @@ export function waysOut(h: DugHall): Set<string> {
   for (const [k, q] of all) if (q.s === 'F') for (let at: string | null | undefined = k; at && !out.has(at); at = next.get(at)) if (next.has(at)) out.add(at);
   return out;
 }
-export function dugFinds(h: DugHall, n: number): Find[] {
+/** `n` petals; none on `but`, where something else of his lies */
+export function dugFinds(h: DugHall, n: number, but?: { c: number; r: number }): Find[] {
   if (!n) return [];
   const way = shortWay(h), door = h.falls!.door, crusts = new Map(thinOf(h).map((k) => { const q = thinAt(h, k); return [`${q.c},${q.r - 1}`, k] as const; }).filter(([at]) => !at.endsWith(',0')));
   const all: Array<Find & { rank: number }> = [];
   for (let r = 1; r < h.rows.length; r++) for (let c = 0; c < dugCols(h); c++) {
-    if (rockAt(h, c, r) || !rockAt(h, c, r + 1) || !wayTo(h, START, (q) => q.c === c && q.r === r && q.s === 'F') || (r === door.r && c >= door.c) || h.rubble?.some((q) => q.x === c && q.y === r)) continue;
+    if (rockAt(h, c, r) || !rockAt(h, c, r + 1) || !wayTo(h, START, (q) => q.c === c && q.r === r && q.s === 'F') || (r === door.r && c >= door.c) || h.rubble?.some((q) => q.x === c && q.y === r) || (but?.c === c && but.r === r)) continue;
     const crust = crusts.get(`${c},${r}`), off = !way.has(`${c},${r}`);
     all.push({ c, r, ...(crust === undefined ? {} : { crust }), rank: (crust === undefined ? 2 : 0) + (off ? 0 : 1) });
   }

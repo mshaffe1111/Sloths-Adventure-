@@ -8,6 +8,7 @@ import { generateAllLevels } from './worldsData.ts';
 import { generateStage, setLayoutVariant } from './stageGenerator.ts';
 import { validateStage } from './levelCheck.ts';
 import { plainFindFaults, type PlainStage } from './plainFindRule.ts';
+import { BAY, type DugHall } from './dugHall.ts';
 import { mudDug } from './softMud.ts';
 import { swimsTo } from './swimsTo.ts';
 import { stageAt } from './tide.ts';
@@ -72,6 +73,14 @@ test('each find sits in its own stage, on ground the player can reach, clear of 
     // (or it lies in plain sight as itself, with a picture of its own: plainFindArt.ts, the lead, 12-23)
     const plain = (c as { plain?: boolean }).plain === true;
     if (plain) assert.ok(PLAIN_FINDS[expected.id], `${l.id}: in plain sight, so it needs a picture of its own`);
+    // (or it lies in the rock of a hall he digs, and is there only for him who dug to it: 7-6's ribbon, the lead's ruling, 12-24, 'best where only a digger finds it'. No floor to ask for: where it
+    //  comes to lie is his own doing. That he sees it in the picture, may leave it, digs to it, fetches it and gets out, by touch, on both settings: dugFinds.test.ts)
+    if (plain && c.hidden) {
+      const halls = (stage as unknown as { dug?: DugHall[] }).dug ?? [], own = halls.filter((h) => h.falls?.prize === expected.id);
+      assert.deepEqual([own.length, own[0]?.finds?.at(-1)], [1, (c as { id: number }).id], `${l.id}: one hall of the stage has it in its rock`);
+      assert.ok(own[0].x0 > stage.spawnX + 320 && own[0].x0 + 9 * BAY.w < stage.exitTotemX - 320, `${l.id}: away from the start and the exit`);
+      continue;
+    }
     const inWater = !!stage.openWater?.some((w) => c.x > w.x0 && c.x < w.x1 && c.y > w.y && c.y < w.bed);
     // (on dry ground, the lead's second ruling of 12-23, 6-5's rattle: every rule below but the fern's)
     if (plain && inWater) {
@@ -143,7 +152,7 @@ test('the bonus token opens only when all 30 are found, and is never stored or h
 
 test('exactly three finds in the whole game lie in plain sight by the mark, each by a ruling of the lead\'s: 6-5\'s rattle, 6-6\'s feather and 7-7\'s bear. The next one needs a ruling of its own', () => {
   for (const s of ['normal', 'easy'] as const) {
-    const marked = levels.flatMap((l) => stageFinds(generateStage(l, s)).filter((f) => (f.c as { plain?: true } | undefined)?.plain).map((f) => `${l.id} ${f.findId}`));
+    const marked = levels.flatMap((l) => stageFinds(generateStage(l, s)).filter((f) => { const c = f.c as { plain?: true; hidden?: boolean } | undefined; return c?.plain && !c.hidden /* (in a hall's rock is not in plain sight) */; }).map((f) => `${l.id} ${f.findId}`));
     assert.deepEqual(marked, ['6-5 w6_keepsake', '6-6 w6_pocket', '7-7 w7_keepsake'], s);
   }
 });
