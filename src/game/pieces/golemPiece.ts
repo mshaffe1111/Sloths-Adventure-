@@ -15,7 +15,7 @@ import { COPY_HAND_PIECE, CopyHandPiece } from './copyHandPiece.ts';
 const C = { asleep: '#4f5663', lit: '#5ee0d0', glow: '#5ee0d033', dark: '#191b21', wave: '#e8ecf2', bits: '#c3c9d2' };
 interface Bit { x: number; y: number; vx: number; vy: number; t: number }
 /** (two things of the hand's own piece that have no door: how he lies as he rides a slab down, and its arm, drawn again over the storey under the floor) */
-interface Inside { roll: { vx: number; up: boolean } }
+interface Inside { roll: { vx: number; up: boolean }; itch: unknown }
 /** SCOUT-W7's line, accepted by the lead (12-23, 6:34 PM): the first thing he has ever said without a stop in it */
 export const GOLEM_ITCH = 'I have had that itch for a thousand years.';
 
@@ -222,6 +222,8 @@ export class GolemPiece extends CopyHandPiece {
     const S = this.said!, it = this.it, p = host.player, R = this.room, F = R.floor, f = this.fight, { k: big, lift, aside } = CopyHandPiece.size(host), hand = it.hand;
     it.todo.length = it.prints.length = 0;
     it.landedAt = it.t;
+    // (with something laid, his scratching belongs to the sentence: the hand does not go off and copy it on its own)
+    if (S.knocks.length || S.mode !== 'ear' || S.itch > 0 || f.part === 'end') (it as unknown as Inside).itch = null;
     const swung = (host.swings ?? 0) > this.swings && !this.limp;
     this.swings = host.swings ?? 0;
     // (a stair holds him from above, and lets him up through it)

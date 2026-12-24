@@ -5,7 +5,7 @@
  * nothing that was laid; in the way of his walk the sentence is lost; where a knock lands a heart goes (Easy: none). Pure of drawing and of the engine. `x` from the room's left, `up` from its floor.
  */
 export const SAID = {
-  breath: 2, says: 1.9, knock: 0.28, scratches: 1.6,
+  breath: 2, says: 1.9, knock: 0.28, scratches: 1.6, /** so long after its last knock a sentence is over (s) */ last: 0.15,
   /** the plain stone in the middle, low, walked up on: it has no face, and never moves */
   stone: { x0: 168, x1: 272, h: 24 },
   /** they rise toward the middle: off the ledge with the thumb down he lands at a low place, never on the stone, where his own road would lie. (Each goes in under the next, further than DIRECT-54's:
@@ -114,7 +114,8 @@ export class GolemSentence {
       if (Math.abs(n.k.x - him.x) < SAID.hit[0] && Math.abs(n.k.up - him.up) < SAID.hit[1]) { if (this.easy) this.count.free++; else this.count.hearts++; this.bad = { x: him.x, up: him.up }; out.push({ what: 'hit', x: n.k.x, free: this.easy }); this.stops(null, out); return; }
     }
     if (!e && r.t > 0.3 && Math.abs(H.x - him.x) < SAID.walk[0] && Math.abs(up - him.up) < SAID.walk[1]) { this.bad = { x: him.x, up: him.up }; this.stops('walked', out); return; }
-    if (r.t < SAID.says + 0.05) return;
+    // (over with its last knock: he may move as soon as that has fallen)
+    if (r.done < r.ev.length || r.t < r.ev[r.ev.length - 1].at + SAID.last) return;
     this.count.said++;
     const whole = this.asks.every((q) => this.lit[q]);
     this.stops(null, out);

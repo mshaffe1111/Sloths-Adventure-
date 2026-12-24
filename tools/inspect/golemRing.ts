@@ -123,25 +123,27 @@ export function saidPlay(name: string, setting: 'normal' | 'easy', seed: number,
   G.holes!.done = true; f.part = 'after' as typeof f.part;
   for (let i = 0; i < 400 && f.part !== 'three'; i++) r.frame({});
   const t0 = it.t, X = (x: number) => R.x0 + x;
-  let order: number[] = [], side = 1, rest = h.react, lost = 0, stand = 220, stood = 0, hops = 0, lives = 0, hp = p.hp, set = -1, air = 0;
-  const again = () => { const over = lost >= h.order, on = lost >= h.stone; const s = [...S.asks]; if (s.length === 3) order = over ? (d() < 0.5 ? [0, 1, 2] : [2, 1, 0]) : s.sort(() => d() - 0.5); else order = over ? s.sort((a, b) => b - a) : s.sort(() => d() - 0.5); side = order[0] === 0 ? -1 : 1; stand = on ? 220 : [220, 60, 380, 150, 290][Math.floor(d() * 5)]; stood = 0; };
+  let order: number[] = [], /** what he has knocked on in this order */ laid: number[] = [], side = 1, rest = h.react, lost = 0, stand = 220, stood = 0, hops = 0, lives = 0, hp = p.hp, set = -1, air = 0;
+  const again = () => { const over = lost >= h.order, on = lost >= h.stone; const s = [...S.asks]; if (s.length === 3) order = over ? (d() < 0.5 ? [0, 1, 2] : [2, 1, 0]) : s.sort(() => d() - 0.5); else order = over ? s.sort((a, b) => b - a) : s.sort(() => d() - 0.5); laid = S.knocks.map((k) => k.q).join() === order.join() ? [...order] : []; side = order[0] === 0 ? -1 : 1; stand = on ? 220 : [220, 60, 380, 150, 290][Math.floor(d() * 5)]; stood = 0; };
   while (it.t - t0 < most && f.part === 'three') {
     if (S.set !== set) { set = S.set; again(); }
     const pad: Pad = {}, x = p.x - R.x0, up = F - p.y, far = (to: number, near = 9) => { const m = to - x; if (Math.abs(m) > near) pad[m > 0 ? 'right' : 'left'] = true; return Math.abs(m) <= near; }, lostWas = S.count.hearts + S.count.free + S.count.walked, saidWas = S.count.said;
     rest -= DT; air -= DT;
     if (!G.limp && rest <= 0) {
-      const next = order.find((q) => !S.knocks.some((k) => k.q === q));
+      const next = order.find((q) => !laid.includes(q));
       if (h.never === 'knocks') { far(110 + 100 * Math.sin(it.t), 4); }
-      else if (!p.grounded) { if (air > 0) pad.jump = true; if (Math.abs(p.vx) > 60 && air <= 0) pad[p.vx > 0 ? 'left' : 'right'] = true; }
+      else if (!p.grounded || air > 0) { if (air > 0) pad.jump = true; if (Math.abs(p.vx) > 60 && air <= 0) pad[p.vx > 0 ? 'left' : 'right'] = true; }
       else if (next === undefined) { if (up > 60) far(side * (S.knocks.at(-1)!.q === 1 ? 1 : 1) < 0 ? 430 : 10, 4); else if (h.never === 'stops') far(220 + 60 * Math.sin(it.t * 3), 4); else if (far(stand)) { stood += DT; if (stood > h.still && S.mode === 'says') { pad.left = true; stood = 0; } } }
       else if (next === 1) {
         // (up the stairs on the side he is on: to where the next one is over his head, stop, hop)
         const s = x < 220 ? -1 : 1, m = (v: number) => (s > 0 ? v : 440 - v), at = up < 50 ? 354 : up < 130 ? 337 : up < 220 ? 298 : 0;
-        if (!at) { if (far(220)) { pad.punch = true; rest = h.react; } } else if (far(m(at), 6) && Math.abs(p.vx) < 20) { pad.jump = pad.press = true; air = 0.3; hops++; rest = 0.05; }
+        if (!at) { if (far(220)) { pad.punch = true; rest = h.react; } } else if (far(m(at), 6) && Math.abs(p.vx) < 20) { pad.jump = pad.press = true; air = 0.3; hops++; }
       } else if (up > 60) far(next === 0 ? 10 : 430, 4);
       else if (far(next === 0 ? 30 : 410, 12)) { if (p.facing === (next === 0 ? -1 : 1)) { pad.punch = true; rest = h.react; } else pad[next === 0 ? 'left' : 'right'] = true; }
     }
+    const was = G.told.length;
     r.frame(pad);
+    for (const q of G.told.slice(was)) if (q.what.startsWith('knock ')) laid.push(['left', 'high', 'right'].indexOf(q.what.slice(6)));
     if (S.count.hearts + S.count.free + S.count.walked > lostWas || (S.count.said > saidWas && S.set === set)) { lost++; again(); rest = h.react * 2; }
     if (p.hp > hp + 1) lives++; hp = p.hp;
   }
