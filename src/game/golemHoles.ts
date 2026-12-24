@@ -9,13 +9,13 @@ import { RUNE } from './golemFight.ts';
 
 export const HOLES = {
   n: 5, places: { normal: [0, 2, 4], easy: [0, 4] },
-  /** he knocks on a place from no farther than this off its middle; a landing takes in whoever is this near (px) */
-  reach: 34, near: 46,
+  /** his FIST lights a place it lands on: its middle no farther than this off the place's (px), measured from where the fist is seen and not from where Pokey stood (READ-1, 12-23) */
+  reach: 46,
   /** a slab falls so long (s) */
   fall: 0.42,
 } as const;
 export interface HolesRow { /** the first slab's left end, and how wide each is */ x: number; w: number }
-export interface HoleLanded { k: 'hop' | 'punch'; x: number; hit: boolean; /** he did it down there */ down: boolean; did: number; at: number }
+export interface HoleLanded { k: 'hop' | 'punch'; x: number; /** where the hand itself comes down: a fist is before him (unset: x) */ at2?: number; hit: boolean; /** he did it down there */ down: boolean; did: number; at: number }
 export type HoleEvent = { what: 'slab' | 'lies' | 'bursts' | 'place' | 'bits' | 'gives'; i: number } | { what: 'tock' | 'done' } | { what: 'hurt'; x: number; free: boolean; by: 'hand' | 'slab' };
 
 export class GolemHoles {
@@ -40,9 +40,9 @@ export class GolemHoles {
   /** he gets in to this column: through its own hole or the one beside it */
   lit(i: number) { return [i - 1, i, i + 1].some((k) => k >= 0 && k < HOLES.n && !this.whole[k]); }
   /** the place he knocks on at x, or -1 */
-  placeAt(x: number) { const i = this.at(x); return this.places.includes(i) && !this.broken[i] && Math.abs(x - this.mid(i)) < HOLES.reach ? i : -1; }
+  placeAt(x: number) { return this.places.find((i) => !this.broken[i] && Math.abs(x - this.mid(i)) < HOLES.reach) ?? -1; }
   /** does what he did at x down there come down on the slab over it, and not on the floor? */
-  fromAbove(k: 'hop' | 'punch', x: number) { const i = this.at(x); return k === 'hop' ? this.whole[i] : !this.lit(i); }
+  fromAbove(k: 'hop' | 'punch', x: number) { const on = k === 'punch' ? this.placeAt(x) : -1, i = on >= 0 ? on : this.at(x); return k === 'hop' ? this.whole[i] : !this.lit(i); }
 
   step(dt: number, landed: readonly HoleLanded[], him: { x: number; down: boolean; safe: boolean }): HoleEvent[] {
     const out: HoleEvent[] = [];
@@ -60,7 +60,8 @@ export class GolemHoles {
     return out;
   }
   private lands(q: HoleLanded, out: HoleEvent[]) {
-    const i = this.at(q.x), first = !this.open;
+    // (what the eye sees is what counts: the hand's own middle; a place its fist is on, before the column it is in)
+    const hand = q.at2 ?? q.x, on = q.k === 'punch' ? this.placeAt(hand) : -1, i = on >= 0 ? on : this.at(hand), first = !this.open;
     // (hit twice running in one place, the third time he stops short for nothing, as at the first ring)
     if (q.hit) {
       this.last = Math.abs(q.x - this.last.x) < RUNE.same ? { x: q.x, n: this.last.n + 1 } : { x: q.x, n: 1 };
@@ -79,7 +80,7 @@ export class GolemHoles {
     if (!q.down) { if (this.whole[i] && !q.hit) out.push({ what: 'gives', i }); return; }
     if (!this.lit(i)) { this.count.tocks++; out.push({ what: 'tock' }, { what: 'gives', i }); return; }
     // (one knock at a time on each place, as at the first ring; and something soft in the way does not count)
-    const p = this.placeAt(q.x), late = p >= 0 && q.did < this.fist[p];
+    const p = on, late = p >= 0 && q.did < this.fist[p];
     if (p >= 0) this.fist[p] = q.at;
     if (q.hit || late) return;
     if (p < 0) { if (this.lying[i]) { this.lying[i] = false; out.push({ what: 'bits', i }); } return; }

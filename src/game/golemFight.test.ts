@@ -9,7 +9,7 @@ import { chairToy } from './direct/chairsToy.ts';
 import type { GolemPiece } from './pieces/golemPiece.ts';
 import { padClear } from './padControl.ts';
 import { GolemHoles, HOLES, type HoleLanded } from './golemHoles.ts';
-import { GolemSentence, SAID, type SaidHim } from './golemSentence.ts';
+import { freeStands, GolemSentence, SAID, STANDS, type SaidHim } from './golemSentence.ts';
 import { HANDS, HANDS2, HANDS3, holesPlay, ringPlay, saidPlay } from '../../tools/inspect/golemRing.ts';
 
 const R = RING_ROW, ROW = { side: -1 as const, high: 62, slab: { x0: 566, x1: 714 } }, AT = R.x0 + 34, DT = 1 / 30;
@@ -220,6 +220,43 @@ test('a finger that taps twice taps once: the second loses nothing of what was l
   const S = new GolemSentence(false); S.set = 2;
   const at: ReadonlyArray<readonly [number, number]> = [[30, 0], [220, 258], [410, 0]], lay = (o: number[]) => { for (const q of o) for (let k = 0; k < 2; k++) knocks(S, ...at[q]); return S.knocks.map((k) => k.q); }, all = [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]];
   for (const a of all) for (const b of all) { S.again(); assert.deepEqual(lay(a), a); assert.deepEqual(lay(b), b); }
+});
+test('a thousand clumsy lines, every order, wherever he wandered between: at least two places stay free, and on each of them the sentence is said whole', () => {
+  // (the room as a map: where he can be, and where he gets to from there)
+  const N: Record<string, [x: number, up: number, to: string]> = { a: [30, 0, 'b'], b: [80, 0, 'acA'], c: [140, 0, 'bdA'], d: [220, 24, 'ce'], e: [300, 0, 'dfB'], f: [360, 0, 'egB'], g: [410, 0, 'f'], A: [90, 86, 'bcC'], B: [350, 86, 'feD'], C: [130, 172, 'AbE'], D: [310, 172, 'BfF'], E: [160, 258, 'CHab'], H: [220, 258, 'EF'], F: [280, 258, 'DHgf'] }, home = ['a', 'H', 'g'];
+  let seed = 7, fewest = 99, short = 0;
+  const rnd = () => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296, orders = [[0, 1, 2], [2, 1, 0], [0, 2, 1], [2, 0, 1], [1, 0, 2], [1, 2, 0]];
+  for (let n = 0; n < 1000; n++) {
+    const S = new GolemSentence(false), order = orders[n % 6]; S.set = 2;
+    let at = home[order[0]], pos: [number, number] = [N[at][0], N[at][1]];
+    const walk = (to: string) => { const [x, up] = N[to], [a, b] = pos, k = Math.max(1, Math.ceil(Math.hypot(x - a, up - b) / 9)), dx = rnd() * 16 - 8; for (let i = 1; i <= k; i++) goes(S, a + (x + dx - a) * (i / k), b + (up - b) * (i / k)); pos = [x + dx, up]; at = to; };
+    for (const q of order) {
+      // (so many steps anywhere, and then he finds the way)
+      for (let i = Math.floor(rnd() * 22); i > 0; i--) { const to = N[at][2]; walk(to[Math.floor(rnd() * to.length)]); }
+      for (let i = 0; i < 4000 && at !== home[q]; i++) { const to = N[at][2]; walk(to[Math.floor(rnd() * to.length)]); }
+      assert.equal(at, home[q]); knocks(S, ...pos);
+    }
+    assert.deepEqual(S.knocks.map((k) => k.q), order);
+    const line = S.road.slice(0, S.knocks[2].i + 1), free = freeStands(line, S.knocks), what = `line ${n}, ${order}`;
+    fewest = Math.min(fewest, free.length); if (line.length < 200) short++;
+    assert.ok(free.length >= 2, `${what}: ${free.length} free`);
+    for (const [x, up] of free) { const T = Object.assign(new GolemSentence(false), { set: 2, knocks: S.knocks.map((k) => ({ ...k })), road: line.map((q) => [...q]) }); const e = waits(T, x, 6, up); assert.ok(e.includes('done') && !T.count.hearts && !T.count.walked, `${what}, at ${x} up ${up}: ${e}`); }
+  }
+  assert.equal(fewest >= 2, true);
+});
+test('he stood wrong: from then a place is lit where nothing comes; there it is said, and the light goes', () => {
+  const S = new GolemSentence(false); S.set = 2;
+  knocks(S, 30); for (let x = 30; x < 410; x += 8) goes(S, x); knocks(S, 410); for (let x = 410; x > 350; x -= 8) goes(S, x);
+  for (const [x, up] of [[354, 86], [310, 172], [280, 258]]) goes(S, x, up); knocks(S, 220, 258);
+  for (const [x, up] of [[330, 170], [360, 0], [220, 24]]) goes(S, x, up);
+  assert.equal(S.stand, null);
+  assert.ok(waits(S, 220, 4, 24).some((q) => q === 'walked' || q === 'hit'));
+  assert.ok(S.stand && STANDS.includes(S.stand));
+  const [x, up] = (S as { stand: readonly [number, number] }).stand; goes(S, x, up);
+  assert.ok(waits(S, x, 6, up).includes('done')); assert.equal(S.stand, null);
+});
+test('ring two: it counts where his fist is seen to land, not where Pokey stood', () => {
+  for (const [off, ok] of [[40, true], [-40, true], [52, false]] as const) { const H = hole(); H.whole[3] = false; H.open = true; const e = H.step(DT, [{ k: 'punch', x: H.mid(4) + off - 28, at2: H.mid(4) + off, hit: false, down: true, did: 8, at: 10 }], AWAY).map((q) => q.what); assert.equal(e.includes('place'), ok, `fist ${off} off: ${e}`); }
 });
 test('ring three, played: every hand that stands still gets there; who never does, or never knocks, loses nothing and stays', () => {
   for (const s of ['normal', 'easy'] as const) for (const name of Object.keys(HANDS3)) for (const seed of name === 'child' ? [1, 2, 12] : [1]) {

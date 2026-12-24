@@ -12,7 +12,9 @@ import { GolemFight, RUNE, type FightRow, type Landed } from '../golemFight.ts';
 import { GolemHoles, HOLES } from '../golemHoles.ts';
 import { GolemSentence, SAID } from '../golemSentence.ts';
 import type { PieceHost, PieceHurt, PieceKind, PieceLayer } from '../stagePiece.types.ts';
+import { canvasLost } from '../canvasLost.ts';
 import { drawSentryMan } from '../sentryArt.ts';
+import { sentryReady } from '../sentrySprite.ts';
 import type { Man } from '../sentryMan.ts';
 import type { Platform, Vine } from '../types.ts';
 import { COPY_HAND_PIECE, CopyHandPiece } from './copyHandPiece.ts';
@@ -100,7 +102,7 @@ export class GolemPiece extends CopyHandPiece {
     // (what he did down there comes down on the slab over it where the hand cannot get in: his print goes up to that slab for the last of its breath)
     const below = new Set(due.filter((q) => q.y > F0 + 60 || this.wasDown.has(q)));
     this.wasDown = below;
-    if (two && H) for (const q of due) if (below.has(q) && q.at - it.t < COPY.goes + dt) q.y = H.fromAbove(q.k, q.x) ? F0 : F0 + this.fight.row.under!.deep;
+    if (two && H) for (const q of due) if (below.has(q) && q.at - it.t < COPY.goes + dt) q.y = H.fromAbove(q.k, q.k === 'punch' ? q.x + q.f * COPY.fist : q.x) ? F0 : F0 + this.fight.row.under!.deep;
     super.step(dt, host);
     // (what has left the list has landed, in its order; he can be hit by one of them at the most)
     const landed: Landed[] = due.filter((q) => !it.todo.includes(q)).map((q) => ({ k: q.k, x: q.x, f: q.f, hit: false, did: q.t, at: it.t }));
@@ -121,7 +123,7 @@ export class GolemPiece extends CopyHandPiece {
     if (this.fight.awake) host.show();
     this.view(host);
     heartRow.keepAway(!this.fight.hearts && !this.fight.down);
-    if (H) this.stepUnder(dt, host, H, two ? due.filter((q) => !it.todo.includes(q)).map((q, k) => ({ k: q.k, x: q.x, hit: landed[k].hit, down: below.has(q), did: q.t, at: it.t })) : []);
+    if (H) this.stepUnder(dt, host, H, two ? due.filter((q) => !it.todo.includes(q)).map((q, k) => ({ k: q.k, x: q.x, at2: q.k === 'punch' ? q.x + q.f * COPY.fist : q.x, hit: landed[k].hit, down: below.has(q), did: q.t, at: it.t })) : []);
     const f = this.fight, F = this.room.floor;
     for (const e of f.step(dt, landed, { x: p.x, feet: F - p.y, safe: p.invincibleTimer > 0 || (it.rolled > 0 && !landed.some((q) => q.hit)) })) {
       this.told.push({ t: it.t, what: e.what === 'hurt' ? `${e.free ? 'rolled over' : 'A HEART'} by the ${e.by}` : e.what });
@@ -317,7 +319,8 @@ export class GolemPiece extends CopyHandPiece {
       const E = RUNE.end;
       this.since += dt;
       const s = this.since, at = (w: number) => s >= w && s - dt < w;
-      if (s > E.waits && s < E.waits + E.scratches) scratch(); else if (s < E.offers) to(this.middle + 120, F, 'walk', 0); else this.stepOffers(dt, host);
+      if (s > E.waits && s < E.waits + E.scratches) scratch(); else if (s < E.offers) to(this.middle + (this.chest(host).x > this.middle + 40 ? -120 : 120), F, 'walk', 0); // (never before the hollow)
+      else this.stepOffers(dt, host);
       if (at(E.breaks)) { const c = this.chest(host); sound.playCrumble(); sound.playRock(); host.shake(0.8); for (const k of [-1, 0, 1]) this.puff(c.x + k * 22, c.y, 7); this.told.push({ t: it.t, what: 'the rune comes off' }); }
       if (at(E.says)) this.told.push({ t: it.t, what: 'he says it' });
       return;
@@ -332,7 +335,7 @@ export class GolemPiece extends CopyHandPiece {
       else if (e.what === 'done') { this.ring(); host.hush?.(); f.part = 'end'; this.since = 0; this.strokes = 0; host.shake(1); for (const [x, up] of SAID.places) this.puff(R.x0 + x, F - up, 14); }
     }
     if (f.part !== 'three') return;
-    if (S.mode === 'says') { to(R.x0 + S.hand.x, F - S.hand.up, S.hand.knock > 0 ? 'punch' : 'walk', S.hand.knock); hand.f = S.hand.f; }
+    if (S.mode === 'says') { const px = S.at2; to(R.x0 + (px ?? S.hand.x), F - S.hand.up, S.hand.knock > 0 ? 'punch' : 'walk', S.hand.knock); hand.f = S.hand.f; }
     else if (S.itch > 0) scratch();
     else to(this.middle - aside + 176 * big, F - lift - 316 * big, 'scratch', 1); // (behind his ear)
   }
@@ -445,6 +448,12 @@ export class GolemPiece extends CopyHandPiece {
         if (i >= 0) { ctx.fillStyle = S.lit[q] ? '#fff6dc' : '#ffd98a'; ctx.beginPath(); ctx.arc(x, y, 19, 0, 7); ctx.fill(); ctx.strokeStyle = C.dark; ctx.lineWidth = 2; ctx.stroke(); ctx.fillStyle = C.dark; ctx.font = "700 21px 'Outfit', sans-serif"; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(String(i + 1), x, y + 1); return; }
         ctx.strokeStyle = asks ? C.lit : '#3f4753'; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(x, y, 19, 0.7, 5.6); ctx.stroke(); ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(x, y, 7, 0, 7); ctx.stroke();
       });
+      // (HE STOOD WRONG: here is a place where nothing comes. A soft light on it, from above, and no word)
+      if (S.stand) {
+        const [x, y] = at(...S.stand), beat = 0.5 + 0.5 * Math.sin(this.pulse * 2.4);
+        ctx.fillStyle = '#ffe9b8'; ctx.globalAlpha = 0.2 + 0.07 * beat; ctx.beginPath(); ctx.moveTo(x - 14, y - 118); ctx.lineTo(x + 14, y - 118); ctx.lineTo(x + 40, y); ctx.lineTo(x - 40, y); ctx.fill();
+        ctx.globalAlpha = 0.45 + 0.3 * beat; ctx.beginPath(); ctx.ellipse(x, y + 1, 40, 8, 0, 0, 7); ctx.fill(); ctx.globalAlpha = 1;
+      }
       if (S.bad) { const [x, y] = at(S.bad.x, S.bad.up); ctx.globalAlpha = 0.6 + 0.4 * Math.sin(this.pulse * 8); ctx.strokeStyle = '#ff6b4a'; ctx.lineWidth = 5; ctx.beginPath(); ctx.ellipse(x, y + 4, 34, 10, 0, 0, 7); ctx.stroke(); ctx.globalAlpha = 1; }
     }
     ctx.restore();
@@ -501,7 +510,22 @@ export class GolemPiece extends CopyHandPiece {
   private drawMen(ctx: CanvasRenderingContext2D, host: PieceHost) {
     // (on the shoulder that has no face behind it: sideways and over the buttons he sits to the left, and that is the right one)
     const { k, lift } = this.sized(host), H = this.it.hand, F = this.room.floor, s = k > 1.05 ? -1 : 1, y = F - 158 * k - lift * 0.6 - 52 + ((H.x < this.middle ? -1 : 1) === s ? (H.y - H.up - F) * 0.2 : 0);
-    this.men.forEach((m, i) => { m.x = this.middle + s * (206 - i * 20); m.y = y + [3, -2, 0][i]; m.face = (m.turned ? s : -s) as 1 | -1; ctx.save(); drawSentryMan(ctx, m, this.pulse + i * 1.3); ctx.restore(); });
+    this.men.forEach((m, i) => { m.x = this.middle + s * (206 - i * 20); m.y = y + [3, -2, 0][i]; m.face = (m.turned ? s : -s) as 1 | -1; this.drawMan(ctx, m); });
+  }
+  /** (each of them is made once, small, for each height of his moss: straight off his great sheet the three cost more than all the rest of the frame, 50 ms of 85 on a slowed machine, 12-23) */
+  private static readonly baked = new Map<string, HTMLCanvasElement>();
+  private drawMan(ctx: CanvasRenderingContext2D, m: Man) {
+    const W = 120, H = 130, foot = 112, z = 2.5, up = Math.round(m.moss * 5), key = `${m.row.flower ? 1 : 0}:${up}`;
+    let pic = GolemPiece.baked.get(key);
+    if (!pic || canvasLost(pic, 'sentry')) {
+      if (!sentryReady() || typeof document === 'undefined') { drawSentryMan(ctx, m, 1); return; }
+      pic = document.createElement('canvas'); pic.width = W * z; pic.height = H * z;
+      const g = pic.getContext('2d'); if (!g) return;
+      g.scale(z, z); drawSentryMan(g, { ...m, x: W / 2, y: foot, face: 1, moss: up / 5, down: 0 }, 1);
+      GolemPiece.baked.set(key, pic);
+    }
+    ctx.save(); ctx.translate(m.x, m.y); ctx.scale(m.face, 1); if (m.down > 0.02) ctx.rotate(0.07 * m.down);
+    ctx.drawImage(pic, -W / 2, -foot, W, H); ctx.restore();
   }
   /** the rune on his chest, three rings of dead stone; a little warmer with every crack, and at the end it glows */
   private drawChest(ctx: CanvasRenderingContext2D, host: PieceHost) {
