@@ -95,6 +95,17 @@ There is no expert for Easy. The quickest hand's middle of 2:02 is the lead's ye
 A child pays LESS than when the lead passed it (0.7 a run, was 2.1): the dip teaches the leaving, and a face that is awake holds him at once. Wider hops do not bring it back: the level's own checks refuse two of three tried, and the
 third lifted the clumsiest on in 4 runs of 14 while the child paid 0.9.
 
+**Two landings (12-24, the lead: "about 8 s more for a quick player on Normal ... one more thing to judge in the crossing itself").** The bank between the crocodile's row and the panther's in the second crossing is ground only on the right
+(x 5 to 8), the one above it only on the left (x 0 to 3): from one to the other he walks two squares beside the panther's feet (stills/two-landings-*). Easy keeps its whole lower bank.
+| ENG-BOTS2's 24 seeds, expert, Normal | quickest | middle | under two minutes |
+|---|---|---|---|
+| before | 112 | 118 | 14 of 24 |
+| now | 130 | 143 | 0 of 24 |
+
+A child on the whole level, 40 runs before and 40 now, the same seeds: 39 at the door both times, middle 3:30 and now 3:45, put out of a carving 17 times and now 13, 1.25 hearts a run both times (over these 40; the 12 seeds counted above give 0.7).
+Thrown out on the way here: one more row of feet (a child put out four times as often); an
+upper landing one square wider (two of 24 still under two minutes).
+
 **READ-1's six (12-23), all in**
 1. An awake face carries him from that frame (ENG-W6LIGHTS b15d0bc22). 2. No double jump past his stair: the gate, a thick wall with its way in at the foot; 2 of 768 leaps touch none of the five. 3. Thrown out of a carving, one breath of
 standing still opens it again. 4. His own chair is the plug of a shaft: all ten look at him, one breath, and it goes down with him to the door (360 hops off the tenth: 162 in the room by his chair, 198 back on the tenth, 0 without it).
