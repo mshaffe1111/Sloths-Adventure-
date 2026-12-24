@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { chairToy } from './direct/chairsToy.ts';
 import { LEVEL_76, level76Layout, MARKS_76, SAYS_76 } from './direct/level76.ts';
-import { BAY, DUG_MOMENTS, FALLS, topOf, type DugHall } from './dugHall.ts';
+import { BAY, DUG_MOMENTS, FALLS, leftOf, topOf, type DugHall } from './dugHall.ts';
 import { hallCosts } from './direct/hallCosts.ts';
 import { pictureHand } from '../../tools/difficulty/pictureHand.ts';
 import type { RealPlay } from './realPlay.ts';
@@ -197,16 +197,17 @@ test('flags: one before each hall and one where it ends; outside the halls never
   }
 });
 
-test('nothing in a dug hall costs anything, whatever the thumb does: a minute of wild thumbs in each of the three of 7-6, dug by three hands, both settings (direct/hallCosts.ts). So a hall may lie between two flags (levels.test.ts)', () => {
+test('nothing in a dug hall costs anything, whatever the thumb does: ten seconds of wild thumbs from every floor in each of the three of 7-6, dug by three hands, both settings (direct/hallCosts.ts). So a hall may lie between two flags (levels.test.ts)', () => {
   for (const s of BOTH) for (const k of [0, 1, 2]) for (const q of [{ who: 'sure', way: 'short', seed: 1 }, { who: 'ordinary', way: 'greedy', seed: 2 }, { who: 'child', way: 'greedy', seed: 3 }] as const)
-    assert.deepEqual(hallCosts(chairToy(LEVEL_76, level76Layout, s), k, { ...q, wild: 60 }), [], s);
+    assert.deepEqual(hallCosts(chairToy(LEVEL_76, level76Layout, s), k, { ...q, wild: 10 }), [], s);
 });
 
 test('planted: something in the hall that hurts, its foot gone, or something that puts him back, each is RED in its own words', () => {
-  const play = { who: 'ordinary', way: 'short', seed: 1, wild: 20 } as const, hurt = (r: RealPlay) => (r.e as unknown as { damagePlayer(n: number): void }).damagePlayer(1);
+  const play = { who: 'ordinary', way: 'short', seed: 1, wild: 3 } as const, hurt = (r: RealPlay) => (r.e as unknown as { damagePlayer(n: number): void }).damagePlayer(1);
   const red = (spoil: Parameters<typeof hallCosts>[3]) => hallCosts(chairToy(LEVEL_76, level76Layout, 'normal'), 1, play, spoil).join('; ');
-  // (one square of it hurts: the second row down, wherever he is in it)
+  // (from the second row down it hurts; and one single square of its lowest row)
   assert.match(red((r, H) => { if (H.mode === 'open' && r.p.y > topOf(H.hall, 2)) hurt(r); }), /hall 2, dug by ordinary \(short\): he lost a heart at/);
   assert.match(red((r, H) => { const foot = topOf(H.hall, H.hall.rows.length); if (H.mode === 'open') for (const p of r.platforms) if (Math.abs(p.y - foot) < 1 && p.x < H.hall.x0 + 100 && p.x + p.width > H.hall.x0 + 100) p.y += 4000; if (H.mode === 'open' && r.p.y > topOf(H.hall, 2)) r.p.y = Math.max(r.p.y, foot + 6); }), /fell under its foot/);
+  assert.match(red((r, H) => { const rows = H.hall.rows, y = rows.length - 1 - [...rows].reverse().findIndex((q) => q.includes('.')), x = rows[y].indexOf('.'); if (H.mode === 'open' && Math.abs(r.p.x - leftOf(H.hall, x) - BAY.w / 2) < 60 && Math.abs(r.p.y - topOf(H.hall, y + 1)) < 40) hurt(r); }), /he lost a heart at/);
   let done = false; assert.match(red((r, H) => { if (!done && H.mode === 'open' && r.p.y > topOf(H.hall, 2)) { done = true; r.stand(H.hall.x0 + 100, H.hall.y); } }), /put back \d+ px/);
 });

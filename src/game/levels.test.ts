@@ -301,7 +301,7 @@ test('a stretch longer than 2300 px is spared only while nothing on it can put h
   assert.deepEqual(flagGaps(st(4000, 7001), [{ x0: 4000, x1: 7000 }]), ['flag gap 3001']);
 });
 
-test('a hall he digs is left out of the flag gaps only while nothing in it can cost him anything: every such hall of every stage, dug by two hands on both settings, and then wild thumbs in it (direct/hallCosts.ts; planted red in directLevel76.test.ts)', async () => {
+test('a hall he digs is left out of the flag gaps only while nothing in it can cost him anything: every such hall of every stage, dug by two hands on both settings, and then wild thumbs from every floor in it (direct/hallCosts.ts; planted red in directLevel76.test.ts)', async () => {
   const own = levels.filter((l) => l.objectiveType !== 'boss_lair').map((l) => ({ id: l.id, n: hallsIn(generateStage(l)).length })).filter((q) => q.n);
   const { HALL_PLAYS, hallCosts } = await import('./direct/hallCosts.ts'), { RealPlay: Play } = await import('./realPlay.ts'), { setDifficulty } = await import('./difficulty.ts');
   try {
