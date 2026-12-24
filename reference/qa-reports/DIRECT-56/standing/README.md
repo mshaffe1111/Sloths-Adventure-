@@ -17,3 +17,12 @@ READ-1's three drawing faults of World 6 (8:33 PM), each cured in its painter. C
 | 6-7 x 2,740: thin pale posts stood before the dark trunks and ended there in a straight cut | The boards' posts were drawn after the trunks; and every such post ended on a sawn edge on the turf | They are drawn before the trunks; their feet end behind blades of grass |
 
 Only 6-2 (two boards) and 6-7 (30 posts, 14 under the channels) have these. Painters' tests 127 of 127, draw check on 6-2 and 6-7 PASS. Picture: posts-and-boards-before-and-after.jpg (left before, right after).
+
+**Frame time of 6-7 on 8751697849dc1119e010eef0314df4747638c0f5,** ENG-W6MUD's roadwalk, start to door as the middle bot plays it (seed 2, 4,128 frames, every wheel turned, never put back), beside 4-3 on the same build; the bar is 1.2:
+
+| | middle frame, 6-7 / 4-3 | slowest twentieth | worst single frame |
+|---|---|---|---|
+| upright | 22.0 / 23.5 ms = 0.94 | 0.87 | 94 ms, x 2,569 |
+| sideways | 29.0 / 28.7 ms = 1.01 | 0.94 | 98 ms, x 3,906 (the start); 93 ms, x 3,122 |
+
+ENG-W6MUD read 0.93 and 0.96 on bde669307, before these cures: one walk each on two machines, so the difference proves nothing either way. A first walk here was refused by the tool: it was recorded from a play that falls once.
