@@ -22,6 +22,7 @@ import { FLUME_SHEETS } from './w7SlideAtlas.ts';
 import { drawFlowerSprite, FLOWER_SIZE } from './flowerSprites.ts';
 import { AMBIENT, CAVE_ROOF, CAVE_X, GLOWS, HANGS, LIGHT_RGB, POKEY_MIN, RAIL_H, RAIL_X, buildScene, type LightKind, type Prop, type Scene } from './w7SlideScene.ts';
 import { FONT_UI } from './fonts.ts';
+import { isLean } from './lean.ts';
 import { drawFx, fxFrame } from './bossFx.ts';
 
 const U = (n: string) => new URL(`../assets/w7slide/${n}`, import.meta.url).href;
@@ -129,6 +130,80 @@ function pick2(levels: HTMLCanvasElement[], shrink: number): { c: HTMLCanvasElem
   const lg = Math.max(0, Math.log2(Math.max(1, shrink)));
   const L = Math.min(levels.length - 1, Math.floor(lg)), L2 = Math.min(levels.length - 1, L + 1);
   return { c: levels[L], k: levels[L].width / levels[0].width, c2: levels[L2], k2: levels[L2].width / levels[0].width, t: L2 > L ? lg - L : 0 };
+}
+
+type Layer = readonly [c: HTMLCanvasElement, k: number, a: number];
+/** (lean) the sizes between two halving sizes, made once: this many steps from one to the next. Not from the full size, whose steps would be 24 MB */
+const STEPS = 4;
+const mixes = new Map<string, HTMLCanvasElement[]>();
+function mixOf(key: string, levels: HTMLCanvasElement[], L: number, n: number): HTMLCanvasElement {
+  const id = `${key}:${L}`, row = mixes.get(id) ?? mixes.set(id, []).get(id)!, a = levels[L], b = levels[L + 1];
+  if (row[n]) return row[n];
+  const c = canvas(a.width, a.height)!, g = c.getContext('2d')!;
+  g.imageSmoothingQuality = 'low';
+  g.drawImage(a, 0, 0);
+  g.globalAlpha = n / STEPS;
+  g.drawImage(b, 0, 0, a.width, a.height);
+  row[n] = c;
+  if (typeof createImageBitmap !== 'undefined') createImageBitmap(c).then((bm) => { (row as unknown as ImageBitmap[])[n] = bm; }, () => {});
+  return c;
+}
+/**
+ * (lean) one strip's picture or pictures: pick2 lays two over each other wherever its size falls between two halving sizes, so nearly every strip of the walls and the roof was drawn
+ * twice. From the half size down the two are laid over each other beforehand, in steps of a quarter; at the full size there are still two, but only half of the way
+ */
+function layers(key: string, levels: HTMLCanvasElement[], shrink: number, a0: number): Layer[] {
+  const m = pick2(levels, shrink), L = levels.indexOf(m.c);
+  if (L > 0 && L + 1 < levels.length) {
+    const n = Math.round(m.t * STEPS);
+    return [n === 0 ? [m.c, m.k, a0] : n === STEPS ? [m.c2, m.k2, a0] : [mixOf(key, levels, L, n), m.k, a0]];
+  }
+  const t = Math.max(0, Math.min(1, (m.t - 0.25) * 2));
+  return t >= 1 ? [[m.c2, m.k2, a0]] : [[m.c, m.k, a0], [m.c2, m.k2, a0 * t]];
+}
+/** (lean) the rock or the roof as dark as it stands in the cave, in halving sizes: that dark was a fill over the whole of it each frame, in the very colour that lies behind it */
+function darkOf(key: string, src: HTMLImageElement, a: number): HTMLCanvasElement[] {
+  const id = `${key}-dark`, had = mipCache.get(id);
+  if (had) return had;
+  const c = canvas(src.width, src.height)!, g = c.getContext('2d')!;
+  g.drawImage(src, 0, 0);
+  g.globalAlpha = a;
+  g.fillStyle = '#05080b';
+  g.fillRect(0, 0, c.width, c.height);
+  return mipOf(id, c, 0, 0, c.width, c.height);
+}
+let halfMap: HTMLCanvasElement | null = null;
+/** (lean) a soft picture brought to half the screen's px, to be laid doubled and unsmoothed (DIRECT-69's way with World 6's dark, zoneArt.ts halfStretch) */
+function toHalf(pic: HTMLCanvasElement, w: number, h: number): HTMLCanvasElement | null {
+  if (!halfMap) halfMap = canvas(w, h);
+  if (!halfMap) return null;
+  if (halfMap.width !== w || halfMap.height !== h) { halfMap.width = w; halfMap.height = h; }
+  const g = halfMap.getContext('2d')!;
+  g.globalCompositeOperation = 'copy';
+  g.imageSmoothingQuality = 'low';
+  g.drawImage(pic, 0, 0, w, h);
+  return halfMap;
+}
+let edge: { key: string; c: HTMLCanvasElement } | null = null;
+/** the dark round the edges, for a screen W x H */
+function edgeShade(g: CanvasRenderingContext2D, W: number, H: number, cx: number, hy: number) {
+  const vg = g.createRadialGradient(cx, hy + H * 0.12, Math.min(W, H) * 0.3, cx, hy + H * 0.12, Math.max(W, H) * 0.8);
+  vg.addColorStop(0, 'rgba(0, 0, 0, 0)');
+  vg.addColorStop(1, 'rgba(0, 0, 0, 0.45)');
+  g.fillStyle = vg;
+  g.fillRect(0, 0, W, H);
+}
+/** (lean) the same, made once at half the screen's px */
+function edgePic(W: number, H: number, w: number, h: number, cx: number, hy: number): HTMLCanvasElement | null {
+  const key = `${W}x${H}:${w}x${h}`;
+  if (edge?.key === key) return edge.c;
+  const c = canvas(w, h);
+  if (!c) return null;
+  const g = c.getContext('2d')!;
+  g.scale(w / W, h / H);
+  edgeShade(g, W, H, cx, hy);
+  edge = { key, c };
+  return c;
 }
 
 export function warmSlide() {
@@ -336,7 +411,7 @@ export function prewarmSlide(sim: SlideSim, W: number, H: number, dpr: number, i
 }
 
 export function drawSlide(ctx: CanvasRenderingContext2D, sim: SlideSim, W: number, H: number, dpr: number, say: { text: string; t: number } | null) {
-  const c = sim.c;
+  const c = sim.c, lean = isLean();
   const sc = sceneOf(sim);
   const v = view(sim, W, H);
   ctx.save();
@@ -373,7 +448,7 @@ export function drawSlide(ctx: CanvasRenderingContext2D, sim: SlideSim, W: numbe
   // line, so the edge is smooth without a clip, which made the browser stall every few frames.)
   const rock = img('rock'), roof = img('roof');
   if (rock) {
-    const mip = mipOf('rock', rock, 0, 0, rock.width, rock.height);
+    const mip = lean ? darkOf('rock', rock, 0.3) : mipOf('rock', rock, 0, 0, rock.width, rock.height);
     for (const side of [-1, 1]) {
       const X = side * CAVE_X;
       const xFar = P(v, X, CAVE_ROOF, farZ)![0];
@@ -387,14 +462,14 @@ export function drawSlide(ctx: CanvasRenderingContext2D, sim: SlideSim, W: numbe
         const z = v.camZ + dz;
         const top = v.hy + (v.camY - CAVE_ROOF) * s, bot = v.hy + (v.camY - ROCK_LOW) * s;
         const du = (Math.abs(dz2 - dz) / ROCK_PANEL) * rock.width;
-        const m = pick2(mip, Math.max(du / (st * dpr), rock.height / ((bot - top) * dpr)));
+        const shrink = Math.max(du / (st * dpr), rock.height / ((bot - top) * dpr)), m = pick2(mip, shrink);
         // (the picture's left and right edges don't match, so it repeats mirrored back and forth: a plain repeat showed a straight seam
         // down the wall at every panel)
         const p2 = (((z / ROCK_PANEL) % 2) + 2) % 2, ph = p2 > 1 ? 2 - p2 : p2;
         // (solid strips: half-see-through ones overlapping would show as fine lines; the rock is darkened in one pass below. The next
         // smaller level is laid over at its share, so the change of level is a blend, not an edge.)
         const a0 = fadeIn(dz);
-        for (const [lc, lk, la] of [[m.c, m.k, a0], [m.c2, m.k2, a0 * m.t]] as const) {
+        for (const [lc, lk, la] of lean ? layers('rock', mip, shrink, a0) : [[m.c, m.k, a0], [m.c2, m.k2, a0 * m.t]] as const) {
           if (la < 0.02) continue;
           let u = ph * lc.width;
           if (side > 0) u = lc.width - 1 - u;
@@ -406,25 +481,27 @@ export function drawSlide(ctx: CanvasRenderingContext2D, sim: SlideSim, W: numbe
         }
       }
       // the rock darker than its picture (it is far back in the cave): one fill over the wall's shape
+      if (!lean) {
       ctx.globalAlpha = 0.3;
       ctx.fillStyle = '#05080b';
       quadFill(ctx, [P(v, X, CAVE_ROOF + 0.05, v.camZ + 0.5)!, P(v, X, CAVE_ROOF + 0.05, farZ)!, P(v, X, ROCK_LOW, farZ)!, P(v, X, ROCK_LOW, v.camZ + 0.5)!]);
+      }
       ctx.globalAlpha = 1;
     }
   }
   if (roof) {
-    const mip = mipOf('roof', roof, 0, 0, roof.width, roof.height);
+    const mip = lean ? darkOf('roof', roof, 0.2) : mipOf('roof', roof, 0, 0, roof.width, roof.height);
     const up = CAVE_ROOF - v.camY;
     const yFar = v.hy - (up * v.f) / (farZ - v.camZ);
     for (let y = 0; y < yFar; ) {
       const st = Math.max(0.75, stepWide((yFar - y) / v.hy) * 0.6);
       const dz = (up * v.f) / (v.hy - y), dz2 = (up * v.f) / Math.max(0.01, v.hy - y - st);
       const z = v.camZ + dz, s = v.f / dz;
-      const m = pick2(mip, Math.max(((dz2 - dz) / ROOF_TILE) * roof.height / (st * dpr), roof.width / (2 * CAVE_X * s * dpr)));
+      const shrink = Math.max(((dz2 - dz) / ROOF_TILE) * roof.height / (st * dpr), roof.width / (2 * CAVE_X * s * dpr)), m = pick2(mip, shrink);
       // (mirrored back and forth too, so the tiles meet on matching edges)
       const p2 = (((z / ROOF_TILE) % 2) + 2) % 2, ph = p2 > 1 ? 2 - p2 : p2;
       const a0 = fadeIn(dz);
-      for (const [lc, la] of [[m.c, a0], [m.c2, a0 * m.t]] as const) {
+      for (const [lc, , la] of lean ? layers('roof', mip, shrink, a0) : [[m.c, m.k, a0], [m.c2, m.k2, a0 * m.t]] as const) {
         if (la < 0.02) continue;
         const tv = ph * lc.height;
         const th = Math.min(lc.height, Math.max(1, ((dz2 - dz) / ROOF_TILE) * lc.height));
@@ -433,9 +510,11 @@ export function drawSlide(ctx: CanvasRenderingContext2D, sim: SlideSim, W: numbe
       }
       y += st;
     }
+    if (!lean) {
     ctx.globalAlpha = 0.2;
     ctx.fillStyle = '#05080b';
     quadFill(ctx, [P(v, -CAVE_X, CAVE_ROOF, v.camZ + 0.5)!, P(v, CAVE_X, CAVE_ROOF, v.camZ + 0.5)!, P(v, CAVE_X, CAVE_ROOF, farZ)!, P(v, -CAVE_X, CAVE_ROOF, farZ)!]);
+    }
     ctx.globalAlpha = 1;
   }
   ctx.globalAlpha = 1;
@@ -535,7 +614,12 @@ export function drawSlide(ctx: CanvasRenderingContext2D, sim: SlideSim, W: numbe
     }
     g.globalAlpha = 1;
     ctx.globalCompositeOperation = 'multiply';
-    ctx.drawImage(lmap, 0, 0, W, H);
+    const half = lean ? toHalf(lmap, Math.ceil((W * dpr) / 2), Math.ceil((H * dpr) / 2)) : null;
+    if (half) {
+      ctx.imageSmoothingEnabled = false;
+      ctx.drawImage(half, 0, 0, (half.width * 2) / dpr, (half.height * 2) / dpr);
+      ctx.imageSmoothingEnabled = true;
+    } else ctx.drawImage(lmap, 0, 0, W, H);
     ctx.globalCompositeOperation = 'source-over';
   }
 
@@ -569,11 +653,12 @@ export function drawSlide(ctx: CanvasRenderingContext2D, sim: SlideSim, W: numbe
   drawDust(ctx, v, sim);
   drawPokey(ctx, v, sim, sc, ex);
 
-  const vg = ctx.createRadialGradient(v.cx, v.hy + H * 0.12, Math.min(W, H) * 0.3, v.cx, v.hy + H * 0.12, Math.max(W, H) * 0.8);
-  vg.addColorStop(0, 'rgba(0, 0, 0, 0)');
-  vg.addColorStop(1, 'rgba(0, 0, 0, 0.45)');
-  ctx.fillStyle = vg;
-  ctx.fillRect(0, 0, W, H);
+  const w2 = Math.ceil((W * dpr) / 2), h2 = Math.ceil((H * dpr) / 2), shade = lean ? edgePic(W, H, w2, h2, v.cx, v.hy) : null;
+  if (shade) {
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(shade, 0, 0, (w2 * 2) / dpr, (h2 * 2) / dpr);
+    ctx.imageSmoothingEnabled = true;
+  } else edgeShade(ctx, W, H, v.cx, v.hy);
   // his line, in a bubble on the flume just in front of the camera, below him: over his head it would cover the flume ahead, where the
   // next obstacle comes up out of the dark (polish bar: words never cover the hazard); its tail points up at him
   if (say && say.t > 0) {
