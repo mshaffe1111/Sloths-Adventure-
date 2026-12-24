@@ -1141,7 +1141,7 @@ function drawSetPiece(ctx: CanvasRenderingContext2D, world: number, mood: StoryS
       }
       break;
     }
-    // (World 7 has none: its painting's own ruins are the picture. Until 12-24 a temple gate of flat gray blocks stood before them, SCOUT-W6)
+    // (World 7 has none: its painting's own ruins are the picture. No last case for whoever has none: World 7 fell into World 1's sun shafts for an afternoon, 12-24)
     case 8: {
       // huge moon
       const mx = w * 0.78;
@@ -1354,7 +1354,7 @@ function drawSetPiece(ctx: CanvasRenderingContext2D, world: number, mood: StoryS
       });
       break;
     }
-    default: {
+    case 1: {
       // Emerald Canopy: warm sun shafts (from the top of the view, upright too)
       ctx.translate(0, -top);
       h += top;
