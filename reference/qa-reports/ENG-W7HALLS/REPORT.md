@@ -7,7 +7,7 @@
 | goes for the petals, upright | 2:02 | 39.9 s = 33 in 100 | 2.3 s |
 | goes for the petals, sideways | 2:11 | 48.7 s = 37 in 100 | 4.3 s |
 | wants no petal, upright | 2:04 | 76.9 s = 62 in 100 | 7.2 s |
-| wants no petal, sideways | (card not kept; whole at 124.4 s) | 85.5 s | 7.2 s |
+| wants no petal, sideways | (no card: I edited a file the dev server was serving and the page reloaded just after the giant was whole, at 124.4 s) | 85.5 s | 7.2 s |
 
 "Thumb off": he stands and no key is down, till the giant is whole; the hundredths are of the time on the card. No heart lost, no page error. **These are keys, not touches:** the toy page I play by touch can't be built on this base since main moved at 9:55 PM (the builder refuses a tree without main's last release, rightly).
 
