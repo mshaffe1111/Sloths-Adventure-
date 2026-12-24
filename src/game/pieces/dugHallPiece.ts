@@ -557,7 +557,7 @@ export class DugHallPiece implements StagePiece {
     const h = this.hall, d = h.falls?.door;
     if (!d || h.out === undefined || this.drops.some((q) => q.c >= d.c && q.at > this.now)) return;
     const x = leftOf(h, d.c + 1), y = topOf(h, d.r), n = leftOf(h, dugCols(h));
-    if (P.HALL.load()) { P.over(ctx, 'dawn', x, y, n - x, BAY.h); P.HALL.put(ctx, 'lintel', x, y - 2); return; } // [ENG-W6MUD]
+    if (P.HALL.load()) { P.dawn(ctx, x, y, n - x, BAY.h); P.HALL.put(ctx, 'lintel', x, y - 2); return; } // [ENG-W6MUD]
     if (n > x) { ctx.fillStyle = GRAY.door; ctx.fillRect(x, y, n - x, BAY.h); }
     ctx.fillStyle = GRAY.line; ctx.fillRect(x - 30, y, 60, 18); ctx.fillRect(x - 20, y + 18, 40, 8); // (its lintel alone: a post stood in it like a gate that is shut)
   }
