@@ -74,9 +74,13 @@ export function stonePaws(g: G, animal: number, x: number, y: number, z: number,
 export function stoneTrunk(g: G, animal: number, x: number, y: number, a: number, b: number): boolean { if (!loadFriends()) return false; g.save(); g.translate(x, y); g.scale(a / 27, b / 22); put(g, `trunk_${NAMES[animal % 10]}`); g.restore(); return true; }
 export function stoneLimb(g: G, animal: number, w: number, way: readonly number[]): boolean {
   if (!loadFriends()) return false;
-  // (a long way of many small steps, the cat pouring itself off its chair, is a few long stones)
   let p = way;
-  if (way.length > 6) { const q = [way[0], way[1]]; for (let i = 2; i < way.length; i += 2) if (i === way.length - 2 || Math.hypot(way[i] - q[q.length - 2], way[i + 1] - q[q.length - 1]) > w * 1.3) q.push(way[i], way[i + 1]); p = q; }
+  if (way.length > 6) {
+    // (the cat pouring itself off its chair: one long body, one tail)
+    p = [way[0], way[1], way[way.length - 2], way[way.length - 1]];
+    const dx = p[2] - p[0], dy = p[3] - p[1], l = Math.hypot(dx, dy);
+    if (w > 20) { if (l > 4) { g.save(); g.translate(p[0], p[1]); g.rotate(Math.atan2(-dx, dy)); g.scale(Math.min(1.1, Math.max(0.8, Math.sqrt(60 / Math.max(l, 30)))), Math.max(0.3, l / 78)); put(g, 'catLong'); g.restore(); } return true; }
+  }
   // (the furthest first: each joint lies over the next)
   for (let i = p.length - 4; i >= 0; i -= 2) { const dx = p[i + 2] - p[i], dy = p[i + 3] - p[i + 1], l = Math.hypot(dx, dy); if (l < 0.5) continue; g.save(); g.translate(p[i], p[i + 1]); g.rotate(Math.atan2(-dx, dy)); g.scale(w / 14, Math.max(0.5, l / 26)); put(g, `limb_${NAMES[animal % 10]}`); g.restore(); }
   return true;

@@ -6,7 +6,7 @@ Made by `../w7-paint/friends.py` (no painter, nothing spent). Pictures: `../w7-p
 
 ## 7-3: how it goes in
 1. `chairs.webp`, `chairs.json` to `src/assets/w7/`; `friendStone.ts` to `src/game/`.
-2. `patch -p1 < chairs.patch` (against t-direct-61, 97b4b4557 or later while these four files are the same). It touches only art files: `animalArt.ts`, `chairArt.ts`, `chairLeaves.ts`, `pictures/crossArt.ts`. No call changes; the parrot becomes the toucan.
+2. `patch -p1 < chairs.patch` (against t-direct-61, 278454861). It touches only art files: `animalArt.ts`, `chairArt.ts`, `chairLeaves.ts`, `pictures/crossArt.ts`. No call changes.
 Till the picture is in, the gray ones are drawn, so the tests see what they always saw.
 
 **One door for every animal:** `drawAnimal(..., ink, look)`. `ink.how` says which stone: `awake` (AWAKE), `wall` (ASLEEP), `flat` (the carving). Head, eyes and pupils are separate, so a new pose (peeking over its seat, all ten looking up at him) needs no new picture: call `drawAnimal` with AWAKE, turn the canvas, open the eyes. The crocodile and the toucan are seen from the side and look right: turn them with `scale(-1, 1)`.

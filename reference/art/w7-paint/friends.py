@@ -130,6 +130,11 @@ for n in HEAD:
     @part('knob_' + n, -23, -23, 46, 46)
     def _(o, n=n): p = Pen(o, 1., seed=717); p.st(ov(0, 0, 20, 20), FUR[n], t=.98, tall=9, wide=13); wear(p, [(-8, -12, 7)])
     e = EYES[n][0][2]; part('eye_' + n, -12, -12, 24, 24)(lambda o, e=e: eyeball(o, 0, 0, e, e, 1.7))
+@part('catLong', -22, -20, 44, 118)  # (the cat, long, as it pours itself off its chair: hung from its shoulders (0, 0), 78 down to its rump, 30 thick)
+def _(o):
+    p = Pen(o, 1., seed=721); p.st('M0 -14 C9 -14 14 -8 14.6 2 C15.4 26 13.4 48 15.6 72 C16 86 9 93 0 93 C-9 93 -16 86 -15.6 72 C-13.4 48 -15.4 26 -14.6 2 C-14 -8 -9 -14 0 -14 Z', FUR['cat'], t=.98, tall=11, wide=14)
+    for y in (16, 30, 44, 58, 72): p.ink(f'M-14 {y} Q-9 {y + 3} -5 {y + 1}', 2.4, .55); p.ink(f'M14 {y + 5} Q9 {y + 8} 5 {y + 6}', 2.4, .55)
+    wear(p, [(-6, 84, 10), (8, 0, 8)])
 @part('owlBack', -30, -34, 60, 66)  # (its head turned right round: no face, feathers)
 def _(o):
     p = Pen(o, 1., seed=719); c = FUR['owl']; [p.st(f'M{23 * d} -28 C{22 * d} -20 {23 * d} -10 {22 * d} -3 L{4 * d} -13 C{11 * d} -17 {17 * d} -22 {23 * d} -28 Z', c, t=.9) for d in (-1, 1)]; p.st('M0 -19 C14 -19 24 -9 24 4 C24 18 13 27 0 27 C-13 27 -24 18 -24 4 C-24 -9 -14 -19 0 -19 Z', c, t=.94, tall=9, wide=15)
