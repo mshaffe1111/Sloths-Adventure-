@@ -1,0 +1,80 @@
+/** pieces/twoBodiesPiece — THE TWO FRIENDS on the piece hook (twoBodies.ts has the rule; direct/lay.ts Beat.twoBodies lays them). It takes each head from whatever piece rolls it
+ *  (PieceHost.headGiver), names no stage and never hurts him. */
+import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
+import type { Platform } from '../types.ts';
+import { sound } from '../audio.ts';
+import { breathNow } from '../faceStone.ts';
+import { headLook, Pair, palmUp, TWO, type PairEvent, type TwoBodiesLaid } from '../twoBodies.ts';
+import { drawTwo } from '../twoBodiesArt.ts';
+
+export class TwoBodiesPiece implements StagePiece {
+  readonly kind = 'twoBodies';
+  readonly layers: readonly PieceLayer[] = ['world'];
+  readonly pair: Pair;
+  readonly log: Array<{ t: number; what: PairEvent['what']; n?: 0 | 1; palm?: number }> = [];
+  /** each head as it came into its hand: how far round, and how far off the hand's middle (px) */
+  private readonly came = [{ turn: 0, off: 0 }, { turn: 0, off: 0 }];
+  /** where each looks now (a direction, 0..1 long), eased */
+  private readonly eyes = [{ x: 0, y: 0 }, { x: 0, y: 0 }];
+  constructor(readonly row: TwoBodiesLaid, easy: boolean) { this.pair = new Pair(breathNow(easy)); }
+  private at(host: PieceHost, id: number): Platform | undefined { return host.platforms.find((q) => q.id === id); }
+
+  step(dt: number, host: PieceHost) {
+    const r = this.row, p = host.player, pair = this.pair, giver = host.headGiver?.() ?? null, got: [boolean, boolean] = [false, false];
+    for (const n of [0, 1] as const) {
+      const h = pair.home(n) ? null : giver?.takeHead(n);
+      if (!h) continue;
+      got[n] = true;
+      this.came[n] = { turn: h.turn, off: h.x - (r.x + (n ? 1 : -1) * TWO.home) };
+    }
+    const on = p.grounded ? r.palms.indexOf(host.standingOnId) : -1, away = p.grounded && p.y < r.sky + 6 && Math.abs(p.x - r.x) < 900;
+    for (const e of pair.step(dt, got, on, away)) {
+      this.log.push({ t: host.t, ...e });
+      if (e.what === 'home') sound.playLand(0.5);
+      else if (e.what === 'click') { sound.playRock(); host.shake(0.2); }
+      else if (e.what === 'wakes') sound.playStoneHears();
+      else if (e.what === 'stands' || e.what === 'again' || e.what === 'sits') { sound.playCrumble(); host.shake(0.15); }
+      else if (e.what === 'trod') sound.playPuzzle('press');
+      else if (e.what === 'rises') sound.playStoneHears();
+      else if (e.what === 'up') sound.playLand(0.6);
+    }
+    // (laps till they stand; a palm is a step while they hold them out, and whoever stands on it goes with it)
+    for (const id of r.laps) { const q = this.at(host, id); if (q) q.broken = pair.up > 0; }
+    r.palms.forEach((id, k) => {
+      const q = this.at(host, id); if (!q) return;
+      const y = r.floor - palmUp(pair, k), was = q.y;
+      q.broken = pair.phase !== 'holds'; q.y = y;
+      if (on === k && !q.broken) p.y += y - was;
+    });
+    this.look(dt, host);
+    this.view(host);
+  }
+
+  private look(dt: number, host: PieceHost) {
+    for (const n of [0, 1] as const) {
+      const at = headLook(this.pair, n).at, r = this.row, d = n ? 1 : -1, x = r.x + d * TWO.neck, y = r.floor - TWO.sits - (TWO.stands - TWO.sits) * this.pair.up - TWO.head / 2, there = this.pair.home((1 - n) as 0 | 1);
+      const to = at === 'him' ? { x: host.player.x - x, y: host.player.y - 45 - y } : { x: -d * 2 * TWO.neck, y: there ? 0 : TWO.head * 0.75 }, far = Math.max(1, Math.hypot(to.x, to.y)), k = Math.min(1, dt * 9);
+      this.eyes[n].x += (to.x / far - this.eyes[n].x) * k; this.eyes[n].y += (to.y / far - this.eyes[n].y) * k;
+    }
+  }
+
+  /** the two of them whole in the view while he is by them; as they stand, and he climbs: him, the palm he is on, and the next one up where it will lie */
+  private view(host: PieceHost) {
+    const r = this.row, p = host.player, ph = this.pair.phase, wide = TWO.neck + 122;
+    if (Math.abs(p.x - r.x) > 640 || p.y < r.sky - 200 || p.y > r.floor + 60) return;
+    const x0 = Math.min(r.x - wide, p.x - 60), x1 = Math.max(r.x + wide, p.x + 60);
+    if (ph === 'looks' || ph === 'stands') host.show();
+    if (ph === 'holds' && p.y < r.floor - 8) { host.frame({ x0, x1, y0: p.y - 400, y1: p.y + 150 }); return; }
+    const top = ph === 'waits' || ph === 'looks' || ph === 'sleeps' ? TWO.sits + TWO.head + 50 : TWO.stands + TWO.head + 60;
+    host.frame({ x0, x1, y0: Math.min(r.floor - top, p.y - 110), y1: r.floor + 16 });
+  }
+  /** their heads are home for good: nothing goes back */
+  respawn() {}
+
+  draw(ctx: CanvasRenderingContext2D, _layer: PieceLayer, host: PieceHost) {
+    const r = this.row, v = host.view;
+    if (r.x + TWO.home + 120 < v.x || r.x - TWO.home - 120 > v.x + v.w || r.sky - 60 > v.y + v.h || r.floor + 60 < v.y) return;
+    drawTwo(ctx, r, this.pair, this.came, this.eyes, host.t);
+  }
+}
+export const TWO_BODIES_PIECE: PieceKind = { id: 'twoBodies', start: (stage, host) => (stage.twoBodies ? new TwoBodiesPiece(stage.twoBodies, host.easy) : null) };

@@ -1079,6 +1079,7 @@ export class GameEngine {
     // [ENG-W6TIDE]
     had: (name) => e.moments.includes(name),
     openWater: () => e.openW,
+    headGiver: () => (e.pieces.find((q) => 'takeHead' in q) as unknown as import('./twoBodies.ts').HeadGiver | undefined) ?? null,
     flag: () => e.checkpoint ?? { x: e.currentStage.spawnX, y: e.currentStage.spawnY },
     flagAt: (x, y) => { e.checkpoint = { x, y }; },
     forgetGround: () => e.ledges?.forget(),
