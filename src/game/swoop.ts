@@ -35,13 +35,20 @@ export const SWOOP = {
   brush: 48,
   plough: 1.5,
   /** folded, on leaves that fall away from under him at least this steeply he skims down them, leaves flying, and loses nothing (the hill he has just left is no wall); flatter, it is a thump */
-  skim: 0.9,
+  skim: 0.5,
   /** he comes down soft if he sinks no faster than this (px/s), on leaves no steeper than this */
   soft: 230,
   level: 0.62,
+  /** LAND LIKE A FEATHER: the leaf opened on a drop this near a crown (px over its leaves, and so much more for each px/s he falls at) does not swing him up again, it sets him down, stopping
+   *  him this hard (px/s^2). Higher up he swoops on; a little too low and it is a bump, no faster than this (px/s): one of them opens one eye; lower still, a thump */
+  feather: [70, 0.17],
+  stop: 5000,
+  bump: 430,
+  /** set down, he comes the last of it this fast (px/s) */
+  down: 150,
 } as const;
 
-export type SwoopMode = 'perch' | 'rise' | 'glide' | 'dive' | 'turn' | 'down';
+export type SwoopMode = 'perch' | 'rise' | 'glide' | 'dive' | 'turn' | 'settle' | 'down';
 export interface Flight {
   x: number;
   y: number;
@@ -59,7 +66,7 @@ export interface Flight {
   stale: boolean;
 }
 /** the treetops: the height of the leaves at x, and how steep they are there */
-export interface Treetops { at(x: number): number; slope(x: number): number }
+export interface Treetops { at(x: number): number; slope(x: number): number; /** is this a crown, level, where he may stand */ crown(x: number): boolean }
 /** what happened this step */
 export type SwoopEvent = { what: 'fold' | 'open' | 'catch' | 'top' | 'leap' | 'soft' | 'thump' | 'flank'; v: number };
 
@@ -73,7 +80,7 @@ export const keepOf = (v: number): number => {
 /** how high a drop at v takes him over the point where he is let out of the turn (px): it only grows with v */
 export const riseOf = (v: number): number => { const u = v * keepOf(v) * Math.sin((SWOOP.up * Math.PI) / 180); return (u * u) / (2 * SWOOP.rise); };
 
-export function swoopStep(f: Flight, held: boolean, T: Treetops, dt: number, out: SwoopEvent[]): void {
+export function swoopStep(f: Flight, held: boolean, T: Treetops, dt: number, out: SwoopEvent[], /** his leap from this perch (px/s) */ leap: number = SWOOP.leap): void {
   const S = SWOOP, was = f.mode;
   if (!held) f.stale = false;
   const hold = held && !f.stale;
@@ -81,14 +88,15 @@ export function swoopStep(f: Flight, held: boolean, T: Treetops, dt: number, out
   if (f.mode === 'down') return;
   if (f.mode === 'perch') {
     if (!hold) return;
-    f.vx = S.cruise; f.vy = -S.leap; f.mode = 'rise';
-    out.push({ what: 'leap', v: S.leap });
+    f.vx = S.cruise; f.vy = -leap; f.mode = 'rise';
+    out.push({ what: 'leap', v: leap });
   }
   // ── the thumb
   if (!hold && f.mode !== 'dive') { f.mode = 'dive'; f.foldY = f.y; out.push({ what: 'fold', v: f.vy }); }
   else if (hold && f.mode === 'dive') {
     const v = Math.hypot(f.vx, f.vy);
-    if (f.vy >= S.from) { f.mode = 'turn'; f.took = v; f.left = keepOf(v); out.push({ what: 'open', v }); }
+    if (f.vy >= S.from && T.crown(f.x) && T.at(f.x) - f.y < S.feather[0] + S.feather[1] * f.vy) { f.mode = 'settle'; f.took = v; out.push({ what: 'catch', v }); }
+    else if (f.vy >= S.from) { f.mode = 'turn'; f.took = v; f.left = keepOf(v); out.push({ what: 'open', v }); }
     else { f.mode = f.vy < 0 ? 'rise' : 'glide'; out.push({ what: 'catch', v: f.vy }); }
   }
   // ── the way he goes
@@ -106,6 +114,11 @@ export function swoopStep(f: Flight, held: boolean, T: Treetops, dt: number, out
     f.vy += S.rise * (-f.vy < S.hang[1] ? S.hang[0] : 1) * dt;
     f.vx += (S.cruise - f.vx) * Math.min(1, 1.8 * dt);
     if (f.vy >= S.sink * 0.5) { f.mode = 'glide'; out.push({ what: 'top', v: 0 }); }
+  } else if (f.mode === 'settle') {
+    // (set down where he opened: he does not sail on over the bed he meant)
+    f.vy = Math.max(S.down, f.vy - S.stop * dt);
+    f.vx += (S.across * 0.3 - f.vx) * Math.min(1, 6 * dt);
+    if (!T.crown(f.x)) f.mode = 'glide';
   } else if (f.mode === 'glide') {
     f.vy += (S.sink - f.vy) * Math.min(1, 9 * dt);
     f.vx += (S.cruise - f.vx) * Math.min(1, S.settle * dt);
@@ -115,9 +128,12 @@ export function swoopStep(f: Flight, held: boolean, T: Treetops, dt: number, out
   // ── the leaves
   const top = T.at(f.x), deep = f.y - top, steep = T.slope(f.x);
   const into = f.vy - steep * f.vx; // (how fast he goes into them)
-  if (deep >= 0 && f.mode !== 'dive' && into >= 0 && f.vy >= 0 && f.vy <= S.soft && f.mode !== 'turn' && Math.abs(steep) <= S.level) {
+  if (deep >= 0 && f.mode !== 'dive' && into >= 0 && f.vy >= 0 && f.vy <= (f.mode === 'settle' ? S.bump : S.soft) && f.mode !== 'turn' && Math.abs(steep) <= S.level) {
     Object.assign(f, { y: top, vx: 0, vy: 0, mode: 'perch', stale: held });
     out.push({ what: 'soft', v: into });
+  } else if (deep >= 0 && f.vy > (f.mode === 'settle' ? S.bump : S.soft) && T.crown(f.x)) {
+    // (a crown stops him: he came down on it too fast, the leaf open or not)
+    out.push({ what: 'thump', v: f.vy }); Object.assign(f, { y: top, vx: 0, vy: 0, mode: 'down', stale: held });
   } else if (deep > S.brush && into > 0) {
     if (f.mode === 'dive' && steep >= S.skim) {
       const n = Math.hypot(1, steep), v = Math.max(0, (f.vx + steep * f.vy) / n);
@@ -136,49 +152,97 @@ export function swoopStep(f: Flight, held: boolean, T: Treetops, dt: number, out
   if (f.mode !== was) f.t = 0;
 }
 
+/** how round a crown's shoulder is, the n-th of them: 1 a plain wave, more a broader top and a steeper foot. Uneven, as trees are */
+export const shoulder = (n: number): number => 1.12 + 0.34 * ((Math.imul(n + 3, 2654435761) >>> 0) / 4294967296);
 /** treetops through these points, crest and dip in turn, round at each */
 export function treetops(points: ReadonlyArray<readonly [number, number]>): Treetops {
   const seg = (x: number) => { let i = 0; while (i < points.length - 2 && x > points[i + 1][0]) i++; return i; };
   const at = (x: number): number => {
     const i = seg(x), [x0, y0] = points[i], [x1, y1] = points[i + 1], u = Math.max(0, Math.min(1, (x - x0) / (x1 - x0)));
-    return y0 + (y1 - y0) * (0.5 - 0.5 * Math.cos(Math.PI * u));
+    if (y0 === y1) return y0;
+    // (measured from the crown, whichever side it is on)
+    const down = y1 > y0, q = down ? u : 1 - u, k = 0.5 - 0.5 * Math.cos(Math.PI * Math.pow(q, shoulder(i)));
+    return down ? y0 + (y1 - y0) * k : y1 + (y0 - y1) * k;
   };
-  return { at, slope: (x) => (at(x + 4) - at(x - 4)) / 8 };
+  return { at, slope: (x) => (at(x + 4) - at(x - 4)) / 8, crown: (x) => { const i = seg(x); return points[i][1] === points[i + 1][1]; } };
 }
 
+/** A CROWN: a crest he can stand on, and who is asleep on it. All x from its middle (px) */
+export interface Crown {
+  /** level this far to each side (unset: CROWN) */
+  flat?: readonly [number, number];
+  /** he has to come down on it: flown over, it does not count, and the way on is too high from the air */
+  land?: true;
+  /** who sleeps here: each one's middle. One hard landing and all their eyes open; soft on top of somebody, he slides down off a belly, and nobody wakes */
+  sleepers?: readonly number[];
+  /** the bough throws him this high as he leaps from it (px over the crown; unset: his own leap) */
+  spring?: number;
+}
+/** A WAVE: so much air between his crown and the next (px, edge to edge, a basin not counted), its dip this deep under the lower of the two, and the next this much higher (px; under 0, lower).
+ *  NO TWO ALIKE IN A ROW: a narrow shallow one wants a short fold, a wide deep one a long one, so no steady beat fits them and he has to look */
+export interface Wave { air: number; deep: number; up: number; /** the crown it comes to */ crown?: Crown; /** who sleeps in the dip, each one's middle from its bottom: leaves brushed beside one wake them all */ nest?: readonly number[]; /** its bottom is level this far to each side (unset: 0): room to sweep across over a nest */ basin?: number }
 /** ONE FLIGHT OVER THE TREETOPS, as a level lays it (direct/lay.ts Beat.swoop): from the tree he stands on at (x, y), wave by wave to the one he comes down on */
 export interface SwoopRow {
   x: number;
   y: number;
-  /** each wave: this far to the next crest, its dip this deep under the lower of the two, and the next crest this much higher (px; under 0, lower) */
-  waves: ReadonlyArray<{ w: number; deep: number; up: number }>;
+  waves: ReadonlyArray<Wave>;
+  /** the second shadow comes in over this wave (its number, from 0) and shows him the way from there to the end (swoopShadow.ts) */
+  shadow?: number;
+  /** behind the last bed a hill too high to fly over stands this far on (px): who sails on past the bed is caught by it and thrown back. The flight then ends by itself, with no door */
+  hill?: number;
 }
+/** a crest is a crown he can stand on: level this far to each side (px) */
+export const CROWN = 48;
+/** how near a sleeper's middle is on top of it, and how near one in a dip the leaves may not stir (px) */
+export const SLEEPER = { half: 30, near: 95 } as const;
+export interface Crest extends Crown { x: number; y: number; flat: readonly [number, number] }
 /** the crests, the first his own */
-export const crestsOf = (r: SwoopRow): Array<{ x: number; y: number }> => {
-  const out = [{ x: r.x, y: r.y }];
-  for (const w of r.waves) { const q = out[out.length - 1]; out.push({ x: q.x + w.w, y: q.y - w.up }); }
+export const crestsOf = (r: SwoopRow): Crest[] => {
+  const out: Crest[] = [{ x: r.x, y: r.y, flat: [CROWN, CROWN] }];
+  for (const w of r.waves) { const q = out[out.length - 1], flat = w.crown?.flat ?? [CROWN, CROWN]; out.push({ ...w.crown, flat, x: q.x + q.flat[1] + w.air + 2 * (w.basin ?? 0) + flat[0], y: q.y - w.up }); }
   return out;
 };
+/** the bottom of the dip of wave i */
+export const dipOf = (r: SwoopRow, c: readonly Crest[], i: number): { x: number; y: number } => ({ x: (c[i].x + c[i].flat[1] + c[i + 1].x - c[i + 1].flat[0]) / 2, y: Math.max(c[i].y, c[i + 1].y) + r.waves[i].deep });
+/** his leap from a crown (px/s) */
+export const leapFrom = (c: Crown): number => (c.spring ? Math.sqrt(2 * SWOOP.rise * c.spring) : SWOOP.leap);
 /** how much of the world a flight shows, sideways its height and upright its width (px; protoStage.ts view): the whole of the next wave, before he has to choose */
 export const SWOOP_VIEW = { land: 780, port: 660 } as const;
 /** level where he starts and where he comes down */
 export const SWOOP_ENDS = 260;
-/** a crest is a crown he can stand on: level this far to each side (px) */
-export const CROWN = 48;
+/** that hill's height (px) */
+const HILL = 900;
 export function treetopsOf(r: SwoopRow): Treetops {
-  const c = crestsOf(r), pts: Array<[number, number]> = [[c[0].x - SWOOP_ENDS, c[0].y]];
-  c.forEach((q, i) => { pts.push([q.x - CROWN, q.y], [q.x + CROWN, q.y]); const n = c[i + 1]; if (n) pts.push([(q.x + n.x) / 2, Math.max(q.y, n.y) + r.waves[i].deep]); });
-  pts.push([c[c.length - 1].x + SWOOP_ENDS, c[c.length - 1].y]);
-  return treetops(pts);
+  const c = crestsOf(r), last = c[c.length - 1], pts: Array<[number, number]> = [[c[0].x - SWOOP_ENDS, c[0].y]];
+  c.forEach((q, i) => { pts.push([q.x - q.flat[0], q.y], [q.x + q.flat[1], q.y]); if (c[i + 1]) { const d = dipOf(r, c, i), b = r.waves[i].basin ?? 0; if (b) pts.push([d.x - b, d.y], [d.x + b, d.y]); else pts.push([d.x, d.y]); } });
+  if (r.hill) pts.push([last.x + last.flat[1] + r.hill, last.y], [last.x + last.flat[1] + r.hill + 330, last.y - HILL], [last.x + last.flat[1] + r.hill + 330 + SWOOP_ENDS, last.y - HILL]);
+  else pts.push([last.x + last.flat[1] + SWOOP_ENDS, last.y]);
+  return { ...treetops(pts), crown: (x) => c.some((q, i) => x >= q.x - q.flat[0] - (i ? 0 : SWOOP_ENDS) && x <= q.x + q.flat[1] + (i === c.length - 1 ? (r.hill ?? SWOOP_ENDS) : 0)) };
+}
+/** the free places on a crown between its sleepers, x from its middle: [from, to] */
+export function bedsOn(c: Crest): Array<[number, number]> {
+  const s = [...(c.sleepers ?? [])].sort((a, b) => a - b), out: Array<[number, number]> = []; let from = -c.flat[0];
+  for (const x of [...s, Infinity]) { const to = x === Infinity ? c.flat[1] : x - SLEEPER.half; if (to - from > 0) out.push([from, to]); from = x + SLEEPER.half; }
+  return out;
 }
 /** what is wrong with a row, in words (nothing: []) */
 export function swoopFaults(r: SwoopRow): string[] {
-  const bad: string[] = [];
+  const bad: string[] = [], c = crestsOf(r), most = 60;
   if (!r.waves.length) bad.push('a swoop of no waves');
+  if (r.shadow !== undefined && !r.hill) bad.push('a second shadow, and no hill behind the last bed: he can sail on past it with his thumb down');
   r.waves.forEach((w, i) => {
-    if (w.w < 480 || w.w > 700) bad.push(`swoop wave ${i + 1} is ${w.w} px across: 480 to 700`);
-    if (w.deep < 440 || w.deep > 640) bad.push(`swoop wave ${i + 1} is ${w.deep} px deep: 440 to 640`);
-    if (w.up > 60) bad.push(`swoop wave ${i + 1} climbs ${w.up} px: over 60 no drop there gives it back`);
+    const n = `swoop wave ${i + 1}`, to = c[i + 1], was = r.waves[i - 1];
+    if (w.air < 360 || w.air > 640) bad.push(`${n} has ${w.air} px of air between its crowns: 360 to 640`);
+    if (was && r.waves[i - 2] && Math.max(w.deep, was.deep, r.waves[i - 2].deep) - Math.min(w.deep, was.deep, r.waves[i - 2].deep) < 60) bad.push(`${n} is the third in a row as deep as the last: one steady beat fits them all`);
+    if (w.nest?.length && !((w.basin ?? 0) >= 70)) bad.push(`${n} has sleepers in its dip and no basin of 70 px to sweep across over them`);
+    if (w.deep < 340 || w.deep > 660) bad.push(`${n} is ${w.deep} px deep: 340 to 660`);
+    if (w.deep < 440 && w.up > -20) bad.push(`${n} is only ${w.deep} px deep: so short a drop gives less back than it cost, and the next crown has to lie 20 px lower or more`);
+    if (w.up > most && !c[i].spring) bad.push(`${n} climbs ${w.up} px: over ${most} no drop there gives it back, and no bough throws him`);
+    if (c[i].spring && w.up > c[i].spring - 40) bad.push(`${n} climbs ${w.up} px, and the bough throws him ${c[i].spring}: he needs 40 more`);
+    if ((c[i].spring ?? 0) > 400 && w.air < 520) bad.push(`${n} has ${w.air} px of air after a throw of ${c[i].spring}: so long a drop needs 520 to swing round in`);
+    if (c[i].spring && !c[i].land) bad.push(`${n} leaves from a bough nobody has to land on`);
+    if (to.sleepers?.length && !bedsOn(to).some(([a, b]) => b - a >= 100)) bad.push(`the crown after ${n} has no bed of 100 px between its sleepers`);
+    if (to.sleepers?.some((x) => x < -to.flat[0] || x > to.flat[1])) bad.push(`a sleeper of the crown after ${n} lies off it`);
   });
   return bad;
 }

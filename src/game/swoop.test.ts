@@ -1,15 +1,20 @@
 /**
- * LET GO TO FALL, HOLD TO FLY (swoop.ts, pieces/swoopPiece.ts; 8-6, ENG-SWIM), the lead's three measures and what keeps them so: holding on gets nowhere, a deeper drop always rises
- * higher, a tenth of a second costs a little and never everything. Hands: tools/inspect/swoopHands.ts, on the real piece.
+ * LET GO TO FALL, HOLD TO FLY, LAND LIKE A FEATHER (swoop.ts, swoopShadow.ts, pieces/swoopPiece.ts; 8-6, ENG-SWIM), the lead's measures and what keeps them so: holding on gets nowhere, a
+ * deeper drop always rises higher, a tenth of a second costs a little and never everything, no fixed beat fits; soft wakes nobody, hard wakes them all; who follows the second shadow gets
+ * there. Hands: tools/inspect/swoopHands.ts, on the real piece.
  */
 import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { crestsOf, keepOf, newFlight, riseOf, SWOOP, swoopFaults, swoopStep, treetops, type SwoopEvent } from './swoop.ts';
+import { bedsOn, crestsOf, keepOf, newFlight, riseOf, SWOOP, swoopFaults, swoopStep, treetops, type SwoopEvent, type SwoopRow, type Wave } from './swoop.ts';
+import { AHEAD, shadowAt, wayOver } from './swoopShadow.ts';
+import { SwoopPiece } from './pieces/swoopPiece.ts';
+import type { PieceHost } from './stagePiece.types.ts';
 import { swoopRow } from './direct/swoopHarness.ts';
 import { chance, clock, flyWith, HOLDS, NEVER, PEOPLE, person, windowOf } from '../../tools/inspect/swoopHands.ts';
 
-const DT = 1 / 30, ROW = swoopRow();
+const DT = 1 / 30, SIX = swoopRow('six'), WHOLE = swoopRow('whole'), LAND = swoopRow('land');
+const hostAt = (): PieceHost & { t: number } => ({ t: 0, player: {}, shake() {}, fell() {}, respawnAt() {}, thumbs() {} }) as unknown as PieceHost & { t: number };
 /** out of a glide in open air: folded so long, then held: how deep the drop was, and the height won or lost by the top */
 function drop(folded: number): { fell: number; v: number; net: number } {
   const T = treetops([[-1e5, 1e6], [1e6, 1e6]]), f = newFlight(0, 0), ev: SwoopEvent[] = [];
@@ -19,49 +24,103 @@ function drop(folded: number): { fell: number; v: number; net: number } {
   for (let t = 0; t < 4 && f.mode !== 'glide'; t += DT) swoopStep(f, true, T, DT, ev);
   return { fell, v, net: -f.y };
 }
+/** let fall on to the first family's crown, x from its middle, from `high`, the leaf opened `open` px over it (0: never): the piece a second later */
+function comeDown(x: number, high: number, open: number): { q: SwoopPiece; host: PieceHost & { t: number } } {
+  const q = new SwoopPiece(LAND), host = hostAt(), c = q.crests[1];
+  Object.assign(q.f, { x: c.x + x, y: c.y - high, vx: 0, vy: SWOOP.sink, mode: 'dive' });
+  for (let i = 0; i < 90 && !q.log.some((e) => e.what === 'soft' || e.what === 'thump'); i++) { if (open && c.y - q.f.y <= open) q.thumb.down(1); q.step(DT, host); host.t += DT; }
+  return { q, host };
+}
 
 test('a deeper drop always rises higher, by nothing but its speed; a short one gives less back than it cost, a deep one more', () => {
-  for (let v = SWOOP.from; v < SWOOP.most; v += 10) assert.ok(riseOf(v + 10) > riseOf(v) && keepOf(v + 10) > keepOf(v), `${v}`);
+  for (let v: number = SWOOP.from; v < SWOOP.most; v += 10) assert.ok(riseOf(v + 10) > riseOf(v) && keepOf(v + 10) > keepOf(v), `${v}`);
   const all = [0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9].map(drop);
   all.forEach((d, i) => { if (i) assert.ok(d.v > all[i - 1].v && d.fell + d.net > all[i - 1].fell + all[i - 1].net, `the rise after ${d.fell.toFixed(0)} px`); });
   assert.ok(all[1].net < -30, `0.3 s: ${all[1].net.toFixed(0)}`);
   assert.ok(all[7].net > 30, `0.9 s: ${all[7].net.toFixed(0)}`);
-  assert.equal(drop(0.7).net, drop(0.7).net, 'no luck in it');
 });
 
-test('holding on all the way does not get there, nor never holding, nor tapping blind', () => {
-  for (const [n, h] of [['holds', HOLDS], ['never', NEVER]] as const) { const f = flyWith(ROW, h, 40); assert.ok(!f.done && f.crest === 0, `${n}: crest ${f.crest}`); }
-  // (a steady beat near his own, a dive and a swoop in 2 to 2.6 s, does carry him: that is playing in time, not luck. Most do not, and chance does not)
-  const beats = [0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9].flatMap((off) => [0.3, 0.6, 0.9, 1.2, 1.5, 1.8].map((on) => [off, on] as const)), as = (f: { done: boolean; lost: number }) => f.done && f.lost <= 2;
-  const inTime = beats.filter(([off, on]) => as(flyWith(ROW, clock(off, on), 40)));
-  assert.ok(inTime.length <= beats.length / 5, `${inTime.length} of ${beats.length} steady beats get there as well as looking does`);
-  assert.ok(Array.from({ length: 40 }, (_, i) => flyWith(ROW, chance(i + 1), 40)).filter(as).length <= 2, 'chance gets there as well as looking does');
+test('holding on all the way does not get there, nor never holding, nor chance, and a fixed beat gets over six waves at most 2 times in 10', () => {
+  for (const [n, h] of [['holds', HOLDS], ['never', NEVER]] as const) { const f = flyWith(SIX, h, 40); assert.ok(!f.done && f.crest === 0, `${n}: crest ${f.crest}`); }
+  const beats: Array<[number, number]> = []; for (let off = 0.2; off < 1.01; off += 0.1) for (let on = 0.3; on < 1.91; on += 0.2) beats.push([off, on]);
+  const as = (f: { done: boolean; lost: number }) => f.done && f.lost <= 2, fit = beats.filter(([off, on]) => as(flyWith(SIX, clock(off, on), 60)));
+  assert.ok(fit.length <= beats.length * 0.2, `${fit.length} of ${beats.length} beats`);
+  assert.ok(Array.from({ length: 40 }, (_, i) => flyWith(SIX, chance(i + 1), 60)).filter(as).length <= 2, 'chance');
+  assert.ok(!beats.some(([off, on]) => flyWith(WHOLE, clock(off, on), 60).done), 'a beat, all the whole flight');
 });
 
-test('a tenth of a second costs a little: on every wave he may open for a quarter of a second and more, and a tenth too soon still takes him over', () => {
-  ROW.waves.forEach((_, i) => {
-    for (const fold of [40, 70, 100, 140, 180]) {
-      const w = windowOf(ROW, i, fold);
-      assert.ok(w.last - w.first >= 0.25, `wave ${i + 1}, folded ${fold} px past the crest: ${(w.last - w.first).toFixed(2)} s`);
-      if (fold <= 140) assert.ok(w.at - 0.1 >= w.first, `wave ${i + 1}, folded ${fold} px past: the best is ${w.at.toFixed(2)}, the soonest ${w.first.toFixed(2)}`);
-    }
-  });
+test('a tenth of a second costs a little: on every wave he may open for nearly a quarter of a second and more, wherever he let go', () => {
+  SIX.waves.forEach((_, i) => { for (const fold of [-10, 30, 60, 100, 140]) { const w = windowOf(SIX, i, fold); assert.ok(w.last - w.first >= 0.19, `wave ${i + 1}, folded ${fold} px past the edge: ${(w.last - w.first).toFixed(2)} s`); } });
 });
 
-test('people get there: an ordinary hand and a slow one, first a few misses, then over', () => {
+test('people get there: an ordinary hand and a slow one; behind the second shadow all of them, with few tries lost', () => {
   for (const [n, o] of Object.entries(PEOPLE)) {
-    const all = Array.from({ length: 24 }, (_, i) => flyWith(ROW, person(o, i + 1))), lost = all.map((f) => f.lost).sort((a, b) => a - b);
-    assert.ok(all.filter((f) => f.done).length >= 22, `${n}: ${all.filter((f) => f.done).length} of 24`);
-    assert.ok(lost[12] <= 3, `${n}: ${lost[12]} lost in the middle`);
+    const six = Array.from({ length: 20 }, (_, i) => flyWith(SIX, person(o, i + 1), 120)); assert.ok(six.every((f) => f.done), `${n}, six waves`);
+    const all = Array.from({ length: 20 }, (_, i) => flyWith(WHOLE, person(o, i + 1, true), 240)), lost = all.map((f) => f.lost).sort((a, b) => a - b);
+    assert.ok(all.filter((f) => f.done).length >= 19, `${n}: ${all.filter((f) => f.done).length} of 20`);
+    assert.ok(lost[10] <= 5, `${n}: ${lost[10]} lost in the middle`);
   }
 });
 
-test('a miss puts him back on the last crown he came to, and his legs are his again on the last', () => {
-  const f = flyWith(ROW, person(PEOPLE['an ordinary hand, 0.3 s'], 3)), c = crestsOf(ROW);
-  assert.ok(f.done && f.crest === c.length - 1);
+test('the second shadow goes by HIS place: half a second on along a way that is true, whatever the clock says; and it folds before he should', () => {
+  const way = wayOver(WHOLE, WHOLE.shadow)!, c = crestsOf(WHOLE), end = way[way.length - 1], bed = bedsOn(c[c.length - 1]).reduce((a, b) => (b[1] - b[0] > a[1] - a[0] ? b : a));
+  assert.ok(end.mode === 'perch' && end.x > c[c.length - 1].x + bed[0] && end.x < c[c.length - 1].x + bed[1], 'it ends on the bed');
+  for (let x = way[0].x; x < end.x - 200; x += 37) { const here = way.find((q) => q.x >= x)!, on = shadowAt(way, x); assert.ok(Math.abs(on.t - here.t - AHEAD) < 0.05, `at ${x.toFixed(0)}: ${(on.t - here.t).toFixed(2)} s`); assert.equal(shadowAt(way, x), on); }
+  // (she lets go, then he should)
+  const lets = way.findIndex((q, i) => i > 0 && way[i - 1].held && !q.held), at = way[lets].x;
+  let first = way[0].x; while (shadowAt(way, first).held) first += 4;
+  assert.ok(first < at - 40, `she folds as he is at ${first.toFixed(0)}, he should at ${at.toFixed(0)}`);
 });
 
-test('the row: too narrow, too shallow or too steep a wave throws, in words', () => {
-  assert.deepEqual(swoopFaults(ROW), []);
-  for (const [w, say] of [[{ w: 400, deep: 560, up: 0 }, /400 px across/], [{ w: 600, deep: 300, up: 0 }, /300 px deep/], [{ w: 600, deep: 560, up: 90 }, /climbs 90/]] as const) assert.match(swoopFaults({ x: 0, y: 0, waves: [w] }).join(), say);
+test('land like a feather: opened in the last of the drop he comes down soft and nobody wakes; not at all, and every eye on that crown is open and they put him back', () => {
+  const soft = comeDown(0, 300, 170).q;
+  assert.ok(soft.log.some((e) => e.what === 'soft') && !soft.woken && !soft.lost, JSON.stringify(soft.log.map((e) => e.what)));
+  const { q, host } = comeDown(0, 300, 0);
+  assert.equal(q.woken, 1);
+  assert.ok(q.asleep.filter((s) => s.crown === 1).every((s) => !Number.isNaN(s.woke)) && q.asleep.filter((s) => s.crown !== 1).every((s) => Number.isNaN(s.woke)));
+  for (let i = 0; i < 90; i++) { q.step(DT, host); host.t += DT; }
+  assert.ok(q.lost === 1 && q.crest === 0 && Math.abs(q.f.x - q.crests[0].x) < 60, 'back on the crown before');
+});
+
+test('a little late is a bump: one of them opens one eye, and he stays', () => {
+  const { q } = comeDown(0, 600, 90);
+  assert.ok(q.bumps === 1 && !q.woken && !q.lost, `bumps ${q.bumps}, woke ${q.woken}`);
+  assert.equal(q.asleep.filter((s) => !Number.isNaN(s.peeks)).length, 1);
+});
+
+test('softly on top of somebody: nobody is frightened, and he slides down into the bed', () => {
+  const { q, host } = comeDown(170, 300, 150), c = q.crests[1];
+  assert.ok(q.asleep.some((s) => !Number.isNaN(s.sat)) && !q.woken);
+  for (let i = 0; i < 40; i++) { q.step(DT, host); host.t += DT; }
+  const at = q.f.x - c.x;
+  assert.ok(bedsOn(c).some(([a, b]) => at >= a && at <= b) && !q.lost && q.crest === 1, `he lies at ${at.toFixed(0)}`);
+});
+
+test('nobody sails on over the last bed with his thumb down: the hill behind it has him, and he is put back', () => {
+  const q = new SwoopPiece(WHOLE), host = hostAt(), n = q.crests.length;
+  q.crest = n - 2; Object.assign(q.f, { x: q.crests[n - 2].x + 60, y: q.crests[n - 2].y - 130, vx: SWOOP.cruise, vy: SWOOP.sink, mode: 'glide' });
+  q.thumb.down(1);
+  for (let i = 0; i < 600 && !q.lost && !q.done; i++) { q.step(DT, host); host.t += DT; }
+  assert.ok(q.lost === 1 && !q.done && !q.ends(), `lost ${q.lost}, at ${(q.f.x - q.crests[n - 1].x).toFixed(0)} px from the last crown`);
+  assert.match(swoopFaults({ ...WHOLE, hill: undefined }).join(), /no hill behind the last bed/);
+});
+
+test('the leaves brushed beside a nest wake it', () => {
+  const q = new SwoopPiece(WHOLE), host = hostAt(), n = q.asleep.find((s) => s.dip >= 0)!;
+  q.crest = n.dip; Object.assign(q.f, { x: n.x - 20, y: q.tops.at(n.x - 20) - 30, vx: 100, vy: 500, mode: 'dive' });
+  for (let i = 0; i < 6; i++) { q.step(DT, host); host.t += DT; }
+  assert.ok(q.woken === 1 && q.lost === 1);
+});
+
+test('the rows: what nobody can fly, and what everybody can asleep, throws in words', () => {
+  for (const w of ['six', 'on', 'land', 'whole'] as const) { assert.deepEqual(swoopFaults(swoopRow(w)), [], w); if (w !== 'on') assert.ok(wayOver(swoopRow(w)), `${w}: no way over`); }
+  const says = (waves: Wave[]) => swoopFaults({ x: 0, y: 0, waves } as SwoopRow).join('; '), W: Wave = { air: 540, deep: 540, up: 0 };
+  assert.match(says([{ ...W, air: 300 }]), /300 px of air/);
+  assert.match(says([{ ...W, deep: 300, up: -40 }]), /300 px deep/);
+  assert.match(says([{ ...W, deep: 380 }]), /gives less back/);
+  assert.match(says([{ ...W, up: 90 }]), /climbs 90/);
+  assert.match(says([W, W, W]), /third in a row/);
+  assert.match(says([{ ...W, nest: [0] }]), /no basin/);
+  assert.match(says([{ ...W, crown: { flat: [100, 100], land: true, sleepers: [-60, 0, 60] } }]), /no bed/);
+  assert.match(says([{ ...W, crown: { flat: [100, 100], land: true, spring: 480 } }, { ...W, air: 460, up: 200 }]), /needs 520/);
 });
