@@ -1,6 +1,6 @@
 # Every blow of Worlds 1 to 6, and all the other effects that were not among the 26 (ENG-W5T, 12-24)
 
-Each played alone three times in the running game, a new game's settings; the loudest counts. One run; a dB either way is within the recordings' own spread. All of them, with both figures: `all-84.json`. Nothing was turned.
+Each played alone three times in the running game, a new game's settings; the loudest counts. One run; a dB either way is within the recordings' own spread. All of them, with both figures: `all-92.json`. Nothing was turned.
 
 **Two ways to measure, and they do not agree.**
 - **At the output:** the effect alone, after the mixer and the limiter, against the music alone at its loudest there. The mixer squeezes a loud sound, so this figure hides how hard a blow comes in.
