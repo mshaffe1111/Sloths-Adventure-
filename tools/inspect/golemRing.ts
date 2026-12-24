@@ -107,10 +107,12 @@ export function holesPlay(name: string, setting: 'normal' | 'easy', seed: number
 }
 /** RING THREE, from the moment he is set down in the middle. `order`: does he know the road goes over the top; `stone`: does he stand on the plain stone while the giant speaks (each learned
  *  after so many lost sentences, 99 never); `still`: how long he can stand still before his thumb moves again (s) */
-export const HANDS3: Record<string, { react: number; order: number; stone: number; still: number; never?: 'knocks' | 'stops' }> = {
+export const HANDS3: Record<string, { react: number; order: number; stone: number; still: number; thinks?: number; never?: 'knocks' | 'stops' }> = {
   'knows it': { react: 0.12, order: 0, stone: 0, still: 9 },
   ordinary: { react: 0.3, order: 1, stone: 1, still: 9 },
   child: { react: 0.5, order: 2, stone: 1, still: 5 },
+  /** he thinks five seconds, still, between two knocks; after the last he goes where he will stand */
+  thinks: { react: 0.3, order: 1, stone: 1, still: 9, thinks: 5 },
   'never learns': { react: 0.5, order: 99, stone: 99, still: 5 },
   'never knocks': { react: 0.3, order: 0, stone: 0, still: 9, never: 'knocks' },
   'never stops': { react: 0.3, order: 0, stone: 0, still: 0, never: 'stops' },
@@ -129,6 +131,7 @@ export function saidPlay(name: string, setting: 'normal' | 'easy', seed: number,
     if (S.set !== set) { set = S.set; again(); }
     const pad: Pad = {}, x = p.x - R.x0, up = F - p.y, far = (to: number, near = 9) => { const m = to - x; if (Math.abs(m) > near) pad[m > 0 ? 'right' : 'left'] = true; return Math.abs(m) <= near; }, lostWas = S.count.hearts + S.count.free + S.count.walked, saidWas = S.count.said;
     rest -= DT; air -= DT;
+    const thinks = () => (order.filter((q) => !laid.includes(q)).length > 1 ? h.thinks ?? h.react : h.react);
     if (!G.limp && rest <= 0) {
       const next = order.find((q) => !laid.includes(q));
       if (h.never === 'knocks') { far(110 + 100 * Math.sin(it.t), 4); }
@@ -137,9 +140,9 @@ export function saidPlay(name: string, setting: 'normal' | 'easy', seed: number,
       else if (next === 1) {
         // (up the stairs on the side he is on: to where the next one is over his head, stop, hop)
         const s = x < 220 ? -1 : 1, m = (v: number) => (s > 0 ? v : 440 - v), at = up < 50 ? 354 : up < 130 ? 337 : up < 220 ? 298 : 0;
-        if (!at) { if (far(220)) { pad.punch = true; rest = h.react; } } else if (far(m(at), 6) && Math.abs(p.vx) < 20) { pad.jump = pad.press = true; air = 0.3; hops++; }
+        if (!at) { if (far(220)) { pad.punch = true; rest = thinks(); } } else if (far(m(at), 6) && Math.abs(p.vx) < 20) { pad.jump = pad.press = true; air = 0.3; hops++; }
       } else if (up > 60) far(next === 0 ? 10 : 430, 4);
-      else if (far(next === 0 ? 30 : 410, 12)) { if (p.facing === (next === 0 ? -1 : 1)) { pad.punch = true; rest = h.react; } else pad[next === 0 ? 'left' : 'right'] = true; }
+      else if (far(next === 0 ? 30 : 410, 12)) { if (p.facing === (next === 0 ? -1 : 1)) { pad.punch = true; rest = thinks(); } else pad[next === 0 ? 'left' : 'right'] = true; }
     }
     const was = G.told.length;
     r.frame(pad);

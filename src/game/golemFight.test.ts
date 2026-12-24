@@ -14,8 +14,6 @@ import { freeStands, GolemSentence, SAID, shortWay, sidesOf, STANDS, type SaidHi
 import { waves } from '../../tools/inspect/golemWave.ts';
 import { HANDS, HANDS2, HANDS3, holesPlay, ringPlay, saidPlay } from '../../tools/inspect/golemRing.ts';
 import { bossPanels } from './storyBosses.ts';
-import { MATT_SAID_YES } from './words710.ts';
-import { generateAllLevels } from './worldsData.ts';
 
 const R = RING_ROW, ROW = { side: -1 as const, high: 62, slab: { x0: 566, x1: 714 } }, AT = R.x0 + 34, DT = 1 / 30;
 const punch = (at: number, o: Partial<Landed> = {}): Landed => ({ k: 'punch', x: AT, f: -1, hit: false, did: at - 2, at, ...o });
@@ -190,7 +188,7 @@ test('a sentence is over with its last knock: he may move a moment after, and ha
 test('on his road he is walked over, and before that the eyes have told him so; beside it they run on', () => {
   const S = new GolemSentence(false);
   S.set = 2;
-  knocks(S, 30); for (let x = 30; x < 410; x += 8) goes(S, x); knocks(S, 410); for (let x = 410; x > 220; x -= 8) goes(S, x);
+  knocks(S, 220, 258); knocks(S, 30); for (let x = 30; x < 410; x += 8) goes(S, x); knocks(S, 410); for (let x = 410; x > 220; x -= 8) goes(S, x);
   waits(S, 220, SAID.eyes.from + SAID.eyes.takes);
   assert.equal(S.eyes({ x: 220, up: 0 })?.on, true, 'he stands on it');
   assert.ok(waits(S, 220, 3).includes('walked'));
@@ -289,6 +287,16 @@ test('he stood wrong: from then a place is lit where nothing comes; there it is 
 });
 test('ring two: it counts where his fist is seen to land, not where Pokey stood', () => {
   for (const [off, ok] of [[40, true], [-40, true], [52, false]] as const) { const H = hole(); H.whole[3] = false; H.open = true; const e = H.step(DT, [{ k: 'punch', x: H.mid(4) + off - 28, at2: H.mid(4) + off, hit: false, down: true, did: 8, at: 10 }], AWAY).map((q) => q.what); assert.equal(e.includes('place'), ok, `fist ${off} off: ${e}`); }
+});
+test('he waits till all of it is laid: whoever thinks between two knocks, however long, loses nothing; he looks over to the place that is missing, and speaks a breath after the last', () => {
+  for (const easy of [false, true]) {
+    const S = new GolemSentence(easy); S.set = 1;
+    knocks(S, 410); assert.equal(S.laid, false);
+    assert.deepEqual(waits(S, 300, 30), [], 'half a minute, and not a word');
+    assert.deepEqual(S.eyes({ x: 300, up: 0 }), { x: 220, on: false });
+    knocks(S, 220, 258); assert.equal(S.laid, true);
+    assert.ok(waits(S, 130, SAID.breath + 0.1).includes('speaks'));
+  }
 });
 test('ring three, played: every hand that stands still gets there; who never does, or never knocks, loses nothing and stays', () => {
   for (const s of ['normal', 'easy'] as const) for (const name of Object.keys(HANDS3)) for (const seed of name === 'child' ? [1, 2, 12] : [1]) {
@@ -408,12 +416,9 @@ test('the wave that has to be hopped is fair: the shared hand, 100 waves a time.
 });
 
 test('in the scenes after it he is no heap of stones: he sits there whole and big, behind Pokey, and does what the line asks', () => {
-  const cards = bossPanels(7, 'defeat', 'Stone Idol Golem').filter((c) => c.speaker), next = bossPanels(7, 'defeat', 'Stone Idol Golem', false, true).filter((c) => c.speaker);
-  // (the words proposed for it are the gray toy's alone: the live ones wait for Matt)
-  if (!MATT_SAID_YES) assert.ok(cards.some((c) => /rune\.\.\. is broken/.test(c.text ?? '')) && next.length > cards.length);
-  assert.ok(!next.some((c) => /broken/.test(c.text ?? '')));
-  assert.ok(generateAllLevels().every((l) => !l.newTalk));
-  for (const c of [...cards, ...next]) {
+  const cards = bossPanels(7, 'defeat', 'Stone Idol Golem').filter((c) => c.speaker);
+  assert.ok(cards.length === 8 && !cards.some((c) => /broken|beaten/.test(c.text ?? '')));
+  for (const c of cards) {
     const who = c.scene.actors, him = who.findIndex((a) => a.kind === 'giant'), pokey = who.findIndex((a) => a.kind === 'milo');
     assert.ok(him === 0 && pokey > him, `${c.text}: he is drawn first, Pokey before him`);
     assert.ok(!who.some((a) => a.kind === 'boss'), `${c.text}: nobody has beaten him`);
