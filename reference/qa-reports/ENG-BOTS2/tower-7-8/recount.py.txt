@@ -1,0 +1,17 @@
+import json,glob,collections,re,sys
+SF=[1,2,3,3,4,4,5,5,6,6,6,7,7,7,8,9]
+def step(q): m=re.match(r'F\d+ back down (\d+)>(\d+)',q); return bool(m) and int(m[1])-int(m[2])<=110
+for d in sys.argv[1:]:
+  R=[json.loads(l) for f in glob.glob(f'/tmp/claude-0/s/827842345022/scratchpad/{d}/*.jsonl') for l in open(f) if l.strip().endswith('}')]
+  for s in('normal','easy'):
+    for w in('sure','ordinary','child'):
+      P=[p for p in R if p['set']==s and p['who']==w and not p['runs']]; n=len(P)
+      if not n: continue
+      st=collections.Counter(); steps=0; F=[]
+      for p in P:
+        k=0
+        for q in p['fell']:
+          if step(q): steps+=1; continue
+          st[SF[int(re.match(r'F(\d+)',q)[1])-1]]+=1; k+=1
+        F.append(k)
+      print(d,s,w,n,'falls',round(sum(F)/n,2),[round(st[k]/n,2) for k in range(1,9)],'none in',F.count(0),'most',max(F),'| steps down on purpose left out',round(steps/n,2),'hearts',round(sum(p['hearts'] for p in P)/n,2))

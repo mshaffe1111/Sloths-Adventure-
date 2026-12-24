@@ -7,9 +7,9 @@ def rep(a,b,n=1):
     assert s.count(a)==n,(s.count(a),a[:90]); s=s.replace(a,b)
 s="// ENG-BOTS2 12-23: DIRECT-56's tower78.mts with the shared hand 1.2 on it (hand.ts HANDS, HABITS), by the game's own touch. _w78.ts <normal|easy> <hand> <from seed> <plays>\n"+s
 rep("const R = new URL('../../../../', import.meta.url).href;","const R = new URL('../../', import.meta.url).href;")
-rep("const ID = '7-96', runs = Number(process.argv[2] ?? 20), ONE = process.argv[3], N = FLIGHTS.length;","const ID = '7-96', N = FLIGHTS.length; const { HANDS: SH, HABITS: B } = await import(R + 'tools/difficulty/hand.ts'); const ramp = (v: number, [a, b]: readonly [number, number]) => Math.max(0, Math.min(1, (v - a) / (b - a)));")
+rep("const REAL = !process.env.TOY, ID = REAL ? '7-8' : '7-96', runs = Number(process.argv[2] ?? 20), ONE = process.argv[3], N = FLIGHTS.length;","const REAL = !process.env.TOY, ID = REAL ? '7-8' : '7-96', N = FLIGHTS.length; const { HANDS: SH, HABITS: B } = await import(R + 'tools/difficulty/hand.ts'); const ramp = (v: number, [a, b]: readonly [number, number]) => Math.max(0, Math.min(1, (v - a) / (b - a)));")
 rep("sim.safe = false; delete sim.e.updateCamera;","sim.safe = false; delete sim.e.updateCamera; sim.useRealInput();")
-rep("let inside = false, done = 0;","const L = SH[hand], tried: Record<string, [number, number]> = {}, stills: Array<[number, string]> = []; let done = 0, leapName = '', idleAt = '', lean = NaN, back = 0;\n    const flightAt = (z: number) => { let i = 0; while (i < N && footOf(i + 1) <= z + 5) i++; return i; };\n    const think = () => (r() < 1 / L.early ? pause(B.stood) : pause(B.see + r() * L.late));")
+rep("let inside = false, done = 0;","const L = SH[hand], tried: Record<string, [number, number]> = {}, stills: Array<[number, string]> = []; let done = 0, leapName = '', idleAt = '', lean = NaN, thumb9 = 0;\n    const flightAt = (z: number) => { let i = 0; while (i < N && footOf(i + 1) <= z + 5) i++; return i; };\n    const think = () => (r() < 1 / L.early ? pause(B.stood) : pause(B.see + r() * L.late));")
 rep("still = Object.keys(pad).length ? 0 : still + DT;","if (Object.keys(pad).length || !p.grounded) { if (still > 1.5) stills.push([+still.toFixed(1), idleAt]); still = 0; } else { still += DT; if (still <= 1) idleAt = `flight ${flightAt(h()) + 1}, ${act}`; }")
 rep("if (act === 'over the tiles') { knewTile = true; }","if (leapName) tried[leapName][1]++; if (act === 'over the tiles') { knewTile = true; }")
 rep("u += off(H.x * 0.5); for (let k = 0; k < 150","for (let k = 0; k < 150")
@@ -36,13 +36,18 @@ s=s[:i]+"""    /** hand.ts cross(), one leap in the mirror picture: to the floor
     };"""+s[j:]
 rep("const push = () => { for (let k = 0; k < 14 &&","const push = () => { const n9 = (0.25 + B.see + r() * L.late * 0.5) / DT; for (let k = 0; k < n9 &&")
 a="const slack = hand === 'sure' ? 14 : hand === 'ordinary' ? 26 + off(12) : 34 + off(16); return ['against the wind', () => { if ((U() - up) * d > slack) go(up, 5); else f({}); }]; }"
-rep(a,"return ['against the wind', () => { const o = (U() - up) * d; if (back > 0) { back -= DT; f(side(-d)); return; } if (o > 14) { if (Number.isNaN(lean)) lean = r() * L.late; lean -= DT; if (lean <= 0) { lean = NaN; back = Math.max(0.067, o / 285 + 0.05 + (r() - 0.5) * L.late * 0.5); f(side(-d)); return; } } f({}); }]; }")
-rep("const [name, how] = next(); act = name;","const [name, how] = next(); if (name !== 'against the wind') { back = 0; lean = NaN; } act = name;")
+rep(a,"return ['against the wind', () => { const o = (U() - up) * d; if (thumb9 > 0) { thumb9 -= DT; f(side(-d)); return; } if (o > 14) { if (Number.isNaN(lean)) lean = r() * L.late; lean -= DT; if (lean <= 0) { lean = NaN; thumb9 = Math.max(0.067, o / 285 + 0.05 + (r() - 0.5) * L.late * 0.5); f(side(-d)); return; } } f({}); }]; }")
+rep("const [name, how] = next(); act = name;","const [name, how] = next(); if (name !== 'against the wind') { thumb9 = 0; lean = NaN; } act = name;")
 a="pause(Math.max(0.03, H.wait * (0.6 + 0.8 * r()) * (cracked(here) ? 0.5 : 1)));"; rep(a,"think();")
-rep("waits, at, hearts, end:","waits, at, hearts, tried, stills: stills.sort((a, b) => b[0] - a[0]).slice(0, 4), knocks: FLIGHTS.map((_: any, i: number) => w.log.filter((q: any) => q.what === 'knock' && q.id === `S${i}`).length), blown: w.log.filter((q: any) => q.what === 'left it').length, end:")
+rep("waits, at, hearts, back, end:","waits, at, hearts, tried, stills: stills.sort((a, b) => b[0] - a[0]).slice(0, 4), knocks: FLIGHTS.map((_: any, i: number) => w.log.filter((q: any) => q.what === 'knock' && q.id === `S${i}`).length), blown: w.log.filter((q: any) => q.what === 'left it').length, end:")
 # (the hard place: fallen off, he goes up to the knocking place again at once and knocks; DIRECT-56's script stood at the foot till the stone was in again, and unlearnt his beat meanwhile)
 rep("        const l = ledges(i)[0];\n        if (G.clock) return","        const l = ledges(i)[0];\n        if (G.clock && here?.k !== 'spot') return ['to the sill', () => { go(170); hop(258, sp - y); push(); }];\n        if (G.clock) return")
 rep("const till = t + Math.max(0.05, dwell + off(H.off));","const till = t + (s().stones[i].out >= 1 && s().stones[i].stay < 3 ? 0.05 : Math.max(0.05, dwell + off(H.off)));")
+# the slow hand: thinks 2 to 5 s before every move; LEARNS=0.6: back at the same step he thinks only so much of the time before, down to the ordinary hand's
+rep("const { HANDS: SH, HABITS: B }","const { HANDS: SH0, HABITS: B }"); rep("const ramp = (v: number","const SH: any = { ...SH0, slow: { late: 0.35, early: 1e9 } }; const ramp = (v: number")
+rep("    const think = () => (","""    const seen9: Record<string, number> = {}, slowly = () => { const k = `${flightAt(h())} ${act}`, n = (seen9[k] = (seen9[k] ?? -1) + 1), q = Number(process.env.LEARNS ?? 1); return Math.max(B.see + r() * L.late, (2 + r() * 3) * q ** n); };
+    const think = () => hand === 'slow' ? pause(slowly()) : (""")
+rep("const HANDS: any = {","const HANDS: any = { slow: { wait: 0.35, x: 14, t: 0.06, half: 0.03, first: 0.35, learns: 0.25, off: 0.16, wrong: 0.33 },")
 k=s.index("const med = ")
 s=s[:k]+"""const [SET, HAND, FROM, PLAYS] = process.argv.slice(2); if (process.env.TR) { const q = climb(HAND, +FROM, SET === 'easy'); console.log(JSON.stringify(q.fell)); } else for (let k = +FROM; k < +FROM + +PLAYS; k++) { const q = climb(HAND, k, SET === 'easy', 900); console.log(JSON.stringify({ set: SET, who: HAND, runs: !!process.env.RUNS, seed: k, done: q.done, t: +q.t.toFixed(1), fell: q.fell, hearts: q.hearts, knocks: q.knocks, blown: q.blown, stills: q.stills, tried: q.tried, end: q.done ? '' : q.end })); }
 """
