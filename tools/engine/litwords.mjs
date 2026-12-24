@@ -1,5 +1,5 @@
 /**
- * THE NINE LIT WORDS on the real page (ENG-W6HERD; litWord.ts, toy 7-73), on the smallest phone upright (320 x 568) and sideways, dark and lit: one picture of all nine, and the
+ * THE NINE LIT WORDS on the real page (ENG-W6HERD; litWord.ts, toy 7-45), on the smallest phone upright (320 x 568) and sideways, dark and lit: one picture of all nine, and the
  * measures no headless test has: the face is the game's, each slab fits the view beside him, how high a letter stands (css px).
  *   node tools/engine/litwords.mjs <out dir> [port]
  */
@@ -19,12 +19,12 @@ const open = async (page) => {
   await page.goto(`http://127.0.0.1:${port}/?layout=1&lessons=off`, { timeout: 180000 });
   for (let k = 0, stood = 0; k < 90; k++) {
     await sleep(1000);
-    const s = await page.evaluate(() => (typeof window.__play !== 'function' ? 'no' : window.__engine?.()?.currentStage?.config?.id === '7-73' ? 'there' : 'play')).catch(() => 'no');
+    const s = await page.evaluate(() => (typeof window.__play !== 'function' ? 'no' : window.__engine?.()?.currentStage?.config?.id === '7-45' ? 'there' : 'play')).catch(() => 'no');
     if (s === 'there' && ++stood >= 6) return;
     if (s !== 'there') stood = 0;
-    if (s === 'play' && k % 6 === 3) await page.evaluate(() => { window.__play('7-73'); }).catch(() => {});
+    if (s === 'play' && k % 6 === 3) await page.evaluate(() => { window.__play('7-45'); }).catch(() => {});
   }
-  throw new Error('the toy 7-73 does not open');
+  throw new Error('the toy 7-45 does not open');
 };
 try {
   for (const [name, width, height] of [['upright', 320, 568], ['sideways', 568, 320]]) {

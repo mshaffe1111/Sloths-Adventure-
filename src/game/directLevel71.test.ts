@@ -108,3 +108,15 @@ test('Q: who rides the tile down stands on the face, and its gate is open for go
     assert.equal(v.face.runs[FACES.keep].phase, 'rest', `${s}: it shut again`);
   }
 });
+
+test('MIND stays dark while he runs along under the door, and lights as he comes to it', () => {
+  for (const s of BOTH) {
+    const v = road71(s), { sim } = v, h = new Hand(v, 0.35, 1), word = (sim.e.pieces as unknown as Array<{ kind: string; runs?: Array<{ u: number }> }>).find((q) => q.kind === 'litWord')!, lit = () => (word as unknown as { runs: Array<{ u: number }> }).runs[0].u > 0;
+    Object.assign(sim.p, { x: Y71.keep - 330, y: Y71.top, vx: 0, vy: 0, grounded: true });
+    h.walk(Y71.keep, 14, 8); h.wait(1);
+    assert.ok(!lit(), `${s}: it lit with him on the road below`);
+    Object.assign(sim.p, { x: Y71.door + 140, y: Y71.last, vx: 0, vy: 0, grounded: true });
+    h.wait(1.5);
+    assert.ok(lit(), `${s}: he is at the door, and it is dark`);
+  }
+});
