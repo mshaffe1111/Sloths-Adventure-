@@ -212,7 +212,7 @@ export class DugHallPiece implements StagePiece {
       // (it opens: out here the first shaft still goes, from its foot up, the last of it before his eyes)
       if (this.mode === 'fall') this.lookDown(host);
       if (this.t < this.long) return;
-      this.mode = 'open'; this.look = null; this.brink = true; this.lipped = 0;
+      this.mode = 'open'; this.look?.free?.(); this.look = null; this.brink = true; this.lipped = 0;
     }
     this.lookDown(host);
     // (his thumb came down while it fell, and is down still: that takes him to the edge of his own shaft and no further. Let go of once, or off his feet by a press, it is his again)
@@ -347,10 +347,16 @@ export class DugHallPiece implements StagePiece {
       const L = Math.max(h.x0, x0), R = Math.min(right, x1);
       // (the ground beside the hall ends in a ragged edge, as at a cliff: earth behind it, or a strip of sky lay between the two)
       if (!this.joins) { this.joins = []; for (const q of this.stage.platforms) if (q.type === 'solid' && q.style && q.width > 90) { const side = Math.abs(q.x - right) < 3 ? 'r' : Math.abs(q.x + q.width - h.x0) < 3 ? 'l' : null; if (side) this.joins.push({ side, y: q.y + P.JOIN.under, h: q.height - 2 * P.JOIN.under }); } }
-      for (const q of this.joins) P.joinOn(ctx, q.side, q.side === 'r' ? right - 1 : h.x0 + 1, q.y, q.h, h.x0, h.y, box);
-      for (let r = 1; r < h.rows.length; r++) for (let c = 0; c < n; c++) if (!rockAt(h, c, r)) { const X = leftOf(h, c), y = topOf(h, r); if (X < R && X + BAY.w > L && y < y1 && y + BAY.h > y0) { P.runOn(ctx, 'back', X, y, BAY.w, BAY.h + 1, h.x0, h.y, box); ctx.fillStyle = `rgba(6, 7, 9, ${Math.min(0.5, 0.06 * r)})`; ctx.fillRect(X, y, BAY.w, BAY.h + 1); } }
+      for (const q of this.joins) P.joinOn(ctx, q.side, q.side === 'r' ? right - 1 : h.x0 + 1, q.y, q.h, h.x0, h.y, box, 'earth', q.h > 400 ? P.JOIN.deep : P.JOIN.wide);
+      for (let r = 1; r < h.rows.length; r++) for (let c = 0; c < n; c++) if (!rockAt(h, c, r)) { const X = leftOf(h, c), y = topOf(h, r); if (X < R && X + BAY.w > L && y < y1 && y + BAY.h > y0) { const t = r === 1 ? P.CROWN : 0; if (t) P.crown(ctx, X, y); P.runOn(ctx, 'back', X, y + t, BAY.w, BAY.h + 1 - t, h.x0, h.y, box); ctx.fillStyle = `rgba(6, 7, 9, ${Math.min(0.3, 0.035 * (r - 1))})`; ctx.fillRect(X, y, BAY.w, BAY.h + 1); } }
       const lit = (c: number) => c >= 0 && c < n && !rockAt(h, c, 1) && !this.drops.some((d) => d.c === c && d.at > this.now);
       for (let c = 0; c < n; c++) { if (leftOf(h, c) > x1 || leftOf(h, c + 1) < x0 || !lit(c)) continue; let k = 1; while (!rockAt(h, c, k + 1)) k++; P.over(ctx, 'sun', leftOf(h, c), h.y, BAY.w, topOf(h, k + 1) - h.y); P.over(ctx, 'pool', leftOf(h, c) + 10, topOf(h, k + 1) - 13, BAY.w - 20, 20); }
+      const w = this.hollow();
+      if (w) {
+        // (his way out runs on under the rock over it: the old wall stands behind him there too, stones over his head, and before the hall has fallen its earth beside him, broken, not cut)
+        P.runOn(ctx, 'back', right, w.y, w.w, BAY.h, h.x0, h.y, box); P.joinOn(ctx, 'r', right + w.w, w.y, BAY.h, h.x0, h.y, box, 'back'); P.underside(ctx, right, w.y, w.w);
+        if (rockAt(h, n - 1, w.r)) P.dawn(ctx, right, w.y, w.w, BAY.h);
+      }
       this.drawDoor(ctx);
       return;
     }
@@ -376,6 +382,8 @@ export class DugHallPiece implements StagePiece {
     // (deeper than any screen shows under his feet: upright a strip of sky lay under the ground)
     if (paint) P.runOn(ctx, 'earth', h.x0, foot, right - h.x0, 1200, h.x0, h.y, box); // [ENG-W6MUD]
     else { ctx.fillStyle = GRAY.deep; ctx.fillRect(h.x0, foot, right - h.x0, 1200); }
+    // [ENG-W6MUD] (before it has fallen: its earth ends broken beside his way out)
+    const way = paint ? this.hollow() : null; if (way && rockAt(h, n - 1, way.r)) P.sides(ctx, right, way.y, { floor: false, roof: false, left: true, right: false });
     // the edge, side by side, and the marks of his claws on it
     ctx.lineCap = 'round';
     // (a column that has still to fall looks whole)
@@ -415,6 +423,15 @@ export class DugHallPiece implements StagePiece {
     if (this.stage.gray) for (const { it } of this.things) if (!it.collected) drawStand(ctx, it.type === 'heart' ? 'heart' : 'petal', it.x, it.y, 24, MATERIALS.stone);
     this.drawDrops(ctx, x0, y0, x1, y1);
     if (this.grit.length) { const was = ctx.globalAlpha; ctx.fillStyle = MATERIALS.stone.open; for (const g of this.grit) { ctx.globalAlpha = was * Math.min(1, g.t / 0.3) * 0.8; ctx.beginPath(); ctx.arc(g.x, g.y, g.r, 0, Math.PI * 2); ctx.fill(); } ctx.globalAlpha = was; }
+  }
+  /** [ENG-W6MUD] the rest of his way out, past the hall's side, under the rock that goes on over it: how high it begins, how far that rock reaches (px), its row */
+  private under: { y: number; w: number; r: number } | null | undefined;
+  private hollow() {
+    if (this.under === undefined) {
+      const h = this.hall, d = h.falls?.door, right = leftOf(h, dugCols(h)), y = d ? topOf(h, d.r) : 0, q = d && this.stage.platforms.find((p) => p.type === 'solid' && Math.abs(p.x - right) < 3 && Math.abs(p.y + p.height - y) < 3);
+      this.under = q ? { y, w: q.width, r: d!.r } : null;
+    }
+    return this.under;
   }
   /** [ENG-W6MUD] where the ground stands against the hall's two sides */
   private joins: Array<{ side: 'l' | 'r'; y: number; h: number }> | null = null;
@@ -504,7 +521,8 @@ export class DugHallPiece implements StagePiece {
       ctx.beginPath(); ctx.rect(0, 0, w, hh); ctx.moveTo(him.x + r, him.y); ctx.arc(him.x, him.y, r, 0, Math.PI * 2); ctx.clip('evenodd');
     }
     ctx.globalAlpha = was * (this.handed ? 1 : Math.min(1, t / 0.25));
-    ctx.fillStyle = look.round; ctx.fillRect(0, 0, w, hh);
+    // (the stage lies dimmed round it as it did round the picture; a phone turned meanwhile: dark)
+    if (!look.world?.(ctx, w, hh)) { ctx.fillStyle = look.round; ctx.fillRect(0, 0, w, hh); }
     // (each shaft that goes jolts it)
     const j = this.jolt < 0 ? 0 : Math.max(0, 1 - (t - this.jolt) / 0.22) * Math.min(4, a * 0.09);
     ctx.translate(Math.sin(t * 90) * j, Math.cos(t * 71) * j);
@@ -513,7 +531,7 @@ export class DugHallPiece implements StagePiece {
     for (const q of his) {
       if (this.went.has(q.x)) continue;
       const x = R.x + q.x * a, y = R.y + q.y * b, s = (q.x * 7 + q.y * 5) % 4;
-      ctx.globalAlpha = top; if (drawGoing(ctx, q.x, q.y, x, y, a, b, crack, s % 2 > 0)) continue; // [ENG-W6MUD]
+      ctx.globalAlpha = top; if (drawGoing(ctx, q.x, q.y, x, y, a, b, crack)) continue; // [ENG-W6MUD]
       ctx.globalAlpha = top * crack * 0.5; ctx.fillStyle = GRAY.rock; ctx.fillRect(x, y, a + 0.5, b + 0.5);
       // (the cracks run ahead of the gray: it is a floor that is about to go, not his dig taken back)
       ctx.globalAlpha = top; ctx.strokeStyle = GRAY.line; ctx.lineWidth = Math.max(1.2, a * 0.05); ctx.lineJoin = ctx.lineCap = 'round';
@@ -531,7 +549,7 @@ export class DugHallPiece implements StagePiece {
       ctx.globalAlpha = top * Math.min(1, (1 - u) * 2.5);
       const x = R.x + q.x * a, y = R.y + q.y * b + b * 6 * u * u;
       if (look.piece) look.piece(ctx, q, x + 1, y + 1, a - 2, b - 2); else { ctx.fillStyle = GRAY.rock; ctx.fillRect(x + 1, y + 1, a - 2, b - 2); }
-      if (drawGoing(ctx, q.x, q.y, x, y, a, b, 0.6, (q.x * 7 + q.y * 5) % 2 > 0) && P.HALL.load()) { P.over(ctx, 'broken', x, y, a, b); continue; } // [ENG-W6MUD]
+      if (drawGoing(ctx, q.x, q.y, x, y, a, b, 0.9) && P.HALL.load()) { P.over(ctx, 'broken', x, y, a, b); continue; } // [ENG-W6MUD]
       ctx.strokeStyle = GRAY.line; ctx.lineWidth = Math.max(1.2, a * 0.05); ctx.strokeRect(x + 2, y + 2, a - 4, b - 4);
     }
     // (there is one of him: gone from where he was before he is by his shaft)
@@ -557,7 +575,7 @@ export class DugHallPiece implements StagePiece {
     const h = this.hall, d = h.falls?.door;
     if (!d || h.out === undefined || this.drops.some((q) => q.c >= d.c && q.at > this.now)) return;
     const x = leftOf(h, d.c + 1), y = topOf(h, d.r), n = leftOf(h, dugCols(h));
-    if (P.HALL.load()) { P.over(ctx, 'dawn', x, y, n - x, BAY.h); P.HALL.put(ctx, 'lintel', x, y - 2); return; } // [ENG-W6MUD]
+    if (P.HALL.load()) { P.dawn(ctx, x, y, n + (this.hollow()?.w ?? 0) - x, BAY.h); P.HALL.put(ctx, 'lintel', x, y - 2); return; } // [ENG-W6MUD]
     if (n > x) { ctx.fillStyle = GRAY.door; ctx.fillRect(x, y, n - x, BAY.h); }
     ctx.fillStyle = GRAY.line; ctx.fillRect(x - 30, y, 60, 18); ctx.fillRect(x - 20, y + 18, 40, 8); // (its lintel alone: a post stood in it like a gate that is shut)
   }
