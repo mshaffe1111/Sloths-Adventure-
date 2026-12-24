@@ -3,6 +3,7 @@
  * the other flicks up. It sets nothing in the game. TOY=night-tree npx vite -c tools/testlink/vite.testlink.config.ts --port 5214, then
  *   node tools/inspect/treeTouch.mjs <out dir> [w88|quiet|light7|first] [react 9] [most seconds 240] [easy]        ONLY=upright|sideways
  * (one flick for one jump: the hand asks until it sees him rise; and it has got used to the three steps a touch takes.)
+ * THUMB=6: the hand's own thumbs 0.2 s late besides, and sloppy; not home in time: his last minute, a line every 4 s.
  * How long till he sleeps in the last hollow, flicks that did not jump, what happened. Red: a page error, or no end.
  */
 import fs from 'node:fs';
@@ -18,7 +19,7 @@ for (const [name, W, H] of [['upright', 390, 844], ['sideways', 844, 390]].filte
   if (what !== 'w88') { await page.tap('.ft-chip'); await page.locator('.ft-pick > button').nth(['w88', 'quiet', 'light7', 'first'].indexOf(what)).tap(); await up(); }
   await page.waitForTimeout(400);
   // (the hand looks after every step of the game, as it does in the count; what it wants is read from outside)
-  await page.evaluate(async ([react, seed]) => { const m = await import('/tools/inspect/treeHand.ts'), e = window.__toy.engine(), P = e.pieces.find((q) => q.kind === 'nightTree'), hand = new m.TreeHand(P, react, false, seed, false), was = e.update.bind(e); hand.lag = 3; window.__want = { n: 0, press: 0 }; let last = -99, sky = false; e.update = (dt) => { was(dt); const q = hand.pad(e.player), w = window.__want; w.n++; w.l = !!q.left; w.r = !!q.right; w.j = !!(q.jump || q.press); if (q.press && (e.player.grounded ? w.n - last > 9 : !sky)) { w.press++; last = w.n; sky = !e.player.grounded; } if (e.player.grounded) sky = false; }; window.__P = P; window.__e = e; }, [Number(react), Number(process.env.SEED || 5)]);
+  await page.evaluate(async ([react, seed, thumb]) => { const m = await import('/tools/inspect/treeHand.ts'), e = window.__toy.engine(), P = e.pieces.find((q) => q.kind === 'nightTree'), hand = new m.TreeHand(P, react, false, seed, false), was = e.update.bind(e); hand.lag = 3; hand.thumb = thumb; if (thumb) hand.sloppy = { x: 25, vy: 180 }; window.__want = { n: 0, press: 0 }; let last = -99, sky = false; e.update = (dt) => { was(dt); const q = hand.pad(e.player), w = window.__want; w.n++; if (w.n % 30 === 0) { const T = P.tree, who = T.beasts.filter((b) => b.mode !== 'bed').map((b) => `${b.kind} ${b.mode} ${b.up}`).join(', '); (window.__W ??= []).push(`${w.n / 30} s: he ${Math.round(e.player.x - T.r.x)},${Math.round(T.r.floor - e.player.y)}; ${who || 'all in bed'}`); } w.l = !!q.left; w.r = !!q.right; w.j = !!(q.jump || q.press); if (q.press && (e.player.grounded ? w.n - last > 9 : !sky)) { w.press++; last = w.n; sky = !e.player.grounded; } if (e.player.grounded) sky = false; }; window.__P = P; window.__e = e; }, [Number(react), Number(process.env.SEED || 5), Number(process.env.THUMB || 0)]);
   const cdp = await ctx.newCDPSession(page), on = new Map(), send = (type, pts) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: pts }), all = () => [...on].map(([id, [x, y]]) => ({ id, x, y }));
   const sx = W * 0.22, sy = H * 0.8, fx = W * 0.78, fy = H * 0.85; let seen = 0, flicks = 0, lost = 0, since = 0; const t0 = Date.now(); const slow = []; let steer = 0, done = false, jumpsAt = null;
   while ((Date.now() - t0) / 1000 < Number(most)) {
@@ -31,6 +32,7 @@ for (const [name, W, H] of [['upright', 390, 844], ['sideways', 844, 390]].filte
     await page.waitForTimeout(12);
   }
   const log = await page.evaluate(() => { const o = {}; for (const e of window.__P.log) o[e.what] = (o[e.what] || 0) + 1; return JSON.stringify(o); }), n = await page.evaluate(() => window.__want.n), sec = (Date.now() - t0) / 1000;
+  if (!done) console.log(`${name}, his last minute:\n  ` + (await page.evaluate(() => window.__W.slice(-60).filter((_, i) => i % 4 === 0))).join('\n  '));
   await page.waitForTimeout(600); await page.screenshot({ path: `${out}/${name}-${what}-${react}-end.png` });
   if (!done || errors.length) bad++;
   console.log(`${done ? '     ' : 'RED  '}${name} ${what}${easy ? ' easy' : ''} looks ${(react / 30).toFixed(1)} s late: ${done ? 'all in bed, he too' : 'NOT ENDED'} after ${(n / 30).toFixed(0)} s of play (${sec.toFixed(0)} s real); ${flicks} flicks, ${lost} without a jump, a flick takes ${slow.sort((a, b) => a - b)[slow.length >> 1]} ms (a person's 60 to 90); ${log} ${errors.slice(0, 2)}`);

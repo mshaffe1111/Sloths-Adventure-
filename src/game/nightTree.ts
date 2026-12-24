@@ -46,6 +46,8 @@ export const TREE = {
   still: 0.6, his: 60, snore: 4.5,
   /** everybody in bed and no thumb down, so long (s): he goes home of himself, so fast along a bough and by the bark (px/s) */
   alone: 1.6, pads: 150, bark: 210,
+  /** his paws have a bough's end from so far under it, and so far beside it (px): one hop up a storey, if his thumb goes its way (the lead: the thinking here is who and when, not the hop) */
+  hand: 64, wide: 52,
   /** they fall (px/s a second, px/s); she runs up the bark (px/s) */
   g: 1800, down: 620, climb: 280,
   /** she has strolled so long on a storey before she goes up from it (s): he has that time to be under her; and at the foot, where no bump tells, so long */
