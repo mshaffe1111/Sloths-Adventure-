@@ -150,7 +150,7 @@ export class TroopPiece implements StagePiece {
   private look(host: PieceHost) {
     if (!this.holdsHim()) return;
     const rows = this.row.monkeys, m = rows[this.by >= 0 ? this.by : this.from], p = host.player;
-    BOX.x0 = m.x - 180; BOX.x1 = m.x + 180; BOX.y0 = Math.min(m.y - 10, p.y - 110); BOX.y1 = Math.max(m.y + TROOP.L + 95, p.y + 6);
+    BOX.x0 = m.x - 226; BOX.x1 = m.x + 226; BOX.y0 = Math.min(m.y - 10, p.y - 110); BOX.y1 = Math.max(m.y + TROOP.L + 95, p.y + 6);
     // (everyone he may go on to from here)
     for (const k of onward(rows, rows.indexOf(m))) { const q = rows[k]; BOX.x0 = Math.min(BOX.x0, q.x - (q.sits ? q.sits : 60)); BOX.x1 = Math.max(BOX.x1, q.x + 70); BOX.y0 = Math.min(BOX.y0, q.y - (q.sits ? 110 : 16)); }
     if (this.fly) { BOX.x0 = Math.min(BOX.x0, p.x - 50); BOX.x1 = Math.max(BOX.x1, p.x + 50); }
