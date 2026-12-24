@@ -46,8 +46,22 @@ If Matt keeps 7-7's old name, only the first two words change. The find's own li
 | 7-8 | "You take that side. I'll race you." | no race any more, neither gets up alone. **NEW:** "You take that side. I'll knock." (6): it teaches, too |
 | 7-9 | "I know. I know." · "It wants all four of us." | **leave them out:** fingers and eyes say it, and the hall is quiet |
 | 7-10 | "He does what I did. Only later." (first ring) · "He wants to finish. I'll stand still." (round 3, only for whoever can't find it) | the second is the first "still" in the world |
-**The finds:** the note stands in 7-2 and the bear in 7-7. The album, the ribbon and the snail I found in no new level. The album belongs in 7-8's room of the ten friends (the plan says so); its line "A photo album in a fern." then: "World 7, hidden. Among ten friends." And Dot's hint names "The Upper Temple": the new name, once Matt has said yes.
+**The finds:** the note stands in 7-2 and the bear in 7-7. The snail is DIRECT-61's, in 7-3, with its hint (12:18 PM). The album and the ribbon I found in no new level. The album belongs in 7-8's room of the ten friends (the plan says so); its line "A photo album in a fern." then: "World 7, hidden. Among ten friends." And Dot's hint names "The Upper Temple": the new name, once Matt has said yes.
 
 ## 6. Read, and right as it is
 The opening chapter whole ("Ten, and him." · "It took four minutes to say good morning."). The halfway scene. 7-1's "Cracked tiles. Don't stand still." (the lesson card and his line exclude each other already). 7-2 "Bless you." 7-3's three lines. 7-4's five. 7-6's two and Flicker's. The nine words, each once. All four lines when he is hurt. The clues of 7-1, 7-4, 7-5, 7-10; the new ones for 7-2, 7-6, 7-7 from yesterday.
 NOT CHECKED: where `wayside.ts` fires in a level laid by hand; the pages a level shows only in the app (lessons on a new save).
+
+## 7. For ENG-W6A's questions (Thu 12:25 PM); all of it NEW, past the lead first
+**If Matt keeps an old name:** the bear: "The Photograph. High shelf. I could fly up. You'll need somebody big." (11)
+**The note, 7-2** (it lies on the path at the very foot): "The Same Three Stones. At the very foot, before you climb." (11) · old name: "Brown Vines. At the very foot, before you climb." (9)
+**The album, 7-8** (true only once it lies in the room of the ten): "See You at the Top. Rest with the ten friends. Look there." (12) · old name: "The Upper Temple. Rest with the ten friends. Look there." (10)
+**Lines on the way.** Best is none where I wrote OUT. If every level must have one:
+| Level | Voice, place | Line |
+|---|---|---|
+| 7-3 | narrator, half | Ten stone faces, ten stone backs. He nods to each one as he goes up. (15) |
+| 7-4 | narrator, start | The hall is empty, and very tidy. Somebody used to sweep here. (12) |
+| 7-5 | *none: the level says its own* | |
+| 7-7 | Pokey, at the rest | *stays, it is truer than before:* A ledge just Dot's size, for complaining from. I check it anyway. |
+| 7-8 | narrator, half, never near the top | Through the gaps in the wall he can see a friend, climbing too. (13) |
+| 7-9 | Pokey, start | They got here first. I'm late. It feels like home. (10) |
