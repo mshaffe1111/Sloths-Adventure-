@@ -2,9 +2,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import './headlessDom.ts';
-import { TROOP, moments, onward, type MonkeyRow } from './troop.ts';
+import { TROOP, moments, onward, whirlAt, type MonkeyRow } from './troop.ts';
 import { MOTHERS, babyThrow, comesTo } from './babies.ts';
-import { TROOP_TOY, troopWholeLayout } from './direct/troopHarness.ts';
+import { TROOP_TOY, troopPartLayout, troopWholeLayout } from './direct/troopHarness.ts';
 import { chairToy } from './direct/chairsToy.ts';
 import type { TroopPiece } from './pieces/troopPiece.ts';
 
@@ -22,11 +22,32 @@ test('from every pair of hands there is a moment to let go, long enough for a th
 
 test('where one is asleep, a plain swing reaches nobody he may go to: he has to lean', () => {
   const asks = holds.filter(({ i }) => awake[i + 1]?.asleep);
-  assert.equal(asks.length, 2);
+  assert.equal(asks.length, 1);
   for (const { i } of asks) {
     assert.ok(!moments(awake, i, 0).some(([w]) => onward(awake, i).includes(w)), `monkey ${i + 1} plain`);
     assert.ok(moments(awake, i, 1).some(([w, a, b]) => onward(awake, i).includes(w) && b - a > 0.25), `monkey ${i + 1} leaned`);
   }
+});
+
+test('the wave: thrown on the way he came in, he goes once round over the bough, and his moment is there within the second and a half', () => {
+  const wave = holds.filter(({ m, i }) => !m.first && i > 0 && onward(awake, i).some((k) => !awake[k].sits && awake[k].x - m.x > 300));
+  assert.equal(wave.length, 3);
+  for (const { i } of wave) assert.ok(TROOP.whirl + moments(awake, i, 0).find(([w]) => w === i + 1)![1] <= 1, `monkey ${i + 1}`);
+  // (it goes in as fast as it comes out, and once round)
+  const w = (Math.PI * 2) / TROOP.T, e = 1e-4;
+  assert.ok(Math.abs(whirlAt(1, w) - Math.PI * 2) < 1e-9);
+  assert.ok(Math.abs(whirlAt(e, w) / (e * TROOP.whirl) - TROOP.wide[0] * w) < 0.05);
+});
+
+test('the pale ones get everybody once, however low and early he goes, and throw him back; the next low one goes under', () => {
+  const r = chairToy(TROOP_TOY, (s) => troopPartLayout(s, 3), 'normal'), t = r.e.pieces.find((q: { kind: string }) => q.kind === 'troop') as unknown as TroopPiece;
+  // (a tenth of a second after the hands go up, every time)
+  let asked = NaN;
+  for (let f = 0; f < 900 && !t.log.some((q) => q.what === 'down'); f++) {
+    if (t.by < 0 || t.next < 0) asked = NaN; else if (Number.isNaN(asked)) asked = r.t;
+    r.frame(t.by < 0 && !t.fly ? { right: true } : { press: Math.abs(r.t - asked - 0.1) < 0.02 });
+  }
+  assert.deepEqual(t.log.filter((q) => q.what !== 'asks').map((q) => `${q.what} ${q.who + 1}`), ['catch 12', 'throw 12', 'catch 13', 'throw 13', 'catch 14', 'back 14', 'catch 13', 'throw 13', 'down 13']);
 });
 
 test('his turn: the low mothers by a plain throw, the high ones only by a leaned one', () => {

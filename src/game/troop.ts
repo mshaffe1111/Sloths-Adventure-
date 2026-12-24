@@ -38,6 +38,8 @@ export const TROOP = {
   keeps: 0.35,
   /** a monkey that has just let go does not catch him again for this long (s) */
   after: 0.45,
+  /** he comes flying in the way he is to go on: once round over the bough with him first, in this long (s), and on. (Back and then forth he waited 1.7 s for his moment: a fault) */
+  whirl: 0.72,
   /** this far under the bough a climb began on he is lost, and set back (px) */
   lost: 330,
   /** the other troop: it has him this long (s) before it throws him back, and he is this long in the air (s) */
@@ -55,6 +57,8 @@ export interface MonkeyRow { x: number; y: number;
   back?: true;
   /** it scoops him off the ground */
   first?: true;
+  /** (with `first`) on this climb they hold up their hands only this long before the moment (s; unset: TROOP.sees). Who has missed twice gets the long warning again */
+  sees?: number;
   /** (with `first`) lost from here on, he is set down again here, at once: nothing to fall through and nothing to walk back (his x and feet) */
   home?: { x: number; y: number };
   /** it doesn't hang and doesn't catch: an old one sits on the bough whose top is `y`, `w` to either side, and waves him in there */
@@ -62,7 +66,7 @@ export interface MonkeyRow { x: number; y: number;
 /** who it may throw him on to: rows of the troop (unset: the next one) */
 export const onward = (rows: readonly MonkeyRow[], i: number): number[] => (rows[i].to ?? [1]).map((k) => i + k).filter((k) => k < rows.length);
 /** `words`: a toy's own few, over the monkey who has him then */
-export interface TroopRow { monkeys: MonkeyRow[]; words?: Array<{ at: number; text: string }> }
+export interface TroopRow { monkeys: MonkeyRow[]; words?: Array<{ at: number; text: string; /** only once the other troop has had him */ robbed?: true }> }
 /**
  * The view opened just as far as this box needs, with these two pieces placing the picture themselves (layView): the engine's own framing keeps the box clear of the HUD's band and over the thumbs, which
  * sideways left half the height unused and him a third smaller. `least`: the narrowest the view has been this way up. A box as wide as that opening, and no height, is what PieceHost.frame is given
@@ -75,9 +79,19 @@ export interface Fly { x: number; y: number; vx: number; vy: number }
 
 /** the lean `s` from now, his thumb as it is */
 export const leanIn = (lean: number, steer: number, s: number): number => Math.max(0, Math.min(1, lean + (steer ? TROOP.leanOn : -TROOP.leanOff) * s));
+/**
+ * THE LEAN IS TAUGHT BY HER WHO HAS HIM (W8-PITCH-1 hung 68 s at the first sleeper: the neighbour's rocking was never seen; the lead, 12-24). Where only a leaned throw reaches anybody and he does not
+ * lean: she leans over herself, slowly and far, to that side, looking there, comes back and looks at him; twice; then the words; and `does` s after she took him she leans for him, for `keep` s. Any lean of
+ * his own ends it at once. Once he has got on by leaning she waits `knows` s before she shows him again.
+ */
+export const TEACH = { far: 1.5, slow: 1.7, times: 2, does: 8, keep: 4.6, knows: 4 } as const;
+/** a lean let go stays on this long (s): one thumb alone can hold to the side, and then flick */
+export const LINGERS = 0.6;
 export const eyesOpen = (m: MonkeyRow, t: number): boolean => !m.asleep && (!m.dozes || (((t - (m.dozes.at ?? 0)) % m.dozes.every) + m.dozes.every) % m.dozes.every < m.dozes.open);
 /** how far it hangs out at phase `f` (rad; 0 the middle on its way to the right) */
 export const hangAt = (f: number, lean: number): number => (TROOP.wide[0] + (TROOP.wide[1] - TROOP.wide[0]) * lean) * Math.sin(f);
+/** how far round he is, `u` (0..1) of the way through the whirl: it begins and ends as fast as the swing goes through its middle */
+export const whirlAt = (u: number, w: number): number => { const v = TROOP.wide[0] * w * TROOP.whirl; return v * u + (Math.PI * 2 - v) * u * u * (3 - 2 * u); };
 export const handsAt = (m: MonkeyRow, a: number): { x: number; y: number } => ({ x: m.x + Math.sin(a) * TROOP.L, y: m.y + Math.cos(a) * TROOP.L });
 /** the way he goes if it lets go at phase `f`: 1 right, -1 left (just past the turn, still the way he came) */
 export const wayAt = (f: number): 1 | -1 => (Math.cos(f - TROOP.late * Math.PI * 2) >= 0 ? 1 : -1);

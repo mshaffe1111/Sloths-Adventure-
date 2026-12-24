@@ -31,15 +31,16 @@ export function troopWholeLayout(s: Setting): DirectLayout {
   const F0 = 4900, floors: Floor[] = [], easy = s === 'easy';
   // 1
   const x1 = 620, p1 = F0 - 330, L1 = p1 - UP * 2 + 100, l1 = x1 + 245;
-  // 2: along the first bough; its end is over the drop to the first floor
-  const x2 = 1400, p2 = L1 - 330, L2 = p2 - 265 - UP * 4 + 100, l2 = x2 + D + 245;
+  // 2, A WIDE WAVE SIDEWAYS: past the one asleep, then long throws nearly level, up a little and up less, each with a whirl; its end is over the drop to the first floor
+  const x2 = 1400, p2 = L1 - 330, top2 = p2 - 265 - 100 - 20 - 100, e2 = x2 + D + 340 + 400 + 340, L2 = top2 + 100, l2 = e2 + 245;
   // 3
   const x3 = l2 + 560, p3 = L2 - 330, L3 = p3 - UP + 270, l3 = x3 + D + 215;
-  // 4
-  const x4 = l3 + 560, p4 = L3 - 330, L4 = p4 - UP * 6 - 265 + 270, l4 = x4 + D + 215;
+  // 4, NO FLOOR, STRAIGHT UP a chimney of them
+  const x4 = l3 + 560, p4 = L3 - 330, N = 160, U4 = 175, high = p4 - U4 * 6 - 232, L4 = high + 270, l4 = x4 + N + 215;
   const W = l4 + 1640;
-  floors.push(block(0, l2 + 200, F0, 300), block(l1, x2 + 330, L1, 40), block(l2, x3 + 110, L2, 40), block(l3, x4 + 110, L3, 40), block(l4, W, L4, 60));
-  const every = easy ? 3.6 : 3;
+  floors.push(block(0, 2600, F0, 300), block(l1, x2 + 330, L1, 40), block(l2, x3 + 110, L2, 40), block(l3, x4 + 110, L3, 40), block(l4, W, L4, 60));
+  // (the pair: one's eyes, then the other's, and then both shut for a breath)
+  const eye = easy ? 1.5 : 1.3, every = eye * 3;
   return {
     width: W, height: F0 + 300, spawn: { x: 180, floor: F0 }, exit: { x: W - 180, floor: L4 }, gray: 'night', fall: 'heart',
     beats: [{
@@ -48,14 +49,15 @@ export function troopWholeLayout(s: Setting): DirectLayout {
       troop: { monkeys: [
         { x: x1, y: p1, first: true }, { x: x1 + D, y: p1 - UP }, { x: x1, y: p1 - UP * 2 }, { x: l1 + 95, y: L1, sits: 95 },
         // 2
-        { x: x2, y: p2, first: true, to: [2], home: { x: x2 - 170, y: L1 } }, { x: x2 + D, y: p2 - 95, asleep: true }, { x: x2 + D, y: p2 - 265, to: [1, 2] },
-        { x: x2, y: p2 - 265 - UP, dozes: { every, open: every / 2 }, to: [2] }, { x: x2 + D * 2, y: p2 - 265 - UP, dozes: { every, open: every / 2, at: every / 2 }, to: [1] }, { x: x2 + D, y: p2 - 265 - UP * 2 }, { x: x2, y: p2 - 265 - UP * 3 }, { x: x2 + D, y: p2 - 265 - UP * 4 }, { x: l2 + 95, y: L2, sits: 95 },
+        { x: x2, y: p2, first: true, to: [2], home: { x: x2 - 170, y: L1 } }, { x: x2 + D, y: p2 - 95, asleep: true }, { x: x2 + D, y: p2 - 265 },
+        { x: x2 + D + 340, y: p2 - 365 }, { x: x2 + D + 740, y: p2 - 385 }, { x: e2, y: top2 }, { x: l2 + 95, y: L2, sits: 95 },
         // 3
         { x: x3, y: p3, first: true, home: { x: x3 - 170, y: L2 } }, { x: x3 + D, y: p3 - UP, to: [1, 2] }, { x: x3 + D * 2, y: p3 - UP - 175, back: true }, { x: l3 + 200, y: L3, sits: 200 },
         // 4
-        { x: x4, y: p4, first: true, home: { x: x4 - 170, y: L3 } }, { x: x4 + D, y: p4 - UP }, { x: x4, y: p4 - UP * 2, to: [2] }, { x: x4 + D, y: p4 - UP * 2 - 95, asleep: true }, { x: x4 + D, y: p4 - UP * 2 - 265, to: [1, 2] },
-        { x: x4, y: p4 - UP * 3 - 265, dozes: { every, open: every / 2 }, to: [2] }, { x: x4 + D * 2, y: p4 - UP * 3 - 265, dozes: { every, open: every / 2, at: every / 2 }, to: [1] }, { x: x4 + D, y: p4 - UP * 4 - 265 }, { x: x4, y: p4 - UP * 5 - 265 }, { x: x4 + D, y: p4 - UP * 6 - 265, to: [1, 2] }, { x: x4 + D * 2, y: p4 - UP * 6 - 265 - 175, back: true }, { x: l4 + 200, y: L4, sits: 200 },
-      ], words: [{ at: 4, text: 'Hold to a side: wider!' }, { at: 14, text: 'Let go early, and low!' }] },
+        { x: x4, y: p4, first: true, sees: 0.22, home: { x: x4 - 170, y: L3 } }, { x: x4 + N, y: p4 - U4 }, { x: x4, y: p4 - U4 * 2 }, { x: x4 + N, y: p4 - U4 * 2 - 232, to: [1, 2] },
+        { x: x4, y: p4 - U4 * 3 - 232, dozes: { every, open: eye }, to: [2] }, { x: x4 + N * 2, y: p4 - U4 * 3 - 232, dozes: { every, open: eye, at: eye }, to: [1] }, { x: x4 + N, y: p4 - U4 * 4 - 232 },
+        { x: x4, y: p4 - U4 * 5 - 232 }, { x: x4 + N, y: high, to: [1, 2] }, { x: x4 + N + D, y: high - 175, back: true }, { x: l4 + 200, y: L4, sits: 200 },
+      ], words: [{ at: 4, text: 'Hold to a side: wider!' }, { at: 12, text: 'Let go early, and low!', robbed: true }] },
       // 5
       babies: { x: l4 + 1000, y: L4 - 262, floor: L4, count: easy ? 9 : 12, home: W - 330 },
     }],

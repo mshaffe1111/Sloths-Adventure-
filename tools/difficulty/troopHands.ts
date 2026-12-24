@@ -11,7 +11,7 @@ import type { BabiesPiece } from '../../src/game/pieces/babiesPiece.ts';
 
 const plays = Number(process.argv[2] ?? 20), set = process.argv[3] === 'easy' ? 'easy' as const : 'normal' as const;
 const lay = troopWholeLayout(set), flags = lay.beats[0].flags as Array<{ x: number; floor: number }>, PARTS = ['1 three', '2 asleep', '3 thieves', '4 no floor', '5 his turn'];
-const hands: Array<{ name: string; react: number; wob: number; blind?: true; leans?: false }> = [{ name: 'quick 0.2', react: 0.2, wob: 0.04 }, { name: 'ordinary 0.3', react: 0.3, wob: 0.08 }, { name: 'slow 0.5', react: 0.5, wob: 0.12 }, { name: 'ordinary, late cue missed', react: 0.4, wob: 0.2 }, { name: 'BLIND', react: 0, wob: 0, blind: true }];
+const hands: Array<{ name: string; react: number; wob: number; blind?: true; leans?: false }> = [{ name: 'quick 0.2', react: 0.2, wob: 0.04 }, { name: 'ordinary 0.3', react: 0.3, wob: 0.08 }, { name: 'slow 0.5', react: 0.5, wob: 0.12 }, { name: 'ordinary, late cue missed', react: 0.4, wob: 0.2 }, { name: 'NEVER LEANS 0.3', react: 0.3, wob: 0.08, leans: false }, { name: 'BLIND', react: 0, wob: 0, blind: true }];
 const SECS = Number(process.env.SECS ?? 180);
 const only = process.env.HAND;
 const med = (l: number[]) => [...l].sort((a, b) => a - b)[l.length >> 1];
@@ -32,7 +32,8 @@ for (const h of hands) {
         if (h.blind) { if (!due) due = now + 0.2 + rnd() * 1.5; } else {
           if (asks && !was && !due) due = now + h.react + 0.07 + (rnd() - 0.5) * 2 * h.wob;
           was = asks;
-          if (his ? b.open >= 2 && b.part === 'throws' : now - since > 1.5 && !asks && !rows[t.by].back) lean = 1; else if (his) lean = 0;
+          // (the first time it leans only once the words are up: she has shown him twice by then)
+          if (h.leans === false) lean = 0; else if (his ? b.open >= 2 && b.part === 'throws' : now - since > (t.log.some((q) => q.what === 'catch' && q.who > 5) ? 1.5 : 5.3) && !asks && !rows[t.by].back) lean = 1; else if (his) lean = 0;
           if (his && b.caught === b.row.count - 1 && now - since > 1 && !due) due = now;
         }
         if (due && now >= due) { press = 2; due = 0; was = true; }
