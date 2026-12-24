@@ -9,6 +9,8 @@ It said of 7-7 "exit platform is not reachable": it reads a stage standing still
 **Proof, 27 cuts:** in every room its vine, its ledge, each stone or the hollow taken away: that wall stands, that one alone, and the check says there is no way out. Seven planted faults red.
 **The check itself was blind too:** two floors that meet at a wall's foot it walked along, right through the wall. Walls of these rooms that still stand are now handed to it as walls (`whole`). For other kinds of gate I have not looked.
 **A find for the level:** with room 4's wall down, a double jump off its highest ledge lands on the shelf in the rest, without the big stone: 6 of 24 tries on Normal, 7 on Easy, in the engine. (The try: `RealPlay`, from the ledge's end, for instance the second jump 16 frames after the first on Normal, 12 on Easy.)
+**On World 7's base (w7base-3rc10, 5f64c2b23), in 7-7's own place, by ENG-W6A's command:** OK, Normal and Easy; the line taken out: BAD, exit platform 203. Without the big stone of room 2, of room 3, one of room 6's, or without room 1's little one: the way out is out of reach again. It merges without a clash; 267 tests of 17 files around it green there. The bear's shelf in the rest stays in reach without its big stone, because of the flight above.
+**The road by one thumb on aece38c11:** both ways up, 320 s and 340 s, 5 hearts at the end, no fault.
 NOT covered: the level bots' own route (`tools/inspect/route.ts`) does not use this view; they can't lean stones.
 
 ## Leaned on, and nothing answers (Thu 12-24, on DIRECT-62's a371dfa7d)
