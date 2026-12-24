@@ -18,7 +18,7 @@ t-direct-65 at 94f2c8b11, the real app on a dev build, `?fixture=golemring`, Nor
 ## Finds, worst first
 1. **After the fight he is gone from the picture.** He has just lifted me in his hand. Then "VICTORY", and Pokey stands alone before a heap of broken stones, while a voice named Stone Idol Golem says he is sorry. A child would think: I broke him. The words say the opposite, and they are the best in the level. Still 1.
 2. **"The Photograph" is cut at both edges** on an upright phone, 390 wide (216.6 s). Still 1.
-3. **Round 2: the fist that lands on me does not count.** The ring lay in the same place beside the middle sign twice: with me under it, a heart and no sun (74 s); with me clear of it, a sun (78 s). So the old fault is cured when I step away, and I did not know that I had to. Still 5.
+3. **Round 2: the same fist in the same place, and only the second one counts.** Twice the ring lay just right of the middle sign and the fist came down there. The first time I stood left of it: a heart lost, no sun (74.4 s). The second time I stood right of it, nearer than before: no heart lost, and the sun (78.0 s). I cannot say why, and a child could not either. The third sign, with the ring beside it and me far away, counted at once (98 s). Still 5, first row and second row.
 4. **Round 3: he does not go the way I went.** I climbed to the top sign on the RIGHT, and his gold line goes up the LEFT (147 to 154 s). I had stepped to the left to be out of his way and stood in it. It cost nothing, I saw it in time. But "he does what I did" is the rule he has just taught me.
 5. **Sideways the vine is hidden.** Most of it is behind his shoulder until he climbs; only a tuft shows (31 s). I used it because I knew it. Still 4.
 
