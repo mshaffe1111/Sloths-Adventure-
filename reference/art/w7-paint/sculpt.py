@@ -11,7 +11,7 @@ def smooth(a, b, x): t = np.clip((x - a) / (b - a), 0, 1); return t * t * (3 - 2
 # ---------------- shapes: the same path strings as in the drawings
 def points(d, n=14):
     """an svg path (M L Q C Z, and small q l) as one list of points for every M"""
-    tok = re.findall(r'[A-Za-z]|-?\d*\.?\d+', d); out = []; cur = []; p = (0., 0.); i = 0; c = 'M'
+    tok = re.findall(r'[A-Za-z]|-?\d*\.?\d+(?:e[-+]?\d+)?', d); out = []; cur = []; p = (0., 0.); i = 0; c = 'M'
     def num(): nonlocal i; v = float(tok[i]); i += 1; return v
     while i < len(tok):
         if tok[i].isalpha(): c = tok[i]; i += 1

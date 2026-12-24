@@ -1,0 +1,30 @@
+--- a/src/game/greatStoneBirdArt.ts
++++ b/src/game/greatStoneBirdArt.ts
+@@ -232,7 +232,7 @@
+   ctx.save(); if (side > 0) ctx.scale(turned ? dir * w : w, 1); if (turned) for (const q of [26, -34]) toes(ctx, q, q < 0 ? 1 : -1); else for (const d of [-1, 1] as const) toes(ctx, d * 40, d); ctx.restore();
+   ctx.restore();
+ }
+-const post = () => bake('post', -36, -112, 72, 118, (g) => {
++const post = () => bake('post', -36, -126, 72, 132, (g) => {
+   stone(g, 'M-21 -92 L21 -92 L24 -46 L26 0 L-26 0 L-23 -50 Z', [-28, -94, 28, 2], { seed: 47, ink: 3.6, more: () => { crack(g, 'M-23 -62 L24 -60 M-25 -30 L25 -31', 2.2); triangles(g, [[0, -45, 0]], 9); crack(g, 'M14 -90 L9 -80 L13 -72', 1.7); } });
+   stone(g, 'M-31 -106 L30 -107 L32 -91 L-32 -90 Z', [-34, -108, 34, -88], { seed: 53, ink: 3.4 });
+   moss(g, [[-31, -104], [-14, -108], [4, -108]], 12, 21);
+--- a/src/game/stonePaint.test.ts
++++ b/src/game/stonePaint.test.ts
+@@ -8,14 +8,14 @@
+ const sizeOf = (b: Buffer): [number, number] => { const k = b.toString('latin1', 12, 16); if (k === 'VP8X') return [1 + b.readUIntLE(24, 3), 1 + b.readUIntLE(27, 3)]; if (k === 'VP8L') { const n = b.readUInt32LE(21); return [1 + (n & 0x3fff), 1 + ((n >>> 14) & 0x3fff)]; } return [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff]; };
+ 
+ test('every part of the picture lies in it, at twice its size in the game, none over another; and it lies where the drawn one of its name does', () => {
+-  const [W, H] = sizeOf(readFileSync(new URL('../assets/w7/stone-faces.webp', import.meta.url))), all = Object.entries(STONE_FACES), art = readFileSync(new URL('./stoneFacesArt.ts', import.meta.url), 'utf8');
++  const [W, H] = sizeOf(readFileSync(new URL('../assets/w7/stone-faces.webp', import.meta.url))), all = Object.entries(STONE_FACES), art = ['./stoneFacesArt.ts', './greatStoneBirdArt.ts'].map((f) => readFileSync(new URL(f, import.meta.url), 'utf8')).join('\n');
+   assert.ok(all.length >= 34 && W <= 4096 && H <= 4096);
+   for (const [n, [x, y, w, h, bx, by, bw, bh]] of all) {
+     assert.ok(x >= 0 && y >= 0 && x + w <= W && y + h <= H, `${n} lies outside the picture (${W} x ${H})`);
+     assert.deepEqual([w, h], [bw * 2, bh * 2], n);
+     for (const [m, q] of all) if (m !== n) assert.ok(x + w <= q[0] || q[0] + q[2] <= x || y + h <= q[1] || q[1] + q[3] <= y, `${n} lies over ${m}`);
+     // (`bake('name', x, y, w, h`: by its whole name, or by the start of it where the name ends in which one it is)
+-    const own = [...art.matchAll(/bake\((?:'(\w+)'(?: \+ \w+)?|`(\w+)\$\{\w+\}`), (-?\d+), (-?\d+), (\d+), (\d+)/g)].filter((q) => (q[1] ?? q[2]) === n || (n.startsWith(q[1] ?? q[2]) && /\+ \w+,|\$\{/.test(q[0])));
++    const own = [...art.matchAll(/bake\((?:far \? '\w+Far' : )?(?:'(\w+)'(?: \+ \w+)?|`(\w+)\$\{\w+\}`), (-?\d+), (-?\d+), (\d+), (\d+)/g)].filter((q) => (q[1] ?? q[2]) === n.replace(/Far$/, '') || (n.startsWith(q[1] ?? q[2]) && /\+ \w+,|\$\{/.test(q[0])));
+     assert.ok(own.some((q) => [q[3], q[4], q[5], q[6]].map(Number).join() === [bx, by, bw, bh].join()), `${n}: no part of that name and place is drawn (${bx}, ${by}, ${bw}, ${bh})`);
+   }
+ });

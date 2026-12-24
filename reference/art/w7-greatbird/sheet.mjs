@@ -4,6 +4,7 @@ const here = dirname(fileURLToPath(import.meta.url)), root = join(here, '../../.
 const js = transformSync(readFileSync(join(here, 'greatStoneBirdArt.ts'), 'utf8'), { loader: 'ts', format: 'iife', globalName: 'B' }).code, W = 2000, H = 2390;
 const b = await chromium.launch(), p = await b.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1 }); p.on('pageerror', (e) => console.log(String(e)));
 await p.setContent(`<body style="margin:0"><canvas id=c width=${W} height=${H}></canvas>`); await p.addScriptTag({ content: js });
+if (!process.argv.includes('flat')) await p.evaluate(async ([u, at]) => { const i = new Image(); i.src = u; await i.decode(); B.paintParts(i, at); }, ['data:image/webp;base64,' + readFileSync(join(here, '../w7-paint/stone-faces.webp')).toString('base64'), JSON.parse(readFileSync(join(here, '../w7-paint/stone-faces.json'), 'utf8'))]);
 const uri = (f) => 'data:image/jpeg;base64,' + readFileSync(join(here, f)).toString('base64');
 await p.evaluate(async (scene) => { const g = document.getElementById('c').getContext('2d'); g.fillStyle = '#75807a'; g.fillRect(0, 0, 2000, 2390); const say = (t, x, y) => { g.fillStyle = '#fff'; g.font = '600 20px DejaVu Sans, sans-serif'; g.fillText(t, x, y); };
   const q = (x, y, k, o, t, dir, side) => { g.save(); g.translate(x, y); g.scale(k, k); B.drawGreatStoneBird(g, 0, 0, { open: 1, wings: 1, beat: 0, lean: 0, phase: 'fly', ...o }, t, dir, side); g.restore(); }, gate = (x, y, k) => { g.save(); g.translate(x, y); g.scale(k, k); B.drawGreatGate(g, 0, 122); g.restore(); };

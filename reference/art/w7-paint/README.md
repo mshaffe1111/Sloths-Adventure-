@@ -11,6 +11,15 @@ The sneeze is the level's own green water (World 4's painted fall, coloured as `
 | `stonePaint.ts` | loads it, once |
 | `sculpt.py`, `faces.py`, `atlas.py` | how they are made: `PARTS=<dir> python3 faces.py && python3 atlas.py <dir> faces` |
 
+## 7-2's GREAT BIRD, the same way (12-23)
+**Look:** `in-7-2-bird.jpg` (the real 7-2 of `t-direct-52` aaf429a51: first row before and now, then her whole ending both ways), `../w7-greatbird/states.jpg` (every state).
+**To put her in (ENG-W6LEAF's code already asks for painted parts by name):**
+1. `stone-faces.webp` + `stone-faces.json` over the two in `src/assets/w7/`: 52 parts, 365 KB (was 206), 1024 x 3308. The faces are in it too, with the brighter tops of the climbing stones.
+2. `git apply reference/art/w7-paint/bird.patch`: the gate's posts are 14 px taller (`bake('post', -36, -126, 72, 132`), so that her bar lies ON them; it hung over them by 13 px. And `stonePaint.test.ts` reads her art file too.
+Nothing changes in how she is called. Made by `bird.py` (`PARTS=<dir> python3 bird.py`), packed with the faces by `atlas.py <dir> stone-faces`.
+**Checked:** her real ending through the level's own door, upright and sideways, 0 page errors; `stonePaint.test.ts` and `greatBird.test.ts` pass (10 of 10). **Not checked:** frame time, drawcheck; motion only in stills.
+**Seen, not mine:** upright, in the dive to the left, the tip of her beak leaves the picture (the view wants about 20 px more on the side she looks to); "The old stones let you pass." is written across Pokey as he hangs.
+
 **For the engine:** nothing changes in how they are called (`../w7-faces/WIRING.md`). `bake()` in `greatStoneBirdArt.ts` takes a part from the picture if it is in, else it draws the flat one.
 1. The two art files anew (both changed), `stonePaint.ts`, and the two `faces` files. 2. `loadStonePaint()` where the level loads its water; wait for it, or he sees the flat ones for a moment.
 3. The picture's row in the art inventory. `bake()` still needs the `canvasLost` check.
