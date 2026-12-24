@@ -1,0 +1,7 @@
+4-9 normal: 1107 places, 22140 tries, 108 s, every place tried; nothing he does not get out of
+   PIT x 28600 to 31070, y 1320: plain moves off its floor: 1 from the left end, 0 from the right, 68 from between
+   PIT x 27100 to 28490, y 1320: plain moves off its floor: 0 from the left end, 0 from the right, 70 from between
+   PIT x 21940 to 23460, y 1590: plain moves off its floor: 0 from the left end, 2 from the right, 68 from between
+   PIT x 20150 to 21830, y 1590: plain moves off its floor: 0 from the left end, 2 from the right, 67 from between
+   PIT x 6530 to 7990, y 2130: plain moves off its floor: 2 from the left end, 0 from the right, 62 from between
+   PIT x 1830 to 3360, y 2400: plain moves off its floor: 2 from the left end, 0 from the right, 66 from between

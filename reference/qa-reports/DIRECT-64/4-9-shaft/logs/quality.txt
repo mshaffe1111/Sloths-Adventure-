@@ -1,0 +1,135 @@
+very ascent in every layout has a route up
+ok 7 - ascents take at least two minutes and ten seconds from World 1 on, and every ascent in every layout has a route up
+  ---
+  duration_ms: 136242.367381
+  type: 'test'
+  ...
+# Subtest: every ordinary stage has one to three forks, apart from each other, and not in the opening or the final approach
+ok 8 - every ordinary stage has one to three forks, apart from each other, and not in the opening or the final approach
+  ---
+  duration_ms: 3707.293773
+  type: 'test'
+  ...
+# Subtest: both lanes of every fork can be crossed on their own, and the lanes differ by at least six seconds
+ok 9 - both lanes of every fork can be crossed on their own, and the lanes differ by at least six seconds
+  ---
+  duration_ms: 275593.854962
+  type: 'test'
+  ...
+# Subtest: some forks run the other way round: a quick hollow below, the scenic high lane the long way
+ok 10 - some forks run the other way round: a quick hollow below, the scenic high lane the long way
+  ---
+  duration_ms: 5528.691586
+  type: 'test'
+  ...
+# Subtest: the lane check catches a lane that cannot be crossed
+ok 11 - the lane check catches a lane that cannot be crossed
+  ---
+  duration_ms: 34.505619
+  type: 'test'
+  ...
+# Subtest: a fork shows its choice at a glance: the high lane is up in the branches, the low lane on or under the ground, a lure of flowers on each
+ok 12 - a fork shows its choice at a glance: the high lane is up in the branches, the low lane on or under the ground, a lure of flowers on each
+  ---
+  duration_ms: 3685.343128
+  type: 'test'
+  ...
+# Subtest: skills are respected on the lanes: no swing before the swing is taught, no double jump needed before mission 6
+ok 13 - skills are respected on the lanes: no swing before the swing is taught, no double jump needed before mission 6
+  ---
+  duration_ms: 307.756665
+  type: 'test'
+  ...
+# Subtest: every stage shows nine kinds of piece at least, never the same kind twice in a row, and no kind over a quarter of the length
+ok 14 - every stage shows nine kinds of piece at least, never the same kind twice in a row, and no kind over a quarter of the length
+  ---
+  duration_ms: 1356.741134
+  type: 'test'
+  ...
+# Subtest: fight stages are not flat yards: plain ground is under 45% of them, with relief, ledges and tiers
+ok 15 - fight stages are not flat yards: plain ground is under 45% of them, with relief, ledges and tiers
+  ---
+  duration_ms: 327.097261
+  type: 'test'
+  ...
+# Subtest: no long empty corridors: the longest stretch with nothing in the way stays under 2400 px (3200 at the very most)
+ok 16 - no long empty corridors: the longest stretch with nothing in the way stays under 2400 px (3200 at the very most)
+  ---
+  duration_ms: 1291.217724
+  type: 'test'
+  ...
+# Subtest: animals stand clear of take-offs and landings; narrow landings are rare and late
+ok 17 - animals stand clear of take-offs and landings; narrow landings are rare and late
+  ---
+  duration_ms: 16628.503434
+  type: 'test'
+  ...
+# Subtest: a slit between a tree and a stump, where he has no room to stand, is no landing; a narrow ledge he can stand on still is (planted on the first stage that has such slits)
+ok 18 - a slit between a tree and a stump, where he has no room to stand, is no landing; a narrow ledge he can stand on still is (planted on the first stage that has such slits)
+  ---
+  duration_ms: 7139.892596
+  type: 'test'
+  ...
+# Subtest: the bare ledges between two shafts of a hall are where he waits for a hand, no narrow landings; the same ledges with no hall about them are (planted: the hall's row taken off)
+ok 19 - the bare ledges between two shafts of a hall are where he waits for a hand, no narrow landings; the same ledges with no hall about them are (planted: the hall's row taken off)
+  ---
+  duration_ms: 7105.79459
+  type: 'test'
+  ...
+# Subtest: checkpoints stand 900 to 1900 px apart (the first at least 700 px from the start)
+ok 20 - checkpoints stand 900 to 1900 px apart (the first at least 700 px from the start)
+  ---
+  duration_ms: 515.877748
+  type: 'test'
+  ...
+# Subtest: platforms come in at least four styles per stage and no style is over 40% of the thin platforms
+ok 21 - platforms come in at least four styles per stage and no style is over 40% of the thin platforms
+  ---
+  duration_ms: 516.290406
+  type: 'test'
+  ...
+# Subtest: a harvest stage holds about 1.6 times its quota in flowers: the quota is on the shared ground, the surplus on the lanes
+ok 22 - a harvest stage holds about 1.6 times its quota in flowers: the quota is on the shared ground, the surplus on the lanes
+  ---
+  duration_ms: 0.276831
+  type: 'test'
+  ...
+# Subtest: a row or an arc of flowers is one species
+ok 23 - a row or an arc of flowers is one species
+  ---
+  duration_ms: 6544.437515
+  type: 'test'
+  ...
+# Subtest: the animals of the stages turn up in them
+ok 24 - the animals of the stages turn up in them
+  ---
+  duration_ms: 13706.370701
+  type: 'test'
+  ...
+# Subtest: the same stage and layout number always give the same stage, byte for byte (forks, styles and flowers included)
+ok 25 - the same stage and layout number always give the same stage, byte for byte (forks, styles and flowers included)
+  ---
+  duration_ms: 8425.913016
+  type: 'test'
+  ...
+# Subtest: generating a stage is quick: p90 under 500 ms, none over 1500 ms (this thread's CPU time, so the box's other jobs do not count)
+ok 26 - generating a stage is quick: p90 under 500 ms, none over 1500 ms (this thread's CPU time, so the box's other jobs do not count)
+  ---
+  duration_ms: 9637.969418
+  type: 'test'
+  ...
+# Subtest: the speed test fails on a planted slowdown (every stage built over, as a doubled loop would: enough to cross the bar)
+ok 27 - the speed test fails on a planted slowdown (every stage built over, as a doubled loop would: enough to cross the bar)
+  ---
+  duration_ms: 3157.635393
+  type: 'test'
+  ...
+1..27
+# tests 27
+# suites 0
+# pass 27
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1203081.143117

@@ -1,0 +1,107 @@
+TAP version 13
+# \# halls he digs: 7-6 3
+# Subtest: every shipped level passes the reachability validator
+ok 1 - every shipped level passes the reachability validator
+  ---
+  duration_ms: 150337.606473
+  type: 'test'
+  ...
+# Subtest: the seed table is complete and not stale
+ok 2 - the seed table is complete and not stale
+  ---
+  duration_ms: 0.418341
+  type: 'test'
+  ...
+# Subtest: generation is deterministic
+ok 3 - generation is deterministic
+  ---
+  duration_ms: 517.238223
+  type: 'test'
+  ...
+# Subtest: stages are long and grow by world (about two and a quarter minutes in World 1 to about four in World 10)
+ok 4 - stages are long and grow by world (about two and a quarter minutes in World 1 to about four in World 10)
+  ---
+  duration_ms: 0.979473
+  type: 'test'
+  ...
+# Subtest: ascent stages get taller by world
+ok 5 - ascent stages get taller by world
+  ---
+  duration_ms: 0.319579
+  type: 'test'
+  ...
+# Subtest: flagGaps: a loop is walked in its met order from the spawn (a 2400 gap in that order is RED); a stage without order by x as before
+ok 6 - flagGaps: a loop is walked in its met order from the spawn (a 2400 gap in that order is RED); a stage without order by x as before
+  ---
+  duration_ms: 8.42375
+  type: 'test'
+  ...
+# Subtest: every level has a flag every ~1500px (never more than 2300 apart) and a lives-safe spawn
+ok 7 - every level has a flag every ~1500px (never more than 2300 apart) and a lives-safe spawn
+  ---
+  duration_ms: 23256.408094
+  type: 'test'
+  ...
+# Subtest: validator rejects a pit that is too wide to jump
+ok 8 - validator rejects a pit that is too wide to jump
+  ---
+  duration_ms: 29.191942
+  type: 'test'
+  ...
+# Subtest: validator rejects a cliff whose climbing vine is removed
+ok 9 - validator rejects a cliff whose climbing vine is removed
+  ---
+  duration_ms: 24.720388
+  type: 'test'
+  ...
+# Subtest: validator rejects a wide swing gap with no liana
+ok 10 - validator rejects a wide swing gap with no liana
+  ---
+  duration_ms: 261.069468
+  type: 'test'
+  ...
+# Subtest: validator rejects an exit hanging in mid air
+ok 11 - validator rejects an exit hanging in mid air
+  ---
+  duration_ms: 20.699272
+  type: 'test'
+  ...
+# Subtest: random layout variants are always beatable, and the same variant gives the same layout
+ok 12 - random layout variants are always beatable, and the same variant gives the same layout
+  ---
+  duration_ms: 190453.252827
+  type: 'test'
+  ...
+# Subtest: different variants give different layouts, but boss lairs stay as designed
+ok 13 - different variants give different layouts, but boss lairs stay as designed
+  ---
+  duration_ms: 78.533604
+  type: 'test'
+  ...
+# Subtest: random layouts are not stuck in "safe mode": vine-swing stages really have swing vines
+ok 14 - random layouts are not stuck in "safe mode": vine-swing stages really have swing vines
+  ---
+  duration_ms: 3142.949011
+  type: 'test'
+  ...
+# Subtest: a stretch longer than 2300 px is spared only while nothing on it can put him back: no drop he can reach, nothing that hurts, nothing that breaks for good; planted, one step of the walk gone, RED
+ok 15 - a stretch longer than 2300 px is spared only while nothing on it can put him back: no drop he can reach, nothing that hurts, nothing that breaks for good; planted, one step of the walk gone, RED
+  ---
+  duration_ms: 4501.295384
+  type: 'test'
+  ...
+# Subtest: a hall he digs is left out of the flag gaps only while nothing in it can cost him anything: every such hall of every stage, dug by two hands on both settings, and then wild thumbs from every floor in it (direct/hallCosts.ts; planted red in directLevel76.test.ts)
+ok 16 - a hall he digs is left out of the flag gaps only while nothing in it can cost him anything: every such hall of every stage, dug by two hands on both settings, and then wild thumbs from every floor in it (direct/hallCosts.ts; planted red in directLevel76.test.ts)
+  ---
+  duration_ms: 27011.626725
+  type: 'test'
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 402940.334478

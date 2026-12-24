@@ -101,3 +101,9 @@ Run one: `stuckplay.ts 7-6 normal --every 9 --seed 16 --thumb ur`.
 - **Every hold asked** (`stuckplay.ts 7-6 normal --every 9 --holds`: on a wall, every few seconds, right, up, up and right, jumps right, 1.5 s each): **0 dead of 2,590.** The same question on ca0a30f00: 72 dead of 2,556,
   at eight walls (x 3,854, 5,114, 6,074, 6,394, 6,714, 7,034, 12,408, 13,368). In that round 3 runs of 144 did not come home: the hand's own clock ran out at the last wall; nothing was dead there.
 - What stays, and is the lead's rule: a push away from a wall, alone, half way up it, does not let go. A push at the wall in the low corner (x 13,368, y 3,466) does nothing either; up does.
+
+### f4a626025 (ENG-W7DIG, a fresh push up under his own roof): this tool cannot see it
+
+`--holds` now asks under roofs too (it had asked on walls only). The four plain thumbs: 0 dead of 2,961 holds, 475 of them under roofs. Up ALONE: 62 of 396 roof holds and 26 of 2,841 wall holds do not move him, most
+under the last hall's roof (y 2,770). All these numbers are THE SAME on 376cf9239 and on f4a626025: the change is about how a finger that lifts and pushes again is read, and this tool holds a direction. Their own test
+(climbPush.test.ts) or a finger on the page is what shows it.
