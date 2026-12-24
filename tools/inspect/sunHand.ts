@@ -13,10 +13,11 @@ export type Style = 'on' | 'up' | 'read' | 'new' | 'stay';
 interface Spot { x: number; y: number; half: number; leaf: number; tree: number; vine?: true }
 export class SunHand {
   private past: LeafIs[][] = [];
-  private held = 0; private seed: number; private off = 0; private wait = 0; private to: Spot | null = null; private way: 'on' | 'up' = 'on'; private asked = -1; private flung = false; private late = 0; private wasOn = false; private fell = false; private last: 'on' | 'up' = 'on'; private falls = 0; private upto = 0; private hang = 0;
+  private held = 0; private seed: number; private off = 0; private wait = 0; private to: Spot | null = null; private way: 'on' | 'up' = 'on'; private asked = -1; private flung = false; private late = 0; private wasOn = false; private fell = false; private last: 'on' | 'up' = 'on'; private falls = 0; private upto = 0; private hang = 0; private slip = 0;
   /** steps it did nothing, the longest of them; what it chose at each tree */
   still = 0; most = 0; readonly chose: string[] = [];
-  constructor(private readonly P: SunPiece, private readonly react = 9, readonly style: Style = 'read', seed = 1) { this.seed = seed * 7919 + 13; }
+  /** `clumsy`: a child's thumbs, whatever it chooses */
+  constructor(private readonly P: SunPiece, private readonly react = 9, readonly style: Style = 'read', seed = 1, private readonly clumsy = style === 'new') { this.seed = seed * 7919 + 13; }
   private rnd(): number { this.seed = (this.seed * 48271) % 2147483647; return this.seed / 2147483647; }
   pad(p: Me): Pad {
     const q = this.think(p); if (q.left || q.right || q.press || q.jump || q.up) this.still = 0; else this.most = Math.max(this.most, ++this.still);
@@ -27,7 +28,7 @@ export class SunHand {
   /** where he goes from here: the next leaf of his way, or the next tree */
   private after(from: Spot): Spot | null {
     const S = this.P.sun, k = S.tree, next = S.row.trees[k + 1]; if (!next) return null;
-    const here = S.row.trees[k], up = next.y < here.y - 500, far = (s: { x: number; y: number }) => (up ? here.y - s.y : s.x - here.x), mine = S.row.leaves.map((l, i) => ({ l, i })).filter(({ l }) => l.way === this.way && l.of === k);
+    const here = S.row.trees[k], up = next.y < here.y - 500, far = (s: { x: number; y: number }) => (up ? here.y - s.y : s.x - here.x), mine = S.row.leaves.map((l, i) => ({ l, i })).filter(({ l }) => (l.way ?? this.way) === this.way && l.of === k);
     const on = mine.filter(({ l }) => far(l) > (from.tree >= 0 ? 0 : far(from) + 10)).sort((a, b) => far(a.l) - far(b.l))[0];
     const to = on ? this.leaf(on.i) : this.bough(k + 1), V = here.vine;
     return V && from.x < V.x - 1 && to.x > V.x ? { x: V.x, y: Math.max(V.top + 60, Math.min(V.bottom - 20, from.y - 50)), half: 20, leaf: -1, tree: -1, vine: true } : to;
@@ -43,7 +44,7 @@ export class SunHand {
       const here = i >= 0 ? this.leaf(i) : t >= 0 ? this.bough(t) : null;
       if (!here) return { right: true };
       if (here.tree === S.row.trees.length - 1) return { right: true };
-      if (i >= 0) { this.way = L[i].way ?? 'on'; this.flung = false; }
+      if (i >= 0) { this.way = L[i].way ?? this.way; this.flung = false; }
       if (here.tree >= 0 && !this.wasOn) { // which way? he looks, and that takes him a moment
         this.wasOn = true;
         const f = L.map((l, n) => ({ l, n })).filter(({ l }) => l.way === 'on' && l.of === here.tree), quick = f.every(({ n }, z) => S.left(n) + (S.stands === Infinity ? 0.4 : S.stands) > 0.75 * (z + 1) + this.react / 30 - 0.35);
@@ -66,7 +67,7 @@ export class SunHand {
         this.to = lifts(to) ? to : high && !to.vine && to.tree < 0 && seen[to.leaf] !== 'open' ? this.leaf(high.n) : to; this.flung = true; this.held = 1; this.off = 0; return { press: true, jump: true, ...(this.to.x > p.x + 20 ? { right: true } : this.to.x < p.x - 20 ? { left: true } : {}) };
       }
       if (this.style === 'stay' && this.falls === this.upto && i >= 0 && L[i].way === 'on' && L[i].x < S.row.trees[S.tree].x + 400) return Math.abs(p.x - here.x) < 14 ? {} : p.x < here.x ? { right: true } : { left: true };
-      if (this.to?.x !== to.x || this.to?.y !== to.y) { this.to = to; this.off = (this.rnd() - 0.5) * (this.style === 'new' ? 70 : 26); if (to.y > here.y + 20) this.off = Math.sign(to.x - here.x) * Math.abs(this.off); this.late = (this.rnd() - 0.5) * (this.style === 'new' ? 46 : 16); }
+      if (this.to?.x !== to.x || this.to?.y !== to.y) { this.to = to; this.off = (this.rnd() - 0.5) * (this.clumsy ? 70 : 26); if (to.y > here.y + 20) this.off = Math.sign(to.x - here.x) * Math.abs(this.off); this.slip = Math.floor(this.rnd() * (this.clumsy ? 9 : 3)); this.late = (this.rnd() - 0.5) * (this.clumsy ? 46 : 16); }
       // off the end that is nearer to it; straight up if it hangs over him
       const gap = Math.abs(to.x - here.x) - to.half - here.half, dir = to.x > p.x ? 1 : -1, edge = here.x + dir * (here.half - 18) + dir * Math.min(12, this.late);
       const off = gap < -20 ? Math.abs(p.x - to.x) < to.half + 40 : (edge - p.x) * dir <= 0;
@@ -86,7 +87,7 @@ export class SunHand {
     if (to.vine) { const dx = to.x - p.x; this.held++; if (Math.abs(dx) < 26) return p.y > S.row.trees[S.tree].vine!.top + 40 ? { up: true } : {}; return { ...(dx > 0 ? { right: true } : { left: true }), press: p.vy > 0 && p.jumpsLeft > 0 && this.held > 6 && p.y > S.row.trees[S.tree].vine!.top + 40, jump: this.held < 12 }; }
     const drop = (y: number) => (p.vy < 0 ? -p.vy / 1900 + Math.sqrt((2 * Math.max(0, y - p.y + (p.vy * p.vy) / 3800)) / 2500) : (-p.vy + Math.sqrt(p.vy * p.vy + 5000 * Math.max(0, y - p.y))) / 2500);
     const time = drop(to.y), x = to.x + Math.max(-to.half + 16, Math.min(to.half - 16, this.off)), need = Math.abs(x - p.x) - to.half + 16;
-    const press = p.jumpsLeft > 0 && p.vy > -60 && (need > 270 * time || p.y > to.y - 14) && this.held > 6;
+    const press = p.jumpsLeft > 0 && p.vy > -60 && (need > 270 * time || p.y > to.y - 14) && this.held > 6 && (this.slip -= 1) < 0;
     this.held = press ? 1 : this.held + 1;
     // (he lets go early where he would come down past it)
     const stop = p.vx * p.vx / 2400, dx = x - p.x, way = Math.abs(dx) < 10 + (Math.sign(dx) === Math.sign(p.vx) ? Math.min(stop, 40) : 0) ? {} : dx > 0 ? { right: true } : { left: true };

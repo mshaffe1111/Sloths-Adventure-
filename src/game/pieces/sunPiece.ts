@@ -43,7 +43,8 @@ export class SunPiece implements StagePiece {
       sound.playBounce(); this.say('leaps', host, this.stood);
     }
     const over = p.grounded || p.vy < -620 ? -1 : S.leaves.findIndex((l) => l.is === 'folds' && Math.abs(p.x - l.row.x) < (l.row.w ?? SUN.wide) / 2 + 6 && p.y <= l.row.y + 4 && p.y > l.row.y - 210);
-    S.step(dt, !!host.steer || p.vy < -100, over, p.grounded ? Math.abs(p.y - trees[S.tree].y) < 8 : p.climbing && trees[S.tree].vine ? 'vine' : false);
+    const own = trees[S.tree], home = on < 0 && Math.abs(p.x - own.x) < (own.w ?? 150) / 2 + 60 && p.y < own.y + 8 && p.y > own.y - 260;
+    S.step(dt, !!host.steer || p.vy < -100, over, home || (p.climbing && own.vine ? 'vine' : false));
     const last = trees.length - 1;
     // the end: the light goes out; the leaves that lay open for him shut, one after another; somebody small slips away; a feather comes down
     if (S.leaves.some((l) => l.row.kept)) {
@@ -64,7 +65,7 @@ export class SunPiece implements StagePiece {
     if (p.grounded) this.floor = p.y;
     const tall = from.y - to.y > 500, mine = S.leaves.filter((l) => l.row.of === S.tree).map((l) => l.row.y), upright = host.view.h > host.view.w;
     const y0 = tall ? this.floor - 400 : Math.min(from.y, to.y, ...mine) - 110, y1 = tall ? this.floor + 130 : Math.max(from.y, to.y, ...mine) + 80;
-    host.frame({ x0: p.x - 160, x1: p.x + 360, y0, y1, foot: upright ? 0.72 : 0.95, still: 'both' });
+    host.frame({ x0: p.x - (tall ? 260 : 110), x1: p.x + (tall ? 260 : 590), y0, y1, foot: upright ? 0.72 : 0.95, still: 'both' });
   }
   private back(): void { this.sun.again(); this.stood = -1; this.floors(); }
   respawn(): void { this.back(); }
@@ -110,7 +111,7 @@ export class SunPiece implements StagePiece {
     const shape = (side: number): void => { ctx.beginPath(); ctx.moveTo(side, y0); ctx.lineTo(a, y0); ctx.lineTo(b, y1); ctx.lineTo(side, y1); ctx.closePath(); };
     ctx.fillStyle = 'rgba(255, 206, 96, 0.17)'; shape(x1); ctx.fill();
     ctx.fillStyle = 'rgba(40, 32, 78, 0.58)'; shape(x0); ctx.fill();
-    if (S.trunk) { const { ahead: q, wide: w } = S.trunk; ctx.fillStyle = 'rgba(40, 32, 78, 0.58)'; ctx.beginPath(); ctx.moveTo(a + q, y0); ctx.lineTo(a + q + w, y0); ctx.lineTo(b + q + w, y1); ctx.lineTo(b + q, y1); ctx.closePath(); ctx.fill(); }
+    if (S.trunk) { const q = Math.max(0, S.trunk.ahead), w = Math.max(0, S.trunk.ahead + S.trunk.wide - q); ctx.fillStyle = 'rgba(40, 32, 78, 0.58)'; ctx.beginPath(); ctx.moveTo(a + q, y0); ctx.lineTo(a + q + w, y0); ctx.lineTo(b + q + w, y1); ctx.lineTo(b + q, y1); ctx.closePath(); ctx.fill(); }
     ctx.strokeStyle = 'rgba(255, 226, 140, 0.95)'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(a, y0); ctx.lineTo(b, y1); ctx.stroke();
     ctx.restore();
   }
