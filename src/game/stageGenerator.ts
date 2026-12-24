@@ -179,10 +179,12 @@ export interface GeneratedStage {
   copies?: import('./copyHand.ts').CopyRow;
   /** the stage is one room: the view never leaves it sideways (cameraFollow.ts roomXRange; direct/lay.ts DirectLayout.room) */
   room?: { x0: number; x1: number };
-  /** THE HALL HE DUG (dugHall.ts; pieces/dugHallPiece.ts; direct/lay.ts Beat.dug; ENG-W6LIGHTS): he holds any side of any square of it */
-  dug?: import('./dugHall.ts').DugHall;
+  /** THE HALLS HE DUG (dugHall.ts; pieces/dugHallPiece.ts; direct/lay.ts Beat.dug; ENG-W6LIGHTS): he holds any side of any square of it */
+  dug?: import('./dugHall.ts').DugHall[];
   /** Dot is away for the whole level (direct/lay.ts DirectLayout.dotAway; ENG-W6LIGHTS): the engine says none of its own lines */
   dotAway?: true;
+  /** the hour turns as he goes (hourRow.ts, ENG-LIGHT) */
+  hours?: readonly import('./hourRow.ts').HourStop[];
   /** the shrine says nothing as he steps in (lay.ts) */
   shrineQuiet?: true;
   /** or far off from here to here (dotAway.ts) */
@@ -230,6 +232,10 @@ export interface GeneratedStage {
   noses?: import('./sneeze.ts').NoseLaid[];
   /** the floors a miss costs a heart on (missFall.ts, ENG-W6LEAF; pieces/missFallPiece.ts) */
   missFloors?: import('./missFall.ts').MissFloorRow[];
+  /** the small stone birds, each asleep on its petal (stoneBird.ts, ENG-W6LEAF; pieces/stoneBirdPiece.ts) */
+  birds?: import('./stoneBird.ts').BirdLaid[];
+  /** the great stone bird at the stage's end, whose gate is the door (greatBird.ts, ENG-W6LEAF; pieces/greatBirdPiece.ts) */
+  greatBird?: import('./greatBird.ts').GreatBirdRow;
   inDark?: import('./roofLeaf.ts').InDark[];
   /** HIS CLIMB PAINTS THE PICTURE (stroke.ts; pieces/strokePiece.ts runs and draws it; direct/lay.ts DirectLayout.stroke, ENG-W6STROKE) */
   stroke?: import('./stroke.ts').StrokeRow;
@@ -290,6 +296,8 @@ export interface GeneratedStage {
   golemHalls?: import('./hall.ts').HallLaid[];
   /** the laid cracked tiles (crackTile.ts; direct/lay.ts Beat.cracks, run by pieces/crackPiece.ts) */
   cracks?: import('./crackTile.ts').CrackLaid[];
+  /** the laid great doors (greatDoor.ts; direct/lay.ts Beat.greatDoor, run by pieces/greatDoorPiece.ts) */
+  greatDoors?: import('./greatDoor.ts').GreatDoorLaid[];
   /** rooms seen whole while he is in them (direct/lay.ts Beat.whole, run by pieces/wholePiece.ts) */
   wholes?: import('./pieces/wholePiece.ts').WholeRoom[];
   /** the walls of chairs, and chairs alone (chairWall.ts; direct/lay.ts Beat.chairWalls, Beat.loneChairs; pieces/chairWallPiece.ts) (ENG-W6LIGHTS) */
@@ -305,15 +313,25 @@ export interface GeneratedStage {
   /** the stone sentries (sentryMan.ts; direct/lay.ts Beat.sentries, run by pieces/sentryPiece.ts; ENG-W7SENTRY) */
   sentries?: import('./sentryMan.ts').SentryRow[];
   /** cracked tiles they are heavy on, a plate for two of them, a door that is a face (heavyHall.ts; direct/lay.ts Beat.heavy, run by pieces/sentryPiece.ts) */
-  heavy?: import('./heavyHall.ts').HeavyLaid;
+  heavy?: import('./heavyHall.ts').HeavyLaid[];
+  /** the sentries' own small doorways in the wall (sentryMan.ts SentryWay; direct/lay.ts Beat.ways) */
+  sentryWays?: import('./sentryMan.ts').SentryWay[];
+  /** stones in the floor with a letter in them (slabRow.ts; direct/lay.ts Beat.slabs, run by pieces/slabPiece.ts) */
+  slabs?: import('./slabRow.ts').SlabRow[];
   /** the rolling head he rides (headRoll.ts; direct/lay.ts Beat.heads, run by pieces/headPiece.ts; ENG-W7HEAD) */
   heads?: import('./headRoll.ts').HeadLaid[];
   /** the laid rooms of stones that sleep and roll (roller.ts; direct/lay.ts Beat.rollers, run by pieces/rollerPiece.ts; ENG-W6HERD) */
   rollers?: import('./roller.ts').RollerLaid[];
+  /** the great voice's words, cut and lit (litWord.ts, ENG-W6HERD) */
+  words?: import('./litWord.ts').LitWordLaid[];
   /** the laid carved walls he can go into (pieces/picturePiece.ts; direct/lay.ts Beat.pictures) */
   pictures?: import('./pieces/picturePiece.ts').PictureLaid[];
+  /** the great face after the last of them (brow.ts): it ends the level by itself */
+  golemBrow?: import('./brow.ts').BrowLaid;
   /** a gray toy: drawn flat, with no paint (pieces/grayPiece.ts) */
   gray?: true | 'night';
+  /** it has no door: a piece of it says when it is over (StagePiece.ends); its exit is only the place the way leads to */
+  endsSelf?: true;
   /** the laid amber eye pairs (eyes.ts; scenery far back, run by pieces/eyesPiece.ts) */
   eyes?: import('./eyes.ts').EyePair[];
   /** the laid frog lines (frogLine.ts; scenery that hops on a walker's footfalls, run by pieces/frogLinePiece.ts) and the scripted

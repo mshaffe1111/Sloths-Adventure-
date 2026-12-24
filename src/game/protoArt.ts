@@ -40,7 +40,7 @@ import { DEPTH_DARK, DEPTH_STRIP, END_TURF, lipShadeRows, endPieceIn, drawEnd, d
 import { drawLipShelf } from './lipShelf.ts';
 import { GROUND_FRAMES } from './groundAtlasData.ts';
 import { canvasLost } from './canvasLost.ts';
-import { css, layHour, skyHour, skyHourKey, type SkyHour } from './skyHours.ts'; // (ENG-W6A)
+import { css, hourAtPlace, hourId, hourNear, layHour, skyHour, skyHourKey, type SkyHour } from './skyHours.ts'; // (ENG-W6A)
 import { drawW8Fungus } from './w8FungusArt.ts';
 import { drawRoostBough } from './batArt.ts';
 import { ceilingsFor, ceilingsOver, ceilingsOverSpan, clipAbove, clipAboveLines, drawUnderside, underCeiling, underReach, viewFloor, type Ceiling, type StackZone, type UpperWater } from './groundStack.ts';
@@ -77,6 +77,7 @@ import { cachedLinearGradient } from './gradCache.ts';
 import { devicePx, frameCopy } from './frameCopy.ts';
 import { DRESS_FOOT, cachedBake, footCut, type DressFoot } from './columnDress.ts';
 import { inkContext, type InkBox } from './inkBox.ts';
+import { inkParts, stampParts, type InkPart } from './inkCells.ts';
 export { fitTrunks };
 type DecoLeaves = { x: number; y: number; w: number; flip?: boolean; kind?: 'bushWide' | 'fernClump' | 'bushTall' };
 let decoTrunks: ReadonlyArray<DecoTrunk> = [];
@@ -631,11 +632,11 @@ function frameOf(n: Name): { img: HTMLImageElement; f: ProtoFrame } {
  *  Raw while a square of ground is painted: the hour is laid over the whole square after (paintTile) */
 const dressed = new Map<string, HTMLCanvasElement>();
 let dressedIn = '', painting = false;
-function pieceOf(n: Name): { img: CanvasImageSource; f: { x: number; y: number; w: number; h: number } } {
-  const at = frameOf(n), hour = skyHour();
+function pieceOf(n: Name, x?: number): { img: CanvasImageSource; f: { x: number; y: number; w: number; h: number } } {
+  const at = frameOf(n), hour = x === undefined ? skyHour() : hourNear(x);
   if (!hour || painting || typeof document === 'undefined' || !(at.img?.naturalWidth > 0)) return at;
   if (dressedIn !== skyHourKey()) { dressedIn = skyHourKey(); dressed.clear(); }
-  const key = `${kitWorld}:${n}`, f = { x: 0, y: 0, w: Math.ceil(at.f.w), h: Math.ceil(at.f.h) };
+  const key = `${kitWorld}:${n}:${hourId(hour)}`, f = { x: 0, y: 0, w: Math.ceil(at.f.w), h: Math.ceil(at.f.h) };
   let c = dressed.get(key);
   if (!c) {
     c = document.createElement('canvas');
@@ -650,7 +651,8 @@ function pieceOf(n: Name): { img: CanvasImageSource; f: { x: number; y: number; 
 }
 /** draw frame `n` so it fills the box (x, y, w, h) */
 function blit(ctx: CanvasRenderingContext2D, n: Name, x: number, y: number, w: number, h: number) {
-  const { img, f } = pieceOf(n);
+  // (where its x is the world's: a canvas moved to the piece gives a place near 0, the level's first hour)
+  const { img, f } = pieceOf(n, x + w / 2);
   ctx.drawImage(img, f.x, f.y, f.w, f.h, x, y, w, h);
 }
 /** frame `n` at width w, keeping its shape, with its bottom at y and centred on cx */
@@ -2553,6 +2555,12 @@ export function groundSoil(banks: readonly Platform[], deep = Math.max(0, ...ban
   return out;
 }
 
+/** one bank's soil outline as drawGround paints it, run on down to `deep` (groundSoil's own row for it); null: it paints none */
+export function bankSoil(p: Platform, banks: readonly Platform[], deep: number, cs: readonly Ceiling[] = []): Array<[number, number]> | null {
+  const how = bankOpen(p, banks, bankSig(banks), cs);
+  return how && soilOutline(kitWorld, p, how.open, deep).pts;
+}
+
 /** how far apart, or one in under the other, two banks' ends may be and still meet: a hand-laid floor runs 2 in under the banks beside it
  *  (5-9's jelly floor, 1538 under a bank ending at 1540). At "less than 2" the bank did not see it, and its undercut face ran on down
  *  beside the floor's straight side: a dark slit to the bottom of the view (ENG-STEPFOOT; the same at one foot of 4-5) */
@@ -2940,13 +2948,16 @@ function drawGroundChunks(ctx: CanvasRenderingContext2D, platforms: Platform[], 
       //  squares, half a screen a frame for nothing (drawcheck's drawImageScreens, ENG-PERF47). A square with paint is stamped whole as
       //  ever: cut to its box, the GPU sampled the cut square differently, up to 6 of 255 inside the soil, the uncut A/B)
       if (squareInk.get(cv) === null) continue;
-      ctx.drawImage(cv, CHUNK_PAD * s, CHUNK_PAD * s, CHUNK * s, CHUNK * s, cx * CHUNK, cy * CHUNK, CHUNK, CHUNK);
+      // (one that is mostly air, only where its paint is: ENG-W6LEAF)
+      stampParts(ctx, cv, squareParts.get(cv), m, CHUNK_PAD * s, CHUNK_PAD * s, CHUNK * s, CHUNK * s, cx * CHUNK, cy * CHUNK, CHUNK, CHUNK);
     }
   return true;
 }
 
 /** how far over a bank's top its light begins (its turf stands up there), and how far under it it is gone (world px) */
 const HOUR_EDGE = { up: 34, down: 46, /** and how far from a bank standing on it it dies away */ die: 90 } as const;
+/** a square is so many columns where the hour turns */
+const HOUR_COLUMNS = 6;
 /** the hour on a square of ground: its colour on the earth, then its light along every top he walks on */
 function layGroundHour(g: CanvasRenderingContext2D, hour: SkyHour, banks: readonly Platform[], b: { x0: number; y0: number; x1: number; y1: number }) {
   layHour(g, hour.earth, b.x0, b.y0, b.x1 - b.x0, b.y1 - b.y0, hour.pale);
@@ -3008,9 +3019,14 @@ function paintTile(platforms: Platform[], banks: Platform[], cx: number, cy: num
   }
   painting = false;
   // (the stage's hour, on the paint alone: skyHours.ts. The box above is the paint's own, so the hour goes on past the ink reader)
-  const hour = skyHour();
-  if (hour) layGroundHour(g0, hour, banks, { x0: x - CHUNK_PAD - 1, y0: y - CHUNK_PAD - 1, x1: x + CHUNK + CHUNK_PAD + 1, y1: y + CHUNK + CHUNK_PAD + 1 });
+  if (skyHour()) {
+    const L = x - CHUNK_PAD - 1, R = x + CHUNK + CHUNK_PAD + 1, y0 = y - CHUNK_PAD - 1, y1 = y + CHUNK + CHUNK_PAD + 1;
+    // (where the hour turns as he goes, by the place's own, in columns cut on whole px of the square: a step between two is under one of 255)
+    const n = hourAtPlace(L) === hourAtPlace(R) ? 1 : HOUR_COLUMNS, cut = (i: number) => (i <= 0 ? L : i >= n ? R : x - CHUNK_PAD + Math.round((size * i) / n) / scale);
+    for (let i = 0; i < n; i++) layGroundHour(g0, hourAtPlace((cut(i) + cut(i + 1)) / 2)!, banks, { x0: cut(i), y0, x1: cut(i + 1), y1 });
+  }
   squareInk.set(cv, ink.box(INK_MARGIN));
+  squareParts.set(cv, inkParts(ink.cells));
   return cv;
 }
 /** (TEST, tools: the painted squares with their scale and ink box, to read that every pixel left undrawn is clear) */
@@ -3023,6 +3039,8 @@ export function groundSquaresInk(): Array<{ k: string; cv: HTMLCanvasElement; s:
 }
 /** each painted square's ink box (inkContext, its own pixels), or null where its paint reached nothing: that square is not stamped */
 const squareInk = new WeakMap<HTMLCanvasElement, InkBox | null>();
+/** the parts of it that have paint; null: it is stamped whole */
+const squareParts = new WeakMap<HTMLCanvasElement, readonly InkPart[] | null>();
 /** clear pixels kept round a square's ink box (the pixel check reads that no paint lies outside it: inkverify.cjs) */
 const INK_MARGIN = 4;
 

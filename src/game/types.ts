@@ -543,6 +543,8 @@ export interface TreeStructure {
 }
 
 export interface Vine {
+  /** [ENG-W6HERD] a leap off it toward a ledge beside him is a step on to that ledge, never a flight over it (vineTop.ts stepOff) */
+  step?: boolean;
   /** phased to a runner's arrival (1-8 NEW 4; the `s` letter's dial phase: runner): its swing is eased to meet him at a full run off its
    *  lip, so he catches it in stride (runnerLiana.ts, pieces/runnerLianaPiece.ts). Unset: its plain self-swing */
   runner?: boolean;
@@ -707,6 +709,8 @@ export interface Collectible {
   rides?: { id: number; dx: number; dy: number };
   /** a piece of the stage has hold of it (a petal on a sleeper's nose, basketRow.ts NapRow): shown where the piece puts it, not to be picked up or drawn to him until it lets go */
   held?: true;
+  /** its piece draws it, lying under something or carried off (pieces/stoneBirdPiece.ts, ENG-W6LEAF); taken as ever */
+  own?: true;
 }
 
 export interface Particle {

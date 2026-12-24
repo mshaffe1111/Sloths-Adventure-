@@ -38,7 +38,8 @@ type Ground = { x0: number; x1: number; y: number; thin?: number };
 export function crackFaults(c: CrackRow, floors: readonly Ground[]): string[] {
   const out: string[] = [], at = `the cracked tile at x ${c.x0}..${c.x1}, y ${c.y}`;
   if (c.x1 - c.x0 < 60) out.push(`${at}: ${c.x1 - c.x0} px wide is no footing (60)`);
-  if (c.lands - c.y < CRACK.h * 2 + 48) out.push(`${at}: it lands ${c.lands - c.y} px under itself: no room for him under it`);
+  // (over a hollow no deeper than a step nobody is ever under it; anything deeper has room for him)
+  if (c.lands - c.y < CRACK.h * 2 || (c.lands - c.y > 44 && c.lands - c.y < CRACK.h * 2 + 48)) out.push(`${at}: it lands ${c.lands - c.y} px under itself: no room for him under it`);
   if (!floors.some((f) => Math.abs(f.y - c.lands) < 1 && f.x0 <= c.x0 + 1 && f.x1 >= c.x1 - 1)) out.push(`${at}: no floor laid at y ${c.lands} under the whole of it`);
   for (const f of floors) if (f.y > c.y + 1 && f.y < c.lands - 1 && f.x1 > c.x0 + 1 && f.x0 < c.x1 - 1) out.push(`${at}: the floor at y ${f.y} (x ${f.x0}..${f.x1}) is in the way of its fall`);
   if (c.hold !== undefined && !(c.hold >= 0.6)) out.push(`${at}: a hold of ${c.hold} s is a trap, not a tile (0.6)`);

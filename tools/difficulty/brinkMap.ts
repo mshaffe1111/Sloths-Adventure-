@@ -3,7 +3,7 @@
  * walk, hop (he jumps 97 px: up one stone, out of one hole, over one hole; never over both), drop, or a vine. For the hand (brinkHand.ts) and for the question no solver of the
  * stones asks: is there an arrangement in which HE is stuck?
  */
-import type { BrinkRoom } from '../../src/game/direct/brinkHarness.ts';
+import type { BrinkRoom } from '../../src/game/direct/brinkLay.ts';
 
 export interface Lain { mid: number; up: number; size: number }
 export interface Spot { x: number; up: number }

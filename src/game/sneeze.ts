@@ -15,6 +15,8 @@ export const NOSE = {
   puff: 0.7, jet: 0.2,
   /** the last of the breath, when it cannot hold it any more (s) */
   tickle: 0.4,
+  /** its face is relieved as the last of its water falls, and this long after (s: the lead, 12-23); then the cold runs down again, this slowly */
+  glad: 1, runs: 1.2,
   /** the least and the most a sneeze is worth (px): under this his own double jump does as much */
   rise: [220, 640],
   /** the face's size (px), the nose's top this far down it */
@@ -23,8 +25,8 @@ export const NOSE = {
 /** ONE ROW: the nose's middle and its top; how far over it he goes; `small`: the face at this share of its size, where the shaft has no room */
 export interface NoseRow { x: number; y: number; rise: number; w?: number; small?: number }
 export interface NoseLaid extends NoseRow { id: number }
-export interface NoseRun { phase: 'rest' | 'breath' | 'puff'; t: number; breath: number; on: boolean; /** it had him on it as it sneezed */ his: boolean }
-export const newNoseRun = (): NoseRun => ({ phase: 'rest', t: 0, breath: 0, on: false, his: false });
+export interface NoseRun { phase: 'rest' | 'breath' | 'puff'; t: number; breath: number; on: boolean; /** it had him on it as it sneezed */ his: boolean; /** it has sneezed, and not been trodden on since */ eased: boolean }
+export const newNoseRun = (): NoseRun => ({ phase: 'rest', t: 0, breath: 0, on: false, his: false, eased: false });
 export type NoseEvent = 'heard' | 'sneeze' | 'throws' | null;
 
 /** one fixed step; `throws`: it sneezed with him on it (the piece sends him up at `speedFor`) */
@@ -32,8 +34,8 @@ export function stepNose(r: NoseRun, dt: number, on: boolean, breathS: number): 
   const trod = on && !r.on;
   r.on = on;
   r.t += dt;
-  if (r.phase === 'rest') { if (!trod) return null; r.phase = 'breath'; r.t = 0; r.breath = breathS; return 'heard'; }
-  if (r.phase === 'breath') { if (r.t < r.breath - dt * 0.01) return null; r.phase = 'puff'; r.t = 0; r.his = on; r.on = false; return on ? 'throws' : 'sneeze'; }
+  if (r.phase === 'rest') { if (!trod) return null; r.phase = 'breath'; r.t = 0; r.breath = breathS; r.eased = false; return 'heard'; }
+  if (r.phase === 'breath') { if (r.t < r.breath - dt * 0.01) return null; r.phase = 'puff'; r.t = 0; r.eased = true; r.his = on; r.on = false; return on ? 'throws' : 'sneeze'; }
   if (r.t >= NOSE.puff) { r.phase = 'rest'; r.t = 0; r.on = false; }
   else r.on = false;
   return null;
@@ -42,14 +44,17 @@ export function stepNose(r: NoseRun, dt: number, on: boolean, breathS: number): 
  *  plain sum he fell 21 px short of 490 */
 export const speedFor = (rise: number, pull: number, dt: number): number => (pull * dt) / 2 + Math.sqrt(((pull * dt) / 2) ** 2 + 2 * pull * rise);
 
-/** its look: eyes 0 shut .. 1 open; how far it has swelled (0..1); how hard it tickles (0..1); how far up its water stands (0..1) and how much of it is left */
-export interface NoseLook { open: number; swell: number; tickle: number; jet: number; wet: number }
+/** its look: eyes 0 shut .. 1 open; how far it has swelled (0..1); how hard it tickles (0..1); how far up its water stands (0..1) and how much of it is left; it feels better (0 or 1) */
+export interface NoseLook { open: number; swell: number; tickle: number; jet: number; wet: number; relief: 0 | 1 }
 export function noseLook(r: NoseRun): NoseLook {
-  const o: NoseLook = { open: 0, swell: 0, tickle: 0, jet: 0, wet: 0 };
+  const o: NoseLook = { open: 0, swell: 0, tickle: 0, jet: 0, wet: 0, relief: 0 };
   if (r.phase === 'breath') { const u = r.t / r.breath; o.swell = u * u * (3 - 2 * u); o.tickle = Math.max(0, Math.min(1, (r.t - (r.breath - NOSE.tickle)) / NOSE.tickle)); o.open = u < 0.45 ? 1 : 0.5; if (o.tickle > 0.35) o.open = 0; }
-  else if (r.phase === 'puff') { o.jet = Math.min(1, r.t / NOSE.jet); o.wet = Math.max(0, 1 - Math.max(0, r.t - NOSE.jet) / (NOSE.puff - NOSE.jet)); }
+  else if (r.phase === 'puff') { o.jet = Math.min(1, r.t / NOSE.jet); o.wet = Math.max(0, 1 - Math.max(0, r.t - NOSE.jet) / (NOSE.puff - NOSE.jet)); o.relief = o.wet <= 0.45 ? 1 : 0; }
+  else if (r.eased && r.t < NOSE.glad) o.relief = 1;
   return o;
 }
+/** how long what hangs from its nostril is (0..1): sniffed up a little with every breath of its sleep, drawn in with the great one, gone with the sneeze */
+export const coldNow = (r: NoseRun): number => (r.phase === 'puff' ? 0 : r.phase === 'breath' ? 1 - 0.75 * noseLook(r).swell : (r.eased ? Math.max(0, Math.min(1, (r.t - NOSE.glad) / NOSE.runs)) : 1) * (0.85 + 0.15 * Math.sin(r.t * 1.7)));
 
 /** what is wrong with a row, in words (none: it may be laid) */
 export function noseFaults(n: NoseRow, floors: ReadonlyArray<{ x0: number; x1: number; y: number; thin?: number }>, world: { width: number; height: number }): string[] {
