@@ -5,7 +5,7 @@ import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { DIRECT_LEVELS } from './direct/registry.ts';
-import { HALL75_TOY, hall75Layout } from './direct/hall75Harness.ts';
+import { HALL75_TOY, hall75Layout, MARKS_75 } from './direct/hall75Harness.ts';
 import { RealPlay, withFixtureConfig } from './realPlay.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { setDifficulty } from './difficulty.ts';
@@ -37,4 +37,21 @@ for (const s of ['normal', 'easy'] as const) test(`${s}: whatever he does at eac
     });
   } finally { setDifficulty('normal'); if (had) DIRECT_LEVELS[HALL75_TOY] = had; else delete DIRECT_LEVELS[HALL75_TOY]; }
   assert.equal(plays, 11 * 7); assert.deepEqual(bad, [], `the longest ${most.toFixed(1)} s`); console.log(`# ${s}: the longest ${most.toFixed(1)} s`);
+});
+
+for (const s of ['normal', 'easy'] as const) test(`${s}: his three friends stand at the last sill: wherever he stops on the slab right over them, looking left or right, they say goodbye, once (DIRECT-63: looking left, from no spot of it)`, () => {
+  const had = DIRECT_LEVELS[HALL75_TOY]; setDifficulty(s); DIRECT_LEVELS[HALL75_TOY] = { id: HALL75_TOY, layouts: [{ normal: hall75Layout('normal'), easy: hall75Layout('easy') }] }; const Z = MARKS_75[s].sill, no: string[] = []; let tried = 0;
+  try {
+    withFixtureConfig(threadFixtureLevel(HALL75_TOY), () => {
+      for (const face of [1, -1] as const) for (let x = -290; x <= -100; x += 38) {
+        const r = new RealPlay(HALL75_TOY, 1), k = (r.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((q) => q.kind === 'sentry') as unknown as SentryPiece, men = k.men.men.filter((m) => m.row.comes), byes = () => k.log.filter((e) => e.what === 'goodbye').length; r.safe = false;
+        for (const h of k.halls) h.staysOpen(); men.forEach((m, i) => Object.assign(m, { phase: 'awake', eyes: 1, x: Z - 60 - 80 * i, y: F }));
+        const put = (at: number, up: number, facing: 1 | -1) => { r.stand(Z + at, F - up); r.p.facing = facing; };
+        // (he is on ahead, out of their sight, till they stand there)
+        for (let i = 0; i < 240; i++) { put(520, 580, 1); r.frame({}); } assert.ok(men.every((m) => !m.goes && m.x < Z), men.map((m) => Math.round(m.x - Z)).join()); assert.equal(byes(), 0, 'not before he is there');
+        put(x, 215, face); for (let i = 0; i < 150; i++) { r.frame({}); r.p.facing = face; } tried++; if (byes() !== 1) no.push(`${x} ${face > 0 ? 'right' : 'left'}: ${byes()}`);
+      }
+    });
+  } finally { setDifficulty('normal'); if (had) DIRECT_LEVELS[HALL75_TOY] = had; else delete DIRECT_LEVELS[HALL75_TOY]; }
+  assert.equal(tried, 12); assert.deepEqual(no, []);
 });

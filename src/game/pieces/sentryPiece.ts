@@ -82,7 +82,7 @@ export class SentryPiece implements StagePiece {
     // (the foot of a spear on the floor as they walk, one for all of them)
     if (this.men.men.some((m) => m.goes || m.phase === 'inside')) { this.tock -= dt; if (this.tock <= 0) { this.tock = 0.42; sound.playLand(this.men.men.some((m) => m.goes) ? 0.1 : 0.05); } } else this.tock = 0.1;
     // he is over an edge they stop at: a breath from there, or as soon after it as he looks back at them (ruled 12-23)
-    const left = this.men.left(p), back = p.grounded && left.every((m) => (m.x - p.x) * p.facing > 0);
+    const left = this.men.left(p), back = p.grounded && (this.men.overThem(p, left) || left.every((m) => (m.x - p.x) * p.facing > 0)); // (straight over them he sees them all, whichever way he looks: DIRECT-63)
     if (left.length) { this.looks += dt; if (back && this.looks >= this.men.breath && !this.bye) { this.bye = true; this.men.hats(); say('goodbye', -1); host.moment?.('sentry:goodbye'); } } else { this.looks = 0; if (!left.length) this.bye = false; }
   }
   /** a line, once a play */
