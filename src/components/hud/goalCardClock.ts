@@ -28,8 +28,6 @@ export function startGoalCard(o: {
   onPhase: (p: CardPhase) => void;
   /** just before the shrink: the card measures where the counter is */
   onShrink?: () => void;
-  /** when its time starts (introCard.ts whenVeilOpens: not under the stage's title). Unset, at once; returns how to call it off */
-  when?: (start: () => void) => () => void;
 }): CardClock {
   let phase: CardPhase = 'in';
   let armed = false;
@@ -45,20 +43,14 @@ export function startGoalCard(o: {
     go('shrink');
     ids.push(o.timers.set(() => go('done'), o.reducedMotion ? 200 : 480));
   };
-  const start = () => {
-    ids.push(o.timers.set(() => go('hold'), 30));
-    ids.push(o.timers.set(shrink, o.holdMs));
-    ids.push(o.timers.set(() => (armed = true), o.quick ? 200 : 900));
-  };
-  const callOff = o.when ? o.when(start) : (start(), () => {});
+  ids.push(o.timers.set(() => go('hold'), 30));
+  ids.push(o.timers.set(shrink, o.holdMs));
+  ids.push(o.timers.set(() => (armed = true), o.quick ? 200 : 900));
   return {
     poke: () => {
       if (armed) shrink();
     },
-    stop: () => {
-      callOff();
-      ids.forEach((id) => o.timers.clear(id));
-    },
+    stop: () => ids.forEach((id) => o.timers.clear(id)),
     phase: () => phase,
   };
 }
