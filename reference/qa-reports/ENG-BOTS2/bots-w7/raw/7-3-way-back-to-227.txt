@@ -1,0 +1,9 @@
+v73 1 shrine 120.6 wall 18.0 slips 1
+v73 2 shrine 123.7 wall 16.6 slips 1
+v73 3 shrine 119.8 wall 20.4 slips 3
+v73 4 shrine 121.7 wall 13.8 slips 0
+v73 5 shrine 116.5 wall 12.6 slips 0
+v73 6 shrine 115.5 wall 14.1 slips 0
+v73 7 shrine 122.7 wall 21.6 slips 3
+v73 8 shrine 118.1 wall 13.2 slips 0
+v73 9 shrine 112.8 wall 13.7 slips 0
