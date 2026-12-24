@@ -12,7 +12,7 @@ Made by `../w7-paint/hand.py` (no painter, nothing spent): `PARTS=<dir> python3 
 |---|---|---|
 | B: `tip`, `joint1` to `joint3`, `print0` to `print3` | the finger he lands on, 104 wide; a joint every 110, the third over and over; its print in four glowing lines | the tip's upper left |
 | B: `tip1` to `tip4`, `under` | four fingertips ahead of the palm, 46, 52, 50, 42 wide; `under` every 84 | the middle of the top |
-| B: `fold0`, `fold1` | the fingers from standing to lying, in place of `palm`. They stand up to 134 over the line he stands on: show them only while the palm is still well under him | as `palm` |
+| B: `fold0`, `fold1` | the fingers from standing to lying, in place of `palm`. They stand up to 94 (`fold0`) and 70 (`fold1`) over the line he stands on: show them only while the palm is still well under him | as `palm` |
 | B: `palm`, `crease0`, `crease1`, `wrist`, `arm` | the palm that carries him, 244 wide, flat on top; its joints glow in two steps; `arm` every 176 from 180 down | the top's left end |
 | A: `open`, `openS` | the open hand, palm to us, 236 and 118 high | the middle of the wrist |
 | A: `lies` | palm up on the floor, 7-10's start | the hand's x, the floor |
