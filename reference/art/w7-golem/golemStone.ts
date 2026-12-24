@@ -99,6 +99,18 @@ export function golemPlace(g: G, x: number, y: number, lit: number, kx = 1, ky =
 }
 /** what goes along his floor, toward `d`, its crest over (x, y): the wave that hurts, `up` of its height (0..1); the big one that carries him along and hurts nobody */
 export function golemWave(g: G, n: 'wave' | 'sweep', x: number, y: number, d: 1 | -1, up = 1): boolean { if (!loadGolem('room')) return false; g.save(); g.translate(x, y); g.scale(d, up); room(g, n, 0, 0); g.restore(); return true; }
+/** the floor as it trembles, before the wave that hurts: it breaks open from x toward d, `far` long, its chips jump (`t` s) */
+export function golemShiver(g: G, x: number, y: number, d: 1 | -1, far: number, reach: number, t: number): boolean {
+  if (!loadGolem('room')) return false;
+  g.save(); g.translate(x, y + 1.5 * Math.sin(t * 40)); g.scale(d, 1);
+  const c = GOLEM_SHEETS.room.cuts.get('shiver')!, p = GOLEM_SHEETS.room.at.shiver;
+  for (let k = 0; k < far; k += 54) { const w = Math.min(p[6], far - k + 4); g.drawImage(c, 0, 0, w * 2, p[3], k + p[4], p[5], w, p[7]); }
+  g.restore();
+  for (let i = 0; i * 17 < far; i++) room(g, `chip${i % 3}`, x + d * (i * 17 + 6), y - 13 * Math.abs(Math.sin(t * 17 + i * 1.9)) * (1 - (0.4 * (i * 17)) / reach));
+  return true;
+}
+/** a crumb that lies on (x, y), about so big (px) */
+export function golemCrumb(g: G, i: number, x: number, y: number, size: number): boolean { if (!loadGolem('room')) return false; room(g, `chip${i % 3}`, x, y, size / 11); return true; }
 /** the light through a hole of his floor: its middle x, the hole `w` wide, from y down `deep` */
 export function golemBeam(g: G, x: number, y: number, w: number, deep: number): boolean { if (!loadGolem('room')) return false; room(g, 'beam', x - (w * 1.5), y, w / 68, deep / 274); return true; }
 /** the way up on his wall: leafy and green, from `top` down to the floor */

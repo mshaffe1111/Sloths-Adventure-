@@ -13,3 +13,9 @@ Pictures: `four-looks.jpg` (accepted by the lead, 1:15 PM, for Matt), `in-7-10-u
 **Checked in a scratch copy:** types clean; 147 of 147 (copyHand, golemFight, golemSentence, golemHoles, greatHand, climbTop, litWord, storyFaces, the first twelve story and World 7 tests); draw check of 7-10 with the gray off PASS both ways up: 5.4 and 5.5 screens of 7.5, 241 and 251 stamps of 400; build and chunkcheck PASS.
 
 **How I looked:** still pictures with the rounds set by a script, the round's inside not played. **Not done:** nobody has played it in paint; the packet as he lifts it, his hand with Pokey on it, the ring as it falls and the scenes in the real story player not looked at; Easy, a phone, the whole suite not run.
+
+## The lead's three (12-24, 1:20 PM), done at 1:55 PM: `wave-that-hurts.jpg`
+- The floor's warning before the wave is the floor's own now: it breaks open with a warm light in it and its chips jump (`golemShiver`). The crumbs beside a broken place are chips too (`golemCrumb`).
+- The wave that hurts has the ember rim of everything that costs a heart (the red of `readable.ts`). The big one that only carries has none.
+- His three sentries stand 20 px further in, whole both ways up.
+Take `golem-room.webp`, `.json`, `golemStone.ts` and `golem.patch` anew, all four. 57 of 57 golem, hand and story tests, types clean. The draw check was not run again for these.

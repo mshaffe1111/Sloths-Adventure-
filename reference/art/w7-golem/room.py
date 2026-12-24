@@ -76,12 +76,23 @@ def dust(o, spots, seed):
     r = np.random.default_rng(seed)
     for x, y, q in spots:
         e = np.hypot(o.gx - x, (o.gy - y) * 1.15) / q + o.noise(max(2.4, q * .26), int(seed + x * 3 + 900)) * .055; a = smooth(1.06, .7, e); up = np.clip(.5 - (o.gy - y) / q * .45 - (o.gx - x) / q * .2, 0, 1); paint(o, smooth(1.16, 1., e) * (1 - a) * smooth(.3, 1.4, 2 - e), (52, 46, 42), .45); o.over(lerp(np.array((120, 111, 98.)), np.array((214, 204, 182.)), smooth(.1, .95, up)[..., None]), a * .9)
-@part('wave', -52, -44, 92, 52)
+def under(o, col, ua):
+    ua = ua * (1 - o.a); A = o.a + ua; o.rgb = (o.rgb * o.a[..., None] + np.array(col, float) * ua[..., None]) / np.maximum(A, 1e-4)[..., None]; o.a = A
+def ember(o, a, w=2.):  # (the edge of whatever costs a heart: the game's own ember, readable.ts)
+    d = nd.distance_transform_edt(a < .5) / S; up = smooth(3, -2, o.gy); under(o, (255, 214, 150), smooth(w * .7, w * .35, d) * up); under(o, (255, 92, 48), smooth(w * 1.7, w * 1.1, d) * up); under(o, (255, 70, 50), smooth(w * 5, w, d) * .5 * up)
+@part('wave', -58, -50, 104, 58)
 def _(o):  # (THE WAVE THAT HURTS, running to the right, (0, 0) under its crest: the floor's own stones broken up and pushed ahead of it, their edges sharp and bright)
     dust(o, [(-38, -5, 7), (-28, -8, 9), (-46, -3, 5)], 5201)
     for d, t, sd in (('M-34 2 L-38 -9 L-22 -17 L-14 -4 L-16 3 Z', .7, 0), ('M-22 2 L-25 -16 L-8 -27 L0 -10 L-2 3 Z', .84, 1), ('M-8 3 L-9 -20 L8 -36 L20 -18 L16 3 Z', 1.02, 2), ('M8 3 L10 -14 L24 -22 L30 -8 L26 3 Z', .92, 3), ('M20 3 L24 -7 L34 -9 L36 2 Z', .8, 4)): st(o, d, 5203 + sd, t, 6, 7, fall=.6, line=1.5, **WARMK)
     for d in ('M-24 -16 L-9 -26', 'M-8 -20 L8 -35 L19 -19', 'M11 -14 L24 -21', 'M-37 -9 L-23 -16'): paint(o, o.groove(d, 2.4, .1), (255, 240, 200), .92)
-    dust(o, [(-12, 1, 6), (4, 2, 5), (30, 1, 5), (18, 2, 4)], 5211)
+    ember(o, o.a.copy()); dust(o, [(-12, 1, 6), (4, 2, 5), (30, 1, 5), (18, 2, 4)], 5211)
+for i, d in enumerate(('M-6 1 L-6.6 -5 L-1 -9 L5.4 -6 L6 .6 Z', 'M-5 1 L-4 -6.4 L2.6 -7.4 L6.4 -2 L5 1 Z', 'M-4.4 1 L-5 -3.6 L.6 -6 L4.6 -3 L4 1 Z')):
+    @part(f'chip{i}', -9, -12, 18, 15)
+    def _(o, i=i, d=d): st(o, d, 5251 + i, (1.02, .92, .84)[i], 2.4, 3, line=1.1, fall=0, **WARMK)
+@part('shiver', -2, -8, 58, 18)
+def _(o):  # (the floor breaks open along here, before the wave: 54 on, again and again)
+    g = o.groove('M-2 1 L6 -1 L12 3 L21 0 L27 4 L36 1 L42 3.4 L49 0 L56 1.4', 3.4, .2, False); paint(o, cv2.GaussianBlur(g, (0, 0), 1.6 * S), (255, 92, 48), .7); paint(o, g, (30, 22, 20)); paint(o, o.groove('M-2 1.4 L6 -.4 L12 3.4 L21 .6 L27 4.4 L36 1.6 L42 4 L49 .6 L56 2', 1.3, .2, False), (255, 206, 130))
+    for x, y, d in ((9, 0, 'M-4 0 L-3 -4.6 L2 -5 L4 0 Z'), (31, 1, 'M-5 0 L-4 -3.6 L1 -6 L5 -1 L4 0 Z')): q = d.replace('M', '').split(' L'); st(o, 'M' + ' L'.join(' '.join(str(float(v) + (x, y)[k]) for k, v in enumerate(p.replace(' Z', '').split())) for p in q) + ' Z', 5261 + x, .9, 2.4, 3, line=1., fall=0, **WARMK)
 @part('sweep', -84, -104, 160, 112)
 def _(o):  # (the big one that takes him along and hurts nobody: round, all dust and tumbling stones)
     dust(o, [(-60, -12, 18), (-38, -26, 24), (-66, -2, 12)], 5221)
