@@ -73,7 +73,8 @@ function lay75(s: Setting) {
   };
   /** an island of sound floor between two holes: they come out of one doorway, and into the next (a way through the wall is 1,000 px at the most) */
   const island = (crack = false) => { if (!crack) { go(240); return; } go(100); tile(70); petal(x + 40, 60); go(130); };
-  const door = (wants: 1 | 2 | 3) => { const w = 12 + 46 * wants; doors.push({ plate: { x0: x, x1: x + w, floor: F }, door: x + w + 15, wants }); x += w + 55; };
+  // (at each door the one he forgot there, if he forgot one: he wakes by himself and comes; he says it once in the level, whomever he forgets after)
+  const door = (wants: 1 | 2 | 3) => { const w = 12 + 46 * wants, id = ['first', 'second', 'third'][wants - 1]; say(x - 130, LINES_75.late, { story: 'Sentry', on: `sentry:late:${id}`, ...(wants > 1 ? { unless: `sentry:late:${['first', 'second'][wants - 2]}` } : {}) }); doors.push({ plate: { x0: x, x1: x + w, floor: F }, door: x + w + 15, wants }); x += w + 55; };
 
   beat('1 the loudest thing');
   // (his line first, over the empty hall; then the letters: held sideways the card lies on the floor, right where he spells. Between two stones, where there is room, a fallen block)
