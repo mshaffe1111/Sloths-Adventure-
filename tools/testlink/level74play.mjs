@@ -1,6 +1,6 @@
 /**
  * THE WHOLE OF 7-4 BY A FINGER, from the hall down (DIRECT-58, after ENG-W7DIG's level76play.mjs; direct/level74.ts):
- *   node tools/testlink/level74play.mjs <out dir> [normal|easy] [sure|late|child|forgets|never] [seed] [flick|button] [ride] [film] [why]
+ *   node tools/testlink/level74play.mjs <out dir> [normal|easy] [sure|late|child|forgets|never] [seed] [flick|button] [ride] [painted] [film] [why]
  * On the built page (build.py --toy way), both ways up. The practice hand (tools/difficulty/level74Hand.ts) looks at the running game after each of its steps and says what the thumb wants; real
  * touch events do it. `flick`: one finger, anywhere (the game's own gestures); `button`: the drawn pad under the left thumb, the Jump button under the right. `ride`: from the first head, without
  * the slide. `late` is the ordinary one. It sets nothing in the game. A still at each floor and every few seconds, how long it took, any page error. Ends 1 if he does not get as far as the level goes.
@@ -115,6 +115,8 @@ const shoot = async ([name, width, height]) => {
   let queue = Promise.resolve(), touches = 0; const held = new Map();
   // (two fingers: a move tells of every one that is down; an end, of the one that lifts, or it would lift the other. The last one lifts with an empty list)
   await page.exposeFunction('__finger', (type, x, y, id) => { touches++; const was = held.get(id); if (type === 'touchEnd') held.delete(id); else held.set(id, { x, y, id }); const touchPoints = type === 'touchEnd' && held.size ? [was] : [...held.values()]; queue = queue.then(() => cdp.send('Input.dispatchTouchEvent', { type, touchPoints })).catch((e) => errors.push(`a touch: ${e.message}`)); });
+  // (his slide's pictures: a machine without a graphics card draws them at a few frames a second, and then real touches come too late; `painted` has them, for the stills)
+  if (!process.argv.includes('painted')) await page.route(/\/assets\/(chamber|chute-|flume-|crumble-)[^/]*\.webp/, (r) => r.fulfill({ contentType: 'image/png', body: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNgYGBgAAAABQABpfZFQAAAAABJRU5ErkJggg==', 'base64') }));
   // (a picture some file of the hand's asks for in passing: it draws nothing)
   await page.route('http://hand.invalid/**', (r) => r.fulfill({ status: 204 }));
   await page.goto(`http://127.0.0.1:${srv.address().port}/`);
