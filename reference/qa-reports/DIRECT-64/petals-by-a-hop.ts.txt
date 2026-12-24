@@ -1,0 +1,11 @@
+import '../src/game/headlessDom.ts';
+import { RealPlay } from '../src/game/realPlay.ts';
+import { mudOpen } from '../src/game/softMud.ts';
+const S = new RealPlay('6-4', 1), e = S.e as any; const B = 1560;
+if (process.argv[2] === 'touch') S.useRealInput();
+e.moments.push(mudOpen('sea')); S.stand(15000, B - 247); for (let i = 0; i < 240; i++) S.frame({}); S.safe = true;
+const all = (e.collectibles ?? S.stage.collectibles) as any[];
+for (const [x, u, top] of [[14660, 840, 770], [13310, 850, 780], [12260, 790, 740], [11180, 840, 770], [9540, 840, 770], [7285, 840, 770], [5930, 840, 770], [3960, 840, 770], [1205, 830, 774], [1030, 850, 774], [830, 920, 860], [625, 1010, 950], [450, 1090, 1030]]) {
+  const c = all.find((q) => Math.abs(q.x - x) < 2 && Math.abs(B - q.y - u) < 2); let how = 'NO';
+  for (const back of [0, 60, -60, 100]) for (const two of [false, true]) { if (c.collected) break; S.stand(x + back, B - top); S.p.jumpsLeft = 2; for (let i = 0; i < 50 && !c.collected; i++) S.frame({ left: S.p.x > x + 5, right: S.p.x < x - 5, press: i === 3 || (two && i === 13), jump: (i >= 3 && i < 11) || (two && i >= 13 && i < 22) } as any); if (c.collected) how = `from ${back} ${two ? 'two jumps' : 'a hop'}`; }
+  console.log(x, u, how); }

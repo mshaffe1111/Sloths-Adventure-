@@ -20,6 +20,7 @@ import { withFixtureConfig } from './realPlay.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { LIFT_TOY, liftToyLayout, liftToyRooms } from './direct/liftHarness.ts';
+import { rolledSample } from './rolledSample.ts';
 
 const Y = 580;
 const ground = (id: number, x: number, width: number): Platform => ({ id, x, y: Y, width, height: 90, type: 'solid' }) as Platform;
@@ -117,11 +118,12 @@ test('a climb he keeps falling back down: after the third fall from the same spo
   }
 });
 
-test("put past a puzzle room he goes on from there, not back into it: 6-3's seesaw reaches the shrine (the kid, every roll)", () => {
+test("put past a puzzle room he goes on from there, not back into it: a rolled stage with a room (6-3's seesaw, or 8-3's) reaches the shrine (the kid, every roll)", () => {
+  const id = rolledSample('6-3', '8-3', '8-5');
   // (the route runs through the room's far wall there: placed at the nearest point, he walked back into the room until the cap)
   for (const seed of [1, 2, 3]) {
-    const r = firstTimer('6-3', seed, FT_KID);
-    assert.equal(r.end, 'shrine', `6-3 seed ${seed}: ${r.end} at ${r.time} s, x ${r.x}`);
+    const r = firstTimer(id, seed, FT_KID);
+    assert.equal(r.end, 'shrine', `${id} seed ${seed}: ${r.end} at ${r.time} s, x ${r.x}`);
   }
 });
 

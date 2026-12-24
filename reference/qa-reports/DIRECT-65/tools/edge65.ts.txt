@@ -1,0 +1,5 @@
+import '../../src/game/headlessDom.ts';
+import { RealPlay } from '../../src/game/realPlay.ts';
+for (const id of ['6-5', '6-1', '5-1', '4-7']) { let s: RealPlay; try { s = new RealPlay(id, 1); } catch { continue; } let held = 0, over = 0; const ex: string[] = [];
+  for (const f of s.platforms.filter((q) => q.type === 'solid' && q.width > 70 && q.width < 220 && !q.bed).slice(0, 14)) { const e = f.x + f.width; if (s.platforms.some((q) => q !== f && q.x < e + 20 && q.x + q.width > e + 4 && q.y <= f.y + 6 && q.y > f.y - 120)) continue; s.stand(e - 30, f.y); s.wait(0.3); const hp = s.p.hp; for (let i = 0; i < 60; i++) s.frame({ right: true }); if (s.p.grounded && Math.abs(s.p.y - f.y) < 3 && s.p.x < e + 14 && s.p.hp === hp) { held++; ex.push(`${Math.round(f.x)}-${Math.round(e)}`); } else over++; }
+  console.log(id, 'held at the edge', held, 'walked off', over, ex.slice(0, 6).join(' ')); }

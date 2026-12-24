@@ -1,0 +1,4 @@
+181c181
+<     b.fireflies = { lanterns: [{ x: l0, y: Y(96), light: 'pod', stand: [r[0] + 20, r[1]] }] }; }
+---
+>     b.fireflies = { lanterns: [{ x: l0, y: Y(96), light: 'pod', stand: [r[0] + 20, r[1]] }], bunches: [l0 + 230, l0 + 440].map((bx) => ({ x: Math.round(bx), y: Y(16), dims: 'pod' })) }; }

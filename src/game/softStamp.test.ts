@@ -40,10 +40,15 @@ test('one that only changes size (the camera zooms) is stamped from the one kept
   assert.equal(made[1].drew.length, 2, 'the size stands: made at it, once');
   assert.deepEqual(s.cv.drew.at(-1), [1, 0, 0, 745, 745, 22, 22, 745, 745]);
   assert.equal(s.smooth.at(-1), true);
-  // (grown past what the kept one can stand for: made again, and that one serves on)
-  s.cv.k = 4;
+  // (up to 1.25 times its size it stands for the light; past that it is made again, and that one serves on)
+  const at = 745 / 340;
+  s.cv.k = at * 1.24;
+  stampSoft(s.ctx, 'lamp', 'warm', src, 10, 10, 340, 340);
+  assert.equal(made[1].drew.length, 2);
+  s.cv.k = at * 1.26;
   stampSoft(s.ctx, 'lamp', 'warm', src, 10, 10, 340, 340);
   assert.equal(made[1].drew.length, 3);
+  assert.equal(s.smooth.at(-1), true, 'at its own size again');
 });
 
 test('several that come to a stand together are made one at a time, not in one frame', () => {
