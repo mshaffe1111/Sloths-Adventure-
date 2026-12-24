@@ -8,6 +8,29 @@ A page that opens on the crossing, for Matt: `--toy dig --first cross`, in `dist
 the water. Matt's is built at 7062a1498.
 Walk to the big carving, stand still, and he is in. Thumb anywhere. The "•••" chip holds the pictures, stone or fireflies, sound, and the plays written down.
 
+## 7-6 after READ-2's cold read (12-23, 8:30 to 9:00 PM; 2cdd368fa), worst first
+1. **A child's finger on the last floor still loses hearts:** 2 and 3 a play in the runs before 2cdd368fa, 0 upright on it. He stands on the first tile till it goes, or runs straight over all four. That is
+   DIRECT-58's floor and its rule, untouched.
+2. **The fingertips could still say "I have you" too soon.** They are far and dark until the palm is near, and at his feet when he may fall. Only somebody who has never seen it can tell. Whoever drops early goes through them.
+3. **The hand's flowers** hang in the middle, and he is mostly at the right as it lifts him: he has to walk to them. A practice hand walks past them.
+4. **ART-W6's frame of Pokey looking down** has not been seen by the lead yet.
+
+| READ-2's find | now |
+|---|---|
+| 1 four hearts in a row at the gap | The level's first cracked tiles have a floor right under them and come before it (beats 4 and 5 changed places). 190 px of quiet floor between the door and the edge. Roof 160 px, Easy 170: pressed 30 to 50 px early 95 in 100 land on Normal, all on Easy (were 67 and 90). |
+| 2 the pit with the hand | No stripes. From the first tile that goes, four great fingertips come up out of the hole. Flowers in the middle. `hand-tips-upright.jpg` |
+| 3 he went through solid rock | The rock stops his head (ade6323b0). |
+| 4 the finger lit up and dropped him | It never lights. It sinks 9 px under him, trembles, and grit runs from its joint. |
+| 5 claw marks to a closed ceiling | Bright only on the way that leads out, from wherever he stands; the rest worn. In 12 halls 119 of 531 are bright. `marks-that-lead-out.jpg` |
+| 6 heart and flowers nobody can take; the seeds | Carved gray in the picture, in colour out in the hall. A seed dug up is a petal in the hall, under where it lay. The first of the five had lain hidden under a scratch: that was "one goes, another appears". `three-digs-now.jpg` |
+| 7 the Jump button's pad | Four arrows in a picture, no PUNCH and no KICK; a tap beside JUMP is the picture's tap; sideways the pad stands beside the picture. **Not done:** the buttons still lie over the dug rooms' floor. |
+| 8 one square short looks open | His own figure stands there (465177f69). |
+| the stone read as a coin | A boulder with broken faces. |
+
+**Holding on is safe:** pushed at, a wall keeps him where he is, and after a second he looks down over his shoulder (ART-W6's frame, `look-down.jpg`).
+CHECKED: `waysOut`, `wallLook`, `dugFinds`, `palmToy`, `greatHand`, `directLevel76` tests; the pad by real touches both ways up (four ways and the tap); stills of each looked at both ways up, the look-down upright only.
+The finger lost up to 6 hearts at the gap in two runs: all five falls I read in its log were the practice hand's own mistake (with his middle past a tile's end it took him for safe and walked off). Mended in the hand, not in the game.
+
 ## Worst first
 1. **Whether any of it is fun is unknown.** Practice hands say it can be done, not that anybody wants to.
 2. **Sideways he still can't see the foot of a deep shaft:** nearly four rows, a shaft can be seven. So nothing down there can hurt: a level that lays anything in the hole

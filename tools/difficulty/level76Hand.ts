@@ -35,7 +35,7 @@ export function hand76(r: Seen76, set: Setting, who: Who, seed: number, { leaf =
   const late = HANDS[who].late, face = e.pieces.find((q) => q.kind === 'face') as unknown as FacePiece, palm = r.platforms.find((q) => q.id === face.rows[0].stone)!, tries: Record<number, number> = {};
   let rs = seed * 7919 + 13; const rnd = () => (rs = (Math.imul(rs, 1664525) + 1013904223) >>> 0) / 4294967296;
   let misses = 0, on76 = -1, go = 0, over = 0, jumps = 0, flick = 0, dare = 0, trod = NaN, lag = 0, wait = -1, second = true;
-  let floorIn = 0, up = -99, hold = 0, since = 0, tile = -1, stuck = 0, lx = 0, f = -1, hp = NaN, x0 = 0;
+  let storey = 0, up = -99, hold = 0, since = 0, tile = -1, stuck = 0, lx = 0, f = -1, hp = NaN, x0 = 0;
   /** what came of the last frame: a heart gone, or put back */
   const look = () => { if (e.statHeartsLost > hp || (set === 'easy' && x0 > O.a - 60 && r.p.x < x0 - 40)) { const w = M.beats.findLastIndex((q) => x0 >= q.x0 - 95) + 1; tries[w] = (tries[w] ?? 0) + 1; if (x0 > P.a - 40) misses++; } hp = e.statHeartsLost; x0 = r.p.x; };
   return { tries, look, pad() {
@@ -69,11 +69,12 @@ export function hand76(r: Seen76, set: Setting, who: Who, seed: number, { leaf =
       else if ((p.x > O.k0 + 20 && p.x < O.k1 && p.y > M.beats[3].y - 250) || (p.x > L.k0 - 10 && p.x < L.k1 && p.y > M.beats[4].y - 100)) {
         // (which storey he is in, and its cracked stone)
         // (and beat 4's one roof, its middle stone)
-        const lit = p.x < L.k1, k = lit || p.y > floorIn + 100 || p.y > M.beats[3].y - 100 ? 0 : 1, c = lit ? L.k0 + 1.5 * CEIL.w : O.k0 + (k ? 2.5 : 0.5) * CEIL.w, st = lit ? ceil.rows[0].stones[1] : ceil.rows[2 + k].stones[k ? 2 : 0], away = k ? -1 : 1;
+        // (the storey he last stood in: in the air under the upper roof he is still on his way up to it, and forgot his second jump)
+        if (p.grounded) storey = p.y < M.beats[3].y - 100 ? 1 : 0;
+        const lit = p.x < L.k1, k = lit ? 0 : storey, c = lit ? L.k0 + 1.5 * CEIL.w : O.k0 + (k ? 2.5 : 0.5) * CEIL.w, st = lit ? ceil.rows[0].stones[1] : ceil.rows[2 + k].stones[k ? 2 : 0], away = k ? -1 : 1;
         if (st.phase === 'shut') pad = p.grounded && Math.abs(p.x - c) < 14 ? { press: true, jump: true } : p.grounded ? { right: p.x < c - 10, left: p.x > c + 10 } : { jump: true };
         else if (st.phase === 'breath') pad = Math.abs(p.x - c) < CEIL.w - 8 ? { right: away > 0, left: away < 0 } : {};
         else { pad = { right: p.x < c - 2, left: p.x > c + 2 }; if (p.grounded && Math.abs(p.x - c) < 24 && f - up > 40) up = f; if (f - up < 24) pad = { press: f === up || f === up + 11, jump: true, right: f - up > 12 }; }
-        if (p.grounded) floorIn = M.beats[3].y - 135 * k;
       }
       stuck = Math.abs(p.x - lx) < 1 ? stuck + 1 : 0; lx = p.x;
       // (beat 4's last stone: he stands against the wall on it and rides it down)
