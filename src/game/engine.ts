@@ -1,3 +1,4 @@
+import { isCourt } from './courtKind.ts'; // [ENG-W6MUD]
 import { flowerOpen, moonFlowers, type Flower } from './moon.ts';
 import { drawChimes } from './chimeArt.ts';
 import { applySetting } from './settingDials.ts';
@@ -75,7 +76,7 @@ import { padAside, padClear } from './padControl.ts';
 import { LESSON_IDS, ropesToTeach, lessonPickedAt, cardSafe, DONE_LESSONS, GOAL_LESSONS, HARMLESS_LESSONS, lessonDone, lessonInputMode, lessonsOn, lessonMoment, lessonsSeen, lessonStale, markLessonSeen, pickLesson, setLessonLookTip, type LessonId } from './lessons.ts';
 import { rockAt } from './rockfall.ts';
 import { gameSpeed, startingLives } from './assist.ts';
-import { ASSIST, DOUBLE_RISE, JUMP_RISE, EDGE, FORGIVE, LEAN_SPEED, LET_GO, PHYS, airCarry, pushTo, airTakeOff, blockBeside, lipHasRoom, secondJumpV, setInWall, canGrabSwing, easeAssist, inSweetSpot, knockDir, newAirDrive, releaseCall, RELEASE, swingGrab, swingLanding, SWING_LAND, swingStep, swingSetup, timedLaunch, vineAmp, vineAngle, WALL_H, type SwingState, STAND_SIDE, HERO_WIDTH, SIM_DTS, DOWN_SECS } from './physics.ts';
+import { ASSIST, DOUBLE_RISE, JUMP_RISE, EDGE, FORGIVE, LEAN_SPEED, LET_GO, PHYS, airCarry, pushTo, airTakeOff, blockBeside, inWall, lipHasRoom, secondJumpV, setInWall, canGrabSwing, easeAssist, inSweetSpot, knockDir, newAirDrive, releaseCall, RELEASE, swingGrab, swingLanding, SWING_LAND, swingStep, swingSetup, timedLaunch, vineAmp, vineAngle, WALL_H, type SwingState, STAND_SIDE, HERO_WIDTH, SIM_DTS, DOWN_SECS } from './physics.ts';
 import { jumpHelp } from './jumpHelp.ts';
 import { roofHold } from './roofHold.ts';
 import { HAND_REACH, HANG_DROP, HANG_PICK, ROPE_FROM, ROPE_GRAB, ROPE_SLIDE, ropeSpeed, ropeYAt } from './rope.ts';
@@ -992,7 +993,7 @@ export class GameEngine {
   /** the game time the sweepers were last drawn at (their easing's step) */
   private sweepT = 0;
   /** the carved picture he is in (pictures/pictureRun.ts), or none: while it is open the stage holds and it is all that steps */
-  private picture: { run: PictureRun; thumb: FourWay; wall: () => { x: number; y: number; w: number; h: number }; /** the stage as it stood, kept at half size to lie dimmed under it: drawn once, and again when the phone is turned */ back: { cv: HTMLCanvasElement; w: number; h: number } | null } | null = null;
+  private picture: { run: PictureRun; thumb: FourWay; wall: () => { x: number; y: number; w: number; h: number }; /** the stage as it stood, kept to lie dimmed under it: drawn once, and again when the phone is turned */ back: { cv: HTMLCanvasElement; w: number; h: number } | null } | null = null;
   /** one step of the open picture: his thumb is its, one way at a time; done with, the stage goes on where it stood */
   private stepPicture(dt: number) {
     const { run, thumb } = this.picture!, inp = this.input;
@@ -1015,15 +1016,17 @@ export class GameEngine {
   private closePicture() {
     this.markPicture(false);
     // (its memory given back at once: a phone's browser counts it)
+    // (or lent to the hall that falls out of it, which gives it back: PictureLook.free)
     const b = this.picture?.back;
-    if (b) b.cv.width = b.cv.height = 0;
+    if (b && !this.picture!.run.lent) b.cv.width = b.cv.height = 0;
     this.picture = null;
   }
   /** is the stage under the open picture kept, at this screen's size */
   private get pictureBack(): boolean { const b = this.picture?.back; return !!b && b.w === this.viewCssW && b.h === this.viewCssH; }
   private keepBack(ctx: CanvasRenderingContext2D) {
     const p = this.picture!, w = this.viewCssW, h = this.viewCssH, cv = p.back?.cv ?? document.createElement('canvas');
-    cv.width = Math.max(1, Math.round(w / 2)); cv.height = Math.max(1, Math.round(h / 2));
+    // (as sharp as the screen, to two px a css px: at half a px the painted stage lay there in dots, the lead, 12-24; on a weak phone small and soft, as before)
+    const k = isLean() ? 0.5 : Math.max(0.5, Math.min(2, (ctx.canvas?.width ?? 0) / w)); cv.width = Math.max(1, Math.round(w * k)); cv.height = Math.max(1, Math.round(h * k));
     if (ctx.canvas) cv.getContext('2d')?.drawImage(ctx.canvas, 0, 0, cv.width, cv.height);
     p.back = { cv, w, h };
   }
@@ -1847,7 +1850,7 @@ export class GameEngine {
     setGroundPaint(this.paintKit);
     if (this.paintKit) {
       const painted = paintedPlatforms(this.platforms);
-      this.paintedPlats = this.platforms.filter((pl) => !painted.has(pl.id) && !pl.chase && !pl.crown && !pl.art && pl.stone !== 'court' /* (its own piece lays it, courtWallPiece.ts: a plain pillar was drawn under 7-6's low ones) */);
+      this.paintedPlats = this.platforms.filter((pl) => !painted.has(pl.id) && !pl.chase && !pl.crown && !pl.art && !isCourt(pl) /* (its own piece lays it, courtWallPiece.ts: a plain pillar was drawn under 7-6's low ones) */);
       this.swingVines = this.vines.filter((v) => v.vineType !== 'tree_climb' && !isFalseLiana(v) && !v.line && !v.roof && !this.ownLiana(v));
       this.protoScene = { brokeAt: new Map(), movedAt: new Map(), pillars: !!this.proto?.w4?.pillarTrunks, ...(this.currentStage.gorge?.faces.length ? { faces: this.currentStage.gorge.faces } : {}) };
       protoArtReady(); // start loading the props
@@ -2645,7 +2648,8 @@ export class GameEngine {
       this.input.onVine = p.climbing || !!p.isVineSwinging;
       this.input.onSwing = !!p.isVineSwinging;
       this.input.onRope = !!p.hanging;
-      this.input.onNet = p.netId !== undefined;
+      // (and a wall of the hall he dug: the way on lies round its foot and along its roof as often as up it, and a thumb that slid there slowly got nothing at all, however long it stayed; 7-6 by the finger, 12-24)
+      this.input.onNet = p.netId !== undefined || !!p.dugHold;
     }
     // (in a spire door's mouth Up goes in, never jumps: the vine rule, spire/spireDoor.ts; read by the touch layer, the keys and the stick)
     if (this.spire?.doors?.length) {
@@ -6050,8 +6054,11 @@ export class GameEngine {
     }
     if (r.push) {
       // (the soft push back out of its gap: he is put just clear of it and shoved a little further; off a rope he lets go)
-      p.x = r.push.x;
-      p.vx = r.push.vx;
+      // (never into a wall: the gate a want opens stands close behind it, and who was past its middle was set 15 px into the gate and could walk out behind it,
+      //  the want not met (3-9's bat). Then out of its other side; with a wall there too he stays where he is)
+      const to = [r.push, r.push.back].find((q) => !inWall(this.platforms, q.x, p.y, p.height));
+      if (to) p.x = to.x;
+      p.vx = to?.vx ?? 0;
       if (p.hanging) p.hanging = false;
     }
     // (a calmed want's steps, as moments a story line can wait on (wayside.ts StageWay.on), each once: `want:<id>:calm`, then
@@ -9328,15 +9335,15 @@ export class GameEngine {
 
   /** the look down a panel closes on, under way (pieces/lookDownPiece.ts): the view's top when it began and at its lowest, and what was held
    *  down the step before */
-  private panelLook: (PanelLook & { id: string; from: number; to: number; held: number; /** a jump pressed on its way back up */ jump?: boolean }) | null = null;
+  private panelLook: (PanelLook & { id: string; from: number; to: number; held: number; /** a jump pressed on its way home */ jump?: boolean }) | null = null;
   private stepPanelLook(dt: number) {
     const l = this.panelLook!;
     this.input.update(dt);
-    const now = heldBits(this.input.state), fresh = now & ~l.held, press = fresh !== 0;
+    const now = heldBits(this.input.state), fresh = now & ~l.held;
     l.held = now;
-    // (a jump that comes after the press that ended it is his, not the look's: stepTravel's rule)
+    // (a jump that comes after the press that ended it is his, not the look's: as in stepTravel)
     if (l.cut && fresh & HELD_JUMP) l.jump = true;
-    const on = stepPanelLook(l, press, dt);
+    const on = stepPanelLook(l, fresh !== 0, dt);
     this.camera.y = l.from + (l.to - l.from) * (on ? panelLookU(l) : 0);
     if (on) return;
     this.panelLook = null;
@@ -10599,7 +10606,7 @@ export class GameEngine {
     const lightNow = gapLight(this.currentStage, this.w5?.lightDrawn);
     setWaterSinks(lightNow && this.w5?.lightView ? deepTone(lightNow, this.currentStage.boughMist) : null);
     if (lightNow) drawGapMist(ctx, this.platforms, dropFloor(this.currentStage), { x0: this.camera.x - 20, x1: this.camera.x + vw + 20, y0: this.camera.y, y1: this.camera.y + vh + 20 }, lightNow, heroMid(this.player), this.gameTime, this.w5?.webSpans, this.mistFloor());
-    const seenAt = seenAfter(this.pieces); // (ENG-W6LEAF: what he must see is drawn after the last wall, hall or tree a piece paints)
+    const seenAt = seenAfter(this.pieces, this.w5); // (ENG-W6LEAF: what he must see is drawn after the last wall, hall or tree a piece paints)
     this.drawWaterAndFlags(ctx, world, seenAt === 'wall');
     // 6-8: the root wall and the hides and arches behind the climb
     if (this.proto?.stilt) drawStiltDecor(ctx, this.proto.stilt, { x0: this.camera.x, x1: this.camera.x + this.camera.viewportWidth, y0: this.camera.y, y1: this.camera.y + this.camera.viewportHeight });
@@ -11865,6 +11872,7 @@ export class GameEngine {
       const x0 = cam.x + half, x1 = cam.x + cam.viewportWidth - half;
       // (words that keep off a thing stand over it where the view has clear air there, else beside it, where they were first drawn. In an opened view on the side with more
       //  room: with less, the picture still moving pushed them back over the door)
+      // (`d`: on a turning spire the thing is kept off where it is seen, as far round as the word itself; 0 on a flat stage)
       const off = ft.off, d = fx - ft.x, o0 = off ? off.x0 + d : 0, o1 = off ? off.x1 + d : 0;
       if (off) off.side ??= off.top - cam.y > cam.viewportHeight / 4 ? 0 : o0 - half >= x0 && (open === 1 || o0 - x0 >= x1 - o1) ? -1 : o1 + half <= x1 ? 1 : o0 - half >= x0 ? -1 : 0;
       const at = !off ? fx : off.side ? (off.side < 0 ? o0 - half : o1 + half) : (o0 + o1) / 2;

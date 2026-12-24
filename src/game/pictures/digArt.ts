@@ -187,8 +187,10 @@ function face(ctx: CanvasRenderingContext2D, g: DigGame, C: Material, wide: numb
   // (the stone band it wears: one mark for each)
   const M = g.marks, half = M.length > 1 ? 0.45 : 0.32;
   if (stone) {
-    put(ctx, M.length > 1 ? 'band2' : 'band1', 0, -0.69);
-    M.forEach((m, i) => { const x = (i - (M.length - 1) / 2) * 0.42, here = m.left && !wake; if (here && lit > 0) put(ctx, 'light', x, -0.69, false, 0.7, lit); put(ctx, !here ? 'markGone' : m.who === 'beast' ? 'markCat' : 'markHim', x, -0.69, false, 0.86); });
+    // (its sign, twice the band it wore: at that size nobody read it, READ-1 and the lead, 12-24. It stands on the face's brow, and at the picture's edge it goes no further out than the picture)
+    const wide2 = M.length > 1 ? 0.96 : 0.68, sx = Math.min(0, g.cols - 0.54 - g.face.x - wide2) + Math.max(0, wide2 - 0.46 - g.face.x), sy = -0.94;
+    put(ctx, M.length > 1 ? 'band2' : 'band1', sx, sy, false, 2);
+    M.forEach((m, i) => { const x = sx + (i - (M.length - 1) / 2) * 0.84, here = m.left && !wake; if (here && lit > 0) put(ctx, 'light', x, sy, false, 1.4, lit); put(ctx, !here ? 'markGone' : m.who === 'beast' ? 'markCat' : 'markHim', x, sy, false, 1.72); });
     ctx.save(); ctx.translate(0, 0.44); ctx.scale(1, 1 + br); put(ctx, wake ? 'face_awake' : cross ? 'face_cross' : 'face_sleep', 0, -0.44); ctx.restore(); ctx.restore();
     if (lit > 0 && g.end === 'beasts') for (const b of g.beasts) if (b.state !== 'gone') { ctx.save(); ctx.translate(b.x, b.y); ctx.scale(1 / wide, 1); put(ctx, 'halo', 0, 0, false, 1 + 0.08 * Math.sin(g.t * 14), Math.min(1, lit)); ctx.restore(); }
     return;

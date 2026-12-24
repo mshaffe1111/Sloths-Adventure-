@@ -27,7 +27,7 @@ export class SentryPiece implements StagePiece {
   readonly layers: readonly PieceLayer[] = ['wall', 'world', 'front', 'screen'];
   men: Sentries;
   readonly log: Array<{ t: number; what: SentryEvent['what'] | HeavyWhat | 'knock' | 'goodbye' | 'got' | 'has it'; who: number }> = [];
-  private hit = false; private looks = 0; private bye = false; /** they have said their goodbye on sight: once is all */ private waved = false; private tock = 0;
+  private hit = false; private looks = 0; private bye = false; /** they have said their goodbye on sight: once is all, till he is put back */ private waved = false; private tock = 0;
   /** the piece he stands still on (its two ends), if the last sentry should be shoved up on to it: 7-9 says so */
   piece?: readonly [number, number];
   /** the halls they come along in, by x: tiles, a plate, a door each; and which he is in now, or comes to next. What is said now, and until when */
@@ -84,9 +84,9 @@ export class SentryPiece implements StagePiece {
     // he is over an edge they stop at: a breath from there, or as soon after it as he looks back at them (ruled 12-23)
     const goodbye = () => { this.bye = true; this.waved = !!this.hall?.row.onSight; this.men.hats(); say('goodbye', -1); host.moment?.('sentry:goodbye'); };
     // (or, where the level asks for it, as soon as he and all of them are in one picture)
-    if (this.hall?.row.onSight && !this.waved && this.men.atSill() && this.inPicture(host)) goodbye();
-    // (and while their moss is up the picture keeps them and him, as long as it can hold them both side by side: never wider for it, he would be small)
-    if (this.waved) { const up = this.men.men.filter((m) => m.phase === 'moss'), x0 = Math.min(p.x, ...up.map((m) => m.x)) - 40, x1 = Math.max(p.x, ...up.map((m) => m.x)) + 40; if (up.length && x1 - x0 < host.view.w - 20) host.frame({ x0, x1, y0: p.y - 130, y1: p.y + 60 }); }
+    if (this.hall?.row.onSight && !this.waved && this.men.atSill() && this.inPicture(host)) { goodbye(); sound.playStoneMoves(0.3); }
+    // (and while their moss is up the picture keeps them and him, as high and as wide as it is: never wider for it, he would be small)
+    if (this.waved) { const up = this.men.men.filter((m) => m.phase === 'moss'), x0 = Math.min(p.x, ...up.map((m) => m.x)) - 40, x1 = Math.max(p.x, ...up.map((m) => m.x)) + 40; if (up.length) host.focus({ x0, x1, y0: p.y - 100, y1: up[0].y }); if (up.length && x1 - x0 < host.view.w - 20) host.frame({ x0, x1, y0: p.y - 130, y1: p.y + 60 }); }
     const left = this.men.left(p), back = p.grounded && (this.men.overThem(p, left) || left.every((m) => (m.x - p.x) * p.facing > 0)); // (straight over them he sees them all, whichever way he looks: DIRECT-63)
     if (left.length) { this.looks += dt; if (back && this.looks >= this.men.breath && !this.bye && !this.waved) goodbye(); } else { this.looks = 0; if (!left.length) this.bye = false; }
   }
@@ -149,7 +149,7 @@ export class SentryPiece implements StagePiece {
     // (an open door before the place he is put back at is behind him, whether he has set foot past it or only flown through: else it would be shut on him for good)
     const been = this.halls.map((h) => h.through || (h.open && p.x > h.row.door)), at = this.at, bye = this.bye, so = this.stood; if (this.halls.length) { this.enter(); been.forEach((b, i) => { if (b) this.halls[i].staysOpen(); }); this.at = at; if (been[at] && this.halls[at].row.goOn) this.men.plate = undefined; else { this.comesTo(); this.stood = so; /* (who wanders into the hole before the door has waited all the same) */ } }
     const done = this.halls.find((h, i) => been[i] && !h.row.goOn); this.men.putBack(p.x, p.y, this.floors.length ? this.floors : host.platforms, this.halls.flatMap((h) => h.tiles), (m) => !!done && m.stands && Math.abs(m.x - done.row.door) < 260);
-    this.bye = !!done && bye; this.looks = 0; this.doorT = 0; this.hit = false; for (const f of this.petals) if (!f.got) Object.assign(f, { x: p.x, y: p.y - 90, vy: 0 });
+    this.bye = !!done && bye; this.waved = false; this.looks = 0; this.doorT = 0; this.hit = false; for (const f of this.petals) if (!f.got) Object.assign(f, { x: p.x, y: p.y - 90, vy: 0 });
   }
   /** all as it was at first */
   private anew() { const was = this.men; this.waved = false; this.men = new Sentries(this.rows, this.easy); this.petals = []; this.enter(); was.men.forEach((m, i) => { if (m.gift?.got) { const n = this.men.men[i]; n.given = true; } }); this.looks = 0; }

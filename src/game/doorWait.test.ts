@@ -12,6 +12,7 @@ import { setDifficulty } from './difficulty.ts';
 import { GameEngine } from './engine.ts';
 import { pilot } from '../../tools/engine/d75pilot.mjs';
 import type { Pad } from './realPlay.ts';
+import type { PieceHost } from './stagePiece.types.ts';
 import type { SentryPiece } from './pieces/sentryPiece.ts';
 
 const F = 1000, hop = (t: number, every: number): Pad => ({ jump: t % every < 0.2, press: t % every < 1 / 30 });
@@ -73,7 +74,9 @@ for (const s of ['normal', 'easy'] as const) test(`${s}: who runs on through the
           r.frame(go({ x: r.p.x, y: r.p.y, vy: r.p.vy, g: r.p.grounded, heavy: true, doors: k.halls, men: k.men.men.map((m) => ({ x: m.x, id: m.row.id, dust: m.row.dust, comes: !!m.row.comes, phase: m.phase, moss: m.moss, given: m.given })) })); t += 1 / 30;
           if (men.some((m) => m.phase === 'moss' && m.moss > 0.2) && sees()) seen += 1 / 30; out = Math.abs(r.p.x - M.exit.x) < 60 && Math.abs(r.p.y - M.exit.floor) < 8;
         }
-        plays++; const n = k.log.filter((q) => q.what === 'goodbye').length; least = Math.min(least, seen); if (!out || n !== 1 || seen < 0.6) bad.push(`${w} x ${h}, ${sloppy}: out ${out}, ${n} goodbyes, seen for ${seen.toFixed(1)} s`);
+        const byes = () => k.log.filter((q) => q.what === 'goodbye').length; plays++; const n = byes(); least = Math.min(least, seen); if (!out || n !== 1 || seen < 0.6) bad.push(`${w} x ${h}, ${sloppy}: out ${out}, ${n} goodbyes, seen for ${seen.toFixed(1)} s`);
+        // (put back at the flag before the door, he comes by again and sees it once more, and once)
+        if (!sloppy && w === 390) { r.stand(x0 - 40, F); k.respawn((e as unknown as { pieceHost: PieceHost }).pieceHost); for (let i = 0; i < 400; i++) { r.stand(M.sill + (i < 300 ? 80 : -60), F - (i < 300 ? 60 : 180)); r.frame({}); } if (byes() !== n + 1) bad.push(`put back: ${byes() - n} more`); }
       }
     });
   } finally { setDifficulty('normal'); if (had) DIRECT_LEVELS[HALL75_TOY] = had; else delete DIRECT_LEVELS[HALL75_TOY]; }
