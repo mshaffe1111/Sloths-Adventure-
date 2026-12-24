@@ -49,7 +49,7 @@ const LIFT = 130;
 const HIGH = 220;
 
 /** the crux's last holds: the bough its second liana hangs from; the branch that holds one breath, and the last root: from, to, how high */
-export const CRUX = { bough: 3850, branch: [225, 505, 3625], last: [110, 420, 3832], /** the pale root he drops to */ second: 3380 };
+export const CRUX = { bough: 3850, branch: [225, 545, 3625], last: [110, 420, 3832], /** the pale root he drops to */ second: 3380 };
 
 /** the door's middle, before the sun */
 export const DOOR = 290;
@@ -147,8 +147,8 @@ export function build68(s: Setting, to = 9): { layout: DirectLayout; marks: Mark
   if (to >= 5) {
     beat('5 behind the roots');
     root(130 + ASIDE, 440, 2350); root(510, 660, 2350); arc(660, 725, 2360);
-    // (the creaking branch: it holds one breath. This first time a root is under it)
-    creak(725, 855, 2366);
+    // (a sound one: cracked, it was gone for half a minute when he came round again, since a fall here lands on wood and mends nothing; READ-1, 12-23)
+    root(725, 855, 2366, 'plank');
     under(690, 885, 2270); arc(855, 955, 2360);
     // (it runs on past the liana that hangs from it: who misses the next hop falls clear of that one, never into its arms)
     root(955, 1345, 2350, 'arch');
@@ -212,7 +212,10 @@ export function build68(s: Setting, to = 9): { layout: DirectLayout; marks: Mark
     claw({ x0: BRAVE.x0, x1: BRAVE.x1, up: BRAVE.up, roll: true, catch: true, round: 'left', grows: 'right', stumps: [{ x0: BRAVE.x1 - 80, x1: BRAVE.x1 - 6, up: 150 }] }); stilt(BRAVE.x1 + 12, STILT);
     root(1095, 1240, BRAVE.ledge, 'shelf'); (b.finds ??= []).push({ x: 1155, floor: Y(BRAVE.ledge), id: 'w6_book' });
     petal(1733, 3490, 60); petal(BRAVE.x0 + 60, BRAVE.up);
-    const C = CRUX; root(590, 850, C.bough, 'plank'); petal(695, 3650, 0); liana(695, C.bough - 50, 3500);
+    const C = CRUX; root(590, 850, C.bough, 'plank'); petal(695, 3650, 0); liana(730, C.bough - 50, 3480); liana(600, C.bough - 50, 3580);
+    // (TWO, and side by side they swing little: one alone, at x 695, was away as often as not, and whoever leapt on the buttons then passed under it and paid a heart (READ-1, 12-23: 17 hearts in 36 plays;
+    //  of 320 leaps at any moment 117 caught it, and 311 now). The first hangs a hand over his head beside the hold's end, no lower: from the tree's stump he would leap past it. The second is
+    //  short, so he cannot slide too low on it for the leap to the branch, which reaches 40 px further to him)
     root(C.branch[0], C.branch[1], C.branch[2], 'plank'); // (a sound one: a fall from here lands on roots and costs nothing, so nothing would mend a creaking one)
     claw({ x0: C.last[0], x1: C.last[1], up: C.last[2], roll: true, catch: true, round: 'right', grows: 'left' }); stilt(C.last[0] - 12, STILT);
     if (easy) { under(1510, 1710, 3280); under(610, 835, 3482); }
