@@ -84,3 +84,22 @@ RED   a moment nobody knows is let by | 1
 RED  near looks at x only -> litWord.test 4
 RED  a hop is only 40 px -> litWord.test 4
 RED  the floor under the slab is another one -> litWord.test 1, 2, 4
+-- on his nose, and big ones only (8:22 PM ET)
+RED  he falls at the arms too -> stoneArms.test
+RED  he never lies still -> roller.test, on his nose
+RED  a hop does not get him up -> roller.test, on foot; on a slope; on his nose
+RED  set down elsewhere, he is pulled back -> roller.test, caught half way down
+RED  a room of big ones may have a wall -> roller.test, laid wrong
+-- walls and stones hold a double jump (8:42 PM ET)
+RED  walls 290 high -> roller.test, nobody jumps over
+RED  the wall at a hole's edge without its guard -> one hop short; between it and the wall
+RED  a stone at a hole's edge without its guard -> one hop short (green at first: the test broke off at 70 px up)
+RED  no head bump under a stone on a thin ledge -> nobody jumps over
+RED  no lift on to its back beside the wall -> between it and the wall
+-- the little one's run (9:03 PM ET)
+RED  it stops as the thumb goes; RED  it rolls through him; RED  no look before the breath; RED  the view stays where it was; RED  he falls on Pokey -> roller.test, the little one's run
+-- the laugh whole only once a room (9:06 PM ET)
+RED  always whole; RED  always the full breath before it; RED  in again, not new -> roller.test, the laugh is whole only the first time
+-- he glides too (9:31 PM ET)
+RED  down over a stone's shoulder, into its face -> roller.test, one hop short (green at first: he came from too near above)
+RED  no turn at the wall (9:48 PM ET) -> roller.test, the little one's run

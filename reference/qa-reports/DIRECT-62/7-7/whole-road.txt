@@ -1,0 +1,7 @@
+npx tsx tools/difficulty/heavyHand.ts --n 4   (hand, 1, 2, 3, 4 as the little one's run, the rest with the bear, 6, slope, arms; every other play goes for the bear)
+normal sure     out 4 of 4; 192 s; laughs 0.0; the bear 2; each room done at hand 12, 1 32, 2 57, 3 87, 4 114, rest 123, 6 161, arms 190
+normal ordinary out 4 of 4; 195 s; laughs 0.0; the bear 2; each room done at hand 12, 1 32, 2 58, 3 89, 4 116, rest 125, 6 165, arms 194
+normal child    out 4 of 4; 199 s; laughs 0.0; the bear 2; each room done at hand 12, 1 33, 2 59, 3 92, 4 119, rest 128, 6 168, arms 197
+easy   sure     out 4 of 4; 202 s; laughs 0.0; the bear 2; each room done at hand 12, 1 32, 2 58, 3 90, 4 118, rest 128, 6 168, arms 200
+easy   ordinary out 4 of 4; 206 s; laughs 0.0; the bear 2; each room done at hand 12, 1 32, 2 59, 3 92, 4 121, rest 130, 6 172, arms 204
+easy   child    out 4 of 4; 212 s; laughs 0.0; the bear 2; each room done at hand 13, 1 34, 2 62, 3 96, 4 125, rest 135, 6 178, arms 210
