@@ -350,6 +350,7 @@ test('the first thing Pokey does wakes him, at once, wherever his hand is; it is
     for (let i = 0; i < after; i++) r.frame({});
     for (let i = 0; i < 45 && S.dozes; i++) r.frame({ jump: i < 10, press: i === 0 });
     assert.equal(S.dozes, false, `after ${after} frames`);
+    assert.equal(g.told.filter((q) => q.what === 'his eyes open').length, 1);
     let n = 0; while (g.it.awake <= 0 && n++ < 90) r.frame({});
     assert.ok(g.it.awake > 0); assert.equal(S.reach, 0, `after ${after} frames: his hand is down again before it wakes`);
   }
