@@ -38,6 +38,8 @@ const HIM = 96;
 
 export class DugHallPiece implements StagePiece {
   readonly kind = 'dugHall';
+  /** the old wall and the daylight of his way out lay over the flag that stands in it (thingsee.mjs, 12-24) */
+  readonly paintsOver = 'back' as const;
   /** [ENG-W6MUD] what the view shows, for what is drawn by its rows */
   private sees = { x0: 0, y0: 0, x1: 0, y1: 0 };
   readonly layers: readonly PieceLayer[] = ['back', 'world', 'screen'];
