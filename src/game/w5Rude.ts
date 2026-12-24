@@ -36,12 +36,17 @@ export const HALF = 19;
 // stays low by himself (he may let the duck go), a jump does nothing, and he turns round and leaves by either end as he likes. So he can
 // never stand up into the table and never be stuck. Over the top works too: the cloth is SOFT ground, and a butler above pours true there.
 
+export type ClothTint = 'rose' | 'honey';
 export interface Cloth {
   x0: number;
   x1: number;
   /** the floor it stands on */
   y: number;
   id?: string;
+  /** its cloth's colour (white when unset): baked into its one picture (w5RudeLook.ts CLOTH_TINT) */
+  tint?: ClothTint;
+  /** the level says this cloth's lesson itself, by a line of its own at its own place: the piece does not call it from 560 px off (5-6's first, told over the dip before it) */
+  told?: true;
   /** its two bodies' platform ids, one of them solid at a time: the laid cloth (its top soft) and the bare table (its top hard) */
   soft?: number;
   bare?: number;
@@ -116,8 +121,14 @@ export interface Pourer {
    *  low on the tray is missed. `fall`: how far down the tea goes when nothing is under it (y) */
   rail?: { fall: number };
   id?: string;
+  /** THE ENDS OF THE TABLES ON HIS WAY (x, and which way is out: 1 right, -1 left; the lead, 12-23): one who stands against a table's end is not poured on; the tea falls on the
+   *  cloth beside him (POUR.beside, POUR.onto). "Wait under the table", Dot says, and touching it was burnt */
+  ends?: ReadonlyArray<readonly [number, 1 | -1]>;
 }
 export const POUR = {
+  /** this near a table's end (px from it, his middle) he is standing at the table; and how far in over the cloth the tea falls then */
+  beside: 60,
+  onto: 22,
   /** the count (s), Normal and Easy: a slow three he can be read by, and the rest to go in */
   rest: [1.7, 2.2],
   lift: [0.7, 0.8],
@@ -195,6 +206,11 @@ export const upInFront = (b: Pourer, feet: number): boolean => feet < b.y - CLOT
 export const inPour = (b: Pourer, sx: number, p: Pick<PourInput, 'x' | 'feet'>): boolean =>
   Math.abs(p.x - sx) < POUR.half + POUR.body && p.feet > b.perch && p.feet <= b.y + 4;
 
+/** where he means to pour for one who is at `x`: there, but on the cloth for one who stands against a table's end */
+export function pourAim(b: Pourer, x: number): number {
+  for (const [at, out] of b.ends ?? []) { const off = (x - at) * out; if (off >= 0 && off < POUR.beside) return at - out * POUR.onto; }
+  return x;
+}
 export function stepPourer(b: Pourer, s0: PourerState, p: PourInput, dt: number): { s: PourerState; poured: boolean; hit: boolean; tipped: boolean } {
   const s: PourerState = { ...s0, t: s0.t + dt, clock: s0.clock + dt, trail: [...s0.trail, [s0.clock + dt, p.x] as const] };
   while (s.trail.length > 1 && s.trail[1][0] <= s.clock - POUR.late) s.trail.shift();
@@ -215,7 +231,7 @@ export function stepPourer(b: Pourer, s0: PourerState, p: PourInput, dt: number)
   }
   const up = upInFront(b, p.feet);
   // (he never tips AHEAD of one who is going on: not till the spout is behind him; nor beside the place he means. Late, always)
-  const from = s.trail[0][1], want = Math.max(b.x0, Math.min(b.x1, s.aim ?? (up ? p.x : from)));
+  const from = s.trail[0][1], want = Math.max(b.x0, Math.min(b.x1, s.aim ?? (up ? p.x : pourAim(b, from))));
   const going = Math.sign(p.x - from) * +(Math.abs(p.x - from) > 6);
   const ready = up || s.aim !== null ? Math.abs(s.x - want) < 14 : going ? (p.x - s.x) * going > POUR.behind || p.x < b.x0 - POUR.half - POUR.body || p.x > b.x1 + POUR.half + POUR.body : Math.abs(s.x - want) < 14;
   if (s.t >= pourSecs(s.phase, p.easy) && (s.phase !== 'lift' || ready)) {
@@ -250,7 +266,7 @@ export interface Thirsty {
 }
 export const THIRST = {
   /** pours it takes: Normal, Easy */
-  need: [3, 1],
+  need: [2, 2],
   /** the pour's middle this close to its middle waters it (px) */
   reach: 36,
   /** its cap over the floor (px) and wide, and how long it takes to stand up (s) */
@@ -385,9 +401,11 @@ export const TUG = {
   yank: 0.3,
   back: 0.6,
   shake: 1.2,
-  /** near it (px) this long (s) unasked: Easy, she does it herself; Normal, she waits at the ribbon to show him */
+  /** near it (px), standing or hopping, this long (s) unasked: she sets off to do it herself, on Easy and on Normal; on Normal she waits at
+   *  the ribbon first (`show`) to show him, and it is out between 10 and 11 s (the errand itself takes 1.5). The lead's ruling, 12-22: a
+   *  piece never holds a player for good (DIRECT-56's find: one who hopped at the ledge for 140 s and never stood still) */
   near: 320,
-  alone: 4,
+  alone: { easy: 4, normal: 9 },
   show: 5,
   /** the chest and its drawer (px): the drawer's top over the floor by default, one hop up */
   chestW: 96,
@@ -434,17 +452,20 @@ export interface TugInput {
   easy: boolean;
   /** he is under the marked cloth: it is never whipped off over his head */
   under: boolean;
+  /** in a hop: the floor he took off from (without it, where his feet are) */
+  stood?: number;
 }
 export function stepTug(g: Tug, s0: TugState, p: TugInput, dt: number): { s: TugState; asked: boolean; pulled: boolean; refused: boolean; ease: number } {
   const s = { ...s0, t: s0.t + dt };
   const go = (phase: TugPhase) => { s.phase = phase; s.t = 0; };
-  const level = Math.abs(p.feet - g.y) < 40 || (g.kind === 'cloth' && Math.abs(p.feet - (g.y - CLOTH.up)) < 8);
+  const floor = p.stood ?? p.feet;
+  const level = Math.abs(floor - g.y) < 40 || (g.kind === 'cloth' && Math.abs(floor - (g.y - CLOTH.up)) < 8);
   const d = Math.abs(p.x - g.x);
   let asked = false, pulled = false, refused = false, ease = 0;
   if (s.phase === 'in') {
     s.still = level && d < TUG.reach && p.still ? s.still + dt : 0;
     if (level && d < TUG.near) s.near += dt;
-    if (s.still >= TUG.ask || (p.easy && !g.refuse && s.near >= TUG.alone)) { go(g.refuse ? 'shake' : 'look'); asked = true; refused = !!g.refuse; }
+    if (s.still >= TUG.ask || (!g.refuse && s.near >= TUG.alone[p.easy ? 'easy' : 'normal'])) { go(g.refuse ? 'shake' : 'look'); asked = true; refused = !!g.refuse; }
   } else if (s.phase === 'shake') {
     if (s.t >= TUG.shake) go('no');
   } else if (s.phase === 'look' || s.phase === 'fly' || s.phase === 'yank') {
@@ -480,6 +501,8 @@ export interface Sleeper {
 export interface NoteChair extends Sleeper {
   /** the find's collectible (lay.ts) */
   note?: number;
+  /** JUST FOR A MINUTE (5-7, the lead, 12-23): he cannot go by it. Come to its middle, walking or in a hop, he sits down in it till the note is his */
+  stop?: true;
 }
 export const CAMP = {
   /** the chair as wide as drawn, the note over the floor on its seat, the bell over it (px) */
@@ -491,6 +514,9 @@ export const CAMP = {
   fill: 0.8,
   lift: 0.7,
   bring: 0.8,
+  /** a chair that stops him (NoteChair.stop): this near its middle (px); up again this long after the note is his (s) */
+  sit: 14,
+  up: 0.7,
   /** the bell is seen, small, from this far off (px), fading in over the last `fade` */
   far: 4200,
   fade: 500,
@@ -501,12 +527,12 @@ export interface CampState {
   still: number;
 }
 export const newCamp = (): CampState => ({ phase: 'lie', t: 0, still: 0 });
-export function stepCamp(c: NoteChair, s0: CampState, p: { x: number; feet: number; still: boolean }, dt: number): { s: CampState; lifted: boolean; given: boolean } {
+export function stepCamp(c: NoteChair, s0: CampState, p: { x: number; feet: number; still: boolean; /** he has sat down in it (NoteChair.stop) */ sat?: boolean }, dt: number): { s: CampState; lifted: boolean; given: boolean } {
   const s = { ...s0, t: s0.t + dt };
   let lifted = false, given = false;
   if (s.phase === 'lie') {
     s.still = Math.abs(p.x - c.x) < CAMP.reach && Math.abs(p.feet - c.y) < 12 && p.still ? s.still + dt : 0;
-    if (s.still >= CAMP.fill) { s.phase = 'lift'; s.t = 0; lifted = true; }
+    if (s.still >= CAMP.fill || p.sat) { s.phase = 'lift'; s.t = 0; lifted = true; }
   } else if (s.phase === 'lift' && s.t >= CAMP.lift) { s.phase = 'bring'; s.t = 0; }
   else if (s.phase === 'bring' && s.t >= CAMP.bring) { s.phase = 'given'; s.t = 0; given = true; }
   return { s, lifted, given };

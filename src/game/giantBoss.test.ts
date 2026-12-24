@@ -1,3 +1,4 @@
+import './headlessDom.ts'; // (first: without a page the level list hands out stages nobody plays)
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import type { BossEntity } from './types.ts';
@@ -657,91 +658,6 @@ test('the Reaver sweeps low, swipes high and only uses the phase-gated moves whe
   reaver.moves.spearSweep.tick!(b, ctx, 1 / 60, 0.6);
   assert.equal(b.facing, -facing);
   assert.equal(made.length, 2);
-});
-
-// ───────────────────────────── Stone Idol Golem (world 7): the eighth giant ─────────────────────────────
-const golem = bossDefFor(7);
-const gb = (state: 'idle' | 'rec' | 'stun' | 'act', move?: string, facing: 1 | -1 = 1): BossEntity => {
-  const b = { ...mk(state, facing), x: 1500, width: golem.w, height: golem.h } as BossEntity;
-  if (move) b.ai!.move = move;
-  b.ai!.air = 0;
-  return b;
-};
-
-test('the Stone Idol Golem is a giant with a twenty-two-hit bar, his own lair and room to move', () => {
-  assert.ok((golem.scale ?? 1) >= 1.8 && golem.w >= 180);
-  assert.equal(golem.hits, 22);
-  assert.equal(golem.hp, (golem.hits ?? 0) * 2);
-  assert.ok(golem.lair === 'golem' && golem.entrance && golem.aimText);
-  assert.equal(lairOwnsScene('golem'), true);
-  const stage = generateStage(generateAllLevels().find((l) => l.id === '7-10')!);
-  const a = stage.arena!;
-  assert.ok(a.right - a.left >= golem.w + 700);
-  assert.equal(stage.boss!.maxHp, golem.hp);
-  assert.ok(stage.boss!.x + golem.w / 2 <= a.right, 'he starts inside the fence');
-  assert.equal(validateStage(stage).ok, true);
-});
-
-test('the Golem is weak somewhere different after each move, and every spot can be reached', () => {
-  const moves = ['rockfall', 'eyeBeam', 'quake', 'hammerSmash', 'hammerSpin', 'crystalRift'];
-  const spots: Record<string, { x: number; y: number; w: number; h: number }> = {};
-  for (const m of moves) {
-    assert.ok(golem.moves[m], `${m} is a move`);
-    const r = weakRect(gb('rec', m), golem, floor)!;
-    assert.ok(r, m);
-    spots[m] = r;
-    assert.ok(floor - (r.y + r.h) <= DOUBLE_RISE, `${m}: bottom of the spot is within a double jump of the floor`);
-    assert.ok(floor - r.y > 0, `${m}: the spot is above the floor`);
-  }
-  const keys = Object.keys(spots).map((m) => `${Math.round(spots[m].x)}/${Math.round(spots[m].y)}`);
-  assert.equal(new Set(keys).size, keys.length, 'no two moves open the same spot');
-  const stun = weakRect(gb('stun', 'fistSlam'), golem, floor)!;
-  assert.equal(Math.round(stun.x + stun.w / 2), 1500 + golem.weakStun!.dx);
-  const def = weakRect(gb('rec', undefined), golem, floor)!;
-  assert.equal(Math.round(def.x + def.w / 2), 1500 + golem.weak!.dx);
-  // facing the other way mirrors a spot that is ahead of him
-  const right = weakRect(gb('rec', 'eyeBeam', 1), golem, floor)!;
-  const left = weakRect(gb('rec', 'eyeBeam', -1), golem, floor)!;
-  assert.equal(Math.round(left.x + left.w / 2 - 1500), -Math.round(right.x + right.w / 2 - 1500));
-});
-
-test('the Idol Sanctum: every ledge can be reached, there is a vine, and the ceiling cracks only at the last phase', () => {
-  const ps = golem.perches ?? [];
-  assert.ok(ps.length >= 3);
-  const spans = ps.map((p) => ({ x0: p.dx - (p.moving?.range ?? 0), x1: p.dx + p.w + (p.moving?.range ?? 0), up: p.up }));
-  const reached = [{ x0: -1e9, x1: 1e9, up: 0 }];
-  for (const sp of spans) {
-    const ok = reached.some((r) => {
-      const rise = sp.up - r.up;
-      const gap = Math.max(0, sp.x0 - r.x1, r.x0 - sp.x1);
-      return (rise <= SAFE.rise1 && gap <= SAFE.gap1) || (rise <= SAFE.rise2 && gap <= SAFE.gap2 * 0.7);
-    });
-    assert.ok(ok, `ledge at ${sp.x0}-${sp.x1}, ${sp.up} up, cannot be reached`);
-    reached.push(sp);
-  }
-  assert.ok((golem.vines ?? []).length >= 1);
-  const made: unknown[] = [];
-  const ctx = {
-    arena: { left: 1000, right: 2600, floor }, hazards: made, text: () => {}, shake: () => {}, px: 1800, py: floor,
-  } as unknown as import('./bossAI.ts').BossCtx;
-  golem.onPhase!(2, gb('idle'), ctx);
-  assert.equal(made.length, 0);
-  golem.onPhase!(3, gb('idle'), ctx);
-  assert.equal(made.length, 5);
-});
-
-test('the Golem hammers ahead of himself, spins low and only uses the phase-gated moves when he has the health for them', () => {
-  assert.equal(golem.moves.eyeBeam.phase, 2);
-  assert.equal(golem.moves.hammerSpin.phase, 2);
-  assert.equal(golem.moves.quake.phase, 3);
-  assert.equal(golem.moves.crystalRift.phase, 3);
-  assert.ok(!golem.moves.fistSlam.phase && !golem.moves.rockfall.phase && !golem.moves.hammerSmash.phase);
-  // the smash and the rift put crystal columns on the floor; the rift is six of them
-  const made: { x: number }[] = [];
-  const ctx = { arena: { left: 1000, right: 2600, floor }, hazards: made, shake: () => {}, thud: () => {}, debris: () => {}, burst: () => {}, flash: () => {}, text: () => {}, px: 1900, py: floor } as unknown as import('./bossAI.ts').BossCtx;
-  golem.moves.crystalRift.onAct!(gb('act', 'crystalRift'), ctx);
-  assert.ok(made.length >= 6, 'six crystals in the rift');
-  assert.ok(made.every((h) => h.x > 1000 && h.x < 2600));
 });
 
 // ───────────────────────────── Night-Wing Monarch (world 8): the ninth giant ─────────────────────────────

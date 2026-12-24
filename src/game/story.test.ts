@@ -29,8 +29,10 @@ function everything(): { where: string; panels: StoryPanel[] }[] {
   for (const [w, p] of Object.entries(WORLD_GATE)) all.push({ where: `world ${w} gate`, panels: p });
   for (const m of Object.values(MEMORIES)) all.push({ where: `scene ${m.id}`, panels: m.panels });
   for (let w = 1; w <= 10; w++) {
-    all.push({ where: `boss ${w} intro`, panels: bossPanels(w, 'intro', BOSS_STORIES[w].intro[0].speaker) });
-    all.push({ where: `boss ${w} defeat`, panels: bossPanels(w, 'defeat', BOSS_STORIES[w].intro[0].speaker) });
+    const who = BOSS_STORIES[w].defeat.find((l) => l.speaker !== 'Pokey' && l.speaker !== 'Dot')!.speaker;
+    // (the seventh says nothing before: his level opens on him, level710.test.ts)
+    if (BOSS_STORIES[w].intro.length) all.push({ where: `boss ${w} intro`, panels: bossPanels(w, 'intro', who) });
+    all.push({ where: `boss ${w} defeat`, panels: bossPanels(w, 'defeat', who) });
   }
   all.push({ where: 'thornbark intro', panels: thornbarkPanels('intro') }, { where: 'thornbark defeat', panels: thornbarkPanels('defeat') });
   return all;
@@ -52,8 +54,9 @@ test('the story is long: hundreds of pictures, ten worlds, a halfway scene in ev
     assert.ok(BOSS_STORIES[w], `world ${w} has a guardian`);
     // (the intro replays on every attempt, so it stays short: five lines, six where Dot gets a word in, and the General's nine, the one
     // argument of the game, 2026-10-29 story report)
-    assert.ok(BOSS_STORIES[w].intro.length >= 3 && BOSS_STORIES[w].intro.length <= (w === 10 ? 9 : w === 4 ? 6 : 5), `world ${w}: a guardian speaks before the fight`);
-    assert.ok(BOSS_STORIES[w].defeat.length >= 2 && BOSS_STORIES[w].defeat.length <= 7, `world ${w}: and after it`);
+    // (and none for the seventh: his level opens on him, level710.test.ts; the lead, 12-24)
+    assert.ok(w === 7 ? BOSS_STORIES[w].intro.length === 0 : BOSS_STORIES[w].intro.length >= 3 && BOSS_STORIES[w].intro.length <= (w === 10 ? 9 : w === 4 ? 6 : 5), `world ${w}: a guardian speaks before the fight`);
+    assert.ok(BOSS_STORIES[w].defeat.length >= 2 && BOSS_STORIES[w].defeat.length <= (w === 7 ? 8 : 7), `world ${w}: and after it`);
   }
 });
 
@@ -254,6 +257,7 @@ test('boss lines are short enough to read, and Pokey never speaks for a guardian
   for (let w = 1; w <= 10; w++) {
     for (const kind of ['intro', 'defeat'] as const) {
       const lines = BOSS_STORIES[w][kind];
+      if (w === 7 && kind === 'intro') { assert.equal(lines.length, 0, 'the Golem says nothing before his itch is gone'); continue; }
       assert.ok(lines.some((l) => l.speaker !== 'Pokey' && l.speaker !== 'Dot'), `world ${w} ${kind}: the guardian speaks`);
       for (const l of lines) assert.ok(l.text.length <= 300, `world ${w} ${kind}: "${l.text.slice(0, 30)}" is too long`);
     }

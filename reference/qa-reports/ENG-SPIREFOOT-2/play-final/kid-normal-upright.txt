@@ -1,0 +1,26 @@
+{"stage":"4-9","bot":"kid","setting":"normal","orient":"upright","wall":213,"end":"shrine","g":193.2,"x":36005,"exitX":36040,"lost":[],"hits":0,"rescues":0,"taps":10,"cardTaps":10,"pageErrors":0,"consoleErrors":0,"err":"","plats":[88,88],"endText":"STAGE CLEARED! Stage 4-9 · Nothing Climbs My Cliffs Normal NEW MEDALS Not a scratch! Pokey got through without a single bump. TIME 3:13 SCORE 10,350 BEST New! P"}
+  SAID 2.6s x766: DotWalk on. Her spire turns as you go!Tap here when you've read it. I'll wait!
+  SAID 6s x1720: Dot+1Walk on. Her spire turns as you go!Tap here when you've read it. I'll wait!
+  SAID 8.5s x2105: Dot+2Walk on. Her spire turns as you go!Tap here when you've read it. I'll wait!
+  SAID 9.1s x2280: DotA fern! Stand still beside it, and it grows.Skip tips
+  SAID 12.1s x2443: Dot+1A fern! Stand still beside it, and it grows.Skip tips
+  SAID 16.2s x2443: DotFlick up to hop up or over.
+  SAID 18.1s x2443: Dot+1Flick up to hop up or over.
+  SAID 20.7s x2857: DotFlick up to hop up or over.
+  SAID 24.1s x3796: DotSlide your thumb down to climb down.
+  SAID 40.3s x6353: DotFlick up by the ladder to grab on.
+  SAID 43.6s x6971: DotSlide your thumb up to climb.
+  SAID 48.6s x8009: DotCracked ledges fall. Keep moving!
+  SAID 67.7s x12314: DotA door! Slide your thumb up to go through.
+  SAID 72.7s x13598: Dot+1A door! Slide your thumb up to go through.
+  SAID 76.1s x14247: DotFlick up by the post to grab on.
+  SAID 87s x15754: DotSlide your thumb to creep along.
+  SAID 111.8s x19667: DotChimes! Wind's coming.
+  SAID 112.9s x19989: Dot+1Chimes! Wind's coming.
+  SAID 115.1s x20305: Dot+2Chimes! Wind's coming.
+  SAID 117.2s x20876: DotGusts blow on a beat. Watch the leaves.
+  SAID 137.1s x26070: DotJump, jump, then hold the leaf.
+  SAID 139.2s x26436: Dot+1Jump, jump, then hold the leaf.
+  SAID 141.5s x26991: DotJump, jump, then hold the leaf.
+  SAID 167.3s x29688: DotA flag! Fall, and you start again here.
+  SAID 190.4s x35546: DotReach the shrine to finish the stage.

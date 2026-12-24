@@ -3,18 +3,6 @@
 **STATE:** DONE, 12-22. Code head cb125f98e74a16d253bf1d7c0f7034a23a9c73fa (this report is the commit after it). ENG-W5JOIN has it for J5.
 **EXACT NEXT STEP:** none in this lane; what is left is under Owed.
 
-## 5-4's look, the lead's five faults (12-22, written 7:00 PM ET)
-Matt rejected 4-9 as thrown together; the lead sent 5-4 back with five faults. Stills: `look54/` (all-upright, all-sideways: before and after at the same seconds of the same play; after-upright-final: with the level mist; easy-upright, easy-sideways: a whole Easy play).
-- **The band over the pit**: `protoArt.ts` drawGround shaded a pit from lip to lip down to a low pier's top, over open air. World 5 no longer shades a pit with no floor under it (`openBeside`).
-- **The leaves** (`w5PadsLook.ts`): open = his glide leaf, deep green, pale rim; folding = yellow; shut = small and dark; HIS NEXT (`W5Pads.hisNext`) = a gold rim and a soft gold light, always onward (tested over every leaf, planted RED with the old rule). A haze behind the leaves only; a lit lantern on the far bark; webs he is not at stand back.
-- **The camera** (`Box.foot`, `PADS.foot` 0.71): upright, the lowest leaf stands 71% down the view; the far bark comes in as soon as it fits.
-- **Nothing hangs on nothing**: every bough of 5-4 hangs by silk (`Floor.hung`), two mossy stumps for the lump of earth (`Floor.stumps`), the vines come down from over the screen.
-- **The climbs, every World 5 stage**: World 5's own painted trunk (`w5Art.ts` drawW5Trunk), its light by `barkAt`. Looked at in 5-1, 5-2, 5-3 upright.
-- **The pit's dark** is ENG-LIGHT's (`w5GapMist.ts` LOW), told where the webs hang (`W5Play.webSpans`).
-- **The painted bank under a web** lies in a dusky shade (`w5PadsLook.ts` bankVeils), on both settings, behind any real floor; the real moss is lit (`Platform.lit`). **The web he is at**, not the first that fits, is framed and lit (`W5Pads.frame`).
-- **FOR THE JOIN, A CHECK CHANGED** (`tools/art/artuse.mjs`, `leafuse.mjs`): it called leaves of the leaf sheet unused because the title's and the map's falling leaves are picked by number, not by name. Now it runs that very pick (`leafPick.ts`, moved out of `leafSprites.ts` unchanged) over every number the title can make, and credits only what comes back, only while `TitleScene.tsx` draws by it; World 7 is credited nothing by number. Plants: the big set out of the mix, and a title that draws no painted leaves: each RED. The unused list lost 8 names and gained none; no picture changed (208 recorded leaves of Worlds 1 and 7 the same before and after).
-- Method: a play's still every 3 s, laid beside the same second of the old one, shows what a single still hides (the camera jumping at 52 s, the mark behind him at 57 s).
-
 ## For the level builder (read first): each piece, one row, its limits, what must never be set
 Rows on a `DirectLayout` beat (`src/game/direct/lay.ts`); rules, numbers and faults in `src/game/w5Pads.ts`; worked rows to copy in
 `src/game/direct/webHarness.ts`. The maker THROWS on a bad row and says why. Numbers are the rule: never change them for one level.
@@ -160,38 +148,3 @@ they are soft-edged beside the bark; (3) an opening leaf jumps from a closed flo
 ## Hours
 Started 9:28 AM ET, report closed 12:52 PM ET. The brief's pieces took to about 10:45; after that the lead's added asks: the bow, the liana numbers, the
 room rule, gold light, the spider finishing, the lines after a fall, late lines and late lessons.
-
-
-## The afternoon's late jobs (12-22, written 3:51 PM ET; the lead: stop, write what is open)
-
-### In release A (told ENG-W5C; whether each is in A's last hash is theirs to say)
-- `6f433e44f`: a thing's first lesson goes before every other card. 5-1 by DIRECT-51's own command: 16 of 16 page plays, 48 of 48 lessons (logs/lessons-first).
-  The bar counts a card from when its text exists; it is painted 0.7 s later (once 1.3). So the trolley's was seen too late in 1 play of 16.
-- `a88ef7340`: the reach test's search goes by the leaf pads' tune.
-- `8ae4e6f5e`, `06c87c136`: 5-3's icing line by the door, 5-4's bell line past the fork. `2d75b02d5`: the bell at the first web, "I'm guarding you" 350 px on; I told
-  ENG-W5C "in" at 3:48 PM, both cards seen on the page (pics-late).
-- Not mine, found by the way: 5-3's boughs in the first hollow are not drawn (pics-late/5-3-bough-not-drawn-*.png). ENG-W5D has it.
-
-### On t-eng-w5e for J6 / J6.1, done and tested
-- An answer follows the line it answers off the screen (dotGuide.test). 5-7's journal page.
-- Help at the 2nd put-back on World 5's hand-made levels (helpAt.test, help.md §4); the later rungs keep their counts.
-- 5-3's cookies: the count began again at every fall, because he stood 8 px past the cookie's end. The fix is in the help rung for EVERY world's crumbling, moving and
-  drifting pieces, so Dot may now help on some where she was silent. No jump since the put-back, on a run of crumbling pieces: "Cookies crumble. Jump to the next one!" in
-  5-3, "It won't hold. Jump to the next one!" elsewhere in World 5. Tests: helpAt 5 of 5, helpRung, helpRungFlight, dotLines, levelLines, directLevel53 green. NOT on the page.
-- `be5dba3ce` (for B): 5-3's "It's a whole country of cake." at x 2,398, 8 of 8 read whole. OPEN: look once, upright, when the boughs are drawn again.
-- tools/inspect/linesSaid.ts: `npx tsx tools/inspect/linesSaid.ts 5-4`, which of a level's lines a player can read, over 8 bot plays. Tables: logs/never-said.
-
-### OPEN, in the lead's order
-1. A first lesson may start while he is in the air (dotGuide.ts mayStart: env.danger holds it). Not begun.
-2. The lines bar counts from when the player can read it: linesSaid.ts does; DIRECT-51's and the others' trace.py do not yet.
-3. 5-5's steam (kid seed 2, bc057c4bb, frames 2901 to 5241): Dot silent through six tries. Not begun. A guess, not checked: StruggleWatch counts turns sideways and takes a
-   new height as progress, so up and down on one spot never counts.
-4. "Careful! Webs are sticky." after a fall with no web there (dotLinesData way.5.hurt5): only a web may call it; then the other worlds' hurt lines. Not begun.
-5. The test that goes red when a level's line is never said: a draft in drafts/directLinesSaid.test.ts.txt, never run whole. By the tables 5-2's "You'd be a chair. Forever."
-   (2 of 8; DIRECT-52 has it) is the weakest line left in 5-1 to 5-4.
-6. The same list for 5-5 to 5-9.
-
-### NOT run
-- The lock and drawcheck on anything after J5. The stage data of 5-1, 5-3 and 5-4 changed; `helpAt` is new data on every hand-made World 5 level.
-- The test files that read Dot's queue or use the bots: on 6f433e44f about 90 of 150 were run, all green; I stopped the rest for other work. None on the branch's tip but those named above.
-- 5-7's map card cuts its description sideways ("... is asleep. Climb..."), as 50 of the 100 stages' do at 915x412. Nobody has it yet.

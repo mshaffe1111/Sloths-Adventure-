@@ -1,0 +1,5 @@
+  differs at 5167.9,2290.0,231.7: 1 px, rows 1445..1445 of 1688
+  differs at 5389.5,2280.7,1009.3: 8 px, rows 1461..1461 of 1688
+  differs at 8708.2,2280.7,1009.3: 3 px, rows 1461..1461 of 1688
+390x844: 183 places, 241 million px set against each other, canvas 780x1688: 3 places differ; not held: 0 px
+844x390: 183 places, 241 million px set against each other, canvas 1688x780: 0 places differ; not held: 0 px

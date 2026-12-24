@@ -1,0 +1,24 @@
+stop  normal sure     about  0 in 100 miss (0 of 100); 2.0 s, 0.00 bumps
+stop  normal ordinary about  1 in 100 miss (1 of 100): ran past it 1; 2.1 s, 0.00 bumps
+stop  normal child    about 36 in 100 miss (36 of 100): ran past it 36; 2.6 s, 0.00 bumps
+drop  normal sure     about  0 in 100 miss (0 of 100); 5.1 s, 0.00 bumps
+drop  normal ordinary about  0 in 100 miss (0 of 100); 5.0 s, 0.00 bumps
+drop  normal child    about  0 in 100 miss (0 of 100); 5.0 s, 0.00 bumps
+dive  normal sure     about  0 in 100 miss (0 of 100); 2.0 s, 0.00 bumps
+dive  normal ordinary about 13 in 100 miss (13 of 100): touched them 13; 2.0 s, 0.13 bumps
+dive  normal child    about 47 in 100 miss (47 of 100): touched them 47; 2.0 s, 0.47 bumps
+boat  normal sure     about  0 in 100 miss (0 of 100); 10.1 s, 0.11 bumps
+boat  normal ordinary about  2 in 100 miss (2 of 100): swam out of the light 2; 10.4 s, 0.46 bumps
+boat  normal child    about 11 in 100 miss (11 of 100): swam out of the light 10, lost 1; 11.8 s, 0.68 bumps
+stop  easy   sure     about  0 in 100 miss (0 of 100); 1.9 s, 0.00 bumps
+stop  easy   ordinary about  1 in 100 miss (1 of 100): ran past it 1; 2.0 s, 0.00 bumps
+stop  easy   child    about 36 in 100 miss (36 of 100): ran past it 36; 2.5 s, 0.00 bumps
+drop  easy   sure     about  0 in 100 miss (0 of 100); 5.0 s, 0.00 bumps
+drop  easy   ordinary about  0 in 100 miss (0 of 100); 4.9 s, 0.00 bumps
+drop  easy   child    about  0 in 100 miss (0 of 100); 4.9 s, 0.00 bumps
+dive  easy   sure     about  0 in 100 miss (0 of 100); 2.0 s, 0.00 bumps
+dive  easy   ordinary about  1 in 100 miss (1 of 100): touched them 1; 2.0 s, 0.01 bumps
+dive  easy   child    about 36 in 100 miss (36 of 100): touched them 36; 2.0 s, 0.36 bumps
+boat  easy   sure     about  0 in 100 miss (0 of 100); 9.9 s, 0.12 bumps
+boat  easy   ordinary about  0 in 100 miss (0 of 100); 10.2 s, 0.25 bumps
+boat  easy   child    about  2 in 100 miss (2 of 100): swam out of the light 2; 10.9 s, 0.69 bumps

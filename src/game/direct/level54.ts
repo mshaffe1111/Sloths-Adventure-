@@ -134,6 +134,9 @@ export function build54(s: Setting): { layout: DirectLayout; marks: Marks54 } {
   //    than the green: it only sets him down where he stood (in the gap itself it caught every short jump, and the way back up led to it again)
   beat('2b the fork', 460, (at) => ({
     floors: [ground(at(0), at(130), 865), moss(at(130), at(236), 1120), ground(at(236), at(460), 915), bough(at(236), at(620), 795)], climbs: [{ x: at(154), top: 865, bottom: 1120 }], flags: [f(at(60), 865)], shyOrchids: [f(at(345), 915)],
+    // (the bell he brushed at the first silk: said here, past the gap, where the voice is free. There the silk's and the soft's first lessons had its
+    //  time, 0 plays of 8)
+    says: [{ x: at(250), text: LINES_54.bell, story: 'Dot', on: 'bell' }],
     petals: [petal(at(180), 795)],
   }));
   lip('fork', 915);
@@ -147,9 +150,6 @@ export function build54(s: Setting): { layout: DirectLayout; marks: Marks54 } {
 
   // 3 THREE NOTES, over moss: the bark is a bough, the low road runs on under it to the web's moss, and a vine goes up to its lip
   beat('3 the bark', 360, (at) => ({
-    // (the bell he brushed at the first silk: said here, where he stands and listens for the tune, once Dot's "Watch first." has been read. At the silk
-    //  the first lessons had its time, 0 plays of 8; past the fork he is mostly in the air, 6)
-    says: [{ x: at(170), text: LINES_54.bell, story: 'Dot', on: 'bell' }],
     floors: [bough(at(0), at(360), 795), ground(at(0), at(360), 1000)], flags: [f(at(120), 795)],
     petals: [petal(at(60), 795), petal(at(220), 795), petal(at(180), 1000), petal(at(300), 1000)],
   }));
@@ -179,7 +179,7 @@ export function build54(s: Setting): { layout: DirectLayout; marks: Marks54 } {
     const u1 = under(at, 670, 180, 310, 95), u2 = under(at, 645, 430, 562, 165), u3 = under(at, 690, 790, 920, 165);
     return {
       floors: [ground(at(0), at(180), 670), ...(u1.floors ?? []), ground(at(310), at(430), 645), ...(u2.floors ?? []), ground(at(562), at(790), 690), ...(u3.floors ?? []), ground(at(920), at(1200), 690)],
-      says: [{ x: at(500), text: LINES_54.admireDot, story: 'Dot' }, { x: at(1090), text: LINES_54.hum, story: 'Pokey', on: 'pads:three:crossed' }], // (he hums it as he stops to listen to the five; at the first web Dot's lesson has the card to itself. Each line stands
+      says: [{ x: at(150), text: LINES_54.admireDot, story: 'Dot' }, { x: at(1090), text: LINES_54.hum, story: 'Pokey', on: 'pads:three:crossed' }], // (he hums it as he stops to listen to the five; at the first web Dot's lesson has the card to itself. Each line stands
       // where the one before is read by the time he is 600 px past it: dotGuide.ts LATE drops it unsaid further on)
       flags: [f(at(100), 670), f(at(1120), 690)], shyOrchids: [f(at(700), 690)],
       petals: [...arc(at(245), 668, 75), petal(at(510), 655, 116), petal(at(640), 690), petal(at(855), 690, 112)],
@@ -301,6 +301,8 @@ export function build54(s: Setting): { layout: DirectLayout; marks: Marks54 } {
       floors: [...(u.floors ?? []), ...(v.floors ?? []), ...(dip.floors ?? []), ...stair, ...steps, bough(at(x3 + SONG.w2), at(songW), songTop)], climbs: [...(u.climbs ?? []), ...(v.climbs ?? []), ...(dip.climbs ?? [])],
       pads: [{ id: 'sing', at: leaves(at, SONG.a0, SONG.a, TUNE_54.sing, y + HOME) }, { id: 'along', at: leaves(at, x3 + SONG.b0, SONG.b, TUNE_54.along, last.y + HOME) }],
       flags: [f(at(SONG.w1 + 22), y - SONG.up)],
+      // (one on the first high step and one on the far bough: the way he should go, and no bare run over 2,080 px)
+      petals: [petal((steps[1].x0 + steps[1].x1) / 2, steps[1].y), petal(at(x3 + SONG.w2 + SONG.end / 2), songTop)],
     };
   });
 

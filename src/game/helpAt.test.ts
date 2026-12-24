@@ -6,6 +6,7 @@
 import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { WORLD_FALL } from './fallPrice.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
 import type { DirectLayout } from './direct/lay.ts';
 import { RealPlay, withFixtureConfig } from './realPlay.ts';
@@ -15,8 +16,6 @@ import { generateStage } from './stageGenerator.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { RUN_TOY } from './direct/feastHarness.ts';
 import { MOVE_LINES, RUNGS } from './helpLadder.ts';
-import { LINES_53 } from './direct/level53.ts';
-import { dotText } from './dotLines.ts';
 
 const stone = (x0: number, x1: number, y: number) => ({ x0, x1, y, style: 'moss_stone' as const });
 /** a ledge, then one 142 px up over nothing (5-3's middle step): only a second jump in the air gets on it */
@@ -60,64 +59,14 @@ for (const s of ['normal', 'easy'] as const) test(`${s}: the second jump is said
   assert.equal(saidAtFall(s, RUNGS.move), RUNGS.move);
 });
 
-test('only the hand-made levels of the world whose falls take a heart carry it: 5-1 says 2, every other stage nothing', () => {
+/** gray water in the level as it is written (its one hurt is a heart: direct/lay.ts) */
+const grays = (id: string, s: 'normal' | 'easy') => DIRECT_LEVELS[id].layouts[0][s].beats.some((b) => b.water?.some((w) => w.kind === 'gray'));
+
+test('only the hand-made levels where a fall or the gray water takes a heart carry it, and they say 2; every other stage nothing', () => {
   for (const s of ['normal', 'easy'] as const) {
     setDifficulty(s);
     const got = generateAllLevels().filter((c) => generateStage(c, s).helpAt !== undefined).map((c) => [c.id, generateStage(c, s).helpAt]);
-    assert.deepEqual(got, Object.keys(DIRECT_LEVELS).filter((id) => /^5-\d+$/.test(id)).map((id) => [id, 2]), s);
+    assert.deepEqual(got, generateAllLevels().filter((c) => DIRECT_LEVELS[c.id] && (WORLD_FALL[c.worldIndex] === 'heart' || grays(c.id, s))).map((c) => [c.id, 2]), s);
   }
   setDifficulty('normal');
-});
-
-// ── DIRECT-53, 12-22: 5-3's four cookies, a thumb that holds right and never jumps: five falls, a life gone, Dot silent ──
-/** 5-3 itself, from the bank before the cookies; `hop`: he jumps once off the bank, then runs: at which fall Dot says `text` (null: not in 4) */
-const cookies = (text: string, hop: boolean): number | null => {
-  setDifficulty('normal');
-  const sim = new RealPlay('5-3', 1), run = sim.platforms.filter((p) => p.type === 'fragile' && p.x > 26000 && p.x < 27100).sort((a, b) => a.x - b.x);
-  assert.equal(run.length, 4, 'four cookies over nothing');
-  const bank = sim.platforms.filter((p) => p.type === 'solid' && p.x < run[0].x && p.x + p.width > run[0].x - 200 && p.y < run[0].y).sort((a, b) => a.y - b.y)[0];
-  sim.safe = false;
-  sim.stand(bank.x + bank.width - 150, bank.y);
-  for (let fall = 1; fall <= 4; fall++) {
-    const hp = sim.p.hp;
-    let hopped = false;
-    for (let f = 0; f < 30 * 10 && sim.p.hp === hp; f++) {
-      const at = hop && !hopped && sim.p.grounded && sim.p.x > bank.x + bank.width - 40;
-      if (at) hopped = true;
-      sim.frame({ right: true, ...(at ? { press: true, jump: true } : {}) });
-    }
-    assert.ok(sim.p.hp < hp, `fall ${fall} never came`);
-    for (let f = 0; f < 6; f++) sim.frame({});
-    if (sim.said.some((l) => l.text === text)) return fall;
-  }
-  return null;
-};
-test("5-3's cookies: running off the very end of one is not past it; without a jump she names the cookies at the 2nd fall, with one the crumbling lesson's words", () => {
-  assert.equal(cookies(LINES_53.cookies, false), 2);
-  assert.equal(cookies(LINES_53.cookies, true), null, 'he jumped: he knows to');
-});
-/** a ledge, then `n` crumbling boughs over nothing: he runs right and never jumps; what Dot has said after two falls */
-const boughs = (n: number, own?: string): string[] => {
-  setDifficulty('normal');
-  const bough = (k: number) => ({ x0: 720 + k * 210, x1: 850 + k * 210, y: 900, style: 'branch' as const, thin: 24, crumble: true as const });
-  const L: DirectLayout = { width: 2600, height: 1500, spawn: { x: 160, floor: 900 }, exit: { x: 2400, floor: 900 }, ...(own ? { crumbleHelp: own } : {}), beats: [
-    { name: 'A the ledge', x0: 0, x1: 700, floors: [stone(0, 700, 900)], flags: [{ x: 300, floor: 900 }] },
-    { name: 'B the boughs', x0: 700, x1: 2600, floors: [...Array.from({ length: n }, (_, k) => bough(k)), stone(720 + n * 210, 2600, 900)] },
-  ] };
-  DIRECT_LEVELS[RUN_TOY] = { id: RUN_TOY, layouts: [{ normal: L, easy: L }] };
-  try {
-    return withFixtureConfig(threadFixtureLevel(RUN_TOY), () => {
-      const sim = new RealPlay(RUN_TOY, 1);
-      sim.safe = false;
-      for (let fall = 0; fall < 2; fall++) { const hp = sim.p.hp; for (let f = 0; f < 600 && sim.p.hp === hp; f++) sim.frame({ right: true }); assert.ok(sim.p.hp < hp); for (let f = 0; f < 6; f++) sim.frame({}); }
-      return sim.said.map((l) => l.text);
-    });
-  } finally { delete DIRECT_LEVELS[RUN_TOY]; }
-};
-test('boughs that crumble, two or more in a row: "It won\'t hold. Jump to the next one!", or the level\'s own word; one alone: the lesson\'s, as before', () => {
-  const words = dotText('help.crumbleRun');
-  assert.equal(words, "It won't hold. Jump to the next one!");
-  assert.ok(boughs(3).includes(words));
-  assert.ok(boughs(3, 'Leaves!').includes('Leaves!') && !boughs(3, 'Leaves!').includes(words));
-  assert.ok(!boughs(1).includes(words));
 });

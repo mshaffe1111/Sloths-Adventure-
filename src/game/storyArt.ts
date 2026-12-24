@@ -1,5 +1,6 @@
 import type { PlayerState } from './types.ts';
 import { drawPaintedCardBoss, drawPaintedBossFrame } from './bossArt.ts';
+import { drawGolemEyes } from './golemSmall.ts';
 import { POKEY, drawPokeyFace, VISEMES, warmStoryHero } from './heroStory.ts';
 import { cameraAt, drawFx, flashAt, poseAt, shakeAt } from './storyShots.ts';
 import { devScale, renderScenery, renderOverlay, withBakeScale } from './scenery.ts';
@@ -10,6 +11,7 @@ import { actorDx, footing, followScroll, GROUNDED, groundOf, shadowFor, showActo
 import { thornbarkSprite } from './thornbarkSprite.ts';
 import { drawMilo } from './miloVariants.ts';
 import type { StoryScene, SceneActor, ScenePhoto, BloomStage } from './story.ts';
+import { drawGiant, giantK } from './storyGiant.ts';
 import { drawCastleBackdrop, FORTRESS_CASTLE } from './castleSprites.ts';
 import { drawDotStoryFrame, poseFrame, warmStoryDot } from './dotSprite.ts';
 import { leaveStoryGuardians, warmStoryGuardians } from './storyGuard.ts';
@@ -21,7 +23,8 @@ import { photoUrl } from './photos.ts';
 import { plateImage, preloadPlates, releasePlates } from './plates.ts';
 import { drawLivePlate, preloadLivePlates, releaseLivePlates } from './livePlates.ts';
 import { CEL_HD, CEL_K, CELS, drawCel, releaseCels, warmCels } from './storyCels.ts';
-import { capStoryZoom, clearOfBox, liftForFeet } from './storyFrame.ts';
+import { clearOfBox } from './storyFrame.ts';
+import { PLATE_BASE, planPicture, plateSpan, storyView, type FreeScreen, type Plan, type ViewOpts } from './storyFaces.ts';
 import { GROUND_LINE, groundImage } from './storyGround.ts';
 import { isPlate, PLATES } from './plateData.ts';
 import { FONT_READ } from './fonts.ts';
@@ -30,7 +33,7 @@ import { CARD_H, CARD_SAFE_H, CARD_SAFE_W, CARD_W, cardUrl } from './endCards.ts
 export const SCENE_W = 960;
 export const SCENE_H = 540;
 /** a plate's scene part (its bottom) as a share of its width: the old 1024 x 572 plates */
-export const PLATE_BASE = 572 / 1024;
+export { PLATE_BASE };
 
 
 function makePlayer(pose: SceneActor['pose'], facing: 1 | -1): PlayerState {
@@ -682,8 +685,7 @@ function drawPlate(ctx: CanvasRenderingContext2D, key: string, w: number, h: num
   }
   const bh = im.naturalWidth * PLATE_BASE;
   const ext = im.naturalHeight - bh;
-  const s = Math.max(w / im.naturalWidth, hh / bh, ext > 0 ? 0 : (hh + top) / bh);
-  const iw = im.naturalWidth * s;
+  const iw = plateSpan(w, h, lift, ext <= 0, top), s = iw / im.naturalWidth;
   const ox = (w - iw) / 2;
   const oy = -ext * s;
   plateMap = { ox, iw, bh: bh * s };
@@ -817,7 +819,7 @@ function drawDot(ctx: CanvasRenderingContext2D, a: SceneActor, w: number, h: num
 const SOLDIER_H = 270;
 /** one of the General's soldiers: his painted clip (idle loops back and forth, a turn plays once and holds), feet on the ground line */
 function drawSoldierActor(ctx: CanvasRenderingContext2D, a: SceneActor, w: number, h: number, t: number, ground: number, scroll: number) {
-  if (!SOLDIER_CLIPS.ready()) return;
+  if (!SOLDIER_CLIPS.whole()) return;
   const clip = a.clip ?? 'idle_a';
   const seq = SOLDIER_SEQ[clip] ?? SOLDIER_SEQ.idle_a;
   const first = SOLDIER_ANIM[seq[0]];
@@ -874,7 +876,7 @@ function drawFlickerActor(ctx: CanvasRenderingContext2D, a: SceneActor, w: numbe
   ctx.save();
   ctx.globalAlpha *= 0.82 + 0.18 * lit;
   let drew = false;
-  if (FLICKER_CLIPS.ready()) {
+  if (FLICKER_CLIPS.whole()) {
     ctx.translate(x, y);
     // (his clips face right: mirrored to face left)
     ctx.scale(face, 1);
@@ -895,21 +897,6 @@ function drawFlickerActor(ctx: CanvasRenderingContext2D, a: SceneActor, w: numbe
  * A figure painted on Matt's story sheets (storyCels.ts): the frame the pose timeline names, its feet on the ground line (hovering when placed above it), a contact shadow,
  * a slow breath. Nothing is drawn while its atlas is still loading, which the draw itself starts.
  */
-/** how tall (scene units) the melting bottom of the tallest bust in the picture is, over every frame it plays (0: no bust) */
-function bustBand(scene: StoryScene): number {
-  let m = 0;
-  for (const a of scene.actors) {
-    if (a.kind !== 'cel' || !a.seq) continue;
-    for (const key of a.seq) {
-      for (const f of Array.isArray(key.frame) ? key.frame : key.frame ? [key.frame] : []) {
-        const c = CELS[f];
-        if (c?.c === 'b') m = Math.max(m, (0.2 * (c.h - 2 * c.m) * CEL_K * (a.scale ?? 1) * (key.sc ?? 1)) / CEL_HD);
-      }
-    }
-  }
-  return m;
-}
-
 function drawCelActor(ctx: CanvasRenderingContext2D, a: SceneActor, w: number, h: number, t: number, ground: number, scroll: number) {
   if (!a.seq || !a.seq.length) return;
   const pose = poseAt(a.seq, t);
@@ -940,10 +927,13 @@ function drawCelActor(ctx: CanvasRenderingContext2D, a: SceneActor, w: number, h
   ctx.restore();
 }
 
+/** where Pokey stands in this picture (0..1), for the giant's eyes */
+let giantLooksAt: number | null = null;
 function drawActor(ctx: CanvasRenderingContext2D, a: SceneActor, w: number, h: number, t: number, ground: number, scroll: number) {
   if (a.kind === 'dot') { drawDot(ctx, a, w, h, t, scroll); return; }
   if (a.kind === 'flicker') { drawFlickerActor(ctx, a, w, h, t, scroll); return; }
   if (a.kind === 'soldier') { drawSoldierActor(ctx, a, w, h, t, ground, scroll); return; }
+  if (a.kind === 'giant') { const pokey = giantLooksAt === null ? -0.8 : Math.max(-1, Math.min(1, (giantLooksAt - a.x) * 2.2)); drawGiant(ctx, a.x * w - scroll, ground * h + SINK, giantK(w) * (a.scale ?? 1), a.giant ?? 'listens', pokey, t); return; }
   if (a.kind === 'cel') { drawCelActor(ctx, a, w, h, t, ground, scroll); return; }
   // Pokey and Meeca: the painted characters, one engine (moods, moves, ground, shadow)
   if (a.kind === 'milo' && a.portrait) { drawPortrait(ctx, a, w, h, t, ground, scroll); return; }
@@ -994,11 +984,15 @@ function drawActor(ctx: CanvasRenderingContext2D, a: SceneActor, w: number, h: n
       // (only the painted guardian, never the old drawn stand-in: on a slow phone that showed the General as a tin robot; until the
       // painting has loaded the picture goes without him)
       if (a.silhouette) {
+        // (the Golem is as square as his stones: his cracks show, faintly, through his shadow)
+        if (a.world === 7) { ctx.save(); paintedCard(ctx); ctx.restore(); }
         drawSilhouette(ctx, (c) => {
           c.save();
           paintedCard(c);
           c.restore();
-        });
+        }, a.world === 7 ? 0.76 : undefined);
+        // (the Golem's eyes are open in the dark: a sitting stone's shadow alone is a heap of rock)
+        if (a.world === 7) { ctx.save(); ctx.translate(0, 24); ctx.scale(1.3, 1.3); drawGolemEyes(ctx); ctx.restore(); }
       } else {
         ctx.save();
         paintedCard(ctx);
@@ -1550,6 +1544,16 @@ const STORY_BAKE = 0.55;
  * phone shows above the scene (scene units above y = 0, the canvas already moved down by it): the plates are painted tall enough to
  * fill it and the backdrops are laid over the whole height, so the picture fills the screen instead of a band across its middle.
  */
+/** each picture's plan on this screen, made once (storyFaces.ts planPicture) */
+const plans = new WeakMap<StoryScene, { key: string; plan: Plan }>();
+function planFor(scene: StoryScene, w: number, h: number, o: ViewOpts): Plan {
+  const key = [w.toFixed(1), o.top.toFixed(1), o.short, o.lift, o.dev?.toFixed(3), o.boxTop.toFixed(3), o.feetMax.toFixed(3), o.free?.bottom.toFixed(1), o.free?.buttons.map((b) => `${b.x0.toFixed(0)},${b.x1.toFixed(0)}`)].join('|');
+  const had = plans.get(scene);
+  if (had?.key === key) return had.plan;
+  const plan = planPicture(scene, w, h, o);
+  plans.set(scene, { key, plan });
+  return plan;
+}
 /** the cinematic vignette, baked once for a picture of this size (a radial gradient made every frame is a new shader each time) */
 let vignette: { c: HTMLCanvasElement; w: number; h: number } | null = null;
 function vignetteFor(w: number, h: number): HTMLCanvasElement | null {
@@ -1571,28 +1575,28 @@ function vignetteFor(w: number, h: number): HTMLCanvasElement | null {
   return c;
 }
 
-export function drawStoryScene(ctx: CanvasRenderingContext2D, scene: StoryScene, t: number, w = SCENE_W, h = SCENE_H, lift = 0, feetMax = 1, top = 0, boxTop = feetMax) {
+export function drawStoryScene(ctx: CanvasRenderingContext2D, scene: StoryScene, t: number, w = SCENE_W, h = SCENE_H, lift = 0, feetMax = 1, top = 0, boxTop = feetMax, free?: FreeScreen) {
+  // (every face whole, over the words and clear of the buttons: storyFaces.ts. The plan may stand the whole picture back a little)
+  const short = scene.plate ? shortPlate(scene.plate) : false;
+  const plan = planFor(scene, w, h, { lift, feetMax, top, boxTop, free, dev: devScale(ctx), short });
+  ctx.save();
+  if (plan.back > 1) {
+    ctx.translate(0, -top);
+    ctx.scale(1 / plan.back, 1 / plan.back);
+    ctx.translate(0, plan.o.top);
+  }
+  drawPlanned(ctx, scene, t, plan, h, boxTop, feetMax);
+  ctx.restore();
+}
+
+function drawPlanned(ctx: CanvasRenderingContext2D, scene: StoryScene, t: number, plan: Plan, h: number, boxTop: number, feetMax: number) {
+  const { w } = plan, { top } = plan.o;
   ctx.save();
   const vh = h + top;
   ctx.clearRect(0, -top, w, vh);
-  // camera: close-up zoom with a slow push-in
-  const cam = scene.camera ? cameraAt(scene.camera, t) : null;
-  const big = scene.actors.reduce((m, a) => Math.max(m, a.scale ?? 1), 1);
-  // (a plate painted before the tall repaints, 1024 x 572, has nothing above the scene: upright the camera comes in just far enough that
-  // the view stays inside the painting, so no dark band shows over it; the figures stand in the same space, so their feet do not move)
-  const short = scene.plate ? shortPlate(scene.plate) : false;
-  const z = Math.max(
-    capStoryZoom(cam ? cam.zoom : (scene.zoom ?? 1) * (1 + 0.04 * Math.min(t / 9, 1)), devScale(ctx), big),
-    short ? vh / h : 0,
-  );
-  const fx = Math.min(w - w / (2 * z), Math.max(w / (2 * z), (cam ? cam.fx : scene.focusX ?? 0.5) * w));
-  // (upright the view is taller than the scene: it stands on the scene's bottom edge and the room above shows the painting's top)
-  const fy = Math.min(h - vh / (2 * z), Math.max(-top + vh / (2 * z), (cam ? cam.fy : scene.focusY ?? 0.62) * h));
-  // (the feet: where the ground lands in the view through this camera, raised clear of the words box; but a figure painted cut off
-  // below the chest, a bust, melts away over its bottom fifth, and that melt must stay behind the box, not stand see-through over the
-  // picture: then the ground goes as far under the box top as the melt is tall)
-  const band = feetMax < 0.9 ? bustBand(scene) : 0;
-  lift = liftForFeet((groundOf(scene) * h - fy) * z + vh / 2, vh, band ? feetMax + 0.06 + (band * z) / vh : feetMax, lift);
+  const view = storyView(scene, t, w, h, plan.o, plan.held);
+  const { z, fx, fy } = view;
+  const lift = view.lift;
   ctx.translate(0, -lift * vh);
   const [shx, shy] = shakeAt(scene.fx, t);
   ctx.translate(shx, shy);
@@ -1621,6 +1625,7 @@ export function drawStoryScene(ctx: CanvasRenderingContext2D, scene: StoryScene,
     drawLineup(ctx, w, h, t, ground);
   } else {
     if (!plated) drawGround(ctx, scene, h * ground, w, h, scroll, lift);
+    giantLooksAt = scene.actors.find((q) => q.kind === 'milo' && !q.portrait)?.x ?? null;
     drawFigures(ctx, scene, (c) => scene.actors.forEach((a) => drawActor(c, clearOfBox(pin(a, w, h), ground, h, fy, z, vh, lift, boxTop, SINK), w, h, t, ground, scroll)));
   }
 

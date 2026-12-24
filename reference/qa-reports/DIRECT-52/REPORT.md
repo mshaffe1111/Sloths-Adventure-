@@ -1,7 +1,7 @@
 # DIRECT-52: 5-2 "Manners"
 
-**STATE:** done and handed over. The level the join holds is 891f5d572; the last commit moves one line of Dot's further on and nothing else.
-The lead played 9120efe87 and 3ad1fda34 on the built page, both ways, and said yes to it as a preview for Matt.
+**STATE:** done and handed over. The level to join is d62ff0775 (the crux's climb, the lead's last change, 12-22 1:31 PM ET).
+The lead played 9120efe87 and 3ad1fda34 on the built page, both ways, and said yes to it as a preview for Matt; the climb came after that.
 
 ## The level
 One idea: the chairs creep up when you're not looking; never sit down. `src/game/direct/level52.ts` (the row of beats heads the file).
@@ -58,6 +58,33 @@ it: stageQuality 25 of 25, directLevel52 24 of 24, the stage and petal checks; l
 expert 3.5, 3 of 120 put past a spot (the log named above is this run's). The cast, page plays, lock and drawcheck were not run again for it.
 
 NOT RUN: the whole unit suite (the lead: once, in the join) and the frame time against 4-3 (not on the lead's last list).
+
+## The last change: a crux a leaf does not solve (d62ff0775)
+Played by touch with the double jump and the leaf in hand, the kid lost 0 on 5-2. Normal only, at 8d: the way now goes UP over the drop, from the
+bough with two chairs after him to a small bough (92 px) and a long one, 114 px each, 120 px across: more than one jump (108), inside two (151).
+A leaf goes only down. The pond at x 18516, where most tries went, is 342 px, was 365. Easy is as it was.
+CHECKED: levelcost by touch, leaf in hand, Normal: seeds 1-24 on a43141d8f kid 2, adult 1, slow child 1, 1 play of 72 put past; seeds 1-12 on
+d62ff0775 the same, 1 of 36. ENG-WATCH3 counted a43141d8f too: kid 2, adult 1, nobody put past. Without the leaf the kid loses about as many
+(52 tries in 24 plays). directLevel52 25 of 25, stageQuality 25 of 25, the stage and petal checks; kid Normal on the page both ways: the
+door at 2:46, two hearts lost, no life, no error. Stills pics/J-climb-*.jpg from the built page.
+THE LEAD'S WORD (12-22, 1:50 PM ET): a crux may take over half of the tries when its flag is within 10 s (here 8.3 s) and nobody is put past
+(here 1 play of 36 on this commit); the climb takes about 80%. Easy's one plain run of 6.8 s (x 10370-11309) stands. It goes into release A.
+
+## Release B only: 5-2 without the note
+w5_note is 5-7's in release B (the lead's ruling). On World 5's line B ec13db44c the brave way's last tabletop holds a heart and two petals instead
+(`pics/K-brave-prize.jpg`); the lead is asked whether that is the prize. Red on line B with and without this change, so not 5-2's: medalStats 1 and 2,
+w5Order 4 and 6, wayside 1. Release A keeps d62ff0775.
+
+"You'd be a chair. Forever." moved from x 2450 to x 3040 (the lead). By ENG-W5E's counter (`logs/lines-said-3040.txt`): up 8 of 8 (was 2), read
+whole 7 of 8, every other line as before. The eighth (kid, Normal, sideways, new save) sat down first, so Pokey's line ends at x 3457 and the
+"It moved!" lesson at x 4074 cuts Dot's card: 3.5 of its 4 s, in two goes. No place tried from x 2840 to 3990 gave 8 of 8 read whole. On the page
+(lessons off): up 8 of 8, 4.6 s or more (`pics/L-chair-forever.jpg`).
+Same counter, not changed: "This one takes two. Jump, and jump again." is up 8 of 8 and read whole 0 of 8 (1.5 s): it is taken down once he is across.
+
+Checked with this move: tsc, directLevel52 25/25, dotBox 9/9, dotLines + dotOnTime + dotOnTimeEngine 35/35, the level and petal checks, both settings.
+**Open for line B:** (1) ENG-W5C joins a5264ce93 over 5726f04a7: not yet told. (2) stageQuality, wayside and directLevel57 not re-run after the
+move (the run was stopped); before it, reds only as on ec13db44c. (3) The lead's word on 7 of 8, and on "This one takes two" (starting it at
+the first table would let it be read).
 
 ## Owed, and found that is not mine
 - A crumbling bough looks exactly like a solid one in World 5 (`pics/fault-crumble-looks-solid.jpg`): ENG-STEPFOOT, J5.

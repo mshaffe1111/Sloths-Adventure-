@@ -7,7 +7,11 @@ import {
 import { parseBadgeStore } from './badgeStore.ts';
 import { ROAD_STAGES } from './journalMet.ts';
 import { FINDS } from './finds.ts';
-import { WORLDS_DATA } from './worldsData.ts';
+import { generateAllLevels, WORLDS_DATA } from './worldsData.ts';
+import { generateStage, setLayoutVariant } from './stageGenerator.ts';
+import { inShy } from './w5Tempt.ts';
+import type { ShyOrchid } from './w5Kit.ts';
+import type { Collectible } from './types.ts';
 import { EMBLEM_FRAMES, MEDALLION_FRAMES, MEDAL_ATLAS_SIZE } from './medalAtlasData.ts';
 
 const levels = (stars: (w: number, m: number) => number, done = true): LevelRecord[] => {
@@ -60,11 +64,24 @@ test('a fresh game has no medals', () => {
   assert.deepEqual(evaluate({ store: emptyStore(), ...base }), []);
 });
 
+/** the most flowers the shy orchids of any one laid stage hold, over both settings and all sixteen layouts (read off the stages, never typed) */
+function mostRoadOrchids(): number {
+  let most = 0;
+  for (const cfg of generateAllLevels().filter((l) => /^5-[1-9]$/.test(l.id))) for (const setting of ['normal', 'easy'] as const) for (let seed = 1; seed <= 16; seed++) {
+    setLayoutVariant(seed);
+    const st = generateStage({ ...cfg, unlocked: true }, setting) as unknown as { collectibles: Collectible[]; proto?: { w5?: { shy?: ShyOrchid[] } } };
+    setLayoutVariant(null);
+    most = Math.max(most, st.collectibles.filter((c) => c.type === 'flower' && inShy(st.proto?.w5?.shy, c)).length);
+  }
+  assert.ok(most > 0, 'no shy orchid holds a flower: Orchid Catcher cannot be won');
+  return most;
+}
+
 test('no silver or gold comes from playing one ordinary stage', () => {
   // the approved single-stage feats (Untouchable, Sky Stomper, Garden Keeper, the guardian, 4-D, 5-M and 5-10 ones) are skill medals;
   // the counters' silvers and golds need much more than one stage
   const big = stage({ kills: { snake: 40 }, stomps: 40, floraCollected: 200, floraTotal: 260, glideSec: 100, shimmySec: 100, swings: 30,
-    punches: 60, kicks: 60, freed: 20, cakesAvoided: 20, orchidPetals: 88, silkShed: 10, maxCombo: 20, timeSec: 300 });
+    punches: 60, kicks: 60, freed: 20, cakesAvoided: 20, orchidPetals: 88, roadOrchids: mostRoadOrchids(), silkShed: 10, maxCombo: 20, timeSec: 300 });
   const s = recordStage(emptyStore(), big);
   const tiered = BADGES.filter((b) => b.progress && b.tier !== 'bronze' && !b.world).map((b) => b.id);
   const got = evaluate({ store: s, ...base, finds: [] });
@@ -139,10 +156,10 @@ test('counters add up across stages and tiers unlock', () => {
 
 test('the new counters (from 2026-10-26) add up: play time, swings, punches, kicks, friends freed, World 5', () => {
   let s = emptyStore();
-  const one = stage({ timeSec: 600, swings: 9, punches: 20, kicks: 25, freed: 4, cakesAvoided: 5, orchidPetals: 13, silkShed: 3, heartsLost: 0 });
+  const one = stage({ timeSec: 600, swings: 9, punches: 20, kicks: 25, freed: 4, cakesAvoided: 5, orchidPetals: 13, roadOrchids: 1, silkShed: 3, heartsLost: 0 });
   for (let i = 0; i < 3; i++) s = recordStage(s, one);
   const c = s.counters;
-  assert.deepEqual([c.playSec, c.swings, c.punches, c.kicks, c.freed, c.cakesAvoided, c.orchidPetals, c.silkShed, c.noHitClears], [1800, 27, 60, 75, 12, 15, 39, 9, 3]);
+  assert.deepEqual([c.playSec, c.swings, c.punches, c.kicks, c.freed, c.cakesAvoided, c.orchidPetals, c.roadOrchids, c.silkShed, c.noHitClears], [1800, 27, 60, 75, 12, 15, 39, 3, 9, 3]);
   const got = evaluate({ store: s, ...base });
   for (const id of ['playtime_1800', 'swings_25', 'punches_50', 'kicks_50', 'freed_10', 'cakes_10', 'orchids_25', 'silk_5']) assert.ok(got.includes(id), id);
   assert.ok(!got.includes('playtime_18000') && !got.includes('ghost_walk'));
@@ -162,20 +179,20 @@ test('Ghost Walk: ten clears without a hit, over any number of stages', () => {
   assert.ok(has({ store: s, ...base }, 'ghost_walk'));
 });
 
-test('naturalist needs all 18 journal creatures: the 11 predators and the 7 met on the road (the glowworms, the 3-1 card, KIT-W3a; the eaglets\' card retired, REL-48)', () => {
+test('naturalist needs all 17 journal creatures: the 10 predators and the 7 met on the road (the glowworms, the 3-1 card, KIT-W3a; the eaglets\' card retired, REL-48)', () => {
   const nat = BADGE_BY_ID.naturalist;
-  assert.equal(nat.desc, 'Meet all 18 creatures in the journal');
-  const predators = ['snake', 'tayra', 'ocelot', 'jaguar', 'boa', 'eagle', 'spider', 'caiman', 'turtle', 'frog', 'harpy'];
+  assert.equal(nat.desc, 'Meet all 17 creatures in the journal');
+  const predators = ['snake', 'tayra', 'ocelot', 'jaguar', 'boa', 'eagle', 'spider', 'caiman', 'turtle', 'harpy'];
   let s = recordStage(emptyStore(), stage({ seen: predators }));
-  assert.ok(!has({ store: s, ...base }, 'naturalist'), 'the eleven predators alone are not enough any more');
-  assert.deepEqual(nat.progress!({ store: s, ...base }), { have: 11, need: 18 });
+  assert.ok(!has({ store: s, ...base }, 'naturalist'), 'the ten predators alone are not enough any more');
+  assert.deepEqual(nat.progress!({ store: s, ...base }), { have: 10, need: 17 });
   // the road cards are stage actors: a won stage that holds them puts them in the store (one stage at a time)
   // (the capuchin's road card by the stage that holds it, never by id: the old 4-3 was pinned here, DIRECT-43)
   const capuchin = ROAD_STAGES.capuchin[0];
   assert.ok(capuchin, 'a stage meets the capuchin');
   for (const id of ['2-9', '3-1', capuchin, '4-6', '5-2', '5-4']) s = recordStage(s, stage({ id }));
   // (the Butler is 5-M's alone since the new 5-2: DIRECT-52, 12-22)
-  assert.deepEqual(nat.progress!({ store: s, ...base }), { have: 15, need: 18 });
+  assert.deepEqual(nat.progress!({ store: s, ...base }), { have: 14, need: 17 });
   assert.ok(!has({ store: s, ...base }, 'naturalist'), 'Pell, the soldiers and the Butler are still to meet');
   assert.ok(!recordStage(s, stage({ id: '5-M', win: false })).seen.includes('pell'), 'a lost stage meets nobody');
   s = recordStage(s, stage({ id: '5-M' }));
@@ -193,23 +210,23 @@ test('naturalist needs all 18 journal creatures: the 11 predators and the 7 met 
 });
 
 // (REL-48, the lead 12-19: the eaglets' road card retired whole once no stage laid eaglets; a save from before holds 'eaglet' in its
-//  seen list: it still loads, the id is kept and ignored, and the Naturalist medal counts the 18 cards the journal shows)
-test("a save from before the eaglets' card retired still loads, and the journal's 18 cards and the Naturalist medal count right", () => {
+//  seen list: it still loads, the id is kept and ignored, and the Naturalist medal counts the 17 cards the journal shows)
+test("a save from before the eaglets' card retired still loads, and the journal's 17 cards and the Naturalist medal count right", () => {
   const nat = BADGE_BY_ID.naturalist;
-  const predators = ['snake', 'tayra', 'ocelot', 'jaguar', 'boa', 'eagle', 'spider', 'caiman', 'turtle', 'frog', 'harpy'];
+  const predators = ['snake', 'tayra', 'ocelot', 'jaguar', 'boa', 'eagle', 'spider', 'caiman', 'turtle', 'harpy'];
   const road = ['royal_guard', 'glowworms', 'capuchin', 'butler', 'seamstress', 'soldier', 'pell'];
   const raw = (seen: string[], earned: Record<string, number> = {}) => JSON.stringify({ v: 1, earned, kills: {}, seen, counters: {}, quiet: [] });
-  // (every card but one, and the eaglets: 17 of 18, the eaglets not counted)
-  const old = parseBadgeStore(raw([...predators, ...road.slice(1), 'eaglet']));
-  assert.ok(old.seen.includes('eaglet'), "the save loads with its 'eaglet' kept");
-  assert.ok(!JOURNAL_CARDS.includes('eaglet') && JOURNAL_CARDS.length === 18, `the journal's cards: ${JOURNAL_CARDS.length}`);
-  assert.deepEqual(nat.progress!({ store: old, ...base }), { have: 17, need: 18 });
-  assert.ok(!has({ store: old, ...base }, 'naturalist'), "the eaglets do not stand in for a card still to meet");
-  // (all 18 and the eaglets: the medal)
-  const all = parseBadgeStore(raw([...predators, ...road, 'eaglet']));
-  assert.deepEqual(nat.progress!({ store: all, ...base }), { have: 18, need: 18 });
+  // (every card but one, and the eaglets: 16 of 17, the eaglets and the frog not counted)
+  const old = parseBadgeStore(raw([...predators, ...road.slice(1), 'eaglet', 'frog']));
+  assert.ok(old.seen.includes('eaglet') && old.seen.includes('frog'), "the save loads with its 'eaglet' and its 'frog' kept");
+  assert.ok(!JOURNAL_CARDS.includes('eaglet') && !JOURNAL_CARDS.includes('frog') && JOURNAL_CARDS.length === 17, `the journal's cards: ${JOURNAL_CARDS.length}`);
+  assert.deepEqual(nat.progress!({ store: old, ...base }), { have: 16, need: 17 });
+  assert.ok(!has({ store: old, ...base }, 'naturalist'), "neither the eaglets nor the frog stand in for a card still to meet");
+  // (all 17 and those two: the medal)
+  const all = parseBadgeStore(raw([...predators, ...road, 'eaglet', 'frog']));
+  assert.deepEqual(nat.progress!({ store: all, ...base }), { have: 17, need: 17 });
   assert.ok(has({ store: all, ...base }, 'naturalist'));
-  // (a medal won before, on 19 cards with the eaglets, stays won: its id is the same)
+  // (a medal won before, on 19 cards with the eaglets, or on 18 with the frog, stays won: its id is the same)
   assert.ok(has({ store: parseBadgeStore(raw(['eaglet'], { naturalist: 1 })), ...base }, 'naturalist'));
 });
 

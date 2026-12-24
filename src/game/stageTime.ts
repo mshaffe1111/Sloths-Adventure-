@@ -17,6 +17,7 @@
  * For a vertical stage (an ascent) it is the sum of the time of every step of the climb that the generator recorded.
  *   giants     over a walking giant's stretch (gait.ts) the walk is never quicker than the giant's own script lets him by (gaitTime.ts)
  *   nets       a climb on a net at his speeds on one (net.ts NET), and his wait at each of Dot's knots (w4Kit.ts DotKnot): netSeconds, knotSeconds
+ *   rooms      a level made of rooms: its route's own steps, and TIME.roomSec a room
  * Deaths and retries are not modelled: they only add time, so these are clean-run numbers.
  *
  * Three players are modelled: `typical` (takes the safe lane of every fork), `fast` (quick hands, takes the quickest lane), `slow`.
@@ -28,6 +29,7 @@ import { JUMP_RISE, PHYS } from './physics.ts';
 import { ropeSpeed } from './rope.ts';
 import { gaitFloor } from './gaitTime.ts';
 import { GLIDE } from './glide.ts';
+import { basketSeconds } from './basketTime.ts'; // (ENG-W6BASKET)
 import { diveSeconds, diveWaitSeconds } from './diveTime.ts';
 import { hornSeconds } from './hornTime.ts';
 import { stretchLen } from './gait.ts';
@@ -35,6 +37,7 @@ import { PATIENCE, type PatienceSpot } from './patience.ts';
 import { NET, netJoins } from './net.ts';
 import { DOT_HELP, DOT_HELP_EASY, type DotKnot } from './w4Kit.ts';
 import { SLIT, SLIT_EASY } from './w4Net.ts';
+import { readsStates, stateRoute, type StepCosts } from './routeTime.ts';
 
 export interface ModelParams {
   name: 'fast' | 'typical' | 'slow';
@@ -62,6 +65,15 @@ export const TIME = {
    * quickest run 151.0 s less the model's 90.6 s without it, over its 29 pieces (26 ledges, 3 cradles) = 2.08 s, taken down to 2.0
    */
   beadPiece: 2.0,
+  /**
+   * a ROOM of a level made of rooms (w5Rooms.ts, 5-9; 12-23): what it costs the typical player over the steps of his way through it (s), scaled by the
+   * player's speed as climbs are: the look from its door, and its own clock (a tune's leaves opening in turn, a flower breathing, a pour to let by).
+   * MEASURED, never more than the bots take: the grown-up's quickest run of 5-9 (castBots, Normal, seeds 1-4: 140.9, 149.4, 145.0, 157.3 s) less the 117.2 s of
+   * its route's steps, over its 14 rooms = 1.69, taken down to 1.6. (It was 2.9, measured the same way earlier on 12-23 on 13 rooms with slow flowers: 129.6 s
+   * less 91.3 s. The waits at the flowers were shortened that day and the rooms are other rooms, so the old number was longer than a real play: measured again)
+   * ONE level's number: 5-9 is the only level of rooms. The next one is measured too, and the smaller of the two stands here
+   */
+  roomSec: 1.6,
   /** the tree climb moves the hero this many px per second (engine.ts) */
   climbSpeed: 220,
   /** jumping at the trunk, grabbing, the vault onto the branch, and walking to the next edge */
@@ -180,12 +192,18 @@ export function modelStage(stage: GeneratedStage, P: ModelParams = MODEL_TYPICAL
   // and are not laid. Where the graph does not reach the exit, the old reading stands (the level check fails such a stage))
   const laid = playedOnly(stage);
   const played = laid ? playedRoute(stage, P) : null;
-  if (stage.config.objectiveType === 'ascent' && towerWalk === undefined) {
+  // (a level of rooms goes storey over storey through room after room, so it is timed as a climb is, by its route's steps, and each room's own time:
+  //  by the px walked alone 5-9 read 70 s, and its bots take 130 and more)
+  // (and so is a level with claw roots or moving water, by the way he really goes through it, routeTime.ts: by the px alone a root he creeps under was run over, and a wheel he
+  //  must turn first was never gone to)
+  const rooms = roomsOf(stage), states = !!played && readsStates(stage);
+  if ((stage.config.objectiveType === 'ascent' || (rooms > 0 && played) || states) && towerWalk === undefined) {
     if (!played) return modelAscent(stage, P);
     const fight = stage.enemies.reduce((acc, e) => acc + (e.type === 'eagle' ? 0 : P.fightGround), 0);
     // (his wait at the patience spots on the route (4-3), at Dot's knots (4-5) and at her dives (4-6): each its own term, 0 where the
     //  stage has none)
-    const wait = patienceSeconds(stage, played.through) + playedKnotSeconds(stage, P) + playedDiveSeconds(stage, P);
+    const wait = patienceSeconds(stage, played.through) + playedKnotSeconds(stage, P) + playedDiveSeconds(stage, P) + rooms * TIME.roomSec * (MODEL_TYPICAL.alpha / P.alpha)
+      + (states ? basketSeconds(stage.lunch, walkSpeed(P), P.name === 'fast', P.easy) : 0);
     return { total: played.seconds + wait + fight, walk: played.seconds, special: wait, zone: 0, fight, collect: 0, forks: [] };
   }
   const v = walkSpeed(P);
@@ -250,6 +268,8 @@ export function modelStage(stage: GeneratedStage, P: ModelParams = MODEL_TYPICAL
   special += beadRoomSeconds(stage, P);
   // (her dives: each ride's rise and a great dive's forced wait, diveTime.ts; read alike in every branch, as Dot's knots are)
   special += playedDiveSeconds(stage, P);
+  // (two in one basket: the shuffle and the looks he stands through, basketTime.ts; ENG-W6BASKET)
+  special += basketSeconds(stage.lunch, v, P.name === 'fast', P.easy);
   // (a horn lookout's stretch, World 4's keep: each open leg veil to veil inside one of its turn-aways, his wait behind the water the rest
   //  of it, hornTime.ts; the typical player meets its clock anywhere in it: the mean over arrivals, less the walk counted above; ENG-48D)
   special += hornSeconds(stage as never, (a, b) => (b - a) / v, 'mean');
@@ -332,6 +352,9 @@ const knotsOf = (stage: GeneratedStage): readonly DotKnot[] => (stage as { proto
  */
 export const playedKnotSeconds = (stage: GeneratedStage, P: ModelParams = MODEL_TYPICAL): number => knotSeconds(knotsOf(stage), P.easy);
 
+/** how many rooms a level made of rooms holds (w5Kit.ts W5Extras.rooms); 0 on every other stage */
+const roomsOf = (stage: GeneratedStage): number => (stage as { proto?: { w5?: { rooms?: { rooms: readonly unknown[] } } } }).proto?.w5?.rooms?.rooms.length ?? 0;
+
 /** all three players at once */
 export function modelAll(stage: GeneratedStage) {
   return { fast: modelStage(stage, MODEL_FAST), typical: modelStage(stage, MODEL_TYPICAL), slow: modelStage(stage, MODEL_SLOW) };
@@ -350,6 +373,7 @@ export function playedOnly(stage: GeneratedStage): boolean {
 
 /** how far the exit's piece may stand from the totem's foot (px) */
 const EXIT_ON = 40;
+const walked = new WeakMap<GeneratedStage, CheckGraph>();
 
 /**
  * The quickest route of a stage from its start to its exit over the level check's OWN reach graph (levelCheck.ts validateStage,
@@ -359,13 +383,20 @@ const EXIT_ON = 40;
  * does not reach the exit. Moved here from climbTime.ts (ENG-GROW 12-09), which reads it still; ENG-43A job 3 added the px
  */
 export function playedRoute(stage: GeneratedStage, P: ModelParams = MODEL_TYPICAL): { seconds: number; px: number; through: ReadonlySet<number> } | null {
-  let g: CheckGraph | null = null;
-  validateStage(stage, { inspect: (x) => { g = x; }, rooms: false, slots: false });
+  // (a level whose water moves is walked once for every order of its wheels, 6-7 for 20 s: one check serves every player it is timed for)
+  let g: CheckGraph | null = readsStates(stage) ? (walked.get(stage) ?? null) : null;
+  if (!g) validateStage(stage, { inspect: (x) => { g = x; }, rooms: false, slots: false });
   const graph = g as CheckGraph | null;
+  if (graph && readsStates(stage)) walked.set(stage, graph);
   if (!graph) return null;
   const v = walkSpeed(P);
   const k = MODEL_TYPICAL.alpha / P.alpha;
   const A = TIME.ascent;
+  if (readsStates(stage)) {
+    // (a jump costs what an aimed one does over walking its way, a climb as well as a run: the chain's hop, 1.2 s, holds the walk to the next ledge in it, and that is walked here)
+    const c: StepCosts = { hop: TIME.hopSec * k, hop2: TIME.stepSec * k, swing: TIME.swingExtra, climb: A.climbOverhead * k, climbSpeed: TIME.climbSpeed, walk: v, easy: !!P.easy };
+    return stateRoute(stage, graph, c, P);
+  }
   const byKey = new Map<string, Platform>(graph.plats.map((p) => [graph.key(p), p]));
   const vines = new Map(stage.vines.map((q) => [`v${q.id}`, q]));
   const spans = (p: Platform, x: number) => x >= p.x - 4 && x <= p.x + p.width + 4;

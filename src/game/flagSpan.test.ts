@@ -3,6 +3,7 @@
  * shrine counted), on Normal and Easy, layouts 1-3. Hand-built stages ran to 7-14k px with no flag (1-1 7048, 1-3 8019, 4-5 14289).
  * A flag added stands on a still solid ledge, with no animal close.
  */
+import './direct/registry.ts'; // (the levels laid by hand: without it the old builders' table has none to hand over)
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { generateAllLevels } from './worldsData.ts';

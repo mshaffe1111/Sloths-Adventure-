@@ -9,7 +9,11 @@
  * of the arena) and front (screen space: the vignette, embers, smoke). The floor, scaffolds, posts and chains are in lairWarcampObjects.ts.
  */
 import type { LairArena, LairView } from './lairArt.ts';
-import { rand, stamp } from './lairKit.ts';
+import { fillTurn, fillTurnView, rand, stamp, unitLine, vignette } from './lairKit.ts';
+
+/** the palisade's kept gradients (one for each look) and the sky's (one for each step of the turn), laid by the view */
+const BACK = {};
+const SKY = {};
 
 // ───────────────────────────── the war ─────────────────────────────
 
@@ -72,10 +76,6 @@ function palisade(ctx: CanvasRenderingContext2D, v: LairView, baseY: number, tim
     const sd = Math.floor((off + i * step) / step) + 7;
     const x0 = i * step - (off % step);
     // the wall
-    const g = ctx.createLinearGradient(0, baseY - wallH, 0, baseY);
-    g.addColorStop(0, mixc([46, 24, 22], [52, 14, 12], k));
-    g.addColorStop(1, mixc([22, 12, 14], [26, 8, 8], k));
-    ctx.fillStyle = g;
     ctx.beginPath();
     ctx.moveTo(x0, baseY);
     for (let x = 0; x <= step - 100; x += 22) {
@@ -86,7 +86,7 @@ function palisade(ctx: CanvasRenderingContext2D, v: LairView, baseY: number, tim
     }
     ctx.lineTo(x0 + step - 30, baseY);
     ctx.closePath();
-    ctx.fill();
+    fillTurn(ctx, BACK, 0, k, (w) => unitLine(ctx, [[0, mixc([46, 24, 22], [52, 14, 12], w)], [1, mixc([22, 12, 14], [26, 8, 8], w)]]), 0, baseY - wallH, 0, baseY);
     // iron bands
     ctx.fillStyle = 'rgba(10, 8, 10, 0.7)';
     ctx.fillRect(x0 + 70, baseY - wallH * 0.7, step - 100, 7);
@@ -160,13 +160,12 @@ export function drawWarcampBack(ctx: CanvasRenderingContext2D, v: LairView, a: L
   ctx.save();
   const baseY = a.floor - v.y;
   // the sky: violet over ember at dusk, blood red over black in the war
-  const g = ctx.createLinearGradient(0, 0, 0, baseY);
-  g.addColorStop(0, mixc([28, 14, 40], [18, 2, 8], k));
-  g.addColorStop(0.45, mixc([88, 28, 54], [86, 10, 18], k));
-  g.addColorStop(0.85, mixc([186, 84, 44], [196, 52, 20], k));
-  g.addColorStop(1, mixc([120, 48, 30], [110, 30, 14], k));
-  ctx.fillStyle = g;
-  ctx.fillRect(0, 0, v.vw, v.vh);
+  fillTurnView(ctx, SKY, 0, k, (w) => unitLine(ctx, [
+    [0, mixc([28, 14, 40], [18, 2, 8], w)],
+    [0.45, mixc([88, 28, 54], [86, 10, 18], w)],
+    [0.85, mixc([186, 84, 44], [196, 52, 20], w)],
+    [1, mixc([120, 48, 30], [110, 30, 14], w)],
+  ]), 0, 0, v.vw, v.vh, 0, baseY);
 
   // a low sun sinking behind the treetops, a fat disc with a wide glow (it burns redder in the war)
   const sx = v.vw * 0.7 - (v.x * 0.05) % (v.vw * 0.5);
@@ -316,11 +315,7 @@ export function drawWarcampWorld(ctx: CanvasRenderingContext2D, a: LairArena, vi
 export function drawWarcampFront(ctx: CanvasRenderingContext2D, v: LairView, time: number) {
   const k = war;
   ctx.save();
-  const vg = ctx.createRadialGradient(v.vw / 2, v.vh * 0.55, v.vh * 0.4, v.vw / 2, v.vh * 0.55, Math.max(v.vw, v.vh) * 0.78);
-  vg.addColorStop(0, 'rgba(0,0,0,0)');
-  vg.addColorStop(1, `rgba(${k > 0.5 ? '24, 2, 4' : '10, 2, 8'}, ${0.5 + 0.12 * k})`);
-  ctx.fillStyle = vg;
-  ctx.fillRect(0, 0, v.vw, v.vh);
+  vignette(ctx, v.vw, v.vh, 0.55, 0.4, Math.max(v.vw / v.vh, 1) * 0.78, k > 0.5 ? '24,2,4' : '10,2,8', 0.5 + 0.12 * k);
 
   // embers rising from the camp's fires, thicker and hotter in the war
   const n = 20 + Math.round(30 * k);

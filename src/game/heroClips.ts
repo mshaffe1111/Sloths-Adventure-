@@ -291,6 +291,21 @@ export function climb2Pick(p: PlayerState, time: number): ClipFrame | null {
   return f ? { img: climb2Img, f, name: `climb2#${c.name}`, k: CLIMB2_K, sx: c.sx } : null;
 }
 
+/**
+ * HE HOLDS A WALL AND LOOKS DOWN over his shoulder (dugHall.ts DugHold.look; ART-W6, 12-23, out of Matt's own two clips): the sheet's two cells are his climb's own frame LOOK.body, hands and feet to the
+ * pixel, with his head half turned and turned; so that frame comes before and after them. Asked for by the halls that need it (pieces/dugHallPiece.ts)
+ */
+export const LOOK = { body: 10, w: 157, h: 271, ax: 76, ay: 265.3 } as const;
+let lookImg: HeldSheet | null = null;
+let lookAsked = false;
+export function warmLookDown() {
+  if (lookAsked || typeof Image === 'undefined') return;
+  lookAsked = true;
+  holdSheet(new URL('../assets/hero/hero-wall-look.webp', import.meta.url).href, (s) => (lookImg = s), () => (lookAsked = false));
+}
+/** pure: what is drawn, his head turned so far: his climb's frame (-1), half way (0), turned (1); null: he climbs as ever */
+export const lookCell = (look: number): -1 | 0 | 1 | null => (look <= 0 ? null : look < 0.3 ? -1 : look < 0.75 ? 0 : 1);
+
 /** the redrawn frame for a move or the run/walk, or null when he is doing something else or the sheet is not there */
 export function movePick(p: PlayerState, time = 0): ClipFrame | null {
   if (p.attackMove && p.attackU !== undefined && !p.isVineSwinging && !p.climbing && !p.hanging) {
@@ -307,6 +322,8 @@ export function movePick(p: PlayerState, time = 0): ClipFrame | null {
     // (climbing down plays the cycle backward: the clip made for a climb down, pa-climbdown-s3, hardly moved)
     const sheet = MOVE_SHEETS.climb;
     if (!hasClip(sheet)) return null;
+    const cell = lookCell(p.dugHold?.on === 'wall' ? p.dugHold.look ?? 0 : 0);
+    if (cell !== null && lookImg) return cell < 0 ? frameOf(sheet, LOOK.body) : { img: lookImg, name: `wall-look#${cell}`, f: { x: cell * LOOK.w, y: 0, w: LOOK.w, h: LOOK.h, ax: LOOK.ax, ay: LOOK.ay, hx: LOOK.ax } };
     const u = climbU(p);
     return frameOf(sheet, moveIndex(HERO_CLIPS[sheet].n, u));
   }
@@ -331,6 +348,14 @@ export function movePick(p: PlayerState, time = 0): ClipFrame | null {
   const u = ((((p.walkCycle * STRIDE_RATE) / (Math.PI * 2)) % 1) + 1) % 1;
   return frameOf(sheet, moveIndex(HERO_CLIPS[sheet].n, u));
 }
+
+/** something great is going on before him, and he only stands there because he is held: he does not yawn at it (dugHallPiece.ts, as the hall falls) */
+export function stayAwake(time: number): void { stillSince = time; }
+/** (ENG-W6HERD) he yawns now, if he stands still: the neighbours yawn after him (pieces/neighboursPiece.ts). Anything he does stops it, as any clip */
+export function askYawn(time: number): void { askIdle('idle-yawn', time); }
+/** the same for any of the things he does as he stands (ENG-W7DIG: he scratches his belly, and the Golem after him, pieces/copyHandPiece.ts) */
+export function askIdle(name: 'idle-yawn' | 'belly-scratch', time: number): void { if (hasClip(name)) { playing = { name, at: time }; stillSince = time; asked = true; } }
+let asked = false;
 
 /** the clip frame to draw for this moment, or null for the ordinary hero */
 export function clipPick(p: PlayerState, time: number, ev: ClipCalm): ClipFrame | null {
@@ -359,7 +384,8 @@ export function clipPick(p: PlayerState, time: number, ev: ClipCalm): ClipFrame 
   }
   // at a ledge's end facing the drop: the step back, then the teeter (facing away, the ordinary frame keeps its lean, heroSprite.ts)
   const edge = p.edgeSide ?? 0;
-  if (edge !== 0 && p.facing === edge && isCalm(p, time, ev)) {
+  if (!playing) asked = false;
+  if (edge !== 0 && p.facing === edge && !asked && isCalm(p, time, ev)) {
     if (edgeAt < 0) {
       edgeAt = time;
       edgeStep = !p.teeter;
