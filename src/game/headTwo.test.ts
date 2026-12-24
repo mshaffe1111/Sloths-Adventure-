@@ -82,8 +82,8 @@ test('THE FACE: a bed opens its eye a breath later; both open together, and the 
 
 test('OUT OF THE PICTURE: the one he is not on shows in a round window at that edge and that height; not while it is in it, nor the one under him', () => {
   onHeads('ride', 'normal', () => {
-    const q = laid('ride', [6, 0], [2, 100], { two: true }), v = (x: number, y: number) => ({ x, y, w: 390, h: 844, zoom: 0.89 }) as Parameters<typeof q.k.behind>[0]; assert.deepEqual(q.k.behind(v(q.a.x - 200, q.a.y - 400)).map((b) => [b.n, b.side]), [[1, q.b.x < q.a.x ? -1 : 1]]); assert.deepEqual(q.k.behind(v(q.b.x - 200, q.b.y - 400)), []);
-    const far = q.k.behind(v(q.b.x + 200, q.b.y - 400)); assert.ok(far[0].side === -1 && Math.abs(far[0].y - 400 * 0.89) < 2); assert.ok(q.k.behind(v(q.b.x - 200, q.b.y + 300))[0].y === 150 && q.k.behind(v(q.b.x - 200, q.b.y - 2000))[0].y === 844 - 120);
+    const q = laid('ride', [6, 0], [2, 100], { two: true }), v = (x: number, y: number) => ({ x, y, w: 390 / 0.89, h: 844 / 0.89, zoom: 0.89 }) as Parameters<typeof q.k.behind>[0]; assert.deepEqual(q.k.behind(v(q.a.x - 200, q.a.y - 400)).map((b) => [b.n, b.side]), [[1, q.b.x < q.a.x ? -1 : 1]]); assert.deepEqual(q.k.behind(v(q.b.x - 200, q.b.y - 400)), []);
+    const far = q.k.behind(v(q.b.x + 200, q.b.y - 400)); assert.ok(far[0].side === -1 && Math.abs(far[0].y - 400) < 2); assert.ok(q.k.behind(v(q.b.x - 200, q.b.y + 300))[0].y === 150 / 0.89 && Math.abs(q.k.behind(v(q.b.x - 200, q.b.y - 2000))[0].y - (844 - 120) / 0.89) < 1); assert.equal(q.k.behind(v(q.b.x - 430, q.b.y - 400)).length, 0); assert.equal(q.k.behind(v(q.b.x - 470, q.b.y - 400))[0].side, 1, 'out on the right');
   });
 });
 

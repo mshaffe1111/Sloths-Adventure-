@@ -204,14 +204,14 @@ export class HeadPiece implements StagePiece {
   }
   private floorOfFlag(y: number): number { const k = this.row.path.findIndex((f) => f.y >= y - 10); return k < 0 ? this.row.path.length - 1 : k; }
 
-  /** the one he is not on, while it is out of the picture: at which edge of it, and how high (screen px) */
+  /** the one he is not on, while it is out of the picture: at which edge of it, and how high (world px from the view's top: the 'screen' layer is drawn in those, zoom and all) */
   behind(v: PieceHost['view']): Array<{ n: 0 | 1; side: -1 | 1; y: number }> {
-    if (!this.pair.two) return []; const a = v.x, b = v.x + v.w / v.zoom, c = v.y, d = v.y + v.h / v.zoom;
-    return this.pair.balls.filter((q) => (q.n !== this.who || !this.riding) && !q.bed && !q.ended && (q.x < a - 20 || q.x > b + 20 || q.y < c - 20 || q.y > d + 20)).map((q) => ({ n: q.n, side: q.x < (a + b) / 2 ? -1 : 1, y: Math.max(150, Math.min(v.h - 120, (q.y - v.y) * v.zoom)) }));
+    if (!this.pair.two) return []; const a = v.x, b = v.x + v.w, c = v.y, d = v.y + v.h, low = v.h > v.w ? 150 : 116; // (under the signs at the top)
+    return this.pair.balls.filter((q) => (q.n !== this.who || !this.riding) && !q.bed && !q.ended && (q.x < a - 20 || q.x > b + 20 || q.y < c - 20 || q.y > d + 20)).map((q) => ({ n: q.n, side: q.x < (a + b) / 2 ? -1 : 1, y: Math.max(low / v.zoom, Math.min(v.h - (v.h > v.w ? 120 : 60) / v.zoom, q.y - v.y)) }));
   }
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
     const b = this.ball, v = host.view, y0 = v.y - 200, y1 = v.y + v.h / v.zoom + 300, P = this.pair, sees = (y: number) => y >= y0 && y <= y1;
-    if (layer === 'screen') { for (const q of this.behind(v)) { const o = P.balls[q.n], w = this.looks[q.n]; drawHeadWindow(ctx, q.side < 0 ? 40 : v.w - 40, q.y, q.side, q.n, o.turn, w.open, w.look, o.asleep, this.t + q.n); } return; }
+    if (layer === 'screen') { for (const q of this.behind(v)) { const o = P.balls[q.n], w = this.looks[q.n]; drawHeadWindow(ctx, q.side < 0 ? 40 / v.zoom : v.w - 40 / v.zoom, q.y, 1 / v.zoom, q.side, q.n, o.turn, w.open, w.look, o.asleep, this.t + q.n); } return; }
     if (layer === 'world') {
       this.row.path.forEach((f, k) => {
         if (!sees(f.y)) return; const up = (k ? f.y - this.row.path[k - 1].y : 300) - HEAD.slab;

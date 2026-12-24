@@ -95,9 +95,9 @@ export function drawWallFace(g: G, x: number, y: number, eyes: readonly [number,
   }
   const open = Math.max(yawn * 0.8, mouth); g.fillStyle = INK; g.beginPath(); g.ellipse(x, top + 212, 74 - 26 * yawn, 6 + 54 * open, 0, 0, 7); g.fill();
 }
-/** a head out of the picture: a round window at that edge, an arrow out of it; its face in it, open or shut (screen px) */
-export function drawHeadWindow(g: G, x: number, y: number, side: -1 | 1, n: 0 | 1, turn: number, open: readonly [number, number], look: number, asleep: boolean, t: number) {
-  const r = 27; g.save(); g.translate(x, y); g.fillStyle = INK; g.beginPath(); g.moveTo(side * (r + 10), 0); g.lineTo(side * (r - 5), -11); g.lineTo(side * (r - 5), 11); g.closePath(); g.fill(); g.beginPath(); g.arc(0, 0, r, 0, 7); g.fill();
+/** a head out of the picture: a round window at that edge, an arrow out of it; its face in it, open or shut; `size` 1 over the zoom, so that it is as big whatever the view */
+export function drawHeadWindow(g: G, x: number, y: number, size: number, side: -1 | 1, n: 0 | 1, turn: number, open: readonly [number, number], look: number, asleep: boolean, t: number) {
+  const r = 27; g.save(); g.translate(x, y); g.scale(size, size); g.fillStyle = INK; g.beginPath(); g.moveTo(side * (r + 10), 0); g.lineTo(side * (r - 5), -11); g.lineTo(side * (r - 5), 11); g.closePath(); g.fill(); g.beginPath(); g.arc(0, 0, r, 0, 7); g.fill();
   g.beginPath(); g.arc(0, 0, r - 3, 0, 7); g.fillStyle = '#fffbe8'; g.fill(); g.save(); g.clip(); g.scale(0.4, 0.4); drawHead(g, 0, 4, turn, open, look, 0, 0, n); g.restore();
   if (asleep) { const u = (t * 0.5) % 1; g.globalAlpha = Math.sin(u * Math.PI); g.fillStyle = INK; g.font = 'bold 15px sans-serif'; g.textAlign = 'center'; g.fillText('z', -side * (16 + 6 * u), -20 - 12 * u); g.globalAlpha = 1; }
   g.restore();
