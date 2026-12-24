@@ -85,6 +85,7 @@ import { WHOLE_PIECE } from './wholePiece.ts';
 import { GREAT_DOOR_PIECE } from './greatDoorPiece.ts';
 import { CHAIR_WALL_PIECE } from './chairWallPiece.ts'; // (ENG-W6LIGHTS)
 import { GRAY_PIECE } from './grayPiece.ts';
+import { FAR_GRAY_PIECE } from './farGrayPiece.ts'; // (DIRECT-64)
 import { PICTURE_PIECE } from './picturePiece.ts';
 
 /** every kind of runtime piece, in the order they step and draw. (The walking giant stands before everything that moves on its beat:
@@ -95,7 +96,7 @@ export const PIECE_KINDS: PieceKind[] = [RIDE_PIECE, PAD_PIECE, VINE_SNAKE_PIECE
 PIECE_KINDS.push(STROKE_PIECE); // (ENG-W6STROKE)
 PIECE_KINDS.push(HULL_PIECE, BOARDS_PIECE, TROUGH_PIECE, LOOK_ALONG_PIECE, TURN_PIECE, TANK_PIECE, TIDE_PIECE); // [ENG-W6TIDE] (after the open water, which the tide moves)
 PIECE_KINDS.push(FOOTPRINTS_PIECE, MUD_PIECE, DOT_PLACE_PIECE, JACKFRUIT_PIECE, BELL_PIECE); // (ENG-W6MUD: Dot after what he digs and what is a danger this step)
-PIECE_KINDS.unshift(GRAY_PIECE); // (a gray toy's backdrop lies under every other piece: ENG-W7FACE)
+PIECE_KINDS.unshift(GRAY_PIECE, FAR_GRAY_PIECE); // (a gray toy's backdrop lies under every other piece: ENG-W7FACE)
 PIECE_KINDS.push(FACE_PIECE, CRACK_PIECE, WHOLE_PIECE, GREAT_DOOR_PIECE, PICTURE_PIECE, CHAIR_WALL_PIECE, COPY_HAND_PIECE); // (World 7: ENG-W7FACE)
 
 /** the stage's pieces: each kind its data lays, in the registry's order */

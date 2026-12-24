@@ -40,6 +40,9 @@ export const KEEP_71 = { step: [-330, -230, 100], shelf: [-225, -110, 200], tile
 /** K: px from its start; the tile lies right up against the gate, as T2 does in the hard room */
 export const BACK_71 = { home: 160, tile: [400, 520], deep: 180, ledge: 95, gate: 533, w: 26, tall: 200 } as const;
 
+/** the one line of the road (dotLinesData.ts) */
+export const LINE_71 = "Cracked tiles. Don't stand still.";
+
 /** its name as a gray toy (threadFixtureStage.ts): it takes 7-1's own place in the game when it is painted */
 export const LEVEL71_TOY = '7-89';
 
@@ -86,7 +89,9 @@ export function build71(s: Setting, from: Start71 = 'foot'): DirectLayout {
   return {
     width: Y71.width, height: Y71.height, spawn: { ...STARTS_71[from] }, exit: { x: Y71.door, floor: Y71.last }, gray: true, flagsMet: true,
     beats: [
-      ...seven.slice(0, 4),
+      ...seven.slice(0, 2),
+      // (his own words, once, off the first tile and on plain stone again: SCOUT-W7's, ruled)
+      { ...seven[2], says: [{ x: SEVEN.three.crack[1] + 16, text: LINE_71, story: 'Pokey', beforeX: SEVEN.four.home }] }, seven[3],
       {
         name: '4b a wider shaft', x0: CUT, x1: CUT + IN, flags: [{ x: CUT + V.home, floor: G }],
         floors: [
@@ -94,7 +99,8 @@ export function build71(s: Setting, from: Start71 = 'foot'): DirectLayout {
         ],
         cracks: V.tiles.map(([a, b, up]) => ({ x0: CUT + a, x1: CUT + b, y: G - up, lands: G + V.deep, home: { x: CUT + V.home, y: G } })),
       },
-      ...seven.slice(4),
+      // (5: far off in an old tree the great face, asleep, behind him all the way along the light)
+      ...seven.slice(4).map((b, k) => (k ? b : { ...b, farGray: [{ what: 'sleeper' as const, x: IN + SEVEN.five.face + 330, y: G + 6, par: 0.55, from: CUT + V.end - 60, to: IN + SEVEN.five.gate + 260 }] })),
       {
         name: 'W the wall', x0: WX, x1: JX, flags: [{ x: WX + 60, floor: G }],
         floors: [stone(WX, JX, G), stone(WX + C.up[C.plain][0], WX + C.up[C.plain][1], G - C.step * (C.plain + 1), 24), stone(WX + C.wall[0], WX + C.wall[1], G - C.step * 6, C.step * 6)],
@@ -135,7 +141,7 @@ export function build71(s: Setting, from: Start71 = 'foot'): DirectLayout {
         cracks: [{ x0: t0, x1: t1, y: TOP, lands: TOP + K.deep, home }],
       },
       nine,
-      { name: '10 the quiet end', x0: q0 - 40, x1: RX, floors: quiet },
+      { name: '10 the quiet end', x0: q0 - 40, x1: RX, floors: quiet, farGray: [{ what: 'chairs', x: QX - 330, y: Y71.last - 40, par: 0, from: q0, to: RX, over: Y71.last }] },
     ],
   };
 }
