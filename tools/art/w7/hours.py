@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""World 7's hours (SCOUT-W6, 12-24): six new sets of strips out of the four painted ones we own (w7, w7dawn, w7court, w7dusk), nothing painted new, no money.
+"""World 7's hours (SCOUT-W6, 12-24): five new sets of strips out of the four painted ones we own (w7, w7dawn, w7court, w7dusk), nothing painted new, no money.
+7-8 has a tall sky of its own (ENG-W6LEAF).
 Each takes its far country, its middle ruins and its near stones from DIFFERENT sets, turned over or not, so that no two levels side by side show the same skyline, and all
 three are brought to one light: a ramp from the hour's shadow to its light over the paint's own darks and lights, with some of the paint's own colour kept.
 
@@ -14,11 +15,11 @@ hexc = lambda h: np.array([int(h[i:i + 2], 16) for i in (1, 3, 5)], float)
 
 # a ramp: (how light the paint is, 0..1) -> colour. keep: how much of the paint's own colour stays. sat: of that, how strong
 SETS = {
-    # 7-3 morning, long shadows, mist lifting: silver green going to cream, light coming in low from the left
-    'w7long': dict(far=('w7', 1), mid=('w7court', 1), near=('w7dawn', 0), keep=(.22, .3, .42),
-        far_r=[(0, '#46605a'), (.25, '#6d8a7e'), (.55, '#b5c2a4'), (.8, '#f2e6bc'), (1, '#fff8de')],
-        mid_r=[(0, '#3c4f49'), (.35, '#6b7c6a'), (.7, '#a3a582'), (1, '#e2d6a6')], near_r=[(0, '#26332e'), (.4, '#59624e'), (.75, '#968d66'), (1, '#dcc88e')],
-        shafts=('#fff3c4', .34, -.55), low=('#fbf1cf', .42)),
+    # 7-3 early morning, cool and wet: pale green-blue, the far towers going into the mist, one thin low light through it (cool, so that it never stands for 7-6's dry dust; lead, 12-24)
+    'w7long': dict(far=('w7', 1), mid=('w7court', 1), near=('w7dawn', 0), keep=(.12, .2, .32),
+        far_r=[(0, '#7ea8a8'), (.25, '#93bab6'), (.55, '#b2d3cc'), (.8, '#d0e8e1'), (1, '#ecf8f3')],
+        mid_r=[(0, '#3b5a5c'), (.35, '#5d8280'), (.7, '#86aaa2'), (1, '#bcd8cc')], near_r=[(0, '#1f3436'), (.4, '#46645f'), (.75, '#76948a'), (1, '#b4cdbf')],
+        shafts=('#f4fbf0', .3, -.55), low=('#dcefea', .6)),
     # 7-4 rain over the court: wet slate and green, the farther the paler
     'w7rain': dict(far=('w7dusk', 0), mid=('w7', 1), near=('w7dusk', 1), keep=(.12, .24, .34),
         far_r=[(0, '#33464a'), (.2, '#48605f'), (.5, '#6f8885'), (.8, '#9bb0aa'), (1, '#c3d0c8')],
@@ -34,11 +35,6 @@ SETS = {
         far_r=[(0, '#a39684'), (.2, '#b5a792'), (.5, '#d3c4a8'), (.8, '#ece0c6'), (1, '#fbf5e6')],
         mid_r=[(0, '#7d7060'), (.4, '#a39480'), (.75, '#cdbd9f'), (1, '#efe3c8')], near_r=[(0, '#4e4437'), (.4, '#85765f'), (.75, '#bba888'), (1, '#ead9b8')],
         low=('#f6ecd6', .55)),
-    # 7-8 sunset, going to evening: red, far darker than 7-7's gold
-    'w7sunset': dict(far=('w7court', 0), mid=('w7dusk', 1), near=('w7court', 0), keep=(.08, .14, .2),
-        far_r=[(0, '#2a1230'), (.25, '#4d1c3e'), (.5, '#8c2f45'), (.75, '#d2523f'), (.92, '#f58a4a'), (1, '#ffc076')],
-        mid_r=[(0, '#1c0e24'), (.4, '#3e1c38'), (.75, '#74344a'), (1, '#c4645a')], near_r=[(0, '#140a1a'), (.4, '#33182e'), (.75, '#643040'), (1, '#b05c52')],
-        low=('#e0603e', .3)),
     # 7-9 blue dusk, first stars, rune light
     'w7blue': dict(far=('w7', 0), mid=('w7dawn', 0), near=('w7', 1), keep=(.08, .12, .2),
         far_r=[(0, '#101a38'), (.25, '#1c2c54'), (.5, '#2f4a7c'), (.8, '#5176a4'), (1, '#8fb4cc')],

@@ -116,10 +116,10 @@ export const SKY_HOURS: Readonly<Record<string, SkyHour>> = {
     sand: ['#f0c49c', '#dca880', '#b98662', '#8c6148'],
   },
   w7long: {
-    sun: '#fff3cc',
-    earth: [150, 146, 104, 0.3], edge: [255, 240, 186, 0.5], wood: [206, 198, 158, 0.32], pool: { col: '#fffbe4', a: 0.32 },
-    clear: ['#e8f4d8', '#bcdcc0', '#6fa892', '#3a6f64'], top: [[226, 246, 214, 0.5], [250, 255, 240, 0.8]], gray: ['#7e8580', '#686e6a', '#4a504c'],
-    sand: ['#f6ecc6', '#e2d2a0', '#bfac7c', '#948260'],
+    sun: '#f4fbf2',
+    earth: [122, 156, 148, 0.34], edge: [214, 244, 230, 0.5], wood: [158, 188, 178, 0.36], pool: { col: '#eefaf4', a: 0.32 },
+    clear: ['#d2f2e8', '#9cd0c4', '#549a96', '#2a6266'], top: [[206, 242, 230, 0.5], [242, 254, 248, 0.8]], gray: ['#76827f', '#616d6b', '#444e4d'],
+    sand: ['#d6e2ce', '#b8c8b2', '#8fa28e', '#677a6a'],
   },
   w7rain: {
     sun: '#eef6f2', rain: 64,
@@ -138,12 +138,6 @@ export const SKY_HOURS: Readonly<Record<string, SkyHour>> = {
     earth: [206, 188, 158, 0.38], pale: 0.3, edge: [255, 248, 230, 0.56], wood: [226, 212, 186, 0.42], pool: { col: '#fffaf0', a: 0.34 },
     clear: ['#f0ecdc', '#cfd0be', '#93a094', '#5f6e66'], top: [[236, 232, 216, 0.5], [254, 252, 244, 0.8]], gray: ['#8d8880', '#76716a', '#57534d'],
     sand: ['#fbf2dc', '#ecdcbc', '#cdb994', '#a2906e'],
-  },
-  w7sunset: {
-    sun: '#ffb27a', flag: 0.8,
-    earth: [116, 44, 62, 0.46], edge: [255, 132, 88, 0.5], wood: [164, 76, 80, 0.46], pool: { col: '#ffa878', a: 0.28 },
-    clear: ['#f49a72', '#b8586a', '#642f5a', '#2e173c'], top: [[255, 168, 122, 0.5], [255, 216, 184, 0.76]], gray: ['#5a4c56', '#493d48', '#342a35'],
-    sand: ['#d88a68', '#b86a56', '#8a4a4a', '#5e3038'],
   },
   w7blue: {
     sun: '#cfe4ff', flag: 0.62, mark: 0.2,
