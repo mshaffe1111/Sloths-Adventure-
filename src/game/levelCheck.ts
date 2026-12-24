@@ -589,7 +589,11 @@ export interface CheckGraph {
   boulderX: (id: number) => number;
   /** the falls pouring in that walk */
   pouring: readonly Waterfall[];
+  /** a level whose water moves (tideCheck.ts): each of its walks alone, the first from the start, and what he does in one that leads to the next. Joined in one graph (above) he could
+   *  use the water of a wheel he has not turned (routeTime.ts reads the way he really goes) */
+  states?: readonly CheckState[];
 }
+export interface CheckState { g: CheckGraph | null; /** the floor he stands on as it begins (its key) */ start: string | null; opens: Array<{ /** the floor he does it from */ key: string; at: { x: number; y: number }; name: string; to: number }> }
 
 /** his body, against the water: half its width, its height, and how far over the ground he took off from a jump can carry his head */
 /**

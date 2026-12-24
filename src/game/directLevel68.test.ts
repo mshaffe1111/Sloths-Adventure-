@@ -55,7 +55,7 @@ test("the registry: 6-8 is its hand-made file on both settings, the same on ever
     assert.equal(JSON.stringify(generateStage(cfg(), s)), JSON.stringify(st), `${s}: two builds differ`);
   }
   assert.equal(STAGE_LINES['6-8'], 'I climbed all morning. When I looked down, I had drawn a tree. Our tree. Flicker says it leans. So does ours.');
-  assert.equal(STAGE_CLUES['6-8'].text, 'Go all the way up before you look back.');
+  assert.equal(STAGE_CLUES['6-8'].text, 'Black footprints lead up to the door. They are yours.');
   assert.equal(DOT_HINTS.w6_book, 'Stilt Climb: out over open air, past the rest shelf.');
 });
 

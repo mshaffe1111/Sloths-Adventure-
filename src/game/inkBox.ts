@@ -24,14 +24,40 @@ export function inkContext(g: CanvasRenderingContext2D): { ctx: CanvasRenderingC
   const W = () => g.canvas?.width ?? Infinity, H = () => g.canvas?.height ?? Infinity;
   // the clip's box (device pixels): each clip() narrows it to the path's box, save/restore keep it as the canvas keeps its clip
   let cx0 = -Infinity, cy0 = -Infinity, cx1 = Infinity, cy1 = Infinity;
-  const clips: number[][] = [];
+  const clips: number[][] = [], rows: Array<[Float64Array, Float64Array]> = [];
   const cells: InkCells = new Uint16Array(GRID);
-  /** marked with two pixels more all round: a picture is drawn smoothed */
-  const mark = (bx0: number, by0: number, bx1: number, by1: number) => {
+  // (THE SHAPE, NOT ITS BOX: how far left and right the path being built reaches in each row of cells, and the same of the clip: a tree's foot, narrow above and wide
+  //  below, held paint in every cell of its box)
+  const lo = new Float64Array(GRID).fill(Infinity), hi = new Float64Array(GRID).fill(-Infinity);
+  let clo: Float64Array = new Float64Array(GRID).fill(-Infinity), chi: Float64Array = new Float64Array(GRID).fill(Infinity);
+  const fresh = () => { px0 = py0 = Infinity; px1 = py1 = -Infinity; lo.fill(Infinity); hi.fill(-Infinity); };
+  /** a straight line from one point to another, in device pixels */
+  const line = (ax: number, ay: number, bx: number, by: number) => {
+    if (!(Number.isFinite(ax) && Number.isFinite(ay) && Number.isFinite(bx) && Number.isFinite(by))) { lo.fill(-Infinity); hi.fill(Infinity); return; }
+    if (ay > by) [ax, ay, bx, by] = [bx, by, ax, ay];
+    const one = H() / GRID, at = (y: number) => (by - ay < 1e-9 ? ax : ax + ((bx - ax) * (Math.max(ay, Math.min(by, y)) - ay)) / (by - ay));
+    for (let k = Math.max(0, Math.floor((ay - 2) / one)); k < GRID && k * one <= by + 2; k++) {
+      const u = by - ay < 1e-9 ? Math.min(ax, bx) : Math.min(at(k * one - 2), at((k + 1) * one + 2)), v = by - ay < 1e-9 ? Math.max(ax, bx) : Math.max(at(k * one - 2), at((k + 1) * one + 2));
+      if (u < lo[k]) lo[k] = u; if (v > hi[k]) hi[k] = v;
+    }
+  };
+  /** the points a piece of the path lies between: every line from one to another */
+  const hull = (q: ReadonlyArray<readonly [number, number]>) => { for (let i = 0; i < q.length; i++) for (let j = i + 1; j < q.length; j++) line(...q[i], ...q[j]); };
+  let from: readonly [number, number] | null = null, begun: readonly [number, number] | null = null;
+  const dev = (t: M, x: number, y: number) => [t.a * x + t.c * y + t.e, t.b * x + t.d * y + t.f] as const;
+  const box4 = (t: M, x: number, y: number, w: number, h: number) => hull([dev(t, x, y), dev(t, x + w, y), dev(t, x + w, y + h), dev(t, x, y + h)]);
+  const go = (...q: Array<readonly [number, number]>) => { hull(from ? [from, ...q] : q); from = q[q.length - 1]; begun ??= from; };
+  /** marked with two pixels more all round: a picture is drawn smoothed. `shape`: only as far as the path reaches in each row */
+  const mark = (bx0: number, by0: number, bx1: number, by1: number, shape = false) => {
     // (rubbing out, and colour laid on paint alone, bring none where there was none)
     if (NO_NEW.has(g.globalCompositeOperation)) return;
-    const w = W(), h = H(), at = (v: number, all: number) => Math.max(0, Math.min(GRID - 1, Math.floor((v * GRID) / all) || 0)), a = at(bx0 - 2, w), b = at(bx1 + 2, w), bits = ((2 << b) - 1) & ~((1 << a) - 1);
-    for (let y = at(by0 - 2, h), z = at(by1 + 2, h); y <= z; y++) cells[y] |= bits;
+    const w = W(), h = H(), at = (v: number, all: number) => Math.max(0, Math.min(GRID - 1, Math.floor((v * GRID) / all) || 0));
+    for (let y = at(by0 - 2, h), z = at(by1 + 2, h); y <= z; y++) {
+      const l = Math.max(bx0, clo[y], shape ? lo[y] : -Infinity), q = Math.min(bx1, chi[y], shape ? hi[y] : Infinity);
+      if (q < l) continue;
+      const a = at(l - 2, w), b = at(q + 2, w);
+      cells[y] |= ((2 << b) - 1) & ~((1 << a) - 1);
+    }
   };
   const all = () => { x0 = 0; y0 = 0; x1 = W(); y1 = H(); cells.fill(0xffff); };
   const m = (): M => g.getTransform();
@@ -47,21 +73,22 @@ export function inkContext(g: CanvasRenderingContext2D): { ctx: CanvasRenderingC
   };
   const rectPts = (x: number, y: number, w: number, h: number) => { const t = m(); pt(t, x, y); pt(t, x + w, y); pt(t, x, y + h); pt(t, x + w, y + h); };
   // (a box painted: widened by the shadow the context would cast with it, then taken into the ink box)
-  const take = (bx0: number, by0: number, bx1: number, by1: number) => {
+  const take = (bx0: number, by0: number, bx1: number, by1: number, shape = false) => {
     if (!(bx1 >= bx0 && by1 >= by0)) return;
     const blur = num(g.shadowBlur), ox = num(g.shadowOffsetX), oy = num(g.shadowOffsetY);
     if ((blur > 0 || ox || oy) && typeof g.shadowColor === 'string' && !/^(transparent|rgba\([^)]*,\s*0(\.0*)?\))$/.test(String(g.shadowColor).replace(/\s+/g, ''))) {
       const s = blur * 2 + 2;
+      shape = false;
       bx0 = Math.min(bx0, bx0 + ox - s); by0 = Math.min(by0, by0 + oy - s); bx1 = Math.max(bx1, bx1 + ox + s); by1 = Math.max(by1, by1 + oy + s);
     }
     // (and to the canvas: a paint wholly off it takes nothing, else two off either side would box the whole canvas between them)
     bx0 = Math.max(bx0, cx0, 0); by0 = Math.max(by0, cy0, 0); bx1 = Math.min(bx1, cx1, W()); by1 = Math.min(by1, cy1, H());
     if (!(bx1 > bx0 && by1 > by0)) return;
-    mark(bx0, by0, bx1, by1);
+    mark(bx0, by0, bx1, by1, shape);
     if (bx0 < x0) x0 = bx0; if (by0 < y0) y0 = by0; if (bx1 > x1) x1 = bx1; if (by1 > y1) y1 = by1;
   };
   const scaleOf = (t: M) => Math.max(Math.hypot(t.a, t.b), Math.hypot(t.c, t.d));
-  const fill = () => take(px0, py0, px1, py1);
+  const fill = (shape = false) => { if (shape && from && begun) line(...from, ...begun); take(px0, py0, px1, py1, shape); };
   const stroke = () => {
     const t = m();
     // (half the line's width out from the path, and a miter join's spike: up to miterLimit half-widths)
@@ -69,29 +96,32 @@ export function inkContext(g: CanvasRenderingContext2D): { ctx: CanvasRenderingC
     const out = lw * (g.lineJoin === 'round' || g.lineJoin === 'bevel' ? 1 : Math.max(1, num(g.miterLimit) || 10)) + lw;
     take(px0 - out, py0 - out, px1 + out, py1 + out);
   };
+  /** all round a point */
+  const round = (x: number, y: number, r: number) => box4(m(), x - Math.abs(r), y - Math.abs(r), 2 * Math.abs(r), 2 * Math.abs(r));
   // (filters and composite modes that can paint outside what is drawn: the whole canvas)
   const unknown = () => (typeof g.filter === 'string' && g.filter !== '' && g.filter !== 'none' ? all() : undefined);
   const hooks: Record<string, (...a: never[]) => unknown> = {
-    save: () => { clips.push([cx0, cy0, cx1, cy1]); return g.save(); },
-    reset: () => { cx0 = cy0 = -Infinity; cx1 = cy1 = Infinity; clips.length = 0; px0 = py0 = Infinity; px1 = py1 = -Infinity; return (g as unknown as { reset: () => void }).reset(); },
-    restore: () => { const c = clips.pop(); if (c) [cx0, cy0, cx1, cy1] = c; return g.restore(); },
+    save: () => { clips.push([cx0, cy0, cx1, cy1]); rows.push([clo, chi]); return g.save(); },
+    reset: () => { cx0 = cy0 = -Infinity; cx1 = cy1 = Infinity; clips.length = 0; rows.length = 0; clo = new Float64Array(GRID).fill(-Infinity); chi = new Float64Array(GRID).fill(Infinity); from = begun = null; fresh(); return (g as unknown as { reset: () => void }).reset(); },
+    restore: () => { const c = clips.pop(); if (c) [cx0, cy0, cx1, cy1] = c; const q = rows.pop(); if (q) [clo, chi] = q; return g.restore(); },
     // (a clip by a Path2D: its reach is not known here, so it narrows nothing)
     clip: (...a: unknown[]) => {
-      if (!a.length || typeof a[0] === 'string') { cx0 = Math.max(cx0, px0); cy0 = Math.max(cy0, py0); cx1 = Math.min(cx1, px1); cy1 = Math.min(cy1, py1); }
+      if (!a.length || typeof a[0] === 'string') { cx0 = Math.max(cx0, px0); cy0 = Math.max(cy0, py0); cx1 = Math.min(cx1, px1); cy1 = Math.min(cy1, py1); if (from && begun) line(...from, ...begun); clo = clo.map((v, k) => Math.max(v, lo[k])); chi = chi.map((v, k) => Math.min(v, hi[k])); }
       return (g.clip as (...a: unknown[]) => void)(...a);
     },
-    beginPath: () => { px0 = py0 = Infinity; px1 = py1 = -Infinity; return g.beginPath(); },
-    moveTo: (x: number, y: number) => { pt(m(), x, y); return g.moveTo(x, y); },
-    lineTo: (x: number, y: number) => { pt(m(), x, y); return g.lineTo(x, y); },
+    beginPath: () => { from = begun = null; fresh(); return g.beginPath(); },
+    closePath: () => { if (from && begun) line(...from, ...begun); from = begun; return g.closePath(); },
+    moveTo: (x: number, y: number) => { const t = m(); pt(t, x, y); if (from && begun) line(...from, ...begun); from = begun = dev(t, x, y); hull([from, from]); return g.moveTo(x, y); },
+    lineTo: (x: number, y: number) => { const t = m(); pt(t, x, y); go(dev(t, x, y)); return g.lineTo(x, y); },
     // (a curve lies inside the hull of its points)
-    quadraticCurveTo: (cx: number, cy: number, x: number, y: number) => { const t = m(); pt(t, cx, cy); pt(t, x, y); return g.quadraticCurveTo(cx, cy, x, y); },
-    bezierCurveTo: (a: number, b: number, c: number, d: number, x: number, y: number) => { const t = m(); pt(t, a, b); pt(t, c, d); pt(t, x, y); return g.bezierCurveTo(a, b, c, d, x, y); },
-    arc: (x: number, y: number, r: number, s: number, e: number, ccw?: boolean) => { disc(x, y, r, r); return g.arc(x, y, r, s, e, ccw); },
-    arcTo: (a: number, b: number, c: number, d: number, r: number) => { const t = m(); pt(t, a, b); pt(t, c, d); disc(a, b, r, r); return g.arcTo(a, b, c, d, r); },
-    ellipse: (x: number, y: number, rx: number, ry: number, rot: number, s: number, e: number, ccw?: boolean) => { disc(x, y, rx, ry); return g.ellipse(x, y, rx, ry, rot, s, e, ccw); },
-    rect: (x: number, y: number, w: number, h: number) => { rectPts(x, y, w, h); return g.rect(x, y, w, h); },
-    roundRect: (x: number, y: number, w: number, h: number, r?: unknown) => { rectPts(x, y, w, h); return (g as unknown as { roundRect: (...a: unknown[]) => void }).roundRect(x, y, w, h, r); },
-    fill: (...a: unknown[]) => { unknown(); if (a.length && typeof a[0] === 'object') all(); else fill(); return (g.fill as (...a: unknown[]) => void)(...a); },
+    quadraticCurveTo: (cx: number, cy: number, x: number, y: number) => { const t = m(); pt(t, cx, cy); pt(t, x, y); go(dev(t, cx, cy), dev(t, x, y)); return g.quadraticCurveTo(cx, cy, x, y); },
+    bezierCurveTo: (a: number, b: number, c: number, d: number, x: number, y: number) => { const t = m(); pt(t, a, b); pt(t, c, d); pt(t, x, y); go(dev(t, a, b), dev(t, c, d), dev(t, x, y)); return g.bezierCurveTo(a, b, c, d, x, y); },
+    arc: (x: number, y: number, r: number, s: number, e: number, ccw?: boolean) => { disc(x, y, r, r); round(x, y, r); go(dev(m(), x + r * Math.cos(s), y + r * Math.sin(s))); go(dev(m(), x + r * Math.cos(e), y + r * Math.sin(e))); return g.arc(x, y, r, s, e, ccw); },
+    arcTo: (a: number, b: number, c: number, d: number, r: number) => { const t = m(); pt(t, a, b); pt(t, c, d); disc(a, b, r, r); round(a, b, r); go(dev(t, a, b), dev(t, c, d)); return g.arcTo(a, b, c, d, r); },
+    ellipse: (x: number, y: number, rx: number, ry: number, rot: number, s: number, e: number, ccw?: boolean) => { disc(x, y, rx, ry); round(x, y, Math.max(Math.abs(rx), Math.abs(ry))); go(dev(m(), x, y)); return g.ellipse(x, y, rx, ry, rot, s, e, ccw); },
+    rect: (x: number, y: number, w: number, h: number) => { rectPts(x, y, w, h); box4(m(), x, y, w, h); from = begun = dev(m(), x, y); return g.rect(x, y, w, h); },
+    roundRect: (x: number, y: number, w: number, h: number, r?: unknown) => { rectPts(x, y, w, h); box4(m(), x, y, w, h); from = begun = dev(m(), x, y); return (g as unknown as { roundRect: (...a: unknown[]) => void }).roundRect(x, y, w, h, r); },
+    fill: (...a: unknown[]) => { unknown(); if (a.length && typeof a[0] === 'object') all(); else fill(true); return (g.fill as (...a: unknown[]) => void)(...a); },
     stroke: (...a: unknown[]) => { unknown(); if (a.length) all(); else stroke(); return (g.stroke as (...a: unknown[]) => void)(...a); },
     fillRect: (x: number, y: number, w: number, h: number) => {
       unknown();

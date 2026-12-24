@@ -110,6 +110,7 @@ test('the lines know which stage they are in: flowers, cages, sneaking', () => {
   // (3-7 is the hidden door now, direct/level37.ts: its wayside line is the hum's, DIRECT-37; the bell line went with the old relic hunt)
   assert.match(stageLine(3, 7)!.text, /humming/, '3-7 is the hidden door: the hum past the dead end');
   assert.equal(hurtLine(6, 3)!.who, 'Dot');
+  assert.deepEqual([hurtLine(6, 5)!.who, hurtLine(6, 5)!.text], ['Pokey', "Something smells like lunch. I hope it isn't me."], '6-5 has its own (the lead, 12-23)');
   assert.equal(hurtLine(6, 8)!.who, 'Petal');
   assert.equal(hurtLine(8, 9)!.who, 'Dot');
   assert.match(hurtLine(8, 9)!.text, /One branch/);

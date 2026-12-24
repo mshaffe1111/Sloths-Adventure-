@@ -102,7 +102,7 @@ export function build69(s: Setting): { layout: DirectLayout; marks: Marks69 } {
   // 2 THE FIRST LEAF: over solid ground. It teaches itself: one vine, in his way
   beat('2 the first leaf');
   { const [, c] = ground([110, 90], [200, 66]); petal(c[0] + 60, 66); open(); const t = root(120, 170, 24), u = root(110, 130, 24); swim(t[0] - 90, t[0] + 370, 4, 130);
-    leaf('first', c[1] - 90, 158, w!.x0 - 30, u[1] + 190, 'light'); sits('turtle', t[0] + 50, 24); sits('turtle', t[1] - 40, 24, true); shut(130); }
+    leaf('first', c[1] - 90, 158, w!.x0 - 30, u[1] + 190, 'light'); sits('turtle', t[1] - 72, 24, true); sits('turtle', t[1] - 10, 24); /* (shell to shell, looking both ways, at the root's far end: there is room for him before them, and he hides no face. READ-1: nose to nose their two heads lay on one spot) */ shut(130); }
   { const [a, c] = ground([150, 66], [120, 128]); petal(c[0] + 60, 128); }
 
   // 3 LIGHT TO LIGHT: three vines, each foot lower. Somebody; nobody, only the water and his own shadow; somebody very large
@@ -114,9 +114,9 @@ export function build69(s: Setting): { layout: DirectLayout; marks: Marks69 } {
     b.rings!.push({ at: v2 + 250, up: 'piranha', from: easy ? 620 : 400 });
     petal((v1 + v2) / 2, 190, 60); petal((v2 + v3) / 2, 124, 60);
     x = w!.x0 + 60; const o = root(60, 150, 24, true); sits('otter', o[0] + 75, 24);
-    x = v3 + 60; const m = root(90, 150, 24, true); sits('manatee', m[0] + 60, 24, true); shut(120); { const [k] = ground([150, 24]); flag(k[0] + 60, 24, 40); } open();
+    x = v3 + 60; const m = root(90, 150, 24, true); sits('manatee', m[0] + 60, -46, true); /* (IN the water, the root before him, as deep as he lies at the great leaf: READ-2 saw him hang in the air over it) */ shut(120); { const [k] = ground([150, 24]); flag(k[0] + 60, 24, 40); } open();
     const q1 = root(110, 130, 40), q2 = root(130, 130, 24); b.rings!.push({ at: (q1[1] + q2[0]) / 2, up: 'spear' }); shut(LEAP_69.across); } // (the spear he reads from the root; then the leap)
-  { const [a] = ground([120, HI], [90, 84]); petal(a[0] + 80, HI); }
+  { const [a] = ground([120, HI], [90, easy ? 66 : 84]); petal(a[0] + 80, HI); }
 
   // 4 A VINE ONLY A GLIDE REACHES; and the heron, who has a head for heights
   beat('4 the long glide');
@@ -147,7 +147,7 @@ export function build69(s: Setting): { layout: DirectLayout; marks: Marks69 } {
     b.rings!.push({ at: [at(rs[1], rs[2]), at(rs[3], rs[4])], up: 'spear', turn: 1.7 });
     shut(120, { lights: rs.map((r, i) => ({ x: mid(r), r: 100, id: `g${i}`, from: 'none' as const })) });
     b.fireflies = { guides: [{ x0: a[1] - 120, stops: [...rs.map((r, i) => ({ x: mid(r), y: Y(150), light: `g${i}` })), { x: x + 70, y: Y(190) }] }] }; }
-  { const [a, c] = ground([190, 66], [150, 140]); flag(a[0] + 50, 66); petal(c[0] + 80, 140); }
+  { const [a, c] = ground([190, 66], [150, 140]); flag(a[0] + 30, 66); petal(c[0] + 80, 140); }
 
   // 6b OLD FRIENDS: he hears it creak, and this time he knows what is under it. Then somebody's wall
   beat('6b old friends');
@@ -166,7 +166,7 @@ export function build69(s: Setting): { layout: DirectLayout; marks: Marks69 } {
   { { const [a] = ground([150, 130], [76, 66]); petal(a[0] + 75, 130); } open(); const v = x - 38, c0 = x + 60, c1 = c0 + 520;
     leaf('tree', v, 236, x, c0 + 330, 'heavy', { last: x + 40 }); b.clawRoots!.push({ x0: c0, x1: c1, y: Y(172), roll: true, catch: true, trunk: { x0: c0 + 150, x1: c1 - 140 } }); petal(c0 + 70, 172 - 124, 46);
     x = c1; shut(40); { const [k] = ground([150, 24]); flag(k[0] + 60, 24, 40); } open(); shut(LEAP_69.across); }
-  { const [a, c] = ground([190, HI], [120, 76]); petal(a[0] + 40, HI); petal(c[0] + 60, 76); }
+  { const [a, c] = ground([190, HI], [120, easy ? 60 : 76]); petal(a[0] + 40, HI); petal(c[0] + 60, easy ? 60 : 76); }
 
   // 8 THE CRUX. Nothing shuts while he hangs: he looks, he sees which one it is, and goes
   beat('8 the crux');
