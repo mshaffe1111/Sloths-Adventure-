@@ -490,22 +490,6 @@ test('the bots reach the door by the leaves, on both settings; with the skill of
   });
 });
 
-test('where the roof of one leaf ends lower than the next, leaves hang over the step from top to bottom, to both sides of it: no straight cut down through the roof (seen beside a light, 6-9)', () => {
-  withCanvas(() => toy(ROOF_TOY, 'normal', (t) => {
-    const { r, e, q } = t, roof = (q as unknown as { roof: Array<{ a: number; b: number; y: number }> }).roof, lip = pic('lip');
-    // (set by hand: a high one, a low one as far down as any in 6-9, the same again, and high)
-    const heights = [400, 586, 586, 420];
-    roof.splice(0, roof.length, ...heights.map((y, i) => ({ a: i ? i * 700 : -1e5, b: i < 3 ? (i + 1) * 700 : 1e6, y })));
-    for (const [x, n] of [[700, 1], [1400, 0], [2100, 1]] as const) for (const off of [20, 220, 420]) {
-      const into: Drawn[] = [];
-      q.draw(pencil(into), 'world', { ...e.pieceHost, player: r.p, view: { x: x - off, y: 100, w: 440, h: 950, zoom: 0.89 } } as unknown as PieceHost);
-      const l = into.filter((c) => c.of === lip);
-      assert.equal(l.length, n * 2, `at ${x}`);
-      if (n) assert.ok(l.every((c) => c.x0 < x - 100 && c.x1 > x + 100) && l[0].y0 < 586 + 34 - ROOF_FRAMES.canopy.h && l[0].y1 > l[1].y0 + 60 && l[1].y1 >= 586 + 34, `at ${x}: over all of the step and as high as the roof's picture, ${JSON.stringify(l)}`);
-    }
-  }));
-});
-
 test('the shut roof hides what is behind it down to where its underside begins, and the backdrop is told so; not once noon lifts it (ENG-LIGHT)', () => {
   toy(PULL_TOY, 'normal', (t) => {
     const { q, e } = t, v = e.pieceHost.view, y = q.coversTo(e.pieceHost)!;

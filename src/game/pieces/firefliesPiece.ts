@@ -254,7 +254,7 @@ export class FirefliesPiece implements StagePiece {
     }
     if (this.mode === 'fly' || this.mode === 'sit') {
       const l = this.lanterns[this.seat];
-      if (this.mode === 'fly') { if (this.fly(dt, l.x, l.y + 4)) { this.mode = 'sit'; if (this.ember !== this.seat) { sound.playKnock(); host.moment?.(FIREFLIES_MOMENTS.called); } this.ember = this.seat; } }
+      if (this.mode === 'fly') { if (this.fly(dt, l.x, l.y + 4)) { this.mode = 'sit'; if (this.ember !== this.seat) { sound.playWindChime(); host.moment?.(FIREFLIES_MOMENTS.called); } this.ember = this.seat; } }
       else { this.fx = l.x; this.fy = l.y + 4; this.face = p.x >= this.fx ? 1 : -1; }
       this.startGuide(p);
       if (this.mode === 'sit' && dry && this.emptyBy(p, LANTERN.come) >= 0) this.mode = 'come';
@@ -402,7 +402,7 @@ export class FirefliesPiece implements StagePiece {
     if (this.mode !== 'gap') return;
     if (!on) { this.mode = 'strap'; return; }
     const g = this.gap(p), was = this.flyT < this.flyFor;
-    if (this.fly(dt, g.x, g.y)) { this.face = -p.facing; if (was) { host.moment?.(FIREFLIES_MOMENTS.gap); sound.playKnock(); } }
+    if (this.fly(dt, g.x, g.y)) { this.face = -p.facing; if (was) { host.moment?.(FIREFLIES_MOMENTS.gap); sound.playWindChime(); } }
   }
   /** the gap beside his head: behind it, where nobody else sits */
   private gap(p: { x: number; y: number; facing: number }): { x: number; y: number } { return { x: p.x - p.facing * 30, y: p.y - 72 }; }

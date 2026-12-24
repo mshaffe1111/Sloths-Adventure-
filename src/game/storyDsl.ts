@@ -18,9 +18,6 @@
  *   G  General Iron-Claw (the world-10 painted boss).   B<n>  the guardian of world n (B3 = Shadow Prowler)
  *   D  Dot the hummingbird, :pose is what she does (hover, perch, yelp, flinch, dizzy, cheer, puzzled, sad, gasp, sleep).
  *   SO a soldier, :clip is one of his painted clips (idle_a, idle_b, turn_a, hold_b, march_a...; _a dark fur, _b cinnamon with a blanket)
- *   GI the Golem as he sat in 7-10, big, behind the rest (put him first), :mood is what he does (listens, talks, happy, shows: storyGiant.ts)
- *   TN the ten friends of 7-3 on their chairs, at the Golem's feet (put them after him: storyTen.ts)
- *   ST the standing stone Pokey asks the way in World 7: it does nothing (storyStatue.ts)
  *   FL Flicker the firefly, :clip is one of his clips (blink, talk, glow, happy, sad, doze, smug, startled, worried, shrug, lead), or :stutter
  *      (talking, his light going off and on: his tell when he is not telling the whole truth).   T  Thornbark.   H  the Heartbloom, :bud|bloom|epic|ultimate
  *   The story sheets (storyCels.ts has every pose; a bad pose name throws, so the tests catch it):
@@ -37,7 +34,6 @@ import type { SceneActor, SceneMood, ScenePhoto, StoryCue, StoryPanel, StoryScen
 import { PLATES, isPlate } from './plateData.ts';
 import { FLICKER_SEQ } from './flickerAnimData.ts';
 import { SOLDIER_SEQ } from './soldierAnimData.ts';
-import { GIANT_MOODS, type GiantMood } from './storyGiant.ts';
 
 export interface Beat {
   /** who speaks ('Narrator' for the storyteller) */
@@ -209,13 +205,6 @@ function actor(tok: string): SceneActor {
       if (m.y !== undefined) a.y = m.y;
       return a;
     }
-    case 'GI': {
-      const does = (m.mood ?? 'listens') as GiantMood;
-      if (!GIANT_MOODS.includes(does)) throw new Error(`cast "${tok}": ${does} is nothing the giant does (${GIANT_MOODS.join(', ')})`);
-      return { kind: 'giant', x: m.x ?? 0.62, scale, giant: does };
-    }
-    case 'TN': return { kind: 'ten', x: m.x ?? 0.5, scale };
-    case 'ST': return { kind: 'statue', x: m.x ?? 0.6, scale };
     case 'FL': {
       const stutter = m.mood === 'stutter';
       const clip = stutter ? 'talk' : m.mood ?? 'blink';
@@ -266,7 +255,6 @@ function speaks(a: SceneActor, speaker: string): boolean {
     case 'Dot': return a.kind === 'dot';
     case 'Flicker': return a.kind === 'flicker';
     case 'Soldier': return a.kind === 'soldier';
-    case 'Stone Idol Golem': return a.kind === 'giant' || (a.kind === 'boss' && a.world === 7);
     case 'Thornbark': return a.kind === 'thornbark';
     default: {
       const w = GUARDIAN_WORLD[speaker];

@@ -1,0 +1,74 @@
+# World 7's speed, all ten in their paint (ENG-LIGHT, Thu 12-24, 5:58 PM ET)
+
+Each level played whole by its owner's hand or its bot, both ways up, beside 4-3 on the same machine with nothing else running. `gray` was read out of each level's file first. **Bar 1.2 of 4-3 in the middle frame; frames over 50 ms no more often than in 4-3.** Tools as used: `walk7.mjs.txt`, `roadhand.mts.txt`.
+
+| level | upright | over 50 ms (4-3) | sideways | over 50 ms (4-3) | dearest stretch | walked on |
+|---|---|---|---|---|---|---|
+| 7-1 | 0.76 | 8 (102) | 0.69 | 7 (204) | 0.92 upright | b0eb17da9 |
+| 7-2 | 1.14 | 130 (269) | 0.90 | 192 (421) | 1.25 upright, y 2,808 | f97770192 |
+| 7-3 | 0.75 | 18 (105) | 0.59 | 27 (85) | 1.34 upright, x 2,780 y 1,240, ten seconds | 3d2d61f32 |
+| 7-4 | 0.98 | 39 (155) | 0.82 | 262 (383) | the slide: 1.30 upright, 1.26 sideways | 569c7ea6e |
+| 7-5 | 0.75 | 22 (156) | 0.78 | 28 (173) | 0.95 upright | b0eb17da9 |
+| 7-6 | 0.92 | 78 (269) | 0.84 | 205 (421) | 1.12 upright | f97770192 |
+| 7-7 | 0.64 | 4 (318) | 0.68 | 25 (380) | 0.87 sideways | df4ea5bce |
+| 7-8 | 0.68 | 1 (102) | 0.43 | 0 (204) | 0.83 upright | b0eb17da9 |
+| 7-9 | 1.09 (before its cure) | 5 (318) | **1.15** (1.41 before its cure) | **470 (174): NOT MET** | the great face, 1.33 sideways | df4ea5bce; e3522812b with the cure |
+| 7-10 | 1.04 | 2 (122) | 0.60 | 4 (194) | | f97770192 |
+
+**All ten are under 1.2 in the middle frame, both ways up. Two points of the bar are not met:** 7-9 sideways has frames over 50 ms 10.5 % of the time (4-3: 3.9 %), and so has 7-4's slide sideways taken by itself (12 % against 6 %; the level as a whole is under 4-3).
+
+**Single long frames left (over 85 ms):** 7-2 upright 147 ms at x 2,511 y 8,990, sideways eleven at x 6,060 to 6,110 y 6,640 to 6,690; 7-6 sideways twelve in a row at x 1,220 y 1,000 as a carving opens; 7-7 one each way (107 at x 1,693, 108 at x 984); 7-9 seven sideways as a hall turns; 7-4 one of 85.1.
+
+## What to know of these numbers
+- They were walked on four trees of the same afternoon, not all on the frozen one. 7-4 was walked before its loose stones and before the last cure of its kept house, 7-9 upright before its cure.
+- The tool marks 7-9 REFUSED, for its rule "no more than 3 places where the picture jumps". It has 7, one at each way through into the next hall; that is the level. The tool does not know those doors yet.
+- 7-1 and 7-8 were walked without their last 105 and 9 frames. 7-10 ends where the fight is won: the winning scene moves him itself. From 7-7 on, the last 12 frames of a level were its first 12 (a fault of mine in the tool, cured for 7-10): 12 of 4,000 and more, too few to change a number here.
+- A slowed or older phone was not tried; the lock, the seeds and the draw check were not run by me.
+
+## What made them light
+- **The whole world drawn lean** (`lean.ts`, `direct/world7.ts`): pictures through the plain filter, the ground painted anew only once the view is still, one square a frame.
+- **The edge shade upright the right way round** (`scenery.ts`): clear where he stands, its middle not drawn: 3 to 3.5 ms (`edge-shade-old-left-new-right.jpg`).
+- **7-4's house kept in squares** (`heldPicture.ts`): 6 to 19 ms; 1.27 to 0.98 upright.
+- **No sky behind solid stone** (7-4's house by its own builders; 7-9's halls, `backdropOpen.ts solidBand`): 5 to 7 ms.
+- **The ground painted again only near a floor that changed**: ENG-W6BASKET's.
+
+## Waiting for the next release
+7-9's stones kept in squares too (another 3 to 10 ms, the great face 36 to 21; not the same to the px, so for the lead's eye first); 7-4's slide sideways; the long frames above.
+
+---
+Below: the first sheet, 12-23, on gray levels. **Its numbers are too low for a painted level: a gray one draws no edge shade.**
+
+## World 7's price, early (ENG-LIGHT, 12-23, asked by the lead)
+
+Each level as its builder's own bot plays it, beside 4-3 walked along the floor on the same machine, `walk7.mjs` (roadwalk.mjs for levels that are not in the game's list yet), the roads by `roadby.mts`. **Bar 1.2.** No cure was tried.
+
+| level | on | upright | sideways | dearest place |
+|---|---|---|---|---|
+| **7-4** (`7-54`) | DIRECT-58 73d19fe7e | **1.36**, OVER | 1.00 (its slowest twentieth 1.31) | the slide: up to 2.2 upright, 2.4 sideways; the tower while both heads roll, x 6,833 y 4,712: 2.1 upright |
+| **7-3** (`7-53`) with ART-W6's ten friends (f03cc35d8) | DIRECT-61 1e2b0369f | **1.25**, OVER | 0.62 | his stair, x 3,479 y 1,463: 1.66 upright |
+| **7-5** (`7-55`) | DIRECT-63 ef47938bd, the gallery 5a4e6ea24 in it | 0.86 | 0.73 | x 19,461: 1.08 upright |
+| **7-10** (`7-76`), rounds 1, 2, 3 | DIRECT-65 cc05ecd95 | 0.96, 1.05, 0.95 | 0.84, 0.86, 0.82 | the first two seconds of a round: 1.22 to 1.24 upright |
+
+What was on the screen: `at-the-dear-places.jpg` (7-4 four times, 7-3 three times, 7-5, 7-10). All lines of the walks: `walks.txt`.
+
+## After, the same night (`lean.ts`, commit `ca020147f07882c331d85db9f588a3a46bc323f2` on DIRECT-58's 73d19fe7e)
+| level | before, upright | after, upright | |
+|---|---|---|---|
+| 7-3 | 1.25 | **0.58** | his carvings 22 to 6.3 ms a frame: the dimmed hall behind them was laid twice over the screen through the dearest filter |
+| 7-4 | 1.39 (beside the new one) | **1.33, STILL OVER** | the slide 32 to 25 ms upright, about 40 to 28 sideways; the tower as it was |
+
+**I WAS WRONG about the ground.** Below it says the ground painted anew is the tower's fault and that 6-9's cure would fit. Tried in 7-4 it made the tower 4 to 5 ms SLOWER: the view stands off there for long, and squares painted for the near view are shrunk every frame. Thrown out, and stamping only a square's painted parts too (nothing gained). What the tower does pay, each layer switched off in play: the ground 6 to 8 ms, the backdrop 7, the two heads with all that stands round them 3 to 5. The ground and the backdrop both show once the gray comes off.
+Left for 7-4: the slide is about 1.5 of 4-3 at its dearest, the tower 1.33 to 1.39.
+Not walked again: sideways, both levels.
+
+## Where it goes (each draw read back by itself, so these are shares, not ms of play)
+- **7-4's slide**: `drawSlide` lays the boards in 735 to 850 slices a frame, 22 of about 36 ms upright, 31 of 47 sideways. Its two full-screen fills are 2.7 to 2.9.
+- **7-4's tower**: ground squares are painted anew (`shadeUpTo` in `protoArt.ts`, 120 to 180 fills a frame) while the view stands off, 700 to 785 wide for 440 at rest. The heads themselves are cheap: 1.7 to 2.8 ms for both.
+- **7-3**: the backdrop 6 to 7 ms, the ground 5 to 8, the stone wall behind the chairs 3 to 4. Where the view stands off (x 3,326), ground squares are painted anew, over 10 ms a frame. The ten friends are cheap: about half a ms.
+- That fault, ground painted anew when the view stands off, is the one cured in 6-9. The cure (`restView.ts`) is switched on for World 6's hours only, so nothing live changes.
+
+## What these numbers are not
+- The levels are gray, but the engine draws World 7's painted backdrop and ground under the gray, then covers them. So most of the painted price is in already, and the gray is on top of it (1 to 2 ms).
+- 7-10's giant is not painted yet: a painted face as big as the screen will cost more than the gray one.
+- 7-3 was walked one commit before DIRECT-61's newest (278454861), where nobody gets to the door yet; one part of ART-W6's patch was fitted by hand. In the page he was set back on the road 9 times (7-5 upright: 3).
+- 7-10's rounds 2 and 3 are started by the test's own hand, not played on from round 1.
