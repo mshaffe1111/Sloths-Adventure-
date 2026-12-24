@@ -19,6 +19,7 @@
  *   D  Dot the hummingbird, :pose is what she does (hover, perch, yelp, flinch, dizzy, cheer, puzzled, sad, gasp, sleep).
  *   SO a soldier, :clip is one of his painted clips (idle_a, idle_b, turn_a, hold_b, march_a...; _a dark fur, _b cinnamon with a blanket)
  *   GI the Golem as he sat in 7-10, big, behind the rest (put him first), :mood is what he does (listens, talks, happy, shows: storyGiant.ts)
+ *   ST the standing stone Pokey asks the way in World 7: it does nothing (storyStatue.ts)
  *   FL Flicker the firefly, :clip is one of his clips (blink, talk, glow, happy, sad, doze, smug, startled, worried, shrug, lead), or :stutter
  *      (talking, his light going off and on: his tell when he is not telling the whole truth).   T  Thornbark.   H  the Heartbloom, :bud|bloom|epic|ultimate
  *   The story sheets (storyCels.ts has every pose; a bad pose name throws, so the tests catch it):
@@ -212,6 +213,7 @@ function actor(tok: string): SceneActor {
       if (!GIANT_MOODS.includes(does)) throw new Error(`cast "${tok}": ${does} is nothing the giant does (${GIANT_MOODS.join(', ')})`);
       return { kind: 'giant', x: m.x ?? 0.62, scale, giant: does };
     }
+    case 'ST': return { kind: 'statue', x: m.x ?? 0.6, scale };
     case 'FL': {
       const stutter = m.mood === 'stutter';
       const clip = stutter ? 'talk' : m.mood ?? 'blink';

@@ -37,12 +37,12 @@ test('the ground\'s painter never sees a wall of court stone, and gets the very 
   const p = (id: number, stone?: 'court') => ({ id, x: id * 100, y: 0, width: 50, height: 100, type: 'solid', style: 'moss_stone', ...(stone ? { stone } : {}) }) as Platform;
   const plain = [p(1), p(2)], some = [p(1), p(2, 'court')]; assert.equal(unwalled(plain), plain); assert.deepEqual(unwalled(some).map((q) => q.id), [1]); assert.equal(unwalled(some), unwalled(some), 'no new list a frame');
 });
-test('7-1: the paint names walls and changes no box; every post over a gate is one, no ground and no low stone he hops is', () => {
+test('7-1: the paint names walls and changes no box; every post over a gate is one, and every low stone he hops (its boulder was a third lower than its box: he stood on air); no ground is', () => {
   for (const s of BOTH) {
     const L = build71(s), floors = L.beats.flatMap((b) => b.floors ?? []), court = floors.filter((f) => f.stone === 'court'), gates = L.beats.flatMap((b) => b.faces ?? []).filter((f) => f.answer?.gate);
     assert.ok(court.length >= 20 && court.every((f) => f.thin && isCourt71(f)));
     for (const g of gates) { const x = g.answer!.x, top = g.answer!.floor - g.answer!.gate!; const over = floors.filter((f) => f.x0 < x && f.x1 > x && f.y < top && Math.abs(f.y + (f.thin ?? 0) - top) < 3); assert.ok(over.length && over.every((f) => f.stone === 'court'), `${s}: the stone over the gate at ${x}`); }
-    for (const f of floors) if (f.y === Y71.ground && !f.thin || (f.thin === 50 && f.y === Y71.ground - 50)) assert.equal(f.stone, undefined);
+    for (const f of floors) if (f.y === Y71.ground && !f.thin) assert.equal(f.stone, undefined); else if (f.thin === 50 && f.x1 - f.x0 <= 40) assert.equal(f.stone, 'court', `${s}: the low stone at ${f.x0}`);
   }
 });
 test('no line of light hangs in the air: where it crosses open air an old wall stands behind it, and only there', () => {

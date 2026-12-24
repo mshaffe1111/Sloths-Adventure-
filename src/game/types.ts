@@ -464,7 +464,9 @@ export interface Platform {
   /** drawn by a painted piece instead of the platform look: the lift's basket, a step of the carved steps, a porch deck (riverArt.ts), World 4's fern bridge, a bud's pad (patience.ts), a pushed boulder and a pool's floating log (w4Play.ts), and World 4's little mossy rocks to hop (`rock`, protoArt drawRockArt), the mailbox post at a porch's dead end in 2-6 (`post`, a knot: `lip`), and 6-8's ledges in World 6's pieces (`stilt`, w6StiltArt.ts), and a direct level's lip rock under a laid lip's picture (`lipRock`, direct/lay.ts lipRocks) */
   art?: 'lift' | 'steps' | 'porch' | 'frond' | 'boulder' | 'poolLog' | 'orchid' | 'kit' | 'rock' | 'post' | 'stilt' | 'hidden' | 'crownLily' | 'snapStone' | 'lipRock' | 'bud' | 'deck' | 'stumps' | 'limb' | 'claw';
   /** (World 7) one of the old court wall's carved stones lies on it (courtStone.ts): looks only */
-  stone?: 'gate' | 'shaft' | 'mass' | 'terrace' /* (ENG-W6MUD: carvedStone.ts) */ | /** old court wall of any size, laid stone by stone (courtWall.ts) */ 'court';
+  /** (World 7, DIRECT-52) an old wall that STANDS ON THE GROUND right under it: its paint ends at that ground's line, not a way down in the earth (w7TempleArt.ts groundUnder). Looks only */
+  stands?: true;
+  stone?: 'gate' | 'shaft' | 'mass' | 'terrace' /* (ENG-W6MUD: carvedStone.ts) */ | /** (ENG-W6MUD) a doorway's lintel that came down and lies across the way (courtWall.ts) */ 'fallen' | /** (ENG-W6MUD) a wall's end that stops him, 60 wide, from floor to roof (courtWall.ts) */ 'post' | /** (ENG-W6MUD) the bed under a painted channel: nobody sees it, and nothing paints it */ 'sunk' | /** old court wall of any size, laid stone by stone (courtWall.ts) */ 'court';
   /** a piece's own block that IS the level's ground (the feast's tablecloth and cake, w5Feast.ts): a fall may set him back on it (fallPrice.ts), though a
    *  piece draws it (`art` 'kit') */
   ground?: true;
@@ -594,6 +596,8 @@ export interface Vine {
   rope?: boolean;
   /** a silk line in World 5 (w5Kit.ts silkLine): it swings like a liana and is drawn as shining silk (terrain.ts) */
   silk?: boolean;
+  /** a climb whose foot is in the air, drawn as a creeper over the end of a ledge: that end's x (hungVine.ts) */
+  hung?: number;
   /** World 5: a climb laid with orchids for holds (direct/lay.ts Climb.holds) */
   holds?: true;
   /** (ENG-W5E) a silk line that LETS GO (w5Pads.ts SILK): it holds him a moment, stretches and drops him, and never throws him; never one of

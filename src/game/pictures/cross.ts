@@ -32,6 +32,9 @@ export type Walker = 'crocodile' | 'panther' | 'owl' | 'oldest';
 export type Goer = Walker | 'slab' | 'turtle';
 /** a row: its ring of squares (`f` a foot, `s` a slab, `t` a turtle, three together), longer than the board so it comes round again; which way; how long a step (s) */
 export interface Lane { y: number; ring: string; way: -1 | 1; beat: number; who: Goer }
+/** ground in a bank's row from x0 to x1, water beside it */
+export interface Landing { y: number; x0: number; x1: number }
+export const landingsOf = (s: Pick<CrossSpec, 'landing'>): readonly Landing[] => (s.landing === undefined ? [] : Array.isArray(s.landing) ? s.landing : [s.landing as Landing]);
 export interface CrossSpec {
   lanes: readonly Lane[];
   /** the shadow (or the ripple) comes this long before its foot (s) */
@@ -49,7 +52,9 @@ export interface CrossSpec {
   polite?: true;
   /** a bank that does not go all the way across: ground from x0 to x1, and open, still water on both sides of it (DIRECT-61 for 7-3: along a whole bank he walked to any chair's column, and which way a row
    *  carries him never mattered) */
-  landing?: { y: number; x0: number; x1: number };
+  landing?: Landing | readonly Landing[];
+  /** what is otherwise on Easy (easier) */
+  gentler?: Partial<CrossSpec>;
   /** the eleventh chair, plain and always open: while he sits in it everything stands still */
   eleventh?: Square;
   /** [ENG-W6LIGHTS] the first animal he carries here, of the ten (animalArt.ts ANIMALS): the second carving's are the last five */
@@ -68,7 +73,10 @@ export const CROSS_FIRST: CrossSpec = {
 };
 /** the second: the last five, over the water. Two rows of giants, then slabs of four, slabs of three and turtles; the corner chair is always the last */
 export const CROSS_WATER: CrossSpec = {
-  first: 5, shadow: 0.5, chairs: [0, 2, 4, 6, 8], last: 8, start: { x: 4, y: 8 }, rush: { from: 4, by: 0.95 }, banks: true, polite: true, eleventh: { x: 0, y: 4 }, landing: { y: 4, x0: 0, x1: 3 },
+  first: 5, shadow: 0.5, chairs: [0, 2, 4, 6, 8], last: 8, start: { x: 4, y: 8 }, rush: { from: 4, by: 0.95 }, banks: true, polite: true, eleventh: { x: 0, y: 4 }, 
+  // (TWO landings, the lower one on the right, the upper one on the left: from one to the other he walks two squares beside the panther's feet. With whole banks a quick hand was through the level in under two minutes,
+  //  and one more row of feet threw a child out four times as often: DIRECT-61, 12-24. On Easy the lower bank stays whole)
+  landing: [{ y: 6, x0: 5, x1: 8 }, { y: 4, x0: 0, x1: 3 }], gentler: { landing: { y: 4, x0: 0, x1: 3 } },
   waiting: [{ x: 2, y: 8 }, { x: 7, y: 8 }, { x: 1, y: 8 }, { x: 7, y: 3, rides: true }],
   lanes: [
     { y: 1, ring: 'ttt.ttt.ttt.', way: -1, beat: 2.4, who: 'turtle' },
@@ -79,7 +87,7 @@ export const CROSS_WATER: CrossSpec = {
   ],
 };
 /** Easy: everybody a quarter slower, and the shadow half as long again */
-export const easier = (s: CrossSpec): CrossSpec => ({ ...s, shadow: s.shadow * 1.5, lanes: s.lanes.map((l) => ({ ...l, beat: l.beat * 1.25 })) });
+export const easier = (s: CrossSpec): CrossSpec => ({ ...s, ...s.gentler, shadow: s.shadow * 1.5, lanes: s.lanes.map((l) => ({ ...l, beat: l.beat * 1.25 })) });
 
 export type CrossEvent = 'hop' | 'bump' | 'step' | 'chip' | 'splash' | 'sink' | 'polite' | 'turns' | 'drawn' | 'seat' | 'next' | 'put-out' | 'leave' | 'done';
 export interface LaneNow extends Lane { /** steps taken, and seconds into this one */ steps: number; t: number; /** over water: what goes by here carries him */ water: boolean; /** stopped for him, this long still (s); and it has been, for this animal */ held: number; asked: boolean; /** pairs of turtles gone under, how long still (s) */ under: Map<number, number> }
@@ -88,6 +96,8 @@ export class CrossGame {
   readonly cols = BOARD;
   readonly rows = BOARD;
   readonly lanes: LaneNow[];
+  /** the banks that do not go all the way across */
+  readonly landings: readonly Landing[];
   /** the chairs filled, in order */
   readonly squares: Square[] = [];
   /** him: the square he is on (or going to), and where he came from while he hops */
@@ -119,6 +129,7 @@ export class CrossGame {
     const rnd = dice(seed);
     for (const l of spec.lanes) if (l.ring.length <= BOARD || !l.ring.includes('.')) throw new Error(`cross: row ${l.y}'s ring must be longer than the board, with a gap`);
     this.lanes = spec.lanes.map((l) => ({ ...l, steps: 0, t: rnd() * l.beat * 0.9, water: l.who === 'slab' || l.who === 'turtle', held: 0, asked: false, under: new Map() }));
+    this.landings = landingsOf(spec);
     this.back = { ...spec.start };
     this.him = { ...spec.start, fromX: spec.start.x, fromY: spec.start.y, hop: 1, state: 'in', t: 0, facing: 'up' };
   }
@@ -139,7 +150,7 @@ export class CrossGame {
   /** is a foot about to come down in this square, its shadow on it; or over water something about to come, a ripple */
   shadow(l: LaneNow, x: number): boolean { return l.held <= 0 && l.t >= this.beat(l) - this.spec.shadow && this.foot(l, x, 1); }
   /** open water where nothing ever goes by: the row of a landing, beside it */
-  pool(x: number, y: number): boolean { const q = this.spec.landing; return !!q && y === q.y && (x < q.x0 || x > q.x1); }
+  pool(x: number, y: number): boolean { return this.landings.some((q) => y === q.y && (x < q.x0 || x > q.x1)); }
   /** is there water in this square, whatever is on it */
   wet(x: number, y: number): boolean { return !!this.lane(y)?.water || this.pool(x, y); }
   lane(y: number): LaneNow | undefined { return this.lanes.find((l) => l.y === y); }

@@ -89,6 +89,10 @@ export function towerFloor(g: G, x: number, y: number, w: number, warm: boolean,
   if (!P[name]) { let best = Infinity; for (const q of Object.keys(P)) { const l = q[0] === s ? parseInt(q.slice(1), 10) : NaN; if (Math.abs(l - w) < best) { best = Math.abs(l - w); name = q; k = w / l; } } }
   const c = cutOf(name), p = P[name]; if (c) g.drawImage(c, x + p[4] * k, y + p[5], p[6] * k, p[7]); return true;
 }
+/** the beam a lift hangs on, its cords' upper end at y; `x` the lift's left edge, `w` how wide it is */
+export function towerBeam(g: G, x: number, y: number, w: number): void { if (!loadWalls()) return; const c = cutOf('beam'), p = P.beam, k = w / 100; if (c) g.drawImage(c, x + p[4] * k, y + p[5], p[6] * k, p[7]); }
+/** the stone under a small ledge, the middle of its top at (x, y) */
+export function towerCorbel(g: G, x: number, y: number, seed: number): void { if (loadWalls()) put(g, seed % 2 ? 'corbela' : 'corbelb', x, y); }
 /** the great face's own stone, (0, 0) the middle of its brow; no brush: only whether it is there */
 export function towerGreat(g: G | null, light: 'sun' | 'room'): boolean { if (!loadWalls()) return false; if (g) put(g, light === 'sun' ? 'gfaceW' : 'gfaceC', 0, 0); return true; }
 /** the hole in the wall's edge at x that a stone comes out of, its top at y: `way` it goes into the wall, right or left */

@@ -44,7 +44,7 @@ const M = await page.evaluate(() => {
   const still = P.filter((q) => !stones.has(q.id) && !noses.has(q.id));
   return {
     walls: st.climbStones.map((c, row) => ({
-      row, x0: c.x0, x1: c.x1, floors: [...new Set(still.filter((q) => q.x0 < c.x0 + 40 && q.x1 >= c.x1 - 1 && q.h !== 26).map((q) => q.y))].sort((a, b) => b - a),
+      row, x0: c.x0, x1: c.x1, floors: [...new Set(still.filter((q) => q.x0 < c.x0 + 40 && q.h !== 26 && (q.x1 >= c.x1 - 1 || still.some((r) => r.y === q.y && r.x0 === q.x1 && r.x1 >= c.x1 - 1))).map((q) => q.y))].sort((a, b) => b - a), // (or in two pieces end to end: the first wall's own)
       places: c.stones.flatMap((s, stone) => (s.home ? [] : s.places).map((q, at) => ({ x: q.x, y: q.y, stone, at }))).sort((a, b) => b.y - a.y),
       noses: st.noses.filter((n) => n.x > c.x0 && n.x < c.x1).map((n) => ({ x: n.x, y: n.y })),
       cross: c.stones.map((s, stone) => ({ ...s, stone })).filter((s) => s.home && s.sly).map((s) => ({ x: s.places[0].x, y: s.places[0].y, stone: s.stone, right: s.rival })),
@@ -83,12 +83,13 @@ async function hop(x, twice = false) {
   await lift();
   return lands();
 }
-async function walk(x, near = 16) {
+// (a stone in his way, or a hollow's edge: he stops at it, looks, and hops)
+async function walk(x, near = 16, over = 0) {
   let s = await see(), stuck = 0;
   if (Math.abs(x - s.x) < near) return s;
   const d = x > s.x ? 1 : -1;
   await down(); await drag(40 * d, 0, 34);
-  for (let i = 0; i < 900; i++) { const was = s.x; s = await wait(STEP); stuck = s.x === was ? stuck + 1 : 0; if ((x - s.x) * d < near) break; if (stuck > 60) { say(`STUCK at ${s.x}, ${s.y} on the way to ${x}`); break; } }
+  for (let i = 0; i < 900; i++) { const was = s.x; s = await wait(STEP); stuck = s.x === was ? stuck + 1 : 0; if ((x - s.x) * d < near) break; if (stuck === 6 && over < 4) { await lift(); await wait(react); await hop(s.x + 90 * d); return walk(x, near, over + 1); } if (stuck > 60) { say(`STUCK at ${s.x}, ${s.y} on the way to ${x}`); break; } }
   await lift();
   return wait(68);
 }

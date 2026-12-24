@@ -1,20 +1,37 @@
 # DIRECT-62: 6-2 "Flat Water", the report
 
-**State (12:11 PM ET, Thu 12-24): 7-7's ONE HASH is 338fa02402b07f720bd14cfcff73fa2efca89931** (only papers after it): READ-1's finds 1 to 5 cured (ENG-W6HERD ec6da74d7, find 4 mine), room 4's endless wait too, main's release in it. 6-2 is accepted whole on 882f5717a3b0f21b0e80707795f612c2ddf48ee1.
-**Exact next step:** READ-1 rereads the end. Then, if the lead wants it, the silence below; then paint.
+**State (3:59 PM ET, Thu 12-24): SCOUT-W6's sweep for what hangs in the air is answered on f555e80fb** (base t-eng-w6a cce42c3c7).
 
-| Checked on it | Result |
+| What | Now |
 |---|---|
-| Tests around it; types; generality; art check | 177 green; clean |
-| Draw check 7-57 | PASS both ways up |
-| Lock | 3,200 builds of 100 stages, nothing changed since the join with main |
-| The road by thumb, one wrong push in rooms 1 and 3 | Normal 288 s upright, 316 sideways; Easy 302 and 326; no fault, 5 hearts |
-| Scripted hand; the double-jumper | 24 of 24 (192 to 212 s); over no wall |
-| THE END WITH NOBODY BROUGHT, looked at both ways up (7-7/nobody-brought-*.jpg) | he sits up and looks after Pokey; the giant opens its eyes, points back up the way, looks there and at Pokey. The view does not jump as Pokey leaves the slope |
+| the stone post by the Thorn Gate ended 70 px over the ground | a leafy creeper over the slab's end (hungVine.ts, `Climb.hung`; 7-7/the-gate-creeper.jpg). It begins over his head so that nobody climbs to the gate by accident; what he climbs has not moved. It was the only such post in World 7 |
+| the flat gray door frame behind Thornbark | gone, and from every World 7 story picture without a plate of its own: 30 counted, the Golem's farewell and five of the ending's among them (7-7/the-gray-gate-gone.jpg, all 30 before and after, each looked at with its words: none needed a door). OPEN, not mine: the ending's line about the Golem and the ten full chairs stands over empty ruins; and in the middle chapter Pokey asks a statue the way ("The statue said nothing.") and none stands before him. It carried a glowing cross |
+| Checks | levels.test.ts whole, 7-7, stones, 7-2, story: 263 green; slotcheck 3,264 builds, 0 slots; lock: only 7-7's own 32 of 3,200 changed; draw check PASS |
 
-**One silence left:** whoever comes back from the giant for him stands on his RIGHT, and leaning left on him gets no answer at all (played 5 s). Hop over and lean right, and he goes. No trap, but it is the same kind of nothing as find 1.
-**NOT RUN:** the full suite on t-direct-62, clipcheck, a real phone; nobody has heard the new sounds; bots over the live levels by me (ENG-LANDWALL has a report of theirs).
-**After that:** paint (ground, vines, hollows, the great hand, the arms), petals, the tree with the face, the Thorn Gate, Dot's ledge; two lines in finds.ts that still put the bear behind a fern.
+The state before it:
+
+**State (2:48 PM ET, Thu 12-24): 7-7 "Heavy Sleeper" is PAINTED, JOINED and in its real place** (the one World 7 tree, t-eng-w6a 22391befc, is in this branch). The lead played it whole on 22283f0c4 and counts it; the four things they asked for after that are in. 6-2 is accepted whole on 882f5717a3b0f21b0e80707795f612c2ddf48ee1.
+**Exact next step:** ENG-W6A joins the hash; ENG-BOTS2 reads the pace again. Nothing else is waiting in 7-7's files.
+
+| What the lead asked after playing it | Result |
+|---|---|
+| Something for the thumb on the long way down (8.0 s on Normal, 9.3 on Easy with nothing to do) | two petals 95 px over the ground: walking under them he has neither, a jump under each has both. ENG-BOTS2's reader: whole on both settings, longest quiet stretch 3.6 s (4 allowed) |
+| The card over the bear | It was worse than I had told him: sideways and on a short phone it lay there most of the time. Now 0 of 519 looks on four screen sizes (7-7/the-card-off-the-bear.jpg): the piece names the bear's box and every card keeps off it |
+| The last flag behind the pole | 43 px on, clear of it. ENG-W6LEAF's thingsee: all 18 things seen whole, both settings, both ways up (7-7/things-seen.txt) |
+| Clip check; trap finder | clip: no new breach (its one stale entry was 7-10's and is gone from the tree). Traps: every place tried, nothing he does not get out of, both settings |
+| Does it say "Heavy Sleeper"? | seen on the map's card, the title and the start card, both ways up |
+
+| Checked | On | Result |
+|---|---|---|
+| Whole road by thumb in the real game | 22283f0c4 | Normal 325 s upright, 336 sideways, 5 hearts, no page error, all three lines read whole. Easy on a343a1533: 335 and 354 |
+| The end alone by thumb | 83c72b09d | both ways up, no fault |
+| Lock | 22283f0c4 | 3,200 builds, only 7-7's own 32 changed |
+| Draw check 7-57; types; generality; every room looked at in paint, both ways up | the head | PASS; clean |
+| Tests: 7-7, stones, arms, finds, Dot, petals, reach, levels | the head | 498 green; one red, 7-1's petals |
+| Scripted hand | 83c72b09d | 24 of 24, 191 to 211 s |
+
+**NOT RUN:** the full suite on t-direct-62, a real phone, the whole road by thumb since the two new petals (only its end); nobody has listened to it in this lane (ENG-W5T has).
+**Waits for Matt:** the carved statues in the soil; the name.
 
 ## The last round: its lines, and the shallows in paint (882f5717a)
 | What | Result |

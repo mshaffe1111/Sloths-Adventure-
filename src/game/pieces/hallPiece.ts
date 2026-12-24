@@ -34,7 +34,9 @@ const SHUT = [0, 0, 0, 0] as const;
 
 export class HallPiece implements StagePiece {
   readonly kind = 'hall';
-  readonly layers: readonly PieceLayer[] = ['world', 'front', 'screen'];
+  readonly layers: readonly PieceLayer[] = ['world', 'screen'];
+  /** (nobody says a word till GOOD.; a ride is run to and fro, and after wrong ones the right hand lifts a finger. "Try over here." stood over the door he had come in by) */
+  readonly helps = true;
   /** the halls as they are now: a floor that has shut is plain floor in them */
   rows: HallLaid[];
   readonly runs: HallRun[];
@@ -335,20 +337,13 @@ export class HallPiece implements StagePiece {
 
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
     const v = host.view;
-    if (layer === 'front') {
-      // (up the stair behind the wall: only there it goes dark, he in it)
-      if (this.way?.kind !== 'stair') return;
-      const r = this.rows[this.now], d = r.stair!;
-      ctx.fillStyle = `rgba(13,15,20,${this.dark().toFixed(3)})`;
-      ctx.fillRect(r.x + (d < 0 ? -140 : wide(r) - 70), r.y - 150, 210, (r.floors - 1) * HALL.floor + 150);
-      return;
-    }
     if (layer === 'screen') {
-      const a = this.way?.kind === 'door' ? this.dark() : 0;
+      // (through a door, and up the stair behind the wall: he goes into the dark and comes out of it)
+      const a = this.dark();
       if (a > 0) { ctx.fillStyle = `rgba(13,15,20,${a.toFixed(3)})`; ctx.fillRect(0, 0, v.w, v.h); }
       return;
     }
-    const x0 = v.x - 200, x1 = v.x + v.w / v.zoom + 200;
+    const x0 = v.x - 200, x1 = v.x + v.w + 200;
     if (this.inBrow) {
       this.brow!.draw(ctx, host);
       const q = this.brow!.petalAt();

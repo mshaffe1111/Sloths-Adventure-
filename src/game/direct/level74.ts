@@ -108,9 +108,13 @@ export function level74Layout(s: Setting, ride0 = false): DirectLayout {
   const hard = all.length - 1;
   const row: HeadRow = { house: { wall: H.wall, left: 4440, right: 7600, top: H.y - 719, lip: { x: M + H.gap, y: lip }, mouth: { x: H.x - H.closed + 2, y: H.y - 396 } }, shut: true, path, end: { x: M, y: foot }, roll: HEAD.roll, second: SECOND_74, homes: [M - H.home, M + H.home], hollow: path[0].x - 190 };
   const ride: Omit<Beat, 'name' | 'x0' | 'x1'> = { floors: floors.map((f) => ({ ...f, kit: true as const })), climbs: vines.map(({ from: _k, ...v }) => v), petals, heads: [row], says: SAYS_74.map(([on, text]) => ({ x: START_74, text, on, story: 'Pokey' as const })), flags: [{ x: landings[0].x + 200, floor: landings[0].y }, { x: all[hard - 1].x + (all[hard - 1].way || 1) * 130, floor: all[hard - 1].y }],
+    // (Easy's heart by the first landing's flag: laid here on the bare stone before the bed; by itself it came to lie in the bed)
+    ...(s === 'easy' ? { hearts: [{ x: landings[0].x + 130, floor: landings[0].y }] } : {}),
     // THE TWO BODIES, their palms and the green vine (ENG-STEPFOOT's, twoBodies.ts)
-    twoBodies: { x: M, floor: foot, sky: lip },
+    twoBodies: { x: M, floor: foot, sky: lip, /* (loose stones from the landing down to the edge: he goes down to them first) */ shut: last.y },
     // (and the great voice's word for this level, on the way out, past his last look back at the two of them: ENG-W6HERD's, litWord.ts)
+    // (its slab stands on two old columns: nothing of stone hangs in the air, oldHouse.ts)
+    houses: [{ x0: right - 304, x1: right - 236, y0: lip - 108, y1: lip - 108, legs: [right - 304, right - 236], foot: lip }],
     words: [{ word: 'THE', x: right - 270, y: lip - 150, near: 150 }] };
   MARKS_74[s] = { row, all, landings, vines, bottom: { x: M, y: foot, edge: lip }, door: right };
   // HIS SLIDE, whole: the hall at the very places of the old 7-4's (w7Slide.ts buildSlideStage), so its light and its falling picture need no new numbers; the piece that breaks is the row's own

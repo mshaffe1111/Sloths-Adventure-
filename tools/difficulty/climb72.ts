@@ -17,8 +17,10 @@ import { HABITS, HANDS, type Who } from './hand.ts';
 
 type Setting = 'normal' | 'easy';
 export interface Climb { done: boolean; seconds: number; /** by storey: hops tried, hops missed, stones that went from under him, hearts it cost (counted at the piece that takes them: on this stand nobody is hurt) */ hops: number[]; missed: number[]; dropped: number[]; hearts: number[]; /** the wrong stone taken */ lured: number[]; where: string[] }
+/** so many seconds more before every hop, or anything between two */
+type Think = number | readonly [number, number];
 /** one wall, from its floor to its top */
-export function climb(setting: Setting, who: Who, seed: number, row: 0 | 1, wide = false, cap = 400, wrong = 0, think: number | readonly [number, number] = 0): Climb {
+export function climb(setting: Setting, who: Who, seed: number, row: 0 | 1, wide = false, cap = 400, wrong = 0, think: Think = 0): Climb {
   const sim = chairToy(WALL_TOY_72, (s) => layout72(s), setting), W = row ? places72(setting).B : places72(setting).A, p = sim.p;
   look(sim, wide);
   p.x = W.x0 + 120; p.y = W.ys[0]; p.vx = p.vy = 0;
@@ -28,7 +30,7 @@ export function climb(setting: Setting, who: Who, seed: number, row: 0 | 1, wide
 /** the real camera, on a phone this way up: a stone sets off only once its next place is on his screen */
 const look = (sim: RealPlay, wide: boolean) => { const e = sim.e as unknown as Record<string, unknown>; delete e.updateCamera; e.viewCssW = wide ? 844 : 390; e.viewCssH = wide ? 390 : 844; };
 /** up this wall, from where he stands on its ground */
-export function climbOn(sim: RealPlay, setting: Setting, who: Who, seed: number, row: 0 | 1, cap = 400, wrong = 0, think: number | readonly [number, number] = 0): Climb {
+export function climbOn(sim: RealPlay, setting: Setting, who: Who, seed: number, row: 0 | 1, cap = 400, wrong = 0, think: Think = 0): Climb {
   const e = sim.e as unknown as { pieces: Array<{ kind: string }> };
   const piece = e.pieces.find((q) => q.kind === 'climbStones') as unknown as ClimbStonesPiece, P = places72(setting), W: WallAt = row ? P.B : P.A, S: readonly Storey[] = row ? SECOND_WALL : FIRST_WALL, H = HANDS[who], p = sim.p, price = e.pieces.find((q) => q.kind === 'missFall') as unknown as { log: unknown[] };
   let r = seed * 7919 + 13;
@@ -87,7 +89,15 @@ export function play72(setting: Setting, who: Who, seed: number): { done: boolea
   look(sim, false);
   const end = (at: string, done = false) => ({ done, at: `${at} (x ${Math.round(p.x)}, y ${Math.round(p.y)})` });
   const see = () => { for (let k = (HABITS.see + rnd() * H.late) / DT; k > 0; k--) sim.frame({}); };
-  const walk = (x: number, cap = 14) => { const d = Math.sign(x - p.x); for (let k = cap / DT; k > 0 && (x - p.x) * d > 0; k--) sim.frame(d > 0 ? { right: true } : { left: true }); return (x - p.x) * d <= 0; };
+  // (what stands in his way, a stone or a hollow's edge, he sees, and hops)
+  const walk = (x: number, cap = 14) => {
+    const d = Math.sign(x - p.x), side: Pad = d > 0 ? { right: true } : { left: true };
+    for (let k = cap / DT, was = NaN, still = 0; k > 0 && (x - p.x) * d > 0; k--) {
+      still = p.x === was && p.grounded ? still + 1 : 0; was = p.x;
+      if (still > 2) { see(); const t0 = sim.t; sim.frame({ ...side, press: true, jump: true }); while (!p.grounded) sim.frame({ ...side, jump: sim.t - t0 < HABITS.hold }); still = 0; } else sim.frame(side);
+    }
+    return (x - p.x) * d <= 0;
+  };
   /** one leap on to the floor from x0 to x1 at y: off his own floor's end `edge` (unset: from where he stands), the second jump at the top of the first if he is short */
   const leap = (x0: number, x1: number, y: number, edge?: number): boolean => {
     const mid = (x0 + x1) / 2, d = Math.sign(mid - p.x) || 1, side: Pad = d > 0 ? { right: true } : { left: true }, late = rnd() * H.late * HABITS.flick;

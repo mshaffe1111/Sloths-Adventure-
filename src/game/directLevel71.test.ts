@@ -3,7 +3,7 @@
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { BACK_71, build71, LOW_71, KEEP_71, LINE_71, LONG_71, LOOSE_71, STARTS_71, WALL_71, WIDE_71, Y71 } from './direct/level71.ts';
+import { BACK_71, build71, LOW_71, KEEP_71, LINE_71, LONG_71, LOOSE_71, PETALS_71, STARTS_71, WALL_71, WIDE_71, Y71 } from './direct/level71.ts';
 import { SEVEN } from './direct/openDoorHarness.ts';
 import { NINE } from './direct/crackHarness.ts';
 import { longRun, playRoad, road71, FACES } from '../../tools/difficulty/road71Hand.ts';
@@ -59,6 +59,10 @@ test('beat 6: from between its two gates, both shut, he gets back out over the f
     assert.deepEqual(q.over, [], `${s}, ${q.tries} tries`);
     assert.ok(q.tries - q.asked > 100);
   }
+});
+
+test('the last gate\'s stone runs up out of the world: no end of it in the sky over the way out (the lead, 12-24)', () => {
+  for (const s of BOTH) { const x = Y71.keep + KEEP_71.gate, over = road71(s).sim.platforms.find((q) => Math.abs(q.x + q.width / 2 - x) < 1 && Math.abs(q.y + q.height - (Y71.last - KEEP_71.tall)) < 1)!; assert.ok(over && over.y < 0, `${s}: its top is at y ${over?.y}`); }
 });
 
 test('nobody gets on to the quiet end but by the hard room: over the road and over Q\'s shelf it is higher than he jumps', () => {
@@ -130,6 +134,32 @@ test('from every fall he gets back: he stands still on each tile of 4b, of the w
     assert.ok(h.walk(r.home[0], 20, 8), `${at}: not home`);
     assert.ok(h.wait(3, () => v.crack.runs.every((q) => q.phase !== 'down' && q.phase !== 'fall')), `${at}: a tile is not whole again`);
     assert.equal(sim.p.hp, 5);
+  }
+});
+
+test('its petals: each stands where it is meant to, a hop, a leap or a fall away, never where he walks through it; and he can have every one', () => {
+  for (const s of BOTH) for (const [x, y] of PETALS_71) {
+    const { sim } = road71(s), floors = sim.platforms.filter((q) => x > q.x + 4 && x < q.x + q.width - 4 && q.y > y).sort((a, b) => a.y - b.y), under = floors[0], it = sim.collectibles.find((c) => c.type === 'flower' && Math.abs(c.x - x) < 1 && Math.abs(c.y - y) < 1)!;
+    assert.ok(it && under, `${s}: no petal, or no floor under it, at ${x}, ${y}`);
+    let had = false;
+    // (the one in the fall: off the top of the wall)
+    if (Math.abs(x - Y71.j - 140) < 1) { sim.stand(STARTS_71.J.x, STARTS_71.J.floor); for (let k = 0; k < 60 && !had; k++) { sim.frame({ right: true }); had = !!it.collected; } }
+    for (let from = -120; from <= 120 && !had; from += 20) for (const flicks of [[], [2], [2, 10], [2, 16]]) {
+      const at = sim.platforms.filter((q) => !q.broken && x + from > q.x + 10 && x + from < q.x + q.width - 10 && q.y > y).sort((a, b) => a.y - b.y)[0];
+      if (!at || had) continue;
+      sim.stand(x + from, at.y);
+      for (let k = 0; k < 50 && !had; k++) { sim.frame({ right: from < 0, left: from > 0, press: flicks.includes(k), jump: flicks.length > 0 }); had = !!it.collected; }
+    }
+    assert.ok(had, `${s}: the petal at ${x}, ${y} (${Math.round(under.y - y)} over the floor) is out of reach`);
+  }
+});
+
+test('Easy: who stands 5 s on the face of 5, 6 or J still gets through its gate (the lead, 12-24)', () => {
+  for (const [row, face, gate] of [[FACES.five, Y71.in + SEVEN.five.face, Y71.in + SEVEN.five.gate], [FACES.near, Y71.in + SEVEN.six.near, Y71.in + SEVEN.six.nearGate], [FACES.far, Y71.in + SEVEN.six.far, Y71.in + SEVEN.six.farGate], [FACES.long, Y71.j + LONG_71.face, Y71.j + LONG_71.gate]] as const) {
+    const v = road71('easy'), h = new Runner(v, 0, 1), { sim } = v, up = row === FACES.near || row === FACES.far ? SEVEN.up : 0;
+    sim.stand(face, Y71.ground - up);
+    h.wait(5);
+    assert.ok(h.run(gate + 70, 9), `the gate at x ${gate}: he stands at ${Math.round(sim.p.x)}, its face ${v.face.runs[row].phase}`);
   }
 });
 

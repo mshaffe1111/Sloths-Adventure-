@@ -64,13 +64,15 @@ export function drawSquare(g: G, q: DigGame, x: number, y: number): boolean {
   const b = boards.get(q); if (!b || b.epoch !== DIG_SHEET.epoch) return false;
   g.drawImage(b.cv, x * PX, y * PX, PX, PX, 0, 0, 1, 1); return true;
 }
-/** a square he dug as it goes back to rock before it falls: the earth's own picture comes over it (`u`), a crack runs down it ahead of that. Into the box X, Y, w, h; `flip`: the crack the other way round */
-export function drawGoing(g: G, x: number, y: number, X: number, Y: number, w: number, h: number, u: number, flip: boolean): boolean {
+/** a square he dug as it goes back to rock before it falls: the earth's own picture comes over it (`u`), ahead of that the web of cracks runs through it and on into the next. Into the box X, Y, w, h */
+export function drawGoing(g: G, x: number, y: number, X: number, Y: number, w: number, h: number, u: number): boolean {
   if (!DIG_SHEET.load()) return false;
-  const e = DIG_SHEET.part('ground')!, r = DIG_SHEET.part('rift')!, was = g.globalAlpha, k = e.c.width / 9, v = Math.min(1, u * 1.6);
-  g.globalAlpha = was * u * 0.6; g.drawImage(e.c, (x % 9) * k, (y % 9) * k, k, k, X, Y, w + 0.5, h + 0.5); g.globalAlpha = was;
-  if (v > 0) { if (flip) { g.save(); g.translate(X * 2 + w, 0); g.scale(-1, 1); } g.drawImage(r.c, 0, 0, r.c.width, Math.max(1, r.c.height * v), X, Y, w, h * v); if (flip) g.restore(); }
-  return true;
+  // (whole px: two squares never lie one over the other, nor is a line of light between them)
+  const e = DIG_SHEET.part('ground')!, r = DIG_SHEET.part('cracks')!, was = g.globalAlpha, k = e.c.width / 9, c = r.c.width / 3, X0 = Math.round(X), Y0 = Math.round(Y), W = Math.round(X + w) - X0, H = Math.round(Y + h) - Y0;
+  g.globalAlpha = was * u * 0.55; g.drawImage(e.c, (x % 9) * k, (y % 9) * k, k, k, X0, Y0, W, H);
+  // (one web of cracks over all of them: it comes in one square after another, here and there)
+  g.globalAlpha = was * Math.max(0, Math.min(1, u * 2.6 - (((x * 5 + y * 3) % 8) / 8) * 1.4)); g.drawImage(r.c, (x % 3) * c, (y % 3) * c, c, c, X0, Y0, W, H);
+  g.globalAlpha = was; return true;
 }
 /** its frame on the wall (`r` the picture's place there, px of the world) and the light in it; of the six rows, or false: a square one is the crossings' (crossPaint.ts) */
 export function drawDigFrame(g: G, r: { x: number; y: number; w: number; h: number }, lit: number): boolean {

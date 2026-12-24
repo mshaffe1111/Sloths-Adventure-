@@ -3,6 +3,7 @@
  * his order from the moment a carving is done, for as long as the stage lasts: a flag, a lost life and a pause leave it as it is. A wall whose carving he walked past stays shut, and near it
  * the carving glows. Drawn by chairArt.ts. It never hurts him, and names no stage.
  */
+import { isCourt } from '../courtKind.ts'; // (ENG-W6MUD)
 import { drawCarvedStone, isCarved, loadCarve } from '../carvedStone.ts'; // [ENG-W6MUD]
 import { sound } from '../audio.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
@@ -66,7 +67,7 @@ export class ChairWallPiece implements StagePiece {
   private readonly court: readonly Platform[];
 
   constructor(private readonly stage: GeneratedStage, easy: boolean) {
-    this.court = stage.platforms.filter((q) => q.stone && q.stone !== 'court');
+    this.court = stage.platforms.filter((q) => q.stone && !isCourt(q));
     if (this.court.length) loadCourt();
     if (this.court.some((q) => isCarved(q.stone))) loadCarve(); // [ENG-W6MUD]
     const by = (id: number) => stage.platforms.find((q) => q.id === id) as Platform;
