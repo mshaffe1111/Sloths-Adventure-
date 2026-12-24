@@ -212,7 +212,7 @@ export class DugHallPiece implements StagePiece {
       // (it opens: out here the first shaft still goes, from its foot up, the last of it before his eyes)
       if (this.mode === 'fall') this.lookDown(host);
       if (this.t < this.long) return;
-      this.mode = 'open'; this.look = null; this.brink = true; this.lipped = 0;
+      this.mode = 'open'; this.look?.free?.(); this.look = null; this.brink = true; this.lipped = 0;
     }
     this.lookDown(host);
     // (his thumb came down while it fell, and is down still: that takes him to the edge of his own shaft and no further. Let go of once, or off his feet by a press, it is his again)
@@ -504,7 +504,8 @@ export class DugHallPiece implements StagePiece {
       ctx.beginPath(); ctx.rect(0, 0, w, hh); ctx.moveTo(him.x + r, him.y); ctx.arc(him.x, him.y, r, 0, Math.PI * 2); ctx.clip('evenodd');
     }
     ctx.globalAlpha = was * (this.handed ? 1 : Math.min(1, t / 0.25));
-    ctx.fillStyle = look.round; ctx.fillRect(0, 0, w, hh);
+    // (the stage lies dimmed round it as it did round the picture; a phone turned meanwhile: dark)
+    if (!look.world?.(ctx, w, hh)) { ctx.fillStyle = look.round; ctx.fillRect(0, 0, w, hh); }
     // (each shaft that goes jolts it)
     const j = this.jolt < 0 ? 0 : Math.max(0, 1 - (t - this.jolt) / 0.22) * Math.min(4, a * 0.09);
     ctx.translate(Math.sin(t * 90) * j, Math.cos(t * 71) * j);
