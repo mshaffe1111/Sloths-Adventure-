@@ -127,7 +127,7 @@ export function level76Layout(s: Setting): DirectLayout {
   const P = PALM_ROW, d = PALM[s], F = y + P.sill, height = foot + 40, a = x + P.bank - 200, b = a + d.finger, w = d.tiles * d.tile, end = b + w, base = height + d.deep, up = F - P.up;
   marks.palm = { a, b, end, F };
   beat('8 the last floor', end + P.out + P.beyond, {
-    floors: [rock(x, a, y), { ...rock(b - P.wall, b, up - 260, P.up + 260 - P.head), stone: 'court' }, rock(end, end + P.out + P.beyond, up), rock(a, end, base, 100)],
+    floors: [rock(x, a, y), { ...rock(b - P.wall, b, up - 260, P.up + 260 - P.head), stone: 'court', roof: true /* (from the finger he jumped up into its foot) */ }, rock(end, end + P.out + P.beyond, up), rock(a, end, base, 100)],
     flags: [{ x: a - 200, floor: y }], whole: palmRoom(a, end, F),
     // (the hanging wall's own column, behind the finger, down into the pit)
     houses: [{ x0: b - 11, x1: b - 11, y0: F - P.head, y1: F - P.head, legs: [b - 11], foot: F + 1100, deep: true }, /* (and the word's slab stands on two) */ { x0: end + P.out / 2 - 34, x1: end + P.out / 2 + 34, y0: up - 124, y1: up - 124, legs: [end + P.out / 2 - 34, end + P.out / 2 + 34], foot: up }],
