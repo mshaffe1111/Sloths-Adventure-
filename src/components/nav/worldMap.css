@@ -107,7 +107,7 @@
 @media (orientation: landscape) and (max-height: 520px) and (max-width: 759px) {
   .wm-card { position: relative; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: repeat(4, auto); align-content: start; grid-template-areas: "kick kick" "name name" "desc play" "meta play"; min-height: 125px; border-width: 15px; border-image-width: 15px; }
   .wm-card .map-card-crest { display: none; }
-  .wm-card-k { height: 16px; font-size: 11.5px; line-height: 16px; letter-spacing: .03em; gap: 4px; padding-right: 58px; }
+  .wm-card-k { height: 16px; font-size: 12px; line-height: 16px; letter-spacing: .03em; gap: 4px; padding-right: 58px; }
   .wm-card-k .ic { width: 16px; height: 16px; }
   .wm-card-name { font-size: 18px; line-height: 24px; margin: -2px 0; }
   .wm-card-desc { min-height: 0; font-size: 12.5px; line-height: 14px; margin: 1px 0 0; align-self: start; }
