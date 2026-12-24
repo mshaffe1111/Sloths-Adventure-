@@ -1,0 +1,59 @@
+--- a/src/game/stoneArmsArt.ts
++++ b/src/game/stoneArmsArt.ts
+@@ -3,7 +3,7 @@
+  * one thing moves: the open hand, which turns up at the wrist and folds over the little stone, evenly. (And if he comes with nobody: it points back up the way, and there are eyes in that shadow.) Flat fills, nothing made a frame. Its paint comes later: the body, the
+  * right hand, the left one open, half way, closed.
+  */
+-import { stoneArm, stoneCreeper, stoneFist, stoneGiant, stoneHollow, stonePalm, stonePoints } from './heavyStone.ts';
++import { stoneArm, stoneCreeper, stoneFist, stoneGiant, stoneHollow, stoneLies, stonePalm, stonePoints } from './heavyStone.ts';
+ import { ARMS, type ArmsRow, type ArmsRun } from './stoneArms.ts';
+ 
+ const INK = '#55555d', STONE = '#8f8f97', DEEP = '#7b7b84', SHADE = '#5f5f68', HAND = '#a3a3ab';
+@@ -20,7 +20,8 @@
+   // (where its eyes are: up the way he came down, or at him)
+   const g = gaze(o), up = -g > 0 ? -g : 0, d = Math.max(-1, Math.min(1, (him.x - x) / 120)), dx = g < 0 ? g * 6 : d * 6 * g, dy = g < 0 ? -2 * up : 4 * g, hand = pointing(o).wrist;
+   const arm = [[x - 30, f - 232], [x - 66 - 10 * o.point, f - 96 - 34 * o.point], [x + (o.point ? hand[0] + 6 : -52), f + (o.point ? hand[1] : -30)]] as const;
+-  if (stoneGiant(ctx, x, f, o.point, [dx, dy])) stoneArm(ctx, ...arm);
++  // (carved, his wrist comes down on to the hand that lies there)
++  if (stoneGiant(ctx, x, f, o.point, [dx, dy])) stoneArm(ctx, arm[0], arm[1], o.point ? arm[2] : [x - 47, f - 13]);
+   else {
+   ctx.lineWidth = 3; ctx.strokeStyle = INK;
+   ctx.fillStyle = DEEP; round(ctx, x - 60, f - 300, 270, 302, 64); ctx.fill(); ctx.stroke();
+@@ -90,6 +91,8 @@
+ export function drawLeftHand(ctx: CanvasRenderingContext2D, a: ArmsRow, u: number) {
+   // (flat on the floor it is seen from its edge; it turns its broad side as it comes up)
+   const { wrist, knuckle, tip } = leftHand(u), x = a.x, f = a.floor, thick = 14 + 13 * Math.min(1, u * 2.5);
++  // (open on the floor it is a hand lying there; as it begins to turn, its broad side)
++  if (u < 0.05 && stoneLies(ctx, x, f)) return;
+   if (stonePalm(ctx, [x + wrist[0], f + wrist[1]], [x + knuckle[0], f + knuckle[1]], [x + tip[0], f + tip[1]], thick)) return;
+   ctx.lineCap = ctx.lineJoin = 'round';
+   for (const [w, c] of [[thick, INK], [thick - 5, HAND]] as const) { ctx.strokeStyle = c; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(x + wrist[0], f + wrist[1]); ctx.lineTo(x + knuckle[0], f + knuckle[1]); ctx.lineTo(x + tip[0], f + tip[1]); ctx.stroke(); }
+--- a/src/game/sleeperStone.ts
++++ b/src/game/sleeperStone.ts
+@@ -64,6 +64,6 @@
+ export function stoneStander(g: G, x: number, y: number, foot: number): boolean {
+   if (!loadSleepers()) return false;
+   g.save(); g.beginPath(); g.rect(x - 44, y - 12, 88, foot - y + 12); g.clip();
+-  for (let q = y + 128; q < foot; q += 120) put(g, 'standerBody', x, q);
++  for (let q = y + 128; q < foot; q += 240) put(g, 'standerBody', x, q);
+   put(g, 'stander', x, y); g.restore(); return true;
+ }
+--- a/src/game/heavyStone.ts
++++ b/src/game/heavyStone.ts
+@@ -48,11 +48,13 @@
+ export function stoneArm(g: G, shoulder: P, elbow: P, wrist: P): boolean { if (!loadHeavy()) return false; hang(g, 'upper', shoulder, elbow, 139); hang(g, 'fore', elbow, wrist, 67); return true; }
+ /** the hand that closes: wrist, knuckles, tips; `thick` px (27 as it is carved) */
+ export function stonePalm(g: G, wrist: P, knuckle: P, tip: P, thick: number): boolean { if (!loadHeavy()) return false; const k = thick / 27; reach(g, 'fingers', knuckle, tip, 47, k); reach(g, 'palm', wrist, knuckle, 46, k); return true; }
+-/** the same hand, one finger out; `u`: how far it has come (0..1) */
++/** the same hand open on the floor, its palm up: 14 px over it, where Pokey walks; (x, floor) the hollow's middle */
++export function stoneLies(g: G, x: number, floor: number): boolean { if (!loadHeavy()) return false; put(g, 'lies', x, floor); return true; }
++/** the same hand, one finger out, toward the left; `u`: how far it has come (0..1) */
+ export function stonePoints(g: G, wrist: P, knuckle: P, tip: P, u: number): boolean {
+   if (!loadHeavy()) return false;
+-  reach(g, 'index', [knuckle[0], knuckle[1] - 4 * u], tip, 50); if (u > 0.05) reach(g, 'stub', [knuckle[0] - 4, knuckle[1] + 8 * u], [knuckle[0] - 20, knuckle[1] + 12 * u], 18, u);
+-  reach(g, 'palm', wrist, knuckle, 46, (14 + 14 * u) / 27); return true;
++  const left = (n: string, a: P, b: P) => { g.save(); g.translate(a[0], a[1]); g.rotate(Math.atan2(b[1] - a[1], b[0] - a[0]) - Math.PI); g.scale(1, 0.55 + 0.45 * u); put(g, n, 0, 0); g.restore(); };
++  left('index', knuckle, tip); left('points', wrist, knuckle); return true;
+ }
+ /** the hand a stone stops against: its upper left */
+ export function stoneFist(g: G, x: number, y: number): boolean { if (!loadHeavy()) return false; put(g, 'fist', x, y); return true; }

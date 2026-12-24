@@ -2,6 +2,8 @@
 
 Pictures: `sideways.jpg`, `upright.jpg` (twelve places each), `8b4point-up.jpg` (the one who sits), `way-up.jpg`, `1start-side.jpg`. The carved statues of the soil are switched off in them.
 
+**Newest:** DIRECT-62 has joined 7-7's paint and mended a hole in it: a ground square in the middle of a long slope was taken for empty (`groundIn` in protoArt.ts, with a test). Take the slopes from t-direct-62 d533cbc5c, not from `heavy.patch`. On that head the lead's five are `five.patch` and the pictures.
+
 ## 1. `climb.patch`: for ALL of World 7, by itself
 
 `climbStone.ts` into `src/game/`, `climb.webp/.json` into `src/assets/w7/`, catalog row `w7#climb`. It stands on REL-52's w7base-3rc9 and needs nothing else.
