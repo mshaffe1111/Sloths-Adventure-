@@ -82,15 +82,26 @@ const SAFE_STRETCH: ReadonlyArray<{ id: string; x0: number; x1: number }> = [{ i
  * starting from the SPAWN's x, each |dx|. Each under 2300 px, the last within 2000 of the exit. Every other stage exactly as before
  */
 /** the most a lost life may cost him round the slide (s) */
-const SLIDE_LOST = 35;
+const SLIDE_LOST = 30;
 function flagGaps(s: GeneratedStage, safe: ReadonlyArray<{ x0: number; x1: number }> = []): string[] {
   const cps = s.checkpoints ?? [];
   // (a flag's met order, where the stage lays one: read loosely, so this reads a stage built before or after the field landed)
   const ord = (c: unknown): number | undefined => (c as { order?: number }).order;
   const out: string[] = [];
+  // (Matt's slide, w7Slide.ts: seen from behind, a minute long, with flags of its own down the chute. Its stretch is no walk: what a lost life costs there is counted in seconds, from the
+  //  last flag to the first of its own, between them, and from the last of them to the flag he comes out at. "About 30 s of what he has done": the lead, 12-24)
+  const slide = (s as { proto?: { slide?: { breaks: { x0: number }; chamberFlag: { x: number }; normal: SlideCourse; easy: SlideCourse } } }).proto?.slide;
+  if (slide) {
+    const before = Math.max(0, ...cps.filter((c) => c.x < slide.breaks.x0).map((c) => c.x), s.spawnX);
+    for (const c of [slide.normal, slide.easy]) {
+      const at = [-(slide.breaks.x0 - before) / PHYS.maxRun, ...c.flags.map((z) => z / c.speed), c.length / c.speed];
+      at.slice(1).forEach((t, i) => { if (t - at[i] > SLIDE_LOST) out.push(`the slide: ${(t - at[i]).toFixed(1)} s from one flag to the next, up to ${t.toFixed(1)} s down it`); });
+    }
+  }
   if (cps.some((c) => ord(c) !== undefined)) {
     let prev = s.spawnX;
     for (const c of [...cps].sort((a, b) => (ord(a) ?? 0) - (ord(b) ?? 0))) {
+      if (slide && c.x === slide.chamberFlag.x) { prev = c.x; continue; }
       if (Math.abs(c.x - prev) >= 2300) out.push(`met-order flag gap ${Math.round(prev)}->${Math.round(c.x)} ${Math.round(Math.abs(c.x - prev))}`);
       prev = c.x;
     }
@@ -101,17 +112,7 @@ function flagGaps(s: GeneratedStage, safe: ReadonlyArray<{ x0: number; x1: numbe
   //  proves it by a minute of wild thumbs in each. So between two flags its own width does not count, that of one hall and no more; all the ground on both sides of it does)
   const halls = ((s as unknown as { dug?: DugHall[] }).dug ?? []).filter((h) => h.falls), dug = (a: number, b: number) => { const h = halls.find((q) => q.x0 >= a && leftOf(q, dugCols(q)) <= b); return h ? leftOf(h, dugCols(h)) - h.x0 : 0; };
   let prev = 0;
-  // (Matt's slide, w7Slide.ts: seen from behind, a minute long, with flags of its own down the chute. Its stretch is no walk: what a lost life costs there is counted in seconds, from the
-  //  last flag to the first of its own, between them, and from the last of them to the flag he comes out at. "About 30 s of what he has done": the lead, 12-24)
-  const slide = (s as { proto?: { slide?: { breaks: { x0: number }; chamberFlag: { x: number }; normal: SlideCourse; easy: SlideCourse } } }).proto?.slide;
-  if (slide) {
-    const before = Math.max(0, ...cps.filter((c) => c.x < slide.breaks.x0).map((c) => c.x), s.spawnX);
-    for (const c of [slide.normal, slide.easy]) {
-      const at = [-(slide.breaks.x0 - before) / PHYS.maxRun, ...c.flags.map((z) => z / c.speed), c.length / c.speed];
-      at.slice(1).forEach((t, i) => { if (t - at[i] > SLIDE_LOST) out.push(`the slide: ${(t - at[i]).toFixed(1)} s from one flag to the next, up to ${t.toFixed(1)} s down it`); });
-    }
-    prev = slide.chamberFlag.x;
-  }
+  if (slide) prev = slide.chamberFlag.x;
   for (const c of cps) { if (slide && c.x <= slide.chamberFlag.x) continue; if (c.x - prev - dug(prev, c.x) >= 2300 && !safe.some((q) => q.x0 === prev && q.x1 === c.x)) out.push(`flag gap ${c.x - prev}`); prev = c.x; }
   if (s.exitTotemX - prev >= 2000) out.push('last flag too far from goal');
   return out;
@@ -127,7 +128,7 @@ test('flagGaps: a loop is walked in its met order from the spawn (a 2400 gap in 
   assert.deepEqual(flagGaps(st([{ x: 2000 }, { x: 4000 }], 100, 5500)), []);
   assert.deepEqual(flagGaps(st([{ x: 2400 }], 100, 3000)), ['flag gap 2400']);
   // (the slide: its own flags count, in seconds; planted: without them the way from the start to the end of the chute is red)
-  const course = (flags: number[]) => ({ speed: 8.5, length: 518, flags }), slid = (flags: number[]) => ({ ...st([{ x: 5278 }], 220, 6000), proto: { slide: { breaks: { x0: 3300 }, chamberFlag: { x: 5278 }, normal: course(flags), easy: course(flags) } } }) as unknown as GeneratedStage;
+  const course = (flags: number[]) => ({ speed: 8.5, length: 518, flags }), slid = (flags: number[]) => ({ ...st([{ x: 2200 }, { x: 5278 }], 220, 6000), proto: { slide: { breaks: { x0: 3300 }, chamberFlag: { x: 5278 }, normal: course(flags), easy: course(flags) } } }) as unknown as GeneratedStage;
   assert.deepEqual(flagGaps(slid([172, 225, 275, 307])), []);
   assert.equal(flagGaps(slid([])).length, 2);
   // (a hall he digs between two flags: its own width is spared, once; two of them in one gap, or too much road beside it, are RED)
