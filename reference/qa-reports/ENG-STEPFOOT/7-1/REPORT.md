@@ -98,3 +98,10 @@ Code: 719fd1186942689e95c954341226ba79ff05aaaa, on t-eng-w7face's 564b2982f.
 - CHECKED: tsc, generality, 430 tests (these pieces, World 7's others, every hand-made level's own). Lock 102 of 102 stages, nothing moved: run on b8d14a84a, before the last changes to the toy and the tile's view, none of which lay anything in a level.
 - CHECKED on the built page, with keys, in real time, upright: the hard room to the way out in 18 s, and the play written down.
 - NOT RUN: drawcheck, the whole suite, a real phone, touch from end to end.
+
+## The loose road: a wave of tiles (39b85b87b5d512e896ed9d081ec22df82b8410da, on t-direct-64's 0e7b57059; 7:47 PM)
+Picture: `loose-road.jpg`. Dev build: `window.__play('7-98')`. Row: `wave: { of: <x0 of the first tile>, after: { normal, easy } }` on every tile but the first, seconds after the first one lets go.
+His foot on the first sets it off after the usual 1.1 s; each next one goes in its turn, trodden on or not, or 1.1 s after his own foot, whichever is first. Each shivers 0.6 s before. All whole again at `home` and at a put-back, and the wave waits for his foot again.
+**The sound** follows how far off the tile is: 14 dB softer from 260 px on, full from 80, and from the side it is on. On a straight run each is louder than the one before (Normal at 320 px/s, Easy at 300).
+**How hard it is:** at 320 px/s a hand may let go of the glass once for 0.23 s on the whole road (Easy, 300 px/s: 0.43 s), wherever it does. The lay refuses a wave that leaves a straight run less than 0.2 s.
+**Checked:** 4 new tests, 8 planted faults red. With the wave put into 7-1's own ten tiles (not committed): its level tests and the tiles', 30 green. On b1decaf7a, the same change on my own base: 286 tests green, lock moved 0, draw limits 4 of 4. **Not checked:** heard by nobody, on no phone; no person has played it.
