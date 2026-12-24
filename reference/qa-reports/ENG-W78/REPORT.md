@@ -1,6 +1,6 @@
 # 7-8's tower: what its level needs (ENG-W78, on ENG-W6MUD's tower), Wed 12-23
 
-Newest: 7b49d351d5dca0b196cc4958dfcf1a7e1be81b4d, `w78.bundle` (branch local-w7ways, on World 7's base 8c634cfbe). Toy 7-43 (`?fixture=foot`). Pictures: `foot-upright.webp`, `foot-sideways.webp`.
+Newest: 5e27c8f213ead405cbcfa6746018dda2352cd2d2, `w78.bundle` (branch local-w7ways, on World 7's base 8c634cfbe). Toy 7-43 (`?fixture=foot`). Pictures: `foot-upright.webp`, `foot-sideways.webp`.
 
 **Worst first.** No person has played it. Who stands at the foot and watches instead of climbing has a still thumb for up to 6.0 s sideways on Easy; who climbs, 4.3 s at most (a child on Easy, waiting for his friend to wake). The rows of 7-5 and 7-8 must each say one word for the thanks to count (below).
 
@@ -29,6 +29,8 @@ Tried and left: the second tile 0.15 s longer. A child paid 2.2, but the ordinar
 `keeps: true` on the sentry in 7-5, `asleep: 'unthanked'` on the tower's row in 7-8. Whoever stayed beside him till the moss was up finds him awake at his door, on his feet, looking for Pokey, and he goes in with no knock. Everybody else finds him there asleep. It counts at once and nothing takes it back. Kept as `sloth_w7_thanked` (`friendThanked.ts`): in the save file, gone with a new game.
 ## 5. The top: `ends: { stand, near, door: { x, edge } }` and `endsSelf: true` on the level
 Picture: `top-upright.webp`. Side by side he looks down over the edge once (1.1 s, his thumbs held), turns, and his friend looks at him; as the breath is over the moss goes up and his thumbs are his again; half a second later the door goes in, and the level is over as he walks into it. From the first look to the end 3.2 to 4.0 s. Nobody says a word. Moment: `ways:<id>:door`. The door is a gray slab: it wants paint.
+## 7. "You first" (DIRECT-56's asks, 10:13 PM)
+Picture: `you-first.webp`. Knocked for from a floor he is not on yet, his friend looks up to where he is wanted and waves, and the face that would send him there stirs, till Pokey treads on it; held upright that face comes into the picture. Moment for a line: `ways:<id>:first:<face>`. As soon as Pokey knocks he looks to where it came from, down or up. Knocked awake at the WALL at the foot he skips most of his look and hurries in, that once: whoever climbs at once has under 3.9 s to stand up there, on Easy too, by the rule.
 ## Found on the way
 The tower broke the draw check: nine gradients a frame, two allowed. Its glows are painted once now: one.
 
