@@ -1,6 +1,6 @@
 /**
  * 8-6's FLYING PLAYED BY TOUCH on the real page (ENG-SWIM): one real finger (the browser's own touch events), moved by the people of swoopPeople.ts.
- *   node tools/inspect/swoopPlay.mjs <out dir> [--fixture swoop|swoop-six|swoop-land|swoop-on] [--hand 0.3|0.5] [--seed n] [--follow] [--every n] [--from s] [--max s] [--live] [--page <url>] [--way whole]
+ *   node tools/inspect/swoopPlay.mjs <out dir> [--fixture swoop|swoop-six|swoop-land|swoop-on] [--hand 0.3|0.5] [--seed n] [--follow] [--beat <folded s>,<held s>] [--every n] [--from s] [--max s] [--live] [--page <url>] [--way whole]
  *   ONLY=upright|sideways DPR=1|2 PORT=n
  * One engine step at a time, a still every n steps (from --from s on); --live: in real time, the engine on its own clock, a still at the start and the end. --page: the toy's built page
  * (tools/testlink/build.py --toy w86, served) in place of the dev server's.
@@ -27,7 +27,7 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].filter((o) => 
   await page.waitForFunction(() => window.__fly()?.pieces?.some((q) => q.kind === 'swoop'), null, { timeout: 60000 });
   await page.waitForTimeout(2500);
   if (live) await page.screenshot({ path: path.join(out, `${id}-open.png`) }); else await page.evaluate(() => { window.__fly().isPaused = true; });
-  await page.evaluate(([late, seed, follow]) => { const P = window.SWOOP_PEOPLE, who = Object.values(P.PEOPLE).find((p) => p.late === late); window.__hand = P.person(who, seed, follow); }, [Number(hand), seed, has('follow')]);
+  await page.evaluate(([late, seed, follow, beat]) => { const P = window.SWOOP_PEOPLE; if (beat) { window.__hand = P.clock(...beat.split(',').map(Number)); return; } const who = Object.values(P.PEOPLE).find((p) => p.late === late); window.__hand = P.person(who, seed, follow); }, [Number(hand), seed, has('follow'), arg('beat', '')]);
   let down = false, n = 0;
   const touch = async (on) => { if (on === down) return; down = on; await cdp.send('Input.dispatchTouchEvent', { type: on ? 'touchStart' : 'touchEnd', touchPoints: on ? [{ x: width * 0.78, y: height * 0.82, id: 1 }] : [] }); };
   const t0 = Date.now();

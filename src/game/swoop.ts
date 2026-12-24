@@ -46,9 +46,14 @@ export const SWOOP = {
   bump: 430,
   /** set down, he comes the last of it this fast (px/s) */
   down: 150,
+  /** OPENED TOO EARLY HE IS NOT THROWN BACK (the lead's ruling, 12-24): he drifts into the hill's near side and slides up over it at this pace along the leaves (px/s), and stands on it this far in
+   *  from its edge (px), his speed gone. Only after a real dive, at least this deep (px, a third of a second): who holds on, or only taps, is thrown back (with taps of 0.2 s let through, one steady beat crossed the whole level) */
+  climb: 150,
+  inside: 18,
+  dared: 115,
 } as const;
 
-export type SwoopMode = 'perch' | 'rise' | 'glide' | 'dive' | 'turn' | 'settle' | 'down';
+export type SwoopMode = 'perch' | 'rise' | 'glide' | 'dive' | 'turn' | 'settle' | 'climb' | 'down';
 export interface Flight {
   x: number;
   y: number;
@@ -60,6 +65,8 @@ export interface Flight {
   /** the height the leaf folded at, and how fast he went as it opened again */
   foldY: number;
   took: number;
+  /** how deep his last dive since a crown was (px) */
+  dove: number;
   /** what the turn has left to take from his speed */
   left: number;
   /** a thumb that was down as he came to rest must lift before it means anything */
@@ -68,9 +75,9 @@ export interface Flight {
 /** the treetops: the height of the leaves at x, and how steep they are there */
 export interface Treetops { at(x: number): number; slope(x: number): number; /** is this a crown, level, where he may stand */ crown(x: number): boolean }
 /** what happened this step */
-export type SwoopEvent = { what: 'fold' | 'open' | 'catch' | 'top' | 'leap' | 'soft' | 'thump' | 'flank'; v: number };
+export type SwoopEvent = { what: 'fold' | 'open' | 'catch' | 'top' | 'leap' | 'soft' | 'thump' | 'flank' | 'climb'; v: number };
 
-export const newFlight = (x: number, y: number): Flight => ({ x, y, vx: 0, vy: 0, mode: 'perch', t: 0, foldY: y, took: 0, left: 1, stale: false });
+export const newFlight = (x: number, y: number): Flight => ({ x, y, vx: 0, vy: 0, mode: 'perch', t: 0, foldY: y, took: 0, dove: 0, left: 1, stale: false });
 
 /** the share of his speed a drop at v gives back */
 export const keepOf = (v: number): number => {
@@ -80,7 +87,7 @@ export const keepOf = (v: number): number => {
 /** how high a drop at v takes him over the point where he is let out of the turn (px): it only grows with v */
 export const riseOf = (v: number): number => { const u = v * keepOf(v) * Math.sin((SWOOP.up * Math.PI) / 180); return (u * u) / (2 * SWOOP.rise); };
 
-export function swoopStep(f: Flight, held: boolean, T: Treetops, dt: number, out: SwoopEvent[], /** his leap from this perch (px/s) */ leap: number = SWOOP.leap): void {
+export function swoopStep(f: Flight, held: boolean, T: Treetops, dt: number, out: SwoopEvent[], /** his leap from this perch (px/s) */ leap: number = SWOOP.leap, /** how much sooner than need be he may open for a soft landing (1: as the rules say; more after he missed the same crown a few times) */ kind = 1): void {
   const S = SWOOP, was = f.mode;
   if (!held) f.stale = false;
   const hold = held && !f.stale;
@@ -92,10 +99,13 @@ export function swoopStep(f: Flight, held: boolean, T: Treetops, dt: number, out
     out.push({ what: 'leap', v: leap });
   }
   // ── the thumb
-  if (!hold && f.mode !== 'dive') { f.mode = 'dive'; f.foldY = f.y; out.push({ what: 'fold', v: f.vy }); }
+  if (f.mode === 'climb') { climbOn(f, held, T, dt, out); return; }
+  // (being set down he is as good as landed: a thumb lifted now changes nothing)
+  if (!hold && f.mode !== 'dive' && f.mode !== 'settle') { f.mode = 'dive'; f.foldY = f.y; out.push({ what: 'fold', v: f.vy }); }
   else if (hold && f.mode === 'dive') {
     const v = Math.hypot(f.vx, f.vy);
-    if (f.vy >= S.from && T.crown(f.x) && T.at(f.x) - f.y < S.feather[0] + S.feather[1] * f.vy) { f.mode = 'settle'; f.took = v; out.push({ what: 'catch', v }); }
+    f.dove = Math.max(f.dove, f.y - f.foldY);
+    if (f.vy >= S.from && T.crown(f.x) && T.at(f.x) - f.y < (S.feather[0] + S.feather[1] * f.vy) * kind) { f.mode = 'settle'; f.took = v; out.push({ what: 'catch', v }); }
     else if (f.vy >= S.from) { f.mode = 'turn'; f.took = v; f.left = keepOf(v); out.push({ what: 'open', v }); }
     else { f.mode = f.vy < 0 ? 'rise' : 'glide'; out.push({ what: 'catch', v: f.vy }); }
   }
@@ -125,10 +135,13 @@ export function swoopStep(f: Flight, held: boolean, T: Treetops, dt: number, out
   }
   f.x += f.vx * dt;
   f.y += f.vy * dt;
+  if (f.mode !== 'dive' && T.crown(f.x)) f.dove = 0;
+  const climbs = (v: number) => { f.mode = 'climb'; f.t = 0; f.vx = f.vy = 0; f.y = Math.min(f.y, T.at(f.x) + S.brush); out.push({ what: 'climb', v }); };
   // ── the leaves
   const top = T.at(f.x), deep = f.y - top, steep = T.slope(f.x);
   const into = f.vy - steep * f.vx; // (how fast he goes into them)
   if (deep >= 0 && f.mode !== 'dive' && into >= 0 && f.vy >= 0 && f.vy <= (f.mode === 'settle' ? S.bump : S.soft) && f.mode !== 'turn' && Math.abs(steep) <= S.level) {
+    if (!T.crown(f.x) && steep <= 0 && f.dove >= S.dared) { climbs(into); return; }
     Object.assign(f, { y: top, vx: 0, vy: 0, mode: 'perch', stale: held });
     out.push({ what: 'soft', v: into });
   } else if (deep >= 0 && f.vy > (f.mode === 'settle' ? S.bump : S.soft) && T.crown(f.x)) {
@@ -139,6 +152,7 @@ export function swoopStep(f: Flight, held: boolean, T: Treetops, dt: number, out
       const n = Math.hypot(1, steep), v = Math.max(0, (f.vx + steep * f.vy) / n);
       f.y = top + S.brush; f.vx = v / n; f.vy = (v * steep) / n;
     } else if (f.mode === 'dive') { out.push({ what: 'thump', v: f.vy }); Object.assign(f, { y: top + S.brush, vx: 0, vy: 0, mode: 'down', stale: held }); }
+    else if (f.dove >= S.dared && (f.mode === 'glide' || (f.mode === 'rise' && Math.hypot(f.vx, f.vy) < 160))) { climbs(into); return; }
     else if (f.mode === 'glide') { out.push({ what: 'flank', v: into }); Object.assign(f, { y: top + S.brush, vx: 0, vy: 0, mode: 'down', stale: held }); }
     else {
       // (the leaf open and pulling: the leaves carry him along, at a price)
@@ -150,6 +164,16 @@ export function swoopStep(f: Flight, held: boolean, T: Treetops, dt: number, out
     }
   }
   if (f.mode !== was) f.t = 0;
+}
+
+/** up the near side of the hill, slowly, his feet dragging through the leaves, to a stand just inside its crown */
+function climbOn(f: Flight, held: boolean, T: Treetops, dt: number, out: SwoopEvent[]): void {
+  const S = SWOOP, s = T.slope(f.x), v = S.climb * Math.min(1, 0.3 + f.t * 2), n = Math.hypot(1, s);
+  f.vx = v / n; f.vy = (v * s) / n;
+  f.x += f.vx * dt;
+  const deep = f.y - T.at(f.x - f.vx * dt);
+  f.y = T.at(f.x) + deep * Math.max(0, 1 - 3 * dt);
+  if (T.crown(f.x) && T.crown(f.x - S.inside)) { Object.assign(f, { y: T.at(f.x), vx: 0, vy: 0, mode: 'perch', t: 0, dove: 0, stale: held }); out.push({ what: 'soft', v: 0 }); }
 }
 
 /** how round a crown's shoulder is, the n-th of them: 1 a plain wave, more a broader top and a steeper foot. Uneven, as trees are */

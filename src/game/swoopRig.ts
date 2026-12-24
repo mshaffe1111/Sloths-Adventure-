@@ -80,9 +80,9 @@ export class SwoopRig {
     // (the leaf is quick, he comes after it)
     const up = f.mode === 'perch' ? 0 : -Math.min(0, a);
     this.lean += ((shut ? 0 : up * 0.5 * sp + (f.mode === 'turn' ? 0.2 : 0.04)) - this.lean) * Math.min(1, dt * 16);
-    const want = f.mode === 'settle' ? 0 : up * SWING.trail * sp + 0.07, w = SWING.quick;
+    const want = f.mode === 'settle' ? 0 : f.mode === 'climb' ? 0.55 : up * SWING.trail * sp + 0.07, w = SWING.quick;
     this.spin += (-(this.swing - want) * w * w - 2 * SWING.damp * w * this.spin) * dt; this.swing += this.spin * dt;
-    this.open += ((shut || f.mode === 'perch' ? 0 : 1) - this.open) * Math.min(1, dt * (shut ? 22 : 26));
+    this.open += ((shut || f.mode === 'perch' ? 0 : f.mode === 'climb' ? 0.5 : 1) - this.open) * Math.min(1, dt * (shut ? 22 : 26));
     this.snap = Math.max(0, this.snap - dt * 3.6);
     this.head = tips;
     this.hung += ((tips ? 0 : 1) - this.hung) * Math.min(1, dt * 18);

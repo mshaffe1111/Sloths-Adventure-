@@ -27,8 +27,10 @@ export class AnyFinger implements ThumbReader {
 const BACK = { lies: 0.42, flies: 0.75, over: 150 } as const;
 /** woken: their eyes are on him this long before they shove him off, and shut again after this long more (s) */
 const AWAKE = { stare: 0.7, shut: 1.5 } as const;
-/** this far over a crown's edge he still has hold of it (px) */
-const EDGE = 26;
+/** this far over a crown's edge he still has hold of it (px); down gently within this of it, the leaves give and he rolls onto it (px, and so far in, px) */
+const EDGE = 26, ROLL = { from: 130, in: 24 } as const;
+/** after so many misses of the same crown it is kinder: each miss more, he may open so much sooner for a soft landing (share), at most so many times */
+const KIND = { after: 3, more: 0.18, most: 3 } as const;
 /** where he is in the picture: so far in from its left; and upright and sideways the crests lie this far down it, and he never nearer its top or further down than this (shares) */
 const VIEW = { in: { up: 0.17, side: 0.24 }, crest: { up: 0.4, side: 0.4 }, home: { up: 0.62, side: 0.84 }, least: { up: 0.13, side: 0.05 }, most: { up: 0.66, side: 0.68 }, ease: 7 } as const;
 /** somebody asleep: where, on which crown (or in which wave's dip), and when he woke */
@@ -62,6 +64,8 @@ export class SwoopPiece implements StagePiece {
   /** the crest he has come to, tries lost, and is he done (his thumbs his own again) */
   crest = 0;
   lost = 0;
+  /** misses since the last crown he came to */
+  private missed = 0;
   done = false;
   private took = false;
   private back: { t: number; x: number; y: number; stays: boolean } | null = null;
@@ -96,7 +100,7 @@ export class SwoopPiece implements StagePiece {
     }
     this.out.length = 0;
     const under = f.y > this.tops.at(f.x) - 6;
-    swoopStep(f, held, this.tops, dt, this.out, leapFrom(this.crests[this.crest]));
+    swoopStep(f, held, this.tops, dt, this.out, leapFrom(this.crests[this.crest]), 1 + KIND.more * Math.max(0, Math.min(KIND.most, this.missed - KIND.after + 1)));
     // (his feet in the leaves as he goes: they fly up behind him)
     if (f.mode !== 'perch' && f.mode !== 'down' && f.y > this.tops.at(f.x) - 6) { this.brushed += dt; if (!under) sound.playLeafPickup(); if (Math.floor(this.brushed * 30) % 2 === 0) this.throwLeaves(host.t, 2, 0.5); }
     for (const e of this.out) this.tell(e, host);
@@ -106,7 +110,7 @@ export class SwoopPiece implements StagePiece {
     if (!this.back) for (let i = this.crest + 1; i < this.crests.length; i++) {
       const c = this.crests[i], must = c.land || i === this.crests.length - 1;
       if (f.x < c.x - (must ? c.flat[0] + EDGE : 20) || (must && f.mode !== 'perch')) break;
-      this.crest = i; host.respawnAt(c.x, c.y);
+      this.crest = i; this.missed = 0; host.respawnAt(c.x, c.y);
     }
     // ── how he lies in the air, and how far the leaf is open
     if (!this.back) this.rig.step(dt, f, null);
@@ -121,6 +125,7 @@ export class SwoopPiece implements StagePiece {
     if (e.what === 'fold') sound.playGlide(2);
     else if (e.what === 'open') { sound.playGlide(0); sound.playWhoosh(); this.rig.yank(Math.min(1, e.v / SWOOP.most)); }
     else if (e.what === 'catch') sound.playGlide(0);
+    else if (e.what === 'climb') { sound.playLand(0.25); this.throwLeaves(host.t, 6, 0.5); }
     else if (e.what === 'leap') sound.playJump();
     else if (e.what === 'soft') {
       sound.playLand(0.12); this.throwLeaves(host.t, 3, 0.3);
@@ -129,7 +134,10 @@ export class SwoopPiece implements StagePiece {
       if (on) { on.sat = host.t; const c = this.crests[on.crown], at = f.x - c.x, bed = bedsOn(c).filter(([a, b]) => b - a >= 60).map(([a, b]) => Math.max(a + 30, Math.min(b - 30, at))).sort((a, b) => Math.abs(a - at) - Math.abs(b - at))[0]; this.slide = { from: f.x, to: c.x + (bed ?? at), t: 0 }; }
       // (a bump: the nearest opens one eye, and shuts it)
       if (e.v > SWOOP.soft) { const i = this.crownAt(f.x), who = this.asleep.filter((q) => q.crown === i && i >= 0).sort((a, b) => Math.abs(a.x - f.x) - Math.abs(b.x - f.x))[0]; sound.playLand(0.4); if (who) { who.peeks = host.t; this.bumps++; } }
-      if (!this.near()) this.fall(host);
+      // (gently down on a crown's very edge is on it: the leaves give and he rolls in)
+      const c = this.crests.find((q, i) => i >= this.crest && f.x > q.x - q.flat[0] - ROLL.from && f.x < q.x + q.flat[1] + ROLL.from), a = c ? c.x - c.flat[0] : 0, b = c ? c.x + c.flat[1] : 0;
+      if (!c) this.fall(host);
+      else if (!this.slide && (f.x < a || f.x > b)) this.slide = { from: f.x, to: f.x < a ? a + ROLL.in : b - ROLL.in, t: 0 };
     } else if (e.what === 'thump' || e.what === 'flank') {
       sound.playLand(e.what === 'thump' ? 1 : 0.5); host.shake(e.what === 'thump' ? 0.3 : 0.1); this.throwLeaves(host.t, 12, 1);
       const i = this.crownAt(f.x), near = this.asleep.find((q) => q.crown === i && i >= 0);
@@ -153,7 +161,7 @@ export class SwoopPiece implements StagePiece {
     this.f.mode = 'down'; this.f.vx = this.f.vy = 0;
     // (on the leaves of an empty crest he only lies a moment, and is where he is)
     if (this.back.stays) return;
-    this.lost++; host.fell?.();
+    this.lost++; this.missed++; host.fell?.();
   }
   private comeBack(dt: number, host: PieceHost) {
     const b = this.back!, f = this.f, c = this.crests[this.crest], stays = b.stays;
@@ -215,7 +223,7 @@ export class SwoopPiece implements StagePiece {
       // (standing he holds it furled by its stalk, like an umbrella)
       if (f.mode === 'perch' && !this.back) { ctx.save(); ctx.translate(f.x + 17, f.y - 26); ctx.rotate(0.12); ctx.scale(0.86, 0.86); drawCanopy(ctx, this.rig.open, 1.5); ctx.restore(); }
       // his shadow on the leaves, right under him: how high he is
-      if (Number.isNaN(this.home)) drawOwnShadow(ctx, this.tops, f.x, Math.max(0, this.tops.at(f.x) - f.y));
+      if (Number.isNaN(this.home)) drawOwnShadow(ctx, this.tops, f.x, Math.max(0, this.tops.at(f.x) - f.y), this.rig.open);
       return;
     }
     for (const b of this.bits) { const q = host.t - b.at; drawLeafBit(ctx, 'green', b.c, b.x + b.vx * q, b.y + b.vy * q + 260 * q * q, 17, b.r + q * 6, Math.abs(Math.cos(b.r + q * 7)), Math.max(0, 1 - q / 1.1)); }

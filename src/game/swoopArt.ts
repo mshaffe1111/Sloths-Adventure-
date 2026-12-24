@@ -102,10 +102,10 @@ function layShadow(ctx: CanvasRenderingContext2D, T: Treetops, x: number, half: 
   ctx.closePath(); ctx.fill();
 }
 /** his own small shadow, right under him: small and pale when he is high, broad and dark when he is near (`h` px over the leaves) */
-export function drawOwnShadow(ctx: CanvasRenderingContext2D, T: Treetops, x: number, h: number): void {
+export function drawOwnShadow(ctx: CanvasRenderingContext2D, T: Treetops, x: number, h: number, /** how far his leaf is open */ open = 1): void {
   const k = Math.max(0.25, 1 - h / 700), g = ctx.globalAlpha;
   ctx.globalAlpha = g * (0.25 + 0.45 * k); ctx.fillStyle = '#05080c';
-  layShadow(ctx, T, x, 18 + 42 * k, (u) => 4 + (7 + 13 * k) * Math.sqrt(Math.max(0, 1 - u * u)));
+  layShadow(ctx, T, x, (18 + 42 * k) * (0.55 + 0.75 * open), (u) => 4 + (7 + 13 * k) * Math.sqrt(Math.max(0, 1 - u * u)));
   ctx.globalAlpha = g;
 }
 /** THE SECOND SHADOW on the leaves at x, she `high` px over them: broad wings while he should hold, a dart when he should let go; a pale rim of moonlight round it */

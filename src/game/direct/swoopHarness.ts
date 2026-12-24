@@ -10,11 +10,12 @@ import { crestsOf, type SwoopRow, type Wave } from '../swoop.ts';
 export const SWOOP_TOY = '8-60', SWOOP_ON_TOY = '8-61', SWOOP_SIX_TOY = '8-62', SWOOP_LAND_TOY = '8-63';
 export const SWOOP_WORDS = { name: 'Glide by Moonlight', description: 'Let go to fall. Hold to fly.' } as const;
 export type SwoopWay = 'whole' | 'six' | 'on' | 'land';
-const Y = 900, X = 420;
-/** THE FLYING ALONE, six waves: middling, narrow and shallow, wide and deep, two shallow ones in a row, wide and deep again */
+/** (he starts so far along that the painted moon, which drifts slowly back past him, stands behind him upright for most of the flight) */
+const Y = 900, X = 3000;
+/** THE FLYING ALONE, six waves: middling, shallow, wide and deep, two narrow shallow ones in a row, wide and deep again. Their sizes were searched for: of 289 steady beats 45 get over them */
 const SIX: readonly Wave[] = [
-  { air: 520, deep: 500, up: -40, crown: { flat: [60, 50] } }, { air: 390, deep: 370, up: -50, crown: { flat: [44, 70] } }, { air: 600, deep: 620, up: 20, crown: { flat: [80, 46] } },
-  { air: 400, deep: 380, up: -50, crown: { flat: [50, 60] } }, { air: 380, deep: 350, up: -40, crown: { flat: [40, 84] } }, { air: 590, deep: 640, up: 40, crown: { flat: [70, 60] } },
+  { air: 500, deep: 490, up: -40, crown: { flat: [70, 60] } }, { air: 450, deep: 340, up: -60, crown: { flat: [70, 60] } }, { air: 620, deep: 630, up: 30, crown: { flat: [60, 90] } },
+  { air: 360, deep: 340, up: -30, crown: { flat: [60, 90] } }, { air: 400, deep: 370, up: -60, crown: { flat: [70, 40] } }, { air: 590, deep: 610, up: 10, crown: { flat: [90, 90] } },
 ];
 /** a family at the far end and room to come down before it; the bough throws him up to the high crowns */
 const FAMILY: Wave = { air: 560, deep: 560, up: 0, crown: { flat: [130, 280], land: true, sleepers: [160, 206, 250], spring: 480 } };

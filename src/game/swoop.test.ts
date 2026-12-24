@@ -42,11 +42,25 @@ test('a deeper drop always rises higher, by nothing but its speed; a short one g
 
 test('holding on all the way does not get there, nor never holding, nor chance, and a fixed beat gets over six waves at most 2 times in 10', () => {
   for (const [n, h] of [['holds', HOLDS], ['never', NEVER]] as const) { const f = flyWith(SIX, h, 40); assert.ok(!f.done && f.crest === 0, `${n}: crest ${f.crest}`); }
-  const beats: Array<[number, number]> = []; for (let off = 0.2; off < 1.01; off += 0.1) for (let on = 0.3; on < 1.91; on += 0.2) beats.push([off, on]);
+  const beats: Array<[number, number]> = []; for (let off = 0.2; off < 1.01; off += 0.05) for (let on = 0.3; on < 1.91; on += 0.1) beats.push([off, on]);
   const as = (f: { done: boolean; lost: number }) => f.done && f.lost <= 2, fit = beats.filter(([off, on]) => as(flyWith(SIX, clock(off, on), 60)));
   assert.ok(fit.length <= beats.length * 0.2, `${fit.length} of ${beats.length} beats`);
-  assert.ok(Array.from({ length: 40 }, (_, i) => flyWith(SIX, chance(i + 1), 60)).filter(as).length <= 2, 'chance');
+  // (1 in 20, over 200 runs: 40 were too few to tell 1 in 20 from 1 in 13)
+  const luck = Array.from({ length: 200 }, (_, i) => flyWith(SIX, chance(i + 1), 60)).filter(as).length; assert.ok(luck <= 10, `chance: ${luck} of 200`);
   assert.ok(!beats.some(([off, on]) => flyWith(WHOLE, clock(off, on), 60).done), 'a beat, all the whole flight');
+});
+
+test('opened too early he is never thrown back: he slides up over the hill to a stand on its crown; but a tap is no dive', () => {
+  const early = (folded: number) => { const T = treetops([[0, 0], [100, 0], [350, 500], [600, -20], [700, -20], [950, 500]]), f = newFlight(90, 0), ev: SwoopEvent[] = []; Object.assign(f, { x: 95, y: -90, mode: 'glide', vx: SWOOP.cruise, vy: SWOOP.sink }); for (let t = 0; t < 12 && !(f.mode === 'perch' || f.mode === 'down'); t += DT) swoopStep(f, t > folded, T, DT, ev); return { f, ev, T }; };
+  for (const s of [0.4, 0.45, 0.5]) { const { f, ev, T } = early(s); assert.ok(f.mode === 'perch' && T.crown(f.x) && f.x > 500, `${s} s: ${f.mode} at ${f.x.toFixed(0)}, ${ev.map((e) => e.what)}`); }
+  assert.equal(early(0.1).f.mode, 'down');
+});
+
+test('gently down on a crown is on it, its very edge too: he rolls in, and no try is lost', () => {
+  const q = new SwoopPiece(LAND), host = hostAt(), c = q.crests[1]; q.crest = 0; q.step(DT, host);
+  Object.assign(q.f, { mode: 'glide', x: c.x - c.flat[0] - 60, y: q.tops.at(c.x - c.flat[0] - 60) - 6, vx: 60, vy: SWOOP.sink }); q.thumb.down(1);
+  for (let t = 0; t < 2; t += DT) { host.t += DT; q.step(DT, host); }
+  assert.ok(q.lost === 0 && q.crest === 1 && q.f.mode === 'perch' && q.f.x >= c.x - c.flat[0], `lost ${q.lost}, crest ${q.crest}, ${q.f.mode} ${(q.f.x - c.x).toFixed(0)}`);
 });
 
 test('a tenth of a second costs a little: on every wave he may open for nearly a quarter of a second and more, wherever he let go', () => {

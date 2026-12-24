@@ -12,7 +12,7 @@ import type { SwoopRow } from '../../src/game/swoop.ts';
 import { chance, clock, HOLDS, NEVER, PEOPLE, person, type Hand } from './swoopPeople.ts';
 
 const DT = 1 / 30;
-export interface Flown { done: boolean; t: number; lost: number; crest: number; opens: number[]; why: string[]; /** tries lost on the way to each crest */ fell: number[]; /** the first flight only: crests passed before the first miss */ clean: number }
+export interface Flown { done: boolean; t: number; lost: number; /** how often he opened too early and slid up over the hill */ slid: number; crest: number; opens: number[]; why: string[]; /** tries lost on the way to each crest */ fell: number[]; /** the first flight only: crests passed before the first miss */ clean: number }
 export function flyWith(row: SwoopRow, hand: Hand, most = 60): Flown {
   const q = new SwoopPiece(row), host = { t: 0, player: {}, shake() {}, fell() {}, respawnAt() {}, thumbs() {} } as unknown as PieceHost & { t: number };
   let on = false, clean = -1, was = 0; const fell = q.crests.map(() => 0);
@@ -23,7 +23,7 @@ export function flyWith(row: SwoopRow, hand: Hand, most = 60): Flown {
     if (q.lost !== was) { was = q.lost; fell[Math.min(q.crests.length - 1, q.crest + 1)]++; }
     if (q.lost && clean < 0) clean = q.crest;
   }
-  return { done: q.done, t: host.t, lost: q.lost, crest: q.crest, opens: q.log.filter((e) => e.what === 'open').map((e) => e.v), why: q.log.filter((e) => e.what === 'thump' || e.what === 'flank' || e.what === 'woke').map((e) => `${e.what}@${q.crests.findIndex((c) => c.x + c.flat[1] + 26 > e.x)}`), fell, clean: clean < 0 ? q.crest : clean };
+  return { done: q.done, t: host.t, lost: q.lost, slid: q.log.filter((e) => e.what === 'climb').length, crest: q.crest, opens: q.log.filter((e) => e.what === 'open').map((e) => e.v), why: q.log.filter((e) => e.what === 'thump' || e.what === 'flank' || e.what === 'woke').map((e) => `${e.what}@${q.crests.findIndex((c) => c.x + c.flat[1] + 26 > e.x)}`), fell, clean: clean < 0 ? q.crest : clean };
 }
 export { chance, clock, HOLDS, NEVER, PEOPLE, person } from './swoopPeople.ts';
 
