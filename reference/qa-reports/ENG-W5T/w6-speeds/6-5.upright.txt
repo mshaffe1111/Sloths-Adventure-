@@ -1,0 +1,8 @@
+base 4-3 upright {"frames":2106,"played":false,"W":21000,"H":2000,"tall":false,"canvas":[780,1688]}
+lv 6-5 upright {"frames":5034,"played":true,"W":21522,"H":1855,"tall":false,"canvas":[780,1688]}
+upright lv 6-5: set off 6 of 6: basket:in basket:looked basket:rolled basket:broke basket:sat rings:seen
+upright base 4-3: the picture jumped 1 times at 1 places a round (3 rounds) (x13738 by 1486); not in the picture 0.0% of 5040 steps; would have cost a heart: 0 steps
+upright lv 6-5: the picture jumped 0 times at 0 places a round (2 rounds); not in the picture 0.0% of 5040 steps; would have cost a heart: 0 steps; set back on the road 55 times
+upright base 4-3 x1: middle 19.4 p95 33.7 worst 74.4 ms (5040 frames, every one drawn at 780x1688@q0) | over 33.4: 264 | over 50: 20 | over 85: 0 | to base: 1.000x middle, 1.000x p95
+upright lv 6-5 x1: middle 16.1 p95 25.4 worst 65.7 ms (5040 frames, every one drawn at 780x1688@q0) | over 33.4: 39 | over 50: 5 | over 85: 0 | to base: 0.830x middle, 0.754x p95
+exit 0

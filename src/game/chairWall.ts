@@ -4,7 +4,7 @@
  * A chair is a seat to stand on and an animal's face on its back (animalArt.ts). It is `in` (flush with the wall: nothing to stand on) or out.
  *
  *   stays   they come out from the first to the last, and stay
- *   goes    all are out; one he treads on blinks, and goes in a breath later (faceStone.ts breathNow). Standing on plain ground again, all are out again
+ *   goes    all are out; one he treads on blinks, and goes in a breath later (faceStone.ts breathNow); on a way down as soon as he stands on a lower one. Standing on plain ground again, all are out again
  *   asks    WHO SAT DOWN NEXT? The first of a flight stands out alone. He treads on one, and it stays; two animals in the row over him open their eyes, the one he sat down next and another; a
  *           breath later both are out. The right one holds, and the other goes in. The wrong one lets him land, sighs, and goes in under him. What he has got right stays out, so he is soon back at
  *           the question, and the same two ask again. The fifth of a flight comes alone (DIRECT-54, reference/qa-reports/DIRECT-73/ONE-ROAD.md)
@@ -112,6 +112,9 @@ export function otherOf(o: ChairOrder, k: number): number {
   return w[(o[0] + k) % w.length];
 }
 
+/** THE ANIMALS OF THIS ONE GET UP AND GO, each in its own way (chairLeaves.ts), and leave an empty stone: a way down that goes. (Every other wall's chairs go in) */
+export const leavesUp = (r: Pick<ChairWallRow, 'way' | 'mode'>): boolean => r.way === 'down' && r.mode === 'goes';
+
 /** a wall as it runs */
 export class ChairWall {
   readonly order: Array<number | null>;
@@ -171,10 +174,14 @@ export class ChairWall {
       const s = this.seats[him.seat];
       this.at = this.seq(him.seat);
       if (s.trod < 0 && s.k > CHAIR.solid) { s.trod = 0; if (this.row.mode !== 'stays') s.blink = CHAIR.blink; out.push({ what: 'trod', seat: him.seat }); }
+      // (going down, one he has left goes as soon as he stands on a lower one: he hops over it to the next but one, and still there it caught him again, the ones below gone by then; DIRECT-61)
+      if (this.row.way === 'down' && this.row.mode === 'goes') for (let i = him.seat + 1; i < n; i++) { const q = this.seats[i]; if (q.trod >= 0) { q.gone = true; q.trod = -1; } }
     }
     // on plain ground: a wall that goes is whole again
     this.rest = him.ground !== null ? this.rest + dt : 0;
-    if (him.ground !== null && this.rest >= CHAIR.whole && this.row.mode !== 'stays') {
+    // (whose animals got up and went: only from up where he starts down it. From the bank he sees who has gone)
+    const top = this.row.floor - rowsUp(n - 1) * CHAIR.row;
+    if (him.ground !== null && this.rest >= CHAIR.whole && this.row.mode !== 'stays' && (!leavesUp(this.row) || him.ground < top + 8)) {
       for (const s of this.seats) if (s.gone || s.trod >= 0) { s.gone = false; s.trod = -1; }
       // (the ones on the way from where he stands: over him going up, under him going down)
       const y = him.ground, on = (i: number) => { const q = this.row.floor - rowsUp(i) * CHAIR.row; return this.row.way === 'down' ? q > y + 8 : q < y - 8; };
@@ -186,7 +193,8 @@ export class ChairWall {
       if (s.trod >= 0 && mode !== 'stays') { s.trod += dt; if (s.trod >= breath) { s.gone = true; s.trod = -1; } }
       // (they come one after another, never all in one step)
       const want = this.t >= (this.row.way === 'down' ? n - 1 - i : i) * CHAIR.step && !s.gone;
-      if (stepSeat(s, dt, want, !s.gone)) out.push({ what: want ? 'out' : 'in', seat: i });
+      // (going down they are asleep till he lands: chairLeaves.ts)
+      if (stepSeat(s, dt, want, leavesUp(this.row) ? s.trod >= 0 : !s.gone)) out.push({ what: want ? 'out' : 'in', seat: i });
     }
     return out;
   }
@@ -262,7 +270,7 @@ export function stepFallen(s: FallenChair, dt: number, side: -1 | 0 | 1, himX: n
 export interface LoneChair { seat: Seat; /** how far down it is (px) */ low: number; /** gone, or down, this long (s) */ rest: number }
 export const newLone = (): LoneChair => ({ seat: { ...newSeat(), k: 1, eyes: 0 }, low: 0, rest: 0 });
 /** one step: its eyes open as he treads; a breath later it goes in, or down with him; whole again, he may tread on it again. What happened */
-export function stepLone(l: LoneChair, r: Pick<ChairRow, 'down'>, dt: number, on: boolean, breath: number, plain = false): 'trod' | 'in' | 'out' | null {
+export function stepLone(l: LoneChair, r: Pick<ChairRow, 'down'>, dt: number, on: boolean, breath: number, plain = false, /** he stands where he may want it: else one whose animal went stays gone */ wanted = true): 'trod' | 'in' | 'out' | null {
   if (plain) return null;
   const s = l.seat; let ev: 'trod' | 'in' | 'out' | null = null;
   if (on && s.trod < 0 && !s.gone) { s.trod = 0; s.blink = 0; ev = 'trod'; }
@@ -272,39 +280,58 @@ export function stepLone(l: LoneChair, r: Pick<ChairRow, 'down'>, dt: number, on
     if (r.down) l.low = Math.min(deep, l.low + CHAIR.down * dt);
     // (it waits for him to get off: it never lifts him, nor shuts on him)
     l.rest = there && !on ? l.rest + dt : 0;
-    if (l.rest >= CHAIR.back2) { s.gone = false; ev = 'out'; }
+    if (l.rest >= CHAIR.back2 && (wanted || r.down !== undefined)) { s.gone = false; ev = 'out'; }
   } else l.low = Math.max(0, l.low - CHAIR.down * dt);
   stepSeat(s, dt, r.down !== undefined || !s.gone, s.trod >= 0 || (s.gone && l.rest < 0.4));
   return ev;
 }
 
-/** what is wrong with a wall, in words (direct/lay.ts throws them). `floors`: the level's; `carvings`: the ids of the pictures laid so far */
-export function chairWallFaults(r: ChairWallRow, floors: ReadonlyArray<{ x0: number; x1: number; y: number }>, carvings: ReadonlySet<string>, alone: readonly ChairRow[] = []): string[] {
+/** A WAY DOWN MAY BEGIN FROM A CHAIR ALONE beside it, in place of a ledge: so far its middle stands from the wall's side at the least (nearer, its seat touches the first column's), so far from the
+ *  last column's middle at the most, and so high over the top chair (px). Flown on the engine, both settings, from all three parts of a seat, with one long hop and a quick second one: all land up to
+ *  280 on a seat as high as his, and up to 300 on one 40 to 80 lower */
+export const START = { near: 60, level: 280, far: 300, drop: 40, high: 80 } as const;
+/** the chair alone a way down begins from: the nearest one before or behind it that is about as high as its top */
+export function startOf<C extends Pick<ChairRow, 'x' | 'y'>>(r: Pick<ChairWallRow, 'x' | 'floor' | 'from' | 'way'>, alone: readonly C[]): C | undefined {
+  if (r.way !== 'down') return undefined;
+  const top = r.floor - ledgeUp(r.from.length) + CHAIR.row, off = (q: C) => Math.max(r.x - q.x, q.x - r.x - CHAIR.cols * CHAIR.col);
+  return alone.filter((q) => off(q) > 0 && off(q) < 200 && Math.abs(top - q.y) < 160).sort((a, b) => off(a) - off(b))[0];
+}
+
+/** what is wrong with a wall, in words (direct/lay.ts throws them). `floors`: the level's; `carvings`: the ids of the pictures laid so far; `waters`: the open water a way down may stand over */
+export function chairWallFaults(r: ChairWallRow, floors: ReadonlyArray<{ x0: number; x1: number; y: number }>, carvings: ReadonlySet<string>, alone: readonly ChairRow[] = [], waters: ReadonlyArray<{ x0: number; x1: number; y: number }> = []): string[] {
   const bad: string[] = [], at = `the wall of chairs at x ${r.x}`, w = CHAIR.cols * CHAIR.col, ground = (x: number, y: number) => floors.some((q) => Math.abs(q.y - y) < 1 && x >= q.x0 && x <= q.x1);
   if (!r.from.length) bad.push(`${at}: no flight: which carving is it filled by?`);
   for (const q of r.from) {
     if (typeof q === 'string') { if (!carvings.has(q)) bad.push(`${at}: no carving '${q}' is laid before it (pictures: [{ id: '${q}', ... }])`); }
     else if (q.length !== CHAIR.cols || new Set(q).size !== CHAIR.cols || q.some((c) => !(c >= 0 && c < CHAIR.cols && Number.isInteger(c)))) bad.push(`${at}: the order ${q.join(' ')} is not five columns, each once`);
   }
-  if (!ground(r.x + w / 2, r.floor)) bad.push(`${at}: no floor at its foot (${r.floor})`);
+  // (a way down may stand in the water: then its bank is beside it, a hop from the last chair whichever column that is)
+  const over = r.way === 'down' && !ground(r.x + w / 2, r.floor) ? waters.find((q) => q.x0 < r.x && q.x1 > r.x + w && q.y > r.floor - CHAIR.row + CHAIR.lip) : undefined;
+  if (over) { if (!floors.some((q) => Math.abs(q.y - r.floor) < 1 && ((q.x0 >= r.x + w && q.x0 - r.x - CHAIR.col / 2 <= START.level) || (q.x1 <= r.x && r.x + w - CHAIR.col / 2 - q.x1 <= START.level)))) bad.push(`${at}: it stands in the water, and no bank at ${r.floor} begins within ${START.level} of the far column: he hops there from the last chair`); }
+  else if (!ground(r.x + w / 2, r.floor)) bad.push(`${at}: no floor at its foot (${r.floor})${r.way === 'down' ? ', nor open water right across under it' : ''}`);
   for (let f = 1; f < r.from.length; f++) if (!floors.some((q) => Math.abs(q.y - (r.floor - ledgeUp(f))) < 1 && q.x1 > r.x && q.x0 < r.x + w)) bad.push(`${at}: no sill between flight ${f} and the next, at y ${r.floor - ledgeUp(f)}: a rest, and a place a fall ends`);
   const top = r.floor - ledgeUp(r.from.length);
   if (r.beyond) {
     const b = r.beyond, far = b.x - (r.x + (CHAIR.cols - 0.5) * CHAIR.col), up = r.floor - rowsUp(r.from.length * CHAIR.cols - 1) * CHAIR.row - b.y;
     if (!alone.some((q) => q.x === b.x && q.y === b.y)) bad.push(`${at}: no chair alone at ${b.x}, ${b.y}, where he goes on to from the last one (loneChairs)`);
     if (far < 100 || far > 200 || up > 135 || up < 125) bad.push(`${at}: the chair he goes on to is ${far} from the last column and ${up} over it: 100 to 200, and 125 to 135 up (lower, he gets there from the chair before the last)`);
-  } else if (!floors.some((q) => Math.abs(q.y - top) < 1 && q.x0 <= r.x + w + 60 && q.x1 >= r.x - 60)) bad.push(`${at}: no ledge at its top, one row over the last chair (y ${top}), within a hop of every column`);
+  } else if (!floors.some((q) => Math.abs(q.y - top) < 1 && q.x0 <= r.x + w + 60 && q.x1 >= r.x - 60) && startOf(r, alone)) {
+    const b = startOf(r, alone)!, side = Math.max(r.x - b.x, b.x - r.x - w), far = side + w - CHAIR.col / 2, up = top + CHAIR.row - b.y, most = up >= START.drop ? START.far : START.level;
+    if (side < START.near) bad.push(`${at}: the chair he comes from stands ${side} beside it: ${START.near} or more, or its seat touches the first column's`);
+    if (far > most) bad.push(`${at}: from the chair he comes from to the far column it is ${far}: ${most} at the most with that chair ${up} over the top one`);
+    if (up < 0 || up > START.high) bad.push(`${at}: the chair he comes from is ${up} over the top one: 0 to ${START.high}`);
+  } else if (!floors.some((q) => Math.abs(q.y - top) < 1 && q.x0 <= r.x + w + 60 && q.x1 >= r.x - 60)) bad.push(`${at}: no ledge at its top, one row over the last chair (y ${top}), within a hop of every column${r.way === 'down' ? ', nor a chair alone beside it to come from' : ''}`);
   if (r.way === 'down') for (const q of floors) if (Math.abs(q.y - top) < 1 && q.x1 > r.x - 17 && q.x0 < r.x + w + 17) bad.push(`${at}: the ledge he starts down from (x ${q.x0} to ${q.x1}) hangs over a chair: it ends beside the wall, at ${r.x - 17} or before; straight down under him he lands 25 times in 100`);
   if (r.mode === 'asks' && r.way === 'down') bad.push(`${at}: it asks who sat down next, and on the way down that is the one before (way 'down': 'goes')`);
   if (r.shows && r.way === 'down') bad.push(`${at}: it shows itself from its foot (shows), and he comes from its top (way 'down')`);
   return bad;
 }
-export function loneChairFaults(r: ChairRow, floors: ReadonlyArray<{ x0: number; x1: number; y: number }>): string[] {
+export function loneChairFaults(r: ChairRow, floors: ReadonlyArray<{ x0: number; x1: number; y: number }>, waters: ReadonlyArray<{ x0: number; x1: number; y: number }> = []): string[] {
   const bad: string[] = [], at = `the chair at x ${r.x}`;
   if (r.animal !== null && !(Number.isInteger(r.animal) && r.animal >= 0 && r.animal < 10)) bad.push(`${at}: animal ${r.animal}: 0 to 9 (animalArt.ts ANIMALS), or null, a plain one`);
   if (r.animal === null && r.down !== undefined) bad.push(`${at}: a plain one stays, always: it cannot go down`);
   if (r.down !== undefined && !(r.down > 0)) bad.push(`${at}: it goes down ${r.down} px`);
-  if (!floors.some((q) => q.y > r.y && r.x > q.x0 && r.x < q.x1)) bad.push(`${at}: nothing under it: when it goes he falls on to a floor`);
+  if (![...floors, ...waters].some((q) => q.y > r.y && r.x > q.x0 && r.x < q.x1)) bad.push(`${at}: nothing under it: when it goes he falls on to a floor, or into open water`);
   return bad;
 }
 

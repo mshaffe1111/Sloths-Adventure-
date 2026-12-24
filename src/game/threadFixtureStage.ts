@@ -70,22 +70,24 @@ import { PADS_TOY, padsToyLayout, RING_TOY, ringToyLayout, SILK_TOY, silkToyLayo
 import { TROLLEY_TOY, trolleyToyLayout } from './direct/trolleyHarness.ts';
 import { FALL_TOY, fallToyLayout } from './direct/fallHarness.ts'; // ENG-W5T
 import { FACE_TOY, faceToyLayout } from './direct/faceHarness.ts'; // ENG-W7FACE
-import { HALL3_TOY, hall3ToyLayout, HALL6_TOY, hall6ToyLayout, HALL7_TOY, hall7ToyLayout, HALL8_TOY, hall8ToyLayout } from './direct/hallHarness.ts';
-import { CLIMB_FOURTEEN, CLIMB_THREE, CLIMB_TOY, fourteenLayout, climbToyLayout } from './direct/climbStonesHarness.ts'; // (ENG-W6LEAF)
-import { THIRD_TOY, thirdToyLayout } from './direct/thirdHarness.ts'; // (DIRECT-52)
+import { HALL3_TOY, hall3ToyLayout, HALL6_TOY, hall6ToyLayout, HALL7_TOY, hall7ToyLayout, HALL8_TOY, hall8ToyLayout, HALL1_TOY, hall1ToyLayout, HALL2_TOY, hall2ToyLayout, HALL4_TOY, hall4ToyLayout, HALLS_TOY, hallsToyLayout, BROW_TOY, browToyLayout, LEVEL_79_TOY } from './direct/hallHarness.ts';
+import { CLIMB_FORK, forkLayout, CLIMB_FOURTEEN, CLIMB_THREE, CLIMB_TOY, fourteenLayout, climbToyLayout } from './direct/climbStonesHarness.ts'; // (ENG-W6LEAF)
+import { layout72, WALL_TOY_72, WORDS_72 } from './direct/level72.ts'; // (DIRECT-52)
+import { BIRD_TOY, GREAT_BIRD_TOY, birdToyLayout, greatBirdLayout } from './direct/stoneBirdHarness.ts'; // (ENG-W6LEAF)
 import { SLIDE_TOY, slideToyLayout } from './direct/slideHarness.ts'; // (ENG-W5D)
 import { SNEEZE_TOY, sneezeToyLayout } from './direct/sneezeHarness.ts'; // (ENG-W6LEAF)
 import { WALL_WATER_TOY, wallWaterLayout } from './direct/wallWaterHarness.ts'; // (ENG-W6LEAF)
 import { FIST_TOY, fistToyLayout } from './direct/fistHarness.ts'; // (ENG-W6LEAF)
-import { CRACK_TOY, crackToyLayout } from './direct/crackHarness.ts';
+import { CRACK_TOY, crackToyLayout, WAVE_CRACK_TOY, crackWaveLayout } from './direct/crackHarness.ts';
 import { LEVEL_74, WORDS_74, level74Layout } from './direct/level74.ts'; // (DIRECT-58)
-import { LEVEL_76, WORDS_76, level76Layout } from './direct/level76.ts'; // (DIRECT-58)
-import { PALM_TOY, palmToyLayout } from './direct/palmHarness.ts'; // (DIRECT-58)
 import { CATCH_TOY, catchToyLayout, LEAN_TOY, leanToyLayout } from './direct/leanHarness.ts'; // ENG-W6HERD
 import { BRINK_TOY, brinkToyLayout } from './direct/brinkHarness.ts'; // ENG-W6HERD
+import { build71, LEVEL71_TOY } from './direct/level71.ts';
 import { OPEN_DOOR_TOY, openDoorLayout } from './direct/openDoorHarness.ts';
-import { TWO_BODIES_TOY, twoBodiesLayout } from './direct/twoBodiesHarness.ts';
 import { litWordToyLayout, WORDS_TOY } from './direct/litWordHarness.ts'; // ENG-W6HERD
+import { LEVEL_76, WORDS_76, level76Layout } from './direct/level76.ts'; // (DIRECT-58)
+import { PALM_TOY, palmToyLayout } from './direct/palmHarness.ts'; // (DIRECT-58)
+import { TWO_BODIES_TOY, twoBodiesLayout } from './direct/twoBodiesHarness.ts';
 import { DIG_TOY, digToyLayout } from './direct/digHarness.ts'; // ENG-W7DIG
 import { GOLEM_TOY, golemToyLayout } from './direct/golemHarness.ts';
 import { SENTRY_TOY, sentryToyLayout } from './direct/sentryHarness.ts'; // ENG-W7SENTRY
@@ -544,8 +546,12 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   // (ENG-W7DIG: the carved wall he goes into and digs)
   dig: { id: DIG_TOY, layout: (s) => digToyLayout(s), from: '7-1', cfg: { asides: false } },
   'climb-stones': { id: CLIMB_TOY, layout: (s) => climbToyLayout(s), from: '7-2', cfg: { asides: false } }, // (ENG-W6LEAF)
+  'stone-birds': { id: BIRD_TOY, layout: birdToyLayout, from: '7-2', cfg: { asides: false } }, // (ENG-W6LEAF)
+  'great-bird': { id: GREAT_BIRD_TOY, layout: greatBirdLayout, from: '7-2', cfg: { asides: false } }, // (ENG-W6LEAF)
+  'climb-fork': { id: CLIMB_FORK, layout: forkLayout, from: '7-2', cfg: { asides: false } }, // (ENG-W6LEAF)
   'climb-fourteen': { id: CLIMB_FOURTEEN, layout: fourteenLayout, from: '7-2', cfg: { asides: false } }, // (ENG-W6LEAF)
-  'climb-third': { id: THIRD_TOY, layout: (s) => thirdToyLayout(s), from: '7-2', cfg: { asides: false } }, // (DIRECT-52)
+  // (the whole of 7-2, till it takes its own number in the registry; DIRECT-52)
+  climb: { id: WALL_TOY_72, layout: (s) => layout72(s), from: '7-2', cfg: { asides: false, description: WORDS_72.goal } },
   'climb-three': { id: CLIMB_THREE, layout: (s) => climbToyLayout(s, 'three'), from: '7-2', cfg: { asides: false } }, // (ENG-W6LEAF)
   slide: { id: SLIDE_TOY, layout: (s) => slideToyLayout(s), from: '7-1', cfg: { objectiveType: 'sprint', targetCount: 0, travel: 'stay', asides: false } }, // (ENG-W5D)
   sneeze: { id: SNEEZE_TOY, layout: (s) => sneezeToyLayout(s), from: '7-2', cfg: { asides: false } }, // (ENG-W6LEAF)
@@ -562,14 +568,21 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   faces: { id: FACE_TOY, layout: faceToyLayout, from: '7-1', cfg: { asides: false } },
   hall3: { id: HALL3_TOY, layout: hall3ToyLayout, from: '7-1', cfg: { objectiveType: 'sprint', targetCount: 0, travel: 'stay', asides: false } },
   hall6: { id: HALL6_TOY, layout: hall6ToyLayout, from: '7-1', cfg: { objectiveType: 'sprint', targetCount: 0, travel: 'stay', asides: false } },
+  brow: { id: BROW_TOY, layout: browToyLayout, from: '7-1', cfg: { objectiveType: 'sprint', targetCount: 0, travel: 'stay', asides: false } },
+  hall1: { id: HALL1_TOY, layout: hall1ToyLayout, from: '7-1', cfg: { objectiveType: 'sprint', targetCount: 0, travel: 'stay', asides: false } },
+  hall2: { id: HALL2_TOY, layout: hall2ToyLayout, from: '7-1', cfg: { objectiveType: 'sprint', targetCount: 0, travel: 'stay', asides: false } },
+  hall4: { id: HALL4_TOY, layout: hall4ToyLayout, from: '7-1', cfg: { objectiveType: 'sprint', targetCount: 0, travel: 'stay', asides: false } },
+  'golem-hall': { id: LEVEL_79_TOY, layout: hallsToyLayout, from: '7-9', cfg: { objectiveType: 'sprint', goalWords: 'wake him up', targetCount: 0, travel: 'stay', asides: false } }, // (7-9 whole)
+  halls: { id: HALLS_TOY, layout: hallsToyLayout, from: '7-1', cfg: { objectiveType: 'sprint', targetCount: 0, travel: 'stay', asides: false } },
   hall7: { id: HALL7_TOY, layout: hall7ToyLayout, from: '7-1', cfg: { objectiveType: 'sprint', targetCount: 0, travel: 'stay', asides: false } },
   hall8: { id: HALL8_TOY, layout: hall8ToyLayout, from: '7-1', cfg: { objectiveType: 'sprint', targetCount: 0, travel: 'stay', asides: false } },
   // (ENG-STEPFOOT: 7-1's hardest beats: a cracked tile, a gate that answers late)
+  opendoor: { id: OPEN_DOOR_TOY, layout: (s) => openDoorLayout(s), from: '7-1', cfg: { asides: false } },
+  crackwave: { id: WAVE_CRACK_TOY, layout: (s) => crackWaveLayout(s), from: '7-1', cfg: { asides: false } },
   // (DIRECT-58: 7-6's last floor: a finger, his tiles, and the palm that comes a breath late)
   level74: { id: LEVEL_74, layout: level74Layout, from: '7-4', cfg: { asides: false, miniIndex: 4, objectiveType: 'sprint', travel: 'down', ...WORDS_74 }, qa: true }, // (DIRECT-58: 7-4 in gray)
   level76: { id: LEVEL_76, layout: level76Layout, from: '7-6', cfg: { asides: false, miniIndex: 6, objectiveType: 'sprint', ...WORDS_76 }, qa: true }, // (DIRECT-58: 7-6 in gray)
   palm: { id: PALM_TOY, layout: (s) => palmToyLayout(s), from: '7-1', cfg: { asides: false } },
-  opendoor: { id: OPEN_DOOR_TOY, layout: (s) => openDoorLayout(s), from: '7-1', cfg: { asides: false } },
   bodies: { id: TWO_BODIES_TOY, layout: (s) => twoBodiesLayout(s), from: '7-1', cfg: { asides: false } },
   cracks: { id: CRACK_TOY, layout: (s) => crackToyLayout(s), from: '7-1', cfg: { asides: false, travel: 'up' } },
   // (ENG-W6HERD: he leans, and the row goes)
@@ -577,6 +590,8 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   catch: { id: CATCH_TOY, layout: catchToyLayout, from: '7-1', cfg: { asides: false } },
   words: { id: WORDS_TOY, layout: litWordToyLayout, from: '7-1', cfg: { asides: false } }, // ENG-W6HERD
   brink: { id: BRINK_TOY, layout: brinkToyLayout, from: '7-1', cfg: { asides: false } },
+  // (DIRECT-64: 7-1 whole, one road in gray; its door is back over the climb, so it travels up, as 6-4)
+  road71: { id: LEVEL71_TOY, layout: (s) => build71(s), from: '7-1', cfg: { asides: false, travel: 'up' }, qa: true },
 };
 /** may this build open this toy: every one in a DEV build, a `qa` one in the test link's build too; none in the shipped game */
 const opens = (t: { qa?: true } | undefined): boolean => !!t && (devBuild() || (!!t.qa && qaBuild()));

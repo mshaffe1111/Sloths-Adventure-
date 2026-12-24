@@ -18,7 +18,7 @@ const road = (bot: string, setting: S, seed: number, id = CHAIR_WALL_TOY, lay = 
   try { return { r: withFixtureConfig(threadFixtureLevel(id), () => castRun(bot, setting, id, seed)), pics: picturesOf(), chairs: chairsOf() }; } finally { if (was) DIRECT_LEVELS[id] = was; else delete DIRECT_LEVELS[id]; }
 };
 
-for (const [bot, setting, seed] of [['child', 'easy', 2], ['middle', 'normal', 2], ['expert', 'normal', 2]] as const) test(`${bot}, ${setting}: from the bird to the door, both carvings done, both climbs climbed`, () => {
+for (const [bot, setting, seed] of [['child', 'easy', 2], ['middle', 'normal', 2], ['expert', 'normal', 2], /* (he stood on the bench before the last wall till the clock ran out) */ ['child', 'easy', 30]] as const) test(`${bot}, ${setting}: from the bird to the door, both carvings done, both climbs climbed`, () => {
   const { r, pics, chairs } = road(bot, setting, seed);
   assert.ok(r.pass && r.rescues === 0, `${r.end}, ${r.rescues} rescues`);
   assert.deepEqual(pics.filter((q) => q.done).map((q) => q.wall), [0, 1]);

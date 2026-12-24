@@ -95,7 +95,7 @@ function stretch(g: CanvasRenderingContext2D, img: HTMLImageElement, v: V, a: nu
 }
 /** the water it stands in: its top, how deep the post is seen in it (gray or clear), and whether that top moves */
 export interface StiltWater { y: number; deep: number; gray: boolean; moves: boolean }
-export interface Stilt { x: number; /** the underside of the planks it is lashed to */ top: number; /** where it ends: on the ground, or in the water it stands in */ foot: number; w: number; v: V; flip?: boolean }
+export interface Stilt { x: number; /** the underside of the planks it is lashed to */ top: number; /** where it ends: on the ground, or in the water it stands in */ foot: number; w: number; v: V; flip?: boolean; /** its foot is in the grass of a floor: blades stand before the last of it (TURF px), no sawn edge on the turf */ turf?: true }
 /** the share of itself a foot still is, `u` of the way down what is seen of it */
 export const footPlain = (gray: boolean, u: number): number => (gray ? FOOT.plain * (1 - u) * (1 - u * 0.35) : FOOT.clear);
 const footBake = (img: HTMLImageElement, v: V, from: number, n: number, u0: number, u1: number, gray: boolean, q: Cut) => cachedBake(bakes, `foot${v}:${from}:${n}:${gray}:${u0.toFixed(2)}:${u1.toFixed(2)}:${q}`, () => canvas(STILT.wide, n, q, (g) => {
@@ -104,6 +104,20 @@ const footBake = (img: HTMLImageElement, v: V, from: number, n: number, u0: numb
   const f = g.createLinearGradient(0, 0, 0, n);
   for (const u of [0, 0.25, 0.5, 0.75, 1]) f.addColorStop(u, `rgba(0,0,0,${footPlain(gray, u0 + (u1 - u0) * u)})`);
   g.fillStyle = f; g.fillRect(0, 0, STILT.wide, n);
+}));
+/** how high the blades before a foot in the grass stand (px of the world), from under the foot it is laid to */
+export const TURF = 14;
+/** the blades cut out of a foot `n` sheet px high and `wide` wide, from its left: each its middle, half its width and how high it goes (a share of n). Pure */
+export function blades(wide: number, seed: number): Array<{ x: number; half: number; up: number }> {
+  const out: Array<{ x: number; half: number; up: number }> = [];
+  for (let x = 0, i = 0; x < wide; i++) { const r = Math.sin(i * 12.9898 + seed * 78.233) * 43758.5453, u = r - Math.floor(r), half = 7 + 5 * u; out.push({ x: x + half, half: half + 2, up: 0.45 + 0.55 * ((u * 7.3) % 1) }); x += half * 1.7; }
+  return out;
+}
+const turfFoot = (img: HTMLImageElement, v: V, from: number, n: number, q: Cut) => cachedBake(bakes, `turf${v}:${from}:${n}:${q}`, () => canvas(STILT.wide, n, q, (g) => {
+  g.save(); g.translate(STILT.mid, -from); stretch(g, img, v, from, from + n, 1, q); g.restore();
+  g.globalCompositeOperation = 'destination-out';
+  for (const b of blades(STILT.wide, from)) { g.beginPath(); g.moveTo(b.x - b.half, n + 1); g.quadraticCurveTo(b.x - b.half * 0.3, n * (1 - b.up * 0.5), b.x + b.half * 0.35, n * (1 - b.up)); g.quadraticCurveTo(b.x + b.half * 0.5, n * (1 - b.up * 0.4), b.x + b.half, n + 1); g.fill(); }
+  g.fillRect(0, n * 0.62, STILT.wide, n); // (no needle of wood left between two blades)
 }));
 /** the gray's top broken round it: the near side of a ring, and a fainter one outside it */
 const collar = (q: Cut) => cachedBake(bakes, `collar${q}`, () => canvas(200, 48, q, (g) => {
@@ -127,8 +141,10 @@ export function drawStilt(ctx: CanvasRenderingContext2D, img: HTMLImageElement, 
   ctx.save();
   ctx.translate(p.x, p.top);
   if (p.flip) ctx.scale(-1, 1);
-  const a = Math.max(0, (view.y0 - 20 - p.top) / k), b = Math.min((dry - p.top) / k, (view.y1 + 20 - p.top) / k);
+  const grass = p.turf && !wet && p.foot - p.top > TURF * 2 ? TURF : 0;
+  const a = Math.max(0, (view.y0 - 20 - p.top) / k), b = Math.min((dry - grass - p.top) / k, (view.y1 + 20 - p.top) / k);
   if (b > a) stretch(ctx, img, p.v, a, b, k, q);
+  if (grass && p.foot - grass < view.y1 + 4) { const from = Math.round((p.foot - grass - p.top) / k), n = Math.round(grass / k), f = turfFoot(img, p.v, from, n, q); if (f) ctx.drawImage(f, -STILT.mid * k, p.foot - grass - p.top, STILT.wide * k, grass); }
   if (wet && in0 < view.y1 + 4 && low > in0) {
     const from = Math.round((in0 - p.top) / k), n = Math.round((low - in0) / k), was = ctx.globalAlpha, u = (y: number) => (y - wet.y) / wet.deep, u0 = u(in0), u1 = u(low);
     if (wet.moves) for (let i = 0; i < BANDS; i++) { ctx.globalAlpha = was * footPlain(wet.gray, u0 + ((u1 - u0) * (i + 0.5)) / BANDS); stretch(ctx, img, p.v, from + (n * i) / BANDS, from + (n * (i + 1)) / BANDS, k, q); }

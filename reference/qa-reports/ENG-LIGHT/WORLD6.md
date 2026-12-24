@@ -15,6 +15,25 @@ Built on ENG-W6A's base, one commit a look. Stills: `pics-w6/`. World 5's part i
 | behind the front | the sand and shells showed | hidden as in gray water, the trees coming in behind | `openWaterArt.ts` mudTrees, mudShut | d8bbb9c25 | accepted |
 | under 6-1's first bridge | a dark blank | dim far water with a few long lights | `farWater.ts` | c50a8a5a0 | accepted |
 | 6-8's water | turquoise in an ink and gold picture | gold and rose, violet, dark blue; paper at the edge of his colour | `skyHours.ts` w6gold; ENG-W6STROKE's `strokeArt.ts` thinWater | b6448f3ab, 93195c34a | accepted |
+| moss that glows | in the dark nobody saw where he can stand | a thin line of light with moss on every solid top, over the dark; in 6-6 a breath, on the banks alone | `darkTops.ts` | fb656851f, 28394692a | accepted |
+| 6-4's hanging moss | hung on at the picture's top under the sea | drawn up out of the picture over deep open water | `openWaterPiece.ts` hangLift, `life.ts` | b9ad71fb1 | joined |
+| 6-2 gets late | one cream picture for 105 s | from beat 8 the day turns to honey as he goes: the same trees, honey's sky, each trunk and bank in the light of its own place | `hourRow.ts`, `hours` in lay.ts | 47f5f5fdc | accepted |
+| the light's haze in 6-9 | ended in a ruled line across the bank | melts away at its foot | `waterLightArt.ts` footAt | 47f5f5fdc | accepted |
+| water at the rock | its white top stopped in the air, a dark box over the sand | both go on to the rock as far as the light | `openWaterArt.ts` drawPatchEnds, drawBedEnds | 248cc6bbf | sent 7:37 PM |
+| 6-9's forest at noon, upright | with the roof lifted the far trunks met themselves in a diamond: the sky was the painting turned over | the forest closes in crowns over the trunks, cut from 6-9's and 6-2's own paintings; the bright opening kept. Only this picture has the fold: the other ten World 6 skies were looked at | `w6roof-far.webp`, `w6roof-sky.webp`; `tools/art/w6/rooftop.py` | this commit | to be judged |
+
+## Speed (upright pays most; each cut shows the same picture, or a step of one here and there)
+| cut | how | code | commit |
+|---|---|---|---|
+| no backdrop under solid water | soil and water together hide the view's foot | `protoArt.ts` coverLow | 0d3529fd8 |
+| one full-screen shade, not two | the dark carries the edge shade upright too | `scenery.ts` edgeVignette | a77129ba0 |
+| plain smoothing at drawn size | pictures drawn near their own size need no costly smoothing | `plainDraw.ts` | a77129ba0 |
+| no edge shade in its clear middle, no backdrop behind a shut roof | only what shows is stamped | `scenery.ts` vignetteClear, `roofLeafPiece.ts` coversTo | 830aa6a63 |
+| the even dark laid plain | between the lights it is one colour: rectangles, not a stretch | `veilEven.ts` | d66a50349 |
+| no slit at a water's end | 4 to 12 open px kept the whole backdrop drawn at 5 of 24 places | `openWaterArt.ts` underBank | d66a50349 |
+
+THE EARLY WALKS OF 6-9 DO NOT COUNT (1.35, 1.28, 1.11 upright; 1.20 sideways): along the floor he fell into the gray, and the picture jumped to a flag 132 times. 6-1's 0.98 and 1.01 were walked the same way and are not checked. With roadwalk.mjs, no hearts lost, but nothing pressed, so the roof shut: 6-9 upright 1.17, sideways 1.13 of 4-3. The pressed walk is ENG-W6MUD's.
+6-2's passage (DIRECT-62, beside 4-3): 0.73 upright, 1.01 sideways.
 
 ## Not seen
 - The front in the real 6-4: only in a test page at its depth, in the mud toy (6-62) and in 6-1.
@@ -30,3 +49,7 @@ The lock, seeds, drawcheck, the full test list. The first three were refused in 
 - A pale line round a figure on a dark sky is looked for in the sheet first. It was painted there, not drawn by the light.
 - What stops at a moving edge must fade in behind it. The trees stopped at the gray's front in a straight line until they came in over 360 px.
 - A blank under a high place reads as unfinished, even where a dark drop is meant.
+- One full-screen picture costs more than a hundred small ones. Count those first, and ask of each where it is one plain colour or clear.
+- A saving that asks "is ALL of the width covered?" is lost to one open column. Ask it column by column and look at what the narrow ones are.
+- A speed walk must show the level. Count how often its picture jumps, and look at stills of it, before its number is told.
+- A cure is looked at in the state that showed the fault. My first cure for the haze passed its tests and drew worse corners than the line.

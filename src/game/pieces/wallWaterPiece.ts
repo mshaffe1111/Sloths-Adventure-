@@ -5,6 +5,7 @@
  */
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import type { Platform } from '../types.ts';
+import { drawW7Thing } from '../w7FaceArt.ts';
 import { across, type WallWaterRow } from '../wallWater.ts';
 import { drawOldWall, drawWallSplash, drawWallWater, tendWallWater, wallWaterBaked, wallWaterLoad, warmWallWater } from '../wallWaterArt.ts';
 
@@ -28,8 +29,8 @@ class WallWaterPiece implements StagePiece {
     v.x0 = h.x; v.x1 = h.x + h.w; v.y0 = h.y; v.y1 = h.y + h.h;
     this.rows.forEach((w, i) => {
       const [l, r] = w.stone ?? [40, 40];
-      if (w.x1 + r < v.x0 || w.x0 - l > v.x1 || w.top > v.y1 + 40 || w.bottom < v.y0 - 40) return;
-      if (layer === 'under') { drawOldWall(ctx, w, v); if (w.x1 > v.x0 && w.x0 < v.x1) drawWallWater(ctx, w, this.ledges[i], host.t, v); }
+      if (w.x1 + r < v.x0 || w.x0 - l > v.x1 || w.top - (w.crown?.h ?? 0) > v.y1 + 40 || w.bottom < v.y0 - 40) return;
+      if (layer === 'under') { drawOldWall(ctx, w, v); for (const q of w.set ?? []) if (q.x + q.w > v.x0 && q.x - q.w < v.x1 && q.y + 260 > v.y0 && q.y - 420 < v.y1) drawW7Thing(ctx, q.n, q.look, q.x, q.y, q.w, q.flip); if (w.x1 > v.x0 && w.x0 < v.x1) drawWallWater(ctx, w, this.ledges[i], host.t, v); }
       else if (w.x1 + 40 > v.x0 && w.x0 - 40 < v.x1) drawWallSplash(ctx, w, this.ledges[i], host.t, v);
     });
   }

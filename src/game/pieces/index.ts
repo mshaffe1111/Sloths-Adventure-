@@ -65,6 +65,8 @@ import { ROOF_LEAF_PIECE } from './roofLeafPiece.ts'; // (ENG-W6LEAF: before the
 import { HANDS_PIECE } from './handsPiece.ts'; // (ENG-W6LEAF)
 import { FIST_VINE_PIECE } from './fistVinePiece.ts'; // (ENG-W6LEAF)
 import { CLIMB_STONES_PIECE } from './climbStonesPiece.ts'; // (ENG-W6LEAF)
+import { GREAT_BIRD_PIECE } from './greatBirdPiece.ts'; // (ENG-W6LEAF)
+import { STONE_BIRD_PIECE } from './stoneBirdPiece.ts'; // (ENG-W6LEAF)
 import { MISS_FALL_PIECE } from './missFallPiece.ts'; // (ENG-W6LEAF)
 import { SNEEZE_PIECE } from './sneezePiece.ts'; // (ENG-W6LEAF)
 import { WALL_WATER_PIECE } from './wallWaterPiece.ts'; // (ENG-W6LEAF)
@@ -72,7 +74,7 @@ import { STROKE_PIECE } from './strokePiece.ts'; // (ENG-W6STROKE)
 import { NEIGHBOURS_PIECE } from './neighboursPiece.ts'; // (ENG-W6HERD)
 import { DARE_PIECE } from './darePiece.ts'; // [ENG-W5F]
 import { TANK_PIECE } from './tankPiece.ts'; // [ENG-W6TIDE]
-import { BOARDS_PIECE } from './boardsPiece.ts'; // [ENG-W6TIDE]
+import { BOARD_POSTS_PIECE, BOARDS_PIECE } from './boardsPiece.ts'; // [ENG-W6TIDE]
 import { TROUGH_PIECE } from './troughPiece.ts'; // (ENG-W6A)
 import { HULL_PIECE } from './hullPiece.ts'; // [ENG-W6TIDE]
 import { MUD_PIECE } from './mudPiece.ts'; // (ENG-W6MUD)
@@ -102,20 +104,21 @@ import { ROLLER_PIECE } from './rollerPiece.ts'; // (ENG-W6HERD)
 import { LIT_WORD_PIECE } from './litWordPiece.ts'; // (ENG-W6HERD)
 import { GRAY_PIECE } from './grayPiece.ts';
 import { HALL_PIECE } from './hallPiece.ts';
+import { FAR_GRAY_PIECE } from './farGrayPiece.ts'; // (DIRECT-64)
 import { PICTURE_PIECE } from './picturePiece.ts';
 
 /** every kind of runtime piece, in the order they step and draw. (The walking giant stands before everything that moves on its beat:
  *  the thread and the frog line read this step's footfall, and a beat script on another name steps beside it. The ledges' glow comes after
  *  the thread, which marks each score shown that step; the backdrops, the river door and the glints only draw; Dot's lamp after them: it
  *  reads where he ended the step; the hum and the lost watch last, reading where he ended it too: they only hear and speak) */
-export const PIECE_KINDS: PieceKind[] = [RIDE_PIECE, PAD_PIECE, VINE_SNAKE_PIECE, RUNNER_LIANA_PIECE, CHASE_PIECE, ROLLING_PIECE, WHEEL_PIECE, PACER_PIECE, POST_PIECE, COLUMN_DRESS_PIECE, GAIT_PIECE, BEAT_SCRIPT_PIECE, THREAD_PIECE, LET_DOWN_PIECE, FROG_LINE_PIECE, EYES_PIECE, PARADE_PIECE, FRIENDS_PIECE, LEDGE_PIECE, BACKDROP_PIECE, GORGE_PIECE, FALLS_PIECE, MOSS_PIECE, EDGE_EXIT_PIECE, FEATHER_PIECE, DIVE_PIECE, NOOK_PIECE, RIVER_DOOR_PIECE, GLINT_PIECE, LAMP_PIECE, CLAW_PIECE, SHOW_PIECE, HORN_PIECE, WINCH_PIECE, NOTCH_PIECE, VIEW_PIECE, GATE_PIECE, HUNG_PIECE, LINE_PIECE, HUM_PIECE, LOST_PIECE, ROOF_LEAF_PIECE, HANDS_PIECE /* (ENG-W6LEAF: before the open water, whose lights it drives) */, OPEN_WATER_PIECE, NEIGHBOURS_PIECE, DUG_HALL_PIECE, FIREFLIES_PIECE, RINGS_PIECE, BASKET_PIECE, PLANK_PIECE, CLAW_ROOT_PIECE, THE_V_PIECE, LOOK_DOWN_PIECE, DARE_PIECE];
+export const PIECE_KINDS: PieceKind[] = [RIDE_PIECE, PAD_PIECE, VINE_SNAKE_PIECE, RUNNER_LIANA_PIECE, CHASE_PIECE, ROLLING_PIECE, WHEEL_PIECE, PACER_PIECE, POST_PIECE, COLUMN_DRESS_PIECE, GAIT_PIECE, BEAT_SCRIPT_PIECE, THREAD_PIECE, LET_DOWN_PIECE, FROG_LINE_PIECE, EYES_PIECE, PARADE_PIECE, FRIENDS_PIECE, LEDGE_PIECE, BACKDROP_PIECE, GORGE_PIECE, FALLS_PIECE, MOSS_PIECE, EDGE_EXIT_PIECE, FEATHER_PIECE, DIVE_PIECE, NOOK_PIECE, RIVER_DOOR_PIECE, GLINT_PIECE, LAMP_PIECE, CLAW_PIECE, SHOW_PIECE, HORN_PIECE, WINCH_PIECE, NOTCH_PIECE, VIEW_PIECE, GATE_PIECE, HUNG_PIECE, LINE_PIECE, HUM_PIECE, LOST_PIECE, ROOF_LEAF_PIECE, HANDS_PIECE /* (ENG-W6LEAF: before the open water, whose lights it drives) */, OPEN_WATER_PIECE, NEIGHBOURS_PIECE, DUG_HALL_PIECE, FIREFLIES_PIECE, RINGS_PIECE, BASKET_PIECE, PLANK_PIECE, BOARD_POSTS_PIECE, CLAW_ROOT_PIECE, THE_V_PIECE, LOOK_DOWN_PIECE, DARE_PIECE];
 PIECE_KINDS.push(STROKE_PIECE); // (ENG-W6STROKE)
 PIECE_KINDS.push(HULL_PIECE, BOARDS_PIECE, TROUGH_PIECE, LOOK_ALONG_PIECE, TURN_PIECE, TANK_PIECE, TIDE_PIECE); // [ENG-W6TIDE] (after the open water, which the tide moves)
 PIECE_KINDS.push(FOOTPRINTS_PIECE, MUD_PIECE, DOT_PLACE_PIECE, JACKFRUIT_PIECE, BELL_PIECE); // (ENG-W6MUD: Dot after what he digs and what is a danger this step)
-PIECE_KINDS.unshift(GRAY_PIECE); // (a gray toy's backdrop lies under every other piece: ENG-W7FACE)
+PIECE_KINDS.unshift(GRAY_PIECE, FAR_GRAY_PIECE); // (a gray toy's backdrop lies under every other piece: ENG-W7FACE)
 PIECE_KINDS.push(HALL_PIECE); // (DIRECT-59: 7-9's halls, over the gray)
 PIECE_KINDS.push(FACE_PIECE, CRACK_PIECE, WHOLE_PIECE, GREAT_DOOR_PIECE, STAND_IN_HEADS_PIECE, TWO_BODIES_PIECE, PICTURE_PIECE, CHAIR_WALL_PIECE, COPY_HAND_PIECE, CEILING_PIECE, BEAM_PIECE, NIGHT_TREE_PIECE, SLAB_PIECE, SENTRY_PIECE, HEAD_PIECE); // (World 7: ENG-W7FACE, ENG-W7SENTRY, ENG-W7HEAD)
-PIECE_KINDS.push(FIST_VINE_PIECE, SNEEZE_PIECE, CLIMB_STONES_PIECE, MISS_FALL_PIECE); // (ENG-W6LEAF: World 7's)
+PIECE_KINDS.push(FIST_VINE_PIECE, SNEEZE_PIECE, CLIMB_STONES_PIECE, MISS_FALL_PIECE, STONE_BIRD_PIECE, GREAT_BIRD_PIECE); // (ENG-W6LEAF: World 7's)
 PIECE_KINDS.unshift(WALL_WATER_PIECE); // (ENG-W6LEAF: an old wall lies under every other piece)
 PIECE_KINDS.push(ROLLER_PIECE); // (ENG-W6HERD)
 PIECE_KINDS.splice(PIECE_KINDS.indexOf(GRAY_PIECE) + 1, 0, LIT_WORD_PIECE); // (ENG-W6HERD: behind what stands there, and never behind a gray toy's own backdrop)
@@ -210,6 +213,12 @@ export function carryPieces(pieces: readonly StagePiece[], host: PieceHost): boo
 /** a piece draws him this frame in its own pose (StagePiece.drawHero): true when one did */
 export function piecesDrawHero(pieces: readonly StagePiece[], ctx: CanvasRenderingContext2D, host: PieceHost): boolean {
   for (const piece of pieces) if (piece.drawHero?.(ctx, host)) return true;
+  return false;
+}
+
+/** some piece holds him where he is (StagePiece.holdsHim) */
+export function piecesHoldHim(pieces: readonly StagePiece[]): boolean {
+  for (const piece of pieces) if (piece.holdsHim?.()) return true;
   return false;
 }
 

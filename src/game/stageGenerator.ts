@@ -91,7 +91,9 @@ export interface GeneratedStage {
   /** the great tree's limbs (limbLine.ts; pieces/backdropPiece.ts draws them) */
   limbs?: import('./limbLine.ts').Limb[];
   /** (ENG-W5C) up in the crown: where the forest floor behind fades to the view from the trees (direct/lay.ts DirectLayout.crown) */
-  crown?: { from: number; over: number };
+  crown?: { from: number; over: number; trees?: boolean };
+  /** (ENG-LIGHT) the mist in its drops lies as high as the boughs over them (direct/lay.ts, w5GapMist.ts BOUGHS) */
+  boughMist?: boolean;
   /** a direct level's HUM COMPASS point (humPoint.ts; pieces/humPiece.ts): a low hum there, louder as he nears it. Read by nothing else */
   humPoint?: { x: number; y: number; reach?: number };
   /** a direct level's PLACES in the order he meets them, with its words for each (lostWatch.ts; pieces/lostPiece.ts): Dot names the next
@@ -183,6 +185,8 @@ export interface GeneratedStage {
   dug?: import('./dugHall.ts').DugHall[];
   /** Dot is away for the whole level (direct/lay.ts DirectLayout.dotAway; ENG-W6LIGHTS): the engine says none of its own lines */
   dotAway?: true;
+  /** the hour turns as he goes (hourRow.ts, ENG-LIGHT) */
+  hours?: readonly import('./hourRow.ts').HourStop[];
   /** the shrine says nothing as he steps in (lay.ts) */
   shrineQuiet?: true;
   /** or far off from here to here (dotAway.ts) */
@@ -230,6 +234,12 @@ export interface GeneratedStage {
   noses?: import('./sneeze.ts').NoseLaid[];
   /** the floors a miss costs a heart on (missFall.ts, ENG-W6LEAF; pieces/missFallPiece.ts) */
   missFloors?: import('./missFall.ts').MissFloorRow[];
+  /** the small stone birds, each asleep on its petal (stoneBird.ts, ENG-W6LEAF; pieces/stoneBirdPiece.ts) */
+  birds?: import('./stoneBird.ts').BirdLaid[];
+  /** the great stone bird at the stage's end, whose gate is the door (greatBird.ts, ENG-W6LEAF; pieces/greatBirdPiece.ts) */
+  greatBird?: import('./greatBird.ts').GreatBirdRow;
+  /** its door says nothing as he goes in (engine.ts SHRINE_LINE): where the door is somebody who opens her eyes (the great bird; the lead, 12-23) */
+  quietDoor?: true;
   inDark?: import('./roofLeaf.ts').InDark[];
   /** HIS CLIMB PAINTS THE PICTURE (stroke.ts; pieces/strokePiece.ts runs and draws it; direct/lay.ts DirectLayout.stroke, ENG-W6STROKE) */
   stroke?: import('./stroke.ts').StrokeRow;
@@ -297,6 +307,8 @@ export interface GeneratedStage {
   standInHeads?: import('./pieces/standInHeadsPiece.ts').StandInHead[];
   /** rooms seen whole while he is in them (direct/lay.ts Beat.whole, run by pieces/wholePiece.ts) */
   wholes?: import('./pieces/wholePiece.ts').WholeRoom[];
+  /** what stands far off in a gray toy (direct/lay.ts Beat.farGray; pieces/farGrayPiece.ts) */
+  farGray?: import('./pieces/farGrayPiece.ts').FarGray[];
   /** the walls of chairs, and chairs alone (chairWall.ts; direct/lay.ts Beat.chairWalls, Beat.loneChairs; pieces/chairWallPiece.ts) (ENG-W6LIGHTS) */
   chairWalls?: import('./pieces/chairWallPiece.ts').ChairWallLaid[];
   /** the ceilings that stop his head (ceilingStone.ts; direct/lay.ts Beat.ceilings; pieces/ceilingPiece.ts) (ENG-W6LIGHTS) */
@@ -323,8 +335,12 @@ export interface GeneratedStage {
   words?: import('./litWord.ts').LitWordLaid[];
   /** the laid carved walls he can go into (pieces/picturePiece.ts; direct/lay.ts Beat.pictures) */
   pictures?: import('./pieces/picturePiece.ts').PictureLaid[];
+  /** the great face after the last of them (brow.ts): it ends the level by itself */
+  golemBrow?: import('./brow.ts').BrowLaid;
   /** a gray toy: drawn flat, with no paint (pieces/grayPiece.ts) */
   gray?: true | 'night';
+  /** it has no door: a piece of it says when it is over (StagePiece.ends); its exit is only the place the way leads to */
+  endsSelf?: true;
   /** the laid amber eye pairs (eyes.ts; scenery far back, run by pieces/eyesPiece.ts) */
   eyes?: import('./eyes.ts').EyePair[];
   /** the laid frog lines (frogLine.ts; scenery that hops on a walker's footfalls, run by pieces/frogLinePiece.ts) and the scripted

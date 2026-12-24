@@ -32,7 +32,7 @@ export function greatDoorFaults(d: GreatDoorRow, floors: ReadonlyArray<{ x0: num
 export function layGreatDoor(d: GreatDoorRow, put: (p: Omit<Platform, 'id'>) => Platform): GreatDoorLaid {
   const x = d.x - DOOR.w / 2;
   put({ x, y: d.floor - DOOR.h, width: DOOR.w, height: DOOR.h - DOOR.mouth, type: 'solid', art: 'kit' } as Omit<Platform, 'id'>);
-  const jaw = put({ x, y: d.floor - DOOR.mouth, width: DOOR.w, height: DOOR.mouth, type: 'solid', art: 'kit' } as Omit<Platform, 'id'>);
+  const jaw = put({ x, y: d.floor - DOOR.mouth, width: DOOR.w, height: DOOR.mouth, type: 'solid', art: 'kit', shuts: true } as Omit<Platform, 'id'>);
   return { x: d.x, floor: d.floor, toe: d.toe, toeW: d.toeW ?? 90, jaw: jaw.id, ...(d.back ? { back: d.back } : {}) };
 }
 
