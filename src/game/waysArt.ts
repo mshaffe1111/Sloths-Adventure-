@@ -24,10 +24,30 @@ const round = (g: G, r0: number, r1: number, stops: ReadonlyArray<readonly [numb
 
 /** THE TWO WAYS LOOK DIFFERENT BEFORE HE HAS MOVED: outside it is evening, warm, open; inside it is cold and dark, bricks. `wall`: from the wall's own middle on it is inside */
 const OUT = { sky: ['#7b3f55', '#c46a5c', '#f0a070'], stone: '#8d5a55', top: '#e2a888', edge: '#54303a' } as const, IN = { back: '#232833', brick: '#2f3644', stone: '#525b6d', top: '#8b96ab', edge: '#171a22' } as const;
+/** (ENG-W6LEAF) THE EVENING SKY IN BANDS, each one plain color: over a tower the three colors change by a step of one in every band or slower, so nobody sees one, and a plain fill costs a tenth of a
+ *  gradient over the whole picture (4 ms of 27 a frame, 12-23). Counted once a tower */
+const skies = new Map<string, string[]>();
+/** how high a band is (px): a low tower's sky changes faster */
+const bandOf = (top: number, foot: number) => Math.max(4, Math.min(12, (foot - top) / 180));
+export function skyBands(top: number, foot: number): string[] {
+  const key = `${top} ${foot}`, had = skies.get(key); if (had) return had;
+  const C = OUT.sky.map((c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16))), B = bandOf(top, foot), n = Math.max(1, Math.ceil((foot - top) / B - 1e-6));
+  const L = Array.from({ length: n }, (_, i) => { const u = Math.min(1, ((i + 0.5) * B) / (foot - top)) * 2, k = Math.min(1, Math.floor(u)); return `rgb(${C[k].map((v, j) => Math.round(v + (C[k + 1][j] - v) * (u - k))).join(', ')})`; });
+  skies.set(key, L); return L;
+}
+/** the sky of a tower, from x0 to x1, over what is seen of it; behind the hall inside (`hall`) none: that is painted over it whole */
+function drawSky(g: G, top: number, foot: number, hall: readonly [number, number], v: { x0: number; y0: number; x1: number; y1: number }): void {
+  const L = skyBands(top, foot), B = bandOf(top, foot), at = (y: number) => Math.max(0, Math.min(L.length - 1, Math.floor((y - top) / B)));
+  for (let i = at(v.y0), z = at(v.y1); i <= z; i++) {
+    // (each a px under the next, so that no seam shows between them; the first and the last go on as far as is seen)
+    const a = i === 0 ? Math.min(v.y0, top) : top + i * B, b = i === L.length - 1 ? Math.max(v.y1, foot) : top + (i + 1) * B + 1; if (b <= a) continue; g.fillStyle = L[i];
+    if (a < top || b > foot) { g.fillRect(v.x0, a, v.x1 - v.x0, b - a); continue; }
+    if (hall[0] + 1 > v.x0) g.fillRect(v.x0, a, Math.min(v.x1, hall[0] + 1) - v.x0, b - a); if (hall[1] - 1 < v.x1) { const x = Math.max(v.x0, hall[1] - 1); g.fillRect(x, a, v.x1 - x, b - a); }
+  }
+}
 export function drawTower(g: G, r: WaysLaid, wall: readonly [number, number], floors: readonly Platform[], out: { x: number; y: number } | null, v: { x0: number; y0: number; x1: number; y1: number }): void {
-  const m = (wall[0] + wall[1]) / 2, top = r.top - 340, sky = g.createLinearGradient(0, top, 0, r.foot);
-  OUT.sky.forEach((c, k) => sky.addColorStop(k / 2, c));
-  g.fillStyle = sky; g.fillRect(v.x0, v.y0, v.x1 - v.x0, v.y1 - v.y0);
+  const m = (wall[0] + wall[1]) / 2, top = r.top - 340;
+  drawSky(g, top, r.foot, [wall[1], r.x1], v);
   // (the sun, low, on his side)
   g.fillStyle = 'rgba(255, 224, 170, 0.55)'; g.beginPath(); g.arc(r.x0 - 90, r.foot + 6, 96, 0, 7); g.fill();
   g.fillStyle = IN.back; g.fillRect(wall[1], top, r.x1 - wall[1], r.foot - top);
