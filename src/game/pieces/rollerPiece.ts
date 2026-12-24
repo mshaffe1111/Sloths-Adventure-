@@ -6,7 +6,7 @@
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import type { Platform, Vine } from '../types.ts';
 import { sound } from '../audio.ts';
-import { ARMS, clearOf, nearOf, newArmsRun, stepArms, stepVeil, type ArmsRun } from '../stoneArms.ts';
+import { armsView, ARMS, clearOf, nearOf, newArmsRun, stepArms, stepVeil, type ArmsRun } from '../stoneArms.ts';
 import { drawArmsBody, drawCurtain, drawLeftHand, drawRightHand } from '../stoneArmsArt.ts';
 import { drawHeroSloth } from '../vectorArt.ts';
 import { drawLitWord, warmLitWords } from '../litWordArt.ts';
@@ -204,8 +204,8 @@ export class RollerPiece implements StagePiece {
       if (q && !p.climbing && p.vx * (q.y1 - q.y0) > 0 && Math.abs(p.vx) > PRESS && p.vy >= 0 && p.vy < PRESS && p.x > q.x0 && p.x < q.x1 && Math.abs(p.y - slopeAt(q, p.x)) < 9) p.vy = PRESS;
     }
     // (down there: the hands, the bowed head over them, and him; it does not follow him about in it)
-    const last = this.rows.find((l) => { const a = l.edges?.arms; return a && p.x > a.x - 330 && p.x < a.gate.x + 60; })?.edges?.arms;
-    if (last) { const v = ARMS.view; host.frame({ x0: Math.min(last.x + v.x0, p.x - 24), x1: Math.max(last.x + v.x1, p.x + 24), y0: last.floor - v.up, y1: last.floor + 30 }); return; }
+    const at = this.rows.findIndex((l) => { const a = l.edges?.arms; return a && p.x > a.x - 330 && p.x < a.gate.x + 60; });
+    if (at >= 0) { const r = this.stones.find((q) => q.row === at && q.s.little)!.r; host.frame(armsView(this.rows[at].edges!.arms!, this.arms[at]!, p.x, r.gone && r.phase === 'in', host.view.w > host.view.h)); return; }
     // (the whole room in the picture, or as much of a long one as goes in, ahead of him)
     const row = this.rows.find((l) => { const b = (l.catch ?? l.edges)?.bounds; return b && p.x > b[0] - (l.edges ? 90 : 30) && p.x < b[1] + 10; }), room = row && (row.catch ?? row.edges);
     if (row && room) {

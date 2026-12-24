@@ -420,6 +420,8 @@ export interface Box {
   still?: true;
   /** the view may open this wide for it (stagePiece.types.ts FocusBox.wide) */
   wide?: number;
+  /** how fast it opens and closes for it (FocusBox.rate) */
+  rate?: number;
 }
 
 /** what to show of a landing at (x, y): the first of the ledge past it, and the space over it he comes down through. (Upright the
