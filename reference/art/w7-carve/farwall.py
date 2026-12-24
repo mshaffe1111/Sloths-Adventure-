@@ -8,6 +8,7 @@ import court as C
 from court import *
 C.F.FN.clear(); part = C.F.part; W, D = 505, 418; SHADE = np.array((.335, .40, .385), np.float32)
 RAMP = np.array([(0, 12, 30, 25), (.3, 24, 62, 50), (.62, 62, 120, 88), (.82, 122, 174, 124), (1, 214, 236, 190)], np.float32)
+def cool(q): return lerp(q, lum(q)[..., None] * 255 * np.array((.94, 1.03, 1.03), np.float32), .55)
 def lum(q): return (q[..., 0] * .3 + q[..., 1] * .59 + q[..., 2] * .11) / 255
 def green(l): return np.dstack([np.interp(l, RAMP[:, 0], RAMP[:, k]) for k in (1, 2, 3)])
 def asset(p): return np.asarray(Image.open(f'{ROOT}/src/assets/{p}').convert('RGBA')).astype(np.float32)
@@ -31,15 +32,17 @@ def _(o):
                 if p + m > -140 and q + m < W + 140: block(B, p + m, a + t, q - p, b - a - t, s, 1., crack)
     x0 = 160 * S; o.rgb, o.a = B.rgb[:, x0:x0 + o.W].copy(), B.a[:, x0:x0 + o.W].copy()
     # in the shade; toward the water its green light; the line where it has stood
-    v = o.gy / D; up = smooth(.18, 1., v)[..., None]; o.rgb = o.rgb * lerp(SHADE, np.array((.30, .56, .47), np.float32), up) + up * np.array((2, 14, 11), np.float32)
-    o.rgb *= (1 - .30 * smooth(-10, 60, -(o.gy - 70)))[..., None]; wet = smooth(D - 62, D - 34, o.gy); o.rgb *= (1 - .34 * wet)[..., None]
+    o.rgb = cool(o.rgb); v = o.gy / D; up = smooth(.18, 1., v)[..., None]; o.rgb = o.rgb * lerp(SHADE, np.array((.30, .56, .47), np.float32), up) + up * np.array((2, 14, 11), np.float32)
+    far = smooth(210, -10, o.gy)[..., None]; o.rgb = lerp(o.rgb, np.array((112, 142, 134.)), far * .34); wet = smooth(D - 62, D - 34, o.gy); o.rgb *= (1 - .34 * wet)[..., None]
     for a, y, w in ((30, 126, 70), (300, 72, 90), (190, 250, 80), (400, 196, 74)):
         n = Sheet(o.x, o.y, o.w, o.h, a); hang(n, [(a + w * u, y) for u in np.linspace(0, 1, 5)], 2200 + a, .7, 1.7, 2.); o.over(n.rgb * (.42, .52, .45), n.a * (o.a > .5))
     n = Sheet(o.x, o.y, o.w, o.h, 9); hang(n, [(W * u, D - 44 + 2.5 * math.sin(u * TAU)) for u in np.linspace(0, 1, 24)], 2301, .5, .8, 1.); o.over(n.rgb * (.50, .66, .52), n.a)
 @part('gloom', 0, 0, W, 204)
 def _(o):
-    # (over the wall's top the air of the drop: the near picture goes under in it, so no ground is seen behind the chairs. Uneven, as mist lies; it meets itself left to right)
-    x = o.gx / W * TAU; e = 26 * np.sin(x * 2 + .6) + 15 * np.sin(x * 5 + 2) + 8 * np.sin(x * 9 + 1); a = smooth(8, 104, o.gy + e * smooth(150, 40, o.gy)); o.rgb[:] = lerp(np.array((58, 74, 68.)), np.array((24, 34, 31.)), smooth(30, 140, o.gy)[..., None]); o.a = (a * .97).astype(np.float32)
+    # (over the wall's top the air of the drop: the hour's own mist, pale at its top as the mist behind it, dark by where the wall stands. The near picture goes under in it, so no ground is seen behind the
+    #  chairs, and nothing dark hangs in a white sky. Uneven, as mist lies; it meets itself left to right)
+    x = o.gx / W * TAU; e = 20 * np.sin(x * 2 + .6) + 12 * np.sin(x * 5 + 2) + 7 * np.sin(x * 9 + 1); y = o.gy + e * smooth(170, 40, o.gy); a = smooth(4, 92, y); u = smooth(56, 168, y)[..., None]
+    o.rgb[:] = lerp(np.array((158, 184, 176.)), np.array((46, 68, 62.)), u); o.a = (a * .98).astype(np.float32)
 @part('drain', -46, -14, 92, 88)
 def _(o):
     r = [(-44, -8, 88, 24), (-44, 16, 22, 40), (22, 16, 22, 40), (-40, 54, 80, 18)]; paint(o, o.mask('M-24 12 L24 12 L24 60 L-24 60 Z'), (10, 17, 16))

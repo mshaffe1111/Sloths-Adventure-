@@ -90,7 +90,7 @@ export class ClimbStonesPiece implements StagePiece {
         if (ev === 'out' && r === this.from && r.trod && s.places[r.at].y < p.y - STONE.over && p.y <= this.floor + 1) host.moment?.(stoneAgain(this.floor));
         if (ev === 'heard' && s.rival) this.forks[k].find((f) => f.stone === s.rival!.stone && f.place === s.rival!.place)!.tries++;
         this.log.push({ t: host.t, row: k, stone: i, what: ev, at: r.at });
-        if (ev === 'heard') { sound.playStoneHears(); if (s.home) sound.playWhoosh(); } else if (ev === 'in') sound.playPuzzle('lift'); else sound.playRock();
+        if (ev === 'heard') { sound.playStoneHears(); if (s.home) sound.playWhoosh(); } else if (ev === 'in') sound.playStoneMoves(0.25); else sound.playKnock();
       });
     });
   }

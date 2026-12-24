@@ -88,14 +88,14 @@ import { newGlide, glideStep, glideBrake, glideLift, drawGlideLeaf, GLIDE } from
 import { MOSS, MOSS_SETBACK_LINE, mossAt, mossFlagRide, mossJump, mossLand, mossPath, mossS, mossStep, mossValley, type MossPath, type MossRide } from './mossSlide.ts';
 import { mossFaceIn, mossFaceOut, mossFaces, mossFills, type MossFace, type MossFill } from './mossBody.ts';
 import { drawGlideSprite, drawLeafBit } from './leafSprites.ts';
-import { renderScenery, stripsFoot, renderOverlay, vignetteRing, takeVignette, takeVignetteUnder, renderDrift, setBankCuts, setCanopy, setClimb, setLightBackdrop, lightSeen, startLightBackdrop, setBackdropStop, setHourBackdrop, setBackdropStart, letBackdropDown, setReveal, setWeatherAvoid, setThunderOwned, setWeatherFloor, lookFor } from './scenery.ts';
+import { renderScenery, stripsFoot, renderOverlay, vignetteRing, takeVignette, takeVignetteUnder, renderDrift, setBankCuts, setCanopy, setClimb, setLightBackdrop, lightSeen, startLightBackdrop, setBackdropStop, setHourBackdrop, setWholeBackdrop, setBackdropStart, letBackdropDown, setReveal, setWeatherAvoid, setThunderOwned, setWeatherFloor, lookFor } from './scenery.ts';
 import { stageMade } from './creatureAnim.ts';
 import { lateStem, revealSet, setBackdropStage } from './paintedBackdrops.ts';
 import { stageBackdropStem } from './stageBackdrops.ts'; // (ENG-W6A)
 import type { NeighboursPiece } from './pieces/neighboursPiece.ts'; // (ENG-W6HERD)
 import { setHangLift } from './life.ts'; // (ENG-LIGHT)
-import { hourOf, hourOver, newHour, stepHour, type HourState } from './hourRow.ts';
-import { setHourByPlace, setHourShown, setSkyHour, skyHour } from './skyHours.ts'; // (ENG-W6A)
+import { hourOf, hourOver, newHour, newOut, outAt, outShown, stepHour, stepOut, type HourState, type OutState } from './hourRow.ts';
+import { mixHours, setHourByPlace, setHourShown, setSkyHour, skyHour } from './skyHours.ts'; // (ENG-W6A)
 import type { WaterCover } from './protoArt.ts';
 import { drawDarkTops } from './darkTops.ts'; // (ENG-LIGHT)
 import { lightBackdrop, MOOD_LOOK } from './w5LightLook.ts'; // (ENG-LIGHT)
@@ -1134,7 +1134,7 @@ export class GameEngine {
       e.airRide = 0;
     },
     shownBefore: (what) => { const was = e.shown.has(what); e.shown.add(what); return was; },
-    wins: () => { this.fightWon = true; }, // (DIRECT-65: a boss's level won by a piece)
+    wins: (points = 0) => { if (!this.fightWon) this.runScore += points; this.fightWon = true; }, // (DIRECT-65: a boss's level won by a piece)
     toss: (up, vx) => {
       e.player.vy = -up;
       if (vx !== undefined) e.player.vx = vx;
@@ -1807,9 +1807,9 @@ export class GameEngine {
     // (and whether its banks stand in open water: a narrow one is a pillar there, protoArt.ts pillarHold)
     setOpenWaterBanks(!!this.currentStage.openWater?.length, this.currentStage.platforms);
     // (a level whose hour turns as he goes: what is baked stands in its own place's, hourRow.ts, ENG-LIGHT)
-    const hours = this.currentStage.hours;
-    this.hourSt = null;
-    setHourByPlace(hours ? (x, coarse) => hourOver(hours, x, coarse) : null);
+    const hours = this.currentStage.hours, out = this.currentStage.hourOut, own = stageBackdropStem(config.id);
+    this.hourSt = this.outSt = null;
+    setHourByPlace(hours ? (x, coarse) => hourOver(hours, x, coarse) : out && own ? (_x, _coarse, y) => outAt(own, out, y) : null);
     setBoughJoins(this.currentStage.groundLook ? this.platforms.filter((pl) => pl.type === 'solid') : []);
     // (the mixer's stages: the kapok trunks its boughs grow from, scenery only)
     setDecoTrunks(this.proto?.trunks, this.proto?.leaves, this.platforms, this.proto?.water);
@@ -1832,7 +1832,7 @@ export class GameEngine {
     dropMist();
     this.stoodAt = -Infinity;
     this.tellClimb(); // (before its strips are fitted, under the title card)
-    startLightBackdrop(config.worldIndex, lightRow ? MOOD_LOOK[lightRow[0].mood].base : null, lightRow ? lightStem(lightRow[0].mood, lightBy) : undefined, lightRow ? [...new Set(lightRow.map((q) => lightStem(q.mood, lightBy)))] : hours ? hours.slice(1).map((q) => lateStem(hours[0].set, q.set)) : []);
+    startLightBackdrop(config.worldIndex, lightRow ? MOOD_LOOK[lightRow[0].mood].base : null, lightRow ? lightStem(lightRow[0].mood, lightBy) : undefined, lightRow ? [...new Set(lightRow.map((q) => lightStem(q.mood, lightBy)))] : hours ? hours.slice(1).map((q) => lateStem(hours[0].set, q.set)) : out ? [out.set] : []);
     // a stage that hangs its vines from painted boughs (2-4) draws no leafy clump at each liana's top
     setLianaTops(!this.proto?.decor?.some((d) => d.n === 'canopy' || d.n === 'swingFrame'));
     this.paintKit = !!this.proto || (hasKit(config.worldIndex) && paintedKitEnabled() && config.objectiveType !== 'boss_lair');
@@ -4435,7 +4435,7 @@ export class GameEngine {
       if (c.held) continue;
       // (a petal riding a log under a bank is hidden with it: never picked up through the bank)
       if (c.rides && this.riderHidden(c)) continue;
-      if (c.hidden && c.type === 'flower') continue; // (still in the rock of a hall that stands: dugFinds.ts)
+      if (c.hidden && (c.type === 'flower' || c.plain)) continue; // (still in the rock of a hall that stands: dugFinds.ts)
 
       if (c.type === 'cage') {
         // Cage is freed when punched (handled in executePunchHitbox)
@@ -6056,9 +6056,9 @@ export class GameEngine {
       // (the level's own words, laid by Dot (sayLaid): sent bare they were story chatter Tips, Normal's default, drops; ENG-BAT)
       // (her point is ABOUT the want: done when it is calmed, GuideLine.about)
       if (ev.point && say?.point) this.sayLaid(say.point, 4, 'Dot', { about: [run.row.id] });
-      if (ev.progress) sound.playWindChime();
+      if (ev.progress) sound.playKnock();
       if (ev.calmed) {
-        sound.playWindChime();
+        sound.playKnock();
         // (calmed: every line about it, up or waiting, is done at once, and its calmed line is said at once, while it is in view;
         //  a want with no calmed line still closes its lines: GuideQueue.closeAbout. ENG-CAM39)
         if (say?.calmed) this.sayLaid(say.calmed, 4, 'Dot', { closes: run.row.id });
@@ -9291,18 +9291,21 @@ export class GameEngine {
 
   /** the look down a panel closes on, under way (pieces/lookDownPiece.ts): the view's top when it began and at its lowest, and what was held
    *  down the step before */
-  private panelLook: (PanelLook & { id: string; from: number; to: number; held: number }) | null = null;
+  private panelLook: (PanelLook & { id: string; from: number; to: number; held: number; /** a jump pressed on its way back up */ jump?: boolean }) | null = null;
   private stepPanelLook(dt: number) {
     const l = this.panelLook!;
     this.input.update(dt);
-    const now = heldBits(this.input.state), press = (now & ~l.held) !== 0;
+    const now = heldBits(this.input.state), fresh = now & ~l.held, press = fresh !== 0;
     l.held = now;
+    // (a jump that comes after the press that ended it is his, not the look's: stepTravel's rule)
+    if (l.cut && fresh & HELD_JUMP) l.jump = true;
     const on = stepPanelLook(l, press, dt);
     this.camera.y = l.from + (l.to - l.from) * (on ? panelLookU(l) : 0);
     if (on) return;
     this.panelLook = null;
-    // (the press that ended it is spent; a direction still held walks him on)
+    // (the press that ended it is spent; a direction still held walks him on; a jump since then is given him now)
     this.input.dropPresses();
+    if (l.jump) this.jumpBufferTimer = this.forgive.buffer;
   }
 
   // [ENG-W6TIDE] the picture's way along a stretch (lookAlong.ts Travel), under way: and what was held down the step before
@@ -9844,7 +9847,18 @@ export class GameEngine {
   private readonly openAirTop = (x: number): number => (this.nightPiece ? -Infinity : this.openW ? this.openW.airTop(this.camera.x + x) - this.camera.y : Infinity);
   /** ENG-LIGHT: the hour of a level where it turns as he goes (hourRow.ts), a step a frame drawn, by the game's own clock */
   private hourSt: (HourState & { t: number }) | null = null;
+  /** SCOUT-W6: ... or at a moment, once and for good (hourRow.ts HourOut): a put-back leaves it as it is, only a level built anew begins again */
+  private outSt: (OutState & { t: number }) | null = null;
+  private turnHourOut(world: number): void {
+    const out = this.currentStage.hourOut!, was = this.outSt ?? { ...newOut(), t: this.gameTime }, own = stageBackdropStem(this.currentStage.config.id)!;
+    const st = stepOut(out, was, this.player.y, Math.max(0, Math.min(0.1, this.gameTime - was.t))), k = outShown(st.k), done = st.k >= 1;
+    this.outSt = { ...st, t: this.gameTime };
+    setHourShown(mixHours(own, out.set, k));
+    // (the new one's strips are asked for when he reaches the bottom, and the first ones let go when it is over)
+    setWholeBackdrop(world, done ? out.set : own, st.been && !done ? out.set : null, k, done);
+  }
   private turnHour(world: number): void {
+    if (this.currentStage.hourOut) return this.turnHourOut(world);
     const row = this.currentStage.hours, was = this.hourSt;
     if (!row) return;
     const st = was ? stepHour(row, was, this.player.x, Math.max(0, Math.min(0.1, this.gameTime - was.t))) : newHour(row, this.player.x), p = row[st.pair], q = st.two ? row[st.pair + 1] : null;
@@ -11272,7 +11286,7 @@ export class GameEngine {
       if (item.searchFern) return;
       if (item.own) return; // (ENG-W6LEAF: its piece draws it)
       // (a petal still in the rock of a hall that has not fallen: dugFinds.ts, ENG-W7DIG)
-      if (item.hidden && item.type === 'flower') return;
+      if (item.hidden && (item.type === 'flower' || item.plain)) return;
       // (a petal riding a log under a bank is hidden with it, never drawn over the bank's art)
       if (item.rides && this.riderHidden(item)) return;
       if (this.w5?.shut(item)) return;

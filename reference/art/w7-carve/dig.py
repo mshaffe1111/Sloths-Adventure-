@@ -13,6 +13,11 @@ EARTH = np.asarray(Image.open(ROOT + '/src/assets/ground/w7.webp').convert('RGB'
 def tile(o, q, k, x=0, y=0):
     """a picture that runs on into itself, `k` px of the game to one of its own"""
     h, w = q.shape[:2]; mx = np.mod((o.gx - o.x + x) / k, w).astype(np.float32); my = np.mod((o.gy - o.y + y) / k, h).astype(np.float32); return cv2.remap(q, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_WRAP)
+# (Dot's ribbon, as it is painted: src/assets/pickups/ribbon-blue.webp, a dark line round it)
+@part('ribbon', -23, -23, 46, 46)
+def _(o):
+    q = asset('pickups/ribbon-blue.webp'); ys, xs = np.where(q[..., 3] > 20); q = q[ys.min():ys.max() + 1, xs.min():xs.max() + 1]; h, w = q.shape[:2]; k = 37 / max(h, w); paint(o, np.clip(o.bump(0, 0, 22, 22) * 1.1, 0, 1), (255, 226, 150), .6); t = Sheet(o.x, o.y, o.w, o.h, 1); lay(t, q, -w * k / 2, -h * k / 2, w * k, h * k)
+    paint(o, np.clip(nd.gaussian_filter(nd.grey_dilation(t.a, size=(int(3 * S), int(3 * S))), .3 * S), 0, 1), (30, 24, 30), .95); o.over(np.clip(t.rgb * 1.05, 0, 255), t.a)
 # ================ THE BOARD (squares of 50)
 @part('ground', 0, 0, 450, 450)
 def _(o):

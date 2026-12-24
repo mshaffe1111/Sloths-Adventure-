@@ -8,6 +8,7 @@ import { layDirect, type DirectLayout, type Setting } from './direct/lay.ts';
 import { CLIMB_TOY } from './direct/climbStonesHarness.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { MISS, missFaults, newMissRun, stepMiss, type MissFloorRow } from './missFall.ts';
+import { sound } from './audio.ts';
 import type { MissFallPiece } from './pieces/missFallPiece.ts';
 
 const G = 1400, UP = { low: 165, high: 248, top: 412 } as const, AT = { low: 260, high: 460, top: 660 } as const, FREE = 900;
@@ -77,4 +78,12 @@ test('a bad row throws in plain words, and a level without one has no such piece
   assert.throws(() => lay([{ x0: 0, x1: 300, y: G, from: 40 }]), /hop off a step/);
   assert.equal(lay([]).missFloors, undefined);
   assert.deepEqual(missFaults({ x0: 0, x1: 9, y: 5 }, [{ x0: 0, x1: 9, y: 5 }]), []);
+});
+
+test('the one that costs him is heard: he comes down hard, and it hurts; one that costs nothing is not', () => {
+  const said: string[] = [], was = { land: sound.playLand, hurt: sound.playPlayerHurt };
+  sound.playLand = (s = 0.4) => { if (s >= 1) said.push('thud'); }; sound.playPlayerHurt = () => { said.push('hurt'); };
+  try {
+    for (const [k, heard] of [['low', []], ['high', ['thud', 'hurt']]] as const) { said.length = 0; const q = toy('normal'); off(q, k); q.sim.wait(1); assert.deepEqual(said, heard, k); }
+  } finally { sound.playLand = was.land; sound.playPlayerHurt = was.hurt; }
 });

@@ -362,6 +362,13 @@ export const SFX: Record<string, Fx> = {
     }
     os.start(a); os.stop(end);
   },
+  /** [ENG-W5T] the giant wakes (pieces/golemPiece.ts): one long low breath out of a mountain, falling, dust in it; his own voice comes under it (stoneVoice.ts). `arg` 1: he sleeps, the same breath
+   *  slower and far softer */
+  giantBreath(core, _k, arg = 0) {
+    const t = core.ctx.currentTime, d = out(core, 0.8), v = arg ? 0.48 : 1, long = arg ? 1.6 : 1;
+    noise(core, { t, type: 'bandpass', f0: 620, f1: 230, q: 0.9, peak: 0.42 * v, attack: 0.35 * long, dec: 1.1 * long, dst: d, pink: true });
+    noise(core, { t: t + 0.1, type: 'bandpass', f0: 1500, f1: 700, q: 1.2, peak: 0.07 * v, attack: 0.3 * long, dec: 0.8 * long, dst: d, pink: true });
+  },
   /** [ENG-W6HERD] one word out of a very great stone (pieces/rollerPiece.ts, the arms): far down, it swells, opens and is shut off */
   stoneWord(core) {
     const t = core.ctx.currentTime, d = out(core, 0.85);

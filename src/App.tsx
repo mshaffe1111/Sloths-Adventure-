@@ -26,7 +26,7 @@ import { WorldMap } from './game/../components/WorldMap.tsx';
 import { TitleScreen } from './game/../components/TitleScreen.tsx';
 import { letTitleGo } from './components/title/TitleScene.tsx';
 import { StoryPlayer } from './game/../components/StoryPlayer.tsx';
-import { INTRO_PANELS, WORLD_GATE, WORLD_MID, WORLD_STORIES, bossPanels, thornbarkPanels } from './game/story.ts';
+import { INTRO_PANELS, WORLD_GATE, WORLD_MID, WORLD_STORIES, bossPanels, bossSpeaksFirst, thornbarkPanels } from './game/story.ts';
 import { MEMORIES, endTagPanels, finalePanels, loadMemories, nextAfterBoss, saveMemories, withMemory, type MemoryId } from './game/storyChapters.ts';
 import { victoryPanels } from './game/victoryScenes.ts';
 import { WORLDS_DATA } from './game/worldsData.ts';
@@ -750,7 +750,7 @@ export default function App() {
   if (import.meta.env.DEV && typeof window !== 'undefined') {
     (window as unknown as { __story?: (id: string, screen: string) => void }).__story = (id: string, scr: string) => {
       const lvl = id === THORNBARK_LEVEL.id ? THORNBARK_LEVEL : allLevels.find((l) => l.id === id);
-      if (!lvl) return;
+      if (!lvl || (/^boss_(intro|card)$/.test(scr) && !bossSpeaksFirst(lvl))) return;
       setActiveLevel(lvl);
       // ('boss_card': the guardian's card that follows its scene)
       setBossCard(scr === 'boss_card');
@@ -841,7 +841,7 @@ export default function App() {
       return;
     }
     markWorldStorySeen(lvl.worldIndex);
-    if (lvl.objectiveType === 'boss_lair') setScreen('boss_intro');
+    if (lvl.objectiveType === 'boss_lair' && bossSpeaksFirst(lvl)) setScreen('boss_intro');
     else launchEngine(lvl);
   };
 
@@ -1161,6 +1161,9 @@ export default function App() {
     const engine = engineRef.current;
     if (engine?.continueFromCheckpoint()) {
       setScreen('playing');
+      // (the stage never stopped: it is live already, and the title over it is told so. Unsaid, the title stayed up for the whole of its limit, 20 s, on every level, and the stage ran on
+      //  under it: DIRECT-65, 12-24. After the screen has changed, for the title listens only from then on)
+      window.setTimeout(() => window.dispatchEvent(new Event(STAGE_LIVE_EVENT)), 0);
       return;
     }
     restartLevel();

@@ -5,7 +5,11 @@ import sys, os
 H = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H + '/../w7-paint', H + '/../w7-court']
 import court as C
 from court import *
-C.F.FN.clear(); part = C.F.part; W, D, LINE_Y = 210, 884, 520
+C.F.FN.clear(); part = C.F.part
+def cool(o):
+    """the stone under 7-3's hour, a cool wet morning: its brown gone, its moss left as it is (SCOUT-W6, 12-24)"""
+    l = (o.rgb @ np.array((.3, .59, .11), np.float32))[..., None]; moss = smooth(10, 26, o.rgb[..., 1] - (o.rgb[..., 0] + o.rgb[..., 2]) / 2)[..., None]; o.rgb = lerp(lerp(o.rgb, l * np.array((.95, 1.02, 1.02), np.float32), .62), o.rgb, moss)
+W, D, LINE_Y = 210, 884, 520
 @part('terrace', -26, -10, W + 34, D + 20)
 def _(o):
     # (the joint with the dip's earth on its left, from the dip's floor down: dark, so nothing behind shows through)
@@ -18,6 +22,7 @@ def _(o):
         xs = [-(18, 7, 21, 11)[i % 4] if a > 246 else 0, *[W * q + r.uniform(-6, 6) for q in sp[i % 7]], W]
         for k, (p, q) in enumerate(zip(xs, xs[1:])): block(o, p, a, q - p, b - a, 5300 + i * 9 + k, 1., (i, k) in ((1, 1), (4, 0), (8, 1)))
     for a, b, y in ((2, 74, 1), (126, 208, 1), (20, 82, 236), (132, 206, 372)): hang(o, [(a + (b - a) * u, y) for u in np.linspace(0, 1, 5)], 1193 + a + y, .6, .9, 4.)
+    cool(o)
     # the wet foot, with the water's green in it and its line of slime
     wet = smooth(LINE_Y - 34, LINE_Y + 16, o.gy + o.noise(14, 5) * 5) * o.a; o.rgb = o.rgb * (1 - wet[..., None] * (.42, .30, .36))
     hang(o, [(3 + 204 * u, LINE_Y - 12 + 3 * math.sin(u * 9)) for u in np.linspace(0, 1, 14)], 1291, .5, .8, 1.)
