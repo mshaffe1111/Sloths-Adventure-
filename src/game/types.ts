@@ -75,6 +75,8 @@ export interface WorldInfo {
   bossName: string;
   bossTitle: string;
   bossQuote: string;
+  /** its guardian's level, where nobody is to be fought: what it asks, on its card and on the map */
+  lair?: { goalWords: string; description: string };
   ambientType: 'gentle_breeze' | 'river_flow' | 'deep_cave' | 'waterfall' | 'tropical_birds' | 'swamp_croaks' | 'ancient_echo' | 'twilight_crickets' | 'volcanic_hum' | 'thunderstorm';
 }
 
@@ -90,9 +92,9 @@ export interface LevelConfig {
   countSet?: true;
   name: string;
   objectiveType: ObjectiveType;
-  /** what its card asks for in the level's own words, after "This stage:", where it is not the shrine ("wake him up") */
+  /** what its card asks for in the level's own words, after "This stage:", where it is not the shrine ("all four through the hall") */
   goalWords?: string;
-  /** its scene after the fight says the words proposed for it and not the live ones (storyBosses.ts PROPOSED): only a gray toy, till Matt has said yes to them */
+  /** its scene after the fight says the words proposed for it and not the live ones (words710.ts): only a gray toy, till Matt has said yes to them */
   newTalk?: true;
   targetCount: number;
   timeLimit: number;  // seconds (0 = no limit)
@@ -396,6 +398,8 @@ export interface Platform {
   bed?: true;
   /** [ENG-W6TIDE] a floor a tide comes over (tide.ts): ground like any while the water is out, and no place to put him back on while it is under */
   tide?: 'out' | 'under';
+  /** a wall of root bars (fireflies.ts layBars): its top is over his reach, so nothing there may tell him to stand on it */
+  bars?: true;
   /** drawn as bare bark: the branch picture without its bromeliad and moss (draw only) */
   bare?: boolean;
   /** a painted piece draws the rock under this shelf itself (its own floor: the rest nook under its roof): the shelf painter draws its
@@ -409,6 +413,9 @@ export interface Platform {
   /** a boss ledge that starts cracking (becomes fragile) from this phase of the fight */
   crackFrom?: number;
   broken?: boolean;
+  /** a stone that leaves by itself: it goes when he has trodden on it or his friend lets go, and waits again within his reach wherever he comes down (climbStones.ts, twoWays.ts); 'home': it goes too, but only ever comes back where it was (a fork's wrong one): no hold to count on. Set only in the
+   *  level check's view of a stage (climbView.ts, waysCheck.ts), for its walk-under rule */
+  leaves?: true | 'home';
   /** what flies up as it breaks is drawn by its own piece (a cookie's crumbs, w5FeastLook.ts): the engine throws no earth there */
   ownCrumbs?: true;
   /** it gets up and flies when its time is out (a paper bird, strokeBirds.ts): wings are heard, no crumbling */
@@ -459,7 +466,7 @@ export interface Platform {
   /** drawn by a painted piece instead of the platform look: the lift's basket, a step of the carved steps, a porch deck (riverArt.ts), World 4's fern bridge, a bud's pad (patience.ts), a pushed boulder and a pool's floating log (w4Play.ts), and World 4's little mossy rocks to hop (`rock`, protoArt drawRockArt), the mailbox post at a porch's dead end in 2-6 (`post`, a knot: `lip`), and 6-8's ledges in World 6's pieces (`stilt`, w6StiltArt.ts), and a direct level's lip rock under a laid lip's picture (`lipRock`, direct/lay.ts lipRocks) */
   art?: 'lift' | 'steps' | 'porch' | 'frond' | 'boulder' | 'poolLog' | 'orchid' | 'kit' | 'rock' | 'post' | 'stilt' | 'hidden' | 'crownLily' | 'snapStone' | 'lipRock' | 'bud' | 'deck' | 'stumps' | 'limb' | 'claw';
   /** (World 7) one of the old court wall's carved stones lies on it (courtStone.ts): looks only */
-  stone?: 'gate' | 'shaft' | 'mass';
+  stone?: 'gate' | 'shaft' | 'mass' | /** old court wall of any size, laid stone by stone (courtWall.ts) */ 'court';
   /** a piece's own block that IS the level's ground (the feast's tablecloth and cake, w5Feast.ts): a fall may set him back on it (fallPrice.ts), though a
    *  piece draws it (`art` 'kit') */
   ground?: true;
@@ -699,7 +706,7 @@ export interface Collectible {
   searchFern?: true;
   /** a hidden find sits in a Hush Fern and is found by crouching beside it; otherwise it is a Keeper's Bell flower you just touch */
   hidden?: boolean;
-  /** [ENG-W6LIGHTS] a find that lies in plain sight, as itself (plainFindArt.ts), where nobody could crouch: in the water, say. Taken at a touch */
+  /** [ENG-W6LIGHTS] a find that lies in plain sight, as itself (plainFindArt.ts), where nobody could crouch: in the water, say. Taken at a touch. With `hidden` too: buried in the rock of a hall till he digs it up (dugHall.ts DugFalls.prize): not drawn, not taken */
   plain?: true;
   /** how far the search has got, 0..1 (hidden finds) */
   search?: number;

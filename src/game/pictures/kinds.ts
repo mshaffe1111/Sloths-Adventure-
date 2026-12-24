@@ -10,10 +10,10 @@ import { CROSS_FIRST, CROSS_WATER, CrossGame, easier, type CrossEvent, type Cros
 import { drawCross } from './crossArt.ts';
 
 const DIG_SOUND: Readonly<Record<DigEvent, () => void>> = {
-  dig: () => sound.playStep(), seed: () => sound.playFruitPickup(), wobble: () => sound.playRockWarn(), fall: () => {}, land: () => sound.playRock(),
+  dig: () => sound.playStep(), seed: () => sound.playFruitPickup(), wobble: () => sound.playKnock(), fall: () => {}, land: () => sound.playKnock(),
   one: () => sound.playFlowerPickup(4), two: () => sound.playSuperHeart(), rub: () => { sound.playPuzzle('reset'); }, drawn: () => sound.playRespawn(),
   eyes: () => {}, out: () => sound.playCrumble(), wake: () => sound.playCrumble(), carve: () => { sound.playPuzzle('drop'); }, away: () => sound.playWhoosh(), leave: () => {}, done: () => sound.playShrineUnlocked(),
-  face: () => sound.playStoneHears(), bump: () => sound.playRockWarn(), call: () => sound.playFruitWhistle(0.3), tired: () => {},
+  face: () => sound.playStoneHears(), bump: () => sound.playKnock(), call: () => sound.playFruitWhistle(0.3), tired: () => {},
 };
 class DigPicture implements PictureGame<DigEvent> {
   readonly game: DigGame;
@@ -22,7 +22,7 @@ class DigPicture implements PictureGame<DigEvent> {
   get rows() { return this.game.rows; }
   get done() { return this.game.done; }
   get squares() { return this.game.squares; }
-  get found() { return this.game.seeds.filter((q) => q.got).map((q) => ({ x: q.x, y: q.y })); }
+  get found() { return this.game.seeds.filter((q) => q.got).map((q) => ({ x: q.x, y: q.y, ...(q.prize ? { prize: true as const } : {}) })); }
   get moments() { return this.game.moments; }
   place() { return { x: this.game.him.x + 0.5, y: this.game.him.y + 0.5 }; }
   step(dt: number, way: Way | null) { const ev = this.game.step(dt, way); for (const e of ev) DIG_SOUND[e](); return ev; }
@@ -36,7 +36,7 @@ class DigPicture implements PictureGame<DigEvent> {
 }
 
 const CROSS_SOUND: Readonly<Record<CrossEvent, () => void>> = {
-  hop: () => sound.playStep(), bump: () => { sound.playPuzzle('click'); }, step: () => {}, splash: () => sound.playSplash(), sink: () => {}, polite: () => sound.playStoneHears(), turns: () => sound.playRockWarn(), chip: () => { sound.playPuzzle('reset'); }, drawn: () => sound.playRespawn(), seat: () => sound.playFlowerPickup(4), next: () => sound.playFruitPickup(),
+  hop: () => sound.playStep(), bump: () => { sound.playPuzzle('click'); }, step: () => {}, splash: () => sound.playSplash(), sink: () => {}, polite: () => sound.playStoneHears(), turns: () => sound.playKnock(), chip: () => { sound.playPuzzle('reset'); }, drawn: () => sound.playRespawn(), seat: () => sound.playFlowerPickup(4), next: () => sound.playFruitPickup(),
   'put-out': () => sound.playWhoosh(), leave: () => {}, done: () => sound.playShrineUnlocked(),
 };
 class CrossPicture implements PictureGame<CrossEvent> {

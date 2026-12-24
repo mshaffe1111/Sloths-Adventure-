@@ -12,7 +12,7 @@ import { CHAIR, CHAIR_MOMENTS, ChairWall, HIS, leavesUp, ledgeUp, newFallen, new
 import { drawChair, drawCarvingGlow, drawColumn, drawFallenChair, drawHollow, drawLedge, drawLoosePetal, drawSigh, drawWall, drawWave } from '../chairArt.ts';
 
 import { CEIL } from '../ceilingStone.ts';
-import { drawCourtStone, loadCourt } from '../courtStone.ts';
+import { drawCourtStone, loadCourt, type CourtStone } from '../courtStone.ts';
 import { drawLeaving, isGone, KNOCKS, leaves, moodOf, stepLeaving, type Leaving } from '../chairLeaves.ts';
 
 /** a wall as the stage holds it: which picture fills each flight (-1: its order is in the row), its seats' platforms, and its petals */
@@ -62,7 +62,7 @@ export class ChairWallPiece implements StagePiece {
   private readonly court: readonly Platform[];
 
   constructor(private readonly stage: GeneratedStage, easy: boolean) {
-    this.court = stage.platforms.filter((q) => q.stone);
+    this.court = stage.platforms.filter((q) => q.stone && q.stone !== 'court');
     if (this.court.length) loadCourt();
     const by = (id: number) => stage.platforms.find((q) => q.id === id) as Platform;
     this.walls = (stage.chairWalls ?? []).map((laid) => ({ laid, run: new ChairWall(laid.row, easy), seats: laid.seats.map(by), guest: laid.guest < 0 ? undefined : by(laid.guest), petals: laid.petals.map((id) => stage.collectibles.find((q) => q.id === id)), falls: [], near: false, went: [], seen: [], turn: 0, hung: false }));
@@ -103,9 +103,9 @@ export class ChairWallPiece implements StagePiece {
         else if (e.what === 'trod') { if (r.mode === 'goes') sound.playStoneHears(); }
         else if (e.what === 'asks') sound.playStoneHears();
         else if (e.what === 'notme') { sound.playStoneSigh(); if (w.run.wrong.reduce((a, b) => a + b, 0) === 3) host.moment?.(CHAIR_MOMENTS.wrong3); }
-        else if (e.what === 'right') { if (r.mode === 'asks' && e.seat % CHAIR.cols) sound.playFlowerPickup(e.seat % CHAIR.cols); }
+        else if (e.what === 'right') { if (r.mode === 'asks' && e.seat % CHAIR.cols) sound.playLogKnock(true); }
         // (the wrong one goes in with its sigh and no thud over it)
-        else if (e.what === 'out' || (e.what === 'in' && !leavesUp(r) && !ev.some((q) => q.what === 'notme'))) sound.playRock();
+        else if (e.what === 'out' || (e.what === 'in' && !leavesUp(r) && !ev.some((q) => q.what === 'notme'))) sound.playKnock();
       }
       // (going down, they get up and go, on the side he does not)
       if (leavesUp(r)) w.run.seats.forEach((s, i) => {
@@ -131,7 +131,7 @@ export class ChairWallPiece implements StagePiece {
     for (const l of this.lone) {
       if (l.his) { this.his(l, l.his, dt, host, on === l.laid.seat, breath); continue; }
       const rides = on === l.laid.seat, low = l.run.low, e = stepLone(l.run, l.laid, dt, rides, breath, l.laid.animal === null, p.grounded && !this.lone.some((q) => q.laid.seat === on) && !this.walls.some((w) => w.laid.seats.includes(on)) && Math.abs(p.y - l.laid.y) < 200);
-      if (e) { this.log.push({ t: host.t, wall: -1, what: e, seat: this.lone.indexOf(l) }); if (e === 'trod') { sound.playStoneHears(); l.on = p.vx < 0 ? -1 : 1; } else if (e === 'in' && l.laid.down === undefined && l.laid.animal !== null) this.goes(l, animalOf(l.laid.animal), l.laid.x, l.laid.y, l.on > 0 ? -1 : 1, l.laid.water, l.laid.foot); else { sound.playRock(); this.stays(l); } }
+      if (e) { this.log.push({ t: host.t, wall: -1, what: e, seat: this.lone.indexOf(l) }); if (e === 'trod') { sound.playStoneHears(); l.on = p.vx < 0 ? -1 : 1; } else if (e === 'in' && l.laid.down === undefined && l.laid.animal !== null) this.goes(l, animalOf(l.laid.animal), l.laid.x, l.laid.y, l.on > 0 ? -1 : 1, l.laid.water, l.laid.foot); else { sound.playKnock(); this.stays(l); } }
       if (l.laid.animal !== null && l.laid.down === undefined) this.knock(animalOf(l.laid.animal), l.run.seat.trod, dt, breath);
       if (l.laid.animal !== null) peepSeat(l.run.seat, dt, rides, p.x - l.laid.x);
       l.seat.y = l.laid.y + l.run.low;
@@ -142,7 +142,7 @@ export class ChairWallPiece implements StagePiece {
       // (he stands on it: it lets him)
       const s = f.run, on1 = on === f.laid.seat && s.mode !== 'up', e = on1 ? null : stepFallen(s, dt, f.side, p.x, breath);
       f.side = 0;
-      if (e) { this.log.push({ t: host.t, wall: -2, what: e, seat: this.fallen.indexOf(f) }); if (e === 'pushed') sound.playTreeClimb(); else if (e === 'gets') sound.playLog(); else { sound.playLand(0.7); host.shake(0.12); } }
+      if (e) { this.log.push({ t: host.t, wall: -2, what: e, seat: this.fallen.indexOf(f) }); if (e === 'pushed') sound.playKnock(); else if (e === 'gets') sound.playLog(); else { sound.playLand(0.7); host.shake(0.12); } }
       if (s.mode === 'up') { f.seat.x = s.x - CHAIR.w / 2; f.seat.y = f.laid.floor - CHAIR.fallen.seat; }
       f.seat.broken = s.mode === 'gets';
     }
@@ -156,7 +156,7 @@ export class ChairWallPiece implements StagePiece {
     const p = host.player, low = h.low, x = l.laid.x;
     rides ||= !h.there && p.grounded && Math.abs(p.y - l.seat.y) < 1.5 && Math.abs(p.x - x) <= HIS.beside;
     const e = stepHis(h, l.laid.down!, dt, rides, p.vx, breath, p.x - x), w = this.walls.find((q) => q.laid.row.beyond?.x === l.laid.x && q.laid.row.beyond.y === l.laid.y);
-    if (e) { this.log.push({ t: host.t, wall: -1, what: e, seat: this.lone.findIndex((q) => q.laid === l.laid) }); if (e === 'sits') sound.playStoneHears(); else if (e === 'sinks') sound.playPuzzle('lift'); else { sound.playLand(0.5); host.shake(0.08); } }
+    if (e) { this.log.push({ t: host.t, wall: -1, what: e, seat: this.lone.findIndex((q) => q.laid === l.laid) }); if (e === 'sits') sound.playStoneHears(); else if (e === 'sinks') sound.playStoneMoves(0.4); else { sound.playLand(0.5); host.shake(0.08); } }
     if (w && e === 'sits') w.run.sit(true); else if (w?.run.looks && !rides) w.run.sit(false);
     if (w) w.turn = Math.max(0, Math.min(1, w.turn + (w.run.looks ? dt / 0.22 : -dt / 0.3)));
     l.seat.y = l.laid.y + h.low;
@@ -260,7 +260,7 @@ export class ChairWallPiece implements StagePiece {
     const v = host.view, x0 = v.x - 140, x1 = v.x + v.w / v.zoom + 140, p = host.player, breath = breathNow(host.easy);
     // (the wall stands behind the ledges he walks on; a gray toy's flat ground is drawn over all that is behind, so there the wall comes after it, and its ledges once more)
     if (layer === 'back') { if (!this.stage.gray) for (const w of this.walls) if (w.laid.row.x < x1 && w.laid.row.x + CHAIR.cols * CHAIR.col > x0) drawWall(ctx, w.laid.row, w.laid.bed); return; }
-    for (const q of this.court) if (q.x < x1 && q.x + q.width > x0) drawCourtStone(ctx, q.stone!, q.x, q.y, q.width, q.height);
+    for (const q of this.court) if (q.x < x1 && q.x + q.width > x0) drawCourtStone(ctx, q.stone as CourtStone, q.x, q.y, q.width, q.height);
     for (const w of this.walls) {
       const r = w.laid.row, wide = CHAIR.cols * CHAIR.col;
       if (w.near) for (const c of w.laid.carvings) drawCarvingGlow(ctx, c.x, c.floor, host.t);

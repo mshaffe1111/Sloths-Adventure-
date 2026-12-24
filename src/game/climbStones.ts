@@ -135,6 +135,14 @@ export function stoneFace(l: Pick<Stone, 'sleepy' | 'home'>, r: StoneRun): Stone
   return o;
 }
 
+/** the moment the very stone he came to the floor at `y` (its top) from comes out again over his head, he being on that floor or on his way up from it: a line may wait on it (direct/lay.ts Say.on). Each once */
+export const stoneAgain = (y: number): string => `stones:again:${y}`;
+/** the whole floors of a shaft: from wall to wall */
+export const wholeFloor = (c: Pick<ClimbRow, 'x0' | 'x1'>, x0: number, x1: number): boolean => x0 <= c.x0 + 4 && x1 >= c.x1 - 4;
+/** every such moment some beats can bring (direct/lay.ts MOMENT_NAMERS) */
+export const stoneMoments = (beats: ReadonlyArray<{ climbStones?: readonly ClimbRow[]; floors?: ReadonlyArray<{ x0: number; x1: number; y: number }> }>): string[] =>
+  beats.flatMap((b) => (b.climbStones ?? []).flatMap((c) => (b.floors ?? []).filter((f) => wholeFloor(c, f.x0, f.x1)).map((f) => stoneAgain(f.y))));
+
 /** what is wrong with a shaft, in words (none: it may be laid) */
 export function climbFaults(c: ClimbRow, floors: ReadonlyArray<{ x0: number; x1: number; y: number; thin?: number }>, world: { width: number; height: number }): string[] {
   const out: string[] = [], at = `the climbing stones between x ${c.x0} and ${c.x1}`;

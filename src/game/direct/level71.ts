@@ -1,5 +1,5 @@
 /**
- * 7-1 THE OPEN DOOR, ONE ROAD, START TO DOOR, STILL IN GRAY (DIRECT-64; DIRECT-62's plan, reference/design/v2/w7-1-plan.md; the nine beats are ENG-STEPFOOT's, laid in
+ * 7-1 THE OPEN DOOR, ONE ROAD, START TO DOOR (in paint since 12-24, SCOUT-W6; DIRECT-64; DIRECT-62's plan, reference/design/v2/w7-1-plan.md; the nine beats are ENG-STEPFOOT's, laid in
  * openDoorHarness.ts and crackHarness.ts and only moved here). Ask, then go. And a cracked tile does one of two things, and his feet decide which: he goes ON from it, and it was
  * a road; he steps on it and BACK, and it is a weight. Nothing here costs a heart.
  *
@@ -46,7 +46,7 @@ export const LOW_71 = 50;
 /** the one line of the road (dotLinesData.ts) */
 export const LINE_71 = "Cracked tiles. Don't stand still.";
 
-/** its name as a gray toy (threadFixtureStage.ts): it takes 7-1's own place in the game when it is painted */
+/** its name as a toy (threadFixtureStage.ts), till it takes 7-1's own place in the game */
 export const LEVEL71_TOY = '7-51';
 
 const stone = (x0: number, x1: number, y: number, thin?: number): Floor => ({ x0, x1, y, style: 'moss_stone', ...(thin === undefined ? {} : { thin }) });
@@ -69,6 +69,9 @@ export const STARTS_71 = {
   foot: { x: SEVEN.spawn, floor: G }, J: { x: WX + 760, floor: G - 6 * WALL_71.step }, eight: { x: EX + 60, floor: G }, K: { x: KX + BACK_71.home, floor: TOP }, room: { x: RX + 100, floor: TOP }, last: { x: RX - 40, floor: TOP - NINE.high },
 } as const;
 export type Start71 = keyof typeof STARTS_71;
+
+/** a floor of old court wall: a post, a wall or a roof that is not the ground and no low stone to hop over */
+export const isCourt71 = (f: Floor): boolean => { const w = f.x1 - f.x0, h = f.thin ?? 0; return (h >= 90 && w <= 100) || (h === LOW_71 && w > 70) || (h >= 50 && h < 130 && w > 200 && f.y < TOP) || (h === LOW_71 && w === 36 && f.y < G - LOW_71); };
 
 export function build71(s: Setting, from: Start71 = 'foot'): DirectLayout {
   const dy = G - SEVEN.floor, seven = openDoorLayout(s).beats.map((b) => moved(b, b.x0 >= CUT ? IN : 0, dy)), [b8, b9] = crackToyLayout(s).beats;
@@ -96,9 +99,12 @@ export function build71(s: Setting, from: Start71 = 'foot'): DirectLayout {
   ], quiet: Floor[] = [
     stone(RX - 240, RX, TOP - NINE.high, roof - TOP + NINE.high), stone(RX - 340, RX - 240, TOP - NINE.high + 30, roof - TOP + NINE.high - 30),
   ];
+  // (what stands free or hangs over a gate is old court wall, to the pixel the same box: the stumps and great boulders of the ground's painter are not its look. The wall he climbs and the
+  //  ground keep the ground's own. SCOUT-W6)
+  const courts = (b: Beat): Beat => (b.floors ? { ...b, floors: b.floors.map((f) => (isCourt71(f) ? { ...f, stone: 'court' as const } : f)) } : b);
   return {
-    width: Y71.width, height: Y71.height, spawn: { ...STARTS_71[from] }, exit: { x: Y71.door, floor: Y71.last }, gray: true, flagsMet: true,
-    beats: [
+    width: Y71.width, height: Y71.height, spawn: { ...STARTS_71[from] }, exit: { x: Y71.door, floor: Y71.last }, flagsMet: true,
+    beats: ([
       ...seven.slice(0, 2),
       // (his own words, once, off the first tile and on plain stone again: SCOUT-W7's, ruled. On a brand-new save the lesson says it, and he does not: never both, the lead)
       { ...seven[2], says: [{ x: SEVEN.three.crack[1] + 16, text: LINE_71, story: 'Pokey', beforeX: SEVEN.four.home, unless: 'lesson:crumble' }] }, seven[3],
@@ -110,7 +116,7 @@ export function build71(s: Setting, from: Start71 = 'foot'): DirectLayout {
         cracks: V.tiles.map(([a, b, up]) => ({ x0: CUT + a, x1: CUT + b, y: G - up, lands: G + V.deep, home: { x: CUT + V.home, y: G } })),
       },
       // (5: far off in an old tree the great face, asleep, behind him all the way along the light)
-      ...seven.slice(4).map((b, k) => (k ? b : { ...b, farGray: [{ what: 'sleeper' as const, x: IN + SEVEN.five.face + 330, y: G + 6, par: 0.55, from: CUT + V.end - 60, to: IN + SEVEN.five.gate + 260 }] })),
+      ...seven.slice(4).map((b, k) => (k ? b : { ...b, afar: [{ what: 'sleeper' as const, x: IN + SEVEN.five.face + 330, y: G + 6, par: 0.55, from: CUT + V.end - 60, to: IN + SEVEN.five.gate + 260 }] })),
       {
         name: 'W the wall', x0: WX, x1: JX, flags: [{ x: WX + 60, floor: G }],
         floors: [stone(WX, JX, G), stone(WX + C.up[C.plain][0], WX + C.up[C.plain][1], G - C.step * (C.plain + 1), 24), stone(WX + C.wall[0], WX + C.wall[1], G - C.step * 6, C.step * 6)],
@@ -151,7 +157,7 @@ export function build71(s: Setting, from: Start71 = 'foot'): DirectLayout {
         cracks: [{ x0: t0, x1: t1, y: TOP, lands: TOP + K.deep, home }],
       },
       nine,
-      { name: '10 the quiet end', x0: q0 - 50, x1: RX, floors: quiet, words: [{ word: 'MIND', x: Y71.door, y: Y71.last - 195, near: 170 }], farGray: [{ what: 'chairs', x: QX + 440, y: Y71.last - 40, par: 0, from: q0, to: RX, over: Y71.last }] },
-    ],
+      { name: '10 the quiet end', x0: q0 - 50, x1: RX, floors: quiet, words: [{ word: 'MIND', x: Y71.door, y: Y71.last - 195, near: 170 }], afar: [{ what: 'chairs', x: QX + 440, y: Y71.last - 40, par: 0, from: q0, to: RX, over: Y71.last }] },
+    ] as Beat[]).map(courts),
   };
 }
