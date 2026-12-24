@@ -173,6 +173,8 @@ const headSide = () => bake('headSide', -62, -86, 134, 142, (g) => {
 });
 
 const clamp = (v: number) => Math.max(0, Math.min(1, v)), ease = (v: number) => v * v * (3 - 2 * v);
+/** the toes alone, out of the leg's own picture, from 4 px over the bar's top down */
+function toes(ctx: C, x: number, d: 1 | -1) { const p = leg(); if (!p) return; const cut = -4 - p.y, h = p.h - cut; ctx.save(); ctx.translate(x, 0); ctx.scale(d, 1); ctx.drawImage(p.c, 0, cut * Q, p.w * Q, h * Q, p.x, -4, p.w, h); ctx.restore(); }
 /** a wing: its shoulder at (x, y), `turn` 0 pointing up and turning back over her tail, `bend` what the hand is bent by */
 function wing(ctx: C, x: number, y: number, turn: number, bend: number, far: boolean, k = 1) {
   ctx.save(); ctx.translate(x, y); ctx.rotate(turn); if (k !== 1) ctx.scale(k, k);
@@ -210,17 +212,31 @@ function flight(ctx: C, b: GreatBirdPose, t: number) {
   wing(ctx, -4, -176, turn, bend, false);
   ctx.restore();
 }
+/** half turned, between her front and her side: (`bake` has no drawn stand-in for these two: without the painted picture she shows her front's) */
+const breastTurn = () => bake('breastTurn', -112, -268, 224, 230, (g) => { const p = breast(); if (p) g.drawImage(p.c, p.x, p.y, p.w, p.h); });
+const headTurn = () => bake('headTurn', -66, -86, 140, 144, (g) => { const p = headFront(); if (p) g.drawImage(p.c, p.x, p.y, p.w, p.h); });
+/** her half turned to the right, her wings out: the near one behind her, the far one before her, short */
+function halfway(ctx: C, b: GreatBirdPose) {
+  const shut = 1 - ease(clamp(b.wings)), up = ease(clamp(b.open)), rise = up * 6 + (1 - shut) * 7;
+  ctx.save(); ctx.translate(60, -208 - rise); ctx.scale(-0.62, 0.9); wing(ctx, 0, 0, -1.02 - shut * 1.2, 0.02 + shut * 0.8, true, 0.86); ctx.restore();
+  for (const d of [-1, 1]) at(ctx, leg(), d * 36 - 2, 0, 0, d);
+  ctx.save(); ctx.translate(0, -rise); at(ctx, breastTurn(), 0, 0);
+  ctx.save(); ctx.translate(26, -258); at(ctx, headTurn(), 0, 0); at(ctx, mossHead(), -6, 0); const k = b.open < 0.25 ? 0 : b.open < 0.6 ? 1 : 2; at(ctx, eye(k), -5, -4); at(ctx, eye(k), 39, -5, 0, 0.74, 0.94); ctx.restore();
+  wing(ctx, -52, -196, -1.06 - shut * 1.1, 0.0 + shut * 0.5, false, 0.9);
+  ctx.restore();
+}
 /**
- * The whole bird with the bar in her feet; the bar's top middle at (x, y). `dir`: the way she flies. `side`: 0 from the front .. 1 from the side: let it run from 0 to 1 in about 0.2 s as she
- * sets off (she turns), and back as she comes to rest if you like.
+ * The whole bird with the bar in her feet; the bar's top middle at (x, y). `dir`: the way she flies. `side`: 0 from the front .. 1 from the side (greatBird.ts turnAt): between them she
+ * stands half turned; each of the three goes a little narrow as it gives way to the next, never to her edge. Round in the air (1 .. 0.5 .. 1) she comes to face us half turned, and goes.
  */
+export const TURN = { from: 0.26, to: 0.74, narrow: 0.84 } as const;
 export function drawGreatStoneBird(ctx: C, x: number, y: number, b: GreatBirdPose, t: number, dir: 1 | -1 = 1, side = b.phase === 'fly' || b.phase === 'top' ? 1 : 0) {
   ctx.save(); ctx.translate(x, y); if (b.lean) ctx.rotate(b.lean);
-  const turned = side >= 0.5, w = Math.max(0.12, Math.abs(1 - side * 2));
-  ctx.save(); if (side > 0 && side < 1) ctx.scale(w, 1); if (turned) { ctx.scale(dir, 1); flight(ctx, b, t); } else front(ctx, b, t); ctx.restore();
+  const s = clamp(side), how = s < TURN.from ? 0 : s < TURN.to ? 1 : 2, thin = (u: number) => 1 - (1 - TURN.narrow) * clamp(u), w = how === 0 ? thin(s / TURN.from) : how === 1 ? thin(Math.abs(s - 0.5) / 0.24) : thin((1 - s) / (1 - TURN.to)), kx = how ? dir * w : w;
+  ctx.save(); ctx.scale(kx, 1); if (how === 2) flight(ctx, b, t); else if (how) halfway(ctx, b); else front(ctx, b, t); ctx.restore();
   at(ctx, bar(), 0, 0);
   // (her toes lie over the bar)
-  ctx.save(); ctx.beginPath(); ctx.rect(-80, -4, 160, 30); ctx.clip(); if (turned) { ctx.scale(dir, 1); for (const q of [26, -34]) at(ctx, leg(), q, 0, 0, q < 0 ? 1 : -1); } else for (const d of [-1, 1]) at(ctx, leg(), d * 40, 0, 0, d); ctx.restore();
+  ctx.save(); ctx.scale(kx, 1); for (const [q, d] of how === 2 ? [[26, -1], [-34, 1]] : how ? [[34, 1], [-38, -1]] : [[40, 1], [-40, -1]]) toes(ctx, q, d as 1 | -1); ctx.restore();
   ctx.restore();
 }
 const post = () => bake('post', -36, -126, 72, 132, (g) => {
@@ -231,4 +247,4 @@ const post = () => bake('post', -36, -126, 72, 132, (g) => {
 /** the gate she sleeps on: two posts, their feet on the floor at (x, y), their tops 104 px up under the bar's ends */
 export function drawGreatGate(ctx: C, x: number, y: number) { at(ctx, post(), x - 88, y); at(ctx, post(), x + 88, y, 0, -1); }
 /** bakes everything before she is seen */
-export function warmGreatStoneBird() { for (const f of [bar, leg, breast, fold, headFront, mossHead, mossShoulder, tail, body, headSide, post]) f(); for (const q of [true, false]) { arm(q); hand(q); } eye(0); eye(1); eye(2); }
+export function warmGreatStoneBird() { for (const f of [breastTurn, headTurn, bar, leg, breast, fold, headFront, mossHead, mossShoulder, tail, body, headSide, post]) f(); for (const q of [true, false]) { arm(q); hand(q); } eye(0); eye(1); eye(2); }
