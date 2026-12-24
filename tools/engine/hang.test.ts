@@ -35,6 +35,11 @@ test('a tower held at one end only, its foot out over the road (7-2, the first w
   assert.equal(q.name, 'the old wall behind'); assert.deepEqual(q.over, [200, 1000]);
   assert.deepEqual(names(of([road, under, slab(200, 900, 800, 30), slab(210, 930, 74, 90), slab(600, 930, 74, 90)], wall)), []);
 });
+test('a floor of earth in the air, held at one end by a post beside it, 100 px thick (7-1, the last room)', () => {
+  const l = [ground(), slab(480, 400, 40, 600), slab(520, 500, 760, 100)];
+  assert.deepEqual(of(l).map((q) => [q.w, q.over]), [[760, [520, 1280]]]);
+  assert.deepEqual(names(of(l, { houses: [{ x0: 700, x1: 1200, y0: 600, y1: 600, legs: [700, 1200], foot: 1000 }] })), []);
+});
 test('a painted house needs its legs, a column its foot (7-6; 7-7, the post by the thorn gate)', () => {
   const house = (legs: number[]) => ({ houses: [{ x0: 400, x1: 900, y0: 300, y1: 800, legs, foot: 1000 }] });
   assert.deepEqual(names(of([ground()], house([]))), ['painted building']); assert.deepEqual(of([ground()], house([420, 880])), []);

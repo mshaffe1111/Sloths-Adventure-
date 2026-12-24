@@ -12,7 +12,7 @@ export const HANG = {
   /** it looks like a platform: no thicker than this, and so many times as wide as thick. That may float */ thin: 42, flat: 1.6,
   /** ... but longer than this (px) it is a roof or a bridge of stone, not a step */ long: 420,
   /** stone no thicker than this carries no more than so many times its own size: a wall on it stands on air (7-2, SCOUT-W6's find by eye) */ weak: 30, carries: 6,
-  /** a heavy thing (at least so high) whose foot stands out over air at one end by more than `out`, or is a bridge of more than `span` (px), says so too, whatever holds its other end. (7-6's house stands 600 wide over its pit, a column at each end: the lead's yes, 12-24) */ heavy: 120, out: 200, span: 620,
+  /** a heavy thing (at least so high) whose foot stands out over air at one end by more than `out`, or is a bridge of more than `span` (px), says so too, whatever holds its other end. (7-6's house stands 600 wide over its pit, a column at each end: the lead's yes, 12-24) */ heavy: 60, out: 200, span: 620,
 } as const;
 export type Look = 'rock' | 'skinny' | 'long slab' | 'slab of a word' | 'vine';
 export interface Box { id: string; x: number; y: number; w: number; h: number; /** it holds what touches it */ holds: boolean; /** it is held of itself: ground, a column, a room's wall */ held?: string; /** what it is, for the list */ name: string; look?: Look }

@@ -113,7 +113,10 @@ export function build71(s: Setting, from: Start71 = 'foot'): DirectLayout {
   // (no wall narrower than he is, no floor of a thickness the painter has none of: paintcheck. The room's right side and its roof 26 px on, the wall of the way round 50 wide, against K's.
   //  And the wall at its far end 300 over the road: at 130 two flicks took him over it, down behind it, and nothing brought him back: road71Stuck.ts)
   const U = NINE.under, wide = RX + NINE.w + 24;
-  nine.floors = nine.floors!.map((f) => (f.x1 === wide ? { ...f, x1: wide + 26 } : f.x0 === RX + U.left - 30 ? { ...f, x0: RX + U.left - 40, x1: RX + U.left + 10 } : f.x0 === RX + U.wall ? { ...f, y: TOP - 300, thin: 300 + U.deep } : f.thin === 60 ? { ...f, thin: 50 } : f));
+  nine.floors = nine.floors!.map((f) => (f.x1 === wide ? { ...f, x1: wide + 26 } : f.x0 === RX + U.left - 30 ? { ...f, x0: RX + U.left - 40, x1: RX + U.left + 10 } : f.x0 === RX + U.wall ? { ...f, y: TOP - 300, thin: 300 + U.deep } : f.thin === 60 ? { ...f, thin: 50 } : f)).map((f) => (f.y === TOP && f.thin === 100 ? { ...f, stone: 'court' as const } : f));
+  // (its floor was earth in the air too, and the way round under it hung on nothing: columns, one row under the floor and one from the way round to the ground. ENG-W6MUD, 12-24)
+  const under9 = [30, 265, 500, 730].map((x) => RX + x);
+  nine.houses = [columns(under9, TOP + 100, TOP + U.deep), columns([RX + U.left + 25, ...under9, RX + U.wall + 30], TOP + U.deep + 50, G)];
   const longFace: FaceRow = { x: JX + L.face, floor: G, rise: L.tall - 26, answer: { x: JX + L.gate, floor: G, gate: L.tall, rest: L.rest }, groove: [{ x: JX + L.face + 60, y: G + 100 }, { x: JX + L.gate, y: G + 100 }, { x: JX + L.gate, y: G + 4 }] };
   const [t0, t1] = [KX + K.tile[0], KX + K.tile[1]], home = { x: KX + K.home, y: TOP };
   const q0 = QX - 400, /** (over the road: laid with Q, whose gate stands on it) */ over: Floor[] = [
