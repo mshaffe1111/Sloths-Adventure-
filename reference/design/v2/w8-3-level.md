@@ -13,7 +13,7 @@ In the toy my quick hand takes 1:23, the ordinary one 1:33, the slow one 1:55 (s
 | **4. The other troop** | The pale one throws him back, once for sure. Then early and low, under her hands | 0:08 | as it is |
 | **5. The chain** | Flick to grab the next one on. Whom he does not grab matters. Then all four let go, across the moon | 0:19 | as it is |
 | **6. The quiet place** | They land in a heap, on a wide bough, the moon behind them. Nobody throws anybody. The old one sits there. **Behind her back somebody very small peeps out, with a jar of light.** If he stands still, thumb off, she comes, holds it up to his face, looks at him, and runs back. He may walk straight on | 0:14 | new |
-| **7. No floor** | The high climb. Once, a wide shadow crosses the moon, and all eyes shut for a breath | 0:15 | the shadow is new |
+| **7. No floor** | The high climb. A wide shadow crosses the moon, **and that is the breath in which the pair shuts its eyes** *(ruled)* | 0:15 | the shadow is new |
 | **8. His turn** | Twelve babies. The last one holds on; it is the one with the jar | 0:25 | as it is; who she is, is new |
 | **9. The way out** | She LENDS him her light: points at the jar, lays her cheek on her hands, points to where it will get light. He walks on by it, the only light on the bough, and half of the lights in it are nodding: 8-4's. Behind him the eyes go back to their game | 0:14 | new |
 
@@ -23,7 +23,7 @@ In the toy my quick hand takes 1:23, the ordinary one 1:33, the slow one 1:55 (s
 | Lesson | First met | Asked for later |
 |---|---|---|
 | Hands up: now | the first monkey, over a floor | everywhere |
-| Lean | the first sleeper; she shows it, and swings him wider herself at 2.6 s | **one monkey in the high climb is reached only by a lean:** she shakes him, and helps only after 8 s. Again with the two high mothers in his turn |
+| Lean | the first sleeper; she shows it, and swings him wider herself at 2.6 s | **one monkey in the high climb is reached only by a lean:** she shakes him, a pale thumb on the glass goes over to that side, and she helps only after 8 s. Again with the two high mothers in his turn |
 | Early and low | the pale one, who gets everybody once | the pale one at the top of the high climb |
 | A pale one is no friend | the thieves | the chain |
 | Shut eyes don't catch | the sleeper | the pair in the high climb; the shadow; the mothers in his turn |
@@ -36,7 +36,7 @@ In the toy my quick hand takes 1:23, the ordinary one 1:33, the slow one 1:55 (s
 
 ## Flags, hearts, Dot, words
 - **Six flags,** where the toy has them: one before each climb, and the quiet place is one of them.
-- **A fall:** in the toy it costs nothing and he is back in a second. For the level I would take a heart, but **never twice at the same place,** and none in the first climb. *Your ruling.* Slower swings after two misses stay, and nobody says so.
+- **A fall:** in the toy it costs nothing and he is back in a second. In the level it takes a heart, but **never twice at the same place,** and none in the first climb *(ruled)*. Slower swings after two misses stay, and nobody says so.
 - **The thumb that never lifts** stands where he was set back: the rule all toys share.
 - **Dot** has her lines on the first bough and is then quiet. She flies beside him and is no help: they are not her monkeys.
 - **Words, from SCOUT-W7's `w8-words.md`:** goal "Let the night monkeys throw you across."; journal "Some monkeys threw me across the night. I've never been so fast. Nobody asked me." The clue "Moon Shadow" stays true only if the shadow of part 7 is in. In the picture only two lines: "Hold to a side: wider!" and "Your turn!". The toy also has "Let go early, and low!": I would try without it.
@@ -50,11 +50,9 @@ In the toy my quick hand takes 1:23, the ordinary one 1:33, the slow one 1:55 (s
 | The four, the fireflies, the gate | in the game |
 | **The monkeys** | **nothing.** World 4's capuchin is another animal by day: small eyes, and a thief. Here the eyes are the rule |
 
-**Two things to rule:**
-1. **Two moons.** `w8`'s far picture has a big full moon painted in, and ours must stand exactly where the four fly. Either that moon comes out of the far picture, or ours goes and they fly past the painted one, wherever it happens to be. I am for taking it out.
-2. **8-4 has the same sky** in SCOUT-W7's journey (`w8` for both). Your rule for 8-1 and 8-2 was that neighbours may not share one. 8-2 has `w8night`, so 8-4 could take that; but `w8night` has a full moon and a lake, and I have not looked at 8-4 in front of it.
+**Ruled (the lead, 12-24):** one moon: the painted one goes out of the far picture for this level, and ours stands where the four fly. 8-3 keeps `w8`; 8-4 gets another sky (DIRECT-68 chooses).
 
-## New pictures, in the order I would buy them
+## New pictures, in the order I would buy them (sizes and poses: `w8-3-paint.md`)
 1. **The night monkey, in parts:** body with head, two arms, the feet on the bough. She swings, reaches, shakes and holds, and that is all turning arms. **Not frames: her eyes are drawn by code on top,** because they look where he will fly. With it: eyes shut, asleep.
 2. **The pale one, same parts,** and two of her own: one hand over her mouth; both, helpless with laughter. She must be told apart in a gray still, as now.
 3. **The moon alone,** large, and the far picture without one.
@@ -66,7 +64,7 @@ In the toy my quick hand takes 1:23, the ordinary one 1:33, the slow one 1:55 (s
 
 ## Work, and what I am not sure of
 - **New engine pieces, small:** eyes that open and follow (the eyes are built, the row is not); the smallest one in the quiet place; the shadow with everybody's eyes in part 7; the pale one who throws up, for the find.
-- **The shadow and the pair may be too much together.** In the high climb two monkeys already shut their eyes by turns, and both for 1 s. I would let the shadow BE that breath, the first time, and test it on the slow hand: that climb is where it loses most today, 3 tries of its 4.
+- **The shadow in the high climb** is to be tried on the slow hand first: that climb is where it loses most today, 3 of its 4 tries.
 - **Three levels in the air** (8-3, 8-5, 8-6): your ruling says 8-3 changes if two feel alike. The chain and his turn are what neither of the others has.
 - **Is he the ball for too long before he does something?** His own turn comes at about 1:30. The chain, where he builds something, comes at 0:42. If Matt is bored before that, the sleepers can lose one throw.
 - **Speed: not measured.** About six monkeys in one picture sideways, plus the chain; each is a body, two arms and two eyes. To be measured with real parts and `w8` behind, before the rest is bought.

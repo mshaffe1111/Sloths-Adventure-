@@ -1,5 +1,5 @@
 /**
- * 8-3's MONKEYS PLAYED BY REAL TOUCHES (ENG-W5E): node tools/testlink/troopplay.mjs <out dir> --url http://127.0.0.1:5830/ [--react 0.3] [--way alone] [--shape up|side] [--secs 60] [--seed 1] [--shots 0.25] [--any yes: it grabs whoever reaches, the pale one too]
+ * 8-3's MONKEYS PLAYED BY REAL TOUCHES (ENG-W5E): node tools/testlink/troopplay.mjs <out dir> --url http://127.0.0.1:5830/ [--react 0.3] [--way alone] [--shape up|side] [--secs 60] [--seed 1] [--shots 0.25] [--any yes: it grabs whoever reaches, the pale one too] [--stiff yes: it never leans]
  * The hand sees only what a child sees: a monkey opens its eyes wide and holds up its hands (TroopPiece `next`), and `react` s later (give or take 0.06) it flicks up. It walks right with a slide.
  */
 import fs from 'node:fs';
@@ -8,7 +8,7 @@ import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const out = process.argv[2], arg = (k, d) => { const i = process.argv.indexOf(`--${k}`); return i > 0 ? process.argv[i + 1] : d; };
 fs.mkdirSync(out, { recursive: true });
-const react = +arg('react', 0.3), shape = arg('shape', 'up'), secs = +arg('secs', 60), every = +arg('shots', 0), blind = arg('blind', '') === 'yes', any = arg('any', '') === 'yes';
+const react = +arg('react', 0.3), shape = arg('shape', 'up'), secs = +arg('secs', 60), every = +arg('shots', 0), blind = arg('blind', '') === 'yes', any = arg('any', '') === 'yes', stiff = arg('stiff', '') === 'yes';
 let seed = +arg('seed', 1); const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
 const [width, height] = shape === 'up' ? [390, 844] : [844, 390];
 const b = await chromium.launch({ args: ['--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required'] });
@@ -29,7 +29,7 @@ const steer = async (d) => { if (d === side) return; if (side) await up(1); side
 // it lets go when it sees the hands go up; a hand that sees nobody ask for a whole swing holds to a side (the toy says so); by the babies it leans for the high mothers as it sees them open their eyes
 const hand = async (now, asks, lean) => {
   if (blind) { if (!due) due = now + 200 + rnd() * 1500; } else { if (asks && !was && !due) due = now + (react + (rnd() - 0.5) * 0.12) * 1000; was = asks; }
-  if (!blind) await steer(lean);
+  if (!blind) await steer(stiff ? 0 : lean);
   if (due && now >= due) { await flick(); due = 0; was = !blind; idle = now; }
 };
 while (Date.now() - wall0 < secs * 1000) {

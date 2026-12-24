@@ -9,6 +9,7 @@ import { drawHeroSloth } from '../vectorArt.ts';
 import { sound } from '../audio.ts';
 import { CHAIN, beatOf } from '../chain.ts';
 import { FreshThumb } from '../freshThumb.ts';
+import { put } from '../handsArt.ts';
 import { ChainRun, drawLink } from './chainRun.ts';
 import { LINGERS, TEACH, TROOP, caughtBy, eyesOpen, flown, onward, flyStep, leanIn, openFor, handsAt, hangAt, throwAt, wayAt, whirlAt, type Fly, type MonkeyRow, type TroopRow } from '../troop.ts';
 
@@ -18,7 +19,7 @@ const BOX = { x0: 0, x1: 0, y0: 0, y1: 0, wide: 1.6 };
 
 export class TroopPiece implements StagePiece {
   readonly kind = 'troop';
-  readonly layers: readonly PieceLayer[] = ['world'];
+  readonly layers: readonly PieceLayer[] = ['world', 'screen'];
   /** who has him (-1 none), the swing's phase, how far it leans */
   by = -1;
   phase = 0;
@@ -344,7 +345,17 @@ export class TroopPiece implements StagePiece {
     for (const d of [-1, 1]) { ctx.fillStyle = '#f29a2e'; ctx.beginPath(); ctx.arc(x + d * 12.5, y - 60, 12.5 + 3.5 * up, 0, 7); ctx.fill(); ctx.fillStyle = '#1c1a20'; ctx.beginPath(); ctx.arc(x + d * 12.5 + (lx / n) * 5, y - 60 + (ly / n) * 5, 5.5, 0, 7); ctx.fill(); }
   }
 
-  draw(ctx: CanvasRenderingContext2D, _l: PieceLayer, host: PieceHost) {
+  /** how, without a word: a pale thumb on the glass goes over to that side, and stays there (where only his own lean gets him on, and he has not found it) */
+  private thumbShows(ctx: CanvasRenderingContext2D, host: PieceHost) {
+    const m = this.row.monkeys[this.by];
+    if (!m?.does || this.rocks < 0 || this.thumb || this.shows >= 0 || this.idle < TEACH.fidgets || this.idle > m.does) return;
+    const v = host.view, up = v.h > v.w, u = ((this.idle - TEACH.fidgets) / 1.7) % 1, go = Math.min(1, Math.max(0, (u - 0.18) / 0.25)), k = go * go * (3 - 2 * go);
+    ctx.save(); ctx.scale(1 / v.zoom, 1 / v.zoom);
+    put(ctx, 'thumb', 0, v.w * v.zoom * (up ? 0.26 : 0.16) + this.side() * 62 * k, v.h * v.zoom * (up ? 0.8 : 0.74), up ? 1 : 0.9, 0.92 * Math.min(1, u * 8, (1 - u) * 7));
+    ctx.restore();
+  }
+  draw(ctx: CanvasRenderingContext2D, l: PieceLayer, host: PieceHost) {
+    if (l === 'screen') return this.thumbShows(ctx, host);
     const v = host.view, p = host.player;
     // (the moon the whole chain flies across)
     for (const m of this.row.monkeys) if (m.chain?.all) { ctx.fillStyle = '#e9e3cc'; ctx.beginPath(); ctx.arc(m.x + 830, m.y - 240, 330, 0, 7); ctx.fill(); }
