@@ -48,3 +48,11 @@ Not met in play, only checked by name: heart, fruit, leaf, extra life, rock, bou
 - Each random game on the real page starts from a place I put him on, with full hearts. The big table is the touch code alone, without the page (`two-thumbs.ts`, here beside this).
 - Headless Chrome, not a phone: no palms, no sweat, no real ears. How loud or how pretty a sound is I can't say.
 - I did not play these levels to the end.
+
+## The pad push that did nothing: where and when (asked by the lead, 1:58 PM)
+
+- **Where:** 1-10 (Venom Fang), sideways 844 x 390, drawn pad on the left, Normal. Pokey set down at x 900, y 560, on the floor.
+- **When:** about 10 s after the stage was opened. It was the first game of that run (dice 31), and the first touch in it.
+- **The thumb:** down on the pad's half at (200, 238), 46 ms still, then left to (58, 238) in 200 ms in steps of 16 ms, then held 120 ms. No other finger on the glass. After it the game held neither left nor right.
+- **What was different that time:** the stage was opened straight from the boss's VICTORY screen, where the run before had ended. The four tries that went well came from play, not from there. I have not tried that road again, so it is a lead to follow, not a cause.
+- **To run it:** a dev server of the tree on 5199; `OUTD=<folder> node th.mjs 5199 pad sideways 5432 ps`; beat the boss or open his victory screen; then `python3 padfuzz.py 5432 pad 12 31 1-10 900 560`. A bad push is printed with its whole trace. (`th.mjs` names my own clone's path in its third line.)
