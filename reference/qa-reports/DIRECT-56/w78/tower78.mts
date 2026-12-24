@@ -9,10 +9,10 @@ const { setDifficulty } = await import(R + 'src/game/difficulty.ts');
 const { waysFaults } = await import(R + 'src/game/twoWays.ts');
 const { memStorage, withLocalStorage } = await import(R + 'src/game/saveFill.ts'), { keepThanks } = await import(R + 'src/game/friendThanked.ts');
 const mem = memStorage(); if (process.env.THANKED) keepThanks(mem as never);
-const ID = '7-96', runs = Number(process.argv[2] ?? 20), ONE = process.argv[3], N = FLIGHTS.length;
+const REAL = !process.env.TOY, ID = REAL ? '7-8' : '7-96', runs = Number(process.argv[2] ?? 20), ONE = process.argv[3], N = FLIGHTS.length;
 const HANDS: any = { sure: { wait: 0.05, x: 0, t: 0, half: 0, ahead: true, first: 0.75, learns: 0.35, off: 0.05, wrong: 0 }, ordinary: { wait: 0.35, x: 14, t: 0.06, half: 0.03, first: 0.35, learns: 0.25, off: 0.16, wrong: 0.33 }, child: { wait: 0.9, x: 26, t: 0.12, half: 0.16, first: 0.2, learns: 0.18, off: 0.28, wrong: 0.5 } };
 const rnd = (seed: number) => { let a = seed * 2654435761 >>> 0; return () => { a = (a + 0x6d2b79f5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
-function on<T>(easy: boolean, fn: () => T): T { const had = DIRECT_LEVELS[ID]; DIRECT_LEVELS[ID] = { id: ID, layouts: [{ normal: layout78('normal'), easy: layout78('easy') }] }; setDifficulty(easy ? 'easy' : 'normal'); try { return withLocalStorage(mem, () => withFixtureConfig(threadFixtureLevel(ID), fn)); } finally { setDifficulty('normal'); if (had) DIRECT_LEVELS[ID] = had; else delete DIRECT_LEVELS[ID]; } }
+function on<T>(easy: boolean, fn: () => T): T { const had = DIRECT_LEVELS[ID]; if (!REAL) DIRECT_LEVELS[ID] = { id: ID, layouts: [{ normal: layout78('normal'), easy: layout78('easy') }] }; setDifficulty(easy ? 'easy' : 'normal'); try { return withLocalStorage(mem, () => (REAL ? fn() : withFixtureConfig(threadFixtureLevel(ID), fn))); } finally { setDifficulty('normal'); if (had) DIRECT_LEVELS[ID] = had; else delete DIRECT_LEVELS[ID]; } }
 type Sp = readonly [number, number];
 interface Node { i: number; k: 'floor' | 'way' | 'spot' | 'first' | 'ledge' | 'stone' | 'then' | 'stair' | 'top' | 'low'; j: number; in: boolean; a: Sp; h: number }
 const nodes: Node[] = [{ i: -1, k: 'floor', j: 0, in: false, a: [-400, 300], h: 0 }];
@@ -26,7 +26,7 @@ STAIR.forEach((l: any, j: number) => nodes.push({ i: N, k: 'stair', j, in: false
 CROSSINGS.forEach((i: number) => { const b = footOf(i), me = !!FLIGHTS[i].inside, low = b - (footOf(i) - footOf(i - 1) - (FLIGHTS[i - 1].his ?? 240)); nodes.push({ i, k: 'low', j: 0, in: me, a: [0, 300], h: low }, { i, k: 'low', j: 1, in: me, a: me ? [10, 65] : [90, 160], h: b - 80 }); });
 const mid = (a: Sp) => (a[0] + a[1]) / 2;
 
-function climb(hand: string, seed: number, easy: boolean, cap = 700, wild = 0) {
+function climb(hand: string, seed: number, easy: boolean, cap = 700, wild = 0, lose = NaN) {
   return on(easy, () => {
     const sim: any = new RealPlay(ID, 1); sim.safe = false; delete sim.e.updateCamera; const p = sim.p, w = sim.e.pieces.find((q: any) => q.kind === 'ways'), H = HANDS[hand], r = rnd(seed), off = (n: number) => (r() * 2 - 1) * n;
     const X = () => p.x - TOWER78.x0, h = () => TOWER78.foot - p.y, s = () => w.runs[0], row = w.rows[0], isIn = () => X() > 320, U = () => (isIn() ? 640 - X() : X());
@@ -50,13 +50,16 @@ function climb(hand: string, seed: number, easy: boolean, cap = 700, wild = 0) {
     const out = (i: number) => { const q = s().stones[i]; return q.out >= 1 && (q.good || (!FLIGHTS[i].clock && h() > footOf(i) + (FLIGHTS[i].spot ?? 0) + 24) || q.stay < 3.4); };
     const rank = (id: string) => row.stands.findIndex((q: any) => q.id === id);
     if (wild) {
-      const j = seed % N, me = row.stands[rank(CROSSINGS.includes(j) ? `through ${j}` : FLIGHTS[j].first ? `s${j - 1}` : `s${j}`)], q = s(); Object.assign(q, { at: me.id, doing: 'waits', eyes: 1, x: me.x, y: me.floor }); const n = rank(me.id);
+      const j = seed % N, me = row.stands[rank(CROSSINGS.includes(j) && FLIGHTS[j].first ? `through ${j}` : FLIGHTS[j].first ? `s${j - 1}` : `s${j}`)], q = s(); Object.assign(q, { at: me.id, doing: 'waits', eyes: 1, x: me.x, y: me.floor }); const n = rank(me.id);
       row.stones.forEach((z: any, i: number) => { if (rank(z.by) < n) Object.assign(q.stones[i], { out: 1, good: true }); }); row.treads.forEach((z: any, i: number) => { if (rank(z.by) < n) q.treads[i].done = true; }); row.changes.forEach((z: any, i: number) => { if (rank(z.to) <= n) q.shut[i] = 1; });
       row.lifts.forEach((l: any, i: number) => { const on = l.through.filter((z: string) => rank(z) <= n); q.liftY[i] = row.stands[rank(on.at(-1) ?? l.through[0])].floor; });
       const l = FLIGHTS[j].ledges[0]; f({}); Object.assign(p, { x: TOWER78.x0 + (FLIGHTS[j].inside ? 640 - mid(l.at) : mid(l.at)), y: TOWER78.foot - footOf(j) - l.up, vx: 0, vy: 0, grounded: true });
       while (t < wild) { p.hp = Math.max(p.hp, 3); const n = 1 + Math.floor(r() * 18), a = r(), b = r(); for (let k = 0; k < n && t < wild; k++) f({ ...(a < 0.45 ? { right: true } : a < 0.9 ? { left: true } : {}), press: k === 0 && b < 0.6, jump: b < 0.6 && k < 9, punch: k === 0 && b > 0.85 }); }
     }
+    let back = '';
     while (!over()) {
+      // (a life lost up here: the engine's own way back to the flag)
+      if (h() > lose) { lose = NaN; const from = h(); sim.e.respawnAtCheckpoint('hurt'); for (let k = 0; k < 90; k++) f({}); back = `${Math.round(from)}>${Math.round(h())} he ${s().at}`; high = h(); }
       if (wild) p.hp = Math.max(p.hp, 3);
       if (!p.grounded) { f({}); continue; }
       const u = U(), y = h(), was = act, me = isIn(), here = nodes.find((q) => q.in === me && Math.abs(q.h - y) < 14 && u > q.a[0] - 16 && u < q.a[1] + 16);
@@ -121,7 +124,7 @@ function climb(hand: string, seed: number, easy: boolean, cap = 700, wild = 0) {
         if (here.k === 'first') return !trod(`F${i}`) ? ['the face', () => go(mid(FLIGHTS[i].first!.at))] : drop(150);
         const G = FLIGHTS[i], b = footOf(i);
         if (here.k === 'stone') {
-          if (FLIGHTS[i + 1]?.spot === -75 && !called(i + 1) && !blind) return knock();
+          if ((FLIGHTS[i + 1]?.spot ?? 0) < 0 && !called(i + 1) && !blind) return knock();
           if (G.then) { const l = !knewLight && r() < H.wrong ? G.then.find((q: any) => q.wrong) ?? G.then[0] : G.then.find((q: any) => !q.wrong)!; return ['into the light', () => hop(mid(l.at), b + l.up - y)]; }
           const q = G.floor.find((z: Sp) => z[1] > 200 ? z[1] === 300 : true) ?? G.floor[0]; return ['the floor', () => hop(q[1] > 280 ? 255 : Math.max(mid(q), q[1] - 45), b + G.high - y)];
         }
@@ -131,7 +134,7 @@ function climb(hand: string, seed: number, easy: boolean, cap = 700, wild = 0) {
         }
         // on a ledge of the climb
         const need = (!T(i - 1) || !F(i) || !called(i)), L = ledges(i), more = L[L.findIndex((q: any) => q.j === here.j) + 1];
-        if (need && (!blind || waited > 3)) { blind = false; waited = 0; return drop(G.first?.on && called(i) ? 200 : G.spot === -75 ? 262 : !T(i - 1) ? mid(FLIGHTS[i - 1].face!) : 200); }
+        if (need && (!blind || waited > 3)) { blind = false; waited = 0; return drop(G.first?.on && called(i) ? 200 : (G.spot ?? 0) < 0 ? 262 : !T(i - 1) ? mid(FLIGHTS[i - 1].face!) : 200); }
         if (more) { const m = { i, k: 'ledge', j: more.j, in: me, a: more.at, h: 0 } as Node; if (cracked(m) && !G.clock && knewTile && !out(i)) return ['waits', () => { waits[i] += 0.1; pause(0.1); }]; return [cracked(m) && !G.clock ? 'over the tiles' : 'ledge 2', () => hop(mid(more.at), b + more.up - y)]; }
         const st = s().stones[i];
         if (out(i) || (G.clock && st.out > 0.6)) return ['onto the stone', () => { if (G.stone[0] - 20 < here.a[0]) go(here.a[0] + 14); else go(Math.min(here.a[1] - 12, G.stone[0] - 20)); hop(Math.min(270, G.stone[0] + 45), b + G.out - y); }];
@@ -145,12 +148,27 @@ function climb(hand: string, seed: number, easy: boolean, cap = 700, wild = 0) {
       if (act === 'over the tiles' && FLIGHTS[here?.i ?? 0]?.clock) { /* learnt in the hop itself */ }
       if (p.grounded && here?.k === 'ledge' && FLIGHTS[here.i].clock && h() < here.h - 40 && s().stones[here.i].out < 0.6) dwell += H.learns;
     }
-    return { done: s().over, t, fell, worst, worstAt, waits, at, hearts, end: `${Math.round(X())},h${Math.round(h())} ${act} he ${s().at} ${s().doing}`, log: w.log };
+    return { done: s().over, t, fell, worst, worstAt, waits, at, hearts, back, end: `${Math.round(X())},h${Math.round(h())} ${act} he ${s().at} ${s().doing}`, log: w.log };
   });
 }
 const med = (a: number[]) => [...a].sort((p, q) => p - q)[a.length >> 1];
 for (const s of ['normal', 'easy'] as const) { const q = waysFaults(towerRow(s)); if (q.length) console.log(s, q); }
 if (ONE) { const q = climb(ONE, Number(process.argv[4] ?? 1), process.argv[5] === 'easy', Number(process.env.CAP ?? 700)); console.log(q.done, q.t.toFixed(1), q.end, '| floors at', q.at.join(' '), '\n', q.fell.slice(0, 30).join('\n '), '\nstill', q.worst.toFixed(1), q.worstAt, 'hearts', q.hearts); }
+else if (process.env.LOSE) for (const easy of [false, true]) { const L = Array.from({ length: 24 }, (_, k) => climb('sure', k + 1, easy, 700, 0, 150 + k * (TOP - 200) / 24)); console.log(easy ? 'easy' : 'normal', `a life lost at 24 heights: home ${L.filter((q) => q.done).length}/24`, L.map((q) => q.back).join('; '), L.filter((q) => !q.done).map((q) => q.end).join(' | ')); }
+else if (process.env.CHEAT) for (const easy of [false, true]) on(easy, () => {
+  // up without the stone, from every flight's ledges below it: hops, doubles, flicks at every wall
+  const sim: any = new RealPlay(ID, 1); sim.safe = false; const p = sim.p, w = sim.e.pieces.find((q: any) => q.kind === 'ways'), r = rnd(7), best = Array(N).fill(0), up = Array(N).fill(0);
+  for (let i = 0; i < N; i++) for (let g = 0; g < runs; g++) {
+    const F = FLIGHTS[i], L = F.ledges.filter((l: any) => !l.easy || easy), l = L[g % 4 ? L.length - 1 : 0], u = l.at[0] + 4 + r() * (l.at[1] - l.at[0] - 8), hold = footOf(i) + F.out; w.runs[0].cracks.forEach((q: any) => Object.assign(q, { t: NaN, gone: 0 }));
+    Object.assign(p, { x: TOWER78.x0 + (F.inside ? 640 - u : u), y: TOWER78.foot - footOf(i) - l.up, vx: 0, vy: 0, hp: 5, grounded: true, climbing: false, hanging: false }); sim.e.lives = 5; sim.frame({});
+    let dir = r() < 0.5 ? 1 : -1; const flick = 4 + Math.floor(r() * 30), second = 6 + Math.floor(r() * 26), third = second + 6 + Math.floor(r() * 24), turn = 3 + Math.floor(r() * 40);
+    for (let k = 0; k < 80; k++) { if (k === turn) dir = -dir; for (const q of w.runs[0].stones) Object.assign(q, { heard: NaN, out: 0, pushed: false, good: false, stay: 0 });
+      sim.frame({ ...(dir > 0 ? { right: true } : { left: true }), press: k === 0 || k === second || k === third, jump: k < 10 || (k >= second && k < second + 12) || k >= third, punch: k === flick || k === flick + 14 });
+      const h = TOWER78.foot - p.y; best[i] = Math.max(best[i], h - footOf(i)); if (p.grounded && h > hold + 20) { up[i]++; break; } }
+  }
+  const next = FLIGHTS.map((F: any) => Math.min(F.high, ...(F.then ?? []).map((q: any) => q.up)));
+  console.log(easy ? 'easy' : 'normal', 'past the stone without it, by flight:', up.join(' '), '| his feet at most / the next hold:', best.map((q, i) => `${Math.round(q)}/${next[i]}`).join(' '));
+});
 else if (process.env.WILD) for (const easy of [false, true]) { const L = Array.from({ length: runs }, (_, k) => { const wild = 20 + (k % 4) * 20; return climb('sure', 500 + k, easy, 400 + wild, wild); }); console.log(easy ? 'easy' : 'normal', `after nonsense: home ${L.filter((q) => q.done).length}/${runs}`, L.map((q, k) => [q, 500 + k] as const).filter(([q]) => !q.done).slice(0, 6).map(([q, k]) => `${k}: ${q.end}`).join(' | ')); }
 else for (const easy of [false, true]) for (const hand of (process.env.HAND ?? 'sure ordinary child').split(' ')) {
   const L = Array.from({ length: runs }, (_, k) => climb(hand, k + 1, easy)), ok = L.filter((q) => q.done).map((q) => q.t), W = [...L].sort((a, b) => b.worst - a.worst)[0], per = Array(N + 1).fill(0), why: any = {};
