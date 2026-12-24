@@ -227,12 +227,12 @@ export const WorldMap: React.FC<WorldMapProps> = ({
         <button type="button" className="wm-arrow" onClick={() => go(-1)} disabled={activeWorldId <= 1} aria-label="Previous world">
           <PaintedIcon name="back" size={28} />
         </button>
-        <button type="button" className="wm-name" onClick={() => setWorldsOpen(true)} aria-label={`World ${curWorld.id}, ${curWorld.name}. Choose a world`}>
+        <button type="button" className="wm-name" style={{ '--n': curWorld.name.length } as React.CSSProperties} onClick={() => setWorldsOpen(true)} aria-label={`World ${curWorld.id}, ${curWorld.name}. Choose a world`}>
           <span className="wm-kick">
             World {curWorld.id} of {WORLDS_DATA.length}
             {newLookSoon(curWorld.id) && <span className="map-soon">New look coming soon</span>}
           </span>
-          <Plaque as="h1" className={`wm-plaque${curWorld.name.length > 18 ? ' long' : ''}`}>
+          <Plaque as="h1" className="wm-plaque">
             {curWorld.name}
           </Plaque>
           <span className="wm-prog">

@@ -1,7 +1,7 @@
 /** every level's name, goal and kind, and the names still to come, for mapnames.mjs (and mapNames.test.ts) */
 import '../../src/game/headlessDom.ts';
 import { pathToFileURL } from 'node:url';
-import { generateAllLevels, stageDescription } from '../../src/game/worldsData.ts';
+import { generateAllLevels, stageDescription, WORLDS_DATA } from '../../src/game/worldsData.ts';
 import { stageTypeInfo } from '../../src/components/icons/stageTypes.ts';
 
 /** decided, or on Matt's table, and not in this build yet (12-23): World 5 and 6's new ones, World 7's three */
@@ -14,4 +14,6 @@ export function mapNames(): MapName[] {
   const now = generateAllLevels().map((l) => ({ id: l.id, name: l.name, goal: stageDescription(l, 'normal'), kind: stageTypeInfo(l.objectiveType).label, lair: l.miniIndex === 10 }));
   return [...now, ...COMING.map(([id, name]) => ({ ...now.find((l) => l.id === id)!, name }))];
 }
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) { console.log(JSON.stringify(mapNames())); process.exit(0); }
+/** the ten worlds' names, for the log at the top */
+export const worldNames = (): string[] => WORLDS_DATA.map((w) => w.name);
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) { console.log(JSON.stringify({ levels: mapNames(), worlds: worldNames() })); process.exit(0); }

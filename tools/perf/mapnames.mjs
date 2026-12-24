@@ -11,7 +11,7 @@ import fs from 'node:fs';
 import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const argv = process.argv.slice(2), ti = argv.indexOf('--table'), table = ti >= 0 ? argv.splice(ti, 2)[1] : '', [port = '5391', out = ''] = argv;
-const LEVELS = JSON.parse(execFileSync('npx', ['tsx', new URL('./mapnames.ts', import.meta.url).pathname], { encoding: 'utf8' }));
+const { levels: LEVELS, worlds: WORLDS } = JSON.parse(execFileSync('npx', ['tsx', new URL('./mapnames.ts', import.meta.url).pathname], { encoding: 'utf8' }));
 const SIZES = [['upright', 390, 844], ['upright', 360, 740], ['upright', 320, 640], ['sideways', 844, 390], ['sideways', 667, 375]];
 const browser = await chromium.launch(); let bad = 0;
 for (const [how, width, height] of SIZES) {
@@ -35,7 +35,7 @@ for (const [how, width, height] of SIZES) {
       if (l.lair) { const c = document.createElement('div'); c.className = 'map-card-crest'; c.style.cssText = 'width:50px;height:50px;border-radius:50%;background:#7a5'; card.prepend(c); }
       n.textContent = l.name; k.textContent = `Stage ${l.id} \u00b7 ${l.kind}`; if (d) d.textContent = l.goal;
       const line = parseFloat(getComputedStyle(n).lineHeight), r = n.getBoundingClientRect(), g = document.createRange(); g.selectNodeContents(n);
-      o.push({ id: l.id, name: l.name, cut: n.scrollWidth > n.clientWidth + 1 || n.scrollHeight > n.clientHeight + 3 || g.getBoundingClientRect().right > r.right + 1, lines: Math.round(r.height / line), h: Math.round(card.getBoundingClientRect().height), goalCut: d ? d.scrollHeight > d.clientHeight + 2 : false });
+      o.push({ id: l.id, name: l.name, cut: n.scrollWidth > n.clientWidth + 1 || n.scrollHeight > n.clientHeight + 3 || g.getBoundingClientRect().right > r.right + 1, lines: Math.round(r.height / line), h: Math.round(card.getBoundingClientRect().height), goal: l.goal, goalLines: d ? Math.round(d.getBoundingClientRect().height / parseFloat(getComputedStyle(d).lineHeight)) : 0, goalCut: d ? d.scrollHeight > d.clientHeight + 2 || d.scrollWidth > d.clientWidth + 1 : false });
     }
     card.querySelector('.map-card-crest')?.remove(); [n.textContent, k.textContent] = keep; if (d) d.textContent = keep[2];
     return o;
@@ -43,8 +43,11 @@ for (const [how, width, height] of SIZES) {
   // (and what stands beside Play never runs under it: the biggest best there could be)
   const under = await page.evaluate(() => { const c = document.querySelector('.wm-card'), p = c.querySelector('.wm-play').getBoundingClientRect(), m = [...c.querySelectorAll('.wm-card-meta > span:not(.map-cstars)')]; if (m[0]) m[0].textContent = 'Best 12:23'; if (m[1]) m[1].textContent = '1,234,000 pts'; return m.length < 2 ? 'no best shown' : m.filter((x) => { const r = x.getBoundingClientRect(); return r.right > p.left && r.bottom > p.top; }).map((x) => x.textContent).join(', '); });
   if (under) { bad++; console.log(`  ${how} ${width}: under Play: ${under}`); }
-  const cut = rows.filter((r) => r.cut), two = rows.filter((r) => r.lines > 1), hs = rows.map((r) => r.h).sort((a, b) => a - b); bad += cut.length;
-  console.log(`${how} ${width}x${height}: ${cut.length} of ${rows.length} names cut${cut.length ? ` (${cut.map((r) => r.id).join(' ')})` : ''}; ${two.length} on two lines${two.length ? ` (${two.map((r) => r.id).join(' ')})` : ''}, most ${Math.max(...rows.map((r) => r.lines))}; card ${hs[0]} to ${hs.at(-1)} px, middle ${hs[hs.length >> 1]}; goals cut ${rows.filter((r) => r.goalCut).length}`);
+  const cut = rows.filter((r) => r.cut), two = rows.filter((r) => r.lines > 1), hs = rows.map((r) => r.h).sort((a, b) => a - b); bad += cut.length + rows.filter((r) => r.goalCut).length;
+  console.log(`${how} ${width}x${height}: ${cut.length} of ${rows.length} names cut${cut.length ? ` (${cut.map((r) => r.id).join(' ')})` : ''}; ${two.length} on two lines${two.length ? ` (${two.map((r) => r.id).join(' ')})` : ''}, most ${Math.max(...rows.map((r) => r.lines))}; card ${hs[0]} to ${hs.at(-1)} px, middle ${hs[hs.length >> 1]}; goals cut ${rows.filter((r) => r.goalCut).length}, on ${[1, 2, 3, 4, 5, 6].map((k) => rows.filter((r) => r.goalLines === k).length).join('/')} lines (1/2/3/4/5/6)`);
+  const long = rows.filter((r) => r.goalLines > 3); if (long.length) console.log(long.map((r) => `    ${r.goalLines} lines: ${r.id} "${r.goal}"`).join('\n'));
+  const logs = await page.evaluate((names) => { const b = document.querySelector('.wm-name'), t = b.querySelector('.wm-plaque > span'), keep = t.textContent, o = []; for (const w of names) { b.style.setProperty('--n', w.length); t.textContent = w; const p = b.querySelector('.wm-plaque').getBoundingClientRect(), a = [...document.querySelectorAll('.wm-arrow')].map((x) => x.getBoundingClientRect()); o.push({ w, cut: t.scrollWidth > t.clientWidth + 1 || p.left < 0 || p.right > innerWidth || a.some((x) => x.width && x.right > p.left + 6 && x.left < p.right - 6), lines: Math.round(t.getBoundingClientRect().height / parseFloat(getComputedStyle(t).lineHeight)), px: Math.round(parseFloat(getComputedStyle(t).fontSize)) }); } t.textContent = keep; return o; }, WORLDS);
+  const lc = logs.filter((l) => l.cut); bad += lc.length; console.log(`    worlds: ${lc.length} cut${lc.length ? ` (${lc.map((l) => l.w).join(', ')})` : ''}; ${logs.map((l) => `${l.w.split(' ')[0]} ${l.px}px${l.lines > 1 ? ` x${l.lines}` : ''}`).join(', ')}`);
   if (table && width === 390) { const w = await page.evaluate(() => { const c = document.createElement('canvas').getContext('2d'), f = getComputedStyle(document.querySelector('.wm-card-name')).fontFamily; c.font = `100px ${f}`; const o = {}; for (const ch of "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789 '\u2019-.,!?&:") o[ch] = +(c.measureText(ch).width / 100).toFixed(4); return o; }); fs.writeFileSync(table, JSON.stringify(w)); }
   await ctx.close();
 }
