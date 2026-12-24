@@ -230,6 +230,12 @@ export interface GeneratedStage {
   noses?: import('./sneeze.ts').NoseLaid[];
   /** the floors a miss costs a heart on (missFall.ts, ENG-W6LEAF; pieces/missFallPiece.ts) */
   missFloors?: import('./missFall.ts').MissFloorRow[];
+  /** the small stone birds, each asleep on its petal (stoneBird.ts, ENG-W6LEAF; pieces/stoneBirdPiece.ts) */
+  birds?: import('./stoneBird.ts').BirdLaid[];
+  /** the great stone bird at the stage's end, whose gate is the door (greatBird.ts, ENG-W6LEAF; pieces/greatBirdPiece.ts) */
+  greatBird?: import('./greatBird.ts').GreatBirdRow;
+  /** its door says nothing as he goes in (engine.ts SHRINE_LINE): where the door is somebody who opens her eyes (the great bird; the lead, 12-23) */
+  quietDoor?: true;
   inDark?: import('./roofLeaf.ts').InDark[];
   /** HIS CLIMB PAINTS THE PICTURE (stroke.ts; pieces/strokePiece.ts runs and draws it; direct/lay.ts DirectLayout.stroke, ENG-W6STROKE) */
   stroke?: import('./stroke.ts').StrokeRow;

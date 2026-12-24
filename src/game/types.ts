@@ -707,6 +707,8 @@ export interface Collectible {
   rides?: { id: number; dx: number; dy: number };
   /** a piece of the stage has hold of it (a petal on a sleeper's nose, basketRow.ts NapRow): shown where the piece puts it, not to be picked up or drawn to him until it lets go */
   held?: true;
+  /** its piece draws it, lying under something or carried off (pieces/stoneBirdPiece.ts, ENG-W6LEAF); taken as ever */
+  own?: true;
 }
 
 export interface Particle {

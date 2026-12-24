@@ -1118,6 +1118,17 @@ export function drawBranchArt(ctx: CanvasRenderingContext2D, p: Platform, state:
   return true;
 }
 
+/** one of this world's own ledges as ONE stone in a row of them (beamArt.ts): its painted ends on x0 and x1, its top on y, drawn h tall, in one picture. False while the art is not in */
+export function drawLedgeStone(ctx: CanvasRenderingContext2D, x0: number, x1: number, y: number, h: number): boolean {
+  if (!protoArtReady()) return false;
+  const { img, f } = frameOf('branch'), span = measure('branch'), mL = span ? (span.l + span.L) / 2 : 0.03, mR = span ? (span.r + span.R) / 2 : 0.97, w = (x1 - x0) / Math.max(0.3, mR - mL);
+  const s = frameCopy(img, f, Math.max(h / f.h, w / f.w) * devicePx(ctx));
+  ctx.drawImage(s.img, s.x, s.y, s.w, s.h, x0 - mL * w, y + 2 - solidTop('branch', 0.29) * h, w, h);
+  return true;
+}
+/** how wide this world's ledge is painted for each unit it is tall */
+export const ledgeShape = (): number => { const { f } = frameOf('branch'); return f.w / f.h; };
+
 /** how far the frame's walk span runs past each end of the box, so its painted rim tucks under nothing (world units) */
 const PERCH_TUCK = 4;
 /** body rule (c): the share of the frame's body under its walk line that stays solid before it fades out into the air */
@@ -1553,7 +1564,7 @@ export function drawBankArt(
   // (a World 7 high ledge is faced with the old temple's carved wall to its own edge, w7TempleArt.ts; the painted end then wraps its
   // soil round the wall's corner, over the stone, where the soil's outline slopes back in: inside that outline the corner showed the
   // backdrop through, the lead's QA 2026-10-29)
-  if (w === 7 && view && high !== undefined && !drawW7TempleWall(ctx, p, bottom, view, high.foot, viewBottom, high.runTop, high)) {
+  if (w === 7 && view && high !== undefined && !drawW7TempleWall(ctx, p, bottom, view, high.foot, viewBottom, high.runTop, high, { bottom: sy + DEPTH_BELOW * depthView, top: sy - DEPTH_ABOVE * depthView, depthAt: groundDepth ?? undefined })) {
     ctx.save();
     ctx.beginPath();
     ctx.rect(p.x, p.y, p.width, bottom - p.y);
