@@ -5,7 +5,7 @@
  *   1 THE CHAIR ON ITS BACK   he pushes; nothing; he steps aside, and it gets up where he stood
  *   2 THE FIRST CARVING       across the court between the giants' feet, five times
  *   3 HIS STAIR               five chairs, 480 up. They come out in his order, and stay
- *   4 THE TERRACE             a dry dip, and the parrot's chair in it: it feels him land, opens one eye, and goes. Nothing can happen to him. Then a flag, and the look along the next beat
+ *   4 THE TERRACE             a dry dip, and the toucan's chair in it: it feels him land, opens one eye, and goes. Nothing can happen to him. Then a flag, and the look along the next beat
  *   5 THE CHANNEL             the one place that costs a heart: frog, elephant, monkey, and down his own five, last one in, first one down. No ground, water under all of it
  *   6 THE BANK                a bench, a flag, nothing asked
  *   7 THE SECOND CARVING      feet, then slabs and turtles: the five he has just met sitting alone out here
@@ -26,13 +26,17 @@ export const WORDS_73 = { name: 'The Hollow Crowns', goal: 'Give everybody back 
  *  the court's floor; the terrace, a flight over it; the wall's width */
 const F = 1700, BED = F + 300, T0 = F - ledgeUp(1), W = CHAIR.cols * CHAIR.col;
 /** the ten, in the order he carries them */
-const FROG = 5, ELEPHANT = 6, PARROT = 7, MONKEY = 8, PIG = 9;
+const FROG = 5, ELEPHANT = 6, TOUCAN = 7, MONKEY = 8, PIG = 9;
 /** THE CHANNEL's hops (px, middle to middle): the terrace's end to the frog, on to the elephant, on to the monkey; and how far left of the wall the monkey sits, its seat 60 over the top chair: so the
  *  hop on to his own five is 100 px in one run and 300 in the next, by the chair HE gave the last one (ENG-W6LIGHTS flew it: every one lands). If it costs too little or too much, these move:
  *  never the breath */
 export const CHANNEL = { normal: { hops: [200, 150, 260], wall: 75 }, easy: { hops: [140, 175, 180], wall: 65 } } as const;
-/** the dry dip before it: how wide, and how deep (he hops out of it either way) */
-const DIP = { w: 340, deep: 120 } as const;
+/** the dry dip before it: too wide to jump, its far side too high to climb, and the toucan's chair before that side, low enough to get on from the floor: it stands where he HAS to land (READ-1 ran under
+ *  it, and learned nothing). A step on the near side leads back up. (px: how wide, how deep; the step; the seat under the terrace, and how far before the far side) */
+const DIP = { w: 410, deep: 240, step: 90, seat: 110, before: 62 } as const;
+/** THE GATE: the thick wall of the second court, right behind his five, its way in at the foot. Without it one double jump from the monkey carried him over the whole of his stair (READ-1, both ways up): no
+ *  spacing cures that, from that height he comes further than any bank he could reach off his lowest chair. How high it stands, how high its way in is, how thick it is (px) */
+const GATE = { top: 760, way: 230, w: 100 } as const;
 const slab = (x0: number, x1: number, y: number, thin?: number): Floor => ({ x0, x1, y, style: 'moss_stone', ...(thin ? { thin } : {}) });
 const petals = (...at: Array<readonly [number, number]>) => at.map(([x, y]) => ({ x, floor: y, n: 1 }));
 
@@ -53,9 +57,9 @@ function lay73(s: Setting, seed = 1) {
       {
         name: '3 his stair', x0: up, x1: edge,
         // (the terrace is the court's old wall: solid to the ground, so nobody walks past his own stair under it)
-        floors: [slab(up + W + 20, dip, T0), slab(dip, dip + DIP.w, T0 + DIP.deep), slab(dip + DIP.w, edge, T0), slab(up + W - 66, up + W + 20, T0, 40)],
+        floors: [slab(up + W + 20, dip, T0), slab(dip, dip + DIP.w, T0 + DIP.deep), slab(dip, dip + DIP.step, T0 + DIP.deep / 2), slab(dip + DIP.w, edge, T0), slab(up + W - 66, up + W + 20, T0, 40)],
         chairWalls: [{ x: up, floor: F, from: ['first'], mode: 'stays', shows: true }], flags: [{ x: edge - 110, floor: T0 }],
-        loneChairs: [{ x: dip + DIP.w / 2, y: T0, animal: PARROT }],
+        loneChairs: [{ x: dip + DIP.w - DIP.before, y: T0 + DIP.seat, animal: TOUCAN }],
         // (HE SEES THE WHOLE ROW before he leaves the ground (the lead): upright the picture holds only the first chair, so it goes along to his five once, and comes home)
         lookAlong: [{ at: edge - 110, floor: T0, path: [[elephant.x, T0 + 20], [down + 40, T0 + 140]], speed: 760 }],
         says: [{ x: up + W + 30, text: WORDS_73.first, story: 'Pokey', band: [T0 - 200, T0 + 20] }],
@@ -69,12 +73,13 @@ function lay73(s: Setting, seed = 1) {
       },
       {
         name: '6 the bank', x0: bank, x1: ten,
-        floors: [slab(bank, ten + 560, F)], flags: [{ x: bank + 60, floor: F }],
+        floors: [slab(bank, ten + W + 20, F), slab(bank - 6, bank - 6 + GATE.w, F - GATE.top, GATE.top - GATE.way)], flags: [{ x: bank + 60, floor: F }],
         pictures: [{ id: 'second', x: second, floor: F, kind: easy ? 'cross-water-easy' : 'cross-water', seed, keeps: true }],
       },
       {
         name: '8 the ten', x0: ten, x1: end,
-        floors: [slab(ten, ten + 560, T0, 24), slab(ten + 560, end, top)],
+        // (solid under the sill past the ten: walking right under them led to an empty end)
+        floors: [slab(ten, ten + W + 20, T0, 24), slab(ten + W + 20, ten + 560, T0), slab(ten + 560, end, top)],
         chairWalls: [{ x: ten, floor: F, from: ['first', 'second'], mode: 'asks', shows: true, beyond: eleventh }], loneChairs: [{ ...eleventh, animal: null }],
         petals: petals([ten + 620, top], [ten + 660, top]),
         // (the great voice's third word, as he steps off the chair that did not go)

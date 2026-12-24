@@ -24,12 +24,18 @@ test('ten chairs and the eleventh: the five he meets alone are the five of the s
   }
 });
 
-test('the first chair that leaves him stands over dry ground he can hop out of; every other one stands over water, and there is no ground between the flag and the bank', () => {
+test('the first chair that leaves him, the toucan\'s, stands over a dry dip, and nobody gets over it but by that chair: too wide to jump, its far side too high to climb, a step back up on the near side; every other one stands over water, and there is no ground between the flag and the bank', () => {
   for (const s of SETTINGS) {
-    const M = MARKS_73[s], floors = all(s, 'floors'), parrot = all(s, 'loneChairs').find((c) => c.animal === 7)!, under = floors.find((f) => f.x0 < parrot.x && f.x1 > parrot.x)!;
-    assert.ok(parrot.x < M.edge && under.y - parrot.y <= 120, `${under.y - parrot.y} px down`);
+    const M = MARKS_73[s], floors = all(s, 'floors'), toucan = all(s, 'loneChairs').find((c) => c.animal === 7)!, under = floors.find((f) => f.x0 < toucan.x && f.x1 > toucan.x)!, [d0, d1] = M.dip;
+    assert.ok(toucan.x < M.edge && under.y - M.terrace >= 230, 'its far side is over his double jump, the landing help and all'); assert.ok(under.y - toucan.y <= 140 && toucan.y - M.terrace <= 120, 'from the floor on to the chair, and from the chair up'); assert.ok(floors.some((f) => f.x0 === d0 && f.x1 < toucan.x - 60 && f.y - M.terrace <= 120), 'the step back up');
+    for (const from of [110, 60, 25]) for (let k = 5; k < 22; k += 2) {
+      const r = sim(s, FIVE[0]); r.useRealInput(); r.stand(d0 - from, M.terrace); for (let i = 0; i < 4; i++) r.frame({});
+      const seat = (r.stage as unknown as { loneChairs: Array<{ animal: number | null; seat: number }> }).loneChairs.find((c) => c.animal === 7)!.seat; let air = 0, on = false, over = false;
+      for (let f = 0; f < 240 && !over; f++) { const g = r.p.grounded; on ||= g && r.standingOn === seat; air = g ? 0 : air + 1; const press = g ? r.p.x > d0 - 30 && f % 3 === 0 : air === k; r.frame({ right: true, press, jump: press || r.p.vy < 0 }); over = r.p.grounded && r.p.x > d1 - 10 && r.p.y < M.terrace + 5; }
+      assert.ok(!over || on, `${s}: over the dip without the toucan (from ${from}, second jump after ${k})`);
+    }
     for (const c of [M.frog, M.elephant, M.monkey]) assert.ok(all(s, 'water').some((w) => w.kind === 'gray' && w.x0 < c.x && w.x1 > c.x));
-    assert.ok(!floors.some((f) => f.x1 > M.edge && f.x0 < M.bank && f.y < M.court + 40), 'no floor over the water');
+    assert.ok(!floors.some((f) => f.x1 > M.edge && f.x0 < M.bank - 10 && f.y < M.court + 40), 'no floor over the water');
   }
 });
 
@@ -74,4 +80,17 @@ test('nothing lies over the open carving: the page hides the hearts and the goal
     for (let f = 0; f < 200 && pic.run; f++) r.frame(f < 40 ? {} : { down: true });
     assert.ok(!pic.run, 'he is out'); assert.deepEqual(told(), [false, false]);
   } finally { if (had) root.dataset = had; else delete root.dataset; }
+});
+
+test('nobody flies past his own stair: from the monkey, whatever the rhythm of two jumps to the right, he meets one of his five or the water (the gate; READ-1 flew over it, both ways up)', () => {
+  for (const s of SETTINGS) {
+    const M = MARKS_73[s]; let past = 0, n = 0;
+    for (const o of FIVE) for (let k = 5; k < 21; k += 3) {
+      const r = sim(s, o); r.useRealInput(); r.safe = false; r.stand(M.monkey.x, M.monkey.y); for (let i = 0; i < 6; i++) r.frame({});
+      const w = (r.e.pieces as unknown as Array<{ kind: string }>).find((q) => q.kind === 'chairWall') as unknown as ChairWallPiece; let met = false, dry = false, last = r.p.x;
+      for (let f = 0; f < 200 && !dry && !met; f++) { met = r.p.grounded && w.walls[1].laid.seats.includes(r.standingOn); const press = f === 0 || f === k; r.frame({ right: true, press, jump: press || r.p.vy < 0 }); if (r.p.x < last - 200) break; last = r.p.x; dry = r.p.grounded && r.p.x > M.bank - 24 && r.p.y > M.court - 10; }
+      n++; if (dry && !met) past++;
+    }
+    assert.ok(past <= n * 0.02, `${s}: ${past} of ${n} past all five`);
+  }
 });
