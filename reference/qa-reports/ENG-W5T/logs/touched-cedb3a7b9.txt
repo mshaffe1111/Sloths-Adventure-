@@ -15,17 +15,3 @@ w5Trolley EXIT 0 # pass 22 # fail 0
 trolleyRow EXIT 0 # pass 29 # fail 0 
 w5QA6 EXIT 0 # pass 14 # fail 0 
 zones EXIT 0 # pass 21 # fail 0 
-after passX (40f45f49e):
-sayPass # pass 2 # fail 0 
-ciTests # pass 4 # fail 0 
-directLevel32 # pass 22 # fail 0 
-directLevel43 # pass 6 # fail 0 
-fallPrice # pass 20 # fail 0 
-loopSay # pass 2 # fail 0 
-queueBeats # pass 5 # fail 0 
-queueLaid # pass 10 # fail 0 
-queueThree # pass 7 # fail 0 
-speaker # pass 7 # fail 0 
-towerTipPass # pass 1 # fail 0 
-w5Joined # pass 10 # fail 0 
-waitLine # pass 6 # fail 0 
