@@ -273,7 +273,7 @@ test('THE TWINS: one lies down, the other comes, looks, yawns and lies down besi
   }
   const { t, a, b, bump, on } = twins(); on(80, 180); Object.assign(b, { up: 1, y: boughY(t.r, 1) }); bump(3, a.x); still(t, 3); assert.notEqual(b.mode, 'over');
 });
-test('THE HARPY WITH WINGS and her friend: no bump tips her, but wherever her friend lies, on another storey or over the gap, she flies to her, yawns and lies down by her on the bough, with time left to roll both; her friend rolled off to bed at once, she stays up', () => {
+test('THE HARPY WITH WINGS and her friend: no bump tips her, but wherever her friend lies, on another storey or over the gap, she flies to her, yawns and lies down by her on the bough, with time left to roll both; her friend in bed already, she stays up', () => {
   for (const set of ['normal', 'easy'] as const) for (const [up, x] of [[3, 80], [3, 400], [2, 60], [2, 500], [1, 200], [1, 500]]) for (const [from, at] of [[3, 200], [3, 520], [1, 40], [2, 300]]) {
     const { t, bump } = light(set), i = t.beasts.findIndex((q) => q.wings), w = t.beasts[i], f = t.beasts[w.twin], r = t.r; if (from === up && Math.abs(at - x) < 150) continue;
     t.beasts.forEach((q) => { if (q !== w && q !== f) q.mode = 'bed'; }); Object.assign(w, { mode: 'stroll', up: from, x: r.x + at, y: boughY(r, from), d: 1 }); assert.deepEqual(bump(from, w.x), ['flutter']); assert.equal(w.mode, 'stroll');
@@ -299,5 +299,18 @@ test('the small first tree has an end for the latest thumb too: over four times 
   for (const easy of [false, true]) for (const i of [0, 1]) for (const [up, x] of [[2, 60], [2, 400], [1, 60], [1, 440], [0, 200]]) {
     const t = new NightTree(row, easy), b = t.beasts[i]; t.beasts[1 - i].mode = 'bed'; t.beasts[1 - i].hollow = 0; t.hollows[0].full = 1 - i; Object.assign(b, { mode: 'stroll', up, x: row.x + x, y: boughY(row, up), late: 3 }); still(t, 0.1); assert.equal(b.mode, 'stroll');
     b.late = 4; let s = 0; for (; s < 40 && (b.mode as string) !== 'bed'; s += 0.5) still(t, 0.5); assert.ok((b.mode as string) === 'bed' && s < 30, `${b.kind} from ${up} ${x}: ${b.mode} after ${s} s`);
+  }
+});
+
+test('TWO FRIENDS: she who comes to look is not bumped over, she only hops; and rolled hard at an open door the first one stops there till the other lies too, then both go in; nobody lies there for ever, and one whose friend cannot come goes in alone', () => {
+  const roll = (t: NightTree, y: number, x0: number, s: number, until: () => boolean) => { let x = x0; const r = t.r; for (let f = 0; f < s * 30 && !until(); f++) { x = Math.max(r.x + 20, x - 285 * DT); t.step(DT, { x, y, vx: x > r.x + 20 ? -285 : 0, vy: 0, grounded: true, steer: -1 }); } };
+  for (const set of ['normal', 'easy'] as const) {
+    const q = twins(set); q.on(80, 200); q.bump(3, q.a.x); still(q.t, 0.8); assert.equal(q.b.mode, 'stroll'); q.bump(3, q.b.x); q.bump(3, q.b.x); assert.equal(q.b.mode, 'stroll', 'a hop, no more'); still(q.t, 3); assert.equal(q.b.mode, 'over');
+    const { t, a, b, r, on } = twins(set), y = boughY(r, 3); on(90, 210); Object.assign(a, { mode: 'over', t: 7, vx: 0, vy: 0 });
+    roll(t, y, a.x + 45, 0.6, () => false); assert.equal(a.mode, 'over', 'at the door she waits'); let s = 0; for (; s < 5 && (b.mode as string) !== 'over'; s += DT) t.step(DT, FAR); assert.ok((b.mode as string) === 'over' && s < 4, `${s}`);
+    roll(t, y, b.x + 60, 2, () => (a.mode as string) === 'bed' && (b.mode as string) === 'bed'); assert.deepEqual([a, b].map((z) => z.mode as string), ['bed', 'bed']); assert.equal(a.hollow, b.hollow);
+    // (her friend is not out yet: she gets up again in the end; and with her friend on another bough she goes in by herself)
+    const l = twins(set); l.on(60, 200); Object.assign(l.a, { mode: 'over', t: 3, x: r.x + 31 }); Object.assign(l.b, { mode: 'home', t: 2, up: -1 }); l.t.beasts.slice(2).forEach((z) => { z.mode = 'bed'; }); let k = 0; for (; k < 20 && l.a.mode === 'over'; k += DT) l.t.step(DT, FAR); assert.ok(k < 12);
+    const o = twins(set); o.on(60, 200); Object.assign(o.a, { mode: 'over', t: 7 }); Object.assign(o.b, { up: 1, y: boughY(r, 1) }); roll(o.t, y, o.a.x + 45, 1, () => (o.a.mode as string) === 'bed'); assert.equal(o.a.mode as string, 'bed');
   }
 });
