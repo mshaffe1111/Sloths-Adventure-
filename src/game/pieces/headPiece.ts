@@ -121,6 +121,7 @@ export class HeadPiece implements StagePiece {
       const w = this.looks[n], mine = n === this.who && this.on !== 'waits' && this.on !== 'done', shut = blink || q.bed || q.ended || q.asleep, want = q.asleep && mine ? [this.t % 5 < 1.6 ? 0.55 : 0, 0] : !P.two && (this.on === 'waits' || this.on === 'done') ? [0, 0] : [shut ? 0 : 1, shut ? 0 : 1];
       for (const i of [0, 1]) w.open[i] += (want[i] - w.open[i]) * Math.min(1, dt * (blink ? 30 : 9)); const to = q.friend !== null ? Math.sign(q.friend - q.x) : q.look; w.look += (to - w.look) * Math.min(1, dt * 16);
     });
+    if (P.two && this.riding && P.missed(this.who)) this.looks[this.who].sorry = Math.max(0.5, this.looks[this.who].sorry);
     if (P.two) this.alone(dt, host);
     if (!P.two) { if (Math.abs(p.y - b.y) < 900) this.view(host, b.k + (b.air ? 1 : 0), b.x, b.top, b.ended); }
     // (both are taken: the view is no longer this piece's; ENG-STEPFOOT)

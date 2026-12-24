@@ -5,8 +5,8 @@ import assert from 'node:assert/strict';
 import { layDirect, type DirectLayout } from './direct/lay.ts';
 import { HEADS_HARD, HEADS_TOY, headsHardLayout, headsHouseLayout, headsToyLayout } from './direct/headHarness.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
-import { HEAD, TWO, place, type Ball } from './headRoll.ts';
-import { anyHand, bringsDown, onHeads, rider, rides, type Toy } from '../../tools/inspect/headsPlay.ts';
+import { Ball, HEAD, TWO, place, type HeadRow } from './headRoll.ts';
+import { anyHand, bringsDown, fetching, onHeads, rider, rides, type Toy } from '../../tools/inspect/headsPlay.ts';
 
 const BOTH = ['normal', 'easy'] as const, FREE = { vx: 0, vy: 0, air: false, asleep: false, bed: false, glide: null, hole: null, stun: 0, bumped: false, kept: null, edge: false, ended: false };
 /** both on their floors, `d` px along each one's open way (on a landing: from where they come down), rolling `way` (1: the open way); he on the first of them */
@@ -58,6 +58,28 @@ test('WHERE ITS FRIEND SLEEPS the one he rides stops, and looks at him for a bre
     // (asleep 100 px from where it comes down)
     const near = laid('ride', [2, 200], [3, -100], { two: true }); assert.ok(near.wait(() => near.a.k === 3 && !near.a.air, 4)); assert.ok(near.did('meet') === 1 && Math.abs(near.a.x - near.b.x) >= TWO.gap - 1 && !near.b.asleep && near.k.on === 'on');
   });
+});
+
+test('THEY KNOW EACH OTHER after the first bump: every other one costs a second, not a breath; a lean toward the sleeper is enough, he wakes and comes round in front; away from him it looks its whole breath. Without its friend it goes heavily: who leaves one behind is not the quicker', () => {
+  for (const s of BOTH) {
+    onHeads('ride', s, () => {
+      const down = (knows: boolean) => { const q = laid('ride', [2, 200], [3, -HEAD.shut], { two: true }), P = q.k.pair as unknown as { met: boolean; bumped: boolean }; P.met = true; P.bumped = knows; assert.ok(q.wait(() => q.a.k === 3 && !q.a.air, 4)); q.go(0.3); return q; }, to = (q: ReturnType<typeof down>, toward: boolean) => (q.b.x > q.a.x) === toward ? { right: true } : { left: true };
+      const goes = (q: ReturnType<typeof down>, n: 0 | 1) => { let t = 0; const b = n ? q.b : q.a; while ((b.stun > 0 || b.glide || Math.abs(b.vx) < 1) && t < 6) { q.frame(); t += 1 / 30; } return t; };
+      const c = down(true); c.frame(to(c, true)); assert.ok(c.did('meet') === 1 && !c.b.asleep, `${s}: called, and he wakes where he lies`); const t = goes(c, 1); assert.ok(t > 0.8 && t < 1.25, `${s}: ${t.toFixed(2)} s`); assert.ok((c.b.x - c.a.x) * c.a.way > TWO.gap - 2, 'he is in front'); assert.ok(Math.abs(c.r.p.x - c.a.x) < 14 && c.k.on === 'on');
+      const f = down(false); f.frame(to(f, true)); assert.ok(f.did('meet') === 0 && f.b.asleep, 'they do not know each other yet: it rolls over to him');
+      const w = down(true); w.frame(to(w, false)); const u = goes(w, 0); assert.ok(u > HEAD.breath[s] - 0.5, `${s}: away from him, after ${u.toFixed(2)} s`); w.go(0.8); assert.ok(w.b.asleep && Math.abs(Math.abs(w.a.vx) - w.a.roll) < 1, 'on the same floor yet'); w.wait(() => w.a.k === 4 && !w.a.air, 5); w.go(1.2); assert.ok(Math.abs(Math.abs(w.a.vx) - w.a.roll * TWO.misses) < 2 && w.k.looks[0].sorry >= 0.5, `${s}: heavily, ${w.a.vx.toFixed(0)}`);
+    });
+    // (the sure hand, and the same one who always leans away: from the meeting to the open landing. An ordinary hand's plays differ by ten seconds and more: five hundred of each, `npx tsx tools/inspect/headsPlay.ts --fetch 500`)
+    const T = fetching(['sure', 'sureleaves'], s, 1); console.log(`    ${s}: brings him ${T[0].middle.toFixed(1)} s, leaves him ${T[1].middle.toFixed(1)}`); assert.ok(T[0].middle < T[1].middle);
+  }
+});
+
+test('DOWN THROUGH THE HOLE, and no word from him: it goes for the open end of the floor under it, from whichever side it rolled in; his word there counts all the same; down over an edge it keeps its way', () => {
+  for (const way of [1, -1] as const) for (const from of [-200, 200]) for (const word of [0, 1, -1] as const) for (const easy of [true, false]) {
+    const row: HeadRow = { path: [{ x: 1000, y: 500, way: 1, land: { beds: [800, 1200], rest: 1000 } }, { x: 1000, y: 845, way }, { x: 1000 + way * 350, y: 1190, way: 1 }], end: { x: 2000, y: 1535 } }, b = new Ball(row, easy);
+    Object.assign(b, { asleep: false, x: 1000 + from }); b.leaves(0); for (let i = 0; i < 400 && !(b.k === 1 && !b.air); i++) b.step(1 / 30, i === 3 ? word : 0);
+    assert.equal(b.k, 1); assert.equal(b.dir, word || way, `${from} ${word}`); if (word) continue; let n = 0; while (!(b.y > 1100 && !b.air) && n++ < 400) b.step(1 / 30, 0); assert.ok(n < 400); assert.equal(b.dir, way);
+  }
 });
 
 test('NOBODY IS LEFT FOR GOOD: one behind him goes after him, to the open ends; one he leaves asleep wakes, comes down to the floor over his and waits there at the edge, awake, and calls; he hops off, climbs up, on to it, and both are there: under 8 seconds', () => {
