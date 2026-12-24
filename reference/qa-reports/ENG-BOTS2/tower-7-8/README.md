@@ -24,10 +24,10 @@ The longest wait is nearly always the first one: on flight 1, for his friend's f
 
 ## What it says
 1. DIRECT-56's ordinary hand was not too good: the counted one falls LESS, 0.17 against 0.28. Half the tower costs an ordinary hand next to nothing, on Easy nothing at all. The aim for the whole is 1.5 to 3.
-2. No place where the sure hand misses (0 in every leap), none that hangs on a moment.
+2. No place where the sure hand misses (0 in every leap). Whether a place hangs on a single moment I did not scan.
 3. Where the ordinary hand misses at all: 4b's first ledge, the cracked one, 10 of 100 leaps (6 of 63). Nothing else over 2.
 4. Where the child misses, of 100 leaps: 4b's first ledge 24; 3a on to the stone 22 and its one big step 21; 4a's first ledge 15; 3b up to the floor 14; 4a on to the stone 12.
-5. On its way from a floor to the knocking place of flights 2, 4 and 6 the hop often ends on the climb's first ledge, which hangs over that gap 75 to 90 px up: a touch jump rises 97. It costs a second, no fall.
+5. On its way from a floor to the knocking place of flights 2, 4 and 6 the hop ends on the climb's first ledge in about 6 of 10 tries (sure 64, ordinary 57, child 33 of 100 on Normal; Easy 69, 59, 42). That ledge hangs over the gap 75 to 90 px up, and a touch jump rises 97. He has not knocked yet, so he steps back down to the knocking place. It costs a second or two, no fall. The hand hops from as far as 150 px off; who runs to the very edge first goes under it.
 
 ## A FAULT IN THE RULE (twoWays.ts, the knock)
 A knock in the 0.4 s while a stone is going back in is LOST: it is heard, nothing comes, and pushing on does nothing for as long as he likes (24 s watched). Only after he has walked 74 px away does he get another; a tap at the wall was not tried. Proved on the rule alone, `lost-knock.ts.txt`: knocks 0.03 to 0.37 s after the stone turns back bring nothing; 0.03 s before and 0.43 s after are right.
@@ -35,7 +35,7 @@ Why: `else if (q.out > 0) { q.stay = 0; ... }` takes a stone that is still partl
 Met 2 times in the 240 climbs of the child, by chance.
 
 ## Guesses
-The wind: he leans back once he is 14 px off, late as the hand is, for about as long as it takes, a quarter of his lateness off either way. With a heavy thumb (he holds until he sees he is past it) an ordinary one was blown off 5 times a climb on Normal and 9 on Easy, still without a fall. A child who stands still in the first wind until it has blown him off once: the same falls (3.51), one blow more.
+The wind: he leans back once he is 14 px off, late as the hand is, for about as long as it takes, a quarter of his lateness off either way. With a heavy thumb (he holds until he sees he is past it) an ordinary one was blown off 5 times a climb on Normal and 9 on Easy, with no more falls in storey 3. A child who stands still in the first wind until it has blown him off once: the same falls (3.51), one blow more.
 NOT READ: a person; the page; storeys 5 on.
 
 ```
