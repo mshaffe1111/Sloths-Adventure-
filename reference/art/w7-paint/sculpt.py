@@ -5,7 +5,7 @@ import re, os, math, numpy as np, cv2
 from PIL import Image
 from scipy import ndimage as nd
 ROOT = os.path.abspath(os.path.dirname(os.path.abspath(__file__)) + '/../../..'); WALL = np.asarray(Image.open(ROOT + '/src/assets/w7/temple-walls.webp').convert('RGB')).astype(np.float32)
-S = 4
+S = 4; TAU = math.tau
 def lerp(a, b, u): return a + (b - a) * u
 def smooth(a, b, x): t = np.clip((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t)
 # ---------------- shapes: the same path strings as in the drawings

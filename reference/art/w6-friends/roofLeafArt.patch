@@ -1,0 +1,25 @@
+--- a/src/game/roofLeafArt.ts
++++ b/src/game/roofLeafArt.ts
+@@ -7,6 +7,7 @@
+ import { filterFor } from './plainDraw.ts';
+ import type { Who } from './roofLeaf.ts';
+ import { putOtter, warmBaskets } from './basketArt.ts'; // (ENG-W6BASKET's otters, as they stand)
++import { drawFriend, loadFriends } from './friendsPaint.ts';
+ import { layHour, skyHour, skyHourKey, thin } from './skyHours.ts'; // (ENG-W6A)
+ 
+ export const ROOF_FRAMES = {
+@@ -51,7 +52,7 @@
+   const g = c.getContext('2d');
+   if (!g) return null;
+   g.scale(d, d);
+-  PAINT[name](g, f.w, f.h, i);
++  if (!drawFriend(g, name, i, f.w, f.h)) PAINT[name](g, f.w, f.h, i);
+   baked.set(key, c);
+   return c;
+ }
+@@ -379,3 +380,5 @@
+   if (!c || k <= 0) return;
+   ctx.globalAlpha = g * k; ctx.drawImage(c, x - r, y, r * 2, foot - y); ctx.globalAlpha = g;
+ }
++
++void loadFriends().then(() => baked.clear());
