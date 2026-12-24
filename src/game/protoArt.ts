@@ -633,8 +633,8 @@ function frameOf(n: Name): { img: HTMLImageElement; f: ProtoFrame } {
  *  Raw while a square of ground is painted: the hour is laid over the whole square after (paintTile) */
 const dressed = new Map<string, HTMLCanvasElement>();
 let dressedIn = '', painting = false;
-function pieceOf(n: Name, x?: number): { img: CanvasImageSource; f: { x: number; y: number; w: number; h: number } } {
-  const at = frameOf(n), hour = x === undefined ? skyHour() : hourNear(x);
+function pieceOf(n: Name, x?: number, y?: number): { img: CanvasImageSource; f: { x: number; y: number; w: number; h: number } } {
+  const at = frameOf(n), hour = x === undefined ? skyHour() : hourNear(x, y);
   if (!hour || painting || typeof document === 'undefined' || !(at.img?.naturalWidth > 0)) return at;
   if (dressedIn !== skyHourKey()) { dressedIn = skyHourKey(); dressed.clear(); }
   const key = `${kitWorld}:${n}:${hourId(hour)}`, f = { x: 0, y: 0, w: Math.ceil(at.f.w), h: Math.ceil(at.f.h) };
@@ -653,7 +653,7 @@ function pieceOf(n: Name, x?: number): { img: CanvasImageSource; f: { x: number;
 /** draw frame `n` so it fills the box (x, y, w, h) */
 function blit(ctx: CanvasRenderingContext2D, n: Name, x: number, y: number, w: number, h: number) {
   // (where its x is the world's: a canvas moved to the piece gives a place near 0, the level's first hour)
-  const { img, f } = pieceOf(n, x + w / 2);
+  const { img, f } = pieceOf(n, x + w / 2, y + h / 2);
   ctx.drawImage(img, f.x, f.y, f.w, f.h, x, y, w, h);
 }
 /** frame `n` at width w, keeping its shape, with its bottom at y and centred on cx */
@@ -3008,6 +3008,8 @@ function drawGroundChunks(ctx: CanvasRenderingContext2D, platforms: Platform[], 
 const HOUR_EDGE = { up: 34, down: 46, /** and how far from a bank standing on it it dies away */ die: 90 } as const;
 /** a square is so many columns where the hour turns */
 const HOUR_COLUMNS = 6;
+/** ... and in rows, where it passes over in some hundred px: a step no eye finds */
+const HOUR_ROWS = 24;
 /** the hour on a square of ground: its colour on the earth, then its light along every top he walks on */
 function layGroundHour(g: CanvasRenderingContext2D, hour: SkyHour, banks: readonly Platform[], b: { x0: number; y0: number; x1: number; y1: number }) {
   layHour(g, hour.earth, b.x0, b.y0, b.x1 - b.x0, b.y1 - b.y0, hour.pale);
@@ -3026,7 +3028,7 @@ function layGroundHour(g: CanvasRenderingContext2D, hour: SkyHour, banks: readon
     for (const [l, r] of open) {
       // (toward a bank standing on it, or higher beside it, the light dies away, in steps no eye finds: ended at that bank's side it drew the side as a ruled box)
       const dl = l > p.x + 1 || wall.l ? HOUR_EDGE.die : 0, dr = r < p.x + p.width - 1 || wall.r ? HOUR_EDGE.die : 0, w = Math.min(r - l, HOUR_EDGE.die) / HOUR_EDGE.die;
-      const put = (x0: number, x1: number, k: number) => { const q0 = Math.max(x0, b.x0), q1 = Math.min(x1, b.x1); if (q1 > q0 && k > 0) { g.globalAlpha = k; g.fillRect(q0, p.y - HOUR_EDGE.up, q1 - q0, HOUR_EDGE.up + HOUR_EDGE.down); } };
+      const put = (x0: number, x1: number, k: number) => { const q0 = Math.max(x0, b.x0), q1 = Math.min(x1, b.x1), t = Math.max(b.y0, p.y - HOUR_EDGE.up), e = Math.min(b.y1, p.y + HOUR_EDGE.down); if (q1 > q0 && e > t && k > 0) { g.globalAlpha = k; g.fillRect(q0, t, q1 - q0, e - t); } };
       const L = l + dl * w * (dr ? 0.5 : 1), R = r - dr * w * (dl ? 0.5 : 1), n = 16;
       put(L, R, 1);
       for (let i = 0; i < n; i++) { const k = (i + 0.5) / n, e = k * k * (3 - 2 * k); if (dl) put(l + ((L - l) * i) / n, l + ((L - l) * (i + 1)) / n, e); if (dr) put(r - ((r - R) * (i + 1)) / n, r - ((r - R) * i) / n, e); }
@@ -3073,7 +3075,9 @@ function paintTile(platforms: Platform[], banks: Platform[], cx: number, cy: num
     const L = x - CHUNK_PAD - 1, R = x + CHUNK + CHUNK_PAD + 1, y0 = y - CHUNK_PAD - 1, y1 = y + CHUNK + CHUNK_PAD + 1;
     // (where the hour turns as he goes, by the place's own, in columns cut on whole px of the square: a step between two is under one of 255)
     const n = hourAtPlace(L) === hourAtPlace(R) ? 1 : HOUR_COLUMNS, cut = (i: number) => (i <= 0 ? L : i >= n ? R : x - CHUNK_PAD + Math.round((size * i) / n) / scale);
-    for (let i = 0; i < n; i++) layGroundHour(g0, hourAtPlace((cut(i) + cut(i + 1)) / 2)!, banks, { x0: cut(i), y0, x1: cut(i + 1), y1 });
+    // (and where what lies below stands in another hour than what is above, hourRow.ts HourOut, in rows cut the same way)
+    const m = hourAtPlace(L, y0) === hourAtPlace(L, y1) ? 1 : HOUR_ROWS, row = (i: number) => (i <= 0 ? y0 : i >= m ? y1 : y - CHUNK_PAD + Math.round((size * i) / m) / scale);
+    for (let j = 0; j < m; j++) for (let i = 0; i < n; i++) layGroundHour(g0, hourAtPlace((cut(i) + cut(i + 1)) / 2, (row(j) + row(j + 1)) / 2)!, banks, { x0: cut(i), y0: row(j), x1: cut(i + 1), y1: row(j + 1) });
   }
   squareInk.set(cv, ink.box(INK_MARGIN));
   squareParts.set(cv, inkParts(ink.cells));

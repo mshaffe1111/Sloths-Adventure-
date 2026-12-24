@@ -2758,6 +2758,11 @@ export function setHourBackdrop(world: number, trees: string, at: string, xAt: n
   const g = lookFor(world).grade, base = rgba(g[0], g[1]), stem = (h: string) => (h === trees ? trees : lateStem(trees, h)), grade = (h: string) => (h === trees ? base : `${LATE}${h}|${base}`), b = next ?? at;
   setLightBackdrop(world, { a: stem(at), b: stem(b), k: next ? k : 0, gradeA: grade(at), gradeB: grade(b), xA: at === trees ? null : xAt, xB: next ? x : null, rise: true, even: true });
 }
+/** one whole painting passes over into another where he stands (hourRow.ts HourOut): `next` null, only `at` is held; `turned`, it is the second one, there for good */
+export function setWholeBackdrop(world: number, at: string, next: string | null, k: number, turned = false): void {
+  const g = lookFor(world).grade, base = rgba(g[0], g[1]);
+  setLightBackdrop(world, { a: at, b: next ?? at, k: next ? k : 0, gradeA: base, gradeB: base, xA: turned ? 0 : null, xB: next ? 0 : null, rise: true, even: true });
+}
 /** the light's passage as it is drawn now, for the tests and the stills */
 export const lightBackdropNow = (): { a: string; b: string; k: number } | null => (light ? { a: light.pair.a, b: light.pair.b, k: light.k } : null);
 /** the light the backdrop SHOWS, for all that is laid in its colours (the mist, the wash, the sky's creatures): a set still on its way holds it back,
@@ -3255,7 +3260,7 @@ export const driftsBehind = (world: number): boolean => { const w = lookFor(worl
 export function renderDrift(ctx: CanvasRenderingContext2D, world: number, camX: number, vw: number, vh: number, time: number, lite = false) {
   if (driftsBehind(world)) renderWeather(ctx, lookFor(world), world, camX, vw, vh, time, lite);
   // (an hour it rains in, skyHours.ts: 7-4's, over the court while he is in the halls)
-  const rain = skyHour()?.rain;
+  const rain = hourShown()?.rain;
   if (rain) rainDrops(ctx, getMotes(world, lite ? rain >> 1 : rain), rainStreak('230,244,255'), false, camX, vw, vh, time);
 }
 

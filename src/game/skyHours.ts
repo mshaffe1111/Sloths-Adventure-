@@ -118,37 +118,37 @@ export const SKY_HOURS: Readonly<Record<string, SkyHour>> = {
   w7long: {
     sun: '#f4fbf2',
     earth: [142, 160, 128, 0.28], edge: [214, 244, 230, 0.5], wood: [158, 188, 178, 0.36], pool: { col: '#eefaf4', a: 0.32 },
-    clear: ['#d2f2e8', '#9cd0c4', '#549a96', '#2a6266'], top: [[206, 242, 230, 0.5], [242, 254, 248, 0.8]], gray: ['#76827f', '#616d6b', '#444e4d'],
+    clear: ['#ccf4e8', '#90d2c4', '#469a94', '#235f62'], top: [[206, 242, 230, 0.5], [242, 254, 248, 0.8]], gray: ['#6e7876', '#5a6462', '#424a49'],
     sand: ['#d6e2ce', '#b8c8b2', '#8fa28e', '#677a6a'],
   },
   w7rain: {
     sun: '#eef6f2', rain: 64,
     earth: [62, 78, 92, 0.42], edge: [180, 202, 208, 0.44], wood: [106, 124, 134, 0.42], pool: { col: '#e4f0ea', a: 0.28 },
-    clear: ['#c8dcd6', '#90b4ae', '#4e7c7c', '#264c52'], top: [[190, 216, 210, 0.5], [230, 244, 240, 0.78]], gray: ['#5f6a6c', '#4f595b', '#383f42'],
+    clear: ['#c4e2de', '#86c0bc', '#418086', '#204f5a'], top: [[190, 216, 210, 0.5], [230, 244, 240, 0.78]], gray: ['#5f6a6c', '#4f595b', '#383f42'],
     sand: ['#b4bcae', '#969e90', '#737a70', '#535852'],
   },
   w7noon: {
     sun: '#fffdf0',
-    earth: [172, 146, 86, 0.28], pale: 0.14, edge: [255, 246, 204, 0.62], wood: [232, 210, 154, 0.32], pool: { col: '#fffdf0', a: 0.34 },
+    earth: [172, 146, 86, 0.28], pale: 0.14, edge: [255, 246, 204, 0.6], wood: [232, 210, 154, 0.32], pool: { col: '#fffdf0', a: 0.34 },
     clear: ['#d8f8f0', '#96e2d8', '#46b0b0', '#207e88'], top: [[190, 246, 232, 0.55], [240, 255, 248, 0.82]], gray: ['#868b88', '#6e7370', '#50544f'],
     sand: ['#fff4cc', '#f6dea2', '#dcbe82', '#b09664'],
   },
   w7dust: {
     sun: '#fffaf0',
     earth: [206, 188, 158, 0.38], pale: 0.3, edge: [255, 248, 230, 0.56], wood: [226, 212, 186, 0.42], pool: { col: '#fffaf0', a: 0.34 },
-    clear: ['#f0ecdc', '#cfd0be', '#93a094', '#5f6e66'], top: [[236, 232, 216, 0.5], [254, 252, 244, 0.8]], gray: ['#8d8880', '#76716a', '#57534d'],
+    clear: ['#f0ecdc', '#cfd0be', '#93a094', '#5f6e66'], top: [[236, 232, 216, 0.5], [254, 252, 244, 0.8]], gray: ['#7c7973', '#67645f', '#4d4a46'],
     sand: ['#fbf2dc', '#ecdcbc', '#cdb994', '#a2906e'],
   },
   w7blue: {
     sun: '#cfe4ff', flag: 0.62, mark: 0.2,
-    earth: [34, 54, 98, 0.5], edge: [126, 176, 232, 0.46], wood: [70, 98, 146, 0.48], pool: { col: '#9cc6f4', a: 0.26 },
-    clear: ['#8ccbe6', '#4796c0', '#22608e', '#12355e'], top: [[128, 198, 232, 0.5], [204, 236, 252, 0.78]], gray: ['#57606c', '#48505c', '#343b46'],
+    earth: [34, 54, 98, 0.46], edge: [126, 176, 232, 0.46], wood: [70, 98, 146, 0.48], pool: { col: '#9cc6f4', a: 0.26 },
+    clear: ['#8cd0ea', '#46a0cc', '#226494', '#12365f'], top: [[128, 198, 232, 0.5], [204, 236, 252, 0.78]], gray: ['#575e66', '#494f57', '#353a41'],
     sand: ['#9eb2d2', '#7f94b8', '#5d7296', '#40516e'],
   },
 };
 
 let now: { stem: string; hour: SkyHour } | null = null;
-let byPlace: ((x: number, coarse?: boolean) => SkyHour) | null = null, shown: SkyHour | null = null;
+let byPlace: ((x: number, coarse?: boolean, y?: number) => SkyHour) | null = null, shown: SkyHour | null = null;
 /** as a stage starts: the set of strips it plays in, or null */
 export function setSkyHour(stem: string | null): void { byPlace = shown = null; now = stem !== null && SKY_HOURS[stem] ? { stem, hour: SKY_HOURS[stem] } : null; }
 export const skyHour = (): SkyHour | null => now?.hour ?? null;
@@ -172,16 +172,16 @@ export function mixHours(a: string, b: string, k: number, coarse = false): SkyHo
   let h = mixed.get(key);
   if (!h) {
     const pale = (q: SkyHour) => q.pale ?? q.earth[3] * VEIL;
-    h = { ...(u < 0.5 ? A : B), earth: mixRgba(A.earth, B.earth, u), pale: pale(A) + (pale(B) - pale(A)) * u, edge: mixRgba(A.edge, B.edge, u), wood: mixRgba(A.wood, B.wood, u), pool: { col: mixHex(A.pool.col, B.pool.col, u), a: +(A.pool.a + (B.pool.a - A.pool.a) * u).toFixed(3) } };
+    h = { ...(u < 0.5 ? A : B), earth: mixRgba(A.earth, B.earth, u), pale: pale(A) + (pale(B) - pale(A)) * u, edge: mixRgba(A.edge, B.edge, u), wood: mixRgba(A.wood, B.wood, u), pool: { col: mixHex(A.pool.col, B.pool.col, u), a: +(A.pool.a + (B.pool.a - A.pool.a) * u).toFixed(3) }, rain: Math.round((A.rain ?? 0) * (1 - u) + (B.rain ?? 0) * u) };
     mixed.set(key, h);
   }
   return h;
 }
 /** as a stage starts: the hour by place, on a level whose hour turns (hourRow.ts); null: one hour, as ever */
-export function setHourByPlace(at: ((x: number, coarse?: boolean) => SkyHour) | null): void { byPlace = at; }
-export const hourAtPlace = (x: number): SkyHour | null => byPlace?.(x) ?? skyHour();
+export function setHourByPlace(at: ((x: number, coarse?: boolean, y?: number) => SkyHour) | null): void { byPlace = at; }
+export const hourAtPlace = (x: number, y?: number): SkyHour | null => byPlace?.(x, false, y) ?? skyHour();
 /** ... for a picture stamped at many places: of a few hours only, each made once (`hourId`: a name for it in a list of pictures) */
-export const hourNear = (x: number): SkyHour | null => byPlace?.(x, true) ?? skyHour();
+export const hourNear = (x: number, y?: number): SkyHour | null => byPlace?.(x, true, y) ?? skyHour();
 const ids = new WeakMap<SkyHour, number>();
 let idCount = 0;
 export function hourId(h: SkyHour | null): number { if (!h) return 0; let n = ids.get(h); if (!n) ids.set(h, (n = ++idCount)); return n; }

@@ -33,7 +33,7 @@ SETS = {
     # 7-6 afternoon, white dust: hardly any colour, all of it bright and dry
     'w7dust': dict(far=('w7dawn', 1), mid=('w7', 0), near=('w7dawn', 1), keep=(.1, .14, .3),
         far_r=[(0, '#a39684'), (.2, '#b5a792'), (.5, '#d3c4a8'), (.8, '#ece0c6'), (1, '#fbf5e6')],
-        mid_r=[(0, '#7d7060'), (.4, '#a39480'), (.75, '#cdbd9f'), (1, '#efe3c8')], near_r=[(0, '#4e4437'), (.4, '#85765f'), (.75, '#bba888'), (1, '#ead9b8')],
+        mid_r=[(0, '#978a77'), (.4, '#b0a28d'), (.75, '#cdbd9f'), (1, '#e6d9be')], near_r=[(0, '#4e4437'), (.4, '#85765f'), (.75, '#bba888'), (1, '#ead9b8')],
         low=('#f6ecd6', .55)),
     # 7-9 blue dusk, first stars, rune light
     'w7blue': dict(far=('w7', 0), mid=('w7dawn', 0), near=('w7', 1), keep=(.08, .12, .2),
