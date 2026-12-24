@@ -1,6 +1,6 @@
 /**
- * pieces/afarPiece — WHAT STANDS FAR OFF (7-1; laid by DIRECT-64, painted by SCOUT-W6): a great face asleep in an old tree, which is 7-7's, and a window with a ring of stone chairs far below, which
- * is 7-3's. Both out of paint the game owns (far71.webp; how it is made: reference/art/w7-asks/far.py). Behind the ground and every floor; nothing to touch, nothing that moves but the face's slow breath.
+ * pieces/afarPiece — WHAT STANDS FAR OFF (7-1; laid by DIRECT-64, painted by SCOUT-W6 and ART-W6, reference/art/w7-covers/sleeper.py): 7-7's great hand asleep in the roots of an old broken tree (it was a calm face in a tree, too near a famous holy one: the lead, 12-24), and a window with a ring of stone chairs far below, which
+ * is 7-3's. Both out of paint the game owns (far71.webp; how it is made: reference/art/w7-asks/far.py). Behind the ground and every floor; nothing to touch, nothing that moves but the sleeper's slow breath.
  */
 import AT from '../../assets/w7/far71.json' with { type: 'json' };
 import { drawLineBack, type LineBack } from '../courtWall.ts';
