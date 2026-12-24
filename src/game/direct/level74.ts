@@ -111,7 +111,7 @@ export function level74Layout(s: Setting, ride0 = false): DirectLayout {
     // (Easy's heart by the first landing's flag: laid here on the bare stone before the bed; by itself it came to lie in the bed)
     ...(s === 'easy' ? { hearts: [{ x: landings[0].x + 130, floor: landings[0].y }] } : {}),
     // THE TWO BODIES, their palms and the green vine (ENG-STEPFOOT's, twoBodies.ts)
-    twoBodies: { x: M, floor: foot, sky: lip },
+    twoBodies: { x: M, floor: foot, sky: lip, /* (loose stones from the landing down to the edge: he goes down to them first) */ shut: last.y },
     // (and the great voice's word for this level, on the way out, past his last look back at the two of them: ENG-W6HERD's, litWord.ts)
     words: [{ word: 'THE', x: right - 270, y: lip - 150, near: 150 }] };
   MARKS_74[s] = { row, all, landings, vines, bottom: { x: M, y: foot, edge: lip }, door: right };
