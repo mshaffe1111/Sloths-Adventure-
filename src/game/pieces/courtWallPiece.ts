@@ -11,6 +11,8 @@ const banksOf = (p: Platform, all: readonly Platform[]) => (['l', 'r'] as const)
 
 export class CourtWallPiece implements StagePiece {
   readonly kind = 'courtWall';
+  /** its walls and houses lie behind him, and behind the flags (thingsee.mjs) */
+  readonly paintsOver = 'back' as const;
   readonly layers: readonly PieceLayer[] = ['back'];
   readonly walls: CourtWall[];
   readonly backs: LineBack[];
