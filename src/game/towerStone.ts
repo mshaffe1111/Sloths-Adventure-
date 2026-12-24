@@ -61,12 +61,12 @@ export function stoneFace(g: G, x0: number, x1: number, y: number, open: readonl
   if (eyes > 0.3) put(g, 'faceOpen', 0, 35, 0.6 + 0.4 * eyes, 0.35 + 0.65 * eyes); else put(g, wind ? 'faceBlow' : 'faceMouth', wind * 3, 35);
   g.restore(); return true;
 }
-/** one of his floors, on its two vines that go up into the dark as far as `up` */
-export function stoneLift(g: G, x0: number, x1: number, y: number, up: number): boolean {
+/** one of his floors, on its two vines that go up into the dark as far as `up`; what is under `low` is out of the picture and not drawn (ENG-W6LEAF) */
+export function stoneLift(g: G, x0: number, x1: number, y: number, up: number, low = Infinity): boolean {
   if (!loadTower()) return false;
   const w = x1 - x0, wide = w > 86;
-  if (y - up > 2) { g.save(); g.beginPath(); g.rect(x0 - 8, up, w + 16, y + 4 - up); g.clip(); for (const x of [x0 + 10, x1 - 10]) for (let q = y + 4 - 40; q > up - 40; q -= 39.5) put(g, 'rope', x, q); g.restore(); }
-  put(g, wide ? 'lift' : 'sill', x0, y, w / (wide ? 100 : 75)); return true;
+  if (y - up > 2) { g.save(); g.beginPath(); g.rect(x0 - 8, up, w + 16, y + 4 - up); g.clip(); for (const x of [x0 + 10, x1 - 10]) for (let q = y + 4 - 40 - 39.5 * Math.max(0, Math.ceil((y - 36 - low) / 39.5)); q > up - 40; q -= 39.5) put(g, 'rope', x, q); g.restore(); }
+  if (y - 2 < low) put(g, wide ? 'lift' : 'sill', x0, y, w / (wide ? 100 : 75)); return true;
 }
 /** the tile that goes, whole (its shaking and its fall are its caller's) */
 export function stoneTile(g: G, x0: number, x1: number, y: number): boolean { if (!loadTower()) return false; put(g, 'crack', x0, y, (x1 - x0) / 88); return true; }

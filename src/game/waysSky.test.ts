@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { drawTower, skyBands } from './waysArt.ts';
 import { waysRow, waysToyLayout, WAYS_TOY } from './direct/waysHarness.ts';
 import { layDirect } from './direct/lay.ts';
+import { layout78 } from './direct/level78.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { WAYS_PIECE, WaysPiece } from './pieces/waysPiece.ts';
 import type { PieceHost } from './stagePiece.types.ts';
@@ -38,4 +39,25 @@ test('THE BACKDROP BEHIND IT IS NOT ASKED FOR while a tower is in view, over the
   const at = (x: number): WaterCover[] => { const out: WaterCover[] = [], view = { x, y: 500, w: 652, h: 1410, zoom: 1.2 }; k.covers({ view } as unknown as PieceHost, out); return out; };
   const platforms = (stage as unknown as { platforms: unknown[] }).platforms; k.step(1 / 30, new Proxy({ platforms, view: { x: 0, y: 0, w: 652, h: 1410, zoom: 1 }, t: 0, easy: false, standingOnId: -1, player: { x: r.x0 - 100, y: r.foot, vx: 0, vy: 0, grounded: true, facing: 1 } } as Record<string, unknown>, { get: (o, q: string) => (q in o ? o[q] : () => {}) }) as unknown as PieceHost);
   const [c] = at(r.x0 - 100); assert.ok(c && c.x0 <= r.x0 - 102 && c.x1 >= r.x0 - 98 + 652 && c.top < 500 && c.foot === Infinity); assert.deepEqual(at(r.x1 + 61), []); assert.deepEqual(at(r.x0 - 61 - 652), []); assert.equal(at(r.x1 + 59).length, 1);
+});
+/** a brush that notes where each picture, rect and round lands (moves only: what is turned or bent is left out), in world px */
+function brush(): { g: CanvasRenderingContext2D; L: string[]; calls: () => number } {
+  const L: string[] = []; let n = 0, at = { x: 0, y: 0, odd: 0 }; const was: Array<typeof at> = [], own: Record<string, unknown> = { fillStyle: '', strokeStyle: '' };
+  const box = (k: string, x: number, y: number, w: number, h: number) => { n++; if (!at.odd) L.push(`${k} ${(x + at.x).toFixed(1)} ${(y + at.y).toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}`); };
+  const does: Record<string, (...a: number[]) => unknown> = { save: () => { was.push({ ...at }); }, restore: () => { at = was.pop()!; }, translate: (x, y) => { at.x += x; at.y += y; }, rotate: () => { at.odd = 1; }, scale: () => { at.odd = 1; }, transform: () => { at.odd = 1; }, fillRect: (x, y, w, h) => box('rect', x, y, w, h), ellipse: (x, y, a, b) => box('round', x - a, y - b, 2 * a, 2 * b), arc: (x, y, a) => box('round', x - a, y - a, 2 * a, 2 * a), createLinearGradient: () => ({ addColorStop() {} }), createRadialGradient: () => ({ addColorStop() {} }) };
+  return { g: new Proxy(own, { get: (o, k: string) => does[k] ?? (k in o ? o[k] : () => {}), set: (o, k: string, x) => { o[k] = x; return true; } }) as unknown as CanvasRenderingContext2D, L, calls: () => n };
+}
+test('ONLY WHAT IS IN THE PICTURE is drawn of a high tower, and all of that: at any height, with stones out, tiles falling, faces awake and his floors on their way, what lands in the view is what a view of all of it would show there', () => {
+  const st = layDirect(threadFixtureLevel(WAYS_TOY), layout78('normal'), 'normal') as unknown as { ways: ConstructorParameters<typeof WaysPiece>[0]; platforms: unknown[] }, r = st.ways[0], k = WAYS_PIECE.start(st as never, { easy: false } as unknown as PieceHost) as WaysPiece;
+  const host = (y: number, h: number, px = r.x0 - 100, py = r.foot): PieceHost => new Proxy({ platforms: st.platforms, view: { x: r.x0 - 60, y, w: 760, h, zoom: 1 }, t: 3, easy: false, standingOnId: -1, player: { x: px, y: py, vx: 0, vy: 0, grounded: true, facing: 1 } } as Record<string, unknown>, { get: (o, q: string) => (q in o ? o[q] : () => {}) }) as unknown as PieceHost;
+  k.step(1 / 30, host(0, 900)); const s = k.runs[0] as unknown as { stones: Array<{ out: number; heard: number }>; cracks: Array<{ t: number; gone: number }>; treads: Array<{ eyes: number }>; liftY: number[] };
+  s.stones.forEach((q, i) => { q.out = [0, 0.4, 1][i % 3]; q.heard = i % 4 ? NaN : 0.5; }); s.cracks.forEach((q, i) => { q.t = 0.3; q.gone = [0, 0.2, 0.45][i % 3]; }); s.treads.forEach((q, i) => { q.eyes = (i % 5) / 4; });
+  const all = r.foot - r.top; let seen = 0, most = 0;
+  for (const lift of [0.1, 0.5, 0.9]) { s.liftY.forEach((_y, i) => { s.liftY[i] = r.top + all * lift + i; });
+    for (const layer of ['world', 'front'] as const) { const W = brush(); k.draw(W.g, layer, host(r.top - 600, all + 900));
+      for (let y = r.top - 340; y < r.foot; y += 23) { const B = brush(); k.draw(B.g, layer, host(y, 850)); most = Math.max(most, B.calls());
+        // (the sky, the bricks' wall and the floors are cut to the view, drawTower's own: only what is small is compared)
+        const inside = (L: string[]) => L.filter((q) => { const [, , b, w, h] = q.split(' ').map(Number); return b + h > y && b < y + 850 && w < 200 && h < 240; }).sort();
+        const a = inside(B.L), w = inside(W.L); seen += w.length; for (const q of w) assert.ok(a.includes(q), `${layer}, view from ${y}, his floor at ${lift}: missing ${q}`); } } }
+  assert.ok(seen > 4000, `${seen} things looked at`); assert.ok(most < 330, `${most} strokes and pictures in one view`);
 });

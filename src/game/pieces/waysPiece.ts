@@ -12,7 +12,7 @@ import { breathNow } from '../faceStone.ts';
 import { wasThanked } from '../friendThanked.ts';
 import type { Man } from '../sentryMan.ts';
 import { drawSentryMan, warmSentries } from '../sentryArt.ts';
-import { atTop, crackHolds, harks, newWays, restWays, shutHolds, inWind, showNow, slotLit, spotNear, stepWays, stoneHolds, windOf, windOn, type Him, type WaysEvent, type WaysLaid, type WaysRun } from '../twoWays.ts';
+import { atTop, WAYS, crackHolds, harks, newWays, restWays, shutHolds, inWind, showNow, slotLit, spotNear, stepWays, stoneHolds, windOf, windOn, type Him, type WaysEvent, type WaysLaid, type WaysRun } from '../twoWays.ts';
 import { drawHeroSloth } from '../vectorArt.ts';
 import { drawCrack, drawDark, drawEndDoor, drawFloorFace, drawHalo, drawPetal, drawShutter, drawSlot, drawLift, drawSpot, drawStone, drawTower, drawSpray, drawWave, drawWind, pushing } from '../waysArt.ts';
 import { loadTower } from '../towerStone.ts';
@@ -139,33 +139,36 @@ export class WaysPiece implements StagePiece {
     this.rows.forEach((r, i) => {
       const s = this.runs[i], f = this.floors[i];
       if (!this.inView(r, i, v) || !f) return;
+      // (ENG-W6LEAF: a tower is eight pictures high: only what is in this one is drawn. From a to b: how high a thing reaches and how low, all it does counted in)
+      const seen = (a: number, b: number) => b > v.y - 24 && a < v.y + v.h + 24, winds = (r.winds ?? []).filter((w) => seen(w.floor - w.high - 12, w.floor + 12));
       const inner = r.lifts[0];
       if (layer === 'front') {
         if (r.dark) drawDark(ctx, r, r.dark, s, p);
-        for (const w of r.winds ?? []) drawSpray(ctx, w, s.t, p, Math.abs(this.bent));
-        r.stones.forEach((q, k) => drawSlot(ctx, q.x0, q.x1, q.y, q.from, slotLit(s, k, host.easy), s.t));
-        for (const c of this.petals) if (!c.collected && c.x > r.x0 && c.x < r.x1) drawPetal(ctx, c.x, c.y, s.t);
+        for (const w of winds) drawSpray(ctx, w, s.t, p, Math.abs(this.bent));
+        r.stones.forEach((q, k) => seen(q.y - 24, q.y + WAYS.thick + 24) && drawSlot(ctx, q.x0, q.x1, q.y, q.from, slotLit(s, k, host.easy), s.t));
+        for (const c of this.petals) if (!c.collected && c.x > r.x0 && c.x < r.x1 && seen(c.y - 32, c.y + 32)) drawPetal(ctx, c.x, c.y, s.t);
         // (over the dark: what he is to find. A spot on a window's shutter is there with the shutter)
         const near = p.grounded ? spotNear(r, p) : -1;
-        r.stones.forEach((q, k) => { if (!s.stones[k].good && !r.changes.some((c, j) => c.shut && s.shut[j] < 1 && q.spot.floor === c.floor)) drawSpot(ctx, q.spot.looks > 0 ? q.x1 : q.x0, q.spot.floor - PAW, q.spot.looks, this.rung[i][k] / breath, near === k); });
+        r.stones.forEach((q, k) => { if (seen(q.spot.floor - PAW - 64, q.spot.floor - PAW + 64) && !s.stones[k].good && !r.changes.some((c, j) => c.shut && s.shut[j] < 1 && q.spot.floor === c.floor)) drawSpot(ctx, q.spot.looks > 0 ? q.x1 : q.x0, q.spot.floor - PAW, q.spot.looks, this.rung[i][k] / breath, near === k); });
         return;
       }
       drawTower(ctx, r, this.wall(r), host.platforms, r.ends.door ? null : this.out, { x0: v.x - 60, y0, x1: v.x + v.w + 60, y1 });
       if (r.ends.door) drawEndDoor(ctx, r.ends.door.x, r.stands.find((q) => q.id === r.ends.stand)!.floor, s.inward);
-      r.changes.forEach((c, k) => { if (c.shut && s.shut[k] > 0) drawShutter(ctx, c.shut, c.floor, s.shut[k]); });
-      r.lifts.forEach((l, k) => drawLift(ctx, l.x0, l.x1, s.liftY[k], l === inner ? Math.max(y0, r.stands.find((q) => q.id === l.through.at(-1))!.floor - 150) : s.liftY[k]));
-      r.cracks.forEach((c, k) => drawCrack(ctx, c.x0, c.x1, c.y, s.cracks[k].t, s.cracks[k].gone));
-      r.treads.forEach((q, k) => drawFloorFace(ctx, q.x0 + stirs(s, k), q.x1 + stirs(s, k), q.floor, s.first === k ? 0.42 + 0.22 * Math.sin(s.t * 5) : s.treads[k].eyes, s.treads[k].on, !s.treads[k].done && p.grounded && Math.abs(p.y - q.floor) < 12 && Math.abs(p.x - (q.x0 + q.x1) / 2) < 260, p.x, q.hold ? windOf(r, q) : 0, s.t));
+      r.changes.forEach((c, k) => { if (c.shut && s.shut[k] > 0 && seen(c.shut.y - 8, c.floor + 8)) drawShutter(ctx, c.shut, c.floor, s.shut[k]); });
+      r.lifts.forEach((l, k) => { const y = s.liftY[k], up = l === inner ? r.stands.find((q) => q.id === l.through.at(-1))!.floor - 150 : y; if (seen(Math.min(up, y - 4), y + 32)) drawLift(ctx, l.x0, l.x1, y, Math.min(y, Math.max(y0, up)), y1); });
+      r.cracks.forEach((c, k) => seen(c.y - 6, c.y + 30 + (s.cracks[k].gone ? 230 : 0)) && drawCrack(ctx, c.x0, c.x1, c.y, s.cracks[k].t, s.cracks[k].gone));
+      r.treads.forEach((q, k) => seen(q.floor - 10, q.floor + 76) && drawFloorFace(ctx, q.x0 + stirs(s, k), q.x1 + stirs(s, k), q.floor, s.first === k ? 0.42 + 0.22 * Math.sin(s.t * 5) : s.treads[k].eyes, s.treads[k].on, !s.treads[k].done && p.grounded && Math.abs(p.y - q.floor) < 12 && Math.abs(p.x - (q.x0 + q.x1) / 2) < 260, p.x, q.hold ? windOf(r, q) : 0, s.t));
       r.stones.forEach((q, k) => {
+        if (!seen(q.y - 10, q.y + 60)) return;
         // (nothing hangs in an open window)
         if (r.changes.some((c, j) => c.shut && s.shut[j] < 1 && q.y > c.shut.y && q.y < c.floor)) return;
         const n = s.stones[k], going = n.pushed && !n.good && n.stay > 3.2;
         drawStone(ctx, q.x0, q.x1, q.y, q.from, n.out, pushing(s, k) ? Math.sin(s.t * 60) * 0.8 : going ? Math.sin(s.t * 50) * 1.2 : 0);
       });
-      for (const w of r.winds ?? []) drawWind(ctx, w, s.t);
+      for (const w of winds) drawWind(ctx, w, s.t);
       drawHalo(ctx, s.x, s.y, s.x > this.wall(r)[1]);
       if (p.x > this.wall(r)[1] && p.x < r.x1 && p.y > r.top - 340) drawHalo(ctx, p.x, p.y, false);
-      const m = this.men[i], sits = s.doing === 'waits' && s.idle > 1.6 && !s.ended;
+      const m = this.men[i]; if (!seen(m.y - 160, m.y + 24)) return; const sits = s.doing === 'waits' && s.idle > 1.6 && !s.ended;
       const show = showNow(s);
       if (show.leans > 0.01) { ctx.save(); ctx.translate(m.x, m.y); ctx.transform(1, 0, -m.face * show.leans * (0.36 + 0.03 * Math.sin(host.t * 17)), 1, 0, 0); ctx.translate(-m.x, -m.y); drawSentryMan(ctx, m, host.t); ctx.restore(); return; }
       const lean = this.leans[i] ?? 0;
