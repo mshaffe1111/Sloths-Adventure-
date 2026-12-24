@@ -29,6 +29,8 @@ export interface HeavyRow {
   wants?: 1 | 2 | 3;
   /** a breath after Pokey is through they leave the plate and come along; unset, they stay and hold it */
   goOn?: true;
+  /** with `goOn`, the last door: once he is through, they walk on to this x by themselves, and stand before it side by side; the goodbye is there */
+  sill?: number;
   /** what is said: at the first moss; when he has stood at the door three seconds with too few */
   words?: { moss: string; two: string };
 }
@@ -102,6 +104,7 @@ export function heavyFaults(h: HeavyRow, floors: ReadonlyArray<{ x0: number; x1:
   if (last && p.x0 - last.x1 < 90) bad.push(`the plate at x ${p.x0}: ${p.x0 - last.x1} px past the last tile: 90 or more`);
   if (!(h.door - p.x1 >= 0 && h.door - p.x1 <= 60)) bad.push(`the door at x ${h.door}: right beside the plate, 0 to 60 px`);
   if (!on(h.door + HEAVY.past + 60, p.floor)) bad.push(`the door at x ${h.door}: no floor past it`);
+  if (h.sill !== undefined) { const n = comes.filter((x) => x < p.x0).length, back = h.sill - SENTRY.sill - (n - 1) * SENTRY.gap; if (!h.goOn) bad.push(`the door at x ${h.door}: a sill, and they stay at the door: goOn`); if (back < h.door + HEAVY.past) bad.push(`the sill at x ${h.sill}: ${n} of them stand before it, back to x ${back}: ${HEAVY.past} px or more past the door at ${h.door}`); for (let x = h.door; x < h.sill - 4; x += 20) if (!on(x, p.floor)) { bad.push(`the sill at x ${h.sill}: no floor on their way to it at x ${x}, y ${p.floor}`); break; } }
   if (comes.filter((x) => x < p.x0).length < wants) bad.push(`the plate at x ${p.x0} wants ${wants === 1 ? 'one who comes' : `${wants === 2 ? 'two' : 'three'} who come`} along, and there are ${comes.filter((x) => x < p.x0).length} before it`);
   return bad;
 }
