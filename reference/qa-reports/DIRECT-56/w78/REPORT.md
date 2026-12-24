@@ -7,12 +7,12 @@
 `32ee0746cb5ab8772e32bb974231a02350ca73aa`, seven commits straight on World 7's base `9cded6b270eb4017bec5569b3158c953f7b55156`: ENG-W6BASKET's paint and lost knock, 7-8's data, the registry with the level's own test, ENG-W6LEAF's sky and "only what is in the picture", and the Easy change.
 
 **Proven on it:** types clean. 7-8's own test 8 of 8. Draw check on 7-8 PASS both ways up. My hands, 30 plays each: all home on both settings; Normal ordinary 1.10 falls, child 9.3; Easy 0.50 and 4.8. After nonsense 120 of 120.
-**Proven one step before it** (without the last two commits; nothing of Normal's data has changed since): played by touch on the built page, Normal, upright and sideways, foot to door, 167 s, no heart lost, not one pixel off the recording.
+**Played by touch on the built page of this very hash** (11:50 PM): Normal upright, 167 s, and Easy sideways, 183 s, foot to door, no heart lost, not one pixel off the recording. Normal sideways: the same, but two commits earlier. Easy upright: not played.
 **Changed for Easy:** the hard place's stone waits while he is on the climb. And one thing nobody had asked for: in storey 3 the wind blows ALONG the ledge on Easy, not over its edge; a hand that thinks 2 to 5 s before every move was carried off there every time. That very slow hand, a little quicker after each miss, now gets home 20 of 20 on Easy (0 of 20 on Normal). With the last tile whole on Easy as well it would fall 0 times there instead of 6.5; not done, the lead's to say.
 
 **Open**
 1. `handMadePace.test.ts` is red on 7-8, both settings: the quick player does not know knock and tread yet. ENG-BOTS2 teaches him.
-2. EASY IS NOT PLAYED ON THE PAGE. My recorder was an older copy of the hands and leant the wrong way in Easy's new wind.
+2. Nobody has played it with a real thumb.
 3. Not run: the whole unit suite, the lock, the frame time on this hash.
 4. Storey 7's first flight has no extra thing to judge. I tried a stone that comes out over his head: he jumps through it.
 5. ENG-W6BASKET has the same tower as `3313041638bab8abcb0fe98ab878c1ca2e067203`, without the Easy change.
