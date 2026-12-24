@@ -4,6 +4,7 @@
  * whole width of the tower in the picture, so he always sees both of them. It never hurts him and names no stage. `log`: what each did and when.
  */
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
+import type { WaterCover } from '../protoArt.ts';
 import type { Platform } from '../types.ts';
 import { sound } from '../audio.ts';
 import { WORLD_VIEW_H } from '../cameraFollow.ts';
@@ -130,11 +131,14 @@ export class WaysPiece implements StagePiece {
     return true;
   }
 
+  /** (ENG-W6LEAF) a tower in view paints its own sky over all of it: the world's backdrop behind it is not painted for nobody (6 ms of 27 a frame, 12-23) */
+  covers(host: PieceHost, out: WaterCover[]) { const v = host.view; if (this.rows.some((r, i) => this.inView(r, i, v))) out.push({ x0: v.x - 60, x1: v.x + v.w + 60, top: v.y - 60, foot: Infinity }); }
+  private inView(r: WaysLaid, i: number, v: PieceHost['view']): boolean { return !(r.x1 + 60 < v.x || r.x0 - 60 > v.x + v.w) && !!this.floors[i]; }
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
     const v = host.view, y0 = v.y - 60, y1 = v.y + v.h + 60, p = host.player, breath = breathNow(host.easy);
     this.rows.forEach((r, i) => {
       const s = this.runs[i], f = this.floors[i];
-      if (r.x1 + 60 < v.x || r.x0 - 60 > v.x + v.w || !f) return;
+      if (!this.inView(r, i, v) || !f) return;
       const inner = r.lifts[0];
       if (layer === 'front') {
         if (r.dark) drawDark(ctx, r, r.dark, s, p);
