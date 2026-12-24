@@ -13,6 +13,7 @@
 import { pathToFileURL } from 'node:url';
 import { firstTimer } from './firsttimer.ts';
 import { CAST_BOTS } from './castBots.ts';
+import { generateAllLevels } from '../../src/game/worldsData.ts';
 import { closing, stirs } from './wayMovers.ts';
 import { handRun, WAY_HANDS, type Pace2 } from './wayHands.ts';
 import type { RealPlay } from '../../src/game/realPlay.ts';
@@ -146,10 +147,10 @@ export function timeOf(stage: string, setting: 'normal' | 'easy', w: Pace2, seed
   return { by: bot, out: r.end === 'shrine' && !r.rescues, time: r.time + steps.pictures };
 }
 /** what is wrong, in words */
-export function paceFaults(q: Pace, setting: 'normal' | 'easy'): string[] {
+export function paceFaults(q: Pace, setting: 'normal' | 'easy', /** a guardian, by its kind: none of them was ever held to two minutes, a fight is as long as it is and is not padded (the lead, 12-24). Nothing to do for 4 s is as bad there as anywhere */ guardian = false): string[] {
   if (q.end !== 'shrine' || q.rescues) return [`the quick player's run ends ${q.end}${q.rescues ? `, lifted on ${q.rescues} times` : ''}: nothing can be read off it`];
   const idle = q.quiet.reduce((a, k) => a + (k.s > PACE.gap[setting] ? k.s : 0), 0);
-  return [...(q.time < PACE.least ? [`${q.time.toFixed(0)} s for a quick player: ${PACE.least} or more`] : []), ...q.quiet.filter((k) => k.s > PACE.quiet).map((k) => `nothing to do for ${k.s} s, from x ${k.x0} to ${k.x1} at y ${k.y} (${k.t0} s in): ${PACE.quiet} at the most`),
+  return [...(q.time < PACE.least && !guardian ? [`${q.time.toFixed(0)} s for a quick player: ${PACE.least} or more`] : []), ...q.quiet.filter((k) => k.s > PACE.quiet).map((k) => `nothing to do for ${k.s} s, from x ${k.x0} to ${k.x1} at y ${k.y} (${k.t0} s in): ${PACE.quiet} at the most`),
     ...(idle > PACE.share * q.time ? [`${idle.toFixed(0)} of its ${q.time.toFixed(0)} s with nothing to do: a fifth at the most`] : [])];
 }
 
@@ -157,7 +158,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const arg = (k: string) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : undefined; };
   if (arg('--time')) console.log(JSON.stringify(timeOf(arg('--stage')!, (arg('--setting') ?? 'normal') as 'normal', arg('--time') as Pace2, Number(arg('--seed') ?? 1))));
   else for (const s of (arg('--setting') ? [arg('--setting')] : ['normal', 'easy']) as Array<'normal' | 'easy'>) {
-    const q = paceOf(arg('--stage')!, s, Number(arg('--seed') ?? 1)), bad = paceFaults(q, s);
+    const q = paceOf(arg('--stage')!, s, Number(arg('--seed') ?? 1)), bad = paceFaults(q, s, generateAllLevels().find((l) => l.id === arg('--stage'))?.objectiveType === 'boss_lair');
     console.log(`${arg('--stage')} ${s}: ${q.end}, ${q.time.toFixed(0)} s, lifted on ${q.rescues}x; quiet: ${q.quiet.slice(0, 5).map((k) => `${k.s} s at x ${k.x0}-${k.x1}`).join(', ')}\n  ${bad.length ? `RED: ${bad.join('\n       ')}` : 'whole'}`);
   }
 }

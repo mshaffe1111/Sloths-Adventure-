@@ -46,6 +46,10 @@ const OF: Record<string, (q: never, p: Him, dir: number, on: number) => Stir> = 
   // the chairs of a wall on their way out, or the one under him about to go (chairWall.ts)
   chairWall: (q: { walls: ReadonlyArray<{ laid: { row: { x: number } }; run: { seats: ReadonlyArray<{ k: number; trod: number }> } }>; lone: ReadonlyArray<{ run: { seat: { trod: number } } }> }, p) =>
     (q.walls.some((w) => w.run.seats.some((s) => s.trod >= 0)) || q.lone.some((l) => l.run.seat.trod >= 0) ? 'deed' : q.walls.some((w) => Math.abs(w.laid.row.x - p.x) < STIRS.near && w.run.seats.some((s) => s.k > 0 && s.k < 1)) ? 'watch' : null),
+  // the Golem (copyHand.ts, golemFight.ts, golemSentence.ts): while the giant says his sentence the deed is to hold still, as under the basket's ears (wayPace.ts watched); a wave that runs at him; and
+  // what he did himself comes back to him, or the round he has won gives way to the next
+  copyHand: (q: { it: { todo: readonly unknown[] }; fight: { part: string; waves: ReadonlyArray<{ x: number; d: number }> }; said?: { mode: string; knocks: readonly unknown[] } | null }, p) =>
+    (q.fight.part === 'three' && q.said?.mode === 'says') || q.fight.waves.some((w) => (p.x - w.x) * w.d > 0 && Math.abs(p.x - w.x) < STIRS.near / 2) ? 'deed' : q.it.todo.length || q.fight.part === 'broken' || q.fight.part === 'after' || (q.fight.part === 'three' && !!q.said?.knocks.length) ? 'watch' : null,
   // a carving, before it begins for him and after it is done
   picture: (q: { run?: unknown }) => (q.run ? 'watch' : null),
 };
@@ -61,7 +65,7 @@ export function stirs(pieces: readonly { kind: string }[], p: Him, dir: number, 
   }
   return out;
 }
-/** the level is over and shows him its last picture by itself: from here on it is no play (7-9: the brow lies level, and he opens his eyes) */
-export const closing = (pieces: readonly { kind: string }[]): boolean => pieces.some((q) => q.kind === 'hall' && !!(q as unknown as { brow?: { run: { done: unknown } } }).brow?.run.done);
+/** the level is over and shows him its last picture by itself: from here on it is no play (7-9: the brow lies level, and he opens his eyes; 7-10: the giant is won) */
+export const closing = (pieces: readonly { kind: string }[]): boolean => pieces.some((q) => (q.kind === 'hall' && !!(q as unknown as { brow?: { run: { done: unknown } } }).brow?.run.done) || (q.kind === 'copyHand' && (q as unknown as { fight?: { part: string } }).fight?.part === 'end'));
 /** the kinds it knows (for its test) */
 export const KNOWN = Object.keys(OF);

@@ -18,6 +18,7 @@ import type { Setting } from '../../src/game/direct/lay.ts';
 import { HALL75_TOY, hall75Layout, MARKS_75 } from '../../src/game/direct/hall75Harness.ts';
 import { pilot } from '../engine/d75pilot.mjs';
 import { HANDS } from '../difficulty/hand.ts';
+import { fightPlay } from './golemRing.ts';
 import { play72 } from '../difficulty/climb72.ts';
 import { play79 } from '../difficulty/hall79Hand.ts';
 import { ride74 } from '../difficulty/level74Hand.ts';
@@ -46,6 +47,7 @@ export const WAY_HANDS: Readonly<Record<string, (setting: Setting, w: Pace2, see
   '7-6': (s, w, n) => play76(s, who(w), n),
   '7-7': (s, w, n) => { const q = playHeavy(s, who(w), n); return { out: q.done, at: q.log.join('; ') }; },
   '7-9': (s, w, n) => { const q = play79(s, who(w), n); return { out: q.done, at: q.at }; },
+  '7-10': (s, w, n) => { const q = fightPlay(w === 'quick' ? 'knows it' : 'ordinary', s, n); return { out: q.home, at: q.at }; },
 };
 /** the hand's run: at the door or not, the hearts it cost, and the level in play */
 export interface HandRun extends Played { hearts: number; seconds: number }
@@ -57,9 +59,9 @@ export function handRun(stage: string, setting: Setting, w: Pace2, seed = 1, onF
     const step = r.frame.bind(r); r.frame = (pad) => { step(pad); frames++; onFrame?.(r); };
   }, () => play(setting, w, seed));
   // (his last steps to the door, if his owner's hand stops before it)
-  const e = sim!.e as unknown as { exitOn: boolean; statHeartsLost: number };
-  for (let k = 0; q.out && !e.exitOn && k < 240; k++) sim!.frame({ right: true });
-  return { out: q.out && e.exitOn, at: q.out && !e.exitOn ? `he stands before the door (x ${Math.round(sim!.p.x)}, y ${Math.round(sim!.p.y)})` : q.at, hearts: e.statHeartsLost, seconds: frames / 30 };
+  const e = sim!.e as unknown as { exitOn: boolean; fightWon?: boolean; statHeartsLost: number }, there = () => e.exitOn || !!e.fightWon; // (a guardian's level is won, and ends by itself)
+  for (let k = 0; q.out && !there() && k < 1500; k++) sim!.frame(k < 240 ? { right: true } : {});
+  return { out: q.out && there(), at: q.out && !there() ? `he stands before the door (x ${Math.round(sim!.p.x)}, y ${Math.round(sim!.p.y)})` : q.at, hearts: e.statHeartsLost, seconds: frames / 30 };
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

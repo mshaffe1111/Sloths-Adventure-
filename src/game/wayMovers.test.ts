@@ -32,6 +32,12 @@ test('his friends coming after him, the head or the hand that carries him, a cha
   assert.deepEqual([now({ kind: 'picture', run: {} }), now({ kind: 'picture', run: null }), now({ kind: 'dugHall' })], ['watch', null, null]);
   assert.deepEqual([[], [{ what: 'click' }], [{ what: 'click' }, { what: 'stands' }]].map((log) => now({ kind: 'twoBodies', log })), [null, 'watch', null]);
 });
+test('the Golem: a wave that runs at him and the sentence he holds still for are deeds; what comes back to him, and what he has laid, he waits for; asleep, or the wave gone by, nothing', () => {
+  const golem = (part: string, o: { todo?: number; wave?: [number, number]; said?: [string, number] } = {}) => ({ kind: 'copyHand', it: { todo: Array(o.todo ?? 0).fill(0) }, fight: { part, waves: o.wave ? [{ x: o.wave[0], d: o.wave[1] }] : [] }, said: o.said ? { mode: o.said[0], knocks: Array(o.said[1]).fill(0) } : null });
+  assert.deepEqual([now(golem('game')), now(golem('game', { todo: 1 })), now(golem('one', { wave: [800, 1] })), now(golem('one', { wave: [1200, 1] })), now(golem('one', { wave: [300, 1] }))], [null, 'watch', 'deed', null, null]);
+  assert.deepEqual([now(golem('three', { said: ['says', 2] })), now(golem('three', { said: ['ear', 1] })), now(golem('three', { said: ['ear', 0] })), now(golem('broken'))], ['deed', 'watch', null, 'watch']);
+  assert.equal(closing([golem('end')]), true);
+});
 test('on the slide: what lies ahead of him, soon enough; and a petal he must lean over to, never one in his own line', () => {
   const at = (obstacles: number[], petals: Array<[number, number]>) => stirs([], HIM, 0, -1, () => undefined, { sliding: true, sim: { z: 100, x: 0, c: { speed: 10, obstacles: obstacles.map((z) => ({ z })), petals: petals.map(([z, x]) => ({ z, x })) } } });
   assert.deepEqual([at([115], []), at([90], []), at([100 + 10 * STIRS.slide + 5], []), at([], [[110, 1.5]]), at([], [[110, 0.2]]), at([], [])], ['deed', null, null, 'deed', null, null]);

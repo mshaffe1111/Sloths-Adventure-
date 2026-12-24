@@ -7,7 +7,7 @@ import '../../src/game/headlessDom.ts';
 import { chairToy } from '../../src/game/direct/chairsToy.ts';
 import { GOLEM_RING_TOY, RING_ROW, golemRingLayout } from '../../src/game/direct/golemRingHarness.ts';
 import type { GolemPiece } from '../../src/game/pieces/golemPiece.ts';
-import type { Pad } from '../../src/game/realPlay.ts';
+import type { Pad, RealPlay } from '../../src/game/realPlay.ts';
 
 const DT = 1 / 30;
 /** `react`: how long after he sees it he does something (s); `stays`: how long he looks at the rune he has knocked on (s); `off`: how far he then goes; `plays`: what he tries first; `slab`: he uses it */
@@ -27,8 +27,8 @@ const dice = (seed: number) => { let s = (seed * 2654435761) >>> 0; return () =>
 /** the room, and a Pokey who can be hurt: RealPlay's own cannot (`safe`), and then no wave ever touches him and every hand looks better than it is */
 function mortal(setting: 'normal' | 'easy') { const r = chairToy(GOLEM_RING_TOY, golemRingLayout, setting); r.safe = false; r.p.invincibleTimer = 0; return r; }
 
-export function ringPlay(name: string, setting: 'normal' | 'easy', seed: number, most = 150): RingPlay {
-  const h = HANDS[name], d = dice(seed), r = mortal(setting), p = r.p, R = RING_ROW, G = (r.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((q) => q.kind === 'copyHand') as GolemPiece, f = G.fight, it = G.it;
+export function ringPlay(name: string, setting: 'normal' | 'easy', seed: number, most = 150, /** the whole fight's own room, at this round already */ own?: RealPlay): RingPlay {
+  const h = HANDS[name], d = dice(seed), r = own ?? mortal(setting), p = r.p, R = RING_ROW, G = (r.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((q) => q.kind === 'copyHand') as GolemPiece, f = G.fight, it = G.it;
   const rune = R.x0 + 34, jit = (v: number) => v * (0.75 + 0.5 * d());
   let mode: 'play' | 'go' | 'look' | 'leave' | 'wait' = h.plays ? 'play' : 'go', left = jit(1), did = 0, stays = h.stays, seen = NaN, waves = 0, wasWaves = 0, before: RingPlay['before'] = null, game = 0, to = 0, lives = 0, hp = p.hp, air = 0;
   let t = 0;
@@ -68,9 +68,9 @@ export const HANDS2: Record<string, { react: number; stays: number; plan: boolea
   'looks on': { react: 0.5, stays: 2.4, plan: false, dark: 1, over: 0.7 },
   'does nothing': { react: 0, stays: 0, plan: false, dark: 0, over: 0, never: true },
 };
-export function holesPlay(name: string, setting: 'normal' | 'easy', seed: number, most = 120): RingPlay & { holes: number; tocks: number } {
-  const h = HANDS2[name], d = dice(seed), r = mortal(setting), p = r.p, F = RING_ROW.floor, G = (r.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((q) => q.kind === 'copyHand') as GolemPiece, f = G.fight, it = G.it, H = G.holes!;
-  f.awake = true; f.part = 'broken' as typeof f.part;
+export function holesPlay(name: string, setting: 'normal' | 'easy', seed: number, most = 120, own?: RealPlay): RingPlay & { holes: number; tocks: number } {
+  const h = HANDS2[name], d = dice(seed), r = own ?? mortal(setting), p = r.p, F = RING_ROW.floor, G = (r.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((q) => q.kind === 'copyHand') as GolemPiece, f = G.fight, it = G.it, H = G.holes!;
+  if (!own) { f.awake = true; f.part = 'broken' as typeof f.part; }
   for (let i = 0; i < 400 && f.part !== 'two'; i++) r.frame({});
   const t0 = it.t, from = it.count.copied;
   let left = h.react, over = 0, rest = 0, tock = -1, pick = -1, planned = false, before: RingPlay['before'] = null, lives = 0, hp = p.hp, x0 = p.x, stuck = 0;
@@ -117,12 +117,14 @@ export const HANDS3: Record<string, { react: number; order: number; stone: numbe
   'never knocks': { react: 0.3, order: 0, stone: 0, still: 9, never: 'knocks' },
   'never stops': { react: 0.3, order: 0, stone: 0, still: 0, never: 'stops' },
 };
-export function saidPlay(name: string, setting: 'normal' | 'easy', seed: number, most = 150): RingPlay & { tries: number[]; hops: number } {
-  const h = HANDS3[name], d = dice(seed), r = mortal(setting), p = r.p, R = RING_ROW, F = R.floor, G = (r.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((q) => q.kind === 'copyHand') as GolemPiece, f = G.fight, it = G.it, S = G.said!;
-  f.awake = true; f.part = 'broken' as typeof f.part;
-  for (let i = 0; i < 400 && f.part !== 'two'; i++) r.frame({});
-  // (down through a hole, and all three places done)
-  G.holes!.done = true; f.part = 'after' as typeof f.part;
+export function saidPlay(name: string, setting: 'normal' | 'easy', seed: number, most = 150, own?: RealPlay): RingPlay & { tries: number[]; hops: number } {
+  const h = HANDS3[name], d = dice(seed), r = own ?? mortal(setting), p = r.p, R = RING_ROW, F = R.floor, G = (r.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((q) => q.kind === 'copyHand') as GolemPiece, f = G.fight, it = G.it, S = G.said!;
+  if (!own) {
+    f.awake = true; f.part = 'broken' as typeof f.part;
+    for (let i = 0; i < 400 && f.part !== 'two'; i++) r.frame({});
+    // (down through a hole, and all three places done)
+    G.holes!.done = true; f.part = 'after' as typeof f.part;
+  }
   for (let i = 0; i < 400 && f.part !== 'three'; i++) r.frame({});
   const t0 = it.t, X = (x: number) => R.x0 + x;
   let order: number[] = [], /** what he has knocked on in this order */ laid: number[] = [], side = 1, rest = h.react, lost = 0, stand = 220, stood = 0, hops = 0, lives = 0, hp = p.hp, set = -1, air = 0;
@@ -152,6 +154,15 @@ export function saidPlay(name: string, setting: 'normal' | 'easy', seed: number,
   }
   return { home: f.part === 'end', t: it.t - t0, game: 0, hearts: S.count.hearts, free: S.count.free, oofs: it.count.oofs, lives, before: null, tries: [...S.tries], hops, told: G.told.filter((q) => q.t >= t0).map((q) => `${(q.t - t0).toFixed(1)} ${q.what}`).join(', ') };
 }
+/** ALL THREE ROUNDS IN ONE GO, from the sleeping giant to the end (ENG-BOTS2, for the pace test): the hand of each round goes on from where the last one left him */
+export function fightPlay(name: 'knows it' | 'ordinary' | 'child', setting: 'normal' | 'easy', seed: number): { home: boolean; at: string } {
+  const r = mortal(setting), G = (r.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((q) => q.kind === 'copyHand') as GolemPiece, end = (at: string, home = false) => ({ home, at: `${at} (x ${Math.round(r.p.x)}, y ${Math.round(r.p.y)}, ${G.fight.part})` });
+  if (!ringPlay(name, setting, seed, 150, r).home) return end('round one');
+  if (!holesPlay(name, setting, seed, 120, r).home) return end('round two');
+  if (!saidPlay(name, setting, seed, 150, r).home) return end('round three');
+  return end('the end', true);
+}
+
 if (process.argv[1]?.endsWith('golemRing.ts')) {
   const a = process.argv.slice(2);
   if (a[0] === '--trace') console.log(ringPlay(a[1], a[2] as 'normal', Number(a[3])));
