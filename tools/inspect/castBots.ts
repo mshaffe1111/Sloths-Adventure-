@@ -67,8 +67,6 @@ export function rescuePlaces(rows: readonly CastRun[]): string {
 export interface CastRun {
   bot: string; setting: Setting; stage: string; seed: number; end: FTRun['end']; pass: boolean; time: number; goal: FTRun['goal'];
   rescues: number; turnBacks: number; hits: number; lives: number; hitBy: Record<string, number>; cast: FTRun['cast'] | null; stuck: CastStuck[];
-  /** put back with no life lost: a priced drop's ledge or rest, a soft fall (FTRun.softFallXs: his x at each; absent: none) */
-  putBacks?: number[];
   /** where each rescue put him from (his x as he was put on: FTRun.rescueXs; absent: no rescue) */
   rescueXs?: number[];
   /** why each fired, in rescueXs' order: its stuck note's words, or the loop that ended in it (FTRun.rescueWhat) */
@@ -111,7 +109,6 @@ export function castRun(bot: string, setting: Setting, stage: string, seed: numb
   return {
     bot, setting, stage, seed, end: r.end, pass: r.end === 'shrine' && goalFull && r.rescues === 0 && !r.heldLost?.length, time: r.time, goal: r.goal, rescues: r.rescues, turnBacks: r.turnBacks ?? 0,
     hits: r.harms.filter((h) => h.kind === 'hit').length, lives: r.harms.filter((h) => h.kind === 'life').length, hitBy, cast: r.cast ?? null,
-    ...(r.softFallXs.length ? { putBacks: r.softFallXs } : {}),
     ...(r.catches ? { catches: r.catches } : {}),
     ...(r.heldLost?.length ? { heldLost: r.heldLost } : {}),
     ...(r.railHeld ? { railHeld: r.railHeld } : {}),

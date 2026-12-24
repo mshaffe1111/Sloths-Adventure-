@@ -8,16 +8,8 @@
 /** css px every in-world label keeps from the screen's left and right edges (clear of a sideways phone's rounded corners) */
 export const LABEL_MARGIN_CSS = 16;
 
-/**
- * The score's plate and the +N under it, css px from the screen's right edge and its top (VineHud.tsx vh-score, measured at 844 x 390 and
- * 390 x 844 with five figures on it). A label at that height keeps clear of it as it does of the edge, so it steps aside and is back over
- * its thing as that moves in (ENG-SWIM: on a phone held sideways "Touch the door!" came on under the score, as the door came into view).
- */
-export const SCORE_BOX = { w: 128, top: 62, bottom: 120 };
-
-/** the local x to centre `text` at so the whole label shows; `x` is where it wants to be (the current font must already be set); `y`, its
- *  middle, unbobbed: given, it keeps clear of the score's plate too */
-export function safeLabelX(ctx: CanvasRenderingContext2D, text: string, x: number, y?: number): number {
+/** the local x to centre `text` at so the whole label shows; `x` is where it wants to be (the current font must already be set) */
+export function safeLabelX(ctx: CanvasRenderingContext2D, text: string, x: number): number {
   const m = ctx.getTransform?.();
   const cw = ctx.canvas?.width;
   if (!m || !cw || !(m.a > 0)) return x;
@@ -27,12 +19,7 @@ export function safeLabelX(ctx: CanvasRenderingContext2D, text: string, x: numbe
   const at = m.a * x + m.e;
   if (2 * half >= cw - 2 * margin) return (cw / 2 - m.e) / m.a;
   const lo = margin + half;
-  let hi = cw - margin - half;
-  if (y !== undefined) {
-    // (eased over 10 px of height, so a camera moving up or down never makes it jump)
-    const css = cssW > 0 ? cw / cssW : 1, at = (m.d * y + m.f) / css, in_ = Math.min(at + 10 - SCORE_BOX.top, SCORE_BOX.bottom - (at - 10));
-    hi = Math.max(lo, hi - Math.max(0, SCORE_BOX.w * css - margin) * Math.min(1, Math.max(0, in_ / 10)));
-  }
+  const hi = cw - margin - half;
   const want = Math.min(hi, Math.max(lo, at));
   return want === at ? x : (want - m.e) / m.a;
 }
