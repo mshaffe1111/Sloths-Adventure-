@@ -8,6 +8,7 @@
  * else. UNDER EVERY OPENING HANGS A VINE, behind where the heads come down: wherever a head can come down, he can climb up again. All px from a floor's middle, `way` its open side.
  */
 import type { Beat, Climb, DirectLayout, Floor, Setting } from './lay.ts';
+import { HEAD_MOMENTS } from '../headMoments.ts';
 import { HEAD, TWO, type HeadFloor, type HeadRow } from '../headRoll.ts';
 
 export const LEVEL_74 = '7-54';
@@ -41,6 +42,8 @@ export const STOREYS_74: readonly Storey74[] = [
   { way: 1, bar: 170, roll: 190 }, { way: -1, bar: 160 }, { way: -1, bar: 180 }, { way: -1, bar: 150 },
   { land: { round: -420, cornered: 140, rest: -210, eyes: true } },
 ];
+/** the lead's lines, to the letter, each once: his first lean has come true; the first closed end; the two have met; three seconds on a landing with only one; the face has yawned twice */
+export const SAYS_74 = [[HEAD_MOMENTS.heard, 'Lean now, for the next floor.'], [HEAD_MOMENTS.wrong, 'No, no. My fault.'], [HEAD_MOMENTS.met, 'Oh. There are two of you.'], [HEAD_MOMENTS.one, "Somebody's still snoring."], [HEAD_MOMENTS.missed, 'Both at the same time.']] as const;
 /** the second head sleeps on this floor (0 is the first), so far along its open way (px) */
 export const SECOND_74 = { k: 3, at: 150 } as const;
 
@@ -90,7 +93,7 @@ export function level74Layout(s: Setting, ride0 = false): DirectLayout {
   // (his flags: on the first landing, and on the floor before the hard place, 130 px toward its opening: ENG-W6BASKET)
   const hard = all.length - 1;
   const row: HeadRow = { shut: true, path, end: { x: M, y: foot }, roll: HEAD.roll, second: SECOND_74, homes: [M - H.home, M + H.home], hollow: path[0].x - 190 };
-  const ride: Omit<Beat, 'name' | 'x0' | 'x1'> = { floors, climbs: vines.map(({ from: _k, ...v }) => v), petals, heads: [row], flags: [{ x: landings[0].x + 200, floor: landings[0].y }, { x: all[hard - 1].x + (all[hard - 1].way || 1) * 130, floor: all[hard - 1].y }],
+  const ride: Omit<Beat, 'name' | 'x0' | 'x1'> = { floors, climbs: vines.map(({ from: _k, ...v }) => v), petals, heads: [row], says: SAYS_74.map(([on, text]) => ({ x: START_74, text, on, story: 'Pokey' as const })), flags: [{ x: landings[0].x + 200, floor: landings[0].y }, { x: all[hard - 1].x + (all[hard - 1].way || 1) * 130, floor: all[hard - 1].y }],
     // THE TWO BODIES, their palms and the green vine (ENG-STEPFOOT's, twoBodies.ts)
     twoBodies: { x: M, floor: foot, sky: lip } };
   MARKS_74[s] = { row, all, landings, vines, bottom: { x: M, y: foot, edge: lip }, door: right };
