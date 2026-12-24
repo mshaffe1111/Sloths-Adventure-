@@ -18,7 +18,7 @@ test('it lays on both settings, from every start: every place of every stone, th
   const places = [...FIRST_WALL, ...SECOND_WALL].reduce((a, q) => a + q.stones.length, 0);
   for (const s of BOTH) {
     const st = buildThreadFixtureStage(threadFixtureLevel(WALL_TOY_72), s);
-    assert.equal(st.climbStones!.flatMap((c) => c.stones).reduce((a, q) => a + q.places.length, 0), places);
+    assert.equal(st.climbStones!.flatMap((c) => c.stones).filter((q) => !q.home).reduce((a, q) => a + q.places.length, 0), places); // (without the forks' cross ones)
     assert.equal(st.noses!.length, 3);
     for (const from of STARTS_72) layDirect(threadFixtureLevel(WALL_TOY_72), layout72(s, from), s);
   }
@@ -110,10 +110,30 @@ test('the walls: the rock of both faces is wide enough to be drawn at all; what 
       for (const [k, n, look, x, up, w] of sets) {
         assert.ok(x - w / 2 >= 0 && x + w / 2 <= WALL_72.shaft, `${name} ${k}: the ${n} is out of the shaft`);
 const tall = w * { guardian: 1.86, urn: 1.75, arch: 1.12, bowl: 1.61, column: 0.52, roots: 0.88 }[n], low = n === 'roots' ? up - tall / 2 : up, high = low + tall;
-        for (const [sx, h] of l[k].stones) assert.ok(Math.abs(sx - x) >= w / 2 + 40 || h - 38 > high || h < low, `${name} ${k}: the ${n} stands behind the stone at ${sx}, ${h}`);
+        const f = l[k].fork, cross: Array<readonly [number, number]> = f ? [[f.x, l[k].stones[f.at][1]]] : [];
+        for (const [sx, h] of [...l[k].stones, ...cross]) assert.ok(Math.abs(sx - x) >= w / 2 + 40 || h - 38 > high || h < low, `${name} ${k}: the ${n} stands behind the stone at ${sx}, ${h}`);
         assert.ok(!sets.some((q) => q[0] === k + 1 && q[1] === n && q[2] === look), `${name}: the same ${n} on two storeys, one over the other`);
         assert.ok(W.ys[k + 1] !== undefined);
       }
     }
   }
+});
+
+test('the forks (the lead, 12-23): as high as the right stone, across the water from it, a hop away; from the wrong one nothing leads on and nobody falls far enough to lose a heart; taught off the floor on nine; Easy has two', () => {
+  const at = (s: 'normal' | 'easy') => layout72(s).beats.flatMap((b) => b.climbStones ?? []).map((r) => r.stones.filter((q) => q.home).length);
+  assert.deepEqual(at('normal'), [0, 5]); assert.deepEqual(at('easy'), [0, 2]);
+  assert.ok(FIRST_WALL.every((s) => !s.fork), 'none on the first wall');
+  const forks = SECOND_WALL.map((s, k) => [k + 7, s] as const).filter(([, s]) => s.fork);
+  assert.deepEqual(forks.map(([k]) => k), [9, 11, 13, 14, 16]);
+  assert.ok(forks.every(([, s]) => s.fork!.at === 0), 'off the floor: a wrong one costs the hop down');
+  assert.deepEqual(forks.filter(([, s]) => s.fork!.easy).map(([k]) => k), [11, 16]);
+  for (const [k, s] of forks) {
+    const { at: i, x } = s.fork!, [rx, h] = s.stones[i], from = s.stones[i - 1]?.[0], on = s.stones[i + 1];
+    assert.ok(h <= 200, `storey ${k}: ${h} px over its floor: a fall from there costs a heart`);
+    assert.ok(Math.sign(rx - 210) === -Math.sign(x - 210), `storey ${k}: both on one side of the water`);
+    if (from !== undefined) assert.ok(Math.abs(Math.max(BODY, Math.min(WALL_72.shaft - BODY, from + Math.sign(x - from) * GLIDE)) - x) <= STONE.w / 2 + TOE, `storey ${k}: the wrong one is no hop from ${from}`);
+    assert.ok(Math.abs(on[0] - x) > GLIDE + STONE.w / 2 + 25, `storey ${k}: from the wrong one the next stone is a hop away`);
+  }
+  // (and each rival is the very place it names: counted on what is laid)
+  for (const s of ['normal', 'easy'] as const) for (const r of layout72(s).beats.flatMap((b) => b.climbStones ?? [])) for (const q of r.stones) if (q.rival) assert.equal(r.stones[q.rival.stone].places[q.rival.place].y, q.places[0].y);
 });
