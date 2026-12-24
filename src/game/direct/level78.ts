@@ -6,7 +6,7 @@
  * Over the last ledge there is only air, 250 and more to the next floor; the stone is the one way. On that floor is the face that sends his friend up after him.
  * His friend's floors lie between Pokey's (240 over each foot), so that he is seen beside the stone he pushes.
  *
- *   the foot   his friend sleeps standing at his own low door. The first knock wakes him
+ *   the foot   his friend sleeps standing at his own low door. The first knock wakes him; whoever thanked him in 7-5 finds him awake, and he goes in by himself
  *   storey 1   both sentences, plain
  *   storey 2   the same, turned round; the face and the next knock on one floor
  *   storey 3   HOLD ON FOR HIM. Wind on the face: along the ledge first, then over its edge
@@ -45,7 +45,7 @@ export function towerRow(s: Setting): WaysRow {
     return [...(f.wind ? [over(f.floor, footOf(i + 1), f.wind.dir, n ? f.wind.normal : f.wind.easy)] : []), ...(n ? f.ledges.filter((q) => q.wind).map((q) => over(q.at, footOf(i) + q.up, q.wind!, 60)) : [])];
   });
   return {
-    id: 'tower', x0: x(0), x1: x(640), foot: y(0), top: y(TOP), stands, starts: 'out', asleep: true, ends: { stand: 'top', near: 90 },
+    id: 'tower', x0: x(0), x1: x(640), foot: y(0), top: y(TOP), stands, starts: 'out', asleep: 'unthanked', ends: { stand: 'top', near: 90 },
     lifts: [{ id: 'inside', x0: x(460), x1: x(560), through: stands.slice(1).map((q) => q.id) }],
     stones: FLIGHTS.map((f, i) => ({ id: `S${i}`, x0: x(f.stone[0]), x1: x(f.stone[1]), y: y(footOf(i) + 275), from: 'right', spot: { x: x(W), floor: y(footOf(i)), looks: 1 }, by: `in${i}`, climb: true })),
     treads: FLIGHTS.map((f, i): TreadRow => ({ id: `T${i}`, x0: x(f.face[0]), x1: x(f.face[1]), floor: y(footOf(i + 1)), by: `in${i}`, ...(f.wind ? { hold: true } : {}) })),
