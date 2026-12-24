@@ -28,6 +28,8 @@ export type ActorKind =
   | 'giant'
   /** the standing stone Pokey asks the way (storyStatue.ts): it does nothing at all */
   | 'statue'
+  /** 7-3's ten friends on their chairs, two rows, looking up at the Golem behind them (storyTen.ts) */
+  | 'ten'
   /** a painted figure from Matt's story sheets (Grandma, Lieutenant Pell, the General's forms, the pairs...): its frames come from `seq`; see storyCels.ts */
   | 'cel';
 
