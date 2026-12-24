@@ -70,8 +70,10 @@ Read: DIRECT-62's beats, rooms77.ts, the thumb's and the hands' times. Not playe
 | 1 | two edges, down is for good | 38 / 46 (one wrong push in it) | |
 | 2 | a big one is a floor | 36 / 46 | |
 | 3 | a big one is for him to climb on | 57 / 72 (one wrong push) | |
-| 4 | room 1 on three storeys | 30 / 34 | the lead decides after playing |
+| 4 | room 1 on three storeys | 30 / 34 | **STAYS (the lead, 8:49 PM):** the only tall picture, and the little one's run, a reward and no lesson |
 | 5 | room 2 at the end of room 4, the same road twice | 62 / 79 (one wrong push) | **GOES (the lead, 8:44 PM)** |
 | 6 | the near edge is the wrong one; needs 1, 2, 3 | 51 / 63 | the judged place |
 
 One who knows it, upright, without the wrong pushes (SUM): 5:00 today, 4:06 without 5, 3:36 without 4 and 5. Never drop 4 and keep 5: it would be harder still, for 30 s.
+
+**Room 4 as a reward (my numbers to DIRECT-62, 8:50 PM, SUM):** w 720; floors [0,720,0], [160,320,240,40], [320,560,480,40]; little 440 at 480; hollow [40,0]; vines [136,240,0], [296,480,240]. The pit is filled, so every edge leads home; off the top to the right he falls the whole height and rolls home under both ledges. One lean a floor and he runs on by himself, if it can be had in an hour. The view holds him. In the hollow both eyes open, up to Pokey, 0.8 s. If it can't be had tonight, 4 goes too.
