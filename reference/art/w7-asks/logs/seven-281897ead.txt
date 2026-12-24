@@ -1,0 +1,107 @@
+World 7's frozen tree 281897ead, 12-24: the seven test files that were red on 247891279
+ok 1 - find hints: every find has its own hint, no two alike
+ok 2 - find hints: short (under 12 words, so two or three lines on a card), and no filler
+ok 3 - 6-1 normal: two minutes or more for the quick player, and never over 4 s with nothing to do
+ok 4 - 6-1 easy: two minutes or more for the quick player, and never over 4 s with nothing to do
+ok 5 - 6-2 normal: two minutes or more for the quick player, and never over 4 s with nothing to do
+ok 6 - 6-2 easy: two minutes or more for the quick player, and never over 4 s with nothing to do
+ok 7 - 6-3 normal: two minutes or more for the quick player, and never over 4 s with nothing to do
+ok 8 - 6-3 easy: two minutes or more for the quick player, and never over 4 s with nothing to do
+ok 9 - 6-4 normal: two minutes or more for the quick player, and never over 4 s with nothing to do
+ok 10 - 6-4 easy: two minutes or more for the quick player, and never over 4 s with nothing to do
+ok 11 - 6-5 normal: two minutes or more for the quick player, and never over 4 s with nothing to do
+ok 12 - 6-5 easy: two minutes or more for the quick player, and never over 4 s with nothing to do
+ok 13 - 6-6 normal: two minutes or more for the quick player, and never over 4 s with nothing to do
+ok 14 - 6-6 easy: two minutes or more for the quick player, and never over 4 s with nothing to do
+ok 15 - 6-7 normal: two minutes or more for the quick player, and never over 4 s with nothing to do
+ok 16 - 6-7 easy: two minutes or more for the quick player, and never over 4 s with nothing to do
+ok 17 - 6-8 normal: two minutes or more for the quick player, and never over 4 s with nothing to do
+ok 18 - 6-8 easy: two minutes or more for the quick player, and never over 4 s with nothing to do
+ok 19 - 6-9 normal: two minutes or more for the quick player, and never over 4 s with nothing to do
+ok 20 - 6-9 easy: two minutes or more for the quick player, and never over 4 s with nothing to do
+ok 21 - 7-1 normal: two minutes or more for the quick player, and never over 4 s with nothing to do
+ok 22 - 7-1 easy: two minutes or more for the quick player, and never over 4 s with nothing to do
+ok 23 - 7-2 normal: two minutes or more for the quick player, and never over 4 s with nothing to do
+ok 24 - 7-2 easy: two minutes or more for the quick player, and never over 4 s with nothing to do
+ok 25 - 7-3 normal: two minutes or more for the quick player, and never over 4 s with nothing to do
+ok 26 - 7-3 easy: two minutes or more for the quick player, and never over 4 s with nothing to do
+ok 27 - 7-4 normal: two minutes or more for the quick player, and never over 4 s with nothing to do
+ok 28 - 7-4 easy: two minutes or more for the quick player, and never over 4 s with nothing to do
+ok 29 - 7-5 normal: two minutes or more for the quick player, and never over 4 s with nothing to do
+ok 30 - 7-5 easy: two minutes or more for the quick player, and never over 4 s with nothing to do
+ok 31 - 7-6 normal: two minutes or more for the quick player, and never over 4 s with nothing to do
+ok 32 - 7-6 easy: two minutes or more for the quick player, and never over 4 s with nothing to do
+ok 33 - 7-7 normal: two minutes or more for the quick player, and never over 4 s with nothing to do
+ok 34 - 7-7 easy: two minutes or more for the quick player, and never over 4 s with nothing to do
+ok 35 - 7-8 normal: two minutes or more for the quick player, and never over 4 s with nothing to do
+ok 36 - 7-8 easy: two minutes or more for the quick player, and never over 4 s with nothing to do
+ok 37 - 7-9 normal: two minutes or more for the quick player, and never over 4 s with nothing to do
+ok 38 - 7-9 easy: two minutes or more for the quick player, and never over 4 s with nothing to do
+ok 39 - 7-10 normal: a guardian, as long as it is, and never over 4 s with nothing to do
+ok 40 - 7-10 easy: a guardian, as long as it is, and never over 4 s with nothing to do
+ok 41 - planted: several runs: one lucky long one saves nothing, one short one alone costs nothing, and an empty stretch in any of them is named
+ok 42 - a first meeting: an animal no earlier level has shown has its line before he comes to it
+ok 43 - planted: a guardian of 68 s is no fault, and any other level of 68 s is; 5 s with nothing to do are one for both
+ok 44 - planted: a new animal with no line, and one whose line comes late
+ok 45 - planted: a short level of one long bare floor, played: too short, and nothing to do, with the place named
+ok 46 - planted: what is counted: 4.1 s of nothing is red and 3.9 is not; many short ones are too much of a level; a run that never came home says nothing
+ok 47 - planted: holding still while the ears are up is doing; the walk before them, the free time after and another place are not
+ok 48 - planted: he waits while a thing shows itself in his picture: 2 s of it is busy, 9 s is 5 s of nothing (the lead, 12-23)
+ok 49 - planted: it is no softer than that: out of his picture, on the walk, always there, turn about, or nothing on the clock at all
+ok 50 - every stage the game builds keeps the petal rules (Worlds 1-10, Normal and Easy, rolls 1-2)
+ok 51 - the rules themselves: a crowded screen, a row and a petal below a jump are caught
+ok 52 - spread out (Matt, 2026-10-30): the long petal-free stretches are few; every world but its special stages runs at most 2 screens without a petal
+ok 53 - child, easy: from the bird to the door, both carvings done, both climbs climbed
+ok 54 - middle, normal: from the bird to the door, both carvings done, both climbs climbed
+ok 55 - expert, normal: from the bird to the door, both carvings done, both climbs climbed
+ok 56 - child, easy: from the bird to the door, both carvings done, both climbs climbed
+ok 57 - a child who is put out of the first carving goes in again, and comes to the door
+ok 58 - a child who is put out of the second carving goes in again, and comes to the door
+ok 59 - dig, expert: he digs, walks out of the hall that fell, and on to the door
+ok 60 - dig-deep, expert: he digs, walks out of the hall that fell, and on to the door
+ok 61 - without the skill for the chairs nobody comes to the door
+ok 62 - a hand that never comes out of a carving ends the run, in words
+ok 63 - every hand seats the five in an order of its own, and the one that must be last is last
+ok 64 - right: the answers the engine gave before the mode (exit wall, flags, the bar from x 140, a piece passed at its far end)
+ok 65 - left: the mirror of right, and the exit on the left does not pin him at the start
+ok 66 - up and down: height decides, the walls are the level (down keeps the shrine wall on the far side from the start)
+ok 67 - the data: a stage laid down reads down, every climb reads up, the rest name nothing (right); and the data agrees with what the builders lay
+ok 68 - right in the engine (1-1): the wall just past the shrine, a later flag replaces an earlier one and never the other way, the bar
+ok 69 - down in the engine (the first shipped stage laid down): a lower flag is further on wherever it stands, the bar counts the lowest ledge stood on
+ok 70 - up in the engine (1-4): a higher flag is further on, the bar is the old climb bar, no wall at the door
+ok 71 - left in the engine (a fixture only this test builds: 1-1 read leftward, its shrine moved to the left of the start)
+ok 72 - the help ladder's past: a counted piece resets once he stands beyond it along the travel (right as before; left at its near end)
+ok 73 - every ordinary stage takes the typical player at least 125 s and the quick player at least 95 s (all 100 stages, several layouts)
+ok 74 - the stages AS PLAYED grow from about two and a quarter minutes in World 1 to about four in World 10, and none runs past five
+ok 75 - two mixed worlds read like with like: a mix of short old stages after a mix of long gen2 ones passes; its gen2 stages 7 s shorter fail (planted)
+ok 76 - the growth check reads like with like: a gen2 World 2 shorter than World 1 by 7 s fails, an old-builder World 2 is read against World 1's old stages (pl
+ok 77 - a fragment is a stage, not a world: an old world with one or two gen2 stages reads WHOLE against an old world, on the same 6 s line; with three it is a 
+ok 78 - the generator lands near the seconds the level list asks for (not far under it, not far over it)
+ok 79 - ascents take at least two minutes and ten seconds from World 1 on, and every ascent in every layout has a route up
+ok 80 - every ordinary stage has one to three forks, apart from each other, and not in the opening or the final approach
+ok 81 - both lanes of every fork can be crossed on their own, and the lanes differ by at least six seconds
+ok 82 - some forks run the other way round: a quick hollow below, the scenic high lane the long way
+ok 83 - the lane check catches a lane that cannot be crossed
+ok 84 - a fork shows its choice at a glance: the high lane is up in the branches, the low lane on or under the ground, a lure of flowers on each
+ok 85 - skills are respected on the lanes: no swing before the swing is taught, no double jump needed before mission 6
+ok 86 - every stage shows nine kinds of piece at least, never the same kind twice in a row, and no kind over a quarter of the length
+ok 87 - fight stages are not flat yards: plain ground is under 45% of them, with relief, ledges and tiers
+ok 88 - no long empty corridors: the longest stretch with nothing in the way stays under 2400 px (3200 at the very most)
+ok 89 - animals stand clear of take-offs and landings; narrow landings are rare and late
+ok 90 - a slit between a tree and a stump, where he has no room to stand, is no landing; a narrow ledge he can stand on still is (planted on the first stage tha
+ok 91 - the bare ledges between two shafts of a hall are where he waits for a hand, no narrow landings; the same ledges with no hall about them are (planted: th
+ok 92 - checkpoints stand 900 to 1900 px apart (the first at least 700 px from the start)
+ok 93 - platforms come in at least four styles per stage and no style is over 40% of the thin platforms
+ok 94 - a harvest stage holds about 1.6 times its quota in flowers: the quota is on the shared ground, the surplus on the lanes
+ok 95 - a row or an arc of flowers is one species
+ok 96 - the animals of the stages turn up in them
+ok 97 - the same stage and layout number always give the same stage, byte for byte (forks, styles and flowers included)
+ok 98 - generating a stage is quick: p90 under 500 ms, none over 1500 ms (this thread's CPU time, so the box's other jobs do not count)
+ok 99 - the speed test fails on a planted slowdown (every stage built over, as a doubled loop would: enough to cross the bar)
+ok 100 - stripInk: the first row holding any paint, however faint and wherever across, read a band at a time
+ok 101 - stripInk: a fit leaves out only rows above its paint, less a margin for the resampling filter
+ok 102 - stripInk: every shipped strip has its row, measured on the picture as it is now (else run node tools/perf/stripink.mjs)
+ok 103 - stripInk: strips to be unpacked where they load are made ready one at a time, a frame of play between each; none is measured in play
+# tests 103
+# pass 103
+# fail 0
