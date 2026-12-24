@@ -28,7 +28,7 @@ test('he sleeps until he is knocked on, or any wall by him is: a breath, his eye
     assert.ok(p.s.at === 'in0' && (p.s.doing as string) === 'waits' && p.s.shut[0] === 1 && p.at('shut') >= p.at('there', 'in0'), `in, and it is shut: ${p.s.at} ${p.s.doing} ${p.s.shut[0]}, ${p.log.map((q) => `${q.t.toFixed(1)} ${q.what} ${q.id}`)}`); assert.equal(p.n('hears'), 1);
   }
   // (awake already, thanked in 7-5: he looks at Pokey when he comes, and goes; not while he is far off)
-  const w = play(false, { asleep: undefined }); w.run(5, { x: x(-300) }); assert.equal(w.s.at, 'out0'); w.run(4, { x: x(60) }); assert.equal(w.s.at, 'in0'); assert.ok(!waysMoments([w.row]).includes('ways:foot:awake') && waysMoments([play().row]).includes('ways:foot:awake'));
+  const w = play(false, { asleep: undefined }); w.run(5, { x: x(-300) }); assert.equal(w.s.at, 'out0'); w.run(4, { x: x(110) }); assert.equal(w.s.at, 'in0'); assert.ok(!waysMoments([w.row]).includes('ways:foot:awake') && waysMoments([play().row]).includes('ways:foot:awake'));
 });
 
 test('whatever he is asked for while he sleeps, or before he is there, is kept: the face, and the stone', () => {
