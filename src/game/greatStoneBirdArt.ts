@@ -17,15 +17,19 @@ export type Part = { c: HTMLCanvasElement; x: number; y: number; w: number; h: n
 const parts = new Map<string, Part>();
 /** where a part lies in its picture (x, y, w, h), and its box in the game's px */
 export type PaintAt = Record<string, number[]>;
-let paint: { img: CanvasImageSource; at: PaintAt } | null = null, waits: PaintAt | null = null;
-/** these parts' picture is on its way (null: it did not come): till then they are not drawn at all, so nobody sees the flat ones first */
-export function awaitParts(at: PaintAt | null) { waits = at; }
-/** parts out of the wall's own stone (stonePaint.ts), in place of the flat ones drawn here; null: its world is left, and everything baked here is let go */
-export function paintParts(p: { img: CanvasImageSource; at: PaintAt } | null) { paint = p; if (p) { waits = null; for (const n of Object.keys(p.at)) parts.delete(n); } else parts.clear(); }
+/** the pictures that are in, and the tables of those on their way: each level's own, several side by side (7-2's faces, 7-4's heads); a name is in one table only */
+const paints = new Map<PaintAt, CanvasImageSource>(), waits = new Set<PaintAt>();
+/** these parts' picture is on its way (false: it does not come): till then they are not drawn at all, so nobody sees the flat ones first */
+export function awaitParts(at: PaintAt, on = true): void { if (on) waits.add(at); else waits.delete(at); }
+const letGo = (at: PaintAt) => { for (const n of Object.keys(at)) parts.delete(n); };
+/** parts out of the wall's own stone (stonePaint.ts), in place of the flat ones drawn here */
+export function paintParts(img: CanvasImageSource, at: PaintAt): void { waits.delete(at); paints.set(at, img); letGo(at); }
+/** their world is left: this picture goes, and what is baked of it; the others stay */
+export function dropParts(at: PaintAt): void { paints.delete(at); letGo(at); }
 export function bake(name: string, x: number, y: number, w: number, h: number, draw: (g: C) => void): Part | null {
   const had = parts.get(name);
   if (had && !canvasLost(had.c, `carved stone ${name}`)) return had;
-  if (waits?.[name]) return null;
+  for (const at of waits) if (at[name]) return null;
   // (the tests' canvas knows no paths of its own)
   if (typeof document === 'undefined' || typeof Path2D === 'undefined') return null;
   const c = document.createElement('canvas');
@@ -33,8 +37,9 @@ export function bake(name: string, x: number, y: number, w: number, h: number, d
   const g = c.getContext('2d');
   if (!g) return null;
   g.scale(Q, Q); g.translate(-x, -y); g.lineJoin = g.lineCap = 'round';
-  const p0 = paint?.at[name];
-  if (paint && p0) { g.imageSmoothingQuality = 'high'; g.drawImage(paint.img, p0[0], p0[1], p0[2], p0[3], p0[4], p0[5], p0[6], p0[7]); } else draw(g);
+  let painted = false;
+  for (const [at, img] of paints) { const q = at[name]; if (!q) continue; g.imageSmoothingQuality = 'high'; g.drawImage(img, q[0], q[1], q[2], q[3], q[4], q[5], q[6], q[7]); painted = true; break; }
+  if (!painted) draw(g);
   const p = { c, x, y, w, h };
   parts.set(name, p);
   return p;

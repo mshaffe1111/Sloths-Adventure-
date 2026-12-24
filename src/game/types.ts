@@ -90,6 +90,8 @@ export interface LevelConfig {
   countSet?: true;
   name: string;
   objectiveType: ObjectiveType;
+  /** what its card asks for in the level's own words, after "This stage:", where it is not the shrine ("wake him up") */
+  goalWords?: string;
   targetCount: number;
   timeLimit: number;  // seconds (0 = no limit)
   levelWidth: number;
@@ -348,6 +350,8 @@ export interface BossEntity extends Enemy {
 }
 
 export interface Platform {
+  /** a gate that lies shut under the stone over it (faceStone.ts, greatDoor.ts): a jump that falls a little short of its top is not nudged on to it, or he stood in that stone */
+  shuts?: true;
   /** the laid section's uid and the piece's key it came from (`s4:gate`; gen2 pipeline): what a stage's own finish finds it by */
   tag?: string;
   id: number;
@@ -384,6 +388,8 @@ export interface Platform {
   moonflower?: true;
   /** SOFT MUD he digs through (softMud.ts, ENG-W6MUD): the way he pushes into its side this step (the engine's wall loop; 0: nobody). Never a place a fall sets him back on */
   mud?: { push: -1 | 0 | 1 | 2; /** pushed by a swimmer this step */ wet?: boolean; /** it fills a hole in a floor */ plug?: boolean; /** a shut wall that hangs from rock: it is a wall up to here (that rock's top), and has no lip: he came up through the rock and over it */ over?: number };
+  /** A ROLLER he leans on (roller.ts, ENG-W6HERD): the way his shoulder is to it this step (the engine's wall loop; 0: not) */
+  lean?: { push: -1 | 0 | 1 };
   /** the bed of a clear water (openWater.ts, ENG-SWIM): sand lies on it, so nothing that grows on land grows on it (draw only) */
   bed?: true;
   /** [ENG-W6TIDE] a floor a tide comes over (tide.ts): ground like any while the water is out, and no place to put him back on while it is under */
@@ -444,6 +450,8 @@ export interface Platform {
   /** a floor that lifts whoever stands on it out of the ground it rests flush on (a bud's pad, patience.ts): of two floors level under his
    *  feet it is the one he stands on, as a moving one is (lift.ts pickFloor), so it never rises without him */
   rises?: true;
+  /** (ENG-W7HEAD) its piece moves him with it itself, his speed too: a jump off it is given none of its move again */
+  moves?: true;
   /** drawn by a painted piece instead of the platform look: the lift's basket, a step of the carved steps, a porch deck (riverArt.ts), World 4's fern bridge, a bud's pad (patience.ts), a pushed boulder and a pool's floating log (w4Play.ts), and World 4's little mossy rocks to hop (`rock`, protoArt drawRockArt), the mailbox post at a porch's dead end in 2-6 (`post`, a knot: `lip`), and 6-8's ledges in World 6's pieces (`stilt`, w6StiltArt.ts), and a direct level's lip rock under a laid lip's picture (`lipRock`, direct/lay.ts lipRocks) */
   art?: 'lift' | 'steps' | 'porch' | 'frond' | 'boulder' | 'poolLog' | 'orchid' | 'kit' | 'rock' | 'post' | 'stilt' | 'hidden' | 'crownLily' | 'snapStone' | 'lipRock' | 'bud' | 'deck' | 'stumps' | 'limb' | 'claw';
   /** a piece's own block that IS the level's ground (the feast's tablecloth and cake, w5Feast.ts): a fall may set him back on it (fallPrice.ts), though a
@@ -476,6 +484,15 @@ export interface Platform {
   hung?: boolean | 'board';
   /** THE FLOOR THAT BREAKS: old planks on two ropes (plankWalk.ts; pieces/plankPiece.ts draws and sounds it): a 'fragile' floor in every rule (draw only) */
   planks?: true;
+  /** [ENG-W6TIDE] a wreck's wood (hull.ts): no sand and no weed lies on it under water (draw only) */
+  hull?: true;
+  /** planks, or a hung board, that hang on OLD BROWN ROPE, never on lianas (a leaf means: climb this). A number: tied there (y), to something painted that he can see */
+  ropes?: true | number;
+  /** A ROOF (roofHold.ts, World 7): stone from below too. Every other block lets him rise up through its underside; this one stops his drawn
+   *  head there, and its end stops him in the air */
+  roof?: true;
+  /** a cracked tile where it fell (crackTile.ts): the stone with a face it lies on, by its platform's id: a foot that never leaves it */
+  weighs?: number;
   /** the art director's cut World 1 piece it is drawn as (w1CutArt.ts W1_CUT; gen2 World 1's w1Finish picks it) */
   cut?: string;
 }
@@ -530,6 +547,8 @@ export interface TreeStructure {
 }
 
 export interface Vine {
+  /** [ENG-W6HERD] a leap off it toward a ledge beside him is a step on to that ledge, never a flight over it (vineTop.ts stepOff) */
+  step?: boolean;
   /** phased to a runner's arrival (1-8 NEW 4; the `s` letter's dial phase: runner): its swing is eased to meet him at a full run off its
    *  lip, so he catches it in stride (runnerLiana.ts, pieces/runnerLianaPiece.ts). Unset: its plain self-swing */
   runner?: boolean;
@@ -727,6 +746,8 @@ export interface FloatingText {
   life: number;
   maxLife: number;
   scale: number;
+  /** a thing it is never drawn over (world px): it stands beside it, `side` chosen as it is first drawn */
+  off?: { x0: number; x1: number; top: number; side?: -1 | 0 | 1 };
 }
 
 export interface Camera {

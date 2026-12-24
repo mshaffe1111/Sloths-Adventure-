@@ -5,6 +5,8 @@
  * The log, the rock, the golden seed, the leaf curtain, the branches (whole, creaking, snapped), the perch, the earth banks, the moss
  * floor and the root wall. Every draw returns false until the atlas has loaded, and the caller then draws the old shapes.
  */
+import { w6Deck } from './w6Deck.ts';
+import { drawW6Trunk, warmW6Trunk } from './w6TrunkArt.ts'; // (ENG-W6HERD)
 import { drawLeafPiece } from './leafSprites.ts';
 import { drawW5, drawW5Trunk } from './w5Art.ts';
 import { drawHungSilk } from './hungSilk.ts';
@@ -38,7 +40,8 @@ import { DEPTH_DARK, DEPTH_STRIP, END_TURF, lipShadeRows, endPieceIn, drawEnd, d
 import { drawLipShelf } from './lipShelf.ts';
 import { GROUND_FRAMES } from './groundAtlasData.ts';
 import { canvasLost } from './canvasLost.ts';
-import { css, layHour, skyHour, skyHourKey, type SkyHour } from './skyHours.ts'; // (ENG-W6A)
+import { standOff } from './restView.ts'; // (ENG-LIGHT)
+import { css, hourAtPlace, hourId, hourNear, layHour, skyHour, skyHourKey, type SkyHour } from './skyHours.ts'; // (ENG-W6A)
 import { drawW8Fungus } from './w8FungusArt.ts';
 import { drawRoostBough } from './batArt.ts';
 import { ceilingsFor, ceilingsOver, ceilingsOverSpan, clipAbove, clipAboveLines, drawUnderside, underCeiling, underReach, viewFloor, type Ceiling, type StackZone, type UpperWater } from './groundStack.ts';
@@ -62,6 +65,7 @@ let kitWorld = 1;
 export function setKitWorld(w: number) {
   kitWorld = hasKit(w) ? w : 1;
   stageWorld = w;
+  if (w === 6) warmW6Trunk(); // (ENG-W6HERD)
 }
 /** the world being played (World 1 paints its pits: w1Pits.ts) */
 let stageWorld = 1;
@@ -74,6 +78,7 @@ import { cachedLinearGradient } from './gradCache.ts';
 import { devicePx, frameCopy } from './frameCopy.ts';
 import { DRESS_FOOT, cachedBake, footCut, type DressFoot } from './columnDress.ts';
 import { inkContext, type InkBox } from './inkBox.ts';
+import { inkParts, stampParts, type InkPart } from './inkCells.ts';
 export { fitTrunks };
 type DecoLeaves = { x: number; y: number; w: number; flip?: boolean; kind?: 'bushWide' | 'fernClump' | 'bushTall' };
 let decoTrunks: ReadonlyArray<DecoTrunk> = [];
@@ -628,11 +633,11 @@ function frameOf(n: Name): { img: HTMLImageElement; f: ProtoFrame } {
  *  Raw while a square of ground is painted: the hour is laid over the whole square after (paintTile) */
 const dressed = new Map<string, HTMLCanvasElement>();
 let dressedIn = '', painting = false;
-function pieceOf(n: Name): { img: CanvasImageSource; f: { x: number; y: number; w: number; h: number } } {
-  const at = frameOf(n), hour = skyHour();
+function pieceOf(n: Name, x?: number): { img: CanvasImageSource; f: { x: number; y: number; w: number; h: number } } {
+  const at = frameOf(n), hour = x === undefined ? skyHour() : hourNear(x);
   if (!hour || painting || typeof document === 'undefined' || !(at.img?.naturalWidth > 0)) return at;
   if (dressedIn !== skyHourKey()) { dressedIn = skyHourKey(); dressed.clear(); }
-  const key = `${kitWorld}:${n}`, f = { x: 0, y: 0, w: Math.ceil(at.f.w), h: Math.ceil(at.f.h) };
+  const key = `${kitWorld}:${n}:${hourId(hour)}`, f = { x: 0, y: 0, w: Math.ceil(at.f.w), h: Math.ceil(at.f.h) };
   let c = dressed.get(key);
   if (!c) {
     c = document.createElement('canvas');
@@ -647,7 +652,8 @@ function pieceOf(n: Name): { img: CanvasImageSource; f: { x: number; y: number; 
 }
 /** draw frame `n` so it fills the box (x, y, w, h) */
 function blit(ctx: CanvasRenderingContext2D, n: Name, x: number, y: number, w: number, h: number) {
-  const { img, f } = pieceOf(n);
+  // (where its x is the world's: a canvas moved to the piece gives a place near 0, the level's first hour)
+  const { img, f } = pieceOf(n, x + w / 2);
   ctx.drawImage(img, f.x, f.y, f.w, f.h, x, y, w, h);
 }
 /** frame `n` at width w, keeping its shape, with its bottom at y and centred on cx */
@@ -1048,6 +1054,15 @@ export function drawBranchArt(ctx: CanvasRenderingContext2D, p: Platform, state:
   if (!protoArtReady()) return false;
   // (a world whose shelves are cut from its own ground sheet: the lip and bank end over the banks' soil, one baked sprite, lipShelf.ts)
   if (state === 'whole' && drawLipShelf(ctx, kitWorld, p)) return true;
+  // (World 6's thin floors are old deck planks, w6Deck.ts: whole or cracked in one picture, cut where a neighbour's begins)
+  if (kitWorld === 6 && state !== 'snapped') {
+    const d = w6Deck(p, state);
+    if (d) {
+      const x0 = Math.max(d.x, p.drawX0 ?? -Infinity), x1 = Math.min(d.x + d.w, p.drawX1 ?? Infinity), k = d.cv.width / d.w;
+      if (x1 > x0) ctx.drawImage(d.cv, (x0 - d.x) * k, 0, (x1 - x0) * k, d.cv.height, x0, d.y, x1 - x0, d.h);
+      return true;
+    }
+  }
   // (a bough that will break, in a world that borrows World 1's log: the dry one, cracked before he stands on it, and its halves)
   const dry = state !== 'whole' && showsBreak(p) && !KIT_FRAMES[kitWorld]?.branchCreak;
   const f = frameOf('branch').f;
@@ -1059,6 +1074,8 @@ export function drawBranchArt(ctx: CanvasRenderingContext2D, p: Platform, state:
   const y = p.y + 2 - (own ? measureFrame(own, 'dry')?.top ?? 0.29 : solidTop(name, 0.29)) * h;
   if (state === 'snapped') {
     const half1 = (n: 'snapL' | 'snapR', w: number, ht: number) => {
+      const deck = kitWorld === 6 ? w6Deck(p, n === 'snapL' ? 'left' : 'right') : null;
+      if (deck) { ctx.drawImage(deck.cv, n === 'snapL' ? 0 : deck.cv.width / 2 - 12, 0, deck.cv.width / 2 + 12, deck.cv.height, -deck.w / 4 - (n === 'snapL' ? 0 : 8), 0, deck.w / 2 + 8, deck.h); return; }
       const d = dry ? dryBough(n) : null;
       if (d) ctx.drawImage(d.img, d.f.x, d.f.y, d.f.w, d.f.h, -w * 0.5, 0, w, ht * 1.3);
       else blit(ctx, n, -w * 0.5, 0, w, ht * 1.3);
@@ -1267,6 +1284,29 @@ export interface BankOpen {
   underside?: boolean;
   /** a higher bank stands against this side (GAPS_MENDED's worlds): the lip's band goes over into the earth there (groundPaint.ts earthBack) */
   wallL?: boolean; wallR?: boolean;
+  /** [ENG-W6TIDE] a closed side with open air beside it for a way down: under a piece that hangs from it, to the next one or the floor (nooks) */
+  nookL?: ReadonlyArray<readonly [number, number]>; nookR?: ReadonlyArray<readonly [number, number]>;
+}
+/** [ENG-W6TIDE] the open stretches [from, to] down bank p's side, between what hangs on it and what lies at its foot. A side was open or closed, whole: under
+ *  a hanging piece the wall came down as one ruler line, 6-4's two ends. Only in a stage with an hour of its own (World 6) */
+function nooks(p: Platform, banks: readonly Platform[], side: 'l' | 'r', hangs: boolean): Array<readonly [number, number]> | undefined {
+  const at = banks.filter((q) => q !== p && !q.soil && Math.abs(side === 'l' ? q.x + q.width - p.x : p.x + p.width - q.x) < 2 && q.y + q.height > p.y).sort((a, b) => a.y - b.y), out: Array<readonly [number, number]> = [];
+  let foot = Infinity;
+  for (const q of at) { if (q.y - foot >= SOIL_ROOM) out.push([foot, q.y]); foot = foot === Infinity ? q.y + q.height : Math.max(foot, q.y + q.height); }
+  // (what hangs itself, held only at its top: from its neighbour's foot down it is an open end)
+  if (hangs && foot !== Infinity && p.y + p.height - foot >= NOOK_END) out.push([foot, p.y + p.height]);
+  return out.length ? out : undefined;
+}
+/** an open end's least height under what holds it (px) */
+const NOOK_END = 24;
+/** how far the wall stands back from its line in such a stretch, `y` between a and b: broken earth, never a ruler; none where it meets the piece over it and
+ *  where the floor's sand meets it */
+function nookIn(y: number, a: number, b: number, x: number, end = false): number {
+  const s = (u: number) => { const k = Math.max(0, Math.min(1, u)); return k * k * (3 - 2 * k); };
+  const n = 0.5 + 0.26 * Math.sin(y / 23 + x) + 0.16 * Math.sin(y / 9.1 + x * 1.7) + 0.08 * Math.sin(y / 4.3 + 0.6);
+  // (an open end leans back all the way down, and rounds into its underside: soilOutline)
+  if (end) return (4 + 14 * n) * s((y - a) / 22) + 26 * Math.pow(Math.max(0, Math.min(1, (y - a) / Math.max(1, b - a))), 1.4);
+  return (8 + 16 * n) * s((y - a) / 26) * s((b - y) / 22);
 }
 
 /** room for him under a bank: his collider's height (engine.ts, 48) */
@@ -1277,6 +1317,8 @@ export const SOIL_JOIN = 3;
 const UNDER_CORNER = 30, UNDER_ROUND = 110;
 /** the underside's line: up to this far above the bank's bottom in clumps, never under it (his head clears the drawn soil under it) */
 const UNDER_WOB = 18;
+/** what hangs this far over a bank's top is over it, not beside it (px) */
+const HANGS_CLEAR = 40;
 /** how much of the underside's turf (groundPaint.ts drawUnderside) is tucked up under the soil's edge (world units) */
 const UNDER_HIDE = 4;
 /** how far up from the underside its shade reaches (world units) */
@@ -1295,10 +1337,25 @@ const underY = (x: number, foot: number) => foot - UNDER_WOB * (0.5 + 0.28 * Mat
 const PILLAR_WIDE = 240;
 /** in open water: a bank this wide keeps over half its top at any depth with its faces as painted; and the most a held one's face stands back */
 const WATER_BANK = 320, PILLAR_BACK = 34;
+let openWater = false;
+/** a slim pillar of open water that hangs, open on both sides, is a ROOT: from `from` px over its foot at the most (a share of its height on a short one) it grows thin to a tip `past` px
+ *  under it. It ended in a round stub in the open water (6-7's roots; READ-1 and the lead, 12-23). Up to `wide` px wide and from `tall` px tall. */
+const ROOT_TIP = { wide: 100, tall: 160, from: 64, share: 0.4, past: 36 } as const;
+function rootTip(w: number, p: Platform, open: BankOpen): number | undefined {
+  if (!standsInWater() || !open.underside || standsOnThin(p) || p.width > ROOT_TIP.wide || p.height < ROOT_TIP.tall || pillarHold(w, p, open) === undefined) return undefined;
+  return Math.min(ROOT_TIP.from, p.height * ROOT_TIP.share);
+}
+/** the stage starting lays open water (GeneratedStage.openWater): its narrow banks stand in deep water, whatever hour it has or none (engine.ts) */
+export function setOpenWaterBanks(on: boolean, platforms: readonly Platform[] = []): void { openWater = on; thinFloors = on ? platforms.filter((p) => p.type === 'solid' && p.height < 50) : []; }
+/** the thin floors of that stage (a channel's planks): what comes down onto one stands on it. They are no banks, so `bankOpen` never sees them */
+let thinFloors: readonly Platform[] = [];
+const standsOnThin = (p: Platform): boolean => thinFloors.some((q) => Math.abs(q.y - p.y - p.height) < 6 && q.x < p.x + p.width / 2 && q.x + q.width > p.x + p.width / 2);
+/** most banks stand alone in open water here: they are held as pillars (pillarHold) */
+const standsInWater = (): boolean => openWater || !!skyHour();
 export function pillarHold(w: number, p: Platform, open: { left: boolean; right: boolean; bare?: boolean }): number | undefined {
-  // (a stage in an hour of its own, where most banks stand alone in open water: held at every width whose two faces would take half of it, and
+  // (a stage of open water, or in an hour of its own, where most banks stand alone in it: held at every width whose two faces would take half of it, and
   //  closer, ENG-W6A)
-  if (skyHour() && open.left && open.right && !open.bare) return p.width < WATER_BANK ? Math.max(4, Math.min(PILLAR_BACK, Math.round(0.12 * p.width))) : undefined;
+  if (standsInWater() && open.left && open.right && !open.bare) return p.width < WATER_BANK ? Math.max(4, Math.min(PILLAR_BACK, Math.round(0.12 * p.width))) : undefined;
   if (!GAPS_MENDED.has(w) || !open.left || !open.right || open.bare || p.width >= PILLAR_WIDE) return undefined;
   return Math.max(4, Math.round((0.12 * p.width) / Math.min(1, (PILLAR_WIDE - p.width) / (PILLAR_WIDE - 130))));
 }
@@ -1337,6 +1394,8 @@ export function soilOutline(w: number, p: Platform, open: BankOpen, viewBottom: 
   pts: Array<[number, number]>; x0: number; x1: number; bottom: number;
   /** with `open.underside`: where the underside runs, and its line */
   under?: { xl: number; xr: number; edge: (x: number) => number };
+  /** a hung root (rootTip): where it begins to grow thin */
+  thin?: number;
 } {
   const foot = p.y + p.height;
   const bottom = open.underside ? foot : Math.max(foot, viewBottom);
@@ -1352,7 +1411,12 @@ export function soilOutline(w: number, p: Platform, open: BankOpen, viewBottom: 
     const x = right ? p.x + p.width : p.x, d = right ? 1 : -1;
     if (!(right ? open.right : open.left)) {
       const run = (right ? open.underR : open.underL) ?? 0, to = right ? open.footR : open.footL;
-      const own: Array<[number, number]> = [[x + d, soilTop], [x + d, bottom]];
+      const own: Array<[number, number]> = [[x + d, soilTop], [x + d, bottom]], nook = right ? open.nookR : open.nookL;
+      if (nook) {
+        const line: Array<[number, number]> = [[x + d, soilTop]];
+        for (const [a, b] of nook) if (open.underside && b === foot) { line.push([x + d, a - 4]); for (let y = a; y < foot + 1; y += 4) line.push([x - d * nookIn(y, a - 4, foot, x, true), y]); return line; } else { const y0 = a - UNDER_WOB, y1 = b - 16; line.push([x + d, y0]); for (let y = y0 + 4; y < y1; y += 4) line.push([x - d * nookIn(y, y0, y1, x), y]); line.push([x + d, y1]); }
+        return [...line, [x + d, bottom]];
+      }
       if (!run || to === undefined || to <= soilTop || to >= (open.underside ? foot - UNDER_CORNER : bottom)) return own;
       return [[x + d * run, soilTop], [x + d * run, to], [x + d, to], [x + d, bottom]];
     }
@@ -1373,7 +1437,7 @@ export function soilOutline(w: number, p: Platform, open: BankOpen, viewBottom: 
     return { pts, x0: Math.min(...L.map((q) => q[0])), x1: Math.max(...R.map((q) => q[0])), bottom };
   }
   // (the underside: each side down to where it meets it, an open end's face rounding into it UNDER_CORNER up, a closed side at its line)
-  const room = underRoom(p);
+  const tip = rootTip(w, p, open), room = tip ?? underRoom(p);
   const upTo = (pts: Array<[number, number]>, openSide: boolean): Array<[number, number]> => {
     const out: Array<[number, number]> = [];
     for (let i = 0; i < pts.length; i++) {
@@ -1387,15 +1451,35 @@ export function soilOutline(w: number, p: Platform, open: BankOpen, viewBottom: 
     }
     return out;
   };
-  R = upTo(R, open.right).map(clampY);
-  L = upTo(L, open.left).map(clampY);
+  const ends = (nook?: ReadonlyArray<readonly [number, number]>) => !!nook && nook[nook.length - 1][1] === foot;
+  R = upTo(R, open.right || ends(open.nookR)).map(clampY);
+  L = upTo(L, open.left || ends(open.nookL)).map(clampY);
   const [xr, yr] = R[R.length - 1], [xl, yl] = L[L.length - 1];
   const dR = yr - underY(xr, foot), dL = yl - underY(xl, foot);
   // (a pillar's two corners each round over its own half, as one round foot: over UNDER_ROUND both lifted its middle, a notch with a horn
   //  either side, 5-9 x 1720)
+  // (one that stands on a channel's planks goes down to them, and a hand in behind their edge)
+  if (standsInWater() && standsOnThin(p) && open.left && open.right) {
+    const low = foot + 3, all: Array<[number, number]> = [L[0], ...R, [xr + 3, low], [xl - 3, low]];
+    for (let i = L.length - 1; i >= 0; i--) all.push(L[i]);
+    return { pts: all, x0: Math.min(...all.map((q) => q[0])), x1: Math.max(...all.map((q) => q[0])), bottom: low, under: { xl, xr, edge: () => low }, thin: foot - room };
+  }
   const slim = pillarHold(w, p, open) !== undefined, round = slim ? Math.min(UNDER_ROUND, Math.max(4, (xr - xl) / 2)) : UNDER_ROUND;
   const ease = (t: number) => (t >= 1 ? 0 : slim ? 1 - Math.sqrt(1 - (1 - Math.max(0, t)) ** 2) : 0.5 + 0.5 * Math.cos(Math.PI * t));
   const edge = (x: number) => Math.max(soilTop + 4, underY(x, foot) + dR * ease((xr - x) / round) + dL * ease((x - xl) / round));
+  // (a root hanging in the water grows thin to its tip, a little to one side, and the tip hangs on under the wood he meets)
+  if (tip !== undefined) {
+    // (its middle goes on swaying as it did, then bends off; it keeps its body a good way down, with a knot or two, and is thin only near the end)
+    const mid = (xl + xr) / 2, half = (xr - xl) / 2, y0 = (yl + yr) / 2, low = foot + ROOT_TIP.past, way = Math.sin(p.x * 0.37) < 0 ? -1 : 1;
+    const at = (u: number, side: -1 | 1): [number, number] => [mid + way * (half * 0.75 * u ** 1.7 - 4 * Math.sin(u * 5)) + side * (half * (1 - u) ** 0.62 * (1 + 0.09 * Math.sin(u * 11 + side + p.x)) + 1.5 * (1 - u)), y0 + (low - y0) * u];
+    const line: Array<[number, number]> = [];
+    for (let n = 1; n < 28; n++) line.push(at(n / 28, 1));
+    for (let n = 28; n > 0; n--) line.push(at(n / 28, -1));
+    const point = (x: number) => { const u = Math.max(0, 1 - Math.abs(x - mid) / Math.max(1, half)); return y0 + (low - y0) * u ** 1.4; };
+    const all: Array<[number, number]> = [L[0], ...R, ...line];
+    for (let i = L.length - 1; i >= 0; i--) all.push(L[i]);
+    return { pts: all, x0: Math.min(...all.map((q) => q[0])), x1: Math.max(...all.map((q) => q[0])), bottom: low, under: { xl, xr, edge: point }, thin: foot - tip };
+  }
   const under: Array<[number, number]> = [];
   for (let x = xr - (slim ? 1 : 4); x > xl + (slim ? 0.5 : 2); x -= slim ? 1.5 : 4) under.push([x, edge(x)]);
   const pts: Array<[number, number]> = [L[0], ...R, ...under];
@@ -1478,7 +1562,7 @@ export function drawBankArt(
   // (its underside: the lip's own turf underside and roots along the soil's bottom edge, under the soil drawn next, whose edge covers where
   // it starts)
   const un = outline.under;
-  if (un) drawHungUnderside(ctx, w, [p.x, p.y, p.width, p.height, un.xl, un.xr].map(Math.round).join(','), un.xl, un.xr, un.edge, UNDER_HIDE);
+  if (un && outline.thin === undefined) drawHungUnderside(ctx, w, [p.x, p.y, p.width, p.height, un.xl, un.xr].map(Math.round).join(','), un.xl, un.xr, un.edge, UNDER_HIDE);
   ctx.save();
   ctx.beginPath();
   ctx.moveTo(...outline.pts[0]);
@@ -1550,11 +1634,11 @@ export function drawBankArt(
     const cut = step === undefined ? undefined : short ? step : step + 26;
     // (over an underside the rock fades into the soil by where the face rounds into it: the piece runs 300 down, and is not cut to the
     // soil's outline, so below that it hung in the air)
-    const lift = open.underside ? outline.bottom - underRoom(p) : undefined;
+    const lift = open.underside ? outline.thin ?? outline.bottom - underRoom(p) : undefined;
     // (GAPS_MENDED: on a bank shorter than the piece, each end's turf keeps to its own half; the rock under it, close along its face, is
     //  whole: cut too, it left a straight edge down the bank's middle; and under a low step on its other side, whose piece stops there,
     //  it takes the bank's whole width, or the soil showed between them as a thin line)
-    const own = (GAPS_MENDED.has(w) || !!skyHour()) && open.left && open.right && p.width < endPieceIn(w, x), hold = pillarHold(w, p, open);
+    const own = (GAPS_MENDED.has(w) || standsInWater()) && open.left && open.right && p.width < endPieceIn(w, x), hold = pillarHold(w, p, open);
     // (and a wide bank's rock goes over into the earth in clods, on a bank against a higher one no further in than its own back)
     const room = endRoom(w, p, open, right, hold);
     if (own) {
@@ -2388,10 +2472,29 @@ function coverBuild(platforms: readonly Platform[]) {
   }
   coverSpan = Float64Array.from(rows);
 }
-export function groundCoverTop(platforms: readonly Platform[], x0: number, x1: number): number {
+/** (ENG-LIGHT) SOLID WATER covers as soil does: a water's painted body is drawn over the backdrop from its top to `foot`, solid (openWaterPiece.ts covers). Between two banks
+ *  their soil and its water together hide all of it: a third of an upright view in World 6, drawn in full and then covered. World px, live: a tide moves its top */
+export interface WaterCover { x0: number; x1: number; top: number; foot: number }
+/** how far down the view, x0..x1, soil and water together hide everything: soil spans in threes (x0, x1, top), `n` of them; Infinity: somewhere they do not */
+export function coverLow(soil: ArrayLike<number>, n: number, gone: (i: number) => boolean, water: readonly WaterCover[], x0: number, x1: number, y1: number): number {
+  const at = (x: number): number => {
+    let best = Infinity, top = Infinity;
+    for (let i = 0; i < n; i++) if (!gone(i) && soil[i * 3] <= x && soil[i * 3 + 1] > x && soil[i * 3 + 2] < best) best = soil[i * 3 + 2];
+    // (water whose picture ends over the view's foot counts only where soil lies under it by then)
+    for (const w of water) if (w.x0 <= x && w.x1 > x && w.top < top && (w.foot >= y1 || w.foot >= best)) top = w.top;
+    return Math.min(best, top);
+  };
+  // (it changes only where a span starts or ends)
+  let low = at(x0);
+  for (let i = 0; i < n * 3 && low < Infinity; i++) if (i % 3 < 2 && soil[i] >= x0 && soil[i] < x1) low = Math.max(low, at(soil[i]));
+  for (const w of water) if (low < Infinity) for (const x of [w.x0, w.x1]) if (x >= x0 && x < x1) low = Math.max(low, at(x));
+  return low;
+}
+export function groundCoverTop(platforms: readonly Platform[], x0: number, x1: number, water: readonly WaterCover[] = [], y1 = Infinity): number {
   if (!protoArtReady() || !warmGround(kitWorld)) return Infinity;
   if (platforms !== coverFor || platforms.length !== coverLen) coverBuild(platforms);
   const n = coverBanks.length, S = coverSpan;
+  if (water.length) return coverLow(S, n, (i) => !!coverBanks[i].broken, water, x0, x1, y1);
   // (the cover at x: the highest top of a counted bank over x; the row is the lowest of those across [x0, x1]. It changes only where a
   //  span starts or ends, so it is read at x0 and at each span's ends inside [x0, x1])
   let worst = -Infinity;
@@ -2429,13 +2532,15 @@ export function bankOpen(p: Platform, banks: readonly Platform[], sig = bankSig(
   // walls, and its end pieces' lip corners showed through the banks' undercut faces above it)
   const touches = (side: 'l' | 'r') => {
     const ex = side === 'l' ? p.x : p.x + p.width;
-    return banks.some((q) => q !== p && ((q.y <= p.y + 2 && (side === 'l' ? Math.abs(q.x + q.width - p.x) < 2 : Math.abs(p.x + p.width - q.x) < 2)) ||
+    // (in a stage with an hour of its own, World 6: not by what hangs clear over it, its end in line with this one's. Closed, the band ran on past the end and stopped on a cut, half a stump with it: 6-4)
+    return banks.some((q) => q !== p && !(skyHour() && q.y + q.height <= p.y - HANGS_CLEAR) && ((q.y <= p.y + 2 && (side === 'l' ? Math.abs(q.x + q.width - p.x) < 2 : Math.abs(p.x + p.width - q.x) < 2)) ||
       (q.y < p.y && q.y + q.height >= p.y - 4 && q.x <= ex + 1 && q.x + q.width >= ex - 1)));
   };
   // the high canopy: a wall face on the side that faces the yard
   // (a hollow's hurt floor, gen2 pit 'hurt', 150-170 down, is the floor of a pit, not a yard: the bank beside it keeps its painted face,
   // as the bank across the pit does; as a wall it stood as one straight cut line down the pit's side, EN-W's stills 11-11)
-  const wallish = !EARTH_FACED.has(kitWorld) && banks.some((q) => q !== p && q.pit !== 'hurt' && !q.bed /* (a water's bed, ENG-SWIM: its bank has its own painted face) */ && Math.abs(q.x + q.width - p.x) < 2 && q.y - p.y > 150);
+  // ([ENG-W6TIDE] nor in a stage with an hour of its own, World 6: its banks' left sides are torn earth as their right ones are; a high bank there stood in one ruler line)
+  const wallish = !EARTH_FACED.has(kitWorld) && !skyHour() && banks.some((q) => q !== p && q.pit !== 'hurt' && !q.bed /* (a water's bed, ENG-SWIM: its bank has its own painted face) */ && Math.abs(q.x + q.width - p.x) < 2 && q.y - p.y > 150);
   // (a side whose neighbour is lower is a step down to it, not a drop)
   // (a low step standing on a pit's floor steps down to the floor it stands on, its end faded out into the floor's soil)
   const floor = p.soil ? banks.find((q) => q !== p && Math.abs(q.y - (p.y + p.height)) < 3 && q.x <= p.x + 2 && q.x + q.width >= p.x + p.width - 2)?.y : undefined;
@@ -2461,6 +2566,7 @@ export function bankOpen(p: Platform, banks: readonly Platform[], sig = bankSig(
   // the ceiling's own underside, groundStack.ts. Hung as well, its soil stopped at its own bottom over a second underside with the
   // backdrop between the two: 2-7's upper leg once the soil fix met the release's stacked legs, INT-R5d 11-25. The ceiling owns its end)
   if (!(cs.length && ceilingsOver(p, cs).length) && soilHangs(p, open, banks, sig)) open.underside = true;
+  if (skyHour()) { if (!open.left) open.nookL = nooks(p, banks, 'l', !!open.underside); if (!open.right) open.nookR = nooks(p, banks, 'r', !!open.underside); }
   // (A HUNG BANK IS NO WALL, ENG-THORN 12-04: a wall's face runs from its lip down to its yard, so it needs earth all the way; a bank
   // whose soil stops at its own bottom over open space has none. Without this, on a way down (storeys stacked in one column of x) a
   // 90 px bank hanging in the shaft read as a wall over any bank, however many storeys below, whose end shared its x: on 3-1 a thorn
@@ -2490,6 +2596,12 @@ export function groundSoil(banks: readonly Platform[], deep = Math.max(0, ...ban
     out.push({ p, pts: [[p.x - 2, t], [p.x + p.width + 2, t], [p.x + p.width + 2, p.y + 20], [b, p.y + 20], [b, d], [a, d], [a, p.y + 20], [p.x - 2, p.y + 20]] });
   }
   return out;
+}
+
+/** one bank's soil outline as drawGround paints it, run on down to `deep` (groundSoil's own row for it); null: it paints none */
+export function bankSoil(p: Platform, banks: readonly Platform[], deep: number, cs: readonly Ceiling[] = []): Array<[number, number]> | null {
+  const how = bankOpen(p, banks, bankSig(banks), cs);
+  return how && soilOutline(kitWorld, p, how.open, deep).pts;
 }
 
 /** how far apart, or one in under the other, two banks' ends may be and still meet: a hand-laid floor runs 2 in under the banks beside it
@@ -2577,7 +2689,7 @@ export function lipUnder(p: Platform, banks: readonly Platform[], right: boolean
   if (!q) return 0;
   // (its face stops at a step standing on p, never down at p itself: stepDownTo)
   // (under a pillar it stops short of the other side's face: run on as far as elsewhere it came out there, a loose square of earth, 5-8 x 1690)
-  const o = (GAPS_MENDED.has(kitWorld) && q.width < PILLAR_WIDE) || skyHour() ? bankOpen(q, banks)?.open : undefined, hold = o && pillarHold(kitWorld, q, o);
+  const o = (GAPS_MENDED.has(kitWorld) && q.width < PILLAR_WIDE) || standsInWater() ? bankOpen(q, banks)?.open : undefined, hold = o && pillarHold(kitWorld, q, o);
   const most = hold === undefined ? q.width : q.width * 0.6;
   if (stepDownTo(q, banks, right ? 'l' : 'r') !== p.y) return Math.min(LIP_UNDER, most);
   // (as far as its face stands back from its end, and 4 past it: World 1's by 94 at the foot of a 400 step)
@@ -2735,15 +2847,22 @@ function drawGroundChunks(ctx: CanvasRenderingContext2D, platforms: Platform[], 
   // Nor are the scale and the view height (R-165.650): an eased zoom changed both every frame, every square was thrown away and the whole
   // ground drawn live, 3-1's sky pull at 23.8 gradients a frame; each square keeps what it was painted at and is drawn scaled until the
   // zoom holds, then painted again within the budget)
-  const dvNow = Math.round(depthView);
+  // (in an hour of its own every square is painted for the view AT REST, and drawn smaller while the view stands off: 6-9 stands off at each leaf he hangs on, and every square on
+  //  the screen was painted anew each time it held, three a frame. restView.ts)
+  const off = skyHour() ? standOff() : 1, was = chunks?.last ?? 0, atDepth = depthView / off;
+  // (the very number they were painted at: a view that comes back to rest comes back a ten-millionth off, and every square on the screen was painted again for that)
+  const paintAt = skyHour() && Math.abs(scale * off - was) <= 1e-6 * was ? was : scale * off;
+  const dvNow = Math.round(atDepth);
   const key = `${kitWorld}|${groundLook ?? ''}|${bankSig(banks)}|${skyHourKey()}`;
+  // (the soil's darkening goes by the view's height: a square for the view at rest is darkened for that one)
+  const square = (cx: number, cy: number) => { const now = depthView; depthView = atDepth; const cv = paintTile(platforms, banks, cx, cy, paintAt); depthView = now; return cv; };
   if (!chunks || chunks.key !== key || chunks.plats !== platforms) {
     releaseGroundChunks();
-    chunks = { key, plats: platforms, tiles: new Map(), order: [], epoch: new Map(), at: new Map(), dv: new Map(), last: scale, lastDv: dvNow, ring: { cx0: NaN, cx1: NaN, cy0: NaN, cy1: NaN, epoch: -1, scale: 0, dv: NaN, whole: false, pace: { x0: view.x0, y0: view.y0, x1: view.x1, y1: view.y1, fast: 0, settled: false } } };
+    chunks = { key, plats: platforms, tiles: new Map(), order: [], epoch: new Map(), at: new Map(), dv: new Map(), last: paintAt, lastDv: dvNow, ring: { cx0: NaN, cx1: NaN, cy0: NaN, cy1: NaN, epoch: -1, scale: 0, dv: NaN, whole: false, pace: { x0: view.x0, y0: view.y0, x1: view.x1, y1: view.y1, fast: 0, settled: false } } };
   }
   const c = chunks;
-  const held = Math.abs(scale - c.last) <= 1e-4 * scale && dvNow === c.lastDv;
-  c.last = scale;
+  const held = Math.abs(paintAt - c.last) <= 1e-4 * paintAt && dvNow === c.lastDv;
+  c.last = paintAt;
   c.lastDv = dvNow;
   const cx0 = Math.floor(view.x0 / CHUNK), cx1 = Math.floor(view.x1 / CHUNK);
   const cy0 = Math.floor(view.y0 / CHUNK), cy1 = Math.floor(view.y1 / CHUNK);
@@ -2757,7 +2876,7 @@ function drawGroundChunks(ctx: CanvasRenderingContext2D, platforms: Platform[], 
       // (a square the phone took back is painted again)
       if (c.tiles.has(k) && !canvasLost(c.tiles.get(k), 'ground square')) {
         // (an empty square, where no ground reaches, takes no sheet and has no scale)
-        if (c.tiles.get(k) && (c.epoch.get(k) !== sheetEpoch.n || (held && (c.at.get(k) !== scale || c.dv.get(k) !== dvNow)))) stale.push(k);
+        if (c.tiles.get(k) && (c.epoch.get(k) !== sheetEpoch.n || (held && (c.at.get(k) !== paintAt || c.dv.get(k) !== dvNow)))) stale.push(k);
         continue;
       }
       if (budget-- <= 0) {
@@ -2765,14 +2884,14 @@ function drawGroundChunks(ctx: CanvasRenderingContext2D, platforms: Platform[], 
         continue;
       }
       if (!c.tiles.has(k)) c.order.push(k);
-      c.tiles.set(k, paintTile(platforms, banks, cx, cy, scale));
+      c.tiles.set(k, square(cx, cy));
       c.epoch.set(k, sheetEpoch.n);
-      c.at.set(k, scale);
+      c.at.set(k, paintAt);
       c.dv.set(k, dvNow);
     }
-  let left = sheetsSince(c, stale, Math.max(0, Math.min(CHUNK_BUDGET, budget)), (cx, cy) => (c.dv.set(cx + ',' + cy, dvNow), paintTile(platforms, banks, cx, cy, scale)), scale);
+  let left = sheetsSince(c, stale, Math.max(0, Math.min(CHUNK_BUDGET, budget)), (cx, cy) => (c.dv.set(cx + ',' + cy, dvNow), square(cx, cy)), paintAt);
   // (the oldest squares out of view go once too many are kept)
-  const side = Math.ceil((CHUNK + 2 * CHUNK_PAD) * scale);
+  const side = Math.ceil((CHUNK + 2 * CHUNK_PAD) * paintAt);
   const keep = Math.max(8, Math.floor(CHUNK_BYTES / (side * side * 4)));
   // (an empty square, where no ground reaches, costs nothing, so only painted ones count; the empty ones are capped at 400 entries)
   let painted = 0;
@@ -2793,9 +2912,9 @@ function drawGroundChunks(ctx: CanvasRenderingContext2D, platforms: Platform[], 
   pace.x1 = view.x1;
   pace.y0 = view.y0;
   pace.y1 = view.y1;
-  if (missing > 0 || R.epoch !== sheetEpoch.n || R.scale !== scale || R.dv !== dvNow) pace.settled = false;
-  if (R.cx0 !== cx0 || R.cx1 !== cx1 || R.cy0 !== cy0 || R.cy1 !== cy1 || R.epoch !== sheetEpoch.n || R.scale !== scale || R.dv !== dvNow) {
-    R.cx0 = cx0; R.cx1 = cx1; R.cy0 = cy0; R.cy1 = cy1; R.epoch = sheetEpoch.n; R.scale = scale; R.dv = dvNow;
+  if (missing > 0 || R.epoch !== sheetEpoch.n || R.scale !== paintAt || R.dv !== dvNow) pace.settled = false;
+  if (R.cx0 !== cx0 || R.cx1 !== cx1 || R.cy0 !== cy0 || R.cy1 !== cy1 || R.epoch !== sheetEpoch.n || R.scale !== paintAt || R.dv !== dvNow) {
+    R.cx0 = cx0; R.cx1 = cx1; R.cy0 = cy0; R.cy1 = cy1; R.epoch = sheetEpoch.n; R.scale = paintAt; R.dv = dvNow;
     R.whole = false;
   }
   // (while the zoom eases, a square never painted is painted all the same, at the scale of the moment: left out, as it was, every column a
@@ -2808,7 +2927,7 @@ function drawGroundChunks(ctx: CanvasRenderingContext2D, platforms: Platform[], 
       for (let cx = cx0 - CHUNK_RING; cx <= cx1 + CHUNK_RING; cx++) {
         if (cy >= cy0 && cy <= cy1 && cx >= cx0 && cx <= cx1) continue;
         const k = cx + ',' + cy;
-        if (c.tiles.has(k) && (!held || !c.tiles.get(k) || (c.epoch.get(k) === sheetEpoch.n && c.at.get(k) === scale && c.dv.get(k) === dvNow))) continue;
+        if (c.tiles.has(k) && (!held || !c.tiles.get(k) || (c.epoch.get(k) === sheetEpoch.n && c.at.get(k) === paintAt && c.dv.get(k) === dvNow))) continue;
         // (a side the view is not moving toward is far off: its squares wait for those he is coming to, whatever the distance)
         const side = (out: boolean, gap: number, d: number) => (!out ? 0 : d > 0 ? gap : gap + 2 * CHUNK);
         todo.push({ cx, cy, gap: Math.max(side(cx > cx1, cx * CHUNK - view.x1, dr), side(cx < cx0, view.x0 - (cx + 1) * CHUNK, dl), side(cy > cy1, cy * CHUNK - view.y1, dd), side(cy < cy0, view.y0 - (cy + 1) * CHUNK, du)) });
@@ -2826,10 +2945,10 @@ function drawGroundChunks(ctx: CanvasRenderingContext2D, platforms: Platform[], 
         painted--;
       }
       if (!c.tiles.has(k)) c.order.push(k);
-      const cv = paintTile(platforms, banks, cx, cy, scale);
+      const cv = square(cx, cy);
       c.tiles.set(k, cv);
       c.epoch.set(k, sheetEpoch.n);
-      c.at.set(k, scale);
+      c.at.set(k, paintAt);
       c.dv.set(k, dvNow);
       if (old) freeTile(old);
       else if (cv) painted++;
@@ -2873,19 +2992,22 @@ function drawGroundChunks(ctx: CanvasRenderingContext2D, platforms: Platform[], 
       const k = cx + ',' + cy;
       const cv = c.tiles.get(k);
       if (!cv) continue;
-      const s = c.at.get(k) ?? scale;
+      const s = c.at.get(k) ?? paintAt;
       // (a square its paint never reached is not drawn: it holds no pixel (inkContext's box, null). Where a bank's end or top crosses
       //  the view, the squares over the open air beside it are painted and were stamped whole every frame: 4-42's basin, 6 of its 15
       //  squares, half a screen a frame for nothing (drawcheck's drawImageScreens, ENG-PERF47). A square with paint is stamped whole as
       //  ever: cut to its box, the GPU sampled the cut square differently, up to 6 of 255 inside the soil, the uncut A/B)
       if (squareInk.get(cv) === null) continue;
-      ctx.drawImage(cv, CHUNK_PAD * s, CHUNK_PAD * s, CHUNK * s, CHUNK * s, cx * CHUNK, cy * CHUNK, CHUNK, CHUNK);
+      // (one that is mostly air, only where its paint is: ENG-W6LEAF)
+      stampParts(ctx, cv, squareParts.get(cv), m, CHUNK_PAD * s, CHUNK_PAD * s, CHUNK * s, CHUNK * s, cx * CHUNK, cy * CHUNK, CHUNK, CHUNK);
     }
   return true;
 }
 
 /** how far over a bank's top its light begins (its turf stands up there), and how far under it it is gone (world px) */
 const HOUR_EDGE = { up: 34, down: 46, /** and how far from a bank standing on it it dies away */ die: 90 } as const;
+/** a square is so many columns where the hour turns */
+const HOUR_COLUMNS = 6;
 /** the hour on a square of ground: its colour on the earth, then its light along every top he walks on */
 function layGroundHour(g: CanvasRenderingContext2D, hour: SkyHour, banks: readonly Platform[], b: { x0: number; y0: number; x1: number; y1: number }) {
   layHour(g, hour.earth, b.x0, b.y0, b.x1 - b.x0, b.y1 - b.y0, hour.pale);
@@ -2947,9 +3069,14 @@ function paintTile(platforms: Platform[], banks: Platform[], cx: number, cy: num
   }
   painting = false;
   // (the stage's hour, on the paint alone: skyHours.ts. The box above is the paint's own, so the hour goes on past the ink reader)
-  const hour = skyHour();
-  if (hour) layGroundHour(g0, hour, banks, { x0: x - CHUNK_PAD - 1, y0: y - CHUNK_PAD - 1, x1: x + CHUNK + CHUNK_PAD + 1, y1: y + CHUNK + CHUNK_PAD + 1 });
+  if (skyHour()) {
+    const L = x - CHUNK_PAD - 1, R = x + CHUNK + CHUNK_PAD + 1, y0 = y - CHUNK_PAD - 1, y1 = y + CHUNK + CHUNK_PAD + 1;
+    // (where the hour turns as he goes, by the place's own, in columns cut on whole px of the square: a step between two is under one of 255)
+    const n = hourAtPlace(L) === hourAtPlace(R) ? 1 : HOUR_COLUMNS, cut = (i: number) => (i <= 0 ? L : i >= n ? R : x - CHUNK_PAD + Math.round((size * i) / n) / scale);
+    for (let i = 0; i < n; i++) layGroundHour(g0, hourAtPlace((cut(i) + cut(i + 1)) / 2)!, banks, { x0: cut(i), y0, x1: cut(i + 1), y1 });
+  }
   squareInk.set(cv, ink.box(INK_MARGIN));
+  squareParts.set(cv, inkParts(ink.cells));
   return cv;
 }
 /** (TEST, tools: the painted squares with their scale and ink box, to read that every pixel left undrawn is clear) */
@@ -2962,6 +3089,8 @@ export function groundSquaresInk(): Array<{ k: string; cv: HTMLCanvasElement; s:
 }
 /** each painted square's ink box (inkContext, its own pixels), or null where its paint reached nothing: that square is not stamped */
 const squareInk = new WeakMap<HTMLCanvasElement, InkBox | null>();
+/** the parts of it that have paint; null: it is stamped whole */
+const squareParts = new WeakMap<HTMLCanvasElement, readonly InkPart[] | null>();
 /** clear pixels kept round a square's ink box (the pixel check reads that no paint lies outside it: inkverify.cjs) */
 const INK_MARGIN = 4;
 
@@ -3064,6 +3193,17 @@ export function drawProtoScene(
         for (const [key, dx, dy, w, rot, low] of CLIMB_LEAVES) drawLeafPiece(ctx, key, v.x + dx, (low ? bottom - 8 : top + 26) + dy, w, 0, { rot });
         continue;
       }
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(v.x - tw, top, tw * 2, end - top);
+      ctx.clip();
+    }
+    // (ENG-W6HERD: World 6's own broken mangrove, splinters at its top and roots at its foot: w6TrunkArt.ts)
+    if (kitWorld === 6 && !cut && !st.pillars) {
+      ctx.restore();
+      // (a ledge over its top: no break stands up through it. Under a plank, thin, it stops behind the plank itself; a bough hides its tuck)
+      const lid = platforms.find((p) => !p.broken && v.x >= p.x && v.x <= p.x + p.width && Math.abs(v.topY - p.y) < 8);
+      if (drawW6Trunk(ctx, v.x, under ?? (lid && lid.style !== 'branch' ? lid.y + 6 : top), bottom, 74, vy0, vy1, under !== undefined || !!lid)) continue;
       ctx.save();
       ctx.beginPath();
       ctx.rect(v.x - tw, top, tw * 2, end - top);

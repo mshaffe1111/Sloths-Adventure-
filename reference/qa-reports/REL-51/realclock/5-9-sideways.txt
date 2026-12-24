@@ -1,0 +1,5 @@
+5-9 sideways (tall): 5212 screen frames, gap middle 16.7 p95 33.4 p99 50 worst 83.4 ms, quality ended at 1
+  gaps of 80 ms or more: 83.3@2502,4030 83.4@2531,4028 83.3@2607,4023
+  80 ms at x 3777 y 3895: drawGroundChunks protoArt.ts 48 | drawImage 37 | (anon) protoArt.ts 32 | paintTile protoArt.ts 32 | sheetsSince protoArt.ts 32 | drawGround protoArt.ts 29 | drawBankArt protoArt.ts 26 | drawImage inkBox.ts 21 | restore 19
+  74 ms at x 2550 y 4027: drawGroundChunks protoArt.ts 49 | drawImage 47 | sheetsSince protoArt.ts 24 | paintTile protoArt.ts 23 | (anon) protoArt.ts 23 | drawGround protoArt.ts 21 | drawBankArt protoArt.ts 20 | drawEnd groundPaint.ts 14 | end protoArt.ts 14
+  72 ms at x 2502 y 4030: drawGroundChunks protoArt.ts 46 | drawImage 41 | paintTile protoArt.ts 21 | (anon) protoArt.ts 21 | sheetsSince protoArt.ts 21 | drawGround protoArt.ts 18 | drawBankArt protoArt.ts 17 | drawEnd groundPaint.ts 9 | end protoArt.ts 9

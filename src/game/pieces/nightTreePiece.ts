@@ -6,25 +6,29 @@ import { sound } from '../audio.ts';
 import { askYawn } from '../heroClips.ts';
 import type { FocusBox, PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
-import type { Platform } from '../types.ts';
+import type { Collectible, Platform } from '../types.ts';
+import { drawLoosePetal } from '../chairArt.ts';
 import { CEIL, holdUnder } from '../ceilingStone.ts';
 import { boughY, NightTree, sideAt, topOf, TREE, treeSlabs, type NightTreeRow, type TreeEvent, type TreeHold } from '../nightTree.ts';
 import { drawNightTree, drawTreeFront } from '../nightTreeArt.ts';
 
 /** a tree as the stage holds it: its boughs, and its log, as platforms */
-export interface NightTreeLaid { row: NightTreeRow; ids: number[]; }
+export interface NightTreeLaid { row: NightTreeRow; ids: number[]; /** one petal for each in bed, by id */ petals: number[]; next?: NightTreeLaid }
 type Put = (p: { x: number; y: number; width: number; height: number }) => number;
-export const layNightTree = (r: NightTreeRow, put: Put): NightTreeLaid => ({ row: r, ids: r.boughs.map((b) => put({ x: r.x + b.x0, y: boughY(r, b.up), width: b.x1 - b.x0, height: TREE.thick })) });
+export const layNightTree = (r: NightTreeRow, put: Put, petal: (x: number, y: number) => number): NightTreeLaid => ({ row: r, ids: r.boughs.map((b) => put({ x: r.x + b.x0, y: boughY(r, b.up), width: b.x1 - b.x0, height: TREE.thick })), petals: r.beasts.map(() => petal(r.x + r.w / 2, r.floor - 40)), ...(r.next ? { next: layNightTree(r.next, put, petal) } : {}) });
+/** a petal hops out of the hollow as somebody is in bed: so far along the bough, so high (px), in so long (s), and lies so high over it */
+const PETAL = { far: 96, high: 56, t: 0.7, lies: 30 } as const;
 /** the moments a line may wait on */
 export const TREE_MOMENTS = { over: 'tree:over', tucked: 'tree:tucked', full: 'tree:full', calm: 'tree:calm', his: 'tree:his' } as const;
 
 export class NightTreePiece implements StagePiece {
   readonly kind = 'nightTree';
   readonly layers: readonly PieceLayer[] = ['world', 'front'];
-  readonly tree: NightTree;
-  readonly oneScreen: FocusBox;
+  tree!: NightTree;
+  oneScreen!: FocusBox;
+  private laid: NightTreeLaid;
+  private petals: Array<{ it: Collectible; from: { x: number; y: number; end: number } | null; at: number }> = [];
   readonly log: Array<TreeEvent & { t: number }> = [];
-  private readonly ids: Set<number>;
   private was: { x: number; y: number } | null = null;
   private stood = -Infinity;
   private dt = 1 / 30;
@@ -34,10 +38,12 @@ export class NightTreePiece implements StagePiece {
   hold: TreeHold = { held: false, hidden: false, to: null, toss: 0 };
   private at = { x: 0, y: 0 };
 
-  constructor(laid: NightTreeLaid, easy: boolean) {
+  constructor(laid: NightTreeLaid, private readonly easy: boolean, private readonly things: readonly Collectible[] = []) { this.laid = laid; this.plant(laid); }
+  /** this is the tree now */
+  private plant(laid: NightTreeLaid) {
     const r = laid.row;
-    this.tree = new NightTree(r, easy);
-    this.ids = new Set(laid.ids);
+    this.laid = laid; this.tree = new NightTree(r, this.easy);
+    this.petals = laid.petals.flatMap((id) => { const it = this.things.find((q) => q.id === id); return it ? [{ it, from: null, at: 0 }] : []; });
     this.oneScreen = { x0: r.x - TREE.side - 4, x1: r.x + r.w + TREE.side + 4, y0: boughY(r, topOf(r)) - TREE.over, y1: r.floor + 18, foot: 0.64 };
   }
 
@@ -49,6 +55,12 @@ export class NightTreePiece implements StagePiece {
     this.hold = s.hold;
     for (const e of [...out, ...s.out]) { this.log.push({ ...e, t: host.t }); this.tell(e, host); }
     if (T.calm > 0 && T.calm <= dt * 1.5) host.moment?.(TREE_MOMENTS.calm);
+    // (he has slept: another night here, or he wakes at the foot of the next tree)
+    if (s.out.some((e) => e.what === 'night')) {
+      for (const q of this.petals) { q.it.collected = true; q.from = null; }
+      if (this.laid.next) { this.plant(this.laid.next); const n = this.tree.r, h = this.tree.hollows.find((q) => !q.up)!; s.hold.to = { x: h.x - h.end * (TREE.half + 60), y: n.floor, d: -h.end as -1 | 1 }; this.tree.him.safe = 1.5; }
+    }
+    for (const q of this.petals) if (q.from && !q.it.collected) { const u = Math.min(1, (host.t - q.at) / PETAL.t); q.it.x = q.from.x - q.from.end * PETAL.far * u; q.it.y = q.from.y - PETAL.lies - 4 * PETAL.high * u * (1 - u); }
     if (s.hold.to) { Object.assign(p, { x: s.hold.to.x, y: s.hold.to.y, vx: 0, vy: 0, facing: s.hold.to.d }); this.at = { x: p.x, y: p.y }; }
     if (s.hold.held && !held) this.at = { x: p.x, y: p.y };
     if (s.hold.toss) { if (host.toss) host.toss(s.hold.toss); else p.vy = -s.hold.toss; }
@@ -63,7 +75,8 @@ export class NightTreePiece implements StagePiece {
       case 'over': sound.playBounce(); host.moment?.(m.over); break;
       case 'startled': case 'cross': sound.playPunch(); break;
       case 'full': sound.playRock(); host.moment?.(m.full); break;
-      case 'tucked': sound.playPuzzle('lift'); host.moment?.(m.tucked); break;
+      case 'tucked': { const q = this.petals[e.who!], h = this.tree.hollows.find((k) => k.full === e.who); if (q && h) { q.from = { x: h.x, y: h.y, end: h.end }; q.at = host.t; q.it.x = h.x; q.it.y = h.y - PETAL.lies; q.it.collected = false; } }
+        sound.playPuzzle('lift'); host.moment?.(m.tucked); break;
       case 'log': case 'split': sound.playRock(); sound.playLog(); host.shake(0.5); break;
       case 'yawn': askYawn(host.t); sound.playWhoosh(); break;
       case 'through': case 'out': sound.playLeafPickup(); break;
@@ -110,7 +123,7 @@ export class NightTreePiece implements StagePiece {
   /** in a hollow he is not to be seen; asleep in his own, nightTreeArt.ts draws him there */
   drawHero() { return this.hold.hidden; }
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
-    if (layer === 'world') drawNightTree(ctx, this.tree, host.view, host.t, host.player); else drawTreeFront(ctx, this.tree, host.t);
+    if (layer === 'world') { drawNightTree(ctx, this.tree, host.view, host.t, host.player); for (const q of this.petals) if (q.from && !q.it.collected) drawLoosePetal(ctx, q.it.x, q.it.y, host.t); } else drawTreeFront(ctx, this.tree, host.t);
   }
 }
-export const NIGHT_TREE_PIECE: PieceKind = { id: 'nightTree', start: (stage: GeneratedStage & { platforms: Platform[] }, host) => (stage.nightTree ? new NightTreePiece(stage.nightTree, host.easy) : null) };
+export const NIGHT_TREE_PIECE: PieceKind = { id: 'nightTree', start: (stage: GeneratedStage & { platforms: Platform[] }, host) => (stage.nightTree ? new NightTreePiece(stage.nightTree, host.easy, stage.collectibles) : null) };

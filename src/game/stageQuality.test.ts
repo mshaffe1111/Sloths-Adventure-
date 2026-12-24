@@ -5,6 +5,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import os from 'node:os';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import { generateAllLevels } from './worldsData.ts';
 import { buildStage, builtOnGen2, generateStage, setBuildRepeatForTest, setLayoutVariant } from './stageGenerator.ts';
 import type { GeneratedStage } from './stageGenerator.ts';
@@ -91,9 +93,27 @@ function oldStage(l: (typeof levels)[number], variant: number | null): Generated
 
 // ---- time ----------------------------------------------------------------------------------------------------------------------------
 
+/**
+ * the model walks from the start to the door. A direct level whose plan goes UP without being a climb goes out and comes home, its door over its start (6-4, DIRECT-64's find): the
+ * model reads a few steps of it. No level leaves the test for that: such a one is PLAYED, by the typical bot and by the quick one, and held to the same seconds
+ */
+const outAndHome = (l: (typeof levels)[number]): boolean => !!DIRECT_LEVELS[l.id] && l.travel === 'up' && l.objectiveType !== 'ascent';
+/** in a process of its own: the bots bring a page with them (headlessDom.ts), and with a page the level list hands this file other stages */
+function playedSeconds(id: string, bot: 'middle' | 'expert'): number {
+  const r = spawnSync(process.execPath, ['--import', 'tsx', fileURLToPath(new URL('../../tools/inspect/castBots.ts', import.meta.url)), '--stage', id, '--bots', bot, '--setting', 'normal', '--seeds', '1', '--input', 'touch', '--json'], { encoding: 'utf8', maxBuffer: 1 << 26 });
+  const row = r.stdout.split('\n').find((l) => l.startsWith('{')), q = row ? (JSON.parse(row) as { end: string; rescues: number; time: number }) : undefined;
+  return q?.end === 'shrine' && !q.rescues ? q.time : NaN;
+}
+
 test('every ordinary stage takes the typical player at least 125 s and the quick player at least 95 s (all 100 stages, several layouts)', () => {
   const bad: string[] = [];
   for (const l of levels) {
+    if (outAndHome(l)) {
+      const t = playedSeconds(l.id, 'middle'), f = playedSeconds(l.id, 'expert');
+      if (!(t >= FLOOR_TYPICAL)) bad.push(`${l.id} played: typical ${t.toFixed(0)} s`);
+      if (!(f >= FLOOR_FAST)) bad.push(`${l.id} played: fast ${f.toFixed(0)} s`);
+      continue;
+    }
     for (const v of VARIANTS) {
       const s = stage(l, v);
       const t = modelStage(s, MODEL_TYPICAL).total;
@@ -166,7 +186,7 @@ function playedWorlds(): Array<Array<Timed & { id: string }>> {
     const all = generateAllLevels().filter((l) => l.objectiveType !== 'boss_lair' && !l.secret);
     return Array.from({ length: 10 }, (_, i) => all.filter((l) => l.worldIndex === i + 1).map((l) => {
       const st = stage(l, null);
-      return builtOnGen2(l) ? { id: l.id, gen2: true, t: gen2Model(st, MODEL_TYPICAL) } : { id: l.id, gen2: false, t: modelPlayed(st, MODEL_TYPICAL) };
+      return builtOnGen2(l) ? { id: l.id, gen2: true, t: gen2Model(st, MODEL_TYPICAL) } : { id: l.id, gen2: false, t: outAndHome(l) ? playedSeconds(l.id, 'middle') : modelPlayed(st, MODEL_TYPICAL) };
     }));
   }));
 }
@@ -438,6 +458,19 @@ test('animals stand clear of take-offs and landings; narrow landings are rare an
   assert.equal(narrowStages, 0);
 });
 
+test('a slit between a tree and a stump, where he has no room to stand, is no landing; a narrow ledge he can stand on still is (planted on the first stage that has such slits)', () => {
+  // (the lead, 12-23: "the count learns to leave out what he only hangs under, with a planted narrow landing that still goes red")
+  const slits = (s: GeneratedStage) => (s.clawRoots ?? []).flatMap((r) => (r.tops ?? []).filter((t) => t.x1 - t.x0 < 38).map((t) => ({ r, t })));
+  const s = horizontal.filter((l) => DIRECT_LEVELS[l.id]).map((l) => stage(l, null)).find((q) => slits(q).length);
+  assert.ok(s, 'a stage with a slit he does not fit');
+  const was = measureStage(s).narrowLandings;
+  // (the same slits with the stump and the tree off each: a ledge as narrow, and he can stand on it)
+  const open = { ...s, clawRoots: s.clawRoots!.map((r) => (slits(s).some((q) => q.r === r) ? { ...r, stumps: [], trunk: undefined } : r)), platforms: s.platforms.filter((p) => !slits(s).some(({ r }) => [...(r.stumps ?? []), ...(r.trunk ? [r.trunk] : [])].some((q) => Math.abs(p.x - q.x0) < 2 && Math.abs(p.x + p.width - q.x1) < 2 && p.y < r.y + 2))) };
+  const now = measureStage(open).narrowLandings;
+  // (as many as a leap comes to: over the bar of two, so the test above would be red)
+  assert.ok(was <= 2 && now > 2, `${s.config.id}: ${was} narrow landings, and ${now} with its ${slits(s).length} slits opened`);
+});
+
 test('checkpoints stand 900 to 1900 px apart (the first at least 700 px from the start)', () => {
   const gaps: number[] = [];
   for (const l of oldGen) {
@@ -490,6 +523,7 @@ test('a row or an arc of flowers is one species', () => {
   //  lays them (the designed layout); the same question asked of more rows, never a lower guard, as INT-11)
   // (six a world since 12-23: all nine of World 5's are laid by hand now, so it gives no rows, and four a world left 125 neighbours, under the guard. Six give
   //  163. The guard and the share stay as they are: the same question of more rows. The lead's yes, 12:06 AM)
+  // (seven a world since World 6's nine are laid by hand as well: six gave exactly 150, and the guard wants more. Seven give 167. The same bar, more rows; the lead's yes, 7:47 PM 12-23)
   const taken = new Map<number, number>();
   const sample = horizontal
     .filter((x) => !DIRECT_LEVELS[x.id])
@@ -497,7 +531,7 @@ test('a row or an arc of flowers is one species', () => {
     .filter((x) => {
       const n = taken.get(x.worldIndex) ?? 0;
       taken.set(x.worldIndex, n + 1);
-      return n < 6;
+      return n < 7;
     });
   for (const l of sample) {
     const s = stage(l, null);

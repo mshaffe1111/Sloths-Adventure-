@@ -88,6 +88,8 @@ import { tideBotStep, TIDE_SKILL } from './tideSkill.ts'; // [ENG-W6TIDE]
 import { tideDeck, tideStops, tideWay } from './tideWay.ts'; // [ENG-W6TIDE]
 import { firefliesBotStep, notIn } from './firefliesSkill.ts'; // (ENG-W6LIGHTS)
 import { herdBotStep } from './herdSkill.ts'; // (ENG-W6HERD)
+import { pictureBotStep } from './pictureSkill.ts'; // (ENG-W6LIGHTS)
+import { chairBotStep } from './chairSkill.ts'; // (ENG-W6LIGHTS)
 import type { OpenWaterPiece } from '../../src/game/pieces/openWaterPiece.ts'; // (ENG-SWIM)
 import type { FruitTree } from '../../src/game/w4Play.ts';
 import { airStep, ASSIST, blockBeside, canGrabSwing, lipHasRoom, WALL_H, DOUBLE_RISE, FORGIVE, secondJumpV, JUMP_RISE, PHYS, SWING, reachJump, reachJumpHeld, TIMED, pressLaunches, groundStep, takeOffStep, vineAmp, vinePeriod, LAND_HALF } from '../../src/game/physics.ts';
@@ -963,6 +965,10 @@ export class Progress {
   /** follow him: true when he got further than he has been since he came back */
   step(p: Pt & { hanging?: boolean }): boolean {
     if (!this.pts.length) return false;
+    // (DIRECT-56: hanging under a marked root his place is on it, not on the storey under him; half way round he has not moved)
+    const c = p as { clawStill?: number; clawTurn?: number };
+    if (c.clawTurn !== undefined) return false;
+    if (c.clawStill !== undefined) p = { x: p.x, y: p.y - 124, hanging: true };
     let bi = this.cur, bd = this.d(this.cur, p);
     const lo = Math.max(this.floor, this.pinFloor, this.cur - 25), hi = this.cap(Math.min(this.pts.length - 1, this.cur + 40));
     for (let i = lo; i <= hi; i++) {
@@ -8990,7 +8996,7 @@ export class FirstTimerRun {
     const there = (q: (typeof steps)[number], at: number): boolean => {
       if (q.dark) return q.k < (q.dark as { lit: number }).lit;
       if (stays(q)) return true;
-      for (let u = at - MOON_HOP.before; u <= at + MOON_HOP.after; u += 0.1) if (!stepThere(q.st, q.m.phase, run.clock(q.m) + Math.max(0, u) + (eye?.err(flower(q.m)) ?? 0), s)) return false;
+      for (let u = at - MOON_HOP.before; u <= at + MOON_HOP.after; u += 0.1) if (!stepThere(q.st, q.m.phase, run.clock(q.m) + Math.max(0, u) + (eye?.err(flower(q.m)) ?? 0), q.m.turn ?? s)) return false;
       return true;
     };
     if (!p.grounded) {
@@ -9045,7 +9051,7 @@ export class FirstTimerRun {
     if ((lip - p.x) * way > 420) return null;
     const run0 = Math.max(0, (lip - p.x) * way) / 285;
     // (a moment that carries him at a quick hop and at a slow one: his own varies)
-    const ready = chain.every((q, k) => [MOON_HOP.quick, MOON_HOP.beat].every((beat) => there(q, run0 + (leapTo ? Math.abs(q.st.x - lip) / 285 : 0.55) + k * beat))) && (!eye || chain.map((q) => !!q.dark || stays(q) || eye.watched('moon', flower(q.m), breathOf(s))).every(Boolean)); // (every flower before him watched at once: one after another, he stood a whole breath for each. ENG-BOTS2)
+    const ready = chain.every((q, k) => [MOON_HOP.quick, MOON_HOP.beat].every((beat) => there(q, run0 + (leapTo ? Math.abs(q.st.x - lip) / 285 : 0.55) + k * beat))) && (!eye || chain.map((q) => !!q.dark || stays(q) || eye.watched('moon', flower(q.m), breathOf(q.m.turn ?? s))).every(Boolean)); // (every flower before him watched at once: one after another, he stood a whole breath for each. ENG-BOTS2)
     const onTimed = !!mine && !stays(mine);
     if (!ready && !onTimed) {
       // (he waits a step back from the lip: still on bark, to and fro on a petal)
@@ -9055,7 +9061,7 @@ export class FirstTimerRun {
       const spot = `${here.id}`;
       if (this.flowerWait?.spot !== spot || this.t - this.flowerWait.last > 3) this.flowerWait = { spot, from: this.t, last: this.t, till: 0 };
       this.flowerWait.last = this.t;
-      this.flowerWait.till = this.flowerWait.from + 2.2 * breathOf(s);
+      this.flowerWait.till = this.flowerWait.from + 2.2 * Math.max(...chain.map((q) => breathOf(q.m.turn ?? s)), 0);
       if (this.byFlower()) this.stillSpot = { until: this.t + DT };
       const at = here.width > 200 ? lip - way * 60 : here.x + here.width / 2;
       if (!here.soft) return toward(at, 14);
@@ -9094,6 +9100,8 @@ export class FirstTimerRun {
     if (((this.e.w5 as { rude?: { view: { under: number } } | null } | null | undefined)?.rude?.view.under ?? -1) >= 0) { this.roomSteps = null; return null; }
     const rooms = (this.e.w5 as { rooms?: W5Rooms | null } | null | undefined)?.rooms;
     const p = this.sim.p;
+    // (DIRECT-56: where there are marked roots and no rooms the Claw's skill and the tide's know the way; the small steps took him back, over and over)
+    if (!rooms && (this.sim.stage as { clawRoots?: readonly unknown[] }).clawRoots?.length) { this.roomSteps = null; return null; }
     if (!MOON_SKILL.steps || (!rooms && !this.leaps.some((q) => p.x > Math.min(q.x0, q.x1) - LEAP.most && p.x < Math.max(q.x0, q.x1) + LEAP.most)) || rooms?.crowd || p.climbing || p.hanging || p.isVineSwinging) { this.roomSteps = null; return null; }
     const r = rooms?.row.rooms[rooms.at];
     const toward = (x: number, near: number): Pad => (x - p.x > near ? { right: true } : p.x - x > near ? { left: true } : {});
@@ -9290,6 +9298,7 @@ export class FirstTimerRun {
     const mud = mudBotStep(this); if (mud) return this.thumbOn(mud); // soft mud (mudSkill.ts, ENG-W6MUD)
     const tide = tideBotStep(this); if (tide) { if (tide.wait) this.stillSpot = { until: this.t + DT }; return this.thumbOn(tide.pad); } // water that moves, and the wheels that move it (tideSkill.ts, ENG-W6TIDE)
     const herd = herdBotStep(this); if (herd) { if (herd.wait) this.stillSpot = { until: this.t + DT }; return this.thumbOn(herd.pad); } // the neighbours' backs and the herd (herdSkill.ts, ENG-W6HERD)
+    const pic = pictureBotStep(this) ?? chairBotStep(this); if (pic) { this.rudeUntil = this.t + 1; if (pic.wait) this.stillSpot = { until: this.t + DT }; return this.thumbOn(pic.pad); } // a carving he goes into, and the chairs that come of it (pictureSkill.ts, chairSkill.ts, ENG-W6LIGHTS)
     const moon = this.moonPad(); // ENG-W5H
     if (moon) return this.thumbOn(moon); // ENG-W5H
     const step = this.roomPad(); // ENG-W5H

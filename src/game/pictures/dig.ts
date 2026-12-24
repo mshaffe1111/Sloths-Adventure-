@@ -50,6 +50,20 @@ export const DIG_FIRST: DigSpec = { end: 'beasts', keep: 1, yawn: 3, rows: [
   '.........',
   '.........',
 ] };
+/** the first one again for 7-6's first hall, four rows deep instead of six (DIRECT-58's plan, the lead's yes, 12-23): the same lesson, a shorter climb after it. The temple's hard rock
+ *  begins three rows higher.
+ *  The two sleep as far from each other as they can, or in so little room they were on him too soon (digHand.ts: put out as seldom as by the deeper one) */
+export const DIG_SHORT: DigSpec = { end: 'beasts', keep: 1, yawn: 3, rows: [
+  'P========',
+  '#........',
+  '....O....',
+  '.........',
+  '=Z.....Z@',
+  '.........',
+  '#########',
+  '#########',
+  '#########',
+] };
 /** the second: two in one room, across the only way to the face, and one stone for the two of them; the lone one on the left shows it first */
 export const DIG_SECOND: DigSpec = { end: 'face', keep: 0, yawn: 2, rows: [
   'P========',

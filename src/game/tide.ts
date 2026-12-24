@@ -35,8 +35,9 @@ export interface TideMove {
   back?: { x: number; floor: number };
   /** he cannot see it from where he does it: the picture goes there once (its middle), sees it begin, and comes back (lookAlong.ts). A wheel has its own pipe for that */
   shows?: { x: number; y: number };
-  /** where it pours in, for the eye: the hole he dug */
-  gush?: { x: number; y: number; dir: -1 | 1 };
+  /** where it pours in, for the eye: the hole he dug. `carries`: and it takes HIM along, if he stands within TIDE.sweeps.near of it: this far from `x` on its side, in
+   *  TIDE.sweeps.secs, whatever his thumb does; then he is his own again (6-4: a child who does not turn round sees water, not the rock he dug in) */
+  gush?: { x: number; y: number; dir: -1 | 1; carries?: number };
 }
 export type FloatKind = 'raft' | 'barrel' | 'canoe' | 'boat';
 export interface TideFloat { kind: FloatKind; /** its left end */ x: number; w: number; /** the floor it lies on when no water is under it */ on: number }
@@ -65,6 +66,8 @@ export interface TideRow {
 export interface TideLaid extends TideRow { water: number; floatIds: number[]; /** its masts' floors: lying, and the nest */ mastIds?: Array<[number, number]> }
 
 export const TIDE = {
+  /** the pour that carries him (TideMove.gush `carries`): he stands this near to it (px), and it has him this long (s) */
+  sweeps: { near: 320, secs: 1.2 },
   /** how fast it moves (px/s), and the most; no move takes longer than this (s); it sets off and stops over this long (s) */
   speed: 130, most: 210, longest: 5, ease: 0.45,
   /** gray going clear: how fast the clear comes down (px/s), and how deep it must be to swim in (px) */
@@ -73,6 +76,8 @@ export const TIDE = {
   clearsFirst: 700,
   /** gray that follows him up: how fast at the most (px/s), and the least it stays under him (px; Easy this much more) */
   follow: 80, gap: 300, easyGap: 90,
+  /** he fell back or was put back, and it stands nearer under him than this part of its gap: it goes down with him to the whole gap, this fast (px/s) */
+  near: 0.5, sinks: 260,
   /** it never comes nearer to the flag he goes back to than this (px) */
   flag: 90,
 } as const;
@@ -192,14 +197,6 @@ export function stageAt<S extends Pick<GeneratedStage, 'platforms' | 'openWater'
   };
 }
 
-/** the stage's water as it stands from the start to the end, in the level's own order: a state for each thing he does that moves it. [] where nothing does */
-export function tideStates<S extends Pick<GeneratedStage, 'platforms' | 'openWater' | 'tides' | 'thorns'>>(stage: S): S[] {
-  const names: string[] = [];
-  const add = (n: string) => { if (!names.includes(n)) names.push(n); };
-  for (const t of stage.tides ?? []) t.moves.forEach((m, k) => { const w = m.when; if ('open' in w) add(isOpen(w.open)); else if ('wheel' in w) add(wheelTurned(w.wheel)); else if ('wheels' in w) w.wheels.forEach((q) => add(wheelTurned(q))); else add(climbed(t.id, k)); });
-  return names.length ? Array.from({ length: names.length + 1 }, (_, n) => stageAt(stage, (q) => names.indexOf(q) >= 0 && names.indexOf(q) < n)) : [];
-}
-
 // ───────────── the check, in words
 const CELL = 20;
 /** the water he can swim to at a mark: a grid over it, each cell the number of its room (0: solid, or too tight for him) */
@@ -278,6 +275,7 @@ export function tideFaults(rows: readonly TideLaid[], platforms: readonly Platfo
         if (!(w.n >= 1 && w.n <= w.wheels.length)) bad.push(`${at} waits for ${w.n} of ${w.wheels.length} wheels`);
       }
       if (m.to === undefined && m.clear === undefined && !m.mud) bad.push(`${at} changes nothing`);
+      if (m.gush?.carries !== undefined) { const to = m.gush.x + m.gush.dir * m.gush.carries; if (!(m.gush.carries > 0) || to < r.x0 + 40 || to > r.x1 - 40) bad.push(`${at}: its pour carries him to x ${Math.round(to)}: over 0 px, and inside its own water`); }
       if (typeof m.to === 'number' && m.to >= r.bed) bad.push(`${at}: its mark ${m.to} is under its bed ${r.bed}: say 'dry'`);
       if (typeof m.to === 'number' && typeof was.y === 'number' && Math.abs(m.to - was.y) < 40) bad.push(`${at} moves the water ${Math.abs(m.to - was.y)} px: under 40 nobody sees it`);
       const from = Math.min(was.y, r.bed), d = Math.abs(from - Math.min(now.y, r.bed));

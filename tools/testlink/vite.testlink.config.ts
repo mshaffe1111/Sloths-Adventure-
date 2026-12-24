@@ -5,6 +5,8 @@ import { execSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import type { Plugin } from 'vite';
+// @ts-ignore (a plain .mjs tool, the live build's own plan: vite.config.ts)
+import { chunkOf, LAYERS } from '../perf/chunkplan.mjs';
 
 // The test-link build: the same game as the GitHub Pages deploy, but with relative paths and no service worker, so it runs as
 // Matt's private Claude artifact (https://claude.ai/artifact/EnK5hmtGubQeKhKEdgignb). Run it from the repo root with
@@ -30,8 +32,9 @@ function gitCommit(): string {
 // script that names it (most of them into index.js, which reached 14.6 MB of the artifact's 16 MB a file). Here, test link only, each
 // such literal becomes an import of 'x.webp?url' (the same url, or the same data: url once inlined), so the picture is a module of its
 // own and goes in the art packs below with every other one. (Template-literal names already go through import.meta.glob ?url.)
-/** pictures under this many KB are inlined (test link only) */
-export const INLINE_KB = 96;
+/** pictures under this many KB are inlined (test link only; 100, not 96, since 12-23: ENG-LIGHT's six backdrops left 39 files free where 40 must be, so the
+ *  fourteen or so between the two go into the packs; 112 with World 6's nine skies in, which left one file of room at 100) */
+export const INLINE_KB = 112;
 /** an art pack's most bytes: the artifact takes 16 MB a file, and LINK-ROOM's goal keeps every file under 13 MB (build.py MAX_FILE_MB) */
 export const ART_PACK = 11_000_000;
 export const NEW_URL_ART = /new URL\(\s*(['"])([^'"`$\n]+?\.(?:webp|png))\1\s*,\s*import\.meta\.url\s*\)/g;
@@ -45,6 +48,26 @@ export function artAsImports(code: string, id: string): string | null {
     return `new URL(${name}, import.meta.url)`;
   });
   return imports.length ? `${imports.join('\n')}\n${out}` : null;
+}
+/** THE GAME'S CODE IN THREE FILES (REL-51, 12-23: with World 6 on, index.js came to 6.58 MB, and build.test.ts holds every code file under 6). The live build's
+ *  own layers (tools/perf/chunkplan.mjs: each imports only the ones before it), but in two packs where the live build makes a file of each: this link may
+ *  hold 440 files and stood at 437. The packs are whole runs of layers in their order, so no file ever needs one that comes after it: a loop would change
+ *  the order the game's code runs in (build.test.ts reads the built files for one). */
+export const CODE_CUT = 'oldgen';
+type Info = (id: string) => { importedIds?: readonly string[] } | null;
+const PICTURE = /\.(webp|png)(\?|$)/, TABLE = /[\\/]src[\\/].*(\.json|Data\.ts)(\?|$)/;
+/** a table that needs nothing but pictures and other such tables: it sits under all of the code (a *Data.ts that calls the game's code goes with the code) */
+export const plainTable = (id: string, info: Info, open: ReadonlySet<string> = new Set()): boolean =>
+  TABLE.test(id) && (info(id)?.importedIds ?? []).every((d) => PICTURE.test(d) || open.has(d) || plainTable(d, info, new Set([...open, id])));
+/** the file a module goes in; null: where the bundler puts it (the main script, or a late file of its own) */
+export function packOf(id: string, info: Info): string | null {
+  if (PICTURE.test(id)) return 'artpack';
+  if (plainTable(id, info)) return 'datapack';
+  const layer = chunkOf(id, info) as string | undefined;
+  if (!layer) return null;
+  const at = (name: string) => LAYERS.findIndex(([n]: [string]) => n === name);
+  // (react and the loader's helper are no layer: they import nothing of the game, so they sit in the first)
+  return at(layer) < at(CODE_CUT) ? 'codepack-a' : 'codepack-b';
 }
 const artImports: Plugin = {
   name: 'testlink-art-imports',
@@ -63,10 +86,10 @@ const TOY = process.env.TOY ?? '';
 const TOY_FIRST = process.env.TOY_FIRST ?? '';
 /** a toy page's own name, where it goes to Matt under one */
 const TOY_TITLE: Record<string, string> = { climb: '7-2, the whole climb' };
-const TOY_APP: Record<string, string> = { faces: 'src/toy/FaceToyApp.tsx', dig: 'src/toy/DigToyApp.tsx', wall: 'src/toy/WallToyApp.tsx', ceiling: 'src/toy/CeilingToyApp.tsx', climb: 'src/toy/ClimbToyApp.tsx', 'night-tree': 'src/toy/NightTreeToyApp.tsx' };
+const TOY_APP: Record<string, string> = { faces: 'src/toy/FaceToyApp.tsx', hall3: 'src/toy/HallToyApp.tsx', dig: 'src/toy/DigToyApp.tsx', wall: 'src/toy/WallToyApp.tsx', golem: 'src/toy/GolemToyApp.tsx', cracks: 'src/toy/CrackToyApp.tsx', ceiling: 'src/toy/CeilingToyApp.tsx', climb: 'src/toy/ClimbToyApp.tsx', 'night-tree': 'src/toy/NightTreeToyApp.tsx', sentry: 'src/toy/SentryToyApp.tsx', along: 'src/toy/AlongToyApp.tsx', head: 'src/toy/HeadToyApp.tsx', heads: 'src/toy/HeadsToyApp.tsx', lean: 'src/toy/LeanToyApp.tsx', road: 'src/toy/RoadToyApp.tsx' };
 if (TOY && !TOY_APP[TOY]) throw new Error(`no toy '${TOY}' (${Object.keys(TOY_APP).join(', ')})`);
 if (TOY_FIRST && !(TOY && readFileSync(TOY_APP[TOY], 'utf8').includes(`['${TOY_FIRST}', '`))) throw new Error(`toy '${TOY}' has no picture '${TOY_FIRST}' to open on`);
-const TOY_KEEPS = /\/src\/assets\/(hero|sfx|sfxrec|fonts)\/|\/title\/slab\.webp$/;
+const TOY_KEEPS = /\/src\/assets\/(hero|sfx|sfxrec|fonts)\/|\/title\/slab\.webp$|\/creatures\/sentry-anim-|\/w7\/head(s|round)\.webp$/;
 /** a toy that is NOT gray: the pictures its own world is painted with, besides those (7-2: the green water shows only on the painted old wall; the list is what the page loads) */
 const TOY_PAINTED: Record<string, RegExp> = { climb: /\/src\/assets\/(w7\/|ground\/w7|kits\/w7|props\/gates\/w7|props\/(dressnew-w7|stage-art|w4-grit)\.|proto\/props-atlas|w6to10\/props-made\/w7|w6to10\/gemini\/w7a|backdrops\/w7-|pickups\/|flora\/petals|w4\/falls\.)/ };
 const CLEAR_PIXEL = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNgYGBgAAAABQABpfZFQAAAAABJRU5ErkJggg==';
@@ -84,7 +107,9 @@ const toyApp: Plugin = {
     if (/\.(webp|png)$/.test(f)) return `export default ${JSON.stringify(CLEAR_PIXEL)};`;
     return /\.(mp3|webm)$/.test(f) ? 'export default "data:audio/mpeg;base64,";' : null;
   },
-  transformIndexHtml: { order: 'pre', handler: (html) => (TOY ? html.replace(/<title>[^<]*<\/title>/, (was) => (TOY_TITLE[TOY] ? `<title>${TOY_TITLE[TOY]}</title>` : was)).replace(/\s*<link rel="preload" as="image"[^>]*>/g, '').replace(/\s*<img id="boot-bg"[^>]*>/, '') : html) },
+  transformIndexHtml: { order: 'pre', handler: (html) => (TOY ? html.replace(/\s*<link rel="preload" as="image"[^>]*>/g, '').replace(/\s*<img id="boot-bg"[^>]*>/, '')
+    // (and it is nobody's game yet: no game's name in its tab, its shared card or its splash)
+    .replace(/<title>[^<]*<\/title>/, `<title>${TOY_TITLE[TOY] ?? 'Pokey'}</title>`).replace(/\s*<meta (?:name|property)="(?:description|apple-mobile-web-app-title|og:[a-z]+|twitter:[a-z]+)"[^>]*>/g, '').replace(/<svg class="boot-slab"[\s\S]*?<\/svg>/, '') : html) },
 };
 
 export default defineConfig({
@@ -103,8 +128,10 @@ export default defineConfig({
     emptyOutDir: true,
     // (fonts stay files: index.html preloads them by path, and an inlined one left its preload pointing at nothing)
     assetsInlineLimit: (file: string, content: Buffer) => !/\.woff2?$/.test(file) && content.length < INLINE_KB * 1024,
+    // (and the data tables, the .json and the *Data.ts frame lists, in packs of their own: index.js had come to 6.03 MB on code and tables alone, 12-23;
+    // and since the same day the code in two packs of its own: packOf)
     // (a picture module is `export default "<url>"`, its id the file with any ?url query; the packs load with index.js, as the inlined
     // pictures did inside it)
-    rollupOptions: { output: { codeSplitting: { groups: [{ name: 'artpack', test: /\.(webp|png)(\?|$)/, maxSize: ART_PACK }] } } },
+    rollupOptions: { output: { codeSplitting: { includeDependenciesRecursively: false, groups: [{ name: (id: string, ctx: { getModuleInfo: Info }) => packOf(id, (m) => ctx.getModuleInfo(m)), maxSize: ART_PACK }] } } },
   },
 });

@@ -12,7 +12,10 @@ import { oneScreenView } from './oneScreen.ts';
 import type { NightTreePiece } from './pieces/nightTreePiece.ts';
 import { TreeHand } from '../../tools/inspect/treeHand.ts';
 
-const DT = 1 / 30, R = TREES.all, L = R.x, F = R.floor, FAR: TreeHim = { x: -9999, y: 9999, vx: 0, vy: 0, grounded: false, steer: 0 };
+/** the pure rules on a tree with short boughs (80 at two ends): the hardest there is */
+const SHORT = [{ up: 1, x0: 0, x1: 360 }, { up: 1, x0: 480, x1: 560 }, { up: 2, x0: 0, x1: 80 }, { up: 2, x0: 200, x1: 560 }, { up: 3, x0: 0, x1: 225 }, { up: 3, x0: 335, x1: 560 }];
+const TWO = TREES.two, GAPS = [1, 2, 3].map((up) => { const [a, b] = TWO.boughs.filter((q) => q.up === up).sort((p, q) => p.x0 - q.x0); return [up, (a.x1 + b.x0) / 2] as const; });
+const DT = 1 / 30, R: NightTreeRow = { ...TREES.all, boughs: SHORT }, L = R.x, F = R.floor, FAR: TreeHim = { x: -9999, y: 9999, vx: 0, vy: 0, grounded: false, steer: 0 };
 /** a tree with one of each on it where it is told, and the hollows that are full */
 const tree = (put: Array<{ kind: BeastKind; up: number; x: number; d?: -1 | 1; over?: boolean }>, full: number[] = [], easy = false, row: NightTreeRow = R) => {
   const t = new NightTree({ ...row, beasts: put.map((q) => ({ kind: q.kind, hollow: 0 })), hollows: row.hollows }, easy);
@@ -53,10 +56,10 @@ test('bumped from under it one goes over; a little further off it starts and tur
   assert.deepEqual(bump(o, 2, o.beasts[0].x - L), ['bump', 'over0']);
   const h = tree([{ kind: 'harpy', up: 2, x: 300 }]); for (let i = 0; i < 90 && h.beasts[0].hop < 0; i++) h.step(DT, FAR); assert.deepEqual(bump(h, 2, h.beasts[0].x - L), ['bump'], 'in the air it does not reach her'); for (let i = 0; i < 90 && h.beasts[0].hop >= 0; i++) h.step(DT, FAR); assert.deepEqual(bump(h, 2, h.beasts[0].x - L), ['bump', 'over0']);
 });
-test('it lies there so long, then it is up, cross and quicker, twice and no more; on Easy longer, and never quicker', () => {
+test('it lies there so long, a second longer each time, for it is late; then it is up, cross and quicker, twice and no more; on Easy longer, and never quicker', () => {
   for (const easy of [false, true]) {
     const t = tree([{ kind: 'tayra', up: 2, x: 400 }], [], easy), b = t.beasts[0], v: number[] = [];
-    for (let k = 0; k < 4; k++) { bump(t, 2, b.x - L); let s = 0; for (; s < 15 && !has(run(t, DT), 'up'); s += DT); assert.ok(Math.abs(s - BEASTS.tayra.lies[t.set]) < 0.3, `${s}`); run(t, 1); const x = b.x; run(t, 0.2); v.push(Math.round(Math.abs(b.x - x) / 0.2)); Object.assign(b, { x: L + 400, up: 2, y: boughY(R, 2), vy: 0 }); }
+    for (let k = 0; k < 4; k++) { bump(t, 2, b.x - L); let s = 0; for (; s < 15 && !has(run(t, DT), 'up'); s += DT); assert.ok(Math.abs(s - BEASTS.tayra.lies[t.set] - k * TREE.late) < 0.3, `the ${k + 1}. time ${s} s: each time one longer`); run(t, 1); const x = b.x; run(t, 0.2); v.push(Math.round(Math.abs(b.x - x) / 0.2)); Object.assign(b, { x: L + 400, up: 2, y: boughY(R, 2), vy: 0 }); }
     assert.deepEqual(v, easy ? [90, 90, 90, 90] : [117, 144, 144, 144]);
   }
 });
@@ -67,9 +70,24 @@ test('he rolls it before him into the hollow at that end, and it sleeps, and the
   const d = tree([{ kind: 'tayra', up: 3, x: 160, over: true }]); roll(d, 0, 1, 0.9); run(d, 0.6); assert.ok(d.beasts[0].up === 2 && d.beasts[0].mode === 'over', `${d.beasts[0].up}`);
   const a = tree([{ kind: 'tayra', up: 2, x: 420, over: true }]), x = a.beasts[0].x; run(a, 0.3, { x: x - 20, y: a.beasts[0].y - 6, vx: 285, vy: -100, grounded: false, steer: 1 }); assert.equal(a.beasts[0].x, x);
 });
-test('rolled at a full one it is up at once, cross; at plain bark it rolls back past him; so he can always turn it round', () => {
-  const t = tree([{ kind: 'tayra', up: 2, x: 420, over: true }], [H(2, 1)]), o = roll(t, 0, 1, 1); assert.ok(has(o, 'full')); assert.ok(has([...o, ...run(t, 0.6)], 'up')); assert.equal(t.hollows[H(2, 1)].full, 90 + H(2, 1));
-  const row = TREES.two, b = tree([{ kind: 'tayra', up: 2, x: 420, over: true }], [], false, row); roll(b, 0, 1, 0.5); const wall = b.beasts[0].x; run(b, 0.6, { x: L + 520, y: b.beasts[0].y, vx: 0, vy: 0, grounded: true, steer: 1 }); assert.ok(b.beasts[0].mode === 'over' && b.beasts[0].x < Math.min(wall, L + 500), `past him, from ${wall - L} to ${b.beasts[0].x - L}`);
+test('rolled at a full one it rolls back past him, and at plain bark too, so he can always turn it round; but at a full one it has 2 s left on Normal; on Easy all its time', () => {
+  for (const easy of [false, true]) {
+    const t = tree([{ kind: 'tayra', up: 2, x: 420, over: true }], [H(2, 1)], easy), left = t.beasts[0].t, o = roll(t, 0, 1, 0.5); assert.ok(has(o, 'full') && !has(o, 'up')); assert.equal(t.hollows[H(2, 1)].full, 90 + H(2, 1)); run(t, 0.6);
+    assert.ok(t.beasts[0].mode === 'over' && t.beasts[0].x < L + 480, `back past him, ${t.beasts[0].x - L}`); const up = has(run(t, 2.4), 'up'); assert.equal(up, !easy); assert.ok(!easy || t.beasts[0].t > left - 3.2);
+  }
+  const b = tree([{ kind: 'tayra', up: 2, x: 420, over: true }], [], false, { ...TWO, boughs: SHORT }); roll(b, 0, 1, 0.5); const wall = b.beasts[0].x; run(b, 0.6, { x: L + 520, y: b.beasts[0].y, vx: 0, vy: 0, grounded: true, steer: 1 }); assert.ok(b.beasts[0].mode === 'over' && b.beasts[0].x < Math.min(wall, L + 500), `past him, from ${wall - L} to ${b.beasts[0].x - L}`);
+});
+test('a hand that is late: a second bump leaves the one that lies where it lies; bumped as she sits by an open hollow she stays by it; her time stands still while she rolls; and he takes along the one he lands on', () => {
+  const t = tree([{ kind: 'tayra', up: 2, x: 300, over: true }]); for (const x of [270, 300, 330]) { bump(t, 2, x); run(t, 0.4); } assert.equal(t.beasts[0].x, L + 300);
+  // (up the bark she sits against it, 26 px in: 2 left is open)
+  const s = tree([{ kind: 'harpy', up: 2, x: 26 }]); s.beasts[0].sits = 1; bump(s, 2, 26); run(s, 1); assert.ok(s.beasts[0].mode === 'over' && s.beasts[0].x < L + 40, `by it still: ${s.beasts[0].x - L}`); assert.ok(has(roll(s, 0, -1, 0.6), 'tucked'));
+  const w = tree([{ kind: 'tayra', up: 0, x: 100, over: true }]); w.beasts[0].t = 0.5; roll(w, 0, 1, 1.2); assert.ok(w.beasts[0].mode === 'over', 'nobody gets up out of his paws'); assert.ok(has(run(w, 3), 'up'));
+  const a = tree([{ kind: 'tayra', up: 1, x: 490, over: true }]), q = a.beasts[0]; let x = q.x + 6; run(a, 0.4, () => { x += 285 / 30; return { x, y: q.y, vx: 285, vy: 0, grounded: true, steer: 1 }; }); assert.ok(q.mode === 'bed' || q.x > L + 500, `with him to the right: ${q.x - L}`);
+});
+test('the crossness wears off, a step every 8 s, and all of it in the tree; a harpy coming down where the bough still shakes goes over; and one long on her feet sits down and yawns', () => {
+  const t = tree([{ kind: 'tayra', up: 2, x: 400 }], [H(2, 1), H(2, -1)]), b = t.beasts[0]; b.times = 2; b.calm = 7.5; run(t, 0.4); assert.equal(b.times, 2); run(t, 0.3); assert.equal(Number(b.times), 1); assert.equal(b.mode, 'stroll'); assert.ok(b.calm < 0.3, 'and eight seconds more for the next');
+  const h = tree([{ kind: 'harpy', up: 2, x: 230 }]), q = h.beasts[0]; for (let i = 0; i < 90 && q.hop < 0.4; i++) h.step(DT, FAR); assert.deepEqual(bump(h, 2, q.from + q.far - L), ['bump']); assert.ok(has(run(h, 0.4), 'over'), 'where she was going to land');
+const y = tree([{ kind: 'tayra', up: 3, x: 60 }]), z = y.beasts[0]; z.awake = 11; run(y, 0.9); assert.ok(z.sits <= 0); run(y, 0.3); const at = z.x; assert.ok(z.sits > 2 && z.yawn >= 0, 'twelve seconds on her feet'); run(y, 1); assert.equal(z.x, at); assert.deepEqual(bump(y, 3, z.x - L), ['bump', 'over0']);
 });
 test('NEVER A DEAD END: where every hollow from her storey down is full she goes up the bark, of herself and when she is rolled at it, under an open one if there is one, and sits a while; and from any place, whatever is full, somebody gets to a storey with an open one', () => {
   const low = [H(0, -1), H(0, 1), H(1, -1), H(1, 1)], t = tree([{ kind: 'tayra', up: 1, x: 300, over: true }], [...low, H(2, 1)]);
@@ -101,16 +119,16 @@ const alone = (what: TreeToy, set: 'normal' | 'easy' = 'normal') => { const q = 
 test('on the engine: under any bough his head stops at it, and bumps it where he is; he is up by every gap in two hops, on both sides of it, both settings; and the sides hold him', () => {
   for (const set of ['normal', 'easy'] as const) {
     const { r, P, T } = alone('two', set);
-    for (const up of [1, 2, 3]) for (const x of [30, 60, 120, 300, 420, 530]) { const b = R.boughs.find((q) => q.up === up && x > q.x0 + 20 && x < q.x1 - 20), s = R.boughs.find((q) => q.up === up - 1 && x > q.x0 + 10 && x < q.x1 - 10); if (!b || (up > 1 && !s) || (up === 1 && Math.abs(x - 180) < 70)) continue; const n = P.log.length; r.stand(L + x, boughY(R, up - 1)); wait(r, 6); let top = 9999; for (let f = 0; f < 25; f++) { r.frame({ press: f === 0 || f === 8, jump: true }); top = Math.min(top, r.p.y); } assert.ok(boughY(R, up - 1) - top <= TREE.storey - TREE.thick - TREE.tall + 1, `${set}: under ${up} at ${x} he rose ${boughY(R, up - 1) - top}`); const e = P.log.slice(n).find((q) => q.what === 'bump'); assert.ok(e && Math.abs(e.x! - L - x) < 4, `bump at ${x}`); }
-    for (const [up, g] of [[1, 420], [2, 140], [3, 280]] as const) for (const side of [-1, 1]) for (const k of [7, 9, 11, 13]) { r.stand(L + g + side * 15, boughY(R, up - 1)); wait(r, 6); let ok = false; for (let f = 0; f < 50; f++) { r.frame({ press: f === 0 || f === k, jump: true, right: side > 0 && f > k, left: side < 0 && f > k }); if (r.p.grounded && f > 8) { ok = r.p.y === boughY(R, up); break; } } assert.ok(ok, `${set}: gap ${up}, side ${side}, second hop at ${k}`); }
+    for (const up of [1, 2, 3]) for (const x of [30, 60, 120, 300, 420, 530]) { const b = TWO.boughs.find((q) => q.up === up && x > q.x0 + 20 && x < q.x1 - 20), s = TWO.boughs.find((q) => q.up === up - 1 && x > q.x0 + 10 && x < q.x1 - 10); if (!b || (up > 1 && !s) || (up === 1 && Math.abs(x - 180) < 70)) continue; const n = P.log.length; r.stand(L + x, boughY(R, up - 1)); wait(r, 6); let top = 9999; for (let f = 0; f < 25; f++) { r.frame({ press: f === 0 || f === 8, jump: true }); top = Math.min(top, r.p.y); } assert.ok(boughY(R, up - 1) - top <= TREE.storey - TREE.thick - TREE.tall + 1, `${set}: under ${up} at ${x} he rose ${boughY(R, up - 1) - top}`); const e = P.log.slice(n).find((q) => q.what === 'bump'); assert.ok(e && Math.abs(e.x! - L - x) < 4, `bump at ${x}`); }
+    for (const [up, g] of GAPS) for (const side of [-1, 1]) for (const k of [7, 9, 11, 13]) { r.stand(L + g + side * 15, boughY(R, up - 1)); wait(r, 6); let ok = false; for (let f = 0; f < 50; f++) { r.frame({ press: f === 0 || f === k, jump: true, right: side > 0 && f > k, left: side < 0 && f > k }); if (r.p.grounded && f > 8) { ok = r.p.y === boughY(R, up); break; } } assert.ok(ok, `${set}: gap ${up}, side ${side}, second hop at ${k}`); }
     r.stand(L + 60, boughY(R, 1)); for (let f = 0; f < 40; f++) r.frame({ left: true }); assert.ok(Math.abs(r.p.x - L - TREE.half) < 1, `no hollow there: the bark holds him (${r.p.x - L})`); void T;
   }
 });
 test('his paws have a bough\'s end when his second hop comes too soon or too late: up at every one of them, where his feet alone get him up half the time', () => {
   for (const set of ['normal', 'easy'] as const) {
     const { r } = alone('two', set); let up1 = 0, n = 0;
-    for (const [up, g] of [[1, 420], [2, 140], [3, 280]] as const) for (const side of [-1, 1]) for (const off of [-25, 0, 25]) for (const k of [4, 8, 12, 15]) { r.stand(L + g + off, boughY(R, up - 1)); wait(r, 6); n++; for (let f = 0; f < 60; f++) { r.frame({ press: f === 0 || f === k, jump: true, right: side > 0 && f > k + 5, left: side < 0 && f > k + 5 }); if (r.p.grounded && f > 8) { if (r.p.y === boughY(R, up)) up1++; break; } } }
-    assert.equal(up1, n, `${set}: up ${up1} of ${n}`);
+    for (const [up, g] of GAPS) for (const side of [-1, 1]) for (const off of [-25, 0, 25]) for (const k of [4, 8, 12, 15]) { if (up > 1 && !TWO.boughs.some((q) => q.up === up - 1 && g + off > q.x0 + 4 && g + off < q.x1 - 4)) continue; r.stand(L + g + off, boughY(R, up - 1)); wait(r, 6); n++; for (let f = 0; f < 60; f++) { r.frame({ press: f === 0 || f === k, jump: true, right: side > 0 && f > k + 5, left: side < 0 && f > k + 5 }); if (r.p.grounded && f > 8) { if (r.p.y === boughY(R, up)) up1++; break; } } }
+    assert.ok(n >= 60); assert.equal(up1, n, `${set}: up ${up1} of ${n}`);
   }
 });
 test('he goes in at an open hollow, and out at the one it leads to; a full one is a wall to him; nobody left up, the last hollow is his: no thumb, and he sleeps; then it is another night', () => {
@@ -148,6 +166,29 @@ test('a tree that cannot be is refused in words', () => {
   const bad = (q: Partial<NightTreeRow>) => treeFaults({ ...R, ...q }).join('; ');
   assert.match(bad({ w: 700 }), /700 wide: upright he would be under/); assert.match(bad({ boughs: R.boughs.filter((b) => b.up !== 2) }), /no bough on storey 2/); assert.match(bad({ boughs: [...R.boughs, { up: 4, x0: 0, x1: 560 }] }), /a bough on storey 4/);
   assert.match(bad({ boughs: R.boughs.map((b) => (b.up === 1 && b.x0 ? { ...b, x0: 400 } : b)) }), /no gap of 100/); assert.match(bad({ hollows: R.hollows.filter((h) => h.up) }), /no hollow at the foot.*one each, and one for him/); assert.match(bad({ hollows: [...R.hollows.slice(1), R.hollows[1]] }), /two hollows at one end/);
+  assert.match(bad({}), /the bough at the left end of storey 2 is 80 long and has a hollow: 150/);
   assert.match(bad({ log: { x: 420, w: 84, over: 96, bumps: 1 } }), /hangs from nothing/); assert.match(bad({ log: { x: 180, w: 84, over: 60, bumps: 1 } }), /he walks under it/); assert.match(bad({ boughs: R.boughs.map((b) => (b.up === 3 && !b.x0 ? { ...b, x0: 40 } : b)) }), /does not reach both ends/);
   assert.throws(() => { const l = nightTreeLayout('two'); l.beats.push({ ...l.beats[0], name: 'again', floors: [] }); layDirect(threadFixtureLevel(NIGHT_TREE_TOY), l, 'normal'); }, /a second night tree/);
+});
+test('A CHILD IS THE HAND HALF A SECOND LATE: from a fresh start it has three in bed inside 60 s and all seven inside 3 minutes, both settings, whether it reads where she will be or only sees her (tools/inspect/treeFirst.ts plays 24 starts of each)', () => {
+  for (const [what, most] of [['three', 60], ['all', 180]] as const) for (const set of ['normal', 'easy'] as const) for (const reads of [true, false]) for (const s of [0, 5, 11]) {
+    const { r, P } = toy(what, set), h = new TreeHand(P, 15, false, s * 7 + 3, reads); for (let i = 0; i < s * 7; i++) r.frame(i < s * 3 ? { right: true } : {});
+    let f = 0; for (; f < most * 30 && !P.log.some((e) => e.what === 'his'); f++) r.frame(h.pad(r.p)); assert.ok(f < most * 30, `${what} ${set}, start ${s}: not in bed after ${most} s`);
+  }
+});
+test('the ocelot looks before she steps down, 0.7 s, over the spot where she comes down, and each edge once; one that has been bumped does not wait', () => {
+  const t = tree([{ kind: 'ocelot', up: 2, x: 300, d: -1 }], [], false, { ...TWO, hollows: R.hollows }), b = t.beasts[0]; let looks = 0, x = 0, to = 0, f = 0; for (; f < 300 && b.up === 2; f++) { t.step(DT, FAR); if (b.peek > 0) { looks++; x = b.x + b.d * 24; to = t.below(b); } }
+  assert.ok(Math.abs(looks * DT - 0.7) < 0.1, `${looks}`); for (; f < 600 && b.up < 0; f++) t.step(DT, FAR); assert.ok(b.y === to && Math.abs(b.x - x) < 45, `seen at ${x - L}, down at ${b.x - L}`);
+  const c = tree([{ kind: 'ocelot', up: 2, x: 300, d: -1 }]); c.beasts[0].hits = 1; let n = 0; for (let k = 0; k < 90 && c.beasts[0].up === 2; k++) { c.step(DT, FAR); if (c.beasts[0].peek > 0) n++; } assert.equal(n, 0);
+});
+test('a small tree first: all in bed there, he sleeps, and wakes at the foot of the great one, the whole of it in the picture; and for each one in bed a petal hops out of its hollow, his to have', () => {
+  const { r, P } = toy('first'), small = P.tree, e = r.e as unknown as { collectibles: Array<{ arc?: boolean; collected: boolean; x: number; y: number }>; camera: { x: number; y: number } }, petals = () => e.collectibles.filter((q) => q.arc && !q.collected);
+  assert.equal(petals().length, 0); assert.equal(small.r.next!.beasts.length, 7);
+  // (one rolled into 2 right by the rules' own hand)
+  const b = small.beasts[0], h = small.hollows.find((q) => q.up === 2 && q.end === 1)!; r.stand(h.x - 90, h.y); wait(r, 3); Object.assign(b, { mode: 'over', t: 5, up: 2, x: h.x - 40, y: h.y, vx: 0, vy: 0 });
+  for (let f = 0; f < 30 && b.mode !== 'bed'; f++) r.frame({ right: true }); assert.equal(b.mode, 'bed'); r.stand(h.x - 300, small.r.floor); wait(r, 30); const p = petals(); assert.equal(p.length, 1); assert.ok(p[0].y < h.y && p[0].y > h.y - 40 && h.x - p[0].x > 60 && h.x - p[0].x < 130, `${h.x - p[0].x}, ${h.y - p[0].y}`);
+  r.stand(p[0].x, h.y); wait(r, 6); assert.equal(petals().length, 0, 'he has it');
+  const o = small.beasts[1], g = small.hollows.find((q) => q.up === 2 && q.end === -1)!; Object.assign(o, { mode: 'bed', hollow: small.hollows.indexOf(g), x: g.x, y: g.y }); g.full = 1; const last = small.hollows.find((q) => !q.up)!;
+  r.stand(last.x - 40, small.r.floor); wait(r, 40 + TREE.snore * 30); const T = P.tree; assert.ok(T !== small && T.r === small.r.next && r.p.x > T.r.x && r.p.x < T.r.x + T.r.w && r.p.y === T.r.floor && !P.hold.hidden);
+  assert.ok(e.camera.x <= P.oneScreen.x0 + 1 && P.oneScreen.x0 > T.r.x - 100, 'the view is on it');
 });

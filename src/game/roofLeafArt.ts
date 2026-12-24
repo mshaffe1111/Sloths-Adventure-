@@ -4,8 +4,10 @@
  * gradient, filter, clip or path made in a frame (PERFORMANCE-RULES §2). The lit water and its shaft are waterLightArt.ts's and openWaterArt.ts's.
  * The vine is the lightest thing in the picture: pale bark worn by claws. Its leaf hinges on the side AWAY from his way on, so open it never hides it.
  */
+import { filterFor } from './plainDraw.ts';
 import type { Who } from './roofLeaf.ts';
 import { putOtter, warmBaskets } from './basketArt.ts'; // (ENG-W6BASKET's otters, as they stand)
+import { drawFriend, wearFriends } from './friendsPaint.ts';
 import { layHour, skyHour, skyHourKey, thin } from './skyHours.ts'; // (ENG-W6A)
 
 export const ROOF_FRAMES = {
@@ -18,7 +20,6 @@ export const ROOF_FRAMES = {
   shade: { w: 128, h: 128, n: 1, what: 'the dark still under it when all the rest is noon, behind its leaves: soft at both sides, coming in from nothing at its top and gone at its foot' },
   deep: { w: 96, h: 96, n: 1, what: 'and its water: the darkest on the screen, darker the deeper; soft at both sides, where the bank\'s ragged edge is' },
   earth: { w: 96, h: 200, n: 1, what: 'noon on the ground: a warm edge of light along its top, then brown, less the deeper; soft at both sides, where a bank is ragged' },
-  moss: { w: 160, h: 34, n: 1, what: 'a root he may stand on in the dark: moss along its top that gives a little light, a pale rim, soft at both ends' },
   tie: { w: 112, h: 46, n: 1, what: 'the big leaf\'s own stalk, wound three times round the vine and knotted: what pulls the leaf open' },
   vine: { w: 30, h: 640, n: 1, what: 'the vine, pale worn bark, claw marks low on it, a curled foot; as long as it hangs, taken from its foot up' },
   beam: { w: 150, h: 256, n: 1, what: 'one beam of noon, slanting, soft at both sides and gone to nothing at its foot: it may fall on ground of any height' },
@@ -51,14 +52,18 @@ export function pic(name: RoofFrame, i = 0): HTMLCanvasElement | null {
   const g = c.getContext('2d');
   if (!g) return null;
   g.scale(d, d);
-  PAINT[name](g, f.w, f.h, i);
+  if (!drawFriend(g, name, i, f.w, f.h)) PAINT[name](g, f.w, f.h, i);
   baked.set(key, c);
   return c;
 }
+/** the friends in paint: asked for as a stage with them in it starts, never with the game; baked anew, once, as the picture comes in */
+let painted = false;
 /** bake what a stage needs as it starts, never in play */
 export function warmRoof(who: Iterable<Who>, pull = false, stays = false): void {
+  who = [...who];
+  if (!painted) wearFriends(() => { if (!painted) { painted = true; baked.clear(); warmRoof(who, pull, stays); } });
   if ([...who].some((n) => !(n in ROOF_FRAMES))) { warmBaskets(); pic('cheek'); }
-  for (const n of ['canopy', 'bigLeaf', 'bigHole', 'dark', 'shutRoof', 'vine', 'tie', 'moss', ...(pull ? ['earth'] : []), ...(stays ? ['stays', 'shade', 'deep'] : []), 'beam', 'bit', 'eyes', ...new Set([...who].filter((n) => n in ROOF_FRAMES)), ...(pull ? ['heronPull', 'turtlePull'] : [])] as RoofFrame[]) for (let i = 0; i < ROOF_FRAMES[n].n; i++) pic(n, i);
+  for (const n of ['canopy', 'bigLeaf', 'bigHole', 'dark', 'shutRoof', 'vine', 'tie', ...(pull ? ['earth'] : []), ...(stays ? ['stays', 'shade', 'deep'] : []), 'beam', 'bit', 'eyes', ...new Set([...who].filter((n) => n in ROOF_FRAMES)), ...(pull ? ['heronPull', 'turtlePull'] : [])] as RoofFrame[]) for (let i = 0; i < ROOF_FRAMES[n].n; i++) pic(n, i);
 }
 export function paintRoof(name: RoofFrame, i: number, g: CanvasRenderingContext2D): void { PAINT[name](g, ROOF_FRAMES[name].w, ROOF_FRAMES[name].h, i); }
 
@@ -152,14 +157,6 @@ const PAINT: Record<RoofFrame, (g: G, w: number, h: number, i: number) => void> 
   },
   deep(g, w, h) { for (let x = 0; x < w; x += 1) { const a = Math.min(1, (x + 0.5) / 32, (w - x - 0.5) / 32), s = g.createLinearGradient(0, 0, 0, h); s.addColorStop(0, `rgba(8, 16, 18, ${(0.62 * a).toFixed(3)})`); s.addColorStop(1, `rgba(6, 12, 14, ${(0.8 * a).toFixed(3)})`); g.fillStyle = s; g.fillRect(x, 0, 1, h); } },
   earth(g, w, h) { for (let x = 0; x < w; x += 1) { const a = Math.min(1, (x + 0.5) / 32, (w - x - 0.5) / 32), s = g.createLinearGradient(0, 0, 0, h), c = (q: string, v: number) => `rgba(${q}, ${(v * a).toFixed(3)})`; s.addColorStop(0, c('255, 220, 140', 0.3)); s.addColorStop(0.05, c('236, 170, 96', 0.36)); s.addColorStop(0.12, c('178, 104, 56', 0.4)); s.addColorStop(0.5, c('140, 80, 44', 0.36)); s.addColorStop(1, c('112, 64, 38', 0.28)); g.fillStyle = s; g.fillRect(x, 0, 1, h); } },
-  moss(g, w, h) {
-    const y = 16, s = g.createRadialGradient(0, 0, 0, 0, 0, 1); s.addColorStop(0, 'rgba(176, 236, 140, 0.34)'); s.addColorStop(0.55, 'rgba(140, 214, 130, 0.13)'); s.addColorStop(1, 'rgba(140, 214, 130, 0)');
-    g.save(); g.translate(w / 2, y); g.scale(w / 2, h / 2); g.fillStyle = s; g.fillRect(-1, -1, 2, 2); g.restore();
-    let r = 5; const rnd = () => (r = (r * 16807) % 2147483647) / 2147483647;
-    for (let x = 9; x < w - 8; x += 5) { const e = Math.min(1, (x - 4) / 20, (w - 4 - x) / 20), up = 2 + rnd() * 5; g.strokeStyle = `rgba(206, 246, 150, ${(0.85 * e).toFixed(3)})`; g.lineWidth = 2; g.lineCap = 'round'; g.beginPath(); g.moveTo(x, y + 1); g.lineTo(x + (rnd() - 0.5) * 5, y - up); g.stroke(); }
-    const line = g.createLinearGradient(0, 0, w, 0); line.addColorStop(0, 'rgba(214, 250, 160, 0)'); line.addColorStop(0.12, 'rgba(214, 250, 160, 0.9)'); line.addColorStop(0.88, 'rgba(214, 250, 160, 0.9)'); line.addColorStop(1, 'rgba(214, 250, 160, 0)');
-    g.strokeStyle = line; g.lineWidth = 2.6; g.beginPath(); g.moveTo(3, y + 1.5); g.lineTo(w - 3, y + 1.5); g.stroke();
-  },
   tie(g, w, h) {
     // (the stalk comes from the left; the vine goes down through it at TIE_AT)
     const y = h / 2, at = TIE_AT, line = (col: string, lw: number, path: () => void) => { g.strokeStyle = col; g.lineWidth = lw; g.lineCap = g.lineJoin = 'round'; g.beginPath(); path(); g.stroke(); };
@@ -274,10 +271,14 @@ export function stampLean(ctx: G, name: RoofFrame, i: number, x: number, y: numb
   if (!c) return;
   ctx.save(); ctx.translate(x + ax * dir, y - cy); ctx.scale(dir, 1); ctx.rotate(a); ctx.drawImage(c, -f.w / 2 - ax, -f.h + cy, f.w, f.h); ctx.restore();
 }
+/** the shut roof is solid down to this far over its line (px): 126 over its picture's foot, which hangs 34 under the line (`canopy`), and two to spare */
+export const ROOF_SOLID = 94;
 /** the shut roof from `a` to `b`, its ragged underside at `y`, on up to `up` (the picture's top): one tile across, and plain dark over it */
 export function drawCanopy(ctx: G, a: number, b: number, y: number, up: number): void {
   const c = pic('canopy'), f = ROOF_FRAMES.canopy;
   if (!c || b <= a) return;
+  const q0 = ctx.imageSmoothingQuality;
+  ctx.imageSmoothingQuality = filterFor(c.width, f.w);
   const d = c.width / f.w, top = y + 34 - f.h, from = Math.max(top, up), sy = (from - top) * d;
   if (from < y + 34) for (let k = Math.floor(a / f.w); k * f.w < b; k++) {
     const x0 = Math.max(a, k * f.w), x1 = Math.min(b, (k + 1) * f.w);
@@ -285,6 +286,7 @@ export function drawCanopy(ctx: G, a: number, b: number, y: number, up: number):
   }
   const dark = up < top ? pic('dark') : null;
   if (dark) ctx.drawImage(dark, a, up, b - a, top - up + 1);
+  ctx.imageSmoothingQuality = q0;
 }
 /** the vine's end pulled tight, from his hold's foot to the mouth that has it */
 export function drawTail(ctx: G, x: number, y: number, tx: number, ty: number): void {
@@ -297,10 +299,11 @@ export function drawTail(ctx: G, x: number, y: number, tx: number, ty: number): 
 const HINGE = 74;
 /** the roof over one light: the gap and its leaf. `x` the light's middle, `y` the roof, `vx` the vine's line, `k` how far open (over 1 as a tug jerks it), `gone`: how much of the whole roof is */
 export function drawRoof(ctx: G, x: number, y: number, vx: number, k: number, t: number, gone = 0): void {
-  const hole = pic('bigHole'), shut = pic('shutRoof'), big = pic('bigLeaf'), fh = ROOF_FRAMES.bigHole, fs = ROOF_FRAMES.shutRoof, fb = ROOF_FRAMES.bigLeaf, g = ctx.globalAlpha;
+  const hole = pic('bigHole'), shut = pic('shutRoof'), big = pic('bigLeaf'), fh = ROOF_FRAMES.bigHole, fs = ROOF_FRAMES.shutRoof, fb = ROOF_FRAMES.bigLeaf, g = ctx.globalAlpha, q0 = ctx.imageSmoothingQuality;
+  ctx.imageSmoothingQuality = filterFor(3, 2); // (these big ones are baked at 1.5)
   if (hole && k > 0.02 && gone < 1) { ctx.globalAlpha = g * Math.min(1, k * 2.4) * (1 - gone); ctx.drawImage(hole, x - fh.w / 2, y - HOLE_Y, fh.w, fh.h); ctx.globalAlpha = g; }
   if (shut && k < 0.4) { ctx.globalAlpha = g * (1 - k / 0.4); ctx.drawImage(shut, x - fs.w / 2, y - fs.h / 2, fs.w, fs.h); ctx.globalAlpha = g; }
-  if (!big) return;
+  if (!big) { ctx.imageSmoothingQuality = q0; return; }
   // (hinged on the side behind him, over the vine's far side; it folds as it goes down, so open it hangs short and never before the way on)
   const dir = x >= vx ? 1 : -1, fold = 1 - 0.52 * Math.min(1, k);
   ctx.save();
@@ -309,15 +312,28 @@ export function drawRoof(ctx: G, x: number, y: number, vx: number, k: number, t:
   ctx.rotate(k * 1.42 + Math.sin(t * 1.1 + x) * 0.02 * (0.3 + k));
   ctx.drawImage(big, 0, -fb.h / 2, fb.w * fold, fb.h);
   ctx.restore();
+  ctx.imageSmoothingQuality = q0;
 }
 /** the whole roof open: beams of noon down through all of it, about `x`, from `y` to the water; `k` how far it has come */
 export function drawNoon(ctx: G, x: number, y: number, foot: number, k: number, x0: number, x1: number): void {
   const beam = pic('beam'), g = ctx.globalAlpha;
   if (!beam || k <= 0) return;
   ctx.globalAlpha = g * k * 0.85;
-  for (const [dx, w] of [[-520, 260], [-230, 210], [70, 280], [380, 230], [680, 240]] as const) if (x + dx + w * 0.6 > x0 && x + dx - w * 0.4 < x1) ctx.drawImage(beam, x + dx - w * 0.4, y, w, foot + BEAM_IN - y);
+  // (in slices, each only as wide as the beam is there: it leans, and nearly half of its picture is nothing)
+  for (const [dx, w] of NOON_BEAMS) {
+    const l = x + dx - w * 0.4, h = foot + BEAM_IN - y;
+    for (let i = 0; i < BEAM_CUTS; i++) {
+      const a = Math.max(x0, l + w * beamLeft(i / BEAM_CUTS)), b = Math.min(x1, l + w * beamRight((i + 1) / BEAM_CUTS));
+      if (b > a) ctx.drawImage(beam, ((a - l) / w) * beam.width, (i / BEAM_CUTS) * beam.height, ((b - a) / w) * beam.width, beam.height / BEAM_CUTS, a, y + (h * i) / BEAM_CUTS, b - a, h / BEAM_CUTS);
+    }
+  }
   ctx.globalAlpha = g;
 }
+/** where they fall: from the light's middle, and how wide (px) */
+const NOON_BEAMS = [[-520, 260], [-230, 210], [70, 280], [380, 230], [680, 240]] as const;
+const BEAM_CUTS = 3;
+/** the beam's two sides `u` of the way down its picture, a share of its width (PAINT.beam) */
+export const beamLeft = (u: number) => 0.14 + 0.04 * u, beamRight = (u: number) => 0.54 + 0.44 * u;
 /** a beam goes this far past the water's top, fading (px) */
 const BEAM_IN = 70;
 /** noon's warmth over the whole picture, `k` how far it has come: one plain fill that only ever adds light */
@@ -357,29 +373,29 @@ export function drawStays(ctx: G, x: number, y: number, up: number): void {
   for (let top = y + 64 - f.h; ; top -= 380) { tops.push(top); if (top <= up) break; }
   for (const top of tops.reverse()) ctx.drawImage(c, x - f.w / 2, top, f.w, f.h);
 }
-/** the moss on a root in the dark, from `x0` to `x1`, its top at `y`, `k` how much of its light is wanted */
-export function drawMoss(ctx: G, x0: number, x1: number, y: number, k: number): void {
-  const c = pic('moss'), f = ROOF_FRAMES.moss, g = ctx.globalAlpha;
-  if (!c || k <= 0.01) return;
-  ctx.globalAlpha = g * k; ctx.drawImage(c, x0 - 4, y - 16, x1 - x0 + 8, f.h); ctx.globalAlpha = g;
-}
 /** noon on the ground, from `x0` to `x1`, its top at `y`, down to `foot`; soft at an end that is a bank's, not where more ground goes on */
 export function drawEarth(ctx: G, x0: number, x1: number, y: number, foot: number, k: number, left = true, right = true): void {
   const c = pic('earth'), g = ctx.globalAlpha;
   if (!c || k <= 0 || x1 - x0 < 40) return;
   const d = c.width / 96, e = Math.min(28, (x1 - x0) / 3), h = Math.max(200, foot - y);
+  const fine = ctx.imageSmoothingQuality;
   ctx.globalAlpha = g * k;
+  ctx.imageSmoothingQuality = 'low'; // (soft light and soft dark, enlarged: plain)
   for (const [sx, x, w] of [[left ? 0 : 32, x0, e], [32, x0 + e, x1 - x0 - 2 * e], [right ? 64 : 32, x1 - e, e]] as const) ctx.drawImage(c, sx * d, 0, 32 * d, c.height, x, y, w, h);
   ctx.globalAlpha = g;
+  ctx.imageSmoothingQuality = fine;
 }
 /** the water under it, from bank to bank, `k` how much of noon is all round it */
 export function drawDeep(ctx: G, x0: number, x1: number, y: number, foot: number, k: number): void {
   const c = pic('deep'), g = ctx.globalAlpha;
   if (!c || k <= 0) return;
   const d = c.width / 96, h = foot - y;
+  const fine = ctx.imageSmoothingQuality;
   ctx.globalAlpha = g * k;
+  ctx.imageSmoothingQuality = 'low'; // (soft light and soft dark, enlarged: plain)
   for (const [sx, x, w] of [[0, x0 - 84, 70], [32, x0 - 14, x1 - x0 + 28], [64, x1 + 14, 70]] as const) ctx.drawImage(c, sx * d, 0, 32 * d, c.height, x, y, w, h);
   ctx.globalAlpha = g;
+  ctx.imageSmoothingQuality = fine;
 }
 export function drawShade(ctx: G, x: number, y: number, r: number, foot: number, k: number): void {
   const c = pic('shade'), g = ctx.globalAlpha;

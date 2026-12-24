@@ -16,6 +16,7 @@
  * A level lays rows (direct/lay.ts Beat.neighbours, Beat.herds). The rules and the times here; the piece in pieces/neighboursPiece.ts, its pictures in
  * neighboursArt.ts. No stage id, world number or x of its own.
  */
+import { HERON_TOP } from './heronTop.ts';
 import type { OpenWaterRow } from './openWater.ts';
 import { DOUBLE_RISE, FORGIVE } from './physics.ts';
 import { HAND_REACH, ROOT_SPEED, ROPE_RISE } from './rope.ts';
@@ -30,6 +31,20 @@ export const WHO: Record<Who, { w: number; up: number; high?: number; head?: num
   heron: { w: 78, up: 24, high: 226 },
   caiman: { w: 124, up: 30, head: 72 },
 };
+/**
+ * THE HERON'S FLOOR is what is painted. Its head is drawn `big` times the sheet's size (it carries him), and from the middle of it the floor goes `bill` px toward the
+ * bill's tip and `nape` px toward the back of its neck: the engine holds him with his middle 12 px past a floor's end (15 on Easy), so his middle never leaves the
+ * paint; and as high under him as the paint is there (heronTop). `mid`: the middle of the head lies this far toward the nape from its row's x (the ledge it lifts him to
+ * is one hop off). `w` above is the room it takes. (It was one flat line as wide as that, at the crown's height: he stood 10 px over the bill, and on air behind the crown.)
+ */
+export const HERON_FLOOR = { big: 1.3, mid: 8, bill: 37, nape: 20 } as const;
+/** how far under the crown the paint of its head begins, `dx` px from its row's x toward the nape (toward the bill: under 0); `wide`: its yawn's picture */
+export function heronTop(dx: number, wide = false): number {
+  const t = HERON_TOP[wide ? 'wide' : 'calm'], k = HERON_FLOOR.big, u = Math.max(0, Math.min(t.y.length - 1, ((dx - HERON_FLOOR.mid) / k - t.x0) / HERON_TOP.step)), i = Math.min(t.y.length - 2, Math.floor(u));
+  return (t.y[i] + (t.y[i + 1] - t.y[i]) * (u - i)) * k;
+}
+/** the ends of the floor on a heron's head, over its x */
+export const heronEnds = (f: 1 | -1): readonly [number, number] => (f < 0 ? [HERON_FLOOR.mid - HERON_FLOOR.bill, HERON_FLOOR.mid + HERON_FLOOR.nape] : [-HERON_FLOOR.mid - HERON_FLOOR.nape, HERON_FLOOR.bill - HERON_FLOOR.mid]);
 /** a back is this deep to a swimmer (px): he climbs out onto it, or swims under */
 export const BACK_DEEP = 40;
 
@@ -61,10 +76,12 @@ export const NEAR = 640, GONE = 1200;
  */
 export const HERD = { gap: 84, easyGap: 66, hold: 4, stroll: 70, leap: 12, brisk: 240, last: 1.3, acc: 420, ahead: 2, left: 0.8, from: 480, pass: 240, arch: 130, gapLeast: 50, gapMost: 104, foot: 0.8 } as const;
 /**
- * he comes this near the bank (px) and they are heard: the water trembles, a beat every `beat` s (the first `thuds` of them shake the view), birds go up,
- * and far behind the line he rides there are more of them, `far` small pale backs, that stroll as it strolls (`deep`: how much of his way they go by)
+ * he comes this near the bank (px) and they are heard: the water trembles, a beat every `beat` s (the first `thuds` of them shake the view), birds go up.
+ * Then he is in the middle of them, never on a ferry: far behind the line he rides one small pale back every `far` px of water, however long it is; between
+ * those and him bigger ones, one every `by` px, that rise and dip with spray, before him and behind him, some passing him as the line runs; and a flight of
+ * birds going along, every `flight` s. `deep`, `side`: how much of his way they go by. Pictures, all of them, and none looks like a step
  */
-export const COMING = { near: 360, gone: 760, beat: 0.8, thuds: 4, birds: 8, fly: 2.6, far: 7, deep: 0.4, roam: 0.7 } as const;
+export const COMING = { near: 360, gone: 760, beat: 0.8, thuds: 4, birds: 8, fly: 2.6, far: 230, deep: 0.4, roam: 0.7, by: 300, side: 0.72, flight: 7 } as const;
 /** one that comes up late is up this long before the one under him goes (s): seen, and jumped for */
 const LATE_SEEN = 1;
 /** a tired one: how long she may still have (s), and how far two jumps take him over her, water, back and water (px;
@@ -82,7 +99,7 @@ export const NO_JUMP = Math.ceil(DOUBLE_RISE + Math.max(FORGIVE.normal.mantle, F
 export const WAIT_MOST = 5;
 
 /** standing still this long he yawns (s), then the first of them, then each next to its right, then, late, the calf; how long one is; how far off (px) */
-export const YAWN = { still: 1.5, first: 0.9, next: 0.45, late: 0.9, lasts: 1.7, far: 560, again: 7 } as const;
+export const YAWN = { still: 1.5, first: 0.7, next: 0.45, late: 0.9, lasts: 1.7, far: 560, again: 7 } as const;
 /** the moments a line may wait on (direct/lay.ts Say.on): the row has yawned; she begins the great breath, and it has lifted him; he comes near the herd's bank and the water trembles; the herd sets off; he is over it; and they have all yawned at him */
 export const YAWNED = 'neighbours:yawned', BREATHES = 'neighbours:breathes', LIFTED = 'neighbours:lifted', HERD_NEAR = 'herd:near', HERD_RUNS = 'herd:runs', HERD_OVER = 'herd:over', HERD_YAWNED = 'herd:yawned';
 
@@ -289,13 +306,13 @@ export function neighbourFaults(rows: readonly NeighbourRow[], herds: readonly H
   const ends = rows.map((r) => {
     const k = WHO[r.who];
     if (!k) return null;
-    const f = faceOf(r), a = r.x - k.w / 2, b = r.x + k.w / 2;
+    const f = faceOf(r), h = r.who === 'heron' ? heronEnds(f) : null, a = r.x + (h ? h[0] : -k.w / 2), b = r.x + (h ? h[1] : k.w / 2);
     return { r, a: a - (k.head && f < 0 ? k.head : 0), b: b + (k.head && f > 0 ? k.head : 0), gapeL: !!r.yawns && f < 0, gapeR: !!r.yawns && f > 0, back: [a, b] as const };
   });
   rows.forEach((r, i) => {
     const k = WHO[r.who], e = ends[i], name = `the ${r.who} at x ${r.x}`;
     if (!k || !e) { bad.push(`${name}: nobody is called that (${Object.keys(WHO).join(', ')})`); return; }
-    const far = r.to === undefined ? 0 : r.to - r.x, x0 = e.a + Math.min(0, far), x1 = e.b + Math.max(0, far), w = lies(name, x0, x1);
+    const far = r.to === undefined ? 0 : r.to - r.x, x0 = Math.min(e.a, r.x - k.w / 2) + Math.min(0, far), x1 = Math.max(e.b, r.x + k.w / 2) + Math.max(0, far), w = lies(name, x0, x1);
     if (!w) return;
     const up = upOf(r);
     if (!(up >= 14 && up <= 48)) bad.push(`${name}: its back stands ${up} px over the water: 14 to 48`);
@@ -352,7 +369,7 @@ export function neighbourFaults(rows: readonly NeighbourRow[], herds: readonly H
     if (h.calf !== undefined && !(h.calf >= 2.4 && h.calf <= (h.hold ?? HERD.hold))) bad.push(`${name}: its calf holds him ${s1(h.calf)}: 2.4 or more, and no longer than the rest (${s1(h.hold ?? HERD.hold)})`);
     if (h.calf !== undefined && !herdWho(h).includes('calf')) bad.push(`${name}: it says how long its calf holds him, and has no calf`);
     h.lines.forEach((l, k) => {
-      if (l.backs.length < 1 || l.backs.length > 6) bad.push(`${name}: line ${k + 1} has ${l.backs.length} backs: 1 to 6`);
+      if (l.backs.length < 1 || l.backs.length > 10) bad.push(`${name}: line ${k + 1} has ${l.backs.length} backs: 1 to 10`);
       if (!(l.by >= 0 && l.by <= 900)) bad.push(`${name}: line ${k + 1} strolls ${l.by} px: 0 to 900`);
       if (k > 0 && l.by < 240) bad.push(`${name}: line ${k + 1} strolls ${l.by} px after its arch: 240 or more, so he may drop on whoever goes by`);
       const own = l.backs.map(backOf), who = plan.lines[k].who, at = plan.lines[k].at;
@@ -441,7 +458,8 @@ export function neighbourView<S extends { neighbours?: Neighbours; platforms: Pl
   };
   for (const l of n.rows) {
     const r = l.row, k = WHO[r.who], far = r.to === undefined ? 0 : r.to - r.x, f = faceOf(r), head = k.head && !r.yawns ? k.head : 0, y = l.y - upOf(r);
-    add(r.x - k.w / 2 + Math.min(0, far) - (f < 0 ? head : 0), r.x + k.w / 2 + Math.max(0, far) + (f > 0 ? head : 0), y);
+    if (r.who === 'heron') add(r.x + heronEnds(f)[0], r.x + heronEnds(f)[1], y);
+    else add(r.x - k.w / 2 + Math.min(0, far) - (f < 0 ? head : 0), r.x + k.w / 2 + Math.max(0, far) + (f > 0 ? head : 0), y);
     const high = r.who === 'heron' ? highOf(r) : r.breath !== undefined ? r.breath - BREATH.spare : 0, at = r.x + Math.max(0, far);
     if (high) lift(at, k.w, y, l.y - high);
   }
@@ -486,7 +504,7 @@ export function layNeighbours(beats: readonly Rows[], o: { water: readonly OpenW
     rows: rows.map((r) => {
       const k = WHO[r.who], y = topAt(r.x), f = faceOf(r), top = y - upOf(r);
       const nose = r.breath !== undefined ? BREATH.nose : 0;
-      return { row: r, y, back: back(r.x - k.w / 2 - (f < 0 ? nose : 0), k.w + nose, top), ...(k.head ? { head: back(f > 0 ? r.x + k.w / 2 : r.x - k.w / 2 - k.head, k.head, top) } : {}) };
+      return { row: r, y, back: r.who === 'heron' ? back(r.x + heronEnds(f)[0], HERON_FLOOR.bill + HERON_FLOOR.nape, top) : back(r.x - k.w / 2 - (f < 0 ? nose : 0), k.w + nose, top), ...(k.head ? { head: back(f > 0 ? r.x + k.w / 2 : r.x - k.w / 2 - k.head, k.head, top) } : {}) };
     }),
     herds: herds.map((h) => {
       const plan = herdPlan(h, o.easy), y = topAt(h.x + 1);

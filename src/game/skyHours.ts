@@ -9,7 +9,7 @@
  *   earth   laid over the banks' paint: their dark stays dark, their colour goes the hour's way
  *   edge    the light along the top he walks on, the clearest line in the picture
  *   clear   clear water top to foot, at 0, 0.1, 0.45 and 1; always the friendliest thing in the picture
- *   gray    gray water top to foot, at 0, 0.45 and 1; flat, never any light in it, and GRAY at every hour, only a breath of the hour in it; darker than the clear by GAP at every hour (skyHours.test.ts)
+ *   gray    gray water top to foot, at 0, 0.45 and 1; flat, never any light in it, and GRAY at every hour, only a breath of the hour in it; darker than the clear by GAP at every hour, and never so dark that it reads as the earth beside it (skyHours.test.ts)
  */
 export type Rgba = readonly [number, number, number, number];
 export interface SkyHour {
@@ -18,6 +18,8 @@ export interface SkyHour {
   pale?: number;
   edge: Rgba;
   wood: Rgba;
+  /** in a dark hour: how much of the edge's light a marked root (clawRoot.ts) keeps over all of it, 0..1: the way on is the lightest wood in the picture */
+  mark?: number;
   /** the world's own fireflies drift in this hour (scenery.ts): at dusk and under the shut roof. By day there are none, and at night the only ones are those a level lays */
   flies?: true;
   /** behind Pokey, soft (scenery.ts lanePool): light at every hour, so he is the dark shape on it and never stands in a smudge */
@@ -32,6 +34,8 @@ export interface SkyHour {
   gray: readonly [string, string, string];
   /** the sand, top to foot, at 0, 0.35, 0.62 (0.75 on the bed) and 1 */
   sand: readonly [string, string, string, string];
+  /** what the trees of an earlier hour are dyed with as this one comes over them (hourRow.ts): their paint times this, against its low light */
+  dye?: string;
 }
 export const SKY_HOURS: Readonly<Record<string, SkyHour>> = {
   w6noon: {
@@ -47,6 +51,7 @@ export const SKY_HOURS: Readonly<Record<string, SkyHour>> = {
     sand: ['#fffaea', '#f6ead0', '#ddcda8', '#b9a884'],
   },
   w6honey: {
+    dye: '#e0aa60',
     sun: '#ffeaa6',
     earth: [148, 104, 50, 0.32], edge: [255, 208, 116, 0.52], wood: [204, 156, 92, 0.38], pool: { col: '#fff0c4', a: 0.32 },
     clear: ['#ffe6a4', '#d6dc9c', '#7fae7e', '#3a7a62'], top: [[255, 232, 168, 0.5], [255, 246, 212, 0.78]], gray: ['#878885', '#6f706d', '#4b4d4a'],
@@ -56,21 +61,22 @@ export const SKY_HOURS: Readonly<Record<string, SkyHour>> = {
   w6copper: {
     sun: '#ffd08c',
     earth: [142, 78, 46, 0.34], edge: [255, 160, 96, 0.52], wood: [190, 118, 82, 0.4], pool: { col: '#ffe0b8', a: 0.3 },
-    clear: ['#eab68c', '#c08d72', '#3f6f74', '#143c48'], top: [[255, 206, 160, 0.5], [255, 232, 204, 0.75]], gray: ['#4a494b', '#3b3b3c', '#272729'],
+    clear: ['#eab68c', '#c08d72', '#3f6f74', '#143c48'], top: [[255, 206, 160, 0.5], [255, 232, 204, 0.75]], gray: ['#5c5b5d', '#4c4c4e', '#38383a'],
     sand: ['#e0955c', '#d4864a', '#bc723b', '#97582d'],
   },
   w6plum: {
     sun: '#ffd3a4',
     flag: 0.8,
     flies: true, earth: [92, 62, 102, 0.4], edge: [236, 170, 216, 0.38], wood: [134, 102, 150, 0.4], pool: { col: '#ffd6ec', a: 0.24 },
-    clear: ['#ecb8e6', '#a8a6e4', '#5a78c2', '#2e4a8c'], top: [[226, 186, 244, 0.5], [246, 226, 255, 0.78]], gray: ['#4e5058', '#3c3e46', '#25282f'],
+    clear: ['#ecb8e6', '#a8a6e4', '#5a78c2', '#2e4a8c'], top: [[226, 186, 244, 0.5], [246, 226, 255, 0.78]], gray: ['#5e6068', '#4d4f57', '#383a42'],
     sand: ['#e6c2d8', '#cfa0c0', '#a87aa0', '#7c567c'],
   },
   w6night: {
+    mark: 0.16,
     sun: '#dce9ff',
     earth: [40, 58, 92, 0.46], edge: [138, 178, 226, 0.4], wood: [76, 100, 138, 0.46], pool: { col: '#9cc0f0', a: 0.22 },
     flag: 0.62,
-    clear: ['#8ed4e2', '#46acc2', '#227892', '#124560'], top: [[128, 206, 226, 0.5], [204, 240, 250, 0.78]], gray: ['#373f45', '#2b3237', '#191f24'],
+    clear: ['#8ed4e2', '#46acc2', '#227892', '#124560'], top: [[128, 206, 226, 0.5], [204, 240, 250, 0.78]], gray: ['#5c656d', '#4d565e', '#394249'],
     sand: ['#a6bcd8', '#8aa2c4', '#677fa2', '#475a7a'],
   },
   w6predawn: {
@@ -78,7 +84,7 @@ export const SKY_HOURS: Readonly<Record<string, SkyHour>> = {
     flag: 0.85,
     earth: [78, 92, 120, 0.4], edge: [200, 214, 236, 0.44], wood: [124, 138, 166, 0.4], pool: { col: '#e2ecf8', a: 0.28 },
     clear: ['#dfe8f0', '#a6c8dc', '#5a90ac', '#2a5a78'], top: [[190, 226, 236, 0.5], [234, 248, 252, 0.8]], gray: ['#5a6168', '#4b5258', '#33393e'],
-    sand: ['#dcdfe0', '#c0c6cc', '#98a2ae', '#707a88'],
+    sand: ['#a9a298', '#8e887f', '#6f6c69', '#525254'],
   },
   w6ink: {
     sun: '#fffcf2',
@@ -89,27 +95,60 @@ export const SKY_HOURS: Readonly<Record<string, SkyHour>> = {
   w6gold: {
     sun: '#ffedb8',
     earth: [156, 94, 58, 0.24], edge: [255, 216, 140, 0.55], wood: [222, 162, 110, 0.32], pool: { col: '#fff0cc', a: 0.32 },
-    clear: ['#ffeabc', '#bce8c8', '#5fbaaa', '#2c8884'], top: [[255, 236, 186, 0.5], [255, 250, 226, 0.8]], gray: ['#83858a', '#6e6f75', '#4d4e54'],
+    clear: ['#ffe2a0', '#f3b596', '#94688e', '#2f3560'], top: [[255, 226, 158, 0.5], [255, 248, 220, 0.82]], gray: ['#83858a', '#6e6f75', '#4d4e54'],
     sand: ['#ffeab8', '#f4d08e', '#d6aa6a', '#a9824e'],
   },
   w6roof: {
+    mark: 0.24,
     sun: '#fff8d2',
     flag: 0.62,
     flies: true, earth: [36, 74, 54, 0.44], edge: [134, 214, 160, 0.36], wood: [74, 110, 86, 0.44], pool: { col: '#a8ecc4', a: 0.22 },
-    clear: ['#a8f4d0', '#58c8a0', '#2c9074', '#14584a'], top: [[150, 240, 200, 0.5], [216, 255, 236, 0.78]], gray: ['#384142', '#2b3435', '#192022'],
+    clear: ['#a8f4d0', '#58c8a0', '#2c9074', '#14584a'], top: [[150, 240, 200, 0.5], [216, 255, 236, 0.78]], gray: ['#5a6365', '#4b5456', '#374042'],
     sand: ['#b6d0ac', '#94b48e', '#6c8c6c', '#4a664c'],
   },
 };
 
 let now: { stem: string; hour: SkyHour } | null = null;
+let byPlace: ((x: number, coarse?: boolean) => SkyHour) | null = null, shown: SkyHour | null = null;
 /** as a stage starts: the set of strips it plays in, or null */
-export function setSkyHour(stem: string | null): void { now = stem !== null && SKY_HOURS[stem] ? { stem, hour: SKY_HOURS[stem] } : null; }
+export function setSkyHour(stem: string | null): void { byPlace = shown = null; now = stem !== null && SKY_HOURS[stem] ? { stem, hour: SKY_HOURS[stem] } : null; }
 export const skyHour = (): SkyHour | null => now?.hour ?? null;
 /** its name, for what keeps a baked picture ('' : none) */
 export const skyHourKey = (): string => now?.stem ?? '';
 /** a #rrggbb with an opacity of its own */
 export const thin = (hex: string, a: number): string => `rgba(${[1, 3, 5].map((k) => parseInt(hex.slice(k, k + 2), 16)).join(', ')}, ${a})`;
 export const css = (c: Rgba, k = 1): string => `rgba(${c[0]}, ${c[1]}, ${c[2]}, ${+(c[3] * k).toFixed(3)})`;
+
+const hex3 = (h: string): number[] => [1, 3, 5].map((k) => parseInt(h.slice(k, k + 2), 16));
+const mixHex = (a: string, b: string, k: number): string => { const p = hex3(a), q = hex3(b); return `#${p.map((v, i) => Math.round(v + (q[i] - v) * k).toString(16).padStart(2, '0')).join('')}`; };
+const mixRgba = (a: Rgba, b: Rgba, k: number): Rgba => a.map((v, i) => +(v + (b[i] - v) * k).toFixed(3)) as unknown as Rgba;
+const mixed = new Map<string, SkyHour>();
+/** the hour between two, `k` of the way (in steps no eye finds), for what stands where one passes into the other (hourRow.ts): the earth, its lit edge and the soft light behind
+ *  him. All else is the nearer one's */
+export function mixHours(a: string, b: string, k: number, coarse = false): SkyHour {
+  const n = coarse ? Math.round(k * 6) * 8 : Math.round(k * 48), A = SKY_HOURS[a], B = SKY_HOURS[b];
+  if (n <= 0) return A;
+  if (n >= 48) return B;
+  const key = `${a}|${b}|${n}`, u = n / 48;
+  let h = mixed.get(key);
+  if (!h) {
+    const pale = (q: SkyHour) => q.pale ?? q.earth[3] * VEIL;
+    h = { ...(u < 0.5 ? A : B), earth: mixRgba(A.earth, B.earth, u), pale: pale(A) + (pale(B) - pale(A)) * u, edge: mixRgba(A.edge, B.edge, u), wood: mixRgba(A.wood, B.wood, u), pool: { col: mixHex(A.pool.col, B.pool.col, u), a: +(A.pool.a + (B.pool.a - A.pool.a) * u).toFixed(3) } };
+    mixed.set(key, h);
+  }
+  return h;
+}
+/** as a stage starts: the hour by place, on a level whose hour turns (hourRow.ts); null: one hour, as ever */
+export function setHourByPlace(at: ((x: number, coarse?: boolean) => SkyHour) | null): void { byPlace = at; }
+export const hourAtPlace = (x: number): SkyHour | null => byPlace?.(x) ?? skyHour();
+/** ... for a picture stamped at many places: of a few hours only, each made once (`hourId`: a name for it in a list of pictures) */
+export const hourNear = (x: number): SkyHour | null => byPlace?.(x, true) ?? skyHour();
+const ids = new WeakMap<SkyHour, number>();
+let idCount = 0;
+export function hourId(h: SkyHour | null): number { if (!h) return 0; let n = ids.get(h); if (!n) ids.set(h, (n = ++idCount)); return n; }
+/** ... and the one shown now, for the soft light behind him */
+export function setHourShown(h: SkyHour | null): void { shown = h; }
+export const hourShown = (): SkyHour | null => shown ?? skyHour();
 
 let keep: HTMLCanvasElement | null = null;
 /**
