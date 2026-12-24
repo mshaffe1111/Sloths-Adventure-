@@ -56,7 +56,8 @@ export class PicturePiece implements StagePiece {
   /** the picture's place on its wall (world px) */
   static rect(w: Pick<Wall, 'row' | 'game'>): Rect {
     const c = WALL.long / Math.max(w.game.cols, w.game.rows), ww = c * w.game.cols, h = c * w.game.rows;
-    return { x: w.row.x - ww / 2, y: w.row.floor - WALL.up - h / 2, w: ww, h };
+    // (its foot where a whole one's is, on the ground: a lower one hung by its middle, 56 px up in the air. SCOUT-W6's eye, 12-24)
+    return { x: w.row.x - ww / 2, y: w.row.floor - WALL.up + WALL.long / 2 - h, w: ww, h };
   }
 
   step(dt: number, host: PieceHost) {
