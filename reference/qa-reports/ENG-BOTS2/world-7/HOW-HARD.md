@@ -37,3 +37,19 @@ The sure hand misses nowhere more than 10 in 100. 7-1's long run on Normal is th
 The hands' habits are guesses (hand.ts): say "about". They know each level's rule; how long somebody looks for it, no hand can say. In 7-6's digs my hand is never caught; a person will be. 7-3 is bots, not hands.
 MY MISTAKES ON THE WAY, mended before this was written: my hand leaned the wrong way in Easy's new wind on 7-8; a script on 7-3's chairs gave up on whoever looked 5 s; my first slow hand at the Golem never learnt anything.
 NOT READ: 7-1 and 7-5 for the slow hand, 7-9's great face, a person.
+
+## Read after that (2:10 PM ET)
+**7-1, the slow one.** How long he may stand on the face and think before he sets off, and still get through its gate (sure hand, everything else unchanged; tried at 1, 1.5, 2 ... 6 s):
+
+| gate | Normal | Easy |
+|---|---|---|
+| 2 | 4 s | 6 s and more |
+| 5 | 3 s | 4 s |
+| 6, both | 2 s | 3 s |
+| J, before its cure | under 1 s | 2 s |
+
+Longer, and it is shut when he comes. No heart; he treads again (played at J, not at the others). On this the slow one never stands still for good, but the first time 5 and 6 shut on him more often than not.
+
+**7-5, the slow one: 16 of 16 out, no fall, no heart, both settings,** with 2 to 5 s of thought before every leap; 303 s instead of 150. Nothing in 7-5 hurries him. (The pilot's leaps are clean; the misses are in the table above.)
+
+**7-10, ring three, at DIRECT-65's 15a04362282fe0ad9c4b748940bc458d6898e8fa: C is cured.** With 2.5 and 3.5 s between two knocks 12 of 12 get home on both settings. At a flat 5 s my hand does not: it stands in the giant's way and never steps aside. The hand's fault.
