@@ -5,7 +5,7 @@
 import { laughBeat } from '../../audio/stoneVoice.ts';
 import { sound } from '../audio.ts';
 import { drawHallSides, loadHallSides } from '../hallSides.ts';
-import { golemBack, golemBeam, golemChest, golemFloor, golemPacket, golemPlace, golemShoulder, golemThing, golemWave, loadGolem, type GolemLook } from '../golemStone.ts';
+import { golemBack, golemBeam, golemChest, golemFloor, golemPacket, golemPlace, golemShoulder, golemCrumb, golemShiver, golemThing, golemWave, loadGolem, type GolemLook } from '../golemStone.ts';
 import { HUD_BAND, PORTRAIT_VIEW_W } from '../cameraFollow.ts';
 import { controlStyle } from '../controlPrefs.ts';
 import { heartRow } from '../heartRow.ts';
@@ -585,7 +585,7 @@ export class GolemPiece extends CopyHandPiece {
   private drawMen(ctx: CanvasRenderingContext2D, host: PieceHost) {
     // (on the shoulder that has no face behind it: sideways and over the buttons he sits to the left, and that is the right one)
     const { k, lift } = this.sized(host), H = this.it.hand, F = this.room.floor, s = k > 1.05 ? -1 : 1, y = F - 158 * k - lift * 0.6 - 52 + ((H.x < this.middle ? -1 : 1) === s ? (H.y - H.up - F) * 0.2 : 0);
-    this.men.forEach((m, i) => { m.x = this.middle + s * (206 - i * 20); m.y = y + [3, -2, 0][i]; m.face = (m.turned ? s : -s) as 1 | -1; drawSentryMan(ctx, m, 1); });
+    this.men.forEach((m, i) => { m.x = this.middle + s * (186 - i * 20); m.y = y + [3, -2, 0][i]; m.face = (m.turned ? s : -s) as 1 | -1; drawSentryMan(ctx, m, 1); });
   }
   /** the rune on his chest, three rings of dead stone; a little warmer with every crack, and at the end it glows */
   private drawChest(ctx: CanvasRenderingContext2D, host: PieceHost) {
@@ -691,7 +691,7 @@ export class GolemPiece extends CopyHandPiece {
       if (H.lying[i] && !golemThing(ctx, 'heap', U.x + i * w + 6, L - 28, w - 12, 29)) { ctx.fillStyle = '#a0a8b4'; ctx.strokeStyle = '#3a3f49'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(U.x + i * w + 2, L); ctx.lineTo(U.x + i * w + 14, L - 28); ctx.lineTo(U.x + (i + 1) * w - 14, L - 28); ctx.lineTo(U.x + (i + 1) * w - 2, L); ctx.fill(); ctx.stroke(); }
     }
     // (what burst on a place lies in crumbs to its sides)
-    ctx.fillStyle = '#8d8674'; for (const i of H.places) if (!H.whole[i] && !H.falling.some((q) => q.i === i)) for (const [a, b] of [[8, 11], [17, 7], [w - 9, 10], [w - 19, 8]]) { ctx.beginPath(); ctx.roundRect(U.x + i * w + a - b / 2, L - b + 1, b, b, 2); ctx.fill(); }
+    ctx.fillStyle = '#8d8674'; for (const i of H.places) if (!H.whole[i] && !H.falling.some((q) => q.i === i)) for (const [a, b] of [[8, 11], [17, 7], [w - 9, 10], [w - 19, 8]]) if (!golemCrumb(ctx, i + a, U.x + i * w + a, L, b)) { ctx.beginPath(); ctx.roundRect(U.x + i * w + a - b / 2, L - b + 1, b, b, 2); ctx.fill(); }
     for (const i of H.places) if (H.broken[i]) sign(i);
     for (const q of H.falling) slab(U.x + q.i * w, F + (U.deep - 34) * (1 - q.t / HOLES.fall) ** 2);
     { const x = U.x + HOLES.n * w; if (golemThing(ctx, 'slab', x, F, R.x1 - x, 34)) { if (U.x > R.x0) golemThing(ctx, 'slab', R.x0, F, U.x - R.x0, 34); } else { ctx.fillStyle = '#777f8c'; if (U.x > R.x0) ctx.fillRect(R.x0, F, U.x - R.x0, 34); ctx.fillRect(x, F, R.x1 - x, 34); } }
@@ -707,8 +707,10 @@ export class GolemPiece extends CopyHandPiece {
         // (THE FLOOR TREMBLES, from the fist outward: stones jump on it, farther out each moment, before anything goes)
         const k = 1 - w.wait / RUNE.wave.swells, far = trembles * k;
         ctx.globalAlpha = 1;
+        if (!golemShiver(ctx, w.x, F, w.d as 1 | -1, far, trembles, this.pulse)) {
         for (let i = 0; i * 17 < far; i++) { const x = w.x + w.d * (i * 17 + 6), up = 13 * Math.abs(Math.sin(this.pulse * 17 + i * 1.9)) * (1 - 0.4 * (i * 17) / trembles); ctx.beginPath(); ctx.roundRect(x - 5, F - up - 9, 10, 8, 3); ctx.fill(); }
         ctx.strokeStyle = C.wave; ctx.lineWidth = 4; ctx.beginPath(); for (let d = 0; d <= far; d += 9) ctx.lineTo(w.x + w.d * d, F + 5 + 4 * Math.sin(d * 0.35 + this.pulse * 40)); ctx.stroke();
+        }
       }
       // (under the slab it goes by low, and the slab jumps)
       const S = this.fight.row.slab, under = this.fight.slab !== 'gone' && w.x > S.x0 && w.x < S.x1, k = w.wait > 0 ? 0.35 + 0.3 * (1 - w.wait / RUNE.wave.swells) : 1, up = (under ? 12 : tall) * k;
@@ -719,7 +721,7 @@ export class GolemPiece extends CopyHandPiece {
     if (this.sweep !== null) { const x = this.sweep, H = RUNE.sweep.h; ctx.globalAlpha = 1; if (!golemWave(ctx, 'sweep', x, F + 1, this.fight.row.side < 0 ? 1 : -1, (0.94 + 0.06 * Math.sin(this.pulse * 23)))) { ctx.globalAlpha = 0.85; ctx.beginPath(); ctx.moveTo(x - 60, F); ctx.quadraticCurveTo(x - 6, F - H * 2.2, x + 34, F - 8); ctx.lineTo(x + 40, F); ctx.fill(); } }
     // (one breath of standing still, over his head: when it is round, the giant speaks)
     const S = this.said, hero = host.player;
-    if (S && this.fight.part === 'three' && S.mode === 'ear' && S.knocks.length && S.still > 0.15) { ctx.lineWidth = 5; ctx.strokeStyle = '#ffd98a55'; ctx.beginPath(); ctx.arc(hero.x, hero.y - 116, 12, 0, 7); ctx.stroke(); ctx.strokeStyle = '#ffd98a'; ctx.beginPath(); ctx.arc(hero.x, hero.y - 116, 12, -1.57, -1.57 + (6.283 * Math.min(S.still, SAID.breath)) / SAID.breath); ctx.stroke(); }
+    if (S && this.fight.part === 'three' && S.mode === 'ear' && S.laid && S.still > 0.15) { ctx.lineWidth = 5; ctx.strokeStyle = '#ffd98a55'; ctx.beginPath(); ctx.arc(hero.x, hero.y - 116, 12, 0, 7); ctx.stroke(); ctx.strokeStyle = '#ffd98a'; ctx.beginPath(); ctx.arc(hero.x, hero.y - 116, 12, -1.57, -1.57 + (6.283 * Math.min(S.still, SAID.breath)) / SAID.breath); ctx.stroke(); }
     if (this.fight.part === 'end' && this.since >= RUNE.end.says && this.since < RUNE.end.says + RUNE.end.for) {
       const v = host.view, words = GOLEM_ITCH.split(' '), half = v.w > 700 ? words.length : 5;
       // (a little smaller on a short phone: its first word touched the badge of his lives)

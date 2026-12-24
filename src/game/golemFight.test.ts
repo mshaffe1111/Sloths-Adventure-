@@ -188,7 +188,7 @@ test('a sentence is over with its last knock: he may move a moment after, and ha
 test('on his road he is walked over, and before that the eyes have told him so; beside it they run on', () => {
   const S = new GolemSentence(false);
   S.set = 2;
-  knocks(S, 30); for (let x = 30; x < 410; x += 8) goes(S, x); knocks(S, 410); for (let x = 410; x > 220; x -= 8) goes(S, x);
+  knocks(S, 220, 258); knocks(S, 30); for (let x = 30; x < 410; x += 8) goes(S, x); knocks(S, 410); for (let x = 410; x > 220; x -= 8) goes(S, x);
   waits(S, 220, SAID.eyes.from + SAID.eyes.takes);
   assert.equal(S.eyes({ x: 220, up: 0 })?.on, true, 'he stands on it');
   assert.ok(waits(S, 220, 3).includes('walked'));
@@ -287,6 +287,16 @@ test('he stood wrong: from then a place is lit where nothing comes; there it is 
 });
 test('ring two: it counts where his fist is seen to land, not where Pokey stood', () => {
   for (const [off, ok] of [[40, true], [-40, true], [52, false]] as const) { const H = hole(); H.whole[3] = false; H.open = true; const e = H.step(DT, [{ k: 'punch', x: H.mid(4) + off - 28, at2: H.mid(4) + off, hit: false, down: true, did: 8, at: 10 }], AWAY).map((q) => q.what); assert.equal(e.includes('place'), ok, `fist ${off} off: ${e}`); }
+});
+test('he waits till all of it is laid: whoever thinks between two knocks, however long, loses nothing; he looks over to the place that is missing, and speaks a breath after the last', () => {
+  for (const easy of [false, true]) {
+    const S = new GolemSentence(easy); S.set = 1;
+    knocks(S, 410); assert.equal(S.laid, false);
+    assert.deepEqual(waits(S, 300, 30), [], 'half a minute, and not a word');
+    assert.deepEqual(S.eyes({ x: 300, up: 0 }), { x: 220, on: false });
+    knocks(S, 220, 258); assert.equal(S.laid, true);
+    assert.ok(waits(S, 130, SAID.breath + 0.1).includes('speaks'));
+  }
 });
 test('ring three, played: every hand that stands still gets there; who never does, or never knocks, loses nothing and stays', () => {
   for (const s of ['normal', 'easy'] as const) for (const name of Object.keys(HANDS3)) for (const seed of name === 'child' ? [1, 2, 12] : [1]) {
