@@ -32,7 +32,7 @@ class DigPicture implements PictureGame<DigEvent> {
 }
 
 const CROSS_SOUND: Readonly<Record<CrossEvent, () => void>> = {
-  hop: () => sound.playStep(), bump: () => {}, step: () => {}, splash: () => sound.playSplash(), sink: () => {}, polite: () => sound.playStoneHears(), turns: () => sound.playRockWarn(), chip: () => { sound.playPuzzle('reset'); }, drawn: () => sound.playRespawn(), seat: () => sound.playFlowerPickup(4), next: () => sound.playFruitPickup(),
+  hop: () => sound.playStep(), bump: () => { sound.playPuzzle('click'); }, step: () => {}, splash: () => sound.playSplash(), sink: () => {}, polite: () => sound.playStoneHears(), turns: () => sound.playRockWarn(), chip: () => { sound.playPuzzle('reset'); }, drawn: () => sound.playRespawn(), seat: () => sound.playFlowerPickup(4), next: () => sound.playFruitPickup(),
   'put-out': () => sound.playWhoosh(), leave: () => {}, done: () => sound.playShrineUnlocked(),
 };
 class CrossPicture implements PictureGame<CrossEvent> {

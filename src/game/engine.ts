@@ -992,12 +992,19 @@ export class GameEngine {
     inp.onVine = inp.onNet = true;
     inp.update(dt);
     run.step(dt, inp.pictureWay(thumb));
+    this.markPicture(run.phase !== 'out' && run.phase !== 'over');
     if (run.phase !== 'over') return;
     this.closePicture();
     inp.onVine = inp.onNet = false;
     inp.takeThumbs(null);
   }
+  /** nothing lies over an open picture: the hearts, the goal and the lives fade (hud.css :root[data-picture-open]); the menu stays. A card waits (guideView storyPanel) */
+  private markPicture(open: boolean) {
+    if (typeof document === 'undefined' || !document.documentElement?.dataset) return;
+    if (open) document.documentElement.dataset.pictureOpen = '1'; else delete document.documentElement.dataset.pictureOpen;
+  }
   private closePicture() {
+    this.markPicture(false);
     // (its memory given back at once: a phone's browser counts it)
     const b = this.picture?.back;
     if (b) b.cv.width = b.cv.height = 0;
@@ -1082,6 +1089,7 @@ export class GameEngine {
     handOut: (squares, look, which) => { for (const q of e.pieces) q.takeSquares?.(squares, look, which); },
     openPicture: (run, wall) => {
       e.picture = { run, wall, thumb: new FourWay(), back: null };
+      e.markPicture(true);
       e.player.vx = 0;
     },
     lightAt: (x, y) => e.lightAt(x, y),
@@ -9579,7 +9587,7 @@ export class GameEngine {
     if (this.pieces.length) piecesGuideDangers(this.pieces, this.guideDangers); // (ENG-W6A: rings on the water, and what comes up in them)
     out.dangers = this.guideDangers;
     // (a story panel holding play: her tips wait, and a card up steps aside until it closes: DotGuide.tsx; job 15)
-    out.storyPanel = !!this.panelHolding || !!this.travelLook /* [ENG-W6TIDE] */ || !!this.w5?.quiet; // (ENG-W5H: and while he walks on behind the great flower's light)
+    out.storyPanel = !!this.panelHolding || !!this.travelLook /* [ENG-W6TIDE] */ || !!this.picture /* [ENG-W7DIG] */ || !!this.w5?.quiet; // (ENG-W5H: and while he walks on behind the great flower's light)
     out.hushAll = !!this.w5?.hushAll; // (ENG-W5H: and there every card, up or waiting, is let go)
     out.kit = this.kit?.guideThings ?? NO_W5_THINGS;
     out.moments = this.moments;

@@ -4,16 +4,27 @@
  */
 import { CHAIR, ledgeUp, rowsUp, type ChairWallRow, type FallenChair, type FallenChairRow, type Seat } from './chairWall.ts';
 import { drawAnimal, FROM_THE_SIDE, type AnimalInk } from './animalArt.ts';
+import { furOf, loadFriends, stoneBack, stoneBehind, stoneBlock, stoneBust, stoneColumn, stoneHead, stoneLeg, stoneNiche, stonePaw, stonePaws, stoneSeat } from './friendStone.ts';
 import type { Mood } from './chairLeaves.ts';
 
 const G = { stone: '#a3a3ab', stone2: '#989aa1', joint: '#7c7c85', edge: '#55555c', back: '#c3c3ca', seat: '#efeee6', seatEdge: '#3a3a41', creeper: '#6d7a6c' } as const;
-export const AWAKE: AnimalInk = { fur: '#4a4a52', pale: '#e9e8e0', light: '#fffbe8', ink: '#1f1f24' };
+export const AWAKE: AnimalInk = { how: 'awake', fur: '#4a4a52', pale: '#e9e8e0', light: '#fffbe8', ink: '#1f1f24' };
 /** asleep in the stone: cut in it, no more than a shade of it */
-const ASLEEP: AnimalInk = { fur: '#83838c', pale: '#b4b4bc', light: '#b4b4bc', ink: '#5f5f68' };
+const ASLEEP: AnimalInk = { how: 'wall', fur: '#83838c', pale: '#b4b4bc', light: '#b4b4bc', ink: '#5f5f68' };
 
 /** `bed`: it stands in open water, on this */
 export function drawWall(ctx: CanvasRenderingContext2D, r: ChairWallRow, bed?: number) {
   const w = CHAIR.cols * CHAIR.col, flights = r.from.length;
+  if (loadFriends()) {
+    if (bed !== undefined) stoneBlock(ctx, r.x, r.floor, CHAIR.cols, bed - r.floor);
+    for (let f = 0; f < flights; f++) {
+      const top = r.floor - rowsUp(f * CHAIR.cols + CHAIR.cols - 1) * CHAIR.row - CHAIR.row, foot = r.floor - (f ? ledgeUp(f) : 0);
+      // (its broken top: a stone still up here and there)
+      if (f === flights - 1) for (const [c, up] of [[0, 26], [1, 12], [3, 20]] as const) stoneBlock(ctx, r.x + c * CHAIR.col, top - up, 1, up, c);
+      stoneBlock(ctx, r.x, top, CHAIR.cols, foot - top);
+    }
+    return;
+  }
   if (bed !== undefined) {
     ctx.fillStyle = G.joint; ctx.fillRect(r.x - 6, r.floor - 2, w + 12, bed - r.floor + 2);
     for (let y = r.floor, k = 0; y < bed; y += CHAIR.row, k++) for (let c = 0; c < CHAIR.cols; c++) { ctx.fillStyle = (c + k) % 2 ? G.stone2 : G.stone; ctx.fillRect(r.x + c * CHAIR.col + 1, y + 1, CHAIR.col - 2, Math.min(CHAIR.row, bed - y) - 2); }
@@ -37,21 +48,27 @@ export function drawWall(ctx: CanvasRenderingContext2D, r: ChairWallRow, bed?: n
 
 /** the column a chair alone stands on, down to `foot` */
 export function drawColumn(ctx: CanvasRenderingContext2D, x: number, y: number, foot: number) {
+  if (stoneColumn(ctx, x, y + CHAIR.lip - 2, foot)) return;
   ctx.fillStyle = G.edge; ctx.fillRect(x - 25, y + CHAIR.lip, 50, foot - y - CHAIR.lip);
   ctx.fillStyle = G.stone; ctx.fillRect(x - 22, y + CHAIR.lip, 44, foot - y - CHAIR.lip);
   ctx.fillStyle = G.joint; for (let q = y + CHAIR.lip + 46; q < foot - 10; q += 60) ctx.fillRect(x - 22, q, 44, 3);
 }
 /** the place in the wall of one that got up and went: an empty stone, dark inside */
 export function drawHollow(ctx: CanvasRenderingContext2D, x: number, y: number) {
+  if (stoneNiche(ctx, x, y - CHAIR.row / 2)) return;
   ctx.fillStyle = G.edge; ctx.beginPath(); ctx.roundRect(x - 23, y - CHAIR.row / 2 - 27, 46, 56, 9); ctx.fill();
   ctx.fillStyle = '#3d3d44'; ctx.beginPath(); ctx.roundRect(x - 18, y - CHAIR.row / 2 - 20, 38, 47, 7); ctx.fill();
 }
+/** the animal drawn last: the one that waves is the one just drawn */
+let last = 0;
 /** a chair, its seat's middle at x, its seat's top at y; `k` how far it is out, `eyes` how open, `him` whom it looks at, `s` how its head leans out beside him; `foot`: a chair alone, on a column
  *  that stands on the ground there; `animal` null: a plain back, and nobody on it */
 export function drawChair(ctx: CanvasRenderingContext2D, x: number, y: number, animal: number | null, k: number, eyes: number, him: { x: number; y: number }, s: Pick<Seat, 'lean' | 'side'>, shake = 0, foot?: number, /** one eye, and the small thing it does before it goes (chairLeaves.ts) */ mood?: Mood & { one?: boolean }) {
   const B = CHAIR.back, alone = foot !== undefined, z = alone ? Math.max(0.05, k) : 0.72 + 0.28 * k, w = B.w * z, h = B.h * z, X = x + shake * 1.5;
   // (where its head is: on the chair's back; he stands before it, and it comes out beside him, tilted, to look up at him)
-  const e = s.lean * s.lean * (3 - 2 * s.lean), hx = X + (him.x + s.side * CHAIR.peep - X) * e, hy = y - h / 2 - 1 - 10 * e, dx = him.x - hx, dy = him.y - 74 - hy, far = Math.max(1, Math.hypot(dx, dy)), look = { open: mood?.shut ? 0 : eyes, x: dx / far, y: dy / far, ...(mood?.one ? { one: true as const } : {}) };
+  const peek = mood?.peek && mood.peek.k > 0 ? mood.peek : undefined, u = peek ? peek.k : s.lean, side = peek ? peek.side : s.side;
+  // (peeking: over the edge of its seat, toward him)
+  const e = u * u * (3 - 2 * u), hx = X + (peek ? side * 50 : him.x + s.side * CHAIR.peep - X) * e, hy = y - h / 2 - 1 + (peek ? 12 : -10) * e, dx = him.x - hx, dy = him.y - 74 - hy, far = Math.max(1, Math.hypot(dx, dy)), look = { open: peek ? e : mood?.shut ? 0 : eyes, x: dx / far, y: dy / far, ...(mood?.one && !peek ? { one: true as const } : {}) };
   if (alone) {
     drawColumn(ctx, x, y, foot);
   }
@@ -61,16 +78,37 @@ export function drawChair(ctx: CanvasRenderingContext2D, x: number, y: number, a
     drawAnimal(ctx, animal, x, y - CHAIR.row / 2, 44, eyes > 0.02 ? AWAKE : ASLEEP, look);
     return;
   }
+  if (animal !== null) last = animal;
   ctx.globalAlpha = alone ? k : 1;
+  if (stoneBack(ctx, X, y, z, animal === null)) {
+    // (IT SITS UP: its shoulders and chest come out of the chair on the side it looks from, its head over them, both paws on the edge)
+    if (animal !== null) {
+      // (one that only peeks puts its head over the edge, and no more)
+      if (e > 0.01 && !peek) stoneBust(ctx, animal, X, y, z, e, side);
+      const HX = X + (side * (FROM_THE_SIDE.has(animal) ? 50 : 44) - 0) * z * e, HY = y - 32 * z - 20 * z * e, ddx = him.x - HX, ddy = him.y - 74 - HY, d = Math.max(1, Math.hypot(ddx, ddy)), see = { open: peek ? e : mood?.shut ? 0 : eyes, x: ddx / d, y: ddy / d, ...(mood?.one ? { one: true as const } : {}) };
+      ctx.save(); ctx.translate(HX, HY - (mood?.up ?? 0)); ctx.rotate(side * (FROM_THE_SIDE.has(animal) ? -0.12 : 0.16) * e + (mood?.turn ?? 0)); if (mood) ctx.scale(mood.sx ?? 1, mood.sy ?? 1);
+      // (one drawn from the side looks out over the edge, whichever side that is)
+      const away = side < 0 && e > 0.01 && FROM_THE_SIDE.has(animal); if (away) ctx.scale(-1, 1);
+      const q = mood?.spin === undefined ? 1 : Math.cos(mood.spin * Math.PI * 2); if (mood?.spin !== undefined) ctx.scale(Math.max(0.14, Math.abs(q)), 1);
+      if (q < 0) stoneBehind(ctx, 58 * z);
+      else stoneHead(ctx, animal, 0, 0, 58 * z, 'awake', away ? { ...see, x: -see.x } : see);
+      mood?.more?.(ctx); ctx.restore();
+    }
+    stoneSeat(ctx, X, y, z);
+    if (animal !== null && !mood?.seat) stonePaws(ctx, animal, X, y, z, e, side);
+    if (mood?.seat) { ctx.save(); ctx.translate(X, y); mood.seat(ctx); ctx.restore(); }
+    ctx.globalAlpha = 1;
+    return;
+  }
   ctx.fillStyle = G.seatEdge; ctx.beginPath(); ctx.roundRect(X - w / 2 - 3, y - h - 3, w + 6, h + 6, [16, 16, 4, 4]); ctx.fill();
   ctx.fillStyle = G.back; ctx.beginPath(); ctx.roundRect(X - w / 2, y - h, w, h, [14, 14, 2, 2]); ctx.fill();
   if (animal === null) { ctx.strokeStyle = G.joint; ctx.lineWidth = 3; ctx.beginPath(); ctx.roundRect(X - w / 2 + 9, y - h + 9, w - 18, h - 16, 8); ctx.stroke(); }
   else if (e > 0.01) {
     // (its neck, from the chair's back to where its head is)
     ctx.strokeStyle = AWAKE.fur; ctx.lineWidth = 20; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(X, y - 20); ctx.lineTo(hx, hy + 6); ctx.stroke();
-    ctx.save(); ctx.translate(hx, hy - (mood?.up ?? 0)); ctx.rotate(s.side * 0.22 * e + (mood?.turn ?? 0)); if (mood) ctx.scale(mood.sx ?? 1, mood.sy ?? 1);
+    ctx.save(); ctx.translate(hx, hy - (mood?.up ?? 0)); ctx.rotate(side * 0.22 * e + (mood?.turn ?? 0)); if (mood) ctx.scale(mood.sx ?? 1, mood.sy ?? 1);
     // (one drawn from the side turns to him)
-    const turned = s.side > 0 && FROM_THE_SIDE.has(animal); if (turned) ctx.scale(-1, 1);
+    const turned = side > 0 && FROM_THE_SIDE.has(animal); if (turned) ctx.scale(-1, 1);
     const q = mood?.spin === undefined ? 1 : Math.cos(mood.spin * Math.PI * 2);
     // (turned right round: its back is as its asleep outline, no face on it)
     if (mood?.spin !== undefined) ctx.scale(Math.max(0.14, Math.abs(q)), 1);
@@ -87,7 +125,9 @@ export function drawChair(ctx: CanvasRenderingContext2D, x: number, y: number, a
 /** the right one waves at him: a paw beside its chair's back */
 export function drawWave(ctx: CanvasRenderingContext2D, x: number, y: number, k: number, t: number) {
   const a = 0.35 + 0.45 * Math.sin(t * 11), z = 0.72 + 0.28 * k, X = x + 32 * z, Y = y - (k > 0 ? 34 : 24);
-  ctx.save(); ctx.translate(X, Y); ctx.rotate(a); ctx.strokeStyle = AWAKE.fur; ctx.lineWidth = 11; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(9, -26); ctx.stroke();
+  ctx.save(); ctx.translate(X, Y); ctx.rotate(a);
+  if (loadFriends()) { for (const [c, w] of [['#1e1a18', 13], [furOf(last), 9]] as const) { ctx.strokeStyle = c; ctx.lineWidth = w; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(9, -26); ctx.stroke(); } ctx.translate(11, -33); ctx.rotate(Math.PI); stonePaw(ctx, last, 0, 0); ctx.restore(); return; }
+  ctx.strokeStyle = AWAKE.fur; ctx.lineWidth = 11; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(9, -26); ctx.stroke();
   ctx.fillStyle = AWAKE.pale; ctx.beginPath(); ctx.arc(11, -33, 9, 0, Math.PI * 2); ctx.fill(); ctx.restore();
 }
 /** the wrong one sighs: a little cloud goes out from its nose at (x, y), away from him (`side`), as its chair goes in */
@@ -100,7 +140,8 @@ export function drawSigh(ctx: CanvasRenderingContext2D, x: number, y: number, k:
 export function drawFallenChair(ctx: CanvasRenderingContext2D, r: FallenChairRow, s: FallenChair, him: { x: number; y: number }) {
   const F = CHAIR.fallen, u = s.mode === 'up' ? 1 : s.mode === 'gets' ? Math.min(1, s.t / F.up) : 0, e = u * u * (3 - 2 * u), flat = F.h / (F.seat + CHAIR.back.h), tall = flat + (1 - flat) * e + Math.sin(Math.PI * u) * 0.12, x = r.x + (s.x - r.x) * (s.mode === 'gets' || s.mode === 'up' ? e : 0), push = s.mode === 'lies' && s.push > 0 ? Math.sin(s.push * 60) * 1.5 : 0;
   ctx.save(); ctx.translate(x + push, r.floor); ctx.scale(1, tall);
-  ctx.fillStyle = G.seatEdge; for (const d of [-32, 24]) ctx.fillRect(d, -F.seat + 8, 9, F.seat - 8);
+  if (loadFriends()) for (const d of [-28, 28]) stoneLeg(ctx, d, -F.seat + 8, F.seat - 8);
+  else { ctx.fillStyle = G.seatEdge; for (const d of [-32, 24]) ctx.fillRect(d, -F.seat + 8, 9, F.seat - 8); }
   drawChair(ctx, 0, -F.seat, r.animal, 1, s.seat.blink > 0 ? 0 : s.seat.eyes, { x: him.x - x, y: him.y - r.floor }, s.seat);
   ctx.restore();
   // (its grunt)

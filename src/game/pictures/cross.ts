@@ -10,6 +10,8 @@ import { BOARD, DX, DY, dice, type Square, type Way } from './picture.ts';
 export const CROSS = {
   /** a hop (s); the thumb held on, the next one the same way comes this long after he lands (s): one slide is one square */
   hop: 0.15, again: 0.28,
+  /** a way he cannot go: he leans that far that way and is back (squares, s) */
+  no: { far: 0.2, long: 0.24 },
   /** each chair filled, every giant steps this much quicker */
   quicker: 0.95,
   /** a chip: he is rubbed out and drawn again (s); this many with the same animal on his back put him out: every little one gets three tries */
@@ -99,6 +101,10 @@ export class CrossGame {
   /** where a chip puts him back; how long he has stood still, on a bank or on a turtle (s) */
   readonly back: Square;
   stood = 0;
+  /** the way he was told to go and cannot, and when (READ-1's flick at a square with a foot in it did nothing at all, and they lost count of the rows; the lead, 12-23) */
+  no: { way: Way; at: number } | null = null;
+  /** how far he leans now (squares) */
+  get lean(): { x: number; y: number } { const n = this.no, u = n ? (this.t - n.at) / CROSS.no.long : 1; if (!n || u >= 1 || u < 0 || this.him.state !== 'in' || this.him.hop < 1) return { x: 0, y: 0 }; const d = Math.sin(u * Math.PI) * CROSS.no.far; return { x: DX[n.way] * d, y: DY[n.way] * d }; }
   private was: Way | null = null;
   private next: Way | null = null;
   private rest = 0;
@@ -212,13 +218,14 @@ export class CrossGame {
     this.fresh = h.y === S.y && (this.fresh || !down);
     this.push = down && this.fresh ? this.push + dt : 0;
     if (this.push >= CROSS.leave) { this.push = 0; this.fresh = false; this.out.push('leave'); return; }
-    const go = this.next ?? (way && this.rest >= CROSS.again ? way : null);
+    const said = this.next !== null, go = this.next ?? (way && this.rest >= CROSS.again ? way : null);
     this.next = null;
     if (!go) return;
     h.facing = go;
     const x = h.x + DX[go], y = h.y + DY[go];
     this.rest = 0;
-    if (!this.free(x, y)) { if (this.inside(x, y)) this.out.push('bump'); return; }
+    // (a small no, once for each time he says it: a thumb held on is not told again. Down from the first row is the way out)
+    if (!this.free(x, y)) { if (said && !(y > S.y)) { this.no = { way: go, at: this.t }; this.out.push('bump'); } return; }
     Object.assign(h, { fromX: h.x, fromY: h.y, x, y, hop: 0 });
     this.hops++;
     this.out.push('hop');

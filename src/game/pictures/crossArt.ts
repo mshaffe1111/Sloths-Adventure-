@@ -51,7 +51,7 @@ function small(ctx: CanvasRenderingContext2D, x: number, y: number, k: number, s
     ctx.beginPath(); for (const d of [-1, 1]) { ctx.moveTo(0.14 * d, 0.3); ctx.lineTo(0.38 * d, 0.3 - 0.24 * arms); ctx.lineTo((0.46 - 0.04 * arms) * d, 0.3 - 0.66 * arms); } ctx.stroke();
   }
   dot(ctx, 0, 0.3, 0.17, C.beast); dot(ctx, 0, 0.33, 0.1, C.loose);
-  drawAnimal(ctx, k, 0, -0.06, 0.82, { fur: C.beast, pale: C.mark, light: C.light, ink: C.ink }, { open: 1, x: look.x * 30, y: look.y * 30 });
+  drawAnimal(ctx, k, 0, -0.06, 0.82, { how: 'flat', fur: C.beast, pale: C.mark, light: C.light, ink: C.ink }, { open: 1, x: look.x * 30, y: look.y * 30 });
   ctx.restore();
 }
 
@@ -189,7 +189,7 @@ export function drawCross(ctx: CanvasRenderingContext2D, g: CrossGame, cell: num
   });
   // (carried, he slides with what he stands on)
   const own = g.lane(h.y), along = own && h.state === 'in' && h.hop >= 1 ? slide(own) : 0;
-  const u = h.hop, x = h.fromX + (h.x - h.fromX) * u + along, y = h.fromY + (h.y - h.fromY) * u - Math.sin(u * Math.PI) * 0.22;
+  const lean = g.lean, u = h.hop, x = h.fromX + (h.x - h.fromX) * u + along + lean.x, y = h.fromY + (h.y - h.fromY) * u - Math.sin(u * Math.PI) * 0.22 + lean.y;
   if (h.state !== 'sit') {
     if (u < 1) { ctx.globalAlpha = 0.25; ctx.fillStyle = C.ink; ctx.beginPath(); ctx.ellipse(h.fromX + (h.x - h.fromX) * u, h.fromY + (h.y - h.fromY) * u + 0.34, 0.22, 0.09, 0, 0, TAU); ctx.fill(); ctx.globalAlpha = 1; }
     if (h.state === 'rub' && g.lane(h.y)?.water) {
