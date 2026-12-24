@@ -141,7 +141,7 @@ export const topOf = (s: BrowRun): number => (s.y / BROW.notch) * FACE.step;
 export const surface = (s: BrowRun, x: number): number => topOf(s) + x * Math.tan(angle(s.tilt));
 /** HE SEES HIM BUILT (READ-2: sideways the parts fell out of the picture; the lead, 8:47 PM): as a part drops, the view opens and goes down to his feet for one breath, he still in it, till it lies on the others; then in
  *  again, and only then the next hand comes. The first time so long, then shorter (the lead, 8:59 PM); of it the view goes in again for so long at the end; how far it may open; and the feet, the first of all, stand a full second in it and so far up from its edge (the lead, 9:12 PM: they tell him what is being built) (s, s, s, times the usual, px) */
-export const SHOWN = { first: 2.8, long: 1.4, in: 0.4, wide: 2.5, low: 120 } as const;
+export const SHOWN = { first: 2.8, long: 1.4, in: 0.4, wide: 2.9, low: 120 } as const;
 /** the end, since he is whole (s): the view goes back, the eyes open, and for two seconds there is nothing else on the screen; then GOOD. and the moss, then the other eight words in the
  *  order he met them; his thumb is free from the eyes on; about 8.5 s in all (the lead, 6:05 and 6:11 PM) */
 export const END = { back: [0.4, 1.7], eyes: [1.8, 2.6], good: 4.6, moss: 4.6, words: 6, each: 0.28, over: 9 } as const;

@@ -175,10 +175,10 @@ test('the end: he is whole, no thumb moves Pokey till the eyes are open; two sec
 });
 
 test('sideways he sees his body built: each part goes on to the others in the picture, he in it too, and nothing begins or tips till the view is in again (READ-2)', () => {
-  for (const [w, h] of [[844, 390], [740, 360]]) {
+  for (const [w, h] of [[844, 390], [740, 360], [667, 375]]) {
     let set = false, feet = 0; const seen = new Set<number>();
     const { s } = play('ordinary', 4, 'normal', (t) => {
-      const e = t.sim.e as unknown as { updateCamera(): void; viewCssW: number; viewCssH: number; introT: number; applyZoom(): void; camera: { x: number; y: number; viewportWidth: number; viewportHeight: number } }, c = e.camera, r = t.room, q = r.run;
+      const e = t.sim.e as unknown as { updateCamera(): void; viewCssW: number; viewCssH: number; introT: number; zoom: number; applyZoom(): void; camera: { x: number; y: number; viewportWidth: number; viewportHeight: number } }, c = e.camera, r = t.room, q = r.run;
       if (!set) { set = true; e.updateCamera = (GameEngine.prototype as unknown as { updateCamera(): void }).updateCamera.bind(e); e.viewCssW = w; e.viewCssH = h; e.introT = 99; e.applyZoom(); return; }
       if (q.rest <= 0) return;
       assert.ok(!q.part && !q.over && c.y < t.sim.p.y - 80, `${w}: he is out of it`);
@@ -194,19 +194,24 @@ test('sideways he sees his body built: each part goes on to the others in the pi
 });
 
 test('the view: the whole face, him and both walls in it all the way down, still beside it; and at the end all of him, both ways up', () => {
-  for (const [w, h] of [[360, 640], [390, 844], [844, 390], [740, 360]]) {
-    let set = false;
+  for (const [w, h] of [[360, 640], [390, 844], [844, 390], [740, 360], [667, 375]]) {
+    let set = false, feet = 0;
     const see = (t: ReturnType<typeof toy>) => {
-      const e = t.sim.e as unknown as { updateCamera(): void; viewCssW: number; viewCssH: number; introT: number; applyZoom(): void; camera: { x: number; y: number; viewportWidth: number; viewportHeight: number } }, c = e.camera, r = t.room;
+      const e = t.sim.e as unknown as { updateCamera(): void; viewCssW: number; viewCssH: number; introT: number; zoom: number; applyZoom(): void; camera: { x: number; y: number; viewportWidth: number; viewportHeight: number } }, c = e.camera, r = t.room;
       if (!set) { set = true; e.updateCamera = (GameEngine.prototype as unknown as { updateCamera(): void }).updateCamera.bind(e); e.viewCssW = w; e.viewCssH = h; e.introT = 99; e.applyZoom(); return; }
       if (r.run.t < 2) return;
       const at = `${w} by ${h}, ${r.run.t.toFixed(1)} s`, y = r.at.y + topOf(r.run), whole = r.run.done > END.eyes[0];
       assert.ok(c.x <= r.at.x - FACE.hall / 2 + 4 && c.x + c.viewportWidth >= r.at.x + FACE.hall / 2 - 4, `${at}: a wall is out of it: ${(c.x - r.at.x).toFixed(0)}, ${c.viewportWidth.toFixed(0)}`);
       assert.ok(c.y < y - 95 && c.y + c.viewportHeight > y + FACE.h + 40, `${at}: the face is cut: ${(c.y - y).toFixed(0)}, ${c.viewportHeight.toFixed(0)}`);
+      // (sideways the board with the way hangs over him, 68 px of the screen: his head and the three's spears, 88 px over the stone, stay out from under it, the view wide open too)
+      const clear = (y - 88 - c.y) * e.zoom - 68;
+      if (w > h && !r.run.done) { assert.ok(clear > 0, `${at}: his head is ${(-clear).toFixed(0)} px under the board`); if (r.run.n === 1 && c.y + c.viewportHeight * 0.97 > r.at.y + FLOOR) feet += 1 / 30; }
       if (whole) assert.ok(c.y < y - 200 && c.y + c.viewportHeight > r.at.y + FLOOR, `${at}: he is not whole in it: ${(c.y - y).toFixed(0)}, foot ${(c.y + c.viewportHeight - r.at.y - FLOOR).toFixed(0)}`);
     };
     const { t } = play('sure', 5, 'normal', see);
     while (t.room.run.done < END.over - 0.1) { t.sim.frame({}); see(t); }
+    // (the lead, 9:12 PM: a full second)
+    if (w > h) assert.ok(feet >= 1, `${w} by ${h}: the giant's feet are in it for ${feet.toFixed(1)} s`);
   }
 });
 
