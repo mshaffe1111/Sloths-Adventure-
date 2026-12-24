@@ -73,6 +73,8 @@ test('people get there: an ordinary hand and a slow one; behind the second shado
     const all = Array.from({ length: 20 }, (_, i) => flyWith(WHOLE, person(o, i + 1, true), 240)), lost = all.map((f) => f.lost).sort((a, b) => a - b);
     assert.ok(all.filter((f) => f.done).length >= 19, `${n}: ${all.filter((f) => f.done).length} of 20`);
     assert.ok(lost[10] <= 5, `${n}: ${lost[10]} lost in the middle`);
+    // ("Follow it, and he flies perfectly": while the second shadow is there who follows it misses nothing, in one flight of ten at most)
+    const there = all.reduce((a, f) => a + f.fell.slice(WHOLE.shadow! + 1).reduce((x, y) => x + y, 0), 0); assert.ok(there <= 2, `${n}: ${there} tries lost behind the shadow in 20 flights`);
   }
 });
 
