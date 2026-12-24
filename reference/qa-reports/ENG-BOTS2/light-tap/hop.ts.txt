@@ -1,0 +1,5 @@
+import '../../src/game/headlessDom.ts'; import { RealPlay } from '../../src/game/realPlay.ts'; import { setDifficulty } from '../../src/game/difficulty.ts'; setDifficulty('normal');
+const [st, x, y] = [process.argv[2], +process.argv[3], +process.argv[4]];
+for (const ms of ['bare 2 frames', '80', '110', '133', '150', '167', '200', 'touch']) for (const run of [false, true]) { const g = new RealPlay(st, 1); g.safe = true; if (ms !== 'bare 2 frames') g.useRealInput(ms === 'touch' ? undefined : +ms); g.stand(x, y); for (let i = 0; i < 8; i++) g.frame({}); if (run) for (let i = 0; i < 12; i++) g.frame({ right: true });
+  const x0 = g.p.x, y0 = g.p.y; let top = y0, t = 0; for (; t < 60; t++) { g.frame({ right: true, ...(t === 0 ? { press: true } : {}), ...(t < 2 ? { jump: true } : {}) }); top = Math.min(top, g.p.y); if (g.p.grounded && t > 2) break; }
+  console.log(String(ms).padEnd(14), run ? 'with a run ' : 'from a stand', 'up', Math.round(y0 - top), 'far', Math.round(g.p.x - x0), 'px,', ((t + 1) / 30).toFixed(2), 's'); }

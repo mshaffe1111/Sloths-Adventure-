@@ -10,7 +10,7 @@ for (const file of process.argv.slice(2)) {
     if (by) { skip[by] = (skip[by] ?? 0) + 1; continue; }
     if (gap <= 0 && B[1] >= A[1]) continue; // (a step down or level: no jump)
     const go = (from: number, frames: number, run = false, twice = false): { r: string; short?: number; low?: number; at?: number[] } => {
-      const g = new RealPlay(d.stage, 1); g.safe = false; let paid = false; const e = g.e as any, was = e.pricedFall; if (was) e.pricedFall = (...a: any[]) => { const y = was.apply(e, a); if (y) paid = true; return y; };
+      const g = new RealPlay(d.stage, 1); g.safe = false; if (process.env.MS) g.useRealInput(process.env.MS === 'touch' ? undefined : Number(process.env.MS)); let paid = false; const e = g.e as any, was = e.pricedFall; if (was) e.pricedFall = (...a: any[]) => { const y = was.apply(e, a); if (y) paid = true; return y; };
       g.stand(from, A[1]); for (let t = 0; t < 8; t++) g.frame({}); if (!g.p.grounded || Math.abs(g.p.y - A[1]) > 8) return { r: 'not stood' };
       const hp = (g.p as any).hp ?? (g.p as any).health, mv = dir > 0 ? { right: true } : { left: true }; let short = NaN, last = g.p.x, top = 1e9, j = run ? -1 : 0, j2 = -1; paid = false; if (run) { for (let t = 0; t < 40 && (lip - dir * 14 - g.p.x) * dir > 0 && g.p.grounded; t++) g.frame(mv); }
       for (let t = 0; t < 120; t++) {
@@ -24,12 +24,12 @@ for (const file of process.argv.slice(2)) {
       }
       return { r: 'still in the air', short };
     };
-    const from = lip - dir * 8, tap = go(from, Number(process.env.FR ?? 2)), flick = go(from, 9); read++;
+    if (gap < -40 && B[1] < A[1]) { skip['under it'] = (skip['under it'] ?? 0) + 1; continue; } const BACK = Number(process.env.BACK ?? 8), from = gap < 24 && B[1] < A[1] ? Math.min((lip - dir * BACK) * dir, (near - dir * 24) * dir) * dir : lip - dir * BACK, tap = go(from, Number(process.env.FR ?? 2)), flick = go(from, 9); read++;
     if (flick.r !== 'over') { two++; continue; }
     if (!['heart', 'priced', 'set back'].includes(tap.r)) continue;
     const mid = A[2] >= 60 ? go(lip - dir * Math.min(A[2] - 14, 150), Number(process.env.FR ?? 2), true) : null, tw = go(from, 2, false, true), st = (new RealPlay(d.stage, 1)).stage as any;
     const a0 = Math.min(lip, near) - 40, a1 = Math.max(lip, near) + 40, places = (st.ringsUp ?? []).flatMap((r: any) => (Array.isArray(r.at) ? r.at : [r.at]).filter((q: any) => typeof q === 'number')), waits = [places.some((q: number) => q > a0 && q < a1) ? 'an otter there' : '', JSON.stringify(st.baskets ?? st.basketRows ?? []).length > 4 ? '' : '', ['moving', 'drift', 'fragile'].includes(B[3].split('/')[0]) ? B[3] : '', ['fragile'].includes(A[3].split('/')[0]) ? 'stands on ' + A[3] : ''].filter(Boolean).join(', ');
-    out.push(JSON.stringify({ l: d.stage, s: d.setting, x: Math.round(lip), to: Math.round(near), gap: Math.round(gap), up: Math.round(A[1] - B[1]), w: Math.round(A[2]), short: tap.low! > 0 ? `${tap.low} px too low` : `${Math.max(1, Math.round(tap.short! - 12))} px short`, run: mid ? mid.r : 'no room', twice: tw.r, waits, one: go(from, 1).r }));
+    out.push(JSON.stringify({ l: d.stage, s: d.setting, x: Math.round(lip), to: Math.round(near), gap: Math.round(gap), up: Math.round(A[1] - B[1]), w: Math.round(A[2]), r: tap.r, short: tap.low! > 0 ? `${tap.low} px too low` : `${Math.max(1, Math.round(tap.short! - 12))} px short`, run: mid ? mid.r : 'no room', twice: tw.r, waits, one: go(from, 1).r }));
   }
   console.log(`# ${d.stage} ${d.setting}: ${read} hops read, ${out.length} where a light tap from a stand costs; ${two} more no flick from a stand clears; not read: ${JSON.stringify(skip)}`); for (const l of out) console.log(l);
 }
