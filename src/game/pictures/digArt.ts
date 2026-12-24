@@ -91,6 +91,17 @@ function beasts(ctx: CanvasRenderingContext2D, g: DigGame, C: Material, wide: nu
   }
 }
 
+/** a boulder, half a cell round: broken faces, no two alike, light on its shoulder, dark at its foot, cracked across. (A disc with a ring on it was read as a coin with a C: READ-2, 12-23) */
+const ROCK: ReadonlyArray<readonly [number, number]> = [[-0.2, -0.4], [0.14, -0.43], [0.38, -0.2], [0.43, 0.12], [0.26, 0.39], [-0.14, 0.41], [-0.41, 0.27], [-0.43, -0.1]];
+function boulder(ctx: CanvasRenderingContext2D, C: Material) {
+  const lay = (points: ReadonlyArray<readonly [number, number]>, colour: string, line: number) => { ctx.beginPath(); points.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.closePath(); ctx.fillStyle = colour; ctx.fill(); ctx.strokeStyle = line ? C.looseEdge : colour; ctx.lineWidth = line || 0.04; ctx.lineJoin = 'round'; ctx.stroke(); };
+  lay(ROCK, C.edge, 0.07);
+  // (its top and its left face, lit; what is left is the dark foot)
+  lay([[-0.18, -0.35], [0.12, -0.38], [0.3, -0.2], [0.17, 0.03], [-0.15, 0.09], [-0.36, -0.1]], C.loose, 0);
+  ctx.globalAlpha *= 0.55; lay([[-0.36, 0], [-0.19, 0.15], [-0.17, 0.34], [-0.35, 0.23]], C.loose, 0); ctx.globalAlpha /= 0.55;
+  ctx.strokeStyle = C.looseEdge; ctx.lineWidth = 0.05; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(0.03, -0.37); ctx.lineTo(-0.05, -0.2); ctx.lineTo(0.06, -0.08); ctx.lineTo(0, 0.12); ctx.lineTo(0.09, 0.27); ctx.moveTo(0.06, -0.08); ctx.lineTo(0.2, -0.05); ctx.stroke();
+}
 function stones(ctx: CanvasRenderingContext2D, g: DigGame, C: Material, wide: number) {
   for (const s of g.stones) {
     if (s.state === 'gone') continue;
@@ -100,9 +111,7 @@ function stones(ctx: CanvasRenderingContext2D, g: DigGame, C: Material, wide: nu
     if (s === g.shrug.s && g.t - g.shrug.at < DIG.shrug) ctx.rotate(Math.sin((g.t - g.shrug.at) * 50) * 0.1);
     if (s.state === 'wobble') { ctx.translate(Math.sin(s.t * 34) * 0.06, 0); ctx.rotate(Math.sin(s.t * 34) * 0.12); }
     if (s.state === 'lie') ctx.globalAlpha = Math.min(1, (DIG.lie - s.t) / 0.35);
-    dot(ctx, 0, 0, 0.45, C.looseEdge); dot(ctx, 0, 0, 0.4, C.loose);
-    ctx.strokeStyle = C.edge; ctx.lineWidth = 0.07;
-    ctx.beginPath(); ctx.arc(0, 0, 0.23, 0.4, 5.2); ctx.stroke();
+    boulder(ctx, C);
     ctx.restore();
   }
 }

@@ -33,6 +33,19 @@ export function wayTo(h: DugHall, start: DugNode, goal: (q: DugNode) => boolean,
 const START: DugNode = { c: SILL, r: 0, s: 'F' };
 /** the squares of the short way from the sill to the door */
 export const shortWay = (h: DugHall): Set<string> => new Set([START, ...(wayTo(h, START, (q) => q.c === h.falls!.door.c && q.r === h.falls!.door.r, false) ?? []).map((q) => q.to)].map((q) => `${q.c},${q.r}`));
+/** THE MARKS THAT LEAD OUT: every side of every square that lies on a shortest way to the first square of the way out, from the sill and from any floor he can come down on. A claw mark in the hall is bright only on
+ *  these; on a wall that ends under a closed roof it is worn (READ-2 went up bright ones to a dead end for 20 s, 12-23) */
+export function waysOut(h: DugHall): Set<string> {
+  const steps = (q: DugNode) => goesTo(h, q).filter((k) => k.how !== 'leap').map((k) => k.to), n = dugCols(h);
+  const all = new Map<string, DugNode>([[nodeKey(START), START]]), todo = [START], back = new Map<string, DugNode[]>();
+  while (todo.length) { const q = todo.pop()!; for (const to of steps(q)) { const k = nodeKey(to); if (!all.has(k)) { all.set(k, to); todo.push(to); } (back.get(k) ?? back.set(k, []).get(k)!).push(q); } }
+  const next = new Map<string, string | null>(), line = [...all.values()].filter((q) => q.c === n && q.r === h.out);
+  for (const q of line) next.set(nodeKey(q), null);
+  for (let i = 0; i < line.length; i++) for (const q of back.get(nodeKey(line[i])) ?? []) if (!next.has(nodeKey(q))) { next.set(nodeKey(q), nodeKey(line[i])); line.push(q); }
+  const out = new Set<string>();
+  for (const [k, q] of all) if (q.s === 'F') for (let at: string | null | undefined = k; at && !out.has(at); at = next.get(at)) if (next.has(at)) out.add(at);
+  return out;
+}
 export function dugFinds(h: DugHall, n: number): Find[] {
   if (!n) return [];
   const way = shortWay(h), door = h.falls!.door, crusts = new Map(thinOf(h).map((k) => { const q = thinAt(h, k); return [`${q.c},${q.r - 1}`, k] as const; }).filter(([at]) => !at.endsWith(',0')));

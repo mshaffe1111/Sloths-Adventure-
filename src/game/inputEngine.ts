@@ -73,7 +73,10 @@ export class InputEngine {
     this.clearAll();
     reader?.reset();
     this.thumbs = reader;
+    this.onThumbs?.(reader);
   }
+  /** the drawn pad registers here: somebody owns the thumbs from now on, or (null) nobody does (PadController.tsx) */
+  public onThumbs: ((reader: ThumbReader | null) => void) | null = null;
   /** a carved picture's way now (pictures/pictureRun.ts): its thumb's (FourWay), else the keys' or the pad's, the newest one held */
   private keyWay: FourWayDir | null = null;
   private keyWas = 0;

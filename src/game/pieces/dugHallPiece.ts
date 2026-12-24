@@ -17,10 +17,10 @@ import { CEIL } from '../ceilingStone.ts';
 import { drawCrust } from './crustArt.ts';
 import { drawLump } from './lumpArt.ts';
 import { dugLumps, LUMP, lumpBox, type Lump } from '../dugLumps.ts';
-import { dugFinds, findAt, FIND_UP, type Find } from '../dugFinds.ts';
+import { dugFinds, findAt, FIND_UP, waysOut, type Find } from '../dugFinds.ts';
 
 /** the hall's rock is the picture's own (pictures/materials.ts) */
-const GRAY = { rock: MATERIALS.stone.ground, deep: '#6c6c75', line: MATERIALS.stone.edge, mark: 'rgba(240, 240, 243, 0.8)', door: '#e8d59a' } as const;
+const GRAY = { rock: MATERIALS.stone.ground, deep: '#6c6c75', line: MATERIALS.stone.edge, mark: 'rgba(240, 240, 243, 0.8)', worn: 'rgba(240, 240, 243, 0.2)', door: '#e8d59a' } as const;
 /** the hollows under the hall, row by row: dark, and darker going down, so a hole is a hole and never sky */
 const DEEP = ['#4a4954', '#43424d', '#3c3b46', '#363540', '#302f3a', '#2b2a34', '#26252f', '#22212a'] as const;
 /** this far from a hall he sees nothing of it (px) */
@@ -106,9 +106,13 @@ export class DugHallPiece implements StagePiece {
     stayAwake(this.now);
     return HELD;
   }
+  /** the marks that lead out now (dugFinds.ts waysOut), asked for once a shape */
+  private out: Set<string> | null = null;
+  private get leads(): Set<string> { return (this.out ??= this.hall.falls ? waysOut(this.hall) : new Set()); }
   /** its rock as the stage's solid blocks, now */
   private lay() {
     this.blocks = dugBlocks(this.hall);
+    this.out = null;
     const ids = this.hall.blocks;
     if (!ids) return;
     const own = ids.map((id) => this.stage.platforms.find((q) => q.id === id) as Platform);
@@ -352,10 +356,15 @@ export class DugHallPiece implements StagePiece {
       ctx.stroke();
       // (his marks, on what he dug; the way out is not his)
       if (r === 0 || (r === h.out && c > h.falls!.door.c)) continue;
-      ctx.strokeStyle = GRAY.mark; ctx.lineWidth = 3; ctx.beginPath();
-      if (rockAt(h, c, r - 1)) for (let k = 0; k < 4; k++) for (let i = -1; i < 2; i++) { const x = X + 44 + k * 78 + i * 8; ctx.moveTo(x, Y - 6); ctx.lineTo(x + 5, Y - 24 - (i ? 0 : 5)); }
-      for (const d of [-1, 1]) if (rockAt(h, c + d, r)) { const x = d < 0 ? X : X + BAY.w; for (let k = 0; k < 2; k++) for (let i = -1; i < 2; i++) { const y = Y + 38 + k * 64 + i * 8; ctx.moveTo(x + d * 6, y); ctx.lineTo(x + d * (24 + (i ? 0 : 5)), y + 5); } }
-      ctx.stroke();
+      // bright on the way that leads out, worn everywhere else
+      const lit = (s: 'L' | 'R' | 'C') => this.leads.has(`${c},${r},${s}`);
+      const strokes = (on: boolean) => {
+        ctx.strokeStyle = on ? GRAY.mark : GRAY.worn; ctx.lineWidth = on ? 3 : 2.5; ctx.beginPath();
+        if (rockAt(h, c, r - 1) && lit('C') === on) for (let k = 0; k < 4; k++) for (let i = -1; i < 2; i++) { const x = X + 44 + k * 78 + i * 8; ctx.moveTo(x, Y - 6); ctx.lineTo(x + 5, Y - 24 - (i ? 0 : 5)); }
+        for (const d of [-1, 1]) if (rockAt(h, c + d, r) && lit(d < 0 ? 'L' : 'R') === on) { const x = d < 0 ? X : X + BAY.w; for (let k = 0; k < 2; k++) for (let i = -1; i < 2; i++) { const y = Y + 38 + k * 64 + i * 8; ctx.moveTo(x + d * 6, y); ctx.lineTo(x + d * (24 + (i ? 0 : 5)), y + 5); } }
+        ctx.stroke();
+      };
+      strokes(false); strokes(true);
     }
     for (const q of h.rubble ?? []) this.drawRubble(ctx, q);
     this.lumps.forEach((q, k) => { if (q.gone) return; const b = lumpBox(h, q), from = this.dug[(q.c * 7 + q.r * 11 + k) % Math.max(1, this.dug.length)]; if (b.x < x1 + 20 && b.x + b.w > x0 - 20 && b.y < y1 && b.y + b.h > y0) drawLump(ctx, q.look, b.x, b.y, b.w, b.h, this.piece && from ? (c, X, Y, W, H) => this.piece!(c, from, X, Y, W, H) : undefined); });

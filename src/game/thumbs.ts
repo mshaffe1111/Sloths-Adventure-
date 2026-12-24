@@ -15,6 +15,8 @@ export interface ThumbReader {
   /** it lifted, or the browser took it away */
   up(id: number, t: number): void;
   reset(): void;
+  /** it reads four ways and a tap and nothing else: the drawn pad shows that (PadController.tsx) */
+  readonly four?: true;
 }
 
 export type FourWayDir = 'left' | 'right' | 'up' | 'down';
@@ -33,6 +35,7 @@ export const FOUR_WAY = {
  * at the last turn, the first right never having been let go.) The newest finger is the thumb.
  */
 export class FourWay implements ThumbReader {
+  readonly four = true as const;
   way: FourWayDir | null = null;
   private id: number | null = null;
   /** said, and nobody has looked yet */
