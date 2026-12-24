@@ -147,9 +147,9 @@ export function build68(s: Setting, to = 9): { layout: DirectLayout; marks: Mark
   if (to >= 5) {
     beat('5 behind the roots');
     root(130 + ASIDE, 440, 2350); root(510, 660, 2350); arc(660, 725, 2360);
-    // (a sound one: cracked, it was gone for half a minute when he came round again, since a fall here lands on wood and mends nothing; READ-1, 12-23)
-    root(725, 855, 2366, 'plank');
-    under(690, 885, 2270); arc(855, 955, 2360);
+    // (a sound log: cracked, it was gone for half a minute when he came round again, since a fall here lands on wood and mends nothing; READ-1, 12-23)
+    root(725, 905, 2366, 'plank');
+    arc(905, 955, 2360); // (long enough that both his jumps from the root before it end on it: at 130 px he flew past it. No floor under these two hops: from it he had to leap up round the next root's end, and that cost more hearts than the hops, 7 in 72 plays)
     // (it runs on past the liana that hangs from it: who misses the next hop falls clear of that one, never into its arms)
     root(955, 1345, 2350, 'arch');
     // TWO WAYS, and the ink shows which: he RUNS ON, down three CRACKED branches, short, a breath each, the gray under them, and one hop at the last; or he
