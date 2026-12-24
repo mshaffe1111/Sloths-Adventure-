@@ -6,7 +6,7 @@
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import type { Platform, Vine } from '../types.ts';
 import { sound } from '../audio.ts';
-import { ARMS, clearOf, newArmsRun, stepArms, type ArmsRun } from '../stoneArms.ts';
+import { ARMS, clearOf, nearOf, newArmsRun, stepArms, type ArmsRun } from '../stoneArms.ts';
 import { drawArmsBody, drawLeftHand, drawRightHand, drawWord } from '../stoneArmsArt.ts';
 import { breathNow } from '../faceStone.ts';
 import { CATCH, NAP, napNow, STIR, givesNow, LEAN, leanBreath, leanFace, newRollerRun, rollerLook, solidNow, stepRoller, inHollow, lies, onMoss, slopeAt, type Around, type RollerEvent, type RollerLaid, type RollerRun, type RollerStone } from '../roller.ts';
@@ -212,11 +212,13 @@ export class RollerPiece implements StagePiece {
     const a = l.edges?.arms, ids = l.armIds;
     if (!a || !ids) return;
     const o = this.arms[i]!, p = host.player, q = this.stones.find((z) => z.row === i && z.s.id === l.hollow!.of)!, plat = (id: number) => host.platforms.find((z) => z.id === id);
-    const ev = stepArms(o, dt, q.r.gone && q.r.phase === 'in', Math.abs(p.x - a.x) <= ARMS.near, clearOf(a, p.x, p.y, HALF));
+    const ev = stepArms(o, dt, q.r.gone && q.r.phase === 'in', nearOf(a, p.x), clearOf(a, p.x, p.y, HALF));
     // (it moves: no floor to walk on any more, and nobody walks in under it)
     const moves = o.lift > 0, fist = plat(ids.fist), gate = plat(ids.gate);
     for (const id of ids.palm) { const f = plat(id); if (f) f.broken = moves; }
+    // (the stone under it is no floor of its own any more: he came down on it, 10 px inside the hand)
     if (fist) fist.broken = !moves;
+    if (moves && q.plat) q.plat.broken = true;
     if (gate) { gate.y = a.gate.floor - a.gate.h * (1 - o.k); gate.height = Math.max(1, a.gate.floor - gate.y); gate.broken = o.k >= 1; }
     if (ev === 'word') sound.playStoneWord(); else if (ev === 'wall') sound.playPuzzle('lift');
   }

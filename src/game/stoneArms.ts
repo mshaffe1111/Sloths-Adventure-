@@ -17,7 +17,7 @@ export const ARMS = {
   fist: { x0: -58, h: 62 },
   /** the way out, its middle */
   gate: 330,
-  /** he is there: this near */
+  /** he is there: this near on the side he comes from; past the hands, anywhere up to the wall (he has learned to run ahead: he ran on, came to rest against it, and nothing happened) */
   near: 200,
   waits: 2, closes: 1,
   /** after it has closed: the word, and then the wall (s); it goes down in */
@@ -49,6 +49,8 @@ export function stepArms(o: ArmsRun, dt: number, home: boolean, near: boolean, c
   if (o.shut >= ARMS.wall) o.k = Math.min(1, o.k + dt / ARMS.opens);
   return was < ARMS.word && o.shut >= ARMS.word ? 'word' : was < ARMS.wall && o.shut >= ARMS.wall ? 'wall' : null;
 }
+/** has he come to see: `x`, his middle */
+export const nearOf = (a: ArmsRow, x: number): boolean => x >= a.x - ARMS.near && x <= a.gate.x + a.gate.w;
 /** is he out of the way of the hand that comes over: not on it, not on the stone, not in the hollow. On the other hand he may stand */
 export const clearOf = (a: ArmsRow, x: number, feet: number, half: number): boolean => {
   const d = x - a.x, up = a.floor - feet;

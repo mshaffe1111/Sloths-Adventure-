@@ -3,6 +3,7 @@
  * one thing moves: the open hand, which turns up at the wrist and folds over the little stone, evenly. Flat fills, nothing made a frame. Its paint comes later: the body, the
  * right hand, the left one open, half way, closed.
  */
+import { FONT_DISPLAY } from './fonts.ts';
 import { ARMS, type ArmsRow, type ArmsRun } from './stoneArms.ts';
 
 const INK = '#55555d', STONE = '#8f8f97', DEEP = '#7b7b84', SHADE = '#5f5f68', HAND = '#a3a3ab';
@@ -59,7 +60,7 @@ export function drawLeftHand(ctx: CanvasRenderingContext2D, a: ArmsRow, u: numbe
 export function drawWord(ctx: CanvasRenderingContext2D, a: ArmsRow, word: string, u: number) {
   if (u <= 0) return;
   const was = ctx.globalAlpha;
-  ctx.globalAlpha = was * Math.min(1, u); ctx.fillStyle = '#fff3c2'; ctx.strokeStyle = '#5b5b63'; ctx.lineWidth = 5; ctx.lineJoin = 'round'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.font = '900 46px sans-serif';
+  ctx.globalAlpha = was * Math.min(1, u); ctx.fillStyle = '#fff3c2'; ctx.strokeStyle = '#5b5b63'; ctx.lineWidth = 5; ctx.lineJoin = 'round'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.font = `46px ${FONT_DISPLAY}`;
   ctx.strokeText(word, a.x + 172, a.floor - 318); ctx.fillText(word, a.x + 172, a.floor - 318);
   ctx.globalAlpha = was;
 }
