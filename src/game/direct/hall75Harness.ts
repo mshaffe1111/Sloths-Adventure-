@@ -106,12 +106,12 @@ function lay75(s: Setting) {
   // (HE RUNS 285, THEY WALK 190, and stand still while he is up: whatever he leaps begins where they have gathered: right behind a tile, or behind a knock; and no tile right behind a door, they are still coming)
   go(260); flag(); heart(60); go(110);
   // (a wide leap first and a short one last; then up, low, up, low. From here to the tile as little flat floor as can be: every 100 px of it he waits 0.5 s longer for them there)
-  hole([{ gap: 210, up: 84, p: 90 }, { gap: 140, up: 168 }], 90, 100); island();
+  hole([{ gap: 210, up: 84, p: 90 }, { gap: 140, up: 168 }], 90, 160); island();
   hole([{ gap: 140, up: 84, p: 60 }, { gap: 140, up: 0 }, { gap: 140, up: 84, p: 60 }], 140); go(60);
 
   // (THE WAY THAT IS NOT PLAIN: the next post is too high from the first; petals lead him back up to a slab, and from there he is over. It holds him longer than their way round takes them: they are with him at the tile)
   beat('9 all three'); go(30); flag(); heart(45); go(100); b.fall = 'rest'; // (as high on Easy as on Normal: lower, and he is over from the first post)
-  petal(x + E(140) - E(80) - 45, 200); hole([{ gap: 140, up: 84 }, { gap: 80, up: 190, back: true, hang: true, p: -25 }, { gap: 140, up: 290, p: 5 }], 140, undefined, (n) => n); island(true); hole([{ gap: 140, up: 84, hang: true }, { gap: 140, up: 168, hang: true, p: 60 }, { gap: 140, up: 252, hang: true }], 150, 200); go(80); flag(); go(40); door(3); go(420);
+  petal(x + E(140) - E(80) - 53, 200); hole([{ gap: 140, up: 84 }, { gap: 80, up: 190, back: true, hang: true, p: -25 }, { gap: 140, up: 290, p: 5 }], 140, undefined, (n) => n); island(true); hole([{ gap: 140, up: 84, hang: true }, { gap: 140, up: 168, hang: true, p: 60 }, { gap: 140, up: 252, hang: true }], 150, 200); go(80); flag(); go(40); door(3); go(420);
   // they stop at the sill, a step they do not climb; the steps turn back over the hall, and he comes up over their heads, facing them; then right, to the door (nobody goes past the shrine's x: it stands last)
   beat('10 the sill');
   const sill = x, S = (a: number, z: number, up: number, thin?: number): Floor => ({ x0: sill + a, x1: sill + z, y: F - up, style, ...(thin ? { thin } : {}) });
