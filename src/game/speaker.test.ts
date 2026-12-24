@@ -261,3 +261,12 @@ test("the narrator's line (7-5, 'Petal') is said wherever he is, needs nobody on
   const l = engineGuideLine(text, '7-55', { dot: false, who: 'Petal', laid: true });
   assert.equal(l?.who, 'Petal'); assert.equal(l?.text, text);
 });
+
+test("a stone man's line (7-5, 'Sentry') is his: it waits till his face is on the screen near him, is laid only where one stands, and is never a lesson", () => {
+  const v = { x0: 0, x1: 400, y0: 0, y1: 800 }, face = { kind: 'sentry' as const, x: 120, y: 400 };
+  assert.equal(mayBeSaid({ x: 100, story: 'Sentry' }, [], 110, v), false, 'nobody there: not said');
+  assert.equal(mayBeSaid({ x: 100, story: 'Sentry' }, [face], 110, v), true);
+  assert.equal(speakerFault({ x: 100, story: 'Sentry' }, [], { sentry: true }), null);
+  assert.match(speakerFault({ x: 100, story: 'Sentry' }, []) ?? '', /this level has none/);
+  assert.match(speakerFault({ x: 100, story: 'Sentry', teach: true }, [], { sentry: true }) ?? '', /lesson/);
+});
