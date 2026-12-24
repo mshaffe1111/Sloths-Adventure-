@@ -7,6 +7,7 @@ import type { Platform } from '../types.ts';
 import { sound } from '../audio.ts';
 import { FACE } from '../faceStone.ts';
 import { CRACK, nearness, newCrackRun, stepCrack, type CrackEvent, type CrackLaid, type CrackRun } from '../crackTile.ts';
+import { loadAsks } from '../askStone.ts';
 import { drawCrack, drawCrackDust } from '../crackArt.ts';
 
 const HALF = 19;
@@ -25,6 +26,7 @@ export class CrackPiece implements StagePiece {
   private readonly waves: boolean[];
 
   constructor(readonly rows: readonly CrackLaid[], easy = false) {
+    loadAsks();
     this.since = rows.map(() => NaN);
     this.due = rows.map((l) => (l.wave ? l.wave.after[easy ? 'easy' : 'normal'] : NaN));
     this.waves = rows.map((l, i) => !!l.wave || rows.some((q) => q.wave?.of === i));

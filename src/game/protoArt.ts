@@ -41,6 +41,7 @@ import { drawLipShelf } from './lipShelf.ts';
 import { GROUND_FRAMES } from './groundAtlasData.ts';
 import { canvasLost } from './canvasLost.ts';
 import { standOff } from './restView.ts'; // (ENG-LIGHT)
+import { unwalled } from './courtWall.ts';
 import { css, hourAtPlace, hourId, hourNear, layHour, skyHour, skyHourKey, type SkyHour } from './skyHours.ts'; // (ENG-W6A)
 import { drawW8Fungus } from './w8FungusArt.ts';
 import { drawRoostBough } from './batArt.ts';
@@ -3125,6 +3126,8 @@ export function drawProtoScene(
   afterGround?: () => void,
 ): boolean {
   if (!protoArtReady()) return false;
+  // (World 7's walls of old court stone are their own piece's to paint: SCOUT-W6)
+  platforms = unwalled(platforms);
   // (up and down too: a tall stage's branches and trunks above or below the screen were drawn every frame, PERF-F 2026-10-30;
   // 200 over for the art that hangs past a platform's box)
   const vy0 = view.y0 ?? -Infinity, vy1 = view.y1 ?? Infinity;
