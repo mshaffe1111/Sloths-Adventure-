@@ -146,7 +146,7 @@ export class RollerPiece implements StagePiece {
       const quarter = Math.floor(Math.abs(r.rolled) / s.size);
       if (quarter !== q.quarter) { q.quarter = quarter; sound.playLand((s.little ? 0.12 : 0.3) * (onMoss(this.rows[q.row], s, r) ? 0.4 : 1)); }
       if (r.phase === 'think') { const n = Math.max(1, Math.round(r.breath / 0.55)), k = (v: number) => Math.floor((v / r.breath) * n); if (k(r.t) > k(t) && r.t < r.breath) sound.playStep(); }
-      if (r.phase === 'laugh' && Math.floor(r.t / 0.3) > Math.floor(t / 0.3)) sound.playBounce();
+      if (r.phase === 'laugh' && Math.floor(r.t / 0.3) > Math.floor(t / 0.3)) sound.playKnock();
       // (it comes down beside a ledge, and he walks in under it: eased out in front, never under it)
       if ((r.phase === 'tip' || r.phase === 'fall') && this.rows[q.row].edges) { const at = r.phase === 'tip' ? r.to : r.x; if (p.y > r.y + s.size - 6 && p.x + HALF > at && p.x - HALF < at + s.size) p.x += r.dir * Math.min(420 * dt, Math.max(0, (r.dir > 0 ? at + s.size + HALF - p.x : p.x - at + HALF))); }
       const E = this.rows[q.row].edges;
@@ -173,7 +173,7 @@ export class RollerPiece implements StagePiece {
       if (!ev) continue;
       this.log.push({ t: host.t, id: s.id, what: ev, ...(ev === 'let' || ev === 'go' ? { s: ev === 'go' ? r.breath : t } : {}) });
       if (ev === 'lean') sound.playStoneHears();
-      else if (ev === 'go' || ev === 'in') sound.playRock();
+      else if (ev === 'go' || ev === 'in') sound.playKnock();
       else if (ev === 'land') sound.playLand(0.5);
       else if (ev === 'caught' || ev === 'turn') sound.playLand(0.2);
     }

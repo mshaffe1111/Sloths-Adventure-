@@ -94,9 +94,9 @@ export class BrowRoom {
     if (what === 'tips') sound.playStoneHears();
     else if (what === 'shoves') sound.playPuzzle('lift');
     // (each a note lower)
-    else if (what === 'place') { if (host.view.w > host.view.h && !this.run.done) this.run.rest = this.run.n === 1 ? SHOWN.first : SHOWN.long; this.look.fell[this.run.n - 1] = this.run.t; sound.playRock(); sound.playRoadStep(-2 * this.run.n); }
+    else if (what === 'place') { if (host.view.w > host.view.h && !this.run.done) this.run.rest = this.run.n === 1 ? SHOWN.first : SHOWN.long; this.look.fell[this.run.n - 1] = this.run.t; sound.playKnock(); sound.playRoadStep(-2 * this.run.n); }
     else if (what === 'step') sound.playStep();
-    else if (what === 'slides') { this.look.wrong = 0; sound.playRockWarn(); }
+    else if (what === 'slides') { this.look.wrong = 0; sound.playKnock(); }
   }
   /** it hangs over the right spot: at the first part, on Easy at every one; and from the first moment, while he stands on the ledge and does not know yet that he may walk on to the face */
   private shown(): boolean {

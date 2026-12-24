@@ -256,7 +256,7 @@ export class DugHallPiece implements StagePiece {
     this.look ??= this.squares();
     this.mode = 'breath'; this.t = 0;
     this.goes.clear(); this.went.clear();
-    sound.playRockWarn();
+    sound.playKnock();
     host.moment?.(DUG_MOMENTS.breath);
   }
   /** it goes: in the picture shaft after shaft; out here, unseen, all at once but the first shaft; and he is set down beside that one */
