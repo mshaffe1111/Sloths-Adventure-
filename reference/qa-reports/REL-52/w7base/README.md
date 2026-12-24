@@ -15,7 +15,7 @@ In a shallow checkout the bundle asks for commits you do not have. Fetch those f
 
 **For 7-7 on version 2: merge ENG-W6HERD's ea1fa741b16218d5a6ac8a993767d834fa28013e on top** (two faults of 794061cda cured). Version 3 has it.
 
-**Known in versions 1 and 2, cured in 3:** in 7-9's halls his thumb is not held while a door opens (the engine never asked for `holdsHim`); eight older tests are red in the whole suite (`takeThumbs`).
+**Known in versions 1 and 2, cured in 3:** in 7-9's halls his thumb is not held while a door opens (the engine never asked for `holdsHim`); nine older tests are red in the whole suite (`takeThumbs`: continueDoubleCountSaved, flagResumeRun, frameErrors, leftRunFiled).
 
 ### 2 (written 6:19 PM ET, 12-23): build on this one
 
