@@ -5,6 +5,8 @@ import assert from 'node:assert/strict';
 import { woodRuns } from './postInWater.ts';
 import { earthFoot, layStilts } from './clawRoot.ts';
 import { setKitWorld, setOpenWaterBanks, soilOutline } from './protoArt.ts';
+import { blades } from './w6Stilt.ts';
+import { PIECE_KINDS } from './pieces/index.ts';
 import type { Platform } from './types.ts';
 
 const at = (id: number, x: number, y: number, width: number, height: number): Platform => ({ id, x, y, width, height, type: 'solid' }) as unknown as Platform;
@@ -43,4 +45,16 @@ test('a slim root hanging in open water grows thin to a tip under the wood he me
     setOpenWaterBanks(false);
     assert.equal(across(root, foot + 20), 0, 'planted: the round stub of before ends at its foot');
   } finally { setOpenWaterBanks(false); }
+});
+
+test('a thin post that holds boards is drawn before the great trunks, so it passes behind them, and the boards it holds after them', () => {
+  const at = (id: string) => PIECE_KINDS.findIndex((k) => k.id === id);
+  assert.ok(at('boardPosts') >= 0 && at('boardPosts') < at('clawRoot') && at('clawRoot') < at('boards'));
+});
+test('the blades before a foot in the grass stand side by side over its whole width, none higher than the grass', () => {
+  for (const seed of [0, 137, 900]) {
+    const all = blades(212, seed);
+    assert.ok(all[0].x - all[0].half <= 0 && all.at(-1)!.x + all.at(-1)!.half >= 212);
+    all.forEach((b, i) => { assert.ok(b.up > 0.4 && b.up <= 1); if (i) assert.ok(b.x - b.half < all[i - 1].x + all[i - 1].half, 'no gap between two'); });
+  }
 });

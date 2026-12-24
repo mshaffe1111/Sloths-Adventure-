@@ -264,6 +264,25 @@ function drawBrace(ctx: CanvasRenderingContext2D, x: number, y: number, tx: numb
   drawPost(ctx, 0, 0, len, w, { x0: -1e9, x1: 1e9, y0: -1e9, y1: 1e9 }, flip);
   ctx.restore();
 }
+/** a board that leans down into gray water: whole over the water's top, and on the same way under it till it is gone (it ended there on its sawn end, 6-2) */
+const BOARD_DEEP = 46;
+const sunk = new Map<string, HTMLCanvasElement>();
+function braceInWater(ctx: CanvasRenderingContext2D, x: number, y: number, tx: number, ty: number, w: number, gray: number, flip = false) {
+  if (!ready.has('balt')) return;
+  // (run on along its own line to where the last of it is seen, and a hand further)
+  const low = Math.max(ty, gray + BOARD_DEEP + w), ex = x + ((tx - x) * (low - y)) / (ty - y), l = Math.min(x, ex) - w, r = Math.max(x, ex) + w;
+  ctx.save(); ctx.beginPath(); ctx.rect(l, y - w * 2, r - l, gray - y + w * 2); ctx.clip(); drawBrace(ctx, x, y, ex, low, w, flip); ctx.restore();
+  const c = cachedBake(sunk, `${Math.round(ex - x)}:${Math.round(low - y)}:${Math.round(gray - y)}:${w}:${flip}:${skyHourKey()}`, () => {
+    if (typeof document === 'undefined') return null;
+    const cv = document.createElement('canvas'), k = 2, g = (cv.width = Math.ceil((r - l) * k), cv.height = BOARD_DEEP * k, cv.getContext('2d'));
+    if (!g) return null;
+    g.scale(k, k); g.save(); g.translate(-l, -gray); drawBrace(g, x, y, ex, low, w, flip); g.restore();
+    const f = g.createLinearGradient(0, 0, 0, BOARD_DEEP); f.addColorStop(0, 'rgba(0,0,0,0.25)'); f.addColorStop(0.5, 'rgba(0,0,0,0.65)'); f.addColorStop(1, 'rgba(0,0,0,1)');
+    g.globalCompositeOperation = 'destination-out'; g.fillStyle = f; g.fillRect(0, 0, r - l, BOARD_DEEP);
+    return cv;
+  });
+  if (c) ctx.drawImage(c, l, gray, c.width / 2, BOARD_DEEP);
+}
 /** no rope is drawn thinner (px): it would be a hair */
 const ROPE_LEAST = 6;
 /** the old rope (w6Stilt.ts), from `top` down to b: `loose`, its end hangs there */
@@ -311,7 +330,9 @@ export function drawStiltDecor(ctx: CanvasRenderingContext2D, items: readonly St
   stiltArtReady();
   for (const d of items) {
     if (d.n === 'brace' && d.to) {
-      if (seen(Math.min(d.x, d.to[0]), Math.max(d.x, d.to[0]), d.b, d.to[1], view)) drawBrace(ctx, d.x, d.b, d.to[0], d.to[1], d.w, d.flip);
+      if (!seen(Math.min(d.x, d.to[0]), Math.max(d.x, d.to[0]), d.b, d.to[1], view)) continue;
+      if (gray !== undefined && d.b < gray && d.to[1] > gray + 4) braceInWater(ctx, d.x, d.b, d.to[0], d.to[1], d.w, gray, d.flip);
+      else drawBrace(ctx, d.x, d.b, d.to[0], d.to[1], d.w, d.flip);
       continue;
     }
     if (d.n === 'rope' && d.top !== undefined) {
@@ -320,7 +341,7 @@ export function drawStiltDecor(ctx: CanvasRenderingContext2D, items: readonly St
     }
     if (d.n === 'stilt') {
       const foot = d.foot ?? d.b;
-      if (seen(d.x - d.w * 1.5, d.x + d.w * 1.5, d.b, foot, view)) drawLashed(ctx, { x: d.x, top: d.b, foot, w: d.w, v: d.v ?? 0, flip: d.flip }, view);
+      if (seen(d.x - d.w * 1.5, d.x + d.w * 1.5, d.b, foot, view)) drawLashed(ctx, { x: d.x, top: d.b, foot: foot + 5, w: d.w, v: d.v ?? 0, flip: d.flip, turf: true }, view);
       continue;
     }
     if (d.n === 'post') {
