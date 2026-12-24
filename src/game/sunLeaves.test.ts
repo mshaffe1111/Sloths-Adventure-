@@ -2,7 +2,8 @@
 import './headlessDom.ts';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { FORKS } from './direct/sunHarness.ts';
+import { FORKS, SUN_PAINT_TOY, SUN_TOY, sunPaintLayout, sunToyLayout } from './direct/sunHarness.ts';
+import { chairToy } from './direct/chairsToy.ts';
 import { LastSun, Sun, SUN, sunFaults, type SunRow } from './sunLeaves.ts';
 import { sunAfterFall, sunHop, sunOldThumb, sunPlay, sunStand, sunVine } from '../../tools/inspect/sunGames.ts';
 
@@ -114,4 +115,9 @@ test('the petal beside the first vine: a straight climb goes by it, a leap that 
 });
 test('put back with his thumb still down: he stands, and the shadow with him, till a fresh push', () => {
   const q = sunOldThumb(); assert.equal(q.one.falls, 1); assert.deepEqual(q.four, q.one, 'the old thumb moved something'); assert.ok(q.fresh.x > q.four.x, 'a fresh push moves him'); assert.ok(q.then.foot > q.four.foot, 'and the shadow, a breath later');
+});
+test('on the real pictures the level has a light and an air of its own; in gray nothing of it, and the leaves are the same', () => {
+  const at = (id: string, lay: typeof sunToyLayout) => { const r = chairToy(id, lay, 'normal'); return (r.e.pieces as Array<{ kind: string; ownAir?: boolean; sun?: Sun }>).find((q) => q.kind === 'sun')!; };
+  const paint = at(SUN_PAINT_TOY, sunPaintLayout), gray = at(SUN_TOY, sunToyLayout);
+  assert.equal(paint.ownAir, true); assert.equal(gray.ownAir, false); assert.deepEqual(paint.sun!.row, gray.sun!.row);
 });

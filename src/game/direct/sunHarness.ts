@@ -9,6 +9,8 @@ import { SUN, type LeafRow, type SunRow, type SunTree } from '../sunLeaves.ts';
 
 export const SUN_TOY = '8-81';
 export const SUN_WORDS = { name: 'As the Light Goes', description: 'Up or on?' } as const;
+/** the same, on World 8's real pictures (the look, and what it costs) */
+export const SUN_PAINT_TOY = '8-82';
 export type SunToy = 'first' | 'all';
 const F = 4700;
 type Steps = ReadonlyArray<readonly [number, number, /** its width, if not the usual (px) */ number?, /** it holds so much longer (s) */ number?]>;
@@ -65,3 +67,4 @@ export const sunFirst = () => grove([BOTH, { ...SHUTS, light: -0.4 }]);
 export const sunAll = (s: Setting = 'normal') => grove(FORKS, { bough: 440, sun: 350, kept: [[565, 10], [730, 45], [895, 20], [1060, 60], [1225, 25]], land: 1340 }, s);
 export const sunLayout = (what: SunToy = 'all', s: Setting = 'normal'): DirectLayout => (what === 'first' ? sunFirst() : sunAll(s)).layout;
 export const sunToyLayout = (s: Setting): DirectLayout => sunLayout('all', s);
+export const sunPaintLayout = (s: Setting): DirectLayout => { const { gray: _gray, ...l } = sunLayout('all', s); return { ...l, beats: l.beats.map((b) => ({ ...b, ...(b.climbs ? { climbs: b.climbs.map((c) => ({ ...c, hung: c.x - 14 })) } : {}) })) }; };
