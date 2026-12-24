@@ -106,8 +106,8 @@ export function level74Layout(s: Setting, ride0 = false): DirectLayout {
   const petals = all.flatMap((f) => !f.way ? [] : [...(f.bar ? [{ x: f.x + f.way * f.bar, floor: f.y - 2 * HEAD.r + 7, n: 1 }] : []), { x: f.x + f.way * (STEP - 6), floor: f.y + 60, n: 1 }]);
   // (his flags: on the first landing, and on the floor before the hard place, 130 px toward its opening: ENG-W6BASKET)
   const hard = all.length - 1;
-  const row: HeadRow = { shut: true, path, end: { x: M, y: foot }, roll: HEAD.roll, second: SECOND_74, homes: [M - H.home, M + H.home], hollow: path[0].x - 190 };
-  const ride: Omit<Beat, 'name' | 'x0' | 'x1'> = { floors, climbs: vines.map(({ from: _k, ...v }) => v), petals, heads: [row], says: SAYS_74.map(([on, text]) => ({ x: START_74, text, on, story: 'Pokey' as const })), flags: [{ x: landings[0].x + 200, floor: landings[0].y }, { x: all[hard - 1].x + (all[hard - 1].way || 1) * 130, floor: all[hard - 1].y }],
+  const row: HeadRow = { house: { left: 4440, right: 7600, top: H.y - 719, lip: { x: M + H.gap, y: lip }, mouth: { x: H.x - H.closed + 2, y: H.y - 396 } }, shut: true, path, end: { x: M, y: foot }, roll: HEAD.roll, second: SECOND_74, homes: [M - H.home, M + H.home], hollow: path[0].x - 190 };
+  const ride: Omit<Beat, 'name' | 'x0' | 'x1'> = { floors: floors.map((f) => ({ ...f, kit: true as const })), climbs: vines.map(({ from: _k, ...v }) => v), petals, heads: [row], says: SAYS_74.map(([on, text]) => ({ x: START_74, text, on, story: 'Pokey' as const })), flags: [{ x: landings[0].x + 200, floor: landings[0].y }, { x: all[hard - 1].x + (all[hard - 1].way || 1) * 130, floor: all[hard - 1].y }],
     // THE TWO BODIES, their palms and the green vine (ENG-STEPFOOT's, twoBodies.ts)
     twoBodies: { x: M, floor: foot, sky: lip },
     // (and the great voice's word for this level, on the way out, past his last look back at the two of them: ENG-W6HERD's, litWord.ts)
@@ -123,7 +123,7 @@ export function level74Layout(s: Setting, ride0 = false): DirectLayout {
     flags: [{ x: S.x0 - 820, floor: G }],
     slide: { cuts: CUTS_74, breaks: S, out: { x: H.x - H.closed, y: H.y - 400 }, flag: { x: H.x - H.closed + 42, floor: H.y - H.ledge } },
   };
-  return { width, height, spawn: ride0 ? { x: H.x - 230, floor: H.y - H.ledge } : { x: 220, floor: G }, exit: { x: right, floor: lip }, gray: true,
+  return { width, height, spawn: ride0 ? { x: H.x - 230, floor: H.y - H.ledge } : { x: 220, floor: G }, exit: { x: right, floor: lip },
     // (it rains over the court while he is in the halls; as his head comes over the broken edge the rain stops and it is noon, for good: the lead, 12-24)
     hourOut: { set: 'w7noon', over: lip + 90, from: last.y + slab, to: lip - 20 }, lean: true, /* (his way winds: by x the flag on floor 17 lies left of the one on 13, and by height the hall's is no further than the start) */ flagsMet: true, beats: [{ name: 'the hall and his slide', x0: 0, x1: START_74, ...hall }, { name: 'the ride and the way up', x0: START_74, x1: width, ...ride }] };
 }
