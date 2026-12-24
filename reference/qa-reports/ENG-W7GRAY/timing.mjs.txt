@@ -1,0 +1,37 @@
+// what a level asks of the canvas WHILE IT IS PLAYED: a bot's road (roads/<id>.json, zzroad.mts) pressed again on the page, every 3rd frame counted; seconds judged (10 counted frames), the draw check's own numbers
+import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url'; import { createRequire } from 'node:module';
+const { chromium } = createRequire(import.meta.url)('playwright'); const here = path.dirname(fileURLToPath(import.meta.url));
+const { SourceMapConsumer } = createRequire(import.meta.url)(path.join(here, '..', '..', 'node_modules', 'source-map-js'));
+const [port, orient, id0, out, every = '1'] = process.argv.slice(2), id = id0.split('.')[0], { src, road } = JSON.parse(fs.readFileSync(path.join(here, 'roads', `${id0}.json`), 'utf8')), sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const b = await chromium.launch(), ctx = await b.newContext({ viewport: orient === 'port' ? { width: 400, height: 880 } : { width: 880, height: 400 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true });
+await ctx.route(/script\.google\.com/, (r) => r.abort()); await ctx.addInitScript({ path: path.join(here, 'instrument.js') });
+if (process.env.NOSEEN) await ctx.addInitScript(() => { globalThis.__noSeen = true; }); const p = await ctx.newPage(), errs = []; p.on('pageerror', (e) => errs.push(e.message.slice(0, 140)));
+await p.goto(`http://127.0.0.1:${port}/?lessons=off&layout=1`, { timeout: 200000 });
+for (let i = 0; i < 400 && !(await p.evaluate(() => typeof window.__play === 'function').catch(() => false)); i++) await sleep(300);
+await sleep(2500); let ok = false;
+for (let k = 0; k < 8 && !ok; k++) { await p.evaluate((s) => window.__play(s, 1), id).catch(() => {}); await sleep(4000); ok = await p.evaluate((s) => window.__engine?.()?.currentStage?.config?.id === s, id).catch(() => false); }
+if (!ok) { console.log(id, orient, 'NOT BUILT', errs.slice(0, 2)); process.exit(2); }
+await sleep(3000);
+await p.evaluate(async ([id, src]) => {
+  const mine = window.__engine(), rp = await import('/src/game/realPlay.ts'), tf = await import('/src/game/threadFixtureStage.ts'), { DIRECT_LEVELS } = await import('/src/game/direct/registry.ts'); mine.stop?.(); globalThis.__headlessCtx = mine.ctx;
+  const lvl = tf.threadFixtureFor(id), lay = tf.toyLayoutOf(id); if (lvl) DIRECT_LEVELS[id] ??= { id, layouts: [{ normal: lay('normal'), easy: lay('easy') }] };
+  const sim = lvl ? rp.withFixtureConfig(lvl, () => new rp.RealPlay(id, 1)) : new rp.RealPlay(id, 1), e = sim.e; sim.input.source = src; sim.safe = false;
+  for (const k of Object.getOwnPropertyNames(e)) if (typeof Object.getPrototypeOf(e)[k] === 'function' && !['guide', 'loseLife', 'helpAsk'].includes(k)) delete e[k];
+  e.canvas = mine.ctx.canvas; e.ctx = mine.ctx; window.__sim = sim; e.quality = 0; e.resizeCanvas(); window.__perf.main = e.canvas; window.requestAnimationFrame = () => 0; e.isPaused = false; e.loseLife = () => {}; for (let i = 0; i < 40; i++) e.render(); 
+}, [id, src]);
+const T = []; let off = 0;
+for (let i = 0; i < road.length; i += 90) {
+  const r = await p.evaluate(([part, at]) => {
+    const sim = window.__sim, { p } = sim, e = sim.e, T = []; let off = 0;
+    for (let i = 0; i < part.length; i++) {
+      const [x, y, , pad] = part[i]; if (pad.op) { const G = e.pieces.find((z) => z.kind === 'copyHand' && z.fight); if (G) { if (pad.op === 'broken') G.fight.awake = true; if (pad.op === 'after') G.holes.done = true; G.fight.part = pad.op; } }
+      e.lives = 9; if (p.maxHp) p.hp = p.maxHp; sim.frame(pad); if (Math.abs(p.x - x) > 4 || Math.abs(p.y - y) > 4) { p.x = x; p.y = y; off++; }
+      if (e.quality !== 0) { e.quality = 0; e.resizeCanvas(); }
+      const u = performance.now(); e.render(); e.ctx.getImageData(0, 0, 1, 1); T.push(+(performance.now() - u).toFixed(1));
+    }
+    return { T, off };
+  }, [road.slice(i, i + 90), i]);
+  T.push(...r.T); off += r.off;
+}
+fs.writeFileSync(out, JSON.stringify(T)); const q = [...T.slice(30)].sort((a, c) => a - c); console.log(id0, orient, `off ${off}`, `middle ${q[q.length >> 1]} p95 ${q[Math.floor(q.length * 0.95)]} worst ${q.at(-1)} over 50 ms: ${q.filter((v) => v > 50).length}, over 85: ${q.filter((v) => v > 85).length}`);
+await b.close(); process.exit(0);
