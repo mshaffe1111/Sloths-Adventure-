@@ -11,8 +11,8 @@ const DEEP = '#10161c';
 function bake(r: SwoopRow): Pic[] {
   const c = crestsOf(r), T = treetopsOf(r), out: Pic[] = [];
   const clumps: Array<{ x: number; y: number; s: number; k: number }> = [];
-  for (let x = c[0].x - SWOOP_ENDS - 700, k = 0, far = 0; x < c[c.length - 1].x + SWOOP_ENDS + 700; x += 2) { const s = T.slope(x); far += 2 * Math.hypot(1, s); if (far >= EVERY) { far = 0; clumps.push({ x, y: T.at(x), s, k: k++ }); } }
-  const cuts = [c[0].x - SWOOP_ENDS - 600, ...c.map((q) => q.x), c[c.length - 1].x + SWOOP_ENDS + 600];
+  for (let x = c[0].x - SWOOP_ENDS - 1420, k = 0, far = 0; x < c[c.length - 1].x + SWOOP_ENDS + 1420; x += 2) { const s = T.slope(x); far += 2 * Math.hypot(1, s); if (far >= EVERY) { far = 0; clumps.push({ x, y: T.at(x), s, k: k++ }); } }
+  const cuts = [c[0].x - SWOOP_ENDS - 1300, ...c.map((q) => q.x), c[c.length - 1].x + SWOOP_ENDS + 1300];
   for (let i = 0; i < cuts.length - 1; i++) {
     const x0 = cuts[i], x1 = cuts[i + 1]; let hi = 1e9, lo = -1e9;
     for (let x = x0; x <= x1; x += 10) { const y = T.at(x); hi = Math.min(hi, y); lo = Math.max(lo, y); }
