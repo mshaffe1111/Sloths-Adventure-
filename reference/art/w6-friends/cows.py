@@ -20,6 +20,11 @@ def join(o, a, b, r=9):
     """two shapes grown together: no seam where the head meets the neck"""
     u = np.maximum(a, b); g = cv2.GaussianBlur(u.astype(np.float32), (0, 0), r * S * .5); return np.maximum(u, smooth(.52, .58, g) * (cv2.GaussianBlur(a.astype(np.float32), (0, 0), r * S) * cv2.GaussianBlur(b.astype(np.float32), (0, 0), r * S) > .012))
 def pts(d): return points(d, 18)
+def flipper(o, m, base, seed, root, along, cuts=(), nails=(), line=2.8, tall=11, wide=15):
+    """a flipper that grows out of the shoulder: no line and no edge at its root (root: where it is all shoulder still, along: over how many px it comes out, downward)"""
+    t = Sheet(o.x, o.y, o.w, o.h, seed); shadow(t, m, -2, 3, 3, .45); flesh(t, m, dome(t, m, tall, wide, 1.5), base, seed, cuts, line=line)
+    for q in nails: paint(t, q, (214, 208, 188)); outline(t, q, 1.1)
+    o.over(t.rgb, t.a * smooth(root, root + along, t.gy + t.noise(9, 3) * 1.2))
 class Head:
     """her head in its own px: about 80 wide, looking right; put down by a turn, a size and a place"""
     def __init__(s, o, face, baby, T, k, base): s.o, s.face, s.baby, s.T, s.k, s.base = o, face, baby, T, k, base; s.wide = {'wide': 1., 'half': .5}.get(face, 0.); s.up = -(6.5 if baby else 10) * s.wide if face != 'out' else -9
@@ -53,21 +58,21 @@ class Head:
         paint(o, cv2.GaussianBlur(s.e(ex - 6, ey + 15, 7, 4.6), (0, 0), 1.8 * S * k), (206, 126, 112), .42)
 def algae(o, m, spots, seed):
     for i, (x, y, rx, ry) in enumerate(spots): a = smooth(1.1, .5, np.hypot((o.gx - x) / rx, (o.gy - y) / ry) + o.noise(5, seed + i) * .28); paint(o, a * m, (104, 124, 66), .42); paint(o, a * m * smooth(.3, 1.2, o.noise(2.4, seed + i + 9)), (142, 160, 84), .5)
-BODY = 'M34 126 C46 84 66 44 108 41 L238 40 C264 42 280 58 286 88 C288 124 258 152 204 158 C140 164 78 154 34 132 Z'
+BODY = 'M44 112 C58 84 74 46 112 41 L238 40 C264 42 280 58 286 88 C288 124 258 152 204 158 C146 165 88 158 44 134 Z'
+TAIL = 'M62 108 C50 100 40 90 25 88 C6 86 0 104 2 121 C4 140 18 152 36 148 C48 145 56 140 64 138 Z'
 def cow(name, face, baby, k):
     base = BABY if baby else ADULT; box = (0, 0, 336, 176) if not baby else (0, 0, 221, 113)
     def f(o):
         T = lambda p: [(x * k, y * k) for x, y in p]; M = lambda d, w=0.: o.mask([T(p) for p in pts(d)], w); G = lambda d, w: o.groove(' '.join('M' + ' L'.join(f'{x:.2f} {y:.2f}' for x, y in T(p)) for p in pts(d)), w * (k + .15), .3)
-        tail = M('M48 120 C30 98 4 98 3 122 C2 148 28 152 50 138 Z'); flesh(o, tail, dome(o, tail, 10 * k, 16 * k, 1.5), tuple(c * .86 for c in base), 11, [(G('M10 116 Q22 118 34 124', 1.6), 2), (G('M9 128 Q22 129 34 130', 1.6), 2)])
-        hk = 1.28 * k if baby else 1.; H = Head(o, face, baby, rot(0, hk, (276 * k, 54 * k) if baby else (281, 59)), hk, base); b = np.maximum(M(BODY), M('M246 60 L300 84 C309 108 284 144 226 155 L200 130 Z')); m = join(o, b, H.shape(), 10 * k); h = dome(o, m, 40 * k, 60 * k, 5 * k) + 6 * k * o.bump(200 * k, 96 * k, 60 * k, 40 * k)
-        cuts = [(G(d, w), q) for d, w, q in (('M252 52 Q238 84 250 124', 2.4, 4), ('M238 58 Q222 90 234 134', 2., 3), ('M264 104 Q262 122 250 136', 2., 3), ('M92 84 Q80 106 90 132', 1.8, 2.2), ('M196 74 Q188 92 194 112', 1.5, 1.6))]
+        hk = 1.28 * k if baby else 1.; H = Head(o, face, baby, rot(0, hk, (276 * k, 54 * k) if baby else (281, 59)), hk, base); b = join(o, np.maximum(M(BODY), M('M246 60 L300 84 C309 108 284 144 226 155 L200 130 Z')), M(TAIL), 12 * k); m = join(o, b, H.shape(), 10 * k); h = dome(o, m, 40 * k, 60 * k, 5 * k) + 6 * k * o.bump(200 * k, 96 * k, 60 * k, 40 * k)
+        cuts = [(G(d, w), q) for d, w, q in (('M252 52 Q238 84 250 124', 2.4, 4), ('M238 58 Q222 90 234 134', 2., 3), ('M264 104 Q262 122 250 136', 2., 3), ('M96 80 Q84 104 94 132', 1.8, 2.2), ('M66 100 Q58 118 66 138', 1.9, 2.6), ('M10 108 Q26 112 44 118', 1.5, 1.8), ('M8 122 Q26 122 44 125', 1.5, 1.8), ('M13 137 Q28 132 44 131', 1.5, 1.8), ('M196 74 Q188 92 194 112', 1.5, 1.6))]
         flesh(o, m, h, base, 21 + baby, cuts, line=3.1 if not baby else 2.8)
         if not baby:  # (old scars, long healed)
             for d in ('M118 76 L136 98', 'M127 73 L144 94', 'M136 71 L150 88'): g = G(d, 1.7); paint(o, g, (196, 198, 190), .75); paint(o, np.clip(nd.shift(g, (-1.3 * S, -.6 * S), order=1) - g, 0, 1), (60, 60, 62), .4)
         algae(o, m, [(x * k, y * k, rx * k, ry * k) for x, y, rx, ry in ((74, 92, 17, 11), (156, 62, 26, 8), (214, 70, 16, 8), (104, 128, 14, 7))][:4 if not baby else 2], 61)
         line = [(x * k, (40 + (abs((x - 170) / 88) ** 4) * 5) * k) for x in np.linspace(84, 254, 30)]; hang(o, line, 71 + baby, .8 * (k + .12), .62, 3.4 * k)
-        fl = M('M212 116 C230 130 240 152 229 170 C213 176 196 154 192 126 Z'); shadow(o, fl, -2 * k, 3 * k, 3 * k, .45); flesh(o, fl, dome(o, fl, 11 * k, 15 * k, 1.5), tuple(c * .9 for c in base), 15, [(G('M204 126 Q218 142 222 160', 1.6), 2)], line=2.8)
-        for x, y in ((218, 169), (224, 168), (229, 164)): q = o.mask([T([(x + 2.7 * math.cos(t), y + 2.1 * math.sin(t)) for t in np.linspace(0, TAU, 20, False)])]); paint(o, q, (214, 208, 188)); outline(o, q, 1.1)
+        fl = M('M190 92 C206 88 224 94 232 112 C242 134 244 158 231 170 C214 177 199 156 194 134 C190 118 186 104 190 92 Z'); nails = [o.mask([T([(x + 2.7 * math.cos(t), y + 2.1 * math.sin(t)) for t in np.linspace(0, TAU, 20, False)])]) for x, y in ((219, 170), (225.5, 169), (231, 164.5))]
+        flipper(o, fl, tuple(c * .93 for c in base), 15, 104 * k, 26 * k, [(G('M210 132 Q221 146 224 162', 1.6), 2), (G('M202 130 Q208 146 214 156', 1.3), 1.6)], nails, tall=11 * k, wide=15 * k)
         H.draw()
     F[name] = (f, box)
 def peek(name, face, baby):
@@ -81,27 +86,27 @@ def tail(name):
 def shoulders(name, face, vine):
     """6-9: the old one, her head and shoulders out of the water"""
     def f(o):
-        k = 1.36; H = Head(o, face, False, rot(-.06, k, (180, 64)), k, ADULT); b = o.mask('M3 114 C18 62 78 42 138 34 C196 26 240 60 236 98 C230 124 210 130 194 138 C150 162 50 166 3 116 Z'); m = join(o, b, H.shape(), 13); cuts = [(o.groove(d, w, .5), q) for d, w, q in (('M146 42 Q128 78 142 124', 2.8, 4.4), ('M128 48 Q108 84 122 132', 2.4, 3.4), ('M168 112 Q164 126 150 136', 2.4, 3), ('M58 76 Q44 100 56 132', 2., 2.4))]
+        k = 1.36; H = Head(o, face, False, rot(-.06, k, (180, 64)), k, ADULT); b = o.mask('M48 98 C62 62 92 42 138 34 C196 26 240 60 236 98 C230 124 210 130 194 138 C150 160 90 160 48 126 Z'); b = join(o, b, o.mask('M58 94 C46 84 34 76 22 78 C5 81 1 98 3 114 C5 132 18 141 33 137 C44 134 52 130 60 127 Z'), 13); m = join(o, b, H.shape(), 13); cuts = [(o.groove(d, w, .5), q) for d, w, q in (('M146 42 Q128 78 142 124', 2.8, 4.4), ('M128 48 Q108 84 122 132', 2.4, 3.4), ('M168 112 Q164 126 150 136', 2.4, 3), ('M84 70 Q72 100 84 136', 2., 2.4), ('M62 92 Q55 110 62 128', 2., 2.6), ('M10 100 Q26 104 42 108', 1.6, 1.8), ('M9 114 Q26 113 42 115', 1.6, 1.8), ('M15 127 Q28 122 42 121', 1.6, 1.8))]
         flesh(o, m, dome(o, m, 46, 60, 6), ADULT, 21, cuts, line=3.2)
-        for d in ('M70 66 L88 90', 'M80 62 L97 85', 'M90 59 L104 78'): g = o.groove(d, 1.9, .3); paint(o, g, (196, 198, 190), .75); paint(o, np.clip(nd.shift(g, (-1.3 * S, -.6 * S), order=1) - g, 0, 1), (60, 60, 62), .4)
-        algae(o, m, [(44, 92, 20, 12), (112, 58, 24, 9), (100, 126, 18, 8)], 61); xs = np.linspace(26, 150, 24); hang(o, [(x, np.interp(x, [r[0] for r in TOP], [r[1] for r in TOP])) for x in xs], 71, .85, .7, 3)
-        fl = o.mask('M160 112 C154 140 146 156 126 158 C114 146 120 128 136 106 Z'); shadow(o, fl, -2, 3, 3, .45); flesh(o, fl, dome(o, fl, 13, 17, 2), tuple(c * .9 for c in ADULT), 15, [(o.groove('M146 116 Q138 134 130 148', 1.8, .3), 2)])
-        if vine: v = o.mask('M212 90 L246 82 L247 94 L214 102 Z', .4); flesh(o, v, dome(o, v, 5, 6, 1), (196, 176, 138), 51, [(o.groove(f'M{x} 84 L{x + 4} 100', 1.2, .2), 2) for x in (222, 230, 238)], line=2., wet=0)
+        for d in ('M92 66 L108 90', 'M101 61 L116 84', 'M110 58 L122 76'): g = o.groove(d, 1.9, .3); paint(o, g, (196, 198, 190), .75); paint(o, np.clip(nd.shift(g, (-1.3 * S, -.6 * S), order=1) - g, 0, 1), (60, 60, 62), .4)
+        algae(o, m, [(74, 84, 15, 9), (128, 54, 20, 8), (104, 130, 18, 8), (22, 92, 10, 6)], 61); xs = np.linspace(76, 152, 20); hang(o, [(x, np.interp(x, [r[0] for r in TOP], [r[1] for r in TOP])) for x in xs], 71, .85, .7, 3)
+        fl = o.mask('M172 92 C160 86 142 90 134 104 C122 124 112 146 126 158 C146 158 158 140 166 120 C170 108 174 100 172 92 Z'); flipper(o, fl, tuple(c * .93 for c in ADULT), 15, 100, 24, [(o.groove('M150 118 Q140 136 131 149', 1.8, .3), 2)], tall=13, wide=17)
         H.draw()
-        if vine: v = o.mask('M205 91 L222 87 L224 99 L207 103 Z', .4); flesh(o, v, dome(o, v, 5, 6, 1), (196, 176, 138), 53, [(o.groove('M212 90 L215 102', 1.2, .2), 2)], line=2., wet=0)
+        if vine:  # (the vine's end, tight across her mouth, under the soft muzzle)
+            v = o.mask('M203 97 C216 101 232 99 250 90 L250 101 C234 110 216 112 203 108 Z', .4); shadow(o, v, 0, 1.6, 1.4, .5); flesh(o, v, dome(o, v, 5, 6, 1), (196, 176, 138), 51, [(o.groove(f'M{x} {97 - (x - 210) * .1} L{x + 4} {110 - (x - 210) * .1}', 1.2, .2), 2) for x in (209, 217, 225, 233, 241)], line=2.2, wet=0)
     F[name] = (f, (0, 0, 250, 160))
-TOP = points('M3 114 C18 62 78 42 138 34 C196 26 236 60 232 92', 18)[0]
+TOP = points('M48 98 C62 62 92 42 138 34 C196 26 236 60 232 92', 18)[0]
 def young(name, face, turn):
     """6-9: her calf at the top of the water"""
     def f(o):
-        k = .8; H = Head(o, face, True, rot(turn, k, (93, 42)), k, BABY); b = o.mask('M5 70 C18 38 56 28 82 24 C110 22 124 48 114 66 C104 78 96 80 88 86 C60 102 24 100 5 70 Z'); m = join(o, b, H.shape(), 9); flesh(o, m, dome(o, m, 27, 36, 4), BABY, 22, [(o.groove('M76 30 Q62 54 72 84', 2, .4), 3), (o.groove('M64 34 Q50 58 60 88', 1.7, .4), 2.4)], line=2.8); algae(o, m, [(34, 58, 13, 8)], 63); hang(o, [(26, 45), (40, 37), (54, 32), (66, 28)], 73, .5, .6, 2)
-        fl = o.mask('M78 76 C72 98 64 104 51 103 C46 92 50 82 60 70 Z'); shadow(o, fl, -1, 2, 2, .45); flesh(o, fl, dome(o, fl, 8, 11, 1.2), tuple(c * .9 for c in BABY), 15, line=2.5); H.draw()
+        k = .8; H = Head(o, face, True, rot(turn, k, (93, 42)), k, BABY); b = o.mask('M26 58 C36 36 60 28 82 24 C110 22 124 48 114 66 C104 78 96 80 88 86 C64 100 44 92 26 76 Z'); b = join(o, b, o.mask('M32 56 C26 50 20 46 14 48 C4 51 1 60 2 69 C4 80 12 85 21 82 C27 80 31 78 35 76 Z'), 8); m = join(o, b, H.shape(), 9); flesh(o, m, dome(o, m, 27, 36, 4), BABY, 22, [(o.groove('M76 30 Q62 54 72 84', 2, .4), 3), (o.groove('M64 34 Q50 58 60 88', 1.7, .4), 2.4)], line=2.8); algae(o, m, [(46, 52, 11, 7)], 63); hang(o, [(38, 41), (48, 35), (58, 31), (68, 28)], 73, .5, .6, 2)
+        fl = o.mask('M84 62 C76 58 64 62 60 70 C52 84 44 96 51 103 C66 104 74 92 80 78 C83 72 86 66 84 62 Z'); flipper(o, fl, tuple(c * .93 for c in BABY), 15, 68, 15, line=2.5, tall=8, wide=11); H.draw()
     F[name] = (f, (0, 0, 136, 104))
 F = {}
 for q in ('calm', 'blink', 'half', 'wide', 'chew', 'in', 'out'): cow('manatee-' + q, q, False, 1.)
 for q in ('calm', 'blink', 'half', 'wide'): cow('calf-' + q, q, True, .64)
 for b, n in ((False, 'manatee'), (True, 'calf')): peek(n + '-peek', 'calm', b); peek(n + '-peek-wide', 'wide', b)
-tail('tail'); shoulders('manatee0', 'chew', False); shoulders('manatee1', 'vine', True); young('calf0', 'up', -.2); young('calf1', 'tight', .02)
+tail('tail'); shoulders('manatee0', 'chew', False); shoulders('manatee1', 'vine', False); young('calf0', 'up', -.2); young('calf1', 'tight', .02)
 def go(n): f, b = F[n]; o = Sheet(*b, seed=sum(map(ord, n.split('-')[0]))); f(o); o.save(f'{sys.argv[1]}/{n}.png'); return n
 if __name__ == '__main__':
     from multiprocessing import Pool

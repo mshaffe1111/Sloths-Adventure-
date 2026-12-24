@@ -1,7 +1,7 @@
 """the friends' pictures -> friends69.webp + friends69.json: python3 pack.py <dir>"""
 import sys, json, os
 from PIL import Image
-D = sys.argv[1]; N = {'turtle0': 'turtle0', 'turtle1': 'turtle1', 'turtlePull0': 'turtlePull', 'heron0': 'heron', 'heronPull0': 'heronPull', 'calf0': 'calf0', 'calf1': 'calf1', 'manatee0': 'manatee0', 'manatee1': 'manatee1'}
+D = sys.argv[1]; N = {'turtle0': 'turtle0', 'turtle1': 'turtle1', 'turtlePull0': 'turtlePull', 'heron0': 'heron', 'heronPull0': 'heronPull', 'calf0': 'calf0', 'calf1': 'calf1', 'manatee0': 'manatee0', 'manatee1': 'manatee1', **{n + str(i): n + str(i) for n, k in (('lurk', 4), ('peep', 2), ('under', 2), ('spear', 1)) for i in range(k)}}
 I = [(k, Image.open(f'{D}/{f}.png')) for k, f in N.items() if os.path.exists(f'{D}/{f}.png')]; I.sort(key=lambda q: -q[1].height); W = 1024; x = y = h = 0; at = {}
 for n, i in I:
     if x + i.width > W: x, y, h = 0, y + h + 4, 0

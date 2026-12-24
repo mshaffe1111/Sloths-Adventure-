@@ -5,10 +5,16 @@ to stand beside them (`cows.py`): wet skin, folds at the neck, old scars, algae,
 **6-3 (and every level with neighbours): `neighbours.webp` in place of `src/assets/w6/neighbours.webp`** (270 -> about 375 KB). Same names, same rects: neighboursAtlasData.ts stays. 17 frames are new.
 One frame more, at (1736, 0) 304 x 72: his neck. `neighboursArt.patch`: the neck is laid along its bend in 40 slices of that frame in place of three thick strokes. The bend is the engine's, unchanged.
 If somebody runs `standins.mjs` again, it writes the flat ones over this sheet: take it out, or have it leave the file alone.
-**6-9: `friends69.webp` (91 KB) + `friends69.json` + `friendsPaint.ts`, and `roofLeafArt.patch`** (3 lines: `pic()` asks for the painted one first). Names and sizes are ROOF_FRAMES' own; nothing else moves.
+**6-9: `friends69.webp` (165 KB) + `friends69.json` + `friendsPaint.ts`, and `roofLeafArt.patch`** (3 lines: `pic()` asks for the painted one first). Names and sizes are ROOF_FRAMES' own; nothing else moves.
 `loadFriends()` with the stage's other pictures; my patch throws the baked ones away once it is in.
 - Eyes in the dark, from the middle and the foot (roofLeafPiece.ts EYES): turtle dx 21, up 26; heron dx 19, up 131; calf dx 27, up 71; manatee dx 61, up 110.
 - 6-9's turtle is 96 px wide, 6-3's 160: the levels' own sizes, I left them.
+
+**6-2: the otter under the gray and his spear** (`in-6-2.jpg`; `reaver.py`). He is Matt's own Marsh Reaver (reaver-anim.webp), sculpted, because Matt has no picture of him that looks at us. In the same
+`friends69.webp`; `theVArt.patch` and `ringsArt.patch`: three lines each, the painted picture is asked for first. Names and sizes are V_FRAMES' and RINGS_FRAMES' own: lurk 0 to 2, peep, under, spear.
+- NEW, `lurk3`: caught nothing, he sulks. The engine never asks for it yet: V_FRAMES.lurk n: 4, and drawLurk's `i = 3` for the second or so after a miss, before he goes. I forced it for the picture.
+- His eyes look up and to the spear in the picture itself; they don't follow Pokey's feet. If they shall, I give the pupils as a piece of their own.
+- `peep` and `under` (at night) I have only seen on my own sheet, never in the level.
 
 **Not checked:** frame time (40 slices for each heron on the screen), drawcheck, no tests; HERON_TOP (heronTop.ts) is measured off the sheet: his head is the same picture, but the sheet's fingerprint in it is
 new, so `headTop.py` has to run again. The inventory's rows. I judged stills, not play.

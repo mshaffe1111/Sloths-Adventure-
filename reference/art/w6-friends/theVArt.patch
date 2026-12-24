@@ -1,0 +1,25 @@
+--- a/src/game/theVArt.ts
++++ b/src/game/theVArt.ts
+@@ -5,6 +5,7 @@
+  * Read by SHAPE and MOTION: the wake is one soft V that points where he goes and closes up when he stops, never round as the warning's rings are;
+  * a root to hang from has barnacles and drips under it where he can reach, straw where he cannot; high bark has tufts of dry grass; the mud is a brown bank that stands out of the water.
+  */
++import { drawFriend, loadFriends } from './friendsPaint.ts';
+ import { toClay } from './mudArt.ts';
+ import { layHour, skyHour, skyHourKey, type SkyHour } from './skyHours.ts';
+ type G = CanvasRenderingContext2D;
+@@ -40,7 +41,7 @@
+   const g = c.getContext('2d');
+   if (!g) return null;
+   g.scale(DENSITY, DENSITY);
+-  PAINT[name](g, f.w, f.h, i);
++  if (!drawFriend(g, name, i, f.w, f.h)) PAINT[name](g, f.w, f.h, i);
+   baked.set(key, c);
+   return c;
+ }
+@@ -383,3 +384,5 @@
+   if (state === 'in') { put(ctx, 'bubble', x, water + 2, 0.9); return; }
+   put(ctx, 'fruit', x + (state === 'hang' ? sway : 0), y + f.h / 2);
+ }
++
++void loadFriends().then(() => { for (const k of [...baked.keys()]) if (/^(lurk|peep\d|under)/.test(k)) baked.delete(k); });
