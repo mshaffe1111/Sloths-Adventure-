@@ -4,6 +4,7 @@
  * from his picture is made once, as his sheet comes in, never in a frame.
  */
 import { canvasLost } from './canvasLost.ts';
+import { SENTRY } from './sentryMan.ts';
 import { SENTRY_FRAMES, SENTRY_SEQ, type SentryFrame } from './sentryAnimData.ts';
 import { SENTRY_H, sentryReady, sentrySheet } from './sentrySprite.ts';
 import type { Gift, Man } from './sentryMan.ts';
@@ -92,7 +93,7 @@ function dust(g: G, deep: number) {
 /** him: his feet at (m.x, m.y); `t` the game's time */
 export function drawSentryMan(g: G, m: Man, t: number): void {
   const pic = make(); if (!pic) { g.fillStyle = '#6f706a'; g.fillRect(m.x - 17, m.y - 74, 34, 74); return; }
-  const shiver = m.phase === 'shivers' ? Math.sin(m.t * 70) * 1.5 * (1 - m.t / 0.7) : m.phase === 'hears' && m.t < 0.18 ? Math.sin(m.t * 60) * 0.8 : m.ears > 0 ? Math.sin(m.ears * 45) * 2.4 : 0, ah = m.sneeze > 0 ? 1 - m.sneeze / 0.8 : 0, stir = m.stir > 0 ? Math.sin((1 - m.stir / 0.7) * Math.PI) : 0, yawn = m.yawn ? Math.sin((1 - m.yawn / 1.3) * Math.PI) ** 0.7 : 0;
+  const shiver = m.phase === 'shivers' ? Math.sin(m.t * 70) * 1.5 * (1 - m.t / 0.7) : m.phase === 'hears' && m.t < 0.18 ? Math.sin(m.t * 60) * 0.8 : m.ears > 0 ? Math.sin(m.ears * 45) * 2.4 : 0, ah = m.sneeze > 0 ? 1 - m.sneeze / 0.8 : 0, stir = m.stir > 0 ? Math.sin((1 - m.stir / 0.7) * Math.PI) : 0, yawn = m.yawn ? Math.sin((1 - m.yawn / SENTRY.yawn) * Math.PI) ** 0.7 : 0;
   g.save(); g.translate(m.x + shiver, m.y);
   // (his shadow stays on the floor when he hops)
   const up = m.up ?? 0; g.fillStyle = 'rgba(0, 0, 0, 0.22)'; g.beginPath(); g.ellipse(0, 1 + up, 26 - up * 0.2, 4.5, 0, 0, 7); g.fill();

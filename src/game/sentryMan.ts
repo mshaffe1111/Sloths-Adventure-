@@ -29,8 +29,8 @@ export const SENTRY = {
   hurry: 300,
   /** on the plate he sneezes, if he was in the sand (s) */
   sneeze: 0.8,
-  /** nobody woke him, and he came by himself: he yawns as he comes, and once more on the plate (s) */
-  yawn: 1.3,
+  /** nobody woke him, and he came by himself: he yawns as he comes, and once more on the plate: his mouth opens once, as the gates' in 7-1 (s) */
+  yawn: 0.9,
   /** has Pokey stood still so long right behind a cracked tile, they come over it all the same, and past him if there is no room behind him (s) */
   patient: 1,
   /** before a cracked tile he stops and looks down at it (s) */
