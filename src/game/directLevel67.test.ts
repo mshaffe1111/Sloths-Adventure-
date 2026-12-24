@@ -151,3 +151,32 @@ test('and with the cellar full he swims to those two: down the opening, under, a
   for (let i = 0; i < 500; i++) { const p = sim.p, u = p.x < 2420; sim.frame({ down: u && p.y < 1935, right: p.x < 2700 && (p.y > 1900 || !u) }); assert.ok(Math.abs(sim.p.x - was) < 40, `thrown from x ${Math.round(was)} to ${Math.round(sim.p.x)}`); was = sim.p.x; }
   assert.ok(two.every((c: { collected: boolean }) => c.collected), `he is at ${Math.round(sim.p.x)}, ${Math.round(sim.p.y)}, with ${two.filter((c: { collected: boolean }) => c.collected).length}`);
 });
+
+test('Normal: the two places where he lets go of a blunt root onto a lower one are no luck: his thumb may go to the side three frames after he lets go, at both. Easy asks neither', () => {
+  const m = stage('normal').clawRoots!, blunt = m.filter((r) => r.x0 > 8000 && r.stumps?.some((q) => q.x0 - r.x0 > 200));
+  assert.equal(blunt.length, 2);
+  assert.equal(stage('easy').clawRoots!.filter((r) => r.x0 > 8000 && r.stumps?.some((q) => q.x0 - r.x0 > 200)).length, 0);
+  for (const r of blunt) {
+    const low = m.find((q) => q.x0 === r.x1)!;
+    assert.ok(low, `under the end of the root at x ${r.x0} another begins`);
+    for (const late of [0, 1, 2, 3]) {
+      const sim = new RealPlay('6-7', 1);
+      sim.stand(r.x0 + 190, r.y - 2);
+      for (let i = 0; i < 32; i++) sim.frame({ down: i >= 8 });
+      for (let i = 0; i < 90 && sim.p.x < r.x1 - 18; i++) sim.frame({ right: true });
+      for (let i = 0; i < 5; i++) sim.frame({});
+      assert.ok(sim.p.hanging, `he hangs under the end of the root at x ${r.x0}`);
+      for (let i = 0; i < 3; i++) sim.frame({ down: true });
+      let on = false;
+      for (let i = 0; i < 45 && !on; i++) { sim.frame({ right: i >= late }); on = sim.p.grounded && Math.abs(sim.p.y - low.y) < 6; }
+      assert.ok(on, `the root at x ${r.x0}, ${late} frames late: he falls past`);
+    }
+  }
+});
+test('flags: under 2,300 px apart, the first counted from x 0, the last under 2,000 from the door (levels.test.ts says it of every level)', () => {
+  for (const s of SETTINGS) {
+    const st = stage(s), at = [0, ...(st.checkpoints ?? []).map((c) => c.x).sort((a, b) => a - b)];
+    at.slice(1).forEach((x, i) => assert.ok(x - at[i] < 2300, `${s}: ${at[i]} to ${x}`));
+    assert.ok(st.exitTotemX - at.at(-1)! < 2000);
+  }
+});
