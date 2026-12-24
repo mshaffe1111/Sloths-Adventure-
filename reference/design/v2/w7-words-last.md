@@ -3,6 +3,8 @@
 READ, not played: the level files as they stand this noon (71 to 74 and 76 on t-direct-58, 75 on t-direct-63, 77 on t-direct-62, 78 on t-direct-56, 79 on t-direct-59, 7-10 on t-direct-65), and on my own branch wayside, finds, journal, clues, the world's opening chapter and its halfway scene.
 **OUT** = the line goes. **IN** = it is accepted (`w7-words.md`) and I did not find it in the level's file. **NEW** = mine today, the lead says yes or no. **BUILT** lines change in the game only as Matt allows it.
 
+**RULED by the lead, 12:29 PM: YES to part 3 number 1 (he yawns), to 7-1's line, to 7-9 without a word, and to every small NEW one in parts 3 and 4 as written.** Sent with the exact words to DIRECT-63, 64, 59, 56 and 62. Album, ribbon and snail are being laid (DIRECT-56, ENG-W7DIG, DIRECT-61). Part 7 still waits.
+
 ## 1. The bear lies in 7-7: three plain hints of Dot's
 Find `w7_keepsake`, on the shelf of the rest, reached from the back of the big stone. Old: "Past the Stone Sentries, a fern is keeping a secret."
 1. **"Heavy Sleeper. High shelf. I could fly up. You'll need somebody big."** (12 words) **MINE**
