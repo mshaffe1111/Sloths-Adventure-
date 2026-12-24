@@ -29,20 +29,20 @@ const lights = (s: Setting) => all(s, 'water').flatMap((w) => w.lights ?? []), l
 const LEAF = { bank: 500, high: 600 };
 
 /** the lead's words for 6-6, verbatim (reference/handoffs/briefs-1223/direct-66.txt and his rulings, 12-23): the one place a test holds them */
-const FIRST = "Don't look at me. Look where I'm lighting.", SLOW = "You're slow. I like it.";
+const FIRST = "Don't look at me. Look where I'm lighting.", SLOW = "You're slow. I like it.", DOT = "Dot's looking for a way in. Flicker's just passing. He says.";
 
-test("6-6 is its hand-made file on both settings; Flicker's two lines as the lead gave them, each once, each on its moment; Dot is away", () => {
+test("6-6 is its hand-made file on both settings; Flicker's two lines and Pokey's one as the lead gave them, each once, each on its moment; Dot is away", () => {
   for (const s of SETTINGS) {
     const st = generateStage(cfg(), s);
     assert.equal(st.direct, true, `${s}: 6-6 is not the direct level`);
     assert.equal(JSON.stringify(st), JSON.stringify(layDirect(cfg(), L(s), s)), `${s}: the loader changed what the file placed`);
     assert.equal(L(s).dotAway, true);
-    assert.deepEqual(all(s, 'says').map((q) => [q.text, q.story, q.on]), [[SLOW, 'Flicker', FIREFLIES_MOMENTS.gap]], `${s}: nothing else is said on the way`);
+    assert.deepEqual(all(s, 'says').map((q) => [q.text, q.story, q.on]), [[DOT, 'Pokey', FIREFLIES_MOMENTS.called], [SLOW, 'Flicker', FIREFLIES_MOMENTS.gap]], `${s}: nothing else is said on the way`);
   }
-  assert.deepEqual(LINES_66, { slow: SLOW });
+  assert.deepEqual(LINES_66, { dot: DOT, slow: SLOW });
   const way = stageLine(6, 6)!;
   assert.deepEqual([way.who, way.text, way.at, way.on], ['Flicker', FIRST, 'on', FIREFLIES_MOMENTS.called]);
-  for (const text of [FIRST, SLOW]) assert.equal(DOT_LINES.filter((q) => q[5] === text).length, 1, `'${text}' is held in one place`);
+  for (const text of [FIRST, DOT, SLOW]) assert.equal(DOT_LINES.filter((q) => q[5] === text).length, 1, `'${text}' is held in one place`);
 });
 
 test('nine beats in order; no flat road longer than 500 px before the first water; a flag every 2300 px at most', () => {
@@ -143,11 +143,16 @@ test('a swimmer who brought Flicker takes the feather under the isle, and is bac
   });
 });
 
-test('Easy is never harder: no water wider, as many flags, a heart by every flag on dry ground, fewer bunches on the crux', () => {
+test('Easy is never harder: no water wider, as many flags, a heart by every flag, those on the roots too, fewer bunches on the crux', () => {
   const wide = (s: Setting) => all(s, 'water').map((w) => w.x1 - w.x0);
   wide('easy').forEach((w, i) => assert.ok(w <= wide('normal')[i], `water ${i}`));
   assert.equal(all('easy', 'flags').length, all('normal', 'flags').length);
   assert.ok(all('easy', 'hearts').length > all('normal', 'hearts').length + 9);
+  // (as easyMode.test.ts asks it of the built stage: within 260 px of the flag, both ways)
+  played('easy', () => {
+    const st = generateStage(cfg(), 'easy');
+    for (const f of st.checkpoints ?? []) assert.ok(st.collectibles.some((q) => q.type === 'heart' && Math.abs(q.x - f.x) < 260 && Math.abs(q.y - f.y) < 260), `no heart by the flag at ${f.x}`);
+  });
   const crux = (s: Setting) => L(s).beats.flatMap((b) => b.fireflies?.bunches ?? []).filter((b) => b.dims).length;
   assert.ok(crux('easy') < crux('normal'));
 });

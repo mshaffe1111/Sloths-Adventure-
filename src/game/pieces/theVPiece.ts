@@ -28,8 +28,8 @@ export interface VNow {
   near: number;
   /** how long he has walked along with Pokey (s); the fruit given back: once */
   along: number; given: boolean;
-  /** he caught nothing: this long he sulks yet (s, V.sulk) */
-  sulk: number;
+  /** he caught nothing: this long he sulks yet (s, V.sulkFor) */
+  sulkFor: number;
   /** the side of the spear his head is on: the one he came from */
   side: 1 | -1;
 }
@@ -95,7 +95,7 @@ export class TheVPiece implements StagePiece {
     warmRings(['spear']);
   }
   private reset(q: VNow) {
-    Object.assign(q, { x: (q.row.x0 + q.row.x1) / 2, v: 0, dir: 1, mode: 'away', t: 0, rest: V.first, turning: 0, there: 0, px: NaN, since: -1, phase: 'quiet', u: 0, top: 0, sulk: 0, high: q.row.reach, at: 'root', second: false, meal: -1, near: NEAR.open, tail: 1, side: -1, along: 0, prodded: 0, prodX: q.row.prods?.x ?? NaN } satisfies Partial<VNow>);
+    Object.assign(q, { x: (q.row.x0 + q.row.x1) / 2, v: 0, dir: 1, mode: 'away', t: 0, rest: V.first, turning: 0, there: 0, px: NaN, since: -1, phase: 'quiet', u: 0, top: 0, sulkFor: 0, high: q.row.reach, at: 'root', second: false, meal: -1, near: NEAR.open, tail: 1, side: -1, along: 0, prodded: 0, prodX: q.row.prods?.x ?? NaN } satisfies Partial<VNow>);
     q.fruit = (q.row.fruit ?? []).map((f) => ({ x: f.x, y: q.w.y - f.up, vy: 0, state: 'hang', at: 0, bump: !!f.bump }));
   }
   /** where somebody he prods is now, by its name (VRow.prods), for a piece that moves it */
@@ -202,7 +202,7 @@ export class TheVPiece implements StagePiece {
     const by = this.bark.some((b) => b.is === 'wet' && q.x > b.x0 - 24 && q.x < b.x1 + 24) ? NEAR.root : NEAR.open;
     q.near += Math.max(-70 * dt, Math.min(70 * dt, by - q.near));
     q.t += dt;
-    q.sulk = q.mode === 'stroll' ? Math.max(0, q.sulk - dt) : 0;
+    q.sulkFor = q.mode === 'stroll' ? Math.max(0, q.sulkFor - dt) : 0;
     if (q.there >= 1 && Math.abs(q.x - p.x) < 260) host.moment?.(V_MOMENTS.seen);
     if (q.mode === 'poke') { this.poke(q, dt, host); return; }
     if (q.mode === 'prod') { this.prod(q, dt, host); return; }
@@ -290,7 +290,7 @@ export class TheVPiece implements StagePiece {
     if (q.since < this.t.rings + this.t.up) return;
     // (a poke that had him never gets here: he is put back, and it begins again. So this one had nobody)
     const cross = this.twice(q);
-    q.second = cross; q.sulk = cross ? 0 : V.sulk;
+    q.second = cross; q.sulkFor = cross ? 0 : V.sulkFor;
     this.done(q, cross ? V.again - this.t.rings : q.at === 'dry' ? V.dry : V.pause[this.easy ? 'easy' : 'normal']);
   }
   /** cross, he pokes again at once */
@@ -410,11 +410,11 @@ export class TheVPiece implements StagePiece {
     for (const q of this.now) {
       if (q.there <= 0 || q.x < x0 || q.x > x1) continue;
       // (he caught nothing: he sulks as he goes, and there is no wake of him till he is over it; at night he is his eyes, as ever)
-      const day = this.nights.length ? 1 - this.nightAt(q.x, q.w.y) : 1, sulk = q.sulk > 0 && q.since < 0 && q.mode === 'stroll' ? Math.min(1, q.sulk / 0.3) * day : 0;
-      if (sulk > 0) drawLurk(ctx, q.x, q.w.y + q.near, q.side, sulk, 0, t, true);
+      const day = this.nights.length ? 1 - this.nightAt(q.x, q.w.y) : 1, sulkFor = q.sulkFor > 0 && q.since < 0 && q.mode === 'stroll' ? Math.min(1, q.sulkFor / 0.3) * day : 0;
+      if (sulkFor > 0) drawLurk(ctx, q.x, q.w.y + q.near, q.side, sulkFor, 0, t, true);
       if (q.mode === 'eat') drawMeal(ctx, q.x, q.w.y, q.t, t);
       else if (q.mode === 'burp') drawBurp(ctx, q.x, q.w.y, q.t / V.burp);
-      else if (q.phase === 'quiet' || q.at === 'mud') { const n = this.nights.length ? this.nightAt(q.x, q.w.y) : 0; drawWake(ctx, q.x, q.w.y + q.near * (1 - n), q.v, q.dir, q.there * (1 - sulk) * (1 - n * this.under(q.x)), t, q.tail, 1 - n); }
+      else if (q.phase === 'quiet' || q.at === 'mud') { const n = this.nights.length ? this.nightAt(q.x, q.w.y) : 0; drawWake(ctx, q.x, q.w.y + q.near * (1 - n), q.v, q.dir, q.there * (1 - sulkFor) * (1 - n * this.under(q.x)), t, q.tail, 1 - n); }
       if (q.since < 0) continue;
       const rings = q.at === 'prod' ? V.prodRings : this.t.rings;
       if (q.at === 'give') {

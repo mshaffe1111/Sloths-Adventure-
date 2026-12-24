@@ -9,7 +9,7 @@ import { DRY, FLOATS, MAST, mastTurn } from './tide.ts';
 import { TANK, type TankRow } from './tank.ts';
 import type { OpenWaterRow } from './openWater.ts';
 import { skyHour, skyHourKey, thin } from './skyHours.ts';
-import { clearFoot, drawBankToes, drawClearBody, drawClearFront, drawMud, drawSand, grayFoot, WATER_FRAMES, type Bed, type WaterView, underBank, UNDER_BED } from './openWaterArt.ts';
+import { clearFoot, drawBankToes, drawClearBody, drawClearFront, drawSand, grayFoot, WATER_FRAMES, type Bed, type WaterView, underBank, UNDER_BED } from './openWaterArt.ts';
 
 /** the floats' pictures: where on the sheet, how far down the picture its deck lies (a share of its height), how much wider than its floor it is drawn */
 export const FLOAT_URL = new URL('../assets/w6/tide-floats.webp', import.meta.url).href;
@@ -169,12 +169,10 @@ export function drawDeepWater(ctx: G, r: OpenWaterRow, bed: number, v: WaterView
   ctx.fillRect(x0, y0, x1 - x0, y1 - y0);
 }
 /** behind the ground: its top and its veil run on in under a bank's face that leans back, as its body does (a tall one's shows that strip as the water rises) */
-export function drawUnderBanks(ctx: G, r: OpenWaterRow, front: number | undefined, time: number, v: WaterView): void {
-  for (const [a, b] of [[r.x0 - 70, r.x0], [r.x1, r.x1 + 70]] as const) if (b > v.x0 && a < v.x1) {
+export function drawUnderBanks(ctx: G, r: OpenWaterRow, time: number, v: WaterView): void {
+  for (const [a, b] of [[r.x0 - underBank(), r.x0], [r.x1, r.x1 + underBank()]] as const) if (b > v.x0 && a < v.x1) {
     const strip = { ...r, x0: a, x1: b };
     drawClearFront(ctx, strip, [{ x0: a, x1: b, w0: a, w1: b, y: r.bed }], time, v);
-    // (and the mud with it, where it has come: clear water stood between it and the bank)
-    if (front !== undefined) drawMud(ctx, strip, front, r.mud!.from === 'left' ? 1 : -1, time, v);
   }
 }
 /** the water is out: its sand lies there wet, a puddle here and there (the same sand as under water, so nothing changes under his feet as it comes) */

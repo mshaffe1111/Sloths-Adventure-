@@ -150,7 +150,7 @@ function lay61(s: Setting): { layout: DirectLayout; marks: Marks61 } {
   for (const [i, u] of H4.entries()) { const w = i === 2 ? 260 : 190; gaps4.push([x4, x4 + g4]); steps4.push(ground(x4 + g4, x4 + g4 + w, u)); x4 += g4 + w; }
   const mid4 = gaps4.map(([p, q]) => Math.round((p + q) / 2)), P0 = x4 + 340, W0 = P0, W1 = W0 + WALK.long;
   beat('4 the stairs', e3, P0, {
-    floors: [ground(e3, b4, 40), ...steps4, ground(x4, P0, WALK.ledge)], climbs: [{ x: x4 - 24, top: up(WALK.ledge), bottom: up(301) }], flags: [at(e3 + 110, 40), at(x4 + 170, WALK.ledge)], water: gaps4.map(([p, q]) => gray(p, q)),
+    floors: [ground(e3, b4, 40), ...steps4, ground(x4, P0, WALK.ledge)], climbs: [{ x: x4 - 24, top: up(WALK.ledge), bottom: up(301) }], flags: [at(e3 + 110, 40), at(x4 + 242, WALK.ledge)], water: gaps4.map(([p, q]) => gray(p, q)),
     rings: [{ at: mid4[0], up: 'otter' }, { at: mid4[1], up: 'otter', high: 270 }, { at: mid4[2], up: 'otter', high: 290 }],
     petals: [...gaps4.map(([p, q], i) => petal((p + q) / 2, H4[i], 74)), petal(x4 - 24, 430, 0), petal(x4 - 24, 560, 0), petal(x4 + 70, WALK.ledge)],
   });
@@ -173,6 +173,9 @@ function lay61(s: Setting): { layout: DirectLayout; marks: Marks61 } {
         ...curve(4555 + D, 3, 85, (u) => 90 + 80 * Math.sin(u * Math.PI)), ...curve(4890 + D, 3, 100, (u) => 10 - LEAP * Math.sin(u * Math.PI)),
       ],
     }],
+    // (TWO RESTS IN THE LONG SWIM, each on a root's top he leaps over or climbs out on, clear water all round it: past the first arch, his first dive done; and past the deep, under
+    //  the sleeper. Never over 2,300 px from one flag to the next: levels.test.ts, the lead 12-23. Whoever swims by under one has it too)
+    flags: [{ ...at(2170 + D, 20), swim: true }, { ...at(3708 + D, 18), swim: true }],
     // (THE ONE JOKE OF THE LONG SWIM: an otter asleep on his back, a clam on his chest, over the deepest dive, so that he is looked at from below. He hurts nobody)
     naps: [{ x: 3330 + D }],
     // (over the boards, from the ledge: this way down)
@@ -240,8 +243,9 @@ function lay61(s: Setting): { layout: DirectLayout; marks: Marks61 } {
   const i8 = row(e7 + 240, 5, 110, g, 22), k8 = i8.end, C = k8 + 330, x8 = uneven(C, E.crux.w, E.crux.g, E.crux.up), five = x8.roots[4];
   const up8 = [bough(e7 + 270, e7 + 390, 150), bough(e7 + 520, e7 + 640, 205), bough(e7 + 770, e7 + 900, 230), bough(e7 + 1040, k8 + 10, 140)]; // (low, and its end 320 px before the crossing: from a high one he glided over the flag)
   beat('8a the way in', e7, k8, {
+    flags: [at(e7 + 60, 60)], // (the bank he gets out onto as the blue has turned)
     floors: [ground(e7, e7 + 240, 60), ...up8],
-    water: [gray(e7 + 240, k8, i8.roots)], rings: [{ at: [i8.gaps[1], i8.gaps[3], i8.gaps[4]], turn: 1, up: 'otter', high: 104 }], petals: [petal(e7 + 110, 60), petal(e7 + 330, 150), petal(e7 + 888, 230), petal(k8 - 60, 140)],
+    water: [gray(e7 + 240, k8, i8.roots)], rings: [{ at: [i8.gaps[1], i8.gaps[3], i8.gaps[4]], turn: 1, up: 'otter', high: 104 }], petals: [petal(e7 + 175, 60), petal(e7 + 330, 150), petal(e7 + 888, 230), petal(k8 - 60, 140)],
   });
   beat('8b the crux', k8, x8.end, {
     floors: [ground(k8, C, 60), ...(easy ? [] : [boards(five.x0, five.x1, 24)])], flags: [at(C - 44, 60)], hearts: easy ? [] : [at(k8 + 150, 60)],
@@ -265,7 +269,8 @@ function lay61(s: Setting): { layout: DirectLayout; marks: Marks61 } {
       bed(B9 + 84, k9 - 100), ground(B9, B9 + 84, 118), { x0: B9 + 84, x1: B9 + 190, y: SEA + 28 }, ground(k9 - 100, k9 - 20, 40), ground(k9 - 20, k9 + 70, 130), ground(k9 + 70, d9, 212), ground(d9, end, 290)],
     water: [gray(z + 260, z + 260 + g9), gray(z + 460 + g9, L9), { kind: 'clear', x0: B9 + 84, x1: k9 - 100, y: SEA, bed: BED, fish: 5 }],
     stiltRoots: [{ x: c9 - 22, w: 72 }], clawRoots: [{ x0: c9, x1: k9, y: up(290), roll: true, catch: true, round: 'right', grows: 'left' }],
-    flags: [at(L9 + 80, 225)], says: [dot(d9 + 60, LINES_61.feet)],
+    // (the second on the steps up out of the water, for whoever fell and swam)
+    flags: [at(L9 + 80, 225), at(k9 + 25, 130)], says: [dot(d9 + 60, LINES_61.feet)],
     petals: [petal(z + 130, 60), petal(z + 360 + g9, 140), petal(L9 + 200, 225), ...walks9.map(([a, b]) => petal((a + b) / 2, 225, 70)), petal(d9 + 60, 290), petal(d9 + 150, 290)],
   });
   // THE PLACES. The arch he wades under; the great root he climbs over (6a); the reeds (6b); the old boathouse (6c: its posts and roof beam still stand, its ropes hang); reeds
