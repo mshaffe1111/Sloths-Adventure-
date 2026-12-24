@@ -4,9 +4,8 @@
  */
 import { WAYS, type WaysLaid, type WaysRun } from './twoWays.ts';
 import { canvasLost } from './canvasLost.ts';
-import { drawPickup } from './pickupSprites.ts';
 import type { Platform } from './types.ts';
-import { loadWalls, towerBack, towerCap, towerCrown, towerDoor, towerEnd, towerFar, towerFloor, towerGround, towerJamb, towerGust, towerLamp, towerLeaf, towerSeam, towerSight, towerSky, towerStrip, type Seen } from './towerWalls.ts';
+import { loadWalls, towerBack, towerCap, towerCorbel, towerCrown, towerDoor, towerEnd, towerFar, towerFloor, towerGround, towerJamb, towerGust, towerLamp, towerLeaf, towerSeam, towerSight, towerSky, towerStrip, type Seen } from './towerWalls.ts';
 import { loadLights, towerLight, stoneFace, stoneLift, stoneOut, stoneShutter, stoneSpot, stoneTile } from './towerStone.ts';
 
 type G = CanvasRenderingContext2D;
@@ -68,6 +67,8 @@ function paintTower(g: G, r: WaysLaid, wall: readonly [number, number], floors: 
     else if (p.height > 60) { const post = p.x < r.x0; if (post && low < r.foot) towerFar(g, p.x, low, r.foot, v); towerStrip(g, post ? 'post' : 'side', p.x, post ? p.y : Math.min(p.y, top), low, from, v); if (!post) towerCap(g, p.x, Math.min(p.y, top)); }
   }
   for (const p of here) if (p.height > 60 && p.width === thick && !here.some((q) => q !== p && q.width === thick && Math.abs(q.y + q.height - p.y) < 1)) towerEnd(g, 'sill', p.x, p.y);
+  // (a small ledge inside that touches neither wall is let into the wall behind it by a stone or two: none hangs on nothing. Not where a face hangs under it)
+  for (const p of here) if (p.height <= 60 && p.x > wall[1] + 4 && p.x + p.width < r.x1 - 4 && !r.treads.some((q) => Math.abs(q.floor - p.y) < 2 && q.x1 > p.x && q.x0 < p.x + p.width)) for (const u of p.width > 100 ? [0.22, 0.78] : [0.5]) towerCorbel(g, p.x + p.width * u, p.y + p.height - 2, Math.round(p.x + p.y));
   for (const p of here) if (p.height <= 60) towerFloor(g, p.x, p.y, p.width, p.x + p.width / 2 < m, Math.round(p.x * 7 + p.y));
   return true;
 }
@@ -243,15 +244,6 @@ export function drawSpray(g: G, w: { x0: number; x1: number; floor: number; high
   g.fillStyle = '#fff4e0';
   for (let k = 0; k < 5; k++) { const u = (t * 2.1 + k * 0.2) % 1; g.globalAlpha = 0.7 * (1 - u) * has; g.beginPath(); g.arc(him.x + w.dir * (6 + u * 58), him.y - 4 - 12 * u * ((k % 3) + 0.4), 3 + 4 * u, 0, 7); g.fill(); }
   g.globalAlpha = 1;
-}
-/** a petal in its glow (a plain toy's backdrop lies over the game's own ones) */
-export function drawPetal(g: G, x: number, y: number, t: number): void {
-  const b = y + Math.sin(t * 2.2 + x) * 3;
-  glow(g, 'petal', x - 27, b - 27, 54, 54, (q) => round(q, 4, 27, [[0, 'rgba(255, 236, 160, 0.95)'], [0.6, 'rgba(255, 226, 140, 0.45)'], [1, 'rgba(255, 226, 140, 0)']]));
-  // (Meeca's own painted petal, as everywhere; ENG-W6LEAF)
-  g.save(); g.translate(x, b); const own = drawPickup(g, 'petal', 27, -0.3 + Math.sin(t * 2 + x) * 0.12); g.restore(); if (own) return;
-  g.save(); g.translate(x, b); g.rotate(0.35 + 0.12 * Math.sin(t * 1.7 + x)); g.fillStyle = '#7d2348'; g.beginPath(); g.moveTo(0, 14); g.bezierCurveTo(-17, 5, -14, -15, 0, -11); g.bezierCurveTo(14, -15, 17, 5, 0, 14); g.fill();
-  g.fillStyle = '#ef6f9f'; g.beginPath(); g.moveTo(0, 11.5); g.bezierCurveTo(-14, 4, -11.5, -12.5, 0, -8.5); g.bezierCurveTo(11.5, -12.5, 14, 4, 0, 11.5); g.fill(); g.strokeStyle = '#ffd0df'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(0, 8); g.lineTo(0, -5); g.stroke(); g.restore();
 }
 /** what his spear does to the wall: the stone's place in it bulges as he is at it */
 export const pushing = (s: WaysRun, i: number): boolean => s.push === i && !s.stones[i].pushed;
