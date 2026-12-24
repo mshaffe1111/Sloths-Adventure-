@@ -12,7 +12,7 @@ export const SWOOP_WORDS = { name: 'Glide by Moonlight', description: 'Let go to
 export type SwoopWay = 'whole' | 'six' | 'on' | 'land';
 /** (he starts so far along that the painted moon, which drifts slowly back past him, stands behind him upright for most of the flight) */
 const Y = 900, X = 3000;
-/** THE FLYING ALONE, six waves: middling, shallow, wide and deep, two narrow shallow ones in a row, wide and deep again. Their sizes were searched for: of 289 steady beats 45 get over them */
+/** THE FLYING ALONE, six waves: middling, shallow, wide and deep, two narrow shallow ones in a row, wide and deep again. Their sizes were searched for: of 289 steady beats 44 get over them (reference/qa-reports/ENG-SWIM/8-6/hands.txt) */
 const SIX: readonly Wave[] = [
   { air: 500, deep: 490, up: -40, crown: { flat: [70, 60] } }, { air: 450, deep: 340, up: -60, crown: { flat: [70, 60] } }, { air: 620, deep: 630, up: 30, crown: { flat: [60, 90] } },
   { air: 360, deep: 340, up: -30, crown: { flat: [60, 90] } }, { air: 400, deep: 370, up: -60, crown: { flat: [70, 40] } }, { air: 590, deep: 610, up: 10, crown: { flat: [90, 90] } },

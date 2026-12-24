@@ -1,9 +1,27 @@
-wave 1 (down 40): he may open for fold 40: 567 ms (0.63-1.17), best +222 | fold 70: 567 ms (0.57-1.10), best +228 | fold 100: 533 ms (0.53-1.03), best +218 | fold 140: 433 ms (0.53-0.93), best +174 | fold 180: 467 ms (0.53-0.97), best +116
-wave 2 (up 10): he may open for fold 40: 467 ms (0.63-1.07), best +142 | fold 70: 467 ms (0.57-1.00), best +144 | fold 100: 433 ms (0.53-0.93), best +116 | fold 140: 367 ms (0.53-0.87), best +74 | fold 180: 367 ms (0.53-0.87), best +67
-wave 3 (up 30): he may open for fold 40: 400 ms (0.80-1.17), best +147 | fold 70: 367 ms (0.73-1.07), best +143 | fold 100: 400 ms (0.67-1.03), best +133 | fold 140: 333 ms (0.63-0.93), best +118 | fold 180: 300 ms (0.67-0.93), best +43
-an ordinary hand, 0.3 s      60/60 there; the first try gets past 3 of 3 (all of them, first try: 12); lost, middle 1, 9 in 10 at most 3; 11 s; thumps 21, not over 7
-a slow hand, 0.5 s           60/60 there; the first try gets past 3 of 3 (all of them, first try: 8); lost, middle 1, 9 in 10 at most 4; 13 s; thumps 45, not over 28
-holds on all the way         0/1 there; the first try gets past 0 of 3 (all of them, first try: 0); lost, middle 13, 9 in 10 at most 13; 60 s; thumps 0, not over 13
-never holds                  0/1 there; the first try gets past 0 of 3 (all of them, first try: 0); lost, middle 13, 9 in 10 at most 13; 60 s; thumps 27, not over 0
-taps like a clock, 48 ways   7/48 there; the first try gets past 0 of 3 (all of them, first try: 1); lost, middle 10, 9 in 10 at most 15; 60 s; thumps 470, not over 148
-taps at random               17/60 there; the first try gets past 0 of 3 (all of them, first try: 0); lost, middle 10, 9 in 10 at most 12; 60 s; thumps 720, not over 116
+THE WHOLE FLIGHT, 40 runs a hand (tools/inspect/swoopHands.ts --waves whole), code 806967b1e39d604260f32ab4b95bdd12cfe6ea8e
+an ordinary hand, 0.3 s      40/40 there; the first try gets past 12 of 13 (all of them, first try: 12); lost, middle 1, 9 in 10 at most 5; 56 s; thumps 51, not over 4, woke somebody 57; tries lost a flight on each wave: 0.1 0.1 0.1 0.1 0.2 0.0 0.1 0.1 0.0 0.0 0.0 0.0 0.9
+a slow hand, 0.5 s           40/40 there; the first try gets past 7 of 13 (all of them, first try: 5); lost, middle 3, 9 in 10 at most 5; 71 s; thumps 97, not over 2, woke somebody 95; tries lost a flight on each wave: 0.1 0.0 0.2 0.1 0.2 0.0 0.1 0.5 0.0 0.0 0.0 0.1 1.5
+an ordinary hand, 0.3 s, follows her 40/40 there; the first try gets past 13 of 13 (all of them, first try: 26); lost, middle 0, 9 in 10 at most 4; 54 s; thumps 16, not over 4, woke somebody 22; tries lost a flight on each wave: 0.1 0.1 0.1 0.1 0.2 0.0 0.1 0.1 0.0 0.0 0.0 0.0 0.0
+a slow hand, 0.5 s, follows her 40/40 there; the first try gets past 7 of 13 (all of them, first try: 19); lost, middle 1, 9 in 10 at most 4; 58 s; thumps 35, not over 2, woke somebody 36; tries lost a flight on each wave: 0.1 0.0 0.2 0.1 0.2 0.0 0.1 0.5 0.0 0.0 0.0 0.0 0.0
+holds on all the way         0/1 there; the first try gets past 0 of 13 (all of them, first try: 0); lost, middle 14, 9 in 10 at most 14; 60 s; thumps 0, not over 14, woke somebody 0; tries lost a flight on each wave: 14.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0
+never holds                  0/1 there; the first try gets past 0 of 13 (all of them, first try: 0); lost, middle 20, 9 in 10 at most 20; 60 s; thumps 22, not over 0, woke somebody 0; tries lost a flight on each wave: 20.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0
+taps like a clock, 48 ways   0/48 there; the first try gets past 0 of 13 (all of them, first try: 0); lost, middle 11, 9 in 10 at most 16; 60 s; thumps 545, not over 84, woke somebody 40; tries lost a flight on each wave: 5.3 1.3 3.4 0.4 0.2 0.1 0.1 0.1 0.0 0.0 0.0 0.0 0.0
+taps at random               0/40 there; the first try gets past 0 of 13 (all of them, first try: 0); lost, middle 9, 9 in 10 at most 12; 60 s; thumps 521, not over 7, woke somebody 64; tries lost a flight on each wave: 1.0 1.4 4.0 1.3 0.6 0.2 0.1 0.1 0.0 0.0 0.0 0.0 0.0
+
+SIX EMPTY WAVES (--waves six)
+wave 1 (down 40): he may open for fold -10: 500 ms (0.67-1.13), best +166 | fold 30: 500 ms (0.53-1.00), best +192 | fold 60: 467 ms (0.50-0.93), best +146 | fold 100: 433 ms (0.50-0.90), best +103 | fold 140: 433 ms (0.50-0.90), best +110
+wave 2 (down 60): he may open for fold -10: 400 ms (0.63-1.00), best +132 | fold 30: 467 ms (0.47-0.90), best +145 | fold 60: 433 ms (0.43-0.83), best +139 | fold 100: 400 ms (0.43-0.80), best +100 | fold 140: 367 ms (0.43-0.77), best +95
+wave 3 (up 30): he may open for fold -10: 300 ms (0.93-1.20), best +93 | fold 30: 367 ms (0.77-1.10), best +106 | fold 60: 333 ms (0.70-1.00), best +110 | fold 100: 333 ms (0.67-0.97), best +72 | fold 140: 267 ms (0.67-0.90), best +22
+wave 4 (down 30): he may open for fold -10: 467 ms (0.53-0.97), best +135 | fold 30: 467 ms (0.40-0.83), best +131 | fold 60: 433 ms (0.37-0.77), best +116 | fold 100: 367 ms (0.40-0.73), best +103 | fold 140: 300 ms (0.37-0.63), best +63
+wave 5 (down 60): he may open for fold -10: 533 ms (0.53-1.03), best +169 | fold 30: 533 ms (0.40-0.90), best +152 | fold 60: 500 ms (0.37-0.83), best +136 | fold 100: 467 ms (0.37-0.80), best +122 | fold 140: 400 ms (0.37-0.73), best +122
+wave 6 (up 10): he may open for fold -10: 333 ms (0.90-1.20), best +100 | fold 30: 400 ms (0.70-1.07), best +114 | fold 60: 333 ms (0.67-0.97), best +104 | fold 100: 300 ms (0.67-0.93), best +63 | fold 140: 300 ms (0.67-0.93), best +45
+an ordinary hand, 0.3 s      40/40 there; the first try gets past 6 of 6 (all of them, first try: 36); lost, middle 0, 9 in 10 at most 1; 21 s; thumps 11, not over 2, woke somebody 0; tries lost a flight on each wave: 0.1 0.1 0.0 0.1 0.0 0.0
+a slow hand, 0.5 s           40/40 there; the first try gets past 6 of 6 (all of them, first try: 29); lost, middle 0, 9 in 10 at most 2; 22 s; thumps 21, not over 3, woke somebody 0; tries lost a flight on each wave: 0.1 0.0 0.1 0.2 0.0 0.0
+holds on all the way         0/1 there; the first try gets past 0 of 6 (all of them, first try: 0); lost, middle 14, 9 in 10 at most 14; 60 s; thumps 0, not over 14, woke somebody 0; tries lost a flight on each wave: 14.0 0.0 0.0 0.0 0.0 0.0
+never holds                  0/1 there; the first try gets past 0 of 6 (all of them, first try: 0); lost, middle 20, 9 in 10 at most 20; 60 s; thumps 22, not over 0, woke somebody 0; tries lost a flight on each wave: 20.0 0.0 0.0 0.0 0.0 0.0
+taps like a clock, 48 ways   9/48 there; the first try gets past 0 of 6 (all of them, first try: 2); lost, middle 10, 9 in 10 at most 16; 60 s; thumps 550, not over 71, woke somebody 0; tries lost a flight on each wave: 5.3 1.3 2.6 0.3 0.1 0.6
+taps at random               20/40 there; the first try gets past 0 of 6 (all of them, first try: 0); lost, middle 8, 9 in 10 at most 10; 60 s; thumps 540, not over 3, woke somebody 0; tries lost a flight on each wave: 1.0 1.4 1.7 0.9 0.7 1.6
+
+289 STEADY BEATS over the six waves (folded 0.2 to 1.0 s, held 0.3 to 1.9 s), 60 s each
+fixed beats over six waves with at most 2 lost: 44 of 289 (15 %), with none lost 13 0.35/1
+random 2 of 100
