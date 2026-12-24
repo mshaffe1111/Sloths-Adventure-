@@ -3,6 +3,7 @@
  * his order from the moment a carving is done, for as long as the stage lasts: a flag, a lost life and a pause leave it as it is. A wall whose carving he walked past stays shut, and near it
  * the carving glows. Drawn by chairArt.ts. It never hurts him, and names no stage.
  */
+import { drawCarvedStone, isCarved, loadCarve } from '../carvedStone.ts'; // [ENG-W6MUD]
 import { sound } from '../audio.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
@@ -25,6 +26,9 @@ const PETAL = { fall: 230, sway: 26, lies: 30, /** one that hangs over a chair: 
 /** the first animal of the second flight, of a wall or a carving, is the sixth */
 export const animalOf = (i: number): number => i % 10;
 
+/** of `n` chairs, `of` shake a petal loose, spread from the first to the last: which of those this one is, or -1 */
+const shaker = (of: number, n: number, i: number): number => Array.from({ length: of }, (_, k) => Math.round(((k + 0.5) * n) / of - 0.5)).indexOf(i);
+
 export function layChairWall(r: ChairWallRow, pictures: ReadonlyArray<{ id?: string; x: number; floor: number }>, put: Put, petal: (x: number, y: number) => number, floors: ReadonlyArray<{ x0: number; x1: number; y: number }> = [], alone: readonly ChairRow[] = [], waters: ReadonlyArray<{ x0: number; x1: number; y: number; bed: number }> = []): ChairWallLaid {
   const of = r.from.map((q) => (typeof q === 'string' ? pictures.findIndex((p) => p.id === q) : -1)), n = r.from.length * CHAIR.cols;
   const mid = r.x + (CHAIR.cols * CHAIR.col) / 2, wet = floors.some((q) => Math.abs(q.y - r.floor) < 1 && mid >= q.x0 && mid <= q.x1) ? undefined : waters.find((q) => mid > q.x0 && mid < q.x1);
@@ -33,7 +37,7 @@ export function layChairWall(r: ChairWallRow, pictures: ReadonlyArray<{ id?: str
     row: r, ...(wet ? { water: wet.y, bed: wet.bed } : {}), ...(r.way === 'down' && off !== undefined ? { on: off < mid ? 1 : -1 } as const : {}), ...(begins === undefined ? {} : { begins }), pictures: of, carvings: of.filter((k) => k >= 0).map((k) => ({ x: pictures[k].x, floor: pictures[k].floor })),
     seats: Array.from({ length: n }, (_, i) => { const q = seatAt(r, i, 0); return put({ x: q.x - CHAIR.w / 2, y: q.y, width: CHAIR.w, height: CHAIR.lip }); }),
     guest: r.mode === 'asks' ? put({ x: r.x, y: r.floor - CHAIR.row, width: CHAIR.w, height: CHAIR.lip }) : -1,
-    petals: r.shows || r.petals ? Array.from({ length: n }, (_, i) => { const q = seatAt(r, i, 2); return petal(q.x, q.y); }) : [],
+    petals: r.shows || r.petals ? Array.from({ length: n }, (_, i) => { const q = seatAt(r, i, 2); return r.shakes === undefined || shaker(r.shakes, n, i) >= 0 ? petal(q.x, q.y) : -1; }) : [],
   };
 }
 export const layChair = (r: ChairRow, floors: ReadonlyArray<{ x0: number; x1: number; y: number }>, put: Put, waters: ReadonlyArray<{ x0: number; x1: number; y: number; bed: number }> = []): ChairLaid => ({ ...r, ...((w) => (w ? { water: w.y } : {}))(waters.find((q) => q.y > r.y && r.x > q.x0 && r.x < q.x1)), foot: Math.min(...[...floors, ...waters.map((q) => ({ ...q, y: q.bed }))].filter((q) => q.y > r.y && r.x > q.x0 && r.x < q.x1).map((q) => q.y)), seat: put({ x: r.x - CHAIR.w / 2, y: r.y, width: CHAIR.w, height: CHAIR.lip }) });
@@ -64,6 +68,7 @@ export class ChairWallPiece implements StagePiece {
   constructor(private readonly stage: GeneratedStage, easy: boolean) {
     this.court = stage.platforms.filter((q) => q.stone && q.stone !== 'court');
     if (this.court.length) loadCourt();
+    if (this.court.some((q) => isCarved(q.stone))) loadCarve(); // [ENG-W6MUD]
     const by = (id: number) => stage.platforms.find((q) => q.id === id) as Platform;
     this.walls = (stage.chairWalls ?? []).map((laid) => ({ laid, run: new ChairWall(laid.row, easy), seats: laid.seats.map(by), guest: laid.guest < 0 ? undefined : by(laid.guest), petals: laid.petals.map((id) => stage.collectibles.find((q) => q.id === id)), falls: [], near: false, went: [], seen: [], turn: 0, hung: false }));
     this.lone = (stage.loneChairs ?? []).map((laid) => ({ laid, run: newLone(), seat: by(laid.seat), on: 1 as const, ...(laid.animal === null && laid.down !== undefined ? { his: newHis() } : {}) }));
@@ -234,7 +239,8 @@ export class ChairWallPiece implements StagePiece {
     const q = seatAt(w.laid.row, i, c);
     it.x = q.x; it.y = q.y + 6; it.collected = false;
     // (they come down beside each other, not in a heap: each a little out from the wall's middle, its own way)
-    w.falls.push({ it, x: q.x, at: t, lies: q.x + (i % 2 ? 1 : -1) * 18 });
+    const r = w.laid.row, k = r.shakes;
+    w.falls.push({ it, x: q.x, at: t, lies: k === undefined ? q.x + (i % 2 ? 1 : -1) * 18 : r.x + ((shaker(k, w.petals.length, i) + 0.5) * CHAIR.cols * CHAIR.col) / k });
   }
   /** they sway down and lie where they land, till he has them */
   private drop(w: WallNow, t: number) {
@@ -260,7 +266,7 @@ export class ChairWallPiece implements StagePiece {
     const v = host.view, x0 = v.x - 140, x1 = v.x + v.w / v.zoom + 140, p = host.player, breath = breathNow(host.easy);
     // (the wall stands behind the ledges he walks on; a gray toy's flat ground is drawn over all that is behind, so there the wall comes after it, and its ledges once more)
     if (layer === 'back') { if (!this.stage.gray) for (const w of this.walls) if (w.laid.row.x < x1 && w.laid.row.x + CHAIR.cols * CHAIR.col > x0) drawWall(ctx, w.laid.row, w.laid.bed); return; }
-    for (const q of this.court) if (q.x < x1 && q.x + q.width > x0) drawCourtStone(ctx, q.stone as CourtStone, q.x, q.y, q.width, q.height);
+    for (const q of this.court) if (q.x < x1 && q.x + q.width > x0) { if (isCarved(q.stone)) drawCarvedStone(ctx, q.stone, q.x, q.y, v.y, v.y + v.h / v.zoom); /* [ENG-W6MUD] */ else drawCourtStone(ctx, q.stone as CourtStone, q.x, q.y, q.width, q.height); }
     for (const w of this.walls) {
       const r = w.laid.row, wide = CHAIR.cols * CHAIR.col;
       if (w.near) for (const c of w.laid.carvings) drawCarvingGlow(ctx, c.x, c.floor, host.t);
