@@ -56,7 +56,7 @@ for (const [n, W, H] of [['upright', 390, 844], ['sideways', 844, 390]].filter((
       if (process.env.V && q.n > seen) console.log(((Date.now() - T0) / 1000).toFixed(1), q.log.slice(seen).join(' | '), Math.round(q.x), q.edge | 0);
       const fresh = q.log.slice(seen); seen = q.n;
       if (fresh.some((z) => /shut|fell|empty|bed|turns/.test(z)) && !t1) { if (fresh.some((z) => /shut|fell/.test(z))) will = {}; await off(); hold = Date.now() + lag; }
-      if (fresh.some((z) => /wakes|last|turns|bed|empty|lit|dark|heals|lifts|lands|misses|home/.test(z)) ) { last = Date.now(); await shot(`${String(shots++).padStart(2, '0')}-${(fresh.at(-1) ?? q.phase).replace(/^\S+ /, '').replace(' ', '')}`); }
+      if (fresh.some((z) => /wakes|last|turns|bed|empty|lit|dark|heals|lifts|lands|misses|flies|first|again|home/.test(z)) ) { last = Date.now(); await shot(`${String(shots++).padStart(2, '0')}-${(fresh.at(-1) ?? q.phase).replace(/^\S+ /, '').replace(' ', '')}`); }
       if (q.phase === 'done' && q.last) { await off(); if (back < 9) { await page.waitForTimeout(380); await shot(`98-back-${back++}`); } continue; }
       // (--held: from the tree on one thumb leans home and is never lifted: does that get him there?)
       if (held && q.phase === 'home' && !q.turns) { if (!t1) t1 = Date.now(); if (Date.now() - t1 > 30000) break; await push(q.d); continue; }

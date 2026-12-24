@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { breathOf, HOME, type Hero, type HomeEvent, type HomeRow, homeFaults, type HomeRun, lightAt, newHome, stepHome } from './homeFlowers.ts';
+import { backTo, breathOf, HOME, type Hero, type HomeEvent, type HomeRow, homeFaults, type HomeRun, lightAt, newHome, stepHome } from './homeFlowers.ts';
 import { homeFlowersLayout } from './direct/homeFlowersHarness.ts';
 
-const DT = 1 / 30, ROW: HomeRow = { id: 't', door: { x: 0, floor: 0 }, bed: { x: 2000, floor: 0 }, flowers: [{ x: 500, floor: 0, kind: 'low', road: [{ x: 380, floor: -290, under: 0 }, { x: 240, floor: -290, under: 0 }], down: { x: 60, floor: 0 } }, { x: 750, floor: 0, kind: 'high' }, { x: 1200, floor: 0, kind: 'old' }] };
+const DT = 1 / 30, ROW: HomeRow = { id: 't', door: { x: 0, floor: 0 }, bed: { x: 2000, floor: 0 }, flowers: [{ x: 500, floor: 0, kind: 'low', road: [{ x: 380, floor: -290, under: 0 }, { x: 240, floor: -290, under: 0 }], down: { x: 60, floor: 0 } }, { x: 750, floor: 0, kind: 'high' }, { x: 1200, floor: 0, kind: 'old' }, { x: 1600, floor: 0, kind: 'low', road: [{ x: 1450, floor: -290, under: 0 }], down: { x: 1300, floor: 0 } }] };
 const at = (x: number, y = 0): Hero => ({ x, y, grounded: y === 0 });
 /** a hop into flower i, where its head hangs */
 const into = (r: HomeRow, i: number): Hero => ({ x: r.flowers[i].x, y: r.flowers[i].floor - HOME.head[r.flowers[i].kind] + HOME.chest, grounded: false });
@@ -14,13 +14,29 @@ test('out: the lights nod off one by one, a flower wakes them all, and it is shu
   const s = newHome(ROW); steps(ROW, s, at(80), HOME.nods * 3 + 0.2);
   assert.equal(s.awake, HOME.lights - 3);
   assert.ok(steps(ROW, s, into(ROW, 0), 0.05).includes('wakes'));
-  assert.equal(s.awake, HOME.lights); assert.deepEqual(s.taken, [true, false, false]);
+  assert.equal(s.awake, HOME.lights); assert.deepEqual(s.taken, [true, false, false, false]);
   assert.ok(!steps(ROW, s, into(ROW, 0), 0.1).includes('wakes'), 'it gives its light once');
 });
 test('nobody can take the old one, not even right in its head', () => { const s = newHome(ROW); steps(ROW, s, at(80), 0.1); steps(ROW, s, into(ROW, 2), 0.2); assert.equal(s.taken[2], false); });
 test('home: a flower he left lifts him, one he took does not', () => {
   const kept = home([1]); assert.equal(kept.phase, 'home'); assert.ok(steps(ROW, kept, at(500), 0.1).includes('lifts')); assert.equal(kept.lift, 0);
   const greedy = home([0]); assert.ok(!steps(ROW, greedy, at(500), 0.3).includes('lifts')); assert.equal(greedy.lift, -1);
+});
+test('the first ride is always there: whatever he took, a light flies back from the tree to the nearest low one; the others stay as he left them', () => {
+  const s = home([0, 3]); assert.equal(s.taken[3], true); const ev = steps(ROW, s, at(2000), HOME.first1 + 0.1);
+  assert.ok(ev.includes('first')); assert.deepEqual(s.taken, [true, false, false, false]); assert.deepEqual(s.healed, [], 'it is none of the two that come down when the dark has shut');
+  assert.ok(steps(ROW, s, at(1600), 0.1).includes('lifts'));
+});
+test('only a hop from its own bough is a hop into a low one', () => {
+  const s = newHome(ROW); steps(ROW, s, at(80), 0.1); steps(ROW, s, { x: 400, y: 75, grounded: true }, 0.1); steps(ROW, s, into(ROW, 0), 0.1); assert.equal(s.taken[0], false);
+  steps(ROW, s, at(450), 0.1); steps(ROW, s, into(ROW, 0), 0.1); assert.equal(s.taken[0], true);
+});
+test('a double head throws him up and catches him: two flicks; and a fall after a ride puts him back at its end', () => {
+  const r: HomeRow = { ...ROW, flowers: ROW.flowers.map((f, i) => (i ? f : { ...f, road: f.road!.map((q, n) => (n ? q : { ...q, twice: true as const })) })) }, s = home([1], r), ev: HomeEvent[] = [];
+  for (let t = 0; t < 7 && (s.lift >= 0 || !ev.length); t += DT) stepHome(r, s, DT, at(500), false, (e) => ev.push(e), s.sits);
+  assert.equal(ev.filter((e) => e === 'again').length, 1); assert.equal(s.beats, 3); assert.deepEqual(backTo(r, s), { x: 60, floor: 0 });
+  // (let down in the dark, he may stand there: nothing shuts on him till he sets off)
+  const m = home([1]); m.mark = { x: 900, floor: 0 }; m.last = 3; assert.ok(!steps(ROW, m, at(900), 20).includes('dark')); assert.ok(steps(ROW, m, at(780), 8).includes('dark'));
 });
 test('home on the beat: a flick on each head throws him on to the next and down at the end; none lets him down on the bough under it', () => {
   const ride = (flicks: boolean) => { const s = home([1]), ev: HomeEvent[] = []; for (let t = 0; t < 6 && (s.lift >= 0 || !ev.length); t += DT) stepHome(ROW, s, DT, at(500), false, (e) => ev.push(e), flicks && s.sits); return { s, ev }; };
@@ -31,7 +47,7 @@ test('home: in the dark his breath goes, in the light it comes back; the dark sh
   const s = home([0]); assert.equal(lightAt(ROW, s, at(500)), -1);
   const ev = steps(ROW, s, at(400), breathOf(false) + HOME.shuts + 0.2);
   assert.ok(ev.includes('dark') && ev.includes('heals') && ev.includes('shut')); assert.equal(s.lost[1], 1); assert.equal(s.taken[0], false, 'the flower he took is awake again');
-  s.taken = [true, true, false]; s.healed = [0, 0];
+  s.taken = [true, true, false, false]; s.healed = [0, 0];
   assert.ok(!steps(ROW, s, at(400), breathOf(false) + HOME.shuts + 0.2).includes('heals'), 'no third');
   assert.ok(s.breath > 0.9, 'and he breathes again whatever comes');
 });

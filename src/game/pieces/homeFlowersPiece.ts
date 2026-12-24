@@ -6,7 +6,7 @@ import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece
 import { sound } from '../audio.ts';
 import { FreshThumb } from '../freshThumb.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
-import { aheadOf, backTo, bends, bowOf, dirOf, flight, type Flower, headOf, HOME, leanOf, type HomeEvent, type HomeRow, type HomeRun, liftAt, lose, newHome, nextLight, type Place, stepHome } from '../homeFlowers.ts';
+import { aheadOf, backTo, bends, bowOf, dirOf, flight, type Flower, headOf, HOME, leanOf, type HomeEvent, type HomeRow, type HomeRun, liftAt, lose, newHome, nextLight, type Place, stepHome, touches } from '../homeFlowers.ts';
 
 type G = CanvasRenderingContext2D;
 const TAU = Math.PI * 2;
@@ -23,6 +23,9 @@ export class HomeFlowersPiece implements StagePiece {
   private flick = false;
   /** how far each head leans over to him now (px, eased) */
   private leans: number[] = [];
+  /** he has hopped into one he took: it nods, no more (1..0) */
+  private nods: number[] = [];
+  private was: boolean[] = [];
   /** he and the head he is thrown to next, as the picture holds them; and how far that head has opened (0..1) */
   private readonly box = { x0: 0, x1: 0, y0: 0, y1: 0 };
   private opens = 0;
@@ -31,7 +34,7 @@ export class HomeFlowersPiece implements StagePiece {
   private readonly easy: boolean;
   private cover: HTMLCanvasElement | null = null;
   /** the light that comes down out of its bed to a flower he took: where to, and since when (s) */
-  private down: { x: number; y: number; t: number } | null = null;
+  private down: { x: number; y: number; t: number; from?: { x: number; y: number } } | null = null;
   constructor(private readonly stage: GeneratedStage, host: PieceHost) { this.rows = stage.homeFlowers!; this.runs = this.rows.map((r) => newHome(r)); this.easy = host.easy; this.fresh = new FreshThumb(host); }
   get row(): HomeRow { return this.rows[this.at]; }
   get run(): HomeRun { return this.runs[this.at]; }
@@ -40,8 +43,9 @@ export class HomeFlowersPiece implements StagePiece {
     const p = host.player, r = this.row, s = this.run;
     r.flowers.forEach((f, i) => { const want = s.phase === 'out' && !s.taken[i] ? leanOf(p, f) : 0; this.leans[i] = (this.leans[i] ?? 0) + (want - (this.leans[i] ?? 0)) * Math.min(1, dt * 14); });
     this.ring0.t += dt;
+    r.flowers.forEach((f, i) => { this.nods[i] = s.taken[i] && s.lift < 0 && (this.nods[i] ?? 0) < 0.3 && this.was[i] && touches(p, f) ? 1 : Math.max(0, (this.nods[i] ?? 0) - dt * 1.4); this.was[i] = s.taken[i] && (this.was[i] || p.grounded); });
     this.flash = Math.max(0, this.flash - dt * 2.5);
-    if (this.down && (this.down.t += dt) > 2.2) this.down = null;
+    if (this.down && (this.down.t += dt) > 2.4) this.down = null;
     // (a fall costs a try and no more: back beside the last light)
     if (s.phase !== 'done' && p.y > Math.max(...r.flowers.map((q) => q.floor), r.door.floor, r.bed.floor) + 300) { this.note('fell', s.last, p.x); lose(r, s, false, (e, i) => { this.note(e, i, p.x); if (e === 'heals') this.comes(i); }); s.shutT = NaN; this.putBack(host); return; }
     const flick = this.flick; this.flick = false;
@@ -50,6 +54,7 @@ export class HomeFlowersPiece implements StagePiece {
       if (e === 'wakes') { this.flash = 1; sound.playFlowerPickup(3); } else if (e === 'nods') sound.playPot(s.awake); else if (e === 'last') sound.playWhoosh();
       else if (e === 'turns') sound.playPot(3); else if (e === 'bed') sound.playWindChime(); else if (e === 'lit' && i >= 0 && s.phase === 'home') sound.playPot(5); else if (e === 'dark') sound.playWhoosh(); else if (e === 'home') sound.playExitChime();
       else if (e === 'lifts') { sound.playBounce(); sound.playWindChime(); }
+      else if (e === 'flies') { sound.playPot(6); this.comes(i, { x: r.bed.x + dirOf(r) * 20, y: r.bed.floor - 300 }); } else if (e === 'first') { sound.playFlowerPickup(5); this.flash = 1; this.ring0 = { x: r.flowers[i].x, y: headOf(r.flowers[i]).floor, t: 0 }; } else if (e === 'again') sound.playBounce();
       else if (e === 'lands') { sound.playPot(s.beats % 7); this.ring0 = { x: s.to.x, y: s.to.floor, t: 0 }; } else if (e === 'throws') sound.playBounce(); else if (e === 'misses') sound.playWhoosh();
       else if (e === 'down') { p.x = s.to.x; p.y = s.to.floor; p.vy = 0; p.vx = -dirOf(r) * 200; } else if (e === 'bumps') { sound.playLogKnock(this.easy); host.shake(0.12); }
       if (e === 'heals') this.comes(i);
@@ -74,7 +79,7 @@ export class HomeFlowersPiece implements StagePiece {
     }
   }
   /** a light comes down out of its bed to flower i */
-  private comes(i: number) { const f = this.row.flowers[i]; this.down = { x: f.x, y: headOf(f).floor, t: 0 }; }
+  private comes(i: number, from?: { x: number; y: number }) { const f = this.row.flowers[i]; this.down = { x: f.x, y: headOf(f).floor, t: 0, from }; }
   /** what the picture leads him to: the head after the one he sits on; and from a third of his way through the air on, the one after that he flies to */
   private looks(): Place { const r = this.row, s = this.run; return s.sits || (s.pad >= 0 && s.liftT > flight(s) * 0.3) ? aheadOf(r, s).to : s.to; }
   private leadX = NaN;
@@ -116,9 +121,9 @@ export class HomeFlowersPiece implements StagePiece {
       // (the tall ones of a road home that are nobody's own: shut on the way out, open on the way back if he left the low one before them)
       const next = s.lift >= 0 && s.sits ? aheadOf(r, s).to : null, wide = (x: number) => (next && next.x === x ? 1 + 0.3 * this.opens : 1);
       const bent = (i: number, n: number): number => this.bent(k, i, n, host.player.x);
-      r.flowers.forEach((p, i) => p.road?.forEach((q, n) => { if (q.of === undefined) this.flower(ctx, { x: q.x, floor: q.under, kind: 'old', up: q.under - q.floor }, s.taken[i] || !(s.phase === 'home' || s.phase === 'done'), bent(i, n), host.t + n, 1, sat === q ? bowOf(s, this.easy) : 0, up(q.x), 0, wide(q.x), true); }));
+      r.flowers.forEach((p, i) => p.road?.forEach((q, n) => { if (q.of === undefined) this.flower(ctx, { x: q.x, floor: q.under, kind: 'old', up: q.under - q.floor }, s.taken[i] || !(s.phase === 'home' || s.phase === 'done'), bent(i, n), host.t + n, 1, sat === q ? bowOf(s, this.easy) : 0, up(q.x), 0, wide(q.x), true, q.twice); }));
       r.flowers.forEach((p, i) => { let own = 0; if (s.open >= 0) r.flowers[s.open].road!.forEach((q, n) => { if (q.of === i) own = bent(s.open, n); });
-        this.flower(ctx, p, s.taken[i], own || (s.lift === i ? Math.max(0, 1 - s.liftT / 0.2) * (s.pad === 0 && !s.sits ? 1 : 0) : s.bows[i]), host.t + i, s.phase === 'home' ? Math.sign(host.player.x - p.x) || 1 : 1, sat && sat.of === i ? bowOf(s, this.easy) : 0, up(p.x), k === this.at ? this.leans[i] ?? 0 : 0, wide(p.x), own > 0); });
+        this.flower(ctx, p, s.taken[i], own || (s.lift === i ? Math.max(0, 1 - s.liftT / 0.2) * (s.pad === 0 && !s.sits ? 1 : 0) : s.bows[i]), host.t + i, s.phase === 'home' ? Math.sign(host.player.x - p.x) || 1 : 1, sat && sat.of === i ? bowOf(s, this.easy) : 0, up(p.x), k === this.at ? this.leans[i] ?? 0 : 0, wide(p.x), own > 0, false, k === this.at ? this.nods[i] ?? 0 : 0); });
       this.trunk(ctx, r);
       if (!r.turns) this.tree(ctx, r, s, host.t);
       ctx.fillStyle = '#3a3a42'; ctx.fillRect(r.door.x - 40, r.door.floor - 126, 80, 126);
@@ -136,13 +141,15 @@ export class HomeFlowersPiece implements StagePiece {
     ctx.fillStyle = '#857d8e'; ctx.beginPath(); ctx.ellipse(p.x - w * 0.34, p.floor - 8, 11, 9, 0, 0, TAU); ctx.fill();
   }
   /** `bow`: 0..1 down to his feet, before it throws him; `under`: how deep it is bowed under him who sits on it (px); `lifts`: 0..1 its head lifted after him */
-  private flower(ctx: G, p: Flower, shut: boolean, bow: number, t: number, side: number, under: number, lifts: number, lean = 0, wide = 1, down = false) {
+  private flower(ctx: G, p: Flower, shut: boolean, bow: number, t: number, side: number, under: number, lifts: number, lean = 0, wide = 1, down = false, two = false, nod = 0) {
     // (it grows beside the road and hangs its head over it)
     const h = headOf(p), tall = p.floor - h.floor, stands = 1 - bow, sway = Math.sin(t * 1.3 + lifts * 6) * (3 + lifts * 5), low = (p.road || down) && !shut, big = (p.kind === 'old' ? 1.5 : p.kind === 'high' ? 1.25 : 1) * (1 + lifts * 0.15) * wide;
     const deep = low ? p.floor - 12 : h.floor + (p.kind === 'old' ? 40 : 30), hx = h.x + lean + (under ? 0 : sway * stands) + (low ? 0 : side * bow * 20), hy = shut ? h.floor + 26 : deep + (h.floor - deep) * stands + under + (under ? 8 : 0) - lifts * 34, flat = low ? bow : under ? 1 : 0;
     ctx.strokeStyle = shut ? '#4b4b55' : '#8fa07a'; ctx.lineWidth = p.kind === 'old' ? 9 : 6; ctx.lineCap = 'round';
     ctx.beginPath(); ctx.moveTo(p.x + 34, p.floor); ctx.bezierCurveTo(p.x + 50, p.floor - tall * 0.8, p.x + 46, Math.min(hy, h.floor) - 60, hx, hy - (under ? -6 : 12)); ctx.stroke();
-    ctx.save(); ctx.translate(hx, hy); ctx.rotate(shut ? 0.5 : low || under ? 0 : side * bow * 0.5); ctx.scale(big * (1 + 0.5 * flat), big * (1 - 0.35 * flat));
+    ctx.save(); ctx.translate(hx, hy); ctx.rotate(shut ? 0.5 + Math.sin(nod * 11) * 0.7 * nod : low || under ? 0 : side * bow * 0.5); ctx.scale(big * (1 + 0.5 * flat), big * (1 - 0.35 * flat));
+    // (the head that throws him twice is a double one)
+    if (two && !shut) { ctx.fillStyle = '#e8a94a'; for (let k = 0; k < 6; k++) { const a = ((k + 0.5) / 6) * TAU; ctx.beginPath(); ctx.ellipse(Math.cos(a) * 19, Math.sin(a) * 19, 12, 9, a, 0, TAU); ctx.fill(); } }
     ctx.fillStyle = shut ? '#44444e' : '#ffd873';
     if (shut) { ctx.beginPath(); ctx.ellipse(0, 0, 9, 17, 0, 0, TAU); ctx.fill(); } else for (let k = 0; k < 6; k++) { const a = (k / 6) * TAU; ctx.beginPath(); ctx.ellipse(Math.cos(a) * 13, Math.sin(a) * 13, 11, 8, a, 0, TAU); ctx.fill(); }
     if (!shut) { ctx.fillStyle = '#fffbe8'; ctx.beginPath(); ctx.arc(0, 0, 9, 0, TAU); ctx.fill(); }
@@ -162,7 +169,7 @@ export class HomeFlowersPiece implements StagePiece {
     ctx.fillStyle = '#4d4d57';
     ctx.beginPath(); ctx.arc(cx, floor - 350, 120, 0, TAU); ctx.fill();
     const up = s.phase === 'home' || s.phase === 'done' ? 1 : s.phase === 'bed' ? s.bedT / HOME.bed : 0;
-    if (up > 0) for (let k = 0; k < HOME.lights - 1 - s.healed.length; k++) {
+    if (up > 0) for (let k = 0; k < HOME.lights - 1 - s.healed.length - (s.firstTo >= 0 ? 1 : 0); k++) {
       // (six of the seven: the last one sleeps on in the jar, dark, until 8-9)
       const u = Math.max(0, Math.min(1, up * 1.7 - k * 0.1)), e = u * u * (3 - 2 * u), a = (k / (HOME.lights - 1)) * TAU, tx = cx + Math.cos(a) * 66, ty = floor - 350 + Math.sin(a) * 60;
       this.dot(ctx, x + (tx - x) * e + Math.sin(u * 9 + k) * 18 * (1 - e), floor - 50 + (ty - floor + 50) * e, 5 + Math.sin(t * 2 + k), 1);
@@ -242,7 +249,13 @@ export class HomeFlowersPiece implements StagePiece {
       if (!r.turns && (s.phase === 'bed' || s.phase === 'home' || s.phase === 'done')) { ctx.fillStyle = '#8a8570'; ctx.beginPath(); ctx.arc(jx, jy + 7, 2, 0, TAU); ctx.fill(); } else if (s.phase === 'out' || (r.turns && s.phase === 'home')) for (let k = 0; k < HOME.lights; k++) { if (k < s.awake) this.dot(ctx, jx + Math.sin(host.t * 2.3 + k * 1.9) * 6, jy - 2 + Math.cos(host.t * 1.9 + k * 2.6) * 5, 1.9, 1); else { ctx.fillStyle = '#8a8570'; ctx.beginPath(); ctx.arc(jx - 6 + (k % 7) * 2, jy + 8, 1.5, 0, TAU); ctx.fill(); } }
     }
     // (it comes from the tree, down past him as the picture opens, and on ahead to the flower: he sees which way there is a light again)
-    if (this.down && this.down.t > 0.5) { const u = Math.min(1, (this.down.t - 0.5) / 1.6), e = u * u * (3 - 2 * u), fx = p.x + dirOf(r) * 150, fy = p.y - 260; this.dot(ctx, fx + (this.down.x - fx) * e + Math.sin(u * 14) * 10, fy + (this.down.y - fy) * e, 6, 1); }
+    if (this.down?.from && !Number.isNaN(s.firstT)) {
+      // (the first one of all: down to him, once round before his face, and on ahead the way home)
+      const d = this.down, w = -dirOf(r), a = Math.min(1, s.firstT / HOME.greets), b = Math.max(0, (s.firstT - HOME.greets) / (HOME.first1 - HOME.greets)), ea = a * a * (3 - 2 * a), eb = b * b, turn = a * a * TAU * 1.25;
+      const hx = p.x + w * (74 + Math.cos(turn) * 30), hy = p.y - 84 + Math.sin(turn) * 26, x = d.from!.x + (hx - d.from!.x) * ea, y = d.from!.y + (hy - d.from!.y) * ea;
+      this.dot(ctx, x + (d.x - x) * eb, y + (d.y - y) * eb - Math.sin(Math.min(1, b) * Math.PI) * 40, 8, 1);
+    }
+    else if (this.down && !this.down.from && this.down.t > 0.5) { const u = Math.min(1, (this.down.t - 0.5) / 1.6), e = u * u * (3 - 2 * u), fx = p.x + dirOf(r) * 150, fy = p.y - 260; this.dot(ctx, fx + (this.down.x - fx) * e + Math.sin(u * 14) * 10, fy + (this.down.y - fy) * e, 6, 1); }
     // (and who sleeps there keeps his own thin line)
     ctx.strokeStyle = 'rgba(170, 180, 230, 0.6)'; ctx.lineWidth = 2;
     for (const q of r.asleep ?? []) if (q.x > x0 - 40 && q.x < x0 + W + 40) { ctx.beginPath(); ctx.ellipse(q.x, q.floor, HOME.back_.w / 2, HOME.back_.h, 0, Math.PI, TAU); ctx.stroke(); }
