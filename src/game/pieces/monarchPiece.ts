@@ -1,0 +1,263 @@
+/**
+ * pieces/monarchPiece — HOW NEAR DO YOU LET HER COME? on the piece hook (monarch.ts has the rule; direct/lay.ts Beat.monarch lays it). Gray: shapes only, but for Pokey himself.
+ *   AWAKE he sees what his small light reaches; she is never in it. What tells him is Dot on his head, facing backward, and her three feathers; and the fireflies that go out where somebody passes.
+ *   ASLEEP the whole wood is there in points of light, with himself and her. It is painted behind his eyelids: a picture of its own, never a move of the view.
+ *   Awake again, a dotted line stands where he saw her, as 8-2's other world does. Who opened them before he saw has no line.
+ */
+import type { PieceHost, PieceHurt, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
+import type { PlayerState } from '../types.ts';
+import { sound } from '../audio.ts';
+import { drawEyelids } from '../eyelids.ts';
+import { FreshThumb } from '../freshThumb.ts';
+import { drawHeroSprite } from '../heroSprite.ts';
+import { DOT_SAYS, Monarch, MONARCH, PAGES, type MonarchEvent, type MonarchRow } from '../monarch.ts';
+
+type Ctx = CanvasRenderingContext2D;
+const C = { dark: '20,22,40', fur: '#5e5e78', head: '#6d6d88', snout: '#8c8ca6', wing: '#4a4a60', ink: '#23232f', eye: '#f7f0d8', gold: '#ffd98a', page: '#fffdf2', line: 'rgba(226, 214, 255, 0.8)', dot: '#57b9c9', word: '#fffbe8', light: '#ffe9a0' };
+/** how far his own light reaches, whole and at all (px) */
+const LIGHT = { whole: 105, all: 215 } as const;
+type Look = { open: number; flap: number; shut?: boolean; reads?: boolean; f: 1 | -1 };
+
+export class MonarchPiece implements StagePiece {
+  readonly kind = 'monarch';
+  readonly layers: readonly PieceLayer[] = ['world', 'front', 'glow'];
+  readonly ownDark = true as const;
+  readonly neverOnEasy = true as const;
+  readonly m: Monarch;
+  /** what happened, for the tests, the hands and the page */
+  readonly log: Array<{ t: number; what: MonarchEvent | 'hurt'; near: number }> = [];
+  private hurt: PieceHurt | null = null;
+  private readonly fresh: FreshThumb;
+  /** how far his lids are down (0..1), and how much of the sleeping picture there is */
+  lids = 0; dream = 0;
+  /** what Dot says, and what is read */
+  private word: { text: string; left: number; t: number } | null = null;
+  private page: { i: number; left: number; x: number; y: number; side: number } | null = null;
+  private sheets: Array<{ x: number; y: number; p: number }> = [];
+  private feather = [0, 0, 0];
+  private side: 1 | -1 = 1;
+  private swing = 0; private swung = { x: 0, y: 0 };
+  private told = { whisper: false, now: false };
+  private over = 0;
+  private age = 0;
+  /** he has once shut them for her, and once opened them again: he knows how */
+  private shuts = false; private woke = false;
+  constructor(readonly row: MonarchRow, host: PieceHost) { this.m = new Monarch(row, host.easy); this.fresh = new FreshThumb(host); }
+
+  private say(text: string, secs: number) { this.word = { text, left: secs, t: 0 }; }
+  step(dt: number, host: PieceHost) {
+    const m = this.m, p = host.player, G = host.glass?.(), thumb = !!G?.on;
+    this.hurt = null;
+    if (!this.told.whisper && (this.age += dt) > 0.7) { this.told.whisper = true; this.say(DOT_SAYS.whisper, 3.4); host.flagAt?.(this.row.start, this.row.floor); }
+    if (this.word) { this.word.t += dt; if ((this.word.left -= dt) <= 0) this.word = null; }
+    for (const e of m.step(dt, { x: p.x, y: p.y, grounded: p.grounded }, thumb, p.facing as 1 | -1)) this.does(e, host);
+    // (the first time of all: at the second feather, and only then)
+    if (m.mode === 'comes' && m.up === 2 && !m.spared && !m.pages && !this.told.now) { this.told.now = true; this.say(DOT_SAYS.now, 1.8); }
+    const want = m.has ? 0 : m.asleep ? 1 : m.half ? 0.5 + (0.5 * (m.off - MONARCH.half)) / (MONARCH.asleep - MONARCH.half) : Math.max((0.5 * m.off) / MONARCH.half, this.nod(host.t));
+    this.lids = want >= this.lids ? want : Math.max(want, this.lids - dt / MONARCH.opens);
+    this.dream = Math.max(0, Math.min(1, this.dream + (m.asleep ? dt / 0.35 : -dt / 0.12)));
+    for (let i = 0; i < 3; i++) { const up = (m.mode === 'comes' || m.mode === 'stands') && m.up > i ? 1 : 0; this.feather[i] += (up - this.feather[i]) * Math.min(1, dt * (up ? 16 : 6)); }
+    for (const s of this.sheets) { s.y += 46 * dt; s.x += Math.sin(host.t * 3 + s.p) * 30 * dt; }
+    this.sheets = this.sheets.filter((s) => s.y < this.row.floor - 6);
+    if (this.page && m.mode !== 'reads' && (this.page.left -= dt) <= 0) this.page = null;
+    if (m.mode === 'won' && (this.over += dt) >= 2.6) { host.wins?.(20000 + 2000 * p.hp); }
+    this.look(host);
+  }
+  /** "Now. Eyes.": till he has once let go, his lids go down a little by themselves and come up again */
+  private nod(t: number) { return this.told.now && !this.shuts && this.m.mode === 'comes' ? 0.24 * Math.max(0, Math.sin(t * 8)) : 0; }
+  private does(e: MonarchEvent, host: PieceHost) {
+    const m = this.m, p = host.player;
+    this.log.push({ t: host.t, what: e, near: Math.round(m.near({ x: p.x, y: p.y, grounded: p.grounded })) });
+    if (e === 'half' && m.mode === 'comes') this.shuts = true;
+    if (e === 'breath') this.woke = true;
+    if (e === 'feather') sound.playPuzzle('press');
+    else if (e === 'stands') sound.playStoneSigh();
+    else if (e === 'hangs') sound.playLand(0.2);
+    else if (e === 'leaves') sound.playWhoosh();
+    else if (e === 'help') this.say(DOT_SAYS.tip, 3.4);
+    else if (e === 'taken') {
+      sound.playWhoosh(); this.swung = { x: p.x, y: p.y };
+      if (!host.easy) { this.hurt = { amount: 1, fromX: p.x, hold: true }; this.log.push({ t: host.t, what: 'hurt', near: 0 }); }
+    } else if (e === 'down') { host.setDown?.(this.row.start, this.row.floor, p.facing as 1 | -1); this.fresh.setBack(); }
+    else if (e === 'beside') { this.side = p.x < m.x ? -1 : 1; this.swing = 0; this.swung = { x: p.x, y: p.y }; this.page = { i: m.pages, left: 1.6, x: m.x, y: m.y, side: this.side }; sound.playLand(0.3); }
+    else if (e === 'page') this.sheets.push({ x: m.x + 20, y: m.y + 90, p: m.pages });
+  }
+  holdsHim() { return this.m.has || this.fresh.holds(); }
+  hurts() { return this.hurt; }
+  places(host: PieceHost): boolean {
+    const m = this.m, p = host.player;
+    if (m.mode === 'carries') {
+      const u = Math.min(1, m.t / MONARCH.carries), e = u * u * (3 - 2 * u), R = this.row;
+      Object.assign(p, { x: this.swung.x + (R.start - this.swung.x) * e, y: this.swung.y + (R.floor - this.swung.y) * e - 120 * Math.sin(Math.PI * u), vx: 0, vy: 0, grounded: true });
+      m.x = p.x; m.y = p.y - 88;
+      return true;
+    }
+    if (m.mode !== 'reads' && m.mode !== 'won') return false;
+    // (up beside her in one swing: his feet go up to the bough and hold it, and he is the right way up for her)
+    this.swing = Math.min(1, this.swing + 1 / 30 / 0.3);
+    const u = this.swing, e = u * u * (3 - 2 * u), x = this.x1(), y = m.perch!.y;
+    Object.assign(p, { x: this.swung.x + (x - this.swung.x) * e, y: this.swung.y + (y + 92 - this.swung.y) * e, vx: 0, vy: 0, grounded: true, facing: -this.side });
+    return true;
+  }
+  private x1() { return Math.max(this.row.x0 + 30, Math.min(this.row.x1 - 30, this.m.perch!.x + this.side * MONARCH.apart)); }
+  respawn() { this.m.again(); this.word = null; this.page = null; this.lids = this.dream = 0; }
+  /** he sees her world as she comes over his head: a little up; hanging, the two of them in the middle */
+  private look(host: PieceHost) {
+    const m = this.m, p = host.player;
+    if (m.mode === 'reads' || m.mode === 'won') { const q = m.perch!; host.frame({ x0: Math.min(q.x, this.x1()) - 130, x1: Math.max(q.x, this.x1()) + 130, y0: q.y - 60, y1: q.y + 250 }); return; }
+    // (while his eyes are shut the view goes over to the two of them, unseen: when he opens them she is in it)
+    const q = m.perch, both = q && (m.mode === 'breath' || (m.mode === 'hangs' && m.asleep));
+    if (both) host.frame({ x0: Math.min(p.x - 60, q.x - 60), x1: Math.max(p.x + 60, q.x + 60), y0: Math.min(p.y - 250, q.y - 20), y1: p.y + 60, wide: 1.9, rate: m.mode === 'hangs' ? 9 : 3 });
+    else host.frame({ x0: p.x - 170, x1: p.x + 170, y0: p.y - 330, y1: p.y + 60, rate: 3 });
+  }
+  far() { return this.m.pages / this.m.need; }
+
+  /** him: asleep on his feet, his eyes shut; and upside down beside her, his feet on the bough */
+  drawHero(c: Ctx, host: PieceHost): boolean {
+    const p = host.player, m = this.m;
+    if (m.mode === 'reads' || m.mode === 'won') { this.hung(c, p, host.t, p.x, p.y - 92, this.swing); return true; }
+    if (m.has || m.off < 0.2 || !p.grounded) return false;
+    return drawHeroSprite(c, { ...p, sleepy: { droop: 3, seat: null } }, host.t);
+  }
+  private hung(c: Ctx, p: PlayerState, t: number, x: number, y: number, u: number) {
+    c.save(); c.translate(x, y + 46); c.rotate(Math.PI * u * -this.side); c.translate(0, 46);
+    drawHeroSprite(c, { ...p, x: 0, y: 0, vx: 0, vy: 0, grounded: true, facing: this.side }, t);
+    c.restore();
+  }
+
+  draw(c: Ctx, layer: PieceLayer, host: PieceHost) {
+    c.save(); c.lineJoin = c.lineCap = 'round';
+    if (layer === 'world') this.wood(c, host);
+    else if (layer === 'front') this.dark(c, host);
+    else { this.glow(c, host); this.lidded(c, host); }
+    c.restore();
+  }
+  /** twigs where she can hang; her, where his light reaches her */
+  private wood(c: Ctx, host: PieceHost) {
+    const m = this.m, p = host.player;
+    c.strokeStyle = '#46464e'; c.lineWidth = 6;
+    for (const q of this.row.perches) { c.beginPath(); c.moveTo(q.x - 16, q.y); c.lineTo(q.x - 9, q.y + 9); c.lineTo(q.x + 9, q.y + 9); c.lineTo(q.x + 16, q.y); c.stroke(); }
+    if (m.mode === 'carries') { this.her(c, m.x, m.y, { open: 1, flap: host.t * 9, f: -m.side as 1 | -1 }); return; }
+    if (m.mode === 'reads' || m.mode === 'won') { this.upside(c, m.perch!.x, m.perch!.y, { open: 0, flap: 0, reads: true, f: this.side }); return; }
+    if (m.mode === 'stands') { const u = Math.min(1, m.t * 4, (MONARCH.stands - m.t) * 4), s = -p.facing; this.her(c, p.x + s * (62 + (1 - u) * 170), p.y - 34 + Math.sin(host.t * 4) * 4, { open: 0.75, flap: host.t * 5, f: -s as 1 | -1 }); return; }
+    if ((m.mode === 'breath' || m.mode === 'hangs') && m.perch) this.upside(c, m.perch.x, m.perch.y, { open: m.mode === 'breath' ? Math.max(0, (m.t / m.breath - 0.35) / 0.65) * 0.8 : 0, flap: 0, f: p.x < m.perch.x ? -1 : 1 });
+    if (m.mode === 'leaves' && m.perch) { const u = m.t / MONARCH.leaves; this.her(c, m.perch.x + m.side * u * 300, m.perch.y + 60 - u * 30, { open: 1, flap: host.t * 9, f: m.side }); }
+  }
+  /** his own small light, and the dark round it */
+  private dark(c: Ctx, host: PieceHost) {
+    const v = host.view, p = host.player, m = this.m, wide = m.has || m.mode === 'stands' ? 110 : 0, x = p.x, y = p.y - 60;
+    const g = c.createRadialGradient(x, y, LIGHT.whole + wide, x, y, LIGHT.all + wide);
+    g.addColorStop(0, `rgba(${C.dark},0)`); g.addColorStop(1, `rgba(${C.dark},0.9)`);
+    c.fillStyle = g; c.fillRect(v.x - 40, v.y - 40, v.w + 80, v.h + 80);
+  }
+  private glow(c: Ctx, host: PieceHost) {
+    const v = host.view; if (this.dream >= 1) return;
+    c.save(); c.translate(-v.x, -v.y);
+    const m = this.m, p = host.player, t = host.t, R = this.row, flies = m.mode === 'comes' || m.mode === 'stands';
+    // fireflies: they go out one after another where somebody passes
+    for (let i = 0; i < 110; i++) {
+      const x = R.x0 + 24 + ((i * 397) % (R.x1 - R.x0 - 48)), y = R.floor - 26 - ((i * 211) % 640);
+      if (x < v.x || x > v.x + v.w || y < v.y || y > v.y + v.h) continue;
+      const a = flies ? Math.max(0, Math.min(1, (Math.hypot(x - m.x, y - m.y) - 90) / 90)) : 1;
+      if (a <= 0) continue;
+      c.globalAlpha = a * (0.45 + 0.35 * Math.sin(t * 2 + i)); c.fillStyle = C.light; c.beginPath(); c.arc(x + Math.sin(t * 0.7 + i) * 5, y + Math.cos(t * 0.9 + i) * 4, 3.4, 0, 7); c.fill();
+    }
+    // (he goes on missing her up there: they run up the steps, one after another)
+    if (m.showsUp && p.y > R.boughs[0].y + 4 && !m.has) for (const q of R.boughs) if (q.row === 2 && (q.x0 < R.start) === (p.x < R.start)) for (let i = 0; i < 4; i++) {
+      const x = q.x0 + ((i + 0.5) * (q.x1 - q.x0)) / 4, on = Math.max(0, Math.sin(t * 5 - Math.abs(x - R.start) / 70)); c.globalAlpha = 0.35 + 0.65 * on; c.fillStyle = C.gold; c.beginPath(); c.arc(x, q.y - 9 - 5 * on, 4.5, 0, 7); c.fill();
+    }
+    c.globalAlpha = 1;
+    // where he saw her
+    if (m.mode === 'breath' && m.seen && m.perch) {
+      const q = m.perch, left = 1 - m.t / m.breath;
+      c.strokeStyle = C.line; c.lineWidth = 4; c.setLineDash([0.1, 10]); c.beginPath(); c.ellipse(q.x, q.y + 62, 40, 66, 0, 0, 7); c.stroke(); c.setLineDash([]);
+      // (her breath, running out round her)
+      c.strokeStyle = C.gold; c.lineWidth = 6; c.beginPath(); c.ellipse(q.x, q.y + 62, 50, 78, 0, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.max(0, left)); c.stroke();
+    }
+    if (m.mode !== 'reads' && m.mode !== 'won') this.bird(c, p.x - p.facing * 3, p.y - 82, p.facing as 1 | -1, host);
+    else if (this.swing >= 1) this.bird(c, p.x, p.y + 8, this.side, host);
+    for (const s of this.sheets) this.sheet(c, s.x, s.y, 0.2 * Math.sin(t * 3 + s.p));
+    if (this.word && this.dream < 0.5) this.bubble(c, this.word.text, p.x, p.y - 190, C.word, v);
+    if (this.page) this.bubble(c, PAGES[this.page.i], this.page.x, this.page.y + 214, C.page, v);
+    c.restore();
+  }
+  /** his lids over all of it, the fireflies too (so on the last layer of all), and behind them the wood */
+  private lidded(c: Ctx, host: PieceHost) {
+    const v = host.view;
+    if (this.dream > 0) this.asleep(c, host, this.dream);
+    // (shut, there is no lid to see any more: the wood is behind it)
+    if (this.dream < 1) drawEyelids(c, v.w, v.h, this.lids * (1 - this.dream));
+    // (he sleeps on, and has never yet opened them himself: a thumb does)
+    if (this.dream >= 1 && !this.woke && this.m.off > 3.2) { const u = (host.t * 0.8) % 1; c.globalAlpha = 1 - u; c.strokeStyle = C.word; c.lineWidth = 5; c.beginPath(); c.arc(v.w / 2, v.h * 0.82, 14 + 26 * u, 0, 7); c.stroke(); c.globalAlpha = 0.8; c.fillStyle = C.word; c.beginPath(); c.arc(v.w / 2, v.h * 0.82, 12, 0, 7); c.fill(); c.globalAlpha = 1; }
+  }
+  /** THE WHOLE WOOD, in points of light: every bough, himself, and her. Upright its boughs stand further apart than they do, and as much of it as lies round the two of them */
+  private asleep(c: Ctx, host: PieceHost, a: number) {
+    const v = host.view, R = this.row, m = this.m, p = host.player, t = host.t, tall = v.h > v.w;
+    // (while she waits far off for him to open his eyes, she hangs at the wood's other end)
+    const q = m.perch && (m.mode === 'settles' || m.mode === 'hangs' || m.mode === 'breath') ? m.perch : R.perches.filter((o) => o.row === 0).reduce((g, o) => (Math.abs(Math.abs(o.x - p.x) - 620) < Math.abs(Math.abs(g.x - p.x) - 620) ? o : g));
+    const across = Math.min(R.x1 - R.x0 + 60, Math.max(tall ? 1150 : 1900, Math.abs(q.x - p.x) + 420)), k = v.w / across, ky = tall ? k * 1.75 : k * 1.15, mid = Math.max(R.x0 - 30 + across / 2, Math.min(R.x1 + 30 - across / 2, (p.x + q.x) / 2)), top = Math.min(...R.boughs.map((o) => o.y)), X = (x: number) => v.w / 2 + (x - mid) * k, Y = (y: number) => v.h * (tall ? 0.46 : 0.5) + (y - (R.floor + top) / 2) * ky, big = Math.min(1, (tall ? 2 : 1.7) * k);
+    c.globalAlpha = a; c.fillStyle = '#05060c'; c.fillRect(0, 0, v.w, v.h);
+    const point = (x: number, y: number, r: number, al: number, f: string) => { c.globalAlpha = a * al; c.fillStyle = f; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); };
+    const line = (x0: number, x1: number, y: number, r: number) => { const n = Math.max(2, Math.round((x1 - x0) / 36)); for (let i = 0; i <= n; i++) if (X(x0 + ((x1 - x0) * i) / n) > -4 && X(x0 + ((x1 - x0) * i) / n) < v.w + 4) point(X(x0 + ((x1 - x0) * i) / n), Y(y), r, 0.55 + 0.25 * Math.sin(t * 1.5 + i + y), C.light); };
+    line(R.x0, R.x1, R.floor, 2.2); for (const q of R.boughs) line(q.x0, q.x1, q.y, q.row === 2 ? 1.6 : 2.2);
+    for (const q of R.perches) point(X(q.x), Y(q.y) + 5, 1.8, 0.7, '#8fd0ff');
+    const u = (t % 2) / 2; c.globalAlpha = a * 0.6 * (1 - u); c.strokeStyle = C.light; c.lineWidth = 2; c.beginPath(); c.arc(X(p.x), Y(p.y) - 40 * big, (30 + u * 46) * big * 1.6, 0, 7); c.stroke();
+    c.globalAlpha = a;
+    c.save(); c.translate(X(p.x), Y(p.y)); c.scale(big, big); drawHeroSprite(c, { ...p, x: 0, y: 0, vx: 0, vy: 0, grounded: true, sleepy: { droop: 3, seat: null } }, t); this.bird(c, -p.facing * 3, -82, p.facing as 1 | -1, host); c.restore();
+    c.save(); c.translate(X(q.x), Y(q.y)); c.scale(big, big); this.upside(c, 0, 0, { open: 0, flap: 0, reads: true, f: p.x < q.x ? -1 : 1 }); for (let i = 0; i < 3; i++) { const w = (t * 0.4 + i / 3) % 1; this.note(c, 52 + w * 34, 80 - w * 60, 26, 1 - w, a); } c.restore();
+    c.globalAlpha = 1;
+  }
+
+  // ---- the two of them, gray (SCOUT-W7's sketch, w8-boss-page/game.js, 752e8eb87)
+  private el(c: Ctx, x: number, y: number, r: number, s: number, f: string, o?: string) { c.fillStyle = f; c.beginPath(); c.ellipse(x, y, r, s, 0, 0, 7); c.fill(); if (o) { c.strokeStyle = o; c.lineWidth = 2; c.stroke(); } }
+  private poly(c: Ctx, ps: ReadonlyArray<readonly [number, number]>, f: string, o?: string) { c.fillStyle = f; c.beginPath(); ps.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y))); c.closePath(); c.fill(); if (o) { c.strokeStyle = o; c.lineWidth = 2; c.stroke(); } }
+  /** hanging from (x, y), head down */
+  private upside(c: Ctx, x: number, y: number, o: Look) { c.save(); c.translate(x, y); c.rotate(Math.PI); c.translate(-x, -y); this.her(c, x, y, { ...o, f: -o.f as 1 | -1 }); c.restore(); }
+  /** upright, her feet at (x, y); `open`: her wings */
+  private her(c: Ctx, x: number, y: number, o: Look) {
+    const s = o.open, Y = (h: number) => y - h;
+    for (const k of [-1, 1]) {
+      const r = 22 + s * 78, h = 70 + s * 18 * Math.sin(o.flap), m = (q: readonly [number, number]) => [x + k * q[0], Y(q[1])] as const;
+      this.poly(c, (s > 0.05 ? [[0, 24], [22, 24 - 18 * s], [22 + 12 * s, 26], [22 + 36 * s, 26 - 16 * s], [22 + 48 * s, 34], [22 + 74 * s, 30], [r, h + s * 22], [16 + 40 * s, h + s * 8], [14, 88]] as const : [[0, 22], [12, 16], [r, 34], [r - 4, h], [14, 88]] as const).map(m), C.wing, C.ink);
+    }
+    this.el(c, x, Y(50), 22, 36, C.fur, C.ink);
+    c.strokeStyle = '#3a3a4c'; c.lineWidth = 5; for (const k of [-7, 7]) { c.beginPath(); c.moveTo(x + k, Y(16)); c.lineTo(x + k, Y(1)); c.stroke(); }
+    for (const k of [-1, 1]) this.poly(c, [[x + k * 6, Y(108)], [x + k * 20, Y(134)], [x + k * 22, Y(100)]], C.fur, C.ink);
+    this.el(c, x, Y(97), 22, 19, C.head, C.ink); this.el(c, x, Y(91), 11, 8, C.snout);
+    for (const k of [-8, 8]) {
+      this.el(c, x + k, Y(101), 7, 7, C.eye, '#e9c46a');
+      if (o.shut) { c.strokeStyle = C.ink; c.beginPath(); c.moveTo(x + k - 4, Y(101)); c.lineTo(x + k + 4, Y(101)); c.stroke(); } else this.el(c, x + k + o.f * 1.5, Y(100 + (o.reads ? 2 : 0)), 2.8, 3.2, C.ink);
+    }
+    if (o.reads) this.sheet(c, x, Y(72), 0);
+  }
+  private sheet(c: Ctx, x: number, y: number, a: number) { c.save(); c.translate(x, y); c.rotate(a); c.fillStyle = C.page; c.strokeStyle = '#8a8468'; c.lineWidth = 1.5; c.beginPath(); c.roundRect(-17, -12, 34, 24, 3); c.fill(); c.stroke(); for (let i = 0; i < 3; i++) { c.beginPath(); c.moveTo(-11, -6 + i * 6); c.lineTo(i ? 11 : 4, -6 + i * 6); c.stroke(); } c.restore(); }
+  /** Dot on his head, facing BACKWARD; her three feathers */
+  private bird(c: Ctx, x: number, y: number, f: 1 | -1, host: PieceHost) {
+    const t = host.t, stop = this.feather[2] > 0.5;
+    for (let i = 0; i < 3; i++) {
+      const u = this.feather[i], bx = x - f * (5 - i * 4), lean = f * (i - 1) * (9 - 1 * u), len = 5 + 37 * u;
+      c.strokeStyle = C.ink; c.lineWidth = 6 + 4 * u; c.beginPath(); c.moveTo(bx, y - 22); c.lineTo(bx + lean, y - 22 - len); c.stroke();
+      c.strokeStyle = u > 0.4 ? C.gold : C.dot; c.lineWidth = 3.4 + 3.6 * u; c.beginPath(); c.moveTo(bx, y - 22); c.lineTo(bx + lean, y - 22 - len); c.stroke();
+    }
+    this.el(c, x, y - 7, 13, 11, C.dot, C.ink); this.el(c, x - f * 6, y - 18, 9, 8.5, C.dot, C.ink);
+    this.poly(c, [[x - f * 13, y - 20], [x - f * 24, y - 16], [x - f * 13, y - 14]], '#f0b04a', C.ink);
+    this.el(c, x - f * 8, y - 20, 3.4, 3.8, '#ffffff'); this.el(c, x - f * 9, y - 20, 1.8, 2.2, C.ink);
+    // (she talks all the while, faster and faster; at the third feather she stops)
+    if (this.m.mode === 'comes' && !stop && !this.word && this.dream <= 0) {
+      const n = this.m.up, w = 52 + n * 12, bx = x - f * 6, by = y - 92;
+      c.fillStyle = C.word; c.beginPath(); c.roundRect(bx - w / 2, by - 13, w, 26, 12); c.fill();
+      c.strokeStyle = C.ink; c.lineWidth = 2; c.beginPath(); for (let i = 0; i <= w - 20; i++) { const q = by + Math.sin(i * 0.55 - t * (5 + n * 9)) * (3 + n); if (i) c.lineTo(bx - w / 2 + 10 + i, q); else c.moveTo(bx - w / 2 + 10, q); } c.stroke();
+    }
+  }
+  private note(c: Ctx, x: number, y: number, s: number, a: number, all = 1) { c.globalAlpha = Math.max(0, a) * all; c.fillStyle = '#d9d2ff'; c.font = `700 ${s}px sans-serif`; c.textAlign = 'center'; c.fillText('♪', x, y); c.globalAlpha = all; }
+  private bubble(c: Ctx, text: string, x: number, y: number, fill: string, v: PieceHost['view']) {
+    // (never under 17 px on the glass, both ways up)
+    const s = Math.max(19, (17 * v.w) / (c.canvas?.clientWidth || v.w)), L = s * 1.26;
+    c.font = `700 ${s.toFixed(1)}px 'Outfit', sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle';
+    const most = Math.min(v.w - 60, 15.3 * s), lines = ['']; for (const w of text.split(' ')) { const l = `${lines.at(-1)} ${w}`.trim(); if (c.measureText(l).width > most) lines.push(w); else lines[lines.length - 1] = l; }
+    const w = Math.max(...lines.map((l) => c.measureText(l).width)) / 2 + 14, h = lines.length * L + 14, X = Math.max(v.x + w + 8, Math.min(v.x + v.w - w - 8, x));
+    c.fillStyle = fill; c.strokeStyle = C.ink; c.lineWidth = 2.5; c.beginPath(); c.roundRect(X - w, y - h / 2, 2 * w, h, 12); c.fill(); c.stroke();
+    c.fillStyle = C.ink; lines.forEach((l, i) => c.fillText(l, X, y - h / 2 + 7 + L * (i + 0.5)));
+  }
+}
+export const MONARCH_PIECE: PieceKind = { id: 'monarch', start: (stage, host) => (stage.monarch ? new MonarchPiece(stage.monarch, host) : null) };

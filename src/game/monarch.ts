@@ -1,0 +1,158 @@
+/**
+ * monarch — HOW NEAR DO YOU LET HER COME? (8-10, the Night-Wing Monarch; reference/design/v2/w8-boss.md, w8-picks.md; DIRECT-65). Eyes open he can move and cannot see her, and she comes. Eyes shut he
+ * sees her, and she stops: she has never in her life touched anybody who was asleep. So he lets go when she is near, looks where she hangs, opens his eyes, and has ONE BREATH of hers to hang beside her.
+ *   THE CLOCK: no thumb on the glass for `half`, his eyes are half shut, and she hangs herself up on the nearest perch; for `asleep`, and he sees her. A thumb opens them, and her breath begins.
+ *   ONE BREATH, ONCE: shutting his eyes again does not give it back. Then she is off, and comes from the other side.
+ *   THE FIRST TIME cannot be lost: she stops right behind him, breathes, and goes away again.
+ * Pure: the rule and its places. pieces/monarchPiece.ts runs and draws it.
+ */
+export const MONARCH = {
+  /** no thumb on the glass so long: half shut, and she stops; asleep, and he sees her (s) */
+  half: 0.6, asleep: 2, /** a thumb back, and they are open (s) */ opens: 0.2,
+  /** she sets out so far from him, comes so fast, and has him at so near (px, px/s) */
+  far: 1350, pace: 300, touch: 40,
+  /** DOT'S THREE FEATHERS: one goes up at each (px). In the plan 650, 480 and 330, at 200 px/s, with the hop at the end counted against him; in the real engine he hops as he runs, and got to her
+   *  from the first feather every time: so all of it is half as far again, and as fast, and the feathers go up at the plan's own seconds */
+  feathers: [1000, 760, 500],
+  /** her one breath, from his eyes open to her being off (s) */
+  breath: { normal: 2, easy: 2.5 },
+  /** never nearer to him than this does she hang herself up (px): he has to come to her */
+  room: 90,
+  /** he is beside her: so near across, his feet so far under her bough (px) */
+  beside: { across: 84, under: [36, 200] }, /** where he hangs, from her (px) */ apart: 66,
+  /** her times (s): to her perch, off it, gone before she comes again; the first time, behind him; a page; he is carried */
+  settles: 0.4, leaves: 0.8, gone: 0.35, stands: 1.8, reads: 3, carries: 1.5,
+  /** she hums far off at the start till he has had time to look round (s) */
+  begins: 3.4,
+  /** pages a round (Easy: one fewer) */
+  pages: { normal: 3, easy: 2 },
+  /** HELP: so often running without a page, and her breath is that much longer till the next, and she stays away that much longer first: time to go up (s); at the third page fireflies show the way up
+   *  after so many */
+  help: { after: 3, more: 0.6, gone: 2.4, shows: 2 },
+} as const;
+/** what she reads: the nine pages (w8-journey.md, ruled 12-24, 4:20 PM); round one has the first three */
+export const PAGES = ['She held the light for him. He thought it was the sun.', 'He asked a tapir to move over. In its own dream.', 'They threw him. He said thank you each time.'] as const;
+/** Dot (w8-boss.md: her whisper, ruled; "Now. Eyes.", the lead's draft; the tip, ruled) */
+export const DOT_SAYS = { whisper: "I'm up. I'm up. Shut your eyes. I've got this one.", now: 'Now. Eyes.', tip: 'She only stops when your eyes are shut.' } as const;
+
+/** a place under a bough where she can hang: its middle, the bough's underside, which row (0 the lower) */
+export interface Perch { x: number; y: number; row: number }
+export interface MonarchRow {
+  /** the wood's two ends, its floor, where he begins and is carried back to */
+  x0: number; x1: number; floor: number; start: number;
+  /** every bough over the floor: its ends, its top, how thick, its row; row 2 is only a way up */
+  boughs: ReadonlyArray<{ x0: number; x1: number; y: number; thick: number; row: number }>;
+  perches: readonly Perch[];
+}
+export type Mode = 'waits' | 'comes' | 'stands' | 'settles' | 'hangs' | 'breath' | 'leaves' | 'reads' | 'carries' | 'won';
+export type MonarchEvent = 'comes' | 'feather' | 'stands' | 'half' | 'hangs' | 'asleep' | 'breath' | 'leaves' | 'beside' | 'page' | 'taken' | 'down' | 'help' | 'won';
+export interface Him { x: number; y: number; grounded: boolean }
+
+export class Monarch {
+  mode: Mode = 'waits';
+  /** since this began (s) */
+  t = 0;
+  x: number; y: number;
+  /** which side she comes from: -1 the left; and out of the boughs overhead */
+  side: -1 | 1 = 1; above = false;
+  perch: Perch | null = null;
+  /** no thumb on the glass for so long (s) */
+  off = 0;
+  /** he has seen where she hangs, since his eyes last shut */
+  seen = false;
+  pages = 0;
+  /** misses running: too far, or taken */
+  misses = 0;
+  spared = false;
+  /** the feathers up now, and the most of this coming */
+  up = 0;
+  readonly count = { taken: 0, far: 0, comes: 0 };
+  private begun = false;
+  private from = { x: 0, y: 0 };
+  constructor(readonly row: MonarchRow, readonly easy: boolean) { this.x = row.x1; this.y = row.floor - 300; }
+  get need() { return MONARCH.pages[this.easy ? 'easy' : 'normal']; }
+  get half() { return this.off >= MONARCH.half; }
+  get asleep() { return this.off >= MONARCH.asleep; }
+  get breath() { return MONARCH.breath[this.easy ? 'easy' : 'normal'] + (this.misses >= MONARCH.help.after ? MONARCH.help.more : 0); }
+  /** the third page's: out of the boughs, and one bough up */
+  private get high() { return this.pages >= 2; }
+  /** he is hers, or beside her: nothing his thumb does moves him */
+  get has() { return this.mode === 'carries' || this.mode === 'reads' || this.mode === 'won'; }
+  near(him: Him): number { return Math.hypot(this.x - him.x, this.y - (him.y - 45)); }
+  /** he goes on missing her up there: the way up is shown */
+  get showsUp() { return this.high && this.misses >= MONARCH.help.shows; }
+  private go(mode: Mode) { this.mode = mode; this.t = 0; }
+
+  step(dt: number, him: Him, thumb: boolean, facing: 1 | -1): MonarchEvent[] {
+    const out: MonarchEvent[] = [], was = this.off;
+    this.t += dt;
+    this.off = this.has ? 0 : thumb ? 0 : this.off + dt;
+    if (was < MONARCH.half && this.half) out.push('half');
+    if (was < MONARCH.asleep && this.asleep) { out.push('asleep'); if (this.mode === 'hangs' || this.mode === 'settles') this.seen = true; }
+    switch (this.mode) {
+      case 'waits':
+        // (his eyes shut, she only waits: she sets out once they are open, and never at a sleeper)
+        if (!this.half && this.t >= (!this.begun ? MONARCH.begins : MONARCH.gone + (this.misses >= MONARCH.help.after ? MONARCH.help.gone : 0))) { this.sets(him, facing); out.push('comes'); }
+        break;
+      case 'comes': {
+        if (this.half) { this.perch = this.take(him); this.from = { x: this.x, y: this.y }; this.seen = false; this.go('settles'); break; }
+        const d = this.near(him), k = Math.min(1, (MONARCH.pace * dt) / Math.max(1, d));
+        this.x += (him.x - this.x) * k; this.y += (him.y - 45 - this.y) * k;
+        const n = MONARCH.feathers.filter((f) => this.near(him) < f).length;
+        if (n > this.up) { this.up = n; out.push('feather'); }
+        if (this.near(him) >= MONARCH.touch) break;
+        if (!this.spared && !this.pages) { this.spared = true; this.go('stands'); out.push('stands'); break; }
+        this.count.taken++; this.misses++; this.from = { x: him.x, y: him.y }; this.go('carries'); out.push('taken');
+        if (this.misses === MONARCH.help.after) out.push('help');
+        break;
+      }
+      case 'stands': if (this.t >= MONARCH.stands) this.away(out); break;
+      case 'settles': {
+        const u = Math.min(1, this.t / MONARCH.settles), e = u * u * (3 - 2 * u), q = this.perch!;
+        this.x = this.from.x + (q.x - this.from.x) * e; this.y = this.from.y + (q.y - this.from.y) * e;
+        if (u >= 1) { this.go('hangs'); out.push('hangs'); if (this.asleep) this.seen = true; }
+        break;
+      }
+      case 'hangs': if (!this.half) { this.go('breath'); out.push('breath'); } break;
+      case 'breath':
+        if (this.beside(him)) { this.misses = 0; this.go('reads'); out.push('beside'); break; }
+        if (this.t >= this.breath) { this.count.far++; this.misses++; this.away(out); if (this.misses === MONARCH.help.after) out.push('help'); }
+        break;
+      case 'leaves': if (this.t >= MONARCH.leaves) { this.up = 0; this.go('waits'); } break;
+      case 'reads':
+        if (this.t < MONARCH.reads) break;
+        this.pages++; out.push('page');
+        if (this.pages >= this.need) { this.go('won'); out.push('won'); } else this.away(out);
+        break;
+      case 'carries': if (this.t >= MONARCH.carries) { out.push('down'); this.away(out); } break;
+    }
+    return out;
+  }
+  private away(out: MonarchEvent[]) { this.go('leaves'); out.push('leaves'); }
+  /** she sets out: the first time from ahead, then from behind him, then from above; where the wood ends at once on that side, from the other */
+  private sets(him: Him, facing: 1 | -1) {
+    const R = this.row, open = (s: number) => (s < 0 ? him.x - R.x0 : R.x1 - him.x) > 760;
+    let s: -1 | 1 = !this.begun ? facing : this.pages === 1 ? (-facing as -1 | 1) : (-this.side as -1 | 1);
+    if (!open(s) && open(-s)) s = -s as -1 | 1;
+    this.begun = true; this.side = s; this.above = this.high; this.perch = null; this.up = 0; this.count.comes++;
+    this.x = him.x + s * MONARCH.far * (this.above ? 0.7 : 1); this.y = him.y - 45 - (this.above ? 0.714 * MONARCH.far : 0);
+    this.go('comes');
+  }
+  /** the perch she takes: nearest to where she is, on the bough over his head (the third page: the upper one), never so near that he need not move */
+  take(him: Him): Perch {
+    const over = (q: Perch) => him.y - q.y > 100, row = this.high ? 1 : Math.min(...this.row.perches.filter(over).map((q) => q.row)), all = this.row.perches.filter((q) => q.row === row && Math.abs(q.x - him.x) >= MONARCH.room);
+    // (up there, let go at the last feather: never over a gap from him)
+    const on = this.high && this.up === 3 ? this.row.boughs.find((b) => b.row === 0 && him.x >= b.x0 - 20 && him.x <= b.x1 + 20) : undefined, same = on ? all.filter((q) => q.x > on.x0 && q.x < on.x1) : [];
+    if (same.length) return same.reduce((a, b) => (Math.abs(b.x - this.x) < Math.abs(a.x - this.x) ? b : a));
+    const side = all.filter((q) => Math.sign(q.x - him.x) === Math.sign(this.x - him.x)), from = side.length ? side : all;
+    return from.reduce((a, b) => (Math.abs(b.x - this.x) < Math.abs(a.x - this.x) ? b : a));
+  }
+  /** he has hopped up beside her */
+  beside(him: Him): boolean {
+    const q = this.perch, B = MONARCH.beside; if (!q || him.grounded) return false;
+    const under = him.y - q.y;
+    return Math.abs(him.x - q.x) < B.across && under > B.under[0] && under < B.under[1];
+  }
+  /** back at his flag: what has been read stays read */
+  again() { this.off = 0; this.perch = null; this.up = 0; this.misses = Math.min(this.misses, MONARCH.help.after); this.go('waits'); }
+}

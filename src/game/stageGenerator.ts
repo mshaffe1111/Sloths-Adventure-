@@ -307,6 +307,8 @@ export interface GeneratedStage {
   golemHalls?: import('./hall.ts').HallLaid[];
   /** two worlds on one tree (dream.ts; direct/lay.ts Beat.dreams, run by pieces/dreamPiece.ts) */
   dream?: import('./dream.ts').DreamLaid;
+  /** the wood of the Night-Wing Monarch (monarch.ts; direct/lay.ts Beat.monarch, run by pieces/monarchPiece.ts; DIRECT-65) */
+  monarch?: import('./monarch.ts').MonarchRow;
   /** the level check's alone (hallView.ts): the shut doors of those halls */
   hallDoors?: import('./puzzleCheck.ts').KitWall[];
   /** the laid cracked tiles (crackTile.ts; direct/lay.ts Beat.cracks, run by pieces/crackPiece.ts) */
