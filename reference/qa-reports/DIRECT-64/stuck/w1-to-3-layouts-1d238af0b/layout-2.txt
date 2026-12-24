@@ -1,0 +1,175 @@
+layout 2  1-1 easy: 1061 places, 21163 tries, 80 s, every place tried; nothing he does not get out of
+layout 2     NOT TRIED, a rock stands there when the pieces are back: 29624, 855 | 23581, 1115 | 8169, 1292
+layout 2  rc 0
+layout 2  1-1 normal: 1036 places, 20720 tries, 83 s, every place tried; nothing he does not get out of
+layout 2  rc 0
+layout 2  1-2 easy: 847 places, 16940 tries, 92 s, every place tried; nothing he does not get out of
+layout 2  rc 0
+layout 2  1-2 normal: 774 places, 15480 tries, 76 s, every place tried; nothing he does not get out of
+layout 2  rc 0
+layout 2  1-3 easy: 1143 places, 22860 tries, 132 s, every place tried; nothing he does not get out of
+layout 2  rc 0
+layout 2  1-3 normal: 1156 places, 23120 tries, 114 s, every place tried; nothing he does not get out of
+layout 2  rc 0
+layout 2  1-4 easy: 818 places, 16360 tries, 129 s, every place tried; nothing he does not get out of
+layout 2  rc 0
+layout 2  1-4 normal: 819 places, 16380 tries, 123 s, every place tried; nothing he does not get out of
+layout 2  rc 0
+layout 2  1-5 easy: 967 places, 19321 tries, 103 s, every place tried; nothing he does not get out of
+layout 2     NOT TRIED, a rock stands there when the pieces are back: 16974, 606
+layout 2  rc 0
+layout 2  1-5 normal: 952 places, 19002 tries, 100 s, every place tried; nothing he does not get out of
+layout 2     NOT TRIED, a rock stands there when the pieces are back: 7376, 593 | 11831, 590
+layout 2     SLIP into the wall 11830-12130 y566-1030, 2x, first from 11814, 590
+layout 2  rc 0
+layout 2  1-6 easy: 1464 places, 29204 tries, 243 s, every place tried; nothing he does not get out of
+layout 2     NOT TRIED, a rock stands there when the pieces are back: 41160, 874 | 16205, 841 | 30369, 936 | 6588, 1050
+layout 2     SLIP into the wall 35582-35910 y705-1281, 24x, first from 35362, 879
+layout 2     SLIP into the wall 25251-25559 y653-1281, 22x, first from 25168, 880
+layout 2     SLIP into the wall 19932-20280 y699-1281, 18x, first from 19705, 873
+layout 2     SLIP into the wall 3242-3570 y701-1281, 9x, first from 3175, 942
+layout 2  rc 0
+layout 2  1-6 normal: 1422 places, 28440 tries, 262 s, every place tried; nothing he does not get out of
+layout 2     PIT x 46174 to 46275, y 1055: plain moves off its floor: 2 from the left end, 2 from the right, 6 from between
+layout 2     PIT x 29173 to 29276, y 1050: plain moves off its floor: 2 from the left end, 2 from the right, 4 from between
+layout 2     SLIP into the wall 45102-45342 y735-1264, 7x, first from 44932, 951
+layout 2     SLIP into the wall 34884-35164 y737-1264, 13x, first from 34732, 953
+layout 2     SLIP into the wall 33077-33357 y735-1264, 10x, first from 33365, 735
+layout 2     SLIP into the wall 21933-22213 y740-1264, 16x, first from 21605, 820
+layout 2     SLIP into the wall 20116-20416 y738-1264, 15x, first from 19965, 954
+layout 2     SLIP into the wall 3234-3514 y684-1264, 10x, first from 3128, 900
+layout 2  rc 0
+layout 2  1-7 easy: 885 places, 17662 tries, 118 s, every place tried; nothing he does not get out of
+layout 2     NOT TRIED, a rock stands there when the pieces are back: 20100, 880 | 6896, 735
+layout 2     SLIP into the wall 30176-30464 y686-1047, 13x, first from 29853, 766
+layout 2     SLIP into the wall 20329-20617 y693-1054, 1x, first from 19618, 773
+layout 2     SLIP into the wall 6742-6928 y680-735, 4x, first from 6726, 735
+layout 2  rc 0
+layout 2  1-7 normal: 935 places, 18700 tries, 105 s, every place tried; nothing he does not get out of
+layout 2     SLIP into the wall 31442-31682 y690-1094, 12x, first from 31149, 770
+layout 2     SLIP into the wall 30609-30849 y690-1094, 11x, first from 30589, 974
+layout 2     SLIP into the wall 20929-21169 y697-1101, 4x, first from 20840, 913
+layout 2     SLIP into the wall 20120-20360 y697-1101, 11x, first from 19974, 913
+layout 2  rc 0
+layout 2  1-8 easy: 961 places, 19220 tries, 114 s, every place tried; nothing he does not get out of
+layout 2  rc 0
+layout 2  1-8 normal: 990 places, 19800 tries, 102 s, every place tried; nothing he does not get out of
+layout 2  rc 0
+layout 2  1-9 easy: 947 places, 18731 tries, 112 s, every place tried; nothing he does not get out of
+layout 2     NOT TRIED, a rock stands there when the pieces are back: 2020, 614 | 2020, 614 | 6973, 573 | 6973, 573 | 7833, 578 | 7833, 578 | 20201, 593 | 20201, 593 | 21421, 540 | 21421, 540 and 1 more
+layout 2  rc 0
+layout 2  1-9 normal: 939 places, 18742 tries, 97 s, every place tried; nothing he does not get out of
+layout 2     NOT TRIED, a rock stands there when the pieces are back: 24697, 553 | 24697, 553
+layout 2  rc 0
+layout 2  2-1 easy: 821 places, 16363 tries, 76 s, every place tried; nothing he does not get out of
+layout 2     NOT TRIED, a rock stands there when the pieces are back: 24504, 826 | 19130, 766 | 8007, 754
+layout 2     SLIP into the wall 18222-18590 y717-1039, 11x, first from 17884, 837
+layout 2     SLIP into the wall 15422-15830 y785-1039, 1x, first from 14909, 813
+layout 2     SLIP into the wall 19370-19790 y766-1039, 2x, first from 20390, 766
+layout 2     SLIP into the wall 31587-32035 y870-1039, 2x, first from 31087, 898
+layout 2     SLIP into the wall 25812-26100 y826-1039, 1x, first from 26206, 854
+layout 2     SLIP into the wall 5364-5712 y748-1063, 8x, first from 4958, 828
+layout 2     SLIP into the wall 2826-3174 y682-1039, 5x, first from 2394, 762
+layout 2     SLIP into the wall 4167-4515 y722-1039, 1x, first from 3894, 842
+layout 2     SLIP into the wall 3394-3614 y789-1039, 2x, first from 3629, 789
+layout 2  rc 0
+layout 2  2-1 normal: 812 places, 16240 tries, 76 s, every place tried; nothing he does not get out of
+layout 2     SLIP into the wall 18012-18332 y811-1131, 8x, first from 17645, 931
+layout 2     SLIP into the wall 2851-3151 y682-1039, 6x, first from 2525, 762
+layout 2     SLIP into the wall 9487-9847 y834-1039, 1x, first from 9109, 862
+layout 2     SLIP into the wall 15277-15637 y866-1039, 1x, first from 14865, 894
+layout 2     SLIP into the wall 19112-19532 y873-1039, 3x, first from 20217, 873
+layout 2     SLIP into the wall 25353-25593 y933-1039, 3x, first from 25186, 961
+layout 2  rc 0
+layout 2  2-2 easy: 851 places, 16982 tries, 71 s, every place tried; nothing he does not get out of
+layout 2     NOT TRIED, a rock stands there when the pieces are back: 12559, 606 | 2129, 630
+layout 2     SLIP into the wall 21507-21855 y598-750, 1x, first from 20910, 626
+layout 2  rc 0
+layout 2  2-2 normal: 815 places, 16300 tries, 67 s, every place tried; nothing he does not get out of
+layout 2  rc 0
+layout 2  2-3 easy: 787 places, 15626 tries, 52 s, every place tried; nothing he does not get out of
+layout 2     NOT TRIED, a rock stands there when the pieces are back: 24052, 567 | 20382, 567 | 16423, 591 | 7880, 580 | 4760, 580 | 1700, 580
+layout 2  rc 0
+layout 2  2-3 normal: 772 places, 15440 tries, 47 s, every place tried; nothing he does not get out of
+layout 2  rc 0
+layout 2  2-4 easy: 707 places, 14026 tries, 63 s, every place tried; nothing he does not get out of
+layout 2     NOT TRIED, a rock stands there when the pieces are back: 24254, 863 | 20748, 863 | 11825, 891 | 18550, 866 | 18550, 866 | 9715, 891
+layout 2     SLIP into the wall 29235-29623 y860-1062, 3x, first from 28563, 860
+layout 2     SLIP into the wall 22440-22828 y863-1062, 1x, first from 22243, 891
+layout 2     SLIP into the wall 8008-8171 y841-891, 14x, first from 8334, 919: SKIPS, no other way found from 8334, 919 to 8086, 891
+layout 2     SLIP into the wall 8695-9083 y891-1062, 3x, first from 8349, 919
+layout 2     SLIP into the wall 7591-8159 y891-1062, 4x, first from 6875, 891
+layout 2     SLIP into the wall 3667-4055 y891-1062, 3x, first from 2911, 891
+layout 2     SLIP into the wall 12214-12375 y767-817, 8x, first from 12391, 817: SKIPS, no other way found from 12391, 817 to 12355, 817
+layout 2  rc 0
+layout 2  2-4 normal: 679 places, 13352 tries, 54 s, every place tried; nothing he does not get out of
+layout 2     NOT TRIED, a rock stands there when the pieces are back: 25582, 863 | 25582, 863 | 22622, 863 | 22622, 863 | 8071, 881 | 8071, 881 | 8048, 881 | 8024, 881 | 8647, 881 | 8647, 881 and 2 more
+layout 2     SLIP into the wall 29098-29438 y860-1052, 2x, first from 28162, 860
+layout 2     SLIP into the wall 8627-8967 y881-1052, 4x, first from 7870, 881
+layout 2     SLIP into the wall 7944-8059 y831-881, 7x, first from 8103, 881
+layout 2     SLIP into the wall 3695-4035 y881-1052, 3x, first from 3006, 881
+layout 2     SLIP into the wall 7571-8091 y881-1052, 6x, first from 6966, 881
+layout 2  rc 0
+layout 2  2-5 easy: 738 places, 14627 tries, 71 s, every place tried; nothing he does not get out of
+layout 2     NOT TRIED, a rock stands there when the pieces are back: 1667, 580 | 10676, 580 | 10676, 580 | 25351, 602 | 14961, 603 | 7472, 580 | 2093, 580
+layout 2     SLIP into the wall 1496-1657 y530-580, 17x, first from 1857, 580
+layout 2  rc 0
+layout 2  2-5 normal: 741 places, 14820 tries, 71 s, every place tried; nothing he does not get out of
+layout 2  rc 0
+layout 2  2-6 easy: 517 places, 10340 tries, 41 s, every place tried; nothing he does not get out of
+layout 2  rc 0
+layout 2  2-6 normal: 467 places, 9340 tries, 28 s, every place tried; nothing he does not get out of
+layout 2  rc 0
+layout 2  2-7 easy: 645 places, 12862 tries, 55 s, every place tried; nothing he does not get out of
+layout 2     NOT TRIED, a rock stands there when the pieces are back: 7956, 1530 | 6147, 732
+layout 2     SLIP into the wall 2655-2963 y1530-1671, 4x, first from 3423, 1558
+layout 2     SLIP into the wall 4881-5269 y1530-1671, 1x, first from 5692, 1558
+layout 2     SLIP into the wall 13236-13536 y753-902, 5x, first from 14369, 753
+layout 2     SLIP into the wall 9367-9675 y732-902, 4x, first from 10259, 732
+layout 2     SLIP into the wall 8527-8827 y732-902, 2x, first from 9660, 732: SKIPS, no other way found from 9660, 732 to 8521, 1530
+layout 2     SLIP into the wall 14076-14384 y753-902, 3x, first from 14829, 781
+layout 2  rc 0
+layout 2  2-7 normal: 635 places, 12700 tries, 55 s, every place tried; nothing he does not get out of
+layout 2     SLIP into the wall 1421-1761 y1535-1671, 2x, first from 1926, 1563
+layout 2     SLIP into the wall 4533-4873 y1534-1671, 1x, first from 5044, 1562
+layout 2     SLIP into the wall 2457-2717 y1535-1671, 1x, first from 2796, 1563
+layout 2     SLIP into the wall 7831-8171 y1534-1671, 3x, first from 8321, 1562
+layout 2     SLIP into the wall 8868-9128 y732-902, 1x, first from 9895, 732
+layout 2     SLIP into the wall 12505-12805 y754-902, 1x, first from 13241, 782
+layout 2     SLIP into the wall 13365-13625 y754-902, 2x, first from 13957, 782
+layout 2  rc 0
+layout 2  2-8 easy: 479 places, 9523 tries, 24 s, every place tried; nothing he does not get out of
+layout 2     NOT TRIED, a rock stands there when the pieces are back: 7745, 580 | 4821, 580 | 1234, 580
+layout 2  rc 0
+layout 2  2-8 normal: 434 places, 8642 tries, 24 s, every place tried; nothing he does not get out of
+layout 2     NOT TRIED, a rock stands there when the pieces are back: 7745, 580 | 2823, 580
+layout 2  rc 0
+layout 2  2-9 easy: 705 places, 14100 tries, 70 s, every place tried; nothing he does not get out of
+layout 2     SLIP into the wall 15861-16249 y770-956, 3x, first from 15498, 798
+layout 2     SLIP into the wall 8913-9301 y797-956, 1x, first from 8531, 825
+layout 2     SLIP into the wall 27856-28264 y522-956, 2x, first from 27182, 550
+layout 2  rc 0
+layout 2  2-9 normal: 689 places, 13780 tries, 64 s, every place tried; nothing he does not get out of
+layout 2     SLIP into the wall 15368-15708 y770-950, 6x, first from 14588, 770
+layout 2  rc 0
+layout 2  3-1 easy: 1214 places, 24280 tries, 100 s, every place tried; nothing he does not get out of
+layout 2     SLIP into the wall 787-1044 y10972-11062, 1x, first from 1145, 11259
+layout 2     SLIP into the wall 229-477 y8704-8794, 3x, first from 20, 8961
+layout 2     SLIP into the wall 70-296 y9710-9800, 1x, first from 400, 9997
+layout 2     SLIP into the wall 528-736 y9436-9526, 12x, first from 300, 9572
+layout 2     SLIP into the wall 306-518 y9572-9662, 12x, first from 301, 9710
+layout 2     SLIP into the wall 214-582 y5208-5298, 1x, first from 119, 5495
+layout 2     SLIP into the wall 394-623 y6260-6350, 1x, first from 299, 6547
+layout 2     SLIP into the wall 719-950 y6260-6350, 1x, first from 1018, 6505
+layout 2     SLIP into the wall 202-378 y7273-7363, 1x, first from 514, 7519
+layout 2  rc 0
+layout 2  3-1 normal: 1255 places, 25043 tries, 112 s, every place tried; nothing he does not get out of
+layout 2     NOT TRIED, a rock stands there when the pieces are back: 835, 11054 | 844, 11054 | 984, 10427
+layout 2     SLIP into the wall 898-1058 y9448-9538, 10x, first from 780, 9584
+layout 2     SLIP into the wall 647-847 y8716-8806, 8x, first from 236, 8973
+layout 2     SLIP into the wall 724-888 y9584-9674, 20x, first from 694, 9722
+layout 2     SLIP into the wall 490-704 y10069-10159, 2x, first from 356, 10312
+layout 2     SLIP into the wall 378-560 y7363-7453, 4x, first from 570, 7531
+layout 2     SLIP into the wall 202-378 y7285-7375, 1x, first from 514, 7531
+layout 2     SLIP into the wall 24-205 y6095-6185, 6x, first from 487, 6185
+layout 2  rc 0

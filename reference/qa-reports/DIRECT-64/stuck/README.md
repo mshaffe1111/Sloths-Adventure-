@@ -44,6 +44,12 @@ Every place found was tried in 39 of the 40 levels. **ONE REAL: 4-9 on Easy, fou
 NOT ASKED FURTHER: 4-5 and 4-8 with every order of nets, fruit and monkeys. The fights in 1-10, 2-10, 3-10: 31 to 54 places round them only. Each generated level was read in ONE layout, the first.
 Walls he can slip into, listed as "skips": 2-6 Easy and 2-7, one place each, both from the right back to the left.
 
+## Worlds 1 to 3, three more layouts, live main 1d238af0b5f45d2620a97f084ad1aaf0f6ebb359 (0.10.23), Normal and Easy (12-24, 5:42 to 6:39 PM; `w1-to-3-layouts-1d238af0b/`)
+
+Layouts 2, 3 and 4 of the 19 levels that change with the layout (1-1 to 1-9, 2-1 to 2-9, 3-1; the other 11 are the same in every layout): 114 of 114 searches whole, **nothing he does not get out of.** With layout 1
+above, four layouts of each; Play draws from more than four.
+Walls he can slip into from below, on every layout, all from the right back to the left and out of each again: 2-4 Easy, 2-6 Easy, 2-7.
+
 ## World 7, the tree t-eng-w6a at 52fb9dbef1e060f3d8f608e96005dd70b998fa18, Normal and Easy (12-24, today's finder; `w7-52fb9dbef/`)
 
 **No place found that he cannot leave. No wall found that he can rise through and so skip a lesson, a flag or a locked door.** For what was searched, and that is not everything:
