@@ -31,13 +31,13 @@ for (const [how, width, height] of SIZES) {
   const rows = await page.evaluate((levels) => {
     const card = document.querySelector('.wm-card'), n = card.querySelector('.wm-card-name'), k = card.querySelector('.wm-card-k span'), d = card.querySelector('.wm-card-desc'), keep = [n.textContent, k.textContent, d?.textContent], o = [];
     for (const l of levels) {
-      card.querySelector('.map-card-crest')?.remove(); card.classList.toggle('wm-card-lair', l.lair);
+      card.querySelector('.map-card-crest')?.remove();
       if (l.lair) { const c = document.createElement('div'); c.className = 'map-card-crest'; c.style.cssText = 'width:50px;height:50px;border-radius:50%;background:#7a5'; card.prepend(c); }
       n.textContent = l.name; k.textContent = `Stage ${l.id} \u00b7 ${l.kind}`; if (d) d.textContent = l.goal;
       const line = parseFloat(getComputedStyle(n).lineHeight), r = n.getBoundingClientRect(), g = document.createRange(); g.selectNodeContents(n);
       o.push({ id: l.id, name: l.name, cut: n.scrollWidth > n.clientWidth + 1 || n.scrollHeight > n.clientHeight + 3 || g.getBoundingClientRect().right > r.right + 1, lines: Math.round(r.height / line), h: Math.round(card.getBoundingClientRect().height), goalCut: d ? d.scrollHeight > d.clientHeight + 2 : false });
     }
-    card.querySelector('.map-card-crest')?.remove(); card.classList.remove('wm-card-lair'); [n.textContent, k.textContent] = keep; if (d) d.textContent = keep[2];
+    card.querySelector('.map-card-crest')?.remove(); [n.textContent, k.textContent] = keep; if (d) d.textContent = keep[2];
     return o;
   }, LEVELS);
   // (and what stands beside Play never runs under it: the biggest best there could be)

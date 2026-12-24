@@ -29,7 +29,8 @@
   align-items: center; min-height: 92px; box-sizing: border-box; color: var(--gx-ink);
   border: 18px solid transparent; border-image: url(../../assets/ui/card.webp) 70 fill / 18px stretch; padding: 0 2px; filter: drop-shadow(0 8px 16px rgba(0, 0, 0, .5));
   animation: fx-card-in .42s cubic-bezier(.2, 1.25, .4, 1) .15s both; }
-.wm-card-t { display: contents; }
+/* (the box around the words: its lines are laid on the card's own grid) */
+.wm-card > .flex-1 { display: contents; }
 .wm-card .map-card-crest { grid-area: crest; margin-right: 10px; }
 .wm-card-k { grid-area: kick; display: flex; align-items: center; gap: 6px; font: 800 13px var(--font-ui); letter-spacing: .06em; text-transform: uppercase; color: #8a3b10; }
 .wm-card-name { grid-area: name; font-family: var(--font-fun); font-size: 21px; line-height: 1.1; color: #4a2a10; text-wrap: balance; }

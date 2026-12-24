@@ -322,9 +322,9 @@ export const WorldMap: React.FC<WorldMapProps> = ({
       {/* the foot: the picked stage's card, and the big labelled ways on (the title's leaf tokens) */}
       <div className="wm-foot">
         {picked && (
-          <div className={`wm-card${picked.miniIndex === 10 ? ' wm-card-lair' : ''}`}>
+          <div className="wm-card">
             {picked.miniIndex === 10 && <Crest world={picked.worldIndex} size={50} locked={!pickedOpen} className="map-card-crest" />}
-            <div className="wm-card-t">
+            <div className="min-w-0 flex-1">
               <div className="wm-card-k">
                 {picked.miniIndex !== 10 && <PaintedIcon name={paint(stageTypeInfo(picked.objectiveType).icon)} size={20} />}
                 <span>
