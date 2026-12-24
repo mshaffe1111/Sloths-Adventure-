@@ -413,6 +413,8 @@ export interface Platform {
   /** a boss ledge that starts cracking (becomes fragile) from this phase of the fight */
   crackFrom?: number;
   broken?: boolean;
+  /** in the level check's view alone (climbView.ts): one of the places a climbing stone waits at, no road he walks along */
+  climbPlace?: true;
   /** what flies up as it breaks is drawn by its own piece (a cookie's crumbs, w5FeastLook.ts): the engine throws no earth there */
   ownCrumbs?: true;
   /** it gets up and flies when its time is out (a paper bird, strokeBirds.ts): wings are heard, no crumbling */

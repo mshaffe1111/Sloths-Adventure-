@@ -5,7 +5,8 @@ import { layDirect } from './direct/lay.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { CLIMB_THREE, climbPlaces, climbToyLayout } from './direct/climbStonesHarness.ts';
 import { SNEEZE_TOY, sneezePlaces, sneezeToyLayout } from './direct/sneezeHarness.ts';
-import { validateStage } from './levelCheck.ts';
+import { validateStage, walkUnderSlotsAll } from './levelCheck.ts';
+import type { GeneratedStage } from './stageGenerator.ts';
 import { climbView, throwReach } from './climbView.ts';
 import { chairToy } from './direct/chairsToy.ts';
 import type { DirectLayout } from './direct/lay.ts';
@@ -20,6 +21,14 @@ test('the check climbs a shaft by the stones alone, no plain ledge in it; take a
   const { climbStones: rows, ...rest } = bare.beats[0];
   assert.ok(noWay(CLIMB_THREE, { ...bare, beats: [rest] }).length > 0, 'without them it cannot be climbed');
   assert.ok(noWay(CLIMB_THREE, { ...bare, beats: [{ ...rest, climbStones: [{ ...rows![0], stones: rows![0].stones.slice(0, 1) }] }] }).length > 0, 'nor by one of the three: its places are two hops apart and more');
+});
+
+test('walking off a stone\'s place is no walk-under slot; the same two ledges as plain floors are, and so is a plain floor beside a stone', () => {
+  const slots = (climb: readonly number[]) => {
+    const P = [[0, 100, 900], [100, 200, 820], [0, 1000, 2000]].map(([x0, x1, y], i) => ({ id: i + 1, x: x0, y, width: x1 - x0, height: 26, type: 'solid', ...(climb.includes(i + 1) ? { climbPlace: true } : {}) }));
+    return walkUnderSlotsAll({ config: { id: 'toy', worldIndex: 7 }, direct: true, platforms: P } as unknown as GeneratedStage).length;
+  };
+  assert.deepEqual([slots([]), slots([2]), slots([1]), slots([1, 2])], [1, 1, 0, 0]);
 });
 
 test('the check is thrown up by a sneeze as far as its row says and no further; without the noses there is no way', () => {

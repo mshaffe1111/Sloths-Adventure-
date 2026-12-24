@@ -6054,9 +6054,9 @@ export class GameEngine {
       // (the level's own words, laid by Dot (sayLaid): sent bare they were story chatter Tips, Normal's default, drops; ENG-BAT)
       // (her point is ABOUT the want: done when it is calmed, GuideLine.about)
       if (ev.point && say?.point) this.sayLaid(say.point, 4, 'Dot', { about: [run.row.id] });
-      if (ev.progress) sound.playWindChime();
+      if (ev.progress) sound.playKnock();
       if (ev.calmed) {
-        sound.playWindChime();
+        sound.playKnock();
         // (calmed: every line about it, up or waiting, is done at once, and its calmed line is said at once, while it is in view;
         //  a want with no calmed line still closes its lines: GuideQueue.closeAbout. ENG-CAM39)
         if (say?.calmed) this.sayLaid(say.calmed, 4, 'Dot', { closes: run.row.id });

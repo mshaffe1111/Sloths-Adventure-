@@ -185,7 +185,7 @@ export class GolemPiece extends CopyHandPiece {
     this.quiet += dt;
     const s = this.quiet - A.after;
     it.hand.up = s > 0 && s < A.tap * 2 ? 44 * Math.sin(Math.PI * ((s / A.tap) % 1)) : 0;
-    for (const k of [1, 2]) if (s >= A.tap * k && was - A.after < A.tap * k) { sound.playRock(); host.shake(0.35); this.puff(it.hand.x - 30, this.room.floor - 4, 7); this.stood.push({ x: it.hand.x - 30, y: this.room.floor, t: 0.5 }); this.told.push({ t: it.t, what: 'taps' }); }
+    for (const k of [1, 2]) if (s >= A.tap * k && was - A.after < A.tap * k) { sound.playKnock(); host.shake(0.35); this.puff(it.hand.x - 30, this.room.floor - 4, 7); this.stood.push({ x: it.hand.x - 30, y: this.room.floor, t: 0.5 }); this.told.push({ t: it.t, what: 'taps' }); }
     if (s > A.again) this.quiet = A.after;
   }
   /** Pokey's two lines, each once: golemFight.ts POKEY_SAYS */
@@ -213,7 +213,7 @@ export class GolemPiece extends CopyHandPiece {
     this.reach = u < 0 ? 0 : u < D.goes ? u / D.goes : u < D.goes + D.strains ? 1 : Math.max(0, 1 - (u - D.goes - D.strains) / D.falls);
     if (was === 1 && this.reach < 1) { sound.playStoneSigh(); this.told.push({ t: this.it.t, what: 'gives his itch up in his sleep' }); }
     // (it comes down like a stone)
-    if (was > 0 && this.reach === 0) { sound.playRock(); host.shake(0.15); this.puff(this.it.hand.x - 30, this.room.floor - 4, 4); }
+    if (was > 0 && this.reach === 0) { sound.playKnock(); host.shake(0.15); this.puff(this.it.hand.x - 30, this.room.floor - 4, 4); }
   }
   private withReach(host: PieceHost, draws: () => void) {
     const it = this.it, H = it.hand;
@@ -254,7 +254,7 @@ export class GolemPiece extends CopyHandPiece {
   }
   private stepUnder(dt: number, host: PieceHost, H: GolemHoles, landed: Parameters<GolemHoles['step']>[1]) {
     const f = this.fight, U = f.row.under!, F = this.room.floor, p = host.player, it = this.it, away = f.row.side < 0 ? 1 : -1;
-    if (f.part === 'broken' && this.sweep === null && f.over >= RUNE.falls + RUNE.sweep.after) { this.sweep = f.wall; it.todo.length = it.prints.length = 0; sound.playRock(); host.shake(0.6); }
+    if (f.part === 'broken' && this.sweep === null && f.over >= RUNE.falls + RUNE.sweep.after) { this.sweep = f.wall; it.todo.length = it.prints.length = 0; sound.playKnock(); host.shake(0.6); }
     if (f.part === 'broken' && this.sweep !== null) {
       this.sweep += away * RUNE.sweep.v * dt;
       const end = away > 0 ? U.heap.x1 + 22 : U.heap.x0 - 22, to = Math.abs(this.sweep - f.wall) > Math.abs(end - f.wall) ? end : this.sweep;
@@ -282,11 +282,11 @@ export class GolemPiece extends CopyHandPiece {
         // (standing on it still, he rides it down, on his back: he is not thrown clear)
         if (this.limp && p.y < F + 8 && Math.abs(p.x - H.mid(e.i)) < U.w) { (this as unknown as Inside).roll = { vx: (H.mid(e.i) - p.x) * 3, up: false }; p.vx = 0; p.vy = 40; } }
       else if (e.what === 'lies') { for (const q of this.fallen[e.i]) q.broken = false; sound.playRock(); this.puff(H.mid(e.i), F + U.deep - 14, 8); }
-      else if (e.what === 'bursts') { sound.playRock(); sound.playCrumble(); for (const s of [-1, 1]) this.puff(H.mid(e.i) + s * 24, F + U.deep - 14, 7); }
+      else if (e.what === 'bursts') { sound.playKnock(); sound.playCrumble(); for (const s of [-1, 1]) this.puff(H.mid(e.i) + s * 24, F + U.deep - 14, 7); }
       else if (e.what === 'gives') { this.gives = { i: e.i, t: 2.6 }; sound.playCrumble(); host.shake(0.3); for (const k of [-1, 0, 1]) this.bits.push({ x: H.mid(e.i) + k * 16, y: F + 36, vx: k * 6, vy: 10 + 20 * Math.abs(k), t: 1.1 }); }
       else if (e.what === 'bits') { for (const q of this.fallen[e.i]) q.broken = true; sound.playCrumble(); this.puff(H.mid(e.i), F + U.deep - 14, 12); }
       else if (e.what === 'place') { sound.playCrumble(); sound.playStar(H.places.filter((k) => H.broken[k]).length - 1); this.flash = 1; this.puff(H.mid(e.i), F + U.deep - 50, 14); this.sighs(); }
-      else if (e.what === 'tock') sound.playRock();
+      else if (e.what === 'tock') sound.playKnock();
       else if (e.what === 'done') { f.part = 'after'; this.since = 0; this.from = null; this.told.push({ t: it.t, what: 'he laughs' }); this.ring(); }
       else if (e.what === 'hurt') { if (e.by === 'slab') this.tumble(p.x < e.x ? -1 : 1, 160); if (!e.free) this.hurt = { amount: 1, fromX: e.x, hold: true }; }
     }
@@ -366,7 +366,7 @@ export class GolemPiece extends CopyHandPiece {
       const s = this.since, at = (w: number) => s >= w && s - dt < w;
       if (s > E.waits && s < E.waits + E.scratches) scratch(); else if (s < E.offers) to(this.middle + (this.chest(host).x > this.middle + 40 ? -120 : 120), F, 'walk', 0); // (never before the hollow)
       else this.stepOffers(dt, host);
-      if (at(E.breaks)) { const c = this.chest(host); sound.playCrumble(); sound.playRock(); host.shake(0.8); for (const k of [-1, 0, 1]) this.puff(c.x + k * 22, c.y, 7); this.told.push({ t: it.t, what: 'the rune comes off' }); }
+      if (at(E.breaks)) { const c = this.chest(host); sound.playCrumble(); sound.playKnock(); host.shake(0.8); for (const k of [-1, 0, 1]) this.puff(c.x + k * 22, c.y, 7); this.told.push({ t: it.t, what: 'the rune comes off' }); }
       if (at(E.says)) this.told.push({ t: it.t, what: 'he says it' });
       return;
     }

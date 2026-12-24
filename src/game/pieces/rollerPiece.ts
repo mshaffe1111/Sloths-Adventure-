@@ -154,7 +154,7 @@ export class RollerPiece implements StagePiece {
       const quarter = Math.floor(Math.abs(r.rolled) / s.size);
       if (quarter !== q.quarter) { q.quarter = quarter; sound.playLand((s.little ? 0.12 : 0.3) * (onMoss(this.rows[q.row], s, r) ? 0.4 : 1)); }
       if (r.phase === 'think') { const n = Math.max(1, Math.round(r.breath / 0.55)), k = (v: number) => Math.floor((v / r.breath) * n); if (k(r.t) > k(t) && r.t < r.breath) sound.playStep(); }
-      if (r.phase === 'laugh' && Math.floor(r.t / 0.3) > Math.floor(t / 0.3)) sound.playBounce();
+      if (r.phase === 'laugh' && Math.floor(r.t / 0.3) > Math.floor(t / 0.3)) sound.playKnock();
       // (it comes down beside a ledge, and he walks in under it: eased out in front, never under it)
       if ((r.phase === 'tip' || r.phase === 'fall') && this.rows[q.row].edges) { const at = r.phase === 'tip' ? r.to : r.x; if (p.y > r.y + s.size - 6 && p.x + HALF > at && p.x - HALF < at + s.size) p.x += r.dir * Math.min(420 * dt, Math.max(0, (r.dir > 0 ? at + s.size + HALF - p.x : p.x - at + HALF))); }
       const E = this.rows[q.row].edges;
@@ -184,8 +184,7 @@ export class RollerPiece implements StagePiece {
       if (!ev) continue;
       this.log.push({ t: host.t, id: s.id, what: ev, ...(ev === 'let' || ev === 'go' ? { s: ev === 'go' ? r.breath : t } : {}) });
       if (ev === 'lean') sound.playStoneHears();
-      else if (ev === 'go' || ev === 'in') sound.playRock();
-      else if (ev === 'over') sound.playBounce();
+      else if (ev === 'go' || ev === 'in' || ev === 'over') sound.playKnock();
       else if (ev === 'land') sound.playLand(0.5);
       else if (ev === 'caught' || ev === 'turn') sound.playLand(0.2);
     }
@@ -311,7 +310,7 @@ export class RollerPiece implements StagePiece {
     // (he stands on it, on the stone or in its way: it sets him down before it as it comes up)
     if (o.lift > 0 && o.lift < 1 && !clear) { if (ev === 'stirs') { p.vy = -ARMS.tips; p.grounded = false; } p.x -= ARMS.eases * dt; p.vx = 0; }
     // (he has come with nobody, and there is nobody on the way either)
-    if (stepPoint(o, dt, this.ways[i].k >= 1 && o.veil <= 0 && near && !home && !(q.r.gone && q.r.phase !== 'sleep'))) sound.playRock();
+    if (stepPoint(o, dt, this.ways[i].k >= 1 && o.veil <= 0 && near && !home && !(q.r.gone && q.r.phase !== 'sleep'))) sound.playKnock();
     // (it moves: no floor to walk on any more, and nobody walks in under it)
     const moves = o.lift > 0 || o.point > 0, fist = plat(ids.fist), gate = plat(ids.gate);
     for (const id of ids.palm) { const f = plat(id); if (f) f.broken = moves; }
