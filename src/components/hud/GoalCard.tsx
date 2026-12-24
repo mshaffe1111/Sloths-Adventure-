@@ -14,7 +14,7 @@ import { fillStyle, useHudArt } from './painted.tsx';
 import { ModeChip } from '../ModeChip.tsx';
 import { easeInLine } from '../../game/difficulty.ts';
 import { startGoalCard, type CardPhase } from './goalCardClock.ts';
-import { setIntroCardUp } from '../../game/introCard.ts';
+import { setIntroCardUp, whenVeilOpens } from '../../game/introCard.ts';
 
 /** stages whose full card has been shown this session (a retry gets the short one) */
 const SEEN = new Set<string>();
@@ -65,6 +65,8 @@ export const GoalCard: React.FC<Props> = ({ stageId, label, info, target, lane, 
       quick,
       holdMs,
       reducedMotion: reduced,
+      // (its time starts as the stage's title opens, never behind it)
+      when: whenVeilOpens,
       timers: { set: (fn, ms) => window.setTimeout(fn, ms), clear: (id) => window.clearTimeout(id) },
       // (where the counter is, so it shrinks into it)
       onShrink: () => {
@@ -96,7 +98,7 @@ export const GoalCard: React.FC<Props> = ({ stageId, label, info, target, lane, 
     };
   }, [stageId, quick, reduced, counter]);
 
-  if (phase === 'done' || info.kind === 'none' || info.kind === 'boss') return null;
+  if (phase === 'done' || info.kind === 'none' || (info.kind === 'boss' && !info.line)) return null;
 
   const port = mode === 'port';
   const short = mode === 'short';

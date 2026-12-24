@@ -2,7 +2,7 @@
  *  its layout (here) in a MATERIAL (materials.ts), both named by the row. A new old-style game is one file of rules, one drawing and one line here; the frame (pictureRun.ts) is not touched for it. */
 import { sound } from '../audio.ts';
 import type { PictureGame, PictureKind, PictureShow, Square, Stand, Way } from './picture.ts';
-import { DIG_DEEP, DIG_FIRST, DIG_SECOND, DigGame, type DigEvent, type DigSpec } from './dig.ts';
+import { DIG_DEEP, DIG_FIRST, DIG_SECOND, DIG_SHORT, DigGame, type DigEvent, type DigSpec } from './dig.ts';
 import type { Material } from './materials.ts';
 import { drawDig, drawDigPiece } from './digArt.ts';
 import { drawHim } from './himArt.ts';
@@ -13,7 +13,7 @@ const DIG_SOUND: Readonly<Record<DigEvent, () => void>> = {
   dig: () => sound.playStep(), seed: () => sound.playFruitPickup(), wobble: () => sound.playRockWarn(), fall: () => {}, land: () => sound.playRock(),
   one: () => sound.playFlowerPickup(4), two: () => sound.playSuperHeart(), rub: () => { sound.playPuzzle('reset'); }, drawn: () => sound.playRespawn(),
   eyes: () => {}, out: () => sound.playCrumble(), wake: () => sound.playCrumble(), carve: () => { sound.playPuzzle('drop'); }, away: () => sound.playWhoosh(), leave: () => {}, done: () => sound.playShrineUnlocked(),
-  face: () => sound.playStoneHears(), bump: () => sound.playRockWarn(),
+  face: () => sound.playStoneHears(), bump: () => sound.playRockWarn(), call: () => sound.playFruitWhistle(0.3), tired: () => {},
 };
 class DigPicture implements PictureGame<DigEvent> {
   readonly game: DigGame;
@@ -22,7 +22,11 @@ class DigPicture implements PictureGame<DigEvent> {
   get rows() { return this.game.rows; }
   get done() { return this.game.done; }
   get squares() { return this.game.squares; }
+  get found() { return this.game.seeds.filter((q) => q.got).map((q) => ({ x: q.x, y: q.y })); }
+  get moments() { return this.game.moments; }
+  place() { return { x: this.game.him.x + 0.5, y: this.game.him.y + 0.5 }; }
   step(dt: number, way: Way | null) { const ev = this.game.step(dt, way); for (const e of ev) DIG_SOUND[e](); return ev; }
+  tap() { this.game.call(); }
   draw(ctx: CanvasRenderingContext2D, cell: number, m: Material, show?: PictureShow) { drawDig(ctx, this.game, cell, m, show); }
   drawPiece(ctx: CanvasRenderingContext2D, q: Square, m: Material) { drawDigPiece(ctx, this.game, q, m); }
   drawHim(ctx: CanvasRenderingContext2D, m: Material, at: { x: number; y: number } | null, whole: number, rubbing: boolean) {
@@ -32,7 +36,7 @@ class DigPicture implements PictureGame<DigEvent> {
 }
 
 const CROSS_SOUND: Readonly<Record<CrossEvent, () => void>> = {
-  hop: () => sound.playStep(), bump: () => {}, step: () => {}, splash: () => sound.playSplash(), sink: () => {}, polite: () => sound.playStoneHears(), turns: () => sound.playRockWarn(), chip: () => { sound.playPuzzle('reset'); }, drawn: () => sound.playRespawn(), seat: () => sound.playFlowerPickup(4), next: () => sound.playFruitPickup(),
+  hop: () => sound.playStep(), bump: () => { sound.playPuzzle('click'); }, step: () => {}, splash: () => sound.playSplash(), sink: () => {}, polite: () => sound.playStoneHears(), turns: () => sound.playRockWarn(), chip: () => { sound.playPuzzle('reset'); }, drawn: () => sound.playRespawn(), seat: () => sound.playFlowerPickup(4), next: () => sound.playFruitPickup(),
   'put-out': () => sound.playWhoosh(), leave: () => {}, done: () => sound.playShrineUnlocked(),
 };
 class CrossPicture implements PictureGame<CrossEvent> {
@@ -50,6 +54,6 @@ const cross = (id: string, spec: CrossSpec): PictureKind => ({ id, make: (seed) 
 const dig = (id: string, spec: DigSpec): PictureKind => ({ id, make: (seed, stands) => new DigPicture(spec, seed, stands) });
 
 export const PICTURE_KINDS: Readonly<Record<string, PictureKind>> = Object.fromEntries([
-  dig('dig', DIG_FIRST), dig('dig-second', DIG_SECOND), dig('dig-deep', DIG_DEEP),
+  dig('dig', DIG_FIRST), dig('dig-short', DIG_SHORT), dig('dig-second', DIG_SECOND), dig('dig-deep', DIG_DEEP),
   cross('cross', CROSS_FIRST), cross('cross-easy', easier(CROSS_FIRST)), cross('cross-water', CROSS_WATER), cross('cross-water-easy', easier(CROSS_WATER)),
 ].map((k) => [k.id, k]));

@@ -5,7 +5,7 @@
 import './headlessDom.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { drawMud, edgeCloud, edgeFar, edgeRolls, WATER_FRAMES } from './openWaterArt.ts';
+import { drawMud, edgeCloud, edgeFar, edgeRolls, mudBoxes, WATER_FRAMES, type Bed, type Stand } from './openWaterArt.ts';
 import { MUD, mudStart, type OpenWaterRow } from './openWater.ts';
 
 const W = WATER_FRAMES.mudEdge.w;
@@ -43,4 +43,28 @@ test('no slice is cut short of the cloud in it, and none of it is in the water a
     assert.ok(a.edge.filter((q, i) => Math.abs(far(q) - far(b.edge[i])) > 1).length >= 14, 'its slices breathe');
     for (const q of [...a.all, ...b.all]) assert.ok(q[0] >= row.x0 - 60 && q[1] <= row.x1 + 60, 'inside its water');
   }
+});
+
+/**
+ * WHERE IT LIES (READ-1, 12-23, at 6-4's door): from the waves to the sea's deepest bed everywhere, it was a flat pane over the earth of every hill in the sea. Over him it is in the
+ * open water alone; everything else of the water's box is drawn behind the ground, and the two together leave no hole and never lie on one another
+ */
+test('the coming gray lies over each floor down to its sand, never on a hill\'s earth nor on the bank at the water\'s end; the rest of it is behind the ground, no hole and nothing twice', () => {
+  const row = { kind: 'clear', x0: 600, x1: 2600, y: 820, bed: 1560, mud: { from: 'right', at: 2000 } } as OpenWaterRow;
+  const bed = (w0: number, w1: number, y: number, more: Partial<Bed> = {}): Bed => ({ x0: w0, x1: w1, w0, w1, y, ...more });
+  // (a shelf by the door with the bank's lip over it, a deep, a hill out of the water, a wreck's deck with water under it)
+  const beds = [bed(600, 860, 1010), bed(860, 1500, 1560), bed(1500, 1700, 820), bed(1700, 2200, 1300), bed(2200, 2600, 1000, { wood: true }), bed(2200, 2600, 1560, { top: 1100 })];
+  const lip: Stand = { x0: 590, x1: 720, top: 795, foot: 885, l: true }, { seen, behind } = mudBoxes(row, beds, [lip]);
+  const inn = (list: typeof seen, x: number, y: number) => list.filter((q) => x > q.a && x < q.b && y > q.y0 && y < q.y1).length;
+  for (let x = 605; x < 2600; x += 10) for (let y = 830; y < 1590; y += 7) assert.equal(inn(seen, x, y) + inn(behind, x, y), 1, `at ${x}, ${y}: over him ${inn(seen, x, y)}, behind the ground ${inn(behind, x, y)}`);
+  assert.equal(inn(seen, 700, 1200), 0, 'on the shelf\'s earth');
+  assert.equal(inn(seen, 650, 860), 0, 'on the bank\'s lip');
+  assert.equal(inn(seen, 1600, 900), 0, 'on the hill');
+  assert.ok(inn(seen, 650, 950) && inn(seen, 1000, 1500) && inn(seen, 2400, 1300), 'in the open water');
+  assert.ok(inn(behind, 590, 1000) && inn(behind, 2610, 1000), 'in under both banks');
+  // (and where a low floor runs on in under a higher one's face, it thins out there: at the shelf by the door, at the hill's two feet; never at a deck)
+  assert.deepEqual(mudBoxes(row, beds, [lip]).nooks.map((q) => [q.x, q.dir]), [[860, -1], [1500, 1], [1700, -1]]);
+  // (a tide's floors are one list all along, and it changes as the sea comes: never the old boxes)
+  beds.push(bed(2600, 2700, 1200)); row.x1 = 2700;
+  assert.equal(mudBoxes(row, beds, [lip]).seen.some((q) => q.b === 2700), true);
 });

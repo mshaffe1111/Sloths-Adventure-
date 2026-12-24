@@ -1379,7 +1379,7 @@ export default function App() {
             activeLevel.secret
               ? thornbarkPanels('defeat')
               : victoryPanels(activeLevel.worldIndex, (WORLDS_DATA[activeLevel.worldIndex - 1] || WORLDS_DATA[0]).bossName) ??
-                bossPanels(activeLevel.worldIndex, 'defeat', (WORLDS_DATA[activeLevel.worldIndex - 1] || WORLDS_DATA[0]).bossName)
+                bossPanels(activeLevel.worldIndex, 'defeat', (WORLDS_DATA[activeLevel.worldIndex - 1] || WORLDS_DATA[0]).bossName, false, activeLevel.newTalk)
           }
           finishLabel="Onward"
           onFinish={() => {
@@ -1553,7 +1553,7 @@ export default function App() {
             bossPhase={fight?.phase}
             bossHits={fight?.hits}
             bossAccent={fight?.color}
-            bossEntering={activeLevel.objectiveType === 'boss_lair' ? fight?.entering : activeLevel.id === MEECA_STAGE_ID ? cinematic : undefined}
+            bossEntering={activeLevel.objectiveType === 'boss_lair' ? fight?.entering : cinematic || (activeLevel.id === MEECA_STAGE_ID ? false : undefined)}
             activePowerUp={activePowerUp}
             powerUpTimer={powerUpTimer}
             lives={lives}

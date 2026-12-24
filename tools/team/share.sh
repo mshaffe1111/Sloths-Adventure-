@@ -34,7 +34,9 @@ N=${#FILES[@]}
 one() { # one file: its output, then its line in results (written last and whole, so a file cut off half way counts as not run)
   local f=$1 k=${1//\//_} t0=$SECONDS code
   [ -f "$OUT/$k.tsv" ] && return
-  if [ -f "$f" ]; then timeout "$FILE_SEC" npx tsx --test --test-reporter=tap "$f" >"$OUT/$k.out" 2>&1; code=$?; else echo "no such file on this commit" >"$OUT/$k.out"; code=127; fi
+  # (a file started early may use what is left of the two hours: w3Tower is 35 min on CI's machine alone, over 55 on one that is full)
+  local lim=$((116 * 60 - SECONDS)); [ $lim -lt "$FILE_SEC" ] && lim=$FILE_SEC
+  if [ -f "$f" ]; then timeout "$lim" npx tsx --test --test-reporter=tap "$f" >"$OUT/$k.out" 2>&1; code=$?; else echo "no such file on this commit" >"$OUT/$k.out"; code=127; fi
   local p q r; p=$(grep -oE '^# pass [0-9]+' "$OUT/$k.out" | tail -1 | tr -dc 0-9); q=$(grep -oE '^# fail [0-9]+' "$OUT/$k.out" | tail -1 | tr -dc 0-9)
   case $code in 0) r=PASS;; 124) r=TIMEOUT;; 127) r=NOFILE;; *) r=RED;; esac
   [ "$r" = PASS ] && [ "${p:-0}" = 0 ] && r=EMPTY # (it "passed" and ran no case)
@@ -59,7 +61,7 @@ RES=$BASE/$(basename "$LIST" .txt).results.tsv
 { printf '# %s\t%s\n' "$HASH" "$(basename "$LIST")"; for f in "${FILES[@]}"; do cat "$OUT/${f//\//_}.tsv" 2>/dev/null; done; } >"$RES"
 DONE=$(grep -vc '^#' "$RES"); BAD=$(grep -v '^#' "$RES" | awk -F'\t' '$2!="PASS"' | wc -l)
 echo "== $(basename "$LIST") on $HASH, node $(node -v), $JOBS side by side: $DONE of $N files run, $((DONE - BAD)) passed, $BAD not"
-grep -v '^#' "$RES" | awk -F'\t' '$2!="PASS"{print $2, $1}' | while read -r r f; do echo "$r $f"; o="$OUT/${f//\//_}.out"; why "$o"; [ "$r" = TIMEOUT ] && echo "    over the limit of $((FILE_SEC / 60)) minutes; its last line: $(tail -1 "$o" | cut -c1-200)"; done
+grep -v '^#' "$RES" | awk -F'\t' '$2!="PASS"{print $2, $1}' | while read -r r f; do echo "$r $f"; o="$OUT/${f//\//_}.out"; why "$o"; [ "$r" = TIMEOUT ] && echo "    cut off by the time limit (its minutes are in the results); its last line: $(tail -1 "$o" | cut -c1-200)"; done
 if [ "$DONE" != "$N" ]; then
   echo "NOT THROUGH, $((N - DONE)) not run:"; for f in "${FILES[@]}"; do [ -f "$OUT/${f//\//_}.tsv" ] || echo "    $f"; done
   echo "run the same command again: it goes on from here"; exit 3

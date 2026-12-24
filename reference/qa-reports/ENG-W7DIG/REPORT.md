@@ -8,6 +8,33 @@ A page that opens on the crossing, for Matt: `--toy dig --first cross`, in `dist
 the water. Matt's is built at 7062a1498.
 Walk to the big carving, stand still, and he is in. Thumb anywhere. The "•••" chip holds the pictures, stone or fireflies, sound, and the plays written down.
 
+## 7-6 after READ-2's cold read (12-23, 8:30 to 9:10 PM), worst first
+1. **A child's finger still loses hearts on the last floor:** 4 sideways, 0 upright in the last run (2 and 3 in earlier ones). Three of the four: he waits on the first tile a moment too long and goes down with it.
+   After his third miss the palm comes sooner, and he gets through. That is the floor's own rule, untouched. Nowhere else did he lose one.
+2. **The fingertips could still say "I have you" too soon.** They are far and dark until the palm is near, and at his feet when he may fall. Only somebody who has never seen it can tell. Whoever drops early goes through them.
+3. **The hand's flowers** hang in the middle, and he is mostly at the right as it lifts him: he has to walk to them. A practice hand walks past them.
+4. **ART-W6's frame of Pokey looking down** has not been seen by the lead yet.
+
+| READ-2's find | now |
+|---|---|
+| 1 four hearts in a row at the gap | The level's first cracked tiles have a floor right under them and come before it (beats 4 and 5 changed places). 190 px of quiet floor between the door and the edge. Roof 160 px, Easy 170: pressed 30 to 50 px early 95 in 100 land on Normal, all on Easy (were 67 and 90). |
+| 2 the pit with the hand | No stripes. From the first tile that goes, four great fingertips come up out of the hole. Flowers in the middle. `hand-tips-upright.jpg` |
+| 3 he went through solid rock | The rock stops his head (ade6323b0). |
+| 4 the finger lit up and dropped him | It never lights. It sinks 9 px under him, trembles, and grit runs from its joint. |
+| 5 claw marks to a closed ceiling | Bright only on the way that leads out, from wherever he stands; the rest worn. In 12 halls 119 of 531 are bright. `marks-that-lead-out.jpg` |
+| 6 heart and flowers nobody can take; the seeds | Carved gray in the picture, in colour out in the hall. A seed dug up is a petal in the hall, under where it lay. The first of the five had lain hidden under a scratch: that was "one goes, another appears". `three-digs-now.jpg` |
+| 7 the Jump button's pad | Four arrows in a picture, no PUNCH and no KICK; a tap beside JUMP is the picture's tap; sideways the pad stands beside the picture. **Not done:** the buttons still lie over the dug rooms' floor. |
+| 8 one square short looks open | His own figure stands there (465177f69). |
+| the stone read as a coin | A boulder with broken faces. |
+
+**Played by finger on the built page, start to door, both ways up:** ordinary, Normal: 133 s, no heart lost, both. Child, Normal: 156 s upright, 158 s sideways. Child, Easy: 207 s and 156 s, no heart lost. No page error.
+
+**Nothing lies over an open picture** (DIRECT-61 found it in the real app): hearts, lives and goal fade, the menu leaf stays, a card that was up waits and comes back. `open-picture-real-app.jpg`
+
+**Holding on is safe:** pushed at, a wall keeps him where he is, and after a second he looks down over his shoulder (ART-W6's frame, `look-down.jpg`).
+CHECKED: `waysOut`, `wallLook`, `dugFinds`, `palmToy`, `greatHand`, `directLevel76` tests; the pad by real touches both ways up (four ways and the tap); stills of each looked at both ways up, the look-down upright only.
+The finger lost up to 6 hearts at the gap in two runs: all five falls I read in its log were the practice hand's own mistake (with his middle past a tile's end it took him for safe and walked off). Mended in the hand, not in the game.
+
 ## Worst first
 1. **Whether any of it is fun is unknown.** Practice hands say it can be done, not that anybody wants to.
 2. **Sideways he still can't see the foot of a deep shaft:** nearly four rows, a shaft can be seven. So nothing down there can hurt: a level that lays anything in the hole
@@ -42,6 +69,65 @@ The picture hands its squares to every piece on the stage (`PieceHost.handOut`, 
 CHECKED on the engine (`src/game/digFalls.test.ts`), all three digs played by a hand, Normal and Easy: every square he hollowed is air, every other rock; it falls
 without a step from him; a road out of every dig tried; out by thumb at all three doors; not one frame without his picture; left unfinished, the hall stands. ENG-W6LIGHTS's walker (`tools/inspect/dugCarved.ts`) does each hall by the phone's own touch, there and back and out
 with every cracked floor gone.
+
+## 7-6 as a level: what its layer (DIRECT-58) has from me, 12-23 evening
+- **Three halls on one level.** Each falls by the picture that hangs over its floor. `threeDigsLayout` (digHarness.ts) lays all three on one road; the page: "All three digs, one road". `digThree.test.ts`.
+- **The hand for the test bots:** `tools/difficulty/pictureHand.ts`. A bot that only runs right gets from the first step through three digs and three halls to the door: 48 of 48 runs, no heart lost.
+- **Hall 2's petals** lie in the rock till it falls; then one lies on each of three crusts he left, 99 of 108 beside the short way out. Left on a crust that goes, a petal goes down with it. From the sill
+  a hand gets any one of them by phone touch (54 of 54). All three in one go in most digs, not all: a crust that has gone may have been the way to the next. `dugFinds.test.ts`.
+- **The first dig four rows deep** (`dig-short`). A child's hand is put out 0.9 times, an ordinary one 0.2 (the six-row dig: 0.8 and 0.1). Its board is 9 by 6 (the lead's yes to B, 6:18 PM;
+  `four-rows-A-or-B.jpg`): no dead rock, and sideways a square is 62 px instead of 41.
+- **He calls:** with a stone held over his head a tap ends their yawning and they come. Anywhere else a tap is nothing. By practice hands it changes next to nothing (1.6 s at most): an answer for a
+  thumb that waits, not a new skill.
+- **Out of the hall under its roof he lets go where the hall ends** (DIRECT-58's find: he hung on along thin air).
+- **The great hand** of the last floor (`pieces/greatHandArt.ts`; a faces row with `hand: true`): the finger he drops on to stands on its own joints with its print to him, bends back into its hole;
+  the palm comes up flat like a hand under a tray. DIRECT-58's rule and numbers are untouched, and the row plays frame for frame as it did in stone. No face on it; print and creases glow as it hears.
+  `great-hand.png`, `great-hand-upright.jpg`, `great-hand-sideways.jpg` (a hand in the page plays it).
+- On the page by finger: the four-row dig, the first dig of the three-dig road and dig 2, both ways up. Nobody has played the three-dig road through by finger.
+
+### What READ-1 met cold, and what was done (7:38 PM; READ-1/dig-7-6)
+| Met | Done |
+|---|---|
+| Right held runs past both pictures, and past their flags | A sheer wall stands right behind each picture till its hall falls, and one at the hall's far side for good. Right held from the first step, or from each flag, ends IN the picture, with that flag his. 600 tries with jumps, 200 a picture: nobody past (`shutHall.test.ts`, 4 of 4 planted faults red) |
+| The picture does not say which one is him | He leaps in: from where he stands, as big as he is, into his square; the light goes from the big one; there he waves once |
+| nor that down digs | The two squares down from the one beside him are scratched open, crumbs fall, a mark points down. Under him himself is the hall's sill, hard rock |
+| nor what it wants | On the face's brow a cat for each cat, gone from there when it is gone. Pictures 2 and 3 end when he stands beside the face: there it wears his own head. Pushed too early it frowns, eyes shut, and what is left lights up, on its brow and in the picture |
+| The fingertip looks like a place to wait | It empties |
+| The white slab looks like a floor | Gone. The lights running up the walls stay |
+
+NOT known: whether a new player reads the brow. That is READ-1's to say. `picture-opens-upright.jpg`, `picture-opens-sideways.jpg`.
+
+### After READ-1's second, half read (7:59 PM; the lead's yes, 8:07 PM)
+- **No cat goes home any more in the first picture.** After every third catch the one that caught him is slower and yawns longer, its lids half down, and the earth under the nearest stone is scratched open. 1,200 plays by three hands on
+  both first digs: every one done, every cat by a stone. The slowest of a child's hand took 134 s.
+- **There is soon a stone again:** 0.6 s after the last has gone, in whole earth, else in one of his tunnels, and the square under it closes. Longest without one to use in 240 plays: 3.4 s, once 91 s.
+- **Two old faults came to light by it**, both hidden by the cat that went home: one behind a stone in a tunnel walked to and fro before it for ever; one that came through the earth from next door sat on him as a pair of eyes. Cured, tested.
+- **Pictures 2 and 3:** pushed too early the face shows HIM standing where he is to stand, a bright rim round him, coming and going. `picture-tired-and-him.jpg`.
+- **The roof of a tunnel lets go** by any jump and by a thumb down held on; a hop to the side never takes one.
+- **By a child's hand, finger, Normal, seed 4: 4 and 5 hearts lost, all on beat 4's tiles,** and at the door after 173 and 185 s. The ordinary hand loses none there.
+- NOT done: he looks over his shoulder when he is pressed against a wall. There is no painted frame for it.
+
+### What fell lies in his way
+On a flat stretch of more than three squares in a hall that has fallen lies one lump of what fell, a hop high (34 px, 64 wide): a stone of his carving on its edge, the stone hat off a sleeper's head, a root; never the same twice
+running. One is enough up to seven squares, then a second. Never beside a wall, on a crust, on the heap, under a drop, where a petal lies, or in the way out. A crust that comes down on one breaks it.
+**What is left:** in 7 of 180 dug halls a stretch longer than three squares still lies bare, because the rules leave no place on it; before it was 143 (`tools/inspect/lumpGaps.ts`; dig-short 5 of 60, up to 7 squares; dig-second 2, dig-deep 0).
+**He slides down his own shaft** (the lead: quicker, not shorter): thumb down held on a wall with more than a square and a half under him, he climbs a quarter of a second and then slides, up to 460 px/s, his claws scraping
+and dust coming off them, slow again before the foot. Six squares in under 3.2 s instead of 5.5. Thumb off, he holds. A short wall he climbs as before. Its test: 5 planted faults, 5 red.
+**One change to the hands:** a hop to the side near a lump does not take the tunnel's roof, though the thumb stays up on the glass; straight up still does. Without it every hop there ended hanging from the roof.
+CHECKED: a hop takes him over from either side, thumb lifted or left up; 90 dug halls walked out and back, 0 red; right held through 210 halls, 0 red, 82 times he stops at a lump and a flick up takes him over; 36 plays
+of the three digs, 36 at the door. `src/game/dugLumps.test.ts`, 5 pass.
+The lumps' pictures are stand-ins, drawn by code (`pieces/lumpArt.ts`).
+
+### The whole of 7-6 by a finger
+`python3 tools/testlink/build.py --toy palm`, then `node tools/testlink/level76play.mjs <out dir> [normal|easy] [ordinary|sure|child] [seed] [film]`. The practice hand of DIRECT-58 looks at the running page and one finger does
+it with real touches. Played start to door both ways up, no page errors (`level76-finger-upright.jpg`, `level76-finger-sideways.jpg`).
+With DIRECT-58's cure of beat 4 (74ef01b79), the lumps and the slide, 7:26 PM: **no heart lost** in four plays, Normal by the ordinary hand (131 s, both ways up) and Easy by the child's (139 s upright, 162 s sideways).
+Before the cure it lost two or three hearts a play there: the finger's hop comes one step (1/30 s) later than the screenless one's.
+**Beat 5 is up into the light** (the lead, 7:32 PM: the ordinary hand on Normal, seed 1, was out in 117 s, under the floor of two minutes): a doorway, a low roof with its middle stone cracked, he knocks it down and goes
+up through it; the three tiles with their petals; then a wall, and before it a second cracked stone (mine, not asked for): he stands on it and it takes him down to the way on. 8 s where it was 4. Sixty plays without a screen, two settings, three hands:
+121 s the quickest, all at the door; by finger 125 to 148 s, no heart lost.
+**The print says go:** full as he lands on the finger, it runs out from its rim inward and is empty as the finger bends away (READ-1 waited on one that filled).
+**Three moments a line may wait on:** `dug:fell` (the first hall he digs has fallen), `dig:held` (he held a stone up and let go of it; it comes as he steps out of the picture, never in it), `face:<n>:top` (a face's stone is up; the level's faces from 0).
 
 ## What DIRECT-52 met by touch, and what was done
 | Met | Now |
@@ -145,10 +231,10 @@ One switch by which a mode owns both thumbs: `InputEngine.takeThumbs(reader)` (s
 - `pictureDig.test.ts` 27 pass, `pictureCross.test.ts` 14, `digFalls.test.ts` 17, ENG-W6LIGHTS's `dugHall.test.ts` 14 and `chairWall.test.ts` 10.
 - Planted faults: 61 in the pictures and 7 in the join, before; since then 55 in the fall, the cracks, the law, the heap and DIRECT-52's list. Six were green because my tests had holes, closed
   and seen red; two change nothing anybody could see.
-- **The lock: 100 of 100 stages unchanged, and the game build and its size check pass**, on 56f3b3ed1, World 6's base in it. tsc and generalitycheck clean. `dugCarved.ts` and
+- **The lock: 100 of 100 stages unchanged, and the game build and its size check pass**, on 56f3b3ed1 and again on dc0aad0c9, World 6's base in it. tsc and generalitycheck clean. `dugCarved.ts` and
   `dugRight.ts`: 0 red.
-- The drawing check has NOT been run since the merge.
-- The wide tests (1,186 files) on 564b2982f, at 4:38 PM ET, nearly at the end: over 3,500 passed, 1 failed.
+- The drawing check: PASS on 1b9e187db (58 of 58). No live level has a carving, so it does not measure one.
+- The wide tests (1,186 files) on 564b2982f were stopped at their time limit, a few slow files short: 8,162 passed, 1 failed. The lead, 6:01 PM: not again before World 7's base stands.
   The one, artUse (World 5 pictures nobody draws), is red on World 6's own base too, and waits for Matt.
 Before the merge:
 - The lock: 100 of 100 stages unchanged (on 8a95b4269; since then only the pictures' own files, their wall piece, src/game/thumbs.ts, the toy and tests changed).
@@ -162,3 +248,14 @@ Before the merge:
 Pictures: `first-stone-upright.jpg`, `first-fireflies-upright.jpg`, `first-stone-sideways.jpg`, `second-upright.jpg`, `second-sideways.jpg`,
 `crossing-upright.jpg`, `crossing-sideways.jpg`, `water-upright.jpg`, `water-sideways.jpg`, `third-upright.jpg`,
 `third-sideways.jpg`, `hall-round-it.jpg`, the six `fall-*.jpg`, `answers.jpg`.
+
+## The landing in 7-3's second carving (DIRECT-61's ask, 10:13 PM ET)
+
+`CROSS_WATER.landing = { y: 4, x0: 0, x1: 3 }`: the last bank is ground on its left four squares only; beside it open water, a hop into it is a splash and a chip and he is back on the last ground he stood on. Easy has it too. 7-6 has no crossing in it.
+
+- **What is not known:** nobody has played it by finger in the real app yet; these are practice hands on the real rule, and a picture of the crossing alone at a phone's upright size.
+- 60 runs each, quickest / middle / longest seconds, chips a run. Normal: sure hand 28 / 43 / 52, 0.20; ordinary 36 / 45 / 76, 1.17; child 44 / 60 / 86, 2.80. Easy: 34 / 54 / 79, 0.32; 44 / 55 / 95, 1.22; child 45 / 64 / 98, 1.92. All 360 finish.
+- With the whole bank as it was (same hands): sure 25 / 31 / 64, ordinary 27 / 44 / 67, child 43 / 54 / 83. So it costs a sure hand 12 s in the middle, a child 6 s, and hardly a chip.
+- The hand as it was (to the chair's column along the bank, then up) finishes 0 of 360 with the landing: the rows have to be read now.
+- The edge: thick, unseamed, the bank's own colour, a dark line both sides of it and still water after; the slabs above have seams and a dark front. It reads as ground that ends.
+- CHECKED: pictureCross 18 of 18, with the water beside the landing taken out of the rule one test falls; types, generality.

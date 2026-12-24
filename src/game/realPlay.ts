@@ -89,6 +89,7 @@ class FakeInput {
   thumbs: unknown = null;
   onNet = false;
   takeThumbs(r: unknown) { if (r !== this.thumbs) { this.clearAll(); this.thumbs = r; } }
+  pictureTap() { const q = this.state.punchPressed; this.state.punchPressed = false; this.punchBuffer = 0; return q; }
   pictureWay() { const s = this.state; return s.left ? 'left' : s.right ? 'right' : s.up ? 'up' : s.down ? 'down' : null; }
   /** as InputEngine.dropPresses: the engine drops a press latched while it held the world (a respawn, a resume, an entrance's end) */
   dropPresses() {

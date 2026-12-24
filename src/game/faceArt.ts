@@ -126,6 +126,26 @@ export function drawGroove(ctx: CanvasRenderingContext2D, pts: ReadonlyArray<{ x
   const end = trace(ctx, pts, light);
   if (light < 1) head(ctx, end.x, end.y, 9);
 }
+/** the light a rising stone pushes ahead of itself, from its head at `y` down to the stone's top */
+export function drawShine(ctx: CanvasRenderingContext2D, x: number, w: number, y: number, foot: number) {
+  ctx.fillStyle = LIGHT;
+  ctx.globalAlpha = 0.45;
+  ctx.fillRect(x, y, w, foot - y);
+  ctx.globalAlpha = 1;
+  ctx.fillRect(x, y, w, Math.min(7, foot - y));
+}
+/** and up the two walls of its hole, further than it stands itself: streaks that run up them, so who falls past them sees that something is on its way */
+export function drawWallShine(ctx: CanvasRenderingContext2D, x: number, w: number, wide: number, y: number, foot: number, u: number, t: number) {
+  if (foot <= y) return;
+  ctx.fillStyle = LIGHT;
+  for (const x0 of [x - wide, x + w]) {
+    ctx.globalAlpha = u * 0.55;
+    ctx.fillRect(x0, y, wide, foot - y);
+    ctx.globalAlpha = u;
+    for (let k = foot - ((t * 520) % 90); k > y; k -= 90) ctx.fillRect(x0, Math.max(y, k - 34), wide, Math.min(34, k - y));
+  }
+  ctx.globalAlpha = 1;
+}
 /** the groove round a stone that answers by itself: the light runs up both sides of its face from the foot and meets over the brow */
 export function drawOwnGroove(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, light: number) {
   const m = 8, mid = x + w / 2, top = y + 13, foot = y + FACE.h - 5;

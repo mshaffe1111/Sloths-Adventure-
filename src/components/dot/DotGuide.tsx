@@ -14,10 +14,10 @@ import { countedText, FADE_K, GUIDE, GuideQueue, hushAll, isUrgent, repeatHoldPx
 import { MoveWatch, StruggleWatch, inDanger, needsEyes, type DeathCause, type StruggleHelp } from '../../game/dotGuideWatch.ts';
 import { SKIP_ARM_MS, SKIP_DONE, SKIP_DONE_MS, dotHelp, helpAllows, markMoveDone, markSkillSeen, markSkipOffered, markTapLearned, movesDone, offersSkip, seenSkills, skipTapCounts, skipTips, tapLearned, type DotHelp } from '../../game/dotGuideHelp.ts';
 import { recorder } from '../../game/playRecorder.ts';
-import { cardTrail } from '../../game/dotCardHit.ts';
+import { cardTrail, touchTime } from '../../game/dotCardHit.ts';
 import { helpGuideLine, helpLadderOn, helpLineOnScreen, isHelpLine, pushHelpLine } from '../../game/helpLadder.ts';
 import { dotAwayFromGuide, emptyGuideView, offScreen, toScreenX, toScreenY, viewNow, type GuidePlatform, type GuideView, type GuideW5 } from '../../game/dotGuideView.ts';
-import { SPEAKER_KIND, SPEAKER_TAB, speakerOn, type SayWho } from '../../game/speaker.ts';
+import { helpVoice, SPEAKER_KIND, SPEAKER_TAB, speakerOn, type SayWho } from '../../game/speaker.ts';
 import { viewMid } from '../../game/heroPoint.ts';
 import { hiddenFindX, thingBehind } from '../../game/dotBehind.ts';
 import {
@@ -45,6 +45,7 @@ import {
   boxOn,
   cardKeeps,
   cardOnHim,
+  cardHidesHim,
   dotOnHim,
   easeAside,
   flyLift,
@@ -65,8 +66,8 @@ import {
   type SafeArea,
   type Target,
 } from '../../game/dotGuidePerch.ts';
-import { HURT_WINDOW_MS, dotPresent, dueLine, hidesFern, isHurtFlag, markShown, wasShown, wayBox, WayPlace, wayCard, waysideApplies, waysideEnabled, type HurtThing, type WayFlag } from '../../game/wayside.ts';
-import { findForStage, loadFinds } from '../../game/finds.ts';
+import { HURT_WINDOW_MS, dotPresent, dueLine, isHurtFlag, markShown, wasShown, wayBox, WayPlace, wayCard, waysideApplies, waysideEnabled, type HurtThing, type WayFlag } from '../../game/wayside.ts';
+import { loadFinds } from '../../game/finds.ts';
 import { DOT_ATLAS_SIZE, DOT_ATLAS_URL, DOT_FRAMES, flyFrame, warmDot } from '../../game/dotSprite.ts';
 import { GLOWWORM_URL } from '../../game/lampArt.ts';
 import { COACH_TEXT } from '../CoachOverlay.tsx';
@@ -453,7 +454,8 @@ export class GuideRun {
   }
 
   sayHelp(h: StruggleHelp, topic: TopicId | undefined): void {
-    this.say({ key: h.key, text: h.text, kind: 'struggle', who: this.dot ? 'Dot' : 'Pokey', topic: topic ?? (h.kind === 'kicks' ? 'controls' : undefined), source: 'struggle' });
+    const v = helpVoice(h.text, this.dot, !!speakerOn('Flicker', this.view.w5, this.view.px, viewNow(this.view)));
+    this.say({ key: h.key, text: v.text, kind: 'struggle', who: v.who, topic: topic ?? (h.kind === 'kicks' ? 'controls' : undefined), source: 'struggle' });
   }
 
   /**
@@ -629,9 +631,15 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
     markTapLearned();
     recorder.event('dotTap', `${(upMs / 1000).toFixed(1)}s ${c.line.key}`);
   };
-  // a finger that landed where the card just was (it slid from under it: the touch layer gave it to the card, dotCardHit.ts R-165.201)
+  // a finger that landed on the card, or where it just was (it slid from under it: the touch layer gave it to the card, dotCardHit.ts R-165.201)
   useEffect(() => {
+    // (no tap any more, the finger is the game's: a click the browser may still send for it is none either)
+    cardTrail.setGiven(() => {
+      cardDown.current = skipDown.current = false;
+    });
     cardTrail.setTap((n) => {
+      // (the click that follows this lift has nothing left to do)
+      cardDown.current = false;
       const c = run.queue.cur;
       // (a card that has gone, or been replaced since the finger went down on it: the finger was its, and it does nothing)
       if (!c || c.n !== n) return;
@@ -642,9 +650,34 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
     });
     return () => {
       cardTrail.setTap(null);
+      cardTrail.setGiven(null);
       cardTrail.clear();
     };
   }, [run]);
+  /**
+   * A finger goes down on her card (or on its Skip tips button: `still`, which may be pressed as long as he likes; only a slide off it is the game's). Whether it is a tap or his
+   * steering thumb the trail decides (dotCardHit.ts). The glass tells the rest of it to the very element it went down on, also once that is gone from the page (a line's time is up
+   * under his resting thumb): so the listeners sit on that element.
+   */
+  const cardTouch = (n: number, still = false) => (e: React.TouchEvent) => {
+    e.stopPropagation();
+    const el = e.target, at = (ev: { timeStamp: number }) => touchTime(ev.timeStamp, performance.now()), mine = new Set<number>();
+    for (const t of Array.from(e.changedTouches)) {
+      mine.add(t.identifier);
+      cardTrail.take(t.identifier, n, t.clientX, t.clientY, at(e), still);
+    }
+    const on = (ev: Event) => {
+      for (const t of Array.from((ev as TouchEvent).changedTouches)) {
+        if (!mine.has(t.identifier)) continue;
+        if (ev.type === 'touchmove') { cardTrail.move(t.identifier, t.clientX, t.clientY, at(ev)); continue; }
+        mine.delete(t.identifier);
+        if (ev.type === 'touchend') cardTrail.up(t.identifier, t.clientX, t.clientY, at(ev));
+        else cardTrail.cancel(t.identifier, at(ev));
+      }
+      if (!mine.size) for (const k of ['touchmove', 'touchend', 'touchcancel']) el.removeEventListener(k, on);
+    };
+    for (const k of ['touchmove', 'touchend', 'touchcancel']) el.addEventListener(k, on, { passive: true });
+  };
   const skipAt = useRef(0);
   const skipDown = useRef(false);
   const [skipArmed, setSkipArmed] = useState(false);
@@ -1174,6 +1207,8 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
         run.storyOn = waysideEnabled();
       }
       off = false;
+      // (a thumb resting on a card longer than a tap lasts is his steering thumb: dotCardHit.ts)
+      cardTrail.tick(now);
       if (now - fadesAt > 400) {
         fadesAt = now;
         measurePieces(document, fades);
@@ -1684,6 +1719,8 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
         if (hopped && !bubOut) bub.animate?.([{ opacity: 0, scale: '.94' }, { opacity: 1, scale: '1' }], { duration: HOP_MS, delay: run.clock - run.hopAt < 900 ? 400 : 0, fill: 'backwards', easing: 'ease-out' });
         if (hopped) run.hopAt = run.clock;
         bub.style.transform = `translate3d(${bx.toFixed(1)}px, ${by.toFixed(1)}px, 0)`;
+        // (nowhere on the screen was clear of him: faint till it is off him, never a card between him and where he comes down; ENG-W6BASKET)
+        bub.classList.toggle('faint', cardHidesHim(v, bx, by, run.bw, run.bh));
         run.lastBx = bx;
         run.lastBy = by;
         run.trailN = cur.n;
@@ -1768,6 +1805,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
         bubIn = toggle(bub, 'in', false, bubIn);
         bubOut = toggle(bub, 'out', false, bubOut);
         bubSlow = toggle(bub, 'slow', false, bubSlow);
+        bub?.classList.remove('faint');
         // (its last boxes age out of the trail on their own, TRAIL_MS after it was last on screen)
       }
 
@@ -1868,7 +1906,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
           shownM: run.M,
           shownN: run.N,
           shownP: run.P,
-          fernOpen: hidesFern(run.world, run.mini) && !loadFinds().includes(findForStage(run.world, run.mini)?.id ?? ''),
+          fernOpen: !!v.fern && !loadFinds().includes(v.fern),
           shownF: run.F,
           moments: v.moments,
         });
@@ -1957,7 +1995,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
           onClick={onCard}
           onPointerDown={onCardDown}
           onPointerUp={swallow}
-          onTouchStart={swallow}
+          onTouchStart={cardTouch(show!.n)}
           onTouchEnd={swallow}
           onMouseDown={swallow}
         >
@@ -1975,7 +2013,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
                 onClick={onSkip}
                 onPointerDown={onSkipDown}
                 onPointerUp={swallow}
-                onTouchStart={swallow}
+                onTouchStart={cardTouch(-1, true)}
                 onTouchEnd={swallow}
                 onMouseDown={swallow}
                 aria-label="Skip tips: Dot only speaks when she must"

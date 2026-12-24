@@ -99,6 +99,7 @@ export function swimPaths(r: OpenWaterRow, platforms: readonly Platform[], a: { 
 type At = { x: number; y: number };
 /** the water he is in at a point, on the stage as it stands: under its top, deep enough to swim */
 const waterAt = (view: GeneratedStage, p: At): OpenWaterRow | undefined => (view.openWater ?? []).find((r) => r.kind === 'clear' && p.x >= r.x0 && p.x < r.x1 && p.y > r.y + SWIM.minDepth - 4 && p.y <= r.bed + 6);
+const stumpOf = (v: GeneratedStage, p: Platform): boolean => !!(v as unknown as { clawRoots?: Array<{ x0: number; x1: number; y: number; stumps?: Array<{ x0: number; x1: number; up: number }> }> }).clawRoots?.some((r) => r.stumps?.some((q) => Math.abs(p.x - q.x0) < 6 && Math.abs(p.x + p.width - q.x1) < 6 && p.y < r.y - 20 && p.y >= r.y - q.up - 6));
 const long = (pts: readonly TidePt[]): number => pts.reduce((a, q, i) => a + (i ? Math.hypot(q.x - pts[i - 1].x, q.y - pts[i - 1].y) : 0), 0);
 
 /** the ways on foot on the stage as it stands: clear water a floor at its top (openWater.ts swimView), the buckets that run a ride */
@@ -106,7 +107,9 @@ function footOf(view: GeneratedStage): ReturnType<typeof walker> {
   const seats = new Set([...(view.buckets ?? []).flatMap((c) => c.ids), ...(view.tanks ?? []).flatMap((t) => [t.raft, t.gate])]), runs = (view as { runs?: ReadonlySet<string> }).runs;
   const chains = (view.buckets ?? []).filter((c) => runs?.has(c.id)).map((c) => ({ id: c.id, x: c.x, w: c.w ?? BUCKET.w, bottom: c.bottom, top: c.top }));
   const lifts = (view.tanks ?? []).filter((t) => t.wheel === undefined || runs?.has(t.id)).map((t) => ({ id: t.id, x: (t.x0 + t.x1) / 2, w: t.x1 - t.x0, low: t.low, high: t.high, door: t.door }));
-  return walker(swimView(view as never as { openWater?: OpenWaterRow[]; platforms: Platform[]; collectibles: Array<{ x: number; y: number }> }).platforms.filter((p) => !seats.has(p.id)), chains, lifts);
+  // (a wheel is a thing he pushes, never a step up: off 6-7's he was sent through the earth over the window, where a board to climb by hangs beside it. DIRECT-56)
+  const post = (p: Platform) => (view.wheels ?? []).some((w) => Math.abs(p.x + p.width / 2 - w.x) < 1 && p.width === WHEEL.w && Math.abs(p.y - (w.floor - WHEEL.h)) < 1);
+  return walker(swimView(view as never as { openWater?: OpenWaterRow[]; platforms: Platform[]; collectibles: Array<{ x: number; y: number }> }).platforms.filter((p) => !seats.has(p.id) && !stumpOf(view, p) && !post(p)), chains, lifts);
 }
 /** the stage once these moments have come, and which bucket chains run then */
 const viewOf = (stage: GeneratedStage, done: ReadonlySet<string>): GeneratedStage => ({ ...(stageAt(stage as never, (n) => done.has(n)) as GeneratedStage), runs: new Set([...(stage.buckets ?? []), ...(stage.tanks ?? [])].filter((c) => c.wheel === undefined || done.has(wheelTurned(c.wheel))).map((c) => c.id)) } as GeneratedStage);
@@ -178,6 +181,23 @@ function routeLeg(view: GeneratedStage, a: At, b: At, segs: Seg[], opts: RouteOp
   return sampleRoute(r).map((s) => ({ x: s.x, y: s.y, own: true as const, ...(s.seg.kind === 'rope' ? { rope: true as const } : {}) }));
 }
 
+/** (DIRECT-56: a leg with a dive AND a swing in it: this planner's own way to the furthest rest it can come to, and only from there the bots' own.
+ *  The bots' own knows no dive: it went straight through a wall that stands in the water) */
+function viaRest(stage: GeneratedStage, view: GeneratedStage, a: At, b: At, dug: ReadonlySet<string>, segs: Seg[], opts: RouteOpts): TidePt[] | null {
+  const rests = (stage.checkpoints ?? []).filter((c) => (c.x - a.x) * (b.x - a.x) > 0 && Math.abs(c.x - a.x) < Math.abs(b.x - a.x)).sort((p, q) => (p.x - q.x) * Math.sign(b.x - a.x));
+  let at = a, k = 0;
+  const pts: TidePt[] = [], own: Seg[] = [], ends: At[] = [...rests.map((c) => ({ x: c.x, y: c.y })), b];
+  while (k < ends.length) {
+    // (as far as this planner goes by itself; from there one rest on by the bots' own)
+    let n = -1, w: TidePt[] | null = null;
+    for (let i = ends.length - 1; i >= k && !w; i--) { w = tideLeg(view, at, ends[i], dug); if (w) n = i; }
+    if (!w) { w = routeLeg(view, at, ends[k], own, opts); n = k; }
+    if (!w) return null;
+    pts.push(...w); at = ends[n]; k = n + 1;
+  }
+  segs.push(...own);
+  return pts;
+}
 type RouteOpts = NonNullable<Parameters<typeof findRoute>[2]>;
 const cache = new Map<string, TideWay>();
 /** the whole way, and every leg that has none, in words */
@@ -192,7 +212,10 @@ export function tideWay(stage: GeneratedStage, order?: readonly string[], opts: 
     const view = viewOf(stage, done);
     // (a wheel is pushed from the side he comes from: he stands beside its post)
     const w = s.wheel ? stage.wheels!.find((q) => q.id === s.wheel)! : null, side = w ? (at.x <= w.x ? -1 : 1) : 0, to = w ? { x: w.x + side * (WHEEL.w / 2 + 22), y: s.y } : { x: s.x, y: s.y };
-    const p = tideLeg(view, at, to, dug) ?? (w ? tideLeg(view, at, { x: w.x - side * (WHEEL.w / 2 + 22), y: s.y }, dug) : null) ?? routeLeg(view, at, to, (out.segs ??= []), opts);
+    // (DIRECT-56: and where his way comes up to the wheel on its other side, he pushes it from there: he never walks through its post)
+    let own = tideLeg(view, at, to, dug);
+    if (own && w && own.slice(-12).some((q) => Math.abs(q.y - s.y) < 4 && (q.x - w.x) * side < -WHEEL.w / 2)) own = tideLeg(view, at, { x: w.x - side * (WHEEL.w / 2 + 22), y: s.y }, dug) ?? own;
+    const p = own ?? (w ? tideLeg(view, at, { x: w.x - side * (WHEEL.w / 2 + 22), y: s.y }, dug) : null) ?? viaRest(stage, view, at, to, dug, (out.segs ??= []), opts) ?? routeLeg(view, at, to, (out.segs ??= []), opts);
     if (!p) out.bad.push(`no way from x ${Math.round(at.x)}, y ${Math.round(at.y)} to ${s.name} (x ${Math.round(to.x)}, y ${Math.round(to.y)})${done.size ? `, with ${[...done].join(', ')} done` : ''}`);
     else {
       out.pts.push(...p);

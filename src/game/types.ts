@@ -90,6 +90,10 @@ export interface LevelConfig {
   countSet?: true;
   name: string;
   objectiveType: ObjectiveType;
+  /** what its card asks for in the level's own words, after "This stage:", where it is not the shrine ("wake him up") */
+  goalWords?: string;
+  /** its scene after the fight says the words proposed for it and not the live ones (storyBosses.ts PROPOSED): only a gray toy, till Matt has said yes to them */
+  newTalk?: true;
   targetCount: number;
   timeLimit: number;  // seconds (0 = no limit)
   levelWidth: number;
@@ -348,6 +352,8 @@ export interface BossEntity extends Enemy {
 }
 
 export interface Platform {
+  /** a gate that lies shut under the stone over it (faceStone.ts, greatDoor.ts): a jump that falls a little short of its top is not nudged on to it, or he stood in that stone */
+  shuts?: true;
   /** the laid section's uid and the piece's key it came from (`s4:gate`; gen2 pipeline): what a stage's own finish finds it by */
   tag?: string;
   id: number;
@@ -361,6 +367,8 @@ export interface Platform {
    *  (LET IT BREAK's big jelly, w5Feast.ts dropFaults: the level check climbs by it); `swellV` one only a well-timed hop gets (a jelly's
    *  swell: it may take a pickup, never the way on) */
   throwV?: number;
+  /** (ENG-W6LEAF) the level check's alone (climbView.ts): it throws him this far up (px), with no second jump on the way */
+  throwUp?: number;
   swellV?: number;
   /** World 7 ruin tiles: seconds the tile holds once stepped on (instead of the usual 1.1) */
   crumbleAfter?: number;
@@ -444,8 +452,14 @@ export interface Platform {
   /** a floor that lifts whoever stands on it out of the ground it rests flush on (a bud's pad, patience.ts): of two floors level under his
    *  feet it is the one he stands on, as a moving one is (lift.ts pickFloor), so it never rises without him */
   rises?: true;
+  /** (ENG-W7HEAD) its piece moves him with it itself, his speed too: a jump off it is given none of its move again */
+  moves?: true;
+  /** (ENG-W7DIG) a block of a dug hall (dugHallPiece.ts): laid anew somewhere else as the hall changes, it was never a floor on the move, and a jump off it that very step keeps nothing of it */
+  relaid?: true;
   /** drawn by a painted piece instead of the platform look: the lift's basket, a step of the carved steps, a porch deck (riverArt.ts), World 4's fern bridge, a bud's pad (patience.ts), a pushed boulder and a pool's floating log (w4Play.ts), and World 4's little mossy rocks to hop (`rock`, protoArt drawRockArt), the mailbox post at a porch's dead end in 2-6 (`post`, a knot: `lip`), and 6-8's ledges in World 6's pieces (`stilt`, w6StiltArt.ts), and a direct level's lip rock under a laid lip's picture (`lipRock`, direct/lay.ts lipRocks) */
   art?: 'lift' | 'steps' | 'porch' | 'frond' | 'boulder' | 'poolLog' | 'orchid' | 'kit' | 'rock' | 'post' | 'stilt' | 'hidden' | 'crownLily' | 'snapStone' | 'lipRock' | 'bud' | 'deck' | 'stumps' | 'limb' | 'claw';
+  /** (World 7) one of the old court wall's carved stones lies on it (courtStone.ts): looks only */
+  stone?: 'gate' | 'shaft' | 'mass';
   /** a piece's own block that IS the level's ground (the feast's tablecloth and cake, w5Feast.ts): a fall may set him back on it (fallPrice.ts), though a
    *  piece draws it (`art` 'kit') */
   ground?: true;
@@ -589,6 +603,8 @@ export interface Vine {
    */
   kit?: boolean;
   /** not there now (a ladder still rolled up, a sapling bent over): it cannot be grabbed */
+/** (7-4: a vine beside a place he jumps about in) taken only by a thumb straight up: a jump with any lean to a side goes past it */
+  straight?: true;
   off?: boolean;
   /** `off` now, and a piece of the stage's own turns it on in play (a dark glowworm thread its fuse lights: thread.ts `needsLight`): the
    *  level check counts it as the climb it will be (levelCheck.ts); that the light reaches it is the bots' to prove on the stage */
@@ -598,6 +614,9 @@ export interface Vine {
    * `x` is between them): one grab takes both strands, from beside either (vinePair.ts climbReach). Unset: a single climb
    */
   pair?: number;
+  /** a climb held out to him (twoBodies.ts: two friends hold it over the palm he stands on): it is taken from this much further beside it (px), so that straight up takes it from anywhere on
+   *  what he stands on. Unset: a climb's own reach */
+  wide?: number;
   /** how fast a climb is climbed, up or down (px/s; vinePair.ts climbSpeedOf). Unset: CLIMB_SPEED, 220, every single climb */
   climbSpeed?: number;
   /**
@@ -705,6 +724,8 @@ export interface Collectible {
   rides?: { id: number; dx: number; dy: number };
   /** a piece of the stage has hold of it (a petal on a sleeper's nose, basketRow.ts NapRow): shown where the piece puts it, not to be picked up or drawn to him until it lets go */
   held?: true;
+  /** its piece draws it, lying under something or carried off (pieces/stoneBirdPiece.ts, ENG-W6LEAF); taken as ever */
+  own?: true;
 }
 
 export interface Particle {

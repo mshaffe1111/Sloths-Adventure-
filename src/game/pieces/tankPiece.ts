@@ -6,7 +6,7 @@ import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece
 import { sound } from '../audio.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
 import { wheelTurned } from '../tide.ts';
-import { drawTank, warmTide } from '../tideArt.ts';
+import { drawTank, warmTank, warmTide } from '../tideArt.ts';
 import { TANK, tankSpeed, type TankLaid } from '../tank.ts';
 import type { Platform } from '../types.ts';
 
@@ -20,6 +20,7 @@ export class TankPiece implements StagePiece {
     this.tanks = stage.tanks!.map((row) => ({ row, raft: stage.platforms.find((p) => p.id === row.raft)!, gate: stage.platforms.find((p) => p.id === row.gate)!, y: row.low, v: 0, on: 0, off: 9, shut: 0 }));
     for (const t of this.tanks) { t.raft.y = t.row.low; t.gate.broken = true; }
     warmTide(['raft', 'mast']);
+    warmTank(this.tanks.map((t) => t.row));
   }
   step(dt: number, host: PieceHost) {
     for (const t of this.tanks) this.run(t, dt, host);

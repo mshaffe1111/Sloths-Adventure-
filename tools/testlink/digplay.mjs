@@ -44,7 +44,7 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].map(async ([na
     if (process.argv[4] === 'fireflies') { await page.getByText('Fireflies').tap(); await page.waitForTimeout(400); await page.tap('.ft-chip'); }
     // (`--first`'s page is played as it opened, nothing chosen)
     if (process.env.DIST) await page.tap('.ft-chip');
-    else await page.locator('.ft-pick > button').nth(['dig', 'dig-second', 'dig-deep', 'cross', 'cross-easy', 'cross-water', 'cross-water-easy'].indexOf(first)).tap();
+    else await page.locator('.ft-pick > button').nth(['dig', 'dig-second', 'dig-deep', 'cross', 'cross-easy', 'cross-water', 'cross-water-easy', 'dig-short', 'dig-three'].indexOf(first)).tap();
     for (const kind of ROW) {
     await page.waitForTimeout(500);
     await slide(60, 0, 8);
@@ -56,7 +56,9 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].map(async ([na
     await until((q) => q.phase === 'play');
     await shot(kind === first ? '3-in' : `3-in-${kind}`);
     const near = (g) => Math.min(99, ...g.at.filter((b) => b.state === 'walk').map((b) => Math.hypot(b.x - g.x, b.y - g.y)));
-    if (kind === 'dig') { await to(3, 0); await to(3, 3); await shot('4-small'); await to(3, 6); await shot('5-small-a-room'); await lift(); await page.waitForTimeout(300); const had = await S(); await cdp.send('Emulation.setDeviceMetricsOverride', { width: height, height: width, deviceScaleFactor: 2, mobile: true }); await page.waitForTimeout(350); const now = await S(); { const { data } = await cdp.send('Page.captureScreenshot', { format: 'jpeg', quality: 86 }); fs.writeFileSync(path.join(out, `dig-turned-from-${name}.jpg`), Buffer.from(data, 'base64')); } await cdp.send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 2, mobile: true }); await page.waitForTimeout(250); console.log(`${name}: turned while he digs: ${now.g.x === had.g.x && now.g.y === had.g.y && now.phase === 'play' ? 'he stands where he stood, the picture goes on' : (bad++, `CHANGED ${JSON.stringify([had.g.x, had.g.y, now.g.x, now.g.y, now.phase])}`)}`); for (const [x, y] of [[3, 7], [5, 7], [5, 6], [4, 6], [4, 4]]) await to(x, y); await lift();
+    // (`dig-three`: the first of the three, on its road; the hall falls and he goes down into it like into any)
+    const short = kind === 'dig-short' || kind === 'dig-three';
+    if (kind === 'dig' || short) { await to(short ? 2 : 3, 0); await to(short ? 2 : 3, short ? 2 : 3); await shot('4-small'); await to(short ? 2 : 3, short ? 4 : 6); await shot('5-small-a-room'); await lift(); await page.waitForTimeout(300); const had = await S(); await cdp.send('Emulation.setDeviceMetricsOverride', { width: height, height: width, deviceScaleFactor: 2, mobile: true }); await page.waitForTimeout(350); const now = await S(); { const { data } = await cdp.send('Page.captureScreenshot', { format: 'jpeg', quality: 86 }); fs.writeFileSync(path.join(out, `dig-turned-from-${name}.jpg`), Buffer.from(data, 'base64')); } await cdp.send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 2, mobile: true }); await page.waitForTimeout(250); console.log(`${name}: turned while he digs: ${now.g.x === had.g.x && now.g.y === had.g.y && now.phase === 'play' ? 'he stands where he stood, the picture goes on' : (bad++, `CHANGED ${JSON.stringify([had.g.x, had.g.y, now.g.x, now.g.y, now.phase])}`)}`); for (const [x, y] of short ? [[2, 5], [6, 5], [6, 4], [4, 4], [4, 3]] : [[3, 7], [5, 7], [5, 6], [4, 6], [4, 4]]) await to(x, y); await lift(); if (short) { await until((q) => q.g?.state === 'in' && !q.g.way, 3).catch(() => {}); await page.waitForTimeout(80); await send('touchStart'); await page.waitForTimeout(60); await send('touchEnd'); await page.waitForTimeout(120); const n = await page.evaluate(() => { const g = window.__toy.engine().pieces.find((q) => q.kind === 'picture').run?.game.game; return g ? { called: g.called, t: g.t, holds: !!g.holding } : null; }); console.log(`${name}: a tap under the stone: ${n && n.called > 0 && n.t - n.called < 1 ? 'he calls' : `no call ${JSON.stringify(n)}`}`); await shot('5-small-he-calls'); }
       // (he holds the stone up till one is close, and steps out on the side they do not come from; then the next stone, till both are gone)
       let first = true;
       for (const end = Date.now() + 60000; Date.now() < end;) {
@@ -119,7 +121,8 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].map(async ([na
     }
     else {
       // (SCOUT-W7's road: the lone one first; then the pair, brought out and under the one stone together; then round to the face)
-      const hold = async (n, side) => { await lift(); await until((q) => near(q.g) < 2.3, 8); await shot(n); await slide(...V[side]); await page.waitForTimeout(260); };
+      // (caught three times, the one that caught him stays away: nobody is coming, and he goes on)
+      const hold = async (n, side) => { await lift(); await until((q) => near(q.g) < 2.3 || q.g.beasts.every((b) => b === 'gone' || b === 'sleep'), 8); await shot(n); await slide(...V[side]); await page.waitForTimeout(260); };
       for (const p of [[3, 0], [3, 6], [2, 6], [2, 4]]) await to(...p);
       await hold('4-second-the-lone-one', 'left'); await to(1, 4); await to(1, 0); await to(4, 0); await to(4, 7); await to(5, 7); await to(5, 5);
       await hold('5-second-the-pair', 'right'); await to(6, 5); await lift(); await until((q) => q.g.stones.every((t) => t.state !== 'wobble'), 3); await page.waitForTimeout(250); await shot('6-second-both');
