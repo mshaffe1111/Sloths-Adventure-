@@ -15,10 +15,11 @@ import type { Who } from './hand.ts';
 /** where he stands to wait for the arms (px past them) */
 export const STANDS = { at: 120 };
 export interface HeavyPlay { done: boolean; seconds: number; laughs: number; /** when each room's door is behind him (s) */ at: number[]; hp: number; /** he has the bear */ bear: boolean; log: string[] }
-/** `bear`: he fetches it, or walks by */
-export function playHeavy(setting: 'normal' | 'easy', who: Who, seed: number, bear = false): HeavyPlay {
+/** `bear`: he fetches it, or walks by; `watch`: asked after every step */
+export function playHeavy(setting: 'normal' | 'easy', who: Who, seed: number, bear = false, watch?: (p: { x: number; y: number }) => void): HeavyPlay {
   const sim = chairToy(HEAVY_TOY, (s) => heavyLayout(s), setting), piece = (sim.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'roller') as unknown as RollerPiece;
   const at: number[] = [], log: string[] = [], p = sim.p;
+  if (watch) { const step = sim.frame.bind(sim); sim.frame = (pad) => { step(pad); watch(p); }; }
   // (to the right; a step in his way, he hops up)
   const walk = (x: number) => { for (let end = sim.t + 14, was = p.x, k = 1, hop = 0; sim.t < end && p.x < x; k++) { if (k % 8 === 0) { if (p.x - was < 4 && p.grounded) hop = 10; was = p.x; } sim.frame({ right: true, ...(hop ? { jump: true, press: hop === 10 } : {}) }); hop = Math.max(0, hop - 1); } return p.x >= x; };
   /** behind the slope: back over it to its other side, his last lean, after it down the long way, over the hands, and wait for them */

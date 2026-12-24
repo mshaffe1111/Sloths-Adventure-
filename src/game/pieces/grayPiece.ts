@@ -5,6 +5,9 @@
  */
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import { drawLoosePetal } from '../chairArt.ts'; // (ENG-W6LIGHTS)
+import { drawPlainFind, PLAIN_FINDS } from '../plainFindArt.ts';
+import { drawVine } from '../rollerArt.ts';
+import { drawThornGateArt } from '../stageArt.ts';
 import type { Collectible } from '../types.ts'; // (ENG-W6LIGHTS)
 
 const DAY = { back: '#d9d9de', upright: '#cdcdd3', stone: '#74747c', edge: '#55555c', top: '#8e8e97' };
@@ -12,10 +15,13 @@ const DAY = { back: '#d9d9de', upright: '#cdcdd3', stone: '#74747c', edge: '#555
 const NIGHT: typeof DAY = { back: '#34343c', upright: '#3b3b44', stone: '#5c5c66', edge: '#46464e', top: '#7c7c88' };
 const EVERY = 240;
 
+/** how a gray stage shows a thing to pick up: its own picture where it lies in plain sight, the Thorn Gate as the gate, anything else as five leaves (this backdrop is painted over the engine's own) */
+export const grayLook = (c: Collectible): 'plain' | 'gate' | 'leaves' => (c.type === 'thorn_gate' ? 'gate' : c.type === 'find' && c.plain && PLAIN_FINDS[c.findId ?? ''] ? 'plain' : 'leaves');
+
 class GrayPiece implements StagePiece {
   readonly kind = 'gray';
   readonly layers: readonly PieceLayer[] = ['world'];
-  constructor(private readonly out: { x: number; y: number } | null, private readonly look: typeof DAY, private readonly flags: ReadonlyArray<{ x: number; y: number; reached?: boolean }>, private readonly petals: readonly Collectible[], private readonly finds: ReadonlyArray<{ x: number; y: number; type: string; collected?: boolean }>) {}
+  constructor(private readonly out: { x: number; y: number } | null, private readonly look: typeof DAY, private readonly flags: ReadonlyArray<{ x: number; y: number; reached?: boolean }>, private readonly petals: readonly Collectible[], private readonly finds: readonly Collectible[], private readonly vines: ReadonlyArray<{ x: number; topY: number; bottomY: number }> = []) {}
   step() {}
   draw(ctx: CanvasRenderingContext2D, _layer: PieceLayer, host: PieceHost) {
     const GRAY = this.look, v = host.view, w = v.w / v.zoom + 80, h = v.h / v.zoom + 80, x0 = v.x - 40, y0 = v.y - 40;
@@ -32,6 +38,8 @@ class GrayPiece implements StagePiece {
       ctx.fillStyle = GRAY.edge;
       ctx.fillRect(q.x, q.y + 8, q.width, 3);
     }
+    // (a climb no piece of the stage draws itself)
+    for (const q of this.vines) if (q.x > x0 && q.x < x0 + w) drawVine(ctx, q.x, q.topY, q.bottomY);
     // a flag: a pole and a pennant, whole once he has it
     for (const f of this.flags) {
       if (f.x > x0 + w || f.x < x0) continue;
@@ -52,6 +60,9 @@ class GrayPiece implements StagePiece {
     // (ENG-STEPFOOT) whatever else he picks up: five round leaves and a heart of light, still
     for (const c of this.finds) {
       if (c.collected || c.x > x0 + w || c.x < x0 || c.y > y0 + h) continue;
+      // (one with a picture of its own, as itself: 7-7's bear; and the Thorn Gate)
+      const look = grayLook(c);
+      if (look !== 'leaves') { ctx.save(); ctx.translate(c.x, c.y); if (look === 'plain') drawPlainFind(ctx, c, host.t); else drawThornGateArt(ctx, host.t, false); ctx.restore(); continue; }
       ctx.fillStyle = GRAY.edge;
       ctx.beginPath();
       for (let k = 0; k < 5; k++) { const a = k * Math.PI * 0.4 - Math.PI / 2, x = c.x + Math.cos(a) * 11, y = c.y + Math.sin(a) * 11; ctx.moveTo(x + 8, y); ctx.arc(x, y, 8, 0, Math.PI * 2); }
@@ -72,6 +83,6 @@ class GrayPiece implements StagePiece {
 export const GRAY_PIECE: PieceKind = {
   id: 'gray',
   start(stage) {
-    return stage.gray ? new GrayPiece(stage.endsSelf || stage.golemHalls ? null : { x: stage.exitTotemX, y: stage.exitTotemY }, stage.gray === 'night' ? NIGHT : DAY, stage.checkpoints ?? [], stage.collectibles.filter((q) => q.type === 'flower' && !q.arc), stage.collectibles.filter((q) => q.type !== 'flower' && q.type !== 'exit_totem' && !q.arc && !q.own)) : null;
+    return stage.gray ? new GrayPiece(stage.endsSelf || stage.golemHalls ? null : { x: stage.exitTotemX, y: stage.exitTotemY }, stage.gray === 'night' ? NIGHT : DAY, stage.checkpoints ?? [], stage.collectibles.filter((q) => q.type === 'flower' && !q.arc), stage.collectibles.filter((q) => q.type !== 'flower' && q.type !== 'exit_totem' && !q.arc && !q.own), (stage.vines ?? []).filter((v) => v.vineType === 'tree_climb' && !(stage.rollers ?? []).some((r) => r.edges?.vines?.some((q) => Math.abs(q.x - v.x) < 1)))) : null;
   },
 };
