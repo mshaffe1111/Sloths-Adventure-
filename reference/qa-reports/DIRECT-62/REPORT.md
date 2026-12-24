@@ -1,27 +1,20 @@
 # DIRECT-62: 6-2 "Flat Water", the report
 
-**State (11:38 PM ET, Wed 12-23): STOPPED for the night on Matt's word ("Lets stop at 12"). Everything is pushed and clean.** 6-2 is accepted whole on 882f5717a3b0f21b0e80707795f612c2ddf48ee1. 7-7 counts for the lead (ee205ef6d) and is joined with main (6293210f7);
-since then two cures are in, and three are missing before its one hash.
+**State (12:11 PM ET, Thu 12-24): 7-7's ONE HASH is 338fa02402b07f720bd14cfcff73fa2efca89931** (only papers after it): READ-1's finds 1 to 5 cured (ENG-W6HERD ec6da74d7, find 4 mine), room 4's endless wait too, main's release in it. 6-2 is accepted whole on 882f5717a3b0f21b0e80707795f612c2ddf48ee1.
+**Exact next step:** READ-1 rereads the end. Then, if the lead wants it, the silence below; then paint.
 
-### What is left for 7-7's one hash, in this order
-0. **Finds 1 to 3 (and 5: the curtain draws aside with the hand) are BUILT and already joined with my find 4: take ec6da74d7e4fd73447297a242fad7ef6e09dc862, t-eng-w6herd.** It stands on my acebf0871, so only this report is newer here. By ENG-W6HERD's word: 154 tests around it green; the road by
-   thumb both ways up on e82605757, before the join. NOT run there: draw check, lock, Easy on the page; nobody has heard the sounds. So point 1 is done, and point 2, my round, is next. A test that goes "out by the door" has to set the picture as well (`unseen`, roller.test.ts).
-1. **ENG-W6HERD's finds 1 to 3** of READ-1's cold reading (t-read-1 42753aa4f, `READ-1/heavy-7-7/README.md`), to be built on my c77d1eb54295fde9a5325960e1b1b89e50eed5ea, red tests first; their own time was 45 minutes:
-   - 1, the worst: THE GIANT WITH NOBODY TO HOLD. Left behind in his hollow under the slope, the little one sits up and looks after Pokey; before the giant without him, its open hand points back up the slope and its eyes go that way. No words.
-   - 2: THE HAND takes him from wherever Pokey stands on his own side (today a strip 37 px wide), palm or floor; whoever is in its way is eased off to the left.
-   - 3: A ROOM UNDOES ITSELF only when all of it is off the screen (today 100 px to its left, after 2 s).
-2. **My round on it, about 35 minutes:** merge their hash; the tests; draw check on 7-57; the lock (3,200 builds); `build.py --toy heavy` and `leanplay.mjs --road` both ways up, Normal and Easy; the double-jumper; LOOK at the end with nobody brought along, both ways up; look that
-   the view does not open wide again as Pokey leaves the slope (its frame ends when he is `in`).
-3. **The one hash** to the lead and to REL-52 (their base: 9cded6b270eb4017bec5569b3158c953f7b55156; they still have 6293210f7). READ-1 rereads the end only.
-
-### In since 6293210f7
-| What | Checked |
+| Checked on it | Result |
 |---|---|
-| Room 4: he waited for ever at Pokey's feet, on a ledge over him, between him and the wall (ENG-BOTS2, and my proof). Now a breath, and he hops over (ENG-W6HERD 0b9837640) | the proof green, both settings; the road by thumb on 78bb95a47, one step before the last mend: Normal 272 and 302 s, Easy 292 and 317 |
-| Find 4: the catch on the slope is in the clear part of the screen, and so is he as he rolls by (`slideView`; 7-7/the-catch-in-sight.jpg) | red before, green on five phone sizes, both settings, three ways of playing; looked at with the drawn buttons on |
+| Tests around it; types; generality; art check | 177 green; clean |
+| Draw check 7-57 | PASS both ways up |
+| Lock | 3,200 builds of 100 stages, nothing changed since the join with main |
+| The road by thumb, one wrong push in rooms 1 and 3 | Normal 288 s upright, 316 sideways; Easy 302 and 326; no fault, 5 hearts |
+| Scripted hand; the double-jumper | 24 of 24 (192 to 212 s); over no wall |
+| THE END WITH NOBODY BROUGHT, looked at both ways up (7-7/nobody-brought-*.jpg) | he sits up and looks after Pokey; the giant opens its eyes, points back up the way, looks there and at Pokey. The view does not jump as Pokey leaves the slope |
 
-**On c77d1eb54:** 120 tests around it, types, generality, the scripted hand 12 of 12. **NOT RUN on it:** draw check, lock, the thumb. Never run on t-direct-62: the full suite, clipcheck, a real phone; bots over the live levels with the new landing help (engine.ts).
-**After that:** paint (ground, vines, hollows, the great hand, the arms), petals, the tree with the face, the Thorn Gate, Dot's ledge; two lines in finds.ts that still put the bear behind a fern; READ-1's find 5 (seen from the left, the word lights behind the curtain).
+**One silence left:** whoever comes back from the giant for him stands on his RIGHT, and leaning left on him gets no answer at all (played 5 s). Hop over and lean right, and he goes. No trap, but it is the same kind of nothing as find 1.
+**NOT RUN:** the full suite on t-direct-62, clipcheck, a real phone; nobody has heard the new sounds; bots over the live levels by me (ENG-LANDWALL has a report of theirs).
+**After that:** paint (ground, vines, hollows, the great hand, the arms), petals, the tree with the face, the Thorn Gate, Dot's ledge; two lines in finds.ts that still put the bear behind a fern.
 
 ## The last round: its lines, and the shallows in paint (882f5717a)
 | What | Result |
