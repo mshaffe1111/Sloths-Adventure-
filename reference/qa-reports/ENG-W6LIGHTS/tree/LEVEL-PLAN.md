@@ -74,3 +74,28 @@ Eight hunters in seven beds and one for him. In at any door, the second friend c
 So about 33 s more on Normal, 16 to 20 s on Easy. Every one of these 192 games ended.
 Real touches, whole level: upright 173 and 192 s, sideways 239 and 272 s, upright Easy 139 s; all in bed each time, the yawn seen each time.
 Tests: 41 of 41 (6 new). Three older ones named a hunter by its place in the list; they now name the same hunter in the new list, and check what they checked.
+
+## 12-24, 6:43 PM: after W8-PITCH-1 played it (30cc2809f968d18f4ebee4012400f618c5532e6d)
+
+**Not proved, first**
+- No person has played this build. A real phone, draw cost with caps and nest: not measured.
+- By real touches a late hand needs 157 to 278 s for the whole level, longer than the count says (149 s, thumbs 0.2 s late): the browser's own touch adds about 0.1 s to its 0.2.
+- One kind of wait is still long: a very late hand (0.3 s) that runs after the harpy under the nest, Normal: 4 of 32 games over 20 s, the longest 51 s. In that time she sits tired and the nest swings by itself, so something does change, but nobody goes over.
+- In "The crown" chosen from the menu, sideways, the line of text lies over the nest till the first bump. In the whole level it is long gone by then.
+
+1. **It has an end.** In the last tree he sleeps on; nobody gets up, no thumb wakes him. After 5 s the button, low, no sheet over the picture (end.jpg).
+2. **Only the nest gets its harpy**, tired or not. Before anybody has touched it, it swings once and her head goes with it. Tired she sits, yawns and looks at it, and it swings by itself, longer each time; the third time she is over (nobody touching anything: Normal about 55 s, Easy 34 s). An older test said an ordinary bump has her when she is tired; it now says the opposite, as ordered.
+3. **To and fro.** The hand that looks ahead never showed it. One that runs after her where it SEES her did, on e801bd099: up to 68 s without one over. Now: 5 s after the last one lay there (Easy 4) the one over him gets curious and comes right over him; after 9 s (Easy 6) she who has been up longest yawns and tips over by herself.
+   Longer than 20 s from one tip to the next: 11 of 768 games (both hands, middle tree and crown), 7 of them 20 to 21 s.
+4. **The accident stays.** Untouched.
+5. **freshThumb.ts** (DIRECT-59's ee7fe65a4) is in: he wakes at the next tree with the old thumb still down, and stands till a new one.
+
+**Is sideways slower? No.** Same seed both ways, real touches, thumbs 0.2 s late: sideways 169, 191, 241, 198, 157 s; upright 176, 249, 192, 278, 238 s. The whole tree is in the picture both ways. The 239 and 272 s before were two games' chance.
+
+| whole level, 24 starts each, Normal / Easy | middle | longest |
+|---|---|---|
+| steady | 106 / 94 s | 124 / 119 s |
+| thumbs 0.2 s late | 149 / 132 s | 187 / 159 s |
+| thumbs 0.3 s late (a warning only; 48 starts) | 167 and 172 / 156 and 166 s | 213 / 215 s |
+
+All 192 ended. Tests: 49 of the tree and the nest, 4 others beside them, 0 fail. In three older ones that ask how she walks when nobody plays, the new nodding off is held back; it has its own test.
