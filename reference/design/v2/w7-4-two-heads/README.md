@@ -12,7 +12,7 @@ Picture: `sketch.png`, five moments, upright, roughly to scale. Stands on PLAN-S
 
 Out of 3 comes the joke and the cure at once: **the "wrong" end, where somebody snores, is how you fetch your friend.** So a child gets both down without ever changing heads, until the one place that asks for it.
 
-## The two (ART-W6's idea, 6:52 PM)
+## The two (ART-W6's idea, 6:52 PM; drawn, 7:11 PM, t-art-w6 dd8b40390, reference/art/w7-heads)
 **THE ROUND ONE,** honey-coloured, wide smile. **THE THREE-CORNERED ONE,** like a rice ball, reddish, long nose. The shape tells, not the colour. It is always 128 px high however it lies, so his feet and every number are the same; it only waddles.
 **To the ear:** the round one rolls evenly, rrrrr. The other in threes, dum-da-da. Asleep: a low snore, a high one with a whistle. *(Sounds: from what is there, slower and faster. Nothing new needed to begin.)*
 
@@ -30,7 +30,7 @@ Under the slide's hole one sleeps in the floor, in a round hollow. **Beside it i
 | **13 THE LANDING** | Both ends shut, the two beds at the two ends. The two bump in the middle, and because no end is open both fall asleep again, side by side. **So he has to get on each of them once and lean it to its bed.** In the wrong bed it doesn't fit, looks sorry and rolls over to the right one. Both in: the floor opens. FLAG. **No clock.** It is floor 18 without the hurry | hop over to the other | 8 |
 | **14 to 17** | 190 px/s, bars, both on the move. On 15 a wall for the front one just where the bar hangs for him | all of it | 11 |
 | **18 THE HARD PLACE** | below. FLAG on 17 | both words at once | 10 |
-| **The bottom** | the bodies, the four hands, the sky | | 20 |
+| **The bottom** | the bodies, two palms, the root, the sky | | 20 |
 
 **With the slide about 3:35 for a quick one (SUM: hall 6, slide 113, this 91, a look here and there);** 3:30 if floor 10 goes.
 
@@ -55,10 +55,15 @@ Both ends shut. A bed at each end. Between them, big, **a face in the wall with 
 - **SUM** (`hard.py`, made-up hands): lost here sure 0.2, **ordinary 1.0, child 2.5**; Easy ordinary 0.7, child 1.1. With one forgotten head on the way an ordinary hand comes to about 1.5 a run. The one screw to turn is the 1.4 s.
 - What costs a heart in the ride: only falling between two moving heads on 14 to 17, on Normal, and he lands on the floor below. Bars push him off, no heart.
 
-## The way up: two friends, four hands
+## The way up: two friends
 Both bodies sit, hands on their knees, 300 px apart, both in the upright picture. Each head rolls up its own arm. The round one: click, a sigh. The three-cornered one doesn't fit, turns once more, again, click. A breath. They stand up and look at each other.
-**Then four palms, flat, between them: left friend, right friend, left, right,** each 90 px higher than where the last one stops. He treads on one, a breath later it goes up 175 px, he hops on to the other's. A petal over each, for the breath. *The same rule as all the way down, now it carries him up.* Not one of them lifts him (list C): the bird flies him, 7-6's hand rises once, **here he climbs between two.** The last bit is his own: broken edge, two hops, the root, the sky. THE.
-**ENG-STEPFOOT's numbers, 7 PM, these count (reckoned, flown tonight):** necks 340 apart (so the view draws back to about 500 there); palms in two columns, 58 left and right of the middle, low and up 16 to 176, 266 to 426, 516 to 676, 766 to 926 over the floor they sit on; a palm stays while he stands on it and a breath longer, then comes down. The broken edge 1010 to 1070 up, nothing else of the level's within 420 px. If only one head is home, it pats the empty shoulders beside it.
+**CHANGED 7:14 PM: two palms and a root, not four palms.** ART-W6's two friends (dd8b40390) reach about 535 px over the floor, standing and stretched; my palms 3 and 4 would have hung in the air.
+1. **The round one's palm,** while it still sits: he treads on it, a breath later it goes up, 16 to 176.
+2. **The three-cornered one's palm,** it stands by now: he hops over, a breath, 266 to 426. A petal over each.
+3. **The root.** A dead root hangs from the broken edge, its end at 680, too high for everybody. As the second palm goes up, BOTH stretch their free arms and draw it down between them, 0.8 s, till its end is at 500. They hold it and look up.
+4. **He climbs it himself,** 510 px, to the broken edge (1010 to 1070), the sky. THE.
+*The rule of the way down now carries him up, all four hands have something to do, and one friend alone couldn't.* Nobody lifts him (list C): the bird flies him, 7-6's hand rises once, here two hold a root. If he falls, no heart; a breath after he is off, they let go, and it begins again.
+**ENG-STEPFOOT's numbers count:** necks 340 apart (so the view draws back to about 500 there); palms 58 px left and right of the middle; a palm stays while he stands on it and a breath longer; nothing else of the level's within 420 px up to the edge. If only one head is home, it pats the empty shoulders beside it.
 He looks back down: they sit side by side, heads leaning together, asleep. (Ruled: no goodbye here, 7-5's three are the first.)
 
 ## Words (ACCEPTED, 6:58 PM). 7-4 is the wordiest level, so three new and three out
@@ -75,7 +80,7 @@ Out: "Sorry. I didn't see you there." (the empty bed must be silent), and whatev
 ## What is new for each of you
 - **ENG-W6BASKET:** a head without a rider keeps its direction until a wall, sleeps, snores; the bump; changing heads by a hop (210 px); a sleeper takes the lean for this floor; beds that hold only their own; a floor that opens with both; the face with two eyes and its time; the window at the edge; Easy's waiting. **First to be flown: floors 6 to 10, and 18 alone.**
 - **DIRECT-56:** the 18 floors, lamps, bars, vines under every opening, the two flags. A test player that forgets one, and one that never changes heads: both must get to 18.
-- **ENG-STEPFOOT:** two bodies, sitting, standing; heads that roll up the arm; four palms, a breath late, 175 px.
+- **ENG-STEPFOOT:** two bodies, sitting, standing; heads that roll up the arm; two palms, a breath late; the root they draw down.
 - **ART-W6:** drawing as you wrote it; poses are in my message of 6:54.
 
 ## Where it may be wrong, worst first
