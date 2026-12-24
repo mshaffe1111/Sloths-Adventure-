@@ -1,5 +1,7 @@
 # 7-8, the first storey, in gray (DIRECT-56)
 
+**TAKE COMMITS, NEVER THIS BRANCH'S HEAD.** `t-direct-56` keeps my work; its newest tree is World 7's base with my reports, and that base does not hold 6-7's last cures yet. Merging the head would take them out again. The storey is commit `a2c70e6424b7c94f846e144292ef0eb3b776d2fc`, alone on `bdce6ceed`.
+
 `src/game/direct/level78.ts`, on `bdce6ceed`. Not in the registry: 7-8 in the game is still the old one. Stills: `storey-1-upright.jpg`, `storey-1-sideways.jpg` (played in the toy's slot, 7-96, in a scratch tree). The hands: `hand78.mts`.
 
 **The storey, 400 high.** The knocking place at h 0 by the wall; plain ledges at 80 (far side) and 150 (half-way back); his friend's stone at 275; the floor with the face at 400. His friend stands at h 150, half a storey over the knock, so the stone comes out at the height of his own arms.
