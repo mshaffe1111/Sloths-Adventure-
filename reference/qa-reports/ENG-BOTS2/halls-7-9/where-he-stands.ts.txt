@@ -1,0 +1,9 @@
+// he walks in, stops at x on the first piece he can stand on, thumb off: how long till it goes? _hx.ts <hall> [setting]
+import '../../src/game/headlessDom.ts'; import { chairToy } from '../../src/game/direct/chairsToy.ts'; import * as H from '../../src/game/direct/hallHarness.ts'; import { colAt, left } from '../../src/game/hall.ts';
+const T: Record<string, [string, any, any]> = { 3: [H.HALL3_TOY, H.hall3ToyLayout, H.HALL3], 6: [H.HALL6_TOY, H.hall6ToyLayout, H.HALL6], 7: [H.HALL7_TOY, H.hall7ToyLayout, H.HALL7], 8: [H.HALL8_TOY, H.hall8ToyLayout, H.HALL8], 4: [H.HALL4_TOY, H.hall4ToyLayout, H.HALL4] };
+const [k, set = 'normal'] = process.argv.slice(2), [id, lay, row] = T[k], d = -row.in[0] as 1 | -1; const out: string[] = [], slow: string[] = [];
+const first = row.cols.map((a: number[], c: number) => [c, a] as const).filter(([, a]: any) => a.includes(row.in[1])).map(([c]: any) => c).sort((a: number, b: number) => (a - b) * d)[0];
+for (let o = 0; o <= 190; o += 3) { const sim = chairToy(id, lay, set as 'normal') as any, h = sim.e.pieces.find((z: any) => z.kind === 'hall'), S = () => h.runs[h.now], X = () => sim.p.x - h.rows[h.now].x; sim.useRealInput(); const to = left(first) + (d > 0 ? o : 190 - o); let t = 0;
+  while (t < 20 && (to - X()) * d > 6) { sim.frame(d > 0 ? { right: true } : { left: true }); t += 1 / 30; } let w = 0; while (w < 14 && !S().ride) { sim.frame({}); w += 1 / 30; }
+  const at = Math.round(d > 0 ? X() - left(first) : left(first) + 190 - X()); if (w >= 4) slow.push(`${at} px in: ${w >= 14 ? 'never (14 s)' : w.toFixed(1) + ' s'}, the three at ${S().three.map((z: any) => Math.round(z.x)).join(' ')} (piece ${left(first)} to ${left(first) + 190}, he ${Math.round(X())})`); else out.push(`${at}:${w.toFixed(1)}`); }
+console.log(`hall ${k} ${set}, first piece col ${first}; px in from the door's side : seconds till it goes\n ${out.join(' ')}\n 4 s OR MORE: ${slow.length ? '\n   ' + slow.join('\n   ') : 'nowhere'}`);

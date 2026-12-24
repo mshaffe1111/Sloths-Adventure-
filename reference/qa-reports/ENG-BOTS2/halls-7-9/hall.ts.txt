@@ -1,0 +1,65 @@
+/**
+ * THE THREE HANDS IN A HALL (7-9; ENG-BOTS2, a CANDIDATE, rough): _hall.ts <3|6> <knows|new> <n> [setting]. The real engine, the game's own touch.
+ * EVERY HAND: he sees that he may go HANDS' way (0.2 s and 0 to his lateness more), walks to a place on the piece, lifts his thumb 0 to half his lateness late; one time in HANDS.early he dreams
+ * on for 0.4 s more. Off the place he meant and off the piece, he walks back. He waits; nothing goes for 5 s and he hops where he stands ("again!").
+ * KNOWS: the piece the hall itself says is next (wayOut), its middle. NEW: he does not know. A way to the door open, he takes it; a finger that stirs he follows as often as SEES says; else any piece he
+ * can walk to, anywhere on it, and not one that he remembers as having taken him nowhere from this very place (KEEPS). SEES and KEEPS are GUESSES.
+ */
+import '../../src/game/headlessDom.ts'; import { chairToy } from '../../src/game/direct/chairsToy.ts';
+import * as H from '../../src/game/direct/hallHarness.ts'; import { shaft } from '../../src/game/hallPalm.ts'; import { colAt, wayAt, hisPiece, left, placeKey, walkRun, wayOut, type HallRow, type HallRun } from '../../src/game/hall.ts';
+import type { RealPlay } from '../../src/game/realPlay.ts';
+const HANDS = { sure: { late: 0.15, early: 40 }, ordinary: { late: 0.35, early: 20 }, child: { late: 0.6, early: 12 } } as const, SEES = { sure: 0.95, ordinary: 0.75, child: 0.5 }, KEEPS = { sure: 1, ordinary: 0.8, child: 0.5 };
+const [hall, how, N, set = 'normal'] = process.argv.slice(2), n = +N, T: Record<string, [string, any, HallRow]> = { 3: [H.HALL3_TOY, H.hall3ToyLayout, H.HALL3], 6: [H.HALL6_TOY, H.hall6ToyLayout, H.HALL6], 7: [H.HALL7_TOY, H.hall7ToyLayout, H.HALL7], 8: [H.HALL8_TOY, H.hall8ToyLayout, H.HALL8] };
+const q = (a: number[], p: number) => [...a].sort((x, y) => x - y)[Math.min(a.length - 1, Math.floor(p * a.length))] ?? 0;
+for (const who of ['sure', 'ordinary', 'child'] as const) {
+  const D = HANDS[who], L = { rides: [] as number[], wrong: [] as number[], back: 0, fell: [] as number[], secs: [] as number[], idle: [] as number[], stuck: 0, notout: 0, hearts: 0, unmeant: 0, best: 0, hops: 0 };
+  for (let g = 0; g < n; g++) {
+    let s = (g * 7919 + 58) >>> 0; const rnd = () => (s = (Math.imul(s, 1664525) + 1013904223) >>> 0) / 4294967296;
+    const [id, lay, row] = T[hall], sim = chairToy(id, lay, set as 'normal') as RealPlay, h = (sim.e as any).pieces.find((z: any) => z.kind === 'hall'), run = (): HallRun => h.runs[h.now], R = () => h.rows[h.now], X = () => sim.p.x - R().x; sim.useRealInput();
+    const hp = sim.p.hp, out = () => !!(sim.e as any).exitTotemReached, nowhere = new Map<string, Set<number>>();
+    L.best = wayOut(row, run().pieces, run().g, 0)?.rides ?? 0;
+    let target: number | null = null, col = -1, walk = 0, seen = 0, wait = 0.2 + rnd() * D.late, off = -1, idle = 0, longest = 0, rides = 0, unmeant = 0, wasRide = false, from = '', missed = 0, hopped = 0, dir = 0, was = false, was2 = false, look = 0, blocked = 0, lastX = 1e9;
+    const plan = () => {
+      { const S0 = run(), th = S0.three[0].x, A = walkRun(R(), S0.pieces, S0.g, X()), B = walkRun(R(), S0.pieces, S0.g, th); if (how === 'knows' && (A[0] !== B[0] || A[1] !== B[1])) { col = -1; target = th; return; } }
+      const S = run(), r = R(), x = X(), w = wayOut(r, S.pieces, S.g, x), [a, b] = walkRun(r, S.pieces, S.g, x), key = placeKey(S.pieces, S.g);
+      if (w && w.next === null) { col = -2; target = r.out[0] < 0 ? -9999 : 9999; return; }
+      const can = S.pieces.filter((z) => z.g === S.g && z.c >= a && z.c < b).map((z) => z.c); let c: number;
+      if (how === 'knows') { if (!w || w.next === null) { col = -1; target = (left(can[0] ?? 0) + 95); return; } c = w.next; target = left(c) + 95; }
+      else { const not = nowhere.get(key), left_ = can.filter((z) => !not?.has(z) || rnd() > KEEPS[who]); const st = S.stirs; if (st !== null && can.includes(st) && rnd() < SEES[who]) c = st; else { const L_ = left_.length ? left_ : can; c = L_[Math.floor(rnd() * L_.length)]; } if (c === undefined) { target = x + (rnd() < 0.5 ? -150 : 150); col = -1; return; } target = left(c) + 25 + rnd() * 140; }
+      col = c;
+    };
+    let t = 0;
+    while (t < 150 && !out() && sim.p.hp === hp) {
+      const S = run(), ride = !!S.ride;
+      if (ride && !wasRide) { rides++; from = placeKey(S.pieces, S.g); if (S.ride!.q.c !== col) unmeant++; L.back += S.ride!.kind === 'back' ? 1 : 0; const m = nowhere.get(from) ?? new Set(); m.add(S.ride!.q.c); nowhere.set(from, m); idle = 0; }
+      if (!ride && wasRide) { wait = t + 0.2 + rnd() * D.late; target = null; dir = 0; hopped = 0; }
+      wasRide = ride;
+      const p = sim.p; let pad: any = {};
+      if (h.palms?.lifts) { sim.frame({}); t += 1 / 30; target = null; dir = 0; wait = t + 0.2 + rnd() * D.late; was = true; continue; }
+      if (h.palms?.alone(S)) {
+        // (down there by himself: he sees the open hand under the hole after a look, goes and stands on it)
+        if (!was2) { L.fell[g] = (L.fell[g] ?? 0) + 1; was2 = true; look = t + 0.2 + rnd() * D.late + (how === 'new' ? 0.5 + rnd() * 1.5 : 0); if (process.env.TR) console.log(t.toFixed(1), who, g, 'falls at', X().toFixed(0), 'floor', S.g, placeKey(S.pieces, S.g), 'to', col, target?.toFixed(0)); }
+        const o = h.palms.list.find((z: any) => z.ph === 'lies' && z.from === h.palms.f); let q2: any = {};
+        if (o && t > look) { const [a, b] = shaft(R(), o.c), to = (a + b) / 2, d = Math.sign(to - X()); if (Math.abs(to - X()) >= 12) q2 = { right: d > 0, left: d < 0, ...(colAt(R(), X() + d * 26) !== o.c && wayAt(R(), { ...S, g: h.palms.f }, X() + d * 26) === null ? { press: true, jump: true } : {}) }; }
+        sim.frame(sim.p.grounded ? q2 : { jump: true }); t += 1 / 30; target = null; dir = 0; wait = t + 0.2 + rnd() * D.late; continue;
+      }
+      was2 = false;
+      if (!ride && p.grounded) {
+        if (target === null) { if (t >= wait) { plan(); off = -1; dir = Math.sign(target! - X()); } }
+        else if (dir) { const there = (target - X()) * dir <= 0; if (there && off < 0) off = t + rnd() * D.late * 0.5 + (rnd() < 1 / D.early ? 0.4 : 0); if (off >= 0 && t >= off) { dir = 0; seen = t; } }
+        else if (t - seen > 0.2 + D.late && col >= 0) { const on = hisPiece(R(), S, X()); if (on?.c !== col) { dir = Math.sign(target - X()); off = -1; } else if (t - seen > 5) { pad = { press: true, jump: true }; hopped++; L.hops++; seen = t; { const S0 = run(), th = S0.three[0].x, A = walkRun(R(), S0.pieces, S0.g, X()), B = walkRun(R(), S0.pieces, S0.g, th); if (A[0] !== B[0] || A[1] !== B[1]) { target = th; col = -1; dir = Math.sign(th - X()); off = -1; hopped = 0; } } if (hopped > 1) { target = null; hopped = 0; wait = t + 1; } } }
+        else if (col === -1 && t - seen > 0.8) target = null;
+        if (Math.abs(p.vx) < 5 && !dir) { idle += 1 / 30; longest = Math.max(longest, idle); } else idle = 0;
+      } else if (!p.grounded && !ride) { if (dir && off >= 0 && t >= off) dir = 0; }
+      if (process.env.ST && idle > 4.99 && idle < 5.03) console.log('stands 5 s', who, g, t.toFixed(1), 'x', X().toFixed(0), 'col', colAt(R(), X()), 'in the piece', (X() - left(Math.max(0, colAt(R(), X())))).toFixed(0), 'wants', col, target?.toFixed(0), 'floor', S.g, placeKey(S.pieces, S.g), 'three', S.three.map((z) => `${z.x.toFixed(0)}${z.goes ? '>' : ''}${z.round ? 'r' : ''}`).join(' '), 'first', S.first, 'armed', S.pieces.map((z) => `${z.c}${z.g}:${z.n}${z.armed ? 'a' : ''}`).join(' '));
+      // (up against a wall for a second: he sees it, and thinks again)
+      if (!dir || !p.grounded || Math.abs(p.x - lastX) > 5) { lastX = p.x; blocked = 0; } else if ((blocked += 1 / 30) > 1) { target = null; dir = 0; blocked = 0; wait = t + 0.2 + rnd() * D.late; }
+      if (dir > 0) pad.right = true; if (dir < 0) pad.left = true;
+      sim.frame(pad); t += 1 / 30;
+    }
+    if (process.env.ST && !out()) console.log('NOT OUT', who, g, 'x', X().toFixed(0), 'y', (sim.p.y - R().y).toFixed(0), 'grounded', sim.p.grounded, 'floor', run().g, placeKey(run().pieces, run().g), 'three', run().three.map((z) => z.x.toFixed(0)).join(' '), 'rides', rides, 'alone', h.palms?.alone(run()), 'f', h.palms?.f, 'palms', JSON.stringify(h.palms?.list), 'target', target, 'col', col, 'dir', dir);
+    if (sim.p.hp !== hp) L.hearts++; if (!out()) L.notout++; L.rides.push(rides); L.secs.push(t); L.idle.push(longest); L.unmeant += unmeant; L.fell[g] ??= 0;
+  }
+  const m = (a: number[]) => a.reduce((x, y) => x + y, 0) / a.length;
+  console.log(`hall ${hall} ${set} ${how.padEnd(5)} ${who.padEnd(8)} rides ${m(L.rides).toFixed(1)} (needs ${L.best}; worst in 20 ${q(L.rides, 0.95)}), rides on a piece he did not mean ${(L.unmeant / n).toFixed(2)}, closed on air ${(L.back / n).toFixed(2)}, through a hole ${m(L.fell).toFixed(2)}, hops ${(L.hops / n).toFixed(2)}; out in ${q(L.secs, 0.5).toFixed(0)} s (worst in 20: ${q(L.secs, 0.95).toFixed(0)}), longest stand ${q(L.idle, 0.5).toFixed(1)} s (worst in 20: ${q(L.idle, 0.95).toFixed(1)}); not out in 150 s ${L.notout} of ${n}, hearts ${L.hearts}`);
+}
