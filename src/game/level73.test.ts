@@ -42,9 +42,9 @@ test('the first chair that leaves him, the toucan\'s, stands over a dry dip, and
 });
 
 test('three flags: before each carving, and where the ground ends; a put-back never costs him a carving or the channel again', () => {
-  for (const s of SETTINGS) { const M = MARKS_73[s]; assert.deepEqual(all(s, 'flags').map((f) => f.x), [700, M.edge - 110, M.bank + 21]); assert.ok(M.bank + 21 < M.second - 134, 'he is put back out of the carving\'s reach');
-    // (the third in the middle of the gate's arch, 12-23: seen through it)
-    const g = all(s, 'floors').find((q) => q.stone === 'gate')!; assert.ok(M.bank + 21 > g.x0 + 24 && M.bank + 21 + 46 < g.x1 - 22, 'pole and cloth between its piers'); }
+  for (const s of SETTINGS) { const M = MARKS_73[s]; assert.deepEqual(all(s, 'flags').map((f) => f.x), [700, M.edge - 110, M.bank + 106]); assert.ok(M.bank + 106 < M.second - 134, 'he is put back out of the carving\'s reach');
+    // (the third clear between the gate and the carving's picture: the painted flag is about 60 wide)
+    const g = all(s, 'floors').find((q) => q.stone === 'gate')!; assert.ok(M.bank + 106 > g.x1 + 10 && M.bank + 106 + 60 < M.second - 108, 'pole and cloth stand free'); }
 });
 
 test('the snail: one find, on the sill between the two fives, off the way up, under nothing that moves, far from flag, door and carving; the hint is the lead\'s', () => {
@@ -74,6 +74,16 @@ test('a thumb that never looks, holding right and jumping from the flag, ends in
       n++; if (back) { wet++; assert.ok(Math.abs(r.p.x - (M.edge - 110)) < 40, `back at ${r.p.x}`); assert.equal(hp - r.p.hp!, s === 'easy' ? 0 : 1, `${s}: ${hp} to ${r.p.hp}`); }
     }
     assert.ok(wet >= n * 0.9, `${s}: ${wet} of ${n} in the water`);
+  }
+});
+
+// (12-24: carved in stone, the terrace's end was no ground any more to be set back on, and whoever missed came back before the dip. A test that begins on it never saw that: he comes the way he comes)
+test('a miss in the channel costs the way back to the terrace\'s end and no further, though he has stood on the terrace before the dip', () => {
+  for (const s of SETTINGS) {
+    const M = MARKS_73[s], r = sim(s, FIVE[0]); r.safe = false;
+    for (const x of [M.dip[0] - 100, M.edge - 60]) { r.stand(x, M.terrace); for (let i = 0; i < 12; i++) r.frame({}); }
+    r.stand(M.frog.x, M.frog.y); let low = 0; for (let i = 0; i < 260 && !(low > M.court && r.p.grounded); i++) { r.frame({}); low = Math.max(low, r.p.y); }
+    assert.ok(low > M.court, 'he has been in the water'); assert.ok(r.p.x > M.dip[1] && r.p.y === M.terrace, `${s}: back at ${r.p.x}, ${r.p.y}`);
   }
 });
 

@@ -56,6 +56,8 @@ export interface ChairWallRow {
   way?: 'up' | 'down';
   /** the first time, their eyes open one by one in his order, and a petal shakes loose under each and falls: for the wall beside its carving */
   shows?: true;
+  /** with `shows`: only this many shake one loose, and they lie evenly along the wall's foot, whatever his order (six side by side glowed into one bar, brighter than his first chair: 7-3 painted, the lead 12-24). Unset: every one, under its own chair */
+  shakes?: number;
   /** a petal hangs over every chair from the moment his order is known: they call him from one to the next (a way down past which he could just fall) */
   petals?: true;
   /** what he hops on to from the last chair, in place of a ledge over it: a chair alone, its middle and its seat's top */
