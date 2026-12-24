@@ -6,6 +6,7 @@ import { sound } from '../audio.ts';
 import { breathNow } from '../faceStone.ts';
 import { headLook, Pair, TWO, vineEnd, type PairEvent, type TwoBodiesLaid } from '../twoBodies.ts';
 import { drawTwo } from '../twoBodiesArt.ts';
+import { drawPlug, drawPlugStone, loadHeadRound } from '../headRoundArt.ts';
 import { loadTwoHeads } from '../twoHeadsArt.ts';
 
 export class TwoBodiesPiece implements StagePiece {
@@ -20,7 +21,9 @@ export class TwoBodiesPiece implements StagePiece {
   private snored: [number, number] = [0, 0];
   private readonly eyes = [{ x: 0, y: 0 }, { x: 0, y: 0 }];
   /** `door`: how far from their middle the stage's door stands on their edge (px), or null: it is not on it */
-  constructor(readonly row: TwoBodiesLaid, readonly vine: Vine, easy: boolean, private readonly door: number | null = null) { this.pair = new Pair(breathNow(easy)); loadTwoHeads(); }
+  constructor(readonly row: TwoBodiesLaid, readonly vine: Vine, easy: boolean, private readonly door: number | null = null) { this.pair = new Pair(breathNow(easy)); loadTwoHeads(); if (row.stones !== undefined) loadHeadRound(); }
+  /** he has been down there with them; seconds since the loose stones gave way (NaN: they stand) */
+  private down = false; private fell = NaN;
   private at(host: PieceHost, id: number): Platform | undefined { return host.platforms.find((q) => q.id === id); }
 
   step(dt: number, host: PieceHost) {
@@ -44,10 +47,15 @@ export class TwoBodiesPiece implements StagePiece {
       else if (e.what === 'draws') sound.playWhoosh();
       else if (e.what === 'drawn') sound.playVineGrab();
     }
+    // THE LOOSE STONES on the edge: they give way as the big one gets up, and never before he is down there with them
+    this.down ||= p.y > r.sky + 200;
+    if (!Number.isNaN(this.fell)) this.fell += dt;
+    else if (r.stones !== undefined && this.down && pair.phase !== 'waits' && pair.phase !== 'looks') { this.fell = 0; const q = this.at(host, r.stones); if (q) q.broken = true; sound.playCrumble(); host.shake(0.2); }
     // (their knees while both sit there whole, never while a head may still roll past; a palm is a step while it is held out; the vine's end where they have it)
     const sit = (pair.phase === 'waits' && pair.home(0) && pair.home(1)) || pair.phase === 'looks' || pair.phase === 'sleeps', neck = TWO.neck + (TWO.close - TWO.neck) * pair.close;
     r.laps.forEach((id, k) => { const q = this.at(host, id); if (q) { q.broken = !sit; q.x = r.x + (k ? 1 : -1) * neck - TWO.lapHalf; } });
-    this.vine.bottomY = r.floor - vineEnd(pair);
+    // (curled up it is nobody's: who fell in from above with his thumb up had it, and was out past them)
+    this.vine.bottomY = pair.vine > 0 || r.stones === undefined ? r.floor - vineEnd(pair) : r.sky + 1;
     r.palms.forEach((id, k) => { const q = this.at(host, id); if (q) q.broken = !pair.held(k as 0 | 1); });
     // (from the edge he hears them, two snores from below, and all the way to the door)
     if (pair.phase !== 'sleeps') this.snored = [0, 0];
@@ -84,10 +92,24 @@ export class TwoBodiesPiece implements StagePiece {
   /** their heads are home for good: nothing goes back */
   respawn() {}
 
+  /** the stones as they stand; giving way they go one after the other, the lowest first, tumble on to the edge and are dust */
+  private drawStones(ctx: CanvasRenderingContext2D, host: PieceHost) {
+    const r = this.row, d = r.lip, n = Math.floor((r.sky - r.shut!) / TWO.stone), x = r.x + TWO.vine + d * (this.edge(host) + TWO.stones / 2);
+    if (Number.isNaN(this.fell)) { drawPlug(ctx, x - TWO.stones / 2, r.sky - n * TWO.stone, TWO.stones, n * TWO.stone); return; }
+    for (let k = 0; k < n; k++) {
+      const t = this.fell - k * TWO.next, y0 = r.sky - (k + 0.5) * TWO.stone, u = Math.max(0, t), y = Math.min(r.sky - 22, y0 + 900 * u * u), lands = Math.sqrt((r.sky - 22 - y0) / 900), after = u - lands, gone = Math.max(0, after / TWO.dust);
+      if (gone >= 1) continue;
+      ctx.save(); ctx.globalAlpha *= 1 - gone; ctx.translate(x + d * (16 + 23 * (k % 3)) * Math.min(1, u * 2.2), y); ctx.rotate(d * (0.5 + 0.35 * (k % 3)) * Math.min(1, u * 2)); ctx.scale(1 - 0.5 * gone, 1 - 0.5 * gone); drawPlugStone(ctx, k); ctx.restore();
+    }
+  }
+  /** how far from the vine the edge begins (px) */
+  private edge(host: PieceHost): number { const q = this.at(host, this.row.stones!); if (q) this.gap = this.row.lip > 0 ? q.x - this.vine.x : this.vine.x - q.x - q.width; return this.gap; }
+  private gap = 34;
   draw(ctx: CanvasRenderingContext2D, _layer: PieceLayer, host: PieceHost) {
     loadTwoHeads(); // (it asks once, and again if it was let go)
     const r = this.row, v = host.view;
     if (r.x + TWO.home + 120 < v.x || r.x - TWO.home - 120 > v.x + v.w || r.sky - 60 > v.y + v.h || r.floor + 60 < v.y) return;
+    if (r.stones !== undefined && !(this.fell > 3)) this.drawStones(ctx, host);
     drawTwo(ctx, r, this.pair, this.came, this.eyes, host.t, v.zoom < 0.4);
   }
 }
