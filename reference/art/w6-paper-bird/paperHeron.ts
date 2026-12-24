@@ -28,7 +28,7 @@ const put = (g: G, n: string, x: number, y: number, a = 0, kx = 1, ky = 1) => {
   g.save(); g.translate(x, y); if (a) g.rotate(a); g.scale(kx, ky); g.drawImage(c, p[4], p[5], p[6], p[7]); g.restore();
 };
 const NECK = 34, LEG = 35;
-/** the stroke of ink it stands on: it stays when the bird is gone */
+/** the stroke of ink it stands on (it dries away as the bird goes: strokeBirds.ts) */
 export function paperStroke(g: G): boolean { if (!loadPaperBird()) return false; put(g, 'stroke', 4, 93); return true; }
 /** `settle`, `head`: 0..1; `turn`: how far its wings are up (radians, 0 shut); `air`: it flies; `back`: it looks back at him (-1) */
 export function paperHeron(g: G, settle: number, head: number, turn: number, air: boolean, back: 1 | -1): boolean {
