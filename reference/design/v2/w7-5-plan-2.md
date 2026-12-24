@@ -5,7 +5,7 @@ Stands on `w7-5-shared.md` (SCOUT-W7, accepted) and `w7-words.md`. It takes the 
 **A child says:** "No dust on his feet. THIS one's awake!"
 **The goal line** (ruled): Find out who is awake.
 
-## Where it stands (Thu 12-24, 4:10 PM ET)
+## Where it stands (Thu 12-24, 5:33 PM ET)
 **Painted, and GO** by its builder on `ef60c93915ed4a848073e39802a50ab76a91089a` (ENG-W6BASKET's, on World 7's one tree t-eng-w6a, with SCOUT-W6's paint); the lead took the go and plays it whole. The layout is `src/game/direct/hall75Harness.ts`.
 **Changed since the numbers below were taken (they are the gray level's of 12-23):**
 - The first dark hole is 40 px shorter (Easy 34): one early flick now works there for 0.35 s, not 0.21. Everything after it stands that much further left.
