@@ -25,6 +25,25 @@ export function runOn(g: G, n: 'earth' | 'back', x: number, y: number, w: number
     if (c > a && d > b) g.drawImage(p.c, (a - X) * kx, (b - Y) * ky, (c - a) * kx, (d - b) * ky, a, b, c - a, d - b);
   }
 }
+/** the ground beside the hall ends in a ragged edge, as at a cliff: the hall's earth goes on over it and fades into it, so wide (px) */
+export const JOIN = { wide: 96, whole: 0.42, under: 14 } as const;
+const strips: Record<'l' | 'r', { c: HTMLCanvasElement; at: string } | null> = { l: null, r: null };
+/** ... from x (the hall's own edge) outward, y to y + h; laid once for each side, and anew with the earth */
+export function joinOn(g: G, side: 'l' | 'r', x: number, y: number, h: number, ox: number, oy: number, v: Box) {
+  const p = HALL.part('earth'); if (!p || typeof document === 'undefined') return;
+  const [W, H] = RUNS.earth, kx = p.c.width / W, ky = p.c.height / H, w = JOIN.wide, left = side === 'r' ? x : x - w; if (left > v.x1 || left + w < v.x0) return;
+  const at = `${HALL.epoch} ${HALL.dyed}`; let q = strips[side];
+  if (!q || q.at !== at) {
+    const c = q?.c ?? document.createElement('canvas'), s = c.getContext('2d'); if (!s) return; c.width = Math.round(w * kx); c.height = p.c.height;
+    const from = ((((left - ox) % W) + W) % W) * kx, first = Math.min(c.width, p.c.width - from);
+    s.drawImage(p.c, from, 0, first, c.height, 0, 0, first, c.height); if (first < c.width) s.drawImage(p.c, 0, 0, c.width - first, c.height, first, 0, c.width - first, c.height);
+    const f = s.createLinearGradient(side === 'r' ? 0 : c.width, 0, side === 'r' ? c.width : 0, 0); f.addColorStop(0, '#000'); f.addColorStop(JOIN.whole, '#000'); f.addColorStop(1, 'rgba(0, 0, 0, 0)');
+    s.globalCompositeOperation = 'destination-in'; s.fillStyle = f; s.fillRect(0, 0, c.width, c.height); s.globalCompositeOperation = 'source-over';
+    strips[side] = q = { c, at };
+  }
+  const y0 = Math.max(y, v.y0), y1 = Math.min(y + h, v.y1);
+  for (let Y = oy + Math.floor((y0 - oy) / H) * H; Y < y1; Y += H) { const a = Math.max(y0, Y), b = Math.min(y1, Y + H); if (b > a) g.drawImage(q.c, 0, (a - Y) * ky, q.c.width, (b - a) * ky, left, a, w, b - a); }
+}
 /** a part laid over a box of any size (light, a falling square's rim) */
 export function over(g: G, n: HallPart, x: number, y: number, w: number, h: number, a = 1) {
   const p = HALL.part(n); if (!p || w <= 0 || h <= 0) return;

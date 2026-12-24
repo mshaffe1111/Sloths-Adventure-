@@ -345,6 +345,9 @@ export class DugHallPiece implements StagePiece {
     if (layer === 'back' && paint) {
       // [ENG-W6MUD] the old hall's wall behind what he dug, darker going down; the hall's light down his shafts, lying where he would land
       const L = Math.max(h.x0, x0), R = Math.min(right, x1);
+      // (the ground beside the hall ends in a ragged edge, as at a cliff: earth behind it, or a strip of sky lay between the two)
+      if (!this.joins) { this.joins = []; for (const q of this.stage.platforms) if (q.type === 'solid' && q.style && q.width > 90) { const side = Math.abs(q.x - right) < 3 ? 'r' : Math.abs(q.x + q.width - h.x0) < 3 ? 'l' : null; if (side) this.joins.push({ side, y: q.y + P.JOIN.under, h: q.height - 2 * P.JOIN.under }); } }
+      for (const q of this.joins) P.joinOn(ctx, q.side, q.side === 'r' ? right - 1 : h.x0 + 1, q.y, q.h, h.x0, h.y, box);
       for (let r = 1; r < h.rows.length; r++) for (let c = 0; c < n; c++) if (!rockAt(h, c, r)) { const X = leftOf(h, c), y = topOf(h, r); if (X < R && X + BAY.w > L && y < y1 && y + BAY.h > y0) { P.runOn(ctx, 'back', X, y, BAY.w, BAY.h + 1, h.x0, h.y, box); ctx.fillStyle = `rgba(6, 7, 9, ${Math.min(0.5, 0.06 * r)})`; ctx.fillRect(X, y, BAY.w, BAY.h + 1); } }
       const lit = (c: number) => c >= 0 && c < n && !rockAt(h, c, 1) && !this.drops.some((d) => d.c === c && d.at > this.now);
       for (let c = 0; c < n; c++) { if (leftOf(h, c) > x1 || leftOf(h, c + 1) < x0 || !lit(c)) continue; let k = 1; while (!rockAt(h, c, k + 1)) k++; P.over(ctx, 'sun', leftOf(h, c), h.y, BAY.w, topOf(h, k + 1) - h.y); P.over(ctx, 'pool', leftOf(h, c) + 10, topOf(h, k + 1) - 13, BAY.w - 20, 20); }
@@ -413,6 +416,8 @@ export class DugHallPiece implements StagePiece {
     this.drawDrops(ctx, x0, y0, x1, y1);
     if (this.grit.length) { const was = ctx.globalAlpha; ctx.fillStyle = MATERIALS.stone.open; for (const g of this.grit) { ctx.globalAlpha = was * Math.min(1, g.t / 0.3) * 0.8; ctx.beginPath(); ctx.arc(g.x, g.y, g.r, 0, Math.PI * 2); ctx.fill(); } ctx.globalAlpha = was; }
   }
+  /** [ENG-W6MUD] where the ground stands against the hall's two sides */
+  private joins: Array<{ side: 'l' | 'r'; y: number; h: number }> | null = null;
   /** the wall behind his carving: one smooth stone of the hall from floor to roof, nothing on it to hold on to */
   private drawShut(ctx: CanvasRenderingContext2D, w: Platform) {
     if (P.HALL.load()) { P.shutWall(ctx, w.x, w.y, w.width, w.height, { x0: -Infinity, y0: this.sees.y0, x1: Infinity, y1: this.sees.y1 }); return; } // [ENG-W6MUD]

@@ -38,6 +38,8 @@ export class CarvedSheet<N extends string> {
       g.clearRect(0, 0, p.c.width, p.c.height); g.drawImage(q, 0, 0); if (h) layHour(g, h.earth, 0, 0, p.c.width, p.c.height, h.pale);
     }
   }
+  /** the hour its open stones wear ('' : none) */
+  get dyed(): string { return this.hour; }
   part(n: N): CarvedPart | null { return this.cuts.get(n) ?? null; }
   /** part `n` with its (0, 0) at x, y; `flip`: the other way round, about that point; `s`: so much bigger; `a`: so solid */
   put(g: G, n: N, x: number, y: number, flip = false, s = 1, a = 1) {

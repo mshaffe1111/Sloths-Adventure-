@@ -29,7 +29,7 @@ function pen(cv?: Cv) {
 }
 class Pic { onload: (() => void) | null = null; onerror: (() => void) | null = null; set src(_: string) { queueMicrotask(() => this.onload?.()); } }
 Object.assign(globalThis, { Image: Pic, document: { createElement: () => new Cv() } });
-const { HALL, claws, crust, heap, sides } = await import('./dugPaint.ts'), { DIG_SHEET, drawBoard, drawGoing } = await import('./pictures/digPaint.ts');
+const { HALL, JOIN, claws, crust, heap, joinOn, sides } = await import('./dugPaint.ts'), { DIG_SHEET, drawBoard, drawGoing } = await import('./pictures/digPaint.ts');
 const { drawCeiling, drawFallen } = await import('./ceilingArt.ts'), { drawBow } = await import('./bowArt.ts');
 const row: CeilingRow = { x: 100, y: 500, stones: 'pcp' }, him = { x: 0, y: 0 };
 
@@ -60,6 +60,12 @@ test('an open square of the hall: floor, roof and walls where it has them, and n
   const of = (o: Parameters<typeof sides>[3]) => { const p = pen(); sides(p.g, 0, 0, o); return p.out.map((s) => s.n).sort(); };
   assert.deepEqual(of({ floor: true, roof: true, left: true, right: true }), ['lip', 'side', 'side', 'under']); assert.deepEqual(of({ floor: true, roof: false, left: false, right: false }), ['lip']); assert.deepEqual(of({ floor: false, roof: false, left: false, right: false }), []);
   const p = pen(); claws(p.g, 0, 0, 'roof', true); heap(p.g, 0, 0, 1); assert.deepEqual(p.out.map((s) => s.n), ['clawLit', 'clawLit', 'clawLit', 'heap1']);
+});
+test('beside the hall its earth goes on over the ragged edge of the ground, from the hall\'s own edge outward, never into the hall', () => {
+  const v = { x0: -999, y0: 0, x1: 9999, y1: 900 }, of = (side: 'l' | 'r', x: number) => { const p = pen(); joinOn(p.g, side, x, 100, 700, 0, 0, v); return p.out; };
+  const r = of('r', 2880), l = of('l', 0); assert.ok(r.length > 0 && l.length > 0);
+  for (const s of r) assert.deepEqual([s.x, s.w], [2880, JOIN.wide]); for (const s of l) assert.deepEqual([s.x, s.w], [-JOIN.wide, JOIN.wide]);
+  assert.equal(Math.min(...r.map((s) => s.y)), 100); assert.equal(Math.max(...r.map((s) => s.y + s.h)), 800); assert.equal(r.reduce((a, s) => a + s.h, 0), 700);
 });
 test('his board is laid once and stamped, and laid anew only as he digs', () => {
   const q = new DigGame(DIG_SHORT, 1), see = () => { const p = pen(); assert.ok(drawBoard(p.g, q)); assert.equal(p.out.length, 1); return p.out[0]; }, s = see();
