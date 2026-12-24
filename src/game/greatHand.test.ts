@@ -47,13 +47,14 @@ test('a hand is only a look: the last floor plays the same, frame by frame, as w
   }
 });
 
-test('the print lights before the finger moves, never after: all of it, a moment before it bends away under him', () => {
+test('the finger never lights: from his first touch it gives, a little deeper under him till it bends away; put back, it stands as it stood (READ-1 and READ-2 took a lit print for "stay"; the lead, 12-23)', () => {
   for (const set of ['normal', 'easy'] as const) {
-    const r = chairToy(PALM_TOY, palmToyLayout, set), face = (r.e.pieces as unknown as FacePiece[]).find((q) => q.kind === 'face')!, l = face.rows[0], ask = r.platforms.find((q) => q.id === l.ask)!, lit: number[] = [];
-    assert.equal(face.printLit(l, 0), 0, 'dark before he comes');
+    const r = chairToy(PALM_TOY, palmToyLayout, set), face = (r.e.pieces as unknown as FacePiece[]).find((q) => q.kind === 'face')!, l = face.rows[0], ask = r.platforms.find((q) => q.id === l.ask)!, y0 = ask.y, at: number[] = [];
     r.stand(ask.x + ask.width / 2, ask.y);
-    for (let f = 0; f < 90 && !ask.broken; f++) { r.frame({}); if (!ask.broken) lit.push(face.printLit(l, 0)); }
-    assert.ok(ask.broken); assert.ok(lit.filter((q) => q > 0 && q < 1).length > 4, 'it is seen to fill');
-    assert.ok(lit.filter((q) => q === 1).length >= 5, `${set}: full ${lit.filter((q) => q === 1).length} frames before it goes`);
+    for (let f = 0; f < 90 && !ask.broken; f++) { r.frame({}); assert.equal(face.printLit(l, 0), 0); if (!ask.broken) { at.push(ask.y - y0); assert.ok(Math.abs(r.p.y - ask.y) < 0.6 && r.p.grounded, `${set}: he goes down with it (${(r.p.y - ask.y).toFixed(1)})`); } }
+    assert.ok(ask.broken); for (let k = 1; k < at.length; k++) assert.ok(at[k] >= at[k - 1], 'only ever deeper');
+    assert.ok(at.at(-1)! > 6 && at.at(-1)! < 12, `${set}: ${at.at(-1)!.toFixed(1)} px`);
+    for (let f = 0; f < 240 && ask.broken; f++) r.frame({});
+    assert.ok(!ask.broken && ask.y === y0, `${set}: whole again, where it was (${ask.y - y0})`);
   }
 });

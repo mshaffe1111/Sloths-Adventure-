@@ -988,12 +988,19 @@ export class GameEngine {
     inp.onVine = inp.onNet = true;
     inp.update(dt);
     run.step(dt, inp.pictureWay(thumb), inp.pictureTap(thumb));
+    this.markPicture(run.phase !== 'out' && run.phase !== 'over');
     if (run.phase !== 'over') return;
     this.closePicture();
     inp.onVine = inp.onNet = false;
     inp.takeThumbs(null);
   }
+  /** nothing lies over an open picture: the hearts, the goal and the lives fade (hud.css :root[data-picture-open]); the menu stays. A card waits (guideView storyPanel) */
+  private markPicture(open: boolean) {
+    if (typeof document === 'undefined' || !document.documentElement?.dataset) return;
+    if (open) document.documentElement.dataset.pictureOpen = '1'; else delete document.documentElement.dataset.pictureOpen;
+  }
   private closePicture() {
+    this.markPicture(false);
     // (its memory given back at once: a phone's browser counts it)
     const b = this.picture?.back;
     if (b) b.cv.width = b.cv.height = 0;
@@ -1011,7 +1018,7 @@ export class GameEngine {
     const { run, wall } = this.picture!, z = this.zoom, w = wall();
     ctx.save();
     ctx.scale(1 / z, 1 / z);
-    run.draw(ctx, this.viewCssW, this.viewCssH, { x: (w.x - this.camera.x) * z, y: (w.y - this.camera.y) * z, w: w.w * z, h: w.h * z }, !this.currentStage.gray, this.pictureBack ? { cv: this.picture!.back!.cv, feet: (this.player.y - this.camera.y) * z, z } : null);
+    run.draw(ctx, this.viewCssW, this.viewCssH, { x: (w.x - this.camera.x) * z, y: (w.y - this.camera.y) * z, w: w.w * z, h: w.h * z }, !this.currentStage.gray, this.pictureBack ? { cv: this.picture!.back!.cv, feet: (this.player.y - this.camera.y) * z, x: (this.player.x - this.camera.x) * z, z } : null);
     ctx.restore();
   }
   /** the stage's runtime pieces on the one hook (pieces/index.ts): every registered kind its data lays, started at the stage's start */
@@ -1077,6 +1084,7 @@ export class GameEngine {
     handOut: (squares, look, which) => { for (const q of e.pieces) q.takeSquares?.(squares, look, which); },
     openPicture: (run, wall) => {
       e.picture = { run, wall, thumb: new FourWay(), back: null };
+      e.markPicture(true);
       e.player.vx = 0;
     },
     lightAt: (x, y) => e.lightAt(x, y),
@@ -2153,7 +2161,7 @@ export class GameEngine {
   public stop() {
     // (left with a picture open: its thumbs go back)
     if (this.picture) { this.closePicture(); this.input.takeThumbs(null); }
-    this.input.takeThumbs(null); // (ENG-W6LEAF: left with a piece owning his thumbs: they go back)
+    if (this.input.thumbs) this.input.takeThumbs(null); // (ENG-W6LEAF: left with a piece owning his thumbs: they go back)
     // left with the run under way (the pause menu's exits, Restart; also in the last life's beat, before its Game Over report): what
     // it did is filed, so a medal that popped in play is kept. A run that already ended was filed then; a stopped engine is not again.
     if (this.isRunning && (!this.isGameOver || this.down?.last)) this.report(false, 0, true);
@@ -2765,7 +2773,7 @@ export class GameEngine {
       }
     }
     // (the carrier's sideways speed this step: a log that wrapped from one end of its river to the other carried nothing, as above)
-    this.carryVx = under && !under.moves && underX !== undefined && dt > 0 && Math.abs(under.x - underX) <= under.width * 2 ? (under.x - underX) / dt : 0;
+    this.carryVx = under && !under.moves && !under.relaid && underX !== undefined && dt > 0 && Math.abs(under.x - underX) <= under.width * 2 ? (under.x - underX) / dt : 0;
     // (a pickup riding a carrier goes where it went this step: a petal on a log, ridePickups.ts)
     this.riders = ridersOf(this.collectibles, this.platforms, this.riders);
     if (this.riders.list.length) stepRiders(this.riders);
@@ -9521,7 +9529,7 @@ export class GameEngine {
     if (this.pieces.length) piecesGuideDangers(this.pieces, this.guideDangers); // (ENG-W6A: rings on the water, and what comes up in them)
     out.dangers = this.guideDangers;
     // (a story panel holding play: her tips wait, and a card up steps aside until it closes: DotGuide.tsx; job 15)
-    out.storyPanel = !!this.panelHolding || !!this.travelLook /* [ENG-W6TIDE] */ || !!this.w5?.quiet; // (ENG-W5H: and while he walks on behind the great flower's light)
+    out.storyPanel = !!this.panelHolding || !!this.travelLook /* [ENG-W6TIDE] */ || !!this.picture /* [ENG-W7DIG] */ || !!this.w5?.quiet; // (ENG-W5H: and while he walks on behind the great flower's light)
     out.hushAll = !!this.w5?.hushAll; // (ENG-W5H: and there every card, up or waiting, is let go)
     out.kit = this.kit?.guideThings ?? NO_W5_THINGS;
     out.moments = this.moments;

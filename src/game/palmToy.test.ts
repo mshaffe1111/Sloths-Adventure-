@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { PALM, PALM_ROW, PALM_TOY, palmToyLayout } from './direct/palmHarness.ts';
 import { chairToy } from './direct/chairsToy.ts';
-import { faceFaults, shineHead, shineWalls } from './faceStone.ts';
+import { faceFaults, handTips, TIPS } from './faceStone.ts';
 import type { FacePiece } from './pieces/facePiece.ts';
 import { wholeFaults } from './pieces/wholePiece.ts';
 import { playPalm, type Way } from '../../tools/difficulty/palmHand.ts';
@@ -47,19 +47,22 @@ test('HIS TILES ARE HIS MONEY: spent one by one the palm has him; run over, stoo
   assert.equal(playPalm('normal', 'run', 'ordinary', 1, { ...PALM.normal, deep: 260 }).out, true);
 });
 
-test('the light under him tells him when: it stands at his feet as the palm comes out of the dark, and is gone when nothing is on its way', () => {
+test('the hand is seen coming from the first tile on: its fingertips are up out of the dark within a second, in sight both ways up, climb all the way, and are at his feet as the palm comes out of the dark', () => {
   for (const s of BOTH) {
-    const T = PALM_ROW, f = palmToyLayout(s).beats[0].faces![0], l = { baseY: f.answer!.floor, shines: f.shines! }, lost = T.floor + T.hole + 120;
-    assert.equal(shineHead(l, { phase: 'breath', up: 0 }), null);
-    assert.equal(shineHead(l, { phase: 'move', up: 0 }), T.floor + T.hole);
-    assert.ok(shineHead(l, { phase: 'move', up: l.baseY - lost - 40 })! > T.floor);
-    assert.equal(shineHead(l, { phase: 'move', up: l.baseY - lost }), T.floor);
-    assert.equal(shineHead(l, { phase: 'move', up: l.baseY - T.floor + 1 }), null);
-    // (its walls are ahead of it: whoever ran straight on falls past them lit, from the first moment, and up to the floor he fell from before he is lost)
-    assert.equal(shineWalls(l, { phase: 'breath', up: 0 }), null);
-    const at0 = shineWalls(l, { phase: 'move', up: 0 })!, lostAt = shineWalls(l, { phase: 'move', up: 0.8 * PALM[s].speed })!;
-    assert.ok(at0.y < T.floor + T.hole * 0.65 && at0.u >= 0.5); assert.equal(lostAt.y, T.floor); assert.ok(lostAt.y < shineHead(l, { phase: 'move', up: 0.8 * PALM[s].speed })!);
+    const T = PALM_ROW, f = palmToyLayout(s).beats[0].faces![0], l = { baseY: f.answer!.floor, shines: f.shines! }, out = l.baseY - f.shines!.out;
+    assert.equal(handTips(l, { phase: 'breath', up: 0 }, 0), null, 'nothing has gone yet');
+    assert.equal(handTips(l, { phase: 'shut', up: 0 }, 3), null); assert.equal(handTips(l, { phase: 'back', up: 300 }, 3), null);
+    const y = (up: number, reach: number) => handTips(l, { phase: up ? 'move' : 'breath', up }, reach)!;
+    assert.ok(y(0, 0.05) > T.floor + 300, 'out of the dark'); assert.ok(y(0, TIPS.rise) <= T.floor + 180, 'just in sight'); assert.ok(y(out / 2, 3) - T.floor > 90, 'half way it is still far: not yet');
+    let was = Infinity; for (let k = 1; k <= 60; k++) { const up = Math.max(0, (k - 30) / 30) * out, v = y(up, k * 0.05); assert.ok(v < was && v > T.floor, `step ${k}`); was = v; }
+    assert.ok(was - T.floor < 30, `${was - T.floor} px under his feet`);
+    assert.equal(handTips(l, { phase: 'move', up: l.baseY - T.floor }, 5), null, 'the palm has them');
   }
+  // (and played: standing on the first tile till it goes, he sees them before he has a second to think)
+  const r = chairToy(PALM_TOY, (q) => palmToyLayout(q), 'normal'), face = (r.e.pieces as unknown as FacePiece[]).find((q) => q.kind === 'face')!, tile = r.platforms.filter((q) => q.type === 'fragile' && q.id !== face.rows[0].ask).sort((a, b) => a.x - b.x)[0];
+  r.stand(PALM_ROW.bank + 40, PALM_ROW.floor); r.frame({}); r.frame({});
+  for (let k = 0; k < 120 && !tile.broken; k++) { assert.equal(face.reach[0] ?? 0, 0, `frame ${k}`); r.frame({ right: r.p.x < tile.x + 30 }); }
+  assert.ok(tile.broken); r.frame({}); assert.ok(face.reach[0] > 0);
 });
 
 test('there is no way to step on the finger, step back and wait in safety: he drops to it down a shaft, and a finger with ground beside it is refused', () => {

@@ -18,10 +18,10 @@ function print(ctx: CanvasRenderingContext2D, x: number, y: number, r: number, l
 }
 const shape = (ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number | number[], fill: string) => { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); ctx.fillStyle = fill; ctx.fill(); ctx.strokeStyle = HAND.ink; ctx.lineWidth = 3; ctx.stroke(); };
 
-/** the finger that stands up by itself: its tip's top left at (x, y), `w` wide, its joints going down to `foot` (px). `light`: how far it has heard him. `t`: a clock (s), `gives`: it is about to
- *  bend away under him (0..1): it shivers */
+/** the finger that stands up by itself: its tip's top left at (x, y), `w` wide, its joints going down to `foot` (px). `light`: how far it has heard him (0: one that gives under him never lights, a
+ *  lit print said 'stay': READ-2, 12-23). `gives` (0..1): how near it is to bending away: from his first touch it trembles, harder and harder, and its joint opens, and grit runs out of that; `t`: since then (s) */
 export function drawGreatFinger(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, foot: number, light: number, t: number, gives: number) {
-  const dx = gives > 0 ? Math.sin(t * 60) * 2.2 * gives : 0, tip = Math.min(118, foot - y);
+  const dx = gives > 0 ? Math.sin(t * 60) * (1.2 + 2.4 * gives) : 0, tip = Math.min(118, foot - y);
   ctx.save();
   ctx.translate(dx, 0);
   // (the joints under the tip, each a little narrower and darker, down into the hole)
@@ -31,8 +31,30 @@ export function drawGreatFinger(ctx: CanvasRenderingContext2D, x: number, y: num
   ctx.fillStyle = HAND.pale; ctx.beginPath(); ctx.roundRect(x + 14, y + 3, w - 28, 7, 3.5); ctx.fill();
   print(ctx, x + w / 2, y + 58, w * 0.31, light);
   ctx.strokeStyle = HAND.ink; ctx.lineWidth = 3; ctx.lineCap = 'round';
+  ctx.lineWidth = 3 + 7 * gives;
   ctx.beginPath(); ctx.moveTo(x + 16, y + tip - 9); ctx.quadraticCurveTo(x + w / 2, y + tip - 2, x + w - 16, y + tip - 9); ctx.stroke();
   ctx.restore();
+  if (gives > 0) for (let k = 0; k < 14; k++) {
+    // (a grain a thirtieth of a second, from one place along the joint after another)
+    const at = t - k * 0.034; if (at < 0) break;
+    const u = at % 0.48, gx = x + 12 + ((k * 37) % 100) / 100 * (w - 24), s = 3 + (k % 3) * 1.6;
+    ctx.fillStyle = k % 2 ? HAND.pale : HAND.deep; ctx.fillRect(gx + (k % 2 ? 1 : -1) * u * 26 - s / 2, y + tip - 8 + 900 * u * u, s, s);
+  }
+}
+
+const mix = (a: string, b: string, u: number) => `rgb(${[1, 3, 5].map((k) => Math.round(parseInt(a.slice(k, k + 2), 16) * (1 - u) + parseInt(b.slice(k, k + 2), 16) * u)).join(', ')})`;
+/** its four fingers standing up out of the hole ahead of the palm, their prints to him, the highest tip at y: over the palm that is at (x, `palm`), `w` wide. `u`: how near they are (0 far down in the dark, 1 at his feet); `t`: a clock (s): they feel about a little */
+export function drawGreatTips(ctx: CanvasRenderingContext2D, x: number, w: number, y: number, palm: number, u: number, t: number) {
+  const dark = '#454852', skin = mix(dark, HAND.skin, 0.3 + 0.7 * u);
+  ([[0.13, 46, 26], [0.37, 52, 0], [0.61, 50, 12], [0.84, 42, 44]] as const).forEach(([at, wide, low], k) => {
+    const cx = x + w * at + Math.sin(t * 2.1 + k * 1.7) * 2.5, top = y + low + Math.sin(t * 2.7 + k) * 3, tip = 86;
+    if (palm <= top + 12) return;
+    ctx.save(); ctx.beginPath(); ctx.rect(x - 20, y - 20, w + 40, Math.max(0, palm + 14 - y + 20)); ctx.clip();
+    for (let j = Math.min(9, Math.ceil((palm - top - tip) / 84)); j >= 1; j--) shape(ctx, cx - wide / 2 + 3 + Math.min(j, 3) * 1.5, top + tip - 18 + (j - 1) * 84, wide - 6 - Math.min(j, 3) * 3, 102, 12, mix(HAND.under, dark, Math.min(0.92, 0.3 * j + 0.45 * (1 - u))));
+    shape(ctx, cx - wide / 2, top, wide, tip, [wide / 2, wide / 2, 16, 16], skin);
+    print(ctx, cx, top + 34, wide * 0.3, 0);
+    ctx.restore();
+  });
 }
 
 /** a finger lying flat, from its tip at `tip` to the palm at `root`, its top at y, `h` thick; its joints glow as it hears */

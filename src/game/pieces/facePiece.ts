@@ -6,8 +6,8 @@
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import type { Platform } from '../types.ts';
 import { sound } from '../audio.ts';
-import { drawGreatFinger, drawGreatPalm } from './greatHandArt.ts';
-import { FACE, GATE, breathNow, faceLook, stoneLook, shineHead, shineWalls, SHINE, newFaceRun, stepFace, drowse, faceTop, type FaceEvent, type FaceLaid, type FaceRun } from '../faceStone.ts';
+import { drawGreatFinger, drawGreatPalm, drawGreatTips } from './greatHandArt.ts';
+import { FACE, GATE, breathNow, faceLook, stoneLook, shineHead, shineWalls, handTips, TIPS, SHINE, newFaceRun, stepFace, drowse, faceTop, type FaceEvent, type FaceLaid, type FaceRun } from '../faceStone.ts';
 import { drawDust, drawFaceStone, drawGate, drawGroove, drawOwnGroove, drawShine, drawWallShine } from '../faceArt.ts';
 import { liftOver } from '../puzzlePlay.ts';
 
@@ -15,6 +15,8 @@ import { liftOver } from '../puzzlePlay.ts';
 const HALF = 19;
 /** a rising stone's top this little over his feet (px) takes him up on to it as he steps on: the engine's mantle (physics.ts FORGIVE) */
 const HOIST = 26;
+/** a finger that gives sinks this far under him before it bends away (px) */
+const TIP_SINKS = 9;
 
 export class FacePiece implements StagePiece {
   readonly kind = 'face';
@@ -51,6 +53,7 @@ export class FacePiece implements StagePiece {
     this.rows.forEach((l, i) => {
       const r = this.runs[i], s = this.stone[i];
       if (!s) return;
+      if (l.hand || l.bends !== undefined) this.reaches(l, r, i, dt, host);
       this.sunk[i] = this.ask[i]?.broken ? (this.sunk[i] ?? 0) + dt : 0;
       if (l.after !== undefined) drowse(r, this.runs[l.after]);
       const rides = p.grounded && host.standingOnId === l.stone;
@@ -76,6 +79,19 @@ export class FacePiece implements StagePiece {
       }
     });
   }
+
+  /** a stone that bends away sinks a little under him as it gives (and he with it); and how long ago the first tile over its palm went */
+  private reaches(l: FaceLaid, r: FaceRun, i: number, dt: number, host: PieceHost) {
+    const a = this.ask[i]!, s = this.stone[i]!, on = host.player.grounded && host.standingOnId === l.ask;
+    this.tip[i] ??= a.y;
+    const y = this.tip[i] + (l.bends === undefined || r.phase === 'shut' ? 0 : TIP_SINKS * (r.phase === 'breath' ? Math.min(1, r.t / l.bends) : 1)), dy = y - a.y;
+    if (dy) { a.y = y; if (on) host.player.y += dy; }
+    const gone = r.phase === 'move' || (r.phase === 'breath' && host.platforms.some((q) => q.type === 'fragile' && q.broken && q.id !== l.ask && Math.abs(q.y - this.tip[i]) < 2 && q.x + q.width > s.x && q.x < s.x + s.width));
+    this.reach[i] = gone || (this.reach[i] > 0 && r.phase !== 'shut' && r.phase !== 'back') ? (this.reach[i] ?? 0) + dt : 0;
+  }
+  /** where a finger's tip stands before he comes (y); since when the first tile over the palm has been gone (s; 0: none has) */
+  private readonly tip: number[] = [];
+  readonly reach: number[] = [];
 
   /** he has come up to a gate: shut, it opens its eyes, looks at the stone he should ask, and shuts them (as an answering stone trodden on does) */
   private atGate(l: FaceLaid, s: Platform, p: PieceHost['player']): boolean {
@@ -110,6 +126,8 @@ export class FacePiece implements StagePiece {
     this.rows.forEach((l, i) => {
       if (this.runs[i].phase === 'breath' || this.runs[i].phase === 'move') this.missed[i] = (this.missed[i] ?? 0) + 1;
       this.runs[i] = newFaceRun();
+      this.reach[i] = 0;
+      if (this.tip[i] !== undefined && this.ask[i]) this.ask[i]!.y = this.tip[i];
       const s = this.stone[i];
       if (s) { s.y = l.baseY; s.height = l.gate?.h ?? FACE.h; }
     });
@@ -124,7 +142,7 @@ export class FacePiece implements StagePiece {
       const look = faceLook(r, l.gate), his = this.his;
       his.x = host.player.x; his.y = host.player.y - 50;
       const lit = shineHead(l, r);
-      if (lit !== null) {
+      if (lit !== null && !l.hand) {
         const walls = shineWalls(l, r)!;
         drawShine(ctx, s.x, s.width, lit, s.y);
         drawWallShine(ctx, Math.min(a.x, s.x), Math.max(a.x + a.width, s.x + s.width) - Math.min(a.x, s.x), SHINE.wide, walls.y, s.y, walls.u, r.t);
@@ -145,19 +163,21 @@ export class FacePiece implements StagePiece {
       if (a === s) drawOwnGroove(ctx, s.x, s.y, s.width, look.light);
     });
   }
-  /** how much of the finger's print is lit (0..1): as an eye opens, all of it before the finger moves (the lead, 12-23), which is long before the breath is over */
-  printLit(l: FaceLaid, i: number): number { const r = this.runs[i]; return r.phase === 'shut' ? 0 : r.phase === 'breath' ? Math.min(1, r.t / (0.6 * (l.bends ?? r.breath))) : 1; }
+  /** how much of the finger's print is lit (0..1). One that bends away under him never lights: any light on it said 'well done, stay' (READ-1, READ-2; the lead, 12-23) */
+  printLit(l: FaceLaid, i: number): number { const r = this.runs[i]; return r.phase === 'shut' ? 0 : l.bends !== undefined ? 0 : r.phase === 'breath' ? Math.min(1, r.t / (0.6 * r.breath)) : 1; }
   /** the great hand: its finger, which bends away under him and goes down into the hole, and its palm coming up out of it */
   private drawHand(ctx: CanvasRenderingContext2D, l: FaceLaid, a: Platform, s: Platform, i: number, light: number, t: number, host: PieceHost) {
     const sunk = a.broken ? this.sunk[i] ?? 0 : 0, heard = this.runs[i].phase === 'shut' ? 0 : this.runs[i].phase === 'breath' ? light : 1;
+    const top = handTips(l, this.runs[i], this.reach[i] ?? 0), sh = l.shines;
+    if (top !== null && sh) drawGreatTips(ctx, s.x, s.width, top, Math.min(s.y, sh.from + 80), Math.max(0, Math.min(1, 1 - (top - sh.to - TIPS.near) / (TIPS.seen - TIPS.near))), host.t);
     drawGreatPalm(ctx, s.x, s.y, s.width, l.baseY + FACE.h, heard);
     if (sunk > SHINE.sinks) return;
-    const foot = l.shines?.from ?? a.y + 460, on = host.standingOnId === l.ask, fall = 0.5 * SHINE.g * sunk * sunk;
+    const foot = l.shines?.from ?? a.y + 460, fall = 0.5 * SHINE.g * sunk * sunk;
     ctx.save();
     // (it does not break off: it bends back and goes down into its hole, and stays in it: never over the rock beside it)
     ctx.beginPath(); ctx.rect(a.x - 3, a.y - 40, a.width + s.width + 8, foot - a.y + 40); ctx.clip();
     if (sunk) { ctx.translate(a.x + a.width, a.y + 420 + fall); ctx.rotate(Math.min(1, sunk / SHINE.sinks) * 0.2); ctx.translate(-a.x - a.width, -a.y - 420); }
-    drawGreatFinger(ctx, a.x, a.y, a.width, foot + 20, this.printLit(l, i), t, sunk ? 0 : on ? 1 : 0);
+    drawGreatFinger(ctx, a.x, a.y, a.width, foot + 20, this.printLit(l, i), t, sunk || !l.bends || this.runs[i].phase !== 'breath' ? 0 : 0.25 + 0.75 * Math.min(1, t / l.bends));
     ctx.restore();
   }
 }

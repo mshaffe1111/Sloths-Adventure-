@@ -10,6 +10,9 @@ import type { PictureGame, PictureLook, Way } from './picture.ts';
 export const FRAME = {
   /** the picture grows out of its wall and goes back into it over this long, and stays up this long once done (s) */
   grow: 0.45, hold: 1.1,
+  /** HE LEAPS IN (READ-1 did not know which one was him; the lead, 12-23): from where he stands in the hall, as big as he is there (px), into his square and small, so long (s), so high over the
+   *  straight way (css px), while the light goes from the one in the hall */
+  leap: 0.75, him: 96, arc: 46,
   /** one that `stays` is handed over this long after it is done: the stage round it has gone dark by then (s) */
   handed: 0.4,
   /** how dark the stage lies under it, round the picture (0 to 1) */
@@ -48,17 +51,20 @@ export class PictureRun {
       round: m.round, rect: (w, h) => pictureRect(g.cols, g.rows, w, h, hud),
       draw: (ctx, x, y, w, h, show) => { ctx.save(); ctx.translate(x, y); ctx.scale(w / g.cols, h / g.rows); g.draw(ctx, 1, m, show); ctx.restore(); },
       piece: g.drawPiece && ((ctx, q, x, y, w, h) => { ctx.save(); ctx.translate(x, y); ctx.scale(w, h); g.drawPiece!(ctx, q, m); ctx.restore(); }),
+      ...(g.found ? { found: g.found } : {}),
       him: g.drawHim && ((ctx, at, whole, rubbing) => g.drawHim!(ctx, m, at, whole, rubbing)),
     };
   }
 
+  /** a rule that can draw him alone has him leap in */
+  private get leaps(): boolean { return !!this.game.drawHim && !!this.game.place; }
   /** the whole screen is the picture's: the stage behind it need not be drawn */
   get full(): boolean { return this.phase === 'play' || this.phase === 'hold'; }
 
   step(dt: number, way: Way | null, tap = false) {
     this.t += dt;
     const go = (p: PictureRun['phase']) => { this.phase = p; this.t = 0; };
-    if (this.phase === 'in') { if (this.t >= FRAME.grow) go('play'); }
+    if (this.phase === 'in') { if (this.t >= (this.leaps ? FRAME.leap : FRAME.grow)) go('play'); }
     else if (this.phase === 'play') {
       this.played += dt;
       if (tap) this.game.tap?.();
@@ -71,7 +77,7 @@ export class PictureRun {
   }
 
   /** draw it on a screen `w` x `h` css px, grown out of its wall's place `wall` (css px) */
-  draw(ctx: CanvasRenderingContext2D, w: number, h: number, wall: Rect, hud: boolean, back: { cv: CanvasImageSource; /** where he stands on the screen (css px), and the stage's scale */ feet: number; z: number } | null = null) {
+  draw(ctx: CanvasRenderingContext2D, w: number, h: number, wall: Rect, hud: boolean, back: { cv: CanvasImageSource; /** where he stands on the screen (css px), and the stage's scale */ feet: number; x?: number; z: number } | null = null) {
     this.hud = hud;
     const g = this.game, R = pictureRect(g.cols, g.rows, w, h, hud);
     const e = (v: number) => { const c = Math.max(0, Math.min(1, v)); return c * c * (3 - 2 * c); };
@@ -86,12 +92,25 @@ export class PictureRun {
     }
     ctx.globalAlpha = u * (this.stays && this.phase === 'hold' ? FRAME.dim + (1 - FRAME.dim) * e(this.t / FRAME.handed) : FRAME.dim);
     ctx.fillStyle = this.material.round;
-    ctx.fillRect(0, 0, w, h);
+    const leap = this.phase === 'in' && this.leaps && back?.x !== undefined ? e(this.t / FRAME.leap) : 1, down = back && h > w ? Math.max(0, R.y + R.h + FRAME.under * back.z - back.feet) * u : 0;
+    const big = back && { x: back.x ?? 0, y: back.feet + down - FRAME.him * 0.44 * back.z, s: FRAME.him * back.z };
+    // (it goes dark round him first, and over him last)
+    ctx.beginPath(); ctx.rect(0, 0, w, h);
+    if (leap < 1) { const r = big!.s * 0.85 * (1 - leap); ctx.moveTo(big!.x + r, big!.y); ctx.arc(big!.x, big!.y, r, 0, Math.PI * 2); }
+    ctx.fill('evenodd');
     ctx.globalAlpha = 1;
     // (from the wall's own picture, which has the same shape, to the screen's)
     const x = wall.x + (R.x - wall.x) * u, y = wall.y + (R.y - wall.y) * u, cell = (wall.w / g.cols) * (1 - u) + R.cell * u;
     ctx.translate(x, y);
-    g.draw(ctx, cell, this.material);
+    if (leap >= 1) { g.draw(ctx, cell, this.material); ctx.restore(); return; }
+    // (himself on his way, from the big one to the little one)
+    g.draw(ctx, cell, this.material, { since: () => -1, wide: 1 });
+    ctx.restore();
+    const to = g.place!(), a = x + to.x * cell, b = y + to.y * cell, s = big!.s + (cell - big!.s) * leap;
+    ctx.save();
+    ctx.translate(big!.x + (a - big!.x) * leap, big!.y + (b - big!.y) * leap - Math.sin(Math.PI * leap) * FRAME.arc);
+    ctx.scale(s, s);
+    g.drawHim!(ctx, this.material, { x: 0, y: 0 }, 1, false);
     ctx.restore();
   }
 }

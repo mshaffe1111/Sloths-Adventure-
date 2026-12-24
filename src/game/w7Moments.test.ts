@@ -12,6 +12,7 @@ import type { DirectLayout, Setting } from './direct/lay.ts';
 import { DUG_MOMENTS } from './dugHall.ts';
 import { DIG_HELD } from './pictures/dig.ts';
 import { faceTop } from './faceStone.ts';
+import { LEVEL_76, level76Layout } from './direct/level76.ts';
 import { pictureHand } from '../../tools/difficulty/pictureHand.ts';
 
 const withLine = (lay: DirectLayout, on: string): DirectLayout => ({ ...lay, beats: lay.beats.map((b, i) => (i ? b : { ...b, says: [{ x: b.x0 + 1, text: 'What I dig in there falls out here.', on }] })) });
@@ -40,4 +41,19 @@ test('the palm has come up: its moment, and not before it is there', () => {
 
 test('a level without the row has no such moment to wait on: refused as it is laid', () => {
   assert.throws(() => chairToy(PALM_TOY, (s: Setting) => withLine(palmToyLayout(s), DUG_MOMENTS.fell), 'normal'), /dug:fell/);
+});
+
+test('nothing lies over an open picture: the page is told as it opens and as it goes back into its wall, and Dot\'s card waits for as long (DIRECT-61: the hearts and the goal lay on 7-3\'s row of chairs)', () => {
+  const root = document.documentElement as unknown as { dataset?: Record<string, string> }, had = root.dataset; root.dataset ??= {};
+  try {
+    const r = chairToy(LEVEL_76, level76Layout, 'normal'), e = r.e as unknown as { guideView(o: object): { storyPanel?: boolean }; pieces: Array<{ kind: string }>; endStage?(): void }, pic = e.pieces.find((q) => q.kind === 'picture') as unknown as { run: { phase: string } | null };
+    const told = () => [root.dataset!.pictureOpen === '1', !!e.guideView({}).storyPanel];
+    assert.deepEqual(told(), [false, false]);
+    for (let f = 0; f < 400 && !pic.run; f++) r.frame({ right: true });
+    assert.ok(pic.run); assert.deepEqual(told(), [true, true], 'as it opens');
+    for (let f = 0; f < 40; f++) r.frame({}); assert.equal(pic.run!.phase, 'play'); assert.deepEqual(told(), [true, true]);
+    // (out again by the edge he came in at)
+    for (let f = 0; f < 200 && pic.run; f++) r.frame({ left: true });
+    assert.ok(!pic.run, 'he is out'); assert.deepEqual(told(), [false, false]);
+  } finally { if (had) root.dataset = had; else delete root.dataset; }
 });

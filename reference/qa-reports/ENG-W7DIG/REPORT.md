@@ -8,6 +8,33 @@ A page that opens on the crossing, for Matt: `--toy dig --first cross`, in `dist
 the water. Matt's is built at 7062a1498.
 Walk to the big carving, stand still, and he is in. Thumb anywhere. The "•••" chip holds the pictures, stone or fireflies, sound, and the plays written down.
 
+## 7-6 after READ-2's cold read (12-23, 8:30 to 9:10 PM), worst first
+1. **A child's finger still loses hearts on the last floor:** 4 sideways, 0 upright in the last run (2 and 3 in earlier ones). Three of the four: he waits on the first tile a moment too long and goes down with it.
+   After his third miss the palm comes sooner, and he gets through. That is the floor's own rule, untouched. Nowhere else did he lose one.
+2. **The fingertips could still say "I have you" too soon.** They are far and dark until the palm is near, and at his feet when he may fall. Only somebody who has never seen it can tell. Whoever drops early goes through them.
+3. **The hand's flowers** hang in the middle, and he is mostly at the right as it lifts him: he has to walk to them. A practice hand walks past them.
+4. **ART-W6's frame of Pokey looking down** has not been seen by the lead yet.
+
+| READ-2's find | now |
+|---|---|
+| 1 four hearts in a row at the gap | The level's first cracked tiles have a floor right under them and come before it (beats 4 and 5 changed places). 190 px of quiet floor between the door and the edge. Roof 160 px, Easy 170: pressed 30 to 50 px early 95 in 100 land on Normal, all on Easy (were 67 and 90). |
+| 2 the pit with the hand | No stripes. From the first tile that goes, four great fingertips come up out of the hole. Flowers in the middle. `hand-tips-upright.jpg` |
+| 3 he went through solid rock | The rock stops his head (ade6323b0). |
+| 4 the finger lit up and dropped him | It never lights. It sinks 9 px under him, trembles, and grit runs from its joint. |
+| 5 claw marks to a closed ceiling | Bright only on the way that leads out, from wherever he stands; the rest worn. In 12 halls 119 of 531 are bright. `marks-that-lead-out.jpg` |
+| 6 heart and flowers nobody can take; the seeds | Carved gray in the picture, in colour out in the hall. A seed dug up is a petal in the hall, under where it lay. The first of the five had lain hidden under a scratch: that was "one goes, another appears". `three-digs-now.jpg` |
+| 7 the Jump button's pad | Four arrows in a picture, no PUNCH and no KICK; a tap beside JUMP is the picture's tap; sideways the pad stands beside the picture. **Not done:** the buttons still lie over the dug rooms' floor. |
+| 8 one square short looks open | His own figure stands there (465177f69). |
+| the stone read as a coin | A boulder with broken faces. |
+
+**Played by finger on the built page, start to door, both ways up:** ordinary, Normal: 133 s, no heart lost, both. Child, Normal: 156 s upright, 158 s sideways. Child, Easy: 207 s and 156 s, no heart lost. No page error.
+
+**Nothing lies over an open picture** (DIRECT-61 found it in the real app): hearts, lives and goal fade, the menu leaf stays, a card that was up waits and comes back. `open-picture-real-app.jpg`
+
+**Holding on is safe:** pushed at, a wall keeps him where he is, and after a second he looks down over his shoulder (ART-W6's frame, `look-down.jpg`).
+CHECKED: `waysOut`, `wallLook`, `dugFinds`, `palmToy`, `greatHand`, `directLevel76` tests; the pad by real touches both ways up (four ways and the tap); stills of each looked at both ways up, the look-down upright only.
+The finger lost up to 6 hearts at the gap in two runs: all five falls I read in its log were the practice hand's own mistake (with his middle past a tile's end it took him for safe and walked off). Mended in the hand, not in the game.
+
 ## Worst first
 1. **Whether any of it is fun is unknown.** Practice hands say it can be done, not that anybody wants to.
 2. **Sideways he still can't see the foot of a deep shaft:** nearly four rows, a shaft can be seven. So nothing down there can hurt: a level that lays anything in the hole
@@ -58,6 +85,28 @@ with every cracked floor gone.
   `great-hand.png`, `great-hand-upright.jpg`, `great-hand-sideways.jpg` (a hand in the page plays it).
 - On the page by finger: the four-row dig, the first dig of the three-dig road and dig 2, both ways up. Nobody has played the three-dig road through by finger.
 
+### What READ-1 met cold, and what was done (7:38 PM; READ-1/dig-7-6)
+| Met | Done |
+|---|---|
+| Right held runs past both pictures, and past their flags | A sheer wall stands right behind each picture till its hall falls, and one at the hall's far side for good. Right held from the first step, or from each flag, ends IN the picture, with that flag his. 600 tries with jumps, 200 a picture: nobody past (`shutHall.test.ts`, 4 of 4 planted faults red) |
+| The picture does not say which one is him | He leaps in: from where he stands, as big as he is, into his square; the light goes from the big one; there he waves once |
+| nor that down digs | The two squares down from the one beside him are scratched open, crumbs fall, a mark points down. Under him himself is the hall's sill, hard rock |
+| nor what it wants | On the face's brow a cat for each cat, gone from there when it is gone. Pictures 2 and 3 end when he stands beside the face: there it wears his own head. Pushed too early it frowns, eyes shut, and what is left lights up, on its brow and in the picture |
+| The fingertip looks like a place to wait | It empties |
+| The white slab looks like a floor | Gone. The lights running up the walls stay |
+
+NOT known: whether a new player reads the brow. That is READ-1's to say. `picture-opens-upright.jpg`, `picture-opens-sideways.jpg`.
+
+### After READ-1's second, half read (7:59 PM; the lead's yes, 8:07 PM)
+- **No cat goes home any more in the first picture.** After every third catch the one that caught him is slower and yawns longer, its lids half down, and the earth under the nearest stone is scratched open. 1,200 plays by three hands on
+  both first digs: every one done, every cat by a stone. The slowest of a child's hand took 134 s.
+- **There is soon a stone again:** 0.6 s after the last has gone, in whole earth, else in one of his tunnels, and the square under it closes. Longest without one to use in 240 plays: 3.4 s, once 91 s.
+- **Two old faults came to light by it**, both hidden by the cat that went home: one behind a stone in a tunnel walked to and fro before it for ever; one that came through the earth from next door sat on him as a pair of eyes. Cured, tested.
+- **Pictures 2 and 3:** pushed too early the face shows HIM standing where he is to stand, a bright rim round him, coming and going. `picture-tired-and-him.jpg`.
+- **The roof of a tunnel lets go** by any jump and by a thumb down held on; a hop to the side never takes one.
+- **By a child's hand, finger, Normal, seed 4: 4 and 5 hearts lost, all on beat 4's tiles,** and at the door after 173 and 185 s. The ordinary hand loses none there.
+- NOT done: he looks over his shoulder when he is pressed against a wall. There is no painted frame for it.
+
 ### What fell lies in his way
 On a flat stretch of more than three squares in a hall that has fallen lies one lump of what fell, a hop high (34 px, 64 wide): a stone of his carving on its edge, the stone hat off a sleeper's head, a root; never the same twice
 running. One is enough up to seven squares, then a second. Never beside a wall, on a crust, on the heap, under a drop, where a petal lies, or in the way out. A crust that comes down on one breaks it.
@@ -77,7 +126,7 @@ Before the cure it lost two or three hearts a play there: the finger's hop comes
 **Beat 5 is up into the light** (the lead, 7:32 PM: the ordinary hand on Normal, seed 1, was out in 117 s, under the floor of two minutes): a doorway, a low roof with its middle stone cracked, he knocks it down and goes
 up through it; the three tiles with their petals; then a wall, and before it a second cracked stone (mine, not asked for): he stands on it and it takes him down to the way on. 8 s where it was 4. Sixty plays without a screen, two settings, three hands:
 121 s the quickest, all at the door; by finger 125 to 148 s, no heart lost.
-**The print lights before the finger moves** (the lead's wish). It did NOT until 7:05 PM: it filled over the whole breath of 2 s, and the finger bends away after 0.5 s, a quarter lit. Now it is full 0.2 s before; a test holds it. `print-before-finger.jpg`.
+**The print says go:** full as he lands on the finger, it runs out from its rim inward and is empty as the finger bends away (READ-1 waited on one that filled).
 **Three moments a line may wait on:** `dug:fell` (the first hall he digs has fallen), `dig:held` (he held a stone up and let go of it; it comes as he steps out of the picture, never in it), `face:<n>:top` (a face's stone is up; the level's faces from 0).
 
 ## What DIRECT-52 met by touch, and what was done

@@ -7,7 +7,8 @@ import { DIRECT_LEVELS } from './direct/registry.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { DUG_ROW, DUG_TOY, dugLayout, FALLEN_TOY, fallLayout, FIRST_FALLS } from './direct/dugHarness.ts';
 import type { DugHallPiece } from './pieces/dugHallPiece.ts';
-import { BAY, dugStep, HEAP, holeFaults, DUG, dugFaults, dugRoad, fallen, FALLS, hallOf, rockAt, SILL, thinOf, wholeHall, without, type DugFalls, leftOf, nodeKey, topOf, type DugHall, type DugHold, type DugNode } from './dugHall.ts';
+import { BAY, dugGrab, dugStep, HEAP, holeFaults, DUG, dugFaults, dugRoad, fallen, FALLS, hallOf, rockAt, SILL, thinOf, wholeHall, without, type DugFalls, leftOf, nodeKey, topOf, type DugHall, type DugHold, type DugNode } from './dugHall.ts';
+import { HAND_REACH } from './rope.ts';
 import { HANG_DROP } from './rope.ts';
 import { setDifficulty } from './difficulty.ts';
 import { playStep, roadTo, whereNow } from '../../tools/inspect/dugPlay.ts';
@@ -327,4 +328,15 @@ test('down his own shaft he slides: thumb down held, quicker the longer it goes,
   assert.equal(go(0), 0, 'thumb off: he holds'); assert.ok(Math.abs(go(1) - DUG.climb) < 1, 'and begins again');
   const k = shaft(1, true), q: DugHold = { on: 'wall', d: -1, hx: leftOf(k, 1), hy: 20, fresh: true };
   for (let i = 0; i < 40 && !q.turn; i++) { const a = q.hy; dugStep(k, q, { x: 0, y: 1, jump: false, lean: 0 }, dt); if (!q.turn) assert.ok(q.hy - a <= DUG.climb * dt + 0.01, 'a short one he climbs'); }
+});
+
+test('letting go of a roof (READ-1 hung there for half a minute): any jump does it, so does a fresh thumb down, and so does the one that took him round the corner if it stays down; a hop to the side never takes one', () => {
+  const h: DugHall = { x0: 0, y: 0, rows: ['...', '#.#', '...', '###'] }, dt = 1 / 30, still = { x: 0, y: 0, jump: false, lean: 0 } as const, on = (): DugHold => ({ on: 'roof', d: 1, hx: leftOf(h, 0) + 160, hy: topOf(h, 2), fresh: true });
+  for (const lean of [-1, 0, 1] as const) { const s = on(); dugStep(h, s, still, dt); assert.equal(dugStep(h, s, { ...still, jump: true, lean }, dt).off, 'drop', `a jump ${lean}`); }
+  const held = on(); held.fresh = false; let n = 0; while (!dugStep(h, held, { ...still, y: 1 }, dt).off && n++ < 90); assert.ok(Math.abs(n * dt - DUG.down) < 0.07, `held on, after ${(n * dt).toFixed(2)} s`);
+  const s = on(); s.fresh = false; for (let k = 0; k < 10; k++) assert.equal(dugStep(h, s, { ...still, y: 1 }, dt).off, null); dugStep(h, s, still, dt); assert.equal(dugStep(h, s, { ...still, y: 1 }, dt).off, 'drop', 'off and down again: at once');
+  // (his hands come up to the roof of the tunnel)
+  const x = 160, y = topOf(h, 2) + HAND_REACH, up = { up: true, down: 0, grounded: false };
+  assert.equal(dugGrab(h, x, y, { x, y: y + 12 }, { x: 0, ...up })?.on, 'roof', 'straight up he takes it');
+  for (const d of [-1, 1] as const) assert.equal(dugGrab(h, x, y, { x, y: y + 12 }, { x: d, ...up }), null);
 });
