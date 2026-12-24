@@ -8,17 +8,20 @@
  *   nothing  walking or swimming one way, or standing, with none of that. Petals and words do not count: he walks on through both
  *
  *   npx tsx tools/inspect/wayPace.ts --stage 6-4 [--setting easy] [--seed 1]
+ *   npx tsx tools/inspect/wayPace.ts --stage 7-1 --time quick|typical [--setting easy]        its seconds alone, as one line of JSON
  */
 import { pathToFileURL } from 'node:url';
 import { firstTimer } from './firsttimer.ts';
 import { CAST_BOTS } from './castBots.ts';
+import { closing, stirs } from './wayMovers.ts';
+import { handRun, WAY_HANDS, type Pace2 } from './wayHands.ts';
 import type { RealPlay } from '../../src/game/realPlay.ts';
 
 export const PACE = { /** a quick player's shortest, and the longest he may have nothing to do (s): eraRoll.ts RULES */ least: 120, quiet: 4, /** the most of a level that may be such stretches, and how long one is before it counts for that (s; analyze.ts NORMAL_GAP, EASY_GAP) */ share: 0.2, gap: { normal: 2, easy: 3 }, /** an animal is close (px) */ foe: { x: 260, y: 200 } } as const;
 export interface Quiet { x0: number; x1: number; y: number; t0: number; s: number }
 export interface Pace { bot: string; end: string; rescues: number; time: number; /** the longest first */ quiet: Quiet[] }
 
-interface Live { gameTime: number; camera: { x: number; y: number; viewportWidth: number; viewportHeight: number }; moments: readonly string[]; pieces: readonly { kind: string }[]; enemies?: ReadonlyArray<{ x: number; y: number; hp?: number; dead?: boolean; defeated?: boolean }>; currentStage: { zones?: ReadonlyArray<{ kind: string; x0: number; x1: number; top: number; bottom: number }> }; input: { state: { left: boolean; right: boolean; up: boolean; down: boolean } } }
+interface Live { gameTime: number; camera: { x: number; y: number; viewportWidth: number; viewportHeight: number }; moments: readonly string[]; pieces: readonly { kind: string }[]; enemies?: ReadonlyArray<{ x: number; y: number; hp?: number; dead?: boolean; defeated?: boolean }>; currentStage: { zones?: ReadonlyArray<{ kind: string; x0: number; x1: number; top: number; bottom: number }>; platforms?: ReadonlyArray<{ id: number; x: number; width: number }> }; standingOnId?: number; slideRun?: Parameters<typeof stirs>[5]; input: { state: { left: boolean; right: boolean; up: boolean; down: boolean } } }
 /** a box of the world (px) */
 interface Box { x0: number; y0: number; x1: number; y1: number }
 type Piece = { kind: string; guideDangers?(out: Box[]): void };
@@ -51,9 +54,9 @@ export class Watch {
   /** a real deed: he may rest again */
   deed(): void { this.spent = 0; }
   /** is this step of waiting something to do? Asked every step, `still` or not: `t` now, `view` his picture (world px) */
-  step(pieces: readonly Piece[], x: number, t: number, dt: number, still: boolean, view: Box): boolean {
+  step(pieces: readonly Piece[], x: number, t: number, dt: number, still: boolean, view: Box, /** something he has set going is on its way (wayMovers.ts) */ stir = false): boolean {
     const now: typeof this.seen = [];
-    let on = watched(pieces, x);
+    let on = stir || watched(pieces, x);
     pieces.forEach((q, piece) => {
       if (!q.guideDangers) return;
       this.out.length = 0;
@@ -88,9 +91,12 @@ export class Doing {
     if (e.moments.length !== this.moments) { this.moments = e.moments.length; on = true; }
     if (e.enemies?.some((q) => !q.dead && !q.defeated && Math.abs(q.x - p.x) < PACE.foe.x && Math.abs(q.y - p.y) < PACE.foe.y)) on = true;
     if (e.currentStage.zones?.some((z) => z.kind !== 'dark' && p.x > z.x0 - 120 && p.x < z.x1 + 120 && p.y > z.top - 60 && p.y - 80 < z.bottom)) on = true;
+    // (World 7's things: wayMovers.ts. Carried, he stands still though he moves)
+    const stir = stirs(e.pieces, p, dir, e.standingOnId ?? -1, (id) => { const q = e.currentStage.platforms?.find((z) => z.id === id); return q && q.x + q.width / 2; }, e.slideRun);
+    if (stir === 'deed') on = true;
     const c = e.camera, dt = Number.isNaN(this.t) ? 0 : e.gameTime - this.t;
     if (on) this.watch.deed();
-    if (this.watch.step(e.pieces, p.x, e.gameTime, dt, moved < 1.5, { x0: c.x, y0: c.y, x1: c.x + c.viewportWidth, y1: c.y + c.viewportHeight }) && !on) on = true;
+    if (this.watch.step(e.pieces, p.x, e.gameTime, dt, moved < 1.5 || (stir === 'watch' && !dir), { x0: c.x, y0: c.y, x1: c.x + c.viewportWidth, y1: c.y + c.viewportHeight }, stir === 'watch') && !on) on = true;
     this.t = e.gameTime;
     this.was = { x: p.x, y: p.y };
     return on;
@@ -105,11 +111,39 @@ export function quietOf(steps: ReadonlyArray<{ t: number; x: number; y: number; 
   shut(steps.length);
   return out.sort((a, b) => b.s - a.s);
 }
-/** the quick player's run: the expert, on Easy with Easy's rules (he has no Easy self of his own) */
+/** a carving he plays (pieces/picturePiece.ts): the stage's clock stands while he is in it, his does not */
+const inPicture = (e: Live): boolean => e.pieces.some((q) => q.kind === 'picture' && !!(q as unknown as { run?: unknown }).run);
+/** every step of a run, on his own clock: the stage's, and the time in a carving with it. In a carving he is doing something while his thumb is */
+class Steps {
+  readonly list: Array<{ t: number; x: number; y: number; on: boolean }> = [];
+  /** seconds in carvings */ pictures = 0;
+  private readonly doing = new Doing(); private was = NaN;
+  add(sim: Pick<RealPlay, 'p' | 'e'>): void {
+    const e = sim.e as unknown as Live, p = sim.p, pad = e.input.state, pic = inPicture(e);
+    if (closing(e.pieces)) return;
+    if (pic && e.gameTime === this.was) this.pictures += 1 / 30;
+    this.was = e.gameTime;
+    const on = this.doing.step(p, e);
+    this.list.push({ t: e.gameTime + this.pictures, x: p.x, y: p.y, on: on || (pic && !!(pad.left || pad.right || pad.up || pad.down)) });
+  }
+}
+/** the quick player's run: the expert, on Easy with Easy's rules (he has no Easy self of his own); a level no bot can read yet by its owner's sure hand (wayHands.ts) */
 export function paceOf(stage: string, setting: 'normal' | 'easy', seed = 1): Pace {
-  const who = { ...CAST_BOTS.expert.normal!, setting }, d = new Doing(), steps: Array<{ t: number; x: number; y: number; on: boolean }> = [];
-  const r = firstTimer(stage, seed, who, { cap: 1200, dotSetting: true, realInput: true, taps: true, onFrame: (sim) => { const e = sim.e as unknown as Live; steps.push({ t: e.gameTime, x: sim.p.x, y: sim.p.y, on: d.step(sim.p, e) }); } });
-  return { bot: 'expert', end: r.end, rescues: r.rescues, time: r.time, quiet: quietOf(steps) };
+  const steps = new Steps();
+  if (WAY_HANDS[stage]) {
+    const q = handRun(stage, setting, 'quick', seed, (sim) => steps.add(sim));
+    return { bot: "its owner's hand", end: q.out ? 'shrine' : q.at, rescues: 0, time: steps.list.at(-1)?.t ?? 0, quiet: quietOf(steps.list) };
+  }
+  const who = { ...CAST_BOTS.expert.normal!, setting }, r = firstTimer(stage, seed, who, { cap: 1200, dotSetting: true, realInput: true, taps: true, onFrame: (sim) => steps.add(sim) });
+  return { bot: 'expert', end: r.end, rescues: r.rescues, time: r.time + steps.pictures, quiet: quietOf(steps.list) };
+}
+/** how long a hand-made level takes a quick and a typical player, the time in its carvings with it (stageQuality.test.ts asks): the expert and the middle bot, or its owner's sure and his ordinary hand */
+export function timeOf(stage: string, setting: 'normal' | 'easy', w: Pace2, seed = 1): { by: string; out: boolean; time: number } {
+  const steps = new Steps();
+  if (WAY_HANDS[stage]) { const q = handRun(stage, setting, w, seed, (sim) => steps.add(sim)); return { by: "its owner's hand", out: q.out, time: steps.list.at(-1)?.t ?? 0 }; }
+  const bot = w === 'quick' ? 'expert' : 'middle', who = { ...(CAST_BOTS[bot][setting] ?? CAST_BOTS[bot].normal!), setting };
+  const r = firstTimer(stage, seed, who, { cap: 1200, dotSetting: true, realInput: true, taps: true, onFrame: (sim) => steps.add(sim) });
+  return { by: bot, out: r.end === 'shrine' && !r.rescues, time: r.time + steps.pictures };
 }
 /** what is wrong, in words */
 export function paceFaults(q: Pace, setting: 'normal' | 'easy'): string[] {
@@ -121,7 +155,8 @@ export function paceFaults(q: Pace, setting: 'normal' | 'easy'): string[] {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const arg = (k: string) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : undefined; };
-  for (const s of (arg('--setting') ? [arg('--setting')] : ['normal', 'easy']) as Array<'normal' | 'easy'>) {
+  if (arg('--time')) console.log(JSON.stringify(timeOf(arg('--stage')!, (arg('--setting') ?? 'normal') as 'normal', arg('--time') as Pace2, Number(arg('--seed') ?? 1))));
+  else for (const s of (arg('--setting') ? [arg('--setting')] : ['normal', 'easy']) as Array<'normal' | 'easy'>) {
     const q = paceOf(arg('--stage')!, s, Number(arg('--seed') ?? 1)), bad = paceFaults(q, s);
     console.log(`${arg('--stage')} ${s}: ${q.end}, ${q.time.toFixed(0)} s, lifted on ${q.rescues}x; quiet: ${q.quiet.slice(0, 5).map((k) => `${k.s} s at x ${k.x0}-${k.x1}`).join(', ')}\n  ${bad.length ? `RED: ${bad.join('\n       ')}` : 'whole'}`);
   }
