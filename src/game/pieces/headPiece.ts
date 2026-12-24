@@ -12,6 +12,7 @@ import { PHYS } from '../physics.ts';
 import { drawBreath, drawHead, drawHeadWindow } from '../headArt.ts';
 import { drawBar, drawBed, drawLamps, drawPlug, drawPost, drawTrap, drawWallFace, loadHeadRound } from '../headRoundArt.ts';
 import { drawRoller, loadTwoHeads, SEAT, twoHeadsReady } from '../twoHeadsArt.ts';
+import { drawHouse, drawHousePlain, houseHides, houseOf, loadHouse, type House } from '../houseStone.ts';
 import { HEAD_MOMENTS, headOpens } from '../headMoments.ts';
 import { HEAD, Pair, shutOf, TWO, type Ball, type HeadEvent, type HeadLaid } from '../headRoll.ts';
 
@@ -32,6 +33,8 @@ export class HeadPiece implements StagePiece {
   who: 0 | 1 = 0;
   on: HeadOn = 'waits';
   readonly log: HeadLog[] = [];
+  /** the house round it all */
+  private readonly house?: House; private readonly its: readonly Platform[] = [];
   private readonly tops: Platform[];
   private readonly roofs: Platform[];
   private readonly plug?: Platform;
@@ -45,7 +48,7 @@ export class HeadPiece implements StagePiece {
   private readonly swing = new Map<number, { a: number; v: number }>();
 
   constructor(readonly row: HeadLaid, platforms: readonly Platform[], private readonly easy: boolean) {
-    loadTwoHeads(); loadHeadRound(); this.pair = new Pair(row, easy); this.layers = row.second ? ['world', 'front', 'screen'] : ['world', 'front'];
+    loadTwoHeads(); loadHeadRound(); this.pair = new Pair(row, easy); this.layers = [...(row.house ? ['wall' as const] : []), 'world', 'front', ...(row.second ? ['screen' as const] : [])]; if (row.house) { loadHouse(); this.house = houseOf(row.house, row.path, row.end, platforms); this.its = platforms; }
     const at = (id?: number) => platforms.filter((p) => p.id === id);
     this.tops = [...at(row.id), ...at(row.id2)]; this.plug = at(row.plug)[0]; this.traps = (row.traps ?? []).flatMap(at); this.gone = this.traps.map(() => 0);
     this.roofs = platforms.filter((p) => !this.tops.includes(p) && p.id !== row.plug && p.type === 'solid' && !p.broken);
@@ -243,7 +246,11 @@ export class HeadPiece implements StagePiece {
     if (!twoHeadsReady()) { drawHead(ctx, x, y, turn, w.open, w.look, plain ? 0 : w.press, plain ? 0 : w.oh, n); return; }
     drawRoller(ctx, n, x, y, turn, { open: w.open, look: w.look, press: plain ? 0 : w.press, oh: w.oh > 0.6 ? w.oh : 0, sorry: w.oh > 0.6 ? 0 : Math.min(1, w.sorry * 2), glad: w.glad });
   }
+  /** no rain is painted behind the house's stone (houseStone.ts houseHides) */
+  hides(v: { x0: number; x1: number; y0: number; y1: number }) { return this.house ? houseHides(this.house, v) : null; }
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
+    // (on 'wall', behind the flags: on 'back' it hid all three of the ride's; the lead's play and thingsee, 12-24, as 7-2's old wall had)
+    if (layer === 'wall') { const v = host.view; if (this.house && !drawHouse(ctx, this.house, [v.x - 4, v.x + v.w + 4, v.y - 4, v.y + v.h + 4])) drawHousePlain(ctx, this.its); return; }
     loadTwoHeads(); loadHeadRound();
     const b = this.ball, v = host.view, y0 = v.y - 200, y1 = v.y + v.h / v.zoom + 300, P = this.pair, sees = (y: number, x?: number) => y >= y0 && y <= y1 && (x === undefined || (x > v.x - 760 && x < v.x + v.w / v.zoom + 760)); // (nor what is far to a side: the whole house was drawn from the hall)
     if (layer === 'screen') { for (const q of this.behind(v)) { const o = P.balls[q.n], w = this.looks[q.n]; drawHeadWindow(ctx, q.side < 0 ? 40 / v.zoom : v.w - 40 / v.zoom, q.y, 1 / v.zoom, q.side, () => this.one(ctx, q.n, 0, 0, o.turn, w, true), o.asleep, this.t + q.n); } return; }

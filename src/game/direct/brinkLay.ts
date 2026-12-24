@@ -31,6 +31,8 @@ export interface BrinkRoom extends BigRoom {
   keeps?: readonly string[];
   /** from each of them, the stone that is next and which way (roller.ts NextTable) */
   next?: NextTable;
+  /** the floor that is the great stone hand: x, up (its picture is 400 x 160) */
+  hand?: readonly [number, number];
   /** x0, x1, up at x0, up at x1: walked on, and the little one gets away on it */
   slope?: readonly [number, number, number, number];
   /** after its wall: a long way down, `long` px, `down` px, then `flat` px to the arms (stoneArms.ts). Its way out is then the wall beside them, at `down` under this floor */
@@ -58,7 +60,7 @@ export function layRoom(r: BigRoom & Partial<BrinkRoom>, X: number, F: number, s
     way: 1, holes: [], stones: r.stones.map((s) => ({ id: s.id, x: X + s.mid - s.size / 2, floor: F - s.up, size: s.size, ...(s.little ? { little: true as const } : {}) })),
     ...(r.hollow ? { hollow: { x: X + r.hollow[0], floor: F - r.hollow[1], of: r.stones.find((s) => s.little)?.id ?? '' }, gate: { x: X + r.w, w: WALL.w, h: wallH(r), floor: F - r.out } } : {}),
     edges: {
-      bounds: [X, X + r.w], cell: 80, base: F, view: [F - Math.max(...r.floors.map((f) => f[2])) - 90, F], ...(climbs.length ? { vines: climbs } : {}), ...(r.keeps ? { keeps: r.keeps } : {}), ...(r.next ? { next: r.next } : {}), ...(r.runs ? { runs: true as const } : {}),
+      bounds: [X, X + r.w], cell: 80, base: F, view: [F - Math.max(...r.floors.map((f) => f[2])) - 90, F], ...(climbs.length ? { vines: climbs } : {}), ...(r.keeps ? { keeps: r.keeps } : {}), ...(r.next ? { next: r.next } : {}), ...(r.runs ? { runs: true as const } : {}), ...(r.hand ? { hand: { x: X + r.hand[0], y: F - r.hand[1] } } : {}),
       ...(r.slope ? { slope: { x0: X + r.slope[0], x1: X + r.slope[1], y0: F - r.slope[2], y1: F - r.slope[3] } } : {}),
     },
   };

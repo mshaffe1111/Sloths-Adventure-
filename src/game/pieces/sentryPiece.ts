@@ -10,32 +10,35 @@ import type { Platform } from '../types.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import { sound } from '../audio.ts';
 import { drawGift, drawSentryMan, drawWindow, warmSentries } from '../sentryArt.ts';
-import { archesOf, drawGallery, type Arch } from '../sentryHall.ts';
+import type { LineBack } from '../courtWall.ts';
+import { hallCrumb, loadHall } from '../hallStone.ts';
+import { archesOf, drawGallery, drawGalleryWall, galleryWall, type Arch } from '../sentryHall.ts';
 import { SENTRY, Sentries, type Man, type SentryWay, type SentryEvent, type SentryRow } from '../sentryMan.ts';
 
 /** at the door he stands no longer than this till it opens (s) */
 const DOOR = 3.95;
-/** and with too few of them awake he has stood there so long, in all: then whoever was forgotten wakes by himself, and comes (s). Nobody is held at a door for good: there is no way back over the holes */
+/** and with too few of them awake he has been about it so long, in all: then whoever was forgotten wakes by himself, and comes (s). Nobody is held at a door for good: there is no way back over the holes */
 const FORGOTTEN = 6;
+/** ABOUT A DOOR is so near its plate (px, half a screen), whatever he does there: a child who waits hops, punches and wanders (READ-1, 12-24). Further off the time stands still */
+const ABOUT = 300;
 export class SentryPiece implements StagePiece {
   readonly kind = 'sentry';
-  readonly layers: readonly PieceLayer[] = ['world', 'front', 'screen'];
+  /** (the old wall, its arches and the faces are 'wall': behind the flags, the finds and the hearts, which were hidden by them; DIRECT-63 and ENG-W6LEAF, 12-24) */
+  readonly layers: readonly PieceLayer[] = ['wall', 'world', 'front', 'screen'];
   men: Sentries;
   readonly log: Array<{ t: number; what: SentryEvent['what'] | HeavyWhat | 'knock' | 'goodbye' | 'got' | 'has it'; who: number }> = [];
-  private hit = false; private looks = 0; private bye = false; private tock = 0;
+  private hit = false; private looks = 0; private bye = false; /** they have said their goodbye on sight: once is all, till he is put back */ private waved = false; private tock = 0;
   /** the piece he stands still on (its two ends), if the last sentry should be shoved up on to it: 7-9 says so */
   piece?: readonly [number, number];
-  /** what the guide may point at (stagePiece.types.ts): the face of the late one, on his way and in the picture; nobody else's */
-  readonly guideThings: Array<{ kind: 'sentry'; x: number; y: number }> = [];
-  private readonly face = { kind: 'sentry' as const, x: 0, y: 0 };
   /** the halls they come along in, by x: tiles, a plate, a door each; and which he is in now, or comes to next. What is said now, and until when */
   halls: HeavyHall[] = []; private at = 0;
   get hall(): HeavyHall | undefined { return this.halls[this.at]; }
   line: { text: string; until: number } | null = null;
-  private readonly told = new Set<string>(); /** he has stood at the door this long (s) */ private doorT = 0; /** and in all, at this door, however often he has turned round (s) */ private stood = 0; private bits: Array<{ x: number; y: number; vx: number; vy: number; t: number; sand?: true }> = [];
+  private readonly told = new Set<string>(); /** he has stood at the door this long (s) */ private doorT = 0; /** and been about it in all, whatever he did there (s) */ private stood = 0; private bits: Array<{ x: number; y: number; vx: number; vy: number; t: number; sand?: true }> = [];
   /** what the clean ones shake out of their moss for him: it floats down to him; how many he has */
   petals: Array<{ x: number; y: number; vy: number; t: number; got: boolean }> = [];
   constructor(readonly rows: readonly SentryRow[], private readonly easy: boolean, private readonly laid: readonly HeavyLaid[] = [], private readonly floors: readonly Platform[] = [], readonly ways: readonly SentryWay[] = []) { this.arches = ways.map((w) => archesOf(w, floors)); this.men = new Sentries(rows, easy); this.enter(); warmSentries(); }
+  /** the old wall it runs in, once its stones are in */ private backs?: LineBack[];
   /** the gallery over each way's hole */ readonly arches: readonly Arch[][];
   private enter() {
     if (this.ways.length) { this.men.ways = this.ways; this.men.arches = this.arches; }
@@ -72,28 +75,37 @@ export class SentryPiece implements StagePiece {
       for (const h of this.halls) if (h !== this.hall) this.tilesOf(h, dt, host, false);
       this.inHall(this.hall!, dt, host);
       // (through a door they need not hold: a breath, and they come along; and the next one is before him)
-      if (this.hall!.through && this.hall!.row.goOn) { this.men.release(); if (this.at < this.halls.length - 1) { this.at++; this.comesTo(); } else { this.men.plate = undefined; this.men.sill = this.hall!.row.sill; } }
+      if (this.hall!.through && this.hall!.row.goOn) { this.men.release(this.hall!.row.onSight ? SENTRY.heels : undefined); if (this.at < this.halls.length - 1) { this.at++; this.comesTo(); } else { this.men.plate = undefined; this.men.sill = this.hall!.row.sill; } }
     }
     this.shaken(dt, host);
-    const late = this.men.men.find((m) => m.late && m.phase === 'awake'), v = host.view; this.guideThings.length = 0;
-    if (late && late.x > v.x && late.x < v.x + v.w) { this.face.x = late.x; this.face.y = late.y - 48; this.guideThings.push(this.face); }
     this.men.men.forEach((m, i) => { if (m.gift?.got && !had[i]) { say('got', i); sound.playFlowerPickup(1); if (m.row.id) host.moment?.(`sentry:gift:${m.row.id}`); } });
     // (the foot of a spear on the floor as they walk, one for all of them)
     if (this.men.men.some((m) => m.goes || m.phase === 'inside')) { this.tock -= dt; if (this.tock <= 0) { this.tock = 0.42; sound.playLand(this.men.men.some((m) => m.goes) ? 0.1 : 0.05); } } else this.tock = 0.1;
     // he is over an edge they stop at: a breath from there, or as soon after it as he looks back at them (ruled 12-23)
-    const left = this.men.left(p), back = p.grounded && left.every((m) => (m.x - p.x) * p.facing > 0);
-    if (left.length) { this.looks += dt; if (back && this.looks >= this.men.breath && !this.bye) { this.bye = true; this.men.hats(); say('goodbye', -1); host.moment?.('sentry:goodbye'); } } else { this.looks = 0; if (!left.length) this.bye = false; }
+    const goodbye = () => { this.bye = true; this.waved = !!this.hall?.row.onSight; this.men.hats(); say('goodbye', -1); host.moment?.('sentry:goodbye'); };
+    // (or, where the level asks for it, as soon as he and all of them are in one picture)
+    if (this.hall?.row.onSight && !this.waved && this.men.atSill() && this.inPicture(host)) { goodbye(); sound.playStoneMoves(0.3); }
+    // (and while their moss is up the picture keeps them and him, as high and as wide as it is: never wider for it, he would be small)
+    if (this.waved) { const up = this.men.men.filter((m) => m.phase === 'moss'), x0 = Math.min(p.x, ...up.map((m) => m.x)) - 40, x1 = Math.max(p.x, ...up.map((m) => m.x)) + 40; if (up.length) host.focus({ x0, x1, y0: p.y - 100, y1: up[0].y }); if (up.length && x1 - x0 < host.view.w - 20) host.frame({ x0, x1, y0: p.y - 130, y1: p.y + 60 }); }
+    const left = this.men.left(p), back = p.grounded && (this.men.overThem(p, left) || left.every((m) => (m.x - p.x) * p.facing > 0)); // (straight over them he sees them all, whichever way he looks: DIRECT-63)
+    if (left.length) { this.looks += dt; if (back && this.looks >= this.men.breath && !this.bye && !this.waved) goodbye(); } else { this.looks = 0; if (!left.length) this.bye = false; }
+  }
+  /** he, and each of those who come along from his feet to his moss */
+  private inPicture(host: PieceHost): boolean {
+    const v = host.view, p = host.player, sees = (x: number, y0: number, y1: number) => x > v.x + 24 && x < v.x + v.w - 24 && y0 > v.y && y1 < v.y + v.h;
+    return sees(p.x, p.y - 60, p.y) && this.men.men.every((m) => !m.row.comes || m.phase === 'asleep' || sees(m.x, m.y - 110, m.y));
   }
   /** a line, once a play */
   private says(text: string, host: PieceHost) { if (this.told.has(text)) return; this.told.add(text); this.line = { text, until: host.t + 4 }; }
   private tilesOf(h: HeavyHall, dt: number, host: PieceHost, now: boolean) {
     const p = host.player;
-    for (const e of h.step(dt, { x: p.x, y: p.y, down: p.grounded }, this.men, now)) {
+    const ev = h.step(dt, { x: p.x, y: p.y, down: p.grounded }, this.men, now), door = ev.some((e) => e.what === 'opens');
+    for (const e of ev) {
       this.log.push({ t: host.t, what: e.what, who: e.at });
       if (e.what === 'cracks') sound.playCrumble();
       else if (e.what === 'breaks') { const c = h.tiles[e.at]; sound.playKnock(); host.shake(0.12); for (let i = 0; i < 10; i++) this.bits.push({ x: c.x0 + 8 + ((i * 41) % (c.x1 - c.x0 - 16)), y: c.floor + 6, vx: (i % 5 - 2) * 30, vy: -60 - (i % 3) * 40, t: 0 }); }
-      else if (e.what === 'one eye' || e.what === 'both') sound.playStoneMoves(0.4);
-      else if (e.what === 'opens') { sound.playKnock(); host.shake(0.2); host.moment?.(`heavy:open:${this.halls.indexOf(h) + 1}`); }
+      else if (e.what === 'one eye' || e.what === 'both') { if (!door) sound.playStoneMoves(0.4); }
+      else if (e.what === 'opens') { sound.playStoneDoor(); host.shake(0.2); host.moment?.(`heavy:open:${this.halls.indexOf(h) + 1}`); }
     }
   }
   /** the petals they shake out for him, and what flies about */
@@ -111,16 +123,17 @@ export class SentryPiece implements StagePiece {
     const p = host.player;
     this.tilesOf(h, dt, host, true);
     const w = h.row.words, q = h.row.plate, at = p.grounded && p.x > q.x0 - 60 && !h.open && Math.abs(p.vx) < 20;
-    this.doorT = at ? this.doorT + dt : p.x < q.x0 - 60 || h.open ? 0 : this.doorT;
+    const about = !h.open && p.x > q.x0 - ABOUT && p.x < h.row.door; if (about) this.stood += dt;
+    // (from then on his time at the door runs on, however he hops and wanders: they are not held up by it either)
+    const some = about && this.stood > FORGOTTEN; this.doorT = at || some ? this.doorT + dt : p.x < q.x0 - 60 || h.open ? 0 : this.doorT;
     const come = this.men.men.filter((m) => m.row.comes && m.phase !== 'asleep').length;
     // (THE FORGOTTEN FRIEND: he has done nothing wrong, and cannot get back to him. The nearest who sleeps on this side of the door wakes by himself, as many as are missing)
-    if (at && p.x < h.row.door) this.stood += dt;
-    if (this.stood > FORGOTTEN && at && p.x < h.row.door && come < h.wants) { const left = this.men.men.filter((m) => m.row.comes && m.phase === 'asleep' && m.x < h.row.door).sort((m, o) => Math.abs(m.x - p.x) - Math.abs(o.x - p.x))[0]; if (left) this.men.rouse(this.men.men.indexOf(left)); }
+    if (some && come < h.wants) { const left = this.men.men.filter((m) => m.row.comes && m.phase === 'asleep' && m.x < h.row.door).sort((m, o) => Math.abs(m.x - p.x) - Math.abs(o.x - p.x))[0]; if (left) this.men.rouse(this.men.men.indexOf(left)); }
     if (w && this.doorT > 3 && h.count < h.wants && come < h.wants) this.says(w.two, host);
     // (nobody stands with a still thumb: who is waited for at the door hurries; and whoever is still out of the picture as it gets late has come nearer meanwhile, whatever he was
     //  doing: the first in time for the face to take its breath, the last at four seconds. The lead, 12-23)
     this.men.haste = this.doorT > 0.3;
-    if (at) { const edge = this.leftOf(host) - 30, from = Math.min(edge, q.x0 - 100), need = (q.x0 + dentsOf(h.wants)[h.wants - 1] - from) / SENTRY.hurry; this.men.men.forEach((m, i) => {
+    if (at || some) { const edge = this.leftOf(host) - 30, from = Math.min(edge, q.x0 - 100), need = (q.x0 + dentsOf(h.wants)[h.wants - 1] - from) / SENTRY.hurry; this.men.men.forEach((m, i) => {
       if (!m.row.comes || m.stands || m.phase === 'asleep' || (m.late && (m.phase === 'hears' || m.phase === 'opens')) || m.x > from - 20) return; const by = m.phase === 'awake' || m.phase === 'inside' || m.pit ? DOOR - this.men.breath : DOOR; if (this.doorT <= by - need) return;
       this.men.bring(i, from - (this.men.men.some((o) => o !== m && Math.abs(o.x - from) < SENTRY.gap) ? SENTRY.gap : 0));
     }); }
@@ -134,12 +147,12 @@ export class SentryPiece implements StagePiece {
     const p = host?.player; if (!p || p.x < Math.min(...this.rows.map((q) => q.x))) { this.anew(); return; }
     // (put back somewhere on the way: the doors he is through stay open, and whoever stays at one; every tile is whole; and those who come along are with him)
     // (an open door before the place he is put back at is behind him, whether he has set foot past it or only flown through: else it would be shut on him for good)
-    const been = this.halls.map((h) => h.through || (h.open && p.x > h.row.door)), at = this.at, bye = this.bye; if (this.halls.length) { this.enter(); been.forEach((b, i) => { if (b) this.halls[i].staysOpen(); }); this.at = at; if (been[at] && this.halls[at].row.goOn) this.men.plate = undefined; else this.comesTo(); }
+    const been = this.halls.map((h) => h.through || (h.open && p.x > h.row.door)), at = this.at, bye = this.bye, so = this.stood; if (this.halls.length) { this.enter(); been.forEach((b, i) => { if (b) this.halls[i].staysOpen(); }); this.at = at; if (been[at] && this.halls[at].row.goOn) this.men.plate = undefined; else { this.comesTo(); this.stood = so; /* (who wanders into the hole before the door has waited all the same) */ } }
     const done = this.halls.find((h, i) => been[i] && !h.row.goOn); this.men.putBack(p.x, p.y, this.floors.length ? this.floors : host.platforms, this.halls.flatMap((h) => h.tiles), (m) => !!done && m.stands && Math.abs(m.x - done.row.door) < 260);
-    this.bye = !!done && bye; this.looks = 0; this.doorT = 0; this.stood = 0; this.hit = false; for (const f of this.petals) if (!f.got) Object.assign(f, { x: p.x, y: p.y - 90, vy: 0 });
+    this.bye = !!done && bye; this.waved = false; this.looks = 0; this.doorT = 0; this.hit = false; for (const f of this.petals) if (!f.got) Object.assign(f, { x: p.x, y: p.y - 90, vy: 0 });
   }
   /** all as it was at first */
-  private anew() { const was = this.men; this.men = new Sentries(this.rows, this.easy); this.petals = []; this.enter(); was.men.forEach((m, i) => { if (m.gift?.got) { const n = this.men.men[i]; n.given = true; } }); this.looks = 0; }
+  private anew() { const was = this.men; this.waved = false; this.men = new Sentries(this.rows, this.easy); this.petals = []; this.enter(); was.men.forEach((m, i) => { if (m.gift?.got) { const n = this.men.men[i]; n.given = true; } }); this.looks = 0; }
 
   /** who is out of the picture and wanted, and on which side: a small round window at that edge shows him: down in the sand; walking on, while he is waited for at the door; and, when
    *  Pokey has stood there three seconds, the one who still sleeps. Never one past the shut door: he cannot get to him (READ-1) */
@@ -157,15 +170,19 @@ export class SentryPiece implements StagePiece {
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
     if (layer === 'screen') { if (this.hall && !(this.hall.through && !this.hall.row.goOn)) this.drawLeft(ctx, host); return; }
     const v = host.view, a = v.x - 80, b = v.x + v.w / v.zoom + 80;
-    if (layer === 'world') {
+    if (layer === 'wall') {
+      if (this.ways.length && loadHall()) { this.backs ??= this.ways.map(galleryWall); this.backs.forEach((q, i) => { if (q.x < b && q.x + q.w > a) drawGalleryWall(ctx, this.ways[i], q, v.y + v.h + 60); }); }
       for (const [i, w] of this.ways.entries()) if (w.x0 < b && w.x1 > a) drawGallery(ctx, this.arches[i], this.men.men.filter((m) => m.phase === 'inside' && m.way!.i === i), host.t, a, b);
       for (const w of this.ways) for (const x of [w.x0, w.x1]) if (x > a && x < b) drawDoorway(ctx, x, w.floor);
+      for (const h of this.halls) if (h.row.door < b && h.row.door + 240 > a) drawHallDoor(ctx, h);
+      return;
+    }
+    if (layer === 'world') {
       for (const h of this.halls) {
-      if (h.row.door < b && h.row.door + 240 > a) drawHallDoor(ctx, h);
       if (h.row.plate.x0 < b && h.row.plate.x1 > a) drawPlate(ctx, h);
       for (const c of h.tiles) if (c.x0 < b && c.x1 > a) drawTile(ctx, c, host.t);
       }
-      for (const q of this.bits) { ctx.fillStyle = q.sand ? '#d6c79f' : '#8d8472'; ctx.globalAlpha = Math.max(0, 1 - q.t / 0.8); ctx.fillRect(q.x - 4, q.y - 4, 9, 9); } ctx.globalAlpha = 1;
+      for (const [i, q] of this.bits.entries()) { ctx.fillStyle = q.sand ? '#d6c79f' : '#8d8472'; ctx.globalAlpha = Math.max(0, 1 - q.t / 0.8); if (!hallCrumb(ctx, i % 3 !== 0, q.x, q.y, q.sand ? 1 : 1.5)) ctx.fillRect(q.x - 4, q.y - 4, 9, 9); } ctx.globalAlpha = 1;
     }
     if (layer === 'front') for (const f of this.petals) if (!f.got) drawHallPetal(ctx, f.x + Math.sin(f.t * 5) * 9, f.y, f.t);
     for (const m of this.men.men) { if (m.phase !== 'inside' && m.x > a && m.x < b && (layer === 'front') === (m.phase === 'opens' || m.phase === 'moss')) drawSentryMan(ctx, m, host.t + m.row.x * 0.013); if (layer === 'world' && m.gift && m.gift.x > a && m.gift.x < b) drawGift(ctx, m.gift); }

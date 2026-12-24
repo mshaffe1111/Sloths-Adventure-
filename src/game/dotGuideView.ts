@@ -52,8 +52,8 @@ export interface GuideBush extends GuideThing {
 }
 /** one of World 5's pieces Dot can point at (w5Play.ts guideThings): a cocoon's middle, a closing orchid's cup, or the Seamstress */
 export interface GuideW5 extends GuideThing {
-  /** ('butler': a butler's FACE, where his own line's card points, speaker.ts; 'flicker', 'otter', 'sentry': him, where he is now) */
-  kind: 'cocoon' | 'orchid' | 'seamstress' | 'butler' | 'flicker' | 'otter' | 'sentry';
+  /** ('butler': a butler's FACE, where his own line's card points, speaker.ts; 'flicker', 'otter': him, where he is now) */
+  kind: 'cocoon' | 'orchid' | 'seamstress' | 'butler' | 'flicker' | 'otter';
   /** a cocoon already punched open: nothing to point at */
   done?: boolean;
 }
@@ -134,7 +134,8 @@ export interface GuideView {
   dotAway?: boolean;
   /** 7-4's slide (w7SlideRun.ts): the view is behind Pokey's back, and no story aside covers the flume ahead */
   slide?: boolean;
-  /** the stage names its places and the lost watch helps (lostWatch.ts, ENG-37B): the back-and-forth stuck watch keeps quiet (one voice) */
+  /** the stage names its places and the lost watch helps (lostWatch.ts, ENG-37B): the back-and-forth stuck watch keeps quiet (one voice); so it does where a piece
+   *  helps him itself (StagePiece.helps) */
   lostWatch?: boolean;
   levelH: number;
   enemies: readonly GuideEnemy[];

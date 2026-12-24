@@ -188,7 +188,8 @@ export class GolemPiece extends CopyHandPiece {
   /** a ring is broken: a breath later they lift their mosses */
   private ring() { this.hats = this.it.t + this.it.breath; }
   /** at every crack he shuts his eyes and sighs, and each time he is a little happier */
-  private sighs() { this.sigh = RUNE.itch.sighs; this.happy = Math.min(1, this.happy + 0.14); this.itchy = -1; sound.playStoneSigh(); }
+  /** (`laughs`: he laughs at this one, and does not sigh and laugh at once) */
+  private sighs(laughs = false) { this.sigh = RUNE.itch.sighs; this.happy = Math.min(1, this.happy + 0.14); this.itchy = -1; if (!laughs) sound.playStoneSigh(); }
   /** HE BEGINS HIMSELF, if nobody does: two taps on the floor, and he waits (the lead, 12-23: no word) */
   private stepAsks(dt: number, host: PieceHost) {
     const it = this.it, A = RUNE.asks;
@@ -301,11 +302,11 @@ export class GolemPiece extends CopyHandPiece {
       if (e.what === 'slab') { this.floors[e.i].broken = true; sound.playCrumble(); host.shake(0.6); this.puff(H.mid(e.i), F + 10, 12); this.feels = { i: e.i, t: 4 };
         // (standing on it still, he rides it down, on his back: he is not thrown clear)
         if (this.limp && p.y < F + 8 && Math.abs(p.x - H.mid(e.i)) < U.w) { (this as unknown as Inside).roll = { vx: (H.mid(e.i) - p.x) * 3, up: false }; p.vx = 0; p.vy = 40; } }
-      else if (e.what === 'lies') { for (const q of this.fallen[e.i]) q.broken = false; sound.playRock(); this.puff(H.mid(e.i), F + U.deep - 14, 8); }
+      else if (e.what === 'lies') { for (const q of this.fallen[e.i]) q.broken = false; sound.playRockFalls(2); this.puff(H.mid(e.i), F + U.deep - 14, 8); }
       else if (e.what === 'bursts') { sound.playKnock(); sound.playCrumble(); for (const s of [-1, 1]) this.puff(H.mid(e.i) + s * 24, F + U.deep - 14, 7); }
       else if (e.what === 'gives') { this.gives = { i: e.i, t: 2.6 }; sound.playCrumble(); host.shake(0.3); for (const k of [-1, 0, 1]) this.bits.push({ x: H.mid(e.i) + k * 16, y: F + 36, vx: k * 6, vy: 10 + 20 * Math.abs(k), t: 1.1 }); }
       else if (e.what === 'bits') { for (const q of this.fallen[e.i]) q.broken = true; sound.playCrumble(); this.puff(H.mid(e.i), F + U.deep - 14, 12); }
-      else if (e.what === 'place') { sound.playCrumble(); sound.playStar(H.places.filter((k) => H.broken[k]).length - 1); this.flash = 1; this.puff(H.mid(e.i), F + U.deep - 50, 14); this.sighs(); }
+      else if (e.what === 'place') { sound.playCrumble(); sound.playStar(H.places.filter((k) => H.broken[k]).length - 1); this.flash = 1; this.puff(H.mid(e.i), F + U.deep - 50, 14); this.sighs(H.done); }
       else if (e.what === 'tock') sound.playKnock();
       else if (e.what === 'done') { f.part = 'after'; this.since = 0; this.from = null; this.told.push({ t: it.t, what: 'he laughs' }); this.ring(); }
       else if (e.what === 'hurt') { if (e.by === 'slab') this.tumble(p.x < e.x ? -1 : 1, 160); if (!e.free) this.hurt = { amount: 1, fromX: e.x, hold: true }; }

@@ -9,7 +9,7 @@ import type { RealPlay } from '../../src/game/realPlay.ts';
 import { chairToy } from '../../src/game/direct/chairsToy.ts';
 import { SEVEN } from '../../src/game/direct/openDoorHarness.ts';
 import { EIGHT, NINE } from '../../src/game/direct/crackHarness.ts';
-import { BACK_71, build71, KEEP_71, LEVEL71_TOY, LONG_71, LOOSE_71, WALL_71, WIDE_71, Y71 } from '../../src/game/direct/level71.ts';
+import { BACK_71, build71, KEEP_71, LEVEL71_TOY, LONG_71, LOOSE_71, STARTS_71, WALL_71, WIDE_71, Y71 } from '../../src/game/direct/level71.ts';
 import type { Setting } from '../../src/game/direct/lay.ts';
 import type { FacePiece } from '../../src/game/pieces/facePiece.ts';
 import type { CrackPiece } from '../../src/game/pieces/crackPiece.ts';
@@ -107,6 +107,7 @@ export function playRoad(setting: Setting, who: Who, seed: number, eye?: (s: See
   // 8, by the tile (the first try, too late, is played as it is meant)
   const E = EIGHT, X8 = Y71.eight, up = (k: number) => G - E.step * k, row = [floorAt(sim, X8 + 20, G), ...E.ledges.slice(0, 6).map((x, k) => floorAt(sim, X8 + x + 10, up(k + 1))), floorAt(sim, X8 + E.way.x0 + 10, up(7))];
   const r8 = s.face.runs[FACES.eight];
+  h.run(X8 + 60); // (over the low stone after J's gate)
   if (!knows) {
   h.walk(X8 + E.face, 40, 20);
   for (let k = 0; k < 40 && r8.phase === 'shut'; k++) h.frame({});
@@ -125,6 +126,7 @@ export function playRoad(setting: Setting, who: Who, seed: number, eye?: (s: See
   beat('8');
   // R: he runs, and jumps where the road ends; no rest; who falls goes back by the gully
   const Z = LOOSE_71, F = Y71.loose, Q = KEEP_71, QX = Y71.keep, start = floorAt(sim, F + 100, TOP);
+  h.run(F - 60); // (over the low stone after 8's gate)
   const flow = (to: number): boolean => {
     let slow = -1;
     for (const until = sim.t + 10; sim.t < until && sim.p.y < TOP + 40; ) {
@@ -184,6 +186,15 @@ export function playRoad(setting: Setting, who: Who, seed: number, eye?: (s: See
   if (!h.run(Y71.door + 40, 30)) return end('the quiet end');
   beat('10');
   return end('out', true);
+}
+
+/** J alone, the first time, as playRoad comes to it: off the top of the wall on to a face he had not seen, and on. Through, or before a gate that has shut. `late` s more on the face than his hand
+ *  takes (ENG-BOTS2's count, 12-24: with 1.5 s of rest one frame more decided it for a sure hand) */
+export function longRun(setting: Setting, who: Who, seed: number, late = 0): boolean {
+  const s = road71(setting), h = new Runner(s, HANDS[who].late, seed), run = s.face.runs[FACES.long], gate = Y71.j + LONG_71.gate, from = STARTS_71.J;
+  s.sim.stand(from.x, from.floor);
+  h.run(Y71.j + LONG_71.face - 20); h.walk(Y71.j + LONG_71.face, 30, 12); h.see(); h.wait(late);
+  return h.run(gate - 60) && h.wait(3, () => run.up >= 94) && h.run(gate + 80, 3);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

@@ -95,6 +95,17 @@ There is no expert for Easy. The quickest hand's middle of 2:02 is the lead's ye
 A child pays LESS than when the lead passed it (0.7 a run, was 2.1): the dip teaches the leaving, and a face that is awake holds him at once. Wider hops do not bring it back: the level's own checks refuse two of three tried, and the
 third lifted the clumsiest on in 4 runs of 14 while the child paid 0.9.
 
+**Two landings (12-24, the lead: "about 8 s more for a quick player on Normal ... one more thing to judge in the crossing itself").** The bank between the crocodile's row and the panther's in the second crossing is ground only on the right
+(x 5 to 8), the one above it only on the left (x 0 to 3): from one to the other he walks two squares beside the panther's feet (stills/two-landings-*). Easy keeps its whole lower bank.
+| ENG-BOTS2's 24 seeds, expert, Normal | quickest | middle | under two minutes |
+|---|---|---|---|
+| before | 112 | 118 | 14 of 24 |
+| now | 130 | 143 | 0 of 24 |
+
+A child on the whole level, 40 runs before and 40 now, the same seeds: 39 at the door both times, middle 3:30 and now 3:45, put out of a carving 17 times and now 13, 1.25 hearts a run both times (over these 40; the 12 seeds counted above give 0.7).
+Thrown out on the way here: one more row of feet (a child put out four times as often); an
+upper landing one square wider (two of 24 still under two minutes).
+
 **READ-1's six (12-23), all in**
 1. An awake face carries him from that frame (ENG-W6LIGHTS b15d0bc22). 2. No double jump past his stair: the gate, a thick wall with its way in at the foot; 2 of 768 leaps touch none of the five. 3. Thrown out of a carving, one breath of
 standing still opens it again. 4. His own chair is the plug of a shaft: all ten look at him, one breath, and it goes down with him to the door (360 hops off the tenth: 162 in the room by his chair, 198 back on the tenth, 0 without it).
@@ -109,10 +120,12 @@ and the tenth's chair is always the far right corner. Before, he walked along th
 - **7-3 COUNTS in gray (the lead, 12-23, 11 PM), on 085ac802600b9fdca5b85da0bab252019ddfeb3e.** What is still gray, with sizes: PAINT.md.
 - **ART-W6's old court wall is in** (28901081b; the lead's yes, 11:12 PM): the gate on its arch, the shaft's wall, the mass over the last room. Looks only, no box moved. The bank's flag stands in the arch, pole and cloth whole between its piers.
   Played by touch to the door: upright 2:15, sideways 2:28 with two wrong on purpose, Easy with a slow thumb 2:35, no hearts lost. Draw check plain and with the carvings open, both ways up. Child 12 of 12, kid 14 of 14, times as before.
-- **THE SNAIL is in** (the lead, 12-24): w7_snail at x 3,746, floor 1,220 on Normal (3,621 on Easy), on the sill between the two fives, at the foot of the shaft's wall. Off the way up, under nothing that moves, a touch takes it. Dot's hint is the lead's: "The Hollow Crowns. Ten chairs, and not one is for him."
+- **THE SNAIL is in** (the lead, 12-24): w7_snail at x 3,816, floor 1,220 on Normal (3,691 on Easy; both 70 further right since the bank is longer), on the sill between the two fives, at the foot of the shaft's wall. Off the way up, under nothing that moves, a touch takes it. Dot's hint is the lead's: "The Hollow Crowns. Ten chairs, and not one is for him."
   By touch (`crownsplay.mjs --snail`): fetched, and on to the door, upright, sideways and on Easy, no hearts lost. In gray it is a dark flower; stills/snail-* are with the gray switched off.
-- **NEXT, speed** (ENG-LIGHT, 12-23): pick their one commit ca020147f07882c331d85db9f588a3a46bc323f2 and put `lean: true` beside `gray: true` in level73.ts's layout. REPORTED by them on 1e2b0369f with the ten friends in: upright 1.25 falls to 0.58 of 4-3
-  (bar 1.2); the dimmed hall behind an open carving 22 to 6.3 ms a frame. Not in yet, and not measured on the newest version. After it: the draw check with the carvings open, and a look at an open carving both ways up.
+- **Speed:** ENG-LIGHT's switch is in (`lean: true`, with ENG-W6MUD's channel). NOT measured on this version.
+- **Painted:** PAINTED.md says what reads wrongly with the gray off, and what is cured.
+- **OPEN, the engine's (the lead, 12-24):** on a phone that has never seen it, the shrine's LESSON ("Reach the shrine to finish the stage.") comes on the tenth chair and stays up over his own chair and all ten looking. lessons.ts goalAskable asks it
+  599 to 748 px from the door as the crow flies; the tenth is 660 away, with a wall and a ride between. Cause and a tried diff are with ENG-W6A: tools/goalLesson.mts, tools/goal-lesson.trial.patch.
 - The giants' shins are not built.
 - "Who did I sit down next?" is in: said and read whole in all 5 of 12 child's runs with three wrong or more, never in the other 7 (`npx tsx tools/inspect/crownsLines.ts --wrong`).
 - **PASSED IN GRAY by the lead, 9:03 PM,** played whole both ways up on 5808d161c: 2:34 upright with one heart lost at the second chair over the water, 2:45 sideways with two wrong answers and none. READ-1 reads it cold next.

@@ -119,7 +119,7 @@ export interface GeneratedStage {
   arena?: { left: number; right: number; floor: number };
   /** mid-level respawn flags (Mario-style). `order`: the order he meets it in, on a stage laid as a LOOP (direct/lay.ts DirectLayout
    *  `flagsMet`: the way runs both ways in x, so a flag counts as further by this, never by x: gen2/tower.ts flagFurther). Unset: by x */
-  checkpoints?: Array<{ x: number; y: number; reached: boolean; order?: number; /** a swimmer passing under it takes it too, at any depth [ENG-W6TIDE] */ swim?: true; /** a golden orchid post, drawn by its own piece (w5Dare.ts) [ENG-W5F] */ post?: true; /** it saves nobody now: its orchid is taken, or it is wilted [ENG-W5F] */ closed?: true }>;
+  checkpoints?: Array<{ x: number; y: number; reached: boolean; order?: number; /** its piece draws it, when it is there to see (7-10's, in round two; ENG-W6LEAF) */ own?: true; /** a swimmer passing under it takes it too, at any depth [ENG-W6TIDE] */ swim?: true; /** a golden orchid post, drawn by its own piece (w5Dare.ts) [ENG-W5F] */ post?: true; /** it saves nobody now: its orchid is taken, or it is wilted [ENG-W5F] */ closed?: true }>;
   /** 5-5's golden orchid posts, teapot steam and hanging baskets (w5Dare.ts; pieces/darePiece.ts) [ENG-W5F] */
   dare?: import('./w5Dare.ts').DareLaid;
   /** y of the water/pit surface; falling below it costs a life */
@@ -184,10 +184,16 @@ export interface GeneratedStage {
   room?: { x0: number; x1: number };
   /** THE HALLS HE DUG (dugHall.ts; pieces/dugHallPiece.ts; direct/lay.ts Beat.dug; ENG-W6LIGHTS): he holds any side of any square of it */
   dug?: import('./dugHall.ts').DugHall[];
+  /** drawn lean (direct/lay.ts DirectLayout.lean, lean.ts; ENG-LIGHT) */
+  lean?: true;
   /** Dot is away for the whole level (direct/lay.ts DirectLayout.dotAway; ENG-W6LIGHTS): the engine says none of its own lines */
   dotAway?: true;
   /** the hour turns as he goes (hourRow.ts, ENG-LIGHT) */
   hours?: readonly import('./hourRow.ts').HourStop[];
+  /** ... or at a moment, once: as he comes out (hourRow.ts HourOut, SCOUT-W6) */
+  hourOut?: import('./hourRow.ts').HourOut;
+  /** where a first-time lesson waits (lay.ts Beat.lessonsWait) */
+  lessonsWait?: ReadonlyArray<{ x0: number; x1: number }>;
   /** the shrine says nothing as he steps in (lay.ts) */
   shrineQuiet?: true;
   /** or far off from here to here (dotAway.ts) */
@@ -310,14 +316,16 @@ export interface GeneratedStage {
   standInHeads?: import('./pieces/standInHeadsPiece.ts').StandInHead[];
   /** rooms seen whole while he is in them (direct/lay.ts Beat.whole, run by pieces/wholePiece.ts) */
   wholes?: import('./pieces/wholePiece.ts').WholeRoom[];
-  /** what stands far off in a gray toy (direct/lay.ts Beat.farGray; pieces/farGrayPiece.ts) */
-  farGray?: import('./pieces/farGrayPiece.ts').FarGray[];
+  /** what stands far off (direct/lay.ts Beat.afar; pieces/afarPiece.ts) */
+  afar?: import('./pieces/afarPiece.ts').Afar[];
   /** the walls of chairs, and chairs alone (chairWall.ts; direct/lay.ts Beat.chairWalls, Beat.loneChairs; pieces/chairWallPiece.ts) (ENG-W6LIGHTS) */
   chairWalls?: import('./pieces/chairWallPiece.ts').ChairWallLaid[];
   /** the ceilings that stop his head (ceilingStone.ts; direct/lay.ts Beat.ceilings; pieces/ceilingPiece.ts) (ENG-W6LIGHTS) */
   ceilings?: import('./pieces/ceilingPiece.ts').CeilingLaid[];
   /** the plain beams that stop his head (beam.ts; direct/lay.ts Beat.beams; pieces/beamPiece.ts) (ENG-W6LIGHTS) */
   beams?: import('./pieces/beamPiece.ts').BeamLaid[];
+  /** (ENG-W6MUD) oldHouse.ts */
+  houses?: import('./oldHouse.ts').HouseRow[];
   /** the tree of night animals (nightTree.ts; direct/lay.ts Beat.nightTree; pieces/nightTreePiece.ts) (ENG-W6LIGHTS) */
   nightTree?: import('./pieces/nightTreePiece.ts').NightTreeLaid;
   loneChairs?: import('./pieces/chairWallPiece.ts').ChairLaid[];

@@ -321,3 +321,34 @@ He sees a strip of ribbon carved in the picture, bottom left, under the cat that
 - Put back past the halls they are as he dug them; only a crust that went under him is whole again (tested: a life lost in beat 5).
 - With 7-6 in its real place the flag test is green. levels.test.ts is red for 7-8 (its exit, on this older base) and for a missing seed row for 7-6, which ENG-W6A's registration brings or not.
 - By finger, real app, both ways up: ordinary Normal seed 2 142 / 140 s, child Easy seed 3 164 / 256 s; no heart lost, no page error.
+
+### The flag test, as the lead ruled it (12-24)
+
+**What I first gave as the proof was weak.** The "minute of wild thumbs in 18 halls" ran from the sill, and the thumbs ran about on the hall's roof: in the run I looked into he was never lower than one row in 20 s. My planted hurt in the second row did not go red, and that is how I found it (eab8f5ca4 was pushed with that test red). Now he is set down on EVERY floor of the hall he dug, and goes wild from each.
+
+A hall's width is left out of a gap only when (a) nothing in it can cost him: `direct/hallCosts.ts` digs every hall of every stage in the list, two hands, both settings, and lets his thumb go wild for 3 s from every floor in it, in levels.test.ts itself; (b) a flag stands within 300 px past its way out; (c) it is the only hall in the gap. Planted red: something that hurts from the second row down, or in one single square of the lowest row; its foot gone; something that puts him back; no flag past it; two halls in one gap. directLevel76.test.ts keeps the long run, 10 s from every floor, three hands: no heart, no fall out of it, no set-back. On this branch no hall is in the list, for 7-6 is registered in ENG-W6A's tree; I put it in its place for the run and took it out again.
+
+### The ribbon is a bow (the lead, 12-24)
+
+`src/game/bowArt.ts`, one drawing for both places, the carving and the hall: two loops, a knot, two short tails, the same blue. ribbon-blue.webp is gone. Drawn in code: ENG-W6MUD paints it with 7-6, and then theirs takes its place. By finger, real app, both ways up, child Normal seed 2: dug up, fetched, its card shut, at the door; no heart lost, no page error. **Nobody cold has seen the bow.** READ-2 on the strip before it: seen second of all, "a ribbon or a scarf", and they would go for it before the face. Pictures: `bow.jpg`, `second-dig.jpg`.
+
+## 7-6 in paint, and something for the thumb to do (12-24, 2:28 PM; on ENG-W6MUD's f9322b358)
+
+- **A dead thumb, found by ENG-W6MUD's film and mended:** in the corner of a wall and a roof, "left" with "up" still held did nothing at all, and "left" alone nothing from 7 px under the roof on. He hung there 20 s. Now the thumb away from the wall takes him along the roof, from up to 26 px under it, up held or not (dugHall.ts `DUG.corner`; dugHall.test.ts). It was there before the paint, in all three halls.
+- **ENG-BOTS2's pace test** (their 5-way-hands.patch on my tree): before, 5.9 s and 4.2 s with nothing to do and 26 in 100 of the level in such stretches on Normal; now whole on both settings: 3.9 s the longest, 18 in 100.
+- The cure: a fallen lintel of old court stone lies across the way, past each hall's way out, and one in the empty hall at the start. A plain hop. 54 high: under 50 the game lets him walk through a stone.
+- **What that changes, for the lead to know:** the empty hall is not quite empty any more, and whoever only holds right from the first step no longer comes to the first picture by itself: he stands at the lintel till he hops. Three tests held right there and hop once now (shutHall, w7Moments, directLevel76). The two runs on the list alone would have left 21 in 100, over the fifth.
+- Finger, real app, painted, both ways up: ordinary Normal seed 2 154 / 156 s with the ribbon, 0 hearts; child Easy seed 1 166 / 160 s, one miss on the last floor upright (Easy: put back, no heart); before the dead thumb's cure ordinary Normal seed 1 twice, 148 / 148 and 137 / 136 s. No page error.
+- Red in levels.test.ts and not 7-6's: 6-7 has a walk-under slot at x 5498 on this base.
+- NOT run on this hash: draw check, paintcheck, the bots.
+- Seen as its builder, on 193 stills of ordinary Normal seed 1 (150 / 152 s, 0 hearts), pictures `painted-upright.jpg`, `painted-sideways.jpg`, `painted-four-sideways.jpg`, `painted-three-upright.jpg`: the bow is the one blue thing in the rock; his floors, holds and ways out read at once. One small thing for the painter: the light line on a lintel's top sticks out past its two ends.
+
+### His world stays dimmed round the picture (the lead's third cure, 12-24)
+
+From the picture's last frame till the hall opens, the stage lies round it just as it did while he dug: the same picture, at the same place, no darker (pictureRun.ts `world`; dugHallPiece.ts drawFall). It was one flat slate. And it is kept as sharp as the screen, up to two px a css px (it was half a px, the "big dots"); on a phone in lean it stays small and soft, as before. Tested (pictureWorld.test.ts), draw check 7-6 PASS both ways up with it. Finger: ordinary Normal seed 3, both ways up. The frame times on a real weak phone are not measured. Pictures: falls-in-its-world-upright.jpg, -sideways.jpg.
+
+### A slow thumb on his own walls (12-24, 3:20 PM)
+
+On a wall he dug, a slide to the side did nothing unless it was quick (the tree trunk's guard against a climbing thumb that drifts, CT-4), and a finger that then lay still never got anything. My finger hung on it sideways twice in four runs in hall 2 (child, seed 3); READ-1 found it cold in hall 3 (60 px left, held 1.5 s: nothing). Now such a wall reads a slide as a climbing net does (engine.ts `onNet`). dugTouch.test.ts plays it through the whole touch chain: 80, 300 and 700 ms, both widths; a drifting thumb still climbs straight up, a flick up and over still leaps; the cure taken out, it is red. After it: child Normal seed 3, both ways up, at the door, 213 / 219 s, no heart lost.
+
+Beat 8's hanging wall let him jump up into its foot: `roof: true` (tested, both settings).

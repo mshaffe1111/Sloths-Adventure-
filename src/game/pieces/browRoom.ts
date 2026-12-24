@@ -132,12 +132,12 @@ export class BrowRoom {
   }
 
   draw(c: CanvasRenderingContext2D, host: PieceHost) {
-    const s = this.run, his = host.player.x - this.at.x;
+    const s = this.run, his = host.player.x - this.at.x, v = host.view, see = [v.x - this.at.x - 4, v.x + v.w - this.at.x + 4, v.y - this.at.y - 4, v.y + v.h - this.at.y + 4];
     c.save();
     c.translate(this.at.x, this.at.y);
-    drawBrow(c, s, this.look, his);
+    drawBrow(c, s, this.look, his, see);
     drawLedge(c, this.ledge);
-    drawBrowWalls(c);
+    drawBrowWalls(c, see);
     s.three.forEach((q, i) => drawSentry(c, {
       i, x: q.x, f: s.done || !this.coming ? (his < q.x ? -1 : 1) : 1, wait: 0, goes: q.goes, look: s.back > 0.5 ? 1 : s.back > 0 || waits(s) ? 2 : 0, lookT: 0, round: 0, hop: 9,
       // (the moss goes up a second time, and stays up)

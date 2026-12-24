@@ -890,10 +890,10 @@ export default function App() {
     // drawn from it; a load that fails or stalls plays the stage's stand-in, a proven layout too: gen2/seedList.ts seedListSettled)
     void Promise.all([readyToStart(lvl, canvasRef.current, inPlay), seedListSettled(lvl.id)]).then(() => {
       at.ready = performance.now();
-      if (seq !== launchSeq.current) return;
+      if (seq !== launchSeq.current) { unwatch(); return; }
       // Slight delay to allow canvas element mounting
       launchTimer.current = window.setTimeout(() => {
-        if (!canvasRef.current || !inputEngineRef.current) return;
+        if (!canvasRef.current || !inputEngineRef.current) { unwatch(); return; }
         at.timer = performance.now();
         // The input engine outlives each stage, so drop any direction left over from the last one.
         inputEngineRef.current.clearAll();

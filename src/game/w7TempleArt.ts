@@ -7,7 +7,7 @@
  *                       from its run's top, so a run is one wall; it ends a little under the floor beside it, fading into the soil.
  *   vine-anchors.webp   four stone lintels each with a knotted liana (300 x 220: ax, ay where the liana leaves the frame), each with its
  *                       own liana as a repeating run (liana-a1..a4), and six spare brown runs (liana-1..6). A swinging liana hangs from a
- *                       lintel on its own run, in place of the leafy clump; the brown vines down the old walls are the spare runs.
+ *                       lintel on its own run, in place of the leafy clump; the spare runs are not drawn (brown vines beside a way up read as ways up too: the lead, 12-24).
  * Pictures only: nothing here is solid. Every draw returns false (or does nothing) until both sheets have loaded.
  */
 import { trackAtlas } from './atlasLoader.ts';
@@ -31,24 +31,12 @@ const ANCHORS: ReadonlyArray<{ a: F; run: F }> = [
   { a: { x: 755, y: 0, w: 300, h: 220, ax: 256.5, ay: 220 }, run: { x: 1059, y: 0, w: 71, h: 50, ax: 35.3 } },
   { a: { x: 1134, y: 0, w: 300, h: 220, ax: 90.8, ay: 220 }, run: { x: 1438, y: 0, w: 64, h: 43, ax: 32.2 } },
 ];
-/** the spare brown runs (liana-1..6), 527 tall, each repeating; stem: the vine's width in the frame */
-const RUNS: ReadonlyArray<F & { stem: number }> = [
-  { x: 1506, y: 0, w: 64, h: 527, ax: 28.5, stem: 31 },
-  { x: 1574, y: 0, w: 86, h: 527, ax: 45, stem: 44 },
-  { x: 1664, y: 0, w: 71, h: 527, ax: 29, stem: 50 },
-  { x: 1739, y: 0, w: 80, h: 527, ax: 45.5, stem: 67 },
-  { x: 1823, y: 0, w: 50, h: 527, ax: 27, stem: 28 },
-  { x: 1877, y: 0, w: 76, h: 527, ax: 43, stem: 38 },
-];
 /** a bank this much over the floor beside it is a high ledge, faced with temple wall */
 export const HIGH_LEDGE = 90;
 /** how far under a bank's top its wall starts (under the painted top band) */
 const WALL_TOP = 30;
 /** a swinging liana's lintel and run drawn at this scale (its rope about 17 px across, near the kit's 15) */
 const ANCHOR_K = 0.72;
-/** a wall vine's stem across (px), and how far its foot thins away */
-const VINE_STEM = 14;
-const FADE = 36;
 
 const imgs: Array<HTMLImageElement | null> = [null, null];
 const ready = [false, false];
@@ -113,11 +101,24 @@ export function highLedge(p: Platform, banks: readonly Platform[]): { foot: numb
   return feet.length ? { foot: Math.min(...feet), runTop: Math.min(...run.map((q) => q.y)) } : undefined;
 }
 
+/**
+ * on which side a high ledge meets the ground of a bank HIGH_LEDGE or more HIGHER: that one's wall ends a little under this one's floor (FOOT_DEEP), and from there down this one's wall
+ * stood beside its soil in a ruler's cut (7-2's garden, 7-3's court; the lead, 12-24). There the soil comes in over the wall with a broken edge, as it does round a corner over a drop
+ */
+export function meetsHigher(p: Platform, banks: readonly Platform[]): { underLeft: boolean; underRight: boolean } {
+  const higher = banks.filter((o) => o !== p && p.y - o.y >= HIGH_LEDGE);
+  return { underLeft: higher.some((o) => Math.abs(o.x + o.width - p.x) < 2), underRight: higher.some((o) => Math.abs(p.x + p.width - o.x) < 2) };
+}
+
 /** a high ledge's wall runs this far under the floor beside it, the soil coming back over its last FOOT_FADE px */
 const FOOT_DEEP = 150;
 const FOOT_FADE = 110;
+/** over a drop its foot leans in to the soil under it over this much (px) */
+const FOOT_JOIN = 190;
 /** how far under the walking line a high wall's outer side starts to be worn (px) */
 const WORN_FROM = 34;
+/** ... and no further than this (the soil's own end is 100 in at the most, groundPaint.ts endFace) */
+const LEAN_MOST = 110;
 /** how wide the soil wraps round a high ledge's corner (px), give or take its wobble */
 const WRAP_W = 26;
 
@@ -128,9 +129,12 @@ const WRAP_W = 26;
  */
 export function drawW7TempleWall(
   ctx: CanvasRenderingContext2D, p: Platform, bottom: number, view?: { x0: number; x1: number; y0?: number }, foot?: number, viewBottom = bottom, runTop = p.y,
-  wrap: { left?: boolean; right?: boolean } = {},
+  /** `left`, `right`: that side stands over a drop; `underLeft`, `underRight`: it meets the ground of a bank as much higher (its soil comes in over the wall there too, under the floor) */
+  wrap: { left?: boolean; right?: boolean; underLeft?: boolean; underRight?: boolean } = {},
   /** the darkening with depth of the bank's own soil (drawSoil's viewBottom, viewTop, depthAt): the soil that comes back over the wall is that same soil, and shaded by any other measure it stood on it as a lighter box */
   soil: { bottom: number; top?: number; depthAt?: DepthAt } = { bottom: viewBottom, top: view?.y0 },
+  /** where the bank's own soil ends at each height, left and right: over a drop the wall comes in to it before it stops */
+  ends?: { left: (y: number) => number; right: (y: number) => number },
 ): boolean {
   if (!w7TempleReady()) return false;
   const img = imgs[0]!;
@@ -144,9 +148,12 @@ export function drawW7TempleWall(
   if (x1 <= x0) return true;
   // (over a drop its outer side is worn, a few px in here and there: to the bank's own edge all the way down it was a ruler's cut against the open air. True for the first WORN_FROM px under the
   // walking line, so the ground still ends where he falls)
+  // (THE SOIL UNDER IT STANDS FURTHER IN, 40 px and more: the wall's foot hung out over the hole as a square block, 7-5, DIRECT-63 12-24. Its last FOOT_JOIN px lean in to where that soil ends)
+  const leans = (right: boolean, y: number, at: number): number => { const own = (right ? wrap.right : wrap.left) && end < bottom ? ends?.[right ? 'right' : 'left'](y) : undefined, u = Math.max(0, Math.min(1, (y - end + FOOT_JOIN) / FOOT_JOIN)); return own === undefined ? 0 : (own - at) * u * u * (3 - 2 * u); };
   const worn = (right: boolean): Array<[number, number]> => {
     const edge = right ? p.x + p.width : p.x, on = right ? wrap.right : wrap.left, d = right ? -1 : 1, out: Array<[number, number]> = [[edge, p.y - 6]];
     for (let y = p.y + WORN_FROM; y < end + 24; y += 14) out.push([on ? edge + d * Math.max(0, Math.min(1, (y - p.y - WORN_FROM) / 40) * (6 + 4 * Math.sin(y * 0.041 + edge) + 3.5 * Math.sin(y * 0.137 + edge * 0.3))) : edge, y]);
+    for (const q of out) q[0] += leans(right, q[1], q[0]);
     out.push([out[out.length - 1][0], end + 26]);
     return out;
   };
@@ -172,18 +179,21 @@ export function drawW7TempleWall(
   // (where the ledge drops to a floor, the soil wraps round the wall's corner: a band of it down the stone's edge, its inner edge wobbling,
   // outlined thin and dark like the painted kit, never a ruler-straight cut)
   for (const right of [false, true]) {
-    if (!(right ? wrap.right : wrap.left)) continue;
-    const edge = right ? p.x + p.width : p.x, d = right ? -1 : 1;
+    const over = right ? wrap.right : wrap.left;
+    if (!over && !(right ? wrap.underRight : wrap.underLeft)) continue;
+    // (beside a higher bank the soil begins under this floor's top band)
+    const edge = right ? p.x + p.width : p.x, d = right ? -1 : 1, from = over ? p.y - 4 : top - 6;
     const pts: Array<[number, number]> = [];
-    for (let y = p.y - 4; y <= end + 24; y += 24) pts.push([edge + d * (WRAP_W + 9 * Math.sin(y * 0.031 + edge) + 6 * Math.sin(y * 0.083 + edge * 0.7)), y]);
+    for (let y = from; y <= end + 24; y += 24) pts.push([edge + d * (WRAP_W + 9 * Math.sin(y * 0.031 + edge) + 6 * Math.sin(y * 0.083 + edge * 0.7)), y]);
+    for (const q of pts) q[0] += leans(right, q[1], edge);
     ctx.save();
     ctx.beginPath();
-    ctx.moveTo(edge, p.y - 4);
+    ctx.moveTo(edge, from);
     for (const q of pts) ctx.lineTo(q[0], q[1]);
     ctx.lineTo(edge, end + 24);
     ctx.closePath();
     ctx.clip();
-    drawSoil(ctx, 7, Math.min(edge, edge + d * (WRAP_W + 16)), Math.max(edge, edge + d * (WRAP_W + 16)), p.y - 4, end + 24, soil.bottom, soil.top, true, soil.depthAt);
+    drawSoil(ctx, 7, Math.min(edge, edge + d * (WRAP_W + 16 + (ends ? LEAN_MOST : 0))), Math.max(edge, edge + d * (WRAP_W + 16 + (ends ? LEAN_MOST : 0))), from, end + 24, soil.bottom, soil.top, true, soil.depthAt);
     ctx.restore();
     ctx.save();
     ctx.strokeStyle = 'rgba(22, 18, 12, 0.85)';
@@ -259,33 +269,3 @@ export function drawW7SwingLiana(ctx: CanvasRenderingContext2D, v: { x: number; 
   return true;
 }
 
-/** three of the spare brown runs hanging from a wall's lip down its face to the floor, each its own run */
-export function drawW7WallVines(ctx: CanvasRenderingContext2D, x: number, top: number, bottom: number): boolean {
-  if (!w7TempleReady()) return false;
-  const img = imgs[1]!;
-  // (each a vine's stem VINE_STEM px across, spread over the wall's edge; each down to its foot, where it thins away over its last
-  // FADE px rather than stopping in a cut)
-  for (const [i, dx, len] of [[0, 12, 1], [1, 40, 0.9], [2, 66, 0.8]] as const) {
-    const f = RUNS[(Math.abs(Math.round(x)) + i * 2) % RUNS.length];
-    const k = VINE_STEM / f.stem!;
-    const w = f.w * k, fh = f.h * k;
-    const y0 = top - 8;
-    const end = y0 + (bottom - y0) * len;
-    const run = (from: number, to: number) => {
-      ctx.save();
-      ctx.beginPath();
-      ctx.rect(x + dx - w, from, w * 2, to - from);
-      ctx.clip();
-      for (let y = y0; y < to; y += fh - 1) if (y + fh > from) ctx.drawImage(img, f.x, f.y, f.w, f.h, x + dx - f.ax! * k, y, w, fh);
-      ctx.restore();
-    };
-    run(y0, end - FADE);
-    for (let j = 0; j < 4; j++) {
-      ctx.save();
-      ctx.globalAlpha = 0.8 - j * 0.2;
-      run(end - FADE + (j * FADE) / 4, end - FADE + ((j + 1) * FADE) / 4);
-      ctx.restore();
-    }
-  }
-  return true;
-}

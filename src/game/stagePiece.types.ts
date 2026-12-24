@@ -17,6 +17,8 @@ import type { Platform, PlayerState, Rope } from './types.ts';
  * Where in the frame a piece draws (engine.ts render, in this order):
  *   'far'    in view px, behind EVERYTHING in the world: after the painted scenery strips, before the deep-fall mist and the world
  *            transform; a piece of far scenery with its own parallax (pieces/viewPiece.ts: 4-8's view of her spire)
+ *   'wall'   in the world, before the water, the flags and all else in it: a building that is the whole view, its floors its own (StagePiece.covers `floors`; 7-8's
+ *            tower): flags, finds, hearts and he stand in front of it (ENG-W6LEAF)
  *   'under'  in the world, over the river's body, BEHIND the ground's earth and every platform: a piece that passes behind the banks
  *            (2-7's mail boat, on the water of each river and out of sight behind the bank's face between them; ENG-27d, the lead's
  *            ruling 11-21). Painted ground: protoArt.ts drawProtoScene draws it just before its ground; drawn ground: before the platforms
@@ -29,8 +31,8 @@ import type { Platform, PlayerState, Rope } from './types.ts';
  *   'glow'   after the DARK veil (zoneArt.ts drawDarkness), in view px (world px less the view's left and top): what glows in the dark
  *            and lights nothing (an eye pair far back, eyes.ts). Everything drawn before it is under the dark; this is over it
  */
-export type PieceLayer = 'far' | 'under' | 'back' | 'world' | 'front' | 'screen' | 'glow';
-export const PIECE_LAYERS: readonly PieceLayer[] = ['far', 'under', 'back', 'world', 'front', 'screen', 'glow'];
+export type PieceLayer = 'far' | 'wall' | 'under' | 'back' | 'world' | 'front' | 'screen' | 'glow';
+export const PIECE_LAYERS: readonly PieceLayer[] = ['far', 'wall', 'under', 'back', 'world', 'front', 'screen', 'glow'];
 
 /** what a piece may read of the engine: live, each read the engine's own value now */
 export interface PieceHost {
@@ -264,6 +266,9 @@ export interface StagePiece {
   step(dt: number, host: PieceHost): void;
   /** it has him on his back: his thumb does nothing for this step, and what he holds is his again after (pieces/copyHandPiece.ts) */
   readonly limp?: boolean;
+  /** (ENG-W6LEAF) IT PAINTS WHAT STANDS BEHIND HIM OVER THE PICTURE: a wall, a hall, a house, a great tree, a storm sky; and in which of its layers. What he must see is then drawn after that layer,
+   *  whichever piece comes first (pieces/index.ts seenAfter): it hid flags in five levels, two of them live. A piece that paints such a thing on 'wall' need not say so: that lies behind the flags */
+  readonly paintsOver?: 'under' | 'back' | 'world';
   /** draw on one of its layers (ctx is in world px for 'back', 'world' and 'front', screen px for 'screen') */
   draw?(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost): void;
   /** he has respawned at a flag: put back what his run changed (a required piece is whole again, STAGE-RULES) */
@@ -278,6 +283,8 @@ export interface StagePiece {
   lifts?(x: number, y: number): boolean;
   /** (ENG-LIGHT) what of the view this piece paints over whole and solid, behind the ground (world px, pushed onto `out`): nothing of the backdrop is drawn under it */
   covers?(host: PieceHost, out: import('./protoArt.ts').WaterCover[]): void;
+  /** the one box of this view that is solid with this piece's own walls for certain (world px), or null: the backdrop is cut to what is open beside it (backdropOpen.ts), as beside a great tree's trunk */
+  hides?(view: { x0: number; x1: number; y0: number; y1: number }): { x0: number; x1: number; y0: number; y1: number } | null;
   /** (ENG-LIGHT) ... and how far down from the view's top it hangs solid before the backdrop, side to side (world y), or nothing */
   coversTo?(host: PieceHost): number | undefined;
   /** the lights this piece cuts in the dark veil this frame (world px, pushed onto `out`): Dot's lamp (pieces/lampPiece.ts). Returns the
@@ -307,6 +314,8 @@ export interface StagePiece {
   guideDangers?(out: Array<{ x0: number; y0: number; x1: number; y1: number }>): void;
   /** what Dot reads of the light this frame (3-4's hum, dotLight.ts): a piece that makes her light writes `out` (on: true); others leave it */
   dotLight?(host: PieceHost, out: import('./dotLight.ts').DotLight): void;
+  /** it helps who gets nowhere by itself, and to go to and fro is how it is played: the guide's back-and-forth watch ("Try over here.") keeps quiet on its stage */
+  readonly helps?: true;
   /** on a stage that ends by itself (GeneratedStage.endsSelf): it ends now, where he stands. The engine then does all that a touched door does */
   ends?(): boolean;
   /** the level's own ending is playing: the HUD steps aside (hearts, sign, all of it) till it is over */
@@ -343,6 +352,8 @@ export interface StagePiece {
   drawHero?(ctx: CanvasRenderingContext2D, host: PieceHost): boolean;
   /** he is held where he is this step: no thumb of his moves him (the engine takes what is held for the frame, and gives it back) */
   holdsHim?(): boolean;
+  /** it has the whole picture dark this frame (a way through a door): nothing under it is seen, and the ground of the place he comes to is painted a few squares a frame */
+  allDark?(): boolean;
   /** what this piece adds to the stage's report as it ends (badges.ts StageStats), or nothing */
   stats?(): Partial<StageStats> | undefined;
 }

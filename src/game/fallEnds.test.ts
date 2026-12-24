@@ -262,7 +262,6 @@ function fallFaults(id: string, planted?: Planted): string[] {
         return q;
       };
       if (!holes.length && !keeps.length && !stretches) {
-        if (planted === 'a floor taken out' && !risen) { const low = floors.reduce((m, p) => (p.y > m.y ? p : m)); sim.e.platforms = sim.e.platforms.filter((q: Platform) => q.id !== low.id); }
         /** the first lasting floor under a place, and the first thing of any kind; `feet`: half the width of what he stands on */
         const underOf = (x: number, y: number, feet = 0) => ({ under: floors.filter((q) => q.x <= x + feet && q.x + q.width >= x - feet && q.y > y).sort((m, n) => m.y - n.y)[0] as Platform | undefined,
           first: sim.platforms.filter((o) => !o.broken && o.x < x + 24 && o.x + o.width > x - 24 && o.y > y).sort((m, n) => m.y - n.y)[0] as Platform | undefined });
@@ -288,12 +287,12 @@ function fallFaults(id: string, planted?: Planted): string[] {
               if (bad && planted) break asked;
               continue;
             }
-            // (planted: the floor that should have him here is gone)
-            if (planted === 'a floor taken out') sim.e.platforms = sim.e.platforms.filter((q: Platform) => q.id !== under.id);
           }
+          // (planted: the floor that should have him here is gone. Not the level's lowest one: under 7-10's room lies earth nobody falls on)
+          if (planted === 'a floor taken out') sim.e.platforms = sim.e.platforms.filter((q: Platform) => q.id !== under.id);
           // (from a hold he may go on down into the gray: then that is his end, as above)
           const wet = () => !!risenNow && (!risenNow.gray || ((his()?.y ?? Infinity) > risenNow.y && sim.p.y < risenNow.y)), bad = letGo(x, p.y - 10, () => on() || wet(), !!risenNow);
-          if (bad && planted && risen) { out.push(`${setting}: the edge at x ${Math.round(x)} of the floor at y ${p.y}: ${bad}`); break asked; }
+          if (bad && planted) { out.push(`${setting}: the edge at x ${Math.round(x)} of the floor at y ${p.y}: ${bad}`); break asked; }
           if (bad) out.push(`${setting}: the edge at x ${Math.round(x)} of the floor at y ${p.y}: ${bad}, not on the floor under it at y ${under.y}`);
         }
       }

@@ -213,11 +213,13 @@ export type Fx = (core: AudioCore, key: KeyInfo, a?: number) => void;
 
 /** per-effect loudness trim (set by runFx): the layered recipes are written for shape, this evens out loudness */
 let TRIM = 1;
-const out = (core: AudioCore, rev = 0) => {
+const out = (core: AudioCore, rev = 0, db = 0) => {
   const g = core.withReverb(core.sfx, rev);
-  g.gain.value = TRIM;
+  g.gain.value = TRIM * 10 ** (db / 20);
   return g;
 };
+/** the hunters' strikes and the start of a level stay just under the music (dB; sfxRec.ts HIT_TRIM has the rule and the day) */
+export const UNDER = { ocelot: -2.4, jaguar: -5.7, boa: -4, start: -4 } as const;
 
 /** [ENG-W7HEAD] a big stone throat: a rough low voice through a mouth (`mouth`: its formants, [Hz, q, loudness]); `rattle`: it flutters so many times a second (a snore) */
 const throat = (core: AudioCore, dst: AudioNode, o: { t: number; len: number; f0: number; f1: number; mouth: ReadonlyArray<readonly [number, number, number]>; peak: number; attack: number; rattle?: number }) => {
@@ -365,7 +367,7 @@ export const SFX: Record<string, Fx> = {
   /** [ENG-W5T] the giant wakes (pieces/golemPiece.ts): one long low breath out of a mountain, falling, dust in it; his own voice comes under it (stoneVoice.ts). `arg` 1: he sleeps, the same breath
    *  slower and far softer */
   giantBreath(core, _k, arg = 0) {
-    const t = core.ctx.currentTime, d = out(core, 0.8), v = arg ? 0.48 : 1, long = arg ? 1.6 : 1;
+    const t = core.ctx.currentTime, d = out(core, 0.8), v = arg ? 0.8 : 1.6, long = arg ? 1.6 : 1;
     noise(core, { t, type: 'bandpass', f0: 620, f1: 230, q: 0.9, peak: 0.42 * v, attack: 0.35 * long, dec: 1.1 * long, dst: d, pink: true });
     noise(core, { t: t + 0.1, type: 'bandpass', f0: 1500, f1: 700, q: 1.2, peak: 0.07 * v, attack: 0.3 * long, dec: 0.8 * long, dst: d, pink: true });
   },
@@ -463,7 +465,7 @@ export const SFX: Record<string, Fx> = {
   // ----------------------------------------------------------------- predators (a: 0 telegraph, 1 launch, 2 impact)
   ocelotCall(core, _k, a = 0) {
     const t = core.ctx.currentTime;
-    const d = out(core, 0.15);
+    const d = out(core, 0.15, a === 2 ? UNDER.ocelot : 0);
     const pj = jit(0.1);
     if (a === 0) {
       noise(core, { t, type: 'bandpass', f0: 2900 * pj, f1: 1800, q: 1.1, peak: 0.2, dec: byVar([0.3, 0.4, 0.24, 0.34]), attack: 0.04, dst: d });
@@ -480,7 +482,7 @@ export const SFX: Record<string, Fx> = {
 
   jaguarCall(core, _k, a = 0) {
     const t = core.ctx.currentTime;
-    const d = out(core, 0.3);
+    const d = out(core, 0.3, a === 2 ? UNDER.jaguar : 0);
     if (a === 0) {
       // a low rolling growl
       const pj = jit(0.1);
@@ -522,7 +524,7 @@ export const SFX: Record<string, Fx> = {
 
   boaCall(core, _k, a = 0) {
     const t = core.ctx.currentTime;
-    const d = out(core, 0.2);
+    const d = out(core, 0.2, a === 2 ? UNDER.boa : 0);
     if (a === 0) {
       // a long hiss with a rattle at the end
       const hd = byVar([0.5, 0.65, 0.4, 0.55]);
@@ -578,7 +580,7 @@ export const SFX: Record<string, Fx> = {
   /** the first beat of a level */
   levelStart(core, key) {
     const t = core.ctx.currentTime;
-    const d = out(core, 0.35);
+    const d = out(core, 0.35, UNDER.start);
     congaHi(core, d, t, 0.7);
     [0, 2, 4].forEach((n, i) => note(core, marimba, t + 0.05 + i * 0.1, ladder(key, n), 0.8, d));
   },

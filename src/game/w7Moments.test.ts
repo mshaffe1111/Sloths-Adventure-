@@ -49,7 +49,7 @@ test('nothing lies over an open picture: the page is told as it opens and as it 
     const r = chairToy(LEVEL_76, level76Layout, 'normal'), e = r.e as unknown as { guideView(o: object): { storyPanel?: boolean }; pieces: Array<{ kind: string }>; endStage?(): void }, pic = e.pieces.find((q) => q.kind === 'picture') as unknown as { run: { phase: string } | null };
     const told = () => [root.dataset!.pictureOpen === '1', !!e.guideView({}).storyPanel];
     assert.deepEqual(told(), [false, false]);
-    for (let f = 0; f < 400 && !pic.run; f++) r.frame({ right: true });
+    for (let f = 0; f < 400 && !pic.run; f++) { const hop = f > 10 && r.p.grounded && r.p.vx < 1 && r.p.x < 900; /* (over the lintel in the empty hall) */ r.frame({ right: true, press: hop, jump: hop }); }
     assert.ok(pic.run); assert.deepEqual(told(), [true, true], 'as it opens');
     for (let f = 0; f < 40; f++) r.frame({}); assert.equal(pic.run!.phase, 'play'); assert.deepEqual(told(), [true, true]);
     // (out again by the edge he came in at)
