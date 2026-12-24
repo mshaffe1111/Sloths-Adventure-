@@ -10,6 +10,8 @@ import { validateStage } from './levelCheck.ts';
 import { generateStage } from './stageGenerator.ts';
 import { generateAllLevels } from './worldsData.ts';
 import { CLIMB_CLEAR } from './vineTop.ts';
+import { flagFurther } from './gen2/tower.ts';
+import { rowExtras } from './petals.ts';
 import { leanFilter } from './lean.ts';
 import { buildCourse, checkSlide, cutCourse, cutFaults, KINDS } from './w7Slide.ts';
 import { CUTS_74, LEVEL_74, MARKS_74, SAYS_74, SECOND_74, STOREYS_74, level74Layout } from './direct/level74.ts';
@@ -176,4 +178,48 @@ test('DRAWN LEAN: this level asks for it; its world goes through the plain filte
   for (const s of BOTH) assert.equal(level74Layout(s).lean, true);
   // (upright 390 at two to one: the ride at 649 and 812 px wide, the last look over the whole house at 1169; sideways the hall)
   assert.deepEqual([780 / 649, 780 / 812, 780 / 1169, 1688 / 1169].map(leanFilter), ['low', 'low', 'high', 'low']);
+});
+
+test('DOWN THERE BEFORE THE HEADS (DIRECT-64, 12-24): through the last hole first and no thumb, both come home by themselves; put back to his flag from any moment down there, he comes down again and out', () => {
+  for (const s of BOTH) {
+    const to = (stop: (k: ReturnType<typeof headOf>, two: import('./twoBodies.ts').Pair, climbs: boolean) => boolean) => {
+      const r = open74(s), k = headOf(r), e = r.e as unknown as { exitOn: boolean; lives: number; pieces: Array<{ kind: string }>; loseLife(why: string): void }, two = (e.pieces.find((q) => q.kind === 'twoBodies') as unknown as { pair: import('./twoBodies.ts').Pair }).pair, h = hand74(r, s, 'late', 3), B = MARKS_74[s].bottom;
+      let n = 0; while (n++ < 9000 && !stop(k, two, r.p.climbing)) r.frame(h.pad()); assert.ok(n < 9000, `${s}: never got that far`);
+      return { r, e, two, B, k, out: () => { for (let i = 0; i < 4500 && !e.exitOn; i++) r.frame(h.pad()); return e.exitOn; } };
+    };
+    const open = (k: ReturnType<typeof headOf>) => k.pair.landings[1].open, a = to(open), last = MARKS_74[s].landings[1];
+    a.r.stand(last.rest, last.y + 120); let t = 0; while (t++ < 600 && !(a.two.home(0) && a.two.home(1))) a.r.frame({}); assert.ok(t < 600, `${s}: a head stayed up there`); assert.ok(a.out(), `${s}: he first`);
+    // (nothing in the level hurts him, so no life is lost down there; it is taken from him here)
+    assert.equal((a.r.e as unknown as { enemies: unknown[] }).enemies.length, 0);
+    for (const [name, stop] of [['alone', open], ['one home', (_k: unknown, two: import('./twoBodies.ts').Pair) => two.home(0) !== two.home(1)], ['on the vine', (_k: unknown, two: import('./twoBodies.ts').Pair, climbs: boolean) => climbs && two.at]] as const) {
+      const q = to(stop); q.r.stand(q.B.x + 40, q.B.y); const lives = q.e.lives; (Object.getPrototypeOf(q.r.e) as typeof q.e).loseLife.call(q.r.e, 'hurt'); for (let i = 0; i < 150; i++) q.r.frame({});
+      assert.ok(q.e.lives === lives - 1 && q.r.p.y < last.y, `${s}, ${name}: not put back`); assert.ok(q.out(), `${s}, ${name}: held`);
+    }
+  }
+});
+
+test("A FLAG AT THE HALL'S END, before the floor that breaks (the lead, 12-24): from the start to it, and from each to the next till he is off the slide, under 30 s, both settings", () => {
+  for (const s of BOTH) {
+    const r = open74(s, true), h = hand74(r, s, 'late', 2), e = r.e as unknown as { currentStage: { checkpoints: Array<{ x: number; y: number; reached?: boolean }> }; slideRun: { phase: string; sim: { flag?: number; z: number; c: { flags: number[] } } }; player: { x: number } };
+    const at: number[] = [0], had = new Set<object>(); let passed = 0;
+    for (let i = 0; i < 120 * 30 && e.slideRun.phase !== 'out'; i++) {
+      r.frame(h.pad()); for (const c of e.currentStage.checkpoints) if (c.reached && !had.has(c)) { had.add(c); at.push(i / 30); }
+      const n = e.slideRun.phase === 'slide' ? e.slideRun.sim.c.flags.filter((z) => z <= e.slideRun.sim.z).length : 0; if (n > passed) { passed = n; at.push(i / 30); }
+      if (e.slideRun.phase === 'crack') { assert.equal(had.size, 1, `${s}: he ran past it`); assert.equal((r.e as unknown as { checkpoint: { x: number } }).checkpoint.x, e.currentStage.checkpoints[0].x, `${s}: taken, and he would still go back to the start`); }
+    }
+    assert.equal(e.slideRun.phase, 'out'); assert.ok(at.length >= 4, `${at}`); at.slice(1).forEach((t, i) => assert.ok(t - at[i] < 30, `${s}: ${(t - at[i]).toFixed(1)} s to the flag at ${t.toFixed(1)}`));
+    console.log(`    ${s}: flags at ${at.map((t) => t.toFixed(1)).join(', ')} s`);
+  }
+});
+
+test('EVERY FLAG COUNTS, in the order he meets them, whatever kind of level it is laid as: hall, slide, floor 13, floor 17; and in its place it keeps the petal rules', () => {
+  const had = DIRECT_LEVELS['7-4'], old = generateAllLevels().find((l) => l.id === '7-4')!;
+  try {
+    DIRECT_LEVELS['7-4'] = { id: '7-4', layouts: [{ normal: level74Layout('normal'), easy: level74Layout('easy') }] };
+    for (const s of BOTH) for (const objectiveType of ['sprint', 'ascent'] as const) {
+      const st = generateStage({ ...old, objectiveType }, s), flags = st.checkpoints!; assert.deepEqual(flags.map((f) => f.y), [580, 510, MARKS_74[s].landings[0].y, MARKS_74[s].all[16].y], `${s}, ${objectiveType}`);
+      let at: { x: number; y: number } = { x: st.spawnX, y: st.spawnY }; for (const f of flags) { assert.ok(flagFurther(st, { further: () => false }, f, at), `${s}, ${objectiveType}: the flag at ${f.x}, ${f.y}`); at = f; }
+      assert.equal(rowExtras(st.collectibles.filter((c) => c.type === 'flower')).size, 0, `${s}: petals in a solid row`);
+    }
+  } finally { if (had) DIRECT_LEVELS['7-4'] = had; else delete DIRECT_LEVELS['7-4']; }
 });
