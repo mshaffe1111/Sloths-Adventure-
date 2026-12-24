@@ -199,6 +199,18 @@ test('who stands where a knock lands loses a heart, on Easy none; a place knocke
   knocks(S, 30); knocks(S, 410); knocks(S, 30);
   assert.deepEqual(S.knocks.map((k) => k.q), [2, 0]);
 });
+test('a stumble is no part of the road: one slip off the stairs, and the giant still goes by the way that got him there', () => {
+  const S = new GolemSentence(false); S.set = 1;
+  knocks(S, 402);
+  for (const [x, up] of [[354, 0], [354, 86], [337, 86]]) goes(S, x, up);
+  for (let x = 330; x > 200; x -= 8) goes(S, x, 0); // (off the stair, and across the plain stone)
+  for (let x = 200; x < 354; x += 8) goes(S, x, 0);
+  for (const [x, up] of [[354, 0], [354, 86], [337, 86], [337, 172], [298, 172], [298, 258], [220, 258]]) goes(S, x, up);
+  knocks(S, 220, 258);
+  assert.ok(S.road.slice(0, S.knocks[1].i + 1).every(([x, up]) => up > 80 || x > 330), JSON.stringify(S.road));
+  for (const [x, up] of [[130, 258], [40, 0], [130, 0], [220, 0]]) goes(S, x, up);
+  assert.ok(waits(S, 220, 5).includes('sentence'));
+});
 test('a finger that taps twice taps once: the second loses nothing of what was laid; and any new order is laid by simply knocking it', () => {
   const S = new GolemSentence(false); S.set = 2;
   const at: ReadonlyArray<readonly [number, number]> = [[30, 0], [220, 258], [410, 0]], lay = (o: number[]) => { for (const q of o) for (let k = 0; k < 2; k++) knocks(S, ...at[q]); return S.knocks.map((k) => k.q); }, all = [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]];

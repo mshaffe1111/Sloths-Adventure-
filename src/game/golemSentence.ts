@@ -16,6 +16,8 @@ export const SAID = {
   sets: [[0], [1, 2], [0, 1, 2]] as ReadonlyArray<readonly number[]>,
   /** where a knock takes him in, and where the walk does: either side, up or down (px) */
   hit: [60, 70], walk: [46, 70],
+  /** he is back where he was: as near as that, after a way of at least so far (px) */
+  slip: { near: 12, far: 30 },
 } as const;
 export interface SaidHim { x: number; up: number; f: 1 | -1; /** he stands, and his thumb is off */ calm: boolean; /** he has moved of himself, hopped or swung this step */ moved: boolean; swung: boolean; /** he is on his back */ rolled: boolean }
 export type SaidEvent = { what: 'knock' | 'knocks'; q: number } | { what: 'dark' | 'speaks' | 'moved' | 'walked' | 'sentence' | 'and' | 'scratches' | 'done' } | { what: 'hit'; x: number; free: boolean };
@@ -57,7 +59,7 @@ export class GolemSentence {
       const q = him.up >= 0 ? this.at(him.x, him.up) : -1;
       if (q >= 0 && this.asks.includes(q)) { this.lays(q, him); out.push({ what: 'knock', q }); } else if (q >= 0) out.push({ what: 'dark' });
     }
-    if (this.knocks.length && !him.rolled) { const q = this.road[this.road.length - 1]; if (!q || Math.hypot(him.x - q[0], him.up - q[1]) > 7) this.road.push([him.x, him.up]); }
+    if (this.knocks.length && !him.rolled) { const q = this.road[this.road.length - 1]; if (!q || Math.hypot(him.x - q[0], him.up - q[1]) > 7) { this.road.push([him.x, him.up]); this.straighten(); } }
     if (this.mode === 'says') this.says(dt, him, out);
     else {
       if (this.mode === 'back' && (this.back -= dt) <= 0) this.mode = 'ear';
@@ -65,6 +67,14 @@ export class GolemSentence {
       if (this.still >= SAID.breath && this.knocks.length && this.mode === 'ear' && this.itch <= 0) { this.plan = this.plans(); this.mode = 'says'; this.bad = null; this.lit = [false, false, false]; this.tries[this.set]++; out.push({ what: 'speaks' }); }
     }
     return out;
+  }
+  /** A STUMBLE IS NO PART OF THE ROAD (DIRECT-54): is he back within a step of where he has been since his last knock, what lay between is dropped; or one slip off the stairs leads the giant past
+   *  the plain stone, and a right sentence is lost */
+  private straighten() {
+    const P = this.road, n = P.length - 1, from = this.knocks[this.knocks.length - 1].i;
+    let far = 0, cut = -1;
+    for (let j = n - 1; j >= from; j--) { far += Math.hypot(P[j + 1][0] - P[j][0], P[j + 1][1] - P[j][1]); if (far > SAID.slip.far && Math.hypot(P[j][0] - P[n][0], P[j][1] - P[n][1]) < SAID.slip.near) cut = j; }
+    if (cut >= 0) P.splice(cut + 1, n - cut - 1);
   }
   /** each place counts once: knocked on again, the old knock goes, with all that came before it. So whatever went wrong before, his knocks in a new order are exactly the new sentence */
   private lays(q: number, him: SaidHim) {

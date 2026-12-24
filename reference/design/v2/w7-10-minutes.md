@@ -1,4 +1,4 @@
-# 7-10, the Golem, minute by minute (DIRECT-65, 12-23, 6:18 PM ET). Nothing is laid
+# 7-10, the Golem, minute by minute (DIRECT-65, 12-23, 6:18 PM ET). Nothing was laid then; it is all on the engine now: `reference/qa-reports/DIRECT-710-FIGHT/REPORT.md`
 
 **The idea stands as ruled** (`w7-boss.md` on t-w7-scout): he does what Pokey did, in the same place, one breath later (2.0 s, Easy 2.5). Do it, and be gone. Nobody hits him. **MINE** marks what I changed; all of it is ruled now, see below.
 SIM = I ran SCOUT-W7's own gray sketches without a picture, with model hands. No person has played it. Round 2 has not been tried at all; DIRECT-54 is making it now.

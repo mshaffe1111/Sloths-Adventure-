@@ -155,7 +155,7 @@ export class GolemPiece extends CopyHandPiece {
       return;
     }
     if (f.part === 'after') { this.dawn = Math.min(1, this.dawn + dt * 2); this.stepLift(dt, host, H); return; }
-    if (f.part === 'three' || f.part === 'end') { this.dawn = Math.max(0, this.dawn - dt * 2); if (!this.dawn) this.glee = 0; this.stepSaid(dt, host); return; }
+    if (f.part === 'three' || f.part === 'end') { this.dawn = Math.max(0, this.dawn - dt * 2); this.inside = Math.min(1, this.inside + dt * 1.5); if (!this.dawn) this.glee = 0; this.stepSaid(dt, host); return; }
     if (f.part !== 'two') return;
     this.dawn = Math.min(1, this.dawn + dt * 2);
     for (const e of H.step(dt, landed, { x: p.x, down: p.y > F + 60, safe: p.invincibleTimer > 0 })) {
@@ -219,7 +219,7 @@ export class GolemPiece extends CopyHandPiece {
   }
   /** LET HIM FINISH: his hand behind his ear till Pokey stands still, then all of it, by the road he took; and at the end his itch */
   private stepSaid(dt: number, host: PieceHost) {
-    const S = this.said!, it = this.it, p = host.player, R = this.room, F = R.floor, f = this.fight, { k: big, lift, aside } = CopyHandPiece.size(host), hand = it.hand;
+    const S = this.said!, it = this.it, p = host.player, R = this.room, F = R.floor, f = this.fight, { k: big, lift } = CopyHandPiece.size(host), aside = this.aside(host), hand = it.hand;
     it.todo.length = it.prints.length = 0;
     it.landedAt = it.t;
     // (with something laid, his scratching belongs to the sentence: the hand does not go off and copy it on its own)
@@ -296,9 +296,18 @@ export class GolemPiece extends CopyHandPiece {
     ctx.strokeStyle = C.dark; ctx.lineWidth = 4;
     const cracks = [[[-14, -36], [-4, -48], [6, -40]], [[-16, 14], [-6, 26], [4, 20]], [[8, -8], [18, 0], [10, 12]], [[-6, 38], [4, 46], [14, 36]]];
     for (let i = 0; i < Math.min(4, f.part === 'game' || f.down ? 0 : f.cracks + 1); i++) { ctx.beginPath(); cracks[i].forEach(([a, b], k) => (k ? ctx.lineTo(x + a, y + b) : ctx.moveTo(x + a, y + b))); ctx.stroke(); }
+    // (THE SLAB SAVES HIM, and looks it: a light edge of its own, and gold from a second before the knock that sends the wave till the wave is by)
+    if (f.slab !== 'gone' && !f.down) {
+      const S = f.row.slab, next = this.it.todo[0], warm = f.waves.length > 0 || (f.awake && !!next && next.k === 'punch' && f.onRune(next.x, next.f) && next.at - this.it.t < 1);
+      ctx.save(); ctx.strokeStyle = warm ? '#ffd98a' : '#d5dbe4'; ctx.lineWidth = warm ? 6 : 4; if (warm) { ctx.shadowColor = '#ffd98a'; ctx.shadowBlur = 10; }
+      ctx.beginPath(); ctx.moveTo(S.x0 + 2, F - 4); ctx.lineTo(S.x0 + 24, F - 29); ctx.lineTo(S.x1 - 24, F - 29); ctx.lineTo(S.x1 - 2, F - 4); ctx.stroke(); ctx.restore();
+    }
     if (f.slab === 'cracked') { const m = (f.row.slab.x0 + f.row.slab.x1) / 2; ctx.beginPath(); ctx.moveTo(m - 8, F - 28); ctx.lineTo(m + 6, F - 17); ctx.lineTo(m - 4, F - 4); ctx.moveTo(m + 6, F - 17); ctx.lineTo(m + 26, F - 9); ctx.stroke(); }
     ctx.restore();
   }
+  /** the third ring: he sits in the middle, for the high place is between his eyes and not on one of them; he slides there as the round begins */
+  protected aside(host: PieceHost) { return super.aside(host) * (1 - this.inside); }
+  private inside = 0;
   /** the storey under the floor: dark, but for what falls in through his holes; the slabs over it, and the places to knock on */
   protected drawUnder(ctx: CanvasRenderingContext2D, host: PieceHost) {
     const part = this.fight.part;
@@ -342,7 +351,7 @@ export class GolemPiece extends CopyHandPiece {
   private drawEyes(ctx: CanvasRenderingContext2D, host: PieceHost) {
     const R = this.room, p = host.player, e = this.fight.part === 'three' ? this.said!.eyes({ x: p.x - R.x0, up: R.floor - p.y }) : null;
     if (!e) return;
-    const { k: big, lift, aside } = CopyHandPiece.size(host), look = Math.max(-1, Math.min(1, (e.x - (this.middle - R.x0)) / 120)), blink = e.on && this.said!.still % 0.5 < 0.12 ? 0.15 : 1, r = e.on ? 19 : 15;
+    const { k: big, lift } = CopyHandPiece.size(host), aside = this.aside(host), look = Math.max(-1, Math.min(1, (e.x - (this.middle - R.x0)) / 120)), blink = e.on && this.said!.still % 0.5 < 0.12 ? 0.15 : 1, r = e.on ? 19 : 15;
     ctx.save();
     ctx.translate(this.middle - aside, R.floor - lift); ctx.scale(big, big);
     for (const s of [-1, 1]) {
@@ -355,7 +364,7 @@ export class GolemPiece extends CopyHandPiece {
   }
   /** his mouth open and his eyes shut, over the ones he has */
   private drawLaugh(ctx: CanvasRenderingContext2D, host: PieceHost) {
-    const { k: big, lift, aside } = CopyHandPiece.size(host), F = this.room.floor, ha = Math.abs(Math.sin(this.pulse * 15)), k = this.since < RUNE.lift.waits ? 1 : 0.35;
+    const { k: big, lift } = CopyHandPiece.size(host), aside = this.aside(host), F = this.room.floor, ha = Math.abs(Math.sin(this.pulse * 15)), k = this.since < RUNE.lift.waits ? 1 : 0.35;
     ctx.save();
     ctx.lineCap = 'round';
     ctx.translate(this.middle - aside, F - lift - 10 * ha * k); ctx.scale(big, big);
