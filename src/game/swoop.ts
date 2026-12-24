@@ -87,7 +87,7 @@ export const keepOf = (v: number): number => {
 /** how high a drop at v takes him over the point where he is let out of the turn (px): it only grows with v */
 export const riseOf = (v: number): number => { const u = v * keepOf(v) * Math.sin((SWOOP.up * Math.PI) / 180); return (u * u) / (2 * SWOOP.rise); };
 
-export function swoopStep(f: Flight, held: boolean, T: Treetops, dt: number, out: SwoopEvent[], /** his leap from this perch (px/s) */ leap: number = SWOOP.leap, /** how much sooner than need be he may open for a soft landing (1: as the rules say; more after he missed the same crown a few times) */ kind = 1): void {
+export function swoopStep(f: Flight, held: boolean, T: Treetops, dt: number, out: SwoopEvent[], /** his leap from this perch (px/s) */ leap: number = SWOOP.leap, /** the leaf's kindness over a bed: 1 as the rules say; more after he missed the same crown a few times: he may open sooner and later, and it stops him harder */ kind = 1): void {
   const S = SWOOP, was = f.mode;
   if (!held) f.stale = false;
   const hold = held && !f.stale;
@@ -126,7 +126,7 @@ export function swoopStep(f: Flight, held: boolean, T: Treetops, dt: number, out
     if (f.vy >= S.sink * 0.5) { f.mode = 'glide'; out.push({ what: 'top', v: 0 }); }
   } else if (f.mode === 'settle') {
     // (set down where he opened: he does not sail on over the bed he meant)
-    f.vy = Math.max(S.down, f.vy - S.stop * dt);
+    f.vy = Math.max(S.down, f.vy - S.stop * kind * kind * dt);
     f.vx += (S.across * 0.3 - f.vx) * Math.min(1, 6 * dt);
     if (!T.crown(f.x)) f.mode = 'glide';
   } else if (f.mode === 'glide') {
@@ -140,11 +140,11 @@ export function swoopStep(f: Flight, held: boolean, T: Treetops, dt: number, out
   // ── the leaves
   const top = T.at(f.x), deep = f.y - top, steep = T.slope(f.x);
   const into = f.vy - steep * f.vx; // (how fast he goes into them)
-  if (deep >= 0 && f.mode !== 'dive' && into >= 0 && f.vy >= 0 && f.vy <= (f.mode === 'settle' ? S.bump : S.soft) && f.mode !== 'turn' && Math.abs(steep) <= S.level) {
+  if (deep >= 0 && f.mode !== 'dive' && into >= 0 && f.vy >= 0 && f.vy <= (f.mode === 'settle' ? S.bump * kind : S.soft) && f.mode !== 'turn' && Math.abs(steep) <= S.level) {
     if (!T.crown(f.x) && steep <= 0 && f.dove >= S.dared) { climbs(into); return; }
     Object.assign(f, { y: top, vx: 0, vy: 0, mode: 'perch', stale: held });
     out.push({ what: 'soft', v: into });
-  } else if (deep >= 0 && f.vy > (f.mode === 'settle' ? S.bump : S.soft) && T.crown(f.x)) {
+  } else if (deep >= 0 && f.vy > (f.mode === 'settle' ? S.bump * kind : S.soft) && T.crown(f.x)) {
     // (a crown stops him: he came down on it too fast, the leaf open or not)
     out.push({ what: 'thump', v: f.vy }); Object.assign(f, { y: top, vx: 0, vy: 0, mode: 'down', stale: held });
   } else if (deep > S.brush && into > 0) {

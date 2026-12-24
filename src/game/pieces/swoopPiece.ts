@@ -29,8 +29,8 @@ const BACK = { lies: 0.42, flies: 0.75, over: 150 } as const;
 const AWAKE = { stare: 0.7, shut: 1.5 } as const;
 /** this far over a crown's edge he still has hold of it (px); down gently within this of it, the leaves give and he rolls onto it (px, and so far in, px) */
 const EDGE = 26, ROLL = { from: 130, in: 24 } as const;
-/** after so many misses of the same crown it is kinder: each miss more, he may open so much sooner for a soft landing (share), at most so many times */
-const KIND = { after: 3, more: 0.18, most: 3 } as const;
+/** missed the same crown this often, the leaf is kinder over its bed: with each miss more he may open so much sooner, and later (share), at most so many times */
+const KIND = { after: 2, more: 0.18, most: 3 } as const;
 /** where he is in the picture: so far in from its left; and upright and sideways the crests lie this far down it, and he never nearer its top or further down than this (shares) */
 const VIEW = { in: { up: 0.17, side: 0.24 }, crest: { up: 0.4, side: 0.4 }, home: { up: 0.62, side: 0.84 }, least: { up: 0.13, side: 0.05 }, most: { up: 0.66, side: 0.68 }, ease: 7 } as const;
 /** somebody asleep: where, on which crown (or in which wave's dip), and when he woke */
