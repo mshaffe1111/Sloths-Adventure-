@@ -112,4 +112,10 @@ and the tenth's chair is always the far right corner. Before, he walked along th
 - On 11d73505e: drawcheck 7-53 PASS both ways up, plain and with each carving OPEN (tools/drawopen.sh). Played by touch on the built page to the door: upright 2:22, sideways 2:28 with two wrong on purpose, Easy with a slow thumb 2:34, all
   six wrong on purpose 2:29; no hearts lost.
 - The built toy page showed no stone at all till 10:41 PM (it swaps every picture it is not told to keep for a clear pixel); the touch player refuses such a page now.
-- NOT RUN: frame time, the whole suite, paintcheck. The lock against the base is running.
+- The lock: 102 of 102 stages unchanged against World 7's base 51d9ecf5c, 16 layouts, both settings (12-23).
+- **Every order of the chairs** (tools/orders.mts, 120 orders, both carvings, both settings, three hands, 20 runs each): not one run fails to finish. The second carving's right corner keeps its back to him till the other four are filled.
+  A child on Normal who sees that: 60 s, put out 0.14 times a run. One who rides over to it once, finds it closed and knows it then: 73 s, 0.20. One who tries it again with every friend: 90 s, 0.31. From the start four chairs glow and
+  that one is dark (stills/landing-upright.webp).
+- The lead's sideways run that never got out of the second carving was the touch player's fault: it waited under the closed chair for ever. It looks at which chairs are open now; `--corner` rides over all the same.
+- 12-23, 10:49 PM, ENG-W6LIGHTS: the ten sit up with shoulders and chest while they look at him (they had been heads with no body, my edit); the one that peeks on the way down opens both eyes.
+- NOT RUN: frame time, the whole suite, paintcheck.

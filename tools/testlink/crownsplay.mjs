@@ -1,7 +1,7 @@
 /**
  * 7-3 PLAYED ON THE BUILT PAGE, by touch, from the bird to the door (DIRECT-61; the page's clock held as in DIRECT-52's climbplay.mjs, the finger in the carvings from DIRECT-54's road73.mjs):
  * build it first (`python3 tools/testlink/build.py --toy crowns`), then
- *   node tools/testlink/crownsplay.mjs <out dir> [--wide] [--easy] [--react 300] [--order 42608] [--wrong 3]
+ *   node tools/testlink/crownsplay.mjs <out dir> [--wide] [--easy] [--react 300] [--order 42608] [--wrong 3] [--corner]
  * `--url http://...`: a dev server instead of the built page (`TOY=crowns npx vite -c tools/testlink/vite.testlink.config.ts`), while no page can be built.
  * `--react`: how long the thumb looks before each move (ms; 300 an ordinary one, 100 in a hurry, 700 a slow child's); `--order`: which chair he fills first, second ... in both carvings, by its square
  * (0 2 4 6 8); `--wrong 3`: every third "who sat down next" answered wrong on purpose.
@@ -48,7 +48,7 @@ const see = () => page.evaluate(() => {
     walls: cw.walls.map((w) => ({ x: w.laid.row.x, floor: w.laid.row.floor, down: w.laid.row.way === 'down', phase: w.run.phase, ask: w.run.ask ? { at: w.run.ask.at, other: w.run.ask.other } : null, seats: w.seats.map((q) => ({ x: q.x + q.width / 2, y: q.y, out: !q.broken })), guest: w.guest && !w.guest.broken ? { x: w.guest.x + w.guest.width / 2, y: w.guest.y } : null })),
     flags: e.currentStage.checkpoints.map((c) => ({ x: c.x, y: c.y })), lone: e.currentStage.loneChairs.map((l) => ({ animal: l.animal, ...plat(l.seat) })),
     c: g && g.lanes && {
-      x: g.him.x, y: g.him.y, free: g.him.state === 'in' && g.him.hop >= 1, chips: g.hurt, filled: g.squares.length, stood: g.stood, still: g.still, done: g.done, landing: g.spec.landing ?? null, water: g.lanes.filter((l) => l.water).map((l) => [l.y, l.way]),
+      x: g.him.x, y: g.him.y, free: g.him.state === 'in' && g.him.hop >= 1, chips: g.hurt, filled: g.squares.length, open: [0, 2, 4, 6, 8].filter((x) => !g.filled(x)), shut: [0, 2, 4, 6, 8].filter((x) => g.turned(x)), stood: g.stood, still: g.still, done: g.done, landing: g.spec.landing ?? null, water: g.lanes.filter((l) => l.water).map((l) => [l.y, l.way]),
       dark: g.lanes.map((l) => [l.y, [0, 1, 2, 3, 4, 5, 6, 7, 8].map((x) => (l.water ? !g.holds(l, x) || (l.t >= g.beat(l) - g.spec.shadow && !g.foot(l, x, 1)) : g.foot(l, x) || g.shadow(l, x)))]),
     },
   };
@@ -106,7 +106,7 @@ const at = (s, q) => s.g && Math.abs(s.y - q.y) < 5 && Math.abs(s.x - q.x) < 60;
 const V = { left: [-36, 0], right: [36, 0], up: [0, -36], down: [0, 36] };
 /** one carving, square by square: he goes only where no foot stands or is about to, and on what will hold him */
 async function carving(k, name) {
-  let s = await walk(was.pics[k].x, 20), t0 = null, outs = 0, chips = 0;
+  let s = await walk(was.pics[k].x, 20), t0 = null, outs = 0, chips = 0, believes = -1, rode = 0;
   for (; going();) {
     s = await wait(STEP * 2);
     if (s.pics[k].done && !s.phase) break;
@@ -115,7 +115,9 @@ async function carving(k, name) {
     if (t0 === null) { t0 = played; await picture(`${name}`); }
     chips = Math.max(chips, c.chips);
     if (c.done || !c.free) continue;
-    const chair = CHAIRS[c.filled], L = c.landing, dark = (x, y) => x < 0 || x > 8 || (!!L && y === L.y && (x < L.x0 || x > L.x1)) || !!c.dark.find((l) => l[0] === y)?.[1][x], side = c.x === chair ? null : chair > c.x ? 'right' : 'left', wet = (y) => c.water.find((l) => l[0] === y), w = wet(c.y), to = (q) => c.x + (q === 'right' ? 1 : q === 'left' ? -1 : 0), want = [];
+    // (the first he wishes that is open. The second carving's corner chair keeps its back to him till the others are filled: `--corner`, he rides over to it all the same, once for each he carries, before he believes it)
+    const wish = CHAIRS.filter((q) => c.open.includes(q)); if (has('corner') && c.shut.includes(wish[0]) && c.y === 1 && c.x === wish[0] && believes !== c.filled) { believes = c.filled; rode++; }
+    const chair = wish.find((q) => !(c.shut.includes(q) && (!has('corner') || believes === c.filled))) ?? wish[0], L = c.landing, dark = (x, y) => x < 0 || x > 8 || (!!L && y === L.y && (x < L.x0 || x > L.x1)) || !!c.dark.find((l) => l[0] === y)?.[1][x], side = c.x === chair ? null : chair > c.x ? 'right' : 'left', wet = (y) => c.water.find((l) => l[0] === y), w = wet(c.y), to = (q) => c.x + (q === 'right' ? 1 : q === 'left' ? -1 : 0), want = [];
     if (c.still) want.push('right');
     // (with a landing he reads which way the rows carry him: to it first, up from it; the row going left, only while he is well right of his chair; the row going right, till he is under it)
     else if (L && c.y > 1) {
@@ -133,7 +135,7 @@ async function carving(k, name) {
     const go = want.find((q) => q && !dark(to(q), c.y + (q === 'up' ? -1 : q === 'down' ? 1 : 0))); if (!go) continue;
     await down(); await drag(V[go][0], V[go][1], 68); await lift(); await wait(Math.min(190, react * 0.6));
   }
-  say(`${name}: done, ${t0 === null ? '?' : ((played - t0) / 1000).toFixed(0)} s in the last go, ${chips} chips, put out ${outs} times  (${s.hp} hearts)`);
+  say(`${name}: done, ${t0 === null ? '?' : ((played - t0) / 1000).toFixed(0)} s in the last go, ${chips} chips, put out ${outs} times${rode ? `, rode to the closed chair ${rode} times` : ''}  (${s.hp} hearts)`);
 }
 
 let s = await see(), ok = true; await picture('the start');
