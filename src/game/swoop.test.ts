@@ -11,6 +11,7 @@ import { AHEAD, shadowAt, wayOver } from './swoopShadow.ts';
 import { SwoopPiece } from './pieces/swoopPiece.ts';
 import type { PieceHost } from './stagePiece.types.ts';
 import { swoopRow } from './direct/swoopHarness.ts';
+import { seen } from '../../tools/inspect/swoopSeen.ts';
 import { chance, clock, flyWith, HOLDS, NEVER, PEOPLE, person, windowOf } from '../../tools/inspect/swoopHands.ts';
 
 const DT = 1 / 30, SIX = swoopRow('six'), WHOLE = swoopRow('whole'), LAND = swoopRow('land');
@@ -80,6 +81,13 @@ test('thrown back with the thumb still down he stands: it must lift before it me
   const x = q.f.x; for (let k = 0; k < 90; k++) { q.step(DT, host); host.t += DT; }
   assert.ok(q.f.mode === 'perch' && q.f.x === x && q.lost === 1, `${q.f.mode}, ${(q.f.x - x).toFixed(0)} px on`);
   q.thumb.up(1); q.step(DT, host); q.thumb.down(2); q.step(DT, host); assert.equal(q.f.mode, 'rise');
+});
+
+test('never blind, the phone turned or not: who sleeps in a dip or on a crown and the bed he must come down on are in the picture, or their shadows on its mist, a full second before he is down there', () => {
+  for (const [w, h] of [[844, 390], [667, 375], [390, 844]]) for (const e of seen(w, h, 8)) {
+    if (e.what === "the dip's bottom" || (h > w && e.wave === WHOLE.waves.length - 1 && e.what.startsWith('asleep'))) continue; // (nobody is hurt by a bottom he has a second to pull up from; and upright the last seven sleep on beyond the picture's right)
+    assert.ok(e.low >= 1, `${w} x ${h}, wave ${e.wave + 1}, ${e.what}: ${e.low.toFixed(2)} s`);
+  }
 });
 
 test('a tenth of a second costs a little: on every wave he may open for nearly a quarter of a second and more, wherever he let go', () => {

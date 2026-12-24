@@ -12,7 +12,7 @@ import { warmHeroRope } from '../heroRope.ts';
 import { drawCanopy, RIG_OVER, SwoopRig } from '../swoopRig.ts';
 import { bedsOn, crestsOf, dipOf, leapFrom, newFlight, SLEEPER, SWOOP, swoopStep, treetopsOf, type Crest, type Flight, type SwoopEvent, type SwoopRow, type Treetops } from '../swoop.ts';
 import { AHEAD, BEAT, shadowAt, wayOver, type WayPoint } from '../swoopShadow.ts';
-import { drawBigShadow, drawHanging, drawOwnShadow, HANG, drawMistShadow, drawMoonStone, drawSleeper, drawTreetops, drawWindow, sketchHills, sketchMoon, warmTreetops } from '../swoopArt.ts';
+import { drawBigShadow, drawHanging, drawOwnShadow, HANG, drawMistShadow, drawMistSleepers, drawMoonStone, drawSleeper, drawTreetops, drawWindow, sketchHills, sketchMoon, warmTreetops } from '../swoopArt.ts';
 
 /** any finger, anywhere: down or not */
 export class AnyFinger implements ThumbReader {
@@ -35,7 +35,7 @@ const EDGE = 26, ROLL = { from: 130, in: 24 } as const;
 /** missed the same crown this often, the leaf is kinder over its bed: with each miss more he may open so much sooner, and later (share), at most so many times */
 const KIND = { after: 2, more: 0.18, most: 3 } as const;
 /** where he is in the picture: so far in from its left; and upright and sideways the crests lie this far down it, and he never nearer its top or further down than this (shares) */
-const VIEW = { in: { up: 0.17, side: 0.24 }, crest: { up: 0.4, side: 0.4 }, home: { up: 0.62, side: 0.84 }, least: { up: 0.13, side: 0.05 }, most: { up: 0.66, side: 0.68 }, ease: 7 } as const;
+const VIEW = { in: { up: 0.17, side: 0.24 }, crest: { up: 0.4, side: 0.4 }, home: { up: 0.62, side: 0.84 }, least: { up: 0.13, side: 0.05 }, most: { up: 0.66, side: 0.68 }, ease: 7, dive: 15, /** the next wave is laid in the picture so far before its crest, and so much is seen under its lowest leaves (px) */ soon: 150, under: 34 } as const;
 /** somebody asleep: where, on which crown (or in which wave's dip), and when he woke */
 interface Asleep { x: number; y: number; crown: number; dip: number; woke: number; /** one eye, since when */ peeks: number; /** him on his belly, since when */ sat: number }
 interface Bit { x: number; y: number; vx: number; vy: number; at: number; c: number; r: number }
@@ -197,6 +197,8 @@ export class SwoopPiece implements StagePiece {
     Object.assign(p, { x: f.x, y: f.y, vx: 0, vy: 0, facing: 1, grounded: still, ducking: false, climbing: false, hanging: false });
     return true;
   }
+  /** the wave he is over, or comes to in a moment */
+  private soonOver(): number { return Math.min(this.crests.length - 2, Math.max(0, this.crests.findIndex((c, k) => this.f.x + VIEW.soon < (this.crests[k + 1]?.x ?? Infinity)))); }
   /** the picture: the crests at one height in it, he a quarter in, so the whole of the next wave is seen before he has to choose */
   layView(host: PieceHost, cam: { x: number; y: number }) {
     const v = host.view, f = this.f, up = v.h > v.w ? 'up' : 'side', i = Math.min(this.crests.length - 2, Math.max(0, this.crests.findIndex((c, k) => f.x < (this.crests[k + 1]?.x ?? Infinity))));
@@ -205,7 +207,10 @@ export class SwoopPiece implements StagePiece {
     const home = !Number.isNaN(this.home);
     let y = line - (home ? VIEW.home : VIEW.crest)[up] * v.h;
     if (!home) { y = Math.min(y, f.y - RIG_OVER - VIEW.least[up] * v.h); y = Math.max(y, f.y - VIEW.most[up] * v.h); }
-    this.camY = Number.isNaN(this.camY) ? y : this.camY + (y - this.camY) * Math.min(1, (home ? 2.6 : VIEW.ease) / 30);
+    // (NEVER BLIND, sideways above all: as soon as he comes to a crest the picture goes down till the bottom of the next dip, and the bed after it, are whole in it, with him and his leaf still
+    //  under its top: tools/inspect/swoopSeen.ts measures it)
+    if (!home) { const n = this.soonOver(), next = this.crests[n + 1], low = Math.max(dipOf(this.row, this.crests, n).y, next.land ? next.y : -Infinity) + VIEW.under; y = Math.max(y, Math.min(low - v.h, f.y - RIG_OVER - 0.02 * v.h)); }
+    this.camY = Number.isNaN(this.camY) ? y : this.camY + (y - this.camY) * Math.min(1, (home ? 2.6 : f.mode === 'dive' ? VIEW.dive : VIEW.ease) / 30);
     // (never his leaf out of the top, however quick he goes up)
     if (!home) this.camY = Math.min(this.camY, f.y - RIG_OVER - 0.02 * v.h);
     this.camIn += ((home ? 0.42 : VIEW.in[up]) - this.camIn) * (this.camIn < 0 ? 1 : 2.6 / 30);
@@ -232,6 +237,7 @@ export class SwoopPiece implements StagePiece {
       for (const q of this.asleep) if (q.x > v.x - 60 && q.x < v.x + v.w + 60) { const w = host.t - q.woke; drawSleeper(ctx, q.x, q.y, host.t - q.sat < 0.6 ? 0 : host.t, !(w >= 0 && w < AWAKE.stare + AWAKE.shut) ? -1 : w, w - AWAKE.stare, f.x, host.t - q.peeks < 1.3, Math.max(0, 1 - (host.t - q.sat) / 0.6) || 0); }
       // where he can come down, on the mist, while it lies under the picture
       for (let i = this.crest + 1; i < this.crests.length; i++) { const c = this.crests[i]; if ((c.land || i === this.crests.length - 1) && c.y > v.y + v.h - 6) { drawMistShadow(ctx, c, v); break; } }
+      const at = this.soonOver(); drawMistSleepers(ctx, this.asleep.filter((q) => q.dip === at), v);
       const o = this.other();
       if (o) { this.wings += ((o.held ? 1 : 0) - this.wings) * 0.35; drawBigShadow(ctx, this.tops, o.x, this.tops.at(o.x) - o.y, this.wings, host.t, v); }
       if (this.done && !this.way) return;

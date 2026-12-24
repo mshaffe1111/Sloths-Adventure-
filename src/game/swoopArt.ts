@@ -104,6 +104,15 @@ export function drawMistShadow(ctx: CanvasRenderingContext2D, c: Crest, v: View)
   ctx.globalAlpha = g * k; ctx.fillStyle = '#ffe9a3'; ctx.beginPath(); ctx.roundRect(c.x + b[0] + 6, y + 6, b[1] - b[0] - 12, 6, 3); ctx.fill();
   ctx.globalAlpha = g;
 }
+/** WHO SLEEPS IN THE NEXT DIP, while they lie under the picture (he is very high, the phone turned): their shadows on the mist along the picture's foot, two ears each. Feet at (x, y) */
+export function drawMistSleepers(ctx: CanvasRenderingContext2D, who: ReadonlyArray<{ x: number; y: number }>, v: View): void {
+  if (!who.length) return;
+  const k = Math.max(0, Math.min(1, (who[0].y - (v.y + v.h) + 6) / 40)), y = v.y + v.h - 30, g = ctx.globalAlpha;
+  if (k <= 0) return;
+  ctx.globalAlpha = g * k; ctx.drawImage(mistBand(), v.x, y - 62, v.w, 96); ctx.globalAlpha = g * k * 0.85; ctx.fillStyle = '#0b1118';
+  for (const q of who) { ctx.beginPath(); ctx.ellipse(q.x, y + 10, 27, 22, 0, 0, 7); ctx.arc(q.x - 15, y - 9, 7, 0, 7); ctx.arc(q.x + 15, y - 9, 7, 0, 7); ctx.fill(); }
+  ctx.globalAlpha = g;
+}
 /** A SHADOW LIES ON THE LEAVES: laid along them to both sides of x, over a crown and down its sides, never out over the air. `half` its reach along the leaves, `deep(u)` how far down it
  *  comes at u (-1 to 1) of that */
 function layShadow(ctx: CanvasRenderingContext2D, T: Treetops, x: number, half: number, deep: (u: number) => number): void {
