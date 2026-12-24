@@ -8203,9 +8203,14 @@ export class GameEngine {
    */
   /** the stage's porch posts (porchPosts.ts), found once a stage from its plank spans and rivers */
   private porchPostsFor: { stage: GeneratedStage; posts: PorchPost[] } | null = null;
+  /** or the solid walls of a piece's own house (StagePiece.hides): the first piece that says so */
+  private pieceHides(v: { x0: number; x1: number; y0: number; y1: number }): { x0: number; x1: number; y0: number; y1: number } | null {
+    for (const q of this.pieces) { const h = q.hides?.(v); if (h) return h; }
+    return null;
+  }
   /** (ENG-W5G) the box of the view a great tree's solid trunk hides, on whole device pixels; null: none is in view */
   private behindTrunk(v: { x0: number; x1: number; y0: number; y1: number }, k: number): Hidden | null {
-    const b = this.currentStage.backdrops?.find((q) => q.kind === 'greatTree'), h = this.stroke?.hides(v) ?? (b && trunkHides(backdropBox(b), v)); // (or solid paper, ENG-W6STROKE)
+    const b = this.currentStage.backdrops?.find((q) => q.kind === 'greatTree'), h = this.stroke?.hides(v) ?? (b ? trunkHides(backdropBox(b), v) : this.pieceHides(v)); // (or solid paper, ENG-W6STROKE)
     if (!h) return null;
     // (the world is drawn snapped to the device pixel: a pixel of slack every way it does not run out of the view)
     const near = (at: number, edge: number) => (at <= edge ? 0 : Math.ceil((at - edge) * k + 1) / k), far = (at: number, edge: number, all: number) => (at >= edge + all ? all : Math.floor((at - edge) * k - 1) / k);
