@@ -181,7 +181,7 @@ export function tideCheck(stage: GeneratedStage, opts: CheckOptions, check: (st:
     }
     const ok = door || on;
     // (and from every floor he falls to, a way to one of them: wayBack.ts, ENG-W6HERD)
-    if (ok && opts.parts) for (const e of heldFaults(stage.config.id, g.noWayBack(leads))) held.add(e);
+    if (ok && opts.parts) for (const e of heldFaults(g.noWayBack(leads))) held.add(e);
     if (!ok && at) bad.push(`after ${did} he cannot come to the door from x ${Math.round(at.x)}, y ${Math.round(at.y)}`);
     known.set(id, ok);
     return ok;

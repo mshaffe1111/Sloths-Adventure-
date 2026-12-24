@@ -9,9 +9,10 @@
  *
  * What it does NOT know: anything played for (a wall he has to open there, what a piece does as he comes), and time. What it names is to be stood in: tools/engine/stuckcheck.ts, then the page.
  */
+import { airWorld, type AirWorld } from './airPath.ts';
 import { FACE } from './brow.ts';
 import { CHAIR } from './chairWall.ts';
-import KNOWN from './wayBack.known.json' with { type: 'json' };
+import { ROOM } from './w5Rooms.ts';
 import type { Platform, Vine } from './types.ts';
 
 export interface WayBackMap {
@@ -31,14 +32,29 @@ export interface WayBackMap {
 export interface Held { p: Platform; from: Platform | null }
 
 /**
- * WHAT NO FALL GOES THROUGH though the map lets it, by name, each with who proves it. `bottom`: nothing under it is come to from it or from over it.
- *   World 5's rooms   under their floor he is back at their door (w5Rooms.ts)
+ * WHAT NO FALL GOES THROUGH though the map lets it, by name, each with who proves it. `bottom`: nothing under it is come to from it or from over it, and no
+ * fall goes past it on its way elsewhere (`airOf` lays its foot, and a room's sides, into the air: out of one of 5-9's rooms he drifted 900 px along under the rock into a pit nobody can get into).
+ *   World 5's rooms   under their foot he is back at their door, and their sides hold him but for the door out (w5Rooms.ts roomSides)
  *   the great face    keeps him on it, off its ends too (brow.ts; 7-9): the shaft beside it is for its body
  *   his own chair     fills its shaft, goes down with him in it and stays down for good (chairWall.ts stepHis; 7-3)
  */
-function keeps(stage: WayBackMap['stage']): Array<{ x0: number; x1: number; bottom: number }> {
-  const w5 = (stage.proto as { w5?: { rooms?: { rooms?: ReadonlyArray<{ x0: number; x1: number; bottom: number }> } } } | undefined)?.w5?.rooms?.rooms ?? [], b = stage.golemBrow;
-  return [...w5, ...(b ? [{ x0: b.x - FACE.hall / 2, x1: b.x + FACE.hall / 2, bottom: b.y }] : []), ...(stage.loneChairs ?? []).filter((c) => c.animal === null && c.down !== undefined).map((c) => ({ x0: c.x - CHAIR.w / 2, x1: c.x + CHAIR.w / 2, bottom: c.y + c.down! }))];
+export interface Kept { x0: number; x1: number; bottom: number; /** walls to him: x, from, to */ sides?: ReadonlyArray<readonly [number, number, number]> }
+interface Room { x0: number; x1: number; top: number; bottom: number; door: { x: number }; out: { x: number; floor: number; up?: true } }
+/** its sides hold him, all but the door out at its height (roomSides) */
+const sidesOf = (r: Room): Kept['sides'] => {
+  const right = r.out.x >= r.door.x, [shut, open] = right ? [r.x0, r.x1] : [r.x1, r.x0], foot = r.bottom + ROOM.under;
+  return [[shut, r.top, foot], ...(r.out.up ? [[open, r.top, foot] as const] : [[open, r.top, r.out.floor - ROOM.doorHigh] as const, [open, r.out.floor + 10, foot] as const])];
+};
+export function keeps(stage: WayBackMap['stage']): Kept[] {
+  const w5 = (stage.proto as { w5?: { rooms?: { rooms?: readonly Room[] } } } | undefined)?.w5?.rooms?.rooms ?? [], b = stage.golemBrow;
+  return [...w5.map((r) => ({ x0: r.x0, x1: r.x1, bottom: r.bottom, sides: sidesOf(r) })), ...(b ? [{ x0: b.x - FACE.hall / 2, x1: b.x + FACE.hall / 2, bottom: b.y }] : []), ...(stage.loneChairs ?? []).filter((c) => c.animal === null && c.down !== undefined).map((c) => ({ x0: c.x - CHAIR.w / 2, x1: c.x + CHAIR.w / 2, bottom: c.y + c.down! }))];
+}
+
+/** the air a FALL is asked in. A thin floor holds him from inside, too: with no lid at its underside he rose into one from beside it, where a wall's top lies under it, and fell out below. And what keeps him */
+export function airOf(w: AirWorld, stage: WayBackMap['stage'], plats: readonly Platform[]): AirWorld {
+  const box = (x: number, y: number, width: number, height: number) => ({ id: -1, x, y, width, height, type: 'solid' }) as Platform, all = keeps(stage);
+  return { ...airWorld({ ...w, lids: [...w.lids, ...w.lids.filter((p) => p.height > 8 && p.height < 50).map((p) => ({ ...p, y: p.y + p.height - 1 })), ...all.map((k) => box(k.x0, k.bottom + 40, k.x1 - k.x0, 1))],
+    walls: [...w.walls, ...all.flatMap((k) => (k.sides ?? []).filter(([, a, b]) => b > a).map(([x, a, b]) => box(x - 1, a, 2, b - a)))] }, plats), id: undefined, falls: true };
 }
 
 /** his body's height: under it a step down is no fall */
@@ -90,10 +106,6 @@ export function noWayBack(m: WayBackMap, goals: readonly string[]): Held[] {
   return open.filter((p) => met.has(key(p))).map((p) => ({ p, from: plats.filter((a) => a.y < p.y - 8 && met.has(key(a)) && ok.has(key(a)) && [...(adj.get(key(a)) ?? [])].includes(key(p)) && (m.goes(a) || m.falls(a, p))).sort((a, b) => gap(a, p) - gap(b, p) || b.y - a.y)[0] ?? null }));
 }
 
-/** the live ones the day the question was first asked, each to be mended in its level (wayBack.test.ts: one that is gone comes off the list; knowncheck.mjs: none is added) */
-export const HELD_KNOWN: ReadonlySet<string> = new Set((KNOWN as { known: Array<{ id: string }> }).known.map((k) => k.id));
 const span = (p: Platform) => `x ${Math.round(p.x)}-${Math.round(p.x + p.width)}, y ${Math.round(p.y)}`;
-export const heldId = (level: string, p: Platform): string => `${level}|x${Math.round(p.x)}-${Math.round(p.x + p.width)}|y${Math.round(p.y)}`;
-/** what the check says of them: every one but the known */
-export const heldFaults = (level: string, held: readonly Held[], known: ReadonlySet<string> = HELD_KNOWN): string[] =>
-  held.filter(({ p }) => !known.has(heldId(level, p))).map(({ p, from }) => `no way back from the floor ${span(p)}${from ? `: he falls there from the floor ${span(from)}, and` : ':'} nothing leads from it to the door or puts him back`);
+/** what the check says of them. No list of known ones: no live level has any (6-7 had one, mended the day this was written) */
+export const heldFaults = (held: readonly Held[]): string[] => held.map(({ p, from }) => `no way back from the floor ${span(p)}${from ? `: he falls there from the floor ${span(from)}, and` : ':'} nothing leads from it to the door or puts him back`);

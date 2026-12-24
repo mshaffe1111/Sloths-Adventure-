@@ -12,7 +12,7 @@ import { tideCheck } from './tideCheck.ts'; // (ENG-W6MUD)
 import { asLaid, isDeck, swimView } from './openWater.ts'; // (ENG-SWIM)
 import { clawLinks, lianaRoots } from './clawReach.ts'; // (ENG-W6CLAW)
 import { neighbourView } from './neighbours.ts'; // (ENG-W6HERD)
-import { heldFaults, noWayBack, type Held } from './wayBack.ts'; // (ENG-W6HERD)
+import { airOf, heldFaults, noWayBack, type Held } from './wayBack.ts'; // (ENG-W6HERD)
 import { driftView } from './basketRow.ts'; // (ENG-W6BASKET)
 import { chairView } from './chairWall.ts'; // (ENG-W6LIGHTS)
 import { spireKindFaults } from './spire/spireKinds.ts';
@@ -1633,11 +1633,10 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
   }
   /** is there a way back from where he falls (wayBack.ts, ENG-W6HERD) */
   const backless = (goals: readonly string[]): Held[] => {
-    // (a thin floor holds him from inside, too: with no lid at its underside he rose into one from beside it, where a wall's top lies under it, and fell out below)
-    let world: AirWorld | undefined; const inAir = (): AirWorld => { if (!world) { const w = airNow(); world = { ...airWorld({ ...w, lids: [...w.lids, ...w.lids.filter((p) => p.height > 8 && p.height < 50).map((p) => ({ ...p, y: p.y + p.height - 1 }))] }, plats), id: undefined, falls: true }; } return world; };
+    let air: AirWorld | undefined; // (made if a fall is asked at all)
     const down = new Map<Platform, { to: number; lands: (p: Platform) => boolean }>(), gapOf = (a: Platform, b: Platform) => { const [a0, a1] = ext(a), [b0, b1] = ext(b); return Math.max(0, b0 - a1, a0 - b1); };
     const flies = (a: Platform, b: Platform) => { const gap = gapOf(a, b), dy = a.y - b.y; if (gap > 1400 || dy > airSet.bound.ledge.top || tooFar('ledge', gap, dy, b)) return false; const [a0, a1] = ext(a), [b0, b1] = ext(b); return !(pouring.length && waterBetween(a0, a1, a.y, b0, b1, b.y)) && !((goes(a) || goes(b)) && blockBetween(a, b, a0, a1, b0, b1)) && airLedge(a, b); };
-    const falls = (a: Platform, b: Platform) => { if (tooFar('ledge', gapOf(a, b), a.y - b.y, b)) return false; let f = down.get(a); if (!f || f.to < b.y) { const [x0, x1] = ext(a), to = Math.max(b.y, a.y + 600); down.set(a, (f = { to, lands: airFrom({ x0, x1, y0: a.y, y1: a.y }, inAir(), airSet.bound.ledge.top, airReachBy.ledge, to, plats) })); } return f.lands(b); };
+    const falls = (a: Platform, b: Platform) => { if (tooFar('ledge', gapOf(a, b), a.y - b.y, b)) return false; let f = down.get(a); if (!f || f.to < b.y) { const [x0, x1] = ext(a), to = Math.max(b.y, a.y + 600); down.set(a, (f = { to, lands: airFrom({ x0, x1, y0: a.y, y1: a.y }, (air ??= airOf(airNow(), stage, plats)), airSet.bound.ledge.top, airReachBy.ledge, to, plats) })); } return f.lands(b); };
     // (past its end: no wall there, and under it nothing he could stand on)
     const off = (p: Platform) => [p.x - BODY_HALF - 4, p.x + p.width + BODY_HALF + 4].some((x) => x > stripLo && x < stripHi && !blocks.some((c) => c !== p && c.id !== p.id && x > c.x - BODY_HALF && x < c.x + c.width + BODY_HALF && blockBeside(p.y, BODY_H, c)) && !plats.some((q) => q.y >= p.y - 2 && x > ext(q)[0] - BODY_HALF && x < ext(q)[1] + BODY_HALF));
     return noWayBack({ plats, adj, key: pid, start: startKey, ext, goes, room, flies, falls, off, hold: airSet.bound.climb.top + BODY_H, waterY, stage }, goals);
@@ -1651,7 +1650,7 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
   const exitP = plats.find((p) => stage.exitTotemX >= ext(p)[0] && stage.exitTotemX <= ext(p)[1] && Math.abs(p.y - stage.exitTotemY) < 6);
   if (!exitP) errors.push('no platform under the exit totem');
   else if (!reach(exitP)) errors.push(`exit platform ${exitP.id} is not reachable`);
-  else if (opts.parts && !opts.from) errors.push(...heldFaults(cfg.id, backless([pid(exitP)]))); // (ENG-W6HERD: a level of many walks asks it of each, tideCheck.ts)
+  else if (opts.parts && !opts.from) errors.push(...heldFaults(backless([pid(exitP)]))); // (ENG-W6HERD: a level of many walks asks it of each, tideCheck.ts)
 
   // checkpoints
   let lastX = -1;

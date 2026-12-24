@@ -7,7 +7,6 @@ import { generateAllLevels } from './worldsData.ts';
 import { generateStage, type GeneratedStage } from './stageGenerator.ts';
 import { validateStage, type CheckGraph } from './levelCheck.ts';
 import { RealPlay } from './realPlay.ts';
-import { HELD_KNOWN, heldFaults, heldId } from './wayBack.ts';
 import type { Platform, Vine } from './types.ts';
 
 const cfg = (id: string) => generateAllLevels().find((l) => l.id === id)!, F = 1000;
@@ -75,10 +74,16 @@ test('held against the engine, depth by depth, both settings: where he gets out 
 });
 
 
-test("5-9's pit is on the list and nothing else of 5-9; the list says what is there, no more: a mended one comes off it", () => {
-  const found: string[] = [];
-  for (const s of ['normal', 'easy'] as const) { const st = generateStage(cfg('5-9'), s), g = graph(st), held = g.noWayBack(door(st, g)); found.push(...held.map((h) => heldId('5-9', h.p))); assert.equal(heldFaults('5-9', held).length, 0); assert.equal(heldFaults('5-9', held, new Set()).length, 1); }
-  assert.deepEqual(found.sort(), [...HELD_KNOWN].sort());
+test("5-9 has a pit under its rock that nobody can get into, and the check says nothing of it: World 5's rooms let him out by their door alone. Its rooms taken away, it is named", () => {
+  for (const s of ['normal', 'easy'] as const) {
+    const st = generateStage(cfg('5-9'), s) as GeneratedStage & { proto: { w5: { rooms: { rooms: Array<{ x0: number }> } } } }; assert.deepEqual(errors(st), []);
+    const g = graph({ ...st, proto: { ...st.proto, w5: { ...st.proto.w5, rooms: { ...st.proto.w5.rooms, rooms: [] } } } } as never); assert.ok(g.noWayBack(door(st, g)).some((h) => h.p.x === 3890 && h.p.width === 230), s);
+    // (the engine: he walks to the rock beside the floor before it, and no two jumps carry him on. PUT 8 px into the rock he went right through it, and I took the pit for a trap)
+    setDifficulty(s); const r = new RealPlay('5-9', 1), from = st.platforms.find((p) => p.x + p.width === 3130 && p.height === 40)!, ends = new Set<number>(); r.safe = false;
+    for (let second = 6; second <= 30; second += 3) { r.stand(2990, from.y); for (let k = 0; k < 60; k++) r.frame({ right: true }); assert.ok(r.p.x < 3130 - 16); for (let k = 0; k < 90; k++) r.frame({ right: true, press: k === 0 || k === second, jump: k < 8 || k >= second }); ends.add(r.standingOn); }
+    assert.deepEqual([...ends], [from.id]);
+  }
+  setDifficulty('normal');
 });
 
 test("6-7's pocket as it was live (a level of many walks, tideCheck.ts asks it of each): the plank that mends it taken out, the check names that place, once, and nothing else", () => {
