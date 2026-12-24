@@ -65,7 +65,8 @@ The bar holds for this level only: a puzzle is judged by thinking. And: 3:46 is 
 - **Room 4 is the little one's reward,** "the one room where he runs the whole way down by himself": SCOUT-W7's numbers, ENG-W6HERD's `runs`. One lean a floor, then he goes by himself. Over either edge of either ledge he is on his way home
   (played in the engine, both settings). The view holds the two of them, and in the hollow he looks up at Pokey for 0.8 s before the long breath. One laugh is left in it: leaned to the RIGHT on the ground he runs to the wall, with no room behind him there.
 - **The laugh is whole the first time in a room, short after that** (ENG-W6HERD).
-- **7-7 is outside, no masonry.** Which wall is a tree trunk and which a standing stone: WALLS_77 in heavyHarness.ts. Open for the painter: every wall goes DOWN on the long breath; a stone can sink, a trunk needs a reason.
+- **7-7 is outside, no masonry.** What goes down at a room's end is always a standing stone of the sleepers' family, eyes shut: it sinks on the long breath because it breathes out too. Tree trunks stand behind and beside it, never as the wall
+  (SCOUT-W7).
 
 ## LAID IN GRAY, first room to door: toy 7-57, `src/game/direct/heavyHarness.ts` (in no world's list)
 THE GREAT HAND, rooms 1, 2, 3, 4, the rest with its flag and the BEAR, room 6, the slope with one look down it, the arms with their curtain and the lit word; on ENG-W6HERD's d7977a55f. In a DEV build: `?fixture=heavy`;

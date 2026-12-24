@@ -3,7 +3,7 @@ import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { layRoom, type BrinkRoom } from './direct/brinkLay.ts';
-import { HEAVY_ROOMS, HEAVY_TOY, heavyLayout, isRest, WALLS_77 } from './direct/heavyHarness.ts';
+import { HEAVY_ROOMS, HEAVY_TOY, heavyLayout, isRest } from './direct/heavyHarness.ts';
 import { chairToy } from './direct/chairsToy.ts';
 import type { RollerPiece } from './pieces/rollerPiece.ts';
 import { pushed, type Lain } from '../../tools/difficulty/brinkMap.ts';
@@ -16,7 +16,6 @@ const own = (r: (typeof rows)[number]) => { const x = r.edges!.bounds[0], v = (r
 test('the great hand and its rooms in the ruled order, each the proved one, moved along and nothing else; the rest and its flag before the judged one', () => {
   assert.deepEqual(HEAVY_ROOMS.map((q) => q.n), ['hand', '1', '2', '3', '4', 'rest', '6', 'arms']);
   HEAVY_ROOMS.forEach((q, i) => assert.equal(own(rows[i]), own(layRoom(q, 500, 1000).rollers[0]), `room ${q.n}`));
-  assert.deepEqual(HEAVY_ROOMS.filter((q) => !isRest(q)).map((q) => q.n).sort(), Object.keys(WALLS_77).sort(), 'each wall is a trunk or a stone');
   const rest = HEAVY_ROOMS.findIndex(isRest), flags = heavyLayout('normal').beats.flatMap((b) => b.flags ?? []);
   assert.ok(flags.length === 2 && flags[0].x > rows[rest].edges!.bounds[1] + 60 && flags[0].x < rows[rest + 1].edges!.bounds[0] - 60);
 });
