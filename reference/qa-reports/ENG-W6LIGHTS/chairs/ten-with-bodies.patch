@@ -1,0 +1,15 @@
+diff --git a/src/game/chairArt.ts b/src/game/chairArt.ts
+index e4a66b1ebb..febe6c6b75 100644
+--- a/src/game/chairArt.ts
++++ b/src/game/chairArt.ts
+@@ -84,8 +84,8 @@ export function drawChair(ctx: CanvasRenderingContext2D, x: number, y: number, a
+     // (IT SITS UP: its shoulders and chest come out of the chair on the side it looks from, its head over them, both paws on the edge)
+     if (animal !== null) {
+       // (one that only peeks puts its head over the edge, and no more)
+-      if (e > 0.01 && !peek) stoneBust(ctx, animal, X, y, z, e, side);
+-      const HX = X + (side * (FROM_THE_SIDE.has(animal) ? 50 : 44) - 0) * z * e, HY = y - 32 * z - 20 * z * e, ddx = him.x - HX, ddy = him.y - 74 - HY, d = Math.max(1, Math.hypot(ddx, ddy)), see = { open: peek ? e : mood?.shut ? 0 : eyes, x: ddx / d, y: ddy / d, ...(mood?.one ? { one: true as const } : {}) };
++      if (e > 0.01 && !(peek && mood?.one)) stoneBust(ctx, animal, X, y, z, e, side);
++      const HX = X + (side * (FROM_THE_SIDE.has(animal) ? 50 : 44) - 0) * z * e, HY = y - 32 * z - 20 * z * e, ddx = him.x - HX, ddy = him.y - 74 - HY, d = Math.max(1, Math.hypot(ddx, ddy)), see = { open: peek ? e : mood?.shut ? 0 : eyes, x: ddx / d, y: ddy / d, ...(mood?.one && !peek ? { one: true as const } : {}) };
+       ctx.save(); ctx.translate(HX, HY - (mood?.up ?? 0)); ctx.rotate(side * (FROM_THE_SIDE.has(animal) ? -0.12 : 0.16) * e + (mood?.turn ?? 0)); if (mood) ctx.scale(mood.sx ?? 1, mood.sy ?? 1);
+       // (one drawn from the side looks out over the edge, whichever side that is)
+       const away = side < 0 && e > 0.01 && FROM_THE_SIDE.has(animal); if (away) ctx.scale(-1, 1);
