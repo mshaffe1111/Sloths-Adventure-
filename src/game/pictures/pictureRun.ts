@@ -14,7 +14,7 @@ export const FRAME = {
   /** HE LEAPS IN (READ-1 did not know which one was him; the lead, 12-23): from where he stands in the hall, as big as he is there (px), into his square and small, so long (s), so high over the
    *  straight way (css px), while the light goes from the one in the hall */
   leap: 0.75, him: 96, arc: 46,
-  /** one that `stays` is handed over this long after it is done: the stage round it has gone dark by then (s) */
+  /** one that `stays` is handed over this long after it is done (s) */
   handed: 0.4,
   /** how dark the stage lies under it, round the picture (0 to 1) */
   dim: 0.72,
@@ -50,6 +50,7 @@ export class PictureRun {
     const g = this.game, m = this.material, hud = this.hud;
     return {
       round: m.round, rect: (w, h) => pictureRect(g.cols, g.rows, w, h, hud),
+      world: (ctx, w, h) => this.world(ctx, w, h), free: () => { const b = this.kept; this.kept = null; if (b && 'width' in b.cv) (b.cv as HTMLCanvasElement).width = (b.cv as HTMLCanvasElement).height = 0; },
       draw: (ctx, x, y, w, h, show) => { ctx.save(); ctx.translate(x, y); ctx.scale(w / g.cols, h / g.rows); g.draw(ctx, 1, m, show); ctx.restore(); },
       piece: g.drawPiece && ((ctx, q, x, y, w, h) => { ctx.save(); ctx.translate(x, y); ctx.scale(w, h); g.drawPiece!(ctx, q, m); ctx.restore(); }),
       ...(g.found ? { found: g.found } : {}),
@@ -77,6 +78,32 @@ export class PictureRun {
     else if (this.phase === 'out' && this.t >= FRAME.grow) { go('over'); this.over(); }
   }
 
+  /** the stage round it as it was drawn last, for whoever takes the picture over (`stays`) */
+  private kept: { cv: CanvasImageSource; w: number; h: number; down: number } | null = null;
+  /** is its kept stage somebody else's now, to give back (PictureLook.free) */
+  get lent(): boolean { return this.stays && this.game.done; }
+  private world(ctx: CanvasRenderingContext2D, w: number, h: number): boolean {
+    const k = this.kept, was = ctx.globalAlpha;
+    if (!k || Math.abs(k.w - w) > 1 || Math.abs(k.h - h) > 1) return false;
+    this.stood(ctx, k.cv, w, h, k.down);
+    ctx.globalAlpha = was * FRAME.dim; ctx.fillStyle = this.material.round; ctx.fillRect(0, 0, w, h); ctx.globalAlpha = was;
+    return true;
+  }
+  /** the stage as it stood, slid `down`; what that leaves bare at the top is the hall's own wall */
+  private stood(ctx: CanvasRenderingContext2D, from: CanvasImageSource, w: number, h: number, down: number) {
+    if (isLean()) {
+      // (a small soft picture enlarged: plain smoothing, plainDraw.ts; and of the one that lies under, only what the other leaves bare at the top. 16 of a carving's 22 ms)
+      const fine = ctx.imageSmoothingQuality, cv = from as HTMLCanvasElement, top = Math.min(h, down + 2);
+      ctx.imageSmoothingQuality = 'low';
+      if (down > 0) ctx.drawImage(cv, 0, 0, cv.width, (top * cv.height) / h, 0, 0, w, top);
+      ctx.drawImage(cv, 0, down, w, h);
+      ctx.imageSmoothingQuality = fine;
+    } else {
+      ctx.drawImage(from, 0, 0, w, h);
+      if (down > 0) ctx.drawImage(from, 0, down, w, h);
+    }
+  }
+
   /** draw it on a screen `w` x `h` css px, grown out of its wall's place `wall` (css px) */
   draw(ctx: CanvasRenderingContext2D, w: number, h: number, wall: Rect, hud: boolean, back: { cv: CanvasImageSource; /** where he stands on the screen (css px), and the stage's scale */ feet: number; x?: number; z: number } | null = null) {
     this.hud = hud;
@@ -88,19 +115,10 @@ export class PictureRun {
     //  whole under it and is not cut off at the neck; what that leaves bare at the top is the hall's own wall.)
     if (back) {
       const down = h > w ? Math.max(0, R.y + R.h + FRAME.under * back.z - back.feet) * u : 0;
-      if (isLean()) {
-        // (a small soft picture enlarged: plain smoothing, plainDraw.ts; and of the one that lies under, only what the other leaves bare at the top. 16 of a carving's 22 ms)
-        const fine = ctx.imageSmoothingQuality, cv = back.cv as HTMLCanvasElement, top = Math.min(h, down + 2);
-        ctx.imageSmoothingQuality = 'low';
-        if (down > 0) ctx.drawImage(cv, 0, 0, cv.width, (top * cv.height) / h, 0, 0, w, top);
-        ctx.drawImage(cv, 0, down, w, h);
-        ctx.imageSmoothingQuality = fine;
-      } else {
-        ctx.drawImage(back.cv, 0, 0, w, h);
-        if (down > 0) ctx.drawImage(back.cv, 0, down, w, h);
-      }
+      this.stood(ctx, back.cv, w, h, down);
+      if (u === 1) this.kept = { cv: back.cv, w, h, down };
     }
-    ctx.globalAlpha = u * (this.stays && this.phase === 'hold' ? FRAME.dim + (1 - FRAME.dim) * e(this.t / FRAME.handed) : FRAME.dim);
+    ctx.globalAlpha = u * FRAME.dim;
     ctx.fillStyle = this.material.round;
     const leap = this.phase === 'in' && this.leaps && back?.x !== undefined ? e(this.t / FRAME.leap) : 1, down = back && h > w ? Math.max(0, R.y + R.h + FRAME.under * back.z - back.feet) * u : 0;
     const big = back && { x: back.x ?? 0, y: back.feet + down - FRAME.him * 0.44 * back.z, s: FRAME.him * back.z };

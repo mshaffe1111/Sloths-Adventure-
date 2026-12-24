@@ -6,6 +6,7 @@ import { layRoom, type BrinkRoom } from './direct/brinkLay.ts';
 import { HEAVY_ROOMS, HEAVY_TOY, heavyLayout, isRest, LINES_77, PETALS_77, thornGateSpot } from './direct/level77.ts';
 import { GameEngine } from './engine.ts';
 import { groundIn } from './protoArt.ts';
+import { climbLook } from './climbStone.ts';
 import { chairToy } from './direct/chairsToy.ts';
 import { grayLook } from './pieces/grayPiece.ts';
 import type { RollerPiece } from './pieces/rollerPiece.ts';
@@ -252,4 +253,13 @@ for (const s of ['normal', 'easy'] as const) test(`${s}: down the long way behin
     assert.ok(p.x >= 9100); return P.filter((c) => c.collected).length;
   };
   assert.equal(go(false), 0); assert.equal(go(true), 2);
+});
+
+test('a stone post stands on the ground: whatever he climbs here either does, or is a creeper hung over a ledge\'s end that is there (the lead\'s sweep, 12-24: the post by the Thorn Gate ended 70 px over it)', () => {
+  const L = heavyLayout('normal'), floors = L.beats.flatMap((b) => b.floors ?? []), all = L.beats.flatMap((b) => b.climbs ?? []); let hung = 0;
+  for (const c of all) {
+    const stands = floors.some((f) => c.x >= f.x0 && c.x <= f.x1 && Math.abs(f.y - c.bottom) < 2); assert.equal(climbLook(c, 7), stands ? 'column' : 'hung', `${c.x}`);
+    if (!stands) { hung++; assert.ok(floors.some((f) => (f.x0 === c.hung || f.x1 === c.hung) && f.y === c.top) && Math.abs(c.x - c.hung!) < 40, `${c.x}: nothing it hangs from`); }
+  }
+  assert.equal(hung, 1);
 });
