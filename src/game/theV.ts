@@ -31,6 +31,8 @@ export const V = {
   moved: MOVED,
   /** the rest between two pokes (s), and where he can see it will not reach */
   pause: { normal: 1.1, easy: 1.9 }, dry: 3.2,
+  /** a poke that had nobody: he sulks this long (s), inside the pause; he only looks it, nothing he does comes sooner or later for it */
+  sulk: 1,
   /** cross: the second spear comes up this long after the first is gone (s) */
   again: 1.2,
   /** a fruit: how long he eats it (s; Easy that much longer), and the burp */
