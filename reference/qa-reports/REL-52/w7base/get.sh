@@ -2,7 +2,7 @@
 # World 7's base for one lane, in one go. In your own checkout, on your own branch, with everything committed:
 #   git fetch -q origin release-0.10.20 && git show FETCH_HEAD:reference/qa-reports/REL-52/w7base/get.sh | bash -s -- 7-5
 # It merges the base into your branch, says what it did, and pushes nothing. Its merge carries [skip ci]. The word at the end is your level: for 7-4 and 7-5 it brings your own newest work already merged with the base.
-V=w7base-3rc12; LANE=${1:-base}; R=$V; P=reference/qa-reports/REL-52/w7base; X=onbase-$LANE # (onbase-<level>.bundle, where there is one: that lane's own work already merged with the base)
+V=w7base-3rc13; LANE=${1:-base}; R=$V; P=reference/qa-reports/REL-52/w7base; X=onbase-$LANE # (onbase-<level>.bundle, where there is one: that lane's own work already merged with the base)
 [ -n "$(git status --porcelain --untracked-files=no)" ] && { echo "STOP: commit your own work first, then run this again"; exit 1; }
 T=$(mktemp -d); F=$(git rev-parse FETCH_HEAD); git show $F:$P/$V.bundle > $T/b || { echo "STOP: no bundle (did the fetch of release-0.10.20 run just before?)"; exit 1; }
 git fetch -q origin main 2>/dev/null
