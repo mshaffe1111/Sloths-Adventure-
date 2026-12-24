@@ -5,11 +5,14 @@
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import { sound } from '../audio.ts';
 import { breathNow } from '../faceStone.ts';
+import { loadStonePaint } from '../stonePaint.ts';
 import { GREAT, asleepAt, birdUpAt, birdUpTime, birdWay, barY, type BirdUp, type GreatBirdRow, type Way } from '../greatBird.ts';
 import { drawGreatGate, drawGreatStoneBird, warmGreatStoneBird } from '../greatStoneBirdArt.ts';
 
 /** in the ending the picture holds her wings thrown out, and her beak in a dive (px to each side; the frame puts 44 px of air round it) */
-const HALF = GREAT.span - 40;
+const HALF = GREAT.span - 30;
+/** and lies this much further to the side she looks to: her beak reaches out there, the tips of her tail do not reach so far (px) */
+const AHEAD = 22;
 const BOX = { x0: 0, x1: 0, y0: 0, y1: 0 };
 export class GreatBirdPiece implements StagePiece {
   readonly kind = 'greatBird';
@@ -23,7 +26,9 @@ export class GreatBirdPiece implements StagePiece {
   private ended = false;
   private skipped = 0;
   private breath = 2;
-  constructor(readonly row: GreatBirdRow, /** the level's size */ private readonly world: { w: number; h: number }) { this.now = asleepAt(row); this.way = birdWay(row); warmGreatStoneBird(); }
+  constructor(readonly row: GreatBirdRow, /** the level's size */ private readonly world: { w: number; h: number }) { this.now = asleepAt(row); this.way = birdWay(row); loadStonePaint(); }
+  /** (under the title card, her picture in) */
+  settle() { warmGreatStoneBird(); }
   step(_dt: number, host: PieceHost) {
     const n = this.now, p = host.player, r = this.row, off = !Number.isNaN(this.t0);
     if (off) host.show();
@@ -34,9 +39,12 @@ export class GreatBirdPiece implements StagePiece {
     host.frame(BOX);
   }
   /** where the picture lies in the ending: on the two of them, at any speed (a view that eases after him lost the bird's head on the way up) */
+  /** how far the ending has taken the view (0..1) */
+  private taken(host: PieceHost): number { const u = Math.min(1, Math.max(host.t - this.t0, this.skipped) / GREAT.view); return Number.isNaN(this.t0) ? 0 : u * u * (3 - 2 * u); }
+  backdropLow(host: PieceHost): number { return this.taken(host); }
   layView(host: PieceHost, cam: { x: number; y: number }) {
-    const n = this.now, v = host.view, e = Math.max(host.t - this.t0, this.skipped), u = Math.min(1, e / GREAT.view), k = u * u * (3 - 2 * u);
-    const tall = GREAT.tips + 110, band = (v.h > v.w ? 118 : 58) / v.zoom, x = n.x - v.w / 2, y = n.y - GREAT.tips - band - Math.max(0, v.h - band - tall) * 0.42;
+    const n = this.now, v = host.view, k = this.taken(host);
+    const tall = GREAT.tips + 110, band = (v.h > v.w ? 118 : 58) / v.zoom, x = n.x + AHEAD * n.dir * Math.max(0, n.side * 2 - 1) - v.w / 2, y = n.y - GREAT.tips - band - Math.max(0, v.h - band - tall) * 0.42;
     cam.x += (Math.max(0, Math.min(this.world.w - v.w, x)) - cam.x) * k;
     cam.y += (Math.min(this.world.h - v.h, y) - cam.y) * k;
   }
