@@ -15,7 +15,7 @@ import { PHRASE_VOICE, type PhraseName } from './phrases.ts';
 import { Ambience, type AmbientType } from './ambience.ts';
 import { FarBell } from './farBell.ts'; // (ENG-W6MUD)
 import { StoneBreath } from './stoneBreath.ts'; // (ENG-W6MUD)
-import { SAY_AGAIN, stoneSaid, type StoneSay } from './stoneVoice.ts'; // (ENG-W5T)
+import { maySay, stoneSaid, type StoneSay } from './stoneVoice.ts'; // (ENG-W5T)
 import { WaterRun } from './waterRun.ts'; // (ENG-W5T)
 import { COMBO_WINDOW, nextVariant } from './combat.ts';
 import { AudioCore, SFX_BUS } from './core.ts';
@@ -431,7 +431,7 @@ export class Conductor {
     const core = this.core;
     if (!core || this.muted || core.ctx.state !== 'running') return;
     const now = core.ctx.currentTime;
-    if (say !== 'ha' && now - (this.saidAt.get(say) ?? -9) < SAY_AGAIN) return;
+    if (!maySay(say, now, this.saidAt)) return;
     this.saidAt.set(say, now);
     if (!voiceReady('golem')) void import('./voice.ts').then((m) => m.loadVoices(core, ['golem'])).catch(() => {});
     for (const q of stoneSaid(say, beat)) playSyllable(core, 'golem', q, 1, q.at);
