@@ -175,7 +175,7 @@ export class RollerPiece implements StagePiece {
       if (ev === 'lean') sound.playStoneHears();
       else if (ev === 'go' || ev === 'in') sound.playRock();
       else if (ev === 'land') sound.playLand(0.5);
-      else if (ev === 'caught') sound.playLand(0.2);
+      else if (ev === 'caught' || ev === 'turn') sound.playLand(0.2);
     }
     // (can it be done from here? If not, that push is undone, one breath later. He leans on another one before that: now)
     this.due.forEach((q, i) => {

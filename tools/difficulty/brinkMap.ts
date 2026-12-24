@@ -51,14 +51,14 @@ export function route(m: RoomMap, a: Spot, b: Spot): Step[] | undefined {
 }
 export const lain = (v: readonly Lain[], little: number) => v.map((s, i) => `${i === little ? 'L' : 'S'}${s.mid},${s.up}`).sort().join(' ');
 /** stone `i` pushed one cell on: where it lies then, whether that spoils the room (undone), or is the little one home; undefined: it can't move */
-export function pushed(room: BrinkRoom, stones: readonly Lain[], i: number, d: number): { stones: Lain[]; undone: boolean; won: boolean } | undefined {
+export function pushed(room: BrinkRoom, stones: readonly Lain[], i: number, d: number, turned = false): { stones: Lain[]; undone: boolean; won: boolean } | undefined {
   const z = stones[i], to = z.mid + d * CELL, others = stones.filter((_, n) => n !== i), little = room.stones.findIndex((s) => s.little);
   if (to < 0 || to > room.w || others.some((o) => o.mid === z.mid && Math.abs(o.up - z.up - z.size) < 3)) return undefined;
   const there = [...room.floors.filter((f) => to > f[0] && to < f[1]).map((f) => [f[3] ? f[2] - f[3] : -9999, f[2]]), ...others.filter((o) => o.mid === to).map((o) => [o.up, o.up + o.size])];
   if (there.some(([a, b]) => b > z.up + 3 && a < z.up + z.size - 3)) return undefined;
   const up = Math.max(...there.map(([, b]) => b).filter((b) => b <= z.up + 3)), next = stones.map((o, n) => (n === i ? { ...o, mid: to, up } : o)), won = i === little && to === room.hollow[0] && up === room.hollow[1];
   // (where it runs by itself it rolls on till it falls, or something stops it)
-  if (room.runs && !won && up === z.up) { const on = pushed(room, next, i, d); if (on) return on; }
+  if (room.runs && !won && up === z.up) { const on = pushed(room, next, i, d, turned) ?? (!turned && (to + d * CELL < 0 || to + d * CELL > room.w) ? pushed(room, next, i, -d, true) : undefined); if (on) return on; }
   return { stones: next, won, undone: !won && !!room.keeps && !room.keeps.includes(lain(next, little)) };
 }
 export interface Stuck { /** the stones, and where he stands */ at: string; /** he can walk out by the door he came in, and have the room again */ door: boolean }

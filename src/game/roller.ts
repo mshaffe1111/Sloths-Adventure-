@@ -103,7 +103,7 @@ export interface RollerRow {
   /** the lean with edges. A room is cells of `cell` px from its left end; `base`: the floor its heights are counted from. `keeps`: every arrangement of its stones it can still be done
    *  from, as `lies` writes it (a solver's: DIRECT-54's edges.py); any other is spoiled. Unset: none is. `slope`: from x0 at y0 down to x1 at y1. `view`: the top and the foot of the
    *  room. `vines`: the ways up on to its ledges, drawn behind the stones */
-  edges?: { bounds: readonly [number, number]; cell: number; base: number; keeps?: readonly string[]; next?: NextTable; slope?: Slope; view: readonly [number, number]; vines?: ReadonlyArray<{ x: number; top: number; bottom: number }>; /** after its wall: the long way down, and the arms (stoneArms.ts) */ arms?: ArmsRow; /** ONE LEAN A FLOOR (the little one's run: SCOUT-W7, 12-23): once he has woken it, it rolls on without him, to the next edge and over, or a wall, or into its hollow; there it looks up at him before it sleeps */ runs?: true };
+  edges?: { bounds: readonly [number, number]; cell: number; base: number; keeps?: readonly string[]; next?: NextTable; slope?: Slope; view: readonly [number, number]; vines?: ReadonlyArray<{ x: number; top: number; bottom: number }>; /** after its wall: the long way down, and the arms (stoneArms.ts) */ arms?: ArmsRow; /** ONE LEAN A FLOOR (the little one's run: SCOUT-W7, 12-23): once he has woken it, it rolls on without him, to the next edge and over, or a wall, or into its hollow; there it looks up at him before it sleeps. A wall turns it round, once a lean: in a far corner nobody could get behind it (SCOUT-W7) */ runs?: true };
   /** played as shove and catch: the little one sleeps in the hollow only if it is stopped there; that opens the wall. `rest`: where a big one, stopped by a wall, is wanted (its left
    *  side's x). `bounds`: the room's two ends, walls to its stones even when they stand open */
   catch?: { of: string; hollow: { x: number; floor: number }; gate?: Wall; rest?: ReadonlyArray<{ of: string; x: number }>; bounds: readonly [number, number]; /** moss on the floor, x to x: a stone rolls slowly there */ moss?: ReadonlyArray<readonly [number, number]> };
@@ -116,6 +116,8 @@ export interface RollerLaid extends RollerRow { ids: Record<string, number>; gat
 export type RollerPhase = 'sleep' | 'think' | 'roll' | 'no' | 'tip' | 'fall' | 'bed' | 'in' | 'wake' | 'laugh' | 'home';
 export interface RollerRun {
   phase: RollerPhase; t: number;
+  /** it runs by itself, and a wall has turned it round since he leaned on it */
+  turned?: boolean;
   /** not the room's first wrong push any more: a chuckle, and quickly home (SHORT). Unset: it laughs because he left */
   short?: boolean;
   /** left side and top (px), speed along and down */
@@ -147,7 +149,7 @@ export interface RollerRun {
   /** he has leaned it out of its hollow again: it is on its way to the arms */
   gone: boolean;
 }
-export type RollerEvent = 'lean' | 'go' | 'let' | 'settle' | 'no' | 'drop' | 'land' | 'in' | 'wake' | 'laugh' | 'home' | 'caught' | null;
+export type RollerEvent = 'lean' | 'go' | 'let' | 'settle' | 'no' | 'drop' | 'land' | 'in' | 'wake' | 'laugh' | 'home' | 'caught' | 'turn' | null;
 
 export const newRollerRun = (s: RollerStone): RollerRun => ({ phase: 'sleep', t: 0, x: s.x, y: s.floor - s.size, v: 0, vy: 0, dir: 1, slack: 0, breath: 0, met: 0, face: 'him', rolled: 0, home: { x: s.x, floor: s.floor }, from: { x: s.x, y: 0 }, over: false, hold: 0, lost: NaN, loose: false, to: 0, last: { x: s.x, floor: s.floor }, gone: false });
 /** is it there to lean on, stand on and bump into */
@@ -250,7 +252,7 @@ export function stepRoller(row: RollerRow, s: RollerStone, r: RollerRun, dt: num
     if (!push) return null;
     r.dir = push; r.slack = 0;
     if (space(push) < 1 || (E && a.loaded())) go('no', 'no');
-    else { r.breath = breath; r.face = face; r.lost = NaN; r.last = { x: r.x, floor: r.y + s.size }; go('think', 'lean'); }
+    else { r.breath = breath; r.face = face; r.lost = NaN; r.turned = false; r.last = { x: r.x, floor: r.y + s.size }; go('think', 'lean'); }
   } else if (r.phase === 'no') {
     // (it has said no: it says it again only to a new shove)
     if (r.t >= LEAN.no && r.slack > 0.1) { if (E) settle('settle'); else go('sleep'); }
@@ -283,6 +285,7 @@ export function stepRoller(row: RollerRow, s: RollerStone, r: RollerRun, dt: num
       if (wide) { r.from = { x: r.x, y: r.y }; r.to = to; r.v = 0; r.loose = false; go('tip', 'drop'); return ev; }
     } else
     if (!E && a.under(mid, foot - 4) > foot + 1) { r.vy = 0; go('fall', 'drop'); return ev; }
+    if (space(r.dir) < 0.5 && runs && !r.turned && Math.abs(a.wall(side(r.dir), r.dir, r.y, r.y + s.size, false) - side(r.dir)) < 1) { r.turned = true; r.dir = -r.dir as 1 | -1; r.v = 0; return 'turn'; }
     if (space(r.dir) < 0.5) rest('no');
     else if (!runs && r.v <= 0 && r.slack > LEAN.slack) rest('settle');
   } else if (r.phase === 'tip') {
