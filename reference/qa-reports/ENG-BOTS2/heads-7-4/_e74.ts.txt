@@ -1,0 +1,6 @@
+// _e74.ts <setting> <who> <plays>: over the whole ride: how many of the plays meet 0, 1, 2.. wrong ends, and on which floors 13 to 18 anything goes wrong
+import { WAYS, open74, hand74, headOf } from './_h74.ts';
+const [set, who, N] = process.argv.slice(2); const C: number[] = []; let any1318 = 0;
+for (let s = 1; s <= +N; s++) { const r = open74(set as 'normal'), k = headOf(r), h = hand74(r, set as 'normal', who as any, s), e = r.e as any; for (let n = 0; n < 420 * 30 && !e.exitOn; n++) r.frame(h.pad());
+  const B = (k.log as any[]).filter((q) => q.what === 'bump' && (q.n ?? 0) === (q.n ?? 0)); const by = B.length; C[by] = (C[by] ?? 0) + 1; if ((k.log as any[]).some((q) => ['bump', 'missed', 'bar', 'yawn'].includes(q.what) && q.k >= 12)) any1318++; }
+console.log(set, who, 'plays by how many wrong ends:', Array.from(C, (v, i) => `${i}: ${v ?? 0}`).join(', '), '| something went wrong on floors 13 to 18 in', any1318, 'of', N);
