@@ -1,3 +1,22 @@
+# 1:12 PM, 12-24: A LIFE LOST PUTS HIM BACK INTO THE SAME HALL (ENG-W6A, 1:03 PM, in the lead's name)
+
+**62f16587d87d2c59d5e14cd86b53385dc6ad3ecf**, one commit on fb9e809ecdb8eb04c153a5244ec4a8ac58d3c301; `w7halls-4.bundle` holds both (fetch as in the section below).
+
+It was not so everywhere. Nothing in 7-9 costs a heart, so no play and no test had ever lost a life in it. Forced in the real engine, three faults showed:
+1. **Back to hall 1 in a level that runs no way.** A door set the place with `respawnAt`, which only moves on in the level's own direction. On the toy (travel 'stay') he came back to the start. In a level that runs to the right, as 7-9 is listed, it worked, by that setting alone. A door now sets it itself (`flagAt`).
+2. **On the great face he came back over the dark.** The ledge he stands on had drawn back, and nobody put it out again: he fell down beside the giant. It is out again at once now, and the face lies as it lay.
+3. **In halls 4, 6, 7 and 8 the first hand carried him down 0.1 s after the picture was open again,** before he had seen where he was. He comes back as he came in now: at the door, facing the hall, the three walking in behind him; about 0.9 s after the light before anything goes.
+
+**The proof** (hall.test.ts, "a life lost in any hall ..."), the whole level in the real engine, Normal and Easy: in each of the seven halls a life after a ride, a life in the middle of a ride, and the last life with Continue. After each: where he stands and faces, every floor of the hall, where the hands lie, the three, the petals, all as on his coming in; nothing takes him anywhere for 0.7 s. The same on the great face, with the feet already on. And from each he gets on. Planted, one for each fault: red.
+In the real app too, with the real "Continue from checkpoint" button, both ways up: `a-life-lost.jpg`.
+**For the general test:** `hallRests(stage)` in `src/game/hallView.ts`: the places a lost life brings him to, read from the row, or null for a stage without halls.
+**Every fall ends** (7-9 has no water, and levels.test.ts asks for it): dropped into each dark shaft of each hall, both settings, he stands beside the three within 3 s, no heart and no life gone.
+**What a lost life costs:** the hall he is in. A child who knows it: up to about 23 s. An ordinary one new to it: 38 to 50 s in halls 6, 7 and 8, and about 30 s on the face. So for him it can be over the 30 s of the rule, in the hardest halls, by the lead's own measure of "back to that hall".
+
+**CHECKED on this hash:** 84 tests (halls, view, brow, sentries, falls, Continue), types, generality. No lock: nothing that builds a level was changed since fb9e809ec. **clipcheck PASS** at fb9e809ecdb8eb04c153a5244ec4a8ac58d3c301 (83 known). RUNNING there: draw check of 7-59 and each hall, then the whole test set.
+
+---
+
 # 12:42 PM, 12-24: FOR ITS REAL PLACE: the level check knows the halls (the lead, 12:39 PM)
 
 **fb9e809ecdb8eb04c153a5244ec4a8ac58d3c301**, one commit on REL-52's base 5f64c2b238691eca5018d860af17600fdf210d8c (w7base-3rc10), which holds 7-9 itself already. With that base in your checkout:
