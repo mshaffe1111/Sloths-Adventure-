@@ -48,7 +48,7 @@ function pic(name: VFrame, i = 0): HTMLCanvasElement | null {
 export function warmV(): void { for (const n of Object.keys(V_FRAMES) as VFrame[]) for (let i = 0; i < V_FRAMES[n].n; i++) pic(n, i); if (!painted) wearFriends(dress); }
 /** himself in paint (ART-W6): baked once over his stand-ins, and kept */
 let painted = false;
-const dress = (): void => { if (painted) return; painted = true; for (const n of ['lurk', 'peep', 'under'] as const) for (let i = 0; i < V_FRAMES[n].n; i++) { baked.delete(`${n}${i}`); pic(n, i); } };
+const dress = (): void => { if (painted) return; painted = true; for (const n of ['lurk', 'peep', 'under', 'wetUnder', 'fruit', 'stalk', 'wake', 'nose', 'bubble', 'bones', 'burp'] as const) for (let i = 0; i < V_FRAMES[n].n; i++) { baked.delete(`${n}${i}`); pic(n, i); } };
 export function paintV(name: VFrame, i: number, g: G): void { PAINT[name](g, V_FRAMES[name].w, V_FRAMES[name].h, i); }
 
 const barnacle = (g: G, x: number, y: number, r: number) => {
