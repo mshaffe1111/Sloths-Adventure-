@@ -299,6 +299,32 @@ test('cross: two in a row with 1.2 s between them, then a rest; never on Easy', 
   }
 });
 
+test('he caught nothing, and sulks a second: only after a poke that had nobody, between two in a row never, and not a frame sooner or later for it does he poke again', () => {
+  for (const s of BOTH) {
+    setDifficulty(s);
+    onToy(() => {
+      const T = vRow(s), r = at(T.dry[0] + 60, DRY), q = piece(r).now[0];
+      until(r, 300, {}, () => q.since > 0);
+      run(r, 10, {}, () => assert.equal(q.sulk, 0));
+      until(r, 200, {}, () => q.since < 0);
+      const n = until(r, 90, {}, () => q.sulk === 0), p = V.pause[s];
+      assert.ok(Math.abs(n / 30 - V.sulk) < 0.07, `${s}: ${(n / 30).toFixed(2)} s`);
+      assert.ok(V.sulk < p && V.sulk < V.dry, 'over before he pokes again');
+    });
+  }
+  // (cross: after the first of two he comes again at once; after the second he sulks)
+  setDifficulty('normal');
+  onToy(() => {
+    const root = vRow('normal').crossRoots[1], r = at(root[0] + 30, LOW), q = piece(r).now[3], ends: number[] = []; let was = -1;
+    for (let n = 0; ends.length < 4 && n < 1500; n++) {
+      if (q.phase === 'rings' && q.u > 0.3 && Math.abs(r.p.x - q.px) < 34) r.frame(root[1] - q.px > q.px - root[0] ? { right: true } : { left: true }); else r.frame({});
+      if (was >= 0 && q.since < 0) ends.push(+(q.sulk > 0));
+      was = q.since;
+    }
+    assert.deepEqual(ends, [0, 1, 0, 1]);
+  });
+});
+
 test('one Pokey has met on a level before (known) comes to his first poke sooner; his rings are as long as ever', () => {
   for (const s of BOTH) {
     setDifficulty(s);
