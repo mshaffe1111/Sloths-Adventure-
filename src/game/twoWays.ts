@@ -30,7 +30,8 @@ export const WAYS = {
   spot: 34, away: 40,
   /** he has walked into the last door: this near its middle (px) */ walks: 44,
   /** at the top he looks down so long (s), and the door goes in so long after the moss is up, in so long (s) */ down: 1.1, door: 0.5, inward: 0.7,
-  /** awake at the foot he looks at Pokey so long before he goes (s) */ looks: 0.8,
+  /** awake at the foot he looks at Pokey so long before he goes (s); asked for something already, only so long, and he hurries */ looks: 0.8, looked: 0.3,
+  /** he looks to where he was knocked for, down or up, so long (s) */ hark: 0.7,
   /** a stone at the end of his climb waits so long past the breath till he can see it (s) */ unseen: 1.5,
   /** a cracked tile holds so long from his first foot on it, and is whole again so long after it went (s) */
   crack: 1.1, whole: 2.5,
@@ -76,7 +77,7 @@ export interface EndDoor { x: number; edge: 1 | -1 }
 /** with the stage's own floors for its lifts, stones and tiles (ids) */
 export interface WaysLaid extends WaysRow { liftIds: number[]; stoneIds: number[]; crackIds: number[]; shutIds: number[] }
 
-export type WaysEvent = 'knock' | 'kept' | 'pushes' | 'out' | 'in' | 'for good' | 'tread' | 'left it' | 'lifts' | 'waits' | 'there' | 'changes' | 'shut' | 'cracks' | 'gone' | 'whole' | 'sits' | 'both up' | 'hears' | 'wakes' | 'looks down' | 'turns' | 'door';
+export type WaysEvent = 'knock' | 'kept' | 'pushes' | 'out' | 'in' | 'for good' | 'tread' | 'left it' | 'lifts' | 'waits' | 'there' | 'changes' | 'shut' | 'cracks' | 'gone' | 'whole' | 'sits' | 'both up' | 'hears' | 'wakes' | 'looks down' | 'turns' | 'door' | 'you first';
 type Doing = 'sleeps' | 'waits' | 'pushes' | 'back' | 'rides' | 'changes';
 export interface WaysRun {
   t: number;
@@ -97,6 +98,7 @@ export interface WaysRun {
   slid: number; shows: number;
   /** he has heard the knock that wakes him, so long ago (s; NaN: he sleeps, or never slept); his eyes (0..1); he has seen Pokey, awake at the foot, so long (s) */
   woken: number; eyes: number; seen: number;
+  /** he was knocked for from a floor he is not on yet, and only this face would send him there: it stirs, and he looks up (-1: none) */ first: number;
   /** `end`: they stand side by side so long (s); `inward`: how far the last door has gone in (0..1); `over`: he has walked into it */
   end: number; ended: boolean; after: number; inward: number; over: boolean;
 }
@@ -106,7 +108,7 @@ const rank = (r: WaysRow, id: string): number => r.stands.findIndex((q) => q.id 
 export function newWays(r: WaysRow): WaysRun {
   const s = stand(r, r.starts);
   return { t: 0, at: s.id, doing: r.asleep ? 'sleeps' : 'waits', since: 0, woken: NaN, eyes: r.asleep ? 0 : 1, seen: 0, x: s.x, y: s.floor, face: s.wall < s.x ? -1 : 1, idle: 0, gone: 0, going: false, stones: r.stones.map(() => ({ out: 0, stay: 0, heard: NaN, kept: false, pushed: false, good: false })), push: -1,
-    treads: r.treads.map(() => ({ heard: NaN, eyes: 0, done: false, on: false })), away: r.stones.map(() => true), liftY: r.lifts.map((l) => stand(r, l.through[0]).floor), cracks: r.cracks.map(() => ({ t: NaN, gone: 0 })), shut: r.changes.map(() => 0), slid: -1, shows: NaN, end: NaN, ended: false, after: 0, inward: 0, over: false };
+    treads: r.treads.map(() => ({ heard: NaN, eyes: 0, done: false, on: false })), away: r.stones.map(() => true), liftY: r.lifts.map((l) => stand(r, l.through[0]).floor), cracks: r.cracks.map(() => ({ t: NaN, gone: 0 })), shut: r.changes.map(() => 0), slid: -1, shows: NaN, end: NaN, ended: false, after: 0, inward: 0, over: false, first: -1 };
 }
 /** the slot a stone will come out of, lit from the knock till the stone moves: 0 dark, then at once half, whole as the breath ends (a knock that is kept: half, till he has come) */
 export const slotLit = (s: WaysRun, i: number, easy: boolean): number => { const q = s.stones[i]; return Number.isNaN(q.heard) ? 0 : 0.5 + 0.5 * (q.kept ? 0 : Math.min(1, q.heard / breathNow(easy))); };
@@ -131,6 +133,14 @@ export interface Him { x: number; y: number; grounded: boolean; facing: number;
   /** he walks against a wall, or taps, this step */ pushes: boolean; taps: boolean;
   /** what he stands on: a stone, or a cracked tile (its number; -1 none) */ stone: number; crack: number;
   /** the picture's upper edge (px; unset: it sees all) */ sees?: number }
+/** Pokey has knocked for him, and he has not answered yet */
+const wanted = (s: WaysRun): boolean => s.stones.some((q) => !Number.isNaN(q.heard));
+/** where he looks: 1 down at a knock from under him, -1 up to one over him, or to where he is wanted and cannot go yet; 0 before him */
+export function harks(r: WaysRow, s: WaysRun): -1 | 0 | 1 {
+  if (s.doing !== 'waits') return 0;
+  const k = s.stones.findIndex((q) => q.heard >= 0 && q.heard < WAYS.hark); if (k >= 0) { const d = r.stones[k].spot.floor - s.y; return d > 60 ? 1 : d < -60 ? -1 : 0; }
+  return s.first >= 0 ? -1 : 0;
+}
 /** the top's moment: he stands, and looks down over the edge, then round to his friend; null: his thumbs are his own */
 export const atTop = (r: WaysRow, s: WaysRun): 'down' | 'friend' | null => (!r.ends.door || s.ended || !(s.end >= 0) ? null : s.end < WAYS.down ? 'down' : 'friend');
 /** he is up on a stone's small climb: over the floor he knocked on, and not yet past the stone */
@@ -201,14 +211,14 @@ export function stepWays(r: WaysRow, s: WaysRun, dt: number, him: Him, easy: boo
   });
   // ── he
   const near = here.wall + Math.sign(here.x - here.wall) * WAYS.reach, walkTo = Math.abs(here.x - near) / SENTRY.walk;
-  const to = (x: number) => { const d = x - s.x, n = Math.min(Math.abs(d), SENTRY.walk * dt); if (d) s.face = Math.sign(d) as 1 | -1; s.x += n * Math.sign(d); s.gone += n; s.going = n > 0; return Math.abs(x - s.x) < 0.5; };
+  const to = (x: number) => { const d = x - s.x, n = Math.min(Math.abs(d), (s.doing === 'changes' && s.at === r.starts && wanted(s) ? SENTRY.hurry : SENTRY.walk) * dt); if (d) s.face = Math.sign(d) as 1 | -1; s.x += n * Math.sign(d); s.gone += n; s.going = n > 0; return Math.abs(x - s.x) < 0.5; };
   const go = (d: Doing) => { s.doing = d; s.since = s.t; };
   s.going = false;
   // (asleep at the foot: a knock on him, as on any of them, or on the wall beside him; a breath, his eyes open, and he is off)
   if (s.doing === 'sleeps') {
     if (Number.isNaN(s.woken)) { if ((k >= 0 && him.pushes) || (him.taps && (k >= 0 || (Math.abs(him.y - s.y) < 40 && (s.x - him.x) * him.facing > -20 && Math.abs(s.x - him.x) < SENTRY.knock)))) { s.woken = 0; say('hears', s.at); } } else s.woken += dt;
     const open = s.woken - breath; if (open >= 0 && open < dt) { say('wakes', s.at); s.face = him.x < s.x ? -1 : 1; } s.eyes = open >= 0 ? Math.min(1, open / 0.35) : 0;
-    if (open >= WAYS.looks) { go('waits'); s.idle = 0; s.seen = breath; }
+    if (open >= (wanted(s) ? WAYS.looked : WAYS.looks)) { go('waits'); s.idle = 0; s.seen = breath; }
     return stepRest(r, s, dt, him, easy, say);
   }
   if (Math.abs(him.x - s.x) < 320 && Math.abs(him.y - s.y) < 200) s.seen += dt;
@@ -224,6 +234,9 @@ export function stepWays(r: WaysRow, s: WaysRun, dt: number, him: Him, easy: boo
     if (!Number.isNaN(s.shows)) { s.idle = 0; s.face = showNow(s).leans > 0 ? windOf(r, row!) : (Math.sign(here.wall - s.x) as 1 | -1); }
     // (he is asked for something: at once he is on his feet, and looks at the wall he was knocked at through; his feet go a breath later)
     const asked = s.stones.findIndex((q, i) => r.stones[i].by === s.at && !Number.isNaN(q.heard)), called = r.treads.some((q, i) => q.by === s.at && !s.treads[i].done && !Number.isNaN(s.treads[i].heard));
+    // (he is wanted a floor further up, and the face that sends him there sleeps: "you first")
+    const up1 = s.stones.findIndex((q, i) => q.heard >= WAYS.hark && rank(r, r.stones[i].by) > rank(r, s.at)), f = up1 < 0 ? -1 : r.treads.findIndex((q, i) => q.by === s.at && !s.treads[i].done && Number.isNaN(s.treads[i].heard));
+    if (f >= 0 && s.first !== f) say('you first', r.treads[f].id); s.first = f; if (up1 >= 0 || s.stones.some((q) => q.heard < WAYS.hark)) { s.idle = 0; s.face = Math.sign(here.wall - s.x) as 1 | -1; }
     if (asked >= 0) s.face = Math.sign(here.wall - s.x) as 1 | -1;
     if (asked >= 0 || called) s.idle = 0;
     const change = r.changes.find((c) => c.from === s.at && him.grounded && (c.foot ? s.seen >= breath * 0.5 : (him.x - c.past) * c.side > 0 && Math.abs(him.y - c.floor) < 40));
@@ -232,7 +245,8 @@ export function stepWays(r: WaysRow, s: WaysRun, dt: number, him: Him, easy: boo
     if (call >= 0) { s.push = call; go('pushes'); say('pushes', r.stones[call].id); s.idle = 0; }
     else if (change) { go('changes'); s.idle = 0; say('changes', change.to); }
     else if (up >= 0) { s.treads[up].done = true; go('rides'); s.idle = 0; say('lifts', r.treads[up].id); }
-  } else if (s.doing === 'pushes') {
+  } else s.first = -1;
+  if (s.doing === 'pushes') {
     if (to(near)) { s.face = Math.sign(here.wall - s.x) as 1 | -1; const q = s.stones[s.push]; if (q.kept && Number.isNaN(q.stay)) q.stay = 0;
       // (not a step before the breath is over, unless the knock was kept)
       if (!q.pushed && (q.kept || q.heard >= breath)) { q.pushed = true; q.stay = 0; q.heard = NaN; q.kept = false; s.since = s.t; }
@@ -292,7 +306,7 @@ export function layWays(r: WaysRow, put: (p: Omit<Platform, 'id'>) => { id: numb
     shutIds: r.changes.map((c) => (c.shut ? solid(c.shut.x0, c.shut.y, c.shut.x1 - c.shut.x0, c.floor - c.shut.y, true) : -1)),
   };
 }
-export const waysMoments = (rows: readonly WaysRow[]): string[] => rows.flatMap((r) => [...r.stands.map((p) => `ways:${r.id}:there:${p.id}`), ...r.stones.map((k) => `ways:${r.id}:out:${k.id}`), ...r.treads.map((k) => `ways:${r.id}:tread:${k.id}`), `ways:${r.id}:both-up`, ...(r.asleep ? [`ways:${r.id}:awake`] : []), ...(r.ends.door ? [`ways:${r.id}:door`] : [])]);
+export const waysMoments = (rows: readonly WaysRow[]): string[] => rows.flatMap((r) => [...r.stands.map((p) => `ways:${r.id}:there:${p.id}`), ...r.stones.map((k) => `ways:${r.id}:out:${k.id}`), ...r.treads.flatMap((k) => [`ways:${r.id}:tread:${k.id}`, `ways:${r.id}:first:${k.id}`]), `ways:${r.id}:both-up`, ...(r.asleep ? [`ways:${r.id}:awake`] : []), ...(r.ends.door ? [`ways:${r.id}:door`] : [])]);
 
 /** what is wrong with one, in words */
 export function waysFaults(r: WaysRow): string[] {
