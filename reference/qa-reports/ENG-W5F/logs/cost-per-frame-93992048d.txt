@@ -1,0 +1,5 @@
+one golden post in view (5-75): most in one frame {"drawImage":4}; rafs 177; 5.20 ms a frame here
+one steady pot in view (5-76): most in one frame {"drawImage":23}; rafs 163; 0.09 ms a frame here
+one breathing pot, a whole breath (5-77): most in one frame {"drawImage":23}; rafs 606; 0.09 ms a frame here
+the basket row in view, 3 (5-78): most in one frame {"drawImage":6}; rafs 173; 7.01 ms a frame here
+two orchids carried, nothing else in view (5-79): most in one frame {"drawImage":2}; rafs 180; 0.02 ms a frame here

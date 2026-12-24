@@ -20,9 +20,11 @@
  * clock, and restartRoom puts a room's rows back to it. Nothing here costs a heart; falls cost what falls cost. No stage id, world
  * number, seed or x of its own.
  */
+import { notBehind } from './dotGuide.ts';
 import { airStep, FORGIVE, PHYS } from './physics.ts';
 import type { MossRun } from './mossSlide.ts';
 import type { Platform, PlayerState, Vine } from './types.ts';
+import { inSight } from './w5Sight.ts';
 
 // ───────────────────────────── the words (the lead's, 12-22: briefs-1222/direct-53.txt) ─────────────────────────────
 
@@ -127,9 +129,9 @@ export const SNIFF = {
 export const RIBBON = { w: 40, ledge: 40, foot: 100, speed: 220 } as const;
 export const FAR = {
   par: 0.22,
-  /** its foot is sunk this far under the ground's line in front of it (px); the ground is read over this width at the least, and a
-   *  step in it moves the foot over this share of that width (all the way by the time its middle is past the step) */
-  sink: 14, span: 360, ease: 0.5,
+  /** the far table's edge down the view (a share of its height), how far the things sit in over it, a small thing's place every so far, and the room
+   *  the row's own take (px on the screen) */
+  line: 0.43, sit: 9, apart: 168, room: 150,
 } as const;
 export type FarKind = 'fork' | 'spoon' | 'teapot' | 'cup' | 'cakes';
 
@@ -175,8 +177,8 @@ export interface FeastBeat {
   ribbons?: Array<{ x: number; top: number; bottom: number }>;
   /** TABLECLOTH ground: a hard floor x0..x1 at `y`, drawn as the table's cloth; `cake`: drawn as cake with icing on (a cake hill, a cliff) */
   cloths?: Array<{ x0: number; x1: number; y: number; cake?: true }>;
-  /** THE FAR TABLE: things standing far off on it like towers (never a floor): `x` where the camera has them in its middle, `h` how
-   *  tall. Each stands on the feast's own ground in front of it (farFoot); `floor`: where, over ground the feast did not lay */
+  /** THE FAR TABLE: a long table far off behind the level (never a floor; w5FeastLook.ts farShown), with these standing on it, each in the middle of the
+   *  view where the camera is at `x`; small things are laid between them. `floor` and `h` are not read by the picture */
   farTable?: Array<{ kind: FarKind; x: number; floor: number; h?: number; flip?: true }>;
   /** AN ICING SLOPE: a slide (mossSlide.ts) along `pts` (x rising), a floor meeting it at both ends */
   icing?: Array<{ pts: Array<{ x: number; y: number }> }>;
@@ -339,34 +341,6 @@ export function dropFaults(d: Pick<CookieDrop, 'x0' | 'x1' | 'y' | 'cliff' | 'di
   return out;
 }
 
-// ───────────────────────────── the far table's foot, and the notches ─────────────────────────────
-
-/** a low cloth with a higher one right against each side (a drop's pit, the floor under a row of cookies): the lower neighbour's top, and
- *  whether that wall is cake; null when it is no notch */
-export function notchOf(c: Cloth, all: readonly Cloth[]): { top: number; cake: boolean } | null {
-  const l = all.find((q) => q !== c && Math.abs(q.x1 - c.x0) < 2 && q.y < c.y - 20), r = all.find((q) => q !== c && Math.abs(q.x0 - c.x1) < 2 && q.y < c.y - 20);
-  return l && r && c.x1 - c.x0 < 1400 ? { top: Math.max(l.y, r.y), cake: !!l.cake || !!r.cake } : null;
-}
-/**
- * where a far thing's foot stands while it is drawn `w` wide with its middle at x (world px): on the lowest ground in front of it, so it never hangs in the
- * air over a slope or a lower floor (the lead, 12-22: the far cake hung over 5-69's icing). It reads the ground the feast laid: cloths (a
- * notch as its wall's top, since the wall hides what is behind it) and icing; a step comes in as the thing passes over it, never at once.
- * `y` where there is none
- */
-export function farFoot(row: Pick<FeastRow, 'cloths' | 'icing'>, x: number, w: number, y: number): number {
-  const half = Math.max(w, FAR.span) / 2, x0 = x - half, x1 = x + half;
-  const over: Array<{ y: number; w: number }> = [];
-  const add = (a: number, b: number, at: number) => { const w = Math.min(b, x1) - Math.max(a, x0); if (w > 0) over.push({ y: at, w }); };
-  for (const c of row.cloths) add(c.x0, c.x1, notchOf(c, row.cloths)?.top ?? c.y);
-  for (const m of row.icing) for (let i = 1; i < m.pts.length; i++) {
-    const a = m.pts[i - 1], b = m.pts[i], at = (x: number) => a.y + ((b.y - a.y) * (Math.max(a.x, Math.min(b.x, x)) - a.x)) / (b.x - a.x);
-    add(a.x, b.x, Math.max(at(x0), at(x1)));
-  }
-  if (!over.length) return y;
-  const high = Math.min(...over.map((o) => o.y));
-  return Math.max(...over.map((o) => high + (o.y - high) * Math.min(1, o.w / ((x1 - x0) * FAR.ease)))) + FAR.sink;
-}
-
 // ───────────────────────────── the maker (direct/lay.ts) ─────────────────────────────
 
 /** what the maker lends while the beats are laid */
@@ -399,7 +373,7 @@ export function layFeast(row: FeastRow, b: FeastBeat, h: FeastLayHost): void {
     row.bridges.push({ x0: j.x0, y: j.y, n: j.n, gap, ids, foot: j.y + JELLY.h });
     if (j.petalOver !== undefined) h.petal(j.x0 + j.petalOver * (JELLY.w + gap) + JELLY.w / 2, j.y - PETAL_OVER);
   }
-  const cookie = (x0: number, y: number, o: Partial<Platform> = {}): number => block(x0, y, COOKIE.w, { type: 'fragile', height: COOKIE.thin, ...o });
+  const cookie = (x0: number, y: number, o: Partial<Platform> = {}): number => block(x0, y, COOKIE.w, { type: 'fragile', height: COOKIE.thin, ownCrumbs: true, ...o });
   for (const c of b.cookies ?? []) {
     const n = c.n ?? 1, step = COOKIE.w + (c.apart ?? 60), run = c.drop ? { x0: c.x0, x1: c.x0 + (n - 1) * step + COOKIE.w } : undefined;
     const first = h.way > 0 ? 0 : n - 1;
@@ -663,7 +637,7 @@ export interface FeastHost {
   passTip?(text: string): void;
   /** a fresh tap or flick this frame (a Jump pressed as he touches a cake is his: no sniff begins) */
   poke?: boolean;
-  tip(key: string, text: string, seconds: number): void;
+  tip(key: string, text: string, seconds: number, who?: undefined, at?: { x0: number; x1: number; y: number }): void;
   /** a story line for this very moment, by its speaker (the sniffs, LET IT BREAK's two): once a stage, as tip. `again`: said each time it is
    *  asked till it has been shown (true back: it was, in an earlier play, and is not said) */
   say?(key: string, text: string, who: 'Dot' | 'Pokey', seconds: number, again?: true): boolean | void;
@@ -769,7 +743,7 @@ export class FeastPlay {
 
   step(dt: number, h: FeastHost): void {
     const p = h.player, R = this.row, s = this.st;
-    const ahead = (x: number, y: number) => Math.abs(x - p.x) < SEE && Math.abs(y - p.y) < 260;
+    const ahead = (x: number, y: number) => inSight(p, x, y, SEE);
     s.t += dt;
     s.breath = s.breath.map((b) => b + dt);
     s.jellies = s.jellies.map((b) => b.map((j) => stepJelly(j, dt)));
@@ -799,9 +773,11 @@ export class FeastPlay {
     });
 
     // the first of each as it comes into view
-    if (R.bridges.some((b) => ahead(b.x0, b.y))) h.tip('tip:' + FEAST_TEACH.jelly, FEAST_TEACH.jelly, 3.6);
-    if (R.cookies.some((c) => ahead(c.x, c.y))) h.tip('tip:' + FEAST_TEACH.cookie, FEAST_TEACH.cookie, 3.6);
-    if (R.beetles.some((b) => ahead(b.x, b.y))) h.tip('tip:' + FEAST_TEACH.shell, FEAST_TEACH.shell, 3.6);
+    const teach = (q: { x: number; x1?: number; y: number } | undefined, text: string) => { if (q) h.tip('tip:' + text, text, 3.6, undefined, { x0: q.x, x1: q.x1 ?? q.x, y: q.y }); };
+    const jb = R.bridges.find((b) => ahead(b.x0, b.y) && notBehind(b.x0, b.x0 + b.n * (JELLY.w + b.gap), p));
+    teach(jb && { x: jb.x0, x1: jb.x0 + jb.n * (JELLY.w + jb.gap), y: jb.y }, FEAST_TEACH.jelly);
+    teach(R.cookies.find((c) => ahead(c.x, c.y) && notBehind(c.x, c.x, p)), FEAST_TEACH.cookie);
+    teach(R.beetles.find((b) => ahead(b.x, b.y) && notBehind(b.x, b.x, p)), FEAST_TEACH.shell);
 
     // LET IT BREAK: the throw carries him on over the cliff unless he steers away; the level's hint and its line as he sails over
     if (s.fling) {

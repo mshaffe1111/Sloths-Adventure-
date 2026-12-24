@@ -33,7 +33,7 @@
  * ENG-SPIRECRUMBLE), Normal's the engine's 1.1 s. The glide gap is 380 on both (spireMovesHarness.ts
  * MOVES_ROW.glide: Easy's landing help carries a jump further; at 360 a late double jump crossed).
  *
- * The words: Dot's three teach lines (the turn, the fern, the first door) are ONE row each in dotLinesData.ts (LINE_IDS_49); the panel by id (storyStage.ts STAGE_PANELS
+ * The words: Dot's four teach lines (the turn, the fern, the first door, the glide) are ONE row each in dotLinesData.ts (LINE_IDS_49); the panel by id (storyStage.ts STAGE_PANELS
  * 'spire.look'); the crumble line is the kit's own (spireArt.ts LEDGE_LOOK, 'lesson.crumble.stone'), and so is the chimes line (w4Play.ts,
  * 'w4.chime'): nothing is laid for them. directLevel49.test.ts holds them verbatim.
  *
@@ -41,13 +41,13 @@
  * wall (spireCtx.ts), the doors (spireDoor.ts), the look down (pieces/lookDownPiece.ts), her ledge and door, the feather.
  */
 import type { Beat, DirectLayout, DirectLevel, Floor, Setting } from './lay.ts';
-import { circ, stripU, type SpireSpec } from '../spire/spire.ts';
+import { circ, stripU, type SpireSpec, type SpireFace } from '../spire/spire.ts';
 import { COURSE, LEDGE_FACE } from '../spire/spireArt.ts';
 import type { SpireDoor } from '../spire/spireDoor.ts';
 import { DOT_LINES } from '../dotLinesData.ts';
 
 /** the level's lines by their dotLinesData id (the lead's words, 12-19: a change is a text edit in that one row) */
-export const LINE_IDS_49 = { turn: 'say.4-9.turn', fern: 'say.4-9.fern', door: 'say.4-9.door' } as const;
+export const LINE_IDS_49 = { turn: 'say.4-9.turn', fern: 'say.4-9.fern', door: 'say.4-9.door', glide: 'say.4-9.glide' } as const;
 const line = (id: string): string => {
   const r = DOT_LINES.find((q) => q[0] === id);
   if (!r?.[5]) throw new Error(`4-9: no line '${id}' in dotLinesData.ts`);
@@ -74,7 +74,11 @@ export const doorAt = (n: number): number => Math.round(SPIRE.x0 + n * C + DOOR_
 export const START = [0, 1800, 6500, 14090, 20120, 26150, 32180, 35520] as const;
 /** a climbing vine up to a ring stands this far before its start; the ring's floor starts this far before it */
 const CLIMB = 80;
-const LEAD = 60;
+export const LEAD = 60;
+/** the way up leans wholly on stone (the vine ladder, 84 px across at CLIMB before a ring's start: spire/spireClimb.ts): the ring under it runs on
+ *  this far past the climb's end of its walk, into the pillar the next ring starts with, and the ring over it begins as far before that pillar
+ *  as the ladder is wide (Matt's "Dont know where to climb", the lead 12-22) */
+export const UNDER = 30, OVER = 70;
 /** a back-up vine stands this far before its move's first gap; the pillar after a move stands PILLAR[0] past its last gap, PILLAR[1] wide */
 export const BACK = 200;
 export const PILLAR = [180, 70] as const;
@@ -116,7 +120,7 @@ export const MOVES = {
   /** ring 6: the dead end this far in, the real door on its turn (back out of the dead end and go round, more than a turn on); the look down's spot and the panel past the far mouth */
   dead: 300, door3: { turn: 33 }, look: { from: 600, w: 120, below: 200 },
   /** her ledge (ring 7) from its start: the climb, her ledge, her door; the feather's let-go, its start over the ledge and its landing */
-  top: { climb: 100, ledge: [120, 620] as const, door: 520, feather: { let: 160, up: 360, from: 300, land: 420 }, crown: 3 },
+  top: { climb: 100, ledge: [50, 620] as const, door: 520, feather: { let: 160, up: 360, from: 300, land: 420 }, crown: 3 },
   /** the door's buttresses (spireDoorHarness.ts's, 70 wide, not 50: no landing under 64 px before World 5, stageQuality.test.ts): from the
    *  mouth and from the far mouth, how wide, how far over the ring */
   buttress: { near: 110, far: 110, w: 70, over: 260 },
@@ -135,6 +139,9 @@ export const ARC_UP = 70;
 /** where Dot teaches the turn: on the foot, where he first walks (x) */
 export const TURN_SAY = 700;
 /** where Dot teaches the frond (the lead's line, 12-19 5:18 PM): on ring 1's calm ground, this far in, before the first frond's stand */
+/** Dot's glide line (the lead's words, 12-22): from just before ring 5's climb, up it (his feet from `under` px below the ring on), so it is read
+ *  before the first gap, 300 px past the climb's top. On Normal one jump's leaf passes under the far ledge, two jumps' crosses (spireGlide.test.ts) */
+export const GLIDE_SAY = { before: -100, under: 255 } as const;
 export const FERN_SAY = 200;
 /** the spawn, on the foot */
 export const SPAWN = 500;
@@ -185,8 +192,24 @@ export function spire49(): SpireSpec {
     far: { at: stripU({ r: SPIRE.r, x0: SPIRE.x0 } as SpireSpec, d[DOOR.first].to!) },
     exitDoor: { x: exitX(), y: top },
     herLedge: { x0: Math.round(START[7] + MOVES.top.ledge[0]), x1: Math.round(START[7] + MOVES.top.ledge[1]), y: top },
+    faces: FACES_49.flatMap((row, k) => row.map(([art, u, up]) => ({ art, u, y: ringY(k) - up }))),
   };
 }
+
+/** EACH RING'S OWN FACE (the lead, 12-22): what is built into the wall over each ring's floor: one or two big things and a small one, where
+ *  round the tower (turn space) and how far its middle stands over the floor; what is open to look through is a body's width or more from any door, its sill well
+ *  over the ledge, so nobody takes it for one; and clear of the ways up where they fit. The
+ *  story of the climb: the jungle has hold of it; what flowers on it; it is coming down; somebody carved it, for somebody like him; the wind
+ *  has it; barred, the light behind; and then it is hers */
+const FACES_49: ReadonlyArray<ReadonlyArray<readonly [SpireFace['art'], number, number]>> = [
+  [['mossFall', 300, 118], ['fernFall', 742, 122], ['stoneOutFern', 992, 150]],
+  [['bellFlowers', 20, 116], ['bigLeaves', 322, 116], ['bellOne', 560, 142]],
+  [['gapDark', 868, 138], ['gapSky', 443, 130], ['stoneOut', 268, 158]],
+  [['carvedCourse', C / 4, 157.5], ['carvedCourse', (3 * C) / 4, 157.5], ['slothNiche', 462, 136], ['glyphs', 862, 90]],
+  [['bannerPale', 262, 114], ['bannerTorn', 512, 114], ['slit', 868, 142]],
+  [['windowTwin', 337, 134], ['windowBarred', 880, 134], ['grate', 492, 150]],
+  [['nestHole', 402, 130], ['claws', 822, 128], ['featherCrack', 996, 168]],
+];
 
 function layout(setting: Setting): DirectLayout {
   const M = MOVES, s = spire49(), W = width(), easy = setting === 'easy';
@@ -200,10 +223,10 @@ function layout(setting: Setting): DirectLayout {
    * starts and between each two uses; under it the ring below in zones between the pillars, each with its use's back-up vine
    */
   const ring = (k: number, uses: readonly Use[], door?: readonly [number, number]) => {
-    const end = k < 6 ? START[k + 1] - LEAD : W;
+    const end = k < 6 ? START[k + 1] - LEAD + UNDER : W;
     const floors: Floor[] = [], climbs: Array<{ x: number; top: number; bottom: number }> = [];
     const gaps = [...uses.flat(), ...(door ? [door] : [])].sort((p, q) => p[0] - q[0]);
-    let x = k === 0 ? 0 : START[k] - LEAD;
+    let x = k === 0 ? 0 : START[k] - LEAD - OVER;
     for (const [a, b] of gaps) { floors.push(k === 0 ? ground(x, a, ringY(k)) : shelf(x, a, ringY(k))); x = b; }
     floors.push(k === 0 ? ground(x, end, ringY(k)) : shelf(x, end, ringY(k)));
     if (k === 0) return { floors, climbs };
@@ -310,14 +333,18 @@ function layout(setting: Setting): DirectLayout {
 
   // 5 the glide ledge, twice
   const S5 = START[5], glides = M.glide.at.map((a) => ({ g: [S5 + a.at, S5 + a.at + M.glide.gap] as const, stone: !!a.stone }));
+  /** the second and third glides start from bare wall, and the ledge he flies to is round the tower's side (Matt: "Dont know where to climb"; ENG-W5D's
+   *  waysee, 12-23): a petal hangs in the open on the line he flies, and one more where he goes out of sight. All four were this ring's own */
+  const overGlide = (i: 1 | 2) => [[70, 104], [150, 122]].map(([dx, up]) => ({ x: Math.round(glides[i].g[0] + dx), floor: ringY(5) - up, n: 1 }));
   const DB = doorRing(d[DOOR.r5]);
   const R5 = ring(5, glides.map((q) => [...(q.stone ? [hopOf(q.g[0])] : []), q.g]), DB.gap);
   beats.push({
     name: '5 the glide ledge, a door', x0: S5, x1: START[6],
     floors: [...R5.floors, ...DB.blocks],
     climbs: [...R5.climbs, up(6)],
+    says: [{ x: S5 + GLIDE_SAY.before, text: LINES_49.glide, teach: true, warn: true, band: [ringY(5) - 50, ringY(5) + GLIDE_SAY.under] }],
     flags: flags(5), hearts: hearts(5),
-    petals: [petal(S5 + 150, 5), petal(glides[0].g[1] + 300, 5), petal(glides[1].g[1] + 300, 5), petal(glides[2].g[1] + 150, 5, 1), petal(d[DOOR.r5].to! + 250, 5)],
+    petals: [petal(S5 + 150, 5), petal(glides[0].g[1] + 300, 5, 1), petal(glides[1].g[1] + 420, 5, 1), petal(d[DOOR.r5].to! + 250, 5, 1), ...overGlide(1), ...overGlide(2)],
   });
 
   // 6 the grown-up's ring: the dead end, the real door, the far face; the look down and the panel

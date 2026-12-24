@@ -1,0 +1,22 @@
+TAP version 13
+# Subtest: nobody can fall off the silent walk, however he jumps on it (normal, 192 crossings)
+ok 1 - nobody can fall off the silent walk, however he jumps on it (normal, 192 crossings)
+  ---
+  duration_ms: 11125.071255
+  type: 'test'
+  ...
+# Subtest: nobody can fall off the silent walk, however he jumps on it (easy, 192 crossings)
+ok 2 - nobody can fall off the silent walk, however he jumps on it (easy, 192 crossings)
+  ---
+  duration_ms: 10619.31688
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 23215.544138

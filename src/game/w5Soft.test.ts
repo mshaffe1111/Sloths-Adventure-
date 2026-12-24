@@ -5,7 +5,7 @@
  *   - in the REAL engine on the toy row 5-81 (softHarness.ts), both settings: over the bed his eyes droop and Dot says the rule once, never
  *     a hold; stopped on it he sits and is held (his thumb is not his), never a heart; the wiggle pops him off the way he came onto the
  *     bark past the soft's end; on Easy he stands up by himself within 2 s
- *   - the old rule is gone: standing still on bark in a live World 5 stage (5-2) is safe forever
+ *   - the old rule is gone: standing still on bark in a live World 5 stage (5-3) is safe forever
  *   - the lead's words, held verbatim (12-21)
  */
 import test from 'node:test';
@@ -17,7 +17,9 @@ import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { G } from './protoStage.ts';
 import { newSoft, SOFT, stepSoft, W5_TEACH, type SoftInput, type SoftState } from './w5Kit.ts';
 import { SOFT_ROW as T, SOFT_TOY, softToyLayout } from './direct/softHarness.ts';
+import { PADS_TOY, padsToyLayout } from './direct/webHarness.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
+import { forgetSent } from './tipMemory.ts';
 
 const DT = 1 / 30;
 function run(s: SoftState, secs: number, inp: Partial<SoftInput>, easy = false) {
@@ -152,9 +154,9 @@ for (const setting of ['normal', 'easy'] as const) {
   });
 }
 
-test('the old rule is gone: standing still on bark in 5-2 for 12 s costs nothing and holds nothing', () => {
+test('the old rule is gone: standing still on bark in 5-5 for 12 s costs nothing and holds nothing', () => {
   setDifficulty('normal');
-  const sim = new RealPlay('5-2', 1);
+  const sim = new RealPlay('5-5', 1);
   sim.safe = false;
   sim.stand(600, G);
   for (let i = 0; i < 3; i++) sim.frame({ right: true });
@@ -179,4 +181,46 @@ test('the Silk Shaker: a shed is one wiggle-free now, and a medal already earned
   const after = award(low, ctx, 3000);
   assert.ok(evaluate({ ...ctx, store: after.store }).includes('silk_40'));
   assert.equal(after.store.earned.silk_40, 2000, 'its date unchanged');
+});
+
+test("a level that takes the soft rule as known (`known: ['soft']`): Dot never says it there, and the soft is as soft as ever", () => {
+  for (const s of ['normal', 'easy'] as const) {
+    const heard = (known?: Array<keyof typeof W5_TEACH>) => {
+      setDifficulty(s);
+      forgetSent();
+      const lay = (q: 'normal' | 'easy') => ({ ...softToyLayout(q), ...(known ? { known } : {}) });
+      DIRECT_LEVELS[SOFT_TOY] = { id: SOFT_TOY, layouts: [{ normal: lay('normal'), easy: lay('easy') }] };
+      try {
+        const sim = withFixtureConfig(threadFixtureLevel(SOFT_TOY), () => new RealPlay(SOFT_TOY, 1));
+        const w5 = (sim.e as unknown as { w5: { held: boolean; onSoftNow: boolean } }).w5;
+        let sat = false;
+        // (on till he is over soft ground, then he stops on it)
+        for (let k = 0; k < 30 * 40 && !sat; k++) { sim.frame(w5.onSoftNow && k % 200 > 60 ? {} : { right: true }); sat = w5.held; }
+        for (let k = 0; k < 10; k++) sim.frame();
+        return { sat, soft: sim.said.some((l) => l.text === W5_TEACH.soft), wiggle: sim.said.some((l) => l.text === W5_TEACH.sat) };
+      } finally { delete DIRECT_LEVELS[SOFT_TOY]; }
+    };
+    assert.deepEqual(heard(), { sat: true, soft: true, wiggle: true }, `${s}, planted (no row): she says it`);
+    assert.deepEqual(heard(['soft']), { sat: true, soft: false, wiggle: true }, `${s}: known, unsaid; he still sits, and is still told how to get off`);
+    assert.throws(() => heard(['sofft' as 'soft']), /no such lesson as sofft/);
+  }
+  setDifficulty('normal');
+});
+
+test("and the web's lesson the same way (`known: ['soft', 'pads']`, 5-5): unsaid, on both settings; without the row she says it", () => {
+  for (const s of ['normal', 'easy'] as const) {
+    const heard = (known?: Array<keyof typeof W5_TEACH>) => {
+      setDifficulty(s);
+      forgetSent();
+      const lay = (q: 'normal' | 'easy') => ({ ...padsToyLayout(q), ...(known ? { known } : {}) });
+      DIRECT_LEVELS[PADS_TOY] = { id: PADS_TOY, layouts: [{ normal: lay('normal'), easy: lay('easy') }] };
+      try {
+        const sim = withFixtureConfig(threadFixtureLevel(PADS_TOY), () => new RealPlay(PADS_TOY, 1));
+        for (let k = 0; k < 30 * 20; k++) sim.frame(k % 60 < 40 ? { right: true } : {});
+        return sim.said.some((l) => l.text === W5_TEACH.pads);
+      } finally { delete DIRECT_LEVELS[PADS_TOY]; }
+    };
+    assert.deepEqual([heard(), heard(['soft', 'pads'])], [true, false], s);
+  }
+  setDifficulty('normal');
 });

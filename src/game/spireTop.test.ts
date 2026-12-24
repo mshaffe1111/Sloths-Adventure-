@@ -130,7 +130,7 @@ test('the painted rock: the wall goes round C in whole tiles near its painted wi
   const inv = await loadInventory(4);
   const wall = inv.rows.find((r) => r.file === 'src/assets/w4-49/spire-wall.webp');
   assert.ok(wall && wall.w && wall.h, 'the wall has its catalog row');
-  // (eight courses a tile, at TS 2)
+  // (sixteen courses a tile, at TS 2: ENG-SPIREFOOT 2)
   assert.equal(wall.h / 2, WALL_H);
   const W = Math.round(circ(s) * 2), n = wallTiles(W, wall.w);
   assert.ok(Math.abs(W / n / wall.w - 1) < 0.1, `${n} tiles of ${(W / n).toFixed(1)} px round C: within 10% of the painted ${wall.w}`);

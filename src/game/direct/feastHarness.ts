@@ -89,7 +89,11 @@ export function runToyLayout(s: Setting, o: Partial<{ up: number; side: number; 
   return {
     width: T.width, height: T.height, spawn: { x: T.spawn, floor: T.near }, exit: { x: T.exit, floor: y },
     beats: [
-      { name: 'A the high ledge', x0: 0, x1: T.edge, cloths: [{ x0: 0, x1: T.edge, y: T.near, cake: true }], flags: [{ x: T.flag, floor: T.near }] },
+      {
+        name: 'A the high ledge', x0: 0, x1: T.edge, cloths: [{ x0: 0, x1: T.edge, y: T.near, cake: true }],
+        // (things far off, seen over the drop)
+        farTable: [{ kind: 'fork', x: T.edge + 120, floor: T.near, h: 420 }, { kind: 'teapot', x: b - 100, floor: T.near, h: 340 }], flags: [{ x: T.flag, floor: T.near }],
+      },
       { name: 'B the run', x0: T.edge, x1: b, cloths: under, cookies: [{ x0, y, n: T.n, apart: T.apart, ...(o.drop === false ? {} : { drop: true as const }) }] },
       { name: 'C home', x0: b, x1: T.width, cloths: [{ x0: b, x1: T.width, y, cake: true }], flags: [{ x: b + 300, floor: y }] },
     ],

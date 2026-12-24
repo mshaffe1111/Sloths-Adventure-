@@ -32,7 +32,7 @@ for (const s of ['normal', 'easy'] as const) test(`${s}: the feast's cubes, crea
 test("the web, the feast, the rude pieces and the steam are on the rooms' list of pieces to start again, each once it is made (ENG-W5E's, ENG-W5D's, ENG-W5G's, ENG-W5F's)", () => {
   const src = readFileSync(new URL('./w5Play.ts', import.meta.url), 'utf8'), eng = readFileSync(new URL('./engine.ts', import.meta.url), 'utf8');
   assert.match(src, /if \(this\.web\) this\.roomPieces\.push\(this\.web\);/);
-  assert.match(eng, /if \(this\.dare && this\.w5\?\.rooms\) this\.w5\.roomPieces\.push\(this\.dare\);/);
+  assert.match(eng, /if \(this\.dare && this\.w5\?\.rooms && !this\.w5\.roomPieces\.includes\(this\.dare\)\) this\.w5\.roomPieces\.push\(this\.dare\);/);
   // (each line above runs after the thing it names is made)
   assert.match(src, /if \(this\.rude\) this\.roomPieces\.push\(this\.rude\);/);
   assert.ok(src.indexOf('this.rude = new RudePlay(') < src.indexOf('this.roomPieces.push(this.rude)'));

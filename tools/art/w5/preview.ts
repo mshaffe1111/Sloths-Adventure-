@@ -7,7 +7,7 @@
 import { renderScenery } from '../../../src/game/scenery.ts';
 import { setBackdropStage, peekPainted, shownStem } from '../../../src/game/paintedBackdrops.ts';
 import { drawProtoScene, protoArtReady, setKitWorld } from '../../../src/game/protoArt.ts';
-import { drawCarving, drawW5, drawW5Arena, drawW5Box, drawW5Orchid, steamPuff, w5ArenaPicture, w5ArtReady, w5Height, type W5Piece } from '../../../src/game/w5Art.ts';
+import { drawCarving, drawW5, drawW5Arena, drawW5Box, steamPuff, w5ArenaPicture, w5ArtReady, w5Height, type W5Piece } from '../../../src/game/w5Art.ts';
 import { w5Mood } from '../../../src/game/w5Backdrop.ts';
 import { STD_FRAMES, STD_STAND_H } from '../../../src/game/heroStandardData.ts';
 import { STD_ATLAS_URL } from '../../../src/game/heroStandard.ts';
@@ -68,12 +68,9 @@ function props(t: number) {
   // the pickup cake, floating
   stand('cakeIcon', 820, G - 120 + Math.sin(t * 3) * 4, 34);
   // a closing orchid on the rock, half shut
-  drawW5Orchid(ctx, 1000, G - 4, 110, 0.5 + 0.5 * Math.sin(t * 0.7));
-  stand('wrappedChair', 1120, G + 4, 120);
-  // up on the raised bank: a visitor who sat, the hanging cocoon under the branch, the bell flower, the lantern
+  // up on the raised bank: a visitor who sat, the bell flower, the lantern
   stand('wrappedArmchair', 1380, G - 66, 118);
   drawW5Box(ctx, 'doilyLong', 1440, G - 262, 260, 46);
-  stand('cocoonHanging', 1570, G - 140, 120);
   stand('cocoonTorn', 1730, G - 66, 60);
   stand('orchidSprout', 1820, G - 66, 70);
   stand('bell', 1900, G - 150, 50);
@@ -84,7 +81,6 @@ function props(t: number) {
   stand('trunkA', 2420, G + 8, 150);
   drawCarving(ctx, 'trunkA', 2420, G + 8, (150 * 100) / w5Height('trunkA', 100), ["DON'T", 'EAT']);
   stand('flag', 2560, G + 4, 120);
-  stand('wrappedCup', 2660, G + 2, 34);
   stand('silkLump', 2720, G + 2, 26);
   stand('lantern', 2800, G + 4, 110);
   stand('totem', 2960, G + 6, 290);

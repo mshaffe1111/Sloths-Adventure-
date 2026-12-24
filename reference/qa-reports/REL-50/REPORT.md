@@ -1,8 +1,8 @@
 # REL-50: the 0.10.18 candidate (4-9 "Nothing Climbs My Cliffs", World 4 complete)
 
-**STATE (9:48 AM ET 12-22, from `date`): M1 and M2a in (code head 176c13690); two M2 lanes to come; nothing frozen.**
-**Next step:** finish M1's runs (darkBots, 4-9's page plays, LOADFAST's owed runs on a quiet box), merge M2 on the lead's hashes, then the
-final head once: candidate.yml on the freeze push (the lead's YES, 9:35 AM), the lock, drawcheck alone, frames, soil, lines, the test page.
+**STATE (11:21 AM ET 12-22, from `date`): FROZEN at `d98094742`; its full CI run 51106743884 is going; the local checks run beside it.**
+**Next step:** fill PR-BODY.md's marked results from the run and logs/fz, tell the lead "all green" or the red's name. No PR: the lead
+opens it, only on Matt's "push". Nothing more goes into 0.10.18.
 
 Brief: reference/handoffs/briefs-1222/rel-50.txt at b701f4950 (claude/practical-hopper-ddpvwh). Start 9:26 AM ET. Base: main db5991b36.
 
@@ -12,6 +12,11 @@ Brief: reference/handoffs/briefs-1222/rel-50.txt at b701f4950 (claude/practical-
 | M1a | e9faaaec6 | t-eng-spirefoot 77bac77b2 (4-9 with the spire engine, LOADFAST, ZOOMFLUSH, CARDLIFE job 4) | 69ad4d9d2 | 0 |
 | M1b | 7763ff0fe | t-eng-bots2 289d05816 (four bot fixes, ENG-VAULT) | 9b8f32205 | 0 |
 | M2a | 176c13690 | t-eng-49reds 09946ccd0 (12 petals on 4-9, the tower's 'far' layer, tests); patch-id equal | d15469057 | 0 |
+| M2b | 640e1e998 | ENG-EDGEJUMP 1515cb701 (the eaten jump); patch-id equal | 289d05816 | 0 |
+| M2c | 409e875ba | ENG-AIRREACH 9d05f3e3d; patch-id equal | 289d05816 | 0 |
+| M2d | 6ee7da79f | ENG-AIRREACH 86fcc9c0e: a test and nine recorded runs, no game code | 9d05f3e3d | 0 |
+| M3 | 800127b6b | ENG-STEPFOOT 5eca5adf1, drawing only: groundPaint.ts, protoArt.ts, stepFoot.test.ts, tools/engine/stepFoot.ts, stepfoot.mjs | db5991b36 | 0 |
+| list | a7c27eb25 | 1-7's stale entry, seed 8 | | |
 | words | 0734ca2ca, cf684025b | VERSION 0.10.18, What's New (the lead's four lines) | | |
 
 Tree proof (logs/m1/tree-proof.txt): against a true two-parent merge of the same hashes, 716 files are missing, the same 716 named in
@@ -58,4 +63,25 @@ is through the door, both shapes.
   p95 medians 24.6 / 40.6 ms upright = **0.61**, 27.3 / 43.5 sideways = **0.63** (bar 1.2x): PASS. The 25 s walk covers the foot and ring 1's start only.
 - The lock on a scratch join (this head + 1515cb701 + 9d05f3e3d, never pushed) against live main: 98/102; 4-9 new, and exactly the six
   accepted builds: 9-3 two, 9-5 one, 10-3 three, pickups only.
+
+## The first full join (409e875ba) and its CI run 51099736739 (cancelled by the freeze's push with 3 jobs unfinished)
+- Two reds. rolled (9): tierBots 82 only, the known one, fixed by M2d. seedlists (7): **1-7 seed 8**, below. 26 other jobs green.
+- LOADFAST owed run 1 (barc2.sh, rotated, quiet box): the first 20 reps read 1-1 Normal **1.33x, RED** (Easy 1.08x). Rule set before the
+  next runs: 40 more, all 60 pooled. Pooled: Normal 219.5 / 178.5 ms = **1.23x**, Easy 251.5 / 207.0 = **1.21x** (line 1.25x; resampled
+  range 1.10-1.31 and 1.13-1.39). ACCEPTED by the lead. It stands for the freeze: STEPFOOT touches no level check, generator or load code
+  (its file list above), and a7c27eb25 changes one list entry.
+- LOADFAST owed run 2 (the CI shard 3x3): **NOT RUN**, dropped by the lead; CI's own shard minutes stand beside yesterday's in PR-BODY.md.
+- The lead played 409e875ba on the built page to her door, both shapes (REPORTED).
+
+## 1-7 seed 8: the cause and the fix (logs/seed8/)
+- First commit to turn it: 1726d31af (the air rule's first); its parent 6de38171b builds live main's roll.
+- Live main's search refused the first roll for "the quiet line: 5.1 s with nothing to do at x 19300, over 4 s". Its route walked through the
+  55 px step at x 19,493 (STEP_WALK is 14) and dropped onto a piece whose top is 7 px down inside the ground. Under the new rule that landing is
+  no link: the route hops the step, 3.4 s, the roll stands.
+- The real engine (RealPlay, Right held): stops at x 19,474; with one jump he stands on the step at y 712 and goes on.
+- The entry laid again in place (--merge, --fill 7): 99 entries identical, seedlist 1-7 --check PASS in 3 parts, castBots 18 of 18, 0 rescues.
+- The page's `?layout=N` is the tools' layout N+1: seed 8 is `?layout=6` on the page, layout 7 in castBots.
+
+## The freeze d98094742
+- The lock against live main: "lock: 97/102 stages unchanged": 4-9 (new), 1-7 (2 of 32 builds, seed 8), 9-3 two, 9-5 one, 10-3 three builds.
 

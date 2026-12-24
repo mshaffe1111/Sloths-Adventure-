@@ -44,6 +44,9 @@ for (const id of (scenArg || '').split(',')) if (/^\d+-\d+-sky$/.test(id) && !SC
 // '<stage>-falls' (ENG-47DRAW): the same stage played at each of its painted falls' feet (st.cascades: the middle of the fall, his feet on
 // the floor nearest the fall's foot under it), where the fall, its spray and the basin are all in view; a stage with no falls fails
 for (const id of (scenArg || '').split(',')) if (/^\d+-\d+-falls$/.test(id) && !SCENARIOS.some((s) => s.id === id)) SCENARIOS.push({ id, stage: id.replace(/-falls$/, ''), q: '', spots: 8, falls: true });
+// '<stage>-wet' (ENG-W6A): the same stage once all that moves its sea is done: the sea at its last mark, clear, and he in it, along its whole length, a little under its
+// top and half way down in turn. A tide's level played dry is half of it: 6-4's way home painted a third more than its way out and nothing said so. A stage with no sea fails
+for (const id of (scenArg || '').split(',')) if (/^\d+-\d+-wet$/.test(id) && !SCENARIOS.some((s) => s.id === id)) SCENARIOS.push({ id, stage: id.replace(/-wet$/, ''), q: '', spots: 8, wet: true });
 const RUN = SCENARIOS.filter((s) => !scenArg || scenArg.split(',').includes(s.id));
 // PERF_Q=2 measures the lightest picture (q2, canvas at 1x CSS) instead of q0
 const QUALITY = Number(process.env.PERF_Q || 0);
@@ -118,7 +121,7 @@ async function playOne(browser, scen, orient) {
   }
 
   // the harness's render(): pin Pokey, then time, count or just draw
-  const info = await page.evaluate(({ n, sky, falls }) => {
+  const info = await page.evaluate(({ n, sky, falls, wet }) => {
     const e = window.__perf.engine();
     if (!e) return { error: 'no engine' };
     const S = window.__perf;
@@ -172,6 +175,15 @@ async function playOne(browser, scen, orient) {
       for (let i = 1; i < n && lv.length; i++) { const q = lv[Math.min(lv.length - 1, Math.round(((i - 1) * (lv.length - 1)) / Math.max(1, n - 2)))]; spots.push({ x: Math.round(q.x + q.width / 2), y: q.y }); }
       return { stageName: st.config && st.config.name, objective: st.config && st.config.objectiveType, nPlatforms: (st.platforms || []).length, vertical: true, sky: { lip: L, x0: k.x0, x1: k.x1, top: k.top, bottom: k.bottom }, spots };
     }
+    if (wet) {
+      const tide = (e.pieces || []).find((q) => q.kind === 'tide');
+      if (!tide) return { error: 'no sea on this stage' };
+      // (all he has to do for it is taken as done; each move runs as it does in play, one after the other)
+      const had = e.pieceHost.had;
+      e.pieceHost.had = () => true;
+      window.__seaIn = () => tide.tides.every((q) => q.done === q.row.moves.length && !q.move && q.clear >= q.clearTo) && ((e.pieceHost.had = had), true);
+      return { stageName: st.config && st.config.name, objective: st.config && st.config.objectiveType, nPlatforms: (st.platforms || []).length, wet: true, spots: [] };
+    }
     const plats = (st.platforms || []).filter((p) => p.type === 'solid' && p.width >= 60 && !p.broken);
     const xs = plats.map((p) => p.x), ys = plats.map((p) => p.y);
     const spanX = Math.max(...xs) - Math.min(...xs), spanY = Math.max(...ys) - Math.min(...ys);
@@ -188,12 +200,32 @@ async function playOne(browser, scen, orient) {
       spawn: [st.spawnX, st.spawnY], exit: [st.exitTotemX, st.exitTotemY], spots,
       dotRun: !!e.dotRun, slideRun: !!e.slideRun, proto: !!e.proto,
     };
-  }, { n: SPOTS || scen.spots, sky: !!scen.sky, falls: !!scen.falls });
+  }, { n: SPOTS || scen.spots, sky: !!scen.sky, falls: !!scen.falls, wet: !!scen.wet });
+  if (info.wet) {
+    let up = false;
+    for (let k = 0; k < 120 && !up; k++) { await page.clock.runFor(500); await sleep(60); up = await page.evaluate(() => window.__seaIn()); }
+    info.spots = await page.evaluate((n) => {
+      const seas = window.__perf.engine().pieces.find((q) => q.kind === 'tide').tides.filter((q) => q.water.kind === 'clear' && q.y < q.row.bed - 200), out = [];
+      const long = seas.reduce((a, q) => a + q.row.x1 - q.row.x0, 0);
+      for (let i = 0; i < n && long; i++) {
+        let at = ((i + 0.5) / n) * long, k = 0;
+        while (at > seas[k].row.x1 - seas[k].row.x0) { at -= seas[k].row.x1 - seas[k].row.x0; k++; }
+        const q = seas[k];
+        out.push({ x: Math.round(q.row.x0 + at), y: Math.round(i % 2 ? (q.y + q.row.bed) / 2 : q.y + 90) });
+      }
+      return out;
+    }, SPOTS || scen.spots);
+    if (!up || !info.spots.length) info.error = up ? 'its sea is dry or gray at the end' : 'its sea never came to its last mark';
+  }
   if (info.error) { await ctx.close(); return { scenario: scen.id, orient: orient.id, error: info.error, errors }; }
   // PERF_SPOT_AT=x:y[,x:y..]: these standing spots (his feet at y) in place of the stage's own, to read or shoot one place (a fall's basin)
   // PERF_SPOT_SPAWN=1: the stage's start (his spawn) in place of the stage's own spots (ENG-47DRAW's A/B at a stage start)
   if (process.env.PERF_SPOT_SPAWN && info.spawn) info.spots = [{ x: Math.round(info.spawn[0]), y: Math.round(info.spawn[1]) }];
   if (process.env.PERF_SPOT_AT) info.spots = process.env.PERF_SPOT_AT.split(',').map((s) => { const [x, y] = s.split(':').map(Number); return { x, y }; });
+
+  // A STAGE WITH CARVED PICTURES (pieces/picturePiece.ts) is counted with each of them OPEN too, a spot each after its own: the plain spots pin him in the air, so none ever opened, and a PASS said nothing about the
+  // dearest moment of the level (DIRECT-61 and the lead, 12-23). One that does not open is an error, never a pass
+  info.spots.push(...await page.evaluate(() => { const p = (window.__perf.engine().pieces || []).find((q) => q.kind === 'picture'); return p ? p.walls.map((w, i) => ({ x: Math.round(w.row.x), y: Math.round(w.row.floor), picture: i })) : []; }));
 
   const spotsOut = [];
   for (let si = 0; si < info.spots.length; si++) {
@@ -204,6 +236,24 @@ async function playOne(browser, scen, orient) {
       if (e.quality !== q) { e.quality = q; e.resizeCanvas(); }
     }, { spot, si, q: QUALITY });
     for (let k = 0; k < 3; k++) { await page.clock.runFor(SETTLE_MS / 3); await sleep(200); }
+    // (a picture: his paw on it, then played a while with a thumb that goes round and round, so there is something dug or crossed in it)
+    if (spot.picture !== undefined) {
+      const opened = await page.evaluate((i) => {
+        const e = window.__perf.engine(), P = e.pieces.find((q) => q.kind === 'picture'), w = P.walls[i];
+        if (P.run) { P.run = null; e.closePicture(); }
+        w.stood = null;
+        for (let k = 0; k < 60 && !P.run; k++) { Object.assign(e.player, { x: w.row.x, y: w.row.floor, vx: 0, vy: 0, grounded: true }); P.step(1 / 30, e.pieceHost); }
+        return !!P.run && P.runs.at(-1).wall === i;
+      }, spot.picture);
+      for (let k = 0; k < 6; k++) { await page.clock.runFor(300); await sleep(60); }
+      const plays = opened && await page.evaluate(() => {
+        const P = window.__perf.engine().pieces.find((q) => q.kind === 'picture'), g = P.run && P.run.game;
+        for (let k = 0; g && k < 240 && !g.done; k++) g.step(1 / 30, ['right', 'down', 'left', 'down', 'right', 'up'][Math.floor(k / 20) % 6]);
+        return !!P.run && P.run.phase === 'play' && !g.done;
+      });
+      if (!plays) { await ctx.close(); return { scenario: scen.id, orient: orient.id, error: `its carved picture ${spot.picture + 1} did not open`, errors }; }
+      await page.clock.runFor(200);
+    }
     // (the sky's lip: stand still until it wakes and the look is at its widest: the zoom at its floor upright, the look-up full sideways)
     if (spot.lip) {
       for (let k = 0; k < 40; k++) {

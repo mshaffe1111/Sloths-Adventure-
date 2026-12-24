@@ -1,0 +1,7 @@
+first leap 1 median 5.8 worst [(5.8, 2563, '1834@4150', 'kid', 9)]
+second leap 42 median 5.85 worst [(7.2, 2235, '1535@4150', 'adult', 15), (7.1, 2240, '1536@4150', 'kid', 21), (7, 2261, '1551@4150', 'kid', 24)]
+kid normal 40 clean 39 tries median 1.0 mean 1.4 max 5 time min 148.1 med 162 longest nothing gained med 16.6 worst 33.1 >25s 1
+kid easy 40 clean 40 tries median 0.0 mean 0.03 max 1 time min 152.5 med 157 longest nothing gained med 16.1 worst 17.2 >25s 0
+adult normal 40 clean 40 tries median 1.0 mean 1.15 max 5 time min 139.5 med 150 longest nothing gained med 16.4 worst 29.5 >25s 2
+adult easy 40 clean 40 tries median 0.0 mean 0.03 max 1 time min 143.8 med 149 longest nothing gained med 15.9 worst 16.2 >25s 0
+kid normal 18 [('1568@4380', 'fell back down from here 3 times')]

@@ -1,25 +1,50 @@
 /**
- * Where a World 5 piece is met, found BY PROPERTY (tests only; DIRECT-51, 12-22): the old hand-built 5-1 held World 5's first soft chairs,
- * awake spiders and second-jump stumps, and its tests named it. The stage and layout that hold such a thing now are looked for here among
- * the world's hand-built stages, in game order; a thing no stage holds THROWS, so a test never passes on nothing.
+ * Where a World 5 rule is met, for the tests: a soft floor he sits down on in a living level, found BY PROPERTY (a level that holds none THROWS, so a test
+ * never passes on nothing), and two laid toys no level's change can take away (a step, a dip).
  */
-import { buildProtoStage, HAND_STAGES } from './protoStage.ts';
-import { levelConfig } from './realPlay.ts';
-import type { W5Extras } from './w5Kit.ts';
-import type { W5Info } from './w5Stages.ts';
+import { G } from './protoStage.ts';
+import { RealPlay } from './realPlay.ts';
+import { chairToy } from './direct/chairsToy.ts';
+import { CHAIR_TOY } from './direct/chairsHarness.ts';
+import type { DirectLayout, Setting } from './direct/lay.ts';
+import type { Platform } from './types.ts';
 
-export type W5Built = ReturnType<typeof buildProtoStage> & { w5info: W5Info; proto: { w5: W5Extras } };
-/** the stages w5Stages.ts builds (5-4 is w5Stage54.ts's: no stumps, no chairs) */
-export const W5_HAND = ['5-2', '5-3', '5-5'] as const;
-
-export function w5Where(what: string, has: (st: W5Built) => boolean, layouts = 16): { id: (typeof W5_HAND)[number]; seed: number; st: W5Built } {
-  for (const id of W5_HAND) for (let seed = 1; seed <= layouts; seed++) {
-    const st = buildProtoStage(levelConfig(id), seed, HAND_STAGES[id]) as W5Built;
-    if (has(st)) return { id, seed, st };
-  }
-  throw new Error(`no hand-built World 5 stage holds ${what} (layouts 1 to ${layouts})`);
+/** the widest soft floor of this level (a moss bed, a bolster, a rug) with nothing hard in his way over it */
+export function softPlace(sim: RealPlay, id: string): Platform {
+  const q = sim.platforms.filter((s) => s.soft && !s.broken && s.width >= 120).sort((a, b) => b.width - a.width)[0];
+  if (!q) throw new Error(`${id} holds no soft floor to walk on`);
+  return q;
 }
-/** a soft chair he can sit in */
-export const softChair = (st: W5Built) => (st.proto.w5.chairs ?? []).find((c) => !c.wrapped);
-/** the awake spiders, left to right */
-export const awakeSpiders = (st: W5Built) => (st.proto.w5.spiders ?? []).filter((s) => !s.doze).map((s) => st.enemies.find((e) => e.id === s.id)!).filter(Boolean).sort((a, b) => a.x - b.x);
+/** put down on its near end he walks to its middle, stops there, and sits; the game time he was held at */
+export function sitDown(sim: RealPlay, q: Platform): number {
+  sim.stand(q.x + 24, q.y);
+  for (let i = 0; i < 60 && sim.p.x < q.x + q.width / 2 - 12; i++) sim.frame({ right: true });
+  for (let i = 0; i < 60 && !sim.e.w5.held; i++) sim.frame();
+  if (!sim.e.w5.held) throw new Error(`he did not sit at x ${Math.round(sim.p.x)}`);
+  return sim.e.gameTime;
+}
+
+/** STEPS on World 5's own engine rules, on a laid toy that no level's change can take away (the old hand-built stages held these tests' stumps till 12-22):
+ *  open floor at G from x 0, and a solid block `wide` px across standing on it for each height, the first at STEP_X, 500 px apart. `x` = its near face */
+export const STEP_X = 1200;
+export function stepToy(heights: readonly number[], wide = 80, setting: Setting = 'normal'): { sim: RealPlay; steps: Array<{ x: number; h: number }> } {
+  const steps = heights.map((h, i) => ({ x: STEP_X + i * 500, h })), width = STEP_X + heights.length * 500 + 900;
+  const lay = (): DirectLayout => ({
+    width, height: 900, spawn: { x: 160, floor: G }, exit: { x: width - 200, floor: G },
+    beats: [{ name: 'steps', x0: 0, x1: width, floors: [{ x0: 0, x1: width, y: G, style: 'moss_stone' }, ...steps.map((q) => ({ x0: q.x, x1: q.x + wide, y: G - q.h, style: 'moss_stone' as const }))], softBeds: [{ kind: 'mossBed', x: 600, floor: G }] }],
+  });
+  return { sim: chairToy(CHAIR_TOY, lay, setting), steps };
+}
+/** a DIP in the same laid way: open floor at G with a pit 110 px deep and 400 across in it, and steps up out of it at its far
+ *  side, each `ups` px over the foot; the bank itself is the last step */
+export function dipToy(ups: readonly number[]): { sim: RealPlay; pit: { edge: number; far: number } } {
+  const edge = 1200, far = 1600, foot = G + 110, n = ups.length;
+  const lay = (): DirectLayout => ({
+    width: 3000, height: 1000, spawn: { x: 160, floor: G }, exit: { x: 2800, floor: G },
+    beats: [{ name: 'dip', x0: 0, x1: 3000, floors: [
+      { x0: 0, x1: edge, y: G, style: 'moss_stone' }, { x0: edge, x1: far, y: foot, style: 'moss_stone' }, { x0: far, x1: 3000, y: G, style: 'moss_stone' },
+      ...ups.map((u, i) => ({ x0: far - (n - i) * 120, x1: far - (n - i - 1) * 120, y: foot - u, style: 'moss_stone' as const })),
+    ], softBeds: [{ kind: 'mossBed', x: 600, floor: G }] }],
+  });
+  return { sim: chairToy(CHAIR_TOY, lay, 'normal'), pit: { edge, far } };
+}

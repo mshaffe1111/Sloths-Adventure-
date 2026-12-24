@@ -1,0 +1,7 @@
+// inksame.mjs <port old> <port new> <backdrops dir>: the one number that reaches the drawing (stripInk.ts inkTop), for every shipped strip: measured by the old code, given by the new
+import fs from 'node:fs'; import { createRequire } from 'node:module'; const { chromium } = createRequire(import.meta.url)('playwright'); const [a, z, dir] = process.argv.slice(2);
+const names = fs.readdirSync(dir).filter((f) => /^w\d+.*-.*\.webp$/.test(f)).map((f) => f.slice(0, -5)).sort(), b = await chromium.launch(), R = [];
+for (const [port, how] of [[a, 'old'], [z, 'new']]) { const p = await b.newPage(); await p.goto(`http://127.0.0.1:${port}/src/assets/backdrops/${names[0]}.webp`, { timeout: 200000 }); const o = {};
+  for (const n of names) o[n] = await p.evaluate(async ([n, how]) => { const I = await import('/src/game/stripInk.ts'), im = new Image(); im.src = `/src/assets/backdrops/${n}.webp`; await im.decode(); const t = performance.now(); if (how === 'new') I.readyStrip(im, n); else I.measureInk(im); return [I.inkTop(im), performance.now() - t]; }, [n, how]); R.push(o); await p.close(); }
+await b.close(); const bad = names.filter((n) => R[0][n][0] !== R[1][n][0]), sum = (o) => Object.values(o).reduce((q, v) => q + v[1], 0).toFixed(0), top = (o) => Math.max(...Object.values(o).map((v) => v[1])).toFixed(0);
+console.log(`inksame: ${names.length} strips, ${bad.length} differ ${bad.slice(0, 5).join(' ')} | time in all, old ${sum(R[0])} ms (the longest ${top(R[0])}), new ${sum(R[1])} ms (the longest ${top(R[1])})`); process.exit(bad.length ? 1 : 0);

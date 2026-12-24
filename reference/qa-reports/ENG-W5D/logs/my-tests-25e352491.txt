@@ -1,0 +1,462 @@
+TAP version 13
+# Subtest: the jelly bridge (normal): from every start speed, thumb on, hopping, or let go: never down between two, always over
+ok 1 - the jelly bridge (normal): from every start speed, thumb on, hopping, or let go: never down between two, always over
+  ---
+  duration_ms: 389.834681
+  type: 'test'
+  ...
+# COUNTS normal: runs 120 over 120 fell between 0; the slowest 2.7 s
+# Subtest: the wobble (normal): a straight hop onto the next jelly is thrown higher, bouncing on the spot is not; it takes the hidden petal
+ok 2 - the wobble (normal): a straight hop onto the next jelly is thrown higher, bouncing on the spot is not; it takes the hidden petal
+  ---
+  duration_ms: 34.741471
+  type: 'test'
+  ...
+# COUNTS normal: on the spot 168 px, the next as it swells 224 px
+# Subtest: cookies (normal): one holds him 1.1 s and breaks; with every cookie gone he still goes on, from the ledge and from the low floor
+ok 3 - cookies (normal): one holds him 1.1 s and breaks; with every cookie gone he still goes on, from the ledge and from the low floor
+  ---
+  duration_ms: 124.632073
+  type: 'test'
+  ...
+# COUNTS normal: ways on with every cookie gone 36 of 36, lives 0
+# Subtest: LET IT BREAK (normal): every fall from the breaking cookie clears the cliff, or he is back on the ledge; nothing else clears it
+ok 4 - LET IT BREAK (normal): every fall from the breaking cookie clears the cliff, or he is back on the ledge; nothing else clears it
+  ---
+  duration_ms: 246.378739
+  type: 'test'
+  ...
+# COUNTS normal: falls 48 over the cliff 28 back on the ledge 14 (all steered away) held by the ledge's lip 6 lives 0; tries without the drop 58 over 0
+# Subtest: the sniff (normal): bumped at any speed he is held on the ground under 1.2 s, half a step back, once a cake; a Jump ends it
+ok 5 - the sniff (normal): bumped at any speed he is held on the ground under 1.2 s, half a step back, once a cake; a Jump ends it
+  ---
+  duration_ms: 230.871084
+  type: 'test'
+  ...
+# COUNTS normal: jumps at a cake 26 whole 26
+# COUNTS normal: sniffs 24 in the air 0 falls 0; the longest 0.97 s
+# Subtest: hard and soft (normal): a shell and sugar hold him 12 s, riding the breath; the cream sits him and a wiggle sets him down on hard ground
+ok 6 - hard and soft (normal): a shell and sugar hold him 12 s, riding the breath; the cream sits him and a wiggle sets him down on hard ground
+  ---
+  duration_ms: 74.604943
+  type: 'test'
+  ...
+# Subtest: the ribbon and the icing (normal): down the ribbon to the floor and up again; the icing slides him to its foot, and he walks on
+ok 7 - the ribbon and the icing (normal): down the ribbon to the floor and up again; the icing slides him to its foot, and he walks on
+  ---
+  duration_ms: 23.069978
+  type: 'test'
+  ...
+# Subtest: the jelly bridge (easy): from every start speed, thumb on, hopping, or let go: never down between two, always over
+ok 8 - the jelly bridge (easy): from every start speed, thumb on, hopping, or let go: never down between two, always over
+  ---
+  duration_ms: 264.450423
+  type: 'test'
+  ...
+# COUNTS easy: runs 120 over 120 fell between 0; the slowest 2.7 s
+# Subtest: the wobble (easy): a straight hop onto the next jelly is thrown higher, bouncing on the spot is not; it takes the hidden petal
+ok 9 - the wobble (easy): a straight hop onto the next jelly is thrown higher, bouncing on the spot is not; it takes the hidden petal
+  ---
+  duration_ms: 27.638944
+  type: 'test'
+  ...
+# COUNTS easy: on the spot 168 px, the next as it swells 224 px
+# Subtest: cookies (easy): one holds him 1.1 s and breaks; with every cookie gone he still goes on, from the ledge and from the low floor
+ok 10 - cookies (easy): one holds him 1.1 s and breaks; with every cookie gone he still goes on, from the ledge and from the low floor
+  ---
+  duration_ms: 103.184713
+  type: 'test'
+  ...
+# COUNTS easy: ways on with every cookie gone 36 of 36, lives 0
+# Subtest: LET IT BREAK (easy): every fall from the breaking cookie clears the cliff, or he is back on the ledge; nothing else clears it
+ok 11 - LET IT BREAK (easy): every fall from the breaking cookie clears the cliff, or he is back on the ledge; nothing else clears it
+  ---
+  duration_ms: 202.258226
+  type: 'test'
+  ...
+# COUNTS easy: falls 48 over the cliff 28 back on the ledge 14 (all steered away) held by the ledge's lip 6 lives 0; tries without the drop 58 over 0
+# Subtest: the sniff (easy): bumped at any speed he is held on the ground under 1.2 s, half a step back, once a cake; a Jump ends it
+ok 12 - the sniff (easy): bumped at any speed he is held on the ground under 1.2 s, half a step back, once a cake; a Jump ends it
+  ---
+  duration_ms: 125.577257
+  type: 'test'
+  ...
+# COUNTS easy: jumps at a cake 26 whole 26
+# COUNTS easy: sniffs 24 in the air 0 falls 0; the longest 0.97 s
+# Subtest: hard and soft (easy): a shell and sugar hold him 12 s, riding the breath; the cream sits him and a wiggle sets him down on hard ground
+ok 13 - hard and soft (easy): a shell and sugar hold him 12 s, riding the breath; the cream sits him and a wiggle sets him down on hard ground
+  ---
+  duration_ms: 56.526955
+  type: 'test'
+  ...
+# Subtest: the ribbon and the icing (easy): down the ribbon to the floor and up again; the icing slides him to its foot, and he walks on
+ok 14 - the ribbon and the icing (easy): down the ribbon to the floor and up again; the icing slides him to its foot, and he walks on
+  ---
+  duration_ms: 18.519915
+  type: 'test'
+  ...
+# Subtest: the cookie run over a real drop (normal): never back up to its ledge, always down onto a cookie, on from every one, and a fall makes them whole
+ok 15 - the cookie run over a real drop (normal): never back up to its ledge, always down onto a cookie, on from every one, and a fall makes them whole
+  ---
+  duration_ms: 2784.602432
+  type: 'test'
+  ...
+# COUNTS normal: tries back up 675 a height: at 180 px 131, at 218 px 0, at 230 px 0; off the ledge 40 on a cookie 40; on from every cookie 3 of 3; holds 1.83, 1.17, 1.17 s
+# Subtest: the cookie run over a real drop (easy): never back up to its ledge, always down onto a cookie, on from every one, and a fall makes them whole
+ok 16 - the cookie run over a real drop (easy): never back up to its ledge, always down onto a cookie, on from every one, and a fall makes them whole
+  ---
+  duration_ms: 2743.124143
+  type: 'test'
+  ...
+# COUNTS easy: tries back up 675 a height: at 180 px 209, at 218 px 0, at 230 px 0; off the ledge 40 on a cookie 40; on from every cookie 3 of 3; holds 1.83, 1.17, 1.17 s
+# Subtest: ROOM-RESTART: a room he is not in, restarted on every frame, touches nothing of his: his sniff, his throw, the clock (ENG-W5JOIN)
+ok 17 - ROOM-RESTART: a room he is not in, restarted on every frame, touches nothing of his: his sniff, his throw, the clock (ENG-W5JOIN)
+  ---
+  duration_ms: 50.863124
+  type: 'test'
+  ...
+# Subtest: ROOM-RESTART: in the middle of a wobble, a sniff, a throw, a crack or a breath, restartRoom is a fresh start, frame by frame, for 10 s
+ok 18 - ROOM-RESTART: in the middle of a wobble, a sniff, a throw, a crack or a breath, restartRoom is a fresh start, frame by frame, for 10 s
+  ---
+  duration_ms: 420.003017
+  type: 'test'
+  ...
+# COUNTS toys x settings 12, frames the same 3600
+# Subtest: 5-65: the real-reach search gets to the shrine and finds no trap, both settings
+ok 19 - 5-65: the real-reach search gets to the shrine and finds no trap, both settings
+  ---
+  duration_ms: 389.05075
+  type: 'test'
+  ...
+# normal: exit true, traps 0, die-only 0, missed 0, moves 32
+# easy: exit true, traps 0, die-only 0, missed 0, moves 34
+# Subtest: 5-66: the real-reach search gets to the shrine and finds no trap, both settings
+ok 20 - 5-66: the real-reach search gets to the shrine and finds no trap, both settings
+  ---
+  duration_ms: 847.618135
+  type: 'test'
+  ...
+# normal: exit true, traps 0, die-only 0, missed 0, moves 123
+# easy: exit true, traps 0, die-only 0, missed 0, moves 152
+# Subtest: 5-67: the real-reach search gets to the shrine and finds no trap, both settings
+ok 21 - 5-67: the real-reach search gets to the shrine and finds no trap, both settings
+  ---
+  duration_ms: 514.125176
+  type: 'test'
+  ...
+# normal: exit true, traps 0, die-only 0, missed 0, moves 43
+# easy: exit true, traps 0, die-only 0, missed 0, moves 68
+# Subtest: 5-68: the real-reach search gets to the shrine and finds no trap, both settings
+ok 22 - 5-68: the real-reach search gets to the shrine and finds no trap, both settings
+  ---
+  duration_ms: 395.668243
+  type: 'test'
+  ...
+# normal: exit true, traps 0, die-only 0, missed 0, moves 37
+# easy: exit true, traps 0, die-only 0, missed 0, moves 38
+# Subtest: 5-69: the real-reach search gets to the shrine and finds no trap, both settings
+ok 23 - 5-69: the real-reach search gets to the shrine and finds no trap, both settings
+  ---
+  duration_ms: 143.646557
+  type: 'test'
+  ...
+# normal: exit true, traps 0, die-only 0, missed 0, moves 7
+# easy: exit true, traps 0, die-only 0, missed 0, moves 7
+# Subtest: 5-96: the real-reach search gets to the shrine and finds no trap, both settings
+ok 24 - 5-96: the real-reach search gets to the shrine and finds no trap, both settings
+  ---
+  duration_ms: 171.598903
+  type: 'test'
+  ...
+# normal: exit true, traps 0, die-only 0, missed 0, moves 27
+# easy: exit true, traps 0, die-only 0, missed 0, moves 33
+# Subtest: planted: each of the three moves off, and its toy is RED
+ok 25 - planted: each of the three moves off, and its toy is RED
+  ---
+  duration_ms: 300.391263
+  type: 'test'
+  ...
+# no letBreak {"exit":false,"missed":0,"traps":3,"moves":11}; no swell {"exit":true,"missed":1,"traps":0,"moves":77}; cookies left broken {"exit":true,"missed":0,"traps":0,"moves":40}
+# Subtest: a petal by a stump is his when he stops there, and the search stops
+ok 26 - a petal by a stump is his when he stops there, and the search stops
+  ---
+  duration_ms: 172.983166
+  type: 'test'
+  ...
+# Subtest: the floor under a bridge of jellies counts as buried, and a floor beside one does not
+ok 27 - the floor under a bridge of jellies counts as buried, and a floor beside one does not
+  ---
+  duration_ms: 2.485337
+  type: 'test'
+  ...
+# Subtest: 5-65: every bot, both settings, clean to the shrine
+ok 28 - 5-65: every bot, both settings, clean to the shrine
+  ---
+  duration_ms: 3966.268956
+  type: 'test'
+  ...
+# COUNTS 5-65: runs 9 clean 9
+# Subtest: 5-66: every bot, both settings, clean to the shrine
+ok 29 - 5-66: every bot, both settings, clean to the shrine
+  ---
+  duration_ms: 2052.278117
+  type: 'test'
+  ...
+# COUNTS 5-66: runs 9 clean 9
+# Subtest: 5-67: every bot, both settings, clean to the shrine
+ok 30 - 5-67: every bot, both settings, clean to the shrine
+  ---
+  duration_ms: 1488.11102
+  type: 'test'
+  ...
+# COUNTS 5-67: runs 9 clean 9
+# Subtest: 5-68: every bot, both settings, clean to the shrine
+ok 31 - 5-68: every bot, both settings, clean to the shrine
+  ---
+  duration_ms: 1578.660512
+  type: 'test'
+  ...
+# COUNTS 5-68: runs 9 clean 9
+# Subtest: 5-69: every bot, both settings, clean to the shrine
+ok 32 - 5-69: every bot, both settings, clean to the shrine
+  ---
+  duration_ms: 1654.664932
+  type: 'test'
+  ...
+# COUNTS 5-69: runs 9 clean 9
+# Subtest: 5-96: every bot gets over the cookie run and home, both settings, no rescue; Easy clean
+ok 33 - 5-96: every bot gets over the cookie run and home, both settings, no rescue; Easy clean
+  ---
+  duration_ms: 970.556487
+  type: 'test'
+  ...
+# COUNTS 5-96: runs 9 home 9, lives lost on Normal 0
+# Subtest: planted: DROP_SKILL off, the bots do not get over the cake cliff cleanly: RED
+ok 34 - planted: DROP_SKILL off, the bots do not get over the cake cliff cleanly: RED
+  ---
+  duration_ms: 284.327769
+  type: 'test'
+  ...
+# planted: kid shrine, rescues 1, 34 s; child clean; expert shrine, rescues 1, 39 s
+# Subtest: the sniff (normal): held right all the way, he walks on into the cake after it; let go during it, he stands; turned during it, he turns
+ok 35 - the sniff (normal): held right all the way, he walks on into the cake after it; let go during it, he stands; turned during it, he turns
+  ---
+  duration_ms: 65.539506
+  type: 'test'
+  ...
+# Subtest: a jump out of the sniff (normal), the thumb still held: he jumps ON, not straight up
+ok 36 - a jump out of the sniff (normal), the thumb still held: he jumps ON, not straight up
+  ---
+  duration_ms: 8.515858
+  type: 'test'
+  ...
+# Subtest: a soft seat (normal): the cream lets him go with his thumb still on the glass, and he walks on
+ok 37 - a soft seat (normal): the cream lets him go with his thumb still on the glass, and he walks on
+  ---
+  duration_ms: 19.945739
+  type: 'test'
+  ...
+# Subtest: the sniff (easy): held right all the way, he walks on into the cake after it; let go during it, he stands; turned during it, he turns
+ok 38 - the sniff (easy): held right all the way, he walks on into the cake after it; let go during it, he stands; turned during it, he turns
+  ---
+  duration_ms: 16.762083
+  type: 'test'
+  ...
+# Subtest: a jump out of the sniff (easy), the thumb still held: he jumps ON, not straight up
+ok 39 - a jump out of the sniff (easy), the thumb still held: he jumps ON, not straight up
+  ---
+  duration_ms: 5.610484
+  type: 'test'
+  ...
+# Subtest: a soft seat (easy): the cream lets him go with his thumb still on the glass, and he walks on
+ok 40 - a soft seat (easy): the cream lets him go with his thumb still on the glass, and he walks on
+  ---
+  duration_ms: 7.180414
+  type: 'test'
+  ...
+# Subtest: a trap chair of the puzzle kit: wiggled free with the thumb still on the glass, she walks on
+ok 41 - a trap chair of the puzzle kit: wiggled free with the thumb still on the glass, she walks on
+  ---
+  duration_ms: 89.953614
+  type: 'test'
+  ...
+# Subtest: Meeca's trunk: a slide held at a carving spot waits a moment, then walks her away, the finger never lifted
+ok 42 - Meeca's trunk: a slide held at a carving spot waits a moment, then walks her away, the finger never lifted
+  ---
+  duration_ms: 45.07252
+  type: 'test'
+  ...
+# Subtest: 7-4: the floor goes from under him with his thumb held, and on the slide the thumb still steers
+ok 43 - 7-4: the floor goes from under him with his thumb held, and on the slide the thumb still steers
+  ---
+  duration_ms: 99.595613
+  type: 'test'
+  ...
+# Subtest: every World 5 toy, both settings: whatever a beat takes of a held thumb is given back the same frame
+ok 44 - every World 5 toy, both settings: whatever a beat takes of a held thumb is given back the same frame
+  ---
+  duration_ms: 3673.230636
+  type: 'test'
+  ...
+# COUNTS toys 48 x settings, frames 67022; a beat took his thumb in: 5-51 normal 20, 5-51 easy 16, 5-62 normal 160, 5-62 easy 152, 5-68 normal 1, 5-68 easy 1
+# Subtest: planted: nothing given back, and the input forgets the thumb at the first sniff: RED
+ok 45 - planted: nothing given back, and the input forgets the thumb at the first sniff: RED
+  ---
+  duration_ms: 7.34164
+  type: 'test'
+  ...
+# Subtest: the words are the lead's, each held once, each in Dot's approved set
+ok 46 - the words are the lead's, each held once, each in Dot's approved set
+  ---
+  duration_ms: 1.827281
+  type: 'test'
+  ...
+# Subtest: the wobble: a landing sends it on, it reaches the next jelly as a straight hop does, and only a hop that lands then goes higher
+ok 47 - the wobble: a landing sends it on, it reaches the next jelly as a straight hop does, and only a hop that lands then goes higher
+  ---
+  duration_ms: 0.6297
+  type: 'test'
+  ...
+# Subtest: the hidden petal: a swell and a second jump take it, a plain bounce and a second jump do not
+ok 48 - the hidden petal: a swell and a second jump take it, a plain bounce and a second jump do not
+  ---
+  duration_ms: 0.127722
+  type: 'test'
+  ...
+# Subtest: the shell breathes a few px, slowly, under a plain hop, on its own clock
+ok 49 - the shell breathes a few px, slowly, under a plain hop, on its own clock
+  ---
+  duration_ms: 0.330558
+  type: 'test'
+  ...
+# Subtest: the sniff: under 1.2 s, half a step back, once a cake, never in the air, never two in a row
+ok 50 - the sniff: under 1.2 s, half a step back, once a cake, never in the air, never two in a row
+  ---
+  duration_ms: 0.439934
+  type: 'test'
+  ...
+# Subtest: LET IT BREAK: every fall, from every spot on the cookie, clears the cliff or lands back on the ledge; no jump and no plain bounce does
+ok 51 - LET IT BREAK: every fall, from every spot on the cookie, clears the cliff or lands back on the ledge; no jump and no plain bounce does
+  ---
+  duration_ms: 37.883098
+  type: 'test'
+  ...
+# COUNTS falls 1750 over the cliff 1028 back on the ledge 722 left bouncing 0; the shortest lands -7 px past the edge (his middle)
+# Subtest: a far thing never hangs in the air: its foot is under the ground in front of it, everywhere the camera goes, and never jumps
+ok 52 - a far thing never hangs in the air: its foot is under the ground in front of it, everywhere the camera goes, and never jumps
+  ---
+  duration_ms: 31.746806
+  type: 'test'
+  ...
+# Subtest: the level check passes all five toys, both settings
+ok 53 - the level check passes all five toys, both settings
+  ---
+  duration_ms: 229.131402
+  type: 'test'
+  ...
+# Subtest: newFeast twice gives the same state, and nothing in it is shared
+ok 54 - newFeast twice gives the same state, and nothing in it is shared
+  ---
+  duration_ms: 6.592548
+  type: 'test'
+  ...
+# Subtest: planted: a bad row of each piece, and the maker throws
+ok 55 - planted: a bad row of each piece, and the maker throws
+  ---
+  duration_ms: 27.83827
+  type: 'test'
+  ...
+# Subtest: planted: a cookie run over a real drop, laid wrong each way, and the maker throws
+ok 56 - planted: a cookie run over a real drop, laid wrong each way, and the maker throws
+  ---
+  duration_ms: 15.731084
+  type: 'test'
+  ...
+# Subtest: a far thing never hangs in a real drop: by one it goes down out of sight behind the ledge, and comes up again past it
+ok 57 - a far thing never hangs in a real drop: by one it goes down out of sight behind the ledge, and comes up again past it
+  ---
+  duration_ms: 4.800369
+  type: 'test'
+  ...
+# Subtest: the lead's words for the rule, verbatim (12-21)
+ok 58 - the lead's words for the rule, verbatim (12-21)
+  ---
+  duration_ms: 1.16185
+  type: 'test'
+  ...
+# Subtest: the kit: walking over soft never sits him; his eyes droop on it and wake off it
+ok 59 - the kit: walking over soft never sits him; his eyes droop on it and wake off it
+  ---
+  duration_ms: 1.128951
+  type: 'test'
+  ...
+# Subtest: the kit: stopped on soft he sits after SOFT.settle; a pause shorter than that does not
+ok 60 - the kit: stopped on soft he sits after SOFT.settle; a pause shorter than that does not
+  ---
+  duration_ms: 0.239515
+  type: 'test'
+  ...
+# Subtest: the kit: held until he wiggles (the trap chair's count, left and right); never on Normal by time alone before giveUp
+ok 61 - the kit: held until he wiggles (the trap chair's count, left and right); never on Normal by time alone before giveUp
+  ---
+  duration_ms: 1.503237
+  type: 'test'
+  ...
+# Subtest: the kit: Easy stands him up by himself SOFT.easyUp (2 s) after he sat, and never later
+ok 62 - the kit: Easy stands him up by himself SOFT.easyUp (2 s) after he sat, and never later
+  ---
+  duration_ms: 0.301156
+  type: 'test'
+  ...
+# Subtest: 5-81 (normal): over the bed his eyes droop and Dot says the rule once; walking on, he is never held
+ok 63 - 5-81 (normal): over the bed his eyes droop and Dot says the rule once; walking on, he is never held
+  ---
+  duration_ms: 65.955066
+  type: 'test'
+  ...
+# Subtest: 5-81 (normal): stopped on the bed he sits, held, never a heart; the wiggle pops him off the way he came, onto the bark
+ok 64 - 5-81 (normal): stopped on the bed he sits, held, never a heart; the wiggle pops him off the way he came, onto the bark
+  ---
+  duration_ms: 16.365336
+  type: 'test'
+  ...
+# Subtest: 5-81 (easy): over the bed his eyes droop and Dot says the rule once; walking on, he is never held
+ok 65 - 5-81 (easy): over the bed his eyes droop and Dot says the rule once; walking on, he is never held
+  ---
+  duration_ms: 20.013588
+  type: 'test'
+  ...
+# Subtest: 5-81 (easy): stopped on the bed he sits, held, never a heart; he stands up by himself within 2 s
+ok 66 - 5-81 (easy): stopped on the bed he sits, held, never a heart; he stands up by himself within 2 s
+  ---
+  duration_ms: 5.889555
+  type: 'test'
+  ...
+# Subtest: the old rule is gone: standing still on bark in 5-2 for 12 s costs nothing and holds nothing
+ok 67 - the old rule is gone: standing still on bark in 5-2 for 12 s costs nothing and holds nothing
+  ---
+  duration_ms: 226.049555
+  type: 'test'
+  ...
+# Subtest: the Silk Shaker: a shed is one wiggle-free now, and a medal already earned under the old rule is never taken away (an old save)
+ok 68 - the Silk Shaker: a shed is one wiggle-free now, and a medal already earned under the old rule is never taken away (an old save)
+  ---
+  duration_ms: 1.56436
+  type: 'test'
+  ...
+# Subtest: a level that takes the soft rule as known (`known: ['soft']`): Dot never says it there, and the soft is as soft as ever
+ok 69 - a level that takes the soft rule as known (`known: ['soft']`): Dot never says it there, and the soft is as soft as ever
+  ---
+  duration_ms: 41.408302
+  type: 'test'
+  ...
+1..69
+# tests 69
+# suites 0
+# pass 69
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 13412.21725
+EXIT 0

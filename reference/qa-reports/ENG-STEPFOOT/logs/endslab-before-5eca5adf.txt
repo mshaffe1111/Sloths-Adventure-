@@ -1,0 +1,12 @@
+world 1: 1103 pixels of open air made solid, 972 of them near black; baked in 28 ms
+world 2: 733 pixels of open air made solid, 670 of them near black; baked in 8 ms
+world 3: 287 pixels of open air made solid, 255 of them near black; baked in 8 ms
+world 4: 1107 pixels of open air made solid, 1010 of them near black; baked in 7 ms
+world 5: 351 pixels of open air made solid, 282 of them near black; baked in 9 ms
+world 6: 716 pixels of open air made solid, 659 of them near black; baked in 5 ms
+world 7: 928 pixels of open air made solid, 834 of them near black; baked in 6 ms
+world 8: 1108 pixels of open air made solid, 1049 of them near black; baked in 5 ms
+world 9: 2187 pixels of open air made solid, 2077 of them near black; baked in 5 ms
+world 10: 1142 pixels of open air made solid, 991 of them near black; baked in 5 ms
+endslab: 10 worlds, bad 10
+EXIT 1

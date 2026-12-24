@@ -7,6 +7,7 @@
  * or the cup as long as he likes never sits him, stopping on the rug does (and the wiggle frees him); every bot (the first-timer kid and
  * adult, the child, middle and expert tiers), both settings, seeds 1 and 2, hops them all to the shrine unrescued, never sat (no skill
  * needed: they hop any block on the way, read on this toy); the maker refuses each fault; the toy passes the level check.
+ * And a cup that rocks (ENG-W5T): once, as he lands; the drawing's alone.
  * Planted: a prop laid as a lone block its own height (not down to the bed): he walks straight through it (RED).
  */
 import './headlessDom.ts';
@@ -19,7 +20,7 @@ import { setDifficulty } from './difficulty.ts';
 import { validateStage } from './levelCheck.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { JUMP_RISE, WALL_H } from './physics.ts';
-import { HOP_PROP, HOP_PROP_MAX, propSpan, SOFT_SINK, TROLLEY, type W5Extras } from './w5Kit.ts';
+import { CUP_ROCK, HOP_PROP, HOP_PROP_MAX, propSpan, SOFT_SINK, TROLLEY, type W5Extras } from './w5Kit.ts';
 import { W5B_FRAMES } from './w5Props2Data.ts';
 import { PROPS_ROW as R, PROPS_TOY, propsToyLayout } from './direct/propsHarness.ts';
 import type { Platform } from './types.ts';
@@ -123,6 +124,51 @@ for (const setting of ['normal', 'easy'] as const) {
     }
   });
 }
+
+test('a cup that rocks (ENG-W5T, DIRECT-51): it leans once under him as he lands, to the side he landed on, back past the middle and still; his footing, the block and where he can stand never change by a pixel; any other cup never leans; only a cup may', () => {
+  const run = (rocks: boolean, dx: number) => {
+    const row = R.props.map((p) => ({ ...p })) as Array<{ kind: string; x: number; rocks?: boolean }>;
+    const was = DIRECT_LEVELS[PROPS_TOY];
+    const L = propsToyLayout('normal');
+    if (!rocks) for (const b of L.beats) for (const p of b.props ?? []) delete p.rocks;
+    DIRECT_LEVELS[PROPS_TOY] = { id: PROPS_TOY, layouts: [{ normal: L, easy: L }] };
+    let sim: RealPlay;
+    try { sim = withFixtureConfig(threadFixtureLevel(PROPS_TOY), () => new RealPlay(PROPS_TOY, 1)); } finally { if (was) DIRECT_LEVELS[PROPS_TOY] = was; else delete DIRECT_LEVELS[PROPS_TOY]; }
+    const x = row.find((p) => p.rocks)!.x;
+    const w5 = (sim.e as unknown as { w5: { cupLean(p: unknown, t: number): number } }).w5;
+    const props = (sim.stage as unknown as { proto: { w5: W5Extras } }).proto.w5.props!, cup = props.find((p) => p.x === x)!;
+    const sp = propSpan(cup), block = (sim.e as unknown as { platforms: Platform[] }).platforms.find((q) => q.x === sp.x0)!;
+    const box = { ...block };
+    sim.fly((sp.x0 + sp.x1) / 2 + dx, cup.y - HOP_PROP.cup.h - 40);
+    const lean: number[] = [], him: number[] = [];
+    for (let i = 0; i < 60; i++) {
+      sim.frame();
+      lean.push(w5.cupLean(cup, sim.t));
+      him.push(sim.p.x, sim.p.y);
+      assert.deepEqual({ ...block }, box, 'its block');
+      if (sim.p.grounded) assert.equal(sim.p.y, cup.y - HOP_PROP.cup.h, 'his feet');
+    }
+    assert.ok(sim.p.grounded, 'he stands on it');
+    // (he stands on: no second rock. A new landing: one more)
+    const again = () => { let n = 0, was2 = 0; for (let i = 0; i < 45; i++) { sim.frame(); const l = w5.cupLean(cup, sim.t); if (l && !was2) n++; was2 = l; } return n; };
+    assert.equal(again(), 0, 'standing on: still');
+    sim.fly((sp.x0 + sp.x1) / 2 + dx, cup.y - HOP_PROP.cup.h - 40);
+    assert.equal(again() > 0, rocks);
+    return { lean, him };
+  };
+  const right = run(true, 6), left = run(true, -6), plain = run(false, 6);
+  assert.deepEqual(right.him, plain.him, 'he moves the same, frame by frame, rocking or not');
+  assert.ok(plain.lean.every((l) => l === 0), 'a cup without the word never leans');
+  for (const [r, side] of [[right, 1], [left, -1]] as const) {
+    const over = Math.max(...r.lean.map((l) => l * side)), back = Math.min(...r.lean.map((l) => l * side));
+    assert.ok(over > 0.06 && over <= CUP_ROCK.tip + 0.001, `over to his side (${over.toFixed(3)})`);
+    assert.ok(back < -0.01 && -back < over * 0.6, `back past the middle, less (${back.toFixed(3)})`);
+    assert.equal(r.lean.at(-1), 0, 'and still');
+  }
+  const L = propsToyLayout('normal');
+  L.beats[0].props![0].rocks = true;
+  assert.throws(() => layDirect(threadFixtureLevel(PROPS_TOY), L, 'normal'), /props: the pot at 520: only a cup rocks/);
+});
 
 test('the maker refuses a prop too high, in a gap, over an edge, inside another piece, on a stump, or in a trolley\'s stretch', () => {
   const floor = (x0: number, x1: number, y = 900): Platform => ({ id: x0 + 1, x: x0, y, width: x1 - x0, height: 300, type: 'solid' } as Platform);

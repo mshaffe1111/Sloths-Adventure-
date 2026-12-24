@@ -1,0 +1,20 @@
+1-10-land-mash-01-entrance at 0.0 s, boss 12/12, hearts 5, lives 3
+1-10-land-mash-02-roar-null--p1 at 0.3 s, boss 12/12, hearts 5, lives 3
+1-10-land-mash-03-idle-null--p1 at 0.7 s, boss 12/12, hearts 5, lives 3
+1-10-land-mash-04-tell-sweep--p1 at 3.9 s, boss 12/12, hearts 5, lives 3
+1-10-land-mash-05-act-sweep--p1 at 5.1 s, boss 12/12, hearts 4, lives 3
+1-10-land-mash-06-rec-sweep-open-p1 at 5.8 s, boss 10/12, hearts 4, lives 3
+1-10-land-mash-07-roar-null--p2 at 6.4 s, boss 8/12, hearts 4, lives 3
+1-10-land-mash-08-idle-null--p2 at 7.8 s, boss 8/12, hearts 4, lives 3
+1-10-land-mash-09-tell-sweep--p2 at 8.7 s, boss 8/12, hearts 4, lives 3
+1-10-land-mash-10-act-sweep--p2 at 9.9 s, boss 8/12, hearts 3, lives 3
+1-10-land-mash-11-rec-sweep-open-p2 at 10.7 s, boss 8/12, hearts 3, lives 3
+1-10-land-mash-12-roar-null--p3 at 12.0 s, boss 4/12, hearts 3, lives 3
+1-10-land-mash-13-idle-null--p3 at 13.4 s, boss 4/12, hearts 3, lives 3
+1-10-land-mash-14-tell-sweep--p3 at 14.4 s, boss 4/12, hearts 3, lives 3
+1-10-land-mash-15-act-sweep--p3 at 15.6 s, boss 4/12, hearts 2, lives 3
+1-10-land-mash-16-rec-sweep-open-p3 at 16.3 s, boss 4/12, hearts 2, lives 3
+1-10-land-mash-17-beaten at 17.5 s, boss 0/12, hearts 1, lives 3
+1-10 land mash: WON in 18 s, lives 3; 741 frames: gradients mean 20.48 max 22 (tell:sweep phase 1); blur max 0 (undefined); fills+strokes mean 772 max 794 (dying:null phase 3)
+   sites: lairVenom.ts:267:19 5.00/f; lairVenomObjects.ts:445:17 4.00/f; lairVenomObjects.ts:372:19 2.00/f; lairVenomObjects.ts:185:16 2.00/f; lairVenom.ts:42:16 1.00/f; lairVenom.ts:219:17 1.00/f; lairVenomObjects.ts:65:16 1.00/f; lairVenomObjects.ts:122:17 1.00/f; lairVenomObjects.ts:586:17 1.00/f
+EXIT 0

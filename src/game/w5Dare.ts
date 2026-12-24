@@ -10,16 +10,19 @@ import type { Platform } from './types.ts';
 
 /** what Dot says the first time (the lead's words, 12-22, direct-55.txt; w5Lines.ts and dotTips.ts read them here) */
 export const DARE_TEACH = {
-  /** the first golden post in view (the lead, 12-22 10:10 AM: one card, not two) */
-  post: 'A resting place! Duck to pick it, but then it\'s gone.',
-  /** the first warm steam in view (the id 'w5.steam' is the old sleepy pots' line, still played by shipped stages: this is 'w5.warmSteam') */
+  /** the first golden post in view: how, what he gets, then the price (the lead, 12-23: the old card said only what he loses, and "it" could be the flower) */
+  post: 'Duck to pick it. It wakes sleeping stumps! But this rest goes.',
+  /** the first warm steam in view */
   warmSteam: 'Warm steam! Open your leaf and ride it.',
   /** a wilted post in view, only while he carries an orchid */
   plant: 'Duck to plant one. It\'ll wake up.',
 } as const;
 
-/** the moments a level's line may wait on (lay.ts Say.on). `carried` is there only while he carries one; the others stay once they came */
-export const DARE_MOMENTS = { taken: 'orchid:taken', taken2: 'orchid:taken2', kept: 'orchid:kept', planted: 'orchid:planted', carried: 'orchid:carried' } as const;
+/** the moments a level's line may wait on (lay.ts Say.on). `carried` is there only while he carries one; the others stay once they came.
+ *  `rested`: put back at a post that is still his rest (whole, or woken; never Easy's bud), once he has stood there REST_SAY s */
+export const DARE_MOMENTS = { taken: 'orchid:taken', taken2: 'orchid:taken2', kept: 'orchid:kept', planted: 'orchid:planted', carried: 'orchid:carried', rested: 'orchid:rested' } as const;
+/** put back at a post, he has stood this long (s) before `rested` comes: the view is open on him again (engine.ts IRIS_OPEN_SECS 0.45) */
+export const REST_SAY = 0.7;
 
 // ───────────────────────────── the golden orchid post ─────────────────────────────
 

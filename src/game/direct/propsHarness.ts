@@ -21,7 +21,7 @@ export const PROPS_ROW = {
   /** the props, in order: the first rhythm on the low floor, then two up the step */
   props: [
     { kind: 'pot', x: 520 }, { kind: 'cup', x: 860 }, { kind: 'rug', x: 1240 }, { kind: 'cup', x: 1560 },
-    { kind: 'cup', x: 2150 }, { kind: 'pot', x: 2420 },
+    { kind: 'cup', x: 2150, rocks: true }, { kind: 'pot', x: 2420 },
   ] as const,
 } as const;
 
@@ -36,7 +36,7 @@ export function propsToyLayout(_setting: Setting): DirectLayout {
         name: 'B up a step', x0: T.step, x1: 2800,
         floors: [{ x0: T.step, x1: 2800, y: T.high, style: 'moss_stone' }],
         flags: [{ x: T.step + 120, floor: T.high }],
-        props: high.map((p) => ({ kind: p.kind, x: p.x, floor: T.high })),
+        props: high.map((p) => ({ ...p, floor: T.high })),
         softBeds: [{ kind: 'mossBed', x: T.beds.moss, floor: T.high, take: 'B' }],
       },
       { name: 'C home', x0: 2800, x1: T.width, floors: [{ x0: 2800, x1: T.width, y: T.high, style: 'moss_stone' }], softBeds: [{ kind: 'bolster', x: T.beds.bolster, floor: T.high, take: 'A' }] },

@@ -275,6 +275,8 @@ function forced(): 'off' | 'all' | null {
   }
 }
 
+/** the moment a lesson gives as it is taught (a level's own words that say the same are not said then: direct/lay.ts Say.unless) */
+export const lessonMoment = (id: LessonId): string => `lesson:${id}`;
 export function lessonsSeen(): Set<LessonId> {
   if (forced() === 'all') return new Set();
   try {
@@ -315,6 +317,8 @@ export function lessonInputMode(): InputMode {
 // ───────────────────────────── noticing the first of each ─────────────────────────────
 
 export interface LessonScene {
+  /** the level ends by itself, or its shrine is to say nothing: the goal's lesson is not for it */
+  noGoal?: true;
   /** the hero */
   px: number;
   py: number;
@@ -548,7 +552,7 @@ export function pickLesson(s: LessonScene, seen: ReadonlySet<LessonId>): LessonI
   // (and "not behind him" the way the stage travels: on a climb or a way down x is not the way on, so the door may be either side; the
   //  old test, c.x >= px - 40, read a run right only, and on 2-6 (a climb) it kept the door out of the ask's band: no goal line at all)
   const notBehind = (x: number) => (s.travel === 'left' ? x <= s.px + 80 : s.travel === 'up' || s.travel === 'down' ? true : x >= s.px - 40);
-  { const sh = want('shrine') ? s.collectibles.find((c) => !c.collected && c.type === 'exit_totem' && notBehind(c.x) && goalAskable(Math.hypot(c.x - s.px, c.y - s.py))) : undefined;
+  { const sh = want('shrine') && !s.noGoal ? s.collectibles.find((c) => !c.collected && c.type === 'exit_totem' && notBehind(c.x) && goalAskable(Math.hypot(c.x - s.px, c.y - s.py))) : undefined;
     if (sh) return pin('shrine', sh.x); }
   return null;
 }
@@ -589,7 +593,7 @@ export function cardSafe(s: CardSafety): boolean {
  * and the next line of the lesson follows it (grab the vine, then leap off it). The fuller wording stays in Pokey's Journal. The approved
  * lines are for a touch screen; a pad or a keyboard gets a short line of its own.
  */
-export const LESSON_DOT: Record<LessonId, { ids: string[]; topic: TopicId; pad?: string; keys?: string; padHeld?: string; keysHeld?: string; waitMs?: number }> = {
+export const LESSON_DOT: Record<LessonId, { ids: string[]; topic: TopicId; pad?: string; keys?: string; padHeld?: string; keysHeld?: string; waitMs?: number; /** a world whose thing is called something else: its own lines */ inWorld?: Readonly<Record<number, string[]>> }> = {
   foe: { ids: ['lesson.foe.punch'], topic: 'foe', pad: 'Press Punch when it\'s close.', keys: 'Press J to punch it when it\'s close.' },
   nostomp: { ids: ['lesson.nostomp'], topic: 'foe', pad: 'Punch this one. Don\'t stomp it.', keys: 'Press J. Don\'t stomp this one.' },
   eagle: { ids: ['lesson.eagle.duck'], topic: 'foe', pad: 'Pad down to duck its dive.', keys: 'Press S to duck its dive.' },
@@ -605,9 +609,10 @@ export const LESSON_DOT: Record<LessonId, { ids: string[]; topic: TopicId; pad?:
     padHeld: 'Press Jump as you swing forward.', keysHeld: 'Press Space as you swing forward.',
   },
   rope: { ids: ['lesson.rope.grab', 'lesson.rope.creep'], topic: 'rope', pad: 'Jump by the post to grab on.', keys: 'Jump by the post to grab on.' },
-  bounce: { ids: ['lesson.bounce'], topic: 'mushroom' },
+  // (World 5's bounce is a flower: the lead, 12-22)
+  bounce: { ids: ['lesson.bounce'], topic: 'mushroom', inWorld: { 5: ['lesson.bounce.bloom'] } },
   // (a crumbling piece in a look that names its own tip says that instead: the turning spire's stone ledges, spire/spireArt.ts LEDGE_LOOK)
-  crumble: { ids: ['lesson.crumble'], topic: 'crumble' },
+  crumble: { ids: ['lesson.crumble'], topic: 'crumble', inWorld: { 7: ['lesson.crumble.tile'] } },
   moving: { ids: ['lesson.moving'], topic: 'moving' },
   water: { ids: ['lesson.water'], topic: 'gap' },
   fruit: { ids: ['lesson.fruit'], topic: 'petal' },
@@ -621,9 +626,11 @@ export const LESSON_DOT: Record<LessonId, { ids: string[]; topic: TopicId; pad?:
 
 /** the look the stage draws a lesson's thing in, where that look names its own tip (a line id): set by the engine for the stage
  *  (spire/spireArt.ts LEDGE_LOOK on a turning spire), read when the lesson's line is made. Unset: the lesson's own lines */
-const lookTips = new Map<LessonId, string>();
-export function setLessonLookTip(id: LessonId, tip: string | null): void {
-  if (tip) lookTips.set(id, tip);
+/** (`pad`, `keys`: its first line's words there, where the lesson has its own; what the lesson says after its first line stays) */
+export interface LookTip { tip: string; pad?: string; keys?: string }
+const lookTips = new Map<LessonId, LookTip>();
+export function setLessonLookTip(id: LessonId, tip: LookTip | string | null): void {
+  if (tip) lookTips.set(id, typeof tip === 'string' ? { tip } : tip);
   else lookTips.delete(id);
 }
 
@@ -634,7 +641,7 @@ function lessonStep(lesson: LessonId, ids: string[], i: number, mode: InputMode)
   if (!l || !l.text) return i + 1 < ids.length ? lessonStep(lesson, ids, i + 1, mode) : undefined;
   const topic = targetTopic(l.target) ?? d.topic;
   // (the first line of a lesson on a pad or keyboard: its own words, and nothing after it; the approved lines name touch gestures)
-  const own = mode === 'pad' ? d.pad : mode === 'keys' ? d.keys : undefined;
+  const look = lookTips.get(lesson), own = mode === 'pad' ? look?.pad ?? d.pad : mode === 'keys' ? look?.keys ?? d.keys : undefined;
   const move = l.kind === 'move' ? (/\.leap$/.test(l.id) ? 'leap' : gestureMove(l.gesture, topic)) : undefined;
   return {
     key: `lesson:${lesson}:${i}`,
@@ -663,9 +670,9 @@ function lessonStep(lesson: LessonId, ids: string[], i: number, mode: InputMode)
 /**
  * the lesson as Dot's line(s), for the way this player is controlling the game. `holding`: he already has hold of the thing (the swing's
  * lesson can come once he is on the vine, engine.ts lessonTick), so a first "grab it" step is skipped: it would wait for a grab that has
- * happened already
+ * happened already. `world`: the stage's (LESSON_DOT.inWorld)
  */
-export function lessonDotLine(id: LessonId, mode: InputMode = lessonInputMode(), holding = false): GuideLine | undefined {
+export function lessonDotLine(id: LessonId, mode: InputMode = lessonInputMode(), holding = false, world = 0): GuideLine | undefined {
   const d = LESSON_DOT[id];
   if (holding && /\.grab$/.test(d.ids[0]) && d.ids.length > 1) {
     if (mode === 'screen') return lessonStep(id, d.ids, 1, mode);
@@ -674,8 +681,11 @@ export function lessonDotLine(id: LessonId, mode: InputMode = lessonInputMode(),
     if (own && l) return { ...l, text: own, next: undefined };
   }
   const tip = lookTips.get(id);
-  return lessonStep(id, tip ? [tip] : d.ids, 0, mode);
+  return lessonStep(id, tip ? [tip.tip, ...d.ids.slice(1)] : d.inWorld?.[world] ?? d.ids, 0, mode);
 }
+
+/** every lesson's name */
+export const LESSON_IDS = Object.keys(LESSON_DOT) as readonly LessonId[];
 
 /**
  * the lesson said by whoever is with Pokey: Dot's lines are hers while she is there, his own thought while she is away (wayside.ts

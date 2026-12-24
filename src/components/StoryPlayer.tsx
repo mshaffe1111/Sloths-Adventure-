@@ -6,12 +6,15 @@ import { noticed } from '../game/storyNotice.ts';
 import { loadFinds } from '../game/finds.ts';
 import { loadBadgeStore } from '../game/badgeStore.ts';
 import { withWorldPlate } from '../game/plateData.ts';
+import { warmGiant } from '../game/storyGiant.ts';
+import { loadGolemSmall } from '../game/golemSmall.ts';
 import { drawStoryScene, preloadSceneCards, preloadScenePhotos, preloadScenePlates, releaseStoryArt, SCENE_H, warmStoryCast } from '../game/storyArt.ts';
 import { sound } from '../game/audio.ts';
 import { buzz } from '../game/haptics.ts';
 import { stingDue } from '../audio/scenes.ts';
 import { shownFor, typeSchedule } from '../game/storyTyping.ts';
 import { directedScene, directScene } from '../game/storyDirect.ts';
+import { sceneSpace, type FreeScreen } from '../game/storyFaces.ts';
 import { Plaque } from './KitParts.tsx';
 import { type IconName } from './icons/index.tsx';
 import { TextGlyph } from './icons/TextGlyph.tsx';
@@ -64,7 +67,9 @@ function splitChapter(chapter: string): { kicker: string; title: string } {
   if (i > 0) return { kicker: chapter.slice(0, i), title: chapter.slice(i + 3) };
   return { kicker: 'CHAPTER', title: chapter };
 }
-const titleCase = (s: string) => s.toLowerCase().replace(/(^|[\s'’-])([a-z])/g, (_, a: string, b: string) => a + b.toUpperCase());
+/** the letters of a title's longest word: it sets how big the title may be, for a word is never broken ("The Photograph" was cut at both edges on a 390 px screen; READ-1, 12-23) */
+const longWord = (s: string) => Math.max(1, ...s.split(/[\s-]+/).map((q) => q.length));
+const titleCase = (s: string) => s.toLowerCase().replace(/(^|[\s'’-])([a-z])/g, (_, a: string, b: string) => a + b.toUpperCase()).replace(/(['’])S\b/g, '$1s');
 
 const CARD_MS = 2600;
 const FPS = 30;
@@ -105,6 +110,9 @@ export const StoryPlayer: React.FC<StoryPlayerProps> = ({ panels: script, onFini
     const side = typeof window !== 'undefined' && window.innerWidth / Math.max(1, window.innerHeight) >= 1.3;
     preloadScenePlates(ahead.slice(1).map((p) => withWorldPlate(p.scene, side).plate));
     preloadSceneCards(ahead.slice(1).map((p) => p.scene.card));
+    // (the Golem as he sits in 7-10: with his level gone, a scene watched again from the satchel has to ask for him)
+    if (panels.some((p) => p.scene.actors.some((a) => a.kind === 'giant'))) warmGiant();
+    if (ahead.some((p) => p.scene.lineup || p.scene.actors.some((a) => a.kind === 'boss' && a.world === 7))) loadGolemSmall();
   }, [panels, idx]);
   // the cast's paintings load as the story opens, and a closed story lets its pictures go
   useEffect(() => {
@@ -215,16 +223,29 @@ export const StoryPlayer: React.FC<StoryPlayerProps> = ({ panels: script, onFini
   // bottom of it (measured, since its height follows the words); upright the words are under the picture, so just inside its bottom
   const boxRef = useRef<HTMLDivElement | null>(null);
   const feetRef = useRef(0.95);
+  /** what of the screen a face may be in (css px): over the words and their name tag, clear of the two buttons at the top (storyFaces.ts) */
+  const freeRef = useRef<FreeScreen | undefined>(undefined);
   useLayoutEffect(() => {
     const cv = canvasRef.current;
     const bx = boxRef.current;
-    if (!wide || !cv || !bx) {
+    if (!cv || !bx) {
       feetRef.current = wide ? 0.95 : uprightFeet(view);
+      freeRef.current = undefined;
       return;
     }
     const measure = () => {
       const c = cv.getBoundingClientRect();
       const top = bx.getBoundingClientRect().top;
+      const over = Math.min(top, bx.querySelector('.sp-name')?.getBoundingClientRect().top ?? top) - c.top;
+      freeRef.current = {
+        // (upright a picture is framed for the tallest box a page makes, so nobody moves when the box changes)
+        bottom: wide ? over : Math.min(over, view.h - UPRIGHT_WORDS),
+        buttons: [...(rootRef.current?.querySelectorAll('.sp-top > *') ?? [])].map((q) => q.getBoundingClientRect()).map((q) => ({ x0: q.left - c.left, x1: q.right - c.left, y0: q.top - c.top, y1: q.bottom - c.top })),
+      };
+      if (!wide) {
+        feetRef.current = uprightFeet(view);
+        return;
+      }
       feetRef.current = c.height > 0 ? Math.max(0.5, Math.min(0.95, (top - c.top) / c.height - 0.06)) : 0.95;
     };
     measure();
@@ -306,7 +327,7 @@ export const StoryPlayer: React.FC<StoryPlayerProps> = ({ panels: script, onFini
   // (the picture through the direction's camera, unless the scene moves its own)
   // (upright the picture is the whole screen: a little closer in, so the cast fills it rather than the canopy above them)
   // (one composition for every story picture: storyDirect.ts directedScene, which the in-stage story panel's card draws too)
-  const directed = useMemo(() => directedScene(panel.scene, dir, wide), [panel, dir, wide]);
+  const directed = useMemo(() => directedScene(panel.scene, dir, wide, panel.speaker), [panel, dir, wide]);
   const scene = hold && phase === 'reach' ? hold.reach : directed;
   const showPrompt = !!hold && phase !== 'reach' && (isEasy() || tries.current === 0);
 
@@ -324,12 +345,11 @@ export const StoryPlayer: React.FC<StoryPlayerProps> = ({ panels: script, onFini
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = 'high';
     // scene space: 540 tall; as wide as the screen needs
-    const sh = SCENE_H;
     // (upright the scene shows 720 units across, the narrowest a sideways screen already shows, and the room the tall screen has over
     // its 540 is `top`, painted by the plate's top or the backdrop)
-    const sw = Math.max(720, Math.min(1500, sh * (cssW / cssH)));
+    const { w: sw, h: sh, top, k: css } = sceneSpace(cssW, cssH);
     const sc = canvas.width / sw;
-    const top = Math.max(0, canvas.height / sc - sh);
+    const free = (): FreeScreen | undefined => freeRef.current && { bottom: freeRef.current.bottom / css, buttons: freeRef.current.buttons.map((q) => ({ x0: q.x0 / css, x1: q.x1 / css, y0: q.y0 / css, y1: q.y1 / css })) };
     // (a close shot the direction frames chest-up is not raised to keep feet above the words box: storyDirect.ts noLift)
     const chestUp = wide && !!dir.noLift;
     const lift = wide && !chestUp ? 0.09 : 0;
@@ -343,7 +363,7 @@ export const StoryPlayer: React.FC<StoryPlayerProps> = ({ panels: script, onFini
       // (while the player holds on, every roll of thunder shakes the picture a little, and the one that breaks shakes it hard)
       const sk = hold ? thunderShake(now - t0, breakAt.current ? now - breakAt.current : null) : { dx: 0, dy: 0, flash: 0 };
       ctx.setTransform(sc, 0, 0, sc, sk.dx * sc, (top + sk.dy) * sc);
-      drawStoryScene(ctx, scene, (now - t0) / 1000, sw, sh, lift, chestUp ? 1.5 : feetRef.current, top, feetRef.current);
+      drawStoryScene(ctx, scene, (now - t0) / 1000, sw, sh, lift, chestUp ? 1.5 : feetRef.current, top, feetRef.current, free());
       if (sk.flash > 0) {
         ctx.fillStyle = `rgba(235,240,255,${sk.flash})`;
         ctx.fillRect(-20, -top - 20, sw + 40, sh + top + 40);
@@ -506,7 +526,7 @@ export const StoryPlayer: React.FC<StoryPlayerProps> = ({ panels: script, onFini
       {cardUp && (
         <div className="sp-card" onClick={next} key={`card-${idx}`}>
           <div className="sp-card-k">{card.kicker}</div>
-          <div className="sp-card-t">{titleCase(card.title)}</div>
+          <div className="sp-card-t" style={{ '--long': longWord(card.title) } as React.CSSProperties}>{titleCase(card.title)}</div>
           <div className="sp-card-rule" />
           <div className="sp-card-hint">tap to continue</div>
         </div>

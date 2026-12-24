@@ -13,6 +13,7 @@ import { dotPresent } from '../game/wayside.ts';
 import { readStageResult } from '../game/stageBest.ts';
 import { realStageIds } from '../game/worldsData.ts';
 import { useBack } from './nav/useBack.ts';
+import { fetchTitle } from './title/TitleScene.tsx';
 
 /** keyboard shortcut hints only make sense when there is a keyboard (not on a touch-only phone) */
 const COARSE = typeof window !== 'undefined' && !!window.matchMedia?.('(pointer: coarse)').matches;
@@ -28,7 +29,6 @@ export const BOSS_DOT_LINE: Record<number, string> = {
   4: 'Stay close to the rocks, Pokey.',
   5: 'Jump the venom, then hit what glows.',
   6: 'Low sweep, jump. High swipe, duck.',
-  7: 'Jump the hammer, then hit what glows.',
   8: 'Low rings, jump. High rings, stay down.',
   9: 'Fire comes at chest height. Duck or jump!',
   10: 'The last giant. Hit whatever glows!',
@@ -41,7 +41,6 @@ export const BOSS_DOT_LINE: Record<number, string> = {
  */
 export const BOSS_POKEY_LINE: Record<number, string> = {
   6: 'Low sweep, I jump. High swipe, I duck.',
-  7: 'Jump the hammer. Then hit what glows.',
   10: 'My last giant. Hit whatever glows!',
   11: 'He copies me. Wait for the red glow.',
 };
@@ -163,6 +162,8 @@ export const EndingCard: React.FC<{ onOpenMap: () => void; onOpenTitle: () => vo
   useBack(onOpenMap);
   const total = React.useMemo(() => expeditionScore(), []);
   const shown = useCount(total);
+  // (the title's painting, let go as the last stage began, on its way back while he reads this)
+  React.useEffect(() => void fetchTitle(), []);
   const h = typeof window !== 'undefined' && window.innerHeight <= 520 ? 120 : 170;
   return (
     <div className="clr-scrim ending select-none">

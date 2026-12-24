@@ -15,13 +15,14 @@ import { stageSpec } from './stagePlan.ts';
 import { STAGE_PANELS } from './storyStage.ts';
 import { directStage } from './direct/registry.ts';
 import { layDirect, type Beat, type DirectLayout, type Floor, type Setting } from './direct/lay.ts';
-import { ARC_UP, C, DOOR, STRICT, FIND_49, LEVEL_49, LINE_IDS_49, LINES_49, MOVES, PANEL_49, SPAWN, START, TURN_SAY, ringY } from './direct/level49.ts';
+import { ARC_UP, C, DOOR, STRICT, FIND_49, LEVEL_49, LINE_IDS_49, LINES_49, MOVES, PANEL_49, SPAWN, LEAD, START, UNDER, TURN_SAY, ringY } from './direct/level49.ts';
 import { DOT_LINES } from './dotLinesData.ts';
 import { STAGE_LINES } from './pokeyJournal.ts';
 import { DOT_HINTS } from './finds.ts';
 import { stageLine } from './wayside.ts';
 import { validateStage } from './levelCheck.ts';
 import { spireKindFaults } from './spire/spireKinds.ts';
+import { LADDER } from './spire/spireClimb.ts';
 import { spireDoorFaults } from './spire/spireDoor.ts';
 import { circ, farness, stripU } from './spire/spire.ts';
 import { DOUBLE_RISE } from './physics.ts';
@@ -50,6 +51,7 @@ const WORDS = {
   turn: 'Walk on. Her spire turns as you go!',
   fern: 'A fern! Stand still beside it, and it grows.',
   door: 'A door! Slide your thumb up to go through.',
+  glide: 'Jump, jump, then hold the leaf.',
   panel: [['Pokey', "I'm looking down again."], ['Dot', 'Look at the up! The up is nice!']],
   row: ['sprint', 'Nothing Climbs My Cliffs', 'Her spire turns as you climb. Round and round, up to her door.'],
   journal: 'Round and round her spire, all the way up. I only looked down once.',
@@ -71,8 +73,8 @@ test('the registry: 4-9 is its hand-made file on both settings, the same stage o
   assert.equal(directStage({ ...cfg(), secret: true } as never, 'normal'), undefined);
 });
 
-test("the words, verbatim: Dot's three teach lines (one row each), the panel, the journal, the snail's line; nothing else is laid", () => {
-  for (const k of ['turn', 'fern', 'door'] as const) {
+test("the words, verbatim: Dot's four teach lines (one row each), the panel, the journal, the snail's line; nothing else is laid", () => {
+  for (const k of ['turn', 'fern', 'door', 'glide'] as const) {
     const rows = DOT_LINES.filter((r) => r[0] === LINE_IDS_49[k]);
     assert.equal(rows.length, 1, `the ${k} line is one row`);
     assert.deepEqual([rows[0][1], rows[0][5]], ['4-9', WORDS[k]]);
@@ -89,9 +91,9 @@ test("the words, verbatim: Dot's three teach lines (one row each), the panel, th
   assert.ok(!(ROAD_STAGES.capuchin as readonly string[]).includes('4-9'), 'no capuchin on the spire: its road card is not met here');
   for (const s of SETTINGS) {
     const says = all(s, 'says');
-    assert.deepEqual(says.map((q) => [q.text, q.teach, q.story]), [[WORDS.turn, true, undefined], [WORDS.fern, true, undefined], [WORDS.door, true, undefined]], `${s}: the lines`);
+    assert.deepEqual(says.map((q) => [q.text, q.teach, q.story]), [[WORDS.turn, true, undefined], [WORDS.fern, true, undefined], [WORDS.door, true, undefined], [WORDS.glide, true, undefined]], `${s}: the lines`);
     // (the game lays only these: none of the old 4-9's hints (hint.4-9.*), no look row's own line)
-    assert.deepEqual((built(s).proto?.hints ?? []).map((h) => h.text), [WORDS.turn, WORDS.fern, WORDS.door], `${s}: the stage's hints`);
+    assert.deepEqual((built(s).proto?.hints ?? []).map((h) => h.text), [WORDS.turn, WORDS.fern, WORDS.door, WORDS.glide], `${s}: the stage's hints`);
     assert.ok(all(s, 'looks').every((l) => !l.say), `${s}: the look down says nothing of its own (the panel holds the lines)`);
     assert.deepEqual(all(s, 'panels').map((p) => p.id), [PANEL_49], `${s}: the one panel`);
     assert.deepEqual(all(s, 'finds').map((f) => [f.id, f.floor]), [[FIND_49, ringY(0)]], `${s}: the snail, early, on the foot`);
@@ -104,7 +106,10 @@ test('the design, in order: the foot, six rings each with its one move and its f
     assert.equal(st.spawn.floor, ringY(0), `${s}: he starts on the foot`);
     assert.ok(START.every((x, i) => i === 0 || x > START[i - 1]), `${s}: the rings start in order round`);
     // (the turn taught on the foot, where he first walks, before anything else)
-    const [turn, fern, door] = all(s, 'says');
+    const [turn, fern, door, glide] = all(s, 'says');
+    // (the glide's line: a must on every help setting, up while he climbs to ring 5, read before its first gap; nothing between)
+    const firstGlide = gapsOf(s, 5)[0], climb5 = all(s, 'climbs').find((c) => c.top === ringY(5) && c.x < START[5])!;
+    assert.ok(glide.warn && glide.x <= climb5.x && firstGlide[0] - climb5.x >= 350 && glide.band![0] < ringY(5) && glide.band![1] > ringY(5) + 200 && glide.band![1] < ringY(4), `${s}: the glide's line up the climb to ring 5, before its first gap`);
     assert.ok(turn.x === TURN_SAY && turn.x > st.spawn.x && turn.x < START[1] && turn.band![0] < ringY(0) && turn.band![1] > ringY(0), `${s}: the turn's line on the foot`);
     // (the fern taught on ring 1's calm ground before the first frond's stand, no gap between)
     const firstFrond = all(s, 'patience')[0];
@@ -137,7 +142,7 @@ test('the design, in order: the foot, six rings each with its one move and its f
       for (const q of solid) if (q.x0 <= end && q.x1 > end) end = q.x1;
       const doorX = (st.spire!.doors ?? []).filter((d) => d.y === f.floor && d.x > f.x).map((d) => d.x);
       const mouth = Math.min(end, ...doorX, ...all(s, 'patience').filter((p) => p.floor === f.floor && p.x0 > f.x).map((p) => p.x0), ...all(s, 'gusts').filter((g) => g.floor === f.floor && g.x0 > f.x).map((g) => g.x0));
-      const ringEnd = k < 6 ? START[k + 1] - 60 : st.width;
+      const ringEnd = k < 6 ? START[k + 1] - LEAD + UNDER : st.width;
       if (doorX.includes(mouth) || (mouth === end && Math.abs(end - ringEnd) <= 1)) continue;
       assert.ok(mouth - f.x >= 80 && mouth - f.x <= 130, `${s}: the flag at ${f.x} stands ${mouth - f.x} px before its move's mouth at ${mouth} (80 to 130)`);
     }
@@ -227,7 +232,8 @@ test("no way round a move: a pillar where each ring starts and between each two 
       const f = all(s, 'floors').find((q) => q.y === v.top && !q.crumble && q.x0 - 30 <= v.x && q.x1 >= v.x);
       assert.ok(f, `${s}: the vine at ${v.x} comes out on no floor`);
     }
-    assert.ok(climbs.some((v) => v.x === her.x0 - 20 && v.top === ringY(7)), `${s}: the climb to her ledge`);
+    // (the climb to her ledge comes up at its near end, the ladder leaning wholly on its stone: ENG-SPIREFOOT 2)
+    assert.ok(climbs.some((v) => v.top === ringY(7) && v.x - LADDER.w / 2 >= her.x0 && v.x - her.x0 <= 60), `${s}: the climb to her ledge`);
   }
 });
 

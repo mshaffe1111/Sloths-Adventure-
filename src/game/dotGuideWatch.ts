@@ -123,7 +123,7 @@ export const STRUGGLE = {
   turns: 6,
   /** a turn counts once he has gone this far the one way (px): a twitch of the thumb is not a turn */
   turnPx: 40,
-  /** progress: this far further right, or this far higher, than his best so far */
+  /** progress: this far past the ground he has covered so far, to either side, or up or down */
   progressDx: 60,
   progressDy: 80,
   /** the stuck help comes at most this often */
@@ -160,6 +160,9 @@ export class StruggleWatch {
   private helpedSpots: { x: number; y: number }[] = [];
   private bestX = -Infinity;
   private bestY = Infinity;
+  /** and the furthest left and the lowest he has been: new ground is progress whichever way it lies */
+  private leftX = Infinity;
+  private lowY = -Infinity;
   private lastStuckAt = -Infinity;
   private clock = 0;
   private airKicks = 0;
@@ -167,11 +170,13 @@ export class StruggleWatch {
   private dir = 0;
   private turnX = NaN;
   private turns = 0;
+  /** the flags reached so far (GuideView.flags) */
+  private flags = 0;
 
   /** a new run of the stage, or a respawn: progress counts from here */
   restart(x: number, y: number): void {
-    this.bestX = x;
-    this.bestY = y;
+    this.bestX = this.leftX = x;
+    this.bestY = this.lowY = y;
     this.airKicks = 0;
     this.turns = 0;
     this.dir = 0;
@@ -208,14 +213,34 @@ export class StruggleWatch {
 
   /**
    * A frame of play: is he getting anywhere? Stuck is going back and forth with no progress (STRUGGLE.turns turns of direction), never
-   * time alone: a player standing still to think is not stuck (DOT-11).
+   * time alone: a player standing still to think is not stuck (DOT-11). A NEW FLAG is progress too, and his best counts from it (`flags`:
+   * how many he has reached): a level may turn back or come down, and "further right or higher" alone called him stuck all the way up 5-4's
+   * tower, whose way goes back left (DIRECT-54, 12-22). `swinging`: on a liana the vine goes back and forth, not he: waiting on 5-4's for the
+   * leaf to open, as he should, was six turns in 9 s. None is counted there; those he made on his own feet are kept
    */
-  step(dtMs: number, x: number, y: number): StruggleHelp | null {
+  step(dtMs: number, x: number, y: number, flags = 0, swinging = false): StruggleHelp | null {
     this.clock += dtMs;
-    if (x > this.bestX + STRUGGLE.progressDx || y < this.bestY - STRUGGLE.progressDy) {
+    if (flags !== this.flags) {
+      const more = flags > this.flags;
+      this.flags = flags;
+      if (more) {
+        const kicks = this.airKicks;
+        this.restart(x, y);
+        this.airKicks = kicks;
+      }
+    }
+    // (a level may set off left, 6-7, or lead down: he was called stuck there on the right way, the lead, 12-23)
+    if (x > this.bestX + STRUGGLE.progressDx || y < this.bestY - STRUGGLE.progressDy || x < this.leftX - STRUGGLE.progressDx || y > this.lowY + STRUGGLE.progressDy) {
       this.bestX = Math.max(this.bestX, x);
       this.bestY = Math.min(this.bestY, y);
+      this.leftX = Math.min(this.leftX, x);
+      this.lowY = Math.max(this.lowY, y);
       this.turns = 0;
+      return null;
+    }
+    if (swinging) {
+      this.dir = 0;
+      this.turnX = x;
       return null;
     }
     if (Number.isNaN(this.turnX)) this.turnX = x;
@@ -236,4 +261,14 @@ export class StruggleWatch {
     this.lastStuckAt = this.clock;
     return { kind: 'stuck', key: `struggle:stuck:${Math.round(this.clock / 1000)}`, text: STRUGGLE_LINES.stuck };
   }
+}
+
+/** how far under his feet a floor still is one he hops on (px): more than a jump's own rise */
+const FLOOR_UNDER = 260;
+/** What he does now needs his eyes (TickEnv.eyes): he is on a vine or a rope, or in the air with no floor under him. A hop on a floor does not */
+export function needsEyes(v: GuideView): boolean {
+  if (v.flight) return false;
+  if (v.climbing || v.swinging || v.hanging) return true;
+  if (v.grounded) return false;
+  return !v.platforms.some((p) => !p.broken && v.px >= p.x && v.px <= p.x + p.width && p.y >= v.py - 4 && p.y <= v.py + FLOOR_UNDER);
 }

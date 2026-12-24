@@ -1,3 +1,4 @@
+import './headlessDom.ts'; // (first: without a page the level list hands out stages nobody plays)
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { generateAllLevels } from './worldsData.ts';
@@ -5,17 +6,19 @@ import { generateStage, setLayoutVariant } from './stageGenerator.ts';
 import { PICKUP_APART, SAFE_APPROACH, validateStage } from './levelCheck.ts';
 import type { GeneratedStage } from './stageGenerator.ts';
 import { isKitSweeper } from './gen2/stillLay.ts';
+import { dugView } from './dugView.ts';
 
 const levels = generateAllLevels().filter((l) => l.objectiveType !== 'boss_lair');
 
 /** pickups inside a platform, and pairs of pickups that overlap (the same tests the audit uses) */
-function pickupFaults(s: GeneratedStage) {
+function pickupFaults(laid: GeneratedStage) {
+  const s = dugView(laid); // (a hall that falls where he dug, dug as he can: what lay in its rock lies where it comes out; what he cannot dig to stays in it, and is named)
   const inSolid: string[] = [];
   const overlaps: string[] = [];
   const live = s.collectibles.filter((c) => c.type !== 'exit_totem');
   for (const c of live) {
     for (const p of s.platforms) {
-      if (p.broken || p.type === 'drift' || p.type === 'moving') continue;
+      if (p.broken || p.mud || p.type === 'drift' || p.type === 'moving') continue; // (soft mud HOLDS its petal: it is his once he has dug through, softMud.ts)
       if (c.x >= p.x && c.x <= p.x + p.width && c.y > p.y + 2 && c.y < p.y + p.height - 2) { inSolid.push(`${c.type} #${c.id} in platform ${p.id}`); break; }
     }
   }

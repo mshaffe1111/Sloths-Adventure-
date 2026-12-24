@@ -1,0 +1,17 @@
+TAP version 13
+# Subtest: layouts that once left the quota out of reach now hold every enemy before the exit
+ok 1 - layouts that once left the quota out of reach now hold every enemy before the exit
+  ---
+  duration_ms: 614.268745
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1647.651699
+EXIT 0 (2 s)

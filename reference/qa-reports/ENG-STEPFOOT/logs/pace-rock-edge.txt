@@ -1,0 +1,7 @@
+# the rock's softer edge: 5-1 upright, strict flushed timer; before 5881719cb, after 956ac7184, in turn, 3 passes, 12-22, 8:58 to 9:02 PM ET
+BUILD before r1 load 1.96 SPIREPROF 5-1-412x915-x1-q0 card=false frames=734 fps=28.08 work p50=29.4 p95=41.9 max=72.8 draw p95=40.9 gaps>50=24 worstGap=76.2 quality=0 hero={"x":2708,"y":988,"zoom":0.9363636363636364}
+BUILD after r1 load 1.96 SPIREPROF 5-1-412x915-x1-q0 card=false frames=655 fps=26.15 work p50=30.4 p95=55.4 max=88 draw p95=53.9 gaps>50=68 worstGap=94.5 quality=0 hero={"x":2772,"y":1188,"zoom":0.9363636363636364}
+BUILD before r2 load 1.64 SPIREPROF 5-1-412x915-x1-q0 card=false frames=744 fps=28.42 work p50=29.3 p95=38.7 max=70.8 draw p95=38.1 gaps>50=23 worstGap=74.1 quality=0 hero={"x":2343,"y":960,"zoom":0.9363636363636364}
+BUILD after r2 load 1.93 SPIREPROF 5-1-412x915-x1-q0 card=false frames=769 fps=29.54 work p50=27.9 p95=32.7 max=60 draw p95=32.2 gaps>50=9 worstGap=63 quality=0 hero={"x":2340,"y":960,"zoom":0.9363636363636364}
+BUILD before r3 load 1.63 SPIREPROF 5-1-412x915-x1-q0 card=false frames=763 fps=29.2 work p50=28.9 p95=35.6 max=74.3 draw p95=34.9 gaps>50=13 worstGap=86.3 quality=0 hero={"x":2470,"y":968,"zoom":0.9363636363636364}
+BUILD after r3 load 1.72 SPIREPROF 5-1-412x915-x1-q0 card=false frames=766 fps=29.31 work p50=28.1 p95=34.6 max=66 draw p95=34.2 gaps>50=14 worstGap=71.1 quality=0 hero={"x":2391,"y":960,"zoom":0.9363636363636364}

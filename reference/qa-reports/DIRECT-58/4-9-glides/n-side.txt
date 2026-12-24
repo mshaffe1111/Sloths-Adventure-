@@ -1,0 +1,2 @@
+page ready at game 0.70 s: Pokey (500.0, 2400.0), headless start (500, 2400), drift 0.0 px
+4-9 normal layout 0 (seed 1) side: DOOR REACHED frame 6144/6144, 201.1 game s, hearts lost 0, lives lost 0, max drift 0 px

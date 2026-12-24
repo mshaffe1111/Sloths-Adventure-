@@ -1,0 +1,4 @@
+lockall at a3fe44a68715d03f21c471fc15659aa8d5421e97, clean worktree
+1-2 1-6 1-10 2-4 2-8 3-2 3-6 3-10 4-4 4-8 5-M 5-2 5-6 5-10 6-4 6-8 7-2 7-6 7-10 8-4 8-8 9-2 9-6 9-10 10-4 10-8 
+lock: wrote 832 builds of 26 stages
+EXIT 0

@@ -14,7 +14,7 @@
  *                  blanket, and the night sheet of her new poses and the stage's props, meecaNightArt.ts), and Pell's and the soldiers'
  *                  clip sheets, and Flicker's (meecaArt.ts)
  *   kit-pieces     the puzzle kit's pieces and Pokey's carry poses (puzzleArt.ts), for a stage with puzzle rooms (the test room, 'kit',
- *                  World 1's rooms, World 2's W2_PUZZLES, World 3's W3_PUZZLES, gen2's 5-9), every World 3 and 4 stage (its dressing,
+ *                  World 1's rooms, World 2's W2_PUZZLES, World 3's W3_PUZZLES), every World 3 and 4 stage (its dressing,
  *                  artDress.ts)
  *   foe:<name>     a creature's sheets: its clip sheet if it has one (creatureAnim.ts) and its painted poses (spriteSheets.ts), by the
  *                  name sheetWarm.ts animOf gives it (a snake is 'goldsnake', a royal turtle 'guard'). A hand-built stage's are listed in
@@ -64,9 +64,9 @@
  */
 import { DRESS_NEW_URLS } from './dressNewData.ts';
 import { HAND_STAGES, W3_PUZZLES } from './protoStage.ts';
+import { DIRECT_LEVELS } from './direct/registry.ts';
 import { W2_PUZZLES, W2_STAGES } from './w2Stages.ts';
 import { DOT_STAGE_ID, MEECA_STAGE_ID } from './extraStages.ts';
-import { SLIDE_STAGE_ID } from './w7Slide.ts';
 import { KIT_FRAMES } from './kitAtlasData.ts';
 import { rockSheetUrls } from './rockLooks.ts';
 import { KIT_STAGE_ID } from './kitStage.ts';
@@ -75,9 +75,7 @@ import { CHASE_FIXTURE_ID } from './chaseFixtureStage.ts';
 import { WHEEL_FIXTURE_IDS } from './wheelFixtureStage.ts';
 import { gen2Creatures, gen2Rafts, gen2Water, GEN2_STAGES, isGen2Stage, laysRafts } from './gen2/game.ts';
 import { listedStage } from './gen2/listed.ts';
-import { W5_ROOM_STAGES } from './gen2/worlds/w5.ts';
 import { W6_ROOM_STAGES } from './gen2/worlds/w6.ts';
-import { W7_ROOM_STAGES, W7_SENTRY_STAGE } from './gen2/worlds/w7.ts';
 import { W6_SWIM_STAGES } from './gen2/worlds/w6Rooms.ts';
 import { W8_ROOM_STAGES } from './gen2/worlds/w8Rooms.ts';
 import { specFor } from './mixer/stages.ts';
@@ -127,6 +125,9 @@ export const STAGE_DRAWS: Record<string, readonly string[]> = {
   //  5), the pup and the salamanders draw from w39Art.ts's pictures ('w39': no sprite sheet), and its parades, chimney and hall mouth
   //  from friendsArt.ts's ('friends'); ENG-CAM39 job 11e: neither was preloaded, so the code stand-ins could show at the spawn)
   '3-9': ['foe:jaguar', 'w39', 'friends'],
+  // (5-8 the direct level, direct/level58.ts: the fern its album hides by (props2: a fern is a bush); no animal, its flowers, leaves, chair and pot
+  //  draw from World 5's own sheets)
+  '5-8': ['props2'],
   // (4-1 the direct level, direct/level41.ts: no animal, no bush; its gorge, lips, caps, mist, rocks, claw and panels draw from their own
   //  pictures, asked for by their pieces (gorgeArt.ts, w4Grit.ts, clawPiece.ts, StagePanel). The old 4-1's snake and bushes are gone)
   // (4-5 the direct level, direct/level45.ts: no animal, no prop sheet; its nets, knots and slit draw from their own pictures (netArt.ts,
@@ -134,13 +135,13 @@ export const STAGE_DRAWS: Record<string, readonly string[]> = {
   // (4-6 the direct level, direct/level46.ts: no animal, no prop sheet; her dives, wakes and tall falls draw from their own pictures
   //  (stageManifest 'dive-art'), its falls and gusts from World 4's kit. The old 4-6's snakes, eaglets and props are gone)
   // (5-1 the direct level, direct/level51.ts: no animal; its pieces draw from World 5's own sheets. The old 5-1's spiders are gone)
-  '5-2': ['foe:spider'],
-  '5-3': ['foe:spider'],
-  '5-4': ['foe:spider'],
-  '5-5': ['foe:spider'],
-  '6-8': ['foe:frog', 'foe:tayra'], // Stilt Climb (w6Stages.ts): its animals
-  '5-7': ['foe:spider'],
-  '5-9': ['foe:spider'],
+  // (5-2 the direct level, direct/level52.ts: no animal. The old 5-2's spiders are gone)
+  // (5-3 the direct level, direct/level53.ts: no animal that hurts; the feast draws from its own pictures. The old 5-3's spiders are gone)
+  // (5-4 the direct level, direct/level54.ts: no animal that hurts; its web draws from World 5's own sheets)
+  // (5-5 the direct level, direct/level55.ts: no animal; its pieces draw from World 5's own sheets. The old 5-5's spiders are gone)
+  // (6-1 the direct level, direct/level61.ts: no animal that hurts but what comes up through rings (ringsArt.ts). The old 6-1's frogs are gone)
+  // (5-7 the direct level, direct/level57.ts: no animal; its pieces draw from World 5's own sheets. The old 5-7's spiders are gone)
+  // (5-9 the direct level, direct/level59.ts: no animal; its pieces draw from World 5's own sheets)
 };
 
 /**
@@ -168,11 +169,11 @@ export function genFoes(world: number): string[] {
 }
 
 /** the minions a world's boss calls into its lair mid-fight (bossDefs.ts spawnMinion / dropMinion) */
-const BOSS_MINIONS: Record<number, readonly string[]> = { 1: ['goldsnake'], 5: ['spider'], 6: ['tayra'], 10: ['ocelot'] };
+export const BOSS_MINIONS: Record<number, readonly string[]> = { 1: ['goldsnake'], 5: ['spider'], 6: ['tayra'], 10: ['ocelot'] };
 
-/** the gen2 stages that hold puzzle rooms (5-9's arena gates: the cake room, the tea room; 6-3, 6-6 and 6-7's rooms; 7-3 and 7-7's; 8-1,
+/** the gen2 stages that hold puzzle rooms (6-3, 6-6 and 6-7's rooms; 8-1,
  *  8-2 and 8-5's) */
-const GEN2_ROOMS: ReadonlySet<string> = new Set<string>([...W5_ROOM_STAGES, ...W6_ROOM_STAGES, ...W7_ROOM_STAGES, ...W8_ROOM_STAGES]);
+const GEN2_ROOMS: ReadonlySet<string> = new Set<string>([...W6_ROOM_STAGES, ...W8_ROOM_STAGES]);
 
 /** World 4's stages with waterfalls (w4Play.ts: the painted waterfall set, w4FallsArt.ts) */
 export const W4_FALL_STAGES: ReadonlySet<string> = new Set(['4-8', '4-9']);
@@ -202,16 +203,17 @@ export function stageSheets(cfg: Pick<LevelConfig, 'id' | 'worldIndex' | 'object
   // the water wheel's dev fixture (wheelFixtureStage.ts): a gen2 World 2 toy, 2-1's sheets (World 2's gen2 ground and river)
   if (WHEEL_FIXTURE_IDS.includes(cfg.id)) return [...stageSheets({ ...cfg, id: '2-1' }, sw), 'w2-wheel'];
   if (cfg.id === DOT_STAGE_ID) return ['dot'];
-  // 7-4's slide (w7Slide.ts): World 7's kit for the hall and the chamber (the slide's own pictures load as it starts: w7SlideArt.ts
-  // warmSlide), and Dot's perch as on every stage (her guide is still the engine's, though World 7 gives her no lines)
-  if (cfg.id === SLIDE_STAGE_ID && sw.hand && !cfg.secret) return ['kit:1', 'kit:7', 'perch', ...everyStage(7)];
   if (cfg.id === MEECA_STAGE_ID) return ['kit:1', 'kit:5', 'w5-props', 'kit-pieces', 'meeca', 'meeca-night', 'anim:pell', 'anim:soldier', 'anim:flicker', ...everyStage(5)];
   const w = cfg.worldIndex;
   // (a gen2 stage is built like a hand-built one, with World 5's dressing, whatever the switch: gen2/game.ts; and so is a LISTED stage
   // with no hand-built plan left, rolled from its world's kit whatever the switch (stageGenerator.ts listedRoll, the same test): it
   // draws its STAGE_DRAWS row, never the old generator's whole set (1-7's bushes, props2, were never asked for, BUILD-17))
   const listed = !cfg.secret && !HAND_STAGES[cfg.id] && !!listedStage(cfg.id);
-  const built = !cfg.secret && ((sw.hand && (!!HAND_STAGES[cfg.id] || !!W2_STAGES[cfg.id])) || isGen2Stage(cfg) || listed);
+  // (a DIRECT level is one because the registry the game builds it from holds it, and needs no second list to be known here: 5-7 was in the
+  //  registry and not in HAND_STAGES, and got every animal the old generator could roll in World 5, sheets it can never show, about 100 MB
+  //  with their copies, and its own world's props late; ENG-LIGHT, 12-22)
+  const made = !!HAND_STAGES[cfg.id] || !!W2_STAGES[cfg.id] || !!DIRECT_LEVELS[cfg.id];
+  const built = !cfg.secret && ((sw.hand && made) || isGen2Stage(cfg) || listed);
   const hasKit = w === 1 || !!KIT_FRAMES[w];
   const out: string[] = [];
   // (as engine.ts decides paintKit: a hand-built stage always, any other with a kit of its own when painting is on, never a boss lair)
@@ -266,10 +268,10 @@ export function stageSheets(cfg: Pick<LevelConfig, 'id' | 'worldIndex' | 'object
   // World 8 on gen2 is treetops with no water at all, soft falls)
   if ((isGen2Stage(cfg) && w >= 6 && (w !== 8 || gen2Water(cfg.id))) || (w >= 8 && !(w === 8 && isGen2Stage(cfg)) && cfg.objectiveType !== 'boss_lair')) out.push('bad-water');
   if (w === 7 && cfg.objectiveType !== 'boss_lair' && !cfg.secret) out.push('crumble');
-  if (isGen2Stage(cfg) && cfg.id === `7-${W7_SENTRY_STAGE}`) out.push('sentry');
-  if (isGen2Stage(cfg) && cfg.id === '7-3') out.push('chairs');
   // 6-8 Stilt Climb: its rising tide is the painted dirty water, and its ledges and shelves are World 6's pieces (w6StiltArt.ts)
   if (built && cfg.id === '6-8') out.push('bad-water', 'w6-stilt');
+  // (6-1 the direct level, direct/level61.ts: open water he swims in, its roots and the stilts under its boughs)
+  if (built && cfg.id === '6-1') out.push('swim', 'w6-stilt');
   // (a required room's lever drawn in its world's pictures, World 6's sluice wheel: its sheets with the stage, never a pop-in)
   if (isGen2Stage(cfg) && wheelRoom(cfg.id)) out.push('w6-wheels');
   // (a gen2 stage whose sections lay a water wheel, place 'wheel': World 2's painted noria, its buckets and the millrace wall, wheelDraw.ts)

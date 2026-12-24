@@ -1,0 +1,13 @@
+  SAID 13.7s x3680: DotThe flower's breathing. Walk with it.Skip tips
+  SAID 24.6s x6347: DotSoft makes you sleepy, Pokey. Don't stop on it.
+  SAID 40.9s x9199: DotAnyway! Did I tell you about my cousin's nest?Tap here when you've read it. I'll wait!
+  SAID 47.2s x10653: Dot+1Anyway! Did I tell you about my cousin's nest?Tap here when you've read it. I'll wait!
+  SAID 48.4s x10932: DotIt's a very bad nest. Keep walking.
+  SAID 50.7s x11547: Dot+1It's a very bad nest. Keep walking.
+  SAID 54.7s x12382: DotA sparkle on bare bark. Stand by it a moment.
+  SAID 55.4s x12549: Dot+1A sparkle on bare bark. Stand by it a moment.
+  SAID 86.4s x16742: Pokey+1Dot, did you see that?
+  SAID 89s x17469: PokeyDot, did you see that?
+  SAID 137.3s x25299: PokeyShe stopped here.
+  SAID 137.9s x25412: Pokey+1She stopped here.
+  SAID 140.1s x26011: PokeyShe stopped here.

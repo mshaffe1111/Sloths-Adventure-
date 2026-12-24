@@ -19,7 +19,7 @@ import { threadFixtureLevel } from './threadFixtureStage.ts';
 const { CAST_BOTS } = await import('../../tools/inspect/castBots.ts');
 const { firstTimer } = await import('../../tools/inspect/firsttimer.ts');
 const { RUDE_SKILL } = await import('../../tools/inspect/rudeBot.ts');
-const { isTree } = await import('../../tools/inspect/treePlan.ts');
+const { isTree, treeLegs } = await import('../../tools/inspect/treePlan.ts');
 
 const G = 1900, UP = 340, L0 = 300, R0 = 1900;
 const y = (k: number) => G - k * UP;
@@ -45,7 +45,7 @@ function foldLayout(): DirectLayout {
     if (e.net) nets.push({ ...span(at(0), at(96)), top: top - 70, bottom: foot });
     if (e.vine) climbs.push({ x: at(e.vine), top: top - 30, bottom: foot - 6 });
     for (const [a, b, up, crumble] of e.boughs ?? []) floors.push({ ...span(at(a), at(b)), y: foot - up, style: 'moss_stone', thin: 30, ...(crumble ? { crumble } : {}) });
-    for (const [a, b, dy, crumble] of ROADS[k](at, top)) floors.push({ ...span(at(a), at(b)), y: top + dy, style: 'moss_stone', thin: 34, ...(crumble ? { crumble } : {}) });
+    for (const [a, b, dy, crumble] of ROADS[k](at, top)) floors.push({ ...span(at(a), at(b)), y: top + dy, style: 'moss_stone', thin: 56, ...(crumble ? { crumble } : {}) }); // (56 deep: over the sag's 55 px, so he never walks in under them, levelCheck.ts walk-under, ENG-AIRREACH)
   });
   return { width: 2200, height: 2150, spawn: { x: 900, floor: G }, exit: { x: 600, floor: y(4) }, beats: [{ name: 'the folding tree', x0: 0, x1: 2200, floors, nets, climbs }] };
 }
@@ -88,4 +88,69 @@ test('only a tree is read as one: every other climb in the game is left to the b
   onFold(() => assert.ok(isTree(new RealPlay(TREE_TOY, 1).stage), 'the toy is a tree'));
   const up = ['1-4', '2-6', '4-1', '4-5', '4-6', '6-8', '7-2', '9-2', '10-2'].map((id) => ({ id, st: new RealPlay(id, 1).stage as { config: { travel?: string } } }));
   for (const { id, st } of up) { assert.equal(st.config.travel, 'up', `${id} travels up`); assert.ok(!isTree(st), `${id} is no tree`); }
+});
+
+/** a tree whose second storey's road breaks off, the vine up hung `past` px beyond the broken end (DIRECT-57's ask): the only way on */
+const leapLayout = (past: number): DirectLayout => {
+  const end = 1300, v = end + past;
+  return {
+    width: 2200, height: 2150, spawn: { x: 900, floor: G }, exit: { x: 1900, floor: y(2) },
+    beats: [{
+      name: 'the leap', x0: 0, x1: 2200, floors: [{ x0: 0, x1: 2200, y: G, style: 'moss_stone' }, { x0: L0 + 96, x1: end, y: y(1), style: 'moss_stone', thin: 34 }, { x0: v - 30, x1: 2100, y: y(2), style: 'moss_stone', thin: 34 }],
+      nets: [{ x0: L0, x1: L0 + 96, top: y(1) - 70, bottom: G }], climbs: [{ x: L0 + 150, top: y(1) - 30, bottom: G - 6 }, { x: v, top: y(2) - 30, bottom: y(1) + 60 }],
+    }],
+  };
+};
+for (const past of [60, 110]) test(`a vine hung ${past} px past a broken end: every tier leaps to it and climbs on, both settings, seeds 1 to 3, clean`, () => {
+  for (const bot of Object.keys(CAST_BOTS)) for (const s of Object.keys(CAST_BOTS[bot]) as Array<'normal' | 'easy'>) for (const seed of [1, 2, 3]) onFold(() => {
+    DIRECT_LEVELS[TREE_TOY] = { id: TREE_TOY, layouts: [{ normal: leapLayout(past), easy: leapLayout(past) }] };
+    const { r } = climb(bot, s, seed);
+    assert.ok(r.end === 'shrine' && r.rescues === 0 && r.harms.length === 0, `${bot} ${s} ${seed}: ${r.end} ${r.time.toFixed(0)} s, rescues ${r.rescues}, harms ${r.harms.length} ${JSON.stringify(r.stuck.map((q) => [q.x, q.y, q.what]))}`);
+  });
+});
+
+/** a tree whose second storey is left by warm air alone (a fall's spray here; a teapot's steam is the same `updrafts` row): up on his leaf, and out onto the next floor */
+const steamLayout = (): DirectLayout => ({
+  width: 2200, height: 2150, spawn: { x: 900, floor: G }, exit: { x: 700, floor: y(2) },
+  beats: [{
+    name: 'steam', x0: 0, x1: 2200, floors: [{ x0: 0, x1: 2200, y: G, style: 'moss_stone' }, { x0: L0 + 96, x1: 1900, y: y(1), style: 'moss_stone', thin: 34 }, { x0: 500, x1: 1390, y: y(2), style: 'moss_stone', thin: 34 }],
+    nets: [{ x0: L0, x1: L0 + 96, top: y(1) - 70, bottom: G }], climbs: [{ x: L0 + 150, top: y(1) - 30, bottom: G - 6 }], sprays: [{ x0: 1440, x1: 1640, top: y(2) - 110, floor: y(1) }],
+  }],
+});
+test('warm air is a way up a storey: every tier rides it on his leaf to the next floor, both settings, seeds 1 to 3, clean', () => {
+  for (const bot of Object.keys(CAST_BOTS)) for (const s of Object.keys(CAST_BOTS[bot]) as Array<'normal' | 'easy'>) for (const seed of [1, 2, 3]) onFold(() => {
+    DIRECT_LEVELS[TREE_TOY] = { id: TREE_TOY, layouts: [{ normal: steamLayout(), easy: steamLayout() }] };
+    const { r } = climb(bot, s, seed);
+    assert.ok(r.end === 'shrine' && r.rescues === 0 && r.harms.length === 0, `${bot} ${s} ${seed}: ${r.end} ${r.time.toFixed(0)} s, rescues ${r.rescues}, harms ${r.harms.length} ${JSON.stringify(r.stuck.map((q) => [q.x, q.y, q.what]))}`);
+  });
+});
+
+/** a storey whose road runs AWAY from the shrine, a chest and its ribbon on it (the drawer the step to a ledge over the road), its vine up at the far end (DIRECT-57's find on 5-7:
+ *  he took his side of the ribbon from the shrine's, stood past the chest out of its reach, and waited for good) */
+const ribbonLayout = (): DirectLayout => ({
+  width: 2400, height: 2150, spawn: { x: 900, floor: G }, exit: { x: 700, floor: y(2) },
+  beats: [{
+    name: 'ribbon', x0: 0, x1: 2400, floors: [{ x0: 0, x1: 2400, y: G, style: 'moss_stone' }, { x0: L0 + 96, x1: 2200, y: y(1), style: 'moss_stone', thin: 56 }, { x0: 1300, x1: 1700, y: y(1) - 210, style: 'moss_stone', thin: 34 }, { x0: 500, x1: 2130, y: y(2) - 60, style: 'moss_stone', thin: 34 }],
+    nets: [{ x0: L0, x1: L0 + 96, top: y(1) - 70, bottom: G }], climbs: [{ x: L0 + 150, top: y(1) - 30, bottom: G - 6 }, { x: 2060, top: y(2) - 90, bottom: y(1) - 6 }],
+    tugs: [{ kind: 'drawer', x: 1105, floor: y(1), side: 'right', id: 'd' }],
+  }],
+});
+test("a ribbon on a road that runs away from the shrine: he stands on its side of it, Dot pulls, and he goes on, every tier", () => {
+  for (const bot of Object.keys(CAST_BOTS)) for (const s of Object.keys(CAST_BOTS[bot]) as Array<'normal' | 'easy'>) for (const seed of [1, 2, 3]) onFold(() => {
+    const L = ribbonLayout(); L.exit = { x: 700, floor: y(2) - 60 };
+    DIRECT_LEVELS[TREE_TOY] = { id: TREE_TOY, layouts: [{ normal: L, easy: L }] };
+    const { r } = climb(bot, s, seed);
+    assert.ok(r.end === 'shrine' && r.rescues === 0 && r.harms.length === 0 && r.time < 120, `${bot} ${s} ${seed}: ${r.end} ${r.time.toFixed(0)} s, rescues ${r.rescues}, harms ${r.harms.length} ${JSON.stringify(r.stuck.map((q) => [q.x, q.y, q.what]))}`);
+  });
+});
+test('the plan never hops through a solid piece that stands between two floors (a trunk, whatever laid it)', () => {
+  const p = (id: number, x: number, w: number, top: number, h: number, more = {}) => ({ id, x, y: top, width: w, height: h, type: 'solid', style: 'log', ...more });
+  const a = p(1, 0, 600, 900, 34), b = p(2, 800, 600, 900, 34), hops = (extra: object[]) => treeLegs({ platforms: [a, b, ...extra] } as never).filter((l) => l.kind === 'hop' && [1, 2].includes(l.a.id) && [1, 2].includes(l.b.id)).length;
+  assert.equal(hops([]), 2, 'a break he jumps, both ways');
+  assert.equal(hops([p(3, 660, 80, 500, 300, { art: 'kit' })]), 0, 'a trunk hollow at its foot: his jump meets it');
+  assert.equal(hops([p(3, 660, 80, 300, 200, { art: 'kit' })]), 2, 'a bough well over the jump');
+  assert.equal(hops([p(3, 660, 80, 500, 300, { broken: true })]), 2, 'one that is not there');
+  const v = { x: 680, topY: 500, bottomY: 960, vineType: 'tree_climb' }, top = p(4, 640, 300, 540, 34);
+  const leaps = (extra: object[]) => treeLegs({ platforms: [a, top, ...extra], vines: [v] } as never).filter((l) => l.leap !== undefined).length;
+  assert.deepEqual([leaps([]), leaps([p(3, 620, 30, 560, 300)])], [1, 0], 'nor leaps to a vine through one');
 });

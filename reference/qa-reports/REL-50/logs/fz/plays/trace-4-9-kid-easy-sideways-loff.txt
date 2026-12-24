@@ -1,0 +1,7 @@
+# 4-9-kid-easy-sideways-loff on d98094742 (vite dev, pagebot49.mjs)
+{"stage":"4-9","bot":"kid","setting":"easy","orient":"sideways","wall":203,"end":"shrine","g":192.3,"x":36005,"exitX":36040,"lost":[],"hits":0,"rescues":0,"taps":5,"cardTaps":5,"pageErrors":0,"consoleErrors":0,"err":"","plats":[88,88],"endText":"STAGE CLEARED! Stage 4-9 · Nothing Climbs My Cliffs Easy NEW MEDALS Not a scratch! TIME 3:12 SCORE 10,000 BEST New! PETALS 59/61 FOES 0 HITS 0 Meeca's trail: Ta"}
+EXIT 0
+ok          700 -> x978    lag   278 @   2.6s  teach  Walk on. Her spire turns as you go!
+ok         2000 -> x2454   lag   454 @   9.3s  teach  A fern! Stand still beside it, and it gr
+ok        12284 -> x12334  lag    50 @  63.9s  teach  A door! Slide your thumb up to go throug
+BAR PASS

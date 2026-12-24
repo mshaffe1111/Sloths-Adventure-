@@ -1,3 +1,4 @@
+import './headlessDom.ts'; // (a page: the stages asked are the ones played, 4-D and 5-M among them)
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { generateAllLevels } from './worldsData.ts';
@@ -52,9 +53,9 @@ test('the ascent a player is given (a random layout, checked) can be climbed', (
 
 test('the layouts that used to have no way up are fixed (same seeds as the audit: 7-4/787875, 8-4/633784, 9-4/206527, 10-4/652245, 10-4/737943)', () => {
   const known: Array<[string, number]> = [['7-4', 787875], ['8-4', 633784], ['9-4', 206527], ['10-4', 652245], ['10-4', 737943]];
-  // (since the stages follow the story, 8-4 and 9-4 are no longer climbs: the seeds are checked on the ones that still are)
+  // (since the stages follow the story, 7-4, 8-4 and 9-4 are no longer climbs: the seeds are checked on the one that still is)
   const still = known.filter(([id]) => ascents.some((a) => a.id === id));
-  assert.ok(still.length >= 3);
+  assert.deepEqual(still.map(([id]) => id), ['10-4', '10-4']);
   for (const [id, v] of still) {
     const l = ascents.find((a) => a.id === id)!;
     setLayoutVariant(v);
@@ -66,7 +67,7 @@ test('the layouts that used to have no way up are fixed (same seeds as the audit
 });
 
 test('the validator knows the clamp: a platform beyond the world edge does not count, and a vine out there cannot be grabbed', () => {
-  const l = ascents.find((a) => a.id === '7-4')!;
+  const l = ascents.find((a) => a.id === '9-7')!;
   const s = buildStage(l, 0);
   assert.equal(validateStage(s).ok, true);
   // push the climb's whole top half past the right edge: nothing is left to stand on

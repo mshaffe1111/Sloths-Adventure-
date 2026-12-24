@@ -48,9 +48,10 @@ export function w5Width(n: W5Piece, h: number): number {
 
 /**
  * Draw a piece `w` wide with its bottom middle at (x, bottom), turned `rot` radians about that point, mirrored with `flip`.
- * Returns false (and draws nothing) before the atlas has loaded.
+ * Returns false (and draws nothing) before the atlas has loaded. `tint`: a colour laid on the piece's own pixels (the light it stands in),
+ * baked once and kept: no draw more.
  */
-export function drawW5(ctx: CanvasRenderingContext2D, n: W5Piece, x: number, bottom: number, w: number, opts: { flip?: boolean; rot?: number; alpha?: number } = {}): boolean {
+export function drawW5(ctx: CanvasRenderingContext2D, n: W5Piece, x: number, bottom: number, w: number, opts: { flip?: boolean; rot?: number; alpha?: number; tint?: string | null } = {}): boolean {
   if (!w5ArtReady()) return false;
   const f = W5_FRAMES[n];
   const h = (w * f.h) / f.w;
@@ -59,8 +60,65 @@ export function drawW5(ctx: CanvasRenderingContext2D, n: W5Piece, x: number, bot
   if (opts.rot) ctx.rotate(opts.rot);
   if (opts.flip) ctx.scale(-1, 1);
   if (opts.alpha !== undefined) ctx.globalAlpha *= opts.alpha;
-  ctx.drawImage(img!, f.x, f.y, f.w, f.h, -w / 2, -h, w, h);
+  const own = opts.tint ? tinted(n, opts.tint) : null;
+  if (own) ctx.drawImage(own, 0, 0, f.w, f.h, -w / 2, -h, w, h);
+  else ctx.drawImage(img!, f.x, f.y, f.w, f.h, -w / 2, -h, w, h);
   ctx.restore();
+  return true;
+}
+
+/** pieces with a colour laid on them, the last few used */
+const inLight = new Map<string, HTMLCanvasElement>();
+const IN_LIGHT_MOST = 6;
+function tinted(n: W5Piece, tint: string): HTMLCanvasElement | null {
+  const key = `${n}|${tint}`, hit = inLight.get(key);
+  if (hit?.width) return hit;
+  if (typeof document === 'undefined') return null;
+  const f = W5_FRAMES[n], cv = document.createElement('canvas');
+  cv.width = f.w;
+  cv.height = f.h;
+  const c = cv.getContext('2d');
+  if (!c) return null;
+  c.drawImage(img!, f.x, f.y, f.w, f.h, 0, 0, f.w, f.h);
+  c.globalCompositeOperation = 'source-atop';
+  c.fillStyle = tint;
+  c.fillRect(0, 0, f.w, f.h);
+  if (inLight.size >= IN_LIGHT_MOST) {
+    const old = inLight.keys().next().value!;
+    inLight.get(old)!.width = 0;
+    inLight.delete(old);
+  }
+  inLight.set(key, cv);
+  return cv;
+}
+
+/**
+ * World 5's own great trunk (trunkTall) from `top` to `bottom`, `neck` px across: its sawn top with the two twigs and its rooted foot keep
+ * their shape, the bark between repeats and gives a little. `tint`: the light it stands in, as drawW5's. False until loaded.
+ */
+const TRUNK = { neck: 128, mid: 106, cap: 112, foot: 352, sink: 7 } as const;
+export function drawW5Trunk(ctx: CanvasRenderingContext2D, x: number, top: number, bottom: number, neck: number, from = -Infinity, to = Infinity, tint: string | null = null): boolean {
+  if (!w5ArtReady()) return false;
+  const own = tint ? tinted('trunkTall', tint) : null, pic = own ?? img!, f = own ? { ...W5_FRAMES.trunkTall, x: 0, y: 0 } : W5_FRAMES.trunkTall, k = neck / TRUNK.neck, x0 = x - TRUNK.mid * k, w = f.w * k;
+  const part = (sy: number, sh: number, y: number, h: number) => { if (y < to && y + h > from) ctx.drawImage(pic, f.x, f.y + sy, f.w, sh, x0, y, w, h); };
+  const capH = TRUNK.cap * k, footH = (f.h - TRUNK.foot) * k, y1 = bottom + TRUNK.sink - footH;
+  const room = y1 - top - capH, one = (TRUNK.foot - TRUNK.cap) * k;
+  // (a climb shorter than its two ends: the whole painting, pressed to its height)
+  if (room < one * 0.2) { part(0, f.h, top, bottom + TRUNK.sink - top); return true; }
+  // (every other length is laid upside down, so bark meets its own bark and no ring shows: always an odd number, so the last meets the foot as painted)
+  const n = 2 * Math.max(0, Math.round((room / one - 1) / 2)) + 1, h = room / n;
+  for (let i = 0; i < n; i++) {
+    const y = top + capH + i * h;
+    if (y >= to || y + h <= from) continue;
+    if (i % 2 === 0) { ctx.drawImage(pic, f.x, f.y + TRUNK.cap, f.w, TRUNK.foot - TRUNK.cap, x0, y - 0.5, w, h + 1); continue; }
+    ctx.save();
+    ctx.translate(0, y + h);
+    ctx.scale(1, -1);
+    ctx.drawImage(pic, f.x, f.y + TRUNK.cap, f.w, TRUNK.foot - TRUNK.cap, x0, -0.5, w, h + 1);
+    ctx.restore();
+  }
+  part(0, TRUNK.cap, top, capH);
+  part(TRUNK.foot, f.h - TRUNK.foot, y1, footH);
   return true;
 }
 
@@ -75,27 +133,6 @@ export function drawW5Box(ctx: CanvasRenderingContext2D, n: W5Piece, x: number, 
     ctx.drawImage(img!, f.x, f.y, f.w, f.h, 0, 0, w, h);
     ctx.restore();
   } else ctx.drawImage(img!, f.x, f.y, f.w, f.h, x, y, w, h);
-  return true;
-}
-
-/**
- * The closing orchid's look at `open` (1 open, 0 shut): open, half or closed, whichever is nearest, with a little squash and spring as
- * it passes from one to the next (two different shapes crossfaded read as a ghost). Bottom middle at (x, bottom), `w` wide (the half
- * bloom and the closed bud are drawn narrower, as painted). `take`: 1 or 2, the second open and half blooms.
- */
-export function drawW5Orchid(ctx: CanvasRenderingContext2D, x: number, bottom: number, w: number, open: number, take: 1 | 2 = 1): boolean {
-  if (!w5ArtReady()) return false;
-  const k = Math.max(0, Math.min(1, open));
-  const n: W5Piece = k > 0.66 ? (take === 2 ? 'orchidOpen2' : 'orchidOpen') : k > 0.33 ? (take === 2 ? 'orchidHalf2' : 'orchidHalf') : 'orchidClosed';
-  const ww = n === 'orchidClosed' ? w * 0.55 : k > 0.66 ? w : w * 0.75;
-  // (how near the next change it is: 0 at a change, 1 well away from one)
-  const edge = Math.min(Math.abs(k - 0.66), Math.abs(k - 0.33)) / 0.12;
-  const squash = 1 - 0.08 * Math.max(0, 1 - Math.min(1, edge));
-  ctx.save();
-  ctx.translate(x, bottom);
-  ctx.scale(2 - squash, squash);
-  drawW5(ctx, n, 0, 0, ww);
-  ctx.restore();
   return true;
 }
 

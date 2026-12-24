@@ -61,6 +61,16 @@ export function confirmHeard(text: string): void {
   for (const { stageId, id } of list) keep(stageId, id);
 }
 
+/** a tip sent this session was dropped before it was ever shown (its thing had gone by, GuideLine.place): not taught, so it may be sent again */
+export function unsend(stageId: string, id: string): void {
+  sent.get(stageId)?.delete(id);
+  for (const [text, list] of byText) {
+    const left = list.filter((q) => q.stageId !== stageId || q.id !== id);
+    if (left.length) byText.set(text, left);
+    else byText.delete(text);
+  }
+}
+
 /** write a tip down as heard straight away (a tip with no line: the engine's own memory of a moment) */
 export function keep(stageId: string, id: string): void {
   try {

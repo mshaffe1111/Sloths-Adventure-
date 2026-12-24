@@ -1,0 +1,15 @@
+# 5-1-kid-easy-upright on e04a702a7 (vite dev, pagebot51.mjs, fresh save)
+{"stage":"5-1","bot":"kid","setting":"easy","orient":"upright","wall":331,"end":"shrine","g":147.8,"x":32452,"exitX":32488,"lost":[],"hits":0,"rescues":0,"taps":34,"cardTaps":8,"pageErrors":0,"consoleErrors":0,"err":"","plats":[148,148],"endText":"A TIP FOR SMOOTH PLAY This browser is struggling to keep up. For smooth play, try the game in Chrome. OK STAGE CLEARED! Stage 5-1 · Don't Sit Easy NEW MEDALS No"}
+EXIT 0
+ok          360 -> x691    lag   331 @   3.3s  Dot    Bark is safe. Soft isn't. That's the rul
+ok         3210 -> x3534   lag   324 @  16.6s  Pokey  Don't sit. All right, Meeca.
+ok         4490 -> x4593   lag   103 @  20.7s  Dot    They close when we get near. Rude.
+ok        21290 -> x21293  lag     3 @  95.1s  Dot    Another one. They've been talking.
+ok        24594 -> x24723  lag   129 @ 113.0s  Pokey  Is something following us?
+ok        26138 -> x26282  lag   144 @ 120.2s  Dot    Just the evening. Keep walking.
+ok        31158 -> x31462  lag   304 @ 142.2s  Pokey  It's set for two.
+ok        32158 -> x32397  lag   239 @ 146.6s  Dot    We're not staying.
+ok    by   9500 -> x9159   lag  -341 @  41.0s  lesson A sparkle on bare bark. Stand by it a mo
+ok    by  16410 -> x16007  lag  -403 @  73.9s  lesson A bouncy bloom! Land on it to cross.
+ok    by  19046 -> x18781  lag  -265 @  84.7s  lesson How polite. Flick up and hop over it.
+BAR PASS

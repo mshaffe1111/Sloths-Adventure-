@@ -189,9 +189,10 @@ export const fallBodies = (x0: number, width: number) => bodies(x0, width);
 
 /**
  * The falling water of a fall: its bodies scrolling down from its top edge to its foot. `flow` 0..1 (a fall easing off thins and fades),
- * `alpha` how solid it is (a curtain he stands behind is see-through). False until the sheet has loaded.
+ * `alpha` how solid it is (a curtain he stands behind is see-through); `soft`: its two outer sides fade out too, with no ragged spray edge (a
+ * tall fall far off: the edge's one shape came again and again down its side). False until the sheet has loaded.
  */
-export function drawFallBodies(ctx: CanvasRenderingContext2D, w: FallBox, flow: number, t: number, alpha = 1): boolean {
+export function drawFallBodies(ctx: CanvasRenderingContext2D, w: FallBox, flow: number, t: number, alpha = 1, soft = false): boolean {
   if (!fallsArtReady()) return false;
   if (flow <= 0.02) return true;
   ctx.save();
@@ -212,7 +213,7 @@ export function drawFallBodies(ctx: CanvasRenderingContext2D, w: FallBox, flow: 
     const speed = FALL_SPEED * (0.85 + 0.3 * hash(b.k * 7.3 + w.x * 0.01));
     const off = (t * speed + hash(b.k * 2.9 + w.x * 0.02) * th) % th;
     const r = fallBodyRect(b, bw, all.length);
-    const inL = b.k > 0, inR = b.k < all.length - 1;
+    const inL = soft || b.k > 0, inR = soft || b.k < all.length - 1;
     const pic = inL || inR ? fadedBody(b.n, b.flip, inL, inR) : null;
     // (a faded picture is drawn whole: its clear columns were once cut out of the source (ENG-FALLDRAW), but under 'low' a cut body did not
     //  draw as the whole picture (the uncut A/B, 2 / 3 over its bar of 1; the lead's ruling (A), ENG-FALLFRAME 12-20))

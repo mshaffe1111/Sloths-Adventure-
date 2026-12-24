@@ -1,0 +1,10 @@
+WHAT 5-9 COSTS: 24 plays, seeds 1-12, castBots' bots in the real engine
+
+== NORMAL ==
+1. STRAIGHT RUNS over 700 px (adult's cleanest play, seed 3, 139.9 s): 2, 8 s in all, 6% of the level
+   x 163 -> 994: 822 px, 3.5 s; from the start to chairs that follow; in 12 of 12 plays
+   x 4114 -> 6752 (y 2283 -> 909): 2638 px, 4.6 s; from jump over a drop to the end; in 8 of 12 plays
+2. TRIES LOST a play (hearts + falls + put-backs + storeys climbed again), the median
+   kid     4.5 (1-8)  target 5 to 6: OK, of 52 in all 2 a storey climbed again; got there with no put-past 9/12; where: room round, x 4151-4151 29% (sent back to the room's door: fall 14, sent back to the room's door: fall, PUT PAST: the bot could not do it 1); room answer, x 2218-2218 23% (sent back to the room's door: fall 11, sent back to the room's door: fall, PUT PAST: the bot could not do it 1); room cloth, x 1867-2065 19% (sent back to the room's door: pour 10)
+   adult     3 (1-4)  target 2 to 3: OK, of 34 in all 3 a storey climbed again; got there with no put-past 12/12; where: room round, x 4151-4151 41% (sent back to the room's door: fall 14); room cloth, x 1952-2067 24% (sent back to the room's door: pour 8); room answer, x 2218-2218 15% (sent back to the room's door: fall 5)
+3. THE CRUX (kid and adult): room round, x 4151-4151, 29 tries in 24 plays (sent back to the room's door: fall 28, sent back to the room's door: fall, PUT PAST: the bot could not do it 1); 65% through the level  <- not in the last third; 12.1 s after the flag or the put-back

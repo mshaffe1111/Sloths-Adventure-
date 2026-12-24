@@ -70,6 +70,9 @@ jobs:
       # the browser the clip check drives (Chrome's safe-area override needs a recent one); not a project dependency
       - run: npm install --no-save --no-audit --no-fund --legacy-peer-deps playwright@1.63.0 && npx playwright install --with-deps chromium
         if: ${{ !cancelled() }}
+      # no painted picture ships with green screen left in it (greencheck.mjs; real green paint is named in greenknown.json)
+      - run: node tools/perf/greencheck.mjs
+        if: ${{ !cancelled() }}
       # shell: bash runs with pipefail, so the check's exit code survives the tee (the default shell here has no pipefail: a crash
       # showed green on the first run)
       - run: node tools/perf/clipcheck.mjs | tee clipcheck.log

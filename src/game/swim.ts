@@ -193,6 +193,8 @@ export interface SwimState {
   kick?: number;
   /** the side his nose is against something under water, this frame (unset: neither) */
   blocked?: -1 | 1;
+  /** ... and that is a wall he could never climb out onto: it stands too far out of the water */
+  wall?: boolean;
   /** leaps in a row (1: the first), and seconds in the water since he last fell in */
   leaps?: number;
   /** how far his nose is ahead of him now (px): it reaches out as he stretches, so turning by a bank never puts it in the bank */
@@ -323,8 +325,9 @@ function openStep(b: SwimBody, st: SwimState, w: CalmPool, F: SwimFeel, pad: Swi
     st.kick = Math.max(st.kick ?? 0, depth);
   }
   // (against a side under water, a bank's or a sandbar's, the thumb held toward it takes him up it, whatever else the thumb does: getting out
-  //  never needs a trick. A child's thumb slips down the glass as it pushes, and held him down there against the bank)
-  const up = pad.steer !== 0 && st.blocked === pad.steer;
+  //  never needs a trick. A child's thumb slips down the glass as it pushes, and held him down there against the bank. But against a wall with no way
+  //  out over it, a thumb held down is meant: the way on is a hole in it, lower: ENG-W6TIDE's find)
+  const up = pad.steer !== 0 && st.blocked === pad.steer && !(st.wall && pad.down);
   const down = pad.down && !up;
   if (st.kick !== undefined && down) st.kick = undefined;
   if (st.kick !== undefined) {
@@ -344,6 +347,7 @@ function openStep(b: SwimBody, st: SwimState, w: CalmPool, F: SwimFeel, pad: Swi
   let ny = b.y + b.vy * dt;
   let roof: Platform | undefined;
   st.blocked = undefined;
+  st.wall = undefined;
   for (const p of platforms) {
     const l = b.facing < 0 ? nose : SWIM.half, r = b.facing > 0 ? nose : SWIM.half;
     if (p.broken || p.type !== 'solid' || nx + r <= p.x || nx - l >= p.x + p.width || ny - SWIM_BODY.foot <= p.y || ny - SWIM_BODY.up >= p.y + p.height) continue;
@@ -352,6 +356,7 @@ function openStep(b: SwimBody, st: SwimState, w: CalmPool, F: SwimFeel, pad: Swi
     if (!under && !over) {
       nx = nx < p.x + p.width / 2 ? p.x - r : p.x + p.width + l;
       st.blocked = nx < p.x + p.width / 2 ? 1 : -1;
+      st.wall = p.y < w.surfaceY - SWIM.climbOut;
       b.vx = 0;
     } else if (over) {
       ny = p.y + SWIM_BODY.foot;
