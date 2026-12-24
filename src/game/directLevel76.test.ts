@@ -8,6 +8,7 @@ import { BAY, DUG_MOMENTS, FALLS } from './dugHall.ts';
 import { pictureHand } from '../../tools/difficulty/pictureHand.ts';
 import { play76 } from '../../tools/difficulty/level76Hand.ts';
 import type { DugHallPiece } from './pieces/dugHallPiece.ts';
+import type { FacePiece } from './pieces/facePiece.ts';
 
 const BOTH = ['normal', 'easy'] as const;
 
@@ -61,9 +62,9 @@ test('from the first step to the door: three hands, both settings, nothing lost 
   }
 });
 
-test('7: a child who runs straight on, never opens his leaf and has the latest thumbs of all gets out in the end, every one of forty, on both settings', () => {
+test('8: a child who runs straight on, never opens his leaf and has the latest thumbs of all gets out in the end, every one of forty, on both settings', () => {
   for (const s of BOTH) for (let seed = 1; seed <= 40; seed++) {
-    const q = play76(s, 'child', seed, 240, { leaf: false, first: 'runs' }, 6);
+    const q = play76(s, 'child', seed, 240, { leaf: false, first: 'runs' }, 7);
     assert.ok(q.out, `${s}, seed ${seed}: he is at ${q.at} after ${JSON.stringify(q.tries)}`);
   }
 });
@@ -122,10 +123,10 @@ test('the first cracked tiles of the level cost nothing: a floor is right under 
   }
 });
 
-test('7: a child\'s hand, as late as a real finger on the page or not, knowing the floor or running straight on: twelve plays each, never more than two hearts there (the lead, 12-23)', () => {
+test('8: a child\'s hand, as late as a real finger on the page or not, knowing the floor or running straight on: twelve plays each, never more than two hearts there (the lead, 12-23)', () => {
   for (const late of [0, 2, 4]) for (const first of ['knows', 'runs'] as const) for (let seed = 1; seed <= 12; seed++) {
-    const q = play76('normal', 'child', seed, 90, { first }, 6, late);
-    assert.ok(q.out && (q.tries[7] ?? 0) <= 2, `${late} frames late, ${first}, seed ${seed}: ${q.tries[7]} hearts, ${q.out}`);
+    const q = play76('normal', 'child', seed, 90, { first }, 7, late);
+    assert.ok(q.out && (q.tries[8] ?? 0) <= 2, `${late} frames late, ${first}, seed ${seed}: ${q.tries[8]} hearts, ${q.out}`);
   }
 });
 
@@ -137,5 +138,23 @@ test('2: his two lines, the lead\'s words to the letter: the first as he steps o
     // (the last piece of it is down FALLS.drop s after it begins to fall)
     assert.deepEqual(r.said.map((q) => q.text), SAYS_76.map((q) => q[1]));
     assert.ok(r.said[1].t > fell + FALLS.drop, `${s}: said at ${r.said[1].t.toFixed(1)}, it fell from ${fell.toFixed(1)} on`);
+  }
+});
+
+test('7: the hand is a friend first: he drops into its hole, jumps for all he is worth and does not get out, and a breath later it has him up on the road beyond; nothing is lost, and it takes him up again if he only stands there', () => {
+  for (const s of BOTH) {
+    const r = chairToy(LEVEL_76, level76Layout, s), M = MARKS_76[s], G = M.friend, y = M.beats[6].y, hp = r.p.hp, face = (r.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'face') as unknown as FacePiece, l = face.rows[0];
+    assert.equal(l.ask, l.stone); assert.equal(G.F - y, 280);
+    // (walked in from the road, and there he only jumps till it comes up)
+    r.stand(G.a - 90, y); for (let k = 0; k < 90 && r.e.standingOnId !== l.stone; k++) r.frame({ right: true });
+    assert.equal(r.e.standingOnId, l.stone, 'on its palm');
+    for (let k = 0; k < 40; k++) { r.frame({ right: true, jump: k % 20 < 14, press: k % 20 === 0 || k % 20 === 10 }); assert.ok(r.p.x < G.b && r.p.y > y + 40, `${s}: ${(r.p.y - y).toFixed(0)} under the road`); }
+    let t = 0; for (; t < 200 && r.p.x < G.b + 40; t++) r.frame({ right: true });
+    assert.ok(r.p.x >= G.b + 40 && Math.abs(r.p.y - y) < 2 && r.p.hp === hp, `${s}: out in ${(t / 30).toFixed(1)} s`);
+    // (and whoever stands and stares goes up, and down with it, and up again)
+    const q = chairToy(LEVEL_76, level76Layout, s), f = (q.e.pieces as Array<{ kind: string }>).find((k) => k.kind === 'face') as unknown as FacePiece; q.stand((G.a + G.b) / 2, G.F - 4); let tops = 0, was = '';
+    for (let k = 0; k < 30 * 22; k++) { q.frame({}); const p = f.runs[0].phase; if (p === 'rest' && was !== 'rest') { tops++; assert.ok(Math.abs(q.p.y - y) < 3); } was = p; }
+    assert.ok(tops >= 2, `${s}: ${tops} times up`);
+    const petals = (q.e as unknown as { currentStage: { collectibles: Array<{ type: string; x: number; y: number; collected: boolean }> } }).currentStage.collectibles.filter((k) => k.x > G.a && k.x < G.b && k.type === 'flower'); assert.ok(petals.length === 1 && petals[0].collected);
   }
 });

@@ -266,6 +266,8 @@ export function faceLook(r: FaceRun, gate?: { rest: number }): FaceLook {
 /** the ANSWERING stone's own look, when it is not the one he trod on: its peek back at its asker, else its row's */
 export const stoneLook = (r: FaceRun, gate?: { rest: number }): FaceLook => (r.phase === 'shut' && r.peek > 0 ? { open: 1, swell: 0, strain: 0, start: Math.max(0, 1 - (FACE.peek - r.peek) / FACE.start), light: 0 } : faceLook(r, gate));
 
+/** the great hand lying open is this thick (px): it lies in a hollow so deep, and its arm goes down into the ground there */
+export const OPEN_HAND = 84;
 /** what is wrong with a row, in words (none: it may be laid) */
 export function faceFaults(f: FaceRow, floors: ReadonlyArray<{ x0: number; x1: number; y: number; thin?: number; roof?: true }>, height: number): string[] {
   const out: string[] = [];
@@ -273,7 +275,7 @@ export function faceFaults(f: FaceRow, floors: ReadonlyArray<{ x0: number; x1: n
   const ground = (x: number, y: number, half: number) => floors.some((q) => Math.abs(q.y - y) < 1 && x - half >= q.x0 - 1 && x + half <= q.x1 + 1);
   // (a finger that bends away has nothing under it, and no ground within a double jump beside it: he would step on, step back, and wait there in safety)
   if (f.bends !== undefined) { for (const q of floors) if (q.y > f.floor - 190 && q.y < f.floor + 190 && q.x1 > f.x - w / 2 - 300 && q.x0 < f.x + w / 2 + 300) out.push(`${at}: it bends away, and he can step back from it on to the floor at x ${q.x0}..${q.x1}, y ${q.y}`); }
-  else if (!ground(f.x, f.floor, w / 2)) out.push(`${at}: no floor laid at y ${f.floor} under the whole of it`);
+  else if (!ground(f.x, f.hand && !f.answer ? f.floor + OPEN_HAND : f.floor, w / 2)) out.push(`${at}: no floor laid at y ${f.floor} under the whole of it`);
   if (f.floor + FACE.h > height) out.push(`${at}: its front (${FACE.h} px) runs out of the world's foot`);
   if (!(f.rise > 0)) out.push(`${at}: its answer rises ${f.rise} px`);
   const a = f.answer;
@@ -301,7 +303,8 @@ export function layFace<P>(f: FaceRow, put: (p: { x: number; y: number; width: n
   const ask = f.bends === undefined ? stone(f.x, f.floor - up, w, up ? FACE.shelf : FACE.h)
     : put({ x: f.x - w / 2, y: f.floor - up, width: w, height: 20, type: 'fragile', art: 'kit', hold: f.bends, ownCrumbs: true } as unknown as Parameters<typeof put>[0]).id;
   const a = f.answer;
-  if (!a) return { ask, stone: ask, baseY: f.floor, rise: f.rise, ...(f.speed ? { speed: f.speed } : {}), groove: [], ...(after !== undefined ? { after } : {}) };
+  // (`hand` without an answer: the great hand itself, lying open; it lifts whoever stands on its palm)
+  if (!a) return { ask, stone: ask, baseY: f.floor, rise: f.rise, ...(f.speed ? { speed: f.speed } : {}), ...(f.hand ? { hand: true as const } : {}), groove: [], ...(after !== undefined ? { after } : {}) };
   if (a.gate !== undefined) {
     const gw = a.w ?? GATE.w, foot = f.floor + FACE.groove;
     const gate = put({ x: a.x - gw / 2, y: a.floor - a.gate, width: gw, height: a.gate, type: 'solid', art: 'kit' }).id;

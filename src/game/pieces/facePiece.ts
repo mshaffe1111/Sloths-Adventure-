@@ -8,7 +8,7 @@ import type { Platform } from '../types.ts';
 import { sound } from '../audio.ts';
 import { loadGolemHand } from '../golemHandArt.ts';
 import { drawGreatFinger, drawGreatPalm, drawGreatTips } from './greatHandArt.ts';
-import { FACE, GATE, breathNow, faceLook, stoneLook, shineHead, shineWalls, handTips, TIPS, HURRY, SHINE, newFaceRun, stepFace, drowse, faceTop, type FaceEvent, type FaceLaid, type FaceRun } from '../faceStone.ts';
+import { FACE, GATE, breathNow, faceLook, stoneLook, shineHead, shineWalls, handTips, OPEN_HAND, TIPS, HURRY, SHINE, newFaceRun, stepFace, drowse, faceTop, type FaceEvent, type FaceLaid, type FaceRun } from '../faceStone.ts';
 import { drawDust, drawFaceStone, drawGate, drawGroove, drawOwnGroove, drawShine, drawWallShine } from '../faceArt.ts';
 import { liftOver } from '../puzzlePlay.ts';
 
@@ -58,7 +58,7 @@ export class FacePiece implements StagePiece {
       const r = this.runs[i], s = this.stone[i];
       if (!s) return;
       // (and at the great hand: from his sill till he is up and out of it)
-      if (l.hand && this.ask[i] && p.x > this.ask[i]!.x - 220 && p.x < s.x + s.width + 260 && p.y < l.baseY && p.y > l.baseY - l.rise - 160) host.clear();
+      if (l.hand && this.ask[i] && p.x > this.ask[i]!.x - 220 && p.x < s.x + s.width + 260 && p.y < l.baseY + 2 && p.y > l.baseY - l.rise - 160) host.clear();
       if (l.hand || l.bends !== undefined) this.reaches(l, r, i, dt, host);
       this.sunk[i] = this.ask[i]?.broken ? (this.sunk[i] ?? 0) + dt : 0;
       if (l.after !== undefined) drowse(r, this.runs[l.after]);
@@ -73,6 +73,8 @@ export class FacePiece implements StagePiece {
         if (r.phase === 'breath') sound.breathIn(`face:${i}`, r.t / r.breath, r.breath - r.t, side);
         else if (ev === 'move') sound.breathOut(`face:${i}`, side);
       }
+      // (the open hand takes him up again, however often it has carried him down: he need not step off it first)
+      if (l.hand && l.ask === l.stone && ev === 'shut') r.on = false;
       const y = l.baseY - r.up, dy = y - s.y;
       if (dy) { if (l.gate) s.y = y; else this.move(s, l, y, dy, rides, host); }
       if (ev === 'move' && l.soon && (this.missed[i] ?? 0) >= l.soon.after) r.up = l.soon.up;
@@ -194,11 +196,14 @@ export class FacePiece implements StagePiece {
     if (this.flat[i]) high = 0;
     // (while they stand they are drawn over the hand half folded, whose own are behind them: its flat ones as well made eight)
     const fold = high < FOLD.lies ? undefined : high >= FOLD.half ? 0 : 1;
+    // (lying open, its arm goes down into the ground it lies in)
+    if (a === s) { ctx.save(); ctx.beginPath(); ctx.rect(s.x - 60, s.y - 200, s.width + 120, l.baseY + OPEN_HAND - s.y + 200); ctx.clip(); }
     drawGreatPalm(ctx, s.x, s.y, s.width, l.baseY + FACE.h, heard, fold);
+    if (a === s) ctx.restore();
     // (from as wide as the hole they draw together over the hand they belong to, where its half folded ones stand)
     const near = FOLD.close * Math.max(0, Math.min(1, (FOLD.open - high) / (FOLD.open - FOLD.stands)));
     if (high >= FOLD.stands && sh && top !== null) drawGreatTips(ctx, s.x + s.width * near, s.width * (1 - near), s.y - high, Math.min(s.y, sh.from + 80), Math.max(0, Math.min(1, 1 - (top - sh.to - TIPS.near) / (TIPS.seen - TIPS.near))), host.t);
-    if (sunk > SHINE.sinks) return;
+    if (sunk > SHINE.sinks || a === s) return;
     const foot = l.shines?.from ?? a.y + 460, fall = 0.5 * SHINE.g * sunk * sunk;
     ctx.save();
     // (it does not break off: it bends back and goes down into its hole, and stays in it: never over the rock beside it)
