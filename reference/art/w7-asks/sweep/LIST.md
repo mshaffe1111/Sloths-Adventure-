@@ -1,6 +1,6 @@
 # World 7 swept for flat, code-drawn shapes and hidden things (SCOUT-W6, 12-24, 3 PM ET)
 
-On World 7's tree 05dd587e7. He was stood along each level, at every flag, heart and find, Normal, both ways up; the drawing code read beside it. `thingsee.mjs` run on Normal.
+On World 7's tree 05dd587e7. He was stood along each level, at every flag, heart and find, Normal, both ways up; the drawing code read beside it. `thingsee.mjs` run on Normal, both ways up: 7-1 22 of 22 seen, 7-3 7 of 7, 7-4 33 of 36, 7-10 0 of 1.
 Not looked at: Easy, moments that need play (a head on the move, the Golem's second and third ring).
 
 **7-1** Nothing flat found. All flags, petals and the way out in front.
