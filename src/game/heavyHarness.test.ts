@@ -3,7 +3,7 @@ import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { layRoom, type BrinkRoom } from './direct/brinkLay.ts';
-import { HEAVY_ROOMS, HEAVY_TOY, heavyLayout, isRest, thornGateSpot } from './direct/heavyHarness.ts';
+import { HEAVY_ROOMS, HEAVY_TOY, heavyLayout, isRest, LINES_77, thornGateSpot } from './direct/heavyHarness.ts';
 import { GameEngine } from './engine.ts';
 import { chairToy } from './direct/chairsToy.ts';
 import { grayLook } from './pieces/grayPiece.ts';
@@ -180,4 +180,19 @@ test("the Thorn Gate's climb: a jump up into the vine, up it, off to the left an
 test('a gray stage shows a find that lies in plain sight as itself, and the Thorn Gate as the gate (a join left five leaves where the bear sat: 12-24)', () => {
   const sim = chairToy(HEAVY_TOY, (z) => heavyLayout(z), 'normal'), bear = (sim.e as unknown as { collectibles: Array<Parameters<typeof grayLook>[0]> }).collectibles.find((c) => c.findId === 'w7_keepsake')!;
   assert.equal(grayLook(bear), 'plain'); assert.equal(grayLook({ ...bear, type: 'thorn_gate' }), 'gate'); assert.equal(grayLook({ ...bear, type: 'heart' }), 'leaves');
+});
+
+test("Pokey's three lines: each once, in this order for whoever pushes the wrong way first, and time to read one before the next; none on the slope", () => {
+  for (const s of ['normal', 'easy'] as const) {
+    const sim = chairToy(HEAVY_TOY, (z) => heavyLayout(z), s), p = sim.p, w = (sim.e.pieces as Array<{ kind: string }>).find((k) => k.kind === 'roller') as unknown as RollerPiece, i = 1, X = w.rows[i].edges!.bounds[0], F = w.rows[i].edges!.base, r = w.stones.find((q) => q.row === i)!.r;
+    const from = (x: number, up: number) => Object.assign(p, { x: X + x, y: F - up, vx: 0, vy: 0, grounded: true, climbing: false }), said = (t: string) => sim.said.find((q) => q.text === t)?.t ?? NaN;
+    from(310, 240); for (let k = 0; k < 300 && r.phase !== 'fall'; k++) sim.frame({ right: true });
+    for (let k = 0; k < 400 && !(r.phase === 'sleep' && Math.abs(r.x + 26 - X - 360) < 2); k++) sim.frame({}); sim.frame({});
+    assert.ok(said(LINES_77.funny) > 0, `${s}: nothing about the laugh`);
+    from(410, 240); for (let k = 0; k < 90; k++) sim.frame({ left: true }); for (let k = 0; k < 240; k++) sim.frame({});
+    assert.ok(said(LINES_77.pull) - said(LINES_77.funny) >= 6, `${s}: ${(said(LINES_77.pull) - said(LINES_77.funny)).toFixed(1)} s after it`);
+    const rest = HEAVY_ROOMS.findIndex(isRest); Object.assign(p, { x: w.rows[rest].edges!.bounds[0] - 100, y: 1000, vx: 0, vy: 0 }); for (let k = 0; k < 10; k++) sim.frame({});
+    assert.ok(said(LINES_77.ledge) > 0); for (const t of Object.values(LINES_77)) assert.equal(sim.said.filter((q) => q.text === t).length, 1, t);
+    const slope = w.rows[HEAVY_ROOMS.findIndex((q) => q.n === 'arms')].edges!.bounds[0]; for (const b of heavyLayout(s).beats) for (const q of b.says ?? []) assert.ok(q.passX! <= slope, q.text);
+  }
 });

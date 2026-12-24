@@ -52,6 +52,10 @@ export const LEAN = {
   hollow: 12, opens: 0.5,
 } as const;
 
+/** the moments a line can wait on: he has walked round a stone and leans on its other side; one has laughed at him, whole, and lies where it lay before (DIRECT-62: SCOUT-W7's two lines) */
+export const STONE_MOMENTS = { round: 'stones:round', laughed: 'stones:laughed' } as const;
+export const stoneMoments = (beats: ReadonlyArray<{ rollers?: readonly RollerRow[] }>): string[] => (beats.some((b) => b.rollers?.some((r) => r.edges?.keeps)) ? Object.values(STONE_MOMENTS) : []);
+
 /** the breath of a row (s): the world's one breath (faceStone.ts) the first time he leans on a stone, `again` once he has woken it */
 export const leanBreath = (easy: boolean, met: number): number => (met ? LEAN.again[easy ? 'easy' : 'normal'] : breathNow(easy));
 /** what its face does in the breath: the first time, `him`, `other` (it looks at the stone beside it) and `hard` (a peep, and shut all the harder) in turn; after that a yawn, and now and then `hard` */

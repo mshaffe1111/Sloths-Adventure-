@@ -13,6 +13,8 @@
  */
 import { BIG_ROOM } from './brinkHarness.ts';
 import { layRoom, type BigRoom, type BrinkRoom } from './brinkLay.ts';
+import { DOT_LINES } from '../dotLinesData.ts';
+import { STONE_MOMENTS } from '../roller.ts';
 import { ARMS_77, ROOMS_77, type Way77 } from './rooms77.ts';
 import type { DirectLayout, Setting } from './lay.ts';
 
@@ -36,6 +38,9 @@ const REST = { w: 480, flag: 170 } as const;
  *  It stands early because whoever steps into it leaves the level at once: forty seconds are lost here, three minutes before the slope. `wide`: the walk is this much longer for it; the rest from the
  *  walk's start. The gate itself is the row `thornGate` (ENG-W6A), at thornGateSpot() */
 const GATE = { before: '2', wide: 380, ledge: [90, 300], up: 250, vine: 324, hangs: 70 } as const;
+/** POKEY'S THREE LINES (SCOUT-W7's w7-words.md, accepted by the lead 12-23; the words are dotLinesData.ts's). After the arms not a word */
+const line = (id: string): string => { const r = DOT_LINES.find((q) => q[0] === id); if (!r?.[4]) throw new Error(`7-7: no line '${id}' in dotLinesData.ts`); return r[4]; };
+export const LINES_77 = { pull: line('say.7-7.pull'), funny: line('say.7-7.funny'), ledge: line('say.7-7.ledge') } as const;
 /** the bear, in the middle of its shelf, in plain sight (its picture: plainFindArt.ts, ART-W6) */
 const BEAR = { x: 40, up: 230 } as const;
 const F = 1000, STEP = 80;
@@ -52,9 +57,14 @@ export function heavyLayout(_s: Setting, from = 0): DirectLayout {
     if (i === from) spawn = { x: X - 60, floor: F - r.enter };
     beats.push({ name: `room ${r.n}`, x0: x, x1: laid.x1, floors: [...ground, ...laid.floors, ...(gate ? [{ x0: x + GATE.ledge[0], x1: x + GATE.ledge[1], y: F - up - GATE.up, thin: 40, style: 'moss_stone' as const }] : [])], climbs: [...laid.climbs, ...(gate ? [{ x: x + GATE.vine, top: F - up - GATE.up, bottom: F - up - GATE.hangs }] : [])], rollers: laid.rollers, ...(rest ? { flags: [{ x: x + REST.flag, floor: F - up }] } : {}),
       ...(top ? { flags: [top], lookAlong: [{ at: top.x, floor: top.floor, path: [[X + ARMS_77.hollow[0], F - ARMS_77.hollow[1] - 100]], sideways: true as const }] } : {}),
+      // (as he comes to the shelf with the bear; 7.5 s to read: whoever runs by has the end of it on his first steps in room 6)
+      ...(isRest(r) ? { says: [{ x: X - 150, text: LINES_77.ledge, story: 'Pokey' as const, passX: laid.x1 + REST.w + 620 }] } : {}),
       ...(isRest(r) ? { finds: [{ id: 'w7_keepsake', x: X + BEAR.x, floor: F - BEAR.up, plain: true as const }] } : {}) });
     x = laid.x1; up = r.out - (r.arms?.down ?? 0);
   });
+  // (said once each, in whichever room it happens first; down on the slope he has other things to do)
+  const first = beats.find((b) => b.name === 'room 1')!, slope = beats.find((b) => b.name === 'room arms')!.x0;
+  first.says = [{ x: first.x0, text: LINES_77.funny, story: 'Pokey', on: STONE_MOMENTS.laughed, passX: slope }, { x: first.x0, text: LINES_77.pull, story: 'Pokey', on: STONE_MOMENTS.round, passX: slope }];
   beats.push({ name: 'the way out', x0: x, x1: x + 460, floors: [{ x0: x, x1: x + 460, y: F - up, style: 'moss_stone' }] });
   return { width: x + 460, height: 1800, spawn, exit: { x: x + 260, floor: F - up }, gray: true, beats };
 }
