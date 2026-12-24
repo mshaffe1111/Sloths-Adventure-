@@ -30,6 +30,13 @@ export function sunVine(how: 'straight' | 'leans', up = 90) {
   for (let t = 0; t < 30; t++) r.frame(how === 'straight' ? { up: r.p.y > V.top + 60 } : { right: true, press: t === 0, jump: t < 8 });
   return { held, petal: P.log.some((q) => q.what === 'petal' && (q.leaf ?? 0) >= 1000) };
 }
+/** he runs off the third tree's bough with his thumb down and keeps it down: where he is and where the shadow is, 1 s and 4 s after he is put back, and 1 s after a fresh push */
+export function sunOldThumb() {
+  const r = chairToy(SUN_TOY, (s) => sunLayout('all', s), 'normal'), P = (r.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'sun') as unknown as SunPiece, T = P.sun.row.trees[2], n = () => P.log.filter((q) => q.what === 'falls').length; r.p.x = T.x; r.p.y = T.y; r.p.vx = r.p.vy = 0;
+  for (let t = 0; t < 4; t++) r.frame({}); let t = 0; for (; t < 300 && !n(); t++) r.frame({ right: true });
+  const at = () => ({ x: Math.round(r.p.x - T.x), foot: Math.round(P.sun.foot), falls: n() }), go = (secs: number, right: boolean) => { for (let i = 0; i < secs * 30; i++) r.frame({ right }); return at(); };
+  return { one: go(1, true), four: go(3, true), up: go(0.1, false), fresh: go(0.2, true), then: go(2, false) };
+}
 /** he only hops, up and down on his first bough, for 40 s: does it get dark, and light again */
 export function sunHop() {
   const r = chairToy(SUN_TOY, () => sunLayout('all'), 'normal'), P = (r.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'sun') as unknown as SunPiece; let dark = false, light = false;

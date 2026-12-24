@@ -3,6 +3,7 @@
  * shadow is none. It never hurts him: who falls is back at his last tree, and the shadow with him, waiting for his thumb. Names no stage.
  */
 import { sound } from '../audio.ts';
+import { FreshThumb } from '../freshThumb.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import { Sun, SUN, type LastSun, type SunRow } from '../sunLeaves.ts';
 import type { Platform } from '../types.ts';
@@ -26,9 +27,10 @@ export class SunPiece implements StagePiece {
   private up_ = 0;
   /** the height he last stood at */
   private floor = 0;
+  private readonly fresh: FreshThumb;
   /** the trunk's shadow of the tree before, fading (looks only) */
   private fades: { ahead: number; wide: number; t: number } | null = null;
-  constructor(private readonly laid: SunLaid, host: PieceHost) { this.sun = new Sun(laid.row); this.floor = laid.row.trees[0].y; this.find(host); this.floors(); }
+  constructor(private readonly laid: SunLaid, host: PieceHost) { this.fresh = new FreshThumb(host); this.sun = new Sun(laid.row); this.floor = laid.row.trees[0].y; this.find(host); this.floors(); }
   private find(host: PieceHost): void { if (this.plats.length && host.platforms.includes(this.plats[0])) return; this.plats = this.laid.ids.map((id) => host.platforms.find((q) => q.id === id)!); }
   private floors(): void { this.plats.forEach((q, i) => { q.broken = !this.sun.holds(i); }); }
   private say(what: SunWhat, host: PieceHost, leaf?: number): void { this.log.push({ t: host.t, what, x: Math.round(host.player.x), ...(leaf !== undefined ? { leaf } : {}) }); }
@@ -45,7 +47,8 @@ export class SunPiece implements StagePiece {
     const over = p.grounded || p.vy < -620 ? -1 : S.leaves.findIndex((l) => l.is === 'folds' && Math.abs(p.x - l.row.x) < (l.row.w ?? SUN.wide) / 2 + 6 && p.y <= l.row.y + 4 && p.y > l.row.y - 210);
     const own = trees[S.tree], /* (the last way's ground ends under this bough) */ foot = Math.max(own.y, trees[S.tree - 1]?.ground ?? 0), home = on < 0 && p.x > own.x - (own.w ?? 150) / 2 - 60 && p.x < own.x + (foot > own.y ? SUN.past + 20 : (own.w ?? 150) / 2 + 60) && p.y < foot + 8 && p.y > own.y - 260;
     S.on = on;
-    S.step(dt, !!host.steer || p.vy < -100, over, home || (on < 0 && own.vine && Math.abs(p.x - own.vine.x) < 70 && p.y > own.vine.top - 120 && p.y < own.vine.bottom ? 'vine' : false));
+    // (a thumb still down from before he fell moves neither him nor the shadow)
+    S.step(dt, !this.fresh.holds() && (!!host.steer || p.vy < -100), over, home || (on < 0 && own.vine && Math.abs(p.x - own.vine.x) < 70 && p.y > own.vine.top - 120 && p.y < own.vine.bottom ? 'vine' : false));
     const last = trees.length - 1;
     // the end: he stands in the last patch of sun, it goes out, a star; then somebody small holds the leaves open for him, one after another
     const E = S.last, sun = S.row.last;
@@ -64,7 +67,7 @@ export class SunPiece implements StagePiece {
     this.floors();
     // under the lowest thing between his last tree and the next: gone
     const from = trees[S.tree], to = trees[S.tree + 1] ?? from;
-    if (p.y > Math.max(from.y, to.y) + (S.row.deep ?? 330)) { this.say('falls', host); this.back(); host.setBack(from.x, from.y); }
+    if (p.y > Math.max(from.y, to.y) + (S.row.deep ?? 330)) { this.say('falls', host); this.back(); host.setBack(from.x, from.y); this.fresh.setBack(); }
     // the view: him, more of what comes than of what is gone, and both ways, the low and the high. It stands still over one tree's question; up the last trunk it goes a leaf at a time
     if (p.grounded) this.floor = p.y;
     const tall = from.y - to.y > 500, mine = S.leaves.filter((l) => l.row.of === S.tree).map((l) => l.row.y), upright = host.view.h > host.view.w;
@@ -73,6 +76,7 @@ export class SunPiece implements StagePiece {
   }
   private back(): void { this.sun.again(); this.stood = -1; this.floors(); }
   respawn(): void { this.back(); }
+  holdsHim(): boolean { return this.fresh.holds(); }
 
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost): void {
     const S = this.sun, v = host.view;

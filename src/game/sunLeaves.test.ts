@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { FORKS } from './direct/sunHarness.ts';
 import { LastSun, Sun, SUN, sunFaults, type SunRow } from './sunLeaves.ts';
-import { sunAfterFall, sunHop, sunPlay, sunStand, sunVine } from '../../tools/inspect/sunGames.ts';
+import { sunAfterFall, sunHop, sunOldThumb, sunPlay, sunStand, sunVine } from '../../tools/inspect/sunGames.ts';
 
 const row: SunRow = { floor: 1000, trees: [{ x: 100, y: 1000, edge: 200 }, { x: 900, y: 1000, edge: 690 }], leaves: [{ x: 300, y: 1000, way: 'on' }, { x: 300, y: 800, way: 'up' }, { x: 600, y: 1000, way: 'on' }] };
 const run = (s: Sun, secs: number, thumb = true, over = -1) => { for (let i = 0; i < Math.round(secs * 30); i++) s.step(1 / 30, thumb, over, true); };
@@ -111,4 +111,7 @@ test('after a fall at any tree of the level, who looks 0.3 s before every hop ge
 });
 test('the petal beside the first vine: a straight climb goes by it, a leap that leans gets it', () => {
   assert.equal(sunVine('straight').petal, false); for (const up of [90, 150, 210, 280]) assert.equal(sunVine('leans', up).petal, true, `a leap from ${up} over the bough`);
+});
+test('put back with his thumb still down: he stands, and the shadow with him, till a fresh push', () => {
+  const q = sunOldThumb(); assert.equal(q.one.falls, 1); assert.deepEqual(q.four, q.one, 'the old thumb moved something'); assert.ok(q.fresh.x > q.four.x, 'a fresh push moves him'); assert.ok(q.then.foot > q.four.foot, 'and the shadow, a breath later');
 });
