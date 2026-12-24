@@ -9,8 +9,9 @@ import type { PieceHost, PieceHurt, PieceKind, PieceLayer, StagePiece } from '..
 import type { Platform } from '../types.ts';
 import { sound } from '../audio.ts';
 import { PHYS } from '../physics.ts';
-import { drawBar, drawBed, drawBreath, drawHead, drawHeadWindow, drawLamps, drawPlug, drawPost, drawTrap, drawWallFace } from '../headArt.ts';
-import { drawRoller, loadTwoHeads, twoHeadsReady } from '../twoHeadsArt.ts';
+import { drawBreath, drawHead, drawHeadWindow } from '../headArt.ts';
+import { drawBar, drawBed, drawLamps, drawPlug, drawPost, drawTrap, drawWallFace, loadHeadRound } from '../headRoundArt.ts';
+import { drawRoller, loadTwoHeads, SEAT, twoHeadsReady } from '../twoHeadsArt.ts';
 import { HEAD_MOMENTS, headOpens } from '../headMoments.ts';
 import { HEAD, Pair, shutOf, TWO, type Ball, type HeadEvent, type HeadLaid } from '../headRoll.ts';
 
@@ -43,7 +44,7 @@ export class HeadPiece implements StagePiece {
   private over = false; private met = -1;
 
   constructor(readonly row: HeadLaid, platforms: readonly Platform[], private readonly easy: boolean) {
-    loadTwoHeads(); this.pair = new Pair(row, easy); this.layers = row.second ? ['world', 'front', 'screen'] : ['world', 'front'];
+    loadTwoHeads(); loadHeadRound(); this.pair = new Pair(row, easy); this.layers = row.second ? ['world', 'front', 'screen'] : ['world', 'front'];
     const at = (id?: number) => platforms.filter((p) => p.id === id);
     this.tops = [...at(row.id), ...at(row.id2)]; this.plug = at(row.plug)[0]; this.traps = (row.traps ?? []).flatMap(at); this.gone = this.traps.map(() => 0);
     this.roofs = platforms.filter((p) => !this.tops.includes(p) && p.id !== row.plug && p.type === 'solid' && !p.broken);
@@ -92,7 +93,7 @@ export class HeadPiece implements StagePiece {
     if (this.plug && !this.plug.broken) for (const q of L) if (!this.plug.broken && q.k === 0 && (q.x - this.row.path[0].x) * this.row.path[0].way + HEAD.r > HEAD.open - 8) { this.plug.broken = true; this.say('plug', host); host.shake(0.3); sound.playCrumble(); for (let y = 0; y < HEAD.plug.high; y += 60) this.dust(this.plug.x + HEAD.plug.wide / 2, this.plug.y + y + 60, 3); }
     P.landings.forEach((l, i) => { if (l.open) this.gone[i] = Math.min(1, this.gone[i] + dt * 3.2); });
     L.forEach((q, n) => {
-      this.tops[n].x = q.x - WIDE / 2; this.tops[n].y = q.top; const w = this.looks[n], mine = n === this.who && this.on !== 'waits' && this.on !== 'done';
+      this.settles(q, dt); this.tops[n].x = q.x - WIDE / 2; this.tops[n].y = q.top; const w = this.looks[n], mine = n === this.who && this.on !== 'waits' && this.on !== 'done';
       // (the round one rolls evenly; the other in threes)
       w.rumble -= Math.abs(q.x - xs[n]);
       if (w.rumble < 0 && !q.air && Math.abs(q.vx) > 40) { const loud = mine ? 1 : this.near(q, host) * 0.8; w.rumble = n ? 45 : 52; if (n) this.beat = (this.beat + 1) % 3; if (loud > 0.1) sound.playLand((n ? (this.beat ? 0.1 : 0.2) : 0.14) * loud); }
@@ -219,13 +220,17 @@ export class HeadPiece implements StagePiece {
     if (!this.pair.two || !this.begun) return []; const a = v.x, b = v.x + v.w, c = v.y, d = v.y + v.h, low = v.h > v.w ? 150 : 116; // (under the signs at the top; and sideways clear of the thumbs' corners, where the drawn buttons are)
     return this.pair.balls.filter((q) => (q.n !== this.who || !this.riding) && !q.bed && !q.ended && (q.x < a - 20 || q.x > b + 20 || q.y < c - 20 || q.y > d + 20)).map((q) => ({ n: q.n, side: q.x < (a + b) / 2 ? -1 : 1, y: Math.max(low / v.zoom, Math.min(v.h > v.w ? v.h - 120 / v.zoom : v.h * 0.5, q.y - v.y)) }));
   }
+  /** the three-cornered one rocks to rest as it lies down: in its bed with a corner down, on a floor on its flat side (only how it looks: it is 128 high however it lies) */
+  private settles(q: Ball, dt: number) {
+    if (!q.n || !q.resting || q.glide || q.vx) return; const third = (2 * Math.PI) / 3, to = q.bed ? SEAT[1] : 0; q.turn += ((((to - q.turn) % third) + 1.5 * third) % third - third / 2) * Math.min(1, dt * 7);
+  }
   /** one of them: painted, or, till its picture is in, gray; `plain`: in its window */
   private one(ctx: CanvasRenderingContext2D, n: 0 | 1, x: number, y: number, turn: number, w: Look, plain = false) {
     if (!twoHeadsReady()) { drawHead(ctx, x, y, turn, w.open, w.look, plain ? 0 : w.press, plain ? 0 : w.oh, n); return; }
     drawRoller(ctx, n, x, y, turn, { open: w.open, look: w.look, press: plain ? 0 : w.press, oh: w.oh > 0.6 ? w.oh : 0, sorry: w.oh > 0.6 ? 0 : Math.min(1, w.sorry * 2), glad: w.glad });
   }
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
-    loadTwoHeads();
+    loadTwoHeads(); loadHeadRound();
     const b = this.ball, v = host.view, y0 = v.y - 200, y1 = v.y + v.h / v.zoom + 300, P = this.pair, sees = (y: number) => y >= y0 && y <= y1;
     if (layer === 'screen') { for (const q of this.behind(v)) { const o = P.balls[q.n], w = this.looks[q.n]; drawHeadWindow(ctx, q.side < 0 ? 40 / v.zoom : v.w - 40 / v.zoom, q.y, 1 / v.zoom, q.side, () => this.one(ctx, q.n, 0, 0, o.turn, w, true), o.asleep, this.t + q.n); } return; }
     if (layer === 'world') {
@@ -233,13 +238,13 @@ export class HeadPiece implements StagePiece {
         if (!sees(f.y)) return; const up = (k ? f.y - this.row.path[k - 1].y : 300) - HEAD.slab;
         if (!f.land) { drawPost(ctx, f.x - f.way * (shutOf(f) + HEAD.r + 15), f.y, up); drawLamps(ctx, f.x, f.y, f.way, k - b.k, this.t); return; }
         const i = P.landings.findIndex((l) => l.k === k), l = P.landings[i], mid = (f.land.beds[0] + f.land.beds[1]) / 2, half = Math.abs(f.land.beds[0] - f.land.beds[1]) / 2 + HEAD.r + 38; for (const s of [-1, 1]) drawPost(ctx, mid + s * half, f.y, up);
-        if (f.land.eyes) drawWallFace(ctx, f.land.rest, f.y, f.land.beds[0] < f.land.beds[1] ? l.eyes : [l.eyes[1], l.eyes[0]], l.yawn, this.gone[i], this.t);
-        drawTrap(ctx, f.land.rest, f.y, TWO.hole, HEAD.slab, this.gone[i]); f.land.beds.forEach((x, n) => { const q = P.balls[n]; drawBed(ctx, x, f.y, n as 0 | 1, !l.open && !q.bed && q.k === k ? 0.6 + 0.4 * Math.sin(this.t * 4) : 0); });
+        const turned = f.land.beds[0] > f.land.beds[1]; if (f.land.eyes) drawWallFace(ctx, f.land.rest, f.y, l.eyes, turned, l.yawn, this.gone[i], Math.max(-1, Math.min(1, (host.player.x - f.land.rest) / 200)), this.t);
+        drawTrap(ctx, f.land.rest, f.y, turned, TWO.hole, HEAD.slab, this.gone[i]); f.land.beds.forEach((x, n) => { const q = P.balls[n]; drawBed(ctx, x, f.y, n as 0 | 1, !l.open && !q.bed && q.k === k ? 0.6 + 0.4 * Math.sin(this.t * 4) : 0, q.bed && q.k === k && !this.taken[n] ? 'back' : 'whole'); });
       });
-      if (this.row.hollow !== undefined && sees(this.row.path[0].y)) { drawBed(ctx, this.row.path[0].x, this.row.path[0].y, 0, 0); drawBed(ctx, this.row.hollow, this.row.path[0].y, 1, 0); }
+      if (this.row.hollow !== undefined && sees(this.row.path[0].y)) { drawBed(ctx, this.row.path[0].x, this.row.path[0].y, 0, 0, !P.balls[0].k && P.balls[0].asleep ? 'back' : 'whole'); drawBed(ctx, this.row.hollow, this.row.path[0].y, 1, 0); }
       if (this.plug && !this.plug.broken) drawPlug(ctx, this.plug.x, this.plug.y, HEAD.plug.wide, HEAD.plug.high);
       // (the one he is on last: it goes in front as they roll round each other)
-      for (const q of [...P.balls].sort((c, d) => Number(c.n === this.who) - Number(d.n === this.who))) if (!this.taken[q.n] && sees(q.y)) { const w = this.looks[q.n]; this.one(ctx, q.n, q.x, q.y, q.turn, w); if (q.out >= 0 && !q.ended) drawBreath(ctx, q.x, q.y, q.out, q.look || 1); if (q.bed || (this.row.hollow !== undefined && !q.n && !q.k && q.asleep)) drawBed(ctx, q.x, q.floor().y, q.n, 0, true); }
+      for (const q of [...P.balls].sort((c, d) => Number(c.n === this.who) - Number(d.n === this.who))) if (!this.taken[q.n] && sees(q.y)) { const w = this.looks[q.n]; this.one(ctx, q.n, q.x, q.y, q.turn, w); if (q.out >= 0 && !q.ended) drawBreath(ctx, q.x, q.y, q.out, q.look || 1); if (q.bed || (this.row.hollow !== undefined && !q.n && !q.k && q.asleep)) drawBed(ctx, q.x, q.floor().y, q.n, 0, 'front'); }
       return;
     }
     this.row.path.forEach((f, k) => { if (f.bar && sees(f.y)) drawBar(ctx, f.x + f.way * f.bar, f.y - 2 * HEAD.r - 38, k ? this.row.path[k - 1].y + HEAD.slab : f.y - 300); });

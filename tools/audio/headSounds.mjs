@@ -36,7 +36,7 @@ const all = await page.evaluate(async () => {
 for (const [name, q] of Object.entries(all)) {
   const d = Buffer.from(q.pcm, 'base64'), h = Buffer.alloc(44);
   h.write('RIFF', 0); h.writeUInt32LE(36 + d.length, 4); h.write('WAVEfmt ', 8); h.writeUInt32LE(16, 16); h.writeUInt16LE(1, 20); h.writeUInt16LE(1, 22); h.writeUInt32LE(44100, 24); h.writeUInt32LE(88200, 28); h.writeUInt16LE(2, 32); h.writeUInt16LE(16, 34); h.write('data', 36); h.writeUInt32LE(d.length, 40);
-  if (!name.startsWith('for')) fs.writeFileSync(`${out}/${name}.wav`, Buffer.concat([h, d]));
+  fs.writeFileSync(`${out}/${name.replace('for comparison: ', '').replaceAll(' ', '-')}.wav`, Buffer.concat([h, d]));
   console.log(name, 'peak', q.peak, 'dB, loudest 0.4 s', q.loud, 'dB, over 500 Hz', q.hi, '%, strongest line', q.line, 'Hz; every 0.3 s', q.env.join(' '));
 }
 await b.close();

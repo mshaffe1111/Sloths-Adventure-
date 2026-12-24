@@ -6,6 +6,7 @@ import { layDirect, type DirectLayout } from './direct/lay.ts';
 import { HEADS_HARD, HEADS_TOY, headsHardLayout, headsHouseLayout, headsToyLayout } from './direct/headHarness.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { Ball, HEAD, TWO, place, type HeadRow } from './headRoll.ts';
+import { eyeStep, HEAD_ROUND_PARTS } from './headRoundArt.ts';
 import { anyHand, bringsDown, fetching, onHeads, rider, rides, type Toy } from '../../tools/inspect/headsPlay.ts';
 
 const BOTH = ['normal', 'easy'] as const, FREE = { vx: 0, vy: 0, air: false, asleep: false, bed: false, glide: null, hole: null, stun: 0, bumped: false, kept: null, edge: false, ended: false };
@@ -80,6 +81,16 @@ test('DOWN THROUGH THE HOLE, and no word from him: it goes for the open end of t
     Object.assign(b, { asleep: false, x: 1000 + from }); b.leaves(0); for (let i = 0; i < 400 && !(b.k === 1 && !b.air); i++) b.step(1 / 30, i === 3 ? word : 0);
     assert.equal(b.k, 1); assert.equal(b.dir, word || way, `${from} ${word}`); if (word) continue; let n = 0; while (!(b.y > 1100 && !b.air) && n++ < 400) b.step(1 / 30, 0); assert.ok(n < 400); assert.equal(b.dir, way);
   }
+});
+
+test('PAINTED ROUND THEM: every part is in the picture, whole and at two to one; the great eye opens by steps; the three-cornered one comes to rest with a corner down in its bed, on its flat side on a floor, and stays where it is', () => {
+  const need = ['wallFace', 'wallPupil', 'wallBrow', ...[0, 1, 2, 3].map((i) => `wallEye${i}`), ...[0, 1, 2].map((i) => `wallMouth${i}`), ...['bedBack', 'bedGlow', 'bedFront', 'trap'].flatMap((n) => [`${n}0`, `${n}1`]), 'lampGlow', 'lampDark', 'lampLit', 'barRod', 'barBlock', 'post', ...[0, 1, 2, 3].map((i) => `plug${i}`)];
+  for (const n of need) { const p = HEAD_ROUND_PARTS[n]; assert.ok(p && p[2] === 2 * p[6] && p[3] === 2 * p[7], n); } assert.deepEqual(Object.keys(HEAD_ROUND_PARTS).sort(), need.sort());
+  assert.deepEqual([0, 0.2, 0.6, 1].map(eyeStep), [0, 1, 2, 3]); const third = (2 * Math.PI) / 3, off = (a: number, to: number) => Math.abs((((a - to) % third) + 1.5 * third) % third - third / 2);
+  onHeads('ride', 'normal', () => {
+    const q = laid('ride', [2, 0], [3, 100], { two: true }); q.b.turn = 1.3; q.a.turn = 1.3; q.k.on = 'done'; const x = q.b.x; q.go(1); assert.ok(off(q.b.turn, 0) < 0.02 && q.b.x === x, `${q.b.turn}`);
+    const L = q.k.row.path[8].land!; Object.assign(q.b, { k: 8, x: L.beds[1], y: q.k.row.path[8].y - HEAD.r, bed: true, asleep: false, vx: 0, stun: 0 }); q.go(1); assert.ok(off(q.b.turn, Math.PI / 3) < 0.02, `${q.b.turn}`);
+  });
 });
 
 test('NOBODY IS LEFT FOR GOOD: one behind him goes after him, to the open ends; one he leaves asleep wakes, comes down to the floor over his and waits there at the edge, awake, and calls; he hops off, climbs up, on to it, and both are there: under 8 seconds', () => {
