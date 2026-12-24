@@ -3,7 +3,7 @@
  * one thing moves: the open hand, which turns up at the wrist and folds over the little stone, evenly. (And if he comes with nobody: it points back up the way, and there are eyes in that shadow.) Flat fills, nothing made a frame. Its paint comes later: the body, the
  * right hand, the left one open, half way, closed.
  */
-import { stoneArm, stoneCreeper, stoneFist, stoneGiant, stoneHollow, stonePalm, stonePoints } from './heavyStone.ts';
+import { stoneArm, stoneCreeper, stoneFist, stoneGiant, stoneHollow, stoneLies, stonePalm, stonePoints } from './heavyStone.ts';
 import { ARMS, type ArmsRow, type ArmsRun } from './stoneArms.ts';
 
 const INK = '#55555d', STONE = '#8f8f97', DEEP = '#7b7b84', SHADE = '#5f5f68', HAND = '#a3a3ab';
@@ -20,7 +20,8 @@ export function drawArmsBody(ctx: CanvasRenderingContext2D, a: ArmsRow, t: numbe
   // (where its eyes are: up the way he came down, or at him)
   const g = gaze(o), up = -g > 0 ? -g : 0, d = Math.max(-1, Math.min(1, (him.x - x) / 120)), dx = g < 0 ? g * 6 : d * 6 * g, dy = g < 0 ? -2 * up : 4 * g, hand = pointing(o).wrist;
   const arm = [[x - 30, f - 232], [x - 66 - 10 * o.point, f - 96 - 34 * o.point], [x + (o.point ? hand[0] + 6 : -52), f + (o.point ? hand[1] : -30)]] as const;
-  if (stoneGiant(ctx, x, f, o.point, [dx, dy])) stoneArm(ctx, ...arm);
+  // (carved, his wrist comes down on to the hand that lies there)
+  if (stoneGiant(ctx, x, f, o.point, [dx, dy])) stoneArm(ctx, arm[0], arm[1], o.point ? arm[2] : [x - 47, f - 13]);
   else {
   ctx.lineWidth = 3; ctx.strokeStyle = INK;
   ctx.fillStyle = DEEP; round(ctx, x - 60, f - 300, 270, 302, 64); ctx.fill(); ctx.stroke();
@@ -90,6 +91,8 @@ export function drawPointing(ctx: CanvasRenderingContext2D, a: ArmsRow, o: ArmsR
 export function drawLeftHand(ctx: CanvasRenderingContext2D, a: ArmsRow, u: number) {
   // (flat on the floor it is seen from its edge; it turns its broad side as it comes up)
   const { wrist, knuckle, tip } = leftHand(u), x = a.x, f = a.floor, thick = 14 + 13 * Math.min(1, u * 2.5);
+  // (open on the floor it is a hand lying there; as it begins to turn, its broad side)
+  if (u < 0.05 && stoneLies(ctx, x, f)) return;
   if (stonePalm(ctx, [x + wrist[0], f + wrist[1]], [x + knuckle[0], f + knuckle[1]], [x + tip[0], f + tip[1]], thick)) return;
   ctx.lineCap = ctx.lineJoin = 'round';
   for (const [w, c] of [[thick, INK], [thick - 5, HAND]] as const) { ctx.strokeStyle = c; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(x + wrist[0], f + wrist[1]); ctx.lineTo(x + knuckle[0], f + knuckle[1]); ctx.lineTo(x + tip[0], f + tip[1]); ctx.stroke(); }

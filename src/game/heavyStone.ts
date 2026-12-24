@@ -48,11 +48,13 @@ export function stoneGiant(g: G, x: number, floor: number, eyes: number, look: P
 export function stoneArm(g: G, shoulder: P, elbow: P, wrist: P): boolean { if (!loadHeavy()) return false; hang(g, 'upper', shoulder, elbow, 139); hang(g, 'fore', elbow, wrist, 67); return true; }
 /** the hand that closes: wrist, knuckles, tips; `thick` px (27 as it is carved) */
 export function stonePalm(g: G, wrist: P, knuckle: P, tip: P, thick: number): boolean { if (!loadHeavy()) return false; const k = thick / 27; reach(g, 'fingers', knuckle, tip, 47, k); reach(g, 'palm', wrist, knuckle, 46, k); return true; }
-/** the same hand, one finger out; `u`: how far it has come (0..1) */
+/** the same hand open on the floor, its palm up: 14 px over it, where Pokey walks; (x, floor) the hollow's middle */
+export function stoneLies(g: G, x: number, floor: number): boolean { if (!loadHeavy()) return false; put(g, 'lies', x, floor); return true; }
+/** the same hand, one finger out, toward the left; `u`: how far it has come (0..1) */
 export function stonePoints(g: G, wrist: P, knuckle: P, tip: P, u: number): boolean {
   if (!loadHeavy()) return false;
-  reach(g, 'index', [knuckle[0], knuckle[1] - 4 * u], tip, 50); if (u > 0.05) reach(g, 'stub', [knuckle[0] - 4, knuckle[1] + 8 * u], [knuckle[0] - 20, knuckle[1] + 12 * u], 18, u);
-  reach(g, 'palm', wrist, knuckle, 46, (14 + 14 * u) / 27); return true;
+  const left = (n: string, a: P, b: P) => { g.save(); g.translate(a[0], a[1]); g.rotate(Math.atan2(b[1] - a[1], b[0] - a[0]) - Math.PI); g.scale(1, 0.55 + 0.45 * u); put(g, n, 0, 0); g.restore(); };
+  left('index', knuckle, tip); left('points', wrist, knuckle); return true;
 }
 /** the hand a stone stops against: its upper left */
 export function stoneFist(g: G, x: number, y: number): boolean { if (!loadHeavy()) return false; put(g, 'fist', x, y); return true; }

@@ -19,8 +19,11 @@ const own = (r: (typeof rows)[number]) => { const x = r.edges!.bounds[0], v = (r
 test('the great hand and its rooms in the ruled order, each the proved one, moved along and nothing else; the rest and its flag before the judged one', () => {
   assert.deepEqual(HEAVY_ROOMS.map((q) => q.n), ['hand', '1', '2', '3', '4', 'rest', '6', 'arms']);
   HEAVY_ROOMS.forEach((q, i) => assert.equal(own(rows[i]), own(layRoom(q, 500, 1000).rollers[0]), `room ${q.n}`));
-  const rest = HEAVY_ROOMS.findIndex(isRest), flags = heavyLayout('normal').beats.flatMap((b) => b.flags ?? []);
-  assert.ok(flags.length === 2 && flags[0].x > rows[rest].edges!.bounds[1] + 60 && flags[0].x < rows[rest + 1].edges!.bounds[0] - 60);
+  const rest = HEAVY_ROOMS.findIndex(isRest), L = heavyLayout('normal'), flags = L.beats.flatMap((b) => b.flags ?? []).map((f) => f.x), door = (n: string) => rows[HEAVY_ROOMS.findIndex((q) => q.n === n)].edges!.bounds;
+  assert.ok(flags.some((x) => x > rows[rest].edges!.bounds[1] + 60 && x < rows[rest + 1].edges!.bounds[0] - 60), 'one at the rest');
+  // (the lead's rule: a lost life never costs more than some 30 s. After every second room, on the slope's top, behind its wall)
+  assert.ok(flags.some((x) => x > door('1')[1] && x < door('2')[0] - 90) && flags.some((x) => x > door('3')[1] && x < door('4')[0] - 90) && flags.some((x) => x > door('arms')[1] && x < door('arms')[1] + 90));
+  [0, ...flags].forEach((x, k, all) => { if (k) assert.ok(x - all[k - 1] > 0 && x - all[k - 1] < 2300, `${x - all[k - 1]} px between two flags`); }); assert.ok(L.exit!.x - flags.at(-1)! < 2000 && flags.every((x) => Math.abs(x - thornGateSpot().x) >= 200));
 });
 
 test('room 1: he comes up behind the little one the way he walks, so the push that offers itself is the wrong edge', () => {

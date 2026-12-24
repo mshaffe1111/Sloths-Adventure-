@@ -43,6 +43,9 @@ const GATE = { before: '2', wide: 380, ledge: [90, 300], up: 250, vine: 324, han
 /** POKEY'S THREE LINES (SCOUT-W7's w7-words.md, accepted by the lead 12-23; the words are dotLinesData.ts's). After the arms not a word */
 const line = (id: string): string => { const r = DOT_LINES.find((q) => q[0] === id); if (!r?.[4]) throw new Error(`7-7: no line '${id}' in dotLinesData.ts`); return r[4]; };
 export const LINES_77 = { pull: line('say.7-7.pull'), funny: line('say.7-7.funny'), ledge: line('say.7-7.ledge') } as const;
+/** FLAGS (the lead's rule, 12-24: a lost life never costs more than some 30 s of what he has done): on the walk after every second room this far before the next one's door (px), at the rest, on top of the slope,
+ *  and on the flat behind the slope's wall, this far past it. Under 2,300 px from one to the next, under 2,000 from the last to the door; 200 and more from the Thorn Gate */
+const FLAG = { before: ['2', '4'], door: 120, past: 45 } as const;
 /** the bear, in the middle of its shelf, in plain sight (its picture: plainFindArt.ts, ART-W6) */
 const BEAR = { x: 600, up: 230 } as const;
 const F = 1000, STEP = 80;
@@ -59,8 +62,8 @@ export function heavyLayout(_s: Setting, from = 0): DirectLayout {
     // (at the top of the slope a flag, and ONE LOOK DOWN IT to the hollow he has to run to: upright he can't see it from there. Once, any press ends it, never after a put-back: the lead, 12-23)
     const top = r.slope ? { x: X - 60, floor: F - r.enter } : null;
     if (i === from) spawn = { x: X - 60, floor: F - r.enter };
-    beats.push({ name: `room ${r.n}`, x0: x, x1: laid.x1, floors: [...ground, ...laid.floors, ...(gate ? [{ x0: x + GATE.ledge[0], x1: x + GATE.ledge[1], y: F - up - GATE.up, thin: 40, style: 'moss_stone' as const }] : [])], climbs: [...laid.climbs, ...(gate ? [{ x: x + GATE.vine, top: F - up - GATE.up, bottom: F - up - GATE.hangs }] : [])], rollers: gate ? laid.rollers.map((q) => ({ ...q, edges: { ...q.edges!, walk: { from: x - 40, over: 40 } } })) : laid.rollers, ...(rest ? { flags: [{ x: x + REST.flag, floor: F - up }] } : {}),
-      ...(top ? { flags: [top], lookAlong: [{ at: top.x, floor: top.floor, path: [[X + ARMS_77.hollow[0], F - ARMS_77.hollow[1] - 100]], sideways: true as const }] } : {}),
+    beats.push({ name: `room ${r.n}`, x0: x, x1: laid.x1, floors: [...ground, ...laid.floors, ...(gate ? [{ x0: x + GATE.ledge[0], x1: x + GATE.ledge[1], y: F - up - GATE.up, thin: 40, style: 'moss_stone' as const }] : [])], climbs: [...laid.climbs, ...(gate ? [{ x: x + GATE.vine, top: F - up - GATE.up, bottom: F - up - GATE.hangs }] : [])], rollers: gate ? laid.rollers.map((q) => ({ ...q, edges: { ...q.edges!, walk: { from: x - 40, over: 40 } } })) : laid.rollers, ...(rest ? { flags: [{ x: x + REST.flag, floor: F - up }] } : FLAG.before.some((n) => n === r.n) ? { flags: [{ x: X - FLAG.door, floor: F - up }] } : {}),
+      ...(top ? { flags: [top, { x: X + r.w + FLAG.past, floor: F - r.out }], lookAlong: [{ at: top.x, floor: top.floor, path: [[X + ARMS_77.hollow[0], F - ARMS_77.hollow[1] - 100]], sideways: true as const }] } : {}),
       // (as he comes to the shelf with the bear; 7.5 s to read: whoever runs by has the end of it on his first steps in room 6)
       ...(isRest(r) ? { says: [{ x: X - 150, text: LINES_77.ledge, story: 'Pokey' as const, passX: laid.x1 + REST.w + 620 }] } : {}),
       ...(isRest(r) ? { finds: [{ id: 'w7_keepsake', x: X + BEAR.x, floor: F - BEAR.up, plain: true as const }] } : {}) });
