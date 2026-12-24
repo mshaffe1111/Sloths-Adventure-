@@ -24,7 +24,7 @@
 **After it:** the talk, the photograph, the card with three stars and 20,000 points, 2,000 more a heart (it said SCORE 0), World 8.
 **The words** are Matt's yes to all eight points (REPORTED by the lead, 1:25 PM ET, 12-24): in their own places, no switch, the old ones gone.
 **The paint** is ART-W6's (t-art-w6 1401235ac and 52c777af7), merged by three-way against 9bc10f538. His face stands on the map, on his cards and beside his name too (`golem-crest.webp`, laid together from the same carving).
-**Out:** the old fight (his row in bossDefs.ts, lairGolem.ts, lairGolemObjects.ts, the crystal look, his lines on cards, his tests). **Kept:** giantArt.ts (3-3's walk) and golemSprite.ts (he stands small and blue in two old scenes, see below). The gray drawings stay as what is shown if a picture does not load.
+**Out:** the old fight (his row in bossDefs.ts, lairGolem.ts, lairGolemObjects.ts, the crystal look, his lines on cards, his tests). **Kept:** giantArt.ts (3-3's walk). The gray drawings stay as what is shown if a picture does not load.
 
 ### Played whole in the real app by a finger, from map to map, no page error
 | Play | On | What came of it |
@@ -49,7 +49,7 @@ On 15a043622: types; 821 tests of 76 files near it, three red, none of them 7-10
 
 ### Not done, not known
 - **The whole suite has not run on this hash.** No real phone. READ-1 has not played it.
-- He still stands small, blue and with a hammer in two scenes: World 7's arrival ("something very large began to speak", a shadow) and the ten guardians on the wall before World 10; and on his page in the satchel (`journalCardsData.ts` guardian_7). That is ART-W6's paint, not mine to invent.
+- (Done since: see "The old blue Golem is gone" at the end.)
 
 ## READ-1's four finds (f440ad823), cured
 | Find | Now |
@@ -150,3 +150,15 @@ ART-W6's (t-art-w6 2851fba42, `reference/art/w7-hall`): what a sideways screen s
   - **Not run in it: `src/game/groundSeams.test.ts` to `src/game/zones.test.ts`**, all straight in `src/game/`. golemFight, giantBoss, stageBackdrops, storyDirect and victoryScenes are among them; the near tests (390 of 390 on this hash) are not a stand-in for the rest.
   - The lead: the rest runs when Matt starts us again, best on World 7's joined base. In groups with a total each: the whole list in one command outlasts a two-hour limit, and a cut-off run looks like a green one unless its closing totals are looked for.
   - Neither fb23261912fd8d47ea934fa755e9c29d09d942cf (the hall's walls) nor 32c5c236e213cc293708efc258a5660458e1cb4f (two catalog rows) has had the whole suite.
+
+## The old blue Golem is gone (the lead, 2:06 PM ET 12-24; written 2:23 PM ET)
+
+Picture: `old-golem-gone.jpg` (before above, after below).
+
+- One small picture of ART-W6's carved Golem, his parts laid together by golemStone.ts ($0, no new paint): `src/assets/w7/golem-small.webp`, drawn by `golemSmall.ts`.
+- Where: his satchel card; the ten on the fortress wall before World 10; the shadow in World 7's arrival (bigger, his cracks faint in the dark, his eyes open); and two places not on the list: the ten shadows that end the opening story, and the ten on the wall in the ending ("I have waited a thousand years for—").
+- Found on the way: the ten on the fortress wall hung in the air beside it. Their places were measured on the painting but never pinned to it. Pinned now, their feet on the ledge, both ways up.
+- Deleted: golemSprite.ts, golemAtlasData.ts, its test, golem-atlas.webp (220 KB), his three story frames, his catalogue rows; and `colCrystal`, the crystal column of his old fight, which nobody has drawn since that fight went. (artUse.test.ts was red for it on 15a043622: not in my near list then, in it now.)
+- NEEDS NEW PAINT, not a cut: the ending card "He talks the slowest at the council now. The others wait." (`src/assets/story/cards/stone-golem.webp`). It is one flat painting of a council, and the golem in it is green and mossy with a sloth-like body, seated with his back to us. No cut of ours turns his back or sits at that table.
+- Left alone: the three old frames' pixels still lie in the shared story pages guard-0 and guard-1 (never drawn; taking them out means saving the other guardians' paintings again, a little worse), and `src/assets/w6to10/bosses/golem-anim.webp`, which does not ship.
+- In the opening his shadow is a plain block among ten murky shapes, as murky as before.

@@ -20,7 +20,7 @@ import { reaverSprite } from './reaverSprite.ts';
 import { sovereignSprite } from './sovereignSprite.ts';
 import { drakeSprite } from './drakeSprite.ts';
 import { ironclawSprite } from './ironclawSprite.ts';
-import { golemSprite } from './golemSprite.ts';
+import { drawGolemSmall } from './golemSmall.ts';
 import { thornbarkSprite } from './thornbarkSprite.ts';
 import { drawW4 } from './w4Art.ts';
 import { drawSkyPush } from './sovereignArt.ts';
@@ -35,8 +35,8 @@ import { cachedLinearGradient, cachedRadialGradient } from './gradCache.ts';
 const AURA_GLOW = [[0, '#fecaca'], [0.55, '#ef4444'], [1, 'rgba(239,68,68,0)']] as const;
 const OPEN_GLOW = [[0, 'rgba(255,255,255,0.95)'], [0.35, 'rgba(253,224,71,0.7)'], [1, 'rgba(251,146,60,0)']] as const;
 
-/** the bosses that have a painted version */
-const PAINTED: Record<number, PaintedBoss> = { 1: venomRig, 2: crocSprite, 3: prowlerSprite, 4: sovereignSprite, 5: queenSprite, 6: reaverSprite, 7: golemSprite, 8: monarchSprite, 9: drakeSprite, 10: ironclawSprite };
+/** the bosses that have a painted version (none for 7: nobody fights the Golem as a boss, and he sits: golemSmall.ts) */
+const PAINTED: Record<number, PaintedBoss> = { 1: venomRig, 2: crocSprite, 3: prowlerSprite, 4: sovereignSprite, 5: queenSprite, 6: reaverSprite, 8: monarchSprite, 9: drakeSprite, 10: ironclawSprite };
 
 /** the poses the painted bosses strike on the story cards: calm, angry (while it speaks its threat) and beaten */
 const CARD_POSES: Record<number, [string, string, string]> = {
@@ -46,7 +46,6 @@ const CARD_POSES: Record<number, [string, string, string]> = {
   4: ['glide', 'alert', 'dead'],
   5: ['idle', 'screech', 'dead'],
   6: ['idle', 'roar', 'deadheap'],
-  7: ['march1', 'roar', 'defeat2'],
   8: ['fl_1', 'screech', 'deadcollapse'],
   9: ['idle', 'enrage', 'petrified'],
   10: ['idle', 'roar', 'fallen'],
@@ -54,6 +53,7 @@ const CARD_POSES: Record<number, [string, string, string]> = {
 
 /** draws the painted version of a boss for a story card (feet at the origin, facing right); false if this world has none or it is still loading */
 export function drawPaintedCardBoss(ctx: CanvasRenderingContext2D, world: number, angry: boolean, beaten: boolean): boolean {
+  if (world === 7) return drawGolemSmall(ctx);
   const painted = PAINTED[world];
   const poses = CARD_POSES[world];
   if (!painted || !poses) return false;
