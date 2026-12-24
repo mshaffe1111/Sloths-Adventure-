@@ -173,7 +173,9 @@ export function build64(s: Setting): DirectLayout {
     return { n: 'stilt' as const, x, b: q.y + 14, w: 18, foot: under + 6, v: (i % 2) as 0 | 1 };
   }));
   // (and the timbers the wreck lies on: the boat over his head, the deck's far end; he walks between them)
-  const props = ([[8760], [9010], [9260], [9492], [2494], [2546], [HALF_64.dive[0] + 26, HALF_64.dive[2]], [HALF_64.dive[1] - 26, HALF_64.dive[2]], [HALF_64.door[0] + 24, HALF_64.door[2]], [HALF_64.door[1] - 32, HALF_64.door[2]]] as Array<[number, number?]>).map(([x, up = 440], i) => {
+  const props = ([[8760], [9010], [9260], [9492], [2494], [2546], [HALF_64.dive[0] + 26, HALF_64.dive[2]], [HALF_64.dive[1] - 26, HALF_64.dive[2]], [HALF_64.door[0] + 24, HALF_64.door[2]], [HALF_64.door[1] - 32, HALF_64.door[2]],
+    // (and what the mud held up: dug away, the wreck stands on these; and the ribs over the two valleys. READ-1)
+    [WALLS_64.stern.x0 + 24, 380], [WALLS_64.stern.x1 - 24, 380], [RIBS_64.near[0] + 26, 340], [RIBS_64.near[1] - 26, 340], [RIBS_64.far[0] + 26, 300], [RIBS_64.far[1] - 26, 300]] as Array<[number, number?]>).map(([x, up = 440], i) => {
     const under = Math.max(...every.filter((g) => g.thin === undefined && x > g.x0 && x < g.x1).map((g) => Y64.bed - g.y));
     return { n: 'stilt' as const, x, b: y(up), w: 24, foot: y(under) + 6, v: (i % 2) as 0 | 1 };
   });
