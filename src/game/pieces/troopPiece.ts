@@ -7,7 +7,7 @@ import { HANG_DROP } from '../rope.ts';
 import { drawMonkey } from '../troopArt.ts';
 import { drawHeroSloth } from '../vectorArt.ts';
 import { sound } from '../audio.ts';
-import { TROOP, caughtBy, eyesOpen, flown, onward, flyStep, handsAt, hangAt, throwAt, wayAt, type Fly, type MonkeyRow, type TroopRow } from '../troop.ts';
+import { TROOP, caughtBy, eyesOpen, flown, onward, flyStep, leanIn, handsAt, hangAt, throwAt, wayAt, type Fly, type MonkeyRow, type TroopRow } from '../troop.ts';
 
 /** what happened, for the toy's page and the tests */
 export interface TroopLog { t: number; what: 'catch' | 'throw' | 'miss' | 'down' | 'asks' | 'back'; who: number }
@@ -28,7 +28,7 @@ export class TroopPiece implements StagePiece {
   /** what is left between its hands and his as it draws him in */
   private off = { x: 0, y: 0 };
   /** who would catch him, let go about now (-1 nobody): it opens its eyes wide and holds up its hands */
-  private next = -1;
+  next = -1;
   /** ... and one of the other troop, who holds up its hands too */
   private bait = -1;
   private up: number[];
@@ -37,7 +37,12 @@ export class TroopPiece implements StagePiece {
   private fresh = false;
   /** falls since he last got on, and the furthest he has got */
   private falls = 0;
+  /** nobody he may go to is in reach of a plain swing: that one rocks herself from side to side (lean!) */
+  private rocks = -1;
   private gloat = 0;
+  private easy = false;
+  /** he has flicked a little too soon: it holds on to him till this time at the most, for the moment */
+  kept = 0;
   private best = -1;
   private t = 0;
   private cam = { x: 0, y: 0, t: -9 };
@@ -50,20 +55,22 @@ export class TroopPiece implements StagePiece {
   private say(what: TroopLog['what'], who: number) { this.log.push({ t: this.t, what, who }); }
   private take(i: number, hx: number, hy: number, dir: number) {
     const m = this.row.monkeys[i];
-    this.by = i; this.fly = null; this.next = -1; this.fresh = true; this.gloat = 0; this.lean = 0; this.phase = dir > 0 ? 0 : Math.PI;
+    this.by = i; this.fly = null; this.next = -1; this.fresh = true; this.gloat = 0; this.kept = 0; this.lean = 0; this.phase = dir > 0 ? 0 : Math.PI;
     const h = handsAt(m, hangAt(this.phase, 0));
+    const on = onward(this.row.monkeys, i), far = on.find((k) => !this.row.monkeys[k].back && !this.row.monkeys[k].sits);
+    this.rocks = far !== undefined && !Array.from({ length: 40 }, (_, k) => flown(this.row.monkeys, i, throwAt(m, (k / 40) * Math.PI * 2, 0), 0).by).some((q) => on.includes(q)) ? far : -1;
     this.off.x = hx - h.x; this.off.y = hy - h.y;
     if (i > this.best) { this.best = i; this.falls = 0; }
     this.say('catch', i); sound.playVineGrab();
   }
 
   step(dt: number, host: PieceHost) {
-    this.t = host.t;
+    this.t = host.t; this.easy = host.easy;
     const p = host.player, rows = this.row.monkeys, thumb = host.held ?? { steer: 0, jump: false }, flick = thumb.jump && !this.pressed;
     this.pressed = thumb.jump;
     if (this.by >= 0) {
       const m = rows[this.by], w = (Math.PI * 2) / this.beat;
-      this.lean = Math.max(0, Math.min(1, this.lean + (thumb.steer ? TROOP.leanOn : -TROOP.leanOff) * dt));
+      this.lean = leanIn(this.lean, thumb.steer, dt);
       this.phase = (this.phase + w * dt) % (Math.PI * 2);
       const k = Math.exp(-TROOP.draw * dt);
       this.off.x *= k; this.off.y *= k;
@@ -73,21 +80,27 @@ export class TroopPiece implements StagePiece {
         if ((this.gloat += dt) < TROOP.gloats) return this.hold(host, dt);
         const to = rows[this.from], a = handsAt(m, hangAt(this.phase, 0)), s = TROOP.backIn, x = to.x, y = to.y + TROOP.L;
         this.fly = { x: a.x, y: a.y, vx: (x - a.x) / s, vy: (y - a.y) / s - (TROOP.g * s) / 2 };
-        const me = this.by; this.freeAt[me] = host.t + 1.2; this.freeAt[this.from] = 0; this.by = -1; this.next = -1; this.turn = 0; this.from = me; this.say('back', me); sound.playWhoosh();
+        const me = this.by; this.freeAt[me] = host.t + 1.2; this.freeAt[this.from] = 0; this.by = -1; this.next = -1; this.turn = 0; this.from = me; this.falls++; this.say('back', me); sound.playWhoosh();
         return this.hold(host, dt);
       }
       // (only one further on asks for him: the one he came from still catches him, and says nothing)
       this.next = this.bait = -1;
       const on = onward(rows, this.by);
       for (const s of [0, 0.25, 0.5, 0.75, 1].map((q) => (q * TROOP.sees * this.beat) / TROOP.T)) {
-        const by = flown(rows, this.by, throwAt(m, this.phase + w * s, this.lean), host.t + s).by;
+        const by = flown(rows, this.by, throwAt(m, this.phase + w * s, leanIn(this.lean, thumb.steer, s)), host.t + s).by;
         if (by < 0 || !on.includes(by)) continue;
         if (rows[by].back) this.bait = by; else if (this.next < 0) this.next = by;
       }
       // (he is caught in the very middle of a moment: nobody holds up hands for that one, there is no time to see them; whoever is quick may have it all the same)
       if (this.next < 0) this.fresh = false; else if (this.fresh) this.next = -1;
       if (this.next >= 0 && heard < 0) this.log.push({ t: host.t, what: 'asks', who: this.next });
-      if (flick) {
+      const nowTo = flown(rows, this.by, throwAt(m, this.phase, this.lean), host.t).by, lands = on.includes(nowTo) && !rows[nowTo].back;
+      if (flick && !lands && !on.includes(nowTo)) {
+        // (is there a moment coming, soon enough? then: wait ... now)
+        for (let s = 0.05; s <= TROOP.keeps && !this.kept; s += 0.05) { const q = flown(rows, this.by, throwAt(m, this.phase + w * s, leanIn(this.lean, thumb.steer, s)), host.t + s).by; if (on.includes(q) && !rows[q].back) this.kept = host.t + s + 0.1; }
+      }
+      if (this.kept ? lands || host.t > this.kept : flick) {
+        this.kept = 0;
         this.fly = throwAt(m, this.phase, this.lean);
         this.fly.x += this.off.x; this.fly.y += this.off.y;
         this.from = this.by; this.freeAt[this.by] = host.t + TROOP.after; this.by = -1; this.next = -1; this.turn = 0;
@@ -122,23 +135,24 @@ export class TroopPiece implements StagePiece {
   }
 
   /** one swing there and back, for him now (s) */
-  get beat(): number { return TROOP.T * Math.min(TROOP.slowest, TROOP.slow ** Math.floor(this.falls / TROOP.misses)); }
+  get beat(): number { return TROOP.T * Math.min(TROOP.slowest, TROOP.slow ** Math.floor((this.falls + (this.easy ? 1 : 0)) / TROOP.misses)); }
 
   /** the picture holds him, the bough he hangs from, and whoever is a throw away */
   private look(host: PieceHost) {
     if (!this.holdsHim()) return;
     const rows = this.row.monkeys, m = rows[this.by >= 0 ? this.by : this.from], p = host.player;
-    BOX.x0 = Math.min(m.x - 130, p.x - 40); BOX.x1 = Math.max(m.x + 130, p.x + 40); BOX.y0 = Math.min(m.y - 10, p.y - 110); BOX.y1 = Math.max(m.y + TROOP.L + 95, p.y + 6);
+    BOX.x0 = m.x - 180; BOX.x1 = m.x + 180; BOX.y0 = Math.min(m.y - 10, p.y - 110); BOX.y1 = Math.max(m.y + TROOP.L + 95, p.y + 6);
     // (everyone he may go on to from here)
     for (const k of onward(rows, rows.indexOf(m))) { const q = rows[k]; BOX.x0 = Math.min(BOX.x0, q.x - (q.sits ? q.sits : 60)); BOX.x1 = Math.max(BOX.x1, q.x + 70); BOX.y0 = Math.min(BOX.y0, q.y - (q.sits ? 110 : 16)); }
     host.frame(BOX);
   }
   /** the picture stands on the two of them, and he moves in it: it goes over to them slowly, and never swings with him */
   layView(host: PieceHost, cam: { x: number; y: number }) {
+    if (!this.holdsHim()) return;
     const v = host.view, dt = Math.min(0.1, Math.max(0, host.t - this.cam.t));
     if (host.t - this.cam.t > 0.3) { this.cam.x = cam.x; this.cam.y = cam.y; }
     this.cam.t = host.t;
-    const x = (BOX.x0 + BOX.x1) / 2 - v.w / 2, y = v.h > v.w ? BOX.y0 - (v.h - (BOX.y1 - BOX.y0)) * 0.4 : (BOX.y0 + BOX.y1) / 2 - v.h / 2, k = 1 - Math.exp(-3.4 * dt);
+    const x = (BOX.x0 + BOX.x1) / 2 - v.w / 2, y = v.h > v.w ? BOX.y0 - (v.h - (BOX.y1 - BOX.y0)) * 0.4 : (BOX.y0 + BOX.y1) / 2 - v.h / 2, k = 1 - Math.exp(-5 * dt);
     this.cam.x += (x - this.cam.x) * k; this.cam.y += (y - this.cam.y) * k;
     cam.x = Math.max(0, this.cam.x); cam.y = Math.min(this.tall - v.h, this.cam.y);
   }
@@ -190,9 +204,9 @@ export class TroopPiece implements StagePiece {
     this.row.monkeys.forEach((m, i) => {
       if (m.x < v.x - 260 || m.x > v.x + v.w + 260 || m.y > v.y + v.h + 60 || m.y < v.y - 320) return;
       if (m.sits) return this.sitter(ctx, m, this.up[i], p, host.t);
-      const has = i === this.by, a = has ? hangAt(this.phase, this.lean) : 0.05 * Math.sin(host.t * 1.3 + i * 2), up = has ? 1 : this.up[i], open = eyesOpen(m, host.t);
+      const has = i === this.by, a = has ? hangAt(this.phase, this.lean) : i === this.rocks && this.by >= 0 && this.lean < 0.5 ? 0.55 * Math.sin(host.t * 4.2) : 0.05 * Math.sin(host.t * 1.3 + i * 2), up = has ? 1 : this.up[i], open = eyesOpen(m, host.t);
       let lx = p.x - m.x, ly = p.y - 60 - (m.y + 78);
-      if (has) { const f = throwAt(m, this.phase, this.lean); lx = f.vx; ly = f.vy; }
+      if (has) { const f = throwAt(m, this.phase, this.lean); lx = f.vx; ly = f.vy; if (this.kept) { lx = p.x - m.x; ly = p.y - m.y; } }
       drawMonkey(ctx, m, { a, up, open, has, lx, ly, ox: has ? this.off.x : 0, oy: has ? this.off.y : 0, back: m.back, rest: has || this.by >= 0 || this.fly ? 0 : m.first ? 8 : -26, t: host.t, i });
     });
   }

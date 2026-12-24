@@ -10,7 +10,7 @@ export const BABIES = {
   /** from the bough to his paws; how hard he throws, plain and leaned */
   arm: { L: 104, v: [745, 930] },
   /** one swing, for the first and the last of them (s); on Easy so much longer */
-  T: [1.5, 1.08], easy: 1.25,
+  T: [1.5, 0.95], easy: 1.25,
   /** the high mothers wake after this many */
   high: 5,
   /** a baby takes this long to drop into his arms (s) */

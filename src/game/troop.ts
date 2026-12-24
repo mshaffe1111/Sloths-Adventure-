@@ -19,7 +19,7 @@ export const TROOP = {
   misses: 2, slow: 1.22, slowest: 1.5,
   /** how wide it swings (rad), and how hard it lets go (px/s): plain, and leaned all the way */
   wide: [1.05, 1.3],
-  v: [800, 960],
+  v: [700, 860],
   /** he falls softer in a throw than off a ledge (px/s2): he is to be looked at */
   g: 1500,
   /** it catches him when his hands come this near its own */
@@ -29,11 +29,13 @@ export const TROOP = {
   /** a throw still goes the way he was going this long after the swing has turned (share of a swing): the top is where a thumb lets go */
   late: 0.1,
   /** the lean comes on and goes (1/s) */
-  leanOn: 2.2, leanOff: 1.6,
+  leanOn: 2.4, leanOff: 3,
   /** its hands take him to its own swing this fast (1/s) */
   draw: 9,
   /** the one who is thrown to opens its eyes and holds up its hands this long before the moment (s): a thumb needs it */
   sees: 0.34,
+  /** a flick this long (s) before the moment is kept, and it lets go AT the moment (the lead, 12-24: "let the monkey help, not the swing"). Late stays late */
+  keeps: 0.35,
   /** a monkey that has just let go does not catch him again for this long (s) */
   after: 0.45,
   /** the other troop: it has him this long (s) before it throws him back, and he is this long in the air (s) */
@@ -59,6 +61,8 @@ export const onward = (rows: readonly MonkeyRow[], i: number): number[] => (rows
 export interface TroopRow { monkeys: MonkeyRow[]; words?: Array<{ x: number; y: number; text: string; till: number }> }
 export interface Fly { x: number; y: number; vx: number; vy: number }
 
+/** the lean `s` from now, his thumb as it is */
+export const leanIn = (lean: number, steer: number, s: number): number => Math.max(0, Math.min(1, lean + (steer ? TROOP.leanOn : -TROOP.leanOff) * s));
 export const eyesOpen = (m: MonkeyRow, t: number): boolean => !m.asleep && (!m.dozes || (((t - (m.dozes.at ?? 0)) % m.dozes.every) + m.dozes.every) % m.dozes.every < m.dozes.open);
 /** how far it hangs out at phase `f` (rad; 0 the middle on its way to the right) */
 export const hangAt = (f: number, lean: number): number => (TROOP.wide[0] + (TROOP.wide[1] - TROOP.wide[0]) * lean) * Math.sin(f);
@@ -83,7 +87,7 @@ export function flown(rows: readonly MonkeyRow[], from: number, q0: Fly, t: numb
   for (let s = dt; s <= secs; s += dt) {
     flyStep(q, dt);
     if (q.y < top.y) { top.x = q.x; top.y = q.y; }
-    const by = caughtBy(rows, q, (i) => i !== from && eyesOpen(rows[i], t + s)), on = q.vy > 0 ? rows.findIndex((m) => m.sits && Math.abs(q.x - m.x) < m.sits && q.y + HANG_DROP >= m.y && q.y + HANG_DROP - q.vy * dt < m.y) : -1;
+    const by = caughtBy(rows, q, (i) => i !== from && eyesOpen(rows[i], t + s)), on = q.vy > 0 ? rows.findIndex((m) => m.sits && Math.abs(q.x - m.x) < m.sits - 16 && q.y + HANG_DROP >= m.y && q.y + HANG_DROP - q.vy * dt < m.y) : -1;
     if (on >= 0) return { by: on, at: s, top, end: q };
     if (by >= 0) return { by, at: s, top, end: q };
   }

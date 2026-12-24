@@ -3,7 +3,7 @@ import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece
 import { drawHeroSloth } from '../vectorArt.ts';
 import { drawBaby, drawMonkey, eyePair } from '../troopArt.ts';
 import { sound } from '../audio.ts';
-import { TROOP, flyStep, hangAt, type Fly } from '../troop.ts';
+import { TROOP, flyStep, hangAt, leanIn, type Fly } from '../troop.ts';
 import { BABIES, MOTHERS, babyThrow, beatFor, comesTo, nearMother, type BabiesRow } from '../babies.ts';
 
 export interface BabyLog { t: number; what: 'hangs' | 'asks' | 'throw' | 'caught' | 'bonk' | 'dropped' | 'holdsOn' | 'down' | 'home'; who: number }
@@ -31,6 +31,8 @@ export class BabiesPiece implements StagePiece {
   /** s since this one began to drop into his arms */
   private got = 0;
   private flicks = 0;
+  private kept = 0;
+  private fresh = false;
   private held = 0;
   private since = 0;
   private x0 = 0;
@@ -68,18 +70,27 @@ export class BabiesPiece implements StagePiece {
       const T = beatFor(this.caught, r.count, host.easy), w = (Math.PI * 2) / T;
       this.phase = (this.phase + w * dt) % (Math.PI * 2);
       this.wide = Math.min(1, this.wide + dt * 2.2);
-      this.lean = Math.max(0, Math.min(1, this.lean + (thumb.steer ? TROOP.leanOn : -TROOP.leanOff) * dt));
+      this.lean = leanIn(this.lean, thumb.steer, dt);
       if (!this.fly) this.got += dt;
       const ready = !this.fly && this.got >= BABIES.drop;
       const heard = this.asks;
-      this.asks = this.part === 'throws' && ready && [0, 0.25, 0.5, 0.75, 1].some((q) => comesTo(r, babyThrow(r, this.phase + w * q * TROOP.sees * (T / TROOP.T), this.lean)).by === this.open);
+      // (she asks as the next one is still dropping into his arms; and one who drops in the middle of a moment is not asked for in that one: there is no time to see it)
+      const soon = this.part === 'throws' && !this.fly && [0, 0.25, 0.5, 0.75, 1].some((q) => comesTo(r, babyThrow(r, this.phase + w * q * TROOP.sees, leanIn(this.lean, thumb.steer, q * TROOP.sees))).by === this.open);
+      if (this.got < 0.1) this.fresh = soon; else if (!soon) this.fresh = false;
+      this.asks = soon && !this.fresh;
+      if (flick && !ready && !this.fly) this.kept = t + BABIES.drop + TROOP.keeps;
       if (this.asks && !heard) this.say('asks', this.open, t);
       if (this.last && this.part === 'throws' && ready) {
         // (the last one: he lets go, and she does not)
         this.held += dt;
         if (flick) { this.flicks++; sound.playBounce(); this.say('holdsOn', this.flicks, t); }
         if (this.flicks >= BABIES.holds || (this.held > BABIES.holdsFor && this.flicks > 0)) { this.part = 'slows'; this.since = 0; }
-      } else if (flick && ready && this.part === 'throws') {
+      } else if (ready && this.part === 'throws' && (flick || this.kept)) {
+        // (flicked a little too soon: he holds on to it till the moment, as the monkeys do)
+        const lands = (s: number) => comesTo(r, babyThrow(r, this.phase + w * s, leanIn(this.lean, thumb.steer, s))).by === this.open;
+        if (!this.kept && !lands(0)) for (let s = 0.05; s <= TROOP.keeps && !this.kept; s += 0.05) if (lands(s)) this.kept = t + s + 0.1;
+        if (this.kept && !lands(0) && t <= this.kept) return this.rest(dt, host);
+        this.kept = 0;
         this.fly = { ...babyThrow(r, this.phase, this.lean), turn: 0, to: this.open };
         this.say('throw', this.open, t); sound.playWhoosh();
       }
@@ -88,6 +99,10 @@ export class BabiesPiece implements StagePiece {
         if (this.since > 1.5) { this.part = 'carries'; Object.assign(p, { x: r.x, y: r.floor - 1, vx: 0, vy: 40, hanging: false }); this.say('down', 0, t); }
       }
     } else if (this.part === 'carries' && p.grounded && Math.abs(p.x - r.home) < 74) { this.part = 'home'; this.since = 0; sound.playCheckpoint(); this.say('home', 0, t); }
+    this.rest(dt, host);
+  }
+  private rest(dt: number, host: PieceHost) {
+    const r = this.row, t = host.t;
     // the one in the air
     const q = this.fly;
     if (q) {
@@ -122,6 +137,7 @@ export class BabiesPiece implements StagePiece {
     return true;
   }
   layView(host: PieceHost, cam: { x: number; y: number }) {
+    if (!this.his) return;
     const v = host.view, dt = Math.min(0.1, Math.max(0, host.t - this.cam.t));
     if (host.t - this.cam.t > 0.3) { this.cam.x = cam.x; this.cam.y = cam.y; }
     this.cam.t = host.t;
@@ -146,7 +162,7 @@ export class BabiesPiece implements StagePiece {
     const v = host.view, r = this.row, p = host.player, t = host.t;
     if (r.x < v.x - 500 && r.home < v.x - 200 || r.x > v.x + v.w + 500 || r.y > v.y + v.h + 400 || r.floor < v.y - 200) return;
     ctx.fillStyle = '#4a4a55'; ctx.fillRect(r.x - 90, r.y - 13, 180, 13);
-    if (this.part === 'wait' || this.part === 'climb') { ctx.font = '700 23px Outfit, sans-serif'; ctx.textAlign = 'center'; ctx.fillStyle = '#fffbe8'; ctx.fillText('Your turn!', r.x, r.y - 34); }
+    if (this.part === 'wait' || this.part === 'climb') { ctx.font = '700 23px Outfit, sans-serif'; ctx.textAlign = 'center'; ctx.fillStyle = '#fffbe8'; ctx.fillText('Your turn!', r.x, r.y - 74); }
     const q = this.at(), hold = { x: q.x + Math.sin(q.a) * BABIES.arm.L, y: q.y + Math.cos(q.a) * BABIES.arm.L }, busy = this.part === 'throws' || this.part === 'slows', look = this.fly ?? hold;
     // the mothers, each with the babies she has
     MOTHERS.forEach((m, i) => {
