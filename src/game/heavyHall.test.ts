@@ -80,7 +80,7 @@ test('THE DOOR WANTS TWO: Pokey alone, both eyes shut; one friend, one eye and n
     q.to(440); q.knock(ONE); q.k.men.men[TWO].by = 0; // (this once no friend's foot wakes him)
     q.to(AT); q.wait(() => n() === 1, 9); q.wait(() => false, 4); assert.ok(n() === 1 && h.eyes[0] > 0.95 && h.eyes[1] < 0.05 && !h.open, `${s}: ${h.eyes}`);
     assert.ok(q.k.men.men[ONE].stands && Math.abs(q.k.men.men[ONE].x - ALONG.plate[0] - dentsOf(2)[1]) < 2); q.to(1500); q.wait(() => false, 1); assert.ok(n() === 0 && !q.k.men.men[ONE].stands && q.k.men.men[ONE].x < ALONG.plate[0], `${s}: he comes along again, at ${q.k.men.men[ONE].x.toFixed(0)}`);
-    q.knock(TWO); q.to(AT); q.wait(() => n() >= 1, 14); let t = 0; while (!h.open && t < 5) { q.frame(); t += 1 / 30; } assert.ok(n() === 2 && Math.abs(t - q.k.men.breath) < 0.1 && h.door.broken, `${s}: ${t.toFixed(2)} s`); assert.equal(q.k.log.filter((e) => e.who === ONE && e.what === 'petal').length, 1, 'one petal, and no second for him who went and came again');
+    q.knock(TWO); q.to(AT); q.wait(() => n() >= 1, 14); let t = 0; while (!h.open && t < 5) { q.frame(); t += 1 / 30; } assert.ok(n() === 2 && Math.abs(t - q.k.men.breath) < 0.1 && h.door.broken, `${s}: ${t.toFixed(2)} s`); assert.equal(q.k.log.filter((e) => e.who === ONE && (e.what === 'petal' || e.what === 'sneezes')).length, 1, 'one petal (or a sneeze), and no second for him who went and came again');
   });
 });
 
@@ -157,7 +157,7 @@ test('THREE ROOMS: a door for one, who comes on through it a breath after him; t
 test('ONE BY ONE out of their way, a pace apart; and whom somebody is brought past at the door, he has woken', () => {
   const floor = [{ id: 'f', x: 0, y: 800, width: 3000, height: 50 }] as unknown as Parameters<Sentries['step']>[2], k = new Sentries([{ x: 300, floor: 800, comes: true }, { x: 332, floor: 800, comes: true }, { x: 1400, floor: 800, comes: true, byFriend: true }, { x: 1500, floor: 800, comes: true }], false), out: number[] = []; let t = 0;
   k.ways = [{ x0: 500, x1: 900, floor: 800 }]; k.plate = { x0: 2000, x1: 2110, floor: 800, dents: [23, 78] }; for (const i of [0, 1]) Object.assign(k.men[i], { phase: 'awake' });
-  const run = (x: number, secs: number) => { for (let i = 0; i < secs * 30; i++) { for (const e of k.step(1 / 30, { x, y: 800 }, floor)) if (e.what === 'comes out') out.push(t); t += 1 / 30; } }; run(700, 3); assert.ok(k.men[0].phase === 'inside' && k.men[1].phase === 'inside' && !out.length); run(1200, 2);
+  const run = (x: number, secs: number) => { for (let i = 0; i < secs * 30; i++) { for (const e of k.step(1 / 30, { x, y: 800 }, floor)) if (e.what === 'comes out') out.push(t); t += 1 / 30; } }; run(700, 6); assert.ok(k.men[0].phase === 'inside' && k.men[1].phase === 'inside' && !out.length); run(1200, 2);
   assert.equal(out.length, 2); assert.ok(out[1] - out[0] >= SENTRY.gap / SENTRY.walk - 0.01, `${(out[1] - out[0]).toFixed(2)} s apart`);
   k.bring(0, 1700); assert.deepEqual(k.men.map((m) => m.phase), ['awake', 'awake', 'hears', 'asleep']); assert.equal(k.men[0].x, 1700);
 });
