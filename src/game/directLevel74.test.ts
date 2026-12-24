@@ -2,8 +2,8 @@
 import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { MARKS_74, SECOND_74, STOREYS_74, level74Layout } from './direct/level74.ts';
-import { climb74, headOf, open74, out74, ride74 } from '../../tools/difficulty/level74Hand.ts';
+import { MARKS_74, SAYS_74, SECOND_74, STOREYS_74, level74Layout } from './direct/level74.ts';
+import { climb74, hand74, headOf, open74, out74, ride74 } from '../../tools/difficulty/level74Hand.ts';
 
 const BOTH = ['normal', 'easy'] as const;
 
@@ -67,4 +67,15 @@ test("A WALL WHERE ANYBODY COULD LEAP OUT (ENG-W6BASKET's rule): at the closed e
 
 test('THE BOTTOM: both bodies whole, any hand goes up by their palms and their vine to the broken edge and out along it (stand-in heads)', () => {
   for (const s of BOTH) for (const who of ['sure', 'late'] as const) { const t = out74(s, who); assert.ok(t < 40, `${s}, ${who}: ${t}`); }
+});
+
+test("his five lines, the lead's words to the letter, each once and on its moment", () => {
+  assert.deepEqual(SAYS_74.map((q) => q[1]), ['Lean now, for the next floor.', 'No, no. My fault.', 'Oh. There are two of you.', "Somebody's still snoring.", 'Both at the same time.']);
+  const heard = new Set<string>();
+  for (const seed of [1, 3, 5]) {
+    const r = open74('normal'), h = hand74(r, 'normal', 'child', seed), e = r.e as unknown as { exitOn: boolean };
+    for (let t = 0; t < 27000 && !e.exitOn; t++) r.frame(h.pad());
+    const said = r.said.map((q) => q.text).filter((t) => SAYS_74.some((q) => q[1] === t)); assert.equal(new Set(said).size, said.length, `twice: ${said.join(' | ')}`); for (const t of said) heard.add(t);
+  }
+  assert.deepEqual(SAYS_74.map((q) => q[1]).filter((t) => !heard.has(t)), [], 'never said');
 });

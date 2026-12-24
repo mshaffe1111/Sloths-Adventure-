@@ -19,14 +19,14 @@ type Setting = 'normal' | 'easy';
 interface Pick { setting: Setting; whole: boolean }
 interface Kept { when: string; pick: Pick; lines: string[] }
 interface Inside { pieces: Array<{ kind: string }>; gameTime: number }
-const HEAD_SAYS: Record<string, string> = { on: 'he is on it', lean: 'he leans', drop: 'down it goes', land: 'it lands', bump: 'the wrong end', bar: 'a bar has him off', over: 'over a bar', end: 'the landing' };
+const HEAD_SAYS: Record<string, string> = { on: 'he is on it', lean: 'he leans', drop: 'down it goes', land: 'it lands', bump: 'the wrong end', bar: 'a bar has him off', over: 'over a bar', meet: 'the two meet', sleeps: 'it falls asleep', changes: 'he hops over to the other', missed: 'he falls between them', bed: 'in its bed', eye: 'an eye opens', yawn: 'the face yawns', opens: 'the floor opens', end: 'home' };
 const KEY = 'way-toy-plays';
 const load = (): Kept[] => { try { return JSON.parse(localStorage.getItem(KEY) ?? '[]') as Kept[]; } catch { return []; } };
 const text = (k: Kept, i: number) => `PLAY ${i + 1}, ${k.when}, ${k.pick.setting === 'easy' ? 'Easy' : 'Normal'}\n${k.lines.join('\n')}`;
 /** a play in lines: what the head did, and when */
 function linesOf(e: Inside, done: boolean): string[] {
   const head = e.pieces.find((q) => q.kind === 'head') as unknown as HeadPiece | undefined;
-  const all = (head?.log ?? []).filter((l) => HEAD_SAYS[l.what]).map((l) => `${l.t.toFixed(1)} s  floor ${l.k + 1}: ${HEAD_SAYS[l.what]}`);
+  const all = (head?.log ?? []).filter((l) => HEAD_SAYS[l.what]).map((l) => `${l.t.toFixed(1)} s  floor ${l.k + 1}, the ${l.n ? 'three-cornered' : 'round'} one: ${HEAD_SAYS[l.what]}`);
   return all.length ? [...all, `${e.gameTime.toFixed(1)} s  ${done ? 'OUT' : 'left it'}`] : [];
 }
 
