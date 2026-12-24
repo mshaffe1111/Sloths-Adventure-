@@ -45,7 +45,7 @@ test('three flags: before each carving, and where the ground ends; a put-back ne
 
 test('the lead\'s words, one place each', () => {
   assert.deepEqual(WORDS_73, { name: 'The Hollow Crowns', goal: 'Give everybody back their chair.', court: "That's this court. That's me.", first: 'First one in, first one up.', next: 'Who did I sit down next?' });
-  for (const s of SETTINGS) assert.deepEqual([all(s, 'says').map((q) => [q.text, q.story]), all(s, 'words').map((q) => q.word)], [[[WORDS_73.court, 'Pokey'], [WORDS_73.first, 'Pokey']], ['STEP.']]);
+  for (const s of SETTINGS) assert.deepEqual([all(s, 'says').map((q) => [q.text, q.story]), all(s, 'words').map((q) => q.word)], [[[WORDS_73.court, 'Pokey'], [WORDS_73.first, 'Pokey'], [WORDS_73.next, 'Pokey']], ['STEP.']]);
 });
 
 test('a thumb that never looks, holding right and jumping from the flag, ends in the water at least 9 times of 10; on Normal it is a heart, on Easy none, and he is back at the flag', () => {

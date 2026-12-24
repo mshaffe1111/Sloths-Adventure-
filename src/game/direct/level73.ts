@@ -15,7 +15,7 @@
  * Gray. Easy: the same asks, the channel's gaps narrower, the gentler carvings, and a miss costs the way back only.
  */
 import type { DirectLayout, DirectLevel, Floor, Setting } from './lay.ts';
-import { CHAIR, ledgeUp, rowsUp } from '../chairWall.ts';
+import { CHAIR, CHAIR_MOMENTS, ledgeUp, rowsUp } from '../chairWall.ts';
 
 /** its number till it takes its place in the registry (REL-52's rule: a whole level is 7-5N) */
 export const CROWNS_TOY = '7-53';
@@ -86,10 +86,12 @@ function lay73(s: Setting, seed = 1) {
           slab(ten, ten + W + 20, T0, 24), slab(ten + W + 20, ten + SHAFT.mass, T0), slab(ten + SHAFT.rim, ten + SHAFT.at - CHAIR.w / 2, eleventh.y, SHAFT.seat - ledgeUp(1)),
           slab(ten + SHAFT.mass, end, room), slab(ten + SHAFT.mass, end, F - SHAFT.top, SHAFT.top - SHAFT.ceiling),
         ],
-        chairWalls: [{ x: ten, floor: F, from: ['first', 'second'], mode: 'asks', shows: true, beyond: eleventh }], loneChairs: [{ ...eleventh, animal: null }],
+        chairWalls: [{ x: ten, floor: F, from: ['first', 'second'], mode: 'asks', shows: true, beyond: eleventh }], loneChairs: [{ ...eleventh, animal: null, down: SHAFT.seat - SHAFT.floor }],
         petals: petals([ten + 500, room], [ten + 560, room]),
         // (the great voice's third word, as he steps off his own chair)
         words: [{ word: 'STEP.', x: ten + 640, y: room - 200, near: 150 }],
+        // (only for one who can't find it: three wrong ones)
+        says: [{ x: ten - 40, text: WORDS_73.next, story: 'Pokey', on: Object.values(CHAIR_MOMENTS)[0] }],
       },
     ],
   };
