@@ -12,6 +12,7 @@ import { PHYS } from '../physics.ts';
 import { drawBreath, drawHead, drawHeadWindow } from '../headArt.ts';
 import { drawBar, drawBed, drawLamps, drawPlug, drawPost, drawTrap, drawWallFace, loadHeadRound } from '../headRoundArt.ts';
 import { drawRoller, loadTwoHeads, SEAT, twoHeadsReady } from '../twoHeadsArt.ts';
+import { drawHeld } from '../heldPicture.ts';
 import { drawHouse, drawHousePlain, houseHides, houseOf, loadHouse, type House } from '../houseStone.ts';
 import { HEAD_MOMENTS, headOpens } from '../headMoments.ts';
 import { HEAD, Pair, shutOf, TWO, type Ball, type HeadEvent, type HeadLaid } from '../headRoll.ts';
@@ -249,7 +250,7 @@ export class HeadPiece implements StagePiece {
   /** no rain is painted behind the house's stone (houseStone.ts houseHides) */
   hides(v: { x0: number; x1: number; y0: number; y1: number }) { return this.house ? houseHides(this.house, v) : null; }
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
-    if (layer === 'back') { const v = host.view; if (this.house && !drawHouse(ctx, this.house, [v.x - 4, v.x + v.w + 4, v.y - 4, v.y + v.h + 4])) drawHousePlain(ctx, this.its); return; }
+    if (layer === 'back') { const v = host.view; const h = this.house; if (h && !drawHeld(ctx, h, { x0: v.x - 4, x1: v.x + v.w + 4, y0: v.y - 4, y1: v.y + v.h + 4 }, (g, s) => drawHouse(g, h, [s.x0, s.x1, s.y0, s.y1]))) drawHousePlain(ctx, this.its); return; }
     loadTwoHeads(); loadHeadRound();
     const b = this.ball, v = host.view, y0 = v.y - 200, y1 = v.y + v.h / v.zoom + 300, P = this.pair, sees = (y: number, x?: number) => y >= y0 && y <= y1 && (x === undefined || (x > v.x - 760 && x < v.x + v.w / v.zoom + 760)); // (nor what is far to a side: the whole house was drawn from the hall)
     if (layer === 'screen') { for (const q of this.behind(v)) { const o = P.balls[q.n], w = this.looks[q.n]; drawHeadWindow(ctx, q.side < 0 ? 40 / v.zoom : v.w - 40 / v.zoom, q.y, 1 / v.zoom, q.side, () => this.one(ctx, q.n, 0, 0, o.turn, w, true), o.asleep, this.t + q.n); } return; }

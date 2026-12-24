@@ -94,6 +94,7 @@ import { lateStem, revealSet, setBackdropStage } from './paintedBackdrops.ts';
 import { stageBackdropStem } from './stageBackdrops.ts'; // (ENG-W6A)
 import type { NeighboursPiece } from './pieces/neighboursPiece.ts'; // (ENG-W6HERD)
 import { setHangLift } from './life.ts'; // (ENG-LIGHT)
+import { dropHeld } from './heldPicture.ts'; // (ENG-LIGHT)
 import { hourOf, hourOver, newHour, newOut, outAt, outShown, stepHour, stepOut, type HourState, type OutState } from './hourRow.ts';
 import { mixHours, setHourByPlace, setHourShown, setSkyHour, skyHour } from './skyHours.ts'; // (ENG-W6A)
 import type { GroundSeen, WaterCover } from './protoArt.ts';
@@ -2246,6 +2247,7 @@ export class GameEngine {
     sound.setLowHealth(false);
     // (the painted ground squares and ground-plant pictures go with the stage)
     releaseGroundChunks();
+    dropHeld();
     releaseDecorPics();
   }
 
