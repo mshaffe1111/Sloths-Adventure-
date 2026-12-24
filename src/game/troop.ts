@@ -36,27 +36,38 @@ export const TROOP = {
   sees: 0.34,
   /** a monkey that has just let go does not catch him again for this long (s) */
   after: 0.45,
+  /** the other troop: it has him this long (s) before it throws him back, and he is this long in the air (s) */
+  gloats: 0.62, backIn: 0.6,
 } as const;
 
 export interface MonkeyRow { x: number; y: number;
   /** its eyes are shut but for `open` s of every `every` s (from `at`): shut eyes don't catch */
   dozes?: { every: number; open: number; at?: number };
+  /** who he may go on to from here, so many further in the row (unset: the next). Whoever else is there still catches him, and asks for nothing */
+  to?: number[];
+  /** fast asleep: it never catches (snoring, in the very place a plain throw comes to) */
+  asleep?: true;
+  /** of the other troop: it catches him gladly, and throws him BACK to whoever threw him */
+  back?: true;
   /** it scoops him off the ground */
   first?: true;
   /** it doesn't hang and doesn't catch: an old one sits on the bough whose top is `y`, `w` to either side, and waves him in there */
   sits?: number }
-export interface TroopRow { monkeys: MonkeyRow[] }
+/** who it may throw him on to: rows of the troop (unset: the next one) */
+export const onward = (rows: readonly MonkeyRow[], i: number): number[] => (rows[i].to ?? [1]).map((k) => i + k).filter((k) => k < rows.length);
+/** `words`: a toy's own, at a place, till he has got as far as that monkey */
+export interface TroopRow { monkeys: MonkeyRow[]; words?: Array<{ x: number; y: number; text: string; till: number }> }
 export interface Fly { x: number; y: number; vx: number; vy: number }
 
-export const eyesOpen = (m: MonkeyRow, t: number): boolean => !m.dozes || (((t - (m.dozes.at ?? 0)) % m.dozes.every) + m.dozes.every) % m.dozes.every < m.dozes.open;
+export const eyesOpen = (m: MonkeyRow, t: number): boolean => !m.asleep && (!m.dozes || (((t - (m.dozes.at ?? 0)) % m.dozes.every) + m.dozes.every) % m.dozes.every < m.dozes.open);
 /** how far it hangs out at phase `f` (rad; 0 the middle on its way to the right) */
 export const hangAt = (f: number, lean: number): number => (TROOP.wide[0] + (TROOP.wide[1] - TROOP.wide[0]) * lean) * Math.sin(f);
 export const handsAt = (m: MonkeyRow, a: number): { x: number; y: number } => ({ x: m.x + Math.sin(a) * TROOP.L, y: m.y + Math.cos(a) * TROOP.L });
 /** the way he goes if it lets go at phase `f`: 1 right, -1 left (just past the turn, still the way he came) */
 export const wayAt = (f: number): 1 | -1 => (Math.cos(f - TROOP.late * Math.PI * 2) >= 0 ? 1 : -1);
 /** let go at phase `f`: where his hands are, and how he goes */
-export function throwAt(m: MonkeyRow, f: number, lean: number): Fly {
-  const a = hangAt(f, lean), d = wayAt(f), h = handsAt(m, a), v = TROOP.v[0] + (TROOP.v[1] - TROOP.v[0]) * lean;
+export function throwAt(m: { x: number; y: number }, f: number, lean: number, by: { L: number; v: readonly number[] } = TROOP): Fly {
+  const a = hangAt(f, lean), d = wayAt(f), h = { x: m.x + Math.sin(a) * by.L, y: m.y + Math.cos(a) * by.L }, v = by.v[0] + (by.v[1] - by.v[0]) * lean;
   return { x: h.x, y: h.y, vx: d * Math.cos(a) * v, vy: -d * Math.sin(a) * v };
 }
 export function flyStep(q: Fly, dt: number): void { q.vy += TROOP.g * dt; q.x += q.vx * dt; q.y += q.vy * dt; }

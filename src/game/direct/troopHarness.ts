@@ -21,3 +21,48 @@ export function troopAloneLayout(_s: Setting): DirectLayout {
     }],
   };
 }
+
+const D = 236, UP = 200;
+/**
+ * THE WHOLE TOY, a minute and a half: 1 three monkeys, over a floor. 2 the next is asleep where a plain throw comes to, and the one over it is awake: lean. Then two whose eyes take turns.
+ * 3 THE OTHER TROOP: they throw him back; let go early and low, under their hands. 4 no floor. 5 his turn (pieces/babiesPiece.ts). Built up from each bough's own height, so a part can be moved alone.
+ */
+export function troopWholeLayout(s: Setting): DirectLayout {
+  const F0 = 4300, floors: Floor[] = [], easy = s === 'easy';
+  // 1
+  const x1 = 620, p1 = F0 - 330, L1 = p1 - 340, l1 = 890;
+  // 2: along the first bough; its end is over the drop to the first floor
+  const x2 = 1400, p2 = L1 - 330, L2 = p2 - 300 - 400 - 340, l2 = x2 + D + 270;
+  // 3
+  const x3 = l2 + 560, p3 = L2 - 330, L3 = p3 - UP + 270, l3 = x3 + D + 215;
+  // 4
+  const x4 = l3 + 560, p4 = L3 - 330, L4 = p4 - 1240, l4 = x4 + 275;
+  const W = l4 + 1500;
+  floors.push(block(0, l2 + 200, F0, 300), block(l1, x2 + 330, L1, 40), block(l2, x3 + 110, L2, 40), block(l3, x4 + 110, L3, 40), block(l4, W, L4, 60));
+  const every = easy ? 3.6 : 3;
+  return {
+    width: W, height: F0 + 300, spawn: { x: 180, floor: F0 }, exit: { x: W - 180, floor: L4 }, gray: 'night', fall: 'heart',
+    beats: [{
+      name: 'the monkeys play catch', x0: 0, x1: W, floors,
+      flags: [{ x: 330, floor: F0 }, { x: l1 + 220, floor: L1 }, { x: l2 + 230, floor: L2 }, { x: l3 + 330, floor: L3 }, { x: l4 + 230, floor: L4 }],
+      troop: { monkeys: [
+        { x: x1, y: p1, first: true }, { x: x1 + D, y: p1 - UP }, { x: x1, y: p1 - UP * 2 }, { x: l1 + 105, y: L1, sits: 95 },
+        // 2
+        { x: x2, y: p2, first: true, to: [2] }, { x: x2 + D, y: p2 - 105, asleep: true }, { x: x2 + 250, y: p2 - 300, to: [1, 2] },
+        { x: x2 + 250 - D, y: p2 - 500, dozes: { every, open: every / 2 }, to: [2] }, { x: x2 + 250 + D, y: p2 - 500, dozes: { every, open: every / 2, at: every / 2 }, to: [1] }, { x: x2 + 250, y: p2 - 700 }, { x: l2 + 105, y: L2, sits: 95 },
+        // 3
+        { x: x3, y: p3, first: true }, { x: x3 + D, y: p3 - UP, to: [1, 2] }, { x: x3 + D * 2, y: p3 - UP * 2, back: true }, { x: l3 + 200, y: L3, sits: 200 },
+        // 4
+        { x: x4, y: p4, first: true }, { x: x4 + D, y: p4 - UP }, { x: x4, y: p4 - UP * 2, to: [2] }, { x: x4 + D, y: p4 - UP * 2 - 105, asleep: true }, { x: x4 + 250, y: p4 - UP * 2 - 300, to: [1, 2] },
+        { x: x4 + 250 - D, y: p4 - 900, dozes: { every, open: every / 2 }, to: [2] }, { x: x4 + 250 + D, y: p4 - 900, dozes: { every, open: every / 2, at: every / 2 }, to: [1] }, { x: x4 + 250, y: p4 - 1100, to: [1] }, { x: l4 + 340, y: L4, sits: 95 },
+      ], words: [{ x: x2 + 60, y: p2 - 40, text: 'Hold to a side: wider!', till: 6 }, { x: x3 + D, y: p3 - UP * 2 - 60, text: 'Let go early, and low!', till: 14 }] },
+      // 5
+      babies: { x: l4 + 860, y: L4 - 262, floor: L4, count: easy ? 9 : 12, home: W - 330 },
+    }],
+  };
+}
+/** the whole toy, begun at a part's own flag (2 .. 5) */
+export function troopPartLayout(s: Setting, part: number): DirectLayout {
+  const L = troopWholeLayout(s), f = L.beats[0].flags![part - 1] as { x: number; floor: number };
+  return { ...L, spawn: { x: f.x - 70, floor: f.floor } };
+}
