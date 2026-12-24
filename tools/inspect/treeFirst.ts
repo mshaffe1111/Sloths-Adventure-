@@ -1,7 +1,7 @@
 /**
  * THE NIGHT TREE, THE FIRST NIGHT (8-8; ENG-W6LIGHTS; treeHand.ts): from a fresh start, how long till all are in bed and he is too; every start counted, those that never end first of all (treeGames.ts counts
  * only the nights that do). A child is the hand half a second late. Red: one over `--most` seconds.
- *   npx tsx tools/inspect/treeFirst.ts [--ways three,all,first] (first: the small tree and the great one after it) [--react 15] [--starts 24] [--from 0: other hands, never seen] [--most 60,180,240] [--part 1/4]   HAND=plain: one that does not read where she will be, only sees
+ *   npx tsx tools/inspect/treeFirst.ts [--ways three,all,first] (first: the small tree and the great one after it) [--react 15] [--starts 24] [--from 0: other hands, never seen] [--most 60,180,240] [--part 1/4]   HAND=plain: one that does not read where she will be, only sees; THUMB=3: its own thumbs so many steps late too, and sloppy
  */
 import '../../src/game/headlessDom.ts';
 import { chairToy } from '../../src/game/direct/chairsToy.ts';
@@ -15,7 +15,7 @@ for (const [w, way] of ways.entries()) for (const react of arg('react', '15').sp
   if (j++ % parts !== part - 1) continue;
   const out: number[] = [], lim = most[w] ?? most[most.length - 1];
   for (let s = 0; s < starts; s++) {
-    const r = chairToy(NIGHT_TREE_TOY, () => nightTreeLayout(way), set), P = (r.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'nightTree') as unknown as NightTreePiece, h = new TreeHand(P, react, false, (s + from) * 7 + 3, process.env.HAND !== 'plain');
+    const r = chairToy(NIGHT_TREE_TOY, () => nightTreeLayout(way), set), P = (r.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'nightTree') as unknown as NightTreePiece, h = new TreeHand(P, react, false, (s + from) * 7 + 3, process.env.HAND !== 'plain'); h.thumb = Number(process.env.THUMB ?? 0); if (h.thumb) h.sloppy = { x: 25, vy: 180 };
     // (he starts each time from somewhere else, some steps in)
     for (let i = 0; i < s * 7; i++) r.frame(i < s * 3 ? (s % 2 ? { right: true } : { left: true }) : {});
     let f = 0; for (; f < CAP * 30 && P.log.filter((e) => e.what === 'his').length < (way === 'first' || (way as string) === 'w88' ? 2 : 1); f++) r.frame(h.pad(r.p));

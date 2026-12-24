@@ -227,3 +227,13 @@ test('EVERY NIGHT ENDS: woken three times (Easy: two) she pulls the leaf over he
   }
   const { t } = light(), b = t.beasts[0]; Object.assign(b, { mode: 'stroll', up: 1, x: t.r.x + 100, y: t.r.floor - TREE.storey, awake: TREE.tires - 1, sits: 0.5 }); still(t, 0.4); assert.ok(b.awake > 10, 'sitting to get her breath she is as tired as before');
 });
+
+test('ALL IN BED, THUMBS OFF, ANYWHERE: he goes home by himself and sleeps, from every place on the tree to every bed; a thumb, and he is his own again; with somebody still up he only stands there', () => {
+  for (const set of ['normal', 'easy'] as const) {
+    const r = chairToy(NIGHT_TREE_TOY, () => nightTreeLayout('quiet'), set), P = (r.e.pieces as unknown as NightTreePiece[]).find((q) => q.kind === 'nightTree')!, T = P.tree, W = T.r;
+    const all = (open: number, x: number, from: number) => { let k = 0; T.beasts.forEach((b) => { if (k === open) k++; const h = T.hollows[k]; Object.assign(b, { mode: 'bed', hollow: k, x: h.x, y: h.y, up: -1 }); k++; }); T.hollows.forEach((h, i) => { h.full = i === open ? null : T.beasts.findIndex((b) => b.hollow === i); }); Object.assign(T.him, { yawn: 0, safe: 0, to: -1, bed: -1, in: -1, still: 0, off: 0, goes: null }); P.hold = { held: false, hidden: false, to: null, toss: 0 }; r.stand(W.x + x, boughY(W, from)); };
+    for (let open = 0; open < T.hollows.length; open++) for (const b of [{ up: 0, x0: 0, x1: W.w }, ...W.boughs]) for (const x of [b.x0 + 26, (b.x0 + b.x1) / 2, b.x1 - 26]) { all(open, x, b.up); let f = 0; for (; f < 12 * 30 && T.him.bed < 0; f++) r.frame({}); assert.ok(T.him.bed >= 0 && T.him.in === open, `${set}, bed ${open}, from storey ${b.up} at ${x}: at ${r.p.x - W.x}, ${W.floor - r.p.y}`); }
+    all(0, 500, 0); for (let f = 0; f < 75; f++) r.frame({}); assert.ok(T.him.goes, 'on his way'); const x = r.p.x; for (let f = 0; f < 20; f++) r.frame({ right: true }); assert.ok(!T.him.goes && r.p.x > x + 20, 'a thumb, and he runs');
+    all(0, 300, 0); T.beasts[0].mode = 'wait'; for (let f = 0; f < 90; f++) r.frame({}); assert.ok(!T.him.goes && T.him.bed < 0);
+  }
+});

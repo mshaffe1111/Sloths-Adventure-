@@ -8,6 +8,7 @@
  *   - The hollow log, hanging low: his head on it, and everybody who has a floor under them goes over. So many times, and it splits.
  *   - The law of World 8: nobody is bad, nobody is hurt, and asleep is the safe place. Bump into one who is up, and you both yawn.
  *   - Everybody in bed: one hollow is left, and it is his. Both thumbs off, and he sleeps too. (The toy: then it is another night.)
+ *     Thumbs off ANYWHERE will do: then he goes home by himself, along his bough, by the bark, and in (`homeward`). Nobody has to manage the climb with nothing left to do but that; a thumb, and he is his own again.
  *   - NEVER A DEAD END: rolling only ever goes along or down, so where every hollow from her storey down is full, no bump there could put her to bed. There she runs up the bark at an end to the next
  *     storey: of herself after a while, and at once when he rolls her at it. So a full one is no failure either: it sends her up, towards one that is open.
  *
@@ -43,6 +44,8 @@ export const TREE = {
   mouth: 24, through: 0.5, inside: 0.6, eyes: 0.9,
   /** everybody in bed, and he stands by the last hollow, no thumb down, so long (s): he is in it; so long the whole tree snores */
   still: 0.6, his: 60, snore: 4.5,
+  /** everybody in bed and no thumb down, so long (s): he goes home of himself, so fast along a bough and by the bark (px/s) */
+  alone: 1.6, pads: 150, bark: 210,
   /** they fall (px/s a second, px/s); she runs up the bark (px/s) */
   g: 1800, down: 620, climb: 280,
   /** she has strolled so long on a storey before she goes up from it (s): he has that time to be under her; and at the foot, where no bump tells, so long */
@@ -130,7 +133,7 @@ export const HIS = -1;
 export type TreeEvent = { what: 'bump' | 'over' | 'startled' | 'cross' | 'up' | 'tucked' | 'full' | 'yawn' | 'log' | 'split' | 'out' | 'through' | 'his' | 'night' | 'bounce' | 'climbs' | 'woken' | 'eye'; who?: number; x?: number; y?: number };
 /** what the tree is told of him each step, and what it does to him */
 export interface TreeHim { x: number; y: number; vx: number; vy: number; grounded: boolean; steer: -1 | 0 | 1 }
-export interface TreeHold { /** he can do nothing: yawning, or in a hollow */ held: boolean; hidden: boolean; /** set down here now, facing so */ to: { x: number; y: number; d: -1 | 1 } | null; /** thrown up at this (px/s) */ toss: number }
+export interface TreeHold { /** he can do nothing: yawning, or in a hollow */ held: boolean; hidden: boolean; /** set down here now, facing so */ to: { x: number; y: number; d: -1 | 1 } | null; /** thrown up at this (px/s) */ toss: number; /** going home by himself: he is here now, looking so, on the bark or on a bough */ goes?: { x: number; y: number; d: -1 | 1; bark: boolean } }
 const FIRST = 1.2;
 
 export class NightTree {
@@ -146,7 +149,7 @@ export class NightTree {
   /** nobody could be bumped for so long (s) */
   private quiet = 0;
   /** him: yawning (s left); nobody meets him (s left); in a hollow, and on to which; how long yet (s); asleep (s, or -1), and in which; how long he has stood still by the last */
-  him = { yawn: 0, safe: 0, to: -1, via: 0, bed: -1, in: -1, still: 0 };
+  him = { yawn: 0, safe: 0, to: -1, via: 0, bed: -1, in: -1, still: 0, off: 0, goes: null as null | { x: number; y: number } };
   readonly set: 'normal' | 'easy';
   constructor(readonly r: NightTreeRow, easy: boolean) {
     this.set = easy ? 'easy' : 'normal';
@@ -375,6 +378,15 @@ export class NightTree {
   private closed(up: number): boolean { return up < topOf(this.r) && this.hollows.every((h) => h.up > up || h.full !== null); }
   /** is nothing open for one on this storey: at the foot, no way out of it; higher up, every hollow full from there down */
   private shutIn(up: number): boolean { return up < topOf(this.r) && this.hollows.every((h) => h.up > up || (up ? h.full !== null : !this.way(h))); }
+  /** a step of his way home: to the bark at the end his bough comes to; up or down it to the bed's storey; and if the bed is at the other end, down to the foot, across, and up there */
+  private pad(p: { x: number; y: number }, h: Hollow, dt: number): { x: number; y: number; d: -1 | 1; bark: boolean } {
+    const l = this.r.x + TREE.half, R = this.r.x + this.r.w - TREE.half, end = (e: -1 | 1) => (e < 0 ? l : R), side = p.x <= l + 1 ? -1 : p.x >= R - 1 ? 1 : 0, foot = Math.abs(p.y - this.r.floor) < 1;
+    const row = (up: number) => Math.abs(p.y - boughY(this.r, up)) < 1, at = [1, 2, 3].find(row) ?? 0, walk = (e: -1 | 1) => { const x = end(e), go = TREE.pads * dt; p.x = Math.abs(x - p.x) <= go ? x : p.x + Math.sign(x - p.x) * go; return { ...p, d: e, bark: false }; };
+    const climb = (y: number, e: -1 | 1) => { const go = TREE.bark * dt; p.y = Math.abs(y - p.y) <= go ? y : p.y + Math.sign(y - p.y) * go; return { ...p, d: e, bark: true }; };
+    if (!side) { const x = p.x - this.r.x, b = at ? this.r.boughs.find((q) => q.up === at && x >= q.x0 - 8 && x <= q.x1 + 8) : undefined; return walk(foot || !b ? h.end : b.x0 <= 0 && b.x1 >= this.r.w ? h.end : b.x0 <= 0 ? -1 : 1); }
+    if (side === h.end) return climb(h.y, h.end);
+    return foot ? walk(h.end) : climb(this.r.floor, side);
+  }
   private his(dt: number, him: TreeHim, out: TreeEvent[], hold: TreeHold) {
     const me = this.him;
     me.safe = Math.max(0, me.safe - dt);
@@ -399,6 +411,14 @@ export class NightTree {
     this.calm = all ? Math.max(0, this.calm) + dt : -1;
     const at = him.grounded && me.yawn <= 0 ? this.hollows.find((h) => h.full === null && Math.abs(h.y - him.y) < 4 && Math.abs(h.x - him.x) < TREE.his) : undefined, inTo = at && him.steer === at.end && Math.abs(at.x - him.x) < TREE.mouth;
     me.still = at && all && !him.steer && Math.abs(him.vx) < 5 ? me.still + dt : 0;
+    // (no thumb, and not beside it: by himself)
+    if (all && !at && (me.goes || (him.grounded && Math.abs(him.vx) < 5)) && !him.steer && me.yawn <= 0) {
+      if (!me.goes && (me.off += dt) < TREE.alone) return;
+      const h = this.hollows.find((q) => q.full === null);
+      if (h) { me.goes ??= { x: him.x, y: him.y }; hold.held = true; hold.goes = this.pad(me.goes, h, dt); }
+      return;
+    }
+    me.off = 0; me.goes = null;
     if (!at) return;
     if (all) { if (inTo || me.still >= TREE.still) { me.bed = 0; me.in = this.hollows.indexOf(at); at.full = HIS; at.t = 0; hold.held = hold.hidden = true; out.push({ what: 'his', x: at.x, y: at.y }); } return; }
     const to = inTo ? this.way(at) : null;

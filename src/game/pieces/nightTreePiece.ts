@@ -31,6 +31,7 @@ export class NightTreePiece implements StagePiece {
   readonly log: Array<TreeEvent & { t: number }> = [];
   private was: { x: number; y: number } | null = null;
   private stood = -Infinity;
+  private barks = false;
   private dt = 1 / 30;
   private knocked: { up: number; x: number } | null = null;
   /** his paws have a bough's end: where they take him (x), and its top */
@@ -50,7 +51,7 @@ export class NightTreePiece implements StagePiece {
   step(dt: number, host: PieceHost) {
     const p = host.player, T = this.tree, out: TreeEvent[] = [];
     if (this.knocked) { if (this.knocked.up) T.bump(this.knocked.up, this.knocked.x, out); else T.thump(out); this.knocked = null; }
-    const s = T.step(dt, { x: p.x, y: p.y, vx: p.vx, vy: p.vy, grounded: p.grounded, steer: this.hold.held ? 0 : host.steer ?? 0 });
+    const s = T.step(dt, { x: p.x, y: p.y, vx: p.vx, vy: p.vy, grounded: p.grounded, steer: this.hold.held && !this.hold.goes ? 0 : host.steer ?? 0 });
     const held = this.hold.held;
     this.hold = s.hold;
     for (const e of [...out, ...s.out]) { this.log.push({ ...e, t: host.t }); this.tell(e, host); }
@@ -63,6 +64,9 @@ export class NightTreePiece implements StagePiece {
     for (const q of this.petals) if (q.from && !q.it.collected) { const u = Math.min(1, (host.t - q.at) / PETAL.t); q.it.x = q.from.x - q.from.end * PETAL.far * u; q.it.y = q.from.y - PETAL.lies - 4 * PETAL.high * u * (1 - u); }
     if (s.hold.to) { Object.assign(p, { x: s.hold.to.x, y: s.hold.to.y, vx: 0, vy: 0, facing: s.hold.to.d }); this.at = { x: p.x, y: p.y }; }
     if (s.hold.held && !held) this.at = { x: p.x, y: p.y };
+    if (s.hold.goes) { const g = s.hold.goes; Object.assign(p, { x: g.x, y: g.y, vx: 0, vy: 0, facing: g.d, grounded: !g.bark }); p.walkCycle += (g.bark ? TREE.bark : TREE.pads) * dt * 0.08; this.at = { x: g.x, y: g.y }; }
+    if (p.climbing !== !!s.hold.goes?.bark && (this.barks || s.hold.goes?.bark)) p.climbing = !!s.hold.goes?.bark;
+    this.barks = !!s.hold.goes?.bark;
     if (s.hold.toss) { if (host.toss) host.toss(s.hold.toss); else p.vy = -s.hold.toss; }
     if (p.grounded) { this.stood = p.y; this.haul = null; }
     this.dt = dt;
@@ -93,6 +97,7 @@ export class NightTreePiece implements StagePiece {
     const p = host.player, T = this.tree, r = T.r;
     if (this.hold.held) {
       // (yawning in the air he comes down first)
+      if (this.hold.goes) { Object.assign(p, { x: this.at.x, y: this.at.y, vx: 0, vy: 0, grounded: !this.hold.goes.bark, climbing: this.hold.goes.bark }); return; }
       if (this.hold.hidden || p.grounded || p.y > this.at.y) { p.x = this.at.x; if (this.hold.hidden || p.vy < 0) { p.y = this.at.y; p.vy = 0; } } else p.x = this.at.x;
       p.vx = 0;
       return;

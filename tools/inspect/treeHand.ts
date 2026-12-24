@@ -10,6 +10,7 @@ interface Me { x: number; y: number; vx: number; vy: number; grounded: boolean }
 const FAR = { x: -9999, y: 9999, vx: 0, vy: 0, grounded: false, steer: 0 } as const;
 export class TreeHand {
   private air = 0; private second = false; private wait = 0; private past: Array<{ beasts: Beast[] }> = [];
+  private off0 = 99;
   private going: { gap: number; side: number } | null = null;
   constructor(private readonly P: NightTreePiece, private readonly react = 6, private readonly blind = false, private seed = 1, /** it reads where she will be from how she goes, and is up to 0.13 s off with it; else it only goes by where it sees her, walking straight on */ private readonly reads = true) {}
   private rnd() { this.seed = (this.seed * 48271) % 2147483647; return this.seed / 2147483647; }
@@ -22,10 +23,10 @@ export class TreeHand {
   /** up through the gap of the storey over him, and over to its `side` */
   private climb(p: Me, up: number, side: number): Pad {
     const g = this.gap(up);
-    if (p.grounded) { this.air = 0; this.second = false; const at = g.x + side * Math.min(20, g.half - 26); if (Math.abs(p.x - at) > 12) return this.to(p, at, 6); return { press: true, jump: true }; }
+    if (p.grounded) { this.air = 0; this.second = false; const at = g.x + side * Math.min(20, g.half - 26) + this.miss.x, near = this.thumb ? 16 : 12; if (Math.abs(p.x - at) > near) return this.to(p, at, this.thumb ? 14 : 6); this.miss = { x: (this.rnd() - 0.5) * 2 * this.sloppy.x, vy: (this.rnd() - 0.5) * 2 * this.sloppy.vy }; return { press: true, jump: true }; }
     this.air++;
     const y = boughY(this.P.tree.r, up), lean = p.y < y + 30 ? (side > 0 ? { right: true } : { left: true }) : this.to(p, g.x + side * (g.half - 24), 5);
-    if (!this.second && p.vy > -260) { this.second = true; return { press: true, jump: true, ...lean }; }
+    if (!this.second && p.vy > -260 + this.miss.vy) { this.second = true; return { press: true, jump: true, ...lean }; }
     return { jump: true, ...lean };
   }
   /** the one it is after, and for how long (it does not change its mind at every step) */
@@ -38,15 +39,42 @@ export class TreeHand {
   forced = 0;
   /** steps a real touch takes longer than the pad: he has got used to it (treeTouch.mjs) */
   lag = 0;
+  /** its thumbs come so many steps after what it wants, its own running and leaping too. (`react` is only how late it sees THEM: a hand half a second late by that alone ran and climbed as well as any) */
+  thumb = 0;
+  /** and he is not exact: he leaps from so far beside where he means to (px), and presses the second time so much too soon or too late (px/s of his rise). Drawn anew for each leap */
+  sloppy = { x: 0, vy: 0 };
+  private miss = { x: 0, vy: 0 };
+  private due: Pad[] = [];
   pad(p: Me): Pad {
+    if (!this.thumb) return this.want(p);
+    // (he knows his thumbs are late, and goes by where he will be: running on, or in the air by his rise)
+    const now = this.want(this.soonMe(p));
+    this.due.push(now);
+    return this.due.length > this.thumb ? this.due.shift()! : {};
+  }
+  /** where he will be when his thumbs do it: he runs on, or flies on and comes down on what is under him */
+  private soonMe(p: Me): Me {
+    const r = this.P.tree.r, q = { ...p };
+    if (p.grounded && Math.abs(p.vx) < 5) return q;
+    for (let k = 0; k < this.thumb; k++) {
+      q.x = Math.max(r.x + TREE.half, Math.min(r.x + r.w - TREE.half, q.x + q.vx / 30));
+      const at = (y0: number, y1: number) => { const f = r.boughs.filter((b) => q.x > r.x + b.x0 - 8 && q.x < r.x + b.x1 + 8).map((b) => boughY(r, b.up)).concat(r.floor).filter((y) => y >= y0 - 1 && y <= y1 + 1); return f.length ? Math.min(...f) : null; };
+      if (q.grounded) { if (at(q.y, q.y) === null) { q.grounded = false; q.vy = 0; } continue; }
+      const y0 = q.y; q.vy += 1600 / 30; q.y += q.vy / 30; const f = q.vy > 0 ? at(y0, q.y) : null; if (f !== null) { q.y = f; q.vy = 0; q.grounded = true; }
+    }
+    return q;
+  }
+  private want(p: Me): Pad {
     const T = this.P.tree, r = T.r;
     this.past.push({ beasts: T.beasts.map((b) => ({ ...b })) }); while (this.past.length > this.react + 1) this.past.shift();
     if (this.blind) { this.wait = (this.wait + 1) % 24; return this.wait === 0 ? { press: true, jump: true } : this.wait < 6 ? { jump: true } : {}; }
     const seen = this.past[0].beasts, me = this.storey(p);
-    if (this.going) { const g = this.going; if (!p.grounded) return this.climb(p, g.gap, g.side); this.going = null; }
+    // (he has pressed and is not off the ground yet, his thumbs or the glass being late: he has not forgotten what for)
+    if (this.going) { const g = this.going; if (!p.grounded) { this.off0 = 99; return this.climb(p, g.gap, g.side); } if (++this.off0 <= this.thumb + this.lag + 2) return { jump: true }; this.going = null; }
     if (!p.grounded) { this.air++; return { jump: this.air < 4, ...this.lean }; }
     this.air = 0; this.lean = {};
     const open = T.hollows.filter((h) => h.full === null);
+    if (T.calm >= 0 && this.thumb) return {}; // (all in bed, nothing to do: he lets go)
     if (T.calm >= 0) { const h = open[0]; if (!h) return {}; if (h.up === me) return Math.abs(p.x - h.x) < TREE.his - 8 ? {} : this.to(p, h.x); return this.travel(p, me, h.up, h.x); }
     this.long++;
     const now = this.after >= 0 ? T.beasts[this.after] : undefined, lies = seen.some((b, i) => b.mode === 'over' && b.t > 2 && T.beasts[i].mode === 'over');
@@ -127,7 +155,7 @@ export class TreeHand {
     return into || comes ? at : go;
   }
   private travel(p: Me, me: number, to: number, x: number): Pad {
-    if (to > me) { const g = this.gap(me + 1), on = to > me + 1 ? this.gap(me + 2).x : x, side = on < g.x ? -1 : 1, q = this.climb(p, me + 1, side); if (q.press) this.going = { gap: me + 1, side }; return q; }
+    if (to > me) { const g = this.gap(me + 1), on = to > me + 1 ? this.gap(me + 2).x : x, side = on < g.x ? -1 : 1, q = this.climb(p, me + 1, side); if (q.press) { this.going = { gap: me + 1, side }; this.off0 = 0; } return q; }
     if (to === me) return this.to(p, x);
     return this.to(p, this.gap(me).x, 4);
   }
