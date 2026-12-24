@@ -20,3 +20,14 @@ Beside the question: 7-7's secret scene, Thornbark, has a flat gray door frame w
 
 Stand, and need nothing: 7-4 (every lamp on its nail, the plate THE on the wall's end), 7-5's walls, gates and slabs, 7-7's gates open (they go down into the ground).
 NOT looked at: Easy; things in motion; 7-3's chairs and 7-9's hands in every position; 7-1, 7-6 (in work) and 7-10.
+
+## The second look, all ten levels (4:49 PM ET)
+On World 7's tree e2d9be0a8, Normal, both ways up: about 1,000 stills, the same way as the first time.
+**In the tree itself lines 1 to 9 are cured.** 7-2's towers stand on their road in their own dark stone; 7-3's roof and plate have posts; 7-7's creeper lies over its slab; 7-8's ropes hang from a beam; 7-9's far temple has a broken edge.
+| # | where | what | now | owner |
+|---|---|---|---|---|
+| 10 | 7-1, x 12,320 to 14,880 (7-1-before-after.jpg, 7-1-before-after-sideways.jpg) | the earth before K, K's pit, the hard room's earth and its long floor over the dark on nothing | CURED on dd6dc7611: three old arcades, looks only | SCOUT-W6 |
+| 11 | 7-6, x about 1,060 to 1,260, y 1,000 | the first picture frame stands about 55 px over the ground on nothing; the second and the third stand | open | ENG-W6MUD |
+
+Stand, and need nothing: 7-2, 7-3, 7-4, 7-5, 7-7, 7-8, 7-10.
+NOT looked at: 7-9's halls below y 1,160 (he was being put back, the stills are black; what the upright view shows of them from above stands); Easy; things in motion.
