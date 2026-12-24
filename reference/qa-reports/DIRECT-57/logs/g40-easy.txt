@@ -1,0 +1,21 @@
+WHAT 5-7 COSTS: 120 plays, seeds 1-40, castBots' bots in the real engine, on the phone's touch layer
+
+== EASY ==
+1. STRAIGHT RUNS over 700 px (adult's cleanest play, seed 37, 160.7 s): 7, 33 s in all, 21% of the level
+   x 480 -> 855 (y 5896 -> 5541): 702 px, 4.2 s; from the start to jump over a drop; in 24 of 40 plays
+   x 2272 -> 1282: 981 px, 4 s; from jump over a drop to tugs; in 27 of 40 plays
+   x 807 -> 978 (y 4340 -> 3891): 768 px, 5.7 s; from jump over a drop to jump over a drop; in 27 of 40 plays
+   x 3228 -> 2798 (y 3910 -> 3431): 947 px, 6.4 s; from jump over a drop to jump over a drop; in 40 of 40 plays
+   x 2940 -> 2445 (y 2482 -> 2151): 798 px, 3.2 s; from jump over a drop to jump over a drop; in 23 of 40 plays
+   x 1673 -> 928: 736 px, 3.7 s; from noteChairs to jump over a drop; in 40 of 40 plays
+   x 1799 -> 2290 (y 1733 -> 1427): 1141 px, 5.9 s; from tugs to jump over a drop; in 40 of 40 plays
+2. TRIES LOST a play (hearts + falls + put-backs + storeys climbed again), the median
+   kid       0 (0-1)  target 0 to 1: OK, of 3 in all 3 a storey climbed again; got there 40/40, put past a spot in 0; where: x 1474-1498 100% (a storey lost, climbed again (jumped) 3)
+   child     0 (0-1), of 5 in all 1 a storey climbed again; got there 40/40, put past a spot in 0; where: x 3780-3780 80% (soft fall, set back 4); x 865-865 20% (a storey lost, climbed again (jumped) 1)
+   adult     0 (0-0); got there 40/40, put past a spot in 0
+3. THE CRUX (kid and adult): x 1474-1498, 3 tries in 80 plays (a storey lost, climbed again (jumped) 3); 81% through the level; 17.4 s after the flag or the put-back
+5. LONGEST AT ONE PLACE without getting on (seconds, and goes at it)
+   kid    median worst 13.3 s; the worst 16.4 s at x 2459, y 4009, 1 go (seed 4, from 65.9 s); named, not counted: he waits for the first web's tune, 9.7 s at x 954
+   child  median worst 13.4 s; the worst 19.6 s at x 1831, y 5580, 1 go (seed 28, from 9.9 s)
+   adult  median worst 13.4 s; the worst 15.9 s at x 2460, y 4009, 1 go (seed 32, from 65.1 s); over the bar in 8 of 40 plays; named, not counted: he waits for the first web's tune, 14.2 s at x 955
+4. THE LEAD'S BARS: RED Easy at most 35% straight, no run over 6 s; PASS the kid never over 25 s at one place; RED the grown-up never over 15 s at one place

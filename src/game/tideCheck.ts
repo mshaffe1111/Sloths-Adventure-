@@ -15,8 +15,9 @@
 import { neighbourView } from './neighbours.ts';
 import { asIfThere } from './comesAndGoes.ts';
 import { DECK, isDeck, swimView, type OpenWaterRow } from './openWater.ts';
+import { heldFaults } from './wayBack.ts';
 import { climbedName, isOpen, stageAt, swimRooms, wheelTurned, whenDone, type TideWhen } from './tide.ts';
-import type { CheckGraph, CheckOptions, CheckResult } from './levelCheck.ts';
+import type { CheckGraph, CheckOptions, CheckResult, CheckState } from './levelCheck.ts';
 import type { GeneratedStage } from './stageGenerator.ts';
 import { SWIM } from './swim.ts';
 import type { Platform } from './types.ts';
@@ -149,17 +150,19 @@ export function tideCheck(stage: GeneratedStage, opts: CheckOptions, check: (st:
     return d && g.plats.find((p) => g.seen.has(g.key(p)) && Math.abs(p.y - d.floor) < FEET && p.x <= d.x1 + NEAR && p.x + p.width >= d.x0 - NEAR);
   };
 
-  const known = new Map<string, boolean>();
+  const held = new Set<string>(), known = new Map<string, boolean>(), states: CheckState[] = [], stateOf = new Map<string, number>();
+  const named = (had: ReadonlySet<string>, at: Spot | null) => `${[...had].sort().join('|')}#${at ? `${Math.round(at.x)},${Math.round(at.y)}` : 'start'}`;
   /** from here, with these done, he comes to the door, or to something that opens a way to it */
   const through = (had: ReadonlySet<string>, at: Spot | null, flag: Spot | null, by: string, did: string): boolean => {
-    const id = `${[...had].sort().join('|')}#${at ? `${Math.round(at.x)},${Math.round(at.y)}` : 'start'}`, was = known.get(id);
+    const id = named(had, at), was = known.get(id);
     if (was !== undefined) return was;
     if (walks.length >= TIDE_WALKS) { full = true; return true; }
     known.set(id, true);
-    const { w, start } = walk(had, at), g = w.g;
+    const { w, start } = walk(had, at), g = w.g, mine: CheckState = { g, start: g && start ? g.key(g.plats.find((p) => w.key(p) === start)!) : null, opens: [] };
+    stateOf.set(id, states.push(mine) - 1);
     if (!g) { bad.push(at ? `after ${did} there is no floor and no water under him at x ${Math.round(at.x)}, y ${Math.round(at.y)}` : 'no platform under the spawn point'); known.set(id, false); return false; }
     if (by && start) join(by, start);
-    const door = g.plats.some((p) => g.seen.has(g.key(p)) && stage.exitTotemX >= p.x && stage.exitTotemX <= p.x + p.width && Math.abs(p.y - stage.exitTotemY) < FEET);
+    const doors = g.plats.filter((p) => g.seen.has(g.key(p)) && stage.exitTotemX >= p.x && stage.exitTotemX <= p.x + p.width && Math.abs(p.y - stage.exitTotemY) < FEET), door = doors.length > 0, leads = doors.map((p) => g.key(p));
     // the flag he holds as he does it: the last he came to and can still come from (one past a way he cannot take back is not behind him yet)
     const reach = (from: string) => { const met = new Set([from]); for (const k of met) for (const m of g.adj.get(k) ?? []) met.add(m); return met; };
     const flags = (stage.checkpoints ?? []).flatMap((c) => { const p = g.plats.find((q) => g.seen.has(g.key(q)) && c.x >= q.x && c.x <= q.x + q.width && Math.abs(q.y - c.y) < FEET); return p ? [{ x: c.x, y: c.y, met: reach(g.key(p)) }] : []; });
@@ -169,12 +172,16 @@ export function tideCheck(stage: GeneratedStage, opts: CheckOptions, check: (st:
       if (had.has(name)) continue;
       const d = doneAt(name, g);
       if (!d) continue;
+      leads.push(d.key);
       const next = new Set([...had, name]), moved = tides.flatMap((t) => t.moves.filter((m, k) => whenDone(t.id, k, m.when, (n) => next.has(n)) && !whenDone(t.id, k, m.when, (n) => had.has(n))));
       const back = moved.map((m) => m.back).filter((b) => !!b).pop(), said = words(name), home = back ? { x: back.x, y: back.floor } : flagBefore(d.key);
-      const here = through(next, d.at, home, w.key(g.plats.find((p) => g.key(p) === d.key)!), said), again = !home || through(next, home, home, '', `${said} and he is put back at his flag`);
+      const here = through(next, d.at, home, w.key(g.plats.find((p) => g.key(p) === d.key)!), said), again = !home || through(next, home, home, '', `${said} and he is put back at his flag`), to = stateOf.get(named(next, d.at));
+      if (to !== undefined) mine.opens.push({ key: d.key, at: d.at, name, to });
       if (here && again) on = true;
     }
     const ok = door || on;
+    // (and from every floor he falls to, a way to one of them: wayBack.ts, ENG-W6HERD)
+    if (ok && opts.parts) for (const e of heldFaults(g.noWayBack(leads))) held.add(e);
     if (!ok && at) bad.push(`after ${did} he cannot come to the door from x ${Math.round(at.x)}, y ${Math.round(at.y)}`);
     known.set(id, ok);
     return ok;
@@ -184,12 +191,12 @@ export function tideCheck(stage: GeneratedStage, opts: CheckOptions, check: (st:
   if (!ok && !bad.length) bad.push(`exit platform ${stage.platforms.find((p) => stage.exitTotemX >= p.x && stage.exitTotemX <= p.x + p.width && Math.abs(p.y - stage.exitTotemY) < FEET)?.id ?? '?'} is not reachable`);
 
   // one answer of the walks: what one of them misses another may find, anything else is wrong wherever it is
-  const errors = [...bad];
+  const errors = [...bad, ...held];
   for (const { res } of walks.filter((w) => w.g)) for (const e of res.errors) {
     if (/^exit platform |^no platform under the exit totem/.test(e) || errors.some((q) => plain(q) === plain(e))) continue;
     if (!MISSED.test(e) || walks.every((w) => !w.g || w.res.errors.some((q) => plain(q) === plain(e)))) errors.push(e);
   }
   const first = walks[0].res;
-  if (last && opts.inspect) { const q = last as CheckGraph; opts.inspect({ ...q, plats, adj, key: (p) => keyOf.get(p) ?? `p${p.id}`, seen }); }
+  if (last && opts.inspect) { const q = last as CheckGraph; opts.inspect({ ...q, plats, adj, key: (p) => keyOf.get(p) ?? `p${p.id}`, seen, states }); }
   return { ...first, ok: !errors.length, errors, reachableIds: [...ids], stats: { ...first.stats, reachablePlatforms: [...seen].filter((k) => k.startsWith('p')).length, maxGapUsed: Math.max(...walks.map((w) => w.res.stats.maxGapUsed)) } };
 }

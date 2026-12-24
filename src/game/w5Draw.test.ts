@@ -90,7 +90,7 @@ test('and it is the only plant the engine puts there itself: every other one w5P
 /** the feast's far table behind the engine's own ground, and nothing laid over a hollow (ENG-W5D): the faults (none: it holds) */
 export function feastOrderFaults(engine: string, w5: string, look: string): string[] {
   const out: string[] = [], r = body(engine, /\n {2}public render\(\) \{/);
-  const far = r.indexOf('this.w5?.drawDrift('), ground = r.indexOf('drawProtoScene(ctx, this.platforms'), back = r.indexOf('this.w5?.drawBack(');
+  const far = r.indexOf('this.w5?.drawDrift('), ground = r.search(/drawProtoScene\(ctx, (?:ownFloors \? \[\] : )?this\.platforms/), back = r.indexOf('this.w5?.drawBack(');
   if (!(far >= 0 && ground > far && back > ground)) out.push(`render(): the far things ${far}, the engine's own ground ${ground}, World 5's back layer ${back} (in that order)`);
   if (!body(w5, /\n {2}drawDrift\(ctx[^)]*\) \{/).includes('drawFeastFar(')) out.push('the feast\'s far things are not drawn with the drift, before the ground');
   // (the one plain fill: the dusk under a cloth's own foot)

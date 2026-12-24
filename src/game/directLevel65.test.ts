@@ -61,7 +61,7 @@ test('one Dot at a time: her place by him never reaches a stretch where she sits
 
 test('BACK AND UP: the wall is over any double jump, the crate is behind him, and from it one jump is enough', () => {
   for (const s of SETTINGS) {
-    const { wall } = MARKS_65[s], [c0, c1, cu] = wall.crate;
+    const { wall } = MARKS_65[s], [c0, c1, cu] = wall.crateAt;
     assert.ok(wall.top - wall.floor > DOUBLE_RISE + 20, 'never from the floor');
     assert.ok(c1 < wall.x - 80 && c0 > wall.x - 300, 'over his shoulder, on the same upright screen');
     assert.ok(cu - wall.floor < DOUBLE_RISE - 40 && wall.top - cu < JUMP_RISE - 6, 'up onto it, and on');
@@ -127,6 +127,28 @@ test('played: how late a thumb may set out at the two long runs on Normal: 0.4 s
     }
     assert.equal(res, home ? 'home' : 'caught', `${which ? 'the lid' : 'one breath'}, ${late} s late`);
   }
+}));
+// (READ-1, 12-23: eight hearts in one play at this one hop. A flick is always a whole hop, but on the Jump button a light tap from a stand came down 10 px short, every time)
+test('played: out of the basket over the first gap of beat 4 with the lightest tap from a stand, both settings', () => {
+  for (const s of SETTINGS) played(s, () => {
+    const sim = new RealPlay('6-5', 1), p = sim.p, b4 = L(s).beats.find((b) => b.name === '4 out and over')!, gap = b4.water![0];
+    sim.safe = false;
+    p.x = gap.x0 - 24; p.y = SEA - 90; p.vx = p.vy = 0; p.grounded = true;
+    for (let k = 0; k < 6; k++) sim.frame({});
+    let low = p.y;
+    for (let k = 0; k < 30; k++) { sim.frame(k === 0 ? { right: true, jump: true, press: true } : { right: true }); low = Math.max(low, p.y); if (k > 3 && p.grounded) break; }
+    assert.ok(p.grounded && p.x > gap.x1 - 12 && low <= SEA - 50 + 1, `${s}: he came down at x ${Math.round(p.x)}, the far bank begins at ${gap.x1}`);
+  });
+});
+// (12-23: 20 Easy plays of 20 on light taps fell here eight times each and were lifted over; by touch nobody did)
+test('played: on Easy over the first gap of the lid with the lightest tap from where he stood still', () => played('easy', () => {
+  const sim = new RealPlay('6-5', 1), p = sim.p, gap = L('easy').beats.find((b) => b.name === '13 the lid')!.water![0];
+  sim.safe = false;
+  p.x = gap.x0 - 28; p.y = SEA - 28; p.vx = p.vy = 0; p.grounded = true;
+  for (let k = 0; k < 6; k++) sim.frame({});
+  for (let k = 0; k < 30; k++) { sim.frame(k === 0 ? { right: true, jump: true, press: true } : { right: true }); if (k > 3 && p.grounded) break; }
+  // (his toes on the lip: the engine takes him up)
+  assert.ok(p.grounded && p.x > gap.x1 - 20 && p.y <= SEA - 27, `he came down at x ${Math.round(p.x)}, the far bank begins at ${gap.x1}`);
 }));
 // (12-23: a put-back started their clock afresh, 0.8 s short of what a look leaves: everybody was caught again, each time, a hair from the end)
 test('played: set back at a long run, once or twice, he runs again at once and gets there, both settings', () => {

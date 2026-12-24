@@ -16,5 +16,17 @@ export function onChairToy<X>(id: string, lay: (s: Setting) => DirectLayout, set
     delete DIRECT_LEVELS[id];
   }
 }
-export const chairToy = (id: string, lay: (s: Setting) => DirectLayout, setting: Setting): RealPlay => onChairToy(id, lay, setting, () => new RealPlay(id, 1));
+/** while `fn` runs, a hand that asks for its toy is given the level itself, in its own place in the world (tools/inspect/wayHands.ts); `made` sees it before he does */
+let place: { id: string; seed: number; made: (r: RealPlay) => void } | null = null;
+export function inPlace<X>(id: string, seed: number, made: (r: RealPlay) => void, fn: () => X): X {
+  place = { id, seed, made };
+  try { return fn(); } finally { place = null; }
+}
+export const chairToy = (id: string, lay: (s: Setting) => DirectLayout, setting: Setting): RealPlay => {
+  if (!place) return onChairToy(id, lay, setting, () => new RealPlay(id, 1));
+  setDifficulty(setting);
+  const r = new RealPlay(place.id, place.seed);
+  place.made(r);
+  return r;
+};
 export const w5Of = (sim: RealPlay) => (sim.e as unknown as { w5: { held: boolean; softNow: SoftState; chairs: ChairsPlay; stumpView: { spotFull(i: number): boolean } } }).w5;

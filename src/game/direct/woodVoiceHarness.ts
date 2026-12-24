@@ -1,0 +1,68 @@
+/**
+ * WHOEVER SPEAKS, EVERYBODY COMES: 8-9 as a gray toy (ENG-W6BASKET; the lead's picks for World 8, 12-24): `window.__play('8-98')` or `?fixture=wood`, DEV only; in no world's list. A toy HARNESS
+ * (generalitycheck.ts exempts *Harness.ts): it names its id. Three of it: the first look (`?fixture=wood`: A to C with one little one), the whole (`?fixture=woodall`), and the whole with the sleeper (`?fixture=woodsleep`). No heart to lose: what is lost is a little one, back to its leaf.
+ *   A  HIS CALL: a tap, and the little one runs to where he called, and sits. It never follows
+ *   B  SHE SAYS IT IN HER SLEEP, the first time he sits up on something: the moth comes up to that step, sits there and looks silly; the little one runs under it and nothing happens to it. That is the whole law, before it
+ *      has cost anything (the lead, 4:19).
+ *      UP ON SOMETHING: a moth asleep on their road, in a hollow log. Called on the ground it comes down on the little one. Called from the step before the log it sits up there, and the little one under it; he is over the
+ *      log meanwhile, and calls again from the branch beyond: the road is empty, and the little one runs through. THE DANGER: off that branch it is 190 px. By the step it is quiet; straight down, and Dot says the next
+ *      word, on the ground, among them
+ *   C  THE FAR BRANCH: too far for one hop, and too far for his voice. He lands hard on it, and she calls them for him. THE TRICK
+ *  The whole has two more waiting at the second leaf, one quick, one very small and slow (the night light is hers), and then:
+ *      (with the sleeper) THE LITTLEST SLEEPS there, beside the others: called, she only turns over; the two come running over her and she wakes. That is taught by itself, before anybody has to know it
+ *   S  (with the sleeper) on open ground, no moth sleeping near: a pillow lies on the road between two low boughs, and she curls up on it. The two go on. He must call from the side where their road goes back across her
+ *   D  TWO MOTHS on the road, one log after the other: from up between them he calls them into the little place between the two, and from the branch beyond out again. The second pillow lies at the far end of that little place:
+ *      two come out and one does not, and he goes back over his branches to call them through the log to her
+ *   E  THE NIGHT BLOOM: a hole too wide for them. He hangs from the bloom, a thumb held down, and calls: they go over him. The moth comes and sits down on the bloom, his eyes are closing. This one time he must hold on
+ *   Then their little door; and something enormous lands above, without a sound
+ */
+import type { DirectLayout, Floor, Setting } from './lay.ts';
+import type { WoodRow } from '../woodVoice.ts';
+
+export const WOOD_TOY = '8-98';
+const F = 900, UP = 190, STEP = 95, style = 'moss_stone' as const;
+const thin = (x0: number, x1: number, up: number): Floor => ({ x0, x1, y: F - up, style, thin: 20 });
+/** ONE MOTH'S PLACE, by the moth: the step before its log, the log's roof and the branch that runs on from it, the step down; and under the step and the end of the branch a hollow where the little ones sit safe. His road lies right over theirs, so upright they stay in the picture (the lead, 4:19); and from one place to the next is no further than he is heard, so he never has to call them on the open ground, and never waits for them */
+export const PLACE = { half: 62, before: -150, beyond: 165, down: 305 } as const;
+const before = (m: number): Floor => thin(m + PLACE.before - 42, m + PLACE.before + 42, STEP), roof = (m: number): Floor => ({ x0: m - PLACE.half, x1: m + PLACE.half, y: F - UP, style, thin: 52 });
+const beyond = (m: number): Floor[] => [thin(m + PLACE.half, m + PLACE.beyond + 50, UP), thin(m + PLACE.down - 42, m + PLACE.down + 42, STEP)];
+/** A to C */
+export const WOOD_ONE = { floor: F, up: F - UP, step: F - STEP, logs: [1420, 2170], leaves: [460, 900, 1800], far: [2472, 2610], door: 2880 } as const;
+const first = (): Floor[] => { const [a, b] = WOOD_ONE.logs, [l, r] = WOOD_ONE.far; return [before(a), roof(a), ...beyond(a), before(b), roof(b), thin(l, r, UP), thin(r + 55, r + 140, STEP)]; };
+const at = (x: number) => ({ x, floor: F });
+export const WOOD_ONE_ROW: WoodRow = { kids: [at(460)], leaves: WOOD_ONE.leaves.map(at), moths: WOOD_ONE.logs.map(at), door: at(WOOD_ONE.door), dreams: { x0: 1228, x1: 1312 }, hollows: [1270, 1585, 2020, 2540] };
+export function woodToyLayout(_s: Setting): DirectLayout {
+  return {
+    width: 3420, height: 1400, spawn: at(160), exit: at(3030), gray: true, dotAway: true,
+    beats: [{ name: 'whoever speaks', x0: 0, x1: 3420, woodVoice: WOOD_ONE_ROW, flags: [at(950), at(1850)], floors: [{ x0: 0, x1: 3420, y: F, style }, ...first()] }],
+  };
+}
+
+export const WOOD_ALL_TOY = '8-97';
+/** from the far branch on, `s` px further along: the pair of moths, the bloom's hole, the two doors */
+const rest = (s: number) => ({ pair: [3130 + s, 3420 + s], mid: 3277 + s, out: 3585 + s, hole: [3915 + s, 4105 + s], bloom: 4010 + s, pit: F + 170, last: 4485 + s, width: 4880 + s, leaves: [2790 + s, 3835 + s], flags: [2830 + s, 3850 + s], door: 4255 + s, exit: 4360 + s }) as const;
+type Rest = ReturnType<typeof rest>;
+const rowOf = (W: Rest, more: Pick<WoodRow, 'pillows'> & { asleep?: true; hollows?: number[]; leaves?: number[] } = {}): WoodRow => ({
+  ...WOOD_ONE_ROW, kids: [at(460), { ...at(1780), legs: 1.15 }, { ...at(1836), legs: 0.8, light: true, ...(more.asleep ? { asleep: true } : {}) }], leaves: [...WOOD_ONE_ROW.leaves, ...(more.leaves ?? []).map(at), ...W.leaves.map(at)], moths: [...WOOD_ONE_ROW.moths, ...W.pair.map(at), at(W.last)],
+  hollows: [...WOOD_ONE_ROW.hollows!, ...(more.hollows ?? []), W.pair[0] + PLACE.before, W.mid, W.out], ...(more.pillows ? { pillows: more.pillows } : {}), bloom: { x: W.bloom, y: F - 128, hole: W.hole, floor: F }, door: at(W.door), out: W.door + 25,
+});
+const whole = (W: Rest, woodVoice: WoodRow, floors: Floor[] = [], flags: number[] = []): DirectLayout => {
+  const [a, b] = W.pair;
+  return {
+    width: W.width, height: 1500, spawn: at(160), exit: at(W.exit), gray: true, dotAway: true,
+    beats: [{
+      name: 'whoever speaks', x0: 0, x1: W.width, woodVoice, flags: [950, 1886, ...flags, ...W.flags].map(at),
+      floors: [{ x0: 0, x1: W.hole[0], y: F, style }, { x0: W.hole[1], x1: W.width, y: F, style }, { x0: W.hole[0], x1: W.hole[1], y: W.pit, style }, thin(W.hole[0], W.hole[0] + 60, -85), thin(W.hole[1] - 60, W.hole[1], -85), ...first(), ...floors, thin(a + PLACE.before - 142, a + PLACE.before + 42, STEP), roof(a), thin(a + PLACE.half, b - PLACE.half, UP), roof(b), ...beyond(b)],
+    }],
+  };
+};
+/** 440 further along: so her loud word on the far branch does not reach the pair of moths (one that came all that way flew home over their heads as they ran by: 19 of 80 plays lost one there). Two low boughs stand in between */
+export const WOOD_ALL = { ...rest(440), near: 2707, meet: 2980 } as const;
+const between = { hollows: [WOOD_ALL.near, WOOD_ALL.meet], leaves: [2630] }, lay = (row: WoodRow) => whole(WOOD_ALL, row, [thin(WOOD_ALL.meet - 42, WOOD_ALL.meet + 42, STEP)], [2790]);
+export const WOOD_ALL_ROW = rowOf(WOOD_ALL, between);
+export const woodAllLayout = (_s: Setting): DirectLayout => lay(WOOD_ALL_ROW);
+/** THE SAME WITH THE SLEEPER (`?fixture=woodsleep`): one pillow on open ground between the two low boughs, the second between the pair of moths */
+export const WOOD_SLEEP_TOY = '8-96';
+export const WOOD_SLEEP = { ...WOOD_ALL, pillow: 2840 } as const;
+export const WOOD_SLEEP_ROW = rowOf(WOOD_ALL, { ...between, asleep: true, pillows: [WOOD_SLEEP.pillow, WOOD_SLEEP.mid + 58] });
+export const woodSleepLayout = (_s: Setting): DirectLayout => lay(WOOD_SLEEP_ROW);

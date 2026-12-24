@@ -1,5 +1,5 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { easeRoomTop, glideCard, newCardGlide, publishRoom, roomPush } from '../../game/dotRoomEase.ts';
+import { easeRoomTop, glideCard, hopPast, newCardGlide, publishRoom, roomPush } from '../../game/dotRoomEase.ts';
 import { goalDoneSaid } from '../../game/goals.ts';
 import { sound } from '../../game/audio.ts';
 import type { LevelConfig } from '../../game/types.ts';
@@ -14,7 +14,7 @@ import { countedText, FADE_K, GUIDE, GuideQueue, hushAll, isUrgent, repeatHoldPx
 import { MoveWatch, StruggleWatch, inDanger, needsEyes, type DeathCause, type StruggleHelp } from '../../game/dotGuideWatch.ts';
 import { SKIP_ARM_MS, SKIP_DONE, SKIP_DONE_MS, dotHelp, helpAllows, markMoveDone, markSkillSeen, markSkipOffered, markTapLearned, movesDone, offersSkip, seenSkills, skipTapCounts, skipTips, tapLearned, type DotHelp } from '../../game/dotGuideHelp.ts';
 import { recorder } from '../../game/playRecorder.ts';
-import { cardTrail } from '../../game/dotCardHit.ts';
+import { cardTrail, touchTime } from '../../game/dotCardHit.ts';
 import { helpGuideLine, helpLadderOn, helpLineOnScreen, isHelpLine, pushHelpLine } from '../../game/helpLadder.ts';
 import { dotAwayFromGuide, emptyGuideView, offScreen, toScreenX, toScreenY, viewNow, type GuidePlatform, type GuideView, type GuideW5 } from '../../game/dotGuideView.ts';
 import { helpVoice, SPEAKER_KIND, SPEAKER_TAB, speakerOn, type SayWho } from '../../game/speaker.ts';
@@ -41,13 +41,18 @@ import {
   aheadMoveOf,
   perchPoseFor,
   placeBubble,
+  besideSpot,
+  boxOn,
+  cardKeeps,
   cardOnHim,
-  cardSoonOnHim,
   cardHidesHim,
-  CARD_SOON,
-  cardCrosses,
-  besideHim,
-  cardOnDanger,
+  dotOnHim,
+  easeAside,
+  flyLift,
+  offHim,
+  KEEP_ROOM,
+  nextFootholds,
+  nudgeClear,
   cardOnWant,
   placeSpeaker,
   wantRects,
@@ -177,6 +182,10 @@ const LEAVE_AFTER_MS = 1600;
 const LINGER_MS = 4000;
 /** a bubble fades out over this long when its line ends */
 const BUBBLE_FADE_MS = 300;
+/** her card put past him (dotRoomEase.ts hopPast) comes in at its new place over this */
+const HOP_MS = 180;
+/** ... and stays there at least this long before anything but him, what is live or what it is about moves it */
+const HOP_REST_MS = 2500;
 /** 3-4's hum, at rest: her middle stays this far inside the screen's side (css px) when her place is no further out than REST_OUT */
 const REST_EDGE = 30;
 const REST_OUT = 70;
@@ -245,8 +254,14 @@ export class GuideRun {
   replay = false;
   /** when her bubble last moved off Pokey (performance.now ms) */
   awayAt = -1e9;
-  /** ... and off something live (GuideView.dangers) */
-  dangerAt = -1e9;
+  /** ... and there was nowhere on the screen clear of him, what is live and what it is about: it is not tried again for half a second */
+  awayStuck = false;
+  /** ... and when it was last put past him (dotRoomEase.ts hopPast), on the guide's clock */
+  hopAt = -1e9;
+  /** she is moving aside: he came under her as she hovered (besideSpot) */
+  aside = false;
+  /** what it may not lie on or slide over this frame (dotGuidePerch.ts cardKeeps) */
+  keeps: Rect[] = [];
   /** the bubble of the line that just ended fades until then (performance.now ms) */
   fadeUntil = 0;
   /** how long he has been in the air (ms of play), not holding on */
@@ -385,8 +400,6 @@ export class GuideRun {
   };
   /** when she last landed (ms of play): she says her line from then */
   landedAt = 0;
-  /** where Pokey's box was last frame, and the card that was up then: how fast the two go past one another */
-  lastPr = { x: 0, y: 0, dx: 0, dy: 0, n: -1 };
   lastBx = 16;
   /** the card the touch layer's trail holds (dotCardHit.ts): a trail tap is for this one, not one that has just replaced it */
   trailN = -1;
@@ -522,19 +535,6 @@ function thingUnder(v: GuideView, t: Target): GuidePlatform | null {
  *  Polish check); "on him" for moving it away is still his own outline (pokeyRect 4) */
 const POKEY_ROOM = 24;
 
-/** the half of the screen away from Pokey (sideways: the other side; upright: the other end), within the safe area */
-function awayHalf(v: GuideView, safe: SafeArea, pr: Rect): SafeArea {
-  const r = { ...safe.rect };
-  const cx = (pr.x0 + pr.x1) / 2;
-  const cy = (pr.y0 + pr.y1) / 2;
-  if (v.cssW >= v.cssH) {
-    if (cx < v.cssW / 2) r.x0 = Math.max(r.x0, v.cssW / 2);
-    else r.x1 = Math.min(r.x1, v.cssW / 2);
-  } else if (cy > v.cssH / 2) r.y1 = Math.min(r.y1, v.cssH / 2);
-  else r.y0 = Math.max(r.y0, v.cssH / 2);
-  return { rect: r, keepOut: safe.keepOut };
-}
-
 /** a line where she points at the thing after struggle (she goes right by it; nothing is drawn on it) */
 const pointing = (l: GuideLine) => l.kind === 'struggle' || l.step === 'nudge' || l.step === 'move';
 /** a struggle within this far of a puzzle's first line is struggle at the puzzle (px) */
@@ -631,9 +631,15 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
     markTapLearned();
     recorder.event('dotTap', `${(upMs / 1000).toFixed(1)}s ${c.line.key}`);
   };
-  // a finger that landed where the card just was (it slid from under it: the touch layer gave it to the card, dotCardHit.ts R-165.201)
+  // a finger that landed on the card, or where it just was (it slid from under it: the touch layer gave it to the card, dotCardHit.ts R-165.201)
   useEffect(() => {
+    // (no tap any more, the finger is the game's: a click the browser may still send for it is none either)
+    cardTrail.setGiven(() => {
+      cardDown.current = skipDown.current = false;
+    });
     cardTrail.setTap((n) => {
+      // (the click that follows this lift has nothing left to do)
+      cardDown.current = false;
       const c = run.queue.cur;
       // (a card that has gone, or been replaced since the finger went down on it: the finger was its, and it does nothing)
       if (!c || c.n !== n) return;
@@ -644,9 +650,34 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
     });
     return () => {
       cardTrail.setTap(null);
+      cardTrail.setGiven(null);
       cardTrail.clear();
     };
   }, [run]);
+  /**
+   * A finger goes down on her card (or on its Skip tips button: `still`, which may be pressed as long as he likes; only a slide off it is the game's). Whether it is a tap or his
+   * steering thumb the trail decides (dotCardHit.ts). The glass tells the rest of it to the very element it went down on, also once that is gone from the page (a line's time is up
+   * under his resting thumb): so the listeners sit on that element.
+   */
+  const cardTouch = (n: number, still = false) => (e: React.TouchEvent) => {
+    e.stopPropagation();
+    const el = e.target, at = (ev: { timeStamp: number }) => touchTime(ev.timeStamp, performance.now()), mine = new Set<number>();
+    for (const t of Array.from(e.changedTouches)) {
+      mine.add(t.identifier);
+      cardTrail.take(t.identifier, n, t.clientX, t.clientY, at(e), still);
+    }
+    const on = (ev: Event) => {
+      for (const t of Array.from((ev as TouchEvent).changedTouches)) {
+        if (!mine.has(t.identifier)) continue;
+        if (ev.type === 'touchmove') { cardTrail.move(t.identifier, t.clientX, t.clientY, at(ev)); continue; }
+        mine.delete(t.identifier);
+        if (ev.type === 'touchend') cardTrail.up(t.identifier, t.clientX, t.clientY, at(ev));
+        else cardTrail.cancel(t.identifier, at(ev));
+      }
+      if (!mine.size) for (const k of ['touchmove', 'touchend', 'touchcancel']) el.removeEventListener(k, on);
+    };
+    for (const k of ['touchmove', 'touchend', 'touchcancel']) el.addEventListener(k, on, { passive: true });
+  };
   const skipAt = useRef(0);
   const skipDown = useRef(false);
   const [skipArmed, setSkipArmed] = useState(false);
@@ -1009,6 +1040,21 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
       return out;
     };
     const spot = { x: 0, y: 0 };
+    const asideAt = { x: 0, y: 0 };
+    let lift = 0, liftDt = 0;
+    /** in flight, `u` of the way: she goes over him, never across him (dotGuidePerch.ts flyLift, ENG-W5T) */
+    const overHim = (toX: number, u: number) => {
+      if (v.flight) return;
+      if (run.dsx < -20 || run.dsx > v.cssW + 20) lift = 0;
+      lift = flyLift(v, run.dsx, run.dsy, toX, lift, liftDt);
+      // (she comes down on to her place: no lift is left as she lands)
+      asideAt.x = run.dsx;
+      asideAt.y = run.dsy - lift * Math.min(1, (1 - u) * 5);
+      offHim(v, asideAt);
+      run.dsx = asideAt.x;
+      run.dsy = asideAt.y;
+      if (u >= 1) lift = 0;
+    };
 
     /** what her bubble must cover least of all: Pokey, and a boss's open weak spot with its NOW! marker */
     const hardNow = (p?: Plan) => {
@@ -1161,6 +1207,8 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
         run.storyOn = waysideEnabled();
       }
       off = false;
+      // (a thumb resting on a card longer than a tap lasts is his steering thumb: dotCardHit.ts)
+      cardTrail.tick(now);
       if (now - fadesAt > 400) {
         fadesAt = now;
         measurePieces(document, fades);
@@ -1196,6 +1244,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
       // (the HUD's count box waits for her: which room she has seen, and how far her eased top still has to go; dotRoomEase.ts)
       publishRoom(guideSafeVersion(), roomY0 - run.roomTop, performance.now());
       let roomDy = 0;
+      liftDt = dt;
 
       // the queue
       // (no line starts while the stage-start goal card is up: the two share the top-centre lane, QA v189)
@@ -1338,6 +1387,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
         const ty = p.mode === 'perch' ? spot.y - (frame ? frame.h / 2 : 20) + 4 : spot.y;
         run.dsx = run.fromX + (spot.x - run.fromX) * k;
         run.dsy = run.fromY + (ty - run.fromY) * k - Math.sin(Math.PI * u) * 46;
+        overHim(p.mode === 'perch' ? spot.x : p.sx, u);
         run.face = spot.x >= run.fromX ? 1 : -1;
         if (u >= 1) {
           run.state = 'there';
@@ -1350,6 +1400,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
         const ex = v.facing > 0 ? -60 : v.cssW + 60;
         run.dsx = run.fromX + (ex - run.fromX) * u;
         run.dsy = run.fromY - 140 * u * u;
+        overHim(ex, 0);
         run.face = ex >= run.fromX ? 1 : -1;
         if (u >= 1) {
           run.state = 'away';
@@ -1376,6 +1427,31 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
       } else if (run.state === 'there' && p) {
         spotNow(p, spot);
         const bob = p.mode === 'hover' ? Math.sin(now / 260) * 3 : 0;
+        // he has come under her, or he is at the way out: she moves aside, beside him (dotGuidePerch.ts besideSpot, ENG-W5T). From her
+        // perch too, when he stands on it; her card stays where it is
+        const out = v.door !== undefined;
+        if (p.mode === 'perch' && !v.flight && dotOnHim(v, spot.x, spot.y - 22, out ? 6 : 0)) {
+          p.mode = 'hover';
+          p.noPerch = true;
+          p.sx = spot.x;
+          p.sy = spot.y - 22;
+          if (p.bub) p.bub = { ...p.bub, x: run.lastBx, y: run.lastBy };
+        }
+        if (p.mode === 'hover' && (!(p.point || p.lit) || out) && !v.flight) {
+          if (out || dotOnHim(v, p.sx, p.sy)) run.aside = true;
+          if (run.aside) {
+            const card = cur && p.bub ? { x0: run.lastBx, y0: run.lastBy - BUBBLE_TAG_H, x1: run.lastBx + run.bw, y1: run.lastBy + run.bh } : null;
+            const to = besideSpot(v, p.sx, p.sy, card);
+            asideAt.x = p.sx;
+            asideAt.y = p.sy;
+            easeAside(v, asideAt, to, dt);
+            p.sx = asideAt.x;
+            p.sy = asideAt.y;
+            if (!out && p.sx === to.x && p.sy === to.y) run.aside = false;
+          }
+          spot.x = p.sx;
+          spot.y = p.sy;
+        }
         run.dsx = spot.x;
         run.dsy = spot.y + bob;
         // a perch scrolled off screen, or Pokey (or an animal) under the bubble: move once, then settle (0.8 s)
@@ -1392,20 +1468,20 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
           if (run.clock - run.lastReplan > 800 && cur) {
             const safe = safeNow().rect;
             const offScreen = p.mode === 'perch' && (spot.x < safe.x0 || spot.x > safe.x1 || spot.y < safe.y0 + 30 || spot.y > safe.y1);
-            const pr = pokeyRect(v, 8);
             const b = p.bub;
             const bx = b ? (p.mode === 'perch' ? spot.x + p.bubDx : b.x) : 0;
             const by = b ? (p.mode === 'perch' ? spot.y + p.bubDy : b.y) : 0;
             // (Pokey, the open weak spot, the way ahead, the thing she points at: whatever has come under it since it was placed)
             let covered = false;
-            if (b) {
+            // (him: every frame, below, where the card goes up; so the room round him, first in each list, moves nothing here. And a card that
+            //  has just been put past him is read a while before the way ahead moves it again, ENG-W5T)
+            if (b && run.clock - run.hopAt > HOP_REST_MS) {
               const ty = by - BUBBLE_TAG_H;
               hardNow(p);
-              for (const h of run.hard) if (bx < h.x1 && bx + run.bw > h.x0 && ty < h.y1 && by + run.bh > h.y0) covered = true;
+              for (const h of run.hard) if (h !== run.hard[0] && bx < h.x1 && bx + run.bw > h.x0 && ty < h.y1 && by + run.bh > h.y0) covered = true;
               // (the way ahead and the spot he acts on next: only news when the spot it has was clear of them, so a bubble with nowhere
               // clear to go does not hop about)
-              if (!covered && (b.cost ?? 0) < 1e6) for (const h of run.law) if (bx < h.x1 && bx + run.bw > h.x0 && ty < h.y1 && by + run.bh > h.y0) covered = true;
-              if (!covered && pr && bx < pr.x1 && bx + run.bw > pr.x0 && ty < pr.y1 && by + run.bh > pr.y0) covered = true;
+              if (!covered && (b.cost ?? 0) < 1e6) for (const h of run.law) if (h !== run.law[0] && bx < h.x1 && bx + run.bw > h.x0 && ty < h.y1 && by + run.bh > h.y0) covered = true;
               // (a carving has scrolled in under it since it was placed: QA v194, 5-1's first tree)
               if (!covered && p.ko !== undefined && koCover(bx, by) > p.ko + 400) covered = true;
             }
@@ -1437,7 +1513,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
       }
       // (not while she hovers as the pointer, Plan.point: her spot is held inside the safe rect, so she never leaves the screen; the card's
       // end ends it)
-      if (p && p.mode === 'hover' && !p.point && run.state === 'there' && p.bub && run.clock - p.placedAt > 2000 && cur && !(lit && v.light!.fly)) {
+      if (p && p.mode === 'hover' && !p.point && v.door === undefined && run.state === 'there' && p.bub && run.clock - p.placedAt > 2000 && cur && !(lit && v.light!.fly)) {
         // hovering: she stays beside him even when he walks on (her bubble moves with her, once, after a settle; 3-4's hum: in the light)
         const h = p.lit ? lightSpot(lightAt, true) : hoverSpot(v);
         if (Math.abs(h.x - p.sx) > v.cssW * 0.22 || Math.abs(h.y - p.sy) > v.cssH * 0.2) {
@@ -1582,55 +1658,68 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
           run.glideN++;
         }
         const perchCard = p.mode === 'perch';
-        const gl = glideCard(run.glide, run.glideN * 8 + MODE_KEY[p.mode], perchCard ? p.bubDx : p.bub.x, perchCard ? p.bubDy : p.bub.y, dt, cardDown.current);
-        let bx = perchCard ? run.dsx + gl.x : gl.x;
-        let by = perchCard ? run.dsy + gl.y : gl.y;
+        // (never across him, what is live or what it is about: put past them, and in there as a new card: hopPast, ENG-W5T)
+        const gKey = run.glideN * 8 + MODE_KEY[p.mode], gox = perchCard ? run.dsx : 0, goy = perchCard ? run.dsy : 0;
         const safe = safeNow().rect;
-        bx = Math.max(safe.x0, Math.min(safe.x1 - run.bw, bx));
-        // (under her eased room's top, not the room's own: a card already up glides out from under the count's box and back, never
-        // jumps: dotRoomEase.ts, ENG-36H)
-        by = Math.max(Number.isFinite(run.roomTop) ? run.roomTop : safe.y0, Math.min(safe.y1 - run.bh, by));
+        const keeps = cardKeeps(v, run.keeps);
+        const solid = keeps.length;
+        nextFootholds(v, keeps);
+        let bx = 0, by = 0, hopped = false;
+        const showCard = (ms: number) => {
+          const x = perchCard ? p.bubDx : p.bub!.x, y = perchCard ? p.bubDy : p.bub!.y;
+          if (hopPast(run.glide, gKey, x, y, gox, goy, run.bw, run.bh, BUBBLE_TAG_H, keeps, cardDown.current)) hopped = true;
+          const gl = glideCard(run.glide, gKey, x, y, ms, cardDown.current);
+          bx = Math.max(safe.x0, Math.min(safe.x1 - run.bw, gox + gl.x));
+          // (under her eased room's top, not the room's own: a card already up glides out from under the count's box and back, never
+          // jumps: dotRoomEase.ts, ENG-36H)
+          by = Math.max(Number.isFinite(run.roomTop) ? run.roomTop : safe.y0, Math.min(safe.y1 - run.bh, goy + gl.y));
+        };
+        showCard(dt);
         // never on Pokey (the lead, 2026-10-29: a story box sat on him at 6-8's crown): if he has come under it, or the camera has
-        // carried him there, it moves to the half of the screen away from him (at most twice a second)
-        const pr = pokeyRect(v, 4);
-        // (and before he is under it: its place is asked, not where it is on its way there; the two go past one another as the stage carries her perch, and as he falls)
-        const tx = perchCard ? run.dsx + p.bubDx : p.bub.x, ty = perchCard ? run.dsy + p.bubDy : p.bub.y, was = run.lastPr;
-        const soon = was.n === cur.n && dt > 0 && cardSoonOnHim(v, tx, ty, run.bw, run.bh, ((was.dx - (perchCard ? run.dsx : 0) - (was.x - pr.x0)) * -1000) / dt, ((was.dy - (perchCard ? run.dsy : 0) - (was.y - pr.y0)) * -1000) / dt);
-        // (and where he will be then: he comes down, or goes up; a new place keeps clear of that too)
-        const mx = was.n === cur.n && dt > 0 ? Math.max(-60, Math.min(60, ((pr.x0 - was.x) / dt) * CARD_SOON * 1000)) : 0, my = was.n === cur.n && dt > 0 ? Math.max(-90, Math.min(90, ((pr.y0 - was.y) / dt) * CARD_SOON * 1000)) : 0;
-        const him = { x0: pr.x0 + Math.min(0, mx), y0: pr.y0 + Math.min(0, my), x1: pr.x1 + Math.max(0, mx), y1: pr.y1 + Math.max(0, my) };
-        run.lastPr = { x: pr.x0, y: pr.y0, dx: perchCard ? run.dsx : 0, dy: perchCard ? run.dsy : 0, n: cur.n };
+        // carried him there, it moves to the nearest place clear of him, in that same frame
         // (and never on a want's animal or the answer she points at (job 9a): placed clear, a view that then moves (job 7b's frame,
         //  his run) can carry one under it: it is placed again, over the whole safe area, the want boxes in its law)
         const onWant = cardOnWant(v, bx, by, run.bw, run.bh);
-        // (nor on what is live: World 5's butlers walk their boughs, and one walked in under a card already up. On its own half second, so a
-        //  move off one never keeps the card on Pokey)
-        const onDanger = cardOnDanger(v, bx, by, run.bw, run.bh) && now - run.dangerAt > 500;
+        const onHimNow = cardOnHim(v, bx, by, run.bw, run.bh);
+        // (nor on what is live: World 5's butlers walk their boughs, and one walked in under a card already up; nor, at the door, on its words)
+        const onKeep = boxOn(keeps, bx, by, run.bw, run.bh, solid);
+        // (nor on his next foothold: it gives way before it; put elsewhere for it only when it has been read a while where it is)
+        const onFoot = boxOn(keeps, bx, by, run.bw, run.bh) && !boxOn(keeps, bx, by, run.bw, run.bh, solid);
         // (job 10: a card whose want has left the view never moves: it is over, so it ends instead (the moves seen sideways were it being
         //  placed again off him as the view came back to him after the bat's frame))
         const subjectGone = !!cur.line.about?.length && cur.line.about.every((id) => !(latest.current.engine()?.wantInView(id) ?? true));
-        if (subjectGone && (onWant || cardOnHim(v, bx, by, run.bw, run.bh))) run.queue.clear((l) => l.key === cur.line.key, run.clock, true);
-        else if (onDanger || ((onWant || soon || cardOnHim(v, bx, by, run.bw, run.bh)) && now - run.awayAt > 500)) {
-          if (onDanger) run.dangerAt = now;
-          else run.awayAt = now;
-          const far = onWant || onDanger ? safeNow() : awayHalf(v, safeNow(), pr);
-          hardNow();
-          const at = (area: typeof far) => placeBubble((area.rect.x0 + area.rect.x1) / 2, (area.rect.y0 + area.rect.y1) / 2, run.bw, run.bh, area, [], ['above', 'below', 'left', 'right'], 0, [him], 0, him, run.law, run.soft, run.pick, run.must);
-          let nb = at(far);
-          // (it glides there straight: a place on its own side of him before one across him)
-          if (!onWant && !onDanger && cardCrosses(v, bx, by, nb.x, nb.y, run.bw, run.bh)) {
-            const fits = (q: { rect: { x0: number; y0: number; x1: number; y1: number } }) => q.rect.x1 - q.rect.x0 >= run.bw && q.rect.y1 - q.rect.y0 >= run.bh + BUBBLE_TAG_H;
-            const near = besideHim(him, safeNow()).filter(fits).map(at).filter((q) => (q.cost ?? 0) < 1e6 && !cardCrosses(v, bx, by, q.x, q.y, run.bw, run.bh)).sort((a, b) => Math.hypot(a.x - bx, a.y - by) - Math.hypot(b.x - bx, b.y - by))[0];
-            if (near) nb = near;
+        // (twice a second at most only while there is nowhere clear to put it: with a clear place it goes at once, ENG-W5T)
+        if (subjectGone && (onWant || onHimNow)) run.queue.clear((l) => l.key === cur.line.key, run.clock, true);
+        else if ((onKeep || onFoot) && !cardDown.current && (!run.awayStuck || now - run.awayAt > 500)) {
+          // (it gives way before him a little where that is enough, and is read on; else it is placed again)
+          let nb: { x: number; y: number; cost?: number } | null = nudgeClear(bx, by, run.bw, run.bh, keeps, safe);
+          if (nb && koCover(nb.x, nb.y) > koCover(bx, by) + 400) nb = null;
+          if (nb) {
+            run.glide.x = nb.x - gox;
+            run.glide.y = nb.y - goy;
+          } else if (onKeep || run.clock - run.hopAt > HOP_REST_MS) {
+            run.awayAt = now;
+            hardNow(p);
+            // (with room round him and what is live: it is not under him again at his next jump)
+            for (const k of keeps) run.law.push({ x0: k.x0 - KEEP_ROOM, y0: k.y0 - KEEP_ROOM, x1: k.x1 + KEEP_ROOM, y1: k.y1 + KEEP_ROOM });
+            // (to the nearest place clear of all that, on the ground behind him or the earth under him as well as over the way ahead: a place at
+            //  the other end of the screen was under the next thing within a few frames, and it went to and fro)
+            nb = placeBubble(bx + run.bw / 2, by + run.bh / 2, run.bw, run.bh, safeNow(), [], ['above', 'below', 'left', 'right'], 0, run.hard, 0, pokeyRect(v, POKEY_ROOM), run.law, run.soft, run.pick, run.must);
           }
-          // (its new place: it glides there from the next frame, ENG-36K)
-          if (p.mode === 'perch') {
-            p.bubDx = nb.x - run.dsx;
-            p.bubDy = nb.y - run.dsy;
-          } else p.bub = { ...nb };
-        }
+          if (nb) {
+            run.awayStuck = boxOn(keeps, nb.x, nb.y, run.bw, run.bh, solid);
+            if (p.mode === 'perch') {
+              p.bubDx = nb.x - run.dsx;
+              p.bubDy = nb.y - run.dsy;
+            } else p.bub = { ...p.bub, ...nb };
+          }
+          showCard(0);
+        } else if (!onKeep && !onFoot) run.awayStuck = false;
+        // (put past something again at once, as he runs by one thing after another: it stays out of sight a moment and comes in where it stays)
+        if (hopped && !bubOut) bub.animate?.([{ opacity: 0, scale: '.94' }, { opacity: 1, scale: '1' }], { duration: HOP_MS, delay: run.clock - run.hopAt < 900 ? 400 : 0, fill: 'backwards', easing: 'ease-out' });
+        if (hopped) run.hopAt = run.clock;
         bub.style.transform = `translate3d(${bx.toFixed(1)}px, ${by.toFixed(1)}px, 0)`;
-        // (it has to pass over him, or he came under it faster than it could go: faint till it is off him, never a card between him and where he comes down)
+        // (nowhere on the screen was clear of him: faint till it is off him, never a card between him and where he comes down; ENG-W6BASKET)
         bub.classList.toggle('faint', cardHidesHim(v, bx, by, run.bw, run.bh));
         run.lastBx = bx;
         run.lastBy = by;
@@ -1707,7 +1796,8 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
           }
           tail.style.display = p.mode === 'pokey' && !p.by ? 'none' : '';
         }
-      } else if (bub && bubIn && !cur && now < run.fadeUntil) {
+      } else if (bub && bubIn && !cur && now < run.fadeUntil && !boxOn(cardKeeps(v, run.keeps), run.lastBx, run.lastBy, run.bw, run.bh)) {
+        // (its line is over, so it moves off nobody: fading, it is gone at once if he, or what is live, comes under it, ENG-W5T)
         bubOut = toggle(bub, 'out', true, bubOut);
         // (still on screen while it fades where it last stood: a finger aimed at it is its, not a punch; dotCardHit.ts)
         cardTrail.note(run.lastBx, run.lastBy, run.bw, run.bh, now, run.trailN);
@@ -1905,7 +1995,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
           onClick={onCard}
           onPointerDown={onCardDown}
           onPointerUp={swallow}
-          onTouchStart={swallow}
+          onTouchStart={cardTouch(show!.n)}
           onTouchEnd={swallow}
           onMouseDown={swallow}
         >
@@ -1923,7 +2013,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
                 onClick={onSkip}
                 onPointerDown={onSkipDown}
                 onPointerUp={swallow}
-                onTouchStart={swallow}
+                onTouchStart={cardTouch(-1, true)}
                 onTouchEnd={swallow}
                 onMouseDown={swallow}
                 aria-label="Skip tips: Dot only speaks when she must"

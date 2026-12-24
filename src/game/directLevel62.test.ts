@@ -32,7 +32,7 @@ const under = (up: number) => up - CLAW_THICK;
 /** the lead's words for 6-2, verbatim (reference/handoffs/briefs-1223/direct-62.txt and his GO, 12-23): the one place a test holds them */
 const WORDS: Record<keyof typeof LINE_IDS_62, string> = {
   under: 'Hold down on a pale root. Roll under!', up: 'Flick up. Back on top.', round: 'Keep going. All the way around the end.',
-  black: "The gray doesn't scare me.", jack: "Was that ours? It didn't come down.", stroll: "He's just walking. Under us. In step with us.", fruit: "He's hungry. Knock it in.", still: 'Hang still. He tucks his feet up.', inch: 'That was close to my good foot.',
+  black: "The gray doesn't scare me.", jack: "Was that ours? It didn't come down.", stroll: "He's just walking. Under us. In step with us.", fruit: "He's hungry. Knock it in.", still: 'Hang still. Tuck your feet up.', inch: 'That was close to my good foot.',
   cross: 'He ate the last one. He wants another.', catch: 'Hop. Grab it from underneath.', sorry: 'He said excuse me. Why is that worse?',
 };
 
@@ -74,7 +74,7 @@ test('the row: ten beats in order; a flag every 2300 px at most; the fruit makes
   for (const s of SETTINGS) {
     assert.deepEqual(L(s).beats.map((b) => parseInt(b.name, 10)), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
     const f = [L(s).spawn.x, ...all(s, 'flags').map((q) => q.x), L(s).exit.x];
-    f.slice(1).forEach((x, i) => assert.ok(x - f[i] <= 2300, `${s}: ${Math.round(x - f[i])} px from ${Math.round(f[i])} to the next flag`));
+    f.slice(1).forEach((x, i) => assert.ok(x - f[i] < 2300 && f[1] < 2300, `${s}: ${Math.round(x - f[i])} px from ${Math.round(f[i])} to the next flag`));
     // (Meeca's letter is 6-7's: the lead, 12-23)
     assert.equal(all(s, 'finds').length, 0);
     const n = all(s, 'petals').reduce((q, p) => q + p.n, 0) + all(s, 'water').reduce((q, w) => q + (w.petals?.length ?? 0), 0);
@@ -92,9 +92,12 @@ test('beat 8, which side is dry: three times he drops on to wet bark that is dry
     assert.ok(drop(c3) > d[0] + 20 && drop(c3) < dm.x0 - 20 && dm.x0 - drop(c3) < 90 && d[1] - dm.x1 >= 60, `${s}: the third one step on, and wet again past it`);
     for (const m of v.mud!) assert.ok(flowers.some((q) => q.x > m.x0 && q.x < m.x1), `${s}: a flower on the mud at x ${m.x0}`);
   }
-  // (and the words: gone before he hangs again, which is under the next root, 'round': the page takes a story line down as he stands past passX, and
-  //  any nearer cut it off after 3.4 of its 4 s)
-  for (const s of SETTINGS) assert.ok(all(s, 'says').find((q) => q.text === WORDS.black)!.passX! < at(s, 'round').x0);
+  // (and the words: begun on the way out of the inch, before the next root he hangs under; they go by themselves once read, and no passX of a story line comes before its reading time: SCOUT-W6,
+  //  linesSaid.ts: whole in 8 of 8 plays, 'just walking' in 6)
+  for (const s of SETTINGS) {
+    const says = all(s, 'says'), black = says.find((q) => q.text === WORDS.black)!; assert.ok(black.x < at(s, 'over').x0);
+    for (const q of says.filter((z) => z.story && z.passX !== undefined && z.text !== WORDS.cross)) assert.ok(q.passX! - q.x >= 1800, `${s}: '${q.text}' is taken down ${q.passX! - q.x} px on`);
+  }
 });
 
 test('beat 9, both lessons at once: wet bark under the end he drops from, the next root out of reach from over it, and somebody still under him there', () => {
@@ -178,4 +181,13 @@ test("the lead's law: had by the spear, or fallen in, and then nobody touches th
     }
     assert.ok(had >= 6, `${s}: the spear had him on ${had} roots: the test proves nothing with fewer`);
   });
+});
+
+test("a save that has never had the hop's lesson has it on the bank before the jackfruit, not over its line; and that line comes only if the fruit flew", () => {
+  for (const s of ['normal', 'easy'] as const) {
+    const { layout } = build62(s), fruit = layout.beats.flatMap((b) => b.jackfruit ?? [])[0], says = layout.beats.flatMap((b) => b.says ?? []), jack = says.find((q) => q.text === LINES_62.jack)!;
+    const ground = layout.beats.flatMap((b) => b.floors ?? []).filter((f) => !f.thin && f.x1 > fruit.x - 420 && f.x0 < fruit.x && f.y < WATER).sort((a, b) => a.x0 - b.x0);
+    assert.ok(ground.some((f, i) => i > 0 && ground[i - 1].x1 === f.x0 && ground[i - 1].y - f.y >= 50), `${s}: a hop up within 420 px before it`);
+    assert.ok(jack.on === 'jackfruit:up' && jack.x > fruit.x + 150, `${s}: some steps on, or its moment is over with the lesson still up`);
+  }
 });

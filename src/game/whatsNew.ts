@@ -20,6 +20,51 @@ export interface Release {
 
 export const WHATS_NEW: Release[] = [
   {
+    version: '0.10.23',
+    date: '2026-12-24',
+    title: 'A few bumps, smoothed out',
+    items: [
+      'My jump sounds like a jump again. Everything has its own sound!',
+      'Both my thumbs listen now, even the one that rests on a card of words.',
+      'Walls are walls again. A short jump or a bat can\'t pop me inside one.',
+      'In a boss fight, the floor stays up above the buttons. I can see my feet!',
+      'In 6-7 I can\'t get stuck beside the first raft any more.',
+      'On her round tower, the words over my head show up at last. CHECKPOINT!',
+      'My map fits! No name is cut off, and held sideways it is one long road.',
+      'When I use my last life and continue, I\'m right back. No more waiting behind a sign!',
+    ],
+  },
+  {
+    version: '0.10.22',
+    date: '2026-12-23',
+    title: 'The water, and everybody in it',
+    items: [
+      'World 6: nine new stages down in the mangroves. And I can swim!',
+      '6-1, 6-2: clear water is lovely. Gray water bites. So I keep my toes up.',
+      '6-3: they were running! Really slowly! And I ran on their backs.',
+      '6-4: I let the sea in. Then I swam home over everything I had just walked.',
+      '6-5: Dot and I, two in one basket. Her giggle is the warning.',
+      '6-6: the roots go dark. I stand still, and the light comes to me.',
+      '6-7: three old wheels, and something Dot left me.',
+      '6-8: I climb, and the picture turns to color. 6-9: everybody was there.',
+    ],
+  },
+  {
+    version: '0.10.21',
+    date: '2026-12-23',
+    title: 'All the way up to her parlour',
+    items: [
+      'World 5 goes on: five new stages, all the way up to her parlour.',
+      '5-5: I can pick the golden orchid, but then my resting place is gone. Do I dare?',
+      '5-6: I creep under the tablecloths. Dot does the rude bits.',
+      '5-7: a whole tree of hiding places. Everyone in it sat down for just a minute.',
+      '5-8: the moonflowers breathe. I walk when they do, and I don\'t stop to stare.',
+      '5-9: tiny rooms up the stairs, one rule in each. If I miss, I start that room again.',
+      'On a slow phone, a level now waits for its trees. It never opens on an empty sky.',
+      '5-4: the evening woods don\'t flash up in the afternoon any more.',
+    ],
+  },
+  {
     version: '0.10.20',
     date: '2026-12-22',
     title: 'Her tower, and the orchids, done properly',
