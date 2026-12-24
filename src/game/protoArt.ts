@@ -5,7 +5,7 @@
  * The log, the rock, the golden seed, the leaf curtain, the branches (whole, creaking, snapped), the perch, the earth banks, the moss
  * floor and the root wall. Every draw returns false until the atlas has loaded, and the caller then draws the old shapes.
  */
-import { stoneColumn } from './climbStone.ts';
+import { loadClimb, stoneColumn } from './climbStone.ts';
 import { w6Deck } from './w6Deck.ts';
 import { drawW6Trunk, warmW6Trunk } from './w6TrunkArt.ts'; // (ENG-W6HERD)
 import { drawLeafPiece } from './leafSprites.ts';
@@ -69,6 +69,7 @@ export function setKitWorld(w: number) {
   kitWorld = hasKit(w) ? w : 1;
   stageWorld = w;
   if (w === 6) warmW6Trunk(); // (ENG-W6HERD)
+  if (w === 7) loadClimb(); // (its green way up is in before the first climb comes into view: asked for only then, 7-2's one climb stood there in the kit's brown vines first)
 }
 /** the world being played (World 1 paints its pits: w1Pits.ts) */
 let stageWorld = 1;
