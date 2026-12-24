@@ -51,7 +51,7 @@ const play = ([set, whose, n, why, button]) => {
   level74Layout('normal'); level74Layout('easy');
   const r = { e, get p() { return e.player; }, get t() { return e.gameTime; }, get platforms() { return e.platforms; } }, H = hand74(r, set, whose, n), head = e.pieces.find((q) => q.kind === 'head');
   // (the finger: on the left half, where a thumb steers at once)
-  const f = { on: false, x: 0, y: 0, way: '', held: false, owned: false }, home = { x: W * 0.3, y: T * 0.68 };
+  const f = { on: false, x: 0, y: 0, way: '', held: false, owned: false, deaf: 0 }, home = { x: W * 0.3, y: T * 0.68 };
   const send = (type) => window.__finger(type, Math.round(f.x), Math.round(f.y), 1);
   const down = () => { Object.assign(f, { on: true, x: home.x, y: home.y }); send('touchStart'); }, up = () => { if (f.on) { f.on = false; send('touchEnd'); } f.way = ''; f.held = false; };
   const slide = (dx, dy, k = 2) => { if (f.x + dx < 24 || f.x + dx > W * 0.94 || f.y + dy < 60 || f.y + dy > T - 24) { up(); down(); } if (!f.on) down(); for (let i = 0; i < k; i++) { f.x += dx / k; f.y += dy / k; send('touchMove'); } };
@@ -61,6 +61,8 @@ const play = ([set, whose, n, why, button]) => {
     if (window.__log) window.__log.push(`l${+e.input.state.left} r${+e.input.state.right} u${+e.input.state.up} d${+e.input.state.down} j${+e.input.state.jumpHeld} ${e.gameTime.toFixed(2)} ${Math.round(e.player.x)} ${Math.round(e.player.y)} vy${Math.round(e.player.vy)} ${e.player.grounded ? 'g' : ''} ${JSON.stringify(pad)} | ${f.on ? `${Math.round(f.x)},${Math.round(f.y)}` : 'off'} ${f.way} ${f.held} | in ${Object.entries(e.input.state).filter(([, v]) => v === true).map(([k]) => k)}`);
     const owned = !!e.input.thumbs, way = pad.up ? 'up' : pad.down ? 'down' : pad.left ? 'left' : pad.right ? 'right' : '', side = way === 'left' || way === 'right';
     if (owned !== f.owned) { f.owned = owned; up(); }
+    // (he does not go the way the thumb has gone, for half a second: lifted and put down afresh, as anybody does; a touch that came late had left it lying there for good: the lead's 7-4 upright)
+    f.deaf = side && !owned && f.on && way === f.way && !e.input.state[way] ? f.deaf + 1 : 0; if (f.deaf > 15) { f.deaf = 0; up(); return; }
     if (owned) { if (way === f.way) return; if (!way) up(); else { slide(...V[way], 1); f.way = way; } return; }
     // (a jump: a flick up, leaning the way he goes; again in the air: a sink and a flick. It is held as long as the finger stays up there)
     if (pad.press) {

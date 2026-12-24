@@ -32,7 +32,7 @@ export class TwoBodiesPiece implements StagePiece {
       this.came[n] = { turn: h.turn, off: h.x - (r.x + (n ? 1 : -1) * TWO.home) };
     }
     const on = p.grounded ? r.palms.indexOf(host.standingOnId) : -1, climbs = !!p.climbing && Math.abs(p.x - this.vine.x) < 2, away = p.grounded && p.y < r.sky + 6 && Math.abs(p.x - r.x) < Math.max(900, (this.door ?? 0) + 300);
-    for (const e of pair.step(dt, got, on, climbs, away)) {
+    for (const e of pair.step(dt, got, on, climbs, away, p.grounded && Math.abs(p.y - r.floor) < 6)) {
       this.log.push({ t: host.t, ...e });
       if (e.what === 'home') sound.playLand(0.5);
       else if (e.what === 'click') { sound.playRock(); host.shake(0.2); }

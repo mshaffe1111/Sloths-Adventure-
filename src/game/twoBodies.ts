@@ -43,7 +43,7 @@ export const TWO = {
   rolls: 0.9, settle: 0.45, crooked: 0.55, turns: 0.8, opens: 0.35, looks: 1.1, stand: 1.0, moves: 0.5, grips: [0.9, 0.45], takes: 0.6, draws: 0.8,
   /** he stands on the edge so long, and they sit down (s). The last look down at them, from so far under the edge on (px) till he is so near the door (px), or, with no door on their edge, so far from them;
    *  the view at most so many times as wide as it is, and asked for with as much more room as he runs in so long (s); so much of it on either side of him (px) */
-  leaves: 0.3, nears: 150, byDoor: 90, far: 500, wideLast: 4, lead: 0.4, ahead: 120,
+  /** he is down on their floor again so long, and they let go of the vine: sitting down and a palm held out is 1.5 s more, so within 2 s it is there for him (the lead, 12-23) */ falls: 0.3, leaves: 0.3, nears: 150, byDoor: 90, far: 500, wideLast: 4, lead: 0.4, ahead: 120,
   /** asleep they snore, the low one and then the high one: the first so long after they sleep, so long between one's two, the other so long after it (s); heard this far (px) */
   snores: [0.5, 3.4, 1.6], heard: 2200,
   /** alone: so often it pats the empty shoulders (twice), and looks round at him for so long (s) */
@@ -100,7 +100,7 @@ export class Pair {
   /** he has stood on the first palm: the second is held out for him */
   next = false;
   /** seconds he has been off the second palm and the vine; off everything of theirs; on the vine; out of here; or back in it */
-  private off = 0; private idle = 0; private on = 0; private gone = 0; private back = 0;
+  private off = 0; private low = 0; private idle = 0; private on = 0; private gone = 0; private back = 0;
   /** the palm he stood on a step ago */
   private stood = -1;
   constructor(readonly breath: number) {}
@@ -111,7 +111,7 @@ export class Pair {
   held(k: 0 | 1): boolean { return this.hand[k] === 1 && this.grip[k] === 0 && !(k ? this.on >= TWO.takes : this.at); }
   private go(phase: PairPhase, out: PairEvent[], what: 'looks' | 'stands' | 'holds' | 'sits' | 'sleeps' | 'again') { this.phase = phase; this.t = 0; out.push({ what }); }
   /** `got`: head n has come into its hand this step; `on`: the palm he stands on, or -1; `climbs`: he is on the vine; `away`: he stands on the edge up there */
-  step(dt: number, got: readonly [boolean, boolean], on: number, climbs: boolean, away: boolean): PairEvent[] {
+  step(dt: number, got: readonly [boolean, boolean], on: number, climbs: boolean, away: boolean, /** he stands on their floor */ low = false): PairEvent[] {
     const out: PairEvent[] = [], eps = dt * 0.01, to = (v: number, goal: number, s: number) => (Math.abs(goal - v) <= dt / s + 1e-9 ? goal : v < goal ? v + dt / s : v - dt / s);
     for (const n of [0, 1] as const) {
       const was = this.awake(n), s = this.since[n];
@@ -123,6 +123,7 @@ export class Pair {
     this.gone = away ? this.gone + dt : 0;
     this.back = away ? 0 : this.back + dt;
     this.off = on === 1 || climbs || away ? 0 : this.off + dt;
+    this.low = low && on < 0 && !climbs && !away ? this.low + dt : 0;
     this.idle = on >= 0 || climbs || away ? 0 : this.idle + dt;
     this.on = climbs ? this.on + dt : 0;
     const p = this.phase;
@@ -133,7 +134,7 @@ export class Pair {
       if (on >= 0 && on !== this.stood) out.push({ what: 'trod', palm: on });
       if (on === 0) this.next = true;
       if (on === 1 && !this.at) { this.at = true; out.push({ what: 'draws' }); }
-      if (this.at && this.off >= this.breath - eps) { this.at = false; out.push({ what: 'lets' }); }
+      if (this.at && (this.off >= this.breath - eps || this.low >= TWO.falls - eps)) { this.at = false; out.push({ what: 'lets' }); }
       if (this.idle >= this.breath - eps) this.next = false;
       if (this.gone >= TWO.leaves - eps) { this.at = this.next = false; this.go('sits', out, 'sits'); }
     } else if (p === 'sits') { if (!this.up[0] && !this.up[1] && this.close === 1) this.go('sleeps', out, 'sleeps'); }

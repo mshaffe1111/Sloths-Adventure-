@@ -3,6 +3,18 @@
 Design: SCOUT-W7's (`t-w7-scout`, w7-4-two-heads). Data: `src/game/direct/level74.ts`. Page: `python3 tools/testlink/build.py --toy way`; in the real game: `?fixture=level74`.
 Pictures: `real-game-upright.jpg`, `real-game-sideways.jpg` (the real game, a late hand by touch, from the first head to the door).
 
+## The lead's playthrough of e38068ff39: two finds (12-23, 11:38 PM ET)
+
+**1. Upright he never got out of the bottom.** The lead's run itself (seed 5) got out here both ways up, so it hangs on timing. With every touch coming up to 0.3 s late it stood still here too, CHECKED step by step: the thumb of the test script lay on the glass, thought it was steering, the game had no direction from it, and it never moved again. The low palm was held out all that time. That this is what happened to the lead is LIKELY, not proven: their log was not seen. Cure: after half a second of no answer the script lifts the thumb and puts it down afresh (level74play.mjs).
+Found by the same question: after a fall the low palm came back only after 3.4 s (Easy more). Now he is on their floor for 0.3 s and they let go of the vine: palm out again within 2 s (twoBodies.ts `falls`, ENG-STEPFOOT's file). Test: from 11 spots of the whole floor, off the palm and off the vine, four hands (the three and the slow one), both settings: palm within 2 s, all out.
+NOT done as asked: the palm stays where it is, in the middle left; it does not come to where he stands. The second palm and the vine are measured from that place.
+
+**2. In the hall he stood at the left edge.** The first head asked for the picture from the hall already, 5000 px away, because its floor is at nearly the same height. Now it asks only once he has come to it (headPiece.ts, ENG-W6BASKET's file). He stands 0.3 in from the left upright, 0.37 sideways: `hall-after.jpg`. Test: no head asks in the hall; on the ledge over them it does.
+
+Bottom floor by touch in the real game, touches late by up to 0, 0.15 and 0.3 s: out, both ways up. Up to 0.5 s late: upright out in 78 s, sideways not out in 80 s (the script's jumps miss at that lag). One run (0.3 s, seed 5) died here for lack of memory and was not repeated.
+
+**Not run on this version:** the whole level by touch, the draw check, the whole suite, clip and paint checks.
+
 ## Slow players on floor 18 (ENG-BOTS2's find, 12-23)
 
 ENG-BOTS2 found that whoever thinks two seconds before every lean never leaves floor 18 on Normal. **That was my scripted hand, not the floor.** To hop over to the other head it leaned and jumped, but the lean woke the head it stood on, it thought afresh at that and let go after one step (1/30 s), so it never got across, and with slow answers it did so for ever. The hand now holds the hop for up to 0.4 s, as a thumb does. Nothing in the game was changed.

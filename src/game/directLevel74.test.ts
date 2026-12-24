@@ -2,9 +2,11 @@
 import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { TWO as BODIES } from './twoBodies.ts';
+import { chairToy } from './direct/chairsToy.ts';
 import { GameEngine } from './engine.ts';
 import { buildCourse, checkSlide, cutCourse, cutFaults, KINDS } from './w7Slide.ts';
-import { CUTS_74, MARKS_74, SAYS_74, SECOND_74, STOREYS_74, level74Layout } from './direct/level74.ts';
+import { CUTS_74, LEVEL_74, MARKS_74, SAYS_74, SECOND_74, STOREYS_74, level74Layout } from './direct/level74.ts';
 import { climb74, hand74, headOf, open74, out74, ride74 } from '../../tools/difficulty/level74Hand.ts';
 
 const BOTH = ['normal', 'easy'] as const;
@@ -130,5 +132,26 @@ test('THE VINE INTO A LANDING lets him jump past it: a jump with any lean to a s
       for (const d of [-1, 1] as const) for (const from of [160, 110, 60, 20]) for (const again of [8, 14, 99]) assert.equal(goes(v.x - d * from, (t) => ({ right: d > 0, left: d < 0, jump: true, press: t === 6 || t === 6 + again, up: t >= 6 })), false, `${s}, ${d} from ${from}, again ${again}`);
       assert.equal(goes(v.x + 4, (t) => ({ up: true, jump: t > 0, press: t === 1 })), true, `${s}: straight up`);
     }
+  }
+});
+
+test('AT THE BOTTOM NOBODY IS HELD (the lead, 12-23): fallen from the second palm or the vine to any spot of the floor, either side, the low palm is held out again within 2 s, and every hand gets up and out', () => {
+  for (const s of BOTH) for (const who of ['sure', 'late', 'child', 'slow'] as const) for (const falls of ['palm', 'vine'] as const) for (let dx = -580; dx <= 580; dx += 116) {
+    const r = chairToy(LEVEL_74, (q) => { const L = level74Layout(q, true), B = MARKS_74[q].bottom; L.beats[1].standInHeads = [{ n: 0, x: B.x - 200, home: B.x - 330, floor: B.y }, { n: 1, x: B.x + 200, home: B.x + 330, floor: B.y }]; return L; }, s);
+    const B = MARKS_74[s].bottom, e = r.e as unknown as { exitOn: boolean; pieces: Array<{ kind: string }> }, pair = (e.pieces.find((q) => q.kind === 'twoBodies') as unknown as { pair: import('./twoBodies.ts').Pair }).pair, h = hand74(r, s, who, 1), name = `${s}, ${who}, off the ${falls} to ${dx}`;
+    r.stand(B.x, B.y); let t = 0; for (; t < 1800 && !(falls === 'palm' ? pair.at && r.p.grounded : r.p.climbing && r.p.y < B.y - 500); t++) r.frame(!pair.home(0) ? { left: true } : !pair.home(1) ? { right: true } : h.pad());
+    assert.ok(t < 1800 && pair.at, `${name}: never up there`);
+    r.p.climbing = false; r.stand(B.x + dx, B.y); let u = 0; while (!pair.held(0) && u < 200) { r.frame({}); u++; } assert.ok(u / 30 <= 2 + 1 / 30, `${name}: its palm after ${(u / 30).toFixed(1)} s`);
+    for (t = 0; t < 1800 && !e.exitOn; t++) r.frame(h.pad()); assert.ok(e.exitOn, `${name}: held at ${(r.p.x - B.x).toFixed(0)}, ${(r.p.y - B.y).toFixed(0)}, ${pair.phase}`);
+  }
+  assert.ok(BODIES.falls + BODIES.stand + BODIES.moves < 2);
+});
+
+test('IN THE HALL THE PICTURE IS HIS: no head far down the level asks for it before he has come to them (it pushed him to the left edge)', () => {
+  for (const s of BOTH) {
+    const r = open74(s, true), e = r.e as unknown as { camFrame: unknown; pieces: Array<{ kind: string; step(dt: number, h: { frame(b: unknown): void }): void }> }, k = e.pieces.find((q) => q.kind === 'head')!, was = k.step.bind(k); let asked = 0;
+    k.step = (dt, h) => was(dt, new Proxy(h, { get: (o, p) => (p === 'frame' ? () => { asked++; } : Reflect.get(o, p)) }));
+    for (let i = 0; i < 240; i++) r.frame({ right: true, press: i % 36 === 0, jump: i % 36 < 12 }); assert.ok(r.p.x > 1500 && r.p.x < 3300, `${r.p.x}`); assert.equal(asked, 0, s);
+    const o = open74(s), a = (o.e as unknown as typeof e).pieces.find((q) => q.kind === 'head')!, go = a.step.bind(a); let near = 0; a.step = (dt, h) => go(dt, new Proxy(h, { get: (q, p) => (p === 'frame' ? () => { near++; } : Reflect.get(q, p)) })); for (let i = 0; i < 30; i++) o.frame({}); assert.ok(near > 20, 'and on the ledge over them it does');
   }
 });

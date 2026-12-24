@@ -128,8 +128,8 @@ export class HeadPiece implements StagePiece {
     if (P.two && this.riding && P.missed(this.who)) this.looks[this.who].sorry = Math.max(0.5, this.looks[this.who].sorry);
     if (P.two) this.alone(dt, host);
     if (!P.two) { if (Math.abs(p.y - b.y) < 900) this.view(host, b.k + (b.air ? 1 : 0), b.x, b.top, b.ended); }
-    // (both are taken: the view is no longer this piece's; ENG-STEPFOOT)
-    else if (!(this.taken[0] && this.taken[1])) { const k = this.floorOf(p.y), up = this.riding || this.on === 'off' || this.on === 'up'; this.view(host, up && b.air ? k + 1 : k, p.x, up ? b.top : p.y - 40, k >= this.row.path.length); }
+    // (both are taken: the view is no longer this piece's; ENG-STEPFOOT. And not before he has come to them: it drew the picture to the first one from the hall, 5000 px away, and he stood at its edge)
+    else if (this.begun && !(this.taken[0] && this.taken[1])) { const k = this.floorOf(p.y), up = this.riding || this.on === 'off' || this.on === 'up'; this.view(host, up && b.air ? k + 1 : k, p.x, up ? b.top : p.y - 40, k >= this.row.path.length); }
   }
   private beat = 0; private begun = false;
   /** what one of them has just done: heard, felt, and written down */
