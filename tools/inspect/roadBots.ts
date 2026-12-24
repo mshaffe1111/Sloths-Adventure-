@@ -3,6 +3,7 @@
  * into (pictureSkill.ts, played by ENG-W7DIG's pictureHand.ts) and the walls their own order makes (chairSkill.ts). One line a run: how long, where the time went, what a wrong chair cost. A run PASSES
  * when it is at the door with no rescue. The stage's clock stands while he is in a carving (castBots' time leaves it out): the time here is the whole one, both. The toy is found by id while the run lasts (realPlay.ts withFixtureConfig).
  *   --road 7-2 | 7-6: a whole level of World 7 (DIRECT-52's, DIRECT-58's). --input fake | touch | pad: how his presses reach the engine (castBots.ts)
+ *   --road own: the last climb, both carvings first, and his own chair down to the door.
  *   --road channel: the first climb and the way down over water. A miss is a heart there.
  *   --road dig | dig-short | dig-second | dig-deep | dig-three: ENG-W7DIG's digs (7-6) and the halls that fall, in place of it.
  *   npx tsx tools/inspect/roadBots.ts [--road chairs] [--seeds 1-12] [--bots kid,adult,child,middle,expert] [--part 1/4] [--json]
@@ -24,9 +25,9 @@ import { chairsOf } from './chairSkill.ts';
 /** whole levels in gray, by their number */
 const WHOLE: Record<string, { id: string; lay: (s: 'normal' | 'easy') => DirectLayout }> = { '7-2': { id: WALL_TOY_72, lay: layout72 }, '7-6': { id: LEVEL_76, lay: level76Layout } };
 const arg = (k: string, d: string) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
-const [a, b] = arg('--seeds', '1-12').split('-').map(Number), seeds = Array.from({ length: (b ?? a) - a + 1 }, (_, i) => a + i), bots = arg('--bots', Object.keys(CAST_BOTS).join(',')).split(','), [part, parts] = arg('--part', '1/1').split('/').map(Number), json = process.argv.includes('--json'), road = arg('--road', 'chairs'), chairs = road === 'chairs' || road === 'channel', id = chairs ? CHAIR_WALL_TOY : WHOLE[road]?.id ?? DIG_TOY, input = arg('--input', 'fake') as CastInput;
+const [a, b] = arg('--seeds', '1-12').split('-').map(Number), seeds = Array.from({ length: (b ?? a) - a + 1 }, (_, i) => a + i), bots = arg('--bots', Object.keys(CAST_BOTS).join(',')).split(','), [part, parts] = arg('--part', '1/1').split('/').map(Number), json = process.argv.includes('--json'), road = arg('--road', 'chairs'), chairs = road === 'chairs' || road === 'channel' || road === 'own', id = chairs ? CHAIR_WALL_TOY : WHOLE[road]?.id ?? DIG_TOY, input = arg('--input', 'fake') as CastInput;
 if (!chairs && !WHOLE[road] && !isDig(road)) throw new Error(`no road '${road}'`);
-const lay = (s: 'normal' | 'easy', seed: number) => (chairs ? chairWallLayout(s, road === 'channel' ? 'channel' : 'road', undefined, seed) : WHOLE[road] ? WHOLE[road].lay(s) : digHallLayout(s, road, seed));
+const lay = (s: 'normal' | 'easy', seed: number) => (chairs ? chairWallLayout(s, road === 'channel' || road === 'own' ? road : 'road', undefined, seed) : WHOLE[road] ? WHOLE[road].lay(s) : digHallLayout(s, road, seed));
 let runs = 0, passes = 0, j = 0;
 for (const bot of bots) for (const setting of ['normal', 'easy'] as const) {
   if (!CAST_BOTS[bot]?.[setting] || j++ % parts !== part - 1) continue;
