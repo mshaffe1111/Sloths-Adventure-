@@ -27,13 +27,13 @@ export function runOn(g: G, n: 'earth' | 'back', x: number, y: number, w: number
   }
 }
 /** the ground beside the hall ends in a ragged edge, as at a cliff: the hall's earth goes on over it and fades into it, so wide (px) */
-export const JOIN = { wide: 96, whole: 0.42, under: 14 } as const;
+export const JOIN = { wide: 96, whole: 0.42, under: 14, /** beside deep ground, over what the ground's painter set into the soil there (half a statue looked out) */ deep: 200 } as const;
 const strips = new Map<string, { c: HTMLCanvasElement; at: string }>();
 /** ... from x (the hall's own edge) outward, y to y + h; laid once for each side, and anew with the earth. `of` 'back': the old wall behind him, which ends in the open air so */
-export function joinOn(g: G, side: 'l' | 'r', x: number, y: number, h: number, ox: number, oy: number, v: Box, of: 'earth' | 'back' = 'earth') {
+export function joinOn(g: G, side: 'l' | 'r', x: number, y: number, h: number, ox: number, oy: number, v: Box, of: 'earth' | 'back' = 'earth', w: number = JOIN.wide) {
   const p = HALL.part(of); if (!p || typeof document === 'undefined') return;
-  const [W, row] = RUNS[of], H = 2 * row, kx = p.c.width / W, ky = p.c.height / row, w = JOIN.wide, left = side === 'r' ? x : x - w; if (left > v.x1 || left + w < v.x0) return;
-  const at = `${HALL.epoch} ${HALL.dyed} ${(((left - ox) % W) + W) % W}`; let q = strips.get(of + side);
+  const [W, row] = RUNS[of], H = 2 * row, kx = p.c.width / W, ky = p.c.height / row, left = side === 'r' ? x : x - w; if (left > v.x1 || left + w < v.x0) return;
+  const at = `${HALL.epoch} ${HALL.dyed} ${(((left - ox) % W) + W) % W}`, id = of + side + w; let q = strips.get(id);
   if (!q || q.at !== at) {
     const c = q?.c ?? document.createElement('canvas'), s = c.getContext('2d'); if (!s) return; c.width = Math.round(w * kx); c.height = 2 * p.c.height;
     for (const k of [0, 1]) {
@@ -42,7 +42,7 @@ export function joinOn(g: G, side: 'l' | 'r', x: number, y: number, h: number, o
     }
     const f = s.createLinearGradient(side === 'r' ? 0 : c.width, 0, side === 'r' ? c.width : 0, 0); f.addColorStop(0, '#000'); f.addColorStop(of === 'earth' ? JOIN.whole : 0, '#000'); f.addColorStop(1, 'rgba(0, 0, 0, 0)');
     s.globalCompositeOperation = 'destination-in'; s.fillStyle = f; s.fillRect(0, 0, c.width, c.height); s.globalCompositeOperation = 'source-over';
-    strips.set(of + side, (q = { c, at }));
+    strips.set(id, (q = { c, at }));
   }
   const y0 = Math.max(y, v.y0), y1 = Math.min(y + h, v.y1);
   for (let Y = oy + Math.floor((y0 - oy) / H) * H; Y < y1; Y += H) { const a = Math.max(y0, Y), b = Math.min(y1, Y + H); if (b > a) g.drawImage(q.c, 0, (a - Y) * ky, q.c.width, (b - a) * ky, left, a, w, b - a); }
