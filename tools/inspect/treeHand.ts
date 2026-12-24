@@ -19,13 +19,25 @@ export class TreeHand {
   private storey(p: Me): number { const r = this.P.tree.r; for (let k = topOf(r); k > 0; k--) if (p.y <= boughY(r, k) + 3) return k; return 0; }
   /** the gap of storey `up`, its middle and half its width */
   private gap(up: number): { x: number; half: number; x0: number; x1: number } { const r = this.P.tree.r, row = r.boughs.filter((b) => b.up === up).sort((a, b) => a.x0 - b.x0); let best = { x: 0, half: 0, x0: 0, x1: 0 }; row.slice(1).forEach((b, i) => { const a = row[i].x1; if ((b.x0 - a) / 2 > best.half) best = { x: r.x + (a + b.x0) / 2, half: (b.x0 - a) / 2, x0: r.x + a, x1: r.x + b.x0 }; }); return best; }
-  private to(p: Me, x: number, near = 8): Pad { return Math.abs(p.x - x) < near ? {} : p.x < x ? { right: true } : { left: true }; }
+  /** with late thumbs he runs as people do: one look, one run of about the right length, a stop, and a look again. (Correcting all the while, always a moment too late, it swung across a gap for ten seconds) */
+  private step = 0;
+  private pressed = -99;
+  private run = { x: 0, d: 0, until: 0, free: 0 };
+  private go(p: Me, x: number, near: number): Pad {
+    const r = this.run, d: Pad = r.d > 0 ? { right: true } : { left: true };
+    if (this.step < r.free && Math.abs(x - r.x) < 60) return this.step < r.until ? d : {};
+    const far = x - p.x; if (Math.abs(far) < Math.max(near, 20)) return {};
+    const n = Math.max(2, Math.min(60, Math.round(Math.abs(far) / 9.5)));
+    this.run = { x, d: Math.sign(far), until: this.step + n, free: this.step + n + this.thumb + 6 };
+    return far > 0 ? { right: true } : { left: true };
+  }
+  private to(p: Me, x: number, near = 8): Pad { return this.thumb ? this.go(p, x, near) : Math.abs(p.x - x) < near ? {} : p.x < x ? { right: true } : { left: true }; }
   /** up through the gap of the storey over him, and over to its `side` */
   private climb(p: Me, up: number, side: number): Pad {
     const g = this.gap(up);
-    if (p.grounded) { this.air = 0; this.second = false; const at = g.x + side * Math.min(20, g.half - 26) + this.miss.x, near = this.thumb ? 16 : 12; if (Math.abs(p.x - at) > near) return this.to(p, at, this.thumb ? 14 : 6); this.miss = { x: (this.rnd() - 0.5) * 2 * this.sloppy.x, vy: (this.rnd() - 0.5) * 2 * this.sloppy.vy }; return { press: true, jump: true }; }
+    if (p.grounded) { this.air = 0; this.second = false; const at = g.x + side * Math.min(20, g.half - 26) + this.miss.x, near = this.thumb ? 20 : 12; if (Math.abs(p.x - at) > near || (this.thumb && Math.abs(p.vx) > 30)) return this.to(p, at, 6); this.miss = { x: (this.rnd() - 0.5) * 2 * this.sloppy.x, vy: (this.rnd() - 0.5) * 2 * this.sloppy.vy }; return { press: true, jump: true }; }
     this.air++;
-    const y = boughY(this.P.tree.r, up), lean = p.y < y + 30 ? (side > 0 ? { right: true } : { left: true }) : this.to(p, g.x + side * (g.half - 24), 5);
+    const y = boughY(this.P.tree.r, up), lean = p.y < y + 30 ? (side > 0 ? { right: true } : { left: true }) : this.thumb ? {} : this.to(p, g.x + side * (g.half - 24), 5);
     if (!this.second && p.vy > -260 + this.miss.vy) { this.second = true; return { press: true, jump: true, ...lean }; }
     return { jump: true, ...lean };
   }
@@ -48,7 +60,10 @@ export class TreeHand {
   pad(p: Me): Pad {
     if (!this.thumb) return this.want(p);
     // (he knows his thumbs are late, and goes by where he will be: running on, or in the air by his rise)
-    const now = this.want(this.soonMe(p));
+    this.step++;
+    const me = this.soonMe(p), now = this.want(me);
+    // (one press for one leap: it has pressed, and its thumb is on the way)
+    if (now.press && me.grounded) { if (this.step - this.pressed <= this.thumb + 3) delete now.press; else this.pressed = this.step; }
     this.due.push(now);
     return this.due.length > this.thumb ? this.due.shift()! : {};
   }

@@ -117,8 +117,9 @@ export class NightTreePiece implements StagePiece {
       // (up past a bough's end from the storey under it: his rise is spent, so he does not bump the next one unasked; his paws have the end if his thumb goes its way)
       if (up && this.stood > y + thick && this.stood < y + TREE.storey + 10) {
         if (up < topOf(r) && was.y > y + 0.5 && p.y <= y && p.vy < -CEIL.spent && steer) p.vy = -CEIL.spent;
-        if (steer && p.y > y && p.y <= y + TREE.hand && p.vy >= -CEIL.lipV) {
-          const end = slabs.map((q) => (steer > 0 ? q.x0 : q.x1)).find((x) => (x - p.x) * steer > -12 && (x - p.x) * steer < TREE.half + TREE.wide);
+        const near = steer !== 0 && T.overHer(p.x, this.stood, steer);
+        if (steer && p.y > y && p.y <= y + (near ? CEIL.lip : TREE.hand) && p.vy >= -CEIL.lipV) {
+          const end = slabs.map((q) => (steer > 0 ? q.x0 : q.x1)).find((x) => (x - p.x) * steer > -12 && (x - p.x) * steer < TREE.half + (near ? 24 : TREE.wide));
           if (end !== undefined) { this.haul = { to: end + steer * 6, y }; Object.assign(p, { y, vx: 0, vy: 0 }); return; }
         }
       }

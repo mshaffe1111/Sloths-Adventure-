@@ -237,3 +237,10 @@ test('ALL IN BED, THUMBS OFF, ANYWHERE: he goes home by himself and sleeps, from
     all(0, 300, 0); T.beasts[0].mode = 'wait'; for (let f = 0; f < 90; f++) r.frame({}); assert.ok(!T.him.goes && T.him.bed < 0);
   }
 });
+
+test('one hop up a storey at a bough\'s end; but over one who lies there by the gap he hops, and is not hauled up to the next bough each time (a late hand never got behind her)', () => {
+  const r = chairToy(NIGHT_TREE_TOY, () => nightTreeLayout('quiet'), 'normal'), P = (r.e.pieces as unknown as NightTreePiece[]).find((q) => q.kind === 'nightTree')!, T = P.tree, W = T.r, b = T.beasts[0];
+  // (storey 1 goes to 290, storey 2 ends at 150 and begins again at 270)
+  const hop = (lies: boolean) => { T.beasts.forEach((q) => { q.mode = 'wait'; }); if (lies) Object.assign(b, { mode: 'over', t: 9, up: 1, x: W.x + 135, y: boughY(W, 1), vx: 0, vy: 0 }); r.stand(W.x + 205, boughY(W, 1)); let top = 0; for (let f = 0; f < 45; f++) { r.frame({ left: f < 24, press: f === 0, jump: f < 14 }); top = Math.max(top, W.floor - r.p.y); if (r.p.grounded && f > 6) break; } return { up: Math.round((W.floor - r.p.y) / TREE.storey), x: r.p.x - W.x }; };
+  assert.equal(hop(false).up, 2); const q = hop(true); assert.equal(q.up, 1); assert.ok(q.x < 135 + TREE.push, `by her: ${q.x}`);
+});

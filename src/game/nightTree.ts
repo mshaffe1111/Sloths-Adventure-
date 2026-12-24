@@ -47,7 +47,9 @@ export const TREE = {
   still: 0.6, his: 60, snore: 4.5,
   /** everybody in bed and no thumb down, so long (s): he goes home of himself, so fast along a bough and by the bark (px/s) */
   alone: 1.6, pads: 150, bark: 210,
-  /** his paws have a bough's end from so far under it, and so far beside it (px): one hop up a storey, if his thumb goes its way (the lead: the thinking here is who and when, not the hop) */
+  /** his paws have a bough's end from so far under it, and so far beside it (px): one hop up a storey, if his thumb goes its way (the lead: the thinking here is who and when, not the hop).
+   *  Not while he hops over one on his own storey, so near on that side (px): he went over her to get behind her, by the gap, and was up on the next bough each time */
+  hops: 130,
   hand: 64, wide: 52,
   /** they fall (px/s a second, px/s); she runs up the bark (px/s) */
   g: 1800, down: 620, climb: 280,
@@ -194,6 +196,8 @@ export class NightTree {
   deaf(h: Hollow): boolean { return h.full !== null && h.full !== HIS && this.beasts[h.full].woken >= TREE.deep[this.set]; }
   /** how far along its bough the sleep of one in this hollow reaches (px): `near`, and never to the middle */
   reach(h: Hollow): number { const b = this.r.boughs.find((q) => q.up === h.up && (h.end < 0 ? q.x0 <= 0 : q.x1 >= this.r.w)); return b ? Math.min(TREE.near, (b.x1 - b.x0) / 2 - TREE.free) : 0; }
+  /** somebody on the storey at height y, by him on the side he goes to, or right under him: he is hopping over her */
+  overHer(x: number, y: number, d: number): boolean { return this.beasts.some((b) => (b.mode === 'over' || b.mode === 'stroll') && Math.abs(b.y - y) < 12 && (b.x - x) * d > -40 && (b.x - x) * d < TREE.hops); }
   /** whom a bump on storey `up` at x would wake: their hollows */
   hears(up: number, x: number): Hollow[] { return this.r.light && this.calm < 0 ? this.hollows.filter((h) => h.up === up && h.full !== null && h.full !== HIS && !this.deaf(h) && Math.abs(h.x - x) <= this.reach(h)) : []; }
   /** HIS HEAD ON THE BOUGH of storey `up` at x */
