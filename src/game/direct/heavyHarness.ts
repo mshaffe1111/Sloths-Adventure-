@@ -23,7 +23,7 @@ export type HeavyRoom = BigRoom & Partial<BrinkRoom> & { way?: readonly Way77[] 
 export const isRest = (r: HeavyRoom): boolean => !r.hollow;
 /** the great hand, a block 160 high here: from its wrist (the way in) to the tips of its fingers, and the hollow right under them */
 export const HAND_77: HeavyRoom = {
-  n: 'hand', w: 560, floors: [[0, 400, 160], [400, 560, 0]], stones: [{ id: 'little', mid: 200, up: 160, size: 52, little: true }], hollow: [440, 0], enter: 160, out: 0,
+  n: 'hand', hand: [0, 160], w: 560, floors: [[0, 400, 160], [400, 560, 0]], stones: [{ id: 'little', mid: 200, up: 160, size: 52, little: true }], hollow: [440, 0], enter: 160, out: 0,
   way: [{ stone: 'little', mid: 200, up: 160, to: 1 }],
 };
 /** DIRECT-54's rooms that are in the level, before the rest and after it, by their names: one that goes is taken out here and nowhere else */
@@ -46,6 +46,8 @@ export const LINES_77 = { pull: line('say.7-7.pull'), funny: line('say.7-7.funny
 /** the bear, in the middle of its shelf, in plain sight (its picture: plainFindArt.ts, ART-W6) */
 const BEAR = { x: 600, up: 230 } as const;
 const F = 1000, STEP = 80;
+/** the last ground runs on past the level's end (px): cut there, its rounded end and the dark under it stood in the picture */
+const PAST = 300;
 
 /** `from`: the room he starts before (its place in HEAVY_ROOMS) */
 export function heavyLayout(_s: Setting, from = 0): DirectLayout {
@@ -67,8 +69,8 @@ export function heavyLayout(_s: Setting, from = 0): DirectLayout {
   // (said once each, in whichever room it happens first; down on the slope he has other things to do)
   const first = beats.find((b) => b.name === 'room 1')!, slope = beats.find((b) => b.name === 'room arms')!.x0;
   first.says = [{ x: first.x0, text: LINES_77.funny, story: 'Pokey', on: STONE_MOMENTS.laughed, passX: slope }, { x: first.x0, text: LINES_77.pull, story: 'Pokey', on: STONE_MOMENTS.round, passX: slope }];
-  beats.push({ name: 'the way out', x0: x, x1: x + 460, floors: [{ x0: x, x1: x + 460, y: F - up, style: 'moss_stone' }] });
-  return { width: x + 460, height: 1800, spawn, exit: { x: x + 260, floor: F - up }, gray: true, beats };
+  beats.push({ name: 'the way out', x0: x, x1: x + 460, floors: [{ x0: x, x1: x + 460 + PAST, y: F - up, style: 'moss_stone' }] });
+  return { width: x + 460, height: 1800, spawn, exit: { x: x + 260, floor: F - up }, beats };
 }
 /** where the Thorn Gate stands: its middle, and the floor under it: 85 px in from the end he comes on to it by */
 export function thornGateSpot(): { x: number; floor: number } {

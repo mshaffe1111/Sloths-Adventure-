@@ -155,6 +155,7 @@ import { CLUE_NAME, clearOfHollowLogs, drawHollowLog, drawW1Clue, drawW1Dress, i
 import { drawMudSplash, drawW1Creek } from './w1Creek.ts';
 import { paintedBank, setW1PitWater } from './w1Pits.ts';
 import { stackZonesOf, aboveLinesPath } from './groundStack.ts';
+import { HEAD as SLOPE_HEAD } from './roller.ts';
 import { polygonInBox, vGradient } from './drawThrift.ts';
 import { OVER_WATER_PAINTED, OVER_WATER_PLAIN } from './riverArt.ts';
 import { stageClock, type StageClock } from './clock.ts';
@@ -295,7 +296,7 @@ import { releaseDecorPics } from './envKit.ts';
 import { trunkHides } from './greatTreeArt.ts'; // ENG-W5G
 import { setBackdropHidden, type Hidden } from './backdropOpen.ts';
 import { backdropBox } from './backdrop.ts';
-import { bushHeight, drawBranchArt, drawBushArt, drawEarthWall, earthWallCovers, setLianaTops, drawCurtainArt, drawHollowArt, drawProtoScene, drawSeedArt, groundCoverTop, hasKit, releaseGroundChunks, paintedKitEnabled, setDecoTrunks, setDepthView, setGroundPaint, setKitWorld, setOpenWaterBanks, setRockLooks, setGroundLook, setBoughJoins, paintedPlatforms, protoArtReady, type ProtoSceneState , setGroundStacks, riverLid, riverUnderside, drawKitColumn, setClimbFeet, stackViewFloor } from './protoArt.ts';
+import { bushHeight, drawBranchArt, drawBushArt, drawEarthWall, earthWallCovers, setLianaTops, drawCurtainArt, drawHollowArt, drawProtoScene, drawSeedArt, groundCoverTop, hasKit, releaseGroundChunks, paintedKitEnabled, setDecoTrunks, setDepthView, setGroundPaint, setGroundSlopes, setKitWorld, setOpenWaterBanks, setRockLooks, setGroundLook, setBoughJoins, paintedPlatforms, protoArtReady, type ProtoSceneState , setGroundStacks, riverLid, riverUnderside, drawKitColumn, setClimbFeet, stackViewFloor } from './protoArt.ts';
 import { dressFeet } from './columnDress.ts';
 import { drawPorchPosts, porchPosts, type PorchPost } from './porchPosts.ts';
 import { drawFx, fxFrame, PARTICLE_TINTS } from './bossFx.ts';
@@ -1794,6 +1795,9 @@ export class GameEngine {
     if (this.proto?.meeca) this.startMeeca(this.proto.meeca);
     this.slideRun = null;
     // (a chase section is drawn only by its chase drawer: a laid chase's piece, pieces/chasePiece.ts)
+    const slopes = this.currentStage.rollers?.flatMap((l) => [l.edges?.slope, l.edges?.arms?.way].flatMap((q) => (q ? [q] : []))) ?? [];
+    // (the fine stair of a slope: the ground is painted under it whole, protoArt.ts drawSlopeGround)
+    for (const q of slopes) for (const pl of this.platforms) if (pl.height <= 24 && !pl.art && pl.x >= q.x0 - SLOPE_HEAD - 1 && pl.x + pl.width <= q.x1 + 1 && pl.y >= Math.min(q.y0, q.y1) - 1 && pl.y <= Math.max(q.y0, q.y1) + 1) pl.art = 'hidden';
     this.drawPlats = this.pushLogs.length || this.platforms.some((pl) => pl.chase || pl.art)
       ? this.platforms.filter((pl) => !pl.push && !pl.chase && !pl.crown && !pl.art)
       : this.platforms;
@@ -1815,6 +1819,7 @@ export class GameEngine {
     // (the water it declares fills World 1's drops under it: w1Pits.ts paints none there)
     setW1PitWater(this.proto?.water);
     // (a leg the lay stacks under another: the upper leg's earth ends at a ceiling over it, groundStack.ts; none on any other stage)
+    setGroundSlopes(slopes.map((q) => ({ ...q, head: SLOPE_HEAD })));
     setGroundStacks(stackZonesOf((this.currentStage as { gen2?: { tower?: { legs?: Array<{ travel: string; x0: number; x1: number; y0: number; y1: number }> } } }).gen2?.tower?.legs), this.currentStage.rivers);
     // (a climb standing in a column dress goes down behind its foam: columnDress.ts dressFeet, protoArt.ts; none on any other stage)
     setClimbFeet(dressFeet(this.currentStage.columnDress ?? [], this.currentStage.vines ?? []));

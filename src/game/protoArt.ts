@@ -5,6 +5,7 @@
  * The log, the rock, the golden seed, the leaf curtain, the branches (whole, creaking, snapped), the perch, the earth banks, the moss
  * floor and the root wall. Every draw returns false until the atlas has loaded, and the caller then draws the old shapes.
  */
+import { stoneColumn } from './climbStone.ts';
 import { w6Deck } from './w6Deck.ts';
 import { drawW6Trunk, warmW6Trunk } from './w6TrunkArt.ts'; // (ENG-W6HERD)
 import { drawLeafPiece } from './leafSprites.ts';
@@ -106,6 +107,32 @@ export function setGroundStacks(z: readonly StackZone[] | undefined, rivers?: Re
   stackZones = z ?? [];
   stackRivers = stackZones.length ? rivers ?? [] : [];
   stackWaters = stackRivers.map((r) => ({ x0: r.x0, x1: r.x1, top: r.surfaceY, foot: riverPaintFoot(r.surfaceY, !!(r as { safe?: unknown }).safe) }));
+}
+/** THE GROUND'S SLOPES: he walks one on a fine stair of thin floors (roller.ts), and the ground under it is painted here, whole, from the thin end of the floor above it (`head` px) to its foot, with the
+ *  soil and lip of the banks it runs between: into the ground's own squares, so it costs a frame nothing. engine.ts sets them at a stage's start; none: the ground is drawn exactly as before */
+export interface GroundSlope { x0: number; x1: number; y0: number; y1: number; head: number }
+let groundSlopes: readonly GroundSlope[] = [];
+export function setGroundSlopes(q: readonly GroundSlope[] | undefined): void { groundSlopes = q ?? []; }
+/** whether the slopes stand in painted ground now (else who laid them draws his own) */
+export const slopesPainted = (): boolean => groundSlopes.length > 0 && groundOn && protoArtReady() && warmGround(kitWorld);
+const slopeSpan = (q: GroundSlope): [number, number] => (q.y1 > q.y0 ? [q.x0 - q.head, q.x1] : [q.x0, q.x1 + q.head]);
+/** the ground of one slope: its soil on in the world's own tiles, its lip leaned with it; the banks at both ends are closed towards it (drawGround) */
+function drawSlopeGround(ctx: CanvasRenderingContext2D, q: GroundSlope, view: { x0: number; x1: number; y0?: number; y1?: number }): void {
+  const w = kitWorld, [a, b] = slopeSpan(q), top = Math.min(q.y0, q.y1), foot = Math.max((view.y1 ?? 0) + 40, Math.max(q.y0, q.y1) + 60), t0 = soilTopAt(w, q.y0), t1 = soilTopAt(w, q.y1);
+  if (offSquare(a - 10, top - 140, b + 10, Infinity)) return;
+  ctx.save(); ctx.beginPath(); ctx.moveTo(a - 1, t0); ctx.lineTo(q.x0, t0); ctx.lineTo(q.x1, t1); ctx.lineTo(b + 1, t1); ctx.lineTo(b + 1, foot); ctx.lineTo(a - 1, foot); ctx.closePath(); ctx.clip();
+  const sy = (q.y0 + q.y1) / 2, x0 = Math.max(a - 1, view.x0 - 20), x1 = Math.min(b + 1, view.x1 + 20);
+  drawSoil(ctx, w, x0, x1, top, foot + 2, sy + DEPTH_BELOW * depthView, sy - DEPTH_ABOVE * depthView, true, groundDepth ?? undefined);
+  ctx.restore();
+  // (its lip: along the thin end as it lies, then leaned down the slope; the strip runs on from the world's origin, so no joint shows)
+  const lip = (l: number, r: number, y: number, k: number) => {
+    if (r - l < 1) return;
+    ctx.save(); if (k) ctx.transform(1, k, 0, 1, 0, -k * l);
+    ctx.beginPath(); ctx.rect(l - 0.5, y - 120, r - l + 1, 260); ctx.clip();
+    drawLip(ctx, w, l - 1, r + 1, y, view); shadeLip(ctx, w, Math.max(l - 1, view.x0 - 20), Math.min(r + 1, view.x1 + 20), y, sy + DEPTH_BELOW * depthView, sy - DEPTH_ABOVE * depthView, groundDepth ?? undefined);
+    ctx.restore();
+  };
+  lip(a - 1, q.x0, q.y0, 0); lip(q.x0, q.x1, q.y0, (q.y1 - q.y0) / (q.x1 - q.x0)); lip(q.x1, b + 1, q.y1, 0);
 }
 /**
  * The ceilings over a river of an upper leg (its surface above the line all along x0..x1), or null: engine.ts drawRivers ends the river's
@@ -2332,8 +2359,11 @@ function drawGround(ctx: CanvasRenderingContext2D, platforms: Platform[], banks:
     shadeUpTo(p.y);
     // (none of its paint in this square: paintTile's own reach, 300 past its ends and 140 over its top, and on down out of sight)
     if (offSquare(p.x - 300, p.y - 140, p.x + p.width + 300, Infinity)) continue;
-    const how = bankOpen(p, banks, sig, cs);
-    if (!how) continue;
+    const plain = bankOpen(p, banks, sig, cs);
+    if (!plain) continue;
+    // (a slope begins or ends at this bank: closed there, the slope's own ground runs on from it)
+    const meets = (x: number, end: 0 | 1) => groundSlopes.some((q) => Math.abs(x - slopeSpan(q)[end]) < 2);
+    const how = groundSlopes.length ? { ...plain, open: { ...plain.open, left: plain.open.left && !meets(p.x, 1), right: plain.open.right && !meets(p.x + p.width, 0) } } : plain;
     // (a bank a stacked leg runs under: all its paint is clipped clear of the air under the ceiling, its underside drawn on its soil)
     const over = cs.length ? ceilingsOver(p, cs) : [];
     if (over.length) {
@@ -2369,6 +2399,7 @@ function drawGround(ctx: CanvasRenderingContext2D, platforms: Platform[], banks:
       drawUnderside(ctx, kitWorld, p, over, view, { l: open('l'), r: open('r') });
     }
   }
+  for (const q of groundSlopes) if (slopeSpan(q)[1] > view.x0 - 80 && slopeSpan(q)[0] < view.x1 + 80) drawSlopeGround(ctx, q, view);
   // (gen2 World 1's dip pockets, over the banks: painted soil edge to edge under their lip, so a pocket reads as a soil hollow, not a
   // grey window; isPocket needs ownLook, which only gen2 World 1 sets, so every other stage draws as before)
   // (painted here, into the ground's squares, its darkening laid from the ground line as its banks' is: drawn live over the squares,
@@ -3180,6 +3211,8 @@ export function drawProtoScene(
     const foot = climbFeet.find((f) => Math.abs(f.x - v.x) < 1 && Math.abs(f.floor - bottom) < 1);
     const cut = foot ? footCut(foot) : null;
     const end = cut ? cut.solid : bottom + 14;
+    // (World 7's own: an old column with two roots wound round it, climbStone.ts; the kit's pillar was cut flat at both ends)
+    if (kitWorld === 7 && !cut && !st.pillars && stoneColumn(ctx, v.x, top, bottom, vy0, vy1, under !== undefined)) continue;
     ctx.save();
     ctx.beginPath();
     ctx.rect(v.x - tw, top, tw * 2, end - top);

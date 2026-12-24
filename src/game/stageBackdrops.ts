@@ -39,7 +39,7 @@ export const FAR_BY_STAGE: Record<number, Record<number, string>> = {
 };
 
 /** a toy's own sky, in no level's list: his climb paints the picture, on the sunrise that lies under its ink (ENG-W6STROKE) */
-const TOY_SKY: Record<number, Record<number, string>> = { 6: { 83: 'w6gold' } };
+const TOY_SKY: Record<number, Record<number, string>> = { 6: { 83: 'w6gold' }, 7: { 57: 'w7dusk' } };
 
 /** every far-only strip set (it has a far strip of its own, and borrows its world's middle and near strips) */
 export const FAR_ONLY: readonly string[] = [...new Set(Object.values(FAR_BY_STAGE).flatMap((m) => Object.values(m)))];
