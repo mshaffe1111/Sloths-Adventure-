@@ -83,7 +83,7 @@ function lay65(s: Setting): { layout: DirectLayout; marks: Marks65 } {
     lunch: [{ x0: 2410, x1: 2780, floor: up(110), at: [2330], otters: [{ x: 2610, sleepy: true }] }],
     says: [
       { x: 2210, text: LINES_65.still, teach: true, warn: true, does: 'still', on: BASKET_IN, passX: 4900 },
-      { x: 2210, text: LINES_65.lunch, story: 'Pokey', on: BASKET_LOOKED, passX: 3600 },
+      { x: 2210, text: LINES_65.lunch, story: 'Pokey', on: BASKET_LOOKED, passX: 3040 },
     ],
     petals: [petal(2190, 110), ...trail(2430, 110, 2), ...trail(2760, 50, 2)],
   });
