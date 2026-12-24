@@ -80,3 +80,7 @@ RED   it says it every frame | 1
 RED   it does not wait | 3
 RED   no moment comes with it | 2
 RED   a moment nobody knows is let by | 1
+-- near on its own floor (7:35 PM ET)
+RED  near looks at x only -> litWord.test 4
+RED  a hop is only 40 px -> litWord.test 4
+RED  the floor under the slab is another one -> litWord.test 1, 2, 4
