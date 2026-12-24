@@ -17,6 +17,7 @@ It fetches what your checkout lacks (a shallow one too), merges, says what it di
 
 9cded6b270eb4017bec5569b3158c953f7b55156. File w7base-3rc4.bundle, name w7base-3rc4. The one command above brings it. CHECKED: 50 test files, 620 cases, green on 4598ce3532ca6dcbfce949f06be0a060c7212470, the state before 7-10's hall walls; 46 of 46 with them.
 Already merged with it, for the lanes themselves (the same command with your level at the end brings them; NOT in the base before the lead has passed them): 7-4 841de81be9e6844726d0c565ad14673a1e47dc98 (the lane's 36609a4601ef8926964be8fd226cda585fbae1a1, 72 tests), 7-5 a23b7d607d202feee2d8e19f4374ebadd0b6b399 (the lane's 5c0bf0b37f66066a9fc6a20a8c2e6f4924bd55f4).
+**Since candidate 4, kept safe in w7base-after-3rc4.bundle (name w7trial6):** a287365aeecdbc81f6cc3c4b417e8be99c49bcd1, 7-3 at 3d726d5a0cd3a02162397d9f53d2da6bc82dca61 (its court wall in stone).
 SEVEN of ten levels, as the lead played and passed them:
 - 7-1 ff16a59c2a037fccb506145402208ebda856752c and its eight small stones 129ef76890da4c592669e4675c0105cf88288867
 - 7-2 39ced0e3cef9b77654a4a7aba51e83839f688ba8 (from candidate 3)
