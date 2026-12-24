@@ -13,6 +13,13 @@ Most of it is right at once: chairs, friends, gate, shaft, last room and snail s
 | 6 | Small: upright, over the dip, the far picture ends in a smudged edge in the open sky, with a dark dash in it | 6-edge-in-the-far-picture | the backdrop's |
 | 7 | Small: sideways the green frog sits right before the big fallen face, green too. He reads, but less than the others | 1-channel-sideways | nobody yet; a paler haze behind the channel (see 1) would cure both |
 
+## After ENG-W6MUD's channel (3ebfa8349) and my three cures (12-24, afternoon)
+Looked at the same way, both ways up, with the gray off.
+- **1 and 2: CURED, and beautifully.** The channel is a deep drop into falling green water, sideways too (after-channel-*). Nobody would step down on it. The look down to the water that ENG-W6MUD offers for sideways: not needed; he has already seen the water's surface from the foot of his stair.
+- **3: CURED,** the flag stands free between the gate and the second carving. For that the bank is 70 px longer, and all that follows moved with it as one block: no hop is different. **4: CURED** (STEP. 56 px further left and 40 lower: only to the left it went under the progress bar). **5: CURED:** three petals, evenly apart (a new word in the wall's row, `shakes: 3`).
+- **8, NEW, the painter's:** the bank lies in a bluish pit's shade, and the lit flag is dull in it. protoArt.ts pitsOf takes the gate, which hangs in the air, for a pit's left side. World 5 and World 6 have the cure already; World 7 is not in its list: `kitWorld === 5 || kitWorld === 7 || skyHour()`. Tried in a copy: the shade goes, the flag shines (8-*). NOT put in here: it touches every level of World 7.
+- **9, FOUND AND CURED HERE:** with its carved stone the terrace's end was no ground any more to be set back on. Whoever missed in the channel came back at x 1,435, before the dip. The clumsiest bot was lifted on in 2 of 14 runs, the child paid 1.2 hearts for 0.7. One word in lay.ts (`ground: true`), and a test that comes the way he comes. After it: 14 of 14, 0.7.
+
 **The carvings** are still flat gray and white and shine out of the dark court. That is ENG-W6MUD's next; what each thing must say: PAINT.md, a to i.
 
-NOT CHECKED: Easy, frame time, any of it in motion.
+NOT CHECKED: Easy with the gray off, frame time, any of it in motion.
