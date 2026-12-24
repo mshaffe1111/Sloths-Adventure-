@@ -103,7 +103,7 @@ export function build71(s: Setting, from: Start71 = 'foot'): DirectLayout {
   //  ground keep the ground's own. SCOUT-W6)
   const courts = (b: Beat): Beat => (b.floors ? { ...b, floors: b.floors.map((f) => (isCourt71(f) ? { ...f, stone: 'court' as const } : f)) } : b);
   return {
-    width: Y71.width, height: Y71.height, spawn: { ...STARTS_71[from] }, exit: { x: Y71.door, floor: Y71.last }, gray: true, flagsMet: true,
+    width: Y71.width, height: Y71.height, spawn: { ...STARTS_71[from] }, exit: { x: Y71.door, floor: Y71.last }, flagsMet: true,
     beats: ([
       ...seven.slice(0, 2),
       // (his own words, once, off the first tile and on plain stone again: SCOUT-W7's, ruled. On a brand-new save the lesson says it, and he does not: never both, the lead)
