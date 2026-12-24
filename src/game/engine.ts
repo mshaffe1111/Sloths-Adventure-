@@ -992,7 +992,7 @@ export class GameEngine {
   /** the game time the sweepers were last drawn at (their easing's step) */
   private sweepT = 0;
   /** the carved picture he is in (pictures/pictureRun.ts), or none: while it is open the stage holds and it is all that steps */
-  private picture: { run: PictureRun; thumb: FourWay; wall: () => { x: number; y: number; w: number; h: number }; /** the stage as it stood, kept at half size to lie dimmed under it: drawn once, and again when the phone is turned */ back: { cv: HTMLCanvasElement; w: number; h: number } | null } | null = null;
+  private picture: { run: PictureRun; thumb: FourWay; wall: () => { x: number; y: number; w: number; h: number }; /** the stage as it stood, kept to lie dimmed under it: drawn once, and again when the phone is turned */ back: { cv: HTMLCanvasElement; w: number; h: number } | null } | null = null;
   /** one step of the open picture: his thumb is its, one way at a time; done with, the stage goes on where it stood */
   private stepPicture(dt: number) {
     const { run, thumb } = this.picture!, inp = this.input;
@@ -1015,15 +1015,17 @@ export class GameEngine {
   private closePicture() {
     this.markPicture(false);
     // (its memory given back at once: a phone's browser counts it)
+    // (or lent to the hall that falls out of it, which gives it back: PictureLook.free)
     const b = this.picture?.back;
-    if (b) b.cv.width = b.cv.height = 0;
+    if (b && !this.picture!.run.lent) b.cv.width = b.cv.height = 0;
     this.picture = null;
   }
   /** is the stage under the open picture kept, at this screen's size */
   private get pictureBack(): boolean { const b = this.picture?.back; return !!b && b.w === this.viewCssW && b.h === this.viewCssH; }
   private keepBack(ctx: CanvasRenderingContext2D) {
     const p = this.picture!, w = this.viewCssW, h = this.viewCssH, cv = p.back?.cv ?? document.createElement('canvas');
-    cv.width = Math.max(1, Math.round(w / 2)); cv.height = Math.max(1, Math.round(h / 2));
+    // (as sharp as the screen, to two px a css px: at half a px the painted stage lay there in dots, the lead, 12-24; on a weak phone small and soft, as before)
+    const k = isLean() ? 0.5 : Math.max(0.5, Math.min(2, (ctx.canvas?.width ?? 0) / w)); cv.width = Math.max(1, Math.round(w * k)); cv.height = Math.max(1, Math.round(h * k));
     if (ctx.canvas) cv.getContext('2d')?.drawImage(ctx.canvas, 0, 0, cv.width, cv.height);
     p.back = { cv, w, h };
   }
