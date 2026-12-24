@@ -61,6 +61,10 @@ test('beat 6: from between its two gates, both shut, he gets back out over the f
   }
 });
 
+test('the last gate\'s stone runs up out of the world: no end of it in the sky over the way out (the lead, 12-24)', () => {
+  for (const s of BOTH) { const x = Y71.keep + KEEP_71.gate, over = road71(s).sim.platforms.find((q) => Math.abs(q.x + q.width / 2 - x) < 1 && Math.abs(q.y + q.height - (Y71.last - KEEP_71.tall)) < 1)!; assert.ok(over && over.y < 0, `${s}: its top is at y ${over?.y}`); }
+});
+
 test('nobody gets on to the quiet end but by the hard room: over the road and over Q\'s shelf it is higher than he jumps', () => {
   for (const s of BOTH) assert.ok(Y71.ground - Y71.last > 0 && Y71.top - KEEP_71.shelf[2] - Y71.last > UP[s] + 12, `${s}: ${Y71.top - KEEP_71.shelf[2] - Y71.last} px over the shelf`);
 });

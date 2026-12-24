@@ -110,7 +110,8 @@ export function build71(s: Setting, from: Start71 = 'foot'): DirectLayout {
   const [t0, t1] = [KX + K.tile[0], KX + K.tile[1]], home = { x: KX + K.home, y: TOP };
   const q0 = QX - 400, /** (over the road: laid with Q, whose gate stands on it) */ over: Floor[] = [
     stone(QX + Q.last[1], RX - 340, Y71.last, 50), stone(q0, QX + Q.last[0], Y71.last, 50), stone(q0 - 50, q0, Y71.last - 260, 310),
-    stone(QX + Q.gate - 18, QX + Q.gate + 18, Y71.last - Q.tall - 300, 300),
+    // (up over the world's own top, 34 px: at 300 its end hung in the open sky over the way out. The lead, 12-24)
+    stone(QX + Q.gate - 18, QX + Q.gate + 18, Y71.last - Q.tall - 400, 400),
   ], quiet: Floor[] = [
     stone(RX - 240, RX, TOP - NINE.high, roof - TOP + NINE.high), stone(RX - 340, RX - 240, TOP - NINE.high + 30, roof - TOP + NINE.high - 30),
   ];
