@@ -17,7 +17,7 @@ Stands on `w7-5-shared.md` (SCOUT-W7, accepted) and `w7-words.md`. It takes the 
 **The play that stood on an island for good (12-23)** was the controls, not the level: a right thumb that rests on the glass and then slides up was taken for the steering thumb. ENG-W6LIGHTS cured it.
 **The tools (`tools/engine/`):** `d75fingers` (whole plays by touch; `--end` only the last steps), `d75runner` and `d75end` and `d75bye` (the goodbye), `d75hop`, `d75missed`, `d75doors`, `d75tiles` (is anybody ever held), `d75window` (how wide each first leap is), `d75flicks` (the shared hand), `d75looks` (a still at every flag, heart, hole, tile and door), `d75remembers` (7-5 into 7-8), `d75sandhand`.
 - The slab after the goodbye begins 55 px sooner (`b285c59c5`; in World 7's tree since `4ba7ad7df`): one flick has 0.37 s there, not 0.18.
-**A slowed page (`--slow 4`)** is only a fair test with the thumbs inside the page (`--inpage`, now always on with `--slow`): with it 2 of 2 whole plays are out, 2:14 and 2:27. Every slow play before 12-24, 5:40 PM, measured the script's own detour through node.
+**A slowed page (`--slow 4`)** is only a fair test with the thumbs inside the page (`--inpage`, now always on with `--slow`): with it 2 of 2 whole plays are out, 2:14 and 2:27. Every slow play before 12-24, 5:30 PM, measured the script's own detour through node.
 **Not done:** a human thumb, the sound heard by anybody.
 
 ## The numbers it stands on
