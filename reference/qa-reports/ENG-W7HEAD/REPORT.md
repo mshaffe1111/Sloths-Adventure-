@@ -70,3 +70,20 @@ So near-and-far STAYS: it is the easier one, not the harder, because whoever sen
 | Lock and draw check | running as this is written |
 
 **To lay two:** on the head's row `second: { k, at }`, `homes`, `hollow`; on a floor `roll`, `land: { beds: [round, three-cornered], rest, eyes }`. Moments: `heads:heard`, `heads:wrong`, `heads:met`, `heads:one` (three seconds on a landing with only one), `heads:missed` (the face has yawned twice), `heads:open:<n>`. For the bodies: `HeadPiece.takeHead(n)`; to draw one: `drawHead(g, x, y, turn, open, look, press, oh, n)` in `headArt.ts`.
+
+## NOBODY IS LEFT FOR GOOD (the lead's order of 7:49 PM, SCOUT-W7's and DIRECT-58's find)
+
+e1648f017d2316ad0db44370c95785324b45fff6, same bundle. Picture: `nobody-left.webp`. On 7-4's own floors 1 to 13 (`npx tsx tools/inspect/headsPlay.ts --losing`), Normal, 40 made-up hands each:
+
+| | before: past the first wall with both / at the landing with both / fetching | after | after, with floor 7's closed end at 100 px |
+|---|---|---|---|
+| sure | 0 % / 0 % / 41 s | 100 % / 100 % / none lost | 100 % / 100 % |
+| ordinary | 28 % / 5 % / 47 s | **93 % / 73 % / 4.6 s** | 100 % / 78 % / 6.1 s |
+| child | 55 % / 25 % / 50 s | **85 % / 65 % / 4.3 s** | 90 % / 78 % / 4.2 s |
+
+Asked for: ordinary 50 %, sure 90 %, child 33 %, fetching under 8 s. The longest fetching of all 400 plays: 18 s (Easy, a child).
+
+**Four rules, all shown, none told:** 1. Where its friend sleeps the head he rides stops and LOOKS at him for a breath; a lean now is for THIS floor. No lean: on its way. 2. One BEHIND him goes after him by the open ends; only one that runs AHEAD can meet a wall. 3. One he leaves asleep wakes when he is a floor below, comes to the edge right over him, stands there with its eyes open and calls. On a landing it does not come down by itself: he hops off, climbs the one vine, hops on, and it goes. 4. A floor may say how near its closed end stands (`shut: 90 to 180`): at 100 px whoever comes down lands against the sleeper, and that is a bump.
+
+**What I would watch:** whether it is now too easy to keep them both. The walls still ask, but forgetting costs 5 s, not 45. And again: no child has played it, and I cannot hear the call.
+CHECKED: 25 tests, 2,000 of 2,000 random hands, pictures both ways up. NOT yet run on this commit: lock, draw check (both were clean on 49907b3ca: 3264 of 3264, PASS), planted faults for the new rules.
