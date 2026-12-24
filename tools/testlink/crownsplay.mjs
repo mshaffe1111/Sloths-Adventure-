@@ -2,6 +2,7 @@
  * 7-3 PLAYED ON THE BUILT PAGE, by touch, from the bird to the door (DIRECT-61; the page's clock held as in DIRECT-52's climbplay.mjs, the finger in the carvings from DIRECT-54's road73.mjs):
  * build it first (`python3 tools/testlink/build.py --toy crowns`), then
  *   node tools/testlink/crownsplay.mjs <out dir> [--wide] [--easy] [--react 300] [--order 42608] [--wrong 3]
+ * `--url http://...`: a dev server instead of the built page (`TOY=crowns npx vite -c tools/testlink/vite.testlink.config.ts`), while no page can be built.
  * `--react`: how long the thumb looks before each move (ms; 300 an ordinary one, 100 in a hurry, 700 a slow child's); `--order`: which chair he fills first, second ... in both carvings, by its square
  * (0 2 4 6 8); `--wrong 3`: every third "who sat down next" answered wrong on purpose.
  * A thumb, not a bot: it drags, flicks and lifts, sees only what stands where, misses, falls and goes on. The clock is run step by step, so a slow machine plays the same.
@@ -16,7 +17,8 @@ const { chromium } = createRequire(import.meta.url)('playwright');
 const here = path.dirname(fileURLToPath(import.meta.url)), dist = path.join(here, 'dist-toy-crowns'), argv = process.argv.slice(2), has = (k) => argv.includes(`--${k}`), arg = (k, d) => (has(k) ? argv[argv.indexOf(`--${k}`) + 1] : d);
 const out = argv[0], react = Number(arg('react', 300)), wrongN = Number(arg('wrong', 0)), CHAIRS = [...arg('order', '42608')].map(Number), [W, H] = has('wide') ? [844, 390] : [390, 844];
 if (!out || out.startsWith('--') || !(react >= 0) || [...CHAIRS].sort().join('') !== '02468') { console.error('node tools/testlink/crownsplay.mjs <out dir> [--wide] [--easy] [--react ms] [--order 42608] [--wrong n]'); process.exit(2); }
-if (!fs.existsSync(path.join(dist, 'index.html'))) { console.error(`no page at ${dist}: python3 tools/testlink/build.py --toy crowns`); process.exit(2); }
+const live = arg('url', '');
+if (!live && !fs.existsSync(path.join(dist, 'index.html'))) { console.error(`no page at ${dist}: python3 tools/testlink/build.py --toy crowns`); process.exit(2); }
 fs.mkdirSync(out, { recursive: true });
 
 const TYPE = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.png': 'image/png', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
@@ -27,9 +29,9 @@ const ctx = await browser.newContext({ viewport: { width: W, height: H }, isMobi
 page.on('pageerror', (e) => errors.push(e.message));
 const T0 = Date.UTC(2026, 0, 1, 12), sleep = (ms) => new Promise((ok) => setTimeout(ok, ms)), STEP = 17;
 await page.clock.install({ time: T0 }); await page.clock.pauseAt(T0 + 1000);
-await page.goto(`http://127.0.0.1:${server.address().port}/index.html`);
+await page.goto(live || `http://127.0.0.1:${server.address().port}/index.html`);
 const tick = async (ms) => { for (let t = 0; t < ms; t += STEP) await page.clock.runFor(Math.min(STEP, ms - t)); };
-const settle = async () => { for (let i = 0; i < 200 && !(await page.evaluate(() => !!window.__toy?.engine?.()?.pieces?.length)); i++) { await page.clock.runFor(100); await sleep(50); } for (let i = 0; i < 25; i++) { await page.clock.runFor(100); await sleep(20); } };
+const settle = async () => { for (let i = 0; i < (live ? 1200 : 200) && !(await page.evaluate(() => !!window.__toy?.engine?.()?.pieces?.length)); i++) { await page.clock.runFor(100); await sleep(50); } for (let i = 0; i < 25; i++) { await page.clock.runFor(100); await sleep(20); } };
 await settle();
 const press = (words) => page.evaluate((w) => { const b = [...document.querySelectorAll('.ft-pick button')].find((q) => q.textContent === w); b?.click(); return !!b; }, words);
 if (has('easy')) { await page.evaluate(() => document.querySelector('.ft-chip').click()); await tick(100); if (!(await press('Normal'))) throw new Error("the page has no button 'Normal'"); await settle(); } // (the button says what it is now)
@@ -44,7 +46,7 @@ const see = () => page.evaluate(() => {
     walls: cw.walls.map((w) => ({ x: w.laid.row.x, floor: w.laid.row.floor, down: w.laid.row.way === 'down', phase: w.run.phase, ask: w.run.ask ? { at: w.run.ask.at, other: w.run.ask.other } : null, seats: w.seats.map((q) => ({ x: q.x + q.width / 2, y: q.y, out: !q.broken })), guest: w.guest && !w.guest.broken ? { x: w.guest.x + w.guest.width / 2, y: w.guest.y } : null })),
     flags: e.currentStage.checkpoints.map((c) => ({ x: c.x, y: c.y })), lone: e.currentStage.loneChairs.map((l) => ({ animal: l.animal, ...plat(l.seat) })),
     c: g && g.lanes && {
-      x: g.him.x, y: g.him.y, free: g.him.state === 'in' && g.him.hop >= 1, chips: g.hurt, filled: g.squares.length, stood: g.stood, still: g.still, done: g.done, water: g.lanes.filter((l) => l.water).map((l) => [l.y, l.way]),
+      x: g.him.x, y: g.him.y, free: g.him.state === 'in' && g.him.hop >= 1, chips: g.hurt, filled: g.squares.length, stood: g.stood, still: g.still, done: g.done, landing: g.spec.landing ?? null, water: g.lanes.filter((l) => l.water).map((l) => [l.y, l.way]),
       dark: g.lanes.map((l) => [l.y, [0, 1, 2, 3, 4, 5, 6, 7, 8].map((x) => (l.water ? !g.holds(l, x) || (l.t >= g.beat(l) - g.spec.shadow && !g.foot(l, x, 1)) : g.foot(l, x) || g.shadow(l, x)))]),
     },
   };
@@ -111,8 +113,15 @@ async function carving(k, name) {
     if (t0 === null) { t0 = played; await picture(`${name}`); }
     chips = Math.max(chips, c.chips);
     if (c.done || !c.free) continue;
-    const chair = CHAIRS[c.filled], dark = (x, y) => x < 0 || x > 8 || !!c.dark.find((l) => l[0] === y)?.[1][x], side = c.x === chair ? null : chair > c.x ? 'right' : 'left', wet = (y) => c.water.find((l) => l[0] === y), w = wet(c.y), to = (q) => c.x + (q === 'right' ? 1 : q === 'left' ? -1 : 0), want = [];
+    const chair = CHAIRS[c.filled], L = c.landing, dark = (x, y) => x < 0 || x > 8 || (!!L && y === L.y && (x < L.x0 || x > L.x1)) || !!c.dark.find((l) => l[0] === y)?.[1][x], side = c.x === chair ? null : chair > c.x ? 'right' : 'left', wet = (y) => c.water.find((l) => l[0] === y), w = wet(c.y), to = (q) => c.x + (q === 'right' ? 1 : q === 'left' ? -1 : 0), want = [];
     if (c.still) want.push('right');
+    // (with a landing he reads which way the rows carry him: to it first, up from it; the row going left, only while he is well right of his chair; the row going right, till he is under it)
+    else if (L && c.y > 1) {
+      if (c.y === 2) { if (c.x >= chair) want.push('up', 'left'); else { want.push('right'); if (c.x >= 7) want.push('up', 'left', 'down'); } }
+      else if (c.y === 3) { want.push(c.x > chair + 1 ? 'left' : 'up'); if (c.x <= 1) want.push('up', 'right', 'down'); }
+      else if (c.y === L.y) { want.push('up'); if (side && !(L.x0 === 0 && to(side) === 0)) want.push(side); }
+      else { const aim = Math.max(L.x0 + 1, Math.min(L.x1, chair)), s2 = c.x === aim ? null : aim > c.x ? 'right' : 'left'; if (c.y === L.y + 2 && s2 && (c.x <= L.x0 || c.x > L.x1)) want.push(s2); else want.push('up', s2); if (dark(c.x, c.y)) want.push('down'); }
+    }
     else if (w && c.y === 1) { if (!side) want.push('up'); else { want.push(side); if (c.stood > 0.9 || c.x < 1 || c.x > 7) want.push('down', side === 'left' ? 'right' : 'left'); } }
     else if (w) { const edge = c.x + w[1] * 2 < 0 || c.x + w[1] * 2 > 8, against = w[1] > 0 ? 'left' : 'right'; want.push('up'); if (edge || (c.x - chair) * w[1] > 0) want.push(against); if (edge) want.push('down'); }
     else if (wet(c.y - 1)) { if (Math.abs(chair - c.x) > 1 && !(c.y === 4 && to(side) === 0)) want.push(side); want.push('up'); }
