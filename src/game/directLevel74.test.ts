@@ -7,7 +7,7 @@ import { climb74, headOf, open74, ride74 } from '../../tools/difficulty/level74H
 
 const BOTH = ['normal', 'easy'] as const;
 
-test('eighteen floors: no floor without a question (a bar on it, or the next one goes the other way), no bar before the fourth, two landings', () => {
+test('eighteen floors: no floor without a question (a bar on it, or the next one goes the other way), no bar before the eighth, two landings', () => {
   assert.equal(STOREYS_74.length, 18);
   assert.deepEqual(STOREYS_74.flatMap((q, k) => (q.land ? [k + 1] : [])), [13, 18]);
   STOREYS_74.forEach((q, k) => {
@@ -15,7 +15,7 @@ test('eighteen floors: no floor without a question (a bar on it, or the next one
     const next = STOREYS_74[k + 1];
     // (the meeting and the two after it ask in another way: there the second head wakes, and runs on ahead)
     assert.ok(q.bar || next.land || next.way !== q.way || (k >= SECOND_74.k - 1 && k <= SECOND_74.k + 2), `floor ${k + 1}`);
-    if (k < 3) assert.equal(q.bar, undefined);
+    if (k < 7) assert.equal(q.bar, undefined);
   });
 });
 
@@ -42,6 +42,21 @@ test('nobody falls out of the house: off any floor, any way, as far as he can go
         let deep = r.p.y;
         for (let t = 0; t < 75; t++) { r.frame({ right: d > 0, left: d < 0, jump: t % 40 < 20, press: t % 40 === 0 || t % 40 === 11 }); deep = Math.max(deep, r.p.y); }
         assert.ok(r.p.y > top - 700 && deep <= low.y + 346, `${s}, floor ${k + 1}, ${d > 0 ? 'right' : 'left'}: he is at ${r.p.x.toFixed(0)}, ${r.p.y.toFixed(0)}, the floor below at ${low.y}`);
+      }
+    });
+  }
+});
+
+test("A WALL WHERE ANYBODY COULD LEAP OUT (ENG-W6BASKET's rule): at the closed end of every floor from the second on and both sides of a landing, up to the floor over it; 220 px higher where that floor opens", () => {
+  for (const s of BOTH) {
+    const L = level74Layout(s), M = MARKS_74[s], stones = L.beats[1].floors!.filter((f) => f.x1 - f.x0 <= 30);
+    M.all.forEach((f, k) => {
+      if (!k) return;
+      const over = M.all[k - 1], land = M.landings.find((q) => q.y === f.y);
+      const at = land ? [Math.min(...land.beds) - 94, Math.max(...land.beds) + 94] : [f.x - f.way * 274];
+      for (const x of at) {
+        const d = x < f.x ? -1 : 1, top = over.way === d ? over.y - 220 : over.y + 26;
+        for (let y = f.y - 1; y > top; y -= 20) assert.ok(stones.some((q) => (d < 0 ? q.x1 === x : q.x0 === x) && q.y <= y && q.y + q.thin! >= y), `${s}, floor ${k + 1}: no wall at ${x}, ${y}`);
       }
     });
   }
