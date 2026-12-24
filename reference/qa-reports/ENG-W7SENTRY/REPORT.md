@@ -89,3 +89,16 @@ World 7's bundle `w7slab.bundle`, ref `local-w7head`, on version 2 of the one ba
 | "z" over a head only for one who was really knocked on, shivered and sleeps on. A knock from 95 to 190 px: a clean one half opens an eye, a dusty one only stirs (READ-2) | CHECKED |
 | Twenty random thumbs for a minute each through all three rooms: nobody lost, nobody over the hole | CHECKED |
 | 11 planted faults, all red | CHECKED |
+
+## He falls and is put back (DIRECT-63's dead end, cured)
+
+Before: any put-back sent every sentry back to sleep at his first place and shut the doors behind Pokey: a level with leaps could not be finished after a fall. **My miss: no test of mine let him fall.**
+
+| | |
+|---|---|
+| Who was woken and comes along is awake and with him: inside the wall if he stands on the ledge before their way, else behind him, 32 px apart, on sound floor, never on a tile or in the sand | CHECKED |
+| Every door he is through stays open; the next one is shut, its plate empty; tiles whole; presents and petals he has stay had; sleepers sleep on; who holds the last door stays there | CHECKED |
+| Put back before the first of them (the start): all as at first | CHECKED |
+| Forty random hands put back up to eight times each, on ledges and flags; then a player gets out, every time | CHECKED |
+| 7 planted faults: 6 red, 1 changes nothing one can see (before a hole they would walk into the wall themselves) | CHECKED |
+| In 7-5 itself, by its own fall prices | NOT by me: DIRECT-63's bots |
