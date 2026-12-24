@@ -9,7 +9,7 @@ import { GREAT_BIRD_TOY, GREAT_ROW as T, greatBirdLayout } from './direct/stoneB
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { setBreath } from './faceStone.ts';
 import { HANG_DROP } from './rope.ts';
-import { GREAT, barY, birdUpAt, birdUpTime, birdWay, onWay, type GreatBirdRow } from './greatBird.ts';
+import { GREAT, barY, birdUpAt, birdUpTime, birdWay, onWay, turnAt, type GreatBirdRow } from './greatBird.ts';
 import type { GreatBirdPiece } from './pieces/greatBirdPiece.ts';
 
 const S = ['normal', 'easy'] as const, HOLD = { normal: 2, easy: 2.5 } as const, ROW = greatBirdLayout('normal').beats[0].greatBird!;
@@ -45,12 +45,13 @@ for (const s of S) test(`${s}: it sleeps till he walks into its gate; he leaps t
 for (const wide of [false, true]) test(`${wide ? 'sideways' : 'upright'}: the whole bird and he are in the picture from the first beat of its wings to the last, and the picture never jumps`, () => {
   const q = toy('normal', wide), { sim, bird, cam } = q;
   reach(q); until(sim, {}, () => bird.now.phase === 'fly', 5);
-  let dx = NaN, dy = NaN;
+  let dx = NaN, dy = NaN; const t0 = sim.t;
   while (bird.now.phase === 'fly') {
     sim.frame({});
     const n = bird.now, x = n.x - cam.x, y = n.y - cam.y;
     assert.ok(y - GREAT.tall > 0 && n.hy - cam.y < cam.viewportHeight, `at ${Math.round(n.x)}, ${Math.round(n.y)}: head at ${Math.round(y - GREAT.tall)}, feet at ${Math.round(n.hy - cam.y)} of ${Math.round(cam.viewportHeight)}`);
     assert.ok(x > 60 && x < cam.viewportWidth - 60);
+    if (sim.t - t0 > 0.8) assert.ok(x - GREAT.span > -4 && x + GREAT.span < cam.viewportWidth + 4, `her wings and her beak: ${Math.round(x - GREAT.span)} to ${Math.round(x + GREAT.span)} of ${Math.round(cam.viewportWidth)}`);
     if (!Number.isNaN(dx)) assert.ok(Math.abs(x - dx) < 40 && Math.abs(y - dy) < 40, `it moved ${Math.round(x - dx)}, ${Math.round(y - dy)} px in the picture in one frame`);
     dx = x; dy = y;
   }
@@ -88,4 +89,18 @@ test('a bad row throws in plain words', () => {
   assert.throws(lay((g) => { g.way![6].y = 100; }), /out of the world's top/);
   assert.throws(lay((g) => { delete g.way; }), /neither a way nor a rise/);
   assert.throws(lay((_g, L) => { L.beats[0].floors!.push({ x0: T.gate - 80, x1: T.gate + 80, y: T.top - 300, thin: 20 }); }), /runs through it/);
+});
+
+test('she turns to her side as she sets off and looks where she flies; round in the air only for a real stretch; nose down in a dive, up a little as she climbs', () => {
+  const w = birdWay(ROW), at = (t: number) => birdUpAt(ROW, w, 0, 0, GREAT.leap + 2 + t, 2);
+  assert.deepEqual([at(-0.1).side, at(0).side, at(GREAT.turn + 0.01).side], [0, 0, 1]);
+  assert.deepEqual(w.turns.map((q) => q.dir), [-1, 1], 'to the left down the wall, then to the right, and no more');
+  for (let t = GREAT.turn; t < w.secs; t += 1 / 30) { const n = at(t), v = onWay(w, t).vx; if (n.side > 0.99 && Math.abs(v) > 400) assert.equal(n.dir, Math.sign(v), `at ${t.toFixed(1)} s`); }
+  const t = w.turns[1].t, n = turnAt(w, t + GREAT.turn * 0.25), m = turnAt(w, t + GREAT.turn * 0.75);
+  assert.deepEqual([turnAt(w, t - 0.01), n.dir, m.dir, turnAt(w, t + GREAT.turn + 1e-6).side], [{ dir: -1, side: 1 }, -1, 1, 1]);
+  // (narrow in the middle of it, where the one side becomes the other)
+  assert.ok(Math.abs(n.side - 0.75) < 1e-6 && Math.abs(m.side - 0.75) < 1e-6);
+  let dive = 0, climb = 0;
+  for (let u = 0; u < w.secs; u += 1 / 30) { const q = at(u), v = onWay(w, u); if (v.vy > 1500 && q.side > 0.99) dive = Math.max(dive, q.lean * q.dir); if (v.vy < -600 && Math.abs(v.vx) < 100) climb = Math.min(climb, q.lean * q.dir); }
+  assert.ok(dive > 0.35 && dive <= 0.45, `nose down ${dive.toFixed(2)}`); assert.ok(climb < -0.05 && climb > -0.2, `nose up ${climb.toFixed(2)}`);
 });

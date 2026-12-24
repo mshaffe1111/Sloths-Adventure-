@@ -10,7 +10,7 @@ import { sound } from '../audio.ts';
 import { breathNow } from '../faceStone.ts';
 import { PHYS } from '../physics.ts';
 import { NOSE, newNoseRun, speedFor, stepNose, type NoseEvent, type NoseLaid, type NoseRun } from '../sneeze.ts';
-import { drawNose, drawSneeze, warmNose } from '../sneezeArt.ts';
+import { askNose, drawNose, drawSneeze, warmNose } from '../sneezeArt.ts';
 
 const BOX = { x0: 0, x1: 0, y0: 0, y1: 0 };
 export class SneezePiece implements StagePiece {
@@ -22,9 +22,12 @@ export class SneezePiece implements StagePiece {
   /** the petals that lie on each face: the engine paints them before it, and it hid every one, the one that says "this is ground" too (the lead, 12-23); so they are drawn again over it */
   readonly petals: ReadonlyArray<readonly Collectible[]>;
   constructor(readonly rows: readonly NoseLaid[], petals: readonly Collectible[] = [], private readonly at = { worldIndex: 7, miniIndex: 1 }) {
-    this.runs = rows.map(newNoseRun); warmNose();
+    this.runs = rows.map(newNoseRun); askNose();
     this.petals = rows.map((l) => petals.filter((q) => q.type === 'flower' && !q.arc && Math.abs(q.x - l.x) < (NOSE.face.w / 2) * (l.small ?? 1) && q.y > l.y - NOSE.face.top && q.y < l.y - NOSE.face.top + NOSE.face.h));
   }
+
+  /** (under the title card, its picture in) */
+  settle() { warmNose(); }
 
   /** he is on his way up or down from a sneeze */
   private flies = false;
