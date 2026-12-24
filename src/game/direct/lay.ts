@@ -105,7 +105,8 @@ import { faceFaults, layFace, type FaceLaid, type FaceRow } from '../faceStone.t
 import { sentryFaults, wayFaults, type SentryRow, type SentryWay } from '../sentryMan.ts'; // (ENG-W7SENTRY)
 import { slabFaults, type SlabRow } from '../slabRow.ts'; // (ENG-W7SENTRY)
 import { HEAVY, heavyFaults, type HeavyLaid, type HeavyRow } from '../heavyHall.ts'; // (ENG-W7SENTRY)
-import { HEAD, headFaults, type HeadLaid, type HeadRow } from '../headRoll.ts'; // (ENG-W7HEAD)
+import { HEAD, TWO, headFaults, type HeadLaid, type HeadRow } from '../headRoll.ts';
+import { HEAD_MOMENTS, headOpens } from '../headMoments.ts'; // (ENG-W7HEAD)
 import { rollerFaults, type RollerLaid, type RollerRow } from '../roller.ts'; // (ENG-W6HERD)
 import type { Pool, Waterfall } from '../waterfalls.ts';
 import type { Capuchin } from '../capuchin.ts';
@@ -371,6 +372,7 @@ const MOMENT_NAMERS: ReadonlyArray<(beats: readonly Beat[]) => readonly string[]
   roofMomentNames, // a roof leaf open, shut, stuck, the whole roof open (roofLeaf.ts, ENG-W6LEAF)
   (beats) => (beats.some((b) => b.sentries?.length) ? ['sentry:goodbye', ...beats.flatMap((b) => b.sentries ?? []).flatMap((q) => (q.id ? ['awake', 'thanked', 'gift'].map((w) => `sentry:${w}:${q.id}`) : [])), ...beats.flatMap((b) => (b.heavy ? [b] : [])).map((_, i) => `heavy:open:${i + 1}`)] : []), // a sentry up, thanked, his present had, their mosses; the doors, by x (ENG-W7SENTRY)
   (beats) => (beats.some((b) => b.slabs?.length) ? ['slabs:all', ...beats.flatMap((b) => b.slabs ?? []).map((_, i) => `slab:${i + 1}`)] : []), // the stones with a letter (slabRow.ts, ENG-W7SENTRY)
+  (beats) => beats.flatMap((b) => b.heads ?? []).flatMap((h) => [HEAD_MOMENTS.heard, HEAD_MOMENTS.wrong, ...(h.second ? [HEAD_MOMENTS.met, HEAD_MOMENTS.one, HEAD_MOMENTS.missed] : []), ...h.path.filter((f) => f.land).map((_, i) => headOpens(i))]), // the rolling heads (headMoments.ts, ENG-W7HEAD)
   mudMoments, jackMoments, bellMoments, dotMoments, // mud dug through, what it held taken; the jackfruit gone, and come down (softMud.ts, jackfruit.ts, ENG-W6MUD)
   (beats) => neighbourMoments(beats), // the neighbours have yawned; the herd sets off, he is over it (neighbours.ts, ENG-W6HERD)
 ];
@@ -1385,11 +1387,13 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
       climbStones.push({ ...c, ids: c.stones.map((s) => { const at = ledgeAt(s, s.places[0]); platforms.push({ id: pid++, x: at.x, y: s.places[0].y, width: at.w, height: STONE.thin, type: 'solid', art: 'kit', rises: true } as Platform); return pid - 1; }) });
     }
     for (const h of b.heads ?? []) { // (ENG-W7HEAD)
-      const bad = [...headFaults(h, L.beats.flatMap((q) => q.floors ?? [])), ...(heads.length ? ['a second head: one a level'] : [])];
+      const bad = [...headFaults(h, L.beats.flatMap((q) => q.floors ?? []), L.beats.flatMap((q) => q.climbs ?? [])), ...(heads.length ? ['a second head: one a level'] : [])];
       if (bad.length) throw new Error(`direct level ${config.id}: beat '${b.name}': ${bad.join('; ')}`);
-      heads.push({ ...h, id: pid, ...(h.shut ? { plug: pid + 1 } : {}) });
+      const laid: HeadLaid = { ...h, id: pid, ...(h.shut ? { plug: pid + 1 } : {}) }; heads.push(laid);
       platforms.push({ id: pid++, x: h.path[0].x - 42, y: h.path[0].y - 2 * HEAD.r, width: 84, height: 18, type: 'solid', art: 'kit', rises: true, moves: true } as Platform);
       if (h.shut) { const f = h.path[0], x = f.x + f.way * (HEAD.open - 6 + HEAD.plug.wide / 2); platforms.push({ id: pid++, x: x - HEAD.plug.wide / 2, y: f.y - HEAD.plug.high, width: HEAD.plug.wide, height: HEAD.plug.high + HEAD.slab, type: 'solid', art: 'kit', rises: true } as Platform); }
+      if (h.second) { const f = h.path[h.second.k]; laid.id2 = pid; platforms.push({ id: pid++, x: f.x + f.way * h.second.at - 42, y: f.y - 2 * HEAD.r, width: 84, height: 18, type: 'solid', art: 'kit', rises: true, moves: true } as Platform); }
+      laid.traps = h.path.flatMap((f) => { if (!f.land) return []; platforms.push({ id: pid++, x: f.land.rest - TWO.hole / 2, y: f.y, width: TWO.hole, height: HEAD.slab, type: 'solid', art: 'kit' } as Platform); return [pid - 1]; });
     }
     sentries.push(...(b.sentries ?? [])); // (ENG-W7SENTRY)
     slabs.push(...(b.slabs ?? [])); // (ENG-W7SENTRY)
