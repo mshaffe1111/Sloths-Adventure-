@@ -15,6 +15,8 @@ export class TwoBodiesPiece implements StagePiece {
   /** each head as it came into its hand: how far round, and how far off the hand's middle (px) */
   private readonly came = [{ turn: 0, off: 0 }, { turn: 0, off: 0 }];
   /** where each looks now (a direction, 0..1 long), eased */
+  /** how long he has been up there (s) */
+  private last = 0;
   private readonly eyes = [{ x: 0, y: 0 }, { x: 0, y: 0 }];
   constructor(readonly row: TwoBodiesLaid, readonly vine: Vine, easy: boolean) { this.pair = new Pair(breathNow(easy)); }
   private at(host: PieceHost, id: number): Platform | undefined { return host.platforms.find((q) => q.id === id); }
@@ -51,7 +53,7 @@ export class TwoBodiesPiece implements StagePiece {
       if (on === k && !q.broken) p.y += y - was;
     });
     this.look(dt, host);
-    this.view(host);
+    this.view(dt, host);
   }
 
   private look(dt: number, host: PieceHost) {
@@ -63,8 +65,15 @@ export class TwoBodiesPiece implements StagePiece {
   }
 
   /** the two of them whole in the view while he is by them; as he climbs: him, and what he goes to next */
-  private view(host: PieceHost) {
+  private view(dt: number, host: PieceHost) {
     const r = this.row, p = host.player, ph = this.pair.phase, wide = TWO.neck + 122;
+    // (the last thing he sees: from the edge the two of them down there, sitting down and asleep; the view draws back as far as it takes, sideways too, till he goes on)
+    if ((ph === 'holds' || ph === 'sits' || ph === 'sleeps') && p.y < r.sky + 6 && !p.climbing) {
+      this.last += dt;
+      if (this.last < TWO.last && Math.abs(p.x - this.vine.x) < (host.view.w > host.view.h ? TWO.far[1] : TWO.far[0])) host.frame({ x0: Math.min(r.x - TWO.close - 114, p.x - 40), x1: Math.max(r.x + TWO.close + 114, p.x + 40), y0: p.y - 100, y1: r.floor - TWO.lap, wide: TWO.wideLast });
+      return;
+    }
+    this.last = 0;
     if (Math.abs(p.x - r.x) > 640 || p.y < r.sky - 200 || p.y > r.floor + 60) return;
     const x0 = Math.min(r.x - wide, p.x - 60), x1 = Math.max(r.x + wide, p.x + 60);
     if (ph === 'looks' || ph === 'stands') host.show();

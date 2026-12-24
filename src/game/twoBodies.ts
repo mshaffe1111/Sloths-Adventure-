@@ -40,6 +40,9 @@ export const TWO = {
   /** a head rolls up the arm; settles; the three-cornered one sits crooked for so long, and turns; an eye opens; a look at each other; one stands up, or sits down; a palm goes up, or down; a hand
    *  goes to the vine; the vine comes down, or goes up (s) */
   rolls: 0.9, settle: 0.45, crooked: 0.55, turns: 0.8, opens: 0.35, looks: 1.1, stand: 1.0, moves: 0.5, grips: 0.45, draws: 0.8,
+  /** he stands on the edge so long, and they sit down (s). The last look down at them, from his first step up there: at most so long (s), while he is no further from the vine than this
+   *  (px: upright, sideways), the view at most so many times as wide as it is */
+  leaves: 0.5, last: 6.5, far: [300, 760], wideLast: 3.2,
   /** alone: so often it pats the empty shoulders (twice), and looks round at him for so long (s) */
   pats: 3.4, glance: 1.1,
 } as const;
@@ -144,7 +147,7 @@ export class Pair {
       e.forEach((what, palm) => { if (what) out.push({ what, palm }); });
       const held = a.phase === 'away' && (b.phase === 'rises' || b.phase === 'up' || b.phase === 'away');
       if (held !== this.at) { this.at = held; out.push({ what: held ? 'draws' : 'lets' }); }
-      if (this.gone >= this.breath - eps) { this.palms = this.fresh(); this.at = false; this.go('sits', out, 'sits'); }
+      if (this.gone >= TWO.leaves - eps) { this.palms = this.fresh(); this.at = false; this.go('sits', out, 'sits'); }
     } else if (p === 'sits') { this.out = to(this.out, 0, TWO.stand); if (!this.out && this.close === 1) this.go('sleeps', out, 'sleeps'); }
     // (he has come down to them again: a breath, and they are there for him again)
     if ((this.phase === 'sits' || this.phase === 'sleeps') && this.back >= this.breath - eps) this.go('stands', out, 'again');
