@@ -31,11 +31,18 @@ It holds candidate 2 whole, **main e5ffee51bfb4151fccb9281b3a3a0d6dbf02b432** (0
 | 7-9 | on bd5740c97 or later: the base merges without a clash | the base itself |
 | 7-10 | t-direct-65 cc05ecd95298f72424ee67fcf301e10707eb7a77 | b5df5641086fa3b689430cf19ee5bfcb46b586a9 |
 
-**Since then, kept safe in w7base-after-3rc3.bundle (name w7trial6; needs candidate 3 and the branches t-eng-w7face, t-direct-62, t-direct-64), for the next candidate:** 28c3c591186da6a4e65052747f39b87e9e1e14b2. All as the lead played and passed them:
-- 7-6: 13f43088912b68d64eba0875284a5eb9937ee012, with the boss fights' view over the drawn buttons (7-4's gray toy came along in it, not passed yet)
-- 7-1: 129ef76890da4c592669e4675c0105cf88288867, its eight small stones 50 px high
-- 7-9: b20de1710683686cc78b850088361c1dfc3e06a7
-- 7-7: ee205ef6d67c9b2ed033bb1734ee2b72ee565af7 (joined as dedb59b60af18bf40e7b913a2aa262c25f85bf8a)
+**Since then, kept safe in w7base-after-3rc3.bundle (name w7trial6; needs candidate 3 and the branches t-eng-w7face, t-direct-61, t-direct-62, t-direct-64, t-direct-65), for the next candidate:** 4598ce3532ca6dcbfce949f06be0a060c7212470. SEVEN of ten levels, as the lead played and passed them:
+- 7-1 ff16a59c2a037fccb506145402208ebda856752c and its eight small stones 129ef76890da4c592669e4675c0105cf88288867
+- 7-2 39ced0e3cef9b77654a4a7aba51e83839f688ba8 (from candidate 3)
+- 7-3 085ac802600b9fdca5b85da0bab252019ddfeb3e
+- 7-6 13f43088912b68d64eba0875284a5eb9937ee012, with the boss fights' view over the drawn buttons (an older 7-4 in gray came along in it, not passed yet)
+- 7-7 ee205ef6d67c9b2ed033bb1734ee2b72ee565af7 and its papers 6293210f7f02d11382275fcc57ffc24c87c5f0a1 (room 4 comes once more)
+- 7-9 b20de1710683686cc78b850088361c1dfc3e06a7
+- 7-10 25b0d5ae8eeb860304581d6c61dd51fbb2c94793
+
+And the engine part of 7-8's tower with 7-5's door cure, afbc50295a42218eb0725353b05685a050a11c03 (ENG-W6BASKET).
+**Toy numbers changed here because two had the same:** Matt's slide is 7-92 (was 7-57), 7-4's two friends 7-47 (was 7-97), 7-8's tower 7-48 (was 7-96). Free now: 7-40, 7-49, 7-65, 7-78.
+**Only with the carved statues, out together with them:** the commit after bdbce3f85 that names the new sizes of w7c.webp and w7c-b.webp in src/assets/w6to10/manifest.json.
 
 Lock with 7-6 in (before 7-1's stones, 7-9's last two and 7-7), against World 6's head 9cbaa5b5629ba8d99c28d226fb8a5e69678c6d6a, four layouts, both settings: 101 of the 102 shipped levels are the same. The one that is not: today's 7-4 has a fourth flag in Matt's slide, 1.2 s before the climax (ed5e7d5b7, the lead's order of 12-23); length, obstacles and petals are as they were.
 
