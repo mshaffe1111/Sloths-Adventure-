@@ -1,7 +1,7 @@
 /**
- * THE WHOLE OF 7-6 BY A FINGER, start to door (ENG-W7DIG; direct/level76.ts): node tools/testlink/level76play.mjs <out dir> [normal|easy] [ordinary|sure|child] [seed] [film] [why]
+ * THE WHOLE OF 7-6 BY A FINGER, start to door (ENG-W7DIG; direct/level76.ts): node tools/testlink/level76play.mjs <out dir> [normal|easy] [ordinary|sure|child] [seed] [film] [why] [beat=5]
  * On the built page (build.py --toy palm, its "Whole level"), both ways up. The practice hand (tools/difficulty/level76Hand.ts) looks at the running game after each of its steps and says what
- * the thumb wants; one finger does it with real touch events through the browser: slides, flicks, lifts. It sets nothing in the game. A still at each beat, at each lump of what fell in his tunnels and every few seconds, how long each beat took,
+ * the thumb wants; one finger does it with real touch events through the browser: slides, flicks, lifts. It sets nothing in the game. A still at each beat, at each lump of what fell in his tunnels, as he slides down a shaft and every few seconds, how long each beat took,
  * any page error; `film`: the same as level76-<way up>.mp4, the game's picture with the finger on it and its own sound. `why`: what it wanted and what the game had of it, frame by frame, why-<way up>.txt. Ends 1 if he is not at the door or the page cried out.
  */
 import fs from 'node:fs';
@@ -12,6 +12,8 @@ import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 const need = createRequire(import.meta.url), { chromium } = need('playwright'), esbuild = need('esbuild');
 const here = path.dirname(fileURLToPath(import.meta.url)), dist = path.join(here, 'dist-toy-palm'), out = process.argv[2], easy = process.argv[3] === 'easy', who = process.argv[4] ?? 'ordinary', seed = Number(process.argv[5] ?? 1), film = process.argv.includes('film');
+/** `beat=5`: a still of that beat every 0.7 s */
+const dense = new Set(process.argv.filter((q) => q.startsWith('beat=')).map((q) => Number(q.slice(5))));
 fs.mkdirSync(out, { recursive: true });
 /** the hand, for the page. What it takes of the game's own files is only their numbers and rules: the game it looks at is the page's */
 const hand = (await esbuild.build({
@@ -111,13 +113,13 @@ const shoot = async ([name, width, height]) => {
   const names = await page.evaluate((set) => { const L = window.__hand.level76Layout(set); window.__beats = L.beats.map((b) => b.x0); return L.beats.map((b) => b.name); }, easy ? 'easy' : 'normal');
   if (film) await page.evaluate(() => window.__roll());
   await page.evaluate(play, [easy ? 'easy' : 'normal', who, seed, process.argv.includes('why')]);
-  const stills = [], t0 = Date.now(), look = () => page.evaluate(() => { const e = window.__toy.engine(), P = e.pieces.find((q) => q.kind === 'picture'); return { x: Math.round(e.player.x), y: Math.round(e.player.y), hp: e.player.hp, lost: e.statHeartsLost, beat: window.__marks.length, phase: P.run?.phase ?? '', out: !!window.__out, over: e.isGameOver, cry: window.__cry, lump: e.pieces.filter((k) => k.kind === 'dugHall').flatMap((k) => k.hall.lies ?? []).findIndex((k) => Math.abs((k.x0 + k.x1) / 2 - e.player.x) < 70 && Math.abs(e.player.y - 40 - k.y) < 60) }; });
+  const stills = [], t0 = Date.now(), look = () => page.evaluate(() => { const e = window.__toy.engine(), P = e.pieces.find((q) => q.kind === 'picture'); return { x: Math.round(e.player.x), y: Math.round(e.player.y), hp: e.player.hp, lost: e.statHeartsLost, beat: window.__marks.length, phase: P.run?.phase ?? '', out: !!window.__out, over: e.isGameOver, cry: window.__cry, slide: (e.player.dugHold?.slide ?? 0) > 300, lump: e.pieces.filter((k) => k.kind === 'dugHall').flatMap((k) => k.hall.lies ?? []).findIndex((k) => Math.abs((k.x0 + k.x1) / 2 - e.player.x) < 70 && Math.abs(e.player.y - 40 - k.y) < 60) }; });
   let q, was = '', still = Date.now(), beat = 0, last = 0;
   for (;;) {
     q = await look();
     const now = `${q.x} ${q.y} ${q.phase}`;
     if (now !== was || q.phase) { was = now; still = Date.now(); }
-    if ((q.lump >= 0 && Date.now() - last > 250) || q.beat !== beat || Date.now() - last > 4000) { beat = q.beat; last = Date.now(); stills.push({ t: last - t0, n: beat, b: (await page.screenshot({ type: 'jpeg', quality: 80 })).toString('base64') }); }
+    if (((q.lump >= 0 || q.slide) && Date.now() - last > 250) || q.beat !== beat || Date.now() - last > (dense.has(beat) ? 700 : 4000)) { beat = q.beat; last = Date.now(); stills.push({ t: last - t0, n: beat, b: (await page.screenshot({ type: 'jpeg', quality: 80 })).toString('base64') }); }
     if (q.out || q.over || q.cry || Date.now() - still > 20000 || Date.now() - t0 > 400000) break;
     await page.waitForTimeout(100);
   }

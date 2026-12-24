@@ -3,7 +3,7 @@
  * face, fast asleep; plain stone never budges, so a child sees from the door what will move. The body turns as it rolls, its face with it, and when it lies
  * still the face comes upright again by itself. A shut eye is a line, an open one a round hole with light in it (faceArt.ts). Flat fills, nothing made a frame.
  */
-import type { NapLook, RollerLook } from './roller.ts';
+import { HEAD, type NapLook, type RollerLook } from './roller.ts';
 
 const INK = '#26262b', EDGE = '#5b5b63', BODY = '#a6a6ae', TOP = '#c9c9cf', RAISED = '#bcbcc4', LIGHT = '#fffbe8';
 
@@ -126,9 +126,11 @@ export function drawWorn(ctx: CanvasRenderingContext2D, x: number, floor: number
   ctx.fillStyle = '#d3d3d8'; ctx.beginPath(); ctx.moveTo(x - w / 2, floor); ctx.quadraticCurveTo(x, floor + 22, x + w / 2, floor); ctx.fill();
   ctx.fillStyle = '#b4b4bc'; ctx.beginPath(); ctx.moveTo(x - w / 2 + 8, floor); ctx.quadraticCurveTo(x, floor + 10, x + w / 2 - 8, floor); ctx.fill();
 }
-/** a slope over the fine stair he walks on */
+/** a slope over the fine stair he walks on, and the earth under the thin end of the floor it goes down from (roller.ts HEAD) */
 export function drawSlope(ctx: CanvasRenderingContext2D, q: { x0: number; x1: number; y0: number; y1: number }) {
-  ctx.fillStyle = '#74747c'; ctx.beginPath(); ctx.moveTo(q.x0, q.y0); ctx.lineTo(q.x1, q.y1); ctx.lineTo(q.x1, Math.max(q.y0, q.y1) + 420); ctx.lineTo(q.x0, Math.max(q.y0, q.y1) + 420); ctx.closePath(); ctx.fill();
+  const foot = Math.max(q.y0, q.y1) + 420, down = q.y1 > q.y0;
+  ctx.fillStyle = '#74747c'; ctx.beginPath(); ctx.moveTo(q.x0, q.y0); ctx.lineTo(q.x1, q.y1); ctx.lineTo(q.x1, foot); ctx.lineTo(q.x0, foot); ctx.closePath(); ctx.fill();
+  ctx.fillRect(down ? q.x0 - HEAD - 1 : q.x1 - 1, Math.min(q.y0, q.y1) + 9, HEAD + 2, foot - Math.min(q.y0, q.y1) - 9);
   ctx.strokeStyle = '#8e8e97'; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(q.x0, q.y0 + 4); ctx.lineTo(q.x1, q.y1 + 4); ctx.stroke();
 }
 /** a way up on to a ledge: a hanging vine with leaves, gray */

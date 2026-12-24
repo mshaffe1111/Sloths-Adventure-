@@ -116,6 +116,8 @@ export interface PieceHost {
   waterHushed?(x: number): boolean;
   /** the root standing in the water at x shivers this step, `k` 0..1: something is under it (pieces/openWaterPiece.ts draws its roots). Unset: none does */
   waterShiver?(x: number, k: number): void;
+  /** the piece that brings a head home to a body waiting for it (twoBodies.ts HeadGiver). Unset, or null: none does */
+  headGiver?(): import('./twoBodies.ts').HeadGiver | null;
   /** (ENG-W6LEAF) the light named `id` on gray water goes where this piece says from now (OpenWaterPiece.drive); is the water at x lit now. Unset: no open water */
   waterLit?(x: number): boolean;
   /** [ENG-W6LIGHTS] the light of this name on the gray water goes here / is this far open from now (openWaterPiece.ts drive); null: by its own row. Unset: no water */
@@ -239,6 +241,8 @@ export interface StagePiece {
   readonly layers: readonly PieceLayer[];
   /** (ENG-W7HEAD) he may duck now with one thumb while the other steers (as in cover, or in open water) */
   ducks?(): boolean;
+  /** (ENG-W7HEAD) he rides on it, or is in a hop that ends on it again: no vine he passes is taken */
+  carries?(): boolean;
   /** (ENG-W7SENTRY) a short moment of this piece's: his thumb does nothing while it lasts, and he stands (they hold the door for him, and he looks back) */
   stops?(): boolean;
   /** one fixed step (dt s) */

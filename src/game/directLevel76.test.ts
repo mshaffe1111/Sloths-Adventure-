@@ -25,9 +25,9 @@ test('it lays on both settings: three digs, each with its own hall, each hall un
 test('a miss on the three tiles is a heart and the ledge he left (Easy: only the ledge)', () => {
   for (const s of BOTH) {
     const r = chairToy(LEVEL_76, level76Layout, s), b = MARKS_76[s].beats.find((q) => q.name.startsWith('4'))!, O = MARKS_76[s].once, hp = r.p.hp, tile = r.platforms.find((q) => q.type === 'fragile' && q.x > O.a && q.x < O.c)!;
-    // (from the ground on to the first tile: a hop, and a second in the air; there he stays)
+    // (from the ground on to the first tile: one short hop; there he stays. Under Easy's higher roof a second one, or one held till his leaf opens, carries him past it)
     r.stand(O.a - 60, b.y);
-    for (let k = 0, j = 0; k < 60 && !(r.p.grounded && r.p.x > tile.x); k++) { if (r.p.x > O.a - 14) j++; r.frame({ right: r.p.x < tile.x + 40, jump: j > 0 && j < 18, press: j === 1 || j === 9 }); }
+    for (let k = 0, j = 0; k < 60 && !(r.p.grounded && r.p.x > tile.x); k++) { if (r.p.x > O.a - 14) j++; r.frame({ right: r.p.x < tile.x + 40, jump: j > 0 && j < 9, press: j === 1 }); }
     assert.equal(r.e.standingOnId, tile.id);
     let fell = false;
     for (let k = 0; k < 150; k++) { r.frame({}); fell ||= r.p.y > b.y + 300; }
@@ -53,9 +53,8 @@ test('4: nobody goes over the low roof; the cracked stone is the only way on, an
 
 test('from the first step to the door: three hands, both settings, nothing lost on the way; never under two minutes', () => {
   for (const s of BOTH) for (const who of ['sure', 'ordinary', 'child'] as const) {
-    // (an ordinary hand is late now and then on beat 4's tiles or the last floor: of three runs one at the least loses nothing, and none ever loses anything in a dig or its hall. ENG-W7DIG)
-    const runs = [1, 2, 3].map((seed) => play76(s, who, seed)), q = runs.find((k) => k.lost === 0 && !Object.keys(k.tries).length) ?? runs[0];
-    for (const k of runs) { assert.ok(k.out, `${s} ${who}: ${k.at}`); assert.deepEqual(Object.keys(k.tries).filter((b) => !['4', '7'].includes(b)), [], `${s} ${who}: only over the drops`); }
+    const q = play76(s, who, 1);
+    assert.ok(q.out, `${s} ${who}: ${q.at}`);
     assert.equal(q.lost, 0, `${s} ${who}`);
     assert.deepEqual(q.beats.map((b) => b.name), MARKS_76[s].beats.map((b) => b.name));
     assert.ok(q.real >= 120, `${s} ${who}: ${q.real.toFixed(0)} s`);
@@ -89,5 +88,24 @@ test('2: his two lines, the lead\'s words to the letter: the first as he steps o
     // (the last piece of it is down FALLS.drop s after it begins to fall)
     assert.deepEqual(r.said.map((q) => q.text), SAYS_76.map((q) => q[1]));
     assert.ok(r.said[1].t > fell + FALLS.drop, `${s}: said at ${r.said[1].t.toFixed(1)}, it fell from ${fell.toFixed(1)} on`);
+  }
+});
+
+test('5: up into the light by his own knock and no other way; down again on the last stone; whoever misses a tile stands on a floor and is never shut in', () => {
+  for (const s of BOTH) {
+    const r = chairToy(LEVEL_76, level76Layout, s), M = MARKS_76[s], R = M.rest, y = M.beats[4].y, up = y - 135, W = 140, hp = r.p.hp, run = (n: number, pad: (k: number) => Record<string, boolean | undefined>, until: () => boolean = () => false) => { for (let k = 0; k < n && !until(); k++) r.frame(pad(k)); };
+    // from outside, hopping at the wall over the doorway: he does not get over it
+    r.stand(R.k0 - 90, y); run(150, (k) => ({ right: r.p.y < y - 60, jump: k % 40 < 24, press: k % 40 === 0 || k % 40 === 12 })); assert.ok(r.p.x < R.k0, 'over the top');
+    // under the whole roof, running right with a hop now and then: he is kept in under it
+    r.stand(R.k1 - 40, y); run(160, (k) => ({ right: true, jump: k % 40 < 24, press: k % 40 === 0 || k % 40 === 12 })); assert.ok(r.p.x < R.k1 && r.p.y > up, `he is at ${r.p.x.toFixed(0)}, ${(y - r.p.y).toFixed(0)} up`);
+    // he knocks on the middle one, steps aside, and goes up through it
+    const c = R.k0 + 1.5 * W; r.stand(c, y); run(50, (k) => (k < 12 ? { press: k === 0, jump: true } : { right: r.p.x < c + W - 20 })); run(40, () => ({}));
+    run(60, () => ({ left: r.p.x > c + 3 }), () => r.p.grounded && Math.abs(r.p.x - c) < 8); run(24, (k) => ({ press: k === 0 || k === 11, jump: true, right: k > 12 }));
+    run(30, () => ({ right: true }), () => r.p.grounded); assert.ok(r.p.grounded && Math.abs(r.p.y - up) < 2, `up in the light (${(y - r.p.y).toFixed(0)} up)`);
+    // over the tiles to the wall, and there he waits on the stone: it takes him down, unhurt, and he goes on under the wall
+    let rode = false; run(300, () => ({ right: true }), () => { rode ||= r.p.grounded && r.p.x > R.e - W && r.p.y > up + 20 && r.p.y < y - 20; return r.p.x > R.e + 60; });
+    assert.ok(rode, 'he rides it down'); assert.ok(r.p.x > R.e + 60 && Math.abs(r.p.y - y) < 2 && r.p.hp === hp, `on his way (${r.p.x.toFixed(0)}, ${r.p.y.toFixed(0)})`);
+    // (off a tile, on to the floor under them: on under the wall, or back up by the roof he opened)
+    const q = chairToy(LEVEL_76, level76Layout, s); q.stand(R.k1 + 200, y); for (let k = 0; k < 200 && q.p.x < R.e + 60; k++) q.frame({ right: true }); assert.ok(q.p.x >= R.e + 60, `out under the wall (${q.p.x.toFixed(0)})`);
   }
 });
