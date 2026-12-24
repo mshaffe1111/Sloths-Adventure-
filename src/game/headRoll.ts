@@ -36,7 +36,7 @@ export const TWO = {
   over: 210, /** off one, clear of it, no slower than this (px/s) */ off: 240, /** and his lean toward it just before that hop was no word to the one he leaves (s) */ took: 0.45,
   /** after his word it goes so soon, when it has waited for one (s) */ heeds: 0.35,
   /** a landing: both in their beds so long, and it opens (s); an eye of the face stays open this long, and longer after each miss (s) */
-  opens: 0.8, eye: { normal: 2.2, easy: 3.8, more: 0.5 }, yawn: 0.9,
+  opens: 0.8, eye: { normal: 2.2, easy: 3.8, more: 0.5, /** and each miss after the first so much longer than the one before it: 0.5, 1.5, 2.5 s (the lead, 12-23: who thinks first gets out soon too) */ grows: 1 }, yawn: 0.9,
   /** the hole in a landing's floor (px); a bed is this far from where they come down, from the middle, and from its fellow's place (px) */
   hole: 160,
   /** they know each other: every bump after the first costs so long (s) */ again: 1,
@@ -222,7 +222,7 @@ export class Pair {
   get two(): boolean { return this.balls.length > 1; }
   /** he rides one, and the other was left behind: asleep over him, or on its way after him */
   missed(on: number): boolean { const o = this.balls[on < 0 ? 0 : 1 - on], b = this.balls[on]; return on >= 0 && !!o && this.met && (o.after || (o.asleep && !o.land && o.k < b.k)); }
-  stays(l: LandingNow): number { return (this.row.path[l.k].land!.open?.[this.easy ? 1 : 0] ?? TWO.eye[this.easy ? 'easy' : 'normal']) + TWO.eye.more * l.misses; }
+  stays(l: LandingNow): number { const m = l.misses; return (this.row.path[l.k].land!.open?.[this.easy ? 1 : 0] ?? TWO.eye[this.easy ? 'easy' : 'normal']) + TWO.eye.more * m + TWO.eye.grows * m * (m - 1) / 2; }
   /** `on`: the one he rides (-1: neither); `his`: the floor he is on; `held`: it waits for him */
   step(dt: number, on: number, lean: number, held: boolean, his: number): HeadSaid[] {
     const out: HeadSaid[] = [], [a, b] = this.balls; this.t += dt;
