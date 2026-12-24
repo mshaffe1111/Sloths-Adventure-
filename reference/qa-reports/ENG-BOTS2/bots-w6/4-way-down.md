@@ -22,7 +22,9 @@ THE BOT: under the root, off its end, on to the bank at x 2,900. Its road goes f
 | reed,cellar,high | normal | 6 of 9 | 0 of 9 |
 | reed,cellar,high | easy | 6 of 9 | 0 of 9 |
 
-THE CURE (4-way-down.patch, tideSkill.ts alone): he stands under his way, and it comes down further on to within one plain hop of the floor he stands on: he goes on from there.
-CHECKED with it, seeds 1-12, every bot, touch: 6-7, 6-8, 6-4, 6-9, both settings: 432 of 432 home (helped: one in 6-8 Normal, one in 6-9 Easy, both as before). directLevel64, directLevel67 and tide tests: 47 of 47.
+THE CURE (4-way-down.patch, tideSkill.ts alone; second version, 9:11 PM ET): he stands under his way, and further on it comes down, onto a floor, within one plain hop of where he stands: he goes on from there.
+The first version (6fb17a546) also counted two points up a rope he stood under: one play of 6-8 (Normal, middle, seed 11) took 30 s longer. Mended: the way has to come down 60 px or more and end on a floor.
+CHECKED, second version, touch: the two orders with the high wheel last, kid, adult, middle, seeds 1-4, both settings: 0 of 48 lifted. The orders cellar, high, reed and reed, high, cellar: 2 of 48, the same two as before.
+PLAY BY PLAY against the same hash without it, the level's own order, every bot, seeds 1-12: 6-7 Normal, 6-8 both, 6-4 Normal, 6-9 both: 0 of 336 plays differ. Not compared: Easy of 6-7 and 6-4.
+The tests directLevel64, directLevel67 and tide, on the second version: 47 of 47. The 200 recorded runs were not run; the new lines are reached only where a level has a tide, wheels or mud to dig.
 LEFT: cellar, high, reed on Easy, kid seed 2, lifted at x 1,609; reed, high, cellar on Normal, kid seed 1, at x 12,656. Not traced.
-PLAY BY PLAY against the same hash without it, Normal, the level's own order: 6-7 0 of 60 plays differ; 6-8 1 of 60 (middle, seed 11: home in 163.2 s instead of 133.2, nothing lost on top). Not traced: to be looked at before it is laid. Easy, 6-4 and 6-9 not compared play by play.
