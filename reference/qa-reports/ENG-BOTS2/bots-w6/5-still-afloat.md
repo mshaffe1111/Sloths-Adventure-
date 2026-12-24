@@ -16,9 +16,9 @@ Cures: 5-still-afloat.patch, tools/inspect/tideSkill.ts alone. Goes on top of 4-
 | Easy, no look | ordinary and child 0 | |
 | Easy, he looks | ordinary and child 0 | |
 
-24 plays each on Normal, 24 on Easy (no sure bot there). All 240 home. So looking costs about 0.3 tries for the sure and the ordinary hand, 0.5 for the child, on Normal. The 0.8 / 1.0 / 0.9 I once gave was the bot's.
+24 plays a bot (Easy has no sure bot). All 240 home. So looking costs about 0.3 tries for the sure and the ordinary hand, 0.5 for the child, on Normal. The 0.8 / 1.0 / 0.9 I once gave was the bot's.
 WHERE, Normal, tries a run: the wreck on the way home, x 3,000 to 4,300, 0.2 / 0.29 / 0.54. Before it 0.12 / 0.08 / 0.04, after it nothing.
-WHY THERE: with his thumb off he is carried up 150 px a second. Under the stern the way through is 320 px down, so two seconds of looking cost him about five: two up, two or more down again. The gray comes 7 to 10 s after he sets off.
+WHY THERE: with his thumb off he is carried up 150 px a second. Under the stern the way through is 320 px down, so two seconds of looking cost him about five: two up, two or more down again. Those the gray had there were 7 to 12 s out from the flag or the last put-back.
 NOT A FAULT of the level by the numbers. It is the one place in 6-4 where stopping to look is dear.
 
 ## Nothing else moved
