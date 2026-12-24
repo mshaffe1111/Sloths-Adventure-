@@ -1,0 +1,12 @@
+1-6 normal: 1425 places, 28462 tries, 241 s, every place tried; nothing he does not get out of
+   NOT TRIED, a rock stands there when the pieces are back: 46326, 955 | 9634, 881
+   PIT x 46216 to 46321, y 1012: plain moves off its floor: 2 from the left end, 2 from the right, 6 from between
+   PIT x 29131 to 29231, y 1008: plain moves off its floor: 2 from the left end, 2 from the right, 6 from between
+   SLIP into the wall 45137-45377 y707-1271, 4x, first from 45117, 932
+   SLIP into the wall 46340-46540 y899-1011, 1x, first from 46193, 787
+   SLIP into the wall 35459-35739 y728-1271, 6x, first from 35301, 904
+   SLIP into the wall 33601-33881 y732-1271, 8x, first from 32769, 812
+   SLIP into the wall 21412-21692 y689-1271, 9x, first from 20939, 769
+   SLIP into the wall 19543-19843 y688-1271, 27x, first from 19205, 808
+   SLIP into the wall 3132-3412 y751-1271, 10x, first from 2736, 831
+rc 0

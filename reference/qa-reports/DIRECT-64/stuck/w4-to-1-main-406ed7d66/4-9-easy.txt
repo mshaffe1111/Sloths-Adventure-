@@ -1,0 +1,16 @@
+4-9 easy: 1155 places, 23196 tries, 150 s, every place tried; 4 to look at
+   TRAP? x 19115 to 19220, y 1860 to 1860 (5 places): 0 plain moves out; wild runs out: 0 of 12 by 0 ways, in a fresh game 0 of 12 by 0; in from 19251, 1330
+   TRAP? x 31178 to 31283, y 1320 to 1320 (5 places): 0 plain moves out; wild runs out: 0 of 12 by 0 ways, in a fresh game 0 of 12 by 0; in from 31314, 790
+   TRAP? x 13083 to 13188, y 2130 to 2130 (4 places): 0 plain moves out; wild runs out: 0 of 12 by 0 ways, in a fresh game 0 of 12 by 0; in from 13192, 1600
+   TRAP? x 25146 to 25251, y 1590 to 1590 (4 places): 0 plain moves out; wild runs out: 0 of 12 by 0 ways, in a fresh game 0 of 12 by 0; in from 25255, 1060
+   PIT x 28600 to 31070, y 1320: plain moves off its floor: 2 from the left end, 0 from the right, 70 from between
+   PIT x 21940 to 23460, y 1590: plain moves off its floor: 0 from the left end, 2 from the right, 68 from between
+   PIT x 20150 to 21830, y 1590: plain moves off its floor: 0 from the left end, 2 from the right, 66 from between
+   PIT x 6530 to 7970, y 2130: plain moves off its floor: 2 from the left end, 0 from the right, 66 from between
+   PIT x 1830 to 3360, y 2400: plain moves off its floor: 2 from the left end, 0 from the right, 68 from between
+   PIT x 13083 to 13188, y 2130: plain moves off its floor: 0 from the left end, 0 from the right, 0 from between
+   PIT x 19115 to 19220, y 1860: plain moves off its floor: 0 from the left end, 0 from the right, 0 from between
+   PIT x 25146 to 25251, y 1590: plain moves off its floor: 0 from the left end, 0 from the right, 0 from between
+   PIT x 27100 to 28490, y 1320: plain moves off its floor: 0 from the left end, 0 from the right, 73 from between
+   PIT x 31178 to 31283, y 1320: plain moves off its floor: 0 from the left end, 0 from the right, 0 from between
+rc 0

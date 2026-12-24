@@ -1,0 +1,4 @@
+4-7 easy: 402 places, 8040 tries, 47 s, every place tried; nothing he does not get out of
+   SLIP into the wall 8930-9600 y2480-8640, 25x, first from 11550, 2830
+   SLIP into the wall 7250-7700 y2240-8640, 1x, first from 8950, 2480
+rc 0

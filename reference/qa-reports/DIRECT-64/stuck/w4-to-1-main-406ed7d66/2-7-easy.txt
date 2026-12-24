@@ -1,0 +1,8 @@
+2-7 easy: 646 places, 12863 tries, 55 s, every place tried; nothing he does not get out of
+   NOT TRIED, a rock stands there when the pieces are back: 7848, 1504 | 10326, 1415 | 6390, 730
+   SLIP into the wall 2660-2968 y1481-1671, 1x, first from 3111, 1509
+   SLIP into the wall 4886-5274 y1504-1671, 2x, first from 5626, 1532
+   SLIP into the wall 9610-9918 y730-900, 1x, first from 10917, 752: SKIPS, no other way found from 10917, 752 to 9660, 1504
+   SLIP into the wall 14306-14614 y751-900, 1x, first from 14812, 779
+   SLIP into the wall 12803-13111 y1501-1671, 1x, first from 13660, 1529
+rc 0

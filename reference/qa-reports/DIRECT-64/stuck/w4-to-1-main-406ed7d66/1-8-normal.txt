@@ -1,0 +1,2 @@
+1-8 normal: 993 places, 19860 tries, 135 s, every place tried; nothing he does not get out of
+rc 0

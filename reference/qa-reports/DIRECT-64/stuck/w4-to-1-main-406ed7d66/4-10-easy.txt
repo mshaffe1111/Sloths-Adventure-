@@ -1,0 +1,10 @@
+/tmp/claude-0/s/964286206446/scratchpad/t8/tools/engine/stuckcheck.ts:215
+  if ((e as unknown as { exitTotemReached: boolean }).exitTotemReached || (e as unknown as { isGameOver: boolean }).isGameOver) throw new Error(`${id} ${setting}: the level ended during the search, what it says is worth nothing`);
+                                                                                                                                      ^
+
+Error: 4-10 easy: the level ended during the search, what it says is worth nothing
+    at stuckIn (/tmp/claude-0/s/964286206446/scratchpad/t8/tools/engine/stuckcheck.ts:215:135)
+    at <anonymous> (/tmp/claude-0/s/964286206446/scratchpad/t8/tools/engine/stuckcheck.ts:238:15)
+
+Node.js v22.24.0
+rc 1

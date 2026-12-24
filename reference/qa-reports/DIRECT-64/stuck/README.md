@@ -29,6 +29,21 @@ Walls he can slip into from below, listed as "skips" and none of them one: 6-1's
 NOT TRIED: single spots in 5-6 (22 on Easy, 24 on Normal) and 5-7 (12 and 10) where a stone stands once the pieces are back on their marks; 5-10's fight (51 and 55 places round it only).
 (A first round this morning, with the first finder, named 36 places; none of them held him.)
 
+## Worlds 4 to 1, main 406ed7d66, Normal and Easy (12-24, `w4-to-1-main-406ed7d66/`)
+
+Every place found was tried in 39 of the 40 levels. **ONE REAL: 4-9 on Easy, four times (`../4-9-shaft/`), cured on this branch.** Worlds 3, 2 and 1: nothing.
+
+| Level | Named | What it is |
+|---|---|---|
+| 4-9 | x 13,083, 19,115, 25,146, 31,178 (Easy) | REAL: the shaft between a door's two walls |
+| 3-8 | x 11,554 to 12,030, y 2,290 | no: nobody comes there but through its gate, and that stays open behind him (two real runs: Left held, he walks out) |
+| 4-5 | x 9,820 to 10,920, y 3,100 | the road itself: the pit with the net, the knot and the second net. The bot passes it every run; from the right he falls in at its net again. Its other three (y 4,200): out to a flag in 4 to 27 s |
+| 4-8 | x 13,470 to 14,480, y 1,160 | the road itself: the guard, the lookout and the vine behind him (x 14,450). The bot passes it every run |
+| 4-10 | NOT SEARCHED | the fight ended by itself during the search |
+
+NOT ASKED FURTHER: 4-5 and 4-8 with every order of nets, fruit and monkeys. The fights in 1-10, 2-10, 3-10: 31 to 54 places round them only. Each generated level was read in ONE layout, the first.
+Walls he can slip into, listed as "skips": 2-6 Easy and 2-7, one place each, both from the right back to the left.
+
 ## World 7, the tree t-eng-w6a at 52fb9dbef1e060f3d8f608e96005dd70b998fa18, Normal and Easy (12-24, today's finder; `w7-52fb9dbef/`)
 
 **No place found that he cannot leave. No wall found that he can rise through and so skip a lesson, a flag or a locked door.** For what was searched, and that is not everything:

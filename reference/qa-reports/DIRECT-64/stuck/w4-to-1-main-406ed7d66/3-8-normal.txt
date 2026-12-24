@@ -1,0 +1,4 @@
+3-8 normal: 250 places, 5024 tries, 69 s, every place tried; 1 to look at
+   TRAP? x 11554 to 12030, y 2290 to 2290 (11 places): 0 plain moves out; wild runs out: 0 of 12 by 0 ways, in a fresh game 0 of 12 by 0; in from 12299, 2010 | 12059, 2010
+   PIT x 11554 to 12030, y 2290: plain moves off its floor: 0 from the left end, 0 from the right, 0 from between
+rc 0
