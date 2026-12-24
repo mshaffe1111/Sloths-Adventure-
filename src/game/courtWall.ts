@@ -5,6 +5,7 @@
  */
 import { ASK_PARTS, askPart, loadAsks } from './askStone.ts';
 import { canvasLost } from './canvasLost.ts';
+import { HALL } from './dugPaint.ts'; // [ENG-W6MUD]
 import { layHour, skyHour, skyHourKey } from './skyHours.ts'; // [ENG-W6MUD]
 import type { Platform } from './types.ts';
 
@@ -48,6 +49,8 @@ export function layWall(had: HTMLCanvasElement | null | undefined, w: number, h:
 }
 /** all of it that is in the view. False while the stones are not in */
 export function drawCourtWall(g: CanvasRenderingContext2D, q: CourtWall): boolean {
+  // [ENG-W6MUD] (one carved stone, hall.py `fallen`, 104 by 54, over whatever box it was given)
+  if (q.p.stone === 'fallen') { const p = HALL.load() ? HALL.part('fallen') : null; if (p) { const kx = q.p.width / 104, ky = q.p.height / 54; g.drawImage(p.c, q.p.x + p.x * kx, q.p.y + p.y * ky, p.w * kx, p.h * ky); return true; } }
   if (!loadAsks()) return false;
   const was = q.c; if (q.hour !== undefined && q.hour !== skyHourKey()) q.c = undefined;
   q.c = layWall(q.c, q.p.width, q.p.height, q.p.id, q.top);
@@ -87,10 +90,12 @@ export function drawLineBack(g: CanvasRenderingContext2D, q: LineBack): boolean 
   }
   g.drawImage(q.c, q.x, q.y); return true;
 }
+/** what this file draws in place of the ground's painter: a wall laid of old stones, or a fallen lintel */
+export const isCourt = (p: Pick<Platform, 'stone'>): boolean => p.stone === 'court' || p.stone === 'fallen';
 const clear = new WeakMap<readonly Platform[], { n: number; list: Platform[] }>();
 /** a stage's floors without its walls of this kind, for the painter of ground and boulders: the same array every frame, and the very one it was given where there is none */
 export function unwalled(platforms: Platform[]): Platform[] {
   let m = clear.get(platforms);
-  if (!m || m.n !== platforms.length) { const list = platforms.filter((p) => p.stone !== 'court'); clear.set(platforms, (m = { n: platforms.length, list: list.length === platforms.length ? platforms : list })); }
+  if (!m || m.n !== platforms.length) { const list = platforms.filter((p) => !isCourt(p)); clear.set(platforms, (m = { n: platforms.length, list: list.length === platforms.length ? platforms : list })); }
   return m.list;
 }

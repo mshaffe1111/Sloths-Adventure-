@@ -121,4 +121,15 @@ def _(o):
     shadow(o, o.mask('M-20 24 L140 24 L146 31 L-26 31 Z'), 0, 1.5, 3., .5)
     for k, (x, w, h) in enumerate(((-28, 17, 12), (-12, 15, 18), (120, 15, 17), (134, 16, 11))): cut(o, f'M{x} 30.5 L{x + 3} {30 - h} L{x + w} {34 - h} L{x + w + 2} 30.5 Z', (112, 106, 94), 7881 + k, 5, 6, line=1.4)
     m = o.mask('M3 .6 L117 .6 L124 17 L117 30.5 L4 30.5 L-4 15 Z', .8); carve(o, m, dome(o, m, 9, 12, 1.), (122, 116, 103), 7891, planes=1., line=1.6, grain=1.2, edge=3., soft=.9, cuts=[(o.groove(d, w, .3), 3.) for d, w in (('M52 0 L64 11 L54 21 L62 31', 2.4), ('M64 11 L84 6 L96 12', 1.8), ('M54 21 L36 17 L22 24', 1.8))], **WARM); o.over(np.zeros_like(o.rgb) + np.array((214, 204, 176)), m * smooth(5., 2.4, o.gy) * .6)
+# ---- A LINTEL THAT CAME DOWN and lies across the way (level76.ts `fallen`, 104 x 54, its box to the px): one long stone of a doorway, its fret worn, a corner gone, the bits beside it
+@part('fallen', -22, -8, 148, 70)
+def _(o):
+    shadow(o, o.mask('M-14 50 L118 50 L122 55 L-18 55 Z'), 0, 1.2, 3., .5)
+    m = o.mask('M4 .6 C36 -.4 70 1.2 101 .6 Q103.6 1 103.4 4 L102.6 26 L103.4 38 L95 45 L92 53.4 C60 54 30 53 4 53.6 Q.6 53 .8 49 C1.6 34 .2 20 .8 5 Q1 1 4 .6 Z', .5)
+    fret = ['M10 13 L95 13', 'M10 42 L88 42'] + [f'M{x} 37 L{x} 19 L{x + 17} 19 L{x + 17} 31 L{x + 8} 31 L{x + 8} 25' for x in (13, 38, 63)]
+    cuts = [(o.groove(d, 1.7, .4), 2.4) for d in fret] + [(o.groove('M99 14 L90 22 L93 33 L84 41 L86 53', 1.7, .5), 3.4)]
+    carve(o, m, dome(o, m, 9, 12, 1.), (124, 118, 105), 7901, cuts=cuts, planes=.8, line=1.7, grain=1.3, edge=3.4, soft=.9, **WARM)
+    o.over(np.zeros_like(o.rgb) + np.array((214, 204, 176)), m * smooth(6.5, 3., o.gy) * .6)
+    for k, (x, w, h) in enumerate(((95, 13, 10), (108, 10, 7), (-13, 12, 8))): cut(o, f'M{x} 53.6 L{x + 2} {54 - h} L{x + w - 1} {56 - h} L{x + w} 53.6 Z', (116, 110, 98), 7911 + k, 4, 5, line=1.4)
+    hang(o, [(16 + 26 * u, 1) for u in np.linspace(0, 1, 5)], 7921, .5, .9, 3.); hang(o, [(74 + 14 * u, 1) for u in np.linspace(0, 1, 4)], 7922, .4, .7, 2.)
 if __name__ == '__main__': F.run()
