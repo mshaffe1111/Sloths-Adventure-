@@ -1,0 +1,1 @@
+lockall.ts --layouts 16, both settings, 3,200 builds of 100 stages: bfeeae49a against 882f5717a (World 6's accepted line): nothing changed; against 4559c4aab (ENG-W6HERD's locked base): World 6's nine only, which that base does not hold

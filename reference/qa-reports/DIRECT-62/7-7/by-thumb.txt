@@ -2,16 +2,16 @@ upright  room hand: out in 10 s, 1 pushes, 0 laughed at; by the game's own clock
 sideways room hand: out in 10 s, 1 pushes, 0 laughed at; by the game's own clock 10 s
 upright  room 1: out in 39 s, 7 pushes, 1 laughed at; by the game's own clock 39 s
 sideways room 1: out in 41 s, 7 pushes, 1 laughed at; by the game's own clock 41 s
-upright  room 2: out in 45 s, 7 pushes, 0 laughed at; by the game's own clock 45 s
+upright  room 2: out in 37 s, 7 pushes, 0 laughed at; by the game's own clock 37 s
 sideways room 2: out in 44 s, 7 pushes, 0 laughed at; by the game's own clock 44 s
-upright  room 3: out in 59 s, 11 pushes, 1 laughed at; by the game's own clock 59 s
-sideways room 3: out in 72 s, 11 pushes, 1 laughed at; by the game's own clock 72 s
+upright  room 3: out in 60 s, 11 pushes, 1 laughed at; by the game's own clock 60 s
+sideways room 3: out in 73 s, 11 pushes, 1 laughed at; by the game's own clock 73 s
 upright  room 4: out in 26 s, 3 pushes, 0 laughed at; by the game's own clock 26 s
-sideways room 4: out in 27 s, 3 pushes, 0 laughed at; by the game's own clock 27 s
+sideways room 4: out in 27 s, 3 pushes, 0 laughed at; by the game's own clock 26 s
 upright  room 6: out in 60 s, 9 pushes, 0 laughed at; by the game's own clock 60 s
-sideways room 6: out in 64 s, 9 pushes, 0 laughed at; by the game's own clock 64 s
+sideways room 6: out in 66 s, 9 pushes, 0 laughed at; by the game's own clock 66 s
 upright  the slope in 8 s; the arms: he was there before it, the word 3.6 s after the bump; out in 29 s; by the game's own clock 29 s
-upright  THE WHOLE ROAD, first door to the way out: 282 s
+upright  THE WHOLE ROAD, first door to the way out: 275 s
 sideways the slope in 8 s; the arms: he was there before it, the word 3.6 s after the bump; out in 29 s; by the game's own clock 29 s
 sideways THE WHOLE ROAD, first door to the way out: 303 s
 leanplay: all done, no page errors
