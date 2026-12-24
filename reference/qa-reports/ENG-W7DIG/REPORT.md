@@ -321,3 +321,7 @@ He sees a strip of ribbon carved in the picture, bottom left, under the cat that
 - Put back past the halls they are as he dug them; only a crust that went under him is whole again (tested: a life lost in beat 5).
 - With 7-6 in its real place the flag test is green. levels.test.ts is red for 7-8 (its exit, on this older base) and for a missing seed row for 7-6, which ENG-W6A's registration brings or not.
 - By finger, real app, both ways up: ordinary Normal seed 2 142 / 140 s, child Easy seed 3 164 / 256 s; no heart lost, no page error.
+
+### The flag test, as the lead ruled it (12-24)
+
+The section above asked for a yes; it came with conditions, and the test keeps them. A hall's width is left out of a gap only when (a) nothing in it can cost him: `direct/hallCosts.ts` digs every hall of every stage in the list and lets his thumb go wild in it, 20 s, two hands, both settings, in levels.test.ts itself (17 s for 7-6's three); (b) a flag stands within 300 px past its way out; (c) it is the only hall in the gap. Planted red: something that hurts in it, its foot gone, something that puts him back, no flag past it, two halls in one gap. directLevel76.test.ts keeps the long run, a minute, three hands. On this branch no hall is in the list, for 7-6 is registered in ENG-W6A's tree; I put it in its place for the run and took it out again.
