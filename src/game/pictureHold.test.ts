@@ -43,6 +43,14 @@ test('one that failed is asked for again and waited for; one that never comes is
   assert.equal(await picturesIn(() => {}, () => false, PICTURES_MS, k.now, k.sleep), false); assert.ok(k.now() >= PICTURES_MS && k.now() < PICTURES_MS + 200); Pic.all.at(-1)!.in(); off();
 });
 
+test('one start has one wait: what the first call waited is gone from the second, and the next stage has it all again', async () => {
+  let off = watchPictures(); sheet('slow.webp'); let k = clock([]);
+  assert.equal(await picturesIn(() => {}, () => false, undefined, k.now, k.sleep), false); const first = k.now(); assert.ok(first >= PICTURES_MS && first < PICTURES_MS + 200);
+  assert.equal(await picturesIn(() => {}, () => false, undefined, k.now, k.sleep), false); assert.ok(k.now() - first < 100, `${k.now() - first} ms more`); Pic.all.at(-1)!.in(); off();
+  off = watchPictures(); const s = sheet('later.webp'); k = clock([[9000, () => s.in()]]);
+  assert.equal(await picturesIn(() => {}, () => false, undefined, k.now, k.sleep), true); assert.ok(k.now() >= 9000); off();
+});
+
 test('the watch ends with its own stage: Image is the browser\'s again, and an earlier stage\'s end does not end a later one\'s', () => {
   const was = globalThis.Image, one = watchPictures(), two = watchPictures(); assert.notEqual(globalThis.Image, was);
   one(); assert.notEqual(globalThis.Image, was); two(); assert.equal(globalThis.Image, was);
@@ -53,4 +61,6 @@ test('it is wired: the stage waits under its card, and the card\'s own limit wai
   assert.equal(read('./stageReady.ts').match(/await picturesIn\(frame, live\);/g)?.length, 2);
   assert.match(read('../components/ScreenVeil.tsx'), /if \(waitsForPictures\(\)\) \{ again = window\.setTimeout\(open, 250\); return; \}/);
   assert.match(read('../App.tsx'), /const unwatch = watchPictures\(\);/);
+  // (the leaf on the card moves as long as the card is up, with less motion asked for too: up to half a minute, and never looking frozen)
+  const css = read('../index.css'); assert.match(css, /\.sv-leaf \.ic \{ animation: sv-leaf [^;]*infinite; \}/); assert.match(css, /\.sv-leaf \.ic \{ animation: sv-breathe [^;]*infinite; \}/); assert.ok(!/\.sv-leaf \.ic[^{]*\{ animation: none/.test(css));
 });

@@ -6,19 +6,21 @@
  */
 import { failingSheets, forgetFails, pendingSheets } from './atlasLoader.ts';
 
-/** the most the card waits for pictures after its ordinary wait (ms) */
-export const PICTURES_MS = 60000;
+/** the most the card waits for pictures after its ordinary wait, in ALL of one stage's start, however often it is asked (ms; the lead, 12-24) */
+export const PICTURES_MS = 30000;
 /** a sheet that has failed this often is not coming (the file is gone, or there is no line): the card stops waiting for it (atlasLoader.ts asks again every 4 s) */
 export const FAILS = 3;
 
 let made: Set<HTMLImageElement> | null = null, plain: typeof Image | null = null, waits = false;
+/** what of PICTURES_MS this stage's start has left */
+let left = PICTURES_MS;
 /** the card is up for pictures only (ScreenVeil.tsx: its own limit waits with it) */
 export const waitsForPictures = (): boolean => waits;
 
 /** a stage is about to be built: note every picture made from here on, until what this gives back is called (it opens; a later stage's watch is not ended by an earlier one's) */
 export function watchPictures(): () => void {
   const mine = (made = new Set<HTMLImageElement>());
-  forgetFails();
+  forgetFails(); left = PICTURES_MS;
   if (!plain && typeof Image !== 'undefined') {
     const Plain = (plain = Image);
     globalThis.Image = class extends Plain { constructor(w?: number, h?: number) { super(w, h); made?.add(this); } };
@@ -38,11 +40,12 @@ export function picturesLate(): number {
 
 /**
  * Waits until no picture is on its way, or `ms` is up, or play has begun (`live`). `frame` draws the opening frame under the card: a picture asks for the next one (a sheet that failed is asked for
- * again by the draw, and what a figure stands on is asked for once the figure is there), so a frame that asks for nothing new is the end. False: it opens with something missing.
+ * again by the draw, and what a figure stands on is asked for once the figure is there), so a frame that asks for nothing new is the end. False: it opens with something missing. What it waited is
+ * taken off what a second call may wait: one wait for one start.
  */
-export async function picturesIn(frame: () => void, live: () => boolean, ms = PICTURES_MS, now: () => number = () => performance.now(), sleep: (ms: number) => Promise<void> = (t) => new Promise((r) => { setTimeout(r, t); })): Promise<boolean> {
+export async function picturesIn(frame: () => void, live: () => boolean, ms = left, now: () => number = () => performance.now(), sleep: (ms: number) => Promise<void> = (t) => new Promise((r) => { setTimeout(r, t); })): Promise<boolean> {
   if (!picturesLate()) return true;
-  const until = now() + ms;
+  const from = now(), until = from + ms;
   let again = now() + 1000;
   try {
     for (;;) {
@@ -60,5 +63,5 @@ export async function picturesIn(frame: () => void, live: () => boolean, ms = PI
       frame();
       if (!picturesLate()) return true;
     }
-  } finally { waits = false; }
+  } finally { waits = false; left = Math.max(0, left - (now() - from)); }
 }
