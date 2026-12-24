@@ -1,0 +1,5 @@
+import '../../src/game/headlessDom.ts';
+import { RealPlay } from '../../src/game/realPlay.ts';
+const s = new RealPlay('6-5', 1);
+const t = (x: number, u: number, secs: number, jump = false) => { s.stand(x, 1600 - u); s.wait(0.3); const o: string[] = []; for (let i = 0; i < secs * 30; i++) { s.frame({ right: true, ...(jump && i === 20 ? { press: true, jump: true } : {}) }); if (i % 12 === 0) o.push(`${Math.round(s.p.x)}:${Math.round(1600 - s.p.y)}`); } console.log(x, u, jump ? 'jump' : 'walk', o.join(' ')); };
+t(9845, 262, 4); t(9845, 262, 3, true); t(9860, 262, 3); t(9640, 180, 3); t(9700, 180, 3); t(9610, 304, 3); t(5250, 226, 3); t(5450, 160, 3); t(11545, 226, 3); t(11750, 216, 3); t(3380, 218, 3); t(5700, 110, 1);

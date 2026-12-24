@@ -394,6 +394,7 @@ export function generateAllLevels(): LevelConfig[] {
         highScore,
         bestTime,
         ...(travel ? { travel } : {}),
+        ...(spec?.asides === false ? { asides: false as const } : {}),
       });
     });
   });
