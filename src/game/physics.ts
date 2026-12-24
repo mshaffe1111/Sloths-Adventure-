@@ -1162,6 +1162,25 @@ export function lipHasRoom(
   }
   return true;
 }
+/**
+ * He overlaps a wall from its side, his middle still outside it, and is going further in: from `was` to `x`, his feet at `feet`. True: he gets no deeper (engine.ts's wall loop stops only one who
+ * comes from beside it). Not where another wall overlaps him from the other side: in a slot narrower than he is he gets out as ever. Nor where the floor
+ * under him lies no more than SET_STEP under that wall's top: a drifting log at its bank, he walks up it. (20: in the frame he lands his feet are that far through it)
+ */
+export function noDeeper(
+  platforms: ReadonlyArray<{ x: number; y: number; width: number; height: number; type: string; broken?: boolean }>,
+  wall: { x: number; y: number; width: number }, was: number, x: number, feet: number, height: number,
+): boolean {
+  const d = was <= wall.x && x > was ? 1 : was >= wall.x + wall.width && x < was ? -1 : 0;
+  if (!d) return false;
+  for (const q of platforms) {
+    if (q === wall || q.broken) continue;
+    if (q.y >= feet - 20 && q.y <= wall.y + SET_STEP && was > q.x - 12 && was < q.x + q.width + 12) return false;
+    if (q.type !== 'solid' || q.height < WALL_H || !blockBeside(feet, height, q)) continue;
+    if (d > 0 ? was - 19 < q.x + q.width && was > q.x + q.width : was + 19 > q.x && was < q.x) return false;
+  }
+  return true;
+}
 /** a step this high or lower is no wall to the landing help (setInWall; px) */
 export const SET_STEP = 40;
 /**

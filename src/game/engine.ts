@@ -74,7 +74,7 @@ import { controlStyle } from './controlPrefs.ts';
 import { ropesToTeach, lessonPickedAt, cardSafe, DONE_LESSONS, GOAL_LESSONS, HARMLESS_LESSONS, lessonDone, lessonInputMode, lessonsOn, lessonsSeen, lessonStale, markLessonSeen, pickLesson, setLessonLookTip, type LessonId } from './lessons.ts';
 import { rockAt } from './rockfall.ts';
 import { gameSpeed, startingLives } from './assist.ts';
-import { ASSIST, DOUBLE_RISE, JUMP_RISE, EDGE, FORGIVE, LEAN_SPEED, LET_GO, PHYS, airCarry, pushTo, airTakeOff, blockBeside, lipHasRoom, secondJumpV, setInWall, canGrabSwing, easeAssist, inSweetSpot, knockDir, newAirDrive, releaseCall, RELEASE, swingGrab, swingLanding, SWING_LAND, swingStep, swingSetup, timedLaunch, vineAmp, vineAngle, WALL_H, type SwingState, STAND_SIDE, HERO_WIDTH, SIM_DTS, DOWN_SECS } from './physics.ts';
+import { ASSIST, DOUBLE_RISE, JUMP_RISE, EDGE, FORGIVE, LEAN_SPEED, LET_GO, PHYS, airCarry, pushTo, airTakeOff, blockBeside, lipHasRoom, noDeeper, secondJumpV, setInWall, canGrabSwing, easeAssist, inSweetSpot, knockDir, newAirDrive, releaseCall, RELEASE, swingGrab, swingLanding, SWING_LAND, swingStep, swingSetup, timedLaunch, vineAmp, vineAngle, WALL_H, type SwingState, STAND_SIDE, HERO_WIDTH, SIM_DTS, DOWN_SECS } from './physics.ts';
 import { jumpHelp } from './jumpHelp.ts';
 import { roofHold } from './roofHold.ts';
 import { HAND_REACH, HANG_DROP, HANG_PICK, ROPE_FROM, ROPE_GRAB, ROPE_SLIDE, ropeSpeed, ropeYAt } from './rope.ts';
@@ -3703,11 +3703,15 @@ export class GameEngine {
           const rel = this.leftFloorId === plat.id ? p.vx - this.leftFloorVx : 0;
           const lipL = !shut && this.stepHelp && !fromLeft && !fromRight && p.x + half - plat.x <= LIP_IN && p.x < plat.x + plat.width / 2 && !(rel < 0 && thumb !== 1);
           const lipR = !shut && this.stepHelp && !fromLeft && !fromRight && plat.x + plat.width - (p.x - half) <= LIP_IN && p.x >= plat.x + plat.width / 2 && !(rel > 0 && thumb !== -1);
-          if (!fromLeft && !fromRight && !lipL && !lipR) continue;
+          // (over its corner, his middle still outside: he got in by a few px without ever having been beside it, and from inside a wall is no wall. He came off a ledge, pulled back,
+          //  and walked on into the cliff. No push out: he only gets no deeper, and only under what the landing below still
+          //  catches: a foot on the corner lands as ever; and by a low step (a log at its bank) he walks up it as ever; and World 5's lip takes him first, below; noDeeper, ENG-W6HERD)
+          const corner = !fromLeft && !fromRight && p.y - p.vy * dt > plat.y + 14 + ASSIST.catchDrop * this.assistNow() && noDeeper(this.platforms, plat, prevX, p.x, p.y, p.height), beside = fromLeft || fromRight || lipL || lipR;
+          if (!beside && !corner) continue;
           // (only a lip with room above it to stand: a gate's door has its wall standing on it, and hoisted onto the door's top she was
           // pushed back off by the wall, dropped and hoisted again, frame after frame, held in the air beside the Butler's arch in 5-M's
           // tea room till she slid into the floor: Matt, 2026-10-31. Such a lip is part of one wall)
-          if (!shut && p.y <= plat.y + this.forgive.mantle && p.vy >= -120 && lipHasRoom(this.platforms, plat, fromLeft || lipL ? -1 : 1, p.height)) {
+          if (beside && !shut && p.y <= plat.y + this.forgive.mantle && p.vy >= -120 && lipHasRoom(this.platforms, plat, fromLeft || lipL ? -1 : 1, p.height)) {
             // caught the lip of the ledge: hoist up onto it
             p.y = plat.y;
             p.vy = 0;
@@ -3718,6 +3722,7 @@ export class GameEngine {
             if (this.stepHelp) p.x = fromLeft || lipL ? Math.max(p.x, plat.x - half + LIP_IN) : Math.min(p.x, plat.x + plat.width + half - LIP_IN);
             continue;
           }
+          if (corner) { p.x = prevX; p.vx = 0; continue; }
           if (lipL || lipR) continue;
           // a hollow log (protoStage.ts): walking into it pushes it along, slower than a walk
           if (plat.push && p.grounded && ((fromLeft && this.input.state.right) || (fromRight && this.input.state.left))) {
