@@ -27,8 +27,7 @@ import { drawLashed, drawStiltDecor, drawStiltLedges, SET_FRAMES, stiltArtReady,
 import { DECK } from '../w6Deck.ts';
 import { FOOT, type Stilt } from '../w6Stilt.ts';
 import { GrayShallows } from '../grayShallows.ts'; // [ENG-W6MUD]
-import { drawChannelBack, drawChannelFront, loadChannel, standsIn } from '../channelWater.ts'; // [ENG-W6MUD]
-import { CHAIR } from '../chairWall.ts'; // [ENG-W6MUD]
+import { drawChannelBack, drawChannelFront, loadChannel } from '../channelWater.ts'; // [ENG-W6MUD]
 
 /** the school: how near they notice him, how he has to be swimming, how far behind him the first comes and each after it (frames) */
 export const SCHOOL = { see: 420, from: 110, after: 0.45, first: 8, each: 5, top: 620, circle: 74, home: 90 } as const;
@@ -95,7 +94,6 @@ export class OpenWaterPiece implements StagePiece {
   private bubbleT = 0;
   /** [ENG-W6MUD] gray with a floor close under it bubbles (grayShallows.ts) */
   readonly shallows: GrayShallows;
-  private readonly stoodIn: ReadonlyArray<ReadonlyArray<readonly [number, number]>>; // [ENG-W6MUD]
   private readonly frontOf = (i: number): number | undefined => this.front(i);
   private rippleT = 0;
   private wetAt = NaN;
@@ -139,7 +137,7 @@ export class OpenWaterPiece implements StagePiece {
     }).sort((a, b) => a.post.top - b.post.top);
     this.mudAt = this.rows.map(() => NaN);
     this.shallows = new GrayShallows(stage, this.rows); // [ENG-W6MUD]
-    this.stoodIn = this.rows.map((r) => (r.look && loadChannel(), r.look ? standsIn(r, (stage.chairWalls ?? []).map((w) => ({ x: w.row.x, wide: CHAIR.cols * CHAIR.col }))) : [])); // [ENG-W6MUD]
+    if (this.rows.some((r) => r.look)) loadChannel(); // [ENG-W6MUD]
     this.gaps = this.rows.flatMap((r) => {
       if (r.kind !== 'gray') return [];
       const tops = [...(r.roots ?? [])].sort((a, b) => a.x0 - b.x0), xs = [r.x0, ...tops.flatMap((q) => [q.x0, q.x1]), r.x1];
@@ -606,7 +604,7 @@ export class OpenWaterPiece implements StagePiece {
       if (r.x1 + 80 < v.x0 || r.x0 - 80 > v.x1 || r.y - 40 > v.y1 || r.bed + 80 < v.y0) {
         continue;
       }
-      if (r.look && (layer === 'under' ? drawChannelBack(ctx, r, v, t, underBank()) : layer === 'front' && drawChannelFront(ctx, r, v, t, this.stoodIn[i]))) continue; // [ENG-W6MUD] a painted channel
+      if (r.look && (layer === 'under' ? drawChannelBack(ctx, r, v, t, underBank()) : layer === 'front' && drawChannelFront(ctx, r, v, t))) continue; // [ENG-W6MUD] a painted channel
       const front = this.front(i), left = r.mud?.from === 'left';
       if (layer === 'under') {
         if (r.kind === 'clear') { drawClearBody(ctx, r, v); if (!this.late.has(i)) { if (!r.trough) drawClearEnds(ctx, r, this.beds[i], t, v, { l: !this.meets(r, r.x0), r: !this.meets(r, r.x1) }); drawClearBehind(ctx, r, this.stands[i], t, v); if (!r.trough) drawClearSteps(ctx, r, this.beds[i], v); } if (front !== undefined && !this.late.has(i)) drawMudBehind(ctx, r, front, left ? 1 : -1, t, v, this.beds[i], this.stands[i]); }

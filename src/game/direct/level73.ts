@@ -48,7 +48,7 @@ function lay73(s: Setting, seed = 1) {
   const low = F - rowsUp(CHAIR.cols - 1) * CHAIR.row - 60, frog = { x: edge + C.hops[0], y: low, animal: FROG }, elephant = { x: frog.x + C.hops[1], y: low - 20, animal: ELEPHANT }, monkey = { x: elephant.x + C.hops[2], y: low, animal: MONKEY };
   const down = monkey.x + C.wall, bank = down + W + 17, second = down + W + 227, ten = second + 160, end = ten + SHAFT.end, room = F - SHAFT.floor, eleventh = { x: ten + SHAFT.at, y: F - SHAFT.seat };
   const layout: DirectLayout = {
-    width: end, height: F + 400, spawn: { x: 200, floor: F }, exit: { x: ten + 860, floor: room }, gray: true, dotAway: true, fall: 'heart',
+    width: end, height: F + 400, spawn: { x: 200, floor: F }, exit: { x: ten + 860, floor: room }, gray: true, lean: true, dotAway: true, fall: 'heart',
     beats: [
       {
         name: '1 the chair on its back', x0: 0, x1: up,
@@ -60,7 +60,7 @@ function lay73(s: Setting, seed = 1) {
       {
         name: '3 his stair', x0: up, x1: edge,
         // (the terrace is the court's old wall: solid to the ground, so nobody walks past his own stair under it)
-        floors: [slab(up + W + 20, dip, T0), slab(dip, dip + DIP.w, T0 + DIP.deep), slab(dip, dip + DIP.step, T0 + DIP.deep / 2), slab(dip + DIP.w, edge, T0), slab(up + W - 66, up + W + 20, T0, 40)],
+        floors: [slab(up + W + 20, dip, T0), slab(dip, dip + DIP.w, T0 + DIP.deep), slab(dip, dip + DIP.step, T0 + DIP.deep / 2), { ...slab(dip + DIP.w, edge, T0), stone: 'terrace' as const /* (ENG-W6MUD) */ }, slab(up + W - 66, up + W + 20, T0, 40)],
         chairWalls: [{ x: up, floor: F, from: ['first'], mode: 'stays', shows: true }], flags: [{ x: edge - 110, floor: T0 }],
         loneChairs: [{ x: dip + DIP.w - DIP.before, y: T0 + DIP.seat, animal: TOUCAN }],
         // (HE SEES THE WHOLE ROW before he leaves the ground (the lead): upright the picture holds only the first chair, so it goes along to his five once, and comes home)

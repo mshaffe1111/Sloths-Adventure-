@@ -4,14 +4,14 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import AT from '../assets/w7/channel.json' with { type: 'json' };
 import { layout73, MARKS_73 } from './direct/level73.ts';
-import { CHAIR } from './chairWall.ts';
+import { CARVE_SIZE } from './carvedStone.ts';
 
 // (a picture that is there at once, and canvases that say what is stamped on them)
 class Pic { onload: (() => void) | null = null; onerror: (() => void) | null = null; set src(_: string) { queueMicrotask(() => this.onload?.()); } }
 type Stamp = { x: number; y: number; w: number; h: number; sx: number; sw: number; a: number };
 const pen = () => { const out: Stamp[] = [], fills: Array<{ x: number; y: number; w: number; h: number }> = []; const g = { globalAlpha: 1, fillStyle: '', drawImage: (_: unknown, sx: number, _sy: number, sw: number, _sh: number, x: number, y: number, w: number, h: number) => { if (w !== undefined) out.push({ x, y, w, h, sx, sw, a: g.globalAlpha }); }, fillRect: (x: number, y: number, w: number, h: number) => { fills.push({ x, y, w, h }); } }; return { g: g as unknown as CanvasRenderingContext2D, out, fills }; };
 Object.assign(globalThis, { Image: Pic, document: { createElement: () => ({ width: 0, height: 0, getContext: () => ({ drawImage() {} }) }) } });
-const { CHANNEL_LOOK, drawChannelBack, drawChannelFront, loadChannel, standsIn } = await import('./channelWater.ts');
+const { CHANNEL_LOOK, drawChannelBack, drawChannelFront, loadChannel } = await import('./channelWater.ts');
 const row = { x0: 1000, x1: 1900, y: 500 }, all = { x0: 900, x1: 2000, y0: 0, y1: 900 };
 
 test('until its picture is in it draws nothing and says so: the old look stands', () => {
@@ -35,10 +35,6 @@ test('both pictures of it are one water: the front lies over the back to the pix
     assert.equal(f.g.globalAlpha, 1);
   }
 });
-test('at a wall that stands close to the bank it stops clean at the wall\'s side, and melts only over the bank\'s face', () => {
-  const { g, out } = pen(); drawChannelFront(g, row, all, 0, [[1640, 1885]]);
-  assert.ok(out.filter((s) => s.a < 1 && s.x > 1500).every((s) => s.x >= 1884.9)); assert.ok(out.some((s) => s.a === 1 && s.x + s.w >= 1885));
-});
 test('out of the view nothing is stamped, and in it only a few', () => {
   const far = pen(); drawChannelBack(far.g, row, { x0: 3000, x1: 3400, y0: 0, y1: 900 }, 3, 26); drawChannelFront(far.g, row, { x0: 3000, x1: 3400, y0: 0, y1: 900 }, 3); assert.equal(far.out.length, 0);
   const near = pen(), v = { x0: 1300, x1: 1700, y0: 0, y1: 900 }; drawChannelBack(near.g, row, v, 3, 26); drawChannelFront(near.g, row, v, 3); assert.ok(near.out.length <= 9, `${near.out.length}`);
@@ -47,6 +43,8 @@ test('7-3: the channel wears it, on both settings, and it changes nothing about 
   for (const s of ['normal', 'easy'] as const) {
     const L = layout73(s), M = MARKS_73[s], w = L.beats.flatMap((b) => b.water ?? []); assert.equal(w.length, 1);
     assert.deepEqual({ ...w[0], look: undefined }, { kind: 'gray', x0: M.edge, x1: M.bank, y: M.court + 40, bed: M.court + 300, look: undefined }); assert.equal(w[0].look, 'channel');
-    assert.deepEqual(standsIn(w[0], [M.up, M.down, M.ten].map((x) => ({ x, wide: CHAIR.cols * CHAIR.col }))), [[M.down, M.down + CHAIR.cols * CHAIR.col]]);
+    // (its near bank is the carved wall: as wide as that floor, sharp at the water, and down to the level's foot, so no other earth shows under it)
+    const f = L.beats.flatMap((b) => b.floors ?? []).filter((q) => q.stone === 'terrace'); assert.equal(f.length, 1);
+    assert.deepEqual([f[0].x0, f[0].x1, f[0].y], [M.dip[1], M.edge, M.terrace]); assert.equal(f[0].x1 - f[0].x0, CARVE_SIZE.terrace[0]); assert.ok(M.terrace + CARVE_SIZE.terrace[1] >= L.height);
   }
 });
