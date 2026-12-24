@@ -57,3 +57,11 @@ test('the bark fills the trunk as far as it leans out: no slit of sky inside its
   assert.ok(trunk.length >= 2, `${trunk.length} lengths of trunk seen`);
   for (const q of trunk) assert.ok(q.fill[0] <= q.out[0] && q.fill[1] >= q.out[1], `it runs ${q.out.map(Math.round)}, filled ${q.fill.map(Math.round)}`);
 });
+
+test('the lengths of a tall trunk lie over one another, and the lowest runs on under its foot: no hair of sky between two of them at any size of the view', () => {
+  const lens = drawn(undefined, 'gray').put.filter((p) => p.to[0] >= 1180 && p.to[2] <= 180 + 20 && p.to[3] > 300).sort((a, b) => a.to[1] - b.to[1]);
+  assert.ok(lens.length >= 2, `${lens.length} lengths in the picture`);
+  for (let i = 1; i < lens.length; i++) { const over = lens[i - 1].to[1] + lens[i - 1].to[3] - lens[i].to[1]; assert.ok(over >= 2 && over <= 6, `${over} px`); }
+  const foot = drawn(undefined, 'gray').put.find((p) => p.to[2] > 200 && Math.abs(p.to[1] - (628 - 160)) < 1);
+  assert.ok(foot && lens.at(-1)!.to[1] + lens.at(-1)!.to[3] >= foot.to[1] + 2, 'under its foot');
+});
