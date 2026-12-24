@@ -1,9 +1,9 @@
-/** 7-7 WHOLE, IN GRAY (DIRECT-62; heavyHarness.ts, toy 7-57): the rooms are the ones ENG-W6HERD's hand and DIRECT-54's solver proved, one behind the other in the ruled order, and the whole is walked in one go */
+/** 7-7 WHOLE, IN GRAY (DIRECT-62; level77.ts, toy 7-57): the rooms are the ones ENG-W6HERD's hand and DIRECT-54's solver proved, one behind the other in the ruled order, and the whole is walked in one go */
 import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { layRoom, type BrinkRoom } from './direct/brinkLay.ts';
-import { HEAVY_ROOMS, HEAVY_TOY, heavyLayout, isRest, LINES_77, PETALS_77, thornGateSpot } from './direct/heavyHarness.ts';
+import { HEAVY_ROOMS, HEAVY_TOY, heavyLayout, isRest, LINES_77, PETALS_77, thornGateSpot } from './direct/level77.ts';
 import { GameEngine } from './engine.ts';
 import { groundIn } from './protoArt.ts';
 import { chairToy } from './direct/chairsToy.ts';

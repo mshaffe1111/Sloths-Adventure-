@@ -4,6 +4,7 @@
  * steps and draws the one that is open (engine.ts stepPicture) and gives it one way at a time from the thumb. One frame for every such
  * game: nothing here knows which one is playing. It is the same square picture both ways up: turned, only its place moves.
  */
+import { isLean } from '../lean.ts'; // (ENG-LIGHT)
 import type { Material } from './materials.ts';
 import type { PictureGame, PictureLook, Way } from './picture.ts';
 
@@ -87,8 +88,17 @@ export class PictureRun {
     //  whole under it and is not cut off at the neck; what that leaves bare at the top is the hall's own wall.)
     if (back) {
       const down = h > w ? Math.max(0, R.y + R.h + FRAME.under * back.z - back.feet) * u : 0;
-      ctx.drawImage(back.cv, 0, 0, w, h);
-      if (down > 0) ctx.drawImage(back.cv, 0, down, w, h);
+      if (isLean()) {
+        // (a small soft picture enlarged: plain smoothing, plainDraw.ts; and of the one that lies under, only what the other leaves bare at the top. 16 of a carving's 22 ms)
+        const fine = ctx.imageSmoothingQuality, cv = back.cv as HTMLCanvasElement, top = Math.min(h, down + 2);
+        ctx.imageSmoothingQuality = 'low';
+        if (down > 0) ctx.drawImage(cv, 0, 0, cv.width, (top * cv.height) / h, 0, 0, w, top);
+        ctx.drawImage(cv, 0, down, w, h);
+        ctx.imageSmoothingQuality = fine;
+      } else {
+        ctx.drawImage(back.cv, 0, 0, w, h);
+        if (down > 0) ctx.drawImage(back.cv, 0, down, w, h);
+      }
     }
     ctx.globalAlpha = u * (this.stays && this.phase === 'hold' ? FRAME.dim + (1 - FRAME.dim) * e(this.t / FRAME.handed) : FRAME.dim);
     ctx.fillStyle = this.material.round;

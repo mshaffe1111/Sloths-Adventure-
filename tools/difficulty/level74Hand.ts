@@ -6,7 +6,7 @@ import '../../src/game/headlessDom.ts';
 import { pathToFileURL } from 'node:url';
 import type { Pad, RealPlay } from '../../src/game/realPlay.ts';
 import { chairToy } from '../../src/game/direct/chairsToy.ts';
-import { LEVEL_74, level74Layout, MARKS_74 } from '../../src/game/direct/level74.ts';
+import { LEVEL_74, level74Layout, MARKS_74, vineAt } from '../../src/game/direct/level74.ts';
 import type { Setting } from '../../src/game/direct/lay.ts';
 import type { HeadPiece } from '../../src/game/pieces/headPiece.ts';
 import { HEAD, TWO, type Ball } from '../../src/game/headRoll.ts';
@@ -35,11 +35,11 @@ function walks(q: Q, to: Ball, memo: { j: number; n: number }): Pad {
   const p = q.r.p, path = q.k.row.path, k = q.k.floorOf(p.y); memo.n++;
   if (p.climbing) {
     // (up to the edge, and in over it)
-    const j = path.findIndex((f) => f.y >= p.y - 2), f = path[Math.max(0, (j < 0 ? path.length : j))]; void f; const up = path.map((g, i) => ({ g, i })).filter(({ g }) => !g.land && Math.abs(g.x + g.way * (HEAD.open + 16) - p.x) < 40 && g.y < p.y + 60).pop(); if (!up) return { up: true };
+    const j = path.findIndex((f) => f.y >= p.y - 2), f = path[Math.max(0, (j < 0 ? path.length : j))]; void f; const up = path.map((g, i) => ({ g, i })).filter(({ g, i }) => !g.land && Math.abs(g.x + g.way * vineAt(i) - p.x) < 40 && g.y < p.y + 60).pop(); if (!up) return { up: true };
     return p.y <= up.g.y + 14 ? { up: true, left: up.g.way > 0, right: up.g.way < 0, jump: memo.n % 12 < 6, press: memo.n % 12 === 0 } : { up: true };
   }
   if (to.k < k) {
-    const f = path[k - 1], vx = f.x + f.way * (HEAD.open + 16), d = vx - p.x; if (Math.abs(d) > 9) { const wall = Math.abs(p.vx) < 5 && p.grounded; return { right: d > 0, left: d < 0, jump: wall && memo.n % 20 < 10, press: wall && memo.n % 20 === 0 }; }
+    const f = path[k - 1], vx = f.x + f.way * vineAt(k - 1), d = vx - p.x; if (Math.abs(d) > 9) { const wall = Math.abs(p.vx) < 5 && p.grounded; return { right: d > 0, left: d < 0, jump: wall && memo.n % 20 < 10, press: wall && memo.n % 20 === 0 }; }
     return { up: true, jump: memo.n % 30 < 12, press: memo.n % 30 === 0 };
   }
   if (to.k > k || to.air) { const f = path[k], x = f.land ? f.land.rest : f.x + f.way * (HEAD.open + 60); return { right: x > p.x + 6, left: x < p.x - 6 }; }

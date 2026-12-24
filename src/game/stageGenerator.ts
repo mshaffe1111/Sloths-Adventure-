@@ -184,10 +184,14 @@ export interface GeneratedStage {
   room?: { x0: number; x1: number };
   /** THE HALLS HE DUG (dugHall.ts; pieces/dugHallPiece.ts; direct/lay.ts Beat.dug; ENG-W6LIGHTS): he holds any side of any square of it */
   dug?: import('./dugHall.ts').DugHall[];
+  /** drawn lean (direct/lay.ts DirectLayout.lean, lean.ts; ENG-LIGHT) */
+  lean?: true;
   /** Dot is away for the whole level (direct/lay.ts DirectLayout.dotAway; ENG-W6LIGHTS): the engine says none of its own lines */
   dotAway?: true;
   /** the hour turns as he goes (hourRow.ts, ENG-LIGHT) */
   hours?: readonly import('./hourRow.ts').HourStop[];
+  /** ... or at a moment, once: as he comes out (hourRow.ts HourOut, SCOUT-W6) */
+  hourOut?: import('./hourRow.ts').HourOut;
   /** the shrine says nothing as he steps in (lay.ts) */
   shrineQuiet?: true;
   /** or far off from here to here (dotAway.ts) */
@@ -310,8 +314,8 @@ export interface GeneratedStage {
   standInHeads?: import('./pieces/standInHeadsPiece.ts').StandInHead[];
   /** rooms seen whole while he is in them (direct/lay.ts Beat.whole, run by pieces/wholePiece.ts) */
   wholes?: import('./pieces/wholePiece.ts').WholeRoom[];
-  /** what stands far off in a gray toy (direct/lay.ts Beat.farGray; pieces/farGrayPiece.ts) */
-  farGray?: import('./pieces/farGrayPiece.ts').FarGray[];
+  /** what stands far off (direct/lay.ts Beat.afar; pieces/afarPiece.ts) */
+  afar?: import('./pieces/afarPiece.ts').Afar[];
   /** the walls of chairs, and chairs alone (chairWall.ts; direct/lay.ts Beat.chairWalls, Beat.loneChairs; pieces/chairWallPiece.ts) (ENG-W6LIGHTS) */
   chairWalls?: import('./pieces/chairWallPiece.ts').ChairWallLaid[];
   /** the ceilings that stop his head (ceilingStone.ts; direct/lay.ts Beat.ceilings; pieces/ceilingPiece.ts) (ENG-W6LIGHTS) */

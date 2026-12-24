@@ -1,7 +1,7 @@
 /**
- * 7-7 "HEAVY SLEEPER" WHOLE, IN GRAY, `7-57`, `?fixture=heavy` (DIRECT-62; the beat list with the lead's GO: reference/design/v2/w7-7-beats.md). five of DIRECT-54's six rooms and
- * ENG-W6HERD's slope and arms (rooms77.ts) from door to door in the ruled order, with the rest before the judged room. DEV only; in no world's list. A toy HARNESS
- * (generalitycheck.ts exempts *Harness.ts): it names its id. The rooms are laid by brinkLay.ts; the ground between them is this file's.
+ * 7-7 "HEAVY SLEEPER" WHOLE, IN PAINT (DIRECT-62; the beat list with the lead's GO: reference/design/v2/w7-7-beats.md; world7.ts gives it its number, and `?fixture=heavy` still opens it
+ * as the toy 7-57). Five of DIRECT-54's six rooms and ENG-W6HERD's slope and arms (rooms77.ts) from door to door in the ruled order, with the rest before the judged room.
+ * The rooms are laid by brinkLay.ts; the ground between them is this file's.
  *
  *   0 THE GREAT HAND: he stands on it behind the little one and leans once: off the fingers, straight into its hollow. Nothing in it can go wrong
  *   1 two edges, 2 a floor, 3 on his back, 4 he goes alone, THE REST, 6 the other way (the judged place), the slope, and behind it the arms. DIRECT-54's room 5, the whole road,
@@ -9,7 +9,6 @@
  *   THE REST: Meeca's mended bear on a shelf 230 up. From the ground his best jump ends at 180 (Easy 200); from the back of the one big stone there he has it. Or he walks by
  *   FOR THE PAINTER: outside, no masonry, sky on both sides (the lead, 12-23). What goes down at each room's end is always a STANDING STONE of the sleepers' family, eyes shut: it sinks on
  *   the long breath because it breathes out too. Tree trunks stand behind and beside, never as the wall (SCOUT-W7)
- *   Not here yet: the hand as a hand (ENG-W7DIG's palm, painted), the tree with the face
  */
 import { layRoom, type BigRoom, type BrinkRoom } from './brinkLay.ts';
 import { DOT_LINES } from '../dotLinesData.ts';

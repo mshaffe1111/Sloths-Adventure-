@@ -131,7 +131,7 @@ function mill(easy: boolean): { beat: Beat; end: number } {
   /** `blunt`: its stump stands at its far end: under it he goes, and there is no coming up again. He lets go */
   const thorn = (at: number, y: number, how?: 'caught' | 'blunt') => { b.clawRoots!.push({ x0: at, x1: at + 340, y, roll: true, ...(how === 'caught' ? { catch: true } : {}), grows: 'right', stumps: [stump(at + (how === 'caught' ? 24 : how ? 244 : 120), 90)] }); b.stiltRoots!.push({ x: at + 354, w: 56 }); };
   // 1 the first raft: the high wheel's water
-  floors.push(step(x0, x0 + 124, H), step(x0 + 124, x0 + 214, H - 90), step(x0 + 214, x0 + 416, H + 40), /* (the shaft's own floor, planks like the channels') */ wall(x0 + 214, x0 + 416, H + 10, H + 40), board(x0 + 416, x0 + 498, L)); flag(x0 + 165, H - 90);
+  floors.push(step(x0, x0 + 124, H), step(x0 + 124, x0 + 214, H - 90), step(x0 + 214, x0 + 416, H + 40), /* (the shaft's own floor, planks like the channels') */ wall(x0 + 214, x0 + 416, H + 10, H + 40), board(x0 + 416, x0 + 498, L), /* (a plank between it and the channel, one hop under both: who walked off its end stood 270 down between two walls, and never came out; stuckcheck.ts) */ board(x0 + 498, x0 + 568, L + 90)); flag(x0 + 165, H - 90);
   b.tanks!.push({ id: 'lock', wheel: 'high', x0: x0 + 240, x1: x0 + 390, low: H - 90, high: L, door: -1 }); petal([x0 + 315, L + 70]);
   // 2 the channel in the air: under, over, under, over, under
   const c0 = x0 + 598, c1 = c0 + 1560;
