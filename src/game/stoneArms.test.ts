@@ -9,7 +9,7 @@ import type { Pad, RealPlay } from './realPlay.ts';
 import { chairToy } from './direct/chairsToy.ts';
 import { BRINK_TOY, brinkRooms } from './direct/brinkHarness.ts';
 import { ARMS_77 } from './direct/rooms77.ts';
-import { rollerFaults } from './roller.ts';
+import { rollerFaults, WANTS, wantsHop } from './roller.ts';
 import { ARMS, armsFloor, armsView, type ArmsRow, clearOf, newArmsRun, palmAt, stepArms } from './stoneArms.ts';
 import { gaze, leftHand } from './stoneArmsArt.ts';
 import type { RollerPiece } from './pieces/rollerPiece.ts';
@@ -95,6 +95,14 @@ for (const s of BOTH) test(`${s}: left in his hollow he sits up and looks after 
   for (const d of [300, 900, 1500]) { g.put(g.h + d, 0); for (let k = 0; k < 60; k++) sim.frame({}); assert.equal(q.up, 1, `${d}`); const look = piece.lookOf(q); assert.ok(look.near > 0.05 && look.at === 1, `${d}`); } assert.equal(count(), 1);
   let shut = 0; for (let k = 0; k < 300; k++) { sim.frame({}); shut += piece.lookOf(q).near < 0.5 ? 1 : 0; } assert.ok(shut > 0 && shut < 30, `he blinks, ${shut} frames of 300`);
   stand(-60); for (let k = 0; k < 30; k++) sim.frame({}); assert.equal(q.up, 1); Object.assign(sim.p, { x: r.x - 21 }); run(R, () => r.phase === 'think', 3); run(R, () => r.gone && r.phase === 'roll', 5); assert.equal(q.up, 0); run({}, () => r.phase === 'in' || r.phase === 'sleep', 14); assert.equal(q.up, 0, 'down there he is home');
+});
+for (const s of BOTH) test(`${s}: Pokey comes back for him and leans from the wrong side: he shakes his no, looks past Pokey down to the giant and leans that way, again and again as long as Pokey pushes; from the other side he goes`, () => {
+  const g = left(s), { sim, piece, q, r, run, stand, a } = g; run({}, () => piece.ways[0].k >= 1, 6); g.put(g.h + 1500); run({}, () => q.up === 1, 2); stand(70); for (let k = 0; k < 10; k++) sim.frame({}); assert.equal(piece.seesOf(q).x, sim.p.x, 'at Pokey');
+  const n0 = piece.log.length; run(L, () => piece.log.length > n0, 0.5 + 0.2); assert.equal(piece.log[n0].what, 'no'); let l = 0, rr = 0; for (let k = 0; k < 13; k++) { const u = piece.lookOf(q).rock; l = Math.min(l, u); rr = Math.max(rr, u); sim.frame(L); } assert.ok(l < -0.05 && rr > 0.05, `to and fro: ${l}, ${rr}`);
+  for (let k = 0; k < 8; k++) sim.frame(L); assert.equal(piece.seesOf(q).x, a.x, 'past Pokey, to the giant'); const look = piece.lookOf(q); assert.ok(look.near === 1 && look.rock > 0.04, `${look.rock}: he leans that way`);
+  let hops = 0, up = 0; for (let t = 0; t < WANTS.again; t += 1 / 30) { const h = wantsHop(t); if (h > 0.5 && up <= 0.5) hops++; up = h; assert.ok(t > WANTS.shakes || h === 0, 'first the no'); } assert.equal(hops, 2);
+  for (let k = 0; k < 150; k++) sim.frame(L); const said = piece.log.slice(n0).filter((k) => k.what === 'no').length; assert.ok(said >= 3 && said <= 5, `${said} times in 6 s`); assert.equal(r.phase, 'in'); assert.equal(q.up, 1); assert.ok(Math.abs(r.x + 26 - g.h) < 1);
+  for (let k = 0; k < 70; k++) sim.frame({}); assert.equal(piece.seesOf(q).x, sim.p.x, 'then at Pokey again'); Object.assign(sim.p, { x: r.x - 21 }); run(R, () => r.gone && r.phase === 'roll', 5);
 });
 for (const s of BOTH) test(`${s}: Pokey stands before the giant and the little one is not there: 1.5 s, and the open hand lifts and points back up the way, his eyes go there and to Pokey, back and forth, till Pokey goes or the little one comes; also with Pokey on that hand (READ-1 sat there 9 s)`, () => {
   const { sim, a, o, r, p, put, run } = left(s); run({}, () => o.k === 0 && r.phase === 'in' && sim.t > 0, 1); for (let k = 0; k < 200; k++) sim.frame({}); assert.equal(o.point, 0, 'nobody there');

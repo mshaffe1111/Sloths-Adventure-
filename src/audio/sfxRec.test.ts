@@ -42,6 +42,25 @@ test('every effect the game asks for has recorded takes, and every take its leve
   for (const n of ['roar', 'ocelotCall', 'levelStart', 'heartbeat']) assert.equal(recFor(n, 0), null, n);
 });
 
+/** EVERY EFFECT BY NAME, ONCE. These play their own recording, the one that bears their name ... */
+const OWN = ['jump', 'doubleJump', 'megaPunch', 'flower', 'leaf', 'fruit', 'heart', 'superHeart', 'relic', 'critter', 'hurt', 'eagle', 'climb', 'checkpoint', 'oneUp', 'uiTap', 'uiConfirm', 'uiBack',
+  'pauseIn', 'pauseOut', 'respawn', 'vine', 'rock', 'rockWarn', 'windChime', 'bounce', 'log', 'crumble', 'thorns', 'gate', 'bossSlam', 'bossTell', 'glide', 'power', 'star', 'landing', 'splash'];
+/** ... and these borrow another's, on purpose: who, and whose. Nobody but `knock` sounds like the log */
+const BORROWED: Readonly<Record<string, string>> = { punch: 'swish', kick: 'swish', whoosh: 'swish', shrine: 'pz_solved', bossAppear: 'bossSlam', land: 'landing', knock: 'log', stoneMoves: 'crumble', stoneClick: 'pz_press' };
+
+test('every effect plays its OWN recording (from 11-15 to 12-24 the jump, the petal, his hurt and 23 more all played the log knock: its case stood in the middle of their list)', () => {
+  const arg = (n: string) => (n === 'bossTell' ? 1 : undefined);
+  for (const n of OWN) assert.equal(recFor(n, arg(n))?.fx, n, n);
+  for (const [n, fx] of Object.entries(BORROWED)) assert.equal(recFor(n, arg(n))?.fx, fx, n);
+  // the list is whole: every name recFor knows is on it, and every recording is asked for by somebody (his steps, the hits, the last sounds, the puzzle kits' and the places' own go by what was
+  // stepped on, hit or done: the test before this one)
+  const src = fs.readFileSync(new URL('./sfxRec.ts', import.meta.url), 'utf8'), body = src.slice(src.indexOf('export function recFor'), src.indexOf('export function recForPuzzle'));
+  const known = [...body.matchAll(/^ {4}case '(\w+)':/gm)].map((m) => m[1]).filter((n) => !['step', 'hit', 'defeat', 'puzzle'].includes(n)).sort();
+  assert.deepEqual(known, [...OWN, ...Object.keys(BORROWED)].sort(), 'an effect that is not on the list, or one that recFor has lost');
+  const idle = Object.keys(TAKE_DB).filter((fx) => !OWN.includes(fx) && !Object.values(BORROWED).includes(fx) && !/^(pz_|hit_|ko_|step|shot)/.test(fx));
+  assert.deepEqual(idle, [], 'recordings nobody plays');
+});
+
 test('the effects that fire often have three or more takes, and every hit is its own body (no shared generic hit)', () => {
   for (const fx of ['jump', 'doubleJump', 'swish', 'flower', 'stepMoss', 'stepWood', 'stepStone', 'stepWater', 'rock', 'vine', 'leaf', 'climb', 'uiTap', 'windChime']) {
     assert.ok(takes(fx) >= 3, `${fx}: ${takes(fx)} takes`);
@@ -96,4 +115,13 @@ test('the recorded set stays small: under 3 MB in all, no take over 200 KB, and 
     total += fs.statSync(new URL(`../assets/sfxrec/${f}`, import.meta.url)).size;
   }
   assert.ok(total < 3_000_000, `${total}`);
+});
+
+test('a stone that moves: the greater it is the lower and the louder, and never two in half a second, whatever else crumbles', () => {
+  let was = recFor('stoneMoves', 0)!;
+  for (const k of [0.25, 0.5, 0.8, 1]) { const q = recFor('stoneMoves', k)!; assert.ok(q.speed! < was.speed! && q.db! > was.db!, `${k}`); was = q; }
+  assert.ok(was.db === 0 && recFor('stoneMoves', 5)!.speed === was.speed);
+  const g = new Gate();
+  assert.deepEqual([0, 0.2, 0.49, 0.51, 0.9].map((t) => g.allow('stoneMoves', t)), [true, false, false, true, false]);
+  assert.equal(g.allow('crumble', 0.9), true, 'its own rule, not the crumbling\'s');
 });

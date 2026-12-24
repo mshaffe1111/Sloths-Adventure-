@@ -216,6 +216,15 @@ function scratches(ctx: CanvasRenderingContext2D, g: DigGame, C: Material, wide:
   });
 }
 
+/** the strip of ribbon somebody lost, `r` from its middle to its ends: folded once over a finger as its painting is (pickups/ribbon-blue.webp), the end behind darker, both ends cut in a notch. As light as a seed, so that it says "dig here" */
+function drawRibbon(ctx: CanvasRenderingContext2D, r: number, C: Material) {
+  const back = () => { ctx.beginPath(); ctx.moveTo(0.1, -0.95); ctx.bezierCurveTo(0.62, -1.02, 0.86, -0.72, 0.82, -0.3); ctx.quadraticCurveTo(0.78, 0.1, 0.92, 0.9); ctx.lineTo(0.62, 0.62); ctx.lineTo(0.3, 0.98); ctx.quadraticCurveTo(0.2, 0.2, 0.34, -0.3); ctx.closePath(); };
+  const front = () => { ctx.beginPath(); ctx.moveTo(-0.08, -0.93); ctx.quadraticCurveTo(0.3, -1.06, 0.52, -0.86); ctx.quadraticCurveTo(0.5, -0.3, 0.02, 0.18); ctx.quadraticCurveTo(-0.24, 0.46, -0.34, 0.86); ctx.lineTo(-0.6, 0.5); ctx.lineTo(-1.02, 0.56); ctx.quadraticCurveTo(-0.86, 0.12, -0.52, -0.22); ctx.quadraticCurveTo(-0.2, -0.54, -0.08, -0.93); ctx.closePath(); };
+  ctx.save(); ctx.scale(r, r); ctx.lineJoin = 'round'; ctx.strokeStyle = C.ink; ctx.lineWidth = 0.3;
+  back(); ctx.stroke(); ctx.fillStyle = C.pick; ctx.fill(); { const was = ctx.globalAlpha; ctx.globalAlpha = was * 0.28; ctx.fillStyle = C.ink; ctx.fill(); ctx.globalAlpha = was; }
+  front(); ctx.stroke(); ctx.fillStyle = C.pick; ctx.fill();
+  ctx.restore();
+}
 /** a seed he dug up opens for this long (s) */
 const SEED_OPENS = 0.9;
 export function drawDig(ctx: CanvasRenderingContext2D, g: DigGame, cell: number, C: Material, show?: PictureShow) {
@@ -249,13 +258,14 @@ export function drawDig(ctx: CanvasRenderingContext2D, g: DigGame, cell: number,
   // (dug up: a carved flower opens out of it. It lies in colour out in the hall, where it lay here)
   for (const s of g.seeds) if (s.got && s.at !== undefined && g.t - s.at < SEED_OPENS) {
     const u = (g.t - s.at) / SEED_OPENS, was = ctx.globalAlpha;
-    ctx.save(); ctx.translate(s.x, s.y - 0.75 * Math.sqrt(u)); ctx.scale(1 / wide, 1); ctx.globalAlpha = was * Math.min(1, 3 * (1 - u)); drawStand(ctx, 'petal', 0, 0, 0.12 + 0.2 * Math.min(1, u * 4), { ...C, petal: C.loose, pick: C.pick }); ctx.restore(); ctx.globalAlpha = was;
+    ctx.save(); ctx.translate(s.x, s.y - 0.75 * Math.sqrt(u)); ctx.scale(1 / wide, 1); ctx.globalAlpha = was * Math.min(1, 3 * (1 - u)); if (s.prize) drawRibbon(ctx, 0.36 + 0.12 * Math.min(1, u * 4), C); else drawStand(ctx, 'petal', 0, 0, 0.12 + 0.2 * Math.min(1, u * 4), { ...C, petal: C.loose, pick: C.pick }); ctx.restore(); ctx.globalAlpha = was;
   }
   scratches(ctx, g, C, wide);
   // (over the marks: one lay unseen under the first of them)
   for (const s of g.seeds) if (!s.got) {
     ctx.save(); ctx.translate(s.x, s.y); ctx.scale(1 / wide, 1);
     const b = Math.sin(g.t * 3 + s.x) * 0.03;
+    if (s.prize) { drawRibbon(ctx, 0.38 + b * 0.6, C); ctx.restore(); continue; }
     ctx.fillStyle = C.ink; ctx.beginPath(); ctx.ellipse(0, 0.03, 0.2, 0.27, 0.5, 0, TAU); ctx.fill();
     ctx.fillStyle = C.pick; ctx.beginPath(); ctx.ellipse(0, 0.03, 0.14 + b, 0.21 + b, 0.5, 0, TAU); ctx.fill();
     ctx.restore();

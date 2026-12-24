@@ -5,6 +5,7 @@
  * The log, the rock, the golden seed, the leaf curtain, the branches (whole, creaking, snapped), the perch, the earth banks, the moss
  * floor and the root wall. Every draw returns false until the atlas has loaded, and the caller then draws the old shapes.
  */
+import { stoneColumn } from './climbStone.ts';
 import { w6Deck } from './w6Deck.ts';
 import { drawW6Trunk, warmW6Trunk } from './w6TrunkArt.ts'; // (ENG-W6HERD)
 import { drawLeafPiece } from './leafSprites.ts';
@@ -2474,7 +2475,9 @@ function coverBuild(platforms: readonly Platform[]) {
 }
 /** (ENG-LIGHT) SOLID WATER covers as soil does: a water's painted body is drawn over the backdrop from its top to `foot`, solid (openWaterPiece.ts covers). Between two banks
  *  their soil and its water together hide all of it: a third of an upright view in World 6, drawn in full and then covered. World px, live: a tide moves its top */
-export interface WaterCover { x0: number; x1: number; top: number; foot: number }
+export interface WaterCover { x0: number; x1: number; top: number; foot: number; /** (ENG-W6LEAF) it is painted over the floors too, not only over the backdrop (7-8's tower draws its own): a water never says so, floors stand in front of it */ floors?: true }
+/** (ENG-W6LEAF) does one thing painted over the floors hide the whole view: then no ground and no ledge is painted under it for nobody */
+export const hidesFloors = (covers: readonly WaterCover[], x: number, y: number, w: number, h: number): boolean => covers.some((q) => q.floors === true && q.top <= y && q.foot >= y + h && q.x0 <= x && q.x1 >= x + w);
 /** how far down the view, x0..x1, soil and water together hide everything: soil spans in threes (x0, x1, top), `n` of them; Infinity: somewhere they do not */
 export function coverLow(soil: ArrayLike<number>, n: number, gone: (i: number) => boolean, water: readonly WaterCover[], x0: number, x1: number, y1: number): number {
   const at = (x: number): number => {
@@ -3180,6 +3183,8 @@ export function drawProtoScene(
     const foot = climbFeet.find((f) => Math.abs(f.x - v.x) < 1 && Math.abs(f.floor - bottom) < 1);
     const cut = foot ? footCut(foot) : null;
     const end = cut ? cut.solid : bottom + 14;
+    // (World 7's own: an old column with two roots wound round it, climbStone.ts; the kit's pillar was cut flat at both ends)
+    if (kitWorld === 7 && !cut && !st.pillars && stoneColumn(ctx, v.x, top, bottom, vy0, vy1, under !== undefined)) continue;
     ctx.save();
     ctx.beginPath();
     ctx.rect(v.x - tw, top, tw * 2, end - top);

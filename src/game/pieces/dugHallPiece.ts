@@ -9,6 +9,7 @@ import { FRAME } from '../pictures/pictureRun.ts';
 import { stayAwake } from '../heroClips.ts';
 import { drawStand } from '../pictures/digArt.ts';
 import { MATERIALS } from '../pictures/materials.ts';
+import { drawPlainFind } from '../plainFindArt.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
 import type { Collectible, Platform, PlayerState } from '../types.ts';
@@ -256,7 +257,7 @@ export class DugHallPiece implements StagePiece {
     this.look ??= this.squares();
     this.mode = 'breath'; this.t = 0;
     this.goes.clear(); this.went.clear();
-    sound.playRockWarn();
+    sound.playKnock();
     host.moment?.(DUG_MOMENTS.breath);
   }
   /** it goes: in the picture shaft after shaft; out here, unseen, all at once but the first shaft; and he is set down beside that one */
@@ -274,10 +275,12 @@ export class DugHallPiece implements StagePiece {
     this.set(g.hall.rows, g.hall.out);
     // (and what lay in the rock lies there now, on his crusts and in his rooms)
     // (and each seed he dug up in his picture, where it lay)
-    const n = this.hall.falls!.finds ?? 0, up = (this.look?.found ?? []).slice(0, this.finds.length - n).map((q) => seedFind(this.hall, q));
+    const n = this.hall.falls!.finds ?? 0, found = this.look?.found ?? [], up = found.filter((q) => !q.prize).slice(0, this.hall.falls!.seeds ?? 0).map((q) => seedFind(this.hall, q));
     const lies = (k: number, at: Find) => { const q = this.finds[k]; q.at = at; Object.assign(q.it, findAt(this.hall, at), { hidden: false }); };
-    dugFinds(this.hall, n).forEach((at, k) => lies(k, at));
+    const lost = found.find((o) => o.prize), own = lost && this.hall.falls!.prize ? seedFind(this.hall, lost) : undefined;
+    dugFinds(this.hall, n, own).forEach((at, k) => lies(k, at));
     up.forEach((at, k) => lies(n + k, at));
+    if (own) lies(this.finds.length - 1, own);
     this.layLumps();
     // (and the wall behind his carving goes with it)
     { const w = this.walls[0]; if (w) w.broken = true; }
@@ -383,7 +386,7 @@ export class DugHallPiece implements StagePiece {
     this.drawThin(ctx, x0, y0, x1, y1);
     if (host.t !== this.now) this.falling(host.t);
     // (a gray toy's backdrop lies over the game's own pickups too)
-    if (this.stage.gray) for (const { it } of this.finds) if (!it.collected && !it.hidden) drawStand(ctx, 'petal', it.x, it.y, 24, MATERIALS.stone);
+    if (this.stage.gray) for (const { it } of this.finds) if (!it.collected && !it.hidden) { if (it.type === 'find') { ctx.save(); ctx.translate(it.x, it.y); drawPlainFind(ctx, it, host.t); ctx.restore(); } else drawStand(ctx, 'petal', it.x, it.y, 24, MATERIALS.stone); }
     if (this.stage.gray) for (const { it } of this.things) if (!it.collected) drawStand(ctx, it.type === 'heart' ? 'heart' : 'petal', it.x, it.y, 24, MATERIALS.stone);
     this.drawDrops(ctx, x0, y0, x1, y1);
     if (this.grit.length) { const was = ctx.globalAlpha; ctx.fillStyle = MATERIALS.stone.open; for (const g of this.grit) { ctx.globalAlpha = was * Math.min(1, g.t / 0.3) * 0.8; ctx.beginPath(); ctx.arc(g.x, g.y, g.r, 0, Math.PI * 2); ctx.fill(); } ctx.globalAlpha = was; }

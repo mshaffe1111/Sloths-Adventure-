@@ -416,7 +416,7 @@ export class OpenWaterPiece implements StagePiece {
       if (p.y < r.y - 200) return;
       this.mudAt[i] = mudStart(r);
       host.shake(0.12);
-      sound.playRock();
+      sound.playKnock();
     });
     // each stroke: a ring where his arm went in, a small sound
     const s = open?.stroke ?? -1;
