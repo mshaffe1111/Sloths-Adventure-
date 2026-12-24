@@ -22,3 +22,22 @@ Recorded off the running game (dev page, 7-2's music under them). Made from reco
 **water-7-2-with-music.mp3**: the green water, six seconds beside each, from the 50 px thread to the great fall: 17, 15, 14, 12, 10 and 8 under the music.
 
 The old word for all the moving stones, a rope and leaves, stood 4 over the music.
+
+## In their own levels: in-their-levels.mp3 (12-24, on ENG-W6A's 40f1b5c0f6, the Golem's three files with the louder commit over it)
+
+Recorded on the running page with each level's own music. The first six were brought about by setting the level's own piece to the moment just before; the rest is Pokey walking in. 7-7 was not in that tree: its toy (7-57) stands in.
+
+| at | what |
+|---|---|
+| 0:00 | 7-10: asleep, a sigh, the hand falls back; at 0:05 he jumps, the Golem wakes, the first blow |
+| 0:09 | 7-10: the third place lit, and he laughs |
+| 0:15 | 7-9: a part slides off and comes back |
+| 0:21 | 7-9: the last part, and the face is whole |
+| 0:29 | 7-4: the palm opens |
+| 0:34 | 7-1: a slab falls, and the tile clicks home |
+| 0:42 | 7-2: the climbing stones |
+| 0:50 | 7-3: the chairs |
+| 0:59 | 7-8: the first way |
+| 1:10 | 7-7's toy: a roller comes home, the gate opens |
+
+7-10's music is much louder than 7-2's (its average -14 to -15 against -22), where the Golem's sounds were first set: there the laugh stood 5 to 7 under its average. It, the waking and the sleeping breath are louder now, so the two stones-*.mp3 above have them as they were before.
