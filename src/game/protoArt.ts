@@ -2294,8 +2294,9 @@ export function pitsOf(banks: readonly Platform[], cs: ReturnType<typeof groundC
     // (a piece of a stacked lower leg is no pit's floor between two banks of the leg over it)
     const near = cs.length && underCeiling(p, cs) ? tall.filter((q) => !ceilingsOver(q, cs).length) : tall;
     // (nor a floor a wall of earth hangs in the air over: 5-9's rooms stand over one another, and a floor 600 px up shaded a straight-sided box of the
-    //  sky under it, 12-22; 6-4's pillar over the sea's bed did it too, 12-23. World 5 and the stages in an hour of their own: the others' towers are unread)
-    const walls = kitWorld === 5 || skyHour() ? near.filter((q) => q.y + q.height >= p.y - 40) : near;
+    //  sky under it, 12-22; 6-4's pillar over the sea's bed did it too, 12-23; so did 7-3's gate, high over its court, DIRECT-61, 12-24. Worlds 5 and 7 and the stages in an hour
+    //  of their own: the others' towers are unread)
+    const walls = kitWorld === 5 || kitWorld === 7 || skyHour() ? near.filter((q) => q.y + q.height >= p.y - 40) : near;
     const L = walls.filter((q) => q.y <= p.y - 60 && q.x + q.width <= p.x + p.width + 2 && q.x + q.width >= p.x - 300).sort((a, b) => b.x + b.width - (a.x + a.width))[0];
     const R = walls.filter((q) => q.y <= p.y - 60 && q.x >= p.x - 2 && q.x <= p.x + p.width + 300).sort((a, b) => a.x - b.x)[0];
     if (!L || !R) continue;
