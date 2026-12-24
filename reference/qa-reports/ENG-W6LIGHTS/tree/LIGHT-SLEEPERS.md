@@ -20,3 +20,21 @@ Then 6,912 nights on starts never tuned on (four hands, 0.1, 0.3 and 0.5 s late,
 **Found on the way, in everybody's controls** (e23be3af57c0023477aea60d5df35b9282cf3e4b, on aa0ab20bf): a lazy flick (under half a px a ms) whose thumb stays down, then the other thumb pushes: the jump was lost if that thumb landed early, and its push was forgotten if the first one lifted soon after. He stood, as long as it held. Of 79,403 recorded touches it changes 20; no jump lost, three taps no longer punch (one of them was a push). 1,267 tests green, READ-1's 40,000 orders 0 dead.
 
 Checked: 26 tests of the tree (4 new, every storey, every open bed), the built page both ways up without an error. Not checked: a real phone, draw cost with the snores.
+
+## Later the same day: late thumbs (7cabd2c0929184bc82ba64f96bec8955562a3dd4; not on Matt's page yet)
+
+**Taken back:** "slow hands" above were late only in SEEING the hunters; their own running and leaping never were. The 6,912 nights are true for slow eyes, not for slow thumbs.
+
+**A hand with late thumbs** (tools/inspect/treeHand.ts: `thumb` steps late, `sloppy` 25 px beside its spot and 0.1 s off its second press; THUMB=6 in treeFirst.ts and treeTouch.mjs). Small tree and light sleepers, 24 nights each, Normal / Easy, the paws below already in for the last two rows:
+
+| its thumbs | middle | longest | not in 5 minutes |
+|---|---|---|---|
+| not late | 55 / 49 s | 82 / 74 s | 0 / 0 |
+| 0.1 s late | 102 / 66 s | 188 / 237 s | 0 / 0 |
+| 0.2 s late | 103 / 105 s | 163 / 248 s | 0 / 0 |
+| 0.3 s late | 206 / over 300 s | | 2 / 14 |
+
+At 0.3 s it is too long, and Easy is the harder one. One lies there and he does not get up to her (55% of the time on Easy), so she is up again. **How far that hand is like a child nobody knows:** it swings to and fro before a leap as I doubt a child does. A child should play it before the level is changed for this.
+
+**In:** (1) All in bed and no thumb down for 1.6 s, anywhere: he goes home by himself, along his bough, by the bark, and in (home.png). A thumb, and he is his own again. 1,920 places and beds, all home inside 11.3 s. (2) His paws have a bough's end from 64 px under it, in both settings, all level long (the lead): a good hand is no quicker for it (55 s against 56), the one 0.2 s late is, on Normal (103 against 139).
+**Tried and out:** his head sliding round a bough's end he only just hits, 28 and 40 px, and wider with each miss. Little gain over all 24, and 40 px swallowed bumps an older test wants.
