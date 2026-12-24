@@ -10,4 +10,10 @@ READ-1's three drawing faults of World 6 (8:33 PM), each cured in its painter. C
 
 **What it touches,** read off all nine levels: posts in 6-1, 6-2 and 6-5, four trunks in 6-7, eleven hung roots and six blocks in 6-7. No other World 6 level.
 **CHECKED:** postInWater.test.ts (three tests, one planted) and the painters' own tests, 159 of 160; the red is artUse, World 5 pictures, red on the join without this too. Draw check on 6-5 and 6-7: PASS. Every place looked at, both ways up. Frame time and the whole suite not run.
-**Not changed:** the broken boards slung between 6-2's stumps still show a cut end in the gray.
+## Two more, at the lead's word: commit 8751697849dc1119e010eef0314df4747638c0f5, on b13f2663b
+| Fault | Cause | Cure |
+|---|---|---|
+| 6-2's broken boards ended on a sawn end in the gray | The same as the stumps: the painter did not know the water | They run on along their own line and are gone 46 px under its top |
+| 6-7 x 2,740: thin pale posts stood before the dark trunks and ended there in a straight cut | The boards' posts were drawn after the trunks; and every such post ended on a sawn edge on the turf | They are drawn before the trunks; their feet end behind blades of grass |
+
+Only 6-2 (two boards) and 6-7 (30 posts, 14 under the channels) have these. Painters' tests 127 of 127, draw check on 6-2 and 6-7 PASS. Picture: posts-and-boards-before-and-after.jpg (left before, right after).
