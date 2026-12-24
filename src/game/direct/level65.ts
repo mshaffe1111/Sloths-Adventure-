@@ -53,7 +53,7 @@ export const SHORT = 2.2;
 /** the queue: its rafts' tops over the water, and the wall he cannot jump: over the floor before it */
 export const RAFT_UP = 28;
 /** beat 9: from each of her places to the next, shorter every time */
-export interface Marks65 { roots: Root[]; wall: { x: number; floor: number; crate: Root; top: number }; crux: { flag: number; x0: number; x1: number; breaks: number; end: number }; last: Array<{ x: number; floor: number }>; lunch: Array<[number, number]>; hops: Array<{ x0: number; x1: number }>; exit: number }
+export interface Marks65 { roots: Root[]; wall: { x: number; floor: number; /** (not `crate`: the art tool takes a variable of a picture's name for the picture, artuse.mjs) */ crateAt: Root; top: number }; crux: { flag: number; x0: number; x1: number; breaks: number; end: number }; last: Array<{ x: number; floor: number }>; lunch: Array<[number, number]>; hops: Array<{ x0: number; x1: number }>; exit: number }
 
 function lay65(s: Setting): { layout: DirectLayout; marks: Marks65 } {
   const easy = s === 'easy', e = easy ? EASY : 0, beats: Beat[] = [];
@@ -127,9 +127,9 @@ function lay65(s: Setting): { layout: DirectLayout; marks: Marks65 } {
   });
   // HIDE 5, SOMEBODY ELSE'S BASKET: it comes along the other way, a glow in it, and stops as they stop. Then the wall: out, the crate over his shoulder, up, and nobody watches there
   x = c4 + 270;
-  const crate: Root = [x + 565, x + 695, 168], WALL = 262, wall = x + 780, lip = wall + 440;
+  const crateAt: Root = [x + 565, x + 695, 168], WALL = 262, wall = x + 780, lip = wall + 440;
   beat('6 back and up', x, lip, {
-    floors: [ground(x, x + 460, 100, true), ground(x + 460, wall, 50), ground(wall, lip, WALL), { ...bough(crate[0], crate[1], crate[2]), thin: 26, style: 'log' }], flags: [at(x + 70, 100)],
+    floors: [ground(x, x + 460, 100, true), ground(x + 460, wall, 50), ground(wall, lip, WALL), { ...bough(crateAt[0], crateAt[1], crateAt[2]), thin: 26, style: 'log' }], flags: [at(x + 70, 100)],
     lunch: [{ x0: x + 560, x1: wall + 30, floor: up(100), ...(easy ? {} : { free: FREE }), at: [[x + 400, up(100)], [wall + 130, up(WALL)]], otters: [{ x: wall + 40, floor: up(WALL) }, { x: x + 520, floor: up(50) }], passer: [x + 688, x + 230] }],
     petals: [petal(x + 215, 100), petal(x + 640, 168), petal(x + 728, 168, 122), petal(wall + 215, WALL)],
   });
@@ -237,7 +237,7 @@ function lay65(s: Setting): { layout: DirectLayout; marks: Marks65 } {
   const exit = z + 1900;
   return {
     layout: { width: z + 2230, height: HEIGHT, deeds: true, spawn: at(170, 60), exit: at(exit, 100), beats },
-    marks: { roots: r1, wall: { x: wall, floor: 50, crate, top: WALL }, crux: { flag, x0: q2.x0, x1: q2.x1, breaks, end: R - 100 }, last, lunch: beats.flatMap((b) => b.lunch ?? []).map((w) => [w.x0, w.x1]), hops, exit },
+    marks: { roots: r1, wall: { x: wall, floor: 50, crateAt, top: WALL }, crux: { flag, x0: q2.x0, x1: q2.x1, breaks, end: R - 100 }, last, lunch: beats.flatMap((b) => b.lunch ?? []).map((w) => [w.x0, w.x1]), hops, exit },
   };
 }
 export const build65 = (s: Setting): DirectLayout => lay65(s).layout;

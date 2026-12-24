@@ -733,9 +733,29 @@ function shadeEdge(ink: string): HTMLCanvasElement | null {
 /** the lights' holes of this frame, as ovals (px of the view), reused */
 const HOLES: Oval[] = [];
 const RUNS: number[] = [];
+let halfCanvas: HTMLCanvasElement | null = null;
+/**
+ * the veil's picture at half the screen's px, to be laid doubled, unsmoothed: the smoothing is done on a quarter of the px, and the doubling costs next to nothing (upright at 2x
+ * 2.5 ms where one smoothed stretch was 4.8 to 5.4; DIRECT-69, 12-23). The veil is all soft edges, so nobody finds the doubled px. null: the screen is too coarse for it to be more
+ * than the picture itself has
+ */
+export function halfStretch(pic: HTMLCanvasElement, W: number, H: number): HTMLCanvasElement | null {
+  const w = Math.ceil(W / 2), h = Math.ceil(H / 2);
+  if (w <= pic.width * 1.2 || h <= pic.height * 1.2) return null;
+  if (!halfCanvas) halfCanvas = document.createElement('canvas');
+  if (halfCanvas.width !== w || halfCanvas.height !== h) { halfCanvas.width = w; halfCanvas.height = h; }
+  const g = halfCanvas.getContext('2d');
+  if (!g) return null;
+  g.globalCompositeOperation = 'copy';
+  g.imageSmoothingEnabled = true;
+  g.imageSmoothingQuality = 'low';
+  g.drawImage(pic, 0, 0, W / 2, H / 2); // (an odd screen's last px runs over the foot)
+  return halfCanvas;
+}
 /** the veil's picture stretched over the view, but its even dark as plain rectangles (veilEven.ts). Every cut lies on a whole px of the screen, so no seam shows */
 function stretchUneven(ctx: CanvasRenderingContext2D, pic: HTMLCanvasElement, vw: number, vh: number, sx: number, sy: number, holes: number, ring: { x: number; y: number; r: number } | null, ink: string, strength: number): void {
-  const W = Math.round(vw * sx), H = Math.round(vh * sy), kx = pic.width / vw, ky = pic.height / vh, a0 = ctx.globalAlpha;
+  const W = Math.round(vw * sx), H = Math.round(vh * sy), half = halfStretch(pic, W, H), kx = half ? sx / 2 : pic.width / vw, ky = half ? sy / 2 : pic.height / vh, a0 = ctx.globalAlpha;
+  if (half) { pic = half; ctx.imageSmoothingEnabled = false; }
   const part = (x0: number, x1: number, y0: number, y1: number) => { if (x1 > x0) ctx.drawImage(pic, x0 * kx, y0 * ky, (x1 - x0) * kx, (y1 - y0) * ky, x0, y0, x1 - x0, y1 - y0); };
   let from = 0; // (bands with nothing even in them go as one)
   for (let i = 0; i < EVEN.bands; i++) {

@@ -1,7 +1,7 @@
 /**
  * AN UNLIT FLAG'S GLOW IS ITS GOLD RIM ALONE, NEVER THE DARK POOL (the ruling of 11-14, adae2f3d2, game-wide; World 5's own lace flag missed it
  * until 12-22: a gold ring with a dark hole in it, live). The real engine's own flag pass, one stage of every world and every hand-made one of
- * World 5, its pictures in: each unlit flag has one rim and no pool. The pool is told by the picture drawAura itself lays, not by a size.
+ * World 5, its pictures in: each unlit flag has one rim and no pool, World 5's one soft light and no rim (the lead, 12-23). The pool is told by the picture drawAura itself lays, not by a size.
  *   npx tsx --test src/game/flagGlow.test.ts
  */
 import './headlessDom.ts';
@@ -17,7 +17,7 @@ import assert from 'node:assert/strict';
   decode() { return { then: (ok: () => void) => ok() }; }
 };
 
-const { drawAura, drawFlagAura, drawGateAura } = await import('./readable.ts');
+const { drawAura, drawFlagAura, drawGateAura, drawSoftAura } = await import('./readable.ts');
 const { SKY_HOURS } = await import('./skyHours.ts');
 const { RealPlay } = await import('./realPlay.ts');
 const { generateAllLevels, WORLDS_DATA } = await import('./worldsData.ts');
@@ -39,11 +39,13 @@ function noting() {
 const both = noting();
 drawAura(both.ctx, 'take', 1, 30, 40, 0);
 const [POOL, RIM] = both.pics;
-
-/** and World 6's: one soft light round the flag, no ring (the lead, 12-23: at night the ring was the brightest thing in the picture) */
+/** and World 5's and 6's: one soft light round the whole flag, no ring (the lead, 12-23: a broken plate; and at night the ring was the brightest thing there) */
 const one = noting();
 drawFlagAura(one.ctx, 6, 0, 0, 1);
 const [SOFT] = one.pics;
+const lace = noting();
+drawSoftAura(lace.ctx, 66, 84, 0);
+assert.ok(SOFT && lace.pics.length === 1 && lace.pics[0] === SOFT, 'the two worlds share the one picture');
 
 type Flag = { x: number; y: number; reached: boolean; post?: unknown };
 type Eng = {
@@ -68,14 +70,14 @@ test('the two pictures are told apart, and a flag drawn with its pool is seen', 
   assert.deepEqual(n.pics, [RIM], 'without the pool drawAura lays the rim alone');
 });
 
-for (const w of WORLDS_DATA) test(`World ${w.id}: every unlit flag has ${w.id === 6 ? 'its one soft light, no ring' : 'its gold rim'} and no dark pool`, () => {
+for (const w of WORLDS_DATA) test(`World ${w.id}: every unlit flag has ${w.id === 5 || w.id === 6 ? 'its one soft light, no ring' : 'its gold rim'} and no dark pool`, () => {
   const ids = generateAllLevels().filter((c) => !c.secret && c.id.startsWith(`${w.id}-`)).map((c) => c.id);
   let asked = 0;
   for (const id of w.id === 5 ? ids.filter((i) => DIRECT_LEVELS[i]) : ids) {
     const e = new RealPlay(id, 1).e as unknown as Eng, flags = plain(e);
     if (!flags.length) continue;
     if (w.id === 5) assert.ok(e.w5?.drawFlag(noting().ctx, flags[0], 0, 5), `${id}: World 5's own lace flag is the one drawn`);
-    assert.deepEqual(flagPass(e, w.id), w.id === 6 ? { pools: 0, rims: 0, soft: flags.length } : { pools: 0, rims: flags.length, soft: 0 }, `${id}: ${flags.length} unlit flags`);
+    assert.deepEqual(flagPass(e, w.id), w.id === 5 || w.id === 6 ? { pools: 0, rims: 0, soft: flags.length } : { pools: 0, rims: flags.length, soft: 0 }, `${id}: ${flags.length} unlit flags`);
     asked++;
     if (w.id !== 5) break;
   }

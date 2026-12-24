@@ -12,7 +12,10 @@ test('a view stands off only when it shows more than at rest, and not more than 
 });
 
 test('the veil of an hour of its own keeps one canvas however far the view stands off, stretched to the last px of the screen', () => {
-  const sizes = new Set<string>();
+  // (the veil as it is painted, small; and as it is laid, at half the screen's px and doubled: zoneArt.ts halfStretch, DIRECT-69)
+  const sizes = new Set<string>(), painted = new Set<string>(), real = document.createElement;
+  const page: unknown = new Proxy({} as Record<string, unknown>, { get: (o, p) => (p === 'drawImage' ? (pic: { width: number; height: number }, ...q: number[]) => { if (q.length === 4 && q[2] === 390 && q[3] === 844) painted.add(`${pic.width}x${pic.height}`); } : p in o ? o[p as string] : () => ({ addColorStop() {} })), set: (o, p, v) => { o[p as string] = v; return true; } });
+  document.createElement = (() => ({ getContext: () => page, style: {}, width: 0, height: 0 })) as unknown as typeof real;
   for (const k of [1, 1.02, 1.13, 1.27, 1.4, 1.48]) {
     const vw = 440 * k, vh = 952.2 * k, a = 780 / vw;
     setRestView(1, 1 / k);
@@ -25,7 +28,9 @@ test('the veil of an hour of its own keeps one canvas however far the view stand
     assert.ok(Math.abs(right - vw) < 1e-6 && Math.abs(foot - vh) < 1e-6, `at ${k} it reaches ${right}, ${foot} of ${vw}, ${vh}`);
   }
   setRestView(1, 1);
-  assert.deepEqual([...sizes], ['220x476']);
+  document.createElement = real;
+  assert.deepEqual([...painted], ['220x476'], 'painted for the view at rest');
+  assert.deepEqual([...sizes], ['390x844'], 'laid at half the screen, never remade');
 });
 
 test("noon's beam is drawn wherever its picture has paint: every row of it lies between the sides its cuts are taken by", () => {

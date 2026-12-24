@@ -6,12 +6,13 @@
  * a root to hang from has barnacles and drips under it where he can reach, straw where he cannot; high bark has tufts of dry grass; the mud is a brown bank that stands out of the water.
  */
 import { toClay } from './mudArt.ts';
+import { drawFriend, wearFriends } from './friendsPaint.ts'; // (ART-W6)
 import { layHour, skyHour, skyHourKey, type SkyHour } from './skyHours.ts';
 type G = CanvasRenderingContext2D;
 export const V_FRAMES = {
   wake: { w: 112, h: 56, n: 1, what: 'the V: two soft bent lines from one point, spreading and fading behind him, pointing where he goes' },
   nose: { w: 46, h: 20, n: 1, what: 'the water pushed up over his head, a light rim' },
-  lurk: { w: 172, h: 104, n: 3, what: 'the Marsh Reaver under the water: a great dark otter\'s flat wide head and shoulders, tiny ears low at its sides, a pale muzzle and whiskers, two green eyes looking up; the same, blinking; and with his arm up beside his head, the spear\'s shaft in his paw at the picture\'s middle' },
+  lurk: { w: 172, h: 104, n: 4, what: 'the Marsh Reaver under the water: a great dark otter\'s flat wide head and shoulders, tiny ears low at its sides, a pale muzzle and whiskers, two green eyes looking up; the same, blinking; and with his arm up beside his head, the spear\'s shaft in his paw at the picture\'s middle' },
   peep: { w: 58, h: 46, n: 2, what: 'the Marsh Reaver at night: the dark crown of his head, two round ears, two green eyes half under heavy lids, looking the way he faces, cut by the water under them; the same, blinking' },
   peepRing: { w: 80, h: 16, n: 1, what: 'the ring he makes on the water where it cuts him, open at its back' },
   under: { w: 58, h: 28, n: 2, what: 'the Marsh Reaver under a root at night: his two half shut green eyes alone, glimmering through the water; the same, blinking' },
@@ -40,11 +41,14 @@ function pic(name: VFrame, i = 0): HTMLCanvasElement | null {
   const g = c.getContext('2d');
   if (!g) return null;
   g.scale(DENSITY, DENSITY);
-  PAINT[name](g, f.w, f.h, i);
+  if (!drawFriend(g, name, i, f.w, f.h)) PAINT[name](g, f.w, f.h, i);
   baked.set(key, c);
   return c;
 }
-export function warmV(): void { for (const n of Object.keys(V_FRAMES) as VFrame[]) for (let i = 0; i < V_FRAMES[n].n; i++) pic(n, i); }
+export function warmV(): void { for (const n of Object.keys(V_FRAMES) as VFrame[]) for (let i = 0; i < V_FRAMES[n].n; i++) pic(n, i); if (!painted) wearFriends(dress); }
+/** himself in paint (ART-W6): baked once over his stand-ins, and kept */
+let painted = false;
+const dress = (): void => { if (painted) return; painted = true; for (const n of ['lurk', 'peep', 'under', 'wetUnder', 'fruit', 'stalk', 'wake', 'nose', 'bubble', 'bones', 'burp'] as const) for (let i = 0; i < V_FRAMES[n].n; i++) { baked.delete(`${n}${i}`); pic(n, i); } };
 export function paintV(name: VFrame, i: number, g: G): void { PAINT[name](g, V_FRAMES[name].w, V_FRAMES[name].h, i); }
 
 const barnacle = (g: G, x: number, y: number, r: number) => {
@@ -333,10 +337,10 @@ export function drawWake(ctx: G, x: number, y: number, v: number, dir: 1 | -1, t
   if (go < 0.3) for (let k = 0; k < 2; k++) { const u = (t * 0.7 + k * 0.5) % 1; put(ctx, 'bubble', x + (k ? 19 : -17), y + 4 - 12 * u, 0.6 + 0.5 * u, undefined, there * hump * (u < 0.85 ? 1 : 0)); }
 }
 /** himself under the water, the spear's line at x: `there` of him (0..1), his head on the side `side` of it, `top` how far the spear is out (px):
- *  he looks up, he blinks, his arm goes up */
-export function drawLurk(ctx: G, x: number, y: number, side: 1 | -1, there: number, top: number, t: number): void {
+ *  he looks up, he blinks, his arm goes up; `sulks`: he caught nothing */
+export function drawLurk(ctx: G, x: number, y: number, side: 1 | -1, there: number, top: number, t: number, sulks = false): void {
   if (there <= 0) return;
-  const f = V_FRAMES.lurk, i = top > 0 ? 2 : (t * 0.9) % 1 > 0.9 ? 1 : 0;
+  const f = V_FRAMES.lurk, i = sulks ? 3 : top > 0 ? 2 : (t * 0.9) % 1 > 0.9 ? 1 : 0;
   put(ctx, 'lurk', x, y + 4 + f.h + 26 * (1 - there), side < 0 ? 1 : -1, 1, there, i);
 }
 /** how much of his head stands out of the water at night (px) */

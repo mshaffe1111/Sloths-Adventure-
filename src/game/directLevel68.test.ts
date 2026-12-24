@@ -142,6 +142,8 @@ test('STRAIGHT AT THE DOOR HE SEES: he swims left and in under it, knows of no s
       rp.frame({ ...(!dry || p.x > aim + 12 ? { left: true } : p.x < aim - 12 ? { right: true } : {}), ...(n < (dry ? 12 : 6) ? { jump: true, press: n === 0 } : {}) });
     }
     assert.ok(e.exitTotemReached, `${s} ${k}: after ${t / 30} s he is at ${Math.round(p.x)},${up()}`);
+    const last = rp.said.map((q: Any) => q.text).slice(-2);
+    assert.deepEqual(last, [WORDS.sleep[0], WORDS.she[0]], `${s} ${k}: the last two lines`);
   });
 });
 
@@ -170,6 +172,13 @@ test('THE END: he waits on the last branch, the gray goes clear, comes up and ca
     let t = 0;
     for (; t < 300 && !(p.grounded && up() > 4500); t++) rp.frame({ left: true, ...(t % 20 < 6 ? { jump: true, press: t % 20 === 0 } : {}) });
     assert.ok(t < 300 && p.hp === 5, `${s}: waited ${wait} s, then at ${Math.round(p.x)},${up()} with ${p.hp} hearts`);
+  });
+  // (and by the steps, as everybody comes: sleep, then she, the last word of all. With the door 44 px lower she was never said, and no test knew; 12-23)
+  for (const s of SETTINGS) played(s, ({ rp, run, at, gray, p, e }) => {
+    e.checkpoint = { x: 1900, y: F - 3720 }; gray(3560, 4000); at(LAST.x0 + 60, LAST.up + 220); run(180);
+    for (let t = 0; t < 600 && !e.exitTotemReached; t++) rp.frame({ left: true, ...(p.x < 880 && t % 24 < 12 ? { jump: true, press: t % 24 === 0 } : {}) });
+    assert.ok(e.exitTotemReached, `${s}: he is at ${Math.round(p.x)}`);
+    assert.deepEqual(rp.said.map((q: Any) => q.text).slice(-2), [WORDS.sleep[0], WORDS.she[0]], s);
   });
   // (his thumb held toward the steps is enough to get him out of the water)
   played('normal', ({ rp, run, at, gray, p, e, up }) => {

@@ -6,6 +6,7 @@
  */
 import type { GeneratedStage } from './stageGenerator.ts';
 import { isTop } from './clawRoot.ts';
+import { clawRoom } from './clawReach.ts';
 import type { Enemy, Platform } from './types.ts';
 
 /** distance from an enemy's origin to its feet (predatorAI.FEET; a frog and an eagle are added) */
@@ -50,7 +51,11 @@ export function jumpEdges(src: GeneratedStage | Platform[]): JumpEdge[] {
   // (a hurt floor, gen2's thorn bed, is never stood on: touching it is a set-back to the ledge he left, so it is neither a landing nor the
   // ground running on under a gap; a leap over a thorn pit is a real leap. The lead's ruling 11-12: a set-back floor, not footing)
   const plats = all.filter((p) => !p.broken && p.type !== 'drift' && p.type !== 'moving' && p.type !== 'bouncy' && p.pit !== 'hurt');
-  const sorted = [...plats].sort((a, b) => a.x - b.x);
+  // (nor is a slit of a marked root's top between the tree and the stump on it, where his body has no room anywhere: he only ever hangs under it. 6-2's three, 30 px each, read as narrow
+  //  landings; the game's own test of room, clawReach.ts, says so, never a width of this file's. 12-23)
+  const slit = (p: Platform) => { const r = Array.isArray(src) ? undefined : src.clawRoots?.find((q) => isTop(q, p.id)); if (!r) return false; for (let x = p.x; x <= p.x + p.width; x += 2) if (clawRoom(r, x, all)) return false; return true; };
+  // (but it stands in the gap still: without it a leap was read from the root's top through the tree and the stump to the next bank, and the petal he takes hanging lay "below" it)
+  const there = [...plats].sort((a, b) => a.x - b.x), sorted = there.filter((p) => !slit(p));
   // (the floors of one marked root, laid either side of the tree or stump on it, are no two banks of a gap: he goes round under it, clawRoot.ts.
   //  Nor are the tops of the stumps and trees that stand on it: nobody gets up there)
   const roots = Array.isArray(src) ? [] : src.clawRoots ?? [];
@@ -61,7 +66,7 @@ export function jumpEdges(src: GeneratedStage | Platform[]): JumpEdge[] {
     // a branch over a stretch of ground is not an edge to jump from: the ground is below it and carries on
     if (a.height < 50 && all.some((c) => c.height >= 50 && !c.broken && c.x <= a.x + 2 && c.x + c.width >= a1 - 2 && c.y > a.y + 30)) continue;
     // a step: ground that carries on right beside this platform (up or down) is not an edge to jump from
-    if (sorted.some((c) => c !== a && c.x >= a1 - 6 && c.x <= a1 + 8 && Math.abs(c.y - a.y) <= 130)) continue;
+    if (there.some((c) => c !== a && c.x >= a1 - 6 && c.x <= a1 + 8 && Math.abs(c.y - a.y) <= 130)) continue;
     let best: Platform | null = null;
     for (const b of sorted) {
       if (b === a || b.x < a1 + 24) {
@@ -71,9 +76,9 @@ export function jumpEdges(src: GeneratedStage | Platform[]): JumpEdge[] {
       if (b.x > a1 + 330) break;
       if (Math.abs(a.y - b.y) > 180) continue;
       // something already standing in the gap means this is not a bare hop
-      const covered = sorted.some((c) => c !== a && c !== b && c.x < b.x && c.x + c.width > a1 && Math.abs(c.y - a.y) < 40)
+      const covered = there.some((c) => c !== a && c !== b && c.x < b.x && c.x + c.width > a1 && Math.abs(c.y - a.y) < 40)
         // (or the ground runs on under the whole gap: a hop over solid ground is a step, not a leap over a pit)
-        || sorted.some((c) => c !== a && c !== b && c.height >= 50 && c.x <= a1 + 6 && c.x + c.width >= b.x - 6 && c.y >= Math.min(a.y, b.y) - 6);
+        || there.some((c) => c !== a && c !== b && c.height >= 50 && c.x <= a1 + 6 && c.x + c.width >= b.x - 6 && c.y >= Math.min(a.y, b.y) - 6);
       if (covered || roots.some((r) => onRoot(r, a) && onRoot(r, b))) continue;
       if (!best || b.x < best.x) best = b;
     }
