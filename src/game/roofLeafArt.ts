@@ -7,7 +7,7 @@
 import { filterFor } from './plainDraw.ts';
 import type { Who } from './roofLeaf.ts';
 import { putOtter, warmBaskets } from './basketArt.ts'; // (ENG-W6BASKET's otters, as they stand)
-import { drawFriend, loadFriends } from './friendsPaint.ts';
+import { drawFriend, wearFriends } from './friendsPaint.ts';
 import { layHour, skyHour, skyHourKey, thin } from './skyHours.ts'; // (ENG-W6A)
 
 export const ROOF_FRAMES = {
@@ -56,8 +56,12 @@ export function pic(name: RoofFrame, i = 0): HTMLCanvasElement | null {
   baked.set(key, c);
   return c;
 }
+/** the friends in paint: asked for as a stage with them in it starts, never with the game; baked anew, once, as the picture comes in */
+let painted = false;
 /** bake what a stage needs as it starts, never in play */
 export function warmRoof(who: Iterable<Who>, pull = false, stays = false): void {
+  who = [...who];
+  if (!painted) wearFriends(() => { if (!painted) { painted = true; baked.clear(); warmRoof(who, pull, stays); } });
   if ([...who].some((n) => !(n in ROOF_FRAMES))) { warmBaskets(); pic('cheek'); }
   for (const n of ['canopy', 'bigLeaf', 'bigHole', 'dark', 'shutRoof', 'vine', 'tie', ...(pull ? ['earth'] : []), ...(stays ? ['stays', 'shade', 'deep'] : []), 'beam', 'bit', 'eyes', ...new Set([...who].filter((n) => n in ROOF_FRAMES)), ...(pull ? ['heronPull', 'turtlePull'] : [])] as RoofFrame[]) for (let i = 0; i < ROOF_FRAMES[n].n; i++) pic(n, i);
 }
@@ -380,5 +384,3 @@ export function drawShade(ctx: G, x: number, y: number, r: number, foot: number,
   if (!c || k <= 0) return;
   ctx.globalAlpha = g * k; ctx.drawImage(c, x - r, y, r * 2, foot - y); ctx.globalAlpha = g;
 }
-
-void loadFriends().then(() => baked.clear());

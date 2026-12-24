@@ -61,7 +61,7 @@ test('one Dot at a time: her place by him never reaches a stretch where she sits
 
 test('BACK AND UP: the wall is over any double jump, the crate is behind him, and from it one jump is enough', () => {
   for (const s of SETTINGS) {
-    const { wall } = MARKS_65[s], [c0, c1, cu] = wall.crate;
+    const { wall } = MARKS_65[s], [c0, c1, cu] = wall.crateAt;
     assert.ok(wall.top - wall.floor > DOUBLE_RISE + 20, 'never from the floor');
     assert.ok(c1 < wall.x - 80 && c0 > wall.x - 300, 'over his shoulder, on the same upright screen');
     assert.ok(cu - wall.floor < DOUBLE_RISE - 40 && wall.top - cu < JUMP_RISE - 6, 'up onto it, and on');
