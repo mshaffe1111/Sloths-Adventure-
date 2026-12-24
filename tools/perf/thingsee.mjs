@@ -27,7 +27,9 @@ for (let i = 0; i < 100; i++) { try { if ((await fetch(`http://127.0.0.1:${port}
 const browser = await chromium.launch({ args: ['--disable-accelerated-2d-canvas'] }), START = 9, VIEW = { upright: { width: 400, height: 880 }, sideways: { width: 880, height: 400 } };
 /** what a whole one shows is about 4,000 px for a flag and its ring, 2,200 for a heart, 1,300 for a petal, each with its glow: under a quarter of it is hidden, under half is to be looked at */
 const WHOLE = { flag: 4000, heart: 2200, petal: 1300 };
-const verdict = (r, t) => { const w = WHOLE[t.what] ?? 400; return r.none ? 'NO FLOOR NEAR' : r.area < w / 4 || r.strong < 30 ? 'RED' : r.area < w / 2 || r.strong < 45 ? 'LOOK' : 'ok'; };
+/** (on a bright sky its ring hardly shows: a level's own better quarter says what a whole one is there, down to a third of the usual; under that, all of them are hidden, not pale) */
+const own = (rows, what) => { const a = rows.filter((q) => q.what === what && q.area !== undefined).map((q) => q.area).sort((x, y) => x - y), w = WHOLE[what] ?? 400; return a.length < 4 ? w : Math.min(w, Math.max(w / 3, a[Math.floor(a.length * 0.75)])); };
+const verdict = (r, t, w = WHOLE[t.what] ?? 400) => { return r.none ? 'NO FLOOR NEAR' : r.area < w / 4 || r.strong < 30 ? 'RED' : r.area < w / 2 || r.strong < 45 ? 'LOOK' : 'ok'; };
 let reds = 0, failed = 0; const all = [];
 async function one(stage, shape, setting) {
   const ctx = await browser.newContext({ viewport: VIEW[shape], deviceScaleFactor: 1, isMobile: true, hasTouch: true }); await ctx.route(/script\.google\.com/, (r) => r.abort());
@@ -51,10 +53,15 @@ async function one(stage, shape, setting) {
     let r = await page.evaluate((i) => window.__thingsee.look(i), t.i), v = verdict(r, t);
     // (its pictures may still be on their way: a moment, and again; then from another place)
     for (let k = 0; k < 4 && v === 'RED'; k++) { await sleep(250); r = await page.evaluate(([i, n]) => window.__thingsee.look(i, n), [t.i, k > 1 ? 1 : 0]); v = verdict(r, t); }
-    // (its own piece draws it, by its own row: taken out of the engine's list it is there all the same. Said, not judged; look at its still)
-    if (v === 'RED' && t.own) v = 'its own';
     rows.push({ ...t, ...r, verdict: v });
-    if (v === 'RED' || v === 'LOOK' || v === 'its own') { if (v !== 'its own') console.log(v, tag, t.say, `x ${t.x}, y ${t.y}: ${r.area} px of it, ${r.strong} strong, from ${r.at}`); if (arg('--shots', '')) fs.writeFileSync(path.join(out, `${stage}-${shape}-${setting}-${t.say.replace(/\W+/g, '-')}.jpg`), Buffer.from((await page.evaluate(() => window.__thingsee.still())).split(',')[1], 'base64')); }
+    if (v !== 'ok' && arg('--shots', '')) fs.writeFileSync(path.join(out, `${stage}-${shape}-${setting}-${t.say.replace(/\W+/g, '-')}.jpg`), Buffer.from((await page.evaluate(() => window.__thingsee.still())).split(',')[1], 'base64'));
+  }
+  const whole = Object.fromEntries([...new Set(rows.map((q) => q.what))].map((k) => [k, own(rows, k)]));
+  for (const q of rows) if (!q.waits) {
+    q.verdict = verdict(q, q, whole[q.what]);
+    // (its own piece draws it, by its own row: taken out of the engine's list it is there all the same. Said, not judged; look at its still)
+    if (q.verdict === 'RED' && q.own) q.verdict = 'its own';
+    if (q.verdict === 'RED' || q.verdict === 'LOOK') console.log(q.verdict, tag, q.say, `x ${q.x}, y ${q.y}: ${q.area} px of about ${Math.round(whole[q.what])}, ${q.strong} strong, from ${q.at}`);
   }
   const n = (k) => rows.filter((r) => r.verdict === k).length, kinds = [...new Set(rows.map((r) => r.what))].map((k) => `${rows.filter((r) => r.what === k).length} ${k}`).join(', ');
   reds += n('RED'); if (gray) { console.log('GRAY', tag, 'still wears the gray look'); if (arg('--gray', '') !== 'ok') reds++; }

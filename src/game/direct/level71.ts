@@ -131,7 +131,7 @@ export function build71(s: Setting, from: Start71 = 'foot'): DirectLayout {
         ],
         cracks: V.tiles.map(([a, b, up]) => ({ x0: CUT + a, x1: CUT + b, y: G - up, lands: G + V.deep, home: { x: CUT + V.home, y: G } })),
       },
-      // (5: far off in an old tree the great face, asleep, behind him all the way along the light)
+      // (5: far off under an old broken tree 7-7's great hand, asleep in its roots, behind him all the way along the light)
       ...seven.slice(4).map((b, k) => (k ? b : { ...b, afar: [{ what: 'sleeper' as const, x: IN + SEVEN.five.face + 330, y: G + 6, par: 0.55, from: CUT + V.end - 60, to: IN + SEVEN.five.gate + 260 }] })),
       {
         name: 'W the wall', x0: WX, x1: JX, flags: [{ x: WX + 60, floor: G }],

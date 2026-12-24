@@ -9,6 +9,7 @@ import { golemBack, golemBeam, golemChest, golemFloor, golemPacket, golemPlace, 
 import { HUD_BAND, PORTRAIT_VIEW_W } from '../cameraFollow.ts';
 import { controlStyle } from '../controlPrefs.ts';
 import { heartRow } from '../heartRow.ts';
+import { FONT_DISPLAY } from '../fonts.ts';
 import { padClear } from '../padControl.ts';
 import { COPY, type CopyRow } from '../copyHand.ts';
 import { GolemFight, POKEY_SAYS, RUNE, type FightRow, type Landed } from '../golemFight.ts';
@@ -23,6 +24,13 @@ import { COPY_HAND_PIECE, CopyHandPiece } from './copyHandPiece.ts';
 
 const C = { asleep: '#4f5663', lit: '#5ee0d0', glow: '#5ee0d033', dark: '#191b21', wave: '#cfc6ae', bits: '#b9b09a' };
 interface Bit { x: number; y: number; vx: number; vy: number; t: number }
+/** a place he has knocked on: a round stone gone gold, its number cut into it in the game's own hand (SCOUT-W6, 12-24: in a page's font it looked like another game's coin) */
+function goldStone(g: CanvasRenderingContext2D, x: number, y: number, n: number, lit: boolean) {
+  const disc = (r: number, f: string, dy = 0) => { g.fillStyle = f; g.beginPath(); g.arc(x, y + dy, r, 0, 7); g.fill(); };
+  disc(20.5, C.dark); disc(18.5, lit ? '#e9c987' : '#b5853a'); disc(17, lit ? '#fff3d0' : '#f3c566', -1); disc(13.5, lit ? '#f1d79b' : '#cf9d4b'); disc(13, lit ? '#fff9e8' : '#ffd98a', 1);
+  g.font = `400 20px ${FONT_DISPLAY}`; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillStyle = '#ffffffb0'; g.fillText(String(n), x, y + 2.4); g.fillStyle = '#4a3416'; g.fillText(String(n), x, y + 1);
+}
 /** (two things of the hand's own piece that have no door: how he lies as he rides a slab down, and its arm, drawn again over the storey under the floor) */
 interface Inside { roll: { vx: number; up: boolean }; itch: unknown }
 /** SCOUT-W7's line, accepted by the lead (12-23, 6:34 PM): the first thing he has ever said without a stop in it */
@@ -113,6 +121,8 @@ export class GolemPiece extends CopyHandPiece {
     this.wasDown = below;
     if (two && H) for (const q of due) if (below.has(q) && q.at - it.t < COPY.goes + dt) q.y = H.fromAbove(q.k, q.k === 'punch' ? q.x + q.f * COPY.fist : q.x) ? F0 : F0 + this.fight.row.under!.deep;
     super.step(dt, host);
+    // (he has come down for nothing too often: this time his fist goes to the place itself, and the ring on the floor with it, from the start)
+    if (two && H?.helps) for (const q of it.todo) if (q.k === 'punch' && !due.includes(q) && q.y > F0 + 60) { const x = it.comesAt(q), to = H.aim(x); if (to !== x) { q.x += to - x; this.told.push({ t: it.t, what: 'he is helped' }); } }
     // (what has left the list has landed, in its order; he can be hit by one of them at the most)
     const landed: Landed[] = due.filter((q) => !it.todo.includes(q)).map((q) => ({ k: q.k, x: q.x, f: q.f, hit: false, did: q.t, at: it.t }));
     if (landed.length && it.count.oofs > oofs) (landed.find((q) => Math.abs(it.comesAt(q) - p.x) < COPY.hits + 8) ?? landed[0]).hit = true;
@@ -537,7 +547,7 @@ export class GolemPiece extends CopyHandPiece {
       SAID.places.forEach(([px, up], q) => {
         const [x, y] = at(px, up), i = S.knocks.findIndex((k) => k.q === q), asks = S.asks.includes(q), beat = 0.5 + 0.5 * Math.sin(this.pulse * 3 + q);
         if (asks) { ctx.fillStyle = i >= 0 ? '#ffd98a55' : C.glow; ctx.beginPath(); ctx.arc(x, y, 30 + 4 * beat, 0, 7); ctx.fill(); }
-        if (i >= 0) { ctx.fillStyle = S.lit[q] ? '#fff6dc' : '#ffd98a'; ctx.beginPath(); ctx.arc(x, y, 19, 0, 7); ctx.fill(); ctx.strokeStyle = C.dark; ctx.lineWidth = 2; ctx.stroke(); ctx.fillStyle = C.dark; ctx.font = "700 21px 'Outfit', sans-serif"; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(String(i + 1), x, y + 1); return; }
+        if (i >= 0) { goldStone(ctx, x, y, i + 1, S.lit[q]); return; }
         if (golemPlace(ctx, x, y, 0)) { if (asks) { ctx.strokeStyle = C.lit; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(x, y, 24, 0, 7); ctx.stroke(); } return; }
         ctx.strokeStyle = asks ? C.lit : '#3f4753'; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(x, y, 19, 0.7, 5.6); ctx.stroke(); ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(x, y, 7, 0, 7); ctx.stroke();
       });

@@ -29,6 +29,8 @@ const pens = (ctx: CanvasRenderingContext2D) => {
 export class CopyHandPiece implements StagePiece {
   readonly kind = 'copyHand';
   readonly layers: readonly PieceLayer[] = ['world', 'front'];
+  /** (its hall is the whole picture) */
+  readonly paintsOver = 'world' as const;
   get limp() { return this.it.rolled > 1e-9; }
   /** its breath is heard (the toy's switch) */
   static breathes = true;
