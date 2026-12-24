@@ -4,6 +4,7 @@
  *   a carving            the dimmed hall behind it, a small picture enlarged, through the plain filter, and what is covered of it not drawn (pictures/pictureRun.ts)
  *   the ground           painted anew once the view is quite still, one square a frame, not while it creeps (protoArt.ts drawGroundChunks)
  *   the whole world     through the plain filter (plainDraw.ts), while a world px is about a px of the screen or more (engine.ts render, leanFilter); Pokey keeps the finest, he asks for it himself
+ *   the edge shade       upright the right way round, clear where he stands, and only its top and foot drawn (scenery.ts vigRings): brighter, and a full-screen picture less
  * A px here and there comes out a step or two different, so a level that is live is not lean till it is looked at. One that does not say so is drawn as ever, to the px.
  */
 let lean = false;
