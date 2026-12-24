@@ -223,7 +223,7 @@ import { SILK } from './w5Pads.ts'; // (ENG-W5E)
 import { newQuiet, stepQuiet, type QuietState } from './quietPlace.ts';
 import { DotRun } from './dotFlightRun.ts';
 import { SlideRun } from './w7SlideRun.ts';
-import { setLean } from './lean.ts'; // (ENG-LIGHT)
+import { isLean, leanFilter, setLean } from './lean.ts'; // (ENG-LIGHT)
 import { drawJarMeter, jarFrame, jarHeroImage, LanternRun } from './w8LanternRun.ts';
 import { LANTERN_LINES, LANTERN_NIGHT, LANTERN_VIEW, TREE_CROWN } from './w8Lantern.ts';
 import { MeecaPlay, MEECA_REACH, type MeecaControls } from './meecaPlay.ts';
@@ -296,7 +296,7 @@ import { releaseDecorPics } from './envKit.ts';
 import { trunkHides } from './greatTreeArt.ts'; // ENG-W5G
 import { setBackdropHidden, type Hidden } from './backdropOpen.ts';
 import { backdropBox } from './backdrop.ts';
-import { bushHeight, drawBranchArt, drawBushArt, drawEarthWall, earthWallCovers, setLianaTops, drawCurtainArt, drawHollowArt, drawProtoScene, drawSeedArt, groundCoverTop, hasKit, releaseGroundChunks, paintedKitEnabled, setDecoTrunks, setDepthView, setGroundPaint, setKitWorld, setOpenWaterBanks, setRockLooks, setGroundLook, setBoughJoins, paintedPlatforms, protoArtReady, type ProtoSceneState , setGroundStacks, riverLid, riverUnderside, drawKitColumn, setClimbFeet, stackViewFloor } from './protoArt.ts';
+import { bushHeight, drawBranchArt, drawBushArt, drawEarthWall, earthWallCovers, setLianaTops, drawCurtainArt, drawHollowArt, drawProtoScene, hidesFloors, drawSeedArt, groundCoverTop, hasKit, releaseGroundChunks, paintedKitEnabled, setDecoTrunks, setDepthView, setGroundPaint, setKitWorld, setOpenWaterBanks, setRockLooks, setGroundLook, setBoughJoins, paintedPlatforms, protoArtReady, type ProtoSceneState , setGroundStacks, riverLid, riverUnderside, drawKitColumn, setClimbFeet, stackViewFloor } from './protoArt.ts';
 import { dressFeet } from './columnDress.ts';
 import { drawPorchPosts, porchPosts, type PorchPost } from './porchPosts.ts';
 import { drawFx, fxFrame, PARTICLE_TINTS } from './bossFx.ts';
@@ -996,7 +996,6 @@ export class GameEngine {
     inp.onVine = inp.onNet = true;
     inp.update(dt);
     run.step(dt, inp.pictureWay(thumb), inp.pictureTap(thumb));
-    this.markPicture(run.phase !== 'out' && run.phase !== 'over');
     this.markPicture(run.phase !== 'out' && run.phase !== 'over');
     if (run.phase !== 'over') return;
     this.closePicture();
@@ -10447,6 +10446,7 @@ export class GameEngine {
 
     // Clean viewport clearing to prevent any screen flicker or ghosting
     ctx.clearRect(0, 0, this.camera.viewportWidth, this.camera.viewportHeight);
+    if (isLean()) ctx.imageSmoothingQuality = leanFilter(this.canvas.width / this.camera.viewportWidth); // (ENG-LIGHT's lean, DIRECT-58)
     if (this.picture?.run.full && this.pictureBack) {
       this.drawPicture(ctx);
       ctx.restore();
@@ -10550,6 +10550,7 @@ export class GameEngine {
     const snap = dpr * this.zoom;
     ctx.translate(-snapCam(this.camera.x, snap) + shakeX, -snapCam(this.camera.y, snap) + shakeY);
 
+    if (this.pieces.length) drawPieces(this.pieces, ctx, 'wall', this.pieceHost); // (ENG-W6LEAF: behind the flags and all)
     // (none where no bank is painted over a drop: it is the shade that hides one behind a web's leaves)
     if (!this.currentStage.boughMist) this.w5?.drawAir(ctx, { x0: this.camera.x - 20, x1: this.camera.x + vw + 20, y1: this.camera.y + vh + 20 }, this.platforms, dropFloor(this.currentStage), this.currentStage.crown ? this.currentStage.spawnY - this.currentStage.crown.from : undefined); // (ENG-W5E)
     // (ENG-LIGHT: on World 5's direct levels, what is painted behind an open drop sinks into mist)
@@ -10601,11 +10602,13 @@ export class GameEngine {
     // Render In-World Trees, Vines and Platforms
     // (the world's glows are drawn from the baked copy nearest their size on the screen, at this frame's scale: glow.ts)
     glowView(ctx, dpr * this.zoom);
+    // (ENG-W6LEAF: a piece that paints its own floors over the whole view hides these: no ground, no ledge, no plant on it and no weather of the backdrop's is painted. A climbed tower: 100 pictures a frame)
+    const ownFloors = hidesFloors(this.solidWater(), this.camera.x, this.camera.y, this.camera.viewportWidth, this.camera.viewportHeight);
     if (ownScene && lair) drawLairObjects(ctx, lair, this.platforms, this.vines, this.currentStage.trees, this.camera, this.gameTime);
     else renderWorldObjects(
       ctx,
       world.id,
-      this.withoutPaintedLogs(world.id, this.paintKit && protoArtReady() ? this.paintedPlats : this.drawPlats),
+      ownFloors ? [] : this.withoutPaintedLogs(world.id, this.paintKit && protoArtReady() ? this.paintedPlats : this.drawPlats),
       this.paintKit && protoArtReady() ? this.swingVines : this.drawnVines,
       this.paintKit && protoArtReady() ? [] : this.currentStage.trees,
       this.camera,
@@ -10666,7 +10669,7 @@ export class GameEngine {
     if (w8set) drawW8Decor(ctx, w8set, this.platforms, { x0: this.camera.x, x1: this.camera.x + this.camera.viewportWidth });
     setDepthView(this.camera.viewportHeight);
     if (this.w5) this.protoScene.barkAt = (x) => this.w5?.barkAt(x) ?? null; // (ENG-W5E: its climbs' trunks in the evening's light)
-    if (!(paintedGround && drawProtoScene(ctx, this.platforms, this.currentStage.trees, this.proto?.ladders ? this.swingVines : this.plainVines, this.gameTime, { x0: this.camera.x, x1: this.camera.x + this.camera.viewportWidth, y0: this.camera.y, y1: this.camera.y + this.camera.viewportHeight + 60 }, this.protoScene, drawBack)))
+    if (!(paintedGround && drawProtoScene(ctx, ownFloors ? [] : this.platforms, this.currentStage.trees, this.proto?.ladders ? this.swingVines : this.plainVines, this.gameTime, { x0: this.camera.x, x1: this.camera.x + this.camera.viewportWidth, y0: this.camera.y, y1: this.camera.y + this.camera.viewportHeight + 60 }, this.protoScene, drawBack)))
       for (const lg of this.pushLogs) if (this.onScreen(lg.x + lg.width / 2, lg.y, 200)) drawPushLog(ctx, lg, this.gameTime);
     this.feel?.drawWorld(ctx, this.gameTime, { x0: this.camera.x, x1: this.camera.x + this.camera.viewportWidth });
     if (this.clusters.length) drawClusters(ctx, this.clusters, this.vines, this.camera.x, this.camera.x + this.camera.viewportWidth);
@@ -11118,7 +11121,7 @@ export class GameEngine {
       if (this.openW) setWeatherFloor(this.openAirTop); // (ENG-SWIM: no firefly under the ground or the water)
       // (a gray toy has none of the world's hanging vines, leaves or shade in front of it either: pieces/grayPiece.ts)
       if (this.openW && skyHour()) setHangLift(this.openHang);
-      if (!this.currentStage.gray && !this.stroke?.bareAir) renderOverlay(ctx, world.id, this.camera.x, this.camera.viewportWidth, this.camera.viewportHeight, this.gameTime, this.quality > 0, ownScene, false);
+      if (!this.currentStage.gray && !ownFloors && !this.stroke?.bareAir) renderOverlay(ctx, world.id, this.camera.x, this.camera.viewportWidth, this.camera.viewportHeight, this.gameTime, this.quality > 0, ownScene, false);
       if (this.openW) setWeatherFloor(null);
       setHangLift(null);
     }
@@ -11382,7 +11385,7 @@ export class GameEngine {
     // (every way up, leaning on the ledges' fronts: spire/spireClimb.ts)
     drawSpireClimbs(w, this.vines, view);
     this.w4?.drawUnder(w, view);
-    if (this.pieces.length) { drawPieces(this.pieces, w, 'under', this.pieceHost); drawPieces(this.pieces, w, 'back', this.pieceHost); }
+    if (this.pieces.length) { drawPieces(this.pieces, w, 'wall', this.pieceHost); drawPieces(this.pieces, w, 'under', this.pieceHost); drawPieces(this.pieces, w, 'back', this.pieceHost); }
     this.w4?.drawBack(w, t, view, this.currentStage.zones ?? [], this.platforms);
     drawZoneBases(w, this.currentStage.zones, { x: this.camera.x, y: this.camera.y, w: vw, h: vh }, t);
     if (this.ropes.length) drawRopes(w, this.ropes, t, { load: this.ropeLoad.amt > 0 ? this.ropeLoad : undefined });

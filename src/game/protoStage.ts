@@ -5198,7 +5198,7 @@ export function buildKapok(config: LevelConfig, seed: number, grotto = false, cl
   // is taken away, and its gap closed instead where it can be. The rules above keep most clear; this catches the rest)
   if (catches.length) {
     let g: CheckGraph | null = null;
-    validateStage(out as unknown as GeneratedStage, { inspect: (q) => (g = q) });
+    validateStage(out as unknown as GeneratedStage, { inspect: (q) => (g = q), parts: false }); // (parts: ENG-W6HERD, while it builds a floor stays one)
     const graph = g as CheckGraph | null;
     if (graph) {
       const ck = new Map<string, { plat: number; planks: [number, number] }>(
