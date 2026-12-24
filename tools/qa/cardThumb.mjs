@@ -10,7 +10,7 @@ import fs from 'node:fs';
 import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const [port = '5390', out = '', onlyShape, onlyStyle] = process.argv.slice(2), STAGE = '4-3', wait = (p, ms) => p.waitForTimeout(ms);
-const CARDS = [['info', 'Dot'], ['teach', 'Dot'], ['must', 'Dot'], ['danger', 'Dot'], ['goal', 'Dot'], ['struggle', 'Dot'], ['journal', 'Dot'], ['story', 'Dot'], ['story', 'Pokey'], ['story', 'Petal'], ['story', 'Flicker']];
+const CARDS = [['info', 'Dot'], ['teach', 'Dot'], ['must', 'Dot'], ['danger', 'Dot'], ['goal', 'Dot'], ['struggle', 'Dot'], ['journal', 'Dot'], ['story', 'Dot'], ['story', 'Pokey'], ['story', 'Petal']]; // (Flicker's is put away here: since World 6 a voice needs its speaker on the stage, speaker.ts speakerOn, and he is not on 4-3)
 let red = 0, all = 0;
 const say = (ok, what) => { all++; if (!ok) { red++; console.log('  RED ', what); } };
 const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] });
