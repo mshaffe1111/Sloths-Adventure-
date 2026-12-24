@@ -34,7 +34,7 @@ const ROAD: DreamRow = {
   ],
   dream: [
     [560, 740, 320], [940, 660, 330], [2040, 690, 240],
-    /* up through the crown, and down to its flower */ [2690, 610, 190], [2960, 520, 180], [3150, 660, 170], [3297, 830, 150],
+    /* up through the crown, and down to its flower */ [2670, 640, 215], [2960, 570, 180], [3150, 660, 170], [3297, 830, 150],
     /* over the gap */ [3600, 690, 300], [3990, 610, 245], [4355, 830, 150],
     /* past the first flower and under the second to the fruit, over the place he needs; and on to the third, over a hole */ [4860, 690, 190], [5100, 775, 110], [5230, 780, 215], [5490, 740, 120], [5630, 760, 170], [5870, 850, 110], [6010, 930, 150],
   ],
@@ -46,7 +46,7 @@ const ROAD: DreamRow = {
   mist: 1450,
   hill: {
     x: HX, y: HY, k: K,
-    boughs: [[5770, 500, 1500, 400], on(98, 143, 190), on(84, 131, 170), on(68, 119, 170), on(52, 107, 170), on(36, 95, 170), on(24, 83, 170), /* his hip: who slips off his back lands here, and not at his feet */ on(17, 116, 210), on(36, 71, 170), on(50, 59, 170), on(64, 45, 160)],
+    boughs: [[5770, 500, 1500, 400], on(98, 143, 190), on(84, 131, 170), on(68, 119, 170), on(52, 107, 170), on(39, 95, 170), on(31, 83, 170), /* his hip: who slips off his back lands here, and not at his feet */ on(17, 116, 214), on(36, 71, 170), on(50, 59, 170), on(64, 45, 160)],
     lid: on(98, 31, 170), wakes: [6650, 400],
   },
 };
