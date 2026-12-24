@@ -21,7 +21,7 @@ Nothing he stands on moves. Two things to know:
 
 ## Checked
 - 158 of 158 tests (halls, brow, draw counts, rock looks, terrain); type check clean; the shipping build and its size check pass.
-- Draw check 7-59, gray off: PASS. Sideways 6.0 screens and 220 stamps, upright 4.6 and 138 (limits 7.5 and 400). It never gets to the brow, so I counted that by hand: at most 5.5 screens and 236 stamps.
+- Draw check 7-59, gray off: PASS. Sideways 6.0 screens and 199 stamps, upright 4.6 and 135 (limits 7.5 and 400). It never gets to the brow, so I counted that by hand: at most 5.5 screens and 236 stamps.
 
 ## Not done
 - Nobody has played it in paint; the pictures are stills.

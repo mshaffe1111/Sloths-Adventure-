@@ -1,6 +1,5 @@
-diff -ru a/src/game/browArt.ts b/src/game/browArt.ts
---- a/src/game/browArt.ts	2026-12-24 18:43:10.743285668 +0000
-+++ b/src/game/browArt.ts	2026-12-24 18:43:10.749208049 +0000
+--- a/src/game/browArt.ts
++++ b/src/game/browArt.ts
 @@ -1,5 +1,6 @@
 -/** THE BROW, DRAWN GRAY (brow.ts; pieces/browRoom.ts): SCOUT-W7's drawing (design/v2/w7-brow-page/brow.js, af4694d67), x and y from the middle of the face's top at rest. Stand-ins */
 +/** THE BROW, DRAWN (brow.ts; pieces/browRoom.ts) in his own stone (holdStone.ts; ART-W6). Till that picture is in, gray: SCOUT-W7's drawing (design/v2/w7-brow-page/brow.js, af4694d67), x and y from the middle of the face's top at rest. Stand-ins */
@@ -105,9 +104,8 @@ diff -ru a/src/game/browArt.ts b/src/game/browArt.ts
    box(c, x, 0, FACE.hall / 2 - BROW.half, LEDGE.deep, 6, '#5c6473', GD); c.fillStyle = '#8390a3'; c.fillRect(x + 3, 0, FACE.hall / 2 - BROW.half - 6, 5);
  }
  /** where the petal hangs: over the right spot (px from the middle, and up from the face) */
-diff -ru a/src/game/hall.ts b/src/game/hall.ts
---- a/src/game/hall.ts	2026-12-24 18:43:10.749208049 +0000
-+++ b/src/game/hall.ts	2026-12-24 18:43:10.754953400 +0000
+--- a/src/game/hall.ts
++++ b/src/game/hall.ts
 @@ -398,17 +398,24 @@
  /** a hall in a level (direct/lay.ts Beat.golemHalls): its left wall's x and its top floor's y, and how long the passages outside its two doors are */
  export interface HallPlace extends HallRow { x: number; y: number; pass: readonly [number, number] }
@@ -148,9 +146,8 @@ diff -ru a/src/game/hall.ts b/src/game/hall.ts
    const palms = r.cols.map((_, c) => { let a = 0, b = PW as number; for (const q of r.part ?? []) if (q[0] === c) { if (q[2] > PW - q[3]) b = Math.min(b, q[2]); else a = Math.max(a, q[3]); } return add({ x: r.x + left(c) + a, y: r.y, width: b - a, height: HALL.deep, type: 'solid', style: 'moss_stone', art: 'kit', broken: true } as Omit<Platform, 'id'>).id; });
    return { ...r, walls, posts, lids, palms, plats: r.cols.flatMap((a, c) => a.map((g) => add({ x: r.x + left(c), y: r.y + g * FH, width: PW, height: HALL.deep, type: 'solid', style: 'moss_stone', art: 'kit' } as Omit<Platform, 'id'>).id)) };
  }
-diff -ru a/src/game/hallArt.ts b/src/game/hallArt.ts
---- a/src/game/hallArt.ts	2026-12-24 18:43:10.735327126 +0000
-+++ b/src/game/hallArt.ts	2026-12-24 18:43:10.743285668 +0000
+--- a/src/game/hallArt.ts
++++ b/src/game/hallArt.ts
 @@ -1,12 +1,14 @@
  /**
 - * THE GOLEM'S HALL, DRAWN GRAY (hall.ts; pieces/hallPiece.ts): SCOUT-W7's figures from the gray page (design/v2/w7-halls-page, b87c687f1), in the hall's own px. Stand-ins: the
@@ -336,15 +333,14 @@ diff -ru a/src/game/hallArt.ts b/src/game/hallArt.ts
    for (let i = 0; i < 5; i++) dot(c, q.x + Math.cos(i * 1.257 + turn) * 7.5 * k, y + Math.sin(i * 1.257 + turn) * 7.5 * k * flat, 5.6 * k, 5.6 * k * (floor ? 0.7 : 1), '#ff9ec4');
    dot(c, q.x, y, 4 * k, 4 * k * (floor ? 0.7 : 1), '#ffe9a0');
    c.globalAlpha = 1;
-diff -ru a/src/game/pieces/browRoom.ts b/src/game/pieces/browRoom.ts
---- a/src/game/pieces/browRoom.ts	2026-12-24 18:43:10.779391129 +0000
-+++ b/src/game/pieces/browRoom.ts	2026-12-24 18:43:10.784672675 +0000
+--- a/src/game/pieces/browRoom.ts
++++ b/src/game/pieces/browRoom.ts
 @@ -121,12 +121,12 @@
    }
  
    draw(c: CanvasRenderingContext2D, host: PieceHost) {
 -    const s = this.run, his = host.player.x - this.at.x;
-+    const s = this.run, his = host.player.x - this.at.x, v = host.view, see = [v.x - this.at.x - 4, v.x + v.w / v.zoom - this.at.x + 4, v.y - this.at.y - 4, v.y + v.h / v.zoom - this.at.y + 4];
++    const s = this.run, his = host.player.x - this.at.x, v = host.view, see = [v.x - this.at.x - 4, v.x + v.w - this.at.x + 4, v.y - this.at.y - 4, v.y + v.h - this.at.y + 4];
      c.save();
      c.translate(this.at.x, this.at.y);
 -    drawBrow(c, s, this.look, his);
@@ -355,9 +351,8 @@ diff -ru a/src/game/pieces/browRoom.ts b/src/game/pieces/browRoom.ts
      s.three.forEach((q, i) => drawSentry(c, {
        i, x: q.x, f: s.done || !this.coming ? (his < q.x ? -1 : 1) : 1, wait: 0, goes: q.goes, look: s.back > 0.5 ? 1 : s.back > 0 || waits(s) ? 2 : 0, lookT: 0, round: 0, hop: 9,
        // (the moss goes up a second time, and stays up)
-diff -ru a/src/game/pieces/hallPiece.ts b/src/game/pieces/hallPiece.ts
---- a/src/game/pieces/hallPiece.ts	2026-12-24 18:43:10.773798938 +0000
-+++ b/src/game/pieces/hallPiece.ts	2026-12-24 18:43:10.779391129 +0000
+--- a/src/game/pieces/hallPiece.ts
++++ b/src/game/pieces/hallPiece.ts
 @@ -352,11 +352,11 @@
        return;
      }
@@ -368,13 +363,12 @@ diff -ru a/src/game/pieces/hallPiece.ts b/src/game/pieces/hallPiece.ts
        ctx.save();
        ctx.translate(r.x, r.y);
 -      drawHall(ctx, r, s, k === this.now ? this.eyes : SHUT, host.player.x - r.x);
-+      drawHall(ctx, r, s, k === this.now ? this.eyes : SHUT, host.player.x - r.x, [v.x - r.x - 4, v.x + v.w / v.zoom - r.x + 4, v.y - r.y - 4, v.y + v.h / v.zoom - r.y + 4]);
++      drawHall(ctx, r, s, k === this.now ? this.eyes : SHUT, host.player.x - r.x, [v.x - r.x - 4, v.x + v.w - r.x + 4, v.y - r.y - 4, v.y + v.h - r.y + 4]);
        if (k === this.now) for (const q of this.palms.list) drawPalm(ctx, r, q, s.t);
        for (const q of [...s.three].sort((a, b) => a.x - b.x)) drawSentry(ctx, q, (wayAt(r, s, q.x) ?? s.g * HALL.floor) - hopOf(q), s.t);
        ctx.restore();
-diff -ru a/src/game/protoArt.ts b/src/game/protoArt.ts
---- a/src/game/protoArt.ts	2026-12-24 18:43:10.767327128 +0000
-+++ b/src/game/protoArt.ts	2026-12-24 18:43:10.799327130 +0000
+--- a/src/game/protoArt.ts
++++ b/src/game/protoArt.ts
 @@ -1891,7 +1891,8 @@
      if (groundLook === 'bough' && boughPiece(p)) out.add(p.id);
      else if (p.push) out.add(p.id);
@@ -385,9 +379,8 @@ diff -ru a/src/game/protoArt.ts b/src/game/protoArt.ts
      // (a hollow log: Matt's painted hollow log, w1NewArt.ts)
      else if (p.hollow) out.add(p.id);
      // (a cut World 1 piece: the art director's, w1CutArt.ts)
-diff -ru a/src/game/rockLooks.ts b/src/game/rockLooks.ts
---- a/src/game/rockLooks.ts	2026-12-24 18:43:10.754953400 +0000
-+++ b/src/game/rockLooks.ts	2026-12-24 18:43:10.760810853 +0000
+--- a/src/game/rockLooks.ts
++++ b/src/game/rockLooks.ts
 @@ -18,7 +18,7 @@
  
  /** a rock the painted layer draws (drawProtoScene: a 50-unit moss stone, or art 'rock'): the drawn ground leaves it alone (terrain.ts),
@@ -397,9 +390,8 @@ diff -ru a/src/game/rockLooks.ts b/src/game/rockLooks.ts
  
  /** the kit boulder of whatever world is drawing (its own kit, or World 1's) */
  export const KIT_BOULDER = 'kit#boulder';
-diff -ru a/src/game/terrain.ts b/src/game/terrain.ts
---- a/src/game/terrain.ts	2026-12-24 18:43:10.760810853 +0000
-+++ b/src/game/terrain.ts	2026-12-24 18:43:10.767234454 +0000
+--- a/src/game/terrain.ts
++++ b/src/game/terrain.ts
 @@ -1507,7 +1507,7 @@
      if (p.push) return { drawn: 'painted push', bodyBottom: base };
      if (p.hollow) return { drawn: 'painted hollow log', bodyBottom: base };

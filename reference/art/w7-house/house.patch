@@ -1,0 +1,80 @@
+--- a/src/game/direct/lay.ts
++++ b/src/game/direct/lay.ts
+@@ -219,7 +219,7 @@
+ export type RailKind = 'oldThorn';
+ export type Animal = keyof typeof BODY;
+ 
+-export interface Floor { x0: number; x1: number; y: number; /** a ROOF (roofHold.ts): its underside stops his drawn head, as no other block's does */ roof?: true; style?: 'log' | 'moss_stone' | 'branch' | 'fungus_shelf'; /** a thin shelf this deep (px), not a block down to the bed */ thin?: number; /** (World 5) it hangs by silk from over the screen (Platform.hung): drawn only; 'board' (World 6): old boards on two lianas (plankWalk.ts) */ hung?: true | 'board'; /** [ENG-W6TIDE] (World 6) old boards on a thin floor, held up: by the wall beside it, or on posts down to the ground (boards.ts) */ boards?: true; /** [ENG-W6TIDE] (World 6) a wreck's wood, `thin` 90 or more: drawn as a ship's side, one with the hull it touches (hull.ts) */ hull?: true; /** a wall or the floor of a trough: laid by `troughs`, never by hand (trough.ts, ENG-W6A) */ trough?: true; /** (World 5) drawn as two old mossy stumps standing on the bough under it (Platform.art 'stumps') */ stumps?: true; /** (World 5's great tree) a limb is drawn along it (Beat.limbs, limbLine.ts): no look of its own */ limb?: true; /** (World 5) low between two banks, and plainly a floor: no pit's shade on it (Platform.lit) */ lit?: true; /** a CRUMBLING shelf (the engine's 'fragile': it breaks under him and grows back) */ crumble?: true; /** a crumbling one that is OLD PLANKS ON TWO ROPES (plankWalk.ts): looks and sound only, the hold and the rule are the same */ planks?: true; /** `planks` and a hung board: on old brown rope, never on leafy lianas (Platform.ropes). A number: tied there (y), to a wall or a wreck he can see */ ropes?: true | number; /** a crumbling shelf holds this long once he lands on it (seconds; absent: the engine's 1.1). Laid as Platform.hold (the hold only: never Platform.crumbleAfter, World 7's ruin tile). Checked: only on a crumbling shelf, more than 0, and on Easy never under 1.1 (Easy never harder) */ crumbleAfter?: number; /** a DARK LEDGE's faint glints along its lip (glint.ts, ENG-37A; 3-7): seen from afar in the dark, gone in a light */ glints?: true;
++export interface Floor { x0: number; x1: number; y: number; /** a piece draws it (Platform art 'kit'): 7-4's house (houseStone.ts) */ kit?: true; /** a ROOF (roofHold.ts): its underside stops his drawn head, as no other block's does */ roof?: true; style?: 'log' | 'moss_stone' | 'branch' | 'fungus_shelf'; /** a thin shelf this deep (px), not a block down to the bed */ thin?: number; /** (World 5) it hangs by silk from over the screen (Platform.hung): drawn only; 'board' (World 6): old boards on two lianas (plankWalk.ts) */ hung?: true | 'board'; /** [ENG-W6TIDE] (World 6) old boards on a thin floor, held up: by the wall beside it, or on posts down to the ground (boards.ts) */ boards?: true; /** [ENG-W6TIDE] (World 6) a wreck's wood, `thin` 90 or more: drawn as a ship's side, one with the hull it touches (hull.ts) */ hull?: true; /** a wall or the floor of a trough: laid by `troughs`, never by hand (trough.ts, ENG-W6A) */ trough?: true; /** (World 5) drawn as two old mossy stumps standing on the bough under it (Platform.art 'stumps') */ stumps?: true; /** (World 5's great tree) a limb is drawn along it (Beat.limbs, limbLine.ts): no look of its own */ limb?: true; /** (World 5) low between two banks, and plainly a floor: no pit's shade on it (Platform.lit) */ lit?: true; /** a CRUMBLING shelf (the engine's 'fragile': it breaks under him and grows back) */ crumble?: true; /** a crumbling one that is OLD PLANKS ON TWO ROPES (plankWalk.ts): looks and sound only, the hold and the rule are the same */ planks?: true; /** `planks` and a hung board: on old brown rope, never on leafy lianas (Platform.ropes). A number: tied there (y), to a wall or a wreck he can see */ ropes?: true | number; /** a crumbling shelf holds this long once he lands on it (seconds; absent: the engine's 1.1). Laid as Platform.hold (the hold only: never Platform.crumbleAfter, World 7's ruin tile). Checked: only on a crumbling shelf, more than 0, and on Easy never under 1.1 (Easy never harder) */ crumbleAfter?: number; /** a DARK LEDGE's faint glints along its lip (glint.ts, ENG-37A; 3-7): seen from afar in the dark, gone in a light */ glints?: true;
+   /** SOFT ground (World 5's rule, w5Kit.ts SOFT: a cushion, a moss bed): his eyes droop on it; stopped on it, he sits until he wiggles free */ soft?: true;
+   /** (World 7) one of the old court wall's carved stones lies on it (courtStone.ts, drawn by pieces/chairWallPiece.ts): looks only, the box is this floor's own */ stone?: 'gate' | 'shaft' | 'mass' }
+ /** a root under the roof: its two ends, the floor it hangs over and how far over it (the rope he hangs and creeps under) */
+@@ -1367,7 +1367,7 @@
+       }
+       if (f.boards || f.hull) { const no = f.hull ? hullFault(f) : boardsFault(f); if (no) throw new Error(`direct level ${config.id}: floor at x ${f.x0}..${f.x1} (y ${f.y}) in beat '${b.name}': ${no}`); } // [ENG-W6TIDE]
+       if (f.planks || f.hung === 'board' || f.ropes !== undefined) { const no = plankFault(f); if (no) throw new Error(`direct level ${config.id}: floor at x ${f.x0}..${f.x1} (y ${f.y}) in beat '${b.name}': ${no}`); } // (the plank walk)
+-      platforms.push({ id: pid++, x: f.x0, y: f.y, width: f.x1 - f.x0, height: f.thin ?? Math.max(L.height - f.y, GROUND_MIN), type: f.crumble ? 'fragile' : 'solid', style: f.style ?? 'log', ...(f.planks ? { planks: true, ownCrumbs: true } : {}), ...(f.ropes !== undefined ? { ropes: f.ropes } : {}), ...(f.hung ? { hung: f.hung } : {}), ...(f.stumps ? { art: 'stumps' } : f.limb ? { art: 'limb' } : f.boards || f.hull || f.trough ? { art: 'stilt', ...(f.hull || f.trough ? { hull: true } : {}) } : {}), ...(f.lit ? { lit: true } : {}), ...(f.crumble && f.crumbleAfter !== undefined ? { hold: f.crumbleAfter } : {}), ...(f.soft ? { soft: true } : {}), ...(f.roof ? { roof: true } : {}), ...(f.stone ? { stone: f.stone } : {}) } as Platform);
++      platforms.push({ id: pid++, x: f.x0, y: f.y, width: f.x1 - f.x0, height: f.thin ?? Math.max(L.height - f.y, GROUND_MIN), type: f.crumble ? 'fragile' : 'solid', style: f.style ?? 'log', ...(f.planks ? { planks: true, ownCrumbs: true } : {}), ...(f.ropes !== undefined ? { ropes: f.ropes } : {}), ...(f.hung ? { hung: f.hung } : {}), ...(f.stumps ? { art: 'stumps' } : f.limb ? { art: 'limb' } : f.boards || f.hull || f.trough ? { art: 'stilt', ...(f.hull || f.trough ? { hull: true } : {}) } : {}), ...(f.kit ? { art: 'kit' } : {}), ...(f.lit ? { lit: true } : {}), ...(f.crumble && f.crumbleAfter !== undefined ? { hold: f.crumbleAfter } : {}), ...(f.soft ? { soft: true } : {}), ...(f.roof ? { roof: true } : {}), ...(f.stone ? { stone: f.stone } : {}) } as Platform);
+       floorPlats.push(platforms[platforms.length - 1]);
+       if (f.boards || f.hull) (f.hull ? hullOwn : boardOwn).push(platforms[platforms.length - 1]); // [ENG-W6TIDE]
+       if (f.glints) glints.ledges.push({ x0: f.x0, x1: f.x1, y: f.y });
+--- a/src/game/direct/level74.ts
++++ b/src/game/direct/level74.ts
+@@ -99,8 +99,8 @@
+   const petals = all.flatMap((f) => !f.way ? [] : [...(f.bar ? [{ x: f.x + f.way * f.bar, floor: f.y - 2 * HEAD.r + 7, n: 1 }] : []), { x: f.x + f.way * (STEP - 6), floor: f.y + 60, n: 1 }]);
+   // (his flags: on the first landing, and on the floor before the hard place, 130 px toward its opening: ENG-W6BASKET)
+   const hard = all.length - 1;
+-  const row: HeadRow = { shut: true, path, end: { x: M, y: foot }, roll: HEAD.roll, second: SECOND_74, homes: [M - H.home, M + H.home], hollow: path[0].x - 190 };
+-  const ride: Omit<Beat, 'name' | 'x0' | 'x1'> = { floors, climbs: vines.map(({ from: _k, ...v }) => v), petals, heads: [row], says: SAYS_74.map(([on, text]) => ({ x: START_74, text, on, story: 'Pokey' as const })), flags: [{ x: landings[0].x + 200, floor: landings[0].y }, { x: all[hard - 1].x + (all[hard - 1].way || 1) * 130, floor: all[hard - 1].y }],
++  const row: HeadRow = { house: { left: 4440, right: 7600, top: H.y - 719, lip: { x: M + H.gap, y: lip }, mouth: { x: H.x - H.closed + 2, y: H.y - 396 } }, shut: true, path, end: { x: M, y: foot }, roll: HEAD.roll, second: SECOND_74, homes: [M - H.home, M + H.home], hollow: path[0].x - 190 };
++  const ride: Omit<Beat, 'name' | 'x0' | 'x1'> = { floors: floors.map((f) => ({ ...f, kit: true as const })), climbs: vines.map(({ from: _k, ...v }) => v), petals, heads: [row], says: SAYS_74.map(([on, text]) => ({ x: START_74, text, on, story: 'Pokey' as const })), flags: [{ x: landings[0].x + 200, floor: landings[0].y }, { x: all[hard - 1].x + (all[hard - 1].way || 1) * 130, floor: all[hard - 1].y }],
+     // THE TWO BODIES, their palms and the green vine (ENG-STEPFOOT's, twoBodies.ts)
+     twoBodies: { x: M, floor: foot, sky: lip },
+     // (and the great voice's word for this level, on the way out, past his last look back at the two of them: ENG-W6HERD's, litWord.ts)
+--- a/src/game/headRoll.ts
++++ b/src/game/headRoll.ts
+@@ -54,7 +54,7 @@
+ /** a second head: which floor it sleeps on, and how far along its open way from the landing (px; under 0: toward the closed end) */
+ export interface SecondHead { k: number; at: number }
+ /** `path`: the floors in their order; `end`: the last one, where it stops. On the first it lies asleep */
+-export interface HeadRow { path: HeadFloor[]; end: { x: number; y: number }; /** the second head; and where each of the two lies down on the last floor, one on either side of the landing (their middles, px) */ second?: SecondHead; homes?: readonly [number, number]; /** an empty bed on the first floor, in the second one's shape: its middle (px) */ hollow?: number;
++export interface HeadRow { /** the house all of it lies in, painted by the level's own floors and walls (houseStone.ts) */ house?: import('./houseStone.ts').HouseRow; path: HeadFloor[]; end: { x: number; y: number }; /** the second head; and where each of the two lies down on the last floor, one on either side of the landing (their middles, px) */ second?: SecondHead; homes?: readonly [number, number]; /** an empty bed on the first floor, in the second one's shape: its middle (px) */ hollow?: number;
+   /** a stopper in the first floor's open end, till the head pushes it out: whoever hops past the head asleep has not lost his ride */ shut?: true; /** how fast it rolls (px/s; unset HEAD.roll) */ roll?: number }
+ export interface HeadLaid extends HeadRow { /** the top he stands on, by its platform's id */ id: number; /** the stopper's */ plug?: number; /** the second one's top */ id2?: number; /** the stones that open, one a landing, in the path's order */ traps?: number[] }
+ export type HeadEvent = 'lean' | 'wakes' | 'waits' | 'goes' | 'drop' | 'land' | 'bump' | 'turns' | 'end' | 'sleeps' | 'edge' | 'meet' | 'bed' | 'eye' | 'yawn' | 'opens' | 'asks' | 'after' | 'calls';
+--- a/src/game/pieces/headPiece.ts
++++ b/src/game/pieces/headPiece.ts
+@@ -12,6 +12,7 @@
+ import { drawBreath, drawHead, drawHeadWindow } from '../headArt.ts';
+ import { drawBar, drawBed, drawLamps, drawPlug, drawPost, drawTrap, drawWallFace, loadHeadRound } from '../headRoundArt.ts';
+ import { drawRoller, loadTwoHeads, SEAT, twoHeadsReady } from '../twoHeadsArt.ts';
++import { drawHouse, drawHousePlain, houseOf, loadHouse, type House } from '../houseStone.ts';
+ import { HEAD_MOMENTS, headOpens } from '../headMoments.ts';
+ import { HEAD, Pair, shutOf, TWO, type Ball, type HeadEvent, type HeadLaid } from '../headRoll.ts';
+ 
+@@ -32,6 +33,8 @@
+   who: 0 | 1 = 0;
+   on: HeadOn = 'waits';
+   readonly log: HeadLog[] = [];
++  /** the house round it all */
++  private readonly house?: House; private readonly its: readonly Platform[] = [];
+   private readonly tops: Platform[];
+   private readonly roofs: Platform[];
+   private readonly plug?: Platform;
+@@ -45,7 +48,7 @@
+   private readonly swing = new Map<number, { a: number; v: number }>();
+ 
+   constructor(readonly row: HeadLaid, platforms: readonly Platform[], private readonly easy: boolean) {
+-    loadTwoHeads(); loadHeadRound(); this.pair = new Pair(row, easy); this.layers = row.second ? ['world', 'front', 'screen'] : ['world', 'front'];
++    loadTwoHeads(); loadHeadRound(); this.pair = new Pair(row, easy); this.layers = [...(row.house ? ['back' as const] : []), 'world', 'front', ...(row.second ? ['screen' as const] : [])]; if (row.house) { loadHouse(); this.house = houseOf(row.house, row.path, row.end, platforms); this.its = platforms; }
+     const at = (id?: number) => platforms.filter((p) => p.id === id);
+     this.tops = [...at(row.id), ...at(row.id2)]; this.plug = at(row.plug)[0]; this.traps = (row.traps ?? []).flatMap(at); this.gone = this.traps.map(() => 0);
+     this.roofs = platforms.filter((p) => !this.tops.includes(p) && p.id !== row.plug && p.type === 'solid' && !p.broken);
+@@ -244,6 +247,7 @@
+     drawRoller(ctx, n, x, y, turn, { open: w.open, look: w.look, press: plain ? 0 : w.press, oh: w.oh > 0.6 ? w.oh : 0, sorry: w.oh > 0.6 ? 0 : Math.min(1, w.sorry * 2), glad: w.glad });
+   }
+   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
++    if (layer === 'back') { const v = host.view; if (this.house && !drawHouse(ctx, this.house, [v.x - 4, v.x + v.w + 4, v.y - 4, v.y + v.h + 4])) drawHousePlain(ctx, this.its); return; }
+     loadTwoHeads(); loadHeadRound();
+     const b = this.ball, v = host.view, y0 = v.y - 200, y1 = v.y + v.h / v.zoom + 300, P = this.pair, sees = (y: number, x?: number) => y >= y0 && y <= y1 && (x === undefined || (x > v.x - 760 && x < v.x + v.w / v.zoom + 760)); // (nor what is far to a side: the whole house was drawn from the hall)
+     if (layer === 'screen') { for (const q of this.behind(v)) { const o = P.balls[q.n], w = this.looks[q.n]; drawHeadWindow(ctx, q.side < 0 ? 40 / v.zoom : v.w - 40 / v.zoom, q.y, 1 / v.zoom, q.side, () => this.one(ctx, q.n, 0, 0, o.turn, w, true), o.asleep, this.t + q.n); } return; }
