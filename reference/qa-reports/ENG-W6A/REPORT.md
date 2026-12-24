@@ -4,9 +4,14 @@ Branch `t-eng-w6a`. The water itself (the swim, gray, rings, light on gray): `RE
 All of it below is CHECKED by me unless it says REPORTED (a lane's own word).
 
 ## Worst first
-- **The last push for 0.10.22: no red is known before it starts.** The second push (run 51483423177, 228fb277e) ended with 29 of 31 jobs green; its only reds were artUse (cured by release B, which is under us
-  now) and vineSelfSwing (the test learned which way a level goes, and clear water with a bank; the lead's yes, with the lead's condition in it). The third (9cbaa5b56, run 51496389616) was cancelled on the lead's
-  word so that the bare drawings could go in: it says nothing about the code.
+- **A JUMP WAS THROWN AWAY, and it cost a heart (the lead's play of 6-2 upright found it; cured, ad9b386a5).** While the slow look along a stretch, or a wheel's or a tide's look, came home after a press (0.3 s), a jump was
+  dropped with that press and the held direction walked him on. Tried on the real page, a step and then a jump 0.07 to 0.27 s later: 6-1 upright lost a heart 3 times of 3, 6-7's first wheel (x 3,870, upright, to the right,
+  the water not yet turned) one heart; 6-2, 6-5, 6-4 and the other wheels no heart. Now he stands till the picture is home and takes off where he stood: 6-1, 6-2, 6-4 (x 3,040), 6-5 and all four wheels, the wheels both ways
+  up. Its test in lookAlong.test.ts is red on the old code. NOT MEASURED: the look at 6-4's start (it did not begin in my tries), and the old code sideways at 6-7's first wheel.
+  **OWED, 0.10.23 (the lead's yes): the look down after a story panel (engine.ts stepPanelLook) drops a jump the same way,** in worlds already out.
+- **The run before this one** (51504999277, 6a5229191) had one red when it was replaced or ended, greencheck: 6-9's far forest was repainted (79a4602a66) and its counted green was not. All paint, `stills/w6roof-green.jpg`; counted
+  again with the lead's yes. My miss: greencheck was not in my own quick list. It is now, after every picture that comes in.
+  roadmapcheck and timecheck cannot run here (a shallow clone); both were green in that run.
 - **Bare code drawings, looked for in all nine levels** (a still about every 800 px, sideways, Normal; not upright, not Easy, not the wet sea): 6-8's paper birds (ART-W6), 6-7's pipes (ART-W6), 6-8's ruled first water and
   the pod lanterns of 6-6 and 6-9 (mine) are cured, `stills/ripples-pods.jpg`. LEFT: 6-6's root bars at x 16,588, plain dark strips, small (0.10.23).
 - **One story line of 6-8 is read whole in 6 plays of 8**, not 7: Flicker's "That bit of paper just flew off." The first lesson about a crumbling floor may come in over a story line, in every world; it is the queue's own rule.
@@ -42,7 +47,7 @@ All of it below is CHECKED by me unless it says REPORTED (a lane's own word).
 | on top of it | 816ba906a | 3264 of 3264, 102 of 102 | 414 of 414 on every toy (run on 339733796) | PASS, 36 of 36: 6-1, 6-5, 6-9 and fifteen toys, both shapes |
 | for DIRECT-64, 5:00 PM | 718442c62 | 3264 of 3264, 102 of 102 | ENG-BOTS2 on f2adf497c with the levels in: 144 of 144 home on eight levels (REPORTED) | PASS, 32 of 32: 6-1, 6-5 and fourteen toys, both shapes |
 | **the one hash, 5:27 PM** | **112f92b07** | 3264 of 3264, 102 of 102 (run on 7b5a65a2e; only drawing and tests since) | 450 of 450 on every toy | PASS, 38 of 38, two seas played wet (7b5a65a2e; the trunks' new look: ENG-STEPFOOT, 12 of 12) |
-| **the last push**, release B and 0.10.21 under it | this commit | 2976 of 3264, 93 of 102, only 6-1 to 6-9 (db30da2f7; only drawing since) | 6-8 and 6-2, 216 of 216 home on 082041f6f, five plays of 6-8 helped once (ENG-BOTS2, REPORTED); 6-8 has one ledge more since | PASS: 6-1, 6-4 (both seas) and 6-7 on d90dd59fb, all 22 of 22 on 1101ee5f4, before the water boxes and the sand |
+| **the last push**, release B and 0.10.21 under it, the lost jump cured | this commit | 2976 of 3264, 93 of 102, only 6-1 to 6-9 (db30da2f7; only drawing since) | 6-8 and 6-2, 216 of 216 home on 082041f6f, five plays of 6-8 helped once (ENG-BOTS2, REPORTED); 6-8 has one ledge more since | PASS: 6-1, 6-4 (both seas) and 6-7 on d90dd59fb, all 22 of 22 on 1101ee5f4, before the water boxes and the sand |
 | **the second push** | 228fb277e | 2960 of 3264, 92 of 102: only 6-1 to 6-9 and 5-8 (run on f010b5816; since then a rope in 6-7, a flag in 6-9, the time model) | 1,296 plays of all nine levels, everybody home (718559c09, 1625f809a, 77d851ac4) | PASS, 20 of 20, both seas (da4deee8a; the otter, 6-8's stair, 6-7's last cut and two hearts and petals after it) |
 | **all nine levels, 6:45 PM** | 1625f809a | **2960 of 3264, 92 of 102: only 6-1 to 6-9 and 5-8 differ** (run on aaf1553f7) | see "The join of all nine" | PASS, 22 of 22: all nine, both seas in, both shapes (e66184f62) |
 
