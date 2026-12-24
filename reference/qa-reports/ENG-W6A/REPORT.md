@@ -99,6 +99,10 @@ Every picture in `openWaterArt.ts`, `waterLightArt.ts`, `ringsArt.ts` and `theVA
 200 px, the round fish 112 px, the V 104 px. Cut from sheets the game ships: the otter, 104 px, and the piranha, 114 px. Nothing was spent.
 
 ## Learned
+- **A merge carries no [skip ci] unless you write it.** Git's own "Merge commit ..." started five whole runs on GitHub between 7:13 and 7:59 PM while release B needed the machines. Merge with `-m "... [skip ci]"`, and look
+  at the branch's run list after every push.
+- **My test list was 157 files of 1,163, and I called the join tested.** Ask first what GitHub runs, and say of every other file "not run". A handful of level rules (flags, hearts, petals, thin walls) lived there.
+- **A picture over the ground must know the ground's shape.** The gray was drawn over a box; the water's floors were known all along (`beds`). Any new thing drawn before Pokey asks them.
 - **Shoot a merge with a fresh page server.** Edited while it runs, vite hands the page two copies of a module: three times I judged a picture whose hour was not on.
 - **Look at the level, not the toy.** The banks, the smear, the pool's edge and the door were each found in a builder's level in minutes. My toys had none of them.
 - **World 5 had already cured two of these for itself** (`pillarHold`, the pits). Before curing: ask which world has it.
