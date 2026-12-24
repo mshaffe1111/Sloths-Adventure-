@@ -63,7 +63,7 @@ Five new hand-made stages. They take the place of the old 5-5 to 5-9, which are 
 - **Known and not in this release:** World 7's backdrop has a carved head that looks like a holy figure; it is being painted over for the next release. 5-2's line "You'd be a chair. Forever." comes late; its
   cure (`a5264ce93`) is for the next one too. (REPORTED by the lead)
 - **Eight pictures that no level draws are out of World 5's prop sheet** (cakeTier, cocoonHanging, cocoonHangingTorn, cupcake, wrappedArmchair2, wrappedChair, wrappedChair2, wrappedCup), 23 KB less to load.
-  They were left from the old stages; a player never saw them. Matt: "Yes" (12-23, to ENG-W5JOIN). Every other pixel of the sheet is the same (CHECKED, REL-52).
+  They were left from the old stages; a player never saw them. Matt: "Yes" (12-23, 6:53 PM ET, to ENG-W5JOIN). Every other pixel of the sheet is the same (CHECKED, REL-52).
 
 **Speed.** 5-6 and 5-7 draw faster than the levels they replace; 5-5 upright is heavier than the old one, about the same as 4-3.
 (The lead's line.) REL-51 walked each level whole on `d9f4d8650`, in turns with 4-3 and with the old level. The machine has no graphics chip, so only the ratios count. Middle frame / slowest twentieth; our
