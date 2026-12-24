@@ -45,12 +45,11 @@
 - Upright, World 7's haze lay brown over the giant and over his one line. The room brings its own light (`ownLight`): none is laid on it.
 
 ### Checks on it
-See the end of this section's commit message and the message to the lead for the last runs. The screen check's known list is one shorter (82): his line fits its card on the map.
+On 15a043622: types; 821 tests of 76 files near it, three red, none of them 7-10's (`levels.test.ts`: 7-4's walk-under slots twice, 7-5's flags 2,419 px apart; the tree's); generality, art and known lists PASS; the fight's own draw check, every moment, 3 to 5 ms upright. The screen check's known list is one shorter (82): his line fits its card on the map.
 
 ### Not done, not known
 - **The whole suite has not run on this hash.** No real phone. READ-1 has not played it.
 - He still stands small, blue and with a hammer in two scenes: World 7's arrival ("something very large began to speak", a shadow) and the ten guardians on the wall before World 10; and on his page in the satchel (`journalCardsData.ts` guardian_7). That is ART-W6's paint, not mine to invent.
-- Red on the untouched base too: `levels.test.ts` twice (7-8: "exit platform 89 is not reachable") and `wayside.test.ts` once (the fern hint). Read on 2e6e220a3; not read again on the new tree.
 
 ## READ-1's four finds (f440ad823), cured
 | Find | Now |
