@@ -5,7 +5,7 @@ Branch `t-eng-w6a`. Every lane sends its hash here, this is the tree that ships.
 ## Worst first
 - **The freeze's own checks are not in this file.** It stands in the frozen tree, and they run on that tree after it: the draw check, thingsee, the paint check, the lock, clip, keyboard, bots, seeds, build. Their results went to the lead by message, with the hash. What stands below ran before the freeze, each on the hash it names.
 - **roadmapcheck and timecheck cannot run in my container** (its copy of the repository is shallow). REL-52 ran timecheck on 0a94b7c9f: PASS. Of roadmapcheck's rows REPORTED none is World 7's; GitHub's run answers it.
-- **7-9 sideways is heavy as a hall turns**: REPORTED by ENG-LIGHT, 21 % of its frames over 50 ms against 6.7 % in 4-3. If this file says nothing more of it, its cure is not in this release.
+- **7-9 sideways is still over the bar for slow frames as a hall turns.** REPORTED by ENG-LIGHT: 470 frames over 50 ms where 4-3 has 174; it was 944 before their last cure (no sky is drawn behind solid stone). That cure is in by the lead's word, though at one of ten places 85 px differ by at most 3 of 255. The rest of the work is for the next release.
 - **The hang tool does not judge three rooms** that a piece paints whole (7-4's house, 7-8's tower, 7-9's halls). They were looked at by eye.
 - **Four things in live 5-3, upright, are small or faint** (a flag at x 27,941, three petals): thingsee passes them, marked "to look at". Not new.
 - **Not in, by the lead's word:** the four lids in 4-9 (a shaft on Easy that nobody can leave, DIRECT-64), 607342368's push on trees (READ-1: no), DIRECT-63's 7-5 tools, the removal of World 6's and 7's old generator.
@@ -13,7 +13,7 @@ Branch `t-eng-w6a`. Every lane sends its hash here, this is the tree that ships.
 ## Checked before the freeze
 - Lock, 101601fe5 against the live 0.10.23 (main 1d238af0b): 2,944 of 2,944 builds outside World 7 the same.
 - thingsee, e2d9be0a8: PASS on all ten levels and 5-3, both settings, both ways up; 7-6 with the sure hand's play too.
-- Draw check: all ten PASS on 819c24c52; 7-4 and 7-10 on 101601fe5, 7-6 on 68fd29d0a, 7-1 on 99b8310cd.
+- Draw check: all ten PASS on 819c24c52; 7-4 and 7-10 on 101601fe5, 7-6 on 68fd29d0a, 7-1 on 99b8310cd, 7-9 on d1a505969.
 - levels.test.ts: 16 of 16 on 0a94b7c9f. The hang tool names nothing in all ten on 99b8310cd.
 - World 1's first twelve story pictures, both ways up: not a pixel changed by cf5421108.
 - REPORTED by REL-52: second read clean to 0a94b7c9f; 1,257 test files on db78a544e, red only what is cured since and two old known ones.
