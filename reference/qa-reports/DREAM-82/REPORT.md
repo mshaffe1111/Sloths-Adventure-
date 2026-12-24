@@ -1,3 +1,17 @@
+# 5:24 PM, 12-24: NO PIT (cb99ead35 had one, for good)
+
+**2b1a17b3b0780e7ad9b77e9272abc60b6b464055**
+**What it was** (W8-PITCH-2, by touch): from the wall, awake, he hopped down on to the twig under the first of the two flowers, and could never leave it. I made it when I moved the stump out of the leaf's reach: the twig's only way on had been the stump.
+**Why I did not see it:** my searches asked "can he get past", never "can he get back". And the new one said "none" at first too: after a fall he hangs on his last flower, and it took that for a flower reached. It counts now only what he comes to without falling; with the fault still in, it names the twig, and on Easy a second pit nobody had met (the hole behind the ledge, whose flower Easy does not have).
+**Now:** a step from the twig back up to the wall. On Easy the two twigs are gone with their flowers: he falls, and is set back.
+**EVERY PLACE HE CAN STAND**, `every-place.txt`, on the real engine, 150 leaps and more from each, both worlds, both settings, and from the tapir's back: Normal 63 places, Easy 54 (flowers counted): from each there is a way to the last flower. Two flowers have nothing under them in the other world (the first awake, the second asleep): who lets go there falls and hangs on the same flower again, and a flick takes him off it.
+It is a search: it can say a way is there, and a place he comes to in one leap of a thousand it may not know.
+**Also:** the middle dream bough to the stump is wider and higher. One of my hands, set back on it, fell 15 times: a plain hop from there was just too short.
+**Played on the built page, no fall in any:** upright 57 s, sideways 60 s, upright with the wrong flower first 72 s, Easy upright (0.5 s hand) 72 s. Down on the twig and back, by touch: 6 of 6. Gaps: 12 places, 160 leaps, both settings: none cheated. Its 9 tests pass, two of them new.
+**Learned:** for every place that costs "only the way back", walk the way back.
+
+---
+
 # 5:08 PM, 12-24: THE ONE CURE BEFORE MATT, and two small ones
 
 **38e92ef10e5dba963551ecc98f02ab5f3a2c5d57**
