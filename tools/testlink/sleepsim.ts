@@ -1,24 +1,27 @@
-/** the sleepwalkers' toy played by sleephand.mjs's hand in the bare engine, many plays a second (ENG-W6HERD): npx tsx tools/testlink/sleepsim.ts [way] [--n 10] [--say]. Real touches: sleepplay.mjs */
+/** the sleepwalkers' toy played by sleephand.ts's hand in the bare engine, many plays a second (ENG-W6HERD): npx tsx tools/testlink/sleepsim.ts [way] [--n 10] [--say]. Real touches: sleepplay.mjs */
 await import('../../src/game/headlessDom.ts');
-const { chairToy } = await import('../../src/game/direct/chairsToy.ts'), { SLEEP_TOY, sleepLayout } = await import('../../src/game/direct/sleepwalkHarness.ts'), { plan } = await import('./sleephand.mjs') as unknown as { plan: () => (s: unknown) => { do: string; dir?: number } };
-const argv = process.argv.slice(2), way = (argv[0]?.startsWith('--') ? undefined : argv[0]) ?? 'bridge', opt = (k: string, d: number) => (argv.includes(`--${k}`) ? +argv[argv.indexOf(`--${k}`) + 1] : d);
+const { chairToy } = await import('../../src/game/direct/chairsToy.ts'), { SLEEP_TOY, sleepLayout } = await import('../../src/game/direct/sleepwalkHarness.ts'), { hand: newHand } = await import('./sleephand.ts');
+const argv = process.argv.slice(2), way = (argv[0]?.startsWith('--') ? undefined : argv[0]) ?? 'tree', opt = (k: string, d: number) => (argv.includes(`--${k}`) ? +argv[argv.indexOf(`--${k}`) + 1] : d);
 type Run = InstanceType<typeof import('../../src/game/sleepwalk.ts')['Sleepwalk']>;
+type Walk = import('../../src/game/sleepwalk.ts').Walker;
 const dice = (n: number) => () => { n = (n * 1103515245 + 12345) & 0x7fffffff; return n / 0x7fffffff; };
-for (const [set, late] of [['normal', 0.2], ['normal', 0.3], ['normal', 0.5], ['easy', 0.5]] as const) {
-  const all: Array<{ t: number; fell: number; idle: number; done: boolean; log: string }> = [];
+for (const [set, late, far] of [['normal', 0.2, 5], ['normal', 0.3, 4], ['normal', 0.5, 2.5], ['easy', 0.5, 2.5]] as const) {
+  const all: Array<{ t: number; fell: number; idle: number; bed: number; hung: number; hungMax: number; done: boolean; log: string }> = [];
   for (let seed = 1; seed <= opt('n', 10); seed++) {
-    const r = chairToy(SLEEP_TOY, (s) => sleepLayout(way as never, s), set), run = () => (r.e as unknown as { pieces: Array<{ kind: string; run: Run }> }).pieces.find((q) => q.kind === 'sleepwalk')!.run, d = dice(seed * 91), hand = plan();
-    const seen: unknown[][] = []; let was = '', last = 0, idle = 0, wait = 0, act: { do: string; dir?: number } = { do: 'stand' }, next = act;
-    for (let k = 0; k < 30 * 200 && !run().done; k++) {
-      const q = run(), p = r.p; seen.push(q.walkers.map((w) => ({ x: w.x, y: w.y, dir: w.dir, how: w.how }))); const old = seen[Math.max(0, seen.length - 1 - Math.round(late * 30))];
-      const want = hand({ t: q.t, x: p.x, y: p.y, vx: p.vx, vy: p.vy, g: p.grounded, c: p.climbing, hangs: q.hangs?.gap ?? null, gaps: q.row.gaps, ladders: (q.row as { ladders?: unknown }).ladders, nest: q.row.nest, boxes: q.row.boxes, enough: q.row.enough, w: old });
+    const r = chairToy(SLEEP_TOY, (s) => sleepLayout(way as never, s), set), run = () => (r.e as unknown as { pieces: Array<{ kind: string; run: Run }> }).pieces.find((q) => q.kind === 'sleepwalk')!.run, d = dice(seed * 91), hand = newHand(far);
+    const seen: Walk[][] = []; let was = '', last = 0, idle = 0, wait = 0, act: { do: string; dir?: number } = { do: 'stand' }, next = act, two = 0;
+    for (let k = 0; k < 30 * opt('secs', 150) && !run().done; k++) {
+      const q = run(), p = r.p; seen.push(q.walkers.map((w) => ({ ...w }))); const old = seen[Math.max(0, seen.length - 1 - Math.round(late * 30))];
+      const want: { do: string; dir?: number } = hand({ t: q.t, x: p.x, y: p.y, vx: p.vx, g: p.grounded, hangs: q.hangs?.gap ?? null, walkers: old, crossed: q.crossed, row: q.row, easy: q.easy });
+      if (argv.includes('--why') && seed === 1 && late === opt('hand', 0.3) && set === 'normal' && q.t > opt('from', 0) && q.t < opt('until', 12) && k % 6 === 0) console.log(q.t.toFixed(1), Math.round(p.x - 200), Math.round(1500 - p.y), p.grounded, q.hangs?.gap, JSON.stringify(want), JSON.stringify(next), JSON.stringify(act));
       // (a new thought reaches the thumb a little later, never twice alike)
-      if (JSON.stringify(want) !== JSON.stringify(next)) { next = want; wait = Math.round((late * 0.35 + d() * late * 0.5) * 30); } if (wait-- <= 0) { const key = JSON.stringify(next); if (key !== was) { idle = Math.max(idle, q.t - last); last = q.t; was = key; act = next; if (act.do === 'flick') { r.frame({ ...(act.dir === 1 ? { right: true } : act.dir === -1 ? { left: true } : {}), press: true, jump: true }); continue; } } }
-      r.frame({ ...(act.do !== 'stand' && act.dir === 1 ? { right: true } : act.do !== 'stand' && act.dir === -1 ? { left: true } : {}), jump: act.do === 'flick' || act.do === 'up', ...(act.do === 'up' ? { up: true } : {}) });
+      if (want.do !== 'keep' && JSON.stringify(want) !== JSON.stringify(next)) { next = want; wait = Math.round((late * 0.35 + d() * late * 0.5) * 30); } if (wait-- <= 0) { const key = JSON.stringify(next); if (key !== was) { if (argv.includes('--trace') && seed === 1 && set === 'normal' && late === opt('hand', 0.3) && q.t > opt('from', 0) && q.t < opt('until', 12)) console.log(q.t.toFixed(1), key, `him ${Math.round(p.x - 200)},${Math.round(1500 - p.y)} ${p.grounded ? 'on' : 'air'} ${q.hangs ? `hangs ${q.hangs.gap}` : ''} | ${q.walkers.map((z) => `${z.how.slice(0, 2)}${Math.round(z.x - 200)},${Math.round(1500 - z.y)}${z.dir > 0 ? '>' : '<'}`).join(' ')}`); idle = Math.max(idle, q.t - last); last = q.t; was = key; act = next; if (act.do === 'flick') { r.frame({ ...(act.dir === 1 ? { right: true } : act.dir === -1 ? { left: true } : {}), press: true, jump: true }); continue; } } }
+      if (act.do === 'twice') { if (q.hangs) two = 99; r.frame(two > 24 ? {} : { press: two === 0 || two === 10, jump: true }); if (++two > 24) { two = 0; act = next = { do: 'stand' }; was = ''; } continue; } two = 0;
+      r.frame({ ...(act.do !== 'stand' && act.dir === 1 ? { right: true } : act.do !== 'stand' && act.dir === -1 ? { left: true } : {}), jump: act.do === 'flick', ...(act.do === 'down' ? { down: true } : {}) });
     }
-    const q = run(); all.push({ t: q.t, fell: q.log.filter((e) => e.what === 'falls').length, idle, done: q.done, log: q.log.filter((e) => !['on', 'off'].includes(e.what)).map((e) => `${e.t.toFixed(1)} ${e.what}${e.who ?? ''}${e.n !== undefined ? `/${e.n}` : ''}`).join(', ') });
+    const q = run(), hs = q.log.flatMap((e, i) => { const o = e.what === 'takes' && q.log.slice(i).find((z) => z.what === 'leaves'); return o && o.t - e.t > 0.6 ? [o.t - e.t] : []; }).sort((a, b) => a - b); all.push({ bed: q.log.find((e) => e.what === 'home' && e.n === 7)?.t ?? 999, hung: hs[hs.length >> 1] ?? 0, hungMax: hs.at(-1) ?? 0, t: q.t, fell: q.log.filter((e) => e.what === 'falls').length, idle, done: q.done, log: q.log.filter((e) => !['on', 'off'].includes(e.what)).map((e) => `${e.t.toFixed(1)} ${e.what}${e.who ?? ''}${e.n !== undefined ? `/${e.n}` : ''}`).join(', ') });
   }
   const mid = (f: (a: (typeof all)[0]) => number) => all.map(f).sort((a, b) => a - b)[Math.floor(all.length / 2)];
-  console.log(`${way} ${set}, hand ${late} s: ${all.filter((a) => a.done).length} of ${all.length} home, ${mid((a) => a.t).toFixed(0)} s, fell ${mid((a) => a.fell)} (${all.map((a) => a.fell).sort((a, b) => a - b).join(' ')}), longest without a move ${mid((a) => a.idle).toFixed(1)} s`);
+  console.log(`${way} ${set}, hand ${late} s: ${all.filter((a) => a.done).length} of ${all.length} home, ${mid((a) => a.t).toFixed(0)} s, fell ${mid((a) => a.fell)} (${all.map((a) => a.fell).sort((a, b) => a - b).join(' ')}), longest without a move ${mid((a) => a.idle).toFixed(1)} s, bed ${mid((a) => a.bed).toFixed(0)} s, hung ${mid((a) => a.hung).toFixed(1)} s at a time, ${mid((a) => a.hungMax).toFixed(1)} at most`);
   if (argv.includes('--say')) console.log('  ', all[0].log);
 }

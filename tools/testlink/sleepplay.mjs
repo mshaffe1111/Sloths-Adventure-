@@ -22,19 +22,20 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].filter(([n]) =
   else await page.goto(`http://127.0.0.1:${srv.address().port}/`); await page.waitForFunction(() => window.__toy?.engine()?.player && window.__toy.engine().pieces?.some((q) => q.kind === 'sleepwalk') && window.__toy.engine().gameTime > 0.2, null, { timeout: 60000 });
   if (!app && argv.includes('--easy')) { await page.tap('.ft-chip'); await page.waitForTimeout(150); await page.getByText('Normal', { exact: true }).tap(); await page.waitForTimeout(400); }
   if (way) { await page.tap('.ft-chip'); await page.waitForTimeout(150); await page.getByText(way, { exact: true }).tap(); await page.waitForTimeout(500); }
-  const S = () => page.evaluate(() => { const e = window.__toy.engine(), p = e.player, s = e.pieces.find((q) => q.kind === 'sleepwalk'), r = s.run; return { t: r.t, x: p.x, y: p.y, vx: p.vx, vy: p.vy, g: p.grounded, c: !!p.climbing, hangs: r.hangs?.gap ?? null, gaps: r.row.gaps, nest: r.row.nest, boxes: r.row.boxes, enough: r.row.enough, w: r.walkers.map((w) => ({ x: w.x, y: w.y, dir: w.dir, how: w.how, fell: w.fell })), done: r.done, log: r.log.length }; });
+  const S = () => page.evaluate(() => { const e = window.__toy.engine(), p = e.player, s = e.pieces.find((q) => q.kind === 'sleepwalk'), r = s.run; return { t: r.t, x: p.x, y: p.y, vx: p.vx, vy: p.vy, g: p.grounded, c: !!p.climbing, hangs: r.hangs?.gap ?? null, gaps: r.row.gaps, nest: r.row.nest, ladders: r.row.ladders, boxes: r.row.boxes, enough: r.row.enough, w: r.walkers.map((w) => ({ x: w.x, y: w.y, dir: w.dir, how: w.how, fell: w.fell })), done: r.done, log: r.log.length }; });
   const cdp = await ctx.newCDPSession(page), tx = width * 0.4, ty = height * 0.82; let on = 0;
   const touch = (type, x = tx, y = ty) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y, id: 1 }] });
   const lift = async () => { if (on) await touch('touchEnd'); on = 0; };
   const run = async (d) => { if (on === d) return; await lift(); await page.waitForTimeout(30); await touch('touchStart'); for (const k of [14, 34, 58, 72]) await touch('touchMove', tx + d * k); on = d; };
   const flick = async (d) => { await lift(); await page.waitForTimeout(30); await touch('touchStart'); for (const k of [1, 2, 3, 4, 5]) await touch('touchMove', tx + d * k * 13, ty - k * 15); on = d || 9; };
+  const pull = async () => { if (on === 7) return; await lift(); await page.waitForTimeout(30); await touch('touchStart'); for (const k of [14, 34, 58, 72]) await touch('touchMove', tx, ty + k); on = 7; };
   const hand = plan(), seen = []; let shot = 0, idle = 0, longest = 0, last = 0, moves = 0, was = '';
   for (const end = Date.now() + 200000; Date.now() < end; await page.waitForTimeout(30)) {
     const s = await S(); seen.push([Date.now(), s]); if (s.done) break;
     // (what he acts on is what stood there `late` s ago; where he himself is he feels at once)
     const old = seen.findLast?.(([t]) => t <= Date.now() - late * 1000)?.[1] ?? seen[0][1], w = hand({ ...s, w: old.w });
     const key = JSON.stringify(w); if (key !== was) { moves++; longest = Math.max(longest, s.t - last); last = s.t; was = key; }
-    if (w.do === 'run') await run(w.dir); else if (w.do === 'flick') { await flick(w.dir); await page.waitForTimeout(110); } else await lift();
+    if (w.do === 'run') await run(w.dir); else if (w.do === 'flick') { await flick(w.dir); await page.waitForTimeout(110); } else if (w.do === 'twice') { await flick(0); await page.waitForTimeout(230); await flick(0); await page.waitForTimeout(400); } else if (w.do === 'down') await pull(); else if (w.do !== 'keep') await lift();
     if (shots && s.t > shot * 1.25) { await page.screenshot({ path: path.join(out, `${name}-${String(shot).padStart(2, '0')}.png`) }); shot++; }
   }
   await lift(); const s = await S(); await page.waitForTimeout(300); await page.screenshot({ path: path.join(out, `${name}-end.png`) });

@@ -1,10 +1,13 @@
 /** SLEEPWALKERS AND THE SLOTH WHO IS THEIR BRIDGE, in gray (8-7; ENG-W6HERD): sleepwalk.ts is the rule, this runs it on a stage and draws it. A stage with no such row gets none */
 import { sound } from '../audio.ts';
+import { PHYS } from '../physics.ts';
 import { belly, BRIDGE, Sleepwalk, WALK, type Gap, type Walker } from '../sleepwalk.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 
 const FUR = '#a8794f', DARK = '#7b5537', PALE = '#e3c9a3', INK = '#2b2b30', TINT = ['#7fa0d8', '#e08a72', '#7dbb68', '#e0b94c', '#a986d0', '#5cb8bd', '#dd7fae'], NOTE = [0, 2, 4, 5, 7, 9, 11, 12];
 type G = CanvasRenderingContext2D;
+/** his spring from one bridge to the one over it: times a jump's speed, for 140 px and a little */
+const SPRING = 1.32;
 const dot = (c: G, x: number, y: number, r: number, f: string, ry = r) => { c.fillStyle = f; c.beginPath(); c.ellipse(x, y, r, ry, 0, 0, 7); c.fill(); };
 
 export class SleepwalkPiece implements StagePiece {
@@ -14,7 +17,12 @@ export class SleepwalkPiece implements StagePiece {
   /** he hangs across: no thumb but a flick moves him */
   places(host: PieceHost): boolean {
     const r = this.run, p = host.player;
-    if (r.hangs && !p.grounded && p.vy < -60) { r.leave(); sound.playRoadStep(12); return false; }
+    if (r.hangs) {
+      const g = r.row.gaps[r.hangs.gap], mid = (g.x0 + g.x1) / 2, under = () => this.row.boxes.concat(r.row.gaps.map((q) => ({ ...q, bottom: q.y }))).some((q) => q.y - g.y > 40 && q.y - g.y < 320 && mid > q.x0 && mid < q.x1);
+      // (straight up he springs out of his own stretched arms, a whole floor: into the gap over him, or through on to the floor. To a side he hops off, as from any floor)
+      if (!p.grounded && p.vy < -60 && r.hangs.t > 0.1) { r.leave(); sound.playRoadStep(12); if (!host.steer) host.toss?.(PHYS.jumpV * SPRING, 0); return false; }
+      if (p.ducking && r.hangs.t > 0.12 && under()) { r.drop(); sound.playRoadStep(3); p.vy = 120; p.grounded = false; return false; }
+    }
     if (!r.hangs) { const k = r.into(p); if (k < 0) return false; r.take(k, p); sound.playRoadStep(-5); }
     const h = r.hangs!, g = r.row.gaps[h.gap], u = Math.min(1, h.t / BRIDGE.take), mid = (g.x0 + g.x1) / 2;
     p.x = h.from.x + (mid - h.from.x) * u; p.y = h.from.y + (g.y + 6 - h.from.y) * u; p.vx = 0; p.vy = 0; p.grounded = true;
@@ -23,7 +31,9 @@ export class SleepwalkPiece implements StagePiece {
   step(dt: number, host: PieceHost) {
     const p = host.player;
     // (while they cross him he already sees where they go next)
-    const h = this.run.hangs; if (h) { const g = this.row.gaps[h.gap], on = this.row.gaps.filter((q) => q !== g && Math.abs(q.y - g.y) < 20 && q.x0 > g.x0).sort((a, b) => a.x0 - b.x0)[0]; if (on) host.frame({ x0: g.x0 - 70, x1: on.x1 + 30, y0: g.y - 220, y1: g.y + 90 }); }
+    // (the whole width of the tree, and what is over him: that is where they go next)
+    const t = this.row.tree; if (t) host.frame({ x0: t.x0, x1: t.x1, y0: p.y - 330, y1: p.y + 100 });
+    const h = this.run.hangs; if (h && !t) { const g = this.row.gaps[h.gap], on = this.row.gaps.filter((q) => q !== g && Math.abs(q.y - g.y) < 20 && q.x0 > g.x0).sort((a, b) => a.x0 - b.x0)[0]; if (on) host.frame({ x0: g.x0 - 70, x1: on.x1 + 30, y0: g.y - 220, y1: g.y + 90 }); }
     for (const e of this.run.step(dt, p)) {
       if (e.what === 'on') sound.playRoadStep(NOTE[Math.min(7, e.n!)]);
       else if (e.what === 'bump') sound.playRoadStep(-7);
@@ -56,6 +66,8 @@ export class SleepwalkPiece implements StagePiece {
     const r = this.run, { nest, dens } = r.row;
     if (layer === 'back') {
       for (const d of dens) { dot(c, d.x, d.y - 24, 30, '#3a3a42', 34); }
+      // (their way up: pegs in the bark, as small as they are. No vine: he caught hold of it whenever he leapt by)
+      for (const l of r.row.ladders ?? []) for (let y = l.y0 - 14; y > l.y1 + 4; y -= 16) dot(c, l.x + (Math.round((l.y0 - y) / 16) % 2 ? 6 : -6), y, 7, '#8a7358', 2.6);
       c.strokeStyle = '#6b5a48'; c.lineWidth = 9; c.beginPath(); c.arc(nest.x, nest.y - 26, 46, 0.15, Math.PI - 0.15); c.stroke();
       r.walkers.filter((w) => w.how === 'home').forEach((_, i) => this.head(c, nest.x - 30 + (i % 4) * 20, nest.y - 20 - Math.floor(i / 4) * 15, i, 0));
       return;

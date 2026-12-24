@@ -5,7 +5,7 @@ import { ToyPage, type Toy } from './ToyPage.tsx';
 
 const TOY: Toy = {
   id: SLEEP_TOY,
-  ways: [['bridge', 'The bridge']],
+  ways: [['tree', 'The tree'], ['bridge', 'The bridge alone']],
   lay: (way, setting) => sleepLayout(way as SleepWay, setting),
   line: 'Get them to bed.',
   gone: (pieces) => !!(pieces.find((q) => q.kind === 'sleepwalk') as unknown as SleepwalkPiece | undefined)?.run.log.some((e) => e.what === 'takes'),

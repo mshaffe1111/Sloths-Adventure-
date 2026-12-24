@@ -608,7 +608,7 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   lean: { id: LEAN_TOY, layout: leanToyLayout, from: '7-1', cfg: { travel: 'right', asides: false } },
   catch: { id: CATCH_TOY, layout: catchToyLayout, from: '7-1', cfg: { travel: 'right', asides: false } },
   words: { id: WORDS_TOY, layout: litWordToyLayout, from: '7-1', cfg: { travel: 'right', asides: false } }, // ENG-W6HERD
-  sleepwalk: { id: SLEEP_TOY, layout: (s) => sleepLayout('bridge', s), from: '7-1', cfg: { objectiveType: 'sprint', name: 'The Tallest Tree', goalWords: 'get them all to\u00a0bed', targetCount: 0, travel: 'stay', asides: false } },
+  sleepwalk: { id: SLEEP_TOY, layout: (s) => sleepLayout('tree', s), from: '7-1', cfg: { objectiveType: 'sprint', name: 'The Tallest Tree', goalWords: 'get them all to\u00a0bed', targetCount: 0, travel: 'stay', asides: false } },
   brink: { id: BRINK_TOY, layout: brinkToyLayout, from: '7-1', cfg: { travel: 'right', asides: false } },
   // (DIRECT-64: 7-1 whole, one road in gray; its door is back over the climb, so it travels up, as 6-4)
   road71: { id: LEVEL71_TOY, layout: (s) => build71(s), from: '7-1', cfg: { asides: false, travel: 'up' }, qa: true },
