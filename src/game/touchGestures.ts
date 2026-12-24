@@ -526,6 +526,7 @@ export class TouchGestures {
     const o = this.owner();
     if (o) { this.owned.add(id); o.down(id, x, y, t); return; }
     if (this.fingers.has(id)) return;
+    if (this.fingers.size) this.roseFirst();
     const f: Finger = { id, role: 'pending', x0: x, y0: y, x, y, t0: t, ax: x, ay: y, consumed: false, jumped: false, ducked: false, hist: [{ t, y, x }], trail: [{ t, x, y }], tapT0: t, pk: y, tr: y, early: false, megaDone: false, lowY: y, lowX: x, riseT0: NaN, sx: 0, airDown: this.canAir(), trX: x, px: x, py: y, deep: Math.min(x, this.width() - x) };
     // at a side edge: nothing until it moves (CT-16)
     if (x < TUNING.edgePx || x > this.width() - TUNING.edgePx) {
@@ -708,13 +709,7 @@ export class TouchGestures {
         this.lastMoverUpY = f.y;
       }
       // a finger that was waiting becomes undecided afresh so it can take over steering
-      const a = this.actor();
-      if (a && !a.consumed) {
-        a.role = 'pending';
-        a.x0 = a.x;
-        a.y0 = a.y;
-        a.t0 = t;
-      }
+      this.next(t);
       return;
     }
     if (f.role === 'ignored') {
@@ -842,13 +837,8 @@ export class TouchGestures {
       this.duckOn = false;
       this.sink.duck(false);
       const a = this.actor();
-      if (a && !a.consumed) {
-        a.role = 'pending';
-        a.x0 = a.x;
-        a.y0 = a.y;
-        a.t0 = t;
-        a.tapT0 = t;
-      }
+      this.next(t);
+      if (a && !a.consumed) a.tapT0 = t;
     }
   }
 
@@ -945,6 +935,29 @@ export class TouchGestures {
     f.ay = f.jumped ? f.y + TUNING.jumpDy : f.y;
     this.steer(f);
     return true;
+  }
+  /** the steering finger is off the glass: one that waits is undecided afresh; or steers at once, if it pushes already. (A lazy flick had made the jumping thumb the steering one; the other hand's thumb
+   *  came down and pushed, the jumping one lifted, and that push was forgotten: it held left and he stood, as long as it stayed. By real touches on 8-8's toy, ENG-W6LIGHTS) */
+  private next(t: number) {
+    const a = this.actor();
+    if (!a || a.consumed) return;
+    if (this.pushes(a)) { a.role = 'mover'; a.ax = a.px; a.ay = a.y0 = a.y; this.steer(a); return; }
+    a.role = 'pending';
+    a.x0 = a.x;
+    a.y0 = a.y;
+    a.t0 = t;
+  }
+  /** it goes sideways from where it last rested, as far as it takes to walk, and that is no flick's arc */
+  private pushes(f: Finger): boolean { const far = Math.abs(f.x - f.px); return far > TUNING.moveDead && far >= Math.abs(f.y - f.py) * TUNING.takeSlant && !f.arc && !f.edgeWait && !this.vine(); }
+  /** a second finger lands: one that went up till now and is not decided yet was a flick, however lazy (alone it might have been about to steer, and was waited for; and the jump was lost) */
+  private roseFirst() {
+    if (this.vine() || this.rope() || this.mover()) return;
+    for (const f of this.fingers.values()) {
+      const rise = f.lowY - f.y;
+      if (f.role !== 'pending' || f.consumed || !(rise >= TUNING.groundJumpPx) || rise < Math.abs(f.x - f.lowX) * TUNING.riseSlant || rise / Math.max(1, f.trail[f.trail.length - 1].t - f.riseT0) < TUNING.riseSpeed) continue;
+      f.consumed = true;
+      this.fireJump(f, this.canAir(), this.leanOf(f.x - f.lowX, rise));
+    }
   }
   /** the steering thumb only rests: it runs him nowhere, and holds no duck and no climb (a jump it may hold: that goes on till it lifts) */
   private idle(m: Finger): boolean { return this.heldDir === 'none' && this.climbDir === 0 && !this.duckOn && this.restedNow(m); }
