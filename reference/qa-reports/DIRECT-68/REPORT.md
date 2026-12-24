@@ -43,6 +43,13 @@ Bots by touch, seeds 1 to 40, on 0c29afe5f:
 - The flag before the shelf stands on the plank where everybody passes: the test players flew past the shelf and its flag. The shelf keeps its own.
 - Stuck under wood in the risen sea? 1,116 goes from 480 to 1,700 across, six thumbs, both settings: all up within 12 s. Two bot runs of 160 swam past the steps to under the door; ENG-BOTS2 has that.
 
+- After 12-23, 6:30 PM: in the risen sea a thumb held left with flicks ended at the world's edge, where 40 px had nothing over them to get onto (50 of 60 goes, tried by hand), and a thumb held right was kept under the first of the last holds, against its tree (30 of 60). The door's floor now runs to the edge, 16 px lower; the last storey stands a little further right. A test holds both (`NOWHERE IN THE RISEN SEA IS HE KEPT`). Still true: on a liana under water he holds on until he lets go.
+- "It's coming out of your foot!" was gone after 1.5 s: its band was too low. `linesSaid`: all five lines read whole in 8 of 8 plays.
+- The bots in the join (8d495191e) lose their way at 6-8's end. With the four bot files from just before it: 160 of 160 home, 154 never lifted on; the kid on Easy, on the lay a step before, 16 of 16 without a lift. The quick player: Normal 124 to 159 s, Easy 119 to 133 s, one of eight runs a second under 2:00.
+
+- 12-23, evening: whoever swam straight at the door had no way up on that side (READ-1, SCOUT-W6). A stair of three small roots stands there now; a hand that knows no other way: 0 and 2 of 20 before, 20 and 20 of 20 now. The door moved 120 px right and 44 lower with it, and that silenced "She's waiting." for one hash (139877484): the band of a line is read 48 px under his feet. Cured; both ways in now have a test that asks the last two lines.
+- The crux's liana took him through the board over it, 42 of 720 goes: its top hangs 50 px under the board, not 26; 0 now.
+
 ## Faults that are other builders'
 | What | Where | With |
 |---|---|---|

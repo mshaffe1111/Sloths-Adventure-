@@ -9,15 +9,22 @@ All of it below is CHECKED by me unless it says REPORTED (a lane's own word).
     gone from the known list: it is empty (6c28c31b8).
   - coveragecheck: ten World 5 beats still named, whose rolled levels are gone. The list is the code's own again, as on release B.
   - the time check: one report's hour later than its commit (ENG-W6HERD's). Out.
-- **Flags too far apart in 6-7** (`levels.test.ts`: under 2300 px between two, under 2000 from the last to the exit): three stretches of 2,370 to 2,700; its builder is on it. 6-1's (5,600 px over its first pool) and
-  6-2's are cured, on rests that were there (1fd89b6dc, a842ae054). My own list of tests did not hold this file; DIRECT-63 found it.
+- **THE TESTS NOBODY HAD RUN ON THE JOIN.** My own list held 157 of the 1,163 files GitHub runs; the lead had the rest run here before the second push (I: 413 that read levels, words or water; ENG-W5T: 593 and the
+  tools' shards 1 to 5; ENG-BOTS2: shards 6 to 10, 370 tests, 0 red). What they found, each true and each a level's to cure:
+  - flags too far apart (`levels.test.ts`): 6-1 and 6-2 cured; **6-7 three stretches, open**;
+  - a heart at every flag on Easy (`easyMode.test.ts`): 6-6's four cured; **6-7 has none at any of its eight, open**;
+  - at most two screens without a petal (`petals.test.ts`): 6-6's two cured; **6-3 has 5,554 px bare from x 17,370, open**; **6-7: a petal under a needed jump, open**;
+  - a petal inside a step in 6-4 (`levels`, `skills`): cured.
+  - how fast 1-1 builds (`buildcheck`): live main and the join both stand at the line (150 ms) on ENG-BOTS2's machine; being read in turns, twenty runs each.
 - **The coming gray lay over the earth of every hill in 6-4's sea**, a flat pane with ruled sides (READ-1 saw it at the door). Cured: it lies in the open water alone, over each floor's sand, thins out there, and
-  goes behind the banks. `stills/coming-gray-6-4-door-before-after.webp`. Looked at: the door, the keel, the stern, the root wall, 6-1's last pool. Not looked at: Easy, sideways.
-- **Frame time against 4-3, the line is 1.2; 6-9 and 6-8 are over it upright.** 6-9: 1.28 upright (ENG-LIGHT, REPORTED; I read 1.40 upright and 1.15 sideways before their last saving), a cheaper veil is being made.
+  goes behind the banks. `stills/coming-gray-6-4-door-before-after.webp`. Looked at: the door (both shapes), the keel, the stern, the root wall, the stairs under the ribs, 6-1's last pool; DIRECT-64 looked too. Not looked at: Easy, and a played run.
+- **Frame time against 4-3, the line is 1.2; 6-9 was over it upright, the new reading is on its way.** 6-9: 1.28 upright (ENG-LIGHT, REPORTED; I read 1.40 upright and 1.15 sideways before their last saving), a cheaper veil is being made.
   Upright / sideways, CHECKED unless marked: 6-1 1.04 / 1.11 (DIRECT-61, REPORTED), 6-2 0.71 to 0.96 / 0.93 to 0.99, 6-3 1.05 / 1.02, 6-4 with its sea in 1.11 / 1.08, 6-5 1.10 / 0.93, 6-6 1.00 / 1.00.
-  **6-8 reads 1.47 / 1.08** (the middle; its slow frames 1.17 / 0.99): over the line upright, being read again. 6-7 is not measured. And the walk that reads them puts Pokey back when the gray takes a heart, so a part of its frames is the last flag's picture (ENG-W6MUD, on 6-6): the levels with
+  **6-8: 1.13 upright** with ENG-W6MUD's cure (1.25 before; REPORTED), 1.08 sideways. 6-7 is being measured. And the walk that reads them puts Pokey back when the gray takes a heart, so a part of its frames is the last flag's picture (ENG-W6MUD, on 6-6): the levels with
   gray on their floor are to be read again on a bot's own road.
 - **6-7's two flat-cut trunks under the cellar's bank** are gone with its third cut (REPORTED, DIRECT-56). 6-9's pale squares on Easy are cured (606340e2a).
+- **6-7, two drawings** (DIRECT-56, READ-1): the thick roots that hang into the pool end in a round stub in open water; and as the cellar fills, the new blue stands beside the old gray on an upright line for a third
+  of a second.
 - **6-9's goal card has a long title**: sideways, the "Normal" chip goes to a second line.
 - **Worlds 1 to 5 lay some pictures across a view up to twice too wide** (`host.view.w` is in the world's px already, about 20 pieces divide it by the zoom again). Cured for World 6 alone; no live level may
   change now. Worth a job after release B: the same picture for less.
