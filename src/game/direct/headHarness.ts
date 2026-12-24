@@ -4,7 +4,7 @@
  * bars to hop, lamps along each open way. (The door stands further right than the ride ever swings: the engine ends the run just past it.)
  */
 import type { DirectLayout, Floor, Setting } from './lay.ts';
-import { HEAD, TWO, type HeadFloor, type HeadRow } from '../headRoll.ts';
+import { HEAD, shutOf, TWO, type HeadFloor, type HeadRow } from '../headRoll.ts';
 
 export const HEAD_TOY = '7-94';
 const Y0 = 620, X0 = 1000, H = 345;
@@ -55,7 +55,7 @@ export function headsLayout(row: HeadRow, flags: readonly number[]): DirectLayou
   path.forEach((f, k) => {
     const n = path[k + 1] ?? end;
     if (f.land) { const lo = Math.min(...f.land.beds) - 94, hi = Math.max(...f.land.beds) + 94, h = TWO.hole / 2; floors.push({ x0: lo, x1: f.land.rest - h, y: f.y, thin: HEAD.slab, style }, { x0: f.land.rest + h, x1: hi, y: f.y, thin: HEAD.slab, style }); wall(lo - 15, k, -1); wall(hi + 15, k, 1); return; }
-    const a = f.x - f.way * (HEAD.shut + HEAD.r + 30), b = f.x + f.way * (HEAD.open - 6); floors.push({ x0: Math.min(a, b), x1: Math.max(a, b), y: f.y, thin: HEAD.slab, style }); if (k) wall(a - f.way * 15, k, -f.way); climbs.push({ x: f.x + f.way * (HEAD.open + 16), top: f.y, bottom: n.y - 20 });
+    const a = f.x - f.way * (shutOf(f) + HEAD.r + 30), b = f.x + f.way * (HEAD.open - 6); floors.push({ x0: Math.min(a, b), x1: Math.max(a, b), y: f.y, thin: HEAD.slab, style }); if (k) wall(a - f.way * 15, k, -f.way); climbs.push({ x: f.x + f.way * (HEAD.open + 16), top: f.y, bottom: n.y - 20 });
   });
   return {
     width: W, height: tall, spawn: { x: x0 - 100, floor: Y0 - 190 }, exit: { x: W - 160, floor: end.y }, gray: true,
@@ -64,3 +64,10 @@ export function headsLayout(row: HeadRow, flags: readonly number[]): DirectLayou
 }
 export const headsToyLayout = (_s: Setting): DirectLayout => headsLayout(HEADS_ROW, [8]);
 export const headsHardLayout = (_s: Setting, even = false, open?: readonly [number, number]): DirectLayout => headsLayout(hardRow(even, open), [2]);
+/** 7-4's own floors 1 to 13 (DIRECT-58's table, 12-23), for a count: the meeting on the fourth; from the seventh on a wall for the one in front. `shut7`: how near the closed end of the seventh stands */
+export const houseRow = (shut7?: number): HeadRow => {
+  const q = pathOf(1700, Y0, [{ way: 1 }, { way: -1 }, { way: 1 }, { way: 1 }, { way: 1, bar: 170 }, { way: 1 }, { way: -1 }, { way: 1, bar: 160 }, { way: -1 }, { way: 1 }, { way: -1, bar: 170 }, { way: 1, bar: 150 }, { way: 1, land: { beds: [-250, 250], rest: 0 } }]);
+  if (shut7) q.path[6].shut = shut7;
+  return { ...q, shut: true, second: { k: 3, at: 150 }, homes: [q.end.x - 330, q.end.x + 330] };
+};
+export const headsHouseLayout = (_s: Setting, shut7?: number): DirectLayout => headsLayout(houseRow(shut7), [12]);

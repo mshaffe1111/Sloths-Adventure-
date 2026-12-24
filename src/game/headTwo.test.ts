@@ -20,7 +20,7 @@ test('THE ONE HE LEAVES rolls on the way he last leaned it, floor after floor, h
   onHeads('ride', 'normal', () => {
     // (he hops over; the first keeps the word he gave it for the next floor)
     const q = laid('ride', [2, 60], [2, 200]); q.frame({ right: true }); assert.equal(q.a.kept?.way, 1); q.go(0.2); q.frame({ left: true, jump: true, press: true }); for (let i = 0; i < 12; i++) q.frame({ left: true, jump: true }); assert.ok(q.wait(() => q.k.who === 1 && q.k.on === 'on', 2)); assert.equal(q.b.kept, null, 'a hop over is no word'); assert.equal(q.a.kept?.way, 1);
-    assert.ok(q.wait(() => q.a.k === 3 && !q.a.air, 9)); q.wait(() => q.a.asleep, 6); const f = q.k.row.path[3]; assert.ok(q.a.asleep && Math.abs((q.a.x - f.x) * f.way + HEAD.shut) < 1, 'on floor 4 the way he said, to the wall, and asleep'); q.go(3); assert.ok(q.a.asleep && q.a.k === 3);
+    assert.ok(q.wait(() => q.a.k === 3 && !q.a.air, 9)); q.wait(() => q.a.asleep, 6); const f = q.k.row.path[3]; assert.ok(q.a.asleep && Math.abs((q.a.x - f.x) * f.way + HEAD.shut) < 1, 'on floor 4 the way he said, to the wall, and asleep'); 
     // (with no word it keeps its way: floors 3, 4 and 5 all go left, 6 has its wall there)
     const w = laid('ride', [2, -100], [2, 120]); w.k.on = 'done'; Object.assign(w.r.p, { x: w.k.row.path[2].x, y: w.k.row.path[2].y }); assert.ok(w.wait(() => w.b.asleep, 20)); assert.equal(w.b.k, 5); assert.deepEqual(w.k.log.filter((e) => e.n && e.what === 'land').map((e) => e.k), [3, 4, 5]);
   });
@@ -39,10 +39,40 @@ test('A BUMP: both wait a breath, nobody falls off by it, and both go to the ope
 });
 
 test('IT NEVER COMES DOWN ON ITS FELLOW: it waits at the edge till there is room; on Easy the empty one waits there till he is on its floor or under it', () => {
-  onHeads('ride', 'normal', () => { const q = laid('ride', [2, 280], [3, 20], { two: true }); q.b.x = q.k.row.path[3].x; assert.ok(q.wait(() => q.a.edge, 2)); q.go(2); assert.ok(q.a.k === 2 && !q.a.air); q.b.asleep = false; assert.ok(q.wait(() => q.a.k === 3 && !q.a.air, 4) && Math.abs(q.a.x - q.b.x) >= TWO.gap - 1); });
+  onHeads('ride', 'normal', () => { const q = laid('ride', [2, 280], [3, 20]); q.b.vx = 0; q.b.stun = 3; assert.ok(q.wait(() => q.a.edge, 2)); q.go(2); assert.ok(q.a.k === 2 && !q.a.air); assert.ok(q.wait(() => q.a.k === 3 && !q.a.air, 4) && Math.abs(q.a.x - q.b.x) >= TWO.gap - 1); });
   for (const s of BOTH) onHeads('ride', s, () => {
     // (he is two floors over it)
     const q = laid('ride', [1, 0], [3, 200], { one: true }); q.go(5); assert.equal(q.b.k > 3, s === 'normal', `${s}: it is on floor ${q.b.k + 1}`); if (s === 'easy') { assert.ok(q.b.edge && !q.b.asleep); const f = q.k.row.path[3]; q.k.on = 'waits'; Object.assign(q.r.p, { x: f.x - f.way * 100, y: f.y - 12, grounded: false, vx: 0, vy: 0 }); assert.ok(q.wait(() => q.b.k === 4, 3), 'he is down, and it goes'); }
+  });
+});
+
+test('WHERE ITS FRIEND SLEEPS the one he rides stops, and looks at him for a breath: his lean now is for THIS floor; with none it goes on its way. Whoever comes down half on a sleeper comes down beside him, and that is a bump', () => {
+  for (const s of BOTH) onHeads('ride', s, () => {
+    const down = () => { const q = laid('ride', [2, 200], [3, -HEAD.shut], { two: true }); assert.ok(q.wait(() => q.a.k === 3 && !q.a.air, 4)); assert.equal(q.a.friend, q.b.x); return q; }, breath = HEAD.breath[s], toward = (q: ReturnType<typeof down>) => (q.b.x > q.a.x ? { right: true } : { left: true });
+    // (nothing said: a breath, and on its way, which was the open end)
+    const no = down(); let t = 0; while (Math.abs(no.a.vx) < 1 && t < 5) { no.frame(); t += 1 / 30; } assert.ok(Math.abs(t - breath) < 0.2, `${s}: ${t.toFixed(2)} s`); no.go(1); assert.ok((no.a.x - no.k.row.path[3].x) * no.a.way > 20 && no.did('meet') === 0);
+    // (a lean toward him, at once or late: over to him, and he wakes)
+    for (const after of [0.2, breath - 0.4]) { const q = down(); q.go(after); q.frame(toward(q)); assert.equal(q.a.friend, null); assert.ok(q.wait(() => q.did('meet') === 1, 3) && !q.b.asleep, `${s}, after ${after} s`); }
+    // (a thumb held on since the floor before is no answer)
+    const held = laid('ride', [2, 200], [3, -HEAD.shut], { two: true }), pad = held.k.row.path[3].way > 0 ? { right: true } : { left: true }; held.wait(() => held.a.k === 3 && !held.a.air, 4, pad); held.go(0.5, pad); assert.ok(held.a.friend !== null && held.a.vx === 0);
+    // (asleep 100 px from where it comes down)
+    const near = laid('ride', [2, 200], [3, -100], { two: true }); assert.ok(near.wait(() => near.a.k === 3 && !near.a.air, 4)); assert.ok(near.did('meet') === 1 && Math.abs(near.a.x - near.b.x) >= TWO.gap - 1 && !near.b.asleep && near.k.on === 'on');
+  });
+});
+
+test('NOBODY IS LEFT FOR GOOD: one behind him goes after him, to the open ends; one he leaves asleep wakes, comes down to the floor over his and waits there at the edge, awake, and calls; he hops off, climbs up, on to it, and both are there: under 8 seconds', () => {
+  for (const s of BOTH) onHeads('house', s, () => {
+    // (he rides the front one; the other is a floor behind: no wall gets it)
+    const q = laid('house', [7, 0], [6, 0]); q.b.k = 5; q.b.x = q.k.row.path[5].x + 250; q.b.y = q.k.row.path[5].y - HEAD.r; q.k.pair.met = true; q.go(12); assert.ok(!q.b.asleep && q.b.k > 6, `${s}: it lies on floor ${q.b.k + 1}`);
+    // (left asleep on the eleventh: he goes down on the landing)
+    const L = laid('house', [11, 200], [10, -HEAD.shut], { two: true }); L.k.pair.met = true; assert.ok(L.wait(() => L.a.k === 12 && !L.a.air, 5)); const t0 = L.t; assert.ok(L.did('after') === 1); let i = 0;
+    // (off, to the side the vine is on, and up)
+    const F = L.k.row.path[11], vine = F.x + F.way * (HEAD.open + 16); while (!(L.b.k === 12 && !L.b.air) && i++ < 30 * 20) {
+      const p = L.r.p, d = vine - p.x; if (L.k.on === 'on' && L.k.who === 0) L.frame({ right: d > 0, left: d <= 0, jump: true, press: i % 12 === 1 }); else if (L.k.on === 'on') L.frame(); else if (p.climbing) L.frame(p.y > F.y - 6 ? { up: true } : { left: F.way > 0, right: F.way < 0, jump: true, press: i % 12 === 0 }); else if (p.y > F.y + 20) L.frame(Math.abs(d) > 9 ? { right: d > 0, left: d < 0 } : { up: true, jump: i % 20 < 10, press: i % 20 === 0 }); else { const e = L.b.x - p.x; L.frame({ right: e > 14, left: e < -14, jump: i % 26 < 20, press: i % 26 === 0 || i % 26 === 12 }); }
+    }
+    assert.ok(L.b.k === 12 && L.k.who === 1 && L.k.on === 'on' && L.t - t0 < (s === 'easy' ? 9 : 8), `${s}: ${(L.t - t0).toFixed(1)} s, he ${L.k.on} at ${L.r.p.x.toFixed(0)},${L.r.p.y.toFixed(0)}, it on floor ${L.b.k + 1}`);
+    // (it stands where he can see it: at the edge, over the landing, its eyes open; and never comes down by itself)
+    const w = laid('house', [12, 0], [10, -HEAD.shut], { two: true }); w.k.pair.met = true; assert.ok(w.wait(() => w.b.k === 11 && w.b.edge, 9)); w.go(6); assert.ok(w.b.k === 11 && w.b.edge && !w.b.asleep && w.k.looks[1].open[0] > 0.9);
   });
 });
 
