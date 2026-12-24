@@ -83,14 +83,14 @@ function lay75(s: Setting) {
   beat('3 the first cracks'); go(160); tile(); go(60); block(); x += 60; tile(); go(120); tile(); go(60); block(); x += 60; tile(); go(130); pit([1]); go(130); flag(); go(100);
   beat('4 they all look there'); say(x - 70, LINES_75.temple, { story: 'Petal' });
   go(200); man(3); go(350); block(); go(400); man(2); go(200); block(); go(220); man(3); go(280); flag(); go(180); pit([1, 2, 3, 2, 1]); go(150);
-  beat('5 who is awake'); go(20); flag(); go(180); man(2); go(175); man(0, { flower: true, id: 'first' }); say(x - 60, LINES_75.moss, { on: 'sentry:awake:first' }); go(110);
+  beat('5 who is awake'); go(20); flag(); go(180); man(2); go(175); man(0, { flower: true, id: 'first', keeps: true }); say(x - 60, LINES_75.moss, { on: 'sentry:awake:first' }); go(110);
 
   beat('6 a door for one'); go(170); tile(); petal(x - 55, 100); go(180); man(3); go(140); tile(90); petal(x - 45, 100); go(40); flag();
   // (A FALLEN WALL: up, back, and over for him; his friend walks through it by a small doorway: seen here first, where nothing is lost)
   go(530); wall(); go(180); tile(70); go(40); flag(); go(90);
   // (their own way round, the first time: a small doorway he can't use, and his friend out of the next one, late)
-  // a stair
-  hole([{ gap: 140, up: 84, p: 60 }, { gap: 140, up: 168, p: 60 }, { gap: 140, up: 252, p: 60 }], 140); go(150); door(1); go(120); flag(); go(80);
+  // a stair. Its first slab stands 40 px nearer than any other's: the first leap over the dark forgives a flick that comes early (0.2 s to flick in was too little for the first fall that costs a heart; the lead, 12-24)
+  hole([{ gap: 100, up: 84, p: 60 }, { gap: 140, up: 168, p: 60 }, { gap: 140, up: 252, p: 60 }], 140); go(150); door(1); go(120); flag(); go(80);
 
   beat('7 a door for two'); go(170); man(1); go(170); man(0, { id: 'second' }); go(170); man(1); go(230); tile(70); go(40); flag(); go(90);
   // a hill; then down into the dark and up again
