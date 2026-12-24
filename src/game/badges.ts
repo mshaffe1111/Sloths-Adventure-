@@ -20,10 +20,10 @@ export const TIER_POINTS: Record<Tier, number> = { bronze: 20, silver: 40, gold:
 export const TOTAL_POINTS = 5000;
 export const TIER_NAME: Record<Tier, string> = { bronze: 'Bronze', silver: 'Silver', gold: 'Gold', platinum: 'Platinum' };
 
-/** the predators a player can meet, in journal order */
-export const PREDATORS = ['snake', 'tayra', 'ocelot', 'jaguar', 'boa', 'eagle', 'spider', 'caiman', 'turtle', 'frog', 'harpy'] as const;
+/** the predators a player can meet, in journal order (the poison frog's card retired with the last stage that laid one, World 7's old rolled ones: the lead, 12-24; journalMet.test.ts) */
+export const PREDATORS = ['snake', 'tayra', 'ocelot', 'jaguar', 'boa', 'eagle', 'spider', 'caiman', 'turtle', 'harpy'] as const;
 export type PredatorId = (typeof PREDATORS)[number];
-/** the journal's creature cards the Naturalist medal counts: the eleven predators and the seven met on the road (journalMet.ts) */
+/** the journal's creature cards the Naturalist medal counts: the ten predators and the seven met on the road (journalMet.ts) */
 export const JOURNAL_CARDS: readonly string[] = [...PREDATORS, ...ROAD_IDS];
 
 /** the ten worlds' names, as worldsData.ts has them (kept here so this file stays light; badges.test.ts checks they match) */
