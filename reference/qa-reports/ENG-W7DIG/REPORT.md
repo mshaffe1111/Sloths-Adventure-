@@ -278,3 +278,16 @@ Pictures: `first-stone-upright.jpg`, `first-fireflies-upright.jpg`, `first-stone
 - The hand as it was (to the chair's column along the bank, then up) finishes 0 of 360 with the landing: the rows have to be read now.
 - The edge: thick, unseamed, the bank's own colour, a dark line both sides of it and still water after; the slabs above have seams and a dark front. It reads as ground that ends.
 - CHECKED: pictureCross 18 of 18, with the water beside the landing taken out of the rule one test falls; types, generality.
+
+## Dot's ribbon, buried in 7-6's second dig (the lead, 12-24; played by finger 12:36 PM ET)
+
+He sees a strip of ribbon carved in the picture, bottom left, under the cat that sleeps alone. Digs he to it, it opens out of the earth, and in the hall that fell it lies where it lay, blue; a touch, and its card opens. Left there it is nowhere in the hall. What a level writes: `falls.prize: 'w7_pocket'` (dugHall.ts), and an `r` in the carving's rows (dig.ts).
+
+- **Not known:** no cold reader has seen it, so I cannot say how many players go for it. It can be missed: then only another play of the level brings it back.
+- By finger, real app, both ways up: child Normal seed 2 and ordinary Easy seed 1 dig it up, fetch it, shut its card, are at the door; no heart lost, no page error. (The child's run was before the carved ribbon was redrawn and before the petal moved off its spot; the other after both.)
+- Practice hands, the whole level: 18 plays that go for it have it and are out, 18 that do not leave it in the rock and are out; no heart in any. It costs 6 to 27 s.
+- A new small rule, by the lead's word: a find that is `plain` and `hidden` is buried: not drawn, not taken, no plant hint, nothing behind him. finds.test.ts, wayside.test.ts and dotBehind.ts know it.
+- ENG-W6A's three: whoever did not dig to it finds it on the next play (the hall stands whole again each time); put back at the flag it lies where it lay, still his to take (tested); once he has it, a second play lays it again, as every find in the game is laid again.
+- Found while looking: a petal lay on the ribbon's own square. Mended, with a test.
+- The blue picture is the game's own pink ribbon (pickups/ribbon.webp) with its colour turned: `pickups/ribbon-blue.webp`, no cost.
+- Red on the base before me, not mine: 7-8 has no find laid (finds, findsPlaced and wayside tests name it).

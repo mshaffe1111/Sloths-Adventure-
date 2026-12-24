@@ -76,6 +76,8 @@ export function digHand(g: DigGame, who: Who, seed: number, kind: Kind = 'short'
       since = t;
       return null;
     }
+    // (greedy: what lies in the earth first, while nobody is near him)
+    if (kind === 'greedy' && !trap && !g.beasts.some((b) => b.state === 'walk' && Math.hypot(b.x - h.x, b.y - h.y) < 3)) { const w = toward(g, (x, y) => g.seeds.some((q) => !q.got && q.x === x && q.y === y), 8); if (w) return w; }
     // (sleepers: he goes and opens their rooms, all of them before he goes to a stone; one room at a time where the way on is behind them)
     const walls = spec.end === 'face', up = g.beasts.some((b) => b.state !== 'gone' && b.state !== 'sleep'), stone = g.stones.some((s) => s.state !== 'gone');
     const z = g.beasts.filter((b) => b.state === 'sleep').sort((a, b) => Math.hypot(a.x - hx, a.y - hy) - Math.hypot(b.x - hx, b.y - hy))[0];
