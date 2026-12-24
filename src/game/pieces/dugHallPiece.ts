@@ -13,6 +13,7 @@ import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece
 import type { GeneratedStage } from '../stageGenerator.ts';
 import type { Collectible, Platform, PlayerState } from '../types.ts';
 import { BAY, DUG, DUG_MOMENTS, SHUT, colAt, dugBlocks, dugCols, dugOver, fallen, FALLS, firstShaft, leftOf, rockAt, rowAt, SILL, thinAt, thinOf, topOf, without, type Dug, type DugHall } from '../dugHall.ts';
+import { CEIL } from '../ceilingStone.ts';
 import { drawCrust } from './crustArt.ts';
 import { drawLump } from './lumpArt.ts';
 import { dugLumps, LUMP, lumpBox, type Lump } from '../dugLumps.ts';
@@ -24,6 +25,8 @@ const GRAY = { rock: MATERIALS.stone.ground, deep: '#6c6c75', line: MATERIALS.st
 const DEEP = ['#4a4954', '#43424d', '#3c3b46', '#363540', '#302f3a', '#2b2a34', '#26252f', '#22212a'] as const;
 /** this far from a hall he sees nothing of it (px) */
 const REST = 2400;
+/** his head no further than this in the rock over him is a bump (px); more, and he has come into it from the side */
+const BUMP = 48;
 /** he is held to this share of his pace while it falls (a hair, not nothing: nothing in the engine divides by it) */
 const HELD = 1e-4;
 /** he is drawn this big in the stage (px), as the picture draws him: a square of it */
@@ -268,6 +271,33 @@ export class DugHallPiece implements StagePiece {
     host.setDown?.(leftOf(h, first) - FALLS.beside, h.y, 1);
     this.mode = 'fall'; this.above = true;
     host.moment?.(DUG_MOMENTS.fell);
+  }
+  /**
+   * ITS ROCK STOPS HIS HEAD (READ-2 somersaulted inside it): the game lets him up through any floor, and out of a tunnel he hopped into the rock over it and through. Under a roof of his he bumps his head, as
+   * under any ceiling stone (ceilingStone.ts), over the way out too, as far as the level's own rock lies there. Whoever holds on is the hand's to move (dugHall.ts)
+   */
+  private was: { x: number; y: number } | null = null;
+  rock(host: PieceHost) {
+    const h = this.hall, p = host.player, was = this.was;
+    this.was = { x: p.x, y: p.y };
+    if (!was || this.holds || p.dugHold || p.hanging || p.climbing || this.away(p.x, p.y) > 400 || Math.hypot(p.x - was.x, p.y - was.y) > 80) return;
+    const r = rowAt(h, was.y - 2), n = dugCols(h);
+    if (r < 2 && this.mode !== 'open') return;
+    if (r < 1 || r > h.rows.length) return;
+    const slabs: Array<{ x0: number; x1: number }> = [], B = CEIL.half, under = topOf(h, r), deep = under + CEIL.tall - p.y;
+    if (deep <= 0) return;
+    for (let c = Math.max(0, colAt(h, p.x) - 1); c <= Math.min(n - 1, colAt(h, p.x) + 1); c++) if (rockAt(h, c, r - 1)) slabs.push({ x0: leftOf(h, c), x1: leftOf(h, c + 1) });
+    const over = r === h.out ? host.platforms.find((q) => q.type === 'solid' && !q.broken && Math.abs(q.x - leftOf(h, n)) < 2 && Math.abs(q.y + q.height - under) < 2) : undefined;
+    if (over) slabs.push({ x0: over.x, x1: over.x + over.width });
+    const hit = slabs.filter((q) => p.x + B > q.x0 && p.x - B < q.x1);
+    if (!hit.length) return;
+    // (his head only grazes the rock's edge, there is a shaft beside it: by it he goes. Else it stops him; one who has just let go of it, his head was a little in it already)
+    let x0 = Math.min(...hit.map((q) => q.x0)), x1 = Math.max(...hit.map((q) => q.x1));
+    for (const q of slabs) { if (Math.abs(q.x1 - x0) < 2) x0 = q.x0; if (Math.abs(q.x0 - x1) < 2) x1 = q.x1; }
+    const left = p.x + B - x0, right = x1 - p.x + B, by = Math.min(left, right);
+    if (by <= CEIL.graze || (deep > BUMP && by <= 2 * B)) p.x = left < right ? x0 - B : x1 + B;
+    else if (deep <= BUMP) { p.y += deep; p.vy = Math.max(0, p.vy); }
+    this.was = { x: p.x, y: p.y };
   }
   /** put back: the hall stays as he dug it; its thin bays are whole again */
   respawn() {
