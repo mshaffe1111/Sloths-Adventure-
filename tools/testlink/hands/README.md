@@ -13,3 +13,6 @@ meets her again, lands. `HOLD=1` keeps the thumb to the right while she drops; w
 
 8-4 (home by the flowers), folder `w84`: `f84.mjs <port> <name> '<js>'` runs the js with these to hand: `out(take)` the road out, `rideW([ms after each landing], secs, pictures)` the way home from head to head
 (`DIR` 1 right, -1 left), `fwd(x)`, `back()`, `falls(edge)`, `say(words)`. `whole.js` is both roads unbroken with the times. No semicolons inside a `read`: handplay splits moves on them.
+
+8-8 whole: `tree3.mjs <port> <name> <secs> yes` (it goes on where he stands, so a long tree can be played in sittings; `T0=<page second it began>` keeps one clock, `FILM=1` a picture a second, `STOPN=n` stops at n in bed).
+It sees a pair lying side by side as one, gets behind it and rolls it; `OLD=1` leaves that out. `harpy.mjs` bumps her slowly, `watch.mjs` only looks at her.
