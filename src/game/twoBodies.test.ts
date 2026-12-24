@@ -206,6 +206,8 @@ test('straight up takes the vine from anywhere on the second palm, end to end; i
     assert.ok(sim.p.climbing && Math.abs(sim.p.x - vineX) < 1, `${say}: not on it, x ${Math.round(sim.p.x)}`);
     for (let k = 0; k < 150 && !(sim.p.grounded && Math.abs(sim.p.y - B.sky) < 2); k++) h.frame(sim.p.climbing ? { up: true } : {});
     h.wait(0.5);
+    const bloom = (sim.e as unknown as { collectibles: Array<{ x: number; y: number; collected?: boolean }> }).collectibles.filter((q) => Math.abs(q.x - vineX) < 21 && q.y < B.floor - 700);
+    assert.deepEqual(bloom.map((q) => !!q.collected), [true, true], `${say}: a petal left behind`);
     assert.ok(sim.p.grounded && Math.abs(sim.p.y - B.sky) < 2 && (sim.p.x - vineX) * lip > 0, `${say}: at x ${Math.round(sim.p.x - B.x)}, ${Math.round(B.floor - sim.p.y)} up`);
   }
 });
@@ -255,7 +257,7 @@ test('while he is on the vine its end never leaves him, however low he hangs and
   }
 });
 
-test('a head is asked for till it comes, taken once, and rolls up from where it lay; and a petal hangs over each palm, one hop up', () => {
+test('a head is asked for till it comes, taken once, and rolls up from where it lay; and two petals bloom on the vine', () => {
   const s = twoSim('normal', noHeads), h = new Hand(s, 0, 1), { sim, two } = s, host = (sim.e as unknown as { pieceHost: { headGiver: () => HeadGiver | null } }).pieceHost, asked = [0, 0];
   let ready = false;
   host.headGiver = () => ({ takeHead: (n) => { asked[n]++; return n || !ready ? null : { x: B.x - TWO.home + 4, y: B.floor - 64, turn: 7.1 }; } });
@@ -266,7 +268,7 @@ test('a head is asked for till it comes, taken once, and rolls up from where it 
   assert.deepEqual([two.pair.home(0), asked[0]], [true, n0], 'it is the body\'s now');
   assert.ok(asked[1] > n0, 'and the other is still waited for');
   const petals = (sim.e as unknown as { collectibles?: Array<{ x: number; y: number; type: string }>; currentStage: { collectibles: Array<{ x: number; y: number; type: string }> } }).currentStage.collectibles;
-  assert.deepEqual(LOW.map((y, k) => petals.some((q) => Math.abs(q.x - palmX(k) + side(k) * TWO.beside[k]) < 1 && Math.abs(q.y - (B.floor - y - TWO.petal)) < 1)), [true, true]);
+  assert.deepEqual(TWO.petals.map(([d, y]) => petals.some((q) => Math.abs(q.x - vineX - d) < 1 && Math.abs(q.y - (B.floor - y)) < 1)), [true, true]);
 });
 
 test('the view holds both of them from the first, whole; as he climbs, him, and what he goes to next; far off it is his own', () => {

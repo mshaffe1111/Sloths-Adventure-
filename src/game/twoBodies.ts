@@ -27,8 +27,8 @@ export const TWO = {
   /** the two palms, the round one's and the three-cornered one's: how high each lies over the floor, and how much it goes up. The second's low place is out of reach from the first while that is
    *  low, by any jump (his highest on Easy 214), and one plain hop over it once it is up; this far from the middle; half as wide */
   low: [16, 266], rise: 160, col: 58, half: 42,
-  /** a petal over each low palm, and so far toward the middle, clear of the arm (px) */
-  petal: 100, beside: [36, 0],
+  /** two petals in bloom on the vine, one on each side of it, and over the floor (px): he passes both as he climbs, wherever he stood before; over the palms he missed them from half of the first and either end of the second */
+  petals: [[-20, 760], [20, 900]],
   /** the vine: this far from the middle toward the second palm; taken from so much further beside it, so that straight up takes it from either end of that palm; its end over the floor while it is curled up, and drawn down: out of reach but from the second palm, up, and then one hop */
   vine: 26, wide: 32, curled: 680, drawn: 500,
   /** the fists on it, over the floor: the round one's, and the other's under it; the round one's open hand waits for it here */
