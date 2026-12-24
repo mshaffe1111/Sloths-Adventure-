@@ -25,3 +25,4 @@ THE BOT: under the root, off its end, on to the bank at x 2,900. Its road goes f
 THE CURE (4-way-down.patch, tideSkill.ts alone): he stands under his way, and it comes down further on to within one plain hop of the floor he stands on: he goes on from there.
 CHECKED with it, seeds 1-12, every bot, touch: 6-7, 6-8, 6-4, 6-9, both settings: 432 of 432 home (helped: one in 6-8 Normal, one in 6-9 Easy, both as before). directLevel64, directLevel67 and tide tests: 47 of 47.
 LEFT: cellar, high, reed on Easy, kid seed 2, lifted at x 1,609; reed, high, cellar on Normal, kid seed 1, at x 12,656. Not traced.
+PLAY BY PLAY against the same hash without it, Normal, the level's own order: 6-7 0 of 60 plays differ; 6-8 1 of 60 (middle, seed 11: home in 163.2 s instead of 133.2, nothing lost on top). Not traced: to be looked at before it is laid. Easy, 6-4 and 6-9 not compared play by play.
