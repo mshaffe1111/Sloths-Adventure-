@@ -12,7 +12,7 @@ export const WALK = {
   /** px/s (Normal, Easy); from one to the next; half its width; its height; what it steps up without turning */
   speed: [120, 98], apart: 35, /** up its pegs, times its pace */ climb: 0.6, half: 11, tall: 30, step: 28,
   /** so far it falls (px) before the fireflies have it; how long they take to bring it back (s) */
-  drop: 120, back: 1.4, g: 1500,
+  drop: 120, back: 1.4, /** and first it sits on its leaf a moment, sound asleep (s) */ rest: 0.6, g: 1500,
   /** he stands still under this (px/s); how near his middle they bump him; how long his tummy shakes */
   still: 45, bump: 27, shake: 0.35,
   /** he has to have settled so long where they wait for him, hanging or standing: one who only comes by lets nobody fall again (s) */
@@ -130,7 +130,7 @@ export class Sleepwalk {
         return;
       }
       if (w.how === 'floats') {
-        const u = Math.min(1, w.t / WALK.back), e = u * u * (3 - 2 * u); w.x = w.from.x + (d.x - w.from.x) * e; w.y = w.from.y + (d.y - w.from.y) * e - Math.sin(Math.PI * u) * 70;
+        const u = Math.max(0, Math.min(1, (w.t - WALK.rest) / WALK.back)), e = u * u * (3 - 2 * u); w.x = w.from.x + (d.x - w.from.x) * e; w.y = w.from.y + (d.y - w.from.y) * e - Math.sin(Math.PI * u) * 70;
         // (most of its own are over already: it is taken up to them. Nobody comes after the others alone, for him to wait for)
         const own = this.walkers.filter((m) => m !== w && m.den === w.den), over = own.filter((m) => m.how === 'home' || m.rung > w.rung || (m.how === 'climbs' && m.rung === w.rung));
         if (u >= 1 && over.length && over.length * 2 > own.length) { Object.assign(w, { how: 'joins', t: 0, from: { x: w.x, y: w.y } }); return; }

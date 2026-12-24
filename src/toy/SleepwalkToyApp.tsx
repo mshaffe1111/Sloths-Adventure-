@@ -8,6 +8,6 @@ const TOY: Toy = {
   ways: [['tree', 'The tree'], ['bridge', 'The bridge alone']],
   lay: (way, setting) => sleepLayout(way as SleepWay, setting),
   line: 'Get them to bed.',
-  gone: (pieces) => !!(pieces.find((q) => q.kind === 'sleepwalk') as unknown as SleepwalkPiece | undefined)?.run.log.some((e) => e.what === 'takes'),
+  gone: (pieces) => !!(pieces.find((q) => q.kind === 'sleepwalk') as unknown as SleepwalkPiece | undefined)?.run.log.some((e) => e.what === 'takes' || e.what === 'falls'),
 };
 export default function App() { return <ToyPage toy={TOY} />; }
