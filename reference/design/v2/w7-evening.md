@@ -17,6 +17,8 @@ READ, not played: the newest plan and report of each level, READ-1's and READ-2'
 
 About 27 minutes for a quick hand. The first six are six different verbs, and that is still the strength.
 
+**RULED by the lead, 8:57 PM: YES to 1, 2, 3, 4 and 5, tonight.** 1 to DIRECT-68 by the lead; 2 to DIRECT-58 and ENG-STEPFOOT, 3 to DIRECT-59, 4 to DIRECT-62 and ART-W6, 5 to ENG-W6HERD and DIRECT-62 by me.
+
 ## Worst first
 **1. THE LAST FOUR LEVELS WAIT. (Thumb idle.)** 7-7 waits for the laugh, 7-8 for the friend, 7-9 for the ride, 7-10 for the copy: eleven and a half minutes, a third to a half of them spent looking on (SUM). This afternoon 7-8 was the climb that woke the hands between them. Since the pick it is knock and wait, too.
 *Cure, in 7-8, tonight, while nothing is laid:* **the knocking place stands at the FOOT of a small climb, and his stone comes out at the END of it.** Knock, two or three hops up plain ledges to the other side and back, and as he arrives, the stone is there. The same for the face: from it straight on, upward. Nobody ever stands beside a wall and waits; who is quick still meets him early. Such a storey must be about 400 high (SUM: ledges at 80 and 150, from there the floor is 250 away and out of reach on both settings; the stone at 275, the floor at 400). In 240 he would jump it without the stone. So fewer and fuller storeys, about eight for eleven; the first two stay plain. It should also give 7-8 the time it lacks to be safely over 2:00. To be flown first: one storey of 400.
