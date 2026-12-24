@@ -3,7 +3,7 @@
  * where? (the toy's own rule run on without him, `far` seconds). There it goes, if it can still be there; and stays while somebody needs him there. Nobody near falling: to those the fireflies hold.
  */
 import { Sleepwalk, type SleepRow, type Walker } from '../../src/game/sleepwalk.ts';
-export type Act = { do: 'stand' | 'keep' } | { do: 'run'; dir: number } | { do: 'flick'; dir: number } | { do: 'twice' | 'down' };
+export type Act = { do: 'stand' | 'keep' } | { do: 'run'; dir: number; /** he lifts there: he knows where he runs to */ stop?: number } | { do: 'flick'; dir: number } | { do: 'twice' | 'down' };
 export interface Look { t: number; x: number; y: number; vx: number; g: boolean; hangs: number | null; walkers: Walker[]; crossed: number[]; row: SleepRow; easy: boolean }
 /** a job: hang in gap `gap`, or stand at x on the floor at y */
 interface Job { gap?: number; x: number; y: number }
@@ -14,7 +14,7 @@ export function hand(far = 5) {
   /** how long from where he is to that job (s): a hop or a run on the same floor; to another, up or down the column of gaps he hangs in */
   const way = (s: Look, to: Job): number => {
     const floors = Math.round((s.y - to.y) / 150), side = Math.abs(s.x - to.x), hangs = s.hangs !== null; if (!floors) return side < 8 ? 0 : side / RUN + 0.15;
-    return (hangs ? 0 : 0.3) + (floors > 0 ? floors * UP : -floors * DOWN) + (side > 60 ? side / RUN + 0.2 : 0);
+    return (hangs ? 0 : 0.3) + (floors > 0 ? floors * UP : -floors * DOWN) + (side > 60 && !(hangs && floors > 0) ? side / RUN + 0.2 : 0);
   };
   /** where he has to be so that one who walks from x at that height to `dir` does not fall */
   const place = (row: SleepRow, x: number, y: number, dir: number): Job => {
@@ -30,6 +30,8 @@ export function hand(far = 5) {
     // (somebody needs him where he is, and sooner than he would have to go)
     if (mine && (mine.t < 0.5 || !reach || mine.t < reach.t)) return here!;
     if (reach) return reach.job;
+    // (nobody about to fall: a bunch on its pegs, or in its door: he is there before it: the one lowest down, and of two on one floor the nearer)
+    const naps = s.walkers.filter((w) => (w.how === 'climbs' && !s.walkers.some((m) => m.den === w.den && m.how !== 'home' && m.rung <= w.rung && m.how !== 'climbs')) || (w.how === 'in' && w.clear > 0)).map((w) => { const l = w.ladder >= 0 && w.how === 'climbs' ? s.row.ladders![w.ladder] : null; return l ? place(s.row, l.x, l.y1, l.dir || -w.side) : place(s.row, w.x, w.y, w.dir); }).sort((p, q) => q.y - p.y || Math.abs(p.x - s.x) - Math.abs(q.x - s.x)); if (naps[0]) return naps[0];
     const held = s.walkers.filter((w) => w.how === 'floats' || w.how === 'falls').sort((p, q) => q.back.y - p.back.y)[0]; if (held) return place(s.row, held.back.x, held.back.y, held.back.dir);
     const L = s.row.last; if (L && s.walkers.every((w) => w.how === 'home')) return place(s.row, L.x, L.y, L.dir);
     // (nothing yet: where the lowest of them goes next, over him)
@@ -40,9 +42,9 @@ export function hand(far = 5) {
     const J = job, up = s.y - J.y > 40, down = J.y - s.y > 40, px = s.x + s.vx * 0.2, near = s.row.gaps.filter((g) => Math.abs(g.y - s.y) < 40).map((g) => (g.x0 + g.x1) / 2).sort((p, q) => Math.abs(p - J.x) - Math.abs(q - J.x))[0];
     // (never with somebody on him who is not over his middle yet)
     const on = s.hangs === null ? null : s.row.gaps[s.hangs]; if (on && s.walkers.some((w) => w.how === 'walks' && Math.abs(w.y - on.y) < 60 && (w.dir > 0 ? w.x > on.x0 - 6 && w.x < on.x0 + 82 : w.x < on.x1 + 6 && w.x > on.x1 - 82))) return { do: 'stand' };
-    if (s.hangs !== null) return J.gap === s.hangs ? { do: 'stand' } : up ? { do: 'flick', dir: 0 } : down ? { do: 'down' } : { do: 'flick', dir: Math.sign(J.x - s.x) };
-    if (!s.g) return !up && !down && J.gap === undefined && Math.abs(J.x - px) > 40 ? { do: 'run', dir: Math.sign(J.x - px) } : { do: 'keep' };
-    if (!up && !down) return J.gap === undefined ? (Math.abs(J.x - px) < 40 ? { do: 'stand' } : { do: 'run', dir: Math.sign(J.x - px) }) : { do: 'run', dir: Math.sign(J.x - s.x) };
+    if (s.hangs !== null) return J.gap === s.hangs ? { do: 'stand' } : up ? { do: 'flick', dir: Math.abs(J.x - s.x) > 60 ? Math.sign(J.x - s.x) : 0 } : down ? { do: 'down' } : { do: 'run', dir: Math.sign(J.x - s.x) };
+    if (!s.g) return !up && !down && J.gap === undefined && Math.abs(J.x - px) > 40 ? { do: 'run', dir: Math.sign(J.x - s.x), stop: J.x } : { do: 'keep' };
+    if (!up && !down) return J.gap === undefined ? (Math.abs(J.x - s.x) < 40 ? { do: 'stand' } : { do: 'run', dir: Math.sign(J.x - s.x), stop: J.x }) : { do: 'run', dir: Math.sign(J.x - s.x) };
     // (another floor: into the gap nearest to it on this one; none here: a flick and another, up through the thin floor)
     if (near !== undefined) return { do: 'run', dir: Math.sign(near - s.x) };
     const T = s.row.tree; return T && (px < T.x0 + 60 || px > T.x1 - 60) ? { do: 'run', dir: Math.sign((T.x0 + T.x1) / 2 - px) } : { do: 'twice' };

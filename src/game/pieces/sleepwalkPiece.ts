@@ -4,45 +4,56 @@ import { PHYS } from '../physics.ts';
 import { belly, BRIDGE, Sleepwalk, WALK, type Gap, type Walker } from '../sleepwalk.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 
-const FUR = '#a8794f', DARK = '#7b5537', PALE = '#e3c9a3', INK = '#2b2b30', TINT = ['#7fa0d8', '#e08a72', '#7dbb68', '#e0b94c', '#a986d0', '#5cb8bd', '#dd7fae'], NOTE = [0, 2, 4, 5, 7, 9, 11, 12];
+const FUR = '#a8794f', DARK = '#7b5537', PALE = '#e3c9a3', INK = '#2b2b30', TINT = ['#7fa0d8', '#e08a72', '#7dbb68', '#e0b94c', '#a986d0', '#5cb8bd', '#dd7fae'], /** a lullaby everybody knows: three little ones over him are its first line, the four its second; and with all of them in bed it plays to its end */ SONG = [4, 4, 7, 4, 7, 12, 11], END = [4, 4, 7, 4, 4, 7, 4, 7, 12, 11, 9, 9, 7], BEAT = [0, 0.3, 0.6, 1.3, 1.6, 1.9, 2.6, 2.9, 3.2, 3.8, 4.4, 4.7, 5];
 type G = CanvasRenderingContext2D;
 /** his spring from one bridge to the one over it: times a jump's speed, for 140 px and a little */
-const SPRING = 1.32;
+const SPRING = 1.32, /** to the other gap on the same floor */ HOP = 1.05;
 const dot = (c: G, x: number, y: number, r: number, f: string, ry = r) => { c.fillStyle = f; c.beginPath(); c.ellipse(x, y, r, ry, 0, 0, 7); c.fill(); };
 
 export class SleepwalkPiece implements StagePiece {
-  readonly kind = 'sleepwalk'; readonly layers: readonly PieceLayer[] = ['back', 'front'];
-  run: Sleepwalk;
+  readonly kind = 'sleepwalk'; readonly layers: readonly PieceLayer[] = ['world', 'front'];
+  run: Sleepwalk; /** the way his thumb already pushed when he came into the gap (0: let go since); how fast he flies to the gap he is off to (px/s) */ private came = 0; private fly = 0; /** s into the lullaby, from when the last of them is in bed (-1: not yet) */ private sung = -1;
   constructor(readonly row: Sleepwalk['row'], easy: boolean) { this.run = new Sleepwalk(row, easy); }
   /** he hangs across: no thumb but a flick moves him */
   places(host: PieceHost): boolean {
     const r = this.run, p = host.player;
     if (r.hangs) {
-      const g = r.row.gaps[r.hangs.gap], mid = (g.x0 + g.x1) / 2, under = () => this.row.boxes.concat(r.row.gaps.map((q) => ({ ...q, bottom: q.y }))).some((q) => q.y - g.y > 40 && q.y - g.y < 320 && mid > q.x0 && mid < q.x1);
-      // (straight up he springs out of his own stretched arms, a whole floor: into the gap over him, or through on to the floor. To a side he hops off, as from any floor)
-      if (!p.grounded && p.vy < -60 && r.hangs.t > 0.1) { r.leave(); sound.playRoadStep(12); if (!host.steer) host.toss?.(PHYS.jumpV * SPRING, 0); return false; }
+      const g = r.row.gaps[r.hangs.gap], mid = (g.x0 + g.x1) / 2, under = () => this.row.boxes.concat(r.row.gaps.map((q) => ({ ...q, bottom: q.y }))).some((q) => q.y - g.y > 40 && q.y - g.y < 320 && mid > q.x0 && mid < q.x1), dir = host.steer ?? 0;
+      if (!dir || dir !== this.came) this.came = 0;
+      // (a flick up springs him out of his own stretched arms, a whole floor: into the gap over him, or over the other one where it leans)
+      if (!p.grounded && p.vy < -60 && r.hangs.t > 0.1) { r.leave(); sound.playRoadStep(12); if (!dir || this.row.tree) this.fling(host, r.row.gaps.indexOf(g), dir, PHYS.jumpV * SPRING, true); return false; }
+      // (a push to one side, begun since he hangs there: a hop to the other gap on this floor)
+      if (dir && !this.came && r.hangs.t > 0.12) { r.leave(); sound.playRoadStep(9); this.fling(host, r.row.gaps.indexOf(g), dir, PHYS.jumpV * HOP, false); return false; }
       if (p.ducking && r.hangs.t > 0.12 && under()) { r.drop(); sound.playRoadStep(3); p.vy = 120; p.grounded = false; return false; }
     }
-    if (!r.hangs) { const k = r.into(p); if (k < 0) return false; r.take(k, p); sound.playRoadStep(-5); }
+    if (this.fly) { if (p.grounded || host.steer === -Math.sign(this.fly)) this.fly = 0; else p.vx = this.fly; }
+    if (!r.hangs) { const k = r.into(p); if (k < 0) return false; r.take(k, p); this.fly = 0; this.came = host.steer ?? 0; sound.playRoadStep(-5); }
     const h = r.hangs!, g = r.row.gaps[h.gap], u = Math.min(1, h.t / BRIDGE.take), mid = (g.x0 + g.x1) / 2;
     p.x = h.from.x + (mid - h.from.x) * u; p.y = h.from.y + (g.y + 6 - h.from.y) * u; p.vx = 0; p.vy = 0; p.grounded = true;
     return true;
+  }
+  /** off he goes: straight into the next gap that way, on this floor or the one above, if there is one there; else as far as it carries him */
+  private fling(host: PieceHost, from: number, dir: number, v: number, up: boolean) {
+    const G = this.row.gaps, g = G[from], x = (q: Gap) => (q.x0 + q.x1) / 2, to = dir ? G.filter((q) => (x(q) - x(g)) * dir > 40 && (x(q) - x(g)) * dir < 360 && (up ? g.y - q.y > 60 && g.y - q.y < 200 : q.y === g.y)).sort((a, b) => Math.abs(x(a) - x(g)) - Math.abs(x(b) - x(g)))[0] : undefined;
+    const high = (v * v) / (2 * PHYS.gravUp), t = to ? v / PHYS.gravUp + Math.sqrt((2 * Math.max(1, high - (g.y - to.y) + 10)) / PHYS.gravDown) : 0; this.fly = to ? (x(to) - x(g)) / t : 0; host.toss?.(v, to ? this.fly : dir * PHYS.maxRun);
   }
   step(dt: number, host: PieceHost) {
     const p = host.player;
     // (while they cross him he already sees where they go next)
     // (the whole width of the tree, and what is over him: that is where they go next)
-    const t = this.row.tree; if (t) host.frame({ x0: t.x0, x1: t.x1, y0: p.y - 330, y1: p.y + 100 });
+    const t = this.row.tree; if (t) host.frame({ x0: Math.min(t.x0, p.x - 40), x1: Math.max(t.x1, p.x + 40), y0: p.y - 330, y1: p.y + 100 });
     const h = this.run.hangs; if (h && !t) { const g = this.row.gaps[h.gap], on = this.row.gaps.filter((q) => q !== g && Math.abs(q.y - g.y) < 20 && q.x0 > g.x0).sort((a, b) => a.x0 - b.x0)[0]; if (on) host.frame({ x0: g.x0 - 70, x1: on.x1 + 30, y0: g.y - 220, y1: g.y + 90 }); }
+    if (this.sung >= 0) { const was = this.sung; this.sung += dt; BEAT.forEach((b, i) => { if (b >= was && b < this.sung) sound.playRoadStep(END[i]); }); }
     for (const e of this.run.step(dt, p)) {
-      if (e.what === 'on') sound.playRoadStep(NOTE[Math.min(7, e.n!)]);
+      if (e.what === 'on') sound.playRoadStep(this.run.walkers[e.who!].den < 0 ? 0 : SONG[e.who! % SONG.length]);
       else if (e.what === 'bump') sound.playRoadStep(-7);
-      else if (e.what === 'home') sound.playStar(e.n! - 1);
+      else if (e.what === 'home') { if (this.run.walkers[e.who!].den >= 0) sound.playRoadStep(SONG[e.who! % SONG.length]); }
+      else if (e.what === 'eighth') this.sung = 0;
       else if (e.what === 'falls') sound.playRoadStep(-12);
     }
   }
-  respawn(host: PieceHost) { this.run = new Sleepwalk(this.row, host.easy); }
-  ends(): boolean { return this.run.done && this.run.walkers.every((w) => w.how !== 'home' || w.t > 0.6); }
+  respawn(host: PieceHost) { this.fly = 0; this.sung = -1; this.run = new Sleepwalk(this.row, host.easy); }
+  ends(): boolean { return this.run.done && this.run.walkers.every((w) => w.how !== 'home' || w.t > (this.row.last ? 2.6 : 0.6)); }
 
   drawHero(c: G): boolean {
     const h = this.run.hangs; if (!h) return false;
@@ -64,23 +75,34 @@ export class SleepwalkPiece implements StagePiece {
   }
   draw(c: G, layer: PieceLayer, host: PieceHost) {
     const r = this.run, { nest, dens } = r.row;
-    if (layer === 'back') {
+    if (layer === 'world') {
       for (const d of dens) { dot(c, d.x, d.y - 24, 30, '#3a3a42', 34); }
       // (their way up: pegs in the bark, as small as they are. No vine: he caught hold of it whenever he leapt by)
       for (const l of r.row.ladders ?? []) for (let y = l.y0 - 14; y > l.y1 + 4; y -= 16) dot(c, l.x + (Math.round((l.y0 - y) / 16) % 2 ? 6 : -6), y, 7, '#8a7358', 2.6);
       c.strokeStyle = '#6b5a48'; c.lineWidth = 9; c.beginPath(); c.arc(nest.x, nest.y - 26, 46, 0.15, Math.PI - 0.15); c.stroke();
-      r.walkers.filter((w) => w.how === 'home').forEach((_, i) => this.head(c, nest.x - 30 + (i % 4) * 20, nest.y - 20 - Math.floor(i / 4) * 15, i, 0));
+      r.walkers.forEach((w, i) => { if (w.how === 'home' && w.den >= 0) this.head(c, nest.x - 30 + (i % 4) * 20, nest.y - 20 - Math.floor(i / 4) * 15, i, 0); });
+      // (the last to bed is Dot: she lies on top of them all, and says it in her sleep)
+      if (r.eighth?.how === 'home') { this.bird(c, nest.x, nest.y - 56, 1, 0, false); if (r.eighth.t > 0.5) { c.font = 'bold 21px sans-serif'; c.textAlign = 'center'; const say = 'I was counting them.', wide = c.measureText(say).width; c.fillStyle = '#fffdf4'; c.fillRect(nest.x - wide / 2 - 12, nest.y - 128, wide + 24, 34); c.fillStyle = INK; c.fillText(say, nest.x, nest.y - 104); } }
       return;
     }
-    r.walkers.forEach((w, i) => { if (w.how !== 'in' && w.how !== 'home') this.little(c, w, i, host.t); });
+    r.walkers.forEach((w, i) => { if (w.den < 0) { if (w.how !== 'home') this.bird(c, w.x, w.y, w.dir, w.way, true); } else if (w.how !== 'home' && (w.how !== 'in' || (r.row.dens[w.den].waits && w.t >= 0))) this.little(c, w, i, host.t); });
+    // (asleep on their pegs: a z, which grows; and the moment it is their turn, none)
+    r.walkers.forEach((w) => { if (!w.nap || w.next || r.walkers.some((m) => m.den === w.den && m.how === 'climbs' && m.y < w.y)) return; const u = (host.t * 0.7) % 1; c.fillStyle = INK; c.globalAlpha = 1 - u; c.font = `bold ${Math.round(13 + u * 9)}px sans-serif`; c.textAlign = 'center'; c.fillText('z', w.x + 16 + u * 10, w.y - 40 - u * 22); c.globalAlpha = 1; });
   }
   private head(c: G, x: number, y: number, i: number, dir: number) {
     dot(c, x, y, 10.5, TINT[i % TINT.length]); c.strokeStyle = INK; c.lineWidth = 1.6;
     for (const k of [-4, 4]) { c.beginPath(); c.arc(x + k + dir * 2, y, 2.6, 0.2, Math.PI - 0.2); c.stroke(); }
   }
+  /** Dot, on foot, her eyes shut */
+  private bird(c: G, x: number, y: number, dir: number, way: number, legs: boolean) {
+    const s = Math.sin(way / 5); c.save(); c.lineCap = 'round'; if (legs) { c.strokeStyle = '#5c5c66'; c.lineWidth = 2.6; for (const k of [1, -1]) { c.beginPath(); c.moveTo(x + k * 3, y - 9); c.lineTo(x + k * 3 + s * k * 5, y); c.stroke(); } }
+    const b = y - Math.abs(s) * 2; dot(c, x - dir * 3, b - 15, 11, '#2f9e6b', 9); dot(c, x + dir * 6, b - 25, 8.5, '#38b87c'); dot(c, x + dir * 1, b - 13, 6, '#f4efe0', 5);
+    c.strokeStyle = INK; c.lineWidth = 2.4; c.beginPath(); c.moveTo(x + dir * 14, b - 25); c.lineTo(x + dir * 28, b - 23); c.stroke(); c.lineWidth = 1.7; c.beginPath(); c.arc(x + dir * 8, b - 27, 2.8, 0.2, Math.PI - 0.2); c.stroke();
+    c.strokeStyle = '#1f7a50'; c.lineWidth = 5; c.beginPath(); c.moveTo(x - dir * 12, b - 15); c.lineTo(x - dir * 22, b - 10); c.stroke(); c.restore();
+  }
   private little(c: G, w: Walker, i: number, t: number) {
-    const s = Math.sin(w.way / 5.5 + i), up = Math.abs(s) * 2.5, x = w.x, y = w.y - up;
-    c.save(); c.lineCap = 'round';
+    const s = w.teeters ? 1 : Math.sin(w.way / 5.5 + i), up = Math.abs(s) * 2.5, x = w.x, y = w.y - up;
+    c.save(); if (w.teeters) { c.translate(x, w.y); c.rotate(Math.sin(t * 15) * 0.14 + w.dir * 0.12); c.translate(-x, -w.y); } c.lineCap = 'round';
     c.strokeStyle = '#5c5c66'; c.lineWidth = 4; for (const k of [1, -1]) { c.beginPath(); c.moveTo(x + k * 4, y - 8); c.lineTo(x + k * 4 + s * k * 5, w.y - (s * k > 0 ? 3 : 0)); c.stroke(); }
     dot(c, x, y - 12, 9.5, TINT[i % TINT.length], 9); c.strokeStyle = TINT[i % TINT.length]; c.lineWidth = 5; c.beginPath(); c.moveTo(x + w.dir * 4, y - 15); c.lineTo(x + w.dir * 16, y - 16 + s); c.stroke();
     this.head(c, x + w.dir * 2, y - 25, i, w.dir);

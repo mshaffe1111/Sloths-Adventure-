@@ -1,0 +1,43 @@
+/** the sleepwalkers' rule (sleepwalk.ts; 8-7's gray toy; ENG-W6HERD), with no engine: the bridge, the wall, a fall, a bunch that waits, and the last one */
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { BRIDGE, Sleepwalk, WALK, type Him, type SleepRow } from './sleepwalk.ts';
+
+const DT = 1 / 30, away: Him = { x: -999, y: -999, vx: 0, vy: 0, grounded: false }, hang: Him = { x: 250, y: 6, vx: 0, vy: 90, grounded: false };
+const box = (x0: number, x1: number) => ({ x0, x1, y: 0, bottom: 40 });
+const row = (more: Partial<SleepRow> = {}): SleepRow => ({ boxes: [box(0, 200), box(300, 600)], gaps: [{ x0: 200, x1: 300, y: 0 }], dens: [{ x: 100, y: 0, dir: 1, n: 3 }], nest: { x: 500, y: 0 }, enough: 3, ...more });
+const run = (r: Sleepwalk, secs: number, him: Him) => { for (let t = 0; t < secs; t += DT) r.step(DT, him); };
+const count = (r: Sleepwalk, what: string) => r.log.filter((e) => e.what === what).length;
+
+test('he hangs in the gap: all three walk over him to bed, and nobody falls', () => {
+  const r = new Sleepwalk(row()); assert.equal(r.into(hang), 0); r.take(0, hang); run(r, 7, away);
+  assert.equal(count(r, 'falls'), 0); assert.equal(r.crossed[0], 3); assert.equal(r.home, 3); assert.ok(r.done);
+});
+test('nobody there: the first wavers at the edge, then falls; the fireflies hold it till he hangs there, and then it crosses', () => {
+  const r = new Sleepwalk(row({ dens: [{ x: 100, y: 0, dir: 1, n: 1 }], enough: 1 })), edge = 100 / WALK.speed[0];
+  run(r, edge + BRIDGE.teeter[0] - 0.1, away); assert.equal(count(r, 'falls'), 0); assert.ok(r.walkers[0].teeters);
+  run(r, 0.3, away); assert.equal(count(r, 'falls'), 1);
+  run(r, 8, away); assert.equal(r.walkers[0].how, 'floats'); assert.equal(count(r, 'falls'), 1);
+  r.take(0, hang); run(r, 6, hang); assert.equal(count(r, 'back'), 1); assert.equal(count(r, 'falls'), 1); assert.ok(r.done);
+});
+test('he lets go: whoever is nearly over hops to the edge, whoever is not falls', () => {
+  for (const [far, falls] of [[BRIDGE.safe + 0.05, 0], [0.4, 1]] as const) {
+    const r = new Sleepwalk(row({ dens: [{ x: 100, y: 0, dir: 1, n: 1 }], enough: 1 })); r.take(0, hang);
+    while (r.walkers[0].x < 200 + 100 * far) r.step(DT, away);
+    r.leave(); run(r, 1, away); assert.equal(count(r, 'falls'), falls);
+  }
+});
+test('he stands in the way: they turn. He runs by: they do not', () => {
+  const at = (vx: number) => { const r = new Sleepwalk(row({ gaps: [], boxes: [box(0, 600)], dens: [{ x: 100, y: 0, dir: 1, n: 1 }] })); run(r, 2, { x: 250, y: 0, vx, vy: 0, grounded: true }); return r; };
+  assert.equal(at(0).walkers[0].dir, -1); assert.equal(count(at(0), 'bump'), 1); assert.equal(at(200).walkers[0].dir, 1);
+});
+test('a bunch stays one: the first holds on at the top peg till the one that fell has caught up', () => {
+  const r = new Sleepwalk(row({ boxes: [box(0, 200), box(300, 600), { x0: 300, x1: 600, y: -150, bottom: -130 }], ladders: [{ x: 400, y0: 0, y1: -150, dir: 1 }], dens: [{ x: 100, y: 0, dir: 1, n: 2 }], nest: { x: 560, y: -150 }, enough: 2 }));
+  r.take(0, hang); while (r.walkers[0].x < 200 + 100 * (BRIDGE.safe + 0.05)) r.step(DT, away); r.leave(); run(r, 9, away);
+  assert.equal(count(r, 'falls'), 1); assert.ok(r.walkers[0].nap); assert.equal(r.home, 0);
+  r.take(0, hang); run(r, 14, hang); assert.equal(r.home, 2);
+});
+test('all in bed: one more comes, by herself, and it is over when she is in bed too', () => {
+  const r = new Sleepwalk(row({ last: { x: 100, y: 0, dir: 1, n: 1 } })); r.take(0, hang); run(r, 7, away);
+  assert.equal(r.home, 3); assert.ok(r.eighth); assert.ok(!r.done); run(r, 5, away); assert.ok(r.done);
+});
