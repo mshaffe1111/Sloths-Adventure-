@@ -63,8 +63,8 @@ export function crackToyLayout(_s: Setting): DirectLayout {
         { x0: 0, x1: NX(U.wall + 200), y: F, style: 'moss_stone' },
         ...E.ledges.slice(0, 6).map((x, k) => plain(x, x + E.w, up(k + 1))),
         plain(E.way.x0, NX(0), top),
-        // (over the gate, plain stone to the roof: no way over it)
-        { x0: E.gate - 26, x1: E.gate + 26, y: top - E.tall - 400, style: 'moss_stone', thin: 400 },
+        // (over the gate, plain stone to the roof: no way over it; flush with it: faceFaults)
+        { x0: E.gate - 18, x1: E.gate + 18, y: top - E.tall - 400, style: 'moss_stone', thin: 400 },
       ],
       faces: faces8, cracks: cracks8, flags: [{ x: E.flag, floor: F }],
     }, {

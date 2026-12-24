@@ -90,7 +90,9 @@ export function level74Layout(s: Setting, ride0 = false): DirectLayout {
   const petals = all.flatMap((f) => !f.way ? [] : [...(f.bar ? [{ x: f.x + f.way * f.bar, floor: f.y - 2 * HEAD.r - 60, n: 1 }] : []), { x: f.x + f.way * (STEP - 6), floor: f.y + 60, n: 1 }]);
   // (his flags: on the first landing, and on the floor before the hard place, 130 px toward its opening: ENG-W6BASKET)
   const hard = all.length - 1;
-  const ride: Omit<Beat, 'name' | 'x0' | 'x1'> = { floors, climbs: vines.map(({ from: _k, ...v }) => v), petals, heads: [{ shut: true, path, end, roll: HEAD.roll }], flags: [{ x: landings[0].x + 200, floor: landings[0].y }, { x: all[hard - 1].x + (all[hard - 1].way || 1) * 130, floor: all[hard - 1].y }] };
+  const ride: Omit<Beat, 'name' | 'x0' | 'x1'> = { floors, climbs: vines.map(({ from: _k, ...v }) => v), petals, heads: [{ shut: true, path, end, roll: HEAD.roll }], flags: [{ x: landings[0].x + 200, floor: landings[0].y }, { x: all[hard - 1].x + (all[hard - 1].way || 1) * 130, floor: all[hard - 1].y }],
+    // THE TWO BODIES, their palms and the green vine (ENG-STEPFOOT's, twoBodies.ts)
+    twoBodies: { x: M, floor: foot, sky: lip } };
   // (until the second head stands, ENG-W6BASKET's: the first landing's hole is stopped, and the ride ends on it)
   floors.push(stone(end.x - H.hole, end.x + H.hole, end.y, slab));
   MARKS_74[s] = { path, end, all, landings, vines, bottom: { x: M, y: foot, edge: lip }, door: right };

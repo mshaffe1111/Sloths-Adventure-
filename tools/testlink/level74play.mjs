@@ -113,7 +113,8 @@ const shoot = async ([name, width, height]) => {
   page.on('pageerror', (e) => errors.push(e.message.slice(0, 200)));
   page.on('console', (m) => { if (m.type() === 'error' && !/404/.test(m.text())) errors.push(m.text().slice(0, 300)); });
   let queue = Promise.resolve(), touches = 0; const held = new Map();
-  await page.exposeFunction('__finger', (type, x, y, id) => { touches++; if (type === 'touchEnd') held.delete(id); else held.set(id, { x, y, id }); const touchPoints = [...held.values()]; /* (one of two fingers lifted: the browser is told the ones still down; 'touchEnd' would lift them all) */ const say = type === 'touchEnd' && touchPoints.length ? 'touchMove' : type; queue = queue.then(() => cdp.send('Input.dispatchTouchEvent', { type: say, touchPoints })).catch((e) => errors.push(`a touch: ${e.message}`)); });
+  // (two fingers: a move tells of every one that is down; an end, of the one that lifts, or it would lift the other. The last one lifts with an empty list)
+  await page.exposeFunction('__finger', (type, x, y, id) => { touches++; const was = held.get(id); if (type === 'touchEnd') held.delete(id); else held.set(id, { x, y, id }); const touchPoints = type === 'touchEnd' && held.size ? [was] : [...held.values()]; queue = queue.then(() => cdp.send('Input.dispatchTouchEvent', { type, touchPoints })).catch((e) => errors.push(`a touch: ${e.message}`)); });
   // (a picture some file of the hand's asks for in passing: it draws nothing)
   await page.route('http://hand.invalid/**', (r) => r.fulfill({ status: 204 }));
   await page.goto(`http://127.0.0.1:${srv.address().port}/`);
