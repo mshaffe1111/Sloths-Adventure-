@@ -22,6 +22,8 @@ export interface SkyHour {
   mark?: number;
   /** the world's own fireflies drift in this hour (scenery.ts): at dusk and under the shut roof. By day there are none, and at night the only ones are those a level lays */
   flies?: true;
+  /** rain falls in this hour, so many drops of it, BEHIND everything he plays on (scenery.ts renderDrift): over the court, never between him and the eye */
+  rain?: number;
   /** behind Pokey, soft (scenery.ts lanePool): light at every hour, so he is the dark shape on it and never stands in a smudge */
   pool: { col: string; a: number };
   /** how much of its soft light an unlit flag has (readable.ts drawFlagAura; unset: all): in the dark it is a place to go, never the brightest thing there */
@@ -105,6 +107,49 @@ export const SKY_HOURS: Readonly<Record<string, SkyHour>> = {
     flies: true, earth: [36, 74, 54, 0.44], edge: [134, 214, 160, 0.36], wood: [74, 110, 86, 0.44], pool: { col: '#a8ecc4', a: 0.22 },
     clear: ['#a8f4d0', '#58c8a0', '#2c9074', '#14584a'], top: [[150, 240, 200, 0.5], [216, 255, 236, 0.78]], gray: ['#5a6365', '#4b5456', '#374042'],
     sand: ['#b6d0ac', '#94b48e', '#6c8c6c', '#4a664c'],
+  },
+  // World 7, one day (SCOUT-W6, 12-24; tools/art/w7/hours.py): dawn, gold morning and late gold are the painted sets as they are; 7-2 and 7-7 stand in no hour, the lead's word
+  w7dawn: {
+    sun: '#ffdfb0',
+    earth: [150, 96, 84, 0.2], edge: [255, 176, 128, 0.46], wood: [196, 132, 116, 0.34], pool: { col: '#ffd9b4', a: 0.3 },
+    clear: ['#ffd2b0', '#e0a79a', '#8f7c92', '#4c4a68'], top: [[255, 214, 176, 0.5], [255, 238, 216, 0.78]], gray: ['#6e686c', '#5b565b', '#423e44'],
+    sand: ['#f0c49c', '#dca880', '#b98662', '#8c6148'],
+  },
+  w7long: {
+    sun: '#fff3cc',
+    earth: [150, 146, 104, 0.3], edge: [255, 240, 186, 0.5], wood: [206, 198, 158, 0.32], pool: { col: '#fffbe4', a: 0.32 },
+    clear: ['#e8f4d8', '#bcdcc0', '#6fa892', '#3a6f64'], top: [[226, 246, 214, 0.5], [250, 255, 240, 0.8]], gray: ['#7e8580', '#686e6a', '#4a504c'],
+    sand: ['#f6ecc6', '#e2d2a0', '#bfac7c', '#948260'],
+  },
+  w7rain: {
+    sun: '#eef6f2', rain: 64,
+    earth: [66, 92, 94, 0.42], edge: [186, 214, 206, 0.44], wood: [112, 136, 134, 0.42], pool: { col: '#e4f0ea', a: 0.28 },
+    clear: ['#c8dcd6', '#90b4ae', '#4e7c7c', '#264c52'], top: [[190, 216, 210, 0.5], [230, 244, 240, 0.78]], gray: ['#5f6a6c', '#4f595b', '#383f42'],
+    sand: ['#b4bcae', '#969e90', '#737a70', '#535852'],
+  },
+  w7noon: {
+    sun: '#fffdf0',
+    earth: [172, 146, 86, 0.28], pale: 0.14, edge: [255, 246, 204, 0.62], wood: [232, 210, 154, 0.32], pool: { col: '#fffdf0', a: 0.34 },
+    clear: ['#d8f8f0', '#96e2d8', '#46b0b0', '#207e88'], top: [[190, 246, 232, 0.55], [240, 255, 248, 0.82]], gray: ['#868b88', '#6e7370', '#50544f'],
+    sand: ['#fff4cc', '#f6dea2', '#dcbe82', '#b09664'],
+  },
+  w7dust: {
+    sun: '#fffaf0',
+    earth: [206, 188, 158, 0.38], pale: 0.3, edge: [255, 248, 230, 0.56], wood: [226, 212, 186, 0.42], pool: { col: '#fffaf0', a: 0.34 },
+    clear: ['#f0ecdc', '#cfd0be', '#93a094', '#5f6e66'], top: [[236, 232, 216, 0.5], [254, 252, 244, 0.8]], gray: ['#8d8880', '#76716a', '#57534d'],
+    sand: ['#fbf2dc', '#ecdcbc', '#cdb994', '#a2906e'],
+  },
+  w7sunset: {
+    sun: '#ffb27a', flag: 0.8,
+    earth: [116, 44, 62, 0.46], edge: [255, 132, 88, 0.5], wood: [164, 76, 80, 0.46], pool: { col: '#ffa878', a: 0.28 },
+    clear: ['#f49a72', '#b8586a', '#642f5a', '#2e173c'], top: [[255, 168, 122, 0.5], [255, 216, 184, 0.76]], gray: ['#5a4c56', '#493d48', '#342a35'],
+    sand: ['#d88a68', '#b86a56', '#8a4a4a', '#5e3038'],
+  },
+  w7blue: {
+    sun: '#cfe4ff', flag: 0.62, mark: 0.2,
+    earth: [34, 54, 98, 0.5], edge: [126, 176, 232, 0.46], wood: [70, 98, 146, 0.48], pool: { col: '#9cc6f4', a: 0.26 },
+    clear: ['#8ccbe6', '#4796c0', '#22608e', '#12355e'], top: [[128, 198, 232, 0.5], [204, 236, 252, 0.78]], gray: ['#57606c', '#48505c', '#343b46'],
+    sand: ['#9eb2d2', '#7f94b8', '#5d7296', '#40516e'],
   },
 };
 

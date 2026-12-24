@@ -3254,6 +3254,9 @@ export const driftsBehind = (world: number): boolean => { const w = lookFor(worl
 /** the falling petals or leaves of a world, drawn behind the playfield (call after the backdrop, before the stage); none for other weather */
 export function renderDrift(ctx: CanvasRenderingContext2D, world: number, camX: number, vw: number, vh: number, time: number, lite = false) {
   if (driftsBehind(world)) renderWeather(ctx, lookFor(world), world, camX, vw, vh, time, lite);
+  // (an hour it rains in, skyHours.ts: 7-4's, over the court while he is in the halls)
+  const rain = skyHour()?.rain;
+  if (rain) rainDrops(ctx, getMotes(world, lite ? rain >> 1 : rain), rainStreak('230,244,255'), false, camX, vw, vh, time);
 }
 
 /**
@@ -3363,6 +3366,26 @@ export function setThunderOwned(on: boolean) {
   thunderOwned = on;
 }
 
+/** falling rain: each drop one soft streak (rainStreak), leaning with the wind */
+function rainDrops(ctx: CanvasRenderingContext2D, drops: readonly Mote[], streak: HTMLCanvasElement, heavy: boolean, camX: number, vw: number, vh: number, time: number): void {
+  const wrap01 = (v: number) => ((v % 1) + 1) % 1;
+  ctx.save();
+  const base = ctx.getTransform();
+  for (const d of drops) {
+    const sp = (heavy ? 1.7 : 1.1) * (0.7 + d.s * 0.7);
+    const x = wrap01(d.x - time * 0.12 * sp + camX * 0.0001) * (vw + 80);
+    const y = wrap01(d.y + time * sp * 0.9) * (vh + 40) - 20;
+    const len = (heavy ? 30 : 22) * d.s;
+    const mid = 0.4 + Math.min(1, Math.max(0, (d.s - 0.4) / 0.9)) * 0.9;
+    ctx.globalAlpha = Math.min(1, 0.3 + mid * 0.45);
+    ctx.setTransform(base);
+    ctx.translate(x, y);
+    ctx.rotate(0.27);
+    ctx.drawImage(streak, -2 - mid, 0, 4 + mid * 2, len);
+  }
+  ctx.restore();
+}
+
 function renderWeather(ctx: CanvasRenderingContext2D, look: Look, world: number, camX: number, vw: number, vh: number, time: number, lite = false, underVignette = false) {
   const wrap01 = (v: number) => ((v % 1) + 1) % 1;
   const count = Math.max(0, Math.round((WEATHER_COUNT[world] ?? 10) * (lite ? 0.5 : 1)));
@@ -3377,21 +3400,7 @@ function renderWeather(ctx: CanvasRenderingContext2D, look: Look, world: number,
       const drops = getMotes(world, heavy ? count : Math.round(count * 0.6));
       // each drop one soft streak (rainStreak: tapered and feathered, so it reads as rain, not as a drawn line), leaning with the wind
       const streak = rainStreak(heavy ? '200,214,255' : '230,244,255');
-      ctx.save();
-      const base = ctx.getTransform();
-      for (const d of drops) {
-        const sp = (heavy ? 1.7 : 1.1) * (0.7 + d.s * 0.7);
-        const x = wrap01(d.x - time * 0.12 * sp + camX * 0.0001) * (vw + 80);
-        const y = wrap01(d.y + time * sp * 0.9) * (vh + 40) - 20;
-        const len = (heavy ? 30 : 22) * d.s;
-        const mid = 0.4 + Math.min(1, Math.max(0, (d.s - 0.4) / 0.9)) * 0.9;
-        ctx.globalAlpha = Math.min(1, 0.3 + mid * 0.45);
-        ctx.setTransform(base);
-        ctx.translate(x, y);
-        ctx.rotate(0.27);
-        ctx.drawImage(streak, -2 - mid, 0, 4 + mid * 2, len);
-      }
-      ctx.restore();
+      rainDrops(ctx, drops, streak, heavy, camX, vw, vh, time);
       if (heavy && thunderOwned) return; // (ENG-W6LEAF)
       if (heavy) {
         // lightning: two quick flashes every ~7s, with the painted bolt (bossFx.ts) forking down from the top
