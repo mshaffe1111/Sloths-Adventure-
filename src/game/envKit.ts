@@ -27,7 +27,7 @@ export interface Kit {
   decor: Array<[string, number]>;
   /** probability that a ground-edge slot is taken by the kit (the rest keep the shared decoration) */
   decorChance?: number;
-  /** its painted ground rises at an end into a clump of moss, as high as a plant of this size: a smaller one is not planted there (paintedScenery.ts onGround) */
+  /** its painted ground rises at an end into a clump of moss, as high as a plant of this size: a taller one comes in till all of it stands on the ground, a smaller one is not planted there (paintedScenery.ts onGround) */
   endMoss?: number;
   /** the hanging cluster in front of the camera; unset: the shared leaves; NO_SWAY: nothing hangs there */
   sway?: string;
@@ -555,7 +555,7 @@ export function paintDecorAt(ctx: CanvasRenderingContext2D, world: number, look:
     const pool = groundFlora(world, kind);
     const num = pool[Math.floor(r() * pool.length) % pool.length];
     const size = kind === 'flower' ? 22 + r() * 8 : 28 + r() * 12;
-    const flip = r() < 0.5, at = ground ? onGround(px, size, ground, kit.endMoss) : px;
+    const flip = r() < 0.5, at = ground && kit.endMoss ? onGround(px, size, ground, kit.endMoss) : px;
     return at === null || drawGroundFlora(ctx, kind, num, at, py + 2, size, flip);
   }
   // World 8's painted mossy stones (w810FaceArt.ts; they replace the code-drawn white stalagmites, which read as thorns on a safe ledge)

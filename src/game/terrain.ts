@@ -14,7 +14,7 @@ import { lookFor, type Look } from './scenery.ts';
 import { getSoil, capTransform } from './soil.ts';
 import { isRich } from './rainforest.ts';
 import { paintDecorAt } from './envKit.ts';
-import { drawGroundFlora, groundFlora, onGround } from './paintedScenery.ts';
+import { drawGroundFlora, groundFlora } from './paintedScenery.ts';
 import { polishEnabled, polishTier, rigFor, type Rig } from './polish.ts';
 import { getSceneSeed } from './sceneSeed.ts';
 import { fillCapWindy, windShear, lightBody, dapples, surfaceRoots, restShadow, liveBlades, soilGlints } from './terrainPolish.ts';
@@ -418,7 +418,7 @@ function topItem(ctx: CanvasRenderingContext2D, p: Platform, look: Look, r: RNG,
       // one of Matt's painted flowers for this world, standing on the ground (the little drawn bloom while the art loads)
       const pool = groundFlora(curWorld, 'flower');
       const pick = r();
-      const at = onGround(px, 20 + pick * 6, p); if (at === null || drawGroundFlora(ctx, 'flower', pool[Math.floor(pick * pool.length) % pool.length], at, p.y + 2, 20 + pick * 6, pick > 0.5)) return;
+      if (drawGroundFlora(ctx, 'flower', pool[Math.floor(pick * pool.length) % pool.length], px, p.y + 2, 20 + pick * 6, pick > 0.5)) return;
       ctx.strokeStyle = capT.dark;
       ctx.lineWidth = 2.5;
       ctx.beginPath();
