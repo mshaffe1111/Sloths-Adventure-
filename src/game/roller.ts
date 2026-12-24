@@ -52,6 +52,10 @@ export const LEAN = {
   hollow: 12, opens: 0.5,
 } as const;
 
+/** the moments a line can wait on: he has walked round a stone and leans on its other side; one has laughed at him, whole, and lies where it lay before (DIRECT-62: SCOUT-W7's two lines) */
+export const STONE_MOMENTS = { round: 'stones:round', laughed: 'stones:laughed' } as const;
+export const stoneMoments = (beats: ReadonlyArray<{ rollers?: readonly RollerRow[] }>): string[] => (beats.some((b) => b.rollers?.some((r) => r.edges?.keeps)) ? Object.values(STONE_MOMENTS) : []);
+
 /** the breath of a row (s): the world's one breath (faceStone.ts) the first time he leans on a stone, `again` once he has woken it */
 export const leanBreath = (easy: boolean, met: number): number => (met ? LEAN.again[easy ? 'easy' : 'normal'] : breathNow(easy));
 /** what its face does in the breath: the first time, `him`, `other` (it looks at the stone beside it) and `hard` (a peep, and shut all the harder) in turn; after that a yawn, and now and then `hard` */
@@ -103,7 +107,7 @@ export interface RollerRow {
   /** the lean with edges. A room is cells of `cell` px from its left end; `base`: the floor its heights are counted from. `keeps`: every arrangement of its stones it can still be done
    *  from, as `lies` writes it (a solver's: DIRECT-54's edges.py); any other is spoiled. Unset: none is. `slope`: from x0 at y0 down to x1 at y1. `view`: the top and the foot of the
    *  room. `vines`: the ways up on to its ledges, drawn behind the stones */
-  edges?: { bounds: readonly [number, number]; cell: number; base: number; keeps?: readonly string[]; next?: NextTable; slope?: Slope; view: readonly [number, number]; vines?: ReadonlyArray<{ x: number; top: number; bottom: number }>; /** after its wall: the long way down, and the arms (stoneArms.ts) */ arms?: ArmsRow; /** ONE LEAN A FLOOR (the little one's run: SCOUT-W7, 12-23): once he has woken it, it rolls on without him, to the next edge and over, or a wall, or into its hollow; there it looks up at him before it sleeps. A wall turns it round, once a lean: in a far corner nobody could get behind it (SCOUT-W7) */ runs?: true };
+  edges?: { bounds: readonly [number, number]; cell: number; base: number; keeps?: readonly string[]; next?: NextTable; slope?: Slope; view: readonly [number, number]; /** the picture is as high as the room's from here on already, on the walk before it (x), and this much higher (px): something to see stands by the way */ walk?: { from: number; over: number }; vines?: ReadonlyArray<{ x: number; top: number; bottom: number }>; /** after its wall: the long way down, and the arms (stoneArms.ts) */ arms?: ArmsRow; /** ONE LEAN A FLOOR (the little one's run: SCOUT-W7, 12-23): once he has woken it, it rolls on without him, to the next edge and over, or a wall, or into its hollow; there it looks up at him before it sleeps. A wall turns it round, once a lean: in a far corner nobody could get behind it (SCOUT-W7) */ runs?: true };
   /** played as shove and catch: the little one sleeps in the hollow only if it is stopped there; that opens the wall. `rest`: where a big one, stopped by a wall, is wanted (its left
    *  side's x). `bounds`: the room's two ends, walls to its stones even when they stand open */
   catch?: { of: string; hollow: { x: number; floor: number }; gate?: Wall; rest?: ReadonlyArray<{ of: string; x: number }>; bounds: readonly [number, number]; /** moss on the floor, x to x: a stone rolls slowly there */ moss?: ReadonlyArray<readonly [number, number]> };

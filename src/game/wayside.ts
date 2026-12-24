@@ -258,14 +258,12 @@ export const WAYSIDE: Record<number, WorldWay> = {
     ],
   },
   // alone among the statues: the quiet has a shape
-  // (the new levels, 12-24: 3, 4, 8 and 9 are silent on the way, for a level may be; 5 says its own line itself. SCOUT-W7's w7-words-last.md, the lead's yes)
+  // (the new levels, 12-24: 3, 4, 8 and 9 are silent on the way, for a level may be; 5 and 7 say their own lines themselves, where they belong. SCOUT-W7's w7-words-last.md, the lead's yes)
   7: {
     stages: {
       2: petal('start', 'Flowers push up between the old stones, thin and stubborn. He tells the buds to take their time.'),
       // (his tell: his light stutters when he isn't telling the whole truth; the night before the mountain says why)
       6: pokey('half', 'Flicker\'s quiet. When I say Meeca\'s name, his light goes funny.'),
-      // (as he comes to the rest: a mended bear sits on that ledge)
-      7: pokey('half', 'There\'s a ledge about Dot\'s size, made for sitting on and complaining from. I check it anyway.'),
     },
     hurt: [
       hPetal('He tells the ruins "I\'m fine." Nobody argues. Flicker blinks.'),

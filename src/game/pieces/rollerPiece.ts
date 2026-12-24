@@ -12,15 +12,17 @@ import { drawHeroSloth } from '../vectorArt.ts';
 import { drawLitWord, warmLitWords } from '../litWordArt.ts';
 import { LIT, wordLit } from '../litWord.ts';
 import { breathNow } from '../faceStone.ts';
-import { CATCH, lookNow, NAP, napNow, napTime, NOSE, noseNow, STIR, givesNow, LEAN, leanBreath, leanFace, newRollerRun, rollerLook, solidNow, stepRoller, inHollow, lies, onMoss, runView, SHORT, sitHop, SITS, WANTS, wantsHop, wantsRock, slopeAt, type Around, type RollerEvent, type RollerLaid, type RollerLook, type RollerRun, type RollerStone, slideView, SLIDE_VIEW } from '../roller.ts';
+import { STONE_MOMENTS, CATCH, lookNow, NAP, napNow, napTime, NOSE, noseNow, STIR, givesNow, LEAN, leanBreath, leanFace, newRollerRun, rollerLook, solidNow, stepRoller, inHollow, lies, onMoss, runView, SHORT, sitHop, SITS, WANTS, wantsHop, wantsRock, slopeAt, type Around, type RollerEvent, type RollerLaid, type RollerLook, type RollerRun, type RollerStone, slideView, SLIDE_VIEW } from '../roller.ts';
 import { drawGate, drawHollow, drawRim, drawSigh, drawMoss, drawRoller, drawSlip, drawSlope, drawVine, drawWorn } from '../rollerArt.ts';
 
 /** half his body, as the walls hold him (engine.ts) */
 const HALF = 19;
-interface Live { s: RollerStone; r: RollerRun; plat?: Platform; /** how far its face is off upright (radians) */ face: number; was: number; quarter: number; row: number; /** givesNow, last step */ gives: number; /** seconds he has stood still in its way */ wait: number; /** his middle from its middle, last step (px) */ off: number; /** left behind, it sits up: how far (0..1), and since when (s) */ up?: number; upT?: number; /** in its hollow: s since its no began (unset: none), and how long nobody has leaned on it */ no?: number; free?: number }
+interface Live { s: RollerStone; r: RollerRun; plat?: Platform; /** how far its face is off upright (radians) */ face: number; was: number; quarter: number; row: number; /** givesNow, last step */ gives: number; /** seconds he has stood still in its way */ wait: number; /** his middle from its middle, last step (px) */ off: number; /** left behind, it sits up: how far (0..1), and since when (s) */ up?: number; upT?: number; /** in its hollow: s since its no began (unset: none), and how long nobody has leaned on it */ no?: number; free?: number; /** the way he leaned on it last */ leant?: 1 | -1 }
 
 /** this far out of its door he has left a room (px) */
 const LEAVES = 100;
+/** a line about the laugh has this long before the next (s): four seconds to read, and a breath either side */
+const ASIDE = 6.5;
 /** down a slope he is pressed on to it this hard (px/s): 4 px a frame and his own fall */
 const PRESS = 130;
 /** a stone this near a vine stands where he would come off it (px) */
@@ -49,6 +51,8 @@ export class RollerPiece implements StagePiece {
   readonly arms: Array<ArmsRun | null>;
   /** rooms with edges: how many pushes were wrong from the arrangement they lie in; who is next, stirring (s), and which way */
   readonly stir: Array<{ at: string; wrong: number; who?: Live; to: 1 | -1; t: number }>;
+  /** when the moments for a line came (s; round: when it is given, then never again) */
+  private readonly told: { round?: number; laughed?: number } = {};
   /** the ways up in its rooms: a stone that lies across a vine's foot is what the vine ends on (he climbed
    *  down through it), and one that lies at the end of the ledge it goes to is what he comes off it on to (it stood where he comes up, and shut him out) */
   private readonly hung: ReadonlyArray<{ row: number; vine: Vine; top: number; bottom: number }>;
@@ -174,6 +178,9 @@ export class RollerPiece implements StagePiece {
       if (E && ev === 'wake') r.short = this.laughed[q.row] > 0;
       if (E && ev === 'laugh') { this.stir[q.row].wrong++; if (r.short !== undefined) this.laughed[q.row] = (this.laughed[q.row] ?? 0) + 1; }
       if (E && ev === 'lean') for (const z of all) if (z !== q && z.r.lost > 0) z.r.lost = 0;
+      // (for a line: he has come round to its other side; the whole laugh is over and it lies there again)
+      if (E?.keeps && (ev === 'lean' || ev === 'no') && push) { if (q.leant === -push && this.told.round === undefined) this.told.round = Math.max(host.t, (this.told.laughed ?? -Infinity) + ASIDE); q.leant = push as 1 | -1; }
+      if (E?.keeps && was === 'home' && r.phase === 'sleep' && r.short === false) { this.told.laughed ??= host.t; host.moment?.(STONE_MOMENTS.laughed); }
       if (!ev) continue;
       this.log.push({ t: host.t, id: s.id, what: ev, ...(ev === 'let' || ev === 'go' ? { s: ev === 'go' ? r.breath : t } : {}) });
       if (ev === 'lean') sound.playStoneHears();
@@ -182,6 +189,8 @@ export class RollerPiece implements StagePiece {
       else if (ev === 'land') sound.playLand(0.5);
       else if (ev === 'caught' || ev === 'turn') sound.playLand(0.2);
     }
+    // (the two come one after the other in the first room: the second in its turn, or nobody saw it)
+    if (host.t >= (this.told.round ?? Infinity)) { this.told.round = Infinity; host.moment?.(STONE_MOMENTS.round); }
     // (can it be done from here? If not, that push is undone, one breath later. He leans on another one before that: now)
     this.due.forEach((q, i) => {
       if (!q) return;
@@ -234,6 +243,9 @@ export class RollerPiece implements StagePiece {
     // (down there: the hands, the bowed head over them, and him; it does not follow him about in it)
     const at = this.rows.findIndex((l, i) => { const a = l.edges?.arms; return a && p.x > a.x - (this.home(i) ? ARMS.near + 10 : 330) && p.x < a.gate.x + 60; });
     if (at >= 0) { const r = this.stones.find((q) => q.row === at && q.s.little)!.r; host.frame(armsView(this.rows[at].edges!.arms!, this.arms[at]!, p.x, r.gone && r.phase === 'in', host.view.w > host.view.h)); return; }
+    // (on the walk to a room that asks for it: as high a picture as the room's, him in it and what lies ahead)
+    const way = this.rows.find((l) => l.edges?.walk && p.x > l.edges.walk.from && p.x <= l.edges.bounds[0] - 90)?.edges;
+    if (way) { host.frame({ x0: p.x - 190, x1: p.x + 330, y0: Math.min(p.y - 96, way.view[0] - way.walk!.over), y1: Math.max(p.y, way.view[1]) + 50 }); return; }
     // (the whole room in the picture, or as much of a long one as goes in, ahead of him)
     const row = this.rows.find((l) => { const b = (l.catch ?? l.edges)?.bounds; return b && p.x > b[0] - (l.edges ? 90 : 30) && p.x < b[1] + 10; }), room = row && (row.catch ?? row.edges);
     if (row && room) {
