@@ -12,6 +12,7 @@ import { thornbarkSprite } from './thornbarkSprite.ts';
 import { drawMilo } from './miloVariants.ts';
 import type { StoryScene, SceneActor, ScenePhoto, BloomStage } from './story.ts';
 import { drawGiant, giantK } from './storyGiant.ts';
+import { drawStatue, statueK } from './storyStatue.ts';
 import { drawCastleBackdrop, FORTRESS_CASTLE } from './castleSprites.ts';
 import { drawDotStoryFrame, poseFrame, warmStoryDot } from './dotSprite.ts';
 import { leaveStoryGuardians, warmStoryGuardians } from './storyGuard.ts';
@@ -934,6 +935,7 @@ function drawActor(ctx: CanvasRenderingContext2D, a: SceneActor, w: number, h: n
   if (a.kind === 'flicker') { drawFlickerActor(ctx, a, w, h, t, scroll); return; }
   if (a.kind === 'soldier') { drawSoldierActor(ctx, a, w, h, t, ground, scroll); return; }
   if (a.kind === 'giant') { const pokey = giantLooksAt === null ? -0.8 : Math.max(-1, Math.min(1, (giantLooksAt - a.x) * 2.2)); drawGiant(ctx, a.x * w - scroll, ground * h + SINK, giantK(w) * (a.scale ?? 1), a.giant ?? 'listens', pokey, t); return; }
+  if (a.kind === 'statue') { drawStatue(ctx, a.x * w - scroll, ground * h + SINK, statueK(w) * (a.scale ?? 1)); return; }
   if (a.kind === 'cel') { drawCelActor(ctx, a, w, h, t, ground, scroll); return; }
   // Pokey and Meeca: the painted characters, one engine (moods, moves, ground, shadow)
   if (a.kind === 'milo' && a.portrait) { drawPortrait(ctx, a, w, h, t, ground, scroll); return; }
