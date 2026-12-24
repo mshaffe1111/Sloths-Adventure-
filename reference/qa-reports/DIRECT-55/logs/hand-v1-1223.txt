@@ -1,0 +1,28 @@
+== normal crux
+A HUMAN HAND ON 5-5, normal: 300 crossings a hand (version 1, 2026-12-23). Rough: the habits are guesses (HANDS, HABITS in tools/difficulty/hand.ts)
+
+x 17650 to 18880, y 908 to 948, 2 leaps
+  sure     about  0 in 100 miss (0 of 300); 5.8 s each
+  ordinary about 14 in 100 miss (43 of 300: 43 fall); where: leap 1 43; 5.5 s each
+  child    about 71 in 100 miss (213 of 300: 213 fall); where: leap 1 159, leap 2 54; 4.6 s each
+== normal lamps
+A HUMAN HAND ON 5-5, normal: 300 crossings a hand (version 1, 2026-12-23). Rough: the habits are guesses (HANDS, HABITS in tools/difficulty/hand.ts)
+
+x 12200 to 12700, y 2010 to 2010, 1 leap
+  sure     about  0 in 100 miss (0 of 300); 3.3 s each
+  ordinary about 15 in 100 miss (44 of 300: 44 fall); where: leap 1 44; 3.4 s each
+  child    about 44 in 100 miss (133 of 300: 133 fall); where: leap 1 133; 3.6 s each
+== easy crux
+A HUMAN HAND ON 5-5, easy: 300 crossings a hand (version 1, 2026-12-23). Rough: the habits are guesses (HANDS, HABITS in tools/difficulty/hand.ts)
+
+x 17650 to 18880, y 908 to 948, 2 leaps
+  sure     about  0 in 100 miss (0 of 300); 6.5 s each
+  ordinary about  0 in 100 miss (0 of 300); 6.4 s each
+  child    about  5 in 100 miss (14 of 300: 14 fall); where: leap 1 14; 6.0 s each
+== easy lamps
+A HUMAN HAND ON 5-5, easy: 300 crossings a hand (version 1, 2026-12-23). Rough: the habits are guesses (HANDS, HABITS in tools/difficulty/hand.ts)
+
+x 12200 to 12700, y 2010 to 2010, 1 leap
+  sure     about  0 in 100 miss (0 of 300); 3.5 s each
+  ordinary about  0 in 100 miss (0 of 300); 3.4 s each
+  child    about  5 in 100 miss (14 of 300: 14 fall); where: leap 1 14; 3.3 s each
