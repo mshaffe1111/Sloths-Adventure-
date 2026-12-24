@@ -156,7 +156,7 @@ export class ChairWallPiece implements StagePiece {
     const p = host.player, low = h.low, x = l.laid.x;
     rides ||= !h.there && p.grounded && Math.abs(p.y - l.seat.y) < 1.5 && Math.abs(p.x - x) <= HIS.beside;
     const e = stepHis(h, l.laid.down!, dt, rides, p.vx, breath, p.x - x), w = this.walls.find((q) => q.laid.row.beyond?.x === l.laid.x && q.laid.row.beyond.y === l.laid.y);
-    if (e) { this.log.push({ t: host.t, wall: -1, what: e, seat: this.lone.findIndex((q) => q.laid === l.laid) }); if (e === 'sits') sound.playStoneHears(); else if (e === 'sinks') sound.playPuzzle('lift'); else { sound.playLand(0.5); host.shake(0.08); } }
+    if (e) { this.log.push({ t: host.t, wall: -1, what: e, seat: this.lone.findIndex((q) => q.laid === l.laid) }); if (e === 'sits') sound.playStoneHears(); else if (e === 'sinks') sound.playStoneMoves(0.4); else { sound.playLand(0.5); host.shake(0.08); } }
     if (w && e === 'sits') w.run.sit(true); else if (w?.run.looks && !rides) w.run.sit(false);
     if (w) w.turn = Math.max(0, Math.min(1, w.turn + (w.run.looks ? dt / 0.22 : -dt / 0.3)));
     l.seat.y = l.laid.y + h.low;

@@ -97,7 +97,7 @@ export class HallPiece implements StagePiece {
     const up = this.palms.lifts;
     p.y += this.palms.step(r, s, dt, { x, y: p.y - r.y, stands: p.grounded, moves: Math.abs(p.vx) > 20, vy: p.vy });
     p.x += this.palms.dx;
-    if (!up !== !this.palms.lifts) { this.log.push({ t: host.t, hall: k, what: up ? 'back up' : 'palm' }); if (up) sound.playLand(0.7); else sound.playPuzzle('lift'); }
+    if (!up !== !this.palms.lifts) { this.log.push({ t: host.t, hall: k, what: up ? 'back up' : 'palm' }); if (up) sound.playLand(0.7); else sound.playStoneMoves(0.8); }
     if (this.palms.alone(s)) for (const q of s.three) { q.look = 1; q.lookT = 0.3; }
     this.hands[k].forEach((q, c) => { const h = this.palms.list.find((o) => o.c === c); q.broken = !h || h.ph === 'sinks'; if (h) q.y = r.y + h.y; });
     // the pieces to where they are now, and him with the one he rides, on his feet or in a hop
@@ -268,7 +268,7 @@ export class HallPiece implements StagePiece {
     this.log.push({ t: host.t, hall, what });
     if (what === 'moss' || what === 'early') sound.playStoneHears();
     else if (what === 'on') sound.playStoneHears();
-    else if (what === 'goes' || what === 'legs') sound.playPuzzle('lift');
+    else if (what === 'goes' || what === 'legs') sound.playStoneMoves(0.8);
     else if (what === 'holds' || what === 'top') sound.playKnock();
     else if (what === 'lands' || what === 'home' || what === 'stuck') sound.playLand(0.7);
     else if (what === 'misses') sound.playKnock();

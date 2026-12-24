@@ -1,6 +1,7 @@
 /** HE LEANS, AND THE ROW GOES (roller.ts, pieces/rollerPiece.ts, direct/leanHarness.ts; ENG-W6HERD): the rule, played on the real engine. */
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { sound } from './audio.ts';
 import './headlessDom.ts';
 import { DT, type Pad, type RealPlay } from './realPlay.ts';
 import { CATCH_ROOMS, catchToyLayout, LEAN_ROW as T, leanToyLayout, roomX } from './direct/leanHarness.ts';
@@ -323,7 +324,9 @@ test('he lets go: it settles in the middle of the nearest cell, on or back, and 
 
 test('one with another on its back does not move, and nobody leans one back into the ledge', () => {
   const { sim, at, lean, off, of } = brink(STACK); off('one', 1); off('two', 1);
-  lean('one', -1, () => of('one').r.phase === 'no', 2); run(sim, { left: true }, () => of('one').r.phase === 'no' && of('one').r.t > 0.3, 1); assert.deepEqual(at('one'), [520, 0]);
+  const said: string[] = [], was = sound.stoneSays; sound.stoneSays = (q) => { said.push(q); };
+  try { lean('one', -1, () => of('one').r.phase === 'no', 2); run(sim, { left: true }, () => of('one').r.phase === 'no' && of('one').r.t > 0.3, 1); } finally { sound.stoneSays = was; }
+  assert.deepEqual(said, ['no'], 'a tiny grumble, once'); assert.deepEqual(at('one'), [520, 0]);
   // (from the free side too, were there floor to go to)
   const b = brink({ ...STACK, floors: [[0, 480, 160], [480, 960, 0]], w: 960 }); b.off('one', 1); b.off('two', 1); b.of('one').plat!.lean!.push = 1; b.sim.frame({}); assert.equal(b.of('one').r.phase, 'no');
 });

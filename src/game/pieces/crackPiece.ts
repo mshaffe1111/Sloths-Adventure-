@@ -62,7 +62,7 @@ export class CrackPiece implements StagePiece {
       if (!ev) return;
       this.log.push({ t: host.t, row: i, what: ev });
       if (ev === 'falls') this.since[i] = 0;
-      if (ev === 'home') { this.since[i] = NaN; tile.broken = false; tile.fragileTimer = undefined; slab.broken = true; }
+      if (ev === 'home') { this.since[i] = NaN; tile.broken = false; tile.fragileTimer = undefined; slab.broken = true; sound.playStoneClick(); }
       else if (ev === 'lands') {
         slab.broken = false;
         // (under it, he comes up on to it: it is no higher than a step)

@@ -301,6 +301,14 @@ class SoundEngine {
   /** a soft wooden knock, for a thing that has no recording of its own: a wheel that comes round, ears that go up, a small laugh. What every piece built from 11-15 to 12-24 was heard and passed with
    *  (sfxRec.ts recFor); which piece says which word, and why: pieces/pieceSounds.test.ts (ENG-W5T) */
   playKnock() { this.c.fx('knock', 0); }
+  /** a stone moves, stone on stone: `size` 0 (a tile, high and soft) to 1 (a great wall, low and full). Never faster than twice a second, however many move (sfxRec.ts) [ENG-W5T] */
+  playStoneMoves(size: number) { this.c.fx('stoneMoves', size); }
+  /** a small stone clicks back into its place [ENG-W5T] */
+  playStoneClick() { this.c.fx('stoneClick'); }
+  /** what a stone that is somebody says without a word: the giant's laugh (beat by beat), his waking, a small one's grumble, its waking, its going home (audio/stoneVoice.ts) [ENG-W5T] */
+  /** the giant asleep: one breath out, soft (pieces/golemPiece.ts) [ENG-W5T] */
+  playGiantSleeps() { this.c.fx('giantBreath', 1); }
+  stoneSays(say: 'ha' | 'wakes' | 'no' | 'stirs' | 'home', beat = 0) { if (say === 'wakes') this.c.fx('giantBreath'); this.c.stoneSays(say, beat); }
   /** a teapot's lid tapping and its whistle rising before it pours (`step` 0..7: pieces/darePiece.ts) [ENG-W5F] */
   playPot(step: number) { this.c.fx('kettle', step); }
   playRoadStep(semi: number) { this.c.fx('roadStep', semi); }
