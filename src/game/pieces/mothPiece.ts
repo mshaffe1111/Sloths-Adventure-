@@ -4,6 +4,7 @@
  */
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import { sound } from '../audio.ts';
+import { FreshThumb } from '../freshThumb.ts';
 import { drawHeroSloth } from '../vectorArt.ts';
 import { BUD, budOpens, budUnder, kickMoth, MOTH, mothHolds, mothTaken, newMoth, partMoth, restMoth, sulks, sendHome, stepMoth, takeMoth, type GreatMoth, type BudRow, type Moth, type MothRow } from '../moth.ts';
 
@@ -48,11 +49,14 @@ export class MothPiece implements StagePiece {
   /** how wide each bud stands now (0..1) */
   private readonly wide: number[][];
   private said: { text: string; t: number } | null = null;
-  constructor(rows: readonly MothRow[], great?: GreatMoth) { this.moon = great ? { at: great, t: NaN, x: great.x, y: great.y, ox: 0, oy: 0 } : null; this.moths = rows.map(newMoth); this.sprung = rows.map((r) => r.buds.map(() => 9)); this.wide = rows.map((r) => r.buds.map(() => 0)); }
+  /** put back with his thumb still down he stands, till it does something new */
+  private readonly fresh: FreshThumb;
+  constructor(host: PieceHost, rows: readonly MothRow[], great?: GreatMoth) { this.fresh = new FreshThumb(host); this.moon = great ? { at: great, t: NaN, x: great.x, y: great.y, ox: 0, oy: 0 } : null; this.moths = rows.map(newMoth); this.sprung = rows.map((r) => r.buds.map(() => 9)); this.wide = rows.map((r) => r.buds.map(() => 0)); }
 
   /** from the second miss on she is kinder; from the fourth, all the way */
   private get soon(): number { return this.misses < 2 ? 0 : Math.min(1, (this.misses - 0.5) / 3.5); }
   carries(): boolean { return !!this.on || !!this.edge || !!this.moon && this.moon.t >= 0; }
+  holdsHim(): boolean { return this.fresh.holds(); }
   stops(): boolean { return !!this.parting; }
   ends(): boolean { return !!this.moon && this.moon.t > GREAT.ends; }
   ending(): boolean { return !!this.moon && this.moon.t >= 0; }
@@ -89,7 +93,7 @@ export class MothPiece implements StagePiece {
     else {
       // (where he learns it a fall costs nothing: back on the bank he left)
       const m = this.moths.find((q) => q.row.free && this.stood.x < q.row.x1 && p.x < q.row.x1 + 60 && p.y > q.row.y + FREE.deep);
-      if (m && !this.on && !this.edge) { host.setBack(this.stood.x - FREE.back, this.stood.y); return; }
+      if (m && !this.on && !this.edge) { host.setBack(this.stood.x - FREE.back, this.stood.y); this.fresh.setBack(); return; }
     }
     const P = this.parting;
     if (P) {
@@ -176,7 +180,7 @@ export class MothPiece implements StagePiece {
     }
     return false;
   }
-  respawn() { this.on = null; this.edge = null; this.slid = false; for (const m of this.moths) sendHome(m); }
+  respawn() { this.on = null; this.edge = null; this.slid = false; for (const m of this.moths) sendHome(m); this.fresh.setBack(); }
 
   drawHero(ctx: CanvasRenderingContext2D, host: PieceHost): boolean {
     if (!this.on && !this.edge && !(this.moon && this.moon.t >= 0)) return false;
@@ -290,4 +294,4 @@ function drawGreat(ctx: CanvasRenderingContext2D, O: NonNullable<MothPiece['moon
   ctx.restore();
 }
 
-export const MOTH_PIECE: PieceKind = { id: 'moth', start: (stage) => (stage.moths?.length ? new MothPiece(stage.moths, stage.greatMoth) : null) };
+export const MOTH_PIECE: PieceKind = { id: 'moth', start: (stage, host) => (stage.moths?.length ? new MothPiece(host, stage.moths, stage.greatMoth) : null) };

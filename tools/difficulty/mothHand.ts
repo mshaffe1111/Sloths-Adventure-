@@ -18,7 +18,7 @@ export function playMoth(part: MothPart, way: Way, late: number, seed: number, c
   sim.stand(ends[0] - 200, sim.platforms[0].y);
   interface Seen { x: number; y: number; mx: number; my: number; mvx: number; mode: string; on: boolean }
   const seen: Seen[] = [], misses = B.map(() => 0);
-  let hung = 0, wish = 0.4 + rnd() * 0.5, hold = false, flick = 0, err = (rnd() - 0.5) * 40, at = 0, told = 0;
+  let hung = 0, wish = 0.4 + rnd() * 0.5, hold = false, flick = 0, err = (rnd() - 0.5) * 40, at = 0, told = 0, stuck = 0;
   const done = (over: boolean) => ({ over, t: sim.t, misses, total: misses.reduce((a, b) => a + b, 0), log: piece.log });
   for (let k = 0; k < cap / DT; k++) {
     if (p.grounded) { p.hp = 5; at = B.findIndex((m) => p.x < m.row.x1 + 20); } // (his hearts are not what is asked here)
@@ -61,6 +61,9 @@ export function playMoth(part: MothPart, way: Way, late: number, seed: number, c
         }
       }
     }
+    // (put back, he stands while the old push lasts, freshThumb.ts: the hand sees it, `late`, lifts, and pushes again)
+    stuck = piece.holdsHim() ? stuck + DT : 0;
+    if (stuck > late) { pad.right = pad.left = pad.jump = pad.press = false; }
     sim.frame(pad);
     if (trace && k % 3 === 0) console.log(`${sim.t.toFixed(2)} he ${Math.round(p.x)},${Math.round(p.y)} v ${Math.round(p.vx)},${Math.round(p.vy)} ${piece.on ? 'ON' : p.grounded ? 'floor' : 'air'} she ${m.mode} ${Math.round(m.x)},${Math.round(m.y)} line ${Math.round(m.line)} bud ${m.bud} ${pad.right ? 'R' : pad.left ? 'L' : '.'}${pad.press ? '!' : pad.jump ? '^' : ''}`);
   }

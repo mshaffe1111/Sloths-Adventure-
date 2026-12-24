@@ -53,6 +53,20 @@ test('a fall at the first gap costs no heart and puts him back on its bank; at t
   }
 });
 
+test('put back with his thumb still held right he stands; a new push moves him', () => {
+  for (const part of ['first', 'stairs'] as const) {
+    const { sim, edge, floor } = toy(part), p = sim.p;
+    sim.stand(edge - 60, floor);
+    let falls = 0, was = false;
+    for (let k = 0; k < 300; k++) { sim.frame({ right: true }); const deep = p.y > floor + 100; if (deep && !was) falls++; was = deep; }
+    assert.equal(falls, 1, `${part}: he fell ${falls} times`);
+    const x = p.x;
+    for (let k = 0; k < 3; k++) sim.frame({});
+    for (let k = 0; k < 6; k++) sim.frame({ right: true });
+    assert.ok(p.x > x + 10, `${part}: he goes again`);
+  }
+});
+
 for (const part of ['first', 'stairs', 'last'] as const) test(`${part}: both hands get over, and mashing or holding right never does`, () => {
   for (const late of [0.3, 0.5]) for (let seed = 1; seed <= 4; seed++) { const q = playMoth(part, 'wait', late, seed); assert.ok(q.over && q.total <= 4, `${late} s, seed ${seed}: ${q.over ? 'over' : 'not over'}, ${q.total} misses`); }
   for (const way of ['mash', 'mashleaf', 'run'] as const) for (let seed = 1; seed <= 2; seed++) assert.equal(playMoth(part, way, 0.3, seed, 40).over, false, `${way} ${seed}`);
