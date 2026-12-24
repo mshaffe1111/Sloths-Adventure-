@@ -1,0 +1,127 @@
+77normal-sure-knows j72 REAL=1 tools/difficulty/_77.ts normal sure knows 1 20
+77normal-sure-thinks j72 REAL=1 tools/difficulty/_77.ts normal sure thinks 1 20
+77normal-ordinary-knows j72 REAL=1 tools/difficulty/_77.ts normal ordinary knows 1 20
+77normal-ordinary-thinks j72 REAL=1 tools/difficulty/_77.ts normal ordinary thinks 1 20
+77normal-child-knows j72 REAL=1 tools/difficulty/_77.ts normal child knows 1 20
+77normal-child-thinks j72 REAL=1 tools/difficulty/_77.ts normal child thinks 1 20
+77normal-slow-knows j72 REAL=1 tools/difficulty/_77.ts normal slow knows 1 20
+77normal-slow-thinks j72 REAL=1 tools/difficulty/_77.ts normal slow thinks 1 20
+77easy-sure-knows j72 REAL=1 tools/difficulty/_77.ts easy sure knows 1 20
+77easy-sure-thinks j72 REAL=1 tools/difficulty/_77.ts easy sure thinks 1 20
+77easy-ordinary-knows j72 REAL=1 tools/difficulty/_77.ts easy ordinary knows 1 20
+77easy-ordinary-thinks j72 REAL=1 tools/difficulty/_77.ts easy ordinary thinks 1 20
+77easy-child-knows j72 REAL=1 tools/difficulty/_77.ts easy child knows 1 20
+77easy-child-thinks j72 REAL=1 tools/difficulty/_77.ts easy child thinks 1 20
+77easy-slow-knows j72 REAL=1 tools/difficulty/_77.ts easy slow knows 1 20
+77easy-slow-thinks j72 REAL=1 tools/difficulty/_77.ts easy slow thinks 1 20
+78normal-ordinary-1 j72 LEARNS=1 tools/difficulty/_w78.ts normal ordinary 1 20
+78normal-ordinary-21 j72 LEARNS=1 tools/difficulty/_w78.ts normal ordinary 21 20
+78normal-child-1 j72 LEARNS=1 tools/difficulty/_w78.ts normal child 1 20
+78normal-child-21 j72 LEARNS=1 tools/difficulty/_w78.ts normal child 21 20
+78normal-sure-1 j72 LEARNS=1 tools/difficulty/_w78.ts normal sure 1 20
+78normal-sure-21 j72 LEARNS=1 tools/difficulty/_w78.ts normal sure 21 20
+78normal-slow1 j72 LEARNS=1 tools/difficulty/_w78.ts normal slow 1 12
+78normal-slow0.6 j72 LEARNS=0.6 tools/difficulty/_w78.ts normal slow 1 12
+78normal-slow0.4 j72 LEARNS=0.4 tools/difficulty/_w78.ts normal slow 1 12
+78easy-ordinary-1 j72 LEARNS=1 tools/difficulty/_w78.ts easy ordinary 1 20
+78easy-ordinary-21 j72 LEARNS=1 tools/difficulty/_w78.ts easy ordinary 21 20
+78easy-child-1 j72 LEARNS=1 tools/difficulty/_w78.ts easy child 1 20
+78easy-child-21 j72 LEARNS=1 tools/difficulty/_w78.ts easy child 21 20
+78easy-sure-1 j72 LEARNS=1 tools/difficulty/_w78.ts easy sure 1 20
+78easy-sure-21 j72 LEARNS=1 tools/difficulty/_w78.ts easy sure 21 20
+78easy-slow1 j72 LEARNS=1 tools/difficulty/_w78.ts easy slow 1 12
+78easy-slow0.6 j72 LEARNS=0.6 tools/difficulty/_w78.ts easy slow 1 12
+78easy-slow0.4 j72 LEARNS=0.4 tools/difficulty/_w78.ts easy slow 1 12
+79normal-1-knows j72 A=1 tools/difficulty/_hall.ts 1 knows 40 normal
+79normal-1-new j72 A=1 tools/difficulty/_hall.ts 1 new 40 normal
+79normal-2-knows j72 A=1 tools/difficulty/_hall.ts 2 knows 40 normal
+79normal-2-new j72 A=1 tools/difficulty/_hall.ts 2 new 40 normal
+79normal-3-knows j72 A=1 tools/difficulty/_hall.ts 3 knows 40 normal
+79normal-3-new j72 A=1 tools/difficulty/_hall.ts 3 new 40 normal
+79normal-6-knows j72 A=1 tools/difficulty/_hall.ts 6 knows 40 normal
+79normal-6-new j72 A=1 tools/difficulty/_hall.ts 6 new 40 normal
+79normal-7-knows j72 A=1 tools/difficulty/_hall.ts 7 knows 40 normal
+79normal-7-new j72 A=1 tools/difficulty/_hall.ts 7 new 40 normal
+79normal-8-knows j72 A=1 tools/difficulty/_hall.ts 8 knows 40 normal
+79normal-8-new j72 A=1 tools/difficulty/_hall.ts 8 new 40 normal
+79easy-1-knows j72 A=1 tools/difficulty/_hall.ts 1 knows 40 easy
+79easy-1-new j72 A=1 tools/difficulty/_hall.ts 1 new 40 easy
+79easy-2-knows j72 A=1 tools/difficulty/_hall.ts 2 knows 40 easy
+79easy-2-new j72 A=1 tools/difficulty/_hall.ts 2 new 40 easy
+79easy-3-knows j72 A=1 tools/difficulty/_hall.ts 3 knows 40 easy
+79easy-3-new j72 A=1 tools/difficulty/_hall.ts 3 new 40 easy
+79easy-6-knows j72 A=1 tools/difficulty/_hall.ts 6 knows 40 easy
+79easy-6-new j72 A=1 tools/difficulty/_hall.ts 6 new 40 easy
+79easy-7-knows j72 A=1 tools/difficulty/_hall.ts 7 knows 40 easy
+79easy-7-new j72 A=1 tools/difficulty/_hall.ts 7 new 40 easy
+79easy-8-knows j72 A=1 tools/difficulty/_hall.ts 8 knows 40 easy
+79easy-8-new j72 A=1 tools/difficulty/_hall.ts 8 new 40 easy
+76normalsure j72 REAL=1,TOUCH=1 tools/difficulty/_all76.ts normal sure 40
+76normalordinary j72 REAL=1,TOUCH=1 tools/difficulty/_all76.ts normal ordinary 40
+76normalchild j72 REAL=1,TOUCH=1 tools/difficulty/_all76.ts normal child 40
+76normalordinaryS j72 REAL=1,TOUCH=1,SLOW=1 tools/difficulty/_all76.ts normal ordinary 20
+76easysure j72 REAL=1,TOUCH=1 tools/difficulty/_all76.ts easy sure 40
+76easyordinary j72 REAL=1,TOUCH=1 tools/difficulty/_all76.ts easy ordinary 40
+76easychild j72 REAL=1,TOUCH=1 tools/difficulty/_all76.ts easy child 40
+76easyordinaryS j72 REAL=1,TOUCH=1,SLOW=1 tools/difficulty/_all76.ts easy ordinary 20
+75hnormal j72 A=1 tools/engine/_d75flicks.ts --setting normal --n 200
+75heasy j72 A=1 tools/engine/_d75flicks.ts --setting easy --n 200
+710a j72 TOUCH=1 tools/inspect/_gr.ts 60
+710b j72 TOUCH=1 tools/inspect/_gr.ts --two 60
+710c j72 TOUCH=1 tools/inspect/_gr.ts --three 60
+73s1 j72 TOUCH=1,SLOW=1 tools/inspect/crownsBots.ts --seeds 1-12 --bots kid,adult
+73s2 j72 TOUCH=1,SLOW=1 tools/inspect/crownsBots.ts --seeds 1-12 --bots child,middle
+72n j72 REAL=1,TOUCH=1 tools/difficulty/climb72.ts --n 40 --wrong 0.5 --sly 0.5
+72e j72 REAL=1,TOUCH=1 tools/difficulty/climb72.ts --n 40 --wrong 0.5 --sly 0.5 --easy
+72s1 j72 REAL=1,TOUCH=1,THINK=1 tools/difficulty/_s72.ts --n 12 --who ordinary
+72s3 j72 REAL=1,TOUCH=1,THINK=0.25 tools/difficulty/_s72.ts --n 12 --who ordinary
+72s5 j72 REAL=1,TOUCH=1,THINK=0.1 tools/difficulty/_s72.ts --n 12 --who ordinary
+72s1e j72 REAL=1,TOUCH=1,THINK=1 tools/difficulty/_s72.ts --n 12 --who ordinary --easy
+72s3e j72 REAL=1,TOUCH=1,THINK=0.25 tools/difficulty/_s72.ts --n 12 --who ordinary --easy
+71n j72 REAL=1,TOUCH=1 tools/difficulty/road71Hand.ts --n 20 --setting normal
+71e j72 REAL=1,TOUCH=1 tools/difficulty/road71Hand.ts --n 20 --setting easy
+74ws j72 REAL=1,TOUCH=1 tools/difficulty/_f74.ts normal 2 5 12 1 same slow
+74es j72 REAL=1,TOUCH=1 tools/difficulty/_f74.ts easy 2 5 12 1 same slow
+78easy-ordinary-1 j72 LEARNS=1 tools/difficulty/_w78.ts easy ordinary 1 20
+78easy-ordinary-21 j72 LEARNS=1 tools/difficulty/_w78.ts easy ordinary 21 20
+78easy-child-1 j72 LEARNS=1 tools/difficulty/_w78.ts easy child 1 20
+78easy-child-21 j72 LEARNS=1 tools/difficulty/_w78.ts easy child 21 20
+78easy-sure-1 j72 LEARNS=1 tools/difficulty/_w78.ts easy sure 1 20
+78easy-sure-21 j72 LEARNS=1 tools/difficulty/_w78.ts easy sure 21 20
+78easy-slow1 j72 LEARNS=1 tools/difficulty/_w78.ts easy slow 1 12
+78easy-slow0.6 j72 LEARNS=0.6 tools/difficulty/_w78.ts easy slow 1 12
+78easy-slow0.4 j72 LEARNS=0.4 tools/difficulty/_w78.ts easy slow 1 12
+79normal-1-knows j72 A=1 tools/difficulty/_hall.ts 1 knows 40 normal
+79normal-1-new j72 A=1 tools/difficulty/_hall.ts 1 new 40 normal
+79normal-2-knows j72 A=1 tools/difficulty/_hall.ts 2 knows 40 normal
+79normal-2-new j72 A=1 tools/difficulty/_hall.ts 2 new 40 normal
+79normal-3-knows j72 A=1 tools/difficulty/_hall.ts 3 knows 40 normal
+79normal-3-new j72 A=1 tools/difficulty/_hall.ts 3 new 40 normal
+79normal-6-knows j72 A=1 tools/difficulty/_hall.ts 6 knows 40 normal
+79normal-6-new j72 A=1 tools/difficulty/_hall.ts 6 new 40 normal
+79normal-7-knows j72 A=1 tools/difficulty/_hall.ts 7 knows 40 normal
+79normal-7-new j72 A=1 tools/difficulty/_hall.ts 7 new 40 normal
+79normal-8-knows j72 A=1 tools/difficulty/_hall.ts 8 knows 40 normal
+79normal-8-new j72 A=1 tools/difficulty/_hall.ts 8 new 40 normal
+79easy-1-knows j72 A=1 tools/difficulty/_hall.ts 1 knows 40 easy
+79easy-1-new j72 A=1 tools/difficulty/_hall.ts 1 new 40 easy
+79easy-2-knows j72 A=1 tools/difficulty/_hall.ts 2 knows 40 easy
+79easy-2-new j72 A=1 tools/difficulty/_hall.ts 2 new 40 easy
+79easy-3-knows j72 A=1 tools/difficulty/_hall.ts 3 knows 40 easy
+79easy-3-new j72 A=1 tools/difficulty/_hall.ts 3 new 40 easy
+79easy-6-knows j72 A=1 tools/difficulty/_hall.ts 6 knows 40 easy
+79easy-6-new j72 A=1 tools/difficulty/_hall.ts 6 new 40 easy
+79easy-7-knows j72 A=1 tools/difficulty/_hall.ts 7 knows 40 easy
+79easy-7-new j72 A=1 tools/difficulty/_hall.ts 7 new 40 easy
+79easy-8-knows j72 A=1 tools/difficulty/_hall.ts 8 knows 40 easy
+79easy-8-new j72 A=1 tools/difficulty/_hall.ts 8 new 40 easy
+76normalsure j72 REAL=1,TOUCH=1 tools/difficulty/_all76.ts normal sure 40
+76normalordinary j72 REAL=1,TOUCH=1 tools/difficulty/_all76.ts normal ordinary 40
+76normalchild j72 REAL=1,TOUCH=1 tools/difficulty/_all76.ts normal child 40
+76normalordinaryS j72 REAL=1,TOUCH=1,SLOW=1 tools/difficulty/_all76.ts normal ordinary 20
+76easysure j72 REAL=1,TOUCH=1 tools/difficulty/_all76.ts easy sure 40
+76easyordinary j72 REAL=1,TOUCH=1 tools/difficulty/_all76.ts easy ordinary 40
+76easychild j72 REAL=1,TOUCH=1 tools/difficulty/_all76.ts easy child 40
+76easyordinaryS j72 REAL=1,TOUCH=1,SLOW=1 tools/difficulty/_all76.ts easy ordinary 20
+75hnormal j72 A=1 tools/engine/_d75flicks.ts --setting normal --n 200
+75heasy j72 A=1 tools/engine/_d75flicks.ts --setting easy --n 200

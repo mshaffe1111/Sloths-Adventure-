@@ -1,0 +1,12 @@
+Normal whole grown  hearts 1.52, a life in 0 of 100, no heart in 11, 111.42 s, out 400 of 400; column 0.86, head 0.54, rubble 0.07, gap 0.05
+Normal whole child  hearts 2.11, a life in 5 of 100, no heart in 7, 111.95 s, out 400 of 400; rubble 0.71, gap 0.62, column 0.49, head 0.29
+Normal whole late   hearts 3.94, a life in 29 of 100, no heart in 1, 114.64 s, out 400 of 400; rubble 1.80, gap 1.73, column 0.28, head 0.12
+Normal half  grown  hearts 0.23, a life in 0 of 100, no heart in 78, 62.36 s, out 400 of 400; column 0.20, rubble 0.02, gap 0.02
+Normal half  child  hearts 0.55, a life in 0 of 100, no heart in 55, 62.24 s, out 400 of 400; gap 0.30, rubble 0.16, column 0.09
+Normal half  late   hearts 1.20, a life in 0 of 100, no heart in 24, 62.03 s, out 400 of 400; gap 0.84, rubble 0.35, column 0.01
+Easy   whole grown  hearts 0.04, a life in 0 of 100, no heart in 96, 112.13 s, out 400 of 400; rubble 0.04
+Easy   whole child  hearts 0.63, a life in 0 of 100, no heart in 54, 112.10 s, out 400 of 400; rubble 0.51, gap 0.12
+Easy   whole late   hearts 2.12, a life in 5 of 100, no heart in 12, 112.69 s, out 400 of 400; rubble 1.63, gap 0.49
+Easy   half  grown  hearts 0.04, a life in 0 of 100, no heart in 97, 61.93 s, out 400 of 400; rubble 0.03, gap 0.01
+Easy   half  child  hearts 0.34, a life in 0 of 100, no heart in 71, 61.92 s, out 400 of 400; rubble 0.28, gap 0.06
+Easy   half  late   hearts 1.05, a life in 0 of 100, no heart in 32, 61.86 s, out 400 of 400; rubble 0.83, gap 0.22

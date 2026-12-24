@@ -1,0 +1,1 @@
+7-6 easy ordinary : out 40/40, 141 s (worst 164), hearts lost a run 0.00, most 0, caught in a dig 0.00; by beat {}; keys s,out,real,lost,beats,at,petals,caught,tries

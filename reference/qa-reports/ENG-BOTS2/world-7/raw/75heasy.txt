@@ -1,0 +1,21 @@
+easy hole 1 sure by flick, 844 px wide: 0 of 200 miss (0 fall, 0 low, 0 lost) 
+easy hole 1 ordinary by flick, 844 px wide: 0 of 200 miss (0 fall, 0 low, 0 lost) 
+easy hole 1 child by flick, 844 px wide: 0 of 200 miss (0 fall, 0 low, 0 lost) 
+easy hole 2 sure by flick, 844 px wide: 0 of 200 miss (0 fall, 0 low, 0 lost) 
+easy hole 2 ordinary by flick, 844 px wide: 0 of 200 miss (0 fall, 0 low, 0 lost) 
+easy hole 2 child by flick, 844 px wide: 0 of 200 miss (0 fall, 0 low, 0 lost) 
+easy hole 3 sure by flick, 844 px wide: 0 of 200 miss (0 fall, 0 low, 0 lost) 
+easy hole 3 ordinary by flick, 844 px wide: 0 of 200 miss (0 fall, 0 low, 0 lost) 
+easy hole 3 child by flick, 844 px wide: 0 of 200 miss (0 fall, 0 low, 0 lost) 
+easy hole 4 sure by flick, 844 px wide: 0 of 200 miss (0 fall, 0 low, 0 lost) 
+easy hole 4 ordinary by flick, 844 px wide: 0 of 200 miss (0 fall, 0 low, 0 lost) 
+easy hole 4 child by flick, 844 px wide: 49 of 200 miss (49 fall, 0 low, 0 lost) leap 1: 49
+easy hole 5 sure by flick, 844 px wide: 0 of 200 miss (0 fall, 0 low, 0 lost) 
+easy hole 5 ordinary by flick, 844 px wide: 0 of 200 miss (0 fall, 0 low, 0 lost) 
+easy hole 5 child by flick, 844 px wide: 1 of 200 miss (1 fall, 0 low, 0 lost) leap 3: 1
+easy hole 6 sure by flick, 844 px wide: 0 of 200 miss (0 fall, 0 low, 0 lost) 
+easy hole 6 ordinary by flick, 844 px wide: 6 of 200 miss (0 fall, 6 low, 0 lost) leap 3: 6
+easy hole 6 child by flick, 844 px wide: 5 of 200 miss (0 fall, 5 low, 0 lost) leap 3: 5
+easy hole 7 sure by flick, 844 px wide: 0 of 200 miss (0 fall, 0 low, 0 lost) 
+easy hole 7 ordinary by flick, 844 px wide: 0 of 200 miss (0 fall, 0 low, 0 lost) 
+easy hole 7 child by flick, 844 px wide: 0 of 200 miss (0 fall, 0 low, 0 lost) 

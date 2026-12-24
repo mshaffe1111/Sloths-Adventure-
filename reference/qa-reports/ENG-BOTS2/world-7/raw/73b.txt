@@ -1,0 +1,6 @@
+child  normal: 12/12 at the door, 187 to 241 s, middle 219 s; put out of a carving 5 times in 4 runs, wrong chairs 2.1 a run; falls 16: put back, after 1:0 3, put back, after 1:1 3, put back, after 1:bank 2, put back, after lone 1, put back, after lone 2510 1, put back, after lone 2770 4, wall 0 up, after 0:2 1, wall 0 up, after 0:4 1
+child  easy  : 12/12 at the door, 168 to 246 s, middle 182 s; put out of a carving 2 times in 2 runs, wrong chairs 1.8 a run; falls 5: put back, after lone 2655 2, wall 0 up, after 0:3 2, wall 0 up, after 0:4 1
+middle normal: 12/12 at the door, 129 to 157 s, middle 146 s; put out of a carving 0 times in 0 runs, wrong chairs 0.8 a run; falls 3: wall 0 up, after 0:1 2, wall 0 up, after 0:3 1
+middle easy  : 12/12 at the door, 134 to 182 s, middle 153 s; put out of a carving 1 times in 1 runs, wrong chairs 0.8 a run; falls 1: put back, after 1:0 1
+expert normal: 12/12 at the door, 110 to 131 s, middle 122 s; put out of a carving 0 times in 0 runs, wrong chairs 0.1 a run; falls 1: wall 0 up, after 0:1 1
+roadBots seeds 1-12: 60/60 PASS

@@ -1,0 +1,14 @@
+ring three normal  knows it      home 60/60 | s 24, the slowest 24 | sentences 1.0 + 1.0 + 1.0 | hearts 0.0, hops 6.0
+ring three normal  ordinary      home 60/60 | s 28, the slowest 37 | sentences 1.2 + 1.1 + 1.3 | hearts 0.5, hops 6.8
+ring three normal  slow          home 0/60 | s - | sentences 2.0 + 61.0 + 0.0 | hearts 2.0, hops 0.0
+ring three normal  child         home 60/60 | s 32, the slowest 50 | sentences 1.2 + 1.1 + 1.5 | hearts 0.5, hops 7.6
+ring three normal  never learns  home 60/60 | s 35, the slowest 96 | sentences 1.3 + 1.3 + 2.0 | hearts 0.8, hops 8.7
+ring three normal  never knocks  home 0/60 | s - | sentences 0.0 + 0.0 + 0.0 | hearts 0.0, hops 0.0
+ring three normal  never stops   home 0/60 | s - | sentences 0.0 + 0.0 + 0.0 | hearts 0.0, hops 0.0
+ring three easy    knows it      home 60/60 | s 24, the slowest 24 | sentences 1.0 + 1.0 + 1.0 | hearts 0.0, hops 6.0
+ring three easy    ordinary      home 60/60 | s 28, the slowest 37 | sentences 1.2 + 1.1 + 1.3 | hearts 0.0, hops 6.8
+ring three easy    slow          home 0/60 | s - | sentences 2.0 + 61.0 + 0.0 | hearts 0.0, hops 0.0
+ring three easy    child         home 60/60 | s 31, the slowest 50 | sentences 1.2 + 1.1 + 1.5 | hearts 0.0, hops 7.6
+ring three easy    never learns  home 60/60 | s 35, the slowest 96 | sentences 1.3 + 1.3 + 2.0 | hearts 0.0, hops 8.7
+ring three easy    never knocks  home 0/60 | s - | sentences 0.0 + 0.0 + 0.0 | hearts 0.0, hops 0.0
+ring three easy    never stops   home 0/60 | s - | sentences 0.0 + 0.0 + 0.0 | hearts 0.0, hops 0.0

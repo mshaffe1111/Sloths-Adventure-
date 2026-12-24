@@ -1,0 +1,5 @@
+kid    normal: 12/12 at the door, 171 to 235 s, middle 206 s; put out of a carving 5 times in 4 runs, wrong chairs 2.2 a run; falls 14: put back, after 1:0 1, put back, after 1:1 1, put back, after 1:3 1, put back, after 1:bank 1, put back, after lone 2, put back, after lone 2770 2, wall 0 up, after 0:1 2, wall 0 up, after 0:3 4
+kid    easy  : 12/12 at the door, 159 to 232 s, middle 180 s; put out of a carving 2 times in 2 runs, wrong chairs 2.0 a run; falls 9: put back, after 1:1 1, put back, after 1:3 1, put back, after 1:4 1, put back, after 1:bank 3, put back, after lone 2475 2, wall 0 up, after 0:1 1
+adult  normal: 12/12 at the door, 132 to 169 s, middle 142 s; put out of a carving 0 times in 0 runs, wrong chairs 0.8 a run; falls 2: wall 0 up, after 0:1 2
+adult  easy  : 12/12 at the door, 133 to 179 s, middle 156 s; put out of a carving 1 times in 1 runs, wrong chairs 0.8 a run; falls 1: wall 0 up, after 0:1 1
+roadBots seeds 1-12: 48/48 PASS

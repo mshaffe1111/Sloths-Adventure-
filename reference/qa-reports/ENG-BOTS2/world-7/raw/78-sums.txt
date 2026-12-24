@@ -1,0 +1,12 @@
+7-8 normal sure home 40 / 40 time 148 falls 0.0 by storey [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] most 0 hearts 0.0 most hearts 0
+7-8 normal ordinary home 40 / 40 time 185.6 falls 0.72 by storey [0.0, 0.0, 0.03, 0.12, 0.0, 0.23, 0.33, 0.03, 0.0] most 3 hearts 0.0 most hearts 0
+7-8 normal child home 40 / 40 time 260.1 falls 11.68 by storey [0.28, 0.0, 1.32, 2.38, 0.53, 1.93, 1.45, 3.8, 0.0] most 29 hearts 0.42 most hearts 2
+7-8 normal slow1 home 0 / 12 time None falls 69.5 by storey [0.0, 0.0, 0.17, 57.08, 0.0, 12.25, 0.0, 0.0, 0.0] most 90 hearts 0.0 most hearts 0
+7-8 normal slow0.6 home 12 / 12 time 652.6 falls 26.42 by storey [0.0, 0.0, 0.17, 8.25, 0.17, 3.0, 5.08, 9.75, 0.0] most 32 hearts 3.83 most hearts 6
+7-8 normal slow0.4 home 12 / 12 time 581 falls 19.67 by storey [0.0, 0.0, 0.17, 6.67, 0.08, 2.08, 4.0, 6.67, 0.0] most 23 hearts 2.42 most hearts 4
+7-8 easy sure home 40 / 40 time 157.8 falls 0.0 by storey [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] most 0 hearts 0.0 most hearts 0
+7-8 easy ordinary home 40 / 40 time 190.2 falls 0.07 by storey [0.0, 0.0, 0.0, 0.07, 0.0, 0.0, 0.0, 0.0, 0.0] most 1 hearts 0.0 most hearts 0
+7-8 easy child home 40 / 40 time 233 falls 3.48 by storey [0.07, 0.0, 0.6, 0.7, 0.25, 1.2, 0.55, 0.1, 0.0] most 7 hearts 0.0 most hearts 0
+7-8 easy slow1 home 12 / 12 time 524.4 falls 2.58 by storey [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 2.58, 0.0] most 7 hearts 0.0 most hearts 0
+7-8 easy slow0.6 home 12 / 12 time 504.7 falls 2.25 by storey [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 2.25, 0.0] most 4 hearts 0.0 most hearts 0
+7-8 easy slow0.4 home 12 / 12 time 493.8 falls 1.58 by storey [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.58, 0.0] most 3 hearts 0.0 most hearts 0

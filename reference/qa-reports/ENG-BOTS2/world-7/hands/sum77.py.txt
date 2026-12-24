@@ -1,0 +1,10 @@
+import json,glob,collections,re
+W='/tmp/claude-0/s/827842345022/scratchpad/w7/'
+N=['hand','1','2','3','4','rest','6','arms','8','9']
+for s in('normal','easy'):
+  for h in('knows','thinks'):
+    for w in('sure','ordinary','child','slow'):
+      P=[json.loads(l) for f in glob.glob(W+f'77{s}-{w}-{h}.txt') for l in open(f) if l.startswith('{') and l.strip().endswith('}')]
+      if not P: continue
+      n=len(P); T=sorted(p['t'] for p in P if p['done']); L=sorted(p['laughs'] for p in P); st=sorted((p['still'][0][0],p['still'][0][1]) for p in P if p['still'])
+      print(f"7-7 {s:6} {h:6} {w:8} out {len(T)}/{n} wrong {sum(L)/n:.1f} (worst in 20: {L[int(.95*n)]}) by room",{N[i]:round(sum((p['by']+[0]*10)[i] or 0 for p in P)/n,1) for i in range(8) if any((p['by']+[0]*10)[i] for p in P)},'time',T[len(T)//2] if T else None,'hearts',sum(p['hp']<5 for p in P),'longest still',st[-1] if st else '', [ (p['s'],p['log'][:1]) for p in P if not p['done']][:2])

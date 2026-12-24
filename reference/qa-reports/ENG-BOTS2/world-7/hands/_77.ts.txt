@@ -1,0 +1,15 @@
+// _77.ts <setting> <who> <knows|tries|thinks> <from seed> <plays> : 7-7 whole, real engine, real touch; one JSON line a play (ENG-BOTS2)
+import { playHeavy } from './_hh.ts'; import { HEAVY_ROOMS } from '../../src/game/direct/heavyHarness.ts';
+const [set, who, how, from, n] = process.argv.slice(2);
+const SEES: any = { sure: 0.8, ordinary: 0.5, child: 0.25, slow: 0.8 }, KEEPS: any = { sure: 1, ordinary: 0.8, child: 0.5, slow: 1 }, STIR: any = { sure: 0.95, ordinary: 0.75, child: 0.5, slow: 0.95 }, HOP: any = { sure: 0.9, ordinary: 0.7, child: 0.4, slow: 0.7 };
+for (let s = +from; s < +from + +n; s++) {
+  const notes: any[] = [], still: any[] = []; let x0 = NaN, y0 = NaN, t0 = 0, off = 0, last = ''; let lean0 = NaN;
+  const end = (sim: any, w: any) => { const d = sim.t - t0; if (d > 1.5) still.push([+d.toFixed(1), last, Math.round(sim.t)]); };
+  const watch = (sim: any, w: any, pad: any) => { const p = sim.p, rolls = w.stones.some((q: any) => ['wake', 'laugh', 'home'].includes(q.r.phase) || q.r.lost >= 0), thinks = w.stones.some((q: any) => q.r.phase === 'think'), row = w.rows.findIndex((r: any) => r.edges && p.x > r.edges.bounds[0] - 60 && p.x < r.edges.bounds[1] + 60);
+    if (!(Math.abs(p.x - x0) < 12 && Math.abs(p.y - y0) < 6)) { if (Number.isFinite(x0)) end(sim, w); x0 = p.x; y0 = p.y; t0 = sim.t; last = ''; }
+    const say = `${HEAVY_ROOMS[row]?.n ?? '-'}: ${rolls ? 'it laughs and goes home' : thinks ? 'he leans, it breathes' : w.arms.some((a: any) => a && a.shut > 0 && a.k < 1) ? 'the arms' : w.stones.some((q: any) => q.r.phase === 'in' && q.r.t < 6) ? 'it sinks into the hollow, the wall goes down' : 'else'}`; if (!last || (last.endsWith('else') && !say.endsWith('else')) || rolls) last = say; };
+  const mind = how === 'knows' ? undefined : { sees: how === 'thinks' ? SEES[who] : 0, keeps: KEEPS[who], stir: STIR[who], hop: HOP[who], note: (a: string, b: any) => { if (a !== 'push') notes.push([a, b]); } };
+  const r = playHeavy(set as 'normal', who as any, s, s % 2 === 0, mind as any, watch);
+  still.sort((a, b) => b[0] - a[0]);
+  console.log(JSON.stringify({ set, who, how, s, done: r.done, t: Math.round(r.seconds), laughs: r.laughs, by: r.by, pushes: r.pushes, at: r.at.map(Math.round), hp: r.hp, bear: r.bear, still: still.slice(0, 6), log: r.done ? [] : r.log, notes: notes.filter((q) => q[0] !== 'laugh') }));
+}

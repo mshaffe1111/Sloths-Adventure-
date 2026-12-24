@@ -1,0 +1,1 @@
+7-6 normal ordinary SLOW: out 20/20, 140 s (worst 147), hearts lost a run 1.10, most 2, caught in a dig 0.00; by beat {"8":1.0999999999999999}; keys s,out,real,lost,beats,at,petals,caught,tries

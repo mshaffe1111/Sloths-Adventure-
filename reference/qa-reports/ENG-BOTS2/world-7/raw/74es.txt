@@ -1,0 +1,1 @@
+slow: out 12/12, 295 s, hearts 0.00 | bump f18:0.7 | missed 0 | bar 0 | yawn f18:2.1 | sleeps f7:1.0 f8:1.0 f9:1.0 f10:1.0 f11:1.0 f12:1.0 f13:3.0 f15:1.0 f18:6.5

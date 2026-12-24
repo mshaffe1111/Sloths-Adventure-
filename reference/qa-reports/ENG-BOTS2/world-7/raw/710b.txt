@@ -1,0 +1,12 @@
+ring two normal  knows it      home 60/60 | s 9, the slowest 9 | hearts 0.0, for nothing 0.0, lives 0.0, holes 3.0, knocks in the dark 0.0 | copies before the first heart, at least -
+ring two normal  ordinary      home 60/60 | s 14, the slowest 25 | hearts 0.0, for nothing 1.0, lives 0.0, holes 3.0, knocks in the dark 0.4 | copies before the first heart, at least -
+ring two normal  slow          home 0/60 | s - | hearts 30.1, for nothing 2.0, lives 0.0, holes 1.0, knocks in the dark 0.0 | copies before the first heart, at least 2
+ring two normal  child         home 60/60 | s 17, the slowest 28 | hearts 0.0, for nothing 1.0, lives 0.0, holes 3.0, knocks in the dark 1.0 | copies before the first heart, at least -
+ring two normal  looks on      home 0/60 | s - | hearts 25.4, for nothing 12.6, lives 0.0, holes 1.0, knocks in the dark 0.0 | copies before the first heart, at least 2
+ring two normal  does nothing  home 0/60 | s - | hearts 0.0, for nothing 0.0, lives 0.0, holes 0.0, knocks in the dark 0.0 | copies before the first heart, at least -
+ring two easy    knows it      home 60/60 | s 8, the slowest 8 | hearts 0.0, for nothing 0.0, lives 0.0, holes 3.0, knocks in the dark 0.0 | copies before the first heart, at least -
+ring two easy    ordinary      home 60/60 | s 14, the slowest 48 | hearts 0.0, for nothing 1.0, lives 0.0, holes 3.0, knocks in the dark 0.7 | copies before the first heart, at least -
+ring two easy    slow          home 0/60 | s - | hearts 19.0, for nothing 11.5, lives 0.0, holes 1.0, knocks in the dark 0.0 | copies before the first heart, at least 2
+ring two easy    child         home 60/60 | s 17, the slowest 34 | hearts 0.0, for nothing 1.0, lives 0.0, holes 3.0, knocks in the dark 1.0 | copies before the first heart, at least -
+ring two easy    looks on      home 0/60 | s - | hearts 21.0, for nothing 12.0, lives 0.0, holes 1.0, knocks in the dark 0.0 | copies before the first heart, at least 2
+ring two easy    does nothing  home 0/60 | s - | hearts 0.0, for nothing 0.0, lives 0.0, holes 0.0, knocks in the dark 0.0 | copies before the first heart, at least -

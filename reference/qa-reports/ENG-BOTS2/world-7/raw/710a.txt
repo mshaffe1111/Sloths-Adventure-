@@ -1,0 +1,16 @@
+normal  knows it               home 60/60 | s 26, the game 7 | hearts 0.0, rolled for nothing 0.4, lives 0.0 | before the first heart, at least: -
+normal  ordinary               home 60/60 | s 30, the game 9 | hearts 0.0, rolled for nothing 0.7, lives 0.0 | before the first heart, at least: -
+normal  slow                   home 0/60 | s -, the game - | hearts 0.0, rolled for nothing 36.7, lives 0.0 | before the first heart, at least: -
+normal  child                  home 60/60 | s 32, the game 12 | hearts 0.0, rolled for nothing 1.0, lives 0.0 | before the first heart, at least: -
+normal  child who watches      home 60/60 | s 38, the game 16 | hearts 0.4, rolled for nothing 2.1, lives 0.0 | before the first heart, at least: 6 copies, 1 waves
+normal  straight to the rune   home 60/60 | s 29, the game 8 | hearts 0.0, rolled for nothing 0.0, lives 0.0 | before the first heart, at least: -
+normal  never knocks on it     home 0/60 | s -, the game - | hearts 0.1, rolled for nothing 7.7, lives 0.0 | before the first heart, at least: 24 copies, 1 waves
+normal  stands and knocks      home 0/60 | s -, the game - | hearts 0.0, rolled for nothing 19.0, lives 0.0 | before the first heart, at least: -
+easy    knows it               home 60/60 | s 23, the game 9 | hearts 0.0, rolled for nothing 0.3, lives 0.0 | before the first heart, at least: -
+easy    ordinary               home 60/60 | s 26, the game 10 | hearts 0.0, rolled for nothing 0.7, lives 0.0 | before the first heart, at least: -
+easy    slow                   home 0/60 | s -, the game - | hearts 0.7, rolled for nothing 31.9, lives 0.0 | before the first heart, at least: 5 copies, 1 waves
+easy    child                  home 60/60 | s 27, the game 12 | hearts 0.0, rolled for nothing 0.9, lives 0.0 | before the first heart, at least: -
+easy    child who watches      home 60/60 | s 33, the game 16 | hearts 0.5, rolled for nothing 1.5, lives 0.0 | before the first heart, at least: 4 copies, 1 waves
+easy    straight to the rune   home 60/60 | s 25, the game 9 | hearts 0.0, rolled for nothing 0.0, lives 0.0 | before the first heart, at least: -
+easy    never knocks on it     home 0/60 | s -, the game - | hearts 0.1, rolled for nothing 7.2, lives 0.0 | before the first heart, at least: 19 copies, 1 waves
+easy    stands and knocks      home 0/60 | s -, the game - | hearts 0.0, rolled for nothing 16.0, lives 0.0 | before the first heart, at least: -

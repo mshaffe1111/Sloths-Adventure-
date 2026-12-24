@@ -1,0 +1,47 @@
+diff --git a/src/game/direct/chairsToy.ts b/src/game/direct/chairsToy.ts
+index 5f3a6d317f..6039e6fac5 100644
+--- a/src/game/direct/chairsToy.ts
++++ b/src/game/direct/chairsToy.ts
+@@ -7,6 +7,8 @@ import type { DirectLayout, Setting } from './lay.ts';
+ import type { ChairsPlay } from '../w5ChairsPlay.ts';
+ import type { SoftState } from '../w5Kit.ts';
+ 
++/** SCRATCH: REAL=1 plays the level in its own place (the registry's), not as a toy */
++const PLACE: Record<string, string> = { '7-51': '7-1', '7-52': '7-2', '7-53': '7-3', '7-54': '7-4', '7-55': '7-5', '7-56': '7-6', '7-57': '7-7', '7-59': '7-9' };
+ export function onChairToy<X>(id: string, lay: (s: Setting) => DirectLayout, setting: Setting, fn: () => X): X {
+   setDifficulty(setting);
+   DIRECT_LEVELS[id] = { id, layouts: [{ normal: lay('normal'), easy: lay('easy') }] };
+@@ -16,5 +18,5 @@ export function onChairToy<X>(id: string, lay: (s: Setting) => DirectLayout, set
+     delete DIRECT_LEVELS[id];
+   }
+ }
+-export const chairToy = (id: string, lay: (s: Setting) => DirectLayout, setting: Setting): RealPlay => onChairToy(id, lay, setting, () => new RealPlay(id, 1));
++export const chairToy = (id: string, lay: (s: Setting) => DirectLayout, setting: Setting): RealPlay => (process.env.REAL && PLACE[id] ? (setDifficulty(setting), new RealPlay(PLACE[id], 1)) : onChairToy(id, lay, setting, () => new RealPlay(id, 1)));
+ export const w5Of = (sim: RealPlay) => (sim.e as unknown as { w5: { held: boolean; softNow: SoftState; chairs: ChairsPlay; stumpView: { spotFull(i: number): boolean } } }).w5;
+diff --git a/src/game/realPlay.ts b/src/game/realPlay.ts
+index 8e40c3e6a4..d220f2cd45 100644
+--- a/src/game/realPlay.ts
++++ b/src/game/realPlay.ts
+@@ -377,8 +377,21 @@ export class RealPlay {
+   /** FakeInput's Jump held the frame before (jumpHold) */
+   private jumpKept = false;
+ 
+-  /** one frame with these controls */
++  /** SCRATCH (ENG-BOTS2's counts): TOUCH=1 plays by the game's own touch input; SLOW=1 a hand that thinks 2 to 5 s before he begins to move from standing, the world going on */
++  private idle = 0; private thinkR = 0; thought = 0; private ran = false;
+   frame(pad: Pad = {}) {
++    if (process.env.TOUCH && !this.real) this.useRealInput(undefined, true);
++    if (process.env.SLOW) {
++      const go = !!(pad.left || pad.right || pad.press || pad.jump || pad.down || pad.up || pad.punch || pad.kick !== undefined), p = this.p;
++      if (!go) this.idle++;
++      else {
++        if (this.idle >= 5 && this.ran && p.grounded && Math.abs(p.vx) < 20) { this.thinkR ||= this.seed * 7919 + 13; this.thinkR = (Math.imul(this.thinkR, 1664525) + 1013904223) >>> 0; const n = Math.round((2 + 3 * this.thinkR / 4294967296) * 30); this.idle = 0; this.thought++; for (let i = 0; i < n && p.grounded; i++) this.frame1({}); }
++        this.idle = 0;
++      }
++    }
++    const t0 = this.t; this.frame1(pad); this.ran = this.t > t0;
++  }
++  frame1(pad: Pad = {}) {
+     if (this.real) {
+       const { inp, holdMs, taps, last } = this.real;
+       const dir = pad.left && !pad.right ? -1 : pad.right && !pad.left ? 1 : 0;

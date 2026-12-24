@@ -1,0 +1,16 @@
+import json,glob,collections,re
+W='/tmp/claude-0/s/827842345022/scratchpad/w7/'; SF=[1,2,3,3,4,4,5,5,6,6,6,7,7,7,8,9]
+def step(q): m=re.match(r'F\d+ back down (\d+)>(\d+)',q); return bool(m) and int(m[1])-int(m[2])<=110
+for s in('normal','easy'):
+  for w in('sure','ordinary','child','slow1','slow0.6','slow0.4'):
+    P=[json.loads(l) for f in glob.glob(W+f'78{s}-{w}*.txt') for l in open(f) if l.startswith('{') and l.strip().endswith('}')]
+    if not P: continue
+    n=len(P); st=collections.Counter(); F=[]
+    for p in P:
+      k=0
+      for q in p['fell']:
+        if step(q): continue
+        st[SF[int(re.match(r'F(\d+)',q)[1])-1]]+=1; k+=1
+      F.append(k)
+    T=sorted(p['t'] for p in P if p['done'])
+    print('7-8',s,w,'home',len(T),'/',n,'time',T[len(T)//2] if T else None,'falls',round(sum(F)/n,2),'by storey',[round(st[k]/n,2) for k in range(1,10)],'most',max(F),'hearts',round(sum(p['hearts'] for p in P)/n,2),'most hearts',max(p['hearts'] for p in P))

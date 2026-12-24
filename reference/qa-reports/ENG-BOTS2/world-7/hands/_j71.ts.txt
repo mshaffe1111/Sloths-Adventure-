@@ -1,0 +1,3 @@
+import { playRoad } from './_r71.ts'; const n = +process.argv[2];
+for (const set of ['normal'] as const) for (const who of ['sure'] as const) { const R = Array.from({ length: n }, (_, k) => playRoad(set, who, k + 1)); const K = [...new Set(R.flatMap((r) => Object.keys(r.spare)))];
+  console.log(set, who, 'home', R.filter((r) => r.done).length, 'J late', R.map((r) => r.lost).join(''), 'fell', R.reduce((a, r) => a + r.fell, 0), 'hurt', R.reduce((a, r) => a + r.hurt, 0), '\n   to spare (s; least, middle): ' + K.map((k) => { const v = R.map((r) => r.spare[k]).filter((x) => x !== undefined).sort((a, b) => a - b); return `${k} ${v[0].toFixed(2)} ${v[v.length >> 1].toFixed(2)}`; }).join(' | ')); }
