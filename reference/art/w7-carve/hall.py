@@ -140,4 +140,8 @@ def _(o):
     o.over(np.zeros_like(o.rgb) + np.array((240, 231, 204)), m * smooth(8., 4., o.gy) * .95)
     for k, (x, w, h) in enumerate(((95, 13, 10), (108, 10, 7), (-13, 12, 8))): cut(o, f'M{x} 53.6 L{x + 2} {54 - h} L{x + w - 1} {56 - h} L{x + w} 53.6 Z', (116, 110, 98), 7911 + k, 4, 5, line=1.4)
     hang(o, [(16 + 26 * u, 1) for u in np.linspace(0, 1, 5)], 7921, .5, .9, 3.); hang(o, [(74 + 14 * u, 1) for u in np.linspace(0, 1, 4)], 7922, .4, .7, 2.)
+# ---- moss alone, to be hung over a joint of a wall (courtWall.ts)
+for n in (0, 1):
+    @part(f'moss{n}', 0, -6, 112, 46)
+    def _(o, n=n): hang(o, [(5 + 102 * u, 1 + 2 * math.sin(9 * u + n)) for u in np.linspace(0, 1, 9)], 7951 + n, .82, 1.1, 3.)
 if __name__ == '__main__': F.run()
