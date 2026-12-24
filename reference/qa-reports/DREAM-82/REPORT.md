@@ -1,3 +1,46 @@
+# 4:49 PM, 12-24: 8-2 FOR MATT'S PHONE: what two players found, cured, and the second choice
+
+**764c62c7347e28f903da15e0060609572b4cf759.** `python3 tools/testlink/build.py --toy w82`; the three dots: the whole road, the first door, the last dream, and Easy.
+
+## What is not fun yet, or not known, first
+1. **Nobody has played THIS version** but my scripts, which know the road. The second choice has never met a person.
+2. **The second choice asks a lot at once:** the tapir stops at the fruit by itself; that it will still lie there after he wakes somewhere else is for him to work out. The ring shows it only if the fruit's place is in the picture.
+3. **Upright he is nearer, by about a quarter, not a third.** The view is 546 px of the world wide in the middle of its range (443 to 711); it was about 690 by the box I asked for before (that one I did not measure). Nearer still, and the next bough is out of the picture.
+4. **On himself, upright,** the middle of the climb cuts off his face. All of him is seen as he comes and at the top.
+5. **The sounds are borrowed and I have not heard them.**
+
+## Cured
+| Who found it | What | Now | How I know |
+|---|---|---|---|
+| W8-PITCH-2 | the last dream could be run past | its flower hangs low and takes a runner too, and there is no door till he has dreamed it | real touch: one running thumb from the last floor hangs on it, lifted, he dreams |
+| W8-PITCH-2 | the gap could be hopped awake | a flick off a flower is a small hop with no second one (that was the way over) | 10 places, 160 leaps each, both settings: 0 get past |
+| W8-PITCH-2 | the tapir looked away | it looks at him | stills |
+| W8-PITCH-2 | the fourth flower missed from the bough's tip | nearer and lower; the sixth too | hops from the last 90 px before each of seven flowers: 879 of 912 caught. The misses start 60 px or more before the edge |
+| both | set back at the edge, and off again | two bodies in, or the bough's middle, and a fresh thumb first | a test |
+| the lead | the outlines looked like ground | dotted, and they breathe | stills |
+| W8-PITCH-2 | hopped into the tunnel's roof | the roof ends 70 px before the floor does | not tried again |
+| W8-PITCH-2 | poking the tapir did nothing | poked, or landed on, it snorts "Z!" and sleeps on | seen when he lands on it; the poke not tried |
+| W8-PITCH-2 | one slip on himself, and down to his feet | his hip catches who slips off his back | not tried with a slip |
+
+## New
+- **THE SECOND CHOICE.** A ledge too high, as before, but no flower by it: only a fruit, in the dream. The tapir comes by it, stays and eats. He leaves it there, goes back to the flower over the floor that leads to the ledge, wakes, and has his step. The third flower hangs over a hole behind the ledge: it costs the way back, no heart. He may also take a flower before the tapir has found the fruit; then it lies under him, and he goes round again.
+- **He breathes:** 20 px up and down in 4.2 s where his chest is, his picture with it. The ear he treads on twitches.
+- **The flat run** is three boughs to hop now.
+- **Easy:** the ring takes 1.4 times as long, and the two flowers that lead nowhere are not there.
+
+## Played on the built page, real touches
+| | to the door | falls |
+|---|---|---|
+| upright, 0.3 s hand | 57 s | 1, on the way back from the fruit |
+| upright, 0.5 s hand | 60 s | 0 |
+| sideways, 0.3 s hand | 57 s | 0 |
+
+From the tapir's back to the ledge or over the gap takes two flicks: 233 of 234 and 234 of 234 tries at the ledges, 108 of 234 at the gap, where he has to leap from its far half. One flick never does it.
+**CHECKED:** types, its own 6 tests, generality. **NOT RUN:** the whole test set, the draw check, the pixel check of Worlds 1 to 7; Easy by touch (in the engine it runs from start to door).
+**The set-back that waits for a fresh thumb** is in the toy's own piece only. Whether the same happens in other levels I have not looked.
+
+---
+
 # 4:30 PM, 12-24: 8-2, A LINK TO THE PAST, GRAY: THE WHOLE ROAD
 
 **35934815f1c2d86960e023774d0160995d8cd1a7** (on t-eng-w6a 944b38d48c). The toy's code stands on t-direct-59 itself now. Play it: `python3 tools/testlink/build.py --toy w82`, serve `tools/testlink/dist-toy-w82/`. The three dots: the whole road, the first door, the last dream.
