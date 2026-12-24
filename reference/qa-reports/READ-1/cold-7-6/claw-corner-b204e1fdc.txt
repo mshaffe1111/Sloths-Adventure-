@@ -1,0 +1,17 @@
+upright STUCK x13368 y3466 gfalse in:up,jumpHeld thumbs:false hold:{"on":"wall","d":1,"hx":13394,"hy":3380,"fresh":true,"up":0.36666666666666664,"press":0,"look":0}
+upright let go x13368 y3466 gfalse in: thumbs:false hold:{"on":"wall","d":1,"hx":13394,"hy":3380,"fresh":true,"up":0,"press":0,"look":0}
+upright my thumb left 60, held x13124 y3466 gfalse in:left thumbs:false hold:{"on":"roof","d":1,"hx":13124,"hy":3380,"fresh":true,"up":0,"press":0,"look":0}
+upright my thumb right back to the wall x13368 y3466 gfalse in:right thumbs:false hold:{"on":"wall","d":1,"hx":13394,"hy":3380,"fresh":true,"up":0,"press":0.06666666666666667,"look":0}
+upright my thumb left 30 x13136 y3466 gfalse in:left thumbs:false hold:{"on":"roof","d":1,"hx":13136,"hy":3380,"fresh":true,"up":0,"press":0,"look":0}
+upright my thumb right back x13368 y3466 gfalse in:right thumbs:false hold:{"on":"wall","d":1,"hx":13394,"hy":3380,"fresh":true,"up":0,"press":0.16666666666666666,"look":0}
+upright my thumb left 20 x13140 y3466 gfalse in:left thumbs:false hold:{"on":"roof","d":1,"hx":13140,"hy":3380,"fresh":true,"up":0,"press":0,"look":0}
+upright my thumb left 110 x13048 y3462 gfalse in:left thumbs:false hold:{"on":"wall","d":1,"hx":13074,"hy":3376,"fresh":true,"up":0,"press":0,"look":0}
+upright: AT THE DOOR after 175 s real, 0 hearts lost (by beat {}); 539 touches; page errors 4: a touch: cdpSession.send: Protocol error (Input.dispatchTouchEvent): Must send a TouchStart first to start a new touch. | a touch: cdpSession.send: Protocol error (Input.dispatchTouchEvent): Must send a TouchStart first to start a new touch. | a touch: cdpSession.send: Protocol error (Input.dispatchTouchEvent): Must send a TouchStart first to start a new touch.
+      0 s  1 the empty hall
+      4 s  2 the first dig, hall 1, down
+     40 s  3 the second dig, hall 2, through
+     93 s  4 the first cracked floors, in the light
+    102 s  5 everything at once
+    113 s  6 the deep dig, hall 3, save, then up
+    160 s  7 the hand lies open
+    165 s  8 the last floor

@@ -10,3 +10,9 @@ Left out, as asked: the box in the sky, the shaft's rim, the slate round the pic
 
 ## Not tried
 Hall 3's picture by my own hand, 7-6 on the newer controls, a real phone, a real child.
+
+# The same places again, on b204e1fdc (4:07 PM ET)
+1. **Second carving: "No cats this time. Just reach him." and then he frowns when I reach him.** From the top right corner straight down: I stand on the face's sign, he frowns, a flashing Pokey appears in the right-hand cat's place (still 5), nothing ends. The place he wants is where a cat sleeps.
+2. **The wall at x 7,851: cured** (still 6). A dark carved pillar and a full wall; after about 5 s the picture swings back to the crack. Small: "above me" is not above him; a jump on the spot bumps the roof.
+3. **The first catch now shows claw marks and an arrow under the stone: cured.** The start card says "dig your own way down": cured. The sign is twice as wide: cured.
+4. **Claw wall: cured upright**, hall really dug (60, 30 and 20 px). Sideways not run on this hash.

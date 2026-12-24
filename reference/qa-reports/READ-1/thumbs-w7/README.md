@@ -1,4 +1,4 @@
-# The thumbs for World 7's release (READ-1, 12-24, 4:03 PM ET)
+# The thumbs for World 7's release (READ-1, 12-24, 4:02 PM ET)
 
 Old = 0.10.23 (21f8efa6c, with 6-7's plank). The same finger movements through both.
 
