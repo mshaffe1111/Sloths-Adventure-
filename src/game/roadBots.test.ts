@@ -25,7 +25,8 @@ for (const [bot, setting, seed] of [['child', 'easy', 2], ['middle', 'normal', 2
   assert.equal(chairs.climbs, 2);
 });
 test('a child who is put out of a carving goes in again, and comes to the door', () => {
-  const { r, pics } = road('child', 'normal', 30);
+  // (seed 1: out of each carving once; 30, that stood here, is put out of none since the road's giants moved. 13 of the seeds 1 to 36 are)
+  const { r, pics } = road('child', 'normal', 1);
   assert.ok(pics.some((q) => !q.done), 'he was put out of none: take another seed');
   assert.ok(r.pass && r.rescues === 0, `${r.end}, ${r.rescues} rescues`);
   assert.deepEqual(pics.filter((q) => q.done).map((q) => q.wall), [0, 1]);
