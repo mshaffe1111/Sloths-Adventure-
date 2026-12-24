@@ -1,3 +1,15 @@
+# World 7: one tree for all
+
+**Since 12-24, 1:20 PM ET (the lead's word): THE tree is the branch `t-eng-w6a`** (ENG-W6A): all ten levels in their real places, World 6 as released, main's 0.10.22 under it. Lanes build on it and send their hashes to ENG-W6A, who joins; REL-52 reads every join a second time. The base that was kept here is the same tree; w7base-last.bundle holds its last commit 9540925d7bdce866bf2151e0f420941bdb624584 (three identical tests and one engine line that stood twice are gone in it; ENG-W6A merges it).
+
+**One command**, in your own checkout, on your own branch, everything committed:
+
+    git fetch -q origin release-0.10.20 && git show FETCH_HEAD:reference/qa-reports/REL-52/w7base/get.sh | bash -s -- 7-5
+
+(or by hand: `git fetch origin t-eng-w6a && git merge -m "World 7's one tree [skip ci]" FETCH_HEAD`; without [skip ci] in the merge's words GitHub starts a full run.)
+
+What still waits, and everything below, is the diary of the base up to that hour.
+
 # World 7's one base
 
 Every builder of World 7 works on this. It is kept as a git bundle because this lane may push only to its own branch.
