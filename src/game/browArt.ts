@@ -117,11 +117,13 @@ export function drawBrow(c: Ctx, s: BrowRun, k: BrowLook, his: number, see: read
   const eye = s.done ? 0 : clamp(Math.min(k.wrong - 0.2, BEAD.eye - k.wrong) * 5) * 0.55, held = !!s.part && s.part.t > breathOf(s) + BROW.grab;
   drawFace(c, y, tilt, k.frown, s.done ? ease(u(s.done, END.eyes[0], END.eyes[1])) : 0, s.done > END.eyes[1] ? clamp(his / 180, -1, 1) : 0, s.done ? undefined : [s.to, eye], { x: s.done ? 0 : beadAt(s), gold: goldOf(s), in: Math.abs(s.tilt) < levelOf(s) && (held || !!s.done), blink: k.blink < BEAD.blinks ? Math.abs(Math.sin(k.blink * Math.PI * 2)) : 0 });
 }
+/** how far they go: shown whole, on a phone lying down, he saw the sky behind their end at 1,400 (px) */
+const WALLS = 2400;
 /** the walls to each side, over what slides in from them */
 export function drawBrowWalls(c: Ctx, see: readonly number[] = [-9e3, 9e3, -960, 3e3]) {
   const H = FACE.hall / 2;
   if (loadHold()) {
-    const [a, b, u, v] = [Math.max(see[0], -H - 1400), Math.min(see[1], H + 1400), Math.max(see[2], -960), Math.min(see[3], FLOOR + 900)];
+    const [a, b, u, v] = [Math.max(see[0], -H - WALLS), Math.min(see[1], H + WALLS), Math.max(see[2], -960), Math.min(see[3], FLOOR + 900)];
     holdLay(c, 'mass', a, -H, u, v); holdLay(c, 'mass', H, b, u, v); holdLay(c, 'mass', Math.max(a, -H), Math.min(b, H), Math.max(u, FLOOR + 44), v);
     holdDress(c, a, -H - 12, u, v); holdDress(c, H + 12, b, u, v); holdDim(c, -H, -1, -H - a, u, v); holdDim(c, H, 1, b - H, u, v);
     // (the way he comes in by: a passage out of the dark, on a level with the great face)
@@ -131,9 +133,9 @@ export function drawBrowWalls(c: Ctx, see: readonly number[] = [-9e3, 9e3, -960,
   }
   // (the joints are stone too: what waits in the wall is not seen through them)
   c.fillStyle = '#1a1f28';
-  for (const d of [-1, 1]) c.fillRect(d < 0 ? -H - 1400 : H, -960, 1400, FLOOR + 960);
+  for (const d of [-1, 1]) c.fillRect(d < 0 ? -H - WALLS : H, -960, WALLS, FLOOR + 960);
   for (const d of [-1, 1]) for (let i = -8; i * 120 < FLOOR; i++) for (const k of [0, 1]) box(c, d < 0 ? -H - 700 * (k + 1) : H + 700 * k, i * 120, 698, 114, 6, '#2b323f', '#1a1f28');
-  c.fillStyle = '#2b323f'; c.fillRect(-H - 1400, FLOOR + 6, FACE.hall + 2800, 900);
+  c.fillStyle = '#2b323f'; c.fillRect(-H - WALLS, FLOOR + 6, FACE.hall + 2 * WALLS, 900);
 }
 /** a word's light, made once (a blur drawn each frame is not allowed: PERFORMANCE-RULES) */
 const GLOW = 34, glows = new Map<string, HTMLCanvasElement>();

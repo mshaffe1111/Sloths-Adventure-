@@ -14,13 +14,14 @@ export const FAILS = 3;
 let made: Set<HTMLImageElement> | null = null, plain: typeof Image | null = null, waits = false;
 /** what of PICTURES_MS this stage's start has left */
 let left = PICTURES_MS;
-/** the card is up for pictures only (ScreenVeil.tsx: its own limit waits with it) */
+/** the card is up for pictures only (ScreenVeil.tsx: its own limit waits with it): from the first wait of a start till the stage opens, for between its waits it bakes what came, and a card that opened
+ *  there showed a picture that did not answer his thumb (REL-52) */
 export const waitsForPictures = (): boolean => waits;
 
 /** a stage is about to be built: note every picture made from here on, until what this gives back is called (it opens; a later stage's watch is not ended by an earlier one's) */
 export function watchPictures(): () => void {
   const mine = (made = new Set<HTMLImageElement>());
-  forgetFails(); left = PICTURES_MS;
+  forgetFails(); left = PICTURES_MS; waits = false;
   if (!plain && typeof Image !== 'undefined') {
     const Plain = (plain = Image);
     globalThis.Image = class extends Plain { constructor(w?: number, h?: number) { super(w, h); made?.add(this); } };
@@ -28,7 +29,7 @@ export function watchPictures(): () => void {
   return () => {
     if (made !== mine) return;
     if (plain) globalThis.Image = plain;
-    plain = made = null;
+    plain = made = null; waits = false;
   };
 }
 /** are pictures still on their way: how many, by both counts (a sheet is a plain picture too), 0 when none is */
@@ -63,5 +64,5 @@ export async function picturesIn(frame: () => void, live: () => boolean, ms = le
       frame();
       if (!picturesLate()) return true;
     }
-  } finally { waits = false; left = Math.max(0, left - (now() - from)); }
+  } finally { left = Math.max(0, left - (now() - from)); }
 }

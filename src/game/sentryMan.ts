@@ -29,6 +29,8 @@ export const SENTRY = {
   hurry: 300,
   /** on the plate he sneezes, if he was in the sand (s) */
   sneeze: 0.8,
+  /** so far over their heads at the last sill he sees them all under him, whichever way he looks (px) */
+  above: 120,
   /** nobody woke him, and he came by himself: he yawns as he comes, and once more on the plate: his mouth opens once, as the gates' in 7-1 (s) */
   yawn: 0.9,
   /** has Pokey stood still so long right behind a cracked tile, they come over it all the same, and past him if there is no room behind him (s) */
@@ -145,10 +147,15 @@ export class Sentries {
   /** nobody has woken him, and he is wanted at the door: he wakes by himself */
   rouse(i: number) { const m = this.men[i]; if (this.knock(i)) m.late = true; }
   knock(i: number): boolean { const m = this.men[i]; if (m.phase !== 'asleep') return false; m.phase = 'hears'; m.t = 0; return true; }
+  /** through the last door, and all of them stand before the sill */
+  private atSill(): boolean { const all = this.men.filter((m) => m.row.comes && m.phase !== 'asleep'); return this.sill !== undefined && all.length > 0 && all.every((m) => !m.goes && Math.abs(m.y - all[0].y) < 5 && m.x > this.sill! - SENTRY.sill - all.length * SENTRY.apart && m.blocked); }
+  /** he stands over them (DIRECT-63's cure, 12-24: on the slab right over the three he looked left, and no goodbye ever came): well above their heads, and no further than a step to the side of the first or the last */
+  overThem(him: { x: number; y: number }, left: readonly Man[]): boolean { return this.atSill() && left.length > 0 && left.every((m) => m.y - him.y > SENTRY.above) && him.x > Math.min(...left.map((m) => m.x)) - 130 && him.x < Math.max(...left.map((m) => m.x)) + 130; }
   /** those who come along and stand at an edge he has crossed */
   left(him: { x: number; y: number }): Man[] {
     if (this.byeFrom !== undefined ? him.x < this.byeFrom : (this.tiles || this.ways) && !this.men.some((m) => m.blocked && m.phase !== 'asleep')) return [];
-    return this.men.filter((m) => (m.phase === 'awake' || m.phase === 'moss') && m.row.comes && !m.goes && Math.abs(m.x - him.x) > 90 && Math.abs(m.x - him.x) < 460 && m.y - him.y > -120 && m.y - him.y < SENTRY.over);
+    const sill = this.atSill();
+    return this.men.filter((m) => (m.phase === 'awake' || m.phase === 'moss') && m.row.comes && !m.goes && (Math.abs(m.x - him.x) > 90 || (sill && m.y - him.y > SENTRY.above)) && Math.abs(m.x - him.x) < 460 && m.y - him.y > -120 && m.y - him.y < SENTRY.over);
   }
   /** everybody awake lifts his moss, the one with the flower first (a piece that found no hand; the goodbye); looks down; nods off, standing */
   hats() { let k = 0; for (const m of [...this.men].sort((a, b) => Number(!!b.row.flower) - Number(!!a.row.flower))) if (m.phase === 'awake') { m.phase = 'moss'; m.t = -0.22 * k++; m.goes = false; } }

@@ -9,11 +9,11 @@
   const things = [];
   function list() {
     const g = e(), s = g.currentStage; things.length = 0;
-    (s.checkpoints ?? []).forEach((c, i) => { if (!c.post) things.push({ what: 'flag', of: c, from: s.checkpoints, x: c.x, y: c.y, say: `flag ${i}` }); });
+    (s.checkpoints ?? []).forEach((c, i) => { if (!c.post) things.push({ what: 'flag', of: c, from: s.checkpoints, x: c.x, y: c.y, waits: s.hush?.lanterns.some((l) => l.x === c.x && l.y === c.y) ? 'a lantern is its picture' : '', own: !!c.own, say: `flag ${i}` }); });
     for (const c of g.collectibles) {
       if (c.collected || (c.type === 'exit_totem' && s.endsSelf)) continue;
       // (kept back till something happens: buried in rock, held by a piece)
-      const waits = c.held ? 'held by a piece' : c.hidden && c.type === 'flower' ? 'buried' : '';
+      const waits = c.held ? 'held by a piece' : c.hidden && c.type === 'flower' ? 'buried' : g.w5?.shut?.(c) ? 'in a shut flower' : '';
       things.push({ own: !!c.own, what: c.findId ? 'find' : c.type === 'flower' ? 'petal' : c.type, of: c, from: g.collectibles, x: c.x, y: c.y, waits, say: `${c.findId ?? c.type} #${c.id}` });
     }
     (s.searchFerns ?? []).forEach((f, i) => things.push({ what: 'fern', of: f, from: s.searchFerns, x: f.x, y: f.y, say: `search fern ${i}` }));

@@ -2,7 +2,7 @@ import React from 'react';
 import type { GameScreen } from '../game/types.ts';
 import { setVeilShut } from '../game/introCard.ts';
 import { waitsForPictures } from '../game/pictureHold.ts';
-import { PaintedIcon } from './icons/PaintedIcon.tsx';
+import { VEIL_LEAF } from './veilLeaf.ts';
 
 /** App.tsx sends this once a stage's first frames are drawing (the iris opens on it) */
 export const STAGE_LIVE_EVENT = 'sloth-stage-live';
@@ -81,7 +81,7 @@ export const ScreenVeil: React.FC<{ screen: GameScreen; stage: { kicker: string;
     <div key={veil.n} className={`sv-iris${veil.open ? ' open' : ''}`} aria-hidden="true" onAnimationEnd={(e) => e.target === e.currentTarget && veil.open && end()}>
       <div className="sv-card">
         <span className="sv-leaf">
-          <PaintedIcon name="leaf" size={28} />
+          <img className="ic" src={VEIL_LEAF} width={28} height={28} alt="" draggable={false} />
         </span>
         <div className="sv-kicker">{veil.kicker}</div>
         <div className="sv-name">{veil.name}</div>
