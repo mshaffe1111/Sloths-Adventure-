@@ -1,4 +1,4 @@
-# World 7: the ten level cards, name and goal line (SCOUT-W7, Wed 12-23, 9 PM ET, for REL-52)
+# World 7: the ten level cards, name and goal line (SCOUT-W7, Wed 12-23, 8:43 PM ET, for REL-52)
 
 **Each card goes in only together with its new level.** Until then the old one stays.
 YES = the lead has said yes (4:34 PM, or later where it says so). BUILT = in the game today, word for word. **ASK** = a name Matt is asked for. DRAFT = mine, waits for the lead.
@@ -37,4 +37,4 @@ YES = the lead has said yes (4:34 PM, or later where it says so). BUILT = in the
 | `finds.ts` | 7-2, 7-8 | w7_note says "Brown Vines", w7_book "The Upper Temple" | the new name, once Matt has said yes |
 
 Fine as they are: the clues of 7-1, 7-3, 7-4, 7-5, 7-8, 7-9, 7-10 and the journal of 7-1, 7-4, 7-5, 7-8, 7-10.
-CHECKED: every BUILT line read in the code of this branch today. NOT CHECKED: whether other places say a name aloud, and how the longest name (22 letters) sits on the smallest map card.
+CHECKED: every BUILT line read in the code of this branch today. NOT CHECKED: whether other places say a name aloud, and how the longest new name (21 letters) sits on the smallest map card.
