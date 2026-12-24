@@ -27,7 +27,8 @@ const RULE1=(()=>{
     if(I.punch&&s.tum<=0&&s.punch<=0){s.punch=.28;const ring=s.x>G1.ring&&s.f>0;if(!(ring&&s.awake&&s.todo.some(d=>d.k==='punch'&&atRing(d.x,d.f))))remember(s,'punch',s.x)}
     s.log.push({t:s.t,x:s.x,f:s.f});while(s.log.length>1&&s.log[1].t<=s.t-breathOf(s))s.log.shift();
     while(s.todo.length&&s.todo[0].t<=s.t&&!s.won)lands(s,s.todo.shift());
-    for(const w of s.waves){w.x+=w.d*w.v*dt;w.left-=w.v*dt;if(w.takes&&s.slab&&w.x<36){s.slab=false;s.ev.push('slab')}
+    for(const w of s.waves){w.x+=w.d*w.v*dt;w.left-=w.v*dt;if(!w.takes&&!w.last&&s.slab&&w.x<G1.slab[1]+4){w.left=0;s.ev.push('breaks')} // the harmless wave of the minute breaks on the slab, in the picture: so he has seen what the slab is for
+      if(w.takes&&s.slab&&w.x<36){s.slab=false;s.ev.push('slab')}
       if(!w.hit&&!w.last&&s.y<w.h&&Math.abs(s.x-w.x)<20&&s.safe<=0){w.hit=true;hurt(s,w.x,w.free);s.kick=w.d}}
     s.waves=s.waves.filter(w=>w.left>0&&w.x>0&&w.x<440);return s}
   return{make,step,breathOf,need,ground}})();
