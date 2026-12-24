@@ -1,24 +1,25 @@
-# 11:22 PM: HE MAY THINK. One commit, waiting for the lead's yes; b20de171068 below stays as it is till then
+# 11:32 PM: HE MAY THINK (the lead's yes of 11:29 PM, if my own count agrees)
 
-**641b6f8bac4d31327a6d9d255134db236fbed4fd** on b20de1710683686cc78b850088361c1dfc3e06a7: `HALL.think` 6 s for 3, and a test. Fetch b20de1710 as below, then
+**641b6f8bac4d31327a6d9d255134db236fbed4fd**, one commit on b20de1710683686cc78b850088361c1dfc3e06a7: `HALL.think` 6 s for 3, both settings, and a test. Fetch as below; `w7halls-3.bundle` has it.
 
-    git show origin/t-direct-59:reference/qa-reports/ENG-W7HALLS/w7halls-think.bundle > /tmp/think.bundle && git fetch /tmp/think.bundle w7halls-think
+Why: ENG-BOTS2's fourth hand thinks 2 to 5 s before every move. A piece that has just brought him took him back after 3 s, so he was carried to and fro while he thought (`reference/qa-reports/ENG-BOTS2/halls-7-9/four-hands.md` on t-eng-bots2).
 
-ENG-BOTS2's fourth hand thinks 2 to 5 s before every move. A piece that has just brought him takes him back after 3 s, so he was carried to and fro while he thought (`reference/qa-reports/ENG-BOTS2/halls-7-9/four-hands.md` on t-eng-bots2). Its own file, played on b20de1710, Normal, new to the hall, 40 goes (3 s: its own table, 80 goes):
+**My count, its own file, on this hash: 80 goes a hand, halls 1, 2, 3, 6, 7, 8, new and knowing, both settings** (all 96 lines: `four-hands-641b6f8b.txt`; the 3 s column is ENG-BOTS2's):
 
-| hall (rides needed) | slow, 3 s: rides | slow, 6 s: rides, out in | ordinary, 3 s: out in | ordinary, 6 s: out in |
+| Normal, new (rides needed) | slow: rides at 3 s, now | slow: out in | ordinary: rides at 3 s, now | ordinary: out in at 3 s, now |
 |---|---|---|---|---|
-| 1 (1) | 5.5 | 1.0, 14 s | 7 s | 7 s |
-| 2 (1) | 5.2 | 1.0, 15 s | 8 s | 8 s |
-| 3 (1) | 3.3 | 1.0, 15 s | 9 s | 9 s |
-| 6 (5) | 25.6 | 8.3, 73 s | 41 s | 47 s |
-| 7 (3) | 28.1, 5 of 80 not out in 7 min | 6.3, 71 s | 36 s | 43 s |
-| 8 (3) | 31.1, 1 not out | 7.7, 71 s | 43 s | 50 s |
+| hall 6 (5) | 25.6, 8.2 | 69 s | 8.3, 8.4 | 41, 45 s |
+| hall 7 (3) | 28.1, 6.1 | 63 s | 6.2, 6.2 | 36, 38 s |
+| hall 8 (3) | 31.1, 8.0 | 72 s | 8.3, 8.3 | 43, 50 s |
 
-Easy is alike. All out, all four hands, no heart lost. **The cost:** who is new and waits for a piece to take him back waits longer: 6 to 7 s more in each of halls 6, 7 and 8, and he may stand 5 s where it was 3 (then the hand hops, and that sends it). The four fingers count slowly the while, so something is seen to happen. 5 s costs just as much and leaves the slow one less room. Who knows the way sees no difference: all seven halls still 92 s.
-**The great face, the same slow hand** (2 to 5 s after the giant's hand has come, 200 plays): too far 5.8 times on Normal, 3.3 on Easy (ordinary 2.0 and 0.2), 47 and 41 s (33 and 30), at the worst 58 s; always whole. About as the child's hand; nothing changed there.
-**Hall 4,** read in the code, not played: the floor shuts over a piece that has gone down, so it can't take him back.
-**CHECKED:** 45 hall tests, brow and sentry, types, generality; planted: 3 s, red. **NOT RUN on it:** lock, draw check, a play by touch (one number in 7-9's own rule).
+("Out in" is the middle one of the 80.) Halls 1, 2, 3: one ride for everybody.
+- **Out: 80 of 80, every hand, every hall, both settings.** No heart lost.
+- **The other three ride as often as they did** (0.1 more or less) **but not as fast:** who is new and waits to be taken back waits longer, 2 to 10 s more a hall in 6, 7 and 8 (the child most). Who knows the way sees no difference.
+- **"Nobody new stands over 6 s": sure, ordinary and child 5.4 s at the most. The slow one stands longer in 17 of 960 goes, 7.6 s at the most.** I listed the nine on Normal (all on the ledge between two pieces) and followed one of them step by step: he stood 5 s, hopped, came down 13 px further on beside the next piece, the three walked round to him, and that one went. Two waits with his own hop between, not a dead place.
+**The great face, the same slow hand** (200 plays): too far 5.8 times on Normal, 3.3 on Easy, 47 and 41 s, 58 at the worst; always whole. Nothing changed there. **Hall 4,** read in the code, not played: the floor shuts over a piece that has gone down, so it can't take him back.
+
+**Whole level by real touch on this hash, goes for the petals:** upright 2:09, thumb off 42.3 s = 33 in 100, longest 2.4 s. Sideways 2:17, thumb off 55.2 s = **40 in 100**, longest 4.3 s. (On b20de1710 it was 36 and 39: this hand never waits for a piece to take it back, so the difference is one play to the next. Sideways stands ON the line of 40, not under it.)
+**CHECKED on this hash:** 45 hall tests, brow and sentry, types, generality; planted: 3 s, red; lock 816 of 816 the same as the base; draw check of 7-59 PASS. **NOT RUN:** clipcheck, paintcheck, the whole test set. No person's thumb, no real phone.
 
 ---
 
