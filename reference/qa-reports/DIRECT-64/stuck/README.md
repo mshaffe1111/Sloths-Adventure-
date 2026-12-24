@@ -68,6 +68,6 @@ A first count of 7-5 Normal (16 of 24 not home) was the tool's: RealPlay has no 
 
 He hangs on a wall he dug. Seven thumbs, each held 20 s: right, left, up, up and right, double jumps right, double jumps left, down.
 - A sideways push alone does NOTHING, either way, in eight of the ten; in the other two (seed 16) the push away from the wall lets go, the push at it does nothing.
-- Up moves him at once in eight of the ten; in six of those he is up on the sill in 2 to 4 s (up alone at x 13,368; up and right at x 12,780).
+- Up moves him at once in eight of the ten; in five of those (x 13,368) he is up on the sill in 2 to 4 s, in a sixth (x 12,780, up and right) within 14 s.
 - Two real corners: **seed 16, both settings, x 13,368, y 3,466** (up, right, up-right, jumps right all dead; left, down, jumps left work) and **seed 7 Normal, x 6,714** (up as far as y 2,206, then up, right, jumps right all dead).
 Run one: `stuckplay.ts 7-6 normal --every 9 --seed 16 --thumb ur`.
