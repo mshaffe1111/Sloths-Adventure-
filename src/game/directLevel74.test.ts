@@ -1,0 +1,48 @@
+/** 7-4 in gray (DIRECT-58; direct/level74.ts), on the real engine. The head alone: headRoll.test.ts; his slide as a row: w7SlideRow.test.ts. */
+import './headlessDom.ts';
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { MARKS_74, STOREYS_74, level74Layout } from './direct/level74.ts';
+import { climb74, headOf, open74, ride74 } from '../../tools/difficulty/level74Hand.ts';
+
+const BOTH = ['normal', 'easy'] as const;
+
+test('eighteen floors: no floor without a question (a bar on it, or the next one goes the other way), no bar before the fourth, two landings', () => {
+  assert.equal(STOREYS_74.length, 18);
+  assert.deepEqual(STOREYS_74.flatMap((q, k) => (q.land ? [k + 1] : [])), [13, 18]);
+  STOREYS_74.forEach((q, k) => {
+    if (q.land || k === STOREYS_74.length - 1) return;
+    const next = STOREYS_74[k + 1];
+    // (7 to 9 ask in another way: there the second head wakes, and runs on ahead)
+    assert.ok(q.bar || next.land || next.way !== q.way || (k >= 6 && k <= 8), `floor ${k + 1}`);
+    if (k < 3) assert.equal(q.bar, undefined);
+  });
+});
+
+test('from the hall, down the whole of his slide, on to the head in its middle, and down to the first landing: no heart lost, both settings', () => {
+  for (const s of BOTH) {
+    const q = ride74(s, 'late', true);
+    assert.ok(q.down, `${s}: at ${q.at}`); assert.equal(q.lost, 0); assert.equal(q.wrong, 0); assert.equal(q.bars, 0);
+    assert.equal(q.hopped, STOREYS_74.slice(0, 12).filter((f) => f.bar).length);
+  }
+});
+
+test('UNDER EVERY OPENING A VINE: wherever a head can come down he climbs up again, floor by floor, in six seconds or so', () => {
+  for (const s of BOTH) { level74Layout(s); MARKS_74[s].vines.forEach((v, i) => { const t = climb74(s, i); assert.ok(t < 8, `${s}, back up to floor ${v.from + 1}: ${t}`); }); }
+});
+
+test('nobody falls out of the house: off any floor, any way, as far as he can go, he lands on the floor below', () => {
+  for (const s of BOTH) {
+    level74Layout(s);
+    MARKS_74[s].all.forEach((f, k) => {
+      if (k === MARKS_74[s].all.length - 1) return;
+      for (const d of [-1, 1] as const) {
+        const r = open74(s), low = MARKS_74[s].all[k + 1], top = headOf(r).row.path[0].y;
+        r.stand(f.x + (f.way ? f.way * 150 : 180 * d), f.y);
+        let deep = r.p.y;
+        for (let t = 0; t < 75; t++) { r.frame({ right: d > 0, left: d < 0, jump: t % 40 < 20, press: t % 40 === 0 || t % 40 === 11 }); deep = Math.max(deep, r.p.y); }
+        assert.ok(r.p.y > top - 700 && deep <= low.y + 346, `${s}, floor ${k + 1}, ${d > 0 ? 'right' : 'left'}: he is at ${r.p.x.toFixed(0)}, ${r.p.y.toFixed(0)}, the floor below at ${low.y}`);
+      }
+    });
+  }
+});
