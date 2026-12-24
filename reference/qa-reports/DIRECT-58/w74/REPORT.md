@@ -3,6 +3,32 @@
 Design: SCOUT-W7's (`t-w7-scout`, w7-4-two-heads). Data: `src/game/direct/level74.ts`. Page: `python3 tools/testlink/build.py --toy way`; in the real game: `?fixture=level74`.
 Pictures: `real-game-upright.jpg`, `real-game-sideways.jpg` (the real game, a late hand by touch, from the first head to the door).
 
+## After READ-1's cold play: the lead's six (1ac4612d5)
+
+| | What stands now | Proof |
+|---|---|---|
+| 1 | Once both heads lie at home the giant cannot breathe any more; both eyes open, and the floor opens after 0.8 s, as in the room above. He takes them back only if one lies there alone for 4.2 s (Easy 6.3) | test: every distance between the two, by 0.3 s |
+| 2 | The head he rides waits, eyes half shut, looking to one side and the other, on every new floor he gave no word for. A press since the floor above, or a thumb that is on as it lands, is a word and costs no wait | test: a minute with no thumb never gets past floor 2, both settings, three ways of letting go |
+| 3 | The club hangs with a gap under it and a petal in the gap: he ducks (as under the slide's low beam) or hops, and it swings away. The first one Pokey ducks by himself. Who does nothing is knocked off, no heart, and it hangs swung out till he is past | `club.jpg`: the first; a thumb that does nothing (it stops just before it hits); thumb down |
+| 4 | The vines into the two rooms are taken only by a thumb straight up; any lean goes past | test: 48 leaning jumps a room, none caught |
+| 5 | Both rooms stand in the middle of the picture | measured on the page at every step of a whole ride, upright and sideways: no nest under a button |
+| 6 | Both friends and he are in one picture from the vine to the door (ENG-STEPFOOT) | `page-whole-*.jpg`, the last stills. He is about 22 px high just before the door on a 390 px phone |
+
+Also: a waiting head that he leaves shuts its eyes and comes after him (ENG-W6BASKET's find: it would have asked for ever). 2,000 of 2,000 random hands bring both home.
+
+| Normal, first head to the door | plays | out | time | in the giant's room | he takes them back |
+|---|---|---|---|---|---|
+| sure | 10 | 10 | 121 s | 8 s | 0 |
+| ordinary | 40 | 40 | 128 and 136 s | 12 and 11 s | 0.7 and 0.4 |
+| child | 20 | 20 | 167 s | 20 s | 1.1 |
+
+Wrong ends, ordinary: 1.95 a ride, 35 of 40 at least one (the lead's aim 1.5 to 2). Whole level by touch, flick, late hand on the floors: 224 s upright, 215 sideways, 0 hearts, 0 page errors. Draw check: 7-4 and 7-6 pass.
+
+**Left out or not known:** nobody has played this version; floors, long walls and the house's vines are gray; a punch does nothing to a club; the speed ENG-LIGHT measured (the slide and the tower are over the bar upright) is not touched; the whole suite is not run on this hash; clip and paint checks neither.
+
+---
+# Before READ-1 (kept as it was written)
+
 **Worst first**
 - **No person has played it.** Every hand below is a program.
 - **A scripted touch on the painted slide says nothing about hearts:** this machine draws it so slowly that the touch comes late. On 8ac105c35 with the pictures, both ways up, all 8 hearts of the two runs went on the slide, none on the floors. A late thumb is measured below instead.
