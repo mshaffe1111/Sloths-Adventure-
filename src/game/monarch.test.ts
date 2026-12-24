@@ -103,3 +103,10 @@ test('nobody strikes anybody: a tap is nothing, a thumb that rests charges nothi
   const t = monarchToy(); t.run(1);
   for (let i = 0; i < 60; i++) { t.sim.frame({ punch: i % 10 === 0 }); assert.ok(!t.sim.p.punching && !t.sim.p.kicking); }
 });
+test('her hum: softer the further off she is, whole once he sleeps, and it never tells where she hangs before he has seen her', () => {
+  const m = new Monarch(WOOD_ROW, false), him = { x: 1480, y: WOOD_ROW.floor, grounded: true }; m.pages = 1; m.spared = true;
+  let last = 0; while (m.up < 3) { m.step(1 / 30, him, true, 1); if (m.mode !== 'comes') continue; const h = m.hum(him); assert.ok(h.level >= last - 1e-9 && h.level < 0.8, `${h.level}`); last = h.level; }
+  const at: Array<{ level: number; close: number; side: number }> = []; while (!m.asleep) { m.step(1 / 30, him, false, 1); if (m.half && !m.asleep) at.push(m.hum(him)); }
+  assert.ok(at.length > 30 && at.every((h) => h.side === 0) && at[0].level < 0.6 && at.at(-1)!.level > 0.95);
+  const h = m.hum(him); assert.ok(h.level === 1 && Math.sign(h.side) === Math.sign(m.perch!.x - him.x));
+});

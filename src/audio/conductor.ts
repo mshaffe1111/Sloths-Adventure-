@@ -32,6 +32,7 @@ import { DrumSchedule, type DrumBeat, type DrumKind } from './drum.ts';
 import { taiko, woodblock } from './instruments.ts';
 import { CueClock, HUM_LEVEL, SOFT_TONE, humVoice, type HumBuses } from './humVoice.ts';
 import { HumPointVoice } from './humPointVoice.ts';
+import { MonarchHum, type HumAt } from './monarchHum.ts'; // (DIRECT-65)
 import { STINGS } from './stingers.ts';
 import { busLevels, DEFAULT_MUSIC, DEFAULT_SFX } from './volumeCurve.ts';
 
@@ -732,6 +733,14 @@ export class Conductor {
       return;
     }
     (this.humPointVoice ??= new HumPointVoice(core)).set(level);
+  }
+
+  /** the Night-Wing Monarch hums (monarchHum.ts; DIRECT-65): asked every step she does, silent by itself when nobody asks. Muted, hidden or not started: none is made, and one playing is let go */
+  private herHum: MonarchHum | null = null;
+  monarchHums(at: HumAt) {
+    const core = this.core;
+    if (!core || this.muted || core.ctx.state !== 'running') { this.herHum?.stop(); return; }
+    (this.herHum ??= new MonarchHum(core)).set(at, this.key());
   }
 
   setMuted(m: boolean) {

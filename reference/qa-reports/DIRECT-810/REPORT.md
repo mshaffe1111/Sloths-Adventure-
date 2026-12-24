@@ -13,7 +13,7 @@ Taken, not rebuilt: DIRECT-59's thumbs on the glass and freshThumb (2a7f723b1); 
 | | Plan | Here | Why |
 |---|---|---|---|
 | Dot's feathers | 650, 480, 330 px, she at 200 px/s | 1000, 760, 500, she at 300 | the plan counted the hop at the end against him; in the engine he hops as he runs, and got to her from the first feather every time. The seconds are the plan's |
-| Her breath, if he only blinked | 2.0 s | **0.8 s, Easy 1.4** | **for the lead's yes.** With a coin alone, a blink and a lucky run was as fast as looking (34 s against 33). Now it is 69 against 33 |
+| Her breath, if he only blinked | 2.0 s | **0.8 s, Easy 1.4** | the lead's yes, 12-24. With a coin alone, a blink and a lucky run was as fast as looking (34 s against 33). Now it is 69 against 33 |
 | The wood | about 2,200 wide | 2,960 | the steps up are each as long as a running hop: at 86 and 130 px a finger flew over them |
 | A perch | every 160 px | every 105 | or she had only one side to hang on |
 
@@ -34,7 +34,7 @@ Taken, not rebuilt: DIRECT-59's thumbs on the glass and freshThumb (2a7f723b1); 
 
 ## What I am not sure of
 1. **Daring wins a visit, not seconds.** Two visits instead of three, but now and then he is carried back: on average it is no faster. A person will say if the greed is felt.
-2. She makes no sound yet: no hum, no wingbeats.
+2. **Her hum is in** (`src/audio/monarchHum.ts`), and I cannot hear it: listen to `her-hum-one-meeting.mp3` (she comes from the right, he shuts his eyes at 3.9 s, sleeps at 5.6). Three low notes, 220, 185, 147 Hz, down the chord of whatever tune plays, a phrase in 2 s. Loudest 0.4 s: far -33 dB, near -26, asleep -23; a plain effect is about -18. Until he has seen her it comes from neither side, so it never gives away where she hangs. The toy has no music, so under the tune it is not yet heard. No wingbeats yet.
 3. Two seconds with the eyes shut, two or three times: only a hand can say if that is calm or dull.
 4. Not measured on a phone.
 5. "Rest a thumb to sleep" (w8-boss.md) is not in: no such setting is in this tree.

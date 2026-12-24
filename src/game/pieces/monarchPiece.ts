@@ -60,6 +60,7 @@ export class MonarchPiece implements StagePiece {
     this.sheets = this.sheets.filter((s) => s.y < this.row.floor - 6);
     if (this.page && m.mode !== 'reads' && (this.page.left -= dt) <= 0) this.page = null;
     if (m.mode === 'won' && (this.over += dt) >= 2.6) { host.wins?.(20000 + 2000 * p.hp); }
+    if (p.hp > 0) { const h = m.hum({ x: p.x, y: p.y, grounded: p.grounded }); sound.monarchHums(h.level, h.close, h.side); }
     this.look(host);
   }
   /** "Now. Eyes.": till he has once let go, his lids go down a little by themselves and come up again */

@@ -88,6 +88,16 @@ export class Monarch {
   get breath() { return (this.seen ? MONARCH.breath : MONARCH.blink)[this.easy ? 'easy' : 'normal'] + (this.misses >= MONARCH.help.after ? MONARCH.help.more : 0); }
   /** the third page's: out of the boughs, and one bough up */
   private get high() { return this.pages >= 2; }
+  /** HER HUM as he hears it: how loud, how near (0 to 1), and from which side (-1 to 1). Softer the further off she is, close and kind once he sleeps. Where she HANGS it never tells before he has seen her:
+   *  only shut eyes show that */
+  hum(him: Him): { level: number; close: number; side: number } {
+    const d = this.near(him), u = this.mode === 'waits' || this.mode === 'leaves' ? 0 : Math.max(0, Math.min(1, 1 - (d - 120) / 1180)), hangs = this.mode === 'settles' || this.mode === 'hangs' || this.mode === 'breath', hid = hangs && !this.seen, side = hid ? 0 : Math.max(-1, Math.min(1, (this.x - him.x) / 400));
+    // (she reads: nobody hums and reads. Asleep, wherever she is, she is close)
+    if (this.mode === 'reads') return { level: 0, close: 1, side };
+    const s = Math.max(0, Math.min(1, (this.off - MONARCH.half) / (MONARCH.asleep - MONARCH.half)));
+    const level = hid ? 0.5 : 0.3 + 0.46 * u * u, close = hid ? 0.5 : u;
+    return { level: level + (1 - level) * s, close: close + (1 - close) * s, side };
+  }
   /** he is hers, or beside her: nothing his thumb does moves him */
   get has() { return this.mode === 'carries' || this.mode === 'reads' || this.mode === 'won'; }
   near(him: Him): number { return Math.hypot(this.x - him.x, this.y - (him.y - 45)); }
