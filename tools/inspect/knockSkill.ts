@@ -19,7 +19,7 @@ import type { FacePiece } from '../../src/game/pieces/facePiece.ts';
 import { Thumbs } from './chairSkill.ts';
 import type { FirstTimer } from './firsttimer.ts';
 
-export const KNOCK_SKILL = { on: true };
+export const KNOCK_SKILL = { on: true, /** a fall under a low roof teaches him (off: every crossing is his first) */ learns: true };
 interface Bot { sim: RealPlay; seed: number; who: FirstTimer; e: { pieces?: ReadonlyArray<{ kind: string }> }; prog: { relocate(p: { x: number; y: number }, level?: boolean): void } }
 /** in one place longer than this he is stuck, and the run's rescue clock runs (s) */
 const STUCK = 20;
@@ -89,7 +89,7 @@ class Ducker {
   pad(): Pad | null {
     const p = this.r.p, w = this.was; this.was = { x: p.x, y: p.y };
     // (put back from under it: he has learned)
-    if (Math.hypot(p.x - w.x, p.y - w.y) > 120 && this.B.some(({ row: q }) => w.x > q.x0 - 30 && w.x < q.x1 + 60 && w.y > q.y)) { this.fell++; this.flies = -1; }
+    if (Math.hypot(p.x - w.x, p.y - w.y) > 120 && this.B.some(({ row: q }) => w.x > q.x0 - 30 && w.x < q.x1 + 60 && w.y > q.y)) { if (KNOCK_SKILL.learns) this.fell++; this.flies = -1; }
     if (!this.fell) return null;
     const floors = this.r.platforms.filter((q) => !q.broken), on = floors.find((q) => q.id === this.r.standingOn);
     if (this.flies >= 0) {
