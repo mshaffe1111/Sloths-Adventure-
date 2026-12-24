@@ -3,6 +3,23 @@
 Design: SCOUT-W7's (`t-w7-scout`, w7-4-two-heads). Data: `src/game/direct/level74.ts`. Page: `python3 tools/testlink/build.py --toy way`; in the real game: `?fixture=level74`.
 Pictures: `real-game-upright.jpg`, `real-game-sideways.jpg` (the real game, a late hand by touch, from the first head to the door).
 
+## In paint, and nobody past the two friends (12-24, 7f99f0352)
+
+**The find:** whoever held right, or up, in the fall through the last hole landed on the broken edge 380 px under it and walked out by the door, without ever meeting the two friends: 30 of 36 ways of falling, both settings. It had been so from the first layout. The hands and the test thumb mostly fell straight, so no play had shown it; seen in a still, by the clock (door 6 s after the hole, not 22).
+**The cure:** loose stones, the first floor's painted ones, stand from the landing down to the edge (`twoBodies.shut`) and crumble when the big friend stands up, once Pokey has been down there. The curled vine cannot be taken and is gray; it turns green as it comes down. `stones.jpg`, `paint-upright-end.jpg`.
+**For the next level: let a hand hold the way to the door through every fall and every opening. A hand that knows the way does not find the way past it.**
+
+Also in this version: the four flags stand before the house's wall (the wall had hidden three); Easy's heart on the first landing out of the bed; one last petal on the slide (longest time with nothing to do 3.4 s, was 4.6); every wall 48 px wide, the yard's floor 50 thick (paintcheck 82 lines, now none); flags count in the order he meets them (by x, floor 17's would never have been taken); a flag in the hall.
+
+| Checked on 7f99f0352 | |
+|---|---|
+| 7-4's tests, the heads', bodies', slide's, house's, levels.test.ts | 115 green |
+| paintcheck, pace (both settings), thingsee, draw check | pass |
+| lock against the common tree 4390a914c, 8 layouts, both settings | 101 of 102 the same; 7-4: its stones |
+| whole level by touch in paint, late thumb | upright 204 s, 2 hearts; sideways 212 s, 1 heart; all on the slide; 0 page errors |
+
+**Not done:** the whole suite was never finished on any version (stopped at 3,094 green, 0 red, on an older one); clipcheck; the speed with the house on. The word THE hangs on nothing until ENG-W6MUD's columns are in the common tree (ENG-W6A has the line).
+
 ## Speed, the seven spots and the vine (12-24)
 
 | whole level beside 4-3, `walk7.mjs` (ENG-LIGHT), late hand, gray on | upright | sideways |
