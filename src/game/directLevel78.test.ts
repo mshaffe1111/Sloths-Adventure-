@@ -66,10 +66,13 @@ test('they change sides four times, and behind every window that shuts the floor
   }
 });
 
-test('Easy: nothing cracks but the last tile of the hard place, and the wind is weaker', () => {
+test('Easy: nothing cracks but the last tile of the hard place, every stone waits while he is on its climb, and the wind is weaker and carries nobody over an edge (the hand that thinks 2 to 5 s before every move)', () => {
   const [n, e] = [towerRow('normal'), towerRow('easy')];
   assert.equal(e.cracks.length, 1);
   assert.ok(n.cracks.length >= 8);
+  assert.ok(e.stones.every((q) => q.climb && !q.ahead));
+  assert.deepEqual(n.stones.filter((q) => q.ahead).map((q) => q.id), [`S${HARD}`], 'on Normal the hard place alone keeps its four seconds');
+  assert.ok(e.winds!.every((w) => w.dir === -1));
   assert.ok(e.winds!.every((w) => w.speed < Math.min(...n.winds!.map((q) => q.speed))));
 });
 
