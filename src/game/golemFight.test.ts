@@ -290,3 +290,21 @@ test('between copies he tries for his itch and stops short of it; a new deed is 
 test('on the buttons the floor stands over the top of Kick, on every phone', () => {
   for (const h of [568, 640, 720, 780, 844, 932]) { const b = Math.max(54, Math.min(80, 0.15 * h)), kick = h - 2.45 * b - (h > 700 ? 34 : 10); assert.ok(padClear(h) * h <= kick - 6 && padClear(h) > 0.55, `${h}: ${(padClear(h) * h).toFixed(0)} for ${kick.toFixed(0)}`); }
 });
+
+test('after it: the rune comes off, he says it, his open hand takes Pokey to what was behind it, and the level is won; the sentries lift their mosses a breath after a ring, and turn round at the end', () => {
+  const r = chairToy(GOLEM_RING_TOY, golemRingLayout, 'normal'), e = r.e as unknown as { pieces: Array<{ kind: string }>; fightWon: boolean; boss: unknown; currentStage: { collectibles: Array<{ type: string }>; config: { goalWords?: string } } }, g = e.pieces.find((q) => q.kind === 'copyHand') as GolemPiece, men = (g as unknown as { men: Array<{ moss: number; turned?: boolean }> }).men;
+  assert.equal(e.boss, null, 'nobody to strike');
+  assert.ok(!e.currentStage.collectibles.some((c) => c.type === 'exit_totem'), 'no door, so no word about one');
+  g.fight.awake = true; g.fight.part = 'three'; g.said!.set = 2; g.said!.tries[2] = 0;
+  const S = g.said!;
+  S.knocks = [0, 1, 2].map((q) => ({ q, i: q, x: 30, up: 0 })); S.road = [[30, 0], [30, 0], [30, 0]];
+  r.p.x = R.x0 + 330; r.p.y = R.floor; for (const q of (g as unknown as { floors: Array<{ broken?: boolean }> }).floors) q.broken = false;
+  let hats = -1, ended = -1;
+  for (let i = 0; i < 30 * 26 && !e.fightWon; i++) { r.frame({}); if (ended < 0 && (g.fight.part as string) === 'end') ended = g.it.t; if (ended > 0 && hats < 0 && men[0].moss > 0.1) hats = g.it.t; }
+  assert.ok(e.fightWon, g.told.map((q) => q.what).join(', '));
+  const said = g.told.map((q) => q.what).filter((q) => ['the rune comes off', 'he says it', 'lifts him to it', 'won'].includes(q));
+  assert.deepEqual(said, ['the rune comes off', 'he says it', 'lifts him to it', 'won']);
+  assert.ok(Math.abs(hats - ended - SAID.breath) < 0.2, `mosses ${(hats - ended).toFixed(2)} s after the ring`);
+  assert.ok(men.every((m) => m.turned), 'they look away');
+  assert.ok(R.floor - r.p.y > 40, `he is up there: ${(R.floor - r.p.y).toFixed(0)}`);
+});

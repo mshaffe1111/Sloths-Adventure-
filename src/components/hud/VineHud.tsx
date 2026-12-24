@@ -516,7 +516,8 @@ export const VineHud: React.FC<VineHudProps> = (props) => {
 
   // the stage name tag (on change only; the goal card carries it at the start)
   const stageLabel = `${levelConfig.secret ? 'Secret' : levelConfig.id} · ${levelConfig.name}`;
-  const showCard = !isBoss && !meeca && (info.kind === 'count' || info.kind === 'distance');
+  // (a boss's level has no card, unless it brings words of its own: 7-10)
+  const showCard = (!isBoss && !meeca && (info.kind === 'count' || info.kind === 'distance')) || (info.kind === 'boss' && !!info.line);
 
   // the right cluster: the Menu leaf, with the score hanging under it when it changes
   const mw = g.menu;

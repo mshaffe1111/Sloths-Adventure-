@@ -1111,6 +1111,7 @@ export class GameEngine {
       e.airRide = 0;
     },
     shownBefore: (what) => { const was = e.shown.has(what); e.shown.add(what); return was; },
+    wins: () => { this.fightWon = true; }, // (DIRECT-65: a boss's level won by a piece)
     toss: (up, vx) => {
       e.player.vy = -up;
       if (vx !== undefined) e.player.vx = vx;
@@ -1462,6 +1463,8 @@ export class GameEngine {
   private exitOn = false;
   private exitTap = false;
   private exitHeld = 0;
+  /** a piece says its fight is won (StagePiece host `wins`: 7-10's Golem, whom nobody strikes) */
+  private fightWon = false;
   /**
    * ENG-DQ (ENG-33N): the level's closing lines are an exit moment too. Dot's guide (DotGuide.tsx) sets this: true while one of the
    * level's own lines (a story line its data lays, its own teach line) is still to be said or has not had its reading time. At the door
@@ -1621,6 +1624,7 @@ export class GameEngine {
     // hunters may chase past their own patch, but only along ground that is really there
     assignTerritories(this.enemies, this.platforms, (e) => e.y + (isPredator(e.type) ? FEET[e.type] : 0));
     this.boss = this.currentStage.boss;
+    this.fightWon = false;
     this.arenaHazards.clear();
     if (this.boss) this.bossDef = bossDefForLevel(config);
     this.skyPillars = this.bossDef?.pillars && this.currentStage.arena ? makePillars(this.currentStage.arena.left) : null;
@@ -4708,7 +4712,7 @@ export class GameEngine {
       }
     }
 
-    const bossDefeated = this.boss ? this.boss.defeated : false;
+    const bossDefeated = this.boss ? this.boss.defeated : this.fightWon;
     const isWin = isObjectiveComplete(
       objType,
       currentProgress,

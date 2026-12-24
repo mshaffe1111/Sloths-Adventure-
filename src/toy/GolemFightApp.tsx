@@ -35,7 +35,7 @@ export default function App() {
     setSetting(s); setOpen(false); setDifficulty(s); setHp(5);
     input.clearAll();
     const none = () => {};
-    const e = new GameEngine(canvas.current, { ...threadFixtureLevel(GOLEM_RING_TOY), unlocked: true }, input, { onProgressUpdate: (_a: number, _b: number, _c: number, h: number) => setHp(h), onDefeat: () => start(now.current), onGuide: none, onFatal: none, onVictory: none } as unknown as ConstructorParameters<typeof GameEngine>[3]);
+    const e = new GameEngine(canvas.current, { ...threadFixtureLevel(GOLEM_RING_TOY), unlocked: true }, input, { onProgressUpdate: (_a: number, _b: number, _c: number, h: number) => setHp(h), onDefeat: () => start(now.current), onGuide: none, onFatal: none, onVictory: () => setOpen(true) } as unknown as ConstructorParameters<typeof GameEngine>[3]);
     engine.current = e;
     startLoaded(e, false);
     sound.storyMusic('silence');

@@ -27,7 +27,10 @@ export const RUNE = {
   /** HE LIFTS HIM OUT: first he laughs, so long; over to the hole, up, and set down in the middle, while the slabs go back one by one, tidily (s) */
   lift: { waits: 1.4, over: 0.6, up: 0.9, sets: 0.5 },
   /** HIS END: he scratches, for real, so long; a second of nothing; and then he says it (s) */
-  end: { waits: 0.6, scratches: 3.2, says: 4.8, for: 5 },
+  end: { waits: 0.6, scratches: 3.2, says: 4.8, for: 5,
+    /** the rune on his chest comes off under his nails: behind it a hollow, and something in it wrapped in cloth (s) */ breaks: 3.4,
+    /** AFTER IT (SCOUT-W7; the lead, 12-23): his hand comes, open, palm up; takes him; lifts him to the hollow; a look at it; and the level is won, and the built scenes begin (s) */
+    offers: 9.4, comes: 0.8, takes: 0.35, up: 1.4, looks: 1.7 },
 } as const;
 export interface FightRow { /** the wall the rune is in: -1 the left one, 1 the right one */ side: -1 | 1; /** its middle over the floor (px) */ high: number; /** the slab, of the beat's own floors: its two ends */ slab: { x0: number; x1: number }; /** the second ring (golemHoles.ts): its slabs, how far down the lower floor is, and the heap the big wave leaves (px) */ under?: import('./golemHoles.ts').HolesRow & { deep: number; heap: { x0: number; x1: number; h: number } } }
 /** `broken`: ring one is down, the big wave; `after`: ring two is down, he lifts him out; `end`: the third too */

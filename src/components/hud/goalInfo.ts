@@ -47,6 +47,8 @@ interface Cfg {
   miniIndex: number;
   objectiveType: string;
   targetCount: number;
+  /** the level's own words for the card (types.ts LevelConfig.goalWords) */
+  goalWords?: string;
 }
 
 const DIST: Record<string, string> = {
@@ -115,7 +117,7 @@ export function goalInfo(cfg: Cfg, dotStage = false, creature?: string, fern?: F
   }
   if (type === 'boss_lair') {
     const icon: GoalIcon = { kind: 'drawn', name: 'foe' };
-    return { kind: 'boss', line: '', sub: '', icon, slotIcon: () => icon, noun: '' };
+    return { kind: 'boss', line: cfg.goalWords ? `This stage: ${cfg.goalWords}` : '', sub: '', icon, slotIcon: () => icon, noun: '' };
   }
   if (dotStage) {
     const icon: GoalIcon = { kind: 'drawn', name: 'door' };
