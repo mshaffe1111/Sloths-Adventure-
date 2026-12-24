@@ -3,7 +3,7 @@
  * piece asks for it as its stage is built: the title card waits for it with every other sheet (atlasLoader.ts, stageReady.ts), and the parts are baked under the card.
  */
 import { trackAtlas } from './atlasLoader.ts';
-import { awaitParts, paintParts } from './greatStoneBirdArt.ts';
+import { awaitParts, dropParts, paintParts } from './greatStoneBirdArt.ts';
 import AT from '../assets/w7/stone-faces.json' with { type: 'json' };
 
 export const STONE_FACES_URL = new URL('../assets/w7/stone-faces.webp', import.meta.url).href;
@@ -15,6 +15,6 @@ export function loadStonePaint(): void {
   const img = (im = new Image());
   awaitParts(STONE_FACES);
   // (it does not come: the drawn ones stand in at once, and it is asked for again; let go of with its world)
-  img.addEventListener('error', () => awaitParts(null));
-  trackAtlas(img, STONE_FACES_URL, () => paintParts({ img, at: STONE_FACES }), () => { im = null; }, () => { im = null; paintParts(null); });
+  img.addEventListener('error', () => awaitParts(STONE_FACES, false));
+  trackAtlas(img, STONE_FACES_URL, () => paintParts(img, STONE_FACES), () => { im = null; }, () => { im = null; dropParts(STONE_FACES); });
 }
