@@ -1,3 +1,13 @@
+# 6-7 "The Old Mill": the last word (DIRECT-56, 12-23, 8:33 PM ET)
+**The level is commit f95955ea4fe83a0a2a432125cc1879979bc95181**, one small commit on bde669307: on Normal the last bucket's rope is one bucket longer at the bottom, so who misses one comes down in the next (the adult bot lost a heart there 6 times in 12 plays, now 0 in 18).
+
+**CHECKED on it:** directLevel67, handMade, handMadePace 45 of 45. 108 plays, six orders, three bots: all home, 21 lifted by the tool, nearly all at x 2,900 on the way down from the high wheel. Pace 12 of 12.
+**PLAYED ON THE BUILT PAGE,** start to door, the kid bot's tape on Normal: 129.6 s, no heart lost, the page in step with the tape to the pixel, both ways up (page-play-*.jpg: a still about every 3 s; the first is the door). Easy was not played on the page.
+**REPORTED by others, on bde669307:** ENG-BOTS2 reads the crux 0 / 1.2 / 2.7 tries a run (sure, ordinary, child), no place left where one frame decides; 60 of 60 home on Normal, 48 of 48 on Easy. ENG-W6MUD reads frame time 0.93 upright, 0.96 sideways of 4-3.
+**A miss worth knowing:** who jumps short off the last plank goes back to the bank before the planks, 1,500 px, since the planks behind him have broken. It is the leap's price, not a lost flag (traced twice).
+
+---
+
 # 6-7 "The Old Mill": where it stands (DIRECT-56, 12-23, 8:04 PM ET)
 **The level is commit bde669307743b83651e9e1d416474d1adf173dd0**, one commit on World 6's join b3f5ad4565e4190d9cb4ccec13d79766b4a81ca2. The sections below are of the cuts before it, kept as history.
 
