@@ -20,8 +20,10 @@ export const PAD = {
    * down always climbs). Pad up used to be a jump there, so pushing up again on a trunk leapt off and a liana let go (polish report CT-2)
    */
   climbDy: 20,
-  /** on a trunk: a push steers (and, held 0.35 s, hops off) only this far sideways and twice as far across as up or down (CT-4) */
+  /** on a trunk: a push this far sideways steers (and, held 0.35 s, hops off) wherever it began, if twice as far across as up or down (CT-4). A shorter one: PadInput.side */
   vineSideDx: 40,
+  /** … once it has gone on this long (ms) */
+  sideMs: 80,
 } as const;
 
 /**
@@ -173,6 +175,7 @@ export class PadInput {
 
   /** where the thumb is across the pad (px from its anchor), and the lean a climb left it with as he vaulted off its top (bareTop) */
   private dx = 0;
+  private dy = 0;
   private lean = 0;
   /** he vaulted off a climb's top whose side `bare` has no ledge (InputEngine.onBareTop): the lean the climb left the thumb with is no push;
    *  it runs him once it goes further that way by the pad's dead zone, or once it has come back and is pushed again. 0: over */
@@ -180,9 +183,25 @@ export class PadInput {
     this.lean = bare !== 0 && this.move === 'none' && this.dx * bare > 0 ? this.dx : 0;
   }
 
+  /**
+   * On a climb a push sideways is told by its way, not by its length (READ-1 on 7-6's claw wall, 12-24; touchGestures.ts sidePush): as far as it takes to walk (dead), twice as far across as up or
+   * down, from here: where the thumb went down, or was as he took hold, or as its climb began or ended. A thumb left a little sideways by a climbing stroke is none (CT-4)
+   */
+  private side = { x: 0, y: 0 };
+  private held = false;
+  private fresh = true;
+  /** a push shorter than vineSideDx counts once it has gone on this long (PAD.sideMs): a climbing stroke that begins with a hook to the side is up or down by then */
+  private wait: number | undefined;
+  private long = false;
+  private noPush() { if (this.wait !== undefined) window.clearTimeout(this.wait); this.wait = undefined; this.long = false; }
+
   pad(dx: number, dy: number) {
     const it = padIntent(dx, dy);
     this.dx = dx;
+    this.dy = dy;
+    if (this.inp.onVine && !this.held && !this.fresh) this.side = { x: dx, y: dy };
+    this.held = this.inp.onVine;
+    this.fresh = false;
     if (this.lean !== 0) {
       const way = Math.sign(this.lean);
       if (dx * way <= PAD.dead || (dx - this.lean) * way > PAD.dead) this.lean = 0;
@@ -190,7 +209,14 @@ export class PadInput {
     }
     // (on a trunk or a liana a thumb resting a little sideways is not a push to get off: CT-4)
     // (on a net, across is a climb like up and down: a push that leans either way moves him that way too)
-    if (this.inp.onVine && !this.inp.onNet && !(Math.abs(dx) >= PAD.vineSideDx && Math.abs(dx) >= 2 * Math.abs(dy))) it.move = 'none';
+    if (this.inp.onVine && !this.inp.onNet && !(Math.abs(dx) >= PAD.vineSideDx && Math.abs(dx) >= 2 * Math.abs(dy))) {
+      const far = (dx - this.side.x) * Math.sign(dx);
+      if (it.move === 'none' || padClimb(dx, dy) !== 0 || !(far > PAD.dead && far >= 2 * Math.abs(dy - this.side.y))) { it.move = 'none'; this.noPush(); }
+      else if (!this.long) {
+        it.move = 'none';
+        this.wait ??= window.setTimeout(() => { this.wait = undefined; this.long = true; this.pad(this.dx, this.dy); }, PAD.sideMs);
+      }
+    } else { this.noPush(); this.long = true; }
     if (it.move !== this.move) {
       this.move = it.move;
       this.inp.triggerTouchMove(it.move);
@@ -203,7 +229,9 @@ export class PadInput {
       }
       // (on a net a push that leans over climbs that way, up or down AND across: there the Jump button is the only leap off)
       const leap = this.inp.onNet ? 0 : padLeap(dx, dy);
+      const was = this.climb;
       this.setClimb(leap ? 0 : this.inp.onNet ? (dy < -PAD.climbDy ? -1 : dy > PAD.climbDy ? 1 : 0) : padClimb(dx, dy));
+      if (this.climb !== was) this.side = { x: dx, y: dy };
       this.jumpSet('pad', leap !== 0, leap);
       return;
     }
@@ -221,6 +249,7 @@ export class PadInput {
    * card never ran him (audit A, input slice). A held Jump is not pressed again: the stage does not start with a jump nobody made.
    */
   restate() {
+    this.noPush();
     this.move = 'none';
     this.duck = false;
     this.climb = 0;
@@ -232,6 +261,9 @@ export class PadInput {
   padUp() {
     this.move = 'none';
     this.dx = this.lean = 0;
+    this.side = { x: 0, y: 0 };
+    this.fresh = true;
+    this.noPush();
     this.duck = false;
     this.inp.triggerTouchMove('none');
     this.inp.triggerTouchDuck(false);
