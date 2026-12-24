@@ -1,12 +1,12 @@
 /**
- * MATT'S SLIDE IN A LEVEL LAID BY HAND (7-4; ENG-W5D for DIRECT-58; w7Slide.ts, direct/lay.ts Beat.slide): `window.__play('7-57')` or `?fixture=slide`, DEV only; in no world's
+ * MATT'S SLIDE IN A LEVEL LAID BY HAND (7-4; ENG-W5D for DIRECT-58; w7Slide.ts, direct/lay.ts Beat.slide): `window.__play('7-92')` or `?fixture=slide`, DEV only; in no world's
  * list. A toy HARNESS (generalitycheck.ts exempts *Harness.ts): it names its id. The hall and the chamber of today's 7-4 (w7Slide.ts buildSlideStage), floor for floor, laid as a
  * level lays them, with the slide as one row between: so that w7SlideRow.test.ts can hold the two against each other, frame for frame.
  */
 import { CHAMBER_EXIT, CHAMBER_X0, CRUMBLE_X0, CRUMBLE_X1, HALL_G, SLIDE_LEVEL_H, SLIDE_LEVEL_W, type SlideRow } from '../w7Slide.ts';
 import type { DirectLayout, Floor, Setting } from './lay.ts';
 
-export const SLIDE_TOY = '7-57';
+export const SLIDE_TOY = '7-92';
 const G = HALL_G;
 export const TODAYS_SLIDE: SlideRow = { breaks: { x0: CRUMBLE_X0, x1: CRUMBLE_X1, y: G }, out: { x: CHAMBER_X0 + 30, y: G - 300 }, flag: { x: CHAMBER_X0 + 260, floor: G } };
 export function slideToyLayout(_s: Setting, slide: SlideRow = TODAYS_SLIDE): DirectLayout {

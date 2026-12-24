@@ -63,7 +63,7 @@ function small(ctx: CanvasRenderingContext2D, x: number, y: number, k: number, s
     ctx.beginPath(); for (const d of [-1, 1]) { ctx.moveTo(0.14 * d, 0.3); ctx.lineTo(0.38 * d, 0.3 - 0.24 * arms); ctx.lineTo((0.46 - 0.04 * arms) * d, 0.3 - 0.66 * arms); } ctx.stroke();
   }
   dot(ctx, 0, 0.3, 0.17, C.beast); dot(ctx, 0, 0.33, 0.1, C.loose);
-  drawAnimal(ctx, k, 0, -0.06, 0.82, { fur: C.beast, pale: C.mark, light: C.light, ink: C.ink }, { open: 1, x: look.x * 30, y: look.y * 30 });
+  drawAnimal(ctx, k, 0, -0.06, 0.82, { how: 'flat', fur: C.beast, pale: C.mark, light: C.light, ink: C.ink }, { open: 1, x: look.x * 30, y: look.y * 30 });
   ctx.restore();
 }
 

@@ -85,7 +85,7 @@ export function level74Layout(s: Setting, ride0 = false): DirectLayout {
     // (the first floor's walls go up past the ledge he comes from; where the next floor turns, its closed wall is this storey's outer one as well, in one piece: ENG-W6BASKET's rule, as at a landing)
     const next = STOREYS_74[k + 1], over = k ? room : room + 400, turned = k > 0 && STOREYS_74[k - 1].way === -w;
     wall(x - w * closed, -w, y, turned ? room + FLOORS + (k === 1 ? 400 : 0) : over); if (!next.land && next.way === w) wall(x + w * H.outer, w, y, over);
-    vines.push({ x: x + w * H.vine, top: y - H.over, bottom: y + FLOORS - 8, from: k });
+    vines.push({ x: x + w * H.vine, top: y - H.over, bottom: y + FLOORS - 8, from: k, ...(STOREYS_74[k + 1].land ? { straight: true as const } : {}) });
     x += w * STEP;
   });
   // THE BOTTOM: under the last landing's hole, high and empty for the two bodies; the broken edge over it runs right to the door, right of all the ride (the engine ends the run for whoever
@@ -95,8 +95,8 @@ export function level74Layout(s: Setting, ride0 = false): DirectLayout {
   // (the ledge under the chute's mouth: his flag after the slide; one step on and he is over the head)
   floors.push(stone(H.x - H.closed, H.x - 62, H.y - H.ledge, 26));
   const width = right + 500, height = foot + 300;
-  // (petals: one over each bar, for the hop; one in each fall, where the way goes down)
-  const petals = all.flatMap((f) => !f.way ? [] : [...(f.bar ? [{ x: f.x + f.way * f.bar, floor: f.y - 2 * HEAD.r - 60, n: 1 }] : []), { x: f.x + f.way * (STEP - 6), floor: f.y + 60, n: 1 }]);
+  // (petals: one under each bar, in the gap he ducks through; one in each fall, where the way goes down)
+  const petals = all.flatMap((f) => !f.way ? [] : [...(f.bar ? [{ x: f.x + f.way * f.bar, floor: f.y - 2 * HEAD.r + 7, n: 1 }] : []), { x: f.x + f.way * (STEP - 6), floor: f.y + 60, n: 1 }]);
   // (his flags: on the first landing, and on the floor before the hard place, 130 px toward its opening: ENG-W6BASKET)
   const hard = all.length - 1;
   const row: HeadRow = { shut: true, path, end: { x: M, y: foot }, roll: HEAD.roll, second: SECOND_74, homes: [M - H.home, M + H.home], hollow: path[0].x - 190 };

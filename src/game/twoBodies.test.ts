@@ -5,6 +5,8 @@ import assert from 'node:assert/strict';
 import { headLook, Pair, seated, shoulderAt, side, TWO, twoBodiesFaults, vineEnd, type HeadGiver, type PairEvent } from './twoBodies.ts';
 import { breathNow } from './faceStone.ts';
 import { sound } from './audio.ts';
+import { GameEngine } from './engine.ts';
+import type { Pad } from './realPlay.ts';
 import { BODIES as B, twoBodiesLayout } from './direct/twoBodiesHarness.ts';
 import { chairToy } from './direct/chairsToy.ts';
 import type { DirectLayout, Setting } from './direct/lay.ts';
@@ -138,7 +140,7 @@ test('what a level may not lay, in words', () => {
   assert.match(bad({}, [...floors, { x0: 900, x1: 1100, y: 680 }]), /lies over their vine/);
   assert.match(bad({}, [...floors, { x0: 1500, x1: 1700, y: 1300 }]), /a step past them/);
   // (and the lay asks it)
-  assert.throws(() => chairToy('7-97', (s) => { const l = twoBodiesLayout(s); return { ...l, beats: l.beats.map((b) => ({ ...b, twoBodies: { ...b.twoBodies!, sky: B.sky + 60 } })) } as DirectLayout; }, 'normal'), /px over their floor: 1010/);
+  assert.throws(() => chairToy('7-47', (s) => { const l = twoBodiesLayout(s); return { ...l, beats: l.beats.map((b) => ({ ...b, twoBodies: { ...b.twoBodies!, sky: B.sky + 60 } })) } as DirectLayout; }, 'normal'), /px over their floor: 1010/);
 });
 
 test('in the engine: any hand brings both home, whichever first, and climbs out, on both settings; one that dawdles 6 s on both palms and at the foot of the vine too, for they are taken from nobody; nobody is hurt', () => {
@@ -285,18 +287,18 @@ test('the view holds both of them from the first, whole; as he climbs, him, and 
   set(s, 2, 1); sim.climb(s.two.vine, B.floor - 800); seen.length = 0; h.wait(0.2); holds(B.sky - 60, sim.p.y, 'on the vine, the edge');
   sim.stand(1900, B.floor); seen.length = 0; h.wait(0.5);
   assert.equal(seen.length, 0, 'far off');
-  // (up there, standing or running on at once: both of them whole and him, wider than any other frame, from his first step till they are asleep; then he goes on in his own view)
+  // (up there, standing or running on at once: both of them whole and him, from his first step till he is at the door)
+  const door = sim.e.currentStage.exitTotemX;
   for (const go of [false, true]) {
-    sim.stand(B.x, B.floor); h.wait(0.1); set(s, 2, 1); const e = sim.e as unknown as { pieceHost: { view: { w: number; h: number } } }; Object.defineProperty(e.pieceHost, 'view', { configurable: true, value: { x: 0, y: 0, w: 844, h: 390, zoom: 1 } });
+    sim.stand(B.x, B.floor); h.wait(0.1); set(s, 2, 1);
     sim.stand(vineX + 40, B.sky); let slept = 0;
     for (let k = 0; k < 9 / DT; k++) {
-      seen.length = 0; h.frame(go && sim.p.x < 1900 ? { right: true } : {});
+      seen.length = 0; h.frame(go && sim.p.x < door - TWO.byDoor - 20 ? { right: true } : {});
       const b = seen.at(-1) as unknown as { x0: number; x1: number; y0: number; y1: number; wide?: number } | undefined, t = k * DT;
       if (s.two.pair.phase === 'sleeps' && b) slept += DT;
-      if (t > 0.1 && t < (go ? 1.6 : 6)) assert.ok(b && b.wide === TWO.wideLast && b.y0 < sim.p.y - 80 && b.y1 >= B.floor - TWO.lap && b.x0 < B.x - TWO.close - 100 && b.x1 > sim.p.x, `${go ? 'he runs on' : 'he stands'}, ${t.toFixed(1)} s: ${JSON.stringify(b)}`);
-      if (t > 7 || sim.p.x > vineX + TWO.far[1] + 12) assert.ok(!b, `still held at ${t.toFixed(1)} s`);
+      assert.ok(b && b.wide === TWO.wideLast && b.y0 < sim.p.y - 80 && b.y1 >= B.floor - TWO.lap && b.x0 < B.x - TWO.close - 100 && b.x1 > sim.p.x + 40, `${go ? 'he runs on' : 'he stands'}, ${t.toFixed(1)} s: ${JSON.stringify(b)}`);
     }
-    assert.ok(slept > (go ? 0.3 : 4), `asleep in the picture for ${slept.toFixed(1)} s`);
+    assert.ok(slept > 6, `asleep in the picture for ${slept.toFixed(1)} s`);
   }
 });
 
@@ -316,16 +318,34 @@ test('asleep they snore, the low one, the high one, turn about, heard from the e
   } finally { sound.playHeadSnore = was; }
 });
 
-test('in 7-4 itself, both real heads at home: from the edge the view is the friends\', wide, till he is well on his way to the door, then his own; the heads\' piece asks for it no more', () => {
-  const r = open74('normal', true), k = headOf(r), e = r.e as unknown as { camFrame: { wide?: number; y1: number } | null; pieces: Array<{ kind: string }>; pieceHost: object }, two = e.pieces.find((q) => q.kind === 'twoBodies') as unknown as SeenTwo['two'];
-  Object.defineProperty(e.pieceHost, 'view', { configurable: true, value: { x: 0, y: 0, w: 844, h: 390, zoom: 1 } });
-  k.pair.balls.forEach((b) => { b.ended = true; });
-  for (const n of [0, 1] as const) assert.ok(k.takeHead(n));
-  Object.assign(two.pair, { since: [60, 60], phase: 'holds', t: 0, up: [1, 1] });
-  r.stand(two.vine.x + 45, two.row.sky);
-  for (let t = 0; t < 2.6; t += DT) {
-    r.frame({ right: true }); const on = r.p.x - two.vine.x, f = e.camFrame;
-    if (t > 0.1 && on < TWO.far[1] - 20) assert.ok(f?.wide === TWO.wideLast && f.y1 >= two.row.floor - TWO.lap, `${t.toFixed(1)} s, ${Math.round(on)} px on: ${JSON.stringify(f)}`);
-    if (on > TWO.far[1] + 20) assert.equal(f, null, `${Math.round(on)} px on`);
+test('in 7-4 itself, both real heads at home, he runs at once: on every phone, either way up, both friends and he are in the picture from his first steps till he is at the door; they sleep on behind him, and nothing jerks', () => {
+  for (const [w, h] of [[390, 844], [320, 568], [844, 390], [568, 320]]) {
+    const r = open74('normal', true), k = headOf(r), own = GameEngine.prototype as unknown as { updateCamera(dt: number): void }, say = `${w} x ${h}`;
+    const e = r.e as unknown as { camera: { x: number; y: number }; zoom: number; frameWide: number; applyZoom(): void; pieces: Array<{ kind: string }>; currentStage: { exitTotemX: number } }, two = e.pieces.find((q) => q.kind === 'twoBodies') as unknown as SeenTwo['two'];
+    Object.assign(e, { viewCssW: w, viewCssH: h }); e.applyZoom();
+    k.pair.balls.forEach((b) => { b.ended = true; });
+    for (const n of [0, 1] as const) assert.ok(k.takeHead(n));
+    Object.assign(two.pair, { since: [60, 60], phase: 'holds', t: 0, up: [1, 1], hand: [1, 1], next: true, at: true, vine: 1, grip: [1, 0] });
+    // (the last of his climb, as he does it)
+    r.climb(two.vine, two.row.sky + 330);
+    const M = two.row.x, door = e.currentStage.exitTotemX, frame = (pad: Pad) => { r.frame(pad); own.updateCamera.call(e, DT); };
+    for (let t = 0; t < 6 && !(r.p.grounded && r.p.y < two.row.sky + 3); t += DT) frame({ up: true });
+    assert.ok(r.p.grounded, `${say}: he is not up`);
+    let n = 0, was = e.frameWide;
+    let stood = false;
+    for (let t = 0; t < 8 && r.p.x < door - TWO.byDoor - 5; t += DT) {
+      // (and one that stops on his way, by the word over the road: they sleep on, in his sight)
+      if (!stood && r.p.x > M + 1000) { stood = true; for (let q = 0; q < 4; q += DT) { frame({}); assert.equal(two.pair.phase, 'sleeps', `${say}: they wake behind him`); } }
+      frame({ right: true }); const c = e.camera, z = e.zoom, half = TWO.neck + (TWO.close - TWO.neck) * two.pair.close + 114, at = `${say}, ${t.toFixed(1)} s, ${Math.round(r.p.x - M)} px on`;
+      assert.ok(Math.abs(e.frameWide - was) < 0.12, `${at}: the view jerks`); was = e.frameWide;
+      if (t < 0.6) continue;
+      n++;
+      assert.ok((M - half - c.x) * z >= -1 && (M + half - c.x) * z <= w + 1, `${at}: the friends stand from ${((M - half - c.x) * z).toFixed(0)} to ${((M + half - c.x) * z).toFixed(0)}`);
+      assert.ok((two.row.floor - TWO.lap - c.y) * z <= h, `${at}: their laps are under the picture`);
+      assert.ok((r.p.x - c.x) * z > 10 && (r.p.x - c.x) * z < w - 10 && (r.p.y - 60 - c.y) * z > 0, `${at}: he is out of it`);
+      assert.ok(90 * z > (w < h ? 16 : 13), `${at}: he is ${(90 * z).toFixed(0)} px high`);
+      if (t > 1.8) assert.equal(two.pair.phase, 'sleeps', at);
+    }
+    assert.ok(n > 90, `${say}: ${n} frames`);
   }
 });

@@ -22,13 +22,17 @@ export const ARMS = {
   waits: 2, closes: 1,
   /** after it has closed: the word, and then the wall (s); it goes down in */
   word: 0.6, wall: 1.4, opens: 1.1,
-  /** the middle of the word's slab, and how it lights (s) */
-  slab: { x: 178, up: 352 },
+  /** the middle of the word's slab: clear of the head and of the shoulder (SCOUT-W7: touching them it was a sign it wore) */
+  slab: { x: 190, up: 430 },
   /** a curtain of creeper before the body, `up` px over the floor and higher: he sees two hands and a light hollow, and only when he has come past `past` the one they belong to
-   *  (SCOUT-W7, 12-23: the head was in the picture before he had seen a hand). It goes in `fades` s, and stays gone */
-  veil: { x0: -320, x1: 340, up: 110, past: -150, fades: 0.8 },
+   *  (SCOUT-W7, 12-23: the head was in the picture before he had seen a hand). It goes in `fades` s, and stays gone; the body and both arms are there as much as it is gone, only
+   *  the hands and the hollow from the start. Its last `side` px at either end are single strands with light between them */
+  veil: { x0: -320, x1: 340, up: 110, past: -150, fades: 0.8, side: 80 },
   /** the picture: from, to, up */
-  view: { x0: -170, x1: 270, up: 392 },
+  view: { x0: -170, x1: 280, up: 482 },
+  /** sideways, from the bump till the hand has closed, the view comes in on the hands: only this high over the floor, this far to either side; how fast it comes and goes (1/s). There
+   *  the stone was 20 px on the phone at the one moment that counts (SCOUT-W7). Upright it is near enough as it is */
+  close: { up: 300, half: 380, in: 3, out: 4.5 },
 } as const;
 /** `way`: the long slope down to it; `x`, `floor`: its hollow's middle */
 export interface ArmsRow { way: Slope; x: number; floor: number; gate: Wall; /** the word it says, cut in a slab beside the bowed head (litWord.ts's look) */ word: string }
@@ -56,6 +60,11 @@ export function stepArms(o: ArmsRun, dt: number, home: boolean, near: boolean, c
 }
 /** has he come to see: `x`, his middle */
 export const nearOf = (a: ArmsRow, x: number): boolean => x >= a.x - ARMS.near && x <= a.gate.x + a.gate.w;
+/** the picture down there: `x`, him; `home`: the little one lies there; `wide`: the phone is held sideways */
+export function armsView(a: ArmsRow, o: ArmsRun, x: number, home: boolean, wide: boolean): { x0: number; x1: number; y0: number; y1: number; rate?: number } {
+  const v = ARMS.view, c = ARMS.close, near = wide && home && nearOf(a, x), low = near && o.shut === 0, [l, r] = near ? [-c.half, c.half] : [v.x0, v.x1];
+  return { x0: Math.min(a.x + l, x - 24), x1: Math.max(a.x + r, x + 24), y0: a.floor - (low ? c.up : v.up), y1: a.floor + 30, ...(wide && home ? { rate: low ? c.in : c.out } : {}) };
+}
 /** the curtain, a step on: he has come past it once, and it goes for good */
 export function stepVeil(o: ArmsRun, dt: number, a: ArmsRow, x: number): void { if (o.veil < 1 || x > a.x + ARMS.veil.past) o.veil = Math.max(0, o.veil - dt / ARMS.veil.fades); }
 /** is he out of the way of the hand that comes over: not on it, not on the stone, not in the hollow. On the other hand he may stand */

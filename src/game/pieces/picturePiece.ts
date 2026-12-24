@@ -65,6 +65,8 @@ export class PicturePiece implements StagePiece {
           // (put out of it, he need not step away: one breath of standing still and it opens again. READ-1 stood 7 s before a shut picture; the lead, 12-23. Whoever went out himself has to come back to it)
           if (!w.game.done && run.log.slice(-6).some((q) => q.what === 'put-out')) { w.stood = null; w.paw = WALL.paw - calm; }
           for (const m of w.game.moments ?? []) host.moment?.(m);
+          // (put out of it, he need not step away: one breath of standing still and it opens again. READ-1 stood 7 s before a shut picture; the lead, 12-23. Whoever went out himself has to come back to it)
+          if (!w.game.done && run.log.slice(-6).some((q) => q.what === 'put-out')) { w.stood = null; w.paw = WALL.paw - calm; }
           if (!(w.done = w.game.done)) return;
           host.handOut?.(w.game.squares, run.look(), i);
           if (w.row.stone) { w.stone = 'wobble'; w.t = 0; sound.playRockWarn(); }
