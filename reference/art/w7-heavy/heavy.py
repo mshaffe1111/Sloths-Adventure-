@@ -1,7 +1,7 @@
 """7-7's STONES THAT WAIT AND THE ONE WHO SITS (ART-W6, 12-24): what was still gray in "Heavy Sleeper". PARTS=<dir> python3 heavy.py [name ...] && python3 ../w7-paint/atlas.py <dir> heavy
 `hollow` the little one's place in a floor, 104 x 40, (0, 0) its middle at the floor; `rim` its near half, over the stone that lies in it. `socket` a hole 80 x 80 that a square one fills, (0, 0) its upper left, a stone's lining
 round it. `hand` THE GREAT HAND he starts on, 400 x 160, (0, 0) its upper left: flat on top, its fingers over the edge to the right. The arms (stoneArms.ts), (0, 0) the hollow's middle at the floor: `giant` body, bowed head and
-right arm; `upper`, `fore` the left arm's two halves, hung from (0, 0) straight down, 139 and 67 long; `palm`, `fingers` the left hand, from (0, 0) to the right, 46 and 47 long; `index`, `stub` when it points; `fist` the
+right arm; `upper`, `fore` the left arm's two halves, hung from (0, 0) straight down, 139 and 67 long; `palm`, `fingers` the left hand, from (0, 0) to the right, 46 and 47 long; `lies` that hand open on the floor; `points` with `index` when it points, to the left; `fist` the
 right hand, 36 x 70, (0, 0) its upper left; `eye`, `pupil` what looks out of that shadow; `stele` the standing stone behind him that bears the word. `ivy` one stretch of the creeper before it, 250 x 260, laid beside and over itself; `ends` its foot, 250 x 150; `strand`, `tip` one alone."""
 import sys, os
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../w7-paint'))
@@ -99,14 +99,24 @@ import faces as _f
 F_ferns = _f.ferns
 FRONT = dict(light=(-.2, -.42, .88))  # (it turns as it closes: lit from before, so that no side of it is ever wrongly dark)
 @part('palm', -16, -20, 78, 40)
-def _(o): block(o, 'M-6 -12.6 C6 -14.6 34 -14.6 48 -13 C54 -8 54 8 48 13 C34 14.6 6 14.6 -6 12.6 C-12 8 -12 -8 -6 -12.6 Z', 1091, 1.1, 8, 12, [('M14 -14 C10 -5 18 4 13 14', 1.7, .4, 3.4), ('M30 -13 L33 -4 L28 3', 1.4, .4, 2.8)], .35, 1.25, fall=0, planes=.4, **FRONT)
+def _(o): block(o, 'M-9 -13 C6 -14.6 34 -14.6 48 -13 C54 -8 54 8 48 13 C34 14.6 6 14.6 -9 13 C-15 8 -15 -8 -9 -13 Z', 1091, .98, 8, 12, [('M14 -14 C10 -5 18 4 13 14', 1.7, .4, 3.4), ('M30 -13 L33 -4 L28 3', 1.4, .4, 2.8)], .35, 1.25, fall=0, planes=.4, **FRONT)
 @part('fingers', -14, -22, 78, 44)
 def _(o):
-    for i, (y, L, t) in enumerate(((-9.9, 47, 1.02), (9.9, 45, .96), (3.4, 52, 1.08), (-3.3, 51, 1.12))): block(o, bone((-6, y), (L + 3, y), 7.6, 7., .4, .95, .03), 1101 + i, t, 5, 5, [(f'M{L * .5} {y - 2.6} Q{L * .5 + 1.6} {y} {L * .5} {y + 2.6}', 1.1, .1, 2.)], .2, 1., fall=.35, planes=.2, **FRONT)
-@part('index', -12, -12, 76, 24)
-def _(o): block(o, bone((-5, 0), (55, 0), 13.4, 11.6, .5, .95, .05), 1111, 1.14, 7, 7, [('M22 -5 Q25 0 22 5', 1.4, .1, 2.6), ('M26 -4.4 Q28.6 0 26 4.4', 1.1, .1, 2.)], .25, 1.15, fall=0, planes=.2, **FRONT); worn(o, 50, 0, 13, 9, .85)
-@part('stub', -14, -12, 40, 26)
-def _(o): block(o, bone((-6, 1), (18, 1), 13, 13, .6, .95), 1113, .92, 6, 7, [('M7 -4 Q9 1 7 6', 1.2, .1, 2.2)], .25, 1.1, fall=0, planes=.2, **FRONT)
+    for i, (y, L, t) in enumerate(((-9.9, 47, .94), (9.9, 45, .86), (3.4, 52, .98), (-3.3, 51, 1.))): block(o, bone((-6, y), (L + 3, y), 7.6, 7., .4, .95, .03), 1101 + i, t, 5, 5, [(f'M{L * .5} {y - 2.6} Q{L * .5 + 1.6} {y} {L * .5} {y + 2.6}', 1.1, .1, 2.)], .2, 1., fall=.35, planes=.2, **FRONT)
+@part('index', -66, -14, 84, 28)
+def _(o):  # (it points to the left: two stout joints and a worn tip, as thick as the fingers of the great hand are for theirs)
+    block(o, bone((8, 0), (-24, .4), 18, 17.4, .5, .5, .04), 1111, 1., 9, 10, (), .3, 1.25, fall=.4, planes=.4); block(o, bone((-20, .4), (-58, 0), 17.8, 16, .4, .95, .03), 1112, 1.08, 9, 10, [('M-29 -7 Q-32 0 -29 7', 1.7, .1, 3.), ('M-34 -6 Q-37 0 -34 6', 1.3, .1, 2.2)], .3, 1.25, fall=.4, planes=.3); worn(o, -50, -2, 12, 9, .7)
+@part('points', -62, -26, 92, 56)
+def _(o):  # (the hand behind that finger, from the wrist at (0, 0) to the knuckle at (-40, 0): the others folded under, the thumb over them)
+    for i, x in enumerate((-20, -31, -42)): block(o, rr(x - 7, 3, x + 6, 22 - i, 6, 6, 5.5, 5.5), 1113 + i, (.74, .8, .88)[i], 6, 8, [(f'M{x - 5} 13 Q{x} 15 {x + 4} 13', 1.2, .1, 2.2)], .3, 1.15, fall=.4, planes=.3)
+    block(o, 'M12 -15 C-4 -18 -26 -18 -40 -14 C-47 -10 -48 -2 -46 5 C-36 11 -12 13 10 14 C18 10 19 -10 12 -15 Z', 1117, .98, 11, 16, [('M-18 -17 C-14 -8 -22 0 -17 9', 1.8, .4, 3.6)], .4, 1.3, fall=.5, planes=.6); block(o, 'M-2 6 C-12 3 -26 4 -31 9 C-33 14 -28 18 -21 17 C-12 17 -4 17 1 15 C5 12 3 8 -2 6 Z', 1119, 1.06, 6, 8, [('M-17 5 Q-14 11 -17 17', 1.3, .1, 2.4)], .3, 1.2, fall=.5); hang(o, [(-36, -14), (-28, -16), (-20, -17)], 1120, .4, .8, 2.)
+@part('lies', -148, -30, 118, 40)
+def _(o):  # (open on the floor, his palm up: heavy, his own stone; its top is where Pokey walks, 14 over the floor; (0, 0) the hollow's middle at the floor)
+    shadow(o, o.mask('M-142 -6 L-38 -6 L-38 1 L-142 1 Z'), 0, 1.6, 2.4, .6)
+    block(o, 'M-136 -9 C-140 -13 -134 -17.6 -126 -17 L-96 -15 L-96 -4 L-130 -4 Z', 1161, .66, 5, 7, [('M-112 -17 Q-114 -10 -112 -4', 1.3, .1, 2.4)], .3, 1.1, fall=0); block(o, 'M-62 -13 C-70 -22 -80 -26 -86 -24 C-90 -21 -86 -16 -80 -11 Z', 1163, .84, 5, 7, [('M-76 -24 Q-73 -18 -77 -14', 1.2, .1, 2.2)], .3, 1.15, fall=.3)
+    for i, (x0, x1, t) in enumerate(((-141, -115, .98), (-117, -91, .92))): block(o, bone((x0 + 1, -6.6), (x1, -6.6), 13.4, 13.8, .95 if not i else .35, .35, .03), 1165 + i, t, 7, 8, [(f'M{x1 - 6} -12 Q{x1 - 8} -6 {x1 - 6} -1', 1.3, .1, 2.4)], .3, 1.2, fall=.35, planes=.4)
+    block(o, 'M-92 -14 L-64 -14.4 L-66 .4 L-90 .2 C-94 -3 -95 -10 -92 -14 Z', 1169, .94, 7, 9, [('M-80 -14 L-83 -7 L-79 -2', 1.3, .4, 2.8)], .35, 1.2, fall=.4); block(o, 'M-65 -14.4 L-42 -14 C-37 -11 -37 -3 -42 .4 L-66 .4 C-68 -4 -68 -10 -65 -14.4 Z', 1171, .9, 7, 9, (), .35, 1.2, fall=.4)
+    m = smooth(.4, .9, o.a) * smooth(-140, -134, o.gx) * smooth(-38, -42, o.gx) * smooth(-10.4, -12.4, o.gy) * smooth(-16.4, -14.6, o.gy); o.over(np.array((196, 188, 164.)) * (.76 + .24 * skin(o, 1173)), m * .75); worn(o, -134, -8, 9, 7, .55); hang(o, [(-60, -13), (-52, -14), (-44, -13)], 1175, .34, .7, 1.)
 @part('fist', -8, -8, 54, 84)
 def _(o):
     block(o, rr(10, 5, 35.6, 69.6, 9, 11, 8, 6), 1121, .86, 9, 14, [('M35 40 L29 45 L31 54', 1.4, .4, 3.)], .35, 1.25, fall=0)

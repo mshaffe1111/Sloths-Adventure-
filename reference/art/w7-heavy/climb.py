@@ -4,6 +4,13 @@ the line it is cut at; `foot` where it stands and the roots go into the ground, 
 import sys, os
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../w7-paint'))
 from hand import *
+import heavy as HV
+HV.GREENS = HV.GREENS[:1] + (((58, 92, 38), (92, 136, 52), (34, 54, 28)), ((84, 128, 46), (142, 180, 74), (48, 74, 32)))
+def leafy(o, P, seed, k, step=11.5, wrap=0, out=7.):
+    """GREEN LEAVES on a root: only a green, leafy thing says climb in this game (the lead, 12-24). Along points P, by turns to either side"""
+    r = np.random.default_rng(seed); q = HV.leaves(k); P = np.array(P, float); seg = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]; n = int(round(seg[-1] / step))
+    for i in range(n):
+        s = (i + .5) * seg[-1] / n; x, y = np.interp(s, seg, P[:, 0]), np.interp(s, seg, P[:, 1]); d = -1 if i % 2 else 1; HV.stamp(o, q[r.integers(14)], x + d * r.uniform(out * .3, out), y - 6 + r.uniform(-2, 2), 0, wrap)
 F.FN.clear(); part = F.part
 WARMK = dict(dark=(52, 46, 42), lit=(1.3, 1.27, 1.18), light=(-.42, -.76, .55)); BARK = (152, 112, 76); H = 200; HW = 27
 def drum(o, y, h, seed, t, w=HW, cuts=(), chips=()):
@@ -25,24 +32,26 @@ def off(q, d): t = np.gradient(q, axis=0); t /= np.hypot(*t.T)[:, None] + 1e-6; 
 def over(o, y0, y1, a=0.):
     """the two roots, by turns the one over the other, thin one first"""
     root(o, path(math.pi * .86, y0, y1, 20), 7.4, 2003, .86); root(o, path(0, y0, y1, 24.5), 11.5, 2005)
-@part('shaft', -40, 0, 80, H)
+@part('shaft', -50, 0, 100, H)
 def _(o):
-    q = Sheet(-40, -30, 80, H + 60, 2001)
+    q = Sheet(-50, -30, 100, H + 60, 2001)
     for k, (y, h, t) in enumerate(((-66, 66, .9), (0, 68, 1.), (68, 66, .94), (134, 66, .9), (200, 68, 1.))): i = {0: 3, 4: 1}.get(k, k); drum(q, y, h, 2010 + i, t, cuts=[[], [('M14 0 L10 18 L16 30 L12 44', 1.5, .6, 3.6)], [], [('M-26 30 L-14 36 L-8 32', 1.5, .5, 3.4)]][i] if k not in (0, 4) else ())
     hang(q, [(-26, 68), (-16, 69), (-6, 69)], 2031, .5, .8, 1.); hang(q, [(8, 134), (18, 135), (26, 134)], 2033, .5, .9, 1.)
     over(q, -40, H + 40); A = q.rgb * q.a[..., None], q.a; b = int(30 * S); n = int(24 * S); c = [v[b:b + o.H].copy() for v in A]
     for v, z in zip(c, A): w = smooth(0, 1, np.linspace(0, 1, n))[:, None]; w = w[..., None] if v.ndim == 3 else w; v[:n] = z[b + o.H:b + o.H + n] * (1 - w) + v[:n] * w
     o.a = c[1].astype(np.float32); o.rgb = (c[0] / np.maximum(o.a, 1e-4)[..., None]).astype(np.float32)
-@part('head', -44, -34, 88, 70)
+    leafy(o, path(math.pi * .86, 0, H, 20), 2071, 1, 12.5, H, 6); leafy(o, path(0, 0, H, 24.5), 2073, 2, 12, H, 9)
+@part('head', -52, -42, 104, 78)
 def _(o):
     # (its broken top drum on a collar; the roots go over it and let go)
     m = o.mask('M-24 10 L-24 -9 L-19 -15 L-11 -12 L-5 -19 L4 -21 L9 -14 L17 -12 L24 -5 L24 10 Z', .5, [(18, -11, 3)]); r = 15 * np.sqrt(np.clip(1 - (o.gx / 27) ** 2, 0, 1)); carve(o, m, r.astype(np.float32), (146, 140, 122), 2041, cuts=[(o.groove('M4 -20 L1 -10 L7 -2', 1.5, .5), 3.6)], planes=.8, line=1.3, grain=1.2, edge=3., soft=.8, **WARMK)
     c = o.mask(rr(-31, 3, 31, 14, 3.4), .3, [(-30, 13, 2.4)]); shadow(o, c, 0, 2.6, 2, .5); carve(o, c, 12 * np.sqrt(np.clip(1 - (o.gx / 34) ** 2, 0, 1)).astype(np.float32), (156, 149, 130), 2043, planes=.3, line=1.3, grain=1.1, edge=3., soft=.7, **WARMK)
-    root(o, [(3, 13), (13, 7), (17, -3), (10, -12), (-2, -15), (-14, -9), (-24, 0), (-32, 8), (-33, 17)], 10., 2045, 1., (1.1, .4)); hang(o, [(-20, -14), (-12, -13), (-5, -19), (4, -21)], 2047, .55, .8, 2.); hang(o, [(8, 13), (18, 14), (29, 13)], 2049, .45, .8, 1.)
+    root(o, [(3, 13), (13, 7), (17, -3), (10, -12), (-2, -15), (-14, -9), (-24, 0), (-32, 8), (-33, 17)], 10., 2045, 1., (1.1, .4)); hang(o, [(-20, -14), (-12, -13), (-5, -19), (4, -21)], 2047, .55, .8, 2.); hang(o, [(8, 13), (18, 14), (29, 13)], 2049, .45, .8, 1.); leafy(o, [(13, 7), (17, -3), (10, -12), (-2, -15), (-14, -9), (-24, 0), (-32, 8)], 2075, 2, 11, 0, 7)
 @part('foot', -58, -34, 116, 60)
 def _(o):
     b = o.mask(rr(-33, -13, 33, 5, 3.6), .4, [(33, -12, 3)]); shadow(o, o.mask('M-40 -2 L40 -2 L40 6 L-40 6 Z'), 0, 1, 4, .5); carve(o, b, 12 * np.sqrt(np.clip(1 - (o.gx / 37) ** 2, 0, 1)).astype(np.float32), (138, 132, 115), 2051, planes=.4, line=1.3, grain=1.2, edge=3., soft=.8, **WARMK)
     root(o, [(-20.5, -44), (-24.5, -34), (-26, -20), (-34, -6), (-50, 3)], 11.5, 2053, 1., (1., .3)); root(o, [(18.6, -44), (20, -34), (22, -20), (30, -6), (46, 2)], 7.6, 2055, .86, (1., .4)); root(o, [(-12, -16), (-6, -6), (-9, 3), (-18, 6)], 6., 2057, .86, (1., .4)); hang(o, [(-30, -12), (-20, -13), (-10, -13)], 2059, .45, .7, 1.); hang(o, [(4, 1), (14, 2), (24, 1)], 2061, .5, .5, 3.)
+    leafy(o, [(-20.5, -40), (-24.5, -30), (-26, -20), (-32, -9)], 2077, 2, 11, 0, 7); leafy(o, [(18.6, -40), (20, -30), (22, -20), (29, -8)], 2079, 1, 12, 0, 6)
     o.a = o.a * smooth(12, 3, o.gy + o.noise(5, 2063) * 1.6)
 @part('tablet', -6, -6, 142, 66)
 def _(o):
