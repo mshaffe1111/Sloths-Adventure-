@@ -265,6 +265,9 @@ export interface GeneratedStage {
   cracks?: import('./crackTile.ts').CrackLaid[];
   /** the laid great doors (greatDoor.ts; direct/lay.ts Beat.greatDoor, run by pieces/greatDoorPiece.ts) */
   greatDoors?: import('./greatDoor.ts').GreatDoorLaid[];
+  /** two bodies waiting for their heads (twoBodies.ts; direct/lay.ts Beat.twoBodies, run by pieces/twoBodiesPiece.ts), and a toy's stand-in heads */
+  twoBodies?: import('./twoBodies.ts').TwoBodiesLaid;
+  standInHeads?: import('./pieces/standInHeadsPiece.ts').StandInHead[];
   /** rooms seen whole while he is in them (direct/lay.ts Beat.whole, run by pieces/wholePiece.ts) */
   wholes?: import('./pieces/wholePiece.ts').WholeRoom[];
   /** the walls of chairs, and chairs alone (chairWall.ts; direct/lay.ts Beat.chairWalls, Beat.loneChairs; pieces/chairWallPiece.ts) (ENG-W6LIGHTS) */

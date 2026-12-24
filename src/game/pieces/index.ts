@@ -78,6 +78,8 @@ import { COPY_HAND_PIECE } from './copyHandPiece.ts';
 import { CRACK_PIECE } from './crackPiece.ts';
 import { WHOLE_PIECE } from './wholePiece.ts';
 import { GREAT_DOOR_PIECE } from './greatDoorPiece.ts';
+import { TWO_BODIES_PIECE } from './twoBodiesPiece.ts';
+import { STAND_IN_HEADS_PIECE } from './standInHeadsPiece.ts';
 import { CHAIR_WALL_PIECE } from './chairWallPiece.ts'; // (ENG-W6LIGHTS)
 import { GRAY_PIECE } from './grayPiece.ts';
 import { PICTURE_PIECE } from './picturePiece.ts';
@@ -91,7 +93,7 @@ PIECE_KINDS.push(STROKE_PIECE); // (ENG-W6STROKE)
 PIECE_KINDS.push(LOOK_ALONG_PIECE, TURN_PIECE, TIDE_PIECE); // [ENG-W6TIDE] (after the open water, which the tide moves)
 PIECE_KINDS.push(FOOTPRINTS_PIECE, MUD_PIECE, DOT_PLACE_PIECE, JACKFRUIT_PIECE, BELL_PIECE); // (ENG-W6MUD: Dot after what he digs and what is a danger this step)
 PIECE_KINDS.unshift(GRAY_PIECE); // (a gray toy's backdrop lies under every other piece: ENG-W7FACE)
-PIECE_KINDS.push(FACE_PIECE, CRACK_PIECE, WHOLE_PIECE, GREAT_DOOR_PIECE, PICTURE_PIECE, CHAIR_WALL_PIECE, COPY_HAND_PIECE); // (World 7: ENG-W7FACE)
+PIECE_KINDS.push(FACE_PIECE, CRACK_PIECE, WHOLE_PIECE, GREAT_DOOR_PIECE, STAND_IN_HEADS_PIECE, TWO_BODIES_PIECE, PICTURE_PIECE, CHAIR_WALL_PIECE, COPY_HAND_PIECE); // (World 7: ENG-W7FACE)
 
 /** the stage's pieces: each kind its data lays, in the registry's order */
 export function startPieces(stage: GeneratedStage, host: PieceHost): StagePiece[] {
