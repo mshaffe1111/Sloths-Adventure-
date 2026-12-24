@@ -18,12 +18,16 @@ let arrived = 0;
 let made: Set<HTMLImageElement> | null = null, plain: typeof Image | null = null, waits = false;
 /** what of PICTURES_MS this stage's start has left */
 let left = PICTURES_MS;
+/** told once, when what the stage opens with is in (or given up): the line is free for its music (App.tsx, audio/line.ts) */
+let told: (() => void) | null = null;
+const tell = () => { const f = told; told = null; f?.(); };
 /** the card is up for pictures only (ScreenVeil.tsx: its own limit waits with it): from the first wait of a start till the stage opens, for between its waits it bakes what came, and a card that opened
  *  there showed a picture that did not answer his thumb (REL-52) */
 export const waitsForPictures = (): boolean => waits;
 
 /** a stage is about to be built: note every picture made from here on, until what this gives back is called (it opens; a later stage's watch is not ended by an earlier one's) */
-export function watchPictures(): () => void {
+export function watchPictures(whenIn: (() => void) | null = null): () => void {
+  tell(); told = whenIn;
   const mine = (made = new Set<HTMLImageElement>());
   forgetFails(); left = PICTURES_MS; waits = false;
   if (!plain && typeof Image !== 'undefined') {
@@ -32,6 +36,7 @@ export function watchPictures(): () => void {
   }
   return () => {
     if (made !== mine) return;
+    tell();
     if (plain) globalThis.Image = plain;
     plain = made = null; waits = false;
   };
@@ -49,7 +54,7 @@ export function picturesLate(): number {
  * taken off what a second call may wait: one wait for one start; and there is no second on a line that has just been given up.
  */
 export async function picturesIn(frame: () => void, live: () => boolean, ms = left, now: () => number = () => performance.now(), sleep: (ms: number) => Promise<void> = (t) => new Promise((r) => { setTimeout(r, t); })): Promise<boolean> {
-  if (!picturesLate()) return true;
+  if (!picturesLate()) { tell(); return true; }
   const from = now(), until = from + ms;
   let again = now() + 1000, had = arrived, came = from;
   try {
@@ -70,5 +75,5 @@ export async function picturesIn(frame: () => void, live: () => boolean, ms = le
       frame();
       if (!picturesLate()) return true;
     }
-  } finally { left = Math.max(0, left - (now() - from)); }
+  } finally { left = Math.max(0, left - (now() - from)); tell(); }
 }

@@ -2,6 +2,7 @@ import React from 'react';
 import type { GameScreen } from '../game/types.ts';
 import { setVeilShut } from '../game/introCard.ts';
 import { waitsForPictures } from '../game/pictureHold.ts';
+import { openingShare } from '../game/nextFiles.ts';
 import { VEIL_LEAF } from './veilLeaf.ts';
 
 /** App.tsx sends this once a stage's first frames are drawing (the iris opens on it) */
@@ -20,6 +21,8 @@ export const VEIL_LIMIT_MS = 20000;
 export const ScreenVeil: React.FC<{ screen: GameScreen; stage: { kicker: string; name: string } }> = ({ screen, stage }) => {
   const prev = React.useRef<GameScreen>(screen);
   const [veil, setVeil] = React.useState<{ kind: 'iris' | 'dip'; n: number; open: boolean; kicker: string; name: string } | null>(null);
+  /** the card has been up for more than a moment: how much of the level is in, 0 to 1, drawn as the ring round its leaf (never shown on a quick start, and it never goes back) */
+  const [share, setShare] = React.useState<number | null>(null);
   const seq = React.useRef(0);
   const stageRef = React.useRef(stage);
   stageRef.current = stage;
@@ -74,13 +77,23 @@ export const ScreenVeil: React.FC<{ screen: GameScreen; stage: { kicker: string;
   }, [screen]);
   React.useEffect(() => () => setVeilShut(false), []);
 
+  const shut = !!veil && veil.kind === 'iris' && !veil.open, which = veil?.n;
+  React.useEffect(() => {
+    setShare(null);
+    if (!shut) return;
+    let t = 0;
+    const look = () => { const s = openingShare(); if (s !== null) setShare((q) => Math.max(q ?? 0, s)); t = window.setTimeout(look, 200); };
+    t = window.setTimeout(look, 1200);
+    return () => window.clearTimeout(t);
+  }, [shut, which]);
+
   if (!veil) return null;
   const end = () => setVeil((v) => (v && v.n === veil.n ? null : v));
   if (veil.kind === 'dip') return <div key={veil.n} className="sv-dip" aria-hidden="true" onAnimationEnd={end} />;
   return (
     <div key={veil.n} className={`sv-iris${veil.open ? ' open' : ''}`} aria-hidden="true" onAnimationEnd={(e) => e.target === e.currentTarget && veil.open && end()}>
       <div className="sv-card">
-        <span className="sv-leaf">
+        <span className={`sv-leaf${share !== null ? ' counts' : ''}`} style={share !== null ? { ['--in' as string]: share } : undefined}>
           <img className="ic" src={VEIL_LEAF} width={28} height={28} alt="" draggable={false} />
         </span>
         <div className="sv-kicker">{veil.kicker}</div>

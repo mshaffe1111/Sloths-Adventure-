@@ -32,6 +32,7 @@ import { DrumSchedule, type DrumBeat, type DrumKind } from './drum.ts';
 import { taiko, woodblock } from './instruments.ts';
 import { CueClock, HUM_LEVEL, SOFT_TONE, humVoice, type HumBuses } from './humVoice.ts';
 import { HumPointVoice } from './humPointVoice.ts';
+import { lineFree } from './line.ts';
 import { STINGS } from './stingers.ts';
 import { busLevels, DEFAULT_MUSIC, DEFAULT_SFX } from './volumeCurve.ts';
 
@@ -196,6 +197,7 @@ export class Conductor {
           // (through the quiet places' own gain, quietBus.ts: the music can sink away and nothing else with it)
           this.quietBus = new QuietBus(core, this.wantQuiet);
           this.loops = new LoopPlayer(ctx, this.quietBus.input, m.manifest, m.musicUrl);
+          this.loops.line = lineFree;
           if (this.wantTheme) this.startTheme(this.wantTheme, this.wantOpts, true);
         })
         .catch(() => {});
@@ -312,7 +314,8 @@ export class Conductor {
     void loops.play(rec, fade, !!opts.restart).then(() => {
       if (!opts.form || loops.playing !== rec) return;
       this.aheadTimer = setTimeout(() => {
-        if (loops.playing === rec) loops.prefetch(AFTER_STAGE);
+        // (and only once the line is nobody's: 1 MB, and he has the whole level to play before it is heard)
+        if (loops.playing === rec) void lineFree().then(() => { if (loops.playing === rec) loops.prefetch(AFTER_STAGE); });
       }, (fade + 1) * 1000);
     });
   }

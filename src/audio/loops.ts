@@ -145,6 +145,8 @@ export class LoopPlayer {
   /** decoded pieces: the one playing and at most one ahead (the phones' memory) */
   private readonly decoded = new Map<string, Promise<Loaded | null>>();
   private ahead: string | null = null;
+  /** the pictures of a level that opens go first: no stem is fetched before this lets it (conductor.ts; line.ts) */
+  line: (() => Promise<void>) | null = null;
   private readonly decoders = new Map<number, BaseAudioContext | null>();
   /** the piece asked for last (a slow load must not start a piece that was asked away in the meantime) */
   private want: string | null = null;
@@ -203,6 +205,7 @@ export class LoopPlayer {
     if (!piece) return Promise.resolve(null);
     job = (async () => {
       const bufs: Loaded['bufs'] = {};
+      await this.line?.();
       await Promise.all(
         (Object.entries(piece.stems) as Array<[StemName, string]>).map(async ([stem, file]) => {
           const url = this.source(file);
@@ -244,10 +247,10 @@ export class LoopPlayer {
       this.release();
       return;
     }
-    const loaded = await this.load(id);
+    const from = this.ctx.currentTime, loaded = await this.load(id);
     if (this.want !== id || !loaded) return;
     if (this.voice?.id === id && !restart) return;
-    const had = !!this.voice;
+    const had = !!this.voice || this.ctx.currentTime - from > 1.5; // (a piece that comes late, on a slow line, fades in: he has stood there in silence)
     this.stopVoice(fade);
     this.voice = this.startVoice(loaded, this.ctx.currentTime + 0.05, had);
     if (this.ahead === id) this.ahead = null;

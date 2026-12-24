@@ -1504,6 +1504,10 @@
 .sv-name { font-family: var(--font-fun); font-weight: 400; font-size: clamp(26px, 7vw, 40px); line-height: 1.05; color: #fff4d8; text-shadow: 0 3px 0 #2a1608, 0 0 18px rgba(0, 0, 0, .5); }
 .sv-leaf { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; margin-bottom: 4px; background: radial-gradient(circle at 40% 35%, rgba(255, 246, 200, .18), rgba(255, 246, 200, .04)); border: 2px solid rgba(240, 196, 106, .4); }
 .sv-leaf .ic { animation: sv-leaf 1.6s ease-in-out infinite; }
+/* (a slow line: the ring round the leaf fills as the level's pictures come in, ScreenVeil.tsx) */
+@property --in { syntax: '<number>'; inherits: false; initial-value: 0; }
+.sv-leaf { position: relative; }
+.sv-leaf.counts::after { content: ''; position: absolute; inset: -9px; border-radius: 50%; background: conic-gradient(#f0c46a calc(var(--in) * 360deg), rgba(255, 246, 200, .16) 0); -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 5px), #000 calc(100% - 4px)); mask: radial-gradient(closest-side, transparent calc(100% - 5px), #000 calc(100% - 4px)); --in: inherit; transition: --in .3s linear; }
 @keyframes sv-cover { from { opacity: 0; } to { opacity: 1; } }
 @keyframes sv-open { 0% { --sv-r: 0%; } 100% { --sv-r: 125%; } }
 @keyframes sv-card-in { from { opacity: 0; transform: translateY(10px) scale(.94); } to { opacity: 1; transform: none; } }

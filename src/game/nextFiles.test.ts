@@ -1,0 +1,45 @@
+/** THE NEXT LEVEL'S FILES BEFORE THEY ARE NEEDED (nextFiles.ts), and who has the line (audio/line.ts): DIRECT-63 for the lead, 12-24 */
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { fetchNext, fetchWhilePlaying, forget, inOrder, openingShare } from './nextFiles.ts';
+import { holdLine, lineFree, lineHeld } from '../audio/line.ts';
+
+const L = { files: ['a-1.webp', 'stage.bed-2.webm', 'idle-yawn-3.webp', 'b-4.webp', 'c-5.webp', 'n1-6.webp', 'n2-7.webp', 'next.bed-8.webm'], levels: { '7-5': [[0, 3], [0, 3, 4], [1, 2, 4]], '7-6': [[0, 5], [0, 5], [7, 6]] } };
+/** a line on which every file takes `ms`; what was asked for, in order, and how many were on their way at once */
+function line(ms = 5, fails: string[] = []) {
+  const asked: string[] = [], o = { asked, most: 0, open: 0 };
+  globalThis.fetch = (async (u: string) => { const f = String(u).split('/').pop()!; asked.push(f); o.open++; o.most = Math.max(o.most, o.open); await new Promise((r) => setTimeout(r, ms)); o.open--; if (fails.includes(f)) { fails.splice(fails.indexOf(f), 1); throw new Error('no line'); } return { ok: true, blob: async () => null }; }) as unknown as typeof fetch;
+  return o;
+}
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+test('what the level opens with on this setting first, then the music, what comes later, and what he does when nothing happens', () => {
+  assert.deepEqual(inOrder(L, '7-5', 'normal'), [['a-1.webp', 'b-4.webp'], ['stage.bed-2.webm'], ['c-5.webp'], ['idle-yawn-3.webp']]); assert.deepEqual(inOrder(L, '7-5', 'easy')[0], ['a-1.webp', 'b-4.webp', 'c-5.webp'], 'Easy opens with one more');
+  assert.deepEqual(inOrder({ files: ['', 'a-1.webp'], levels: { x: [[0, 1], [], []] } }, 'x', 'normal')[0], ['a-1.webp'], 'a file this build has not got is left out'); assert.deepEqual(inOrder(L, '9-99').flat(), []);
+});
+test('he has tapped: the line is only for what it opens with, and he did not have to wait for the rest', async () => {
+  forget(L); const o = line(5); await fetchNext('7-5', false); assert.deepEqual(o.asked, ['a-1.webp', 'b-4.webp']); assert.equal(openingShare(), 1);
+  forget(L); const q = line(20), p = fetchNext('7-5'); await sleep(8); void fetchNext('7-5', false); await p; assert.deepEqual(q.asked, ['a-1.webp', 'b-4.webp'], 'tapped while it was coming');
+});
+test('no sound is asked for while a picture is on its way; the share counts the pictures; nothing is asked for twice', async () => {
+  forget(L); const o = line(20), p = fetchNext('7-5'); await sleep(8); assert.deepEqual(o.asked, ['a-1.webp', 'b-4.webp']); assert.equal(openingShare(), 0); await p; assert.equal(openingShare(), 1);
+  assert.equal(new Set(o.asked).size, o.asked.length); await fetchNext('7-5'); await fetchNext('7-6'); assert.deepEqual(o.asked.slice(5).sort(), ['n1-6.webp', 'n2-7.webp', 'next.bed-8.webm'], 'and of the next one only what is new');
+});
+test('a file that did not come is asked for again; a level with no list asks for nothing', async () => {
+  forget(L); const o = line(2, ['b-4.webp']); await fetchNext('7-5'); assert.ok(openingShare()! < 1); fetchWhilePlaying('7-5', null, () => true, 5); await sleep(300); assert.equal(o.asked.filter((f) => f === 'b-4.webp').length, 2); const n = o.asked.length; await fetchNext('9-99'); assert.equal(o.asked.length, n);
+});
+test('WHILE HE PLAYS: only once his own level is in, one at a time, not in a fight, and it stops when told', async () => {
+  forget(L); const o = line(4); let calm = false; const stop = fetchWhilePlaying('7-5', '7-6', () => calm, 5); await sleep(150); assert.ok(!o.asked.some((f) => /^n|next/.test(f)), `in a fight: ${o.asked}`);
+  const before = o.asked.length; calm = true; o.most = 0; await sleep(420); assert.ok(o.asked.length > before); assert.equal(o.most, 1, 'one at a time'); const mine = o.asked.findIndex((f) => /^n|next/.test(f)); assert.ok(mine < 0 || ['a-1.webp', 'b-4.webp', 'c-5.webp', 'stage.bed-2.webm', 'idle-yawn-3.webp'].every((f) => o.asked.indexOf(f) < mine && o.asked.includes(f)), `his own first: ${o.asked}`);
+  stop(); const n = o.asked.length; await sleep(300); assert.ok(o.asked.length <= n + 1); assert.equal(new Set(o.asked).size, o.asked.length);
+});
+test('the line: held twice it is free when both let go; letting go twice counts once; it never waits for good', async () => {
+  const a = holdLine(), b = holdLine(); let free = false; void lineFree().then(() => { free = true; }); a(); a(); await sleep(5); assert.ok(lineHeld() && !free); b(); await sleep(5); assert.ok(free && !lineHeld()); await lineFree();
+  const c = holdLine(); await lineFree(20); assert.ok(lineHeld(), 'the time was up'); c();
+});
+test('the recorded list: every level of the game, and every file of it is there', () => {
+  const Q = JSON.parse(fs.readFileSync(new URL('./stageFiles.json', import.meta.url), 'utf8')) as { files: string[]; levels: Record<string, number[][]> };
+  for (let w = 1; w <= 10; w++) for (let m = 1; m <= 10; m++) assert.ok((Q.levels[`${w}-${m}`]?.[0]?.length ?? 0) > 5 && Q.levels[`${w}-${m}`][1].length > 5, `${w}-${m}: tools/perf/recordfiles.mjs`);
+  const gone = Q.files.filter((f) => !fs.existsSync(new URL(`../assets/${f}`, import.meta.url))); assert.deepEqual(gone, [], 'renamed or gone: record again (tools/perf/recordfiles.mjs)');
+});
