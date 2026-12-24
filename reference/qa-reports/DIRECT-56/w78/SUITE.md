@@ -1,6 +1,6 @@
 # The whole suite on 1f42f8d56 (7-8 on t-eng-w6a 40f1b5c0f6), 12-24
 
-One process a file, two or three at a time, 1:33 to 5:20 PM ET. All 1,264 files had their run: 9,287 tests passed, 24 files are not green. Two of those (`darkBots`, `w3Tower`) ran into my own limit of 1,700 s and say nothing yet; they run again alone.
+One process a file, two or three at a time, 1:33 to 5:20 PM ET. All 1,264 files had their run: 9,287 tests passed, 25 files are not green (23 red, 2 out of time). Two of those (`darkBots`, `w3Tower`) ran into my own limit of 1,700 s and say nothing yet; they run again alone.
 
 The files that are not green, each with the first lines of its error. `darkBots` ran into my own limit of 1,700 s and says nothing yet.
 
