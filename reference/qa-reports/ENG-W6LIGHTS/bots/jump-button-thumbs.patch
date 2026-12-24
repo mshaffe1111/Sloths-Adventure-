@@ -1,0 +1,94 @@
+diff --git a/tools/inspect/chairSkill.ts b/tools/inspect/chairSkill.ts
+index b83f6afba8..6f8dcc5c0b 100644
+--- a/tools/inspect/chairSkill.ts
++++ b/tools/inspect/chairSkill.ts
+@@ -12,7 +12,7 @@ import { ledgeUp, startOf } from '../../src/game/chairWall.ts';
+ import type { ChairWallPiece } from '../../src/game/pieces/chairWallPiece.ts';
+ import { MIN_TOUCH_JUMP_HOLD_MS } from '../../src/game/inputEngine.ts';
+ import { AskHand, Hop, type HopPad } from './chairHand.ts';
+-import { drawQ, type FirstTimer } from './firsttimer.ts';
++import { flickHold, type FirstTimer } from './firsttimer.ts';
+ 
+ export const CHAIR_SKILL = { on: true };
+ interface Bot { sim: RealPlay; seed: number; who: FirstTimer; e: { pieces?: ReadonlyArray<{ kind: string }> }; prog: { relocate(p: { x: number; y: number }, level?: boolean): void } }
+@@ -20,13 +20,15 @@ interface Bot { sim: RealPlay; seed: number; who: FirstTimer; e: { pieces?: Read
+ const KNOWS: Readonly<Record<string, number>> = { EXPERT: 1, MIDDLE: 0.8, ADULT: 0.8, CHILD: 0.5, KID: 0.5 };
+ /** in one place on the chairs longer than this he is stuck: the thumb is the run's again, and its rescue clock runs (s) */
+ const STUCK = 20;
++/** how short a press can be by the way his presses reach the engine (castBots.ts --input), s */
++export const leastOf = (bot: unknown): number => { const real = (bot as { opts?: { realInput?: true | number } }).opts?.realInput; return real === true ? MIN_TOUCH_JUMP_HOLD_MS / 1000 : real ? real / 1000 : 0; };
+ /**
+- * HIS THUMBS, between what he means (Hop) and the glass: every turn and press as late as this bot's thumb is, the steer let go some frames late, a press held as long as his testers held theirs, never
+- * under what the touch layer makes of a flick. All of it the bot's own numbers (firsttimer.ts FirstTimer), so he misses as they do, and nothing here is tuned. Seeded of its own
++ * HIS THUMBS, between what he means (Hop) and the glass: every turn and press as late as this bot's thumb is, the steer let go some frames late, a press held as long as his testers held theirs at a face they must clear (flickHold), never
++ * under what the glass makes of a flick (`leastOf`: the touch layer's 220 ms, the Jump button's 80, his own bare press on the tools' input). All of it the bot's own numbers (firsttimer.ts FirstTimer), so he misses as they do, and nothing here is tuned. Seeded of its own
+  */
+ export class Thumbs {
+   private dir = 0; private next = 0; private turnIn = -1; private pressIn = -1; private held = 0; private n: number;
+-  constructor(private readonly who: Pick<FirstTimer, 'thumb' | 'release' | 'releaseMax' | 'hold' | 'holdQ'>, seed: number) { this.n = (seed * 7919 + 13) % 2147483647; }
++  constructor(private readonly who: FirstTimer, seed: number, /** (s) */ private readonly least = MIN_TOUCH_JUMP_HOLD_MS / 1000) { this.n = (seed * 7919 + 13) % 2147483647; }
+   private r = () => { this.n = (this.n * 48271) % 2147483647; return this.n / 2147483647; };
+   private gauss() { return Math.sqrt(-2 * Math.log(this.r())) * Math.cos(2 * Math.PI * this.r()); }
+   private late(): number { return Math.max(0, Math.round((this.who.thumb[0] + this.who.thumb[1] * this.gauss()) * 30)); }
+@@ -38,7 +40,7 @@ export class Thumbs {
+     if (this.turnIn >= 0 && this.turnIn-- === 0) this.dir = this.next;
+     if (want.press && this.pressIn < 0) this.pressIn = this.late();
+     const press = this.pressIn >= 0 && this.pressIn-- === 0;
+-    if (press) this.held = Math.round(Math.max(MIN_TOUCH_JUMP_HOLD_MS / 1000, this.who.holdQ ? drawQ(this.r, this.who.holdQ) : this.who.hold[0] + this.who.hold[1] * this.gauss()) * 30);
++    if (press) this.held = Math.round(Math.max(this.least, flickHold(this.r, this.who, this.who.readHold ?? 0)) * 30);
+     return { ...(this.dir < 0 ? { left: true } : this.dir > 0 ? { right: true } : {}), ...(press ? { press: true } : {}), jump: this.held-- > 0 || (keeps && this.pressIn < 0) };
+   }
+ }
+@@ -132,7 +134,7 @@ export function chairBotStep(bot: unknown): { pad: Pad; wait: true } | null {
+   const b = bot as Bot;
+   if (!CHAIR_SKILL.on) return null;
+   if (!minds.has(b)) {
+-    const C = b.e.pieces?.find((q) => q.kind === 'chairWall') as unknown as ChairWallPiece | undefined, m = C ? new Climber(b.sim, C, Math.round(b.who.stopReact * 30), KNOWS[b.who.name] ?? 0.8, b.seed, new Thumbs(b.who, b.seed)) : null;
++    const C = b.e.pieces?.find((q) => q.kind === 'chairWall') as unknown as ChairWallPiece | undefined, m = C ? new Climber(b.sim, C, Math.round(b.who.stopReact * 30), KNOWS[b.who.name] ?? 0.8, b.seed, new Thumbs(b.who, b.seed, leastOf(b))) : null;
+     minds.set(b, m); last = m?.play ?? { climbs: 0, falls: 0, wrong: 0, fell: [] };
+   }
+   const pad = minds.get(b)?.step();
+diff --git a/tools/inspect/climbSkill.ts b/tools/inspect/climbSkill.ts
+index 717e779d32..b70e3ddb23 100644
+--- a/tools/inspect/climbSkill.ts
++++ b/tools/inspect/climbSkill.ts
+@@ -12,7 +12,7 @@ import { STONE } from '../../src/game/climbStones.ts';
+ import type { NoseLaid } from '../../src/game/sneeze.ts';
+ import type { ClimbStonesPiece } from '../../src/game/pieces/climbStonesPiece.ts';
+ import { Hop, type HopPad } from './chairHand.ts';
+-import { Thumbs } from './chairSkill.ts';
++import { leastOf, Thumbs } from './chairSkill.ts';
+ import type { FirstTimer } from './firsttimer.ts';
+ 
+ export const CLIMB_SKILL = { on: true, /** how often he takes the wrong stone of a fork */ wrong: 0.5 };
+@@ -98,7 +98,7 @@ export function climbBotStep(bot: unknown): { pad: Pad; wait: true } | null {
+   let m = minds.get(b);
+   if (!m) {
+     const C = b.e.pieces?.find((q) => q.kind === 'climbStones') as unknown as ClimbStonesPiece | undefined, noses = (b.sim.e as unknown as { currentStage: { noses?: NoseLaid[] } }).currentStage.noses ?? [], play: ClimbPlay = { hops: 0, missed: 0, dropped: 0, lured: 0 };
+-    m = { shafts: (C?.rows ?? []).map((_, i) => new Shaft(b.sim, C!, i, noses, Math.round(b.who.stopReact * 30), b.who.setting === 'easy', b.who.name === 'EXPERT' ? 0 : CLIMB_SKILL.wrong, play, (b.seed * 3571 + i * 17 + 7) % 2147483647)), thumbs: new Thumbs(b.who, b.seed + 211), had: false, at: { x: 0, y: 0, n: 0 } };
++    m = { shafts: (C?.rows ?? []).map((_, i) => new Shaft(b.sim, C!, i, noses, Math.round(b.who.stopReact * 30), b.who.setting === 'easy', b.who.name === 'EXPERT' ? 0 : CLIMB_SKILL.wrong, play, (b.seed * 3571 + i * 17 + 7) % 2147483647)), thumbs: new Thumbs(b.who, b.seed + 211, leastOf(b)), had: false, at: { x: 0, y: 0, n: 0 } };
+     minds.set(b, m); last = play;
+   }
+   let pad: Pad | null = null;
+diff --git a/tools/inspect/knockSkill.ts b/tools/inspect/knockSkill.ts
+index 719511064d..aefd1d2459 100644
+--- a/tools/inspect/knockSkill.ts
++++ b/tools/inspect/knockSkill.ts
+@@ -18,7 +18,7 @@ import type { CeilingPiece } from '../../src/game/pieces/ceilingPiece.ts';
+ import type { CrackPiece } from '../../src/game/pieces/crackPiece.ts';
+ import type { FacePiece } from '../../src/game/pieces/facePiece.ts';
+ import { rockBeside } from './roadView.ts';
+-import { Thumbs } from './chairSkill.ts';
++import { leastOf, Thumbs } from './chairSkill.ts';
+ import type { FirstTimer } from './firsttimer.ts';
+ 
+ export const KNOCK_SKILL = { on: true, /** a fall under a low roof teaches him (off: every crossing is his first) */ learns: true };
+@@ -142,7 +142,7 @@ export function knockBotStep(bot: unknown): { pad: Pad; wait: true } | null {
+     // (the tiles beside a finger: at its own height, one after another)
+     const beside = (ask: number): Platform[] => { const out: Platform[] = [], q = plat(ask); let x = q.x + q.width; for (const t of (K?.rows ?? []).map((c) => plat(c.tile)).filter((c) => Math.abs(c.y - q.y) < 2).sort((u, v) => u.x - v.x)) if (Math.abs(t.x - x) < 30) { out.push(t); x = t.x + t.width; } return out; };
+     const beams = (b.sim.e as unknown as { currentStage: { beams?: BeamLaid[] } }).currentStage.beams;
+-    m = { ducks: beams?.length ? new Ducker(b.sim, beams, b.seed) : null, knocks: C?.rows.some((q) => q.laid.row.stones.includes('c')) ? new Knocker(b.sim, C, Math.round(b.who.stopReact * 30), new Set((beams ?? []).map((q) => q.id))) : null, palms: (F?.rows ?? []).flatMap((q, k) => { const t = q.hand ? beside(q.ask) : []; return t.length ? [new Palmer(b.sim, F!, k, t, b.who.stopReact, b.seed)] : []; }), thumbs: new Thumbs(b.who, b.seed + 77), had: false, at: { x: 0, y: 0, n: 0 } };
++    m = { ducks: beams?.length ? new Ducker(b.sim, beams, b.seed) : null, knocks: C?.rows.some((q) => q.laid.row.stones.includes('c')) ? new Knocker(b.sim, C, Math.round(b.who.stopReact * 30), new Set((beams ?? []).map((q) => q.id))) : null, palms: (F?.rows ?? []).flatMap((q, k) => { const t = q.hand ? beside(q.ask) : []; return t.length ? [new Palmer(b.sim, F!, k, t, b.who.stopReact, b.seed)] : []; }), thumbs: new Thumbs(b.who, b.seed + 77, leastOf(b)), had: false, at: { x: 0, y: 0, n: 0 } };
+     minds.set(b, m);
+   }
+   let pad: Pad | null = m.knocks?.pad() ?? null;
