@@ -84,6 +84,8 @@ export interface OpenWaterRow {
   fish?: number;
   /** it lies in a channel of planks (trough.ts): its picture ends in the walls, and there is no sand */
   trough?: true;
+  /** where the bank at an end has open air or another water under or behind it: how far down (y) its earth hides this water's picture there; openWaterArt.ts openUnder */
+  past?: { l?: number; r?: number };
 }
 
 /** a clear water as the pool he swims in */

@@ -3,6 +3,7 @@
  *   it goes and comes back   as he stands at its flag: along its points, home to the very picture it left
  *   all is held              not a pixel of him, not a tick of the stage's time, nothing that runs
  *   a press ends it          a tap or a step, at once; a thumb held since before is none; what ended it is spent, a thumb still held walks him on
+ *   his jump is kept         pressed after the press that ended it, on the picture's way home: he stands till it is home, then takes off (6-2 upright, 12-23: it was thrown away, and he walked off the lip)
  *   once                     never twice, never on a put-back
  *   who needs it             upright; sideways only where the row says so; nobody for whom it fits in the picture already
  *   the rows                 alongFaults throws on each bad one, in words
@@ -81,6 +82,35 @@ test('a tap or a step ends it at once; a thumb held since before does not; the p
     (e.travelLook as unknown as { held: number }).held = 2;
     run(r, 20, { right: true });
     assert.ok(e.travelLook && !e.travelLook.cut, 'held since before: it goes on');
+  }, both);
+});
+
+test('a step ends it and a jump comes on its way home: he stands till the picture is home, then jumps; and a jump that ended it, alone, is still spent', () => {
+  onToy(() => {
+    for (const late of [1, 3, 6, 8]) {
+      const r = at(FLAG - 20), e = E(r);
+      assert.ok(until(r));
+      run(r, 12, {});
+      const x = r.p.x, y = r.p.y;
+      run(r, late, { right: true });
+      assert.ok(e.travelLook, `${late} frames after the step the picture is still on its way`);
+      r.frame({ right: true, press: true, jump: true });
+      for (let n = 0; e.travelLook && n < 30; n++) { r.frame({ right: true, jump: true }); if (e.travelLook) assert.ok(r.p.x === x && r.p.y === y, 'he stands while it comes home'); }
+      let up = 0, went = 0;
+      run(r, 8, { right: true, jump: true }, () => { up = Math.max(up, y - r.p.y); if (!went && up > 0) went = r.p.x - x; });
+      assert.ok(up > 60, `a jump ${late} frames after the step: he rises ${Math.round(up)} px`);
+      assert.ok(went < 40, `off the ground where he stood, not after a walk: ${Math.round(went)} px on`);
+    }
+    // (a flick that ended it, its thumb still down as the picture comes home)
+    const r = at(FLAG - 20), e = E(r);
+    assert.ok(until(r));
+    run(r, 12, {});
+    const y = r.p.y;
+    let up = 0;
+    r.frame({ press: true, jump: true });
+    while (e.travelLook) r.frame({ jump: true });
+    run(r, 6, { jump: true }, () => { up = Math.max(up, y - r.p.y); });
+    assert.equal(up, 0, 'the look\'s press, not his');
   }, both);
 });
 

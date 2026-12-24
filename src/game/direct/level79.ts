@@ -31,15 +31,15 @@ export const HALL6: HallRow = { floors: 4, cols: [[0], [1], [0]], solid: [[1, 2]
 export const HALL7: HallRow = { floors: 4, cols: [[1], [2], [1]], solid: [[0, 0], [1, 0], [0, 3], [1, 3], [2, 2]], in: [-1, 1], out: [-1, 0], open: true, petal: ['down', 'up'] };
 /** six pieces: it begins like 6 the other way round, and then the old answer runs out; with the last ride he lies there hand in hand from wall to wall */
 export const HALL8: HallRow = { floors: 4, cols: [[0, 2], [1, 3], [0, 2]], solid: [[1, 2]], hands: ['L1', 'L2', 'L3', 'R1', 'R3'], in: [1, 0], out: [1, 3], open: true, petal: ['down', 'up'], again: [[0, 1]] };
-/** the hall's left wall and top floor ; he starts this far outside its door; its passages */
-export const PLACE = { x: 700, y: 760, before: 230, pass: [560, 420] } as const;
+/** the hall's left wall and top floor ; he starts this far outside its door; its passages; and in the level he comes running from this far off (px) */
+export const PLACE = { x: 700, y: 760, before: 230, pass: [650, 420], runs: 580 } as const;
 /** hall by hall, a door apart: far enough that no hall is ever seen from the next (px) */
 export const ROW = [HALL1, HALL2, HALL3, HALL4, HALL6, HALL7, HALL8] as const, APART = 2400;
 export function build79(_s: Setting): DirectLayout {
-  // (he starts at the wall of the first hall: the three on the hand, and its three fingers, are in his first picture, upright too)
+  // (he comes from afar and has to walk up to them under their eyes: he is late, that is the joke; and the goal card is gone by the time he is there (SCOUT-W7, 12-23))
   const P = PLACE, at = (k: number) => P.x + k * APART, n = ROW.length;
   return {
-    width: at(n) + 1600, height: P.y + 2300, spawn: { x: P.x - 60, floor: P.y }, exit: { x: at(n), floor: P.y }, gray: 'night', endsSelf: true,
+    width: at(n) + 1600, height: P.y + 2300, spawn: { x: P.x - P.runs, floor: P.y }, exit: { x: at(n), floor: P.y }, gray: 'night', endsSelf: true,
     beats: [...ROW.map((r, k) => ({ name: `hall ${k + 1}`, x0: k ? at(k) - 700 : 0, x1: at(k) + APART - 700, floors: [], golemHalls: [{ ...r, x: at(k), y: P.y, pass: k ? [200, 200] as const : [P.pass[0], 200] as const }] })), { name: 'the brow', x0: at(n) - 700, x1: at(n) + 1600, floors: [], golemBrow: { x: at(n), y: P.y } }],
   };
 }

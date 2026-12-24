@@ -64,12 +64,14 @@ export class AskHand {
   /** what it took for the wrong one: chairs it chose, not ones it came by */
   wrong = 0; misses = 0; back = 0; private goal = ''; private hop: Hop | null = null; private readonly known = new Set<number>(); private fell = -1; private at = -1; private t = 0; private asked = '';
   private take = 'right'; private seed: number;
-  constructor(private readonly w: AskWall, private readonly react = 0, private readonly knows = 1, private readonly learns = true, seed = 1) { this.seed = seed; }
+  constructor(private readonly w: AskWall, private readonly react = 0, private readonly knows = 1, private readonly learns = true, seed = 1, /** the eleventh goes down with him: its seat, how deep it ends, and the ledge he steps on to there */ private readonly his?: { id: number; seat: { y: number }; end: number; to: { x: number; y: number } }) { this.seed = seed; }
   private rnd() { this.seed = (this.seed * 48271) % 2147483647; return this.seed / 2147483647; }
-  done(p: { grounded: boolean; y: number }): boolean { return p.grounded && p.y < this.w.laid.row.beyond!.y - 20; }
+  done(p: { grounded: boolean; x?: number; y: number }): boolean { if (this.his) return p.grounded && Math.abs(p.y - this.his.to.y) < 4 && (p.x ?? 0) > this.his.to.x - 30; return p.grounded && p.y < this.w.laid.row.beyond!.y - 20; }
   pad(p: { x: number; y: number; vx: number; vy: number; grounded: boolean }, on: number): HopPad {
     const { w } = this, r = w.laid.row, b = r.beyond!, sillY = r.floor - 480; this.t++;
     if (!p.grounded) return this.hop?.pad(p) ?? {};
+    // (he sits, and lets it take him down; then off it)
+    if (this.his && on === this.his.id) { if (this.his.seat.y < this.his.end - 1) { this.goal = 'sits'; const d = b.x - p.x; return Math.abs(d) < 24 ? {} : d > 0 ? { right: true } : { left: true }; } return { right: true }; }
     const i = w.laid.seats.indexOf(on), wrong = on === w.laid.guest;
     // (come by it on its way to the right one: on)
     if (wrong && this.take === 'right' && this.hop) return this.hop.pad(p);

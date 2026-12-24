@@ -7,7 +7,7 @@ import { rng, tone, rgba, lighten, darken } from './artKit.ts';
 import { leaf } from './rainforest.ts';
 import { getSceneSeed } from './sceneSeed.ts';
 import type { Look } from './scenery.ts';
-import { paintSwayCluster } from './envKit.ts';
+import { nothingHangs, paintSwayCluster } from './envKit.ts';
 import { drawPaintedButterfly } from './butterflySprites.ts';
 import { drawPaintedBird, renderPaintedFlocks, skyX } from './birdSprites.ts';
 import { laneClear } from './heroLane.ts';
@@ -801,6 +801,7 @@ export function setHangLift(fn: ((x: number, half: number) => number) | null) {
 }
 
 function renderSwayLeaves(ctx: CanvasRenderingContext2D, look: Look, world: number, camX: number, vw: number, vh: number, time: number) {
+  if (nothingHangs(world)) return;
   const sprites = getLeafSprites(look, world);
   const s = vh / 720;
   const span = 760 * s;
