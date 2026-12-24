@@ -104,3 +104,25 @@ Before: any put-back sent every sentry back to sleep at his first place and shut
 | In 7-5 itself, by its own fall prices | NOT by me: DIRECT-63's bots |
 
 **Two more of DIRECT-63's, the same evening.** On a ledge 84 to 252 px over the hole he is put back with his friends inside their way too (up to 420 px over it), CHECKED at 84, 168 and 252. The last door may have a **`sill: x`** (with `goOn`): once he is through it they walk there by themselves at 300 px/s, stand side by side, the first 20 px before it, 32 px apart; when all of them stand there and he looks toward them for a breath, the mosses go up; after a fall again. CHECKED, both settings; 5 planted faults red.
+
+## THE GALLERY, and the sill at 80 px (the lead's order of 8:47 PM, DIRECT-63's asks): 5a4e6ea240b0a089190660042f0b8e2423dc7249, `w7hall.bundle` (only tests are newer than e2b0aeb13, on which lock and draw check run)
+
+Pictures: `gallery-upright.webp`, `gallery-sideways.webp`, out of DIRECT-63's whole hall (04b275140) with this joined in for the try.
+
+**Worst first.** 1. Because his friends keep up now, there are more of them behind him at a tile, and whoever waits for all of them waits longer. A sure hand on Normal stands 4.7 s at the last island's tile (three friends), 4.1 before; an ordinary one 4.7 s at the tile before the eighth beat's hole, where he used to leave them behind. Both over the 4 s limit. That is one by one over a tile, not the gallery; the level can cure it (the tile further from the doorway, or before they are three). 2. An ordinary hand's whole level is 0 to 5 s longer, a sure one's 0 to 3 s shorter.
+
+**Why it is more than a drawing.** Drawn over the rule as it was, a sure hand on Normal saw nobody over the last five holes: a friend walks 190, he runs 285, and they were still far off. Three rules, none told:
+- While he is over a hole they hurry in after him (300).
+- Whoever is still out of the picture has come nearer meanwhile, to its edge or into the wall; never seen to jump, never out of the sand or off a door.
+- In the wall they trot under him and wait in the next arch, never behind a pillar. They come out once they are behind the last bit of wall. How long they must be in there is unchanged.
+
+| Of the time he is over a hole, somebody is seen | Normal | Easy |
+|---|---|---|
+| upright | 54 to 87 % | 60 to 87 % |
+| sideways | 52 to 89 %, once 25 % (an ordinary hand, seed 2, the ninth hole) | 63 to 88 % |
+
+Before, with the drawing alone: 0 % at several. By DIRECT-63's scripted player, sure and ordinary, 4 plays a setting and way up; no human thumb.
+
+**The goodbye:** 80 px apart, the one with the flower nearest. **DIRECT-63's dead end** (put back on a post under the floor, his friends set down beside him): cured, 48 of 48 of their runs come out, 24 on each setting (counted just before the last small rule, the last bit of wall; the 8 plays after it come out too).
+
+CHECKED: 37 tests; 16 of 17 planted faults red, the one green is no fault (a second guard for the same thing). Lock and draw check: see the lead's message. The prints and the clean feet are ENG-W6LEAF's now and are not in this hash.

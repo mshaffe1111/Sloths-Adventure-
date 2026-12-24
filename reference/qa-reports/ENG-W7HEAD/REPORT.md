@@ -132,3 +132,5 @@ Pictures: `great-face-upright.webp`, `great-face-sideways.webp`. ART-W6's `round
 Three things of mine in it: the great eyes follow Pokey; the three-cornered head rocks to rest, a corner down in its bed and on its flat side on a floor; a bar whose floor above has ended hangs from a small block on the wall, not from nothing.
 **Worst first:** pictures only on the gray wall, not in 7-4. The lamps hang from short hooks; on the gray they seem to float. Not seen on a phone.
 CHECKED: 30 tests of the heads, the art tests, artcheck. Lock and draw check: see the lead's message.
+
+**The four sounds to listen to:** `four-sounds.html` (snore near, snore far, the call, 7-3's sigh), one file, works from a phone. TRIED: all four play when tapped, in a browser here. Nobody has heard them. Lock 3264 of 3264 and draw check PASS on 8113bcb0b.
