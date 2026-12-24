@@ -1,5 +1,5 @@
 /**
- * risingTide — 6-8 Stilt Climb: the dirty, fast tide comes in under Pokey as he climbs (the old 6-8; its builder went 12-23, and no level lays this tide now: the engine still can).
+ * risingTide — 6-8 Stilt Climb: the dirty, fast tide comes in under Pokey as he climbs (World 6's special stage, w6Stages.ts).
  *
  * The tide is the stage's water line (GeneratedStage.waterY, drawn with Matt's painted dirty water: badWaterArt.ts), moving up. It
  * turns once he is up the first stilt root: first a churn he can see and hear (the warning), then it rises by itself. It waits about
@@ -9,7 +9,7 @@
  * costs a life like any dirty water (engine.ts: Matt, 2026-10-29, on Easy too), and he starts again at his flag with the water
  * `under` px below it, waiting `wait` s.
  *
- * So it pushes the pace and never punishes a careful player: only a long stop between flags lets it reach him.
+ * So it pushes the pace and never punishes a careful player: only a long stop between flags lets it reach him (w6Stages.test.ts proves a careful player is never caught, on both settings).
  *
  * Pure: the engine steps it (engine.ts updateTide) and the tests run it on their own.
  */

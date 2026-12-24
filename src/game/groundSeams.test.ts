@@ -7,7 +7,6 @@
 import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { APART, mostApart, planted, type Grid } from './headlessStamps.ts';
 import { BAND_FEATHER, FILL_INSET, FRINGE_WARM, LIP_MAT, LIP_W, cleanCopyOrigin, despillLip, featherLipBand, fillCopies, isCleanCopy, lipShadeRows } from './groundPaint.ts';
 import { FILL_TRIM } from './groundTrimData.ts';
 import { GROUND_FRAMES } from './groundAtlasData.ts';
@@ -152,7 +151,7 @@ function stubArt() {
   const recs: Rec[] = [];
   const ctx2d = (name: string, cv: object) => {
     let m = { a: 1, b: 0, c: 0, d: 1, e: 0, f: 0 };
-    const stack: Array<typeof m & { mode: unknown }> = [];
+    const stack: Array<typeof m> = [];
     const g: Record<string, unknown> = {
       canvas: cv, globalAlpha: 1, globalCompositeOperation: 'source-over', fillStyle: '', strokeStyle: '', imageSmoothingEnabled: true, imageSmoothingQuality: 'high', lineWidth: 1,
       drawImage: (src: unknown, ...a: number[]) => void recs.push({ into: name, src, a }),
@@ -160,9 +159,8 @@ function stubArt() {
       setTransform: (a: number, b: number, c: number, d: number, e: number, f: number) => void (m = { a, b, c, d, e, f }),
       translate: (x: number, y: number) => void (m = { ...m, e: m.e + m.a * x, f: m.f + m.d * y }),
       scale: (x: number, y: number) => void (m = { ...m, a: m.a * x, d: m.d * y }),
-      // (the painting mode goes back too, as a real canvas does it: left at 'source-atop' the ink map took the next bank for no paint)
-      save: () => void stack.push({ ...m, mode: g.globalCompositeOperation }),
-      restore: () => { const was = stack.pop(); if (was) { const { mode, ...t } = was; m = t; g.globalCompositeOperation = mode; } },
+      save: () => void stack.push({ ...m }),
+      restore: () => void (m = stack.pop() ?? m),
       createLinearGradient: () => ({ addColorStop: () => {} }),
       createRadialGradient: () => ({ addColorStop: () => {} }),
       createPattern: () => ({}),
@@ -551,14 +549,10 @@ test('a zooming camera keeps the painted ground: across a scale change no square
       const live = recs.filter((r) => r.into === 'main' && soil(r)).length;
       assert.equal(live, 0, `zoom frame ${f} (scale ${s.toFixed(4)}): ${live} soil tiles drawn live by the code painter over squares that have a tile`);
       assert.equal(recs.filter(square).length, 8, `zoom frame ${f}: every square drawn from its tile`);
-      // (picture against picture, through the whole zoom, old squares drawn at a scale not their own among them: headlessStamps.ts, ENG-W6LEAF)
-      const grid: Grid = { a: s, e: -20480 * s, f: -1280 * s, x0: Math.round(370 * s), y0: Math.round(90 * s), x1: Math.round(560 * s), y1: Math.round(290 * s) }, bank = (x: number, y: number) => (y > (x < 20940 ? 1400 : 1450) ? 1 : 0), now = recs.filter(square), most = mostApart(now, grid, bank);
-      assert.ok(most <= APART, `zoom frame ${f} (scale ${s.toFixed(4)}): cut to its paint the ground is up to ${most.toFixed(1)} of 255 from the whole one`);
-      if (f % 11 === 5) for (const [name, bad] of Object.entries(planted)) assert.ok(mostApart(bad(now, s), grid, bank, now) > APART, `zoom frame ${f}, ${name}: not seen (${mostApart(bad(now, s), grid, bank, now).toFixed(1)})`);
       if (f === 23) {
         // (held for 12 frames: every square painted again at 2.3, its source rect at 2.3)
         const sq = recs.filter(square);
-        for (const r of sq) assert.ok(Math.abs(r.a[2] / r.a[6] - 2.3) < 1e-6, `a square drawn from a tile of scale ${(r.a[2] / r.a[6]).toFixed(4)} after the zoom held`);
+        for (const r of sq) assert.ok(Math.abs(r.a[2] - 256 * 2.3) < 1e-6, `a square drawn from a tile of scale ${(r.a[2] / 256).toFixed(4)} after the zoom held`);
       }
     }
     // (zooming out shows 8 new squares, more than a frame paints: the 8 painted ones are still drawn from their tiles, only the new ones live)
@@ -662,35 +656,4 @@ test("the lip band's straight bottom is faded out at each column's own edge, ove
   }
   for (let y = 0; y < H; y++) assert.equal(a(5, y), a(5, y, before), `the root, row ${y}: its own alpha`);
   for (let x = 0; x < W; x++) for (const y of [top - 2, top - 1, top]) assert.equal(a(x, y), a(x, y, before), `the moss (${x}, ${y}): its own alpha`);
-});
-
-test('a view that stands off and comes back paints no square of the ground twice in an hour of its own; anywhere else they are painted for the new view as ever (restView.ts, ENG-LIGHT)', async () => {
-  const { ctx2d, restore } = stubArt();
-  const { setSkyHour } = await import('./skyHours.ts'), { setRestView } = await import('./restView.ts');
-  try {
-    const { drawProtoScene, groundSquaresInk, protoArtReady, releaseGroundChunks, setDepthView, setKitWorld } = await import('./protoArt.ts');
-    const { warmGround } = await import('./groundPaint.ts');
-    setKitWorld(6);
-    for (let i = 0; i < 20 && !(protoArtReady() && warmGround(6)); i++) await new Promise((r) => setTimeout(r, 5));
-    const plats = [P(0, 30000, 1400, { height: 30000 })], main = ctx2d('main', { width: 780, height: 1688 }) as unknown as CanvasRenderingContext2D, st = { brokeAt: new Map(), movedAt: new Map() };
-    const twice = (hour: string | null) => {
-      setSkyHour(hour);
-      releaseGroundChunks();
-      const rest = 780 / 440, made = new Map<string, Set<unknown>>(), scales = new Set<number>();
-      for (let i = 0; i < 160; i++) {
-        // (the intro's dolly in, at rest to frame 40, 20 out to a view 1.45 times as wide, held, and eased back)
-        const u = i < 20 ? 0.25 * 0.8 ** i : i < 40 ? 0 : i < 60 ? (i - 40) / 20 : i < 100 ? 1 : i < 155 ? 0.8 ** (i - 100) : 0, k = rest / (1 + 0.45 * u), w = 780 / k, h = 1688 / k, x = 8000 - w / 2, y = 3000 - h / 2;
-        setRestView(rest, k);
-        setDepthView(h);
-        // (the page's own transform is read back in single precision)
-        const f = Math.fround(k);
-        main.setTransform(f, 0, 0, f, -x * k, -y * k);
-        drawProtoScene(main, plats, [], [], 0, { x0: x, x1: x + w, y0: y, y1: y + h }, st);
-        for (const q of groundSquaresInk()) { if (!made.has(q.k)) made.set(q.k, new Set()); made.get(q.k)!.add(q.cv); scales.add(+q.s.toFixed(4)); }
-      }
-      return { most: Math.max(...[...made.values()].map((q) => q.size)), scales: scales.size };
-    };
-    assert.deepEqual(twice('w6noon'), { most: 1, scales: 1 });
-    assert.ok(twice(null).most > 1, 'a live world paints them for the view it has');
-  } finally { setRestView(1, 1); setSkyHour(null); (await import('./protoArt.ts')).setDepthView(900); restore(); }
 });

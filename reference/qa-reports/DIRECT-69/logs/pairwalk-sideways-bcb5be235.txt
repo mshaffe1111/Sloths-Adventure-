@@ -1,5 +1,0 @@
-69 6-9 sideways {"frames":2826,"W":28382,"H":1500,"tall":false,"canvas":[1688,780]}
-43 4-3 sideways {"frames":2106,"W":21000,"H":2000,"tall":false,"canvas":[1688,780]}
-sideways 69 6-9 x1: middle 32.6 p95 51.6 worst 134.8 ms (2832 frames, every one drawn at 1688x780@q0) | over 33.4: 1338 | over 50: 181 | over 85: 12 at x854,y1034 85.3; x3153,y972 134.8; x5708,y1016 92.3; x7580,y854 109.7; x7589,y854 91.4; x9888,y1270 85.7; x9898,y1240 123.3; x9936,y1120 103.3 | to 69: 1.000x middle, 1.000x p95
-sideways 43 4-3 x1: middle 28.2 p95 43.2 worst 67.4 ms (2832 frames, every one drawn at 1688x780@q0) | over 33.4: 915 | over 50: 38 | over 85: 0 | to 69: 0.865x middle, 0.837x p95
-EXIT 0
