@@ -34,6 +34,14 @@ export class BrowRoom {
     this.run.three.forEach((q, i) => { q.x = Math.min(x, -BROW.half) - 34 * (i + 1); });
     this.coming = { all: 0, alone: 0 }; this.ledge = 0;
   }
+  /** a life lost here: from the beginning, on the ledge. It is out again, at once, or he would come back over the dark; and the face lies as it lay */
+  again(host: PieceHost) {
+    const l = host.platforms.find((q) => q.id === this.at.ledge), f = host.platforms.find((q) => q.id === this.at.plat);
+    if (l) l.broken = false;
+    if (f) f.y = this.at.y;
+    host.player.facing = 1;
+    this.enter(host.easy, host.player.x - this.at.x);
+  }
   private begins(dt: number, host: PieceHost, x: number, on: boolean): boolean {
     const w = this.coming, s = this.run, l = host.platforms.find((q) => q.id === this.at.ledge);
     if (w) {
