@@ -1,0 +1,16 @@
+const W='/tmp/claude-0/s/827842345022/scratchpad/j9/'; await import(W+'src/game/headlessDom.ts'); const { setDifficulty } = await import(W+'src/game/difficulty.ts'); const { RealPlay } = await import(W+'src/game/realPlay.ts');
+for (const set of ['normal','easy']) {
+  setDifficulty(set as any); const s: any = new RealPlay('7-8', 1); s.safe = false; s.useRealInput?.();
+  const w = s.e.pieces.find((q: any) => q.kind === 'ways'), r = w.rows[0], run = w.runs[0], rank = (id: string) => r.stands.findIndex((q: any) => q.id === id), n = rank('s14'), st = r.stands[n];
+  Object.assign(run, { at: st.id, doing: 'waits', eyes: 1, woken: 0, seen: 9, x: st.x, y: st.floor }); r.stones.forEach((k: any, j: number) => { if (rank(k.by) <= n) Object.assign(run.stones[j], { out: 1, good: true }); }); r.treads.forEach((k: any, j: number) => { if (rank(k.by) < n) run.treads[j].done = true; });
+  r.changes.forEach((c: any, j: number) => { if (c.shut && rank(c.to) <= n) run.shut[j] = 1; }); r.lifts.forEach((l: any, j: number) => { const k = l.through.indexOf(st.id); run.liftY[j] = r.stands.find((q: any) => q.id === (k >= 0 ? l.through[k] : rank(l.through[0]) < n ? l.through.at(-1) : l.through[0])).floor; });
+  // from the top step of the stone (S14), by real pads: hop to the floor (its right end), hop up the stair, over the top
+  const say = (t: string) => console.log(set, t, 'x', Math.round(s.p.x), 'y', Math.round(s.p.y), s.p.grounded ? 'stands' : 'air', 'friend', run.at, run.doing, 'treads', run.treads.filter((q: any) => !Number.isNaN(q.heard) && !q.done).length, 'end', run.end, 'lift', Math.round(run.liftY.at(-1)));
+  s.stand(690, 915); s.frame({}); s.frame({}); say('on the stone');
+  // one hop: thumb held `hold` frames, stick to the aim; the first of a few ways that lands there (each from the same standing place)
+  const hop = (x: number, y: number) => { const x0 = s.p.x, y0 = s.p.y; for (const wait of [0, 4, 8, 12]) for (const back of [0, 1]) for (const hold of [30, 20, 14, 10]) { s.stand(x0, y0); for (let i = 0; i < 3; i++) s.frame({}); let n = 0; do { const d = x - s.p.x; s.frame({ ...(n >= wait ? (d > 8 ? { right: true } : d < -8 ? { left: true } : {}) : {}), press: n === 0 || (!!back && n === 13), jump: n < hold }); n++; } while (n < 100 && !(n > 4 && s.p.grounded)); if (Math.abs(s.p.y - y) < 3) { for (let i = 0; i < 4; i++) s.frame({}); say(`hop to ${x},${y} (wait ${wait}, held ${hold})`); return true; } } say(`no hop to ${x},${y}`); return false; };
+  hop(578, 800) && hop(640, 720) && hop(560, 640) && hop(640, 560) && hop(545, 480) && hop(640, 400);
+  for (let i = 0; i < 240; i++) s.frame(s.p.x < 945 ? { right: true } : {}); say('walks right, over the wall'); for (let i = 0; i < 300; i++) s.frame({}); say('10 s later');
+  // what he can do there: everything a thumb has, 60 s
+  let best = 1e9; const xs = [1e9, -1e9]; for (let i = 0; i < 1800; i++) { const d = Math.floor(i / 45) % 2 ? 1 : -1; s.frame({ [d > 0 ? 'right' : 'left']: true, press: i % 30 === 0, jump: i % 30 < 20 } as any); best = Math.min(best, s.p.y); xs[0] = Math.min(xs[0], s.p.x); xs[1] = Math.max(xs[1], s.p.x); } say(`a minute of everything: highest y ${Math.round(best)}, x ${xs.map(Math.round)}`);
+}

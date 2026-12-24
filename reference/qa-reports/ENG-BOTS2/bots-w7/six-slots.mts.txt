@@ -1,0 +1,11 @@
+const W='/tmp/claude-0/s/827842345022/scratchpad/j9/'; await import(W+'src/game/headlessDom.ts'); const { setDifficulty } = await import(W+'src/game/difficulty.ts'); const { RealPlay } = await import(W+'src/game/realPlay.ts');
+const S: Array<[number, number, 1|-1, number, number, number]> = [[970,1060,-1,4850,4790,5],[920,990,-1,4565,4475,6],[925,995,1,4385,4325,7],[910,990,1,3045,2955,10],[740,780,-1,1280,1170,13],[560,640,1,5565,5450,4]];
+for (const set of ['normal','easy']) for (const [x0,x1,d,y,up,i] of S) for (const out of [true]) for (const slow of [false, true]) {
+  setDifficulty(set as any); const s: any = new RealPlay('7-8', 1); s.safe = false; s.useRealInput?.();
+  const w = s.e.pieces.find((q: any) => q.kind === 'ways'), r = w.rows[0], run = w.runs[0], rank = (id: string) => r.stands.findIndex((q: any) => q.id === id), n = rank(`s${i}`), st = r.stands[n];
+  Object.assign(run, { at: st.id, doing: 'waits', eyes: 1, woken: 0, seen: 9, x: st.x, y: st.floor }); r.stones.forEach((k: any, j: number) => { if (rank(k.by) < n || (out && k.by === st.id)) Object.assign(run.stones[j], { out: 1, good: true }); });
+  r.changes.forEach((c: any, j: number) => { if (c.shut && rank(c.to) <= n) run.shut[j] = 1; }); r.lifts.forEach((l: any, j: number) => { const k = l.through.indexOf(st.id); run.liftY[j] = r.stands.find((q: any) => q.id === (k >= 0 ? l.through[k] : rank(l.through[0]) < n ? l.through.at(-1) : l.through[0])).floor; });
+  const h0 = s.hearts ?? s.e.hearts; s.stand(d > 0 ? x1 - 40 : x0 + 40, y); s.frame({}); s.frame({}); const y0 = s.p.y; let left = -1, land = -1, t = 0;
+  for (; t < 400; t++) { s.frame(slow && (left >= 0 || t % 6 > 1) ? {} : d > 0 ? { right: true } : { left: true }); if (left < 0 && !s.p.grounded) left = s.p.x; if (left >= 0 && s.p.grounded) { land = s.p.y; break; } }
+  console.log(set, `flight ${i}`, slow ? 'inching' : 'walking', 'from', Math.round(y0), 'walks', d > 0 ? 'right' : 'left', 'leaves x', Math.round(left), 'lands y', Math.round(land), 'x', Math.round(s.p.x), 'fell', Math.round(land - y0), 'hearts', h0, s.hearts ?? s.e.hearts, 'diff', s.e.difficulty ?? s.difficulty);
+}
