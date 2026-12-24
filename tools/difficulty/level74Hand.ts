@@ -80,6 +80,9 @@ function* rides74(q: Q, who: Who74, seed: number): Generator<Pad, void, void> {
         if (me.asleep && o.asleep === false && !o.bed && o.k === me.k - 1) { yield {}; if (!o.after) since = 0; continue; }
         if (over && since > says) { const d = Math.sign(o.x - me.x); yield { right: d > 0, left: d < 0, jump: true, press: (since - says) % 12 === 1 }; continue; }
         if (me.asleep && since > says) lean = wayOn(q, me, me.k);
+      } else if (me.asks) {
+        // (it waits for a word, and that is for this floor: toward the friend who sleeps there, else its open end)
+        lean = since > says ? wayOn(q, me, me.k, h.fetch) * (wrong ? -1 : 1) : 0;
       } else if (me.friend !== null) lean = since > says ? ((h.fetch && !(h.here && wrong) ? me.friend > me.x : f.way > 0) ? 1 : -1) * (wrong && !h.here ? -1 : 1) : 0;
       else if (me.asleep) lean = since > says ? wayOn(q, me, me.k) : 0;
       else if (since > says && !waits) lean = path[me.k + 1] ? (h.here && rnd() < 0.5 ? f.way : wayOn(q, me, me.k + 1, h.fetch)) * (wrong ? -1 : 1) : 0;

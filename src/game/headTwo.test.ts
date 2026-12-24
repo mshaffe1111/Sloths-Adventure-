@@ -47,11 +47,11 @@ test('IT NEVER COMES DOWN ON ITS FELLOW: it waits at the edge till there is room
   });
 });
 
-test('WHERE ITS FRIEND SLEEPS the one he rides stops, and looks at him for a breath: his lean now is for THIS floor; with none it goes on its way. Whoever comes down half on a sleeper comes down beside him, and that is a bump', () => {
+test('WHERE ITS FRIEND SLEEPS the one he rides stops, and looks at him for a breath: his lean now is for THIS floor; with none it lies there and asks. Whoever comes down half on a sleeper comes down beside him, and that is a bump', () => {
   for (const s of BOTH) onHeads('ride', s, () => {
     const down = () => { const q = laid('ride', [2, 200], [3, -HEAD.shut], { two: true }); assert.ok(q.wait(() => q.a.k === 3 && !q.a.air, 4)); assert.equal(q.a.friend, q.b.x); return q; }, breath = HEAD.breath[s], toward = (q: ReturnType<typeof down>) => (q.b.x > q.a.x ? { right: true } : { left: true });
-    // (nothing said: a breath, and on its way, which was the open end)
-    const no = down(); let t = 0; while (Math.abs(no.a.vx) < 1 && t < 5) { no.frame(); t += 1 / 30; } assert.ok(Math.abs(t - breath) < 0.2, `${s}: ${t.toFixed(2)} s`); no.go(1); assert.ok((no.a.x - no.k.row.path[3].x) * no.a.way > 20 && no.did('meet') === 0);
+    // (nothing said: a breath, and then it waits for a word, however long; away from him, and it goes on its way)
+    const no = down(); let t = 0; while (!no.a.asks && t < 5) { no.frame(); t += 1 / 30; } assert.ok(Math.abs(t - breath) < 0.2, `${s}: ${t.toFixed(2)} s`); no.go(20); assert.ok(no.a.k === 3 && no.a.asks && no.did('meet') === 0); no.go(breath + 1, no.a.way > 0 ? { right: true } : { left: true }); assert.ok((no.a.x - no.k.row.path[3].x) * no.a.way > 20 && no.did('meet') === 0);
     // (a lean toward him, at once or late: over to him, and he wakes)
     for (const after of [0.2, breath - 0.4]) { const q = down(); q.go(after); q.frame(toward(q)); assert.equal(q.a.friend, null); assert.ok(q.wait(() => q.did('meet') === 1, 3) && !q.b.asleep, `${s}, after ${after} s`); }
     // (a thumb held on since the floor before is no answer)
@@ -75,11 +75,11 @@ test('THEY KNOW EACH OTHER after the first bump: every other one costs a second,
   }
 });
 
-test('DOWN THROUGH THE HOLE, and no word from him: it goes for the open end of the floor under it, from whichever side it rolled in; his word there counts all the same; down over an edge it keeps its way', () => {
+test('DOWN THROUGH THE HOLE, and no word from him: the one he is not on goes for the open end of the floor under it, from whichever side it rolled in, the one he rides asks there; his word counts all the same; down over an edge the empty one keeps its way', () => {
   for (const way of [1, -1] as const) for (const from of [-200, 200]) for (const word of [0, 1, -1] as const) for (const easy of [true, false]) {
     const row: HeadRow = { path: [{ x: 1000, y: 500, way: 1, land: { beds: [800, 1200], rest: 1000 } }, { x: 1000, y: 845, way }, { x: 1000 + way * 350, y: 1190, way: 1 }], end: { x: 2000, y: 1535 } }, b = new Ball(row, easy);
-    Object.assign(b, { asleep: false, x: 1000 + from }); b.leaves(0); for (let i = 0; i < 400 && !(b.k === 1 && !b.air); i++) b.step(1 / 30, i === 3 ? word : 0);
-    assert.equal(b.k, 1); assert.equal(b.dir, word || way, `${from} ${word}`); if (word) continue; let n = 0; while (!(b.y > 1100 && !b.air) && n++ < 400) b.step(1 / 30, 0); assert.ok(n < 400); assert.equal(b.dir, way);
+    Object.assign(b, { asleep: false, x: 1000 + from }); b.leaves(0); for (let i = 0; i < 400 && !(b.k === 1 && !b.air); i++) b.step(1 / 30, i === 3 ? word : 0, false, { alone: !word });
+    assert.equal(b.k, 1); assert.equal(b.dir, word || way, `${from} ${word}`); if (word) continue; let n = 0; while (!(b.y > 1100 && !b.air) && n++ < 400) b.step(1 / 30, 0, false, { alone: true }); assert.ok(n < 400); assert.equal(b.dir, way);
   }
 });
 
@@ -133,15 +133,15 @@ test('A LANDING: a word, and it goes to that bed; none, and it lies down on its 
   });
 });
 
-test('THE FACE: a bed opens its eye a breath later; both open together, and the mouth opens; too far apart, and it yawns, both sleep in the middle, and the next time an eye stays open longer', () => {
+test('THE FACE: a bed opens its eye a breath later; ONCE BOTH ARE HOME he cannot breathe any more, however far apart they came, and it opens as fast as every landing; one home too long alone, and it yawns, both sleep in the middle, and the next time an eye stays open longer', () => {
   for (const s of BOTH) onHeads('hard', s, () => {
     const K = 3, stay = TWO.eye[s], breath = HEAD.breath[s], apart = (d: number) => {
       const q = laid('hard', [K, 0], [K, 0]), l = q.k.pair.landings[0], L = q.k.row.path[K].land!; Object.assign(q.a, { x: L.beds[0], bed: true }); Object.assign(q.b, { x: place(L, 1), asleep: true, look: 0 }); const t0 = q.r && q.k.log.length; void t0;
-      let t = 0, eye = NaN; while (t < d) { q.frame(); t += 1 / 30; if (Number.isNaN(eye) && l.eyes[0] > 0) eye = t; } if (!l.misses) Object.assign(q.b, { x: L.beds[1], asleep: false, bed: true }); while (!l.open && !l.misses && t < 14) { q.frame(); t += 1 / 30; if (Number.isNaN(eye) && l.eyes[0] > 0) eye = t; } return { q, l, L, eye }; };
-    const ok = apart(stay - 0.2); assert.ok(ok.l.open && Math.abs(ok.eye - breath) < 0.12, `${s}: its eye after ${ok.eye.toFixed(2)} s`);
-    const no = apart(stay + 0.25); assert.ok(no.l.misses === 1 && !no.l.open); assert.ok(no.q.wait(() => no.q.a.asleep && no.q.b.asleep, 3)); assert.deepEqual([no.q.a.x, no.q.b.x], [place(no.L, 0), place(no.L, 1)]); assert.equal(no.q.k.pair.stays(no.l), stay + TWO.eye.more); assert.equal(no.q.r.p.hp, 5, 'no heart');
+      let t = 0, eye = NaN; while (t < d) { q.frame(); t += 1 / 30; if (Number.isNaN(eye) && l.eyes[0] > 0) eye = t; } if (!l.misses) Object.assign(q.b, { x: L.beds[1], asleep: false, bed: true }); while (!l.open && !l.misses && t < 14) { q.frame(); t += 1 / 30; if (Number.isNaN(eye) && l.eyes[0] > 0) eye = t; } return { q, l, L, eye, open: t }; };
+    for (let d = 0; d <= breath + stay - 0.15; d += 0.3) { const q = apart(d); assert.ok(q.l.open && !q.l.misses, `${s}: ${d.toFixed(1)} s apart`); const b = q.q.k.log.filter((e) => e.what === 'opens')[0].t; void b; assert.ok(q.open - d < TWO.opens + 0.15, `${s}: ${(q.open - d).toFixed(2)} s after the second`); if (d > breath + 0.1) assert.ok(Math.abs(q.eye - breath) < 0.12, `${s}: its eye after ${q.eye.toFixed(2)} s`); }
+    const no = apart(breath + stay + 0.25); assert.ok(no.l.misses === 1 && !no.l.open); assert.ok(no.q.wait(() => no.q.a.asleep && no.q.b.asleep, 3)); assert.deepEqual([no.q.a.x, no.q.b.x], [place(no.L, 0), place(no.L, 1)]); assert.equal(no.q.k.pair.stays(no.l), stay + TWO.eye.more); assert.equal(no.q.r.p.hp, 5, 'no heart');
     // (the other is not here at all: the eye shuts again by itself, and is shut when the other lies in at last)
-    const q = laid('hard', [1, -HEAD.shut], [K, 0], { one: true }), l = q.k.pair.landings[0], L = q.k.row.path[K].land!; Object.assign(q.b, { x: L.beds[1], bed: true }); assert.ok(q.wait(() => l.eyes[1] > 0.9, 4)); q.go(stay + 0.4); assert.ok(l.eyes[1] === 0 && !l.misses && q.b.bed); Object.assign(q.a, FREE, { k: K, x: L.beds[0], y: q.b.y, bed: true }); q.wait(() => l.open || l.misses > 0, 9); assert.ok(l.misses === 1 && !l.open);
+    const q = laid('hard', [1, -HEAD.shut], [K, 0], { one: true }), l = q.k.pair.landings[0], L = q.k.row.path[K].land!; Object.assign(q.b, { x: L.beds[1], bed: true }); assert.ok(q.wait(() => l.eyes[1] > 0.9, 4)); q.go(stay + 0.4); assert.ok(l.eyes[1] === 0 && !l.misses && q.b.bed); Object.assign(q.a, FREE, { k: K, x: L.beds[0], y: q.b.y, bed: true }); q.wait(() => l.open || l.misses > 0, 9); assert.ok(l.open && !l.misses, 'both home at last: open');
   });
 });
 

@@ -3100,6 +3100,8 @@ export class GameEngine {
       const aimedAway = toward !== 0 && (lean === -toward || steer === -toward);
       const movingToward = toward !== 0 && p.vx * toward > 20;
       wantGrab = p.grounded ? !aimedAway : movingToward || !aimedAway;
+      // (one beside a place he jumps about in: only straight up, READ-1 on 7-4)
+      if (nearTreeVine.straight && (steer || (st.jumpLean ?? 0) || Math.abs(p.vx) > 90)) wantGrab = false;
     }
     const onRope = (this.dug && this.dugMove(dt, this.input.state.up || this.upIntent > 0)) || (this.clawRoots.length > 0 && this.clawMove(dt)) || this.updateRope(dt);
     this.updateRopeLoad(dt);
@@ -3519,7 +3521,7 @@ export class GameEngine {
           if (Math.abs(p.vx) <= PHYS.groundDec * dt) p.vx = 0;
           else p.vx -= Math.sign(p.vx) * PHYS.groundDec * dt;
         } else {
-          p.ducking = !!this.w5?.rude?.creeping; // (ENG-W5G: under a World 5 cloth he creeps, low: the only floor creep there is)
+          p.ducking = !!this.w5?.rude?.creeping || (p.grounded && this.pieces.some((q) => q.ducksHim?.())); // (ENG-W5G: under a World 5 cloth he creeps, low: the only floor creep there is; or a piece has him duck by himself: 7-4's first club)
 
           // the fog only decides the take-off: awake when he leaves the ground means the whole flight is awake (so a cloud that wakes
           // mid-jump can never drop him into the gap; it only weighs on jumps that start inside it)

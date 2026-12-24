@@ -74,8 +74,8 @@ test('THE BOTTOM: both bodies whole, any hand goes up by their palms and their v
 test("his five lines, the lead's words to the letter, each once and on its moment", () => {
   assert.deepEqual(SAYS_74.map((q) => q[1]), ['Lean now, for the next floor.', 'No, no. My fault.', 'Oh. There are two of you.', "Somebody's still up there.", 'Both at the same time.']);
   const heard = new Set<string>();
-  for (const seed of [1, 3, 5]) {
-    const r = open74('normal'), h = hand74(r, 'normal', 'child', seed), e = r.e as unknown as { exitOn: boolean };
+  for (const [who, seed] of [['child', 1], ['child', 3], ['never', 1], ['never', 2], ['never', 3]] as const) {
+    const r = open74('normal'), h = hand74(r, 'normal', who, seed), e = r.e as unknown as { exitOn: boolean };
     for (let t = 0; t < 27000 && !e.exitOn; t++) r.frame(h.pad());
     const said = r.said.map((q) => q.text).filter((t) => SAYS_74.some((q) => q[1] === t)); assert.equal(new Set(said).size, said.length, `twice: ${said.join(' | ')}`); for (const t of said) heard.add(t);
   }
@@ -104,4 +104,24 @@ test("ON A BRAND-NEW SAVE NO BEGINNER'S LESSON COMES WHILE A HEAD CARRIES HIM: h
   e.lessonSeen = new Set(); e.callbacks.onLesson = (id) => { (k.carries() ? on : off).push(id); };
   let rode = 0; for (let t = 0; t < 27000 && !e.exitOn; t++) { r.frame(h.pad()); rode += Number(k.carries()); }
   assert.ok(e.exitOn); assert.ok(rode > 60 * 30, `${rode / 30} s on them`); assert.deepEqual(on, []); assert.ok(off.length > 0, 'and on his own feet they still come');
+});
+
+test('IT DOES NOT PLAY ITSELF (READ-1; the lead, 12-23): with no thumb for a minute he has not got past the second floor, whether he woke the head and let go, or held on till he was on it, both settings', () => {
+  for (const s of BOTH) for (const held of [0, 4, 45]) {
+    const r = open74(s), k = headOf(r); for (let t = 0; k.on !== 'on' && t < 90; t++) r.frame({ right: true });
+    for (let i = 0; i < 6; i++) r.frame({}); for (let i = 0; i < held; i++) r.frame({ right: true }); for (let i = 0; i < 60 * 30; i++) r.frame({});
+    assert.ok(k.ball.k <= 1 && k.on === 'on', `${s}, ${held} frames: floor ${k.ball.k + 1}`); assert.equal(k.ball.asks, held > 0);
+  }
+});
+
+test('THE VINE INTO A LANDING lets him jump past it: a jump with any lean to a side goes by, straight up takes it', () => {
+  for (const s of BOTH) {
+    const M = (level74Layout(s), MARKS_74[s]);
+    for (const L of M.landings) {
+      const v = M.vines.find((q) => q.bottom < L.y && q.bottom > L.y - 20)!; assert.equal(v.straight, true);
+      const goes = (x: number, pad: (t: number) => object) => { const r = open74(s); const p = r.p as unknown as { climbing: boolean }; r.stand(x, L.y); for (let t = 0; t < 40; t++) { r.frame(pad(t)); if (p.climbing) return true; } return false; };
+      for (const d of [-1, 1] as const) for (const from of [160, 110, 60, 20]) for (const again of [8, 14, 99]) assert.equal(goes(v.x - d * from, (t) => ({ right: d > 0, left: d < 0, jump: true, press: t === 6 || t === 6 + again, up: t >= 6 })), false, `${s}, ${d} from ${from}, again ${again}`);
+      assert.equal(goes(v.x + 4, (t) => ({ up: true, jump: t > 0, press: t === 1 })), true, `${s}: straight up`);
+    }
+  }
 });

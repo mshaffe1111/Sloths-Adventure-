@@ -41,7 +41,8 @@ export class HeadPiece implements StagePiece {
   private free = false; private ran = 0; /** the one he has just hopped off (-1: none) */ private loose = -1; private away = 0; private cost = false; private lone = 0; private readonly gone: number[]; private readonly taken: [boolean, boolean] = [false, false];
   private bits: Bit[] = [];
   /** the bar of this floor: he is over it now; it is behind him, or has had him */
-  private over = false; private met = -1;
+  private over = false; private met = -1; /** he has been shown how: he ducked under one */ private shown = false; /** each club on its rope: how far out it swings (rad), and how fast; it is held out while he is brought up again under it */
+  private readonly swing = new Map<number, { a: number; v: number }>();
 
   constructor(readonly row: HeadLaid, platforms: readonly Platform[], private readonly easy: boolean) {
     loadTwoHeads(); loadHeadRound(); this.pair = new Pair(row, easy); this.layers = row.second ? ['world', 'front', 'screen'] : ['world', 'front'];
@@ -116,11 +117,13 @@ export class HeadPiece implements StagePiece {
       p.x = this.from.x + (b.x - this.from.x) * u; p.y = this.from.y + (b.top - this.from.y) * u - 54 * Math.sin(u * Math.PI); p.vx = p.vy = 0; p.grounded = false;
       if (u >= 1) { this.mount(host, this.who); this.say('home', host); }
     }
+    for (const [k, q] of this.swing) { const out = k === this.met && (this.on === 'off' || this.on === 'up'); q.v += ((out ? Math.sign(q.a || 1) * 1.25 : 0) - q.a) * 26 * dt; q.v *= Math.exp(-dt * (out ? 6 : 1.6)); q.a += q.v * dt; }
     // their eyes: one opens as he comes down on it; both, once he has leaned; and they go where he leans at once
     const blink = this.t % HEAD.blink < 0.14;
     L.forEach((q, n) => {
-      const w = this.looks[n], mine = n === this.who && this.on !== 'waits' && this.on !== 'done', shut = blink || q.bed || q.ended || q.asleep, want = q.asleep && mine ? [this.t % 5 < 1.6 ? 0.55 : 0, 0] : !P.two && (this.on === 'waits' || this.on === 'done') ? [0, 0] : [shut ? 0 : 1, shut ? 0 : 1];
-      for (const i of [0, 1]) w.open[i] += (want[i] - w.open[i]) * Math.min(1, dt * (blink ? 30 : 9)); const to = q.friend !== null ? Math.sign(q.friend - q.x) : q.look; w.look += (to - w.look) * Math.min(1, dt * 16);
+      const w = this.looks[n], mine = n === this.who && this.on !== 'waits' && this.on !== 'done', shut = blink || q.bed || q.ended || q.asleep, want = q.asks ? [blink ? 0 : 0.5, blink ? 0 : 0.5] : q.asleep && mine ? [this.t % 5 < 1.6 ? 0.55 : 0, 0] : !P.two && (this.on === 'waits' || this.on === 'done') ? [0, 0] : [shut ? 0 : 1, shut ? 0 : 1];
+      for (const i of [0, 1]) w.open[i] += (want[i] - w.open[i]) * Math.min(1, dt * (blink ? 30 : 9)); const to = q.friend !== null ? Math.sign(q.friend - q.x) : q.asks ? (this.t % 2.4 < 1.2 ? 1 : -1) : q.look; // (which way? it looks to the one side and to the other)
+      w.look += (to - w.look) * Math.min(1, dt * 16);
     });
     if (P.two && this.riding && P.missed(this.who)) this.looks[this.who].sorry = Math.max(0.5, this.looks[this.who].sorry);
     if (P.two) this.alone(dt, host);
@@ -138,6 +141,7 @@ export class HeadPiece implements StagePiece {
     else if (e === 'meet') { for (const q of this.looks) { q.press = 0.6; q.oh = 1; } if (loud > 0.3) host.shake(0.2); sound.playLand(loud); this.dust((this.pair.balls[0].x + this.pair.balls[1].x) / 2, b.y + 10, 6); host.moment?.(HEAD_MOMENTS.met); }
     else if (e === 'goes' || e === 'turns') { if (loud > 0.4) sound.playPuzzle('lift'); }
     else if (e === 'bed') { w.press = 0.8; w.glad = 1; host.shake(0.12); sound.playStoneHears(); this.dust(b.x, b.y + HEAD.r, 4); }
+    else if (e === 'asks') sound.playHeadCall(n, loud * 0.5);
     else if (e === 'after') { w.oh = 1; if (loud > 0.15) sound.playHeadCall(n, loud); }
     else if (e === 'eye') sound.playPuzzle('lift');
     else if (e === 'yawn') { sound.playStoneSigh(); host.shake(0.2); if ((this.pair.landings.find((l) => l.k === b.k)?.misses ?? 0) >= 2) host.moment?.(HEAD_MOMENTS.missed); }
@@ -187,28 +191,37 @@ export class HeadPiece implements StagePiece {
   /** (a floor over him is a roof) */
   private roof(p: PieceHost['player']) { if (p.vy < 0) for (const q of this.roofs) if (p.x > q.x - 8 && p.x < q.x + q.width + 8 && q.y < p.y - TALL && q.y + q.height > p.y - TALL - 8) { p.vy = 0; break; } }
   private mount(host: PieceHost, n: 0 | 1) { this.who = n; this.on = 'on'; this.offT = 0; this.looks[n].press = 0.5; this.say('on', host); const p = host.player; p.y = this.ball.top; p.vy = 0; p.grounded = true; }
-  /** the bar over this floor's open way: it goes under; he is over it, or it has him off */
+  /** THE CLUB that hangs over this floor's open way, on its rope: the head goes under it, and he ducks (his thumb down, as under the slide's low beam), or hops, and it swings away before him. The first one he
+   *  ever meets he ducks by himself, thumb or none: so he has seen how, where it hangs. Whoever does nothing is off, no heart; it has swung out, and hangs there till he is up again and past (READ-1: "now it doesn't?") */
   private bar(host: PieceHost) {
     const b = this.ball, f = this.row.path[b.k], p = host.player;
-    if (b.air || !f?.bar || this.met === b.k) return;
-    const d = Math.abs(b.x - (f.x + f.way * f.bar));
+    this.ducksNow = false; if (b.air || !f?.bar || this.met === b.k) return;
+    const x = f.x + f.way * f.bar, d = Math.abs(b.x - x), way = Math.sign(b.vx || 1), push = (v: number) => { const q = this.swing.get(b.k) ?? { a: 0, v: 0 }; q.v += way * v; this.swing.set(b.k, q); };
+    this.ducksNow = !this.shown && this.on === 'on' && d < HEAD.bar.shows;
     if (d < HEAD.bar.near) {
-      if (b.top - p.y >= HEAD.bar.feet) { this.over = true; return; }
+      const under = this.on === 'on' && (p.ducking || this.ducksNow);
+      if (under || b.top - p.y >= HEAD.bar.feet) { if (!this.over) push(under ? 1.6 : 4); this.over = true; return; }
       if (this.over) return;
-      this.met = b.k; this.on = 'off'; this.offT = 0; this.sits = NaN; this.looks[this.who].oh = 1; p.vx = -Math.sign(b.vx || 1) * HEAD.off.x; p.vy = -HEAD.off.y; p.x -= Math.sign(b.vx || 1) * 16; p.grounded = false; host.shake(0.2); sound.playBounce(); this.say('bar', host);
-    } else if (this.over) { this.over = false; this.met = b.k; this.say('over', host); }
+      push(9); this.met = b.k; this.on = 'off'; this.offT = 0; this.sits = NaN; this.looks[this.who].oh = 1; p.vx = -way * HEAD.off.x; p.vy = -HEAD.off.y; p.x -= way * 16; p.grounded = false; host.shake(0.2); sound.playBounce(); this.say('bar', host);
+    } else if (this.over) { this.over = false; this.shown = true; this.met = b.k; this.say('over', host); }
   }
+  private ducksNow = false;
+  ducksHim(): boolean { return this.ducksNow && this.riding; }
   private dust(x: number, y: number, n: number) { for (let i = 0; i < n; i++) this.bits.push({ x: x + (i - n / 2) * 15, y: y - 3, vx: (i - n / 2) * 46, vy: -90 - (i % 3) * 55, s: 5 + (i % 3) * 3, t: 0 }); }
   /** this floor whole, and where it comes down on the next one: if that one goes back, its open end is in the picture; if it goes on, its lamps run out of it that way. A landing: both its beds */
   private view(host: PieceHost, at: number, x: number, top: number, ended: boolean) {
     const v = host.view, f = this.row.path[Math.min(at, this.row.path.length - 1)], foot = top + 2 * HEAD.r;
     if (ended) { const h = this.row.homes; host.frame(h ? { x0: Math.max(Math.min(...h) - 90, x - 420), x1: Math.min(Math.max(...h) + 90, x + 420), y0: top - 130, y1: foot + 60 } : { x0: x - 160, x1: x + 380, y0: top - 130, y1: foot + 60 }); return; }
     // (who waits on the floor over a landing to be fetched is in the picture too)
-    if (f.land) { const up = this.pair.balls.some((q) => q.after && q.k === at - 1); host.frame({ x0: Math.min(...f.land.beds, f.x) - 100, x1: Math.max(...f.land.beds, f.x) + 100, y0: Math.min(top - 120, up ? this.row.path[at - 1].y - 2 * HEAD.r - 24 : f.y - (f.land.eyes ? 320 : 250)), y1: f.y + 70, wide: 2 }); return; }
+    // (both beds clear of the drawn buttons in the lower corners: sideways between the two of them, upright over them)
+    if (f.land) {
+      const up = this.pair.balls.some((q) => q.after && q.k === at - 1), [lo, hi] = [Math.min(...f.land.beds), Math.max(...f.land.beds)], tall = v.h > v.w, side = tall ? 100 : (hi - lo + 190) * 0.36 + 95;
+      host.frame({ x0: Math.min(lo - side, f.x - 100), x1: Math.max(hi + side, f.x + 100), y0: Math.min(top - 120, up ? this.row.path[at - 1].y - 2 * HEAD.r - 24 : f.y - (f.land.eyes ? 320 : 250)), y1: f.y + (tall ? (0.3 * v.h) / v.zoom : 70), wide: 2 }); return;
+    }
     const a = f.x - f.way * (shutOf(f) + 20), c = f.x + f.way * (HEAD.open + HEAD.past + HEAD.r); host.frame({ x0: Math.min(a, c), x1: Math.max(a, c), y0: top - 120, y1: foot + (v.h > v.w ? 480 : 345) });
   }
   respawn(host?: PieceHost) {
-    const k = this.pair.two && host ? this.floorOfFlag(host.player.y) : 0; this.free = false; this.ran = 0; this.loose = -1; this.on = 'waits'; this.met = -1; this.over = false; this.who = 0; this.taken[0] = this.taken[1] = false;
+    const k = this.pair.two && host ? this.floorOfFlag(host.player.y) : 0; this.free = false; this.ran = 0; this.loose = -1; this.on = 'waits'; this.met = -1; this.over = false; this.shown = false; this.swing.clear(); this.who = 0; this.taken[0] = this.taken[1] = false;
     if (k > 0) this.pair.putBack(k); else { this.pair = new Pair(this.row, this.easy); if (this.plug) this.plug.broken = false; }
     this.pair.landings.forEach((l, i) => { if (l.open) return; this.gone[i] = 0; if (this.traps[i]) this.traps[i].broken = false; });
     this.pair.balls.forEach((q, n) => { this.tops[n].broken = false; this.tops[n].x = q.x - WIDE / 2; this.tops[n].y = q.top; });
@@ -247,7 +260,7 @@ export class HeadPiece implements StagePiece {
       for (const q of [...P.balls].sort((c, d) => Number(c.n === this.who) - Number(d.n === this.who))) if (!this.taken[q.n] && sees(q.y)) { const w = this.looks[q.n]; this.one(ctx, q.n, q.x, q.y, q.turn, w); if (q.out >= 0 && !q.ended) drawBreath(ctx, q.x, q.y, q.out, q.look || 1); if (q.bed || (this.row.hollow !== undefined && !q.n && !q.k && q.asleep)) drawBed(ctx, q.x, q.floor().y, q.n, 0, 'front'); }
       return;
     }
-    this.row.path.forEach((f, k) => { if (f.bar && sees(f.y)) drawBar(ctx, f.x + f.way * f.bar, f.y - 2 * HEAD.r - 38, k ? this.row.path[k - 1].y + HEAD.slab : f.y - 300); });
+    this.row.path.forEach((f, k) => { if (f.bar && sees(f.y)) { const x = f.x + f.way * f.bar, from = k ? this.row.path[k - 1].y + HEAD.slab : f.y - 300; ctx.save(); ctx.translate(x, from); ctx.rotate(-(this.swing.get(k)?.a ?? 0)); drawBar(ctx, 0, f.y - 2 * HEAD.r - HEAD.bar.gap - 19 - from, 0); ctx.restore(); } });
     ctx.fillStyle = '#b9b9c1'; for (const q of this.bits) { ctx.globalAlpha = Math.max(0, 1 - q.t / 0.8); ctx.fillRect(q.x - q.s / 2, q.y - q.s / 2, q.s, q.s); } ctx.globalAlpha = 1;
   }
 }
