@@ -285,17 +285,34 @@ test('put out of the picture he need not step away: one breath of standing still
   sim.wait(5); assert.equal(W.run, null, 'he went out himself');
 });
 
-test('the landing (7-3\'s second carving): the bank stops at its fourth square; on it he is as on any bank, beside it he is in the water and back on the last ground he stood on; Easy has it too', () => {
-  assert.deepEqual(CROSS_WATER.landing, { y: 4, x0: 0, x1: 3 }); assert.deepEqual(easier(CROSS_WATER).landing, CROSS_WATER.landing);
-  const g = new CrossGame(wet([]), 1);
+test('the landing (7-3\'s second carving): the bank stops at its fourth square; on it he is as on any bank, beside it he is in the water and back on the last ground he stood on; Easy has that one alone', () => {
+  const ONE = { y: 4, x0: 0, x1: 3 };
+  assert.deepEqual(CROSS_WATER.landing, [{ y: 6, x0: 5, x1: 8 }, ONE]); assert.deepEqual(easier(CROSS_WATER).landing, ONE);
+  const g = new CrossGame(wet([], { landing: ONE }), 1);
   for (let x = 0; x < 9; x++) assert.deepEqual([g.pool(x, 4), g.wet(x, 4), g.pool(x, 6)], [x > 3, x > 3, false], `square ${x}`);
   put(g, 3, 4); run(g, null, 0.3); assert.deepEqual([g.hurt, g.back.x, g.back.y], [0, 3, 4]);
   const ev = [...flick(g, 'right'), ...run(g, null, CROSS.rub + CROSS.drawn + 0.1)];
   assert.ok(ev.includes('hop') && ev.includes('splash') && ev.includes('chip'));
   assert.deepEqual([g.him.x, g.him.y, g.him.state, g.hurt], [3, 4, 'in', 1]);
   // (from below, too: up from the bank at 6 beyond its end, and he is back down there)
-  const u = new CrossGame(wet([]), 1); put(u, 6, 6); run(u, null, 0.2); flick(u, 'up'); const e2 = [...flick(u, 'up'), ...run(u, null, CROSS.rub + CROSS.drawn + 0.1)];
+  const u = new CrossGame(wet([], { landing: ONE }), 1); put(u, 6, 6); run(u, null, 0.2); flick(u, 'up'); const e2 = [...flick(u, 'up'), ...run(u, null, CROSS.rub + CROSS.drawn + 0.1)];
   assert.ok(e2.includes('splash')); assert.deepEqual([u.him.x, u.him.y], [6, 5]);
+});
+
+test('two landings (Normal, 12-24): no column has ground in both, so from the lower to the upper he walks beside the feet; off the lower one he is in the water, and back where he stood', () => {
+  const g = new CrossGame(wet([]), 1), ground = (y: number) => [...Array(9).keys()].filter((x) => !g.pool(x, y));
+  assert.deepEqual([ground(6), ground(4)], [[5, 6, 7, 8], [0, 1, 2, 3]]);
+  put(g, 5, 6); run(g, null, 0.3); assert.deepEqual([g.hurt, g.back.x, g.back.y], [0, 5, 6]);
+  // (round by the row between them)
+  flick(g, 'up'); flick(g, 'left'); flick(g, 'left'); flick(g, 'up'); run(g, null, 0.2); assert.deepEqual([g.him.x, g.him.y, g.hurt], [3, 4, 0]);
+  const w = new CrossGame(wet([]), 1); put(w, 4, 8); run(w, null, 0.2); flick(w, 'up'); const ev = [...flick(w, 'up'), ...run(w, null, CROSS.rub + CROSS.drawn + 0.1)];
+  assert.ok(ev.includes('splash')); assert.deepEqual([w.him.x, w.him.y, w.hurt], [4, 7, 1]); // (no giants here, so the row under it is ground)
+});
+
+// (the lead's price for it: a quick hand longer, a child put out no more often than with one landing)
+test('the second landing costs a quick hand time and a child no more slips', () => {
+  const one = { ...CROSS_WATER, landing: { y: 4, x0: 0, x1: 3 } }, of = (s: CrossSpec, who: 'sure' | 'child') => { const q = Array.from({ length: 60 }, (_, k) => cross(s, who, k + 1, NEAREST, 600)); assert.ok(q.every((p) => p.done)); return { t: q.map((p) => p.seconds).sort((a, b) => a - b)[30], chips: q.reduce((n, p) => n + p.chips, 0) / 60 }; };
+  assert.ok(of(CROSS_WATER, 'sure').t > of(one, 'sure').t + 8); assert.ok(of(CROSS_WATER, 'child').chips < of(one, 'child').chips + 0.3);
 });
 
 test('with the landing: a hand that reads which way the rows carry it fills all five every time, a child\'s too', () => {

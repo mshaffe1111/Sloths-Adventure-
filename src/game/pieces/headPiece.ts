@@ -12,7 +12,7 @@ import { PHYS } from '../physics.ts';
 import { drawBreath, drawHead, drawHeadWindow } from '../headArt.ts';
 import { drawBar, drawBed, drawLamps, drawPlug, drawPost, drawTrap, drawWallFace, loadHeadRound } from '../headRoundArt.ts';
 import { drawRoller, loadTwoHeads, SEAT, twoHeadsReady } from '../twoHeadsArt.ts';
-import { drawHouse, drawHousePlain, houseOf, loadHouse, type House } from '../houseStone.ts';
+import { drawHouse, drawHousePlain, houseHides, houseOf, loadHouse, type House } from '../houseStone.ts';
 import { HEAD_MOMENTS, headOpens } from '../headMoments.ts';
 import { HEAD, Pair, shutOf, TWO, type Ball, type HeadEvent, type HeadLaid } from '../headRoll.ts';
 
@@ -246,6 +246,8 @@ export class HeadPiece implements StagePiece {
     if (!twoHeadsReady()) { drawHead(ctx, x, y, turn, w.open, w.look, plain ? 0 : w.press, plain ? 0 : w.oh, n); return; }
     drawRoller(ctx, n, x, y, turn, { open: w.open, look: w.look, press: plain ? 0 : w.press, oh: w.oh > 0.6 ? w.oh : 0, sorry: w.oh > 0.6 ? 0 : Math.min(1, w.sorry * 2), glad: w.glad });
   }
+  /** no rain is painted behind the house's stone (houseStone.ts houseHides) */
+  hides(v: { x0: number; x1: number; y0: number; y1: number }) { return this.house ? houseHides(this.house, v) : null; }
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
     if (layer === 'back') { const v = host.view; if (this.house && !drawHouse(ctx, this.house, [v.x - 4, v.x + v.w + 4, v.y - 4, v.y + v.h + 4])) drawHousePlain(ctx, this.its); return; }
     loadTwoHeads(); loadHeadRound();

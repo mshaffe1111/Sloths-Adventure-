@@ -13,6 +13,8 @@ export const SAID = {
   steps: [[50, 122, 86], [84, 192, 172], [132, 308, 258], [248, 356, 172], [318, 390, 86]] as ReadonlyArray<readonly [x0: number, x1: number, up: number]>,
   /** low left, high in the middle, low right */
   places: [[24, 62], [220, 326], [416, 62]] as ReadonlyArray<readonly [x: number, up: number]>,
+  /** where he sits low, his head stands so much higher (its picture only): his mouth between the top ledge and the high place, his eyes over it (px) */
+  high: 78,
   sets: [[0], [1, 2], [0, 1, 2]] as ReadonlyArray<readonly number[]>,
   /** where a knock takes him in, and where the walk does: either side, up or down (px) */
   hit: [60, 70], walk: [46, 70],

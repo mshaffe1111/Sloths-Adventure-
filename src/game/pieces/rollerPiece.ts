@@ -4,7 +4,7 @@
  * tests and the toy's play log. It never hurts him, and names no stage.
  */
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
-import type { Platform, Vine } from '../types.ts';
+import type { Collectible, Platform, Vine } from '../types.ts';
 import { sound } from '../audio.ts';
 import { armsView, ARMS, clearOf, nearOf, newArmsRun, palmAt, stepArms, stepPoint, stepVeil, type ArmsRun } from '../stoneArms.ts';
 import { drawArmsBody, drawCurtain, drawLeftHand, drawPointing, drawRightHand } from '../stoneArmsArt.ts';
@@ -66,7 +66,7 @@ export class RollerPiece implements StagePiece {
   private readonly at = { x: 0, y: 0 };
   /** rooms with edges: the holes in their floor a square one fills, one cell wide and one deep: upper left */
   private holes?: ReadonlyArray<readonly [number, number, number]>;
-  constructor(readonly rows: readonly RollerLaid[], vines: readonly Vine[] = [], /** the whole stage stands in gray (grayPiece.ts): its slopes and vines are drawn here */ private readonly gray = false) {
+  constructor(readonly rows: readonly RollerLaid[], vines: readonly Vine[] = [], /** the whole stage stands in gray (grayPiece.ts): its slopes and vines are drawn here */ private readonly gray = false, /** what lies in plain sight in it (7-7's bear) */ private readonly plain: readonly Collectible[] = []) {
     sound.warmVoices(['Stone Idol Golem']); // (they grumble and are glad in his voice, higher)
     this.hung = rows.flatMap((l, row) => (l.edges?.vines ?? []).flatMap((v) => { const vine = vines.find((q) => q.vineType === 'tree_climb' && Math.abs(q.x - v.x) < 1 && Math.abs(q.topY - v.top) < 1); if (vine) vine.step = true; return vine ? [{ row, vine, top: v.top, bottom: v.bottom }] : []; }));
     this.stones = rows.flatMap((l, row) => l.stones.map((s) => ({ s, r: newRollerRun(s), face: 0, was: 0, quarter: 0, row, gives: 0, wait: 0, off: Infinity })));
@@ -75,6 +75,8 @@ export class RollerPiece implements StagePiece {
     this.arms = rows.map((l) => (l.edges?.arms ? newArmsRun() : null));
     this.stir = rows.map(() => ({ at: '', wrong: 0, to: 1, t: 0 }));
   }
+  /** a thing in plain sight is what the eye is to be on: no card ever lies on it (the lead, 12-24: Pokey's line about the ledge lay on the bear) */
+  guideWants(out: Array<{ x0: number; y0: number; x1: number; y1: number }>) { for (const c of this.plain) if (!c.collected) out.push({ x0: c.x - 44, y0: c.y - 50, x1: c.x + 44, y1: c.y + 44 }); }
   private find(host: PieceHost) {
     for (const q of this.stones) if (!q.plat || !host.platforms.includes(q.plat)) q.plat = host.platforms.find((p) => p.id === this.rows[q.row].ids[q.s.id]);
   }
@@ -392,4 +394,4 @@ export class RollerPiece implements StagePiece {
   }
 }
 
-export const ROLLER_PIECE: PieceKind = { id: 'roller', start: (stage) => (stage.rollers?.length ? new RollerPiece(stage.rollers, stage.vines, !!stage.gray) : null) };
+export const ROLLER_PIECE: PieceKind = { id: 'roller', start: (stage) => (stage.rollers?.length ? new RollerPiece(stage.rollers, stage.vines, !!stage.gray, stage.collectibles.filter((c) => c.plain)) : null) };

@@ -45,12 +45,13 @@ function lay(q: CrossGame): HTMLCanvasElement | null {
     if (!l) { put(g, banks++ % 2 ? 'bank1' : 'bank0', -0.5, y - 0.5); continue; }
     if (!l.water) put(g, 'lane', l.way > 0 ? -0.5 : q.cols - 0.5, y - 0.5, l.way < 0);
   }
-  const e = q.spec.landing;
-  if (e) {
+  for (const e of q.landings) {
     g.save(); g.beginPath(); g.rect(-0.5, e.y - 0.5, q.cols, 1); g.clip();
     for (let x = -0.5; x < q.cols; x += 4) put(g, 'stream', x, e.y - 0.5);
-    // (the ground that ends: carved four squares long, its cut side at its right; a longer or shorter one keeps that side)
-    put(g, 'landing', e.x1 - 3.5, e.y); g.restore();
+    // (the ground that ends: carved four squares long, its cut side at its right; a longer or shorter one keeps that side. One that ends at its left is the same stone the other way round)
+    const flip = e.x0 > 0, at = flip ? e.x0 + 3.5 : e.x1 - 3.5, far = flip ? e.x1 + 0.5 : e.x0 - 0.5;
+    if (flip ? far > at : far < at) put(g, 'landing', far, e.y, flip);
+    put(g, 'landing', at, e.y, flip); g.restore();
   }
   for (let x = 0; x < q.cols; x++) if (!q.spec.chairs.includes(x)) put(g, 'wall', x, 0);
   floors.set(q.spec, c); return c;

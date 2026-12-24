@@ -148,7 +148,10 @@ export function drawW7Thing(ctx: CanvasRenderingContext2D, n: WallThing, look: 0
     const g = c.getContext('2d');
     if (!g) return;
     g.drawImage(imgs[look]!, f.x, f.y, f.w, f.h, 0, 0, c.width, c.height);
-    g.globalCompositeOperation = 'source-atop'; g.fillStyle = `rgba(16, 24, 22, ${THING_DARK})`; g.fillRect(0, 0, c.width, c.height);
+    g.globalCompositeOperation = 'source-atop';
+    // (roots in the wall's own gray-brown: orange, they read as a way up; only what is green and leafy is one. The lead, 12-24)
+    if (n === 'roots') { g.fillStyle = 'rgba(78, 71, 64, 0.62)'; g.fillRect(0, 0, c.width, c.height); }
+    g.fillStyle = `rgba(16, 24, 22, ${THING_DARK})`; g.fillRect(0, 0, c.width, c.height);
     things.set(key, c);
   }
   const { top } = thingBox(n, look, x, y, w);
