@@ -1,0 +1,8 @@
+# Brief: World 8's gray prototypes (Thu 12-24, by the lead)
+**The question is only: is it fun in the hand?** Not a level, no paint, no story words but one or two. Boxes, circles, Pokey. Read `reference/design/v2/w8-picks.md` (your row and the rulings), then the four pitches' paragraphs for your level (hashes at its top): their "Gray" and "Not fun if" lines are your measure.
+
+**Build:** 60 to 90 seconds of play: how it is taught, the twist, the last hard place, and the surprise at the end as cheaply as it can be shown. Start with the ONE thing the level stands on; show me that alone after 30 to 40 minutes, before anything goes round it.
+**On:** your own branch, from ENG-W6A's head on t-eng-w6a. New piece = its own file, switched on only by the toy; Worlds 1 to 7 must stay the same to the pixel (World 7 ships tonight: **push nothing to its branches**). Toy page: `python3 tools/testlink/build.py --toy w8<n>` as the World 7 toys have it. Upright first, sideways must work.
+**Real touches only** when you try it, with an ordinary hand (0.3 s) and a slow one (0.5 s). Nothing to do for the thumb never longer than 4 s. A leap may be hard, never blind.
+**Report, short:** hash; a strip of stills; tries lost by each hand; the time; **what is not fun yet, first**; what you changed in the idea and why. If the idea is no fun, say so early and say what you would play instead: that is worth more to me than a finished toy.
+**First look by 5:15 PM ET, the toy by 6:30 PM** (read `date`). World 7 work comes first if somebody needs you for it. No pull request, [skip ci], no Hugging Face, no pictures bought.
