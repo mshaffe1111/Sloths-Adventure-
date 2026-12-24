@@ -20,6 +20,7 @@ const page = () => {
 (globalThis as unknown as { document: { createElement: () => unknown } }).document.createElement = () => page().cv;
 const { drawSlide, prewarmSlide } = await import('./w7SlideArt.ts');
 const { buildCourse, SLIDE, SlideSim } = await import('./w7Slide.ts');
+const { setLean } = await import('./lean.ts');
 
 const IDLE = { left: false, right: false, jumpPressed: false, down: false };
 test('every frame of the end draws, both settings and both ways up, and the white only grows', async () => {
@@ -46,4 +47,20 @@ test('every frame of the end draws, both settings and both ways up, and the whit
     }
     assert.ok(white > 0.97 && frames > SLIDE.outro * 30, `${where}: ${white} after ${frames} frames`);
   }
+});
+
+test('drawn lean (lean.ts, ENG-LIGHT) the slide takes far fewer stamps, and a level that does not ask is drawn as ever', async () => {
+  const count = (lean: boolean): number => {
+    setLean(lean);
+    const sim = new SlideSim(buildCourse(1, false));
+    sim.z = 60; sim.clock = 5;
+    // (twice: what it makes once is made in the first)
+    for (let i = 0; i < 2; i++) { const { ctx, stamps } = page(); drawSlide(ctx, sim, 844, 390, 2, null); if (i) return stamps.length; }
+    return 0;
+  };
+  try {
+    const plain = count(false), lean = count(true), again = count(false);
+    assert.equal(again, plain, 'not lean again: every stamp as before');
+    assert.ok(lean < plain * 0.8, `${lean} stamps for ${plain}`);
+  } finally { setLean(false); }
 });
