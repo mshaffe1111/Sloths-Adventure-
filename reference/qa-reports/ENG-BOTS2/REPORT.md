@@ -21,7 +21,7 @@ THE TOOLS, all but the first CANDIDATES on this branch only:
 - `hand2/handRoad`: the butlers of World 5.
 
 FOUND ON THE WAY: 6-4 sent him back to the start of the sea from its crux, for a swimmer touched no flag (`6-4-put-back.txt`; the trial cure holds, `6-4-put-back-cured.txt`). 6-8's hold under beat 6 ends 35 px short of where he falls.
-TAKEN BACK: 6-4's crux was first read at 0.1 / 0.4 / 0.8: the swimming hand took walls he sees for surprises. It is 0.1 / 0 / 0.3, and the 0.8 / 1.0 / 0.9 for one who stops about 2 s to look is too high: in most of those the bot lay still against a wall.
+TAKEN BACK: 6-4's crux was first read at 0.1 / 0.4 / 0.8: the swimming hand took walls he sees for surprises. It is 0.1 / 0 / 0.3, and the 0.8 / 1.0 / 0.9 for one who stops about 2 s to look is too high: in most of those the bot lay still against a wall. READ since: 0.33 / 0.38 / 0.58 a run on Normal, 0 on Easy (`bots-w6/5-still-afloat.md`).
 
 ---
 

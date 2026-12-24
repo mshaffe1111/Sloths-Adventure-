@@ -1,3 +1,4 @@
+ADDED 12-23, evening: the bots lying still at x 3,220 and 3,770 are cured, and a 2 s look is read: 0.33 / 0.38 / 0.58 tries a run on Normal against 0.04 / 0.08 / 0.08 without. See bots-w6/5-still-afloat.md.
 6-4 at 1c47764d5d113a9c5e88b3b8dfc52434888eae77 (five hard puddles, World 6's fourth push), Normal, layout 1, written 2:41 PM ET.
 ONE WHO KNOWS IT, tries a run, sure / ordinary / child: 0 / 0.4 / 3.4 (hearts 0 / 0.4 / 3.1). = leaps 0 / 0.35 / 3.0 + the piranhas, seen, 0 / 0 / 0.1 + the way home 0 / 0.05 / 0.3.
 ONE WHO NEVER LOOKS AT A PIRANHA'S RINGS (x 13,586 and 14,231): 0.3 / 0 / 1.4 more. The leaps past them are read without the fish; the fish by the bots, HAND_EYE=own (40 plays), HAND_RINGS=blind (24).

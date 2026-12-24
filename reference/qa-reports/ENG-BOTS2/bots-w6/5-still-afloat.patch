@@ -1,0 +1,64 @@
+diff --git a/tools/inspect/tideSkill.ts b/tools/inspect/tideSkill.ts
+index 4e16106d96..bf5e99d959 100644
+--- a/tools/inspect/tideSkill.ts
++++ b/tools/inspect/tideSkill.ts
+@@ -32,6 +32,12 @@ const on = (d: number): Pad => (d > 0 ? { right: true } : { left: true });
+ /** what there is to do on this stage, worked out once; nothing: its way is the bots' own, and they go it by themselves */
+ const STOPS = new WeakMap<object, TideStop[]>();
+ const stopsOf = (st: GeneratedStage): TideStop[] => STOPS.get(st) ?? STOPS.set(st, tideStops(st, TIDE_SKILL.order)).get(st)!;
++/** since when he pushes against something in the water, his way high over him */
++const PUSHES = new WeakMap<object, number>();
++/** and the place he turned round to, held till he is out or this moment has come (s) */
++const BACKS = new WeakMap<object, { to: number; till: number }>();
++/** the end of the wood under him he swims to, to dive there */
++const ROUNDS = new WeakMap<object, { x: number; till: number }>();
+ /** in a tide's water: his thumb along the way; null where it is none of its business */
+ function swimPad(b: Bot): Pad | null {
+   const p = b.sim.p, st = b.sim.stage as GeneratedStage;
+@@ -41,10 +47,27 @@ function swimPad(b: Bot): Pad | null {
+   const lost = P[b.prog.cur], g = b.prog as unknown as { ahead(k: number): boolean };
+   // (not in a gray tide's water: there his next rest lies over him, and the jump on took him past it. 6-8, 9 of 96 never came home by it. ENG-BOTS2)
+   if (lost && !st.tides!.some((t) => t.gray && p.x >= t.x0 && p.x < t.x1) && Math.hypot(lost.x - p.x, lost.y - p.y) > 420) {
++    // (in one long swim it is only a place in the water he has not come to: the nearest of the way there may lie behind that. Looked for ahead alone, it ran on before him by as much as he swam, and out
++    //  through 6-4's stern while he was still on this side of it. ENG-BOTS2, 12-23)
++    const f = b.prog as unknown as { floor: number; pinFloor: number };
++    if (lost.swim) { let n = -1, nd = 420; for (let i = b.prog.cur; i >= Math.max(0, f.pinFloor, b.prog.cur - 160) && P[i].swim; i--) { const d = Math.hypot(P[i].x - p.x, P[i].y - p.y); if (d < nd) { nd = d; n = i; } } if (n >= 0) b.prog.cur = f.floor = n; }
+     let near = -1, far = 1000;
+-    for (let i = b.prog.cur + 1; i < Math.min(P.length, b.prog.cur + 120); i++) { const d = Math.hypot(P[i].x - p.x, P[i].y - p.y); if (d < far) { far = d; near = i; } }
++    if (P[b.prog.cur] === lost) for (let i = b.prog.cur + 1; i < Math.min(P.length, b.prog.cur + 120); i++) { const d = Math.hypot(P[i].x - p.x, P[i].y - p.y); if (d < far) { far = d; near = i; } }
+     if (near > 0) g.ahead(near);
+   }
++  // (up against wood or stone far too high to climb out by, and his way is up there already: he has swum past the place where it leaves the water. He turns round to that place. Pushing on
++  //  against 6-4's keel he lay there till the gray had him, with the one deck out 70 px behind him. ENG-BOTS2, 12-23)
++  {
++    const back = BACKS.get(b);
++    if (back && b.t < back.till) b.prog.cur = back.to; else {
++      BACKS.delete(b);
++      const c0 = b.prog.cur, q = P[c0], stuck = Math.abs(p.vx) < 4 && q && !q.swim && q.y < p.swim.surfaceY - 60;
++      if (!stuck) PUSHES.delete(b); else if (!PUSHES.has(b)) PUSHES.set(b, b.t); else if (b.t - PUSHES.get(b)! > 0.5) {
++        for (let i = c0; i > Math.max(1, c0 - 80); i--) if (!P[i].swim && P[i - 1].swim) { b.prog.cur = i - 1; BACKS.set(b, { to: i - 1, till: b.t + 4 }); break; }
++        PUSHES.delete(b);
++      }
++    }
++  }
+   // (where he heads: the furthest point of the swim ahead he could go straight to, by his eye: a few strokes on)
+   let k = b.prog.cur, bd = Infinity;
+   for (let i = Math.max(0, b.prog.cur - 4); i < Math.min(P.length, b.prog.cur + 60); i++) if (P[i].swim) { const d = Math.hypot(P[i].x - p.x, P[i].y - p.y); if (d < bd) { bd = d; k = i; } }
+@@ -62,6 +85,17 @@ function swimPad(b: Bot): Pad | null {
+       if (end !== undefined) return on(end - p.x);
+     }
+   }
++  // (and the other way about: he lies on top of wood in the water, and his way goes by under it. He came up over it while he looked: 6-4's sunken hull, x 9,050, where he held his thumb down for a
++  //  quarter of an hour. He swims to the end of it he can get to, and dives there. ENG-BOTS2, 12-23)
++  const rnd = ROUNDS.get(b);
++  if (rnd && b.t < rnd.till && Math.abs(rnd.x - p.x) > 8) return on(rnd.x - p.x);
++  ROUNDS.delete(b);
++  const deck = b.sim.platforms.find((q) => !q.broken && q.type === 'solid' && q.y > p.y - 12 && q.y < p.y + 14 && q.x < p.x + SWIM.half && q.x + q.width > p.x - SWIM.half);
++  if (deck && P[b.prog.cur]?.swim && P[b.prog.cur].y > deck.y + deck.height && to.y > deck.y + deck.height) {
++    const shut = (x: number) => b.sim.platforms.some((q) => q !== deck && !q.broken && q.type === 'solid' && !q.bed && q.y < p.y - 8 && q.y + q.height > p.y - 60 && q.x < Math.max(x, p.x) && q.x + q.width > Math.min(x, p.x));
++    const end = [deck.x - SWIM.half - 10, deck.x + deck.width + SWIM.half + 10].filter((x) => !shut(x)).sort((x, y) => Math.abs(x - p.x) - Math.abs(y - p.x))[0];
++    if (end !== undefined) { ROUNDS.set(b, { x: end, till: b.t + 8 }); return on(end - p.x); }
++  }
+   const dx = to.x - p.x, dy = Math.max(top, to.y) - p.y, dir = Math.abs(dx) > 10 ? Math.sign(dx) : 0, under = p.y - top > 30;
+   // (wood in his way, a hand's breadth on: the way goes under it or over it, so he lets go of the side first. Held toward it he is taken up it)
+   const wood = dir !== 0 && b.sim.platforms.some((q) => !q.broken && q.type === 'solid' && (dir > 0 ? q.x < p.x + 120 && q.x > p.x : q.x + q.width > p.x - 120 && q.x + q.width < p.x) && q.y < p.y - 8 && q.y + q.height > p.y - 50);
