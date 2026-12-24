@@ -352,6 +352,14 @@ export const SFX: Record<string, Fx> = {
     tone(core, { t, f0: 262, f1: 147, sweep: secs, attack: secs * 0.14, dec: secs * 0.8, peak: 0.085, dst: d });
     tone(core, { t: t + secs * 0.94, f0: 98, dec: 0.4, attack: 0.02, peak: 0.2, dst: d });
   },
+  /** [ENG-W7HEAD] a great stone head asleep (pieces/headPiece.ts): a rasp in, a long breath out. `arg` its loudness 1 (far) to 9; from 10 on the second head's: higher, and a small whistle as the air goes */
+  headSnore(core, _k, arg = 9) {
+    const t = core.ctx.currentTime, two = arg >= 10, v = ((arg % 10) || 1) / 9, d = out(core, 0.8 * v), f = two ? 1.5 : 1;
+    for (let i = 0; i < 6; i++) noise(core, { t: t + i * 0.09 / f, type: 'bandpass', f0: 300 * f, f1: 420 * f, q: 2.4, peak: 0.1 + 0.03 * i, attack: 0.012, dec: 0.07, dst: d, pink: true });
+    tone(core, { t, f0: 92 * f, f1: 118 * f, sweep: 0.55, attack: 0.12, dec: 0.5, peak: 0.15, dst: d });
+    noise(core, { t: t + 0.85, type: 'bandpass', f0: 760 * f, f1: 300 * f, q: 1.1, peak: 0.13, attack: 0.2, dec: 0.8, dst: d, pink: true });
+    if (two) tone(core, { t: t + 0.95, f0: 1180, f1: 820, sweep: 0.6, attack: 0.12, dec: 0.55, peak: 0.03, dst: d });
+  },
   /** [ENG-W6MUD] a jackfruit whistling through the air (pieces/jackfruitPiece.ts). `arg` 0: off it goes, up and away, fainter; else it comes down for
    *  this many tenths of a second, lower and louder all the way to the ground */
   fruitWhistle(core, _k, arg = 0) {
