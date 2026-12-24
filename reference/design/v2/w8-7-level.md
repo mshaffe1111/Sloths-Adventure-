@@ -1,0 +1,65 @@
+# 8-7 The Tallest Tree: from the toy to a level (ENG-W6HERD, Thu 12-24, 6:30 PM, for the lead)
+**One sentence a child says:** "They walk in their sleep: stand and they turn, hang and they cross." Toy: `39e58c07f` (the tree). **Nothing on this page is built.** Times marked "as it is" are measured with my quick hand; all others are guesses until they are in a hand.
+**Law:** the bridge, the pile-up, all seven on his tummy, him in their bed, the end. W8-PITCH-1: "don't touch it".
+
+## The idea in one breath
+**They have walked off. He goes out for them, and they walk home.** Going out he teaches himself the WALL: whoever he turns, trots home. Coming back he teaches himself the BRIDGE: the gaps he hopped over alone are too wide for them. The same ground twice, and the second time it means something else. Then the tree asks for both at once.
+
+**One change to your picture:** they do not trot after him. In the toy they go straight on and never follow, and that is the whole rule; a line that follows would be a second one (and it is 2-3's). Here they trot AHEAD of him, homeward, in a line that grows, and he has to get past them to the next gap. It looks as you said, and needs nothing new.
+
+## The clock: 2:09 for the hand that knows it
+| | What | Time | |
+|---|---|---|---|
+| **1. The way in** | High in the tallest tree, the darkest hour. A nest with seven hollows in it, still warm, empty. Seven little prints go over the edge. Dot: "I'll count them. You do the rest." He slides down the liana beside the trunk and passes every floor he will climb later | 0:14 | new |
+| **2. Out: the wall** | To the right, after the prints. **One** walks against a log and against it again: he only has to stand there. **Two** go round and round a stump. **One** is on its way into the pond, and there he has to be in front of it in time. **One** at the far end, at the water's edge, wavers with one foot in the air. Each time: bump, turn, off it trots for home. Dot: "One." "Two, three." ... slower each time | 0:22 | new |
+| **3. Back: the bridge** | At the first gap they stand asleep and wait. He hangs, they cross: one gap with two, one with four, one with all he has. A miss costs a leaf ride, no more | 0:23 | new |
+| **4. The quiet place** | At the tree's foot, in the hollow between two roots, they stop. **If he stands still, thumb off, they lean on him, one after the other, and a firefly sits on his nose.** He may walk straight on; then they go in at the two doors | 0:08 | new |
+| **5. The tree** | Two bunches (one plain floor), wall and bridge at once, the meeting, wall and bridge once more | 0:36 | as it is, less the ground and one plain floor |
+| **6. The higher meeting** | As the first, but with boughs' ends instead of walls: being second at the wrong time costs a fall. Only if W8-PITCH-2 finds the turning alone | 0:10 | new |
+| **7. The bed, the lullaby, the eighth** | Law | 0:16 | as it is |
+
+**An ordinary hand:** my slow hand needs up to a tenth more in the tree, on Easy a third more; I guess 2:20 to 2:50 in all, a real child longer.
+
+## What is taught where
+Wall alone, nothing at stake (the log) → wall in time (the pond) → bridge alone, they wait for him (first gap) → bridge with a line → both, one after the other (first floor) → both at once (wall floor) → which of the two FIRST (the meeting). The faint picture with the thumb stays for the flick up and the pull down, on the first floor. **The scripted first fall moves to the pond:** one steps in before he can be there and comes back on a leaf.
+
+## The find: Dot stops counting
+**Five are on the way. Two are not.** Dot counts aloud, slower and slower, and after five not at all; nobody mentions it (ruled). So nobody tells him that two are missing. He could know: seven hollows in the nest, seven prints at the start, and twice a small print that leaves the path.
+- **The sixth** stands asleep on top of the log he ran past, behind the leaves: only from the log's far side can he get up.
+- **The seventh** has walked furthest: past the pond, on the bough over the water. He sees it on the way out, too far for one leap, and reaches it only by letting the others wait.
+- Five open the way, seven are the find. **In bed there are always seven:** the fireflies bring the last two (ruled, or 8-8's nest is short of somebody).
+- **The price:** the tree has to work with five (two and three), six and seven. The rule can do it. I have played it with seven only.
+
+## Flags, Dot, words
+- **Four flags:** the liana's foot, the pond, the quiet place, after the meeting. Nothing in the level hurts him; the flags are for the child who puts the phone away. A bunch he has brought to a flag stays brought.
+- **Dot's words:** the line above, five numbers, and at the end "I was counting them." Off his head and beside them from the first number on. No tips, no hurt line.
+- **Pokey's built line** ("I'm climbing slowly so Dot can rest") goes to the start, as SCOUT-W7 says.
+- **In the picture, unsaid:** smoke in the north, from the top.
+
+## Paint: what we have (I looked at the pictures; I have not tried one in the level)
+| For | Ours |
+|---|---|
+| Wood, ground, boughs, trunk, liana, stump | `w8` kit and ground, `w8` backdrop: enough for the ground half |
+| The nest, the hollow tree as their door | `w8c` bird-nest, tree-hollow. The nest is a bird's and holds two; ours holds seven |
+| Pegs | `w8c` bark-fungus is a whole branch with red caps; `w8fungus`, one shelf, very small: it glows, so the way up can be seen in the dark |
+| The pond | `w8-water` |
+| The leaf that catches them | `w8c` firefly-leaf, laid flat |
+
+## New pictures, in the order I would buy them
+1. **The little one:** walking with its arms out and eyes shut, squashed, asleep on its feet, climbing. One animal, seven tints or seven small differences. It is on the screen every second. **Which animal is it? I found no ruling.** The night monkeys' babies would tie it to 8-3, but they know the smallest one there; owl monkeys that sleep at night would also be wrong. I would take baby sloths: slow, his own kind, and it says why he goes. Yours, or Matt's.
+2. **Pokey as the bridge,** belly up, seen from the side, with a middle that bends. In the toy he is drawn by code, and the bend, the shaking and the dents under their feet have to live on in the paint. **This is the hardest picture of the level.** First one still, beside the gray one.
+3. **Pokey bending over them.** Today his standing picture, tilted.
+4. **The nest with seven hollows,** empty and full.
+5. **Dot on foot, eyes shut.**
+
+By code, and it should stay so: prints, fireflies, the "mm?", the faint picture with the thumb.
+
+## Work, and what I am not sure of
+- **New engine pieces, small:** they wait asleep at a gap's edge on the ground (today only on their pegs and in their rows); the bunches in the tree are filled with whoever he brings. The rest of the ground is the rule as it stands.
+- **Is going back dull?** The same ground twice is the risk of the page. It holds only if the gaps on the way back are the fun of it. That is what the gray ground half has to prove, before anything else. If it is dull, the wood runs one way and ends at the tree's other side.
+- **Can he pass a line on a narrow bough** without turning somebody? Running he may (built); standing still among them he is a wall. A child will do that by mistake. It may be funny, or a nuisance.
+- **8-9 is an errand with little ones too, and 7-3 and 2-3 were.** Here they never listen, never follow and never wake; there they come when he calls. That difference has to be seen in the first ten seconds.
+- **Speed:** not measured at all, not even the gray tree on a phone.
+- **If it gets too long, first to go:** the higher meeting, then the second at the stump.
+
+**Order:** your yes to this page → the ground half in gray, a toy of its own (out, back, five and the two hidden ones) → W8-PITCH-1 or 2 plays it cold → ground and tree joined, played with five and with seven → picture 1 and picture 2, one still each, and look → the rest.
