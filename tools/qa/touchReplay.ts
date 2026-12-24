@@ -258,6 +258,31 @@ if (process.env.CURL) {
   process.exit(0);
 }
 
+// PUSH=1: the other half's lone flicks from the ground, told apart by their path alone, and what the rules did with each kind. Totals only, no player's name. The line (12-24): a push goes on 150 ms after the flick's
+// end, 30 px and mostly sideways, or lies still for 300 ms, 30 px over; a curl lifts within 150 ms of that end; the rest is between
+if (process.env.PUSH) {
+  const kinds: Record<string, { n: number; steers: number; short: number; wait: number[] }> = {}, turn = { n: 0, turned: 0 };
+  const at = (tc: Touch, t: number) => { let q = tc.pts[0]; for (const r of tc.pts) if (r.t <= t) q = r; return q; };
+  for (const tc of touches) {
+    const j = tc.jt[0]; if (tc.cancelled || tc.up === undefined || j === undefined || tc.st0 !== 'g' || !tc.did.includes('jump')) continue;
+    const k0 = tc.did.indexOf('jump'), before = tc.did.slice(0, k0).filter((d) => d.startsWith('move:')).pop() ?? 'move:none', after = tc.did.slice(k0).filter((d) => d.startsWith('move:'));
+    if (before !== 'move:none') { const s = before === 'move:right' ? 1 : -1, p = at(tc, j), q = at(tc, j + 150); if (tc.up > j + 350 && (p.x - q.x) * s >= 30 && (p.x - at(tc, j + 350).x) * s >= 30) { turn.n++; if (after.length && after[0] !== before) turn.turned++; } }
+    if (tc.second || tc.near) continue;
+    const e = bestFlick(tc.pts).tEnd, pe = at(tc, e), x0 = tc.pts[0].x; let kind = tc.up - e <= 150 ? 'curl, lifts within 150 ms' : 'between';
+    if (kind === 'between') for (const q of [...tc.pts, { t: tc.up, x: at(tc, tc.up).x, y: at(tc, tc.up).y }]) {
+      if (q.t >= e + 150 && Math.abs(q.x - pe.x) >= 30 && Math.abs(q.x - pe.x) >= 1.2 * Math.abs(q.y - pe.y)) { kind = 'push, goes on'; break; }
+      const r = at(tc, q.t - 300); if (q.t - 300 >= e && Math.abs(q.x - x0) >= 30 && tc.pts.every((z) => z.t < q.t - 300 || z.t > q.t || Math.hypot(z.x - r.x, z.y - r.y) < 6)) { kind = 'push, lies there'; break; }
+    }
+    if (kind === 'between' && Math.max(...tc.pts.map((q) => Math.abs(q.x - x0))) < 30) kind = 'never 30 px over';
+    const c = (kinds[kind] ??= { n: 0, steers: 0, short: 0, wait: [] }); c.n++;
+    if (after.some((d) => d !== 'move:none') || (tc.mt !== undefined && k0 >= 0 && before !== 'move:none')) { c.steers++; const w = tc.pts[0].t + (tc.mt ?? 0) - e; c.wait.push(w); if (tc.up - e - w < 100) c.short++; }
+  }
+  const jumps = touches.reduce((a, tc) => a + tc.jt.length, 0), punches = touches.reduce((a, tc) => a + tc.pt.length, 0);
+  console.log(`${process.env.TUNE ?? 'as it is'}: ${jumps} jumps, ${punches} punches; a running thumb slid back 30 px and stayed: ${turn.n}, stopped or turned: ${turn.turned}`);
+  for (const [k, c] of Object.entries(kinds).sort()) { c.wait.sort((a, b) => a - b); console.log(`  ${k}: ${c.n}, he steers in ${c.steers} (for under 100 ms in ${c.short}), ms after the flick's end, middle and 90%: ${Math.round(c.wait[c.wait.length >> 1] ?? NaN)}, ${Math.round(c.wait[Math.floor(c.wait.length * 0.9)] ?? NaN)}`); }
+  process.exit(0);
+}
+
 // ───────────────────────────── counting ─────────────────────────────
 
 interface Tally { n: number; miss: number; punch: number }

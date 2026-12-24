@@ -246,10 +246,13 @@ export const TUNING = {
   lockTrailMs: 60,
   lockAfterJumpMs: 120,
   /**
-   * WHERE THE FINGER ENDS DECIDES THE WAY (the lead's rule, 12-24): a jumping thumb's arc back toward the palm goes no further than this (px, from where it jumped). One that ends further back, and stays, was slid
-   * back: once the lock is over he stops or turns, as far as it went (it ran on as long as the thumb held: READ-1)
+   * A PUSH AFTER A FLICK, AND THE FLICK'S OWN CURL (flickSteers, settles; the lead's rule of 12-24, from the recorded touches): a quick flick bends over by itself as it ends, and most lift within 60 ms of it;
+   * one a thumb means goes `overPx` across and is still down `overMs` after the flick is over. Lying still by then (`overStillMs`), it steers; still on its way it may be a slow curl, and steers `overPx` further on, or `overLateMs` after it
    */
-  arcPx: 26,
+  overPx: 30,
+  overMs: 150,
+  overStillMs: 50,
+  overLateMs: 260,
   /** on a trunk a steer starts only on a stroke this far sideways (px), at least twice as far across as up or down, this quick (px per ms) */
   trunkSidePx: 40,
   trunkSideSpeed: 0.3,
@@ -268,7 +271,7 @@ export const SENSITIVITY = { min: 0.75, max: 1.35 };
 const DISTANCES = [
   'moveDead', 'reanchor', 'jumpDy', 'duckDy', 'flickPx', 'dragPx', 'tapPx', 'holdPx', 'jabCancelPx', 'nudgeTapPx', 'edgeMovePx', 'slideUpPx',
   'airUpPx', 'airJumpDy', 'pumpDown', 'pumpUp', 'vineClimbedPx', 'vineFlickRise', 'earlyDragPx', 'liftFlickPx', 'tapRisePx', 'groundJumpPx',
-  'trunkSidePx', 'arcPx', 'takePx', 'takeFromPx', 'takeDuckPx', 'restPx',
+  'trunkSidePx', 'overPx', 'takePx', 'takeFromPx', 'takeDuckPx', 'restPx',
 ] as const;
 const AT_ONE = Object.fromEntries(DISTANCES.map((k) => [k, TUNING[k]])) as Record<(typeof DISTANCES)[number], number>;
 let sensitivityNow = 1;
@@ -389,7 +392,11 @@ interface Finger {
   grip?: Role;
   /** where its flick jumped, across; how far the intent lock has taken its steering anchor along since (settles) */
   jx: number;
+  jt: number;
   drag: number;
+  /** when that flick was over (it no longer rises as fast as one), and where the finger was `overMs` after */
+  fe: number;
+  ox: number;
   /** a lone finger's flick jumped and it steers from the same stroke (flickSteers): it is no kick and no tap when it lifts */
   flew?: boolean;
 }
@@ -503,6 +510,9 @@ export class TouchGestures {
     else this.lockUntil = this.now + TUNING.lockAfterJumpMs;
     f.jumped = true;
     f.jx = f.x;
+    f.jt = this.now;
+    f.fe = this.now;
+    f.ox = NaN;
     f.drag = 0;
     f.pk = f.y;
     f.tr = f.y;
@@ -539,7 +549,7 @@ export class TouchGestures {
     if (o) { this.owned.add(id); o.down(id, x, y, t); return; }
     if (this.fingers.has(id)) return;
     if (this.fingers.size) this.roseFirst();
-    const f: Finger = { id, role: 'pending', x0: x, y0: y, x, y, t0: t, ax: x, ay: y, consumed: false, jumped: false, ducked: false, hist: [{ t, y, x }], trail: [{ t, x, y }], tapT0: t, pk: y, tr: y, early: false, megaDone: false, lowY: y, lowX: x, riseT0: NaN, sx: 0, airDown: this.canAir(), trX: x, jx: x, drag: 0, px: x, py: y, deep: Math.min(x, this.width() - x) };
+    const f: Finger = { id, role: 'pending', x0: x, y0: y, x, y, t0: t, ax: x, ay: y, consumed: false, jumped: false, ducked: false, hist: [{ t, y, x }], trail: [{ t, x, y }], tapT0: t, pk: y, tr: y, early: false, megaDone: false, lowY: y, lowX: x, riseT0: NaN, sx: 0, airDown: this.canAir(), trX: x, jx: x, jt: NaN, fe: NaN, ox: NaN, drag: 0, px: x, py: y, deep: Math.min(x, this.width() - x) };
     // at a side edge: nothing until it moves (CT-16)
     if (x < TUNING.edgePx || x > this.width() - TUNING.edgePx) {
       f.role = 'ignored';
@@ -633,12 +643,14 @@ export class TouchGestures {
     f.y = y;
     f.hist.push({ t, y, x });
     while (f.hist.length > 2 && t - f.hist[0].t > 150) f.hist.shift();
+    const b4 = f.trail[f.trail.length - 1];
+    if (f.jumped && t > b4.t && t - f.fe < TUNING.overMs && (b4.y - y) / (t - b4.t) >= TUNING.riseSpeed) { f.fe = t; f.ox = NaN; }
     f.trail.push({ t, x, y });
     while (f.trail.length > 2 && t - f.trail[0].t > TUNING.duckTrailMs) f.trail.shift();
     f.deep = Math.max(f.deep, Math.min(x, this.width() - x));
     if (f.role === 'mover') this.steer(f);
     else if (f.grip) this.wakes(f, t);
-    else if (this.flickSteers(f) || this.takesOver(f, t)) return;
+    else if (this.flickSteers(f, t) || this.takesOver(f, t)) return;
     else if (f.role === 'pending' || f.role === 'action') {
       // (beside the steering thumb the palm rule's flick still counts: a second thumb flicking up and over from there, 45 to 60 degrees,
       // jumped while the palm rule took it, and the ordinary rules want a flick more upright, CT-15)
@@ -825,8 +837,10 @@ export class TouchGestures {
       if (this.now - r0.t >= 60) break;
     }
     const vNow = (r0.y - f.y) / Math.max(1, this.now - r0.t);
-    if (this.canAir() && f.tr - f.pk >= TUNING.pumpDown && up >= TUNING.pumpUp && up >= Math.abs(f.x - f.trX) * 0.85 && vNow >= TUNING.againSpeed) {
-      this.fireJump(f, true, this.leanOf(f.x - f.trX, up));
+    // (and on the ground, for a lone one: he has landed, and the same thumb flicks again. It used to need lifting first)
+    const landed = f.role === 'pending' && !this.mover() && !this.env?.air() && !this.vine() && !this.rope() && up >= TUNING.groundJumpPx;
+    if ((this.canAir() || landed) && f.tr - f.pk >= TUNING.pumpDown && up >= TUNING.pumpUp && up >= Math.abs(f.x - f.trX) * 0.85 && vNow >= TUNING.againSpeed) {
+      this.fireJump(f, !landed, this.leanOf(f.x - f.trX, up));
     }
   }
 
@@ -913,7 +927,8 @@ export class TouchGestures {
     for (const f of this.fingers.values()) {
       if (f.grip) { this.wakes(f, t); continue; }
       // (a thumb that slid back under the lock and lies still makes no move to say it: it is said as the lock ends)
-      if (f.role === 'mover' && f.drag && t >= this.lockUntil && !this.vine() && !this.rope()) { this.steer(f); continue; }
+      if (f.role === 'mover' && f.drag && t >= this.lockUntil && t - f.jt >= TUNING.overMs && !this.vine() && !this.rope()) { this.steer(f); continue; }
+      if (this.flickSteers(f, t)) continue;
       if (f.role !== 'mover' && this.takesOver(f, t)) continue;
       if (f.role === 'pending' || f.role === 'action') this.judge(f, t, false);
     }
@@ -953,12 +968,14 @@ export class TouchGestures {
     return true;
   }
   /**
-   * UP AND OVER IN ONE STROKE, FROM ANYWHERE (READ-1's and W8-PITCH-1's find, 12-24): a lone finger whose flick jumped steers from that same stroke, as one on the steering half always did. It was spent till it
-   * lifted: he jumped straight up, and the push that came with the flick was never heard. Only once it goes over (a flick straight up leaves the steering free for the other thumb), and with nobody else steering
+   * UP AND OVER IN ONE STROKE, FROM ANYWHERE (READ-1's find, 12-24): a lone finger whose flick jumped steers from that same stroke once it is a push and no curl (overPx). It was spent: he jumped straight up,
+   * and a push that came with the flick was never heard, however long it was held. A flick straight up leaves the steering free for the other thumb; with somebody else steering it stays a flick
    */
-  private flickSteers(f: Finger): boolean {
-    if (f.role !== 'pending' || !f.consumed || !f.jumped || this.mover() || this.vine() || this.rope() || this.actorOther(f)) return false;
-    if (Math.abs(f.x - f.x0) <= TUNING.moveDead) return false;
+  private flickSteers(f: Finger, t: number): boolean {
+    if (f.role !== 'pending' || !f.consumed || !f.jumped || !(t - f.fe >= TUNING.overMs)) return false;
+    if (Number.isNaN(f.ox)) f.ox = f.x;
+    if (this.mover() || this.vine() || this.rope() || this.actorOther(f) || Math.abs(f.x - f.x0) < TUNING.overPx) return false;
+    if (t - f.fe < TUNING.overLateMs && Math.abs(f.x - f.ox) < TUNING.overPx && !this.still(f, t)) return false;
     f.role = 'mover';
     f.consumed = false;
     f.flew = true;
@@ -967,6 +984,13 @@ export class TouchGestures {
     f.ay = f.pk + TUNING.jumpDy;
     this.steer(f);
     return true;
+  }
+  /** it has hardly moved these last `overStillMs` */
+  private still(f: Finger, t: number): boolean {
+    const tr = f.trail;
+    let d = 0;
+    for (let k = tr.length - 1; k > 0 && t - tr[k].t <= TUNING.overStillMs; k--) d += Math.hypot(tr[k].x - tr[k - 1].x, tr[k].y - tr[k - 1].y);
+    return d < TUNING.restPx;
   }
   /** the steering finger is off the glass: one that waits is undecided afresh; or steers at once, if it pushes already. (A lazy flick had made the jumping thumb the steering one; the other hand's thumb
    *  came down and pushed, the jumping one lifted, and that push was forgotten: it held left and he stood, as long as it stayed. By real touches on 8-8's toy, ENG-W6LIGHTS) */
@@ -1067,11 +1091,11 @@ export class TouchGestures {
     return el > 0 && rise >= 6 && rise / el >= TUNING.lockSpeed && rise >= Math.abs(f.x - (r0.x ?? f.x)) * TUNING.lockSlant;
   }
 
-  /** the lock is over: an arc is forgiven, the anchor stays where it came along to; a slide back past arcPx counts whole, from where the anchor was. The new `dx` */
+  /** the lock is over: an arc is forgiven, the anchor stays where it came along to; a slide back past overPx counts whole, from where the anchor was. The new `dx` */
   private settles(f: Finger, dx: number): number {
     const back = this.heldDir === 'right' ? f.jx - f.x : this.heldDir === 'left' ? f.x - f.jx : 0, drag = f.drag;
     f.drag = 0;
-    if (back < TUNING.arcPx) return dx;
+    if (back < TUNING.overPx) return dx;
     f.ax = Math.max(f.x - TUNING.reanchor, Math.min(f.x + TUNING.reanchor, f.ax - drag));
     return f.x - f.ax;
   }
@@ -1102,7 +1126,7 @@ export class TouchGestures {
     // the intent lock: a running thumb flicking up (or that has just jumped) keeps the run's way; the anchor comes along, so the thumb's arc
     // back toward the palm is not read as a stop or a turn once the lock ends either
     // (not on a vine or a rope: there a flick up and over is a let-go, and it goes the way it leans, CT-21)
-    if (this.heldDir !== 'none' && !this.vine() && !this.rope() && (this.now < this.lockUntil || this.flickingUp(f))) {
+    if (this.heldDir !== 'none' && !this.vine() && !this.rope() && (this.now < this.lockUntil || (f.drag !== 0 && this.now - f.jt < TUNING.overMs) || this.flickingUp(f))) {
       const s = this.heldDir === 'right' ? 1 : -1;
       if (dx * s < TUNING.moveDead) {
         const was = f.ax;
@@ -1444,7 +1468,7 @@ export class TouchGestures {
     // (and a lone one, that nobody can tell yet from one about to steer: it does both. It was waited for, and one that went over at once ran and never jumped, READ-1; mostly up only, and more so with something near enough to kick: a kick's stroke rises too, as it begins)
     if (!lifting && !this.env?.air() && !this.vine() && !this.rope()) {
       const q = this.riseFrom(f), lone = f.role === 'pending' && !this.mover();
-      if (q.rise >= TUNING.groundJumpPx && q.speed >= TUNING.riseSpeed && q.rise >= Math.abs(q.across) * (lone ? (this.noKick() ? 0.85 : 1.3) : TUNING.riseSlant)) {
+      if (q.rise >= TUNING.groundJumpPx && q.speed >= TUNING.riseSpeed && q.rise >= Math.abs(q.across) * (lone ? (this.noKick() ? 0.85 : 2) : TUNING.riseSlant)) {
         this.fireJump(f, false, this.leanOf(q.across, q.rise));
         return true;
       }
