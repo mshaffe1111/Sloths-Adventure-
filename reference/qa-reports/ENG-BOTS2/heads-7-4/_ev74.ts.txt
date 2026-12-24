@@ -1,0 +1,3 @@
+import { WAYS, open74, hand74, headOf } from './_h74.ts'; import { MARKS_74 } from '../../src/game/direct/level74.ts';
+const W = WAYS.sure as any; Object.assign(W, { says: [2, 2], over: [2, 2], waits: 1, far: 1 }); const r = open74('normal'), k = headOf(r), h = hand74(r, 'normal', 'sure', 1), all = MARKS_74.normal.all; let seen = 0;
+for (let n = 0; n < 175 * 30; n++) { r.frame(h.pad()); for (; seen < k.log.length; seen++) { const q = k.log[seen] as any; if (n > 105 * 30 && n < 140 * 30) console.log((n / 30).toFixed(1), 'on', k.ball.n + 1, JSON.stringify(q), k.pair.balls.map((b: any) => `h${b.n + 1} f${b.k + 1} x${Math.round(b.x - all[Math.min(17, b.k)].x)}${b.asleep ? ' asleep' : b.asks ? ' asks' : ''}`).join(', ')); } }

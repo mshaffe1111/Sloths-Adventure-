@@ -1,5 +1,7 @@
 # 7-4's floors on the two heads (ENG-BOTS2, 8:37 PM ET, 12-23)
 
+**CORRECTED 12-23, evening: "no trap for a person" below is WRONG. Whoever takes two seconds or more for every answer never gets out of floor 18 on Normal: again-520c24328.md.**
+
 At t-direct-58 cd3fb53671971a2a781288bc8e4605d6d3b34bc0. The ride alone, from the first head to the door, on the real engine, with DIRECT-58's own hand (level74Hand.ts, by the pad), changed only as said. The slide is not in it.
 
 ## Does any floor hang on a moment? No
