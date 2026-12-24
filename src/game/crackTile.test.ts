@@ -2,11 +2,14 @@
 import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { CRACK, crackFaults, newCrackRun, stepCrack } from './crackTile.ts';
+import { CRACK, crackFaults, nearness, newCrackRun, stepCrack, waveFaults, type CrackRow } from './crackTile.ts';
+import { sound } from './audio.ts';
+import { chairToy } from './direct/chairsToy.ts';
+import type { CrackPiece } from './pieces/crackPiece.ts';
 import { FACE, GATE, faceLook, newFaceRun, stepFace } from './faceStone.ts';
 import { roofHold, ROOF_HEAD } from './roofHold.ts';
 import { CLEAR, wholeBox, wholeFaults } from './pieces/wholePiece.ts';
-import { EIGHT, NINE } from './direct/crackHarness.ts';
+import { crackWaveLayout, EIGHT, NINE, WAVE, WAVE_CRACK_TOY } from './direct/crackHarness.ts';
 import { GameEngine } from './engine.ts';
 import type { Setting } from './direct/lay.ts';
 import type { Platform } from './types.ts';
@@ -300,4 +303,97 @@ test('a roof is stone from below: his drawn head stops at it, its end is a wall 
   // (in the room: he does not go up through it, however he jumps on the upper road)
   const s = crackSim('easy'), { sim } = s;
   for (let again = 5; again < 20; again += 3) { sim.stand(X(60), Y - NINE.high); for (let k = 0; k < 50; k++) { sim.frame({ jump: true, press: k === 0 || k === again }); assert.ok(sim.p.y - ROOF_HEAD >= Y - NINE.tall - 1, `his head ${Math.round(Y - NINE.tall - sim.p.y + ROOF_HEAD)} px in the roof`); } }
+});
+
+/** the loose road: ten tiles, the first one's fall sets off the rest */
+function road(set: Setting) {
+  const sim = chairToy(WAVE_CRACK_TOY, crackWaveLayout, set), crack = (sim.e.pieces as unknown as CrackPiece[]).find((q) => q.kind === 'crack')!, s = { sim, crack } as unknown as Seen, W = WAVE, on = W.road + W.tile * W.count;
+  const heard: Array<{ t: number; fx: string; db: number; pan: number }> = [], was = sound.playFar;
+  sound.playFar = (fx, db, pan) => { heard.push({ t: sim.t, fx, db, pan }); };
+  return { sim, crack, s, h: new Hand(s, 0, 1), on, heard, done: () => { sound.playFar = was; }, fell: () => crack.log.filter((l) => l.what === 'falls') };
+}
+const lateOf = (k: number, set: Setting) => (k * WAVE.tile) / WAVE.pace[set];
+
+test('a wave: his foot on the first, and it goes after its hold; then each of the others in its turn, trodden on or not, whether he stands off or runs over; whole again at the flag, all of it, and it waits for his foot again', () => {
+  for (const set of BOTH) {
+    const r = road(set), { sim, crack, h, fell } = r;
+    try {
+      sim.stand(WAVE.road - 40, WAVE.floor); h.wait(4);
+      assert.equal(fell().length, 0, 'nothing goes by itself');
+      // (a foot on the first, and back)
+      while (h.on() !== crack.rows[0].tile) h.frame({ right: true });
+      const trod = sim.t; h.walk(WAVE.road - 60, 12, 3); h.wait(6);
+      near(fell()[0].t - trod, CRACK.hold, 0.07, 'the first');
+      assert.deepEqual(fell().map((l) => l.row), [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]);
+      for (const l of fell()) near(l.t - fell()[0].t, lateOf(l.row, set), 0.05, `${set}, tile ${l.row}`);
+      assert.ok(crack.rows.every((l) => plat(r.s, l.tile).broken && !plat(r.s, l.slab).broken), 'all of them lie below');
+      h.walk(WAVE.flag, 12, 6); h.wait(0.3);
+      assert.ok(crack.rows.every((l) => !plat(r.s, l.tile).broken && plat(r.s, l.slab).broken), 'whole again');
+      const n = fell().length; h.wait(8);
+      assert.equal(fell().length, n, 'and it waits');
+      // (over it again: made whole as the wave is on its way, it is over)
+      while (h.on() !== crack.rows[0].tile) h.frame({ right: true });
+      h.walk(WAVE.road - 60, 12, 3);
+      while (fell().length < n + 4) h.frame({});
+      crack.respawn((sim.e as unknown as { pieceHost: never }).pieceHost); h.wait(6);
+      assert.equal(fell().length, n + 4, 'a put-back ends it');
+    } finally { r.done(); }
+  }
+});
+
+test('he who runs is over it with every tile gone behind him, none under him; who stands still on any of them goes down with it, unhurt, and the gully leads back to the flag', () => {
+  for (const set of BOTH) {
+    const r = road(set), { sim, h, on } = r;
+    try {
+      sim.stand(WAVE.road - 200, WAVE.floor);
+      while (sim.p.x < on + 60 && sim.p.y < WAVE.floor + 4) h.frame({ right: true });
+      assert.ok(sim.p.x >= on + 60 && h.hurt === 0, `${set}: he is over, at x ${Math.round(sim.p.x)}`);
+      h.wait(2); assert.equal(r.fell().length, WAVE.count);
+    } finally { r.done(); }
+    for (const k of [1, 5, 9]) {
+      const q = road(set);
+      try {
+        q.sim.stand(WAVE.road - 200, WAVE.floor);
+        while (q.sim.p.x < WAVE.road + WAVE.tile * k + 60) q.h.frame({ right: true });
+        const t0 = q.sim.t; while (q.sim.p.y < WAVE.floor + 40 && q.sim.t < t0 + 3) q.h.frame({});
+        assert.ok(q.sim.t - t0 <= CRACK.hold + 0.4, `${set}, tile ${k}: it held him ${(q.sim.t - t0).toFixed(2)} s`);
+        q.h.wait(1); assert.equal(q.h.hurt, 0);
+        q.h.walk(120, 14, 12); assert.ok(q.sim.p.x < WAVE.road - 200, 'back under the road');
+      } finally { q.done(); }
+    }
+  }
+});
+
+test('he hears it come: each tile louder than the one before as it gains on him, and from behind; where he stands and waits it comes right up to him', () => {
+  for (const set of BOTH) {
+    const r = road(set), { sim, h, on, heard } = r;
+    try {
+      sim.stand(WAVE.road - 200, WAVE.floor);
+      while (sim.p.x < on - 10) h.frame({ right: true });
+      const c = heard.filter((q) => q.fx === 'crumble');
+      assert.ok(c.length >= 7, `${c.length} heard on the way`);
+      for (let i = 1; i < c.length; i++) assert.ok(c[i].db > c[i - 1].db + (set === 'easy' ? 0.1 : 0.5) && c[i].pan < -0.4, `${set}: ${c.map((q) => `${q.db.toFixed(1)}/${q.pan.toFixed(1)}`).join(' ')}`);
+    } finally { r.done(); }
+  }
+  const r = road('normal');
+  try {
+    r.sim.stand(WAVE.road + WAVE.tile * 6 + 60, WAVE.floor); plat(r.s, r.crack.rows[6].tile).fragileTimer = undefined; r.crack.rows.forEach((l) => { plat(r.s, l.tile).hold = 99; });
+    plat(r.s, r.crack.rows[0].tile).fragileTimer = 0.1; r.h.wait(2.4);
+    const c = r.heard.filter((q) => q.fx === 'crumble').map((q) => q.db);
+    assert.equal(c[0], -CRACK.loud.soft); assert.equal(c.at(-1), 0, c.join());
+  } finally { r.done(); }
+  assert.deepEqual([nearness(0), nearness(CRACK.loud.near), nearness(CRACK.loud.far), nearness(900)], [1, 1, 0, 0]);
+});
+
+test('what a wave may not be, in words', () => {
+  const t = (k: number, after?: { normal: number; easy: number }, of = 100): CrackRow => ({ x0: 100 + 120 * k, x1: 220 + 120 * k, y: 500, lands: 700, ...(after ? { wave: { of, after } } : {}) });
+  assert.deepEqual(waveFaults([t(0), t(1, { normal: 0.4, easy: 0.5 }), t(2, { normal: 0.8, easy: 1 })]), []);
+  assert.deepEqual(waveFaults([t(0), t(-1, { normal: 0.4, easy: 0.5 })]), [], 'to the left as well');
+  assert.match(waveFaults([t(0), t(1, { normal: 0.4, easy: 0.5 }, 130)]).join(), /no other tile of its beat begins at x 130/);
+  assert.match(waveFaults([t(0, { normal: 1, easy: 1 }), t(1, { normal: 0.4, easy: 0.5 })]).join(), /no other tile.*is in a wave itself/s);
+  assert.match(waveFaults([t(0), t(1, { normal: 0.4, easy: 0.3 })]).join(), /Easy never the shorter/);
+  assert.match(waveFaults([t(0), t(1, { normal: 0.9, easy: 0.9 }), t(2, { normal: 0.8, easy: 1 })]).join(), /goes no later \(normal\)/);
+  assert.match(waveFaults([t(0), t(1, { normal: 0.4, easy: 0.4 }), t(9, { normal: 2, easy: 4 })]).join(), /a straight run is off it only -1\.\d+ s before it goes \(normal\)/);
+  const l = crackWaveLayout('normal');
+  assert.throws(() => chairToy(WAVE_CRACK_TOY, () => ({ ...l, beats: l.beats.map((b) => ({ ...b, cracks: b.cracks!.map((c) => (c.wave ? { ...c, wave: { of: 7, after: c.wave.after } } : c)) })) }), 'normal'), /begins at x 7/);
 });
