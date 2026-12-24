@@ -2,6 +2,15 @@
 
 **TAKE COMMITS, NEVER THIS BRANCH'S HEAD.** `t-direct-56` keeps my work; its newest tree is World 7's base with my reports, and that base does not hold 6-7's last cures yet. Merging the head would take them out again.
 
+## Accepted by the lead; the lift's cord grey (12-24, 1:52 PM ET)
+
+`69d0e420b54401bc26a26da6f2dcb2bcb87620b4`, ENG-W6LEAF's one commit on `1f42f8d56`: two pictures, no code. The lead climbed `1f42f8d56` both ways up and accepted it as a level.
+
+- Lock on `1f42f8d56` against t-eng-w6a `40f1b5c0f6`: 3,264 builds, only 7-8 moved (`ways`, `gray`, `proto.hints`).
+- Pace test: quick player 136.6 s on Normal, 140.2 on Easy (least 120); longest stretch with nothing to do 4.0 and 2.7 s.
+- Frame time by ENG-W6LEAF, one round, against 4-3: middle 1.01 upright, 0.51 sideways; slow end 0.85 and 0.52.
+- Open: the fern's tip comes late and stays (engine, with ENG-W6A). The whole suite is running on `1f42f8d56`.
+
 ## Painted, with its one line (12-24, 1:31 PM ET)
 
 `1f42f8d5694d1bff5c20908aebd12fdde4fc574d`, four commits straight on the one World 7 tree (t-eng-w6a `40f1b5c0f6`, which holds the album): Pokey's line, and ENG-W6LEAF's three of paint (their `2a2a7253b`).
