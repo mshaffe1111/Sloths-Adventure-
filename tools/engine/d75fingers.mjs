@@ -1,6 +1,6 @@
 /**
  * 7-5's gray hall PLAYED BY TWO REAL FINGERS on the page, in real time (DIRECT-63, toy 7-55): the left thumb leans, the right one flicks up to jump and taps to knock (touch), or presses the Jump and Punch buttons (pad). Every touch goes through the phone's own touch events.
- *   node tools/engine/d75fingers.mjs <out dir> [--style screen,pad,default] [--only upright|sideways] [--setting normal|easy] [--runs] (he waits for nobody at a tile) [--looks 4] (seconds he looks at his friends at the end; 0: he runs on) [--late 0] (seconds a thumb may come late at a leap) [--lead 0.08]
+ *   node tools/engine/d75fingers.mjs <out dir> [--style screen,pad,default] [--only upright|sideways] [--setting normal|easy] [--slow 4] [--from x] [--runs] (he waits for nobody at a tile) [--looks 4] (seconds he looks at his friends at the end; 0: he runs on) [--late 0] (seconds a thumb may come late at a leap) [--lead 0.08]
  * --toy: the same on the toy's own page, built by `python3 tools/testlink/build.py --toy whoawake` (no menu, Normal).
  * `default`: nothing chosen in the menu, as on a phone that is new. Exit 1 if a play does not get out. Prints the time, his falls, the friends at the end, and how fast the page ran beside the clock.
  */
@@ -41,6 +41,9 @@ for (const style of arg('style', 'screen,pad,default').split(',')) for (const [n
     lift: () => up(2),
     knock: async () => { up(2); down(2, ...(pads ? P : R)); await sleep(50); up(2); },
   };
+  // (a slower phone, so many times; and from here on only, his friends left behind)
+  if (arg('slow', '')) await cdp.send('Emulation.setCPUThrottlingRate', { rate: Number(arg('slow', '1')) });
+  if (arg('from', '')) await page.evaluate((x) => { const e = window.__toy?.engine() ?? window.__engine(), p = e.player; p.x = x; p.y = 1000; p.vx = p.vy = 0; }, Number(arg('from', '0')));
   const said = []; let end = null; const over = new Promise((r) => { end = r; });
   await page.exposeFunction('__thumb', (what, d) => { if (what === 'end') end(d); else if (what === 'say') said.push(d); else void thumbs[what]?.(d); });
   const t0 = Date.now();
@@ -59,7 +62,7 @@ for (const style of arg('style', 'screen,pad,default').split(',')) for (const [n
       if (pad.press) { if (p.grounded) F.wait = 5; F.held = true; F.jumps++; say('flick'); void window.__thumb('jump'); } else if (F.held && !pad.jump) { F.held = false; void window.__thumb('lift'); }
       if (pad.punch) { say('knock'); void window.__thumb('knock'); }
       const out = p.x > M.exit.x - 60 && p.y < M.exit.floor + 30, lost = p.hp <= 0 || e.stageDone === 'lost';
-      if (out || lost || F.t > until) { F.done = true; void window.__thumb('lean', 0); void window.__thumb('lift'); void window.__thumb('end', { out, t: F.t, x: Math.round(p.x), up: Math.round(1000 - p.y), hp: p.hp, falls: F.falls, jumps: F.jumps, at: F.at, src: F.src, bye: k.log.some((q) => q.what === 'goodbye'), thanked: k.log.filter((q) => q.what === 'thanked').length, phases: k.men.men.map((m) => m.phase) }); }
+      if (out || lost || F.t > until) { F.done = true; void window.__thumb('lean', 0); void window.__thumb('lift'); void window.__thumb('end', { out, t: F.t, x: Math.round(p.x), up: Math.round(1000 - p.y), hp: p.hp, falls: F.falls, jumps: F.jumps, at: F.at, src: F.src, bye: k.log.some((q) => q.what === 'goodbye'), thanked: k.log.filter((q) => q.what === 'thanked').length, phases: k.men.men.map((m) => m.phase), men: k.men.men.filter((m) => m.row.comes).map((m) => `${m.row.id} x${Math.round(m.x)} up${Math.round(1000 - m.y)} ${m.phase} post ${m.post ?? '-'} holds ${m.holds ?? '-'} way ${m.way ? m.way.i : '-'} blocked ${!!m.blocked} goes ${!!m.goes}`), doors: (k.halls ?? []).map((h) => `${h.row.door}:${h.open ? 'open' : 'shut'} count ${h.count} through ${h.through}`), plate: k.men.plate ?? null }); }
     };
   }, [set, late, Number(arg('lead', '0.08')), Number(arg('until', '300')), process.argv.includes('--log'), given, Number(arg('looks', '4')), process.argv.includes('--runs')]);
   // stills by the clock, every 6 s
@@ -67,6 +70,7 @@ for (const style of arg('style', 'screen,pad,default').split(',')) for (const [n
   const r = await Promise.race([over, sleep(420000).then(() => null)]); clearInterval(eye); const real = (Date.now() - t0) / 1000;
   const q = r ?? await page.evaluate(() => { const e = window.__toy?.engine() ?? window.__engine(); return { stuck: true, t: window.__f.t, x: Math.round(e.player.x), up: Math.round(1000 - e.player.y), hp: e.player.hp, falls: window.__f.falls, src: window.__f.src }; });
   if (!q.out || !q.bye) bad++;
+  if (!q.out && q.men) console.log('   ', q.men.join(' | '), '\n   ', q.doors.join(' | '), JSON.stringify(q.plate));
   console.log(`${style} (${pads ? 'Jump button on the glass' : 'no buttons, flicks'}, engine reads "${q.src}") ${name} ${set}: ${q.out ? 'OUT' : 'NOT OUT at x ' + q.x + ' up ' + q.up} ${q.t.toFixed(1)} s of play in ${real.toFixed(1)} s, hearts ${q.hp}, falls ${q.falls.length} ${q.falls.join(', ')}, jumps ${q.jumps}, goodbye ${q.bye ? 'yes' : 'NO'}, ${(q.phases ?? []).filter((z) => z === 'awake').length} awake, beats begin ${(q.at ?? []).join(' ')}`);
   if (process.argv.includes('--log')) console.log((await page.evaluate(() => window.__f.log)).join('\n'));
   await line; await ctx.close();
