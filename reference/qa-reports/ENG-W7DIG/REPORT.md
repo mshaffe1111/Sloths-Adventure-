@@ -248,3 +248,14 @@ Before the merge:
 Pictures: `first-stone-upright.jpg`, `first-fireflies-upright.jpg`, `first-stone-sideways.jpg`, `second-upright.jpg`, `second-sideways.jpg`,
 `crossing-upright.jpg`, `crossing-sideways.jpg`, `water-upright.jpg`, `water-sideways.jpg`, `third-upright.jpg`,
 `third-sideways.jpg`, `hall-round-it.jpg`, the six `fall-*.jpg`, `answers.jpg`.
+
+## The landing in 7-3's second carving (DIRECT-61's ask, 10:13 PM ET)
+
+`CROSS_WATER.landing = { y: 4, x0: 0, x1: 3 }`: the last bank is ground on its left four squares only; beside it open water, a hop into it is a splash and a chip and he is back on the last ground he stood on. Easy has it too. 7-6 has no crossing in it.
+
+- **What is not known:** nobody has played it by finger in the real app yet; these are practice hands on the real rule, and a picture of the crossing alone at a phone's upright size.
+- 60 runs each, quickest / middle / longest seconds, chips a run. Normal: sure hand 28 / 43 / 52, 0.20; ordinary 36 / 45 / 76, 1.17; child 44 / 60 / 86, 2.80. Easy: 34 / 54 / 79, 0.32; 44 / 55 / 95, 1.22; child 45 / 64 / 98, 1.92. All 360 finish.
+- With the whole bank as it was (same hands): sure 25 / 31 / 64, ordinary 27 / 44 / 67, child 43 / 54 / 83. So it costs a sure hand 12 s in the middle, a child 6 s, and hardly a chip.
+- The hand as it was (to the chair's column along the bank, then up) finishes 0 of 360 with the landing: the rows have to be read now.
+- The edge: thick, unseamed, the bank's own colour, a dark line both sides of it and still water after; the slabs above have seams and a dark front. It reads as ground that ends.
+- CHECKED: pictureCross 18 of 18, with the water beside the landing taken out of the rule one test falls; types, generality.

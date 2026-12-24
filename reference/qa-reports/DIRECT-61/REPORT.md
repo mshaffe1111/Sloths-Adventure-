@@ -1,8 +1,8 @@
 # DIRECT-61 REPORT: 6-1 "The Root Maze", the floor breaks
 
-STATE: accepted by the lead at 4c35331aa (4:02 PM, road and picture; READ-2's yes 4:07 PM). One change since, 63ba8f823381d510cc20877b7a26b0589e22f2a4, see "The short bars": NOT yet seen by the lead or READ-2.
-EXACT NEXT STEP: ENG-W6A's 6 PM base; one merge of it; the short bars again; READ-2 plays it cold. The sections below are in the order they happened: the counts and rough list of the
-morning are history, the last section is how it stands.
+STATE: DONE. The level is 104a322064f772bbef550b93c5564cc4083d4ca1 on t-direct-61: 6-1 on World 6's last hash 112f92b07621b408034e413fc99729cd1a5a10b4. The lead played it whole,
+both ways up, and ACCEPTED it as my last hash for the join (5:54 PM). Later commits on the branch are this report and stills only.
+EXACT NEXT STEP: READ-2 reads the changed places; ENG-W6A joins 104a32206; the whole suite once on the joined head. The last section is how it stands, the rest is in the order it happened.
 
 ## The level (src/game/direct/level61.ts)
 The floor breaks three times. A SURPRISE: he drops from a ledge onto a plank walk; it sags, he looks at us, all of it goes, and the water is clear. A CHOICE: he sees the clear
@@ -109,3 +109,13 @@ The whole unit suite on this head (the lead, 3:57 PM: once for all of World 6, o
   Not known: why 6-1 paints nearly twice 6-2's far strips. The level names no strip; its height may be the reason.
 - The one kid in 40 lifted at the crux on 4c35331aa (x 23,794, fake thumb) did not come back on these 40 seeds. The crux itself is unchanged, so another seed may show it.
 - Learned: run castBots with the FAKE thumb as well as touch before calling a level done: the trap showed on the fake one only.
+
+## The last bars, on 104a322064f772bbef550b93c5564cc4083d4ca1 (5:29 to 6:00 PM)
+- The merge: one stop, `lay.ts`, the hash's side. No line of the level changed.
+- castBots, seeds 1 to 40, fake and touch, both settings, five tiers (the expert on Normal alone): 40 of 40 each, **0 lifted**, the quickest 123.4 s. The same to the digit as before the merge.
+- **Frame time against 4-3 (bar 1.2x): GREEN.** Upright 34.7 ms against 33.3 = 1.04x (95th 60.1 against 58); sideways 39.9 against 35.9 = 1.11x (95th 63.9 against 62.9). 1,008 and 708 frames. The bots were done, the lock ran beside it.
+- drawcheck 6-1 PASS both shapes. The lock against 112f92b07, 16 layouts: 101 of 102 unchanged, only 6-1 moved. Types clean; 59 of 59 tests (own, handMadePace, fallEnds, heldUp, dotLines, w6Gray, flagSpan, flowerReach); heldcheck PASS, generality PASS, sandCuts: no ruled cut.
+- 188 stills of every beat, Normal, both shapes, no page error; I looked at about 30 of them. Stills `final-upright.webp`, `final-sideways.webp`. The claw root's great trunk leans a little and stands well; no hollow or broken bough shows on it here.
+- **Rough, still there:** sideways, the sitting otter's line slides over Pokey for a moment on the second leap (x about 14,500), no heart lost.
+- NOT RUN: the whole unit suite (once on the joined head, the lead), the lines trace, a play on the built page.
+- Time: the first draft was pushed 10:28 AM, the last hash 5:29 PM: seven hours, with waits for World 6's pushes in it.
