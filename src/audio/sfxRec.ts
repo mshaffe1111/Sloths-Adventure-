@@ -39,6 +39,7 @@ export const RULES: Readonly<Record<string, Partial<Rule>>> = {
   /** a stone that moves: never faster than twice a second (the lead, 12-24); one that clicks home */
   stoneMoves: { gap: 0.5, cap: 1, pitch: 0.04, gain: 1 },
   stoneClick: { gap: 0.25, cap: 1, pitch: 0.06, gain: 1.5 },
+  rockFalls: { gap: 0.5, cap: 1, pitch: 0.05, gain: 1.5 },
   rockWarn: { gap: 0.8, cap: 1, pitch: 0.04 },
   flower: { gap: 0.09, cap: 3, pitch: 0.004, gain: 1.5 },
   stepMoss: { gap: 0.17, cap: 2, pitch: 0.04, gain: 1.5 },
@@ -153,6 +154,9 @@ export function recFor(name: string, arg: number | undefined, surface: Surface =
       const k = Math.max(0, Math.min(1, a));
       return { fx: 'crumble', as: 'stoneMoves', speed: 1.4 - 0.75 * k, db: -5 * (1 - k) };
     }
+    // (one great stone that comes down once, World 7: the falling rock's recording, 10 dB over World 4's many, which are kept soft; ENG-W5T)
+    case 'rockFalls':
+      return { fx: 'rock', as: 'rockFalls', db: 10 };
     case 'stoneClick':
       return { fx: 'pz_press', as: 'stoneClick', speed: 1.2, db: -2 };
     case 'punch':

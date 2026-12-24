@@ -9,7 +9,7 @@ import fs from 'node:fs';
 
 /** the names that lost their recordings, and the knock */
 const WORDS = ['Jump', 'DoubleJump', 'MegaPunch', 'FlowerPickup', 'LeafPickup', 'FruitPickup', 'HeartPickup', 'SuperHeart', 'RelicFound', 'CritterRescued', 'PlayerHurt', 'EagleScreech', 'TreeClimb',
-  'Checkpoint', 'OneUp', 'UiTap', 'UiConfirm', 'UiBack', 'Pause', 'Respawn', 'VineGrab', 'Rock', 'RockWarn', 'WindChime', 'Bounce', 'Knock'] as const;
+  'Checkpoint', 'OneUp', 'UiTap', 'UiConfirm', 'UiBack', 'Pause', 'Respawn', 'VineGrab', 'Rock', 'RockFalls', 'RockWarn', 'WindChime', 'Bounce', 'Knock'] as const;
 type Word = (typeof WORDS)[number];
 
 /** piece, word, how many times it is written there, why that word (and `every`: the shortest time between two of a landing rock, by how the piece works or as played, s) */
@@ -35,7 +35,7 @@ const SAYS: ReadonlyArray<readonly [piece: string, word: Word, n: number, why: s
   ['turnPiece', 'Knock', 1, 'the wheel comes round (was a rock that lands)'],
   // World 7
   ['browRoom', 'Knock', 2, 'a stone set in its notch, with its own note; one that slides back (were a landing rock, grit)'],
-  ['ceilingPiece', 'Rock', 1, 'the stone comes down off the ceiling and lies on the floor: he has to jump into each', 0.6],
+  ['ceilingPiece', 'RockFalls', 1, 'the stone comes down off the ceiling and lies on the floor: he has to jump into each', 0.6],
   ['ceilingPiece', 'RockWarn', 1, 'it cracks: the grit that comes before the stone'],
   ['ceilingPiece', 'Knock', 2, 'his head against it; the crack itself (were a landing rock)'],
   ['chairWallPiece', 'Knock', 3, 'a chair goes in or out, a lone one stays, a fallen one is pushed (were a landing rock, claws on bark)'],
@@ -48,7 +48,7 @@ const SAYS: ReadonlyArray<readonly [piece: string, word: Word, n: number, why: s
   ['facePiece', 'Knock', 1, 'the stone face is at its top, or shut (was a landing rock)'],
   ['fistVinePiece', 'VineGrab', 1, 'the vine drops out of the fist'],
   ['fistVinePiece', 'Knock', 1, 'the fist opens (was a landing rock)'],
-  ['golemPiece', 'Rock', 1, 'the slab falls into its hole and lies: one for each great blow', 1],
+  ['golemPiece', 'RockFalls', 1, 'the slab falls into its hole and lies: one for each great blow', 1],
   ['browRoom', 'RelicFound', 1, 'the face is whole: one clear warm sound, the fight is won'],
   ['golemPiece', 'RelicFound', 1, 'the last petal is his'],
   ['golemPiece', 'Knock', 6, 'his hand falls back in his sleep, it taps, it sweeps, a slab bursts, one that is shut, the rune comes off: each with its own crumble or shake (were a landing rock)'],
@@ -60,7 +60,7 @@ const SAYS: ReadonlyArray<readonly [piece: string, word: Word, n: number, why: s
   ['nightTreePiece', 'TreeClimb', 1, 'one of them climbs the bark'],
   ['nightTreePiece', 'Knock', 5, 'one rolls over; a hollow is full; the tree\'s log, over the log\'s own; through a hollow; he bounces (were a landing rock, the boing, leaves)'],
   ['picturePiece', 'RockWarn', 1, 'the stone over the way shivers: the grit that comes before it'],
-  ['picturePiece', 'Rock', 1, 'and it is down: one stone to a picture', 5],
+  ['picturePiece', 'RockFalls', 1, 'and it is down: one stone to a picture', 5],
   ['rollerPiece', 'Knock', 2, 'its laugh, three times a second; it sets off, it is in (were the boing, a landing rock)'],
   ['sentryPiece', 'FlowerPickup', 2, 'petals, and he has them'],
   ['sentryPiece', 'Knock', 2, 'a tile breaks; the heavy door is open (were a landing rock)'],
@@ -83,7 +83,7 @@ test('every piece that says one of the words that lost their recordings has been
 });
 
 test('a rock that lands is heavy: no piece says it faster than twice a second', () => {
-  for (const [p, w, , , every] of SAYS) if (w === 'Rock') assert.ok((every ?? 0) >= 0.5, `${p} says a landing rock: how often?`);
+  for (const [p, w, , , every] of SAYS) if (w === 'Rock' || w === 'RockFalls') assert.ok((every ?? 0) >= 0.5, `${p} says a landing rock: how often?`);
 });
 
 /** A GREAT STONE THAT MOVES IS STONE ON STONE (the lead, 12-24): `lift` is a rope and leaves, and 15 stones went by it. It stays for what is light: a little one tucked up in its leaves, a petal */

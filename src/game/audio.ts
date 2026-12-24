@@ -304,6 +304,8 @@ class SoundEngine {
   playKnock() { this.c.fx('knock', 0); }
   /** a stone moves, stone on stone: `size` 0 (a tile, high and soft) to 1 (a great wall, low and full). Never faster than twice a second, however many move (sfxRec.ts) [ENG-W5T] */
   playStoneMoves(size: number) { this.c.fx('stoneMoves', size); }
+  /** one great stone comes down, once (World 4's rocks, many and soft, are playRock) [ENG-W5T] */
+  playRockFalls() { this.c.fx('rockFalls'); }
   /** a small stone clicks back into its place [ENG-W5T] */
   playStoneClick() { this.c.fx('stoneClick'); }
   /** what a stone that is somebody says without a word: the giant's laugh (beat by beat), his waking, a small one's grumble, its waking, its going home (audio/stoneVoice.ts) [ENG-W5T] */
