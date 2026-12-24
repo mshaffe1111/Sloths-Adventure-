@@ -23,3 +23,6 @@ Upright nothing of mine changes.
 
 **Not whole:** 568 x 320 with a 48 px notch at both sides. The road is one row, but its stars touch the card. I know of no such phone.
 **Not checked:** a real phone.
+
+## Upright: are the bosses' names still cut? (asked by the lead after REL-52's "Marsh Reav..." on the live version; 10:47 PM)
+No, not with ENG-W6MUD's card. On de8484a4f, tapped on the real page: all ten names and their sentences are whole at 390 x 844 (each name on one line), 360 x 640 (two of them on two lines) and 320 x 568 (six on two lines). Nothing built. The live version does not have that card yet, so it stays cut there until the card ships. Picture: `upright-boss-names.jpg` (390).
