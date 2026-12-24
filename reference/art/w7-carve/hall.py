@@ -12,6 +12,7 @@ def wide(o, draw, seed, m=160):
     B = Sheet(-m, o.y, o.w + 2 * m, o.h, seed); [draw(B, dx) for dx in (-W, 0, W)]; a = int((m + o.x) * S); o.rgb, o.a = B.rgb[:, a:a + o.W].copy(), B.a[:, a:a + o.W].copy()
 @part('earth', 0, 0, 480, 420)   # (laid at 640 x 560: one and a half px to one of the game's. The whole soil tile: it meets itself at its sides, and half a tile on above and below, dugPaint.ts runOn)
 def _(o): q = cv2.resize(np.asarray(Image.open(ROOT + '/src/assets/ground/w7.webp').convert('RGB')).astype(np.float32)[:1024, :1024], (o.W, o.H), interpolation=cv2.INTER_AREA);  o.rgb[:] = np.clip(lerp(q, lum(q)[..., None] * 255 * np.array((1.12, 1., .86)), .22) * .92, 0, 255); o.a[:] = 1
+DARK = .54   # (how much light the old wall behind the hall has)
 @part('back', 0, 0, 320, 280)
 def _(o):
     def draw(B, dx):
@@ -19,8 +20,15 @@ def _(o):
         for i, (y, h, xs) in enumerate(((0, 68, (0, 112, 214)), (68, 76, (52, 150, 268)), (144, 64, (20, 96, 206)), (208, 72, (70, 176, 280)))):
             e = [*xs, xs[0] + W]
             for k, (a, b) in enumerate(zip(e, e[1:])):
-                if b + dx > -150 and a + dx < W + 150: block(B, a + dx, y, b - a, h, 7000 + i * 9 + k, (1., .9, .95)[(i + k) % 3], (i, k) in ((0, 1), (2, 0)), 7.)
-    wide(o, draw, 7001); o.rgb = lerp(o.rgb, lum(o.rgb)[..., None] * 255 * np.array((.98, 1.0, 1.04)), .6) * .36; o.a[:] = 1
+                if b + dx > -150 and a + dx < W + 150: block(B, a + dx, y, b - a, h, 7000 + i * 9 + k, (1., .9, .95)[(i + k) % 3], False, 7.)   # (no crack in it: in this level a crack gives, ART-W6)
+    wide(o, draw, 7001); o.rgb = lerp(o.rgb, lum(o.rgb)[..., None] * 255 * np.array((1.03, 1.0, .95)), .6) * DARK; o.a[:] = 1
+@part('crown', 0, 0, 320, 68)   # (where a shaft is open to the sky the old wall's first course is broken: it ends under the road's height, so that one looks into an opening. In place of the `back`'s own first course)
+def _(o):
+    def draw(B, dx):
+        paint(B, B.mask(f'M{dx} 70 L{dx} 60 L{dx + W} 60 L{dx + W} 70 Z', .5), (12, 12, 14))
+        for k, (a, b, t) in enumerate(((0, 58, 26), (58, 112, 50), (112, 168, 18), (168, 214, 40), (214, 262, 28), (262, 320, 52))):
+            if b + dx > -150 and a + dx < W + 150: block(B, a + dx, t, b - a, 70 - t if 70 - t > 20 else 20, 7400 + k, (1., .92, 1.06)[k % 3], False, 6.)
+    wide(o, draw, 7401); o.rgb = np.clip(lerp(o.rgb, lum(o.rgb)[..., None] * 255 * np.array((1.03, 1.0, .95)), .6) * (DARK * (1 + .5 * smooth(60, 16, o.gy)))[..., None], 0, 255)
 @part('lip', 0, -7, 320, 40)
 def _(o):
     def draw(B, dx): split(B, [dx, dx + 74, dx + 168, dx + 240, dx + W], -.5, 25, 7101, 1.16, 4., (1,))
@@ -86,11 +94,11 @@ def _(o):
 # ---- a crust of earth over a hollow: brown, no crack in it like a tile's; laid in slices that bend under him
 @part('crust', 0, -6, 320, 62)
 def _(o):
-    q = cv2.resize(EARTH, None, fx=.9, fy=.9); e = tile(o, q, 1 / S * 1.1, 60, 200); g = lum(e)[..., None]; col = np.array((152, 112, 78)) * (.55 + 1.25 * g); low = 40 + 4 * np.sin(o.gx * .072) + 3 * np.sin(o.gx * .17 + 1); m = smooth(-1.5, 0, o.gy) * smooth(low + 1.5, low, o.gy)
-    paint(o, smooth(-3.5, -2, o.gy) * smooth(low + 4, low + 2.4, o.gy), (34, 23, 17)); o.over(np.clip(col, 0, 235), m); o.over(np.zeros_like(o.rgb) + np.array((198, 156, 110)), m * smooth(9 + 2 * o.noise(6, 3), 5, o.gy) * .85); paint(o, m * smooth(low - 14, low, o.gy), (54, 36, 26), .6)
+    q = cv2.resize(EARTH, None, fx=.9, fy=.9); e = tile(o, q, 1 / S * 1.1, 60, 200); g = lum(e)[..., None]; col = lerp(np.array((152, 112, 78.)), np.array((126, 116, 94.)), .42) * (.55 + 1.25 * g); low = 40 + 4 * np.sin(o.gx * .072) + 3 * np.sin(o.gx * .17 + 1); m = smooth(-1.5, 0, o.gy) * smooth(low + 1.5, low, o.gy)
+    paint(o, smooth(-3.5, -2, o.gy) * smooth(low + 4, low + 2.4, o.gy), (34, 23, 17)); o.over(np.clip(col, 0, 235), m); o.over(np.zeros_like(o.rgb) + np.array((190, 162, 122)), m * smooth(9 + 2 * o.noise(6, 3), 5, o.gy) * .85); paint(o, m * smooth(low - 14, low, o.gy), (54, 36, 26), .6)
 @part('loose', 0, 0, 320, 120)
 def _(o):
-    f = 108 + 6 * np.sin(o.gx * TAU / 80) + 4 * np.sin(o.gx * TAU / 32); m = smooth(f + 1.5, f, o.gy); e = tile(o, EARTH, .30, 10, 60); g = lum(e)[..., None]; o.rgb[:] = np.array((104, 80, 60)) * (.34 + .9 * g); o.a = m.astype(np.float32)
+    f = 108 + 6 * np.sin(o.gx * TAU / 80) + 4 * np.sin(o.gx * TAU / 32); m = smooth(f + 1.5, f, o.gy); e = tile(o, EARTH, .30, 10, 60); g = lum(e)[..., None]; o.rgb[:] = lerp(np.array((104, 80, 60.)), np.array((98, 90, 74.)), .42) * (.34 + .9 * g); o.a = m.astype(np.float32)
 @part('ray', -40, 0, 80, 160)   # (a thread of light through the crust, down into his tunnel; it is made as wide and as long as it is wanted)
 def _(o): w = lerp(7, 34, o.gy / 160); paint(o, smooth(w, w * .3, np.abs(o.gx)) * smooth(160, 30, o.gy), (255, 226, 150), .8)
 @part('rent', -16, -8, 32, 52)

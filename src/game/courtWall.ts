@@ -36,7 +36,7 @@ export function wallStones(w: number, h: number, seed: number): WallStone[] {
   }
   return out;
 }
-export interface CourtWall { p: Platform; /** (ENG-W6MUD) the hour it was laid in: a beam of these stones wears it as the ground beside it does; a floor's wall keeps its own look */ hour?: string; /** its top can be stood on, and shows it */ top: boolean; c?: HTMLCanvasElement }
+export interface CourtWall { p: Platform; /** (ENG-W6MUD) the hour it was laid in: a beam of these stones wears it as the ground beside it does, and a floor's where `open` says so */ open?: boolean; hour?: string; /** its top can be stood on, and shows it */ top: boolean; c?: HTMLCanvasElement }
 /** a wall for whoever stamps it himself: the same canvas again while it is whole. Its box begins WALL_OUT in from its corner, two px of it for one of the game's */
 export function layWall(had: HTMLCanvasElement | null | undefined, w: number, h: number, seed: number, top: boolean): HTMLCanvasElement {
   if (had && !canvasLost(had, 'courtWall')) return had;
@@ -44,7 +44,7 @@ export function layWall(had: HTMLCanvasElement | null | undefined, w: number, h:
   g.scale(2, 2); g.translate(O, O);
   g.fillStyle = '#211d1b'; g.fillRect(1, 1, w - 2, h - 2);
   for (const s of wallStones(w, h, seed)) { const p = ASK_PARTS[s.n], b = askPart(s.n), kx = s.w / (p[6] - 6), ky = s.h / TALL; if (b) g.drawImage(b, s.x + p[4] * kx, s.y + p[5] * ky, p[6] * kx, p[7] * ky); }
-  if (top) { const p = ASK_PARTS.lipTop, b = askPart('lipTop'); if (b) for (let x = 0; x < w; x += 120) { const part = Math.min(120, w - x); g.drawImage(b, 0, 0, (p[2] * part) / 120, p[3], x, p[5], part, p[7]); } }
+  if (top) { const p = ASK_PARTS.lipTop, b = askPart('lipTop'); if (b) for (let x = 4; x < w - 4; x += 120) { const part = Math.min(120, w - 4 - x); /* (its stones' corners are round: it ends where they do; ENG-W7DIG saw it stick out) */ g.drawImage(b, 0, 0, (p[2] * part) / 120, p[3], x, p[5], part, p[7]); } }
   return c;
 }
 /** all of it that is in the view. False while the stones are not in */
@@ -54,7 +54,7 @@ export function drawCourtWall(g: CanvasRenderingContext2D, q: CourtWall): boolea
   if (!loadAsks()) return false;
   const was = q.c; if (q.hour !== undefined && q.hour !== skyHourKey()) q.c = undefined;
   q.c = layWall(q.c, q.p.width, q.p.height, q.p.id, q.top);
-  if (q.c !== was) { q.hour = skyHourKey(); const h = q.p.art === 'kit' ? skyHour() : null, c = h && q.c.getContext('2d'); if (h && c) { c.setTransform(1, 0, 0, 1, 0, 0); layHour(c, h.earth, 0, 0, q.c.width, q.c.height, h.pale); } } // [ENG-W6MUD]
+  if (q.c !== was) { q.hour = skyHourKey(); const h = q.p.art === 'kit' || q.open ? skyHour() : null, c = h && q.c.getContext('2d'); if (h && c) { c.setTransform(1, 0, 0, 1, 0, 0); layHour(c, h.earth, 0, 0, q.c.width, q.c.height, h.pale); } } // [ENG-W6MUD]
   g.drawImage(q.c, q.p.x - WALL_OUT, q.p.y - WALL_OUT, q.c.width / 2, q.c.height / 2); return true;
 }
 /** WHAT A LINE OF LIGHT IS CUT INTO WHERE IT CROSSES OPEN AIR: the last of an old wall far behind him, worn away at both sides, pale with the air between, no line round it: nothing to stand on */

@@ -52,6 +52,9 @@ export function over(g: G, n: HallPart, x: number, y: number, w: number, h: numb
   const p = HALL.part(n); if (!p || w <= 0 || h <= 0) return;
   const was = g.globalAlpha; g.globalAlpha = was * a; g.drawImage(p.c, x, y, w, h); g.globalAlpha = was;
 }
+/** where a shaft is open to the sky the old wall's first course is broken, under the road's height, so that one looks into an opening: that course (so high, px) of the square whose corner is X, y */
+export const CROWN = 68;
+export const crown = (g: G, X: number, y: number) => HALL.put(g, 'crown', X, y);
 /** the way out: daylight comes in over the old wall from where it ends, x + w, and lies on the air beyond it as well, or the wall ended there as if cut with a knife */
 export function dawn(g: G, x: number, y: number, w: number, h: number) {
   const p = HALL.part('dawn'), q = HALL.part('spill'), k = h / 70; if (!p || !q || w <= 0) return;

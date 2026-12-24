@@ -78,3 +78,7 @@ test('a beam of old court stone is the same box as a plain one: looks only', () 
   const put = (stone?: 'court') => { let was: Record<string, unknown> = {}; layBeam({ x0: 10, x1: 36, y: 5, thick: 400, ...(stone ? { stone } : {}) }, (p) => { was = { ...p }; return 1; }); const { stone: s, ...box } = was; return { s, box }; };
   assert.deepEqual(put().box, put('court').box); assert.deepEqual([put().s, put('court').s], [undefined, 'court']);
 });
+test('the old building behind a roof: its windows stand whole inside it, and none in one too narrow', async () => {
+  const { HOUSE, windowsOf } = await import('./oldHouse.ts'), W = HOUSE.window;
+  for (const w of [164, 318, 512, 868]) for (const h of [619, 645]) { const at = windowsOf({ x0: 0, x1: w, y0: 0, y1: h }); assert.equal(at.length > 0, w >= W.w + 2 * HOUSE.side, `${w}`); for (const q of at) assert.ok(q.x >= HOUSE.side - 1 && q.x + W.w <= w - HOUSE.side + 1 && q.y > 60 && q.y + W.h < h - 60, `${w} x ${h}: ${q.x}, ${q.y}`); }
+});
