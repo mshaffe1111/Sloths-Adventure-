@@ -96,7 +96,7 @@ import type { NeighboursPiece } from './pieces/neighboursPiece.ts'; // (ENG-W6HE
 import { setHangLift } from './life.ts'; // (ENG-LIGHT)
 import { hourOf, hourOver, newHour, newOut, outAt, outShown, stepHour, stepOut, type HourState, type OutState } from './hourRow.ts';
 import { mixHours, setHourByPlace, setHourShown, setSkyHour, skyHour } from './skyHours.ts'; // (ENG-W6A)
-import type { WaterCover } from './protoArt.ts';
+import type { GroundSeen, WaterCover } from './protoArt.ts';
 import { drawDarkTops } from './darkTops.ts'; // (ENG-LIGHT)
 import { lightBackdrop, MOOD_LOOK } from './w5LightLook.ts'; // (ENG-LIGHT)
 import { lightByOf, lightStem } from './w5LightRow.ts';
@@ -297,7 +297,7 @@ import { releaseDecorPics } from './envKit.ts';
 import { trunkHides } from './greatTreeArt.ts'; // ENG-W5G
 import { setBackdropHidden, type Hidden } from './backdropOpen.ts';
 import { backdropBox } from './backdrop.ts';
-import { bushHeight, drawBranchArt, drawBushArt, drawEarthWall, earthWallCovers, setLianaTops, drawCurtainArt, drawHollowArt, drawProtoScene, hidesFloors, drawSeedArt, groundCoverTop, hasKit, releaseGroundChunks, paintedKitEnabled, setDecoTrunks, setDepthView, setGroundPaint, setGroundSlopes, setKitWorld, setOpenWaterBanks, setRockLooks, setGroundLook, setBoughJoins, paintedPlatforms, protoArtReady, type ProtoSceneState , setGroundStacks, riverLid, riverUnderside, drawKitColumn, setClimbFeet, stackViewFloor } from './protoArt.ts';
+import { bushHeight, drawBranchArt, drawBushArt, drawEarthWall, earthWallCovers, setGroundSeen, setLianaTops, drawCurtainArt, drawHollowArt, drawProtoScene, hidesFloors, drawSeedArt, groundCoverTop, hasKit, releaseGroundChunks, paintedKitEnabled, setDecoTrunks, setDepthView, setGroundPaint, setGroundSlopes, setKitWorld, setOpenWaterBanks, setRockLooks, setGroundLook, setBoughJoins, paintedPlatforms, protoArtReady, type ProtoSceneState , setGroundStacks, riverLid, riverUnderside, drawKitColumn, setClimbFeet, stackViewFloor } from './protoArt.ts';
 import { dressFeet } from './columnDress.ts';
 import { drawPorchPosts, porchPosts, type PorchPost } from './porchPosts.ts';
 import { drawFx, fxFrame, PARTICLE_TINTS } from './bossFx.ts';
@@ -7482,25 +7482,38 @@ export class GameEngine {
   private drawIris(ctx: CanvasRenderingContext2D) {
     const vw = this.camera.viewportWidth;
     const vh = this.camera.viewportHeight;
-    let k = 0;
-    if (this.down) k = Math.min(1, Math.max(0, (this.down.t - DOWN_SECS * 0.3) / (DOWN_SECS * 0.7)));
-    else if (this.tangle) k = Math.min(1, Math.max(0, (this.tangle.t - HUSH.tangle.curl) / DOWN_SECS));
-    else if (this.irisOpen > 0) k = this.irisOpen / IRIS_OPEN_SECS;
-    if (k <= 0) return;
-    const e = k * k * (3 - 2 * k);
-    const p = this.player;
-    const cx = Math.max(40, Math.min(vw - 40, p.x - this.camera.x));
-    const cy = Math.max(40, Math.min(vh - 40, p.y - 40 - this.camera.y));
-    const full = Math.hypot(Math.max(cx, vw - cx), Math.max(cy, vh - cy)) + 20;
-    const r = Math.max(0, full * (1 - e));
+    const at = this.irisAt();
+    if (!at) return;
     ctx.save();
     // (a tangle's fade is warm: the lantern's dark amber, not the lost life's green-black)
     ctx.fillStyle = this.tangle || this.tangleWarm > 0 ? 'rgba(46, 26, 10, 0.97)' : 'rgba(5, 12, 9, 0.97)';
     ctx.beginPath();
     ctx.rect(0, 0, vw, vh);
-    ctx.arc(cx, cy, r, 0, Math.PI * 2, true);
+    ctx.arc(at.cx, at.cy, at.r, 0, Math.PI * 2, true);
     ctx.fill('evenodd');
     ctx.restore();
+  }
+  /** its middle and how wide it is open (view px); null: there is none */
+  private irisAt(): { cx: number; cy: number; r: number } | null {
+    const vw = this.camera.viewportWidth;
+    const vh = this.camera.viewportHeight;
+    let k = 0;
+    if (this.down) k = Math.min(1, Math.max(0, (this.down.t - DOWN_SECS * 0.3) / (DOWN_SECS * 0.7)));
+    else if (this.tangle) k = Math.min(1, Math.max(0, (this.tangle.t - HUSH.tangle.curl) / DOWN_SECS));
+    else if (this.irisOpen > 0) k = this.irisOpen / IRIS_OPEN_SECS;
+    if (k <= 0) return null;
+    const e = k * k * (3 - 2 * k);
+    const p = this.player;
+    const cx = Math.max(40, Math.min(vw - 40, p.x - this.camera.x));
+    const cy = Math.max(40, Math.min(vh - 40, p.y - 40 - this.camera.y));
+    const full = Math.hypot(Math.max(cx, vw - cx), Math.max(cy, vh - cy)) + 20;
+    return { cx, cy, r: Math.max(0, full * (1 - e)) };
+  }
+  /** what is seen of the ground this frame, for its painter (protoArt.ts GroundSeen): in the opening iris, a little more than its circle; nothing where a piece has it all dark */
+  private groundInSight(): GroundSeen | null {
+    for (const q of this.pieces) if (q.allDark?.()) return { x: 0, y: 0, r: 0 };
+    const at = this.irisOpen > 0 ? this.irisAt() : null;
+    return at && { x: this.camera.x + at.cx, y: this.camera.y + at.cy, r: at.r + 24 };
   }
 
   /**
@@ -10688,6 +10701,7 @@ export class GameEngine {
     if (w8set) drawW8Decor(ctx, w8set, this.platforms, { x0: this.camera.x, x1: this.camera.x + this.camera.viewportWidth });
     setDepthView(this.camera.viewportHeight);
     if (this.w5) this.protoScene.barkAt = (x) => this.w5?.barkAt(x) ?? null; // (ENG-W5E: its climbs' trunks in the evening's light)
+    setGroundSeen(this.groundInSight());
     if (!(paintedGround && drawProtoScene(ctx, ownFloors ? [] : this.platforms, this.currentStage.trees, this.proto?.ladders ? this.swingVines : this.plainVines, this.gameTime, { x0: this.camera.x, x1: this.camera.x + this.camera.viewportWidth, y0: this.camera.y, y1: this.camera.y + this.camera.viewportHeight + 60 }, this.protoScene, drawBack)))
       for (const lg of this.pushLogs) if (this.onScreen(lg.x + lg.width / 2, lg.y, 200)) drawPushLog(ctx, lg, this.gameTime);
     this.feel?.drawWorld(ctx, this.gameTime, { x0: this.camera.x, x1: this.camera.x + this.camera.viewportWidth });

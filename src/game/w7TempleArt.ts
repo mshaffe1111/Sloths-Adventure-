@@ -101,6 +101,15 @@ export function highLedge(p: Platform, banks: readonly Platform[]): { foot: numb
   return feet.length ? { foot: Math.min(...feet), runTop: Math.min(...run.map((q) => q.y)) } : undefined;
 }
 
+/**
+ * on which side a high ledge meets the ground of a bank HIGH_LEDGE or more HIGHER: that one's wall ends a little under this one's floor (FOOT_DEEP), and from there down this one's wall
+ * stood beside its soil in a ruler's cut (7-2's garden, 7-3's court; the lead, 12-24). There the soil comes in over the wall with a broken edge, as it does round a corner over a drop
+ */
+export function meetsHigher(p: Platform, banks: readonly Platform[]): { underLeft: boolean; underRight: boolean } {
+  const higher = banks.filter((o) => o !== p && p.y - o.y >= HIGH_LEDGE);
+  return { underLeft: higher.some((o) => Math.abs(o.x + o.width - p.x) < 2), underRight: higher.some((o) => Math.abs(p.x + p.width - o.x) < 2) };
+}
+
 /** a high ledge's wall runs this far under the floor beside it, the soil coming back over its last FOOT_FADE px */
 const FOOT_DEEP = 150;
 const FOOT_FADE = 110;
@@ -116,7 +125,8 @@ const WRAP_W = 26;
  */
 export function drawW7TempleWall(
   ctx: CanvasRenderingContext2D, p: Platform, bottom: number, view?: { x0: number; x1: number; y0?: number }, foot?: number, viewBottom = bottom, runTop = p.y,
-  wrap: { left?: boolean; right?: boolean } = {},
+  /** `left`, `right`: that side stands over a drop; `underLeft`, `underRight`: it meets the ground of a bank as much higher (its soil comes in over the wall there too, under the floor) */
+  wrap: { left?: boolean; right?: boolean; underLeft?: boolean; underRight?: boolean } = {},
   /** the darkening with depth of the bank's own soil (drawSoil's viewBottom, viewTop, depthAt): the soil that comes back over the wall is that same soil, and shaded by any other measure it stood on it as a lighter box */
   soil: { bottom: number; top?: number; depthAt?: DepthAt } = { bottom: viewBottom, top: view?.y0 },
 ): boolean {
@@ -160,18 +170,20 @@ export function drawW7TempleWall(
   // (where the ledge drops to a floor, the soil wraps round the wall's corner: a band of it down the stone's edge, its inner edge wobbling,
   // outlined thin and dark like the painted kit, never a ruler-straight cut)
   for (const right of [false, true]) {
-    if (!(right ? wrap.right : wrap.left)) continue;
-    const edge = right ? p.x + p.width : p.x, d = right ? -1 : 1;
+    const over = right ? wrap.right : wrap.left;
+    if (!over && !(right ? wrap.underRight : wrap.underLeft)) continue;
+    // (beside a higher bank the soil begins under this floor's top band)
+    const edge = right ? p.x + p.width : p.x, d = right ? -1 : 1, from = over ? p.y - 4 : top - 6;
     const pts: Array<[number, number]> = [];
-    for (let y = p.y - 4; y <= end + 24; y += 24) pts.push([edge + d * (WRAP_W + 9 * Math.sin(y * 0.031 + edge) + 6 * Math.sin(y * 0.083 + edge * 0.7)), y]);
+    for (let y = from; y <= end + 24; y += 24) pts.push([edge + d * (WRAP_W + 9 * Math.sin(y * 0.031 + edge) + 6 * Math.sin(y * 0.083 + edge * 0.7)), y]);
     ctx.save();
     ctx.beginPath();
-    ctx.moveTo(edge, p.y - 4);
+    ctx.moveTo(edge, from);
     for (const q of pts) ctx.lineTo(q[0], q[1]);
     ctx.lineTo(edge, end + 24);
     ctx.closePath();
     ctx.clip();
-    drawSoil(ctx, 7, Math.min(edge, edge + d * (WRAP_W + 16)), Math.max(edge, edge + d * (WRAP_W + 16)), p.y - 4, end + 24, soil.bottom, soil.top, true, soil.depthAt);
+    drawSoil(ctx, 7, Math.min(edge, edge + d * (WRAP_W + 16)), Math.max(edge, edge + d * (WRAP_W + 16)), from, end + 24, soil.bottom, soil.top, true, soil.depthAt);
     ctx.restore();
     ctx.save();
     ctx.strokeStyle = 'rgba(22, 18, 12, 0.85)';
