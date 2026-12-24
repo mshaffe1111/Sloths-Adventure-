@@ -5,7 +5,6 @@
  *   warn   - the mushrooms swell and glow / leaves start to stream and chevrons pulse: "it is about to start"
  *   active - the cloud fills the box / the gust streams hard
  */
-import { EVEN, evenRuns, type Oval } from './veilEven.ts'; // (ENG-LIGHT)
 import { zoneState, idleTime, type Zone, type ZoneState } from './zones.ts';
 import { FLOOR_FALL, heroLight, HOLE_STOPS, placeHole, type HoleEdge, type VeilLight } from './lightField.ts';
 import type { Platform } from './types.ts';
@@ -729,34 +728,6 @@ function shadeEdge(ink: string): HTMLCanvasElement | null {
   return cv;
 }
 
-/** the lights' holes of this frame, as ovals (px of the view), reused */
-const HOLES: Oval[] = [];
-const RUNS: number[] = [];
-/** the veil's picture stretched over the view, but its even dark as plain rectangles (veilEven.ts). Every cut lies on a whole px of the screen, so no seam shows */
-function stretchUneven(ctx: CanvasRenderingContext2D, pic: HTMLCanvasElement, vw: number, vh: number, sx: number, sy: number, holes: number, ring: { x: number; y: number; r: number } | null, ink: string, strength: number): void {
-  const W = Math.round(vw * sx), H = Math.round(vh * sy), kx = pic.width / vw, ky = pic.height / vh, a0 = ctx.globalAlpha;
-  const part = (x0: number, x1: number, y0: number, y1: number) => { if (x1 > x0) ctx.drawImage(pic, x0 * kx, y0 * ky, (x1 - x0) * kx, (y1 - y0) * ky, x0, y0, x1 - x0, y1 - y0); };
-  let from = 0; // (bands with nothing even in them go as one)
-  for (let i = 0; i < EVEN.bands; i++) {
-    const y0 = Math.round((i * H) / EVEN.bands) / sy, y1 = i === EVEN.bands - 1 ? vh : Math.round(((i + 1) * H) / EVEN.bands) / sy, l = evenRuns(HOLES, holes, ring, vw, y0, y1, RUNS);
-    if (!l.length) continue;
-    if (y0 > from) part(0, vw, from, y0);
-    from = y1;
-    let x = 0;
-    for (let k = 0; k < l.length; k += 2) {
-      const a = Math.ceil(l[k] * sx) / sx, b = l[k + 1] >= vw ? vw : Math.min(W, Math.floor(l[k + 1] * sx)) / sx;
-      part(x, a, y0, y1);
-      ctx.globalAlpha = strength;
-      ctx.fillStyle = ink;
-      ctx.fillRect(a, y0, b - a, y1 - y0);
-      ctx.globalAlpha = a0;
-      x = b;
-    }
-    part(x, vw, y0, y1);
-  }
-  if (from < vh) part(0, vw, from, vh);
-}
-
 /**
  * The dark itself, drawn over the finished scene in screen space: a near-black veil with soft holes cut out for Pokey's lantern
  * and every firefly. `level` fades it in and out at the edges of a dark stretch.
@@ -770,8 +741,6 @@ export function drawDarkness(
     /** a soft picture the frame would have stretched over the whole view just under the veil (the screen-edge vignette, scenery.ts
      *  takeVignette): laid under the veil here, in the veil's own canvas, so the frame draws one full-screen picture, not two */
     under?: CanvasImageSource | null;
-    /** the even dark between the lights is laid as plain rectangles, not stretched (veilEven.ts); with a picture `under` it, the circle that one is clear in (px of the view) */
-    even?: { x: number; y: number; r: number };
   } = {},
 ) {
   if (level <= 0.01 || typeof document === 'undefined') return;
@@ -790,7 +759,6 @@ export function drawDarkness(
   d.setTransform(dpr, 0, 0, dpr, 0, 0);
   d.globalCompositeOperation = 'source-over';
   d.clearRect(0, 0, vw, vh);
-  const sh = opts.shade, strength = (opts.depth ?? 0.9) * level;
   d.fillStyle = opts.ink ?? 'rgb(3, 6, 22)';
   d.fillRect(0, 0, vw, vh);
   d.globalCompositeOperation = 'destination-out';
@@ -800,9 +768,6 @@ export function drawDarkness(
   };
   // Pokey's lantern (lightField.ts heroLight: the light query reads the same)
   const me = heroLight(hero.x, hero.y, opts.heroR ?? 210, !!opts.ring, t, HERO_HOLE);
-  let holes = 0;
-  const reach = (x: number, y: number, rx: number, ry: number) => { const o = (HOLES[holes++] ??= { x: 0, y: 0, rx: 0, ry: 0 }); o.x = x; o.y = y; o.rx = rx; o.ry = ry; };
-  reach(me.x, me.y, me.r, me.r);
   hole(ring, me.x, me.y, me.r, 1);
   // every light, placed and shaped as the light query reads it (lightField.ts placeHole: a soft one drifts a little; a carried lamp is an
   // oval cut by its own baked fall-off)
@@ -814,13 +779,13 @@ export function drawDarkness(
     placeHole(l, i, t, HOLE_AT);
     d.globalAlpha = l.a ?? 0.97;
     d.drawImage(pic, HOLE_AT.x - HOLE_AT.r, HOLE_AT.y - HOLE_AT.ry, HOLE_AT.r * 2, HOLE_AT.ry * 2);
-    reach(HOLE_AT.x, HOLE_AT.y, HOLE_AT.r, HOLE_AT.ry);
   }
   d.globalAlpha = 1;
   d.globalCompositeOperation = 'source-over';
   // an even SHADE laid back over the lights under screen y (a woken glowworm sky, glowSky.ts skyShade: the roof is the light of the moment
   // and the grotto under it goes evenly back toward the dark, every light keeping its own share), soft over SHADE_EDGE; his own glow is
   // cut again after it, so he is never dimmed
+  const sh = opts.shade;
   if (sh && sh.a > 0.01 && sh.y < vh) {
     const edge = shadeEdge(opts.ink ?? 'rgb(3, 6, 22)');
     d.globalAlpha = sh.a;
@@ -838,6 +803,7 @@ export function drawDarkness(
   }
   // the veil's strength: with a picture to carry under it, the veil is brought to that strength here (every pixel times it) and the
   // picture laid UNDER it, so one draw at full strength is the picture and then the veil over it ("over" twice, in one picture)
+  const strength = (opts.depth ?? 0.9) * level;
   const under = opts.under ?? null;
   if (under) {
     d.globalCompositeOperation = 'destination-in';
@@ -855,9 +821,7 @@ export function drawDarkness(
   ctx.globalAlpha = under ? 1 : strength;
   ctx.imageSmoothingEnabled = true;
   ctx.imageSmoothingQuality = 'low';
-  const m = opts.even && !(sh && sh.a > 0.01) ? ctx.getTransform?.() : undefined;
-  if (opts.even && m && !m.b && !m.c && Number.isInteger(m.e) && Number.isInteger(m.f)) stretchUneven(ctx, darkCanvas, vw, vh, m.a, m.d, holes, under ? opts.even : null, opts.ink ?? 'rgb(3, 6, 22)', strength);
-  else ctx.drawImage(darkCanvas, 0, 0, cw, ch, 0, 0, vw, vh);
+  ctx.drawImage(darkCanvas, 0, 0, cw, ch, 0, 0, vw, vh);
   ctx.restore();
   // the fireflies themselves: small warm points in each light (World 3's lights are glowworms, drawn by the stage)
   if (opts.fireflies === false) return;
