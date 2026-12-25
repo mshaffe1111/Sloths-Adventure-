@@ -1,0 +1,44 @@
+/** WHOEVER SPEAKS, EVERYBODY COMES (woodVoice.ts, pieces/woodVoicePiece.ts; the gray toy of 8-9, ENG-W6BASKET), on the real engine and its toy: what his call does, what Dot's word does, and that it is the place that decides */
+import './headlessDom.ts';
+import { DIRECT_LEVELS } from './direct/registry.ts';
+import { DOOR_SAYS, PLACE, WOOD_FULL, WOOD_FULL_ROW, WOOD_FULL_TOY, woodFullLayout, WOOD_ALL_ROW, WOOD_ALL_TOY, WOOD_ONE, WOOD_ONE_ROW, WOOD_LAST, WOOD_LAST_ROW, WOOD_LAST_TOY, WOOD_SLEEP, WOOD_SLEEP_TOY, woodAllLayout, woodLastLayout, woodSleepLayout } from './direct/woodVoiceHarness.ts';
+import { RealPlay, withFixtureConfig, type Pad } from './realPlay.ts';
+import { threadFixtureLevel } from './threadFixtureStage.ts';
+import { setDifficulty } from './difficulty.ts';
+import { FIRST, MUMBLES, PSST, SNORES, WOOD } from './woodVoice.ts';
+import type { WoodVoicePiece } from './pieces/woodVoicePiece.ts';
+
+type Setting = 'normal' | 'easy';
+/** the whole wood as far as the far branch, with one little one and its two moths */
+const ONE = 'one';
+function onWood(s: Setting, id: string, f: (q: ReturnType<typeof hand>) => void) {
+  setDifficulty(s); DIRECT_LEVELS[WOOD_ALL_TOY] = { id: WOOD_ALL_TOY, layouts: [{ normal: woodAllLayout('normal'), easy: woodAllLayout('easy') }] }; DIRECT_LEVELS[WOOD_SLEEP_TOY] = { id: WOOD_SLEEP_TOY, layouts: [{ normal: woodSleepLayout('normal'), easy: woodSleepLayout('easy') }] }; DIRECT_LEVELS[WOOD_LAST_TOY] = { id: WOOD_LAST_TOY, layouts: [{ normal: woodLastLayout('normal'), easy: woodLastLayout('easy') }] }; DIRECT_LEVELS[WOOD_FULL_TOY] = { id: WOOD_FULL_TOY, layouts: [{ normal: woodFullLayout('normal'), easy: woodFullLayout('easy') }] };
+  const at = id === ONE ? WOOD_ALL_TOY : id; try { withFixtureConfig(threadFixtureLevel(at), () => f(hand(at, id === ONE))); } finally { setDifficulty('normal'); delete DIRECT_LEVELS[WOOD_ALL_TOY]; delete DIRECT_LEVELS[WOOD_SLEEP_TOY]; delete DIRECT_LEVELS[WOOD_LAST_TOY]; delete DIRECT_LEVELS[WOOD_FULL_TOY]; }
+}
+function hand(id: string, one = false) {
+  const r = new RealPlay(id, 1), k = (r.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((q) => q.kind === 'woodVoice') as unknown as WoodVoicePiece, W = k.wood; r.safe = false; if (one) { W.kids.length = 1; W.moths.length = 2; } W.kids.forEach((k) => { k.seen = 9; }); // (he has met them all)
+  const f = (p: Pad = {}) => r.frame(p), wait = (s: number) => { for (let i = 0; i < s * 30; i++) f(); }, tap = () => { f({ punch: true }); wait(0.2); }, until = (g: () => boolean, p: Pad = {}, s = 12) => { for (let i = 0; i < s * 30 && !g(); i++) f(p); return g(); };
+  const to = (x: number) => until(() => Math.abs(r.p.x - x) < 10, { right: r.p.x < x, left: r.p.x > x });
+  /** a hop, or a hop and a second one at its top; down again */
+  const hop = (n: 1 | 2, each: () => void = () => {}) => { f({ jump: true, press: true }); for (let i = 0; i < 8; i++) f({ jump: true }); if (n > 1) { f({ jump: true, press: true }); for (let i = 0; i < 8; i++) f({ jump: true }); } until(() => { each(); return r.p.grounded; }); f(); };
+  return { r, k, W, f, wait, tap, until, to, hop, did: (w: string) => k.log.filter((e) => e.what === w).length };
+}
+const W1 = WOOD_ONE, M = W1.logs[0], F = W1.floor, STEP = W1.step, FAR = W1.logs[1] + 640;
+/** the little one sits at `kidAt` on the ground, he stands at (x, y), calls, and is gone at once, far off: how it went for the little one within six seconds */
+function call(q: ReturnType<typeof hand>, kidAt: number, x: number, y: number) {
+  Object.assign(q.W.kids[0], { x: kidAt, y: F, mode: 'sits', leaf: 1 }); q.r.stand(x, y); q.wait(0.25); const n = q.W.caught; q.tap(); for (let i = 0; i < 180; i++) { q.r.stand(FAR, F); q.f(); } return { caught: q.W.caught - n, x: q.W.kids[0].x };
+}
+
+const s=process.argv[2] as Setting; onWood(s, WOOD_FULL_TOY, (q)=>{
+  const P=(q.r.e as any).platforms as any[]; q.W.kids.forEach((z)=>{z.mode='home';}); (q.k as any).over=-1e9;
+  const holes=WOOD_FULL_ROW.blooms!.map((b)=>b.hole), F9=WOOD_FULL_ROW.door.floor; console.log(s,'moths',WOOD_FULL_ROW.moths.map((m)=>`${m.x},${m.floor}`).join(' '),'floor',F9,'holes',JSON.stringify(holes));
+  const reset=()=>{ q.W.moths.forEach((m)=>Object.assign(m,{at:'home',x:m.row.x,y:m.row.floor,t:0,shoves:0,over:false,kid:-1})); q.W.words=[]; };
+  let n=0, shoved=0, far=0; const bad:string[]=[];
+  const spots:Array<[number,number,string]>=[]; for(const f of P.filter((z)=>z.y<=F9+4&&z.y>F9-320&&!z.broken)) for(let x=f.x+14;x<=f.x+f.width-14;x+=Math.max(36,1)) spots.push([x,f.y,Math.abs(f.y-F9)<8?'ground':'board']);
+  for(const [x,y,w] of spots) for(const thumb of ['none','right','left']) { if (w==='ground'&&thumb!=='none') continue; if (w==='board'&&thumb!=='none') continue;
+    reset(); q.r.stand(x,y); q.wait(0.25); if(Math.abs(q.r.p.y-y)>4) continue; n++; const c=q.did('shoved'), x0=q.r.p.x; let low=y; q.tap(); for(let i=0;i<150;i++){ q.f(); low=Math.max(low,q.r.p.y);} const d=q.did('shoved')-c; shoved+=d>0?1:0; far=Math.max(far,Math.abs(q.r.p.x-x0)); if(low>y+20) bad.push(`${w} ${Math.round(x)},${y} fell to ${Math.round(low)} (shoved ${d})`); }
+  console.log(s,'spots',n,'shoved at',shoved,'furthest',Math.round(far),'FELL',bad.length,bad.slice(0,8).join(' | '));
+  // walking against every sleeping moth and hopping on it: does its shove throw him down?
+  const b2:string[]=[]; for(const m of WOOD_FULL_ROW.moths) for(const side of [-1,1]) { reset(); q.r.stand(m.x+side*70,m.floor); q.wait(0.2); if(Math.abs(q.r.p.y-m.floor)>4) { b2.push(`no room at ${m.x} ${side}`); continue; } let low=m.floor; for(let i=0;i<150;i++){ q.f(side<0?{right:true}:{left:true}); if (Math.abs(q.r.p.x-m.x)<260) low=Math.max(low,q.r.p.y);} b2.push(`moth ${m.x},${m.floor} from ${side<0?'left':'right'}: ends ${Math.round(q.r.p.x-m.x)}, lowest ${Math.round(low-m.floor)}`); }
+  console.log(s,b2.join('\n   '));
+});
