@@ -1,0 +1,20 @@
+# ENG-W5H: turnover (Fri 12-25, 5:41 PM ET)
+
+**State:** 9-5 Lava Steps in gray is done and proven: **3b4a96d06c0de37e3c25c3313de4a6e4f1251b51** on t-eng-w5h (base main f4ea3b3b5). The lead takes it, or 6d8215301 (the last one SCOUT-W7 has played, YES), for Matt's page tonight.
+**Next step:** the lead reads `reference/design/v2/w9-5-plan.md` (five questions at its foot). Then lay the real 9-5 in gray on World 9's ground.
+
+## Where things are
+- The sketch, all numbers, what I don't trust: `reference/qa-reports/ENG-W5H/9-5/REPORT.md`. Build: `python3 tools/testlink/build.py --toy w95`. Play it by touch: `node tools/testlink/w95play.mjs <out> --thumb good|late|child|never [--easy] [--only upright|sideways] [--shots]`; two at a time at most, more starve the browser. All thumbs take about 7 minutes.
+- Rule `src/game/flipStep.ts`, piece `src/game/pieces/flipPiece.ts`, walls `src/game/direct/lavaHarness.ts`, proofs `src/game/flipStep.test.ts`.
+- Tools: `tools/engine/flipwall.mjs` (SCOUT-W7's, one boulder), `flipwall2.mjs` (two), `flipkids.ts` (model hands).
+- Engine, small: `FocusBox.close` and `band` (bossCamera.ts, engine.ts, stagePiece.types.ts, cameraFollow.ts). Nobody else asks for them.
+
+## Open
+- Not seen by SCOUT-W7: wall 5's two steps with a foot (3b4a96d06). Not played by them: sideways, Easy.
+- ART-W6 paints the six walls; told on 12-25 what moved up to 3b4a96d06, the foot too. Asked of them: a pose for the head shake.
+- SCOUT-W7 would bring the stone after the 2nd miss; the lead ruled the 3rd and 5th. Counted: REPORT.md.
+
+## Worth knowing
+- One play of a model hand is luck: compare settings over thousands (flipkids' way), never by one run on the page.
+- Any change to a wall or a time goes through the test's search first: from every coloring, stuck 0.
+- World 5's part of this lane is closed; its reports stand in `reference/qa-reports/ENG-W5H/`.
