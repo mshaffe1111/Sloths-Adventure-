@@ -23,3 +23,5 @@ HEARD NOTHING. Upright Normal whole (68 s, one heart lost on purpose), sideways 
 - I did not finish the third page upstairs by touch: two of the three steps, then I ran past the last.
 
 Pictures: a = upright Normal, whole; b = sideways Normal; c = upright (s4: Easy); e = the third page. `cold.mjs`: the held clock.
+
+**Correction (7:35 PM ET):** my tool lost some second flicks while the thumb was held; what that touches here is in `../8-10-live/NOTES.md`.

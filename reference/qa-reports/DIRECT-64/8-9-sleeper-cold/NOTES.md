@@ -50,3 +50,5 @@ bird call only while I stand on a bough, or let its call bring the little ones a
 orange with their arms up when they run; being pushed forwards, the way I was going.
 
 Pictures: `up.jpg` (upright), `side.jpg` (sideways).
+
+**Correction (7:35 PM ET):** my tool lost some second flicks while the thumb was held; what that touches here is in `../8-10-live/NOTES.md`.

@@ -42,3 +42,5 @@ length. With one more gap it would show, so I would not add one.
 
 The sag and the blush; the "z" over the waiting line; teal hopping off the ledge into the middle of the line by itself; a
 sleeper going the wrong way over my belly; the leaf that brings the fallen ones back.
+
+**Correction (7:35 PM ET):** my tool lost some second flicks while the thumb was held; what that touches here is in `../8-10-live/NOTES.md`.
