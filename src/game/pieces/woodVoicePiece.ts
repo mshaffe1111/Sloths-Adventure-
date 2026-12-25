@@ -4,6 +4,7 @@
  */
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import { skinOn } from '../sheetSkin.ts';
+import { drawSlate, drawSlateTrunk, loadSlate } from '../slatePaint.ts';
 import { sound } from '../audio.ts';
 import { cubRun, drawCub, drawCubFace, loadCubs, type CubPose } from '../cubsPaint.ts';
 import { WATCH, SNORES, Wood, WOOD, type Elder, type Kid, type Moth, type Word, type WoodEvent, type WoodRow } from '../woodVoice.ts';
@@ -20,7 +21,7 @@ const LEAN = { stays: 2.6, far: 860 } as const;
 /** the picture never opens further than this for anybody: he stays 56 px tall and more on a 390 px phone, upright (79 at the usual view) and sideways (64); who does not fit in stands at the edge as a small face (the lead, 12-25) */
 const WIDE = { port: 1.38, land: 1.12 } as const;
 /** his eyes close: first it is seen on HIM, so long (s): he sinks on the flower, and it goes "z z" over his head; the first time she says why, in her sleep. Then the lids, together never more than a quarter of the picture (the lead, 12-25: DIRECT-58 took the black for a fault of the page) */
-const NOD = { first: 1.4, sinks: 11, line: '...stay awake, Pokey... call...', stays: 3 } as const;
+const NOD = { first: 1.4, sinks: 11, line: 'Stay awake, Pokey. Call them!', stays: 3 } as const;
 /** a line that is to be read: it waits its turn, and its time runs only while it is seen */
 interface Line { w: Word; key: string; shown: number; waited: number; stays: number }
 /** the enormous one at the end (s after the last one is home and he is awake): a bat's shadow and nothing else, no face, no sound: her wings come down over the light, and it is dark again (who she is, 8-10 says) */
@@ -29,7 +30,7 @@ export class WoodVoicePiece implements StagePiece {
   readonly kind = 'woodVoice';
   readonly layers: readonly PieceLayer[] = ['world', 'front', 'screen'];
   /** (only while he hangs) */
-  get flicks() { return !!this.wood.hang; }
+  get wantsFlicks() { return !!this.wood.hang; }
   wood: Wood; /** they are all home: so long ago (s) */ private over = 0; private lids = 0; /** how far each moth has turned over (0..1) */ private readonly lies = new Map<Moth, number>(); readonly log: Array<WoodEvent & { t: number }> = [];
   /** how far the flower has swung out with him (px), and how fast */
   private readonly sway = { x: 0, v: 0 };
@@ -83,6 +84,8 @@ export class WoodVoicePiece implements StagePiece {
   private glance = 0; private lean = 0; private still = 0; readonly hushFlags = true; /** what is said before him, not behind: drawn on the next layer */ private later: Array<() => void> = [];
   /** he is in the door: the last words, and the picture stands till they are read and her wings are down */
   exit() { this.out = 0; }
+  /** the big door says nothing while one of them is still out */
+  exitWaits() { return this.missing().length > 0; }
   exitHolds() { return this.out >= 0 && (this.told < LAST.stands || this.out < 1 || (this.missing().length === 0 && this.over < GIANT.comes + GIANT.down + LAST.after && this.out < 9)); }
   skip() { if (this.told > LAST.least) this.told = LAST.stands, this.out = Math.max(this.out, 9); }
   /** the marks at the picture's edge stand one over the other, the nearest lowest */
@@ -154,7 +157,7 @@ export class WoodVoicePiece implements StagePiece {
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
     const W = this.wood, p = host.player, v = host.view; ctx.save(); ctx.lineJoin = 'round'; ctx.lineCap = 'round'; this.pen = { x: 0, y: 0, s: 1 }; if (layer === 'world') { this.at = host.t; this.nextTurn(host.t); this.bubbles = [[p.x - v.x - 22, p.x - v.x + 22, p.y - v.y - 98, p.y - v.y - 46]] /* (his face stays free) */; this.later = []; } this.box = layer === 'screen' ? { x0: 0, y0: 0, x1: v.w, y1: v.h } : { x0: v.x, y0: v.y, x1: v.x + v.w, y1: v.y + v.h };
     if (layer === 'world') {
-      const paint = skinOn(); /* (in paint nothing flat stands in for a piece that has no picture yet: the lead, 12-25) */ if (!paint) { if (this.row.wakes) this.bed(ctx, this.row.wakes.x, this.row.wakes.floor); for (const b of this.row.burrows ?? []) this.burrow(ctx, b); const R = this.row.rest; if (R) this.tree(ctx, R.x0, R.x1, this.row.door.floor);
+      const paint = skinOn(); /* (in paint nothing flat stands in for a piece that has no picture yet: the lead, 12-25) */ if (paint) { const y = this.row.door.floor; loadSlate(); if (this.row.wakes) drawSlateTrunk(ctx, this.row.wakes.x - 66, this.row.wakes.floor, v.y); for (const b of this.row.burrows ?? []) drawSlate(ctx, 'burrow', b.x0, b.floor); if (this.row.rest) drawSlate(ctx, 'quiet', this.row.rest.x0, y); for (const h of this.row.hollows ?? []) drawSlate(ctx, 'dip', h - 78, y); drawSlate(ctx, 'door', this.row.door.x - 28, y); ctx.globalAlpha = 0.8 + 0.2 * Math.sin(host.t * 1.1); drawSlate(ctx, 'door-glow', this.row.door.x - 28, y); ctx.globalAlpha = 1; } else { if (this.row.wakes) this.bed(ctx, this.row.wakes.x, this.row.wakes.floor); for (const b of this.row.burrows ?? []) this.burrow(ctx, b); const R = this.row.rest; if (R) this.tree(ctx, R.x0, R.x1, this.row.door.floor);
       for (const h of this.row.hollows ?? []) { const y = this.row.door.floor; ctx.fillStyle = '#4c4c55'; ctx.beginPath(); ctx.ellipse(h - 14, y + 4, 62, 13, 0, 0, Math.PI); ctx.fill(); ctx.strokeStyle = '#6f9a5e'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(h - 78, y); ctx.quadraticCurveTo(h - 70, y - 13, h - 62, y); ctx.moveTo(h + 34, y); ctx.quadraticCurveTo(h + 42, y - 13, h + 50, y); ctx.stroke(); }
       for (const q of this.row.pillows ?? []) this.pillow(ctx, q); this.row.kids.forEach((k) => { if (k.asleep) this.pillow(ctx, k.x); });
       for (const l of this.row.leaves) { ctx.fillStyle = C.leaf; ctx.beginPath(); ctx.ellipse(l.x, l.floor + 2, 46, 11, 0, 0, 7); ctx.fill(); }
@@ -168,7 +171,7 @@ export class WoodVoicePiece implements StagePiece {
       if (W.elder && W.elder.mode !== 'home') this.old(ctx, W.elder, host.t);
       for (const m of W.moths) { const on = W.hang && m.at === 'looks' && Math.abs(m.x - W.hang.at.x) < 100 ? this.sway.x : 0; ctx.translate(on, 0); this.moth(ctx, m, host.t); ctx.translate(-on, 0); } for (const k of W.kids) if (k.mode !== 'home' && !this.before(k, p.x)) this.kid(ctx, k, host.t, p.x);
       // (the dip's own grass stands before them: they sit in it, not on it)
-      if (!paint) for (const h of this.row.hollows ?? []) this.lip(ctx, h, this.row.door.floor);
+      for (const h of this.row.hollows ?? []) if (paint) drawSlate(ctx, 'dip-grass', h - 78, this.row.door.floor); else this.lip(ctx, h, this.row.door.floor);
       // (at the little door it waves till nobody looks)
       const eyes = (x: number, y: number, r: number) => { for (const q of [-1, 1]) { ctx.fillStyle = C.ink; ctx.beginPath(); ctx.arc(x + q * r * 1.5, y, r, 0, 7); ctx.fill(); } }; // (each a pair of eyes in the doorway; the old one's are half shut)
       W.kids.forEach((k, i) => { if (k.mode === 'home') { if (drawCubFace(ctx, D.x - 13 + 13 * i, D.floor - (k.light ? 12 : 17) - (i === 1 ? 8 : 0), k.light ? 9.5 : 11.5, this.over > 1.5)) return; ctx.fillStyle = C.come; ctx.beginPath(); ctx.arc(D.x - 12 + 12 * i, D.floor - (k.light ? 11 : 15) - (i === 1 ? 5 : 0), k.light ? 9 : 11, 0, 7); ctx.fill(); eyes(D.x - 12 + 12 * i, D.floor - (k.light ? 12 : 17) - (i === 1 ? 5 : 0), 1.8); } });
@@ -192,14 +195,14 @@ export class WoodVoicePiece implements StagePiece {
         this.later.push(() => { ctx.globalAlpha = Math.min(1, (1 - u) * 4); this.bubble(ctx, w.text, wx - (hangs && his ? 78 : 0), hangs && !his ? wy + 46 : wy - (w.low ? 74 : hangs ? 96 : 122) /* (over his head; hanging, that is where the flower is: beside it, and hers under his feet) */ - 60 * Math.max(0, 1 - l.shown * 2.2) ** 2, !w.far ? 14 : w.dot ? 20 : 17, w.dot ? '#57b9c9' : C.word, wx); ctx.globalAlpha = 1; });
       }
       // (he nods off: it is seen on him before anything closes)
-      if (this.nod > 0.15 && W.hang) { ctx.fillStyle = C.ink; ctx.textAlign = 'center'; for (const i of [0, 1, 2]) { const u = (host.t * 0.5 + i / 3) % 1; ctx.globalAlpha = Math.min(1, this.nod * 1.6) * Math.min(1, 3 * (1 - u)) * Math.min(1, u * 6); ctx.font = `700 ${15 + 13 * u}px 'Outfit', sans-serif`; ctx.fillText('z', p.x + 40 + 22 * u + 5 * Math.sin(u * 7), p.y - 62 - 46 * u); } ctx.globalAlpha = 1; }
+      if (this.nod > 0.15 && W.hang) { ctx.fillStyle = C.ink; ctx.textAlign = 'center'; for (const i of [0, 1, 2]) { const u = (host.t * 0.5 + i / 3) % 1; ctx.globalAlpha = Math.min(1, this.nod * 1.6) * Math.min(1, 3 * (1 - u)) * Math.min(1, u * 6); ctx.font = `700 ${15 + 13 * u}px 'Outfit', sans-serif`; this.zed(ctx, 'z', p.x + 40 + 22 * u + 5 * Math.sin(u * 7), p.y - 62 - 46 * u); } ctx.globalAlpha = 1; }
       // (every bubble last: nothing stands before what is said)
       for (const f of this.later.splice(0)) f();
     } else {
       // (who is out of the picture: a small mark at that edge)
       this.seen = { x0: v.x - 10, x1: v.x + v.w + 10 }; for (const k of W.kids) { if (k.mode === 'home' || k.seen < WOOD.word.meets) continue; /* (whom he has not met yet he does not know of) */ const x = k.x - v.x, side = x < -10 ? -1 : x > v.w + 10 ? 1 : 0; if (!side) continue; const off = side < 0 ? -x : x - v.w, near = Math.max(0, 1 - off / 1100), r = 7 + 11 * near, px = side < 0 ? 28 : v.w - 28, y = Math.max(150, Math.min(v.h - 220, k.y - v.y - 24)) - (this.edge(k, side) * 36); // (so far off, so small)
         ctx.fillStyle = k.mode === 'comes' ? C.come : C.wait; ctx.strokeStyle = C.ink; ctx.lineWidth = 3; if (loadCubs()) { ctx.beginPath(); ctx.arc(px, y, r + 1, 0, 7); ctx.fill(); ctx.stroke(); drawCubFace(ctx, px, y, r * 0.92, k.asleep); } else { ctx.beginPath(); ctx.arc(px - 0.6 * r, y - 0.75 * r, 0.36 * r, 0, 7); ctx.arc(px + 0.6 * r, y - 0.75 * r, 0.36 * r, 0, 7); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.arc(px, y, r, 0, 7); ctx.fill(); ctx.stroke(); ctx.fillStyle = C.ink; ctx.beginPath(); ctx.arc(px - 0.35 * r, y - 1, 0.17 * r, 0, 7); ctx.arc(px + 0.35 * r, y - 1, 0.17 * r, 0, 7); ctx.fill(); }
-        if (k === this.asks) { if (this.mine('hm', 0.9, host.t)) this.beside(ctx, '...hm?', px - side * (r + 7), y, side, 10 + 5 * near); } else if (k.asleep) { ctx.font = `700 ${11 + 5 * near}px 'Outfit', sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = C.ink; ctx.fillText('z z', px - side * (r + 14), y); } }
+        if (k === this.asks) { if (this.mine('hm', 0.9, host.t)) this.beside(ctx, '...hm?', px - side * (r + 7), y, side, 10 + 5 * near); } else if (k.asleep) { ctx.font = `700 ${11 + 5 * near}px 'Outfit', sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = C.ink; this.zed(ctx, 'z z', px - side * (r + 14), y); } }
       // (at the big door, and one is missing: who, and on the side of him where they are; no arrow)
       const who = this.lost.filter((k, _i, all) => k.mode !== 'home' && (k.x < p.x) === (all[0].x < p.x) && Math.abs(k.x - p.x) > 90); if (this.waits > 0 && who.length && this.mine('faces', 1.2, host.t)) { const left = who[0].x < p.x, w = 22 * who.length + 12, high = p.y - v.y - 196, low = high < 120, x = Math.max(w + 6, Math.min(v.w - w - 6, p.x - v.x - (left ? 1 : -1) * (low ? w + 66 : 40))), y0 = low ? p.y - v.y - 118 : high, y = this.room(x - w, x + w, y0, 29) - 4 * Math.sin(host.t * 5); /* (no room over his head under the hearts and the vine: beside him, on the side they are) */ ctx.fillStyle = C.word; ctx.strokeStyle = C.ink; ctx.lineWidth = 3; ctx.beginPath(); ctx.roundRect(x - w, y - 24, 2 * w, 48, 22); ctx.fill(); ctx.stroke(); who.forEach((k, i) => { const cx = x + (i - (who.length - 1) / 2) * 42; if (drawCubFace(ctx, cx, y, k.light ? 14 : 18, k.asleep)) return; ctx.fillStyle = C.wait; ctx.beginPath(); ctx.arc(cx, y, k.light ? 11 : 15, 0, 7); ctx.fill(); ctx.stroke(); ctx.fillStyle = C.ink; ctx.beginPath(); ctx.arc(cx - 6, y - 2, 2.4, 0, 7); ctx.arc(cx + 2, y - 2, 2.4, 0, 7); ctx.fill(); }); }
     }
@@ -236,6 +239,8 @@ export class WoodVoicePiece implements StagePiece {
     for (let i = 0; i < 6; i++) { const h = hits(up); if (!h.length) break; up = Math.min(...h.map((r) => r[2])) - high - 1; } if (up - high < 0 || hits(up).length) { for (let i = 0; i < 6; i++) { const h = hits(down); if (!h.length) break; down = Math.max(...h.map((r) => r[3])) + high + 1; } up = down + high > H ? y : down; }
     this.bubbles.push([x0, x1, up - high, up + high]); return up;
   }
+  /** "z z", with a pale rim: it is read in the gray hour's dark too */
+  private zed(ctx: CanvasRenderingContext2D, text: string, x: number, y: number) { const j = ctx.lineWidth; ctx.strokeStyle = C.word; ctx.lineWidth = 4; ctx.strokeText(text, x, y); ctx.lineWidth = j; ctx.fillText(text, x, y); }
   /** a word in its bubble, whole in the picture; `from`: who says it: out of the picture himself, his word is too */
   private bubble(ctx: CanvasRenderingContext2D, text: string, x: number, y: number, size: number, fill: string, from = x) {
     ctx.font = `700 ${size}px 'Outfit', sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; const w = ctx.measureText(text).width / 2 + 12, B = this.box, q = this.pen, at = q.x + from * q.s, edge = 7; if (at < B.x0 || at > B.x1) return;
@@ -310,7 +315,7 @@ export class WoodVoicePiece implements StagePiece {
     ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(6, -3, 4, 0.2, Math.PI - 0.2); ctx.moveTo(18, -1); ctx.arc(15, -1, 3, 0.2, Math.PI - 0.2); ctx.stroke(); ctx.restore(); }
     // (what she says stands on her far side, never under him)
     const say = this.says(k), size = oof ? 18 : 15; ctx.font = `700 ${size}px 'Outfit', sans-serif`; const half = ctx.measureText(say).width / 2 + 12, clear = Math.max(0, 40 + half - Math.abs(k.x - him)) * (him < k.x ? 1 : -1);
-    const turn = !!say && !lap && this.mine(`kid${this.wood.kids.indexOf(k)}`, k.soft > 0 ? 1.6 : oof ? 0.6 : 1, t, k.x); if (turn && k.soft > 0) this.later.push(() => this.bubble(ctx, say, k.x, k.y - 150, size, C.word)); /* (he stands on her: over his head, and over his own word) */ else if (turn) { /* (on him she says it under his arms, over his eyelids: layer 'screen') */ const B = this.box, x = Math.max(B.x0 + half + 5, Math.min(B.x1 - half - 5, k.x + clear)), over = Math.abs(x - him) < half + 24; /* (no room on her far side: then over both their heads, never on him) */ this.later.push(() => this.bubble(ctx, say, x, k.y - (over ? 168 : 60), size, C.word, k.x)); } else { ctx.fillStyle = C.ink; ctx.textAlign = 'center'; for (const i of [0, 1, 2]) { const u = (t * 0.45 + i / 3) % 1; ctx.globalAlpha = Math.min(1, 3 * (1 - u)) * Math.min(1, u * 6); ctx.font = `700 ${11 + 10 * u}px 'Outfit', sans-serif`; ctx.fillText('z', k.x + 16 + 18 * u + 4 * Math.sin(u * 7), k.y - 34 - 40 * u); } ctx.globalAlpha = 1; }
+    const turn = !!say && !lap && this.mine(`kid${this.wood.kids.indexOf(k)}`, k.soft > 0 ? 1.6 : oof ? 0.6 : 1, t, k.x); if (turn && k.soft > 0) this.later.push(() => this.bubble(ctx, say, k.x, k.y - 150, size, C.word)); /* (he stands on her: over his head, and over his own word) */ else if (turn) { /* (on him she says it under his arms, over his eyelids: layer 'screen') */ const B = this.box, x = Math.max(B.x0 + half + 5, Math.min(B.x1 - half - 5, k.x + clear)), over = Math.abs(x - him) < half + 24; /* (no room on her far side: then over both their heads, never on him) */ this.later.push(() => this.bubble(ctx, say, x, k.y - (over ? 168 : 60), size, C.word, k.x)); } else { ctx.fillStyle = C.ink; ctx.textAlign = 'center'; for (const i of [0, 1, 2]) { const u = (t * 0.45 + i / 3) % 1; ctx.globalAlpha = Math.min(1, 3 * (1 - u)) * Math.min(1, u * 6); ctx.font = `700 ${11 + 10 * u}px 'Outfit', sans-serif`; this.zed(ctx, 'z', k.x + 16 + 18 * u + 4 * Math.sin(u * 7), k.y - 34 - 40 * u); } ctx.globalAlpha = 1; }
   }
   private kid(ctx: CanvasRenderingContext2D, k: Kid, t: number, him: number) {
     if (k.asleep) { this.asleep(ctx, k, t, him); return; }

@@ -12,6 +12,7 @@
  */
 import { layHour, skyHour, skyHourKey } from './skyHours.ts'; // (ENG-W6A)
 import { trackAtlas } from './atlasLoader.ts';
+import { skinGate } from './sheetSkin.ts';
 import { bakeStep, viewRect, type ViewRect } from './artKit.ts';
 import { cachedLinearGradient } from './gradCache.ts';
 import { GATE_FRAMES, PIT_WATER, STAGE_ART_FRAMES, type ArtFrame, type StageArtName } from './stageArtData.ts';
@@ -37,7 +38,7 @@ const WATER_URLS: Record<number, string> = {
 };
 /** the world whose gate is drawn (the secret Hollow and anything past World 10 use World 10's) */
 export const gateWorld = (world: number): number => Math.max(1, Math.min(10, world));
-export const gateUrl = (world: number): string => GATE_URLS[gateWorld(world)];
+export const gateUrl = (world: number): string => skinGate(gateWorld(world)) ?? GATE_URLS[gateWorld(world)];
 /** the painted pit water's sheet for a world, if it has one (Worlds 1, 3, 4, 5) */
 export const pitWaterUrl = (world: number): string | undefined => WATER_URLS[world];
 

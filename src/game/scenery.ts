@@ -3302,9 +3302,6 @@ export function renderOverlay(ctx: CanvasRenderingContext2D, world: number, camX
   renderOverlayWeather(ctx, world, camX, vw, vh, time, lite, drift, taken);
 }
 
-/** only the dark at the picture's edges: a level that wears its own colours has none of the world's leaves, lights or motes in front of it (sheetSkin.ts) */
-export function renderEdges(ctx: CanvasRenderingContext2D, world: number, vw: number, vh: number): void { const taken = vignetteTaken; vignetteTaken = false; if (!taken) drawVignette(ctx, vignetteCol(world), vw, vh); }
-
 /** the overlay's weather: the air's always, and the falling petals or leaves only when `drift` (renderOverlay's last step) */
 export function renderOverlayWeather(ctx: CanvasRenderingContext2D, world: number, camX: number, vw: number, vh: number, time: number, lite: boolean, drift: boolean, underVignette = false) {
   if (drift || !driftsBehind(world)) renderWeather(ctx, lookFor(world), world, camX, vw, vh, time, lite, underVignette);

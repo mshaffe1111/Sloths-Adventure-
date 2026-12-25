@@ -174,7 +174,7 @@ export class InputEngine {
   public touchesDown = 0;
   /** the flicks so far, read from the fingers themselves: a quick stroke that ends in the lift, whichever thumb it is and whatever the other one does. `way`: the side it went to, 0 straight up or down; `down` (PieceHost.flick, pull; ENG-W6BASKET) */
   public flicks: { n: number; way: -1 | 0 | 1; down?: boolean } = { n: 0, way: 0 };
-  /** (only where something of the stage asks for them: StagePiece.flicks) */
+  /** (only where something of the stage asks for them: StagePiece.wantsFlicks) */
   public readFlicks = false;
   private trails = new Map<number, Array<{ t: number; x: number; y: number }>>();
   private countTouches = (e: TouchEvent) => {
