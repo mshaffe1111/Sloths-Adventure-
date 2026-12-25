@@ -60,7 +60,7 @@
 | Draw gate, all its levels; green, 1,292 pictures; keyboard; clip, 46 known, none new | `36f09cb7b` | ENG-W6A | PASS (REPORTED); all asked again on the frozen commit by run 51830632276 |
 | Slots, 3,264 builds, no slot | `0fd4e665b` (joins 1 to 26) | ENG-W6A | PASS (REPORTED); asked again by run 51830632276 |
 | Build and chunk sizes; the hang tool names nothing in World 7 | `9cb9895cc` | ENG-W6A | PASS (REPORTED) |
-| Coverage | `9cb9895cc` | ENG-W6A | OPEN, running |
+| Coverage | `36f09cb7b` | GitHub, a step of run 51823065716 | green (CHECKED); asked again on the frozen commit by run 51830632276 |
 | Played on the built page, start to door, upright and sideways: 4-8, 4-9, 6-1, 7-2 (a grown hand and a child's), 7-6 | `ddb8e5473` with main | the lead | all reach the door; nothing wrong seen that is not named below. In 4-8, 7-2 and 7-6 the taped hand passes over the puzzle rooms (4, 27 and 3 of them): those were played by their builders and readers, not by the lead (REPORTED) |
 | 7-4, by the level's own practice hand | `43eef049b` (join 30) | the lead | OPEN, being played |
 | 1-2 on the built page, start to door: Normal upright and sideways, Easy upright | `9cb9895cc` | REL-52 | the door three times out of three, 123 and 127 s, no heart and no life lost, no page error; every still looked at (CHECKED). A test player's thumbs, given to the page's own controls frame by frame; no finger on glass |
