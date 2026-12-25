@@ -195,7 +195,7 @@ export const STAGE_PLAN: Record<number, StageSpec[]> = {
     // 8-4 is the special stage, the Firefly Lantern Run (w8Lantern.ts; Matt's pick and the lead's approved name and goal, 2026-10-29)
     S('sprint', 'Lantern Run', 'Carry the firefly jar through the dark treetops.'),
     S('vine_runner', 'Next Branch', 'Next branch, then the one after.'),
-    S('sprint', 'Glide by Moonlight', 'Glide from tree to tree by moonlight.'),
+    S('sprint', 'Glide by Moonlight', "Don't wake anybody."),
     S('ascent', 'The Tallest Tree', 'Climb the tallest tree to see the way ahead.'),
     S('purge', 'Night Hunters', 'Drive off the night hunters.'),
     S('gauntlet', "Monarch's Wood", "Fight through the Monarch's wood and reach the shrine."),

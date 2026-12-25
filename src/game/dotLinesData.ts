@@ -673,7 +673,7 @@ export const DOT_LINES: readonly DotLineRow[] = [
   ["way.8-3.d", "8-3", "wayside", "story", "You're hovering.", "You're hovering.", null, null, null],
   ["way.8-4", "8-4", "wayside", "story", "Turns out I'm brave exactly as far as the jar reaches.", "Brave as far as the jar reaches.", null, null, null],
   ["way.8-5", "8-5", "wayside", "story", "I tell myself, \"Next branch, then the one after.\" That's all a long way is.", "\"Next branch, then the one after.\"", null, null, null],
-  ["way.8-6", "8-6", "wayside", "story", "Flicker's family blinks on along the branch ahead, one by one.", "Flicker's family blinks on along the branch ahead, one by one.", null, null, null],
+  ["way.8-6", "8-6", "wayside", "story", "Shh. They're all asleep. I won't say another word till the ground.", "Shh. They're all asleep. I won't say another word till the ground.", null, null, null],
   ["way.8-7", "8-7", "wayside", "story", "I'm climbing slowly so Dot can rest. Turns out I've been training for this my whole life.", "Climbing slow so Dot can rest. Trained my whole life for this.", null, null, null],
   ["way.8-8", "8-8", "wayside", "story", "Those hunters left a net behind, tied shut with a bow. A bow, Pokey. With loops.", "That net's tied shut with a bow. A bow, Pokey. With loops.", null, null, null],
   ["way.9.hurt0", "", "wayside", "story", "You're smoking. Slightly. Pat it out gently and panic a little.", "You're smoking. Slightly. Pat it out gently and panic a little.", null, null, null],

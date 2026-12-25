@@ -220,7 +220,7 @@ export class SwoopPiece implements StagePiece {
     if (!this.back) for (let i = this.crest + 1; i < this.crests.length; i++) {
       const c = this.crests[i], must = c.land || i === this.crests.length - 1;
       if (f.x < c.x - (must || f.mode === 'perch' ? c.flat[0] + EDGE : 20) || (must && f.mode !== 'perch')) break;
-      this.crest = i; this.missed = 0; this.backs = 0; host.respawnAt(c.x, c.y);
+      this.crest = i; this.missed = 0; this.backs = 0; host.respawnAt(c.x, c.y); host.keep?.(c.x, c.y, [i, ...this.helped]);
     }
     if (!this.back && this.nearBy() && f.mode !== 'dive' && f.mode !== 'settle' && f.mode !== 'perch' && !f.dropped && f.x > this.past) { this.log.push({ what: 'gust', v: 0, t: host.t, x: f.x, y: f.y }); this.fall(host, true); }
     // (nobody hangs there for ever: missed the last gap this often, or on Easy from the first, and he need not even let go: over the middle of it the leaf sets him down)
@@ -258,7 +258,7 @@ export class SwoopPiece implements StagePiece {
     if (this.part === 'lays') {
       const lies = ENDS.over + ENDS.settles + ENDS.looks; f.stale = true;
       if (t - 1 / 30 < ENDS.over * ENDS.sinks && t >= ENDS.over * ENDS.sinks) sound.playLeafPickup();
-      if (t >= lies + ENDS.dark + ENDS.still / 2) { const q = this.row.foot!; this.part = 'foot'; this.since = host.t; host.thumbs?.(null); host.setDown?.(q.x, q.y, 1); }
+      if (t >= lies + ENDS.dark + ENDS.still / 2) { const q = this.row.foot!; this.part = 'foot'; this.since = host.t; host.thumbs?.(null); host.setDown?.(q.x, q.y, 1); host.keep?.(q.x, q.y, [this.crests.length]); }
       return true;
     }
     if (t > ENDS.still / 2 + ENDS.light) this.done = true;
@@ -374,10 +374,21 @@ export class SwoopPiece implements StagePiece {
   }
   /** the next bed lies straight under this crest: he is thrown back to its very edge, so that he may let go again at once */
   private nearBy(): boolean { const w = this.row.waves[this.crest]; return !!w && w.air < 360; }
+  /** where on crown `i` he is put down when he comes back to it (x) */
+  private placeOn(i: number): number { const c = this.crests[i], w = this.row.waves[i]; return w && w.air < 360 ? c.x + c.flat[1] - 14 : c.breath ? c.x - c.flat[0] + 36 : c.turns || c.rolls ? c.x + this.middleOf(i) : c.x - (c.sleepers ? 0 : 24); }
+  /** the phone cut his flight off: he stands on the last crown he had come to; on the last bed, with the leaf still to be given; or already at the foot of the wood */
+  resume(host: PieceHost, held: readonly number[]): boolean {
+    const [i, ...helped] = held, last = this.crests.length - 1, c = this.crests[i], foot = this.row.foot; if (!(i > 0) || i > last + 1 || (i > last && !foot)) return false;
+    this.took = true; this.back = null; this.slide = null; this.since = host.t; this.t = host.t; this.camY = NaN; this.camIn = -1;
+    if (!c) { this.crest = last; this.part = 'foot'; this.home = host.t; host.setDown?.(foot!.x, foot!.y, 1); return true; }
+    this.part = 'flies'; this.crest = i; for (const h of helped) this.helped.add(h);
+    const b = i === last ? bedsOn(c).reduce((p, q) => (q[1] - q[0] > p[1] - p[0] ? q : p)) : null, x = b ? c.x + (b[0] + b[1]) / 2 : this.placeOn(i);
+    Object.assign(this.f, newFlight(x, this.tops.at(x)), { rested: true }); host.thumbs?.(this.thumb); host.respawnAt(c.x, c.y); return true;
+  }
   private comeBack(dt: number, host: PieceHost) {
     const b = this.back!, f = this.f, c = this.crests[this.crest], stays = b.stays;
     b.t += dt;
-    const u = Math.max(0, Math.min(1, (b.t - b.lies) / b.flies)), x = stays ? b.x : this.nearBy() ? c.x + c.flat[1] - 14 : c.breath ? c.x - c.flat[0] + 36 : c.turns || c.rolls ? c.x + this.middleOf(this.crest) : c.x - (c.sleepers ? 0 : 24), y = this.tops.at(x);
+    const u = Math.max(0, Math.min(1, (b.t - b.lies) / b.flies)), x = stays ? b.x : this.placeOn(this.crest), y = this.tops.at(x);
     if (b.t >= b.lies && !b.up && !stays) { b.up = true; sound.playWhoosh(); this.throwLeaves(host.t, 8, 1); }
     f.x = b.x + (x - b.x) * u; f.y = b.y + (y - b.y) * u - (stays ? 0 : 4 * BACK.over * u * (1 - u));
     this.rig.step(dt, f, b.gust ? null : stays ? 0.5 * (1 - u) : u > 0 && u < 1 ? -u * Math.PI * 2 : 1.75);

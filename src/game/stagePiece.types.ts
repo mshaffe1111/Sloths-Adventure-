@@ -100,6 +100,8 @@ export interface PieceHost {
   fell?(): void;
   /** from now a lost heart or life puts him back here, when it is further on than the place he would have come back to (a firm print) */
   respawnAt(x: number, y: number): void;
+  /** A PLACE KEPT WITHOUT A FLAG (ENG-SWIM, 8-6: no word and no flag up there): a run the phone cuts off comes back here (flagResume.ts), and the piece is given `held` again (StagePiece.resume). Whole numbers, 0 and up */
+  keep?(x: number, y: number, held: readonly number[]): void;
   /**
    * Dot says this line now, as a must on every help setting (a giant's rule said again after his put-backs, gait.ts REMIND). Unset on
    * a host that has no guide (a test's)
@@ -298,6 +300,8 @@ export interface StagePiece {
   readonly guideThings?: readonly import('./dotGuideView.ts').GuideW5[];
   /** (ENG-W6A) under the title card, once every sheet the stage asked for is in: what it draws from is made now, so nothing is baked in play */
   settle?(): void;
+  /** the level starts, and the last run of it was cut off at a place this piece had kept (PieceHost.keep): go on from there. False: it cannot, and he starts at the beginning */
+  resume?(host: PieceHost, held: readonly number[]): boolean;
   /** [ENG-W6LIGHTS] every piece of the stage has started, before its first picture */
   placed?(host: PieceHost): void;
   /** [ENG-W6LIGHTS] a priced drop at x puts him back here, not on the last ledge he left (Flicker's lantern); null: the ledge, as ever */

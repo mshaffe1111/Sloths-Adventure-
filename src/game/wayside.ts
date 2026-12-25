@@ -282,7 +282,8 @@ export const WAYSIDE: Record<number, WorldWay> = {
       // (Dot and Flicker: she bosses, he holds his ground; STORY-REVIEW-2026-10-27.md item 9, word for word)
       3: talk(dot('start', 'Flicker, go see if that branch is safe.'), ['Flicker', 'You\'re faster.'], ['Dot', 'I\'m resting.'], ['Flicker', 'You\'re hovering.']),
       5: pokey('start', 'I tell myself, "Next branch, then the one after." That\'s all a long way is.'),
-      6: petal('half', 'Flicker\'s family blinks on along the branch ahead, one by one.'),
+      // (the lead, 12-25: whispered on the walk in; and then she keeps her word, not one line in the air)
+      6: dot('start', 'Shh. They\'re all asleep. I won\'t say another word till the ground.'),
       7: pokey('near', 'I\'m climbing slowly so Dot can rest. Turns out I\'ve been training for this my whole life.'),
       8: dot('near', 'Those hunters left a net behind, tied shut with a bow. A bow, Pokey. With loops.'),
     },

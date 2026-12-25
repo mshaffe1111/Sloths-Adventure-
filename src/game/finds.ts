@@ -462,7 +462,7 @@ export const DOT_HINTS: Record<string, string> = {
   w8_note: 'Among the Night Blooms, one flower is a pink bell.',
   w8_keepsake: 'Next Branch. Crouch by the ferns. Then the next one.',
   w8_book: 'Night Hunters. Not near the start, so keep going.',
-  w8_pocket: 'Glide by Moonlight. My map! Land and look around.',
+  w8_pocket: "Glide by Moonlight. My map! It's up the dead tree. Fall long, fly high.",
   w8_snail: "Long Swings. He doesn't swing. He's somewhere you can stand.",
   w9_note: 'Rising Heat. Often near the bottom, before you start climbing.',
   w9_keepsake: 'Vent Riding. Every fern counts, so crouch by them all.',
