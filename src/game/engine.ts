@@ -89,7 +89,7 @@ import { newGlide, glideStep, glideBrake, glideLift, drawGlideLeaf, GLIDE } from
 import { MOSS, MOSS_SETBACK_LINE, mossAt, mossFlagRide, mossJump, mossLand, mossPath, mossS, mossStep, mossValley, type MossPath, type MossRide } from './mossSlide.ts';
 import { mossFaceIn, mossFaceOut, mossFaces, mossFills, type MossFace, type MossFill } from './mossBody.ts';
 import { drawGlideSprite, drawLeafBit } from './leafSprites.ts';
-import { renderScenery, stripsFoot, renderOverlay, vignetteRing, takeVignette, takeVignetteUnder, renderDrift, setBankCuts, setCanopy, setClimb, setLightBackdrop, lightSeen, startLightBackdrop, setBackdropStop, setHourBackdrop, setWholeBackdrop, setBackdropTravel, setBackdropStart, letBackdropDown, setReveal, setWeatherAvoid, setThunderOwned, setWeatherFloor, lookFor } from './scenery.ts';
+import { renderScenery, laterSets, stripsFoot, renderOverlay, vignetteRing, takeVignette, takeVignetteUnder, renderDrift, setBankCuts, setCanopy, setClimb, setLightBackdrop, lightSeen, startLightBackdrop, setBackdropStop, setHourBackdrop, setWholeBackdrop, setBackdropTravel, setBackdropStart, letBackdropDown, setReveal, setWeatherAvoid, setThunderOwned, setWeatherFloor, lookFor } from './scenery.ts';
 import { stageMade } from './creatureAnim.ts';
 import { lateStem, revealSet, setBackdropStage } from './paintedBackdrops.ts';
 import { stageBackdropStem } from './stageBackdrops.ts'; // (ENG-W6A)
@@ -4726,10 +4726,11 @@ export class GameEngine {
     this.exitItemRef = exitItem;
     if (exitItem) {
       exitItem.isLocked = !isExitUnlocked;
+      for (const q of this.pieces) if (q.doorLit) exitItem.lit = q.doorLit();
       // (its call waits till he stands on its own floor: a hop there keeps it, a climb up to it does not start it)
       if (this.doorStand.of !== exitItem) this.doorStand = { of: exitItem, floor: doorFloor(this.platforms, exitItem.x, exitItem.y) };
       // (nor before he has sat at his own table, World 5's last room: it waits till he is free to walk)
-      if (p.grounded) exitItem.here = onDoorFloor(this.doorStand.floor, p.x, p.y) && (this.w5?.rooms?.free ?? true) && !this.pieces.some((q) => q.doorDark?.()); // (a door that is dark yet calls nobody: ENG-W5T)
+      if (p.grounded) exitItem.here = onDoorFloor(this.doorStand.floor, p.x, p.y) && (this.w5?.rooms?.free ?? true) && (exitItem.lit ?? 1) >= 1; // (a door that is dark yet calls nobody: ENG-W5T)
       // a sealed door shows how many are still missing
       exitItem.missing = isQuotaType ? Math.max(0, this.currentStage.config.targetCount - currentProgress) : undefined;
     }
@@ -9926,7 +9927,7 @@ export class GameEngine {
   private turnHour(world: number): void {
     if (this.currentStage.hourOut) return this.turnHourOut(world);
     // (ENG-W5T: or when a piece says so: 8-1's last sun)
-    for (const q of this.pieces) { const h = q.hourBy?.(), own = h && stageBackdropStem(this.currentStage.config.id); if (h && own) return setWholeBackdrop(world, h.k >= 1 ? h.set : own, h.near && h.k < 1 ? h.set : null, h.k, h.k >= 1); }
+    for (const q of this.pieces) { const h = q.hourBy?.(), own = h && stageBackdropStem(this.currentStage.config.id); if (h && own) laterSets([h.set]); if (h && own) return setWholeBackdrop(world, h.k >= 1 ? h.set : own, h.near && h.k < 1 ? h.set : null, h.k, h.k >= 1); }
     const row = this.currentStage.hours, was = this.hourSt;
     if (!row) return;
     const st = was ? stepHour(row, was, this.player.x, Math.max(0, Math.min(0.1, this.gameTime - was.t))) : newHour(row, this.player.x), p = row[st.pair], q = st.two ? row[st.pair + 1] : null;

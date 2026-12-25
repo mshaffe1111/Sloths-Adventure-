@@ -13,6 +13,8 @@ import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece
 import { Carried, Sun, SUN, type LastSun, type SunRow } from '../sunLeaves.ts';
 import type { Collectible, Platform } from '../types.ts';
 import { drawRimLight } from '../rimLight.ts';
+import { setFailed } from '../paintedBackdrops.ts';
+import { lightBackdropNow } from '../scenery.ts';
 import { drawCollectible, drawHeroSloth } from '../vectorArt.ts';
 
 export interface SunLaid { row: SunRow; ids: number[] }
@@ -106,7 +108,7 @@ export class SunPiece implements StagePiece {
     const at = p.grounded && on < 0 && S.tree < last + 1 && !(E && E.out >= 0) ? trees.findIndex((t, i) => i < S.tree && !t.wakes && Math.abs(p.x - t.x) < (t.w ?? 150) / 2 + 20 && Math.abs(p.y - t.y) < 8) : -1; this.backOn = at >= 0 ? this.backOn + dt : 0; if (this.backOn > 0.5) { this.backOn = 0; S.returns(at); this.say('back', host, at); }
     this.wayOut(dt, host, on);
     if (own.throws && S.tree < last && p.grounded) { if (on >= 0) this.tried = true; else if (this.tried && Math.abs(p.y - own.ground!) < 8) { this.tried = false; this.say('short', host); if (++S.short === THROW_LINE.after) host.help?.(THROW_LINE.text, { key: 'sun.throw', at: { x: own.x + 200, y: own.y - 90 } }); } }
-    trees.forEach((t, i) => { if (i > S.tree && p.grounded && ((Math.abs(p.x - t.x) < (t.w ?? 150) / 2 + 20 && Math.abs(p.y - t.y) < 8) || /* (down from the high way he may come to its first leaf before its bough) */ (on >= 0 && (S.leaves[on].row.of ?? -1) >= i))) { const was = S.trunk; S.reach(i); if (was && !S.trunk) this.fades = { ahead: was.ahead, wide: was.wide, t: 0 }; this.say('tree', host, i); } });
+    trees.forEach((t, i) => { if (i > S.tree && p.grounded && (this.arrived(host, i) || /* (down from the high way he may come to its first leaf before its bough) */ (on >= 0 && (S.leaves[on].row.of ?? -1) >= i))) { const was = S.trunk; S.reach(i); if (was && !S.trunk) this.fades = { ahead: was.ahead, wide: was.wide, t: 0 }; this.say('tree', host, i); } });
     if (on >= 0 && on !== this.stood) { const w = S.leaves[on].row.way, last = [...this.log].reverse().find((q) => q.what === 'on' || q.what === 'up' || q.what === 'tree' || q.what === 'falls'); if (w && last?.what !== w) this.say(w, host, on); }
     S.leaves.forEach((l, i) => { if (!l.row.petal || this.has.has(i) || l.is === 'shut') return; if (Math.hypot(p.x - l.row.x, p.y - p.height / 2 - (l.row.y - 46)) < SUN.near) { this.has.add(i); this.say('petal', host, i); host.petal?.(l.row.x, l.row.y - 46); } });
     S.row.air?.forEach((q, i) => { const k = 1000 + i, up = q.y - (p.y - p.height / 2); if (!this.has.has(k) && !p.climbing && Math.abs(p.x - q.x) < SUN.beside.side && up > -SUN.beside.under && up < SUN.beside.over) { this.has.add(k); this.say('petal', host, k); host.petal?.(q.x, q.y); } });
@@ -142,13 +144,16 @@ export class SunPiece implements StagePiece {
     S.carried ??= new Carried(R.land - 40, S.row.trees[S.row.trees.length - 1].y - 60);
     const end = O.boughs[O.boughs.length - 1], /* (from the moment he is over it: the door is open before he gets there) */ there = p.x > end.x0 && p.y < end.y + 8;
     S.carried.step(dt, { x: p.x, y: p.grounded ? p.y : this.floor }, S.row.leaves.filter((l) => l.lamp), there || this.door > 0 ? O.door : null);
-    if (Math.hypot(S.carried.x - O.door.x, S.carried.y - O.door.y) < 90 || this.door > 0) { if (!this.door) { this.say('opens', host); sound.playGate(); } this.door = Math.min(1, this.door + dt / 0.35); }
+    if (Math.hypot(S.carried.x - O.door.x, S.carried.y - O.door.y) < 90 || this.door > 0) { if (!this.door) { this.say('opens', host); sound.playGate(); } this.door = Math.min(1, this.door + dt / 0.7); }
     if (!this.whirl && E.hop > 1.9 && p.grounded && Math.abs(p.vx) > 90 && Math.abs(p.x - R.land - 330) < 40) { this.whirl = host.t; this.wind = Math.sign(p.vx); }
     if (!p.grounded) return;
     if (on >= 0 && S.leaves[on].row.lamp) this.above = true; else if (O.low.some((b) => p.x > b.x0 && p.x < b.x1 && Math.abs(p.y - b.y) < 8)) { if (this.above) { this.above = false; this.say('drops', host); S.carried.fell++; if (++this.drops === LAMP_LINE.after) host.help?.(LAMP_LINE.text, { key: 'sun.lamp', at: { x: S.carried.x, y: S.carried.y - 60 } }); } }
   }
   /** how far tree `i`'s bough goes */
   private readonly boughs = new Map<number, { x0: number; x1: number } | null>();
+  /** he stands on tree i's bough: about the tree itself, or anywhere beyond it, however far the bough goes on (thrown far along the last one he had not arrived: no last light, no bird, and a fall took him back below
+   *  the tower; DIRECT-58, 12-25). Short of the tree, on a long road to it, he is still on his way */
+  private arrived(host: PieceHost, i: number): boolean { const p = host.player, t = this.sun.row.trees[i], half = (t.w ?? 150) / 2 + 20; if (Math.abs(p.y - t.y) >= 8 || p.x <= t.x - half) return false; return p.x < Math.max(t.x + half, (this.bough(host, i)?.x1 ?? 0) + 20); }
   private bough(host: PieceHost, i: number): { x0: number; x1: number } | null { if (!this.boughs.has(i)) { const t = this.sun.row.trees[i], q = host.platforms.find((f) => !this.laid.ids.includes(f.id) && Math.abs(f.y - t.y) < 4 && f.x <= t.x && f.x + f.width >= t.x); this.boughs.set(i, q ? { x0: q.x, x1: q.x + q.width } : null); } return this.boughs.get(i)!; }
   private backOn = 0; private tryFrom = -1; private thrownFrom = -1;
   /** he missed the throw once more at this tree: after three times Dot says how (at the lesson its own count does) */
@@ -157,7 +162,7 @@ export class SunPiece implements StagePiece {
   private sprung = { leaf: -1, t: -9, x: 0, y: 0 };
   private back(): void { this.sun.again(); this.stood = -1; this.floors(); }
   respawn(): void { this.back(); }
-  doorDark(): boolean { return !!this.sun.row.last?.out && this.door < 1; }
+  doorLit(): number { return this.sun.row.last?.out ? this.door : 1; }
   /** the look back holds him for a breath, once */
   stops(): boolean { return !this.sawIt && this.back_ > 0 && this.back_ < BACK.stops; }
   holdsHim(): boolean { return this.fresh.holds(); }
@@ -237,11 +242,17 @@ export class SunPiece implements StagePiece {
   }
   /** THE NIGHT: it comes while he stands in the last patch of sun, and is there before the first star. It stays, whatever befalls him */
   private night = 0;
+  /** how far the first star is out (it comes when no rock of the evening stands behind it any more) */
+  private starUp = 0;
+  /** the night that is on the screen: its picture passes over with the frames drawn, and on a slow phone, or before its strips are cut, it stays behind the level's own clock */
+  private get dark(): number { const q = lightBackdropNow(); return setFailed(NIGHT.set) ? this.night : !q ? 0 : q.a === NIGHT.set ? 1 : q.b === NIGHT.set ? q.k : 0; }
   /** how dark it is where he is, eased (0..1): so bright is the last light round him */
   private dim = 0;
   hourBy(): { set: string; k: number; near: boolean } | null { return this.paint && this.sun.row.last ? { set: NIGHT.set, k: this.night, near: this.sun.tree >= this.sun.row.trees.length - 1 - NIGHT.ahead } : null; }
   dustless(x: number, y: number): boolean { return this.sun.row.leaves.some((l) => Math.abs(x - l.x) < (l.w ?? SUN.wide) / 2 + 24 && Math.abs(y - l.y) < 24); }
   get ownAir(): boolean { return !!this.paint; }
+  /** what the third star is for, on a level with no clock (StagePiece.star): he has stood by the leaf somebody tied back. Only the throw off a folding leaf gets there */
+  get star(): boolean | undefined { return this.sun.row.find ? this.found : undefined; }
   /** only what is on the sun's side of the shadow is drawn from here on */
   private sunny(ctx: CanvasRenderingContext2D, v: PieceHost['view']): void { const y0 = v.y - 20, y1 = v.y + v.h + 20, a = this.sun.edge(y0), b = this.sun.edge(y1), x = Math.max(a, b, v.x + v.w) + 20; ctx.beginPath(); ctx.moveTo(a, y0); ctx.lineTo(x, y0); ctx.lineTo(x, y1); ctx.lineTo(b, y1); ctx.closePath(); ctx.clip(); }
   /** only the hill's side: what is in the sun is drawn once, there (a frame is a third cheaper for it) */
@@ -319,7 +330,7 @@ export class SunPiece implements StagePiece {
   /** the glow of the lights he brings, on whatever it reaches; the lights; and the door, dark till they are at it */
   private drawWayOut(ctx: CanvasRenderingContext2D, host: PieceHost, L: NonNullable<SunRow['last']>, O: NonNullable<NonNullable<SunRow['last']>['out']>): void {
     const C = this.sun.carried, d = O.door, v = host.view;
-    if (this.door < 1 && Math.abs(d.x - v.x - v.w / 2) < v.w / 2 + 80) { ctx.save(); if (this.paint) { /* (the painted gate's opening) */ ctx.globalAlpha = 0.94 * (1 - this.door); ctx.fillStyle = '#17132c'; ctx.fillRect(d.x - 34, d.y - 211, 68, 172); } else { ctx.fillStyle = '#2c2a40'; ctx.fillRect(d.x - 42, d.y - 118, 84 * (1 - this.door), 118); } ctx.restore(); }
+    if (this.door < 1 && Math.abs(d.x - v.x - v.w / 2) < v.w / 2 + 80) { ctx.save(); if (this.paint) { /* (the painted gate's opening: dark, and then the light rises in it from the sill. A veil that only thinned stood in it as a gray board: the lead, 12-25) */ const top = d.y - 211, sill = d.y - 39, line = sill + 40 - (sill + 80 - top) * this.door, g = ctx.createLinearGradient(0, line - 40, 0, line + 40); g.addColorStop(0, 'rgba(23, 19, 44, 0.94)'); g.addColorStop(1, 'rgba(23, 19, 44, 0)'); ctx.fillStyle = g; ctx.fillRect(d.x - 34, top, 68, sill - top); } else { ctx.fillStyle = '#2c2a40'; ctx.fillRect(d.x - 42, d.y - 118, 84 * (1 - this.door), 118); } ctx.restore(); }
     if (C) { const r = SUN.lamp.reach, g = ctx.createRadialGradient(C.x, C.y - 40, 10, C.x, C.y - 40, r); g.addColorStop(0, 'rgba(255, 246, 170, 0.42)'); g.addColorStop(0.6, 'rgba(240, 240, 140, 0.2)'); g.addColorStop(1, 'rgba(220, 255, 140, 0)'); ctx.fillStyle = g; ctx.fillRect(C.x - r, C.y - 40 - r, 2 * r, 2 * r); }
     if (C) for (let i = 0; i < SUN.lamp.first; i++) this.drawLight(ctx, host, null, i, 1);
     L.lights?.forEach((q, i) => { const w = this.woke[i], u = w ? Math.min(1, (host.t - w) / 1.1) : 0; this.drawLight(ctx, host, q, i + SUN.lamp.first, u * u * (3 - 2 * u)); });
@@ -380,8 +391,9 @@ export class SunPiece implements StagePiece {
     if (k > 0) { ctx.globalAlpha = dusk; ctx.fillStyle = 'rgba(255, 206, 96, 0.34)'; ctx.beginPath(); ctx.ellipse(x, cy, rx, ry, 0.12, 0, Math.PI * 2); ctx.fill(); ctx.strokeStyle = 'rgba(255, 226, 140, 0.95)'; ctx.lineWidth = 5; ctx.stroke(); ctx.globalAlpha = 1; }
     }
     // the first star (so far off that it stands still in the sky as he walks)
-    if (E.out > SUN.end.star) {
-      const g = Math.min(1, (E.out - SUN.end.star) / 0.5), r = (9 + Math.sin(E.out * 3) * 1.5) * g, /* (farther off than the farthest hill: over the way out it drifts by slowly, always in open sky) */ on = Math.max(0, Math.min(1, (v.x + v.w * 0.4 - x) / ((S.row.last!.out?.door.x ?? x + 3000) - x))), tall = v.h > v.w, sx = this.paint ? v.x + v.w * (tall ? 0.74 - 0.36 * on : 0.42 - 0.16 * on) : x + 60, sy = this.paint ? v.y + v.h * (tall ? 0.3 : 0.27) : y - 330;
+    if (this.paint) this.starUp = E.out > SUN.end.star && this.dark > 0.9 ? Math.min(1, this.starUp + 0.07) : 0;
+    if (this.paint ? this.starUp > 0 : E.out > SUN.end.star) {
+      const g = this.paint ? this.starUp : Math.min(1, (E.out - SUN.end.star) / 0.5), r = (9 + Math.sin(E.out * 3) * 1.5) * g, /* (farther off than the farthest hill: over the way out it drifts by slowly, always in open sky) */ on = Math.max(0, Math.min(1, (v.x + v.w * 0.4 - x) / ((S.row.last!.out?.door.x ?? x + 3000) - x))), tall = v.h > v.w, sx = this.paint ? v.x + v.w * (tall ? 0.74 - 0.36 * on : 0.42 - 0.16 * on) : x + 60, sy = this.paint ? v.y + v.h * (tall ? 0.3 : 0.27) : y - 330;
       const halo = ctx.createRadialGradient(sx, sy, 0, sx, sy, 60 * g + 1); halo.addColorStop(0, 'rgba(255, 246, 214, 0.55)'); halo.addColorStop(1, 'rgba(255, 246, 214, 0)'); ctx.fillStyle = halo; ctx.fillRect(sx - 62, sy - 62, 124, 124);
       ctx.fillStyle = '#fffbe8'; ctx.beginPath(); for (let i = 0; i < 8; i++) { const a = (i * Math.PI) / 4, q = i % 2 ? r * 0.35 : r * 1.9; ctx.lineTo(sx + Math.sin(a) * q, sy - Math.cos(a) * q); } ctx.closePath(); ctx.fill();
     }

@@ -1,4 +1,5 @@
-"""THE HOLLOW TRUNK of 8-1 (ART-W6, on ENG-W5T's room): an old round tree with a room in it. Its bark is World 8's own trunk (the kit's), laid round the tree, in deep folds that part at a knot and run up into three boughs;
+"""THE HOLLOW TRUNK of 8-1 (ART-W6, on ENG-W5T's room): an old round tree with a room in it. Its bark is World 8's own trunk (the kit's), laid round the tree, in deep folds that part at a knot, and up into its head of leaves in one piece
+   (its boughs parted there once: under the leaves the two gaps of sky looked cut out, DIRECT-58 12-25);
    each opening has a lip, worn round, and moss on it; the room's back wall bends away into the dark, and the window is a hole in it (the evening behind it is the real one). No picture is bought.
    python3 tools/art/w8/hollow.py <out file>        (needs scipy)
    World px, the room's upper left corner at 0, 0 (sunHarness.ts HOLLOW, REST: 610 x 616; its low floor at 590, its high one at 260). Two rows, in the shade and with the sun on it. A row: the tree, 1.25 px to a world px,
@@ -48,12 +49,9 @@ def bark(s, seed, deep, pitch, knots=(), edges=None):
     thick = 1.6 + 1.5 * np.clip(bend(s.y + k * 57.0, seed + 9, 1.3, 50) + 0.35, 0, 1.4); furrow = 1 - smooth(thick - 0.7, thick + 0.7, near)
     lit = np.exp(-((((u - a) / gu) - thick - 2.2) / 1.5) ** 2) * (f < 0.5); val = val + 34 * lit * deep
     return val * (0.72 + 0.34 * np.sqrt(np.clip(1 - (q + 0.12) ** 2, 0, 1))), furrow
-def forks(s):
-    """over the room the trunk parts: what is open between its three boughs"""
-    return np.maximum(s.poly(line([(22, -170), (40, -110), (78, -62), (122, -42), (164, -56), (198, -100), (212, -170)])), s.poly(line([(356, -170), (368, -104), (402, -56), (448, -42), (480, -66), (506, -110), (516, -170)])))
 def paint():
     s = Sheet(-UP, LOW, Z); L, R = round_(LEFT, s.y, 1), round_(RIGHT, s.y, 2)
-    body = np.clip((s.x - L) * Z + 0.5, 0, 1) * np.clip((R - s.x) * Z + 0.5, 0, 1) * (1 - forks(s))
+    body = np.clip((s.x - L) * Z + 0.5, 0, 1) * np.clip((R - s.x) * Z + 0.5, 0, 1)
     top = [(305 + np.cos(t) * 272 + np.sin(t * 5) * 3, 250 + np.sin(t) * (230 + 3 * np.sin(t * 7))) for t in np.linspace(np.pi, 2 * np.pi, 60)]
     room = s.poly(top + line([(577, 280), (548, 306), (516, 336), (508, 400), (500, 480), (512, 560), (520, 660)]) + line([(12, 660), (28, 560), (38, 470), (28, 380), (33, 250)]))
     door = s.poly(line([(-90, FLOOR - 206), (-20, FLOOR - 200), (30, FLOOR - 186), (62, FLOOR - 156), (76, FLOOR - 104), (78, FLOOR - 40), (88, FLOOR + 40)]) + [(-90, FLOOR + 40)])
@@ -76,6 +74,7 @@ def paint():
     out = []
     for light in ('shade', 'sun'):
         sun = light == 'sun'; F = tone(np.dstack([f] * 3 + [f]), light, True)[..., :3]; B = tone(np.dstack([w] * 3 + [w]), 'dim' if sun else 'shade', True)[..., :3]
+        F = F * (0.56 + 0.44 * smooth(-84 + 10 * np.sin(s.x / 31), -14 + 10 * np.sin(s.x / 31), s.y))[..., None]                       # (in the shadow of its leaves)
         F = F * (1 - 0.86 * fl[..., None]) + INK * 0.86 * fl[..., None]; B = B * (1 - 0.7 * wl[..., None]) + INK * 0.7 * wl[..., None]
         # the room: dark where its wall bends away and under its roof, warm about the window and where the light falls
         deep = smooth(0, 120, -dr) ; q = np.abs((s.x - 300) / 285); glow = np.exp(-(((s.x - 424) / 150) ** 2 + ((s.y - 120) / 135) ** 2)) + 0.75 * np.exp(-(((s.x - 432) / 120) ** 2 + ((s.y - 236) / 60) ** 2)); low = smooth(260, 590, s.y)
@@ -85,7 +84,7 @@ def paint():
         inner = (dr > 0) & (s.y < FLOOR) & (s.y > 0)
         for dd, wd, ok, k in ((dr, wide * 0.82, inner, 1.0), (dc, wide * 1.15, s.y < np.where(s.x > 300, HIGH + 6, FLOOR + 6), 1.0), (dw, 17 + 5 * np.sin(np.arctan2(s.y - 86, s.x - 424) * 2 + 0.7) + 2.5 * np.sin(np.arctan2(s.y - 86, s.x - 424) * 5), s.y < 400, 0.92)):
             on, v, li = lip(dd, wd); on = on & ok; c = tone(np.dstack([v * k] * 4), light if k == 1 or not sun else 'sun', True)[..., :3]; m = blur(on.astype(float), 0.6)[..., None]; rgb = rgb * (1 - m) + c * m; ink = np.where(on | (np.abs(dd - wd) < 3) & ok, np.maximum(li, 0), ink)
-        # moss: on the lips' upper sides and in the boughs' forks, lobe by lobe, as the crowns hang
+        # moss: on the lips' upper sides, lobe by lobe, as the crowns hang
         rng = np.random.RandomState(8); im = Image.new('L', (s.W * 2, s.H * 2)); d = ImageDraw.Draw(im); lobes = []
         def cushion(x0, x1, y, r, drop):
             x = x0
@@ -94,7 +93,7 @@ def paint():
             for x in xs:
                 q, n, w = rng.uniform(5, 8), rng.uniform(0.35, 1) * long, rng.uniform(-3, 3)
                 for t in np.linspace(0, 1, 14): e = q * (1 - 0.55 * t); a, b = x + w * t * t, y(x) + n * t; d.ellipse([(a - e + IN) * Z * 2, (b - e + UP) * Z * 2, (a + e + IN) * Z * 2, (b + e + UP) * Z * 2], fill=255)
-        for x0, x1, y, q, drop, long in ((74, 172, lambda x: -44 + ((x - 122) / 50) ** 2 * 12, 13, 14, 46), (392, 506, lambda x: -44 + ((x - 448) / 55) ** 2 * 12, 14, 16, 54), (-50, 52, lambda x: FLOOR - 222 + max(0, x - 4) * 0.28, 13, 12, 30), (556, 640, lambda x: HIGH - 194 + max(0, 596 - x) * 0.5, 12, 10, 30), (392, 452, lambda x: 158 - abs(x - 424) * 0.2, 8, 8, 20), (532, 646, lambda x: HIGH + 17, 11, 12, 44)):
+        for x0, x1, y, q, drop, long in ((-50, 52, lambda x: FLOOR - 222 + max(0, x - 4) * 0.28, 13, 12, 30), (556, 640, lambda x: HIGH - 194 + max(0, 596 - x) * 0.5, 12, 10, 30), (392, 452, lambda x: 158 - abs(x - 424) * 0.2, 8, 8, 20), (532, 646, lambda x: HIGH + 17, 11, 12, 44)):
             cushion(x0, x1, y, q, drop); hang(rng.uniform(x0 + 12, x1 - 12, 3), lambda x: y(x) + 4, long * 0.8)
         moss = np.array(im.resize((s.W, s.H), Image.LANCZOS)) / 255.0 * np.maximum(body, 0) * (1 - win) * (1 - cut); dm = s.dist(moss)
         ks = [0, 0.5, 1]; pal = [[104, 88, 26], [160, 136, 40], [214, 184, 80]] if sun else [[34, 58, 62], [58, 92, 80], [96, 130, 104]]; t = np.clip(0.42 + 0.30 * np.sin(s.x / 4.7 + 1.6 * np.sin(s.y / 5.1)) * 0.6 + 0.35 * smooth(3, 11, -dm) - 0.1, 0, 1); g = np.stack([np.interp(t, ks, [p[i] for p in pal]) for i in range(3)], -1)

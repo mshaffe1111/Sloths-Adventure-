@@ -222,3 +222,16 @@ test('the throw forgives a blink too early, where only the throw gets him on, an
   S.reach(i); S.again(); let soon = 0, open = 0; for (let t = 0; t < 30 * 6 && S.leaves[at].is === 'open'; t++) { S.step(1 / 30, true); if (S.leaves[at].is === 'open') { open++; if (S.soon(at, SUN.early.leap)) soon++; else assert.equal(soon, 0, 'only the last of it'); } } assert.ok(soon >= 6 && soon <= 10 && open > soon, `${soon} steps early`);
   const easy = row.leaves.findIndex((l, k) => l.of === 6 && l.way === 'on' && !S.needs(k)); assert.ok(easy >= 0 && S.trembles(row.leaves[easy]) < SUN.droop + SUN.early.slower);
 });
+test('thrown anywhere on the last bough, or on any that goes on beyond its tree, he has arrived: the last light burns, and after a fall there he is put back on it, never below the tower (DIRECT-58: past its first 95 px nothing had come)', () => {
+  for (const s of ['normal', 'easy'] as const) {
+    const lay = sunPaintLayout(s), T = sunLevel(s).row.trees, last = T.length - 1, end = lay.beats[0].floors!.find((f) => f.y === T[last].y && f.x0 <= T[last].x && f.x1 >= T[last].x)!; assert.ok(end.x1 - T[last].x > 400, 'it is a long one');
+    for (let x = T[last].x - 80; x <= end.x1 - 4; x += 40) {
+      const r = chairToy(SUN_PAINT_TOY, sunPaintLayout, s), P = (r.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'sun') as unknown as SunPiece; P.sun.reach(last - 1); r.p.x = x; r.p.y = T[last].y - 60; r.p.vy = 200; r.p.grounded = false; for (let t = 0; t < 20; t++) r.frame({});
+      assert.equal(P.sun.tree, last, `${s}: he came down ${Math.round(x - T[last].x)} px along it`); assert.ok(P.sun.last && P.sun.last.out < 0, 'and the last light burns');
+      for (let t = 0; t < 30 * 8 && Math.abs(r.p.y - T[last].y) < 300; t++) r.frame({ right: true }); for (let t = 0; t < 30 * 4 && !(r.p.grounded && Math.abs(r.p.y - T[last].y) < 8); t++) r.frame({});
+      assert.equal(P.sun.tree, last); assert.ok(Math.abs(r.p.y - T[last].y) < 8 && Math.abs(r.p.x - T[last].x) < 120, `${s}, ${Math.round(x - T[last].x)}: put back at ${Math.round(r.p.x - T[last].x)}, ${Math.round(r.p.y - T[last].y)}`);
+    }
+    // (and the long one where the shadow wakes: thrown far along it, it wakes all the same)
+    const w = T.findIndex((t) => t.wakes); for (const on of [110, 200, 400]) { const r = chairToy(SUN_PAINT_TOY, sunPaintLayout, s), P = (r.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'sun') as unknown as SunPiece; P.sun.reach(w - 1); r.p.x = T[w].x + on; r.p.y = T[w].y - 30; for (let t = 0; t < 20; t++) r.frame({}); assert.equal(P.sun.tree, w, `${on} along`); }
+  }
+});

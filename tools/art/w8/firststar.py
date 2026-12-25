@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """THE NIGHT BEFORE ITS FIRST STAR (8-1's end; ENG-W5T, 12-24): World 8's own night, its stars and its moon painted over with the sky round them, so the star that comes out there is the first light and the only one. Nothing bought.
-   python3 tools/art/w8/firststar.py <out dir>      reads src/assets/backdrops/w8night-far.webp and -sky.webp, writes w8first-far.webp and -sky.webp; its trees and near strip are w8night's (paintedBackdrops.ts TREES_OF)
+   python3 tools/art/w8/firststar.py <out dir>      reads src/assets/backdrops/w8night-far.webp, writes w8first-far.webp and -sky.webp; its trees and near strip are w8night's (paintedBackdrops.ts TREES_OF)
 """
 import sys
 import numpy as np
@@ -62,8 +62,32 @@ def moonless(rgb):
     # (and its path on the water)
     path = np.exp(-((xx - 1840) / 95.0) ** 2 - ((yy - 1030) / 110.0) ** 2) * (yy > 925); calm = np.array(Image.fromarray(b.clip(0, 255).astype('uint8')).resize((w // 8, h // 8), Image.BOX).filter(ImageFilter.MedianFilter(9)).resize((w, h), Image.BICUBIC)).astype(float); b = b + (np.minimum(b, calm) - b) * np.clip(path * 1.3, 0, 0.9)[..., None]
     return np.clip(b * (1 - cloud) + (base + (b - base) * 0.62) * cloud, 0, 255).astype('uint8')
-for part, q in (('far', 88), ('sky', 86)):
-    im = Image.open(f'{D}w8night-{part}.webp'); a = np.array(im.convert('RGBA')); r, m = blank(a[..., :3], 14, part == 'far'); r = moonless(r) if part == 'far' else r
-    # (turned by 35 of 100 of its width: it runs on into itself, and so its wide open sky hangs over the end of 8-1, where the star comes)
-    r, a = np.roll(r, -int(0.35 * r.shape[1]), axis=1), np.roll(a, -int(0.35 * a.shape[1]), axis=1)
-    o = Image.fromarray(np.dstack([r, a[..., 3]]) if im.mode == 'RGBA' else r); o.save(f'{out}/w8first-{part}.webp', quality=q, method=6); print(part, im.size, im.mode, round(100 * m.mean(), 2), '% painted over')
+def above(far, H=513, lap=65):
+    """what is over the far strip, held upright: the old one was a band nearly black with a straight edge (the lead, 12-25). Its open sky goes on up, a little deeper; and over its branches the leaves close, clump over
+    clump of its own. Its last `lap` rows lie over the strip's own first ones: the sky fades into it, the leaves hang down over it"""
+    a = far.astype(float); w = a.shape[1]; top = H - lap; rng = np.random.RandomState(12); soft = lambda m, r: np.array(pil(np.clip(m, 0, 1)).filter(ImageFilter.GaussianBlur(r))).astype(float) / 255
+    open_ = a[:60, 700:1000].mean((0, 1)); step = np.polyfit(np.arange(300), a[:300, 700:1000].mean(1), 1)[0]; k = np.arange(top)[::-1, None]
+    sky = np.repeat(np.clip(open_ - step * np.minimum(k, 220 + (k - 220) * 0.3), 6, 255)[:, None], w, 1) + rng.normal(0, 0.8, (top, w, 1))
+    o = np.concatenate([sky, a[:lap]]); al = np.concatenate([np.ones(top), 0.5 + 0.5 * np.cos(np.pi * (np.arange(lap) + 0.5) / lap)])[:, None].repeat(w, 1)
+    def clump(x0, x1, h, own):
+        """leaves only, cut out of the painting and closed: over its flat top it goes on mirrored, its inner end (the `own` one, 0 left, 1 right, is the painting's) is round and scalloped, and all of it has the painting's dark line round it"""
+        up = 84; b = np.concatenate([a[:up, x0:x1][::-1], a[:h, x0:x1]]); n, H1 = x1 - x0, h + up; yy, xx = np.mgrid[:H1, :n]; e = (n - 1 - xx) if own == 0 else xx; v = np.abs((yy - H1 * 0.5) / (H1 * 0.5))
+        m = (b[..., 2] - b[..., 1] < 50) & (e > 96 * v ** 2.2 + 10 * np.abs(np.sin(yy / 13.0))) & (yy > 40 * (np.clip(1 - e / 200, 0, 1)) + 7 * np.abs(np.sin(xx / 14.0)))
+        m = np.array(pil(m.astype(float)).filter(ImageFilter.MedianFilter(5))) > 127; core = ~grow(~m, 5); c = soft(core.astype(float), 0.9)[..., None]; m = soft(m.astype(float), 0.7); return np.dstack([b * c + b * 0.38 * (1 - c), m[..., None] * 255])
+    kinds = [clump(1080, 1500, 236, 0), clump(330, 612, 232, 1)]; wood = np.array([14, 32, 44.]); d = (np.arange(w) - 1092) % w
+    inner = np.clip(np.minimum(d - 110, 596 + w - 1092 - 110 - d) / 12, 0, 1)[None, :, None] * (np.arange(H)[:, None, None] < top + 4); o = o * (1 - inner) + wood * inner; al = np.maximum(al, inner[..., 0]) # (dark between them)
+    # (the strip's own leaves beside the opening first: closed over its flat edge)
+    for x0, x1 in ((330, 612), (1078, 1400)): m = soft((a[:106, x0:x1, 2] - a[:106, x0:x1, 1] < 50).astype(float), 0.7)[::-1, :, None]; at = (slice(top - 106, top), slice(x0, x1)); o[at] = o[at] * (1 - m) + a[:106, x0:x1][::-1] * m
+    for j in range(8): # (from the lowest up: a clump's round top lies under the ones over it)
+        L, R = 560 + 20 * j, 1130 - 18 * j; x = R + rng.uniform(-14, 14); foot = top + (62 if not j else 40 - 58 * j); first = True
+        while True:
+            kind = rng.randint(2); c = Image.fromarray(kinds[kind].clip(0, 255).astype('uint8'), 'RGBA'); z = rng.uniform(0.8, 1.08); ends = x >= L + w - c.width * z - 12; c = c.resize((int(c.width * z), int(c.height * z)), Image.LANCZOS); c = c.transpose(Image.FLIP_LEFT_RIGHT) if (kind == 1 if first else kind == 0 if ends else rng.rand() < 0.5) else c; first = False; c = np.array(c).astype(float); n = c.shape[1]
+            end = L + w; x = min(x, end - n + rng.uniform(-10, 10)); at = np.arange(int(x), int(x) + n) % w; y0 = int(foot + (rng.uniform(-24, 2) if not j else rng.uniform(-34, 10)) - c.shape[0]); lo, hi = max(0, y0), min(H, y0 + c.shape[0])
+            if hi > lo: q = c[lo - y0:hi - y0]; m = q[..., 3:] / 255; o[lo:hi, at] = o[lo:hi, at] * (1 - m) + q[..., :3] * rng.uniform(0.78, 1.0) * m; al[lo:hi, at] = np.maximum(al[lo:hi, at], m[..., 0])
+            if x >= end - n - 12: break
+            x += n * (rng.uniform(0.28, 0.4) if not j else rng.uniform(0.4, 0.6))
+    return np.dstack([o, al * 255]).clip(0, 255).astype('uint8')
+im = Image.open(f'{D}w8night-far.webp'); a = np.array(im.convert('RGB')); r, m = blank(a, 14, True); r = moonless(r)
+# (turned by 35 of 100 of its width: it runs on into itself, and so its wide open sky hangs over the end of 8-1, where the star comes)
+r = np.roll(r, -int(0.35 * r.shape[1]), axis=1)
+for part, o, q in (('far', Image.fromarray(r), 88), ('sky', Image.fromarray(above(r)), 88)): o.save(f'{out}/w8first-{part}.webp', quality=q, method=6); print(part, o.size, o.mode, round(100 * m.mean(), 2), '% painted over')
