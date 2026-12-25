@@ -48,7 +48,7 @@
 | Sideways, the middle one | 29.7 | 30.1 |
 | Sideways, all five | 21.7, 29.7, 30.9, 23.9, 40.0 | 30.1, 23.4, 34.4, 29.5, 30.3 |
 
-So it is level with 4-3, within what two runs differ by. The dearest place is the tree's crown (the last number), sideways 40 against 4-3's worst of 34. **No phone has measured it.**
+So it was level with 4-3, within what two runs differ by. **Since then the layout is `lean`** (the plain filter on big soft pictures, as all of World 7 has; ENG-LIGHT, who measured in the tree 39.8 ms before and 22.5 after, on the long road 27.0 and 16.6). Before and after side by side at 2x I see no difference. The dearest place is the tree's crown (the last number), sideways 40 against 4-3's worst of 34. **No phone has measured it.**
 Counted per frame: no gradients (limit 2), at most 4.8 screens of pictures (limit 7.5; 4-3 has 5.3).
 
 ## Still to look at

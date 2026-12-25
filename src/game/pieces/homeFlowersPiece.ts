@@ -475,7 +475,7 @@ export class HomeFlowersPiece implements StagePiece {
   ring(p: { y: number }): number {
     // (BEFORE THE DARK SHUTS HIS LIGHT SAYS SO: it gutters, two and a half times a second, deeper as it comes)
     const left = lasts(this.row, this.run, this.easy);
-    return this.reach(p) * (left < HOME.warns ? 1 - (0.1 + 0.16 * (1 - left / HOME.warns)) * (0.5 + 0.5 * Math.sin(this.run.t * TAU * 2.5)) : 1);
+    return this.reach(p) * (left < HOME.warns ? 1 - (0.2 + 0.2 * (1 - left / HOME.warns)) * (0.5 + 0.5 * Math.sin(this.run.t * TAU * 2.5)) : 1);
   }
   private reach(p: { y: number }): number {
     const r = this.row, s = this.run, shut = Number.isNaN(s.shutT) ? 0 : s.shutT / HOME.shuts;
