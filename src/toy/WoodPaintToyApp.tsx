@@ -8,6 +8,7 @@ const TOY: Toy = {
   ways: [['full', 'The whole wood']],
   lay: (_way, setting) => woodPaintLayout(setting),
   line: 'Tap to call. They come to him.',
+  /* (one line at a time: hers goes before the page's) */ here: (_x, _way, pieces) => !(pieces.find((q) => q.kind === 'woodVoice') as unknown as WoodVoicePiece | undefined)?.talks,
   last: 1800,
   gone: (pieces) => { const f = pieces.find((q) => q.kind === 'woodVoice') as unknown as WoodVoicePiece | undefined; return !!f?.log.some((e) => e.what === 'call'); },
 };

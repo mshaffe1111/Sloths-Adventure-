@@ -26,10 +26,10 @@ export function drawSlate(g: CanvasRenderingContext2D, n: SlatePiece, x: number,
 export function drawSlateMoth(g: CanvasRenderingContext2D, n: MothPose, x: number, y: number, wide: number = MOTH[n][0]): boolean {
   loadSlate(); const im = pics.get(`moth-${n}`); if (!im || !there.has(`moth-${n}`)) return false; const h = (wide * im.height) / im.width; g.drawImage(im, x - wide / 2, y - h * MOTH[n][1], wide, h); return true;
 }
-/** the enormous one at the end: 8-10's Night-Wing Monarch as a dark shape (tools/art/w8/bigone.py), head down, her head's middle at x, y; `k`: one of her px; `eyes` 0 (shut, as she is painted) to 1 */
+/** the enormous one at the end: 8-10's Night-Wing Monarch, no more of her than her outline (tools/art/w8/bigone.py), head down, her head's middle at x, y; `k`: one of her px; `eyes` 0 (shut, as she is painted) to 1 */
 export function drawBigOne(g: CanvasRenderingContext2D, x: number, y: number, k: number, eyes: number): boolean {
   loadSlate(); const im = pics.get('bigone'), e = pics.get('bigone-eye'); if (!im || !e || !there.has('bigone') || !there.has('bigone-eye')) return false; const q = k / 1.6, Y = y - 283 * k; g.drawImage(im, x - 350 * k, Y - 20 * k, im.width * q, im.height * q);
-  if (eyes > 0.03) for (const s of [-1, 1]) { const X = x + s * 26.5 * k, r = 20 * k, l = g.createRadialGradient(X, y, r * 0.4, X, y, r * 2.4); l.addColorStop(0, `rgba(255,190,80,${0.4 * eyes})`); l.addColorStop(1, 'rgba(255,190,80,0)'); g.fillStyle = l; g.fillRect(X - r * 2.4, y - r * 2.4, r * 4.8, r * 4.8); g.drawImage(e, X - r, y - r * eyes, 2 * r, 2 * r * eyes); }
+  if (eyes > 0.03) for (const s of [-1, 1]) { const X = x + s * 26.5 * k, r = 20 * k, l = g.createRadialGradient(X, y, r * 0.4, X, y, r * 1.9); l.addColorStop(0, `rgba(255,190,80,${0.2 * eyes})`); l.addColorStop(1, 'rgba(255,190,80,0)'); g.fillStyle = l; g.fillRect(X - r * 2.4, y - r * 2.4, r * 4.8, r * 4.8); g.drawImage(e, X - r, y - r * eyes, 2 * r, 2 * r * eyes); }
   return true;
 }
 let fur: CanvasPattern | null = null, furOf: HTMLImageElement | null = null;
