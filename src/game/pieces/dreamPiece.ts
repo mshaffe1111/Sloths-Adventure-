@@ -70,8 +70,11 @@ export class DreamPiece implements StagePiece {
     if (row.hill) art.HIM_SHEET.load();
     this.tapir = row.tapir ? { x: row.tapir.x, y: row.tapir.floor, vx: 0, vy: 0, lies: 9, face: -1 } : null;
     this.set(host, 'awake');
-    if (row.opens !== undefined) this.hang(host, row.opens);
+    if (row.opens !== undefined && !row.within) this.hang(host, row.opens);
+    if (row.within) (this as { far?: unknown }).far = undefined; // (one of several rounds: how far he is, their own piece says)
   }
+  /** its wood is not the one he is in (8-10): it sleeps */
+  private away(host: PieceHost): boolean { const W = this.row.within; return !!W && (host.player.x < W[0] || host.player.x > W[1]); }
   /** the last dream is still to be dreamed: there is no door before it (a thin line), and its flower takes whoever comes by it, running or not: the giant is never missed (the lead, 12-24) */
   private owed(): boolean { return !!this.row.hill && !this.woke; }
   private woke = false;
@@ -175,7 +178,7 @@ export class DreamPiece implements StagePiece {
   far(): number { return this.along; }
   private at0: number | null = null; private along = 0;
   step(dt: number, host: PieceHost) {
-    this.easy = host.easy;
+    this.easy = host.easy; if (this.away(host)) return;
     // (the door is away till he may have it, and with it the wall every level has just past its own: over the tapir's back he came past it)
     if (this.world === 'awake' && host.player.x > this.out[0] + SHRINE_STOP) { host.player.x = this.out[0] + SHRINE_STOP; host.player.vx = Math.min(0, host.player.vx); }
     this.at0 ??= host.player.x; this.along = Math.max(0, Math.min(1, (host.player.x - this.at0) / Math.max(1, this.out[0] - this.at0)));
@@ -377,7 +380,7 @@ export class DreamPiece implements StagePiece {
     else if (Math.abs(p.x - t.x) > 12) t.face = p.x > t.x ? 1 : -1;
   }
   places(host: PieceHost): boolean {
-    const h = this.hangs, p = host.player;
+    const h = this.hangs, p = host.player; if (this.away(host)) return false;
     if (this.lid >= 0) { Object.assign(p, { y: this.row.hill!.lid[1] - this.lifted(), vx: 0, vy: 0, grounded: true }); return true; }
     if (!h) return false;
     // (the very first flower keeps him till he has slept once: who only hops would never see it, and there is nothing else to do there but fall)
@@ -404,7 +407,7 @@ export class DreamPiece implements StagePiece {
   coversTo(host: PieceHost): number | undefined { return this.row.bare ? undefined : host.view.y + host.view.h + 200; }
 
   draw(c: Ctx, layer: PieceLayer, host: PieceHost) {
-    const v = host.view;
+    const v = host.view; if (this.away(host)) return;
     if (layer === 'screen') {
       if (this.dim > 0) { c.fillStyle = `rgba(20, 20, 30, ${this.dim.toFixed(3)})`; c.fillRect(0, 0, v.w, v.h); }
       return;

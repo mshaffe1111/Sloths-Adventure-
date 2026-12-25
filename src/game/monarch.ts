@@ -17,6 +17,8 @@
  *   SHE LOOKS UP: asleep she touches nobody, ever; she only goes on to the next place. But who opens his eyes just then has her coming at him, and near.
  * Pure: the rule and its places. pieces/monarchPiece.ts runs and draws it.
  */
+import { ROOM_SEE } from './cameraFollow.ts';
+
 export const MONARCH = {
   /** no thumb on the glass so long: half shut, and she stops; asleep, and he sees her (s) */
   half: 0.6, asleep: 2, /** a thumb back, and they are open (s) */ opens: 0.2,
@@ -75,6 +77,8 @@ export interface MonarchRow {
   /** in paint (pictures/monarchArt.ts); unset, gray. It changes no rule */
   painted?: boolean;
 }
+/** what the view keeps in there: the wood and the 60 px of trunk at each end of it, never more (cameraFollow.ts roomXRange) */
+export const roomOf = (r: MonarchRow): { x0: number; x1: number; roams: true } => ({ x0: r.x0 - 60 + ROOM_SEE, x1: r.x1 + 60 - ROOM_SEE, roams: true });
 /** what his dream is doing, in round two: he dreams (his eyes are shut whatever his thumb does); the flower he has just woken at, this step */
 export interface Dreams { on: boolean; /** he hangs on a flower */ hangs: boolean; woke: number | null }
 export type Mode = 'waits' | 'comes' | 'stands' | 'settles' | 'hangs' | 'breath' | 'leaves' | 'reads' | 'carries' | 'won';

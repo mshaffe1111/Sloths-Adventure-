@@ -114,7 +114,7 @@ import { LIT_WORD_PIECE } from './litWordPiece.ts'; // (ENG-W6HERD)
 import { GRAY_PIECE } from './grayPiece.ts';
 import { HALL_PIECE } from './hallPiece.ts';
 import { DREAM_PIECE } from './dreamPiece.ts';
-import { MONARCH_PIECE } from './monarchPiece.ts'; // (DIRECT-65)
+import { MONARCH_PIECE } from './monarchNights.ts'; // (DIRECT-65)
 import { AFAR_PIECE } from './afarPiece.ts'; // (DIRECT-64)
 import { PICTURE_PIECE } from './picturePiece.ts';
 

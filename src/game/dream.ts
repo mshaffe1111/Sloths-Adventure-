@@ -22,6 +22,8 @@ export interface DreamRow {
   /** boughs of the one world, of the other, and what is there in both (trunks, the ground) */
   awake: readonly Bough[]; dream: readonly Bough[]; both: readonly Bough[];
   blooms: readonly Bloom[];
+  /** (8-10) this row is one of several woods of its stage: from x to x. While he is not in it, it does nothing and draws nothing, and who brings him there hangs him up */
+  within?: readonly [number, number];
   /** (8-10's round two, DIRECT-65) awake, nothing is drawn of the boughs that are only in the dream */
   bare?: true;
   /** in paint (pictures/dreamArt.ts), not in gray; and where somebody small lives in the wood beside the way (x, y) */

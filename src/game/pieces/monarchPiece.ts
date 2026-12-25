@@ -556,4 +556,3 @@ export class MonarchPiece implements StagePiece {
     c.fillStyle = C.ink; lines.forEach((l, i) => c.fillText(l, X, y - h / 2 + 7 + L * (i + 0.5)));
   }
 }
-export const MONARCH_PIECE: PieceKind = { id: 'monarch', start: (stage, host) => (stage.monarch ? new MonarchPiece(stage.monarch, host) : null) };
