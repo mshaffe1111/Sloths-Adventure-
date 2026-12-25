@@ -49,14 +49,21 @@ if __name__ == '__main__':
     # (where the head goes, the eye goes: smoothed round the walk, for a blink hides it in some)
     E_ = np.array([e for _, e in done.values()]); med = np.median(E_, 0); E_ = np.where(np.hypot(*(E_ - med).T)[:, None] > 5, med, E_); E_ = nd.gaussian_filter1d(E_, .8, axis=0, mode='wrap'); names = list(done)
     for n, (ex, ey) in zip(names, E_): P = done[n][0]; eye(P, ex, ey, 4.6, .42); brow(P, ex + .4, ey - 5.6, 11, -.12, 7); P.lay(INK8, P.line([(ex + 1.5 + t, ey + 9.6 + 1.6 * math.sin(math.pi * t / 7)) for t in np.linspace(0, 7, 8)], 1.0) * .9); done[n] = P
-    # his face from the front, 96 x 84, its middle at 48, 48: round, two heavy lids, white brows, a small kind mouth, two feelers
-    P = Pic(96, 84); X, Y = P.x - 48, P.y - 48
-    for s in (-1, 1): q = [(48 + s * 12, 27), (48 + s * 21, 11), (48 + s * 34, 9), (48 + s * 38, 14)]; q = smooth(q, 30); P.lay(INK8, P.line(q, 4.2)); P.lay((92, 102, 124), P.line(q, 2.2)); P.lay(INK8, np.clip((3.4 - np.hypot(P.x - 48 - s * 38, P.y - 14.4)) * 3, 0, 1)); P.lay((132, 144, 166), np.clip((2.3 - np.hypot(P.x - 48 - s * 38, P.y - 14.4)) * 3, 0, 1))
-    r = np.hypot(X / 34, Y / 27); P.lay(INK8, np.clip((1.045 - r) * 40, 0, 1)); P.lay(np.array((82, 92, 114.)) * (1.24 - .34 * np.clip((X * .5 + Y) / 34, -1, 1))[..., None], np.clip((1 - r) * 40, 0, 1)); P.on((198, 208, 226), np.exp(-(((X + 13) / 11) ** 2 + ((Y + 18) / 4.) ** 2)) * .55); P.on((84, 94, 118), np.clip((1 - np.hypot(X / 34, Y / 27)) * 9, 0, 1) * 0)
-    for s in (-1, 1): eye(P, 48 + s * 13.5, 50, 8.8, .44, s * .16); brow(P, 48 + s * 15, 38.5, 17, s * .30, 5 + s); P.on((226, 150, 140), np.exp(-(((X - s * 23) / 5) ** 2 + ((Y - 13) / 3.2) ** 2)) * .35)
-    P.lay(INK8, P.line([(48 + t, 63.5 + 2.6 * math.cos(t / 9 * math.pi / 2)) for t in np.linspace(-8, 8, 14)], 1.6)); 
-    for k, x in enumerate(np.linspace(34, 62, 11)): tuft(P, x, 48 - 26.4 * math.sqrt(max(0, 1 - ((x - 48) / 34) ** 2)) + 2.6, 7, 6, 200 + k, 5)
-    flower(P, 57, 21.5, 3.6); done['face'] = P
+    # his face from the front, 96 x 84, its middle at 48, 48: THE SAME HEAD as on the road (a round blue ball with a mouth was somebody else: the lead, 12-25): behind it his brown shell with the moss and the two
+    # flowers, before it the dark shining plate, under that the small head with the blunt horn, the lids and the white brows. No mouth
+    P = Pic(96, 84); X, Y = P.x - 48, P.y - 48; dome = lambda rx, up, cy, low: [(48 + rx * math.cos(t), cy - (up if math.sin(t) > 0 else low) * abs(math.sin(t)) ** .92 * (1 if math.sin(t) > 0 else -1)) for t in np.linspace(0, 2 * math.pi, 60)]
+    sh = dome(37, 31, 44, 14); m = P.poly(sh); r = np.hypot((X + 12) / 40, (Y + 22) / 30); P.lay(INK8, P.line(sh, 2.6)); P.lay(np.array((122, 108, 104.)) * (1.22 - .62 * np.clip(r - .15, 0, 1.2))[..., None], m); P.on(INK8, P.line([(48, 12), (48, 34)], 1.) * m * .8)
+    for x0_, y0_, x1_, y1_ in ((22, 30, 30, 20), (68, 19, 76, 31), (33, 24, 38, 17)): P.on((196, 190, 192), P.line([(x0_, y0_), ((x0_ + x1_) / 2 + 1, (y0_ + y1_) / 2), (x1_, y1_)], .8) * .5 * m)
+    for k, x in enumerate(np.linspace(23, 73, 17)): y = 44 - 31 * math.sqrt(max(0, 1 - ((x - 48) / 37) ** 2)) ** .92; tuft(P, x, y + 5.5 + 1.5 * math.sin(k * 1.7), 9, 3.4, 300 + k, 5); tuft(P, x, y + 2.6, 9, 3.8, 200 + k, 5)
+    flower(P, 38, 15.6, 4.0); flower(P, 60, 16.2, 3.3)
+    # the plate: dark and shining, wide, its lower edge a bow over his eyes, a pale rim along it as on the road
+    pl = [(48 + 34 * math.cos(t), 50 - 25 * math.sin(t) ** .85) for t in np.linspace(.0001, math.pi - .0001, 40)] + [(48 + 34 * math.cos(t), 50 + 9 * math.sin(math.pi * (1 + math.cos(t)) / 2) ** 1. * -.35 + 6 * abs(math.cos(t)) ** 2) for t in np.linspace(math.pi, 0, 40)]; m = P.poly(pl); P.lay(INK8, P.line(pl + pl[:1], 2.4)); P.lay(np.array((58, 64, 78.)) * (1.30 - .55 * np.clip((Y + 24) / 34, 0, 1) - .22 * np.clip(X / 34, -.5, 1))[..., None], m); P.on((150, 166, 192), np.exp(-(((X + 11) / 9.5) ** 2 + ((Y + 14) / 4.2) ** 2)) * .62 * m); P.on((116, 130, 154), np.exp(-(((X - 15) / 5) ** 2 + ((Y + 12) / 2.6) ** 2)) * .4 * m); P.on((136, 148, 170), P.line([(x, y - 1.8) for x, y in pl[41:79]], 1.0) * .75 * m)
+    # the head under it, and its horn
+    hd = [(48 + 25 * math.cos(t) * (1 - .10 * max(0, math.sin(t))), 54 + 20 * math.sin(t)) for t in np.linspace(0, 2 * math.pi, 50)]; m = P.poly(hd) * (P.y > 48); plate = P.o.copy(); P.lay(INK8, P.line(hd, 2.4) * (P.y > 47)); P.lay(np.array((66, 72, 88.)) * (1.16 - .40 * np.clip((Y - 2) / 26, 0, 1))[..., None], m)
+    a_ = P.poly(pl)[..., None]; P.o[..., :3] = P.o[..., :3] * (1 - a_) + plate[..., :3] * a_
+    for s in (-1, 1): eye(P, 48 + s * 14.5, 59, 7.4, .44, s * .16); brow(P, 48 + s * 15.5, 50.2, 15, s * .30, 5 + s)
+    hn = [(43.4, 74), (44.6, 64), (45.6, 56.5), (48, 52.4), (50.4, 56.5), (51.4, 64), (52.6, 74), (48, 76.5)]; hn = [tuple(q) for q in smooth(hn, 40)]; P.lay(INK8, P.line(hn + hn[:1], 2.2)); P.lay(np.array((84, 92, 112.)) * (1.22 - .5 * np.clip((X + 3) / 7, 0, 1))[..., None], P.poly(hn)); P.on((176, 188, 208), P.line([(46.4, 70), (47, 60), (48, 55.4)], 1.1) * .7)
+    done['face'] = P
     # a wing, 76 x 34, its root at 4, 28
     P = Pic(76, 34); t = np.linspace(0, 1, 30); a_ = [(4 + 68 * u, 28 - 25 * math.sin(math.pi * u ** .72) ** .8) for u in t]; b_ = [(4 + 68 * u, 28 - 7 * math.sin(math.pi * u)) for u in t]; m = P.poly(a_ + b_[::-1]); P.lay((206, 218, 240), m * .50); P.on((250, 252, 255), P.poly(a_ + [(x, y + 3) for x, y in a_[::-1]]) * m * .7)
     for v_ in (.25, .5, .75): P.lay((96, 108, 140), P.line([(x0_ + (x1_ - x0_) * v_, y0_ + (y1_ - y0_) * v_) for (x0_, y0_), (x1_, y1_) in zip(a_, b_)][2:-2], .7) * .8)
