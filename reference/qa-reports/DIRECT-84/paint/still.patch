@@ -1,0 +1,211 @@
+diff --git a/src/game/direct/homeFlowersHarness.ts b/src/game/direct/homeFlowersHarness.ts
+index fba960b00c..ac66648a43 100644
+--- a/src/game/direct/homeFlowersHarness.ts
++++ b/src/game/direct/homeFlowersHarness.ts
+@@ -46,19 +46,19 @@ export function homeFlowersLayout(way: HomeWay = 'whole'): DirectLayout {
+   // (a level with a tree to climb lies deeper)
+   const F = way === 'level' ? 2200 : GROUND;
+   const roads = roadsOf(way), end = (d: 1 | -1) => Math.max(500, ...roads.filter((q) => q[1] === d).flatMap((q) => q[0].boughs.map((b) => b[1]))), X = end(-1) + 40, width = X + end(1) + 40;
+-  const floors: Floor[] = [{ x0: X - 440, x1: X + 440, y: F, thin: 60, style: 'moss_stone' }], homeFlowers: HomeRow[] = [], climbs: Climb[] = [];
++  const floors: Floor[] = [{ x0: X - 440, x1: X + 440, y: F, thin: 18, style: 'branch' }], homeFlowers: HomeRow[] = [], climbs: Climb[] = [];
+   roads.forEach(([r, d], k) => {
+     const x = (u: number) => X + d * u, span = (a: number, b: number) => ({ x0: Math.min(x(a), x(b)), x1: Math.max(x(a), x(b)) }), own = 440;
+     const at = (u: number): Place => { const b = r.boughs.find((q) => u >= q[0] && u <= q[1]); if (!b && u > own) throw new Error(`nothing under ${u}`); return { x: x(u), floor: F - (b?.[2] ?? 0) }; };
+-    floors.push(...r.boughs.map(([a, b, up]) => ({ ...span(a, b), y: F - up, thin: 60, style: 'moss_stone' as const })));
+-    for (const f of r.flowers) f.air?.forEach((up, n) => floors.push({ ...span(f.road![n] - 95, f.road![n] + 95), y: F - up, thin: 40, style: 'moss_stone' }));
+-    for (const f of r.flowers) if (f.find) floors.push({ ...span(f.find.u - 80, f.find.u + 80), y: F - f.find.up, thin: 40, style: 'moss_stone' });
++    floors.push(...r.boughs.map(([a, b, up]) => ({ ...span(a, b), y: F - up, thin: 18, style: 'branch' as const })));
++    for (const f of r.flowers) f.air?.forEach((up, n) => floors.push({ ...span(f.road![n] - 95, f.road![n] + 95), y: F - up, thin: 18, style: 'branch' }));
++    for (const f of r.flowers) if (f.find) floors.push({ ...span(f.find.u - 80, f.find.u + 80), y: F - f.find.up, thin: 18, style: 'branch' });
+     // (behind the last flower, and behind the tree, stands a trunk: no edge to run off)
+     const top = r.tree ? r.tree.storeys.at(-1)![3] + 420 : 760, foot = r.tree ? r.tree.trunk - 60 : r.bed;
+-    floors.push({ ...span(foot + 60, foot + 260), y: F - top, thin: top, style: 'moss_stone' });
+-    r.tree?.storeys.forEach(([v, a, b, up], n, all) => { floors.push({ ...span(a, b), y: F - up, thin: 40, style: 'moss_stone' }); climbs.push({ x: x(v), top: F - up, bottom: F - (n ? all[n - 1][3] : 0) - 10 }); });
++    floors.push({ ...span(foot + 60, foot + 260), y: F - top, thin: top, style: 'branch' });
++    r.tree?.storeys.forEach(([v, a, b, up], n, all) => { floors.push({ ...span(a, b), y: F - up, thin: 18, style: 'branch' }); climbs.push({ x: x(v), top: F - up, bottom: F - (n ? all[n - 1][3] : 0) - 10 }); });
+     homeFlowers.push({ id: `${way} ${k + 1}`, door: at(0), bed: r.tree ? { x: x(r.bed), floor: F - r.tree.storeys.at(-1)![3] } : at(r.bed), ...(r.tree ? { foot: { x: x(foot), floor: F } } : {}), flowers: r.flowers.map((f) => ({ ...(f.on ? { x: x(f.u), floor: F - f.on } : at(f.u)), kind: f.kind, ...(f.up ? { up: f.up } : {}), ...(f.cold ? { cold: true as const } : {}), ...(f.road ? { road: f.road.map((u, n): Pad => { const of = r.flowers.findIndex((q) => q.u === u), b = f.air ? { x: x(u), floor: F - f.air[n] } : at(u), q = r.flowers[of]; return { x: b.x, under: b.floor, floor: b.floor - (q ? q.up ?? HOME.head[q.kind] : TALL), ...(q ? { of } : {}), ...(f.twice === n || (n === 2 && f.road!.length > 3) ? { twice: true as const } : {}) }; }), down: at(f.to!) } : {}), ...(f.find ? { find: { left: f.find.left, to: { x: x(f.find.u), floor: F - f.find.up } } } : {}) })), ...(r.asleep ? { asleep: r.asleep.map(at) } : {}), ...(r.awake ? { awake: r.awake } : {}), ...(r.turns ? { turns: true as const } : {}), ...(r.dark ? { dark: r.dark } : {}), ...(r.lamp ? { lamp: r.lamp } : {}), ...(r.leads ? { leads: r.leads.map(at) } : {}), ...(r.quiet ? { quiet: at(r.quiet) } : {}) });
+   });
+-  return { width, height: F + 900, view: { land: 540, port: 380 }, spawn: way === 'dark' ? { x: X - LONG.bed - 10, floor: F } : { x: X + 20, floor: F }, exit: { x: width - 80, floor: F }, gray: 'night', endsSelf: true, beats: [{ name: 'out and home', x0: 0, x1: width, floors, homeFlowers, ...(climbs.length ? { climbs } : {}) }] };
++  return { width, height: F + 900, view: { land: 540, port: 380 }, spawn: way === 'dark' ? { x: X - LONG.bed - 10, floor: F } : { x: X + 20, floor: F }, exit: { x: width - 80, floor: F }, endsSelf: true, beats: [{ name: 'out and home', x0: 0, x1: width, floors, homeFlowers, ...(climbs.length ? { climbs } : {}) }] };
+ }
+ export const homeFlowersToyLayout = (_s: Setting): DirectLayout => homeFlowersLayout();
+diff --git a/src/game/direct/lay.ts b/src/game/direct/lay.ts
+index 63321b66b7..59ee6e0dfc 100644
+--- a/src/game/direct/lay.ts
++++ b/src/game/direct/lay.ts
+@@ -2398,6 +2398,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
+   const grays = fallAll === undefined ? water.filter((w, i) => w.kind === 'gray' || w.mud || tides.some((t) => t.water === i && (t.gray || t.moves.some((m) => m.mud))) /* [ENG-W6TIDE] */) : [];
+   // (ENG-W6STROKE: a floor under the picture's own foot is the bed of the water it stands in: there it is paper and ink water, never the forest's ground)
+   if (L.stroke) for (const p of platforms) if (!p.art && p.y >= L.stroke.foot) p.art = 'hidden';
++  if (L.beats[0].homeFlowers) for (const p of platforms) if (p.height > 300) p.art = 'hidden';
+   // (a room with its own light paints its floors and stones itself: 7-10; the ground's own tiles lay under them unseen, a hundred a frame, DIRECT-65)
+   if (L.ownLight) for (const p of platforms) p.art ??= 'hidden';
+   for (const w of grays) fallAt.push({ x0: w.x0, x1: w.x1, price: GRAY_PRICE });
+diff --git a/src/game/engine.ts b/src/game/engine.ts
+index 35b31d61de..5b2eff9189 100644
+--- a/src/game/engine.ts
++++ b/src/game/engine.ts
+@@ -11189,7 +11189,7 @@ export class GameEngine {
+       if (this.openW) setWeatherFloor(this.openAirTop); // (ENG-SWIM: no firefly under the ground or the water)
+       // (a gray toy has none of the world's hanging vines, leaves or shade in front of it either: pieces/grayPiece.ts)
+       if (this.openW && skyHour()) setHangLift(this.openHang);
+-      if (!this.currentStage.gray && !ownFloors && !this.currentStage.ownLight && !this.stroke?.bareAir) renderOverlay(ctx, world.id, this.camera.x, this.camera.viewportWidth, this.camera.viewportHeight, this.gameTime, this.quality > 0, ownScene, false);
++      if (!this.currentStage.homeFlowers && !this.currentStage.gray && !ownFloors && !this.currentStage.ownLight && !this.stroke?.bareAir) renderOverlay(ctx, world.id, this.camera.x, this.camera.viewportWidth, this.camera.viewportHeight, this.gameTime, this.quality > 0, ownScene, false);
+       if (this.openW) setWeatherFloor(null);
+       setHangLift(null);
+     }
+diff --git a/src/game/pieces/homeFlowersPiece.ts b/src/game/pieces/homeFlowersPiece.ts
+index df944815cc..8a3d4615aa 100644
+--- a/src/game/pieces/homeFlowersPiece.ts
++++ b/src/game/pieces/homeFlowersPiece.ts
+@@ -4,12 +4,18 @@
+  */
+ import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
+ import { sound } from '../audio.ts';
++import { FLICKER_CLIPS } from '../flickerClips.ts';
+ import { drawDotFrame, flyFrame, warmDot } from '../dotSprite.ts';
+ import { FreshThumb } from '../freshThumb.ts';
+ import type { GeneratedStage } from '../stageGenerator.ts';
+ import { aheadOf, backTo, bedOf, bends, coldBy, bowOf, dirOf, flight, type Flower, headOf, HOME, leanOf, type HomeEvent, type HomeRow, type HomeRun, liftAt, lose, newHome, nextLight, roadBack, type Place, stepHome, touches } from '../homeFlowers.ts';
+ 
+ type G = CanvasRenderingContext2D;
++// STILL ONLY (DIRECT-68, 12-25): the piece in art we own
++const pic = (u: string) => { const i = typeof Image === 'undefined' ? null : new Image(); if (i) i.src = u; return i; };
++const ST = pic(new URL('../../assets/w8/home-still.webp', import.meta.url).href), LAN = pic(new URL('../../assets/w8/lantern.webp', import.meta.url).href), KITP = pic(new URL('../../assets/kits/w8.webp', import.meta.url).href), GATEP = pic(new URL('../../assets/props/gates/w8.webp', import.meta.url).href), BLOOM = pic(new URL('../../assets/w6to10/props-made/w8c.webp', import.meta.url).href);
++const FR: Record<string, readonly [number, number, number, number]> = {"open": [0, 0, 283, 221], "front": [287, 0, 283, 221], "double": [574, 0, 283, 221], "shut": [861, 0, 99, 213], "cold": [964, 0, 99, 213], "leaf": [1067, 0, 79, 40]};
++const put = (c: G, i: HTMLImageElement | null, q: readonly number[], x: number, y: number, w: number, h: number) => { if (i?.complete && i.naturalWidth) c.drawImage(i, q[0], q[1], q[2], q[3], x, y, w, h); };
+ const TAU = Math.PI * 2;
+ /** he stands at the door so long before the picture goes back along his road (s): a flick meant for the last flower does not end it */
+ const BREATH = 0.7;
+@@ -179,6 +185,8 @@ export class HomeFlowersPiece implements StagePiece {
+   }
+   /** THE DARK HALF: how much of its light each flower gives now (0..1, by its x), eased */
+   private readonly glow = new Map<number, number>();
++  private readonly heads: Array<{ x: number; y: number; k: number }> = [];
++  private seat: { x: number; y: number; sx: number; sy: number } | null = null;
+   /** up there only the one under him, or the one he flies to, and the one after that; down on the road all that he left, as ever */
+   private glows(dt: number) {
+     const r = this.row, s = this.run;
+@@ -259,6 +267,7 @@ export class HomeFlowersPiece implements StagePiece {
+     for (const x of xs) if (!this.sung.has(x) && (mid - x) * way >= 0) { this.sung.add(x); sound.playRoadStep(this.noteOf(x)); }
+   }
+   private drawRoad(ctx: G, host: PieceHost) {
++    this.seat = null; this.heads.length = 0;
+     this.sings(host);
+     this.rows.forEach((r, k) => {
+       const s = this.runs[k];
+@@ -307,41 +316,36 @@ export class HomeFlowersPiece implements StagePiece {
+     const deep = low ? p.floor - 12 : h.floor + (p.kind === 'old' ? 40 : 30), hx = h.x + lean + (under ? 0 : sway * stands) + (low ? 0 : side * bow * 20), hy = shut ? h.floor + 26 + (gone ? tall * 0.34 : 0) : deep + (h.floor - deep) * stands + under + (under ? 8 : 0) - lifts * 34, flat = low ? bow : under ? 1 : 0;
+     // (it would have carried him: up a little, a breath of its light, and down again)
+     const lift1 = shut && tries < TRIES ? Math.sin((tries / TRIES) * Math.PI) : 0;
+-    ctx.strokeStyle = shut ? '#4b4b55' : '#8fa07a'; ctx.lineWidth = p.kind === 'old' ? 9 : 6; ctx.lineCap = 'round';
+-    ctx.beginPath(); ctx.moveTo(p.x + 34, p.floor); ctx.bezierCurveTo(p.x + 50, p.floor - tall * 0.8, p.x + 46, Math.min(hy, h.floor) - 60 - lift1 * 34, hx, hy - lift1 * 34 - (under ? -6 : 12)); ctx.stroke();
+-    ctx.save(); ctx.translate(hx - lift1 * 6, hy - lift1 * 34); ctx.rotate(shut ? 0.5 - lift1 * 0.5 + Math.sin(nod * 11) * 0.7 * nod : low || under ? 0 : side * bow * 0.5); ctx.scale(big * (1 + 0.5 * flat), big * (1 - 0.35 * flat));
+-    // (the head that throws him twice is a double one)
+-    if (two && !shut) { ctx.fillStyle = '#e8a94a'; for (let k = 0; k < 6; k++) { const a = ((k + 0.5) / 6) * TAU; ctx.beginPath(); ctx.ellipse(Math.cos(a) * 19, Math.sin(a) * 19, 12, 9, a, 0, TAU); ctx.fill(); } }
+-    ctx.fillStyle = shut ? (p.cold ? '#8fa3d8' : '#44444e') : '#ffd873';
+-    if (shut) { ctx.beginPath(); ctx.ellipse(0, 0, p.cold ? 15 : 9, p.cold ? 22 : 17, 0, 0, TAU); ctx.fill(); } else for (let k = 0; k < 6; k++) { const a = (k / 6) * TAU; ctx.beginPath(); ctx.ellipse(Math.cos(a) * 13, Math.sin(a) * 13, 11, 8, a, 0, TAU); ctx.fill(); }
+-    if (!shut) { ctx.fillStyle = '#fffbe8'; ctx.beginPath(); ctx.arc(0, 0, 9, 0, TAU); ctx.fill(); }
++    const ty = hy - lift1 * 34 - (shut ? 30 * big : under ? 4 : 12), base = p.kind === 'old' ? 9 : 7;
++    for (const [c, w, o] of [['#1c2228', base + 4, 0], [shut ? '#3f4a4c' : '#66804e', base, 0], [shut ? '#56636a' : '#9bb673', base * 0.32, -base * 0.2]] as const) { ctx.strokeStyle = c; ctx.lineWidth = w; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(p.x + 34 + o, p.floor); ctx.bezierCurveTo(p.x + 50 + o, p.floor - tall * 0.8, p.x + 46 + o, Math.min(hy, h.floor) - 60 - lift1 * 34, hx + o, ty); ctx.stroke(); }
++    ctx.save(); ctx.translate(p.x + 38, p.floor - 20); if (shut) ctx.filter = 'brightness(0.5) saturate(0.5)'; put(ctx, ST, FR.leaf, 0, -26, 50, 25); ctx.scale(-1, 1); put(ctx, ST, FR.leaf, 0, -18, 44, 22); ctx.restore();
++    ctx.save(); ctx.translate(hx - lift1 * 6, hy - lift1 * 34 - (under ? 25 : 0)); ctx.rotate(shut ? 0.16 - lift1 * 0.5 + Math.sin(nod * 11) * 0.7 * nod : low || under ? 0 : side * bow * 0.5); ctx.scale(big * (1 + 0.3 * flat), big * (1 - 0.12 * flat));
++    if (shut) put(ctx, ST, p.cold ? FR.cold : FR.shut, -17, -34, 34, 73);
++    else { const w = 80, hh = 62.5; if (two) { ctx.save(); ctx.scale(1.28, 1.28); ctx.rotate(Math.PI / 5); put(ctx, ST, FR.double, -w / 2, -hh * 0.62, w, hh); ctx.restore(); } put(ctx, ST, FR.open, -w / 2, -hh * 0.62, w, hh); this.heads.push({ x: hx, y: hy - (under ? 25 : 0), k: big }); if (under) this.seat = { x: hx, y: hy - 25, sx: big * (1 + 0.3 * flat), sy: big * (1 - 0.12 * flat) }; }
+     ctx.restore();
+   }
+   /** THE END OF THE ROAD: a trunk as wide as a wall, up out of the picture, its roots over the road's end */
+   private trunk(ctx: G, r: HomeRow) {
+     const d = dirOf(r), o = r.foot ?? r.bed, x = o.x + d * 60, f = o.floor, tall = r.foot ? r.foot.floor - r.bed.floor + 420 : 760;
+-    ctx.fillStyle = '#6d655c'; ctx.fillRect(Math.min(x, x + d * 200), f - tall, 200, tall);
+-    ctx.beginPath(); ctx.moveTo(x, f - 90); ctx.quadraticCurveTo(x - d * 8, f - 14, x - d * 34, f); ctx.lineTo(x + d * 20, f); ctx.lineTo(x + d * 20, f - 90); ctx.fill();
+-    ctx.strokeStyle = '#4c463f'; ctx.lineWidth = 4; ctx.lineCap = 'round';
+-    for (let k = 0; k < 5; k++) { const q = x + d * (18 + k * 40); ctx.beginPath(); ctx.moveTo(q, f - 14 - (k % 2) * 40); ctx.bezierCurveTo(q + 9, f - 220, q - 9, f - 420, q + 5, f - tall + 20); ctx.stroke(); }
++    // (the kit's own great trunk: its foot once, its wood above it again and again)
++    const c0 = x + d * 100, w = 290, k = w / 372, hF = 604 * k; ctx.save(); ctx.translate(c0, 0); ctx.scale(-d, 1);
++    for (let y = f - hF + 1; y > f - tall; y -= 400 * k - 1) put(ctx, KITP, [142, 0, 372, 400], -w / 2, y - 400 * k, w, 400 * k);
++    put(ctx, KITP, [142, 0, 372, 604], -w / 2, f - hF + 2, w, hF); ctx.restore();
+   }
+   /** the great flower of the quiet place, open and as broad as he is, low on the bough */
+   private great(ctx: G, { x, floor }: Place, t: number, open = 1) {
+-    ctx.save(); ctx.translate(x, floor - 10); ctx.scale(open < 1 ? 0.45 : 1, open < 1 ? 0.5 : 0.42);
+-    for (const [n, q, c] of [[9, 62, '#e8a94a'], [8, 44, '#ffd873']] as const) { ctx.fillStyle = c; for (let k = 0; k < n; k++) { const a = (k / n) * TAU + Math.sin(t * 0.8) * 0.03; ctx.beginPath(); ctx.ellipse(Math.cos(a) * q, Math.sin(a) * q, 30, 19, a, 0, TAU); ctx.fill(); } }
+-    ctx.fillStyle = '#fffbe8'; ctx.beginPath(); ctx.arc(0, 0, 26, 0, TAU); ctx.fill(); ctx.restore();
++    ctx.save(); ctx.translate(x, floor - 30); ctx.scale(open < 1 ? 0.55 : 1, open < 1 ? 0.34 : 0.46 + Math.sin(t * 0.8) * 0.01);
++    for (const a of [Math.PI / 5, -Math.PI / 5]) { ctx.save(); ctx.rotate(a); put(ctx, ST, FR.double, -118, -114, 236, 184); ctx.restore(); }
++    put(ctx, ST, FR.open, -92, -89, 184, 144); ctx.restore(); if (open >= 1) this.heads.push({ x, y: floor - 34, k: 1.9 });
+   }
+   /** THE GATE OF THE WHOLE LEVEL: shut and black behind its bars, till he is home; its lamp, and Flicker on it */
+   private gate(ctx: G, { x, floor }: Place, t: number) {
+     const open = Math.max(0, Math.min(1, (this.after - BREATH - 0.05) / GATE.opens));
+-    ctx.fillStyle = '#3a3a42'; ctx.fillRect(x - 58, floor - 170, 116, 170);
+-    ctx.fillStyle = '#0c0d16'; ctx.fillRect(x - 44, floor - 154, 88, 154);
+-    if (open > 0) { ctx.globalAlpha = open; ctx.fillStyle = '#ffe9a8'; ctx.fillRect(x - 44, floor - 154, 88, 154); ctx.globalAlpha = 1; }
+-    ctx.fillStyle = '#5d5d68'; for (let k = 0; k < 5; k++) ctx.fillRect(x - 42 + k * 18, floor - 154, 6, 154 * (1 - open));
++    const gw = 176, gh = 176 * 552 / 487; put(ctx, GATEP, [0, 0, 487, 552], x - gw / 2, floor - gh + 4, gw, gh);
++    if (open > 0) { ctx.globalAlpha = open; put(ctx, GATEP, [490, 0, 484, 566], x - gw / 2, floor - gh + 4, gw, gh + 4); ctx.globalAlpha = 1; }
+     const f = this.fly; if (Number.isNaN(f.x)) return;
+     const fx = f.x + Math.sin(t * 1.7) * 4, fy = f.y + Math.sin(t * 2.6) * 5 - open * 60, w = 7 + Math.sin(t * (f.moves ? 40 : 6)) * 3;
+-    ctx.fillStyle = 'rgba(210, 220, 255, 0.75)'; ctx.beginPath(); ctx.ellipse(fx - 7, fy - 5, w, 4, 0.6, 0, TAU); ctx.ellipse(fx + 7, fy - 5, w, 4, -0.6, 0, TAU); ctx.fill();
+-    this.dot(ctx, fx, fy, 7, 1);
++    void w; ctx.save(); ctx.translate(fx, fy + 16); ctx.scale(-1, 1); FLICKER_CLIPS.ready(); if (!FLICKER_CLIPS.draw(ctx, FLICKER_CLIPS.loop('glow', t, 8), 0.34)) this.dot(ctx, 0, 0, 7, 1); ctx.restore(); this.heads.push({ x: fx, y: fy, k: 0.9 });
+     // (the first moth goes by, in the light of the gate)
+     const m = (this.after - BREATH - GATE.opens) / GATE.moth;
+     if (m > 0) { const mx = x - 260 + 560 * m, my = floor - 150 - Math.sin(m * 9) * 26, f = 6 + Math.abs(Math.sin(t * 16)) * 12; ctx.fillStyle = '#cfc6e8'; ctx.beginPath(); ctx.ellipse(mx - 7, my, f * 0.6, 12, 0.5, 0, TAU); ctx.ellipse(mx + 7, my, f * 0.6, 12, -0.5, 0, TAU); ctx.fill(); }
+@@ -351,8 +355,7 @@ export class HomeFlowersPiece implements StagePiece {
+   private tree(ctx: G, r: HomeRow, s: HomeRun, t: number) {
+     // (its trunk is the end of the road: he cannot run past it)
+     const { x, floor } = r.bed, cx = x + dirOf(r) * 80, high = r.foot ? 210 : 350; // (up in the crown, sideways too, they go to bed in the picture)
+-    ctx.fillStyle = '#4d4d57';
+-    ctx.beginPath(); ctx.arc(cx, floor - high, 120, 0, TAU); ctx.fill();
++    put(ctx, LAN, [513, 0, 594, 435], cx - 260, floor - high - 200, 520, 381);
+     const up = s.phase === 'home' || s.phase === 'done' ? 1 : s.phase === 'bed' ? s.bedT / bedOf(r) : 0;
+     if (up > 0) for (let k = 0; k < HOME.lights - 1 - s.given.length - s.healed.length - (s.firstTo >= 0 ? 1 : 0); k++) {
+       // (six of the seven: the last one sleeps on in the jar, dark, until 8-9)
+@@ -433,6 +436,10 @@ export class HomeFlowersPiece implements StagePiece {
+     }
+     // (and its shut head glows pale blue, in and out, like something breathing in its sleep)
+     if (s.phase === 'out') r.flowers.forEach((f, i) => { if (!f.cold || !s.taken[i]) return; const y = headOf(f).floor + 28, q = ctx.createRadialGradient(f.x, y, 6, f.x, y, 90), a = 0.4 + 0.2 * Math.sin(host.t * 2.4); q.addColorStop(0, `rgba(150, 180, 255, ${a})`); q.addColorStop(1, 'rgba(150, 180, 255, 0)'); ctx.fillStyle = q; ctx.fillRect(f.x - 90, y - 90, 180, 180); });
++    if (this.seat && s.lift >= 0 && s.sits) { const q = this.seat; ctx.save(); ctx.translate(q.x, q.y); ctx.scale(q.sx, q.sy); put(ctx, ST, FR.front, -40, -62.5 * 0.62, 80, 62.5); ctx.restore(); }
++    ctx.save(); ctx.globalCompositeOperation = 'lighter';
++    for (const q of this.heads) { const g2 = ctx.createRadialGradient(q.x, q.y, 2, q.x, q.y, 72 * q.k); g2.addColorStop(0, 'rgba(255, 214, 110, 0.42)'); g2.addColorStop(0.35, 'rgba(255, 196, 90, 0.16)'); g2.addColorStop(1, 'rgba(255, 190, 80, 0)'); ctx.fillStyle = g2; ctx.fillRect(q.x - 72 * q.k, q.y - 72 * q.k, 144 * q.k, 144 * q.k); }
++    ctx.restore();
+     // EVERY LANDING KEEPS A RIM OF LIGHT: the top edge of the ground, and its ends brighter, whatever the dark does
+     for (const q of host.platforms) {
+       if (q.broken || q.type !== 'solid' || q.x > x0 + W || q.x + q.width < x0) continue;
+@@ -462,8 +469,7 @@ export class HomeFlowersPiece implements StagePiece {
+     // (AT THE DEAD END, the moment he is to turn: all his lights at once strain out of the jar towards home)
+     const since = r.turns && s.phase === 'home' ? this.fly.turned : NaN, pulls = since < 5 ? -dirOf(r) * Math.min(1, since * 4) * Math.min(1, 5 - since) * (0.8 + 0.2 * Math.sin(host.t * 9)) : 0;
+     if (s.phase !== 'before' || this.at > 0) {
+-      ctx.fillStyle = s.awake && s.phase !== 'bed' ? 'rgba(255, 226, 140, 0.22)' : 'rgba(200, 215, 255, 0.12)'; ctx.strokeStyle = 'rgba(220, 230, 255, 0.8)'; ctx.lineWidth = 1.6;
+-      ctx.beginPath(); ctx.arc(jx, jy, 11, 0, TAU); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.moveTo(jx - 5, jy - 12); ctx.lineTo(jx + 5, jy - 12); ctx.stroke();
++      put(ctx, LAN, s.awake && s.phase === 'out' ? [0, 0, 63, 110] : [67, 0, 62, 110], jx - 11.5, jy - 24, 23, 40);
+       if (!r.turns && (s.phase === 'bed' || s.phase === 'home' || s.phase === 'done')) { ctx.fillStyle = '#8a8570'; ctx.beginPath(); ctx.arc(jx, jy + 7, 2, 0, TAU); ctx.fill(); } else if (s.phase === 'out' || (r.turns && s.phase === 'home')) for (let k = 0; k < HOME.lights - s.given.length; k++) { if (k < s.awake) this.dot(ctx, jx + pulls * (8 + k * 7) + Math.sin(host.t * 2.3 + k * 1.9) * 6, jy - 2 + Math.cos(host.t * 1.9 + k * 2.6) * 5, 1.9, 1); else { ctx.fillStyle = '#8a8570'; ctx.beginPath(); ctx.arc(jx - 6 + (k % 7) * 2, jy + 8, 1.5, 0, TAU); ctx.fill(); } }
+     }
+     // (THE COLD ONE: one of his lights is out of the jar and at it long before he is, round and round its shut head; run past, it hurries after him. That is all he is told)
+diff --git a/src/game/stageBackdrops.ts b/src/game/stageBackdrops.ts
+index 47586f8def..dfdc38e521 100644
+--- a/src/game/stageBackdrops.ts
++++ b/src/game/stageBackdrops.ts
+@@ -41,7 +41,7 @@ export const FAR_BY_STAGE: Record<number, Record<number, string>> = {
+ };
+ 
+ /** a toy's own sky, in no level's list: his climb paints the picture, on the sunrise that lies under its ink (ENG-W6STROKE); and World 7's levels while they are played by their toys' numbers */
+-const TOY_SKY: Record<number, Record<number, string>> = { 6: { 83: 'w6gold' }, 7: { 51: 'w7dawn', 52: 'w7court', 53: 'w7long', 54: 'w7rain', 55: 'w7noon', 56: 'w7dust', 57: 'w7dusk', 59: 'w7blue' } };
++const TOY_SKY: Record<number, Record<number, string>> = { 6: { 83: 'w6gold' }, 7: { 51: 'w7dawn', 52: 'w7court', 53: 'w7long', 54: 'w7rain', 55: 'w7noon', 56: 'w7dust', 57: 'w7dusk', 59: 'w7blue' }, 8: { 54: 'w8deep' } };
+ 
+ /** every far-only strip set (it has a far strip of its own, and borrows its world's middle and near strips) */
+ export const FAR_ONLY: readonly string[] = [...new Set(Object.values(FAR_BY_STAGE).flatMap((m) => Object.values(m)))];
+diff --git a/tools/testlink/vite.testlink.config.ts b/tools/testlink/vite.testlink.config.ts
+index f657b24691..3dcf889ca4 100644
+--- a/tools/testlink/vite.testlink.config.ts
++++ b/tools/testlink/vite.testlink.config.ts
+@@ -91,7 +91,7 @@ if (TOY && !TOY_APP[TOY]) throw new Error(`no toy '${TOY}' (${Object.keys(TOY_AP
+ if (TOY_FIRST && !(TOY && readFileSync(TOY_APP[TOY], 'utf8').includes(`['${TOY_FIRST}', '`))) throw new Error(`toy '${TOY}' has no picture '${TOY_FIRST}' to open on`);
+ const TOY_KEEPS = /\/src\/assets\/(hero|sfx|sfxrec|fonts)\/|\/title\/slab\.webp$|\/creatures\/sentry-anim-|\/w7\/(head(s|round)|ways)\.webp$|\/w7\/hand-(buried|awake)\.webp$/;
+ /** a toy that is NOT gray: the pictures its own world is painted with, besides those (7-2: the green water shows only on the painted old wall; the list is what the page loads) */
+-const TOY_PAINTED: Record<string, RegExp> = { w84: /\/src\/assets\/characters\/dot-atlas\.webp$/, w84dark: /\/src\/assets\/characters\/dot-atlas\.webp$/, w84level: /\/src\/assets\/characters\/dot-atlas\.webp$/, /* Dot, who speaks there */ way: /\/src\/assets\/(w7slide\/|w7\/crumble|w7\/head(s|round)\.|w6to10\/props-made\/w7c\.)/, /* 7-7, whole in paint */ heavy: /\/src\/assets\/(w7\/|ground\/w7|kits\/w7|props\/gates\/w7|props\/(dressnew-w7|stage-art|w4-grit)\.|proto\/props-atlas|w6to10\/props-made\/w7|w6to10\/gemini\/w7a|backdrops\/w7(dusk)?-|pickups\/|flora\/petals|w4\/falls\.)/, crowns: /\/src\/assets\/w7\/(chairs|court|channel|carve|cross)\.webp$/, golemfight: /\/w7\/(hall-side-[ab]|golem|golem-room)\.webp$/, climb: /\/src\/assets\/(w7\/|ground\/w7|kits\/w7|props\/gates\/w7|props\/(dressnew-w7|stage-art|w4-grit)\.|proto\/props-atlas|w6to10\/props-made\/w7|w6to10\/gemini\/w7a|backdrops\/w7court-|pickups\/|flora\/petals|w4\/falls\.)/ };
++const TOY_PAINTED: Record<string, RegExp> = { w84: /\/src\/assets\/characters\/dot-atlas\.webp$/, w84dark: /\/src\/assets\/characters\/dot-atlas\.webp$/, w84level: /\/src\/assets\/(backdrops\/(w8deep|w8)-|kits\/w8|ground\/w8|props\/|w8\/|w6to10\/props-made\/w8c\.|characters\/(dot-atlas|flicker-anim)\.)/, /* Dot, who speaks there */ way: /\/src\/assets\/(w7slide\/|w7\/crumble|w7\/head(s|round)\.|w6to10\/props-made\/w7c\.)/, /* 7-7, whole in paint */ heavy: /\/src\/assets\/(w7\/|ground\/w7|kits\/w7|props\/gates\/w7|props\/(dressnew-w7|stage-art|w4-grit)\.|proto\/props-atlas|w6to10\/props-made\/w7|w6to10\/gemini\/w7a|backdrops\/w7(dusk)?-|pickups\/|flora\/petals|w4\/falls\.)/, crowns: /\/src\/assets\/w7\/(chairs|court|channel|carve|cross)\.webp$/, golemfight: /\/w7\/(hall-side-[ab]|golem|golem-room)\.webp$/, climb: /\/src\/assets\/(w7\/|ground\/w7|kits\/w7|props\/gates\/w7|props\/(dressnew-w7|stage-art|w4-grit)\.|proto\/props-atlas|w6to10\/props-made\/w7|w6to10\/gemini\/w7a|backdrops\/w7court-|pickups\/|flora\/petals|w4\/falls\.)/ };
+ const CLEAR_PIXEL = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNgYGBgAAAABQABpfZFQAAAAABJRU5ErkJggg==';
+ const toyApp: Plugin = {
+   name: 'testlink-toy',

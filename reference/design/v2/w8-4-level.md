@@ -45,19 +45,8 @@ How bright our night sets are (0 black, 1 white; the whole strips, moon and all)
 | `w8` (8-3) | 0.17 | 0.20 | 0.21 |
 | `w8night` (8-2) | 0.17 | 0.24 | 0.22 |
 
-## Paint: what we have
-| For | Ours |
-|---|---|
-| The jar | `w8/lantern.webp`: full and dim. Ours must be small and at his hip; and one more, dark, with one light asleep at the bottom |
-| Pokey with the jar | `w8/pokey-jar.webp`, seven frames, but he hugs it to his chest. The ruling is the hip, and his arms must be free to leap. So: his own frames, the jar hung on them |
-| The tree | `w8/lantern.webp` tree, good as it is, but its trunk is not wall-wide; the toy showed it has to be |
-| Boughs, the liana, the gate | `w8` kit and `gates/w8` |
-| The flower | `w5moon/moonflower`, open and in bud, front view. **Nothing of ours is seen from the side, hangs its head, or can be sat in** |
-
-## New pictures, in the order I would buy them
-1. **The flower, from the side: hanging on its stalk, bent to the ground, open as a seat, shut.** Four states, one plant, in a low and a tall size. It is on the screen every second and it is the whole level. Shut and open must differ in shape, not only in light.
-2. **Pokey sitting in it,** one drawing. In the toy it is the picture that sells the level.
-3. **The trunk as wide as a wall,** with its roots over the bough's end.
+## Paint
+**Nothing has to be bought** (looked through 12-25; perhaps one picture, the tree's crown). The list and the stills: `w8-4-paint.md`.
 
 **Drawn by code, and it should stay so:** the dark and its holes, the glow, the ring that closes on the beat, the rims of light on the boughs. The rims are what makes no leap blind; paint must not cover them.
 
@@ -76,4 +65,4 @@ How bright our night sets are (0 black, 1 white; the whole strips, moon and all)
 - **The sound:** I can check that notes are asked for, not hear them. With the sound off the ring has to carry the beat alone.
 - **Sideways** he sees all the flowers of a stretch at once, upright only the next. I would leave that.
 
-**Order:** W8-PITCH-1 cold → Matt → speed → picture 1, and look → the rest.
+**Order:** Matt → speed → paint (`w8-4-paint.md`).
