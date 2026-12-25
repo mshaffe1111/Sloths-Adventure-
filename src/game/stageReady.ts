@@ -15,6 +15,7 @@
  * bake their clips at the size they are really drawn (creatureAnim.ts).
  */
 import { cutW3Ferns } from './w3Art.ts';
+import { warmSnail } from './findArt.ts';
 import { pendingSheets, unwarmedSheets, warmSheets, whenSheetsReady } from './atlasLoader.ts';
 import { drawPaintedCardBoss } from './bossArt.ts';
 import { stampSceneryFits, warmScenery } from './scenery.ts';
@@ -117,6 +118,8 @@ export async function readyBuiltStage(
     Promise.race([Promise.all([whenSheetsReady([...new Set([...extra, ...pendingSheets()])], Math.max(0, left())), plainDone, back]), sleep(left())]);
   // (a boss's painted sheet: a still of it drawn into a scratch pixel starts it, wherever on the stage it first shows)
   for (const k of keys) if (k.startsWith('boss:')) askBoss(Number(k.slice(5)));
+  // (the snail of the garden path, where the stage has him: his picture is his own, findArt.ts)
+  warmSnail(stage as Parameters<typeof warmSnail>[0]);
   // (the inventory pieces its data places as dressing: resolved against its world's inventory, each picture asked for, so the wait
   // below holds them too: art/invDress.ts)
   const inv = (stage.proto as { invDress?: Parameters<typeof readyInvDress>[0] } | null | undefined)?.invDress;

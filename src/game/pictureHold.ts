@@ -41,6 +41,10 @@ export function watchPictures(): () => void {
     plain = made = null; waits = false;
   };
 }
+/** what comes between that wait and the last one: the first view's forest (stageReady.ts FOREST_MS), and 3 s of building the level: the whole stays the card's 32 s */
+const FIRST_VIEW = 7000;
+/** the files it opens with are being fetched in their order (nextFiles.ts openFirst): the card waits for them too, and what that took is off the limit */
+export function cardWaits(): (ms: number) => void { waits = true; return (ms) => { left = Math.max(1500, left - ms - FIRST_VIEW); if (ms < 500) waits = false; }; }
 /** call this once, when what the start now watched opens with is in, given up, or no longer watched */
 export function whenPicturesIn(f: () => void): void { tell(); told = f; }
 /** how much of what this start has asked for is in, 0 to 1 (the title card's ring, ScreenVeil.tsx) */
