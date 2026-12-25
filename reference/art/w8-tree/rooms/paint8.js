@@ -14,8 +14,25 @@ const hole = () => once('hole', () => { const [q, c] = canvas(210, 290); c.drawI
 const tile = (c, im, x, y, w, h, k) => { c.save(); c.beginPath(); c.rect(x, y, w, h); c.clip(); const W = im.width * k, H = im.height * k; for (let X = Math.floor(x / W) * W; X < x + w; X += W) for (let Y = Math.floor(y / H) * H; Y < y + h; Y += H) { const fx = Math.round(X / W) & 1, fy = Math.round(Y / H) & 1; c.save(); c.translate(X + (fx ? W : 0), Y + (fy ? H : 0)); c.scale(fx ? -1 : 1, fy ? -1 : 1); c.drawImage(im, -.3, -.3, W + .6, H + .6); c.restore(); } c.restore(); };
 
 const TAU = Math.PI * 2, S = 62;
+// (window.ANIMALS: the three from our own pictures instead of the gray ones: animals.json, from three.py)
+const AN = {}; if (window.ANIMALS) for (const k in ANIMALS) { const im = new Image(); im.src = ANIMALS[k].u; await im.decode(); AN[k] = { im, h: ANIMALS[k].h }; }
+const WHO = { tayra: 'monkey', ocelot: 'cat', harpy: 'owl' };
+const an = (c, n, x, y, d, turn = 0, k = 1) => { const { im, h } = AN[n], q = h * k / (im.height - 12); c.save(); c.translate(x, y); c.scale(d, 1); c.rotate(turn); c.drawImage(im, -im.width / 2 * q, -(im.height - 6) * q, im.width * q, im.height * q); c.restore(); };
+function painted(c, b, t, hat) {
+  const w = WHO[b.kind], air = b.hop >= 0 || b.up < 0;
+  if (b.mode === 'over') { an(c, `${w}-over`, b.x, b.y + 2, b.d, Math.sin(t * 3) * .04); if (hat) { c.save(); c.translate(b.x, b.y); c.scale(b.d, 1); if (w === 'monkey') { c.translate(-34, -17); c.rotate(-1.9); c.scale(.8, .8); } else c.translate(38, -40); ART.cap(c, 0, 0, 11, hat, t, 0); c.restore(); } return; }
+  const p = b.stamp >= 0 && b.stamp < .42 ? 'up' : b.reels > 0 || b.hits > 0 ? 'hit' : w === 'owl' && air ? 'hit' : Math.floor(b.x / 15) & 1 ? 'a' : 'b', reel = b.reels > 0 ? Math.sin(t * 13) * .22 * Math.min(1, b.reels * 1.6) : 0; an(c, `${w}-${p}`, b.x, b.y + 1, b.d, reel); if (hat && p !== 'up') ART.cap(c, b.x + b.d * (w === 'monkey' ? 18 : 16), b.y - AN[`${w}-${p}`].h + 5, 11, hat, t);
+}
 // ---------------------------------------------------------------- what every room has: the night, the trunk cut open, its sides, its foot, the crown of leaves, the earth with the great roots
+// (it never moves, and nor does the view: baked once at the screen's own size, one picture a frame. window.NOBAKE: drawn anew every frame)
+let baked = null;
 function room(c, v, l, wide, F, top, leaves) {
+  if (window.NOBAKE) { rawRoom(c, v, l, wide, F, top, leaves); return; }
+  const m = c.getTransform(), key = [l, v.x, v.y, v.w, v.h, m.a, m.e, m.f, c.canvas.width, c.canvas.height].map((q) => Math.round(q * 100)).join();
+  if (baked?.key !== key) { const [q, d] = canvas(c.canvas.width, c.canvas.height); d.imageSmoothingQuality = 'high'; d.setTransform(m); rawRoom(d, v, l, wide, F, top, leaves); baked = { key, q }; }
+  c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(baked.q, 0, 0); c.restore();
+}
+function rawRoom(c, v, l, wide, F, top, leaves) {
   const w = v.w + 80, h = v.h + 80, x0 = v.x - 40, y0 = v.y - 40, R = l + wide, k = Math.max(w * 1.2 / I.far.width, h / I.far.height), W = I.far.width * k, lo = Math.min(y0, top - 420);
   c.drawImage(I.far, x0 - Math.max(0, Math.min(W - w, W * .71 - w * .88)), y0, W, I.far.height * k);
   { const wi = wide + 8, w0 = wi / 3, h0 = w0 * 292 / 218; for (let q = 0; q < 3; q++) for (let n = Math.floor(lo / h0); n * h0 < F; n++) { c.save(); c.translate(l - 4 + (q & 1 ? (q + 1) * w0 : q * w0), (n & 1 ? n + 1 : n) * h0); c.scale(q & 1 ? -1 : 1, n & 1 ? -1 : 1); c.drawImage(I.trunk, -.3, -.4, w0 + .6, h0 + .8); c.restore(); } c.fillStyle = 'rgba(6,10,33,.86)'; c.fillRect(l - 6, lo, wide + 12, F - lo); }
@@ -38,7 +55,7 @@ function knot(c, m, y, a, b, lit, clip, under = 4) {
 }
 const moss = (c, m, y, wide, lit) => { const h = wide * 84 / 190; c.drawImage(lit ? warmMoss() : I.moss, m - wide / 2, y - h * .62, wide, h); };
 // a shelf from a to z, its top at y; `up(x)`: how far it is thrown up there now
-function shelf(c, a, z, y, seed, up, K = .32) { const im = bough((z - a) / K, seed); if (!up) { c.drawImage(im, a, y - 56 * K, z - a, 198 * K); return; } for (let X = a; X < z; X += .5) { const u = Math.min(.5, z - X); c.drawImage(im, (X - a) / K, 0, u / K, 198, X, y - 56 * K - up(X), u + .4, 198 * K); } }
+function shelf(c, a, z, y, seed, up, K = .32) { const im = bough((z - a) / K, seed); if (!up) { c.drawImage(im, a, y - 56 * K, z - a, 198 * K); return; } /* (slanted pieces, each joined to the next) */ for (let X = a; X < z; X += 8) { const u = Math.min(8, z - X), y0 = up(X), y1 = up(X + u); if (Math.abs(y0) + Math.abs(y1) < .05 && X > a) { let e = X + u; while (e < z && Math.abs(up(Math.min(z, e + 8))) < .05) e += 8; e = Math.min(e, z); c.drawImage(im, (X - a) / K, 0, (e - X) / K, 198, X, y - 56 * K, e - X + .4, 198 * K); X = e - 8; continue; } c.save(); c.transform(1, -(y1 - y0) / u, 0, 1, X, y - y0); c.drawImage(im, (X - a) / K, 0, u / K, 198, 0, -56 * K, u + .4, 198 * K); c.restore(); } }
 const twine = (c, x, y0, y1, w = 12) => { const k = w / 71, seg = 250 * k; c.save(); c.beginPath(); c.rect(x - w, y0, w * 2, y1 - y0); c.clip(); for (let y = y0, n = 0; y < y1; y += seg, n++) { c.save(); c.translate(0, n & 1 ? y + seg : y); c.scale(1, n & 1 ? -1 : 1); c.drawImage(I.liana, 0, 90, 71, 250, x - w / 2, 0, w, seg + .4); c.restore(); } c.restore(); };
 // the seven of 8-7 in their nest: middle of its rim at (0, 0). `six`: one place is free; `pup`: how she sits in it
 const NEST7 = [['capy1', -38, -3, 36, .1], ['duck1', 0, -9, 34, 0], ['capy2', 38, -3, 35, -.1, 1], ['otter1', -22, 4, 33, .06], ['otter2', 25, 4, 32, -.06, 1], ['duck2', 46, 7, 25, -.1, 1]];
@@ -56,13 +73,15 @@ const e = window.__toy.engine(), T0 = e.pieces.find((q) => q.kind === 'nightTree
 function tree(c, t, host) {
   const r = t.r, l = r.x, R = l + r.w, F = r.floor, top = F - 155 * Math.max(...r.boughs.map((b) => b.up)), lift = (up) => (t.waves.some((q) => q.up === up) ? (x) => ART.boughLift(t, up, x) : null), clip = [l - S + 3, R + S - 3];
   room(c, host.view, l, r.w, F, top, top - (r.nest ? 128 : 104));
-  t.hollows.forEach((o, i) => { const m = o.x + o.end * 27, his = t.calm >= 0 && o.full === null, lit = his ? 1 : Math.min(1, o.glow * 3); knot(c, m, o.y, 55, 80, lit, clip); c.save(); ART.hollow(c, t, o, i, host.t, false, false); c.restore(); moss(c, m, o.y + (o.full === null ? 0 : 5), 58, lit > .5); });
+  t.hollows.forEach((o, i) => { const m = o.x + o.end * 27, his = t.calm >= 0 && o.full === null, lit = his ? 1 : Math.min(1, o.glow * 3); knot(c, m, o.y, 55, 80, lit, clip); const who = o.full !== null && o.full >= 0 ? t.beasts[o.full] : null;
+    if (window.ANIMALS && who) { const pal = t.beasts[who.twin], two = pal?.mode === 'bed' && t.hollows[pal.hollow] === o, hat = ART.capOf(t, o.full), br = Math.sin(host.t * 1.9 + i) * .02; if (two) { an(c, `${WHO[pal.kind]}-bed`, m + o.end * 9, o.y - 20, -o.end, 0, .82); if (hat) ART.cap(c, m + o.end * 9, o.y - 58, 9, hat, host.t * .3); } an(c, `${WHO[who.kind]}-bed`, m - o.end * 2, o.y - 3, -o.end, 0, 1 + br); if (hat) ART.cap(c, m - o.end * 2, o.y - 48, 11, hat, host.t * .3); }
+    else { c.save(); ART.hollow(c, t, o, i, host.t, false, false); c.restore(); } moss(c, m, o.y + (o.full === null ? 0 : 5), 58, lit > .5); });
   // the log hangs a hand lower than its shelf, both ends to be seen; split, its halves swing on their lianas
   if (r.log) { const L = r.log, x = l + L.x, y = F - L.over + 5, W = L.w + 4, H = 31, u = F - 155 + 14; if (t.log.left > 0) { const j = t.log.t >= 0 && t.log.t < .5 ? Math.sin(t.log.t * 40) * 5 * (1 - t.log.t * 2) : 0; for (const q of [-23, 24]) twine(c, x + q, u, y - H - j + 6, 10); c.drawImage(I.log, x - W / 2, y - H - j, W, H); for (const q of [-23, 24]) twine(c, x + q, y - H - j - 3, y - j + 2, 10); }
     else for (const s of [-1, 1]) { const a = -s * (.92 + .1 * Math.sin(host.t * 2 + s)) * Math.min(1, t.log.t * 4), px = x + s * 23; twine(c, px, u, F - 155 + 34, 10); c.save(); c.translate(px, F - 155 + 32); c.rotate(-a); c.drawImage(s < 0 ? I.logL : I.logR, s < 0 ? -35 : -10, 0, 45, 31); c.restore(); twine(c, px, F - 155 + 30, F - 155 + 40, 10); } }
   for (const b of r.boughs) shelf(c, l + b.x0 - (b.x0 <= .5 ? 9 : 0), l + b.x1 + (b.x1 >= r.w - .5 ? 9 : 0), F - b.up * 155, Math.round(b.x0 * 3 + b.up * 71), lift(b.up));
-  if (r.light) t.hollows.forEach((o, i) => { if (o.full !== null && o.up > 0 && t.hears(o.up, o.x).includes(o)) ART.tailUnder(c, t, o, i, host.t, false); });
-  for (const b of t.beasts) if (b.mode === 'stroll' || b.mode === 'over') { const y = b.y; if (b.up > 0) b.y = y - ART.boughLift(t, b.up, b.x); ART.beast(c, b, host.t, t.set, ART.capOf(t, t.beasts.indexOf(b))); b.y = y; }
+  if (r.light && !window.ANIMALS) t.hollows.forEach((o, i) => { if (o.full !== null && o.up > 0 && t.hears(o.up, o.x).includes(o)) ART.tailUnder(c, t, o, i, host.t, false); });
+  for (const b of t.beasts) if (b.mode === 'stroll' || b.mode === 'over') { const y = b.y; if (b.up > 0) b.y = y - ART.boughLift(t, b.up, b.x); (window.ANIMALS ? painted(c, b, host.t, ART.capOf(t, t.beasts.indexOf(b))) : ART.beast(c, b, host.t, t.set, ART.capOf(t, t.beasts.indexOf(b)))); b.y = y; }
   if (t.nest) { const n = t.nest, at = n.at, w = t.worn, time = host.t; if (n.shines && t.beasts.some((b) => b.wings && b.mode === 'stroll')) { c.save(); c.globalCompositeOperation = 'lighter'; const g = c.createRadialGradient(at.x, at.y, 10, at.x, at.y, 118); g.addColorStop(0, 'rgba(255,190,96,.5)'); g.addColorStop(1, 'rgba(255,170,70,0)'); c.fillStyle = g; c.fillRect(at.x - 120, at.y - 120, 240, 240); c.restore(); }
     c.save(); c.translate(at.x, at.y); c.rotate(-n.th); twine(c, 0, -230, -48, 11); for (const s of [-1, 1]) { c.save(); c.translate(0, -50); c.rotate(-s * .78); twine(c, 0, 0, 62, 8); c.restore(); }
     const roll = (k) => Math.max(-1, Math.min(1, n.th * 3.4 - n.om * .09 * (1 + k * .25) + n.leans * 1.15)); nest7(c, time, roll, () => { const q = roll(5) * 8; if (w?.feather) ART.feather(c, 9 + q, -4, .35); pupAt(c, q, 13, 50, 1); if (w?.cap) small(c, 13 + q, -9, time); }, () => { if (w?.leaf) ART.leaf(c, 0, 20, .05, .9); }); c.restore(); }
