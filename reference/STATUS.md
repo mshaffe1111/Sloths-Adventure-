@@ -13,9 +13,9 @@ Everything before, with every hash and ruling: `reference/archive/status/2026-12
 - His bar: "dont ever half ass a level like this again"; "Never allow this quality ever". No level goes out before the lead has played it whole at phone size, both shapes, and he has seen pictures.
 
 ## 0.10.26 IS MERGED: PR 103, Matt, 6:09 PM, main b1670be5fa1bc4610ffd698127ad79426233b890 (same files as the checked head)
-Website run 51862203923 and APK run 51862203847 were running at 6:11 PM; the lead watches both and sends him the APK. Test link renewed to 0.10.26 at 6:12 PM.
+DONE. Website run 51862203923: 38 of 38 green; gh-pages da5dbac20e9d502a97b30596fa7bd0e3851ecd4f ("Publish b1670be"), deployment 8852615396 success 6:57 PM, 0.10.26 read in its files. APK run 51862203847 green, v0.10.26-71, sent to him in chat 6:14 PM. Test link renewed to 0.10.26 at 6:12 PM.
 Head `t-eng-w6a-26` d19f04f2c11a4179a9777834a4b73b4758993401; run 51855490143: 37 of 37 green (CHECKED). REL-52 YES. The lead played 2-2, 4-3, 4-4, 5-1, 7-8 on its built page, both ways up: ten of ten to the door, nothing lost (CHECKED).
-Still to see: gh-pages and its deployment, the APK on Releases, sent in the chat with the version in its file name. Test link: slug 6f9a6a43-ac66-4d58-a876-d14b7a84d968.
+Not seen by anyone yet: the APK or the live site on a real phone. Test link: slug 6f9a6a43-ac66-4d58-a876-d14b7a84d968.
 
 ## HIS PAGES (all private)
 | Level | What is on it | Page, version |
@@ -37,7 +37,7 @@ Still to see: gh-pages and its deployment, the APK on Releases, sent in the chat
 Only 7-10 is made new. STILL OLD punch fights from October, live and winnable: 1-10 Venom Fang, 2-10 Crocus Rex, 3-10 Shadow Prowler, 4-10 Sky Sovereign, 5-10 Tarantula Queen, 6-10 Marsh Reaver (lunch idea in `reference/design/v2/w6-boss-page`), 9-10 Magma Drake, 10-10 General Iron-Claw; the secret one, S-1 Thornbark, is old too. 8-10 the Monarch is painted on his page. His older word: the bosses "later, all together". Left in all: 27 levels of Worlds 8 to 10 and nine bosses, 36, or 37 with Thornbark. Asked him 6:20 PM: bosses after World 8, or after World 10.
 
 ## FIRST TOMORROW, IN THIS ORDER
-1. Whatever is left of the release above. Then ENG-W6MUD merges 0.10.26 into World 8's tree and runs the full list once.
+1. ENG-W6MUD merges 0.10.26 into World 8's tree and runs the full list once.
 2. DIRECT-68's find: `partSheet.ts` cut a part out of its picture before the picture was in and kept the blank for the whole stage. World 7's stone pieces use the same file: LOOK WHETHER THE LIVE GAME HAS IT, cure in the next release. New rule for builders: a level is looked at in the game itself, not only on its toy page.
 3. 8-3: the thumb that flicks quite at random is lost at monkey 20 again and again (CHECKED: 9 and 6 times in 150 s; before the cure 8 and 9). CURE IN (REPORTED 6:20 PM): 4f20c38256686d735eceeb2fdd95bc17b9a2a775, 109e2b66f plus one commit, `--toy w83p`: build, play by touch with a random thumb both ways up, then his page.
 4. 8-5's opening is not good enough (CHECKED, told Matt): upright a black empty sky over a straight strip of leaves, the lamp's light a hard triangle with plain white dots. ENG-W5F with ART-W6.
