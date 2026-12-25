@@ -10,4 +10,4 @@
 - `linkpack-on-d9f4d8650.patch`: Matt's test page packed, 438 files to 371 (local commit 89fc4060f). It waits for Matt's word on a branch of its own, `t-eng-linkpack`.
 
 - `PR-AFTER-W7-DRAFT.md`: the text and the proof list of the release after World 7, begun 12-25; what is not proved yet says OPEN. The lead opens the pull request.
-- `version-0.10.25-on-ddb8e5473.patch`: package.json to 0.10.25 and four What's New lines, for the lead to read first; `git apply` it on join 29 or 30. whatsNew, version and playerText tests: 89 of 89.
+- `version-0.10.25-on-ddb8e5473.patch`: package.json to 0.10.25 and four What's New lines; `version-0.10.25-without-loading.patch`: the same without the last line, if joins 17 and 27 come out. `git apply` one of them on join 29 or later. whatsNew, version and playerText tests: 89 of 89 with either.
