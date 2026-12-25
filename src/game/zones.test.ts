@@ -15,6 +15,7 @@ import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { W5_ROWS, w5Faults } from './w5OwnRowsHarness.ts';
 import { DARK_PROP } from './gen2/dark.ts';
 import { isGen2Stage } from './gen2/game.ts';
+import { crestsOf } from './swoop.ts';
 import { validateStage } from './levelCheck.ts';
 import { CHAIR } from './chairWall.ts';
 import { HALL, wide, type HallLaid } from './hall.ts';
@@ -124,6 +125,9 @@ const stoneLaid = (s: StoneStage): Array<{ kind: string; x0: number; x1: number;
   ...(s.rollers ?? []).flatMap((l) => (l.edges ? [{ kind: 'sleepers', x0: l.edges.bounds[0], x1: l.edges.bounds[1], top: l.edges.base, bottom: l.edges.base }] : [])),
   ...(s.golemHalls ?? []).map((h) => ({ kind: 'hands', x0: h.x, x1: h.x + wide(h), top: h.y, bottom: h.y + (h.floors - 1) * HALL.floor })),
 ];
+/** World 8's flight (swoop.ts; ENG-SWIM), as BUILT: over all the air between its first crown and its last bed, a storey over the one to under the other. He crosses it in the air, so it counts where he comes to the ground on
+ *  both sides of it, and the level check comes to the far side only by flying it (swoopView.ts) */
+const flightLaid = (s: ReturnType<typeof generateStage>) => { if (!s.swoop) return []; const c = crestsOf(s.swoop), a = c[0], b = c[c.length - 1]; return [{ kind: 'flight', x0: a.x + a.flat[1], x1: b.x - b.flat[0], top: Math.min(a.y, b.y) - 260, bottom: Math.max(a.y, b.y) + 260 }]; };
 /** the pieces of `kind` (DIRECT_PIECE_ROWS) in the BUILT stage, by its list of the row's name */
 const builtPieces = (s: object, kind?: string): number =>
   Object.entries(DIRECT_PIECE_ROWS).reduce((n, [row, k]) => n + (kind === undefined || k === kind ? ((s as Record<string, unknown[] | undefined>)[row]?.length ?? 0) : 0), 0);
@@ -143,7 +147,7 @@ function handLaid(s: ReturnType<typeof generateStage>, reachableIds = validateSt
   const pieces = Object.entries(DIRECT_PIECE_ROWS).flatMap(([row, kind]) =>
     ((s as unknown as Record<string, Span[] | undefined>)[row] ?? []).filter(on).map((q) => ({ kind, x0: q.x0, x1: q.x1 })));
   const stones = s.config.worldIndex === 7 ? stoneLaid(s as unknown as StoneStage).filter(on).map(({ kind, x0, x1 }) => ({ kind, x0, x1 })) : [];
-  return [...zones, ...pieces, ...stones, ...waterLaid(s).filter(on).map((q) => ({ kind: q.kind, x0: q.x0, x1: q.x1 }))];
+  return [...zones, ...pieces, ...stones, ...[...waterLaid(s), ...flightLaid(s)].filter(on).map((q) => ({ kind: q.kind, x0: q.x0, x1: q.x1 }))];
 }
 
 test("the direct levels' zone rows are every zone lay.ts lays, by row", () => {
@@ -169,8 +173,9 @@ const WORLD_KIND: Record<number, string> = { 3: 'spore', 4: 'wind', 5: 'web', 6:
  *  spores (its hand-made 3-2..3-8 lay the dark, 3-9 spores and the dark); World 4's is wind, a gust zone or a spray lift (direct/lay.ts:1136,
  *  "a spray is World 4's warm air"). A kind not in its world's set does not count (a World 4 level laying only the dark lays none of its
  *  world's thing). World 5's own rows are asked one by one (w5OwnRowsHarness.ts). World 6's
- *  are its waters (waterKinds), World 7's its stone (STONE_ROWS). Worlds 8-10 have no hand-made level asked here yet: their old generator's kind (WORLD_KIND) until one is ruled */
-const HAND_KINDS: Readonly<Record<number, readonly string[]>> = { 3: ['dark', 'spore'], 4: ['wind'], 6: ['tide', 'gray'], 7: Object.values(STONE_ROWS), 8: ['dark'], 9: ['geyser'], 10: ['bolt'] };
+ *  are its waters (waterKinds), World 7's its stone (STONE_ROWS). World 8's is the dark, and the FLIGHT over its treetops (flightLaid; 8-6, 12-25); its others are named here as each is laid. Worlds 9 and 10
+ *  have no hand-made level asked here yet: their old generator's kind (WORLD_KIND) until one is ruled */
+const HAND_KINDS: Readonly<Record<number, readonly string[]>> = { 3: ['dark', 'spore'], 4: ['wind'], 6: ['tide', 'gray'], 7: Object.values(STONE_ROWS), 8: ['dark', 'flight'], 9: ['geyser'], 10: ['bolt'] };
 
 test('every ordinary World 3 to 10 stage has its zones, and Worlds 1 and 2 have none', () => {
   const ownKind: string[] = [];
@@ -226,6 +231,7 @@ test('every ordinary World 3 to 10 stage has its zones, and Worlds 1 and 2 have 
         assert.ok(got.length >= 1, `${l.id} (${d}): hand-made, lays none of World ${l.worldIndex}'s kinds (${kinds.join(', ')}) built and reachable`);
       }
       if (!row) for (const lay of DIRECT_LEVELS[l.id].layouts) for (const b of lay.normal.beats) for (const k of waterKinds(b)) declared.add(k);
+      if (!row && l.worldIndex === 8) for (const lay of DIRECT_LEVELS[l.id].layouts) if (lay.normal.beats.some((b) => b.swoop)) declared.add('flight');
       if (!row && l.worldIndex === 7) for (const lay of DIRECT_LEVELS[l.id].layouts) for (const b of lay.normal.beats) for (const [r, k] of Object.entries(STONE_ROWS)) if ((b as unknown as Record<string, unknown[] | undefined>)[r]?.length) declared.add(k);
       assert.ok(declared.size > 0, `${l.id}: its ${row ? 'kit' : 'layout'} declares no zone`);
       if (row) assert.ok((s.zones?.length ?? 0) >= zoneRecipes(l.worldIndex, l.miniIndex).length, `${l.id} is missing its zones`);
