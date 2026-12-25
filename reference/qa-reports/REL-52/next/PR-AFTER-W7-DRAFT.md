@@ -1,6 +1,6 @@
 **DRAFT (REL-52, 12-25). The lead opens the pull request, not I. OPEN means: not proved yet. If the loading comes out (joins 17 and 27, the lead's word), everything marked [LOADING] goes with it.**
 
-**0.10.25, "Quicker off the mark"** ([LOADING] out: "Smoother off the mark"). Candidate: `t-eng-w6a`, OPEN (join 29 is `ddb8e547321d8edfff5974bc45eeb2a1c84244d1`; the picture lists and the version come on top). Built on 0.10.24 (PR #101, main `3de665660b4a00b3aa6b3e8981693a67f6aa3e8f`).
+**0.10.25, "Up and over, in one stroke".** Candidate: `t-eng-w6a`, OPEN (join 29 is `ddb8e547321d8edfff5974bc45eeb2a1c84244d1`; the picture lists and the version come on top). Built on 0.10.24 (PR #101, main `3de665660b4a00b3aa6b3e8981693a67f6aa3e8f`).
 **Merging:** please use **"Create a merge commit"** (the other two buttons would stop the live site from publishing).
 
 ## What a player gets
@@ -9,7 +9,7 @@
 - **7-4** no longer stutters in his first steps, and its slide is lighter to draw.
 - **World 4's monkeys, World 1's coati and white hibiscus, and Meeca on the title** are whole again: one saw the forest through them. 34 painted plants and flowers are whole too.
 - **The story pictures, all worlds:** nothing flat drawn over the paintings any more, each at its right size held upright. The ending stands where it says it stands: home at home, the collars and the reunion in World 10, tea at four at the Queen's table with the General in the chair.
-- **What's New** (the lead's yes): "A lazy flick is a jump now, even when my other thumb lands at the same time." / [LOADING] "When the internet is slow, stages open sooner. The floor first, the forest after!" / "7-4 sets off smoothly now. No more stutter in my first steps!" / "World 4's monkeys, and Meeca on the title, are whole again. No forest shines through!"
+- **What's New** (the lead's yes): "One stroke up and over steers me from anywhere. And a quick flick is never lost!" / "7-4 sets off smoothly now. No more stutter in my first steps!" / "World 4's monkeys, and Meeca on the title, are whole again. No forest shines through!" / [LOADING] "When the internet is slow, stages open sooner. The floor first, the forest after!"
 
 ## What changed, join by join (on `281897ead`, 0.10.24's head)
 | # | From | In one line |
