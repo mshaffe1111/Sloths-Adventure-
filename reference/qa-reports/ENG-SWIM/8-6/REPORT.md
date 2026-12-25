@@ -3,7 +3,7 @@
 On Matt's phone: the fifth hash, 7:16 PM, code `2a9d450144951fb69a2edbb18e5c0d0ad9dd1605` on t-eng-swim. The section just below is newer and not on his phone. Page: `python3 tools/testlink/build.py --toy w86`. It opens on the PLAIN GRAY SKETCH (no paint, no bar, no hearts); the switch has six empty waves, landing alone, on and on, and the whole flight on the painted wood for the workshop.
 Pictures: `last-bed.webp` (from the last crest to the end, both ways up), `dips-sideways.webp` (the two dips with sleepers, the phone turned), `sketch-upright.webp`, `sketch-sideways.webp`, `whole-upright.webp` (painted, the big shadow still a butterfly in it), `parachute.jpg`. Numbers: `hands.txt`.
 
-## 8-6 IS THE LEVEL (12-25, 3:27 PM)
+## 8-6 IS THE LEVEL (12-25, 3:46 PM), code `d1e1d8a4d7535738b4ea3645e32cce44d92a6e26`
 It is 8-6 in the game now: `src/game/direct/level86.ts`, in World 8's shared list `direct/world8.ts`. The old rolled 8-6 is not played any more. Main 0.10.25 (`f4ea3b3b5`) and ENG-W6MUD's `e823ab22f` are in. Pictures, all from the SHIPPING build, played by finger from the map to the results card: `level-upright.webp`, `level-sideways.webp` (Normal), `level-easy-upright.webp`.
 
 **What a player meets**
@@ -13,7 +13,7 @@ It is 8-6 in the game now: `src/game/direct/level86.ts`, in World 8's shared lis
 - Heard: the night tune at half on the ground; in the air no tune and no crickets, only wind, and her wings as they open and at every beat; the tune again as he comes down on the last bed.
 - Dot's little map hangs on the dead top (ART-W6's paint). He has it as he lands there, in silence; her card about it opens at the door.
 - The hearts are away: nobody can lose one here. The third star is for the goal: nobody woken. There is no clock.
-- The results card says no score where there is none (a rule for every level, and the out-of-lives card had it already).
+- The results card says no score where there is none (a rule for every level, and the out-of-lives card had it already). He who woke nobody reads "Nobody Woke Up" (the lead's words); he who did reads "Almost Nobody. I crossed a whole wood tonight. Somebody opened one eye, and went back to sleep." (MY words, for the lead to change).
 - A game the phone cuts off in mid-flight comes back on the last crown he had come to, or in the last bed, or at the foot of the wood; whom he woke stays woken. (Android only, as every flag.)
 - A pause in mid-air: he flies on for up to 1.5 s, or till a finger is down again. It dropped him before.
 - **The drawn pad and the keys could not fly at all.** Now, while the leaf is his, the pad and its buttons are gone and any finger anywhere flies; Jump on the keys is a finger too.
@@ -35,7 +35,13 @@ It is 8-6 in the game now: `src/game/direct/level86.ts`, in World 8's shared lis
 | Draw check on 8-6, both ways up | PASS |
 | Real fingers, screen and drawn pad, both ways up: fly, pause, resume, fall, a call | as it should be |
 | Green screen, art, known lists, generality, chunks, types | PASS |
-@@REST
+| Paint check, all 102 levels (three parts; the last few commits came while it ran, none of them ground) | PASS |
+| My own tests, the neighbours', the thumbs', the menus', the sound's | 554 pass, 0 fail |
+| The toy page `--toy w86`, built and flown to its door | PASS |
+| Whole flights by finger on the shipping build: Normal both ways up (three times), Easy both ways up | to the results card, no error |
+
+**RUNNING as this is written:** the whole test suite, once, on this code; the menu check (clipcheck), then the keyboard check.
+**NOT RUN:** the roadmap check and the time-stamp check (they need the whole history, this clone is shallow); a slow phone's frame time since Dot is on his head (the draw check counts one small picture more).
 **Not seen by anybody:** a real phone; the sound (measured only). **Not done:** the toys 8-60 to 8-67 go, and the What's New line comes, with the release.
 
 ## Main's release is in, and on Easy she is back (12-25, 11:59 AM)
