@@ -60,7 +60,7 @@ test('in the engine: on the stick no leaf opens and no second jump is spent, how
   while (!k.run.has) sim.frame({ right: sim.p.x < T.stand - 8 });
   sim.frame({ press: true, jump: true });
   for (let i = 0; i < 120; i++) { sim.frame({ jump: true, press: i % 9 === 0 }); assert.ok(!(sim.e as unknown as { glide: { on: boolean } }).glide.on); assert.ok(!sim.p.isDoubleJumping); }
-  assert.ok(k.log.filter((l) => l.what === 'throws').length >= 3);
+  assert.ok(k.log.filter((l) => l.what === 'throws' || l.what === 'deep').length >= 3);
 });
 for (const s of ['normal', 'easy'] as const) {
   test(`${s}: a hand that knows gets to the basin, planting in every bed, or leaving one out, and loses no heart`, () => {
@@ -96,6 +96,7 @@ test('a tree planted right at the foot of the wall stands clear of it, and its s
 });
 for (const [s, half] of [['normal', 4], ['easy', 5]] as const) test(`${s}: how far a stick worn halfway goes is measured: REACH is under it; a wider gap is refused in words`, () => {
   const { sim, k } = pepperToy(s), row = k.row as { soft: unknown; bellies: unknown; bellyIds: unknown; stands: unknown };
+  for (const id of k.row.bellyIds) (sim.e as unknown as { platforms: Array<{ id: number; broken?: boolean }> }).platforms.find((q) => q.id === id)!.broken = true;
   row.soft = []; row.bellies = row.stands = undefined; row.bellyIds = [];
   sim.frame({}); sim.stand(T.hot3[0] - 4, T.y); k.run.has = true; k.run.left = half; sim.frame({}); sim.frame({ right: true, press: true, jump: true });
   for (let i = 0; i < 300 && k.run.has; i++) sim.frame({ right: true, jump: true });
@@ -135,4 +136,26 @@ test('the last of the big ones comes into the basin too, and who climbs on his b
   for (let i = 0; i < 120; i++) { q.sim.frame({}); if (i > 20) high = Math.min(high, q.sim.p.y); }
   assert.ok(up - high < 60, `not thrown: ${Math.round(up - high)}`); assert.ok(q.sim.p.grounded); assert.ok(q.k.friend!.x > from + 60 && Math.abs(q.sim.p.x - q.k.friend!.x) < 12);
   assert.equal(q.k.log.filter((l) => l.what === 'belly').length, 0); assert.ok(n > 0);
+});
+const bed = (q: ReturnType<typeof pepperToy>, i: number) => { const b = T.beds[i], x = (b[0] + b[1]) / 2; q.k.run.has = true; q.k.run.left = STICK.hots; q.sim.frame({}); q.sim.stand(x - 30, T.y); q.sim.frame({}); q.sim.frame({ press: true, jump: true }); for (let j = 0; j < 60 && !q.k.trees.length; j++) q.sim.frame({ jump: true, down: j > 8 }); assert.equal(q.k.trees.length, 1); return x; };
+for (const i of [0, 1]) test(`a tree in soft place ${i + 1} gives the jaguar beside it shade: he rolls into it and sleeps there, and still throws who lands on his belly; with no tree he stays where he lay`, () => {
+  const q = pepperToy('normal'), n = T.bellies.length, was = T.belly4;
+  for (let j = 0; j < 90; j++) q.sim.frame({});
+  assert.equal(q.k.big[n].x, was);
+  bed(q, i); for (let j = 0; j < 240; j++) q.sim.frame({});
+  const o = q.k.big[n], t = q.k.trees[0]; assert.ok(o.snug && Math.abs(o.x - t.x) < t.w / 2, `${Math.round(o.x)} by ${Math.round(t.x)}`);
+  assert.equal(q.k.big.filter((b) => b.snug).length, 1);
+  q.k.run.has = false; q.sim.stand(o.x, T.y - 90); for (let j = 0; j < 20 && !q.k.log.some((l) => l.what === 'belly'); j++) q.sim.frame({});
+  assert.ok(q.k.log.some((l) => l.what === 'belly'));
+});
+test('all of him carries: head and hind paws throw a little, the belly far; nobody comes down in front of him', () => {
+  for (const [dx, what] of [[-98, 'paws'], [0, 'belly'], [98, 'paws']] as const) { const { sim, k } = pepperToy('normal'); sim.frame({}); sim.stand(T.bellies[1] + dx, T.y - 220); let top = Infinity; for (let j = 0; j < 45; j++) { sim.frame({}); if (k.log.length) top = Math.min(top, sim.p.y); } assert.equal(k.log[0].what, what); const up = T.y - BELLY.h - top; assert.ok(what === 'belly' ? up > 280 : up > 110 && up < 150, `${what} ${Math.round(up)}`); }
+});
+test('the thumb that stays on the glass while he fans himself counts as soon as he is up: he is on his stick and bounces', () => {
+  const { sim, k } = pepperToy('normal'), sits = () => (sim.e.pieces as unknown as Array<{ kind: string; sits?: boolean }>).find((q) => q.kind === 'heat')!.sits;
+  sim.frame({}); sim.stand(T.hot3[0] + 60, T.y); k.run.has = true; k.run.left = STICK.hots;
+  for (let i = 0; i < 400 && !sits(); i++) sim.frame({});
+  assert.ok(sits()); sim.frame({ press: true, jump: true });
+  for (let i = 0; i < 100; i++) sim.frame({ jump: true });
+  assert.ok(k.log.filter((l) => l.what === 'throws').length >= 1, k.log.map((l) => l.what).join());
 });

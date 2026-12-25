@@ -7,15 +7,17 @@ import { inW9, wearW9 } from '../w9Paint.ts';
 import { sound } from '../audio.ts';
 import { PHYS } from '../physics.ts';
 import { speedFor } from '../sneeze.ts';
-import { BELLY, FRIEND, STICK, bellyRise, friendAt, newStick, shareOf, stepStick, type StickLaid, type StickRun } from '../stick.ts';
-import { drawBasin, drawBasinFront, drawBelly, drawBellyTurned, drawCarried, drawEarth, drawOnStick, drawShade, drawStanding, drawTree, stampPuff, warmStick } from '../stickArt.ts';
+import { BELLY, FRIEND, SHADE, STICK, bellyRise, bodyOf, friendAt, newStick, shareOf, stepStick, type StickLaid, type StickRun } from '../stick.ts';
+import { drawBasin, drawBasinFront, drawBellyTurned, drawCarried, drawEarth, drawEye, drawOnStick, drawShade, drawSprout, drawStanding, drawTree, stampChip, stampPuff, warmStick } from '../stickArt.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 
 /** a tree: how long it grows (s); how tall and wide from a stump and from a whole stick (px); he takes a stick this near (off a tree: anywhere under its crown), this soon after it stands */
 export const TREE = { grows: 0.55, low: 98, high: 172, narrow: 130, wide: 236, reach: 60, snaps: 0.22, crown: 22 } as const;
 /** the basin is wider than a bounce is long: nobody bounces over it, and the last belly's throw ends in it */
+/** his own hop, thumb left there (px) */
+const HOP = 104;
 const BASIN = 330, BOX = { x0: 0, x1: 0, y0: 0, y1: 0, /** (no further than he is 45 px high on a phone: the lead, 12-25) */ wide: 1.55 };
-export interface Tree { x: number; y: number; share: number; t: number; h: number; w: number; plat: number | null }
+export interface Tree { x: number; y: number; share: number; t: number; h: number; w: number; plat: number | null; /** whoever lies near has been asked into its shade */ asked?: boolean }
 /**
  * BARE FEET ON THIS LEVEL'S HOT GROUND. The heat itself is heatGround.ts's: he goes red, sits, fans himself. Here two things more, or the stick would be for nothing (hopping barefoot is as quick): it
  * burns more, each landing (`lands`, a share of all he can bear) and each second he stands on it; and who has no stick any more and had to sit is back where he took his last one. A heart never
@@ -32,15 +34,25 @@ export class StickPiece implements StagePiece {
   private readonly hots: number;
   /** which way each big one's head lies: this way and that, and never against a rock */
   private readonly heads: ReadonlyArray<1 | -1>;
+  /** where each lies now; `t`: how long he has been rolling into a tree's shade (s; -1: he lies as he was laid), from where, to where; snug: he sleeps in it; `eye`: he has opened one, this long still (s) */
+  readonly big: Array<{ x: number; from: number; to: number; t: number; snug: boolean; eye: number }>;
+  /** a thumb was on the glass as this was last asked */
+  private held = false;
+  /** he is just up from fanning himself (s) */
+  private up = 0;
   private readonly puffs: Puff[] = [];
+  /** what hot ground breaks off the stick, falling */
+  private readonly chips: Array<{ x: number; y: number; vx: number; vy: number; t: number }> = [];
   private was = false;
   private near = 0;
   private top = Infinity;
-  private big = false;
+  private aloft = false;
   private lean = 0;
   /** the last place he took a stick (the start, till then): that is where he comes back to; and how often he did */
   private sits = false;
   private looked = false;
+  /** the look ahead comes in so long (s; 0: none waits): never over a jaguar on his way into the shade */
+  private lookIn = 0;
   private stood = true;
   private cool: { x: number; y: number } | null = null;
   misses = 0;
@@ -58,6 +70,7 @@ export class StickPiece implements StagePiece {
   constructor(readonly row: StickLaid, easy: boolean, private readonly hot: ReadonlyArray<{ x0: number; x1: number; y: number }> = []) {
     this.hots = easy ? STICK.easyHots : STICK.hots;
     this.run = newStick(this.hots, !row.stands?.length);
+    this.big = (row.bellies ?? []).map((q) => ({ x: q.x, from: q.x, to: q.x, t: -1, snug: false, eye: 0 }));
     this.heads = (row.bellies ?? []).map((q, i) => { const h = hot.find((o) => q.x > o.x0 && q.x < o.x1 && Math.abs(o.y - q.y) < 12); return h && h.x1 - q.x < 125 ? -1 : h && q.x - h.x0 < 125 ? 1 : i % 2 ? -1 : 1; });
   }
   settle() { warmStick(); }
@@ -79,16 +92,17 @@ export class StickPiece implements StagePiece {
     this.belly(dt, host);
     this.feet(dt, host);
     this.comes(dt, host);
+    this.intoShade(dt, host);
     const p = host.player, r = this.run, held = p.climbing || p.hanging || p.isVineSwinging, rises = this.was && !p.grounded && p.vy < -120 && !held;
     if (held && r.on) r.on = false;
     const hands = host.hands?.(r.on || (rises && r.has)) ?? { held: false, pull: false };
-    this.was = p.grounded;
+    this.was = p.grounded; this.held = hands.held;
     // (stuck: he shows himself, coming down)
     if (r.on && this.spots >= STICK.stuck && r.touch <= 0 && p.vy > 0 && !r.pull) { hands.pull = true; this.spots = 0; }
     for (const ev of stepStick(r, dt, hands, { grounded: p.grounded, rises, hot: this.hotAt(host, p.x, p.y), soft: this.softAt(p.x, p.y) }, p.vx, this.hots)) {
-      this.log.push({ t: host.t, what: ev.what, x: p.x, y: p.y, n: r.left });
+      this.log.push({ t: host.t, what: ev.what === 'throws' && ev.deep ? 'deep' : ev.what, x: p.x, y: p.y, n: r.left });
       if (ev.what === 'pull') sound.playWhoosh();
-      else if (ev.what === 'lands') { this.spots = host.steer && !ev.deep && Math.abs(p.x - this.spotX) < STICK.spot ? this.spots + 1 : 0; this.spotX = p.x; if (ev.hot && !ev.soft) this.burst(p.x + p.facing * 13, p.y, ev.deep ? 5 : 3, true); if (ev.soft) { this.bud = 0.55; sound.playLeafPickup(); } }
+      else if (ev.what === 'lands') { this.spots = host.steer && !ev.deep && Math.abs(p.x - this.spotX) < STICK.spot ? this.spots + 1 : 0; this.spotX = p.x; if (ev.hot && !ev.soft) { this.burst(p.x + p.facing * 13, p.y, ev.deep ? 5 : 3, true); this.chips.push({ x: p.x + p.facing * 13, y: p.y - 8, vx: p.facing * -70, vy: -190, t: 0 }); if (r.left === 1) { sound.playLog(); this.burst(p.x + p.facing * 13, p.y - 20, 6, true); } } if (ev.soft) { this.bud = 0.55; sound.playLeafPickup(); } }
       else if (ev.what === 'throws') {
         host.toss?.(speedFor(ev.rise, PHYS.gravUp, dt), r.vx);
         this.was = false;
@@ -110,8 +124,9 @@ export class StickPiece implements StagePiece {
     this.stepTrees(dt, host);
     this.frame(host);
     for (let i = this.puffs.length - 1; i >= 0; i--) { const q = this.puffs[i]; q.t += dt; q.x += q.vx * dt; q.y += q.vy * dt; if (q.t >= q.for) this.puffs.splice(i, 1); }
-    // (a stick worn short smokes as it goes)
-    if (r.on && this.share < 0.55 && Math.floor(host.t * 9) !== Math.floor((host.t - dt) * 9)) this.puffs.push({ x: p.x + p.facing * 13, y: p.y - 6, vx: 0, vy: -46, r: 4 + 5 * (1 - this.share), t: 0, for: 0.7, dark: true });
+    for (let i = this.chips.length - 1; i >= 0; i--) { const q = this.chips[i]; q.t += dt; q.vy += 900 * dt; q.x += q.vx * dt; q.y += q.vy * dt; if (q.t > 0.7) this.chips.splice(i, 1); }
+    // (a stick worn at all smokes at its foot, the more the shorter it is)
+    if (r.on && this.share < 0.95 && Math.floor(host.t * 9) !== Math.floor((host.t - dt) * 9)) this.puffs.push({ x: p.x + p.facing * 13, y: p.y - 6, vx: 0, vy: -46, r: 4 + 5 * (1 - this.share), t: 0, for: 0.7, dark: true });
   }
   private burst(x: number, y: number, n: number, dark: boolean) { for (let i = 0; i < n; i++) { const a = (i + 0.5) / n; this.puffs.push({ x: x + (a - 0.5) * 26, y: y - 4, vx: (a - 0.5) * 150, vy: -30 - 40 * a * (1 - a) * 4, r: 6 + (i % 3) * 2, t: 0, for: 0.34 + (i % 3) * 0.07, dark }); } }
   private plant(x: number, y: number, host: PieceHost) {
@@ -152,15 +167,15 @@ export class StickPiece implements StagePiece {
     if (flies) { r.on = true; r.touch = 0; r.air = 0; }
     this.cool = { x: src.x, y: src.y };
     const l = this.row.look;
-    if (l && !this.looked && !r.on && src.x > l.x0 && src.x < l.x1) { this.looked = true; host.travel?.({ path: [l.to], go: 0.7, hold: 0.7, back: 0.6 }); }
+    if (l && !this.looked && !r.on && src.x > l.x0 && src.x < l.x1) this.lookIn = 1.1;
     sound.playVineGrab();
     this.log.push({ t: host.t, what: 'takes', x: p.x, y: p.y, n: r.left });
   }
   /** a long way up, and down: the picture holds him and the belly he can come down on next (or the basin), so he can choose where */
   private frame(host: PieceHost) {
     const p = host.player;
-    if (p.grounded || !(p.vy < -760 || this.big)) { this.big = this.big && !p.grounded; return; }
-    this.big = true;
+    if (p.grounded || !(p.vy < -760 || this.aloft)) { this.aloft = this.aloft && !p.grounded; return; }
+    this.aloft = true;
     const w = this.row.basin, q = this.row.bellies?.find((o) => !o.size && o.x > p.x - 50 && o.x < p.x + 480 && o.y > p.y) ?? (w && w.x > p.x - 100 && w.x < p.x + 620 && w.y > p.y ? w : undefined);
     if (!q) return;
     BOX.x0 = p.x - 60; BOX.x1 = Math.max(p.x + 60, q.x + 70); BOX.y0 = p.y - 90; BOX.y1 = q.y + 20;
@@ -168,6 +183,43 @@ export class StickPiece implements StagePiece {
     host.focus(BOX);
   }
   /** a belly throws him, on the stick or off it: oof */
+  /** who has a tree beside him rolls into its shade (stick.ts SHADE); and one who is walked past opens an eye */
+  private intoShade(dt: number, host: PieceHost) {
+    const rows = this.row.bellies, p = host.player;
+    const l = this.row.look;
+    if (this.lookIn > 0 && l) {
+      const rolls = this.big.some((o) => o.t >= 0 && !o.snug);
+      this.lookIn = rolls ? 1 : this.lookIn - dt;
+      if (this.run.on || p.x < l.x0 - 60 || p.x > l.x1) this.lookIn = 0;
+      else if (this.lookIn <= 0 && p.grounded) { this.looked = true; host.travel?.({ path: [l.to], go: 0.7, hold: 0.7, back: 0.6 }); }
+    }
+    if (!rows) return;
+    for (const q of this.trees) if (q.t >= TREE.grows + SHADE.waits && !q.asked) {
+      q.asked = true;
+      let i = -1;
+      this.big.forEach((o, k) => { const d = Math.abs(o.x - q.x); if (!rows[k].size && o.t < 0 && !(this.friend && k === rows.length - 1) && Math.abs(rows[k].y - q.y) < 12 && d < SHADE.near && (i < 0 || d < Math.abs(this.big[i].x - q.x))) i = k; });
+      if (i < 0) continue;
+      const o = this.big[i], h = this.hot.find((z) => o.x > z.x0 && o.x < z.x1 && Math.abs(z.y - rows[i].y) < 12), half = BELLY.body / 2, to = q.x + Math.sign(o.x - q.x) * SHADE.off;
+      o.from = o.x; o.to = h ? Math.max(h.x0 + half, Math.min(h.x1 - half, to)) : to; o.t = 0; o.eye = 0;
+      this.log.push({ t: host.t, what: 'shade', x: o.x, y: rows[i].y, n: i });
+      sound.playLog();
+    }
+    this.big.forEach((o, i) => {
+      o.eye = Math.max(0, o.eye - dt);
+      if (p.grounded && !this.run.on && !o.snug && o.t < 0 && Math.abs(p.x - o.x) < 130 * (rows[i].size ?? 1) && Math.abs(p.y - rows[i].y) < 12) o.eye = 0.5;
+      if (o.t < 0 || o.snug) return;
+      const pl = host.platforms.find((z) => z.id === this.row.bellyIds[i]), over = Math.max(0.45, Math.abs(o.to - o.from) / SHADE.pace);
+      o.t += dt;
+      const u = Math.min(1, o.t / over), s = u * u * (3 - 2 * u);
+      o.x = o.from + (o.to - o.from) * s;
+      // (he who planted it sees who it was for)
+      if (Math.abs(p.x - o.x) < 460) { BOX.x0 = Math.min(p.x, o.x) - 100; BOX.x1 = Math.max(p.x, o.x) + 100; BOX.y0 = p.y - 120; BOX.y1 = rows[i].y + 20; host.frame(BOX); }
+      if (pl) { pl.broken = u < 1; if (u >= 1) { const b = bodyOf({ ...rows[i], x: o.x }, this.hot); pl.x = b.x; pl.width = b.width; } }
+      if (u >= 1) { o.snug = true; this.burst(o.x, rows[i].y, 4, false); sound.playGlide(1); }
+    });
+  }
+  /** how far round he is as he rolls: once over, the way he goes */
+  private turnOf(o: { from: number; to: number; x: number; t: number; snug: boolean }): number { return o.t < 0 || o.snug || o.to === o.from ? 0 : Math.sign(o.to - o.from) * Math.PI * 2 * ((o.x - o.from) / (o.to - o.from)); }
   private belly(dt: number, host: PieceHost) {
     const p = host.player, r = this.run;
     // (how far he falls: from the highest he was since he left the ground)
@@ -176,11 +228,11 @@ export class StickPiece implements StagePiece {
     if (p.grounded) this.top = p.y;
     if (i < 0 || (this.friend && i === this.row.bellyIds.length - 1)) return;
     this.oof[i] = host.t;
-    const rise = bellyRise(fall, this.row.bellies?.[i]?.size);
+    const size = this.row.bellies?.[i]?.size ?? 1, full = Math.abs(p.x - this.big[i].x) <= (BELLY.w / 2) * size + 12, rise = full ? bellyRise(fall, size) : BELLY.small * size;
     host.toss?.(speedFor(rise, PHYS.gravUp, dt));
     r.touch = 0; r.pull = false; r.air = 0;
     sound.playBounce(); host.shake(0.16 + 0.2 * Math.max(0, rise - BELLY.rise) / (BELLY.most - BELLY.rise));
-    this.log.push({ t: host.t, what: 'belly', x: p.x, y: p.y, n: Math.round(rise) });
+    this.log.push({ t: host.t, what: full ? 'belly' : 'paws', x: p.x, y: p.y, n: Math.round(rise) });
   }
   /** the last one comes in too (stick.ts FRIEND) */
   private comes(dt: number, host: PieceHost) {
@@ -194,7 +246,7 @@ export class StickPiece implements StagePiece {
     const go = on ? Math.min(FRIEND.drift * dt, FRIEND.to - FRIEND.at - this.drift) : 0;
     this.drift += go; f.x += this.drift;
     if (on) p.x += go;
-    pl.x = f.x - BELLY.w / 2;
+    pl.x = f.x - BELLY.w / 2; pl.width = BELLY.w;
   }
   private feet(dt: number, host: PieceHost) {
     const p = host.player, b = this.row.basin, door = host.heat?.();
@@ -205,6 +257,9 @@ export class StickPiece implements StagePiece {
     this.cool ??= p.grounded ? { x: p.x, y: p.y } : null;
     if (hot) door?.warmHim((lands ? FEET.lands : 0) + dt * FEET.stands);
     const sat = this.sits; this.sits = !!door?.sits;
+    // (a thumb that stayed on the glass while he fanned himself counts as soon as he is up: he hops onto his stick)
+    this.up = sat && !this.sits ? 0.12 : this.sits ? 0 : this.up - dt;
+    if (this.up > 0 && this.run.has && !this.run.on && this.held && p.grounded) { this.up = 0; host.toss?.(speedFor(HOP, PHYS.gravUp, dt)); this.was = true; return; }
     if (!sat || this.sits || this.run.has || !this.cool || this.shadeAt(p.x, p.y) || !p.grounded) return;
     this.misses++;
     this.log.push({ t: host.t, what: 'red', x: p.x, y: p.y, n: this.misses });
@@ -220,19 +275,20 @@ export class StickPiece implements StagePiece {
     const r = this.run;
     if (!r.on) return false;
     const full = r.pull ? STICK.deep : STICK.touch, down = r.touch > 0 ? (r.pull ? Math.sin(Math.min(1, (full - r.touch) / full + 0.25) * Math.PI * 0.5) : 0.35) : 0;
-    return drawOnStick(ctx, host.player, this.share, down, this.lean, r.pull, this.bud);
+    return drawOnStick(ctx, host.player, this.share, down, this.lean, r.pull, this.bud, r.left <= 1);
   }
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
     const v = host.view, a = v.x - 40, b = v.x + v.w + 40, p = host.player;
     if (layer === 'front') { const w = this.row.basin; if (w && w.x + 200 > a && w.x - 200 < b) drawBasinFront(ctx, w.x, w.y, this.splash < 0 ? 1 : Math.min(1, (host.t - this.splash) / 1.3), this.hiss2 < 0 ? 1 : Math.min(1, (host.t - this.hiss2) / 1.3)); return; }
-    for (const q of this.row.soft) if (q.x1 > a && q.x0 < b) drawEarth(ctx, q.x0, q.x1, q.y);
+    for (const q of this.row.soft) if (q.x1 > a && q.x0 < b) { drawEarth(ctx, q.x0, q.x1, q.y); for (const [k, x] of [q.x0 + (q.x1 - q.x0) * 0.24, q.x0 + (q.x1 - q.x0) * 0.72].entries()) if (!this.trees.some((t) => Math.abs(t.x - x) < t.w / 2)) drawSprout(ctx, x, q.y, k); }
     for (const q of this.trees) if (q.x + q.w > a && q.x - q.w < b) { const u = Math.min(1, q.t / TREE.grows), s = 1 - (1 - u) * (1 - u) * (1 - u); const [x0, x1] = this.shadeOf(q); drawShade(ctx, x0, x1, q.y); drawTree(ctx, q.x, q.y, q.h, q.w, s); }
     const fr = this.friend, last = (this.row.bellies?.length ?? 0) - 1;
-    this.row.bellies?.forEach((q, i) => { if (!(fr && i === last) && q.x + 120 > a && q.x - 120 < b) drawBelly(ctx, q.x, q.y, host.t, this.oof[i] ?? -9, this.heads[i], q.size); });
+    this.row.bellies?.forEach((q, i) => { if (!(fr && i === last)) { const o = this.big[i]; if (o.x + 140 > a && o.x - 140 < b) { drawBellyTurned(ctx, o.x, q.y, this.turnOf(o), host.t, this.heads[i], this.oof[i] ?? -9, q.size, o.snug); if (o.eye > 0) drawEye(ctx, o.x, q.y, this.heads[i], q.size ?? 1); } } });
     if (this.row.basin) drawBasin(ctx, this.row.basin.x, this.row.basin.y, this.splash < 0);
-    if (fr && fr.x + 200 > a && fr.x - 200 < b) drawBellyTurned(ctx, fr.x, fr.y + (fr.in ? 1.6 * Math.sin(host.t * 2.4) : 0), fr.turn, host.t, this.heads[last]);
+    if (fr && fr.x + 200 > a && fr.x - 200 < b) drawBellyTurned(ctx, fr.x, fr.y + (fr.in ? 1.6 * Math.sin(host.t * 2.4) : 0), fr.turn, host.t, this.heads[last], -9, 1, fr.in);
     for (const s of this.row.stands ?? []) if (s.x > a - 40 && s.x < b + 40) for (const [i, d] of [-22, 0, 20].entries()) drawStanding(ctx, s.x + d, s.y, 1, (i - 1) * 0.12);
     if (this.run.has && !this.run.on) drawCarried(ctx, p, this.share);
+    for (const q of this.chips) stampChip(ctx, q.x, q.y, 1 - q.t / 0.7);
     for (const q of this.puffs) { const u = q.t / q.for; stampPuff(ctx, q.x, q.y, q.r * (0.7 + 0.8 * u), 1 - u, q.dark); }
   }
 }

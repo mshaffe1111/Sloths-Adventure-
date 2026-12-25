@@ -165,7 +165,7 @@ import { wallWaterFaults, type WallWaterRow } from '../wallWater.ts'; // (ENG-W6
 import { greatBirdFaults, type GreatBirdRow } from '../greatBird.ts'; // (ENG-W6LEAF)
 import { birdFaults, petalAt, newBirdRun, type BirdLaid, type BirdRow } from '../stoneBird.ts'; // (ENG-W6LEAF)
 import { missFaults, type MissFloorRow } from '../missFall.ts'; // (ENG-W6LEAF)
-import { BELLY, STICK_SPARES, stickFaults } from '../stick.ts'; // (ENG-W6LEAF)
+import { BELLY, STICK_SPARES, bodyOf, stickFaults } from '../stick.ts'; // (ENG-W6LEAF)
 import { NOSE, noseFaults, type NoseLaid, type NoseRow } from '../sneeze.ts'; // (ENG-W6LEAF)
 import { HEAT_MOMENTS, heatFaults, type CoolRow, type HotRow } from '../heatGround.ts'; // (ENG-W9HEAT)
 import { STONE, climbFaults, ledgeAt, stoneMoments, type ClimbLaid, type ClimbRow } from '../climbStones.ts'; // (ENG-W6LEAF)
@@ -1364,7 +1364,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   if (faultsH.length) throw new Error(`direct level ${config.id}: hours: ${faultsH.join('; ')}`);
   let pid = 1, cid = 1, lid = 1, eid = 500;
   if (L.stick) for (let i = 0; i < STICK_SPARES; i++) { spareIds.push(pid); platforms.push({ id: pid++, x: -4000, y: L.height, width: 100, height: 22, type: 'solid', art: 'kit', broken: true } as Platform); }
-  for (const q of L.stick?.bellies ?? []) { bellyIds.push(pid); platforms.push({ id: pid++, x: q.x - (BELLY.w / 2) * (q.size ?? 1), y: q.y - BELLY.h * (q.size ?? 1), width: BELLY.w * (q.size ?? 1), height: 20, type: 'solid', art: 'kit' } as Platform); } // (ENG-W6LEAF)
+  for (const q of L.stick?.bellies ?? []) { bellyIds.push(pid); platforms.push({ id: pid++, ...bodyOf(q, hotGround), y: q.y - BELLY.h * (q.size ?? 1), height: 20, type: 'solid', art: 'kit' } as Platform); } // (ENG-W6LEAF)
   const stumps: FindStump[] = [];
   const trolleys: Trolley[] = [];
   const props: Array<HopProp & { id: number }> = [];

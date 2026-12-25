@@ -6,7 +6,7 @@
  */
 export const STICK = {
   /** a whole stick has this many landings on hot ground in it (Easy: more) */
-  hots: 7, easyHots: 9,
+  hots: 8, easyHots: 10,
   /** how high it throws him (px): the last stump, a whole one; and pushed in */
   low: 62, high: 132, deepLow: 118, deepHigh: 232,
   /** how long it is on the ground (s): as it goes, and pushed in */
@@ -124,7 +124,7 @@ export interface StickRow { soft: readonly Strip[]; stands?: ReadonlyArray<{ x: 
 /** `size`: a cub, this share of a big one: a small bounce, whatever he fell */
 export interface BellyRow { x: number; y: number; size?: number }
 export interface Strip { x0: number; x1: number; y: number }
-export const BELLY = { w: 118, h: 46, /** he goes up this far (px) at the least, this share of a longer fall, and never further than */ rise: 300, gives: 0.84, most: 640 } as const;
+export const BELLY = { w: 118, h: 46, /** all of him, head to hind paws, carries (px): off the belly it is only a small bounce, this high */ body: 224, small: 130, /** he goes up this far (px) at the least, this share of a longer fall, and never further than */ rise: 300, gives: 0.84, most: 640 } as const;
 /** how high a belly throws who fell `fall` px onto it: the long fall gives the long bounce */
 export const bellyRise = (fall: number, size = 1): number => (size < 1 ? BELLY.rise * size : Math.max(BELLY.rise, Math.min(BELLY.most, fall * BELLY.gives)));
 /**
@@ -135,7 +135,7 @@ export const bellyRise = (fall: number, size = 1): number => (size < 1 ? BELLY.r
  * THE LAST OF THE BIG ONES COMES TOO (World 9's rule: whoever he grows fond of, the level answers, without a word, at no cost). Pokey is in the basin; the one who threw him there lifts himself, rolls off his
  * step and into the cool water beside him, and floats on his back. Who climbs on his belly now is not thrown: he may lie there, and is carried slowly to the far rim. `u`: how long ago Pokey went in (s)
  */
-export const FRIEND = { /** he looks, he rolls to his step's end, he falls */ looks: 0.35, rolls: 0.75, falls: 0.32, /** where he floats, from the basin's middle; how far he sinks in; how high his belly lies over the water; how fast he drifts with somebody on him, and how far */ at: -78, sinks: 14, belly: 32, drift: 42, to: 74 } as const;
+export const FRIEND = { /** he looks, he rolls to his step's end, he falls */ looks: 0.35, rolls: 0.75, falls: 0.32, /** where he floats, from the basin's middle; how far he sinks in; how high his belly lies over the water; how fast he drifts with somebody on him, and how far */ at: -54, sinks: 14, belly: 32, drift: 42, to: 74 } as const;
 export function friendAt(u: number, home: { x: number; y: number }, edge: number, basin: { x: number; y: number }): { x: number; y: number; turn: number; in: boolean } {
   const F = FRIEND, out = { x: home.x, y: home.y, turn: 0, in: false }, x2 = basin.x + F.at, y2 = basin.y + F.sinks;
   if (u < F.looks) return out;
@@ -145,7 +145,12 @@ export function friendAt(u: number, home: { x: number; y: number }, edge: number
   if (out.in) out.turn = 0;
   return out;
 }
-export const REACH = { normal: 660, easy: 1000 } as const;
+export const REACH = { normal: 660, easy: 850 } as const;
+/**
+ * WHO IT IS FOR (the lead, 12-25, from the cold read): a tree grown beside one of the big ones who lies in the heat (no further than `near` px): he rolls over into its shade, and sleeps. No tree: he stays as he is.
+ * He carries as before where he lies now, and no way on may need him where he lay (tested). `waits`: after the tree stands (s); `pace`: how fast he rolls (px/s); `off`: how far from the trunk his middle comes to lie
+ */
+export const SHADE = { near: 440, waits: 0.45, pace: 250, off: 46 } as const;
 export function stickFaults(row: StickRow, hot: readonly Strip[], easy: boolean): string[] {
   const out: string[] = [], reach = REACH[easy ? 'easy' : 'normal'];
   for (const h of hot) {
@@ -153,6 +158,11 @@ export function stickFaults(row: StickRow, hot: readonly Strip[], easy: boolean)
     for (let i = 1; i < cool.length; i++) if (cool[i].x0 - cool[i - 1].x1 > reach) out.push(`hot ground ${h.x0}..${h.x1}: ${Math.round(cool[i].x0 - cool[i - 1].x1)} px from ${cool[i - 1].x1} to the next place, over ${reach}: a half worn stick does not get there`);
   }
   return out;
+}
+/** where a big one carries: all of him, and no further than the hot ground he lies on */
+export function bodyOf(q: BellyRow, hot: readonly Strip[]): { x: number; width: number } {
+  const half = (BELLY.body / 2) * (q.size ?? 1), h = hot.find((o) => q.x > o.x0 && q.x < o.x1 && Math.abs(o.y - q.y) < 12), x0 = Math.max(h?.x0 ?? -Infinity, q.x - half), x1 = Math.min(h?.x1 ?? Infinity, q.x + half);
+  return { x: x0, width: x1 - x0 };
 }
 /** `spares`: ledges that are not there yet, for the crowns */
 export interface StickLaid extends StickRow { spares: readonly number[]; /** the bellies' own ledges, in their order */ bellyIds: readonly number[] }
