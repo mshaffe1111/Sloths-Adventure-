@@ -274,7 +274,7 @@ export const WAYSIDE: Record<number, WorldWay> = {
   },
 
   // ── ACT III · THE IRON ROAD: Dot is back and hurt, then gone again ──
-  // 2 Night Blooms · 3 Long Swings · 4 Lights Out · 5 Next Branch · 6 Glide by Moonlight · 7 The Tallest Tree · 8 Night Hunters · 9 Monarch's Wood
+  // 2 Night Blooms · 3 Long Swings · 4 Lights Out · 5 Next Branch · 6 Glide by Moonlight · 7 The Tallest Tree · 8 Light Sleepers · 9 Monarch's Wood
   8: {
     stages: {
       2: dot('start', 'I had a joke saved for you in the mangrove. Three days of flying and it\'s gone. It had a bird in it.'),
@@ -283,9 +283,10 @@ export const WAYSIDE: Record<number, WorldWay> = {
       // (Dot and Flicker: she bosses, he holds his ground; STORY-REVIEW-2026-10-27.md item 9, word for word)
       3: talk(dot('start', 'Flicker, go see if that branch is safe.'), ['Flicker', 'You\'re faster.'], ['Dot', 'I\'m resting.'], ['Flicker', 'You\'re hovering.']),
       5: pokey('start', 'I tell myself, "Next branch, then the one after." That\'s all a long way is.'),
-      6: petal('half', 'Flicker\'s family blinks on along the branch ahead, one by one.'),
-      7: pokey('near', 'I\'m climbing slowly so Dot can rest. Turns out I\'ve been training for this my whole life.'),
-      8: dot('near', 'Those hunters left a net behind, tied shut with a bow. A bow, Pokey. With loops.'),
+      // (the lead, 12-25: whispered on the walk in; and then she keeps her word, not one line in the air)
+      6: dot('start', 'Shh. They\'re all asleep. I won\'t say another word till the ground.'),
+      // (7: none. 8-7 is hand-made, direct/level87.ts: there he goes down as it begins, Dot is awake beside him, and she says there what helps)
+      // (8: none. 8-8 is hand-made, direct/level88.ts, and says its own lines itself, where they belong)
     },
     hurt: [
       hDot('Ow. Oh, that was you. I\'m so used to it being me.', 1, 5),

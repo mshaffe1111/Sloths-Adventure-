@@ -30,10 +30,10 @@ export const STRIP_INK: Readonly<Record<string, number>> = {"w1-far":0, "w1-mid"
   "w7dusk-sky":0, "w7dust-far":0, "w7dust-mid":509, "w7dust-near":895, "w7dust-sky":0, "w7long-far":0, "w7long-mid":631, "w7long-near":895,
   "w7long-sky":0, "w7noon-far":0, "w7noon-mid":454, "w7noon-near":1018, "w7noon-sky":0, "w7rain-far":0, "w7rain-mid":509, "w7rain-near":921,
   "w7rain-sky":0, "w8-far":0, "w8-mid":326, "w8-near":924, "w8-sky":0, "w8dawn-far":0, "w8dawn-mid":701, "w8dawn-near":1243,
-  "w8dawn-sky":0, "w8deep-far":0, "w8deep-sky":0, "w8night-far":0, "w8night-mid":693, "w8night-near":1179, "w8night-sky":0,
-  "w8sunset-far":0, "w8sunset-mid":702, "w8sunset-near":1140, "w8sunset-sky":0, "w9-far":0, "w9-mid":404, "w9-near":756, "w9-sky":0,
-  "w9ash-far":0, "w9ash-mid":746, "w9ash-near":1186, "w9ash-sky":0, "w9dawn-far":0, "w9dawn-mid":709, "w9dawn-near":1092, "w9dawn-sky":0,
-  "w9night-far":0, "w9night-mid":514, "w9night-near":989, "w9night-sky":0};
+  "w8dawn-sky":0, "w8deep-far":0, "w8deep-sky":0, "w8glide-far":0, "w8glide-mid":1301, "w8glide-sky":0, "w8night-far":0, "w8night-mid":693,
+  "w8night-near":1179, "w8night-sky":0, "w8sunset-far":0, "w8sunset-mid":702, "w8sunset-near":1140, "w8sunset-sky":0, "w9-far":0,
+  "w9-mid":404, "w9-near":756, "w9-sky":0, "w9ash-far":0, "w9ash-mid":746, "w9ash-near":1186, "w9ash-sky":0, "w9dawn-far":0,
+  "w9dawn-mid":709, "w9dawn-near":1092, "w9dawn-sky":0, "w9night-far":0, "w9night-mid":514, "w9night-near":989, "w9night-sky":0};
 
 /** the pictures the rows were measured on (stripInk.test.ts alone reads it) */
 export const STRIP_SHA: Readonly<Record<string, string>> = {"w1-far":"38337b0613", "w1-mid":"10b406bfc7", "w1-near":"d12713fb81", "w1-sky":"40436e6b09", "w10-far":"b4e4b8e5a1", "w10-mid":"b6bbe46828",
@@ -82,9 +82,9 @@ export const STRIP_SHA: Readonly<Record<string, string>> = {"w1-far":"38337b0613
   "w7long-sky":"2eadecc53a", "w7noon-far":"bf62d6036b", "w7noon-mid":"8e08bb00f8", "w7noon-near":"62e9e9744a", "w7noon-sky":"d3aaf714ff",
   "w7rain-far":"2ba39fdc31", "w7rain-mid":"890de3d970", "w7rain-near":"deb16cf675", "w7rain-sky":"e3badc4cf8", "w8-far":"25110bd850",
   "w8-mid":"97a04c5b71", "w8-near":"d5573566b0", "w8-sky":"f0b46c8aa8", "w8dawn-far":"1977918250", "w8dawn-mid":"2f4f88f880",
-  "w8dawn-near":"c3e4106c63", "w8dawn-sky":"cbc110d97d", "w8deep-far":"c170ee7ab0", "w8deep-sky":"f12d689033", "w8night-far":"e7f87b36f5",
-  "w8night-mid":"531eda10ac", "w8night-near":"d882c0a8bd", "w8night-sky":"323b6c5d3b", "w8sunset-far":"6d7eb22bec", "w8sunset-mid":"9bf6b14a01",
-  "w8sunset-near":"ca6a2aa39a", "w8sunset-sky":"c11a86b2a6", "w9-far":"0496848230", "w9-mid":"7068478432", "w9-near":"b2acb10f75",
-  "w9-sky":"07a23e28d9", "w9ash-far":"082fbc9726", "w9ash-mid":"323a201c1f", "w9ash-near":"d27cb7b390", "w9ash-sky":"56ca153537",
-  "w9dawn-far":"5bcd2fe9b6", "w9dawn-mid":"35e4037cf9", "w9dawn-near":"c6c556750e", "w9dawn-sky":"005103094b", "w9night-far":"b4d868b5a6",
-  "w9night-mid":"78c686ad54", "w9night-near":"22f94c3cd8", "w9night-sky":"5b40569ffb"};
+  "w8dawn-near":"c3e4106c63", "w8dawn-sky":"cbc110d97d", "w8deep-far":"c170ee7ab0", "w8deep-sky":"f12d689033", "w8glide-far":"37417663b5",
+  "w8glide-mid":"bc1c5fb7bc", "w8glide-sky":"f06273521c", "w8night-far":"e7f87b36f5", "w8night-mid":"531eda10ac", "w8night-near":"d882c0a8bd",
+  "w8night-sky":"323b6c5d3b", "w8sunset-far":"6d7eb22bec", "w8sunset-mid":"9bf6b14a01", "w8sunset-near":"ca6a2aa39a", "w8sunset-sky":"c11a86b2a6",
+  "w9-far":"0496848230", "w9-mid":"7068478432", "w9-near":"b2acb10f75", "w9-sky":"07a23e28d9", "w9ash-far":"082fbc9726", "w9ash-mid":"323a201c1f",
+  "w9ash-near":"d27cb7b390", "w9ash-sky":"56ca153537", "w9dawn-far":"5bcd2fe9b6", "w9dawn-mid":"35e4037cf9", "w9dawn-near":"c6c556750e",
+  "w9dawn-sky":"005103094b", "w9night-far":"b4d868b5a6", "w9night-mid":"78c686ad54", "w9night-near":"22f94c3cd8", "w9night-sky":"5b40569ffb"};

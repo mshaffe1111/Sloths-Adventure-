@@ -171,7 +171,7 @@ export class HomeFlowersPiece implements StagePiece {
     }
     // (each light that goes up to bed has its note)
     if (r.foot && s.phase === 'bed') { const n = (t: number) => Math.floor((t / bedOf(r)) * 7.5); if (n(s.bedT) !== n(s.bedT - dt) && n(s.bedT) < 6) sound.playRoadStep(TUNE[5 - n(s.bedT)]); }
-    this.words(dt, host); this.comeOn(p.x); this.glows(dt); this.grounds(dt, p.x); this.walks(dt, host); this.flies(dt, p); this.looksAhead(dt, host); this.sees(dt, p); this.flown(dt);
+    this.talks(dt, host); this.comeOn(p.x); this.glows(dt); this.grounds(dt, p.x); this.walks(dt, host); this.flies(dt, p); this.looksAhead(dt, host); this.sees(dt, p); this.flown(dt);
     // (THE GREAT FLOWER HE WAKES ON looks as if it threw him, and so it does: a hop off it is a high soft one, towards home)
     const great = r.dark && s.phase === 'before' ? r.bed : s.phase === 'home' && !s.deep && s.lift < 0 ? r.quiet : undefined;
     if (great) { if (p.grounded) this.sprung = false; else if (!this.sprung && p.vy < -200 && Math.abs(p.x - great.x) < 90) { this.sprung = true; host.toss?.(GREAT.up, -dirOf(r) * GREAT.along); sound.playBounce(); chord(7, 12); } }
@@ -295,7 +295,7 @@ export class HomeFlowersPiece implements StagePiece {
   private deeds = 0;
   /** a line said once, by the house's own Dot */
   private tells(host: PieceHost, say: HomeSay) { host.tip?.(`home:${say}`, HOME_SAYS[say], STANDS); }
-  private words(dt: number, host: PieceHost) {
+  private talks(dt: number, host: PieceHost) {
     const p = host.player, s = this.run, c = comes(this, p);
     if (c) this.tells(host, c);
     if (this.at > 0 && c === 'gate') host.moment?.(GATE_AGAIN);

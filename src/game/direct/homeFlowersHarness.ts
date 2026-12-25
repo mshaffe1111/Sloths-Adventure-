@@ -16,5 +16,5 @@ const GROUND = 1200;
 /** THE DEAD END, with half a jar (Matt's start: the first flower just ahead): a step, a flower he hardly needs, one at the end, and a trunk. He turns round, and what he took is dark (the lead, 12-24) */
 const DEAD_END: Road = { boughs: [[440, 640, 0], [740, 940, -75], [1040, 1780, 0]], flowers: [{ u: 290, kind: 'low' }, { u: 1220, kind: 'low', road: [840], to: 480 }, { u: 1510, kind: 'low' }], bed: 1615, awake: 4, turns: true };
 const roadsOf = (way: HomeWay): ReadonlyArray<readonly [Road, 1 | -1]> => (way === 'dark' ? [[{ ...LONG, dark: { took: [2, 5, 8] } }, -1]] : way === 'road' ? [[LONG, -1]] : [[DEAD_END, 1], [LONG, -1]]);
-export const homeFlowersLayout = (way: HomeWay = 'whole'): DirectLayout => (way === 'level' ? layout84('normal') : roadsLayout(way, roadsOf(way), GROUND, way === 'dark' ? -LONG.bed - 10 : undefined));
+export const homeFlowersLayout = (way: HomeWay = 'whole'): DirectLayout => ({ ...(way === 'level' ? layout84('normal') : roadsLayout(way, roadsOf(way), GROUND, way === 'dark' ? -LONG.bed - 10 : undefined)), lean: true });
 export const homeFlowersToyLayout = (_s: Setting): DirectLayout => homeFlowersLayout();

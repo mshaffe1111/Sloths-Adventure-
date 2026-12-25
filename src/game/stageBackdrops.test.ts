@@ -35,7 +35,7 @@ test('backdrops: every world alternates three or four painted sets, its early li
 });
 
 test('backdrops: each new far strip is there at the far layers\' height (1302, native resolution: X-16; seamless: VI-4), well under the size limit; and the sinkhole is Matt\'s redo', () => {
-  assert.deepEqual([...FAR_ONLY].sort(), ['w10dusk', 'w10gale', 'w10storm', 'w1b', 'w1kapok', 'w1rain', 'w1sun2', 'w1sunrise', 'w2evening', 'w2mist', 'w2rapids', 'w3cavern', 'w3crystal', 'w3sinkhole', 'w4mist', 'w4storm', 'w4terraces', 'w6copper', 'w6gold', 'w6honey', 'w6night', 'w6noon', 'w6plum', 'w6predawn', 'w6roof', 'w6white', 'w7blue', 'w7court', 'w7dawn', 'w7dusk', 'w7dust', 'w7long', 'w7noon', 'w7rain', 'w8dawn', 'w8deep', 'w8night', 'w8sunset', 'w9ash', 'w9dawn', 'w9night']);
+  assert.deepEqual([...FAR_ONLY].sort(), ['w10dusk', 'w10gale', 'w10storm', 'w1b', 'w1kapok', 'w1rain', 'w1sun2', 'w1sunrise', 'w2evening', 'w2mist', 'w2rapids', 'w3cavern', 'w3crystal', 'w3sinkhole', 'w4mist', 'w4storm', 'w4terraces', 'w6copper', 'w6gold', 'w6honey', 'w6night', 'w6noon', 'w6plum', 'w6predawn', 'w6roof', 'w6white', 'w7blue', 'w7court', 'w7dawn', 'w7dusk', 'w7dust', 'w7long', 'w7noon', 'w7rain', 'w8dawn', 'w8deep', 'w8glide', 'w8night', 'w8sunset', 'w9ash', 'w9dawn', 'w9night']);
   for (const stem of FAR_ONLY) {
     const f = new URL(`../assets/backdrops/${stem}-far.webp`, import.meta.url);
     const buf = fs.readFileSync(f);
@@ -46,8 +46,10 @@ test('backdrops: each new far strip is there at the far layers\' height (1302, n
     const w = buf.readUInt16LE(i + 14) & 0x3fff;
     const h = buf.readUInt16LE(i + 16) & 0x3fff;
     // (repainted at native resolution, X-16 2026-10-29: 1302 tall, as the middle strips; seamless, so a little narrower than 2.03x)
-    assert.equal(h, 1302, stem);
-    assert.ok(w >= 2100 && w <= 2800, `${stem}: ${w} wide`);
+    // (ONE HAS A SIZE OF ITS OWN, pinned to the pixel and asked of the lead, 12-25: 8-6's night. A phone turned sideways sees more than one ordinary strip's width of it at once, for nothing stands before it there, so it is
+    //  four halves long and no two alike (tools/art/w8/glidesky.py), at three quarters: fewer pixels than the widest strip allowed here)
+    if (stem === 'w8glide') { assert.deepEqual([w, h], [2931, 976]); assert.ok(w * h < 2800 * 1302); }
+    else { assert.equal(h, 1302, stem); assert.ok(w >= 2100 && w <= 2800, `${stem}: ${w} wide`); }
     // its world's middle and near strips are the ones it borrows
     assert.ok(fs.existsSync(new URL(`../assets/backdrops/w${/^w(\d+)/.exec(stem)![1]}-mid.webp`, import.meta.url)));
   }

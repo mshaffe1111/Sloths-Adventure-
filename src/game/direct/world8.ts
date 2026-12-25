@@ -14,11 +14,11 @@ import { LEVEL_84 } from './level84.ts';
 
 // (8-5's import, ENG-W5F)
 
-// (8-6's import, ENG-SWIM)
+import { LEVEL_86 } from './level86.ts'; // (ENG-SWIM)
 
-// (8-7's import, ENG-W6HERD)
+import { LEVEL_87 } from './level87.ts';
 
-// (8-8's import, ENG-W6LIGHTS)
+import { LEVEL_88 } from './level88.ts';
 
 // (8-9's import, ENG-W6BASKET)
 
@@ -35,14 +35,18 @@ export const WORLD_8: readonly DirectLevel[] = [
 
   // (8-5: LEVEL_85, here)
 
-  // (8-6: LEVEL_86, here)
+  LEVEL_86,
 
-  // (8-7: LEVEL_87, here)
+  LEVEL_87,
 
-  // (8-8: LEVEL_88, here)
+  LEVEL_88,
 
   // (8-9: LEVEL_89, here)
 
   // (8-10: LEVEL_810, here)
 
 ];
+// (ENG-LIGHT, the lead 12-25) every level of this world is drawn lean (lean.ts), as World 7's are: 8-2 and 8-4 were over the measure upright without it, 1.4 and 1.25 of 4-3, and are 0.75 and 0.85 with it.
+// A SMALL FIGURE WITH A FINE OUTLINE, drawn from a picture several times its size, asks for the finest filter itself, inside its own save and restore: `ctx.imageSmoothingQuality = 'high'` (8-2's hanging
+// flower and its tapir, the stone sentries, Pokey). Through the plain one its edge stands jagged. It costs next to nothing, it is small; a sky or a tree as high as the screen never does it.
+for (const l of WORLD_8) for (const q of l.layouts) q.normal.lean = q.easy.lean = true;

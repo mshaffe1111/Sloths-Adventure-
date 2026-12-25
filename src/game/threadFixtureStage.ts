@@ -82,6 +82,7 @@ import { CRACK_TOY, crackToyLayout, WAVE_CRACK_TOY, crackWaveLayout } from './di
 import { LEVEL_74, WORDS_74, level74Layout } from './direct/level74.ts'; // (DIRECT-58)
 import { CATCH_TOY, catchToyLayout, LEAN_TOY, leanToyLayout } from './direct/leanHarness.ts'; // ENG-W6HERD
 import { BRINK_TOY, brinkToyLayout } from './direct/brinkHarness.ts'; // ENG-W6HERD
+import { sleepFrom, SLEEP_TOY, sleepFixture } from './direct/sleepwalkHarness.ts'; // ENG-W6HERD
 import { build71, LEVEL71_TOY } from './direct/level71.ts';
 import { OPEN_DOOR_TOY, openDoorLayout } from './direct/openDoorHarness.ts';
 import { litWordToyLayout, WORDS_TOY } from './direct/litWordHarness.ts'; // ENG-W6HERD
@@ -146,6 +147,7 @@ import { DOT_PLACE_TOY, dotPlaceToyLayout, DOT_PLACE_WORDS } from './direct/dotP
 import { LEAF_WORDS, PULL_TOY, pullToyLayout, ROOF_TOY, roofToyLayout } from './direct/roofLeafHarness.ts'; // (ENG-W6LEAF)
 import { CEILING_TOY, CEILING_WORDS, ceilingToyLayout } from './direct/ceilingHarness.ts'; // (ENG-W6LIGHTS)
 import { HOME_TOY, HOME_WORDS, homeFlowersToyLayout } from './direct/homeFlowersHarness.ts'; // (DIRECT-68)
+import { SWOOP_BREATH_TOY, SWOOP_LAND_TOY, SWOOP_LEVEL_TOY, SWOOP_ON_TOY, SWOOP_PAINT_TOY, SWOOP_SIX_TOY, SWOOP_TOY, SWOOP_TURNS_TOY, SWOOP_WORDS, swoopToyLayout } from './direct/swoopHarness.ts'; // (ENG-SWIM)
 import { NIGHT_TREE_TOY, NIGHT_TREE_WORDS, nightTreeToyLayout } from './direct/nightTreeHarness.ts'; // (ENG-W6LIGHTS)
 import { CROWNS_TOY, layout73, WORDS_73 } from './direct/level73.ts'; // (DIRECT-61)
 import { CHAIR_WALL_TOY, CHAIR_WALL_WORDS, chairWallToyLayout } from './direct/chairWallHarness.ts'; // (ENG-W6LIGHTS)
@@ -482,6 +484,14 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   pulltogether: { id: PULL_TOY, layout: pullToyLayout, from: '6-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...LEAF_WORDS.pull }, qa: true }, // (ENG-W6LEAF)
   ceiling: { id: CEILING_TOY, layout: ceilingToyLayout, from: '7-2', cfg: { asides: false, miniIndex: 2, objectiveType: 'sprint', ...CEILING_WORDS }, qa: true }, // (ENG-W6LIGHTS)
   'home-flowers': { id: HOME_TOY, layout: homeFlowersToyLayout, from: '8-8', cfg: { asides: false, miniIndex: 4, objectiveType: 'sprint', travel: 'stay', ...HOME_WORDS }, qa: true }, // (DIRECT-68)
+  swoop: { id: SWOOP_TOY, layout: (s) => swoopToyLayout(s), from: '8-6', cfg: { asides: false, miniIndex: 6, objectiveType: 'sprint', ...SWOOP_WORDS }, qa: true }, // (ENG-SWIM)
+  'swoop-painted': { id: SWOOP_PAINT_TOY, layout: (s) => swoopToyLayout(s, 'painted'), from: '8-6', cfg: { asides: false, miniIndex: 6, objectiveType: 'sprint', ...SWOOP_WORDS }, qa: true }, // (ENG-SWIM)
+  'swoop-six': { id: SWOOP_SIX_TOY, layout: (s) => swoopToyLayout(s, 'six'), from: '8-6', cfg: { asides: false, miniIndex: 6, objectiveType: 'sprint', ...SWOOP_WORDS }, qa: true }, // (ENG-SWIM)
+  'swoop-breath': { id: SWOOP_BREATH_TOY, layout: (s) => swoopToyLayout(s, 'breath'), from: '8-6', cfg: { asides: false, miniIndex: 6, objectiveType: 'sprint', ...SWOOP_WORDS }, qa: true }, // (ENG-SWIM)
+  'swoop-turns': { id: SWOOP_TURNS_TOY, layout: (s) => swoopToyLayout(s, 'turns'), from: '8-6', cfg: { asides: false, miniIndex: 6, objectiveType: 'sprint', ...SWOOP_WORDS }, qa: true }, // (ENG-SWIM)
+  'swoop-level': { id: SWOOP_LEVEL_TOY, layout: (s) => swoopToyLayout(s, 'level'), from: '8-6', cfg: { asides: false, miniIndex: 6, objectiveType: 'sprint', ...SWOOP_WORDS }, qa: true }, // (ENG-SWIM)
+  'swoop-land': { id: SWOOP_LAND_TOY, layout: (s) => swoopToyLayout(s, 'land'), from: '8-6', cfg: { asides: false, miniIndex: 6, objectiveType: 'sprint', ...SWOOP_WORDS }, qa: true }, // (ENG-SWIM)
+  'swoop-on': { id: SWOOP_ON_TOY, layout: (s) => swoopToyLayout(s, 'on'), from: '8-6', cfg: { asides: false, miniIndex: 6, objectiveType: 'sprint', ...SWOOP_WORDS }, qa: true }, // (ENG-SWIM)
   'night-tree': { id: NIGHT_TREE_TOY, layout: nightTreeToyLayout, from: '8-8', cfg: { asides: false, miniIndex: 8, objectiveType: 'sprint', ...NIGHT_TREE_WORDS }, qa: true }, // (ENG-W6LIGHTS)
   // (the whole of 7-3, till it takes its own number in the registry; DIRECT-61)
   crowns: { id: CROWNS_TOY, layout: (s) => layout73(s), from: '7-3', cfg: { asides: false, miniIndex: 3, objectiveType: 'sprint', name: WORDS_73.name, description: WORDS_73.goal }, qa: true },
@@ -609,6 +619,7 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   lean: { id: LEAN_TOY, layout: leanToyLayout, from: '7-1', cfg: { travel: 'right', asides: false } },
   catch: { id: CATCH_TOY, layout: catchToyLayout, from: '7-1', cfg: { travel: 'right', asides: false } },
   words: { id: WORDS_TOY, layout: litWordToyLayout, from: '7-1', cfg: { travel: 'right', asides: false } }, // ENG-W6HERD
+  sleepwalk: { id: SLEEP_TOY, layout: (s) => sleepFixture(s), get from() { return sleepFrom(); }, cfg: { objectiveType: 'sprint', name: 'The Tallest Tree', noTrail: true, goalWords: 'get them all to\u00a0bed', targetCount: 0, travel: 'stay', asides: false } },
   brink: { id: BRINK_TOY, layout: brinkToyLayout, from: '7-1', cfg: { travel: 'right', asides: false } },
   // (DIRECT-64: 7-1 whole, one road in gray; its door is back over the climb, so it travels up, as 6-4)
   road71: { id: LEVEL71_TOY, layout: (s) => build71(s), from: '7-1', cfg: { asides: false, travel: 'up' }, qa: true },

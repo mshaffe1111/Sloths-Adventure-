@@ -44,6 +44,8 @@ export interface StageSpec {
   /** no clock behind it: the third star is not for a run (rules.ts calculateLevelStars) but for what the level itself can give, which its piece says (StagePiece.star); no piece says so: for hearts and
    *  lives alone. For a level that is quiet or slow on purpose (the lead, 12-25) */
   untimed?: true;
+  /** no trail in the HUD (types.ts LevelConfig.noTrail) */
+  noTrail?: true;
 }
 
 const S = (type: StageSpec['type'], name: string, desc?: string, goal?: number): StageSpec => ({ type, name, desc, goal });
@@ -198,9 +200,11 @@ export const STAGE_PLAN: Record<number, StageSpec[]> = {
     // (8-4 is a direct level (direct/level84.ts), out and home again; its words and its star the lead's, 12-25)
     { ...S('sprint', 'Lights Out', "A jar of lights, and it's past their bedtime."), travel: 'stay', end: 'take the lights home\u00a0to\u00a0bed', untimed: true },
     S('vine_runner', 'Next Branch', 'Next branch, then the one after.'),
-    S('sprint', 'Glide by Moonlight', 'Glide from tree to tree by moonlight.'),
-    S('ascent', 'The Tallest Tree', 'Climb the tallest tree to see the way ahead.'),
-    S('purge', 'Night Hunters', 'Drive off the night hunters.'),
+    { ...S('sprint', 'Glide by Moonlight', "Don't wake anybody."), end: "don't wake anybody", untimed: true }, // (its third star: nobody woken, SwoopPiece.star)
+    // (direct/level87.ts: it ends by itself, when Dot is in bed with the seven)
+    { ...S('stealth', 'The Tallest Tree', 'Get the little sleepwalkers home to bed.'), travel: 'stay', end: 'get them to\u00a0bed', untimed: true, noTrail: true, asides: false },
+    // (8-8 is a direct level, direct/level88.ts: three trees put to bed, and it ends by itself when he sleeps; its third star is for the petals that hop out of the beds)
+    { ...S('stealth', 'Light Sleepers', 'The whole tree is up. Put them all to bed.'), untimed: true, travel: 'stay', end: 'put the whole tree to\u00a0bed' },
     S('gauntlet', "Monarch's Wood", "Fight through the Monarch's wood and reach the shrine."),
   ],
   9: [

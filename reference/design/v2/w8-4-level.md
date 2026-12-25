@@ -57,6 +57,13 @@ How bright our night sets are (0 black, 1 white; the whole strips, moon and all)
 - Journal: SCOUT-W7's better line in `w8-words.md`: "I was glad I'd left a few flowers."
 - The seventh light sleeps at the bottom of the jar and nobody mentions it.
 
+## In its place (12-25)
+`src/game/direct/level84.ts` lays it, `pieces/homeFlowersPiece.ts` plays it, `homeWords.ts` holds Dot's lines. The old Lantern Run is gone with all it alone used. Stills: `reference/qa-reports/DIRECT-84/join/`.
+- **Ends** by itself, home at the gate. **Third star:** he gave the cold flower by the road a light; the card says "You gave one away." Tested both ways.
+- **No heart and no life can be lost here.** Dropped into every gap of both roads, out and home, on both settings (`directLevel84.test.ts`; a hit planted in the same test is seen). So it has no flags: closed halfway, it begins again at the gate.
+- **The bar at the top** follows the whole road, out and home and out and home, and never runs back.
+- **Dot's help for the lost** is the piece's own: the house's watch would count every place as reached in the first step, for the road ends where it begins. It counts what he does and how far he has come, and is silent while a flower carries him.
+
 ## Words for the real stage (12-25; RULED by the lead: every first choice)
 | Where | First choice | Second |
 |---|---|---|

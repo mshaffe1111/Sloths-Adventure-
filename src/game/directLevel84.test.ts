@@ -12,6 +12,8 @@ import { setDifficulty } from './difficulty.ts';
 import { stageBackdropStem } from './stageBackdrops.ts';
 import { HOME_SAYS, Lost, nextPlace } from './homeWords.ts';
 import { dirOf, HOME, homeFaults } from './homeFlowers.ts';
+import { helpAllows } from './dotGuideHelp.ts';
+import { engineGuideLine } from './dotLines.ts';
 import { praiseFor } from '../components/stageSummary.ts';
 import type { StageStats } from './badges.ts';
 import { RealPlay } from './realPlay.ts';
@@ -19,6 +21,8 @@ import { waterOf, type HomeFlowersPiece } from './pieces/homeFlowersPiece.ts';
 
 const SETTINGS = ['normal', 'easy'] as const;
 type Inside = { pieces: Array<{ kind: string }>; platforms: Array<{ type: string; x: number; y: number; width: number; height: number }>; currentStage: { homeFlowers?: unknown; fallPrice?: unknown }; guide(text: string, s?: number, o?: { lost?: { key: string } }): void };
+/** she speaks of being lost on every setting of hers but Quiet */
+test('her lines for who is lost pass her own setting', () => { for (const say of Object.values(HOME_SAYS)) assert.ok(helpAllows(engineGuideLine(say, '8-4', { lost: { key: 'struggle:lost:x:1' } } as never)!, 'reminders', new Set()), say); });
 function play(setting: 'normal' | 'easy') {
   setDifficulty(setting); const rp = new RealPlay('8-4', 1); rp.safe = false; rp.useRealInput(); const e = rp.e as unknown as Inside, said: Array<{ t: string; lost: boolean }> = [], was = e.guide.bind(e);
   e.guide = (t, s, o) => { said.push({ t, lost: !!o?.lost }); was(t, s, o); }; for (let i = 0; i < 20; i++) rp.frame({});
