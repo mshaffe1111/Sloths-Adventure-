@@ -33,5 +33,6 @@
 
 `fdea0c83599f2366a55d36a711a7c07a98d6f779`. **The gray pipe is gone. May Matt have it: yes.**
 What I called an arm is now plainly her tail: painted fur, a brush at its end, and it comes up from under her own blanket and lays the leaf on the armadillo (`look3-the-tail.jpg`, phone sharpness).
-Played on Normal, start to end, upright and sideways. The owl, the cat's face, the armadillo, the leaf on the nest and the feather are all right there too. Not replayed on this version: Easy. In the two files I read of the four that changed since the last one there is only drawing.
-Still open, none of them a reason to wait: from the ground, walking at the pretender does nothing; on Easy the monkey gives no leaf to a child who goes gently.
+Played on Normal, start to end, upright and sideways. The owl, the cat's face, the armadillo, the leaf on the nest and the feather are all right there too. On Easy I played it to this one moment, upright and sideways: the same tail, just as good (`look3-the-tail-easy.jpg`). In the two files I read of the four that changed since the last one there is only drawing.
+Still open, none of them a reason to wait: from the ground, walking at the pretender does nothing.
+**Put right:** I wrote above that on Easy the monkey gives no leaf. Twice today she did, once with only one eye open (he had jumped beside her) and once wide awake (he had walked to and fro). The two times she gave none, I had walked up and stood close against her bed. So it is sometimes, not always; I do not know what decides it.
