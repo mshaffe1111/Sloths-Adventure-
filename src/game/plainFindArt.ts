@@ -17,8 +17,8 @@ export const PLAIN_FRAMES = {
   bear: { w: 104, h: 104, what: 'a small worn toy bear, sitting, one eye sewn, a pale light round it', painted: { name: 'teddy', size: 60, lies: 0, down: 0, still: true } },
   /** (bowArt.ts: the same bow he saw in the carving. On the floor, so it does not sway) */
   ribbon: { w: 96, h: 96, what: 'a blue ribbon tied in a bow, two loops, a knot and two short tails, a pale light round it', still: true },
-  /** (A STAND-IN, never to ship: ART-W6 paints it, 12-25. Caught on a twig, it stirs in the wind) */
-  map: { w: 84, h: 84, what: 'a map the size of a leaf, one tree circled over and over, a pale light round it' },
+  /** (painted: ART-W6, reference/art/w8-dot/map.py on t-art-w6. Caught on a splinter by its upper left corner, it stirs in the wind) */
+  map: { w: 84, h: 84, what: 'a small folded map, one tree circled over and over, a pale light round it', painted: { name: 'dot-map', size: 44, lies: 0, down: 0, still: true, pin: [-19, -20] } },
 } as const;
 export type PlainFrame = keyof typeof PLAIN_FRAMES;
 const DENSITY = 2, INK = '#2a3134';
@@ -28,11 +28,7 @@ const light = (g: G, w: number, h: number, strong = 1) => {
   g.fillStyle = l; g.fillRect(0, 0, w, h);
 };
 const PAINT: Record<PlainFrame, (g: G, w: number, h: number) => void> = {
-  map(g, w, h) {
-    light(g, w, h, 1.1); g.translate(w / 2, h / 2); g.rotate(-0.22); g.lineJoin = g.lineCap = 'round';
-    g.beginPath(); g.moveTo(0, -22); g.quadraticCurveTo(20, -14, 15, 8); g.quadraticCurveTo(9, 20, 0, 23); g.quadraticCurveTo(-10, 19, -15, 7); g.quadraticCurveTo(-19, -13, 0, -22); g.fillStyle = '#e9dcae'; g.fill(); g.lineWidth = 2.6; g.strokeStyle = INK; g.stroke();
-    g.lineWidth = 1.5; g.strokeStyle = '#8a6a3c'; for (const r of [5.5, 7, 8.5]) { g.beginPath(); g.ellipse(2, 1, r, r * 0.86, r, 0, 7); g.stroke(); } g.beginPath(); g.moveTo(2, 4); g.lineTo(2, -2); g.stroke();
-  },
+  map(g, w, h) { light(g, w, h, 1.1); const q = PLAIN_FRAMES.map.painted; g.translate(w / 2, h / 2); drawPickup(g, q.name, q.size, q.lies); },
   /** (the small cut-out's own ink line is ragged: a whole one goes under it, of its own shape) */
   rattle(g, w, h) {
     light(g, w, h, 1.45);
@@ -92,6 +88,7 @@ export function drawPlainFind(ctx: G, item: Collectible, time: number): void {
     ctx.save();
     ctx.translate(0, q.down);
     ctx.rotate(shake);
+    if ('pin' in q) { ctx.translate(q.pin[0], q.pin[1]); ctx.rotate(0.07 * Math.sin(time * 1.7 + item.id) + 0.05 * Math.sin(time * 4.3)); ctx.translate(-q.pin[0], -q.pin[1]); }
     ctx.drawImage(c, -f.w / 2, -f.h / 2, f.w, f.h);
     ctx.restore();
     return;
