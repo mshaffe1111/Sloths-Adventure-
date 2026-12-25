@@ -23,6 +23,7 @@ import { FLICKER_ANIM_FPS, FLICKER_ANIM_H, FLICKER_ANIM_UP } from './flickerAnim
 import { SOLDIER_CLIPS } from './soldierClips.ts';
 import { SOLDIER_ANIM, SOLDIER_ANIM_UP, SOLDIER_SEQ } from './soldierAnimData.ts';
 import { photoUrl } from './photos.ts';
+import { PHOTO, photoFit, photoInk } from './photoFit.ts';
 import { plateImage, preloadPlates, releasePlates } from './plates.ts';
 import { drawLivePlate, preloadLivePlates, releaseLivePlates } from './livePlates.ts';
 import { CEL_HD, CEL_K, CELS, drawCel, releaseCels, warmCels } from './storyCels.ts';
@@ -726,8 +727,8 @@ function drawMemoryWash(ctx: CanvasRenderingContext2D, w: number, h: number, t: 
   ctx.restore();
 }
 
-/** an old photograph held up in front of the picture: the scene dims, the card settles in and drifts closer */
-function drawPhotoCard(ctx: CanvasRenderingContext2D, ph: ScenePhoto, w: number, h: number, t: number) {
+/** an old photograph held up in front of the picture: the scene dims, the card settles in and drifts closer; `bottom`: where the words box begins (photoFit.ts) */
+function drawPhotoCard(ctx: CanvasRenderingContext2D, ph: ScenePhoto, w: number, h: number, t: number, bottom?: number) {
   const fade = Math.min(1, t / 0.6);
   ctx.save();
   ctx.fillStyle = `rgba(10, 7, 4, ${0.66 * fade})`;
@@ -741,9 +742,9 @@ function drawPhotoCard(ctx: CanvasRenderingContext2D, ph: ScenePhoto, w: number,
   const cw = pw + padX * 2;
   const chh = ph_ + padTop + padBot;
   const settle = 1 - Math.pow(1 - fade, 3);
-  const drift = 1 + 0.05 * Math.min(t / 9, 1);
-  ctx.translate(w / 2, h * 0.4 + (1 - settle) * 26);
-  ctx.rotate(ph.tilt ?? -0.025);
+  const tilt = ph.tilt ?? -0.025, fit = photoFit(cw, chh, tilt, h, bottom), drift = fit.k * (1 + PHOTO.drift * Math.min(t / 9, 1));
+  ctx.translate(w / 2, fit.y + (1 - settle) * 26);
+  ctx.rotate(tilt);
   ctx.scale(drift * (0.96 + 0.04 * settle), drift * (0.96 + 0.04 * settle));
   ctx.globalAlpha = fade;
   // the card, with a soft shadow
@@ -765,7 +766,7 @@ function drawPhotoCard(ctx: CanvasRenderingContext2D, ph: ScenePhoto, w: number,
   ctx.strokeRect(-pw / 2, -chh / 2 + padTop, pw, ph_);
   if (ph.caption) {
     ctx.fillStyle = '#3b2f22';
-    ctx.font = `italic 24px ${FONT_READ}`;
+    ctx.font = `italic ${photoInk(fit.k)}px ${FONT_READ}`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText(ph.caption, 0, chh / 2 - padBot / 2 + 2);
@@ -1614,7 +1615,7 @@ function drawPlanned(ctx: CanvasRenderingContext2D, scene: StoryScene, t: number
   ctx.save();
   ctx.translate(0, -top);
   if (scene.memory) drawMemoryWash(ctx, w, vh, t);
-  if (scene.photo) drawPhotoCard(ctx, scene.photo, w, vh, t);
+  if (scene.photo) drawPhotoCard(ctx, scene.photo, w, vh, t, plan.o.free?.bottom);
   if (scene.card) drawEndCard(ctx, scene.card, w, vh, feetMax, t);
   paintFinish(ctx, w, vh, scene.mood);
   // cinematic vignette (baked once per size: PERFORMANCE-RULES §2.3)
