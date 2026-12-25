@@ -127,6 +127,8 @@ export interface PlayerState {
   drawDx?: number;
   /** he hangs by his hands from a stem that leans this far (radians; a piece holds him there: pieces/dreamPiece.ts), drawn as on a vine */
   grips?: number;
+  /** ... and yawns as he hangs there, so far through it (0 to 1; heroClips.ts yawnFrame) */
+  yawns?: number;
   /** no ground shadow under him this frame (World 5: on a trolley's seat, narrower than the shadow: w5Play.ts) */
   noShadow?: boolean;
   /** the level top he stands on, when his shadow is to keep to it (World 5; polish.ts topRun, set by engine.ts as he is drawn) */

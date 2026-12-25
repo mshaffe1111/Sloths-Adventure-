@@ -127,6 +127,9 @@ function frameOf(name: string, i: number): ClipFrame | null {
   return { img, name: `${name}#${k}`, f: { x: (k % c.cols) * c.w, y: Math.floor(k / c.cols) * c.h, w: c.w, h: c.h, ax: c.ax, ay: c.ay, hx: c.ax } };
 }
 
+/** HIS YAWN WITH BOTH HANDS UP, as he holds on to something over him (8-2: the first flower; dreamPiece.ts says how far through, 0 to 1): the middle of the painted yawn, and back; null: not in yet */
+export function yawnFrame(u: number): ClipFrame | null { void load('idle-yawn'); return u <= 0 || u >= 1 ? null : frameOf('idle-yawn', Math.round(u < 0.75 ? 29 + 14 * (u / 0.75) : 43 - 10 * ((u - 0.75) / 0.25))); }
+
 /** when he came to a ledge's end facing the drop (game seconds, -1 not there), and whether he was still stepping back then */
 let edgeAt = -1;
 let edgeStep = false;

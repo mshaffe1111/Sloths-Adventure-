@@ -23,8 +23,12 @@ Toy: `python3 tools/testlink/build.py --toy w82`. The paint: `reference/art/w8-b
 - By touch, whole plays in real time, on 4adb2d72b (since then only the pictures of him at the door changed): upright 147 s with the find, 1 fall; sideways 134 s, 2 falls; both won, no page error. On the build before, Easy upright 141 s, sideways 165 s with the find; both won.
 - Drawing: 6.1 screens a frame at the most (by the door, upright; 7.5 allowed), no gradient made in a frame. Counted at four places, both ways up; not on the mountain.
 
+## Since then: the bell, his yawn, petals, flags, Dot's feather, the firefly
+`bell-and-yawn.jpg`. The pink bell with World 8's note stands on the fifth bough. At the first flower he yawns with both hands in it (the middle of our own idle-yawn), and Dot after him; till his yawn is widest (1.15 s) lifting the thumb opens nothing. 20 petals, each in one world only; a quick hand takes 16 to 18 on its way. Four flags, awake only. Dot has lost a feather of her tail. The letters are in the game's own type.
+Times now, by the computer's hands: quick 113 to 125 s, ordinary 124 to 141 s, Easy 136 to 157 s. The reading of the note is not in them, and the toy does not open it.
+
 ## Not checked, not in it
-A phone; the full suite; the slow gates; sounds by ear. The pictures are not in the master catalog yet. Still by script: the firefly to find, "Z!" and "!", the rolls of fur he climbs on, the eye that opens. Not in the level: the pink bell with its note, flags, petals, Dot's missing feather, his own yawn.
+A phone; the full suite; the slow gates; sounds by ear. The pictures are not in the master catalog yet. The mountain's picture is not good enough (the lead, 1:59 PM): ART-W6 paints him, the fur steps, the lid and the eye.
 
 ---
 ## Older: the whole level in gray (DIRECT-65, 12-25, 12:26 PM ET)

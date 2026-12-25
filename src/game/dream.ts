@@ -26,6 +26,8 @@ export interface DreamRow {
   bare?: true;
   /** in paint (pictures/dreamArt.ts), not in gray; and where somebody small lives in the wood beside the way (x, y) */
   painted?: true;
+  /** its petals: where each floats, and in which world it is there at all (the stage's own petals, by their x) */
+  petals?: ReadonlyArray<readonly [x: number, y: number, world: 'awake' | 'dream']>;
   nooks?: ReadonlyArray<readonly [number, number]>;
   /** he begins hanging on this bloom, no thumb needed */
   opens?: number;
@@ -61,6 +63,8 @@ export const DREAM = {
   /** a thumb back: the other world is in the flower again (s) */
   back: 0.2,
   /** from its head to his feet (px); caught within this far across, up and down */
+  /** the very first time he takes hold he yawns: from when to when (s); till it is widest a thumb lifted opens nothing */
+  yawn: { from: 0.35, to: 2.1, wide: 1.15 },
   arm: 102, near: 60, /** (whoever leaps over it touches it with his feet and belly: that is caught too, or he sails past the only way on) */ above: 146, below: 70,
   /** a thumb that never lifts: he nods off all the same (s) */
   rests: 14,

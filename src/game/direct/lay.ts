@@ -196,7 +196,8 @@ export interface PatienceRow {
 
 /** (petals in a row stand 150+ px apart: petals.ts ROW_GAP, the game's rule against solid rows) */
 /** a petal floats this far over its floor (px), a heart this far, the shrine this far */
-const PETAL_UP = 34, HEART_UP = 46, SHRINE_UP = 30;
+export const PETAL_UP = 34;
+const HEART_UP = 46, SHRINE_UP = 30;
 /** a fern to stop in is this wide (px): taller than Pokey, so he is covered in it (w3Art.ts) */
 export const FERN_W = 170;
 /** a sleeping glowworm's reach and a patch's hang under its root (px) */

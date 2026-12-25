@@ -389,3 +389,16 @@ test('set back, he is never made to wake over nothing for ever: at every flower,
     assert.ok(feet, `flower ${i}, ${w}: he falls for ever (${t.h.falls} falls)`);
   }
 });
+test('8-2, its petals, its bell and its flags: each petal in one world only; the bell is on the way; never more than two screens without a petal, but in the last dream', () => {
+  const t = level(), T = (t.h as unknown as { things: { petals: Array<{ it: { x: number; y: number; hidden?: boolean; collected: boolean }; in: string }>; bell?: { collected: boolean }; flags: Array<{ closed?: boolean; reached: boolean }> } }).things, W = t.h as unknown as { set(host: unknown, w: string): void };
+  assert.ok(T.petals.length === t.h.row.petals!.length && T.petals.length >= 18 && T.bell && T.flags.length === 4);
+  for (const w of ['dream', 'awake'] as const) { W.set(t.sim.e, w); assert.ok(T.petals.every((q) => !!q.it.hidden === (q.in !== w)) && T.flags.every((f) => !!f.closed === (w !== 'awake'))); }
+  const xs = T.petals.map((q) => q.it.x).sort((a, b) => a - b); xs.forEach((x, i) => { if (i) assert.ok(x - xs[i - 1] < 1680, `${xs[i - 1]} to ${x}`); });
+  let P = T, got = 0; for (const [fork, past] of [['waits', 'high'], ['find', 'low']] as const) { const q = dreamWalk({ late: 0.15, off: 10, fork, past, seed: 11 }, 'normal', 260, 'level', (_t, H) => { P = (H as unknown as { things: typeof T }).things; }); assert.ok(q.won && P.bell!.collected && P.flags.every((f) => f.reached), 'he went by the bell or a flag'); got = Math.max(got, P.petals.filter((o) => o.it.collected).length); }
+  assert.ok(got >= 11 && got < T.petals.length, `${got} petals lie on his way`);
+});
+test('the first flower: he yawns with both hands in it, and till his yawn is widest a thumb lifted opens nothing; at no other flower', () => {
+  const t = level(), p = t.sim.p as unknown as { yawns?: number }; t.sim.stand(3390, 3498); t.h.hangs = { i: 0, t: 0, bend: 0 }; t.run(1); assert.ok(p.yawns! > 0.2 && t.h.off === 0);
+  t.run(0.5); assert.ok(t.h.off > 0); t.run(3); assert.ok(t.h.world === 'dream' && p.yawns === undefined);
+  t.h.hangs = { i: 1, t: 0, bend: 0 }; t.run(0.8); assert.equal(p.yawns, undefined);
+});

@@ -235,3 +235,10 @@ export function who(c: G, x: number, ground: number, s: number, long: number) {
   const u = Math.min(s, long - s), k = u <= 0 ? 0 : u < 0.2 ? 1 : u < 0.42 ? 2 : 3;
   HIM_SHEET.put(c, 'who', x, ground); HIM_SHEET.put(c, (['eyes0', 'eyes1', 'eyes2', 'eyes3'] as const)[k], x, ground);
 }
+/** DOT on her bough, a feather of her tail gone: wings folded, or her beak wide open */
+export const dot = (c: G, x: number, y: number, yawns: boolean) => HIM_SHEET.put(c, yawns ? 'dot_yawn' : 'dot_shut', x, y);
+/** the firefly there is to find; found, it flies along by him, smaller */
+export function firefly(c: G, x: number, y: number, t: number, small: boolean) {
+  S.put(c, 'warm', x, y, false, (small ? 0.42 : 0.72) + 0.06 * Math.sin(t * 3.1), 0.8 + 0.2 * Math.sin(t * 2.3));
+  c.save(); c.translate(x, y); c.rotate(0.18 * Math.sin(t * 2.1)); c.scale((small ? 0.62 : 1) * (0.8 + 0.2 * Math.abs(Math.sin(t * 16))), small ? 0.62 : 1); HIM_SHEET.put(c, 'firefly', 0, 0); c.restore();
+}

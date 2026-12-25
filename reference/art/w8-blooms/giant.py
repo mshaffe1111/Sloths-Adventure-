@@ -34,6 +34,11 @@ P = [('giant', o, 0, 0, 1), ('bankB', bank((150, 196, 170), (206, 232, 196), Fal
 # the last sleeper, and who sits in the old tree behind the door (ART-W6, 13a6f6bbd, reference/art/w8-small/cut)
 sm = lambda n, k: (lambda q: q.resize((round(q.width * k), round(q.height * k)), Image.LANCZOS))(Image.open(f'{small4}/{n}.webp').convert('RGBA'))
 P += [('who', sm('who', .75), -350, -616, 1.5)] + [(f'eyes{k}', sm(f'who-{f}', 2 / 3), -95, -388, 2) for k, f in enumerate(('shut', 'sleepy', 'half', 'open'))] + [(n, sm(f, 2 / 3), -60, -128, 2) for n, f in (('beetle1', 'beetle-asleep'), ('beetle2', 'beetle-asleep2'), ('beetleUp', 'beetle-awake'))]
+# DOT, a feather short: the lower feather of her tail is gone (her own picture, characters/dot-perch-atlas.webp: wings folded, and her beak open); and the firefly there is to find (props-made/w8c.webp, off its leaf)
+bird = Image.open(repo + '/src/assets/characters/dot-perch-atlas.webp').convert('RGBA')
+for n, (bx, by), dy in (('dot_shut', (264, 210), 0), ('dot_yawn', (264, 0), 6)):
+    q = bird.crop((bx, by, bx + 264, by + 210)); cut_ = Image.new('L', (1056, 840), 255); ImageDraw.Draw(cut_).polygon([(v * 4, (w_ + dy) * 4) for v, w_ in ((188, 157), (203, 152.5), (213, 154), (226, 162), (241, 168.5), (262, 178), (262, 192), (225, 190), (188, 172))], fill=0); q.putalpha(ImageChops.multiply(q.getchannel('A'), cut_.resize(q.size, Image.LANCZOS))); P.append((n, q, -40, -66, 264 / 84))
+fly = np.asarray(Image.open(repo + '/src/assets/w6to10/props-made/w8c.webp').convert('RGB').crop((836, 150, 906, 224))).astype(float); k_ = np.clip((np.minimum(fly[..., 0], fly[..., 1]) - 128) / 60, 0, 1) * np.clip((fly[..., 1] - fly[..., 2]) / 40, 0, 1); fly = Image.fromarray(np.dstack([np.clip(fly * 1.04, 0, 255), k_ * 255]).astype('uint8'), 'RGBA'); fly = fly.crop(fly.getbbox()); P.append(('firefly', fly, -fly.width / 4, -fly.height / 4, 2)); print('firefly', fly.size)
 rows = []; x = 0
 for q in P: # (the small ones side by side)
     if rows and x + q[1].width <= 1760 and q[1].height <= rows[-1][0] and q[0][:4] == rows[-1][1][:4]: rows[-1][2].append((q, x))

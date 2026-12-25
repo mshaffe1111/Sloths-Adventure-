@@ -3,11 +3,14 @@
  * full, the other as a thin line; while his hands are off, the other one grows out of the flower in a ring. Names no stage.
  */
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
-import type { Platform } from '../types.ts';
+import type { Collectible, Platform } from '../types.ts';
 import { sound } from '../audio.ts';
 import { FreshThumb, setBackX } from '../freshThumb.ts';
 import { breathe, count, DREAM, HILL, letGo, petals, TAPIR, under, type Bloom, type Bough, type DreamLaid, type World } from '../dream.ts';
 
+import { FONT_DISPLAY, FONT_UI } from '../fonts.ts';
+import { drawCheckpointArt } from '../stageArt.ts';
+import { drawCollectible } from '../vectorArt.ts';
 import * as art from '../pictures/dreamArt.ts';
 
 type Ctx = CanvasRenderingContext2D;
@@ -53,7 +56,8 @@ export class DreamPiece implements StagePiece {
   may: ((i: number) => boolean) | null = null;
   /** (the same) how open the flower he hangs in stands, 0 to 1: when it is time is the owner's; unset, dream.ts petals */
   ripe: number | null = null;
-  constructor(readonly row: DreamLaid, host: PieceHost, private readonly out: readonly [number, number], /** the level's door is there only while he is awake */ private readonly doorIs: (there: boolean) => void) {
+  constructor(readonly row: DreamLaid, host: PieceHost, private readonly out: readonly [number, number], /** the level's door is there only while he is awake */ private readonly doorIs: (there: boolean) => void,
+    /** the level's own petals, bell and flags: each is in one world only, and this piece draws it there */ private readonly things: { petals: ReadonlyArray<{ it: Collectible; in: 'awake' | 'dream' }>; bell?: Collectible; flags: ReadonlyArray<{ x: number; y: number; reached: boolean; closed?: boolean }> } = { petals: [], flags: [] }) {
     this.fresh = new FreshThumb(host);
     if (row.hill) art.HIM_SHEET.load();
     this.tapir = row.tapir ? { x: row.tapir.x, y: row.tapir.floor, vx: 0, vy: 0, lies: 9, face: -1 } : null;
@@ -72,6 +76,7 @@ export class DreamPiece implements StagePiece {
   private set(host: PieceHost, w: World) {
     this.world = w;
     this.doorIs(w === 'awake' && !this.owed() && !this.blocks());
+    for (const q of this.things.petals) q.it.hidden = q.in !== w; for (const f of this.things.flags) f.closed = w !== 'awake';
     for (const k of ['awake', 'dream', 'hill'] as const) for (const id of this.row.ids[k]) this.plat(host, id).broken = k !== w;
     if (this.row.lidId !== null) this.plat(host, this.row.lidId).broken = w !== 'hill';
     if (this.row.tapirId !== null) {
@@ -169,7 +174,7 @@ export class DreamPiece implements StagePiece {
       const h = this.hangs, was = this.off, on = !!host.glass?.().on && h.t < DREAM.rests;
       h.t += dt;
       h.bend += ((host.steer ?? 0) - h.bend) * Math.min(1, dt * 6);
-      this.off = count(this.off, !on, this.need(), dt);
+      this.off = this.row.dot?.at === h.i && !this.doors && h.t < DREAM.yawn.wide ? 0 : count(this.off, !on, this.need(), dt);
       if (was === 0 && this.off > 0) sound.playKnock();
       if (this.off >= this.need()) this.goThrough(host);
     } else {
@@ -236,7 +241,7 @@ export class DreamPiece implements StagePiece {
     this.set(host, to);
     this.hangs = null; this.off = 0; this.doors++; this.free = 0.7; this.spent = i; this.stood = null; this.ups = 0;
     this.wash = 0.001; this.from = { x: q.x, y: q.y };
-    p.grips = undefined;
+    p.grips = p.yawns = undefined;
     Object.assign(p, { vx: 0, vy: 40, grounded: false });
     // (a low flower, and it lies right under it: he wakes on its back, not in its belly)
     this.upOn(host, 24);
@@ -371,7 +376,7 @@ export class DreamPiece implements StagePiece {
     // (the very first flower keeps him till he has slept once: who only hops would never see it, and there is nothing else to do there but fall)
     if (p.vy < -100 && !this.row.blooms[h.i].beetle && (this.doors > 0 || this.row.opens === undefined)) {
       // (a flick: he is off it, the way his thumb steers)
-      this.hangs = null; this.off = 0; this.free = 0.6; this.spent = h.i; p.grips = undefined;
+      this.hangs = null; this.off = 0; this.free = 0.6; this.spent = h.i; p.grips = p.yawns = undefined;
       // (a small hop off, and no second one in the air: a flower is a door, never a step to what is too high)
       p.vx = (host.steer || 0) * 210; p.vy = -230; p.jumpsLeft = 0;
       this.log.push({ t: host.t, what: 'hops off', at: h.i });
@@ -380,11 +385,13 @@ export class DreamPiece implements StagePiece {
     const q = this.row.blooms[h.i], u = this.through(), a = 0.1 * h.bend + 0.05 * Math.sin(host.t * 1.9), slip = u > 0.75 ? ((u - 0.75) / 0.25) ** 2 * 16 : 0;
     Object.assign(p, { x: q.x + 14 * h.bend + Math.sin(a) * DREAM.arm, y: q.y + Math.cos(a) * DREAM.arm + slip, vx: 0, vy: 0, drawDx: 0, grounded: true, grips: a });
     if (host.steer) p.facing = host.steer;
+    // (the very first flower: he yawns with both hands in it; and Dot after him)
+    const Y = DREAM.yawn, y = this.row.dot?.at === h.i && !this.doors ? (h.t - Y.from) / (Y.to - Y.from) : -1; p.yawns = y > 0 && y < 1 ? y : undefined;
     return true;
   }
   /** hanging, a thumb on the glass only holds on: it strikes at nothing, and lying still it charges nothing ("MEGA PUNCH!" stood over the first flower). On his feet a tap still pokes the tapir */
   get takesTap(): (() => void) | undefined { return this.hangs ? () => {} : undefined; }
-  respawn(host: PieceHost) { this.hangs = null; this.off = 0; host.player.grips = undefined; }
+  respawn(host: PieceHost) { this.hangs = null; this.off = 0; host.player.grips = host.player.yawns = undefined; }
 
   /** it paints the whole view: nothing of the world's own backdrop is drawn under it (it was drawn and covered, 2.3 screens of image a frame) */
   coversTo(host: PieceHost): number | undefined { return this.row.bare ? undefined : host.view.y + host.view.h + 200; }
@@ -444,7 +451,13 @@ export class DreamPiece implements StagePiece {
     for (const q of all) if (q[3] === undefined && seen(q)) art.bough(c, q, r.trunks ?? [], w);
     if (r.dot && Math.abs(r.dot.x - host.player.x) < 900) art.bough(c, [r.dot.x - 40, r.dot.y - 2, 104], [], w);
     if (w === 'awake' && r.doze) art.who(c, r.doze.eyes[0], r.doze.y, this.room - TAPIR.looks, TAPIR.eyes);
-    this.door(c, w); this.fruit(c, host, w); this.beast(c, host, w);
+    this.door(c, w); this.fruit(c, host, w); this.beast(c, host, w); this.lies(c, host, w);
+  }
+  /** the level's petals, its bell and its flags, in the world they are in: so a growing ring shows and hides them with it */
+  private lies(c: Ctx, host: PieceHost, w: 'awake' | 'dream') {
+    const v = host.view, seen = (q: { x: number; y: number }) => q.x > v.x - 90 && q.x < v.x + v.w + 90 && q.y > v.y - 90 && q.y < v.y + v.h + 120;
+    if (w === 'awake') { for (const f of this.things.flags) if (seen(f)) drawCheckpointArt(c, f.x, f.y, f.reached, host.t); const b = this.things.bell; if (b && !b.collected && seen(b)) drawCollectible(c, b, host.t, 8); }
+    for (const q of this.things.petals) if (q.in === w && !q.it.collected && seen(q.it)) drawCollectible(c, q.it, host.t, 8);
   }
   /** the flower he has just left shuts, and does not only stop being open */
   private shuts: { i: number; at: number } | null = null;
@@ -494,7 +507,7 @@ export class DreamPiece implements StagePiece {
     const h = this.hangs;
     if (!h || this.off > 0 || h.t < DREAM.asks.words) return;
     const q = this.row.blooms[h.i], a = Math.min(1, (h.t - DREAM.asks.words) * 3);
-    c.save(); c.globalAlpha = a; c.font = '700 30px sans-serif'; c.textAlign = 'center';
+    c.save(); c.globalAlpha = a; c.font = `700 30px ${FONT_UI}`; c.textAlign = 'center';
     c.fillStyle = '#fffbe8'; c.beginPath(); c.roundRect(q.x + 52, q.y + 4, 132, 54, 18); c.fill(); c.beginPath(); c.moveTo(q.x + 54, q.y + 24); c.lineTo(q.x + 34, q.y + 34); c.lineTo(q.x + 56, q.y + 42); c.fill();
     c.fillStyle = '#26262b'; c.fillText('Let go.', q.x + 118, q.y + 41); c.restore();
   }
@@ -580,7 +593,7 @@ export class DreamPiece implements StagePiece {
   }
   /** what a tapir dreams of; awake, a thin line where it was */
   private fruit(c: Ctx, host: PieceHost, w: World) {
-    (this.row.finds ?? []).forEach((f, i) => { if (w !== 'awake') return; const p = host.player, got = this.found.has(i), x = got ? p.x - p.facing * (30 + i * 16) : f.x, y = got ? p.y - 78 - 5 * Math.sin(host.t * 3 + i) : f.y + 5 * Math.sin(host.t * 2 + i); c.fillStyle = 'rgba(255, 233, 160, 0.28)'; c.beginPath(); c.arc(x, y, got ? 15 : 28, 0, 7); c.fill(); c.fillStyle = '#ffe9a0'; c.beginPath(); c.arc(x, y, got ? 6 : 11, 0, 7); c.fill(); });
+    (this.row.finds ?? []).forEach((f, i) => { if (w !== 'awake') return; const p = host.player, got = this.found.has(i), x = got ? p.x - p.facing * (30 + i * 16) : f.x, y = got ? p.y - 78 - 5 * Math.sin(host.t * 3 + i) : f.y + 5 * Math.sin(host.t * 2 + i); if (this.paint()) { art.firefly(c, x, y, host.t + i, got); return; } c.fillStyle = 'rgba(255, 233, 160, 0.28)'; c.beginPath(); c.arc(x, y, got ? 15 : 28, 0, 7); c.fill(); c.fillStyle = '#ffe9a0'; c.beginPath(); c.arc(x, y, got ? 6 : 11, 0, 7); c.fill(); });
     (this.row.fruits ?? []).forEach((f, i) => { if (!this.gone.has(i)) this.oneFruit(c, host, w, f, i); });
   }
   private oneFruit(c: Ctx, host: PieceHost, w: World, f: { x: number; y: number }, i: number) {
@@ -613,11 +626,12 @@ export class DreamPiece implements StagePiece {
   /** DOT by the first flower, wings folded. He yawns as he takes hold (a breath out of him), and a second later so does she */
   private dot(c: Ctx, host: PieceHost) {
     const D = this.row.dot; if (!D || this.world === 'hill' || Math.abs(D.x - host.player.x) > 900) return;
-    const h = this.hangs?.i === D.at && !this.doors ? this.hangs.t : -1, she = h > 1.5 && h < 2.4, img = bird();
+    const h = this.hangs?.i === D.at && !this.doors ? this.hangs.t : -1, she = h > 2 && h < 2.9, img = bird();
     if (!this.paint()) { c.strokeStyle = this.world === 'awake' ? '#5a5650' : '#cfc3ea'; c.lineWidth = 9; c.lineCap = 'round'; c.beginPath(); c.moveTo(D.x - 44, D.y + 3); c.lineTo(D.x + 70, D.y - 4); c.stroke(); }
-    if (img) /* (her wings folded; or her beak wide open) */ c.drawImage(img, 264, she ? 0 : 210, 264, 210, D.x - 40, D.y - 66 + Math.sin(host.t * 4) * 1.5, 84, 67);
+    if (this.paint()) art.dot(c, D.x, D.y + Math.sin(host.t * 4) * 1.5, she);
+    else if (img) /* (her wings folded; or her beak wide open) */ c.drawImage(img, 264, she ? 0 : 210, 264, 210, D.x - 40, D.y - 66 + Math.sin(host.t * 4) * 1.5, 84, 67);
     const puff = (x: number, y: number, t: number) => { for (let k = 0; k < 3; k++) { const u = t - k * 0.16; if (u > 0 && u < 0.8) { c.strokeStyle = `rgba(255, 246, 216, ${(0.8 * (1 - u / 0.8)).toFixed(2)})`; c.lineWidth = 4; c.beginPath(); c.arc(x + 58 * u, y - 74 * u, 9 + 24 * u, 0, 7); c.stroke(); } } };
-    if (h > 0) { puff(host.player.x + 16, host.player.y - 58, h - 0.45); puff(D.x - 36, D.y - 56, h - 1.5); }
+    if (h > 0) { puff(host.player.x + 16, host.player.y - 58, h - 0.9); puff(D.x - 36, D.y - 56, h - 2); }
   }
   /** the way out: awake it stands, asleep it is a thin line */
   private door(c: Ctx, w: World) {
@@ -626,7 +640,7 @@ export class DreamPiece implements StagePiece {
     if (w === 'awake' && !this.owed()) { /* (it stands there, whoever lies before it) */ c.fillStyle = '#46464e'; c.fillRect(x - 46, y - 130, 92, 130); c.fillStyle = '#fffbe8'; c.fillRect(x - 32, y - 114, 64, 114); }
     else { c.strokeStyle = LOOK[w].line; c.lineWidth = 2.5; c.strokeRect(x - 46, y - 130, 92, 130); }
   }
-  private minds(c: Ctx, t: { x: number; y: number; face: number }) { c.fillStyle = '#fff6d8'; c.font = '700 44px sans-serif'; c.fillText('!', t.x + t.face * 130, t.y - 128); }
+  private minds(c: Ctx, t: { x: number; y: number; face: number }) { c.save(); c.font = `400 46px ${FONT_DISPLAY}`; c.lineJoin = 'round'; c.lineWidth = 7; c.strokeStyle = 'rgba(20, 14, 40, 0.7)'; c.strokeText('!', t.x + t.face * 130, t.y - 128); c.fillStyle = '#fff6d8'; c.fillText('!', t.x + t.face * 130, t.y - 128); c.restore(); }
   /** it, in the picture of that world: seen through the ring as he wakes, it lies already where it will lie */
   private beast(c: Ctx, host: PieceHost, w: World) {
     if (!this.tapir) return;
@@ -673,9 +687,10 @@ export class DreamPiece implements StagePiece {
   }
   /** what is heard of it, seen: a warning; a snort; its sleep */
   private breathOf(c: Ctx, host: PieceHost, t: { x: number; y: number; face: number }, sleeps: boolean, warn: number) {
+    const sign = (w: string, x: number, y: number, px: number, a: number) => { c.save(); c.globalAlpha = a; c.font = `400 ${px}px ${FONT_DISPLAY}`; c.lineJoin = 'round'; c.lineWidth = px * 0.16; c.strokeStyle = 'rgba(20, 14, 40, 0.7)'; c.strokeText(w, x, y); c.fillStyle = '#fff6d8'; c.fillText(w, x, y); c.restore(); };
     if (warn) this.minds(c, t);
-    else if (sleeps && this.poked < 0.9) { c.fillStyle = 'rgba(255, 255, 255, 0.95)'; c.font = '700 40px sans-serif'; c.fillText('Z!', t.x + t.face * 150, t.y - 104 - this.poked * 40); }
-    else if (sleeps) for (const k of [0, 1]) { const u = (host.t * 0.4 + k * 0.5) % 1; c.fillStyle = `rgba(230, 230, 240, ${(0.7 * (1 - u)).toFixed(2)})`; c.font = `700 ${Math.round(18 + 14 * u)}px sans-serif`; c.fillText('z', t.x + t.face * 150 + u * 20, t.y - 90 - u * 70); }
+    else if (sleeps && this.poked < 0.9) sign('Z!', t.x + t.face * 150, t.y - 104 - this.poked * 40, 40, 1);
+    else if (sleeps) for (const k of [0, 1]) { const u = (host.t * 0.4 + k * 0.5) % 1; sign('z', t.x + t.face * 150 + u * 20, t.y - 90 - u * 70, Math.round(18 + 14 * u), 0.8 * (1 - u)); }
   }
 }
 
@@ -683,7 +698,8 @@ export const DREAM_PIECE: PieceKind = {
   id: 'dream',
   start(stage, host) {
     if (!stage.dream) return null;
-    const x = stage.exitTotemX;
-    return new DreamPiece(stage.dream, host, [x, stage.exitTotemY ?? 0], (there) => { stage.exitTotemX = there ? x : 1e6; });
+    const x = stage.exitTotemX, laid = stage.dream.petals ?? [], petals = laid.flatMap(([px, , w]) => stage.collectibles.filter((q) => q.type === 'flower' && Math.abs(q.x - px) < 1).map((it) => ({ it, in: w }))), bell = laid.length ? stage.collectibles.find((q) => q.type === 'find') : undefined, flags = (stage.checkpoints ?? []).filter((q) => q.own);
+    for (const q of petals) q.it.own = true; if (bell) bell.own = true;
+    return new DreamPiece(stage.dream, host, [x, stage.exitTotemY ?? 0], (there) => { stage.exitTotemX = there ? x : 1e6; }, { petals, bell, flags });
   },
 };

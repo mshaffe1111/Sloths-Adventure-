@@ -12,7 +12,7 @@
  *   6 AWAKE               the door, and it lies before it, in the way, as at the very beginning. It opens one eye, shuffles over for him, and sleeps on: the one time it moves awake. Beside the door two huge eyes open: 8-3
  */
 import { TAPIR, type Bloom, type Bough, type DreamRow } from '../dream.ts';
-import type { DirectLayout, Setting } from './lay.ts';
+import { PETAL_UP, type DirectLayout, type Setting } from './lay.ts';
 import { eased, moved, ROAD } from './dreamHarness.ts';
 
 /** 3. the tree, in the first half's own px: its foot is the ledge. FLIGHTS times: awake up two boughs, to a flower; asleep up three, to the next; and he wakes on its back, a flight higher. Then the last step, up to where the second half begins */
@@ -40,15 +40,25 @@ export const BRIDGE_AT = [STUMP + FIRST.dx, BED + FIRST.dy, 290] as const;
 const part = (r: DreamRow, late: boolean): DreamRow => { const on = (x: number) => (x >= CUT - 60) === late, b = (q: Bough) => on(q[0]); return { ...r, both: r.both.filter(b), awake: r.awake.filter(b), dream: r.dream.filter(b), blooms: r.blooms.filter((q) => on(q.x)), fruits: r.fruits!.filter((q) => on(q.x)) }; };
 /** 1. in the first half's own px: the forest's floor, that rises with the boughs over it (who falls loses a step or two, never the way), the boughs up, and the trunk the toy began on */
 const BEFORE: readonly Bough[] = [[-2700, 1330, 1010, 900], [-1690, 1230, 680, 1000], [-1010, 1130, 570, 1100], [-440, 1030, 500, 1200], [-2130, 1235, 200], [-1860, 1140, 180], [-1600, 1040, 200], [-1300, 1110, 190], [-1020, 1010, 180], [-740, 915, 170], [-450, 860, 190], [-190, 855, 170], [60, 700, 540, 1530]];
+/** PETALS (Matt's rule of 10-30: no more than two screens without one), in the level's own px, each in one world only: most on the arc of a hop he makes anyway; a few lie where only one of two ways goes, or up on the high shelf.
+ *  None in the last dream: there he looks at himself */
+const PETALS: ReadonlyArray<readonly [number, number, 'awake' | 'dream']> = [
+  [658, 3925, 'awake'], [1375, 3705, 'awake'], [2745, 3465, 'awake'], [3643, 3405, 'dream'], [4618, 3300, 'awake'], [5590, 3325, 'dream'], [6240, 3370, 'awake'], [7030, 3305, 'dream'], [8300, 3385, 'dream'], [9240, 3010, 'awake'],
+  [9795, 2612, 'dream'], [9815, 2342, 'awake'], [9990, 1220, 'awake'], [11150, 975, 'awake'], [11060, 1250, 'dream'], [12520, 1100, 'dream'], [13330, 1220, 'awake'], [14197, 1090, 'dream'], [14888, 1370, 'dream'], [15310, 1220, 'awake'],
+];
+/** the pink bell with World 8's note, on the way up to the first flower, before anything asks for him */
+const BELL = { id: 'w8_note', x: 1770, floor: 3808 } as const;
+/** flags, all awake: under Dot, before the tree, on the crown, before the last sleeper. Nobody loses a life here; they say how far he is, and he comes back to them another day */
+const FLAGS = [[2860, 3498], [9440, 3198], [10180, 1300], [15480, 1300]].map(([x, floor]) => ({ x, floor, own: true as const }));
 export function level82Layout(s: Setting): DirectLayout {
   const R: DreamRow = { ...ROAD, both: ROAD.both.slice(1) }, a = part(R, false), z = part(R, true);
   const one = moved({ ...a, hill: undefined, finds: undefined, restless: undefined, awake: [...BEFORE, ...a.awake.filter((q) => q[0] !== 60), FOOT, ...TREE.flatMap((q) => q.awake), ...BRIDGE.awake], dream: [...a.dream, ...TREE.flatMap((q) => q.dream), ...BRIDGE.dream], blooms: [...a.blooms, ...TREE.flatMap((q) => q.blooms), ...BRIDGE.blooms] }, FIRST.dx, FIRST.dy), two = moved({ ...z, tapir: undefined }, SECOND.dx, SECOND.dy);
   const all: DreamRow = {
     dot: { x: FIRST.dx + 800, y: FIRST.dy + 552, at: 0 }, doze: { x: two.hill!.wakes[0] + 600, y: two.hill!.wakes[1], to: two.hill!.wakes[0] + 930, eyes: [two.hill!.wakes[0] + 700, two.hill!.wakes[1] - 320] },
     ...one, both: [...one.both, ...two.both], awake: [...one.awake, [FOOT[0] + SECOND.dx - CROWN, FOOT[1] + SECOND.dy, CROWN, UP + 1700], ...two.awake.map((q): Bough => (q[0] === FOOT[0] + SECOND.dx ? [q[0], q[1], q[2], UP + 1700] : q)) /* (its rock goes all the way down beside the tree) */, /* (room for it beside the door) */ [two.hill!.wakes[0] + 550, two.hill!.wakes[1], 700, 1800]], dream: [...one.dream, ...two.dream], blooms: [...one.blooms, ...two.blooms], fruits: [...one.fruits!, ...two.fruits!, { ...BRIDGE.fruit, x: BRIDGE.fruit.x + FIRST.dx, y: BRIDGE.fruit.y + FIRST.dy }], finds: two.finds, restless: two.restless, hill: two.hill,
-    painted: true, nooks: [0, 1].map((k) => [FOOT[0] + SECOND.dx - CROWN + 300, FOOT[1] + SECOND.dy + 420 + 900 * k] as const),
+    painted: true, petals: PETALS, nooks: [0, 1].map((k) => [FOOT[0] + SECOND.dx - CROWN + 300, FOOT[1] + SECOND.dy + 420 + 900 * k] as const),
     trunks: [[FIRST.dx + 6990, FIRST.dy + FOOT[1] - UP - 700, 220, UP + 3000]], mist: one.mist, deep: 640, opens: undefined,
   };
   const r = s === 'easy' ? eased(all) : all, end = r.hill!.wakes, width = end[0] + 1250;
-  return { width, height: 1330 + FIRST.dy + 500, spawn: { x: 180, floor: 1330 + FIRST.dy }, exit: { x: end[0] + 690, floor: end[1] }, gray: 'night', beats: [{ name: 'night blooms', x0: 0, x1: width, floors: [], dreams: r }] };
+  return { width, height: 1330 + FIRST.dy + 500, spawn: { x: 180, floor: 1330 + FIRST.dy }, exit: { x: end[0] + 690, floor: end[1] }, gray: 'night', beats: [{ name: 'night blooms', x0: 0, x1: width, floors: [], dreams: r, petals: PETALS.map(([x, y]) => ({ x, floor: y + PETAL_UP, n: 1 })), finds: [BELL], flags: FLAGS }] };
 }
