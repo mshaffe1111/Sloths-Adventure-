@@ -96,6 +96,9 @@ import { stageBackdropStem } from './stageBackdrops.ts'; // (ENG-W6A)
 import type { NeighboursPiece } from './pieces/neighboursPiece.ts'; // (ENG-W6HERD)
 import { setHangLift } from './life.ts'; // (ENG-LIGHT)
 import { dropHeld } from './heldPicture.ts'; // (ENG-LIGHT)
+/** a level with nothing hanging in front of its picture (ENG-SWIM) */
+const NOTHING_HANGS = () => 1;
+const NO_AIR = () => -Infinity;
 import { hourOf, hourOver, newHour, newOut, outAt, outShown, stepHour, stepOut, type HourState, type OutState } from './hourRow.ts';
 import { mixHours, setHourByPlace, setHourShown, setSkyHour, skyHour } from './skyHours.ts'; // (ENG-W6A)
 import type { GroundSeen, WaterCover } from './protoArt.ts';
@@ -301,6 +304,7 @@ import { setBackdropHidden, type Hidden } from './backdropOpen.ts';
 import { backdropBox } from './backdrop.ts';
 import { bushHeight, drawBranchArt, drawBushArt, drawEarthWall, earthWallCovers, setGroundSeen, setLianaTops, drawCurtainArt, drawHollowArt, drawProtoScene, hidesFloors, drawSeedArt, groundCoverTop, hasKit, releaseGroundChunks, paintedKitEnabled, setDecoTrunks, setDepthView, setGroundPaint, setGroundSlopes, setKitWorld, setOpenWaterBanks, setRockLooks, setGroundLook, setBoughJoins, paintedPlatforms, protoArtReady, type ProtoSceneState , setGroundStacks, riverLid, riverUnderside, drawKitColumn, setClimbFeet, stackViewFloor } from './protoArt.ts';
 import { dressFeet } from './columnDress.ts';
+import { setGrows } from './grows.ts';
 import { drawPorchPosts, porchPosts, type PorchPost } from './porchPosts.ts';
 import { drawFx, fxFrame, PARTICLE_TINTS } from './bossFx.ts';
 import { drawGritBit, drawSoftShadow } from './w4Grit.ts';
@@ -1277,6 +1281,8 @@ export class GameEngine {
   private swimLines: Array<{ at: number; text: string; s: number }> = [];
   /** the camera's ease in on him in calm water (SWIM_CAM), times the usual zoom */
   private swimZoom = 1;
+  /** how far a wide stage's view has come in to the usual one (StagePiece.comesIn; ENG-SWIM) */
+  private cameIn = 0;
   private runScore: number = 0;
   // what happened this stage, for badges
   private statLivesLost = 0;
@@ -2024,7 +2030,7 @@ export class GameEngine {
     // (one room is seen from wall to wall: ENG-W7DIG)
     const room = this.currentStage?.room;
     const wide = room ? { port: room.x1 - room.x0 + 2 * ROOM_SEE } : this.proto?.view ?? this.proto?.w4?.view;
-    const base = usualZoom(w, h, levelH, wide);
+    const own = usualZoom(w, h, levelH, wide), base = this.cameIn > 0 ? own + (usualZoom(w, h, levelH) - own) * this.cameIn : own; // (ENG-SWIM: StagePiece.comesIn)
     const t = Math.min(1, this.introT / INTRO_ZOOM_SECS);
     const ease = 1 - Math.pow(1 - t, 3);
     const dolly = INTRO_ZOOM_FROM + (1 - INTRO_ZOOM_FROM) * ease;
@@ -4721,7 +4727,7 @@ export class GameEngine {
       // (its call waits till he stands on its own floor: a hop there keeps it, a climb up to it does not start it)
       if (this.doorStand.of !== exitItem) this.doorStand = { of: exitItem, floor: doorFloor(this.platforms, exitItem.x, exitItem.y) };
       // (nor before he has sat at his own table, World 5's last room: it waits till he is free to walk)
-      if (p.grounded) exitItem.here = onDoorFloor(this.doorStand.floor, p.x, p.y) && (this.w5?.rooms?.free ?? true);
+      if (p.grounded) exitItem.here = !this.currentStage.noDoorCall && onDoorFloor(this.doorStand.floor, p.x, p.y) && (this.w5?.rooms?.free ?? true);
       // a sealed door shows how many are still missing
       exitItem.missing = isQuotaType ? Math.max(0, this.currentStage.config.targetCount - currentProgress) : undefined;
     }
@@ -4786,6 +4792,7 @@ export class GameEngine {
     if (isWin && !this.isGameOver && this.exitTotemReached && !this.currentStage.endsSelf && heroClipsEnabled() && hasClip('cheer')) {
       if (p.cheerAt === undefined) {
         p.cheerAt = this.gameTime;
+        if (this.pieces.some((q) => q.softly)) p.cheerSoft = true;
         this.cheerX = p.x;
       }
       if (this.gameTime - p.cheerAt < CHEER_SECONDS) {
@@ -4868,6 +4875,7 @@ export class GameEngine {
     // (a piece's played ending places him after the engine's own step: 4-7's last lip, pieces/edgeExitPiece.ts)
     // (or a piece places him in play: pieces/hallPiece.ts)
     this.heroCarried = this.pieces.length > 0 && ((this.exitOn && carryPieces(this.pieces, this.pieceHost)) || placePieces(this.pieces, this.pieceHost));
+    { let k = 0; for (const q of this.pieces) if (q.comesIn) k = Math.max(k, q.comesIn()); if (k !== this.cameIn) { this.cameIn = k; this.applyZoom(); } } // (ENG-SWIM)
     // --- Camera Tracking ---
     this.bossFrame(dt);
     if (this.mc) {
@@ -6530,7 +6538,7 @@ export class GameEngine {
     // (he is in the door: its "Touch the door!" is done, sanctuaryDoor.ts doorCallShown; ENG-34L)
     if (this.exitItemRef) this.exitItemRef.touched = true;
     // (a short chime here; the full victory sting plays when the Stage Cleared card lands, StatusModals.tsx, SN-5)
-    if (door) sound.playExitChime();
+    if (door && !this.pieces.some((q) => q.softly)) sound.playExitChime();
     buzz('clear');
     // (a piece's exit moment starts here: 3-4's replay of his song, ENG-34D; a fresh input from now is a tap that ends it)
     if (this.pieces.length) {
@@ -10669,6 +10677,7 @@ export class GameEngine {
     glowView(ctx, dpr * this.zoom);
     // (ENG-W6LEAF: a piece that paints its own floors over the whole view hides these: no ground, no ledge, no plant on it and no weather of the backdrop's is painted. A climbed tower: 100 pictures a frame)
     const ownFloors = hidesFloors(this.solidWater(), this.camera.x, this.camera.y, this.camera.viewportWidth, this.camera.viewportHeight);
+    setGrows(this.currentStage.grows); // (ENG-W6BASKET)
     if (ownScene && lair) drawLairObjects(ctx, lair, this.platforms, this.vines, this.currentStage.trees, this.camera, this.gameTime);
     else renderWorldObjects(
       ctx,
@@ -11188,8 +11197,9 @@ export class GameEngine {
       if (this.openW) setWeatherFloor(this.openAirTop); // (ENG-SWIM: no firefly under the ground or the water)
       // (a gray toy has none of the world's hanging vines, leaves or shade in front of it either: pieces/grayPiece.ts)
       if (this.openW && skyHour()) setHangLift(this.openHang);
+      if (this.currentStage.swoop) { setHangLift(NOTHING_HANGS); setWeatherFloor(NO_AIR); } // (ENG-SWIM: over the wood there is no light but the moon's: no glowing strands at the picture's top, no green lights about him; the lead 12-24)
       if (!this.currentStage.gray && !ownFloors && !this.currentStage.ownLight && !this.stroke?.bareAir) renderOverlay(ctx, world.id, this.camera.x, this.camera.viewportWidth, this.camera.viewportHeight, this.gameTime, this.quality > 0, ownScene, false);
-      if (this.openW) setWeatherFloor(null);
+      if (this.openW || this.currentStage.swoop) setWeatherFloor(null);
       setHangLift(null);
     }
     if (bloom) drawBloom(ctx, rig, this.camera.viewportWidth, this.camera.viewportHeight);

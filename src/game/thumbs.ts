@@ -9,12 +9,14 @@
  * lifts, so what it was doing in the mode never runs him off a ledge. `reset` is asked when every input is dropped (a blur, a new stage).
  */
 export interface ThumbReader {
-  /** a finger on the glass, css px from the screen's top left; `t` in ms */
-  down(id: number, x: number, y: number, t: number): void;
+  /** a finger on the glass, css px from the screen's top left; `t` in ms. `old`: it lay there already when the mode took the thumbs, and has only now moved (ENG-SWIM) */
+  down(id: number, x: number, y: number, t: number, old?: true): void;
   move(id: number, x: number, y: number, t: number): void;
   /** it lifted, or the browser took it away */
   up(id: number, t: number): void;
   reset(): void;
+  /** it wants to know at once of every finger that lies on the glass as it takes them, though none of them moves (`down` with `old`, at the next frame). Not said: with its next move, as ever (ENG-SWIM) */
+  readonly wantsOld?: true;
   /** it reads four ways and a tap and nothing else: the drawn pad shows that (PadController.tsx) */
   readonly four?: true;
 }

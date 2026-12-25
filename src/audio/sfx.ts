@@ -371,6 +371,26 @@ export const SFX: Record<string, Fx> = {
     noise(core, { t, type: 'bandpass', f0: 620, f1: 230, q: 0.9, peak: 0.42 * v, attack: 0.35 * long, dec: 1.1 * long, dst: d, pink: true });
     noise(core, { t: t + 0.1, type: 'bandpass', f0: 1500, f1: 700, q: 1.2, peak: 0.07 * v, attack: 0.3 * long, dec: 0.8 * long, dst: d, pink: true });
   },
+  /** [ENG-SWIM] a big soft one sighs in her sleep before she turns over (swoopTurns.ts) */
+  sheSighs(core) {
+    // (in through the nose, short, and then out, long, falling, with a very low contented hum under it)
+    const t = core.ctx.currentTime, d = out(core, 0.8);
+    noise(core, { t, type: 'bandpass', f0: 800, f1: 1300, q: 1.2, peak: 0.1, attack: 0.3, dec: 0.12, dst: d, pink: true });
+    noise(core, { t: t + 0.42, type: 'bandpass', f0: 1250, f1: 480, q: 0.9, peak: 0.24, attack: 0.12, dec: 0.85, dst: d, pink: true });
+    for (const [r, peak] of [[1, 0.03], [2, 0.022], [3, 0.012]] as const) tone(core, { t: t + 0.46, f0: 196 * r, f1: 130 * r, sweep: 0.7, attack: 0.14, dec: 0.6, peak, dst: d });
+  },
+  /** [ENG-SWIM] a big soft one flops over on a bed of leaves (swoopTurns.ts): a round soft weight, no knock in it, and the leaves under her after it */
+  sheFlops(core) {
+    const t = core.ctx.currentTime, d = out(core, 1.1);
+    tone(core, { t, f0: 110, f1: 58, sweep: 0.16, attack: 0.02, dec: 0.28, peak: 0.2, dst: d });
+    noise(core, { t, type: 'lowpass', f0: 1100, f1: 260, q: 0.7, peak: 0.34, attack: 0.012, dec: 0.2, dst: d, pink: true });
+    noise(core, { t: t + 0.05, type: 'bandpass', f0: 2300, f1: 1300, q: 0.8, peak: 0.2, attack: 0.06, dec: 0.45, dst: d, pink: true });
+  },
+  /** [ENG-SWIM] a hollow tree full of small sleepers breathes out (swoopBreath.ts): one soft breath, two seconds, falling; many noses, so two a little apart. Softer than a sleeper's snore */
+  sleepersBreathe(core) {
+    const t = core.ctx.currentTime, d = out(core, 0.8);
+    for (const [at, f0, f1, peak] of [[0, 760, 340, 0.085], [0.12, 1180, 560, 0.04]] as const) noise(core, { t: t + at, type: 'bandpass', f0, f1, q: 1, peak, attack: 0.55, dec: 1.35, dst: d, pink: true });
+  },
   /** [ENG-W6HERD] one word out of a very great stone (pieces/rollerPiece.ts, the arms): far down, it swells, opens and is shut off */
   stoneWord(core) {
     const t = core.ctx.currentTime, d = out(core, 0.85);

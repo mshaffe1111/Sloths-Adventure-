@@ -40,8 +40,8 @@ export const FAR_BY_STAGE: Record<number, Record<number, string>> = {
   10: { 1: 'w10dusk', 2: 'w10gale', 3: 'w10dusk', 4: 'w10gale', 6: 'w10gale', 7: 'w10storm', 8: 'w10dusk', 9: 'w10storm' },
 };
 
-/** a toy's own sky, in no level's list: his climb paints the picture, on the sunrise that lies under its ink (ENG-W6STROKE); and World 7's levels while they are played by their toys' numbers */
-const TOY_SKY: Record<number, Record<number, string>> = { 6: { 83: 'w6gold' }, 7: { 51: 'w7dawn', 52: 'w7court', 53: 'w7long', 54: 'w7rain', 55: 'w7noon', 56: 'w7dust', 57: 'w7dusk', 59: 'w7blue' } };
+/** a toy's own sky, in no level's list: his climb paints the picture, on the sunrise that lies under its ink (ENG-W6STROKE); and World 7's levels while they are played by their toys' numbers; and 8-6's own night over the sea, till the level has its number (ENG-SWIM) */
+const TOY_SKY: Record<number, Record<number, string>> = { 6: { 83: 'w6gold' }, 7: { 51: 'w7dawn', 52: 'w7court', 53: 'w7long', 54: 'w7rain', 55: 'w7noon', 56: 'w7dust', 57: 'w7dusk', 59: 'w7blue' }, 8: { 64: 'w8glide' } };
 
 /** every far-only strip set (it has a far strip of its own, and borrows its world's middle and near strips) */
 export const FAR_ONLY: readonly string[] = [...new Set(Object.values(FAR_BY_STAGE).flatMap((m) => Object.values(m)))];
