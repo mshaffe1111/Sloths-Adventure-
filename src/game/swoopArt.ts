@@ -226,11 +226,11 @@ export function drawMoonStone(ctx: CanvasRenderingContext2D, x: number, y: numbe
 }
 /** ON THE GREAT TRUNK, x: the big one comes up it as he comes to the last crest (`up` s since), beats its wings, folds, hangs itself up by its feet and waits, a pale shape: nobody lies over the
  *  bed he has to find (the lead, 12-24). `home` s after he came down, his own small shadow beside it at `his`: ITS EDGE CATCHES THE MOON, ONCE, from foot to head, and then it is gone */
-export function drawHanging(ctx: CanvasRenderingContext2D, x: number, y: number, up: number, home: number, his: number, H: { readonly [k in keyof typeof HANG]: number } = HANG): void {
+export function drawHanging(ctx: CanvasRenderingContext2D, x: number, y: number, up: number, home: number, his: number, H: { readonly [k in keyof typeof HANG]: number } = HANG, /** so long after he came down she who stands behind him is gone again (s) */ leaves = H.ends - 0.5): void {
   const k = (since: number, from: number, over: number) => { const u = Math.max(0, Math.min(1, (since - from) / over)) || 0; return u * u * (3 - 2 * u); }, here = k(up, 0.15, 0.5) * (1 - k(home, H.till, H.gone));
   ctx.save();
   // (gone from up there, and then somebody stands behind him: twice as tall as he is, only a shadow)
-  const stands = Number.isNaN(his) ? 0 : k(home, H.till + H.gone * 0.6, 0.9);
+  const stands = Number.isNaN(his) ? 0 : k(home, H.till + H.gone * 0.6, 0.7) * (1 - k(home, leaves, 0.5));
   if (stands > 0) { ctx.save(); ctx.translate(his - 25, y - 82); ctx.scale(1.08, 1.08); sheStands(ctx); ctx.fillStyle = `rgba(12, 18, 26, ${(0.55 * stands).toFixed(3)})`; ctx.fill(); ctx.restore(); }
   if (here > 0) {
     // (up the trunk with three beats, its head up; then over, head down, and folded)

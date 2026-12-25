@@ -3,12 +3,13 @@
 On Matt's phone: the fifth hash, 7:16 PM, code `2a9d450144951fb69a2edbb18e5c0d0ad9dd1605` on t-eng-swim. The section just below is newer and not on his phone. Page: `python3 tools/testlink/build.py --toy w86`. It opens on the PLAIN GRAY SKETCH (no paint, no bar, no hearts); the switch has six empty waves, landing alone, on and on, and the whole flight on the painted wood for the workshop.
 Pictures: `last-bed.webp` (from the last crest to the end, both ways up), `dips-sideways.webp` (the two dips with sleepers, the phone turned), `sketch-upright.webp`, `sketch-sideways.webp`, `whole-upright.webp` (painted, the big shadow still a butterfly in it), `parachute.jpg`. Numbers: `hands.txt`.
 
-## The leaf in his paws, her shadow behind him, ART-W6's window and breath (10:08 PM)
-b01992a5d joined. Pictures: `leaf-in-his-paws.webp`, `ending.webp` (new), `quiet-place-painted.webp`.
-- **He never lets go of the leaf, and it is never on his back** (Matt: "more like a parachute and not strapped to its back"). In the dive it used to trail behind him. Now it shuts over his head and he tips over with it, both paws round the stalk, the shut leaf ahead of him like an umbrella. It is one pose from sailing to diving; the jump between two poses is gone with it. Gray and painted.
-- **Too late, he goes head first INTO the leaves:** only his feet stick out, and the leaves close round him. Painted with ART-W6's own leaves.
-- **At the end somebody stands behind him:** when the hanging shadow has gone, ART-W6's outline of her, twice as tall as he is, only a shadow, while he gives the leaf. The two stacked balls were meant to be his own shadow; that one is out. The flying shadow has her head now, small and round, and folded her outline.
+## The leaf in his paws, her shadow behind him, ART-W6's leaf, window and breath (10:13 PM)
+31c10561d joined (it holds b01992a5d). Pictures: `leaf-in-his-paws.webp`, `ending.webp` (new), `quiet-place-painted.webp`.
+- **He never lets go of the leaf, and it is never on his back** (Matt: "more like a parachute and not strapped to its back"). It shuts over his head, and he dives after it, both paws on it, point first. ART-W6 and I had built the same thing at the same time; theirs is in, gray and painted, with their leaf.
+- **Too late, he goes head first INTO the leaves:** only the hind end of him is seen, and the leaves close round him. Painted with ART-W6's own leaves.
+- **At the end somebody stands behind him:** when the hanging shadow has gone, ART-W6's outline of her, twice as tall as he is, only a shadow, while he gives the leaf; as it comes to lie she is gone, before he looks up. The two stacked balls were meant to be his own shadow; that one is out. The flying shadow has her head now, small and round, and folded her outline.
 - **ART-W6's window at the quiet place** moves by the same times as the gray one. Clear of the board sideways.
+- **The painted flight is out of the toy's menu** (the lead: only when they have said yes to it as a whole). For the workshop: `#fixture=swoop-painted`.
 - Not good yet, painted: the flying shadow on the dark leaves is hardly more than its light edge.
 - Tests: 38 files 367 pass, 0 fail. Not run: drawcheck, frame time.
 

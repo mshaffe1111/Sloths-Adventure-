@@ -16,6 +16,7 @@ import { drawNearWindow, QUIET, type Watcher } from '../swoopQuiet.ts';
 import { darkAt, drawCover, drawFoot, drawGrowingLeaf, drawLaidLeaf, ENDS } from '../swoopEnds.ts';
 import { bedsOn, crestsOf, dipOf, leapFrom, newFlight, SLEEPER, SWOOP, swoopStep, treetopsOf, type Crest, type Flight, type SwoopEvent, type SwoopRow, type Treetops } from '../swoop.ts';
 import { shadowAt, shadowWay, type WayPoint } from '../swoopShadow.ts';
+import { canopyReady } from '../swoopLeafArt.ts';
 import { breathReady } from '../swoopBreathArt.ts';
 import { farReady, paintBough } from '../swoopFar.ts';
 import { greatReady } from '../swoopGreat.ts';
@@ -151,7 +152,7 @@ export class SwoopPiece implements StagePiece {
     this.masts = this.crests.flatMap((c) => (c.mast ? [{ x: c.x + c.mast[0], y: c.y - c.mast[1], foot: this.tops.at(c.x + c.mast[0]), found: NaN }] : []));
   }
   exit() { notes(DOOR); }
-  settle() { if (!this.gray) { warmTreetops(this.row); sleepersReady(); greatReady(); farReady(); breathReady(); } warmHeroRope(); }
+  settle() { if (!this.gray) { warmTreetops(this.row); sleepersReady(); greatReady(); farReady(); breathReady(); canopyReady(); } warmHeroRope(); }
   step(dt: number, host: PieceHost) {
     // (he is wide awake, and quiet: no great yawn, arms up and mouth open, among a hundred who sleep)
     stayAwake(host.t);
@@ -305,7 +306,7 @@ export class SwoopPiece implements StagePiece {
     const u = Math.max(0, Math.min(1, (b.t - b.lies) / b.flies)), x = stays ? b.x : this.nearBy() ? c.x + c.flat[1] - 14 : c.breath ? c.x - c.flat[0] + 36 : c.x - (c.sleepers ? 0 : 24), y = this.tops.at(x);
     if (b.t >= b.lies && !b.up && !stays) { b.up = true; sound.playWhoosh(); this.throwLeaves(host.t, 8, 1); }
     f.x = b.x + (x - b.x) * u; f.y = b.y + (y - b.y) * u - (stays ? 0 : 4 * BACK.over * u * (1 - u));
-    this.rig.step(dt, f, b.gust ? null : stays ? 0.5 * (1 - u) : u > 0 && u < 1 ? -u * Math.PI * 2 : 0.9);
+    this.rig.step(dt, f, b.gust ? null : stays ? 0.5 * (1 - u) : u > 0 && u < 1 ? -u * Math.PI * 2 : 1.75);
     if (u >= 1) { Object.assign(f, { x, y, vx: 0, vy: 0, mode: 'perch', t: 0, stale: this.thumb.held }); this.back = null; }
   }
   private throwLeaves(t: number, n: number, hard: number) {
@@ -362,7 +363,7 @@ export class SwoopPiece implements StagePiece {
     if (layer === 'under' || layer === 'world') {
       // (seen only from up here: the higher he swoops the more of it)
       if (this.way && this.crests[this.peak - 1]) drawWindow(ctx, this.crests[this.peak], f.x - this.crests[this.peak - 1].x, this.crests[this.peak - 1].y - f.y, host.t, this.gray);
-      if (this.way) { drawMoonStone(ctx, last.x + 40, last.y, v, this.gray, last, this.call); drawHanging(ctx, last.x + 78, last.y, host.t - this.up, host.t - this.home, Number.isNaN(this.home) ? NaN : f.x, this.hangs); drawGap(ctx, last, v, this.call, this.gray); }
+      if (this.way) { drawMoonStone(ctx, last.x + 40, last.y, v, this.gray, last, this.call); drawHanging(ctx, last.x + 78, last.y, host.t - this.up, host.t - this.home, Number.isNaN(this.home) ? NaN : f.x, this.hangs, this.row.foot ? this.hangs.ends + ENDS.over - 0.1 : undefined); drawGap(ctx, last, v, this.call, this.gray); }
       for (const c of this.crests) if (c.quiet && c.x + 700 > v.x && c.x < v.x + v.w + 200) drawNearWindow(ctx, c, host.t, this.watcher, this.gray);
       for (const m of this.masts) if (m.x > v.x - 90 && m.x < v.x + v.w + 90) drawMast(ctx, m.x, m.y, m.foot, host.t - m.found, this.gray);
       if (layer === 'under') return;
