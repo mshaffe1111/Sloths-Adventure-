@@ -1,101 +1,176 @@
 /**
- * pieces/flipPiece — THE CRUST running on a stage (flipStep.ts has the rule; direct/lay.ts Beat.flips lays its walls; ENG-W5H). At a wall's foot his thumb is the wall's (thumbs.ts): one flick,
- * one step. All black: the next wall comes up, and its foot is where he leaves this one, so his thumb never changes its meaning on the way; past the last one it is his own again. It moves him,
- * keeps the wall in view, and draws the steps: flat shapes, a NAMED STAND-IN for paint. Red is told by shape and movement too: it bulges, sags and ticks; black is flat and still.
+ * pieces/flipPiece — THE CRUST running on a stage (flipStep.ts has the rule; direct/lay.ts Beat.flips lays its walls, from the bottom up; ENG-W5H). At the first wall's foot his thumb is the
+ * wall's (thumbs.ts) and stays so to the end: one flick, one step. A wall all black: the step he stands on lifts him, the next wall comes up round it, and the lava with it. The last one is a step
+ * short. It moves him, keeps the wall in view, and draws the steps, the boulder and the lava: flat shapes, a NAMED STAND-IN for paint. Red is told by shape and movement too: it bulges, sags,
+ * drips and ticks; black is flat, square and still. The boulder leans the way it would leap.
  */
 import type { PieceHost, PieceHurt, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
 import { sound } from '../audio.ts';
 import { vibrate } from '../haptics.ts';
-import { FLIP, FlickThumb, FlipWall, FOOT, OUT, type FlipLaid, type FlipSay } from '../flipStep.ts';
+import { BOULDER, FLIP, FlickThumb, FlipWall, FOOT, OUT, type FlipRow, type FlipSay } from '../flipStep.ts';
 
-/** a wall comes up: each step so long after the one before (s), and in so long */
-const RISE = { apart: 0.07, each: 0.35, deep: 150 } as const;
+export const RISE = {
+  /** the lift to the next wall (s), and a step of it comes up in so long, so long after the one before, from so deep (px) */
+  lift: 1.15, each: 0.32, apart: 0.055, deep: 130,
+  /** the next wall's lowest step stands this far over the last one's highest (px); the lava stays this far under a wall's lowest */
+  clear: 205,
+  /** the end (s): the lava goes down, and the whole way he came is there, black */
+  look: 3.4,
+} as const;
+const moved = (r: FlipRow, x: number, y: number): FlipRow => ({ ...r, steps: r.steps.map((q) => ({ x: q.x + x, y: q.y + y })), foot: { x: r.foot.x + x, y: r.foot.y + y }, bed: r.bed + y, ...(r.out ? { out: { x: r.out.x + x, y: r.out.y + y } } : {}) });
+const ease = (u: number) => u * u * (3 - 2 * u);
 
 export class FlipPiece implements StagePiece {
   readonly kind = 'flip';
-  readonly layers: readonly PieceLayer[] = ['world'];
-  readonly walls: FlipWall[];
+  readonly layers: readonly PieceLayer[] = ['world', 'front'];
+  /** the walls that have come up so far, each where it stands */
+  readonly walls: FlipWall[] = [];
   readonly thumb: FlickThumb;
   /** the wall he is at, and whether his thumb is its now */
   k = 0;
   on = false;
   private away = false;
-  /** since each wall began to come up (s); NaN: not yet */
-  private readonly up: number[];
+  /** since each wall began to come up (s) */
+  private readonly up: number[] = [];
+  /** he is on his way up to the next wall: from where, how far, since when, on which step of the last */
+  private lift: { x: number; y0: number; y1: number; t: number; i: number } | null = null;
+  /** the lava's top */
+  lava: number;
   private hurt = false;
-  /** every flick and what came of it, for the tests and the toy */
+  /** the end, since when (s); NaN: not yet */
+  over = NaN;
+  /** a word for the tests and the toy: what happened, when, in which wall, where he was */
   readonly log: Array<{ t: number; wall: number; what: FlipSay; at: number }> = [];
+  private readonly box = { x0: 0, x1: 0, y0: 0, y1: 0 };
 
-  constructor(readonly rows: readonly FlipLaid[], easy: boolean) {
-    this.walls = rows.map((r) => new FlipWall(r, easy));
-    this.up = rows.map((_, i) => (i ? NaN : 9));
-    this.thumb = new FlickThumb((x, y) => this.wall.flick(x, y));
+  constructor(readonly rows: readonly FlipRow[], private readonly easy: boolean) {
+    this.walls.push(new FlipWall(rows[0], easy)); this.up.push(9);
+    this.lava = rows[0].bed + 260;
+    this.thumb = new FlickThumb((x, y) => { if (!this.lift && Number.isNaN(this.over)) this.wall.flick(x, y); });
   }
   get wall(): FlipWall { return this.walls[this.k]; }
-  private solid(host: PieceHost, k: number, yes: boolean) { for (const id of this.rows[k].ids) { const q = host.platforms.find((p) => p.id === id); if (q) q.broken = !yes; } }
   private take(host: PieceHost) { this.on = true; host.thumbs?.(this.thumb); const w = this.wall; w.toFoot(); w.facing = host.player.facing < 0 ? -1 : 1; }
   private give(host: PieceHost) { this.on = false; this.away = true; host.thumbs?.(null); }
 
   step(dt: number, host: PieceHost) {
     const p = host.player;
-    this.up.forEach((t, i) => { if (!Number.isNaN(t)) this.up[i] = t + dt; });
+    this.up.forEach((t, i) => { this.up[i] = t + dt; });
     if (!this.on) {
-      const f = this.rows[this.k].foot, by = Math.abs(p.x - f.x);
+      const f = this.wall.place(this.wall.row.start ?? FOOT), by = Math.abs(p.x - f.x);
       if (by > FLIP.off) this.away = false;
-      if (!this.away && !this.wall.whole && p.grounded && by < FLIP.near && Math.abs(p.y - f.y) < 6) this.take(host); else return;
+      if (!this.away && p.grounded && by < FLIP.near && Math.abs(p.y - f.y) < 6) this.take(host); else return;
     }
+    if (!Number.isNaN(this.over)) { this.end(dt, host); return; }
+    if (this.lift) { this.rise(dt, host); return; }
     const w = this.wall;
     w.step(dt);
-    for (const s of w.says) { this.log.push({ t: host.t, wall: this.k, what: s, at: w.at }); this.say(s, host); }
-    const off = w.says.includes('off'), out = w.whole && w.at === OUT;
-    w.says.length = 0;
-    Object.assign(p, { x: w.x, y: w.y, vx: w.hop ? (w.hop.x1 - w.hop.x0) / w.hop.T : 0, vy: w.fall ? w.fall.v : w.hop ? (w.hop.t < w.hop.T / 2 ? -200 : 200) : 0, grounded: w.still, climbing: false, hanging: false, facing: w.facing });
-    if (out) {
-      this.solid(host, this.k, true);
-      if (this.k + 1 < this.walls.length) { const face = w.facing; this.k++; this.wall.toFoot(); this.wall.facing = face; } else { this.give(host); return; }
-    }
-    if (off) { p.vx = w.facing * 200; this.give(host); return; }
-    this.view(host);
+    const says = w.says.splice(0);
+    for (const s of says) { this.log.push({ t: host.t, wall: this.k, what: s, at: w.at }); this.say(s, host); }
+    this.put(host, w.x, w.y, w.still, w.hop ? (w.hop.x1 - w.hop.x0) / w.hop.T : 0, w.fall ? w.fall.v : w.hop ? (w.hop.t < w.hop.T / 2 ? -200 : 200) : 0);
+    if (says.includes('off')) { this.give(host); p.vx = w.facing * 200; return; }
+    if (w.at === OUT && w.still) { this.over = 0; host.show(); return; }
+    if (w.whole && w.still) this.next(host);
+    this.frame(host, w.row);
   }
-  /** the whole wall, its foot and its way out in one picture; once it is whole, him and the next one too */
-  private view(host: PieceHost) {
-    const r = this.rows[this.k], xs = [...r.steps, r.foot, ...(r.out ? [r.out] : [])], ys = xs.map((q) => q.y), side = FLIP.w / 2 + 14;
-    const box = { x0: Math.min(...xs.map((q) => q.x)) - side, x1: Math.max(...xs.map((q) => q.x)) + side, y0: Math.min(...ys) - 78, y1: Math.max(...ys) + 40 };
-    host.frame(box); host.focus(box);
+  private readonly his = { x: 0, y: 0, vx: 0, vy: 0, grounded: true };
+  private put(host: PieceHost, x: number, y: number, grounded: boolean, vx = 0, vy = 0) { Object.assign(this.his, { x, y, vx, vy, grounded }); this.places(host); }
+  /** (after the engine's own step too: no floor of the stage is under him, and he neither sinks a hair nor reels as at a ledge's end. It never says `true`: that would spare him every heart) */
+  places(host: PieceHost): boolean { if (!this.on) return false; Object.assign(host.player, this.his, { climbing: false, hanging: false, teeter: 0, drawDx: 0, facing: this.wall.facing }); return false; }
+  /** the next wall: its `start` right over the step he stands on, all of it clear of this one */
+  private next(host: PieceHost) {
+    const r = this.rows[this.k + 1], w = this.wall;
+    if (!r) return;
+    const S = r.steps[r.start!], y1 = Math.min(...w.row.steps.map((q) => q.y)) - RISE.clear - (Math.max(...r.steps.map((q) => q.y)) - S.y);
+    // (a wall that would come too near the stage's side leans in: its steps are all still there, he is only carried a little across)
+    this.lift = { x: w.x, y0: w.y, y1, t: 0, i: w.at };
+    this.walls.push(new FlipWall(moved(r, w.x - S.x, y1 - S.y), this.easy)); this.up.push(-RISE.lift * 0.45);
+    host.show(); sound.playCrumble();
+  }
+  private rise(dt: number, host: PieceHost) {
+    const l = this.lift!, u = Math.min(1, (l.t += dt) / RISE.lift), y = l.y0 + (l.y1 - l.y0) * ease(u), bed = this.walls[this.k + 1].row.bed, was = this.wall.row.bed + (this.k ? 0 : 260);
+    this.lava = was + (bed - was) * ease(u);
+    host.shake(0.03);
+    this.put(host, l.x, y, true);
+    this.frame(host, this.walls[this.k + 1].row, y);
+    if (u < 1) return;
+    const f = this.wall.facing; this.k++; this.wall.facing = f; this.lift = null; this.lava = bed;
+    sound.playLand(1); vibrate(20);
+  }
+  /** he is up: the lava goes down, and the picture backs off to the whole way he came */
+  private end(dt: number, host: PieceHost) {
+    const was = this.over; this.over += dt;
+    const o = this.wall.row.out!, first = this.walls[0].row;
+    this.wall.facing = this.over > 0.5 ? -1 : 1; this.put(host, o.x, o.y, true);
+    this.lava = this.wall.row.bed + (first.bed + 260 - this.wall.row.bed) * ease(Math.max(0, Math.min(1, (this.over - 0.5) / (RISE.look - 1.4))));
+    if (Math.floor(was * 5) !== Math.floor(this.over * 5) && this.over < RISE.look - 0.8) sound.playStep();
+    host.show();
+    this.frame(host, first, o.y);
+  }
+  ends(): boolean { return this.over >= RISE.look; }
+  /** the whole wall and its lava in one picture (`y`: and him, on his way up to it) */
+  private frame(host: PieceHost, r: FlipRow, y = Infinity) {
+    const b = this.box, side = FLIP.w / 2 + 16;
+    b.x0 = b.y0 = Infinity; b.x1 = b.y1 = -Infinity;
+    for (const q of r.out ? [...r.steps, r.foot, r.out] : [...r.steps, r.foot]) { b.x0 = Math.min(b.x0, q.x - side); b.x1 = Math.max(b.x1, q.x + side); b.y0 = Math.min(b.y0, q.y - 84); b.y1 = Math.max(b.y1, q.y + 44); }
+    if (y !== Infinity) { b.y0 = Math.min(b.y0, y - 84); b.y1 = Math.max(b.y1, y + 40); b.x0 = Math.min(b.x0, host.player.x - side); b.x1 = Math.max(b.x1, host.player.x + side); }
+    host.frame(b); host.focus(b);
   }
   private say(s: FlipSay, host: PieceHost) {
     if (s === 'hop') sound.playWhoosh();
     else if (s === 'black') { sound.playLand(1); vibrate(12); }
     else if (s === 'red') { sound.playKnock(); vibrate([8, 30, 8]); }
-    else if (s === 'tick' || s === 'no') sound.playStep();
-    else if (s === 'sink') sound.playCrumble();
-    else if (s === 'burn') { this.hurt = true; host.shake(0.2); }
-    else if (s === 'whole') {
-      sound.playCheckpoint(); host.shake(0.12); vibrate(40);
-      host.moment?.(`flips:${this.k + 1}`);
-      if (this.k + 1 < this.walls.length) this.up[this.k + 1] = 0;
-    }
+    else if (s === 'tick' || s === 'no' || s === 'leap') sound.playStep();
+    else if (s === 'sink' || s === 'comes') sound.playCrumble();
+    else if (s === 'itBlack' || s === 'itRed') { sound.playLand(0.7); host.shake(0.07); }
+    else if (s === 'cold') { sound.playStoneMoves(0.3); host.shake(0.1); vibrate(30); }
+    else if (s === 'wakes') sound.playStoneHears();
+    else if (s === 'burn' || s === 'caught') { this.hurt = true; host.shake(0.25); }
+    else if (s === 'whole') { sound.playCheckpoint(); host.shake(0.12); vibrate(40); host.moment?.(`flips:${this.k + 1}`); }
+    else if (s === 'up') { sound.playCheckpoint(); vibrate(40); }
   }
   hurts(host: PieceHost): PieceHurt | null { if (!this.hurt) return null; this.hurt = false; return { amount: 1, fromX: host.player.x, hold: true }; }
-  /** put back at a flag: the wall he was at is as it was at first, and comes when he does; the whole ones stay whole */
-  respawn(host: PieceHost) { if (this.on) this.give(host); this.away = false; this.wall.again(); }
+  /** a life lost: this wall again from its start, never the ones he has done */
+  respawn(host: PieceHost) {
+    if (this.lift) { this.lift = null; this.walls.length = this.up.length = this.k + 1; }
+    this.wall.again(); this.away = false;
+    if (this.k) { const w = this.wall; this.on = true; host.thumbs?.(this.thumb); this.put(host, w.x, w.y, true); } else if (this.on) this.give(host);
+  }
 
-  draw(ctx: CanvasRenderingContext2D, _layer: PieceLayer, host: PieceHost) {
+  draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
     const v = host.view;
-    this.rows.forEach((r, k) => {
-      if (Number.isNaN(this.up[k])) return;
-      const w = this.walls[k];
-      r.steps.forEach((q, i) => {
-        if (q.x + 80 < v.x || q.x - 80 > v.x + v.w || q.y + 260 < v.y || q.y - 60 > v.y + v.h) return;
+    if (layer === 'front') { this.drawLava(ctx, v, host.t); return; }
+    this.walls.forEach((w, k) => {
+      const lifts = this.lift && k === this.k ? this.lift : null;
+      w.row.steps.forEach((q, i) => {
+        if (lifts?.i === i || (k > 0 && i === w.row.start && this.lift && k === this.k + 1)) return;
+        if (q.x + 80 < v.x || q.x - 80 > v.x + v.w || q.y + 90 < v.y || q.y - 60 > v.y + v.h) return;
         const u = Math.max(0, Math.min(1, (this.up[k] - i * RISE.apart) / RISE.each));
         if (u > 0) drawFlip(ctx, q.x, q.y + (1 - u) * (1 - u) * RISE.deep, w.steps[i], w.hold, host.t + i * 0.7, w.whole, u);
       });
+      // (the step he stands on carries him up; a black post grows under it)
+      if (lifts) { const u = ease(Math.min(1, lifts.t / RISE.lift)), y = lifts.y0 + (lifts.y1 - lifts.y0) * u; ctx.fillStyle = LOOK.black; ctx.fillRect(lifts.x - 16, y + 10, 32, lifts.y0 - y); drawFlip(ctx, lifts.x, y, w.steps[lifts.i], w.hold, host.t, true, 1); }
+      // (and stays: the road down)
+      else if (k < this.k || (k === this.k && k > 0)) { const n = k < this.k ? this.walls[k + 1] : null; if (n) { const a = n.place(n.row.start!), y0 = Math.min(...w.row.steps.filter((q) => Math.abs(q.x - a.x) < 1).map((q) => q.y), Infinity); if (y0 < Infinity) { ctx.fillStyle = LOOK.black; ctx.fillRect(a.x - 16, a.y + 10, 32, y0 - a.y); } } }
+      if (w.row.out && this.up[k] > 0.3) drawLedge(ctx, w.row.out.x, w.row.out.y);
+      if (w.it && w.it.phase !== 'away') drawBoulder(ctx, w, host.t);
     });
+  }
+  private drawLava(ctx: CanvasRenderingContext2D, v: PieceHost['view'], t: number) {
+    const y = this.lava, x0 = v.x - 20, x1 = v.x + v.w + 20, y1 = v.y + v.h + 20;
+    if (y > y1) return;
+    ctx.fillStyle = LOOK.lava;
+    ctx.beginPath(); ctx.moveTo(x0, y1);
+    for (let x = x0; x <= x1 + 24; x += 24) ctx.lineTo(x, y + Math.sin(x * 0.021 + t * 1.7) * 5 + Math.sin(x * 0.047 - t * 1.1) * 3);
+    ctx.lineTo(x1, y1); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = LOOK.glow; ctx.lineWidth = 5;
+    ctx.beginPath();
+    for (let x = x0; x <= x1 + 24; x += 24) ctx.lineTo(x, y + Math.sin(x * 0.021 + t * 1.7) * 5 + Math.sin(x * 0.047 - t * 1.1) * 3);
+    ctx.stroke();
   }
 }
 
-const LOOK = { red: '#c9553a', deep: '#8f3322', glow: '#f3a35c', black: '#2c2c31', top: '#46464e', line: '#17171a' } as const;
+const LOOK = { red: '#c9553a', deep: '#8f3322', glow: '#f3a35c', lava: '#b23a22', black: '#2c2c31', top: '#46464e', line: '#17171a', stone: '#74747c', edge: '#55555c', light: '#8e8e97' } as const;
 /** one step: its top's middle at (x, y) */
 function drawFlip(ctx: CanvasRenderingContext2D, x: number, y: number, s: { red: boolean; heat: number; gone: number; since: number }, hold: number, t: number, whole: boolean, a: number) {
   const W = FLIP.w, half = W / 2, gone = !Number.isNaN(s.gone), hot = Math.min(1, s.heat / hold);
@@ -103,7 +178,7 @@ function drawFlip(ctx: CanvasRenderingContext2D, x: number, y: number, s: { red:
   const turn = Math.min(1, s.since / 0.16), was = ctx.globalAlpha;
   ctx.save();
   ctx.globalAlpha = was * a * (gone ? Math.max(1 - sinks, back) : 1);
-  // (it turns over like a plate as he lands: flat for a moment, then its other side)
+  // (it gives a little under who lands)
   ctx.translate(x + (hot > 0.35 ? Math.sin(t * 46) * hot * 2.2 : 0), y + sinks * (1 - back) * 46 + (turn < 1 ? Math.sin(turn * Math.PI) * 7 : 0));
   ctx.lineWidth = 3;
   ctx.lineJoin = 'round';
@@ -126,12 +201,40 @@ function drawFlip(ctx: CanvasRenderingContext2D, x: number, y: number, s: { red:
   } else {
     // (hard: a flat slab, square at its edges, two dry cracks in it)
     ctx.fillStyle = LOOK.black; ctx.fillRect(-half, 0, W, FLIP.thin);
-    ctx.fillStyle = LOOK.top; ctx.fillRect(-half, 0, W, 6);
+    ctx.fillStyle = whole ? '#6a6a74' : LOOK.top; ctx.fillRect(-half, 0, W, 6);
     ctx.strokeStyle = LOOK.line; ctx.strokeRect(-half, 0, W, FLIP.thin);
-    ctx.beginPath(); ctx.moveTo(-18, 7); ctx.lineTo(-11, 14); ctx.lineTo(-15, 21); ctx.moveTo(23, 26); ctx.lineTo(19, 17); ctx.lineTo(25, 11); ctx.stroke();
-    if (whole) { ctx.fillStyle = '#6a6a74'; ctx.fillRect(-half + 3, 2, W - 6, 3); }
+    ctx.beginPath(); ctx.moveTo(-18, 7); ctx.lineTo(-11, 14); ctx.lineTo(-15, 21); ctx.moveTo(23, 24); ctx.lineTo(19, 17); ctx.lineTo(25, 11); ctx.stroke();
   }
   ctx.restore();
 }
-export { FOOT };
+function drawLedge(ctx: CanvasRenderingContext2D, x: number, y: number) {
+  ctx.fillStyle = LOOK.stone; ctx.fillRect(x - 60, y, 120, 40);
+  ctx.fillStyle = LOOK.light; ctx.fillRect(x - 60, y, 120, 8);
+  ctx.fillStyle = LOOK.edge; ctx.fillRect(x - 60, y + 8, 120, 3);
+}
+/** the boulder on its step, on its way, or cold: its middle over (it.x, it.y) */
+function drawBoulder(ctx: CanvasRenderingContext2D, w: FlipWall, t: number) {
+  const it = w.it!, R = BOULDER.r, S = w.row.steps, cold = it.phase === 'cold', wakes = cold ? Math.max(0, it.t - (BOULDER.cold * w.beatS - 0.2)) / 0.65 : 0;
+  // (where it will come down: a shadow that grows)
+  if (it.phase === 'drop') { const u = Math.min(1, it.t / BOULDER.drop), q = S[it.at]; ctx.globalAlpha = 0.25 + 0.4 * u; ctx.fillStyle = LOOK.line; ctx.beginPath(); ctx.ellipse(q.x, q.y + 3, 16 + 24 * u, 6, 0, 0, 7); ctx.fill(); ctx.globalAlpha = 1; }
+  let x = it.x, y = it.y, lean = 0, squash = 0;
+  if (it.phase === 'sits') {
+    // (it leans the way it would leap now, more and more)
+    const left = BOULDER.every * w.beatS - BOULDER.leap - it.t, u = Math.max(0, Math.min(1, 1 - left / BOULDER.lean)), to = S[w.aims];
+    lean = Math.sign(to.x - x) * u; squash = u * 0.12 + Math.max(0, 0.14 - it.t) * 1.4; x += lean * 11;
+  } else if (it.phase === 'leap') lean = Math.sign(S[it.to].x - S[it.at].x);
+  if (cold && wakes > 0) x += Math.sin(t * 50) * 2 * Math.min(1, wakes);
+  ctx.save();
+  ctx.translate(x, y - R + 2 + R * squash); ctx.scale(1 + squash * 0.7, 1 - squash);
+  ctx.fillStyle = cold ? LOOK.black : '#7a2b1d';
+  ctx.beginPath();
+  if (cold) { for (let i = 0; i < 9; i++) { const a = (i / 9) * Math.PI * 2 + 0.2; ctx.lineTo(Math.cos(a) * R, Math.sin(a) * R); } ctx.closePath(); } else ctx.arc(0, 0, R, 0, 7);
+  ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = LOOK.line; ctx.stroke();
+  if (cold) { ctx.fillStyle = LOOK.top; ctx.fillRect(-R * 0.72, -R + 2, R * 1.44, 6); }
+  // (hot, the cracks glow and turn with it; cold they are dry, and light again as it wakes)
+  ctx.rotate(cold ? 0.3 : (it.x / R) * 0.9 + lean * 0.35);
+  ctx.strokeStyle = cold ? (wakes > 0 ? LOOK.red : LOOK.line) : LOOK.glow; ctx.lineWidth = cold ? 2 : 4; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(-R * 0.7, -4); ctx.lineTo(-8, 3); ctx.lineTo(2, -9); ctx.lineTo(R * 0.6, -3); ctx.moveTo(-3, 0); ctx.lineTo(4, R * 0.65); ctx.moveTo(-14, 14); ctx.lineTo(-8, 3); ctx.stroke();
+  ctx.restore();
+}
 export const FLIP_PIECE: PieceKind = { id: 'flip', start: (stage: GeneratedStage, host) => (stage.flips?.length ? new FlipPiece(stage.flips, host.easy) : null) };

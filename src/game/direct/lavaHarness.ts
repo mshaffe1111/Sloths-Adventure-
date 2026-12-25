@@ -3,35 +3,53 @@
  * A toy HARNESS (generalitycheck.ts exempts *Harness.ts): it names its id. A wall is drawn as text, its top row first; two letters across is one step: `#` red, `o` black, `^` its foot,
  * `*` its way out. Each wall's foot is the last one's way out.
  */
-import { FLIP, type FlipRow } from '../flipStep.ts';
+import { BOULDER, FLIP, type FlipRow } from '../flipStep.ts';
 import type { DirectLayout, Floor, Setting } from './lay.ts';
 
 export const LAVA_TOY = '9-95';
-/** `three`: any way does it. `five`: the way out is up to the right, and so is the hop everybody makes first: it costs nine. Left first, and it is five */
+/** THE WALLS, from the bottom up, drawn as tools/engine/flipwall.mjs reads them: `o` red, `b` black, `S` he begins on it, `B` the boulder comes down on it, `x` only the boulder can reach it; and `^`
+ *  the ground at the first one's foot, `*` a way out. SCOUT-W7's: hunt, jump, lead. `five`: the hop everybody makes first, up to the right, costs nine; left first, and it is five */
 export const WALLS95 = {
-  three: ['   *', '  # ', ' #  ', '  # ', ' ^  '],
-  five: ['     *', '    # ', ' # #  ', '# #   ', ' ^    '],
+  three: ['  o ', ' o  ', '  o ', ' ^  '],
+  five: ['....o', '.o.o.', 'o.o..', '.S...'],
+  hunt: ['..B..', '.o.o.', 'o.o.S'],
+  jump: ['o.o.o', '.B.S.', 'o.o.o'],
+  lead: ['.o.o.B', 'o.o.o.', '.S.x.o'],
 } as const;
-/** a wall from its picture, its foot at (x, y) */
+export type Wall95 = keyof typeof WALLS95;
+/** a far step lies this much lower than its place in the wall (px): out of his reach, and seen to be */
+const LOWER = 78;
+/** a wall from its picture: `^` or `S` at (x, y) */
 export function wallOf(pic: readonly string[], x: number, y: number, o: Partial<FlipRow> = {}): FlipRow {
-  const foot = pic[pic.length - 1].indexOf('^'), at = (r: number, c: number) => ({ x: x + (c - foot) * FLIP.dx, y: y - (pic.length - 1 - r) * FLIP.dy });
-  const steps: FlipRow['steps'] = [], black: number[] = [];
-  let out: FlipRow['out'];
-  for (let r = pic.length - 2; r >= 0; r--) [...pic[r]].forEach((ch, c) => {
-    if (ch === '*') out = at(r, c);
-    if (ch === 'o') black.push(steps.length);
-    if (ch === '#' || ch === 'o') steps.push(at(r, c));
+  let r0 = 0, c0 = 0;
+  pic.forEach((l, r) => { const c = [...l].findIndex((ch) => ch === '^' || ch === 'S'); if (c >= 0) { r0 = r; c0 = c; } });
+  const at = (r: number, c: number) => ({ x: x + (c - c0) * FLIP.dx, y: y + (r - r0) * FLIP.dy });
+  const steps: FlipRow['steps'] = [], black: number[] = [], far: number[] = [], more: Partial<FlipRow> = {};
+  for (let r = pic.length - 1; r >= 0; r--) [...pic[r]].forEach((ch, c) => {
+    if (ch === '*') more.out = at(r, c);
+    if (!'obSBx'.includes(ch)) return;
+    if (ch === 'b') black.push(steps.length);
+    if (ch === 'S') more.start = steps.length;
+    if (ch === 'B') more.boulder = steps.length;
+    if (ch === 'x') far.push(steps.length);
+    const q = at(r, c); steps.push(ch === 'x' ? { x: q.x, y: q.y + LOWER } : q);
   });
-  return { steps, foot: { x, y }, bed: y + 200, ...(black.length ? { black } : {}), ...(out ? { out } : {}), ...o };
+  const low = Math.max(y, ...steps.map((q) => q.y));
+  return { steps, foot: { x, y }, bed: low + 120, ...(more.start === undefined ? {} : { lava: true as const }), ...(black.length ? { black } : {}), ...(far.length ? { far } : {}), ...more, ...o };
 }
-export function lavaToyLayout(_s: Setting, walls: readonly (readonly string[])[] = [WALLS95.three, WALLS95.five]): DirectLayout {
-  const F = 1700, x0 = 620, style = 'moss_stone' as const, flips: FlipRow[] = [];
-  let x = x0, y = F;
-  for (const w of walls) { const row = wallOf(w, x, y); flips.push(row); x = row.out!.x; y = row.out!.y; }
-  const ledges: Floor[] = flips.slice(0, -1).map((r) => ({ x0: r.out!.x - 44, x1: r.out!.x + 44, y: r.out!.y, thin: 40, style }));
-  const width = 1700;
+/** the last: two steps, then none. The ledge is a flick up to the left from the top of the boulder, on the middle step: he turns round and jumps on what comes after him */
+export function lastWall95(x = 0, y = 0): FlipRow {
+  const steps = [0, 1, 2].map((i) => ({ x: x + i * FLIP.dx, y: y - i * FLIP.dy }));
+  return { steps, foot: { x, y }, bed: y + 120, lava: true, start: 0, boulder: 0, short: 1, out: { x: steps[1].x - FLIP.dx, y: steps[1].y - BOULDER.top - FLIP.dy } };
+}
+export type Sketch95 = 'sketch' | Wall95 | 'last';
+/** the sketch is all of them in their order; or the ground and one alone, to try it */
+export function lavaToyLayout(_s: Setting, which: Sketch95 = 'sketch'): DirectLayout {
+  const F = 4300, x = 1500, style = 'moss_stone' as const, first = { ...wallOf(WALLS95.three, x, F), bed: F };
+  const all = [first, ...(['five', 'hunt', 'jump', 'lead'] as const).map((k) => wallOf(WALLS95[k], 0, 0)), lastWall95()];
+  const flips = which === 'sketch' ? all : which === 'three' ? [first, all[5]] : which === 'last' ? [first, all[5]] : [first, wallOf(WALLS95[which], 0, 0), all[5]];
   return {
-    width, height: 2050, gray: true, spawn: { x: 300, floor: F }, exit: { x: x + 190, floor: y },
-    beats: [{ name: 'the steps', x0: 0, x1: width, floors: [{ x0: 0, x1: width, y: F, style }, ...ledges, { x0: x - 44, x1: x + 330, y, thin: 40, style }], flips }],
+    width: 3000, height: F + 500, gray: true, endsSelf: true, spawn: { x: x - 300, floor: F }, exit: { x, floor: F - 3200 },
+    beats: [{ name: 'the steps', x0: 0, x1: 3000, floors: [{ x0: 0, x1: 3000, y: F, style }], flips }],
   };
 }

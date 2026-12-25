@@ -166,7 +166,7 @@ import { greatBirdFaults, type GreatBirdRow } from '../greatBird.ts'; // (ENG-W6
 import { birdFaults, petalAt, newBirdRun, type BirdLaid, type BirdRow } from '../stoneBird.ts'; // (ENG-W6LEAF)
 import { missFaults, type MissFloorRow } from '../missFall.ts'; // (ENG-W6LEAF)
 import { NOSE, noseFaults, type NoseLaid, type NoseRow } from '../sneeze.ts'; // (ENG-W6LEAF)
-import { FLIP, flipFaults, type FlipLaid, type FlipRow } from '../flipStep.ts'; // (ENG-W5H)
+import { flipFaults, type FlipRow } from '../flipStep.ts'; // (ENG-W5H)
 import { STONE, climbFaults, ledgeAt, stoneMoments, type ClimbLaid, type ClimbRow } from '../climbStones.ts'; // (ENG-W6LEAF)
 import { fistFaults, type FistVineLaid, type FistVineRow } from '../fistVine.ts'; // (ENG-W6LEAF)
 import { lastOf, lightOf, roofFaults, roofMomentNames, vineOf, type InDark, type RoofLeaf, type RoofLeafRow } from '../roofLeaf.ts'; // (ENG-W6LEAF)
@@ -1310,7 +1310,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   const claw: ClawRow = { stretches: [], tugs: [] };
   const horns: number[] = [];
   let great: GreatBirdRow | undefined; // (ENG-W6LEAF)
-  const flips: FlipLaid[] = []; // (ENG-W5H)
+  const flips: FlipRow[] = []; // (ENG-W5H)
   const fists: FistVineLaid[] = [], wallWater: WallWaterRow[] = [], climbStones: ClimbLaid[] = [], noses: NoseLaid[] = []; // (ENG-W6LEAF)
   const gorge: GorgeRow = { faces: [], lips: [], mists: [] };
   const cascades: FallsBox[] = [], sprays: FallsBox[] = [], shows: ShowSpot[] = [], feathers: FeatherRow[] = [], dives: DiveRow[] = [];
@@ -1492,11 +1492,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     sentries.push(...(b.sentries ?? [])); // (ENG-W7SENTRY)
     slabs.push(...(b.slabs ?? [])); // (ENG-W7SENTRY)
     // [ENG-W5H]
-    for (const c of b.flips ?? []) {
-      const bad = flipFaults(c);
-      if (bad.length) throw new Error(`direct level ${config.id}: ${bad.join('; ')}`);
-      flips.push({ ...c, ids: c.steps.map((q) => { platforms.push({ id: pid++, x: q.x - FLIP.w / 2, y: q.y, width: FLIP.w, height: FLIP.thin, type: 'solid', art: 'kit', broken: true } as Platform); return pid - 1; }) });
-    }
+    for (const c of b.flips ?? []) { const bad = flipFaults(c); if (bad.length) throw new Error(`direct level ${config.id}: ${bad.join('; ')}`); flips.push(c); }
     // [/ENG-W5H]
     for (const h of b.helps ?? []) { // (ENG-W7SENTRY)
       const all = L.beats.flatMap((q) => q.floors ?? []), bad = helpFaults(h, all); if (bad.length) throw new Error(`direct level ${config.id}: beat '${b.name}': ${bad.join('; ')}`);
@@ -1962,7 +1958,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   if (golemBrows.length > 1 || (golemBrows.length && !L.endsSelf)) throw new Error(`direct level ${config.id}: a brow ends its level by itself: one of them, and endsSelf`);
   const lastDoors = ways.filter((q) => q.ends.door).length; // (twoWays.ts EndDoor, ENG-W78)
   if (lastDoors > 1 || (lastDoors && !L.endsSelf)) throw new Error(`direct level ${config.id}: a tower's last door ends its level by itself: one of them, and endsSelf`);
-  if (L.endsSelf && !golemBrows.length && !lastDoors) throw new Error(`direct level ${config.id}: it ends by itself, and nothing in it does`);
+  if (L.endsSelf && !golemBrows.length && !lastDoors && !flips.some((q) => q.short !== undefined) /* (ENG-W5H) */) throw new Error(`direct level ${config.id}: it ends by itself, and nothing in it does`);
   // (a level that ends by itself has no shrine: nothing to reach, and nobody tells him to)
   const overIt = slabOver(L.beats.flatMap((b) => b.words ?? []), L.exit); // (ENG-W7DIG)
   if (!L.endsSelf) pick({ type: 'exit_totem', x: L.exit.x, y: L.exit.floor - SHRINE_UP, ...(great ? { own: true as const } : {}), ...(overIt === undefined ? {} : { under: overIt }) });
