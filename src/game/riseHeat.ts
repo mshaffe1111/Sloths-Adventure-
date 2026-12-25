@@ -27,13 +27,13 @@ export const RISE = {
   /** the column of heat, either side of a hole's middle, and how far under the hole it begins to draw (px) */
   half: 54, under: 74,
   /** one hole: how fast it floats him (px/s), and how high over its floor he hangs with no roof there (px) */
-  float: 300, hang: 92,
+  float: 250, hang: 92,
   /** so long it holds him where there is nothing for his head to break (s); then it has no more for him till he has stood clear of it, or on one spot this long (s) */
   tires: 0.6, rests: 1.6,
   /** so many lifts that fell short of one roof, and he is helped */
   kind: 3,
   /** a chimney: how fast (px/s), and how far over the new floor his feet come out (px) */
-  throws: 1000, pop: 52,
+  throws: 1250, pop: 52,
   /** a hole that blows heats its floor from so far out (px), and so fast further (px/s) */
   warm: 66, spreads: 38,
   /** the cork: he floats up (s), sticks (s; a knock or a tread on him, and he goes at once), and goes (px/s) */
@@ -41,6 +41,10 @@ export const RISE = {
   /** the last floor: the ring on its way down (s), lying there (s), and how fast it lifts him (px/s), how high over that floor (px) */
   ring: 2, lies: 0.7, lifts: 330, out: 230,
 } as const;
+/** WHAT RIDES IN A CHIMNEY THAT GOES THROUGH ITS ROOF, once for each: so many petals, the last so far under the roof, and he has one this near (px); over the roof he cheers so long (s) */
+export const GIFT = { n: 7, roof: 70, near: 46, cheer: 0.8 } as const;
+/** THE FIRST ANSWER (s from his first hole; he stands and looks up): his puff is gone over the picture; theirs comes; it lies before his feet; he is free; and it melts */
+export const FIRST = { gone: 0.95, comes: 1.25, lands: 2.05, free: 2.5, melts: 6 } as const;
 /** t thin crust, p plain rock (never breaks), k the last floor's: too thick */
 export type RiseCell = 't' | 'p' | 'k';
 /** a shaft: its left end, the ground's y, and its floors from the lowest up: how high over the last one, and its cells ('ttt') */

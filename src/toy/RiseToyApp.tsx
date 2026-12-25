@@ -5,7 +5,7 @@ import { ToyPage, type Toy } from './ToyPage.tsx';
 
 const TOY: Toy = {
   id: RISE_TOY, ways: [['all', 'The shaft'], ['one', 'One chimney']], lay: (way, setting) => riseLayout(way, setting), line: 'Every hole lets the heat in!',
-  // (the line goes as the heat has come in once)
-  gone: (pieces) => !!(pieces.find((q) => q.kind === 'rise') as unknown as RisePiece | undefined)?.log.some((q) => q.what === 'blows'),
+  // (the line goes with his first hole: he is to look up, and nothing lies over what comes down)
+  gone: (pieces) => !!(pieces.find((q) => q.kind === 'rise') as unknown as RisePiece | undefined)?.log.some((q) => q.what === 'hole'),
 };
 export default function App() { return <ToyPage toy={TOY} />; }

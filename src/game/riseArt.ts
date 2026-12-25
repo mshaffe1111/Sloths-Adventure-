@@ -3,12 +3,12 @@
  * is light that climbs: it fills a hole from below, then stands in it; out of a chimney it is a white rush.
  */
 import { CEIL } from './ceilingStone.ts';
-import { RISE, fullOf, heatFoot, linesOf, openAt, type RiseRow, type RiseRun } from './riseHeat.ts';
+import { FIRST, RISE, fullOf, heatFoot, linesOf, openAt, type RiseRow, type RiseRun } from './riseHeat.ts';
 type G = CanvasRenderingContext2D;
 const C = { rock: '#55555f', rockTop: '#77777f', under: '#3a3a43', thin: '#a9a9b2', thinTop: '#c9c9d0', thinUnder: '#7d7d87', crack: '#6a6a74', joint: '#2c2c33', new: '#26262b', last: '#8b8b95', back: '#43434c', back2: '#4b4b55', heat: '#fff6dc' } as const;
 const DEEP = 12;
-/** how far beside the shaft's middle the treetops stand that the ring sits down on (px) */
-export const TREES = 430;
+/** the treetops the ring sits down on: how far beside the shaft's middle, how far over its last floor (px) */
+export const TREES = { x: 120, up: 226 } as const;
 /** a bit that flies as a crust breaks */
 export interface Bit { x: number; y: number; vx: number; vy: number; s: number; t: number }
 export function drawCrusts(ctx: G, row: RiseRow, ys: readonly number[], run: RiseRun, bump: ReadonlyMap<string, number>, y0: number, y1: number): void {
@@ -92,19 +92,42 @@ export function drawGlow(ctx: G, row: RiseRow, ys: readonly number[], run: RiseR
     }
   }
 }
-/** the cork: a cross ocelot, round as a pillow, in gray: ears, two slits, a mouth turned down; stuck, he swells and shakes */
+/** the ocelot, round as a pillow, in gray. Stuck he is cross, and swells and shakes; popped free he is startled, then glad; on the roof he waves */
 export function drawCat(ctx: G, q: { phase: string; t: number; x: number; y: number; vy: number }, sticks: number, t: number): void {
   if (q.phase === 'none') return;
+  const mood = q.phase === 'flies' || (q.phase === 'sits' && q.t < 0.9) ? 'wow' : q.phase === 'sits' || q.phase === 'home' || q.phase === 'waves' || q.phase === 'waits' ? 'glad' : 'cross';
   const u = q.phase === 'stuck' ? Math.min(1, q.t / sticks) : 0, big = 1 + 0.14 * u * u, shake = u > 0.3 ? Math.sin(t * 60) * 3 * u : 0, spin = q.phase === 'flies' ? q.t * 7 : q.phase === 'comes' ? 0.12 * Math.sin(t * 5) : 0;
-  ctx.save(); ctx.translate(q.x + shake, q.y - 34); ctx.rotate(q.phase === 'sits' ? 0 : spin); ctx.scale(big, big * (q.phase === 'flies' ? 1.15 : 1));
-  ctx.fillStyle = '#d8d2c2'; ctx.strokeStyle = '#26262b'; ctx.lineWidth = 3.5;
+  const hop = mood === 'glad' && q.phase === 'sits' ? Math.abs(Math.sin(t * 3)) * 3 : 0;
+  ctx.save(); ctx.translate(q.x + shake, q.y - 34 - hop); ctx.rotate(spin); ctx.scale(big, big * (q.phase === 'flies' ? 1.15 : 1));
+  ctx.fillStyle = '#d8d2c2'; ctx.strokeStyle = '#26262b'; ctx.lineWidth = 3.5; ctx.lineCap = 'round';
+  if (q.phase === 'waves') { const a = -0.5 + 0.5 * Math.sin(t * 7); ctx.save(); ctx.translate(46, -14); ctx.rotate(a); ctx.beginPath(); ctx.ellipse(12, -24, 11, 25, 0.35, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); ctx.restore(); }
   for (const d of [-1, 1]) { ctx.beginPath(); ctx.moveTo(d * 40, -20); ctx.lineTo(d * 34, -50); ctx.lineTo(d * 12, -34); ctx.closePath(); ctx.fill(); ctx.stroke(); }
   ctx.beginPath(); ctx.ellipse(0, 0, 56, 38, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
   ctx.fillStyle = '#a39c8a'; for (const [x, y] of [[-38, 8], [40, 4], [-28, 22], [30, 22], [-46, -6], [46, -10]]) { ctx.beginPath(); ctx.arc(x, y, 5, 0, Math.PI * 2); ctx.fill(); }
-  ctx.lineCap = 'round'; ctx.lineWidth = 4;
-  for (const d of [-1, 1]) { ctx.beginPath(); ctx.moveTo(d * 24, -14); ctx.lineTo(d * 9, -7); ctx.stroke(); ctx.fillStyle = '#26262b'; ctx.beginPath(); ctx.arc(d * 15, -2, 3.5 + 2 * u, 0, Math.PI * 2); ctx.fill(); }
-  ctx.beginPath(); ctx.moveTo(-9, 16); ctx.quadraticCurveTo(0, 8, 9, 16); ctx.stroke();
+  ctx.lineWidth = 4;
+  for (const d of [-1, 1]) {
+    ctx.beginPath();
+    if (mood === 'cross') { ctx.moveTo(d * 24, -14); ctx.lineTo(d * 9, -7); ctx.stroke(); ctx.fillStyle = '#26262b'; ctx.beginPath(); ctx.arc(d * 15, -2, 3.5 + 2 * u, 0, Math.PI * 2); ctx.fill(); }
+    else if (mood === 'wow') { ctx.fillStyle = '#fffbe8'; ctx.arc(d * 17, -4, 10, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#26262b'; ctx.beginPath(); ctx.arc(d * 17, -4, 3.5, 0, Math.PI * 2); ctx.fill(); }
+    else { ctx.arc(d * 17, 0, 8, Math.PI * 1.1, Math.PI * 1.9); ctx.stroke(); }
+  }
+  ctx.beginPath();
+  if (mood === 'cross') { ctx.moveTo(-9, 16); ctx.quadraticCurveTo(0, 8, 9, 16); ctx.stroke(); } else if (mood === 'wow') { ctx.fillStyle = '#26262b'; ctx.ellipse(0, 15, 6, 8, 0, 0, Math.PI * 2); ctx.fill(); }
+  else { ctx.moveTo(-12, 9); ctx.quadraticCurveTo(0, 24, 12, 9); ctx.stroke(); }
   ctx.restore();
+}
+/** he has come out over a high roof: a burst of light about him */
+export function drawCheer(ctx: G, p: { x: number; y: number }, s: number): void {
+  ctx.save(); ctx.globalAlpha *= 1 - s; ctx.strokeStyle = C.heat; ctx.lineCap = 'round'; ctx.lineWidth = 6 * (1 - s * 0.6);
+  for (let k = 0; k < 12; k++) { const a = (k / 12) * Math.PI * 2 + 0.2, r0 = 54 + 90 * s, r1 = r0 + 30 * (1 - s); ctx.beginPath(); ctx.moveTo(p.x + Math.cos(a) * r0, p.y - 44 + Math.sin(a) * r0); ctx.lineTo(p.x + Math.cos(a) * r1, p.y - 44 + Math.sin(a) * r1); ctx.stroke(); }
+  ctx.restore();
+}
+/** THE FIRST ANSWER, in front of everything: his round puff goes up out of the picture; a sausage comes down and lies before his feet, as good as somebody can do it, and melts */
+export function drawAnswer(ctx: G, q: { t: number; x: number; y: number; at: number; floor: number }, t: number): void {
+  if (q.t < FIRST.gone) { const u = q.t / FIRST.gone; ctx.save(); ctx.translate(q.x, q.y - 40 * u - 860 * u * u); ctx.scale(0.62 + 0.3 * u, 0.62 + 0.3 * u); smoke(ctx, 'ring', 1); ctx.restore(); }
+  if (q.t < FIRST.comes || q.t > FIRST.melts + 1) return;
+  const u = Math.min(1, (q.t - FIRST.comes) / (FIRST.lands - FIRST.comes)), on = Math.max(0, q.t - FIRST.lands), y = q.floor - 24 - 760 * (1 - u) ** 1.5, sq = on > 0 && on < 0.35 ? 1 - 0.35 * Math.sin((on / 0.35) * Math.PI) : 1;
+  ctx.save(); ctx.globalAlpha *= q.t > FIRST.melts ? 1 - (q.t - FIRST.melts) : 1; ctx.translate(q.at + 10 * Math.sin(q.t * 6) * (1 - u), y + (1 - sq) * 14); ctx.rotate(0.35 * Math.sin(q.t * 5) * (1 - u) + (on > 0 ? 0.05 * Math.sin(t * 3) : 0)); ctx.scale(1.15 / sq, 1.15 * sq); smoke(ctx, 'sausage', 1); ctx.restore();
 }
 /** what comes back from above, in its order: a sausage, a square, a ring that is nearly one */
 export const SMOKES = ['sausage', 'square', 'egg'] as const;
@@ -124,8 +147,9 @@ export function drawSmoke(ctx: G, all: readonly Smoke[], t: number): void {
 export function drawThick(ctx: G, row: RiseRow, ys: readonly number[], q: { c: number; t: number; phase: string } | null, him: { x: number; y: number }, t: number): void {
   const Y = ys[ys.length - 1];
   if (!row.floors[row.floors.length - 1].cells.includes('k')) return;
-  // (the treetops it will sit down on)
-  { const m = row.x + 0.5 * row.floors[0].cells.length * RISE.w + TREES; ctx.fillStyle = '#b4b4bd'; for (const [dx, r] of [[-70, 58], [0, 78], [74, 60]]) { ctx.beginPath(); ctx.arc(m + dx, Y - RISE.out + 98, r, 0, Math.PI * 2); ctx.fill(); } }
+  // (the treetops it will sit down on, over the rim)
+  const m = row.x + 0.5 * row.floors[0].cells.length * RISE.w + TREES.x;
+  ctx.fillStyle = '#b4b4bd'; for (const [dx, r] of [[-62, 46], [0, 62], [64, 48]]) { ctx.beginPath(); ctx.arc(m + dx, Y - TREES.up, r, 0, Math.PI * 2); ctx.fill(); }
   if (!q) return;
   const x = row.x + (q.c + 0.5) * RISE.w;
   if (q.phase === 'crack' || q.phase === 'lies') { ctx.save(); ctx.strokeStyle = C.heat; ctx.globalAlpha *= q.phase === 'lies' ? 1 : 0.5 + 0.3 * Math.sin(t * 9); ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(x - 58, Y + 6); ctx.lineTo(x - 50, Y + RISE.thick); ctx.moveTo(x + 58, Y + 6); ctx.lineTo(x + 50, Y + RISE.thick); ctx.moveTo(x - 20, Y + RISE.thick); ctx.lineTo(x - 6, Y + 12); ctx.lineTo(x + 14, Y + 20); ctx.stroke(); ctx.restore(); }
@@ -133,7 +157,7 @@ export function drawThick(ctx: G, row: RiseRow, ys: readonly number[], q: { c: n
   const u = Math.min(1, q.t / RISE.ring), at = q.phase === 'crack' ? [x + 26 * Math.sin((1 - u) * 5), Y - 8 - 330 * (1 - u) ** 1.4] : q.phase === 'lies' ? [x, Y - 8] : q.phase === 'lifts' ? [x, Math.min(Y - 8, him.y - 40)] : null;
   if (at) { ctx.save(); ctx.translate(at[0], at[1]); smoke(ctx, 'ring', 1); ctx.restore(); return; }
   // (off it goes, very proud, and sits down on the treetops)
-  const v = Math.min(1, q.t / 3.2), rx = x + (row.x + 0.5 * row.floors[0].cells.length * RISE.w + TREES - x) * v, ry = Y - RISE.out - 40 - 90 * Math.sin(v * Math.PI) + 60 * v;
+  const v = Math.min(1, q.t / 3.2), rx = x + (m - x) * v, ry = Y - RISE.out - 40 - 60 * Math.sin(v * Math.PI) + (RISE.out + 40 - TREES.up - 58) * v;
   ctx.save(); ctx.translate(rx, ry + (v >= 1 ? 3 * Math.sin(t * 2) : 0)); ctx.scale(1 + 0.5 * v, 1 + 0.5 * v); smoke(ctx, 'ring', 1); ctx.restore();
 }
 /** the round puff that goes up out of a new hole */

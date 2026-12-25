@@ -9,7 +9,8 @@ import { breakAt, breaks, linesOf, lineFor, newRise, noThree, openAt, overIt, RI
 import type { RisePiece } from './pieces/risePiece.ts';
 
 type Set = 'normal' | 'easy';
-const play = (way = 'one', set: Set = 'normal') => { const r = chairToy(RISE_TOY, (s) => riseLayout(way, s), set), R = (r.e.pieces as unknown as Array<{ kind: string }>).find((q) => q.kind === 'rise') as unknown as RisePiece, X = R.laid.row.x; return { r, R, X, mid: (c: number) => X + (c + 0.5) * RISE.w }; };
+/** `shown`: he has had the look up at each high roof (it holds the world 1.8 s, held sideways; its own test below); the blind hands get it as a player does */
+const play = (way = 'one', set: Set = 'normal', shown = true) => { const r = chairToy(RISE_TOY, (s) => riseLayout(way, s), set), R = (r.e.pieces as unknown as Array<{ kind: string }>).find((q) => q.kind === 'rise') as unknown as RisePiece, X = R.laid.row.x; if (shown) R.ys.forEach((_, f) => (R as unknown as { looked: globalThis.Set<number> }).looked.add(f)); return { r, R, X, mid: (c: number) => X + (c + 0.5) * RISE.w }; };
 const wait = (r: RealPlay, s: number, pad = {}) => { for (let i = 0; i < s / DT; i++) r.frame(pad); };
 const until = (r: RealPlay, s: number, fn: () => boolean, pad = {}) => { for (let i = 0; i < s / DT; i++) { if (fn()) return true; r.frame(pad); } return fn(); };
 const row = (...floors: Array<[number, string]>): RiseRow => ({ x: 0, y: 1000, floors: floors.map(([up, cells]) => ({ up, cells })) });
@@ -107,10 +108,53 @@ test('the last floor: thrown at it he only cracks it; the ring lies down on it, 
   assert.ok(until(r, 12, () => R.out, { left: r.p.x > mid(0) + 10 }), JSON.stringify(R.end));
   assert.ok(until(r, 4, () => r.p.grounded) && Math.abs(r.p.y - R.ys[top]) < 2, 'on top of it all');
 });
+test('THE FIRST ANSWER: after his first hole he stands and looks, never longer than 2.6 s; theirs lies down before his feet, in the shaft, wherever he knocked and whichever way he looked; the heat comes after; and never again', () => {
+  for (const c of [0, 1, 2]) for (const d of [1, -1] as const) {
+    const { r, R, X, mid } = play('one'); r.stand(mid(c), R.ys[0]); wait(r, 0.3); r.p.facing = d; r.frame({ press: true, jump: true });
+    assert.ok(until(r, 1.5, () => !!R.first && R.first.t > 0), 'down again, he looks'); const x = r.p.x; let held = 0;
+    for (; R.stops() && held < 5; held += DT) { r.frame({ right: true, press: true, jump: true }); if (R.first!.t < 1.2) assert.equal(R.run.since, 0, 'one thing at a time'); }
+    const q = R.first!, far = (q.at - r.p.x) * r.p.facing;
+    assert.ok(held > 2 && held <= 2.6, `held ${held.toFixed(2)} s`); assert.ok(Math.abs(q.at - x) > 40 && Math.abs(q.at - x) < 100 && far > 30, `column ${c}, looking ${d}: ${Math.round(far)} before him`);
+    assert.ok(q.at > X + 40 && q.at < X + 380 && R.log.filter((k) => k.what === 'answer').length === 1);
+    const t = q.t; breakAt(R.run, 2, 1); r.stand(mid(1), R.ys[1]); wait(r, 1); assert.ok(R.first === q && q.t > t && !R.stops(), 'once');
+  }
+});
+test('petals ride only in a chimney that goes through its roof, once for each roof; one hole has none, a line under plain rock has none', () => {
+  { const { r, R, mid } = play('one'); breakAt(R.run, 1, 1); R.run.since = 9; r.stand(mid(0), R.ys[0]); wait(r, 0.5); assert.equal(R.gifts, null, 'one hole'); }
+  { const { r, R, mid } = play('all'); breakAt(R.run, 4, 0); breakAt(R.run, 5, 0); R.run.since = 9; r.stand(mid(2), R.ys[3]); wait(r, 0.5); assert.equal(R.laid.row.floors[5].cells[0], 'p'); assert.equal(R.gifts, null, 'plain rock over it'); }
+  const { r, R, mid } = play('one'); const line = (c: number) => { breakAt(R.run, 1, c); breakAt(R.run, 2, c); R.run.since = 9; r.stand(mid(c ? 0 : 2), R.ys[0]); wait(r, 0.3); };
+  line(1); assert.equal(R.gifts?.at.length, 7); assert.ok(until(r, 3, () => r.p.y < R.ys[3], { right: true }));
+  const had = R.log.filter((q) => q.what === 'petal').length; assert.ok(had >= 5, `he has them as he flies: ${had}`);
+  for (const c of [1, 0]) { wait(r, 1); line(c); assert.ok(linesOf(R.run).some((q) => q.n > 1 && q.c === c)); assert.ok(R.gifts === null || R.gifts.at.some((q) => q.had), `not laid out again, column ${c}`); }
+});
+test('once he is out nothing throws him again, from whichever floor under it the ring took him; and the ocelot comes up after him and waves', () => {
+  for (const from of [3, 2, 1]) {
+    const { r, R, mid } = play('all'), top = R.ys.length - 1, Y = R.ys[top];
+    R.cat.phase = 'sits'; (R as unknown as { nth: number }).nth = 9; breakAt(R.run, top - 2, 0); breakAt(R.run, top - 1, 0); R.run.since = 9; r.stand(mid(0), R.ys[top - 1] - 2);
+    assert.ok(until(r, 3, () => R.end?.phase === 'crack')); r.stand(mid(2), R.ys[top - from]); wait(r, 0.2);
+    assert.ok(until(r, 12, () => R.end?.phase === 'lifts')); breakAt(R.run, top - 2, 0); breakAt(R.run, top - 1, 0); r.stand(mid(0), R.ys[top - from]);
+    assert.ok(until(r, 6, () => R.out), `out, from ${from} under`);
+    let high = 0; for (let i = 0; i < 6 / DT; i++) { r.frame({}); high = Math.max(high, Y - r.p.y); }
+    assert.ok(high < RISE.out + 30, `from ${from} under it he goes ${Math.round(high)} over the roof, the ring lifts him ${RISE.out}`);
+    assert.ok(r.p.grounded && Math.abs(r.p.y - Y) < 2, 'and stands on it'); assert.equal(R.cat.phase, 'waves'); assert.ok(Math.abs(R.cat.y - Y) < 1);
+  }
+});
+test('held sideways he is shown each high roof once, as he first stands under it, before he can make a hole; the world waits under 2 s, and the picture is back on him', () => {
+  const { r, R, mid } = play('all', 'normal', false), looks = () => (r.e as unknown as { travelLook: unknown }).travelLook, cam = () => (r.e as unknown as { camera: { y: number; viewportHeight: number } }).camera;
+  delete (r.e as unknown as { updateCamera?: unknown }).updateCamera; // (the real one: the headless engine stands still)
+  const said: number[] = [];
+  for (const f of [...R.ys.keys(), 0, 3]) {
+    r.stand(mid(1), R.ys[f]); let held = 0, seen = false; const roof = sectionOf(R.laid.row, Math.min(f, R.ys.length - 2)).roof;
+    for (let i = 0; i < 4 / DT; i++) { r.frame({}); if (looks()) { held += DT; seen ||= cam().y < R.ys[roof] - 6; } }
+    if (held > 0) { said.push(f); assert.ok(held < 2 && seen, `floor ${f}: ${held.toFixed(2)} s, seen ${seen}`); }
+    assert.ok(r.p.y > cam().y + 40 && r.p.y <= cam().y + cam().viewportHeight, `floor ${f}: he is in the picture again: ${Math.round(r.p.y - cam().y)} of ${Math.round(cam().viewportHeight)}`);
+  }
+  assert.deepEqual(said, [0, 3, 6, 9], 'once each');
+});
 
 /** a hand that sees nothing: to and fro, a flick now and then, one hop or two, its thumb off the glass again at once */
 function blind(way: string, set: Set, seed: number, cap: number) {
-  const { r, R, X } = play(way, set), W = R.laid.row.floors[0].cells.length * RISE.w, top = R.ys.length - 1, hp = r.p.hp;
+  const { r, R, X } = play(way, set, false), W = R.laid.row.floors[0].cells.length * RISE.w, top = R.ys.length - 1, hp = r.p.hp;
   let a = seed * 7919, t = 0, dir = 1, till = 0, jumps: number[] = [], most = 0;
   const q = () => { a = (a + 0x6d2b79f5) | 0; let k = Math.imul(a ^ (a >>> 15), 1 | a); k = (k + Math.imul(k ^ (k >>> 7), 61 | k)) ^ k; return ((k ^ (k >>> 14)) >>> 0) / 4294967296; };
   r.stand(X + 60, R.ys[0]);

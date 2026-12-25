@@ -1063,7 +1063,7 @@ export interface DirectLayout {
   /** it ends by itself, with no door (GeneratedStage.endsSelf): its own piece says when (StagePiece.ends; 7-9's brow, 7-8's last door) */
   endsSelf?: true;
   /** the level is one room: the view never goes past its sides (cameraFollow.ts roomXRange) */
-  room?: { x0: number; x1: number };
+  room?: { x0: number; x1: number; /** sideways the view is this tall (ENG-W5D) */ land?: number };
 }
 /** a direct level: its stage id and its hand-made layouts (today one; another is one more block), each on both settings */
 export interface DirectLevel {
