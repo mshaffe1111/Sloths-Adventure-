@@ -50,7 +50,7 @@ export function lastWall95(x = 0, y = 0): FlipRow {
 export const wall95 = (k: Wall95): FlipRow => {
   const r = wallOf(WALLS95[k], 0, 0);
   if (k === 'hunt') { const b = r.steps[r.boulder!]; return { ...r, black: [...r.black!, r.boulder!], waits: true, show: { x: b.x - 134, y: b.y - 58 } }; }
-  if (k === 'lead') return { ...r, black: [...r.black!, r.boulder!], eases: [4, 6] };
+  if (k === 'lead') return { ...r, black: [...r.black!, r.boulder!], eases: [3, 5] };
   return k === 'jump' ? { ...r, tell: { after: 2, say: "It can't bite its own back!" } } : r;
 };
 export type Sketch95 = 'sketch' | Wall95 | 'last';

@@ -16,7 +16,7 @@ One flick, one hop: up or down, to either side. Red holds him 1 s (Easy 1.7), sa
 | 6 | 3 | a step short: turn round, jump on it, up from its top | |
 
 End: he is on the ledge. The boulder he came up by wakes, looks up, and comes after him one last time, onto the ledge; he steps back; it only wanted to sit there, and goes to sleep beside him. Then the lava goes down, and the whole way he came stands there in black, a boulder asleep on every wall that had one.
-A miss: a heart, back to this wall's foot, **every color as it was**. After three misses the boulder is cold for five beats, not three. In wall 5 two of its steps are stone when he comes back from his fourth miss, two more after his sixth, those he had left red first: black for good, whatever lands on them; they have grown a foot, and nobody says a word. Whichever two or four they are, it can be finished from every coloring, stuck 0 (in the test). Who misses less never sees it.
+A miss: a heart, back to this wall's foot, **every color as it was**. After three misses the boulder is cold for five beats, not three. In wall 5 two of its steps are stone when he comes back from his third miss, two more after his fifth, two more after his sixth, those he had left red first: black for good, whatever lands on them; they have grown a foot, and nobody says a word. Whichever two or four they are, it can be finished from every coloring, stuck 0 (in the test). Who misses less never sees it.
 Wall 4 and the boulder's rules are SCOUT-W7's; walls 3 and 5 I found by a search on their tool.
 
 ## The lead's first five words
@@ -46,18 +46,18 @@ The boulder. It has hunted him for four walls, and the best moment is standing o
 | flipStep, pieceSounds, ciTests; tsc; generalitycheck | 22 of 22; 0; PASS |
 | Every camera test, atlasLoader, pictureHold, sheetWarm (before the last visit and the stone, which touch no camera code of the engine) | with the above 134 of 134 |
 | The running boulder against the tool, 1350 plays by chance, beat by beat (in the test) | the same, but where the last step goes black a moment before the boulder would land: here he has won |
-| The built page, touch, upright and sideways (plays-on-the-page.txt) | all home: good 50 s; a finger that never lifts 52 s; late 66 s (2 misses); a child's 163 s both ways up (8 misses and a life, 79 s of it in wall 5), Easy 128 s upright (no miss) and 97 s sideways (1 miss) |
+| The built page, touch, upright and sideways (plays-on-the-page.txt) | all home: good 50 s; a finger that never lifts 52 s; late 66 s (2 misses); a child's 191 s both ways up (7 misses and a life, 106 s of it in wall 5), Easy 97 s (1 miss) |
 | The last heart lost at a later wall, on the page, both ways up (wall 6's shape) | back at his wall, a flick still hops |
 | The toy's smoke | OK, 0 problems |
 
 
 
 ## What the programs' hands say (hands-normal.txt, hands-easy.txt; 400 plays a wall)
-They put walls in order. They know nothing of fun, or of what a child understands; they see neither the lizard nor the boulder's eyes. Normal, a child's hand that has not found the jump: walls 1 to 6 half are done in 4, 7, 10, 24, 29 and 9 s. Wall 5: 9 of 10 in 58 s; 23 in 100 were not through in 3 minutes on the old wall, now none. The lead's help was measured three ways on it, for those who miss four times (1500 plays): no help 65 s, two steps red 77, two steps black but still turning 59, two steps stone 51.
+They put walls in order. They know nothing of fun, or of what a child understands; they see neither the lizard nor the boulder's eyes. Normal, a child's hand that has not found the jump: walls 1 to 6 half are done in 4, 7, 10, 24, 29 and 9 s. Wall 5: 9 of 10 in 54 s; 23 in 100 were not through in 3 minutes on the old wall, now none. The help was measured three ways, for those who miss four times (1500 plays): no help 65 s, two steps red 77, two steps black but still turning 59, two steps stone 51. And when it comes (4000 plays each, over 60 s and over 100 s in wall 5): never 15.1% and 3.8%; after the 4th and 6th miss 9.4% and 1.1%; after the 3rd and 5th, as it is now, 7.9% and 0.8%; after the 2nd and 4th 4.9% and 0.4%.
 
 ## What I do not trust
 - **Wall 2 is settled by its first hop.** After it the rest follows by itself. It is short, and it teaches looking.
-- **Wall 5 is still the long one:** the child's play on the page came from 101 to 79 s with the stone steps, not under the 60 the lead asks. Help after the third and the fifth miss would bring it lower. Whether it feels like a try or like a wall, only a child can say.
+- **Wall 5 is still the long one:** one play of the child's hand on the page is luck: 101 s without the help, 79 with it after the 4th miss, 106 with it after the 3rd. The thousands of plays above are the measure, and there one in twelve still takes over a minute. Whether it feels like a try or like a wall, only a child can say.
 - **The head shake** is him turning about. It wants a drawn one.
 - **The lizard shows before he does anything.** A child who flicks at once may look at his own feet. It shows again at every try.
 - **The lizard's ledge** may look like a place to go. A flick towards it, and he shakes his head.
