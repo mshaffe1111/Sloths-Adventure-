@@ -1,6 +1,6 @@
 /**
  * 8-5's side trial "MOTHS GO TO LIGHT" PLAYED ON THE BUILT PAGE, by touch (ENG-W5F; as alongplay.mjs): python3 tools/testlink/build.py --toy w85, then
- *   node tools/testlink/lightplay.mjs <out dir> [--as sees|guesses|mash|holds] [--petal] [--throw] [--wide] [--react 300] [--stays] [--seed 1] [--limit 90] [--shots --every 9]
+ *   node tools/testlink/lightplay.mjs <out dir> [--as sees|guesses|mash|holds] [--petal] [--throw] [--wide] [--paint (the page w85p)] [--react 300] [--stays] [--seed 1] [--limit 90] [--shots --every 9]
  * `sees`: lets go as she carries him up and over the lamp (at the last one, which she goes round the other way: up its far side), half his reaction late, give or take 0.1 s; `--petal`: at the second lamp a little earlier. `guesses`: a first go, lets go at any moment of the circle.
  * `mash`: flicks all the time. `holds`: never lets go.
  */
@@ -10,7 +10,7 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 const { chromium } = createRequire(import.meta.url)('playwright');
-const here = path.dirname(fileURLToPath(import.meta.url)), dist = path.join(here, 'dist-toy-w85'), argv = process.argv.slice(2), has = (k) => argv.includes(`--${k}`), arg = (k, d) => (has(k) ? argv[argv.indexOf(`--${k}`) + 1] : d);
+const here = path.dirname(fileURLToPath(import.meta.url)), dist = path.join(here, process.argv.includes('--paint') ? 'dist-toy-w85p' : 'dist-toy-w85'), argv = process.argv.slice(2), has = (k) => argv.includes(`--${k}`), arg = (k, d) => (has(k) ? argv[argv.indexOf(`--${k}`) + 1] : d);
 const out = argv[0], react = Number(arg('react', 300)), limit = Number(arg('limit', 90)) * 1000, [W, H] = has('wide') ? [844, 390] : [390, 844], STEP = 17;
 fs.mkdirSync(out, { recursive: true });
 const TYPE = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.png': 'image/png', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };

@@ -1,6 +1,6 @@
 /**
  * 8-5's QUIET PLACE PLAYED ON THE BUILT PAGE, by touch (ENG-W5F; as wayplay.mjs): python3 tools/testlink/build.py --toy w85, then
- *   node tools/testlink/quietplay.mjs <out dir> [--as finds|walks|puts|rides] [--wide] [--react 300] [--seed 1] [--limit 60] [--shots --every 9]
+ *   node tools/testlink/quietplay.mjs <out dir> [--as finds|walks|puts|rides] [--wide] [--paint (the page w85p)] [--react 300] [--seed 1] [--limit 60] [--shots --every 9]
  * `finds`: stands in the middle, sees her come, takes her feet and steers to the bough, and crouches by the ferns. `walks`: straight through. `puts`: stands there for 25 s and does nothing, then walks on. `rides`: takes her feet and never steers.
  */
 import fs from 'node:fs';
@@ -9,7 +9,7 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 const { chromium } = createRequire(import.meta.url)('playwright');
-const here = path.dirname(fileURLToPath(import.meta.url)), dist = path.join(here, 'dist-toy-w85'), argv = process.argv.slice(2), has = (k) => argv.includes(`--${k}`), arg = (k, d) => (has(k) ? argv[argv.indexOf(`--${k}`) + 1] : d);
+const here = path.dirname(fileURLToPath(import.meta.url)), dist = path.join(here, process.argv.includes('--paint') ? 'dist-toy-w85p' : 'dist-toy-w85'), argv = process.argv.slice(2), has = (k) => argv.includes(`--${k}`), arg = (k, d) => (has(k) ? argv[argv.indexOf(`--${k}`) + 1] : d);
 const out = argv[0], react = Number(arg('react', 300)), limit = Number(arg('limit', 60)) * 1000, [W, H] = has('wide') ? [844, 390] : [390, 844], STEP = 17;
 fs.mkdirSync(out, { recursive: true });
 const TYPE = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.png': 'image/png', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };

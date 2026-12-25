@@ -12,6 +12,8 @@ import type { MothRow } from '../moth.ts';
 import type { Beat, DirectLayout, Floor, Setting } from './lay.ts';
 
 export const MOTH_TOY = '8-95';
+/** the same in its paint (mothPaintLayout): a number of its own, so the gray one stays gray */
+export const MOTH_PAINT_TOY = '8-96';
 /** the first bank's end; her line over a bank, and where she waits past its edge; how deep her buds stand under her line */
 export const MOTH_ROW = { edge: 900, line: 128, waits: 150, deep: 250, bank: 430, /** before the last gap: room for the look at it */ look: 640 } as const;
 export const FIRST_GAP = { gap: 700, /** so high that nobody gets over without her flower, the leaf held or not (DIRECT-55) */ up: 230, line: 214, waits: 140, bud: 170, near: 50, /** the last push has its light too: a bud so far before the ledge */ home: 100, homeNear: 46, /** ... and it throws her back a little, never into the rock */ homeOn: -60, /** so long she can hold him here (s) */ holds: 1.8 } as const;
@@ -105,7 +107,7 @@ export function mothLayout(part: MothPart, _s: Setting): DirectLayout {
   const beat = (name: string, x0: number, x1: number, y: number, flag: number) => beats.push({ name, x0, x1, floors: [down(x0, x1, y, H)], flags: [{ x: flag, floor: y }] });
   beat('the bank', from, x, F, from + 330);
   /** a gap, and the bank past it */
-  const gap = (name: string, wide: number, up: number, moth: (a: number, b: number, F: number) => MothRow, bank: number = MOTH_ROW.bank) => { const a = x, b = a + wide; moths.push(moth(a, b, F)); F -= up; x = b + bank; beats[beats.length - 1].x1 = b; beat(name, b, x, F, b + (moths[moths.length - 1].parts || moths[moths.length - 1].lift ? 300 : 150)); };
+  const gap = (name: string, wide: number, up: number, moth: (a: number, b: number, F: number) => MothRow, bank: number = MOTH_ROW.bank) => { const a = x, b = a + wide; moths.push(moth(a, b, F)); F -= up; x = b + bank; beats[beats.length - 1].x1 = b; beat(name, b, x, F, b + (moths[moths.length - 1].parts || moths[moths.length - 1].lift ? (part === 'whole' ? 180 : 300) /* (well before the hunters' net) */ : 150)); };
   if (part === 'whole' || part === 'first') gap('over the first gap', FIRST_GAP.gap, FIRST_GAP.up, firstMoth, part === 'whole' ? ALONG_WAY.edge - 160 : MOTH_ROW.bank);
   // (and there he brings her along: one moth all through, pieces/oneMothPiece.ts)
   if (part === 'whole') { const R = alongRun(x, F, H, MOTH_ROW.bank); beats[beats.length - 1].x1 = R.beats[0].x0; beats.push(...R.beats); moths.push(R.row); F = R.F2; x = R.b2 + MOTH_ROW.bank; }
@@ -126,3 +128,5 @@ export function mothLayout(part: MothPart, _s: Setting): DirectLayout {
   return { width, height: H, spawn: { x: 200, floor: way ? F0 + W0 : F0 }, exit: { x: moon ? width - 120 : x - 60, floor: F }, // (the level's wall stands at it: past the moon)
     gray: 'night', shrineQuiet: true, fall: 'heart', beats, moths, ...(moon ? { endsSelf: true as const, greatMoth: { x: x + GREAT_MOON.off, y: F - GREAT_MOON.up, r: GREAT_MOON.r } } : {}) };
 }
+/** 8-5 IN ITS PAINT (ART-W6, a trial): World 8's boughs, the starry night with no moon in it */
+export const mothPaintLayout = (part: MothPart, s: Setting): DirectLayout => { const { gray: _gray, ...l } = mothLayout(part, s); return { ...l, /* (upright the edge's shade the right way round: the moon was gray) */ lean: true as const, clearNight: true as const, beats: l.beats.map((b) => ({ ...b, floors: b.floors?.map((f) => ({ ...f, style: "moss_stone" as const })) })) }; };

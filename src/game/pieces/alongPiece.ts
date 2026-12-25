@@ -3,6 +3,7 @@
  * him; he walks on over an edge and she carries him, sinking; at a low step she heaves him up. But a flick pushes her off, on the ground as in the air: with her in his hands he has no hop to spare. Pushed off
  * over ground she sits down there, sulks, and hovers where she sat, till he comes for her. A gray trial of its own: the toy of mothPiece.ts knows nothing of it. No stage id, world number or x of its own.
  */
+import { mothPaint } from '../mothArt.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import { sound } from '../audio.ts';
 import { FreshThumb } from '../freshThumb.ts';
@@ -203,4 +204,4 @@ export class AlongPiece implements StagePiece {
   }
 }
 
-export const ALONG_PIECE: PieceKind = { id: 'along', start: (stage, host) => (stage.moths?.length === 1 && stage.moths[0].along ? new AlongPiece(host, stage.moths[0]) : null) };
+export const ALONG_PIECE: PieceKind = { id: 'along', start: (stage, host) => ((mothPaint.on = !stage.gray), stage.moths?.length === 1 && stage.moths[0].along ? new AlongPiece(host, stage.moths[0]) : null) };

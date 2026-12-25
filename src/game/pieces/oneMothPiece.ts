@@ -3,6 +3,7 @@
  * he brings her along, mothLightPiece.ts where she goes to a light), and one moth who goes from part to part: only the part he is in has her, and as he comes into the next she flies ahead of him, a little crosser each time. He goes back: she goes back.
  * No stage id, world number or x of its own.
  */
+import { mothPaint } from '../mothArt.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import type { GreatMoth, Moth, MothRow } from '../moth.ts';
 import { AlongPiece, near } from './alongPiece.ts';
@@ -74,4 +75,4 @@ export class OneMothPiece implements StagePiece {
   }
 }
 
-export const ONE_MOTH_PIECE: PieceKind = { id: 'moth', start: (stage, host) => (stage.moths && stage.moths.length > 1 && stage.moths.some((r) => r.along) ? new OneMothPiece(host, stage.moths, stage.greatMoth) : null) };
+export const ONE_MOTH_PIECE: PieceKind = { id: 'moth', start: (stage, host) => ((mothPaint.on = !stage.gray), stage.moths && stage.moths.length > 1 && stage.moths.some((r) => r.along) ? new OneMothPiece(host, stage.moths, stage.greatMoth) : null) };

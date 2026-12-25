@@ -14,6 +14,7 @@ import { lookFor, type Look } from './scenery.ts';
 import { getSoil, capTransform } from './soil.ts';
 import { isRich } from './rainforest.ts';
 import { paintDecorAt } from './envKit.ts';
+import { isClearNight } from './clearNight.ts'; // [ENG-W5F]
 import { drawGroundFlora, groundFlora } from './paintedScenery.ts';
 import { polishEnabled, polishTier, rigFor, type Rig } from './polish.ts';
 import { getSceneSeed } from './sceneSeed.ts';
@@ -411,6 +412,7 @@ function topDecor(ctx: CanvasRenderingContext2D, p: Platform, look: Look, r: RNG
 
 function topItem(ctx: CanvasRenderingContext2D, p: Platform, look: Look, r: RNG, px: number, capT: Tone) {
   {
+    if (isClearNight()) return; // [ENG-W5F]
     if (paintDecorAt(ctx, curWorld, look, px, p.y, r, p)) return;
     const roll = r();
     if (roll < 0.5) drawGrass(ctx, px, p.y - 2, 13 + r() * 11, capT, r, 5);

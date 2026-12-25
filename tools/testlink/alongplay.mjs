@@ -1,6 +1,6 @@
 /**
  * 8-5's "BRING HER ALONG" PLAYED ON THE BUILT PAGE, by touch (ENG-W5F; as mothplay.mjs): python3 tools/testlink/build.py --toy w85, then
- *   node tools/testlink/alongplay.mjs <out dir> [--as knows|hops|leaves] [--take none|there|back] [--wide] [--react 300] [--stays] [--seed 1] [--limit 60] [--shots --every 9]
+ *   node tools/testlink/alongplay.mjs <out dir> [--as knows|hops|leaves] [--take none|there|back] [--wide] [--paint (the page w85p)] [--react 300] [--stays] [--seed 1] [--limit 60] [--shots --every 9]
  * `--take`: the petal over the first gap: `there`: and lets himself down on the far side (then he has to go back for her); `back`: he glides back to her side. (The one over the last gap comes with a good push.)
  * `knows`: walks, and pushes her off only far out over the last gap. `hops`: a child who flicks at every edge and every step, goes back for her, and learns nothing. `leaves`: pushes her off once and goes on without her; after his first fall he goes back for her.
  */
@@ -10,7 +10,7 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 const { chromium } = createRequire(import.meta.url)('playwright');
-const here = path.dirname(fileURLToPath(import.meta.url)), dist = path.join(here, 'dist-toy-w85'), argv = process.argv.slice(2), has = (k) => argv.includes(`--${k}`), arg = (k, d) => (has(k) ? argv[argv.indexOf(`--${k}`) + 1] : d);
+const here = path.dirname(fileURLToPath(import.meta.url)), dist = path.join(here, process.argv.includes('--paint') ? 'dist-toy-w85p' : 'dist-toy-w85'), argv = process.argv.slice(2), has = (k) => argv.includes(`--${k}`), arg = (k, d) => (has(k) ? argv[argv.indexOf(`--${k}`) + 1] : d);
 const out = argv[0], react = Number(arg('react', 300)), limit = Number(arg('limit', 90)) * 1000, [W, H] = has('wide') ? [844, 390] : [390, 844], STEP = 17;
 fs.mkdirSync(out, { recursive: true });
 const TYPE = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.png': 'image/png', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };

@@ -1,0 +1,18 @@
+/** A CLEAR NIGHT (clearNight.ts; ENG-W5F): 8-5 in its paint asks for it, and nothing of its world's lit dressing is left; no other stage does */
+import './headlessDom.ts';
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { isClearNight } from './clearNight.ts';
+import { chairToy } from './direct/chairsToy.ts';
+import { MOTH_PAINT_TOY, MOTH_TOY, mothLayout, mothPaintLayout } from './direct/mothHarness.ts';
+import { DIRECT_LEVELS } from './direct/registry.ts';
+import { RealPlay } from './realPlay.ts';
+
+test('the painted 8-5 is a clear night, its gray one says nothing, and the stage after it has its dressing again', () => {
+  const p = chairToy(MOTH_PAINT_TOY, (z) => mothPaintLayout('whole', z), 'normal'); assert.equal((p.e as unknown as { currentStage: { clearNight?: true } }).currentStage.clearNight, true); assert.equal(isClearNight(), true);
+  chairToy(MOTH_TOY, (z) => mothLayout('whole', z), 'normal'); assert.equal(isClearNight(), false);
+  chairToy(MOTH_PAINT_TOY, (z) => mothPaintLayout('whole', z), 'normal'); new RealPlay('1-1', 1); assert.equal(isClearNight(), false);
+});
+test('no level that is live asks for it', () => {
+  for (const [id, d] of Object.entries(DIRECT_LEVELS)) if (![MOTH_TOY, MOTH_PAINT_TOY].includes(id)) for (const l of d.layouts) assert.ok(!l.normal.clearNight && !l.easy.clearNight, id);
+});

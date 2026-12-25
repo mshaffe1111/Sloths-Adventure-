@@ -9,6 +9,8 @@ import { sound } from '../audio.ts';
 import { FreshThumb } from '../freshThumb.ts';
 import { drawHeroSloth } from '../vectorArt.ts';
 import { MOTH, newMoth, type Moth, type MothRow } from '../moth.ts';
+import { mothPaint, mothReady, stalk } from '../mothArt.ts';
+import { drawKitColumn } from '../protoArt.ts';
 import { drawStars } from './mothMeetPiece.ts';
 import { drawMoth, overHer, sayWords } from './mothPiece.ts';
 
@@ -128,20 +130,20 @@ export class MothQuietPiece implements StagePiece {
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
     const Q = this.Q, v = host.view;
     if (layer === 'world') {
-      if (Q.x0 - 300 < v.x + v.w && Q.x1 + 300 > v.x) { drawStars(ctx, Math.max(v.x - 40, Q.x0 - 200), Math.min(v.x + v.w + 40, Q.x1 + 200), v.y - 40, Q.floor - 60, 1, (x) => Math.min(1, (x - Q.x0 + 200) / 200, (Q.x1 + 200 - x) / 200), host.platforms); this.trunk(ctx, host.t); this.ferns(ctx, host.t); this.hangs(ctx, host.t); }
+      if (Q.x0 - 300 < v.x + v.w && Q.x1 + 300 > v.x) { if (!mothPaint.on) drawStars(ctx, Math.max(v.x - 40, Q.x0 - 200), Math.min(v.x + v.w + 40, Q.x1 + 200), v.y - 40, Q.floor - 60, 1, (x) => Math.min(1, (x - Q.x0 + 200) / 200, (Q.x1 + 200 - x) / 200), host.platforms); this.trunk(ctx, host.t); this.ferns(ctx, host.t); this.hangs(ctx, host.t); }
       if (!this.quiet) drawMoth(ctx, this.m, host.t, this.has, host.player.x);
     } else if (this.said && this.said.t >= 0) sayWords(ctx, this.said, host, overHer(host, this.m));
   }
   /** gray: the old trunk, and in its bark, up by the bough, three small scratches, a bird's foot */
   private trunk(ctx: CanvasRenderingContext2D, t: number) {
     const Q = this.Q, H = { x: Q.trunk, y: Q.bough.y - 96 };
-    ctx.save(); ctx.fillStyle = '#45454f'; ctx.beginPath(); ctx.moveTo(H.x - 96, Q.floor); ctx.quadraticCurveTo(H.x - 58, Q.floor - 120, H.x - 66, H.y - 700); ctx.lineTo(H.x + 60, H.y - 700); ctx.quadraticCurveTo(H.x + 54, Q.floor - 120, H.x + 88, Q.floor); ctx.fill();
+    ctx.save(); if (!mothReady() || !drawKitColumn(ctx, 'trunk', H.x, H.y - 700, Q.floor + 10, 190)) { ctx.fillStyle = '#45454f'; ctx.beginPath(); ctx.moveTo(H.x - 96, Q.floor); ctx.quadraticCurveTo(H.x - 58, Q.floor - 120, H.x - 66, H.y - 700); ctx.lineTo(H.x + 60, H.y - 700); ctx.quadraticCurveTo(H.x + 54, Q.floor - 120, H.x + 88, Q.floor); ctx.fill(); }
     ctx.strokeStyle = '#a9a9b8'; ctx.globalAlpha = 0.6 + 0.3 * Math.sin(t * 2.1); ctx.lineWidth = 5; ctx.lineCap = 'round'; ctx.beginPath(); for (const a of [-0.55, 0, 0.55]) { ctx.moveTo(H.x, H.y + 22); ctx.lineTo(H.x + 34 * Math.sin(a), H.y + 22 - 40 * Math.cos(a)); } ctx.moveTo(H.x, H.y + 22); ctx.lineTo(H.x, H.y + 34); ctx.stroke(); ctx.restore();
   }
   /** gray: the net on its branch: a bag of string with nothing in it, and a bow, with loops */
   private hangs(ctx: CanvasRenderingContext2D, t: number) {
     const Q = this.Q, y = Q.floor - NET.up, sway = 0.05 * Math.sin(t * 1.1);
-    ctx.save(); ctx.lineCap = 'round'; ctx.strokeStyle = '#4b4b56'; ctx.lineWidth = 13; ctx.beginPath(); ctx.moveTo(Q.net - 74, Q.floor); ctx.quadraticCurveTo(Q.net - 72, y - 34, Q.net - 6, y - 40); ctx.stroke(); ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(Q.net - 12, y - 40); ctx.lineTo(Q.net + 22, y - 52); ctx.stroke();
+    ctx.save(); ctx.lineCap = 'round'; ctx.strokeStyle = '#4b4b56'; ctx.lineWidth = 13; ctx.beginPath(); ctx.moveTo(Q.net - 74, Q.floor); ctx.quadraticCurveTo(Q.net - 72, y - 34, Q.net - 6, y - 40); if (mothReady()) stalk(ctx, 13, true); else ctx.stroke(); ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(Q.net - 12, y - 40); ctx.lineTo(Q.net + 22, y - 52); if (mothReady()) stalk(ctx, 7, true); else ctx.stroke();
     ctx.translate(Q.net, y - 40); ctx.rotate(sway); ctx.strokeStyle = '#b9ab8c'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, 26); ctx.stroke();
     ctx.lineWidth = 2.5; ctx.beginPath(); for (const s of [-1, 1]) { ctx.moveTo(0, 26); ctx.bezierCurveTo(s * 46, 46, s * 42, 104, 0, 112); ctx.moveTo(0, 26); ctx.bezierCurveTo(s * 20, 50, s * 18, 100, 0, 112); } for (const k of [48, 66, 84, 100]) { const w = 34 * Math.sin(((k - 20) / 94) * Math.PI); ctx.moveTo(-w, k); ctx.quadraticCurveTo(0, k + 9, w, k); } ctx.stroke();
     // (the bow: two loops and two ends, very neat)
@@ -150,8 +152,8 @@ export class MothQuietPiece implements StagePiece {
   /** gray: the ferns on the bough; what lies in them the level lays */
   private ferns(ctx: CanvasRenderingContext2D, t: number) {
     const Q = this.Q; ctx.save(); ctx.strokeStyle = '#6f7a6a'; ctx.lineCap = 'round';
-    for (const [dx, big] of [[0, 1], [46, 0.75], [-40, 0.7]] as const) for (let i = -2; i <= 2; i++) { const a = i * 0.42 + 0.04 * Math.sin(t * 1.4 + i), l = 74 * big, x = Q.ferns + dx, y = Q.bough.y, ex = x + Math.sin(a) * l, ey = y - Math.cos(a) * l; ctx.lineWidth = 5 * big; ctx.beginPath(); ctx.moveTo(x, y); ctx.quadraticCurveTo(x + Math.sin(a) * l * 0.35, y - l * 0.8, ex, ey + 14); ctx.stroke(); }
+    for (const [dx, big] of [[0, 1], [46, 0.75], [-40, 0.7]] as const) for (let i = -2; i <= 2; i++) { const a = i * 0.42 + 0.04 * Math.sin(t * 1.4 + i), l = 74 * big, x = Q.ferns + dx, y = Q.bough.y, ex = x + Math.sin(a) * l, ey = y - Math.cos(a) * l; ctx.lineWidth = 5 * big; ctx.beginPath(); ctx.moveTo(x, y); ctx.quadraticCurveTo(x + Math.sin(a) * l * 0.35, y - l * 0.8, ex, ey + 14); if (mothReady()) stalk(ctx, 5 * big); else ctx.stroke(); }
     ctx.restore();
   }
 }
-export const MOTH_QUIET_PIECE: PieceKind = { id: 'mothQuiet', start: (stage, host) => (stage.moths?.length === 1 && stage.moths[0].quiet ? new MothQuietPiece(host, stage.moths[0]) : null) };
+export const MOTH_QUIET_PIECE: PieceKind = { id: 'mothQuiet', start: (stage, host) => ((mothPaint.on = !stage.gray), stage.moths?.length === 1 && stage.moths[0].quiet ? new MothQuietPiece(host, stage.moths[0]) : null) };

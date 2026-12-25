@@ -13,8 +13,8 @@ function tells(way: string, x: number, pieces: ReadonlyArray<{ kind: string }>):
   if (meets && x < meets.row.x1) return x > WAY_IN.out + 60 ? 'Grab on, push off!' : '';
   return gap && way !== 'last' && x < gap.moths[0].row.x1 && !gap.moths[0].spent.some(Boolean) && !gap.log.some((l) => l.what === 'over') ? FLOWER_SAYS : '';
 }
-const TOY: Toy = { id: MOTH_TOY, ways: [['whole', 'The whole toy'], ['stairs', 'The stairs'], ['last', 'The last gap, and the moon'], ['along', 'New: bring her along'], ['light', 'Trial: moths go to light'], ['throw', 'New: he throws the light'], ['way', 'New: the way in'], ['quiet', 'New: the quiet place']], lay: (way, setting) => mothLayout(way as MothPart, setting), line: tells, lasts: true, dot: [SHUT_SAYS, NET_SAYS],
+export const MOTH_PAGE: Toy = { id: MOTH_TOY, ways: [['whole', 'The whole toy'], ['stairs', 'The stairs'], ['last', 'The last gap, and the moon'], ['along', 'New: bring her along'], ['light', 'Trial: moths go to light'], ['throw', 'New: he throws the light'], ['way', 'New: the way in'], ['quiet', 'New: the quiet place']], lay: (way, setting) => mothLayout(way as MothPart, setting), line: tells, lasts: true, dot: [SHUT_SAYS, NET_SAYS],
   gone: () => false };
 /** sideways the first bud stands where the line does: there it goes up to the top edge */
-const CSS = '@media (orientation: landscape) { p.ft-line { bottom: auto; top: calc(env(safe-area-inset-top, 0px) + 10px); } }';
-export default function App() { return <><ToyPage toy={TOY} /><style>{CSS}</style></>; }
+export const MOTH_CSS = '@media (orientation: landscape) { p.ft-line { bottom: auto; top: calc(env(safe-area-inset-top, 0px) + 10px); } }';
+export default function App() { return <><ToyPage toy={MOTH_PAGE} /><style>{MOTH_CSS}</style></>; }
