@@ -14,7 +14,7 @@ import { askHeat, drawHotHim, drawSteam, drawStoryPose, hotFoot, warmHeat } from
 import { heroStill } from '../heroSprite.ts';
 import { drawCollectible } from '../vectorArt.ts';
 import type { Collectible } from '../types.ts';
-import { drawAnswer, drawBack, drawBits, drawCat, drawCheer, drawGlow, drawSmoke, drawThick, SMOKES, type Smoke, drawCrusts, drawHeat, drawPuffs, type Bit } from '../riseArt.ts';
+import { drawAnswer, drawBack, drawBits, drawCat, drawCheer, drawGlow, drawSmoke, drawThick, SMOKES, type Smoke, drawCrusts, drawHeat, drawPlume, drawPuffs, type Bit } from '../riseArt.ts';
 
 export interface RiseLaid { row: RiseRow; /** each floor's cells: the middle, and its two rims, by platform id */ ids: Array<Array<{ mid: number; rims: [number, number] }>> }
 export function layRise(row: RiseRow, put: (p: { x: number; y: number; width: number; height: number }) => number): RiseLaid {
@@ -178,7 +178,7 @@ export class RisePiece implements StagePiece {
   /** held sideways he does not see a whole chimney: as he first stands under a high roof the picture goes up to it once, and comes back */
   private lookUp(dt: number, host: PieceHost) {
     const p = host.player, v = host.view, { base, roof } = sectionOf(this.row, this.at);
-    this.calm = p.grounded && this.at === base && !this.watches && Math.abs(p.vx) < 200 ? this.calm + dt : 0;
+    this.calm = p.grounded && this.at === base && !this.watches && this.cheers > GIFT.cheer + 0.4 && Math.abs(p.vx) < 200 ? this.calm + dt : 0;
     if (this.calm < 0.2 || this.looked.has(base) || this.at >= this.ys.length - 1) return;
     this.looked.add(base);
     if (v.y < this.ys[roof] - 6) return;
@@ -195,7 +195,9 @@ export class RisePiece implements StagePiece {
     if (ev === 'sits') { p.vx = 0; sound.playLand(0.5); this.say(host, 'sits', f, c); }
     if (this.hot && this.heat.heat >= HEAT.hops && this.heat.sits <= 0) { const k = hotFoot(this.heat.heat, host.t).foot; if (k !== this.foot && this.foot >= 0) sound.playHiss(0); this.foot = k; } else this.foot = -1;
   }
-  stops() { return this.heat.sits > 0 || this.watches; }
+  /** out, and down on the roof: he stands and sees who comes up after him, about a second */
+  private sees = false;
+  stops() { return this.heat.sits > 0 || this.watches || this.sees; }
   footPace() { return paceOf(this.heat); }
   /** how far out the floor is hot round its hole now (px), 0: not */
   private get reach() { return this.blown > 0 ? RISE.warm + RISE.spreads * this.blown : 0; }
@@ -244,16 +246,17 @@ export class RisePiece implements StagePiece {
     if (q.vy > 0 && Math.abs(q.x - to) < 40 && q.y >= land) { q.y = land; q.phase = 'sits'; q.t = 0; sound.playLand(0.6); }
   }
 
-  /** and as Pokey is out, he comes up the same hole after him, sits down on the roof, and waves */
+  /** and as Pokey is out the last hole still blows over him: the ocelot comes up it, and he who hated to be stuck sits down in it, by himself, glad. It is quiet, and he waves */
   private home(dt: number, host: PieceHost) {
     const q = this.cat, e = this.end, Y = this.ys[this.ys.length - 1];
     if (!e || e.phase !== 'gone' || q.phase === 'none') return;
-    if (q.phase !== 'home' && q.phase !== 'waves') { if (e.t < 0.3) return; Object.assign(q, { phase: 'home', t: 0, x: this.midX(e.c), y: Y + 120 }); sound.playGlide(1); }
     const p = host.player;
+    if (q.phase !== 'home' && q.phase !== 'waves') { this.sees = p.grounded; if (e.t < 0.6) return; Object.assign(q, { phase: 'home', t: 0, x: this.midX(e.c), y: Y + 120 }); sound.playGlide(1); }
+    this.sees = p.grounded && (q.phase === 'home' || q.t < 0.4);
+    if (this.sees && Math.abs(p.x - q.x) > 20) p.facing = p.x > q.x ? -1 : 1;
     if (q.phase !== 'home') { q.t += dt; return; }
-    q.t += dt; const u = Math.min(1, q.t / 0.8); q.y = Y + 120 * (1 - u) - 150 * Math.sin(u * Math.PI);
-    // (whoever stands turns to him)
-    if (u >= 1) { q.phase = 'waves'; q.t = 0; q.y = Y; sound.playLand(0.5); if (p.grounded && !(host.steer ?? 0) && Math.abs(p.x - q.x) > 20) p.facing = p.x > q.x ? -1 : 1; }
+    q.t += dt; const u = Math.min(1, q.t / 0.8); q.y = Y + 26 + 94 * (1 - u) - 170 * Math.sin(u * Math.PI);
+    if (u >= 1) { q.phase = 'waves'; q.t = 0; q.y = Y + 26; sound.playLand(0.6); sound.playPot(0); host.shake(0.1); }
   }
   /** THE LAST FLOOR: his crack, the ring, and out */
   private last(dt: number, host: PieceHost) {
@@ -354,7 +357,9 @@ if (this.thrown) {
       drawHeat(ctx, this.row, this.ys, this.run, host.easy, host.t, q.phase === 'stuck' || q.phase === 'comes' ? q.phase : null);
       if (this.gifts) for (const [k, g] of this.gifts.at.entries()) if (!g.had) drawCollectible(ctx, Object.assign(this.petal, { id: 900 + k, type: 'flower', botanicalVariant: 'hibiscus', x: this.midX(this.gifts.c) + 16 * Math.sin(host.t * 2.4 + k * 1.1), y: g.y + 5 * Math.sin(host.t * 5 + k), collected: false }), host.t, this.place9.worldIndex, this.place9.miniIndex);
       drawCrusts(ctx, this.row, this.ys, this.run, this.bump, v.y, v.y + v.h); drawPuffs(ctx, this.puffs); drawGlow(ctx, this.row, this.ys, this.run, this.reach, host.t);
-      drawThick(ctx, this.row, this.ys, this.end, p, host.t); drawCat(ctx, q, RISE.sticks, host.t);
+      drawThick(ctx, this.row, this.ys, this.end, p, host.t);
+      if (this.end?.phase === 'gone') drawPlume(ctx, this.midX(this.end.c), this.ys[this.ys.length - 1], q.phase === 'waves' ? q.t : -1, Math.sign(p.x - this.midX(this.end.c)) || 1, host.t);
+      drawCat(ctx, q, RISE.sticks, host.t);
       return;
     }
     drawBits(ctx, this.bits); drawSteam(ctx, p, this.heat, this.hot, host.t);

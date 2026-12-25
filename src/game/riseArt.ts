@@ -116,6 +116,18 @@ export function drawCat(ctx: G, q: { phase: string; t: number; x: number; y: num
   else { ctx.moveTo(-12, 9); ctx.quadraticCurveTo(0, 24, 12, 9); ctx.stroke(); }
   ctx.restore();
 }
+/** what still blows out of the last hole, over to where he stands; `shut` (s): since somebody sits in it, -1 not yet: it is cut off, and a last little breath goes out at either side of him */
+export function drawPlume(ctx: G, x: number, Y: number, shut: number, d: number, t: number): void {
+  ctx.save(); ctx.lineCap = 'round'; ctx.strokeStyle = C.heat; ctx.fillStyle = '#26262b'; ctx.fillRect(x - 58, Y - 1, 116, 32);
+  if (shut < 0) {
+    ctx.fillStyle = '#beb096'; ctx.fillRect(x - 54, Y - 1, 108, 32);
+    const g = ctx.createLinearGradient(0, Y, 0, Y - 190); g.addColorStop(0, 'rgba(190,176,150,.75)'); g.addColorStop(1, 'rgba(190,176,150,0)'); ctx.fillStyle = g;
+    ctx.beginPath(); ctx.moveTo(x - 54, Y); ctx.quadraticCurveTo(x - 50, Y - 110, x - 40 + 70 * d, Y - 190); ctx.lineTo(x + 60 + 90 * d, Y - 190); ctx.quadraticCurveTo(x + 58, Y - 100, x + 54, Y); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = '#8f8570'; ctx.lineWidth = 5;
+    for (let k = 0; k < 6; k++) { const u = (t * 1.3 + k * 0.37) % 1, a = x - 42 + k * 17, y = Y - 6 - u * 150, w = 60 * d * u * u; ctx.globalAlpha = Math.sin(u * Math.PI); ctx.beginPath(); ctx.moveTo(a + w, y); ctx.quadraticCurveTo(a + w + 9, y - 12, a + w + 4 * d, y - 24); ctx.quadraticCurveTo(a + w - 7, y - 36, a + w + 10 * d, y - 48); ctx.stroke(); }
+  } else if (shut < 0.7) { const u = shut / 0.7; ctx.globalAlpha = 1 - u; ctx.fillStyle = '#beb096'; for (const k of [-1, 1]) for (const n of [0, 1]) { ctx.beginPath(); ctx.arc(x + k * (58 + 34 * u + 16 * n), Y - 8 - 22 * u * (n + 0.5), 9 - 4 * n + 6 * u, 0, Math.PI * 2); ctx.fill(); } }
+  ctx.restore();
+}
 /** he has come out over a high roof: a burst of light about him */
 export function drawCheer(ctx: G, p: { x: number; y: number }, s: number): void {
   ctx.save(); ctx.globalAlpha *= 1 - s; ctx.strokeStyle = C.heat; ctx.lineCap = 'round'; ctx.lineWidth = 6 * (1 - s * 0.6);

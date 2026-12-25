@@ -1,6 +1,6 @@
-import '../../../src/game/headlessDom.ts';
-const { chairToy } = await import('../../../src/game/direct/chairsToy.ts');
-const { RISE_TOY, riseLayout } = await import('../../../src/game/direct/riseHarness.ts');
+import '/home/user/Sloths-Adventure-/src/game/headlessDom.ts';
+const { chairToy } = await import('/home/user/Sloths-Adventure-/src/game/direct/chairsToy.ts');
+const { RISE_TOY, riseLayout } = await import('/home/user/Sloths-Adventure-/src/game/direct/riseHarness.ts');
 const way = process.argv[2] ?? 'one', set = (process.argv[3] ?? 'normal') as any, N = Number(process.argv[4] ?? 20), cap = Number(process.argv[5] ?? 120);
 const rnd = (a: number) => () => { a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 const out: any[] = [];

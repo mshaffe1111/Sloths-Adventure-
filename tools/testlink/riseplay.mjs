@@ -106,7 +106,9 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].filter(([n]) =
       await once(h2 === at ? `line-${base}` : `steam-${base}`);
       await go(mid(at), 6);
     }
-    await lift(); await wait(250); await shot('up');
+    await lift(); await wait(60); await shot('up');
+    for (let i = 0; i < 60 && (q = await S()).cat !== 'home'; i++) await wait(20);
+    await wait(180); await shot('comes-up');
     for (let i = 0; i < 100 && (q = await S()).cat !== 'waves'; i++) await wait(30);
     await wait(400); await shot('waves');
     q = await S();

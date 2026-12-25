@@ -137,16 +137,17 @@ test('petals ride only in a chimney that goes through its roof, once for each ro
   const had = R.log.filter((q) => q.what === 'petal').length; assert.ok(had >= 5, `he has them as he flies: ${had}`);
   for (const c of [1, 0]) { wait(r, 1); line(c); assert.ok(linesOf(R.run).some((q) => q.n > 1 && q.c === c)); assert.ok(R.gifts === null || R.gifts.at.some((q) => q.had), `not laid out again, column ${c}`); }
 });
-test('once he is out nothing throws him again, from whichever floor under it the ring took him; and the ocelot comes up after him and waves', () => {
+test('once he is out nothing throws him again, from whichever floor under it the ring took him; and the ocelot comes up after him, sits down in the hole he hated, and waves', () => {
   for (const from of [3, 2, 1]) {
     const { r, R, mid } = play('all'), top = R.ys.length - 1, Y = R.ys[top];
     R.cat.phase = 'sits'; (R as unknown as { nth: number }).nth = 9; breakAt(R.run, top - 2, 0); breakAt(R.run, top - 1, 0); R.run.since = 9; r.stand(mid(0), R.ys[top - 1] - 2);
     assert.ok(until(r, 3, () => R.end?.phase === 'crack')); r.stand(mid(2), R.ys[top - from]); wait(r, 0.2);
     assert.ok(until(r, 12, () => R.end?.phase === 'lifts')); breakAt(R.run, top - 2, 0); breakAt(R.run, top - 1, 0); r.stand(mid(0), R.ys[top - from]);
     assert.ok(until(r, 6, () => R.out), `out, from ${from} under`);
-    let high = 0; for (let i = 0; i < 6 / DT; i++) { r.frame({}); high = Math.max(high, Y - r.p.y); }
+    let high = 0, held = 0; for (let i = 0; i < 6 / DT; i++) { r.frame({}); if (R.stops()) held += DT; high = Math.max(high, Y - r.p.y); }
     assert.ok(high < RISE.out + 30, `from ${from} under it he goes ${Math.round(high)} over the roof, the ring lifts him ${RISE.out}`);
-    assert.ok(r.p.grounded && Math.abs(r.p.y - Y) < 2, 'and stands on it'); assert.equal(R.cat.phase, 'waves'); assert.ok(Math.abs(R.cat.y - Y) < 1);
+    assert.ok(r.p.grounded && Math.abs(r.p.y - Y) < 2, 'and stands on it'); assert.equal(R.cat.phase, 'waves'); assert.ok(Math.abs(R.cat.y - Y - 26) < 1, 'in it, as when he was stuck'); assert.equal(R.cat.x, mid(0));
+    assert.ok(held > 0.5 && held < 2 && r.p.facing === -1 && !R.stops(), `he watches it, ${held.toFixed(2)} s, and is free again`);
   }
 });
 test('held sideways he is shown each high roof once, as he first stands under it, before he can make a hole; the world waits under 2 s, and the picture is back on him', () => {
