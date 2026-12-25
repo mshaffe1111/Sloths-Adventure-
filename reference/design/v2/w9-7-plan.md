@@ -38,7 +38,7 @@ In the cough it does, once, and big: there he aims at nothing, so nobody has to 
 5. Sideways he is 38 px on the high steps. I would make those steps lower and wider there, if the layout may differ.
 
 ## First in gray, when you say so
-**The cough** (is it funny?), then **short, short, long** (is it read?). An hour or so of mine for both. The rest is laying trees.
+**The cough** (is it funny?), then **short, short, long** (is it read?). About half an hour for both, going by today's rounds (15 to 25 minutes each). The rest is laying trees.
 
 ## Yours to decide
 1. The mouth twice, with the cough between: yes, or the mouth only as the end?
