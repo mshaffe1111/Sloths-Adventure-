@@ -67,3 +67,28 @@ A real phone, iPhone or Android; Safari; how the late music sounds when it fades
 **Frames**, against the same tree without the loading, nothing else running. 4-3 with everything in, three rounds: middle 1.01, 1.01, 1.02x, slowest twentieth 1.01, 1.00, 1.03x. With about 70 files coming in: middle 1.01, 0.98x, slowest twentieth 1.01, 1.02x. (A 1.59x of this morning came from other programs running beside it.) In real play on an empty phone, the first 40 s: middle frame 23 ms with it, 38 without; 17 and 6 frames over 50 ms, without 49 and 44.
 **One jerk, with and without it**: when the far forest arrives while he plays, one frame of about a quarter of a second (it is cut to size at once). Next release: spread it.
 **Memory**, ten levels in a row, two rounds: 1,366 and 1,385 MB after the tenth, before 1,345 and 1,341.
+
+## 12-25, for 0.10.26: what else was on the line after the tap (measured from 2:25 PM ET, on the release tree 9cb9895cc)
+Slow line as above, empty phone, the level picked on the map, three times each, in turns, nothing else running (4-3's and 6-2's lists recorded anew in a throwaway copy).
+
+| | before | after |
+|---|---|---|
+| 4-3 | 32.1, 32.1, 32.2 s | 31.0, 31.0, 31.0 s |
+| 6-2 | 34.2, 34.1, 34.1 s | 32.5, 33.0, 32.5 s |
+| 7-1 | 32.2, 32.5, 32.2 s | 28.5, 28.5, 28.5 s |
+| a brand-new player's 1-1, from Start | 34.3, 34.3, 34.3 s | 32.6, 33.0, 32.9 s |
+
+The most is won where a level has little of its own (7-1: 3.7 s); a new player still waits 31 s for the title before that, unchanged.
+
+**The music.** The title's and the map's tunes (1.8 MB) stop at the tap since join 17; ENG-W6MUD's line was measured without it. One leftover, cured: a tune that was only WAITING for the line was fetched once the level let go of it, though he had left its screen; and the title's went on beside the map's. Now what nobody waits for stops (`loops.ts` release, play; a test that is red on the old code).
+
+**boss-fx.webp.** It had a reason: the dust, sparks, splashes and feathers of every level were on it, and the wind's streak and arrow (4-3 has wind lanes). Those 18 pieces are now a sheet of their own (`touch-fx.webp`, 138 KB; `tools/art/hfbosses/touchcut.py`); boss-fx (507 KB) is asked for only by a built level that draws from it, boss-atk (241 KB, asked for in every level too) only where the engine fights a guardian (`stageManifest.ts` drawsBossPieces). 75 of the 100 numbered levels ask for neither. A test reads the source: a boss's piece drawn from a new file is red until the loader knows of it.
+All 123 ways of drawing a piece, old code against new on a real page: every one drawn, 71 the same to the pixel, the 18 moved pieces 1 to 2 shades of 255 off on average (saved anew at 92). Their old paint stays unread in boss-fx till it is packed again.
+
+`before-after-4-3-6-2.jpg`: 4-3 before and after, 6-2 before and after, as he stands. 4-3 opened on a bare sky, now its forest is in; 6-2 looks the same.
+
+**The lists must be recorded AFTER this change**: until then every level's list still names both boss sheets and not the new one, and nothing is gained.
+
+**Left, the biggest**: his sound pack `takes.mp3`, 1.1 MB, is fetched first of all. Without it (one run each) 4-3 opens at 27.0 and 6-2 at 28.2 s, 4 s sooner. His own steps, jumps, landings, swishes and taps are 131 KB of it. Cut in two, those first and the rest once he stands, would keep his sounds and win most of the 4 s. Not built: the lead's word.
+
+**chunkcheck.mjs** reads the folder it is given on the line and names it; before, it passed over it without a word and read ./dist.
