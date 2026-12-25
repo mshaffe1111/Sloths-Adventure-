@@ -57,3 +57,40 @@ Also: never one coal too many (one used to come after him down the road when the
 
 ## Learned
 A frame a piece asks for (`PieceHost.frame`) needs `wide`, or upright the engine opens the view for a landing he must not see yet. A wall test proves nothing where the engine's own walls catch him: test what the rule decides.
+
+# 9-3 EMBER CANOPY, the first half (gray sketch)
+Page: `python3 tools/testlink/build.py --toy w93`. The rule: `src/game/emberBranch.ts`; the piece: `pieces/emberBranchPiece.ts`; the level: `direct/level93.ts`; a marked branch is clawRoot.ts's, with `tap`.
+
+| Beat | What it asks |
+|---|---|
+| 1 one ember | the leaves bend, a glow, it rolls along the top; leaves lie low over him, so a hop does not clear it. He taps: he is under the branch |
+| 2 below as well | on top, below, on top |
+| 3 the fork | up: he hops to the higher branch, or runs off the end and hangs under it; from below, thumb down: the lower one. Petals on both |
+| 4 the stump | across the top of black bark; under it a spark comes. He waits a moment on bark that ticks |
+| 5 the hard place | over, under, over, over, under |
+| 6 the pot | a small flame drips in the doorway; he stands still, holds the pot up: hiss |
+
+An ember blackens the bark it rolls over. Black bark holds him 0.7 s (Easy 1.0), ticks, and falls; he drops into his claws, no heart gone. Put back, the bark is whole.
+
+## Checked, by me, on this code
+| What | Result |
+|---|---|
+| tsc; generalitycheck; toy smoke | 0 errors; PASS; boots clean |
+| emberBranch.test (tap and flick, each side safe from the other's ember, bark, fork, pot, sounds counted, three thumbs, search player, bots, two planted faults) | 9 pass, 0 fail |
+| fireLine, tapCoal, sfxRec, pieceSounds, ciTests; lampRoadReach (9-4) | 40 pass; 4 pass |
+| World 6, since clawRoot.ts and the engine's claw step changed: clawRoot, clawRootCost, clawRootPlay, theV, heldUp, flowerReach, directLevel 62, 66, 67, 68, 69 | all pass |
+| Built page by one finger, both ways up, last code | Normal: late and child 35 to 37 s, no heart lost, longest still thumb 2.7 s; never stops 64 and 67 s, FOUR hearts of five lost both times. Easy: 36 to 37 s, never stops 66 to 69 s, no heart lost |
+| Five bots, seeds 1-8 on 9-3; 1-3 on 9-4 | 72 of 72, 35 to 91 s; 27 of 27 |
+
+(Late's two Normal plays were on the build just before the cracks were redrawn and the flame hung lower.)
+
+**Not checked:** the full suite; the lock over all stages; drawcheck; clipcheck; a real phone; no person has played it.
+
+## Found on the way
+- **He could walk over the whole level.** The search player hopped onto the leaves and strolled along the top, over every ember and the stump. The leaves are now deeper than a double hop.
+- **A flick would have rolled him under.** The phone throws a tap as the finger lands and takes it back when it turns out a flick. On a branch the tap now waits until it is certain (test 2).
+- **A loop at the fork.** Whoever fell just past the end was taken back into his claws there. Not where another branch lies right under him.
+- The glowing cracks in the bark were drawn as a row of > > >: arrows. One long crack now.
+
+## Learned
+A roof he must not hop is a floor he can walk on: ask the search player before believing it. A bot with an older skill for the same thing (here World 6's roots) plays that one, and the new skill is never run: change the new one and see that the numbers move.

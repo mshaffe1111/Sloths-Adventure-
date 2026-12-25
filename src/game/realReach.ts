@@ -64,6 +64,7 @@ import { fireAsks, type FireKind } from './fireLine.ts'; // [ENG-W9FIRE]
 import { catches } from './lampRoad.ts'; // [ENG-W9FIRE]
 import type { LampRoadPiece } from './pieces/lampRoadPiece.ts'; // [ENG-W9FIRE]
 import type { TapCoalPiece } from './pieces/tapCoalPiece.ts'; // [ENG-W9FIRE]
+import type { EmberBranchPiece } from './pieces/emberBranchPiece.ts'; // [ENG-W9FIRE]
 import type { Trolley } from './w5Kit.ts'; // (ENG-W5D)
 
 export type NodeKind = 'p' | 'v' | 'r' | 'l' | 'b' | 'n';
@@ -220,7 +221,7 @@ export const REACH_CHAIR = { ladder: true };
 export const REACH_PADS = { tune: true, rung: true };
 /** [ENG-W9FIRE] the lamp road (lampRoad.ts) and the slow coal (tapCoal.ts): at the stand that holds him he answers each coal as the fire's own rule asks (fireLine.ts fireAsks), from the footing whose height reaches
  *  the wick, till the lamps burn; and he taps the coal home till it stays. Only the engine's own lamps open the road. A planted fault turns one off (lampRoadReach.test.ts) */
-export const REACH_FIRE = { taps: true };
+export const REACH_FIRE = { taps: true, /** a branch he flips on (emberBranch.ts) */ flips: true, /** ... whose burnt bark is whole again as each try begins, as after every set-back */ whole: true };
 
 /** World 5's second half (ENG-W5D): a pot in the middle of his floor (5-5), Dot's tug, the thirsty flower, the trolley's rail and the creep under a cloth (5-6), the note on the empty chair (5-7),
  *  the moonflowers' steps (5-8), the one-screen rooms (5-9), a crumbling step whole again after each try (5-7); on unless planted off (w5ReachPieces.test.ts plants each off: RED) */
@@ -679,10 +680,15 @@ export class RealReach {
    *  set-back makes them whole (engine.ts crumbledWhole). Left as an earlier try broke it, a step he had not stood on yet was no place to go for any
    *  later one: 5-7's at (1780, 672) */
   private wholeCrumble() {
+    if (REACH_FIRE.whole) this.boughs()?.respawn(); // [ENG-W9FIRE] (and black bark, with no ember of an earlier try in the air)
     if (!REACH_W5.whole || this.sim.stage.config.worldIndex !== 5) return;
     const cookies = new Set(this.feast()?.row.cookies.map((c) => c.id));
     for (const q of this.sim.platforms) if (q.type === 'fragile' && !cookies.has(q.id) && (q.broken || q.fragileTimer !== undefined)) Object.assign(q, { broken: false, fragileTimer: undefined, regrowAt: undefined });
   }
+
+  /** [ENG-W9FIRE] the branches over the fire; and the stumps on them tried already, each way */
+  private boughs() { return (this.sim.e.pieces as ReadonlyArray<{ kind: string }>).find((q) => q.kind === 'emberBranch') as unknown as EmberBranchPiece | undefined; }
+  private readonly stumps = new Set<string>();
 
   /**
    * the cookies he may not do without (ENG-W5D: a run over a real drop, and LET IT BREAK's) are whole as each move begins: he comes to them
@@ -1674,6 +1680,24 @@ export class RealReach {
         changed = n.r.done;
         this.notes.push(`lamp road, stand ${n.i + 1}: ${changed ? 'lit' : 'still dark'}`);
       }
+    }
+    // (a stump across the top of a branch a tap flips him on: under it and up again beyond, as he goes on foot. And the flame at the end: he stands still under it with the pot)
+    const boughs = this.boughs();
+    for (const r of boughs?.roots ?? []) for (const q of r.stumps ?? []) for (const way of [1, -1] as const) {
+      const key = `${r.id}:${q.x0}:${way}`, near = way > 0 ? q.x0 - 30 : q.x1 + 30, a = r.tap && REACH_FIRE.flips && !this.stumps.has(key) ? this.standingNear(near - 12, near + 12, r.y, 40) : undefined;
+      if (!a) continue;
+      sim.stand(near, r.y);
+      for (let f = 0; f < 200 && !(f > 60 && sim.p.grounded); f++, this.frames++) { const p = sim.p, past = way > 0 ? p.x > q.x1 + 30 : p.x < q.x0 - 30; sim.frame({ punch: (f === 1 && p.grounded) || (past && p.hanging && f % 14 === 0), right: way > 0 && !past && p.hanging, left: way < 0 && !past && p.hanging }); }
+      const on = sim.p.grounded && Math.abs(sim.p.y - r.y) < 2 && (sim.p.x - q.x0) * way > 0 ? sim.platforms.find((k) => k.id === sim.standingOn) : undefined;
+      this.stumps.add(key);
+      this.notes.push(`the stump at ${Math.round(q.x0)}, ${way > 0 ? 'on' : 'back'}: ${on ? 'under it' : 'no way'}`);
+      if (on) { this.add(this.standAnchor(on, sim.p.x), a.key); changed = true; }
+    }
+    const f0 = boughs?.row.flame;
+    if (f0 && !boughs!.drip.done && this.standingNear(f0.x - 10, f0.x + 10, f0.floor, 40)) {
+      sim.stand(f0.x, f0.floor);
+      for (let f = 0; f < 240 && !boughs!.drip.done; f++, this.frames++) sim.frame({});
+      if (boughs!.drip.done) changed = true;
     }
     tap?.rows.forEach((r, i) => {
       const c = tap.runs[i], a = c.phase === 'lit' || !r.lamp || !REACH_FIRE.taps ? undefined : this.standingNear(r.x - 60, r.x + 60, r.floor, 40);

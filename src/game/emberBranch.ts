@@ -1,0 +1,69 @@
+/**
+ * emberBranch — BRANCHES OVER THE FIRE (ENG-W9FIRE; World 9, 9-3). He runs on a marked branch (clawRoot.ts, `tap`: a tap flips him over or under) and hot embers come along it, on top or along its
+ * underside (fireLine.ts): he has to be on the other side. First the leaves along the branch bend, then the ember comes. WHERE AN EMBER HAS ROLLED ON TOP THE BARK IS BLACK: it holds him for a moment,
+ * ticking, and then that piece of bark falls off under him; he drops, and his claws have the branch from below (nothing lost but the way on top). At the end hangs a small flame that drips: he stands
+ * still under it and holds up the pot, and it goes hiss. Pure rules (no canvas, no engine, no stage): run by pieces/emberBranchPiece.ts, laid by direct/lay.ts Beat.emberBranch.
+ */
+import type { ClawRoot } from './clawRoot.ts';
+import { fireFaults, type FireRow } from './fireLine.ts';
+
+export interface EmberRow {
+  /** the lava's top under it all (world y) */
+  lava: number;
+  /** each ember: which of the level's marked branches, which side, where it comes out and ends, how near he is when it does */
+  embers: Array<{ branch: number; side: 1 | -1; from: number; to: number; ahead: number }>;
+  /** the flame that drips, high over this place on this floor; and how high */
+  flame?: { x: number; floor: number; up: number };
+}
+export const BRANCH = {
+  /** an ember's pace (px/s) */
+  speed: 235,
+  /** its top is laid in pieces about so wide (px): what turns black and falls off, one at a time */
+  slice: 92,
+  /** black bark holds him so long in all (s), and ticks so often */
+  holds: { normal: 0.7, easy: 1 }, ticks: 0.18,
+  /** the flame drips every so often (s), a drop falls so fast (px/s/s); he stands so near under it (px), still for so long, and the pot is up (s) */
+  drip: 1.7, drop: 900, under: 34, still: 0.22,
+  /** the pot is this high over his feet (px) */
+  pot: 122,
+} as const;
+
+/** a piece of its top: `black` since an ember rolled there; `stood`: how long he has stood on it since; `gone` */
+export interface Bark { id: number; x0: number; x1: number; black: boolean; stood: number; gone: boolean }
+export const barkOf = (r: Pick<ClawRoot, 'tops'>): Bark[] => (r.tops ?? []).map((t) => ({ id: t.id, x0: t.x0, x1: t.x1, black: false, stood: 0, gone: false }));
+/** he stands on this piece for `dt`: does it tick, does it fall */
+export function stepBark(b: Bark, dt: number, on: boolean, easy: boolean): 'tick' | 'falls' | null {
+  if (!on || !b.black || b.gone) return null;
+  const was = Math.floor(b.stood / BRANCH.ticks);
+  b.stood += dt;
+  if (b.stood >= (easy ? BRANCH.holds.easy : BRANCH.holds.normal)) { b.gone = true; return 'falls'; }
+  return Math.floor(b.stood / BRANCH.ticks) > was || b.stood === dt ? 'tick' : null;
+}
+/** the ember as fire along a line */
+export const emberFire = (q: EmberRow['embers'][number], r: Pick<ClawRoot, 'y' | 'thick'>): FireRow => ({ kind: 'low', side: q.side, y: q.side > 0 ? r.y : r.y + r.thick, from: q.from, to: q.to, speed: BRANCH.speed, ahead: q.ahead });
+
+export interface Drip { t: number; y: number; falls: boolean; still: number; pot: number; done: boolean }
+export const newDrip = (): Drip => ({ t: 0, y: 0, falls: false, still: 0, pot: 0, done: false });
+/** the flame and the pot. `y` is how far the drop has fallen (px) */
+export function stepDrip(d: Drip, f: NonNullable<EmberRow['flame']>, dt: number, him: { x: number; y: number; vx: number; grounded: boolean }): 'drips' | 'hiss' | 'floor' | null {
+  if (d.done) return null;
+  const near = him.grounded && Math.abs(him.x - f.x) < BRANCH.under && Math.abs(him.y - f.floor) < 8;
+  d.still = near && Math.abs(him.vx) < 30 ? d.still + dt : 0;
+  d.pot = Math.max(0, Math.min(1, d.pot + (d.still > BRANCH.still ? dt : -dt) * 6));
+  d.t += dt;
+  if (!d.falls) { if (d.t < BRANCH.drip || Math.abs(him.x - f.x) > 500) return null; d.falls = true; d.t = 0; d.y = 0; return 'drips'; }
+  d.y = 0.5 * BRANCH.drop * d.t * d.t;
+  if (d.pot >= 1 && d.y >= f.up - BRANCH.pot) { d.done = true; return 'hiss'; }
+  if (d.y >= f.up) { d.falls = false; d.t = 0; return 'floor'; }
+  return null;
+}
+
+/** what is wrong with a row, in words */
+export function emberFaults(w: EmberRow, roots: ReadonlyArray<Pick<ClawRoot, 'x0' | 'x1' | 'y' | 'thick'> & { tap?: true; roll?: true; catch?: true; slice?: number }>): string[] {
+  return w.embers.flatMap((q, i) => {
+    const r = roots[q.branch], at = `the ember branch, ember ${i + 1} from x ${Math.round(q.from)}: `;
+    if (!r) return [`${at}no marked branch number ${q.branch}`];
+    return [...(!r.tap || !r.roll || !r.catch || !r.slice ? [`${at}its branch wants \`tap\`, \`roll\`, \`catch\` and \`slice\`: he must get out of its way, and fall into his claws`] : []), ...(q.to >= q.from ? [`${at}it comes at him, right to left`] : []),
+      ...fireFaults(emberFire(q, r)).map((m) => at + m)];
+  });
+}

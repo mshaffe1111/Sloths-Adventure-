@@ -4,6 +4,7 @@
  * stops: it runs, and taps all the time. Each has only what the picture shows him: where things are, how high.
  */
 import { fireAsks } from '../../src/game/fireLine.ts';
+import type { EmberBranchPiece } from '../../src/game/pieces/emberBranchPiece.ts';
 import type { GazePiece } from '../../src/game/pieces/gazePiece.ts';
 import type { LampRoadPiece } from '../../src/game/pieces/lampRoadPiece.ts';
 import type { TapCoalPiece } from '../../src/game/pieces/tapCoalPiece.ts';
@@ -11,7 +12,7 @@ import type { TapCoalPiece } from '../../src/game/pieces/tapCoalPiece.ts';
 export type Who = 'late' | 'child' | 'never';
 export const WHO: readonly Who[] = ['late', 'child', 'never'];
 export interface FirePad { left?: boolean; right?: boolean; down?: boolean; press?: boolean; jump?: boolean; punch?: boolean }
-interface Game { pieces: ReadonlyArray<{ kind: string }>; player: { x: number; y: number; grounded: boolean; vx: number; ducking?: boolean; hp: number }; platforms: ReadonlyArray<{ x: number; y: number; width: number; height: number; broken?: boolean }>; gameTime: number; exitOn?: boolean; exitTotemReached?: boolean }
+interface Game { pieces: ReadonlyArray<{ kind: string }>; player: { x: number; y: number; grounded: boolean; vx: number; ducking?: boolean; hanging?: boolean; hp: number }; platforms: ReadonlyArray<{ x: number; y: number; width: number; height: number; broken?: boolean }>; gameTime: number; exitOn?: boolean; exitTotemReached?: boolean }
 /** what a thumb keeps in mind */
 interface Mind { tapped: number; since: number; hopped: number; down: number; /** the way he hopped */ way: number }
 const pieceOf = <T>(e: Game, kind: string) => e.pieces.find((q) => q.kind === kind) as unknown as T | undefined;
@@ -73,10 +74,30 @@ function onward(e: Game, s: Mind, _who: Who): FirePad {
   return { right: true, jump: t - s.hopped < 0.3 };
 }
 
+/** the branches over the fire: he runs, and taps when an ember comes on his side (late: nearly too late, and he stays below till he has to come up; never: he taps all the time) */
+export function branchPad(e: Game, who: Who, s: Mind): FirePad {
+  const B = pieceOf<EmberBranchPiece>(e, 'emberBranch')!, p = e.player, t = e.gameTime, under = !!p.hanging, f = B.row.flame;
+  if (f && Math.abs(p.x - f.x) < 20 && !B.drip.done && p.grounded) return {};
+  const burnt = B.fires.log.filter((q) => q.what === 'touch').length, sees = who === 'late' ? 170 + 25 * Math.min(4, burnt) : who === 'child' ? 270 - 20 * Math.min(4, burnt) : 200;
+  const mine = B.fires.list.some((q) => q.phase === 'fly' && !q.past && q.x > p.x - 10 && q.x - p.x < sees && Math.abs(q.y - (under ? p.y - 71 : p.y - 15)) < 24), root = B.roots.find((r) => p.x >= r.x0 - 4 && p.x <= r.x1 + 4 && Math.abs((under ? p.y - 124 : p.y) - r.y) < 6);
+  const tap = (): FirePad => { s.tapped = t; return { punch: true, right: true }; };
+  // (a stump across the top: under it, but not into a spark that comes there; and under it he does not try to come up)
+  const stump = root?.stumps?.find((q) => p.x > q.x0 - 60 && p.x < q.x1 + 24);
+  if (root && stump && !under && p.x < stump.x0) { if (B.fires.list.some((q) => q.phase === 'fly' && q.spec.side < 0 && q.x > p.x - 50 && q.x - p.x < 330)) return {}; return t - s.tapped > 0.42 ? tap() : {}; }
+  if (stump && under) return { right: true };
+  if (root && t - s.tapped > 0.42) {
+    if (mine) return tap();
+    if (who === 'never' && t - s.tapped > 0.9 && (p.grounded || under)) return tap();
+    if (under && who !== 'never' && t - s.tapped > (who === 'child' ? 0.9 : 2.2)) return tap();
+    if (under && p.x > root.x1 - 26) { if (who === 'late' && B.roots.some((r) => r.y > root.y + 60 && r.x0 < p.x && r.x1 > p.x)) return { down: true }; return tap(); }
+  }
+  return under ? { right: true } : onward(e, s, who);
+}
+
 /** he is through: at the door; on a coal's own ground, it is up in its lamp */
-export const won = (e: Game): boolean => (e.pieces.some((q) => q.kind === 'lampRoad') ? !!e.exitOn || !!e.exitTotemReached : !!pieceOf<TapCoalPiece>(e, 'tapCoal')?.runs.every((c) => c.phase === 'lit'));
+export const won = (e: Game): boolean => (e.pieces.some((q) => q.kind === 'lampRoad' || q.kind === 'emberBranch') ? !!e.exitOn || !!e.exitTotemReached : !!pieceOf<TapCoalPiece>(e, 'tapCoal')?.runs.every((c) => c.phase === 'lit'));
 /** a thumb, for a whole play */
 export function handFor(who: Who): (e: Game) => FirePad {
   const s: Mind = { tapped: -9, since: 0, hopped: -9, down: -9, way: 0 };
-  return (e) => coalPad(e, who, s) ?? roadPad(e, who, s);
+  return (e) => (pieceOf(e, 'emberBranch') ? branchPad(e, who, s) : coalPad(e, who, s) ?? roadPad(e, who, s));
 }

@@ -116,6 +116,7 @@ import { TAP_COAL_PIECE } from './tapCoalPiece.ts'; // (ENG-W9FIRE)
 import { FIRE_PIECE } from './firePiece.ts'; // (ENG-W9FIRE)
 import { LAMP_ROAD_PIECE } from './lampRoadPiece.ts'; // (ENG-W9FIRE)
 import { GAZE_PIECE } from './gazePiece.ts'; // (ENG-W9FIRE)
+import { EMBER_BRANCH_PIECE } from './emberBranchPiece.ts'; // (ENG-W9FIRE)
 
 /** every kind of runtime piece, in the order they step and draw. (The walking giant stands before everything that moves on its beat:
  *  the thread and the frog line read this step's footfall, and a beat script on another name steps beside it. The ledges' glow comes after
@@ -132,7 +133,7 @@ PIECE_KINDS.push(FIST_VINE_PIECE, SNEEZE_PIECE, CLIMB_STONES_PIECE, MISS_FALL_PI
 PIECE_KINDS.unshift(WALL_WATER_PIECE); // (ENG-W6LEAF: an old wall lies under every other piece)
 PIECE_KINDS.push(ROLLER_PIECE); // (ENG-W6HERD)
 PIECE_KINDS.push(HEAT_PIECE); // (ENG-W9HEAT: World 9's)
-PIECE_KINDS.push(GAZE_PIECE, LAMP_ROAD_PIECE, FIRE_PIECE, TAP_COAL_PIECE); // the dark of the lamp road lies under the fire of the others // (ENG-W9FIRE)
+PIECE_KINDS.push(EMBER_BRANCH_PIECE, GAZE_PIECE, LAMP_ROAD_PIECE, FIRE_PIECE, TAP_COAL_PIECE); // the dark of the lamp road lies under the fire of the others // (ENG-W9FIRE)
 PIECE_KINDS.push(WAYS_PIECE); // (ENG-W6MUD: 7-8's tower)
 PIECE_KINDS.splice(PIECE_KINDS.indexOf(GRAY_PIECE) + 1, 0, LIT_WORD_PIECE); // (ENG-W6HERD: behind what stands there, and never behind a gray toy's own backdrop)
 

@@ -332,6 +332,8 @@ export interface GeneratedStage {
   /** [ENG-W9FIRE] the lamps he lights by letting the fire past him (lampRoad.ts); the warm look (gaze.ts) */
   lampRoad?: import('./lampRoad.ts').LampRoadRow;
   gazes?: import('./gaze.ts').GazeRow[];
+  /** [ENG-W9FIRE] branches over the fire (emberBranch.ts) */
+  emberBranch?: import('./emberBranch.ts').EmberRow;
   /** the plain beams that stop his head (beam.ts; direct/lay.ts Beat.beams; pieces/beamPiece.ts) (ENG-W6LIGHTS) */
   beams?: import('./pieces/beamPiece.ts').BeamLaid[];
   /** (ENG-W6MUD) oldHouse.ts */

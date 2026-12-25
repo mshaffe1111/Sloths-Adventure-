@@ -1,0 +1,125 @@
+/**
+ * pieces/emberBranchPiece — THE BRANCHES OVER THE FIRE on the piece hook (emberBranch.ts has the rules, clawRoot.ts his way over and under, fireLine.ts the embers; ENG-W9FIRE). It asks the engine for
+ * nothing but what a thumb could do: when the bark goes, the floor under him is gone, and the branch catches him by its own rule. It names no stage.
+ */
+import { sound } from '../audio.ts';
+import type { ClawRoot } from '../clawRoot.ts';
+import { barkOf, BRANCH, emberFire, newDrip, stepBark, stepDrip, type Bark, type EmberRow } from '../emberBranch.ts';
+import { drawEmber, drawGlow, EMBER, Sparks } from '../emberArt.ts';
+import { drawHeroSprite } from '../heroSprite.ts';
+import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
+import type { Platform } from '../types.ts';
+import { Fires } from './firePiece.ts';
+
+export const BRANCH_MOMENTS = { ember: 'branch:ember', falls: 'branch:falls', hiss: 'branch:hiss' } as const;
+export class EmberBranchPiece implements StagePiece {
+  readonly kind = 'emberBranch';
+  readonly neverOnEasy = true as const;
+  readonly layers: readonly PieceLayer[] = ['world', 'front'];
+  readonly fires = new Fires();
+  readonly sparks = new Sparks();
+  readonly bark: Bark[][];
+  readonly drip = newDrip();
+  readonly log: Array<{ t: number; what: 'black' | 'tick' | 'falls' | 'drips' | 'hiss' | 'floor'; x: number }> = [];
+  readonly heard: string[] = [];
+  private readonly near: boolean[];
+  private readonly plats: Map<number, Platform>;
+  /** bark on its way down */
+  private readonly crumbs: Array<{ x: number; y: number; w: number; v: number }> = [];
+  /** seconds since the hiss */
+  private since = -1;
+  constructor(readonly row: EmberRow, readonly roots: readonly ClawRoot[], platforms: readonly Platform[]) {
+    this.bark = roots.map(barkOf);
+    this.near = row.embers.map(() => false);
+    const ids = new Set(this.bark.flat().map((b) => b.id));
+    this.plats = new Map(platforms.filter((q) => ids.has(q.id)).map((q) => [q.id, q]));
+  }
+  private say(name: string, play: () => void) { this.heard.push(name); play(); }
+  private note(what: EmberBranchPiece['log'][number]['what'], x: number, host: PieceHost) { this.log.push({ t: host.t, what, x }); }
+
+  step(dt: number, host: PieceHost) {
+    const p = host.player;
+    this.row.embers.forEach((q, i) => {
+      const d = q.from - p.x, near = d > 0 && d <= q.ahead;
+      if (near && !this.near[i]) { this.fires.send({ ...emberFire(q, this.roots[q.branch]), side: q.side }, host); host.moment?.(BRANCH_MOMENTS.ember); }
+      this.near[i] = near;
+    });
+    // (upright the fire under him stays in the picture)
+    if (host.view.h > host.view.w && p.y < this.row.lava) host.focus({ x0: p.x - 30, x1: p.x + 30, y0: p.y - 200, y1: Math.min(this.row.lava + 36, p.y + 380) });
+    this.fires.step(dt, host);
+    this.sparks.step(dt);
+    // (what an ember rolls over is black)
+    for (const q of this.fires.list) if (q.phase === 'fly' && q.spec.side > 0) this.roots.forEach((r, k) => { if (Math.abs(r.y - q.spec.y) > 1) return; for (const b of this.bark[k]) if (!b.black && q.x > b.x0 && q.x < b.x1) { b.black = true; this.note('black', b.x0, host); } });
+    for (const list of this.bark) for (const b of list) {
+      const ev = stepBark(b, dt, p.grounded && host.standingOnId === b.id, host.easy);
+      if (!ev) continue;
+      this.note(ev, b.x0, host);
+      if (ev === 'tick') { this.say('tick', () => sound.playPuzzle('press')); continue; }
+      const f = this.plats.get(b.id);
+      if (f) { f.broken = true; this.crumbs.push({ x: b.x0, y: f.y, w: b.x1 - b.x0, v: 0 }); }
+      this.sparks.burst((b.x0 + b.x1) / 2, f?.y ?? p.y, 9, 90, true); this.say('falls', () => sound.playCrumble()); host.moment?.(BRANCH_MOMENTS.falls);
+    }
+    for (let i = this.crumbs.length - 1; i >= 0; i--) { const c = this.crumbs[i]; c.v += 1500 * dt; c.y += c.v * dt; if (c.y > this.row.lava) this.crumbs.splice(i, 1); }
+    if (this.since >= 0) this.since += dt;
+    const f = this.row.flame, ev = f ? stepDrip(this.drip, f, dt, p) : null;
+    if (f && ev) {
+      this.note(ev, f.x, host);
+      if (ev === 'hiss') { this.since = 0; this.say('hiss', () => sound.playHiss(1)); this.sparks.burst(f.x, f.floor - BRANCH.pot, 12, 120, true, 1); host.moment?.(BRANCH_MOMENTS.hiss); }
+      else if (ev === 'floor') { this.say('floor', () => sound.playHiss(0)); this.sparks.burst(f.x, f.floor - 4, 6, 110); }
+    }
+  }
+  hurts() { return this.fires.hurts(); }
+  /** the way on is shut by the flame till it is out */
+  rock(host: PieceHost) { const f = this.row.flame, p = host.player; if (f && !this.drip.done && p.x > f.x + 46 && p.x < f.x + 200 && p.y > f.floor - 300) { p.x = f.x + 46; if (p.vx > 0) p.vx = 0; } }
+  guideDangers(out: Array<{ x0: number; y0: number; x1: number; y1: number }>) { this.fires.guideDangers(out); }
+  /** put back: the bark is whole again (a required piece is whole again), and no ember of before is in the air */
+  respawn() { this.fires.clear(); this.near.fill(false); this.crumbs.length = 0; for (const list of this.bark) for (const b of list) { Object.assign(b, { black: false, stood: 0, gone: false }); const f = this.plats.get(b.id); if (f) f.broken = false; } }
+
+  /** still under the flame: the pot up over his head */
+  drawHero(ctx: CanvasRenderingContext2D, host: PieceHost): boolean {
+    if (this.drip.pot <= 0) return false;
+    const p = host.player, k = this.drip.pot;
+    drawHeroSprite(ctx, { ...p, vx: 0 }, host.t);
+    const y = p.y - 56 - (BRANCH.pot - 56) * k;
+    ctx.strokeStyle = '#8a5a34'; ctx.lineWidth = 9; ctx.lineCap = 'round'; ctx.beginPath(); for (const d of [-1, 1]) { ctx.moveTo(p.x + d * 15, p.y - 48); ctx.lineTo(p.x + d * 15, y + 12); } ctx.stroke();
+    ctx.fillStyle = '#b8b3aa'; ctx.beginPath(); ctx.moveTo(p.x - 25, y); ctx.lineTo(p.x + 25, y); ctx.quadraticCurveTo(p.x + 24, y + 25, p.x, y + 26); ctx.quadraticCurveTo(p.x - 24, y + 25, p.x - 25, y); ctx.fill(); ctx.fillStyle = '#7fb2d6'; ctx.fillRect(p.x - 21, y, 42, 5);
+    return true;
+  }
+  draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
+    const v = host.view, x0 = v.x - 40, x1 = v.x + v.w + 40, t = host.t;
+    if (layer === 'front') {
+      this.fires.drawOver(ctx, host); this.sparks.draw(ctx);
+      const f = this.row.flame;
+      if (f && f.x > x0 && f.x < x1) {
+        if (!this.drip.done) { const y = f.floor - f.up; drawGlow(ctx, f.x, y, 60, 0.8); drawEmber(ctx, f.x, y, 15 - 4 * Math.min(1, this.drip.falls ? 1 : 0), 0, 0, t, 1); if (this.drip.falls) drawEmber(ctx, f.x, y + this.drip.y, 8, 0, 300, t, 0.9); }
+        else if (this.since < 2.4) { const u = this.since / 2.4, r = 9 + 15 * u; ctx.fillStyle = `rgba(205, 203, 210, ${(0.75 * (1 - u)).toFixed(2)})`; for (const [dx, dy, k] of [[0, 0, 1], [13, 5, 0.7], [-12, 4, 0.75]] as const) { ctx.beginPath(); ctx.arc(f.x + 34 + dx * (0.6 + u), f.floor - f.up + 20 - 34 * u + dy, r * k, 0, Math.PI * 2); ctx.fill(); } }
+      }
+      return;
+    }
+    // the lava, told by its movement: a bright band with humps that run
+    const L = this.row.lava;
+    if (L < v.y + v.h + 20) { ctx.fillStyle = '#d8562a'; ctx.fillRect(x0, L, x1 - x0, v.y + v.h - L + 40); ctx.fillStyle = '#ffb347'; ctx.beginPath(); ctx.moveTo(x0, L + 9); for (let x = Math.floor(x0 / 20) * 20; x <= x1 + 20; x += 20) ctx.lineTo(x, L - 3 + 5 * Math.sin(x * 0.022 - t * 2.4)); ctx.lineTo(x1, L + 13); ctx.lineTo(x0, L + 13); ctx.fill(); }
+    // black bark, its cracks wider the longer he stands on it; where it fell off, the bare wood
+    this.roots.forEach((r, k) => {
+      if (r.x1 < x0 || r.x0 > x1) return;
+      for (const b of this.bark[k]) {
+        if (!b.black || b.x1 < x0 || b.x0 > x1) continue;
+        const w = b.x1 - b.x0;
+        if (b.gone) { ctx.fillStyle = '#34343c'; ctx.fillRect(b.x0, r.y - 2, w, 20); ctx.fillStyle = '#c9b48e'; ctx.fillRect(b.x0, r.y + 18, w, 5); continue; }
+        ctx.fillStyle = '#15131a'; ctx.fillRect(b.x0 + 1, r.y - 3, w - 2, 17);
+        const u = Math.min(1, b.stood / BRANCH.holds.normal);
+        ctx.strokeStyle = u > 0 ? EMBER.crack : '#57505c'; ctx.lineWidth = 2 + 2.5 * u; ctx.beginPath(); // (one long crack along the bark, no two alike, with a split up and one down: never a row of marks that could point somewhere)
+        const at = (q: number) => { const h = Math.sin(b.x0 * 12.9 + q * 78.2) * 43758.5, j = u > 0 ? Math.sin(t * 60 + q * 9) * 1.6 : 0; return [b.x0 + w * (0.08 + 0.14 * q) + j, r.y + 1 + 9 * (h - Math.floor(h))] as const; };
+        for (let q = 0; q <= 6; q++) { const [x, y] = at(q); if (q) ctx.lineTo(x, y); else ctx.moveTo(x, y); }
+        { const [a, b1] = at(2), [c, d1] = at(5); ctx.moveTo(a, b1); ctx.lineTo(a + 5, r.y - 2); ctx.moveTo(c, d1); ctx.lineTo(c - 6, r.y + 13); } ctx.stroke();
+      }
+      // the leaves: they bend the way the breath goes before an ember comes, and all the while it is there
+      const wind = this.fires.list.some((q) => Math.abs(q.spec.y - (q.spec.side > 0 ? r.y : r.y + r.thick)) < 1 && q.spec.from > r.x0 - 200 && q.spec.from < r.x1 + 400);
+      ctx.strokeStyle = '#7fa06a'; ctx.fillStyle = '#7fa06a'; ctx.lineWidth = 3;
+      for (let x = r.x0 + 60; x < r.x1 - 20; x += 124) { if (x < x0 || x > x1) continue; const a = wind ? -1.05 + 0.14 * Math.sin(t * 26 + x) : 0.12 * Math.sin(t * 1.7 + x), s = x + Math.sin(a) * 26, y = r.y - Math.cos(a) * 26; ctx.beginPath(); ctx.moveTo(x, r.y); ctx.quadraticCurveTo(x, r.y - 14, s, y); ctx.stroke(); ctx.beginPath(); ctx.ellipse(s, y, 9, 4.5, a - Math.PI / 2, 0, Math.PI * 2); ctx.fill(); }
+    });
+    for (const c of this.crumbs) { ctx.fillStyle = '#15131a'; ctx.fillRect(c.x, c.y, c.w * 0.45, 14); ctx.fillRect(c.x + c.w * 0.52, c.y + 9, c.w * 0.4, 13); }
+    this.fires.drawUnder(ctx, host);
+  }
+}
+export const EMBER_BRANCH_PIECE: PieceKind = { id: 'emberBranch', start: (stage, host) => (stage.emberBranch ? new EmberBranchPiece(stage.emberBranch, stage.clawRoots ?? [], host.platforms) : null) };

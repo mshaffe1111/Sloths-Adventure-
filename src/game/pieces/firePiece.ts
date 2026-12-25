@@ -68,7 +68,8 @@ export class Fires {
   drawUnder(ctx: CanvasRenderingContext2D, host: PieceHost) {
     const v = host.view;
     for (const q of this.list) {
-      if (q.spec.side < 0 || q.phase !== 'fly' || q.x < v.x - 80 || q.x > v.x + v.w + 80) continue;
+      if (q.spec.side < 0) { if (q.phase === 'fly' && q.x > v.x - 80 && q.x < v.x + v.w + 80) { ctx.fillStyle = 'rgba(255, 190, 110, 0.45)'; ctx.beginPath(); ctx.ellipse(q.x + Math.sign(q.vx) * 66, q.spec.y + 2, 36, 5, 0, 0, Math.PI * 2); ctx.fill(); } continue; }
+      if (q.phase !== 'fly' || q.x < v.x - 80 || q.x > v.x + v.w + 80) continue;
       // (on the ground that is under it: it may fly at the height of a stone, over the floor beside it)
       const under = (x: number) => host.platforms.reduce((m, f) => (!f.broken && x > f.x && x < f.x + f.width && f.y > q.y ? Math.min(m, f.y) : m), Infinity), lit = q.x + Math.sign(q.vx) * 74, a = under(q.x), b = under(lit);
       if (a < Infinity) drawEmberShadow(ctx, q.x, a, FIRE.r, Math.max(0.3, 1.05 - (a - q.y) / 160));

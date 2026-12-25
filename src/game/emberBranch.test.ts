@@ -1,0 +1,79 @@
+/** BRANCHES OVER THE FIRE (emberBranch.ts, pieces/emberBranchPiece.ts, clawRoot.ts `tap`; ENG-W9FIRE), in the real engine: a tap flips him and is never a punch there, each side is safe from the other's ember, black bark holds a moment and his claws have him, the pot goes hiss */
+import './headlessDom.ts';
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { sound } from './audio.ts';
+import { chairToy, onChairToy } from './direct/chairsToy.ts';
+import { LEVEL_93, level93Layout, S93 as T } from './direct/level93.ts';
+import { BRANCH, emberFaults } from './emberBranch.ts';
+import type { EmberBranchPiece } from './pieces/emberBranchPiece.ts';
+import { REACH_FIRE, RealReach } from './realReach.ts';
+import { handFor, WHO, won } from '../../tools/difficulty/fireHands.ts';
+import { fireRun } from '../../tools/inspect/fireBots.ts';
+import { FIRE_SKILL } from '../../tools/inspect/fireSkill.ts';
+
+const SETS = ['normal', 'easy'] as const;
+const on = (set: (typeof SETS)[number] = 'normal') => { const r = chairToy(LEVEL_93, level93Layout, set), B = (r.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'emberBranch') as unknown as EmberBranchPiece; r.safe = false; return { r, B }; };
+const calm = (o: ReturnType<typeof on>) => { for (const q of o.B.row.embers) void q; o.B.fires.clear(); };
+const swings = (r: ReturnType<typeof on>['r']) => (r.e as unknown as { swingId: number }).swingId;
+
+test('a tap on the branch rolls him under, another brings him back, at the same place; neither is a punch; on plain ground a tap is a punch as ever', () => {
+  for (const set of SETS) for (const touch of [false, true]) {
+    const o = on(set); if (touch) o.r.useRealInput(undefined, true); o.r.stand(760, T.y); for (let i = 0; i < 10; i++) o.r.frame({}); const n = swings(o.r), x = o.r.p.x;
+    o.r.frame({ punch: true }); for (let i = 0; i < 16; i++) { o.r.frame({}); calm(o); } assert.ok(o.r.p.hanging, `${set} ${touch}: under it`); assert.ok(Math.abs(o.r.p.x - x) < 2);
+    o.r.frame({ punch: true }); for (let i = 0; i < 16; i++) { o.r.frame({}); calm(o); } assert.ok(o.r.p.grounded && !o.r.p.hanging && Math.abs(o.r.p.y - T.y) < 1); assert.equal(swings(o.r), n, 'no fist');
+    // (a second tap that comes while he is still going round is not lost)
+    o.r.frame({ punch: true }); for (let i = 0; i < 4; i++) o.r.frame({}); o.r.frame({ punch: true }); for (let i = 0; i < 26; i++) { o.r.frame({}); calm(o); } assert.ok(o.r.p.grounded, 'two quick taps: down, and up again');
+    o.r.stand(300, T.y); for (let i = 0; i < 6; i++) o.r.frame({}); o.r.frame({ punch: true }); o.r.frame({}); assert.equal(swings(o.r), n + 1);
+  }
+});
+test('a finger put down to flick throws a tap as it lands and takes it back: he jumps, and is never rolled under; one that is not taken back flips him, that much later', () => {
+  const o = on(), inp = o.r.useRealInput(undefined, true); o.r.stand(760, T.y); for (let i = 0; i < 10; i++) o.r.frame({});
+  inp.triggerTouchPunch(100); o.r.frame({}); assert.ok(!o.r.p.hanging, 'it waits'); inp.triggerTouchPunchCancel(); let high: number = T.y; for (let i = 0; i < 20; i++) { o.r.frame({ press: i === 0, jump: i < 5 }); calm(o); high = Math.min(high, o.r.p.y); assert.ok(!o.r.p.hanging); } assert.ok(high < T.y - 40);
+  for (let i = 0; i < 20; i++) o.r.frame({}); inp.triggerTouchPunch(100); let n = 0; while (!o.r.p.hanging && n++ < 20) o.r.frame({}); assert.ok(n >= 2 && n <= 5, `${n} steps`);
+});
+test('each ember has who is on its side, and not who is on the other; a hop under the roof of leaves does not clear the one on top', () => {
+  const meet = (embersFrom: number, x: number, how: 'top' | 'under' | 'hops') => { const o = on(); o.r.stand(x, T.y); for (let i = 0; i < 3; i++) o.r.frame({}); if (how === 'under') { o.r.frame({ punch: true }); for (let i = 0; i < 14; i++) o.r.frame({}); } let hop = -9; for (let i = 0; i < 150; i++) { const q = o.B.fires.list.find((f) => f.phase === 'fly' && f.x > o.r.p.x); if (how === 'hops' && hop < 0 && q && q.x - o.r.p.x < 90) hop = i; o.r.frame({ press: i === hop, jump: hop >= 0 && i - hop < 6 }); for (const b of o.B.bark.flat()) b.black = false; } void embersFrom; return o.B.fires.log.filter((q) => q.what === 'touch').length; };
+  assert.equal(meet(1410, 960, 'top'), 1); assert.equal(meet(1410, 960, 'under'), 0); assert.equal(meet(1410, 960, 'hops'), 1);
+  // (the second branch's second one comes from below)
+  const low = (under: boolean) => { const o = on(); o.r.stand(1970, T.y); for (let i = 0; i < 3; i++) o.r.frame({}); if (under) { o.r.frame({ punch: true }); for (let i = 0; i < 12; i++) o.r.frame({}); } for (let i = 0; i < 110; i++) { for (const b of o.B.bark.flat()) b.black = false; o.r.frame({}); } return o.B.fires.log.filter((q) => q.what === 'touch' && q.y > T.y).length; };
+  assert.equal(low(false), 0); assert.equal(low(true), 1);
+});
+test('where an ember rolled the bark is black: it ticks, holds him so long, and falls off; he drops into his claws, not a heart gone; who runs on is never dropped; put back, it is whole', () => {
+  for (const set of SETS) {
+    const o = on(set), hp = o.r.p.hp, b = o.B.bark[0][4], mid = (b.x0 + b.x1) / 2; b.black = true; o.r.stand(mid, T.y); let n = 0; while (!b.gone && n++ < 90) { o.r.frame({}); calm(o); }
+    assert.ok(Math.abs(n / 30 - (set === 'easy' ? BRANCH.holds.easy : BRANCH.holds.normal)) < 0.12, `${set}: ${n} steps`); assert.ok(o.B.log.filter((q) => q.what === 'tick').length >= 3);
+    for (let i = 0; i < 30 && !o.r.p.hanging; i++) { o.r.frame({}); calm(o); } assert.ok(o.r.p.hanging, `${set}: in his claws`); assert.equal(o.r.p.hp, hp);
+    o.B.respawn(); assert.ok(!b.gone && !b.black && !o.r.platforms.find((q) => q.id === b.id)!.broken);
+    const q = on(set); for (const k of q.B.bark[0]) k.black = true; q.r.stand(T.b1[0] + 20, T.y); for (let i = 0; i < 80; i++) { q.r.frame({ right: true }); calm(q); } assert.equal(q.B.log.filter((e) => e.what === 'falls').length, 0);
+  }
+});
+test('the pot: still under the flame he holds it up, the drop goes hiss and the way is open; walking about under it nothing is caught; he never gets by it before', () => {
+  const o = on(); o.r.stand(T.flame - 100, T.y); for (let i = 0; i < 90; i++) { o.r.frame({ right: true }); assert.ok(o.r.p.x < T.flame + 60); } assert.ok(!o.B.drip.done);
+  o.r.stand(T.flame, T.y); let n = 0; while (!o.B.drip.done && n++ < 200) o.r.frame({}); assert.ok(o.B.drip.done && n < 100, `${n} steps`); for (let i = 0; i < 40; i++) o.r.frame({ right: true }); assert.ok(o.r.p.x > T.flame + 100);
+});
+test('it is heard: each piece of bark that falls, each tick, the hiss, counted at the speaker', () => {
+  const said: string[] = [], s = sound as unknown as Record<string, (...a: unknown[]) => unknown>, names = ['playCrumble', 'playPuzzle', 'playHiss'], was = names.map((k) => s[k]); names.forEach((k, i) => { s[k] = (...a: unknown[]) => { const v = was[i].apply(sound, a); said.push(v === false ? 'no such sound' : k); return v; }; });
+  const o = on(); try { const b = o.B.bark[0][4]; b.black = true; o.r.stand((b.x0 + b.x1) / 2, T.y); for (let i = 0; i < 40; i++) { o.r.frame({}); calm(o); } o.r.stand(T.flame, T.y); for (let i = 0; i < 100; i++) o.r.frame({}); } finally { names.forEach((k, i) => { s[k] = was[i]; }); }
+  const n = (w: string) => o.B.log.filter((q) => q.what === w).length, heard = (k: string) => said.filter((q) => q === k).length;
+  assert.equal(heard('playCrumble'), 1); assert.equal(heard('playPuzzle'), n('tick')); assert.ok(n('tick') >= 3); assert.equal(heard('playHiss'), n('hiss') + n('floor')); assert.equal(n('hiss'), 1); assert.ok(!said.includes('no such sound')); assert.ok(o.B.sparks.made >= 2);
+});
+test('three thumbs to the door, both settings; the search player too, with no trap; and the bots; planted: a bot that reads no ember loses far more', () => {
+  for (const set of SETS) for (const who of WHO) { const o = on(set), hand = handFor(who); let n = 0; while (!won(o.r.e as never) && n++ < 30 * 80) o.r.frame(hand(o.r.e as never)); assert.ok(won(o.r.e as never), `${set} ${who}: at ${Math.round(o.r.p.x)}`); assert.ok(!o.r.died); }
+  const r = onChairToy(LEVEL_93, level93Layout, 'normal', () => new RealReach(LEVEL_93, 1).search()); assert.ok(r.exitReached); assert.deepEqual(r.traps.map((a) => a.key), []); assert.deepEqual(r.missed.map((c) => `${c.type} ${Math.round(c.x)}`), []); assert.ok(![...r.reached.values()].some((a) => a.kind === 'p' && a.a! < 6100 && a.y! < T.y - 100), 'nobody walks along on top of the leaves, over it all'); assert.ok(r.notes.some((n) => /stump.*on: under it/.test(n)));
+  REACH_FIRE.flips = false; try { assert.ok(!onChairToy(LEVEL_93, level93Layout, 'normal', () => new RealReach(LEVEL_93, 1).search()).exitReached, 'planted: a search that cannot flip stays before the stump'); } finally { REACH_FIRE.flips = true; }
+  const sees = fireRun('middle', 'normal', 1, LEVEL_93, level93Layout); assert.ok(sees.pass, JSON.stringify(sees.rescueWhat)); FIRE_SKILL.reads = false; try { assert.ok(fireRun('middle', 'normal', 1, LEVEL_93, level93Layout).hits >= sees.hits + 3); } finally { FIRE_SKILL.reads = true; }
+});
+test('the fork: who runs off the end goes on under the higher branch, who lets go from below comes down on the lower one, and the branch he left never takes him back', () => {
+  for (const set of SETS) {
+    for (const from of [8, 60]) {
+      const o = on(set); o.r.stand(T.b2[1] - from, T.y); let back = false, off = false; for (let i = 0; i < 40; i++) { o.r.frame({ right: from > 8 || o.r.p.grounded }); calm(o); off ||= o.r.p.x > T.b2[1]; if (off && o.r.p.hanging && o.r.p.x <= T.b2[1]) back = true; } assert.ok(off && !back, `${set} ${from}: taken back`);
+      assert.ok(o.r.p.x > T.hi[0] && o.r.p.hanging, `${set} ${from}: at ${Math.round(o.r.p.x)}, ${Math.round(o.r.p.y)}`);
+    }
+    const d = on(set); d.r.stand(T.lo[0] + 20, T.y); for (let i = 0; i < 6; i++) d.r.frame({}); d.r.frame({ punch: true }); for (let i = 0; i < 16; i++) { d.r.frame({}); calm(d); } assert.ok(d.r.p.hanging); for (let i = 0; i < 20; i++) { d.r.frame({ down: i < 8 }); calm(d); } assert.ok(d.r.p.grounded && Math.abs(d.r.p.y - T.low) < 1, `${set}: from below, at ${Math.round(d.r.p.y)}`);
+  }
+});
+test('a row that cannot run is refused, by name', () => {
+  const root = { x0: 0, x1: 900, y: 700, thick: 38, tap: true as const, roll: true as const, catch: true as const, slice: 90 }, e = { branch: 0, side: 1 as const, from: 900, to: 0, ahead: 470 };
+  assert.deepEqual(emberFaults({ lava: 1000, embers: [e] }, [root]), []); assert.match(emberFaults({ lava: 1000, embers: [{ ...e, branch: 3 }] }, [root]).join(), /no marked branch/); assert.match(emberFaults({ lava: 1000, embers: [{ ...e, ahead: 200 }] }, [root]).join(), /second's warning/); assert.match(emberFaults({ lava: 1000, embers: [e] }, [{ ...root, tap: undefined }]).join(), /fall into his claws/);
+});

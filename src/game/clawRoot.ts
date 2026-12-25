@@ -46,6 +46,9 @@ export interface ClawRoot {
   roll?: true;
   /** the floors its top is laid as: where nothing stands on it (clawTops). Unset: one floor, `id`, from end to end */
   tops?: ReadonlyArray<{ id: number; x0: number; x1: number }>;
+  /** [ENG-W9FIRE] A TAP flips him, over or under, and is never a punch on it (World 9's branches); and its top is laid in pieces about so wide (px), each its own floor: one may fall off (emberBranch.ts) */
+  tap?: true;
+  slice?: number;
   /** he may take hold of it from the air */
   catch?: true;
   /** the ends he can go round */
@@ -131,11 +134,12 @@ export const stiltFaults = (rows: readonly StiltRoot[]): string[] => rows.flatMa
 ]);
 
 /** where he can stand on it: its top but for what stands on it. (A floor run on under a tree let Easy's kinder landing put him inside the wood, 12-23) */
-export function clawTops(r: Pick<ClawRoot, 'x0' | 'x1' | 'stumps' | 'trunk'>): Array<[number, number]> {
+export function clawTops(r: Pick<ClawRoot, 'x0' | 'x1' | 'stumps' | 'trunk' | 'slice'>): Array<[number, number]> {
   const out: Array<[number, number]> = [];
   let x = r.x0;
   for (const q of [...(r.stumps ?? []), ...(r.trunk ? [r.trunk] : [])].sort((a, b) => a.x0 - b.x0)) { if (q.x0 - x >= 24) out.push([x, q.x0]); x = Math.max(x, q.x1); }
   if (r.x1 - x >= 24) out.push([x, r.x1]);
+  if (r.slice) return out.flatMap(([a, b]) => { const n = Math.max(1, Math.round((b - a) / r.slice!)); return Array.from({ length: n }, (_, i): [number, number] => [a + ((b - a) * i) / n, a + ((b - a) * (i + 1)) / n]); });
   return out;
 }
 /** is this floor one of its tops? */
@@ -252,6 +256,9 @@ export function clawUnder(r: ClawRoot, x: number, held: number): ClawState | nul
   if (roundsAt(r, end) && Math.abs(x - edge) <= CLAW.near) return { root: r.id, mode: 'round', to: 1, u: 0, end, x, fresh: false };
   return { root: r.id, mode: 'roll', to: 1, u: 0, end, x, fresh: false };
 }
+
+/** [ENG-W9FIRE] a tap on a branch that takes one: straight round to the other side, now */
+export const clawTap = (r: ClawRoot, x: number): ClawState => ({ root: r.id, mode: 'roll', to: 1, u: 0, end: 1, x: Math.max(r.x0, Math.min(r.x1, x)), fresh: false });
 
 /** in the air: his feet were at `from`, are at `to`. Does he take hold? */
 export function clawCatch(r: ClawRoot, from: { x: number; y: number }, to: { x: number; y: number }, pad: Pick<ClawPad, 'dir' | 'down'>): ClawState | null {
