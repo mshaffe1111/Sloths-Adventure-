@@ -23,7 +23,7 @@ function load() {
   trackAtlas(im, W4_PROPS_URL, () => { ready = true; }, () => { img = null; }, () => { img = null; ready = false; });
 }
 
-/** [ENG-W6MUD] the cream of five capuchins' bellies and throats, laid under their pose: it was cut away with the paper, and one saw the forest through them (ENG-W89's find, 12-24; fill.py) */
+/** [ENG-W6MUD] what lies under the capuchins: the bellies, hands, feet and ears that were cut away with the paper, so that one saw the forest through them (ENG-W89's find, 12-24; reference/art/fur-fill/fill.py) */
 export const W4_BELLIES_URL = new URL('../assets/props/w4-bellies.webp', import.meta.url).href;
 let bellies: HTMLImageElement | null = null, belliesIn = false;
 export function w4BelliesReady(): boolean {
