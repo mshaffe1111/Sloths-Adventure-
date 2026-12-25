@@ -17,3 +17,4 @@ meets her again, lands. `HOLD=1` keeps the thumb to the right while she drops; w
 8-8 whole: `tree3.mjs <port> <name> <secs> yes` (it goes on where he stands, so a long tree can be played in sittings; `T0=<page second it began>` keeps one clock, `FILM=1` a picture a second, `STOPN=n` stops at n in bed).
 It sees a pair lying side by side as one, gets behind it and rolls it; `OLD=1` leaves that out. `harpy.mjs` bumps her slowly, `watch.mjs` only looks at her.
 `w84/greedy.js` takes every flower on the long road out, to the tree; `w84/short.js` the short road and home (set LAND and TAKE before it).
+`w84/dark.js` the way home in the dark, `w84dark` (before it: `let SECS=60,EVERY=0.45,MISSAT,MISSN=0,WAIT=300;`, MISSAT=n lets the n-th beat go). `TAP=1` makes every flick a tap.
