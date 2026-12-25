@@ -42,7 +42,7 @@ export function behindLayout(_s: Setting, way: Way98 = 'whole'): DirectLayout {
       ],
       behind: {
         knots: KNOTS,
-        lanterns: [{ x: 540, y: S.first - 40 }, { x: 758, y: S.turn - 40 }, { x: 758, y: S.end - UP - 40 }, { x: 850, y: S.two - 40 }, { x: 480, y: S.two - 40 }],
+        lanterns: [{ x: 480, y: S.first - 60 }, { x: 758, y: S.turn - 40 }, { x: 758, y: S.end - UP - 40 }, { x: 850, y: S.two - 40 }, { x: 480, y: S.two - 40 }],
         gates: [{ x: 768, top: S.first - H + T, floor: S.first, by: [0] }, { x: 476, top: S.turn - H + 14, floor: S.turn, by: [1] }, { x: 792, top: S.long - H + T, floor: S.long, by: [2] }, { x: 604, top: S.last - 170, floor: S.last, by: [3, 4] }],
         last: { x: 872, floor: S.last, side: 1 },
       },
