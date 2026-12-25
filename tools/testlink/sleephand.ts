@@ -3,7 +3,7 @@
  * where? (the toy's own rule run on without him, `far` seconds). There it goes, if it can still be there; and stays while somebody needs him there. Nobody near falling: to those the fireflies hold.
  */
 import { Sleepwalk, type SleepRow, type Walker } from '../../src/game/sleepwalk.ts';
-export type Act = { do: 'stand' | 'keep' } | { do: 'run'; dir: number; /** he lifts there: he knows where he runs to */ stop?: number } | { do: 'flick'; dir: number } | { do: 'twice' | 'down' };
+export type Act = { do: 'stand' | 'keep' } | { do: 'run'; dir: number; /** he lifts there: he knows where he runs to */ stop?: number } | { do: 'flick'; dir: number } | { do: 'twice' | 'down' | 'slide' };
 export interface Look { t: number; x: number; y: number; vx: number; g: boolean; hangs: number | null; walkers: Walker[]; crossed: number[]; row: SleepRow; easy: boolean }
 /** a job: hang in gap `gap`, or stand at x on the floor at y */
 interface Job { gap?: number; x: number; y: number }
@@ -27,7 +27,9 @@ export function hand(far = 5, /** false: it never stands in anybody's way; 'grou
     for (const my of s.row.meets ?? []) {
       // (somebody still under that floor: first those)
       if (s.walkers.some((w) => w.den >= 0 && w.how !== 'home' && w.y > my + (w.how === 'climbs' ? 60 : 40))) continue;
-      const g = s.row.gaps.find((q) => q.y === my)!, in_: Job = { gap: s.row.gaps.indexOf(g), x: (g.x0 + g.x1) / 2, y: my }, row = s.walkers.filter((w) => w.slot !== undefined && w.how === 'in'), right = row.filter((w) => w.back.dir < 0), left = row.length - right.length;
+      const g = s.row.gaps.find((q) => q.y === my)!, in_: Job = { gap: s.row.gaps.indexOf(g), x: (g.x0 + g.x1) / 2, y: my }, row = s.walkers.filter((w) => w.slot !== undefined && w.how === 'in' && Math.abs(w.y - my) < 20), right = row.filter((w) => w.back.dir < 0), left = row.length - right.length;
+      // (boughs' ends: whom he has turned walks out there as soon as the others are over: he is its wall, till it comes back)
+      const face = s.walkers.some((w) => w.slot !== undefined && w.across < w.rung && Math.abs(w.y - my) < 60 && w.dir === w.back.dir), out = s.walkers.filter((w) => (w.how === 'walks' || (w.how === 'in' && w.slot !== undefined && !face)) && w.across < w.rung && Math.abs(w.y - my) < 20 && w.dir !== w.back.dir), end = (s.row.ends ?? []).find((e) => Math.abs(e.y - my) < 20 && out.length > 0 && e.dir === out[0].dir), on = s.walkers.some((w) => w.how === 'walks' && Math.abs(w.y - my) < 60 && w.dir === w.back.dir && w.across < w.rung && (w.x - g.x0) * w.dir > -80 && (w.dir > 0 ? w.x < g.x1 : w.x > g.x0)); if (end && !on) return { x: end.x - 34 * end.dir, y: my };
       if (s.walkers.some((w) => w.back.dir > 0 && w.turn > 0) && s.walkers.some((w) => w.back.dir < 0 && w.turn > 0)) seen = true; // (it looks at that once: how is it to know before?)
       if (may && seen && right.length && left && !s.walkers.some((w) => w.how === 'walks') && right[0].dir < 0) return { x: Math.min(...right.map((w) => w.x)) - 22, y: my }; if (row.length || s.walkers.some((w) => w.how === 'walks' && w.across < w.rung && Math.abs(w.y - my) < 45)) return in_;
     }
@@ -59,6 +61,8 @@ export function hand(far = 5, /** false: it never stands in anybody's way; 'grou
     return Math.abs(mid - s.x) > 150 && edge(d) ? { do: 'flick', dir: d } : { do: 'run', dir: d };
   };
   return (s: Look): Act => {
+    // (nobody there yet: out to the bough's end and down the liana)
+    if (!s.walkers.length) { if (!s.row.ends) return { do: 'stand' }; const e = s.row.ends.filter((q) => q.dir > 0).sort((a, b) => a.y - b.y)[0]; return e.x - 20 - s.x > 30 ? { do: 'run', dir: 1 } : { do: 'slide' }; }
     if (s.row.ground) return land(s);
     if (s.t >= next || !job) { job = think(s); next = s.t + 0.2; }
     const J = job, up = s.y - J.y > 40, down = J.y - s.y > 40, px = s.x + s.vx * 0.2, near = s.row.gaps.filter((g) => Math.abs(g.y - s.y) < 40).map((g) => (g.x0 + g.x1) / 2).sort((p, q) => Math.abs(p - J.x) - Math.abs(q - J.x))[0];

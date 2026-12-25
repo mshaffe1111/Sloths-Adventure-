@@ -18,21 +18,29 @@ export class SleepwalkPiece implements StagePiece {
   readonly kind = 'sleepwalk'; readonly layers: readonly PieceLayer[] = ['world', 'front'];
   run: Sleepwalk; /** the way his thumb already pushed when he came into the gap (0: let go since); how fast he flies to the gap he is off to (px/s) */ private came = 0; private fly = 0; /** he stood on a floor the step before */ private stood = false; /** s into the lullaby, from when the last of them is in bed (-1: not yet) */ private sung = -1; /** how many stand against him, one behind the other */ private bumps = 0; /** which ways off a bridge he has gone once: till then the way he needs is shown */ private readonly done = { up: false, side: false, down: false }; /** lights on their way from him to where he is needed: each flies straight there, wherever he goes meanwhile */ private lights: Array<{ x: number; y: number; tx: number; ty: number; t: number; secs: number }> = []; private spark = 0; /** notes yet to come */ private after: Array<{ t: number; semi: number }> = []; /** s till they mumble again */ private mumble = 0;
   constructor(readonly root: Sleepwalk['row'], easy: boolean) { this.run = this.fresh(easy); }
-  private fresh(easy: boolean): Sleepwalk { return this.root.ground ? new GroundWalk(this.root, easy) : new Sleepwalk(this.root, easy); }
+  /** (with a tree he begins up in it: it is empty, and he comes down past every floor) */
+  private fresh(easy: boolean): Sleepwalk {
+    this.land_ = this.root.ground ? new GroundWalk(this.root, easy) : null; this.tree = this.land_ && this.root.ground!.up ? { ...this.land_.upstairs(), n: 0 } : null;
+    this.inside = -1; this.count2 = { n: 0, t: 0 }; this.tells = { n: 0, t: 99, say: '', secs: 0, slept: false, sleeps: false }; this.dot = null; this.off = -1; this.asked = 0; this.stood = false; this.fly = 0; this.lone = 0;
+    return this.tree?.run ?? this.land_ ?? new Sleepwalk(this.root, easy);
+  }
   /** the half he is in */
   get row(): Sleepwalk['row'] { return this.run.row; }
-  /** both halves: the ground's rule (it stands still when he is up in the tree); the tree with whom he has brought, `n` of them, asleep in its doors till he hangs in it; s since they went in at the door (-1: not yet) */
-  private land_: GroundWalk | null = null; private tree: { run: Sleepwalk; ids: number[]; n: number } | null = null; private inside = -1;
+  /** both halves, and he goes from the one to the other as he likes: the ground's rule; the tree with whom he has brought, `n` of them, asleep in its doors till he hangs in it; s since they went in at the door (-1: not yet) */
+  private declare land_: GroundWalk | null; private declare tree: { run: Sleepwalk; ids: number[]; n: number } | null; private declare inside: number;
   /** at their door Dot counts them again: so many said, how long ago; how many sat there, as she counted the last of them */
-  private count2 = { n: 0, t: 0 }; /** where he stood when they leaned on him */ private leanX = 0;
+  private declare count2: { n: number; t: number }; /** where he stood when they leaned on him */ private leanX = 0;
   /** whose need he is told of: when they are in at the door, the tree's */
   private get asks(): Sleepwalk { return this.run instanceof GroundWalk && this.inside > 1 && this.tree ? this.tree.run : this.run; }
-  /** over the ground: Dot flies beside him and counts whom he finds, slower and slower, and after five not at all (`say` s ago; so many) */
-  private dot: { x: number; y: number; n: number; say: number } | null = null;
+  /** Dot flies beside him till he goes up into the tree with them */
+  private declare dot: { x: number; y: number } | null;
+  /** her number is true: so many are with him. One word after the other, slower and slower, and at five she falls asleep; from then on she counts in her sleep. One drops off (into the water, on to its leaf, round the stump): she says that too, and wonders */
+  private declare tells: { n: number; /** s since she said it */ t: number; say: string; secs: number; /** she has fallen asleep once; she sleeps now */ slept: boolean; sleeps: boolean };
+  /** he has gone up with them: s since (-1: not); with how many she has asked already */
+  private declare off: number; private declare asked: number; /** up there, and nobody found yet: s he has stood about */ private declare lone: number;
   /** the ground's rule, while one of them sleeps on his tummy */
   private get asleep(): GroundWalk | null { const r = this.run; return r instanceof GroundWalk && r.dozer ? r : null; }
   /** (his tummy goes up and down under it) */
-  private get below(): GroundWalk | null { return this.run instanceof GroundWalk ? this.run : this.land_; }
   /** whose colour: in the tree they are the ones he found */
   private id(i: number): number { return this.tree?.ids[i] ?? i; }
   private get breath(): number { return this.asleep ? Math.sin(this.run.t * 2.4) * 3 : 0; }
@@ -52,11 +60,13 @@ export class SleepwalkPiece implements StagePiece {
     // (his claws hold at a bough's end: he does not run off it. A leap takes him over)
     if (!r.hangs && p.grounded) for (const e of this.row.ends ?? []) if (Math.abs(p.y - e.y) < 8 && (p.x - e.x) * e.dir > -16 && (p.x - e.x) * e.dir < 12) { p.x = e.x - 16 * e.dir; if (p.vx * e.dir > 0) p.vx = 0; }
     // (he stands under a gap and flicks straight up: a whole floor, as from bridge to bridge)
-    const T = r.row.tree ? r.row : this.inside >= 0 ? this.tree?.run.row : undefined, up = T && this.stood && !p.grounded && p.vy < -60 && !host.steer ? this.over(p, T) : undefined; this.stood = p.grounded && !r.hangs; if (up) host.toss?.(PHYS.jumpV * SPRING, ((up.x0 + up.x1) / 2 - p.x) / 0.7);
+    const T = r.row.tree ? r.row : this.tree?.run.row, up = T && this.stood && !p.grounded && p.vy < -60 && !host.steer ? this.over(p, T) : undefined; this.stood = p.grounded && !r.hangs; if (up) host.toss?.(PHYS.jumpV * SPRING, ((up.x0 + up.x1) / 2 - p.x) / 0.7);
     if (!r.hangs) {
-      const k = r.into(p), z = k < 0 && this.inside >= 0 && r instanceof GroundWalk && this.tree ? this.tree.run : null, j = z ? z.into(p) : -1;
-      // (up into the tree: from here on that is where they are)
-      if (z && j >= 0) { this.land_ = r as GroundWalk; this.run = z; this.dot = null; z.take(j, p); this.fly = 0; this.came = host.steer ?? 0; sound.playSleepNote(-5, true); return this.places(host); }
+      // (out over the ground again: there the others are)
+      const L = this.land_, t = this.tree; if (L && t && r === t.run && p.x > t.run.row.tree!.x1 + 60 && p.y > L.row.ground!.home.y - 130) { this.run = L; return this.places(host); }
+      const k = r.into(p), z = k < 0 && r === L && t ? t.run : null, j = z ? z.into(p) : -1;
+      // (up into the tree: there whom he has brought are)
+      if (z && j >= 0) { this.run = z; if (t!.n) this.off = 0; z.take(j, p); this.fly = 0; this.came = host.steer ?? 0; sound.playSleepNote(-5, true); return this.places(host); }
       if (k < 0) return false; r.take(k, p); this.fly = 0; this.came = host.steer ?? 0; sound.playSleepNote(-5, true); }
     const h = r.hangs!, g = r.row.gaps[h.gap], u = Math.min(1, h.t / BRIDGE.take), mid = (g.x0 + g.x1) / 2;
     p.x = h.from.x + (mid - h.from.x) * u; p.y = h.from.y + (g.y + 6 - h.from.y) * u; p.vx = 0; p.vy = 0; p.grounded = true;
@@ -73,14 +83,16 @@ export class SleepwalkPiece implements StagePiece {
     const p = host.player;
     // (while they cross him he already sees where they go next)
     // (the whole width of the tree, and what is over him: that is where they go next)
-    const T = this.inside >= 0 && this.tree ? this.tree.run.row : this.row, t = T.tree && p.x < T.tree.x1 + (T === this.row && !this.root.ground ? 1e6 : 40) ? T.tree : undefined, near = (T.ends ?? []).filter((e) => p.y - e.y < 190 && e.y - p.y < 60 && Math.abs(e.x - (t ? (t.x0 + t.x1) / 2 : 0)) < 420).map((e) => e.x + e.dir * 14); if (t) host.frame({ x0: Math.min(t.x0, p.x - 40, ...near), x1: Math.max(t.x1, p.x + 40, ...near), y0: p.y - 330, y1: p.y + 100 });
+    const T = this.tree?.run.row ?? this.row, high = !!this.root.ground && p.y < this.root.ground.home.y - 130, t = T.tree && p.x < T.tree.x1 + (!this.root.ground ? 1e6 : high ? 170 : this.inside >= 0 ? 40 : -10) ? T.tree : undefined, near = (T.ends ?? []).filter((e) => p.y - e.y < 190 && e.y - p.y < 60 && Math.abs(e.x - (t ? (t.x0 + t.x1) / 2 : 0)) < 420).map((e) => e.x + e.dir * 14); if (t) host.frame({ x0: Math.min(t.x0, p.x - 40, ...near), x1: Math.max(t.x1, p.x + 40, ...near), ...(high && this.land_ && !this.land_.found ? { y0: p.y - 130, y1: p.y + 300 } : { y0: p.y - 330, y1: p.y + 100 }) }); // (on his way down he sees what is under him)
     const h = this.run.hangs; if (h && !t && this.root.ground) { const g = this.row.gaps[h.gap]; host.frame({ x0: g.x0 - 250, x1: g.x1 + 250, y0: g.y - 260, y1: g.y + 140 }); }
     // (at the start: their door, and the empty places before it)
     if (this.run instanceof GroundWalk && !h && !this.run.found && this.root.ground && p.x < this.root.ground.home.x + 250) host.frame({ x0: this.root.ground.home.x - 130, x1: this.root.ground.home.x + 300, y0: p.y - 300, y1: p.y + 110 });
     if (h && !t && !this.root.ground) { const g = this.row.gaps[h.gap], on = this.row.gaps.filter((q) => q !== g && Math.abs(q.y - g.y) < 20 && q.x0 > g.x0).sort((a, b) => a.x0 - b.x0)[0]; if (on) host.frame({ x0: g.x0 - 70, x1: on.x1 + 30, y0: g.y - 220, y1: g.y + 90 }); }
     if (this.sung >= 0) { const was = this.sung; this.sung += dt; BEAT.forEach((b, i) => { if (b >= was && b < this.sung) sound.playSleepNote(END[i]); }); }
-    if (this.run instanceof GroundWalk) this.door(this.run, dt, host);
-    if (this.row.ground) { const d = (this.dot ??= { x: p.x - 60, y: p.y - 120, n: 0, say: 99 }), k = Math.min(1, dt * 7), at = this.head2(); d.x += ((at?.x ?? p.x + p.facing * 26) - d.x) * k; d.y += ((at?.y ?? p.y - 118) + Math.sin(host.t * 2.2) * 6 - d.y) * k; d.say += dt; const near = this.run.walkers.find((w) => w.how === 'lost' && w.turn > 0 && Math.abs(w.x - p.x) < 60); if (near && !this.run.hangs && p.grounded && Math.abs(p.vx) < WALK.still) p.facing = near.x < p.x ? -1 : 1; }
+    if (this.land_) this.door(this.land_, dt, host); if (this.land_) this.beside(dt, host);
+    // (the half he is not in goes on by itself)
+    if (this.land_ && this.tree) (this.run === this.land_ ? this.tree.run : this.land_).step(dt, p);
+    if (this.row.ground) { const near = this.run.walkers.find((w) => w.how === 'lost' && w.turn > 0 && Math.abs(w.x - p.x) < 60); if (near && !this.run.hangs && p.grounded && Math.abs(p.vx) < WALK.still) p.facing = near.x < p.x ? -1 : 1; }
     // (they pile up against his belly: he turns to them, whichever way he stood)
     const P = this.run.piles.find((q) => !q.nose); if (P && !this.run.hangs && p.grounded && Math.abs(p.vx) < WALK.still && Math.abs(p.x - P.who[0].x) < 60) p.facing = P.who[0].x < p.x ? -1 : 1;
     for (const a of this.after) { a.t -= dt; if (a.t <= 0) sound.playSleepNote(a.semi); } this.after = this.after.filter((a) => a.t > 0);
@@ -90,7 +102,7 @@ export class SleepwalkPiece implements StagePiece {
     if (this.asks.idle > SIGN && !this.spark) { const q = this.asks.want(p); if (q) { this.spark = 0.2; const y = p.y - 34, ty = q.y - 6; this.lights.push({ x: p.x, y, tx: q.x, ty, t: 0, secs: Math.max(0.5, Math.min(2, Math.hypot(q.x - p.x, ty - y) / 230)) }); } }
     for (const e of this.run.step(dt, p)) {
       if (e.what === 'on') sound.playSleepNote(this.row.ground ? SONG[e.n! % SONG.length] : this.note(this.run.walkers[e.who!]));
-      else if (e.what === 'bump' && e.n === 4) { sound.playSleepNote(-5); this.after.push({ t: 0.5, semi: 0 }); if (this.dot) { this.dot.n = (this.run as GroundWalk).found; this.dot.say = 0; } }
+      else if (e.what === 'bump' && e.n === 4) { sound.playSleepNote(-5); this.after.push({ t: 0.5, semi: 0 }); }
       else if (e.what === 'bump' && e.n === 3) { sound.playSleepNote(-5); this.after.push({ t: 0.75, semi: 0 }); }
       else if (e.what === 'bump') { this.bumps = e.n ? this.bumps + 1 : 0; sound.playSleepNote(BUMP[Math.min(3, this.bumps)]); }
       else if (e.what === 'home') { if (!this.row.ground && this.run.walkers[e.who!].den >= 0) sound.playSleepNote(SONG[(e.n! - 1) % SONG.length]); }
@@ -104,7 +116,7 @@ export class SleepwalkPiece implements StagePiece {
     if (w.den < 0) return 0; const own = this.run.walkers.filter((m) => m.den === w.den && m !== w), before = own.filter((m) => m.how !== 'home' && m.rung === w.rung && (m.across >= w.rung || (m.how === 'walks' && this.run.over().includes(m) && ((m.x - w.x) * w.dir > 0 || (m.x === w.x && this.run.walkers.indexOf(m) < this.run.walkers.indexOf(w)))))).length;
     return w.den === 0 && own.length <= 2 ? SONG[Math.min(2, before)] : SONG[3 + Math.min(3, before)];
   }
-  respawn(host: PieceHost) { this.fly = 0; this.lights = []; this.sung = -1; this.run = this.fresh(host.easy); this.dot = null; this.land_ = null; this.tree = null; this.inside = -1; this.count2 = { n: 0, t: 0 }; this.stood = false; }
+  respawn(host: PieceHost) { this.lights = []; this.sung = -1; this.run = this.fresh(host.easy); }
   ends(): boolean { return this.run.done && (!this.row.ground || (this.count2.n === this.run.home && this.count2.t > 1.6)) && this.run.walkers.every((w) => w.how !== 'home' || w.t > (this.row.last ? 2.6 : 2.2)) && (this.sung < 0 || this.sung > BEAT[BEAT.length - 1] + 0.8); }
 
   drawHero(c: G, host: PieceHost): boolean {
@@ -129,7 +141,7 @@ export class SleepwalkPiece implements StagePiece {
     c.restore(); return true;
   }
   draw(c: G, layer: PieceLayer, host: PieceHost) {
-    const r = this.run, ground = this.below;
+    const r = this.run, ground = this.land_;
     if (layer === 'world') {
       if (ground) this.land(c, host, ground);
       const row = this.root.ground?.up ?? (this.root.ground ? null : this.root); if (!row) return; const { nest, dens } = row, R = this.tree?.run ?? r;
@@ -137,6 +149,8 @@ export class SleepwalkPiece implements StagePiece {
       // (their way up: pegs in the bark, as small as they are. No vine: he caught hold of it whenever he leapt by)
       for (const l of row.ladders ?? []) for (let y = l.y0 - 14; y > l.y1 + 4; y -= 16) dot(c, l.x + ((l.x1 ?? l.x) - l.x) * ((l.y0 - y) / (l.y0 - l.y1)) + (Math.round((l.y0 - y) / 16) % 2 ? 6 : -6), y, 7, '#8a7358', 2.6);
       c.strokeStyle = '#6b5a48'; c.lineWidth = 9; c.beginPath(); c.arc(nest.x, nest.y - 26, 46, 0.15, Math.PI - 0.15); c.stroke();
+      // (their prints: out of the nest, and over the edge on either side)
+      if (this.root.ground) { c.fillStyle = 'rgba(70,70,84,.55)'; const on = row.boxes.find((b) => b.y === nest.y && nest.x > b.x0 && nest.x < b.x1)!; for (const d of [-1, 1]) for (let x = d < 0 ? on.x0 : on.x1, n = 0; n < 3; n++) for (const [a, b] of [[0, 4], [5, 9]]) { c.beginPath(); c.ellipse(x - d * (2 + a + n * 13), nest.y + b, 3.6, 2, 0, 0, 7); c.fill(); } }
       // (as many hollows in it as there are of them, empty from the start)
       const slot = (i: number) => [nest.x - 30 + (i % 4) * 20, nest.y - 20 - Math.floor(i / 4) * 15] as const, many = row.dens.reduce((n, d) => n + d.n, 0) + (row.late ?? 0); for (let i = 0; i < many; i++) this.hollow(c, ...slot(i));
       R.walkers.forEach((w, i) => { if (w.how === 'home' && w.den >= 0) this.head(c, ...slot(i), this.id(i), 0); });
@@ -171,7 +185,7 @@ export class SleepwalkPiece implements StagePiece {
     near.forEach(({ w, i }, k) => {
       // (the quiet place: he stands still, and one after another they lean on him)
       const m = Math.max(0, Math.min(1, (r.rest - 1 - 0.3 * k) / 0.5)), side = k % 2 ? 1 : -1, x = this.leanX + side * (22 + 17 * Math.floor(k / 2)), at = w.x + (x - w.x) * m;
-      if (this.inside >= 0) { const u = (this.inside - k * IN[0]) / IN[1]; if (u >= 1) return; const e = Math.max(0, u); c.globalAlpha = 1 - e * e; this.head(c, at + (home.x - 70 - at) * e, w.y - 12 - 12 * e, i, -1); c.globalAlpha = 1; return; }
+      if (this.inside >= 0) { const u = Math.min(this.inside - k * IN[0], w.t) / IN[1]; if (u >= 1) return; /* (one who comes later goes in as it gets there) */ const e = Math.max(0, u); c.globalAlpha = 1 - e * e; this.head(c, at + (home.x - 70 - at) * e, w.y - 12 - 12 * e, i, -1); c.globalAlpha = 1; return; }
       if (m > 0) { c.save(); c.translate(at, w.y); c.rotate(-side * 0.3 * m); dot(c, 0, -11, 9.5, TINT[i % TINT.length], 9 + 3 * m); this.head(c, 0, -12 - 13 * m, i, -side); c.restore(); } else this.head(c, w.x, w.y - 12, i, 0);
     });
     // (and when all of them do, a firefly sits down on his nose)
@@ -182,9 +196,24 @@ export class SleepwalkPiece implements StagePiece {
   /** what happens at their door: she counts them again, they go in when he goes on in under the tree, and it is made ready with whom he has brought (one more, brought later: anew) */
   private door(r: GroundWalk, dt: number, host: PieceHost) {
     const q = this.count2, home = r.row.ground!.home, p = host.player; q.t += dt; if (Math.abs(p.vx) < WALK.still && r.rest > 0) this.leanX = p.x; if (q.n < r.home && q.t > WORD) { q.n++; q.t = 0; sound.playSleepNote(SONG[(q.n - 1) % SONG.length]); }
-    if (!this.root.ground!.up || !r.ready) return;
-    if (this.inside < 0 && host.player.x < home.x - 45) this.inside = 0; if (this.inside < 0) return; this.inside += dt;
-    if (this.tree?.n !== r.found) this.tree = { ...r.upstairs(), n: r.found }; this.tree.run.step(dt, host.player);
+    const T = this.tree; if (!T || (this.inside < 0 && (!r.ready || p.x > home.x - 45 || Math.abs(p.y - home.y) > 60))) return; this.inside = Math.max(0, this.inside) + dt;
+    // (once they have set out up there it stays as it is: whom he brings later sits down in the bed at the end, as the fireflies bring it)
+    if (r.ready && this.run === r && T.n !== r.found && T.run.walkers.every((w) => w.how === 'in')) this.tree = { ...r.upstairs(), n: r.found };
+  }
+  /** Dot beside him, and what she says */
+  private beside(dt: number, host: PieceHost) {
+    const r = this.land_!, p = host.player, q = this.tells, first = this.run !== r && !this.tree!.n; q.t += dt;
+    if (this.run === r) this.off = -1; else if (this.off >= 0) this.off += dt;
+    if (first) this.lone = !p.climbing && Math.abs(p.vx) < WALK.still ? this.lone + dt : 0;
+    // (he has gone up with them: if somebody is out there still she asks, once; then she flies ahead to her own bough, and nobody sees her any more)
+    if (this.off > 3.6 || (this.off < 0 && !first && this.run !== r)) { this.dot = null; return; }
+    const d = (this.dot ??= { x: p.x - 60, y: p.y - 120 }), k = Math.min(1, dt * 7), at = this.off > 2.3 && this.tree!.run.row.last ? this.tree!.run.row.last : this.head2(); d.x += ((at?.x ?? p.x + p.facing * 26) - d.x) * k * (this.off > 2.3 ? 0.5 : 1); d.y += ((at?.y ?? p.y - 118) + Math.sin(host.t * 2.2) * 6 - d.y) * k * (this.off > 2.3 ? 0.5 : 1);
+    const say = (s: string, secs: number) => { q.say = s; q.secs = secs; q.t = 0; };
+    if (first && r.t > 0.7 && !q.n && !q.say) say("I'll count them. You do the rest.", 3.6);
+    const n = r.with; if (this.off >= 0) { if (this.tree!.n < r.walkers.length && this.asked !== this.tree!.n) { this.asked = this.tree!.n; say(HOME[this.asked].replace('.', '...?'), 2.1); } return; }
+    if (this.head2() || this.run !== r || n === q.n || q.t < (n < q.n ? 0.25 : 0.7)) return;
+    if (n < q.n) { q.n = n; q.sleeps = false; say(n ? `${HOME[n]} ...${HOME[n].replace('.', '?')}` : 'None...?', 1.7); return; }
+    q.n++; say(q.sleeps ? `...${HOME[q.n].toLowerCase().replace('.', '')}...` : q.slept ? HOME[q.n] : NUMBER[q.n], 1 + 0.35 * Math.min(5, q.n)); if (q.n === 5) q.slept = q.sleeps = true;
   }
   /** over whom she is while she counts, and a moment after */
   private head2(): { x: number; y: number } | null { const r = this.run, q = this.count2; if (!(r instanceof GroundWalk) || !q.n || this.inside >= 0 || (q.n === r.home && q.t > 2.4)) return null; const h = r.row.ground!.home; return { x: h.x + 26 * (q.n - 1), y: h.y - 78 }; }
@@ -196,13 +225,12 @@ export class SleepwalkPiece implements StagePiece {
     dot(c, -13, 10, 11, TINT[i % TINT.length], 12); this.head(c, -15, -2, i, -1); c.strokeStyle = DARK; c.lineWidth = 10; c.beginPath(); c.moveTo(8, -6); c.quadraticCurveTo(-8, 4, -23, 6); c.stroke(); c.restore();
   }
   /** Dot, awake, on the wing; and her number: each one later and longer than the one before */
-  private count(c: G, d: { x: number; y: number; n: number; say: number }, t: number) {
+  private count(c: G, d: { x: number; y: number }, t: number) {
     c.save(); const f = Math.sin(t * 40) * 9; c.strokeStyle = '#1f7a50'; c.lineWidth = 5; c.lineCap = 'round'; for (const k of [-1, 1]) { c.beginPath(); c.moveTo(d.x, d.y); c.lineTo(d.x + k * 13, d.y - 6 + f); c.stroke(); }
     dot(c, d.x, d.y, 8, '#2f9e6b', 9); dot(c, d.x + 5, d.y - 9, 6.5, '#38b87c'); dot(c, d.x + 7, d.y - 10, 1.8, INK); c.strokeStyle = INK; c.lineWidth = 2; c.beginPath(); c.moveTo(d.x + 11, d.y - 9); c.lineTo(d.x + 22, d.y - 8); c.stroke();
-    const z = this.head2(), q = this.count2, r = this.run as GroundWalk, out = z && q.n === r.home && q.t > 0.9 && r.ready && r.home < r.walkers.length;
+    const z = this.head2(), q = this.count2, r = this.land_!, out = z && q.n === r.home && q.t > 0.9 && r.ready && r.home < r.walkers.length;
     // (at their door: a word a head; and with some of the places empty, once more, and she wonders)
-    if (z) { c.font = 'bold 19px sans-serif'; c.textAlign = 'center'; const say = out ? HOME[q.n].replace('.', '...?') : HOME[q.n], wide = c.measureText(say).width; c.fillStyle = '#fffdf4'; c.fillRect(d.x - wide / 2 - 11, d.y - 54, wide + 22, 30); c.fillStyle = INK; c.fillText(say, d.x, d.y - 33); c.restore(); return; }
-    const n = d.n, u = d.say - 0.12 * n * n * 0.6; if (n && n < NUMBER.length && u > 0 && u < 1.1 + 0.35 * n) { c.font = 'bold 19px sans-serif'; c.textAlign = 'center'; const say = NUMBER[n], wide = c.measureText(say).width; c.fillStyle = '#fffdf4'; c.fillRect(d.x - wide / 2 - 11, d.y - 54, wide + 22, 30); c.fillStyle = INK; c.fillText(say, d.x, d.y - 33); }
+    const T = this.tells, say = z ? (out ? HOME[q.n].replace('.', '...?') : HOME[q.n]) : T.t < T.secs ? T.say : ''; if (say) { c.font = 'bold 19px sans-serif'; c.textAlign = 'center'; const wide = c.measureText(say).width; c.fillStyle = '#fffdf4'; c.fillRect(d.x - wide / 2 - 11, d.y - 54, wide + 22, 30); c.fillStyle = INK; c.fillText(say, d.x, d.y - 33); }
     c.restore();
   }
   /** nobody moves till he comes: whoever is first on the pegs looks down to its own, they mumble on their leaf, and fireflies run from him to where he is needed. And a way off a bridge that he has not gone
@@ -210,6 +238,8 @@ export class SleepwalkPiece implements StagePiece {
   private sign(c: G, host: PieceHost) {
     for (const l of this.lights) { const u = l.t / l.secs, x = l.x + (l.tx - l.x) * u, y = l.y + (l.ty - l.y) * u; c.save(); c.globalAlpha = Math.min(1, u * 6, (1 - u) * 6); dot(c, x, y, 7, 'rgba(246,216,96,.45)'); dot(c, x, y, 3.4, '#f0c020'); c.restore(); }
     const z = this.asleep; if (z && z.dozing > SIGN + 1) { const g = z.row.gaps[z.hangs!.gap]; this.thumb(c, (g.x0 + g.x1) / 2, g.y + 78, -1, 0, (host.t * 0.8) % 1); return; }
+    // (the way in: to the bough's end, and there down)
+    if (this.lone > SIGN + 1.5 && this.run !== this.land_ && !this.run.hangs) { const e = (this.row.ends ?? []).filter((q) => Math.abs(q.y - host.player.y) < 20 && q.dir > 0)[0], P = host.player; if (e) { const far = e.x - 20 - P.x > 40; this.thumb(c, P.x, P.y + 62, far ? 1 : 0, far ? 0 : 1, (host.t * 0.8) % 1); } return; }
     const r = this.asks, p = host.player, q = r.want(p); if (!q || r.at(q, p)) return;
     if (r.idle > SIGN) {
       const a = Math.min(1, (r.idle - SIGN) * 3); c.save(); c.globalAlpha = a;

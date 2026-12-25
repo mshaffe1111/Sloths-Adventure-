@@ -24,6 +24,8 @@ export class GroundWalk extends Sleepwalk {
     this.of = row.ground!.strays.map(() => ({ found: false, from: 0, begun: false, turn: 0, lose: 0 }));
     for (const s of row.ground!.strays) this.walkers.push({ den: 0, x: s.x, y: s.y, dir: 1, vy: 0, how: 'lost', t: 0, from: { x: s.x, y: s.y }, way: 0, fell: 0, by: 0, back: { x: s.x, y: s.y, dir: 1 }, ladder: -1, side: 1, rung: 0, waits: 0, clear: 0, across: -1, edge: 0, turn: 0 });
   }
+  /** so many are with him: found, and not in the water, on a leaf or round the stump again */
+  get with(): number { return this.walkers.filter((w, i) => this.of[i].found && w.how !== 'falls' && w.how !== 'floats' && w.how !== 'joins' && (w.how !== 'lost' || this.of[i].turn > 0)).length; }
   get found(): number { return this.of.filter((q) => q.found).length; }
   /** enough are found, all of those sit at their door, and he is there */
   get ready(): boolean { return this.came && this.found >= this.row.enough && this.walkers.every((w, i) => !this.of[i].found || w.how === 'home'); }
@@ -59,7 +61,7 @@ export class GroundWalk extends Sleepwalk {
     const g = this.hangs && gaps[this.hangs.gap], still = Math.abs(him.vx) < WALK.still, stands = !this.hangs && him.grounded && still, want = this.want(him), pace = this.speed * GROUND.trot;
     this.idle = want && this.found >= this.row.enough && !this.walkers.some((w, i) => w.how === 'lost' && this.of[i].found) && !this.at(want, him) && !this.walkers.some((w) => w.how === 'walks' || w.how === 'falls') ? this.idle + dt : 0;
     if (him.x > home.x + GROUND.off) this.came = false;
-    this.rest = this.came && stands && him.x > home.x - 90 && him.x < home.x + 260 ? this.rest + dt : Math.max(0, this.rest - dt * 4);
+    this.rest = this.came && stands && Math.abs(him.y - home.y) < 20 && him.x > home.x - 90 && him.x < home.x + 260 ? this.rest + dt : Math.max(0, this.rest - dt * 4);
     // (somebody is missing still: the fireflies go for them, one after the other)
     this.missed = this.ready && !this.row.ground!.up ? this.missed + dt : 0; const gone = this.missed > GROUND.fetch && !this.walkers.some((w) => w.how === 'joins') ? this.walkers.find((w) => w.how !== 'home') : undefined;
     if (gone) Object.assign(gone, { how: 'joins', t: 0, turn: 0, edge: 0, teeters: false, dir: -1, from: { x: home.x + 420, y: home.y - 300 } });

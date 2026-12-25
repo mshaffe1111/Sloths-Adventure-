@@ -4,7 +4,7 @@ import test from 'node:test';
 import './headlessDom.ts';
 import { SLEEP_TOY, sleepLayout } from './direct/sleepwalkHarness.ts';
 import { GROUND, GroundWalk } from './sleepGround.ts';
-import type { Him, Sleepwalk } from './sleepwalk.ts';
+import { Sleepwalk, type Him } from './sleepwalk.ts';
 
 const DT = 1 / 30, run = (r: Sleepwalk, secs: number, him: Him) => { for (let t = 0; t < secs; t += DT) r.step(DT, him); };
 /** so many of them home, and he beside them */
@@ -30,4 +30,32 @@ for (const held of [1, 3, 7]) test(`under a gap one flick takes him up into it, 
   const t = chairToy(SLEEP_TOY, (s) => sleepLayout('tree', s), 'normal'), piece = () => (t.e as unknown as { pieces: Array<{ kind: string; run: Sleepwalk }> }).pieces.find((q) => q.kind === 'sleepwalk')!; t.frame({});
   const g = piece().run.row.gaps.find((q) => q.y === 1350 && q.x0 > 700)!; Object.assign(t.p, { x: g.x0 + 40, y: 1500, vx: 0, vy: 0 }); for (let i = 0; i < 8; i++) t.frame({});
   for (let i = 0; i < held; i++) t.frame({ press: i === 0, jump: true }); for (let i = 0; i < 40 && !piece().run.hangs; i++) t.frame({}); assert.equal(piece().run.hangs && piece().run.row.gaps[piece().run.hangs!.gap], g);
+});
+type Piece = { kind: string; run: Sleepwalk; land_: GroundWalk; tree: { run: Sleepwalk; n: number }; dot: unknown; tells: { say: string; n: number } };
+const level = () => { const t = chairToy(SLEEP_TOY, (s) => sleepLayout('level', s), 'normal'), q = (t.e as unknown as { pieces: Piece[] }).pieces.find((z) => z.kind === 'sleepwalk')!, wait = (secs: number, keys = {}) => { for (let k = 0; k < secs * 30; k++) t.frame(keys); }; t.frame({}); return { t, q, wait }; };
+test('he begins up in the empty tree and comes down the liana past every floor, on to the ground', () => {
+  const { t, q, wait } = level(), top = q.tree.run.row.nest.y; assert.equal(t.p.y, top); assert.equal(q.run, q.tree.run); assert.equal(q.run.walkers.length, 0);
+  wait(2, { right: true }); assert.equal(t.p.y, top, 'the bough holds him at its end'); let hung = 0; for (let k = 0; k < 150 && q.run !== q.land_; k++) { t.frame({ down: true }); if (t.p.climbing) hung++; } wait(1); assert.ok(hung > 60); assert.equal(q.run, q.land_); assert.equal(t.p.y, q.land_.row.ground!.home.y);
+});
+test('he goes up with five: she asks, once; he may go out again, and whom he finds then she counts; the bed waits for the others', () => {
+  const { t, q, wait } = level(), L = q.land_, h = L.row.ground!.home, put = (x: number, y = h.y) => Object.assign(t.p, { x, y, vx: 0, vy: 0, climbing: false }); put(h.x + 120); wait(0.3); assert.equal(q.run, L);
+  L.walkers.forEach((w, i) => { if (i < 5) { L.of[i].found = L.of[i].fooled = true; Object.assign(w, { how: 'home', t: 0, x: h.x + GROUND.heap * i, y: h.y }); } }); wait(0.5); const g = q.tree.run.row.gaps[1], x = (g.x0 + g.x1) / 2; put(x); wait(0.5); assert.equal(q.tree.n, 5);
+  t.frame({ press: true, jump: true }); for (let k = 0; k < 40 && q.run === L; k++) t.frame({}); assert.equal(q.run, q.tree.run); wait(0.2); assert.equal(q.tells.say, 'Five...?'); wait(5); assert.equal(q.dot, null);
+  q.run.leave(); put(h.x + 300); wait(0.3); assert.equal(q.run, L); assert.ok(q.dot); L.of[6].found = true; Object.assign(L.walkers[6], { how: 'home', t: 0, x: h.x, y: h.y }); wait(2); assert.equal(L.with, 6); assert.equal(q.tree.n + q.tree.run.row.late!, 7);
+  // (one drops off: she says so, and wonders)
+  Object.assign(q.tells, { n: 6 }); Object.assign(L.walkers[6], { how: 'floats', t: -1 }); wait(0.6); assert.equal(q.tells.say, 'Five. ...Five?');
+});
+/** the higher meeting: three on the left and four on the right, asleep, and they have met before */
+const high = () => {
+  const R = new Sleepwalk(sleepLayout('level').sleepwalk!.ground!.up!), y = R.row.meets![1], gap = R.row.gaps.findIndex((g) => g.y === y), g = R.row.gaps[gap]; R.met = 1;
+  for (const d of [0, 1]) R.walkers.filter((w) => w.den === d).forEach((w, i) => { const dir = d ? -1 : 1, slot = (dir > 0 ? g.x0 : g.x1) - dir * (64 + 21 * i); Object.assign(w, { how: 'in', t: 1, rung: 4, across: 3, x: slot, y, slot, dir, back: { x: slot, y, dir } }); });
+  const hang: Him = { x: (g.x0 + g.x1) / 2, y: y + 6, vx: 0, vy: 90, grounded: false }, stand = (x: number, vx = 0): Him => ({ x, y, vx, vy: 0, grounded: true }), end = R.row.ends!.find((e) => e.y === y && e.dir > 0)!, falls = () => R.log.filter((e) => e.what === 'falls').length, four = R.walkers.filter((w) => w.den === 1); return { R, gap, hang, stand, end, falls, four };
+};
+test('the higher meeting: he turns the four, is the bridge of the three, the wall of the four at the bough\'s end, and their bridge; nobody falls', () => {
+  const { R, gap, hang, stand, end, falls, four } = high(); run(R, 1.8, stand(four[0].x - 22)); assert.ok(four.every((w) => w.dir > 0), 'turned'); R.take(gap, hang);
+  while (!R.walkers.filter((w) => w.den === 0).every((w) => w.across === 4) && R.t < 20) R.step(DT, hang); assert.ok(four.every((w) => w.how === 'in'), 'they sleep till then'); run(R, 0.4, hang); R.leave(); for (let t = 0; t < 1.3; t += DT) R.step(DT, stand(Math.min(end.x - 34, hang.x + 285 * t), 285));
+  for (let t = 0; t < 9 && !four.every((w) => w.dir < 0); t += DT) R.step(DT, stand(end.x - 34)); assert.ok(four.every((w) => w.dir < 0)); R.take(gap, hang); run(R, 6, hang); assert.ok(four.every((w) => w.across === 4)); assert.equal(falls(), 0);
+});
+test('the higher meeting: nobody stands at the end, and they fall; each comes back to its place, faces the gap, and crosses when he hangs there anew', () => {
+  const { R, gap, hang, stand, falls, four } = high(); run(R, 1.8, stand(four[0].x - 22)); R.take(gap, hang); run(R, 14, hang); assert.equal(falls(), 4); assert.ok(four.every((w) => w.across === 4), 'he only had to go on hanging there');
 });

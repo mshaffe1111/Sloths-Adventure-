@@ -41,3 +41,6 @@ test('it has been in the water: it waits till he is before it, and only then wal
   const t = wet(); run(t, 4, at(300)); run(t, 0.1, at(895, 285)); assert.equal(t.found, 1, 'and while it stands, any touch turns it');
   const q = wet(); while (q.walkers[0].how !== 'floats') q.step(DT, away); run(q, 2.2, at(900)); assert.equal(q.found, 1); run(q, 7, away); assert.equal(q.walkers[0].how, 'waits'); assert.ok(q.walkers[0].x < 600); assert.equal(count(q, 'falls'), 1);
 });
+test('so many are with him: one that falls off him, or goes round the stump again, is not', () => {
+  const r = new GroundWalk(land({ x: 700, y: 0, does: 'butts' }, { x: 900, y: 0, does: 'butts' })); run(r, 0.2, at(690)); assert.equal(r.with, 1); run(r, 0.2, at(890)); assert.equal(r.with, 2); run(r, 4, away); r.take(0, hang); while (r.over().length < 1 || r.over()[0].x > 480) r.step(DT, hang); r.leave(); run(r, 0.1, away); assert.ok(r.with < 2); run(r, 5, away); assert.equal(r.with, 2);
+});
