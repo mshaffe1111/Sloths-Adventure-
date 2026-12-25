@@ -11,7 +11,7 @@ class Pic {
   bad() { this.complete = true; this.onerror?.(); }
 }
 (globalThis as Record<string, unknown>).Image = Pic;
-const { FAILS, PICTURES_MS, picturesIn, picturesLate, waitsForPictures, watchPictures } = await import('./pictureHold.ts');
+const { FAILS, PICTURES_MS, SILENT_MS, picturesIn, picturesLate, waitsForPictures, watchPictures } = await import('./pictureHold.ts');
 const { trackAtlas } = await import('./atlasLoader.ts');
 /** a clock that only the waiting moves; `at`: what happens when */
 function clock(at: Array<[number, () => void]>) { let t = 0; return { now: () => t, sleep: async (ms: number) => { t += ms; for (const q of at.splice(0).sort((a, b) => a[0] - b[0])) { if (q[0] <= t) q[1](); else at.push(q); } } }; }
@@ -40,13 +40,20 @@ test('one that failed is asked for again and waited for; one that never comes is
   k = clock(Array.from({ length: FAILS }, (_, i): [number, () => void] => [i * 4000 + 100, () => sheet('gone.webp').bad()])); sheet('gone.webp').bad();
   assert.equal(await picturesIn(() => {}, () => false, PICTURES_MS, k.now, k.sleep), true); assert.ok(k.now() > 3000 && k.now() < 14000, `${k.now()}`); off();
   off = watchPictures(); sheet('never.webp'); k = clock([]);
-  assert.equal(await picturesIn(() => {}, () => false, PICTURES_MS, k.now, k.sleep), false); assert.ok(k.now() >= PICTURES_MS && k.now() < PICTURES_MS + 200); Pic.all.at(-1)!.in(); off();
+  assert.equal(await picturesIn(() => {}, () => false, PICTURES_MS, k.now, k.sleep), false); assert.ok(k.now() >= SILENT_MS && k.now() < SILENT_MS + 200, 'nothing at all for so long: it lets go'); Pic.all.at(-1)!.in(); off();
+});
+
+test('a line that is cut: what fails and is asked for again, over and over, is no sign of life; the card lets go after SILENT_MS', async () => {
+  const off = watchPictures(); let k0 = 0; sheet('one.webp').bad();
+  const k = clock(Array.from({ length: 40 }, (_, i): [number, () => void] => [i * 1500 + 700, () => { sheet(`cut${k0++}.webp`).bad(); }]));
+  assert.equal(await picturesIn(() => {}, () => false, PICTURES_MS, k.now, k.sleep), false); assert.ok(k.now() >= SILENT_MS && k.now() < SILENT_MS + 200, `${k.now()}`); off();
 });
 
 test('one start has one wait: what the first call waited is gone from the second, and the next stage has it all again', async () => {
-  let off = watchPictures(); sheet('slow.webp'); let k = clock([]);
+  // (a line that still brings one now and then: a silent one is let go of sooner, above)
+  let off = watchPictures(); const some = [0, 1, 2].map((i) => sheet(`some${i}.webp`)), never = sheet('slow.webp'); let k = clock(some.map((im, i): [number, () => void] => [(i + 1) * 8000, () => im.in()]));
   assert.equal(await picturesIn(() => {}, () => false, undefined, k.now, k.sleep), false); const first = k.now(); assert.ok(first >= PICTURES_MS && first < PICTURES_MS + 200);
-  assert.equal(await picturesIn(() => {}, () => false, undefined, k.now, k.sleep), false); assert.ok(k.now() - first < 100, `${k.now() - first} ms more`); Pic.all.at(-1)!.in(); off();
+  assert.equal(await picturesIn(() => {}, () => false, undefined, k.now, k.sleep), false); assert.ok(k.now() - first < 100, `${k.now() - first} ms more`); never.in(); off();
   off = watchPictures(); const s = sheet('later.webp'); k = clock([[9000, () => s.in()]]);
   assert.equal(await picturesIn(() => {}, () => false, undefined, k.now, k.sleep), true); assert.ok(k.now() >= 9000); off();
 });

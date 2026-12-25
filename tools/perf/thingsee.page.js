@@ -14,7 +14,9 @@
       if (c.collected || (c.type === 'exit_totem' && s.endsSelf)) continue;
       // (kept back till something happens: buried in rock, held by a piece)
       const waits = c.held ? 'held by a piece' : c.hidden && (c.type === 'flower' || c.plain) ? 'buried' : g.w5?.shut?.(c) ? 'in a shut flower' : '';
-      things.push({ own: !!c.own, what: c.findId ? 'find' : c.type === 'flower' ? 'petal' : c.type, of: c, from: g.collectibles, x: c.x, y: c.y, waits, say: `${c.findId ?? c.type} #${c.id}` });
+      // (a petal a stone bird sleeps on is drawn by the bird: its run says whether it still has it)
+      let run; for (const q of g.pieces) if (Array.isArray(q.runs) && Array.isArray(q.rows)) { const k = q.rows.findIndex((r) => r?.petal === c.id && c.id !== undefined); if (k >= 0 && 'took' in (q.runs[k] ?? {})) run = q.runs[k]; }
+      things.push({ run, own: !!c.own && !run, what: c.findId ? 'find' : c.type === 'flower' ? 'petal' : c.type, of: c, from: g.collectibles, x: c.x, y: c.y, waits, say: `${c.findId ?? c.type} #${c.id}` });
     }
     (s.searchFerns ?? []).forEach((f, i) => things.push({ what: 'fern', of: f, from: s.searchFerns, x: f.x, y: f.y, say: `search fern ${i}` }));
     return things.map(({ what, x, y, waits, own, say }, i) => ({ i, what, own: !!own, x: Math.round(x), y: Math.round(y), waits, say }));
@@ -49,7 +51,7 @@
     return { x: x0, y: y0, w: x1 - x0, h: y1 - y0, k };
   }
   /** (its pieces hold the thing itself, or the list it is in: it is taken out of the list, and marked as taken) */
-  function without(t, fn) { const i = t.from.indexOf(t.of), had = t.of.collected; if (i >= 0) t.from.splice(i, 1); t.of.collected = true; try { return fn(); } finally { if (had === undefined) delete t.of.collected; else t.of.collected = had; if (i >= 0) t.from.splice(i, 0, t.of); } }
+  function without(t, fn) { if (t.run) { const had = t.run.took; t.run.took = true; try { return fn(); } finally { t.run.took = had; } } const i = t.from.indexOf(t.of), had = t.of.collected; if (i >= 0) t.from.splice(i, 1); t.of.collected = true; try { return fn(); } finally { if (had === undefined) delete t.of.collected; else t.of.collected = had; if (i >= 0) t.from.splice(i, 0, t.of); } }
   /** how much of it is seen from this place: px of the world that change by more than a shade (`area`), and how strongly they do, 0 to 255 (`strong`) */
   function look(i, nth = 0) {
     const t = things[i], spots = places(t), at = spots[nth ? Math.min(spots.length - 1, Math.max(1, Math.floor(spots.length / 3))) : 0]; if (!at) return { none: true };
