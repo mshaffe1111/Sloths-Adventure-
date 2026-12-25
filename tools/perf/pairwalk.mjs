@@ -42,7 +42,7 @@ const pages = await Promise.all(who.map(async (w) => {
   for (let k = 0; k < (ship ? 60 : 10) && !ok; k++) { await p.evaluate((s) => window.__play(s, 1), id).catch(() => {}); await sleep(3500); ok = await p.evaluate((s) => window.__engine?.()?.currentStage?.config?.id === s, id).catch(() => false); }
   if (!ok) { console.log(name, 'NOT BUILT'); process.exit(2); }
   await p.waitForFunction(() => document.documentElement.dataset.hudCard !== '1', null, { timeout: 25000 }).catch(() => {});
-  await sleep(1500);
+  await sleep(ship ? 9000 : 1500); // (the shipping build on a fast line: his own clips and music in on both sides; what drips in the walk is the next level alone, nextcheck.mjs --drip)
   const info = await p.evaluate((n) => {
     const e = window.__engine(); window.requestAnimationFrame = () => 0; e.isPaused = false;
     const W = e.currentStage.config.levelWidth, H = e.currentStage.config.levelHeight, solid = e.platforms.filter((q) => q.type === 'solid' && q.width > 60);
