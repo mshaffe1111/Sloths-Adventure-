@@ -4,15 +4,15 @@
  */
 import { trackAtlas } from './atlasLoader.ts';
 
-const url = (n: string) => (n.startsWith('moth-') ? new URL(`../assets/w8/moth-${n.slice(5)}.webp`, import.meta.url).href : new URL(`../assets/w8/slate-${n}.webp`, import.meta.url).href);
+const url = (n: string) => (n === 'bigone' ? new URL('../assets/w8/bigone.webp', import.meta.url).href : n === 'bigone-eye' ? new URL('../assets/w8/bigone-eye.webp', import.meta.url).href : n === 'lidfur' ? new URL('../assets/w8/lidfur.webp', import.meta.url).href : n.startsWith('moth-') ? new URL(`../assets/w8/moth-${n.slice(5)}.webp`, import.meta.url).href : new URL(`../assets/w8/slate-${n}.webp`, import.meta.url).href);
 /** the picture's own corner, seen from the piece's left edge and the road (px, up is plus) */
 export const SLATE = { burrow: [-16, 200], door: [-92, 180], 'door-glow': [-82, 130], quiet: [-35, 366], dip: [-12, 4], 'dip-grass': [-12, 34], bed: [-24, 400], 'bed-up': [-2, 200] } as const;
 export type SlatePiece = keyof typeof SLATE;
 /** ... and her who sleeps there: ART-W6's moon moth of 8-5, small (tools/art/w8/mothsmall.py): how wide in the world (px), and where in the picture (0..1 from its top) her foot or her middle lies */
 export const MOTH = { folded: [92, 0.985], sits: [92, 0.985], raised: [147, 0.566], out: [177, 0.576], 'body-open': [60, 0.5], 'body-shut': [60, 0.5] } as const;
 export type MothPose = keyof typeof MOTH;
-type Pic = SlatePiece | `moth-${MothPose}`;
-const pics = new Map<Pic, HTMLImageElement>(), there = new Set<Pic>(), ALL: readonly Pic[] = [...(Object.keys(SLATE) as SlatePiece[]), ...(Object.keys(MOTH) as MothPose[]).map((n) => `moth-${n}` as const)];
+type Pic = SlatePiece | `moth-${MothPose}` | 'bigone' | 'bigone-eye' | 'lidfur';
+const pics = new Map<Pic, HTMLImageElement>(), there = new Set<Pic>(), ALL: readonly Pic[] = [...(Object.keys(SLATE) as SlatePiece[]), ...(Object.keys(MOTH) as MothPose[]).map((n) => `moth-${n}` as const), 'bigone', 'bigone-eye', 'lidfur'];
 export function loadSlate(): boolean {
   if (typeof Image === 'undefined') return false;
   for (const n of ALL) if (!pics.has(n)) { const im = new Image(); pics.set(n, im); trackAtlas(im, url(n), () => { there.add(n); }, () => { pics.delete(n); }, () => { pics.delete(n); there.delete(n); }); }
@@ -26,5 +26,14 @@ export function drawSlate(g: CanvasRenderingContext2D, n: SlatePiece, x: number,
 export function drawSlateMoth(g: CanvasRenderingContext2D, n: MothPose, x: number, y: number, wide: number = MOTH[n][0]): boolean {
   loadSlate(); const im = pics.get(`moth-${n}`); if (!im || !there.has(`moth-${n}`)) return false; const h = (wide * im.height) / im.width; g.drawImage(im, x - wide / 2, y - h * MOTH[n][1], wide, h); return true;
 }
+/** the enormous one at the end: 8-10's Night-Wing Monarch as a dark shape (tools/art/w8/bigone.py), head down, her head's middle at x, y; `k`: one of her px; `eyes` 0 (shut, as she is painted) to 1 */
+export function drawBigOne(g: CanvasRenderingContext2D, x: number, y: number, k: number, eyes: number): boolean {
+  loadSlate(); const im = pics.get('bigone'), e = pics.get('bigone-eye'); if (!im || !e || !there.has('bigone') || !there.has('bigone-eye')) return false; const q = k / 1.6, Y = y - 283 * k; g.drawImage(im, x - 350 * k, Y - 20 * k, im.width * q, im.height * q);
+  if (eyes > 0.03) for (const s of [-1, 1]) { const X = x + s * 26.5 * k, r = 20 * k, l = g.createRadialGradient(X, y, r * 0.4, X, y, r * 2.4); l.addColorStop(0, `rgba(255,190,80,${0.4 * eyes})`); l.addColorStop(1, 'rgba(255,190,80,0)'); g.fillStyle = l; g.fillRect(X - r * 2.4, y - r * 2.4, r * 4.8, r * 4.8); g.drawImage(e, X - r, y - r * eyes, 2 * r, 2 * r * eyes); }
+  return true;
+}
+let fur: CanvasPattern | null = null, furOf: HTMLImageElement | null = null;
+/** the inside of his own eyelids: his fur, in the dark; null while it is not in */
+export function lidFur(g: CanvasRenderingContext2D): CanvasPattern | null { loadSlate(); const im = pics.get('lidfur'); if (!im || !there.has('lidfur')) return null; if (furOf !== im) { furOf = im; fur = g.createPattern(im, 'repeat'); } return fur; }
 /** the trunk he wakes in, on up out of the picture */
 export function drawSlateTrunk(g: CanvasRenderingContext2D, x: number, y: number, top: number): void { for (let up = 400; y - up > top - 200 && up < 3000; up += 200) drawSlate(g, 'bed-up', x, y, up - 0); drawSlate(g, 'bed', x, y); }
