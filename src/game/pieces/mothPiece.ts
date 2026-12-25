@@ -433,4 +433,4 @@ function drawGreat(ctx: CanvasRenderingContext2D, O: NonNullable<MothPiece['moon
   ctx.restore();
 }
 
-export const MOTH_PIECE: PieceKind = { id: 'moth', start: (stage, host) => (stage.moths?.length && !stage.moths.some((r) => r.along) ? new MothPiece(host, stage.moths, stage.greatMoth) : null) };
+export const MOTH_PIECE: PieceKind = { id: 'moth', start: (stage, host) => (stage.moths?.length && !stage.moths.some((r) => r.along || r.lamps) ? new MothPiece(host, stage.moths, stage.greatMoth) : null) };

@@ -70,6 +70,7 @@ const SAYS: ReadonlyArray<readonly [piece: string, word: Word, n: number, why: s
   ['waysPiece', 'Knock', 3, 'a stone is out, it is shut, the door (were a landing rock)'],
   // World 8's toys
   ['alongPiece', 'Knock', 3, 'his hands close on her feet; he pushes her off; she sits down on the ground, plump'],
+  ['mothLightPiece', 'Knock', 2, 'his hands close on her feet; he lets go of her'],
   ['mothPiece', 'Bounce', 2, 'the bud throws her back up; the shut one bursts under him: soft and fleshy, as the recording is'],
   ['mothPiece', 'Knock', 8, 'his hands close, on her feet, on the moon, on an edge; her feet close on his paws; he kicks off her; he comes down on the shut bud; she bumps into the rock with him, on either side (the grips were a creaking vine: there is none)'],
 ];

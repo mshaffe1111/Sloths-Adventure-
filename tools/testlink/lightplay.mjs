@@ -1,0 +1,63 @@
+/**
+ * 8-5's side trial "MOTHS GO TO LIGHT" PLAYED ON THE BUILT PAGE, by touch (ENG-W5F; as alongplay.mjs): python3 tools/testlink/build.py --toy w85, then
+ *   node tools/testlink/lightplay.mjs <out dir> [--as sees|guesses|mash|holds] [--petal] [--wide] [--react 300] [--seed 1] [--limit 90] [--shots --every 9]
+ * `sees`: lets go as she carries him up and over the lamp, half his reaction late, give or take 0.1 s; `--petal`: at the second lamp a little earlier. `guesses`: a first go, lets go at any moment of the circle.
+ * `mash`: flicks all the time. `holds`: never lets go.
+ */
+import fs from 'node:fs';
+import http from 'node:http';
+import path from 'node:path';
+import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
+const { chromium } = createRequire(import.meta.url)('playwright');
+const here = path.dirname(fileURLToPath(import.meta.url)), dist = path.join(here, 'dist-toy-w85'), argv = process.argv.slice(2), has = (k) => argv.includes(`--${k}`), arg = (k, d) => (has(k) ? argv[argv.indexOf(`--${k}`) + 1] : d);
+const out = argv[0], react = Number(arg('react', 300)), limit = Number(arg('limit', 90)) * 1000, [W, H] = has('wide') ? [844, 390] : [390, 844], STEP = 17;
+fs.mkdirSync(out, { recursive: true });
+const TYPE = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.png': 'image/png', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
+const server = http.createServer((q, r) => { const f = path.join(dist, decodeURIComponent(q.url.split('?')[0]).replace(/\/$/, '/index.html')); if (!f.startsWith(dist) || !fs.existsSync(f)) { r.statusCode = 404; r.end(); return; } r.setHeader('content-type', TYPE[path.extname(f)] ?? 'application/octet-stream'); fs.createReadStream(f).pipe(r); });
+await new Promise((ok) => server.listen(0, '127.0.0.1', ok));
+const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required'] });
+const ctx = await browser.newContext({ viewport: { width: W, height: H }, isMobile: true, hasTouch: true, deviceScaleFactor: 1 }), page = await ctx.newPage(), errors = [];
+page.on('pageerror', (e) => errors.push(e.message));
+const T0 = Date.UTC(2026, 0, 1, 12), sleep = (ms) => new Promise((ok) => setTimeout(ok, ms));
+await page.clock.install({ time: T0 }); await page.clock.pauseAt(T0 + 1000);
+await page.goto(arg('url', '') || `http://127.0.0.1:${server.address().port}/index.html`, { timeout: 180000 });
+for (let i = 0; i < 900 && !(await page.evaluate(() => !!window.__toy?.engine?.()?.pieces?.length)); i++) { await page.clock.runFor(100); await sleep(50); }
+for (let i = 0; i < 25; i++) { await page.clock.runFor(100); await sleep(20); }
+await page.evaluate(() => document.querySelector('.ft-chip').click()); await page.clock.runFor(200);
+if (!(await page.evaluate(() => { const b = [...document.querySelectorAll('.ft-pick button')].find((q) => q.textContent.startsWith('Trial: moths')); b?.click(); return !!b; }))) throw new Error('no such button');
+for (let i = 0; i < 30; i++) { await page.clock.runFor(100); await sleep(20); }
+const see = () => page.evaluate(() => {
+  const e = window.__toy.engine(), p = e.player, q = e.pieces.find((z) => z.kind === 'mothLight'), f = e.platforms.map((z) => [z.x, z.x + z.width, z.y, z.height]);
+  return { t: e.t ?? 0, x: p.x, y: p.y, vx: p.vx, g: !!p.grounded, has: q.has, a: Number.isNaN(q.a) ? null : q.a, at: q.at, mx: q.m.x, my: q.m.y, mode: q.m.mode, f, got: q.got.map((z) => z > 0), log: q.log.map((l) => [l.what, Math.round(l.x), Math.round(l.y), l.a === undefined ? '' : Math.round(l.a * 180 / Math.PI)]), done: !!document.querySelector('.ft-again') };
+});
+let r = Number(arg('seed', 1)) * 7919 + 13; const rnd = () => (r = (Math.imul(r, 1664525) + 1013904223) >>> 0) / 4294967296;
+const cdp = await ctx.newCDPSession(page), T = { x: W * 0.5, y: H * 0.74, home: W * 0.5, down: false }, AS = arg('as', 'sees');
+const send = (type) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x: T.x, y: T.y, id: 1 }] });
+let played = 0, shot = 0; const seen = [];
+const wait = async () => { await page.clock.runFor(STEP); played += STEP; const s = await see(); seen.push(s); if (has('shots') && seen.length % Number(arg('every', 9)) === 0 && shot < 170) await page.screenshot({ path: path.join(out, `${String(++shot).padStart(3, '0')}.png`) }); return s; };
+let wrong = 0;
+const lean = async (d) => { /* (deaf after a quick flick, W8-PITCH-1's README: who sees himself go the wrong way lifts his thumb) */ const v = seen.at(-1)?.vx ?? 0; wrong = d && (v * d < -30 || Math.abs(v) < 5) ? wrong + STEP : 0; if (wrong > react + 400) { wrong = 0; await lift(); return; } if (!T.down) { T.down = true; T.x = T.home; T.y = H * 0.74; await send('touchStart'); await wait(); } const to = T.home + 40 * d; const by = to - T.x; if (Math.abs(by) > 2) T.x += Math.sign(by) * Math.min(14, Math.abs(by)); T.x += seen.length % 2 ? 0.5 : -0.5; await send('touchMove'); };
+const lift = async () => { if (T.down) { T.down = false; await send('touchEnd'); await wait(); } };
+const flick = async (d) => { await lift(); T.down = true; T.x = T.home; T.y = H * 0.76; await send('touchStart'); await wait(); if (d) { T.x += 30 * d; await send('touchMove'); await wait(); } for (let k = 0; k < 3; k++) { T.y -= 20; T.x += 2 * d; await send('touchMove'); await wait(); } };
+const slide = async (d) => { const to = T.home + 64 * d, by = to - T.x; T.x += Math.sign(by) * Math.min(9, Math.abs(by)); await send('touchMove'); };
+const as = AS, late = react / 1000, need = () => (as === 'guesses' ? 180 + rnd() * 360 : (has('petal') && s.at === 1 && !s.got[0] ? 215 : 255) + (rnd() - 0.5) * 2 * 16);
+let s = await see(), told = 0, aim = 0, held = false; const W0 = 360 / 2.2;
+while (played < limit && !s.done) {
+  s = seen.at(-1) ?? s; const o = seen[Math.max(0, seen.length - 1 - Math.round(react / STEP))] ?? s;
+  for (; told < s.log.length; told++) console.log(`${(played / 1000).toFixed(1).padStart(5)} s  ${s.log[told].join(' ')}`);
+  if (as === 'mash') { await flick(1); continue; }
+  if (s.has) {
+    if (!held) { held = true; aim = need(); await lift(); }
+    // (he follows her round with his eyes: her place on the circle is no surprise, only his thumb is half his reaction late)
+    if (as !== 'holds' && s.a !== null && o.has) { let d = (s.a * 180) / Math.PI; const at = ((d - 180) % 360) + 180; if (at >= aim + W0 * (late / 2 - 0.1) && at < aim + 70) { await flick(1); continue; } }
+    await wait(); continue;
+  }
+  held = false;
+  await lean(1); await wait();
+}
+s = await see();
+for (; told < s.log.length; told++) console.log(`${(played / 1000).toFixed(1).padStart(5)} s  ${s.log[told].join(' ')}`);
+const n = (w) => s.log.filter((l) => l[0] === w).length;
+console.log(`light, ${as}, react ${react} ${has('wide') ? 'sideways' : 'upright'}: ${s.done ? 'OVER' : 'NOT over'} in ${(played / 1000).toFixed(1)} s, let go ${n('off')}, fell ${n('fell')}, caught again ${n('take') - n('fell') - n('over')}, petal ${s.got[0] ? 'yes' : 'no'}${errors.length ? `, ERRORS ${errors[0]}` : ''}`);
+await browser.close(); server.close(); process.exit(errors.length ? 1 : 0);

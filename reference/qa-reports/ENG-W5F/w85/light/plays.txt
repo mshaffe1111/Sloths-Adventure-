@@ -1,0 +1,14 @@
+g1  light, guesses, react 300 upright: OVER in 82.3 s, let go 20, fell 12, caught again 6, petal no
+g2  light, guesses, react 300 sideways: OVER in 26.1 s, let go 6, fell 2, caught again 2, petal yes
+g3  light, guesses, react 300 upright: OVER in 21.5 s, let go 4, fell 2, caught again 0, petal yes
+g4  light, guesses, react 500 upright: OVER in 23.9 s, let go 5, fell 2, caught again 1, petal yes
+h1  light, holds, react 300 upright: NOT over in 20.0 s, let go 0, fell 0, caught again 1, petal no
+m1  light, mash, react 300 upright: NOT over in 60.1 s, let go 25, fell 17, caught again 8, petal no
+p1  light, sees, react 300 upright: OVER in 11.8 s, let go 2, fell 0, caught again 0, petal yes
+p2  light, sees, react 300 sideways: OVER in 11.7 s, let go 2, fell 0, caught again 0, petal no
+p3  light, sees, react 500 upright: OVER in 11.6 s, let go 2, fell 0, caught again 0, petal no
+r1  light, sees, react 500 upright: OVER in 11.6 s, let go 2, fell 0, caught again 0, petal no
+r2  light, sees, react 500 sideways: OVER in 11.6 s, let go 2, fell 0, caught again 0, petal no
+s1  light, sees, react 300 upright: OVER in 11.5 s, let go 2, fell 0, caught again 0, petal no
+s2  light, sees, react 300 sideways: OVER in 11.6 s, let go 2, fell 0, caught again 0, petal no
+s3  light, sees, react 300 upright: OVER in 11.6 s, let go 2, fell 0, caught again 0, petal no
