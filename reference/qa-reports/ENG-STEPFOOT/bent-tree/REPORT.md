@@ -38,3 +38,7 @@ Commit 52092b8bdc19c4ec4447a0319bb6b7ae565639b9. The smoke pulls and HOLDS befor
 
 Commit ae20ac5aa4f621a4582636ebf740a3a0e862a853; the page on Matt's link stays 52092b8bd. Five trees. Runs: three-thumbs-round3.txt (`*`: into the leaves). Pictures: round3-*.jpg (the sheet was taken before the mountain's face got its long cliff).
 It is SHORT now: 15 to 20 s for the late and the child's thumb, 12 to 20 s even for the one that never stops: the leaves forgive a lot.
+
+# Fourth round: the old tree (the lead, 4:10 PM: hold the pull through a change of breath)
+
+Commit f78fb04a75b83fde21f58d0b039d762f5b1dff5d. Six trees; the old one is the fifth, after the breath tree, not before it: he has to know that the wind helps before he can learn when it takes hold. Runs: three-thumbs-round4.txt; pictures: round4-*.jpg. At first the thumb that never stops never got off it (300 s, both ways up): so its wood tires after five misses, and it is home in 28 to 53 s.
