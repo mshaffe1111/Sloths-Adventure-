@@ -7,7 +7,7 @@ Toy: `python3 tools/testlink/build.py --toy w82` (it opens the level; "The heart
 3. **The tree twice.** Four turns round one trunk, up one side and then the other: awake up two boughs to a flower, asleep up three to the next. Wherever he wakes, it lies under him. No fruit. On top a stretch with nothing asked.
 6. **The door.** It lies before it. He comes, it opens one eye, looks at him, and shuffles over; while it does, two huge orange eyes open over the door. It moves awake here and nowhere else. No words.
 - **The dream's sky:** no trees, no mountains; big slow stars, and a floor of cloud under him wherever he is.
-- The giant's chin tuft is gone; a beard along his jaw instead. **Not looked at in a picture yet.**
+- The giant's chin tuft is gone; a beard looks out from under his jaw, the same fur as his back (`his-beard-and-his-back.jpg`).
 - He is caught 640 px under his last place, so nobody falls for long from the tall tree.
 
 ## Length (on the engine, 48 plays, all won)
@@ -21,7 +21,7 @@ Toy: `python3 tools/testlink/build.py --toy w82` (it opens the level; "The heart
 **The very quickest hand on the plain way is 2 to 4 s under two minutes.**
 
 ## By touch: four whole plays, all won, no fall, no page error
-Upright 126 s, sideways 144 s with the find (just before the last change: the two eyes moved over the door, the door behind the tapir); on this version upright 139 s with the find, Easy sideways 151 s.
+Upright 126 s, sideways 144 s with the find (just before the last change: the two eyes moved over the door, the door behind the tapir); after it upright 139 s with the find, Easy sideways 151 s. Since then only the beard was drawn again, nothing in the rules.
 
 ## Found and mended on the way
 - A dead end in the tree: he woke at a turn's first flower, fell, and the tapir lay on the one bough he needed, out of reach. One more small bough in each turn.

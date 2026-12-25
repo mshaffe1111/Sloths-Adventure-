@@ -420,6 +420,8 @@ export class DreamPiece implements StagePiece {
     // (WHERE HIS BACK HOLDS, IT IS SEEN: a mane in soft rolls down from his head, behind the picture of him; and a tuft at his chin, by the ledge that catches. Never points: those are thorns)
     const rolls: Array<[number, number, number]> = [], B = H.back ?? [];
     for (let k = 1; k < B.length; k++) { const [x0, y0] = B[k - 1], [x1, y1] = B[k], n = Math.max(1, Math.round(Math.hypot(x1 - x0, y1 - y0) / 34)); for (let j = 0; j < n; j++) { const u = (j + 0.5) / n; rolls.push([x0 + (x1 - x0) * u + 8, y0 + (y1 - y0) * u - 22, 30 + 4 * ((j + k) % 2)]); } }
+    // (and a beard, that looks out from under his jaw where the ledge ends: his own, behind his face)
+    if (H.lip) for (const [dx, dy, r] of [[112, -22, 17], [96, 6, 22], [70, 34, 25], [36, 58, 27], [-4, 76, 27], [-46, 86, 26], [-88, 88, 24]] as const) rolls.push([H.lip[0] + dx, H.lip[1] + dy, r]);
     if (B.length) {
       c.fillStyle = '#5e3319'; c.beginPath(); for (const [x, y, r] of rolls) { c.moveTo(x + r + 4, y); c.arc(x, y, r + 4, 0, 7); } c.fill();
       c.fillStyle = '#c17b3f'; c.beginPath(); for (const [x, y, r] of rolls) { c.moveTo(x + r, y); c.arc(x, y, r, 0, 7); } c.fill();
@@ -445,8 +447,6 @@ export class DreamPiece implements StagePiece {
       }
       c.fillStyle = 'rgba(94, 52, 26, 0.55)'; c.beginPath(); c.roundRect(q[0] - 4, y + 3, q[2] + 8, 22, 11); c.fill(); c.fillStyle = 'rgba(255, 238, 200, 0.92)'; c.beginPath(); c.roundRect(q[0], y, q[2], 10, 5); c.fill();
     });
-    // (a beard along his jaw, soft, down to where the ledge ends: there it holds him)
-    if (H.lip) for (const [f, g] of [['#5e3319', 4], ['#e9c79a', 0]] as const) { c.fillStyle = f; c.beginPath(); for (let k = 0; k < 8; k++) { const u = k / 7, x = H.lip[0] + 34 - 150 * u, y = H.lip[1] - 34 + 74 * Math.sin(u * 1.75), r = 15 + 7 * Math.sin(u * Math.PI); c.moveTo(x + r + g, y); c.arc(x, y, r + g, 0, 7); } c.fill(); }
     const ex = H.x + HILL.eye[0] * H.k, ey = H.y + HILL.eye[1] * H.k, up = this.lifted() / 74, L = H.lid;
     if (up > 0) {
       c.fillStyle = '#4a2c1c'; c.beginPath(); c.ellipse(ex, ey + 14, 92, 14 + 66 * up, 0, 0, 7); c.fill();
