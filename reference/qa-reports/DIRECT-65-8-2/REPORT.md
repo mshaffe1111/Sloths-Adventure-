@@ -54,3 +54,15 @@ The full test suite, the slow performance gates, a phone, the sounds by ear, how
 - **The choice of the two fruits may not be felt as one.** The high fruit is next to where he falls asleep, and the tapir comes past it on its way to him: who stands and waits gets the high way without having chosen. The low fruit cannot be seen from there upright.
 - Leading it wrong costs only a few seconds. That is kind, but it may be too little to make him think.
 - When its nose goes up he may be in the middle of a hop, with his eyes on where he lands.
+
+---
+# After W8-PITCH-2 (10:54 PM ET)
+**Still nobody has played it.** Pictures: `no-way-over-it-the-flower-calls-the-door.jpg` (he was put in these places by a script; in the second and third his hanging pose is left over from that).
+1. **Awake nobody gets over the tapir in the trunk any more.** Before: 20 of 30 tries did, his feet up to 55 px in the rock. Now 0 of 30 on the engine, and none by touch from the front, upright and sideways. Thick rock stops his head as it is drawn.
+2. In the pit without his step, the flower over it opens wide and shuts while the tapir is far off. A test takes that way out.
+3. No pocket between the tapir and the high wall: he stands at the end of its back.
+4. The words come at 4.3 s, not 4: a test asks that the petals have been open in less than half that time.
+5. On the giant a ledge halfway up catches whoever misses his eyelid from the last step. Who walks off the step before that one still falls most of the way.
+6. The door is in the picture when he wakes under the beetle, upright too.
+
+The whole road again by touch on this version: upright 88 s with the find, sideways 91 s, no fall, no page error. On the engine 68 plays, all won: 77 to 80 s for a hand that knows it, 82 to 116 s ordinary, 92 to 103 s Easy; an ordinary hand misses at the leaps in 12 of 36 plays. 92 lost hands: all got to the end.

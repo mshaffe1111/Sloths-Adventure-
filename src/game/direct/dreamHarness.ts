@@ -55,7 +55,7 @@ const ROAD: DreamRow = {
   mist: 1450,
   hill: {
     x: HX, y: HY, k: K,
-    boughs: [[6230 + FAR, 500, 1500, 400], on(98, 143, 190), on(84, 131, 170), on(68, 119, 170), on(52, 107, 170), on(39, 95, 170), on(31, 83, 170), /* his hip: who slips off his back lands here, and not at his feet */ on(17, 116, 214), on(36, 71, 170), on(50, 59, 170), on(64, 45, 160)],
+    boughs: [[6230 + FAR, 500, 1500, 400], on(98, 143, 190), on(84, 131, 170), on(68, 119, 170), on(52, 107, 170), on(39, 95, 170), on(31, 83, 170), /* his hip: who slips off his back lands here, and not at his feet */ on(17, 116, 214), /* and who misses his eyelid, here, halfway */ on(92, 66, 190), on(36, 71, 170), on(50, 59, 170), on(64, 45, 160)],
     lid: on(98, 31, 170), wakes: [7110 + FAR, 400],
   },
 };

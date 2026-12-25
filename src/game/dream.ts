@@ -45,8 +45,8 @@ export const DREAM = {
   /** both thumbs off this long: the very first flower, and from the second on (s). Ruled 12-24 */
   first: 2, then: 1.2, quick: 1, /** on Easy that much longer: time to put a thumb back */ easy: 1.4,
   /** A THUMB ON THE GLASS: the flower says it, with its petals, and nothing else is drawn (the lead, 12-24; before, a ring grew out of it and fell back, again and again). They close round him as he takes hold (s), and
-   *  then they open, slowly, and stand open: it is time. Only after `words` s of it, words (ruled 12-24) */
-  asks: { closes: 0.45, shut: 0.75, opens: 0.9, words: 6 },
+   *  then they open, slowly, and stand open: it is time. Only after `words` s of it, words (ruled 12-24; W8-PITCH-2: "perhaps 4") */
+  asks: { closes: 0.45, shut: 0.75, opens: 0.9, words: 4.3 },
   /** a thumb back: the other world is in the flower again (s) */
   back: 0.2,
   /** from its head to his feet (px); caught within this far across, up and down */

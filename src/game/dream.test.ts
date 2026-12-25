@@ -91,6 +91,14 @@ test('in the pit before the high wall without his step: two flicks up to the flo
   t.run(2.5); t.h.hangs = { i, t: 0, bend: 0 }; t.run(1.4);
   assert.ok(world() === 'awake' && Math.abs(t.h.tapir!.x - 3372) < 60, `${world()} ${t.h.tapir!.x}`);
 });
+test('between the tapir and the high wall there is no pocket: he runs right off its back, and stands at its end', () => {
+  const t = toy('road'), W = t.h as unknown as { set(host: unknown, w: string): void };
+  t.h.hangs = null; t.h.doors = 5; t.h.may = () => false; Object.assign(t.h.tapir!, { x: 3372, y: 1800 }); W.set(t.sim.e, 'awake');
+  t.sim.stand(3372, 1800 - TAPIR.h);
+  for (let i = 0; i < 60; i++) { t.sim.frame({ right: true }); assert.ok(t.sim.p.y < 1800 - TAPIR.h + 8, `${t.sim.p.x} ${t.sim.p.y}`); }
+  for (let f = 0; f < 45; f++) t.sim.frame({ right: true, press: f === 0 || f === 10, jump: f < 9 || (f >= 10 && f < 20) });
+  assert.ok(t.sim.p.y <= 1560 && t.sim.p.x > 3500, `from its end he does not get up: ${t.sim.p.x} ${t.sim.p.y}`);
+});
 test('the flower he has just woken from leaves him alone till he has stood on something other than the tapir under it', () => {
   const t = toy('road'), i = 3, q = t.h.row.blooms[i];
   t.h.doors = 2;
@@ -130,6 +138,17 @@ test('up on his own eyelid it opens, and he is awake by the door; the door is no
   t.sim.stand(l[0] + l[2] / 2, l[1]);
   t.run(4);
   assert.ok(world() === 'awake' && exit() === door && t.sim.p.grounded, `${t.h.world} ${exit()}`);
+});
+test('who misses his eyelid from the last step lands halfway down, and gets up again from there', () => {
+  for (const [x, flick] of [[11955, false], [11955, true], [12000, false]] as const) {
+    const t = toy('hill'); t.run(3); t.sim.stand(x, 664);
+    let air = false;
+    for (let i = 0; i < 90 && !(air && t.sim.p.grounded); i++) { t.sim.frame({ right: true, press: flick && i === 0, jump: flick && i < 9 }); if (!t.sim.p.grounded) air = true; }
+    assert.ok(t.sim.p.grounded && t.sim.p.y < 830 && t.sim.p.y > 770, `from ${x}: ${t.sim.p.x.toFixed(0)} ${t.sim.p.y.toFixed(0)}`);
+    t.sim.stand(12060, t.sim.p.y);
+    for (let i = 0; i < 60 && !(i > 12 && t.sim.p.grounded); i++) t.sim.frame({ left: t.sim.p.x > 11990, press: i === 0 || i === 10, jump: i < 9 || (i >= 10 && i < 20) });
+    assert.ok(t.sim.p.grounded && Math.abs(t.sim.p.y - 664) < 25, `not up again: ${t.sim.p.x.toFixed(0)} ${t.sim.p.y.toFixed(0)}`);
+  }
 });
 test('no pit: from the twig under the wrong flower, the tapir far off, he hops back up to the ledge; Easy has neither the flower nor the twig', () => {
   const t = toy('road'), twig = t.h.row.awake.find((q) => q[0] === 4030)!, ledge = t.h.row.awake.find((q) => q[0] === 3500)!;

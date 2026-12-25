@@ -214,7 +214,7 @@ export class DreamPiece implements StagePiece {
     // (as near as the next step lets it be: he must see where he will land, and no more. ruled 12-24)
     const h = this.hangs, w = h && (this.off > 0 || h.t < 0.4) ? this.to(h.i) : this.world, w1 = w === 'hill' ? 'awake' : w, y = h ? b[h.i].y + 130 : p.y;
     // (its nose goes up, and it goes for the fruit: that is seen, it and he and what is right before him; upright it was off the left edge)
-    const t = this.tapir, nose = this.world === 'dream' && !h && t && (this.scent || this.bites < 0.8) && Math.abs(p.x - t.x) < 480 && Math.abs(p.y - t.y) < 330, x1 = this.ahead(w1, p.x, y, host);
+    const t = this.tapir, nose = this.world === 'dream' && !h && t && (this.scent || this.bites < 0.8) && Math.abs(p.x - t.x) < 480 && Math.abs(p.y - t.y) < 330, door = this.woke && this.world === 'awake' && this.out[0] > p.x && this.out[0] - p.x < 540 ? this.out[0] + 70 : 0, /* (awake for good: the door is in the picture) */ x1 = Math.max(door, this.ahead(w1, p.x, y, host));
     if (nose) { host.frame({ x0: Math.min(p.x - 105, t.x - 100), x1: Math.max(t.x + 130, Math.min(x1, p.x + 130)), y0: Math.min(y - 250, t.y - 190), y1: Math.max(y + 130, t.y + 30), foot: 0.72, wide: 1.64, rate: 5 }); return; }
     host.frame({ x0: p.x - 105, x1, y0: y - 250, y1: y + 175, foot: 0.72, wide: 1.64, rate: 1.7 });
   }
@@ -362,7 +362,7 @@ export class DreamPiece implements StagePiece {
     for (const q of this.boughs(w === 'awake' ? 'dream' : 'awake')) if (seen(q)) { const h = q[3] ?? DREAM.bough, d = 3 + 2.5 * br; c.beginPath(); c.roundRect(q[0] + d, q[1] + d, q[2] - 2 * d, Math.min(h, 1400) - 2 * d, 9); c.stroke(); }
     c.restore();
   }
-  /** a thumb that has hung there a while and does not know: two words, by the flower (6 s; ruled 12-24) */
+  /** a thumb that has hung there a while and does not know: two words, by the flower (4.3 s) */
   private word(c: Ctx) {
     const h = this.hangs;
     if (!h || this.off > 0 || h.t < DREAM.asks.words) return;
@@ -420,6 +420,12 @@ export class DreamPiece implements StagePiece {
     const T = this.tapir, W = TAPIR.w / 2 + H;
     if (this.world === 'awake' && !this.hangs && T && !this.plat(host, this.row.tapirId!).broken && Math.abs(p.x - T.x) < W && p.y <= T.y + 4 && [...this.row.both, ...this.row.awake].some((q) => { const low = q[1] + (q[3] ?? 0); return !!q[3] && T.x > q[0] - 60 && T.x < q[0] + q[2] + 60 && low <= T.y - TAPIR.h + 4 && low > T.y - TAPIR.h - TALL && p.y > low; })) {
       p.x = T.x + (Math.sign((was?.x ?? p.x) - T.x) || -1) * W; p.vx = 0; if (p.grounded && p.y < T.y - 4) { p.grounded = false; p.vy = Math.max(60, p.vy); }
+    }
+    // (a pocket between it and a wall, just wide enough to drop into: he does not, he stands at the end of its back)
+    if (this.world === 'awake' && !this.hangs && T && !this.plat(host, this.row.tapirId!).broken && p.y > T.y - TAPIR.h && p.y < T.y + 4) for (const d of [1, -1]) {
+      const end = T.x + (d * TAPIR.w) / 2, out = (p.x - end) * d; if (out < 0 || out > 80) continue;
+      const wall = [...this.row.both, ...this.row.awake].some((q) => { const g = ((d > 0 ? q[0] : q[0] + q[2]) - end) * d; return g > 2 * H - 14 && g < 80 && g > out - H && q[1] < T.y - TAPIR.h - 20 && q[1] + (q[3] ?? DREAM.bough) > T.y - 20; });
+      if (wall) Object.assign(p, { x: end - 4 * d, y: T.y - TAPIR.h, vy: Math.max(0, p.vy) });
     }
     this.stoodAt = { x: p.x, y: p.y };
   }
