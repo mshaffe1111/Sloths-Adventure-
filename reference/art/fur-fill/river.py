@@ -1,6 +1,7 @@
 """python3 reference/art/fur-fill/river.py: writes src/assets/props/w2-mend.webp and src/game/w2MendData.ts: World 2's pieces that the cutting spoiled, put right without touching their sheet (w2-props.webp; the lead's order, 12-25; ENG-W6MUD).
 lantern  WHOLE: the same paint without the grey disc of its paper, nor the three grey scraps in its hook and ring. The disc is every px like it that hangs together with the open air; the outline's own soft px beside it become clear dark line.
-         What lies between the lamp's frame and its glass stays: that is its glass."""
+         What lies between the lamp's frame and its glass stays: that is its glass.
+door     UNDER: fifteen stones of its ring had their pale middle cut out. Each hole is filled from the stone's own paint all round it (its light upper and dark lower side run into each other), the outlines left out."""
 import re
 import numpy as np
 from PIL import Image
@@ -18,7 +19,18 @@ def lantern(c):
     lab, k = nd.label(q[:, :, 3] >= 128); big = np.isin(lab, [i for i in range(1, k + 1) if (lab == i).sum() > 200]); q[~nd.binary_dilation(big, np.ones((3, 3)))] = 0; halo = nd.binary_dilation(out, np.ones((3, 3)), iterations=2) & (q[:, :, 3] < 128) & ((q[:, :, :3].astype(int) @ np.array([3, 6, 1])) > 600); q[halo] = 0
     print('lantern: px cleared', int(out.sum()), 'soft', int(soft.sum())); return q, 0, 0, True
 
-RECIPES = {'lantern': lantern}
+def door(c):
+    a = c[:, :, 3].astype(int); rgb = c[:, :, :3].astype(float); H, W = a.shape; lum = rgb @ np.array([.3, .6, .1]); lab, k = nd.label(np.pad(a < 200, 1, constant_values=True)); air = lab[0, 0]; lab = lab[1:-1, 1:-1]; q = np.zeros((H, W, 4), np.uint8); n = 0
+    for i in range(1, k + 1):
+        m = lab == i
+        if i == air or m.sum() < 30: continue
+        n += 1; ys, xs = np.where(m); y0, x0, y1, x1 = max(0, ys.min() - 8), max(0, xs.min() - 8), ys.max() + 9, xs.max() + 9; s = (slice(y0, y1), slice(x0, x1)); h = m[s]
+        fix = nd.binary_dilation(h, np.ones((3, 3)), iterations=4) & ~h & (a[s] >= 250) & (lum[s] > 92); idx = nd.distance_transform_edt(~fix, return_distances=False, return_indices=True); f = rgb[s][idx[0], idx[1]]
+        for _ in range(500): g = np.stack([nd.uniform_filter(f[:, :, z], 3) for z in range(3)], 2); f = np.where(fix[:, :, None], rgb[s], g)
+        lay = nd.binary_dilation(h, np.ones((3, 3)), iterations=2) & (nd.binary_dilation(h, np.ones((3, 3))) | (a[s] >= 200)); q[s][lay] = np.c_[f[lay], np.full(lay.sum(), 255)].clip(0, 255).round().astype(np.uint8)
+    ys, xs = np.where(q[:, :, 3] > 0); y0, x0 = int(ys.min()), int(xs.min()); print('door:', n, 'stones'); return q[y0:ys.max() + 1, x0:xs.max() + 1], x0, y0, False
+
+RECIPES = {'lantern': lantern, 'door': door}
 
 def main():
     A = np.array(Image.open('src/assets/props/w2-props.webp').convert('RGBA')); T = open('src/game/w2PropsData.ts').read(); F = {m[0]: tuple(map(int, m[1:])) for m in re.findall(r'(\w+): \{ x: (\d+), y: (\d+), w: (\d+), h: (\d+)', T)}; cut = []
