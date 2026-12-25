@@ -111,7 +111,7 @@ export function drawFace(c: G, i: number, x: number, y: number, dir: number) {
 /** Dot on her feet, asleep, foot at (x, y) (in the picture she looks to the left) */
 export function drawDotAsleep(c: G, x: number, y: number, dir: number) { c.save(); c.translate(x, y); if (dir > 0) c.scale(-1, 1); put(c, 'dot', 0, 0); c.restore(); }
 
-export type HamFace = 'look' | 'oh' | 'gasp' | 'smile';
+export type HamFace = 'look' | /** nobody is on him */ 'soft' | 'oh' | 'gasp' | 'smile';
 /** POKEY AS THE HAMMOCK, belly up over a gap from `x0` to `x1` whose edges are at `y`: his body in slices along his belly's own line, so that it bends and gives as he does. One foot over the edge, one
  *  under it, a paw over the other edge. `u` 0..1: how far he is stretched; `full` 0..1: his cheeks; `tilt`: his head */
 export function drawHammock(c: G, x0: number, x1: number, y: number, line: (x: number) => number, u: number, face: HamFace, full = 0, tilt = 0) {

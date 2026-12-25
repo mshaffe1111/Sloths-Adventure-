@@ -24,13 +24,13 @@ test('gray as ever for whoever does not ask: the page, the fixture, the world it
   assert.ok(!readFileSync(new URL('../toy/SleepwalkToyApp.tsx', import.meta.url), 'utf8').includes('ainted'));
 });
 test('every part the painter asks for is in the picture, inside it, and as big as it should be beside him', () => {
-  const at = AT as unknown as Record<string, number[]>, need = ['dot', 'tree', 'bark', 'trunk', 'riml0', 'riml1', 'rimr0', 'rimr1', 'nest', 'knot', 'stump', 'post', 'float', 'bush', ...[0, 1, 2, 3, 4].map((n) => `leaf${n}`), ...[0, 1, 2].map((n) => `step${n}`), '2a', '2c', ...[0, 1, 3, 4, 5, 6].flatMap((n) => ['a', 'b', 'c', 's'].map((p) => `${n}${p}`)), 'ham', 'hama', ...['look', 'oh', 'gasp', 'smile'].map((f) => `ham${f}`), 'curl', ...[0, 1, 2, 3, 4].map((n) => `yawn${n}`)];
+  const at = AT as unknown as Record<string, number[]>, need = ['dot', 'tree', 'bark', 'trunk', 'riml0', 'riml1', 'rimr0', 'rimr1', 'nest', 'knot', 'stump', 'post', 'float', 'bush', ...[0, 1, 2, 3, 4].map((n) => `leaf${n}`), ...[0, 1, 2].map((n) => `step${n}`), '2a', '2c', ...[0, 1, 3, 4, 5, 6].flatMap((n) => ['a', 'b', 'c', 's'].map((p) => `${n}${p}`)), 'ham', 'hama', ...['look', 'soft', 'oh', 'gasp', 'smile'].map((f) => `ham${f}`), 'curl', ...[0, 1, 2, 3, 4].map((n) => `yawn${n}`)];
   for (const n of need) { const p = at[n]; assert.ok(p, n); assert.ok(p[0] >= 0 && p[1] >= 0 && p[2] > 0 && p[3] > 0 && p[0] + p[2] <= 1536 && p[1] + p[3] <= 1900, n); } assert.deepEqual(Object.keys(at).sort(), [...need].sort());
   for (const n of [0, 1, 3, 4, 5, 6]) for (const f of ['a', 'b']) { const p = at[`${n}${f}`], foot = p[5] + p[7]; assert.ok(p[7] > 40 && p[7] < 62, `${n}${f} ${p[7]}`); assert.ok(foot > -1 && foot < 4, `${n}${f}: its foot ${foot}`); }
 });
 test('the hammock is Pokey, and at his size: his head as wide on every face, his yawn as tall as he stands (89), and no strand hangs before the picture where his creeper does', () => {
   const at = AT as unknown as Record<string, number[]>;
-  for (const f of ['look', 'oh', 'gasp', 'smile']) assert.ok(Math.abs(at[`ham${f}`][6] - 42) < 2 && at[`ham${f}`][7] > 38 && at[`ham${f}`][7] < 43, f);
+  for (const f of ['look', 'soft', 'oh', 'gasp', 'smile']) assert.ok(Math.abs(at[`ham${f}`][6] - 42) < 2 && at[`ham${f}`][7] > 38 && at[`ham${f}`][7] < 43, f);
   for (const n of [0, 1, 2, 3, 4]) { const p = at[`yawn${n}`]; assert.ok(p[7] > 80 && p[7] < 98 && Math.abs(p[5] + p[7]) < 3, `yawn${n} ${p[7]} ${p[5] + p[7]}`); }
   assert.equal(new SleepwalkPiece(sleepPainted('level').sleepwalk!, false).noStrands, true); assert.equal(new SleepwalkPiece(sleepLayout('level').sleepwalk!, false).noStrands, undefined);
 });
