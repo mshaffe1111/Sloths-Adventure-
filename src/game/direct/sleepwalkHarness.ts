@@ -94,3 +94,14 @@ function levelLayout(): DirectLayout {
   const all = boxes(floors, land.height); // (upstairs the ground is still there under him, and its gaps hold him as before)
   return { ...land, sleepwalk: { ...L, boxes: all, ground: { ...L.ground!, up: { ...T, boxes: all, gaps: [...T.gaps, ...L.gaps], ends: [...T.ends!, { x: tip, y: top, dir: 1 }] } } }, spawn: { x: side - 45, floor: top }, beats: [{ name: 'they have walked off, and home again', x0: 0, x1: land.width, floors, climbs: [{ x: tip - 20, top: top + 4, bottom: foot - 190 }] }] };
 }
+/** the same in its own paint (sleepArt.ts): the engine paints the ground and the night, the piece the tree and whoever is on it. Not one floor stands elsewhere; behind the last tree, where nobody comes, the bank goes on */
+export function sleepPainted(way: SleepWay = 'tree', s: Setting = 'normal'): DirectLayout {
+  const { gray: _, ...L } = sleepLayout(way, s), row = L.sleepwalk!, up = row.ground?.up;
+  return { ...L, sleepwalk: { ...row, painted: true, ...(up ? { ground: { ...row.ground!, up: { ...up, painted: true } } } : {}) }, beats: L.beats.map((b) => ({ ...b, floors: b.floors?.map((f) => (f.thin === 24 || f.x1 - f.x0 < 30 ? { ...f, kit: true as const } : f)).concat(row.ground ? [stone(Math.max(...row.boxes.map((q) => q.x1)), L.width, row.ground.home.y)] : []), /* (the liana hangs from the bough's end) */ climbs: b.climbs?.map((q) => ({ ...q, hung: q.x + 20 })) })) };
+}
+/** THE BUILDER'S SWITCH, in the address and in no menu: `?fixture=sleepwalk&paint`, and `&way=level` for another part of the toy */
+export function sleepFixture(s: Setting): DirectLayout {
+  const q = typeof location === 'undefined' ? null : new URLSearchParams(location.search), way = (q?.get('way') ?? 'tree') as SleepWay; return q?.has('paint') ? sleepPainted(way, s) : sleepLayout(way, s);
+}
+/** whose world it borrows: in its own paint the night it belongs to */
+export const SLEEP_FROM = typeof location !== 'undefined' && new URLSearchParams(location.search).has('paint') ? '8-7' : '7-1';

@@ -1,27 +1,26 @@
 # 8-7 in paint: the still, and what to buy (ENG-W6HERD, Thu 12-24, for the lead)
 **The seven are the little ones he once brought home, and now they walk over him in their sleep:** two ducklings, two otters, two capybaras (2-3), and the pangolin pup (3-9), the smallest. Dot is the eighth. (The lead, 10:04 PM; it replaces the baby sloths.)
 
-## The still, made only of pictures we own ($0, nothing generated)
-`reference/art/w8-sleepers/`: `still-upright.jpg` and `still-sideways.jpg` (gray beside painted, real play, the size it has on the phone), `on-the-steps.jpg`, `the-end.jpg`, `the-seven.jpg` (all their poses), `no-rim-and-rim.jpg`. It is the toy itself, played by real touches, with other paint put over it in the browser; neither the toy nor the game has changed.
+## In the toy, in paint ($0, nothing generated)
+**All of 8-7 plays in its own paint, behind the builder's switch:** `npx vite --port 4712`, then in the address `?fixture=sleepwalk&paint`, and `&way=level` for the whole round. It is in no menu, and Matt's page stays gray and does not load the picture. **The only gray thing left is Pokey as the hammock** (also bending over them, rolling, and over the rim of the nest).
+- **One picture,** `src/assets/w8/sleepers.webp` (292 KB, catalog row `w8#sleepers`), put together by `reference/art/w8-sleepers/sleepers.py`; painted by `src/game/sleepArt.ts`. The engine paints the night, the banks and the creeper itself, as on every World 8 level.
+- **The paint moves no floor:** `sleepPaint.test.ts` holds it for all eight parts of the toy. (One bank more, behind the last tree, where nobody comes.)
+- Look: `reference/art/w8-sleepers/still-upright.jpg`, `still-sideways.jpg`, `in-the-nest.jpg`, `the-seven.jpg` (the whole picture).
 
-**Do they stay apart in the dark, at phone size?**
-- **On the boughs, over his tummy and in the nest: yes,** all seven, both ways up. Four outlines and six colors do more than seven tints did.
-- **On the steps: yes,** also with all seven on one stair, though there they hang close (`on-the-steps.jpg`). In the gray the two of a pair hang 22 px apart; the painted ones need 30, the pup 6 more. That is a number in the drawing, not in the rule.
-- **The otters need a thin rim of moonlight,** dark brown on a dark trunk: by hand.
-
-**How each thing was got**
 | | From | How |
 |---|---|---|
-| Walking asleep | 2-3's walking frames, 3-9's pup | an eyelid; one of a kind has a cap, the other a blanket; the striped cap is the pup's alone |
-| Climbing | 2-3's *paddling* frames, the pup's standing one | turned nose up: stretched out, their arms ahead, they climb. Drawn from behind by hand they looked like paper dolls; that is out |
-| Sitting asleep | the little ones who sit in the reeds in 2-8 | an eyelid: they look cross in their sleep |
-| Dot on foot, asleep | her perched picture | an eyelid |
-| Boughs | one bough of the World 8 kit | each length is one whole bough: its own two ends, the bark runs on between them, the leaves sit somewhere else each time |
-| Trunk | the World 8 trunk | up out of the picture; its rim runs on from top to foot, lit where it is a wall, in the shade where he can go in and out |
-| Steps | the World 8 shelf fungus | grown out of the bark, two and two |
-| Their doors | the hole of the hollow tree | its frame runs out into the trunk |
+| Walking asleep | 2-3's walking frames, 3-9's pup | eyes one soft arc, the duckling's beak shut; one of a kind has a cap, the other a blanket; the striped cap is the pup's alone; a thin rim of moonlight round each, or the brown ones go under in the dark trunk |
+| Climbing | 2-3's *paddling* frames, the pup's standing one | turned nose up, their arms ahead |
+| Sitting asleep | the little ones who sit in the reeds in 2-8 | brows and frown painted out |
+| Dot | her perched picture asleep, her flying frames awake | an eyelid |
+| Boughs | the World 8 kit | each length one whole bough: its own two ends, its leaves somewhere else each time |
+| Trunk | the World 8 trunk | up out of the picture; lit where it is a wall, in the shade where he can go in and out |
+| Steps | the World 8 shelf fungus | three shapes, two sizes, always just where a foot goes |
+| Their doors | the hole of the hollow tree | a knothole with a hard lip of bark, lit as the trunk is |
+| Nest | the World 8 nest | they lie in it, its rim over them |
+| Pond, stump, post, bush, leaf | the World 8 kit; the water by code | the water runs in under the banks |
 
-**Still gray or rough in it:** Pokey as the bridge. Their mouths are open or smiling when they walk. The "z" is dark ink and is lost at night: it has to be light. The seam between the ground's edge and its wall. Only the tree is dressed, not the ground half.
+**Not good yet:** held upright the game darkens the edges of the picture, on every World 8 level; here the little ones are high in it and lose some light. The last tree has a tuft of bank hanging at its top. The bush is a heap of the bough's own leaves. 30 frames a second on a phone is not measured.
 
 ## What to buy, picture by picture
 Price: my sum from `HF-SPEND.md` (12-1: about 85 s a take, about $0.046 a minute, so about 6.5 cents a take, and 18 cents to start a machine). Four takes a picture, six for the first. From Matt's own Gemini sheets the same list costs no Hugging Face money.
@@ -44,5 +43,3 @@ With a third done twice: about $4 for what is needed, $7.50 for everything. The 
 **Not to buy:** the otter first, as I had it: walking, climbing and sitting asleep we have. Nor caps, blankets, eyelids, rims, squashing (the code does it), nest, boughs, trunk, steps, doors, ground, night, the leaf that catches them, Dot.
 
 **If the hammock can only be had as one stiff picture,** I would rather draw it by code in his colors than give up the bending: the whole level hangs on it.
-
-To make the still again (from the repo's root): `python3 reference/art/w8-sleepers/lids.py <a>`, `python3 reference/art/w8-sleepers/still.py <a> <b>.js`, `python3 tools/testlink/build.py --toy w87`, `npx tsx tools/testlink/sleepplay.mjs <out> --way tree --shots --every 0.5 --sharp 2 --with <b>.js`.

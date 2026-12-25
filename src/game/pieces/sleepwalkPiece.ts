@@ -4,6 +4,8 @@ import { sound } from '../audio.ts';
 import { PHYS } from '../physics.ts';
 import { GroundWalk, SMALL } from '../sleepGround.ts';
 import { belly, BRIDGE, Sleepwalk, WALK, type Gap, type Walker } from '../sleepwalk.ts';
+import { bedOf, drawDotAsleep, drawFace, drawNest, drawNestFront, drawPond, drawSleeper, drawThing, drawTree, drawTrunk, loadSleepers, stepsOf, type Pose } from '../sleepArt.ts';
+import { drawDotFrame, flyFrame, warmDot } from '../dotSprite.ts';
 import { stayAwake } from '../heroClips.ts';
 import { drawHeroSloth } from '../vectorArt.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
@@ -14,12 +16,17 @@ type G = CanvasRenderingContext2D;
 const /** he lets go on the spot: times a jump's speed */ LET = 0.66, /** a lean waits so long for the other thumb's flick (s) */ LEAN = 0.36, /** and so long after he has let go the flick still counts (s) */ LATE = 0.7, /** the small one slips over: so long the hole is to be seen, slowed (s) */ SLIP = 1.3, SIGN = 1.5, /** and if his thumb has not moved for so long, the picture comes in the lights' place (s) */ LEAD = 4;
 /** his spring from one bridge to the one over it: times a jump's speed, for 140 px and a little */
 const NUMBER = ['', 'One.', 'Two.', 'Three.', 'Four...', 'Fi...ve......'], /** and again at their door, a word a head */ HOME = ['', 'One.', 'Two.', 'Three.', 'Four.', 'Five.', 'Six.', 'Seven.'], /** from one word to the next (s) */ WORD = 0.42, /** they go in at the door: from one to the next, and how long each (s) */ IN = [0.09, 0.4], SPRING = 1.32, /** the little ones are drawn so much larger than they are to walk among: upright they were 20 px on a phone */ BIG = 1.25, /** to the other gap on the same floor */ HOP = 1.05;
+/** by night: their prints, and a z */
+const PRINT = 'rgba(206,224,255,.5)', MOON = '#d6e6ff';
 const dot = (c: G, x: number, y: number, r: number, f: string, ry = r) => { c.fillStyle = f; c.beginPath(); c.ellipse(x, y, r, ry, 0, 0, 7); c.fill(); };
 
 export class SleepwalkPiece implements StagePiece {
-  readonly kind = 'sleepwalk'; readonly layers: readonly PieceLayer[] = ['world', 'front'];
+  readonly kind = 'sleepwalk'; readonly layers: readonly PieceLayer[];
   run: Sleepwalk; /** the way his thumb already pushed when he came into the gap (0: let go since); how fast he flies to the gap he is off to (px/s) */ private came = 0; private fly = 0; /** the way his thumb pushed when he flew off */ private flew = 0; /** he let go by a lean alone, with a gap a floor up on that side: a flick that comes later still takes him there (which gap he left, the way, since when, how many jumps he had left) */ private late?: { from: number; dir: number; t: number; left: number }; /** since when his thumb leans to one side, while he hangs (-1: it does not) */ private leans = -1; /** he stood on a floor the step before */ private stood = false; /** s into the lullaby, from when the last of them is in bed (-1: not yet) */ private sung = -1; /** how many stand against him, one behind the other */ private bumps = 0; /** which ways off a bridge he has gone once: till then the way he needs is shown */ private readonly done = { up: false, side: false, down: false, wall: false }; /** lights on their way from him to where he is needed: each flies straight there, wherever he goes meanwhile */ private lights: Array<{ x: number; y: number; tx: number; ty: number; t: number; secs: number }> = []; private spark = 0; /** notes yet to come */ private after: Array<{ t: number; semi: number }> = []; /** s till they mumble again */ private mumble = 0;
-  constructor(readonly root: Sleepwalk['row'], easy: boolean) { this.run = this.fresh(easy); }
+  constructor(readonly root: Sleepwalk['row'], easy: boolean) { this.run = this.fresh(easy); this.layers = root.painted ? ['under', 'world', 'front', 'glow'] : ['world', 'front']; if (root.painted) { loadSleepers(); warmDot(); } }
+  /** where he is: Dot looks at him */ private himX = 0;
+  /** its own paint, once the picture is in (sleepArt.ts); until then, and in the gray toy, the gray */
+  private get painted(): boolean { return !!this.root.painted && loadSleepers(); }
   /** (with a tree he begins up in it: it is empty, and he comes down past every floor) */
   private fresh(easy: boolean): Sleepwalk {
     this.land_ = this.root.ground ? new GroundWalk(this.root, easy) : null; this.tree = this.land_ && this.root.ground!.up ? { ...this.land_.upstairs(), n: 0 } : null;
@@ -171,61 +178,79 @@ export class SleepwalkPiece implements StagePiece {
     c.save(); c.lineCap = 'round'; c.strokeStyle = DARK; c.lineWidth = 11; c.beginPath(); c.moveTo(x + s * 8, y - 18); c.quadraticCurveTo(x + s * 22, y - 8, x + s * 14, y - 3); c.stroke(); dot(c, x + s * 2, y - 30 + b, 23, FUR, 25); dot(c, x - s * 5, y - 27 + b, 13, PALE, 16);
     c.beginPath(); c.moveTo(x - s * 6, y - 44 + b); c.quadraticCurveTo(x - s * 24, y - 50, x - s * 30, y - 30); c.stroke(); const hx = x - s * 14, hy = y - 60 + b - yawn * 5; dot(c, hx, hy, 19, FUR); dot(c, hx - s, hy + 1, 15, PALE, 13); for (const k of [-7, 7]) { dot(c, hx + k, hy - 1, 6, DARK, 7); c.strokeStyle = INK; c.lineWidth = 2; c.beginPath(); c.arc(hx + k, hy - 2, 3.4, 0.2, Math.PI - 0.2); c.stroke(); }
     dot(c, hx, hy + 6, 2.4, INK, 1.8); if (yawn > 0) dot(c, hx - s, hy + 11, 4 + 2 * yawn, '#7b3b34', 1.5 + 6 * yawn);
-    if (L.t > 2.1) { const z = (t * 0.7) % 1; c.fillStyle = INK; c.globalAlpha = 1 - z; c.font = `bold ${Math.round(15 + z * 9)}px ${FONT_READ}`; c.textAlign = 'center'; c.fillText('z', hx + s * 20 + z * 8, hy - 18 - z * 20); } c.restore();
+    if (L.t > 2.1) { const z = (t * 0.7) % 1; c.fillStyle = this.root.painted ? MOON : INK; c.globalAlpha = 1 - z; c.font = `bold ${Math.round(15 + z * 9)}px ${FONT_READ}`; c.textAlign = 'center'; c.fillText('z', hx + s * 20 + z * 8, hy - 18 - z * 20); } c.restore();
   }
   draw(c: G, layer: PieceLayer, host: PieceHost) {
-    const r = this.run, ground = this.land_;
+    const r = this.run, ground = this.land_, own = this.painted; this.himX = host.player.x;
+    // (behind the ground: the trunk, and the pond)
+    if (layer === 'under') { if (own) { const row = this.root.ground?.up ?? this.root; drawTrunk(c, row, host.view); for (const w of this.root.ground?.water ?? []) drawPond(c, w.x0, w.x1, w.y, host.t); } return; }
+    // (what is said is read over the dark of the night)
+    if (layer === 'glow') { if (own) { c.save(); c.translate(-host.view.x, -host.view.y); this.said(c, host); this.words(c, host); c.restore(); } return; }
     if (layer === 'world') {
+      if (own) drawTree(c, this.root.ground?.up ?? this.root, host.view);
       if (ground) this.land(c, host, ground);
       const row = this.root.ground?.up ?? (this.root.ground ? null : this.root); if (!row) return; const { nest, dens } = row, R = this.tree?.run ?? r;
-      for (const d of dens) if (!row.meets?.includes(d.y)) { dot(c, d.x, d.y - 24, 30, '#3a3a42', 34); }
+      if (!own) for (const d of dens) if (!row.meets?.includes(d.y)) { dot(c, d.x, d.y - 24, 30, '#3a3a42', 34); }
       // (their way up: pegs in the bark, as small as they are. No vine: he caught hold of it whenever he leapt by)
-      for (const l of row.ladders ?? []) for (let y = l.y0 - 14; y > l.y1 + 4; y -= 16) dot(c, l.x + ((l.x1 ?? l.x) - l.x) * ((l.y0 - y) / (l.y0 - l.y1)) + (Math.round((l.y0 - y) / 16) % 2 ? 6 : -6), y, 7, '#8a7358', 2.6);
-      c.strokeStyle = '#6b5a48'; c.lineWidth = 9; c.beginPath(); c.arc(nest.x, nest.y - 26, 46, 0.15, Math.PI - 0.15); c.stroke();
+      if (!own) for (const l of row.ladders ?? []) for (const q of stepsOf(l)) dot(c, q.x, q.y, 7, '#8a7358', 2.6);
+      if (own) drawNest(c, nest.x, nest.y); else { c.strokeStyle = '#6b5a48'; c.lineWidth = 9; c.beginPath(); c.arc(nest.x, nest.y - 26, 46, 0.15, Math.PI - 0.15); c.stroke(); }
       // (their prints: out of the nest, and over the edge on either side)
-      if (this.root.ground) { c.fillStyle = 'rgba(70,70,84,.55)'; const on = row.boxes.find((b) => b.y === nest.y && nest.x > b.x0 && nest.x < b.x1)!; for (const d of [-1, 1]) for (let x = d < 0 ? on.x0 : on.x1, n = 0; n < 3; n++) for (const [a, b] of [[0, 4], [5, 9]]) { c.beginPath(); c.ellipse(x - d * (2 + a + n * 13), nest.y + b, 3.6, 2, 0, 0, 7); c.fill(); } }
+      if (this.root.ground) { c.fillStyle = own ? PRINT : 'rgba(70,70,84,.55)'; const on = row.boxes.find((b) => b.y === nest.y && nest.x > b.x0 && nest.x < b.x1)!; for (const d of [-1, 1]) for (let x = d < 0 ? on.x0 : on.x1, n = 0; n < 3; n++) for (const [a, b] of [[0, 4], [5, 9]]) { c.beginPath(); c.ellipse(x - d * (2 + a + n * 13), nest.y + b, 3.6, 2, 0, 0, 7); c.fill(); } }
       // (as many hollows in it as there are of them, empty from the start)
-      const slot = (i: number) => [nest.x - 30 + (i % 4) * 20, nest.y - 20 - Math.floor(i / 4) * 15] as const, many = row.dens.reduce((n, d) => n + d.n, 0) + (row.late ?? 0); for (let i = 0; i < many; i++) this.hollow(c, ...slot(i));
-      R.walkers.forEach((w, i) => { if (w.how === 'home' && w.den >= 0) this.head(c, ...slot(i), this.id(i), 0); });
+      const slot = (i: number) => [nest.x - 30 + (i % 4) * 20, nest.y - 20 - Math.floor(i / 4) * 15] as const, many = row.dens.reduce((n, d) => n + d.n, 0) + (row.late ?? 0); if (!own) for (let i = 0; i < many; i++) this.hollow(c, ...slot(i));
+      if (!own) R.walkers.forEach((w, i) => { if (w.how === 'home' && w.den >= 0) this.head(c, ...slot(i), this.id(i), 0); });
+      // (in the nest, not on it: those behind first, then those in front, then its rim)
+      else { R.walkers.map((w, i) => ({ w, k: i < 7 ? i : 6, id: this.id(i) })).filter(({ w }) => w.how === 'home' && w.den >= 0).sort((a, b) => +(b.k >= 4) - +(a.k >= 4)).forEach(({ k, id }) => { const q = bedOf(k); drawFace(c, id, nest.x + q.x, nest.y + q.y, k % 2 ? -1 : 1); }); drawNestFront(c, nest.x, nest.y); }
       // (the last to bed is Dot: she lies on top of them all, and says it in her sleep)
-      if (R.eighth?.how === 'home') { this.bird(c, nest.x, nest.y - 56, 1, 0, false); if (R.eighth.t > WALK.settled) { c.font = `bold 21px ${FONT_READ}`; c.textAlign = 'center'; const say = 'I was counting them.', wide = c.measureText(say).width; c.fillStyle = '#fffdf4'; c.fillRect(nest.x - wide / 2 - 12, nest.y - 128, wide + 24, 34); c.fillStyle = INK; c.fillText(say, nest.x, nest.y - 104); } }
+      if (R.eighth?.how === 'home') { this.bird(c, nest.x, nest.y - 56, 1, 0, false); if (!own) this.said(c, host); }
       return;
     }
     const all = (q: Sleepwalk) => q.walkers.forEach((w, i) => { if (w.den < 0) { if (w.how !== 'home') this.bird(c, w.x, w.y, w.dir, w.way, true, w.teeters ? w.edge : 0); } else if (w.how !== 'home' && !(w.how === 'lost' && w.edge < 0) && !(q instanceof GroundWalk && w === q.rolls) && (w.how !== 'in' || w.slot !== undefined || q.row.dens[w.den].waits)) { const k = w.how === 'in' && w.slot === undefined ? q.walkers.filter((m) => m.den === w.den).indexOf(w) : 0; /* (in their door the first stands, and the others' heads are behind it: all of them are to be seen) */ if (k) this.head(c, w.x + [0, -15, 15, 0][k % 4], w.y - [0, 38, 38, 48][k % 4], q === this.tree?.run ? this.id(i) : i, 0); else { const back = this.looksBack(w); if (back) { c.save(); c.translate(w.x, 0); c.scale(-1, 1); c.translate(-w.x, 0); } this.little(c, w, q === this.tree?.run ? this.id(i) : i, host.t); if (back) { c.restore(); if (this.place(w) === 0) this.wonder(c, w.x - 34, w.y - 52, host.t); } } } }); all(r); if (this.tree && r !== this.tree.run && this.inside > 1) all(this.tree.run); if (this.land_ && r !== this.land_) all(this.land_);
-    for (const l of this.root.ground?.leaves ?? []) for (let k = -2; k <= 2; k++) dot(c, l.x + k * 21, l.y - 66 + Math.abs(k) * 5, 17, k % 2 ? '#7f9a78' : '#6c8a68', 34);
-    if (this.dot) this.count(c, this.dot, host.t, host);
-    // (a row he has touched: "mm?")
-    for (const q of r.stirs) { const own = r.walkers.filter((w) => w.den === q.den), x = own.reduce((n, w) => n + w.x, 0) / own.length, y = own[0].y - 62, u = Math.min(1, q.t * 6); c.save(); c.translate(x, y); c.scale(u, u); c.fillStyle = '#fffdf4'; c.beginPath(); c.ellipse(0, 0, 27, 15, 0, 0, 7); c.fill(); dot(c, -8, 18, 4, '#fffdf4'); c.fillStyle = INK; c.font = `bold 18px ${FONT_READ}`; c.textAlign = 'center'; c.fillText('mm?', 0, 6); c.restore(); }
-    this.sign(c, host);
+    for (const l of this.root.ground?.leaves ?? []) if (own) drawThing(c, 'bush', l.x, l.y + 4, 1.12); else for (let k = -2; k <= 2; k++) dot(c, l.x + k * 21, l.y - 66 + Math.abs(k) * 5, 17, k % 2 ? '#7f9a78' : '#6c8a68', 34);
+    if (!own) this.words(c, host);
     // (asleep on their pegs: a z, which grows; and the moment it is their turn, none)
-    r.walkers.forEach((w) => { if (!w.nap || r.walkers.some((m) => m.den === w.den && m.how === 'climbs' && m.y < w.y)) return; const u = (host.t * 0.7) % 1; c.fillStyle = INK; c.globalAlpha = 1 - u; c.font = `bold ${Math.round(13 + u * 9)}px ${FONT_READ}`; c.textAlign = 'center'; c.fillText('z', w.x + (this.beside_.get(w) ?? 0) + 16 + u * 10, w.y - 40 - u * 22); c.globalAlpha = 1; });
+    // (never where somebody has a word over it already)
+    const word = r.idle > SIGN || r.stirs.length > 0; r.walkers.forEach((w) => { if (!w.nap || (own && word) || r.walkers.some((m) => m.den === w.den && m.how === 'climbs' && m.y < w.y)) return; const u = (host.t * 0.7) % 1; c.fillStyle = own ? MOON : INK; c.globalAlpha = 1 - u; c.font = `bold ${Math.round(13 + u * 9)}px ${FONT_READ}`; c.textAlign = 'center'; c.fillText('z', w.x + (this.beside_.get(w) ?? 0) + 16 + u * 10, w.y - 40 - u * 22); c.globalAlpha = 1; });
   }
   /** what stands on the land: their door, their prints, the stone and the stump, the water; who is home already */
   private land(c: G, host: PieceHost, r: GroundWalk) {
-    const { home, strays, water } = r.row.ground!;
-    for (const w of water ?? []) { c.fillStyle = '#8fb6cf'; c.fillRect(w.x0, w.y, w.x1 - w.x0, 500); c.fillStyle = '#c4dbe8'; c.fillRect(w.x0, w.y, w.x1 - w.x0, 4); }
-    dot(c, home.x - 70, home.y - 46, 50, '#3a3a42', 52);
+    const { home, strays, water } = r.row.ground!, own = this.painted;
+    if (!own) for (const w of water ?? []) { c.fillStyle = '#8fb6cf'; c.fillRect(w.x0, w.y, w.x1 - w.x0, 500); c.fillStyle = '#c4dbe8'; c.fillRect(w.x0, w.y, w.x1 - w.x0, 4); }
+    const T = this.root.ground!.up?.tree, door = own && T ? Math.min(home.x - 70, T.x1 - 54) : home.x - 70; if (own) drawThing(c, 'knot', door, home.y + 2, 1.06); else dot(c, home.x - 70, home.y - 46, 50, '#3a3a42', 52);
     // (their prints: from the door on, over the edges, and at two places off the path)
-    c.fillStyle = 'rgba(70,70,84,.55)'; const print = (x: number, y: number) => { if (r.row.boxes.some((b) => b.y === y && x > b.x0 + 8 && x < b.x1 - 8)) { c.beginPath(); c.ellipse(x, y + 5, 4.5, 2.4, 0, 0, 7); c.fill(); c.beginPath(); c.ellipse(x + 9, y + 9, 4.5, 2.4, 0, 0, 7); c.fill(); } };
+    c.fillStyle = own ? PRINT : 'rgba(70,70,84,.55)'; const print = (x: number, y: number) => { if (r.row.boxes.some((b) => b.y === y && x > b.x0 + 8 && x < b.x1 - 8)) { c.beginPath(); c.ellipse(x, y + 5, 4.5, 2.4, 0, 0, 7); c.fill(); c.beginPath(); c.ellipse(x + 9, y + 9, 4.5, 2.4, 0, 0, 7); c.fill(); } };
     for (let x = home.x; x < Math.max(...strays.map((s) => s.x)) - 20; x += 34) print(x, home.y); for (const s of strays) if (s.y !== home.y) for (let k = 0; k < 4; k++) print(s.x - 110 + k * 24, s.y);
     for (const [i, s] of strays.entries()) {
-      if (s.does === 'butts') { dot(c, s.x + 26, s.y - 28, 17, '#8d8d98', 30); dot(c, s.x + 22, s.y - 36, 8, '#a3a3ad', 14); }
-      if (s.does === 'rounds') { r.walkers.forEach((w, k) => { if (w.how === 'lost' && w.edge < 0 && !w.turn && Math.abs(w.x - s.x) <= s.r! + 1) this.little(c, w, k, host.t); }); if (!strays.slice(i + 1).some((q) => q.does === 'rounds' && q.x === s.x)) { c.fillStyle = '#7b6a5a'; const h = s.tall ?? 46; c.fillRect(s.x - 30, s.y - h, 60, h); dot(c, s.x, s.y - h + 3, 30, '#a08c78', 8); } }
+      if (s.does === 'butts' && own) drawThing(c, 'post', s.x + 27, s.y + 2, 0.92);
+      else if (s.does === 'butts') { dot(c, s.x + 26, s.y - 28, 17, '#8d8d98', 30); dot(c, s.x + 22, s.y - 36, 8, '#a3a3ad', 14); }
+      if (s.does === 'rounds') { r.walkers.forEach((w, k) => { if (w.how === 'lost' && w.edge < 0 && !w.turn && Math.abs(w.x - s.x) <= s.r! + 1) this.little(c, w, k, host.t); }); if (!strays.slice(i + 1).some((q) => q.does === 'rounds' && q.x === s.x)) { const h = s.tall ?? 46; if (own) { c.save(); c.translate(s.x, s.y); c.scale(1, h / 34.5); drawThing(c, 'stump', 0, 1); c.restore(); } else { c.fillStyle = '#7b6a5a'; c.fillRect(s.x - 30, s.y - h, 60, h); dot(c, s.x, s.y - h + 3, 30, '#a08c78', 8); } } }
     }
     // (seven places at their door; and whoever has gone in at it is gone)
-    for (let i = 0; i < strays.length; i++) this.hollow(c, home.x + 26 * i, home.y - 12);
+    if (own) c.globalAlpha = 0.3; for (let i = 0; i < strays.length; i++) this.hollow(c, home.x + 26 * i, home.y - 12); c.globalAlpha = 1;
     const near = r.walkers.map((w, i) => ({ w, i })).filter(({ w }) => w.how === 'home').sort((a, b) => a.w.x - b.w.x), p = host.player;
     near.forEach(({ w, i }, k) => {
       // (the quiet place: he stands still, and one after another they lean on him)
       const m = Math.max(0, Math.min(1, (r.rest - 1 - 0.3 * k) / 0.5)), side = k % 2 ? 1 : -1, x = this.leanX + side * (22 + 17 * Math.floor(k / 2)), at = w.x + (x - w.x) * m;
-      if (this.inside >= 0) { const u = Math.min(this.inside - k * IN[0], w.t) / IN[1]; if (u >= 1) return; /* (one who comes later goes in as it gets there) */ const e = Math.max(0, u); c.globalAlpha = 1 - e * e; this.head(c, at + (home.x - 70 - at) * e, w.y - 12 - 12 * e, i, -1); c.globalAlpha = 1; return; }
-      if (m > 0) { c.save(); c.translate(at, w.y); c.rotate(-side * 0.3 * m); dot(c, 0, -11, 9.5, TINT[i % TINT.length], 9 + 3 * m); this.head(c, 0, -12 - 13 * m, i, -side); c.restore(); } else this.head(c, w.x, w.y - 12, i, 0);
+      if (this.inside >= 0) { const u = Math.min(this.inside - k * IN[0], w.t) / IN[1]; if (u >= 1) return; /* (one who comes later goes in as it gets there) */ const e = Math.max(0, u); c.globalAlpha = 1 - e * e; if (own) drawSleeper(c, i, 'a', at + (door - at) * e, w.y - Math.abs(Math.sin(u * 14)) * 3, -1); else this.head(c, at + (home.x - 70 - at) * e, w.y - 12 - 12 * e, i, -1); c.globalAlpha = 1; return; }
+      if (m > 0) { c.save(); c.translate(at, w.y); c.rotate(-side * 0.3 * m); if (own) { drawSleeper(c, i, 's', 0, 0, -side); c.restore(); return; } dot(c, 0, -11, 9.5, TINT[i % TINT.length], 9 + 3 * m); this.head(c, 0, -12 - 13 * m, i, -side); c.restore(); } else if (own) drawSleeper(c, i, 's', w.x, w.y, k % 2 ? 1 : -1); else this.head(c, w.x, w.y - 12, i, 0);
     });
     // (and when all of them do, a firefly sits down on his nose)
     if (near.length && this.inside < 0 && r.rest > 1.8 + 0.3 * near.length) { const u = Math.min(1, (r.rest - 1.8 - 0.3 * near.length) / 1.2), x = p.x + p.facing * 12 + Math.cos(u * 5) * 60 * (1 - u), y = p.y - 44 - 70 * (1 - u); dot(c, x, y, 8, 'rgba(246,216,96,.45)'); dot(c, x, y, 3.6, '#f0c020'); }
   }
   /** an empty place, as big as one of them */
   private hollow(c: G, x: number, y: number) { dot(c, x, y + 2, 10, 'rgba(120,110,100,.28)', 9); }
+  /** the last thing that is said: Dot's, in bed, asleep */
+  private said(c: G, host: PieceHost) {
+    const R = this.tree?.run ?? this.run, N = R.row.nest; if (R.eighth?.how !== 'home' || R.eighth.t <= WALK.settled) return; const say = 'I was counting them.'; void host;
+    c.font = `bold 21px ${FONT_READ}`; c.textAlign = 'center'; const wide = c.measureText(say).width; c.fillStyle = '#fffdf4'; c.fillRect(N.x - wide / 2 - 12, N.y - 128, wide + 24, 34); c.fillStyle = INK; c.fillText(say, N.x, N.y - 104);
+  }
+  /** Dot's count, "mm?", and all that shows him the way */
+  private words(c: G, host: PieceHost) {
+    const r = this.run; if (this.dot) this.count(c, this.dot, host.t, host);
+    // (a row he has touched: "mm?")
+    for (const q of r.stirs) { const row = r.walkers.filter((w) => w.den === q.den), x = row.reduce((n, w) => n + w.x, 0) / row.length, y = row[0].y - 62, u = Math.min(1, q.t * 6); c.save(); c.translate(x, y); c.scale(u, u); c.fillStyle = '#fffdf4'; c.beginPath(); c.ellipse(0, 0, 27, 15, 0, 0, 7); c.fill(); dot(c, -8, 18, 4, '#fffdf4'); c.fillStyle = INK; c.font = `bold 18px ${FONT_READ}`; c.textAlign = 'center'; c.fillText('mm?', 0, 6); c.restore(); }
+    this.sign(c, host);
+  }
   /** what happens at their door: she counts them again, they go in when he goes on in under the tree, and it is made ready with whom he has brought (one more, brought later: anew) */
   private door(r: GroundWalk, dt: number, host: PieceHost) {
     const q = this.count2, home = r.row.ground!.home, p = host.player; q.t += dt; if (Math.abs(p.vx) < WALK.still && r.rest > 0) this.leanX = p.x; if (q.n < r.home && q.t > WORD) { q.n++; q.t = 0; sound.playSleepNote(SONG[(q.n - 1) % SONG.length]); }
@@ -260,6 +285,7 @@ export class SleepwalkPiece implements StagePiece {
   /** Dot, awake, on the wing; and her number: each one later and longer than the one before */
   /** Dot, on the wing */
   private wing(c: G, d: { x: number; y: number }, t: number) {
+    if (this.painted && drawDotFrame(c, flyFrame(t), d.x, d.y - 4, 0.3, d.x > this.himX ? -1 : 1)) return;
     c.save(); const f = Math.sin(t * 40) * 9; c.strokeStyle = '#1f7a50'; c.lineWidth = 5; c.lineCap = 'round'; for (const k of [-1, 1]) { c.beginPath(); c.moveTo(d.x, d.y); c.lineTo(d.x + k * 13, d.y - 6 + f); c.stroke(); }
     dot(c, d.x, d.y, 8, '#2f9e6b', 9); dot(c, d.x + 5, d.y - 9, 6.5, '#38b87c'); dot(c, d.x + 7, d.y - 10, 1.8, INK); c.strokeStyle = INK; c.lineWidth = 2; c.beginPath(); c.moveTo(d.x + 11, d.y - 9); c.lineTo(d.x + 22, d.y - 8); c.stroke();
     c.restore();
@@ -328,15 +354,33 @@ export class SleepwalkPiece implements StagePiece {
     c.save(); c.font = `bold 19px ${FONT_READ}`; c.textAlign = 'center'; const wide = c.measureText(say).width, m = wide / 2 + 22, x = v.w > 2 * m ? Math.max(v.x + m, Math.min(v.x + v.w - m, at.x)) : v.x + v.w / 2, y = Math.max(v.y + 78, at.y); c.fillStyle = '#fffdf4'; c.fillRect(x - wide / 2 - 11, y - 54, wide + 22, 30); c.fillStyle = INK; c.fillText(say, x, y - 33); c.restore();
   }
   private head(c: G, x: number, y: number, i: number, dir: number) {
+    if (this.painted) { drawFace(c, i, x, y, dir); return; }
     dot(c, x, y, 10.5, TINT[i % TINT.length]); c.strokeStyle = INK; c.lineWidth = 1.6;
     for (const k of [-4, 4]) { c.beginPath(); c.arc(x + k + dir * 2, y, 2.6, 0.2, Math.PI - 0.2); c.stroke(); }
   }
   /** Dot, on foot, her eyes shut */
   private bird(c: G, x: number, y: number, dir: number, way: number, legs: boolean, hop = 0) {
+    if (this.painted) { drawDotAsleep(c, x, y - (legs ? Math.abs(Math.sin(way / 5)) * 4 + Math.abs(Math.sin(hop * 5)) * 7 : -4), dir); return; }
     const s = Math.sin(way / 5); c.save(); if (hop) c.translate(0, -Math.abs(Math.sin(hop * 5)) * 7); c.lineCap = 'round'; if (legs) { c.strokeStyle = '#5c5c66'; c.lineWidth = 2.6; for (const k of [1, -1]) { c.beginPath(); c.moveTo(x + k * 3, y - 9); c.lineTo(x + k * 3 + s * k * 5, y); c.stroke(); } }
     const b = y - Math.abs(s) * 2; dot(c, x - dir * 3, b - 15, 11, '#2f9e6b', 9); dot(c, x + dir * 6, b - 25, 8.5, '#38b87c'); dot(c, x + dir * 1, b - 13, 6, '#f4efe0', 5);
     c.strokeStyle = INK; c.lineWidth = 2.4; c.beginPath(); c.moveTo(x + dir * 14, b - 25); c.lineTo(x + dir * 28, b - 23); c.stroke(); c.lineWidth = 1.7; c.beginPath(); c.arc(x + dir * 8, b - 27, 2.8, 0.2, Math.PI - 0.2); c.stroke();
     c.strokeStyle = '#1f7a50'; c.lineWidth = 5; c.beginPath(); c.moveTo(x - dir * 12, b - 15); c.lineTo(x - dir * 22, b - 10); c.stroke(); c.restore();
+  }
+  /** one of them in its own paint: a step and the other, up a stair, sitting; squashed against him, upside down in the air never */
+  private sleeper(c: G, w: Walker, i: number, t: number, beside: number, lies: number, stair: number) {
+    const moves = w.how === 'walks' && !w.turn && !w.teeters && !w.nap, step = Math.sin(w.way / 5.5 + i), floats = w.how === 'floats' || w.how === 'joins', sits = floats || (w.how === 'sits' && w.t > 0.4), pose: Pose = stair ? 'c' : sits ? 's' : moves && step > 0 ? 'a' : 'b';
+    c.save(); c.translate(w.x + beside, w.y - (moves ? Math.abs(step) * 3 : 0) - (w.start ? Math.sin(Math.min(1, w.start / 0.28) * Math.PI) * 13 : 0));
+    if (stair) { c.translate(0, -20); c.rotate((w.nap ? 0 : step * 0.07) * stair); drawSleeper(c, i, 'c', 0, 0, stair); c.restore(); return; }
+    if (lies) { c.translate(0, this.breath - 9 * lies); c.rotate(w.dir * 1.45 * lies); }
+    if (floats) drawThing(c, 'float', 0, 6);
+    if (w.how === 'floats' && w.t < WALK.rest) { const q = Math.exp(-w.t * 7) * Math.cos(w.t * 22) * 0.3; c.scale(1 + q, 1 - q); }
+    if (w.turn > 0) { const q = 0.66 + Math.exp(-w.turn * 6) * Math.cos(w.turn * 22) * 0.22; c.translate(w.dir * 8, 0); c.scale(q, 1.12); c.translate(-w.dir * 8, 0); }
+    if (w.teeters) c.rotate(Math.sin(t * 15) * 0.1 + w.dir * 0.1);
+    const yawn = this.isLast(w) && (w.yawn ?? 0) > 0 ? Math.sin(Math.PI * Math.min(1, w.yawn!)) : 0; if (yawn) c.scale(1 - yawn * 0.06, 1 + yawn * 0.16);
+    drawSleeper(c, i, pose, 0, 0, w.dir);
+    if (yawn) dot(c, w.dir * 22, -13, 2.2 + 1.6 * yawn, '#7b3b34', 1.4 + 3.6 * yawn);
+    if (floats) for (let k = 0; k < 6; k++) { const a = t * 3 + k * 1.05; dot(c, Math.cos(a) * 23, -18 + Math.sin(a * 1.3) * 20, 2.6, '#f6d860'); }
+    c.restore();
   }
   private isLast(w: Walker): boolean {
     // (over the ground it is one of the two at the stump; in the tree the last of the first bunch, and that is the same one if he has found it: upstairs())
@@ -349,10 +393,12 @@ export class SleepwalkPiece implements StagePiece {
   /** its place in its bunch */
   private place(w: Walker): number { const all = this.run.walkers.includes(w) ? this.run.walkers : this.tree?.run.walkers ?? []; return all.filter((m) => m.den === w.den).indexOf(w); }
   private little(c: G, w: Walker, i: number, t: number) {
+    const own = this.painted;
     const s = w.teeters ? 1 : Math.sin(w.way / 5.5 + i), up = Math.abs(s) * 2.5 + (w.start ? Math.sin(Math.min(1, w.start / 0.28) * Math.PI) * 13 : 0), x = w.x, y = w.y - up;
     // (on the pegs one holds on to the left, the next to the right; and both bunches on the same pegs: one keeps to this side of them, one to that. All seven are always to be seen)
-    const L = w.how === 'climbs' ? this.run.row.ladders?.[w.ladder] ?? this.tree?.run.row.ladders?.[w.ladder] : undefined, off = this.beside_.get(w) ?? 0, to = L && w.den >= 0 ? (L.dir ? 0 : w.den ? 25 : -25) + (this.place(w) % 2 ? 11 : -11) : 0, now = off + Math.max(-1.6, Math.min(1.6, to - off)); this.beside_.set(w, now);
+    const L = w.how === 'climbs' ? this.run.row.ladders?.[w.ladder] ?? this.tree?.run.row.ladders?.[w.ladder] : undefined, off = this.beside_.get(w) ?? 0, to = L && w.den >= 0 ? (L.dir ? 0 : w.den ? 25 : -25) + (this.place(w) % 2 ? 1 : -1) * (own ? (i % 7 === SMALL ? 21 : 15) : 11) : 0, now = off + Math.max(-1.6, Math.min(1.6, to - off)); this.beside_.set(w, now);
     const lies = this.asleep?.dozer === w ? Math.min(1, this.asleep.dozing / 0.45) : 0; // (it lies down on him, on its side)
+    if (own) { this.sleeper(c, w, i, t, now, lies, L ? (this.place(w) % 2 ? -1 : 1) : 0); return; }
     c.save(); if (now) c.translate(now, 0); if (lies) { c.translate(x, w.y + this.breath - 9 * lies); c.rotate(w.dir * 1.45 * lies); c.translate(-x, -w.y); } const tail = this.isLast(w), big = tail ? BIG * 0.8 : BIG; c.translate(x, w.y); c.scale(big, big); c.translate(-x, -w.y); if (w.how === 'floats' && w.t < WALK.rest) { const q = Math.exp(-w.t * 7) * Math.cos(w.t * 22) * 0.3; c.translate(x, w.y); c.scale(1 + q, 1 - q); c.translate(-x, -w.y); } if (w.turn > 0) { const q = 0.66 + Math.exp(-w.turn * 6) * Math.cos(w.turn * 22) * 0.22; c.translate(x + w.dir * 8, w.y); c.scale(q, 1.16); c.translate(-x - w.dir * 8, -w.y); } if (w.nap && this.run.idle > 0.5 && this.run.walkers.some((m) => m.den === w.den && m.how === 'floats')) { c.translate(x, y - 16); c.rotate(w.dir * 0.75); c.translate(-x, -(y - 16)); } if (w.teeters) { c.translate(x, w.y); c.rotate(Math.sin(t * 15) * 0.14 + w.dir * 0.12); c.translate(-x, -w.y); } c.lineCap = 'round';
     if (w.how === 'sits' && w.t > 0.4) { const n = Math.min(1, (w.t - 0.4) / 0.25); c.translate(0, 6 * n); dot(c, x + w.dir * 6, w.y - 9, 5, '#5c5c66', 3); } else { c.strokeStyle = '#5c5c66'; c.lineWidth = 4; for (const k of [1, -1]) { c.beginPath(); c.moveTo(x + k * 4, y - 8); c.lineTo(x + k * 4 + s * k * 5, w.y - (s * k > 0 ? 3 : 0)); c.stroke(); } }
     dot(c, x, y - 12, 9.5, TINT[i % TINT.length], 9); c.strokeStyle = TINT[i % TINT.length]; c.lineWidth = 5; c.beginPath(); c.moveTo(x + w.dir * 4, y - 15); c.lineTo(x + w.dir * 16, y - 16 + s); c.stroke();
