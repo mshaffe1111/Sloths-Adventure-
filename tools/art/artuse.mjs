@@ -178,8 +178,6 @@ const KNOWN_UNDRAWN = [
     why: "the climbing stones' own code-drawn names (`ledge${i}`, climbStonesArt.ts) read like it; no draw call takes it from this sheet" },
   { id: 'src/assets/w1to4art/w4-new.json#ledge-gone', file: 'src/assets/w1to4art/w4-new.json', key: 'ledge-gone', world: 'W4',
     why: "the climbing stones' own code-drawn names (`ledge${i}`, climbStonesArt.ts) read like it; no draw call takes it from this sheet" },
-  { id: 'src/assets/w6to10/gemini/story21-dot-flour.json#sneeze', file: 'src/assets/w6to10/gemini/story21-dot-flour.json', key: 'sneeze', world: 'story/characters',
-    why: "World 7's noses use the word (sneezePiece.ts, sentryMan.ts); Dot's picture is drawn nowhere" },
   { id: 'src/assets/w6to10/props-made/w10b.json#crate', file: 'src/assets/w6to10/props-made/w10b.json', key: 'crate', world: 'W10',
     why: "6-5's crate is a floor's name (level65.ts); this picture is drawn nowhere" },
 ];

@@ -51,3 +51,9 @@ test('a gone or hidden stone is none, and a box says what it is', () => {
   assert.equal(boxOf(slab(0, 0, 10, 10, { broken: true }), 900), null); assert.equal(boxOf(slab(0, 0, 10, 10, { art: 'hidden' }), 900), null);
   const b = boxOf(slab(0, 500, 300, 60, { stone: 'court' }), 1500) as Box; assert.equal(b.name, 'court stone'); assert.equal(b.held, undefined);
 });
+test('a slab with a word: held by the gate it lies on, whatever step the gate stands on (7-5); beside it, or over it with air between, it hangs', () => {
+  const step = { id: 1, type: 'solid', x: 800, y: 500, width: 400, height: 24 } as Platform, at = (x: number, y: number) => of([step], { exitTotemX: 1000, exitTotemY: 500, words: [{ word: 'FLOOR', x, y }] }).map((q) => q.look);
+  assert.deepEqual(at(1000, 342), []);
+  assert.deepEqual(at(700, 342), ['slab of a word']);
+  assert.deepEqual(at(1000, 200), ['slab of a word']);
+});

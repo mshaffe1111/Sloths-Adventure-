@@ -76,6 +76,7 @@ export function drawSentrySprite(ctx: CanvasRenderingContext2D, enemy: Enemy, ti
   if (!img) return false;
   const feet = enemy.y + enemy.height / 2;
   ctx.save();
+  ctx.imageSmoothingQuality = 'high'; // (ENG-LIGHT: as Pokey, on a lean level too: sentryArt.ts)
   ctx.translate(enemy.x, feet);
   ctx.scale(b.fs < 0 ? -Math.max(0.6, -b.fs) : Math.max(0.6, b.fs), 1);
   ctx.fillStyle = 'rgba(0,0,0,0.25)';

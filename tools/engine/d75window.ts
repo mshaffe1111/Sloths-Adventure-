@@ -15,6 +15,20 @@ DIRECT_LEVELS[HALL75_TOY] = { id: HALL75_TOY, layouts: [{ normal: hall75Layout('
 setDifficulty(s);
 withFixtureConfig(threadFixtureLevel(HALL75_TOY), () => {
   const M: any = MARKS_75[s];
+  if (process.argv.includes('--climb')) { // the steps after the last door: from each to the next, running from its far end, one flick (or two) at x: does he land on it?
+    const Z = M.sill, S: Array<[number, number, number]> = [[0, 160, 60], [160, 560, 130], [-70, 90, 180], [-300, -90, 215], [5, 330, 295], [400, 560, 365], [170, 330, 440], [-60, 100, 505], [170, 560, 580]];
+    S.slice(1).forEach(([a, z, up], i) => {
+      const [a0, z0, up0] = S[i], dir = (a + z) / 2 > (a0 + z0) / 2 ? 1 : -1, edge = dir > 0 ? (i === 0 ? z0 : Math.min(z0, i === 1 ? z0 : z0)) : a0, ok: number[] = []; let n = 0;
+      for (let before = 200; before >= -45; before -= 5) {
+        if (before > z0 - a0 - 25) continue; n++;
+        const rig: any = new TouchRig(HALL75_TOY, 1, 844), r = rig.r, e = r.e, p = e.player; r.safe = false; p.x = Z + (dir > 0 ? a0 + 12 : z0 - 12); p.y = 1000 - up0; p.vx = p.vy = 0; p.grounded = true; r.frame({});
+        rig.push(stroke(1, dir > 0 ? [[0, 101, 304], [60, 153, 304]] : [[0, 101, 304], [60, 49, 304]], false)); let done = false, res = '';
+        for (let q = 0; q < 200 && !res; q++) { if (!done && (p.x - (Z + edge)) * dir >= -before) { done = true; rig.push(stroke(2, [[0, 658, 280], [50, 658, 170], [hold, 658, 170]])); if (again) rig.push(stroke(3, [[again, 658, 280], [again + 50, 658, 170], [again + hold, 658, 170]])); } rig.run(1000 / 30); if (done && p.grounded && Math.abs(p.y - (1000 - up0)) > 6) res = Math.abs(p.y - (1000 - up)) < 6 ? 'lands' : 'low'; else if (done && q > 120) res = 'back'; }
+        if (res === 'lands') ok.push(before);
+      }
+      const wide = ok.length * 5; console.log(`${s} step ${i + 1} (${up0} up) to ${i + 2} (${up} up), ${dir > 0 ? 'right' : 'left'}: ${dir > 0 ? a - z0 : a0 - z} px between them, ${up - up0} up; works from ${ok.length ? `${Math.max(...ok)} to ${Math.min(...ok)}` : 'NOWHERE'} px before the edge: ${wide} px, ${Math.round((wide / 285) * 1000)} ms`);
+    }); return;
+  }
   M.leaps.forEach((spots: any[], h: number) => {
     const edge = M.holes[h][0], to = spots[1], ok: number[] = [], why: Record<string, number> = {}; let back = 0;
     for (let before = 240; before >= -40; before -= 5) {

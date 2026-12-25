@@ -6,6 +6,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { TouchGestures, TUNING, type GestureEnv, type GestureSink } from './touchGestures.ts';
+import { TouchRig, stroke } from './touchRig.ts';
 
 interface World { help?: false; air?: boolean; vine?: boolean; swing?: boolean; near?: boolean }
 /** `flip`: the same fingers on the other hand, the glass mirrored */
@@ -196,4 +197,16 @@ test('a duck held by the other half\'s thumb is held through its drift, slow or 
 });
 test('beside a finger of the steering hand a quick flick 56 degrees over that stays on the glass jumps (Matt\'s #45620: 180 px across and 121 up in 0.29 s)', () => {
   everywhere((t, say) => { t.down(2, 14, 500); t.wait(120); const x = t.w / 2 + 5, j = t.count('jump'); t.down(1, x, 560); t.drag(1, x, 560, x + 50, 520, 92); t.drag(1, x + 50, 520, x + 135, 462, 100); t.drag(1, x + 135, 462, x + 170, 439, 100); t.wait(300); assert.equal(t.count('jump'), j + 1, `${say}: ${t.said()}`); });
+});
+
+test('FLICK, THEN STEER, however lazily: a slowish flick by the other thumb that stays a while still jumps, and the steering thumb that pushes meanwhile runs him, whenever the first one lifts (by real touches on 8-8\'s toy, 12-24: the push was forgotten, or the jump never came)', () => {
+  const bad: string[] = [];
+  for (const w of [390, 844]) for (const side of [1, -1]) for (const [px, ms] of [[66, 90], [66, 130], [66, 170], [90, 170], [90, 220]]) for (const gap of [60, 150, 300]) for (const lift of [60, 120, 200, 500]) {
+    const r = new TouchRig('1-1', 1, w); r.r.bare([{ id: 1, x: 0, y: 2000, width: 9000, height: 300, type: 'solid' } as never]); r.r.stand(3000, 2000); r.clear(); r.run(300);
+    const t0 = ms + gap, sx = Math.round(w * 0.25), up = stroke(2, [[0, w * 0.78, 332], [ms, w * 0.78, 332 - px]], false), push = stroke(1, [[t0, sx, 312], [t0 + 100, sx + 44 * side, 312]], false);
+    r.push([...up, ...push, { t: t0 + lift, k: 'u', id: 2, x: w * 0.78, y: 332 - px }]); r.run(t0 + 1100);
+    const runs = side > 0 ? r.input.state.right : r.input.state.left, jumped = r.words().some((q) => q.startsWith('jump:'));
+    if (!runs || !jumped) bad.push(`${w}, ${px} px in ${ms} ms, ${gap} ms later the push ${side}, up after ${lift}: ${runs ? '' : 'stands '}${jumped ? '' : 'no jump'}: ${r.words().join(' ')}`);
+  }
+  assert.deepEqual(bad.slice(0, 5), [], `${bad.length} of them`);
 });
