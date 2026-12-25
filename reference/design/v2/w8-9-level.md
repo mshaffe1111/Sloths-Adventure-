@@ -1,0 +1,78 @@
+# 8-9 Come! (Abe's Oddysee): from the toy to a level (ENG-W6BASKET, Thu 12-24, for the lead)
+**One sentence a child says:** "They come where I call, but so do the moths, so I have to be gone."
+Toy: on Matt's phone; with the sleeper it is `?fixture=woodsleep`. **All "new" below is paper, not in a hand; nothing of it is built before he has played.**
+
+**Law, not one line of it changes:** his tap is a call. Who hears it comes, little ones and moths alike. Up on a bough it can cost nobody anything. Dot calls too, in her sleep, but only up on a bough, and she carries further than he does. Nobody follows by himself. Asleep, a little one hears nobody, and no moth takes her.
+
+## The clock: 2:00, honest
+My script's hand that knows the level takes about 1:03 with the sleeper, W8-PITCH-2 about 1:05 without it. A child will take longer; nobody has measured one. So the new parts must bring a full minute, and none of it may be waiting.
+
+| | What | Time | |
+|---|---|---|---|
+| **1. The watch is handed over** | He opens his eyes in the hollow of 8-8. Dot sits on its rim and holds one eye open with a wing. She sees he is awake, walks up his arm on to his head, turns round once and is asleep before she has sat down. No word. He may run at once; his first hop, and her feather stirs | 0:12 | new |
+| **2. Come!** | One little one, two calls | 0:16 | as it is |
+| **3. She calls too** | The step, her "...next branch...", the moth that comes up and looks silly; through the empty log | 0:07 | as it is |
+| **4. The far branch** | Three now. Too far for his voice, not for hers | 0:05 | as it is |
+| **5. The quiet place** | A hollow tree, no moth in it. The three sit down in a row beside him, on his own side, without a call: the only place where they do. **Thumb off, and they lean on him one after another, and Dot says something true** (see words). He may walk straight through | 0:12 | new |
+| **6. The pillow** | The littlest curls up. He calls from where the other two run over her | 0:11 | as it is |
+| **7. Two moths, one pillow** | Two come out and one does not | 0:16 | as it is |
+| **8. He is the road, he is the pillow** | The last stretch, below | 0:25 | 7 s as it is, the rest new |
+| **9. In their mother's doorway** | One by one. The littlest stops, turns round, and holds out both hands: her light. It has slept at the bottom of the jar since 8-4. It peeps, yawns, and lights up; she is in the picture with a face for the first time. Then something enormous lands above, without a sound, opens its eyes half, finds him, and shuts them | 0:16 | 6 s as it is |
+
+Sum: 2:00. **If it must be shorter:** cut the quiet place's words, not the place; then the second hop of part 1.
+
+## The last stretch: what it asks that no other level asks
+All of World 8 has taught one thing: let go. Out of the bloom (8-2), out of the monkeys' hands (8-3), at the top of the swoop (8-6), both thumbs at the very end (8-8). **Here he must hold on, while everything asks him to let go.** Today that is one thumb for about four seconds, and it is the best place in the toy (the lead, W8-PITCH-2). To make it a finale, one more turn and no new piece:
+
+1. The first bloom, as it is: he hangs, he calls, they run over him, his eyes begin to close.
+2. **Then a second, wider hole, and he is so soft and warm that the littlest curls up ON HIM.** Two are over; one is asleep on his belly, the moth sits on the flower above him, his eyes are closing, and he cannot go. He does what he learned at the pillows, with nothing left but his voice: he calls the two back. They run over her, "oof!", she wakes, and all three go.
+3. **His own call keeps him awake.** The eyes close slowly; every "Come!" opens them a little. So the second thumb has something to do, nobody waits, and a child who shouts because he is afraid of falling asleep does exactly the right thing.
+
+Cost of letting go: they are back on their side, he climbs out, as today. After three times his thumb may slip longer, as today.
+**To prove in gray first:** that a small hand can hold one thumb and tap with the other for ten seconds; that the closing eyes never hide her on his belly.
+
+## Before it feels like a level: three things the toy taught us
+- **What happened by itself, the player understands; what is told, he does not.** She mumbles on the step and the moth looks silly; the two run over the sleeper. Each new thing here gets such a first time that costs nothing.
+- **A loss he did not cause is a curse.** Three players lost little ones to Dot's word on the ground; that is out. Every new place gets the same question: can he see why?
+- **One rhythm of hand proves nothing.** My script said "fine" eight times, and the lead lost two in his first play. Since then every place is played with a dozen rhythms (`JITTER=<n>`).
+
+## The find *(my proposal)*
+**Somebody else answers.** Between the far branch and the pillow, when Dot calls loudly up on the high bough, one more "...hm?" comes from above, out of the picture, very low and very slow. Call again from up there, louder than his own voice can (a second hop, so she does it), and he comes: **the old beetle from 8-2, the one with the mountain in his dream.** He is slower than the littlest, no moth wants him, and he goes home with the others: four pairs of eyes in the doorway. It is for the child who has understood that her voice is a thing he can use.
+**To prove:** that he is no burden on the way, and no way is shut without him.
+
+## Flags, Dot, words
+- **Five flags, as in the toy:** before each new thing, never more than about 1,000 px apart. No heart is ever lost here; what is lost is a little one, back to its leaf.
+- **All words are Dot's, in her sleep,** and go with what he has just done. Never a tip. Flicker is silent: he has no light to spare. No goal card with a rule on it, only "Bring them home."
+- In the quiet place *(drafts)*: "...I'm not asleep..." / "...held it open... all the way..." The second is for the child who remembers the leaves of 8-1. **She never says who.**
+- The littlest *(as built)*: "...five more minutes..." "...not now..." "...you must step on me..."
+- **The journal's line** *(draft)*: "Everybody was asleep, so I stayed up. It is very long, being the last one."
+- The game's own lesson cards lay over Pokey, sideways, in DIRECT-64's play. **None may come up in this level.** Here a tap is his voice, and a card eats it.
+
+## The sky: the gray hour
+Not the moon again. **The last hour before morning, when nothing has a colour yet:** slate above, one pale band low down behind the trees, mist between the trunks, the stars gone one by one. World 8 has no such sky: the other nights are blue and have a moon. In 8-9 he is the only one awake, and that is what it looks like.
+- **From our own paint, nothing bought:** the air of `w6predawn` without its water and mangroves, and World 8's own wood (`w8` far, mid, near) with the blue taken out and the moon painted away. A rough picture of it: `reference/qa-reports/ENG-W89/greyhour-mock.webp` (upright beside it). 6-7 stands before the same air, two worlds earlier, over water; I think nobody will put the two together, but the lead should look.
+- **Everything that matters keeps its colour, and only that:** the little ones orange when they run, the moths violet, Dot blue, the bloom white, the doorway gold. So the picture says by itself who can be called.
+- **It grows lighter by a breath from part to part** (`hourRow.ts` does that already), so that when the enormous one lands, it is really a shadow that falls. 8-10 begins in the morning.
+- **Today's list gives 8-9 `w8night`** (`stageBackdrops.ts`), which 8-2 has now. That line changes when the picture is made.
+
+## Pictures, in the order I would make them
+| For | Ours | To make |
+|---|---|---|
+| **The three little ones** | The monkey babies of 8-3 | One set for all: sits, runs with arms up, cups an ear, is carried, waves. The littlest also curled up, trodden flat, waking. **First, because the whole level is their faces** |
+| **The moth** | 8-5's moth, if it is the same animal; to be asked | Asleep (feelers down), feelers up, flying, sitting with folded wings and looking left and right |
+| **Dot asleep on his head** | Her sleeping pose is in the game | The one feather: lying, standing. It must be seen upright on a phone |
+| **The gray hour** | See above | Recoloured, by our own tool |
+| **The bloom** | `w5moon/moonflower`, 8-2's | The way it bends when he hangs |
+| **Boughs, logs, the hole, the hollow** | `w8` kit; `w8c` tree-hollow as the little door | The hollow log a moth sleeps in, open at both ends |
+| **The enormous one** | Nothing | Head, feelers, eyes, two wings that cover the sky. **8-10 needs her too: made once, for there** |
+
+Drawn by code, and it should stay so: the rings and bubbles of the voices, his closing eyelids, the light on the bough after three misses, the faces at the edge.
+
+## Work, and what I am not sure of
+- **New in the engine: small.** A second hole and bloom in one level (today the rule knows one); a pillow that is he himself; calls that open his eyes; the row in the quiet place; a fourth who only hears her. All of it in this level's own two files.
+- **Speed: not measured.** Circles and lines today. The painted moths are large, up to three at once, and the eyelids cover much of the picture: measure those two first.
+- **Too much at once?** By part 7 a child must know: who hears, who comes, what is up, who sleeps. If one thing goes, it is the second pillow (part 7), because the last stretch asks the same thing again and better.
+- **Easy:** the same way; the moths go home a little sooner, so there is less waiting. Nobody has played Easy by hand yet, only my script.
+- **Never measured with a child:** whether "...you must step on me..." is read at all by one who cannot read. The two running over her at the start must teach it without words.
+
+**Order:** Matt plays → what he does not like → the last stretch in gray (it decides whether the level is worth its paint) → the quiet place, the find, the two ends → the little ones' faces → the rest.
