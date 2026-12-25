@@ -52,3 +52,5 @@ orange with their arms up when they run; being pushed forwards, the way I was go
 Pictures: `up.jpg` (upright), `side.jpg` (sideways).
 
 **Correction (7:35 PM ET):** my tool lost some second flicks while the thumb was held; what that touches here is in `../8-10-live/NOTES.md`.
+
+**The rule, from its builder (ENG-W89, 7:21 PM ET):** she wakes because the other little ones run over her, not because I stood nearer. The toy taught me the wrong rule; it is changed in c436c287298c41144a9b9668a144da9b20af2ef4, not played by me.
