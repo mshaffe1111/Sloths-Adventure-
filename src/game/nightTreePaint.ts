@@ -160,7 +160,7 @@ const OWL = [-0.9, -51.5] as const;
 function bird(c: C, s: Sleeper, time: number, look: number) {
   const up = upOf(s), br = Math.sin(time * 1.9) * (s.ear > 0.5 || up ? 0.2 : 1.4), wing = Math.sin(time * 1.3) * 0.08 + (s.ear > 0.3 ? Math.sin(time * 30) * 0.05 * s.ear : 0), hx = look * 7 * up, hy = -84 - br * 0.6 + up * 26 + (up > 0.9 && s.up >= 0 ? Math.sin(s.up * 9) * 5 * Math.exp(-s.up * 2.2) : 0);
   // (awake she hangs out of it by her feet: her body comes after her head. Her wings had hung there by themselves: DIRECT-57, 12-25)
-  if (up > 0.02) { const [nx, ny] = OWL; c.save(); c.beginPath(); c.rect(-39, -156, 78, 160); c.clip(); c.translate(hx * 0.7, hy - 8 - 34 * (1 - up)); c.rotate(Math.PI); c.scale(1.12, 0.95 + 0.05 * up); c.translate(-nx, -ny); put(c, 'o-body'); c.restore(); }
+  if (up > 0.02) { const [nx, ny] = OWL; c.save(); c.beginPath(); c.rect(-70, -156, 140, 160); c.clip(); c.translate(hx * 0.7, hy - 8 - 34 * (1 - up)); c.rotate(Math.PI); c.scale(1.12, 0.95 + 0.05 * up); c.translate(-nx, -ny); put(c, 'o-body'); c.restore(); }
   for (const q of [-1, 1]) { c.save(); c.translate(q * 24 + hx * 0.5, -118 + 22 * up); c.scale(q, 1); c.rotate(0.14 - 0.5 * up + wing); put(c, 'o-wing', 1.25); c.restore(); }
   c.save(); c.translate(hx, hy - 14 - 6 * s.ear * (1 - up)); c.rotate(up * Math.PI); c.translate(0, 14); c.scale(1.06, 1.06); head(c, 'o', { open: up > 0.5 && s.up >= 0 ? 1 : 0, one: up <= 0.5 && s.eye >= 0 ? 0.8 : undefined, x: up > 0.5 ? -look * 0.8 : look, y: up > 0.5 ? -0.3 : 0.6, yawn: yawnOf(s), time }); c.restore();
 }
@@ -177,6 +177,8 @@ export function paintTiptoeRoom(c: C, t: Tiptoe, v: View, time: number, him: { x
     c.restore();
   });
 }
+/** the night monkey's tail, out from under her blanket at the door (x, y) along `at`, root first: her own fur, thin at its root and a brush at its end */
+export function paintTail(c: C, at: (u: number) => readonly [number, number], x: number, y: number, time: number): void { strip(c, 'm-tail', at, 1.3, 0, 44); c.save(); c.translate(x, y); blanket(c, 42, 25 + Math.sin(time * 1.9)); moss(c, 0, 6, 92, false); c.restore(); }
 /** her nest at the top, before him; `sway` */
 export function paintTiptoeNest(c: C, t: Tiptoe, time: number) {
   const r = t.row, n = r.doors.length, y = tipY(r, n - 1) - 40, inn = t.babe === 'nest'; c.save(); c.translate(t.nestX, y); c.rotate(inn ? -Math.sin(t.since * 3.3) * 0.12 * Math.exp(-t.since / 2.2) : 0); hang(c, y - tipY(r, n) - TIP.thick + 6); nest(c, time, () => 0, inn ? { q: 0, d: -20 * Math.max(0, 1 - t.since * 3) } : null, t.worn); c.restore();

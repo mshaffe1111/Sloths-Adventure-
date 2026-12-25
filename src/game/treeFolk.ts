@@ -47,8 +47,8 @@ export function head(c: C, who: Who, L: Look) {
 /** where a nightcap sits on each: from the neck, how wide, how tilted */
 const HAT: Readonly<Record<Who, readonly [number, number, number, number]>> = { m: [-2, -25, 11, -0.1], c: [2, -30, 11, 0], o: [0, -26, 13, 0] };
 /** one laid along a line: her tail, root first */
-export function strip(c: C, n: string, at: (u: number) => P2, wide = 1, more = 0): void {
-  const p = PARTS[n], N = 22; let [x0, y0] = at(0);
+export function strip(c: C, n: string, at: (u: number) => P2, wide = 1, more = 0, N = 22): void {
+  const p = PARTS[n]; let [x0, y0] = at(0);
   for (let i = 0; i < N; i++) { const [x1, y1] = at((i + 1) / N), l = Math.hypot(x1 - x0, y1 - y0), sy = p.r[3] / N; c.save(); c.translate(x0, y0); c.rotate(Math.atan2(y1 - y0, x1 - x0) - Math.PI / 2); const w = p.r[2] / K * wide * (1 + more); c.drawImage(sheet!, p.r[0], p.r[1] + sy * i, p.r[2], sy, -w / 2, -0.4, w, l + 0.9); c.restore(); x0 = x1; y0 = y1; }
 }
 const swish = (root: P2, d: number, t: number, high: number): ((u: number) => P2) => (u) => [root[0] - d * (42 * Math.sin(u * 1.75)), root[1] - high * u * u * 34 + 9 * Math.sin(u * 3.1) + Math.sin(t * 2.6 + u * 3) * 3.5 * u];
