@@ -299,7 +299,7 @@ import { releaseDecorPics } from './envKit.ts';
 import { trunkHides } from './greatTreeArt.ts'; // ENG-W5G
 import { setBackdropHidden, type Hidden } from './backdropOpen.ts';
 import { backdropBox } from './backdrop.ts';
-import { bushHeight, drawBranchArt, drawBushArt, drawEarthWall, earthWallCovers, setGroundSeen, setLianaTops, drawCurtainArt, drawHollowArt, drawProtoScene, hidesFloors, drawSeedArt, groundCoverTop, hasKit, releaseGroundChunks, paintedKitEnabled, setDecoTrunks, setDepthView, setGroundPaint, setGroundSlopes, setKitWorld, setOpenWaterBanks, setRockLooks, setGroundLook, setBoughJoins, paintedPlatforms, protoArtReady, type ProtoSceneState , setGroundStacks, riverLid, riverUnderside, drawKitColumn, setClimbFeet, stackViewFloor } from './protoArt.ts';
+import { bushHeight, groundGoes, drawBranchArt, drawBushArt, drawEarthWall, earthWallCovers, setGroundSeen, setLianaTops, drawCurtainArt, drawHollowArt, drawProtoScene, hidesFloors, drawSeedArt, groundCoverTop, hasKit, releaseGroundChunks, paintedKitEnabled, setDecoTrunks, setDepthView, setGroundPaint, setGroundSlopes, setKitWorld, setOpenWaterBanks, setRockLooks, setGroundLook, setBoughJoins, paintedPlatforms, protoArtReady, type ProtoSceneState , setGroundStacks, riverLid, riverUnderside, drawKitColumn, setClimbFeet, stackViewFloor } from './protoArt.ts';
 import { dressFeet } from './columnDress.ts';
 import { drawPorchPosts, porchPosts, type PorchPost } from './porchPosts.ts';
 import { drawFx, fxFrame, PARTICLE_TINTS } from './bossFx.ts';
@@ -4818,7 +4818,8 @@ export class GameEngine {
         (p.cheerAt ?? this.gameTime - this.exitHeld),
         this.currentStage.config.timeLimit,
         p.hp / p.maxHp,
-        objType === 'boss_lair' ? (bossDefeated ? 1 : 0) : currentProgress / Math.max(1, this.currentStage.config.targetCount),
+        // (where nothing is counted, being here is all of it: a level that ends by itself was asked before its end counted, and 7-8, with no clock either, never gave a third star)
+        objType === 'boss_lair' ? (bossDefeated ? 1 : 0) : isQuotaType || this.mc ? currentProgress / Math.max(1, this.currentStage.config.targetCount) : 1,
         this.statLivesLost
       );
 
@@ -10579,7 +10580,7 @@ export class GameEngine {
       setBankCuts(this.bankCuts()?.map(([a, b]) => [a - this.camera.x + shakeX, b - this.camera.x + shakeX] as const) ?? null, this.currentStage.boughMist ? hazeBank(gapLight(this.currentStage, this.w5?.lightDrawn) ?? { a: 'evening', b: 'evening', k: 0 }) : null);
       setBackdropHidden(still ? this.behindTrunk(wallView, dpr * this.zoom) : null);
       if (this.heroCarried) letBackdropDown(this.pieces.reduce((k, q) => Math.max(k, q.backdropLow?.(this.pieceHost) ?? 0), 0), world.id, this.camera.y, vh, stripVh); // (ENG-W6LEAF: open air under a flight)
-      renderScenery(ctx, world.id, this.camera.x - shakeX, this.camera.y - shakeY, vw, vh, this.gameTime, this.quality > 0, stripVh);
+      renderScenery(ctx, world.id, this.camera.x - shakeX, this.camera.y - shakeY, vw, vh, this.gameTime, this.quality > 0, stripVh, true);
       letBackdropDown(0);
       setBackdropStop(Infinity);
       setBackdropStart(-Infinity);
@@ -11688,6 +11689,7 @@ export class GameEngine {
       },
       score: (n) => (this.runScore += n),
       shake: (n) => (this.camera.trauma = Math.min(1, this.camera.trauma + n)),
+      floorGoes: groundGoes,
       dropFloor: (ids) => {
         const gone = (pl: Platform) => !ids.includes(pl.id);
         this.platforms = this.platforms.filter(gone);
