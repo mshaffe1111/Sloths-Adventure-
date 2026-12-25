@@ -1,0 +1,41 @@
+bot of 11-08 true 
+  ok    finishSeconds p50: 173.9 / 167
+  ok    livesPerRun mean: 0.35 / 0.28
+  ok    putbacksPerRun mean: 0.28 / 0.2
+  ok    secondPressDelayMs p50: 467 / 441
+  ok    top three pieces: w1-log-stair-test 0.44, w1-log-chain-rise 0.36, w1-canopy-rungs-level 0.22 / w1-mushroom-chain-back 0.4, w1-canopy-rungs-level 0.3, w1-log-chain-rise 0.25
+  ok    rescues: 0 / 0
+asis false 
+  ok    finishSeconds p50: 173.3 / 167
+  ok    livesPerRun mean: 0.33 / 0.28
+  ok    putbacksPerRun mean: 0.2 / 0.2
+  ok    secondPressDelayMs p50: 467 / 441
+  FAILS top three pieces: w1-log-chain-rise 0.82, w1-leap-stones 0.18, w1-double-teach 0.15 / w1-mushroom-chain-back 0.4, w1-canopy-rungs-level 0.3, w1-log-chain-rise 0.25
+  ok    rescues: 0 / 0
+cured false 
+  ok    finishSeconds p50: 174.5 / 167
+  ok    livesPerRun mean: 0.18 / 0.28
+  ok    putbacksPerRun mean: 0.13 / 0.2
+  ok    secondPressDelayMs p50: 500 / 441
+  FAILS top three pieces: w1-log-chain 0.29, w1-log-stair-test 0.19, w1-canopy-rungs-level 0.11 / w1-mushroom-chain-back 0.4, w1-canopy-rungs-level 0.3, w1-log-chain-rise 0.25
+  ok    rescues: 0 / 0
+bot of 11-08 two of three holds in 58 of 100 redraws
+asis two of three holds in 23 of 100 redraws
+cured two of three holds in 9 of 100 redraws
+an expert who never falls: ok finishSeconds p50 174.5; ok livesPerRun mean 0; ok putbacksPerRun mean 0; ok secondPressDelayMs p50 500; FAILS top three pieces w1-bank-run 0, w1-bounce-double 0, w1-canopy-rungs-level 0; ok rescues 0
+bot of 11-08 40 home 40 lives 14 put-backs 11 rescues 0 median 175.5
+as he is 40 home 40 lives 13 put-backs 8 rescues 0 median 174.3
+low step cured 40 home 40 lives 7 put-backs 5 rescues 0 median 175.4
+w1-mushroom-chain-back 10 0.40 | 0.17 0.08 0.00 | 12
+w1-canopy-rungs-level 20 0.30 | 0.22 0.06 0.11 | 18
+w1-log-chain-rise 8 0.25 | 0.36 0.82 0.09 | 11
+w1-log-chain 14 0.21 | 0.00 0.14 0.29 | 7
+w1-leap-stones 5 0.20 | 0.18 0.18 0.09 | 11
+w1-dip-double-teach 24 0.08 | 0.11 0.11 0.00 | 19
+w1-clearing 13 0.00 | 0.00 0.00 0.10 | 10
+w1-double-teach 20 0.00 | 0.10 0.15 0.10 | 20
+w1-log-stair-test 30 0.00 | 0.44 0.12 0.19 | 16
+w1-sunlit-log 10 0.00 | 0.08 0.00 0.00 | 12
+bot of 11-08 mean distance 0.0406 32
+as he is mean distance 0.0474 32
+low step cured mean distance 0.0437 32

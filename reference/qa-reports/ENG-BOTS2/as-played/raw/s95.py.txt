@@ -1,0 +1,18 @@
+import json,glob
+S='/tmp/claude-0/s/827842345022/scratchpad/'
+P=json.load(open(S+'pa/tools/playtesters/profiles/tiers/expert.json'))['all']['normal']['pieces']
+def load(fs):
+    return [json.loads(l) for f in fs for l in open(f) if l.startswith('{')]
+def rate(R):
+    c={}
+    for q in R:
+        for p in q['pieces']: b=c.setdefault(p['id'],[0,0]); b[0]+=1; b[1]+=p['lives']+p['putbacks']
+    return c
+old=[q for q in load([S+'pa/reference/qa-reports/R-165.59/calibration-0.9.5.jsonl']) if q.get('tier')=='expert' and q['setting']=='normal']
+R={'bot of 11-08':old,'as he is':[q['r'] for q in load(sorted(glob.glob(S+'o95-asis-*.txt')))],'low step cured':[q['r'] for q in load(sorted(glob.glob(S+'o95-cured-*.txt')))]}
+for k,r in R.items(): t=sorted(q['finishSeconds'] for q in r if q['finishSeconds']); print(k,len(r),'home',sum(q['end']=='shrine' for q in r),'lives',sum(q['lives'] for q in r),'put-backs',sum(q['putbacks'] for q in r),'rescues',sum(q['rescues'] for q in r),'median',t[len(t)//2] if t else None)
+C={k:rate(r) for k,r in R.items()}; ids=[i for i,v in P.items() if v['runs']>=5 and all(i in c and c[i][0]>=5 for c in C.values())]
+for i in sorted(ids,key=lambda i:-(P[i]['lives']+P[i]['putbacks'])/P[i]['runs']):
+    t=(P[i]['lives']+P[i]['putbacks'])/P[i]['runs']; x=[C[k][i][1]/C[k][i][0] for k in C]
+    if t or any(x): print(i,P[i]['runs'],f'{t:.2f} |',' '.join(f'{q:.2f}' for q in x),'|',C['as he is'][i][0])
+for k in C: print(k,'mean distance',round(sum(abs(C[k][i][1]/C[k][i][0]-(P[i]['lives']+P[i]['putbacks'])/P[i]['runs']) for i in ids)/len(ids),4),len(ids))

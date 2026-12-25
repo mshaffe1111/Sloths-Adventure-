@@ -1,0 +1,8 @@
+import fs from 'node:fs';
+const W='/tmp/claude-0/s/827842345022/scratchpad/old95/'; await import(W+'src/game/headlessDom.ts'); const { seedListVersion } = await import(W+'src/game/testRound.ts'); const { generateStage, setLayoutVariant } = await import(W+'src/game/stageGenerator.ts'); const { generateAllLevels } = await import(W+'src/game/worldsData.ts');
+console.log('list', seedListVersion('1-1')); const cfg = generateAllLevels().find((l: any) => l.id === '1-1')!;
+const odd: string[] = []; const walk = (o: any, p: string, d = 0) => { if (o === null || typeof o !== 'object') { if (typeof o === 'function' || (typeof o === 'number' && !Number.isFinite(o))) odd.push(p + ' ' + String(o).slice(0, 30)); return; } if (!Array.isArray(o) && Object.getPrototypeOf(o) !== Object.prototype) odd.push(p + ' ' + o.constructor?.name); if (d < 7) for (const k of Object.keys(o)) walk(o[k], p + '.' + (Array.isArray(o) ? '#' : k), d + 1); };
+const out: any = {}; for (let v = 1; v <= 40; v++) { setLayoutVariant(v); const st: any = generateStage({ ...cfg, unlocked: true }, 'normal'); setLayoutVariant(null); if (v <= 2) walk(st, 'st'); out[v] = st; }
+console.log('odd', [...new Set(odd)].slice(0, 20)); const s = JSON.stringify(out); console.log('bytes', s.length, 'keys', Object.keys(out[1]).map((k) => `${k}:${Array.isArray(out[1][k]) ? out[1][k].length : typeof out[1][k]}`).join(' ')); fs.writeFileSync('/tmp/claude-0/s/827842345022/scratchpad/st95.json', s);
+for (const k of Object.keys(out[1])) { const n = Object.values(out).reduce((a: number, st: any) => a + JSON.stringify(st[k] ?? null).length, 0) as number; if (n > 20000) console.log(k, n); }
+console.log('gen2 pieces', JSON.stringify(out[1].gen2).slice(0, 700));
