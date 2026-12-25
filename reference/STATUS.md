@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8. Thu 12-24, 6:54 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8. Thu 12-24, 7:08 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it; REPORTED = a helper said so. Every time comes from `date`.
 The lead's branch: `claude/practical-hopper-ddpvwh` (the only one this session may push). Helpers read RULES.md, cards and methods from `ccr-30301e37-pzupmq`.
@@ -11,7 +11,7 @@ Everything before, with every hash and ruling: `reference/archive/status/2026-12
 - His bar: 4-9 "dont ever half ass a level like this again"; 7-2's flat faces "Never allow this quality ever". No level goes out before the lead has played it whole at phone size, both shapes, and Matt has seen pictures.
 
 ## WAITING FOR MATT
-Nothing blocks. Welcome: his words on the five sketches on his phone (8-1, 8-2, 8-3, 8-7, 8-8) and on 8-6's parachute (picture sent 4:53 PM). Told him: ENG-LIGHT's session is barred from the lock, the seeds and the draw check; only he can open them there.
+Nothing blocks. Welcome: his words on the seven sketches on his phone (8-1, 8-2, 8-3, 8-4, 8-7, 8-8, 8-9) and on 8-6's parachute (picture sent 4:53 PM). Told him: ENG-LIGHT's session is barred from the lock, the seeds and the draw check; only he can open them there.
 0.10.23 LIVE since 5:08 PM (CHECKED). Told him: World 7's merge about 7:45 to 8:15 tonight.
 
 ## WORLD 7, 0.10.24: THE HEAD THAT SHIPS is 281897eadd37841d6e4bc2090a07f501532a9712 (t-eng-w6a). Nothing goes onto that branch any more.
@@ -26,20 +26,20 @@ Known and shipped: 7-6's small broken plant at x 4,167 and 13,795. If 1-1's buil
 From every place he can stand or hang there is a way on or back. A toy's heart 80 to 110 s for a hand that knows it, the LEVEL 2:00 or more, never stretched for the clock. Each page stays as it is until Matt has played it. freshThumb.ts in every toy that puts him back.
 | Level | Old game he picked | Builder | Where it is |
 |---|---|---|---|
-| 8-1 | Super Mario Bros. 3 | ENG-W5T | ON HIS PHONE (4a48d7833, page 031b2980-bed8-476f-b62c-3f27631df615). Next page 7afb01b30. Painted trial 131d3cb97: LEAF 1 (lily) chosen, stars out; owed: painted bird and feather, one winding stem for the climb. Nothing laid before he plays |
+| 8-1 | Super Mario Bros. 3 | ENG-W5T | ON HIS PHONE (4a48d7833, page 031b2980-bed8-476f-b62c-3f27631df615). Next page 7afb01b30. Painted trial a492cbc0b: lily leaf, one winding stem, bird and feather from our own paint, looked at, yes; owed: night at the star, a rim of light on him. Nothing laid before he plays |
 | 8-2 | A Link to the Past | DIRECT-59 | ON HIS PHONE (9f8e54820, page 86c4f584-227f-4857-bec2-f6ca03f3a333). Next page 2a7f723b1 |
 | 8-3 | Donkey Kong Country | ENG-W5E | ON HIS PHONE (f40b70a9f, page 6dea1718-f37a-4295-ae6a-162bcf6160a9). NEXT PAGE READY: 272497603f2d8f984cdd79b086fcdbfc3c3e4ad4, tester yes, up once he has played. Level page ruled; paint list 24 pieces, about $1.60, waits for him at the prompt |
-| 8-4 | Adventure Island | DIRECT-68 | fe62207099a9a035dfc10d005b3bda344cde8021: the first ride home always there, third head throws twice; played by the lead (57 s); W8-PITCH-1 plays the way home, then a new page. Then the missing 0:22, then the dark half in gray |
-| 8-5 | Klonoa | ENG-W5F | 12ebeef026e9ab33eac13668945c3b1c4edd2aa5: a flower grabs him, whole last gap shown; played by the lead (47 s); READ-1 plays it cold, then a new page. Level page asked for |
+| 8-4 | Adventure Island | DIRECT-68 | ON HIS PHONE since 7:02 PM (fe6220709, page 7aea96a2-c4be-45d1-b2ba-8ac8e528aa0d). Known: on the SHORT road, who hops into the ride flower has no ride home. Then the 0:22, the last picture with the lit flowers that sound, the dark half |
+| 8-5 | Klonoa | ENG-W5F | READ-1 on 12ebeef02: not yet: the moon does not always hold him; cures ordered, then the page. Level page abee6b523 and its sky (Milky Way over 8-1's rocks), yes; "bring her along" starts in gray |
 | 8-6 | Super Mario World | ENG-SWIM | 4c7d941ff has W8-PITCH-2's yes; the LAST BED cost the lead 3 to 7 tries; hash with the cure 7:15, then a new page |
-| 8-7 | Lemmings | ENG-W6HERD | ON HIS PHONE (632b74d7e, page 510441b0-99a7-431a-accd-4f0ee854a6c5). Cured and built: 10b4ee2a1e891097812687ba7cdca1a46a5b02fa, played whole by the lead both ways up (69 s); page renewed on W8-PITCH-2's yes. Ground half built (6e7ddb25e); NOT joined to the tree before DIRECT-64 says whether the way back is dull |
-| 8-8 | Mario Bros. 7800 | ENG-W6LIGHTS | ON HIS PHONE (page b1e0f31e-fa57-49fb-829c-d196d6f64542). 195ce8e33cdbd65f5bdebba14c05afbdb95fbf20: he sleeps at the end, nest in the picture sideways, draw count fine; W8-PITCH-1 plays it whole |
-| 8-9 | Abe's Oddysee | ENG-W6BASKET | three causes found for the little ones lost without a reason; hash 7:00, W8-PITCH-2 plays, then a new page |
-| 8-10 | the Monarch | DIRECT-65 | round one played by the lead (2a4438da8): the moment is there; four faults of fairness ordered; her hum 196526bdd pushed, measured, heard by NOBODY yet; DIRECT-64 plays cold; round two first look 8:15 PM |
+| 8-7 | Lemmings | ENG-W6HERD | ON HIS PHONE, renewed 7:01 PM with 10b4ee2a1 (page 510441b0-99a7-431a-accd-4f0ee854a6c5, version 1798156897-8b61). Ground half: DIRECT-64 "not dull, the best thing in the toy"; ground and tree joined 7:50 PM |
+| 8-8 | Mario Bros. 7800 | ENG-W6LIGHTS | ON HIS PHONE (page b1e0f31e-fa57-49fb-829c-d196d6f64542). 195ce8e33: W8-PITCH-1 yes; first the pair that lies at the open end of a bough must always be pushable, then the page is renewed |
+| 8-9 | Abe's Oddysee | ENG-W6BASKET | ON HIS PHONE since 7:05 PM (3c5c0379d, page 6fe66560-6729-4a62-afcb-30f5a54488fe). Known: the sleeping bird on his head calls too and can cost him two; cure ordered, page then renewed; the sleeper after it |
+| 8-10 | the Monarch | DIRECT-65 | DIRECT-64: yes for the phone; round one with all eleven cures 7:45 PM, then the page; round two whole in gray 9f666e6e9, takes the same cures |
 
 ## THE RELEASE AFTER WORLD 7
-ONE JOINER: ENG-W6A, begun 6:30 PM on 281897ead, LOCAL until Matt has merged; REL-52 second reader; full set once on the finished tree. Nothing of World 8 in it. HOW TO REBUILD ITS TREE: `reference/handoffs/after-world-7-tree.md`. Six joins in; next ENG-LIGHT 1c085116b805922e5bd9a9c73382799fb922184c. No new branch.
-- HELD THUMB, LIVE FAULT: DIRECT-59 845372254c376c3a2d88484af8c87b7913cb177e MUST NOT BE JOINED AS IT IS: it stops him behind each door of 7-9 (ENG-BOTS2, 0 of 12 finish). RULED: only a loss makes the old thumb stop; a door, lift or hall is no put-back; every caller listed as loss or way, held by a test. Then the 200 recorded runs by BOTS.md: re-run WITHOUT commit, table to the lead, recommitted only if every verdict stays.
+ONE JOINER: ENG-W6A, begun 6:30 PM on 281897ead, LOCAL until Matt has merged; REL-52 second reader; full set once on the finished tree. Nothing of World 8 in it. HOW TO REBUILD ITS TREE: `reference/handoffs/after-world-7-tree.md`. Nine joins in. No new branch.
+- HELD THUMB, LIVE FAULT: DIRECT-59 bdf2b6850cc7bfff4ec21675189648fc61a6fba2: 7-9's doors cured, every caller says loss or way. NOT JOINED: in the 200 recorded runs the EXPERT falls 25 times, was 18 (0.63 a run, bound 0.5); chance or cause by 8:00 PM from 120 other layouts. The bound stands. No recommit before the lead has the table.
 - CONTROLS, LIVE FAULT: a quick flick up leaves that thumb deaf to a push sideways; ENG-STEPFOOT, ~8:30 PM to READ-1, then the lead (base e23be3af57c0023477aea60d5df35b9282cf3e4b).
 - Cut-off plants: ENG-W6MUD b5ef3dadf531e67ea0125da66d8e1e9ca2e3848c, 34 mended, yes; lock, picture check, whole list running, then REL-52.
 - 7-6's fresh push up under his own roof: ENG-W7DIG f4a626025f7161254afeaaf2d3888c577c4417e5 (READ-1 has it).
