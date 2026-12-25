@@ -4,13 +4,13 @@
 9-10, the Drake, has nothing to pick.
 
 ## Read this first
-1. **All nine first choices are on Matt's lists, and all nine are arcade or 8-bit, 1981 to 1991.** Of the 27, 24 are on a list. **Three are not: Excitebike, Pong and Tapper.** They were our own plan of 12-23, they fit the heat, and none of them stands first.
-2. **9-4 is your decision before he sees it.** You ruled on 12-23 that Pong "can't go", because 9-10 is built on it. It isn't on his lists, so it is second here. My first choice keeps the thing that matters: the coal comes over, and nobody says who throws it. The last stretch can still be hitting it back.
+1. **All nine first choices are on Matt's lists, and all nine are arcade or 8-bit, 1981 to 1991.** Of the 27, 25 are on a list. **Two are not: Excitebike and Tapper.** They were our own plan of 12-23, they fit the heat, and neither stands first.
+2. **9-4, as the lead has ruled (12-25, 12:58 PM):** Mega Man stands where I had Pong; Pong stays 9-10's own. Whatever he picks, the last stretch of 9-4 has to be tapping one coal back (`w9-ground.md`), because 9-10 is built on it. Mega Man (1987) is also the old game behind the Golem's fight in 7-10, with another moment of it; no level uses it.
 3. **He has seen seven of the nine first choices before and picked something else** (all but Ninja Gaiden Shadow and Qix). DuckTales twice, Super Mario Bros. twice. The unused arcade and 8-bit games on his lists are nearly used up. For most of them it is another moment of the game this time, or the place finally fits. For World 10 there will be hardly any left.
 4. **Kept out on purpose, for World 10:** Smurf, his favorite, planned for 10-1, and Elevator Action, planned for 10-7. If he should get Smurf now, tell me, and it goes to 9-1.
-5. **The order is the game's today** (`stagePlan.ts`): 9-5 Vent Riding, 9-7 Lava Steps. You accepted on 12-23 that these two change places. The cards belong to the names and move with them.
+5. **The order is the one ruled on 12-23:** 9-5 Lava Steps, 9-7 Vent Riding. The game's code still has them the other way round.
 
-**The nine first choices, by what the thumb does:** 9-1 bouncing · 9-2 riding up · 9-3 flipping over and under · 9-4 dodging · 9-5 flying by tapping · 9-6 digging · 9-7 planning a path · 9-8 drawing · 9-9 carrying and choosing. Q*bert and Qix are the two nearest to each other (both are about not crossing your own path). If he takes both, 9-7 stays upright steps and 9-8 a flat cloth.
+**The nine first choices, by what the thumb does:** 9-1 bouncing · 9-2 riding up · 9-3 flipping over and under · 9-4 dodging · 9-5 planning a path · 9-6 digging · 9-7 flying by tapping · 9-8 drawing · 9-9 carrying and choosing. Q*bert and Qix are the two nearest to each other (both are about not crossing your own path). If he takes both, 9-5 stays upright steps and 9-8 a flat cloth.
 
 ## The levels
 
@@ -39,15 +39,15 @@
 | | On which list | What you DO in it | What it becomes with a sloth in the heat | Thumb |
 |---|---|---|---|---|
 | ★ **Super Mario Bros.** (1985) | 100 list, #5 | In the castle his fire comes flying down the hall long before you see him. | Coals fly out over the doorstep, high ones and low ones. Nobody says who throws them. Hop, duck, get to the door. | flick up, flick down |
-| **Pong** (1972) | **NOT on his lists** | Hit it back, and don't miss. | A coal comes over the wall. Tap it back, and it comes again. Somebody over there is playing with him. | get under it, tap |
+| **Mega Man** (1987) | 100 list, #13 | The yellow giant comes flying past in pieces, always in the same order, and builds itself up on the other side. | The fire flies past in pieces, always in the same order, and builds itself up on the other side. Learn the order, and be where the next piece isn't. | hop, duck, remember |
 | **Superhot** (2016) | idea table, put aside | Time only moves when you move. | While he hangs still, the coals hang still in the air too, and so does the big eye. Every step he takes, everything takes one. | move, stop, think |
 
-### 9-5 Vent Riding: hot air out of the mountain
+### 9-5 Lava Steps: crust that hardens and melts
 | | On which list | What you DO in it | What it becomes with a sloth in the heat | Thumb |
 |---|---|---|---|---|
-| ★ **Balloon Fight** (1984) | idea table | Tap, tap, tap to stay up. Sparks everywhere, and no ground. | He hangs on two tufts of fluff and paddles. A spark pops one, and he's twice as heavy. The mountain's breath throws him about. | tap, tap, tap |
-| **Donkey Kong Country 2** (1995) | 100 list, #45 | A hot-air balloon over lava. It sinks, unless you steer it over the steam. | He rides a big seed pod that is always sinking. Lean it over the next steam, or hop off before it dips. | lean, hop off |
-| **Angry Birds** (2009) | idea table | Pull back, aim, let go. | He sits in a bent young tree. Pull back, let go, and the steam on the way bends his flight. | pull, aim, let go |
+| ★ **Q*bert** (1982) | idea table | Hop on every step till they've all changed color, and don't hop off the edge. | Each step he lands on goes from red to black. Land twice, and it's red again. A hot boulder hops after him. | flick, four ways |
+| **Contra III** (1992) | 100 list, #34 | Hang from a flying missile, and jump to the next one before it blows up. | The mountain spits rocks. He grabs one on its way up, and hops to the next before it falls. | grab, hop, grab |
+| **Sound Shapes** (2012) | idea table, put aside | The steps move to the music, so you hop to the beat. | The mountain thumps. On the thump the crust is hard, between thumps it's soup. He crosses in time. | hop on the beat |
 
 ### 9-6 Ash Fields: soft gray ash, and hunters too hot to think
 | | On which list | What you DO in it | What it becomes with a sloth in the heat | Thumb |
@@ -56,12 +56,12 @@
 | **Tapper** (1983) | **NOT on his lists** | Slide everybody a drink before they reach you, and catch the empty glasses. | Four ledges of thirsty hunters. He slides each one a gourd of water, and has to be there when it comes back. | hold to fill, let go to slide |
 | **Ghosts 'n Goblins** (1985) | 100 list, #6 | They come up out of the ground anywhere. One hit, and you run on in your underwear. | He wears a coat of wet mud. Bubbles pop up out of the ash. One hit and the coat is gone, and he runs bare to the next puddle. | hop, turn, hop |
 
-### 9-7 Lava Steps: crust that hardens and melts
+### 9-7 Vent Riding: hot air out of the mountain
 | | On which list | What you DO in it | What it becomes with a sloth in the heat | Thumb |
 |---|---|---|---|---|
-| ★ **Q*bert** (1982) | idea table | Hop on every step till they've all changed color, and don't hop off the edge. | Each step he lands on goes from red to black. Land twice, and it's red again. A hot boulder hops after him. | flick, four ways |
-| **Contra III** (1992) | 100 list, #34 | Hang from a flying missile, and jump to the next one before it blows up. | The mountain spits rocks. He grabs one on its way up, and hops to the next before it falls. | grab, hop, grab |
-| **Sound Shapes** (2012) | idea table, put aside | The steps move to the music, so you hop to the beat. | The mountain thumps. On the thump the crust is hard, between thumps it's soup. He crosses in time. | hop on the beat |
+| ★ **Balloon Fight** (1984) | idea table | Tap, tap, tap to stay up. Sparks everywhere, and no ground. | He hangs on two tufts of fluff and paddles. A spark pops one, and he's twice as heavy. The mountain's breath throws him about. | tap, tap, tap |
+| **Donkey Kong Country 2** (1995) | 100 list, #45 | A hot-air balloon over lava. It sinks, unless you steer it over the steam. | He rides a big seed pod that is always sinking. Lean it over the next steam, or hop off before it dips. | lean, hop off |
+| **Angry Birds** (2009) | idea table | Pull back, aim, let go. | He sits in a bent young tree. Pull back, let go, and the steam on the way bends his flight. | pull, aim, let go |
 
 ### 9-8 Pell's Thread: the lieutenant's lost thread
 | | On which list | What you DO in it | What it becomes with a sloth in the heat | Thumb |
@@ -84,8 +84,8 @@
 | 9-3 Ninja Gaiden Shadow | hanging under roots (3-2) | there he hangs and creeps; here he changes sides, again and again |
 | 9-3 Aladdin | the glide (8-6), Dot's flight (World 4) | he can't stop, and there is fire behind him |
 | 9-6 Lode Runner | digging (6-4, 7-6) | there he digs his way; here the hole is for somebody else |
-| 9-7 Contra III | the monkeys (8-3) | they throw him when he says so; the rocks don't wait |
-| 9-7 Sound Shapes | leaf pads that pop in order (5-4) | there he learns an order; here he keeps a beat |
+| 9-5 Contra III | the monkeys (8-3) | they throw him when he says so; the rocks don't wait |
+| 9-5 Sound Shapes | leaf pads that pop in order (5-4) | there he learns an order; here he keeps a beat |
 | 9-2 Ice Climber | bumping from below (8-8), the floor that breaks (6-1) | **the weakest of the 27 on "never done before"** |
 
 ## Harder than World 8, and no long straight runs
@@ -94,10 +94,10 @@ Every card has a place where two things have to be judged at once: where to land
 ## What I checked, and what I didn't
 - **"Not used":** against Matt's picks for Worlds 5 to 8 (`w5` to `w8-choice/matt-picks.txt`), your mix for World 4 (`w4-mix.md`), and for World 3 what SCOUT-W6 wrote down (Metroid, Metroid Dread, Donkey Kong Country, Rayman Legends). **For Worlds 1 and 2 I found no full list,** only notes: Pitfall!, Jungle Hunt, Donkey Kong, Donkey Kong Jr., Frogger, Mario Bros., Abe's Oddysee, Wonder Boy, Wario Land 4, Yoshi's Island. None of these is on a card.
 - **Small things borrowed long ago:** the idea table and the About page credit some of the 27 with one small idea (Bubble Bobble, Ice Climber, Balloon Fight, Montezuma's Revenge, Q*bert and Amidar, Angry Birds, Super Mario Bros.). No level is built on them that I could find.
-- **Shown to him before, not picked:** DuckTales (World 5, World 7); Bubble Bobble (World 8); Ice Climber (World 7, World 8); Super Castlevania IV (World 5, World 8); Aladdin (World 5); Super Mario Bros. (World 7, World 8); Balloon Fight (World 8); Donkey Kong Country 2 (World 5, World 6, World 8); Lode Runner (World 7); Ghosts 'n Goblins (World 8); Q*bert (World 8); Montezuma's Revenge (World 7).
-- **From our own World 9 page of 12-23** (`w9-picks-page`): Excitebike, Bubble Bobble, Pong, Q*bert, Amidar, Tapper, Balloon Fight and Qix were on it, most of them with the same idea. I don't know whether he ever saw that page.
+- **Shown to him before, not picked:** DuckTales (World 5, World 7); Bubble Bobble (World 8); Ice Climber (World 7, World 8); Super Castlevania IV (World 5, World 8); Aladdin (World 5); Super Mario Bros. (World 7, World 8); Mega Man (World 7); Q*bert (World 8); Lode Runner (World 7); Ghosts 'n Goblins (World 8); Balloon Fight (World 8); Donkey Kong Country 2 (World 5, World 6, World 8); Montezuma's Revenge (World 7).
+- **From our own World 9 page of 12-23** (`w9-picks-page`): Excitebike, Bubble Bobble, Q*bert, Amidar, Tapper, Balloon Fight and Qix were on it, most of them with the same idea. I don't know whether he ever saw that page.
 - **The old games, looked up today** (search summaries, mostly fan wikis; no page opened): DuckTales, Pulseman, Bubble Bobble, Super Castlevania IV, Ninja Gaiden Shadow, Aladdin's carpet (the Genesis one), Super Mario Bros.'s fire from off the screen, Balloon Fight, Donkey Kong Country 2's balloon, Lode Runner, Contra III, Qix, Amidar (in outline), Sound Shapes, Montezuma's Revenge, Ghouls 'n Ghosts, Gunstar Heroes.
-- **From memory only:** Excitebike, Pong, Ice Climber, Superhot, Angry Birds, Tapper, Ghosts 'n Goblins, Q*bert, Unravel Two, Super Mario Galaxy. For the last one: I think the copies are in the second Galaxy (2010); his table says the first (2007), so the button says only "Super Mario Galaxy".
+- **From memory only:** Excitebike, Mega Man's yellow giant, Ice Climber, Superhot, Angry Birds, Tapper, Ghosts 'n Goblins, Q*bert, Unravel Two, Super Mario Galaxy. For the last one: I think the copies are in the second Galaxy (2010); his table says the first (2007), so the button says only "Super Mario Galaxy".
 - **One thumb:** every card can be played with one, on paper. The two I trust least on glass: Qix (the finger hides the line) and Balloon Fight (tapping for two minutes gets tiring, so it wants rests).
 - **World 9 today:** the nine names and goals are in the game; nothing of it is hand-made yet. Heat, shade, vents, crust floors and the Drake's gaze are on the world map as plans; I saw only the gaze named in the code.
 

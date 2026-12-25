@@ -19,23 +19,23 @@ First line of each level = my first choice. At most 12 words each. * = not on Ma
 
 **9-4 The Drake's Doorstep**
 - Super Mario Bros. (1985): Hop the low fire, duck the high fire. Who's throwing?
-- Pong* (1972): Hit the coal back over the wall. Somebody answers.
+- Mega Man (1987): Fire flies past in pieces, always in the same order. Learn it.
 - Superhot (2016): Everything stands still until you move.
 
-**9-5 Vent Riding**
-- Balloon Fight (1984): Tap, tap, tap to stay up between the sparks.
-- Donkey Kong Country 2 (1995): Steer a sinking balloon from steam to steam.
-- Angry Birds (2009): Pull back, aim, let go. Pokey flies.
+**9-5 Lava Steps**
+- Q*bert (1982): Hop on every hot step once. Something hops after you.
+- Contra III (1992): Grab a flying rock, hop to the next before it drops.
+- Sound Shapes (2012): The floor's only hard on the beat. Hop in time.
 
 **9-6 Ash Fields**
 - Lode Runner (1983): Dig a hole, they fall in, walk over their heads.
 - Tapper* (1983): Slide every thirsty hunter some water before he gets you.
 - Ghosts 'n Goblins (1985): Things pop up everywhere. One hit, and your coat's gone.
 
-**9-7 Lava Steps**
-- Q*bert (1982): Hop on every hot step once. Something hops after you.
-- Contra III (1992): Grab a flying rock, hop to the next before it drops.
-- Sound Shapes (2012): The floor's only hard on the beat. Hop in time.
+**9-7 Vent Riding**
+- Balloon Fight (1984): Tap, tap, tap to stay up between the sparks.
+- Donkey Kong Country 2 (1995): Steer a sinking balloon from steam to steam.
+- Angry Birds (2009): Pull back, aim, let go. Pokey flies.
 
 **9-8 Pell's Thread**
 - Qix (1981): Draw a loop with the thread. Don't get caught halfway.
