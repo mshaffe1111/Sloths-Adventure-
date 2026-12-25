@@ -59,6 +59,11 @@ export class SlideRun {
     return this.phase === 'slide';
   }
 
+  /** (ENG-LIGHT) the whole of the flume's warm drawing at once, under the title card (engine.ts settlePieces): it was made in his first second on the floor, eight frames of 65 to 180 ms. A picture not in yet: overlay() makes the rest as ever */
+  settle(W: number, H: number, dpr: number): void {
+    while (this.warmed < 8 && prewarmSlide(this.sim, W, H, dpr, this.warmed)) this.warmed++;
+  }
+
   /** a line of his, in the bubble (World 7: his own voice) */
   line(text: string, seconds: number) {
     this.say = { text, t: seconds };

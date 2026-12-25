@@ -10490,7 +10490,7 @@ export class GameEngine {
   /** the stage's pieces make what they draw from (stageReady.ts, under the title card) */
   /** what he has been shown since the game was opened (PieceHost.shownBefore) */
   private readonly shown = new Set<string>();
-  settlePieces() { for (const q of this.pieces) q.settle?.(); if (this.currentStage.searchFerns?.length) settleFerns(); }
+  settlePieces() { for (const q of this.pieces) q.settle?.(); this.slideRun?.settle(this.viewCssW, this.viewCssH, this.renderDpr()); if (this.currentStage.searchFerns?.length) settleFerns(); }
   public render() {
     const ctx = this.ctx;
     const dpr = this.renderDpr();
