@@ -13,7 +13,7 @@ const KINDS = AT.crowns as unknown as Record<string, Kind>, HI = AT.hi, OF = (w:
 const NAMES: Record<Wood, readonly string[]> = { round: OF('round'), fan: OF('fan'), roof: OF('roof').filter((k) => k !== 'roofD'), needle: OF('needle') }, /** (the wide ones have a dark foot: small, they stood on the slopes as little mushrooms) */ SMALL: Record<Wood, readonly string[]> = { round: ['mangrove', 'bush'], fan: ['fanD', 'fanD'], roof: ['roofC', 'roofC', 'roofC', 'roofD'], needle: ['needleC', 'needleB'] };
 /** `out`: no leaf stands further over the line his feet touch than this (px); `in_`: and where it lies further under it than this, one more crown goes; `sizes`: the great ones first, the small ones in what is left;
  *  `sprig`: a sprig stands out so far (px), only on a slope; `deep`: how far down the wood is filled; `night`: how dark it is down there */
-export const CROWNS = { out: 2.5, in_: 7, sizes: [1.5, 1.2, 0.92, 0.7, 0.5, 0.36, 0.25, 0.22], deep: 1150, sprig: 15, night: 0.9 } as const;
+export const CROWNS = { out: 2.5, in_: 7, sizes: [1.5, 1.2, 0.92, 0.7, 0.5, 0.36, 0.25, 0.22], deep: 1150, sprig: 15, night: 0.78 } as const;
 export interface Crown8 { /** one of the four crowns, or a stretch of trunk */ kind: string; x: number; y: number; k: number; flip: boolean; night: number; /** of the rows inside: it may give way to a trunk */ row?: boolean; /** behind all the others */ back?: true }
 const pick = <V>(of: readonly V[], rnd: () => number): V => of[Math.floor(rnd() * of.length)];
 let pic: HTMLImageElement | null = null, asked = false;
@@ -81,7 +81,7 @@ export function wood(T: Treetops, a: number, b: number): Crown8[] {
       c.night = 1; c.row = true; out.push(c);
     }
   }
-  for (const c of out) { if (MORE[c.kind]) continue; const d = c.y - KINDS[c.kind].box[3] / HI / 2 * c.k - T.at(c.x), w = Math.max(0, Math.min(1, Math.max(0, d) / 620)); c.night = Math.min(CROWNS.night, (c.night ? 0.3 : 0) + 0.62 * w); }
+  for (const c of out) { if (MORE[c.kind]) continue; const d = c.y - KINDS[c.kind].box[3] / HI / 2 * c.k - T.at(c.x), w = Math.max(0, Math.min(1, Math.max(0, d) / 620)); c.night = Math.min(CROWNS.night, (c.night ? 0.24 : 0) + 0.54 * w); }
   // sprigs stand out of the rim here and there, on the slopes, never where he may stand: behind the leaves, a little of them over
   for (let i = 30, n = 0; i < N - 30; n++) {
     const p = line[i], w0 = T.wood?.(p.x) ?? 'round'; if (w0 !== 'round') { i += 40; continue; } const kind = `sprig${n % 2}`, w = MORE[kind][2] / HI, h = MORE[kind][3] / HI, c: Crown8 = { kind, x: p.x - p.nx * (w * 0.5 - CROWNS.sprig), y: p.y - CROWNS.sprig * 0.8 - h * 0.12, k: 0.85 + 0.3 * rnd(), flip: p.nx > 0 === (n % 2 === 0), night: 0 };
@@ -117,10 +117,14 @@ export function layHem(g: CanvasRenderingContext2D, T: Treetops, from: number, x
     g.save(); g.translate(c.x, c.y); if (c.flip) g.scale(-1, 1); g.drawImage(cut(c.kind, c.night), -W / 2, 0, W, H); g.restore();
   }
 }
-/** the rim of a hollow crown in leaves, from x0 to x1 along `y`: small crowns side by side, the same ones always */
-export function layRim(g: CanvasRenderingContext2D, x0: number, x1: number, y: (x: number) => number, of: Wood = 'round'): void {
-  const n = Math.max(3, Math.round((x1 - x0) / 26));
-  for (let i = 0; i <= n; i++) { const x = x0 + ((x1 - x0) * i) / n, kind = SMALL[of][(i * 5) % 7 < 4 ? 0 : 1], [, , w, h] = box(kind), k = 0.27 + 0.07 * ((i * 0.618) % 1); g.drawImage(cut(kind, 0.1), x - (w / HI / 2) * k, y(x) - 6 + 5 * ((i * 0.37) % 1), (w / HI) * k, (h / HI) * k); }
+/** the rim of a hollow crown in leaves, from x0 to x1 along `y`: small crowns side by side, the same ones always; `melts`: at both its ends they are small and pale and sink into the wood (straight off, it was a clipped hedge) */
+export function layRim(g: CanvasRenderingContext2D, x0: number, x1: number, y: (x: number) => number, of: Wood = 'round', melts = false): void {
+  const n = Math.max(3, Math.round((x1 - x0) / 26)), was = g.globalAlpha;
+  for (let i = 0; i <= n; i++) {
+    const u = melts ? Math.min(1, (Math.min(i, n - i) + 0.35) / (n * 0.36)) : 1, x = x0 + ((x1 - x0) * i) / n, kind = SMALL[of][(i * 5) % 7 < 4 ? 0 : 1], [, , w, h] = box(kind), k = (0.27 + 0.07 * ((i * 0.618) % 1)) * (0.55 + 0.45 * u);
+    g.globalAlpha = was * Math.min(1, u * 1.3); g.drawImage(cut(kind, 0.1), x - (w / HI / 2) * k, y(x) - 6 + 5 * ((i * 0.37) % 1) + 13 * (1 - u), (w / HI) * k, (h / HI) * k);
+  }
+  g.globalAlpha = was;
 }
 /** one crown by itself, the middle of its top at (x, y) */
 export function layCrown(g: CanvasRenderingContext2D, kind: string, x: number, y: number, k: number, night: number, flip = false): void {

@@ -9,46 +9,30 @@ import { greatReady, paintBed, paintGreat } from './swoopGreat.ts';
 import { paintSleeper, sleepersReady, type Kin } from './swoopSleepers.ts';
 
 /** px of picture over the highest leaf; how far down it goes under the deepest dip; its sharpness; how far a clump sits from the next */
-const OVER = 70, UNDER = 380, DENSITY = 0.8, EVERY = 38;
+const OVER = 70, UNDER = 520, DENSITY = 0.8, EVERY = 38;
 interface Pic { c: HTMLCanvasElement; x0: number; x1: number; y0: number; y1: number }
 const baked = new WeakMap<SwoopRow, Pic[]>();
 const DEEP = '#10161c';
 /** the dark inside the painted wood */
 const NIGHT = [9, 15, 28] as const, INSIDE = 28;
-/** THE LOWEST LEAVES OF A VALLEY HAVE A PALE EDGE (W8-PITCH-2 and the lead, 12-25: in gray there was a clear line, in paint nobody saw where he would hit, or when to open): the wood is dark by its depth, and so
- *  the edge went with it. Its own leaves as they were before the dark, given back in a soft band along the line: nothing at a crown, which is light anyway, the more the deeper; so `wide` across it (px), so much of
- *  them at the very edge (share), and all of that from so deep under the line from crown to crown on (px); and the FLOOR, where it runs level, shines once more, so bright (that is where he would hit). Once, as the wood
- *  is baked */
-const EDGE = { wide: 60, most: 0.95, from: 60, full: 230, floor: [1, 0.4], level: 2 } as const;
-/** the picture as it is now, to be given back in part */
-function edgeOf(pic: HTMLCanvasElement): HTMLCanvasElement { const k = document.createElement('canvas'); k.width = pic.width; k.height = pic.height; k.getContext('2d')!.drawImage(pic, 0, 0); return k; }
-function layEdge(g: CanvasRenderingContext2D, lit: HTMLCanvasElement, T: Treetops, crowns: (x: number) => number, x0: number, x1: number, y0: number, y1: number): void {
-  const band = (of: HTMLCanvasElement, share: (deep: number, slope: number) => number, wide: number): HTMLCanvasElement => {
-    const m = of.getContext('2d')!, mask = document.createElement('canvas'), k = mask.getContext('2d')!; mask.width = of.width; mask.height = of.height; k.scale(DENSITY, DENSITY); k.translate(-x0, -y0);
-    for (let x = x0; x < x1; x += 3) {
-      const y = T.at(x + 1.5), slope = Math.abs(T.slope(x + 1.5)), u = Math.max(0, Math.min(1, (y - crowns(x) - EDGE.from) / (EDGE.full - EDGE.from))), off = [-48, -24, 0, 24, 48].reduce((n, d) => n + (T.crown(x + d) ? 0 : 0.2), 0), a = off * share(u * u * (3 - 2 * u), slope); if (a < 0.02) continue; // (a crown is no floor, however deep it lies: the last bed)
-      // (as wide across a steep side as over the bottom)
-      const down = wide * Math.min(2.6, Math.hypot(1, slope)), l = k.createLinearGradient(0, y - 40, 0, y + down);
-      for (const [at, h] of [[0, 1], [0.45, 0.9], [0.7, 0.45], [1, 0]] as const) l.addColorStop(at, `rgba(0, 0, 0, ${(a * h).toFixed(3)})`);
-      k.fillStyle = l; k.fillRect(x, y - 60, 3, down + 60);
-    }
-    m.globalCompositeOperation = 'destination-in'; m.drawImage(mask, 0, 0); mask.width = 0; return of;
-  };
-  const floor = band(edgeOf(lit), (deep, slope) => deep * Math.max(0, 1 - slope / EDGE.level), EDGE.wide), edge = band(lit, (deep) => EDGE.most * deep, EDGE.wide), w = x1 - x0, h = y1 - y0, was = g.globalAlpha;
-  g.globalCompositeOperation = 'source-atop'; g.drawImage(edge, x0, y0, w, h);
-  g.globalCompositeOperation = 'lighter'; for (const b of EDGE.floor) { g.globalAlpha = b; g.drawImage(floor, x0, y0, w, h); } g.globalAlpha = was; edge.width = floor.width = 0;
-}
+/** how dark the wood is so far (px) under the line from crown to crown */
+const DARK = [[0, 0], [91, 0.03], [260, 0.3], [468, 0.5], [780, 0.62], [1300, 0.74]] as const, GRID = 6;
+/** THE LOWEST LEAVES OF A VALLEY LIE IN THE MOON (W8-PITCH-2 and the lead, 12-25: in gray there was a clear line, in paint nobody saw where he would hit, or when to open; and upright a third of the phone was black).
+ *  The dark keeps off them: whole for `keeps` px under the line he hits, gone `fades` px deeper, `dim` of it even there. And the moon lays a light of its own on them, `lit` px down: `moon` on a side, `floor` more where it
+ *  runs level (that is where he would hit), the more the deeper; nothing at a crown, which is light anyway, however deep it lies (the last bed got a white patch) */
+const EDGE = { keeps: 34, fades: 150, dim: 0.05, moon: 0.42, floor: 0.5, level: 1.6, lit: 88 } as const;
 function bake(r: SwoopRow): Pic[] {
   const c = crestsOf(r), T = treetopsOf(r), out: Pic[] = [];
   const clumps: Array<{ x: number; y: number; s: number; k: number }> = [];
   for (let x = c[0].x - SWOOP_ENDS - 1420, k = 0, far = 0; x < c[c.length - 1].x + c[c.length - 1].flat[1] + 2020; x += 2) { const s = T.slope(x); far += 2 * Math.hypot(1, s); if (far >= EVERY) { far = 0; clumps.push({ x, y: T.at(x), s, k: k++ }); } }
   const cuts = [c[0].x - SWOOP_ENDS - 1300, ...c.map((q) => q.x), c[c.length - 1].x + c[c.length - 1].flat[1] + 1900];
+  // (how deep each picture goes; and where two meet, the higher of the two feet: to there both go down into one dark, or the deeper one showed its crowns beside the other's end)
+  const foot = cuts.slice(1).map((x1, i) => { let lo = -1e9; for (let x = cuts[i]; x <= x1 + (hemReady() ? 700 : 0); x += 10) lo = Math.max(lo, T.at(x)); return lo + UNDER; }), meet = cuts.map((_, i) => Math.min(foot[i - 1] ?? 1e9, foot[i] ?? 1e9));
   for (let i = 0; i < cuts.length - 1; i++) {
-    const x0 = cuts[i], x1 = cuts[i + 1]; let hi = 1e9, lo = -1e9;
-    for (let x = x0; x <= x1; x += 10) { const y = T.at(x); hi = Math.min(hi, y); lo = Math.max(lo, y); }
+    const x0 = cuts[i], x1 = cuts[i + 1]; let hi = 1e9;
+    for (let x = x0; x <= x1; x += 10) hi = Math.min(hi, T.at(x));
     // (the wood before the first hill goes down as deep as what comes after it: its foot was dark where the next picture's was not, a seam from top to bottom)
-    if (hemReady()) for (let x = x1; x <= x1 + 700; x += 10) lo = Math.max(lo, T.at(x));
-    const y0 = hi - OVER, y1 = lo + UNDER, pic = document.createElement('canvas');
+    const y0 = hi - OVER, y1 = foot[i], pic = document.createElement('canvas');
     pic.width = Math.ceil((x1 - x0) * DENSITY); pic.height = Math.ceil((y1 - y0) * DENSITY);
     const g = pic.getContext('2d')!;
     g.scale(DENSITY, DENSITY); g.translate(-x0, -y0);
@@ -61,14 +45,28 @@ function bake(r: SwoopRow): Pic[] {
     if (hemReady()) {
       layHem(g, T, c[0].x - SWOOP_ENDS - 1420, x0, x1, DENSITY);
       // (the moon stands over the wood: its crowns are light, its dips dark, down to one same dark: measured from the line from crown to crown, so that two pictures meet with no seam)
-      const p = c[i - 1] ?? c[0], q = c[i] ?? c[c.length - 1], [r0, g0, b0] = NIGHT, lit = edgeOf(pic);
-      g.globalCompositeOperation = 'source-atop';
-      for (let x = x0; x < x1; x += 16) {
-        const y = p.y + (q.y - p.y) * Math.max(0, Math.min(1, (x - p.x) / Math.max(1, q.x - p.x))), n = g.createLinearGradient(0, y, 0, y + 1300);
-        for (const [at, a] of [[0, 0], [0.07, 0.03], [0.2, 0.3], [0.36, 0.56], [0.6, 0.76], [1, 0.92]] as const) n.addColorStop(at, `rgba(${r0}, ${g0}, ${b0}, ${a})`);
-        g.fillStyle = n; g.fillRect(x, y0, 16, y1 - y0);
+      const p = c[i - 1] ?? c[0], q = c[i] ?? c[c.length - 1], [r0, g0, b0] = NIGHT, i_ = i;
+      // (both, the dark and the moon, are worked out on a coarse grid, a dot every GRID px, and laid on smoothly: strip by strip they took longer than the whole wood)
+      const w = Math.ceil((x1 - x0) / GRID) + 2, h = Math.ceil((y1 - y0) / GRID) + 2, shade = document.createElement('canvas'), moon = document.createElement('canvas'); shade.width = moon.width = w; shade.height = moon.height = h;
+      const sg = shade.getContext('2d')!, mg = moon.getContext('2d')!, S = sg.createImageData(w, h), M = mg.createImageData(w, h); let up = h, low = -1;
+      for (let i = 0; i < w; i++) {
+        const x = x0 + (i - 0.5) * GRID, y = p.y + (q.y - p.y) * Math.max(0, Math.min(1, (x - p.x) / Math.max(1, q.x - p.x))), top = T.at(x), s = Math.abs(T.slope(x)), m = 1 / Math.hypot(1, s), far = EDGE.lit / Math.max(0.35, m);
+        const off = [-48, -24, 0, 24, 48].reduce((n, d) => n + (T.crown(x + d) ? 0 : 0.2), 0), deep = Math.max(0, Math.min(1, (top - y - 60) / 260)) * off * (EDGE.moon * Math.min(1, m * 1.6) + EDGE.floor * Math.max(0, 1 - s / EDGE.level));
+        const end = meet[i_] + (meet[i_ + 1] - meet[i_]) * Math.max(0, Math.min(1, (x - x0) / (x1 - x0)));
+        for (let j = 0, k = 1; j < h; j++) {
+          const Y = y0 + (j - 0.5) * GRID, at = Y - y, d = Y - top, o = (j * w + i) * 4, u = Math.max(0, Math.min(1, (d * m - EDGE.keeps) / EDGE.fades)); while (k < DARK.length - 1 && at > DARK[k][0]) k++;
+          const [a0, v0] = DARK[k - 1], [a1, v1] = DARK[k], a = (v0 + (v1 - v0) * Math.max(0, Math.min(1, (at - a0) / (a1 - a0)))) * (EDGE.dim + (1 - EDGE.dim) * u * u * (3 - 2 * u)), z = Math.max(0, Math.min(1, (Y - end + 210) / 200)), l = d < -40 || d > far ? 0 : (1 - Math.max(0, d) / far) ** 1.4 * deep;
+          S.data[o] = r0; S.data[o + 1] = g0; S.data[o + 2] = b0; S.data[o + 3] = (1 - (1 - a) * (1 - z)) * 255; M.data[o] = 112; M.data[o + 1] = 128; M.data[o + 2] = 140; M.data[o + 3] = l * 255; if (l > 0.01) { up = Math.min(up, j); low = Math.max(low, j); }
+        }
       }
-      const n = g.createLinearGradient(0, y1 - 200, 0, y1 - 4); n.addColorStop(0, `rgba(${r0}, ${g0}, ${b0}, 0)`); n.addColorStop(1, `rgb(${r0}, ${g0}, ${b0})`); g.fillStyle = n; g.fillRect(x0 - 5, y1 - 200, x1 - x0 + 10, 200); layEdge(g, lit, T, (x) => p.y + (q.y - p.y) * Math.max(0, Math.min(1, (x - p.x) / Math.max(1, q.x - p.x))), x0, x1, y0, y1); g.globalCompositeOperation = 'source-over'; layGaps(g, T, c, x0, x1);
+      sg.putImageData(S, 0, 0); mg.putImageData(M, 0, 0); g.globalCompositeOperation = 'source-atop'; g.drawImage(shade, x0 - GRID, y0 - GRID, w * GRID, h * GRID);
+      // (the moon brings the leaves themselves out, light for light, their darks stay dark; cut to the leaves first: laid straight on, it lay on the sky beside them too)
+      if (low >= up) {
+        const cut = document.createElement('canvas'), k = cut.getContext('2d')!, t = Math.max(0, Math.floor((up - 2) * GRID * DENSITY)); cut.width = pic.width; cut.height = Math.min(pic.height, Math.ceil((low + 2) * GRID * DENSITY)) - t;
+        k.drawImage(moon, -GRID * DENSITY, -GRID * DENSITY - t, w * GRID * DENSITY, h * GRID * DENSITY); k.globalCompositeOperation = 'destination-in'; k.drawImage(pic, 0, -t);
+        g.save(); g.resetTransform(); g.globalCompositeOperation = 'color-dodge'; g.drawImage(cut, 0, t); g.restore(); cut.width = 0;
+      }
+      shade.width = moon.width = 0; g.globalCompositeOperation = 'source-over'; layGaps(g, T, c, x0, x1);
       out.push({ c: pic, x0, x1, y0, y1 }); continue;
     }
     // the wood inside: more leaves, darker the deeper, till it is only dark (a black block took half an upright picture)
