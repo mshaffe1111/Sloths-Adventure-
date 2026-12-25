@@ -44,8 +44,6 @@ export const WORLD_NAMES = [
 export interface StageStats {
   win: boolean;
   stars: number;
-  /** what the level itself can give for the third star (StagePiece.star) he did not do: the end card says so, if the stage has a line for it (stageClue.ts `missed`) */
-  missedStar?: true;
   livesLost: number;
   heartsLost: number;
   /** every time he fell: each heart lost, and each life or put-back that took no heart (engine.ts freeFalls). A report without it: its lives and hearts */

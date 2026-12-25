@@ -397,6 +397,14 @@ export function drawHeroSprite(ctx: CanvasRenderingContext2D, p: PlayerState, ti
   return true;
 }
 
+/** THE TOP OF HIS HEAD as he stands, and as he lands (from his feet, looking right, px; measured off hero-standard.webp: the first painted row, and the middle of the sixth under it) */
+const HEADS: Readonly<Record<string, readonly [number, number]>> = { idle: [7.8, -89], blink: [7.3, -89], land: [6.9, -67.2], recover: [4, -69], spring_squash: [11.6, -46.7] };
+/** where it is now, in the world: for whoever sits on it (8-6: Dot; ENG-SWIM) */
+export function headTop(p: PlayerState, time: number): { x: number; y: number } {
+  const ch = stdPick(p, time, events), [x, y] = HEADS[ch?.name ?? 'idle'] ?? HEADS.idle;
+  return { x: p.x + (p.grounded ? p.drawDx ?? 0 : 0) + p.facing * p.squashX * x, y: p.y + p.squashY * (y + (ch?.bob ?? 0)) };
+}
+
 /** the flat shadow disc at his feet (drawn about his own point), `w` px either side; on a top narrower than itself it keeps to that top
  *  (p.shadowRun, World 5), never hanging in the air either side */
 export function drawFootDisc(ctx: CanvasRenderingContext2D, p: Pick<PlayerState, 'x' | 'grounded' | 'drawDx' | 'shadowRun'>, w: number) {

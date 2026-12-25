@@ -94,6 +94,8 @@ export interface LevelConfig {
   objectiveType: ObjectiveType;
   /** what its card asks for in the level's own words, after "This stage:", where it is not the shrine ("all four through the hall") */
   goalWords?: string;
+  /** (ENG-W6HERD) no trail in the HUD: nothing here is walked along to its end, the level shows itself how far he is */
+  noTrail?: true;
   targetCount: number;
   timeLimit: number;  // seconds (0 = no limit)
   levelWidth: number;
@@ -136,6 +138,8 @@ export interface PlayerState {
   pushing?: boolean;
   /** game time he reached the exit, while the cheer plays before the stage clears (heroClips.ts) */
   cheerAt?: number;
+  /** ... and he waves instead, without a sound (StagePiece.softly) */
+  cheerSoft?: true;
   /** World 5's soft ground on him (w5Play.ts, w5Kit.ts SOFT): his droop step (0 eyes open .. 3 heaviest) and a seat's hold (sinking in,
    *  held, popping off), for his sleepy frames (heroStandard.ts stdPick). Unset: nothing soft on him */
   sleepy?: { droop: 0 | 1 | 2 | 3; seat: 'sink' | 'held' | 'pop' | null };

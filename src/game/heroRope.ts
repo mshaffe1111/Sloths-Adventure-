@@ -95,3 +95,21 @@ export function drawRopeTuck(ctx: CanvasRenderingContext2D, p: PlayerState, time
   ctx.restore();
   return true;
 }
+
+/** both his hands up and holding: the sheet's pictures for it, and where between his paws he holds (sheet px) */
+const HELD = { f1: [44, 10], f6: [77, 12], t56: [92, 12] } as const;
+export type RopePose = keyof typeof HELD;
+/** him hanging by both hands from (x, y), turned `rot` about them (8-6's leaf; ENG-SWIM). False until the sheet has loaded */
+export function drawRopePose(ctx: CanvasRenderingContext2D, name: RopePose, x: number, y: number, rot: number): boolean {
+  load();
+  if (!ready || !img) return false;
+  const f = ROPE_FRAMES[name], [gx, gy] = HELD[name], k = ROPE_K;
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(rot);
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
+  drawSheet(ctx, img, f.x, f.y, f.w, f.h, -gx * k, -gy * k, f.w * k, f.h * k);
+  ctx.restore();
+  return true;
+}

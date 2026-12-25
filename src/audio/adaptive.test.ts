@@ -140,3 +140,14 @@ test("a boss fight past its first phase never drops into the arrangement's break
   assert.ok(tracks.some((t) => t.spec.kind === 'drums' && t.gate.gain.calls.some((c) => c.value > 0.05)));
 });
 
+
+test('HOW FULL THE MUSIC IS (StagePiece.music): 1 is the piece as ever, and less only ever takes away: the drums first, then the figures, the bass, the chords; at 0 the tune alone, over a breath of them', () => {
+  const at = (full: number | null) => Object.fromEntries(ROLES.map((r) => [r, layerMix(r, S({ full }))])) as Record<Role, number>;
+  assert.deepEqual(at(1), at(null), 'the whole of it');
+  for (let k = 9; k >= 0; k--) for (const r of ROLES) assert.ok(at(k / 10)[r] <= at((k + 1) / 10)[r] + 1e-9, `${r} at ${k / 10}`);
+  const heard = (f: number) => ROLES.reduce((n, r) => n + at(f)[r], 0); for (let k = 9; k >= 0; k--) assert.ok(heard(k / 10) < heard((k + 1) / 10) - 0.05, `one more asleep is heard, at ${k / 10}`);
+  const gone = (f: number) => ROLES.filter((r) => at(1)[r] && !at(f)[r]); assert.deepEqual(gone(0.6), ['perc', 'stab']); assert.deepEqual(gone(0.3), ['counter', 'perc', 'stab', 'color']); assert.deepEqual(gone(0), ['counter', 'perc', 'low', 'stab', 'color']);
+  assert.equal(at(0).lead, 1); assert.ok(at(0).bed > 0.2 && at(0).bed < 0.4);
+  // said no more, and it comes back a bar at a time
+  let s = S({ full: 0.2 }); for (let k = 0; k < 12; k++) s = stepState(s, CALM); assert.ok((s.full ?? 1) > 0.98, `${s.full}`);
+});

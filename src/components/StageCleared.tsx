@@ -10,7 +10,7 @@ import { clueHeading, getStageClue } from './stageClue.ts';
 import type { StageStats } from '../game/badges.ts';
 import { ClrChips, ClrRibbon, useShortScreen, type ChipSpec } from './ClrParts.tsx';
 import { thingUrl } from '../game/thingArt.ts';
-import { floraChip, praiseFor, totalKills } from './stageSummary.ts';
+import { floraChip, praiseFor, showsScore, totalKills } from './stageSummary.ts';
 import { ModeChip } from './ModeChip.tsx';
 import { confettiPieces, type ConfettiPiece } from './fx/confetti.ts';
 import { COUNT_MS, COUNT_START_MS, countProgress, countValue, medalsAtMs, starTimes } from './fx/countUp.ts';
@@ -168,7 +168,7 @@ export const StageCleared: React.FC<StageClearedProps> = ({ levelConfig, starsEa
   const counted = ms >= COUNT_START_MS + COUNT_MS;
   const medalsIn = ms >= medalsAtMs(secret ? 0 : starsEarned);
 
-  const clue = getStageClue(levelConfig.id, stats?.missedStar);
+  const clue = getStageClue(levelConfig.id, starsEarned);
   // Pokey's pose follows the result: arms up for three stars, a fist pump for two, a content smile for one
   const pose = starsEarned >= 3 ? 'cheer_b' : starsEarned === 2 ? 'cheer_a' : 'idle';
   const poseLabel = starsEarned >= 3 ? 'Pokey cheers with both arms up' : starsEarned === 2 ? 'Pokey pumps a fist' : 'Pokey smiles, pleased with himself';
@@ -250,9 +250,11 @@ export const StageCleared: React.FC<StageClearedProps> = ({ levelConfig, starsEa
           {(() => {
             const main: ChipSpec[] = [
               { label: 'Time', value: fmtTime(timeSec * p) },
-              { label: 'Score', value: countValue(score, p).toLocaleString(), colour: '#fde68a' },
               // ("New!" waits for the score to finish counting, then pops)
-              { label: newBest ? 'Best' : 'Your best', value: newBest ? (counted ? 'New!' : '\u2013') : bestScore.toLocaleString(), colour: '#6ee7b7', pop: newBest && counted },
+              ...(showsScore(score) ? [
+                { label: 'Score', value: countValue(score, p).toLocaleString(), colour: '#fde68a' },
+                { label: newBest ? 'Best' : 'Your best', value: newBest ? (counted ? 'New!' : '\u2013') : bestScore.toLocaleString(), colour: '#6ee7b7', pop: newBest && counted },
+              ] : []),
             ];
             // on a phone held sideways everything goes in one row to save height; upright, two rows of three (UI-1)
             if (upright) return <ClrChips chips={uprightChips([...main, ...extra])} cols={3} />;

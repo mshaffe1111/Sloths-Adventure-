@@ -7,12 +7,13 @@ import { DIRECT_LEVELS } from './direct/registry.ts';
 import { RealPlay } from './realPlay.ts';
 
 const own = Object.values(DIRECT_LEVELS).filter((l) => l.layouts[0].normal.endsSelf && !l.id.endsWith('-10')).map((l) => l.id);
-type Inside = { pieces: Array<{ ends?(): boolean }>; callbacks: { onVictory(stars: number, t: number, s: number): void } };
-/** he is whole, and its piece says it is over */
-function end(id: string, hearts?: number): number {
+type Inside = { pieces: Array<{ ends?(): boolean; star?: boolean }>; callbacks: { onVictory(stars: number, t: number, s: number): void } };
+/** he is whole, and its piece says it is over; `star`: he has done what its third star asks, where it asks something (StagePiece.star) */
+function end(id: string, hearts?: number, star = true): number {
   setDifficulty('normal'); const r = new RealPlay(id, 1), e = r.e as unknown as Inside; let stars = 0; const was = e.callbacks.onVictory; e.callbacks.onVictory = (s, t, q) => { stars ||= s; was?.(s, t, q); };
   for (let i = 0; i < 20; i++) r.frame({}); if (hearts) r.p.hp = hearts;
-  const q = e.pieces.find((k) => typeof k.ends === 'function')!; assert.ok(q, `${id}: nothing in it ends it`); q.ends = () => true; for (let i = 0; i < 400 && !stars; i++) r.frame({}); return stars;
+  const q = e.pieces.find((k) => typeof k.ends === 'function')!; assert.ok(q, `${id}: nothing in it ends it`); q.ends = () => true; for (const k of e.pieces) if (k.star !== undefined) Object.defineProperty(k, 'star', { value: star }); for (let i = 0; i < 400 && !stars; i++) r.frame({}); return stars;
 }
 test('there are such levels, 7-8 among them', () => { assert.ok(own.includes('7-8')); });
 for (const id of own) test(`${id}: three stars with every heart kept, and not with half of them gone`, () => { assert.equal(end(id), 3); assert.ok(end(id, 2) < 3); });
+test('8-7 asks something for its star: every heart kept is not enough', () => { assert.equal(end('8-7', undefined, false), 2); assert.equal(end('8-7'), 3); });
