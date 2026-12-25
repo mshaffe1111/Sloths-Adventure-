@@ -35,3 +35,9 @@ test('at the last gap the last of them lies down on him: there it sleeps till he
   // (he lets go of it, or rolls the wrong way: a leaf, and this time it walks across)
   const q = start(); q.tip(1); q.leave(); run(q, 4, away); assert.equal(count(q, 'falls'), 1); assert.equal(q.walkers[1].how, 'waits'); q.take(0, hang); run(q, 6, hang); assert.equal(q.home, 2); assert.equal(count(q, 'dozes'), 1);
 });
+test('it has been in the water: it waits till he is before it, and only then walks on; and he can turn it on its leaf', () => {
+  const edge: SleepRow = { ...land({ x: 900, y: 0, does: 'strays', near: 700 }), boxes: [box(0, 400), box(516, 1100)] }, wet = () => { const r = new GroundWalk(edge); run(r, 0.1, at(300)); run(r, 3.2, away); assert.equal(count(r, 'falls'), 1); return r; };
+  const r = wet(); run(r, 9, at(500)); assert.equal(count(r, 'falls'), 1); assert.equal(r.walkers[0].x, 900); run(r, 0.4, at(1040)); assert.ok(r.walkers[0].x > 900); run(r, 2, at(1040)); assert.equal(r.found, 1);
+  const t = wet(); run(t, 4, at(300)); run(t, 0.1, at(895, 285)); assert.equal(t.found, 1, 'and while it stands, any touch turns it');
+  const q = wet(); while (q.walkers[0].how !== 'floats') q.step(DT, away); run(q, 2.2, at(900)); assert.equal(q.found, 1); run(q, 7, away); assert.equal(q.walkers[0].how, 'waits'); assert.ok(q.walkers[0].x < 600); assert.equal(count(q, 'falls'), 1);
+});

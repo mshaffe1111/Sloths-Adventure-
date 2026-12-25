@@ -137,7 +137,7 @@ export class SleepwalkPiece implements StagePiece {
     for (let x = home.x; x < Math.max(...strays.map((s) => s.x)) - 20; x += 34) print(x, home.y); for (const s of strays) if (s.y !== home.y) for (let k = 0; k < 4; k++) print(s.x - 110 + k * 24, s.y);
     for (const [i, s] of strays.entries()) {
       if (s.does === 'butts') { dot(c, s.x + 26, s.y - 28, 17, '#8d8d98', 30); dot(c, s.x + 22, s.y - 36, 8, '#a3a3ad', 14); }
-      if (s.does === 'rounds') { r.walkers.forEach((w, k) => { if (w.how === 'lost' && w.edge < 0 && !w.turn && Math.abs(w.x - s.x) <= s.r! + 1) this.little(c, w, k, host.t); }); if (!strays.slice(i + 1).some((q) => q.does === 'rounds' && q.x === s.x)) { c.fillStyle = '#7b6a5a'; c.fillRect(s.x - 30, s.y - 46, 60, 46); dot(c, s.x, s.y - 46, 30, '#a08c78', 8); } }
+      if (s.does === 'rounds') { r.walkers.forEach((w, k) => { if (w.how === 'lost' && w.edge < 0 && !w.turn && Math.abs(w.x - s.x) <= s.r! + 1) this.little(c, w, k, host.t); }); if (!strays.slice(i + 1).some((q) => q.does === 'rounds' && q.x === s.x)) { c.fillStyle = '#7b6a5a'; const h = s.tall ?? 46; c.fillRect(s.x - 30, s.y - h, 60, h); dot(c, s.x, s.y - h + 3, 30, '#a08c78', 8); } }
     }
     r.walkers.forEach((w, i) => { if (w.how === 'home') this.head(c, w.x, w.y - 12, i, 0); });
   }

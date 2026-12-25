@@ -49,11 +49,12 @@ export class GroundWalk extends Sleepwalk {
         if (s.does === 'butts') { const u = (w.t % 1.1) / 1.1, x = s.x - (u < 0.55 ? 16 * (u / 0.55) : u < 0.62 ? 16 * (1 - (u - 0.55) / 0.07) : 0) + 0; w.dir = 1; w.way += Math.abs(x - w.x); w.x = x; w.edge = u > 0.6 && u < 0.8 ? 1 : 0; }
         else if (s.does === 'rounds') { const a = (s.from ?? 0) + (w.t * this.speed * 0.55) / s.r!; w.x = s.x + Math.cos(a) * s.r!; w.dir = Math.sin(a) > 0 ? -1 : 1; w.edge = Math.sin(a); w.way += this.speed * 0.55 * dt; }
         else {
-          if (!q.begun && Math.abs(him.x - w.x) < (s.near ?? 420)) q.begun = true;
+          // (it has been in the water once: from then on it sets out only when he is before it, where he can turn it)
+          if (!q.begun && (!w.fell || him.x > w.x + GROUND.beside) && Math.abs(him.x - w.x) < (s.near ?? 420)) q.begun = true;
           if (q.begun) { const x = w.x + this.speed * GROUND.stray * dt; if (this.floor(x, w.y) === undefined && !(g && x > g.x0 && x < g.x1)) { w.edge += dt; w.teeters = true; if (w.edge > BRIDGE.teeter[this.easy ? 1 : 0] * 2) { Object.assign(w, { how: 'falls', t: 0, vy: 0, edge: 0, teeters: false, from: { x, y: w.y } }); w.fell++; this.say('falls', i); } } else { w.x = x; w.way += this.speed * GROUND.stray * dt; } }
         }
         // (running up from behind it he does not turn it: he has to be in front, or stand there)
-        const near = Math.abs(him.x - w.x); if (him.grounded && !this.hangs && Math.abs(him.y - w.y) < 24 && near < (still ? GROUND.beside : GROUND.touch) && (s.does !== 'strays' || still || him.x > w.x)) { q.turn = dt; w.turn = dt; w.teeters = false; w.edge = 0; w.dir = him.x > w.x ? 1 : -1; this.shook = WALK.shake; this.say('bump', i, q.found ? 0 : 4); q.found = true; }
+        const near = Math.abs(him.x - w.x); if (him.grounded && !this.hangs && Math.abs(him.y - w.y) < 24 && near < (still ? GROUND.beside : GROUND.touch) && (s.does !== 'strays' || !q.begun || still || him.x > w.x)) { q.turn = dt; w.turn = dt; w.teeters = false; w.edge = 0; w.dir = him.x > w.x ? 1 : -1; this.shook = WALK.shake; this.say('bump', i, q.found ? 0 : 4); q.found = true; }
         return;
       }
       if (w.how === 'hops') {
@@ -61,8 +62,10 @@ export class GroundWalk extends Sleepwalk {
       }
       if (w.how === 'falls') { w.vy += WALK.g * dt; w.y += w.vy * dt; if (w.y - w.from.y > WALK.drop) Object.assign(w, { how: 'floats', t: 0, from: { x: w.x, y: w.y } }); return; }
       if (w.how === 'floats') {
+        // (he touches it on its leaf: that turns it too)
+        if (!q.found && w.t > WALK.rest && him.grounded && !this.hangs && Math.abs(him.y - w.y) < 70 && Math.abs(him.x - w.x) < GROUND.beside) { q.found = true; this.shook = WALK.shake; this.say('bump', i, 4); }
         const u = Math.max(0, Math.min(1, (w.t - WALK.rest) / WALK.back)), e = u * u * (3 - 2 * u), d = w.back; w.x = w.from.x + (d.x - w.from.x) * e; w.y = w.from.y + (d.y - w.from.y) * e - Math.sin(Math.PI * u) * 70;
-        if (u >= 1) { w.x = d.x; w.y = d.y; w.t = 0; w.vy = 0; if (q.found) { w.how = 'waits'; w.dir = -1; } else { w.how = 'lost'; w.dir = 1; } } return;
+        if (u >= 1) { w.x = d.x; w.y = d.y; w.t = 0; w.vy = 0; if (q.found) { w.how = this.gapAt(w) < 0 ? 'walks' : 'waits'; w.dir = -1; } else { w.how = 'lost'; w.dir = 1; q.begun = false; } } return;
       }
       if (w.how === 'drops') { w.vy += WALK.g * dt; const y = w.y + w.vy * dt, f = this.row.boxes.filter((b) => w.x >= b.x0 && w.x <= b.x1 && b.y >= w.y - 1 && b.y <= y).sort((a, b) => a.y - b.y)[0]; w.y = f ? f.y : y; w.x -= pace * 0.5 * dt; if (f) { w.how = 'walks'; w.t = 0; w.vy = 0; } return; }
       if (w.how === 'waits') {
