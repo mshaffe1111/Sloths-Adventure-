@@ -34,14 +34,15 @@ export function peekAt(since: number): number {
   const soft = (u: number) => u * u * (3 - 2 * u), on = since - PEEK.up - PEEK.stays;
   return since < PEEK.up ? soft(since / PEEK.up) : on < 0 ? 1 : on < PEEK.down ? soft(1 - on / PEEK.down) : 0;
 }
+const PEEKS = 4;
 /** feet at (x, y); the rest as drawSleeper's (swoopArt.ts). The whole of him, tail and all, stands over the place he takes: no tail lies over a free bed */
 export function paintSleeper(ctx: CanvasRenderingContext2D, x: number, y: number, t: number, woke: number, shove: number, at: number, /** 0 to 1 (peekAt) */ peeks: number, sat: number, k: Kin): void {
-  const awake = woke >= 0, br = awake ? 0 : Math.sin(t * 1.7 + x * 0.05), up = awake ? Math.min(1, woke / 0.12) : 0, push = shove > 0 && shove < 0.3 ? Math.sin((shove / 0.3) * Math.PI) : 0, d = Math.sign(at - x) || 1;
-  const who = k.kid ? 'kid' : 'mum', [sx, sy, w, h] = PARTS[`${who}-${awake ? 'awake' : peeks > 0.4 ? 'peek' : 'asleep'}`], W = w / HI, H = h / HI;
-  ctx.save(); ctx.translate(x + d * 16 * push, y + 6); ctx.scale(awake ? d : k.face, 1);
-  ctx.save(); ctx.rotate(awake ? 0 : 0.05 + 0.012 * br); ctx.scale(1.04 + 0.018 * br - 0.04 * up + 0.2 * sat, 0.95 - 0.028 * br + 0.09 * up + 0.08 * push - 0.3 * sat);
+  const awake = woke >= 0, /* (up comes his head, one eye open, his leaf slips half way down; then it all sinks back) */ pk = awake ? 0 : peeks, br = awake ? 0 : Math.sin(t * 1.7 + x * 0.05) * (1 - pk), up = awake ? Math.min(1, woke / 0.12) : 0, push = shove > 0 && shove < 0.3 ? Math.sin((shove / 0.3) * Math.PI) : 0, d = Math.sign(at - x) || 1;
+  const who = k.kid ? 'kid' : 'mum', [sx, sy, w, h] = PARTS[`${who}-${awake ? 'awake' : pk > 0.04 ? `peek${Math.min(PEEKS - 1, Math.floor(pk * PEEKS))}` : 'asleep'}`], W = w / HI, H = h / HI;
+  ctx.save(); ctx.translate(x + d * 16 * push, y + 9); ctx.scale(awake ? d : k.face, 1);
+  ctx.save(); ctx.rotate(awake ? 0 : 0.05 * (1 - pk) + 0.012 * br); ctx.scale(1.04 + 0.018 * br - 0.04 * (up + pk) + 0.2 * sat, 0.95 - 0.028 * br + 0.09 * up + 0.07 * pk + 0.08 * push - 0.3 * sat);
   ctx.drawImage(pic!, sx, sy, w, h, -W / 2, -H, W, H); ctx.restore();
-  if (!k.bare) { const [lx, ly, lw, lh] = PARTS.leaf, s = k.kid ? 0.74 : 0.98; ctx.translate(awake ? 4 : W * 0.13, awake ? -4 : -H * 0.2 - 1.2 * br); ctx.rotate(awake ? 0.12 : 0.34); ctx.scale(s, awake ? s * 0.55 : s); ctx.drawImage(pic!, lx, ly, lw, lh, -lw / HI / 2, -lh / HI / 2, lw / HI, lh / HI); }
+  if (!k.bare) { const [lx, ly, lw, lh] = PARTS.leaf, s = k.kid ? 0.74 : 0.98; ctx.translate(awake ? 4 : W * (0.13 + 0.1 * pk), awake ? -4 : -H * (0.2 - 0.11 * pk) - 1.2 * br); ctx.rotate(awake ? 0.12 : 0.34 + 0.2 * pk); ctx.scale(s, awake ? s * 0.55 : s * (1 - 0.2 * pk)); ctx.drawImage(pic!, lx, ly, lw, lh, -lw / HI / 2, -lh / HI / 2, lw / HI, lh / HI); }
   ctx.restore();
 }
 /** only his head over the rim of a hollow, `low` px of him under it (swoopBreath.ts); `br` -1 to 1: his breath */
@@ -52,5 +53,5 @@ export function paintHead(ctx: CanvasRenderingContext2D, x: number, y: number, k
 /** THE GREAT LEAF, LAID OVER THE SMALLEST ONE (feet at (x, y)): a blanket like everybody's, only fresh and bright. Drawn at the little one's own scale (swoopEnds.ts) */
 export function paintFresh(ctx: CanvasRenderingContext2D, x: number, y: number, t: number): void {
   const [, , w, h] = PARTS['kid-asleep'], W = w / HI, H = h / HI, br = Math.sin(t * 1.7 + x * 0.05), [lx, ly, lw, lh] = PARTS.fresh, s = 0.92;
-  ctx.save(); ctx.translate(x, y + 6); ctx.scale(bareFace, 1); ctx.translate(W * 0.13, -H * 0.22 - 1.2 * br); ctx.rotate(0.34); ctx.scale(s, s); ctx.drawImage(pic!, lx, ly, lw, lh, -lw / HI / 2, -lh / HI / 2, lw / HI, lh / HI); ctx.restore();
+  ctx.save(); ctx.translate(x, y + 9); ctx.scale(bareFace, 1); ctx.translate(W * 0.13, -H * 0.22 - 1.2 * br); ctx.rotate(0.34); ctx.scale(s, s); ctx.drawImage(pic!, lx, ly, lw, lh, -lw / HI / 2, -lh / HI / 2, lw / HI, lh / HI); ctx.restore();
 }
