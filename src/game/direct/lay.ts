@@ -1531,7 +1531,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
       // (what hangs on a dead top: a find in plain sight, a little beside where he stands)
       for (const c of crestsOf(b.swoop)) if (c.holds) {
         if (!c.mast || !FIND_BY_ID[c.holds] || !PLAIN_FINDS[c.holds]) throw new Error(`direct level ${config.id}: beat '${b.name}': '${c.holds}' hangs on a dead top: it needs one (mast), to be a find, and a picture of its own (plainFindArt.ts)`);
-        pick({ type: 'find', findId: c.holds, hidden: false, plain: true as const, x: c.x + c.mast[0] + 34, y: c.y - c.mast[1] - 62 });
+        pick({ type: 'find', findId: c.holds, hidden: false, plain: true as const, x: c.x + c.mast[0] + 19, y: c.y - c.mast[1] - 35 });
       }
     }
     // [ENG-W6LIGHTS] the tree of night animals
