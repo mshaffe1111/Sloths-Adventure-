@@ -34,3 +34,15 @@ A pleasure from the first ride on. 3:33 to the open door, with the clock stopped
 
 One play, one reader, the third time in this level. The dark, the flower from below and the gate were measured with him put in place by a script. Upright and Easy not played on this hash. No sound, no frame rate judged. No game file changed.
 plays/: every move, and the three measuring hands.
+
+## The next hash, a03b85646b (3:13 PM)
+
+The builder sent it while I played. It changes only the three lines and how near a bowed flower takes him. So: the first minute by hand, upright, and two whole goes of the running hand (every flower, 1.5 s looks, Normal): sideways home at 2:04, upright at 2:04, nothing lost, out or home.
+
+- **"Hop into a flower."** now waits for the open one's bough. Cured.
+- **"Home again! The flowers will carry you."** comes about half a second after he lands and stands till the woken flower bows. Cured.
+- **"Not yet! On past the gate."** comes as he lands just short of the gate. Cured.
+- **The petals:** at x 13875 he stood outside them, one small step more and it took him. Cured.
+- Still open there: the gate on the way home (24 px, unchanged), the empty secret bough, the last look back.
+
+**YES for this one, and rather this one than d9f39ffab5** (`5-...jpg`).
