@@ -413,7 +413,7 @@ function topDecor(ctx: CanvasRenderingContext2D, p: Platform, look: Look, r: RNG
 
 function topItem(ctx: CanvasRenderingContext2D, p: Platform, look: Look, r: RNG, px: number, capT: Tone) {
   {
-    if (paintDecorAt(ctx, curWorld, look, px, p.y, r) || growsNow()) return; // (a level that names what grows grows nothing else)
+    if (paintDecorAt(ctx, curWorld, look, px, p.y, r, p) || growsNow()) return; // (a level that names what grows grows nothing else)
     const roll = r();
     if (roll < 0.5) drawGrass(ctx, px, p.y - 2, 13 + r() * 11, capT, r, 5);
     else if (roll < 0.72) {

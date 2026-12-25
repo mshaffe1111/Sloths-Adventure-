@@ -3,6 +3,7 @@
  * sentries' looks and the golem's stone come painted from the world's art. A piece that can go has a gold rim, so it is told from plain floor (the lead, 12-23).
  */
 import { solidBand } from './backdropOpen.ts';
+import { drawHeld } from './heldPicture.ts'; // (ENG-LIGHT)
 import { drawSentryMan } from './sentryArt.ts';
 import { shaft, type Palm } from './hallPalm.ts';
 import type { Man, SentryRow } from './sentryMan.ts';
@@ -161,7 +162,8 @@ export function hallHides(r: HallLaid, v: { x0: number; x1: number; y0: number; 
 /** the dark inside, its hands in the walls, and the pieces */
 export function drawHall(c: Ctx, r: HallLaid, s: HallRun, eyes: readonly number[], his: number, see: readonly number[] = [-APART, APART * 2, -900, 1800]) {
   const W = wide(r), y1 = (r.floors - 1) * FH + TH, stone = loadHold();
-  if (stone) house(c, r, see); else {
+  // (its stones never move: kept in squares, heldPicture.ts; ENG-LIGHT)
+  if (stone) drawHeld(c, r, { x0: Math.max(see[0], -APART), x1: Math.min(see[1], W + BEYOND), y0: Math.max(see[2], -OVER - 110), y1: see[3] }, (g, q) => { house(g as Ctx, r, [q.x0, q.x1, q.y0, q.y1]); return true; }); else {
   // (behind its floors, which are drawn before it: between them only)
   c.fillStyle = '#15171d';
   for (let f = 0; f < r.floors; f++) { const top = f ? (f - 1) * FH + HALL.deep : -OVER; c.fillRect(0, top, W, f * FH - top); }

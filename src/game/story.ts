@@ -30,6 +30,8 @@ export type ActorKind =
   | 'statue'
   /** 7-3's ten friends on their chairs, two rows, looking up at the Golem behind them (storyTen.ts) */
   | 'ten'
+  /** the small ones: a squirrel, the squirrels' sign, the snail (`small`: who; storySmall.ts) */
+  | 'small'
   /** a painted figure from Matt's story sheets (Grandma, Lieutenant Pell, the General's forms, the pairs...): its frames come from `seq`; see storyCels.ts */
   | 'cel';
 
@@ -50,6 +52,10 @@ export interface SceneActor {
   silhouette?: boolean;
   /** on a plate: x and y are shares of the plate's own scene (its 1024:572 bottom), so a figure at a window stays at it in any shape of screen */
   pinned?: boolean;
+  /** dot only: white with flour (storyFlour.ts) */
+  floury?: boolean;
+  /** small only: who */
+  small?: import('./storySmallWho.ts').Small;
   /** giant only: what he does */
   giant?: import('./storyGiant.ts').GiantMood;
   /** boss only: attack pose */
@@ -117,6 +123,8 @@ export interface StoryScene {
   castle?: number;
   /** a whole painted backdrop (a key of plateData.ts) drawn instead of the world's scenery; `world` is then only the music's and the notes' idea of where we are, and `ground` defaults to the plate's floor */
   plate?: string;
+  /** which part of a plate wider than the screen is shown (upright): 0 its left end, 1 its right, the middle when unset */
+  plateX?: number;
   /** a camera move over the picture (replaces the slow default push-in) */
   camera?: CameraMove;
   /** the camera follows an actor that travels (`move`): it stays put on the screen and the world scrolls by, with parallax; see storyActors.ts */

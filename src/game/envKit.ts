@@ -8,7 +8,7 @@
  *      jade vine, Parkia pompoms and pale night-opening moonflowers, with foxfire fungus glowing on the rotting wood.
  * A world with no kit here keeps the shared jungle undergrowth (see scenery.buildNear).
  */
-import { drawGroundFlora, groundFlora } from './paintedScenery.ts';
+import { drawGroundFlora, groundFlora, onGround } from './paintedScenery.ts';
 import { drawW8Stones } from './w810FaceArt.ts';
 import { tone, mix, rgba, lighten, darken, rng, type RNG, type Tone } from './artKit.ts';
 import { fernFrond } from './flora.ts';
@@ -28,6 +28,8 @@ export interface Kit {
   decor: Array<[string, number]>;
   /** probability that a ground-edge slot is taken by the kit (the rest keep the shared decoration) */
   decorChance?: number;
+  /** its painted ground rises at an end into a clump of moss, as high as a plant of this size: a taller one comes in till all of it stands on the ground, a smaller one is not planted there (paintedScenery.ts onGround) */
+  endMoss?: number;
   /** the hanging cluster in front of the camera; unset: the shared leaves; NO_SWAY: nothing hangs there */
   sway?: string;
   /** what sits low along the bottom edge of the frame */
@@ -543,7 +545,7 @@ function mossCushion(ctx: CanvasRenderingContext2D, x: number, y: number, s: num
 }
 
 /** one ground-edge slot: draw this world's plant here and return true, or return false to keep the shared decoration */
-export function paintDecorAt(ctx: CanvasRenderingContext2D, world: number, look: Look, px: number, py: number, r: RNG): boolean {
+export function paintDecorAt(ctx: CanvasRenderingContext2D, world: number, look: Look, px: number, py: number, r: RNG, ground?: { x: number; width: number }): boolean {
   const kit = ENV[world];
   if (!kit || kit.decor.length === 0) return false;
   if (kit.decorChance !== undefined && r() > kit.decorChance) return false;
@@ -555,7 +557,8 @@ export function paintDecorAt(ctx: CanvasRenderingContext2D, world: number, look:
     const pool = groundFlora(world, kind);
     const num = pool[Math.floor(r() * pool.length) % pool.length];
     const size = kind === 'flower' ? 22 + r() * 8 : 28 + r() * 12;
-    return drawGroundFlora(ctx, kind, num, px, py + 2, size, r() < 0.5);
+    const flip = r() < 0.5, at = ground && kit.endMoss ? onGround(px, size, ground, kit.endMoss) : px;
+    return at === null || drawGroundFlora(ctx, kind, num, at, py + 2, size, flip);
   }
   // World 8's painted mossy stones (w810FaceArt.ts; they replace the code-drawn white stalagmites, which read as thorns on a safe ledge)
   if (name === 'w8stones') return drawW8Stones(ctx, px, py + 2, 56 + r() * 14, r() < 0.5, r());
@@ -966,7 +969,7 @@ ENV[7] = {
   near: [['idolhead', 1], ['blockpile', 3], ['fernclump', 3]],
   // (no idolhead and no blockpile at his feet: flat cream faces and bricks drawn by code, beside painted ground; DIRECT-52, 12-23)
   decor: [['fernclump', 3], ['pplant', 3], ['pflower', 2]],
-  sway: 'aerial', front: 'rock',
+  sway: 'aerial', front: 'rock', endMoss: 28,
 };
 ENV[8] = {
   near: [['jadevine', 3], ['parkia', 2], ['moonflower', 3], ['foxfire', 2]],

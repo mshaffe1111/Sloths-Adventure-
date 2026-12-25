@@ -88,6 +88,14 @@ export function groundFlora(world: number, kind: 'plant' | 'flower'): number[] {
   return kind === 'plant' ? sceneryPlants(world) : sceneryFlowers(world);
 }
 
+/** where a painted plant `size` wide may stand on its ground, whose painted ends rise into moss as high as a plant of `high` (envKit.ts Kit.endMoss; World 7): all of it over it, and at least 30 from an end. One 9 px
+ *  from the end stood half out in the air, its foot cut straight, the other half under the moss (7-6, ENG-W6MUD, 12-24). One that would have to come in and is lower than the moss is null: rather none than a top
+ *  behind it (the lead, 12-24). Only there: each world's painted ends are its own, and in 5-1 a flower brought in was covered by its ground's */
+export const onGround = (x: number, size: number, p: { x: number; width: number }, high: number): number | null => {
+  const half = Math.min(p.width / 2, Math.max(30, size * 0.5 + 6)), at = Math.max(p.x + half, Math.min(p.x + p.width - half, x));
+  return at !== x && size < high ? null : at;
+};
+
 /** draw a painted flower or plant standing on (x, y), `size` units tall-ish; false when the art is not loaded (draw something else) */
 export function drawGroundFlora(ctx: CanvasRenderingContext2D, kind: 'plant' | 'flower', num: number, x: number, y: number, size: number, flip = false): boolean {
   const spr = groundSprite(kind, num);
