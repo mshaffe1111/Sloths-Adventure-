@@ -4,6 +4,9 @@
  */
 import { sound } from '../audio.ts';
 import { HANDS2, TwoHands, type HandsEvent, type HoardRow, type ThingKind } from '../twoHands.ts';
+import { HoardTools, type ToolEvent } from '../hoardTools.ts';
+import { drawHeroSprite } from '../heroSprite.ts';
+import { glowCopies, glowScaleNow, pickGlow } from '../glow.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import type { Platform } from '../types.ts';
 
@@ -29,23 +32,31 @@ export class TwoHandsPiece implements StagePiece {
   readonly kind = 'twoHands';
   readonly layers: readonly PieceLayer[] = ['world', 'front'];
   readonly it: TwoHands;
+  readonly tools: HoardTools;
+  private limp0 = false;
+  /** since a sock hop, a bounce, a clang (s) */
+  private hopT = 9; private clangT = 9;
+  private readonly ev: ToolEvent[] = [];
   /** how far up each door is (0..1) */
   readonly up: number[];
   private readonly glow: number[];
   private plats: Platform[] = [];
   /** the way he last went, for the hand on a vine */
   private open = 0;
+  private stirs = -1;
   readonly told: Array<{ t: number; what: string; n?: number }> = [];
 
   constructor(readonly row: HoardRow, private readonly ids: readonly number[], private readonly floors: readonly Platform[]) {
     // (loose boards over a shaft let a thing through, not him)
     const own = new Set(ids);
-    this.it = new TwoHands(row, (x, y) => floors.reduce((a, q) => (own.has(q.id) || q.broken || q.height <= 16 || x < q.x || x > q.x + q.width || q.y < y || q.y >= a ? a : q.y), Infinity), (x, to, y) => floors.reduce((a, q) => {
+    const under = (x: number, y: number) => floors.reduce((a, q) => (own.has(q.id) || q.broken || q.height <= 16 || x < q.x || x > q.x + q.width || q.y < y || q.y >= a ? a : q.y), Infinity);
+    this.it = new TwoHands(row, under, (x, to, y) => floors.reduce((a, q) => {
       // (stone as tall as a wall, and a door that is not all the way up)
       if (q.broken || (q.height < 50 && !own.has(q.id)) || y <= q.y || y >= q.y + q.height) return a;
       if (x <= q.x && a > q.x - 14) return Math.max(x, q.x - 14);
       return x >= q.x + q.width && a < q.x + q.width + 14 ? Math.min(x, q.x + q.width + 14) : a;
     }, to));
+    this.tools = new HoardTools(row, this.it, under);
     this.up = row.doors.map(() => 0);
     this.glow = row.shapes.map(() => 0);
   }
@@ -57,7 +68,7 @@ export class TwoHandsPiece implements StagePiece {
     else if (e.what === 'lands') sound.playPuzzle('drop');
     else if (e.what === 'fits') { this.glow[this.it.things[e.thing].shape] = 1; sound.playPuzzle('snap'); }
     else if (e.what === 'lost') sound.playPuzzle('lost');
-    else if (e.what === 'home') sound.playPuzzle('pop');
+    else if (e.what === 'home' || e.what === 'calls') sound.playPuzzle('pop');
     else sound.playPuzzle('gate');
   }
   tap(host: PieceHost): boolean {
@@ -69,17 +80,59 @@ export class TwoHandsPiece implements StagePiece {
   step(dt: number, host: PieceHost) {
     if (!this.plats.length || !host.platforms.includes(this.plats[0])) this.plats = this.ids.map((id) => host.platforms.find((q) => q.id === id)!);
     this.open = Math.max(0, this.open - dt);
+    this.stirs = this.it.held.length < 2 ? this.it.near(this.him(host)) : -1;
     for (let k = 0; k < this.glow.length; k++) this.glow[k] = Math.max(0, this.glow[k] - dt * 1.4);
     for (const e of this.it.step(dt, this.him(host))) this.tell(e);
+    this.work(dt, host);
     const p = host.player, B = this.row.sees;
     // (sideways the usual view is lower than two rooms are high; upright it holds them as it is)
     if (B && host.view.w > host.view.h) host.frame({ ...B, still: 'both', wide: 1.16 });
     this.row.doors.forEach((d, k) => {
-      const q = this.plats[k], open = this.it.open(k), under = Math.abs(p.x - d.x) < HANDS2.door / 2 + 26 && p.y > d.top && p.y < d.floor + 8;
-      this.up[k] = open ? Math.min(1, this.up[k] + dt / HANDS2.moves) : under ? this.up[k] : Math.max(0, this.up[k] - dt / HANDS2.moves);
+      const q = this.plats[k], open = this.it.open(k), under = Math.abs(p.x - d.x) < HANDS2.under && p.y > d.top && p.y < d.floor + 8;
+      this.up[k] = open ? Math.min(1, this.up[k] + dt / HANDS2.moves) : under ? this.up[k] : Math.max(0, this.up[k] - dt / HANDS2.shuts);
       q.broken = this.up[k] >= 1;
       q.height = Math.max(1, (d.floor - d.top) * (1 - this.up[k]));
     });
+  }
+
+  /** the things at work */
+  private work(dt: number, host: PieceHost) {
+    const p = host.player, H = host.heat?.() ?? null, ev = this.ev, T = this.tools;
+    ev.length = 0;
+    this.hopT += dt; this.clangT += dt;
+    const does = T.step(dt, { x: p.x, y: p.y, vx: p.vx, vy: p.vy, facing: p.facing, grounded: p.grounded, climbing: !!p.climbing, steer: host.steer ?? 0, flick: !!host.flick }, !!H?.isHot(p.x, p.y), ev);
+    if (T.worn) H?.coolHim();
+    this.limp0 = !!does.limp;
+    if (does.vy !== undefined) { if (does.vy < p.vy) host.toss?.(-does.vy, does.vx); else p.vy = does.vy; } else if (does.vx !== undefined) p.vx = does.vx;
+    for (const e of ev) {
+      if (e !== 'coal' && e !== 'fizz' && e !== 'sockHops') this.told.push({ t: this.it.t, what: e });
+      if (e === 'in' || e === 'outOf') sound.playPuzzle('wrap');
+      else if (e === 'sockHops') { this.hopT = 0; sound.playStep(); }
+      else if (e === 'bounces') { this.hopT = 0; sound.playBounce(); }
+      else if (e === 'clang') { this.clangT = 0; sound.playStoneClick(); }
+      else if (e === 'bump') sound.playHitImpact(false);
+    }
+  }
+  noLeaf() { return this.tools.noLeaf; }
+  stops() { return this.limp0; }
+  respawn() { this.tools.reset(); }
+  /** in the sock: him from his middle up, and the sock */
+  drawHero(ctx: CanvasRenderingContext2D, host: PieceHost): boolean {
+    if (!this.tools.worn) return false;
+    const p = host.player, k = Math.min(1, this.hopT / 0.16), sq = p.grounded ? 0.94 + 0.06 * Math.sin(host.t * 7) : 1 + 0.1 * (1 - k), lean = Math.max(-0.16, Math.min(0.16, p.vx * 0.0006));
+    ctx.save();
+    ctx.translate(p.x, p.y); ctx.rotate(lean); ctx.scale(1 / sq, sq);
+    ctx.save(); ctx.beginPath(); ctx.rect(-70, -140, 140, 104); ctx.clip();
+    const drew = drawHeroSprite(ctx, { ...p, x: 0, y: 0, vx: 0, grounded: true, drawDx: 0, noShadow: true } as typeof p, host.t);
+    ctx.restore();
+    if (drew) {
+      ctx.lineJoin = 'round'; ctx.scale(p.facing, 1);
+      ctx.fillStyle = C.sock; ctx.strokeStyle = C.rim; ctx.lineWidth = 3.5;
+      ctx.beginPath(); ctx.moveTo(-22, -50); ctx.lineTo(22, -50); ctx.lineTo(17, -16); ctx.quadraticCurveTo(34, -14, 34, -6); ctx.quadraticCurveTo(34, 0, 24, 0); ctx.lineTo(-8, 0); ctx.quadraticCurveTo(-19, -1, -18, -14); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.strokeStyle = '#6c6a75'; ctx.lineWidth = 5; for (const y of [-42, -33]) { ctx.beginPath(); ctx.moveTo(-20, y); ctx.lineTo(20, y); ctx.stroke(); }
+    }
+    ctx.restore();
+    return drew;
   }
 
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
@@ -111,15 +164,27 @@ export class TwoHandsPiece implements StagePiece {
       ctx.fillStyle = C.iron; ctx.beginPath(); ctx.roundRect(s.x - 28, s.floor - 58, 56, 58, 7); ctx.fill();
       ctx.fillStyle = C.dust; ctx.beginPath(); ctx.roundRect(s.x - 25, s.floor - 55, 50, 52, 5); ctx.fill();
       this.at(ctx, s.kind, s.x, s.floor - 11, { one: C.hole });
-      if (inIt >= 0) this.at(ctx, s.kind, s.x, s.floor - 11);
+      // (it stirs as he stands there with a hand free: it would come out)
+      if (inIt >= 0) this.at(ctx, s.kind, s.x, s.floor - 11, { turn: this.stirs === k ? Math.sin(it.t * 11) * 0.13 : 0 });
       if (this.glow[k] > 0) { ctx.globalAlpha = this.glow[k]; ctx.strokeStyle = C.lit; ctx.lineWidth = 5; ctx.beginPath(); ctx.roundRect(s.x - 28, s.floor - 58, 56, 58, 7); ctx.stroke(); ctx.globalAlpha = 1; }
     });
+    // the hole a coal comes out of glows till its lid is on; the coals
+    for (const c of R.coals ?? []) if (it.filled(c.from) < 0) { const s = R.shapes[c.from]; this.shine(ctx, s.x, s.floor - 26, 42, 0.5 + 0.12 * Math.sin(it.t * 5)); }
+    for (const c of this.tools.coals) { this.shine(ctx, c.x, c.y - HANDS2.coal, 34, 0.7); ctx.save(); ctx.translate(c.x, c.y - HANDS2.coal); ctx.rotate(c.turn); ctx.fillStyle = '#3a2a28'; ctx.beginPath(); ctx.arc(0, 0, HANDS2.coal, 0, 7); ctx.fill(); ctx.strokeStyle = '#ff8a3c'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-10, -4); ctx.lineTo(0, 3); ctx.lineTo(9, -5); ctx.moveTo(0, 3); ctx.lineTo(-2, 11); ctx.stroke(); ctx.restore(); }
     for (const q of it.things) if (q.is === 'lies' || q.is === 'falls') this.at(ctx, q.kind, q.x, q.y, { turn: q.is === 'falls' ? q.vy * 0.004 : 0 });
   }
+  private shine(ctx: CanvasRenderingContext2D, x: number, y: number, r: number, a: number) { ctx.globalAlpha = a; ctx.drawImage(pickGlow(glowCopies('#ff8a3c', 'orb', 128), r * 2 * glowScaleNow(ctx)), x - r, y - r, r * 2, r * 2); ctx.globalAlpha = 1; }
   /** one in each hand: before him the last he took, behind him the other; on a vine the one hangs from his free hand */
   private hands(ctx: CanvasRenderingContext2D, host: PieceHost) {
     const p = host.player, it = this.it, bob = p.grounded && Math.abs(p.vx) > 20 ? Math.sin(host.t * 18) * 2.5 : 0;
-    it.held.forEach((i, n) => { const side = p.climbing ? -p.facing : n ? p.facing : -p.facing; this.at(ctx, it.things[i].kind, p.x + side * (p.climbing ? 24 : 25), p.y - 14 + (n ? bob : -bob), { k: 0.92, turn: side * 0.12 }); });
+    it.held.forEach((i, n) => {
+      const kind = it.things[i].kind;
+      // (in the sock it is on him; the stick he bounces on is under him; the lid is held before him where coals come)
+      if (kind === 'sock' && this.tools.worn) return;
+      if (kind === 'stick' && this.tools.bounce > 0 && !p.grounded) { this.at(ctx, kind, p.x + p.facing * 5, p.y + 14, { turn: 0.62 }); return; }
+      if (kind === 'lid' && this.clangT < 0.3) { this.at(ctx, kind, p.x + p.facing * 27, p.y - 4, { k: 1.1 }); return; }
+      const side = p.climbing ? -p.facing : n ? p.facing : -p.facing; this.at(ctx, it.things[i].kind, p.x + side * (p.climbing ? 24 : 25), p.y - 14 + (n ? bob : -bob), { k: 0.92, turn: side * 0.12 });
+    });
   }
 }
 export const TWO_HANDS_PIECE: PieceKind = { id: 'twoHands', start: (stage, host) => (stage.hoard ? new TwoHandsPiece(stage.hoard.row, stage.hoard.doors, host.platforms) : null) };

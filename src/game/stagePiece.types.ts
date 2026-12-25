@@ -207,6 +207,8 @@ export interface PieceHost {
   shownBefore?(what: string): boolean;
   /** how many times he has swung a fist or a foot on this stage run (pieces/copyHandPiece.ts) */
   readonly swings?: number;
+  /** (ENG-W5D) he flicked up, and his thumb is still there (a jump held) */
+  readonly flick?: boolean;
   /** he is thrown up at `up` px/s, and across at `vx` (unset: as he goes): a launch, never cut short as a tapped jump is */
   toss?(up: number, vx?: number): void;
   /** A FIGHT NOBODY IS STRUCK IN IS WON (7-10, the Golem; DIRECT-65): a boss's level with no boss to go down ends here, and his scenes begin. Any other level's door is still its door. `points`: what it is worth on the card, once (nothing was struck for it) */
@@ -270,6 +272,8 @@ export interface StagePiece {
   stops?(): boolean;
   /** one fixed step (dt s) */
   step(dt: number, host: PieceHost): void;
+  /** (ENG-W5D) no leaf opens over him while this is so: his hands are full of something else (hoardTools.ts: he bounces on a stick with his thumb left up) */
+  noLeaf?(): boolean;
   /** (ENG-W5D) a tap of his, once it is sure to be one (no flick): true when the piece takes it, and he does not punch (pieces/twoHandsPiece.ts: he puts down what he holds) */
   tap?(host: PieceHost): boolean;
   /** it has him on his back: his thumb does nothing for this step, and what he holds is his again after (pieces/copyHandPiece.ts) */

@@ -1135,6 +1135,7 @@ export class GameEngine {
     neighbourAt: (id) => (e.pieces.find((q) => q.kind === 'neighbours') as NeighboursPiece | undefined)?.where(id) ?? null,
     herdGap: (k) => (e.pieces.find((q) => q.kind === 'neighbours') as NeighboursPiece | undefined)?.gapAt(k) ?? null,
     get swings() { return e.swingId; },
+    get flick() { return e.input.state.jumpHeld; }, // (ENG-W5D)
     setDown: (x, y, facing) => {
       Object.assign(e.player, { x, y, facing, vx: 0, vy: 0, grounded: true });
       const fr = framing(e.viewCssW, e.viewCssH, e.camera.viewportWidth);
@@ -3691,7 +3692,7 @@ export class GameEngine {
         // and a piece's rising air, 4-6's wake, pieces/divePiece.ts lifts)
         const lift = (this.currentStage.config.worldIndex === 9 && ventLift(this.currentStage.zones, p.x, p.y - 32, this.gameTime)) || !!this.w4?.inUpdraft(p.x, p.y - 32) || piecesLift(this.pieces, p.x, p.y - 32);
         // (pouring water folds the leaf: World 4's falls cannot be glided through, w4Play.ts inPour)
-        const glideCap = glideStep(this.glide, { has: this.skills.has('glide') && p.leapt === undefined /* (ENG-SWIM: a leap out of the water is a leap: a thumb left up on the glass opened the leaf over it; his second flick opens it) */ && !this.w4?.inPour(p.x, p.y) && !this.kit?.holding, airborne: !p.grounded && !p.climbing, held: this.input.state.jumpHeld, vy: p.vy, lift }, dt);
+        const glideCap = glideStep(this.glide, { has: !this.pieces.some((q) => q.noLeaf?.()) /* (ENG-W5D) */ && this.skills.has('glide') && p.leapt === undefined /* (ENG-SWIM: a leap out of the water is a leap: a thumb left up on the glass opened the leaf over it; his second flick opens it) */ && !this.w4?.inPour(p.x, p.y) && !this.kit?.holding, airborne: !p.grounded && !p.climbing, held: this.input.state.jumpHeld, vy: p.vy, lift }, dt);
         p.vy = glideBrake(p.vy, glideCap, dt);
         // (riding it: the camera keeps his own height from then until he is down or holds on, updateCamera's `riding`: the hop rule's
         //  return after a ride, the view sinking faster than his leaf, put his head over the clear view)
