@@ -1,3 +1,25 @@
+# 8:57 PM, 12-24: on ENG-STEPFOOT's, for reading only (their hash is still moving; NOT the last one)
+
+**5416b033583445fb4571cfc85d6259c6c4ede858** in `held-thumb-3.bundle` (branch `held-thumb-3`; needs b9fda339195c70900f4a8f9fda09564f5f2ae806 from t-eng-stepfoot, which sits on World 7's 281897ead).
+
+New since 3753710f4: the bots' lift is a class of its own, `src/game/pushAgain.ts`, line for line the rule ENG-BOTS2 read, now used by the bots, 7-6's own hand and two tests; `RealPlay.settle` forgets an old thumb, as it clears `inputGrace` (a test that sets him somewhere new).
+
+**Old tests whose script held an old push (the lead's ruling: it lifts and pushes again, no bound changed, the held thumb itself beside it):**
+| Test | What its script did | Beside it now |
+|---|---|---|
+| hall.test.ts, nobody is left behind | fell in hall 4 and held on | held on: one fall, 60 s, never out without the three |
+| gaitRow.test.ts, a thumb held down gets nowhere | held through every stamp | stamped once, stands 60 s |
+| gaitKeep.test.ts, the rule said again | held through 8 put-backs | one put-back, the line never due |
+| gaitDark.test.ts, the dark row (upright, Easy, beside) | a foot came down on him, held on | none: the same animal's is in gaitRow |
+| fireflies.test.ts, wait for me | swam ahead three times, held | put back once, 60 s, Flicker never dims |
+| directLevel76.test.ts, two tests of floor 8 | 7-6's child held on after the fall | one fall, one heart on Normal, 60 s |
+| helpLadderCadence.test.ts, his fast hand | walked off again and again, held | one set-back, the ladder says nothing |
+| directLevel34, 35, 37: the lines are said | only set down elsewhere with the thumb down | none needed: cured in RealPlay |
+
+All pass, each file whole. The search through the 316 files is not finished.
+
+**Open, not mine to cure (REPORTED by ENG-BOTS2):** 7-2's child (`tools/difficulty/climb72.ts`), one seed of 12 on Normal, does not finish after a lost life: his hand has no way to begin the wall again. That is so without this cure too.
+
 # 7:09 PM, 12-24: the expert: CHANCE; and the four by their own hand
 
 **e22f1013d4d871a89fa08d36e2a9d1aaded08c77** (`held-thumb.bundle`, branch `held-thumb-bots`).
