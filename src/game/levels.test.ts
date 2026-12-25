@@ -3,6 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { generateAllLevels } from './worldsData.ts';
 import { DOT_STAGE_ID, MEECA_STAGE_ID } from './extraStages.ts';
+import { DIRECT_LEVELS } from './direct/registry.ts';
 import { KNOWN_FINDS, lessKnown } from './knownFindsHarness.ts';
 import { buildStage, generateStage, setLayoutVariant } from './stageGenerator.ts';
 import { validateAsJudged, validateStage } from './levelCheck.ts';
@@ -187,6 +188,8 @@ test('every level has a flag every ~1500px (never more than 2300 apart) and a li
     // (nor do the sleepwalkers: every fall ends in his own hands, he is their bridge. directLevel87.test.ts drops him into every gap of the built ground in the real engine, edge to edge, both settings, four speeds,
     //  pulling down and out again: red without his catch, and red for a gap that has none. The lead's ruling, 12-25)
     else if (s.sleepwalk && s.waterY === undefined) continue;
+    // (and a level laid by hand whose ground goes from edge to edge with no gap, every floor over a floor below it: the spire's own proof, asked of the built stage. 8-8's three trees)
+    else if (DIRECT_LEVELS[l.id] && s.waterY === undefined && !spireFallFaults(s).length) continue;
     else assert.ok(s.waterY !== undefined && s.waterY > s.spawnY, `${l.id} has water below the spawn`);
   }
 });
