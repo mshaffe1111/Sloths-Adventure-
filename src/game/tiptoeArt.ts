@@ -40,7 +40,7 @@ export function drawTiptoe(c: C, t: Tiptoe, v: { x: number; y: number; w: number
     if (joke === 2 && s.up > 0.45 && s.up < 1.9) bubble(c, d.x + (look < 0 ? 78 : -78), F - 150, 'Shh!', look < 0 ? -1 : 1);
   });
   // her nest, low on its liana, six in it, a place free; and in it, seven
-  const nx = r.nest, ny = F - 34, sway = t.babe === 'nest' ? Math.sin(t.since * 3.3) * 0.16 * Math.exp(-t.since / 2.2) : 0; line(c, [[nx, F - 420], [nx + Math.sin(sway) * 40, ny - 34]], 6, '#7f8a86'); c.save(); c.translate(nx, ny); c.rotate(-sway); for (const s of [-1, 1]) line(c, [[0, -40], [s * NEST.wide * 0.94, -2]], 4, '#7f8a86');
+  const nx = r.nest, ny = F - 34, sway = t.babe === 'nest' ? Math.sin(t.since * 3.3) * 0.16 * Math.exp(-t.since / 2.2) : 0; line(c, [[nx, Math.min(v.y - 40, F - 420)], [nx + Math.sin(sway) * 40, ny - 34]], 6, '#7f8a86'); c.save(); c.translate(nx, ny); c.rotate(-sway); for (const s of [-1, 1]) line(c, [[0, -40], [s * NEST.wide * 0.94, -2]], 4, '#7f8a86');
   [-27, -9, 9, 27].forEach((x, k) => babe(c, x, -13 + Math.sin(time * 1.7 + k) * 0.8, 11.5, false, 0)); [-19, 19].forEach((x, k) => babe(c, x, -3 + Math.sin(time * 1.7 + k + 4) * 0.8, 12, false, 0)); if (t.babe === 'nest') babe(c, 0, -3 - 20 * Math.max(0, 1 - t.since * 3), 12, false, 0);
   c.fillStyle = '#8d7a5f'; c.beginPath(); c.moveTo(-44, 2); c.quadraticCurveTo(-36, 31, 0, 32); c.quadraticCurveTo(36, 31, 44, 2); c.quadraticCurveTo(0, 13, -44, 2); c.fill(); line(c, [[-44, 2], [0, 10], [44, 2]], 5, '#a8926f'); c.restore();
   // the little one, where she lies: on a leaf, a z of her own
