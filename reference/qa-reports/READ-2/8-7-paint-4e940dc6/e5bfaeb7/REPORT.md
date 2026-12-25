@@ -1,6 +1,6 @@
 # 8-7 in paint, Pokey painted too: the difference (READ-2)
 
-e5bfaeb74c, `--toy w87p`, Normal, one whole round upright and one sideways, the same moves as on 4e940dc60e an hour before. All seven in bed both times, no heart lost. Friday, December 25, written 12:27 PM.
+e5bfaeb74c, `--toy w87p`, Normal, one whole round upright and one sideways, the same moves as on 4e940dc60e just before. All seven in bed both times, no heart lost. Friday, December 25, written 12:26 PM.
 I looked at what changed: the bridge, the roll, the end. The older report beside this one still stands for the rest.
 
 ## YES for Matt's phone. And it is a pleasure.
