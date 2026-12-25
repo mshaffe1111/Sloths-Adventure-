@@ -19,3 +19,7 @@ Page: `python3 tools/testlink/build.py --toy w83p`. Films are the real page, pla
 - Pictures a frame, the worst of 30 frames: 268 upright, 302 sideways (limit 400); 2.5 and 2.1 screens (limit 7.5). My own count, not drawcheck.
 - Before the mend it was 22.0 upright and 34.2 sideways: World 8's own scenery was painted under our night. `hides` in troopPiece.ts leaves most of it out; a strip of its sky (0.7 of a screen upright) is still painted under ours.
 - A software renderer on a noisy machine. No phone has measured it.
+
+## Second round, 1:15 PM ET: who waits is there from the first
+Films, 0.1 s apart: upright-wakes.jpg, sideways-wakes.jpg (asleep on her bough, wakes, tips over backwards), upright-theft.jpg (the pale one), upright-first.jpg (the first lets herself down by her tail for him). The films above are from before this round.
+Frame time again, with all the sleepers on the screen, two runs each, 4-3 not walked again: upright 19.4/22.2 and 14.2/17.2, sideways 23.0/31.9 and 26.1/31.7 (middle / p95 ms). Pictures a frame: 317 upright, **366 sideways, of 400**. Screens 2.6 and 2.2.

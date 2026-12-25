@@ -2,7 +2,7 @@
 import { CHAIN, beatOf, chainAt, chainThrow, nearHer, waitsAt, type ChainRow } from '../chain.ts';
 import { TROOP, type Fly } from '../troop.ts';
 import { drawMonkey, type MonkeyLook } from '../troopArt.ts';
-import { handsOf, HOLDS, painted, paintBough, paintLog } from '../troopPaint.ts';
+import { handsOf, HOLDS, painted, paintBough, paintLog, paintSitter } from '../troopPaint.ts';
 import { sound } from '../audio.ts';
 
 export class ChainRun {
@@ -68,27 +68,34 @@ export class ChainRun {
     const k = CHAIN.size;
     if (painted()) paintLog(ctx, this.m.x - 120, this.m.x + 120, this.m.y - 14); else { ctx.fillStyle = '#4a4a55'; ctx.fillRect(this.m.x - 95, this.m.y - 18, 190, 18); }
     // she whose turn it is on her own small bough (she comes down to it as her turn comes; so there are never more than the two to look at: her, and the pale one), and she who was shaken off, on her way back
-    const bough = (x: number, y: number) => { if (painted()) { paintBough(ctx, x, y, 0.85); return; } ctx.fillStyle = '#4a4a55'; ctx.fillRect(x - 55, y - 10, 111, 10); }, down = 420 * (1 - this.comes) ** 2, gone = 520 * this.comes ** 2;
+    const bough = (x: number, y: number) => { if (painted()) { paintBough(ctx, x, y, 0.85); return; } ctx.fillStyle = '#4a4a55'; ctx.fillRect(x - 55, y - 10, 111, 10); }, paint = painted(), down = paint ? 0 : 420 * (1 - this.comes) ** 2, gone = paint ? 0 : 520 * this.comes ** 2;
     const one = (x: number, y: number, o: Partial<MonkeyLook>) => { ctx.save(); ctx.translate(x, y); ctx.scale(k, k); drawMonkey(ctx, { x: 0, y: 0 }, { a: 0, up: 0, open: true, lx: p.x - x, ly: p.y - y - 100, rest: -26, t, i: 0, bare: true, key: `c${Math.round(this.m.x)}:${o.i}`, wx: x, wy: y, ...o }); ctx.restore(); };
     const th = this.theft, home = (i: number, pale = false) => { const s = pale ? -this.row.joins[i] : this.row.joins[i], w = waitsAt(this.row, i, pale); return { s, x: this.m.x + w.x + s * 44, y: this.m.y + w.y - CHAIN.link }; };
+    // (in paint nobody drops out of the sky: the boughs stand there from the first, and whose turn it is not yet sits asleep on hers. Her turn: she tips over backwards and hangs by her feet. The pale one tips up again and looks on)
+    const ease = (u: number) => u * u * (3 - 2 * u), tips = (s: number, hung: number) => (paint ? s * 2.75 * (1 - ease(hung)) : 0), sits = (h: { x: number; y: number }, i: number, asleep: boolean, pale = false) => paintSitter(ctx, h.x, h.y + 4, 0, { x: p.x - h.x, y: p.y - h.y }, t, i + (pale ? 20 : 0), k * 0.94, { young: true, asleep, pale });
+    if (paint) {
+      this.row.joins.forEach((_, i) => { const h = home(i), mine = i === this.on && (has || i === 0), back = i === this.on + 1 && !!this.had[i] && this.comes < 1; bough(h.x, h.y); if (i >= this.on && !mine && !back && th?.i !== i) sits(h, i, true); });
+      for (const i of this.row.pale ?? []) { const h = home(i, true), hung = (i === this.on && has && this.on < this.row.joins.length) || (has && i === this.on + 1 && !!this.had[i]) || (has && i === this.on - 1 && this.comes < 1); bough(h.x, h.y); if (!hung) sits(h, i, i >= this.on, true); }
+    }
     this.row.joins.forEach((_, i) => {
       if (i > this.on + 1 || (i > 0 && !has) || (i > this.on && this.comes >= 1)) return;
       const { s, x, y } = home(i), next = has && i === this.on;
-      if (i >= this.on - 1) bough(x, y);
+      if (i >= this.on - 1 && !paint) bough(x, y);
       if (i < this.on || (i > this.on && !this.had[i]) || th?.i === i) return;
-      one(x, y - (i > this.on ? gone : i > 0 && next && !this.had[i] ? down : 0), { a: (next ? this.up * s * -0.42 : 0) + 0.05 * Math.sin(t * 1.3 + i * 2), up: next ? this.up : 0, long: next ? this.up * 26 : 0, i });
+      one(x, y - (i > this.on ? gone : i > 0 && next && !this.had[i] ? down : 0), { a: (next ? this.up * s * -0.42 : 0) + 0.05 * Math.sin(t * 1.3 + i * 2) + tips(s, i > this.on ? 1 - this.comes : i > 0 && next && !this.had[i] ? this.comes : 1), up: next ? this.up : 0, long: next ? this.up * 26 : 0, i });
     });
+    // (where she whom the pale one has pulled out hangs by her feet: from the chain over to the pale one's side)
+    const dangles = (th: { by: number; x: number; y: number; t: number }) => { const p0 = home(th.by, true), a = p0.s * 0.16, hand = { x: p0.x + Math.sin(a) * CHAIN.link + 14 * k, y: p0.y + Math.cos(a) * CHAIN.link - 4 }, w = Math.min(1, th.t / CHAIN.pulls), u = w * w * (3 - 2 * w); return { x: th.x + (hand.x - th.x) * u, y: th.y + (hand.y - th.y) * u }; };
     // the pale one at the other end, in her fit of giggles. Whom she has stolen she dangles from her free hand, out at the side, where nothing is in front of it; and she stays there, laughing, till they have come back to her
     if (has && this.row.pale) for (const i of this.row.pale) {
       const now = i === this.on, stays = i === this.on + 1 && !!this.had[i], { s, x, y } = home(i, true), holds = th?.by === i && th.t < CHAIN.laughs;
       if (now ? this.on >= this.row.joins.length : !stays && (i !== this.on - 1 || this.comes >= 1)) continue;
-      bough(x, y);
-      one(x, y - (now ? (this.had[i] ? 0 : down) : stays ? 0 : gone), { a: holds ? s * 0.16 : now ? this.paleUp * s * -0.42 : 0, up: holds ? 1 : now ? this.paleUp : 0, back: true, laughs: this.spent(i) && !holds ? 2 : 1, long: now ? this.paleUp * 26 : 0, i: 20 + i });
+      if (!paint) bough(x, y);
+      one(x, y - (now ? (this.had[i] ? 0 : down) : stays ? 0 : gone), { a: (holds ? s * 0.16 : now ? this.paleUp * s * -0.42 : 0) + tips(s, now ? (this.had[i] ? 1 : this.comes) : stays ? 1 : 1 - this.comes), up: holds ? 1 : now ? this.paleUp : 0, back: true, laughs: this.spent(i) && !holds ? 2 : 1, long: now ? this.paleUp * 26 : 0, i: 20 + i, ...(paint && holds && th ? { hold: ((f) => { const h = holdsAt({ x, y }, s * 0.16, f, 0, false); const u = (h[0].x + h[1].x) / 2, v = (h[0].y + h[1].y) / 2 - 55, far = Math.min(1, 118 / (Math.hypot(u, v) || 1)); /* (as far as her arm goes, and no farther) */ return [{ x: u * far, y: 55 + v * far }, h[1]] as typeof h; })(dangles(th)) } : {}) });
     }
     // and the stolen one herself: pulled out, dangled, and home in one leap over all of them
     if (th) {
-      const p0 = home(th.by, true), k0 = home(th.i), a = p0.s * 0.16, hand = { x: p0.x + Math.sin(a) * CHAIN.link + 14 * k, y: p0.y + Math.cos(a) * CHAIN.link - 4 }, sm = (u: number) => u * u * (3 - 2 * u);
-      const u = sm(Math.min(1, th.t / CHAIN.pulls)), v = sm(Math.min(1, Math.max(0, (th.t - CHAIN.laughs) / (CHAIN.back - CHAIN.laughs)))), x1 = th.x + (hand.x - th.x) * u, y1 = th.y + (hand.y - th.y) * u;
+      const p0 = home(th.by, true), k0 = home(th.i), sm = (u: number) => u * u * (3 - 2 * u), v = sm(Math.min(1, Math.max(0, (th.t - CHAIN.laughs) / (CHAIN.back - CHAIN.laughs)))), { x: x1, y: y1 } = dangles(th);
       one(x1 + (k0.x - x1) * v, y1 + (k0.y - y1) * v - 190 * Math.sin(v * Math.PI), { a: (1 - v) * (0.3 * Math.sin(th.t * 11) + p0.s * 0.12), up: 1 - v, i: th.i });
     }
     if (has) this.left = -1; else if (this.left < 0) this.left = t;

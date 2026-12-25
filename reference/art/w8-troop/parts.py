@@ -62,8 +62,15 @@ def lidshade(n=int(2 * (R0 + 1.2) * K)):
     """the lid's shadow on the ball, from the brow's side"""
     yy, xx = np.mgrid[0:n, 0:n]; x, y = (xx - n / 2 + .5) / (n / 2), (yy - n / 2 + .5) / (n / 2); d = np.hypot(x, y); s = np.clip((y + .12 + .25 * x * x) / .75, 0, 1) ** 1.3 * .74 + np.clip((d - .8) / .2, 0, 1) * .35; return Image.fromarray(np.dstack([np.full((n, n), 30), np.full((n, n), 12), np.full((n, n), 34), np.clip(s, 0, .85) * np.clip((1 - d) * n / 2, 0, 1) * 255]).astype(np.uint8), 'RGBA')
 def lid(pale, n=int(2 * (R0 + 1.2) * K)):
-    """shut: her own skin over the ball, a crease, the lashes a dark line at its edge (up, away from the brow)"""
-    yy, xx = np.mgrid[0:n, 0:n]; x, y = (xx - n / 2 + .5) / (n / 2), (yy - n / 2 + .5) / (n / 2); d = np.hypot(x, y); c = np.array([206, 172, 168.]) if not pale else np.array([222, 204, 200.]); g = (1.02 - .2 * d ** 2 - .12 * y)[..., None]; col = c * g; e = -.52 + .42 * (1 - np.clip(np.abs(x) / .9, 0, 1) ** 2) * -1 + .42; line = np.clip(1 - np.abs(y - (-.62 + .30 * x * x)) / .085, 0, 1)[..., None]; col = col * (1 - line) + np.array([44, 28, 38.]) * line; return Image.fromarray(np.dstack([np.clip(col, 0, 255), np.clip((1 - d) * n / 2, 0, 1) * 255]).astype(np.uint8), 'RGBA')
+    """her eyelid, shut: the skin of the face, rounder and darker toward the brow (down: she hangs), two creases, and at its far edge the lashes, a dark soft line that sags a little"""
+    yy, xx = np.mgrid[0:n, 0:n]; c = (n - 1) / 2; u, v = (xx - c) / c, (yy - c) / c; r = np.hypot(u, v); skin = np.array([226, 196, 180.]) if not pale else np.array([228, 210, 200.]); fur = np.array([128, 112, 130.]) if not pale else np.array([186, 180, 196.]); ink = np.array([44, 32, 46.])
+    brow = np.clip((v + .15) / 1.05, 0, 1)[..., None] ** 1.3; col = skin * (1 - .72 * brow) + fur * .72 * brow; col *= (1 - .22 * np.clip(r - .45, 0, 1) ** 1.2 * 1.8)[..., None]; col += (22 * np.exp(-((u + .25) ** 2 + (v + .12) ** 2) / .10))[..., None]
+    for at, dark in ((.18, .20), (.46, .16)): col *= (1 - dark * np.exp(-((v - at + .22 * u ** 2) / .045) ** 2) * np.clip(1.1 - np.abs(u) * 1.25, 0, 1))[..., None]
+    line = -.60 + .34 * u ** 2; q = np.clip(1 - np.abs(v - line) / (.115 * (1 - .45 * np.abs(u))), 0, 1)[..., None] ** .6; lash = np.zeros((n, n))
+    im = Image.new('L', (n * 4, n * 4), 0); d = ImageDraw.Draw(im)
+    for x in (-.74, -.5, -.22, .08, .36, .62): y = -.60 + .34 * x * x; X, Y = (x * c + c) * 4, (y * c + c) * 4; d.line([(X, Y), (X + x * 9 * K / 2.5, Y - 7.5 * K / 2.5 * 1.6)], fill=230, width=int(2.4 * K / 2.5 * 1.6))
+    lash = np.asarray(im.resize((n, n), Image.LANCZOS)).astype(float)[..., None] / 255; w = np.maximum(q * .95, lash * .9); below = np.clip((line - v) / .08, 0, 1)[..., None]; col = col * (1 - .20 * below); col = col * (1 - w) + ink * w
+    a = np.clip((1 - r) * c / 1.3, 0, 1) * 255; return Image.fromarray(np.dstack([np.clip(col, 0, 255), a]).astype(np.uint8), 'RGBA')
 def glint(n=int(6 * K)):
     yy, xx = np.mgrid[0:n, 0:n]; d = np.hypot(xx - n / 2 + .5, yy - n / 2 + .5) / (n / 2); return Image.fromarray(np.dstack([np.full((n, n), 255), np.full((n, n), 250), np.full((n, n), 236), np.clip((1 - d) / .3, 0, 1) * 250]).astype(np.uint8), 'RGBA')
 def body(pale):
@@ -78,7 +85,7 @@ for pale, s in ((False, ''), (True, 'P')):
     for n in ('calm', 'joy') + (('giggle', 'helpless') if pale else ()): im, x, y = head(n, pale); put(n + s, im, x, y)
     for n, f in (('iris', iris), ('lid', lid)): im = f(pale); put(n + s, im, im.width / 2, im.height / 2)
 # the old one, sitting: World 4's sitting monkey without the arm it points with, its shouting face changed for the quiet one; a grey beard out of World 4's own tuft of hair
-sit = cut('capScreech', [(33, 69), (46, 70.5), (60, 70), (69, 71), (76, 76), (80, 90), (100, 86), (104, 104), (112, 114), (112, 126), (0, 126), (-2, 92), (12, 74), (24, 68)]); sk = .74; put('sit', sit.convert('RGBa').resize((int(sit.width * sk * K / Z), int(sit.height * sk * K / Z)), Image.LANCZOS).convert('RGBA'), 54 * sk * K, 124 * sk * K)
+for s, sit in [(s, cut('capScreech', [(33, 69), (46, 70.5), (60, 70), (69, 71), (76, 76), (80, 90), (100, 86), (104, 104), (112, 114), (112, 126), (0, 126), (-2, 92), (12, 74), (24, 68)], s == 'P')) for s in ('', 'P')]: sk = .74; put('sit' + s, sit.convert('RGBa').resize((int(sit.width * sk * K / Z), int(sit.height * sk * K / Z)), Image.LANCZOS).convert('RGBA'), 54 * sk * K, 124 * sk * K)
 b = cut('capStartled', [(56, 9), (62, 0), (68, -1), (80, 1), (84, 10), (78, 15), (62, 15)], True); b = b.crop((54 * Z, 0, 88 * Z, 16 * Z)).transpose(Image.FLIP_TOP_BOTTOM); b = b.resize((int(b.width * .62 * K / Z), int(b.height * .95 * K / Z)), Image.LANCZOS); put('beard', b, b.width / 2, 2)
 for n, f in (('pupil', pupil), ('shade', lidshade), ('glint', glint)): im = f(); put(n, im, im.width / 2, im.height / 2)
 # POKEY, held: the hanging picture of November, its fingers back at the hand they were cut from (a vine lay between); head, arms and the rest apart
