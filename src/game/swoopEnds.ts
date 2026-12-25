@@ -63,7 +63,7 @@ export function drawLaidLeaf(ctx: CanvasRenderingContext2D, x0: number, y0: numb
     // (its rim is 70 px over his paw: down on the ball of the little one, not under it)
     const x = x0 + (x1 - x0) * over, y = y0 - 26 * up + (y1 - 52 - (y0 - 26)) * over + 78 * down, k = 0.86 - 0.42 * down;
     ctx.save(); ctx.globalAlpha *= 1 - lies; ctx.beginPath(); ctx.rect(x1 - 400, y1 - 600, 800, 606); ctx.clip();
-    ctx.translate(x, y); ctx.rotate(0.12 * (1 - up) + 0.09 * Math.sin(u * 15) * (1 - down) * up); ctx.scale(k, k); drawCanopy(ctx, 0.05 + 0.95 * up, 1.5); ctx.restore();
+    ctx.translate(x, y); ctx.rotate(0.12 * (1 - up) + 0.09 * Math.sin(u * 15) * (1 - down) * up); ctx.scale(k, k); drawCanopy(ctx, 0.05 + 0.95 * up, 1.5, 0, 0, 1 - ease(0.13, 0.26)); ctx.restore(); // (its stems go up into it as it leaves his paws: they hung there as a V with nobody at their ends)
   }
   if (lies > 0) { ctx.save(); ctx.globalAlpha *= lies; ctx.translate(x1, y1); ctx.scale(size, size); ctx.translate(-x1, -y1); drawCover(ctx, x1, y1, t, false, true, size > 0.8); ctx.restore(); }
 }

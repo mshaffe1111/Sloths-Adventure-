@@ -13,14 +13,15 @@ export function canopyReady(): boolean {
 }
 /** his hands at (0, 0), its top up the page: `o` how far open, `w` its half width, `h` its top and `r` its rim over his hands (px), `apart` his hands' half distance, `turn` how far they are turned under it, `flap` a
  *  tremble of its rim */
-export function paintCanopy(ctx: CanvasRenderingContext2D, o: number, w: number, h: number, r: number, apart: number, flap: number, turn: number): void {
+export function paintCanopy(ctx: CanvasRenderingContext2D, o: number, w: number, h: number, r: number, apart: number, flap: number, turn: number, /** its two stems: 1 to his hands, less drawn up into it, 0 none (nobody holds it) */ held = 1): void {
   let s = STEPS[0]; for (const q of STEPS) if (Math.abs(q.o - o) < Math.abs(s.o - o)) s = q;
   const [x, y, pw, ph] = s.box, kx = w / s.wh[0], ky = h / s.wh[1], k = Math.max(0, Math.min(1, o));
   // (out of the splits between its lobes, where they grow from its ribs)
   const stems = () => {
+    if (held <= 0.02) return;
     for (const [lw, col] of [[5.2, '#16301f'], [3, '#6f9a45'], [1.1, '#bfdc83']] as const) {
       ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.beginPath();
-      for (const q of [-1, 1]) { const hx = q * apart * Math.cos(turn), hy = q * apart * Math.sin(turn); ctx.moveTo(hx, hy); ctx.quadraticCurveTo(hx + q * w * 0.2, -r * 0.55, k < 0.3 ? q * w * 0.56 : w * (q < 0 ? -0.565 : 0.745), -r - (k < 0.3 ? 0 : 15 * k)); }
+      for (const q of [-1, 1]) { const hx = q * apart * Math.cos(turn), hy = q * apart * Math.sin(turn); const ex = k < 0.3 ? q * w * 0.56 : w * (q < 0 ? -0.565 : 0.745), ey = -r - (k < 0.3 ? 0 : 15 * k), up = 1 - held; ctx.moveTo(hx + (ex - hx) * up, hy + (ey - hy) * up); ctx.quadraticCurveTo(hx + q * w * 0.2 + (ex - hx - q * w * 0.2) * up, -r * 0.55 + (ey + r * 0.55) * up, ex, ey); }
       ctx.stroke();
     }
   };

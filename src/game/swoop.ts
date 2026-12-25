@@ -94,8 +94,10 @@ export interface Flight {
   /** a thumb that was down as he came to rest must lift before it means anything */
   stale: boolean;
 }
+/** what a stretch of the wood is of */
+export type Wood = 'round' | 'fan' | 'roof' | 'needle';
 /** the treetops: the height of the leaves at x, and how steep they are there */
-export interface Treetops { /** rising air from x0 to x1, `k` how much (0 to 1), out of a valley with a crown `top` high (y) beyond it */ air?: { k: number; x0: number; x1: number; top: number }; at(x: number): number; slope(x: number): number; /** is this a crown, level, where he may stand */ crown(x: number): boolean; /** the last one of all: opened over it from ever so high the leaf sets him down, there is nowhere further to swoop to */ last?(x: number): boolean; /** a crown to rest on: sailing over it he is set down */ rests?(x: number): boolean; /** the middle of the one free place on the last crown, between those who sleep there (x) */ free?: number; /** warm breath from below: an open leaf is carried up here this fast (px/s; 0: none) */ lift?(x: number, y: number): number; /** and on so slowly that it comes to the crown's edge as the breath ends (px/s) */ drift?(x: number): number; /** the hill's near side is bare here: nobody slides up over it */ bare?(x: number, y: number): boolean }
+export interface Treetops { /** which wood stands at x (unset: round leaves) */ wood?(x: number): Wood; /** rising air from x0 to x1, `k` how much (0 to 1), out of a valley with a crown `top` high (y) beyond it */ air?: { k: number; x0: number; x1: number; top: number }; at(x: number): number; slope(x: number): number; /** is this a crown, level, where he may stand */ crown(x: number): boolean; /** the last one of all: opened over it from ever so high the leaf sets him down, there is nowhere further to swoop to */ last?(x: number): boolean; /** a crown to rest on: sailing over it he is set down */ rests?(x: number): boolean; /** the middle of the one free place on the last crown, between those who sleep there (x) */ free?: number; /** warm breath from below: an open leaf is carried up here this fast (px/s; 0: none) */ lift?(x: number, y: number): number; /** and on so slowly that it comes to the crown's edge as the breath ends (px/s) */ drift?(x: number): number; /** the hill's near side is bare here: nobody slides up over it */ bare?(x: number, y: number): boolean }
 /** what happened this step */
 export type SwoopEvent = { what: 'fold' | 'open' | 'catch' | 'top' | 'leap' | 'soft' | 'thump' | 'flank' | 'climb'; v: number };
 
@@ -271,6 +273,8 @@ export interface SwoopRow {
   warm?: number;
   /** HE COMES WALKING (swoopEnds.ts): the leaf grows at the brink of the first crown, and till he takes it his legs are his own */
   walk?: true;
+  /** THE WOOD CHANGES ON THE WAY: from this crest on (its number) it is of this kind; before the first, round leaves. One gives way to the next at the bottom of the valley between */
+  woods?: ReadonlyArray<readonly [number, Wood]>;
   /** and after the last bed he lays it over the smallest one, goes in at the great trunk and comes out here, at the foot of the wood; the door is there */
   foot?: { x: number; y: number };
   /** the crest with the lit window in the tree behind it (its number; unset: the highest) */
@@ -317,7 +321,8 @@ export function treetopsOf(r: SwoopRow): Treetops {
   const gap = last.sleepers ? bedsOn(last).filter(([a, b]) => b - a >= 60 && a > -last.flat[0] && b < last.flat[1]).sort((p, q) => q[1] - q[0] - (p[1] - p[0]))[0] : undefined;
   // (the crown after a tree that breathes stands higher than any swoop: its near side is bare, all but the last of it, LEAFY)
   const bare = r.waves.flatMap((w, i) => (c[i].breath && w.up > 150 ? [[c[i].x + c[i].flat[1], c[i + 1].x - c[i + 1].flat[0], c[i + 1].y + LEAFY] as const] : []));
-  return { ...treetops(pts), ...(bare.length ? { bare: (x: number, y: number) => bare.some(([a, b, t]) => x > a && x < b && y > t) } : {}), ...(gap ? { free: last.x + (gap[0] + gap[1]) / 2 } : {}), last: (x) => (x >= last.x - last.flat[0] && x <= last.x + last.flat[1]) || c.some((q) => q.rest && x >= q.x - q.flat[0] && x <= q.x + q.flat[1]), rests: (x) => c.some((q) => q.rest && x >= q.x - q.flat[0] + 10 && x <= q.x + q.flat[1]), crown: (x) => c.some((q, i) => x >= q.x - q.flat[0] - (i ? 0 : SWOOP_ENDS) && x <= q.x + q.flat[1] + (i === c.length - 1 ? (r.hill ?? SWOOP_ENDS) : 0)) };
+  const woods = (r.woods ?? []).map(([n, w]) => [n ? dipOf(r, c, n - 1).x : -Infinity, w] as const);
+  return { ...treetops(pts), ...(woods.length ? { wood: (x: number) => { let k: Wood = 'round'; for (const [from, w] of woods) if (x >= from) k = w; return k; } } : {}), ...(bare.length ? { bare: (x: number, y: number) => bare.some(([a, b, t]) => x > a && x < b && y > t) } : {}), ...(gap ? { free: last.x + (gap[0] + gap[1]) / 2 } : {}), last: (x) => (x >= last.x - last.flat[0] && x <= last.x + last.flat[1]) || c.some((q) => q.rest && x >= q.x - q.flat[0] && x <= q.x + q.flat[1]), rests: (x) => c.some((q) => q.rest && x >= q.x - q.flat[0] + 10 && x <= q.x + q.flat[1]), crown: (x) => c.some((q, i) => x >= q.x - q.flat[0] - (i ? 0 : SWOOP_ENDS) && x <= q.x + q.flat[1] + (i === c.length - 1 ? (r.hill ?? SWOOP_ENDS) : 0)) };
 }
 /** the free places on a crown between its sleepers, x from its middle: [from, to] */
 export function bedsOn(c: Crest): Array<[number, number]> {

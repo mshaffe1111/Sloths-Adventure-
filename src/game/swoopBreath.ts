@@ -10,7 +10,7 @@ import { mastReady, paintMast } from './swoopMast.ts';
 import { paintHead, sleepersReady } from './swoopSleepers.ts';
 import { hemReady, layRim } from './swoopTops.ts';
 import { SKETCH } from './swoopArt.ts';
-import { type Crest } from './swoop.ts';
+import { type Crest, type Wood } from './swoop.ts';
 
 export const BREATH = {
   /** out and in (s) */
@@ -74,7 +74,7 @@ export class Lungs {
 }
 
 /** the hollow crown with all who sleep in it, only the tops of their heads over the rim, and the breath over it with its bits of leaf */
-export function drawBreath(ctx: CanvasRenderingContext2D, q: Lungs, t: number, flat: boolean): void {
+export function drawBreath(ctx: CanvasRenderingContext2D, q: Lungs, t: number, flat: boolean, /** the wood it stands in */ of?: Wood): void {
   const { c } = q, w = c.flat[0] + c.flat[1], mid = c.x + (c.flat[1] - c.flat[0]) / 2, high = c.breath!, k = q.shine, br = q.full, st = q.stirs;
   ctx.save(); const paint = !flat && breathReady(); if (paint) paintBreath(ctx, mid, c.y, w, high, k, q.air, t);
   // the breath: a soft column, wider at the top
@@ -94,7 +94,7 @@ export function drawBreath(ctx: CanvasRenderingContext2D, q: Lungs, t: number, f
     const m = Math.max(3, Math.floor((w - 60) / 36));
     for (let i = 0; i < m; i++) { const x = mid + (i - (m - 1) / 2) * 35, kid = i % 2 === 1; ctx.save(); ctx.beginPath(); ctx.rect(x - 40, c.y - 70, 80, 86); ctx.clip(); paintHead(ctx, x, c.y + (kid ? 12 : 10) - 5 * br, kid, i < m / 2 ? 1 : -1, br); ctx.restore(); }
     // (and its leaves stand up a little, trembling, as the breath is about to come)
-    layRim(ctx, mid - w / 2 + 6, mid + w / 2 - 6, (x) => c.y + 4 + 11 * (1 - ((x - mid) / (w / 2)) ** 2) - st * (9 + 2.5 * Math.sin(t * 21 + x * 0.2))); ctx.restore(); return;
+    layRim(ctx, mid - w / 2 + 6, mid + w / 2 - 6, (x) => c.y + 4 + 11 * (1 - ((x - mid) / (w / 2)) ** 2) - st * (9 + 2.5 * Math.sin(t * 21 + x * 0.2)), of); ctx.restore(); return;
   }
   const n = Math.max(3, Math.floor((w - 50) / 38));
   for (let i = 0; i < n; i++) {
