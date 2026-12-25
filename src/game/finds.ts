@@ -459,7 +459,7 @@ export const DOT_HINTS: Record<string, string> = {
   w7_book: `${W7_NAMES.eight}. Rest with the ten friends.`,
   w7_pocket: 'Falling Floors. My ribbon fell too. Find it for me?',
   w7_snail: 'The Hollow Crowns. Ten chairs, and not one is for him.',
-  w8_note: 'Among the Night Blooms, one flower is a pink bell.',
+  w8_note: "Night Blooms, near the start. One flower doesn't sleep. It rings.",
   w8_keepsake: 'Next Branch. Crouch by the ferns. Then the next one.',
   w8_book: 'Night Hunters. Not near the start, so keep going.',
   w8_pocket: 'Glide by Moonlight. My map! Land and look around.',

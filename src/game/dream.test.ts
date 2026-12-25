@@ -7,7 +7,7 @@ import { dreamWalk } from './dreamPlays.ts';
 import { BRIDGE_AT, FIRST, LEDGE, level82Layout, SECOND } from './direct/level82.ts';
 import { chairToy } from './direct/chairsToy.ts';
 import { DREAM_TOY, dreamLayout, type DreamWay } from './direct/dreamHarness.ts';
-import type { DreamPiece } from './pieces/dreamPiece.ts';
+import { LOST, type DreamPiece } from './pieces/dreamPiece.ts';
 import type { Pad } from './realPlay.ts';
 
 function toy(way: DreamWay, setting: 'normal' | 'easy' = 'normal') {
@@ -366,6 +366,16 @@ test('the door says nothing: nobody talks over the eyes in the tree (quietDoor, 
 test('the mango before the trunk: the tapir smells it only once HE is on the bough beside it, so he sees that he led it there', () => {
   const t = asleepAt(9640, 1722); t.run(6); assert.ok(!t.h.log.some((o) => o.what === 'tapir smells'), 'it went for the fruit by itself');
   t.sim.stand(9950, 1606); t.run(2); assert.ok(t.h.log.some((o) => o.what === 'tapir smells' && o.at === 6), 'he is beside the fruit, and it does not smell it');
+});
+test('only who is lost is told: by the first flower, awake, and asleep, one line each, once; a hand that finds its way hears none, and the toy says none', () => {
+  type W = { set(host: unknown, w: string): void; guided: boolean; hung: Set<number>; step(dt: number, host: unknown): void };
+  const t = level(), W = t.h as unknown as W, B = t.h.row.blooms, said: string[] = [], e = t.sim.e as unknown as { guide: (...a: unknown[]) => void }; e.guide = (text) => { said.push(String(text)); };
+  t.h.hangs = null; t.sim.stand(3100, 3498); t.run(20); assert.deepEqual(said, [], 'the toy has no guide');
+  W.guided = true; t.sim.stand(700, 4128); t.run(20); assert.deepEqual(said, [], 'he is not at the flower yet');
+  t.sim.stand(3100, 3498); t.run(11); assert.deepEqual(said, []); t.run(2); assert.deepEqual(said, [LOST.says.first]);
+  W.hung.add(0); (W as unknown as { lost: number }).lost = 0; t.run(29); assert.equal(said.length, 1); t.run(2); assert.deepEqual(said.slice(1), [LOST.says.awake]); t.run(40); assert.equal(said.length, 2, 'once');
+  const u = asleepAt(9640, 1722), heard: string[] = []; (u.sim.e as unknown as { guide: (...a: unknown[]) => void }).guide = (text) => { heard.push(String(text)); }; Object.assign(u.h as unknown as W, { guided: true }); (u.h as unknown as W).hung.add(0); u.run(31); assert.deepEqual(heard, [LOST.says.dream]); assert.ok(B.length > 1);
+  for (const s of Object.values(LOST.says)) assert.ok(s.split(' ').length <= 12);
 });
 test('set off as it rolls, he always has ground under him: at every place it can lie, from either end of its back', () => {
   const L = level82Layout('normal').beats[0].dreams!; let n = 0;
