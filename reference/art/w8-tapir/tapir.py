@@ -1,5 +1,5 @@
 """8-2's TAPIR, tried from paint we own before we buy (ART-W6, 12-25), $0: World 2's own capybara (props/w2-props.webp: he swims there already, and sits), turned dark blue-gray, a wide white saddle round his middle,
-the muzzle's box a short soft trunk, white tips on his round ears.   python3 tapir.py <repo> <out> -> asleep.png, swims.png (4 px for one of the world's), _look.jpg"""
+the muzzle's box a short soft trunk, white tips on his round ears.   python3 tapir.py <repo> <out> -> swims.png (the sleeper and the rest: poses.py) (4 px for one of the world's), _look.jpg"""
 import sys, math
 import numpy as np, cv2
 from PIL import Image
@@ -47,24 +47,8 @@ def swims():
     c, a = head_paint(tint(P, GRAY), al.copy(), 'open'); s = area(SH, SADDLE, 5); c = c * (1 - s[..., None]) + tint(P, PALE) * s[..., None]
     c, a = trunk(c, a, Q(TRUNK), *FOLDS)
     return np.dstack([np.clip(c, 0, 255), np.clip(a, 0, 1) * 255])
-def asleep(eye='shut'):
-    """on his belly, 176 px of the world long and 108 high (4.2 of these for one of them), his back level: Pokey stands on it"""
-    SZ = (1240, 700); G = 604; sh = (SZ[1], SZ[0]); Y, X = np.mgrid[0:SZ[1], 0:SZ[0]].astype(np.float32)
-    loaf = [(210, G), (112, 578), (68, 490), (60, 390), (78, 290), (136, 196), (226, 156), (340, 150), (480, 149), (620, 149), (744, 152), (828, 178), (880, 240), (902, 340), (900, 470), (872, 556), (800, G), (480, G + 1)]
-    m = area(sh, loaf, 1.); d = nd.distance_transform_edt(m > .5); T = P[PAD + 236:PAD + 560, PAD + 210:PAD + 640]; T = cv2.resize(T[..., :3], (860, 470), interpolation=cv2.INTER_CUBIC); full = np.zeros((*sh, 3)); full[:] = np.median(T.reshape(-1, 3), 0); full[142:612, 54:914] = T; pic = np.dstack([full, np.full(sh, 255.)]).astype(np.float32)
-    form = np.clip(1.16 - .52 * np.clip((Y - 170) / 430, 0, 1) ** 1.5, 0, 2) * np.clip(1.0 - .22 * np.clip(1 - (X - 62) / 130, 0, 1) ** 2, 0, 1); g = tint(pic, GRAY) * form[..., None]
-    s = area(sh, [(306, 120), (420, 128), (560, 126), (640, 132), (668, 220), (676, 340), (664, 470), (640, 640), (330, 640), (300, 500), (284, 380), (288, 240)], 5); c = g * (1 - s[..., None]) + tint(pic, PALE) * np.clip(form, .80, 1.03)[..., None] * np.array((1, 1.01, 1.05)) * s[..., None]
-    for q in ([(380, 196), (430, 190), (480, 196)], [(400, 214), (450, 208), (490, 212)], [(146, 236), (176, 208), (206, 196)], [(770, 196), (806, 210), (832, 236)]): c = c + (255 - c) * (stroke(sh, q, 7, 1.6) * .20)[..., None]
-    c = lay(c, INK, np.clip((8.5 - d) / 2, 0, 1) * (m > .02)); o = np.dstack([np.clip(c, 0, 255), m * 255])
-    # his haunch: the one she sits on, World 2's sad one
-    S_ = np.pad(up(1656, 1552, 179, 220), ((0, 40), (40, 0), (0, 0))); hs = S_.shape[:2]; hm = area(hs, [(60, 716), (104, 628), (180, 580), (250, 586), (312, 640), (342, 716), (338, 790), (330, 806), (372, 812), (384, 846), (344, 872), (240, 866), (150, 846), (84, 800)], 1.4); fade = np.clip((np.mgrid[0:hs[0], 0:hs[1]][1] - 84) / 70, 0, 1); hq = np.dstack([tint(S_, GRAY) * .98, S_[..., 3] * hm * np.maximum(fade, np.clip((np.mgrid[0:hs[0], 0:hs[1]][0] - 806) / 10, 0, 1))]); h_ = place(hq, SZ, (220, 868), (232, G + 4), 0, 1.02, .98); h_[..., 3] *= (Y < G + 5); o = over(o, h_)
-    # his forelegs, stretched out before him; and his head on them
-    arm = np.dstack([tint(P, GRAY), P[..., 3] * area(SH, Q([(700, 424), (762, 388), (884, 448), (960, 462), (1006, 520), (990, 562), (936, 560), (886, 534), (780, 538), (680, 512)]), 1.2) * np.clip((xx - PAD - 690) / 60, 0, 1)])
-    o = over(o, place(arm, SZ, Q([(990, 545)])[0], (1122, G - 2), -2, .98))
-    hc, ha = head_paint(tint(P, GRAY), al.copy(), eye); hc, ha = trunk(hc, ha, Q(TRUNK), *FOLDS); hm = area(SH, Q([(640, 210), (598, 120), (600, 10), (700, -20), (850, -14), (1120, 60), (1130, 380), (960, 400), (880, 386), (800, 402), (720, 380), (664, 300)]), 1.2); soft = np.clip((xx - PAD - 652 + (yy - PAD - 200) * .10) / 90, 0, 1); ear = area(SH, Q([(602, 72), (614, 34), (650, 15), (692, 26), (712, 54), (700, 100), (684, 122), (650, 124), (614, 106)]), 1.5); low = np.clip((PAD + 392 - yy) / 40, 0, 1) + (xx > PAD + 850)
-    hd = np.dstack([hc, ha * 255 * hm * np.clip(np.maximum(soft, ear), 0, 1) * np.clip(low, 0, 1)]); H_ = place(hd, SZ, Q([(850, 372)])[0], (936, G - 46), 9, .90); sd = nd.shift(nd.gaussian_filter(H_[..., 3] / 255, 14), (16, 2), order=0); o[..., :3] *= (1 - .34 * sd)[..., None]; return over(o, H_)
 def save(a, n): ys, xs = np.where(a[..., 3] > 12); Image.fromarray(np.clip(a, 0, 255).round().astype(np.uint8)[ys.min():ys.max() + 1, xs.min():xs.max() + 1]).save(f'{out}/{n}.png')
 if __name__ == '__main__':
-    B = Image.new('RGB', (1260, 1420), (110, 96, 176)); y = 0
-    for n, a in (('swims', swims()), ('asleep', asleep())): save(a, n); i = Image.open(f'{out}/{n}.png'); B.paste(i, (10, y), i); y += i.height + 20
+    B = Image.new('RGB', (1260, 640), (110, 96, 176)); y = 0
+    for n, a in (('swims', swims()),): save(a, n); i = Image.open(f'{out}/{n}.png'); B.paste(i, (10, y), i); y += i.height + 20
     B.save(out + '/_look.jpg', quality=90)
