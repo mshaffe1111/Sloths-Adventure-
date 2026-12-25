@@ -6,7 +6,7 @@ Branch `t-art-w6` only. Everything $0, nothing bought, no Hugging Face tool. Eac
 | Level | Hash | On | Joined? | Not checked by me |
 |---|---|---|---|---|
 | 9-4 second round (night in place of the black wall, the mat, the shell) | 4161c78d63c7fa72f167c020b35cc0514509fc78 | 4a2bd05c4 on e47c68d24 | no (ENG-W9FIRE's next hash is coming) | drawcheck, Easy, a phone |
-| 9-5 in paint, noon: a hot step sits in its foot | 7bcfe09aad5692e6b848ada58938e1edc31965d4 | ENG-W5H cda48c048 (4ffacfb83 is in it) | the foot: no | drawcheck, Easy, a phone; the child's thumb sideways not seen to the end; upright it took 162 s and one life, 78 s of it in wall 5 |
+| 9-5 in paint, noon: a hot step sits in its foot | 7bcfe09aad5692e6b848ada58938e1edc31965d4 | ENG-W5H cda48c048 (4ffacfb83 is in it) | yes, all of it, in 03b49ead3 | drawcheck, Easy, a phone; the child's thumb sideways not seen to the end; upright it took 162 s and one life, 78 s of it in wall 5 |
 | 9-1 steam behind him | 4e1006ea5c72e297ca65f721e12a34130c968780 | 807863ca7 | 807863ca7 is in ENG-W6LEAF's 7b825de3c; the steam commit not confirmed | drawcheck, a phone |
 | 8-9 the great dark one, wings folded | 9335c9f0b8188ebd43da3acd183a5af282c8daa2 | ENG-W89 674aff1c2 | yes, in 62711737f | only stills of the end, set by hand; no tests run (one picture swapped, same size) |
 | 8-6 the Dozer's open eyes | a2d916c8259265cd97fe26d9bec79b1325dc415f | ENG-SWIM 3ffc0fb88 | no | a real bump and a real hard fall; drawcheck |
@@ -17,7 +17,7 @@ Branch `t-art-w6` only. Everything $0, nothing bought, no Hugging Face tool. Eac
    I also saw a level line across the hole just under the banks' tops, where the wood behind gets lighter all at once (upright, still `pit.mjs`): look whether THAT is the line the lead means. ENG-W89 (5:44 PM) thinks so too, takes it for a backdrop strip that ends there and cures it in code; only the bed's top and the walls need roots. Ask the lead which line before painting.
 3. **9-4 with ENG-W9FIRE's next hash:** two cords side by side, the little coal that hops after him to the mat, the moment the dark copies him, and the shaft from above, whose meaning changes: wait for theirs, then join and look again.
 4. **9-1, ENG-W6LEAF's list** (work from 7b825de3c or newer): sleepers that differ (folded paws; tail over the nose), a happy sleeper (`snug`: a mouth that smiles), one open eye (`drawEye`), the jaguar's back WITHOUT the painted shadow (it turns with him as a dark streak), the stump's ember and chips.
-5. **9-5, ENG-W5H's wish:** "I can't": two or three frames of him shaking his head, side on, feet on one spot, 0.4 s. And World 9's hanging twigs look lost against the noon sky.
+5. **9-5, a fault of mine:** sideways a thin upright line stands in the lava where its strip meets itself (every 507 px on the screen; ENG-W5H's still 9-5/8-paint-sideways-wall-5.jpg, bottom edge, x 644 and 1659). `drawLavaW9` in w9Paint.ts, so 9-1's lava file too: cure it there once, for both. Then **ENG-W5H's wish:** "I can't": two or three frames of him shaking his head, side on, feet on one spot, 0.4 s. And World 9's hanging twigs look lost against the noon sky.
 6. **8-9, only if the longer wood holds:** the littlest asleep on his back; a long log 470 x 95 with a way through 74 high.
 7. **9-6** when its round is through (list on hold till the lead says so). The statues, urns and monkey stay out of every picture for Matt till he has answered.
 
