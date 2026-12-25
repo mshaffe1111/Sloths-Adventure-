@@ -102,7 +102,8 @@ export function glints(g: G, v: { x: number; y: number; w: number; h: number }, 
 }
 /**
  * THE DARK LAID OVER THE PICTURE, the dearest thing in a frame of 8-4 (measured 12-25: half of it). It is a small picture stretched; but where no light falls it is one colour all over, and a colour is laid
- * for a fraction of what a stretched picture costs. So the screen is parted into squares: those a light touches get the picture, the others the colour, in whole device pixels, so that no seam shows between them.
+ * for a fraction of what a stretched picture costs, and the picture is stretched plainly, unsmoothed: all of it is soft light, whose steps no eye finds (measured: one or two pixels in ten thousand off by more than 4 of 255), and that takes the
+ * sheet from 6 to 11 ms a frame down to 1 to 4 where no graphics chip helps. So the screen is parted into squares: those a light touches get the picture, the others the colour, in whole device pixels, so that no seam shows between them.
  */
 export class DarkSheet {
   private readonly boxes: number[] = [];
@@ -122,13 +123,14 @@ export class DarkSheet {
   /** the sheet `pic` (at `k` of its size) over the picture, its corner at (x0, y0) in the world; `dark`: its colour where no light is */
   lay(g: G, pic: HTMLCanvasElement, x0: number, y0: number, k: number, dark: string): void {
     const m = g.getTransform(), cw = g.canvas.width, ch = g.canvas.height;
-    if (m.b || m.c || !m.a || m.a !== m.d) { g.drawImage(pic, x0, y0, pic.width / k, pic.height / k); return; }
+    const smooth = g.imageSmoothingEnabled, whole = () => { g.imageSmoothingEnabled = false; g.drawImage(pic, x0, y0, pic.width / k, pic.height / k); g.imageSmoothingEnabled = smooth; };
+    if (m.b || m.c || !m.a || m.a !== m.d) { whole(); return; }
     // (a square's side in device px, and the sheet's own px where the screen begins)
     const side = Math.max(24, Math.round(56 * m.a)), ox = -m.e / m.a - x0, oy = -m.f / m.a - y0, cols = Math.ceil(cw / side), rows = Math.ceil(ch / side), lit = this.squares(cols, rows, side / m.a, ox, oy);
     // (nearly all of it lit, up in the crown: then one whole piece is cheaper than many)
     let n = 0; for (let i = 0; i < cols * rows; i++) n += lit[i];
-    if (n > cols * rows * 0.68) { g.drawImage(pic, x0, y0, pic.width / k, pic.height / k); return; }
-    g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = dark;
+    if (n > cols * rows * 0.68) { whole(); return; }
+    g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = dark; g.imageSmoothingEnabled = false;
     for (let y = 0; y < rows; y++) for (let x = 0, e = 0; x < cols; x = e) {
       const on = lit[y * cols + x]; for (e = x + 1; e < cols && lit[y * cols + e] === on; e++);
       const X = x * side, Y = y * side, w = Math.min(cw, e * side) - X, h = Math.min(ch, Y + side) - Y;
