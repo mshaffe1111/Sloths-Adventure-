@@ -297,6 +297,20 @@ test('over the last bed, on Easy, who only holds on is set down in it, softly an
   }
 });
 
+test('over the last bed on Easy he may open a sixth of a second later than on Normal, from the first try (W8-PITCH-2, 12-25: the slow hand lets go there and opens too late)', () => {
+  /** let go 160 px past the edge, open again after so many frames: the last of them that is not too late */
+  const latest = (set: 'normal' | 'easy'): number => {
+    const row = swoopRow('whole', set); let last = 0;
+    for (let n = 5; n < 45; n++) {
+      const q = new SwoopPiece(row), host = hostAt(), w = q.crests.length - 2, c = q.crests[w]; q.crest = w; Object.assign(q.f, { mode: 'perch', x: c.x, y: c.y, vx: 0, vy: 0, t: 1 }); q.thumb.down(1);
+      let up = -1; for (let k = 0; k < 300 && q.crest === w && !q.lost; k++) { if (up < 0 && q.f.x > c.x + c.flat[1] + 160) { up = k; q.thumb.up(1); } if (up >= 0 && k === up + n) q.thumb.down(1); q.step(DT, host); host.t += DT; }
+      if (q.crest > w && !q.woken) last = n;
+    }
+    return last;
+  };
+  assert.ok(latest('easy') >= latest('normal') + 5, `Easy ${latest('easy')}, Normal ${latest('normal')} frames`);
+});
+
 test('the help comes after the third loss in one valley; and once three valleys have had to give it, it stays (the lead, 12-24)', () => {
   const at = valleys.filter((i) => !WHOLE.waves[i].warm), q = new SwoopPiece(WHOLE), p = q as unknown as { missed: number; backs: number };
   const lost = (i: number, n: number) => { p.missed = p.backs = n; return overDip(q, i)?.k ?? 0; };

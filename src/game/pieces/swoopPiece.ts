@@ -55,7 +55,7 @@ const AGAIN = { stare: 0.15, lies: 0.1, flies: 0.35, past: -8, enough: 3 } as co
 const AWAKE = { stare: 0.7, shut: 1.5 } as const;
 /** this far over a crown's edge he still has hold of it (px); down gently within this of it, the leaves give and he rolls onto it (px, and so far in, px) */
 const EDGE = 26, ROLL = { from: 130, in: 24 } as const;
-/** missed the same crown this often, the leaf is kinder over its bed: with each miss more he may open so much sooner, and later (share), at most so many times */
+/** missed the same crown this often, the leaf is kinder over its bed: with each miss more he may open so much sooner, and later (share), at most so many times. On Easy so over the last bed from the first try: who lets go there opens too late (W8-PITCH-2, 12-25) */
 const KIND = { after: 2, more: 0.18, most: 3 } as const;
 /** where he is in the picture: so far in from its left; and upright and sideways the crests lie this far down it, and he never nearer its top or further down than this (shares) */
 const VIEW = { beside: 0.4, before: 0.06, in: { up: 0.15, side: 0.24 }, crest: { up: 0.4, side: 0.4 }, home: { up: 0.62, side: 0.84 }, least: { up: 0.13, side: 0.05 }, most: { up: 0.66, side: 0.68 }, ease: 7, dive: 15, /** the next wave is laid in the picture so far before its crest, and so much is seen under its lowest leaves (px) */ soon: 150, under: 34, /** so much of the picture's top the bar takes (px); and carried up by a breath, upright, he stands so far in, to see further on */ bar: 112, ahead: 0.12 } as const;
@@ -203,7 +203,7 @@ export class SwoopPiece implements StagePiece {
     const wasY = f.y;
     this.out.length = 0;
     const under = f.y > this.tops.at(f.x) - 6;
-    swoopStep(f, held, this.tops, dt, this.out, leapFrom(this.crests[this.crest]), 1 + KIND.more * Math.max(0, Math.min(KIND.most, this.missed - KIND.after + 1)));
+    swoopStep(f, held, this.tops, dt, this.out, leapFrom(this.crests[this.crest]), 1 + KIND.more * (this.row.warm && this.nearBy() ? KIND.most : Math.max(0, Math.min(KIND.most, this.missed - KIND.after + 1))));
     // (his feet in the leaves as he goes: they fly up behind him)
     if (f.mode !== 'perch' && f.mode !== 'down' && f.y > this.tops.at(f.x) - 6) { this.brushed += dt; if (!under) sound.playLeafPickup(); if (Math.floor(this.brushed * 30) % 2 === 0) this.throwLeaves(host.t, 2, 0.5); }
     for (const e of this.out) this.tell(e, host);

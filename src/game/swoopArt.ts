@@ -15,6 +15,29 @@ const baked = new WeakMap<SwoopRow, Pic[]>();
 const DEEP = '#10161c';
 /** the dark inside the painted wood */
 const NIGHT = [9, 15, 28] as const, INSIDE = 28;
+/** THE LOWEST LEAVES OF A VALLEY HAVE A PALE EDGE (W8-PITCH-2 and the lead, 12-25: in gray there was a clear line, in paint nobody saw where he would hit, or when to open): the wood is dark by its depth, and so
+ *  the edge went with it. Its own leaves as they were before the dark, given back in a soft band along the line: nothing at a crown, which is light anyway, the more the deeper; so `wide` across it (px), so much of
+ *  them at the very edge (share), and all of that from so deep under the line from crown to crown on (px); and the FLOOR, where it runs level, shines once more, so bright (that is where he would hit). Once, as the wood
+ *  is baked */
+const EDGE = { wide: 60, most: 0.95, from: 60, full: 230, floor: [1, 0.4], level: 2 } as const;
+/** the picture as it is now, to be given back in part */
+function edgeOf(pic: HTMLCanvasElement): HTMLCanvasElement { const k = document.createElement('canvas'); k.width = pic.width; k.height = pic.height; k.getContext('2d')!.drawImage(pic, 0, 0); return k; }
+function layEdge(g: CanvasRenderingContext2D, lit: HTMLCanvasElement, T: Treetops, crowns: (x: number) => number, x0: number, x1: number, y0: number, y1: number): void {
+  const band = (of: HTMLCanvasElement, share: (deep: number, slope: number) => number, wide: number): HTMLCanvasElement => {
+    const m = of.getContext('2d')!, mask = document.createElement('canvas'), k = mask.getContext('2d')!; mask.width = of.width; mask.height = of.height; k.scale(DENSITY, DENSITY); k.translate(-x0, -y0);
+    for (let x = x0; x < x1; x += 3) {
+      const y = T.at(x + 1.5), slope = Math.abs(T.slope(x + 1.5)), u = Math.max(0, Math.min(1, (y - crowns(x) - EDGE.from) / (EDGE.full - EDGE.from))), off = [-48, -24, 0, 24, 48].reduce((n, d) => n + (T.crown(x + d) ? 0 : 0.2), 0), a = off * share(u * u * (3 - 2 * u), slope); if (a < 0.02) continue; // (a crown is no floor, however deep it lies: the last bed)
+      // (as wide across a steep side as over the bottom)
+      const down = wide * Math.min(2.6, Math.hypot(1, slope)), l = k.createLinearGradient(0, y - 40, 0, y + down);
+      for (const [at, h] of [[0, 1], [0.45, 0.9], [0.7, 0.45], [1, 0]] as const) l.addColorStop(at, `rgba(0, 0, 0, ${(a * h).toFixed(3)})`);
+      k.fillStyle = l; k.fillRect(x, y - 60, 3, down + 60);
+    }
+    m.globalCompositeOperation = 'destination-in'; m.drawImage(mask, 0, 0); mask.width = 0; return of;
+  };
+  const floor = band(edgeOf(lit), (deep, slope) => deep * Math.max(0, 1 - slope / EDGE.level), EDGE.wide), edge = band(lit, (deep) => EDGE.most * deep, EDGE.wide), w = x1 - x0, h = y1 - y0, was = g.globalAlpha;
+  g.globalCompositeOperation = 'source-atop'; g.drawImage(edge, x0, y0, w, h);
+  g.globalCompositeOperation = 'lighter'; for (const b of EDGE.floor) { g.globalAlpha = b; g.drawImage(floor, x0, y0, w, h); } g.globalAlpha = was; edge.width = floor.width = 0;
+}
 function bake(r: SwoopRow): Pic[] {
   const c = crestsOf(r), T = treetopsOf(r), out: Pic[] = [];
   const clumps: Array<{ x: number; y: number; s: number; k: number }> = [];
@@ -38,14 +61,14 @@ function bake(r: SwoopRow): Pic[] {
     if (hemReady()) {
       layHem(g, T, c[0].x - SWOOP_ENDS - 1420, x0, x1, DENSITY);
       // (the moon stands over the wood: its crowns are light, its dips dark, down to one same dark: measured from the line from crown to crown, so that two pictures meet with no seam)
-      const p = c[i - 1] ?? c[0], q = c[i] ?? c[c.length - 1], [r0, g0, b0] = NIGHT;
+      const p = c[i - 1] ?? c[0], q = c[i] ?? c[c.length - 1], [r0, g0, b0] = NIGHT, lit = edgeOf(pic);
       g.globalCompositeOperation = 'source-atop';
       for (let x = x0; x < x1; x += 16) {
         const y = p.y + (q.y - p.y) * Math.max(0, Math.min(1, (x - p.x) / Math.max(1, q.x - p.x))), n = g.createLinearGradient(0, y, 0, y + 1300);
         for (const [at, a] of [[0, 0], [0.07, 0.03], [0.2, 0.3], [0.36, 0.56], [0.6, 0.76], [1, 0.92]] as const) n.addColorStop(at, `rgba(${r0}, ${g0}, ${b0}, ${a})`);
         g.fillStyle = n; g.fillRect(x, y0, 16, y1 - y0);
       }
-      const n = g.createLinearGradient(0, y1 - 200, 0, y1 - 4); n.addColorStop(0, `rgba(${r0}, ${g0}, ${b0}, 0)`); n.addColorStop(1, `rgb(${r0}, ${g0}, ${b0})`); g.fillStyle = n; g.fillRect(x0 - 5, y1 - 200, x1 - x0 + 10, 200); g.globalCompositeOperation = 'source-over'; layGaps(g, T, c, x0, x1);
+      const n = g.createLinearGradient(0, y1 - 200, 0, y1 - 4); n.addColorStop(0, `rgba(${r0}, ${g0}, ${b0}, 0)`); n.addColorStop(1, `rgb(${r0}, ${g0}, ${b0})`); g.fillStyle = n; g.fillRect(x0 - 5, y1 - 200, x1 - x0 + 10, 200); layEdge(g, lit, T, (x) => p.y + (q.y - p.y) * Math.max(0, Math.min(1, (x - p.x) / Math.max(1, q.x - p.x))), x0, x1, y0, y1); g.globalCompositeOperation = 'source-over'; layGaps(g, T, c, x0, x1);
       out.push({ c: pic, x0, x1, y0, y1 }); continue;
     }
     // the wood inside: more leaves, darker the deeper, till it is only dark (a black block took half an upright picture)
@@ -165,7 +188,7 @@ export function drawBigShadow(ctx: CanvasRenderingContext2D, T: Treetops, x: num
 /** IT HAS TO BE SEEN TO BE FOLLOWED, on leaves as dark as itself (the lead, 12-24: "the leaves glint in the moonlight round her outline"): round her the wood's own leaves shine out, softly to nothing, and never
  *  the air beside them. The same baked wood once more, cut out by a soft round in a small canvas of its own and laid on itself with `lighter`: no clip, no blend that has to read the picture back. And she herself lies on
  *  leaves only: her outline cut out of the same wood. `path`: her outline, drawn round (0, 0) */
-const GLINT = { reach: 205, sharp: 0.75, bright: [1, 0.4], /** calm and even inside, the leaves only just showing (ART-W6, 12-25: at 0.8 she broke up on the needles, and was a hole in them) */ dark: 0.93, /** so much smaller than on the gray hills: whole on the crown she lies on, both wings and her ears */ size: 0.72 } as const;
+const GLINT = { reach: 205, sharp: 0.75, bright: [1, 0.4], /** calm and even inside, a deep blue with a fifth of the leaves through it (ART-W6 and W8-PITCH-2, 12-25: with the glint inside her too she broke up on the needles; in plain black she was a hole) */ dark: 0.8, /** so much smaller than on the gray hills: whole on the crown she lies on, both wings and her ears */ size: 0.72 } as const;
 let shine: HTMLCanvasElement | null = null, round: HTMLCanvasElement | null = null;
 function glint(ctx: CanvasRenderingContext2D, r: SwoopRow, x: number, y: number, path: (c: CanvasRenderingContext2D) => void): boolean {
   const tiles = baked.get(r); if (!tiles) return false;
@@ -176,8 +199,10 @@ function glint(ctx: CanvasRenderingContext2D, r: SwoopRow, x: number, y: number,
   }
   const c = shine.getContext('2d')!, leaves = () => { c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = 'source-over'; c.clearRect(0, 0, side, side); c.setTransform(sharp, 0, 0, sharp, (R - x) * sharp, (R - y) * sharp); for (const q of tiles) if (q.x1 > x - R && q.x0 < x + R && q.y1 > y - R && q.y0 < y + R) c.drawImage(q.c, q.x0, q.y0, q.x1 - q.x0, q.y1 - q.y0); };
   leaves(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = 'destination-in'; c.drawImage(round, 0, 0);
+  // (round her only, never inside her)
+  c.setTransform(sharp, 0, 0, sharp, R * sharp, R * sharp); c.globalCompositeOperation = 'destination-out'; path(c); c.fillStyle = '#000'; c.fill();
   const g = ctx.globalAlpha; ctx.save(); ctx.globalCompositeOperation = 'lighter'; for (const b of GLINT.bright) { ctx.globalAlpha = g * b; ctx.drawImage(shine, x - R, y - R, 2 * R, 2 * R); }
-  leaves(); c.globalCompositeOperation = 'source-in'; c.translate(x, y); path(c); c.fillStyle = '#02050b'; c.fill();
+  leaves(); c.globalCompositeOperation = 'source-in'; c.translate(x, y); path(c); c.fillStyle = '#050d20'; c.fill();
   ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = g * GLINT.dark; ctx.drawImage(shine, x - R, y - R, 2 * R, 2 * R); ctx.restore(); return true;
 }
 /** THE BIG ONE IS A BAT (the lead, 12-24; in 8-10 she says so): one half of its outline from between the ears to the tail, spread and folded, x out from its middle, its head up the page */
