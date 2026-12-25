@@ -4,6 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { count, DREAM, letGo, petals, TAPIR, under } from './dream.ts';
 import { dreamWalk } from './dreamPlays.ts';
+import { level82Layout } from './direct/level82.ts';
 import { chairToy } from './direct/chairsToy.ts';
 import { DREAM_TOY, dreamLayout, type DreamWay } from './direct/dreamHarness.ts';
 import type { DreamPiece } from './pieces/dreamPiece.ts';
@@ -296,4 +297,30 @@ test('no dead end: who runs, hops and lets go as it comes for a while, anywhere,
   // (thrown, he is not in the flower over it; and after a few times it lies long enough for him)
   { const t = toy('road'), W = t.h as unknown as { set(host: unknown, w: string): void }; t.h.hangs = null; t.h.doors = 5; Object.assign(t.h.tapir!, { x: 9310, y: 1540 }); W.set(t.sim.e, 'awake'); t.sim.stand(9300, 1540 - TAPIR.h); t.run(3.2); assert.ok(t.h.log.some((q) => q.what === 'tapir turns over') && !t.h.log.some((q) => q.what.startsWith('hangs') && q.at > 0), 'thrown into the flower'); }
   assert.ok(dreamWalk({ late: 0.35, off: 15, loose: true, seed: 5, pauses: 2.5 }, 'normal', 240).won);
+});
+
+/** 8-2 itself (direct/level82.ts): the heart, and what is round it */
+const level = (setting: 'normal' | 'easy' = 'normal') => {
+  const sim = chairToy(DREAM_TOY, (s) => level82Layout(s), setting), h = (sim.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((q) => q.kind === 'dream') as unknown as DreamPiece;
+  return { sim, h, exit: () => (sim.stage as { exitTotemX: number }).exitTotemX, run: (secs: number, pad: Pad = {}) => { for (let i = 0; i < secs * 30; i++) sim.frame(pad); } };
+};
+test('8-2 whole, by a hand that knows it: two minutes, a little more or less; up the tree it follows him, and lies under him wherever he wakes', () => {
+  for (const [fork, past] of [['waits', 'high'], ['find', 'low']] as const) {
+    const q = dreamWalk({ late: 0.15, off: 10, fork, past, seed: 77 }, 'normal', 260, 'level');
+    assert.ok(q.won && q.t > 112 && q.t < 150, `${fork}: ${q.won} ${q.t.toFixed(0)}`); assert.equal(q.finds, fork === 'find' ? 1 : 0);
+    const B = level().h.row.blooms, first = q.log.findIndex((o) => o.what === 'awake' && B[o.at]?.y < B[7].y - 300), up = q.log.slice(first).filter((o) => o.what === 'awake').slice(0, 4).map((o) => o.at);
+    for (const i of up) { const lies = q.log.find((o, k) => o.what === 'tapir lies' && q.log[k + 1]?.what === 'awake' && q.log[k + 1].at === i)!; assert.ok(Math.abs(lies.at - B[i].x) < 60, `at flower ${i} it lies ${lies.at - B[i].x} px off`); }
+  }
+  assert.ok(dreamWalk({ late: 0.5, off: 30, loose: true, seed: 77 }, 'easy', 300, 'level').won);
+});
+test('8-2, no dead end: who is lost for a while on the way up to the first flower, or on the tree, finds on', () => {
+  for (const [k, from] of [2, 6, 52, 60, 70].entries()) { const r = dreamWalk({ late: 0.3, off: 15, loose: true, seed: 13 + k * 71, fork: k % 2 ? 'find' : 'waits', lost: [from, from + 12] }, k % 2 ? 'easy' : 'normal', 330, 'level'); assert.ok(r.won, `lost from ${from} s on: ${r.t.toFixed(0)}`); }
+});
+test('the very end: it lies before the door, a rock till he comes; it looks at him, makes room, once, and only then is there a door; he cannot walk by it', () => {
+  const t = level(), D = t.h.row.doze!, W = t.h as unknown as { set(host: unknown, w: string): void; woke: boolean }, q = () => t.sim.platforms.find((o) => o.id === t.h.row.tapirId)!;
+  t.h.hangs = null; W.woke = true; Object.assign(t.h.tapir!, { x: D.x, y: D.y }); W.set(t.sim.e, 'awake');
+  t.sim.stand(D.x - 500, D.y); t.run(2); assert.ok(t.h.room < 0 && t.exit() > 1e5 && Math.abs(q().x + TAPIR.w / 2 - D.x) < 1);
+  let last = 0, opened = 0; for (let i = 0; i < 240 && !opened; i++) { t.sim.frame({ right: true }); const x = t.h.tapir!.x; assert.ok(x >= last - 0.01); last = x; if (t.exit() < 1e5) opened = t.sim.p.x; }
+  assert.ok(opened > 0 && opened < t.exit() - 30, `the door opened with him at ${opened}, it stands at ${t.exit()}`);
+  t.run(3); assert.ok(Math.abs(t.h.tapir!.x - D.to) < 1); assert.equal(t.h.log.filter((o) => o.what === 'tapir opens one eye').length, 1);
 });

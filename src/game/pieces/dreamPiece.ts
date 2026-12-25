@@ -21,6 +21,8 @@ const asleep = (): HTMLImageElement | null => { if (!him && typeof Image !== 'un
 
 /** how tall he is drawn (px); the engine's box is 48 */
 const TALL = 66;
+let dotImg: HTMLImageElement | null = null; const BIRD = new URL('../../assets/characters/dot-perch-atlas.webp', import.meta.url).href;
+const bird = (): HTMLImageElement | null => { if (!dotImg && typeof Image !== 'undefined') { dotImg = new Image(); dotImg.src = BIRD; } return dotImg?.complete && dotImg.naturalWidth ? dotImg : null; };
 export class DreamPiece implements StagePiece {
   readonly kind = 'dream';
   readonly layers: readonly PieceLayer[] = ['world', 'front', 'screen'];
@@ -69,7 +71,7 @@ export class DreamPiece implements StagePiece {
   /** which boughs hold him now */
   private set(host: PieceHost, w: World) {
     this.world = w;
-    this.doorIs(w === 'awake' && !this.owed());
+    this.doorIs(w === 'awake' && !this.owed() && !this.blocks());
     for (const k of ['awake', 'dream', 'hill'] as const) for (const id of this.row.ids[k]) this.plat(host, id).broken = k !== w;
     if (this.row.lidId !== null) this.plat(host, this.row.lidId).broken = w !== 'hill';
     if (this.row.tapirId !== null) {
@@ -121,7 +123,7 @@ export class DreamPiece implements StagePiece {
     host.show();
     if (was < HILL.stirs && this.lid >= HILL.stirs) sound.playStoneHears();
     if (this.lid >= T) {
-      this.lid = -1; this.dim = 1.4; this.stood = null; this.woke = true;
+      this.lid = -1; this.dim = 1.4; this.stood = null; this.woke = true; if (this.row.doze && this.tapir) Object.assign(this.tapir, { x: this.row.doze.x, y: this.row.doze.y, vx: 0, vy: 0, face: -1 });
       this.set(host, 'awake');
       host.setDown?.(H.wakes[0], H.wakes[1], 1);
       this.log.push({ t: host.t, what: 'awake', at: 99 });
@@ -177,7 +179,7 @@ export class DreamPiece implements StagePiece {
       // (no flower grows in the beetle's dream: his own eyelid is the way out)
       const i = this.world === 'hill' || this.free > 0 || p.vy < -430 ? -1 : b.findIndex((q, k) => k !== this.spent && (!this.may || this.may(k)) && !this.leaves(q.x) && (!q.low || (this.hop?.y ?? -Infinity) > q.y + DREAM.arm - 30) && (q.beetle ? !this.woke : !p.grounded) && Math.abs(q.x - p.x) < DREAM.near && p.y - (q.y + DREAM.arm) > -DREAM.above && p.y - (q.y + DREAM.arm) < DREAM.below);
       if (i >= 0) { this.hang(host, i); sound.playVineGrab(); }
-      else if (p.y > this.row.mist) {
+      else if (p.y > this.row.mist || (this.row.deep && this.world !== 'hill' && (this.stood || this.doors > 0) && p.y > (this.stood?.y ?? b[this.last].y + DREAM.arm) + this.row.deep)) {
         // (the mist sets him back on the last bough he stood on in this world. Has he stood on none since the door, he woke, or slept, over nothing: he hangs on that flower again as he came to it)
         this.falls++; this.dim = 1; this.fresh.setBack();
         this.log.push({ t: host.t, what: 'falls', at: Math.round(p.x) });
@@ -261,6 +263,19 @@ export class DreamPiece implements StagePiece {
     Object.assign(p, { vx: (p.x < t.x ? -1 : 1) * 190, vy: -150, grounded: false, jumpsLeft: 0 });
     this.log.push({ t: host.t, what: 'tapir turns over', at: Math.round(t.x) }); sound.playLand(0.5);
   }
+  /** since when it has seen him, at the very end (s); -1, not yet */
+  room = -1;
+  /** (it lies before the door still: nobody goes in over it. Free, it is open at once, or he has walked by it) */
+  private blocks(): boolean { return !!this.row.doze && !!this.tapir && (this.room < TAPIR.looks || this.tapir.x - TAPIR.w / 2 < this.out[0] - 30); }
+  /** AWAKE FOR GOOD, it lies before the door: he comes, one eye opens, and it shuffles over, once, for him */
+  private makesRoom(dt: number, host: PieceHost) {
+    const t = this.tapir!, D = this.row.doze, p = host.player, q = this.plat(host, this.row.tapirId!); if (!D || this.world !== 'awake') return;
+    if (this.room < 0) { if (Math.abs(p.x - t.x) > TAPIR.near) return; this.room = 0; sound.playHeadSnore(0, 0.6); this.log.push({ t: host.t, what: 'tapir opens one eye', at: Math.round(t.x) }); }
+    const was = this.room, shut = this.blocks(); this.room += dt;
+    const u = Math.max(0, Math.min(1, (this.room - TAPIR.looks) / TAPIR.moves)); t.x = D.x + (D.to - D.x) * u * u * (3 - 2 * u); q.x = t.x - TAPIR.w / 2;
+    if (shut && !this.blocks()) this.doorIs(true);
+    const done = TAPIR.looks + TAPIR.moves; if (was < done && this.room >= done) { sound.playLand(0.4); this.log.push({ t: host.t, what: 'tapir has made room', at: Math.round(t.x) }); }
+  }
   /** it lies down where he wakes: on the first bough of the waking tree under that bloom */
   private lieDown(i: number, host: PieceHost) {
     const t = this.tapir!, [x, y] = this.spot(i);
@@ -273,7 +288,7 @@ export class DreamPiece implements StagePiece {
     if (!t) return;
     t.lies += dt;
     // (poked, or landed on, it snorts, and sleeps on)
-    this.poked += dt;
+    this.poked += dt; if (this.woke) { this.makesRoom(dt, host); return; }
     const n = host.swings ?? 0, on = p.grounded && host.standingOnId === this.row.tapirId;
     if (this.world === 'awake' && ((n !== this.swings && Math.abs(p.x - t.x) < 170 && Math.abs(p.y - t.y) < 150) || (on && !this.trod))) { this.poked = 0; sound.playHeadSnore(0, 0.7); }
     this.swings = n; this.trod = on;
@@ -338,6 +353,7 @@ export class DreamPiece implements StagePiece {
     // (it reaches the furthest corner just as his hands open: there is never a while with nothing happening)
     const u = this.through(), q = this.hangs && this.row.blooms[this.hangs.i];
     if (q && u > 0) this.ring(c, host, q.x, q.y, 34 + (Math.hypot(Math.max(q.x - v.x, v.x + v.w - q.x), Math.max(q.y - v.y, v.y + v.h - q.y)) - 34) * u ** 1.4, this.to(this.hangs!.i));
+    this.dot(c, host); if (this.world === 'awake') this.eyes(c);
     this.flowers(c, host, false);
     this.beetle(c, host);
   }
@@ -353,7 +369,8 @@ export class DreamPiece implements StagePiece {
     const L = LOOK[w], v = host.view, x0 = v.x - 40, y0 = v.y - 40, W = v.w + 80, H = v.h + 80, seen = (q: Bough) => q[0] < x0 + W && q[0] + q[2] > x0 && q[1] < y0 + H && q[1] + (q[3] ?? DREAM.bough) > y0;
     c.fillStyle = L.sky; c.fillRect(x0, y0, W, H);
     c.fillStyle = L.far;
-    for (let x = Math.floor(x0 / 260) * 260; x < x0 + W; x += 260) c.fillRect(x + 40, y0, 54, H);
+    if (w === 'dream') this.heaven(c, host); else for (let x = Math.floor(x0 / 260) * 260; x < x0 + W; x += 260) c.fillRect(x + 40, y0, 54, H);
+    for (const [x, y, tw, th] of this.row.trunks ?? []) if (w !== 'hill' && x < x0 + W && x + tw > x0) { c.fillStyle = w === 'dream' ? '#7d6aa8' : '#343c4c'; c.fillRect(x, Math.max(y, y0), tw, Math.min(y + th, y0 + H) - Math.max(y, y0)); }
     c.fillStyle = L.trunk;
     for (const q of this.row.both) if (seen(q)) { c.fillRect(q[0], q[1], q[2], q[3] ?? DREAM.bough); }
     c.fillStyle = '#6b6660';
@@ -372,6 +389,20 @@ export class DreamPiece implements StagePiece {
     c.strokeStyle = L.line; c.lineWidth = 3.5; c.lineCap = 'round'; c.globalAlpha = 0.72 + 0.28 * br; c.setLineDash([0.1, 11]);
     for (const q of this.boughs(w === 'awake' ? 'dream' : 'awake')) if (seen(q)) { const h = q[3] ?? DREAM.bough, d = 3 + 2.5 * br; c.beginPath(); c.roundRect(q[0] + d, q[1] + d, q[2] - 2 * d, Math.min(h, 1400) - 2 * d, 9); c.stroke(); }
     c.restore();
+  }
+  /** THE DREAM'S SKY (the lead, 12-25): no trees and no mountains; big slow stars, and under him, wherever he is, a floor of cloud. So nobody takes it for 8-1's evening, and a fall is seen to cost nothing */
+  private heaven(c: Ctx, host: PieceHost) {
+    const v = host.view, t = host.t, mod = (a: number, b: number) => ((a % b) + b) % b;
+    for (let k = 0; k < 9; k++) {
+      const x = v.x + mod(k * 197 - v.x * 0.12 + t * 3, v.w + 160) - 80, y = v.y + mod(k * 131 + k * k * 17 - v.y * 0.1, v.h * 0.62), r = 9 + 5 * (k % 3) + 2 * Math.sin(t * 0.9 + k * 1.7), a = t * 0.12 + k;
+      c.fillStyle = `rgba(255, 246, 214, ${(0.55 + 0.25 * Math.sin(t * 0.7 + k * 2.1)).toFixed(2)})`; c.beginPath();
+      for (let j = 0; j < 8; j++) { const q = j % 2 ? r * 0.36 : r, b = a + (j * Math.PI) / 4; if (j) c.lineTo(x + Math.cos(b) * q, y + Math.sin(b) * q); else c.moveTo(x + Math.cos(b) * q, y + Math.sin(b) * q); } c.closePath(); c.fill();
+    }
+    for (const [n, f, up, r] of [[0, '#8d79bb', 0.27, 66], [1, '#a896d2', 0.2, 58], [2, '#c6b8e6', 0.12, 62]] as const) {
+      const par = 0.18 + 0.14 * n, step = 88, y = v.y + v.h * (1 - up) + 12 * Math.sin(t * 0.35 + n);
+      c.fillStyle = f; c.beginPath(); c.rect(v.x - 40, y, v.w + 80, v.h * up + 60);
+      for (let x = v.x - step - 40 - mod(v.x * par, step), i = 0; x < v.x + v.w + step + 40; x += step, i++) { const id = Math.floor((v.x * par) / step) + i, q = r * (0.8 + 0.35 * Math.abs(Math.sin(id * 2.3 + n))); c.moveTo(x + q, y); c.arc(x, y, q, 0, 7); } c.fill();
+    }
   }
   /** a thumb that has hung there a while and does not know: two words, by the flower (4.3 s) */
   private word(c: Ctx) {
@@ -414,7 +445,8 @@ export class DreamPiece implements StagePiece {
       }
       c.fillStyle = 'rgba(94, 52, 26, 0.55)'; c.beginPath(); c.roundRect(q[0] - 4, y + 3, q[2] + 8, 22, 11); c.fill(); c.fillStyle = 'rgba(255, 238, 200, 0.92)'; c.beginPath(); c.roundRect(q[0], y, q[2], 10, 5); c.fill();
     });
-    if (H.lip) { const x = H.lip[0] + 30, y = H.lip[1]; for (const [f, g] of [['#5e3319', 4], ['#e9c79a', 0]] as const) { c.fillStyle = f; c.beginPath(); for (const [dx, dy, r] of [[0, 8, 17], [5, -14, 15], [2, -34, 11]]) { c.moveTo(x + dx + r + g, y + dy); c.arc(x + dx, y + dy, r + g, 0, 7); } c.fill(); } }
+    // (a beard along his jaw, soft, down to where the ledge ends: there it holds him)
+    if (H.lip) for (const [f, g] of [['#5e3319', 4], ['#e9c79a', 0]] as const) { c.fillStyle = f; c.beginPath(); for (let k = 0; k < 8; k++) { const u = k / 7, x = H.lip[0] + 34 - 150 * u, y = H.lip[1] - 34 + 74 * Math.sin(u * 1.75), r = 15 + 7 * Math.sin(u * Math.PI); c.moveTo(x + r + g, y); c.arc(x, y, r + g, 0, 7); } c.fill(); }
     const ex = H.x + HILL.eye[0] * H.k, ey = H.y + HILL.eye[1] * H.k, up = this.lifted() / 74, L = H.lid;
     if (up > 0) {
       c.fillStyle = '#4a2c1c'; c.beginPath(); c.ellipse(ex, ey + 14, 92, 14 + 66 * up, 0, 0, 7); c.fill();
@@ -503,10 +535,24 @@ export class DreamPiece implements StagePiece {
     if (woke) { c.fillStyle = '#ffffff'; c.beginPath(); c.arc(x - 5, y - 20, 3.4, 0, 7); c.arc(x + 1, y - 21, 3.4, 0, 7); c.fill(); }
     else { const u = (host.t * 0.5) % 1; c.fillStyle = `rgba(230, 230, 240, ${(0.8 * (1 - u)).toFixed(2)})`; c.font = '700 15px sans-serif'; c.fillText('z', x + 14 + u * 14, y - 24 - u * 34); }
   }
+  /** beside the door, in the dark, once it has made room: two huge orange eyes (8-3's) */
+  private eyes(c: Ctx) {
+    const D = this.row.doze, u = Math.min(1, (this.room - TAPIR.looks) / 0.4); if (!D || u <= 0) return;
+    for (const d of [-62, 62]) { const x = D.eyes[0] + d, y = D.eyes[1]; c.fillStyle = '#ff9a2e'; c.beginPath(); c.ellipse(x, y, 52, 52 * u, 0, 0, 7); c.fill(); c.fillStyle = '#14141c'; c.beginPath(); c.ellipse(x - 12, y + 6 * u, 19, 21 * u, 0, 0, 7); c.fill(); c.fillStyle = '#fff'; c.beginPath(); c.arc(x - 18, y - 4 * u, 5 * u, 0, 7); c.fill(); }
+  }
+  /** DOT by the first flower, wings folded. He yawns as he takes hold (a breath out of him), and a second later so does she */
+  private dot(c: Ctx, host: PieceHost) {
+    const D = this.row.dot; if (!D || this.world === 'hill' || Math.abs(D.x - host.player.x) > 900) return;
+    const h = this.hangs?.i === D.at && !this.doors ? this.hangs.t : -1, she = h > 1.5 && h < 2.4, img = bird();
+    c.strokeStyle = this.world === 'awake' ? '#5a5650' : '#cfc3ea'; c.lineWidth = 9; c.lineCap = 'round'; c.beginPath(); c.moveTo(D.x - 44, D.y + 3); c.lineTo(D.x + 70, D.y - 4); c.stroke();
+    if (img) /* (her wings folded; or her beak wide open) */ c.drawImage(img, 264, she ? 0 : 210, 264, 210, D.x - 40, D.y - 66 + Math.sin(host.t * 4) * 1.5, 84, 67);
+    const puff = (x: number, y: number, t: number) => { for (let k = 0; k < 3; k++) { const u = t - k * 0.16; if (u > 0 && u < 0.8) { c.strokeStyle = `rgba(255, 246, 216, ${(0.8 * (1 - u / 0.8)).toFixed(2)})`; c.lineWidth = 4; c.beginPath(); c.arc(x + 46 * u, y - 58 * u, 6 + 16 * u, 0, 7); c.stroke(); } } };
+    if (h > 0) { puff(host.player.x + 16, host.player.y - 58, h - 0.45); puff(D.x - 36, D.y - 56, h - 1.5); }
+  }
   /** the way out: awake it stands, asleep it is a thin line */
   private door(c: Ctx, w: World) {
     const [x, y] = this.out;
-    if (w === 'awake' && !this.owed()) { c.fillStyle = '#46464e'; c.fillRect(x - 46, y - 130, 92, 130); c.fillStyle = '#fffbe8'; c.fillRect(x - 32, y - 114, 64, 114); }
+    if (w === 'awake' && !this.owed()) { /* (it stands there, whoever lies before it) */ c.fillStyle = '#46464e'; c.fillRect(x - 46, y - 130, 92, 130); c.fillStyle = '#fffbe8'; c.fillRect(x - 32, y - 114, 64, 114); }
     else { c.strokeStyle = LOOK[w].line; c.lineWidth = 2.5; c.strokeRect(x - 46, y - 130, 92, 130); }
   }
   /** it, in the picture of that world: seen through the ring as he wakes, it lies already where it will lie */
@@ -527,7 +573,9 @@ export class DreamPiece implements StagePiece {
     // (it licks its lips: a tongue, out and in)
     if (!sleeps && this.licks > 0) { const u = Math.abs(Math.sin((this.licks / TAPIR.licks) * Math.PI * 2)); c.fillStyle = '#ef8fa6'; c.beginPath(); c.ellipse(84, y0 - 24 + 4 * u, 6 + 9 * u, 6 + 3 * u, 0.35, 0, 7); c.fill(); }
     c.save(); c.translate(42, y0 - 74); c.rotate(warn ? 0.9 * Math.sin(this.back * 30) : 0); if (warn) { c.fillStyle = '#fff6d8'; c.scale(1.7, 1.7); } c.beginPath(); c.ellipse(0, -8, 9, 13, 0, 0, 7); c.fill(); c.restore();
-    if (sleeps) { c.strokeStyle = '#3c3e48'; c.lineWidth = 4; c.beginPath(); c.arc(62, y0 - 54, 8, 0.2, Math.PI - 0.2); c.stroke(); }
+    const peeps = sleeps && this.room > 0 && this.room < TAPIR.looks + TAPIR.moves + TAPIR.settles;
+    if (peeps) { c.fillStyle = '#ffffff'; c.beginPath(); c.arc(62, y0 - 56, 11, 0, 7); c.fill(); c.fillStyle = '#26262b'; c.beginPath(); c.arc(66, y0 - 58, 5.5, 0, 7); c.fill(); c.fillStyle = body; c.fillRect(50, y0 - 69, 24, 8); }
+    else if (sleeps) { c.strokeStyle = '#3c3e48'; c.lineWidth = 4; c.beginPath(); c.arc(62, y0 - 54, 8, 0.2, Math.PI - 0.2); c.stroke(); }
     else { c.fillStyle = '#ffffff'; c.beginPath(); c.arc(62, y0 - 56, 11, 0, 7); c.fill(); c.fillStyle = '#26262b'; c.beginPath(); c.arc(65, y0 - 56, 5.5, 0, 7); c.fill(); }
     c.restore();
     if (warn) { c.fillStyle = '#fff6d8'; c.font = '700 44px sans-serif'; c.fillText('!', t.x + t.face * 60, t.y - 128); }

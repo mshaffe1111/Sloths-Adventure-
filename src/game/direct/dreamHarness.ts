@@ -27,7 +27,7 @@ const DOOR: DreamRow = {
 };
 /** the hill's place: his own picture, this many px to one of its own */
 const K = 6.4, /** the two stretches put in before it (px) */ FAR = 4885, HX = 6660 + FAR, HY = 500 - 160 * K, on = (x: number, y: number, w: number): Bough => [Math.round(HX + x * K - w / 2), Math.round(HY + y * K), w];
-const ROAD: DreamRow = {
+export const ROAD: DreamRow = {
   both: [[0, -900, 60, 3000], /* the trunk with the way through it */ [2280, -900, 250, 1440], [2280, 690, 320, 1500]],
   awake: [
     [60, 700, 440], /* (three to hop, no flat run) */ [1370, 690, 250], [1690, 630, 190], [1950, 690, 330],
@@ -60,12 +60,21 @@ const ROAD: DreamRow = {
     lid: on(98, 31, 170), wakes: [7110 + FAR, 400],
   },
 };
-const down = (r: DreamRow, dy: number): DreamRow => {
-  const m = (q: Bough): Bough => (q[3] === undefined ? [q[0], q[1] + dy, q[2]] : [q[0], q[1] + dy, q[2], q[3]]);
-  return { ...r, both: r.both.map(m), awake: r.awake.map(m), dream: r.dream.map(m), blooms: r.blooms.map((q) => ({ ...q, y: q.y + dy })), mist: r.mist + dy, ...(r.fruits ? { fruits: r.fruits.map((q) => ({ ...q, y: q.y + dy })) } : {}), ...(r.finds ? { finds: r.finds.map((q) => ({ ...q, y: q.y + dy })) } : {}), ...(r.tapir ? { tapir: { ...r.tapir, floor: r.tapir.floor + dy } } : {}), ...(r.hill ? { hill: { ...r.hill, y: r.hill.y + dy, boughs: r.hill.boughs.map(m), lid: m(r.hill.lid), ...(r.hill.back ? { back: r.hill.back.map((q) => [q[0], q[1] + dy] as const) } : {}), ...(r.hill.lip ? { lip: [r.hill.lip[0], r.hill.lip[1] + dy] as const } : {}), wakes: [r.hill.wakes[0], r.hill.wakes[1] + dy] } } : {}) };
-};
+/** a row, somewhere else */
+export function moved(r: DreamRow, dx: number, dy: number): DreamRow {
+  const m = (q: Bough): Bough => (q[3] === undefined ? [q[0] + dx, q[1] + dy, q[2]] : [q[0] + dx, q[1] + dy, q[2], q[3]]), at = <T extends { x: number; y: number }>(q: T): T => ({ ...q, x: q.x + dx, y: q.y + dy }), two = (q: readonly [number, number]) => [q[0] + dx, q[1] + dy] as const, h = r.hill;
+  return {
+    ...r, both: r.both.map(m), awake: r.awake.map(m), dream: r.dream.map(m), mist: r.mist + dy,
+    blooms: r.blooms.map((q) => ({ ...at(q), ...(q.sees ? { sees: [q.sees[0] + dx, q.sees[1] + dx] as const } : {}) })),
+    ...(r.fruits ? { fruits: r.fruits.map(at) } : {}), ...(r.finds ? { finds: r.finds.map(at) } : {}), ...(r.restless === undefined ? {} : { restless: r.restless + dx }),
+    ...(r.tapir ? { tapir: { x: r.tapir.x + dx, floor: r.tapir.floor + dy } } : {}),
+    ...(h ? { hill: { ...h, x: h.x + dx, y: h.y + dy, boughs: h.boughs.map(m), lid: m(h.lid), ...(h.back ? { back: h.back.map(two) } : {}), ...(h.lip ? { lip: two(h.lip) } : {}), wakes: two(h.wakes) } } : {}),
+  };
+}
+/** Easy: one flower fewer to choose from, nor what lies under it (a pit without its flower; nor the step up from there) */
+export const eased = (r: DreamRow): DreamRow => { const twigs = r.blooms.filter((q) => q.decoy).map((q) => q.x); return { ...r, blooms: r.blooms.filter((q) => !q.decoy), awake: r.awake.filter((q) => q[2] >= 100 && !twigs.some((x) => x > q[0] && x < q[0] + q[2] && q[2] < 200)) }; };
 export function dreamLayout(s: Setting, way: DreamWay = 'road'): DirectLayout {
-  const DY = 900, all = way === 'door' ? DOOR : down(way === 'hill' ? { ...ROAD, blooms: ROAD.blooms.slice(-1), opens: 0 } : ROAD, DY), /* (Easy: one flower fewer to choose from) */ twigs = all.blooms.filter((q) => q.decoy).map((q) => q.x), r = s === 'easy' ? { ...all, blooms: all.blooms.filter((q) => !q.decoy), /* (nor what lies under it: a pit without its flower; nor the step up from there) */ awake: all.awake.filter((q) => q[2] >= 100 && !twigs.some((x) => x > q[0] && x < q[0] + q[2] && q[2] < 200)) } : all, y = way === 'door' ? 0 : DY;
+  const DY = 900, all = way === 'door' ? DOOR : moved(way === 'hill' ? { ...ROAD, blooms: ROAD.blooms.slice(-1), opens: 0 } : ROAD, 0, DY), r = s === 'easy' ? eased(all) : all, y = way === 'door' ? 0 : DY;
   const width = way === 'door' ? 2300 : 7860 + FAR, at = way === 'hill' ? { x: 6860 + FAR, floor: 400 + y } : { x: 400, floor: 700 + y };
   return { width, height: 2000 + y, spawn: at, exit: way === 'door' ? { x: 2080, floor: 690 } : { x: 7510 + FAR, floor: 400 + y }, gray: 'night', beats: [{ name: 'the dream', x0: 0, x1: width, floors: [], dreams: r }] };
 }

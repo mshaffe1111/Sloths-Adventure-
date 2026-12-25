@@ -1,16 +1,17 @@
 /**
  * TWO WORLDS ON ONE TREE BY TWO THUMBS (8-2's gray toy; DIRECT-65): npx tsx tools/testlink/dreamplay.mts <out dir> [up|side] [normal|easy] [late=0.3] [fork=waits|find] [past=high|low] [pauses=0: s he stands on its back first]
- *   [most=200] [strip=0: a picture every so many ms] [from=0 to=999: of these seconds only] [seed=]
+ *   [most=200] [strip=0: a picture every so many ms] [from=0 to=999: of these seconds only] [seed=] [way=level|road]
  * On the built page (build.py --toy w82), real touch events in real time: the left thumb steers, the right one flicks up and is lifted after 100 to 250 ms; to let go he lifts both. Where he goes: src/game/dreamPlays.ts,
  * the very hand of the tests. A picture at each thing that happens; what happened, last.
  */
 import fs from 'node:fs'; import http from 'node:http'; import path from 'node:path'; import { createRequire } from 'node:module'; import { fileURLToPath } from 'node:url';
 import '../../src/game/headlessDom.ts';
 import { TAPIR } from '../../src/game/dream.ts';
-import { aloft, thumbs, type DreamHand, type DreamSees } from '../../src/game/dreamPlays.ts';
+import { aloft, thumbs, thumbs82, type DreamHand, type DreamSees } from '../../src/game/dreamPlays.ts';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const [out, how = 'up', set = 'normal', ...rest] = process.argv.slice(2), val = (k: string) => rest.find((r) => r.startsWith(`${k}=`))?.split('=')[1], num = (k: string, d: number) => (val(k) ? +val(k)! : d);
 const LATE = num('late', 0.3) * 1000, PAUSE = num('pauses', 0) * 1000, MOST = num('most', 200), STRIP = num('strip', 0), FROM = num('from', 0), TO = num('to', 999), H8: DreamHand = { late: LATE / 1000, fork: (val('fork') ?? 'waits') as 'waits', past: (val('past') ?? 'high') as 'high' };
+const WAY = val('way') ?? 'level', brain = WAY === 'level' ? thumbs82 : thumbs;
 let seed = num('seed', 7); const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 const dist = path.join(path.dirname(fileURLToPath(import.meta.url)), 'dist-toy-w82'); fs.mkdirSync(out, { recursive: true });
 const TYPES: Record<string, string> = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2', '.mp3': 'audio/mpeg' };
@@ -21,6 +22,7 @@ let bad = 0; page.on('pageerror', (e: Error) => { bad++; console.log('PAGE ERROR
 await page.goto(`http://127.0.0.1:${(srv.address() as { port: number }).port}/`, { timeout: 120000 });
 const ready = () => page.waitForFunction('window.__toy?.engine?.()?.pieces?.some((q) => q.kind === "dream")', null, { timeout: 90000 }); await ready();
 if (set === 'easy') { await page.click('.ft-chip'); await page.click('.ft-row button:first-child'); await page.waitForTimeout(1200); await ready(); }
+if (WAY !== 'level') { await page.evaluate(`window.__toy.way?.('${WAY}')`); await page.waitForTimeout(1200); await ready(); }
 const cdp = await page.context().newCDPSession(page), send = (type: string, touchPoints: unknown[]) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints }), wait = (ms: number) => page.waitForTimeout(ms);
 type See = DreamSees & { t: number; stands: boolean; hang: number | null; doors: number; falls: number; over: boolean; lid: number; holds: boolean; on: boolean; back: number; row: { boughs: DreamSees['boughs']; ground: DreamSees['ground'] }; log: Array<{ t: number; what: string; at: number }>; finds: number };
 // (a string: tsx's helpers are not there on the page)
@@ -46,7 +48,7 @@ while (Date.now() - t0 < MOST * 1000) {
   if (s.holds) { await steer(0); next = Date.now() + LATE; await wait(60); continue; }
   if (s.on && s.stands && !on) next = Date.now() + (PAUSE || LATE); on = s.on && s.stands;
   if (Date.now() < next && !two) { if (s.stands) await steer(0); await wait(16); continue; }
-  const q = s.lid >= 0 ? null : thumbs({ ...s, y: foot, tapir: s.tapir ?? undefined }, H8);
+  const q = s.lid >= 0 ? null : brain({ ...s, y: foot, tapir: s.tapir ?? undefined }, H8);
   if (q && s.stands) going = q;
   if (!q && !s.stands) await steer(aloft(s.x, going));
   if (q) { await steer(q.way); if (q.flicks && s.stands && !two && up === null) { await flick(); two = q.flicks > 1 ? Date.now() + 260 + rnd() * 120 : 0; next = 0; } } else if (s.stands) await steer(0);

@@ -1,6 +1,7 @@
 /** 8-2's road as a hand walks it that knows it (DIRECT-59's hand8.mjs, carried on; DIRECT-65): for its test and for tools/testlink/dreamplay.mts. Where he runs and where he flicks: how a player answers, not what the rule says */
 import { chairToy } from './direct/chairsToy.ts';
 import { DREAM_TOY, dreamLayout, type DreamWay } from './direct/dreamHarness.ts';
+import { FIRST, level82Layout, SECOND } from './direct/level82.ts';
 import type { DreamPiece } from './pieces/dreamPiece.ts';
 import { TAPIR, type Bough } from './dream.ts';
 import type { Pad } from './realPlay.ts';
@@ -44,6 +45,8 @@ export function thumbs(s: DreamSees, h: DreamHand): Does | null {
   }
   const gone0 = Array.isArray(s.gone) ? s.gone.includes(0) : (s.gone as ReadonlySet<number>).has(0);
   if (s.world === 'dream' && s.x > 5060 && s.x <= 6640 && (gone0 || s.x > 6290)) return walk(s, gone0 || s.eats === 0 ? 5790 : 6200, 'low', gone0 || s.eats === 0); // (out of the hole behind the first ledge)
+  if (s.world === 'awake' && s.x > 2175 && s.x < 2345 && Math.abs((s.tapir ?? 0) - 2440) < 120) return walk(s, 2150, 'low', true); // (it lies in the trunk: he dreams)
+  if (s.world === 'awake' && s.x > 2275 && s.x < 2605 && s.y < 1700) return { way: 1, flicks: 0 }; // (through the trunk)
   if (s.world === 'awake' && s.x > 3700 && s.x < 3960 && s.y < 1600) return walk(s, 3720, 'low', true); // (back up from under the wrong flower)
   // (awake at the ledge with no flower by it, and no step there: he dreams again)
   if (s.world === 'awake' && s.x > 5420 && s.x < 6250 && s.y > 1430 && Math.abs((s.tapir ?? 6155) - 6155) > 80) return walk(s, 5790, 'low', true);
@@ -79,11 +82,38 @@ export function thumbs(s: DreamSees, h: DreamHand): Does | null {
   const q = rules.find((r) => r[0] === s.world && s.x >= r[1] && s.x < r[2] && s.y >= r[3] && s.y < r[4]);
   return q ? { way: q[5], flicks: q[6] } : null;
 }
+/** in the level (direct/level82.ts): up the tree, by the boughs of whichever world he is in, to the flower at their end */
+function climbs(s: DreamSees): Does | null {
+  // (not on to a bough it lies on: on to its back)
+  const all = s.ground ?? [], G = all.filter((q) => !all.some((o) => o[2] === TAPIR.w && Math.abs(q[1] - o[1] - TAPIR.h) < 3 && o[0] < q[0] + q[2] && o[0] + o[2] > q[0] && q[2] < 200)), me = G.find((q) => s.x > q[0] - 24 && s.x < q[0] + q[2] + 24 && Math.abs(q[1] - s.y) < 10); if (!me) return null;
+  const off = (q: Bough) => Math.max(q[0] - s.x, s.x - q[0] - q[2], 0), over = (far: number) => G.filter((q) => me[1] - q[1] > 45 && me[1] - q[1] < 175 && off(q) < far && q[2] < 600).sort((a, b) => b[1] - a[1] || off(a) - off(b))[0];
+  const f = (s.blooms ?? []).filter((q) => me[1] - q.y > 60 && me[1] - q.y < 420 && Math.abs(q.x - s.x) < 420).sort((a, b) => b.y - a.y)[0], up = over(300) ?? (f ? undefined : over(700));
+  if (up) { const d = up[0] + up[2] / 2 - s.x, edge = d > 0 ? me[0] + me[2] - s.x : s.x - me[0]; return { way: Math.abs(d) < 14 ? 0 : d > 0 ? 1 : -1, flicks: off(up) < 62 || (edge < 42 && off(up) < 230) ? (me[1] - up[1] > 88 || off(up) > 40 ? 2 : 1) : 0, to: [up[0], up[0] + up[2]] }; }
+  if (!f) return null;
+  const d = f.x - s.x; return Math.abs(d) < 34 ? { way: 0, flicks: me[1] - f.y > 265 ? 2 : 1 } : { way: d > 0 ? 1 : -1, flicks: (d > 0 ? me[0] + me[2] - s.x : s.x - me[0]) < 42 ? 2 : 0, to: [f.x - 40, f.x + 40] };
+}
+/** up through the crown, to the right, from bough to bough */
+function strolls(s: DreamSees): Does | null {
+  const G = s.ground ?? [], me = G.find((q) => s.x > q[0] - 24 && s.x < q[0] + q[2] + 24 && Math.abs(q[1] - s.y) < 10); if (!me) return null;
+  const q = G.filter((o) => o !== me && o[0] + o[2] > s.x + 60 && Math.abs(me[1] - o[1]) < 170 && (me[1] > o[1] || o[0] > me[0] + me[2] - 40) && o[0] - s.x < 700).sort((a, b) => a[0] - b[0])[0]; if (!q) { // (he has fallen beside the last one: back to it)
+    const b = G.filter((o) => me[1] - o[1] > 45 && me[1] - o[1] < 180).sort((a, c) => Math.abs(a[0] + a[2] / 2 - s.x) - Math.abs(c[0] + c[2] / 2 - s.x))[0]; if (!b) return { way: 1, flicks: 0 };
+    const d = b[0] + b[2] / 2 - s.x, off = Math.max(b[0] - s.x, s.x - b[0] - b[2], 0); return { way: Math.abs(d) < 12 ? 0 : d > 0 ? 1 : -1, to: [b[0], b[0] + b[2]], flicks: off < 62 ? 2 : 0 };
+  }
+  const gap = q[0] - s.x, up = me[1] - q[1], end = me[0] + me[2] - s.x; return { way: 1, to: [q[0], q[0] + q[2]], flicks: gap < 95 || end < 40 ? (up > 88 || gap > 150 ? 2 : 1) : 0 };
+}
+const T82 = { first: FIRST.dx, foot: 6645 + FIRST.dx, top: 7340 + FIRST.dx };
+/** what his thumbs do in the level: the heart's two halves as in the toy, the rest by looking */
+export function thumbs82(s: DreamSees, h: DreamHand): Does | null {
+  const at = (dx: number, dy: number): DreamSees => ({ ...s, x: s.x - dx, y: s.y - dy, tapir: s.tapir === undefined ? undefined : s.tapir - dx, ground: s.ground?.map((q) => [q[0] - dx, q[1] - dy, q[2]] as const), boughs: s.boughs?.map((q) => [q[0] - dx, q[1] - dy, q[2]] as const), blooms: s.blooms?.map((q) => ({ x: q.x - dx, y: q.y - dy })) });
+  if (s.x < T82.first + 660 && s.world === 'awake') return s.x > T82.first + 510 ? { way: 1, flicks: 1 } : s.x > T82.first + 60 ? { way: 1, flicks: 0 } : strolls(s);
+  if (s.x >= T82.foot && s.x < T82.top - 5 && s.y < 440 + FIRST.dy) { if (s.world === 'awake' && s.y < SECOND.dy + 400 + 130 && s.x > T82.foot + 440) return walk(s, T82.top + 200, 'high'); return climbs(s); }
+  const P = s.x < T82.foot ? FIRST : SECOND, q = thumbs(at(P.dx, P.dy - 900), h); return q?.to ? { ...q, to: [q.to[0] + P.dx, q.to[1] + P.dx] } : q;
+}
 /** in the air: on as he set off, and back if he is past where he meant to land */
 export const aloft = (x: number, d: Does | null): -1 | 0 | 1 => (!d ? 0 : !d.to ? d.way : d.way > 0 ? (x > d.to[1] - 12 ? -1 : x > d.to[1] - 45 ? 0 : 1) : d.way < 0 ? (x < d.to[0] + 12 ? 1 : x < d.to[0] + 45 ? 0 : -1) : 0);
 /** the whole road on the real engine; `pauses`: as he lands on its back he stands there so long first (s); `lost`: from when to when he runs, hops, hangs and lets go as it comes (s) */
-export function dreamWalk(h: DreamHand & { pauses?: number; seed?: number; lost?: readonly [number, number]; /** in the dream he stands so long on every bough he comes to (s) */ lingers?: number }, setting: 'normal' | 'easy' = 'normal', most = 200, way: DreamWay = 'road', watch?: (t: number, H: DreamPiece, p: { x: number; y: number; grounded: boolean; vy: number }, pad: Pad) => void) {
-  const sim = chairToy(DREAM_TOY, (s) => dreamLayout(s, way), setting), H = (sim.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((q) => q.kind === 'dream') as unknown as DreamPiece, p = sim.p, touch = (on: boolean) => { (sim.e as unknown as { input: { touchesDown: number } }).input.touchesDown = on ? 1 : 0; };
+export function dreamWalk(h: DreamHand & { pauses?: number; seed?: number; lost?: readonly [number, number]; /** in the dream he stands so long on every bough he comes to (s) */ lingers?: number }, setting: 'normal' | 'easy' = 'normal', most = 200, way: DreamWay | 'level' = 'road', watch?: (t: number, H: DreamPiece, p: { x: number; y: number; grounded: boolean; vy: number }, pad: Pad) => void) {
+  const sim = chairToy(DREAM_TOY, (s) => (way === 'level' ? level82Layout(s) : dreamLayout(s, way)), setting), brain = way === 'level' ? thumbs82 : thumbs, H = (sim.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((q) => q.kind === 'dream') as unknown as DreamPiece, p = sim.p, touch = (on: boolean) => { (sim.e as unknown as { input: { touchesDown: number } }).input.touchesDown = on ? 1 : 0; };
   let seed = h.seed ?? 1; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, late = () => h.late * (0.7 + 0.6 * rnd());
   let err = 0, fell = 0, still = 0, lastX = 0, foot = p.y, idle = 0, hang = -1, next = 0, press = 0, hold = 0, second = 0, going: Does | null = null, t = 0, on = 0, rest = 0, stray = 0, bough = -1, stay = 0; const end = (sim.stage as { exitTotemX: number });
   for (let i = 0; i < most * 30; i++) {
@@ -97,11 +127,12 @@ export function dreamWalk(h: DreamHand & { pauses?: number; seed?: number; lost?
     else {
       if (hang >= 0) { hang = -1; next = t + late(); }
       if (H.fresh.holds()) next = t + late(); // (set back: a fresh thumb)
-      const q = t < next || t < stay || (back && t < rest) || H.lid >= 0 ? null : thumbs({ x: p.x + err, y: foot, world: H.world, eats: H.eats, gone: H.gone, finds: H.found.size, stands: p.grounded, boughs: H.row.hill ? [...H.row.hill.boughs, H.row.hill.lid] : [], blooms: H.row.blooms, tapir: H.tapir?.x, ground: [...H.row.both, ...(H.world === 'awake' ? [...H.row.awake, ...(H.tapir ? [[H.tapir.x - TAPIR.w / 2, H.tapir.y - TAPIR.h, TAPIR.w] as const] : [])] : H.row.dream)] }, h);
+      const q = t < next || t < stay || (back && t < rest) || H.lid >= 0 ? null : brain({ x: p.x + err, y: foot, world: H.world, eats: H.eats, gone: H.gone, finds: H.found.size, stands: p.grounded, boughs: H.row.hill ? [...H.row.hill.boughs, H.row.hill.lid] : [], blooms: H.row.blooms, tapir: H.tapir?.x, ground: [...H.row.both, ...(H.world === 'awake' ? [...H.row.awake, ...(H.tapir ? [[H.tapir.x - TAPIR.w / 2, H.tapir.y - TAPIR.h, TAPIR.w] as const] : [])] : H.row.dream)] }, h);
       if (q && p.grounded) going = q; else if (!q && !p.grounded && t >= next) { const a = aloft(p.x + err, going); if (a) pad = a > 0 ? { right: true } : { left: true }; }
       if (q) { if (q.way) pad = q.way > 0 ? { right: true } : { left: true }; if (q.flicks && p.grounded && !press && !hold) { press = 1; second = q.flicks > 1 ? (h.loose ? 7 + Math.floor(9 * rnd()) : 10) : 0; } }
       if (press) { pad = { ...pad, press: true, jump: true, up: true }; press = 0; err = (h.off ?? 0) * (2 * rnd() - 1); hold = 8 + Math.floor(4 * rnd()); /* (a flick that is lifted at once is a whole jump all the same: touchGestures.ts) */ }
       else if (hold > 0) { hold--; pad = { ...pad, jump: true }; }
+      if (second > 0 && p.grounded && hold <= 0) second = 0; // (landed already: no second flick)
       if (second > 0 && --second === 0) press = 1;
     }
     touch(thumb); sim.frame(thumb ? pad : {});

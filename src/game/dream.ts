@@ -35,6 +35,14 @@ export interface DreamRow {
   finds?: ReadonlyArray<{ x: number; y: number }>;
   /** how long he lets go at the nth door (s), the last for all after it; unset, as DREAM has it */
   doors?: readonly number[];
+  /** a trunk behind it all, in both worlds: nothing to stand on (x, top, width, height) */
+  trunks?: ReadonlyArray<readonly [number, number, number, number]>;
+  /** so far under the last place he stood on he is caught too (px; unset, only by the mist): in a tall tree nobody falls for ever */
+  deep?: number;
+  /** DOT, who sits by the first flower, `at` its index, while he falls asleep there; he yawns, and a second later so does she */
+  dot?: { x: number; y: number; at: number };
+  /** THE VERY END, awake for good: the tapir lies before the door, at `x`; he comes, it opens one eye, shuffles over to `to`, and sleeps on. The one time it moves awake. And beside the door two huge eyes open, `eyes` */
+  doze?: { x: number; y: number; to: number; eyes: readonly [number, number] };
   /** below this he is caught by the mist and hangs on his last bloom again */
   mist: number;
   /** THE BEETLE'S DREAM: himself asleep, as big as a hill (his picture's top left corner, and how many px one of its is). Its boughs are places on him; `lid`: his own eyelid, the last of them. He
@@ -55,7 +63,7 @@ export const DREAM = {
   rests: 14,
   bough: 30,
 } as const;
-export const TAPIR = { w: 176, h: 108, pace: 420, /** it smells a fruit from here, and only when he has led it: it is no further behind him than this (px); its nose goes up so long first (s) */ smells: 300, led: 380, sniffs: 0.6, /** it eats so long, then it looks up, licks, so long, and comes after him (s) */ eats: 4, licks: 0.9, /** he may stand on its back so long, an ear and a grunt so long before the end, and it is over so long (s) */ stands: 1.9, warns: 0.8, turns: 0.7 } as const;
+export const TAPIR = { w: 176, h: 108, pace: 420, /** it smells a fruit from here, and only when he has led it: it is no further behind him than this (px); its nose goes up so long first (s) */ smells: 300, led: 380, sniffs: 0.6, /** it eats so long, then it looks up, licks, so long, and comes after him (s) */ eats: 4, licks: 0.9, /** he may stand on its back so long, an ear and a grunt so long before the end, and it is over so long (s) */ stands: 1.9, warns: 0.8, turns: 0.7, /** at the very end: he is so near (px); it looks at him, moves over, and is asleep again, so long after (s) */ near: 230, looks: 0.8, moves: 2, settles: 0.4 } as const;
 export interface DreamLaid extends DreamRow { ids: Record<World, number[]>; tapirId: number | null; lidId: number | null }
 /** his picture on the hill: the sheet's part (px), where its closed eye is, and how long his eye takes (s): the lid stirs, it opens, it looks at him, its dark is all there is */
 export const HILL = { from: [36, 212, 130, 162], eye: [98, 33], stirs: 0.5, opens: 0.5, looks: 0.9, dark: 0.5, /** he breathes: a breath (s), how far his chest goes up and down with it (px), and where on him that is (its middle and half its height, the sheet's px) */ breath: 4.2, chest: 20, mid: 95, half: 42 } as const;
