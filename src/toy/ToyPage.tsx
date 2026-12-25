@@ -15,7 +15,7 @@ import { threadFixtureLevel } from '../game/threadFixtureStage.ts';
 import { sound } from '../game/audio.ts';
 
 /** a toy: its stage's id, what it has to choose from, how each is laid, and the one line he is told until `gone` says he has seen it */
-export interface Toy { id: string; ways: ReadonlyArray<readonly [string, string]>; lay(way: string, setting: 'normal' | 'easy', seed: number): DirectLayout; line: string; gone(pieces: ReadonlyArray<{ kind: string }>): boolean; /** the line only while he is here (unset: from the start) */ here?(x: number, way: string): boolean }
+export interface Toy { id: string; ways: ReadonlyArray<readonly [string, string]>; lay(way: string, setting: 'normal' | 'easy', seed: number): DirectLayout; line: string; gone(pieces: ReadonlyArray<{ kind: string }>): boolean; /** the line only while he is here (unset: from the start) */ here?(x: number, way: string): boolean; /** its last picture stays as it is: the button comes so much later (ms), at the foot of the screen, and nothing turns pale */ last?: number }
 
 export function ToyPage({ toy }: { toy: Toy }) {
   const canvas = React.useRef<HTMLCanvasElement>(null);
@@ -39,7 +39,7 @@ export function ToyPage({ toy }: { toy: Toy }) {
     DIRECT_LEVELS[toy.id] = { id: toy.id, layouts: [{ normal: toy.lay(kind.current, 'normal', n), easy: toy.lay(kind.current, 'easy', n) }] };
     input.clearAll();
     engine.current = new GameEngine(canvas.current, { ...threadFixtureLevel(toy.id), unlocked: true }, input, {
-      onProgressUpdate: none, onDefeat: () => start(), onGuide: none, onFatal: none, onVictory: () => setDone(true),
+      onProgressUpdate: none, onDefeat: () => start(), onGuide: none, onFatal: none, onVictory: () => { if (!toy.last) setDone(true); else { const mine = engine.current; window.setTimeout(() => { if (engine.current === mine) setDone(true); }, toy.last); } },
     } as unknown as ConstructorParameters<typeof GameEngine>[3]);
     startLoaded(engine.current, false);
   }, [input, toy]);
@@ -71,7 +71,7 @@ export function ToyPage({ toy }: { toy: Toy }) {
         </div>
       )}
       {done && (
-        <div className="ft-over">
+        <div className={toy.last ? 'ft-over ft-foot' : 'ft-over'}>
           <button type="button" className="ft-again" aria-label="Play again" onClick={start}>
             <svg viewBox="0 0 60 60" width="60" height="60" aria-hidden="true"><path d="M46 22 A19 19 0 1 0 49 34" fill="none" stroke="#26262b" strokeWidth="6" strokeLinecap="round" /><path d="M34 22 L48 23 L48 9 Z" fill="#26262b" /></svg>
           </button>
@@ -94,5 +94,9 @@ const CSS = `
 .ft-row { display: flex; gap: 8px; }
 .ft-row > button { flex: 1; }
 .ft-over { position: absolute; inset: 0; z-index: 70; display: flex; align-items: center; justify-content: center; background: rgba(217, 217, 222, 0.6); }
+.ft-foot { align-items: flex-end; background: none; pointer-events: none; padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 16px); box-sizing: border-box; }
+.ft .ft-foot .ft-again { pointer-events: auto; width: 76px; height: 76px; padding: 0; }
+.ft-foot svg { width: 44px; height: 44px; }
+@media (orientation: landscape) { .ft-foot { justify-content: flex-end; padding-right: calc(env(safe-area-inset-right, 0px) + 20px); } }
 .ft .ft-again { width: 104px; height: 104px; border-radius: 56px; display: grid; place-items: center; background: #fffbe8; }
 `;

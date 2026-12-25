@@ -29,17 +29,17 @@ const beyond = (m: number): Floor[] => [thin(m + PLACE.half, m + PLACE.beyond + 
 /** over him at the big door (a draft) */
 export const DOOR_SAYS = 'Shh. They are all asleep.';
 /** A to C */
-export const WOOD_ONE = { floor: F, up: F - UP, step: F - STEP, logs: [1420, 2170], /** the first little one starts behind him, at the wood's edge (a trunk he does not get by): wherever he calls first, it comes nearer the door */ start: 84, edge: 44, /** (as far from it as an upright picture shows behind him) */ spawn: 184, leaves: [84, 900, 1800], /** 190 from the roof: two flicks carry 190 to 260, quick or late (240 was too far: he fell short, landed loudly on the ground, and two were taken). One quiet hop can make it from the very edge, on Easy from a little before; so she says it in her sleep the first time he stands there */ far: [2422, 2610], door: 2880 } as const;
+export const WOOD_ONE = { floor: F, up: F - UP, step: F - STEP, logs: [1420, 2170], /** the first little one starts behind him, at the wood's edge (a trunk he does not get by): wherever he calls first, it comes nearer the door */ start: 84, edge: 44, /** the first dip, before the first moth and in its hearing: the quick one sits in it, whispers, and the moth does not find him there (the lead, 12-24, 10:21 PM: first met where it costs nothing). From here to the step every call on the ground gathers them in a dip */ dip: 1015, /** (as far from it as an upright picture shows behind him) */ spawn: 184, leaves: [84, 800, 1800], /** 190 from the roof: two flicks carry 190 to 260, quick or late (240 was too far: he fell short, landed loudly on the ground, and two were taken). One quiet hop can make it from the very edge, on Easy from a little before; so she says it in her sleep the first time he stands there */ far: [2422, 2610], door: 2880 } as const;
 /** (on Easy the far branch is longer at its far end, so a late second flick does not carry a small hand past it) */
 const first = (s: Setting): Floor[] => { const [a, b] = WOOD_ONE.logs, [l, r] = WOOD_ONE.far; return [before(a), block(a), ...beyond(a), before(b), roof(b), thin(l, r + (s === 'easy' ? 42 : 0), UP), thin(r + 55, r + 140, STEP)]; };
 const at = (x: number) => ({ x, floor: F });
-export const WOOD_ONE_ROW: WoodRow = { kids: [at(WOOD_ONE.start)], leaves: WOOD_ONE.leaves.map(at), moths: WOOD_ONE.logs.map(at), burrows: [{ x0: WOOD_ONE.logs[0] - PLACE.half - 34, x1: WOOD_ONE.logs[0] + PLACE.half + 34, floor: F, high: PLACE.low }], door: at(WOOD_ONE.door), dreams: [{ x0: 1228, x1: 1312 }, { x0: WOOD_ONE.far[0] - 20, x1: WOOD_ONE.far[1] + 60, loud: true }], hollows: [1270, 1585, 2020, 2540] };
+export const WOOD_ONE_ROW: WoodRow = { kids: [at(WOOD_ONE.start)], leaves: WOOD_ONE.leaves.map(at), moths: WOOD_ONE.logs.map((x, i) => (i ? at(x) : { ...at(x), slow: true as const })), burrows: [{ x0: WOOD_ONE.logs[0] - PLACE.half - 34, x1: WOOD_ONE.logs[0] + PLACE.half + 34, floor: F, high: PLACE.low }], door: at(WOOD_ONE.door), dreams: [{ x0: 1228, x1: 1312 }, { x0: WOOD_ONE.far[0] - 20, x1: WOOD_ONE.far[1] + 60, loud: true }], hollows: [WOOD_ONE.dip, 1270, 1585, 2020, 2540] };
 export const WOOD_ALL_TOY = '8-97';
 /** from the far branch on, `s` px further along: the pair of moths, the bloom's hole, the two doors */
 const rest = (s: number) => ({ pair: [3130 + s, 3420 + s], mid: 3277 + s, out: 3585 + s, hole: [3915 + s, 4105 + s], bloom: 4010 + s, pit: F + 170, last: 4485 + s, width: 4880 + s, leaves: [2790 + s, 3835 + s], flags: [2830 + s, 3850 + s], door: 4255 + s, exit: 4360 + s }) as const;
 type Rest = ReturnType<typeof rest>;
 const rowOf = (W: Rest, more: Pick<WoodRow, 'pillows'> & { asleep?: true; hollows?: number[]; leaves?: number[] } = {}): WoodRow => ({
-  ...WOOD_ONE_ROW, kids: [at(WOOD_ONE.start), { ...at(1780), legs: 1.15, later: true }, { ...at(1836), legs: 0.8, light: true, later: true, ...(more.asleep ? { asleep: true } : {}) }], leaves: [...WOOD_ONE_ROW.leaves, ...(more.leaves ?? []).map(at), ...W.leaves.map(at)], moths: [...WOOD_ONE_ROW.moths, ...W.pair.map(at), at(W.last)],
+  ...WOOD_ONE_ROW, kids: [at(WOOD_ONE.start), { ...at(WOOD_ONE.dip - 14), legs: 1.15, later: true, whispers: true }, { ...at(1836), legs: 0.8, light: true, later: true, ...(more.asleep ? { asleep: true } : {}) }], leaves: [...WOOD_ONE_ROW.leaves, ...(more.leaves ?? []).map(at), ...W.leaves.map(at)], moths: [...WOOD_ONE_ROW.moths, ...W.pair.map(at), at(W.last)],
   hollows: [...WOOD_ONE_ROW.hollows!, ...(more.hollows ?? []), W.pair[0] + PLACE.before, W.mid, W.out], ...(more.pillows ? { pillows: more.pillows } : {}), blooms: [{ x: W.bloom, y: F - 128, hole: W.hole, floor: F }], door: at(W.door), out: W.door + 25,
 });
 const whole = (s: Setting, W: Rest, woodVoice: WoodRow, floors: Floor[] = [], flags: number[] = []): DirectLayout => {
@@ -47,7 +47,7 @@ const whole = (s: Setting, W: Rest, woodVoice: WoodRow, floors: Floor[] = [], fl
   return {
     width: W.width, height: 1500, spawn: at(WOOD_ONE.spawn), exit: at(W.exit), gray: true, dotAway: true, grows: [], doorSays: DOOR_SAYS,
     beats: [{
-      name: 'whoever speaks', x0: 0, x1: W.width, woodVoice, flags: [950, 1886, ...flags, ...W.flags].map(at),
+      name: 'whoever speaks', x0: 0, x1: W.width, woodVoice, flags: [850, 1886, ...flags, ...W.flags].map(at),
       floors: [{ x0: 0, x1: WOOD_ONE.edge, y: F - 420, style }, { x0: 0, x1: W.hole[0], y: F, style }, { x0: W.hole[1], x1: W.width, y: F, style }, { x0: W.hole[0], x1: W.hole[1], y: W.pit, style }, thin(W.hole[0], W.hole[0] + 60, -85), thin(W.hole[1] - 60, W.hole[1], -85), ...first(s), ...floors, thin(a + PLACE.before - 142, a + PLACE.before + 42, STEP), roof(a), thin(a + PLACE.half, b - PLACE.half, UP), roof(b), ...beyond(b)],
     }],
   };
