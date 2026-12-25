@@ -103,7 +103,7 @@ easy near, stands 2  won 8/8 median 32 s | she looks up 0 taken 0 hearts 0
 8-2's piece has one new line, off for 8-2: `bare` on its row, no outlines awake (`dream.ts`, `dreamPiece.ts`). The rest is done from 8-10's side.
 
 # Round three: be there first
-**Not fun yet by its own tester: W8-PITCH-1 said "not yet, by small things" of the version before this one, and "Nobody is beaten. Don't touch it." of the ending.** This is the version after their notes. Pictures: `round-three-upright.jpg`, `round-three-sideways.jpg`. `src/game/monarchRound.ts`.
+**Not fun yet by its own tester: W8-PITCH-1 said "not yet, by small things" of the version before this one, and "Nobody is beaten. Don't touch it." of the ending.** This is the version after their notes. Pictures: `round-three-upright.jpg`, `round-three-sideways.jpg`, `round-three-map.jpg` (what he sees asleep, three times). `src/game/monarchRound.ts`.
 
 She stops for him no more: she flies her round, always the same. Awake he only hears her pass. **Eyes shut he sees the round, and her on it.** So he goes where she is going to be, hangs himself up there, upside down, and shuts his eyes. Dot's four beats count her last seconds, and only when it is HIS perch she is coming to. Shut: she hangs up beside him. At white: two pages. Open: she takes him (a heart, on Easy none; the first time nothing).
 
@@ -113,20 +113,20 @@ What the notes changed:
 3. **A second flick within half a second of taking hold does nothing.**
 4. **The prize is seen.** Shut early, a second page sticks out of her book on the open side and both boxes on the bar glow; she reads the one, and the other goes back, slowly. From her second reading on; on Easy, which has only two pages, at the first. Never on the last page. No text.
 5. **Once round is 10 s, not 21**: three perches, 3.3 s from one to the next, the wood smaller round them. The one after the next is easily reached, the next one hardly.
-6. **The upright map** stands in the middle and uses 62 % of the height.
+6. **Where she last read to him she passes by the next time** (`ROUND.skips`, 2: every second time), whether he hangs there or not, and the map he sees asleep shows it: no line to it, its ring faint. Without it the best perch was always the one he had just come from, and the round taught him to stay put.
+7. **The upright map** stands in the middle and uses 62 % of the height.
 
 One play a row ("after, 3": goes for the stop after her next one, shuts his eyes at the third beat):
 ```
 normal next, beat 3       --- 149 s pages 1 taken 0 hearts 0
-normal one after, 3       WON 36 s  hearts 0 longest wait 5.5
-normal stays, 3           WON 46 s  hearts 0 longest wait 6.5
+normal one after, 3       WON 36 s  hearts 0 longest wait 4.9   (at three different perches)
+normal stays, at once     WON 53 s  hearts 0 longest wait 15.8
 normal after, white       WON 27 s  hearts 0 two pages once
-normal stays, at once     WON 40 s  hearts 0 longest wait 9
 normal never shuts        --- 150 s taken 13 hearts 13
 easy one after, 3         WON 24 s  hearts 0
-easy stays, at once       WON 27 s  hearts 0
+easy stays, at once       WON 34 s  hearts 0 longest wait 15.8
 ```
 **Not sure:**
 - **My hands are quicker than the 1:10 the lead asked for the plain way**; they never hesitate. A person will say.
 - Who always runs for her very next perch still never wins on Normal: he comes too late every time. "Be there first." is for him.
-- Staying at one perch wins, about as fast as moving. A one-thumb child needs it; it also means nobody has to climb.
+- Staying at one perch still wins, a third slower than moving: a one-thumb child can.

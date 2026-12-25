@@ -19,8 +19,8 @@ export const ROUND = {
   keeps: 0.5,
   /** she lands without him: so near he was going for her (px), or she lands so many times running and he hangs nowhere: "Be there first."; and again, if that goes on, every so many */
   miss: 380, misses: 3, again: 7,
-  /** WHERE SHE LAST READ to him she passes by, but every so many times (2: every second time): who only stays there waits twice as long, who goes to the next does not. 0: never, till a tester has stayed there and been bored (the lead, 12-24) */
-  skips: 0,
+  /** WHERE SHE LAST READ to him she passes by, but every so many times (2: every second time): who only stays there waits twice as long, who goes to the next does not. 0 would be never: then the best perch is always the one he has just come from, and the round teaches him to stay put (the lead, 12-24) */
+  skips: 2,
   /** the first of all sets out after (s) */
   begins: 1.6,
   /** let go of a perch, he does not take hold again for (s) */
