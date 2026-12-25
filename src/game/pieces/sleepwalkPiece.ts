@@ -279,12 +279,14 @@ export class SleepwalkPiece implements StagePiece {
     if (this.lone > SIGN + 1.5 && this.run !== this.land_ && !this.run.hangs) { const e = (this.row.ends ?? []).filter((q) => Math.abs(q.y - host.player.y) < 20 && q.dir > 0)[0], P = host.player; if (e) { const far = e.x - 20 - P.x > 40; this.tell(c, host, far ? 'Out there. Down the liana.' : 'Pull down. Slide.'); } return; }
     // (an opening that wants a wall: lights blink in it from the moment somebody means to go there, and till he stands in it)
     for (const e of this.asks.openings(host.player)) if (Math.abs(e.y - host.player.y) < 230) for (let k = 0; k < 3; k++) { const a = host.t * 2.2 + k * 2.1, x = e.x - 30 * e.dir + Math.cos(a) * 20, y = e.y - 36 + Math.sin(a * 1.3) * 20; c.globalAlpha = 0.45 + 0.55 * Math.abs(Math.sin(host.t * 3 + k)); dot(c, x, y, 8, 'rgba(246,216,96,.5)'); dot(c, x, y, 3.8, '#f0c020'); c.globalAlpha = 1; }
-    // (they have bumped noses, and he has not yet let go in time: now is the moment)
-    if (this.run.hangs && this.run.noses >= 1 && !this.run.shuts) { const g = this.run.row.gaps[this.run.hangs.gap]; this.tell(c, host, 'Flick up. Let the little one through.'); }
+    // (the slow one: first he finds out himself; the next time it comes over him she says it)
+    if (this.run.told) this.tell(c, host, 'Flick up. Let the little one through.');
+    // (Dot sets out over his tummy, asleep, still counting: for everybody, not only for him who has let go too early)
+    const last = this.run.rides; if (last) this.inSleep(c, last.x, last.y - 58, '…eight…');
     const r = this.asks, p = host.player, q = r.want(p); if (!q || r.at(q, p)) return;
     if (r.idle > SIGN) {
       const a = Math.min(1, (r.idle - SIGN) * 3); c.save(); c.globalAlpha = a;
-      c.globalAlpha = a; if ((host.t * 0.5) % 1 < 0.7) { const x = q.who.x + (this.beside_.get(q.who) ?? 0) + 26, y = q.who.y - 58; c.fillStyle = '#fffdf4'; c.beginPath(); c.ellipse(x, y, q.who.den < 0 ? 38 : 23, 13, 0, 0, 7); c.fill(); dot(c, x - 16, y + 15, 3.5, '#fffdf4'); c.fillStyle = INK; c.font = 'bold 15px sans-serif'; c.textAlign = 'center'; c.fillText(q.who.den < 0 ? '…eight…' : 'mm…', x, y + 4); } c.restore();
+      c.globalAlpha = a; if ((host.t * 0.5) % 1 < 0.7) this.inSleep(c, q.who.x + (this.beside_.get(q.who) ?? 0) + 26, q.who.y - 58, q.who.den < 0 ? '…eight…' : 'mm…'); c.restore();
     }
     // (a wall is asked for: two lights stay and blink in the opening he has to stand in; and over the row he has to turn)
     const row = q.gap < 0 && q.who.slot !== undefined && q.who.how === 'in', end = q.gap < 0 && !row && (r.row.ends ?? []).some((e) => Math.abs(e.y - q.y) < 20);
@@ -310,6 +312,8 @@ export class SleepwalkPiece implements StagePiece {
     if (to && !end) this.ghost(c, to, 0.38 * Math.min(1, u * 5) * Math.min(1, (1 - u) * 4)); // (a floor with no gap that way: her words alone)
     this.tell(c, host, way === 'up' ? 'Flick up. A whole floor.' : way === 'down' ? 'Pull down. They need you.' : 'Push that way. Hop over.');
   }
+  /** what one of them says in its sleep */
+  private inSleep(c: G, x: number, y: number, say: string) { c.fillStyle = '#fffdf4'; c.beginPath(); c.ellipse(x, y, say.length > 4 ? 38 : 23, 13, 0, 0, 7); c.fill(); dot(c, x - 16, y + 15, 3.5, '#fffdf4'); c.fillStyle = INK; c.font = 'bold 15px sans-serif'; c.textAlign = 'center'; c.fillText(say, x, y + 4); }
   /** himself, faint, standing in an opening */
   private stander(c: G, host: PieceHost, q: { x: number; y: number; who: Walker }) { c.save(); c.globalAlpha = 0.34 + 0.1 * Math.sin(host.t * 3); drawHeroSloth(c, { ...host.player, x: q.x, y: q.y, facing: (Math.sign(q.who.x - q.x) || 1) as 1 | -1, vx: 0, edgeSide: 0, teeter: 0, drawDx: 0, noShadow: true }, host.t); c.restore(); }
   /** himself, faint, across a gap */

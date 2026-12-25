@@ -37,3 +37,10 @@ test('up in the tree: over the second wall, with whomever he has brought; the sl
   const L = sleepLayout('level').sleepwalk!; assert.equal(L.ground!.up!.doors!.length, 1); assert.deepEqual(L.ground!.up!.meets!.length, 2);
   for (const who of [[0, 1, 2, 3, 4], [0, 1, 2, 3, 4, 5, 6], [2, 3, 4, 5, 6]]) { const g = new GroundWalk(L); who.forEach((i) => { g.of[i].found = true; }); const { run, ids } = g.upstairs(), first = run.walkers.filter((w) => !w.den); assert.equal(ids[first.length - 1], SMALL); assert.equal(new Set(ids).size, 7); }
 });
+test('he is told nothing till they have met and gone back; from then on each time the small one comes over him, long before the moment is gone; and nothing any more once it is through', () => {
+  for (const easy of [false, true]) {
+    const r = start(easy), S = r.walkers[2]; on(r, 14, () => { assert.ok(!r.told); return r.noses > 0; }); const met = r.t; assert.equal(r.noses, 1);
+    on(r, 14, () => r.told); assert.ok(r.told); assert.ok(r.t - met >= DOOR.hint && r.t - met < 9, `${r.t - met}`); assert.equal(r.noses, 1, 'before they meet again'); assert.ok(share(r) < 0.3, `${share(r)}`); const from = r.t;
+    on(r, 14, () => !r.told); assert.ok(r.t - from > 2.5, `${r.t - from}`); on(r, 14, () => r.told && share(r) > 0.6); flick(r); assert.equal(r.shuts, 1); on(r, 16, () => { assert.ok(!r.told); return r.done; }); assert.ok(r.done); assert.equal(S.how, 'home');
+  }
+});
