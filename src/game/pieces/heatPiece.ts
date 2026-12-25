@@ -9,9 +9,9 @@ import { askHeat, drawCool, drawHot, drawHotHim, drawPatch, drawShimmer, drawSte
 
 /** stretches said for one step: the rows are kept and used again, nothing is made in play */
 class Said {
-  readonly rows: HotRow[] = [];
-  private readonly spare: HotRow[] = [];
-  add(x0: number, x1: number, y: number) { if (!(x1 > x0)) return; const r = this.spare.pop() ?? { x0, x1, y }; r.x0 = x0; r.x1 = x1; r.y = y; this.rows.push(r); }
+  readonly rows: Array<HotRow & { own: boolean }> = [];
+  private readonly spare: Array<HotRow & { own: boolean }> = [];
+  add(x0: number, x1: number, y: number, own = false) { if (!(x1 > x0)) return; const r = this.spare.pop() ?? { x0, x1, y, own }; r.x0 = x0; r.x1 = x1; r.y = y; r.own = own; this.rows.push(r); }
   clear() { while (this.rows.length) this.spare.push(this.rows.pop()!); }
 }
 /** he, or a spot, is in a shade that was said */
@@ -29,6 +29,8 @@ export class HeatPiece implements StagePiece, HeatDoor {
   /** what others said since my last step, and what holds now */
   private hotSaid = new Said(); private coolSaid = new Said(); private hotNows = new Said(); private coolNows = new Said();
   private wetSaid = false;
+  /** another piece keeps him cool this step, and draws him as it likes */
+  private wet = false;
   private adds = 0;
   private t = 0;
   /** the cool place that shimmers, and since when (game time) */
@@ -40,7 +42,7 @@ export class HeatPiece implements StagePiece, HeatDoor {
 
   // (HeatDoor)
   hotNow(x0: number, x1: number, y: number) { this.hotSaid.add(x0, x1, y); }
-  coolNow(x0: number, x1: number, y: number) { this.coolSaid.add(x0, x1, y); }
+  coolNow(x0: number, x1: number, y: number, own = false) { this.coolSaid.add(x0, x1, y, own); }
   coolHim() { this.wetSaid = true; }
   warmHim(by: number) { this.adds += Math.max(0, by); }
   isHot(x: number, y: number): boolean { return (this.hots.some((h) => onHot(h, x, y)) || this.hotNows.rows.some((h) => onHot(h, x, y))) && !this.shaded(x, y); }
@@ -52,7 +54,7 @@ export class HeatPiece implements StagePiece, HeatDoor {
     // (what was said since the last step holds from here to the next, for him, for whoever asks, and for the picture)
     let q = this.hotNows; this.hotNows = this.hotSaid; this.hotSaid = q; q.clear();
     q = this.coolNows; this.coolNows = this.coolSaid; this.coolSaid = q; q.clear();
-    const wet = this.wetSaid, adds = this.adds; this.wetSaid = false; this.adds = 0;
+    const wet = this.wet = this.wetSaid, adds = this.adds; this.wetSaid = false; this.adds = 0;
     this.t = host.t;
     const p = host.player, stood = p.grounded && !p.climbing && !p.hanging && !p.isVineSwinging && !p.swim;
     const shaded = wet || this.shaded(p.x, p.y), burns = stood && !wet && this.isHot(p.x, p.y);
@@ -85,9 +87,9 @@ export class HeatPiece implements StagePiece, HeatDoor {
     if (layer === 'front') { drawSteam(ctx, host.player, this.run, this.hot, host.t); return; }
     for (const h of this.hots) if (h.x1 > x0 && h.x0 < x1 && h.y > v.y - 60 && h.y < v.y + v.h + 120) drawHot(ctx, h, host.t, x0, x1, this.cools, this.coolNows.rows);
     for (const h of this.hotNows.rows) if (h.x1 > x0 && h.x0 < x1) drawHot(ctx, h, host.t, x0, x1, this.cools, this.coolNows.rows);
-    for (const c of this.coolNows.rows) if (c.x1 > x0 && c.x0 < x1) drawPatch(ctx, c);
+    for (const c of this.coolNows.rows) if (!c.own && c.x1 > x0 && c.x0 < x1) drawPatch(ctx, c);
     for (const c of this.cools) if (c.y > v.y - 60 && c.y < v.y + v.h + 300) drawCool(ctx, c, host.t, x0, x1);
   }
-  drawHero(ctx: CanvasRenderingContext2D, host: PieceHost): boolean { return drawHotHim(ctx, host.player, this.run, this.hot, host.t); }
+  drawHero(ctx: CanvasRenderingContext2D, host: PieceHost): boolean { return !this.wet && drawHotHim(ctx, host.player, this.run, this.hot, host.t); }
 }
 export const HEAT_PIECE: PieceKind = { id: 'heat', start: (stage) => (stage.hotGround ? new HeatPiece(stage.hotGround, stage.coolPlaces ?? [], coolFloors(stage.hotGround, stage.platforms.filter((q) => q.width > 0).map((q) => ({ x0: q.x, x1: q.x + q.width, y: q.y })))) : null) };

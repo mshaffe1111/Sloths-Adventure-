@@ -49,9 +49,10 @@ export type CoolKind = 'leaf' | 'rock' | 'cloud' | 'wing' | 'puddle' | 'earth';
 export interface HeatDoor {
   /** this stretch of ground is hot this step; its glow is drawn here */
   hotNow(x0: number, x1: number, y: number): void;
-  /** this stretch is in shade this step (all of him in it is cool); the blue on the ground is drawn here, the thing that makes it by whoever says so */
-  coolNow(x0: number, x1: number, y: number): void;
-  /** nothing warms him this step, wherever he stands (a coat of wet mud) */
+  /** this stretch is in shade this step (all of him in it is cool); a plain dark patch is drawn on the ground here, the thing that makes it by whoever says so; `own`: he draws the
+   *  shadow himself too, in its own shape */
+  coolNow(x0: number, x1: number, y: number, own?: boolean): void;
+  /** nothing warms him this step, wherever he stands (a coat of wet mud); and he is drawn as ever, or by whoever says so */
   coolHim(): void;
   /** he is this much hotter (0 to 1), at once: once for one landing. Everywhere a hop is the way over hot ground, but where a level's own piece says otherwise (the lead, 12-25: 9-1, where only the
    *  stick is). Lost when something cool has him, or he sits */

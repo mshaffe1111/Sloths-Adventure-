@@ -4,10 +4,10 @@
  *   child  has not: runs right, hops over half of what shivers, late; tries the ledge; when that is no use he goes and rolls in the mud again
  *   late   has understood, but stops 0.9 s now and then, and hops 0.35 s late
  *   never  never stands still and never hops over anybody: right till a wall stops him, then back to the mud
- * It says { d: -1 | 0 | 1, hop: true | undefined }. `s`: { t, x, y, g, wet, floors: [{ x0, x1, y }], puddles, hunters: [{ x, y, big, phase, gives, given }], exit }
+ * It says { d: -1 | 0 | 1, hop: true | undefined }. `s`: { t, x, y, g, on, floors: [{ x0, x1, y }], puddles, hunters: [{ x, y, big, phase, gives, given }], exit }
  */
 export function coatHand(who, rnd) {
-  let tried = 0, back = false, stop = 0, next = 1.5, hopAt = -1, last = -1, skip = new Set(), lastX = 0, stuck = 0, hopped = -9;
+  let tried = 0, back = false, stop = 0, next = 1.5, hopAt = -1, last = -1, skip = new Set(), lastX = 0, stuck = 0, hopped = -9, road = -1;
   return (s) => {
     const dt = last < 0 ? 0 : s.t - last; last = s.t;
     stuck = Math.abs(s.x - lastX) < 0.6 ? stuck + dt : 0; lastX = s.x;
@@ -34,8 +34,12 @@ export function coatHand(who, rnd) {
       return { d: on || s.y < step.y - 150 ? 1 : go(step.x), up: true };
     }
     // he waits out the scene of the coat that is handed on
-    if (['puts', 'looks', 'brings', 'comes'].includes(step.phase) && !(near && s.wet <= 0)) return { d: step.gives !== undefined && s.wet <= 0 ? go(mud.x) : 0 };
-    if (s.wet > 0) { back = false; if (step.phase === 'shy') return { d: go(step.x) }; return Math.abs(s.x - step.x) < 26 && s.g ? { d: 0 } : over(go(step.x)); }
+    if (['puts', 'looks', 'brings', 'comes'].includes(step.phase) && !(near && !s.on)) return { d: step.gives !== undefined && !s.on ? go(mud.x) : 0 };
+    // (the fork: with a coat, who has understood goes over the top; a child now and then; who never stops runs straight on)
+    const k = s.fork, there = k && Math.abs(k.y + 108 - f.y) < 8;
+    if (there && s.on && s.g && s.y > f.y - 20 && s.x > k.x0 - 95 && s.x < k.x0 - 20 && who !== 'never') { if (road < 0) road = who === 'child' ? rnd() : 1; if (road > 0.5 && s.t - hopped > 0.5) { hopped = s.t; return { d: 1, hop: true, high: true }; } }
+    if (!there || s.x < k.x0 - 120 || s.x > k.x1) road = -1;
+    if (s.on) { back = false; if (step.phase === 'shy') return { d: go(step.x) }; return Math.abs(s.x - step.x) < 26 && s.g ? { d: 0 } : over(go(step.x)); }
     // no coat. Who knows goes and gets one; who does not runs right, tries the ledge, and then goes back
     if (!near) return over(go(mud.x));
     if (!back && s.x > wall - 60) { tried += dt; if (tried > 1.6) { back = true; tried = 0; } return { d: 1, hop: s.g && s.t - hopped > 0.6 ? (hopped = s.t, true) : undefined, up: true }; }
@@ -48,7 +52,8 @@ export function coatHand(who, rnd) {
       if (!d || who === 'never') return { d };
       for (const h of mine) {
         if (h.phase !== 'shivers' && h.phase !== 'up') { skip.delete(h.x); continue; }
-        if (h === step && s.wet > 0) continue;
+        if (h === step && s.on) continue;
+        if (s.y < h.y - 90) continue; // (he is up there, over them)
         const dx = (h.x - s.x) * d; if (dx < 0 || dx > 130) continue;
         if (!skip.has(h.x)) { skip.add(h.x); hopAt = who === 'child' && rnd() < 0.5 ? -1 : s.t + (who === 'late' ? 0.35 : who === 'child' ? 0.3 * rnd() : 0); }
       }
