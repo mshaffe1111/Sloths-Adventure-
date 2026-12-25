@@ -32,6 +32,32 @@ def limb(P, pts, base=(150, 104, 80), ink=1.5, grain=1.5, scale=1.0, dv=0., wob=
 def leafy(P, x, y, l, w, turn, light=1., vein=True):
     t = np.linspace(0, 1, 26); h = w * np.sin(math.pi * t ** .75) ** .9; bend = .22 * l * t ** 2; c, s = math.cos(turn), math.sin(turn); f = lambda a, b: (x + a * c - b * s, y + a * s + b * c); up = [f(l * q, -k + b) for q, k, b in zip(t, h, bend)]; dn = [f(l * q, k + b) for q, k, b in zip(t, h, bend)]; m = P.poly(up + dn[::-1]); mid = [f(l * q, b) for q, b in zip(t, bend)]; hi = P.poly(up + mid[::-1])
     P.lay(np.array((104, 164, 70.)) * light, m); P.on(np.array((150, 200, 96.)) * light, hi * m * .75); P.lay((38, 62, 34), P.line(up + dn[::-1] + up[:1], 1.25)); P.on((58, 104, 48), .8 * P.line(mid[2:-3], .7)) if vein else None
+CLUMPS = {'a': ((52, 46, 21, 3.0, 6.0), (96, 40, 24, 3.3, 6.2), (146, 45, 26, 3.2, 6.1), (196, 42, 22, 3.3, 6.5), (74, 62, 19, 3.4, 5.9), (122, 63, 20, 3.4, 6.0), (174, 62, 20, 3.3, 5.9), (216, 58, 14, 3.4, 5.9)),
+          'b': ((44, 40, 25, 3.2, 6.2), (112, 38, 30, 3.25, 6.1), (178, 44, 24, 3.2, 6.2), (218, 42, 17, 3.4, 6.5), (74, 60, 23, 3.4, 5.9), (146, 62, 25, 3.4, 5.9), (200, 62, 18, 3.3, 5.8), (30, 58, 14, 3.4, 5.9))}
+def tree(var):
+    # THE TREE, 256 x 196: its foot at 128, 184; the top of its crown (the step) at y 12, level over the middle 184
+    P = Pic(256, 196); B_ = var == 'b'
+    B = dict(scale=1.1, grain=2.1)
+    limb(P, [(127, 137, 4.6), (134, 122, 5.4), (148, 103, 4.6), (176, 82, 3.4), (196, 60, 2.2)], dv=500, seed=5, **B); limb(P, [(129, 131, 4.6), (121, 118, 5), (105, 101, 4.2), (78, 84, 3.2), (56, 62, 2.2)], dv=900, seed=6, **B)
+    for a in ([(150, 101, 3), (156, 84, 2.4), (150, 58, 1.7)], [(172, 85, 2.4), (172, 70, 1.9), (166, 54, 1.4)], [(103, 100, 2.9), (96, 82, 2.3), (102, 58, 1.6)], [(80, 85, 2.3), (78, 72, 1.8), (84, 56, 1.4)], [(184, 76, 2), (204, 72, 1.6), (216, 60, 1.2)], [(70, 78, 2), (50, 74, 1.6), (38, 60, 1.2)]): limb(P, a, seed=7, ink=1.2, **B)
+    # (its roots, then the trunk over them; the peg he stood on is still there)
+    for a in ([(126, 164, 5), (112, 180, 4.4), (92, 188, 1.6)], [(130, 164, 5), (145, 180, 4.2), (166, 188, 1.6)], [(128, 172, 6), (132, 183, 4), (138, 190, 2)]): limb(P, a, seed=9, open_=True, **B)
+    limb(P, [(147, 150, 3.2), (138, 151, 3.6), (128, 152, 3.6)], dv=300, seed=4, **B); P.lay(INK, np.clip((1 - np.hypot((P.x - 147.4) / 2.6, (P.y - 150) / 4.2)) * 8, 0, 1)); P.lay((222, 178, 130), np.clip((1 - np.hypot((P.x - 147.4) / 1.6, (P.y - 150) / 3)) * 8, 0, 1))
+    limb(P, [(128, 190, 13.5), (127, 176, 10), (125.6, 156, 8.2), (127.6, 136, 7.8), (128.6, 118, 6.6), (130, 96, 5), (125, 74, 3.8), (128, 52, 2.8)], dv=40, seed=1, open_=True, scale=.9, grain=2.1)
+    P.o[..., 3] *= np.clip((189 + 1.2 * np.sin(P.x / 3) - P.y) / 1.5, 0, 1)
+    # its crown, off the backdrop: cut out, level on top (it is a step), its outline drawn new at this size
+    C = FAR[440:700, 20:372]; gm = (C[..., 1] > C[..., 0] * 1.02) & (C[..., 1] > C[..., 2] * 1.12); lb, n = nd.label(gm); s = np.bincount(lb.ravel()); s[0] = 0; gm = nd.binary_fill_holes(nd.binary_dilation(lb == s.argmax(), iterations=2)); gm = nd.binary_opening(gm, iterations=5); yy, xx = np.where(gm); C, gm = C[yy.min():yy.max() + 1, xx.min():xx.max() + 1], gm[yy.min():yy.max() + 1, xx.min():xx.max() + 1].astype(np.float32); ch, cw = gm.shape; sky = ~((C[..., 1] > C[..., 0] * 1.0) & (C[..., 1] > C[..., 2] * 1.05)) | (C.min(-1) > 150); sky = nd.binary_dilation(nd.binary_opening(sky, iterations=1), iterations=5); C = cv2.inpaint(C.astype(np.uint8), sky.astype(np.uint8), 9, cv2.INPAINT_TELEA).astype(np.float32)   # (no sky looks through it)
+    t0 = nd.gaussian_filter1d(np.array([np.argmax(gm[:, i] > 0) if gm[:, i].any() else ch / 2 for i in range(cw)], float), 7); b0 = nd.gaussian_filter1d(np.array([ch - np.argmax(gm[::-1, i] > 0) if gm[:, i].any() else ch / 2 for i in range(cw)], float), 3)
+    X, Y = P.x, P.y; u = (X - 128) / 118; ui = np.clip(((-u if B_ else u) * .5 + .5) * (cw - 1), 0, cw - 1); lobes = 2.8 * np.abs(np.sin(X / (13.5 + 4 * B_) + .9 * np.sin(X / 31 + 2 * B_))) ** .6; top = 12 + 2.4 - lobes + 0; bt = np.interp(ui, np.arange(cw), b0); tt = np.interp(ui, np.arange(cw), t0); low = 20 + (bt / ch) * 54 + (9 * np.sin(X / 33 + 1) + 5 * np.sin(X / 14) if B_ else 0); mid = 40 + 3 * u; e_ = np.sqrt(np.clip(1 - (np.clip(np.abs(u) - .86, 0, 1) / .14) ** 2, 0, 1)); low = mid + (low + (6 + 3 * B_) * np.abs(np.sin(X / (15 + 5 * B_) + 1)) ** .7 - 1.5 - mid) * e_; top = mid + (top - mid) * e_
+    f = (Y - top) / np.maximum(low - top, 1); sy = tt + f * (bt - tt); ok = (np.abs(u) < 1) & (f > 0) & (f < 1); q = cv2.remap(cv2.GaussianBlur(C, (0, 0), .6), ui.astype(np.float32), sy.astype(np.float32), cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE); m = nd.gaussian_filter(nd.binary_opening(ok, iterations=int(P.Z)).astype(float), 1.2)
+    q = np.clip((q - 80) * 1.18 + 92, 0, 255) * np.array((1.08, 1.02, .84)); q = q * .80 + q.mean(-1, keepdims=True) * np.array((1.04, 1., .86)) * .20; q = q * (1 + .20 * np.exp(-((Y - top) / 7) ** 2) - .24 * np.clip((f - .55) / .45, 0, 1))[..., None]
+    sh = nd.gaussian_filter(m, 2.5 * P.Z); P.on((40, 26, 34), np.clip(nd.shift(sh, (7 * P.Z, 0), order=0), 0, 1) * .5 * (Y < 118)); P.lay(q, m); d = nd.distance_transform_edt(m > .5) / P.Z; P.on((26, 46, 30), np.exp(-(d / 1.35) ** 2) * (m > .3)); P.lay((26, 46, 30), np.clip(1.3 - nd.distance_transform_edt(m <= .5) / P.Z, 0, 1) * (m <= .5) * .9)
+    rng = np.random.default_rng(8 + 5 * B_)   # (small arcs of leaves in it, as the backdrop has them)
+    for x, y, r_, a0, a1 in CLUMPS[var]:   # (its clumps, one before the other, each light on its top)
+        a = np.linspace(a0, a1, 40); rr = r_ * (1 + .05 * np.abs(np.sin(a * 5))); p = np.c_[x + rr * np.cos(a), y + rr * .74 * np.sin(a)]; ins = m > .95; body = P.poly(np.r_[p, [(x + r_ * .9, y + 8), (x - r_ * .9, y + 8)]]); g_ = np.clip((P.y - (y - r_ * .74)) / (r_ * 1.1), 0, 1); P.on((172, 190, 104), body * ins * np.clip(1 - g_ * 1.9, 0, 1) * .42); P.on((40, 74, 40), body * ins * np.clip(g_ - .5, 0, 1) * .5); P.on((30, 54, 34), P.line(p, 1.15) * ins * .85)
+    for i in range(20):
+        x, y = rng.uniform(24, 232), rng.uniform(20, 66); r_ = rng.uniform(4, 8); a = np.linspace(math.pi * 1.05, math.pi * 1.85, 10); ins = m[min(m.shape[0] - 1, int((y + 6) * P.Z)), int(x * P.Z)] > .9; e = P.line([(x + r_ * math.cos(b), y + r_ * .62 * math.sin(b)) for b in a], .8) if ins else 0; P.on((34, 62, 36), e * .55 * (m > .9)) if ins else None; P.on((166, 188, 104), nd.shift(e, (1.1 * P.Z, 0), order=0) * .45 * (m > .9)) if ins else None
+    return P
 if __name__ == '__main__':
     done = {}
     # THE STICK, 30 x 128: its foot at 119, two leaves on top; a crooked young branch
@@ -49,29 +75,7 @@ if __name__ == '__main__':
     # the leaves that open while it stands in soft earth, 52 x 36
     P = Pic(52, 36); leafy(P, 25.6, 34, 31, 8.6, -2.25); leafy(P, 26.4, 34, 31, 8.4, -.90); leafy(P, 26, 34, 24, 5.4, -1.62, 1.1); done['leaf'] = P
 
-    # THE TREE, 256 x 196: its foot at 128, 184; the top of its crown (the step) at y 12, level over the middle 184
-    P = Pic(256, 196); fx, fy = 128, 186
-    B = dict(scale=1.1, grain=2.1)
-    limb(P, [(127, 137, 4.6), (134, 122, 5.4), (148, 103, 4.6), (176, 82, 3.4), (196, 60, 2.2)], dv=500, seed=5, **B); limb(P, [(129, 131, 4.6), (121, 118, 5), (105, 101, 4.2), (78, 84, 3.2), (56, 62, 2.2)], dv=900, seed=6, **B)
-    for a in ([(150, 101, 3), (156, 84, 2.4), (150, 58, 1.7)], [(172, 85, 2.4), (172, 70, 1.9), (166, 54, 1.4)], [(103, 100, 2.9), (96, 82, 2.3), (102, 58, 1.6)], [(80, 85, 2.3), (78, 72, 1.8), (84, 56, 1.4)], [(184, 76, 2), (204, 72, 1.6), (216, 60, 1.2)], [(70, 78, 2), (50, 74, 1.6), (38, 60, 1.2)]): limb(P, a, seed=7, ink=1.2, **B)
-    # (its roots, then the trunk over them; the peg he stood on is still there)
-    for a in ([(126, 164, 5), (112, 180, 4.4), (92, 188, 1.6)], [(130, 164, 5), (145, 180, 4.2), (166, 188, 1.6)], [(128, 172, 6), (132, 183, 4), (138, 190, 2)]): limb(P, a, seed=9, open_=True, **B)
-    limb(P, [(147, 150, 3.2), (138, 151, 3.6), (128, 152, 3.6)], dv=300, seed=4, **B); P.lay(INK, np.clip((1 - np.hypot((P.x - 147.4) / 2.6, (P.y - 150) / 4.2)) * 8, 0, 1)); P.lay((222, 178, 130), np.clip((1 - np.hypot((P.x - 147.4) / 1.6, (P.y - 150) / 3)) * 8, 0, 1))
-    limb(P, [(128, 190, 13.5), (127, 176, 10), (125.6, 156, 8.2), (127.6, 136, 7.8), (128.6, 118, 6.6), (130, 96, 5), (125, 74, 3.8), (128, 52, 2.8)], dv=40, seed=1, open_=True, scale=.9, grain=2.1)
-    P.o[..., 3] *= np.clip((189 + 1.2 * np.sin(P.x / 3) - P.y) / 1.5, 0, 1)
-    # its crown, off the backdrop: cut out, level on top (it is a step), its outline drawn new at this size
-    C = FAR[440:700, 20:372]; gm = (C[..., 1] > C[..., 0] * 1.02) & (C[..., 1] > C[..., 2] * 1.12); lb, n = nd.label(gm); s = np.bincount(lb.ravel()); s[0] = 0; gm = nd.binary_fill_holes(nd.binary_dilation(lb == s.argmax(), iterations=2)); gm = nd.binary_opening(gm, iterations=5); yy, xx = np.where(gm); C, gm = C[yy.min():yy.max() + 1, xx.min():xx.max() + 1], gm[yy.min():yy.max() + 1, xx.min():xx.max() + 1].astype(np.float32); ch, cw = gm.shape; sky = ~((C[..., 1] > C[..., 0] * 1.0) & (C[..., 1] > C[..., 2] * 1.05)) | (C.min(-1) > 150); sky = nd.binary_dilation(nd.binary_opening(sky, iterations=1), iterations=5); C = cv2.inpaint(C.astype(np.uint8), sky.astype(np.uint8), 9, cv2.INPAINT_TELEA).astype(np.float32)   # (no sky looks through it)
-    t0 = nd.gaussian_filter1d(np.array([np.argmax(gm[:, i] > 0) if gm[:, i].any() else ch / 2 for i in range(cw)], float), 7); b0 = nd.gaussian_filter1d(np.array([ch - np.argmax(gm[::-1, i] > 0) if gm[:, i].any() else ch / 2 for i in range(cw)], float), 3)
-    X, Y = P.x, P.y; u = (X - 128) / 118; ui = np.clip((u * .5 + .5) * (cw - 1), 0, cw - 1); lobes = 2.6 * np.abs(np.sin(X / 13.5 + .9 * np.sin(X / 31))) ** .6; top = 12 + 2.4 - lobes + 0; bt = np.interp(ui, np.arange(cw), b0); tt = np.interp(ui, np.arange(cw), t0); low = 20 + (bt / ch) * 54; mid = 40 + 3 * u; e_ = np.sqrt(np.clip(1 - (np.clip(np.abs(u) - .86, 0, 1) / .14) ** 2, 0, 1)); low = mid + (low + 6 * np.abs(np.sin(X / 15 + 1)) ** .7 - 1.5 - mid) * e_; top = mid + (top - mid) * e_
-    f = (Y - top) / np.maximum(low - top, 1); sy = tt + f * (bt - tt); ok = (np.abs(u) < 1) & (f > 0) & (f < 1); q = cv2.remap(cv2.GaussianBlur(C, (0, 0), .6), ui.astype(np.float32), sy.astype(np.float32), cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE); m = nd.gaussian_filter(nd.binary_opening(ok, iterations=int(P.Z)).astype(float), 1.2)
-    q = np.clip((q - 80) * 1.18 + 92, 0, 255) * np.array((1.06, 1.10, .92)); q = q * (1 + .20 * np.exp(-((Y - top) / 7) ** 2) - .24 * np.clip((f - .55) / .45, 0, 1))[..., None]
-    sh = nd.gaussian_filter(m, 2.5 * P.Z); P.on((40, 26, 34), np.clip(nd.shift(sh, (7 * P.Z, 0), order=0), 0, 1) * .5 * (Y < 118)); P.lay(q, m); d = nd.distance_transform_edt(m > .5) / P.Z; P.on((26, 46, 30), np.exp(-(d / 1.35) ** 2) * (m > .3)); P.lay((26, 46, 30), np.clip(1.3 - nd.distance_transform_edt(m <= .5) / P.Z, 0, 1) * (m <= .5) * .9)
-    rng = np.random.default_rng(8)   # (small arcs of leaves in it, as the backdrop has them)
-    for x, y, r_, a0, a1 in ((52, 46, 21, 3.0, 6.0), (96, 40, 24, 3.3, 6.2), (146, 45, 26, 3.2, 6.1), (196, 42, 22, 3.3, 6.5), (74, 62, 19, 3.4, 5.9), (122, 63, 20, 3.4, 6.0), (174, 62, 20, 3.3, 5.9), (216, 58, 14, 3.4, 5.9)):   # (its clumps, one before the other, each light on its top)
-        a = np.linspace(a0, a1, 40); rr = r_ * (1 + .05 * np.abs(np.sin(a * 5))); p = np.c_[x + rr * np.cos(a), y + rr * .74 * np.sin(a)]; ins = m > .95; body = P.poly(np.r_[p, [(x + r_ * .9, y + 8), (x - r_ * .9, y + 8)]]); g_ = np.clip((P.y - (y - r_ * .74)) / (r_ * 1.1), 0, 1); P.on((166, 206, 104), body * ins * np.clip(1 - g_ * 1.9, 0, 1) * .42); P.on((40, 74, 40), body * ins * np.clip(g_ - .5, 0, 1) * .5); P.on((30, 54, 34), P.line(p, 1.15) * ins * .85)
-    for i in range(20):
-        x, y = rng.uniform(24, 232), rng.uniform(20, 66); r_ = rng.uniform(4, 8); a = np.linspace(math.pi * 1.05, math.pi * 1.85, 10); ins = m[min(m.shape[0] - 1, int((y + 6) * P.Z)), int(x * P.Z)] > .9; e = P.line([(x + r_ * math.cos(b), y + r_ * .62 * math.sin(b)) for b in a], .8) if ins else 0; P.on((34, 62, 36), e * .55 * (m > .9)) if ins else None; P.on((158, 202, 104), nd.shift(e, (1.1 * P.Z, 0), order=0) * .45 * (m > .9)) if ins else None
-    done['tree'] = P
-    x = 10; look = Image.new('RGB', (1500, 640), (200, 160, 170))
+    done['tree'] = tree('a'); done['tree-b'] = tree('b')
+    x = 10; look = Image.new('RGB', (2300, 640), (200, 160, 170))
     for n, P in done.items(): i = P.small(); i.save(f'{out}/{n}.png'); look.paste(i, (x, 10), i); x += i.width + 10; print(n, i.size)
     look.save(out + '/_wood.png')

@@ -2,10 +2,10 @@
 import sys
 from PIL import Image
 src, repo = sys.argv[1:3]
-SETS = {'ground': ['hot', 'hot-l', 'hot-r', 'wave', 'earth', 'earth-l', 'earth-r', 'shade', 'alive', 'crust', 'crust-cracked', 'crust-broken-l', 'crust-broken-r', 'lava', 'bubble'], 'pepper': ['stick', 'burnt', 'peg', 'leaf', 'tree', 'flop', 'belly', 'bowl', 'pot']}
+SETS = {'ground': ['hot', 'hot-l', 'hot-r', 'wave', 'earth', 'earth-l', 'earth-r', 'shade', 'alive', 'crust', 'crust-cracked', 'crust-broken-l', 'crust-broken-r', 'lava', 'bubble'], 'pepper': ['stick', 'burnt', 'peg', 'leaf', 'tree', 'tree-b', 'jag-back', 'jag-belly', 'jag-legs', 'bowl', 'wet', 'pot']}
 import os; os.makedirs(repo + '/src/assets/w9', exist_ok=True); rows = []
 for k, names in SETS.items():
-    W = 1024; x = y = row = 0; o = Image.new('RGBA', (W, 2048)); ims = sorted(((Image.open(f'{src}/{n}.png').convert('RGBA'), n) for n in names), key=lambda q: -q[0].height)
+    W = 1600 if k == 'pepper' else 1024; x = y = row = 0; o = Image.new('RGBA', (W, 2048)); ims = sorted(((Image.open(f'{src}/{n}.png').convert('RGBA'), n) for n in names), key=lambda q: -q[0].height)
     for i, n in ims:
         if x + i.width > W: x, y, row = 0, y + row + 4, 0
         o.paste(i, (x, y)); rows.append(f"  '{n}': ['{k}', {x}, {y}, {i.width}, {i.height}],"); x += i.width + 4; row = max(row, i.height)
