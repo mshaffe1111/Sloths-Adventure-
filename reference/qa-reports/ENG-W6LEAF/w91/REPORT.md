@@ -7,11 +7,11 @@
 
 ## CHECKED
 - Built page, real touches, Normal: three thumbs (0.3 s late, a child's, one that never stops) all get out, upright and sideways: 38 to 64 s, no page error (`tools/testlink/pepperplay.mjs`).
-- In the engine, both settings: a hand that knows, 27 to 41 s; twelve random children each, all out, 34 to 99 s (`tools/difficulty/pepperHand.ts`).
-- 212 tests in 27 files about the stick, the heat, the touch layer and the toys: pass. tsc 0. generalitycheck PASS. The toy's smoke OK. Draw check of 9-91 PASS.
+- In the engine, both settings: a hand that knows, 27 to 41 s; twelve random children each, all out, about 34 to 99 s (timed one small change earlier) (`tools/difficulty/pepperHand.ts`).
+- 212 tests in 22 files about the stick, the heat, the touch layer and the toys: pass. tsc 0. generalitycheck PASS. The toy's smoke OK. Draw check of 9-91 PASS.
 ## NOT CHECKED
 - No child has played it. The random hands show that nobody gets stuck, not that they understand.
-- Easy on the page itself; a real phone; the full suite; the lock of the live levels (engine.ts has 13 new lines, all asleep without a stick).
+- Easy on the page itself; a real phone; the full suite; the lock of the live levels (engine.ts has about 20 new lines with the heat's, all asleep where no stick and no heat is laid).
 
 ## What a child may not see
 - That pulling DOWN makes him go UP. It has its own line at the high step. A thumb that never pulls stays there for good: the only place that needs it, and no help comes yet.
