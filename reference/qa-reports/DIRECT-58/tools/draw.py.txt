@@ -1,0 +1,31 @@
+import json
+from PIL import Image, ImageDraw, ImageFont
+import sys
+d=json.load(open(sys.argv[1])); f=ImageFont.load_default(size=22); fb=ImageFont.load_default(size=26)
+R=4; W=int(d['x']/R)+1; W=7500; rows=3; rowh=620; im=Image.new('RGB',(2560,rows*rowh),(20,24,58)); g=ImageDraw.Draw(im); per=9900; k=2500/per
+def P(x,y):
+    r=min(rows-1,int(x//per)); return 30+(x-r*per)*k, r*rowh+60+(y-180)*0.33, r
+for s in d['segs']:
+    for a in range(int(s['x0']),int(s['x1']),10):
+        px,py,r=P(a,s['y'] if s['k'] in('ground','isle') else s['y'])
+        if s['k'] in('ground','isle'): g.rectangle([px,py,px+3,r*rowh+rowh-60],fill=(96,66,44) if not s.get('two') else (70,92,60))
+for q in d['deep']:
+    a,b,r=P(q['x0'],q['y']); c=a+(q['x1']-q['x0'])*k; g.rectangle([a,b,c,r*rowh+rowh-60],fill=(70,92,60))
+for q in d['steam']:
+    a,b,r=P(q['x']-100,q['top']); c,e=a+200*k,P(q['x']-100,q['floor'])[1]; g.rectangle([a,b,c,e],outline=(230,230,240),width=2); g.text((a,b-26),'steam',font=f,fill='white')
+for m in d['moons']:
+    for q in m['steps']:
+        a,b,r=P(q['x']-q['w']/2,q['y']); c,_,_=P(q['x']+q['w']/2,q['y']); col=(255,205,240) if q.get('only')=='light' else (190,130,80) if q.get('only')=='shade' else (255,240,170)
+        if m.get('dark') or m.get('follow'): col=(150,220,255)
+        g.rectangle([a,b,max(a+q['w']*k-1,a+2),b+8],fill=col)
+    a,b,r=P(m['x'],m['y']); g.ellipse([a-13,b-52,a+13,b-26],outline=(255,255,255),width=3); g.line([a,b-26,a,b],fill='white',width=2)
+for s in d['segs']:
+    if s['k']=='pads':
+        for i in range(5 if not s.get('two') else 3):
+            a,b,r=P(s['x0']+90+i*150,s['y']-10*i); g.ellipse([a-12,b,a+12,b+8],fill=(120,230,130))
+for x in d['flags']:
+    y=next(s['y'] for s in d['segs'] if s['x0']<=x<s['x1']); a,b,r=P(x,y); g.line([a,b,a,b-40],fill=(255,90,90),width=3); g.polygon([(a,b-40),(a+20,b-32),(a,b-24)],fill=(255,90,90))
+for n,x in d['beats'].items():
+    a,_,r=P(x,0); g.line([a,r*rowh+8,a,r*rowh+rowh-60],fill=(120,120,170)); g.text((a+6,r*rowh+8),n.upper(),font=fb,fill=(255,255,255))
+g.text((30,rows*rowh-40),'yellow petal over bark  pink light only  brown shade only  blue lit by the firefly / his walking  green ground: two roads  green dots leaf pads  red flags',font=f,fill='white')
+im.save(sys.argv[2])

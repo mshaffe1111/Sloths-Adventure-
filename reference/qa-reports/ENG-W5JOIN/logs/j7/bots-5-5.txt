@@ -1,0 +1,31 @@
+{"id":"5-5","b":"kid","s":"normal","seed":1,"pass":true,"end":"shrine","rescues":0,"lives":0}
+{"id":"5-5","b":"kid","s":"normal","seed":2,"pass":true,"end":"shrine","rescues":0,"lives":0}
+{"id":"5-5","b":"kid","s":"normal","seed":3,"pass":true,"end":"shrine","rescues":0,"lives":0}
+{"id":"5-5","b":"adult","s":"normal","seed":1,"pass":true,"end":"shrine","rescues":0,"lives":0}
+{"id":"5-5","b":"adult","s":"normal","seed":2,"pass":true,"end":"shrine","rescues":0,"lives":0}
+{"id":"5-5","b":"adult","s":"normal","seed":3,"pass":true,"end":"shrine","rescues":0,"lives":0}
+{"id":"5-5","b":"child","s":"normal","seed":1,"pass":true,"end":"shrine","rescues":0,"lives":0}
+{"id":"5-5","b":"child","s":"normal","seed":2,"pass":true,"end":"shrine","rescues":0,"lives":0}
+{"id":"5-5","b":"child","s":"normal","seed":3,"pass":true,"end":"shrine","rescues":0,"lives":0}
+{"id":"5-5","b":"middle","s":"normal","seed":1,"pass":true,"end":"shrine","rescues":0,"lives":0}
+{"id":"5-5","b":"middle","s":"normal","seed":2,"pass":true,"end":"shrine","rescues":0,"lives":0}
+{"id":"5-5","b":"middle","s":"normal","seed":3,"pass":true,"end":"shrine","rescues":0,"lives":0}
+{"id":"5-5","b":"expert","s":"normal","seed":1,"pass":true,"end":"shrine","rescues":0,"lives":0}
+{"id":"5-5","b":"expert","s":"normal","seed":2,"pass":true,"end":"shrine","rescues":0,"lives":0}
+{"id":"5-5","b":"expert","s":"normal","seed":3,"pass":true,"end":"shrine","rescues":0,"lives":0}
+{"id":"5-5","b":"kid","s":"easy","seed":1,"pass":true,"end":"shrine","rescues":0,"lives":0}
+{"id":"5-5","b":"kid","s":"easy","seed":2,"pass":true,"end":"shrine","rescues":0,"lives":0}
+{"id":"5-5","b":"kid","s":"easy","seed":3,"pass":true,"end":"shrine","rescues":0,"lives":0}
+{"id":"5-5","b":"adult","s":"easy","seed":1,"pass":true,"end":"shrine","rescues":0,"lives":0}
+{"id":"5-5","b":"adult","s":"easy","seed":2,"pass":true,"end":"shrine","rescues":0,"lives":0}
+{"id":"5-5","b":"adult","s":"easy","seed":3,"pass":true,"end":"shrine","rescues":0,"lives":0}
+{"id":"5-5","b":"child","s":"easy","seed":1,"pass":true,"end":"shrine","rescues":0,"lives":0}
+{"id":"5-5","b":"child","s":"easy","seed":2,"pass":true,"end":"shrine","rescues":0,"lives":0}
+{"id":"5-5","b":"child","s":"easy","seed":3,"pass":true,"end":"shrine","rescues":0,"lives":0}
+{"id":"5-5","b":"middle","s":"easy","seed":1,"pass":true,"end":"shrine","rescues":0,"lives":0}
+{"id":"5-5","b":"middle","s":"easy","seed":2,"pass":true,"end":"shrine","rescues":0,"lives":0}
+{"id":"5-5","b":"middle","s":"easy","seed":3,"pass":true,"end":"shrine","rescues":0,"lives":0}
+5-5 expert easy 1 ERR Cannot read properties of undefined (reading 'setting')
+5-5 expert easy 2 ERR Cannot read properties of undefined (reading 'setting')
+5-5 expert easy 3 ERR Cannot read properties of undefined (reading 'setting')
+EXIT 0 (57 s)

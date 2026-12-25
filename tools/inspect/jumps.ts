@@ -15,7 +15,6 @@
  */
 import { PHYS, ASSIST, FORGIVE, airStep, secondJumpV, easeAssist, type AirBody } from '../../src/game/physics.ts';
 import { idleTime, isStatic } from '../../src/game/zones.ts';
-import { TEAPOT } from '../../src/game/w5Kit.ts';
 import { surfaceOf } from '../../src/game/stageMetrics.ts';
 import type { Platform } from '../../src/game/types.ts';
 import type { Route, Seg } from './route.ts';
@@ -324,7 +323,6 @@ function timingFor(stage: Stage, e: JumpEdge): Timing | null {
   }
   for (const r of stage.proto?.w4?.rocks ?? []) if (over(r.x - 40, r.x + 40) && r.land > lo && r.land < hi + 200) list.push({ what: 'falling rock', safe: Math.max(0, r.every - r.warn - 0.4), cycle: r.every });
   for (const v of stage.proto?.thorns ?? []) if (over(v.x - v.reach, v.x + v.reach)) list.push({ what: 'thorn vine', safe: v.sleep, cycle: v.sleep + v.stir + v.look });
-  for (const pot of stage.proto?.w5?.pots ?? []) if (over(pot.x - TEAPOT.half, pot.x + TEAPOT.half)) list.push({ what: 'teapot steam', safe: pot.idle, cycle: pot.idle + pot.warn + pot.puff });
   for (const w of stage.proto?.w4?.falls ?? []) if (w.surge && !w.plug && over(w.x, w.x + w.width)) list.push({ what: 'surging fall', safe: w.surge.quiet, cycle: w.surge.pour + w.surge.ease + w.surge.quiet });
   // an animal pacing the landing: the share of its walk it spends clear of the spot he lands on
   const land = e.dir === 1 ? e.to.x + Math.min(70, e.to.width / 2) : e.to.x + e.to.width - Math.min(70, e.to.width / 2);

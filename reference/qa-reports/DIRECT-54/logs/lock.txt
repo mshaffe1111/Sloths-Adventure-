@@ -1,0 +1,8 @@
+every stage as built, Normal and Easy (240 builds): ENG-W5JOIN J3 d5867ccb2 against 51cfbfd99; the lines that differ:
+129,130c129,130
+< 5-4 easy 8eb2ca5b8dc8
+< 5-4 normal b51a024c18f9
+---
+> 5-4 easy 8d783a7c4611
+> 5-4 normal dcb947c0d7e1
+stages that do not exist (ERR), the same on both: 36

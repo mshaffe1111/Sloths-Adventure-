@@ -9,6 +9,11 @@
 export interface PlateInfo {
   /** where the actors stand (share of the height) */
   ground: number;
+  /** the same on a phone held sideways, where it must stand higher over the words (a painting whose people sit low in it: everyone in it pinned) */
+  groundWide?: number;
+  /** whoever is painted INTO it, and where their face is (shares of the plate's scene, its 1024:572 bottom: left, right, top, bottom): held whole on
+   *  the screen as an actor's is (storyFaces.ts) */
+  faces?: ReadonlyArray<{ who: string; at: readonly [number, number, number, number] }>;
   /** what the picture is, for the scene notes */
   what: string;
   /** where its light falls from, a direction out of the picture toward it (the figures' rim light, storyArt.ts drawFigures) */
@@ -25,14 +30,14 @@ export const PLATES: Record<string, PlateInfo> = {
   'nest-night': { ground: 0.74, what: 'the same nest in the same storm, nobody on the branch (the singing-storm memory, the cub and Meeca in the nest)' },
   steps: { ground: 0.86, what: "the courtyard after the storm turns, the wet stone steps down from the tower's door (Pokey and Meeca sit on them)" },
   'nest-morning': { ground: 0.86, what: "Matt's sequel card: the misty morning branch, empty, a black thorn grown out of it with the scarf hanging from it (the sequel tag)" },
-  'storm-returns': { ground: 0.86, what: "Matt's sequel card: the storm comes back at night, Pokey asleep on his branch with the scarf trailing down (painted in: no actors over it)" },
+  'storm-returns': { ground: 0.86, faces: [{ who: 'Pokey', at: [0.635, 0.785, 0.115, 0.32] }], what: "Matt's sequel card: the storm comes back at night, Pokey asleep on his branch with the scarf trailing down (painted in: no actors over it)" },
   raft: { ground: 0.86, what: "World 2's riverbank village building Pokey's raft at village speed: logs lashed and waiting, rope, the stone hammer (repainted, hf-cutscenes)" },
-  gorge: { ground: 0.78, what: "World 4's misty gorge: Pokey hanging from the vine's end over the mist, Dot pulling at his claw (no floor: he hangs; hf-art-bosses, HF row 9)" },
+  gorge: { ground: 0.78, faces: [{ who: 'Pokey', at: [0.46, 0.625, 0.035, 0.29] }, { who: 'Dot', at: [0.375, 0.505, 0.375, 0.48] }], what: "World 4's misty gorge: Pokey hanging from the vine's end over the mist, Dot pulling at his claw (no floor: he hangs; hf-art-bosses, HF row 9)" },
   council: { ground: 0.84, what: 'the clearing with the council fire and the seats of the ten' },
   gates: { ground: 0.85, what: 'the fortress from the foot of the thousand steps: the gates standing open, ten green lights along the wall tops, rain and a lightning fork' },
   'grandma-door': { ground: 0.85, what: "Grandma's round door in the hollow of the great tree at dusk: lit window, lantern, a fern in a pot, the long path" },
   'grandma-door-empty': { ground: 0.85, what: "the same door after the storm: standing open, the window dark, an empty chair inside, dry leaves on the step" },
-  tea: { ground: 0.85, what: "the Queen's tea table: a long silk table, tiered cakes and cups, webs hung like chandeliers, violet light" },
+  'tea-four': { ground: 0.94, groundWide: 1.02, what: "tea at four, the head of the Queen's table: the carved chair, one full cup before it, her curtains and webs (5-10's arena painting under our own tea painting's canopy: tools/story-delivery/tea_at_four.py)" },
   cookhouse: { ground: 0.84, what: 'the fortress cookhouse: the black stove steaming, copper pots on the rafters, a pie and a ham on the long table' },
   ruins: { ground: 0.85, what: 'the council ruins: ten mossy stone seats in a ring round a cracked floor with a faint sigil, an eleventh plain chair apart with leaves on it' },
   village: { ground: 0.86, what: "the village the morning after the storm, with Lieutenant Pell's tailor shop and a tea table" },

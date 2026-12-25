@@ -347,7 +347,7 @@ export class GaitPiece implements StagePiece {
           case 'spared':
             F.flashes += 1;
             r.sparedAt = host.t;
-            sound.playRockWarn();
+            sound.playKnock();
             host.shake(SHAKE.spared);
             break;
           case 'stamp':

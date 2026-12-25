@@ -1,0 +1,3 @@
+upright one 5-1 x1: middle 24.8 p95 32.9 worst 69.5 | over 60: x22341 69.5; x31375 68.3
+upright 5-1: pictures unpacked on the main thread inside a frame: 1, 22 ms in all; off it or between frames: 5
+   f2315 x 22341 frame 69.5 ms: 22 ms 1796x840 | no picture came back in it

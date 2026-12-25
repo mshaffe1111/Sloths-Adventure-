@@ -1,0 +1,32 @@
+WHAT 5-8 COSTS: 8 plays, seeds 1-4, castBots' bots in the real engine
+
+== NORMAL ==
+1. STRAIGHT RUNS over 700 px (adult's cleanest play, seed 1, 152.5 s): 3, 28 s in all, 19% of the level  <- the rule: none but two named rests
+   x 1854 -> 2768 (y 1105 -> 1371): 905 px, 3.3 s; from jump over a drop to jump over a drop; in 3 of 4 plays
+   x 2924 -> 3719: 786 px, 3.2 s; from jump over a drop to jump over a drop; in 2 of 4 plays
+   x 22701 -> 26979 (y 908 -> 542): 4277 px, 21.9 s; from jump over a drop to the end; in 4 of 4 plays
+2. TRIES LOST a play (hearts + falls + put-backs), the median
+   kid       0 (0-1)  target 2 to 3: TOO EASY; got there with no put-past 4/4; where: x 17139-17139 100% (soft fall, set back 1)
+   adult     0 (0-0)  target 1: TOO EASY; got there with no put-past 4/4
+3. THE CRUX (kid and adult): x 17139-17139, 1 tries in 8 plays (soft fall, set back 1); 62% through the level  <- not in the last third; 3.5 s after the flag or the put-back
+WHAT 5-8 COSTS: 8 plays, seeds 5-8, castBots' bots in the real engine
+
+== NORMAL ==
+1. STRAIGHT RUNS over 700 px (adult's cleanest play, seed 8, 160.3 s): 3, 28 s in all, 17% of the level  <- the rule: none but two named rests
+   x 1845 -> 2757: 903 px, 3.4 s; from jump over a drop to jump over a drop; in 3 of 4 plays
+   x 2922 -> 3706: 775 px, 3.2 s; from jump over a drop to jump over a drop; in 3 of 4 plays
+   x 22699 -> 26976 (y 908 -> 541): 4277 px, 21.4 s; from jump over a drop to the end; in 4 of 4 plays
+2. TRIES LOST a play (hearts + falls + put-backs), the median
+   kid       0 (0-0)  target 2 to 3: TOO EASY; got there with no put-past 4/4
+   adult     0 (0-0)  target 1: TOO EASY; got there with no put-past 4/4
+3. THE CRUX: none. Nobody loses a try anywhere.
+WHAT 5-8 COSTS: 8 plays, seeds 9-12, castBots' bots in the real engine
+
+== NORMAL ==
+1. STRAIGHT RUNS over 700 px (adult's cleanest play, seed 11, 159.4 s): 2, 25 s in all, 16% of the level
+   x 1863 -> 2781 (y 1105 -> 1371): 1038 px, 5 s; from jump over a drop to jump over a drop; in 4 of 4 plays
+   x 22701 -> 26976 (y 908 -> 532): 4275 px, 20.4 s; from jump over a drop to the end; in 4 of 4 plays
+2. TRIES LOST a play (hearts + falls + put-backs), the median
+   kid       0 (0-1)  target 2 to 3: TOO EASY; got there with no put-past 4/4; where: x 17286-17286 100% (soft fall, set back 1)
+   adult     0 (0-0)  target 1: TOO EASY; got there with no put-past 4/4
+3. THE CRUX (kid and adult): x 17286-17286, 1 tries in 8 plays (soft fall, set back 1); 61% through the level  <- not in the last third; 5.3 s after the flag or the put-back

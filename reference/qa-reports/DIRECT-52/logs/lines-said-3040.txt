@@ -1,0 +1,10 @@
+up 8/8  read whole 8/8  (4.5 to 6 s)  x 1340 | I'd only sit for a minute.
+up 8/8  read whole 7/8  (3.5 to 5.9 s)  x 3040 | You'd be a chair. Forever.
+up 7/8  read whole 7/8  (0 to 4 s)  x 5560 | They're very quiet, for chairs.
+      kid normal upright played: dropped after 3.6 s at x 6169, up then: The wooden back is safe. The seat isn't.
+up 8/8  read whole 0/8  (1.5 to 1.5 s)  x 8130 | This one takes two. Jump, and jump again.
+up 4/4  read whole 4/4  (5.5 to 6.4 s)  x 16680 | Don't sit, don't eat, hands off, be rude!
+up 4/4  read whole 4/4  (4.5 to 4.5 s)  x 23969 | "The cakes are fresh." Oh no.
+up 8/8  read whole 6/8  (3.5 to 13.4 s)  aside L | I keep thinking about that table, set for two. A trap only needs one cup.
+up 4/4  read whole 2/4  (3.6 to 5.5 s)  x 16650 | Don't sit, don't eat, hands off, be rude!
+up 4/4  read whole 4/4  (4.5 to 4.5 s)  x 23650 | "The cakes are fresh." Oh no.

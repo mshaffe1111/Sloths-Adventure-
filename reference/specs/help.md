@@ -43,6 +43,9 @@ minutes with no help, one put-back every 9 s; on Normal put-backs cluster at the
 | 8 | A ghost Pokey shows the move once | Dot asks "Want me to show you?" Yes shows the ghost; No does nothing |
 | 12 | The step grows by itself: 70 px under a rise; on a gap, a 60 px wide pad at its middle. It stays for this run | Dot offers the step (60 px under a rise; on a 252-262 px gap a 60 px pad leaves two gaps of about 100 px, inside 143). Only a Yes grows it. After a No, Dot asks again once, 8 put-backs later, then never at that piece |
 
+- **World 5's hand-made levels (5-1 to 5-9): the first row at 2, not 3, both settings** (the lead, 2026-12-22). A fall there costs a
+  heart of his five, so by the third he is on two. Only Dot's words come sooner; every later row keeps its count. The level's own
+  data says it (`helpAt`, src/game/direct/lay.ts; the world's number is fallPrice.ts `WORLD_HELP_AT`). No other stage moves.
 - **At the tester's rate (9 s a put-back) Easy's last step lands at about 1 min 50 s**, against 22.5 minutes with nothing.
 - **What resets the count:** standing on the piece beyond (he passed), or the stage ending (cleared, left or restarted). **What
   does not:** a put-back, a pause, time passing, a refused offer, a help step already given.

@@ -21,6 +21,8 @@ const [stage, secs, out, startX, pace] = [process.argv[2], Number(process.argv[3
   await p.mouse.click(400, 200);
   await p.waitForTimeout(6000); // (the recorded set decodes)
   await p.evaluate((id) => window.__play(id), stage);
+  // (a big level takes longer than three seconds to come up: 6-3)
+  await p.waitForFunction(() => typeof window.__engine === 'function' && !!window.__engine()?.player, null, { timeout: 90000 });
   await p.waitForTimeout(3000);
   for (const t of ['Got it!', 'Continue', "Let's go!"]) {
     const x = p.getByText(t, { exact: true });

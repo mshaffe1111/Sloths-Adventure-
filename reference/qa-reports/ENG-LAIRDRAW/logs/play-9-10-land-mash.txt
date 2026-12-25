@@ -1,0 +1,47 @@
+9-10-land-mash-01-entrance at 0.0 s, boss 48/48, hearts 5, lives 3
+9-10-land-mash-02-roar-null--p1 at 0.3 s, boss 48/48, hearts 5, lives 3
+9-10-land-mash-03-idle-null--p1 at 0.7 s, boss 48/48, hearts 5, lives 3
+9-10-land-mash-04-tell-eruption--p1 at 1.5 s, boss 48/48, hearts 5, lives 3
+9-10-land-mash-05-rec-eruption-open-p1 at 2.8 s, boss 48/48, hearts 5, lives 3
+9-10-land-mash-06-idle-eruption--p1 at 4.1 s, boss 46/48, hearts 5, lives 3
+9-10-land-mash-07-tell-wingSweep--p1 at 5.2 s, boss 46/48, hearts 5, lives 3
+9-10-land-mash-08-act-wingSweep--p1 at 5.9 s, boss 46/48, hearts 4, lives 3
+9-10-land-mash-09-rec-wingSweep-open-p1 at 6.3 s, boss 46/48, hearts 4, lives 3
+9-10-land-mash-10-idle-wingSweep--p1 at 7.5 s, boss 44/48, hearts 4, lives 3
+9-10-land-mash-11-tell-fireBreath--p1 at 16.0 s, boss 40/48, hearts 1, lives 3
+9-10-land-mash-12-act-fireBreath--p1 at 17.0 s, boss 40/48, hearts 5, lives 2
+9-10-land-mash-13-rec-fireBreath-open-p1 at 18.2 s, boss 40/48, hearts 5, lives 2
+9-10-land-mash-14-idle-fireBreath--p1 at 19.7 s, boss 40/48, hearts 5, lives 2
+9-10-land-mash-15-stun-fireBreath-open-p1 at 24.9 s, boss 38/48, hearts 3, lives 2
+9-10-land-mash-16-roar-null--p2 at 44.4 s, boss 32/48, hearts 3, lives 1
+9-10-land-mash-17-idle-null--p2 at 45.8 s, boss 32/48, hearts 3, lives 1
+9-10-land-mash-18-tell-eruption--p2 at 46.8 s, boss 32/48, hearts 3, lives 1
+9-10-land-mash-19-rec-eruption-open-p2 at 48.0 s, boss 32/48, hearts 1, lives 1
+9-10-land-mash-20-idle-eruption--p2 at 49.3 s, boss 32/48, hearts 1, lives 1
+9-10-land-mash-21-tell-fireBreath--p2 at 50.4 s, boss 32/48, hearts 1, lives 1
+9-10-land-mash-22-stun-fireBreath-open-p2 at 51.2 s, boss 30/48, hearts 0, lives 0
+9-10-land-mash-23-idle-fireBreath--p2 at 52.4 s, boss 27/48, hearts 0, lives 0
+9-10-land-mash-24-act-fireBreath--p2 at 57.7 s, boss 25/48, hearts 0, lives 0
+9-10-land-mash-25-tell-wingSweep--p2 at 63.6 s, boss 21/48, hearts 0, lives 0
+9-10-land-mash-26-act-wingSweep--p2 at 64.2 s, boss 21/48, hearts 0, lives 0
+9-10-land-mash-27-rec-wingSweep-open-p2 at 64.6 s, boss 21/48, hearts 0, lives 0
+9-10-land-mash-28-idle-wingSweep--p2 at 65.8 s, boss 19/48, hearts 0, lives 0
+9-10-land-mash-29-roar-null--p3 at 72.6 s, boss 15/48, hearts 0, lives 0
+9-10-land-mash-30-idle-null--p3 at 74.0 s, boss 15/48, hearts 0, lives 0
+9-10-land-mash-31-tell-eruption--p3 at 75.0 s, boss 15/48, hearts 0, lives 0
+9-10-land-mash-32-rec-eruption-open-p3 at 76.2 s, boss 15/48, hearts 0, lives 0
+9-10-land-mash-33-idle-eruption--p3 at 77.5 s, boss 13/48, hearts 0, lives 0
+9-10-land-mash-34-tell-wingSweep--p3 at 78.2 s, boss 13/48, hearts 0, lives 0
+9-10-land-mash-35-act-wingSweep--p3 at 78.8 s, boss 13/48, hearts 0, lives 0
+9-10-land-mash-36-rec-wingSweep-open-p3 at 79.0 s, boss 11/48, hearts 0, lives 0
+9-10-land-mash-37-idle-wingSweep--p3 at 80.3 s, boss 11/48, hearts 0, lives 0
+9-10-land-mash-38-stun-wingSweep-open-p3 at 84.3 s, boss 7/48, hearts 0, lives 0
+9-10-land-mash-39-tell-fireBreath--p3 at 86.2 s, boss 7/48, hearts 0, lives 0
+9-10-land-mash-40-act-fireBreath--p3 at 87.2 s, boss 7/48, hearts 0, lives 0
+9-10-land-mash-41-rec-fireBreath-open-p3 at 88.4 s, boss 7/48, hearts 0, lives 0
+9-10-land-mash-42-stun-eruption-open-p3 at 90.8 s, boss 3/48, hearts 0, lives 0
+9-10-land-mash-43-idle-fireBreath--p3 at 96.4 s, boss 1/48, hearts 0, lives 0
+9-10-land-mash-44-beaten at 97.1 s, boss 0/48, hearts 0, lives 0
+9-10 land mash: WON in 97 s, lives 0; 3300 frames: gradients mean 0.15 max 4 (roar:null phase 1); blur max 0 (undefined); fills+strokes mean 1086 max 1643 (roar:null phase 1)
+   sites: engine.ts:430:17 0.13/f; bossEntrance_new.ts:118:19 0.01/f; lairArt_new.ts:232:20 0.01/f; lairArt_new.ts:117:18 0.01/f; bossArt.ts:303:19 0.00/f; gradCache.ts:22:11 0.00/f; bossArt.ts:1407:18 0.00/f; lairArt_new.ts:273:19 0.00/f; groundArt.ts:131:19 0.00/f
+EXIT 0

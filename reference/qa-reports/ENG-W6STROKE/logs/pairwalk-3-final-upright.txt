@@ -1,0 +1,4 @@
+none 6-83 upright {"frames":2090,"W":2300,"H":4240,"tall":true,"canvas":[780,1688]}
+patch 6-83 upright {"frames":2090,"W":2300,"H":4240,"tall":true,"canvas":[780,1688]}
+upright none 6-83 x1: middle 18.8 p95 30.4 worst 53.6 ms (2100 frames, every one drawn at 780x1688@q0) | over 33.4: 57 | over 50: 1 | over 85: 0 | to none: 1.000x middle, 1.000x p95
+upright patch 6-83 x1: middle 18 p95 29.8 worst 59.8 ms (2100 frames, every one drawn at 780x1688@q0) | over 33.4: 45 | over 50: 1 | over 85: 0 | to none: 0.957x middle, 0.980x p95

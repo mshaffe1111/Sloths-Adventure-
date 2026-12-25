@@ -12,6 +12,7 @@ import assert from 'node:assert/strict';
 import { KIT_FRAMES } from './kitAtlasData.ts';
 import { PROTO_FRAMES } from './protoAtlasData.ts';
 import type { Platform } from './types.ts';
+import { frameOfCopy } from './frameCopy.ts';
 
 interface Draw { src: string; x: number; y: number; w: number; h: number }
 const G = globalThis as unknown as Record<string, unknown>;
@@ -34,7 +35,12 @@ async function scene(w: number, ps: Platform[], t = 0): Promise<{ draws: Draw[];
   const draws: Draw[] = [];
   let chips = 0;
   const ctx = new Proxy({} as Record<string, unknown>, {
-    get: (_t, k) => k === 'drawImage' ? (im: { src?: string }, ...a: number[]) => { if (a.length === 8) draws.push({ src: String(im.src ?? ''), x: a[0], y: a[1], w: a[2], h: a[3] }); }
+    get: (_t, k) => k === 'drawImage' ? (im: { src?: string; width: number; height: number }, ...a: number[]) => {
+      if (a.length !== 8) return;
+      // (a small copy of one frame, frameCopy.ts, is traced to the frame it is of)
+      const of = frameOfCopy(im), kx = of ? of.f.w / im.width : 1, ky = of ? of.f.h / im.height : 1;
+      draws.push({ src: String((of ? (of.img as { src?: string }).src : im.src) ?? ''), x: (of?.f.x ?? 0) + a[0] * kx, y: (of?.f.y ?? 0) + a[1] * ky, w: a[2] * kx, h: a[3] * ky });
+    }
       : k === 'fillRect' ? () => { chips++; }
       : k === 'getTransform' ? undefined
       : String(k).startsWith('create') ? () => ({ addColorStop() {} }) : () => {},
@@ -65,7 +71,8 @@ test('a bough that breaks shows it at rest in World 5, by a picture of its own; 
     const own = w > 1 && !!KIT_FRAMES[w]?.branch, sheet = own ? `kits/w${w}` : 'props-atlas';
     const whole = own ? KIT_FRAMES[w]!.branch! : PROTO_FRAMES.branch, creak = own ? KIT_FRAMES[w]!.branchCreak! : PROTO_FRAMES.branchCreak;
     const a = (await scene(w, [solid])).draws, b = (await scene(w, [brk])).draws;
-    assert.ok(a.some((d) => inside(d, sheet, whole)) && !a.some((d) => d.src.includes('dry-bough')), `world ${w}: the solid bough is its whole picture`);
+    // (World 7's short ledges have pictures of their own length: shortSlab.test.ts)
+    assert.ok(a.some((d) => (w === 7 ? d.src.includes('short-slab') : inside(d, sheet, whole))) && !a.some((d) => d.src.includes('dry-bough')), `world ${w}: the solid bough is its whole picture`);
     if (w !== 5) {
       const key = (ds: Draw[]) => ds.map((d) => [d.src, d.x, d.y, d.w, d.h]);
       assert.deepEqual(key(b), key(a), `world ${w}: at rest as it always was`);
@@ -88,4 +95,24 @@ test('its crumbs drop when he lands and are gone before it breaks; its halves ar
   assert.equal(D.breaks({ type: 'fragile', art: 'kit', height: 24 }), false);
   assert.equal(D.breaks({ type: 'fragile', crumbleAfter: 0.85, height: 40 }), false);
   assert.equal(D.breaks({ type: 'solid', height: 24 }), false);
+});
+
+test('a broken bough over ground comes down on it and is gone; over an open drop it falls away as it did', () => {
+  A.setKitWorld(5);
+  const b = P(2, 500, 500, 160, 24, { style: 'branch', type: 'fragile', broken: true }), floor = P(1, 300, 700, 280, 600);
+  assert.deepEqual(A.landsOn(b, [b, floor]), [700, Infinity], 'the ground is under its left half alone');
+  assert.deepEqual(A.landsOn(b, [b, P(3, 400, 300, 400, 20)]), [Infinity, Infinity], 'nothing over it is under it');
+  const at = (since: number, land?: [number, number]) => {
+    const ys: number[] = [];
+    const ctx = new Proxy({}, { get: (_t, k) => (k === 'translate' ? (_x: number, y: number) => ys.push(y) : () => {}), set: () => true }) as unknown as CanvasRenderingContext2D;
+    A.drawBranchArt(ctx, b, 'snapped', since, land);
+    return ys;
+  };
+  for (let s = 0; s < 1.4; s += 1 / 30) {
+    const free = at(s), over = at(s, [700, Infinity]);
+    assert.equal(free.length, 2, `at ${s.toFixed(2)} s both fall`);
+    assert.equal(over.at(-1), free[1], 'the half over the drop as it was');
+    if (over.length === 2) assert.ok(over[0] <= 700, `at ${s.toFixed(2)} s the other is no deeper than the ground: ${over[0].toFixed(0)}`);
+    if (s > 0.9) assert.equal(over.length, 1, 'and it is gone');
+  }
 });

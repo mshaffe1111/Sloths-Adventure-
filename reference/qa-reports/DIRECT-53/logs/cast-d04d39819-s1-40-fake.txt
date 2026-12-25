@@ -1,0 +1,12 @@
+runs 360 shrine 360 pass 358 lives 63 rescued 3 under 120 s: 0 shortest 134.1 ends {'shrine': 360}
+easy adult shrine 40 / 40 pass 40 median s 136.7 shortest 134.1 lives 0 hits 0 rescues 0
+easy child shrine 40 / 40 pass 40 median s 221.2 shortest 198.8 lives 0 hits 0 rescues 0
+easy kid shrine 40 / 40 pass 40 median s 141.5 shortest 138.2 lives 0 hits 0 rescues 0
+easy middle shrine 40 / 40 pass 40 median s 171.9 shortest 164.5 lives 0 hits 0 rescues 0
+normal adult shrine 40 / 40 pass 40 median s 140.1 shortest 135.6 lives 0 hits 0 rescues 0
+normal child shrine 40 / 40 pass 40 median s 313.6 shortest 283.2 lives 45 hits 0 rescues 0
+normal expert shrine 40 / 40 pass 40 median s 168.3 shortest 152.2 lives 9 hits 0 rescues 0
+normal kid shrine 40 / 40 pass 38 median s 144.0 shortest 136.2 lives 2 hits 0 rescues 3
+normal middle shrine 40 / 40 pass 40 median s 186.9 shortest 175.9 lives 7 hits 0 rescues 0
+MISS kid normal 28 shrine lives 0 {} [17592] ['the same death 3 times']
+MISS kid normal 19 shrine lives 1 {'pit': 1} [9973, 9973] ['the same death 3 times', 'the same death 4 times']

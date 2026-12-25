@@ -15,13 +15,14 @@ import { stageSpec } from './stagePlan.ts';
 import { STAGE_PANELS } from './storyStage.ts';
 import { directStage } from './direct/registry.ts';
 import { layDirect, type Beat, type DirectLayout, type Floor, type Setting } from './direct/lay.ts';
-import { ARC_UP, C, DOOR, STRICT, FIND_49, LEVEL_49, LINE_IDS_49, LINES_49, MOVES, PANEL_49, SPAWN, START, TURN_SAY, ringY } from './direct/level49.ts';
+import { ARC_UP, C, DOOR, STRICT, FIND_49, LEVEL_49, LINE_IDS_49, LINES_49, MOVES, PANEL_49, SPAWN, LEAD, START, UNDER, TURN_SAY, ringY } from './direct/level49.ts';
 import { DOT_LINES } from './dotLinesData.ts';
 import { STAGE_LINES } from './pokeyJournal.ts';
 import { DOT_HINTS } from './finds.ts';
 import { stageLine } from './wayside.ts';
 import { validateStage } from './levelCheck.ts';
 import { spireKindFaults } from './spire/spireKinds.ts';
+import { LADDER } from './spire/spireClimb.ts';
 import { spireDoorFaults } from './spire/spireDoor.ts';
 import { circ, farness, stripU } from './spire/spire.ts';
 import { DOUBLE_RISE } from './physics.ts';
@@ -141,7 +142,7 @@ test('the design, in order: the foot, six rings each with its one move and its f
       for (const q of solid) if (q.x0 <= end && q.x1 > end) end = q.x1;
       const doorX = (st.spire!.doors ?? []).filter((d) => d.y === f.floor && d.x > f.x).map((d) => d.x);
       const mouth = Math.min(end, ...doorX, ...all(s, 'patience').filter((p) => p.floor === f.floor && p.x0 > f.x).map((p) => p.x0), ...all(s, 'gusts').filter((g) => g.floor === f.floor && g.x0 > f.x).map((g) => g.x0));
-      const ringEnd = k < 6 ? START[k + 1] - 60 : st.width;
+      const ringEnd = k < 6 ? START[k + 1] - LEAD + UNDER : st.width;
       if (doorX.includes(mouth) || (mouth === end && Math.abs(end - ringEnd) <= 1)) continue;
       assert.ok(mouth - f.x >= 80 && mouth - f.x <= 130, `${s}: the flag at ${f.x} stands ${mouth - f.x} px before its move's mouth at ${mouth} (80 to 130)`);
     }
@@ -231,7 +232,8 @@ test("no way round a move: a pillar where each ring starts and between each two 
       const f = all(s, 'floors').find((q) => q.y === v.top && !q.crumble && q.x0 - 30 <= v.x && q.x1 >= v.x);
       assert.ok(f, `${s}: the vine at ${v.x} comes out on no floor`);
     }
-    assert.ok(climbs.some((v) => v.x === her.x0 - 20 && v.top === ringY(7)), `${s}: the climb to her ledge`);
+    // (the climb to her ledge comes up at its near end, the ladder leaning wholly on its stone: ENG-SPIREFOOT 2)
+    assert.ok(climbs.some((v) => v.top === ringY(7) && v.x - LADDER.w / 2 >= her.x0 && v.x - her.x0 <= 60), `${s}: the climb to her ledge`);
   }
 });
 
@@ -314,6 +316,36 @@ test("the petals on the walk to the first door (ENG-49REDS): two arcs, each a ri
         if (hold) hold--;
       }
       assert.deepEqual(live().filter((c) => !c.collected).map((c) => c.x), [], `${s}: petals left behind`);
+    }
+  } finally {
+    setDifficulty('normal');
+  }
+});
+
+test('nobody gets on to a door\'s two walls, for between them is a shaft with no way out: leaps back left off the next ring, his leaf open, both settings (DIRECT-64, 12-24: live on Easy, 58 of 144 leaps at each of four doors)', () => {
+  try {
+    for (const s of SETTINGS) {
+      setDifficulty(s);
+      const walls = all(s, 'floors').filter((f) => !f.thin && f.x1 - f.x0 === MOVES.buttress.w && START.every((_, k) => f.y !== ringY(k))).sort((a, b) => a.x0 - b.x0);
+      assert.equal(walls.length, 10, `${s}: five doors, two walls each`);
+      let asked = 0;
+      for (let i = 1; i < walls.length; i += 2) {
+        const w = walls[i], next = START.findIndex((x) => x > w.x1), y = ringY(next), edge = Math.min(...ringFloors(s, next).map((f) => f.x0));
+        // (no leap goes 900 px: the last door's next floor is her ledge's, 1,000 away)
+        if (edge - w.x1 > 900) continue;
+        for (const off of [0, -8, -14]) for (const second of [16, 20, 22, 24]) {
+          const r = new RealPlay('4-9', 1);
+          r.stand(edge + 60, y); asked++;
+          let at = -1;
+          for (let n = 0; n < 160 && !(at >= 0 && r.p.grounded && n > at + 40); n++) {
+            if (at < 0 && r.p.x < edge + off) at = n;
+            const k = at < 0 ? -1 : n - at;
+            r.frame({ left: true, jump: k >= 0 && k !== second - 1, press: k === 0 || k === second });
+            assert.ok(!(r.p.grounded && r.p.x < w.x1 + 19 && r.p.y < y + 60), `${s}: a leap off ring ${next} (from ${off}, the second after ${second} frames) comes down on the wall at x ${w.x0}, y ${Math.round(r.p.y)}`);
+          }
+        }
+      }
+      assert.equal(asked, 48, `${s}: four doors asked`);
     }
   } finally {
     setDifficulty('normal');

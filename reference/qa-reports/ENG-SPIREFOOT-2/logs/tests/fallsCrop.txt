@@ -1,0 +1,23 @@
+TAP version 13
+# Subtest: a fall's bodies are drawn only between its box's top and foot (no tile part the clip would cut away)
+ok 1 - a fall's bodies are drawn only between its box's top and foot (no tile part the clip would cut away)
+  ---
+  duration_ms: 36.051347
+  type: 'test'
+  ...
+# Subtest: a fall's faded bodies are drawn whole: the picture's full width onto the body's whole rect
+ok 2 - a fall's faded bodies are drawn whole: the picture's full width onto the body's whole rect
+  ---
+  duration_ms: 6.359551
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 616.176131
+EXIT 0

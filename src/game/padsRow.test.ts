@@ -416,6 +416,24 @@ test('two lines on one moment, both their spots behind him as it comes (5-4\'s e
     });
   } finally { delete DIRECT_LEVELS['5-74']; }
 });
+test("a line on a moment, laid further on than the moment came: it is about its own spot, and goes to Dot with no moment (5-4's hum)", () => {
+  setDifficulty('normal');
+  const L = structuredClone(WEB_TOYS['5-74']('normal')), far = RING_ROW.bow + 300;
+  (L.beats[0].says ??= []).push({ x: 100, text: 'It bowed. Why did it bow?', story: 'Dot', on: 'bow' }, { x: far, text: "It knows where we're going.", story: 'Pokey', on: 'bow' });
+  DIRECT_LEVELS['5-74'] = { id: '5-74', layouts: [{ normal: L, easy: L }] };
+  try {
+    withFixtureConfig(threadFixtureLevel('5-74'), () => {
+      const sim = new RealPlay('5-74', 1), at: unknown[] = [], guide = sim.e.callbacks.onGuide;
+      sim.e.callbacks.onGuide = (text: string, s: number, passed: boolean | undefined, o: { moment?: unknown }) => { if (/^It (bowed|knows)/.test(text)) at.push(o.moment ?? null); guide(text, s, passed, o); };
+      sim.stand(RING_ROW.bow - 200, RING_ROW.up);
+      for (let f = 0; f < 30 * 8; f++) sim.frame({});
+      assert.deepEqual(at, [{ id: 'bow', x: RING_ROW.bow, y: RING_ROW.up }], 'the first is said as the moment comes; the other waits for its spot');
+      sim.stand(far + 5, RING_ROW.up);
+      for (let f = 0; f < 30; f++) sim.frame({});
+      assert.deepEqual(at[1], null, "with the moment's place on it, long off the screen, Dot's queue drops it the instant it comes");
+    });
+  } finally { delete DIRECT_LEVELS['5-74']; }
+});
 test('a lesson of World 5\'s own levels goes to Dot with its thing\'s place; dropped unshown, the next web teaches it', () => {
   {
     const L = structuredClone(WEB_TOYS['5-70']('normal'));
