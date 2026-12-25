@@ -1,11 +1,11 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8. Fri 12-25, 12:12 AM ET. SHUT DOWN FOR THE NIGHT.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8. Fri 12-25, 11:43 AM ET. RUNNING.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it; REPORTED = a helper said so. Every time comes from `date`.
 The lead's branch: `claude/practical-hopper-ddpvwh` (the only one this session may push). Helpers read RULES.md, cards and methods from `ccr-30301e37-pzupmq`.
 Everything before, with every hash and ruling: `reference/archive/status/2026-12-25-0012am.md`, and the pages it names.
 
 ## MATT'S WORDS THAT STEER
-- 12-24, 10:55 PM: "After the merge lets start ahutting down for tonight". DONE: every lane is closed, no lane look is set. Nothing starts until he writes.
+- 12-24, 10:55 PM: "After the merge lets start ahutting down for tonight". Done that night. 12-25, 11:38 AM: "Merry Christmas, Claude. Let's start up the project." Eighteen lanes woken 11:40 AM; lane look 55 at 12:15 PM; release cut-off 6 PM ET.
 - 12-23, 9:53 PM: "Let's push everything we can to GitHub." Finished work goes out as release PRs; he merges each ("Create a merge commit").
 - 12-24, 1:26 PM: "You can make these decisions. You don't have to ask me for this stuff." Names, wording, design: the lead's. Releases, first pictures, spending: his.
 - 12-24, 3:32 PM: "let's actually start working on World 8 and getting the prototypes down ... I will let you pick the best of all of them. And go from there."
@@ -15,7 +15,7 @@ Everything before, with every hash and ruling: `reference/archive/status/2026-12
 PR 101 merged 10:56 PM, main 3de665660b4a00b3aa6b3e8981693a67f6aa3e8f. Website LIVE 12:08 AM (32 of 32 jobs, gh-pages e6cb19ca6, deployment success). APK v0.10.24-69, sent to him in the chat. Test link renewed, version 1798171379-3bf2.
 Known faults in it, all told to Matt: 7-4 stutters about 1.3 s at each start; 4-8's monkeys see-through belly in five poses. Both cured for the next release.
 
-## MORNING, IN THIS ORDER, once Matt writes
+## TODAY, IN THIS ORDER (all sent 11:40 AM)
 1. ENG-W6A: joins 18, 19, 20, 21 (yes given), then the open suite and gates. ENG-LIGHT: build and checks of 116d7660e. DIRECT-63: whole suite and draw gate on b680349c5. DIRECT-59: its own order. ENG-W6MUD: rest of the monkeys. REL-52: 129a294ed (two long tests cut, twelve parts) to ENG-W6A.
 2. World 8: every toy branch merges main 3de665660 first (t-eng-w5f, t-direct-65, t-eng-w6basket have). Testers: 8-2 eae84e651, 8-9 bb275d5ee, 8-6 once merged, 8-5 cold.
 3. Ask Matt once, when he is at the prompt: 8-8's cat about $1, 8-7's hammock $0.57, 8-3's painting about $1.60.
