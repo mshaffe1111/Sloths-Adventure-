@@ -1,0 +1,17 @@
+# 8-2 "Night Blooms": the tree with its flower, painted (DIRECT-65, 12-25)
+`still-upright.jpg`, `still-sideways.jpg`: each awake and asleep. A picture, not the game: nothing of it is in the toy. $0, nothing made on Hugging Face. The boughs, flowers, tapir's bed and dotted lines lie at the level's own places and sizes; where he swims in the dream was chosen for the picture.
+
+| In the picture | Whose paint |
+|---|---|
+| the tree | World 8's great trunk (kits/w8.webp), its straight part, turned over every other time so that it meets itself; darkened awake, lilac asleep, by script |
+| the giant beside it (awake only) | the same trunk's lit side, then World 8's wood (ground/w8.webp), round into the dark |
+| boughs | World 8's bough; asleep the same one, pale |
+| flower and buds | the moonflower and its bud (w5moon), upside down, tinted pink, without its two leaves |
+| tapir | ART-W6's, dd09d9a39, reference/art/w8-tapir: asleep and swims-1 |
+| Pokey | the game's own (hero/journal-poses.webp) |
+| night | World 8's night backdrop |
+| clouds of the dream | World 8's bank of cloud (backdrops/w8-sky.webp), cut along its outline and tinted |
+| stems, slow stars, glow, dream's sky, dotted lines | drawn by script |
+
+Not shown, not known: how the turn from awake to asleep looks in paint; the frame time; a phone.
+To make it again: `python3 still.py <repo> <level82Layout's row as json> <folder of ART-W6's cut/> <out>`.
