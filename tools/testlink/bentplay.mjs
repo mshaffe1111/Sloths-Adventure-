@@ -1,7 +1,12 @@
 /**
- * THE BENT TREE'S PAGE (ENG-STEPFOOT; toy/BentToyApp.tsx), PLAYED WITH REAL TOUCHES by touch-sized Chromium in real time, both ways up:
- *   node tools/testlink/bentplay.mjs <out dir> [--way far|leaf|aim] [--shots 60,90,130]   (each a pull in css px, down and back at 45 degrees)
- * It serves tools/testlink/dist-toy-bent. A thumb walks him to the tree, then pulls and lets go, a picture at each full pull, in the air and where he came down.
+ * THE BENT TREES' PAGE (ENG-STEPFOOT; toy/BentToyApp.tsx), PLAYED WITH REAL TOUCHES by touch-sized Chromium in real time, both ways up:
+ *   node tools/testlink/bentplay.mjs <out dir> [--thumb late|child|wild|look] [--seed 1] [--easy]
+ * It serves tools/testlink/dist-toy-bent. Nobody is told the bend a ledge wants: each thumb learns from its own misses (short: more; long: less), as he does.
+ *   late   learns, sees the breath, and lets go 0.35 s after he meant to
+ *   child  its hand is 15 % off; it does not wait for the breath before it has missed twice on a tree
+ *   wild   never stops: a pull of any size, any way back, let go at once, and the next
+ *   look   the late one, with a picture of every pull, flight and landing
+ * Exit 1 when it is not done in 300 s, or an error came.
  */
 import fs from 'node:fs';
 import http from 'node:http';
@@ -10,7 +15,7 @@ import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const dist = path.join(path.dirname(fileURLToPath(import.meta.url)), 'dist-toy-bent'), out = process.argv[2], opt = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
-const way = opt('--way', 'leaf'), pulls = opt('--shots', '60,90,130').split(',').map(Number), NAMES = { far: 'The pull says how far', leaf: 'And a leaf where he let go', aim: 'How far, and which way' };
+const thumb = opt('--thumb', 'late'), easy = process.argv.includes('--easy');
 fs.mkdirSync(out, { recursive: true });
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2', '.mp3': 'audio/mpeg', '.webm': 'audio/webm' };
 const srv = http.createServer((q, r) => {
@@ -22,39 +27,65 @@ const srv = http.createServer((q, r) => {
 await new Promise((r) => srv.listen(0, '127.0.0.1', r));
 const url = `http://127.0.0.1:${srv.address().port}/`, b = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] });
 let bad = 0;
-for (const [n, W, H] of [['upright', 390, 844], ['sideways', 844, 390]]) {
-  const ctx = await b.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 1, isMobile: true, hasTouch: true }), page = await ctx.newPage(), errors = [];
+await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].map(async ([n, W, H]) => {
+  let seed = Number(opt('--seed', '1')) * 7919 + W;
+  const roll = () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; }, off = () => (roll() + roll() + roll() - 1.5) / 1.5;
+  const ctx = await b.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: thumb === 'look' ? 2 : 1, isMobile: true, hasTouch: true }), page = await ctx.newPage(), errors = [];
   page.on('pageerror', (e) => errors.push(e.message.slice(0, 200)));
   const c = await ctx.newCDPSession(page), send = (type, pts) => c.send('Input.dispatchTouchEvent', { type, touchPoints: pts });
-  const st = () => page.evaluate(() => { const e = window.__toy.engine(), q = e.pieces.find((z) => z.kind === 'bentTree'); return { t: e.gameTime, x: Math.round(e.player.x), y: Math.round(e.player.y), state: q.state, pull: q.pull, shots: q.shots, vw: Math.round(e.camera.viewportWidth), vx: Math.round(e.camera.x), done: !!document.querySelector('.ft-again') }; });
-  const until = async (f, s, what) => { for (const end = Date.now() + s * 1000; Date.now() < end; await page.waitForTimeout(10)) { const q = await st(); if (f(q)) return q; } throw new Error(`${what}: ${JSON.stringify(await st())}`); };
-  const shot = (k) => page.screenshot({ path: path.join(out, `${n}-${way}-${k}.jpg`), type: 'jpeg', quality: 84 });
+  const st = () => page.evaluate(() => { const e = window.__toy.engine(), q = e.pieces.find((z) => z.kind === 'bentTree'), r = q.at, i = q.rows.indexOf(r), m = !r ? null : q.rows[i + 1] ?? (r.goal && { x: (r.goal.x0 + r.goal.x1) / 2, floor: r.goal.floor }); return { t: e.gameTime, x: Math.round(e.player.x), y: Math.round(e.player.y), state: q.state, tree: i, breath: r?.breath ? q.breath({ t: e.gameTime }, r) : 0, dx: m ? m.x - r.x : 0, up: m ? r.floor - m.floor : 0, k: q.bend.k, shots: q.shots, misses: q.misses, smoke: !!q.smoke, zoom: e.zoom, sees: m ? (m.x - e.camera.x) * e.zoom > 0 && (m.x - e.camera.x) * e.zoom < innerWidth && (m.floor - e.camera.y) * e.zoom > 40 && (r.floor - e.camera.y) * e.zoom < innerHeight : true, done: !!document.querySelector('.ft-again') }; });
+  const until = async (f, s, what) => { for (const end = Date.now() + s * 1000; Date.now() < end; await page.waitForTimeout(12)) { const q = await st(); if (f(q)) return q; } throw new Error(`${what}: ${JSON.stringify(await st())}`); };
+  const shot = (k) => page.screenshot({ path: path.join(out, `${n}-${thumb}-${k}.jpg`), type: 'jpeg', quality: 84 });
+  const know = {}, zooms = [], says = [];
+  let unseen = 0, smoked = 0;
   try {
     await page.goto(url); await page.waitForFunction(() => window.__toy?.engine?.()?.pieces?.length, null, { timeout: 60000 });
-    await until((q) => q.t > 0.6, 30, 'the start');
-    if (way !== 'far') { await page.locator('.ft-chip').tap(); await page.getByRole('button', { name: NAMES[way], exact: true }).tap(); await until((q) => q.t < 1 || q.t > 0.6, 10, 'again'); await page.waitForTimeout(600); }
-    // (the walking thumb)
+    if (easy) { await page.locator('.ft-chip').tap(); await page.getByRole('button', { name: 'Normal', exact: true }).tap(); await page.waitForTimeout(500); }
+    const q0 = await until((q) => q.t > 0.6, 30, 'the start'); if (thumb === 'look') await shot('00-start');
     const at = { x: W * 0.3, y: H * 0.7, id: 1 };
     await send('touchStart', [at]);
     for (let k = 8; k <= 56; k += 8) await send('touchMove', [{ ...at, x: at.x + k }]);
     await until((q) => q.state === 'on', 6, 'to the tree'); await send('touchEnd', []);
-    await page.waitForTimeout(900); await shot('0-on');
+    await page.waitForTimeout(500);
     let i = 0;
-    for (const px of pulls) {
-      if ((await st()).state !== 'on') break;
-      const n0 = (await st()).shots.length, from = { x: W * 0.62, y: H * 0.5, id: 1 }, d = px / Math.SQRT2;
+    for (;;) {
+      const q = await until((z) => z.state === 'on' || z.state === 'off' || z.done, 12, 'the next tree');
+      if (q.done) break;
+      if (q.t - q0.t > 300) throw new Error('not done in 300 s');
+      if (q.state === 'off') { // (on some ledge without a tree under him, or the last: he waits, then walks to the nearest tree)
+        try { await until((z) => z.state !== 'off' || z.done, 2.5, 'a rest'); } catch { const near = await page.evaluate(() => { const e = window.__toy.engine(), t = e.pieces.find((z) => z.kind === 'bentTree'); return t.rows.filter((r) => Math.abs(r.floor - e.player.y) < 8).map((r) => r.x - e.player.x).sort((a, z) => Math.abs(a) - Math.abs(z))[0]; }); if (near === undefined) throw new Error(`no tree on his floor: ${q.x},${q.y}`); const d = Math.sign(near); await send('touchStart', [at]); for (let k = 8; k <= 56; k += 8) await send('touchMove', [{ ...at, x: at.x + d * k }]); await until((z) => z.state !== 'off', 6, 'walks to it'); await send('touchEnd', []); }
+        continue;
+      }
+      // (what it knows of this tree: too short under lo, too long over hi)
+      const w = (know[q.tree] ??= { lo: 0.1, hi: 1.5, want: 0.55 + 0.25 * Math.min(1, q.up / 400), n: 0 }), wild = thumb === 'wild', side = Math.sign(-q.dx);
+      const waits = !wild && !!Math.abs(q.dx) && (thumb !== 'child' || q.misses >= 2) && w.want > 1;
+      const hand = wild ? 0.2 + roll() * 1.1 : Math.min(1, w.want) * (thumb === 'child' ? 1 + off() * 0.15 : 1 + off() * 0.05), len = 20 + hand * 130, slope = wild ? roll() * 1.3 : 0.5 + off() * (thumb === 'child' ? 0.4 : 0.15);
+      const from = { x: W * (side < 0 ? 0.72 : 0.28), y: H * 0.42, id: 1 }, to = (u) => ({ ...from, x: from.x + side * (wild && roll() < 0.12 ? -1 : 1) * Math.cos(slope) * len * u, y: from.y + Math.sin(slope) * len * u });
+      const steps = wild ? 4 : 9;
       await send('touchStart', [from]);
-      for (let k = 1; k <= 10; k++) { await send('touchMove', [{ ...from, x: from.x - (d * k) / 10, y: from.y + (d * k) / 10 }]); await page.waitForTimeout(25); }
-      await page.waitForTimeout(350); await shot(`${++i}a-pulled-${px}`);
+      for (let k = 1; k <= steps; k++) { await send('touchMove', [to(k / steps)]); await page.waitForTimeout(wild ? 12 : 24); }
+      if (!wild) await page.waitForTimeout(150);
+      if (waits) { const need = Math.min(0.92, Math.max(0.35, (w.want - 1) / 0.45)); await until((z) => -side * z.breath >= need, 7, 'the breath'); await page.waitForTimeout(thumb === 'child' ? 120 + roll() * 300 : 350); }
+      const { base, footX } = await page.evaluate(() => { const r = window.__toy.engine().pieces.find((q) => q.kind === 'bentTree').at; return { base: r.floor, footX: r.x }; });
+      const z = await st(); zooms.push(z.zoom); if (!z.sees) unseen++; if (q.misses >= 3) smoked++;
+      if (thumb === 'look') await shot(`${String(++i).padStart(2, '0')}a-tree${q.tree + 1}-pulled`);
       await send('touchEnd', []);
-      await until((q) => q.state === 'flies', 3, 'thrown'); await page.waitForTimeout(330); await shot(`${i}b-flies`);
-      const q = await until((z) => z.shots.length > n0, 6, 'down'); await shot(`${i}c-down`);
-      const s = q.shots[n0]; console.log(`${n} ${way}: pulled ${px} px (bend ${s.k.toFixed(2)}): ${s.fell ? 'fell at' : 'stood at'} ${s.x} px; view ${q.vw} wide`);
-      await page.waitForTimeout(1300);
+      const n0 = q.shots.length;
+      if (thumb === 'look') { await until((y) => y.state === 'flies' || y.shots.length > n0, 3, 'thrown'); await page.waitForTimeout(300); await shot(`${String(i).padStart(2, '0')}b-flies`); }
+      // (what it sees of the flight: where he was as he came down past the ledge's height; never up there: not far enough)
+      let over = null, was = null;
+      const d = await until((y) => { if (y.state === 'flies') { const h = -(y.y - base), x = (y.x - footX) * Math.sign(q.dx); if (was && was.h >= q.up && h < q.up) over = x; was = { h }; } return y.shots.length > n0; }, 8, 'down'), s = d.shots[n0];
+      if (thumb === 'look') await shot(`${String(i).padStart(2, '0')}c-down`);
+      const made = !s.fell && Math.abs(s.y + q.up) < 8; w.n++;
+      says.push(`${q.tree + 1}:${s.k.toFixed(2)}${made ? '+' : s.fell ? '-' : '='}`);
+      if (!made && !wild) { const far = over !== null && over > Math.abs(q.dx); if (far) w.hi = Math.min(w.hi, s.k); else w.lo = Math.max(w.lo, s.k); if (w.hi - w.lo < 0.06) { w.lo = Math.max(0.1, w.lo - 0.2); w.hi = Math.min(1.5, w.hi + 0.2); } w.want = Math.min(1.36, far ? (w.lo + w.hi) / 2 : Math.max((w.lo + Math.min(w.hi, w.lo + 0.45)) / 2, w.lo + 0.1)); }
+      await page.waitForTimeout(wild ? 60 : 250);
     }
-    const q = await st(); console.log(`${n} ${way}: ${q.done ? 'done' : 'not done'}, at ${q.x}, ${q.state}`); await shot('9-end');
-  } catch (e) { bad++; console.log(`${n} FAIL ${e.message}`); await shot('fail'); }
+    const q = await st(); await shot('99-done');
+    console.log(`${n} ${thumb}${easy ? ' easy' : ''}: DONE in ${(q.t - q0.t).toFixed(0)} s, ${q.shots.length} throws, misses by tree ${Object.keys(know).map((k) => know[k].n - 1).join(' ')}; he is ${(84 * Math.min(...zooms)).toFixed(0)} px on the glass at the least; ledge or tree out of the picture as he lets go: ${unseen}; throws after three misses: ${smoked}`);
+    console.log(`   ${says.join(' ')}`);
+  } catch (e) { bad++; console.log(`${n} ${thumb} FAIL ${e.message}\n   ${says.join(' ')}`); await shot('fail'); }
   if (errors.length) { bad++; console.log(`${n} errors: ${errors.join(' | ')}`); }
   await ctx.close();
-}
+}));
 await b.close(); srv.close(); process.exit(bad ? 1 : 0);

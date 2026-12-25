@@ -1,7 +1,10 @@
 /**
  * bentTree — A TREE HE BENDS AND IS THROWN BY (ENG-STEPFOOT): a thumb pulls anywhere on the glass and the tree's tip, he on it, goes with the pull; it lifts, the
  * tree whips up straight and he flies the other way. Its one rule: TWICE AS FAR BENT IS TWICE AS FAR THROWN, always from the same place (the tip as the tree stands
- * straight), so all there is to say about a throw is how far it was bent, and to which side. No line of flight is drawn, ever. Pure numbers; pieces/bentTreePiece.ts runs it.
+ * straight) and at the tree's own slope, so all there is to say about a throw is how far it was bent, and to which side. No line of flight is drawn, ever.
+ * THE BREATH (a stage may have one) bends the trees too, and only the trees: out pushes them left, in draws them right. It adds to his pull, so the wind that blows
+ * against him throws him further than his thumb can; his flight it leaves alone, or a throw would have a second reason that nobody sees.
+ * Pure numbers; pieces/bentTreePiece.ts runs it.
  */
 import { PHYS } from './physics.ts';
 import type { ThumbReader } from './thumbs.ts';
@@ -9,53 +12,75 @@ import type { ThumbReader } from './thumbs.ts';
 export interface BentTreeRow {
   /** its foot */
   x: number; floor: number;
-  /** a throw from the full bend lands this far off on its own level (px) */
+  /** a throw from the thumb's full bend lands this far off on its own level (px) */
   far: number;
-  /** 'far': the pull says how far and to which side, and the throw's slope is the tree's own; 'aim': its direction is the throw's, too */
-  way?: 'far' | 'aim';
-  /** the place he let go stays marked: a leaf off the tip lies under it */
-  leaf?: true;
-  /** thrown onto here (px off its foot), the level is done (a stage that ends by itself) */
-  goal?: { x0: number; x1: number };
+  /** the mountain's breath is felt here */
+  breath?: true;
+  /** the floor he stands on by it (x0..x1): thrown onto that, he hops to the tree by himself */
+  ledge?: { x0: number; x1: number };
+  /** thrown onto here (world x), the level is done (a stage that ends by itself); `mouth`: it draws him in there first */
+  goal?: { x0: number; x1: number; floor: number; mouth?: number };
 }
 export const BENT = {
-  /** its height, tip to foot */ tall: 150,
-  /** css px of pull for the full bend; under `dead` the tree only sways, and nobody is thrown */ pull: 150, dead: 20,
-  /** the tip at the full bend: this far out and this far down, evenly all the way, so a little further bent is seen (px) */ out: 128, dip: 122,
-  /** the throw's slope over level ground (rad) */ slope: 1.0,
+  /** its height, tip to foot */ tall: 170,
+  /** css px of pull for the thumb's full bend; under `dead` the tree only sways, and nobody is thrown */ pull: 150, dead: 20,
+  /** the tip at the thumb's full bend: this far out and this far down, evenly all the way, so a little further bent is seen (px) */ out: 100, dip: 100,
+  /** the throw's slope (rad): steep, for he goes up a mountain, and a phone is held upright */ slope: 1.274,
   /** from let go to thrown (s) */ whip: 0.1,
   /** a finger down and up this soon that went nowhere is a tap (ms): nobody is thrown by it */ tap: 280,
 } as const;
+/** the breath (s): out, a still moment, in, a still moment; `adds`: at its height it bends a tree he holds by this much of his thumb's full bend, and one he does not by `sway` */
+export const BREATH = { out: 1.6, hold: 0.5, in: 1.6, adds: 0.45, sway: 0.24 } as const;
+export const BREATH_ROUND = BREATH.out + BREATH.in + 2 * BREATH.hold;
+/** the breath at t: 1 blowing out (to the left) at its height, -1 drawing in, 0 still */
+export function breathAt(t: number): number {
+  const u = ((t % BREATH_ROUND) + BREATH_ROUND) % BREATH_ROUND, hump = (v: number) => Math.sin(Math.PI * v) ** 0.8;
+  if (u < BREATH.out) return hump(u / BREATH.out);
+  const w = u - BREATH.out - BREATH.hold;
+  return w > 0 && w < BREATH.in ? -hump(w / BREATH.in) : 0;
+}
 
-export interface Pull { /** 0..1 of the full bend */ k: number; /** the side the tip goes to */ side: -1 | 1; /** the pull's own direction, the throw's reversed (rad, 0 to the right, down is up) */ turn: number }
+/** a tree's bend: how far (1: the thumb's full bend) and the side its tip is on */
+export interface Bend { k: number; side: -1 | 1 }
 /** what a pull of (dx, dy) css px says; null under the dead zone. Straight down bends it back from where he looks */
-export function pullOf(dx: number, dy: number, facing: 1 | -1): Pull | null {
+export function pullOf(dx: number, dy: number, facing: 1 | -1): Bend | null {
   const len = Math.hypot(dx, dy);
   if (len < BENT.dead) return null;
-  const side = Math.abs(dx) < 6 ? (-facing as -1 | 1) : dx < 0 ? -1 : 1;
-  return { k: Math.min(1, (len - BENT.dead) / (BENT.pull - BENT.dead)), side, turn: Math.atan2(dy, -dx) };
+  return { k: Math.min(1, (len - BENT.dead) / (BENT.pull - BENT.dead)), side: Math.abs(dx) < 6 ? (-facing as -1 | 1) : dx < 0 ? -1 : 1 };
 }
-/** the tip, bent `k` to `side` (from the foot) */
-export function tipAt(k: number, side: -1 | 1): { x: number; y: number } {
-  return { x: side * BENT.out * k, y: -BENT.tall + BENT.dip * k };
+/** a pull and the breath together: one bend */
+export function withBreath(p: Bend, breath: number): Bend {
+  const s = p.side * p.k - BREATH.adds * breath;
+  return { k: Math.abs(s), side: s < 0 ? -1 : 1 };
 }
-/** how far off a throw at (vx, vy up) comes down to a floor `down` px under where it began */
-export function landsAt(vx: number, up: number, down: number, dt = 1 / 120): number {
+/** the tip, bent (from the foot) */
+export function tipAt(b: Bend): { x: number; y: number } { return { x: b.side * BENT.out * b.k, y: -BENT.tall + BENT.dip * b.k }; }
+
+/** how far off a throw at (vx, vy up) comes down to a floor `down` px under where it began (over it: minus); null: it never gets up there */
+export function landsAt(vx: number, up: number, down: number, dt = 1 / 120): number | null {
   let x = 0, y = 0, vy = -up;
-  for (let i = 0; i < 1200; i++) { vy = Math.min(PHYS.maxFall, vy + (vy < 0 ? PHYS.gravUp : PHYS.gravDown) * dt); x += vx * dt; y += vy * dt; if (vy > 0 && y >= down) return x; }
-  return x;
+  for (let i = 0; i < 2400; i++) { vy = Math.min(PHYS.maxFall, vy + (vy < 0 ? PHYS.gravUp : PHYS.gravDown) * dt); x += vx * dt; y += vy * dt; if (vy > 0 && y >= down) return i && y - vy * dt <= down + 1 ? x : null; }
+  return null;
 }
-/** the speed that throws him `far` px at this slope, from the straight tip to the tree's own level */
-export function speedFor(far: number, slope: number): number {
+const SPEEDS = new Map<number, number>();
+/** the speed that throws him `far` px, from the straight tip to the tree's own level */
+export function speedFor(far: number): number {
+  const key = Math.round(far), was = SPEEDS.get(key);
+  if (was !== undefined) return was;
   let lo = 0, hi = 4000;
-  for (let i = 0; i < 40; i++) { const v = (lo + hi) / 2; if (landsAt(v * Math.cos(slope), v * Math.sin(slope), BENT.tall) < far) lo = v; else hi = v; }
+  for (let i = 0; i < 40; i++) { const v = (lo + hi) / 2; if ((landsAt(v * Math.cos(BENT.slope), v * Math.sin(BENT.slope), BENT.tall) ?? 0) < far) lo = v; else hi = v; }
+  SPEEDS.set(key, hi);
   return hi;
 }
-/** the throw a pull ends in */
-export function throwOf(row: BentTreeRow, p: Pull): { vx: number; up: number } {
-  if (row.way === 'aim') { const v = speedFor(row.far, BENT.slope) * Math.sqrt(p.k), a = Math.min(Math.PI - 0.05, Math.max(0.05, p.turn)); return { vx: Math.cos(a) * v, up: Math.sin(a) * v }; }
-  const v = speedFor(row.far * p.k, BENT.slope);
-  return { vx: -p.side * Math.cos(BENT.slope) * v, up: Math.sin(BENT.slope) * v };
+/** the throw a bend ends in */
+export function throwOf(row: BentTreeRow, b: Bend): { vx: number; up: number } {
+  const v = speedFor(row.far * b.k);
+  return { vx: -b.side * Math.cos(BENT.slope) * v, up: Math.sin(BENT.slope) * v };
+}
+/** the bend that throws him `dx` px off, onto a floor `up` px over the tree's own; null: none up to `most` */
+export function bendFor(row: BentTreeRow, dx: number, up: number, most = 1 + BREATH.adds): Bend | null {
+  for (let k = 0.05; k <= most + 1e-6; k += 0.01) { const t = throwOf(row, { k, side: -1 }), x = landsAt(t.vx, t.up, BENT.tall - up); if (x !== null && x >= Math.abs(dx)) return { k, side: dx > 0 ? -1 : 1 }; }
+  return null;
 }
 
 /** ONE THUMB PULLS, from wherever it lies; a second finger is not looked at */

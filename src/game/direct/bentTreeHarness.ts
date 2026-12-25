@@ -1,17 +1,56 @@
-/** THE BENT TREE on ten seconds of gray ground (ENG-STEPFOOT; bentTree.ts): one tree, two ledges, a drop between. `?fixture=bent`, and the toy's page. In no world's list */
+/**
+ * THE BENT TREES in gray (ENG-STEPFOOT; bentTree.ts): `?fixture=bent`, and the toy's page (toy/BentToyApp.tsx). In no world's list.
+ *   'first'  ten seconds of it: one tree, two ledges, a drop between
+ *   'level'  9-7's sketch: up the mountain from tree to tree, each ledge out of any jump's reach. How far; nearly all the way; then the mountain breathes; a ledge no thumb
+ *            alone can throw him to; one to the left, by the breath in; and the mouth it breathes through
+ */
 import type { DirectLayout, Setting } from './lay.ts';
+import type { BentTreeRow } from '../bentTree.ts';
 
 export const BENT_TOY = '9-81', BENT_WORDS = { name: 'The Bent Tree', description: 'Pull, and let go.' } as const;
 const F = 900;
 export const BENT_ROW = { floor: F, tree: 520, far: 580, near: { at: 215, w: 100 }, door: { at: 470, w: 130 } } as const;
-export function bentToyLayout(_s: Setting, way: string = 'leaf'): DirectLayout {
+/** each step: where the next tree stands (to the left: minus) and how much higher, and whether the breath is felt from there on */
+export const STEPS = [
+  { dx: 200, up: 260 }, // not all the way
+  { dx: 300, up: 260, breath: true }, // nearly all the way; and up there the mountain breathes
+  { dx: 250, up: 260, breath: true }, // any moment will do, each with its own pull
+  { dx: 310, up: 480, breath: true }, // no thumb alone
+  { dx: -310, up: 480, breath: true }, // the other way: now it is the breath in
+] as const;
+/** a tree's ledge: this far out to the side it is pulled to (the leaf that marks his last pull lies on it), this far to the other */
+export const LEDGE = { back: 158, front: 72 } as const;
+export const LEVEL = { far: 380, start: 520, foot: 2900, last: { dx: 330, up: 480, w: 230 } } as const;
+/** the sketch's trees, the ground up */
+export function bentLevelTrees(): BentTreeRow[] {
+  const L = LEVEL, rows: BentTreeRow[] = [{ x: L.start, floor: L.foot, far: L.far, ledge: { x0: L.start - 200, x1: L.start + 80 } }];
+  STEPS.forEach((s, i) => {
+    const b = rows[rows.length - 1], x = b.x + s.dx, on = (STEPS[i + 1] ?? L.last).dx > 0;
+    rows.push({ x, floor: b.floor - s.up, far: L.far, ledge: on ? { x0: x - LEDGE.back, x1: x + LEDGE.front } : { x0: x - LEDGE.front, x1: x + LEDGE.back }, ...('breath' in s ? { breath: true as const } : {}) });
+  });
+  const e = rows[rows.length - 1], x = e.x + L.last.dx;
+  e.goal = { x0: x - L.last.w / 2, x1: x + L.last.w / 2, floor: e.floor - L.last.up, mouth: x + L.last.w / 2 + 40 };
+  return rows;
+}
+export function bentToyLayout(_s: Setting, way: string = 'level'): DirectLayout {
+  if (way === 'level') {
+    const rows = bentLevelTrees(), g = rows[rows.length - 1].goal!, width = g.x1 + 500, stone = (x0: number, x1: number, y: number) => ({ x0, x1, y, thin: 44, style: 'moss_stone' as const });
+    return {
+      width, height: LEVEL.foot + 500, spawn: { x: 260, floor: LEVEL.foot }, exit: { x: width - 80, floor: g.floor }, gray: true, endsSelf: true,
+      beats: [{
+        name: 'from tree to tree', x0: 0, x1: width,
+        floors: [{ x0: 0, x1: rows[0].ledge!.x1, y: LEVEL.foot, style: 'moss_stone' }, ...rows.slice(1).map((r) => stone(r.ledge!.x0, r.ledge!.x1, r.floor)), stone(g.x0, width, g.floor)],
+        bentTrees: rows,
+      }],
+    };
+  }
   const T = BENT_ROW, ledge = (q: { at: number; w: number }) => ({ x0: T.tree + q.at - q.w / 2, x1: T.tree + q.at + q.w / 2, y: F, thin: 40, style: 'moss_stone' as const });
   return {
     width: 1700, height: 1400, spawn: { x: 330, floor: F }, exit: { x: 1640, floor: F }, gray: true, endsSelf: true,
     beats: [{
       name: 'one tree, two ledges', x0: 0, x1: 1700,
       floors: [{ x0: 0, x1: T.tree + 60, y: F, style: 'moss_stone' }, ledge(T.near), ledge(T.door), { x0: 1560, x1: 1700, y: F, style: 'moss_stone' }],
-      bentTrees: [{ x: T.tree, floor: F, far: T.far, way: way === 'aim' ? 'aim' : 'far', goal: { x0: T.door.at - T.door.w / 2 - 20, x1: T.door.at + T.door.w / 2 + 20 }, ...(way === 'leaf' ? { leaf: true as const } : {}) }],
+      bentTrees: [{ x: T.tree, floor: F, far: T.far, ledge: { x0: T.tree - 170, x1: T.tree + 60 }, goal: { x0: T.tree + T.door.at - T.door.w / 2 - 20, x1: T.tree + T.door.at + T.door.w / 2 + 20, floor: F } }],
     }],
   };
 }
