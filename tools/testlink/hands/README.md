@@ -22,3 +22,4 @@ It sees a pair lying side by side as one, gets behind it and rolls it; `OLD=1` l
 8-10, folder `w810`. Its page needs `#two` for round two: serve the built folder (`python3 -m http.server`) and give handplay.mjs the address with `#two`.
 `bat3.mjs <port> <name> <secs> <near px> <listen ms> <film s>` round one: thumb on till she is so near, off, listens, runs, jumps. `two.mjs <port> <name> <secs> <film s>` round two through the flowers.
 `look2.mjs` thumb on/off by a plan, with the log; `leap.mjs` a jump and when he lets go.
+`plain88.mjs <built folder>`: 8-8 in an ordinary browser, clock running, everybody put to bed: is Dot drawn at the end? (A picture not on the toy page's keep list is a clear pixel.)
