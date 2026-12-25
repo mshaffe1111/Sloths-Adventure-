@@ -1,0 +1,66 @@
+whole bank 1 thumb none   longest hold 3.3 falls 1 end 8s stands x -156 from edge; she: wait 296 -214
+whole bank 2 thumb none  NOT TAKEN longest hold 0.0 falls 17 end 40s in the air x 281 from edge; she: wait -621 -316
+whole bank 3 thumb none  NOT TAKEN longest hold 0.0 falls 0 end 40s stands x 3 from edge; she: wait -1543 -128
+whole bank 4 thumb none   longest hold 3.0 falls 1 end 8s stands x -150 from edge; she: wait 300 -128
+whole bank 5 thumb none   longest hold 11.6 falls 1 end 15s stands x -150 from edge; she: wait 110 -128
+whole bank 6 thumb none   longest hold 11.6 falls 1 end 15s stands x -150 from edge; she: wait 110 -128
+whole bank 7 thumb none   longest hold 11.5 falls 1 end 15s stands x -150 from edge; she: wait 110 -128
+whole bank 8 thumb none   longest hold 3.8 falls 1 end 9s stands x -150 from edge; she: wait 300 -128
+whole bank 9 thumb none  NOT TAKEN longest hold 0.0 falls 0 end 40s stands x 3 from edge; she: wait -1483 -128
+whole bank 1 thumb right  longest hold 3.3 falls 1 end 8s stands x -156 from edge; she: wait 296 -214
+whole bank 2 thumb right NOT TAKEN longest hold 0.0 falls 17 end 40s in the air x 281 from edge; she: wait -621 -316
+whole bank 3 thumb right NOT TAKEN longest hold 0.0 falls 0 end 40s stands x 3 from edge; she: wait -1543 -128
+whole bank 4 thumb right  longest hold 3.0 falls 1 end 8s stands x -150 from edge; she: wait 300 -128
+whole bank 5 thumb right  longest hold 11.6 falls 1 end 15s stands x -150 from edge; she: wait 110 -128
+whole bank 6 thumb right  longest hold 11.6 falls 1 end 15s stands x -150 from edge; she: wait 110 -128
+whole bank 7 thumb right  longest hold 11.5 falls 1 end 15s stands x -150 from edge; she: wait 110 -128
+whole bank 8 thumb right  longest hold 3.8 falls 1 end 9s stands x -150 from edge; she: wait 300 -128
+whole bank 9 thumb right NOT TAKEN longest hold 0.0 falls 0 end 40s stands x 3 from edge; she: wait -1483 -128
+whole bank 1 thumb left   longest hold 3.3 falls 1 end 8s stands x -156 from edge; she: wait 296 -214
+whole bank 2 thumb left  NOT TAKEN longest hold 0.0 falls 17 end 40s in the air x 281 from edge; she: wait -621 -316
+whole bank 3 thumb left  NOT TAKEN longest hold 0.0 falls 0 end 40s stands x 3 from edge; she: wait -1543 -128
+whole bank 4 thumb left   longest hold 3.0 falls 1 end 8s stands x -150 from edge; she: wait 300 -128
+whole bank 5 thumb left   longest hold 11.6 falls 1 end 15s stands x -150 from edge; she: wait 110 -128
+whole bank 6 thumb left   longest hold 11.6 falls 1 end 15s stands x -150 from edge; she: wait 110 -128
+whole bank 7 thumb left   longest hold 11.5 falls 1 end 15s stands x -150 from edge; she: wait 110 -128
+whole bank 8 thumb left   longest hold 3.8 falls 1 end 9s stands x -150 from edge; she: wait 300 -128
+whole bank 9 thumb left  NOT TAKEN longest hold 0.0 falls 0 end 40s stands x 3 from edge; she: wait -1483 -128
+along bank 1 thumb none   longest hold 0.5 falls 0 end 8s stands x -210 from edge; she: held -0 -124
+along bank 2 thumb none  NOT TAKEN longest hold 0.0 falls 0 end 40s stands x 5 from edge; she: wait -1545 -128
+along bank 3 thumb none  NOT TAKEN longest hold 0.0 falls 0 end 40s stands x -55 from edge; she: wait -2565 62
+along bank 1 thumb right  longest hold 3.3 falls 1 end 12s stands x 1030 from edge; she: held 0 -118
+along bank 2 thumb right NOT TAKEN longest hold 0.0 falls 0 end 40s stands x 5 from edge; she: wait -1545 -128
+along bank 3 thumb right NOT TAKEN longest hold 0.0 falls 0 end 40s stands x -55 from edge; she: wait -2565 62
+along bank 1 thumb left   longest hold 0.5 falls 0 end 8s stands x -840 from edge; she: held 19 -124
+along bank 2 thumb left  NOT TAKEN longest hold 0.0 falls 0 end 40s stands x 5 from edge; she: wait -1545 -128
+along bank 3 thumb left  NOT TAKEN longest hold 0.0 falls 0 end 40s stands x -55 from edge; she: wait -2565 62
+stairs bank 1 thumb none   longest hold 3.0 falls 1 end 8s stands x -150 from edge; she: wait 300 -128
+stairs bank 2 thumb none  NOT TAKEN longest hold 0.0 falls 0 end 40s stands x -25 from edge; she: wait -905 332
+stairs bank 1 thumb right  longest hold 3.0 falls 1 end 8s stands x -150 from edge; she: wait 300 -128
+stairs bank 2 thumb right NOT TAKEN longest hold 0.0 falls 0 end 40s stands x -25 from edge; she: wait -905 332
+stairs bank 1 thumb left   longest hold 3.0 falls 1 end 8s stands x -150 from edge; she: wait 300 -128
+stairs bank 2 thumb left  NOT TAKEN longest hold 0.0 falls 0 end 40s stands x -25 from edge; she: wait -905 332
+last bank 1 thumb none   longest hold 3.8 falls 1 end 8s stands x -150 from edge; she: wait 300 -128
+last bank 2 thumb none  NOT TAKEN longest hold 0.0 falls 0 end 40s stands x 3 from edge; she: wait -1483 -128
+last bank 1 thumb right  longest hold 3.8 falls 1 end 8s stands x -150 from edge; she: wait 300 -128
+last bank 2 thumb right NOT TAKEN longest hold 0.0 falls 0 end 40s stands x 3 from edge; she: wait -1483 -128
+last bank 1 thumb left   longest hold 3.8 falls 1 end 8s stands x -150 from edge; she: wait 300 -128
+last bank 2 thumb left  NOT TAKEN longest hold 0.0 falls 0 end 40s stands x 3 from edge; she: wait -1483 -128
+first bank 1 thumb none   longest hold 3.3 falls 1 end 8s stands x -156 from edge; she: wait 296 -214
+first bank 2 thumb none  NOT TAKEN longest hold 0.0 falls 0 end 40s stands x -25 from edge; she: wait -965 -24
+first bank 1 thumb right  longest hold 3.3 falls 1 end 8s stands x -156 from edge; she: wait 296 -214
+first bank 2 thumb right NOT TAKEN longest hold 0.0 falls 0 end 40s stands x -25 from edge; she: wait -965 -24
+first bank 1 thumb left   longest hold 3.3 falls 1 end 8s stands x -156 from edge; she: wait 296 -214
+first bank 2 thumb left  NOT TAKEN longest hold 0.0 falls 0 end 40s stands x -25 from edge; she: wait -965 -24
+light bank 1 thumb none   longest hold 11.6 falls 1 end 15s stands x -150 from edge; she: wait 110 -128
+light bank 2 thumb none   longest hold 10.6 falls 1 end 13s stands x -150 from edge; she: wait 110 -128
+light bank 3 thumb none   longest hold 11.2 falls 1 end 14s stands x -150 from edge; she: wait 110 -128
+light bank 4 thumb none  NOT TAKEN longest hold 0.0 falls 0 end 40s stands x -65 from edge; she: wait -3550 387
+light bank 1 thumb right  longest hold 11.6 falls 1 end 15s stands x -150 from edge; she: wait 110 -128
+light bank 2 thumb right  longest hold 10.6 falls 1 end 13s stands x -150 from edge; she: wait 110 -128
+light bank 3 thumb right  longest hold 11.2 falls 1 end 14s stands x -150 from edge; she: wait 110 -128
+light bank 4 thumb right NOT TAKEN longest hold 0.0 falls 0 end 40s stands x -65 from edge; she: wait -3550 387
+light bank 1 thumb left   longest hold 11.6 falls 1 end 15s stands x -150 from edge; she: wait 110 -128
+light bank 2 thumb left   longest hold 10.6 falls 1 end 13s stands x -150 from edge; she: wait 110 -128
+light bank 3 thumb left   longest hold 11.2 falls 1 end 14s stands x -150 from edge; she: wait 110 -128
+light bank 4 thumb left  NOT TAKEN longest hold 0.0 falls 0 end 40s stands x -65 from edge; she: wait -3550 387
