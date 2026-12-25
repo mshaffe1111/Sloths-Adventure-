@@ -1,0 +1,48 @@
+// READ-2's running hand for 8-4 (after one cold play by hand): the game's clock never waits for it. Real touches, both thumbs; it sees flowers LATE ms ago, feels itself at once.
+// node run84.mjs <out> <u|s> <normal|easy> <greedy|spare> [look ms: how long it stops to look on landing on a long bough on the way home] [late ms]
+import fs from 'node:fs'; import http from 'node:http'; import path from 'node:path'; import { createRequire } from 'node:module';
+const { chromium } = createRequire('/tmp/claude-0/s/006933365555/scratchpad/wt76/package.json')('playwright');
+const [out, shape, set, way, lookMs = '0', lateMs = '300'] = process.argv.slice(2), LOOK = +lookMs, LATE = +lateMs, dist = '/tmp/claude-0/s/006933365555/scratchpad/wt87/tools/testlink/dist-toy-w84level', [W, H] = shape === 's' ? [844, 390] : [390, 844]; fs.mkdirSync(out, { recursive: true });
+const TYPE = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.png': 'image/png', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
+const files = http.createServer((q, r) => { const f = path.join(dist, decodeURIComponent(q.url.split('?')[0]).replace(/\/$/, '/index.html')); if (!fs.existsSync(f)) { r.statusCode = 404; r.end(); return; } r.setHeader('content-type', TYPE[path.extname(f)] ?? 'application/octet-stream'); fs.createReadStream(f).pipe(r); }); await new Promise((ok) => files.listen(0, '127.0.0.1', ok));
+const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required'] }), ctx = await browser.newContext({ viewport: { width: W, height: H }, isMobile: true, hasTouch: true }), page = await ctx.newPage(); page.on('pageerror', (e) => log('PAGEERR ' + e.message.slice(0, 160)));
+const T0 = Date.UTC(2026, 0, 1, 12), STEP = 34, sleep = (ms) => new Promise((ok) => setTimeout(ok, ms)); let now = 0; const log = (m) => { const l = `${(now / 1000).toFixed(1)} ${m}`; console.log(l); fs.appendFileSync(path.join(out, 'run.log'), l + '\n'); };
+await page.clock.install({ time: T0 }); await page.clock.pauseAt(T0 + 1000); await page.goto(`http://127.0.0.1:${files.address().port}/index.html`);
+const boot = async () => { for (let i = 0; i < 400; i++) { await page.clock.runFor(34); await sleep(30); if (await page.evaluate(() => (window.__toy?.engine?.()?.gameTime ?? 0) > 0.05)) break; } }; await boot();
+const cdp = await ctx.newCDPSession(page), pts = new Map(), all = () => [...pts].map(([id, [x, y]]) => ({ id, x, y })), seen = []; let me;
+const eye = () => page.evaluate(() => { const e = window.__toy.engine(), p = e.player, z = e.pieces.find((q) => q.runs); return { x: p.x, y: p.y, g: p.grounded, hp: p.hp, r: z.runs.map((s) => ({ ph: s.phase, aw: s.awake, br: +s.breath.toFixed(2), tk: s.taken.map(Number), lift: s.lift, sits: s.sits, lost: [...s.lost], ln: s.homeAt })) }; });
+const roads = await page.evaluate(() => { const z = window.__toy.engine().pieces.find((q) => q.runs); return { plat: z.stage.platforms.filter((q) => q.style === 'branch').map((q) => [q.x, q.y, q.width ?? q.w]), rows: z.rows.map((r) => ({ door: r.door, bed: r.bed, foot: r.foot, turns: !!r.turns, fl: r.flowers.map((f) => ({ x: f.x, floor: f.floor, kind: f.kind, cold: !!f.cold })) })) }; });
+let lost0 = '0,0', ph0 = '';
+const tick = async () => { await page.clock.runFor(STEP); now += STEP; me = await eye(); seen.push([now, me]); if (seen.length > 60) seen.shift(); const l = me.r.map((q) => q.lost).join('|'); if (l !== lost0) { log(`LOST ${l} at ${Math.round(me.x)},${Math.round(me.y)} (${me.r.map((q) => q.ph)})`); lost0 = l; } const p = me.r.map((q) => q.ph).join(','); if (p !== ph0) { log(`phase ${p}`); ph0 = p; } if (Math.floor(now / 250) !== Math.floor((now - STEP) / 250)) await page.screenshot({ type: 'jpeg', quality: 70, path: path.join(out, `f${(now / 1000).toFixed(2).padStart(6, '0')}.jpg`) }); if (now > 480000) throw new Error('too long'); };
+const old = (ms = LATE) => { for (let i = seen.length - 1; i >= 0; i--) if (seen[i][0] <= now - ms) return seen[i][1]; return seen[0][1]; }, wait = async (ms) => { for (let t = 0; t < ms; t += STEP) await tick(); };
+const send = (type, touchPoints) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints }), down = async (id, x, y) => { pts.set(id, [x, y]); await send('touchStart', all()); }, mv = async (id, dx, dy) => { const p = pts.get(id); pts.set(id, [p[0] + dx, p[1] + dy]); await send('touchMove', all()); }, up = async (id) => { const p = pts.get(id); if (!p) return; pts.delete(id); await send('touchEnd', [{ id, x: p[0], y: p[1] }]); };
+const L = [W * 0.25, H * 0.78], R = [W * 0.75, H * 0.78]; let lean = 0; const go = async (d) => { if (d === lean) return; if (lean) await up(1); lean = d; if (d) { await down(1, ...L); await mv(1, 22 * d, 0); await tick(); await mv(1, 22 * d, 0); } }, flick = async (hold = 200) => { await down(2, ...R); await mv(2, 0, -32); await tick(); await mv(2, 0, -32); await wait(hold); await up(2); };
+const tapAt = async (x, y) => { await down(5, x, y); await wait(68); await up(5); await wait(400); };
+if (set === 'easy') { await tick(); await tapAt(30, 30); await page.screenshot({ path: path.join(out, 'menu.png') }); const spot = await page.evaluate(() => { const b = [...document.querySelectorAll('button')].find((q) => /^Normal$/.test(q.textContent.trim())); if (!b) return null; const r = b.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2, b.textContent]; }); log(`menu: ${JSON.stringify(spot)}`); if (spot) { await tapAt(spot[0], spot[1]); await boot(); await wait(600); log('easy is ' + (await page.evaluate(() => window.__toy.engine().pieces.find((q) => q.runs).easy))); } }
+const main = roads.plat.filter((q) => q[1] >= 2030 && q[1] <= 2350 && !(q[0] === 1725)), on = (x, y) => roads.plat.find((q) => x >= q[0] - 12 && x <= q[0] + q[2] + 12 && Math.abs(y - q[1]) < 6);
+const next = (P, d) => main.filter((q) => (d > 0 ? q[0] > P[0] + P[2] - 30 : q[0] + q[2] < P[0] + 30)).sort((a, b) => (d > 0 ? a[0] - b[0] : b[0] - a[0]))[0];
+const row = () => (me.r[0].ph !== 'done' && me.r[0].ph !== undefined && !(me.r[1].ph !== 'before') ? 0 : 1);
+let looked = null, sum = 0; const lostSum = () => me.r.reduce((a, q) => a + q.lost[0] + q.lost[1], 0);
+/** one step of the way toward x: runs, leaps, takes what lies there; gives back when something changed */
+async function step(d, target) {
+  if (lostSum() !== sum) { sum = lostSum(); looked = null; await go(0); await up(2); await wait(500); return; } const k = row(), q = me.r[k], R0 = roads.rows[k];
+  if (q.lift >= 0) { await go(0); if (old(100).r[k].sits && me.r[k].sits) { await flick(100); await wait(170); } else await tick(); return; }
+  if (!me.g) { await tick(); return; }
+  const P = on(me.x, me.y); if (!P) { await tick(); return; }
+  if (LOOK && q.ph === 'home' && P[2] > 500 && looked !== P[0]) { looked = P[0]; await go(0); await wait(LOOK); return; }
+  if (q.ph === 'out') { const f = R0.fl.map((z, i) => ({ ...z, i })).find((z) => z.kind !== 'old' && Math.abs(z.floor - me.y) < 8 && (z.x - me.x) * d > -20 && Math.abs(z.x - me.x) < 60 && (z.cold ? q.tk[z.i] : !q.tk[z.i]) && (way === 'greedy' || z.cold || R0.turns || q.aw <= 2)); if (f && !(tried.get(f.i + k * 100) > 2)) { tried.set(f.i + k * 100, (tried.get(f.i + k * 100) ?? 0) + 1); while (me.g && Math.abs(f.x - me.x) > 14 && me.r[k].ph === 'out') { await go(Math.sign(f.x - me.x)); await tick(); } await go(0); await wait(100); await flick(180); if (f.kind === 'high') { await wait(60); await flick(200); } while (!me.g) await tick(); await wait(100); return; } }
+  const edge = d > 0 ? P[0] + P[2] - me.x : me.x - P[0], N = next(P, d);
+  if ((target - me.x) * d < 12) { await go(0); return; }
+  await go(d); if (N && edge < 34) { const rise = P[1] - N[1]; await flick(rise > 20 ? 180 : 330); if (rise > 20) { await wait(60); await flick(260); } const inX = d > 0 ? N[0] + 45 : N[0] + N[2] - 45; for (let i = 0; i < 60 && !me.g && (inX - me.x) * d > 0; i++) await tick(); await go(0); for (let i = 0; i < 60 && !me.g; i++) await tick(); return; }
+  await tick();
+}
+const tried = new Map(), climb = async (x, top) => { for (let n = 0; n < 6; n++) { while (Math.abs(x - me.x) > 10) { await go(Math.sign(x - me.x)); await tick(); } await go(0); await wait(100); await down(2, ...R); await mv(2, 0, -32); await tick(); await mv(2, 0, -32); for (let i = 0; i < 130 && !(me.y <= top + 2 && me.g); i++) await tick(); await up(2); await wait(150); if (Math.abs(me.y - top) < 6) return true; } log(`climb ${x} failed at ${Math.round(me.x)},${Math.round(me.y)}`); return false; };
+try {
+  await tick(); log(`${shape} ${set} ${way} look ${LOOK} late ${LATE}`);
+  const until = async (d, x, fn) => { while (!fn()) await step(d, x); };
+  await until(1, 14246, () => me.r[0].ph === 'home'); await until(-1, 10880, () => me.r[0].ph === 'done'); log('first firefly home');
+  await until(-1, 300, () => me.g && me.y === 2200 && me.x < 330); log('at the trunk'); await climb(290, 1800); if (way === 'greedy') { await go(1); while (me.x < 380) await tick(); await go(0); await flick(180); while (!me.g && me.y > 1700) await tick(); } await climb(435, 1400); await climb(292, 1000); log('in the crown');
+  await go(1); while (me.x < 400) await tick(); await go(0); while (me.r[1].ph !== 'home') await tick(); await wait(500); log('the way home begins');
+  await until(1, 10880, () => me.r[1].ph === 'done'); log(`HOME. lost ${me.r.map((q) => q.lost).join('|')} hearts ${me.hp}`); await go(0); await wait(15000);
+} catch (e) { log(`ERR ${e.message.slice(0, 200)} at ${Math.round(me?.x)},${Math.round(me?.y)}`); }
+await browser.close(); process.exit(0);
