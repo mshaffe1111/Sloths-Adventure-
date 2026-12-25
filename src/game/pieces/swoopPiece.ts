@@ -27,7 +27,7 @@ export class AnyFinger implements ThumbReader {
 const BACK = { lies: 0.42, flies: 0.75, over: 150 } as const;
 /** missed the last bed he is up again at once, under 3 s from leap to leap: eyes on him, lying there and thrown back in no more than this (s); and sailing on this near the gap's far edge or beyond (px)
  *  he can no longer come down in it: a gust has him back */
-const AGAIN = { stare: 0.15, lies: 0.1, flies: 0.35, past: -8 } as const;
+const AGAIN = { stare: 0.15, lies: 0.1, flies: 0.35, past: -8, enough: 3 } as const;
 /** woken: their eyes are on him this long before they shove him off, and shut again after this long more (s) */
 const AWAKE = { stare: 0.7, shut: 1.5 } as const;
 /** this far over a crown's edge he still has hold of it (px); down gently within this of it, the leaves give and he rolls onto it (px, and so far in, px) */
@@ -67,7 +67,7 @@ export class SwoopPiece implements StagePiece {
   private up = NaN;
   readonly f: Flight;
   /** what happened, and when (game time): for the tests and the toy's play log */
-  readonly log: Array<{ what: SwoopEvent['what'] | 'woke'; v: number; t: number; x: number; y: number }> = [];
+  readonly log: Array<{ what: SwoopEvent['what'] | 'woke' | 'gust'; v: number; t: number; x: number; y: number }> = [];
   /** the crest he has come to, tries lost, and is he done (his thumbs his own again) */
   crest = 0;
   lost = 0;
@@ -121,7 +121,9 @@ export class SwoopPiece implements StagePiece {
       if (f.x < c.x - (must || f.mode === 'perch' ? c.flat[0] + EDGE : 20) || (must && f.mode !== 'perch')) break;
       this.crest = i; this.missed = 0; host.respawnAt(c.x, c.y);
     }
-    if (!this.back && this.nearBy() && f.mode !== 'dive' && f.mode !== 'settle' && f.mode !== 'perch' && f.x > this.past) this.fall(host, true);
+    if (!this.back && this.nearBy() && f.mode !== 'dive' && f.mode !== 'settle' && f.mode !== 'perch' && f.x > this.past) { this.log.push({ what: 'gust', v: 0, t: host.t, x: f.x, y: f.y }); this.fall(host, true); }
+    // (nobody hangs there for ever: missed the last gap this often, and he need not even let go: over the middle of it the leaf sets him down)
+    if (!this.back && this.nearBy() && this.missed >= AGAIN.enough && (f.mode === 'glide' || f.mode === 'rise') && f.x > this.past - 70) f.mode = 'settle';
     // ── how he lies in the air, and how far the leaf is open
     if (!this.back) this.rig.step(dt, f, null);
     { const c = this.crests[this.crests.length - 2]; if (this.way && Number.isNaN(this.up) && this.crest >= this.crests.length - 3 && f.x > c.x - c.flat[0] - 110) this.up = host.t; }

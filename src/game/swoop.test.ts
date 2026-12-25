@@ -90,6 +90,13 @@ test('never blind, the phone turned or not: who sleeps in a dip or on a crown an
   }
 });
 
+test('the last bed: who has rested on the last crest gets down on it, every hand, one more try at most in the middle; and a thumb that never lets go there is set down after three', () => {
+  for (const o of Object.values(PEOPLE)) { const all = Array.from({ length: 40 }, (_, i) => flyWith(WHOLE, person(o, i + 1), 200)); assert.ok(all.every((f) => f.done), 'somebody never gets down'); assert.ok(all.reduce((a, f) => a + f.fell[WHOLE.waves.length], 0) <= all.length, 'more than one try each'); }
+  const q = new SwoopPiece(WHOLE), host = hostAt(), c = q.crests[q.crests.length - 2]; q.crest = q.crests.length - 2; q.step(DT, host); Object.assign(q.f, { mode: 'perch', x: c.x, y: c.y, rested: true });
+  while (host.t < 30 && q.crest < q.crests.length - 1) { if (q.f.mode === 'perch' && q.f.stale) q.thumb.up(1); else q.thumb.down(1); host.t += DT; q.step(DT, host); }
+  assert.ok(q.crest === q.crests.length - 1 && q.lost === 3, `crest ${q.crest}, lost ${q.lost}`);
+});
+
 test('a tenth of a second costs a little: on every wave he may open for nearly a quarter of a second and more, wherever he let go', () => {
   SIX.waves.forEach((_, i) => { for (const fold of [-10, 30, 60, 100, 140]) { const w = windowOf(SIX, i, fold); assert.ok(w.last - w.first >= 0.19, `wave ${i + 1}, folded ${fold} px past the edge: ${(w.last - w.first).toFixed(2)} s`); } });
 });

@@ -23,8 +23,10 @@ export function person(o: Person, seed: number, follows = false): Hand {
     const f = q.f, c = q.crests;
     if (q.lost !== lost) {
       lost = q.lost;
-      const e = [...q.log].reverse().find((k) => k.what === 'thump' || k.what === 'flank' || k.what === 'soft' || k.what === 'woke')!, on = c.findIndex((k) => e.x > k.x - k.flat[0] - 40 && e.x < k.x + k.flat[1] + 40);
-      if (on >= 0 && c[on].land) { const b = bed(c[on]); if (e.what === 'thump') flare += 12 + r() * 15; else off += (c[on].x + (b[0] + b[1]) / 2 - e.x) * 0.6; }
+      const e = [...q.log].reverse().find((k) => k.what === 'thump' || k.what === 'flank' || k.what === 'soft' || k.what === 'woke' || k.what === 'gust')!, on = c.findIndex((k) => e.x > k.x - k.flat[0] - 40 && e.x < k.x + k.flat[1] + 40);
+      // (sailed on past the gap and taken back: sooner, then)
+      if (e.what === 'gust') off -= 35 + r() * 20;
+      else if (on >= 0 && c[on].land) { const b = bed(c[on]); if (e.what === 'thump') flare += 12 + r() * 15; else off += (c[on].x + (b[0] + b[1]) / 2 - e.x) * 0.6; }
       else if (e.what === 'thump' || e.what === 'woke') left += 0.04 + r() * 0.05; else left -= 0.03 + r() * 0.04;
     }
     if (f.mode === 'perch' || f.mode === 'down') { seen.length = 0; due = -1; folded = q.crest - 1; if (f.mode === 'down' || f.stale) { down = false; wait = t + 0.35; } else if (t > wait) down = true; return down; }
