@@ -90,6 +90,40 @@ for (const s of S) test(`${s}: in the game: he hops, he is slower, he sits, he g
 
 test('a lost life takes his heat away', () => { const { sim, piece } = toy('normal'); sim.stand(T.hot[1].x0 + 60, F[0].y + T.hot[1].y); sim.wait(1.5); assert.ok(piece.run.heat > 0.3); piece.respawn(); assert.equal(piece.run.heat, 0); });
 
+// ── what other pieces say and ask (HeatDoor): a piece that is asked each step, before the heat piece or after it
+type Host = Parameters<HeatPiece['step']>[1];
+const said = (s: Setting, first: boolean, step: (h: Host) => void) => { const q = toy(s), all = q.sim.e.pieces as unknown[]; all[first ? 'unshift' : 'push']({ kind: 'says', layers: [], step: (_dt: number, h: Host) => step(h) }); return q; };
+const Y = T.floors[0].y;
+for (const first of [true, false]) test(`said by a piece that steps ${first ? 'before' : 'after'} it: ground is hot while it is said and cool the moment it is not; it moves, and the heat goes with it`, () => {
+  let at: number | null = 300;
+  const { sim, piece } = said('normal', first, (h) => { if (at !== null) h.heat!()!.hotNow(at - 60, at + 60, Y); });
+  sim.stand(300, Y); sim.wait(1);
+  assert.ok(piece.hot && piece.heat > 0.2, `${piece.heat}`); assert.ok(piece.isHot(350, Y) && !piece.isHot(400, Y));
+  at = 460; sim.frame({}); sim.frame({});
+  assert.equal(piece.heat, 0, 'it has gone by: he is cool'); assert.ok(piece.isHot(460, Y) && !piece.isHot(300, Y));
+  at = 300; sim.wait(3.2); assert.ok(piece.sits); at = null; sim.frame({}); sim.frame({});
+  assert.ok(!piece.sits && piece.heat === 0 && !piece.isHot(300, Y), 'said no more, it is gone');
+});
+test('a shade that grows cools the ground as far as it has come, and him; a coat of mud cools him wherever he stands, and not the ground', () => {
+  const hot = T.hot[1], x = hot.x0 + 120; let w = 0, mud = false;
+  const { sim, piece } = said('normal', false, (h) => { const d = h.heat!()!; if (w) d.coolNow(x + 40 - w / 2, x + 40 + w / 2, hot.y); if (mud) d.coolHim(); });
+  sim.stand(x, hot.y); sim.wait(1.5); assert.ok(piece.heat > 0.4 && piece.isHot(x + 40, hot.y));
+  w = 40; sim.frame({}); sim.frame({}); assert.ok(!piece.isHot(x + 40, hot.y) && piece.isHot(x, hot.y) && piece.heat > 0.4, 'not at him yet');
+  w = 140; sim.frame({}); sim.frame({}); assert.equal(piece.heat, 0); assert.ok(!piece.isHot(x, hot.y));
+  w = 0; sim.wait(1); assert.ok(piece.heat > 0.2); mud = true; sim.frame({}); sim.frame({}); assert.equal(piece.heat, 0); assert.ok(piece.isHot(x, hot.y), 'the ground is as hot as ever');
+  mud = false; sim.wait(1); assert.ok(piece.heat > 0.2);
+});
+test('a put-back leaves nothing said; a level that lays none may say `hot: []`; one that says nothing has no heat at all', () => {
+  const q = toy('normal'); q.piece.hotNow(0, 900, Y); q.piece.coolNow(0, 900, Y); q.piece.respawn(); q.sim.stand(300, Y); q.sim.frame({}); assert.ok(!q.piece.isHot(300, Y));
+  const with_ = (hot: [] | undefined) => chairToy(HEAT_TOY, (s) => { const L = heatToyLayout(s); return { ...L, beats: L.beats.map((b) => ({ ...b, hot, cools: undefined })) }; }, 'normal').e as unknown as { pieceHost: Host };
+  assert.ok(with_([]).pieceHost.heat!()); assert.equal(with_(undefined).pieceHost.heat!(), null);
+});
+test('soft earth, where a shade can be made, is a cool place in sight; it is not cool', () => {
+  const earth: CoolRow = { kind: 'earth', x: 1400, w: 150, y: 0 };
+  assert.deepEqual(heatFaults([{ x0: 1000, x1: 1800, y: 0 }], [earth], F), []); assert.notDeepEqual(heatFaults([{ x0: 1000, x1: 1800, y: 0 }], [], F), []);
+  assert.equal(inCool(earth, 1400, 0, 0), false);
+});
+
 /** THREE THUMBS over all of it. never: right, held, from the start to the door. late: stops 0.9 s wherever he likes, in the heat too, and hops late. child: goes to and fro, stands and looks, hops for fun */
 type Thumb = (t: number, rnd: () => number) => Pad;
 const seeded = (n: number) => () => { n = (n * 1664525 + 1013904223) >>> 0; return n / 4294967296; };

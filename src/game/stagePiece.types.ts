@@ -194,6 +194,8 @@ export interface PieceHost {
   // [/ENG-W6TIDE]
   /** both his thumbs are this reader's from now on (thumbs.ts, inputEngine.ts takeThumbs), or given back (null) (ENG-W6LEAF) */
   thumbs?(reader: import('./thumbs.ts').ThumbReader | null): void;
+  /** (ENG-W9HEAT) hot ground and shade that another piece brings, moves or takes away, and how hot he is (heatGround.ts HeatDoor). Null: this stage has no heat; unset: a test's host */
+  heat?(): import('./heatGround.ts').HeatDoor | null;
   // [ENG-W6HERD: pieces/neighboursPiece.ts]
   /** where the neighbour of this name is now, and whether he stands on her; null: none of that name */
   neighbourAt?(id: string): { x: number; carries: boolean } | null;

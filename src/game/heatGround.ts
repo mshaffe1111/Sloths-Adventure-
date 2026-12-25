@@ -36,8 +36,27 @@ export const HEAT = {
 
 /** a strip of hot ground: from x0 to x1, on top of the floor at y */
 export interface HotRow { x0: number; x1: number; y: number }
-/** what is cool: a big leaf, a rock that leans over, a cloud, a wing going over, a puddle */
-export type CoolKind = 'leaf' | 'rock' | 'cloud' | 'wing' | 'puddle';
+/** what is cool: a big leaf, a rock that leans over, a cloud, a wing going over, a puddle. `earth`: soft ground where he can MAKE a shade (9-1's planted stick): it is not cool and this piece draws
+ *  nothing there, but it counts as a cool place in sight, and the piece that lets a shade grow there asks for it (HeatDoor.coolNow) */
+export type CoolKind = 'leaf' | 'rock' | 'cloud' | 'wing' | 'puddle' | 'earth';
+
+/**
+ * WHAT OTHER PIECES SAY AND ASK (PieceHost.heat): heat and shade that come, go and move as he plays: a look that slides over the ground, a crown that opens, a sleeper, a coat of mud. What is said holds
+ * for ONE step and is said again each step it is wanted: stop saying it and it is gone, so a put-back needs nothing. Cool always wins. A level with nothing hot laid says `hot: []` in a beat, and has it.
+ */
+export interface HeatDoor {
+  /** this stretch of ground is hot this step; its glow is drawn here */
+  hotNow(x0: number, x1: number, y: number): void;
+  /** this stretch is in shade this step (all of him in it is cool); the blue on the ground is drawn here, the thing that makes it by whoever says so */
+  coolNow(x0: number, x1: number, y: number): void;
+  /** nothing warms him this step, wherever he stands (a coat of wet mud) */
+  coolHim(): void;
+  /** is the ground at (x, y) hot now: laid or said, and nothing cool on it? (a stick's foot, a thing put down) */
+  isHot(x: number, y: number): boolean;
+  /** how hot he is, 0 to 1; he sits and fans himself */
+  readonly heat: number;
+  readonly sits: boolean;
+}
 /** a cool place: its middle x, how wide it is on the ground, the ground's y; `goes`: it moves to `to` in `s` seconds. `back`: rests `rest` s, and comes back the same way, and so on; without it, it is
  *  gone for `rest` s and then comes over from its x again. `from`: so many seconds into its round when the level starts */
 export interface CoolRow { kind: CoolKind; x: number; w: number; y: number; goes?: { to: number; s: number; rest: number; back?: true; from?: number } }
@@ -56,6 +75,7 @@ export function coolX(c: CoolRow, t: number): number {
 }
 /** is he (x, feet y) in this cool place at t? */
 export function inCool(c: CoolRow, x: number, y: number, t: number): boolean {
+  if (c.kind === 'earth') return false;
   const at = coolX(c, t);
   // (a puddle is cool to the feet, shade to all of him)
   return Math.abs(x - at) <= c.w / 2 && y <= c.y + HEAT.foot && y >= c.y - (c.kind === 'puddle' ? HEAT.foot : HEAT.tall);
@@ -133,7 +153,7 @@ export function heatFaults(hot: readonly HotRow[], cools: readonly CoolRow[], fl
     // (one that comes over and goes may begin and end past the floor: a wing over a gorge)
     if (g && !g.back ? !floors.some((f) => Math.abs(f.y - c.y) < 1 && f.x1 > lo && f.x0 < hi) : !floored(lo, hi, c.y, floors)) out.push(`${at}: no floor under its cool at ${c.y}`);
     if (!g) continue;
-    if (c.kind === 'puddle' || c.kind === 'rock') out.push(`${at}: a ${c.kind} does not move`);
+    if (c.kind === 'puddle' || c.kind === 'rock' || c.kind === 'earth') out.push(`${at}: ${c.kind === 'earth' ? 'earth' : `a ${c.kind}`} does not move`);
     const v = Math.abs(g.to - c.x) / g.s;
     if (!(v <= HEAT.pace)) out.push(`${at}: it goes ${Math.round(v)} px/s, over ${HEAT.pace}: he cannot walk in it`);
     if (g.rest < 0.5) out.push(`${at}: it rests ${g.rest} s, under 0.5: he does not see it turn`);
