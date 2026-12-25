@@ -17,7 +17,7 @@
 
 **Four more put him back by their own hand, not by this road; nothing changed there, so a held thumb still runs him on:** the teaching pool and the teaching river (a splash, back on the bank), 8-1's sleeping bats, a World 5 one-screen room's door, and 7-6's dug hall as its floor falls. The first three are losses by the rule; the rooms have a pause of their own (0.12 s).
 
-7-9 CHECKED: ENG-BOTS2's hand 12 of 12 to the end, every time the same as on bcaac3325 to the tenth; their held push after a door 276 to 322 px in every hall, as before; whole by touch on the real page, Normal, upright: cleared, and at the five doors where the thumb stayed down he walks on 0.47 s after the dark.
+7-9 CHECKED: ENG-BOTS2's hand 12 of 12 to the end, every time the same as on bcaac3325 to the tenth; their held push after a door 276 to 322 px in every hall, as before; whole by touch on the real page, Normal, upright: cleared, and at the four doors where the thumb stayed down all the while he walks on 0.47 s after the dark.
 
 **2. The bots' hand** (`firsttimer.ts` pushAgain, one place every pad passes): put back and standing with a push held, after his own reaction time (0.3 s, the child 0.4 s) the thumb is off for a tenth, then pushes again. It lifts nothing where no push is sent. `firsttimer.test.ts` 27 of 27 as written.
 
