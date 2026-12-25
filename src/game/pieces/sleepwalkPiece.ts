@@ -4,9 +4,9 @@ import { sound } from '../audio.ts';
 import { PHYS } from '../physics.ts';
 import { GroundWalk, SMALL } from '../sleepGround.ts';
 import { belly, BRIDGE, Sleepwalk, WALK, type Gap, type Walker } from '../sleepwalk.ts';
-import { bedOf, drawDotAsleep, drawFace, drawHammock, drawCurled, drawYawn, drawNest, drawNestFront, drawTall, drawPond, drawSleeper, drawThing, drawTree, drawTrunk, loadSleepers, stepsOf, type Pose } from '../sleepArt.ts';
+import { bedOf, drawDotAsleep, drawFace, drawHammock, drawPale, drawCurled, drawYawn, drawNest, drawNestFront, drawTall, drawPond, drawSleeper, drawThing, drawTree, drawTrunk, loadSleepers, stepsOf, type Pose } from '../sleepArt.ts';
 import { drawDotFrame, flyFrame, warmDot } from '../dotSprite.ts';
-import { drawSpeech } from '../speechArt.ts';
+import { drawSpeech, speechBox } from '../speechArt.ts';
 import { stayAwake } from '../heroClips.ts';
 import { drawHeroSloth } from '../vectorArt.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
@@ -21,6 +21,7 @@ const NUMBER = ['', 'One.', 'Two.', 'Three.', 'Four...', 'Fi...ve......'], /** a
 const PRINT = 'rgba(206,224,255,.5)', MOON = '#d6e6ff';
 const dot = (c: G, x: number, y: number, r: number, f: string, ry = r) => { c.fillStyle = f; c.beginPath(); c.ellipse(x, y, r, ry, 0, 0, 7); c.fill(); };
 
+/** left, top, right, bottom (px of the world) */ type Rect = readonly [number, number, number, number];
 export class SleepwalkPiece implements StagePiece {
   readonly kind = 'sleepwalk'; readonly layers: readonly PieceLayer[]; /** to and fro is how it is played, and Dot says here what helps: never a second Dot with "Try over here." */ readonly helps = true as const;
   run: Sleepwalk; /** the way his thumb already pushed when he came into the gap (0: let go since); how fast he flies to the gap he is off to (px/s) */ private came = 0; private fly = 0; /** the way his thumb pushed when he flew off */ private flew = 0; /** he let go by a lean alone, with a gap a floor up on that side: a flick that comes later still takes him there (which gap he left, the way, since when, how many jumps he had left) */ private late?: { from: number; dir: number; t: number; left: number }; /** since when his thumb leans to one side, while he hangs (-1: it does not) */ private leans = -1; /** he stood on a floor the step before */ private stood = false; /** s into the lullaby, from when the last of them is in bed (-1: not yet) */ private sung = -1; /** how many stand against him, one behind the other */ private bumps = 0; /** which ways off a bridge he has gone once: till then the way he needs is shown */ private readonly done = { up: false, side: false, down: false, wall: false }; /** lights on their way from him to where he is needed: each flies straight there, wherever he goes meanwhile */ private lights: Array<{ x: number; y: number; tx: number; ty: number; t: number; secs: number }> = []; private spark = 0; /** notes yet to come */ private after: Array<{ t: number; semi: number }> = []; /** s till they mumble again */ private mumble = 0;
@@ -210,7 +211,7 @@ export class SleepwalkPiece implements StagePiece {
       if (R.eighth?.how === 'home') { this.bird(c, nest.x, nest.y - 56, 1, 0, false); if (!own) this.said(c, host); }
       return;
     }
-    const all = (q: Sleepwalk) => q.walkers.forEach((w, i) => { if (w.den < 0) { if (w.how !== 'home') this.bird(c, w.x, w.y, w.dir, w.way, true, w.teeters ? w.edge : 0); } else if (w.how !== 'home' && !(w.how === 'lost' && w.edge < 0) && !(q instanceof GroundWalk && w === q.rolls) && (w.how !== 'in' || w.slot !== undefined || q.row.dens[w.den].waits)) { const k = w.how === 'in' && w.slot === undefined ? q.walkers.filter((m) => m.den === w.den).indexOf(w) : 0; /* (in their door the first stands, and the others' heads are behind it: all of them are to be seen) */ if (k) this.head(c, w.x + [0, -15, 15, 0][k % 4], w.y - [0, 38, 38, 48][k % 4], q === this.tree?.run ? this.id(i) : i, 0); else { const back = this.looksBack(w); if (back) { c.save(); c.translate(w.x, 0); c.scale(-1, 1); c.translate(-w.x, 0); } this.little(c, w, q === this.tree?.run ? this.id(i) : i, host.t); if (back) { c.restore(); if (this.place(w) === 0) this.wonder(c, w.x - 34, w.y - 52, host.t); } } } }); all(r); if (this.tree && r !== this.tree.run && this.inside > 1) all(this.tree.run); if (this.land_ && r !== this.land_) all(this.land_);
+    const all = (q: Sleepwalk) => q.walkers.forEach((w, i) => { if (w.den < 0) { if (w.how !== 'home') this.bird(c, w.x, w.y, w.dir, w.way, true, w.teeters ? w.edge : 0); } else if (w.how !== 'home' && !(w.how === 'lost' && w.edge < 0) && !(q instanceof GroundWalk && w === q.rolls) && (w.how !== 'in' || w.slot !== undefined || q.row.dens[w.den].waits)) { const k = w.how === 'in' && w.slot === undefined ? q.walkers.filter((m) => m.den === w.den).indexOf(w) : 0; /* (in their door the first stands, and the others' heads are behind it: all of them are to be seen) */ if (own && w.how === 'in' && w.slot === undefined) { if (k) return; const B = q.walkers.map((m, j) => ({ m, j })).filter(({ m }) => m.den === w.den), id = (j: number) => (q === this.tree?.run ? this.id(j) : j); for (const n of [3, 1, 2]) if (B[n]) drawSleeper(c, id(B[n].j), 's', w.x + [0, -17, 17, 0][n], w.y - [0, 21, 21, 46][n], n === 1 ? -1 : 1, 0.92); /* (whole, one behind the other: nobody ends in the air) */ } if (k) this.head(c, w.x + [0, -15, 15, 0][k % 4], w.y - [0, 38, 38, 48][k % 4], q === this.tree?.run ? this.id(i) : i, 0); else { const back = this.looksBack(w); if (back) { c.save(); c.translate(w.x, 0); c.scale(-1, 1); c.translate(-w.x, 0); } this.little(c, w, q === this.tree?.run ? this.id(i) : i, host.t); if (back) { c.restore(); if (this.place(w) === 0) this.wonder(c, w.x - 34, w.y - 52, host.t); } } } }); all(r); if (this.tree && r !== this.tree.run && this.inside > 1) all(this.tree.run); if (this.land_ && r !== this.land_) all(this.land_);
     for (const l of this.root.ground?.leaves ?? []) if (own) drawThing(c, 'bush', l.x, l.y + 3, 1.08); else for (let k = -2; k <= 2; k++) dot(c, l.x + k * 21, l.y - 66 + Math.abs(k) * 5, 17, k % 2 ? '#7f9a78' : '#6c8a68', 34);
     if (!own) this.words(c, host);
     // (asleep on their pegs: a z, which grows; and the moment it is their turn, none)
@@ -272,7 +273,7 @@ export class SleepwalkPiece implements StagePiece {
     if (first) this.lone = !card && !p.climbing && Math.abs(p.vx) < WALK.still ? this.lone + dt : 0;
     // (he has gone up with them: if somebody is out there still she asks, once; then she flies ahead to her own bough, and nobody sees her any more)
     if (this.off > 3.6 || (this.off < 0 && !first && this.run !== r)) { this.dot = null; return; }
-    const d = (this.dot ??= { x: p.x - 60, y: p.y - 120 }), k = Math.min(1, dt * 7), at = this.off > 2.3 && this.tree!.run.row.last ? this.tree!.run.row.last : this.head2(); d.x += ((at?.x ?? p.x + p.facing * 26) - d.x) * k * (this.off > 2.3 ? 0.5 : 1); d.y += ((at?.y ?? p.y - 118) + Math.sin(host.t * 2.2) * 6 - d.y) * k * (this.off > 2.3 ? 0.5 : 1);
+    const d = (this.dot ??= { x: p.x - 60, y: p.y - 120 }), k = Math.min(1, dt * 7), at = this.off > 2.3 && this.tree!.run.row.last ? this.tree!.run.row.last : this.spot && host.t - this.spot.t < 0.2 ? { x: this.spot.x, y: this.spot.y - Math.sin(host.t * 2.2) * 3 } : this.head2(); d.x += ((at?.x ?? p.x + p.facing * 26) - d.x) * k * (this.off > 2.3 ? 0.5 : 1); d.y += ((at?.y ?? p.y - 118) + Math.sin(host.t * 2.2) * 6 - d.y) * k * (this.off > 2.3 ? 0.5 : 1);
     const say = (s: string, secs: number) => { q.say = s; q.secs = secs; q.t = 0; };
     if (first && !card && r.t > 0.7 && !q.n && !q.say) say("I'll count them. You do the rest.", 3.6);
     const n = r.with; if (this.off >= 0) { if (this.tree!.n < r.walkers.length && this.asked !== this.tree!.n) { this.asked = this.tree!.n; say(HOME[this.asked].replace('.', '...?'), 2.1); } return; }
@@ -302,12 +303,13 @@ export class SleepwalkPiece implements StagePiece {
     this.wing(c, d, t); c.save();
     const z = this.head2(), q = this.count2, r = this.land_!, out = z && q.n === r.home && q.t > 0.9 && r.ready && r.home < r.walkers.length;
     // (at their door: a word a head; and with some of the places empty, once more, and she wonders)
-    const T = this.tells, say = z ? (out ? HOME[q.n].replace('.', '...?') : HOME[q.n]) : T.t < T.secs ? T.say : ''; if (say && !(this.painted && drawSpeech(c, say, d.x, d.y - 20, host.view))) { c.font = `bold 19px ${FONT_READ}`; c.textAlign = 'center'; const wide = c.measureText(say).width, v = host.view, m = wide / 2 + 22, x = v.w > 2 * m ? Math.max(v.x + m, Math.min(v.x + v.w - m, d.x)) : v.x + v.w / 2, y = Math.max(v.y + 78, d.y); /* (whole, wherever she flies) */ c.fillStyle = '#fffdf4'; c.fillRect(x - wide / 2 - 11, y - 54, wide + 22, 30); c.fillStyle = INK; c.fillText(say, x, y - 33); }
+    const T = this.tells, helps = this.painted && this.spot && t - this.spot.t < 0.2, /* (one thing at a time: she is telling him what to do) */ say = helps ? '' : z ? (out ? HOME[q.n].replace('.', '...?') : HOME[q.n]) : T.t < T.secs ? T.say : ''; if (say && !(this.painted && drawSpeech(c, say, d.x, d.y - 20, host.view))) { c.font = `bold 19px ${FONT_READ}`; c.textAlign = 'center'; const wide = c.measureText(say).width, v = host.view, m = wide / 2 + 22, x = v.w > 2 * m ? Math.max(v.x + m, Math.min(v.x + v.w - m, d.x)) : v.x + v.w / 2, y = Math.max(v.y + 78, d.y); /* (whole, wherever she flies) */ c.fillStyle = '#fffdf4'; c.fillRect(x - wide / 2 - 11, y - 54, wide + 22, 30); c.fillStyle = INK; c.fillText(say, x, y - 33); }
     c.restore();
   }
   /** nobody moves till he comes: whoever is first on the pegs looks down to its own, they mumble on their leaf, and fireflies run from him to where he is needed. And a way off a bridge that he has not gone
    *  yet is shown the first time it is the one he needs: himself, faint, in the gap it takes him to, and a thumb that does it */
   private sign(c: G, host: PieceHost) {
+    this.busy = [];
     for (const l of this.lights) { const u = l.t / l.secs, x = l.x + (l.tx - l.x) * u, y = l.y + (l.ty - l.y) * u; c.save(); c.globalAlpha = Math.min(1, u * 6, (1 - u) * 6); dot(c, x, y, 7, 'rgba(246,216,96,.45)'); dot(c, x, y, 3.4, '#f0c020'); c.restore(); }
     const z = this.asleep; if (z && z.dozing > SIGN + 1) { const g = z.row.gaps[z.hangs!.gap]; this.tell(c, host, 'Push home. Roll over with it.'); return; }
     // (the way in: to the bough's end, and there down)
@@ -319,12 +321,12 @@ export class SleepwalkPiece implements StagePiece {
     // (Dot sets out over his tummy, asleep, still counting: for everybody, not only for him who has let go too early)
     const last = this.run.rides; if (last) { const N = this.run.row.nest, bed = last.how === 'home'; this.inSleep(c, bed ? N.x : last.x, (bed ? N.y - 56 : last.y) - 62, '…eight…'); }
     const r = this.asks, p = host.player, q = r.want(p); if (!q || r.at(q, p)) return;
+    const own = this.painted, row = q.gap < 0 && q.who.slot !== undefined && q.who.how === 'in', end = q.gap < 0 && !row && (r.row.ends ?? []).some((e) => Math.abs(e.y - q.y) < 20);
     if (r.idle > SIGN) {
       const a = Math.min(1, (r.idle - SIGN) * 3); c.save(); c.globalAlpha = a;
-      c.globalAlpha = a; if ((host.t * 0.5) % 1 < 0.7) this.inSleep(c, q.who.x + (this.beside_.get(q.who) ?? 0) + 26, q.who.y - 58, q.who.den < 0 ? '…eight…' : 'mm…'); c.restore();
+      c.globalAlpha = a; if ((host.t * 0.5) % 1 < 0.7) this.inSleep(c, q.who.x + (this.beside_.get(q.who) ?? 0) + (own && end && q.x > q.who.x ? -26 : 26), q.who.y - (own && q.who.how === 'in' && q.who.slot === undefined ? /* (over the hole: their heads are in it) */ 118 : 58), q.who.den < 0 ? '…eight…' : 'mm…'); c.restore();
     }
     // (a wall is asked for: two lights stay and blink in the opening he has to stand in; and over the row he has to turn)
-    const row = q.gap < 0 && q.who.slot !== undefined && q.who.how === 'in', end = q.gap < 0 && !row && (r.row.ends ?? []).some((e) => Math.abs(e.y - q.y) < 20);
     if (r.idle > SIGN && row) for (let k = 0; k < 3; k++) { const a = host.t * 2.2 + k * 2.1, x = q.who.x + Math.cos(a) * 26, y = q.y - 74 + Math.sin(a * 1.3) * 6; c.globalAlpha = 0.45 + 0.55 * Math.abs(Math.sin(host.t * 3 + k)); dot(c, x, y, 8, 'rgba(246,216,96,.5)'); dot(c, x, y, 3.8, '#f0c020'); c.globalAlpha = 1; }
     // (one asleep at a gap, and he is by: it yawns toward him)
     if (r.idle > SIGN && r instanceof GroundWalk && q.who.how === 'waits') { const w = q.who, s = Math.sign(p.x - w.x) || 1, o = Math.max(0, Math.sin(host.t * 1.6)); dot(c, w.x + (w.dir * 2 + s * 4) * BIG, w.y - 21 * BIG, 2 + 2.6 * o, '#7b3b34', 1 + 4.6 * o); }
@@ -347,18 +349,38 @@ export class SleepwalkPiece implements StagePiece {
     if (to && !end) this.ghost(c, to, 0.38 * Math.min(1, u * 5) * Math.min(1, (1 - u) * 4)); // (a floor with no gap that way: her words alone)
     this.tell(c, host, way === 'up' ? 'Flick up. A whole floor.' : way === 'down' ? 'Pull down. They need you.' : 'Push that way. Hop over.');
   }
+  /** what must stay in sight while she speaks, this frame: the pale picture, what is murmured */ private busy: Rect[] = [];
+  /** where she says it (Dot's own place, the board over her), and since when */ private spot: { say: string; x: number; y: number; tx: number; ty: number; t: number } | null = null;
+  /** a free place for a board so big and for her under it: over nobody asleep, not over him, not over the pale picture, not over the bed; as near to where she would be as can be. It stays till somebody walks into it */
+  private free(say: string, z: { w: number; h: number }, host: PieceHost): { x: number; y: number } {
+    const v = host.view, p = host.player, h = this.run.hangs, k = 1 / v.zoom, R: Rect[] = [...this.busy], N = this.tree?.run.row.nest ?? this.run.row.nest; R.push([N.x - 64, N.y - 78, N.x + 64, N.y + 6]);
+    if (h) { const g = this.run.row.gaps[h.gap]; R.push([g.x0 - 10, g.y - 8, g.x1 + 10, g.y + 52]); } else R.push([p.x - 28, p.y - 94, p.x + 28, p.y]);
+    for (const q of [this.run, this.tree?.run]) for (const w of q?.walkers ?? []) if (w.how === 'in' && w.slot === undefined) { if (q!.row.dens[w.den]?.waits) R.push([w.x - 34, w.y - 98, w.x + 34, w.y]); } else if (w.how !== 'home') { const x = w.x + (this.beside_.get(w) ?? 0); R.push([x - 22, w.y - (w.how === 'climbs' ? 30 : 52), x + 22, w.y + (w.how === 'climbs' ? 28 : 2)]); }
+    const lies = (x: number, y: number, m: number) => { let n = 0; const a = x - z.w / 2 - m, b = x + z.w / 2 + m, top = y - 20 - z.h - m, low = y + 12 + m; for (const [x0, y0, x1, y1] of R) n += Math.max(0, Math.min(b, x1) - Math.max(a, x0)) * Math.max(0, Math.min(low, y1) - Math.max(top, y0)); return n; };
+    const xs = [v.x + 8 * k + z.w / 2, v.x + v.w - 8 * k - z.w / 2], ys = [v.y + 62 * k + z.h + 20, v.y + v.h - 40 * k], in_ = (x: number) => (xs[0] > xs[1] ? v.x + v.w / 2 : Math.max(xs[0], Math.min(xs[1], x))), hx = in_(p.x + 74), hy = p.y - (h ? 74 : 104), S = this.spot;
+    const stays = S && S.say === say && host.t - S.t < 0.5 && S.tx >= xs[0] - 1 && S.tx <= xs[1] + 1 && S.ty >= ys[0] && S.ty <= ys[1] && lies(S.tx, S.ty, 0) === 0; let best = Infinity, tx = hx, ty = hy;
+    if (stays) { tx = S.tx; ty = S.ty; } else for (let y = ys[0]; y <= ys[1]; y += 10) for (const x of [hx, xs[0], in_(xs[0] * 0.7 + xs[1] * 0.3), in_((xs[0] + xs[1]) / 2), in_(xs[0] * 0.3 + xs[1] * 0.7), xs[1]]) { const q = lies(in_(x), y, 8), cost = Math.abs(y - hy) + Math.abs(in_(x) - hx) * 0.5 + (q ? 2000 + q : 0); if (cost < best) { best = cost; tx = in_(x); ty = y; } }
+    const on = S && S.say === say && host.t - S.t < 0.5 ? S : null, u = on ? 1 - Math.exp(-(host.t - on.t) * 9) : 1; this.spot = { say, tx, ty, t: host.t, x: on ? on.x + (tx - on.x) * u : tx, y: on ? on.y + (ty - on.y) * u : ty }; return this.spot;
+  }
   /** what one of them says in its sleep */
-  private inSleep(c: G, x: number, y: number, say: string) { if (this.painted && this.view && drawSpeech(c, say, x, y + 18, this.view, { murmur: say.length <= 4 })) return; c.fillStyle = '#fffdf4'; c.beginPath(); const loud = say.length > 4; /* (Dot's is as big as her last line) */ c.ellipse(x, y, loud ? 52 : 23, loud ? 18 : 13, 0, 0, 7); c.fill(); dot(c, x - 16, y + (loud ? 20 : 15), 3.5, '#fffdf4'); c.fillStyle = INK; c.font = loud ? `bold 21px ${FONT_READ}` : `bold 15px ${FONT_READ}`; c.textAlign = 'center'; c.fillText(say, x, y + (loud ? 6 : 4)); }
+  private inSleep(c: G, x: number, y: number, say: string) { this.busy.push([x - 34, y - 24, x + 34, y + 18]); if (this.painted && this.view && drawSpeech(c, say, x, y + 18, this.view, { murmur: say.length <= 4 })) return; c.fillStyle = '#fffdf4'; c.beginPath(); const loud = say.length > 4; /* (Dot's is as big as her last line) */ c.ellipse(x, y, loud ? 52 : 23, loud ? 18 : 13, 0, 0, 7); c.fill(); dot(c, x - 16, y + (loud ? 20 : 15), 3.5, '#fffdf4'); c.fillStyle = INK; c.font = loud ? `bold 21px ${FONT_READ}` : `bold 15px ${FONT_READ}`; c.textAlign = 'center'; c.fillText(say, x, y + (loud ? 6 : 4)); }
   /** himself, faint, standing in an opening */
-  private stander(c: G, host: PieceHost, q: { x: number; y: number; who: Walker }) { c.save(); c.globalAlpha = 0.34 + 0.1 * Math.sin(host.t * 3); drawHeroSloth(c, { ...host.player, x: q.x, y: q.y, facing: (Math.sign(q.who.x - q.x) || 1) as 1 | -1, vx: 0, edgeSide: 0, teeter: 0, drawDx: 0, noShadow: true }, host.t); c.restore(); }
+  private stander(c: G, host: PieceHost, q: { x: number; y: number; who: Walker }) {
+    this.busy.push([q.x - 28, q.y - 94, q.x + 28, q.y]); if (this.painted) { drawPale(c, q.x - 60, q.y - 110, 120, 118, 0.62 + 0.16 * Math.sin(host.t * 3), (g) => drawHeroSloth(g, { ...host.player, x: q.x, y: q.y, facing: (Math.sign(q.who.x - q.x) || 1) as 1 | -1, vx: 0, edgeSide: 0, teeter: 0, drawDx: 0, noShadow: true }, host.t)); return; }
+    c.save(); c.globalAlpha = 0.34 + 0.1 * Math.sin(host.t * 3); drawHeroSloth(c, { ...host.player, x: q.x, y: q.y, facing: (Math.sign(q.who.x - q.x) || 1) as 1 | -1, vx: 0, edgeSide: 0, teeter: 0, drawDx: 0, noShadow: true }, host.t); c.restore(); }
   /** himself, faint, across a gap */
   private ghost(c: G, to: Gap, a: number) {
+    this.busy.push([to.x0 - 12, to.y - 14, to.x1 + 12, to.y + 48]); if (this.painted) { drawPale(c, to.x0 - 20, to.y - 24, to.x1 - to.x0 + 40, 84, Math.min(0.85, a * 1.9), (g) => drawHammock(g, to.x0, to.x1, to.y, (x) => belly(to, BRIDGE.sag, x), 1, 'look')); return; }
     const X = (to.x0 + to.x1) / 2, Y = to.y; c.save(); c.lineCap = 'round'; c.globalAlpha = a; c.strokeStyle = DARK; c.lineWidth = 11; c.beginPath(); c.moveTo(to.x0 - 4, Y); c.lineTo(to.x0 + 24, Y + 18); c.moveTo(to.x1 + 4, Y); c.lineTo(to.x1 - 24, Y + 18); c.stroke(); c.strokeStyle = FUR; c.lineWidth = 30; c.beginPath(); c.moveTo(to.x0 + 26, Y + 20); c.quadraticCurveTo(X, Y + 32, to.x1 - 26, Y + 20); c.stroke(); dot(c, to.x1 - 24, Y + 24, 19, FUR); dot(c, to.x1 - 25, Y + 25, 14, PALE); c.restore();
   }
   /** no thumb, no hand, no ring and no arrow (Matt, 10-26 and 10-29): Dot herself comes beside him and says it, in eight words at most. (Where she flies with him already she says it there; else she comes out of her sleep for it) */
   private tell(c: G, host: PieceHost, say: string) {
     if (this.dot && this.tells.t < this.tells.secs) return; // (one thing at a time: she is still saying something)
     if (this.run.eighth) return; // (now she walks in her sleep herself: there are never two of her, and the pale picture shows him where)
+    const box = this.painted && speechBox(say, host.view, { help: true }); if (box) {
+      // (she flies to a free place and says it there)
+      const q = this.free(say, box, host); if (!this.dot) this.wing(c, { x: q.x, y: q.y + Math.sin(host.t * 2.2) * 3 }, host.t); else if (Math.hypot(this.dot.x - q.x, this.dot.y - q.y) > 30) return; const at = this.dot ?? q; if (drawSpeech(c, say, at.x, at.y - 20, host.view, { help: true })) return;
+    }
     const p = host.player, v = host.view; let at = this.dot; if (!at) { at = { x: p.x + 74, y: p.y - (this.run.hangs ? 74 : 104) + Math.sin(host.t * 2.2) * 5 }; at.x = Math.min(at.x, v.x + v.w - 40); this.wing(c, at, host.t); }
     if (this.painted && drawSpeech(c, say, at.x, at.y - 20, v)) return;
     c.save(); c.font = `bold 19px ${FONT_READ}`; c.textAlign = 'center'; const wide = c.measureText(say).width, m = wide / 2 + 22, x = v.w > 2 * m ? Math.max(v.x + m, Math.min(v.x + v.w - m, at.x)) : v.x + v.w / 2, y = Math.max(v.y + 78, at.y); c.fillStyle = '#fffdf4'; c.fillRect(x - wide / 2 - 11, y - 54, wide + 22, 30); c.fillStyle = INK; c.fillText(say, x, y - 33); c.restore();

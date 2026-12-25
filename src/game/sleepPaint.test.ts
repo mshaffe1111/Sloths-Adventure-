@@ -34,6 +34,21 @@ test('the hammock is Pokey, and at his size: his head as wide on every face, his
   for (const n of [0, 1, 2, 3, 4]) { const p = at[`yawn${n}`]; assert.ok(p[7] > 80 && p[7] < 98 && Math.abs(p[5] + p[7]) < 3, `yawn${n} ${p[7]} ${p[5] + p[7]}`); }
   assert.equal(new SleepwalkPiece(sleepPainted('level').sleepwalk!, false).noStrands, true); assert.equal(new SleepwalkPiece(sleepLayout('level').sleepwalk!, false).noStrands, undefined);
 });
+test('where Dot says what to do there is nobody under her board: not the seven, not him, not the pale picture, not their bed; upright and sideways, on every floor', () => {
+  type Spot = { x: number; y: number }; type Free = (say: string, z: { w: number; h: number }, host: unknown) => Spot;
+  for (const [vw, vh] of [[390 / 0.6, 844 / 0.6], [844 / 0.62, 390 / 0.62]]) for (const say of [180, 330]) {
+    const q = new SleepwalkPiece(sleepPainted('tree').sleepwalk!, false), run = q.run, N = run.row.nest; let n = 0;
+    for (const [k, g] of run.row.gaps.entries()) {
+      const x = (g.x0 + g.x1) / 2, up = run.row.gaps.filter((z) => z.y < g.y).sort((a, b) => b.y - a.y)[0] ?? g; run.hangs = { gap: k, t: 1, s: 9, v: 0, from: { x, y: g.y } };
+      run.walkers.forEach((w, i) => Object.assign(w, { how: 'walks', slot: undefined, x: up.x0 - 20 - i * 24, y: up.y })); const pale = [up.x0 - 12, up.y - 14, up.x1 + 12, up.y + 48] as const; (q as unknown as { busy: unknown[] }).busy = [pale];
+      const view = { x: x - vw / 2, y: g.y - vh * 0.6, w: vw, h: vh, zoom: 0.6 }, z = { w: say, h: 70 }, at = (q as unknown as { free: Free }).free.call(q, `say ${k}`, z, { view, player: { x, y: g.y + 6 }, t: k * 10 });
+      const B = [at.x - z.w / 2, at.y - 20 - z.h, at.x + z.w / 2, at.y + 12], hit = (r: readonly number[]) => Math.min(B[2], r[2]) > Math.max(B[0], r[0]) && Math.min(B[3], r[3]) > Math.max(B[1], r[1]);
+      for (const w of run.walkers) assert.ok(!hit([w.x - 20, w.y - 50, w.x + 20, w.y]), `gap ${k}: over ${w.x}`); assert.ok(!hit(pale), `gap ${k}: over the pale picture`); assert.ok(!hit([g.x0, g.y, g.x1, g.y + 40]), `gap ${k}: over him`); assert.ok(!hit([N.x - 60, N.y - 70, N.x + 60, N.y]), `gap ${k}: over the bed`);
+      assert.ok(B[0] >= view.x && B[2] <= view.x + view.w && B[1] >= view.y && B[3] <= view.y + view.h, `gap ${k}: off the picture`); n++;
+    }
+    assert.ok(n > 4);
+  }
+});
 test('a foot of theirs finds a step all the way up, on every stair', () => {
   for (const l of [...sleepPainted('tree').sleepwalk!.ladders!, ...sleepPainted('level').sleepwalk!.ground!.up!.ladders!]) { const s = stepsOf(l); assert.ok(s.length >= 8); assert.ok(l.y0 - s[0].y < 20 && s.at(-1)!.y - l.y1 < 22); s.slice(1).forEach((q, i) => assert.ok(s[i].y - q.y === 16 && Math.abs(q.x - s[i].x) < 30)); }
   assert.equal(typeof drawBough, 'function');

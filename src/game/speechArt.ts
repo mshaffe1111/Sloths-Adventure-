@@ -10,7 +10,7 @@ import { BUBBLE_INSET, HUD_ART_SCALE, HUD_PIECES } from './hudAtlasData.ts';
 type G = CanvasRenderingContext2D;
 export interface SpeechView { readonly x: number; readonly y: number; readonly w: number; readonly h: number; readonly zoom: number }
 /** letters on the screen, css px: said aloud (a card's own size), and murmured in sleep */
-export const SPEECH = { said: 16, murmur: 13, /** it keeps so far from the screen's sides, and from its top, where the hearts hang (css px) */ side: 8, top: 62, /** how sharp it is kept */ sharp: 2, keep: 24 } as const;
+export const SPEECH = { said: 16, murmur: 13, /** help that comes by itself: smaller, for it stands among those it speaks of */ help: 14, /** it keeps so far from the screen's sides, and from its top, where the hearts hang (css px) */ side: 8, top: 62, /** how sharp it is kept */ sharp: 2, keep: 24 } as const;
 interface Made { pic: HTMLCanvasElement; /** css px */ w: number; h: number }
 const made = new Map<string, Made>();
 function make(say: string, size: number): Made | null {
@@ -24,9 +24,13 @@ function make(say: string, size: number): Made | null {
   g.font = font; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#2b1a0c'; g.fillText(say, w / 2, h / 2 + size * 0.06);
   if (made.size >= SPEECH.keep) made.delete(made.keys().next().value!); const m = { pic, w, h }; made.set(key, m); return m;
 }
+type How = { murmur?: boolean; help?: boolean; /** how far it has opened, 0..1 */ open?: number };
+const sizeOf = (o: How) => (o.murmur ? SPEECH.murmur : o.help ? SPEECH.help : SPEECH.said);
+/** how big it will be in the world, its tail in; null while its sheet is not in */
+export function speechBox(say: string, v: SpeechView, o: How = {}): { w: number; h: number } | null { const m = make(say, sizeOf(o)); return m && { w: m.w / v.zoom, h: (m.h + 9) / v.zoom }; }
 /** `say` over (x, y), who speaks just under it, all of it on the screen; the same size on every screen. False while its sheet is not in: the caller has its own */
-export function drawSpeech(c: G, say: string, x: number, y: number, v: SpeechView, o: { murmur?: boolean; /** how far it has opened, 0..1 */ open?: number } = {}): boolean {
-  const m = make(say, o.murmur ? SPEECH.murmur : SPEECH.said); if (!m) return false;
+export function drawSpeech(c: G, say: string, x: number, y: number, v: SpeechView, o: How = {}): boolean {
+  const m = make(say, sizeOf(o)); if (!m) return false;
   const k = 1 / v.zoom, w = m.w * k, h = m.h * k, side = SPEECH.side * k, tail = 9 * k, left = Math.max(v.x + side, Math.min(v.x + v.w - side - w, x - w / 2)), top = Math.max(v.y + SPEECH.top * k, y - h - tail), open = o.open ?? 1;
   c.save(); if (open < 1) { c.translate(x, y); c.scale(open, open); c.translate(-x, -y); }
   // (its tail, behind it: down to who speaks, if there is room for one)

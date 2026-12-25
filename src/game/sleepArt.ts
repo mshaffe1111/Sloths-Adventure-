@@ -130,3 +130,10 @@ export function drawHammock(c: G, x0: number, x1: number, y: number, line: (x: n
 export function drawCurled(c: G, x: number, y: number, dir: 1 | -1, k = 1) { c.save(); c.translate(x, y); c.scale(dir, k); put(c, 'curl', 0, 0); c.restore(); }
 /** his great yawn, `n` 0..4, his feet at (x, y) */
 export const drawYawn = (c: G, x: number, y: number, n: number) => put(c, `yawn${n}`, x, y);
+let veil: HTMLCanvasElement | null = null;
+/** him, pale and seen through, as the moon would paint him there: what `draw` paints in this box of the world, turned to moonlight. As light before the dark wood as before the trunk */
+export function drawPale(c: G, x: number, y: number, w: number, h: number, a: number, draw: (g: G) => void) {
+  const q = (veil ??= document.createElement('canvas')), W = Math.ceil(w * SHARP), H = Math.ceil(h * SHARP); if (q.width !== W || q.height !== H) { q.width = W; q.height = H; }
+  const g = q.getContext('2d'); if (!g) return; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W, H); g.setTransform(SHARP, 0, 0, SHARP, -x * SHARP, -y * SHARP); g.save(); draw(g); g.restore();
+  g.globalAlpha = 1; g.globalCompositeOperation = 'source-atop'; g.fillStyle = 'rgba(204,222,255,.5)'; g.fillRect(x, y, w, h); g.globalCompositeOperation = 'source-over'; c.save(); c.globalAlpha = a; c.drawImage(q, x, y, W / SHARP, H / SHARP); c.restore();
+}

@@ -3,7 +3,7 @@
 
 ## In the toy, in paint ($0, nothing generated)
 **All of 8-7 plays in its own paint, behind the builder's switch:** `npx vite --port 4712`, then in the address `?fixture=sleepwalk&paint`, and `&way=level` for the whole round. Or as a page of its own, as it goes on a phone: `python3 tools/testlink/build.py --toy w87p` (four ways to choose; built only, put nowhere). It is in no menu, and Matt's page (`--toy w87`) stays gray and does not load the picture. **Nothing gray is left in it** (Fri 12-25).
-- **One picture,** `src/assets/w8/sleepers.webp` (414 KB, catalog row `w8#sleepers`), put together by `reference/art/w8-sleepers/sleepers.py`; painted by `src/game/sleepArt.ts`. The engine paints the night, the banks and the creeper itself, as on every World 8 level.
+- **One picture,** `src/assets/w8/sleepers.webp` (413 KB, catalog row `w8#sleepers`), put together by `reference/art/w8-sleepers/sleepers.py`; painted by `src/game/sleepArt.ts`. The engine paints the night, the banks and the creeper itself, as on every World 8 level.
 - **The paint moves no floor:** `sleepPaint.test.ts` holds it for all eight parts of the toy. (One bank more, behind the last tree, where nobody comes.)
 - Look: `reference/art/w8-sleepers/phone-upright.jpg` (at a phone's own size), `still-upright.jpg`, `still-sideways.jpg`, `hammock.jpg`, `roll-yawn-sleep.jpg`, `the-seven.jpg` (the whole picture).
 
@@ -11,7 +11,9 @@
 |---|---|---|
 | Walking asleep | 2-3's walking frames, 3-9's pup | eyes one soft arc, the duckling's beak shut; one of a kind has a cap, the other a blanket; the striped cap is the pup's alone; a thin rim of moonlight round each, or the brown ones go under in the dark trunk |
 | Climbing | 2-3's *paddling* frames, the pup's standing one | turned nose up, their arms ahead |
-| Sitting asleep | the little ones who sit in the reeds in 2-8 | brows and frown painted out |
+| Sitting asleep | the little ones who sit in the reeds in 2-8; the duckling's and the otter's heads as they walk | sad there, in cages; so all seven sleep happily, and are the same seven as in 8-8's nest (ENG-W6LIGHTS) |
+| The pale picture of him | he himself, the hammock or standing, turned to moonlight | as light before the dark wood as before the trunk (`drawPale`) |
+| What Dot says to do | the same parchment, smaller (14 px) | she flies to a free place first: over nobody asleep, not over him, the pale picture or the bed (`free`, held by a test on every floor, both ways up); and one thing at a time |
 | **Pokey, the hammock** | his body as he hangs between two vines (`hero-climb2`), an arm as he hangs on a rope (`hero-rope`), his heads from the story's faces | laid on his back, in 26 slices along his belly's own line, so he bends and gives as before; black strokes turned brown; one foot over the edge, one under it. His face: he looks; one or two on him, "oh"; three or more, he holds his breath, cheeks red; two bunches nose to nose, he gasps; one asleep on him, he smiles |
 | He rolls over, yawns, sleeps | the story's curled-up picture; five frames of his own standing yawn | with the little one's face in his arms; then up against the nest |
 | Dot | her perched picture asleep, her flying frames awake | an eyelid |

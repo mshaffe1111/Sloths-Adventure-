@@ -94,8 +94,25 @@ def walks(kind, f, wear, col, light):
     for e in eyes: lid(own, *e)
     if kind == 'duck': beak(own, [(121, 71), (135, 74), (150, 70)], [(121, 73), (135, 76), (152, 71), (159, 79), (152, 88), (136, 88), (124, 81)], 139, [(146, 77), (134, 80), (125, 77)])
     im = on(own); (cap(im, WEAR[kind][0], col, light) if wear == 'cap' else blanket(im, WEAR[kind][1], col, light)); return im
+def happy(own, kind, neck):
+    """its head as it walks on its shoulders as it sits (as 8-8's nest has them): in 2-8's cages, where the sitting pictures come from, they look sad in their sleep"""
+    (bx, eyes), n = WALK[kind][0], WEAR[kind][1]; h = cut(*bx)
+    for e in eyes: lid(h, *e)
+    if kind == 'duck': beak(h, [(121, 71), (135, 74), (150, 70)], [(121, 73), (135, 76), (152, 71), (159, 79), (152, 88), (136, 88), (124, 81)], 139, [(146, 77), (134, 80), (125, 77)])
+    cx, cy = [(neck[0][i] + neck[1][i]) / 2 for i in (0, 1)]; nx, ny = [(n[0][i] + n[1][i]) / 2 for i in (0, 1)]; dx, dy = round(cx - nx) + HEAD[kind][0], round(cy - ny) + HEAD[kind][1]; k = own.width + 40
+    if kind == 'otter': # (gray there, brown as it walks; its bib stays pale)
+        tint = Image.merge('RGBA', (*(c.point(lambda v, q=q: min(255, round(v * q))) for c, q in zip(own.split()[:3], (1.2, .97, .86))), own.getchannel('A'))); own = Image.composite(tint, own, own.convert('L').point(lambda v: round(255 * max(0, min(1, (165 - v) / 50)))))
+    # (its shoulders fall away from the neck, with a line of ink along them)
+    yl, half, fall = HEAD[kind][2:]; x0 = cx + HEAD[kind][0]; curve = [(x, yl + fall * (max(0, abs(x - x0) - half * .6) / half) ** 1.5) for x in range(-20, own.width + 21, 2)]
+    was = own.getchannel('A'); a = was.copy(); ImageDraw.Draw(a).polygon([(-20, -20), *curve, (own.width + 20, -20)], fill=0); own.putalpha(a); ink = own.copy(); line(ink, [(x, y + 1.5) for x, y in curve if abs(x - x0) > half * .95] if kind == 'duck' else [(x, y + 1.5) for x, y in curve], 3.4); ink.putalpha(ImageChops.multiply(ink.getchannel('A'), was.point(lambda v: 255 if v > 200 else 0))); own = ink
+    m = Image.new('L', h.size, 0); g = ImageDraw.Draw(m); low = yl - dy + 12; g.rectangle((0, 0, h.width, low), fill=255); m = m.filter(ImageFilter.GaussianBlur(5)); g = ImageDraw.Draw(m); g.rectangle((0, 0, h.width, low - 14), fill=255); h.putalpha(ImageChops.multiply(m, h.getchannel('A')))
+    return own, h, (dx, dy)
+# (how far the walking head is moved from neck on neck; the row of the sitting picture where its own head ends; half its neck; how steep its shoulders fall)
+HEAD = {'duck': (4, 0, 108, 34, 20), 'otter': (0, 0, 98, 40, 26)}
 def sits(kind, wear, col, light):
     box, eyes, top, neck = SIT[kind]; own = cut(*box)
+    if kind in HEAD:
+        own, h, (dx, dy) = happy(own, kind, neck); t = WEAR[kind][0]; im = on(own); im.alpha_composite(h, (PAD + dx, PAD + dy)); (cap(im, (t[0] + dx, t[1] + dy, *t[2:]), col, light) if wear == 'cap' else blanket(im, neck, col, light)); return im
     if kind == 'duck': fur(own, 77, 48, 12, 9, (96, 44)); fur(own, 118, 47, 10, 8, (100, 40)); fur(own, 64, 62, 9, 12, (58, 84)); fur(own, 70, 78, 12, 6, (60, 88))
     if kind == 'otter': fur(own, 113, 38, 12, 9, (136, 36)); fur(own, 171, 35, 10, 9, (150, 34)); fur(own, 151, 92, 16, 8, (134, 100)); smile(own, 151, 90, 9)
     if kind == 'capy': fur(own, 100, 34, 14, 7, (124, 34)); fur(own, 155, 101, 13, 7, (141, 96)); smile(own, 154, 99, 8)
