@@ -143,7 +143,7 @@ import { swimPush } from './softMud.ts'; // (ENG-W6MUD)
 import { drawCalmRing, drawCalmWaterBack, drawCalmWaterFront, drawCalmWaterOver, drawCalmWaterPlain } from './calmWaterArt.ts';
 import { swimHeadY } from './heroSwim.ts';
 import { WADE, WATER_SHAKE } from './openWater.ts'; // (ENG-SWIM)
-import { DUG, dugCatch, dugGrab, dugStep, dugTurnTo, holdsOn, type DugHall, type DugHold } from './dugHall.ts'; // (ENG-W6LIGHTS)
+import { DUG, dugCatch, dugGrab, dugStep, dugTurnTo, holdsOn, roofLeadsUp, type DugHall, type DugHold } from './dugHall.ts'; // (ENG-W6LIGHTS)
 import { oneScreenView } from './oneScreen.ts'; // (ENG-W6LIGHTS)
 import { CLAW, clawCatch, clawStep, clawUnder, isTop, type ClawRoot, type ClawState } from './clawRoot.ts'; // (ENG-W6CLAW)
 import type { OpenWaterPiece } from './pieces/openWaterPiece.ts'; // (ENG-SWIM)
@@ -2648,9 +2648,10 @@ export class GameEngine {
     if (this.refined) {
       // (carrying, a flick toward is a throw: the touch rules keep it a kick, never a run)
       this.input.kickNear = this.somethingToKick() || !!this.kit?.holding;
-      this.input.onVine = p.climbing || !!p.isVineSwinging;
+      const ownRoof = !!this.dugHold && !!this.dug && !!p.hanging && roofLeadsUp(this.dug, this.dugHold); // (ENG-W7DIG)
+      this.input.onVine = p.climbing || !!p.isVineSwinging || ownRoof;
       this.input.onSwing = !!p.isVineSwinging;
-      this.input.onRope = !!p.hanging;
+      this.input.onRope = !!p.hanging && !ownRoof;
       this.input.onNet = p.netId !== undefined;
       this.input.onDug = !!p.dugHold;
     }
@@ -10489,7 +10490,7 @@ export class GameEngine {
   /** the stage's pieces make what they draw from (stageReady.ts, under the title card) */
   /** what he has been shown since the game was opened (PieceHost.shownBefore) */
   private readonly shown = new Set<string>();
-  settlePieces() { for (const q of this.pieces) q.settle?.(); if (this.currentStage.searchFerns?.length) settleFerns(); }
+  settlePieces() { for (const q of this.pieces) q.settle?.(); this.slideRun?.settle(this.viewCssW, this.viewCssH, this.renderDpr()); if (this.currentStage.searchFerns?.length) settleFerns(); }
   public render() {
     const ctx = this.ctx;
     const dpr = this.renderDpr();
@@ -10517,7 +10518,7 @@ export class GameEngine {
       return;
     }
     if (this.slideRun?.sliding) {
-      this.slideRun.draw(ctx, this.viewCssW, this.viewCssH, dpr);
+      this.slideRun.draw(ctx, this.viewCssW, this.viewCssH, dpr, this.isPaused);
       ctx.restore();
       return;
     }

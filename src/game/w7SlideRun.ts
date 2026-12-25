@@ -6,7 +6,7 @@
  * engine's, through `SlideHost`.
  */
 import { SlideSim, type SlideStage } from './w7Slide.ts';
-import { drawCrumble, drawFall, drawHallLight, drawSlide, prewarmSlide, warmSlide } from './w7SlideArt.ts';
+import { drawCrumble, drawFall, drawHallLight, drawSlide, dropRush, prewarmSlide, warmSlide } from './w7SlideArt.ts';
 import type { InputState } from './types.ts';
 import { sound } from './audio.ts';
 import { FONT_UI } from './fonts.ts';
@@ -57,6 +57,11 @@ export class SlideRun {
 
   get sliding() {
     return this.phase === 'slide';
+  }
+
+  /** (ENG-LIGHT) the whole of the flume's warm drawing at once, under the title card (engine.ts settlePieces): it was made in his first second on the floor, eight frames of 65 to 180 ms. A picture not in yet: overlay() makes the rest as ever */
+  settle(W: number, H: number, dpr: number): void {
+    while (this.warmed < 8 && prewarmSlide(this.sim, W, H, dpr, this.warmed)) this.warmed++;
   }
 
   /** a line of his, in the bubble (World 7: his own voice) */
@@ -156,6 +161,7 @@ export class SlideRun {
         this.phase = 'out';
         this.host.comeOut(this.st.outAt.x, this.st.outAt.y);
         sound.playLevelStart();
+        dropRush();
         this.cameOut();
       }
     }
@@ -167,8 +173,8 @@ export class SlideRun {
   }
 
   /** the slide's picture (css px; the engine has set the scale) */
-  draw(ctx: CanvasRenderingContext2D, W: number, H: number, dpr: number) {
-    drawSlide(ctx, this.sim, W, H, dpr, this.say);
+  draw(ctx: CanvasRenderingContext2D, W: number, H: number, dpr: number, stands = false) {
+    drawSlide(ctx, this.sim, W, H, dpr, this.say, stands);
   }
 
   /**

@@ -45,7 +45,7 @@ import { W39_URLS, warm39All } from './w39Art.ts';
 import { friendsArtUrls, warmFriendsArt } from './friendsArt.ts';
 import { GIANT_URLS } from './giantArtData.ts';
 import { railArtReady, thornUrls } from './railArt.ts';
-import { W4_PROPS_URL, w4ArtReady } from './w4Art.ts';
+import { W4_BELLIES_URL, W4_PROPS_URL, w4ArtReady, w4BelliesReady } from './w4Art.ts';
 import { W4_GRIT_URL, w4GritReady } from './w4Grit.ts';
 import { PETAL_SET_IDS, PETAL_SETS, petalsReady } from './petalSprites.ts';
 import { W5_PROPS_URL, W5B_PROPS_URL, w5ArtReady, w5bArtReady } from './w5Art.ts';
@@ -84,6 +84,7 @@ import { BOSS_ATK_URL, bossAtkReady } from './bossAtk.ts';
 import { perfNote } from './perfLog.ts';
 import { groundUrl, hasGround, warmGround } from './groundPaint.ts';
 import { DRESS_URL, dressNewReady, dressNewUrl, dressReady } from './dressArt.ts';
+import { DRESS_UNDER_URL, dressUnderReady } from './dressUnder.ts';
 import { gateArtReady, gateUrl, pitWaterReady, pitWaterUrl, STAGE_ART_URL, stageArtReady } from './stageArt.ts';
 import { W1_PIT_URLS, w1PitsReady } from './w1Pits.ts';
 import { W1_CLUE_URL, W1_NEW_URL, w1ClueReady, w1NewReady } from './w1NewArt.ts';
@@ -128,6 +129,8 @@ export function start(keys: readonly string[]): string[] {
     } else if (k === 'w4-props') {
       w4ArtReady();
       urls.push(W4_PROPS_URL);
+      w4BelliesReady(); // [ENG-W6MUD]
+      urls.push(W4_BELLIES_URL);
     } else if (k === 'w5-props') {
       w5ArtReady();
       urls.push(W5_PROPS_URL);
@@ -146,6 +149,7 @@ export function start(keys: readonly string[]): string[] {
       if (url) {
         dressNewReady(w);
         urls.push(url);
+        if (w === 1) { dressUnderReady(); urls.push(DRESS_UNDER_URL); } // [ENG-W6MUD]
       }
     } else if (k === 'faces810') {
       w810FaceReady();
