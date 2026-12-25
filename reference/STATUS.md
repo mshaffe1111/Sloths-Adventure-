@@ -42,6 +42,7 @@ After his merge: watch the deploy (gh-pages, deployment status), the APK on Rele
 ## THE LEAD'S RULINGS, to send when the lanes start
 - ENG-W6MUD: climbTime's 7 becomes 6, YES (8-7 is laid by hand). 10-9's list: the recorder names what any layout can have. Third full level for SCOUT-W6: 8-1.
 - ENG-W5T: the line that 8-1's falls end, proven by their own test: YES. ENG-W5E: 8-3 keeps `w8night`; 8-2 gets a sky of its own (DIRECT-65 looks at `w8first` first).
+- ENG-SWIM: the last flag gets a branch of its own as 8-4 has, only for a level where no life can be lost: YES.
 - DIRECT-65: w8Fair: the row about steps without a trunk goes to 8-5, the two about the old rolled 8-2 go with it: YES.
 - ENG-W5F: the firefly she goes after with him in tow: YES. ENG-W89: the pit's edge is the level line where the wood behind turns lighter; the one pillow where he carries her stays the exception.
 - DIRECT-62: no heart per round on Easy, nothing there costs one. First the small windows for her pages, then the old fight and its pictures out.
@@ -59,7 +60,7 @@ Red on it, all known: 8-8's bow (until 8-5 has the line), 8-6's last flag too fa
 | 8-3 | ENG-W5E | merge c567b4c4e3304f8b30a4b56576d22b0f379d0c92, checks running, not ready | t-eng-w5e |
 | 8-4 | DIRECT-68 | c94241ca83ccb827e1d6583bc6868eea0f58c38f, 2:15, full list owed, end card to look at | reference/design/v2/w8-4-TURNOVER.md |
 | 8-5 | ENG-W5F | a521e7766999d97fc3e455e02a65ba2e3b10ac7c, 1:35 to 1:45, seconds missing | reference/qa-reports/ENG-W5F/w85/TURNOVER.md |
-| 8-6 | ENG-SWIM | in the tree; three more valleys, last flag | t-eng-swim |
+| 8-6 | ENG-SWIM | fb78d547ba31136c1ae9156c5c731d6c47c47c6c, three valleys in, 2:04 (REPORTED); first: why one finger play lost 13 tries; the older one is in the tree | reference/qa-reports/ENG-SWIM/8-6/REPORT.md |
 | 8-7 | ENG-W6HERD | in the tree; SCOUT-W6: not yet, one silent standstill, then yes | reference/qa-reports/SCOUT-W6/8-7/READ.md on t-w6-scout |
 | 8-8 | ENG-W6LIGHTS | in the tree; frame time passes; suite's last parts running | t-eng-w6lights |
 | 8-9 | ENG-W89 | the littlest carried home, gray and painted: 62711737f17b38c8cca3d9bafe435d6e616d5503, 1:43 without the end scene; DIRECT-58 reads it | reference/qa-reports/ENG-W89/TURNOVER.md |
