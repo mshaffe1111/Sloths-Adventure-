@@ -11,7 +11,7 @@
 1. World 7's old generator, about 2,650 lines, goes out (the recipe is with the lead; `git rm` plus the readers that name it).
 2. 2-2's ponds use a rule of their own (`pondRoom`); make it the engine's general one (ENG-BOTS2).
 3. `lateCut` keeps a 1x1 canvas it does not need (ENG-LIGHT).
-4. `recordfiles.mjs` should itself keep a picture only some layouts draw, and say what it dropped; this time ENG-W6MUD put six back by hand.
+4. `recordfiles.mjs` should itself keep a picture only some layouts draw, and say what it dropped; this time ENG-W6MUD put six back by hand. And it must name what ANY layout of a rolled level can have: 10-9 and 10-7 lack `props/bounce.webp` in 0.10.26 (harmless: loaded as the level opens, not ahead). ENG-W6MUD has it.
 5. The world map fetches a guardians' sheet, 507 KB, for one small picture of World 10.
 6. 7-4's title card stands still for about 2 s on a slow machine.
 7. `tools/validate/validate.test.ts`: four old reds (R-165.139), in no CI job.
