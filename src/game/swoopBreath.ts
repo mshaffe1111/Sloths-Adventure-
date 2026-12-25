@@ -5,6 +5,8 @@
  *               as he comes over them. On the rim the clock is true: he sees it come, and leaps with it; thrown back there he has half a second
  *   the way on  at the top the breath is over and he drifts out over the edge: to let go there is the longest fall there is
  */
+import { paintHead, sleepersReady } from './swoopSleepers.ts';
+import { hemReady, layRim } from './swoopTops.ts';
 import { SKETCH } from './swoopArt.ts';
 import { type Crest } from './swoop.ts';
 
@@ -72,6 +74,12 @@ export function drawBreath(ctx: CanvasRenderingContext2D, q: Lungs, t: number, f
   }
   // the hollow, their heads in it, and its front rim over them
   ctx.fillStyle = flat ? '#26262b' : '#0b1119'; ctx.beginPath(); ctx.ellipse(mid, c.y + 5, w / 2 - 12, 15, 0, 0, 7); ctx.fill();
+  if (!flat && sleepersReady() && hemReady()) {
+    // in paint: World 1's squirrels, a mother and her small ones by turns, and the rim in leaves
+    const m = Math.max(3, Math.floor((w - 60) / 36));
+    for (let i = 0; i < m; i++) { const x = mid + (i - (m - 1) / 2) * 35, kid = i % 2 === 1; ctx.save(); ctx.beginPath(); ctx.rect(x - 40, c.y - 70, 80, 86); ctx.clip(); paintHead(ctx, x, c.y + (kid ? 12 : 10) - 5 * br, kid, i < m / 2 ? 1 : -1, br); ctx.restore(); }
+    layRim(ctx, mid - w / 2 + 6, mid + w / 2 - 6, (x) => c.y + 4 + 11 * (1 - ((x - mid) / (w / 2)) ** 2)); ctx.restore(); return;
+  }
   const n = Math.max(3, Math.floor((w - 50) / 38));
   for (let i = 0; i < n; i++) {
     const x = mid + (i - (n - 1) / 2) * 37, up = 3 + 6 * br + (i % 2 ? 2 : 0);

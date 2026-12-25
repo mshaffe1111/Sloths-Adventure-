@@ -3,6 +3,7 @@
  */
 import { bedsOn, crestsOf, SWOOP_ENDS, treetopsOf, type Crest, type SwoopRow, type Treetops } from './swoop.ts';
 import { hemReady, layHem } from './swoopTops.ts';
+import { paintSleeper, sleepersReady, type Kin } from './swoopSleepers.ts';
 
 /** px of picture over the highest leaf; how far down it goes under the deepest dip; its sharpness; how far a clump sits from the next */
 const OVER = 70, UNDER = 380, DENSITY = 0.8, EVERY = 38;
@@ -10,7 +11,7 @@ interface Pic { c: HTMLCanvasElement; x0: number; x1: number; y0: number; y1: nu
 const baked = new WeakMap<SwoopRow, Pic[]>();
 const DEEP = '#10161c';
 /** the dark inside the painted wood */
-const NIGHT = [9, 15, 28] as const;
+const NIGHT = [9, 15, 28] as const, INSIDE = 28;
 function bake(r: SwoopRow): Pic[] {
   const c = crestsOf(r), T = treetopsOf(r), out: Pic[] = [];
   const clumps: Array<{ x: number; y: number; s: number; k: number }> = [];
@@ -19,12 +20,16 @@ function bake(r: SwoopRow): Pic[] {
   for (let i = 0; i < cuts.length - 1; i++) {
     const x0 = cuts[i], x1 = cuts[i + 1]; let hi = 1e9, lo = -1e9;
     for (let x = x0; x <= x1; x += 10) { const y = T.at(x); hi = Math.min(hi, y); lo = Math.max(lo, y); }
+    // (the wood before the first hill goes down as deep as what comes after it: its foot was dark where the next picture's was not, a seam from top to bottom)
+    if (hemReady()) for (let x = x1; x <= x1 + 700; x += 10) lo = Math.max(lo, T.at(x));
     const y0 = hi - OVER, y1 = lo + UNDER, pic = document.createElement('canvas');
     pic.width = Math.ceil((x1 - x0) * DENSITY); pic.height = Math.ceil((y1 - y0) * DENSITY);
     const g = pic.getContext('2d')!;
     g.scale(DENSITY, DENSITY); g.translate(-x0, -y0);
     g.fillStyle = hemReady() ? `rgb(${NIGHT.join()})` : DEEP; g.beginPath(); g.moveTo(x0 - 5, y1);
-    for (let x = x0 - 5; x <= x1 + 5; x += 5) g.lineTo(x, T.at(x) + 14);
+    // (in paint the dark keeps so far from the edge whichever way it lies, measured across it: straight down, it stood as black nicks between the leaves of a steep side and left the foot of a dip open)
+    const inside = (x: number): number => { let y = -1e9; for (let u = -INSIDE; u <= INSIDE; u += 4) y = Math.max(y, T.at(x + u) + Math.sqrt(INSIDE * INSIDE - u * u)); return y; };
+    for (let x = x0 - 5; x <= x1 + 5; x += 5) g.lineTo(x, hemReady() ? inside(x) : T.at(x) + 14);
     g.lineTo(x1 + 5, y1); g.fill();
     if (hemReady()) {
       layHem(g, T, c[0].x - SWOOP_ENDS - 1420, x0, x1, DENSITY);
@@ -33,7 +38,7 @@ function bake(r: SwoopRow): Pic[] {
       g.globalCompositeOperation = 'source-atop';
       for (let x = x0; x < x1; x += 16) {
         const y = p.y + (q.y - p.y) * Math.max(0, Math.min(1, (x - p.x) / Math.max(1, q.x - p.x))), n = g.createLinearGradient(0, y, 0, y + 1300);
-        for (const [at, a] of [[0, 0], [0.1, 0.05], [0.35, 0.3], [0.7, 0.62], [1, 0.9]] as const) n.addColorStop(at, `rgba(${r0}, ${g0}, ${b0}, ${a})`);
+        for (const [at, a] of [[0, 0], [0.07, 0.03], [0.2, 0.3], [0.36, 0.56], [0.6, 0.76], [1, 0.92]] as const) n.addColorStop(at, `rgba(${r0}, ${g0}, ${b0}, ${a})`);
         g.fillStyle = n; g.fillRect(x, y0, 16, y1 - y0);
       }
       const n = g.createLinearGradient(0, y1 - 200, 0, y1 - 4); n.addColorStop(0, `rgba(${r0}, ${g0}, ${b0}, 0)`); n.addColorStop(1, `rgb(${r0}, ${g0}, ${b0})`); g.fillStyle = n; g.fillRect(x0 - 5, y1 - 200, x1 - x0 + 10, 200);
@@ -90,7 +95,8 @@ export function sketchHills(ctx: CanvasRenderingContext2D, T: Treetops, v: View,
   ctx.beginPath(); for (let x = x0; x <= x1; x += 10) { const y = T.at(x) + 3; if (x === x0) ctx.moveTo(x, y); else ctx.lineTo(x, y); } ctx.strokeStyle = SKETCH.rim; ctx.lineWidth = 6; ctx.lineJoin = 'round'; ctx.stroke();
 }
 /** somebody asleep, his feet at (x, y): a ball that breathes. `woke` under 0: asleep; else so long awake (s), eyes on `at`. `shove` over 0: that long since they shoved */
-export function drawSleeper(ctx: CanvasRenderingContext2D, x: number, y: number, t: number, woke: number, shove: number, at: number, /** one eye open */ peeks = false, /** him on his belly, 1 now to 0 gone */ sat = 0): void {
+export function drawSleeper(ctx: CanvasRenderingContext2D, x: number, y: number, t: number, woke: number, shove: number, at: number, /** one eye open */ peeks = false, /** him on his belly, 1 now to 0 gone */ sat = 0, /** his place in the family: in paint; none: the gray one */ kin?: Kin): void {
+  if (kin && sleepersReady()) return paintSleeper(ctx, x, y, t, woke, shove, at, peeks, sat, kin);
   const awake = woke >= 0, br = awake ? 0 : Math.sin(t * 1.7 + x * 0.05), up = awake ? Math.min(1, woke / 0.12) : 0, push = shove > 0 && shove < 0.3 ? Math.sin((shove / 0.3) * Math.PI) : 0, d = Math.sign(at - x) || 1;
   ctx.save(); ctx.translate(x + d * 16 * push, y + 5); ctx.scale(1 + 0.03 * br - 0.08 * up + 0.2 * sat, 1 - 0.05 * br + 0.24 * up + 0.12 * push - 0.34 * sat);
   ctx.fillStyle = '#8c98a3'; ctx.strokeStyle = '#2b353e'; ctx.lineWidth = 3;
