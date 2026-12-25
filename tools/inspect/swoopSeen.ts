@@ -25,6 +25,8 @@ export function seen(w: number, h: number, runs = RUNS, mist = true): Seen[] {
     const things = [
       ...q.asleep.map((s) => ({ what: s.dip >= 0 ? 'asleep in the dip' : 'asleep on the crown', wave: s.dip >= 0 ? s.dip : s.crown - 1, x0: s.x - 28, x1: s.x + 28, y0: s.y - 46, y1: s.y })),
       ...c.flatMap((k, i) => (k.land ? [{ what: 'the bed', wave: i - 1, ...((b) => ({ x0: k.x + (b[0] + b[1]) / 2 - 40, x1: k.x + (b[0] + b[1]) / 2 + 40 }))(bedsOn(k).reduce((a, b) => (b[1] - b[0] > a[1] - a[0] ? b : a))), y0: k.y - 20, y1: k.y }] : [])),
+      // (the near shoulder of the crown he has to get over: how high, and how far)
+      ...c.slice(1).map((k, i) => ({ what: 'the next top', wave: i, x0: k.x - k.flat[0] - 10, x1: k.x - k.flat[0] + 20, y0: k.y - 12, y1: k.y + 12 })),
       ...row.waves.map((_, i) => ({ what: "the dip's bottom", wave: i, ...((d) => ({ x0: d.x - 10, x1: d.x + 10, y0: d.y - 10, y1: d.y }))(dipOf(row, c, i)) })),
     ].map((z) => ({ ...z, since: NaN }));
     // (one drop at a time: where he let go, and what had been in the picture for how long then and at its lowest)
@@ -43,7 +45,7 @@ export function seen(w: number, h: number, runs = RUNS, mist = true): Seen[] {
       if (drop && q.f.mode !== 'dive' && q.f.mode !== 'settle') {
         // (what this drop was about: the next crown if he came down over it, else the dip, if he let go before it and fell into it at all)
         const D = drop, next = c[D.i + 1], on = q.f.x > next.x - next.flat[0] - 40, dip = dipOf(row, c, D.i), into = !on && D.x < dip.x && D.y > Math.max(c[D.i].y, next.y) + 60;
-        things.forEach((z, n) => { if (z.wave === D.i && (z.what.includes('dip') ? into : on)) note(z.what, D.i, D.fold[n], D.low[n]); });
+        things.forEach((z, n) => { if (z.wave === D.i && (z.what.includes('dip') ? into : z.what.includes('top') ? into && D.x > c[D.i].x + c[D.i].flat[1] - 60 : on)) note(z.what, D.i, D.fold[n], D.low[n]); });
         drop = null;
       }
       was = q.f.mode;

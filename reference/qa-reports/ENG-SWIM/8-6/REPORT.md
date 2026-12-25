@@ -1,7 +1,17 @@
 # 8-6 "Glide by Moonlight", the whole toy (ENG-SWIM, 12-24, 5:36 PM ET)
 
-Fifth hash, 7:16 PM: code `2a9d450144951fb69a2edbb18e5c0d0ad9dd1605` on t-eng-swim. Page: `python3 tools/testlink/build.py --toy w86`. It opens on the PLAIN GRAY SKETCH (no paint, no bar, no hearts); the switch has six empty waves, landing alone, on and on, and the whole flight on the painted wood for the workshop.
+On Matt's phone: the fifth hash, 7:16 PM, code `2a9d450144951fb69a2edbb18e5c0d0ad9dd1605` on t-eng-swim. The section just below is newer and not on his phone. Page: `python3 tools/testlink/build.py --toy w86`. It opens on the PLAIN GRAY SKETCH (no paint, no bar, no hearts); the switch has six empty waves, landing alone, on and on, and the whole flight on the painted wood for the workshop.
 Pictures: `last-bed.webp` (from the last crest to the end, both ways up), `dips-sideways.webp` (the two dips with sleepers, the phone turned), `sketch-upright.webp`, `sketch-sideways.webp`, `whole-upright.webp` (painted, the big shadow still a butterfly in it), `parachute.jpg`. Numbers: `hands.txt`.
+
+## New since b25db80a5 (7:45 PM): the lead's two notes
+Pictures: `last-bed-light-upright.webp`, `last-bed-light-sideways.webp` (opened early and carried in, three stills; the light calling him to let go; calling him to open; the ninth wave).
+- **Over the last bed the open leaf carries him into the light.** Once he has let go, it bears him to the middle of the gap, slowly if he opened early. A test lets go at 7 places and opens after 6 different times: 42 of 42 come down in the light. Still a miss: never letting go (he sails past), and not opening (a thump).
+- **After two tries lost there the light calls:** it swells when it is time for his thumb to change. Off the crest, to let go; low over the bed and still folded, to open. Never before the second miss.
+- **The ninth wave, measured.** Its top was in the picture 4.6 s before he lets go with the phone turned, but only 0.4 s upright (the middle of 60 flights). Waves 3, 5, 7 and 10 were worse upright: 0.0 to 0.3 s. Upright the picture is 720 px wide now, not 660, and he stands a little further left: 0.8 s at the ninth, at least 0.4 s everywhere. He is 8 % smaller upright for it. A test keeps it.
+- **On the page in real time:** the last bed, 80 landings, none lost. Whole flights, seeds 5 and 23, both hands, both ways up: 54.7 to 73.5 s, one to four tries lost, none at the ninth wave in 80 fast flights.
+- In the fast runs, 40 flights a hand: 0.3 s 0 in the middle and 2 at most in 9 of 10; 0.5 s 0 and 4; the same behind the shadow. All 160 there.
+- Tests: swoop 20 (three new; one line added to the "never blind" test, because the tool behind it now also measures the next top, which has its own test), seven files 67 pass, 0 fail. tsc clean, generalitycheck PASS.
+- **The wide sweep's four long files** (code of 874195194): stageQuality, dark, zones green; darkBots still running.
 
 ## New since 4c7d941ff: the last bed (the lead's four)
 - **The last crest is a place to rest:** however high he comes, the leaf sets him down on it. So he always starts from the same height and sees the bed itself, both ways up, till he is down: at worst 1.8 s before he lets go.

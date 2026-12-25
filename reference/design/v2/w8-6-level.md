@@ -1,4 +1,6 @@
 # 8-6 Glide by Moonlight: from the toy to a level (ENG-SWIM, Thu 12-24, for the lead)
+**Ruled by the lead, Thu 12-24:** the sky, yes, with small white stars only, no mirror at the rocks, no green lights. The quiet place, yes, as written. Dot silent, yes. **Idea 1, yes: in gray now, with the find.** Idea 2 only after he has flown idea 1. The leaf over the smallest sleeper is the ending, whatever else goes. The treetops: a trial from our own leaves, after idea 1.
+
 **One sentence a child says:** "Let go to fall, hold to fly, and shhh, they're all asleep!" Toy: `b25db80a5` on `t-eng-swim`. **Nothing here is built before Matt has played it.** All "new" below is paper, not in a hand.
 **Law:** the longer he fell, the higher he swoops; two shadows on the treetops, and the big one folds a moment before he should; nine asleep and room for one; it hangs itself up beside his, and is gone. Nobody says a word.
 
@@ -17,7 +19,7 @@
 | **8. The quiet place** | The highest crown of all, the whole wood under it, the window again and nearer. Eleven steps, a turn, eleven back. **If he stands still, thumb off, so does somebody: the figure stops, and turns to the window.** One breath. Then the window is empty. He may fly straight on | 0:14 | new |
 | **9. The second shadow** | It is there from the next crest on | 0:09 | as it is |
 | **10. The longest fall** | Nine asleep, room for one; the shadow hangs itself up beside his | 0:08 | as it is |
-| **11. The way out** | He folds his leaf out and **lays it over the smallest one, who had none.** Down the trunk on tiptoe to the foot of the wood, not a sound; the gate | 0:12 | new |
+| **11. The way out** | He folds his leaf out and **lays it over the smallest one, who had none.** Down the trunk on tiptoe to the foot of the wood, not a sound. **In the dark behind him twelve pairs of orange eyes,** walking the way he will walk (so the monkeys get to 8-9): one picture, no stop. The gate | 0:12 | new |
 
 **Parts 2, 3, 4, 6, 9 and 10 are measured, the rest are guesses.** An ordinary hand loses up to 0:22 on the real page, so about 2:30; the find adds some 0:10. If both ideas turn out no fun, this is an honest 1:33, and I would rather say so than fill it.
 
@@ -51,7 +53,7 @@ The lead: four tries on the way are its hardness, the bed is the reward. In 40 f
 ## What I thought of and leave out
 - **A small one asleep, hanging on to his foot:** pretty, but 8-5 is about being held, and 8-7 opens with small ones walking.
 - **Wind, a second leaf, fruit in the air, a race with the shadow:** each makes it a level about being quick. This one is about being quiet.
-- **Twelve pairs of orange eyes going his way** (journey, first to be cut): I would cut them. The quiet place has one thing to look at, and it is the window.
+- **Twelve pairs of orange eyes seen from the air** (journey): the quiet place has one thing to look at, and it is the window. They are on the way out instead (the lead).
 
 ## The find: three small scratches, higher than any swoop
 **What:** the same as in 8-1 and 8-5, a bird's foot, in the bark of a dead top that stands out of the wood like a mast. No word.
@@ -63,7 +65,7 @@ The lead: four tries on the way are its hardness, the bed is the reward. In 40 f
 - **Five flags:** where he takes the leaf, the first bough, the last breathing tree, the quiet place, the crest before the last bed. After a miss he is on the crest he came from, as now: 3 seconds, no heart.
 - **Dot does not say a word in this level,** and that is the joke: both wings over her beak from beginning to end. So her hurt line for 8-6 to 8-9 has to be off here too. She must be plainly on his head when the second shadow comes, or a child says "Dot!".
 - **Goal:** "Glide by moonlight. Don't wake anybody." **One tip,** at the step in part 1, the toy's line: "Hold to fly. Let go to fall." **Journal and map:** as SCOUT-W7 has them in `w8-words.md`. His line about Flicker's cousins blinking on ahead: out, no firefly is up tonight.
-- **After the second miss at the last bed** (W8-PITCH-2: "nothing tells him why he lost"): the light on the bed brightens once as the gap comes under him. In the next hash, with the leaf that carries him in slowly when he has let go early.
+- **After the second miss at the last bed** (W8-PITCH-2: "nothing tells him why he lost") the light on it swells when it is time for his thumb to change. Built, and so is the leaf that carries him into the light once he has let go; not yet on Matt's phone.
 
 ## The sky: his own night, made from our own paint (stills made, the lead to choose)
 Stills: `reference/qa-reports/ENG-SWIM/8-6/sky/sky-upright.webp`, `sky-sideways.webp`; the whole strip `strip.webp`. Real stills of the toy's painted flight; only the pictures behind it are changed, outside the game. **Not in the engine yet.**

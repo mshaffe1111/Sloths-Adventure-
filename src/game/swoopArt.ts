@@ -197,18 +197,20 @@ export function drawHanging(ctx: CanvasRenderingContext2D, x: number, y: number,
 }
 export const HANG = { climbs: 0.9, turns: 0.5, up: 0.5, glint: 0.8, runs: 1.6, till: 2.7, gone: 0.5, ends: 4.3 } as const;
 /** THE LAST GAP is the brightest thing down there and shows how wide it is: the moon falls into it, on the leaves between the sleepers and up in a pale shaft */
-export function drawGap(ctx: CanvasRenderingContext2D, c: Crest, v: View): void {
+export function drawGap(ctx: CanvasRenderingContext2D, c: Crest, v: View, /** it calls him, 0 to 1: brighter */ call = 0): void {
   const [a, b] = bedsOn(c).reduce((p, q) => (q[1] - q[0] > p[1] - p[0] ? q : p)), x0 = c.x + a, x1 = c.x + b;
   if (x1 < v.x || x0 > v.x + v.w || c.y - 420 > v.y + v.h) return;
   ctx.save();
-  const g = ctx.createLinearGradient(0, c.y, 0, c.y - 420); g.addColorStop(0, 'rgba(255, 246, 214, 0.5)'); g.addColorStop(1, 'rgba(255, 246, 214, 0)');
+  const g = ctx.createLinearGradient(0, c.y, 0, c.y - 420); g.addColorStop(0, `rgba(255, 246, 214, ${(0.5 + 0.45 * call).toFixed(3)})`); if (call > 0) g.addColorStop(0.6, `rgba(255, 246, 214, ${(0.2 + 0.45 * call).toFixed(3)})`); g.addColorStop(1, 'rgba(255, 246, 214, 0)');
   ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(x0, c.y); ctx.lineTo(x0 + 26, c.y - 420); ctx.lineTo(x1 + 26, c.y - 420); ctx.lineTo(x1, c.y); ctx.fill();
   ctx.restore();
 }
 /** and on the leaves themselves, over them: a bright pillow from sleeper to sleeper */
-export function drawBedLight(ctx: CanvasRenderingContext2D, c: Crest): void {
+export function drawBedLight(ctx: CanvasRenderingContext2D, c: Crest, call = 0): void {
   const [a, b] = bedsOn(c).reduce((p, q) => (q[1] - q[0] > p[1] - p[0] ? q : p));
-  ctx.save(); ctx.fillStyle = '#fff3c4'; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 3; ctx.beginPath(); ctx.roundRect(c.x + a + 3, c.y - 7, b - a - 6, 22, 11); ctx.fill(); ctx.stroke(); ctx.restore();
+  ctx.save();
+  if (call > 0) for (const [w, h] of [[34, 40], [16, 22]]) { ctx.fillStyle = `rgba(255, 236, 160, ${(0.3 * call).toFixed(3)})`; ctx.beginPath(); ctx.roundRect(c.x + a - w, c.y + 4 - h, b - a + 2 * w, 2 * h, h); ctx.fill(); }
+  ctx.fillStyle = '#fff3c4'; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 3; ctx.beginPath(); ctx.roundRect(c.x + a + 3, c.y - 7, b - a - 6, 22, 11); ctx.fill(); ctx.stroke(); ctx.restore();
 }
 /** A LIT WINDOW in a tree behind the highest crown, somebody walking up and down in it: eleven steps, a turn, eleven back. Seen from the wave before, and only from high up: `on` px along
  *  from that wave's crown he is `high` px over it. It is what a high swoop is for */

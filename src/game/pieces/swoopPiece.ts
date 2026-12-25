@@ -35,7 +35,9 @@ const EDGE = 26, ROLL = { from: 130, in: 24 } as const;
 /** missed the same crown this often, the leaf is kinder over its bed: with each miss more he may open so much sooner, and later (share), at most so many times */
 const KIND = { after: 2, more: 0.18, most: 3 } as const;
 /** where he is in the picture: so far in from its left; and upright and sideways the crests lie this far down it, and he never nearer its top or further down than this (shares) */
-const VIEW = { in: { up: 0.17, side: 0.24 }, crest: { up: 0.4, side: 0.4 }, home: { up: 0.62, side: 0.84 }, least: { up: 0.13, side: 0.05 }, most: { up: 0.66, side: 0.68 }, ease: 7, dive: 15, /** the next wave is laid in the picture so far before its crest, and so much is seen under its lowest leaves (px) */ soon: 150, under: 34 } as const;
+const VIEW = { in: { up: 0.15, side: 0.24 }, crest: { up: 0.4, side: 0.4 }, home: { up: 0.62, side: 0.84 }, least: { up: 0.13, side: 0.05 }, most: { up: 0.66, side: 0.68 }, ease: 7, dive: 15, /** the next wave is laid in the picture so far before its crest, and so much is seen under its lowest leaves (px) */ soon: 150, under: 34 } as const;
+/** the light on the last bed calls after so many tries lost there: so far before the crest's edge (px), so low over the bed (px), and swells in so long (s) */
+const CALL = { after: 2, before: 40, low: 330, swells: 0.12 } as const;
 /** somebody asleep: where, on which crown (or in which wave's dip), and when he woke */
 interface Asleep { x: number; y: number; crown: number; dip: number; woke: number; /** one eye, since when */ peeks: number; /** him on his belly, since when */ sat: number }
 interface Bit { x: number; y: number; vx: number; vy: number; at: number; c: number; r: number }
@@ -71,6 +73,9 @@ export class SwoopPiece implements StagePiece {
   /** the crest he has come to, tries lost, and is he done (his thumbs his own again) */
   crest = 0;
   lost = 0;
+  /** THE LIGHT ON THE LAST BED CALLS HIM (W8-PITCH-2: "nothing tells him why he lost"): after two tries lost there it swells whenever it is time for his thumb to change: off the crest, to
+   *  let go; low over the bed and still folded, to open. 0 to 1 */
+  call = 0;
   /** misses since the last crown he came to */
   private missed = 0;
   done = false;
@@ -121,9 +126,10 @@ export class SwoopPiece implements StagePiece {
       if (f.x < c.x - (must || f.mode === 'perch' ? c.flat[0] + EDGE : 20) || (must && f.mode !== 'perch')) break;
       this.crest = i; this.missed = 0; host.respawnAt(c.x, c.y);
     }
-    if (!this.back && this.nearBy() && f.mode !== 'dive' && f.mode !== 'settle' && f.mode !== 'perch' && f.x > this.past) { this.log.push({ what: 'gust', v: 0, t: host.t, x: f.x, y: f.y }); this.fall(host, true); }
+    if (!this.back && this.nearBy() && f.mode !== 'dive' && f.mode !== 'settle' && f.mode !== 'perch' && !f.dropped && f.x > this.past) { this.log.push({ what: 'gust', v: 0, t: host.t, x: f.x, y: f.y }); this.fall(host, true); }
     // (nobody hangs there for ever: missed the last gap this often, and he need not even let go: over the middle of it the leaf sets him down)
     if (!this.back && this.nearBy() && this.missed >= AGAIN.enough && (f.mode === 'glide' || f.mode === 'rise') && f.x > this.past - 70) f.mode = 'settle';
+    { const c = this.crests[this.crest], now = !this.back && this.nearBy() && this.missed >= CALL.after && (f.mode === 'dive' ? this.tops.at(f.x) - f.y < CALL.low && f.x > c.x + c.flat[1] : !f.dropped && (f.mode === 'glide' || f.mode === 'rise') && f.x > c.x + c.flat[1] - CALL.before); this.call += ((now ? 1 : 0) - this.call) * Math.min(1, dt / CALL.swells); }
     // ── how he lies in the air, and how far the leaf is open
     if (!this.back) this.rig.step(dt, f, null);
     { const c = this.crests[this.crests.length - 2]; if (this.way && Number.isNaN(this.up) && this.crest >= this.crests.length - 3 && f.x > c.x - c.flat[0] - 110) this.up = host.t; }
@@ -231,12 +237,12 @@ export class SwoopPiece implements StagePiece {
     if (layer === 'under' || layer === 'world') {
       // (seen only from up here: the higher he swoops the more of it)
       if (this.way && this.crests[this.peak - 1]) drawWindow(ctx, this.crests[this.peak], f.x - this.crests[this.peak - 1].x, this.crests[this.peak - 1].y - f.y, host.t, this.gray);
-      if (this.way) { drawMoonStone(ctx, last.x + 40, last.y, v, this.gray); drawHanging(ctx, last.x + 78, last.y, host.t - this.up, host.t - this.home, Number.isNaN(this.home) ? NaN : f.x); drawGap(ctx, last, v); }
+      if (this.way) { drawMoonStone(ctx, last.x + 40, last.y, v, this.gray); drawHanging(ctx, last.x + 78, last.y, host.t - this.up, host.t - this.home, Number.isNaN(this.home) ? NaN : f.x); drawGap(ctx, last, v, this.call); }
       if (layer === 'under') return;
     }
     if (layer === 'back' || layer === 'world') {
       if (this.gray) sketchHills(ctx, this.tops, v); else drawTreetops(ctx, this.row, v);
-      if (this.way) drawBedLight(ctx, last);
+      if (this.way) drawBedLight(ctx, last, this.call);
       for (const q of this.asleep) if (q.x > v.x - 60 && q.x < v.x + v.w + 60) { const w = host.t - q.woke; drawSleeper(ctx, q.x, q.y, host.t - q.sat < 0.6 ? 0 : host.t, !(w >= 0 && w < AWAKE.stare + AWAKE.shut) ? -1 : w, w - AWAKE.stare, f.x, host.t - q.peeks < 1.3, Math.max(0, 1 - (host.t - q.sat) / 0.6) || 0); }
       // where he can come down, on the mist, while it lies under the picture
       for (let i = this.crest + 1; i < this.crests.length; i++) { const c = this.crests[i]; if ((c.land || i === this.crests.length - 1) && c.y > v.y + v.h - 6) { drawMistShadow(ctx, c, v); break; } }
