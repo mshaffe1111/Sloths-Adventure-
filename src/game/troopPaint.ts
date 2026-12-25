@@ -1,0 +1,156 @@
+/**
+ * troopPaint — 8-3's NIGHT MONKEYS IN PAINT, AND POKEY IN THEIR HANDS (ENG-W5E; the gray is troopArt.ts, the rule troop.ts). One picture, w8/troop.webp, cut out of what we own (reference/art/w8-troop/
+ * parts.py): World 4's monkey at night. SHE IS NOT A PAPER DOLL: her body, her arms and her tail are strips laid along a curve, so an elbow and a shoulder bend without a joint; her own weight pulls that
+ * curve down wherever she does not hang straight; and hands go exactly where they are told to hold. Her eyes lie BEHIND her face, in two holes with a painted rim, her brow's shadow on them: they look where he
+ * will fly, their pupils are wide in the dark and small toward the moon, and they blink. Nothing here is a rule: every place comes from who asks.
+ */
+import { trackAtlas } from './atlasLoader.ts';
+import type { MonkeyLook } from './troopArt.ts';
+import AT from '../assets/w8/troop.json' with { type: 'json' };
+
+type G = CanvasRenderingContext2D;
+export interface Pt { x: number; y: number }
+export const TROOP_URL = new URL('../assets/w8/troop.webp', import.meta.url).href;
+/** x, y, w, h in the picture; ax, ay the joint in it; k px of the picture for one of the world */
+const P = AT as unknown as Record<string, readonly number[]>, EYES = (AT as unknown as { eyes: Record<string, ReadonlyArray<readonly [number, number]>> }).eyes;
+let im: HTMLImageElement | null = null, there = false, on = false;
+export const TROOP_FAR_URL = new URL('../assets/w8/troop-far.webp', import.meta.url).href, TROOP_MOON_URL = new URL('../assets/w8/troop-moon.webp', import.meta.url).href;
+const nights: Array<HTMLImageElement | null> = [null, null], lit = [false, false];
+function night(i: 0 | 1): HTMLImageElement | null {
+  if (!nights[i] && typeof Image !== 'undefined') { const q = (nights[i] = new Image()); trackAtlas(q, i ? TROOP_MOON_URL : TROOP_FAR_URL, () => { lit[i] = true; }, () => { nights[i] = null; }, () => { nights[i] = null; lit[i] = false; }); }
+  return lit[i] ? nights[i] : null;
+}
+/** the page that asks for paint (toy/TroopPaintToyApp.tsx); the gray toy never loads the picture */
+export const paintTroop = (yes: boolean): void => { on = yes; if (yes) load(); };
+function load(): boolean {
+  if (im || typeof Image === 'undefined') return there;
+  const i = (im = new Image()); trackAtlas(i, TROOP_URL, () => { there = true; }, () => { im = null; }, () => { im = null; there = false; }); return there;
+}
+export const painted = (): boolean => on && load();
+/** the moon, for whoever looks toward it (world px), and what a frame needs once */
+const sky = { x: 0, y: -1e6, r: 330 };
+export const moonAt = (x: number, y: number): void => { sky.x = x; sky.y = y; };
+
+const put = (c: G, n: string, x: number, y: number, a = 0, sx = 1, sy = 1): void => {
+  const p = P[n], k = p[6]; c.save(); c.translate(x, y); if (a) c.rotate(a); c.scale(sx / k, sy / k); c.drawImage(im!, p[0], p[1], p[2], p[3], -p[4], -p[5], p[2], p[3]); c.restore();
+};
+/** a strip of the picture (its joint at the top) along the curve A, B, C: its length goes from A to C, `over` px of it stand out at each end; so many pieces as it bends */
+function strip(c: G, n: string, A: Pt, B: Pt, C: Pt, long: number, wide = 1, end = 1): void {
+  const p = P[n], k = p[6], bend = Math.abs(turn(A, B, C)), N = Math.max(1, Math.min(9, Math.ceil(bend / 0.17))), y0 = p[5], y1 = p[5] + long * k, at = (u: number): Pt => ({ x: (1 - u) ** 2 * A.x + 2 * u * (1 - u) * B.x + u * u * C.x, y: (1 - u) ** 2 * A.y + 2 * u * (1 - u) * B.y + u * u * C.y });
+  let q = at(0);
+  for (let i = 0; i < N; i++) {
+    const r = at((i + 1) / N), dx = r.x - q.x, dy = r.y - q.y, l = Math.hypot(dx, dy) || 1, sy = (l * N * k) / (y1 - y0), up = i === 0 ? y0 : 1.6, dn = i === N - 1 ? (p[3] - y1) * end : 1.6, s0 = y0 + ((y1 - y0) * i) / N, h = (y1 - y0) / N;
+    c.save(); c.translate(q.x, q.y); c.rotate(Math.atan2(dy, dx) - Math.PI / 2); c.scale(wide / k, sy / k);
+    c.drawImage(im!, p[0], p[1] + s0 - up, p[2], h + up + dn, -p[4], -up, p[2], h + up + dn); c.restore(); q = r;
+  }
+}
+const turn = (A: Pt, B: Pt, C: Pt): number => { let a = Math.atan2(C.y - B.y, C.x - B.x) - Math.atan2(B.y - A.y, B.x - A.x); while (a > Math.PI) a -= 2 * Math.PI; while (a < -Math.PI) a += 2 * Math.PI; return a; };
+/** the elbow: out to side `s` of the way from A to C, as far as an arm so long has to go there; a little always */
+function elbow(A: Pt, C: Pt, L: number, s: number, down: Pt): Pt {
+  const dx = C.x - A.x, dy = C.y - A.y, d = Math.hypot(dx, dy) || 1, out = Math.sqrt(Math.max(0, (Math.min(L, d * 1.13) / 2) ** 2 - (d / 2) ** 2)) * 1.25 + 1.5;
+  return { x: (A.x + C.x) / 2 + (s * out * dy) / d + down.x, y: (A.y + C.y) / 2 - (s * out * dx) / d + down.y };
+}
+/** what each of them carries on from one picture to the next: how she hung, how fast she turns, where her tail is */
+interface Mind { t: number; a: number; va: number; tail: number; vt: number; pup: number }
+const minds = new Map<string, Mind>();
+function mind(key: string, t: number, a: number): Mind {
+  let m = minds.get(key); if (!m || t < m.t || t - m.t > 0.4) { m = { t, a, va: 0, tail: 0, vt: 0, pup: 0.5 }; minds.set(key, m); if (minds.size > 60) minds.delete(minds.keys().next().value!); return m; }
+  const dt = t - m.t; if (dt <= 0) return m;
+  m.va += ((a - m.a) / dt - m.va) * Math.min(1, dt * 14); m.a = a; m.t = t;
+  // (the tail: a weight on a soft spring, always after her)
+  const want = Math.max(-0.95, Math.min(0.95, -m.va * 0.26)); for (let k = Math.ceil(dt / 0.02), h = dt / k; k > 0; k--) { m.vt += ((want - m.tail) * 60 - m.vt * 6.5) * h; m.tail += m.vt * h; }
+  return m;
+}
+const ARM = 98;
+/** what paint knows more than the gray: who she is (to keep her tail's swing), where in the world she is, and the feet or paws she holds (in her own px: from her own feet, unturned) */
+export interface Grip { key?: string; wx?: number; wy?: number; hold?: readonly [Pt, Pt]; hands?: false }
+/** her hands' places as she hangs, in her own turned px: the gray's own numbers, a little wider where she has him */
+export function handsOf(o: MonkeyLook): [Pt, Pt] {
+  const c = Math.cos(o.a), s = Math.sin(o.a), ox = o.ox ?? 0, oy = o.oy ?? 0, rx = ox * c - oy * s, ry = ox * s + oy * c, hx = o.has ? 13 : 9 + 15 * o.up, hy = 144 + (o.open ? o.rest * (1 - o.up) : -34) + (o.long ?? 0);
+  return [{ x: -hx + rx, y: hy + ry }, { x: hx + rx, y: hy + ry }];
+}
+export function paintMonkey(ctx: G, m: Pt, o: MonkeyLook & Grip): void {
+  const pale = o.back ? 'P' : '', a = o.a, q = mind(o.key ?? `m${o.i}`, o.t, a), ha = o.laughs ?? 0, c = Math.cos(a), s = Math.sin(a);
+  ctx.save(); ctx.translate(m.x + ha * 4 * Math.sin(o.t * 34), m.y + ha * 3 * Math.abs(Math.sin(o.t * 17))); ctx.rotate(-a);
+  // (in her own px, her feet at 0, 0: where down is, and how far her weight pulls her out of the straight line)
+  const gx = -s, gy = c, give = Math.min(1, Math.abs(s) * 1.1), sag = { x: gx * 9 * give, y: gy * 3 * give }, late = Math.max(-7, Math.min(7, -q.va * 1.5));
+  const hip = { x: sag.x * 0.45, y: 20 + sag.y * 0.3 }, chest = { x: sag.x + late * 0.5, y: 62 + sag.y * 0.6 }, face = { x: sag.x * 1.1 + late, y: 83 + sag.y + (o.has ? 1.5 : 0) + Math.sin(o.t * 1.7 + o.i * 2) * 0.7 };
+  // her tail, from the hip, after her
+  const ta = q.tail - a + 0.22 * (o.i % 2 ? 1 : -1) + 0.1 * Math.sin(o.t * 1.4 + o.i), tx = Math.sin(ta), ty = Math.cos(ta), t0 = { x: hip.x + (o.i % 2 ? 13 : -13), y: hip.y + 6 }, d = o.i % 2 ? 1 : -1;
+  strip(ctx, `tail${pale}`, t0, { x: t0.x + tx * 26 + d * 15, y: t0.y + ty * 26 }, { x: t0.x + tx * 56 + d * 7, y: t0.y + ty * 56 }, 70, 0.8);
+  // her legs: feet stay where they hold
+  for (const e of [-1, 1]) { const f = { x: e * 9, y: -5 }, h = { x: hip.x + e * 8, y: hip.y + 15 }, l = Math.hypot(h.x - f.x, h.y - f.y); put(ctx, `leg${pale}`, f.x, f.y, Math.atan2(h.y - f.y, h.x - f.x) - Math.PI / 2, -e, l / 42); }
+  // her arms, from under her head to exactly there
+  const to = o.hold ?? handsOf(o), one = ha === 1, none = ha >= 2, sh = (e: number): Pt => ({ x: chest.x + e * 15, y: chest.y - 7 });
+  [-1, 1].forEach((e, i) => {
+    if (none || (one && e > 0)) { const A = sh(e), C = { x: face.x + e * 11, y: face.y - 14 }; strip(ctx, `arm${pale}`, A, { x: A.x + e * 34, y: A.y + 24 }, C, 88, 0.95, 0); return; }
+    const A = sh(e), H = to[i], w = { x: H.x, y: H.y }, dx = w.x - A.x, dy = w.y - A.y, l = Math.hypot(dx, dy) || 1, C = { x: w.x - (dx / l) * 9, y: w.y - (dy / l) * 9 }; strip(ctx, `arm${pale}`, A, elbow(A, C, ARM - 9, e, { x: gx * 5 * give, y: gy * 5 * give }), C, 88);
+  });
+  // her body over them, bent the same way
+  strip(ctx, `body${pale}`, { x: 0, y: 0 }, { x: hip.x * 1.2, y: 36 }, { x: chest.x, y: chest.y + 4 }, 66);
+  // her face: the eyes behind, the holes over them
+  const face0 = ha === 1 ? 'giggle' : ha >= 2 ? 'helpless' : o.up > 0.6 && !o.has ? 'joy' : 'calm', tilt = Math.max(-0.22, Math.min(0.22, -late * 0.02 + (chest.x - hip.x) * -0.012)), n = Math.hypot(o.lx, o.ly) || 1, lx = (o.lx * c - o.ly * s) / n, ly = (o.lx * s + o.ly * c) / n;
+  ctx.translate(face.x, face.y); if (tilt) ctx.rotate(tilt);
+  // (small toward the moon, wide in the dark; wider still when she calls)
+  const wx = o.wx ?? 0, wy = o.wy ?? 0, md = Math.hypot(sky.x - wx, sky.y - wy), toward = md < 1100 ? Math.max(0, ((sky.x - wx) * o.lx + (sky.y - wy) * o.ly) / (md * n)) * Math.min(1, (1100 - md) / 500) : 0; q.pup += (0.62 + 0.1 * o.up - 0.3 * toward - q.pup) * 0.12;
+  // (a blink every few seconds, each at her own time; asleep they are shut)
+  const b = (o.t + o.i * 1.37) % (3.1 + (o.i % 3) * 0.7), shut = !o.open ? 1 : b < 0.16 && !(o.up > 0.6 && !o.has) ? Math.sin((b / 0.16) * Math.PI) : 0;
+  for (const [ex, ey] of EYES[face0]) {
+    if (shut < 0.97) { put(ctx, `iris${pale}`, ex, ey); const g = q.pup * 1.32; put(ctx, 'pupil', ex + lx * 3.7, ey + ly * 3.7, 0, g, g); const hx = -0.55 * c + 0.7 * s, hy = -0.55 * s - 0.7 * c; put(ctx, 'glint', ex + lx * 3.2 + hx * 4.6, ey + ly * 3.2 + hy * 4.6); put(ctx, 'shade', ex, ey); }
+    if (shut > 0.03) { const p = P[`lid${pale}`], h = p[3] * shut; ctx.save(); ctx.translate(ex, ey); ctx.scale(1 / p[6], 1 / p[6]); ctx.drawImage(im!, p[0], p[1], p[2], p[3], -p[4], p[5] - h, p[2], h); ctx.restore(); }
+  }
+  put(ctx, face0 + pale, 0, 0);
+  if (tilt) ctx.rotate(-tilt); ctx.translate(-face.x, -face.y);
+  if (o.hands !== false) for (const [i, e] of [[0, -1], [1, 1]] as const) if (!none && !(one && e > 0)) paintHand(ctx, sh(e), to[i], e, pale);
+  ctx.restore();
+}
+/** a hand, shut on what it holds: from the shoulder's side */
+function paintHand(c: G, from: Pt, at: Pt, e: number, pale: string): void { put(c, `hand${pale}`, at.x - ((at.x - from.x) / 94) * 10, at.y - 10, Math.atan2(at.y - from.y, at.x - from.x) - Math.PI / 2, e, 1); }
+/** her own small bough, her feet over it */
+export function paintBough(c: G, x: number, y: number, wide = 1): void { put(c, 'bough', x, y + 1, 0, wide, 1); }
+/** so far from the middle his paws are, where she holds him (her own px) */
+export const HOLDS = 17;
+/**
+ * POKEY, held by both paws at `at` (between them), hanging out by `a`, his paws `half` apart from the middle: his arms go to his paws, and the rest of him comes after, by his own weight.
+ * `spin`: in the air and nobody has him (rad); `way`: where he looks.
+ */
+export function paintHis(ctx: G, at: Pt, a: number, half: number, t: number, way: 1 | -1, spin?: number): void {
+  const q = mind('his', t, a), free = spin !== undefined, b = free ? 0 : a - Math.max(-0.34, Math.min(0.34, q.va * 0.075)), dn = free ? 0 : Math.min(2.5, Math.abs(q.va) * 0.9);
+  ctx.save(); ctx.translate(at.x, at.y); if (free) { ctx.translate(0, 45); ctx.rotate(spin); ctx.translate(0, -45); } else ctx.rotate(-b); if (way < 0) ctx.scale(-1, 1);
+  const d = (b - a) * way, paw = (e: number): Pt => (free ? { x: e * 19, y: 2 + 3 * Math.sin(t * 9 + e) } : { x: e * half * Math.cos(d), y: -e * half * Math.sin(d) });
+  put(ctx, 'hisBody', 0, dn);
+  for (const e of [-1, 1]) { const S = { x: e * 9.5, y: 33 + dn }, H = paw(e), l = Math.hypot(H.x - S.x, H.y - S.y) || 1; ctx.save(); if (e > 0) ctx.scale(-1, 1); const s = { x: -Math.abs(S.x), y: S.y }, h = { x: (e > 0 ? -H.x : H.x) + 2.5, y: H.y + 5 }; strip(ctx, 'hisArm', s, { x: (s.x + h.x) / 2 - Math.max(7, 15 - (l - 33) * 0.8), y: (s.y + h.y) / 2 + 3 }, h, 35, 1.05); ctx.restore(); }
+  put(ctx, 'hisHead', 0, dn + 1, Math.max(-0.16, Math.min(0.16, -d * 0.5))); ctx.restore();
+}
+/** the old one: he sits, grey in the beard, his mouth shut, and holds up both arms when he may come (`up`) */
+export function paintSitter(ctx: G, x: number, y: number, up: number, look: Pt, t: number, i: number, k = 1): void {
+  ctx.save(); ctx.translate(x, y); ctx.scale(k, k); const br = Math.sin(t * 1.5 + i) * 0.7;
+  for (const e of [-1, 1]) { const S = { x: e * 14, y: -38 + br }, H = { x: e * (30 - 4 * up), y: -14 - (84 + 5 * Math.sin(t * 9 + e)) * up }, B = { x: e * (38 + 8 * up), y: -34 - 18 * up }; if (up > 0.04 || e > 0) { strip(ctx, 'arm', S, B, H, 88, 0.95); put(ctx, 'hand', H.x, H.y, Math.atan2(H.y - B.y, H.x - B.x) - Math.PI / 2, e, 1); } }
+  put(ctx, 'sit', 0, 1); ctx.translate(0, -62 + br); ctx.rotate(Math.PI);
+  const n = Math.hypot(look.x, look.y) || 1, lx = -look.x / n, ly = -look.y / n, b = (t + i * 1.9) % 4.3, shut = b < 0.2 ? Math.sin((b / 0.2) * Math.PI) : 0.16;
+  for (const [ex, ey] of EYES.calm) { put(ctx, 'iris', ex, ey); put(ctx, 'pupil', ex + lx * 3.6, ey + ly * 3.6, 0, 0.8, 0.8); put(ctx, 'glint', ex + lx * 3 + 2.4, ey + ly * 3 + 3); put(ctx, 'shade', ex, ey); const p = P.lid, h = p[3] * shut; ctx.save(); ctx.translate(ex, ey); ctx.scale(1 / p[6], 1 / p[6]); ctx.drawImage(im!, p[0], p[1], p[2], p[3], -p[4], p[5] - h, p[2], h); ctx.restore(); }
+  put(ctx, 'calm', 0, 0); ctx.rotate(Math.PI); put(ctx, 'beard', -2, 19); ctx.restore();
+}
+/** the great bough of a chain, and a floor of the wood: the log, whole, one after another, its ends its own */
+export function paintLog(ctx: G, x0: number, x1: number, y: number): void {
+  const p = P.log, k = p[6], one = p[2] / k, n = Math.max(1, Math.round((x1 - x0) / (one * 0.96))), w = (x1 - x0) / n; for (let i = 0; i < n; i++) { const f = i % 2 ? -1 : 1; ctx.save(); ctx.translate(x0 + w * (i + 0.5), y); ctx.scale((f * (w + 8)) / p[2], 1 / k); ctx.drawImage(im!, p[0], p[1], p[2], p[3], -p[2] / 2, -p[5], p[2], p[3]); ctx.restore(); }
+}
+/** a bank: the ground's own strip, as deep as it is */
+export function paintBank(ctx: G, x0: number, x1: number, y: number): void {
+  const p = P.bank, k = p[6], w = p[2] / k; const top = 86, deep = p[3] - top; for (let x = x0; x < x1; x += w) { const l = Math.min(w, x1 - x); ctx.drawImage(im!, p[0], p[1], l * k, p[3], x, y - p[5] / k, l, p[3] / k); for (let r = 0, yy = y + (p[3] - p[5]) / k; r < 3; r++, yy += deep / k) { ctx.save(); ctx.translate(x, yy + (r % 2 ? 0 : deep / k)); ctx.scale(1, r % 2 ? 1 : -1); ctx.drawImage(im!, p[0], p[1] + top, l * k, deep - 1, 0, 0, l, deep / k + 1); ctx.restore(); } }
+  ctx.fillStyle = 'rgba(8,16,32,.55)'; ctx.fillRect(x0, y + (p[3] - p[5]) / k, x1 - x0, 480);
+}
+/** the wood far below, at `y`: ART-W6's crowns in three rows, the lower the nearer; always the same ones at the same place */
+export function paintWood(ctx: G, v: { x: number; y: number; w: number; h: number }, y: number): void {
+  const names = ['ceiba', 'mangrove', 'fig', 'bush'];
+  for (const [r, dy, step, k, far] of [[0, 0, 290, 1.35, 'far'], [1, 120, 330, 1.45, 'crown'], [2, 270, 370, 1.6, 'crown']] as const) {
+    if (y + dy > v.y + v.h) return;
+    for (let i = Math.floor((v.x - 420) / step); i * step < v.x + v.w + 420; i++) { const d = Math.imul(i * 7 + r * 31 + 5, 2654435761) >>> 0, n = `${far}_${names[d % 4]}`; put(ctx, n, i * step + (d >>> 8) % 90, y + dy + ((d >>> 16) % 60), 0, (d & 16 ? -1 : 1) * k, k); }
+  }
+}
+/** the night behind it all, as high as the picture and always a little higher; it hardly moves. And the moon, a thing of its own at `m`, `r` great */
+export function paintNight(ctx: G, v: { x: number; y: number; w: number; h: number }, m?: { x: number; y: number; r: number }): void {
+  const f = night(0); ctx.fillStyle = '#17305a'; ctx.fillRect(v.x - 2, v.y - 2, v.w + 4, v.h + 4);
+  if (f) { const k = Math.max((v.h * 1.02) / f.height, (v.w * 0.5) / f.width), w = f.width * k, off = v.x * 0.06; for (let i = Math.floor(off / w); i * w < off + v.w; i++) { ctx.save(); ctx.translate(v.x - off + i * w, v.y - v.h * 0.01); if (i & 1) { ctx.translate(w, 0); ctx.scale(-1, 1); } ctx.drawImage(f, 0, 0, w + 1, f.height * k); ctx.restore(); } }
+  if (!m) return; moonAt(m.x, m.y); const q = night(1), k = m.r / 228.5; if (q && m.x + 560 * k > v.x && m.x - 560 * k < v.x + v.w) ctx.drawImage(q, m.x - 548 * k, m.y - 317 * k, q.width * k, q.height * k);
+}
