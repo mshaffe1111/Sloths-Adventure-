@@ -50,3 +50,15 @@ The band that makes "up" wrong and "on" right (55 s). The end: all dark, one poo
 - Not cold: sideways and the clumsy hands. A script played them with a late eye and random slips, using the list of leaves.
 - Three falls at the top upright and two sideways were my script running blind; not counted against the level.
 - No sound heard, no real phone.
+
+## Added 1:10 PM ET: the newer build, 134fac0c3 (look back and hollow only)
+
+ENG-W5T asked for these two. I came to them without having seen them, but his message had told me there is a hollow, a light to stand in and a 0.9 s hold.
+
+- **The look back is better: keep it.** It shows the leaves I had just used turning brown (and, sideways, shutting), so I now know what the shadow does before it matters. Sideways both leaves show. Upright I saw only one, at the very left edge (picture 7, 25.5 s).
+- **The 0.9 s hold does not feel like being grabbed.** He keeps running under my thumb at full speed. Upright the cost is the same as before: for about 1 s he runs near the right edge and I cannot see what is ahead; the next leaves come in at 26.3 s, about 0.3 s before the end of the stone. Sideways: no trouble (picture 8).
+- **The hollow** (x 11265-11865): I read it as a hiding place with a lamp. The shadow stops at the door, the firefly comes to him, the picture looks up at the tower. A good breath (picture 9). The light lies on the only road out, so everyone walks through it. I cannot say I would have stopped there by myself, because I had been told.
+- The hollow would be a good safe place to teach the brown leaf: it has two leaves, and the shadow comes in and waits.
+- The tall steps are still in the tower above it (for example 2375 -> 2160, 215 up), so **finding 1 stands and my NO stands**. I did not climb the tower or test finding 2 again in this build.
+
+Stair of leaves, by leaf (e0fecc32f): my own fall was past the third leaf (1374). Clumsy hands: off the first (1074), short of the third (1374), off the third before the stone (1525), and once off the stone before the first leaf.
