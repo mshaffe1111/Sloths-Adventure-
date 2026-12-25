@@ -6,7 +6,7 @@ import { DT } from './realPlay.ts';
 import { chairToy } from './direct/chairsToy.ts';
 import { MOTH_TOY, mothLayout } from './direct/mothHarness.ts';
 import { MOTH, type Moth } from './moth.ts';
-import type { MothPiece } from './pieces/mothPiece.ts';
+import { FRIEND, type MothPiece } from './pieces/mothPiece.ts';
 import type { OneMothPiece } from './pieces/oneMothPiece.ts';
 
 const toy = () => { const sim = chairToy(MOTH_TOY, (z) => mothLayout('whole', z), 'normal'), big = sim.platforms.filter((q) => q.height > 120).sort((a, b) => a.x - b.x); return { sim, p: sim.p, big, piece: (sim.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'moth') as unknown as OneMothPiece }; };
@@ -70,12 +70,13 @@ test('with every petal she is not cross at the end: she waits by the edge, flies
     piece.legs.forEach((z, i) => { z.quiet = i !== piece.legs.length - 1; }); piece.at = piece.legs.length - 1;
     (last as unknown as { flew: boolean; last: number }).flew = true; (last as unknown as { last: number }).last = 0;
     p.x = q.x + 90; p.y = q.y - 40; p.vx = 0; p.vy = 100; p.grounded = false;
-    let carried = 0, moon = NaN, over = NaN, away = 0, glad = false;
+    let carried = 0, moon = NaN, over = NaN, away = 0, glad = false, worn = NaN, smiles = NaN;
     for (let t = 0; t < 24 && Number.isNaN(over); t += DT) {
       const took = !!last.round?.has;
       sim.frame(last.stops() || way === 'stands' && t < 6 ? {} : { right: true, ...(way === 'flicks' && (took ? carried > 1 : p.x > q.x + q.width - 60) ? { press: true, jump: true } : {}) });
       if (last.round?.has) carried += DT;
-      if (last.moths[0].glad) glad = true;
+      if (last.moths[0].glad) { glad = true; if (Number.isNaN(smiles)) smiles = t; }
+      { const w = last.moths[0].wears; if (Number.isNaN(worn) && w && w.t >= FRIEND.each * (w.n - 1) + FRIEND.flies) { worn = t; assert.equal(w.n, 4); } }
       if (Number.isNaN(moon) && last.moon!.t >= 0) moon = t;
       if (last.moon!.t > 0 && last.round) away = Math.max(away, Math.hypot(last.moths[0].x - last.moon!.x, last.moths[0].y - last.moon!.y));
       if (last.ends()) over = t;
@@ -84,6 +85,7 @@ test('with every petal she is not cross at the end: she waits by the edge, flies
     assert.ok(moon >= 0 && over > moon, `${where}: on the moon at ${moon.toFixed(1)}, over at ${over.toFixed(1)}`);
     assert.equal(p.hp, hp, where);
     assert.equal(glad, all, where);
+    if (all) assert.ok(worn <= smiles, `${where}: the petals are round her neck (${worn.toFixed(1)} s) before she smiles (${smiles.toFixed(1)} s)`); else assert.ok(!last.moths[0].wears, where);
     if (all && way !== 'flicks') assert.ok(carried > 3 && carried < 5, `${where}: she had him ${carried.toFixed(1)} s`);
     if (!all) assert.equal(carried, 0, where);
     if (all) assert.ok(away < 700, `${where}: she stays with them, ${away.toFixed(0)} px off at most`);

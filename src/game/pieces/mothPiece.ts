@@ -14,7 +14,7 @@ export const GREAT = { /** his hands close from so far off its edge (px) */ near
 export const PAWS = { deep: 118, near: 24, holds: 0.14, up: 0.5 } as const;
 /** he has every petal: she is not cross at the end, waits for him by the edge, and flies him round the great moon before she sets him on it: so far off its edge, one round so long (s), so many rounds to the top (his hands reach it
  *  there); her pace to it (px/s) */
-export const FRIEND = { off: 85, round: 2.9, turns: 1.25, pace: 420, near: 62 } as const;
+export const FRIEND = { off: 85, round: 2.9, turns: 1.25, pace: 420, near: 62, /** before it, as he says he is sorry: his petals leave his pouch (s after she has come down), one after the other (s), each so long on its way (s); then her brows go up (s), and she goes to the edge (s) */ gives: 0.9, each: 0.18, flies: 0.6, glad: 2.15, goes: 2.9 } as const;
 /** so deep under her line (px) his hands let go of her, and where a fall costs nothing he is put back, so far back from where he left the bank (px) */
 const FREE = { deep: 520, back: 70, moon: 330 } as const;
 const LEARNS = 0.6;
@@ -59,6 +59,9 @@ export class MothPiece implements StagePiece {
   private parting: Moth | null = null;
   /** he has every petal of the level (oneMothPiece.ts) */
   friend = false;
+  /** how many petals that is */
+  petals = 0;
+  private looksFor = 0;
   /** her round with him: where she waits for it, where on it she is (radians; NaN: not yet), has she him */
   round: { m: Moth; x: number; y: number; a: number; from: number; has: boolean; ox: number; oy: number } | null = null;
   private flew = false;
@@ -100,6 +103,7 @@ export class MothPiece implements StagePiece {
   ending(): boolean { return !!this.moon && this.moon.t >= 0; }
   step(dt: number, host: PieceHost) {
     const p = host.player, soon = this.soon;
+    for (const m of this.moths) if (m.wears) m.wears.t += dt;
     if (this.said && (this.said.t += dt) > 1) this.said = null;
     const O = this.moon;
     if (O) {
@@ -154,9 +158,12 @@ export class MothPiece implements StagePiece {
     if (P) {
       if (p.grounded && partMoth(P, dt, p.x, p.y, host.platforms.find((q) => p.x > q.x - 20 && p.x < q.x + q.width + 20 && Math.abs(q.y - p.y) < 12)?.x)) p.facing = 1;
       if (this.friend && P.mode === 'looks') {
-        if (P.t > 0.9) P.glad = true;
+        // (without a word: his petals settle round her neck, and then her brows go up; the lead, 12-24)
+        this.looksFor += dt; P.t = Math.min(P.t, FRIEND.gives); // (she looks at him as long as it takes)
+        if (this.looksFor > FRIEND.gives && !P.wears) { P.wears = { n: this.petals, t: 0, x: p.x + 10 * p.facing, y: p.y - 40 }; }
+        if (this.looksFor > FRIEND.glad) P.glad = true;
         const q = host.platforms.find((z) => p.x > z.x - 20 && p.x < z.x + z.width + 20 && Math.abs(z.y - p.y) < 12);
-        if (O && q && P.t > MOTH.part.looks - 0.2) { P.mode = 'friend'; P.t = 0; this.parting = null; this.round = { m: P, x: q.x + q.width - 20, y: q.y - 128, a: NaN, from: 0, has: false, ox: 0, oy: 0 }; }
+        if (O && q && this.looksFor > FRIEND.goes) { P.mode = 'friend'; P.t = 0; this.parting = null; this.round = { m: P, x: q.x + q.width - 20, y: q.y - 128, a: NaN, from: 0, has: false, ox: 0, oy: 0 }; }
       }
       if (P.mode === 'looks' && P.t > 0.5 && P.t - dt <= 0.5) this.said = { text: LAST_SORRY, t: -0.3 }; // (gone before she flies up through it)
       if (P.mode === 'gone') this.parting = null;
@@ -192,7 +199,7 @@ export class MothPiece implements StagePiece {
   /** she waits by the edge; with him she flies to the near side of the great moon, and round it; and once he is on it, round them both */
   private circles(R: NonNullable<MothPiece['round']>, dt: number) {
     const m = R.m, O = this.moon!, w = O.at.r + FRIEND.off, w1 = (Math.PI * 2) / FRIEND.round;
-    m.t += dt; m.glad = true;
+    m.t += dt;
     if (Number.isNaN(R.a) && (R.has || O.t >= 0)) {
       const tx = O.x - w, ty = O.y, d = Math.hypot(tx - m.x, ty - m.y), by = FRIEND.pace * dt * (O.t >= 0 ? 2 : 1);
       if (d <= by) { R.a = Math.PI; R.from = R.a; } else { m.vx = ((tx - m.x) / d) * FRIEND.pace; m.vy = ((ty - m.y) / d) * FRIEND.pace; m.x += ((tx - m.x) / d) * by; m.y += ((ty - m.y) / d) * by; }
@@ -341,7 +348,7 @@ export class MothPiece implements StagePiece {
     }
     return false;
   }
-  respawn() { this.round = null; this.on = null; this.stand = null; this.edge = null; this.slid = false; for (const m of this.moths) sendHome(m); this.fresh.setBack(); }
+  respawn() { this.round = null; this.looksFor = 0; this.on = null; this.stand = null; this.edge = null; this.slid = false; for (const m of this.moths) sendHome(m); this.fresh.setBack(); }
 
   drawHero(ctx: CanvasRenderingContext2D, host: PieceHost): boolean {
     if (this.stand) { drawHeroSloth(ctx, { ...host.player, grounded: true, hanging: false, vx: 0, vy: 0 }, host.t); return true; }
@@ -450,6 +457,13 @@ export function drawMoth(ctx: CanvasRenderingContext2D, m: Moth, t: number, held
     // (her brows come down)
     ctx.beginPath(); ctx.moveTo(s * 23, -19 - 3 * (1 - cross)); ctx.lineTo(s * 4, -19 + 9 * cross); ctx.lineWidth = 4; ctx.stroke(); ctx.lineWidth = 3;
     ctx.beginPath(); ctx.moveTo(s * 7, -26); ctx.quadraticCurveTo(s * 12, -44, s * 22, -46 + 3 * flap); ctx.stroke();
+  }
+  // (his petals round her neck: each comes in a small bow from his pouch)
+  if (m.wears) for (let k = 0; k < m.wears.n; k++) {
+    const W = m.wears, u = Math.max(0, Math.min(1, (W.t - k * FRIEND.each) / FRIEND.flies)); if (u <= 0) continue;
+    const v = u * u * (3 - 2 * u), a = Math.PI / 2 - (k - (W.n - 1) / 2) * 0.5, x = 35 * Math.cos(a), y = 28 * Math.sin(a) + 2, x0 = W.x - m.x, y0 = W.y - m.y;
+    ctx.save(); ctx.translate(x0 + (x - x0) * v, y0 + (y - y0) * v - 46 * Math.sin(Math.PI * v)); ctx.rotate((1 - v) * 5 + (Math.PI / 2 - a)); ctx.scale(0.8, 0.8);
+    ctx.fillStyle = '#f3c6d3'; ctx.strokeStyle = '#55555c'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(0, 13); ctx.quadraticCurveTo(-14, 0, 0, -14); ctx.quadraticCurveTo(14, 0, 0, 13); ctx.fill(); ctx.stroke(); ctx.restore();
   }
   ctx.beginPath(); if (m.glad) ctx.arc(0, 8, 8, Math.PI * 0.15, Math.PI * 0.85); else ctx.arc(0, 15 + 4 * cross, 7, Math.PI * 1.15, Math.PI * 1.85); ctx.stroke();
   ctx.restore();
