@@ -39,7 +39,7 @@ Only 7-10 is made new. STILL OLD punch fights from October, live and winnable: 1
 ## FIRST TOMORROW, IN THIS ORDER
 1. Whatever is left of the release above. Then ENG-W6MUD merges 0.10.26 into World 8's tree and runs the full list once.
 2. DIRECT-68's find: `partSheet.ts` cut a part out of its picture before the picture was in and kept the blank for the whole stage. World 7's stone pieces use the same file: LOOK WHETHER THE LIVE GAME HAS IT, cure in the next release. New rule for builders: a level is looked at in the game itself, not only on its toy page.
-3. 8-3: the thumb that flicks quite at random is lost at monkey 20 again and again (CHECKED: 9 and 6 times in 150 s; before the cure 8 and 9).
+3. 8-3: the thumb that flicks quite at random is lost at monkey 20 again and again (CHECKED: 9 and 6 times in 150 s; before the cure 8 and 9). CURE IN (REPORTED 6:20 PM): 4f20c38256686d735eceeb2fdd95bc17b9a2a775, 109e2b66f plus one commit, `--toy w83p`: build, play by touch with a random thumb both ways up, then his page.
 4. 8-5's opening is not good enough (CHECKED, told Matt): upright a black empty sky over a straight strip of leaves, the lamp's light a hard triangle with plain white dots. ENG-W5F with ART-W6.
 5. SCOUT-W7 cold: 9-2, 9-6, 9-1, then 9-4 and 9-8's three changes. Pages for 9-8, 9-1, 9-4 after that.
 
@@ -61,7 +61,7 @@ Red on it, all known: 8-8's bow (until 8-5 has the line), 8-6's last flag too fa
 |---|---|---|---|
 | 8-1 | ENG-W5T | in the tree, 9f693773bee09138e011c1c4267af12c073e464c; flags and star not played by hand | reference/qa-reports/ENG-W5T/TURNOVER-8-1.md |
 | 8-2 | DIRECT-65 | eb7574aaa85f1b3aad8a50e4bee90b0c0da747ac, ready but for w8Fair and the full list | reference/qa-reports/DIRECT-82/TURNOVER.md |
-| 8-3 | ENG-W5E | merge c567b4c4e3304f8b30a4b56576d22b0f379d0c92, checks running, not ready | t-eng-w5e |
+| 8-3 | ENG-W5E | 443aed332d96d9937e1b84e0d6827525308c5bda, 2:06 to 2:08, full list running, not ready; three stars on its card not seen yet | t-eng-w5e |
 | 8-4 | DIRECT-68 | c94241ca83ccb827e1d6583bc6868eea0f58c38f, 2:15, full list owed, end card to look at | reference/design/v2/w8-4-TURNOVER.md |
 | 8-5 | ENG-W5F | a521e7766999d97fc3e455e02a65ba2e3b10ac7c, 1:35 to 1:45, seconds missing | reference/qa-reports/ENG-W5F/w85/TURNOVER.md |
 | 8-6 | ENG-SWIM | fb78d547ba31136c1ae9156c5c731d6c47c47c6c, three valleys in, 2:04 (REPORTED); first: why one finger play lost 13 tries; the older one is in the tree | reference/qa-reports/ENG-SWIM/8-6/REPORT.md |
