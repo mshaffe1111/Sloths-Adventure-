@@ -48,6 +48,19 @@ at = lambda *pts: [(x + 1078 - X0, y) for x, y in pts]
 leaves = soft(lambda d: (d.polygon(at((-90, -40), (500, -40), (490, 70), (420, 120), (330, 150), (285, 235), (150, 250), (-90, 290)), 255), d.polygon(at((880, -40), (1200, -40), (1200, 260), (1010, 215), (900, 110)), 255)))
 P = P * (1 - leaves) + np.repeat(night[:, None], w, 1) * leaves
 for _ in range(26): star(P, rng.uniform(10, 480) if rng.random() < 0.7 else rng.uniform(900, w - 10), rng.uniform(8, 230), rng.uniform(1.3, 2.4), rng.uniform(0.4, 0.95))
+# the fat gold stars and the broken white ones out (the lead, 12-24: they read as something to pick up): what is round each of them runs in over it
+gold = (P[..., 0] > 118) & (P[..., 0] > P[..., 2] + 18) & (np.arange(H)[:, None] < 760)
+m = np.zeros((H, w), np.uint8); m[gold] = 255; g_ = ImageDraw.Draw(im_ := Image.fromarray(m))
+for x, y in [(557, 112), (326, 594), (278, 173), (251, 238), (14, 291), (305, 594)]: g_.ellipse([x - 20, y - 20, x + 20, y + 20], fill=255)
+m = np.asarray(im_.filter(ImageFilter.MaxFilter(41))).astype(np.float32) / 255
+def spread(a, r):  # (three box blurs are as good as a soft one)
+    for _ in range(3):
+        for ax in (0, 1):
+            q = np.pad(a, [(r + 1, r) if k == ax else (0, 0) for k in range(3)], mode='edge').cumsum(ax, dtype=np.float64); n = a.shape[ax]
+            a = ((np.take(q, range(2 * r + 1, 2 * r + 1 + n), ax) - np.take(q, range(n), ax)) / (2 * r + 1)).astype(np.float32)
+    return a
+keep_ = (1 - m)[..., None]; near = spread((P * keep_).astype(np.float32), 18) / np.maximum(spread(keep_.astype(np.float32), 18), 1e-3)
+soft_ = np.asarray(Image.fromarray((m * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(6))).astype(np.float32)[..., None] / 255; P = P * (1 - soft_) + near * soft_
 # the leaves at its foot: the clouds beside them, turned round
 foot = P[1165:, 330:330 + 300][:, ::-1]
 m = soft(lambda d: d.rectangle([w - 190, 1180, w + 40, H + 40], 255), 22)[1165:]
@@ -65,6 +78,15 @@ gone = np.maximum(ease((560 - yy) / 90), ease((335 - np.hypot(xx - cx, yy - cy))
 gone = np.maximum(gone, ease((62 - np.hypot(xx - 710, yy - 510)) / 22)[..., None])  # one yellow star that stood in the fade
 Q = Q * (1 - gone) + plain * gone
 for _ in range(58): star(Q, rng.uniform(8, w - 8), rng.uniform(8, 520), rng.uniform(1.2, 2.5), rng.uniform(0.35, 0.95))
+# NO MIRROR TO BE SEEN AT THE ROCKS: the second half is drawn together at its left end and out at its right one, and its clouds are lower in the middle: the same line at both joins, and nowhere the same shape
+def warp(b, k, low):
+    u = np.arange(w, dtype=np.float32); xs = np.clip(u + k * u * (1 - u / w) * 2, 0, w - 1.001); x0 = xs.astype(int); fx = (xs - x0)[None, :, None]
+    b = b[:, x0] * (1 - fx) + b[:, x0 + 1] * fx
+    # (what stands over the horizon, in `sea`, is so much lower, most in the middle; the sky over it follows)
+    sea, sky_ = 921.0, 380.0; s_ = 1 - low * np.sin(np.pi * u / w)[None] ** 0.7; y = np.arange(H, dtype=np.float32)[:, None]
+    ys = np.where(y < sea, sea - (sea - y) / s_, y); ys = np.where(y < sea, np.maximum(ys, np.minimum(y, sky_)), y); ys = np.clip(ys, 0, H - 1.001); y0 = ys.astype(int); fy = (ys - y0)[..., None]; xi = np.broadcast_to(np.arange(w)[None], y0.shape)
+    return b[y0, xi] * (1 - fy) + b[y0 + 1, xi] * fy
+stars_ = Q.copy(); Q = warp(Q, 0.42, 0.34); hold = ease((548 - yy) / 50)[..., None]; Q = Q * (1 - hold) + stars_ * hold
 # four halves, one moon: two in a strip would both stand in a turned phone's picture
 R = P.copy(); g = (ease((335 - np.hypot(xx - (1875 - X0), yy - 347)) / 120) * ease((HAZE + 20 - yy) / 90))[..., None]
 R = R * (1 - g) + np.repeat(night[:, None], w, 1) * g

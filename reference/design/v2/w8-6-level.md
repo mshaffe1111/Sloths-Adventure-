@@ -68,14 +68,14 @@ The lead: four tries on the way are its hardness, the bed is the reward. In 40 f
 - **After the second miss at the last bed** (W8-PITCH-2: "nothing tells him why he lost") the light on it swells when it is time for his thumb to change. Built, and so is the leaf that carries him into the light once he has let go; not yet on Matt's phone.
 
 ## The sky: his own night, made from our own paint (stills made, the lead to choose)
-Stills: `reference/qa-reports/ENG-SWIM/8-6/sky/sky-upright.webp`, `sky-sideways.webp`; the whole strip `strip.webp`. Real stills of the toy's painted flight; only the pictures behind it are changed, outside the game. **Not in the engine yet.**
-- **Why not `w8night` as it is:** sideways it is lovely. Upright its own great tree hangs over him while he flies above the wood, the piece over it is another painting with red stars and a line where they meet, and there is no moon in a level called Glide by Moonlight. See `w8night-as-it-is-upright.webp`.
+Stills: `reference/qa-reports/ENG-SWIM/8-6/treetops-upright.webp`, `treetops-sideways.webp`; the whole strip `sky/strip.webp`. Real stills of the toy's painted flight; only the pictures behind it are changed, outside the game. **Not in the engine yet.**
+- **Why not `w8night` as it is:** sideways it is lovely. Upright its own great tree hangs over him while he flies above the wood, the piece over it is another painting with red stars and a line where they meet, and there is no moon in a level called Glide by Moonlight. See `sky/w8night-as-it-is-upright.webp`.
 - **What it is:** the middle of that same painting: the moon, the sea of mist, the rocks in it. The boughs over it and the leaves before it are painted out, and the night goes on up out of its own top row, no line. Nothing bought (`glidesky.py`).
 - **Two layers, not four.** Nothing stands before him but the treetops he flies over. It is smaller than `w8night`'s own far picture.
 - **One moon.** It stands behind him and drifts back past him, upright from the right edge to the left over the flight. The level is longer than the toy, so it has to drift more slowly here, or it is gone too early.
 - **Its neighbours:** 8-5 ends under a small moon, far off. Here it is large: he is above the wood now. 8-7 has `w8`. Nobody else has this one; `w8night` stays 8-2's.
-- **World 8's own dressing off,** as in 8-4 and 8-5: green lights, mushrooms, strands. The only lights are the moon, the window and the bed. (The stills still have the green lights.)
-- **For a painter's eye before it ships:** the picture is its own mirror at the two rocks; the cloud over the nearer one shows it. Two small stars are broken in the source.
+- **World 8's own dressing off,** as in 8-4 and 8-5: green lights, mushrooms, strands. The only lights are the moon, the window and the bed.
+- **Small white stars only,** and the rocks no longer mirror themselves (the lead).
 
 ## Paint: what we have (I opened the pictures)
 | For | Ours |
@@ -84,10 +84,10 @@ Stills: `reference/qa-reports/ENG-SWIM/8-6/sky/sky-upright.webp`, `sky-sideways.
 | The great trunk, the bough that throws him, the last bed's bough, the mast | `w8.webp` kit and `w8var`: trunk, long bough, broken bough |
 | The way out | trunk, vine and earth of the same kit; `gates/w8` |
 | Pokey under the leaf | Rope sheet and 6-7's swimming poses, borrowed. Good enough to play with, not to ship |
-| Treetops from above | **Nothing.** The kit has trunks and boughs, no crowns. Mine are drawn by code and look like stones |
+| Treetops from above | World 5's wood from its roof (`w5crown-near`), turned to moonlight and laid along the hills (`tools/art/w8/treetops.py`). A trial, in the painted toy; the lead to say |
 
 ## New pictures, in the order I would buy them
-1. **The treetops:** one soft crown edge that can be laid along any hill, lit from above by the moon, and its dark inside. Nearly half the picture, all level long. First I would try it from our own leaves, as 8-1's great leaf was made.
+1. ~~The treetops~~ **Tried from our own leaves,** see above. Bought only if the lead says no to it.
 2. **Pokey under his leaf:** hanging, falling with it furled, coming down soft, landed. Four poses, one sheet.
 3. **The sleepers:** small ones shut and five eyes open; the big one on either side, and turning.
 4. **The leaf:** open, half, furled. World 4's lily leaf may do.

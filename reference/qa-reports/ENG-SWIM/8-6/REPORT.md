@@ -3,6 +3,13 @@
 On Matt's phone: the fifth hash, 7:16 PM, code `2a9d450144951fb69a2edbb18e5c0d0ad9dd1605` on t-eng-swim. The section just below is newer and not on his phone. Page: `python3 tools/testlink/build.py --toy w86`. It opens on the PLAIN GRAY SKETCH (no paint, no bar, no hearts); the switch has six empty waves, landing alone, on and on, and the whole flight on the painted wood for the workshop.
 Pictures: `last-bed.webp` (from the last crest to the end, both ways up), `dips-sideways.webp` (the two dips with sleepers, the phone turned), `sketch-upright.webp`, `sketch-sideways.webp`, `whole-upright.webp` (painted, the big shadow still a butterfly in it), `parachute.jpg`. Numbers: `hands.txt`.
 
+## The treetops, a trial from our own leaves (8:16 PM)
+`treetops-one.webp` (one still upright), `treetops-upright.webp`, `treetops-sideways.webp`: real stills of the toy's painted flight. Only the sky behind it is still laid in outside the game.
+- **The leaves:** World 5's wood seen from its roof (`w5crown-near`), its purple turned to moonlit blue, made into one long hem (`tools/art/w8/treetops.py`, 33 KB) that is laid along any hill, leaves pointing out. Inside, tree stands behind tree and it gets darker. Nothing bought.
+- **It is in the toy now** ("The whole flight, on the painted wood"), not in the gray one. Baking all of it takes 0.2 s here, once, at the start; a phone will take longer, not measured.
+- **The sky:** the gold stars and the broken white ones are out, the two rocks no longer mirror themselves (`sky/strip.webp`), and no green lights fly about in this level.
+- **For a painter's eye:** a fine comb of lines on the very steep side before the last bed, and in the bottom of the dips. The trunk, the sleepers and the bat are still stand-ins.
+
 ## Idea 1, the tree that breathes, in gray (8:02 PM)
 (The toy's menu is ENG-W6LIGHTS's: Normal/Easy and Sound first, and it scrolls on a turned phone.)
 On the toy page's switch: "The tree that breathes" (`#fixture=swoop-breath`, 8-65). Pictures: `breath-upright.webp`, `breath-sideways.webp`. Code: `swoopBreath.ts`. The whole flight is untouched: 160 flights and 90 cheats give the same numbers as d69899dad, to the letter.

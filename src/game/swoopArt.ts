@@ -2,12 +2,15 @@
  * swoopArt — the treetops he flies over (swoop.ts; ENG-SWIM). GRAY STAND-INS, code-drawn, to be painted if the flying is fun: one picture a wave, baked once, stamped.
  */
 import { bedsOn, crestsOf, SWOOP_ENDS, treetopsOf, type Crest, type SwoopRow, type Treetops } from './swoop.ts';
+import { hemReady, layHem } from './swoopTops.ts';
 
 /** px of picture over the highest leaf; how far down it goes under the deepest dip; its sharpness; how far a clump sits from the next */
 const OVER = 70, UNDER = 380, DENSITY = 0.8, EVERY = 38;
 interface Pic { c: HTMLCanvasElement; x0: number; x1: number; y0: number; y1: number }
 const baked = new WeakMap<SwoopRow, Pic[]>();
 const DEEP = '#10161c';
+/** the dark inside the painted wood */
+const NIGHT = [9, 15, 28] as const;
 function bake(r: SwoopRow): Pic[] {
   const c = crestsOf(r), T = treetopsOf(r), out: Pic[] = [];
   const clumps: Array<{ x: number; y: number; s: number; k: number }> = [];
@@ -20,9 +23,22 @@ function bake(r: SwoopRow): Pic[] {
     pic.width = Math.ceil((x1 - x0) * DENSITY); pic.height = Math.ceil((y1 - y0) * DENSITY);
     const g = pic.getContext('2d')!;
     g.scale(DENSITY, DENSITY); g.translate(-x0, -y0);
-    g.fillStyle = DEEP; g.beginPath(); g.moveTo(x0 - 5, y1);
+    g.fillStyle = hemReady() ? `rgb(${NIGHT.join()})` : DEEP; g.beginPath(); g.moveTo(x0 - 5, y1);
     for (let x = x0 - 5; x <= x1 + 5; x += 5) g.lineTo(x, T.at(x) + 14);
     g.lineTo(x1 + 5, y1); g.fill();
+    if (hemReady()) {
+      layHem(g, T, c[0].x - SWOOP_ENDS - 1420, x0, x1, DENSITY);
+      // (the moon stands over the wood: its crowns are light, its dips dark, down to one same dark: measured from the line from crown to crown, so that two pictures meet with no seam)
+      const p = c[i - 1] ?? c[0], q = c[i] ?? c[c.length - 1], [r0, g0, b0] = NIGHT;
+      g.globalCompositeOperation = 'source-atop';
+      for (let x = x0; x < x1; x += 16) {
+        const y = p.y + (q.y - p.y) * Math.max(0, Math.min(1, (x - p.x) / Math.max(1, q.x - p.x))), n = g.createLinearGradient(0, y, 0, y + 1300);
+        for (const [at, a] of [[0, 0], [0.1, 0.05], [0.35, 0.3], [0.7, 0.62], [1, 0.9]] as const) n.addColorStop(at, `rgba(${r0}, ${g0}, ${b0}, ${a})`);
+        g.fillStyle = n; g.fillRect(x, y0, 16, y1 - y0);
+      }
+      const n = g.createLinearGradient(0, y1 - 200, 0, y1 - 4); n.addColorStop(0, `rgba(${r0}, ${g0}, ${b0}, 0)`); n.addColorStop(1, `rgb(${r0}, ${g0}, ${b0})`); g.fillStyle = n; g.fillRect(x0 - 5, y1 - 200, x1 - x0 + 10, 200);
+      out.push({ c: pic, x0, x1, y0, y1 }); continue;
+    }
     // the wood inside: more leaves, darker the deeper, till it is only dark (a black block took half an upright picture)
     for (let row = 0, y = hi + 90; y < y1 + 40; row++, y += 52) for (let k = Math.floor((x0 - 80) / 66); k * 66 < x1 + 80; k++) {
       const j = ((Math.imul(k * 31 + Math.round(y / 52) * 17, 2654435761) >>> 0) / 4294967296), x = k * 66 + (Math.round(y / 52) % 2) * 33 + (j - 0.5) * 26, in_ = y - T.at(x);
@@ -46,12 +62,15 @@ function bake(r: SwoopRow): Pic[] {
   baked.set(r, out);
   return out;
 }
-export const warmTreetops = (r: SwoopRow): void => { if (typeof document !== 'undefined' && !baked.has(r)) bake(r); };
+export const warmTreetops = (r: SwoopRow): void => { if (typeof document !== 'undefined' && !baked.has(r)) { hemReady(); bake(r); } };
+let hemmed = false;
 export function drawTreetops(ctx: CanvasRenderingContext2D, r: SwoopRow, v: { x: number; y: number; w: number; h: number }): void {
+  // (the leaves are in: the wood is baked again, in paint)
+  if (!hemmed && hemReady()) { hemmed = true; baked.delete(r); }
   for (const q of baked.get(r) ?? bake(r)) {
     if (q.x1 < v.x || q.x0 > v.x + v.w) continue;
     ctx.drawImage(q.c, q.x0, q.y0, q.x1 - q.x0 + 0.5, q.y1 - q.y0);
-    if (q.y1 < v.y + v.h) { ctx.fillStyle = DEEP; ctx.fillRect(q.x0, q.y1 - 1, q.x1 - q.x0 + 0.5, v.y + v.h - q.y1 + 2); }
+    if (q.y1 < v.y + v.h) { ctx.fillStyle = hemmed ? `rgb(${NIGHT.join()})` : DEEP; ctx.fillRect(q.x0, q.y1 - 1, q.x1 - q.x0 + 0.5, v.y + v.h - q.y1 + 2); }
   }
 }
 
