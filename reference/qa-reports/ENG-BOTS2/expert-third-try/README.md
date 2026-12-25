@@ -1,3 +1,24 @@
+# READ THIS FIRST: the comparison with the testers below does not hold (ENG-BOTS2, 12-24, 10 PM). MY MISTAKE
+
+**The testers played 0.9.5's 1-1. On 11-11 C1 laid 1-1 again, and nobody has measured people on it since.** The repo says so (R-165.59/BOTS.md: "On the new layout the table no longer matches the testers' profiles, by
+design ... until a play window on the new 1-1 re-measures them"). I had not read that line. The places keep their names and are not the same places:
+
+| place | when the testers played | today (w1.ts, "C1") |
+|---|---|---|
+| canopy rungs, level | four double jumps, past a single's reach | five single hops over some 95 px, boughs 380 to 440 px wide |
+| log chain | | inside one jump's reach, a catch bough under every gap |
+| the two double teaches | | a practice gap and a test gap |
+
+**On the 1-1 they did play, the bot fell where they fell** (`calibration-0.9.5.jsonl`, expert, falls a passage): canopy rungs 0.22, testers 0.30; leap stones 0.18, 0.20; rising log chain 0.36, 0.25; dip's double 0.11, 0.08.
+
+So, of what is written below:
+- **Stands:** the misread low step, its cure, 75 put-backs to 21, the tests.
+- **Falls:** every "distance to the testers", "closer to the people", and "he does not fall at the canopy rungs, where people do" as a gap in HIM. Today's rungs are easy; whether people fall there nobody knows.
+- **Falls too:** "the child would be too good". His 3.4 is from the old 1-1 as well.
+- The check "two of the testers' three hardest places" compares two different levels since 11-11. Neither its pass nor its fail says anything about him.
+
+**The low step alone** (the lead's choice): `3-the-low-step-alone-on-281897ead.patch`, 14 lines and `lowStep.test.ts`, 2 of 2; 160 layouts: 21 put-backs, every record as measured below. Types clean, generality PASS.
+
 # The expert at an edge: the first miss and the third (ENG-BOTS2, 12-24, evening). A PROPOSAL, joined nowhere
 
 The lead's order: both cures in one patch, for the expert alone, joined after DIRECT-59's verdict. CHECKED on 281897ead (tonight's game) and on DIRECT-59's e22f1013d.

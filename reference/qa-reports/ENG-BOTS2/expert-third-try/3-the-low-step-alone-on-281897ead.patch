@@ -1,0 +1,93 @@
+diff --git a/src/game/lowStep.test.ts b/src/game/lowStep.test.ts
+new file mode 100644
+index 0000000000..52728bd081
+--- /dev/null
++++ b/src/game/lowStep.test.ts
+@@ -0,0 +1,23 @@
++/**
++ * A LOW STEP AT THE EDGE IS A STEP, for the expert alone (firsttimer.ts SKILLS.lowStep, FirstTimerRun.kerb; ENG-BOTS2; the lead, 12-24). On 1-1's double jumps a step 35 px up begins right at the lip. It was
++ * no floor to him: he read on to the next one, past the hole behind it, and doubled over both. His testers fell twice in 44 passages there, he in every second or third.
++ */
++import './headlessDom.ts';
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import { SKILLS } from '../../tools/inspect/firsttimer.ts';
++import { runTier, type Tier } from '../../tools/inspect/tierBots.ts';
++
++function run(variant: number, on: boolean, tier: Tier = 'expert') {
++  const was = SKILLS.lowStep, way: number[] = [];
++  SKILLS.lowStep = on;
++  try { return { r: runTier(tier, 'normal', variant, '1-1', { onFrame: (s) => way.push(s.p.x, s.p.y) }), way }; } finally { SKILLS.lowStep = was; }
++}
++test('six layouts in which he doubled over the step: one jump, and on; without the skill he falls in each (planted)', () => {
++  for (const v of [3, 12, 21, 33, 36, 38]) {
++    const without = run(v, false).r, withIt = run(v, true).r;
++    assert.ok(without.putbacks >= 1, `planted, layout ${v}: he did not fall`);
++    assert.ok(withIt.putbacks === 0 && withIt.end === 'shrine' && withIt.rescues === 0, `layout ${v}: ${withIt.putbacks} put-backs, ${withIt.end}`);
++  }
++});
++test('the child reads as ever', () => { assert.deepEqual(run(12, true, 'child').way, run(12, false, 'child').way); });
+diff --git a/tools/inspect/firsttimer.ts b/tools/inspect/firsttimer.ts
+index b491311961..2efd000154 100644
+--- a/tools/inspect/firsttimer.ts
++++ b/tools/inspect/firsttimer.ts
+@@ -592,6 +592,8 @@ export interface FirstTimer {
+   gapShare?: number;
+   /** where a jump has failed him before, his hold is drawn from this quantile of holdQ up (he holds on longer): a tuning field, no profile */
+   retryHold?: number;
++  /** a low step that begins at the lip is a step to him, one jump, never a gap to double over, as to his testers (SKILLS.lowStep, FirstTimerRun.kerb; ENG-BOTS2, 12-24) */
++  readsKerbs?: boolean;
+   /** he knows the double jump from the start (doubleUsedShare 1.0: every tester run used it): a gap one jump does not cross gets one */
+   knowsDouble?: boolean;
+   /** the chase skill REMOVED (level.md rule 21's planted toy test only, tools/inspect/chaseBots.test.ts): on a running chase he stands at
+@@ -745,7 +747,7 @@ const ms = (q: Q5): Q5 => q.map((v) => v / 1000) as Q5;
+ const KEPT_KID = { look: FT_KID.look, heed: FT_KID.heed, stopReact: FT_KID.stopReact, thumb: FT_KID.thumb, hold: FT_KID.hold, short: 0, upOnly: FT_KID.upOnly, upOnlyT: FT_KID.upOnlyT, dblAt: FT_KID.dblAt, hopFoe: FT_KID.hopFoe, hesitate: FT_KID.hesitate, swap: FT_KID.swap, drift: FT_KID.drift, thumbSpeed: FT_KID.thumbSpeed, slip: FT_KID.slip, slipFrames: FT_KID.slipFrames, release: FT_KID.release, releaseMax: FT_KID.releaseMax };
+ const KEPT_ADULT = { look: FT_ADULT.look, heed: FT_ADULT.heed, stopReact: FT_ADULT.stopReact, thumb: FT_ADULT.thumb, hold: FT_ADULT.hold, short: 0, upOnly: FT_ADULT.upOnly, upOnlyT: FT_ADULT.upOnlyT, dblAt: FT_ADULT.dblAt, hopFoe: FT_ADULT.hopFoe, hesitate: FT_ADULT.hesitate, swap: FT_ADULT.swap, drift: FT_ADULT.drift, thumbSpeed: FT_ADULT.thumbSpeed, slip: FT_ADULT.slip, slipFrames: FT_ADULT.slipFrames, release: FT_ADULT.release, releaseMax: FT_ADULT.releaseMax };
+ export const FT_EXPERT: FirstTimer = {
+-  ...KEPT_ADULT, name: 'EXPERT', setting: 'normal', gapShare: 0.5, upOnly: 0.2, edgeAim: 61, knowsDouble: true, readHold: 0.5, readDbl: 0.75, readGap: [0.4, 0.9], readAim: 0.5,
++  ...KEPT_ADULT, name: 'EXPERT', setting: 'normal', readsKerbs: true, gapShare: 0.5, upOnly: 0.2, edgeAim: 61, knowsDouble: true, readHold: 0.5, readDbl: 0.75, readGap: [0.4, 0.9], readAim: 0.5,
+   holdQ: ms([84, 125, 180, 278, 701]), aimQ: [17, 36, 61, 91, 131], lateShare: 0.073, lateQ: ms([17, 41, 92, 157, 259]),
+   standShare: 0.206, standQ: ms([100, 133, 200, 300, 500]), dblShare: 0.236, dbl2Q: ms([284, 329, 441, 559, 683]),
+   steerQ: ms([137, 267, 563, 1128, 1853]), gapQ: ms([50, 230, 328, 469, 763]),
+@@ -1380,7 +1382,7 @@ const ROLL_STOP_AT = 0.9;
+  * ROLL_JUMP_HOLD s: head-on the way he is going; a ball from behind stops him (ROLL_STOP_AT) and he jumps straight up; it rolls under him. Any stage by its data. With it off he walks on into the ball
+  * (helpBots.ts --off jumpRoll: the planted run, hit).
+  */
+-export const SKILLS = { railHunter: true, trunkCatch: true, ride: true, upstream: true, bankUp: true, handed: true, dropOnLog: true, vineFromLog: true, vineOverTail: true, bonkAfterSnap: true, rideWheel: true, boardWatch: true, waitOutSleeper: true, railReact: true, stepOff: true, bonkBrake: true, letItSnap: true, race: true, rideOnly: false, fromTakeoff: true, boardLog: true, boardHop: true, floatSure: true, reAim: true, runUp: true, ringToCall: true, baitAndClimb: true, waitForLight: true, bead: true, want: true, jumpRoll: true, lead: true, deliver: true, friends: true, leafStepOff: true, diveStand: true, ropeAlong: true };
++export const SKILLS = { railHunter: true, trunkCatch: true, ride: true, upstream: true, bankUp: true, handed: true, dropOnLog: true, vineFromLog: true, vineOverTail: true, bonkAfterSnap: true, rideWheel: true, boardWatch: true, waitOutSleeper: true, railReact: true, stepOff: true, bonkBrake: true, letItSnap: true, race: true, rideOnly: false, fromTakeoff: true, boardLog: true, boardHop: true, floatSure: true, reAim: true, runUp: true, ringToCall: true, baitAndClimb: true, waitForLight: true, bead: true, want: true, jumpRoll: true, lead: true, deliver: true, friends: true, leafStepOff: true, diveStand: true, ropeAlong: true, lowStep: true };
+ /**
+  * (ENG-BOTLEAF) `leafStepOff`, a known leaf over a plain step down: walked off a ledge (no jump of his own in flight), with the floor a
+  * fall lands him on carrying his way on (fallsOntoWay: the route's next points lie on its top), he lets himself fall onto it, as a player
+@@ -2345,6 +2347,8 @@ export const raceStandPx = (who: { releaseMax: [number, number] }): number => fr
+  *  walked to the front and no hop was judged landing; c27 walked to 31 and hopped on to #85. No kid case was traced) */
+ export const c26StandPx = (who: { releaseMax: [number, number]; reAim?: boolean }): number => frontStandPx(SKILLS.reAim && who.reAim ? who : { releaseMax: [0, 2] });
+ 
++/** FirstTimerRun.kerb: a step so high (px), and at least so long, is a step to him */
++const KERB = { up: [8, 60], wide: 60 } as const;
+ export class FirstTimerRun {
+   readonly sim: RealPlay;
+   readonly e: Eng;
+@@ -3057,7 +3061,14 @@ export class FirstTimerRun {
+     }
+     if (far) this.missed.set(`${from.id}:${dir}`, dir * (p.x - (dir > 0 ? far.x + far.width : far.x)) > 0 ? 'over' : 'short');
+   }
++  /** a low step begins at this floor's end: he walks on over a kerb, it is no far side of a gap */
++  private kerb(here: Platform | null, dir: -1 | 0 | 1): boolean {
++    if (!here || dir === 0 || !this.who.readsKerbs || !SKILLS.lowStep) return false;
++    const lip = dir > 0 ? here.x + here.width : here.x;
++    return this.sim.platforms.some((q) => { const d = dir > 0 ? q.x - lip : lip - (q.x + q.width), up = here.y - q.y; return q !== here && !q.broken && q.type === 'solid' && d >= -LAND_HALF && d < 5 && up >= KERB.up[0] && up <= KERB.up[1] && q.width >= KERB.wide; });
++  }
+   private jumpFor(p: { x: number; y: number }, dir: -1 | 0 | 1, here: Platform | null): 'single' | 'double' {
++    if (this.kerb(here, dir)) return 'single';
+     // (told of the leaf: a miss is answered by the side it missed on, and remembered by its GAP (missSide): short of the far floor, more next
+     //  time (a double); over it, never more (the gap's own read below). By the spot alone (SpotMemory, 60 px from the take-off) a press late
+     //  off the lip was not found from where he decides the next one, 79 px back, and he took the same single short three times: 4-9 kid
+@@ -10027,7 +10038,7 @@ export class FirstTimerRun {
+     let hold = flickHold(this.r, who, who.retryHold && this.mem.fails(p.x, p.y) > 0 ? who.retryHold : needs ? (who.readHold ?? 0) : 0);
+     let d2 = -1;
+     if (who.dbl2Q) {
+-      if (kind === 'single' && !this.aimedDrop && this.r() < (who.dblShare ?? 0)) kind = 'double';
++      if (kind === 'single' && !this.aimedDrop && this.r() < (who.dblShare ?? 0) && !this.kerb(this.floorAt(p.x, p.y, 6), dir)) kind = 'double';
+       // (up a step, the second press early enough to climb: from dbl2Q's quantiles up to readDbl; across a gap, his own delay)
+       const here = this.floorAt(p.x, p.y, 6);
+       const climb = overhead || (needs && dir !== 0 && !!here && this.stepUp(here, dir));
