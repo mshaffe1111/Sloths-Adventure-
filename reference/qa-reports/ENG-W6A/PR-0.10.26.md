@@ -1,7 +1,7 @@
 <!-- the first line is the pull request's title; the text starts under it -->
 # 0.10.26: "Three stars at the top": he waits after a fall, 7-8's third star, faster loading
 
-**0.10.26, "Three stars at the top".** Head: `t-eng-w6a-26`, frozen at `d19f04f2c11a4179a9777834a4b73b4758993401` (tree `e3a499a472529945862654a83e5dad4e9486c28c`). Its full run on GitHub: 51855490143: STILL RUNNING (started 5:10 PM ET); do not merge before it is 37 of 37. The last commit that changes play is `ece8cc786`; after it come only the picture lists and the version. Built on 0.10.25 (PR #102, main `f4ea3b3b5d093c174d96db1c55388dc966ad3fb5`, which is in it).
+**0.10.26, "Three stars at the top".** Head: `t-eng-w6a-26`, frozen at `d19f04f2c11a4179a9777834a4b73b4758993401` (tree `e3a499a472529945862654a83e5dad4e9486c28c`). Its full run on GitHub: 51855490143: 37 of 37 jobs green, finished by 6:00 PM ET. The last commit that changes play is `ece8cc786`; after it come only the picture lists and the version. Built on 0.10.25 (PR #102, main `f4ea3b3b5d093c174d96db1c55388dc966ad3fb5`, which is in it).
 **Merging:** please use **"Create a merge commit"** (the other two buttons would stop the live site from publishing).
 
 ## What a player gets
@@ -43,12 +43,12 @@
 | The sound pack | `08cea78d8` | REL-52 | 278 takes are 160 and 118, byte for byte the same (CHECKED) |
 | Everyone who sets him down says whether it is a loss or the way on | `ece8cc786` | REL-52 | each read at its place; a test holds the list (CHECKED) |
 | 7-8 climbed whole on the built page, before and after, both ways up | `5aed15dff` | ENG-W6A | two stars live, three with the cure, all five hearts kept (REPORTED) |
-| The whole suite and every gate, run 51855490143 | `d19f04f2c`, the frozen commit | GitHub | STILL RUNNING (started 5:10 PM ET); do not merge before it is 37 of 37 |
+| The whole suite and every gate, run 51855490143 | `d19f04f2c`, the frozen commit | GitHub | 37 of 37 jobs green, finished by 6:00 PM ET |
 | The same before the lists, runs 51846036264 and 51851057777 | `0949a72e1`, `ece8cc786` | GitHub | 36 of 37 jobs green each; the one red both times is the new list check, which waited for the lists (CHECKED) |
 | Paint check, three parts, 102 stages; tierBots, all 320 runs of the record; the engine tools' tests; the 1-1 seed check; padRide with the ponds' new proof | `ece8cc786`, before the lists and the version | REL-52 | PASS, no known breach left; 9 of 9; 66 of 66; 161 of 161 seeds clean on both settings; 27 of 27 (CHECKED) |
 | The layout lock, 3,264 builds | `ece8cc786`, the last commit that changes play | ENG-W6A | all 102 stages the same as in 0.10.25, no error (REPORTED) |
 | Draw gate, all its levels; clip, 46 known, none new | `e004d8098` | ENG-W6A | PASS (REPORTED) |
-| Draw gate, clip, slots, green, keyboard, coverage | `d19f04f2c` | GitHub | STILL RUNNING in 51855490143; green on `ece8cc786` in run 51851057777 but for the lists (CHECKED) |
+| Draw gate, clip, slots, green, keyboard, coverage | `d19f04f2c` | GitHub | all green in run 51855490143 (CHECKED) |
 | The lists' check on the built page, 10 levels; types; 123 tests on the lists, the version and the words; the build and its chunk sizes; What's New looked at both ways up | `d19f04f2c` | ENG-W6A | PASS (REPORTED) |
 | Every test file the held thumb can reach, 637 of them | `ece8cc786` | ENG-W6A | 636 green; the one red is `validate.test.ts`, with the same four old reds as before this release (R-165.139; in no CI job) (REPORTED) |
 | Played on the built page of the frozen commit, a test player's thumbs, Normal, upright and sideways: 2-2, 4-3, 4-4 and 5-1 (a child's hand), 7-8 | `d19f04f2c` | the lead | the door reached in all ten, no heart and no life lost, page and recording never apart (REPORTED) |
@@ -56,7 +56,7 @@
 ## Play Store §6
 | # | Item | Proof |
 |---|---|---|
-| 1, 2 | Insets; Back on a new screen | clipcheck PASS on `e004d8098`, 46 known, none new (REPORTED); on the frozen commit STILL RUNNING in 51855490143; no new screen |
+| 1, 2 | Insets; Back on a new screen | clipcheck green on the frozen commit in run 51855490143 (CHECKED); no new screen |
 | 3, 4 | Nothing sent, nothing loaded from the web | the store build of `d19f04f2c`: "Store build check passed", no tracking, ads, collector, service worker or outside addresses; both sound packs are in it (CHECKED) |
 | 5 | Sound stops in the background | 1-2, 2-2, 4-4, 5-1, 7-7, 7-8 and 9-3 on the page of `d19f04f2c`: on while he plays, stopped while the app is away, on again after Resume (CHECKED) |
 | 6 | Leaving, coming back and rotating keep the place | the same seven, turned sideways and back, sent away, brought back: place, flag, lives, hearts, score and petals stay, no page error (CHECKED) |
