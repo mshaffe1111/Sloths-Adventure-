@@ -310,3 +310,13 @@ Code: db9412de89a5917267eef7f44c558eb8bd9bd849 (four commits on main f4ea3b3b5d)
   - easy lost 0 secs median 57 worst 75 zings median 0 worst 4 by knot {"knot5":2,"knot6":26,"knot1":4,"knot2":7,"knot0":3,"knot3":1} most in a row {"knot5":1,"knot6":3,"knot1":1,"knot2":1,"knot0":2,"knot3":1}
 - **Tests:** 32 of 32 (behindHim, behindHimPlay, pieceSounds, copyHand); tsc 0; generality PASS. Not the full suite.
 - **Learned:** the spark goes only where he was, so it can never light what he cannot touch himself. What proves he understood is a hop with no other reason.
+
+## 12-25: 9-9's base, a thing in each hand, in gray (written 4:32 PM ET)
+Code: 06480da545782eccd521b9ff7e5ede5cb9dde3f9 (five commits on main f4ea3b3b5d, 9-8 among them). Page: `python3 tools/testlink/build.py --toy w99`. Finger player: `node tools/testlink/w9play.mjs w99 <out>`.
+He takes up what he walks over, one in each hand. A tap puts down the last he took; at a shape it fits, it goes in; at a filled shape, with a hand free, it comes out. Both full at a vine: the older one falls down the shaft and he follows. What is lost down the crack lies where it lay at first. A door stands open while its shapes are filled.
+
+- **Played (CHECKED):** eight finger plays on the built page, four hands, both ways up, all out in 24 to 40 s (w99-1225/plays.txt).
+- **Nobody is locked out:** a test walks every state the two rooms can come to and finds a way to the end from each; 60 random players of 40 s never put a thing in a wall, or a key behind the door it opens.
+- **Three faults of my own, found by playing and cured:** a thing flew through a shut door (his key lay behind its lock); at the vine's foot he dropped what he had just taken, for ever; the view opened so wide that he was tiny.
+- **Tests:** 42 of 42 (the two toys, pieceSounds, copyHand); tsc 0; generality PASS. Not the full suite.
+- **Not in it:** things as tools, the knock at a door, a last thing that wants empty hands, any sound I have listened to.
