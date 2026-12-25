@@ -1,0 +1,1125 @@
+== m1
+0.1 leg 0 wait x 200 buds left 1
+2.8 hop late 218
+3.0 leg 0 held HOLDS x 973 buds left 1
+3.7 leg 0 held HOLDS over bud 0 x 1164 buds left 1
+3.9 PUSH over bud 0 late 246
+4.1 leg 0 drop x 1217 buds left 1
+4.3 PUSH over bud 0 late 271
+4.4 leg 0 bud x 1239 buds left 0
+4.4 leg 0 thrown x 1241 buds left 0
+4.8 leg 0 held HOLDS x 1259 buds left 0
+6.1 PUSH to the ledge late 256
+6.2 leg 0 drop x 1471 buds left 0
+6.4 PUSH to the ledge late 221
+6.5 leg 0 drop HOLDS x 1584 buds left 0
+6.8 PUSH to the ledge late 234
+6.9 leg 0 back HOLDS x 1584 buds left 0
+7.1 leg 0 back x 1626 buds left 0
+7.1 PUSH to the ledge late 261
+7.2 leg 1 home x 1640 buds left 0
+7.3 leg 1 held HOLDS x 1667 buds left 0
+16.4 PUSH to the ledge late 223
+16.5 leg 1 drop x 3743 buds left 0
+17.1 leg 1 home x 3915 buds left 0
+17.8 PUT BACK from 3941 to 3330 (try 1)
+17.8 leg 1 home HOLDS x 3330 buds left 0
+17.9 leg 1 home x 3330 buds left 0
+18.0 leg 1 held HOLDS x 3347 buds left 0
+19.7 PUSH to the ledge late 222
+19.8 leg 1 drop x 3736 buds left 0
+20.4 leg 1 home x 3909 buds left 0
+21.1 PUT BACK from 3941 to 3330 (try 2)
+21.1 leg 1 home HOLDS x 3330 buds left 0
+21.3 leg 1 home x 3330 buds left 0
+21.4 leg 1 held HOLDS x 3347 buds left 0
+23.0 PUSH to the ledge late 262
+23.1 leg 1 drop x 3736 buds left 0
+23.4 PUSH to the ledge late 222
+23.8 leg 1 home x 3909 buds left 0
+24.2 leg 2 home x 4037 buds left 2
+24.9 leg 2 wait x 4230 buds left 2
+25.5 hop late 229
+25.8 leg 2 held HOLDS x 4479 buds left 2
+26.3 leg 2 held HOLDS over bud 0 x 4637 buds left 2
+26.6 PUSH over bud 0 late 226
+26.7 leg 2 drop x 4691 buds left 2
+26.9 leg 2 bud x 4708 buds left 1
+27.0 leg 2 thrown x 4714 buds left 1
+27.3 leg 2 held HOLDS x 4727 buds left 1
+28.2 leg 2 held HOLDS over bud 1 x 4866 buds left 1
+28.5 PUSH over bud 1 late 277
+28.6 leg 2 drop x 4919 buds left 1
+28.7 leg 2 shut x 4926 buds left 0
+28.8 PUSH over bud 1 late 300
+29.4 leg 2 shut HOLDS x 5021 buds left 0
+29.7 PUSH to the ledge late 276
+29.8 leg 2 bursts x 4932 buds left 0
+30.0 leg 2 lifts HOLDS x 4943 buds left 0
+30.0 PUSH to the ledge late 294
+32.4 leg 2 away x 5164 buds left 0
+33.2 leg 3 home x 5283 buds left 4
+33.9 leg 3 wait x 5476 buds left 4
+34.8 hop late 207
+35.0 leg 3 held HOLDS x 5762 buds left 4
+35.3 leg 3 held HOLDS over bud 0 x 5900 buds left 4
+35.6 PUSH over bud 0 late 260
+35.7 leg 3 drop x 5949 buds left 4
+35.9 leg 3 bud x 5966 buds left 3
+36.0 leg 3 thrown x 5973 buds left 3
+36.3 leg 3 held HOLDS x 5993 buds left 3
+37.8 leg 3 held HOLDS over bud 1 x 6236 buds left 3
+38.1 PUSH over bud 1 late 256
+38.2 leg 3 drop x 6295 buds left 3
+38.4 leg 3 bud x 6308 buds left 2
+38.4 PUSH over bud 1 late 205
+38.5 leg 3 thrown x 6316 buds left 2
+38.7 leg 3 held HOLDS x 6313 buds left 2
+41.2 leg 3 held HOLDS over bud 2 x 6343 buds left 2
+41.4 PUSH over bud 2 late 232
+41.5 leg 3 drop x 6391 buds left 2
+41.5 leg 3 bud x 6393 buds left 1
+41.6 leg 3 thrown x 6399 buds left 1
+41.8 leg 3 held HOLDS x 6408 buds left 1
+43.7 leg 3 held HOLDS over bud 3 x 6526 buds left 1
+43.9 PUSH over bud 3 late 202
+44.0 leg 3 drop x 6579 buds left 1
+44.2 leg 3 bud x 6588 buds left 0
+44.3 leg 3 thrown x 6594 buds left 0
+44.5 leg 3 held HOLDS x 6606 buds left 0
+46.5 PUSH to the ledge late 275
+46.6 leg 3 drop x 6741 buds left 0
+46.8 PUSH to the ledge late 215
+47.0 leg 3 drop HOLDS x 6864 buds left 0
+47.2 leg 3 back HOLDS x 6864 buds left 0
+47.2 PUSH to the ledge late 234
+47.3 leg 3 lands HOLDS x 6864 buds left 0
+47.6 PUSH to the ledge late 253
+47.6 leg 3 lands x 6909 buds left 0
+49.3 leg 3 lands HOLDS x 7356 buds left 0
+49.3 the moon has him
+tries lost 2, fps 59.6
+== m2
+0.0 leg 0 wait x 200 buds left 1
+2.7 hop late 236
+2.9 leg 0 held HOLDS x 973 buds left 1
+3.6 leg 0 held HOLDS over bud 0 x 1164 buds left 1
+3.9 PUSH over bud 0 late 283
+4.0 leg 0 drop x 1217 buds left 1
+4.2 leg 0 bud x 1234 buds left 0
+4.2 PUSH over bud 0 late 282
+4.4 leg 0 thrown x 1241 buds left 0
+4.6 leg 0 held HOLDS x 1262 buds left 0
+6.0 PUSH to the ledge late 223
+6.1 leg 0 drop x 1479 buds left 0
+6.4 leg 0 drop HOLDS x 1584 buds left 0
+6.7 PUSH to the ledge late 245
+6.8 leg 0 back HOLDS x 1584 buds left 0
+7.0 leg 0 back x 1626 buds left 0
+7.0 PUSH to the ledge late 250
+7.1 leg 1 home x 1640 buds left 0
+7.2 leg 1 held HOLDS x 1667 buds left 0
+16.3 PUSH to the ledge late 270
+16.4 leg 1 drop x 3743 buds left 0
+16.6 PUSH to the ledge late 205
+17.0 leg 1 home x 3915 buds left 0
+17.4 leg 2 home x 4037 buds left 2
+18.1 leg 2 wait x 4230 buds left 2
+18.7 hop late 217
+19.0 leg 2 held HOLDS x 4479 buds left 2
+19.2 second hop late 249
+19.3 leg 2 drop x 4599 buds left 2
+20.2 leg 2 back x 4645 buds left 2
+21.2 PUT BACK from 4690 to 4240 (try 1)
+21.2 leg 2 home HOLDS x 4240 buds left 2
+21.3 leg 2 home x 4240 buds left 2
+22.1 leg 2 wait x 4451 buds left 2
+22.1 hop late 235
+22.3 leg 2 held HOLDS x 4515 buds left 2
+22.8 leg 2 held HOLDS over bud 0 x 4637 buds left 2
+23.1 PUSH over bud 0 late 202
+23.2 leg 2 drop x 4691 buds left 2
+23.4 leg 2 bud x 4708 buds left 1
+23.5 leg 2 thrown x 4714 buds left 1
+23.7 leg 2 held HOLDS x 4727 buds left 1
+24.7 leg 2 held HOLDS over bud 1 x 4866 buds left 1
+24.9 PUSH over bud 1 late 294
+25.0 leg 2 drop x 4914 buds left 1
+25.1 leg 2 shut x 4920 buds left 0
+25.3 PUSH over bud 1 late 273
+25.8 leg 2 shut HOLDS x 5021 buds left 0
+26.1 PUSH to the ledge late 240
+26.2 leg 2 bursts x 4933 buds left 0
+26.4 leg 2 lifts HOLDS x 4944 buds left 0
+28.8 leg 2 away x 5164 buds left 0
+29.7 leg 3 home x 5301 buds left 4
+30.4 leg 3 wait x 5495 buds left 4
+31.1 hop late 202
+31.4 leg 3 held HOLDS x 5791 buds left 4
+31.7 leg 3 held HOLDS over bud 0 x 5900 buds left 4
+31.9 PUSH over bud 0 late 200
+32.0 leg 3 drop x 5949 buds left 4
+32.3 leg 3 bud x 5966 buds left 3
+32.4 leg 3 thrown x 5973 buds left 3
+32.6 leg 3 held HOLDS x 5980 buds left 3
+34.2 leg 3 held HOLDS over bud 1 x 6239 buds left 3
+34.4 PUSH over bud 1 late 214
+34.5 leg 3 drop x 6287 buds left 3
+34.7 leg 3 bud x 6299 buds left 2
+34.8 leg 3 thrown x 6306 buds left 2
+35.0 leg 3 held HOLDS x 6316 buds left 2
+37.5 leg 3 held HOLDS over bud 2 x 6343 buds left 2
+37.8 PUSH over bud 2 late 247
+37.8 leg 3 drop x 6391 buds left 2
+38.4 leg 3 back x 6427 buds left 2
+39.9 PUT BACK from 6745 to 5530 (try 2)
+39.9 leg 3 home HOLDS x 5530 buds left 2
+40.1 leg 3 home x 5530 buds left 2
+40.9 hop late 216
+41.1 leg 3 held HOLDS x 5824 buds left 4
+41.5 leg 3 held HOLDS over bud 0 x 5901 buds left 4
+41.7 PUSH over bud 0 late 280
+41.8 leg 3 drop x 5954 buds left 4
+42.1 PUSH over bud 0 late 222
+42.2 leg 3 bud x 5975 buds left 3
+42.2 leg 3 thrown x 5978 buds left 3
+42.5 leg 3 held HOLDS x 5977 buds left 3
+44.2 leg 3 held HOLDS over bud 1 x 6239 buds left 3
+44.4 PUSH over bud 1 late 214
+44.5 leg 3 drop x 6292 buds left 3
+44.8 leg 3 bud x 6307 buds left 2
+44.9 leg 3 thrown x 6314 buds left 2
+45.1 leg 3 held HOLDS x 6306 buds left 2
+47.6 leg 3 held HOLDS over bud 2 x 6340 buds left 2
+47.8 PUSH over bud 2 late 285
+47.9 leg 3 drop x 6393 buds left 2
+47.9 leg 3 bud x 6395 buds left 1
+48.0 leg 3 thrown x 6402 buds left 1
+48.2 PUSH over bud 2 late 240
+48.3 leg 3 held HOLDS x 6419 buds left 1
+48.3 leg 3 drop x 6418 buds left 1
+49.0 leg 3 back x 6403 buds left 1
+50.5 PUT BACK from 6691 to 5530 (try 3)
+50.5 leg 3 home HOLDS x 5530 buds left 1
+50.6 leg 3 home x 5530 buds left 1
+51.4 hop late 272
+51.7 leg 3 held HOLDS x 5833 buds left 4
+52.1 leg 3 held HOLDS over bud 0 x 5901 buds left 4
+52.4 PUSH over bud 0 late 289
+52.5 leg 3 drop x 5960 buds left 4
+52.7 leg 3 bud x 5977 buds left 3
+52.7 PUSH over bud 0 late 266
+52.8 leg 3 thrown x 5983 buds left 3
+53.2 leg 3 held HOLDS x 5960 buds left 3
+54.8 leg 3 held HOLDS over bud 1 x 6237 buds left 3
+55.1 PUSH over bud 1 late 251
+55.2 leg 3 drop x 6296 buds left 3
+55.5 leg 3 bud x 6311 buds left 2
+55.5 leg 3 thrown x 6317 buds left 2
+55.7 leg 3 held HOLDS x 6322 buds left 2
+58.2 leg 3 held HOLDS over bud 2 x 6343 buds left 2
+58.4 leg 3 held HOLDS x 6369 buds left 2
+58.5 PUSH over bud 2 late 208
+58.6 leg 3 drop x 6396 buds left 2
+59.1 leg 3 back x 6432 buds left 2
+60.7 PUT BACK from 6757 to 5530 (try 4)
+60.7 leg 3 home HOLDS x 5530 buds left 2
+60.8 leg 3 home x 5530 buds left 2
+61.9 leg 3 wait x 5833 buds left 4
+62.1 second hop late 216
+63.7 PUT BACK from 6321 to 5530 (try 5)
+63.7 leg 3 wait HOLDS x 5530 buds left 4
+63.7 second hop late 256
+63.9 leg 3 wait x 5539 buds left 4
+66.1 PUT BACK from 6146 to 5530 (try 6)
+66.1 leg 3 wait HOLDS x 5530 buds left 4
+66.1 second hop late 265
+66.3 leg 3 wait x 5539 buds left 4
+68.5 PUT BACK from 6146 to 5530 (try 7)
+68.5 leg 3 wait HOLDS x 5530 buds left 4
+68.5 second hop late 239
+68.7 leg 3 wait x 5539 buds left 4
+70.9 PUT BACK from 6146 to 5530 (try 8)
+70.9 leg 3 wait HOLDS x 5530 buds left 4
+70.9 second hop late 221
+71.1 leg 3 wait x 5539 buds left 4
+73.3 PUT BACK from 6146 to 5530 (try 9)
+73.3 leg 3 wait HOLDS x 5530 buds left 4
+73.3 second hop late 240
+73.5 leg 3 wait x 5539 buds left 4
+75.7 PUT BACK from 6146 to 5530 (try 10)
+75.7 leg 3 wait HOLDS x 5530 buds left 4
+75.7 second hop late 231
+75.9 leg 3 wait x 5539 buds left 4
+78.1 PUT BACK from 6146 to 5530 (try 11)
+78.1 leg 3 wait HOLDS x 5530 buds left 4
+78.1 second hop late 274
+78.3 leg 3 wait x 5539 buds left 4
+80.5 PUT BACK from 6146 to 5530 (try 12)
+80.5 leg 3 wait HOLDS x 5530 buds left 4
+80.5 second hop late 214
+80.7 leg 3 wait x 5539 buds left 4
+82.9 PUT BACK from 6146 to 5530 (try 13)
+82.9 leg 3 wait HOLDS x 5530 buds left 4
+82.9 second hop late 200
+83.1 leg 3 wait x 5539 buds left 4
+85.3 PUT BACK from 6146 to 5530 (try 14)
+85.3 leg 3 wait HOLDS x 5530 buds left 4
+85.3 second hop late 263
+85.5 leg 3 wait x 5539 buds left 4
+87.7 PUT BACK from 6146 to 5530 (try 15)
+87.7 leg 3 wait HOLDS x 5530 buds left 4
+87.7 second hop late 256
+87.9 leg 3 wait x 5539 buds left 4
+tries lost 15, fps 59.8
+== m4
+0.0 leg 0 wait x 200 buds left 1
+2.8 hop late 260
+3.0 leg 0 held HOLDS x 973 buds left 1
+3.7 leg 0 held HOLDS over bud 0 x 1164 buds left 1
+3.9 PUSH over bud 0 late 243
+4.0 leg 0 drop x 1223 buds left 1
+4.3 leg 0 bud x 1240 buds left 0
+4.4 leg 0 thrown x 1246 buds left 0
+4.6 leg 0 held HOLDS x 1258 buds left 0
+6.0 PUSH to the ledge late 260
+6.1 leg 0 drop x 1466 buds left 0
+6.4 PUSH to the ledge late 292
+6.7 leg 0 back x 1581 buds left 0
+7.3 PUT BACK from 1581 to 838 (try 1)
+7.3 leg 0 back HOLDS x 838 buds left 0
+7.4 leg 0 home x 841 buds left 0
+8.2 PUT BACK from 1050 to 841 (try 2)
+8.2 leg 0 home HOLDS x 841 buds left 0
+8.4 leg 0 home x 841 buds left 0
+8.5 leg 0 wait x 868 buds left 1
+9.1 PUT BACK from 1043 to 835 (try 3)
+9.1 leg 0 wait HOLDS x 835 buds left 1
+9.1 second hop late 214
+9.3 leg 0 wait x 843 buds left 1
+9.7 leg 0 held HOLDS x 962 buds left 1
+10.4 leg 0 held HOLDS over bud 0 x 1164 buds left 1
+10.7 PUSH over bud 0 late 257
+10.7 leg 0 drop x 1212 buds left 1
+11.0 leg 0 bud x 1229 buds left 0
+11.1 leg 0 thrown x 1236 buds left 0
+11.4 leg 0 held HOLDS x 1250 buds left 0
+12.7 PUSH to the ledge late 236
+12.8 leg 0 drop x 1471 buds left 0
+13.2 leg 0 drop HOLDS x 1584 buds left 0
+13.4 leg 0 back HOLDS x 1584 buds left 0
+13.5 PUSH to the ledge late 285
+13.7 leg 0 back x 1626 buds left 0
+13.8 PUSH to the ledge late 285
+13.9 leg 1 home x 1640 buds left 0
+13.9 leg 1 held HOLDS x 1658 buds left 0
+23.1 PUSH to the ledge late 262
+23.2 leg 1 drop x 3750 buds left 0
+23.4 PUSH to the ledge late 225
+23.8 leg 1 home x 3922 buds left 0
+24.2 leg 2 home x 4033 buds left 2
+24.9 leg 2 wait x 4226 buds left 2
+25.6 hop late 211
+25.8 leg 2 held HOLDS x 4475 buds left 2
+26.4 leg 2 held HOLDS over bud 0 x 4638 buds left 2
+26.6 PUSH over bud 0 late 267
+26.7 leg 2 drop x 4686 buds left 2
+26.9 leg 2 bud x 4703 buds left 1
+26.9 PUSH over bud 0 late 243
+27.0 leg 2 thrown x 4709 buds left 1
+27.3 leg 2 held HOLDS x 4726 buds left 1
+28.3 leg 2 held HOLDS over bud 1 x 4867 buds left 1
+28.6 PUSH over bud 1 late 224
+28.6 leg 2 drop x 4920 buds left 1
+28.8 leg 2 shut x 4929 buds left 0
+29.3 leg 2 shut HOLDS x 5003 buds left 0
+29.5 PUSH to the ledge late 278
+29.6 leg 2 bursts x 4933 buds left 0
+29.8 leg 2 lifts HOLDS x 4945 buds left 0
+29.9 PUSH to the ledge late 245
+32.3 leg 2 away x 5164 buds left 0
+33.1 leg 3 home x 5301 buds left 4
+33.8 leg 3 wait x 5495 buds left 4
+34.5 hop late 267
+34.8 leg 3 held HOLDS x 5762 buds left 4
+34.9 second hop late 256
+35.0 leg 3 drop x 5865 buds left 4
+35.8 leg 3 back x 5975 buds left 4
+37.3 PUT BACK from 6159 to 5530 (try 4)
+37.3 leg 3 home HOLDS x 5530 buds left 4
+37.4 leg 3 home x 5530 buds left 4
+38.1 leg 3 wait x 5723 buds left 4
+38.2 hop late 233
+38.4 leg 3 held HOLDS x 5805 buds left 4
+38.8 leg 3 held HOLDS over bud 0 x 5900 buds left 4
+39.0 PUSH over bud 0 late 208
+39.1 leg 3 drop x 5954 buds left 4
+39.4 leg 3 bud x 5971 buds left 3
+39.5 leg 3 thrown x 5978 buds left 3
+39.8 leg 3 held HOLDS x 5985 buds left 3
+41.4 leg 3 held HOLDS over bud 1 x 6239 buds left 3
+41.6 PUSH over bud 1 late 249
+41.7 leg 3 drop x 6287 buds left 3
+41.9 leg 3 bud x 6299 buds left 2
+42.0 leg 3 thrown x 6306 buds left 2
+42.2 leg 3 held HOLDS x 6324 buds left 2
+44.6 leg 3 held HOLDS over bud 2 x 6343 buds left 2
+44.9 PUSH over bud 2 late 300
+45.0 leg 3 drop x 6397 buds left 2
+45.2 PUSH over bud 2 late 253
+45.5 leg 3 back x 6433 buds left 2
+47.3 PUT BACK from 6829 to 5530 (try 5)
+47.3 leg 3 home HOLDS x 5530 buds left 2
+47.4 leg 3 home x 5530 buds left 2
+48.2 hop late 215
+48.5 leg 3 held HOLDS x 5833 buds left 4
+48.9 leg 3 held HOLDS over bud 0 x 5901 buds left 4
+49.1 PUSH over bud 0 late 239
+49.2 leg 3 drop x 5955 buds left 4
+49.5 leg 3 bud x 5972 buds left 3
+49.6 leg 3 thrown x 5978 buds left 3
+49.8 leg 3 held HOLDS x 5985 buds left 3
+51.5 leg 3 held HOLDS over bud 1 x 6239 buds left 3
+51.7 PUSH over bud 1 late 242
+51.8 leg 3 drop x 6292 buds left 3
+52.0 leg 3 bud x 6305 buds left 2
+52.1 leg 3 thrown x 6311 buds left 2
+52.3 leg 3 held HOLDS x 6321 buds left 2
+54.8 leg 3 held HOLDS over bud 2 x 6343 buds left 2
+55.0 leg 3 held HOLDS x 6380 buds left 2
+55.1 PUSH over bud 2 late 247
+55.1 leg 3 drop x 6396 buds left 2
+55.7 leg 3 back x 6432 buds left 2
+57.2 PUT BACK from 6763 to 5530 (try 6)
+57.2 leg 3 home HOLDS x 5530 buds left 2
+57.4 leg 3 home x 5530 buds left 2
+58.1 hop late 263
+58.5 leg 3 held HOLDS x 5833 buds left 4
+58.8 leg 3 held HOLDS over bud 0 x 5901 buds left 4
+59.1 PUSH over bud 0 late 283
+59.2 leg 3 drop x 5960 buds left 4
+59.5 PUSH over bud 0 late 295
+59.5 leg 3 bud x 5981 buds left 3
+59.6 leg 3 thrown x 5983 buds left 3
+59.9 leg 3 held HOLDS x 5971 buds left 3
+61.5 leg 3 held HOLDS over bud 1 x 6234 buds left 3
+61.8 PUSH over bud 1 late 255
+61.9 leg 3 drop x 6298 buds left 3
+62.2 leg 3 bud x 6313 buds left 2
+62.2 PUSH over bud 1 late 233
+62.3 leg 3 thrown x 6320 buds left 2
+62.5 leg 3 held HOLDS x 6319 buds left 2
+65.0 leg 3 held HOLDS over bud 2 x 6340 buds left 2
+65.2 PUSH over bud 2 late 245
+65.3 leg 3 drop x 6393 buds left 2
+65.3 leg 3 bud x 6395 buds left 1
+65.4 leg 3 thrown x 6402 buds left 1
+65.6 leg 3 held HOLDS x 6410 buds left 1
+67.5 leg 3 held HOLDS over bud 3 x 6526 buds left 1
+67.8 PUSH over bud 3 late 207
+67.9 leg 3 drop x 6579 buds left 1
+68.0 leg 3 bud x 6588 buds left 0
+68.1 leg 3 thrown x 6596 buds left 0
+68.3 leg 3 held HOLDS x 6606 buds left 0
+70.3 PUSH to the ledge late 252
+70.4 leg 3 drop x 6741 buds left 0
+70.7 PUSH to the ledge late 249
+70.8 leg 3 drop HOLDS x 6864 buds left 0
+71.0 leg 3 back HOLDS x 6864 buds left 0
+71.1 PUSH to the ledge late 241
+71.2 leg 3 lands HOLDS x 6864 buds left 0
+71.4 leg 3 lands x 6906 buds left 0
+71.5 PUSH to the ledge late 205
+73.0 leg 3 lands HOLDS x 7348 buds left 0
+73.0 the moon has him
+tries lost 6, fps 59.8
+== q1
+0.0 leg 0 wait x 200 buds left 1
+3.0 hop late 289
+3.2 leg 0 held HOLDS x 964 buds left 1
+3.4 second hop late 294
+3.5 leg 0 drop x 1091 buds left 1
+4.3 leg 0 back x 1202 buds left 1
+4.6 PUT BACK from 1128 to 838 (try 1)
+4.7 leg 0 home x 838 buds left 1
+5.6 leg 0 wait x 841 buds left 1
+5.9 hop late 216
+6.1 leg 0 held HOLDS x 976 buds left 1
+6.8 leg 0 held HOLDS over bud 0 x 1165 buds left 1
+7.0 PUSH over bud 0 late 224
+7.1 leg 0 drop x 1218 buds left 1
+7.4 leg 0 bud x 1235 buds left 0
+7.5 leg 0 thrown x 1241 buds left 0
+7.7 leg 0 held HOLDS x 1258 buds left 0
+9.0 PUSH to the ledge late 217
+9.1 leg 0 drop x 1470 buds left 0
+9.5 leg 0 drop HOLDS x 1584 buds left 0
+9.8 PUSH to the ledge late 296
+9.8 leg 0 back HOLDS x 1584 buds left 0
+10.1 leg 0 back x 1626 buds left 0
+10.1 PUSH to the ledge late 298
+10.2 leg 1 home x 1640 buds left 0
+10.3 leg 1 held HOLDS x 1667 buds left 0
+19.4 PUSH to the ledge late 254
+19.5 leg 1 drop x 3750 buds left 0
+19.7 PUSH to the ledge late 203
+20.1 leg 1 home x 3922 buds left 0
+20.5 leg 2 home x 4033 buds left 2
+21.2 leg 2 wait x 4226 buds left 2
+21.8 hop late 212
+22.1 leg 2 held HOLDS x 4475 buds left 2
+22.7 leg 2 held HOLDS over bud 0 x 4638 buds left 2
+22.9 PUSH over bud 0 late 273
+23.0 leg 2 drop x 4691 buds left 2
+23.3 PUSH over bud 0 late 220
+23.4 leg 2 bud x 4713 buds left 1
+23.4 leg 2 thrown x 4715 buds left 1
+23.6 leg 2 held HOLDS x 4732 buds left 1
+24.6 leg 2 held HOLDS over bud 1 x 4870 buds left 1
+24.9 PUSH over bud 1 late 297
+25.0 leg 2 drop x 4924 buds left 1
+25.1 leg 2 shut x 4932 buds left 0
+25.2 PUSH over bud 1 late 260
+25.8 leg 2 shut HOLDS x 5021 buds left 0
+26.1 PUSH to the ledge late 262
+26.2 leg 2 bursts x 4933 buds left 0
+26.4 leg 2 lifts HOLDS x 4944 buds left 0
+26.4 PUSH to the ledge late 277
+28.8 leg 2 away x 5164 buds left 0
+29.7 leg 3 home x 5292 buds left 4
+30.4 leg 3 wait x 5486 buds left 4
+31.2 hop late 220
+31.4 leg 3 held HOLDS x 5762 buds left 4
+31.7 leg 3 held HOLDS over bud 0 x 5900 buds left 4
+32.0 PUSH over bud 0 late 237
+32.1 leg 3 drop x 5955 buds left 4
+32.3 leg 3 bud x 5972 buds left 3
+32.4 leg 3 thrown x 5978 buds left 3
+32.7 leg 3 held HOLDS x 5990 buds left 3
+34.3 leg 3 held HOLDS over bud 1 x 6239 buds left 3
+34.5 PUSH over bud 1 late 208
+34.6 leg 3 drop x 6292 buds left 3
+34.8 leg 3 bud x 6305 buds left 2
+34.9 leg 3 thrown x 6311 buds left 2
+35.1 leg 3 held HOLDS x 6316 buds left 2
+37.6 leg 3 held HOLDS over bud 2 x 6343 buds left 2
+37.8 PUSH over bud 2 late 294
+37.9 leg 3 drop x 6391 buds left 2
+38.2 PUSH over bud 2 late 206
+38.5 leg 3 back x 6427 buds left 2
+40.3 PUT BACK from 6816 to 5530 (try 2)
+40.3 leg 3 home x 5530 buds left 2
+41.5 leg 3 wait x 5584 buds left 4
+41.8 hop late 291
+42.1 leg 3 held HOLDS x 5768 buds left 4
+42.1 hop late 251
+42.2 leg 3 drop x 5826 buds left 4
+43.1 leg 3 back x 5984 buds left 4
+44.6 PUT BACK from 6176 to 5530 (try 3)
+44.6 leg 3 home x 5530 buds left 4
+45.4 leg 3 wait x 5530 buds left 4
+46.2 hop late 214
+46.4 leg 3 held HOLDS x 5759 buds left 4
+46.8 leg 3 held HOLDS over bud 0 x 5900 buds left 4
+47.0 PUSH over bud 0 late 215
+47.1 leg 3 drop x 5949 buds left 4
+47.4 leg 3 bud x 5966 buds left 3
+47.5 leg 3 thrown x 5973 buds left 3
+47.7 leg 3 held HOLDS x 5985 buds left 3
+49.3 leg 3 held HOLDS over bud 1 x 6239 buds left 3
+49.6 PUSH over bud 1 late 286
+49.7 leg 3 drop x 6292 buds left 3
+49.9 leg 3 bud x 6305 buds left 2
+49.9 PUSH over bud 1 late 297
+50.0 leg 3 thrown x 6313 buds left 2
+50.2 leg 3 held HOLDS x 6328 buds left 2
+52.6 leg 3 held HOLDS over bud 2 x 6343 buds left 2
+52.9 PUSH over bud 2 late 287
+53.0 leg 3 drop x 6407 buds left 2
+53.3 PUSH over bud 2 late 242
+53.6 leg 3 back x 6444 buds left 2
+55.4 PUT BACK from 6825 to 5530 (try 4)
+55.4 leg 3 home x 5530 buds left 2
+56.6 leg 3 wait x 5594 buds left 4
+56.9 hop late 226
+57.2 leg 3 held HOLDS x 5750 buds left 4
+57.5 leg 3 held HOLDS over bud 0 x 5899 buds left 4
+57.8 PUSH over bud 0 late 250
+57.9 leg 3 drop x 5954 buds left 4
+58.1 leg 3 bud x 5971 buds left 3
+58.2 leg 3 thrown x 5977 buds left 3
+58.5 leg 3 held HOLDS x 5990 buds left 3
+60.1 leg 3 held HOLDS over bud 1 x 6239 buds left 3
+60.4 PUSH over bud 1 late 227
+60.5 leg 3 drop x 6297 buds left 3
+60.7 leg 3 bud x 6310 buds left 2
+60.8 leg 3 thrown x 6316 buds left 2
+60.9 leg 3 held HOLDS x 6324 buds left 2
+66.7 leg 3 back x 6862 buds left 2
+67.5 PUT BACK from 6867 to 5530 (try 5)
+67.5 leg 3 home x 5530 buds left 2
+68.9 leg 3 wait x 5631 buds left 4
+69.1 hop late 265
+69.3 leg 3 held HOLDS x 5741 buds left 4
+69.4 second hop late 270
+69.5 leg 3 drop x 5872 buds left 4
+69.8 leg 3 bud x 5949 buds left 3
+69.9 leg 3 thrown x 5975 buds left 3
+70.1 leg 3 held HOLDS x 6037 buds left 3
+71.5 leg 3 held HOLDS over bud 1 x 6236 buds left 3
+71.8 PUSH over bud 1 late 244
+71.9 leg 3 drop x 6295 buds left 3
+72.1 leg 3 bud x 6310 buds left 2
+72.2 leg 3 thrown x 6316 buds left 2
+72.4 leg 3 held HOLDS x 6315 buds left 2
+74.9 leg 3 held HOLDS over bud 2 x 6343 buds left 2
+75.1 leg 3 held HOLDS x 6369 buds left 2
+75.2 PUSH over bud 2 late 231
+75.3 leg 3 drop x 6396 buds left 2
+75.8 leg 3 back x 6432 buds left 2
+77.4 PUT BACK from 6750 to 5530 (try 6)
+77.4 leg 3 home x 5530 buds left 2
+78.6 leg 3 wait x 5584 buds left 4
+78.9 hop late 224
+79.1 leg 3 held HOLDS x 5741 buds left 4
+79.5 leg 3 held HOLDS over bud 0 x 5900 buds left 4
+79.7 PUSH over bud 0 late 203
+79.8 leg 3 drop x 5955 buds left 4
+80.1 leg 3 bud x 5972 buds left 3
+80.2 leg 3 thrown x 5978 buds left 3
+80.5 leg 3 held HOLDS x 5985 buds left 3
+82.1 leg 3 held HOLDS over bud 1 x 6239 buds left 3
+82.3 PUSH over bud 1 late 296
+82.4 leg 3 drop x 6287 buds left 3
+82.6 leg 3 bud x 6299 buds left 2
+82.6 PUSH over bud 1 late 237
+82.7 leg 3 thrown x 6310 buds left 2
+82.9 leg 3 held HOLDS x 6319 buds left 2
+85.3 leg 3 held HOLDS over bud 2 x 6343 buds left 2
+85.6 PUSH over bud 2 late 215
+85.7 leg 3 drop x 6397 buds left 2
+85.7 leg 3 bud x 6399 buds left 1
+85.8 leg 3 thrown x 6405 buds left 1
+85.9 leg 3 held HOLDS x 6414 buds left 1
+87.9 leg 3 held HOLDS over bud 3 x 6526 buds left 1
+88.1 PUSH over bud 3 late 275
+88.2 leg 3 drop x 6579 buds left 1
+88.4 leg 3 bud x 6588 buds left 0
+88.5 leg 3 thrown x 6594 buds left 0
+88.5 PUSH over bud 3 late 275
+88.6 leg 3 held HOLDS x 6603 buds left 0
+90.7 PUSH to the ledge late 275
+90.8 leg 3 drop x 6752 buds left 0
+91.1 PUSH to the ledge late 236
+91.2 leg 3 drop HOLDS x 6864 buds left 0
+91.4 leg 3 back HOLDS x 6864 buds left 0
+91.5 PUSH to the ledge late 263
+91.6 leg 3 lands HOLDS x 6864 buds left 0
+91.8 leg 3 lands x 6906 buds left 0
+91.8 PUSH to the ledge late 252
+93.4 leg 3 lands HOLDS x 7348 buds left 0
+93.4 the moon has him
+tries lost 6, fps 59.6
+== q2
+0.1 leg 0 wait x 200 buds left 1
+3.0 hop late 296
+3.2 leg 0 held HOLDS x 973 buds left 1
+3.9 leg 0 held HOLDS over bud 0 x 1164 buds left 1
+4.2 PUSH over bud 0 late 218
+4.3 leg 0 drop x 1228 buds left 1
+4.6 leg 0 bud x 1245 buds left 0
+4.7 leg 0 thrown x 1252 buds left 0
+4.9 leg 0 held HOLDS x 1257 buds left 0
+6.3 PUSH to the ledge late 283
+6.4 leg 0 drop x 1467 buds left 0
+6.6 PUSH to the ledge late 226
+7.0 leg 0 back x 1581 buds left 0
+7.6 PUT BACK from 1581 to 838 (try 1)
+7.6 leg 0 home x 838 buds left 0
+8.7 leg 0 wait x 874 buds left 1
+8.8 hop late 262
+9.0 leg 0 held HOLDS x 957 buds left 1
+9.2 hop late 288
+9.2 leg 0 drop x 1083 buds left 1
+10.1 leg 0 back x 1205 buds left 1
+10.4 PUT BACK from 1121 to 841 (try 2)
+10.5 leg 0 home x 844 buds left 1
+11.3 hop late 254
+11.5 leg 0 wait x 861 buds left 1
+11.7 hop late 251
+11.9 leg 0 held HOLDS x 965 buds left 1
+12.6 leg 0 held HOLDS over bud 0 x 1165 buds left 1
+12.8 PUSH over bud 0 late 276
+12.9 leg 0 drop x 1223 buds left 1
+13.2 PUSH over bud 0 late 237
+13.3 leg 0 bud x 1245 buds left 0
+13.3 leg 0 thrown x 1247 buds left 0
+13.6 leg 0 held HOLDS x 1256 buds left 0
+15.0 PUSH to the ledge late 251
+15.1 leg 0 drop x 1469 buds left 0
+15.5 leg 0 drop HOLDS x 1584 buds left 0
+15.7 PUSH to the ledge late 257
+15.8 leg 0 back HOLDS x 1584 buds left 0
+16.0 leg 0 back x 1626 buds left 0
+16.1 leg 1 home x 1633 buds left 0
+16.1 PUSH to the ledge late 203
+16.2 leg 1 held HOLDS x 1664 buds left 0
+25.3 PUSH to the ledge late 235
+25.4 leg 1 drop x 3728 buds left 0
+26.0 leg 1 home x 3901 buds left 0
+26.7 PUT BACK from 3941 to 3330 (try 3)
+26.9 leg 1 held HOLDS x 3330 buds left 0
+29.5 PUSH to the ledge late 205
+29.6 leg 1 drop x 3736 buds left 0
+30.2 leg 1 home x 3909 buds left 0
+30.9 PUT BACK from 3941 to 3330 (try 4)
+31.1 leg 1 held HOLDS x 3330 buds left 0
+33.6 PUSH to the ledge late 228
+33.7 leg 1 drop x 3729 buds left 0
+34.4 leg 1 home x 3902 buds left 0
+35.1 PUT BACK from 3941 to 3330 (try 5)
+35.3 leg 1 held HOLDS x 3330 buds left 0
+37.8 PUSH to the ledge late 258
+37.9 leg 1 drop x 3736 buds left 0
+38.2 PUSH to the ledge late 281
+38.6 leg 1 home x 3909 buds left 0
+39.0 leg 2 home x 4032 buds left 2
+39.7 leg 2 wait x 4226 buds left 2
+40.4 hop late 230
+40.6 leg 2 held HOLDS x 4474 buds left 2
+41.1 leg 2 held HOLDS over bud 0 x 4637 buds left 2
+41.4 PUSH over bud 0 late 252
+41.5 leg 2 drop x 4691 buds left 2
+41.7 leg 2 bud x 4708 buds left 1
+41.8 leg 2 thrown x 4714 buds left 1
+42.1 leg 2 held HOLDS x 4727 buds left 1
+43.0 leg 2 held HOLDS over bud 1 x 4866 buds left 1
+43.3 PUSH over bud 1 late 258
+43.4 leg 2 drop x 4925 buds left 1
+43.5 leg 2 shut x 4929 buds left 0
+43.7 PUSH over bud 1 late 229
+44.2 leg 2 shut HOLDS x 5021 buds left 0
+44.4 PUSH to the ledge late 224
+44.5 leg 2 bursts x 4935 buds left 0
+44.7 leg 2 lifts HOLDS x 4946 buds left 0
+47.2 leg 2 away x 5164 buds left 0
+48.0 leg 3 home x 5301 buds left 4
+48.7 leg 3 wait x 5495 buds left 4
+49.4 hop late 272
+49.7 leg 3 held HOLDS x 5762 buds left 4
+49.7 second hop late 265
+49.8 leg 3 drop x 5854 buds left 4
+50.7 leg 3 back x 5975 buds left 4
+52.2 PUT BACK from 6159 to 5530 (try 6)
+52.2 leg 3 home x 5530 buds left 4
+53.0 leg 3 wait x 5530 buds left 4
+53.7 the old thumb is not heard
+54.2 lifts it, and down again
+54.8 second hop late 215
+56.8 PUT BACK from 6320 to 5530 (try 7)
+58.4 hop late 214
+58.7 leg 3 held HOLDS x 5768 buds left 4
+59.0 leg 3 held HOLDS over bud 0 x 5900 buds left 4
+59.3 PUSH over bud 0 late 228
+59.3 leg 3 drop x 5949 buds left 4
+59.6 leg 3 bud x 5966 buds left 3
+59.7 leg 3 thrown x 5972 buds left 3
+60.0 leg 3 held HOLDS x 5987 buds left 3
+61.5 leg 3 held HOLDS over bud 1 x 6236 buds left 3
+61.7 PUSH over bud 1 late 223
+61.8 leg 3 drop x 6290 buds left 3
+62.0 leg 3 bud x 6303 buds left 2
+62.1 leg 3 thrown x 6309 buds left 2
+62.3 leg 3 held HOLDS x 6319 buds left 2
+64.8 leg 3 held HOLDS over bud 2 x 6343 buds left 2
+65.1 PUSH over bud 2 late 262
+65.2 leg 3 held HOLDS x 6391 buds left 2
+65.2 leg 3 drop x 6396 buds left 2
+65.7 leg 3 back x 6432 buds left 2
+67.3 PUT BACK from 6743 to 5530 (try 8)
+67.3 leg 3 home x 5530 buds left 2
+68.5 leg 3 wait x 5584 buds left 4
+68.9 hop late 218
+69.1 leg 3 held HOLDS x 5759 buds left 4
+69.5 leg 3 held HOLDS over bud 0 x 5900 buds left 4
+69.7 PUSH over bud 0 late 269
+69.8 leg 3 drop x 5955 buds left 4
+70.1 PUSH over bud 0 late 267
+70.2 leg 3 bud x 5976 buds left 3
+70.2 leg 3 thrown x 5978 buds left 3
+70.5 leg 3 held HOLDS x 5985 buds left 3
+72.1 leg 3 held HOLDS over bud 1 x 6237 buds left 3
+72.4 PUSH over bud 1 late 232
+72.5 leg 3 drop x 6296 buds left 3
+72.8 leg 3 bud x 6313 buds left 2
+72.8 leg 3 thrown x 6317 buds left 2
+73.1 leg 3 held HOLDS x 6309 buds left 2
+75.5 leg 3 held HOLDS over bud 2 x 6340 buds left 2
+75.8 PUSH over bud 2 late 289
+75.9 leg 3 drop x 6393 buds left 2
+75.9 leg 3 bud x 6395 buds left 1
+76.0 leg 3 thrown x 6402 buds left 1
+76.1 leg 3 held HOLDS x 6410 buds left 1
+76.1 PUSH over bud 2 late 213
+76.2 leg 3 drop x 6418 buds left 1
+77.0 leg 3 back x 6403 buds left 1
+78.5 PUT BACK from 6700 to 5530 (try 9)
+78.5 leg 3 home x 5530 buds left 1
+79.7 leg 3 wait x 5584 buds left 4
+80.0 hop late 211
+80.3 leg 3 held HOLDS x 5750 buds left 4
+80.6 leg 3 held HOLDS over bud 0 x 5899 buds left 4
+80.8 PUSH over bud 0 late 260
+80.9 leg 3 drop x 5949 buds left 4
+81.2 leg 3 bud x 5966 buds left 3
+81.3 leg 3 thrown x 5972 buds left 3
+81.6 leg 3 held HOLDS x 5992 buds left 3
+83.1 leg 3 held HOLDS over bud 1 x 6236 buds left 3
+83.4 PUSH over bud 1 late 260
+83.5 leg 3 drop x 6295 buds left 3
+83.7 leg 3 bud x 6308 buds left 2
+83.8 leg 3 thrown x 6314 buds left 2
+84.0 leg 3 held HOLDS x 6324 buds left 2
+86.5 leg 3 held HOLDS over bud 2 x 6343 buds left 2
+86.7 leg 3 held HOLDS x 6380 buds left 2
+86.7 PUSH over bud 2 late 210
+86.8 leg 3 drop x 6401 buds left 2
+87.4 leg 3 back x 6438 buds left 2
+88.9 PUT BACK from 6753 to 5530 (try 10)
+88.9 leg 3 home x 5530 buds left 2
+90.1 leg 3 wait x 5594 buds left 4
+90.4 hop late 221
+90.7 leg 3 held HOLDS x 5741 buds left 4
+91.0 leg 3 held HOLDS over bud 0 x 5900 buds left 4
+91.3 PUSH over bud 0 late 213
+91.4 leg 3 drop x 5955 buds left 4
+91.6 leg 3 bud x 5972 buds left 3
+91.7 leg 3 thrown x 5978 buds left 3
+92.0 leg 3 held HOLDS x 5985 buds left 3
+93.6 leg 3 held HOLDS over bud 1 x 6239 buds left 3
+93.8 PUSH over bud 1 late 274
+93.9 leg 3 drop x 6287 buds left 3
+94.1 leg 3 bud x 6299 buds left 2
+94.2 PUSH over bud 1 late 263
+94.3 leg 3 thrown x 6308 buds left 2
+94.5 leg 3 held HOLDS x 6324 buds left 2
+96.9 leg 3 held HOLDS over bud 2 x 6343 buds left 2
+97.1 PUSH over bud 2 late 240
+97.2 leg 3 drop x 6402 buds left 2
+97.8 leg 3 back x 6438 buds left 2
+99.3 PUT BACK from 6756 to 5530 (try 11)
+99.3 leg 3 home x 5530 buds left 2
+100.5 leg 3 wait x 5584 buds left 4
+100.9 hop late 266
+101.1 leg 3 held HOLDS x 5741 buds left 4
+101.3 second hop late 247
+101.4 leg 3 drop x 5880 buds left 4
+101.7 leg 3 bud x 5925 buds left 3
+101.9 leg 3 thrown x 5950 buds left 3
+102.0 leg 3 held HOLDS x 5985 buds left 3
+103.5 leg 3 held HOLDS over bud 1 x 6237 buds left 3
+103.8 PUSH over bud 1 late 283
+103.9 leg 3 drop x 6296 buds left 3
+104.1 leg 3 bud x 6311 buds left 2
+104.1 PUSH over bud 1 late 249
+104.2 leg 3 thrown x 6317 buds left 2
+104.4 leg 3 held HOLDS x 6316 buds left 2
+tries lost 11, fps 59.6
+== q3
+0.1 leg 0 wait x 200 buds left 1
+2.8 hop late 260
+3.0 leg 0 held HOLDS x 964 buds left 1
+3.7 leg 0 held HOLDS over bud 0 x 1165 buds left 1
+3.9 PUSH over bud 0 late 243
+4.0 leg 0 drop x 1223 buds left 1
+4.3 leg 0 bud x 1240 buds left 0
+4.4 leg 0 thrown x 1247 buds left 0
+4.7 leg 0 held HOLDS x 1257 buds left 0
+6.0 PUSH to the ledge late 260
+6.1 leg 0 drop x 1467 buds left 0
+6.4 PUSH to the ledge late 292
+6.7 leg 0 back x 1581 buds left 0
+7.3 PUT BACK from 1581 to 838 (try 1)
+7.4 leg 0 home x 838 buds left 0
+8.4 leg 0 wait x 874 buds left 1
+8.6 hop late 214
+8.8 leg 0 held HOLDS x 976 buds left 1
+9.5 leg 0 held HOLDS over bud 0 x 1165 buds left 1
+9.7 PUSH over bud 0 late 257
+9.8 leg 0 drop x 1218 buds left 1
+10.1 PUSH over bud 0 late 236
+10.2 leg 0 bud x 1239 buds left 0
+10.2 leg 0 thrown x 1241 buds left 0
+10.6 leg 0 held HOLDS x 1260 buds left 0
+11.8 PUSH to the ledge late 285
+11.9 leg 0 drop x 1466 buds left 0
+12.2 PUSH to the ledge late 285
+12.3 leg 0 drop HOLDS x 1584 buds left 0
+12.6 leg 0 back HOLDS x 1584 buds left 0
+12.6 PUSH to the ledge late 262
+12.9 leg 0 back x 1626 buds left 0
+12.9 leg 1 home x 1633 buds left 0
+13.1 leg 1 held HOLDS x 1668 buds left 0
+21.6 PUSH to the ledge late 225
+21.7 leg 1 drop x 3743 buds left 0
+22.4 leg 1 home x 3915 buds left 0
+23.1 PUT BACK from 3941 to 3330 (try 2)
+23.3 leg 1 held HOLDS x 3330 buds left 0
+25.8 PUSH to the ledge late 211
+25.9 leg 1 drop x 3736 buds left 0
+26.6 leg 1 home x 3909 buds left 0
+27.3 PUT BACK from 3941 to 3330 (try 3)
+27.5 leg 1 held HOLDS x 3330 buds left 0
+30.0 PUSH to the ledge late 267
+30.1 leg 1 drop x 3736 buds left 0
+30.4 PUSH to the ledge late 243
+30.8 leg 1 home x 3909 buds left 0
+31.2 leg 2 home x 4032 buds left 2
+31.9 leg 2 wait x 4226 buds left 2
+32.6 hop late 224
+32.8 leg 2 held HOLDS x 4474 buds left 2
+33.3 leg 2 held HOLDS over bud 0 x 4637 buds left 2
+33.6 PUSH over bud 0 late 278
+33.7 leg 2 drop x 4691 buds left 2
+33.9 PUSH over bud 0 late 245
+34.0 leg 2 bud x 4712 buds left 1
+34.0 leg 2 thrown x 4714 buds left 1
+34.3 leg 2 held HOLDS x 4731 buds left 1
+35.3 leg 2 held HOLDS over bud 1 x 4870 buds left 1
+35.6 PUSH over bud 1 late 267
+35.6 leg 2 drop x 4923 buds left 1
+35.8 leg 2 shut x 4932 buds left 0
+36.3 leg 2 shut HOLDS x 4999 buds left 0
+36.6 PUSH to the ledge late 256
+36.7 leg 2 bursts x 4932 buds left 0
+36.9 leg 2 lifts HOLDS x 4943 buds left 0
+39.3 leg 2 away x 5164 buds left 0
+40.1 leg 3 home x 5292 buds left 4
+40.8 leg 3 wait x 5486 buds left 4
+41.6 hop late 233
+41.8 leg 3 held HOLDS x 5762 buds left 4
+42.2 leg 3 held HOLDS over bud 0 x 5900 buds left 4
+42.4 PUSH over bud 0 late 208
+42.5 leg 3 drop x 5955 buds left 4
+42.8 leg 3 bud x 5972 buds left 3
+42.9 leg 3 thrown x 5978 buds left 3
+43.2 leg 3 held HOLDS x 5985 buds left 3
+44.8 leg 3 held HOLDS over bud 1 x 6239 buds left 3
+45.0 PUSH over bud 1 late 249
+45.1 leg 3 drop x 6287 buds left 3
+45.3 leg 3 bud x 6299 buds left 2
+45.4 leg 3 thrown x 6306 buds left 2
+45.6 leg 3 held HOLDS x 6324 buds left 2
+48.0 leg 3 held HOLDS over bud 2 x 6343 buds left 2
+48.3 PUSH over bud 2 late 300
+48.4 leg 3 drop x 6397 buds left 2
+48.6 PUSH over bud 2 late 253
+48.9 leg 3 back x 6433 buds left 2
+50.7 PUT BACK from 6829 to 5530 (try 4)
+50.7 leg 3 home x 5530 buds left 2
+51.9 leg 3 wait x 5594 buds left 4
+52.3 hop late 215
+52.6 leg 3 held HOLDS x 5768 buds left 4
+52.9 leg 3 held HOLDS over bud 0 x 5900 buds left 4
+53.2 PUSH over bud 0 late 239
+53.3 leg 3 drop x 5954 buds left 4
+53.5 leg 3 bud x 5971 buds left 3
+53.6 leg 3 thrown x 5977 buds left 3
+53.9 leg 3 held HOLDS x 5990 buds left 3
+55.5 leg 3 held HOLDS over bud 1 x 6239 buds left 3
+55.8 PUSH over bud 1 late 242
+55.8 leg 3 drop x 6292 buds left 3
+56.0 leg 3 bud x 6305 buds left 2
+56.1 leg 3 thrown x 6311 buds left 2
+56.4 leg 3 held HOLDS x 6321 buds left 2
+58.8 leg 3 held HOLDS over bud 2 x 6343 buds left 2
+59.1 leg 3 held HOLDS x 6380 buds left 2
+59.1 PUSH over bud 2 late 247
+59.2 leg 3 drop x 6396 buds left 2
+59.7 leg 3 back x 6432 buds left 2
+61.3 PUT BACK from 6743 to 5530 (try 5)
+61.3 leg 3 home x 5530 buds left 2
+62.5 leg 3 wait x 5584 buds left 4
+62.9 hop late 263
+63.1 leg 3 held HOLDS x 5759 buds left 4
+63.5 leg 3 held HOLDS over bud 0 x 5900 buds left 4
+63.7 PUSH over bud 0 late 283
+63.8 leg 3 drop x 5960 buds left 4
+64.1 PUSH over bud 0 late 295
+64.2 leg 3 bud x 5981 buds left 3
+64.2 leg 3 thrown x 5983 buds left 3
+64.5 leg 3 held HOLDS x 5971 buds left 3
+66.2 leg 3 held HOLDS over bud 1 x 6234 buds left 3
+66.5 PUSH over bud 1 late 255
+66.6 leg 3 drop x 6298 buds left 3
+66.8 leg 3 bud x 6313 buds left 2
+66.8 PUSH over bud 1 late 233
+66.9 leg 3 thrown x 6320 buds left 2
+67.1 leg 3 held HOLDS x 6312 buds left 2
+69.6 leg 3 held HOLDS over bud 2 x 6340 buds left 2
+69.9 PUSH over bud 2 late 245
+69.9 leg 3 drop x 6393 buds left 2
+70.0 leg 3 bud x 6395 buds left 1
+70.1 leg 3 thrown x 6402 buds left 1
+70.2 leg 3 held HOLDS x 6410 buds left 1
+72.2 leg 3 held HOLDS over bud 3 x 6526 buds left 1
+72.4 PUSH over bud 3 late 207
+72.5 leg 3 drop x 6579 buds left 1
+72.6 leg 3 bud x 6588 buds left 0
+72.7 leg 3 thrown x 6594 buds left 0
+72.9 leg 3 held HOLDS x 6606 buds left 0
+75.0 PUSH to the ledge late 252
+75.0 leg 3 drop x 6741 buds left 0
+75.5 leg 3 drop HOLDS x 6864 buds left 0
+75.6 leg 3 back HOLDS x 6864 buds left 0
+75.7 PUSH to the ledge late 249
+75.8 leg 3 lands HOLDS x 6864 buds left 0
+76.0 leg 3 lands x 6906 buds left 0
+76.1 PUSH to the ledge late 241
+77.7 leg 3 lands HOLDS x 7356 buds left 0
+77.7 the moon has him
+tries lost 5, fps 59.8
+== win1
+0.0 leg 0 wait L4 x 200 buds left 4
+4.2 the old thumb is not heard
+4.7 lifts it, and down again
+5.7 hop late 253
+5.9 leg 0 held HOLDS L4 x 988 buds left 4
+6.3 leg 0 held HOLDS over bud 0 L4 x 1120 buds left 4
+6.5 PUSH over bud 0 late 220
+6.7 leg 0 drop L4 x 1180 buds left 4
+6.9 leg 0 bud L3 x 1197 buds left 3
+7.0 leg 0 thrown L3 x 1203 buds left 3
+7.3 leg 0 held HOLDS L3 x 1185 buds left 3
+8.9 leg 0 held HOLDS over bud 1 L3 x 1459 buds left 3
+9.3 leg 0 held HOLDS L3 x 1528 buds left 3
+tries lost 0, fps 59.1
+== win2
+0.0 leg 0 wait L4 x 200 buds left 4
+4.2 the old thumb is not heard
+4.7 lifts it, and down again
+5.7 hop late 271
+6.0 leg 0 held HOLDS L4 x 988 buds left 4
+6.3 leg 0 held HOLDS over bud 0 L4 x 1120 buds left 4
+6.6 PUSH over bud 0 late 257
+6.7 leg 0 drop L4 x 1180 buds left 4
+7.0 leg 0 bud L3 x 1197 buds left 3
+7.0 leg 0 thrown L3 x 1203 buds left 3
+7.3 leg 0 held HOLDS L3 x 1204 buds left 3
+8.9 leg 0 held HOLDS over bud 1 L3 x 1459 buds left 3
+9.2 PUSH over bud 1 late 205
+9.3 leg 0 drop L3 x 1517 buds left 3
+9.5 leg 0 bud L2 x 1530 buds left 2
+9.6 leg 0 thrown L2 x 1536 buds left 2
+9.8 leg 0 held HOLDS L2 x 1539 buds left 2
+tries lost 0, fps 58.9
+== win3
+0.0 leg 0 wait L4 x 200 buds left 4
+4.2 the old thumb is not heard
+4.8 lifts it, and down again
+5.7 hop late 207
+6.0 leg 0 held HOLDS L4 x 988 buds left 4
+6.3 leg 0 held HOLDS over bud 0 L4 x 1120 buds left 4
+6.6 PUSH over bud 0 late 232
+6.7 leg 0 drop L4 x 1169 buds left 4
+6.9 leg 0 bud L3 x 1186 buds left 3
+7.0 leg 0 thrown L3 x 1193 buds left 3
+7.3 leg 0 held HOLDS L3 x 1205 buds left 3
+8.9 leg 0 held HOLDS over bud 1 L3 x 1459 buds left 3
+9.1 PUSH over bud 1 late 227
+9.2 leg 0 drop L3 x 1512 buds left 3
+9.4 leg 0 bud L2 x 1525 buds left 2
+9.5 leg 0 thrown L2 x 1531 buds left 2
+9.7 leg 0 held HOLDS L2 x 1541 buds left 2
+12.2 leg 0 held HOLDS over bud 2 L2 x 1563 buds left 2
+12.4 PUSH over bud 2 late 291
+12.5 leg 0 held HOLDS L2 x 1611 buds left 2
+12.5 leg 0 drop L2 x 1616 buds left 2
+12.8 PUSH over bud 2 late 242
+13.1 leg 0 back L2 x 1652 buds left 2
+14.0 PUT BACK from 1776 to 750 (try 1)
+14.0 leg 0 home L2 x 750 buds left 2
+15.2 leg 0 wait L4 x 814 buds left 4
+15.5 hop late 211
+15.8 leg 0 held HOLDS L4 x 988 buds left 4
+16.2 leg 0 held HOLDS over bud 0 L4 x 1120 buds left 4
+16.4 PUSH over bud 0 late 208
+16.5 leg 0 drop L4 x 1169 buds left 4
+16.7 leg 0 bud L3 x 1186 buds left 3
+16.8 leg 0 thrown L3 x 1192 buds left 3
+17.1 leg 0 held HOLDS L3 x 1204 buds left 3
+18.7 leg 0 held HOLDS over bud 1 L3 x 1459 buds left 3
+18.9 PUSH over bud 1 late 237
+19.0 leg 0 drop L3 x 1507 buds left 3
+19.2 leg 0 bud L2 x 1519 buds left 2
+19.3 leg 0 thrown L2 x 1526 buds left 2
+19.5 leg 0 held HOLDS L2 x 1544 buds left 2
+22.0 leg 0 held HOLDS over bud 2 L2 x 1563 buds left 2
+22.2 PUSH over bud 2 late 299
+22.3 leg 0 drop L2 x 1617 buds left 2
+22.5 PUSH over bud 2 late 299
+22.9 leg 0 back L2 x 1653 buds left 2
+23.7 PUT BACK from 1772 to 750 (try 2)
+23.7 leg 0 home L2 x 750 buds left 2
+24.9 leg 0 wait L4 x 804 buds left 4
+25.4 hop late 286
+25.6 leg 0 held HOLDS L4 x 979 buds left 4
+25.9 leg 0 held HOLDS over bud 0 L4 x 1120 buds left 4
+26.2 PUSH over bud 0 late 293
+26.3 leg 0 drop L4 x 1185 buds left 4
+26.6 PUSH over bud 0 late 264
+26.7 leg 0 bud L3 x 1207 buds left 3
+26.7 leg 0 thrown L3 x 1209 buds left 3
+27.0 leg 0 held HOLDS L3 x 1174 buds left 3
+28.7 leg 0 held HOLDS over bud 1 L3 x 1457 buds left 3
+29.0 PUSH over bud 1 late 256
+29.1 leg 0 drop L3 x 1516 buds left 3
+29.3 leg 0 bud L2 x 1531 buds left 2
+29.4 leg 0 thrown L2 x 1537 buds left 2
+29.6 leg 0 held HOLDS L2 x 1542 buds left 2
+32.1 leg 0 held HOLDS over bud 2 L2 x 1563 buds left 2
+32.3 leg 0 held HOLDS L2 x 1589 buds left 2
+32.4 PUSH over bud 2 late 202
+32.5 leg 0 drop L2 x 1621 buds left 2
+33.0 leg 0 back L2 x 1658 buds left 2
+33.7 PUT BACK from 1734 to 750 (try 3)
+33.7 leg 0 home L2 x 750 buds left 2
+34.9 leg 0 wait L4 x 814 buds left 4
+35.2 hop late 202
+35.5 leg 0 held HOLDS L4 x 970 buds left 4
+35.8 leg 0 held HOLDS over bud 0 L4 x 1119 buds left 4
+36.1 PUSH over bud 0 late 226
+36.1 leg 0 drop L4 x 1169 buds left 4
+36.4 leg 0 bud L3 x 1186 buds left 3
+36.5 leg 0 thrown L3 x 1192 buds left 3
+36.8 leg 0 held HOLDS L3 x 1207 buds left 3
+38.3 leg 0 held HOLDS over bud 1 L3 x 1456 buds left 3
+38.5 PUSH over bud 1 late 244
+38.6 leg 0 drop L3 x 1510 buds left 3
+38.8 leg 0 bud L2 x 1523 buds left 2
+38.9 leg 0 thrown L2 x 1529 buds left 2
+39.1 leg 0 held HOLDS L2 x 1539 buds left 2
+41.6 leg 0 held HOLDS over bud 2 L2 x 1563 buds left 2
+41.9 leg 0 held HOLDS L2 x 1600 buds left 2
+41.9 PUSH over bud 2 late 295
+42.0 leg 0 drop L2 x 1616 buds left 2
+42.5 leg 0 back L2 x 1652 buds left 2
+43.2 PUT BACK from 1714 to 750 (try 4)
+43.2 leg 0 home L2 x 750 buds left 2
+44.4 leg 0 wait L4 x 814 buds left 4
+44.8 hop late 254
+44.9 leg 0 held HOLDS L4 x 961 buds left 4
+45.3 leg 0 held HOLDS over bud 0 L4 x 1120 buds left 4
+45.6 PUSH over bud 0 late 282
+45.7 leg 0 drop L4 x 1180 buds left 4
+45.9 PUSH over bud 0 late 281
+46.0 leg 0 bud L3 x 1201 buds left 3
+46.0 leg 0 thrown L3 x 1203 buds left 3
+46.4 leg 0 held HOLDS L3 x 1191 buds left 3
+48.0 leg 0 held HOLDS over bud 1 L3 x 1454 buds left 3
+48.3 PUSH over bud 1 late 263
+48.4 leg 0 drop L3 x 1513 buds left 3
+48.6 leg 0 bud L2 x 1528 buds left 2
+48.7 leg 0 thrown L2 x 1534 buds left 2
+48.9 leg 0 held HOLDS L2 x 1542 buds left 2
+tries lost 4, fps 59.3
