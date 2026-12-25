@@ -162,7 +162,7 @@ export class SleepwalkPiece implements StagePiece {
     const g = this.run.row.gaps[h.gap], on = this.run.over(), u = Math.min(1, h.t / BRIDGE.take);
     /** his belly's line, and a foot's dent in it under each who stands on him */
     const y = (x: number) => belly(g, h.s, x) + this.breath * 4 * Math.max(0, ((x - g.x0) * (g.x1 - x)) / (g.x1 - g.x0) ** 2) + on.reduce((s, w) => s + BRIDGE.dent * Math.max(0, 1 - Math.abs(w.x - x) / 16), 0) + (this.run.piles.some((q) => q.nose) ? Math.sin(this.run.t * 46) * 1.6 : 0);
-    if (this.painted) { const nose = this.run.piles.some((q) => q.nose), last = on[on.length - 1]; drawHammock(c, g.x0, g.x1, g.y, y, u, nose ? 'gasp' : this.asleep ? 'smile' : on.length >= 3 || !on.length ? 'look' : 'oh', on.length >= 3 ? 1 : 0, last ? 0.12 * Math.max(-1, Math.min(1, (g.x1 - last.x) / 116)) : 0); return true; }
+    if (this.painted) { const nose = this.run.piles.some((q) => q.nose), last = on[on.length - 1]; drawHammock(c, g.x0, g.x1, g.y, y, u, nose ? 'gasp' : this.asleep ? 'smile' : !on.length ? 'soft' : on.length >= 3 ? 'look' : 'oh', on.length >= 3 ? 1 : 0, last ? 0.12 * Math.max(-1, Math.min(1, (g.x1 - last.x) / 116)) : 0); return true; }
     const mid = (g.x0 + g.x1) / 2, a = mid + (g.x0 + 22 - mid) * u, b = mid + (g.x1 - 22 - mid) * u;
     c.save(); c.lineCap = 'round'; c.lineJoin = 'round';
     // his arms and legs, to the two edges
@@ -333,8 +333,8 @@ export class SleepwalkPiece implements StagePiece {
     }
     // (a wall is asked for: two lights stay and blink in the opening he has to stand in; and over the row he has to turn)
     if (r.idle > SIGN && row) for (let k = 0; k < 3; k++) { const a = host.t * 2.2 + k * 2.1, x = q.who.x + Math.cos(a) * 26, y = q.y - 74 + Math.sin(a * 1.3) * 6; c.globalAlpha = 0.45 + 0.55 * Math.abs(Math.sin(host.t * 3 + k)); dot(c, x, y, 8, 'rgba(246,216,96,.5)'); dot(c, x, y, 3.8, '#f0c020'); c.globalAlpha = 1; }
-    // (one asleep at a gap, and he is by: it yawns toward him)
-    if (r.idle > SIGN && r instanceof GroundWalk && q.who.how === 'waits') { const w = q.who, s = Math.sign(p.x - w.x) || 1, o = Math.max(0, Math.sin(host.t * 1.6)); dot(c, w.x + (w.dir * 2 + s * 4) * BIG, w.y - 21 * BIG, 2 + 2.6 * o, '#7b3b34', 1 + 4.6 * o); }
+    // (one asleep at a gap, and he is by: it yawns toward him; in its own paint the "mm..." says it, for there its mouth is not where the gray one had it)
+    if (!own && r.idle > SIGN && r instanceof GroundWalk && q.who.how === 'waits') { const w = q.who, s = Math.sign(p.x - w.x) || 1, o = Math.max(0, Math.sin(host.t * 1.6)); dot(c, w.x + (w.dir * 2 + s * 4) * BIG, w.y - 21 * BIG, 2 + 2.6 * o, '#7b3b34', 1 + 4.6 * o); }
     const h = r.hangs; if (this.still < LEAD || r.idle < SIGN) return;
     // (the picture: himself, faint, where he is needed, if that is on this floor)
     if (end && p.grounded && Math.abs(q.y - p.y) >= 20 && Math.abs(q.y - p.y) < 220) this.stander(c, host, q); // (a floor off: himself in the opening, and her words; no bridge that nobody asks for)
@@ -375,7 +375,7 @@ export class SleepwalkPiece implements StagePiece {
     c.save(); c.globalAlpha = 0.34 + 0.1 * Math.sin(host.t * 3); drawHeroSloth(c, { ...host.player, x: q.x, y: q.y, facing: (Math.sign(q.who.x - q.x) || 1) as 1 | -1, vx: 0, edgeSide: 0, teeter: 0, drawDx: 0, noShadow: true }, host.t); c.restore(); }
   /** himself, faint, across a gap */
   private ghost(c: G, to: Gap, a: number) {
-    this.busy.push([to.x0 - 12, to.y - 14, to.x1 + 12, to.y + 48]); if (this.painted) { drawPale(c, to.x0 - 20, to.y - 24, to.x1 - to.x0 + 40, 84, Math.min(0.85, a * 1.9), (g) => drawHammock(g, to.x0, to.x1, to.y, (x) => belly(to, BRIDGE.sag, x), 1, 'look')); return; }
+    this.busy.push([to.x0 - 12, to.y - 14, to.x1 + 12, to.y + 48]); if (this.painted) { drawPale(c, to.x0 - 20, to.y - 24, to.x1 - to.x0 + 40, 84, Math.min(0.85, a * 1.9), (g) => drawHammock(g, to.x0, to.x1, to.y, (x) => belly(to, BRIDGE.sag, x), 1, 'soft')); return; }
     const X = (to.x0 + to.x1) / 2, Y = to.y; c.save(); c.lineCap = 'round'; c.globalAlpha = a; c.strokeStyle = DARK; c.lineWidth = 11; c.beginPath(); c.moveTo(to.x0 - 4, Y); c.lineTo(to.x0 + 24, Y + 18); c.moveTo(to.x1 + 4, Y); c.lineTo(to.x1 - 24, Y + 18); c.stroke(); c.strokeStyle = FUR; c.lineWidth = 30; c.beginPath(); c.moveTo(to.x0 + 26, Y + 20); c.quadraticCurveTo(X, Y + 32, to.x1 - 26, Y + 20); c.stroke(); dot(c, to.x1 - 24, Y + 24, 19, FUR); dot(c, to.x1 - 25, Y + 25, 14, PALE); c.restore();
   }
   /** no thumb, no hand, no ring and no arrow (Matt, 10-26 and 10-29): Dot herself comes beside him and says it, in eight words at most. (Where she flies with him already she says it there; else she comes out of her sleep for it) */

@@ -2,7 +2,7 @@
   the little ones   2-3's duckling, otter and capybara (walking; paddling, turned nose up on the steps; sitting in the reeds of 2-8) and 3-9's pangolin pup: their eyes and mouths
                     painted shut, one of a kind with a cap, the other with a small blanket, the pup alone in the striped cap, each with a thin rim of moonlight
   Dot               perched, one eyelid
-  Pokey             as the hammock: body, arm, four heads, cut from three of his own sheets
+  Pokey             as the hammock: body, arm, five heads, cut from three of his own sheets
   the tree          the World 8 kit's bough (its bark and its leaves apart), the trunk and its two rims, the shelf fungus in three shapes, the hole of the hollow tree with its lip, the nest
   python3 reference/art/w8-sleepers/sleepers.py [--sheet <picture to look at>]      (from the repo's root; needs numpy and Pillow)"""
 import json, math, sys
@@ -208,8 +208,12 @@ hang = brown(Image.open('src/assets/hero/hero-climb2.webp').convert('RGBA').crop
 body = only(hang, [(96, 205), (112, 196), (113, 178), (126, 158), (146, 143), (204, 138), (212, 168), (218, 205), (220, 250), (212, 300), (204, 340), (206, 384), (100, 384), (96, 300)]).transpose(Image.TRANSVERSE); put('ham', body, .32, 0, 0)
 rope = Image.open('src/assets/hero/hero-rope.webp').convert('RGBA').crop((0, 0, 89, 224)); arm = only(rope, [(63, 0), (89, 0), (89, 62), (82, 82), (74, 98), (67, 92), (70, 72), (72, 60), (72, 52), (68, 44), (66, 30), (64, 18)]).transpose(Image.TRANSVERSE); put('hama', arm, .46, 0, 0)
 story = Image.open('src/assets/hero/hero-story.webp').convert('RGBA')
-for n, (x, y) in {'look': (578, 634), 'oh': (770, 634), 'gasp': (384, 834), 'smile': (192, 834)}.items():
-    head = only(story.crop((x, y, x + 188, y + 188)), [(0, 0), (188, 0), (188, 100), (163, 108), (157, 128), (147, 142), (132, 152), (110, 158), (88, 158), (68, 153), (50, 144), (37, 131), (28, 115), (20, 100), (0, 90)])
+# (with nobody on him: awake as in 'look', and the mouth of 'smile'. The two faces are one drawing but for eyes and mouth, so it lies there to the pixel)
+FACES = {n: story.crop((x, y, x + 188, y + 188)) for n, (x, y) in {'look': (578, 634), 'oh': (770, 634), 'gasp': (384, 834), 'smile': (192, 834)}.items()}
+at = Image.new('L', (188, 188), 0); ImageDraw.Draw(at).polygon([(84, 109), (94, 106), (102, 108), (134, 108), (138, 105), (146, 108), (146, 129), (84, 129)], fill=255)
+FACES['soft'] = Image.composite(FACES['smile'], FACES['look'], at.filter(ImageFilter.GaussianBlur(.8)))
+for n, face in FACES.items():
+    head = only(face, [(0, 0), (188, 0), (188, 100), (163, 108), (157, 128), (147, 142), (132, 152), (110, 158), (88, 158), (68, 153), (50, 144), (37, 131), (28, 115), (20, 100), (0, 90)])
     d = ImageDraw.Draw(head); d.line([(33, 123), (41, 135), (51, 143), (68, 152), (88, 157), (110, 157), (131, 151), (146, 141), (155, 128)], fill=(108, 60, 36, 255), width=3, joint='curve'); put(f'ham{n}', head.transpose(Image.FLIP_LEFT_RIGHT), .29, 188 - 94, 90)
 # (curled up asleep, for the rim of their bed and to roll with one in his arms; and the great yawn before it, out of his own standing clip)
 curl = story.crop((822, 1218, 968, 1353)); put('curl', curl, .434, 73, 131)
