@@ -9,7 +9,7 @@ My script's hand that knows the level takes about 1:03 with the sleeper and 1:20
 
 | | What | Time | |
 |---|---|---|---|
-| **1. The watch is handed over** | He opens his eyes in the hollow of 8-8. Dot sits on its rim and holds one eye open with a wing. She sees he is awake, walks up his arm on to his head, turns round once and is asleep before she has sat down. No word. He may run at once; his first hop, and her feather stirs | 0:12 | new |
+| **1. The watch is handed over** | He opens his eyes in the hollow of 8-8. Dot sits on its rim and holds one eye open with a wing. She sees he is awake, walks up his arm on to his head, turns round once and is asleep before she has sat down. No word. He may run at once; his first hop, and her feather stirs | 0:12 | **in gray since 12-24, 10:05 PM**: 4.6 s, `the-watch.webp`; who runs, hops or calls at once waits for nobody |
 | **2. Come!** | One little one, two calls | 0:16 | as it is |
 | **3. She calls too** | The step, her "...next branch...", the moth that comes up and looks silly; through the empty log | 0:07 | as it is |
 | **4. The far branch** | Three now. Too far for his voice, not for hers | 0:05 | as it is |
@@ -24,15 +24,15 @@ Sum: 2:00. **If it must be shorter:** cut the quiet place's words, not the place
 ## The last stretch: what it asks that no other level asks
 **In gray since 12-24, 7:50 PM: `?fixture=woodlast`**, on Matt's page since 8:22 PM. What came out: a thumb holds 9 to 10.5 s; three calls (come over me, back over her, and all); with one thumb alone, never calling, 16 s, and all three are over too (one says "...hm?" at once, after 2.5 s they set out); the whole wood with it 1:19 to 1:24 for a hand that knows it. Played by hand once on Easy, upright: the moment she lies down on him and his eyes close is the best in the toy; what was missing was a sign that he may let go, so his eyes open by themselves when all three are over.
 
-All of World 8 has taught one thing: let go. Out of the bloom (8-2), out of the monkeys' hands (8-3), at the top of the swoop (8-6), both thumbs at the very end (8-8). **Here he must hold on, while everything asks him to let go.** Today that is one thumb for about four seconds, and it is the best place in the toy (the lead, W8-PITCH-2). To make it a finale, one more turn and no new piece:
+All of World 8 has taught one thing: let go. Out of the bloom (8-2), out of the monkeys' hands (8-3), at the top of the swoop (8-6), both thumbs at the very end (8-8). **Here he must stay where he is, while everything asks him to let go.** (Till 12-24, 9:55 PM a thumb had to hold; see "He hangs on by himself" below.) It is the best place in the toy (the lead, W8-PITCH-2). To make it a finale, one more turn and no new piece:
 
 1. The first bloom, as it is: he hangs, he calls, they run over him, his eyes begin to close.
 2. **Then a second, wider hole, and he is so soft and warm that the littlest curls up ON HIM.** Two are over; one is asleep on his belly, the moth sits on the flower above him, his eyes are closing, and he cannot go. He does what he learned at the pillows, with nothing left but his voice: he calls the two back. They run over her, "oof!", she wakes, and all three go.
 3. **His own call keeps him awake.** The eyes close slowly; every "Come!" opens them a little. So the second thumb has something to do, nobody waits, and a child who shouts because he is afraid of falling asleep does exactly the right thing.
 
-**The thumb** (the lead, 12-24, 8:55 PM, after W8-PITCH-1 fell six times): any thumb on the glass holds him, still or pushing; one 0.3 s late still holds. A flick of either thumb swings him off that way, beyond the hole. A lift drops him, and the flower does not take him again within a second.
+**He hangs on by himself** (the lead, 12-24, 9:55 PM, after READ-1 fell too: one law in the whole game, as on every vine). A flick of either thumb swings him off that way, beyond the hole; a pull down drops him, and the flower does not take him again within a second. When all three are over, a push is enough. **So the finale no longer asks his thumb to hold on; it asks him not to jump off** while his eyes close and somebody sleeps on him. Who jumps off early gets the joke again: she lies down on him the next time too.
 Cost of letting go: they are back on their side, he climbs out. After three times his thumb may slip longer. **No light marks the good place any more** after three little ones taken: it answered nothing. The moth stays slower then.
-**To prove in gray first:** that a small hand can hold one thumb and tap with the other for ten seconds; that the closing eyes never hide her on his belly; that a child with one thumb can finish it too (after a while the two come back without a call).
+**To prove in gray first:** that the closing eyes never hide her on his belly; that a child with one thumb can finish it too (after a while the two come back without a call).
 
 ## Before it feels like a level: three things the toy taught us
 - **What happened by itself, the player understands; what is told, he does not.** She mumbles on the step and the moth looks silly; the two run over the sleeper. Each new thing here gets such a first time that costs nothing.
