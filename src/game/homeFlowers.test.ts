@@ -71,7 +71,9 @@ test('READ-2, third play: home is anywhere before the gate, in front of its post
   while (l.t < 2.2) stepTravel(l, true, DT); assert.ok(l.cut);
   // (three petals round the bough he is thrown up to)
   const b = homeFlowersLayout('level').beats[0], to = b.homeFlowers!.flatMap((r) => r.flowers).find((q) => q.find)!.find!.to;
-  assert.equal(b.petals!.length, 3); assert.ok(b.petals!.every((q) => Math.abs(q.x - to.x) < 80 && q.floor <= to.floor && q.floor > to.floor - 130));
+  assert.equal(b.petals!.filter((q) => Math.abs(q.x - to.x) < 80 && q.floor <= to.floor && q.floor > to.floor - 130).length, 3);
+  // (SCOUT-W6: three petals in the whole level. Never two pictures upright without one, all the way out on both roads)
+  for (const r of b.homeFlowers!) { const lo = Math.min(r.door.x, r.bed.x), hi = Math.max(r.door.x, r.bed.x), xs = [lo, ...b.petals!.map((q) => q.x).filter((x) => x > lo && x < hi), hi].sort((p, q) => p - q); for (let i = 1; i < xs.length; i++) assert.ok(xs[i] - xs[i - 1] <= 2 * 380, `${r.id}: ${xs[i] - xs[i - 1]} px without a petal, from ${xs[i - 1]}`); }
 });
 test('a dead end is for learning: the dark never shuts on him there, and by its trunk no light falls asleep', () => {
   const r: HomeRow = { ...ROW, turns: true, awake: 4, flowers: ROW.flowers.slice(0, 2) }, s = newHome(r);

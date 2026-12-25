@@ -53,6 +53,13 @@ hot = (jar[..., 0] > jar[..., 2] + 6) & (np.arange(110)[:, None] > 42) & (np.ara
 hot = np.asarray(Image.fromarray((hot * 255).astype('uint8')).filter(ImageFilter.MaxFilter(5))) > 0
 clean = np.median(jar[50:95, 14:48][~hot[50:95, 14:48]], axis=0); jar[hot, :3] = clean[:3]
 parts['jar'] = (Image.fromarray(jar.astype('uint8')), -11.5, -20.5, 23, 41)
+# (and as large as he holds it up at the end: the painting itself, off its magenta, its two lights painted out, the loose end of its rope hung on the other side as it hangs on this one)
+B = np.asarray(Image.open('tools/art/hfbatch/starts/w8lantern/jar-dim-painted.png').convert('RGB')).astype(float); m = np.clip((np.minimum(B[..., 0], B[..., 2]) - B[..., 1] - 40) / 110, 0, 1); big = np.dstack([B, 255 * (1 - m)])
+spill = np.maximum(0, np.minimum(big[..., 0], big[..., 2]) - big[..., 1] - 25) * (m > 0); big[..., 0] -= spill; big[..., 2] -= spill
+yy, xx = np.mgrid[:512, :512]; box = np.asarray(Image.fromarray((((yy > 235) & (yy < 372) & (xx > 200) & (xx < 326)) * 255).astype('uint8')).filter(ImageFilter.GaussianBlur(7))).astype(float)[..., None] / 255
+big[..., :3] += (np.median(big[190:215, 200:326].reshape(-1, 4), axis=0)[:3] - big[..., :3]) * np.clip(box * 1.6, 0, 1)
+mid = 255; left = big[:, :mid].copy(); rope = (yy[:, :mid] < 78) | ((yy[:, :mid] < 160) & (xx[:, :mid] < 183)); flip = left[:, ::-1]; rf = rope[:, ::-1]; right = big[:, mid:2 * mid].copy(); right[yy[:, :mid] < 78] = 0; right[(yy[:, :mid] < 118) & (xx[:, :mid] > 70)] = 0; right[rf] = np.where(flip[rf][:, 3:] > 0, flip[rf], right[rf]); big[:, mid:2 * mid] = right
+big = Image.fromarray(np.clip(big, 0, 255).astype('uint8')); big = big.crop(big.getbbox()); parts['jarBig'] = (big.resize((round(big.width * 300 / big.height), 300), Image.LANCZOS), -39, -70, 78, 78 * big.height / big.width)
 parts['moth'] = (Image.open('reference/art/w8-home/moth.webp').convert('RGBA'), -27, -16, 54, 31)
 
 # the tree: the kit's great trunk, its foot, and its wood to go on for ever; the crown

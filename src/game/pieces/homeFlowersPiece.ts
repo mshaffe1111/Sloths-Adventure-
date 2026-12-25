@@ -46,6 +46,12 @@ const GATE_AGAIN = 'home:gate';
 const DEEDS: ReadonlySet<string> = new Set(['wakes', 'gives', 'lifts', 'lands', 'down', 'bed', 'turns', 'first', 'home', 'deep', 'warms']);
 /** the gate: at the end it opens, and the first moth goes by (s) */
 const GATE = { opens: 0.9, moth: 2.4 } as const;
+/** and before the moth he lifts his jar and looks into it: from so long after the gate is open, so long (s), so high over his feet (px); a touch ends it all after `least` (s) */
+const LOOKS = { from: 0.15, takes: 3, high: 152, least: 1 } as const;
+/** he picks it up: it comes from where it stands to his hip in so long (s); and the wood grows dark round him in so long */
+const PICKS = { takes: 0.5, dusk: 0.8 } as const;
+/** a dozing one he leaps for in vain stirs so long (s) */
+const STIRS = 1.8;
 /** the dark is painted at this much of the picture's size */
 const DARK = 0.5;
 /** so long a flower he took tries to lift its head (s) */
@@ -58,7 +64,7 @@ export class HomeFlowersPiece implements StagePiece {
   readonly rows: readonly HomeRow[];
   readonly runs: HomeRun[];
   /** what happened and when: the hands' and the page's log */
-  readonly log: Array<{ t: number; what: HomeEvent | 'fell'; i: number; x: number }> = [];
+  readonly log: Array<{ t: number; what: HomeEvent | 'fell' | 'jar'; i: number; x: number }> = [];
   at = 0;
   private flash = 0;
   private after = 0;
@@ -175,7 +181,7 @@ export class HomeFlowersPiece implements StagePiece {
     }
     // (each light that goes up to bed has its note)
     if (r.foot && s.phase === 'bed') { const n = (t: number) => Math.floor((t / bedOf(r)) * 7.5); if (n(s.bedT) !== n(s.bedT - dt) && n(s.bedT) < 6) sound.playRoadStep(TUNE[5 - n(s.bedT)]); }
-    this.sitsBy(dt, host); this.talks(dt, host); this.comeOn(p.x); this.glows(dt); this.grounds(dt, p.x); this.walks(dt, host); this.flies(dt, p); this.looksAhead(dt, host); this.sees(dt, p); this.flown(dt);
+    this.leaptFor(dt, p); if (this.at === 0 && r.lamp && s.phase === 'out' && s.t <= dt * 1.5 && !this.picked) { this.picked = true; this.note('jar', -1, p.x); chord(7, 12); } this.sitsBy(dt, host); this.talks(dt, host); this.comeOn(p.x); this.glows(dt); this.grounds(dt, p.x); this.walks(dt, host); this.flies(dt, p); this.looksAhead(dt, host); this.sees(dt, p); this.flown(dt);
     // (THE GREAT FLOWER HE WAKES ON looks as if it threw him, and so it does: a hop off it is a high soft one, towards home)
     const great = r.dark && s.phase === 'before' ? r.bed : s.phase === 'home' && !s.deep && s.lift < 0 ? r.quiet : undefined;
     if (great) { if (p.grounded) this.sprung = false; else if (!this.sprung && p.vy < -200 && Math.abs(p.x - great.x) < 90) { this.sprung = true; host.toss?.(GREAT.up, -dirOf(r) * GREAT.along); sound.playBounce(); chord(7, 12); } }
@@ -189,6 +195,8 @@ export class HomeFlowersPiece implements StagePiece {
     if (p.grounded && Math.abs(p.vx) > 120 && s.phase === 'home' && !s.inLight && s.awake <= 0) p.x -= Math.sign(p.vx) * HOME.feels * dt;
     // (he sinks into the great flower)
     if (s.held > 0) { p.vx = 0; if (s.held <= dt) s.held = 0; }
+    // (a touch ends the last picture, once he has looked)
+    if (this.ending() && on && !this.touched && this.after > BREATH + GATE.opens + LOOKS.from + LOOKS.least) this.after = 99; this.touched = on;
     if (s.phase === 'done') {
       if (this.at + 1 < this.rows.length) this.at++;
       else { if (this.after < BREATH && this.after + dt >= BREATH) { host.travel?.({ path: roadBack(r, s.taken), go: r.quiet ? LOOK.home : 4.2, hold: 0.3, back: 0.8, runs: true, stays: LOOK.stays }); } this.after += dt; }
@@ -272,7 +280,7 @@ export class HomeFlowersPiece implements StagePiece {
     p.x = q.x; p.y = q.floor; p.vy = 0; p.vx = s.sits ? 0 : way * 200; p.facing = way; p.grounded = s.sits; p.jumpsLeft = 2;
     return true;
   }
-  private note(what: HomeEvent | 'fell', i: number, x: number) { if (DEEDS.has(what)) this.deeds++; this.log.push({ t: this.run.t, what, i, x }); }
+  private note(what: HomeEvent | 'fell' | 'jar', i: number, x: number) { if (DEEDS.has(what)) this.deeds++; this.log.push({ t: this.run.t, what, i, x }); }
   /** so long already he has stood there, the old thumb still down (s) */
   private waits = 0;
   /** THE STAR (stagePlan.ts untimed): he gave the cold flower by the road one of his lights. (The one up in the crown nobody has to give: a light flies to it by itself) */
@@ -326,7 +334,7 @@ export class HomeFlowersPiece implements StagePiece {
   private putBack(host: PieceHost) { const b = backTo(this.row, this.run); host.setBack(b.x, b.floor); this.fresh.setBack(); }
   respawn() { this.wet.t = NaN; this.runs[this.at] = newHome(this.row); }
   /** home, and a breath to look back at who is still awake */
-  ends(): boolean { return this.runs.at(-1)!.phase === 'done' && this.after > BREATH + (this.rows[0].lamp ? GATE.opens + GATE.moth : 0.9); }
+  ends(): boolean { return this.runs.at(-1)!.phase === 'done' && this.after > BREATH + (this.rows[0].lamp ? GATE.opens + LOOKS.takes + GATE.moth - 0.6 : 0.9); }
 
   draw(ctx: G, layer: PieceLayer, host: PieceHost) {
     if (layer === 'far') { this.drawAfar(ctx, host); this.drawBelow(ctx, host); return; }
@@ -447,9 +455,13 @@ export class HomeFlowersPiece implements StagePiece {
   private flower(ctx: G, p: Flower, shut: boolean, bow: number, t: number, side: number, under: number, lifts: number, lean = 0, wide = 1, down = false, two = false, nod = 0, tries = 9, gone = false, opens = 0, sat = false, dozes = false) {
     // (A TALL ONE NOBODY CAN REACH DOZES ON THE WAY OUT: a shut bud with an ember in it, light enough to breathe by, and nothing to leap for (READ-2, 12-25: five leaps in vain). Homeward it opens)
     if (dozes) {
-      const h = headOf(p), tall = p.floor - h.floor, x = h.x + Math.sin(t * 1.1) * 3, y = h.floor + 24, k = BIG.old;
-      stalk(ctx, p.x, p.floor, tall, h.floor - 60, h.x, y - 30 * k, 8.5, false); soft(ctx, '#e0a050', x, y + 6, 74, 0.3 + 0.06 * Math.sin(t * 1.6));
-      ctx.save(); ctx.translate(x, y); ctx.rotate(0.12 + Math.sin(t * 1.1) * 0.03); HOME_ART.put(ctx, 'ember', 0, 0, k); ctx.restore(); return;
+      // (leapt for in vain it answers: shakes its head, its ember flares, and it sleeps on, "z". So one knows it is to be left: SCOUT-W6, 12-25)
+      const a = Math.min(1, (this.stirs.get(p) ?? 99) / STIRS), shakes = Math.sin(a * 30) * 0.24 * (1 - a) * (1 - a), flares = Math.max(0, 1 - a * 1.6);
+      const h = headOf(p), tall = p.floor - h.floor, x = h.x + Math.sin(t * 1.1) * 3 + shakes * 40, y = h.floor + 24, k = BIG.old;
+      stalk(ctx, p.x, p.floor, tall, h.floor - 60, h.x, y - 30 * k, 8.5, false); soft(ctx, '#e0a050', x, y + 6, 74 + 26 * flares, 0.3 + 0.06 * Math.sin(t * 1.6) + 0.4 * flares);
+      ctx.save(); ctx.translate(x, y); ctx.rotate(0.12 + Math.sin(t * 1.1) * 0.03 + shakes); HOME_ART.put(ctx, 'ember', 0, 0, k); ctx.restore();
+      if (a > 0.2 && a < 1) for (let n = 0; n < 3; n++) { const u = (a - 0.2) / 0.8 - n * 0.2; if (u <= 0 || u >= 0.6) continue; ctx.globalAlpha = Math.min(1, u * 8, (0.6 - u) * 5) * 0.9; ctx.fillStyle = '#ffe2b0'; ctx.font = `700 ${18 + n * 5}px 'Outfit', sans-serif`; ctx.textAlign = 'center'; ctx.fillText('z', x + 24 + n * 13 + Math.sin(u * 9) * 4, y - 4 - n * 13 - u * 34); }
+      ctx.globalAlpha = 1; return;
     }
     // (it grows beside the road and hangs its head over it)
     const h = headOf(p), tall = p.floor - h.floor, stands = 1 - bow, sway = Math.sin(t * 1.3 + lifts * 6) * (3 + lifts * 5), low = (p.road || down) && !shut, big = BIG[p.kind] * (1 + lifts * 0.15) * wide;
@@ -479,6 +491,13 @@ export class HomeFlowersPiece implements StagePiece {
   /** its arch grows up out of the water as it opens, the nearest head first (0..1) */
   private grown = 0;
   private grownTo(k: number, i: number, n: number): number { const s = this.runs[k]; if (s.taken[i]) return 0; const u = Math.max(0, Math.min(1, this.grown * 2.2 - n * 0.1)); return u * u * (3 - 2 * u); }
+  /** the dozing ones he has leapt for in vain: since when each stirs (s) */
+  private readonly stirs = new Map<Flower, number>();
+  private leaptFor(dt: number, p: { x: number; y: number; vy: number; grounded: boolean }) {
+    for (const [f, t] of this.stirs) this.stirs.set(f, t + dt);
+    if (this.run.phase !== 'out' || p.grounded) return;
+    for (const f of this.row.flowers) if (f.kind === 'old' && Math.abs(p.x - f.x) < 62 && p.y < f.floor - 88 && p.y > f.floor - 260 && (this.stirs.get(f) ?? 99) > STIRS + 0.6) { this.stirs.set(f, 0); sound.playPot(0); }
+  }
   /** he sits with it: so long already he has been still beside it, and so long near it and it is not warm (s) */
   private sat = 0;
   private byCold = 0;
@@ -497,6 +516,22 @@ export class HomeFlowersPiece implements StagePiece {
     for (const a of [Math.PI / 5, -Math.PI / 5]) { ctx.save(); ctx.rotate(a); HOME_ART.put(ctx, 'double', 0, 0, 2.5); ctx.restore(); }
     HOME_ART.put(ctx, 'open', 0, 0, 2); ctx.restore(); ctx.globalAlpha = 1;
   }
+  /** where his jar stands before he has it (a whole level's way in), or nothing any more */
+  private stand(host: PieceHost): Place | null {
+    const r = this.rows[0], s = this.runs[0]; if (!r.lamp || this.at > 0 || !(s.phase === 'before' || (s.phase === 'out' && s.t < PICKS.takes))) return null;
+    if (!this.stood) { const x = r.door.x + dirOf(r) * (r.lamp - 24), on = host.platforms.find((q) => q.type === 'solid' && q.height < 100 && x >= q.x && x <= q.x + q.width && Math.abs(q.y - r.door.floor) < 250); this.stood = { x, floor: on?.y ?? r.door.floor }; }
+    return this.stood;
+  }
+  private stood: Place | null = null;
+  private picked = false;
+  private touched = true;
+  /** THE LAST LOOK, INTO THE JAR (SCOUT-W6, 12-25: "I wanted to look into the jar"; the lead: without a word): he lifts it, it is as large as he, and on its floor lies the seventh light, asleep. Once it warms, and sleeps on */
+  private looksIn(): number { const t = this.after - BREATH - GATE.opens - LOOKS.from; return this.rows[0].lamp ? Math.max(0, Math.min(1, t / 0.55, (LOOKS.takes - t) / 0.45)) : 0; }
+  private intoJar(ctx: G, host: PieceHost, hx: number, hy: number) {
+    const u = this.looksIn(), e = u * u * (3 - 2 * u), p = host.player, x = hx + (p.x - hx) * e, y = hy + (p.y - LOOKS.high - hy) * e, k = 0.3 + 0.7 * e, t = this.after - BREATH - GATE.opens - LOOKS.from, warm = Math.max(0, Math.sin(Math.max(0, Math.min(1, (t - 0.75) / 1.5)) * Math.PI));
+    soft(ctx, '#8fb4ff', x, y, 120 * k, 0.4 * e); ctx.save(); ctx.translate(x, y); ctx.scale(k, k); HOME_ART.put(ctx, 'jarBig', 0, 0);
+    soft(ctx, '#ffc861', 3, 47, 26 + 30 * warm, 0.25 + 0.7 * warm); ctx.fillStyle = '#8a8570'; ctx.beginPath(); ctx.ellipse(3, 54, 5.5, 4.2, 0, 0, TAU); ctx.fill(); ctx.globalAlpha = 0.25 + 0.75 * warm; ctx.fillStyle = '#ffe9a0'; ctx.beginPath(); ctx.ellipse(3, 54 - warm, 5, 4 + warm * 0.6, 0, 0, TAU); ctx.fill(); ctx.restore();
+  }
   /** THE GATE OF THE WHOLE LEVEL: shut and black behind its bars, till he is home; its lamp, and Flicker on it */
   private opened(): number { return Math.max(0, Math.min(1, (this.after - BREATH - 0.05) / GATE.opens)); }
   private gate(ctx: G, { x, floor }: Place) {
@@ -512,7 +547,7 @@ export class HomeFlowersPiece implements StagePiece {
     // (he looks where he flies; his lamp hangs behind him)
     ctx.save(); ctx.translate(fx, fy + 18); ctx.scale(this.fly.way * 0.36, 0.36); if (!FLICKER_CLIPS.draw(ctx, FLICKER_CLIPS.loop('glow', t, 8), 1)) { ctx.restore(); ctx.save(); this.dot(ctx, fx, fy, 7, 1); } ctx.restore();
     // (the first moth goes by, in the light of the gate)
-    const m = (this.after - BREATH - GATE.opens) / GATE.moth;
+    const m = (this.after - BREATH - GATE.opens - LOOKS.takes + 0.6) / GATE.moth;
     if (m > 0) { const mx = x - 260 + 560 * m, my = floor - 150 - Math.sin(m * 9) * 26; ctx.save(); ctx.translate(mx, my); ctx.scale(0.55 + 0.45 * Math.abs(Math.sin(t * 13)), 1); HOME_ART.put(ctx, 'moth', 0, 0); ctx.restore(); }
   }
   /** THE FIND: on the bough nobody can climb to sits Dot, among three petals, and was there first. As he stands by her she says her one word */
@@ -564,7 +599,10 @@ export class HomeFlowersPiece implements StagePiece {
     const left = lasts(this.row, this.run, this.easy);
     return this.reach(p) * (left < HOME.warns ? 1 - (0.2 + 0.2 * (1 - left / HOME.warns)) * (0.5 + 0.5 * Math.sin(this.run.t * TAU * 2.5)) : 1);
   }
-  private reach(p: { y: number }): number {
+  /** the wood grows dark as he has picked up the jar, not from one moment to the next (0..1) */
+  private dusk(): number { return this.at === 0 && this.row.lamp && this.run.phase === 'out' ? Math.min(1, this.run.t / PICKS.dusk) : 1; }
+  private reach(p: { y: number }): number { const d = this.dusk(), at = this.reached(p); return at + (330 - at) * (1 - d); }
+  private reached(p: { y: number }): number {
     const r = this.row, s = this.run, shut = Number.isNaN(s.shutT) ? 0 : s.shutT / HOME.shuts;
     if (s.phase === 'before' || s.phase === 'done') return 330;
     if (s.phase === 'bed') return 330 - 150 * (s.bedT / bedOf(r));
@@ -600,12 +638,13 @@ export class HomeFlowersPiece implements StagePiece {
     if (c.width !== w2 || c.height !== h2) { c.width = w2; c.height = h2; }
     const g = c.getContext('2d');
     if (!g) return;
-    const night = r.dark ? (s.phase === 'before' ? 0.85 : s.phase === 'done' ? 0.5 : 0.93) : s.phase === 'before' ? 0.55 : s.phase === 'done' ? 0.5 : 0.9 + (Number.isNaN(s.shutT) ? 0 : 0.1 * (s.shutT / HOME.shuts));
+    const dusk = this.dusk(), night = r.dark ? (s.phase === 'before' ? 0.85 : s.phase === 'done' ? 0.5 : 0.93) : s.phase === 'before' ? 0.55 : s.phase === 'done' ? 0.5 : 0.9 - 0.35 * (1 - dusk) + (Number.isNaN(s.shutT) ? 0 : 0.1 * (s.shutT / HOME.shuts));
     g.setTransform(DARK, 0, 0, DARK, 0, 0); g.globalCompositeOperation = 'copy'; g.fillStyle = `rgba(10, 12, 30, ${night})`; g.fillRect(0, 0, W, H);
     g.globalCompositeOperation = 'destination-out';
     this.lights.clear();
     const at = (x: number, y: number, rad: number, a: number) => { if (rad > 0 && a > 0 && x + rad >= x0 && x - rad <= x0 + W && y + rad >= y0 && y - rad <= y0 + H) { hole(g, x - x0, y - y0, rad, a); this.lights.add(x - x0 - rad, y - y0 - rad, x - x0 + rad, y - y0 + rad, a / rad > 0.0042); } };
     at(p.x, p.y - 36, this.ring(p), 1);
+    const stands = this.stand(host); if (stands) at(stands.x, stands.floor - 24, 130, 0.9);
     this.rows.forEach((row, k) => {
       const q = this.runs[k];
       row.flowers.forEach((f, i) => { const g1 = this.lit(k, f.x); if (!q.taken[i]) { at(f.x, f.floor - (f.kind === 'old' ? 130 : 60), (f.kind === 'old' ? HOME.oldPool : HOME.pool) + 40, 0.92 * g1 * (q.deep && this.run.lift >= 0 ? 0.35 : 1)); if (f.kind === 'old' && q.phase !== 'home' && q.phase !== 'done') at(f.x, headOf(f).floor + 24, 90, 0.7 * g1); else if (f.kind !== 'low') at(f.x + (k === this.at ? this.leans[i] ?? 0 : 0), headOf(f).floor, 100, 0.92 * g1); if (q.phase === 'home' || q.phase === 'done') (f.road ?? []).forEach((w, n) => { const u = this.bent(k, i, n, p.x); const g = f.sits ? this.grownTo(k, i, n) : 1; if (g > 0 && (w.of === undefined || u > 0)) at(w.x, f.sits ? w.under - (w.under - w.floor) * g : w.floor + (w.under - 14 - w.floor) * u, 100 + 60 * u, 0.92 * g * this.lit(k, w.x)); }); } });
@@ -648,15 +687,17 @@ export class HomeFlowersPiece implements StagePiece {
     // (small, at his hip; the lights fly about in it, and lie on its bottom asleep)
     // (at the tree, empty, it lifts off his hip and tugs the way he came, again and again, until he goes)
     const tug = s.phase === 'home' && !s.lifts && Math.abs(p.x - r.bed.x) < 150 ? 1 - Math.abs(p.x - r.bed.x) / 150 : 0, pull = tug * (0.55 + 0.45 * Math.sin(host.t * 5));
-    const jx = p.x - (p.facing || 1) * 17 * (1 - tug) - dirOf(r) * 44 * pull - dirOf(r) * 8 * tug, jy = p.y - 24 + 4 * tug;
+    const hx = p.x - (p.facing || 1) * 17 * (1 - tug) - dirOf(r) * 44 * pull - dirOf(r) * 8 * tug, hy = p.y - 24 + 4 * tug, stand = this.stand(host), up = stand ? Math.min(1, s.phase === 'before' ? 0 : s.t / PICKS.takes) : 1, eu = up * up * (3 - 2 * up);
+    // (IT STANDS ON A STEP, its lights awake in it, before he has it; he comes by, and it is on his arm in half a second: SCOUT-W6, 12-25, "the jar comes from nowhere")
+    const jx = stand ? stand.x + (hx - stand.x) * eu : hx, jy = stand ? stand.floor - 20 + (hy - stand.floor + 20) * eu - Math.sin(up * Math.PI) * 46 : hy;
     // (AT THE DEAD END, the moment he is to turn: all his lights at once strain out of the jar towards home)
     const since = r.turns && s.phase === 'home' ? this.fly.turned : NaN, pulls = since < 5 ? -dirOf(r) * Math.min(1, since * 4) * Math.min(1, 5 - since) * (0.8 + 0.2 * Math.sin(host.t * 9)) : 0;
     const jar = () => {
       if (s.awake && s.phase !== 'bed' && s.phase !== 'home') soft(ctx, '#ffd873', jx, jy, 30, 0.35 + 0.05 * s.awake);
       HOME_ART.put(ctx, 'jar', jx, jy);
-      if (!r.turns && (s.phase === 'bed' || s.phase === 'home' || s.phase === 'done')) { ctx.fillStyle = '#8a8570'; ctx.beginPath(); ctx.arc(jx, jy + 7, 2, 0, TAU); ctx.fill(); } else if (s.phase === 'out' || (r.turns && s.phase === 'home')) for (let k = 0; k < HOME.lights - s.given.length; k++) { if (k < s.awake) this.dot(ctx, jx + pulls * (8 + k * 7) + Math.sin(host.t * 2.3 + k * 1.9) * 6, jy - 2 + Math.cos(host.t * 1.9 + k * 2.6) * 5, 1.9, 1); else { ctx.fillStyle = '#8a8570'; ctx.beginPath(); ctx.arc(jx - 6 + (k % 7) * 2, jy + 8, 1.5, 0, TAU); ctx.fill(); } }
+      if (!r.turns && (s.phase === 'bed' || s.phase === 'home' || s.phase === 'done')) { ctx.fillStyle = '#8a8570'; ctx.beginPath(); ctx.arc(jx, jy + 7, 2, 0, TAU); ctx.fill(); } else if (s.phase === 'out' || (stand && s.phase === 'before') || (r.turns && s.phase === 'home')) for (let k = 0; k < HOME.lights - s.given.length; k++) { if (k < s.awake) this.dot(ctx, jx + pulls * (8 + k * 7) + Math.sin(host.t * 2.3 + k * 1.9) * 6, jy - 2 + Math.cos(host.t * 1.9 + k * 2.6) * 5, 1.9, 1); else { ctx.fillStyle = '#8a8570'; ctx.beginPath(); ctx.arc(jx - 6 + (k % 7) * 2, jy + 8, 1.5, 0, TAU); ctx.fill(); } }
     };
-    if (s.phase !== 'before' || this.at > 0) { if (Number.isNaN(this.wet.t)) jar(); else this.above(ctx, jar); }
+    if (s.phase !== 'before' || this.at > 0 || stand) { if (this.ending() && this.at === this.rows.length - 1 && this.looksIn() > 0) this.intoJar(ctx, host, hx, hy); else if (Number.isNaN(this.wet.t)) jar(); else this.above(ctx, jar); }
     this.drawSplash(ctx);
     this.drawFliers(ctx);
     // (THE COLD ONE: one of his lights is out of the jar and at it long before he is, round and round its shut head; run past, it hurries after him. That is all he is told)

@@ -136,3 +136,17 @@ test('THE ONE FLAG: the phone closes the game where he gave his light away; open
     }
   } finally { asNativeApp(false); clearFlag(); }
 });
+
+test('THE GREAT TREE: whoever keeps pushing the way he ran lets go of a trunk after a moment, and stands on a bough again, never a storey down (SCOUT-W6, 12-25: 400 px)', () => {
+  for (const setting of SETTINGS) {
+    const { rp, e, pc } = play(setting), r = pc.rows[1], s = pc.runs[1], vines = (e as unknown as { currentStage: { vines: Array<{ x: number; topY: number; bottomY: number }> } }).currentStage.vines; pc.runs[0].phase = 'done'; pc.at = 1; s.phase = 'out'; s.awake = 5;
+    assert.equal(vines.length, 3);
+    for (const v of vines.slice(1)) for (const push of ['left', 'right'] as const) {
+      rp.p.climbing = false; rp.p.x = v.x + (push === 'right' ? -40 : 40); rp.p.y = v.bottomY - 10; rp.p.vx = rp.p.vy = 0; rp.p.grounded = true; for (let i = 0; i < 6; i++) rp.frame({});
+      const y = rp.p.y; assert.ok(rp.p.grounded, `${v.x}, ${push}`); let low = y;
+      for (let i = 0; i < 75; i++) { rp.frame({ [push]: true, ...(i < 9 ? { jump: true } : {}), ...(i ? {} : { press: true }) }); low = Math.max(low, rp.p.y); if (Math.abs(rp.p.x - v.x) > 90) break; }
+      assert.ok(low < y + 30, `${setting}, trunk at ${v.x}, pushing ${push}: ${low - y} px down`);
+    }
+    assert.ok(r.foot);
+  }
+});

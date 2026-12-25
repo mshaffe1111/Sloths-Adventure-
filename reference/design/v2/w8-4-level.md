@@ -60,8 +60,15 @@ How bright our night sets are (0 black, 1 white; the whole strips, moon and all)
 ## In its place (12-25)
 `src/game/direct/level84.ts` lays it, `pieces/homeFlowersPiece.ts` plays it, `homeWords.ts` holds Dot's lines. The old Lantern Run is gone with all it alone used. Stills: `reference/qa-reports/DIRECT-84/join/`.
 - **Ends** by itself, home at the gate. **Third star:** he gave the cold flower by the road a light; the card says "You gave one away." Tested both ways.
+- **After SCOUT-W6's play as a stranger (12-25):**
+  - The six dips were one dip six times. The third is a hill now, up into the light, three petals over it; the fifth one long low bough in no light but his own, and there lie three petals.
+  - A bough goes on under each trunk of the great tree, on the side his thumb points: he lets go of it and stands, never a storey down (tested, both ways, both settings).
+  - The jar stands on a step on the way in, its lights awake in it; as he comes by it is on his arm in half a second, and the wood grows dark over 0.8 s.
+  - 34 petals, never two pictures upright without one (tested). In the dark one is seen only where a light falls.
+  - A dozing bud leapt for in vain shakes its head, its ember flares, and it sleeps on: "z z z".
+  - The last look: the gate opens, he lifts the jar, and on its floor lies the seventh light, asleep; once it warms, and sleeps on. A touch ends it after a second. The jar is our own painting (512 px, the first round of 8-4's art), cut larger: nothing bought.
 - **THE COLD ONE IN THE DARK, the last stretch before the gate (12-25, the lead's yes).** First he gives a light, then himself. Shut and gray on the way out. On the way home, with no light left, he sits still beside it, thumb off or only resting: in 3 s it is warm, opens, and an arch of twelve heads grows out of the water, up over the treetops and down to the gate. At its top he has 2 s to look. It carries him on by itself if he does not flick. It breathes and glows as soon as he is near; up too early it stays as warm as it was. He may go by: on foot in the dark he gets home. Who has been near it 4 s and not sat hears "It's cold. Sit with it."
-- **Time to the gate, all three petals fetched** (model hands on the real engine, 12 runs each; the card adds about 2 s): the quick one 1:59 to 2:00, the slow one 2:04 to 2:18. Before the arch it was 1:44 to 1:45. Who goes by the cold one is 10 s and more quicker.
+- **Time to the gate, all three petals fetched** (model hands on the real engine, 12 runs each; the card adds about 2 s): the quick one 1:59 to 2:00, the slow one 2:04 to 2:18 (with the new shapes: middle 1:59 and 2:08). Before the arch it was 1:44 to 1:45. Who goes by the cold one is 10 s and more quicker.
 - **No heart and no life can be lost here.** Dropped into every gap of both roads, out and home, on both settings (`directLevel84.test.ts`; a hit planted in the same test is seen).
 - **One flag, and it is the flower he gave his light to,** with no pole beside it. Closed there and opened again (the Android app keeps it, as every flag), he stands beside it with his jar and the wood as they were. Who gives no light is kept as he has gone by.
 - **The bar at the top** follows the whole road, out and home and out and home, and never runs back.
