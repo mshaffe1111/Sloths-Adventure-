@@ -111,6 +111,15 @@ for i in range(40): q = i / 39; q = q * q * (3 - 2 * q); st[:, 130 + i] = lf[:, 
 put('bough', Image.fromarray(st.astype(np.uint8), 'RGBa').convert('RGBA'), W_ / 2, 60, 1.9)
 CR = Image.open(A + 'crowns.webp').convert('RGBA'); CJ = json.load(open(A + 'crowns.json'))['crowns']
 for n in ('ceiba', 'mangrove', 'fig', 'bush'): b = CJ[n]['box']; c = CR.crop((b[0], b[1], b[0] + b[2], b[1] + b[3])); put('crown_' + n, c, b[2] / 2, 0, 1.6); q = c.resize((b[2] // 2, b[3] // 2), Image.LANCZOS); r_, g_, b_, a_ = q.split(); put('far_' + n, Image.merge('RGBA', (r_.point(lambda v: int(v * .42)), g_.point(lambda v: int(v * .46)), b_.point(lambda v: int(v * .56)), a_)), b[2] / 4, 0, .8)
+# a pair of eyes in the dark, and nothing of her but the fur close round them (upright: turned half round)
+N = int(90 * K); yy, xx = np.mgrid[0:N, 0:N]; near = np.zeros((N, N))
+for ex, ey in eyes_of('calm'): near = np.maximum(near, np.clip((R0 + 6.5 - np.hypot((xx - N / 2) / K - ex, (yy - N / 2) / K - ey)) / 5.5, 0, 1))
+gz = Image.fromarray(np.dstack([np.full((N, N), v) for v in (24, 26, 44)] + [near ** 1.4 * 235]).astype(np.uint8), 'RGBA'); ball = iris(False); sh = lidshade()
+for ex, ey in eyes_of('calm'): at = (round(N / 2 + ex * K - ball.width / 2), round(N / 2 + ey * K - ball.height / 2)); gz.alpha_composite(ball, at); gz.alpha_composite(sh, at)
+put('gaze', gz.transpose(Image.ROTATE_180), N / 2, N / 2)
+# a trunk of the way in, gone dark: what stands behind him is no way up
+rt = np.asarray(kit.crop((140, 0, 518, 605))).astype(float).copy(); rt[..., :3] = rt[..., :3] * .42 + np.array([14, 26, 48.]) * .42; put('root', Image.fromarray(rt.astype(np.uint8), 'RGBA'), 189, 600, 1.15)
+put('jar', Image.open(A + 'lantern.webp').convert('RGBA').crop((0, 0, 63, 110)), 31.5, 66, 1.6)
 # the sheet
 order = sorted(parts, key=lambda n: -parts[n][0].height); W = 1536; x = y = row = 0; at = {}
 for n in order:

@@ -248,6 +248,7 @@ export interface GeneratedStage {
   /** (ENG-W5E) the night monkeys who play catch with him (troop.ts) */
   troop?: import('./troop.ts').TroopRow;
   babies?: import('./babies.ts').BabiesRow;
+  smallest?: import('./smallest.ts').SmallestRow;
   /** its door says nothing as he goes in (engine.ts SHRINE_LINE): where the door is somebody who opens her eyes (the great bird; the lead, 12-23) */
   quietDoor?: true;
   inDark?: import('./roofLeaf.ts').InDark[];

@@ -5,12 +5,14 @@
  */
 import '../../src/game/headlessDom.ts';
 import { chairToy } from '../../src/game/direct/chairsToy.ts';
-import { TROOP_TOY, troopWholeLayout } from '../../src/game/direct/troopHarness.ts';
+import { TROOP_TOY, troopLevelLayout, troopWholeLayout } from '../../src/game/direct/troopHarness.ts';
 import type { TroopPiece } from '../../src/game/pieces/troopPiece.ts';
 import type { BabiesPiece } from '../../src/game/pieces/babiesPiece.ts';
+/** LEVEL=1: the level; else the toy */
+const LAY = process.env.LEVEL ? troopLevelLayout : troopWholeLayout;
 
 const plays = Number(process.argv[2] ?? 20), set = process.argv[3] === 'easy' ? 'easy' as const : 'normal' as const;
-const lay = troopWholeLayout(set), flags = lay.beats[0].flags as Array<{ x: number; floor: number }>, PARTS = ['1 three', '2 asleep', '3 thieves', '4 chain', '5 no floor', '6 his turn'];
+const lay = LAY(set), flags = lay.beats[0].flags as Array<{ x: number; floor: number }>, PARTS = ['1 three', '2 asleep', '3 thieves', '4 chain', '5 no floor', ...(process.env.LEVEL ? ['6 two at once', '7 far over them'] : []), 'his turn'];
 const hands: Array<{ name: string; react: number; wob: number; blind?: true; leans?: false; /** the same thumb holds and flicks */ one?: true; /** it flicks at whoever reaches, the pale one too */ any?: true; /** so often (0..1) it takes the pale one for a friend */ fooled?: number; /** it never lets go of the side once it has leaned */ keeps?: true }> = [{ name: 'quick 0.2', react: 0.2, wob: 0.04 }, { name: 'ordinary 0.3', react: 0.3, wob: 0.08 }, { name: 'slow 0.5', react: 0.5, wob: 0.12 }, { name: 'ordinary, late cue missed', react: 0.4, wob: 0.2 }, { name: 'ONE THUMB 0.3', react: 0.3, wob: 0.08, one: true }, { name: 'GRABS ANYONE 0.3', react: 0.3, wob: 0.08, any: true }, { name: 'FOOLED 1 in 2', react: 0.3, wob: 0.08, fooled: 0.5 }, { name: 'KEEPS LEANING 0.3', react: 0.3, wob: 0.08, keeps: true }, { name: 'NEVER LEANS 0.3', react: 0.3, wob: 0.08, leans: false }, { name: 'BLIND', react: 0, wob: 0, blind: true }];
 const SECS = Number(process.env.SECS ?? 180);
 const only = process.env.HAND;
@@ -20,7 +22,7 @@ for (const h of hands) {
   const lost = PARTS.map(() => [] as number[]), secs = PARTS.map(() => [] as number[]), backs: number[] = [], shaken: number[] = [], waits: number[] = [], bonks: number[] = [], drops: number[] = []; let through = PARTS.map(() => 0);
   for (let n = 1; n <= plays; n++) {
     let s = n * 7919; const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647);
-    const r = chairToy(TROOP_TOY, troopWholeLayout, set), t = r.e.pieces.find((q: { kind: string }) => q.kind === 'troop') as unknown as TroopPiece, b = r.e.pieces.find((q: { kind: string }) => q.kind === 'babies') as unknown as BabiesPiece;
+    const r = chairToy(TROOP_TOY, LAY, set), t = r.e.pieces.find((q: { kind: string }) => q.kind === 'troop') as unknown as TroopPiece, b = r.e.pieces.find((q: { kind: string }) => q.kind === 'babies') as unknown as BabiesPiece;
     let fool = false, teased = false, heldOn = false, part = 0, due = 0, was = false, key = '', since = 0, lean = 0, at0 = r.t, loss = PARTS.map(() => 0), last = 0, seen = 0, press = 0;
     const rows = t.row.monkeys, end = lay.width - 330;
     for (let f = 0; f < 30 * SECS && b.part !== 'home'; f++) {

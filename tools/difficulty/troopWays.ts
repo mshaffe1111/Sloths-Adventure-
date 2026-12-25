@@ -5,12 +5,14 @@
  */
 import '../../src/game/headlessDom.ts';
 import { chairToy } from '../../src/game/direct/chairsToy.ts';
-import { TROOP_TOY, troopWholeLayout } from '../../src/game/direct/troopHarness.ts';
+import { TROOP_TOY, troopLevelLayout, troopWholeLayout } from '../../src/game/direct/troopHarness.ts';
 import type { TroopPiece } from '../../src/game/pieces/troopPiece.ts';
 import type { BabiesPiece } from '../../src/game/pieces/babiesPiece.ts';
-const only = process.argv[3], set = process.argv[2] === 'easy' ? 'easy' as const : 'normal' as const, L = troopWholeLayout(set), floors = L.beats[0].floors!, rows = L.beats[0].troop!.monkeys, exit = L.exit as { x: number };
+/** LEVEL=1: the level; else the toy */
+const LAY = process.env.LEVEL ? troopLevelLayout : troopWholeLayout;
+const only = process.argv[3], set = process.argv[2] === 'easy' ? 'easy' as const : 'normal' as const, L = LAY(set), floors = L.beats[0].floors!, rows = L.beats[0].troop!.monkeys, exit = L.exit as { x: number };
 type Priv = TroopPiece & { take(i: number, x: number, y: number, d: number): void; lean: number };
-const fresh = () => { const r = chairToy(TROOP_TOY, troopWholeLayout, set), of = (k: string) => r.e.pieces.find((q: { kind: string }) => q.kind === k) as unknown; return { r, t: of('troop') as Priv, b: of('babies') as BabiesPiece }; };
+const fresh = () => { const r = chairToy(TROOP_TOY, LAY, set), of = (k: string) => r.e.pieces.find((q: { kind: string }) => q.kind === k) as unknown; return { r, t: of('troop') as Priv, b: of('babies') as BabiesPiece }; };
 let g = fresh();
 const floorAt = (x: number, y: number) => floors.findIndex((f) => Math.abs(f.y - y) < 8 && x > f.x0 - 24 && x < f.x1 + 24);
 /** run till he rests somewhere (the hands of a new one, a floor, his own bough), or is lost to the engine */

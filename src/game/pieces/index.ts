@@ -113,6 +113,7 @@ import { AFAR_PIECE } from './afarPiece.ts'; // (DIRECT-64)
 import { PICTURE_PIECE } from './picturePiece.ts';
 import { TROOP_PIECE } from './troopPiece.ts'; // (ENG-W5E)
 import { BABIES_PIECE } from './babiesPiece.ts'; // (ENG-W5E)
+import { SMALLEST_PIECE } from './smallestPiece.ts'; // (ENG-W5E)
 
 /** every kind of runtime piece, in the order they step and draw. (The walking giant stands before everything that moves on its beat:
  *  the thread and the frog line read this step's footfall, and a beat script on another name steps beside it. The ledges' glow comes after
@@ -129,7 +130,7 @@ PIECE_KINDS.push(FIST_VINE_PIECE, SNEEZE_PIECE, CLIMB_STONES_PIECE, MISS_FALL_PI
 PIECE_KINDS.unshift(WALL_WATER_PIECE); // (ENG-W6LEAF: an old wall lies under every other piece)
 PIECE_KINDS.push(ROLLER_PIECE); // (ENG-W6HERD)
 PIECE_KINDS.push(WAYS_PIECE); // (ENG-W6MUD: 7-8's tower)
-PIECE_KINDS.push(TROOP_PIECE, BABIES_PIECE); // (ENG-W5E: 8-3's monkeys)
+PIECE_KINDS.push(TROOP_PIECE, BABIES_PIECE, SMALLEST_PIECE); // (ENG-W5E: 8-3's monkeys)
 PIECE_KINDS.splice(PIECE_KINDS.indexOf(GRAY_PIECE) + 1, 0, LIT_WORD_PIECE); // (ENG-W6HERD: behind what stands there, and never behind a gray toy's own backdrop)
 
 /** the stage's pieces: each kind its data lays, in the registry's order */
