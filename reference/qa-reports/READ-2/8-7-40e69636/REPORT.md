@@ -18,7 +18,7 @@
 
 1. **Stop in the middle of them, and nothing helps** (`2-...jpg`). A push that is let go too early (0.25 s) puts him down in the pile on the left bough. There he stands, they sleep on, and nobody says a word: no board, no pale picture, no lights, no "mm...". Twenty seconds on Normal, and seven on Easy before I went on by myself. One small step further left cures it, but a child does not know that; it looks as if he were standing just where he should. Cause: `at()` in sleepwalk.ts:183 calls him "there already" within 90 px, but a wall must stand BEHIND them. On the right side the same short push carried him past them, so there it did not happen to me.
 2. **On Easy the first board points the wrong way for about half a second** (`3-...jpg`): "Push that way. Hop over." with the pale picture in the RIGHT gap, while the three still walk left. Then it changes to the right one. Whoever obeys fast leaves the three behind.
-3. "Hang in there. They walk across." stands right at the top edge upright (3:03). Readable, not cut.
+3. ~~"Hang in there. They walk across." stands right at the top edge upright (3:03).~~ **WRONG, taken back:** I had looked at a cropped still. In the whole picture the board stands well inside, on this hash already.
 
 ## Time
 
