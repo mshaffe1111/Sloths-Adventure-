@@ -167,7 +167,7 @@ export const W8_TIPS: Record<string, string> = {
 /** Easy's lines: World 4's glide line, one flick and a glide crossing Easy's shorter glide gaps */
 export const W8_EASY_TIPS: Record<string, string> = { ...W8_TIPS, [W8_LESSON.glide]: 'Too far! Flick up and hold to glide.' };
 /** the lines that are new in World 8 (the report lists them for Matt) */
-// (the roosts moved from 8-4, now the hand-built Lantern Run, to 8-2's roost blooms)
+// (the roosts moved from 8-4, now laid by hand, to 8-2's roost blooms)
 export const W8_NEW_LINES: readonly string[] = [W8_TIPS[W8_LESSON.glide], W8_TIPS[W8_LESSON.dark], W8_TIPS[W8_LESSON.roost], W8_TIPS[W8_LESSON.hunt], W8_TIPS[W8_LESSON.drop], W8_TIPS[W8_LESSON.batRun], W8_TIPS[W8_LESSON.bounce], W8_TIPS[W8_LESSON.doze]];
 
 // ───────────────────────────── the manifest ─────────────────────────────

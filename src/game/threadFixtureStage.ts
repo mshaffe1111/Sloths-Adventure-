@@ -481,7 +481,7 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   roofleaf: { id: ROOF_TOY, layout: roofToyLayout, from: '6-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...LEAF_WORDS.leaf }, qa: true }, // (ENG-W6LEAF)
   pulltogether: { id: PULL_TOY, layout: pullToyLayout, from: '6-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...LEAF_WORDS.pull }, qa: true }, // (ENG-W6LEAF)
   ceiling: { id: CEILING_TOY, layout: ceilingToyLayout, from: '7-2', cfg: { asides: false, miniIndex: 2, objectiveType: 'sprint', ...CEILING_WORDS }, qa: true }, // (ENG-W6LIGHTS)
-  'home-flowers': { id: HOME_TOY, layout: homeFlowersToyLayout, from: '8-8', cfg: { asides: false, miniIndex: 4, objectiveType: 'sprint', ...HOME_WORDS }, qa: true }, // (DIRECT-68)
+  'home-flowers': { id: HOME_TOY, layout: homeFlowersToyLayout, from: '8-8', cfg: { asides: false, miniIndex: 4, objectiveType: 'sprint', travel: 'stay', ...HOME_WORDS }, qa: true }, // (DIRECT-68)
   'night-tree': { id: NIGHT_TREE_TOY, layout: nightTreeToyLayout, from: '8-8', cfg: { asides: false, miniIndex: 8, objectiveType: 'sprint', ...NIGHT_TREE_WORDS }, qa: true }, // (ENG-W6LIGHTS)
   // (the whole of 7-3, till it takes its own number in the registry; DIRECT-61)
   crowns: { id: CROWNS_TOY, layout: (s) => layout73(s), from: '7-3', cfg: { asides: false, miniIndex: 3, objectiveType: 'sprint', name: WORDS_73.name, description: WORDS_73.goal }, qa: true },

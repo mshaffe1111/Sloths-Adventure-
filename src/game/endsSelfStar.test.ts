@@ -7,12 +7,16 @@ import { DIRECT_LEVELS } from './direct/registry.ts';
 import { RealPlay } from './realPlay.ts';
 
 const own = Object.values(DIRECT_LEVELS).filter((l) => l.layouts[0].normal.endsSelf && !l.id.endsWith('-10')).map((l) => l.id);
-type Inside = { pieces: Array<{ ends?(): boolean }>; callbacks: { onVictory(stars: number, t: number, s: number): void } };
+type Inside = { pieces: Array<{ ends?(): boolean; star?: boolean }>; callbacks: { onVictory(stars: number, t: number, s: number): void } };
 /** he is whole, and its piece says it is over */
-function end(id: string, hearts?: number): number {
+function end(id: string, hearts?: number, did?: boolean): number {
   setDifficulty('normal'); const r = new RealPlay(id, 1), e = r.e as unknown as Inside; let stars = 0; const was = e.callbacks.onVictory; e.callbacks.onVictory = (s, t, q) => { stars ||= s; was?.(s, t, q); };
   for (let i = 0; i < 20; i++) r.frame({}); if (hearts) r.p.hp = hearts;
-  const q = e.pieces.find((k) => typeof k.ends === 'function')!; assert.ok(q, `${id}: nothing in it ends it`); q.ends = () => true; for (let i = 0; i < 400 && !stars; i++) r.frame({}); return stars;
+  const q = e.pieces.find((k) => typeof k.ends === 'function')!; assert.ok(q, `${id}: nothing in it ends it`); if ('star' in q) Object.defineProperty(q, 'star', { value: did !== false }); q.ends = () => true; for (let i = 0; i < 400 && !stars; i++) r.frame({}); return stars;
 }
 test('there are such levels, 7-8 among them', () => { assert.ok(own.includes('7-8')); });
 for (const id of own) test(`${id}: three stars with every heart kept, and not with half of them gone`, () => { assert.equal(end(id), 3); assert.ok(end(id, 2) < 3); });
+for (const id of own) test(`${id}: and where its third star is for a thing he does (StagePiece.star), not without it`, (t) => {
+  const q = (new RealPlay(id, 1).e as unknown as Inside).pieces.find((k) => typeof k.ends === 'function')!; if (!('star' in q)) return t.diagnostic('it is for hearts alone');
+  assert.equal(end(id, undefined, false), 2);
+});

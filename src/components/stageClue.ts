@@ -97,7 +97,7 @@ export const STAGE_CLUES: Record<string, StageClue> = {
   '8-1': C('Fireflies', 'The fireflies come out one by one. Flicker nods to each of them.'),
   '8-2': C('Night Blooms', 'The night blooms only open after dark. They understand slow.'),
   '8-3': C('Moon Shadow', 'Something passes in front of the moon, and the whole branch goes dark.'),
-  '8-4': C('Tiptoes', 'Every bat is still asleep. You have never tiptoed better.'),
+  '8-4': C('A Dark Jar', 'The jar is dark now. It is a little heavier than an empty jar.'),
   '8-5': C('Hover-Sitting', 'Dot rests on your head. She says it is hover-sitting. It is sitting.'),
   '8-6': C('A Small Square of Light', 'From up here the fortress window is a small square of light.'),
   '8-7': C('Smoke in the North', 'From the top of the tallest tree you can see smoke in the north.'),

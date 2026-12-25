@@ -7,7 +7,7 @@ import { RIVER_GUARD, TURTLE } from './predators/world2.ts';
 import { JAGUAR, OCELOT } from './predators/world3.ts';
 import { TAYRA } from './predators/world6.ts';
 import { HARPY } from './predators/world8.ts';
-import { CASTS, HABIT, SPECIAL_CASTS, TAUGHT, type Kind } from './predators/roster.ts';
+import { CASTS, HABIT, TAUGHT, type Kind } from './predators/roster.ts';
 import { inWorld } from './predators/ways.ts';
 import { BOA, EAGLE, SNAKE, WORLD1 } from './predators/world1.ts';
 import type { Habit, Way } from './predators/types.ts';
@@ -31,7 +31,7 @@ test('no two animals in one world share a habit, and every world has a cast of a
 test('every habit in the kit is used by somebody, and every animal is in a cast', () => {
   const used = new Set<Habit>(Object.values(HABIT));
   for (const h of ALL) assert.ok(used.has(h), `nobody has the habit ${h}`);
-  const cast = new Set<string>([...Object.values(CASTS).flat(), ...Object.values(SPECIAL_CASTS).flat()]);
+  const cast = new Set<string>(Object.values(CASTS).flat());
   for (const k of Object.keys(HABIT)) assert.ok(cast.has(k), `${k} is in no cast`);
 });
 

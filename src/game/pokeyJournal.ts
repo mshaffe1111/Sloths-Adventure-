@@ -130,7 +130,7 @@ export const STAGE_LINES: Record<string, string> = {
   '8-1': "Tiptoed past a boa asleep on the branch. I didn't wake him. I know exactly how that feels.",
   '8-2': 'Picked night blooms by firefly light. They only open after dark. I respect a flower that keeps my hours.',
   '8-3': "Long swings through the dark. I couldn't see the next vine until I had it. That's faith, or bad planning.",
-  '8-4': 'Carried a jar of fireflies through the dark. It kept going dim. The flowers helped. So did not dawdling, for once.',
+  '8-4': 'Put the fireflies to bed. The flowers carried me home, one to the next. I could get used to that.',
   '8-5': "A flower threw me up into the next tree. I hadn't asked it to. It seemed very pleased with itself.",
   '8-6': 'Glided tree to tree by moonlight. The night wind had other plans. I had a leaf.',
   '8-7': 'Climbed the tallest tree to see the way ahead. I could see the fortress. It could probably see me.',

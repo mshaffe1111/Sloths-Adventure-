@@ -3,6 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { generateAllLevels } from './worldsData.ts';
 import { DOT_STAGE_ID, MEECA_STAGE_ID } from './extraStages.ts';
+import { backTo, newHome } from './homeFlowers.ts';
 import { KNOWN_FINDS, lessKnown } from './knownFindsHarness.ts';
 import { buildStage, generateStage, setLayoutVariant } from './stageGenerator.ts';
 import { validateAsJudged, validateStage } from './levelCheck.ts';
@@ -153,6 +154,16 @@ test('every level has a flag every ~1500px (never more than 2300 apart) and a li
       for (const q of rests) assert.ok(s.platforms.some((p) => !p.broken && q.x >= p.x && q.x <= p.x + p.width && Math.abs(p.y - q.y) <= 2), `${l.id}: he comes back at ${Math.round(q.x)}, ${Math.round(q.y)}, and no floor is there`);
       continue;
     }
+    // (THE ROAD HOME BY THE FLOWERS has no flag, and no life to lose: directLevel84.test.ts drops him into every gap of it, and his hearts and lives stay whole. What the rule is for holds all the same: every
+    //  place he is put back at, by a fall or by the dark, has a floor, and none is further from the next than two flags may be)
+    if (s.homeFlowers) {
+      for (const r of s.homeFlowers) {
+        const at = [r.door, ...r.flowers.map((_, i) => backTo(r, { ...newHome(r), phase: 'out', last: i })), ...r.flowers, ...(r.quiet ? [r.quiet] : []), r.bed];
+        for (const q of at) assert.ok(s.platforms.some((p) => !p.broken && q.x >= p.x && q.x <= p.x + p.width && Math.abs(p.y - q.floor) <= 2), `${l.id}: he comes back at ${Math.round(q.x)}, ${Math.round(q.floor)}, and no floor is there`);
+        const xs = at.map((q) => q.x).sort((a, b) => a - b); for (let i = 1; i < xs.length; i++) assert.ok(xs[i] - xs[i - 1] < 2300, `${l.id}: ${xs[i] - xs[i - 1]} px between two places to come back to`);
+      }
+      continue;
+    }
     // (the old generator's spacing; a gen2 stage lays its flags by the clock, at its rests and every 35 s, as far apart as the
     // hand-built stages have them: gen2/game.test.ts)
     const known = KNOWN_FINDS.find((q) => q.id === l.id);
@@ -182,8 +193,8 @@ test('every level has a flag every ~1500px (never more than 2300 apart) and a li
     //  is harder than the water was: fallEnds.test.ts drops him into every hole of every such level in the real engine, both settings, and
     //  sees him back on a flag. The lead's ruling 12-22 1:16 PM, DIRECT-55. Not here: RealPlay brings the hidden stages into this file's list)
     else if (s.fallPrice && s.waterY === undefined) continue;
-    // (nor does the lantern run: every fall sets him back at his last flower, lantern.test.ts drops him into every gap in the real engine)
-    else if ((s as { proto?: { lantern?: unknown } }).proto?.lantern && s.waterY === undefined) continue;
+    // (nor does the road home by the flowers: its own still water ends every fall, directLevel84.test.ts drops him into every gap in the real engine, both settings)
+    else if (s.homeFlowers && s.waterY === undefined) continue;
     else assert.ok(s.waterY !== undefined && s.waterY > s.spawnY, `${l.id} has water below the spawn`);
   }
 });

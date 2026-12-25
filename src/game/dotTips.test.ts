@@ -283,7 +283,7 @@ test("one line for one lesson: zoneLineWaits holds a zone's fallback while the s
 });
 
 // World 8 does not share darkStill (ENG-SLIDE box 2): its dark zones lay the fireflies' always-lit lights, so every World 8 stage, two
-// layouts, both settings, says the firefly line through zoneLine, never 3-1's fallback (8-4 is a lanternRun: the engine says no zone line)
+// layouts, both settings, says the firefly line through zoneLine, never 3-1's fallback
 test("World 8 does not share darkStill: no World 8 dark zone has a sleeping light, so zoneLine gives it the fireflies' line", async () => {
   const { zoneLine, ZONE_LINE } = await import('./dotTips.ts');
   const { generateAllLevels } = await import('./worldsData.ts');

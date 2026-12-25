@@ -11,7 +11,7 @@ import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const dist = path.join(path.dirname(fileURLToPath(import.meta.url)), process.argv.includes('--dark') ? 'dist-toy-w84dark' : process.argv.includes('--level') ? 'dist-toy-w84level' : 'dist-toy-w84'), out = process.argv[2], arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
-const take = arg('--take', 'low'), slow = process.argv.includes('--slow'), quick = process.argv.includes('--quick'), way = arg('--way', ''), held = process.argv.includes('--held'), press = arg('--press', 'flick'), lag = +arg('--lag', slow ? 500 : quick ? 150 : 300);
+const game = arg('--game', ''), take = arg('--take', 'low'), slow = process.argv.includes('--slow'), quick = process.argv.includes('--quick'), way = arg('--way', ''), held = process.argv.includes('--held'), press = arg('--press', 'flick'), lag = +arg('--lag', slow ? 500 : quick ? 150 : 300);
 fs.mkdirSync(out, { recursive: true });
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2', '.mp3': 'audio/mpeg', '.webm': 'audio/webm' };
 const srv = http.createServer((q, r) => {
@@ -45,7 +45,11 @@ for (const [n, W, H] of [['upright', 390, 844], ['sideways', 844, 390]].filter((
   const shot = async (k) => { await page.evaluate(() => { window.__toy.engine().isPaused = true; }); await page.screenshot({ path: path.join(out, `${n}-${k}.jpg`), type: 'jpeg', quality: 84 }); await page.evaluate(() => { window.__toy.engine().isPaused = false; }); };
   let said = '';
   try {
-    await page.goto(url); await page.waitForFunction(() => window.__toy?.engine?.()?.player?.grounded, null, { timeout: 60000 });
+    // (--game <url>: the game itself, its dev server, `__play('8-4')`; the card at the end is the last still)
+    if (game) { await page.goto(game, { timeout: 120000 }); await page.waitForFunction(() => typeof window.__play === 'function', null, { timeout: 120000 }); await page.waitForTimeout(1500); await page.evaluate(() => { window.__toy = { engine: () => (typeof window.__engine === 'function' ? window.__engine() : window.__engine) }; window.__play('8-4', 1); });
+      await page.waitForFunction(() => window.__toy.engine()?.callbacks?.onGuide, null, { timeout: 60000 }); await page.evaluate(() => { const e = window.__toy.engine(), was = e.callbacks.onGuide; window.__dot = []; e.callbacks.onGuide = (t, ...z) => { if (t) window.__dot.push(`${e.gameTime.toFixed(1)} ${t}`); return was?.(t, ...z); }; }); await page.waitForTimeout(6500); }
+    else await page.goto(url);
+    await page.waitForFunction(() => window.__toy?.engine?.()?.player?.grounded, null, { timeout: 60000 });
     if (way) { await page.locator('.ft-chip').tap(); await page.getByRole('button', { name: way, exact: true }).tap(); }
     if (process.argv.includes('--easy')) { await page.locator('.ft-chip').tap(); await page.getByRole('button', { name: 'Normal', exact: true }).tap(); await page.waitForFunction(() => window.__toy.engine().pieces.find((q) => q.kind === 'homeFlowers')?.easy && window.__toy.engine().player.grounded, null, { timeout: 20000 }); }
     await page.waitForTimeout(900); await shot('00-start');
@@ -58,7 +62,7 @@ for (const [n, W, H] of [['upright', 390, 844], ['sideways', 844, 390]].filter((
       const fresh = q.log.slice(seen); seen = q.n;
       if (fresh.some((z) => /shut|fell|empty|bed|turns/.test(z)) && !t1) { if (fresh.some((z) => /shut|fell/.test(z))) will = {}; await off(); hold = Date.now() + lag; }
       if (fresh.some((z) => /wakes|gives|last|turns|bed|empty|lit|dark|heals|lifts|lands|misses|flies|first|again|home/.test(z)) ) { last = Date.now(); await shot(`${String(shots++).padStart(2, '0')}-${(fresh.at(-1) ?? q.phase).replace(/^\S+ /, '').replace(' ', '')}`); }
-      if (q.phase === 'done' && q.last) { await off(); if (back < 9) { await page.waitForTimeout(380); await shot(`98-back-${back++}`); } continue; }
+      if (q.phase === 'done' && q.last) { await off(); if (game && back >= 9) break; if (back < 9) { await page.waitForTimeout(380); await shot(`98-back-${back++}`); } continue; }
       // (--held: from the tree on one thumb leans home and is never lifted: does that get him there?)
       if (held && q.phase === 'home' && !q.turns) { if (!t1) t1 = Date.now(); if (Date.now() - t1 > 30000) break; await push(q.d); continue; }
       // (the flowers have him: he sees himself land on the first head and flicks so much later; then he has the beat, a good tenth of a second after each landing, a slow hand less steadily)
@@ -84,11 +88,11 @@ for (const [n, W, H] of [['upright', 390, 844], ['sideways', 844, 390]].filter((
         if (process.env.V && up) await page.evaluate(([x, y]) => { const w = window; w.__near = [999]; clearInterval(w.__iv); w.__iv = setInterval(() => { const p = w.__toy.engine().player, q = Math.hypot(p.x - x, p.y - 40 - y); if (q < w.__near[0]) w.__near = [Math.round(q), Math.round(p.x - x), Math.round(p.y - 40 - y)]; }, 8); setTimeout(() => clearInterval(w.__iv), 1200); }, [q.x + dx * q.d, q.y - 200]); await hop(up); if (process.env.V && up) { await page.waitForTimeout(500); console.log('   high from', dx | 0, 'nearest', await page.evaluate(() => window.__near.join(' '))); } break;
       }
     }
-    await page.waitForTimeout(400); await shot('99-end');
+    if (game) { for (const k of [1, 2, 3]) { await page.waitForTimeout(2600); await page.screenshot({ path: path.join(out, `${n}-99-card${k}.jpg`), type: 'jpeg', quality: 84 }); } } else { await page.waitForTimeout(400); await shot('99-end'); }
     // (does he see the next head while he sits?)
     for (const [k, v] of Object.entries(await page.evaluate(() => { clearInterval(window.__si); return window.__seen; }))) { const a = v.find((z) => z[3] <= 0.96), l = v.at(-1); console.log(`  head ${k}: the next one is in the picture ${a ? `${a[0].toFixed(2)} s after he lands` : 'NOT AT ALL'}; as he leaves (${l[0].toFixed(2)} s) the view is ${l[1]} wide, he at ${l[2].toFixed(2)} of it, the next at ${l[3].toFixed(2)}`); }
-    const q = await st(); said = `${n}${process.argv.includes('--easy') ? ', EASY' : ''}, take ${take}, ${lag} ms, ${((Date.now() - T0) / 1000).toFixed(0)} s on the wall with ${shots} stills: ${q.over ? 'HOME' : 'NOT HOME'} at ${q.t.toFixed(1)} s, tries lost out ${q.lost[0]} home ${q.lost[1]}, left ${q.taken.filter((z) => !z).length}, beats ${q.beats}, missed ${q.missed}, way home ${q.way.toFixed(1)} s; ${q.log.filter((z) => !/nods/.test(z)).join(', ')}`;
-    if (!q.over !== held) bad++;
+    const q = await st(); said = `${n}${process.argv.includes('--easy') ? ', EASY' : ''}, take ${take}, ${lag} ms, ${((Date.now() - T0) / 1000).toFixed(0)} s on the wall with ${shots} stills: ${q.over || game && q.phase === 'done' ? 'HOME' : 'NOT HOME'} at ${q.t.toFixed(1)} s, tries lost out ${q.lost[0]} home ${q.lost[1]}, left ${q.taken.filter((z) => !z).length}, beats ${q.beats}, missed ${q.missed}, way home ${q.way.toFixed(1)} s; ${q.log.filter((z) => !/nods/.test(z)).join(', ')}`;
+    if (!(q.over || game && q.phase === 'done') !== held) bad++; if (game) console.log('  Dot:', (await page.evaluate(() => window.__dot)).join(' | '));
   } catch (e) { said = `${n}: ${e.message.slice(0, 300)}`; bad++; }
   console.log(said, errors.length ? `PAGE ERRORS ${errors.join(' | ')}` : ''); if (errors.length) bad++;
   await ctx.close();

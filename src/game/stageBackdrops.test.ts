@@ -19,7 +19,7 @@ test('backdrops: every world alternates three or four painted sets, its early li
     '7-1': 'w7dawn', '7-2': 'w7court', '7-3': 'w7long', '7-4': 'w7rain', '7-5': 'w7noon', '7-6': 'w7dust', '7-7': 'w7dusk', '7-9': 'w7blue', '7-10': null,
     // (and by their toys' numbers the same sky, while they are played there)
     '7-51': 'w7dawn', '7-52': 'w7court', '7-53': 'w7long', '7-54': 'w7rain', '7-55': 'w7noon', '7-56': 'w7dust', '7-57': 'w7dusk', '7-59': 'w7blue', '7-76': null,
-    '8-1': 'w8dawn', '8-2': 'w8sunset', '8-4': null, '8-9': 'w8night', '8-10': null,
+    '8-1': 'w8dawn', '8-2': 'w8sunset', '8-4': 'w8deep', '8-9': 'w8night', '8-10': null,
     '9-1': 'w9dawn', '9-2': 'w9ash', '9-4': null, '9-9': 'w9night', '9-10': null,
     '10-1': 'w10dusk', '10-2': 'w10gale', '10-5': null, '10-7': 'w10storm', '10-9': 'w10storm', '10-10': null,
   };
@@ -35,7 +35,7 @@ test('backdrops: every world alternates three or four painted sets, its early li
 });
 
 test('backdrops: each new far strip is there at the far layers\' height (1302, native resolution: X-16; seamless: VI-4), well under the size limit; and the sinkhole is Matt\'s redo', () => {
-  assert.deepEqual([...FAR_ONLY].sort(), ['w10dusk', 'w10gale', 'w10storm', 'w1b', 'w1kapok', 'w1rain', 'w1sun2', 'w1sunrise', 'w2evening', 'w2mist', 'w2rapids', 'w3cavern', 'w3crystal', 'w3sinkhole', 'w4mist', 'w4storm', 'w4terraces', 'w6copper', 'w6gold', 'w6honey', 'w6night', 'w6noon', 'w6plum', 'w6predawn', 'w6roof', 'w6white', 'w7blue', 'w7court', 'w7dawn', 'w7dusk', 'w7dust', 'w7long', 'w7noon', 'w7rain', 'w8dawn', 'w8night', 'w8sunset', 'w9ash', 'w9dawn', 'w9night']);
+  assert.deepEqual([...FAR_ONLY].sort(), ['w10dusk', 'w10gale', 'w10storm', 'w1b', 'w1kapok', 'w1rain', 'w1sun2', 'w1sunrise', 'w2evening', 'w2mist', 'w2rapids', 'w3cavern', 'w3crystal', 'w3sinkhole', 'w4mist', 'w4storm', 'w4terraces', 'w6copper', 'w6gold', 'w6honey', 'w6night', 'w6noon', 'w6plum', 'w6predawn', 'w6roof', 'w6white', 'w7blue', 'w7court', 'w7dawn', 'w7dusk', 'w7dust', 'w7long', 'w7noon', 'w7rain', 'w8dawn', 'w8deep', 'w8night', 'w8sunset', 'w9ash', 'w9dawn', 'w9night']);
   for (const stem of FAR_ONLY) {
     const f = new URL(`../assets/backdrops/${stem}-far.webp`, import.meta.url);
     const buf = fs.readFileSync(f);

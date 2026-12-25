@@ -4,9 +4,10 @@
  */
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import { sound } from '../audio.ts';
-import { DOT_FRAMES, drawDotFrame, flyFrame, warmDot } from '../dotSprite.ts';
+import { DOT_FRAMES, drawDotFrame, warmDot } from '../dotSprite.ts';
 import { FLICKER_CLIPS } from '../flickerClips.ts';
 import { drawFx, warmBossFx } from '../bossFx.ts';
+import { comes, HOME_SAYS, type HomeSay, Lost } from '../homeWords.ts';
 import { FreshThumb } from '../freshThumb.ts';
 import { drawHeroSloth } from '../vectorArt.ts';
 import { drawBranchArt } from '../protoArt.ts';
@@ -31,12 +32,16 @@ const SEEDS = { every: 52, ahead: 3, step: 170, glows: 2 } as const;
 const LOOK = { after: 1.2, go: 2, hold: 0.2, back: 0.8, far: 0.4, home: 9.5, stays: 2 } as const;
 /** THE STILL WATER under the road: so far below its lowest bough (px); he goes under in so long (s), and so fast (px/s), and is put back; the crown it throws up, across (px) */
 const WATER = { under: 150, takes: 0.4, sinks: 230, crown: 104, tint: '#86a6f0' } as const;
-/** Dot's words when the old thumb is still down after a loss */
-const LIFT = 'Lift your thumb. Then push again.';
 /** the bough nobody can climb to: how far from its middle Dot sits (px, towards home), her word, and how long it stands (s) */
 const MET = { off: 82, says: 'Finally!', stands: 2.4 } as const;
-/** and the one time his lights are nearly all asleep; so long it stands (s) */
-const ONE_LEFT = 'One light left! Find a flower.', WARNS = 3.2;
+/** a line of hers stands so long (s) */
+const STANDS = 3.2;
+/** put back with the old thumb still down he is told after a second, and again every so many (s) */
+const AGAIN = 6;
+/** he stands at the shut gate the second time: the moment a wayside line waits for (wayside.ts) */
+const GATE_AGAIN = 'home:gate';
+/** what he does that gets him somewhere: the lost watch counts these (homeWords.ts) */
+const DEEDS: ReadonlySet<string> = new Set(['wakes', 'gives', 'lifts', 'lands', 'down', 'bed', 'turns', 'first', 'home', 'deep']);
 /** the gate: at the end it opens, and the first moth goes by (s) */
 const GATE = { opens: 0.9, moth: 2.4 } as const;
 /** the dark is painted at this much of the picture's size */
@@ -52,7 +57,7 @@ export class HomeFlowersPiece implements StagePiece {
   readonly runs: HomeRun[];
   /** what happened and when: the hands' and the page's log */
   readonly log: Array<{ t: number; what: HomeEvent | 'fell'; i: number; x: number }> = [];
-  private at = 0;
+  at = 0;
   private flash = 0;
   private after = 0;
   private flick = false;
@@ -123,7 +128,7 @@ export class HomeFlowersPiece implements StagePiece {
   step(dt: number, host: PieceHost) {
     const p = host.player, r = this.row, s = this.run;
     r.flowers.forEach((f, i) => { const want = s.phase === 'out' && !s.taken[i] ? leanOf(p, f) : 0; this.leans[i] = (this.leans[i] ?? 0) + (want - (this.leans[i] ?? 0)) * Math.min(1, dt * 14); });
-    this.ring0.t += dt; this.warns = Math.max(0, this.warns - dt);
+    this.ring0.t += dt;
     r.flowers.forEach((_, i) => { this.tries[i] = (this.tries[i] ?? 9) + dt; });
     r.flowers.forEach((f, i) => { this.nods[i] = s.taken[i] && s.lift < 0 && (this.nods[i] ?? 0) < 0.3 && this.was[i] && touches(p, f) ? 1 : Math.max(0, (this.nods[i] ?? 0) - dt * 1.4); this.was[i] = s.taken[i] && (this.was[i] || p.grounded); });
     this.flash = Math.max(0, this.flash - dt * 2.5);
@@ -139,10 +144,11 @@ export class HomeFlowersPiece implements StagePiece {
     // (ON THE BEAT ANY FRESH TOUCH IS A FLICK, from the moment it comes down: a child with one thumb lifts and presses. A thumb that stays down is none)
     const on = !!host.glass?.().on, flick = this.flick || (on && !this.wasOn); this.flick = false; this.wasOn = on;
     // (put back with the old thumb still down he stands, and nothing runs while he does: no light nods off, no dark comes)
-    this.waits = this.fresh.holds() ? this.waits + dt : 0;
+    const waited = this.waits; this.waits = this.fresh.holds() ? waited + dt : 0;
+    if (this.waits >= 1 && Math.floor((this.waits - 1) / AGAIN) !== Math.floor((waited - 1) / AGAIN)) host.say?.(HOME_SAYS.lift);
     stepHome(r, s, this.holdsHim() ? 0 : dt, p, this.easy, (e, i) => {
       this.note(e, i, p.x);
-      if (e === 'wakes') { this.flash = 1; this.warns = Math.min(this.warns, 0.25); sound.playFlowerPickup(3); } else if (e === 'nods') { sound.playPot(s.awake); if (s.awake === 1 && s.phase === 'out' && !r.turns && !this.warned) { this.warned = true; this.warns = WARNS; } } else if (e === 'last') sound.playWhoosh();
+      if (e === 'wakes') { this.flash = 1; sound.playFlowerPickup(3); } else if (e === 'nods') { sound.playPot(s.awake); if (s.awake === 1 && s.phase === 'out' && !r.turns) this.tells(host, 'oneLeft'); } else if (e === 'last') sound.playWhoosh();
       else if (e === 'turns') sound.playPot(3); else if (e === 'bed') chord(0, 7, 12); else if (e === 'lit' && i >= 0 && s.phase === 'home') sound.playPot(5); else if (e === 'dark') sound.playWhoosh(); else if (e === 'home') sound.playExitChime();
       else if (e === 'lifts') { sound.playBounce(); chord(7, 12); }
       else if (e === 'flies') { sound.playPot(6); this.comes(i, r.turns ? { x: p.x, y: p.y - 24 } : { x: r.bed.x + dirOf(r) * 20, y: r.bed.floor - (r.foot ? 200 : 300) }); } else if (e === 'first') { chord(12, 16, 19); this.flash = 1; this.ring0 = { x: r.flowers[i].x, y: headOf(r.flowers[i]).floor, t: 0 }; } else if (e === 'again') sound.playBounce();
@@ -165,7 +171,7 @@ export class HomeFlowersPiece implements StagePiece {
     }
     // (each light that goes up to bed has its note)
     if (r.foot && s.phase === 'bed') { const n = (t: number) => Math.floor((t / bedOf(r)) * 7.5); if (n(s.bedT) !== n(s.bedT - dt) && n(s.bedT) < 6) sound.playRoadStep(TUNE[5 - n(s.bedT)]); }
-    this.glows(dt); this.grounds(dt, p.x); this.walks(dt, host); this.flies(dt, p); this.looksAhead(dt, host); this.sees(dt, p); this.flown(dt);
+    this.words(dt, host); this.comeOn(p.x); this.glows(dt); this.grounds(dt, p.x); this.walks(dt, host); this.flies(dt, p); this.looksAhead(dt, host); this.sees(dt, p); this.flown(dt);
     // (THE GREAT FLOWER HE WAKES ON looks as if it threw him, and so it does: a hop off it is a high soft one, towards home)
     const great = r.dark && s.phase === 'before' ? r.bed : s.phase === 'home' && !s.deep && s.lift < 0 ? r.quiet : undefined;
     if (great) { if (p.grounded) this.sprung = false; else if (!this.sprung && p.vy < -200 && Math.abs(p.x - great.x) < 90) { this.sprung = true; host.toss?.(GREAT.up, -dirOf(r) * GREAT.along); sound.playBounce(); chord(7, 12); } }
@@ -262,14 +268,40 @@ export class HomeFlowersPiece implements StagePiece {
     p.x = q.x; p.y = q.floor; p.vy = 0; p.vx = s.sits ? 0 : way * 200; p.facing = way; p.grounded = s.sits; p.jumpsLeft = 2;
     return true;
   }
-  private note(what: HomeEvent | 'fell', i: number, x: number) { this.log.push({ t: this.run.t, what, i, x }); }
+  private note(what: HomeEvent | 'fell', i: number, x: number) { if (DEEDS.has(what)) this.deeds++; this.log.push({ t: this.run.t, what, i, x }); }
   /** so long already he has stood there, the old thumb still down (s) */
   private waits = 0;
-  /** Dot is speaking now: no other line beside hers */
-  get speaks(): boolean { return this.waits >= 1 || this.warns > 0; }
-  /** and once, on the long road, as one light alone is still awake: so long she still says it (s) */
-  private warns = 0;
-  private warned = false;
+  /** THE STAR (stagePlan.ts untimed): he gave the cold flower by the road one of his lights. (The one up in the crown nobody has to give: a light flies to it by itself) */
+  get star(): boolean {
+    const k = this.rows.length - 1, r = this.rows[k];
+    return !r.flowers.some((f, i) => f.cold && this.onRoad(r, f) && !this.runs[k].given.includes(i));
+  }
+  private onRoad(r: HomeRow, f: Flower): boolean { return !r.foot || f.floor > r.bed.floor + 300; }
+  /** the end card says what the star was for (the lead's words, 12-25) */
+  stats(): { deed: { title: string; sub: string } } | undefined { return this.star && this.rows[this.rows.length - 1].flowers.some((f) => f.cold) ? { deed: { title: 'You gave one away.', sub: 'It lit your way home.' } } : undefined; }
+  /** home: hearts and sign step aside for the last picture, back along his road (at once: while the picture goes the game is held, and nobody asks any more) */
+  ending(): boolean { return this.runs[this.runs.length - 1].phase === 'done'; }
+  /** HOW FAR HE HAS COME, for the bar at the top (0..1): along every road out and home again, one after the other, and never back */
+  far(): number { return this.come; }
+  private come = 0;
+  private comeOn(x: number) {
+    const long = this.rows.map((r) => Math.abs(r.bed.x - r.door.x)), all = 2 * long.reduce((a, b) => a + b, 0), r = this.row, s = this.run, u = Math.max(0, Math.min(long[this.at], (x - r.door.x) * dirOf(r)));
+    const here = s.phase === 'done' ? 2 * long[this.at] : s.phase === 'home' ? 2 * long[this.at] - u : s.phase === 'bed' ? long[this.at] : u;
+    this.come = Math.max(this.come, (2 * long.slice(0, this.at).reduce((a, b) => a + b, 0) + here) / all);
+  }
+  /** to go out and home again is how it is played, and it helps who gets nowhere by itself (homeWords.ts Lost) */
+  readonly helps = true;
+  private readonly lost = new Lost();
+  private deeds = 0;
+  /** a line said once, by the house's own Dot */
+  private tells(host: PieceHost, say: HomeSay) { host.tip?.(`home:${say}`, HOME_SAYS[say], STANDS); }
+  private words(dt: number, host: PieceHost) {
+    const p = host.player, s = this.run, c = comes(this, p);
+    if (c) this.tells(host, c);
+    if (this.at > 0 && c === 'gate') host.moment?.(GATE_AGAIN);
+    const l = this.lost.step(dt, this, p, this.easy, this.deeds, s.lift >= 0 || this.looking > 0 || this.waits > 0);
+    if (l) host.help?.(l.text, { key: l.key, ...(l.at ? { at: l.at } : {}) });
+  }
   private putBack(host: PieceHost) { const b = backTo(this.row, this.run); host.setBack(b.x, b.floor); this.fresh.setBack(); }
   respawn() { this.wet.t = NaN; this.runs[this.at] = newHome(this.row); }
   /** home, and a breath to look back at who is still awake */
@@ -486,21 +518,8 @@ export class HomeFlowersPiece implements StagePiece {
     const jar = s.awake > 0 ? 100 + 32 * (s.awake - Math.min(1, s.nod / 0.7) * 0.4) + this.flash * 40 : 0;
     return Math.max(jar, 56 + 120 * s.breath) * (1 - shut * 0.8);
   }
-  /** AFTER A SECOND OF IT DOT IS BESIDE HIM and says it: herself and her words, no hand, no ring, no arrow (Matt, 10-26 and 10-29). She is gone the moment a fresh thumb comes. (In the finished level the
-   *  house's own Dot says it, PieceHost.say) */
-  private dotSays(ctx: G, host: PieceHost) {
-    // (a must first; the one warning comes at once, and goes softly)
-    const must = this.waits >= 1, line = must ? LIFT : ONE_LEFT, since = must ? this.waits : this.warns > 0 ? 1 + WARNS - this.warns : 0;
-    if (since < 1) return;
-    const v = host.view, p = host.player, wide = v.w > v.h, u = Math.min(1, (since - 1) / (must ? 0.45 : 0.25)), e = u * u * (3 - 2 * u), side = p.x < v.x + v.w / 2 ? 1 : -1, size = wide ? 23 : 16;
-    const x = p.x + side * (62 + 90 * (1 - e)), y = p.y - 82 - 70 * (1 - e) + Math.sin(host.t * 3) * 4;
-    const fades = must ? 1 : Math.min(1, this.warns * 4); ctx.save(); ctx.globalAlpha = Math.min(1, u * 2) * fades;
-    if (!drawDotFrame(ctx, flyFrame(host.t), x, y, 0.6, -side as 1 | -1)) { ctx.fillStyle = '#10b981'; ctx.beginPath(); ctx.arc(x, y, 11, 0, TAU); ctx.fill(); }
-    ctx.globalAlpha = fades * Math.max(0, Math.min(1, (since - (must ? 1.35 : 1.15)) * 5));
-    this.bubble(ctx, v, line, size, p.x, p.y - 172); ctx.restore();
-  }
   private oneWord(ctx: G, host: PieceHost) {
-    const q = this.metAt, u = host.t - q.t; if (!(u >= 0 && u < MET.stands) || this.speaks) return;
+    const q = this.metAt, u = host.t - q.t; if (!(u >= 0 && u < MET.stands)) return;
     const v = host.view; ctx.save(); ctx.globalAlpha = Math.min(1, u * 6, (MET.stands - u) * 4); this.bubble(ctx, v, MET.says, v.w > v.h ? 23 : 16, q.x - 30, q.y - 148); ctx.restore();
   }
   private bubble(ctx: G, v: PieceHost['view'], line: string, size: number, x: number, y: number) {
@@ -611,7 +630,7 @@ export class HomeFlowersPiece implements StagePiece {
         soft(ctx, '#ffd873', ex, ey, 90, 0.75 * k);
       }
     }
-    this.dotSays(ctx, host); this.oneWord(ctx, host);
+    this.oneWord(ctx, host);
   }
 }
 export const HOME_FLOWERS_PIECE: PieceKind = { id: 'homeFlowers', start: (stage, host) => (stage.homeFlowers?.length ? new HomeFlowersPiece(stage, host) : null) };

@@ -48,12 +48,12 @@ for n, r in (('shut', DUSK), ('cold', ICE), ('ember', EMBER)): parts[n] = (paint
 lf = np.asarray(leaf).astype(float).copy(); lf[..., :3] *= (.8, .92, .85); parts['leaf'] = (Image.fromarray(lf.astype('uint8')), 0, -23, 46, 24)
 
 # his jar (empty: the lights in it are counted and drawn alive), and the moth
-L = rd('w8/lantern.webp'); jar = np.asarray(L.crop((67, 0, 129, 110))).astype(float).copy()
+jar = np.asarray(Image.open('reference/art/w8-home/jar.webp').convert('RGBA')).astype(float).copy()
 hot = (jar[..., 0] > jar[..., 2] + 6) & (np.arange(110)[:, None] > 42) & (np.arange(110)[:, None] < 100) & (np.arange(62)[None] > 8) & (np.arange(62)[None] < 54)
 hot = np.asarray(Image.fromarray((hot * 255).astype('uint8')).filter(ImageFilter.MaxFilter(5))) > 0
 clean = np.median(jar[50:95, 14:48][~hot[50:95, 14:48]], axis=0); jar[hot, :3] = clean[:3]
 parts['jar'] = (Image.fromarray(jar.astype('uint8')), -11.5, -20.5, 23, 41)
-parts['moth'] = (L.crop((133, 0, 299, 96)), -27, -16, 54, 31)
+parts['moth'] = (Image.open('reference/art/w8-home/moth.webp').convert('RGBA'), -27, -16, 54, 31)
 
 # the tree: the kit's great trunk, its foot, and its wood to go on for ever; the crown
 K = rd('kits/w8.webp'); TOP = 8; tr = K.crop((142, TOP, 514, 604)); k = 290 / 372  # (the kit's cut lies in ink: that line would lie across the trunk at every join)
