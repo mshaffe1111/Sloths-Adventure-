@@ -37,8 +37,9 @@ const EDGE = 26, ROLL = { from: 130, in: 24 } as const;
 const KIND = { after: 2, more: 0.18, most: 3 } as const;
 /** where he is in the picture: so far in from its left; and upright and sideways the crests lie this far down it, and he never nearer its top or further down than this (shares) */
 const VIEW = { in: { up: 0.15, side: 0.24 }, crest: { up: 0.4, side: 0.4 }, home: { up: 0.62, side: 0.84 }, least: { up: 0.13, side: 0.05 }, most: { up: 0.66, side: 0.68 }, ease: 7, dive: 15, /** the next wave is laid in the picture so far before its crest, and so much is seen under its lowest leaves (px) */ soon: 150, under: 34 } as const;
-/** the light on the last bed calls after so many tries lost there: so far before the crest's edge (px), so low over the bed (px), and swells in so long (s) */
-const CALL = { after: 2, before: 40, low: 330, swells: 0.12 } as const;
+/** the light on the last bed calls after so many tries lost there: to let go while he is so far past the crest's edge (px, from and to), to open so low over the bed (px); dim before, and it swells
+ *  in so long (s) */
+const CALL = { after: 2, at: [95, 200], low: 330, dim: -0.6, swells: 0.1 } as const;
 /** he is up on a dead top if he comes this near its middle, and at most this much under its tip (px) */
 const MAST = { wide: 58, short: 42 } as const;
 /** somebody asleep: where, on which crown (or in which wave's dip), and when he woke */
@@ -80,8 +81,8 @@ export class SwoopPiece implements StagePiece {
   /** the crest he has come to, tries lost, and is he done (his thumbs his own again) */
   crest = 0;
   lost = 0;
-  /** THE LIGHT ON THE LAST BED CALLS HIM (W8-PITCH-2: "nothing tells him why he lost"): after two tries lost there it swells whenever it is time for his thumb to change: off the crest, to
-   *  let go; low over the bed and still folded, to open. 0 to 1 */
+  /** THE LIGHT ON THE LAST BED CALLS HIM (W8-PITCH-2: "nothing tells him why he lost"): after two tries lost there it is dim till it is time for his thumb to change, and
+   *  swells once: to let go; and low over the bed, still folded, to open. 1: swelled, 0 as ever, under 0 dim */
   call = 0;
   /** misses since the last crown he came to */
   private missed = 0;
@@ -143,7 +144,8 @@ export class SwoopPiece implements StagePiece {
     if (!this.back && this.nearBy() && f.mode !== 'dive' && f.mode !== 'settle' && f.mode !== 'perch' && !f.dropped && f.x > this.past) { this.log.push({ what: 'gust', v: 0, t: host.t, x: f.x, y: f.y }); this.fall(host, true); }
     // (nobody hangs there for ever: missed the last gap this often, and he need not even let go: over the middle of it the leaf sets him down)
     if (!this.back && this.nearBy() && this.missed >= AGAIN.enough && (f.mode === 'glide' || f.mode === 'rise') && f.x > this.past - 70) f.mode = 'settle';
-    { const c = this.crests[this.crest], now = !this.back && this.nearBy() && this.missed >= CALL.after && (f.mode === 'dive' ? this.tops.at(f.x) - f.y < CALL.low && f.x > c.x + c.flat[1] : !f.dropped && (f.mode === 'glide' || f.mode === 'rise') && f.x > c.x + c.flat[1] - CALL.before); this.call += ((now ? 1 : 0) - this.call) * Math.min(1, dt / CALL.swells); }
+    // (dim till it is time; one swell to let go, as he comes to where he should; dim; one swell to open. "Here" is not "now": W8-PITCH-2)
+    { const c = this.crests[this.crest], on = f.x - c.x - c.flat[1], calls = !this.back && this.nearBy() && this.missed >= CALL.after && f.mode !== 'settle' && (f.mode === 'dive' || !f.dropped), now = f.mode === 'dive' ? on > 0 && this.tops.at(f.x) - f.y < CALL.low : f.mode !== 'perch' && on > CALL.at[0] && on < CALL.at[1]; this.call += ((calls ? (now ? 1 : CALL.dim) : 0) - this.call) * Math.min(1, dt / CALL.swells); }
     // ── how he lies in the air, and how far the leaf is open
     if (!this.back) this.rig.step(dt, f, null);
     { const c = this.crests[this.crests.length - 2]; if (this.way && Number.isNaN(this.up) && this.crest >= this.crests.length - 3 && f.x > c.x - c.flat[0] - 110) this.up = host.t; }

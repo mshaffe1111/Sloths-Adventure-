@@ -98,23 +98,25 @@ test('the next crown, how high and how far: its near shoulder is in the picture 
 
 /** set down on the last crest, he lets go `fold` px past its edge and opens `open` s later (never, if it is not finite), and holds on */
 const lastBed = (fold: number, open: number, missed = 0) => {
-  const q = new SwoopPiece(WHOLE), host = hostAt(), n = q.crests.length - 2, c = q.crests[n]; let at = NaN, call = 0, folded = 0;
+  const q = new SwoopPiece(WHOLE), host = hostAt(), n = q.crests.length - 2, c = q.crests[n]; let at = NaN, call = 0, folded = 0, swells = 0, bright = false; const dim: number[] = [];
   q.crest = n; q.step(DT, host); Object.assign(q.f, { mode: 'perch', x: c.x, y: c.y, rested: true, stale: false }); (q as unknown as { missed: number }).missed = missed;
   while (host.t < 12 && !q.lost && q.crest === n) {
     if (Number.isNaN(at) && q.f.mode !== 'perch' && q.f.x > c.x + c.flat[1] + fold) at = host.t;
     if (host.t - at < open) q.thumb.up(1); else q.thumb.down(1);
     host.t += DT; q.step(DT, host); if (q.f.mode === 'dive') folded = Math.max(folded, q.call); else if (!q.f.dropped) call = Math.max(call, q.call);
+    if (q.call > 0.8 !== bright) { bright = !bright; if (bright) swells++; } if (q.f.mode !== 'perch' && q.f.x < c.x + c.flat[1] + 60) dim.push(q.call);
   }
-  return { q, off: q.f.x - q.crests[n + 1].x, call, folded };
+  return { q, off: q.f.x - q.crests[n + 1].x, call, folded, swells, dim };
 };
 test('the last bed: who lets go, opens and holds on is carried down into the light, however early he opened and wherever he let go; still folded he thumps, never having let go he sails past', () => {
   const [a, b] = bedsOn(crestsOf(WHOLE)[WHOLE.waves.length]).reduce((p, q) => (q[1] - q[0] > p[1] - p[0] ? q : p));
   for (const fold of [0, 40, 80, 120, 160, 200, 240]) for (const open of [0.07, 0.13, 0.2, 0.3, 0.4, 0.5]) { const { q, off } = lastBed(fold, open); assert.ok(!q.lost && q.crest === q.crests.length - 1 && off > a && off < b, `let go ${fold} px past the edge, open after ${open} s: lost ${q.lost}, ${off.toFixed(0)} px from its middle`); }
   assert.ok(lastBed(60, Infinity).q.log.some((e) => e.what === 'thump')); assert.ok(lastBed(1e6, 0).q.log.some((e) => e.what === 'gust'));
 });
-test('two tries lost there, the light calls: to let go, and still folded low over the bed, to open; before that it never does', () => {
+test('two tries lost there, the light calls: dim till it is time, one swell to let go, and still folded low over the bed one to open; before that it never does', () => {
   for (const m of [0, 1]) for (const r of [lastBed(1e6, 0, m), lastBed(60, Infinity, m)]) assert.equal(Math.max(r.call, r.folded), 0);
-  assert.ok(lastBed(1e6, 0, 2).call > 0.9 && lastBed(60, Infinity, 2).folded > 0.9);
+  const sails = lastBed(1e6, 0, 2), falls = lastBed(150, Infinity, 2);
+  assert.ok(sails.call > 0.9 && sails.swells === 1 && Math.max(...sails.dim) <= 0, `sailing on: ${sails.swells} swells, ${sails.call.toFixed(2)}`); assert.ok(falls.folded > 0.9 && falls.swells === 2, `falling: ${falls.swells} swells`);
 });
 
 /** THE TREE THAT BREATHES. From the rim of crown w he leaps as the breath begins (or `late` s into the next in-breath), lets go `fold` px past its edge and opens `open` s later */

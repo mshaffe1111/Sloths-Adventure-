@@ -4,6 +4,7 @@ On Matt's phone: the fifth hash, 7:16 PM, code `2a9d450144951fb69a2edbb18e5c0d0a
 Pictures: `last-bed.webp` (from the last crest to the end, both ways up), `dips-sideways.webp` (the two dips with sleepers, the phone turned), `sketch-upright.webp`, `sketch-sideways.webp`, `whole-upright.webp` (painted, the big shadow still a butterfly in it), `parachute.jpg`. Numbers: `hands.txt`.
 
 ## Idea 1, the tree that breathes, in gray (8:02 PM)
+(The toy's menu is ENG-W6LIGHTS's: Normal/Easy and Sound first, and it scrolls on a turned phone.)
 On the toy page's switch: "The tree that breathes" (`#fixture=swoop-breath`, 8-65). Pictures: `breath-upright.webp`, `breath-sideways.webp`. Code: `swoopBreath.ts`. The whole flight is untouched: 160 flights and 90 cheats give the same numbers as d69899dad, to the letter.
 - **What he does:** an open leaf over a hollow crown goes up as long as they breathe out, 2 seconds, 400 px. Then the breath ends and he drifts out over the edge. Letting go there is the longest fall there is. Seven waves, three such trees, about 0:29.
 - **Never against him:** whenever he comes flying they begin to breathe out as he comes over them. Standing on the rim he has to go with the breath: breathing in it does not carry him. Thrown back there he waits less than half a second for it.
@@ -18,7 +19,7 @@ On the toy page's switch: "The tree that breathes" (`#fixture=swoop-breath`, 8-6
 ## New since b25db80a5 (7:45 PM): the lead's two notes
 Pictures: `last-bed-light-upright.webp`, `last-bed-light-sideways.webp` (opened early and carried in, three stills; the light calling him to let go; calling him to open; the ninth wave).
 - **Over the last bed the open leaf carries him into the light.** Once he has let go, it bears him to the middle of the gap, slowly if he opened early. A test lets go at 7 places and opens after 6 different times: 42 of 42 come down in the light. Still a miss: never letting go (he sails past), and not opening (a thump).
-- **After two tries lost there the light calls:** it swells when it is time for his thumb to change. Off the crest, to let go; low over the bed and still folded, to open. Never before the second miss.
+- **After two tries lost there the light calls** (`light-calls.webp`; the two stills of it in the older pictures are out of date). W8-PITCH-2 on the first try of it: it said "here", not "now". So now it is dim till it is time, swells once for 0.6 s where he should let go, is dim again, and swells once more low over the bed if he is still folded. Never before the second miss; a test counts the swells.
 - **The ninth wave, measured.** Its top was in the picture 4.6 s before he lets go with the phone turned, but only 0.4 s upright (the middle of 60 flights). Waves 3, 5, 7 and 10 were worse upright: 0.0 to 0.3 s. Upright the picture is 720 px wide now, not 660, and he stands a little further left: 0.8 s at the ninth, at least 0.4 s everywhere. He is 8 % smaller upright for it. A test keeps it.
 - **On the page in real time:** the last bed, 80 landings, none lost. Whole flights, seeds 5 and 23, both hands, both ways up: 54.7 to 73.5 s, one to four tries lost, none at the ninth wave in 80 fast flights.
 - In the fast runs, 40 flights a hand: 0.3 s 0 in the middle and 2 at most in 9 of 10; 0.5 s 0 and 4; the same behind the shadow. All 160 there.
