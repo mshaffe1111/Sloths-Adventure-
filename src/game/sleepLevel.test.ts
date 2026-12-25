@@ -45,6 +45,12 @@ test('he goes up with five: she asks, once; he may go out again, and whom he fin
   // (one drops off: she says so, and wonders)
   Object.assign(q.tells, { n: 6 }); Object.assign(L.walkers[6], { how: 'floats', t: -1 }); wait(0.6); assert.equal(q.tells.say, 'Five. ...Five?');
 });
+test('the level can ask whether he has brought all seven himself: not with six, not while the seventh is on its way; still so when he is up in the tree', () => {
+  const { t, q, wait } = level(), L = q.land_, h = L.row.ground!.home, all = () => (q as unknown as { allSeven: boolean }).allSeven, put = (x: number) => Object.assign(t.p, { x, y: h.y, vx: 0, vy: 0, climbing: false }); assert.equal(all(), false); put(h.x + 120); wait(0.3);
+  const sits = (i: number) => { L.of[i].found = L.of[i].fooled = true; Object.assign(L.walkers[i], { how: 'home', t: 0, x: h.x + GROUND.heap * i, y: h.y }); }; for (let i = 0; i < 6; i++) sits(i); wait(0.5); assert.equal(all(), false, 'six');
+  L.of[6].found = true; assert.equal(all(), false, 'found, and not home yet'); sits(6); wait(0.5); assert.equal(all(), true);
+  const g = q.tree.run.row.gaps[1]; put((g.x0 + g.x1) / 2); wait(0.5); t.frame({ press: true, jump: true }); for (let k = 0; k < 40 && q.run === L; k++) t.frame({}); assert.equal(q.run, q.tree.run); wait(1); assert.equal(all(), true, 'up in the tree');
+});
 for (const held of [1, 3, 9]) test(`under the bough with the leaves one flick takes him up on to it, the thumb on it for ${held} frames`, () => {
   const t = chairToy(SLEEP_TOY, (s) => sleepLayout('ground', s), 'normal'), l = sleepLayout('ground').sleepwalk!.ground!.leaves![0]; t.frame({}); Object.assign(t.p, { x: l.x - 60, y: 1000, vx: 0, vy: 0 }); for (let i = 0; i < 8; i++) t.frame({});
   for (let i = 0; i < held; i++) t.frame({ press: i === 0, jump: true }); for (let i = 0; i < 40; i++) t.frame({}); assert.equal(t.p.y, l.y); assert.ok(t.p.grounded);
