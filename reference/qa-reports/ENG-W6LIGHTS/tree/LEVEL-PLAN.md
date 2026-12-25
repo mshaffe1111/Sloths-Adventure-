@@ -277,3 +277,18 @@ Found and cured on the way, each would have held a player for good: one flat aga
 384 games, none over the line. Real touches: Normal 143 s upright, 110 s sideways, 174 s with thumbs 0.5 s late; Easy 146 s upright.
 The help begins a little earlier than the lead first said: 50 s in a tree, 140 s in all (Easy 42, 115).
 Tests 101 beside the level, 0 fail. Six of them say something else than before, by these orders: the hold, the rim, who goes to bed alone, the nest (three).
+
+## 11:03 PM, 12-24: READ-2's cold play of 70942893b, and what I would do tomorrow (a plan: nothing built, the lead decides)
+
+READ-2 (t-read-2 dfbcf40cd6, reference/qa-reports/READ-2/8-8-70942893): **YES for Matt's phone**, 2:25 upright Normal, 2:24 sideways Easy, no heart lost, nothing stuck, five laughs. Nothing made them jump that should not. The causes below I read in the code; I have not replayed their games.
+
+In this order:
+1. **Asleep he is not Pokey** (the last picture of the level). Cause: my own two dark ovals on a pale head. Cure: his own painted face with his eyes shut (the hero's `blink` picture) over the leaf, the same head he walks about with. Smallest and first.
+2. **The cat's first knock looks like a miss.** Cause: she hops a little and one ear hangs; the star that goes round a dizzy head is left out for the cat on purpose (`b.hits && !cat`). Cure: thrown well up, lands on wobbling legs, a star round her head till the second knock, the hanging ear bigger.
+3. **She has z's and his knock does nothing; he goes, and she falls over.** Cause: a cat who nods still needs two knocks. Cure: whoever has z's goes over at ONE knock. And the clock that makes somebody nod (9 s, Easy 6 s) stands still while he is on his way: it is there for one who is stuck.
+4. **The nest lights up, asks, and does not wait.** Cause: the light comes with a bump under the harpy, and so late in the game (Easy 115 s) the same bumps let her nod off without the nest. Cure: once it is lit she looks at it and waits for his push, long enough to climb there; only then may the night do it for her. And after his push she looks up at the nest till she is over, so that it is plainly his doing.
+5. **Nobody told them, 0:09 to 0:31, what to do with one on her back.** Cause: the bed's rim goes gold only at the touch; before it, a shimmer nobody saw. Cure: the rim goes gold as he stands on her bough.
+6. Small: sideways in the first room a double hop from the top bough leaves the picture for 0.7 s; his own door hardly glows; the log reads as a flashlight (its paint is a log: see reference/art/w8-tree); Normal, the second door: one step of 0.2 s after standing still woke both.
+
+Then the counts again (384 games, none over 210 s or 180 s), because 3 and 4 take away help that a slow hand has now; the full suite; the frame time beside 4-3.
+To be kept, in READ-2's words: the eyes before anybody comes out, a cat sent up the bark when her storey has no bed, creeping rewarded with the tail and the leaf, his eyes in the other door, his yawn that the harpy catches.
