@@ -32,20 +32,27 @@
 - **Leafy crowns** like the rest of World 8: done.
 - **He sees the tree once from afar:** on the wide bough of the third stretch, long before he comes to it, the dark opens on a black crown high over the others with lights in it, and shuts again behind him. It is far off, so it stays ahead of him and never slides past. Nothing stops for it.
 
-## Speed beside 4-3
-**Counted per frame** (five moments of 8-4, five places of 4-3): 8-4 makes no gradients (limit 2) and draws at most 4.8 screens of pictures, 4-3 at most 5.3 (limit 7.5). The standard check does not see the second canvas the dark is painted on, so I counted it apart: about one more screen before I halved its size.
-**Timed on this machine, which has no graphics chip** (so only the comparison says anything), the middle frame at each place, in ms:
+## The lead's two small things, 1:35 PM
+- **One tree:** the trunks he climbs are cut from the kit's blue log now, in the great trunk's light. The pink ones are gone from this level.
+- **Something far below, upright:** up in the tree the other crowns lie dim beneath him and sink as he climbs; down on the road there is a glint of still water here and there.
 
-| | 8-4 | 4-3 |
+## Speed
+**The dark was half of the frame.** It was already a small picture stretched over the screen; what cost was blending a stretched picture over every pixel. Where no light falls it is one colour, so there it is laid as a plain colour now, and the picture only where some light touches (`DarkSheet`). Pixel for pixel the same (no value off by more than 2 of 255).
+Timed in one page, both ways in turn, on this machine **without a graphics chip**, the suite running beside it; ms for a whole frame:
+
+| | Before | Now |
 |---|---|---|
-| Upright | 25 to 34 | 18 to 32 |
-| Sideways | 24 to 38 | 22 to 35 |
+| Upright, road | 23 | 16 |
+| Upright, dark half | 23 | 17 |
+| Sideways, dark half | 24 | 21 |
+| Sideways road, and the crown both ways | 21 to 26 | the same |
 
-At its heaviest 8-4 is as heavy as 4-3; in between it is slower, upright by about half. Half of its frame is the dark: one see-through sheet over the whole picture. Painted at half its size it gained 1 to 2 ms. **No phone has measured it.**
+**Beside 4-3** it was timed only before this: 25 to 34 ms upright against 18 to 32, 24 to 38 sideways against 22 to 35. To be timed again when the machine is quiet. **No phone has measured it;** with a graphics chip the gain may be small.
+Counted per frame: no gradients (limit 2), at most 4.8 screens of pictures (limit 7.5; 4-3 has 5.3).
 
 ## Still to look at
-1. **Nobody has played it in paint;** scripts have. Of five sideways plays one lost two tries on the way out, four none. I did not find out why.
+1. **Nobody has played it in paint;** scripts have. Now and then one loses a try or two on the way out. Found: the script's hand is late with the second jump when the machine is busy, misses a high flower on the first stretch, and with no new light the dark closes on it, as the rule says.
 2. **The moon's patch in the sky** is a script's work. I see nothing wrong in it at phone size; a painter's eye should still go over it.
 
 ## Weight
-The sheet is 411 KB, the sky's two strips 123 KB. (Counted on the files.)
+The sheet is 486 KB, the sky's two strips 123 KB. (Counted on the files.)

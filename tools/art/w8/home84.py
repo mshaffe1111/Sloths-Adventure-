@@ -59,6 +59,11 @@ K = rd('kits/w8.webp'); TOP = 8; tr = K.crop((142, TOP, 514, 604)); k = 290 / 37
 parts['foot'] = (tr, -145, -(604 - TOP) * k + 2, 290, (604 - TOP) * k)
 wood = tr.crop((0, 0, 372, 300)); two = Image.new('RGBA', (372, 600)); two.paste(wood, (0, 0)); two.paste(wood.transpose(Image.FLIP_TOP_BOTTOM), (0, 300))
 parts['wood'] = (two, -145, -600 * k, 290, 600 * k)
+# (the trunks he climbs are of the same tree: the kit's blue log without its moss, its wood on for ever as the great one's, and its round foot)
+lg = np.asarray(K.crop((1192, 104, 1392, 380))).astype(float).copy(); g = lum(lg); lg[..., :3] = np.clip((g + (lg[..., :3] - g) * .78) * (1.1, 1.14, 1.08), 0, 255); lg = Image.fromarray(lg.astype('uint8'))
+lw = lg.crop((0, 0, 200, 220)); two = Image.new('RGBA', (200, 440)); two.paste(lw, (0, 0)); two.paste(lw.transpose(Image.FLIP_TOP_BOTTOM), (0, 220)); kp = 88 / 200
+parts['post'] = (two, -44, -440 * kp, 88, 440 * kp); parts['postFoot'] = (lg, -44, -276 * kp, 88, 276 * kp)
+
 LEAFY, LAT = Image.open('reference/art/w8-home/leafy.webp').convert('RGBA'), json.load(open('reference/art/w8-home/leafy.json'))
 leafy = lambda n: LEAFY.crop((LAT[n][0], LAT[n][1], LAT[n][0] + LAT[n][2], LAT[n][1] + LAT[n][3]))
 def night(im, dim, mul=(.88, .88, 1.1)):
@@ -73,6 +78,14 @@ for n, x, y, k, flip, dim in (('ceiba', 470, 112, 1.2, 0, .98), ('fig', 262, 190
                               ('mangrove', 336, 318, 1.06, 1, .86), ('mangrove', 616, 326, 1.08, 0, .84), ('fig', 214, 492, 1.1, 0, .68), ('ceiba', 736, 496, 1.1, 1, .68), ('mangrove', 480, 440, 1.1, 1, .72), ('mangrove', 352, 600, 1.0, 0, .58), ('mangrove', 600, 604, 1.0, 1, .58), ('bush', 476, 640, 1.2, 0, .54)): lay(n, x, y, k, flip, dim)
 tq = night(leafy('bush'), .8); parts['tuft'] = (tq, -56, -46, 112, 112 * tq.height / tq.width)  # (on the end of each trunk he climbs)
 parts['crown'] = (crown, -CW / 2, -372, CW, CH)
+# (what he sees far below when he stands up in it: the other crowns, dim, going down into the dark; the strip meets itself left and right)
+BW, BH, bz = 760, 250, 1.4; below = Image.new('RGBA', (round(BW * bz), round(BH * bz)))
+for n, x, y, k, flip, dim in (('ceiba', 90, 62, .62, 0, .5), ('fig', 330, 54, .6, 1, .46), ('ceiba', 590, 66, .66, 1, .5), ('mangrove', 212, 84, .6, 0, .44), ('mangrove', 462, 88, .64, 1, .44), ('mangrove', 712, 92, .6, 0, .44),
+                              ('fig', 20, 132, .74, 0, .4), ('ceiba', 268, 138, .78, 1, .4), ('fig', 540, 142, .76, 0, .38), ('fig', 780, 132, .74, 0, .4)):
+    b = leafy(n); b = b.transpose(Image.FLIP_LEFT_RIGHT) if flip else b; b = night(b.resize((round(b.width * k * bz / 1.6), round(b.height * k * bz / 1.6)), Image.LANCZOS), dim)
+    big = Image.new('RGBA', (below.width * 3, below.height)); big.alpha_composite(b, (round(below.width + x * bz - b.width / 2), round(y * bz - b.height / 2)))
+    for q in range(3): below.alpha_composite(big.crop((below.width * q, 0, below.width * (q + 1), below.height)))
+ba = np.asarray(below).astype(float).copy(); u = np.clip((np.arange(ba.shape[0]) / bz - 110) / 90, 0, 1)[:, None]; ba[..., 3] *= 1 - u * u * (3 - 2 * u); parts['below'] = (Image.fromarray(ba.astype('uint8')), 0, 0, BW, BH)
 # (the same tree from afar: its crown and the top of its trunk, which goes down behind the wood)
 af = np.asarray(night(leafy('afar'), .62, (.8, .86, 1.0))).astype(float).copy(); u = np.clip((np.arange(af.shape[0]) - 480) / 380, 0, 1)[:, None]; af[..., 3] *= 1 - u * u * (3 - 2 * u)
 parts['afar'] = (Image.fromarray(af.astype('uint8')), -130, -112, 260, 260 * af.shape[0] / af.shape[1])
@@ -82,7 +95,7 @@ G = rd('props/gates/w8.webp'); gw = 176; kg = gw / 487
 parts['gate'] = (G.crop((0, 0, 487, 552)), -gw / 2, -552 * kg + 4, gw, 552 * kg)
 parts['gateOpen'] = (G.crop((490, 0, 974, 566)), -gw / 2, -566 * kg + 8, gw, 566 * kg)
 
-SCALE = {'afar': 2.5, 'tuft': 2.2, 'open': 3, 'front': 3, 'double': 3, 'shut': 3, 'cold': 3, 'leaf': 2.5, 'moth': 2.2, 'gate': 2.2, 'gateOpen': 2.2}
+SCALE = {'post': 2.27, 'postFoot': 2.27, 'afar': 2.5, 'tuft': 2.2, 'open': 3, 'front': 3, 'double': 3, 'shut': 3, 'cold': 3, 'leaf': 2.5, 'moth': 2.2, 'gate': 2.2, 'gateOpen': 2.2}
 cut = {}
 for n, (im, x, y, w, h) in parts.items():
     if n in SCALE: im = im.resize((round(w * SCALE[n]), round(h * SCALE[n])), Image.LANCZOS)

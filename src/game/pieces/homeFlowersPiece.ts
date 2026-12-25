@@ -7,7 +7,7 @@ import { sound } from '../audio.ts';
 import { drawDotFrame, flyFrame, warmDot } from '../dotSprite.ts';
 import { FLICKER_CLIPS } from '../flickerClips.ts';
 import { FreshThumb } from '../freshThumb.ts';
-import { BIG, hole, HOME_ART, lip, soft, stalk, trunk, warmGround } from '../homeFlowersArt.ts';
+import { BIG, DarkSheet, glints, hole, HOME_ART, lip, post, soft, stalk, trunk, warmGround } from '../homeFlowersArt.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
 import { aheadOf, backTo, bedOf, bends, coldBy, bowOf, dirOf, flight, type Flower, headOf, HOME, leanOf, type HomeEvent, type HomeRow, type HomeRun, liftAt, lose, newHome, nextLight, roadBack, type Place, stepHome, touches } from '../homeFlowers.ts';
 
@@ -99,6 +99,7 @@ export class HomeFlowersPiece implements StagePiece {
   private still = 0;
   private readonly easy: boolean;
   private cover: HTMLCanvasElement | null = null;
+  private readonly lights = new DarkSheet();
   /** the light that comes down out of its bed to a flower he took: where to, and since when (s) */
   private down: { x: number; y: number; t: number; from?: { x: number; y: number } } | null = null;
   constructor(private readonly stage: GeneratedStage, host: PieceHost) { this.rows = stage.homeFlowers!; this.runs = this.rows.map((r) => newHome(r)); this.easy = host.easy; this.fresh = new FreshThumb(host); warmDot(); HOME_ART.load(); if (this.rows[0].leads) FLICKER_CLIPS.only(['glow']); }
@@ -246,7 +247,7 @@ export class HomeFlowersPiece implements StagePiece {
   ends(): boolean { return this.runs.at(-1)!.phase === 'done' && this.after > BREATH + (this.rows[0].lamp ? GATE.opens + GATE.moth : 0.9); }
 
   draw(ctx: G, layer: PieceLayer, host: PieceHost) {
-    if (layer === 'far') { this.drawAfar(ctx, host); return; }
+    if (layer === 'far') { this.drawAfar(ctx, host); this.drawBelow(ctx, host); return; }
     if (layer === 'back') { this.drawBehind(ctx, host); return; }
     if (layer === 'world') { this.drawRoad(ctx, host); return; }
     this.drawDark(ctx, host);
@@ -276,6 +277,16 @@ export class HomeFlowersPiece implements StagePiece {
     const v = host.view, wide = v.w > v.h, d = dirOf(this.row);
     return { x: v.w * (0.5 + d * (wide ? 0.21 : 0.17)) + (this.row.afar!.x - host.player.x) * 0.05, y: v.h * (wide ? 0.25 : 0.21), k: wide ? 1.12 : 1 };
   }
+  /** how high up in the tree he is (0..1), eased by where he is: the other crowns lie far below him then, and down on the road there is only the water's glint */
+  private up(host: PieceHost): number { const f = this.row.foot; return f ? Math.max(0, Math.min(1, (f.floor - host.player.y - 180) / 320)) : 0; }
+  /** the crowns below: a strip that goes on for ever, slower than the wood; they sink as he climbs */
+  private belowAt(host: PieceHost): number { const v = host.view; return v.h * (v.w > v.h ? 0.7 : 0.66) + 60 * this.up(host); }
+  private drawBelow(ctx: G, host: PieceHost) {
+    const a = this.up(host); if (a <= 0 || !HOME_ART.load()) return;
+    const v = host.view, y = this.belowAt(host), w = HOME_ART.parts.below[6];
+    for (const [dy, k, par] of [[0, 0.8, 0.05], [74, 1.1, 0.09]] as const) { ctx.globalAlpha = a * (dy ? 1 : 0.8); for (let x = -((((v.x * par) % (w * k)) + w * k) % (w * k)); x < v.w; x += w * k) HOME_ART.put(ctx, 'below', x, y + dy, k); }
+    ctx.globalAlpha = 1;
+  }
   private drawAfar(ctx: G, host: PieceHost) {
     if (this.seen <= 0 || !this.row.afar || !HOME_ART.load()) return;
     const { x, y, k } = this.afarAt(host);
@@ -295,6 +306,7 @@ export class HomeFlowersPiece implements StagePiece {
       if (!r.dark && !r.turns && sees(cx, 480)) HOME_ART.put(ctx, 'crown', cx, r.bed.floor - this.high(r));
       if (!k && sees(r.door.x, 120)) this.gate(ctx, r.door);
     });
+    for (const q of this.stage.vines) if (sees(q.x, 70)) post(ctx, q.x, q.topY, q.bottomY ?? q.topY, v);
   }
   /** how high over its floor the lights go to bed: up in the crown, sideways too, in the picture */
   private high(r: HomeRow): number { return r.foot ? 210 : 350; }
@@ -441,7 +453,8 @@ export class HomeFlowersPiece implements StagePiece {
     const night = r.dark ? (s.phase === 'before' ? 0.85 : s.phase === 'done' ? 0.5 : 0.93) : s.phase === 'before' ? 0.55 : s.phase === 'done' ? 0.5 : 0.9 + (Number.isNaN(s.shutT) ? 0 : 0.1 * (s.shutT / HOME.shuts));
     g.setTransform(DARK, 0, 0, DARK, 0, 0); g.globalCompositeOperation = 'copy'; g.fillStyle = `rgba(10, 12, 30, ${night})`; g.fillRect(0, 0, W, H);
     g.globalCompositeOperation = 'destination-out';
-    const at = (x: number, y: number, rad: number, a: number) => { if (rad > 0 && x + rad >= x0 && x - rad <= x0 + W && y + rad >= y0 && y - rad <= y0 + H) hole(g, x - x0, y - y0, rad, a); };
+    this.lights.clear();
+    const at = (x: number, y: number, rad: number, a: number) => { if (rad > 0 && a > 0 && x + rad >= x0 && x - rad <= x0 + W && y + rad >= y0 && y - rad <= y0 + H) { hole(g, x - x0, y - y0, rad, a); this.lights.add(x - x0 - rad, y - y0 - rad, x - x0 + rad, y - y0 + rad); } };
     at(p.x, p.y - 36, this.ring(p), 1);
     this.rows.forEach((row, k) => {
       const q = this.runs[k];
@@ -460,12 +473,15 @@ export class HomeFlowersPiece implements StagePiece {
     if (s.phase === 'out') r.flowers.forEach((f, i) => { if (f.cold && s.taken[i]) at(f.x, headOf(f).floor + 40, 230, 0.9); });
     for (const q of this.seeds) if (q.t > 0) at(q.x, q.y - 26 * q.big, 105 * q.big, this.wakes(q.t));
     if (this.seen > 0 && r.afar) { const q = this.afarAt(host); at(v.x + q.x, v.y + q.y + 10, 270 * q.k, 0.96 * this.seen * this.seen * (3 - 2 * this.seen)); }
+    const high = this.up(host); if (high > 0) for (const u of [0.15, 0.5, 0.85]) at(v.x + v.w * u, v.y + this.belowAt(host) + 90, Math.max(210, v.w * 0.32), 0.5 * high);
     const gr = this.ground;
     if (gr.k > 0) { at(gr.x, gr.floor - 20, 210, gr.k); at(gr.x, gr.floor + 10, 150, gr.k); }
     // (every ledge is seen in the dark, its wood too: a leap may be hard, never blind)
-    for (const q of this.ledges(host, x0, W)) { g.globalAlpha = 0.5 * q.k; g.fillRect(q.x - x0 + 3, q.y - y0 - 1, q.w - 6, 16); g.globalAlpha = 0.28 * q.k; g.fillRect(q.x - x0, q.y - y0 - 4, q.w, 24); }
+    for (const q of this.ledges(host, x0, W)) { g.globalAlpha = 0.5 * q.k; g.fillRect(q.x - x0 + 3, q.y - y0 - 1, q.w - 6, 16); g.globalAlpha = 0.28 * q.k; g.fillRect(q.x - x0, q.y - y0 - 4, q.w, 24); this.lights.add(q.x - x0, q.y - y0 - 4, q.x - x0 + q.w, q.y - y0 + 20); }
     g.globalAlpha = 1;
-    ctx.drawImage(c, x0, y0, w2 / DARK, h2 / DARK);
+    this.lights.lay(ctx, c, x0, y0, DARK, `rgba(10, 12, 30, ${night})`);
+    // (upright, far below the road: still water, and a glint of the sky in it here and there)
+    if (v.h > v.w && high < 1) glints(ctx, v, host.t, 1 - high);
     if (this.seat.on) { const q = this.seat; ctx.save(); ctx.translate(q.x, q.y); ctx.scale(q.kx, q.ky); HOME_ART.put(ctx, 'front', 0, 0); ctx.restore(); }
     // (the brightest thing in the picture at that moment: the bough under him, warm, end to end)
     if (gr.k > 0) for (const q of host.platforms) if (!q.broken && q.type === 'solid' && Math.abs(q.y - gr.floor) < 4 && gr.x >= q.x && gr.x <= q.x + q.width) {

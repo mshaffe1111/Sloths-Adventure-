@@ -83,3 +83,58 @@ export function trunk(g: G, x: number, floor: number, tall: number, side: 1 | -1
   for (let y = floor - foot + 3; y > floor - tall; y -= wood - 1) if (y > v.y - 10 && y - wood < v.y + v.h + 10) HOME_ART.put(g, 'wood', 0, y);
   HOME_ART.put(g, 'foot', 0, floor); g.restore();
 }
+/** a trunk he climbs, from `top` down to its foot: the same wood */
+export function post(g: G, x: number, top: number, foot: number, v: { y: number; h: number }): void {
+  const f = HOME_ART.parts.postFoot[7], w = HOME_ART.parts.post[7];
+  for (let y = foot + 14 - f + 2; y > top; y -= w - 1) if (y > v.y - 10 && y - w < v.y + v.h + 10) HOME_ART.putDown(g, 'post', x, y, 1, Math.max(-w, top - y), 0);
+  HOME_ART.put(g, 'postFoot', x, foot + 14);
+}
+/** GLINTS ON STILL WATER, far below in the dark: a few lens-thin lights, each its own breath, slower than the wood */
+export function glints(g: G, v: { x: number; y: number; w: number; h: number }, t: number, a: number): void {
+  const c = bake('glint', 120, 12, (q) => { q.save(); q.scale(10, 1); const l = q.createRadialGradient(6, 6, 0, 6, 6, 6); l.addColorStop(0, 'rgba(150, 185, 240, 0.95)'); l.addColorStop(0.5, 'rgba(120, 160, 225, 0.35)'); l.addColorStop(1, 'rgba(110, 150, 220, 0)'); q.fillStyle = l; q.fillRect(0, 0, 12, 12); q.restore(); });
+  if (!c) return;
+  for (let i = 0; i < 11; i++) {
+    const deep = ((i * 7) % 11) / 10, par = 0.16 + 0.12 * deep, span = v.w + 260, x = ((((i * 173.3 - v.x * par) % span) + span) % span) - 130, w = (46 + ((i * 53) % 60)) * (0.8 + 0.5 * deep);
+    g.globalAlpha = a * (0.13 + 0.13 * Math.max(0, Math.sin(t * 0.9 + i * 2.4))); g.drawImage(c, v.x + x, v.y + v.h * (0.76 + 0.2 * deep), w, 2.2 + 1.6 * deep);
+    g.drawImage(c, v.x + x + w * 0.3, v.y + v.h * (0.76 + 0.2 * deep) + 7 + 4 * deep, w * 0.55, 1.6 + deep);
+  }
+  g.globalAlpha = 1;
+}
+/**
+ * THE DARK LAID OVER THE PICTURE, the dearest thing in a frame of 8-4 (measured 12-25: half of it). It is a small picture stretched; but where no light falls it is one colour all over, and a colour is laid
+ * for a fraction of what a stretched picture costs. So the screen is parted into squares: those a light touches get the picture, the others the colour, in whole device pixels, so that no seam shows between them.
+ */
+export class DarkSheet {
+  private readonly boxes: number[] = [];
+  private lit = new Uint8Array(0);
+  clear(): void { this.boxes.length = 0; }
+  /** a light in the sheet's own px: from (x0, y0) to (x1, y1) */
+  add(x0: number, y0: number, x1: number, y1: number): void { this.boxes.push(x0, y0, x1, y1); }
+  /** which squares of `cols` x `rows`, each `side` px, some light touches (a pixel of room round each) */
+  squares(cols: number, rows: number, side: number, ox = 0, oy = 0): Uint8Array {
+    if (this.lit.length < cols * rows) this.lit = new Uint8Array(cols * rows); else this.lit.fill(0);
+    for (let i = 0; i < this.boxes.length; i += 4) {
+      const a = Math.max(0, Math.floor((this.boxes[i] - ox - 3) / side)), b = Math.min(cols - 1, Math.floor((this.boxes[i + 2] - ox + 3) / side)), c = Math.max(0, Math.floor((this.boxes[i + 1] - oy - 3) / side)), d = Math.min(rows - 1, Math.floor((this.boxes[i + 3] - oy + 3) / side));
+      for (let y = c; y <= d; y++) for (let x = a; x <= b; x++) this.lit[y * cols + x] = 1;
+    }
+    return this.lit;
+  }
+  /** the sheet `pic` (at `k` of its size) over the picture, its corner at (x0, y0) in the world; `dark`: its colour where no light is */
+  lay(g: G, pic: HTMLCanvasElement, x0: number, y0: number, k: number, dark: string): void {
+    const m = g.getTransform(), cw = g.canvas.width, ch = g.canvas.height;
+    if (m.b || m.c || !m.a || m.a !== m.d) { g.drawImage(pic, x0, y0, pic.width / k, pic.height / k); return; }
+    // (a square's side in device px, and the sheet's own px where the screen begins)
+    const side = Math.max(24, Math.round(56 * m.a)), ox = -m.e / m.a - x0, oy = -m.f / m.a - y0, cols = Math.ceil(cw / side), rows = Math.ceil(ch / side), lit = this.squares(cols, rows, side / m.a, ox, oy);
+    // (nearly all of it lit, up in the crown: then one whole piece is cheaper than many)
+    let n = 0; for (let i = 0; i < cols * rows; i++) n += lit[i];
+    if (n > cols * rows * 0.68) { g.drawImage(pic, x0, y0, pic.width / k, pic.height / k); return; }
+    g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = dark;
+    for (let y = 0; y < rows; y++) for (let x = 0, e = 0; x < cols; x = e) {
+      const on = lit[y * cols + x]; for (e = x + 1; e < cols && lit[y * cols + e] === on; e++);
+      const X = x * side, Y = y * side, w = Math.min(cw, e * side) - X, h = Math.min(ch, Y + side) - Y;
+      if (!on) { g.fillRect(X, Y, w, h); continue; }
+      g.drawImage(pic, (X / m.a + ox) * k, (Y / m.a + oy) * k, (w / m.a) * k, (h / m.a) * k, X, Y, w, h);
+    }
+    g.restore();
+  }
+}

@@ -120,3 +120,11 @@ test('the last picture is never empty: at every moment of its way back a flower 
   const straight = seen([[r.flowers.at(-1)!.x, r.flowers.at(-1)!.floor - 60]], 380, 822); assert.ok(straight > 1.5, `${straight.toFixed(1)} s with nothing in it`);
   const s = newHome(r); assert.deepEqual([1, 2].map((pad) => sitOf({ pad, calm: s.calm }, false)), [HOME.sit + HOME.patient, HOME.sit + HOME.patient]);
 });
+test('the dark sheet: every square a light touches gets the picture, its rim too, and no other does', async () => {
+  const { DarkSheet } = await import('./homeFlowersArt.ts'), d = new DarkSheet(), on = () => [...d.squares(4, 3, 100).slice(0, 12)].flatMap((q, i) => (q ? [i] : []));
+  assert.deepEqual(on(), []);
+  d.add(110, 110, 180, 190); assert.deepEqual(on(), [5]);
+  // (on the line between two: both; and one that reaches over the picture's edge is cut there)
+  d.clear(); d.add(120, 20, 199, 60); assert.deepEqual(on(), [1, 2]);
+  d.clear(); d.add(-500, 250, 5000, 900); assert.deepEqual(on(), [8, 9, 10, 11]);
+});
