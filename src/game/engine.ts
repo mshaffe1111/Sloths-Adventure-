@@ -6549,7 +6549,8 @@ export class GameEngine {
     if (!door) return;
     this.spawnSparkBurst(this.currentStage.exitTotemX, p.y - 30, '#34d399');
     if (!this.currentStage.shrineQuiet && !this.currentStage.quietDoor) {
-      const own = this.currentStage.doorSays; // (ENG-W6BASKET: a level's own words at its door)
+      const own = this.currentStage.doorSays; // (ENG-W6BASKET: a level's own words at its door; a piece may say them itself)
+      if (own && this.pieces.some((q) => q.saysDoor)) return;
       this.addFloatingText(own ?? SHRINE_LINE[this.currentStage.config.worldIndex] ?? 'Onward.', p.x, p.y - 60, own ? '#fffbe8' : '#34d399');
       // (beside the door, never over it or over him in it: drawPopups)
       { const ft = this.floatingTexts[this.floatingTexts.length - 1], half = gateWidth(this.currentStage.config.worldIndex) / 2 + 8; if (ft) ft.off = { x0: this.currentStage.exitTotemX - half, x1: this.currentStage.exitTotemX + half, top: p.y - GATE_H }; }
