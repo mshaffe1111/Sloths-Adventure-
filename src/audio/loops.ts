@@ -15,6 +15,7 @@
  * Each file holds one period of its stem with a short guard either side (the end of the loop before it, its start after it), so wherever a
  * decoder puts the first sample, the stretch the player loops is exactly one period: no seam.
  */
+import { dropWhenHeld } from './line.ts';
 import { CALM, layerMix, toneCutoff, type MusicState, type Role } from './adaptive.ts';
 
 export type StemName = 'mix' | 'bed' | 'beat' | 'top' | 'drive' | 'shine' | 'dark' | 'boss';
@@ -147,6 +148,8 @@ export class LoopPlayer {
   /** decoded pieces: the one playing and at most one ahead (the phones' memory) */
   private readonly decoded = new Map<string, Promise<Loaded | null>>();
   private ahead: string | null = null;
+  /** the pictures of a level that opens go first: no stem is fetched before this lets it (conductor.ts; line.ts) */
+  line: (() => Promise<void>) | null = null;
   private readonly decoders = new Map<number, BaseAudioContext | null>();
   /** the piece asked for last (a slow load must not start a piece that was asked away in the meantime) */
   private want: string | null = null;
@@ -205,17 +208,20 @@ export class LoopPlayer {
     if (!piece) return Promise.resolve(null);
     job = (async () => {
       const bufs: Loaded['bufs'] = {};
+      await this.line?.();
+      // (a level opens while it is still coming: its pictures take the line, and this piece is asked for again when it is wanted)
+      const stop = new AbortController(), isIn = this.line ? dropWhenHeld(() => stop.abort()) : null;
       await Promise.all(
         (Object.entries(piece.stems) as Array<[StemName, string]>).map(async ([stem, file]) => {
           const url = this.source(file);
           if (!url) throw new Error('missing stem ' + file);
-          const res = await fetch(url);
+          const res = await fetch(url, { signal: stop.signal });
           if (!res.ok) throw new Error(`${file}: ${res.status}`);
           const buf = await this.decode(await res.arrayBuffer(), DECODE_RATE[stem]);
           for (let c = 0; c < buf.numberOfChannels; c++) smoothSeam(buf.getChannelData(c), buf.sampleRate, piece.guard, piece.length);
           bufs[stem] = buf;
         }),
-      );
+      ).finally(() => isIn?.());
       return { id, piece, bufs };
     })().catch(() => {
       this.decoded.delete(id);
@@ -246,10 +252,10 @@ export class LoopPlayer {
       this.release();
       return;
     }
-    const loaded = await this.load(id);
+    const from = this.ctx.currentTime, loaded = await this.load(id);
     if (this.want !== id || !loaded) return;
     if (this.voice?.id === id && !restart) return;
-    const had = !!this.voice;
+    const had = !!this.voice || this.ctx.currentTime - from > 1.5; // (a piece that comes late, on a slow line, fades in: he has stood there in silence)
     this.stopVoice(fade);
     this.voice = this.startVoice(loaded, this.ctx.currentTime + 0.05, had);
     if (this.ahead === id) this.ahead = null;

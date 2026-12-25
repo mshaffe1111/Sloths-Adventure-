@@ -15,6 +15,7 @@
  * Painted 12-24 (ENG-W6MUD, ART-W6; its hour SCOUT-W6's). Easy: the same asks, the channel's gaps narrower, the gentler carvings, and a miss costs the way back only.
  */
 import type { DirectLayout, DirectLevel, Floor, Setting } from './lay.ts';
+import { overDoor } from '../litWord.ts';
 import { CHAIR, CHAIR_MOMENTS, ledgeUp, rowsUp } from '../chairWall.ts';
 
 /** its number till it takes its place in the registry (REL-52's rule: a whole level is 7-5N) */
@@ -92,8 +93,8 @@ function lay73(s: Setting, seed = 1) {
         petals: petals([ten + 500, room], [ten + 560, room]),
         // (THE SNAIL: "Ten chairs, and not one is for him." On the sill between the two fives, at the foot of the shaft's wall: the way on goes straight up past him, nothing moves over him, and a fall ends there unhurt)
         finds: [{ x: ten + W + 14, floor: T0, id: 'w7_snail' }],
-        // (the great voice's third word, as he steps off his own chair)
-        words: [{ word: 'STEP.', x: ten + 584, y: room - 160, near: 150 }],
+        // (the great voice's third word, on the lintel of the last door)
+        words: [overDoor('STEP.', ten + 860, room)],
         // (three columns behind him carry the roof over his last door, and two of them this slab: nothing of stone hangs in the air; none at the roof's left end, where he comes down on his own chair. ENG-W6MUD, DIRECT-61; oldHouse.ts)
         houses: [{ x0: ten + 534, x1: ten + 955, y0: room - 300, y1: room - 300, legs: [ten + 534, ten + 634, ten + 955], foot: room }],
         // (only for one who can't find it: three wrong ones)

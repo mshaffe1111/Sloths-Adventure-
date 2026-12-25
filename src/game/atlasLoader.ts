@@ -15,7 +15,7 @@ export function trackAtlas(img: HTMLImageElement, url: string, onReady: () => vo
   const t0 = typeof performance !== 'undefined' ? performance.now() : 0;
   const entry: Held | null = forget ? { img, forget, gone: false, url } : null;
   if (entry) held.add(entry);
-  const sheet: Sheet = { img, ready: false, warm: false, waiters: [] };
+  const sheet: Sheet = { img, ready: false, warm: false, waiters: [], again: () => { if (entry) held.delete(entry); onFail(); } };
   sheets.set(url, sheet);
   const name = url.split('/').pop()?.split('?')[0] ?? '';
   // (sheets load the first time something draws with them: asked for in the middle of a stage, that thing is a stand-in, or nothing,
@@ -29,6 +29,7 @@ export function trackAtlas(img: HTMLImageElement, url: string, onReady: () => vo
     lastSheet.at = performance.now();
     if (recorder.on) recorder.event('sheet', `${lastSheet.name} ${Math.round(performance.now() - t0)}ms`);
     sheet.ready = true;
+    sheet.again = null; // (it would keep the sheet in memory after its frames are cut: 45 MB)
     fails.delete(url);
     sheetEpoch.n++;
     settle(sheet);
@@ -73,6 +74,7 @@ function letGo(h: Held) {
   h.img.onerror = null;
   const sh = sheets.get(h.url);
   if (sh?.img === h.img) dropSheet(h.url, sh);
+  if (h.img.complete === false) h.img.src = ''; // (still on its way: it stops there. `=== false`: a sheet cut small is a canvas by now, keepSmall)
   try {
     h.forget();
   } catch {
@@ -143,6 +145,8 @@ interface Sheet {
   /** drawn once already (warmSheets) */
   warm: boolean;
   waiters: (() => void)[];
+  /** as if it had failed: its module asks again at its next draw */
+  again: (() => void) | null;
 }
 const sheets = new Map<string, Sheet>();
 function settle(s: Sheet) {
@@ -210,6 +214,28 @@ export function warmSheets(urls: readonly string[], ctx: CanvasRenderingContext2
     } catch {
       /* not drawable yet: play draws it as before */
     }
+  }
+  return n;
+}
+
+/** a picture nobody wants any more: if it is still on its way it stops there (a story closed at its first picture went on fetching 6 MB of its cast, and the title card of the level behind it waited for them: DIRECT-63, 12-24) */
+export function stopLoad(im: HTMLImageElement | null | undefined): void {
+  if (!im || im.complete) return;
+  im.onload = im.onerror = null;
+  for (const [u, s] of sheets) if (s.img === im) dropSheet(u, s);
+  im.src = '';
+}
+
+/** the sheets still on their way that `later` names step back: each stops, and its module asks for it again the next time it draws with it (a level opens on a slow line, and the map's petals and sparks stood before its floor: nextFiles.ts) */
+export function putOff(later: (url: string) => boolean): number {
+  let n = 0;
+  for (const [url, s] of [...sheets]) {
+    if (s.ready || s.img.complete !== false || !later(url)) continue;
+    s.img.onload = s.img.onerror = null;
+    dropSheet(url, s);
+    s.img.src = '';
+    s.again?.();
+    n++;
   }
   return n;
 }

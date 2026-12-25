@@ -142,3 +142,20 @@ test('where that roof leads up, up held goes on along it (dugHall.ts, the dead c
     for (const [name, far] of Object.entries(to)) assert.ok(far < -60 && Math.abs(far - to.straight) < 32, `${way} ${w}, ${name}: ${Math.round(far)}, straight ${Math.round(to.straight)}`);
   }
 }));
+test('he hangs from his own roof, the thumb has lifted, and it pushes up again: slowly or quickly, held, it does what the one that never lifted does: along the roof, round its end and up (READ-1, 12-24); down lets him go; a roof that leads up nowhere is let go of by a quick one, as before', () => {
+  const strokes: Record<string, Array<[number, number, number]>> = { 'slow, 60 px in 0.5 s': [[500, 0, -60]], 'quick, 60 px in 0.15 s': [[150, 0, -60]], 'quick, leaning a little': [[150, 12, -60]] };
+  const bad: string[] = [];
+  all(() => {
+    for (const [way, w] of WAYS) for (const [name, pts] of Object.entries(strokes)) {
+      const r = HOLDS[DUGS[1]].make(w), y = r.p.y, e = r.r.e as unknown as { dugHold: DugHold | null }; r.clear(); r.run(600); let off = false, top = y;
+      thumb(r, way, pts, 13000, () => { if (top > y - 60) off ||= !e.dugHold; top = Math.min(top, r.p.y); });
+      if (off || top > y - 60) bad.push(`${way} ${w}, ${name}: ${off ? 'let go' : 'held on'}, up ${Math.round(y - top)}: ${r.words().join(' ')}`);
+    }
+    for (const [way, w] of WAYS) { const r = HOLDS[DUGS[1]].make(w), e = r.r.e as unknown as { dugHold: DugHold | null }; let off = false; r.clear(); r.run(600); thumb(r, way, [[200, 0, 70]], 900, () => { off ||= !e.dugHold; }); if (!off) bad.push(`${way} ${w}: down, and he hangs on`); }
+    // (and so do a flick that leans, and the Jump button)
+    for (const [way, w] of WAYS) for (const d of [1, -1]) { const r = HOLDS[DUGS[1]].make(w), e = r.r.e as unknown as { dugHold: DugHold | null }; let off = false; r.clear(); r.run(600); thumb(r, way, [[90, 60 * d, -60]], 600, () => { off ||= !e.dugHold; }); if (!off) bad.push(`${way} ${w}: a flick up and over (${d}), and he hangs on: ${r.words().join(' ')}`); }
+    for (const w of [390, 844]) { const r = HOLDS[DUGS[1]].make(w), e = r.r.e as unknown as { dugHold: DugHold | null }; let off = false; r.clear(); r.run(600); r.input.triggerTouchUp(0); r.run(300, () => { off ||= !e.dugHold; }); r.input.releaseTouchUp(); if (!off) bad.push(`${w}: the Jump button, and he hangs on`); }
+  });
+  all(() => { for (const [way, w] of [WAYS[0], WAYS[1]]) { const r = HOLDS[DUGS[1]].make(w), e = r.r.e as unknown as { dugHold: DugHold | null }; let off = false; r.clear(); r.run(600); thumb(r, way, [[120, 0, -70]], 600, () => { off ||= !e.dugHold; }); if (!off) bad.push(`${way} ${w}: under a closed roof a quick flick up does not let go`); } }, CLOSED);
+  assert.deepEqual(bad, []);
+});
