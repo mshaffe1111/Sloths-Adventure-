@@ -63,6 +63,8 @@ export class InputEngine {
   public onRope = false;
   /** the engine says he holds a climbable net (net.ts): there a slide climbs any way, across as well as up and down, both at once */
   public onNet = false;
+  /** the engine says he holds a wall of a hall he dug (dugHall.ts): there, and on no tree or vine, a short plain push sideways counts */
+  public onDug = false;
   /** the engine says he stands inside a bush (or fern) a watcher's stretch hides him in: there a slide down hides him even mid-run */
   public inCover = false;
   /** the engine says, every frame: a mega punch can start (it is not cooling down), so a held thumb only announces one that will happen */
