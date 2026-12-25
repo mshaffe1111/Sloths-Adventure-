@@ -247,3 +247,33 @@ Tests 13 of the doors. Real touches on the built page, both ways up: quick 11 s,
 | without the second cat and the last tayra: 6 | 119, 105 (32 + 48 + 36) | 175, 145 (60 + 73 + 40) |
 | and in the first tree twice over is enough | 118, 105 (32 + 45 + 36) | 163, 144 (43 + 72 + 48) |
 The doors add about 20 s to that (11 to 34 s, by who plays). So 138 and 183 s on Normal, about 2:40 between the two. Not built yet.
+
+## 12-24, 10:44 PM: the join, with READ-1's seven (70942893ba4e27769e6e0374c8abf01527618d0c)
+
+"The whole tree": a small tree with two, the middle one with five, the three doors, the crown.
+
+**Not proved, first**
+- Nobody has played it cold. That they knock on his head first is my idea and nobody else's yet: whether it makes a stranger knock back, only a stranger shows.
+- No sound heard, no real phone. The full suite runs on this version as this is written; on the one before it (d060f97f7) it was stopped by its time limit after 3,213 passed, none failed, not finished. Clipcheck on c5696f6f6: PASS, 46 known, none new. Frame time not yet measured.
+
+1. **The nest answers only his push.** It never moves by itself. The bird alone up and nothing tried for 20 s: it lights up and the little ones, eyes open, lean to and fro together, and again every 9 s. One good push has her, wherever she is on her boughs. A bump makes her look up at it, no more. (So late that the night does its work she nods off without it, or a hand that never finds it would stay for good.)
+2. **He rolls them in, from the first on.** It was she who nodded off beside an open bed and dropped into it: 11 of 240 beds in my own games. Now nobody is in bed without his push, but who is so sleepy she goes home by herself; in the first tree not before he has rolled one himself, or it is late.
+3. **The gold rim** stays lit till she is in or up again; for his first one it lights at the first push.
+4. **In bed each keeps her own head:** the cat her pointed ears and stripes, the bird her beak and crest.
+5. **Two who meet yawn, and he walks on.**
+6. **They knock first** (they-knock-first.jpg): in the first tree, till he has bumped once, who strolls over him rears up and stamps; the bough sags down to his head, crumbs fall, and it is the sound of his own knock.
+7. **The middle tree has five:** the second cat, the lone bird and the last tayra are gone. Its four beds are where a bough has no way up (a test found the lowest right one a dead end without).
+8. **The doors** between the middle tree and the crown. Behind her nest the way goes on; and in the crown she wears what she was given (join.jpg).
+
+Found and cured on the way, each would have held a player for good: one flat against the bark by a full bed, whom nobody could get behind; a friend who lay down again and again and so began both their naps anew; a bump that began the bird's last nap again; one on her way to bed bounced back by every bump.
+
+| whole level, doors and all, 48 games each | Normal: middle, longest (line 210) | Easy (line 180) |
+|---|---|---|
+| no thumb delay, only the glass | 153, 167 s | 137, 138 s |
+| thumbs 0.2 s late | 138, 156 s | 123, 138 s |
+| 0.3 s late | 164, 186 s | 144, 158 s |
+| 0.5 s late | 180, 207 s | 157, 172 s |
+
+384 games, none over the line. Real touches: Normal 143 s upright, 110 s sideways, 174 s with thumbs 0.5 s late; Easy 146 s upright.
+The help begins a little earlier than the lead first said: 50 s in a tree, 140 s in all (Easy 42, 115).
+Tests 101 beside the level, 0 fail. Six of them say something else than before, by these orders: the hold, the rim, who goes to bed alone, the nest (three).
