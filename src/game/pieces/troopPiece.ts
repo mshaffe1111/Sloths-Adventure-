@@ -18,6 +18,11 @@ import { LINGERS, TEACH, TROOP, catchNote, caughtBy, eyesOpen, flown, onward, fl
 export interface TroopLog { t: number; what: 'joins' | 'pale' | 'catch' | 'throw' | 'miss' | 'down' | 'asks' | 'back' | 'set'; who: number }
 const BOX = { x0: 0, x1: 0, y0: 0, y1: 0, wide: 1.6 };
 
+/** (in paint) just where his two paws are, for her who has him: in her own turned px */
+const hisPaws = (m: { x: number; y: number }, a: number, h: { x: number; y: number }, off: { x: number; y: number }): [{ x: number; y: number }, { x: number; y: number }] => {
+  const c = Math.cos(a), s = Math.sin(a), at = (e: number) => { const x = h.x + off.x + e * HOLDS * c - m.x, y = h.y + off.y - e * HOLDS * s - m.y; return { x: x * c - y * s, y: x * s + y * c }; }; return [at(-1), at(1)];
+};
+
 export class TroopPiece implements StagePiece {
   readonly kind = 'troop';
   readonly layers: readonly PieceLayer[] = ['world', 'screen'];
@@ -392,7 +397,7 @@ export class TroopPiece implements StagePiece {
       const has = i === this.by, a = has ? this.angle() : i === this.rocks && this.by >= 0 && this.lean < 0.5 ? 0.55 * Math.sin(host.t * 4.2) : 0.05 * Math.sin(host.t * 1.3 + i * 2), up = has ? 1 : this.up[i], open = has || eyesOpen(m, host.t);
       let lx = p.x - m.x, ly = p.y - 60 - (m.y + 78);
       if (has) { const f = throwAt(m, this.phase, this.lean); lx = f.vx; ly = f.vy; if (this.shows >= 0 && this.shows < TEACH.slow * 0.6) { const q = this.row.monkeys[this.rocks]; lx = q.x - m.x; ly = q.y - m.y; } else if (this.kept || this.shows >= 0 || this.shaking >= 0) { lx = p.x - m.x; ly = p.y - m.y; } }
-      drawMonkey(ctx, m, { a, up, open, has, lx, ly, ox: has ? this.off.x : 0, oy: has ? this.off.y : 0, back: m.back, rest: has || this.by >= 0 || this.fly ? 0 : m.first ? 8 : -26, t: host.t, i });
+      drawMonkey(ctx, m, { a, up, open, has, lx, ly, ox: has ? this.off.x : 0, oy: has ? this.off.y : 0, back: m.back, rest: has || this.by >= 0 || this.fly ? 0 : m.first ? 8 : -26, t: host.t, i, ...(paint && has ? { hold: hisPaws(m, a, handsAt(m, a), this.off) } : {}) });
       // (impatient: she looks at him, and shakes him so that it is to be seen)
       if (has && this.shaking >= 0) {
         const h = handsAt(m, a); ctx.save(); ctx.translate(h.x, h.y); ctx.rotate(-a); ctx.strokeStyle = '#f4ead0'; ctx.lineWidth = 6; ctx.lineCap = 'round'; ctx.beginPath();

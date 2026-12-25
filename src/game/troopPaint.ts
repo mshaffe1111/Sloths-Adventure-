@@ -76,20 +76,23 @@ export function paintMonkey(ctx: G, m: Pt, o: MonkeyLook & Grip): void {
   ctx.save(); ctx.translate(m.x + ha * 4 * Math.sin(o.t * 34), m.y + ha * 3 * Math.abs(Math.sin(o.t * 17))); ctx.rotate(-a);
   // (in her own px, her feet at 0, 0: where down is, and how far her weight pulls her out of the straight line)
   const gx = -s, gy = c, give = Math.min(1, Math.abs(s) * 1.1), sag = { x: gx * 9 * give, y: gy * 3 * give }, late = Math.max(-7, Math.min(7, -q.va * 1.5));
-  const hip = { x: sag.x * 0.45, y: 20 + sag.y * 0.3 }, chest = { x: sag.x + late * 0.5, y: 62 + sag.y * 0.6 }, face = { x: sag.x * 1.1 + late, y: 83 + sag.y + (o.has ? 1.5 : 0) + Math.sin(o.t * 1.7 + o.i * 2) * 0.7 };
+  // (what is too far for her arms she does not reach by rubber arms: her feet let go, and she lets herself down by her tail)
+  const to = o.hold ?? handsOf(o), low = o.bare ? 0 : Math.max(0, Math.min(66, (((to[0].y + to[1].y) / 2 - 158) * 0.75))), aside = low ? (low / 66) * Math.max(-26, Math.min(26, ((to[0].x + to[1].x) / 2) * 0.35)) : 0;
+  const hip = { x: sag.x * 0.45 + aside * 0.6, y: 20 + low + sag.y * 0.3 }, chest = { x: sag.x + late * 0.5 + aside, y: 62 + low + sag.y * 0.6 }, face = { x: sag.x * 1.1 + late + aside * 1.15, y: 83 + low + sag.y + (o.has ? 1.5 : 0) + Math.sin(o.t * 1.7 + o.i * 2) * 0.7 };
   // her tail, from the hip, after her
   const d = o.i % 2 ? 1 : -1, ta = q.tail - a + 0.16 * d + 0.1 * Math.sin(o.t * 1.4 + o.i), tx = Math.sin(ta), ty = Math.cos(ta), t0 = { x: hip.x + d * 12, y: hip.y + 6 }, curl = d * (26 + 9 * Math.sin(o.t * 0.9 + o.i * 2.1)) - q.tail * 14;
-  strip(ctx, `tail${pale}`, t0, { x: t0.x + tx * 64 - ty * d * 3, y: t0.y + ty * 64 + tx * d * 3 }, { x: t0.x + tx * 66 + ty * curl, y: t0.y + ty * 66 - tx * curl }, 90, 0.85);
+  if (low > 6) { const w = Math.min(1, (low - 6) / 20), up = { x: d * 20, y: -9 }; strip(ctx, `tail${pale}`, { x: hip.x + d * 7, y: hip.y + 8 }, { x: d * (6 + 26 * w), y: hip.y * 0.45 }, up, 90, 0.9); }
+  else strip(ctx, `tail${pale}`, t0, { x: t0.x + tx * 64 - ty * d * 3, y: t0.y + ty * 64 + tx * d * 3 }, { x: t0.x + tx * 66 + ty * curl, y: t0.y + ty * 66 - tx * curl }, 90, 0.85);
   // her legs: feet stay where they hold
-  for (const e of [-1, 1]) { const f = { x: e * 9, y: -5 }, h = { x: hip.x + e * 8, y: hip.y + 15 }, l = Math.hypot(h.x - f.x, h.y - f.y); put(ctx, `leg${pale}`, f.x, f.y, Math.atan2(h.y - f.y, h.x - f.x) - Math.PI / 2, -e, l / 42); }
+  for (const e of [-1, 1]) { const f = { x: e * (9 + low * 0.1) + aside * 0.5, y: -5 + low * 0.92 }, h = { x: hip.x + e * 8, y: hip.y + 15 }, l = Math.hypot(h.x - f.x, h.y - f.y); put(ctx, `leg${pale}`, f.x, f.y, Math.atan2(h.y - f.y, h.x - f.x) - Math.PI / 2, -e, l / 42); }
   // her arms, from under her head to exactly there
-  const to = o.hold ?? handsOf(o), one = ha === 1, none = ha >= 2, sh = (e: number): Pt => ({ x: chest.x + e * 15, y: chest.y - 7 });
+  const one = ha === 1, none = ha >= 2, sh = (e: number): Pt => ({ x: chest.x + e * 15, y: chest.y - 7 });
   [-1, 1].forEach((e, i) => {
     if (none || (one && e > 0)) { const A = sh(e), C = { x: face.x + e * 11, y: face.y - 14 }; strip(ctx, `arm${pale}`, A, { x: A.x + e * 34, y: A.y + 24 }, C, 88, 0.95, 0); return; }
     const A = sh(e), H = to[i], w = { x: H.x, y: H.y }, dx = w.x - A.x, dy = w.y - A.y, l = Math.hypot(dx, dy) || 1, C = { x: w.x - (dx / l) * 9, y: w.y - (dy / l) * 9 }; strip(ctx, `arm${pale}`, A, elbow(A, C, ARM - 9, e, { x: gx * 5 * give, y: gy * 5 * give }), C, 88);
   });
   // her body over them, bent the same way
-  strip(ctx, `body${pale}`, { x: 0, y: 0 }, { x: hip.x * 1.2, y: 36 }, { x: chest.x, y: chest.y + 4 }, 66);
+  strip(ctx, `body${pale}`, { x: aside * 0.3, y: low }, { x: hip.x * 1.2, y: 36 + low }, { x: chest.x, y: chest.y + 4 }, 66);
   // her face: the eyes behind, the holes over them
   const face0 = ha === 1 ? 'giggle' : ha >= 2 ? 'helpless' : o.up > 0.6 && !o.has ? 'joy' : 'calm', tilt = Math.max(-0.22, Math.min(0.22, -late * 0.02 + (chest.x - hip.x) * -0.012)), n = Math.hypot(o.lx, o.ly) || 1, lx = (o.lx * c - o.ly * s) / n, ly = (o.lx * s + o.ly * c) / n;
   ctx.translate(face.x, face.y); if (tilt) ctx.rotate(tilt);
@@ -125,13 +128,15 @@ export function paintHis(ctx: G, at: Pt, a: number, half: number, t: number, way
   put(ctx, 'hisHead', 0, dn + 1, Math.max(-0.16, Math.min(0.16, -d * 0.5))); ctx.restore();
 }
 /** the old one: he sits, grey in the beard, his mouth shut, and holds up both arms when he may come (`up`) */
-export function paintSitter(ctx: G, x: number, y: number, up: number, look: Pt, t: number, i: number, k = 1): void {
+export function paintSitter(ctx: G, x: number, y: number, up: number, look: Pt, t: number, i: number, k = 1, who: { young?: boolean; asleep?: boolean; pale?: boolean } = {}): void {
+  if (x < seen.x0 - 140 || x > seen.x1 + 140 || y < seen.y0 - 40 || y > seen.y1 + 200) return;
+  const P_ = who.pale ? 'P' : '';
   ctx.save(); ctx.translate(x, y); ctx.scale(k, k); const br = Math.sin(t * 1.5 + i) * 0.7;
-  for (const e of [-1, 1]) { const S = { x: e * 14, y: -38 + br }, H = { x: e * (30 - 4 * up), y: -14 - (84 + 5 * Math.sin(t * 9 + e)) * up }, B = { x: e * (38 + 8 * up), y: -34 - 18 * up }; if (up > 0.04 || e > 0) { strip(ctx, 'arm', S, B, H, 88, 0.95); put(ctx, 'hand', H.x, H.y, Math.atan2(H.y - B.y, H.x - B.x) - Math.PI / 2, e, 1); } }
-  put(ctx, 'sit', 0, 1); ctx.translate(0, -62 + br); ctx.rotate(Math.PI);
-  const n = Math.hypot(look.x, look.y) || 1, lx = -look.x / n, ly = -look.y / n, b = (t + i * 1.9) % 4.3, shut = b < 0.2 ? Math.sin((b / 0.2) * Math.PI) : 0.16;
-  for (const [ex, ey] of EYES.calm) { put(ctx, 'iris', ex, ey); put(ctx, 'pupil', ex + lx * 3.6, ey + ly * 3.6, 0, 0.8, 0.8); put(ctx, 'glint', ex + lx * 3 + 2.4, ey + ly * 3 + 3); put(ctx, 'shade', ex, ey); const p = P.lid, h = p[3] * shut; ctx.save(); ctx.translate(ex, ey); ctx.scale(1 / p[6], 1 / p[6]); ctx.drawImage(im!, p[0], p[1], p[2], p[3], -p[4], p[5] - h, p[2], h); ctx.restore(); }
-  put(ctx, 'calm', 0, 0); ctx.rotate(Math.PI); put(ctx, 'beard', -2, 19); ctx.restore();
+  for (const e of [-1, 1]) { const S = { x: e * 14, y: -38 + br }, H = { x: e * (30 - 4 * up), y: -14 - (84 + 5 * Math.sin(t * 9 + e)) * up }, B = { x: e * (38 + 8 * up), y: -34 - 18 * up }; if (up > 0.04 || e > 0) { strip(ctx, `arm${P_}`, S, B, H, 88, 0.95); put(ctx, `hand${P_}`, H.x, H.y, Math.atan2(H.y - B.y, H.x - B.x) - Math.PI / 2, e, 1); } }
+  put(ctx, `sit${P_}`, 0, 1); ctx.translate(who.asleep ? -4 : 0, (who.asleep ? -56 : -62) + br); if (who.asleep) ctx.rotate(-0.16 + 0.03 * Math.sin(t * 0.8 + i)); ctx.rotate(Math.PI);
+  const n = Math.hypot(look.x, look.y) || 1, lx = -look.x / n, ly = -look.y / n, b = (t + i * 1.9) % 4.3, shut = who.asleep ? 1 : b < 0.2 ? Math.sin((b / 0.2) * Math.PI) : who.young ? 0 : 0.16;
+  for (const [ex, ey] of EYES.calm) { put(ctx, `iris${P_}`, ex, ey); put(ctx, 'pupil', ex + lx * 3.6, ey + ly * 3.6, 0, 0.8, 0.8); put(ctx, 'glint', ex + lx * 3 + 2.4, ey + ly * 3 + 3); put(ctx, 'shade', ex, ey); const p = P[`lid${P_}`], h = p[3] * shut; if (!h) continue; ctx.save(); ctx.translate(ex, ey); ctx.scale(1 / p[6], 1 / p[6]); ctx.drawImage(im!, p[0], p[1], p[2], p[3], -p[4], p[5] - h, p[2], h); ctx.restore(); }
+  put(ctx, `calm${P_}`, 0, 0); if (!who.young) { ctx.rotate(Math.PI); put(ctx, 'beard', -2, 19); } ctx.restore();
 }
 /** the great bough of a chain, and a floor of the wood: the log, whole, one after another, its ends its own */
 export function paintLog(ctx: G, x0: number, x1: number, y: number): void {
