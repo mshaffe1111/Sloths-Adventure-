@@ -35,9 +35,9 @@ export interface DreamRow {
 export const DREAM = {
   /** both thumbs off this long: the very first flower, and from the second on (s). Ruled 12-24 */
   first: 2, then: 1.2, quick: 1, /** on Easy that much longer: time to put a thumb back */ easy: 1.4,
-  /** A THUMB ON THE GLASS: the flower asks. Its ring starts, gets as far as his feet and falls back, again and again, like somebody nodding off and being nudged: how often (s), how far (px); and
-   *  only after `words` s of it, words (ruled 12-24) */
-  asks: { every: 1.5, far: 122, words: 6 },
+  /** A THUMB ON THE GLASS: the flower says it, with its petals, and nothing else is drawn (the lead, 12-24; before, a ring grew out of it and fell back, again and again). They close round him as he takes hold (s), and
+   *  then they open, slowly, and stand open: it is time. Only after `words` s of it, words (ruled 12-24) */
+  asks: { closes: 0.45, shut: 0.75, opens: 0.9, words: 6 },
   /** a thumb back: the other world is in the flower again (s) */
   back: 0.2,
   /** from its head to his feet (px); caught within this far across, up and down */
@@ -63,8 +63,8 @@ export function layDream(r: DreamRow, add: (q: Omit<Platform, 'id'>) => Platform
 export const letGo = (door: number, easy = false): number => (door < DREAM.quick ? DREAM.first : DREAM.then) * (easy ? DREAM.easy : 1);
 /** the count, one step: it runs while no thumb is on, and falls back fast when one is */
 export const count = (c: number, off: boolean, need: number, dt: number): number => (off ? Math.min(need, c + dt) : Math.max(0, c - (need / DREAM.back) * dt));
-/** how far the asking ring is out, t s after he caught it (px) */
-export const asking = (t: number): number => { const u = (t % DREAM.asks.every) / DREAM.asks.every; return DREAM.asks.far * (u < 0.62 ? Math.sin((u / 0.62) * (Math.PI / 2)) : Math.max(0, 1 - ((u - 0.62) / 0.2) ** 2)); };
+/** how open the flower he hangs in is, t s after he took hold: 0, shut round him; 1, it is time */
+export const petals = (t: number): number => { const A = DREAM.asks, u = t < A.closes ? 1 - t / A.closes : Math.max(0, Math.min(1, (t - A.closes - A.shut) / A.opens)); return u * u * (3 - 2 * u); };
 /** the first floor under (x, y) among these */
 export function under(list: readonly Bough[], x: number, y: number): number | null {
   let best: number | null = null;

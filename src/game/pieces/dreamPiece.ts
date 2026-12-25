@@ -6,7 +6,7 @@ import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece
 import type { Platform } from '../types.ts';
 import { sound } from '../audio.ts';
 import { FreshThumb, setBackX } from '../freshThumb.ts';
-import { asking, breathe, count, DREAM, HILL, letGo, TAPIR, under, type Bloom, type Bough, type DreamLaid, type World } from '../dream.ts';
+import { breathe, count, DREAM, HILL, letGo, petals, TAPIR, under, type Bloom, type Bough, type DreamLaid, type World } from '../dream.ts';
 
 type Ctx = CanvasRenderingContext2D;
 /** gray, but each world with a cast of its own: "where am I?" is answered by the whole picture */
@@ -47,6 +47,8 @@ export class DreamPiece implements StagePiece {
 
   /** (8-10, DIRECT-65) whoever owns this piece may say which flower takes him, now; unset, each does */
   may: ((i: number) => boolean) | null = null;
+  /** (the same) how open the flower he hangs in stands, 0 to 1: when it is time is the owner's; unset, dream.ts petals */
+  ripe: number | null = null;
   constructor(readonly row: DreamLaid, host: PieceHost, private readonly out: readonly [number, number], /** the level's door is there only while he is awake */ private readonly doorIs: (there: boolean) => void) {
     this.fresh = new FreshThumb(host);
     if (row.hill) asleep();
@@ -263,6 +265,8 @@ export class DreamPiece implements StagePiece {
     if (host.steer) p.facing = host.steer;
     return true;
   }
+  /** hanging, a thumb on the glass only holds on: it strikes at nothing, and lying still it charges nothing ("MEGA PUNCH!" stood over the first flower). On his feet a tap still pokes the tapir */
+  get takesTap(): (() => void) | undefined { return this.hangs ? () => {} : undefined; }
   respawn(host: PieceHost) { this.hangs = null; this.off = 0; host.player.grips = undefined; }
 
   draw(c: Ctx, layer: PieceLayer, host: PieceHost) {
@@ -278,7 +282,6 @@ export class DreamPiece implements StagePiece {
     // (it reaches the furthest corner just as his hands open: there is never a while with nothing happening)
     const u = this.through(), q = this.hangs && this.row.blooms[this.hangs.i];
     if (q && u > 0) this.ring(c, host, q.x, q.y, 34 + (Math.hypot(Math.max(q.x - v.x, v.x + v.w - q.x), Math.max(q.y - v.y, v.y + v.h - q.y)) - 34) * u ** 1.4, this.to(this.hangs!.i));
-    else if (q) { const r = asking(this.hangs!.t); if (r > 20) this.ring(c, host, q.x, q.y, r, this.to(this.hangs!.i)); }
     this.flowers(c, host, false);
     this.beetle(c, host);
   }
@@ -366,15 +369,25 @@ export class DreamPiece implements StagePiece {
     this.row.blooms.forEach((q: Bloom, i) => {
       if (q.x < v.x - 80 || q.x > v.x + v.w + 80 || q.y < v.y - 200 || q.y > v.y + v.h + 80) return;
       const on = this.hangs?.i === i, u = on ? this.through() : 0, near = !on && Math.abs(host.player.x - q.x) < 260 ? 1 : 0, bend = on ? this.hangs!.bend * 14 : 0, x = q.x + bend, y = q.y;
+      // (he is in it: shut, its petals are a bud round him; open, a skirt over him. His hands off, they are wide, and the other world comes out of it)
+      const o = !on ? 0 : u > 0 ? Math.min(1, 0.6 + u * 2) : this.ripe ?? petals(this.hangs!.t);
       if (!front) {
         c.strokeStyle = '#5f8f5a'; c.lineWidth = 7; c.beginPath(); c.moveTo(q.x, y - 150); c.quadraticCurveTo(q.x, y - 60, x, y); c.stroke();
+        if (on) for (const s of [-0.45, 0, 0.45]) this.petal(c, x, y, s, o, '#d98fb4');
         return;
       }
-      const open = on ? 0.35 + 0.65 * Math.min(1, u * 3) : 0.35 + 0.12 * near * Math.sin(host.t * 4), n = 6;
-      c.fillStyle = on && u > 0 ? '#ffe9a8' : '#f4b7d2';
+      if (on) { for (const s of [-1, 1]) this.petal(c, x, y, s, o, u > 0 ? '#ffe9a8' : '#f4b7d2'); c.fillStyle = '#fff6d8'; c.beginPath(); c.arc(x, y - 4, 9, 0, Math.PI * 2); c.fill(); return; }
+      const open = 0.35 + 0.12 * near * Math.sin(host.t * 4), n = 6;
+      c.fillStyle = '#f4b7d2';
       for (let k = 0; k < n; k++) { const a = Math.PI * (0.08 + (0.84 * k) / (n - 1)), s = 15 + 17 * open; c.beginPath(); c.ellipse(x + Math.cos(a) * s * open, y - 4 + Math.sin(a) * s * 0.5 * open, 9, 19, -(a - Math.PI / 2) * open * -1, 0, Math.PI * 2); c.fill(); }
       c.fillStyle = '#fff6d8'; c.beginPath(); c.arc(x, y - 6, 7, 0, Math.PI * 2); c.fill();
     });
+  }
+  /** one petal of the flower he hangs in, from its head at (x, y); `s` which one, -1 the left to 1 the right; `o` 0 a bud as long as he is, 1 wide open */
+  private petal(c: Ctx, x: number, y: number, s: number, o: number, f: string) {
+    const at = (a: number, b: number) => a + (b - a) * o, tx = x + s * at(20, 96), ty = y + at(118, 30 + 34 * (1 - Math.abs(s))), ox = x + s * at(66, 78), oy = y + at(52, -30), ix = x + s * at(26, 40), iy = y + at(60, 26), w = (1 - Math.abs(s)) * 22;
+    c.fillStyle = f; c.strokeStyle = 'rgba(90, 40, 70, 0.55)'; c.lineWidth = 2.5;
+    c.beginPath(); c.moveTo(x - w * 0.3, y - 6); c.quadraticCurveTo(ox - w, oy, tx, ty); c.quadraticCurveTo(ix + w, iy, x + w * 0.3, y - 2); c.closePath(); c.fill(); c.stroke();
   }
   /** what a tapir dreams of; awake, a thin line where it was */
   private fruit(c: Ctx, host: PieceHost, w: World) {

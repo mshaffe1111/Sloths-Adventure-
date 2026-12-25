@@ -2,7 +2,7 @@
 import './headlessDom.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { asking, count, DREAM, letGo, under } from './dream.ts';
+import { count, DREAM, letGo, petals, under } from './dream.ts';
 import { chairToy } from './direct/chairsToy.ts';
 import { DREAM_TOY, dreamLayout, type DreamWay } from './direct/dreamHarness.ts';
 import type { DreamPiece } from './pieces/dreamPiece.ts';
@@ -12,12 +12,14 @@ function toy(way: DreamWay, setting: 'normal' | 'easy' = 'normal') {
   const sim = chairToy(DREAM_TOY, (s) => dreamLayout(s, way), setting), h = (sim.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((q) => q.kind === 'dream') as unknown as DreamPiece;
   return { sim, h, run: (secs: number, pad: Pad = {}) => { for (let i = 0; i < secs * 30; i++) sim.frame(pad); } };
 }
-test('both thumbs off: 2 s at the very first flower, 1.2 s from the second on; a thumb back, and it all goes back in 0.2 s; the asking ring never passes his feet', () => {
+test('both thumbs off: 2 s at the very first flower, 1.2 s from the second on; a thumb back, and it all goes back in 0.2 s; the flower shuts round him as he takes hold, then opens and stands open, long before any words', () => {
   assert.deepEqual([0, 1, 2, 5].map((n) => letGo(n)), [2, 1.2, 1.2, 1.2]);
   let c = 1.9;
   for (let i = 0; i < 6; i++) c = count(c, false, 2, 1 / 30);
   assert.ok(c < 0.01, `${c}`);
-  for (let t = 0; t < 6; t += 0.05) assert.ok(asking(t) >= 0 && asking(t) <= DREAM.asks.far);
+  const A = DREAM.asks, shut = A.closes + A.shut; let last = 0; assert.ok(petals(A.closes + 0.05) < 0.01 && petals(shut - 0.05) < 0.01);
+  for (let t = shut; t < 12; t += 0.05) { assert.ok(petals(t) >= last && petals(t) <= 1); last = petals(t); }
+  assert.ok(petals(shut + A.opens + 0.01) > 0.999 && shut + A.opens < A.words / 2);
   assert.equal(under([[0, 100, 50], [0, 60, 50], [90, 20, 50]], 20, 30), 60);
 });
 test('the first flower: nobody touches the glass, and he is asleep on a bough that was a line; a thumb on the glass, and he hangs; a flick does not lose him there', () => {

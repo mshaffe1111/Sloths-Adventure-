@@ -117,11 +117,13 @@ export class MonarchPiece implements StagePiece {
     if (this.row.flowers) {
       const D = (this.dreams ??= host.dreamer?.() ?? null);
       // (hanging, only both thumbs off begin to shut them, by the flower's own clock; and she steps first: what he woke at is known now)
-      // (the flower's own "Let go." after 6 s, and its nodding off after 14, are 8-2's: here he holds on because he dares, and it is Dot who tells. One turn of its asking ring back, and nobody sees it)
-      if (D?.hangs && D.world === 'awake' && D.hangs.t > DREAM.asks.words - 0.2) D.hangs.t -= DREAM.asks.every;
+      // (the flower's own "Let go." after 6 s, and its nodding off after 14, are 8-2's: here he holds on because he dares, and it is Dot who tells. Its clock back a little, and nobody sees it: how open it stands is his ripe)
+      if (D?.hangs && D.world === 'awake' && D.hangs.t > DREAM.asks.words - 0.2) D.hangs.t -= 1.5;
       if (D) for (; this.read < D.log.length; this.read++) if (D.log[this.read].what === 'awake') woke = D.log[this.read].at;
     }
     for (const e of m.step(dt, { x: p.x, y: p.y, grounded: p.grounded }, thumb, p.facing as 1 | -1, this.dreams ? { on: this.off, woke, hangs: !!this.dreams.hangs } : undefined)) this.does(e, host);
+    // (round two: the flower opens with Dot's feathers. Shut round him while she is far; at white it stands open: now)
+    if (this.dreams) { const to = this.off ? null : m.mode === 'comes' ? (m.dares({ x: p.x, y: p.y, grounded: p.grounded }) ? 1 : m.up * 0.28) : 0; this.dreams.ripe = to === null ? null : (this.dreams.ripe ?? 0) + (to - (this.dreams.ripe ?? 0)) * Math.min(1, dt * 7); }
     this.touches(dt, p); if (p.grounded || !this.foot) this.foot = p.y;
     if (this.r3?.tells) { this.r3.tells = false; this.say(DOT_SAYS.first, 3); }
     this.flicks(p, host.t);
