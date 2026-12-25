@@ -7,7 +7,7 @@ Nothing was bought or made for this. The stills are the gray toy (70942893ba4e27
 - `paint.py` writes the script that paints the page; `sheet.py` makes the sheet (it needs the folder that `lids.py` of ENG-W6HERD writes: branch t-eng-w6herd, reference/art/w8-sleepers).
 
 ## Who they are
-The same three as in gray, all ours from World 1 on: **tayra, ocelot, harpy**. None of them is in 8-7. The nest at the top holds **8-7's own seven** (ENG-W6HERD's, painted already); the one he carries up through the doors is the smallest of them, the pangolin pup.
+The same three as in gray, all ours from World 1 on: **tayra, ocelot, harpy**. None of them is in 8-7. My proposal for the nest at the top: **8-7's own seven** (ENG-W6HERD's, painted already); the one he carries up through the doors is "the smallest of the seven" (tiptoe.ts). My proposal: the pangolin pup. In gray they are still seven plain heads; the lead decides.
 
 ## Ours, $0
 Tree, bark, boughs, log, hollows, moss in the beds, crown of leaves, night and moon, ground, nest. Tayra: strolls, up on her hind legs, curled asleep. Ocelot: strolls, on her back. Harpy: strolls, stamps. All of 8-7's seven.
