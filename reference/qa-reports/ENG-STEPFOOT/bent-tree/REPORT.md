@@ -47,3 +47,9 @@ Commit f78fb04a75b83fde21f58d0b039d762f5b1dff5d. Six trees; the old one is the f
 
 Commit 7d93dde1e724519234eee8e67c1a3e79c069e1e6, on the page's switch: "The cough", "Short, short, long". The start of the page is the six trees, as f78fb04a7 (which is untouched). Runs: three-thumbs-cough.txt; pictures: cough-upright.jpg, cough-sideways.jpg; sounds: the-whole-cough.mp3, short-short-long.mp3 (rendered by the game's own code; nobody has listened yet).
 At first the thumb that never stops could not get out of "short, short, long" in 300 s: set back a tree at every miss. The stake now ends at the third miss on a tree; it is home in 40 to 62 s there, and in 83 to 158 s with the cough before it.
+
+# The row of three old trees, and the still tree with the smoke's table
+
+Commit 0822c8f67c5e730c0d90c7627bb0fc1c4caaede8, on the page's switch: "Three old trees" (and the still one after them), "The still tree". Runs: three-thumbs-row.txt; pictures: smoke-table.jpg, smoke-table-and-row-upright.jpg and -sideways.jpg.
+Whom he grows fond of, and the answer: the sloth of smoke gets up and gives him its chair: the visitor it was dreamt for has come.
+The late and the child's thumb go through the row without a miss, but by accident: they pull in the middle of one breath, miss its height, and hold on till the next. So their runs do not say whether the row is read.
