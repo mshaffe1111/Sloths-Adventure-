@@ -3,6 +3,13 @@
 On Matt's phone: the fifth hash, 7:16 PM, code `2a9d450144951fb69a2edbb18e5c0d0ad9dd1605` on t-eng-swim. The section just below is newer and not on his phone. Page: `python3 tools/testlink/build.py --toy w86`. It opens on the PLAIN GRAY SKETCH (no paint, no bar, no hearts); the switch has six empty waves, landing alone, on and on, and the whole flight on the painted wood for the workshop.
 Pictures: `last-bed.webp` (from the last crest to the end, both ways up), `dips-sideways.webp` (the two dips with sleepers, the phone turned), `sketch-upright.webp`, `sketch-sideways.webp`, `whole-upright.webp` (painted, the big shadow still a butterfly in it), `parachute.jpg`. Numbers: `hands.txt`.
 
+## The leaf was invisible on the toy's page (10:24 PM)
+W8-PITCH-2 on 4bc51e8cd: only the two stems of the leaf were drawn. My miss: I had looked at the workshop's page and not at the built one.
+- **Why:** a toy's page leaves out every picture that is not on its list and puts one empty pixel in its place. ART-W6's leaf (`w8/canopy.webp`) is drawn in the gray flights too, since 4bc51e8cd, and `w8/` was not on the list.
+- **Cured:** all of `w8/` is on w86's list. CHECKED on the built page, both ways up, sailing and diving.
+- **It cannot vanish silently again:** each empty pixel carries the name of its picture now, and `build.py --toy` opens the page it has built, goes through every entry of its switch both ways up, and FAILS with the names of the pictures the toy draws and does not have (`tools/testlink/blanks.mjs`, about 50 s). On the code before the cure it fails with `w8/canopy.webp`, in six entries.
+- It counts for every toy's page, not only this one. Tried on w86 only.
+
 ## The leaf in his paws, her shadow behind him, ART-W6's leaf, window and breath (10:13 PM)
 31c10561d joined (it holds b01992a5d). Pictures: `leaf-in-his-paws.webp`, `ending.webp` (new), `quiet-place-painted.webp`.
 - **He never lets go of the leaf, and it is never on his back** (Matt: "more like a parachute and not strapped to its back"). It shuts over his head, and he dives after it, both paws on it, point first. ART-W6 and I had built the same thing at the same time; theirs is in, gray and painted, with their leaf.
