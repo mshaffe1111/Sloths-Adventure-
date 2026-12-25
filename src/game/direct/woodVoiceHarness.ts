@@ -1,6 +1,6 @@
 /**
- * WHOEVER SPEAKS, EVERYBODY COMES: 8-9 as a gray toy (ENG-W6BASKET; the lead's picks for World 8, 12-24): `window.__play('8-98')` or `?fixture=wood`, DEV only; in no world's list. A toy HARNESS
- * (generalitycheck.ts exempts *Harness.ts): it names its id. Three of it: the first look (`?fixture=wood`: A to C with one little one), the whole (`?fixture=woodall`), and the whole with the sleeper (`?fixture=woodsleep`). No heart to lose: what is lost is a little one, back to its leaf.
+ * WHOEVER SPEAKS, EVERYBODY COMES: 8-9 as a gray toy (ENG-W6BASKET; the lead's picks for World 8, 12-24): `window.__play('8-97')`, DEV only; in no world's list. A toy HARNESS
+ * (generalitycheck.ts exempts *Harness.ts): it names its id. Two of it: the whole (`?fixture=woodall`), and the whole with the sleeper (`?fixture=woodsleep`). No heart to lose: what is lost is a little one, back to its leaf.
  *   A  HIS CALL: a tap, and the little one runs to where he called, and sits. It never follows
  *   B  SHE SAYS IT IN HER SLEEP, the first time he sits up on something: the moth comes up to that step, sits there and looks silly; the little one runs under it and nothing happens to it. That is the whole law, before it
  *      has cost anything (the lead, 4:19).
@@ -19,7 +19,6 @@
 import type { DirectLayout, Floor, Setting } from './lay.ts';
 import type { WoodRow } from '../woodVoice.ts';
 
-export const WOOD_TOY = '8-98';
 const F = 900, UP = 190, STEP = 95, style = 'moss_stone' as const;
 const thin = (x0: number, x1: number, up: number): Floor => ({ x0, x1, y: F - up, style, thin: 20 });
 /** ONE MOTH'S PLACE, by the moth: the step before its log, the log's roof and the branch that runs on from it, the step down; and under the step and the end of the branch a hollow where the little ones sit safe. His road lies right over theirs, so upright they stay in the picture (the lead, 4:19); and from one place to the next is no further than he is heard, so he never has to call them on the open ground, and never waits for them */
@@ -31,19 +30,12 @@ export const WOOD_ONE = { floor: F, up: F - UP, step: F - STEP, logs: [1420, 217
 const first = (): Floor[] => { const [a, b] = WOOD_ONE.logs, [l, r] = WOOD_ONE.far; return [before(a), roof(a), ...beyond(a), before(b), roof(b), thin(l, r, UP), thin(r + 55, r + 140, STEP)]; };
 const at = (x: number) => ({ x, floor: F });
 export const WOOD_ONE_ROW: WoodRow = { kids: [at(460)], leaves: WOOD_ONE.leaves.map(at), moths: WOOD_ONE.logs.map(at), door: at(WOOD_ONE.door), dreams: [{ x0: 1228, x1: 1312 }, { x0: WOOD_ONE.far[0], x1: WOOD_ONE.far[1], loud: true }], hollows: [1270, 1585, 2020, 2540] };
-export function woodToyLayout(_s: Setting): DirectLayout {
-  return {
-    width: 3420, height: 1400, spawn: at(160), exit: at(3030), gray: true, dotAway: true,
-    beats: [{ name: 'whoever speaks', x0: 0, x1: 3420, woodVoice: WOOD_ONE_ROW, flags: [at(950), at(1850)], floors: [{ x0: 0, x1: 3420, y: F, style }, ...first()] }],
-  };
-}
-
 export const WOOD_ALL_TOY = '8-97';
 /** from the far branch on, `s` px further along: the pair of moths, the bloom's hole, the two doors */
 const rest = (s: number) => ({ pair: [3130 + s, 3420 + s], mid: 3277 + s, out: 3585 + s, hole: [3915 + s, 4105 + s], bloom: 4010 + s, pit: F + 170, last: 4485 + s, width: 4880 + s, leaves: [2790 + s, 3835 + s], flags: [2830 + s, 3850 + s], door: 4255 + s, exit: 4360 + s }) as const;
 type Rest = ReturnType<typeof rest>;
 const rowOf = (W: Rest, more: Pick<WoodRow, 'pillows'> & { asleep?: true; hollows?: number[]; leaves?: number[] } = {}): WoodRow => ({
-  ...WOOD_ONE_ROW, kids: [at(460), { ...at(1780), legs: 1.15 }, { ...at(1836), legs: 0.8, light: true, ...(more.asleep ? { asleep: true } : {}) }], leaves: [...WOOD_ONE_ROW.leaves, ...(more.leaves ?? []).map(at), ...W.leaves.map(at)], moths: [...WOOD_ONE_ROW.moths, ...W.pair.map(at), at(W.last)],
+  ...WOOD_ONE_ROW, kids: [at(460), { ...at(1780), legs: 1.15, later: true }, { ...at(1836), legs: 0.8, light: true, later: true, ...(more.asleep ? { asleep: true } : {}) }], leaves: [...WOOD_ONE_ROW.leaves, ...(more.leaves ?? []).map(at), ...W.leaves.map(at)], moths: [...WOOD_ONE_ROW.moths, ...W.pair.map(at), at(W.last)],
   hollows: [...WOOD_ONE_ROW.hollows!, ...(more.hollows ?? []), W.pair[0] + PLACE.before, W.mid, W.out], ...(more.pillows ? { pillows: more.pillows } : {}), bloom: { x: W.bloom, y: F - 128, hole: W.hole, floor: F }, door: at(W.door), out: W.door + 25,
 });
 const whole = (W: Rest, woodVoice: WoodRow, floors: Floor[] = [], flags: number[] = []): DirectLayout => {
