@@ -176,7 +176,7 @@ export function stem(c: G, x: number, y: number, bx: number, side: Side) {
 export function flower(c: G, x: number, y: number, o: number, big: boolean, warm: number, t: number) {
   S.put(c, warm > 0 ? 'warm' : 'halo', x, y + (big ? 60 : 14), false, big ? 1.5 + 0.5 * warm : 0.62 + 0.05 * Math.sin(t * 1.7), big ? 1 : 0.75);
   if (o <= 0.02) { S.put(c, 'bud', x, y, false, 1); return; }
-  c.save(); c.translate(x, y - 40); c.scale(0.36 + 0.64 * o, 0.7 + 0.3 * o); S.put(c, 'open', 0, 40, false, 1); c.restore();
+  c.save(); c.imageSmoothingQuality = 'high'; /* (its fine outline, small: a lean level draws the big soft things with less) */ c.translate(x, y - 40); c.scale(0.36 + 0.64 * o, 0.7 + 0.3 * o); S.put(c, 'open', 0, 40, false, 1); c.restore();
 }
 export const mango = (c: G, x: number, y: number, side: Side, n: number, t: number) => {
   c.lineWidth = 4.5; c.lineCap = 'round'; c.strokeStyle = side === 'dream' ? 'rgba(214, 200, 246, 0.9)' : 'rgba(150, 126, 176, 0.4)'; c.beginPath(); c.moveTo(x, y - 190); c.quadraticCurveTo(x + 16, y - 90, x + 2, y - 30); c.stroke();
@@ -193,7 +193,7 @@ export function nook(c: G, x: number, y: number, t: number) {
 
 export interface TapirLook { x: number; y: number; face: 1 | -1; /** in which world */ side: Side; t: number; /** curled up so far; and rolled so far (0 to 1); which way it lies after */ curl: number; roll: number; next: 1 | -1; poked: number; warn: number; peeps: boolean; does: 'swims' | 'nose-up' | 'eats' | 'licks' }
 export function tapir(c: G, q: TapirLook) {
-  c.save(); c.translate(q.x, q.y);
+  c.save(); c.imageSmoothingQuality = 'high'; c.translate(q.x, q.y);
   const L = q.face < 0;
   if (q.side === 'dream') { c.translate(0, 7 * Math.sin(q.t * 3)); S.put(c, q.does === 'swims' ? (`swims-${1 + (Math.floor(q.t * 5) % 4)}` as Part) : q.does, 0, 0, L); c.restore(); return; }
   if (q.curl > 0.7 || q.roll > 0) {

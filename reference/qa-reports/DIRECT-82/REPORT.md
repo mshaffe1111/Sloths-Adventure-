@@ -2,12 +2,21 @@
 **No person has played it.** W8-PITCH-2 played the gray level (5c6d893e3, YES) and the paint up to the mountain (a4fd3bd15: hops YES, paint not yet, for dark patches in the rock; they are gone).
 Toy: `python3 tools/testlink/build.py --toy w82`. The paint: `reference/art/w8-blooms/NOTE.md`. $0.
 
+## In its place in the game (3:21 PM ET, 12-25)
+
+- **8-2 is on World 8's list** (a61012fee, one commit), with main 0.10.25 and ENG-W6MUD's e823ab22f under it. Nothing is counted, no clock. Third star: 15 of the 20 petals. The words are the lead's picks; three short lines for who is lost, and for nobody else.
+- **Played to the end card in the real game** by touch, both ways up, Normal: 139 s sideways (14 petals), 143 s upright (16), no falls (`in-the-game.jpg`). Those two still had the first rule for the third star (the firefly counted too).
+- **The stall had a name:** one thumb flicks, the other lands and pushes before the first has lifted: the touch code before 0.10.25 lost that push in 12 of 519 tries, today's in 0 of 240,000. A test in touchGestures.test.ts, red on the old code. Then ten of ten whole plays on the page won (8d02e9995), five Normal and one Easy sideways, three and one upright, 132 to 174 s.
+- **Cheaper to draw** (ENG-LIGHT): drawn lean, and World 8's own sky no longer lies unseen under it, on the page and in the game. The look compared at five places upright: the same to my eye. ENG-LIGHT measures the gain.
+- **What it loads first:** 26 pictures of the old stage's animals and props out, 8 in.
+- NOT CHECKED: a phone, the sounds by ear, the slow gates, the new pictures in the master catalog.
+
 ## Mended after the page went out (2:42 PM ET, 12-25)
 
 - **Before the first flower** a slow thumb that fell beside the last boughs stood there for minutes: the only boughs over it were 170 px up. One is 42 px lower now (128 px, an easy double jump), and a test holds it for every floor there.
 - ART-W6's second mountain (1de4dbfde): kind lashes, uneven folds. The pale strip and the thin black line at the steps of the ground are gone (pack.py `noline`).
 - The world's line at the door is off here (`quietDoor`, a level may say it now, not only the great bird); a test with the switch on and off. Nobody comes past the door any more.
-- **Touch plays:** upright won (162 s, 1 fall); sideways, the same hand, won once (165 s, 3 falls) and once stood still in the tree from 72 s to the end of its 200 s. Whether that is my script's thumb or the game's is being looked into.
+- **Touch plays:** upright won (162 s, 1 fall); sideways, the same hand, won once (165 s, 3 falls) and once stood still in the tree from 72 s to the end of its 200 s. It was the game's old touch code (above).
 
 ## His mountain painted, and the mango waits (2:28 PM ET, 12-25)
 

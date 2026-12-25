@@ -60,8 +60,8 @@ export function level82Layout(s: Setting): DirectLayout {
     trunks: [[FIRST.dx + 6990, FIRST.dy + FOOT[1] - UP - 700, 220, UP + 3000]], mist: one.mist, deep: 640, opens: undefined,
   };
   const r = s === 'easy' ? eased(all) : all, end = r.hill!.wakes, width = end[0] + 1250;
-  return { width, height: 1330 + FIRST.dy + 500, spawn: { x: 180, floor: 1330 + FIRST.dy }, exit: { x: end[0] + 690, floor: end[1] }, gray: 'night', quietDoor: true, beats: [{ name: 'night blooms', x0: 0, x1: width, floors: [], dreams: r, petals: PETALS.map(([x, y]) => ({ x, floor: y + PETAL_UP, n: 1 })), finds: [BELL], flags: FLAGS }] };
+  return { width, height: 1330 + FIRST.dy + 500, spawn: { x: 180, floor: 1330 + FIRST.dy }, exit: { x: end[0] + 690, floor: end[1] }, gray: 'night', lean: true, ownLight: true, quietDoor: true, beats: [{ name: 'night blooms', x0: 0, x1: width, floors: [], dreams: r, petals: PETALS.map(([x, y]) => ({ x, floor: y + PETAL_UP, n: 1 })), finds: [BELL], flags: FLAGS }] };
 }
-/** 8-2 in the game (world8.ts). Its own page draws it as a gray toy; here its piece paints the whole view in both worlds, so nothing of World 8's own sky, leaves or haze is laid under it or over it */
-const placed = (s: Setting): DirectLayout => ({ ...level82Layout(s), gray: undefined, lean: true, ownLight: true });
+/** 8-2 in the game (world8.ts). Its piece paints the whole view in both worlds, so nothing of World 8's own sky, leaves or haze is laid under it or over it (ownLight; and drawn lean: ENG-LIGHT measured both, 12-25) */
+const placed = (s: Setting): DirectLayout => ({ ...level82Layout(s), gray: undefined });
 export const LEVEL_82: DirectLevel = { id: '8-2', layouts: [{ normal: placed('normal'), easy: placed('easy') }] };

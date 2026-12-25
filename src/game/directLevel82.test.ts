@@ -24,8 +24,8 @@ test('nothing is counted, so the door is never locked for something he has not g
 test('the bar at the top goes with him though his door is away while he dreams', () => play(false, (sim, d) => {
   d.hangs = null; sim.stand(180, 4128); sim.wait(0.2); const a = d.far(); sim.stand(9400, 3198); sim.wait(0.2); const b = d.far(); assert.ok(a < 0.05 && b > 0.5 && b < 0.65, `${a} ${b}`);
 }));
-test('the third star is for looking about, never for a run: three in four of the petals, or the firefly on its shelf', () => play(false, (sim, d) => {
+test('the third star is for looking about, never for a run: three in four of the petals, and nothing else', () => play(false, (sim, d) => {
   const P = things(sim).filter((q) => q.type === 'flower'); assert.equal(d.star, false);
   P.slice(0, 14).forEach((q) => { q.collected = true; }); assert.equal(d.star, false); P[14].collected = true; assert.equal(d.star, true);
-  P.forEach((q) => { q.collected = false; }); assert.equal(d.star, false); d.found.add(0); assert.equal(d.star, true);
+  P.forEach((q) => { q.collected = false; }); d.found.add(0); assert.equal(d.star, false, 'the firefly is a gift without a price');
 }));
