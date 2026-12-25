@@ -15,7 +15,7 @@ def line(p, w, soft=.8): m = np.zeros(yy.shape, np.uint8); cv2.polylines(m, [np.
 def stamp(im, x, y, w=None, foot=False, k=1.):
     """a cut picture, its middle at x, its top or foot at y (px of the world), w wide"""
     h = im.shape[0] * w / im.shape[1]; p = im.copy(); p[..., :3] *= p[..., 3:] / 255; p = cv2.resize(p, (round(w * Z), round(h * Z)), interpolation=cv2.INTER_AREA if w * Z < im.shape[1] else cv2.INTER_CUBIC); x0, y0 = round((x - w / 2) * Z), round((y - (h if foot else 0)) * Z); a0, b0 = max(0, -x0), max(0, -y0); p = p[b0:, a0:][:H * Z - max(0, y0), :W * Z - max(0, x0)]; s = np.s_[max(0, y0):max(0, y0) + p.shape[0], max(0, x0):max(0, x0) + p.shape[1]]; a = np.clip(p[..., 3:] / 255, 0, 1) * k; img[s] = img[s] * (1 - a) + np.clip(p[..., :3], 0, 255) * k
-C0, C1, C2 = 118, 246, 356   # (cool to here, hot to here, crust over lava to here, then open lava)
+C0, C1, C2 = 152, 262, 358   # (cool to here, hot to here, crust over lava to here, then open lava)
 # behind: the dawn
 F = A('backdrops/w9dawn-far.webp')[330:1302, 1000:2500, :3]; k = .62; b = cv2.resize(F, None, fx=k * Z / 2, fy=k * Z / 2, interpolation=cv2.INTER_CUBIC); hh = Y * Z + 8 * Z; img[:hh] = b[-hh - 60 * Z:-60 * Z, 300:300 + W * Z]; on((250, 196, 196), ss(60, Y, yy) * (yy < Y + 8) * .45)
 # the rock of all of it: World 9's columns, their light turned a little to violet
@@ -23,12 +23,18 @@ T = A('ground/w9.webp')[0:1024, 0:1024, :3]; q = cv2.remap(T, ((xx * 1.75) % 102
 edge = Y + .9 * np.sin(xx / 19) + .6 * np.sin(xx / 7.3); land = (yy > edge).astype(float); land = nd.gaussian_filter(land, 1.); rock = land * (xx < C1 + 6); on(np.clip(body * deep, 0, 255), rock)
 # --- COOL: the columns' level tops, a pale edge, moss and red flowers, and the shade's blue lying in it
 cool = ss(C0 + 1.2, C0 - 1.2, xx + 1.5 * np.sin(yy / 5)); d = yy - edge
-low = 13.5 + 2.2 * np.sin(xx / 8.) + 1.5 * np.sin(xx / 3.7); tops = cool * land * ss(low + .8, low - .8, d); on(np.array((124, 124, 134.)) * (1 - .016 * np.clip(d, 0, 20) + .10 * noise(8, 1.6, 1) + .05 * noise(2, 1, 4))[..., None], tops)
-on((132, 142, 104), tops * ss(5.5, 2.5, d + 1.2 * noise(5, 3, 9)) * .75)   # (a little moss along its edge)
+low = 13.5 + 2.2 * np.sin(xx / 8.) + 1.5 * np.sin(xx / 3.7); tops = cool * land * ss(low + .8, low - .8, d); on(np.array((158, 152, 154.)) * (1 - .016 * np.clip(d, 0, 20) + .10 * noise(8, 1.6, 1) + .05 * noise(2, 1, 4))[..., None], tops)
+on((122, 152, 72), tops * ss(8.5, 6.5, d + 1.5 * noise(4, 3, 9) + 1.2 * np.sin(xx / 2.3)) * .95); on((168, 194, 102), tops * ss(3, 1.6, d + .6 * np.sin(xx / 1.7)) * .8)   # (a little moss along its edge)
 xb = np.cumsum(np.r_[-14, rng.uniform(17, 34, 8)]); [on((44, 42, 54), line([(x, Y + 3), (x + 1.2, Y + 9), (x - .6, Y + 17)], .9) * tops * .8) for x in xb]; [on((206, 206, 210), line([(x + 1.3, Y + 4), (x + 2.4, Y + 9), (x + .8, Y + 13)], .8) * tops * .45) for x in xb]
 on(INK, np.clip(1.1 - np.abs(d - low) / .7, 0, 1) * cool * land)
-# the shade his tree throws: it goes over top and wall alike, with a clear edge at both its ends
-sx0, sx1 = 17 + d * .10, C0 - 6 - d * .04; inside = ss(sx0 - .7, sx0 + .7, xx) * ss(sx1 + .7, sx1 - .7, xx) * land * ss(46, 20, d + 3 * np.sin(xx / 7.)); on(img * np.array((.56, .74, 1.0)) + np.array((6, 20, 42.)), inside * .9); on((170, 208, 244), (np.clip(1 - np.abs(xx - sx0) / .75, 0, 1) + np.clip(1 - np.abs(xx - sx1) / .75, 0, 1)) * land * ss(20, 14, d) * .85); on((176, 212, 246), inside * ss(2.6, 1.6, d) * .8)
+# the shade his tree throws: the stone and the moss under it are the same, only darker and a little cooler. Its edge is the crown's own outline, clump by clump; small holes of light in it. It lies on the top
+# and hangs hardly 20 px over the wall (a clear blue sheet with a pale edge read as a pool: the lead, 12-25)
+sh = np.zeros(yy.shape); mid_ = 62
+for x, r, h in ((-12, 18, 13), (12, 19, 15), (37, 20, 12), (62, 19, 16), (84, 18, 12), (103, 13, 9)): sh = np.maximum(sh, np.clip((1 - np.hypot((xx - x) / r, (d - 4) / h)) * 14, 0, 1))
+for x, y, a, b in ((8, 5.6, 4.2, 1.5), (27, 9.2, 3., 1.2), (30, 4, 2.2, .9), (47, 6.4, 4.6, 1.5), (58, 10.6, 2.6, 1.1), (73, 4.6, 3.4, 1.2), (84, 8.4, 4.4, 1.5), (99, 6, 2.8, 1.1)): sh = np.minimum(sh, 1 - .92 * np.clip((1 - np.hypot((xx - x) / a, (d - y) / b)) * 4, 0, 1))
+sh = nd.gaussian_filter(sh, 1.1) * land * cool; on(img * np.array((.47, .47, .56)) + np.array((5, 4, 13.)), sh * .92)
+for x, h_ in ((14, 7), (20, 5), (64, 6), (70, 8), (85, 5), (100, 6)):   # (young green in the cool of it)
+    for t in (-.75, -.1, .6): b_ = [(x - 1.1, Y + 2.5), (x + t * h_ * .35 - .9, Y + 1 - h_ * .55), (x + t * h_, Y + 1 - h_ * (1.15 - .3 * abs(t))), (x + t * h_ * .35 + 1., Y + 1.6 - h_ * .5), (x + 1.1, Y + 2.5)]; on((98, 150, 66), poly(b_, .7)); on((36, 60, 36), line(b_, .55, .5) * .9)
 # --- HOT: baked earth, broken in plates
 hot = ss(C0 - 1.2, C0 + 1.2, xx + 1.5 * np.sin(yy / 5)) * ss(C1 + 1.5, C1 - 1.5, xx); DE = 25
 px = np.array([(x + rng.uniform(-9, 9), Y + r * 11 + rng.uniform(-3.4, 3.4) + 1.5) for r in range(-1, 4) for x in np.arange(C0 - 30 + (r % 2) * 13, C1 + 30, 26)]); D = np.stack([np.hypot(xx - a, (yy - c) * 1.75) for a, c in px]); o = np.argsort(D, 0)[:2]; wx, wy = 2.2 * noise(4, 3, 21), 1.2 * noise(4, 2, 22); D = np.stack([np.hypot(xx + wx - a, (yy + wy - c) * 1.9) for a, c in px]); o = np.argsort(D, 0)[:2]; d1, d2 = np.take_along_axis(D, o, 0); gap = (d2 - d1); ci = o[0]
@@ -37,7 +43,7 @@ plate = np.array((226, 172, 130.)) * tone[..., None] * (1.06 - .012 * np.clip(d,
 top = edge - up * (gap > 1.7); hotland = nd.gaussian_filter(((yy > top) & ((yy > edge) | (gap > 1.7))).astype(float), 1.); on(plate, bed * np.maximum(hotland * (yy > edge - 4), 0))
 crack = ss(2.6, 1.3, gap); on((86, 38, 34), bed * crack * (d > -.4)); on((250, 206, 164), bed * ss(2.6, 3.4, gap) * ss(7.5, 4, gap) * (yy < cen[..., 1]) * .75 * hotland); on((166, 98, 74), bed * ss(2.6, 3.6, gap) * ss(11, 4, gap) * (yy > cen[..., 1]) * .6)
 tl = np.where(gap > 1.7, edge - up, edge); fine = plate; [on((150, 92, 70), line([(a_, c_), (a_ + rng.uniform(3, 7), c_ + rng.uniform(-1, 2)), (a_ + rng.uniform(7, 11), c_ + rng.uniform(-1, 3))], .55) * bed * (gap > 4) * .7) for a_, c_ in px + rng.uniform(-4, 2, px.shape) if C0 < a_ < C1]; on(INK, hot * np.clip(1.1 - np.abs(yy - tl) / .62, 0, 1) * (gap > 1.2)); on((120, 58, 48), hot * land * ss(DE - 2, DE + 5, d + 2.4 * np.sin(xx / 6.)) * ss(DE + 20, DE + 4, d) * .38)
-for x in (C0 + 20, C0 + 52, C0 + 86, C0 + 112):   # (the air trembles)
+for x in (C0 + 12, C0 + 74, C0 + 96):   # (the air trembles)
     for s_, h_ in ((0, 34), (7, 46), (14, 30)): on((255, 246, 232), line([(x + s_ + 2.6 * math.sin(t / 6. + s_), Y - 9 - t) for t in np.arange(0, h_, 1.)], 1.3) * .62 * np.sin(np.clip((Y - 9 - yy) / h_, 0, 1) * math.pi))
 # --- LAVA, smooth and bright, its running part on top
 lv = ss(C1 - 1, C1 + 1, xx) * (yy > Y + 9 + 1.2 * np.sin(xx / 9)); lt = Y + 9 + 1.2 * np.sin(xx / 9); q = yy - lt; n = noise(16, 1.8, 7) * .8 + noise(6, 1., 8) * .35 + .9 * np.sin(xx / 21 + q / 5)
@@ -52,7 +58,9 @@ wide = C2 - C1 + 10; hs = wide * 142 / 560; glow = np.exp(-((yy - (Y + 15)) / 3.
 on(INK, np.clip(1.15 - np.abs(yy - edge) / .62, 0, 1) * (xx < C0))
 on(INK, line([(C1 - .5, Y - 1), (C1 + .5, Y + 40), (C1 - 1, Y + 74), (C1 + 1, H)], 1.4) * (yy > Y + 14))
 P = lambda p: np.asarray(Image.open(p).convert('RGBA')).astype(np.float32)
-fl = A('ground/w9.webp')[2056:2126, 290:560]; stamp(fl, 30, Y + 4.5, 62, True)
-tr = P(wood + '/tree.png'); stamp(tr, 62, Y + 3.5, 196 * .84, True)
-him = Image.open(G + 'hero/hero-story.webp').convert('RGBA').crop((670, 0, 770, 208)); him = him.crop(him.getbbox()); h_ = np.asarray(him).astype(np.float32); print('him', him.size); stamp(h_, 176, Y + 1, 78 * him.width / him.height, True)
+fl = A('ground/w9.webp')[2056:2126, 290:560]; stamp(fl, 135, Y + 4.5, 62, True) if 0 else None
+tr = P(wood + '/tree.png'); stamp(tr, 44, Y + 3.5, 196 * .84, True)
+for x0_, x1_, x, w_, fl_ in ((296, 338, 80, 17, 1), (342, 384, 96, 13, 0)):   # (its own red flowers, open)
+    q_ = A('ground/w9.webp')[2050:2108, x0_:x1_].copy(); sat = q_[..., :3].max(-1) - q_[..., :3].min(-1); q_[..., 3] *= np.where(np.arange(58)[:, None] > 40, np.clip((sat - 26) / 10, 0, 1), 1); q_[..., :3] = np.clip((q_[..., :3] - 60) * 1.3 + 74, 0, 255); stamp(q_[:, ::-1] if fl_ else q_, x, Y + 3, w_, True)
+him = Image.open(G + 'hero/hero-story.webp').convert('RGBA').crop((670, 0, 770, 208)); him = him.crop(him.getbbox()); h_ = np.asarray(him).astype(np.float32); print('him', him.size); stamp(h_, 206, Y + 1, 78 * him.width / him.height, True)
 im = Image.fromarray(np.clip(img, 0, 255).astype(np.uint8)).resize((W * 2, H * 2), Image.LANCZOS); im.save(out + '/strip.png'); g = im.convert('L').convert('RGB'); o = Image.new('RGB', (W * 2, H * 4 + 10), (255, 255, 255)); o.paste(im, (0, 0)); o.paste(g, (0, H * 2 + 10)); o.save(out + '/strip-both.png')
