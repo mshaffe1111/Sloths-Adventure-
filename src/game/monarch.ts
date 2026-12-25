@@ -72,6 +72,8 @@ export interface MonarchRow {
   round?: { normal: readonly number[]; easy: readonly number[] };
   /** the first of her pages this round */
   from: number;
+  /** in paint (pictures/monarchArt.ts); unset, gray. It changes no rule */
+  painted?: boolean;
 }
 /** what his dream is doing, in round two: he dreams (his eyes are shut whatever his thumb does); the flower he has just woken at, this step */
 export interface Dreams { on: boolean; /** he hangs on a flower */ hangs: boolean; woke: number | null }

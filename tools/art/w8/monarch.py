@@ -1,0 +1,93 @@
+"""THE NIGHT-WING MONARCH FROM OUR OWN PAINT (8-10; DIRECT-62): python3 tools/art/w8/monarch.py -> src/assets/w8/monarch.webp + .json (carvedSheet.ts reads it).
+Her body, her face and her folded wings are the sleeping bat we own and never showed (w1to4art/w3-new.webp#bat-asleep); her spread wing and her open eye the fruit bat's of World 8 (w6to10/creatures/fruitbat-fly).
+Dyed to the old Monarch's colours (enemies/monarch-atlas.webp: slate fur, plum wings, a silver ruff); her eyes gold, never red. The moon's light runs along the INSIDE of her edge, from above, once for her
+hanging (`h`) and once upright (`u`). Units: her own px, 360 from her feet to the tips of her ears; (0, 0) is where her feet hold the bough."""
+import json, os
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter
+
+R = os.path.join(os.path.dirname(__file__), '../../..'); A = lambda p: Image.open(os.path.join(R, 'src/assets', p)).convert('RGBA')
+AX, AY = 250.5, 60  # her middle, and where her claws close, in the crop
+src = A('w1to4art/w3-new.webp').crop((624, 0, 1014, 420))
+W, H = 502, 440; bat = Image.new('RGBA', (W, H)); bat.paste(src, (0, 0))
+half = [(250, 121), (237, 109), (224, 93), (227, 88), (222, 77), (224, 60), (216, 54), (207, 55), (199, 57), (190, 66), (192, 76), (203, 91), (206, 101), (200, 120), (193, 143), (196, 152), (210, 163), (202, 180), (196, 200), (193, 230), (194, 250),
+        (183, 256), (190, 283), (205, 311), (197, 320), (192, 338), (196, 356), (190, 362), (183, 376), (180, 400), (185, 420), (201, 419), (216, 407), (227, 393), (238, 401), (250, 406)]
+whole = half + [(2 * AX - x, y) for x, y in reversed(half)]
+
+
+def poly(ps, size, soft=0.7, k=4):
+    m = Image.new('L', (size[0] * k, size[1] * k)); ImageDraw.Draw(m).polygon([(x * k, y * k) for x, y in ps], fill=255)
+    m = m.resize(size, Image.LANCZOS); return m.filter(ImageFilter.GaussianBlur(soft)) if soft else m
+
+
+def mul(im, m):
+    o = im.copy(); o.putalpha(Image.fromarray((np.asarray(im.getchannel('A'), float) * np.asarray(m, float) / 255).astype('uint8'))); return o
+
+
+def dye(im, stops, pink=None):
+    """her own light and dark, in other colours; `pink`: where the ears stay rosy"""
+    a = np.asarray(im, float); lum = (a[..., 0] * .3 + a[..., 1] * .55 + a[..., 2] * .15) / 255; xs = [s[0] for s in stops]
+    out = np.stack([np.interp(lum, xs, [s[1][c] for s in stops]) for c in range(3)] + [a[..., 3]], -1)
+    if pink is not None:
+        rosy = np.clip((a[..., 0] - a[..., 1] - 38) / 30, 0, 1) * np.clip((a[..., 2] - a[..., 1] + 14) / 14, 0, 1) * (np.asarray(pink, float) / 255); q = np.stack([np.interp(lum, [0, .3, .7], c) for c in ((40, 120, 226), (24, 66, 160), (48, 104, 190))], -1)
+        out[..., :3] = out[..., :3] * (1 - rosy[..., None]) + q * rosy[..., None]
+    return Image.fromarray(out.clip(0, 255).astype('uint8'), 'RGBA')
+
+
+FUR = [(0, (12, 12, 30)), (.12, (30, 32, 62)), (.3, (74, 80, 124)), (.45, (118, 128, 176)), (.58, (164, 176, 218)), (.72, (212, 222, 250)), (1, (244, 248, 255))]
+SKIN = [(0, (13, 10, 30)), (.1, (34, 26, 56)), (.16, (58, 45, 86)), (.24, (86, 69, 120)), (.36, (130, 112, 166)), (.6, (190, 172, 226)), (1, (240, 236, 255))]
+
+
+def moon(im, up, deep=7, most=.95):
+    """light along the inside of the edge: from above, and a breath of it all round; no line outside her"""
+    a = np.asarray(im, float); al = a[..., 3] / 255; pad = Image.new('L', (im.width + 40, im.height + 40)); pad.paste(im.getchannel('A'), (20, 20))
+    b = np.asarray(pad.filter(ImageFilter.GaussianBlur(deep / 1.6)), float) / 255; gy, gx = np.gradient(b); g = np.hypot(gx, gy) + 1e-6; ny = (gy / g * (1 if up else -1)); f = b[20:-20, 20:-20]; ny = ny[20:-20, 20:-20]; gx = (gx / g)[20:-20, 20:-20]
+    edge = np.clip((0.9 - f) / .36, 0, 1) * al; side = np.clip(ny * .9 + gx * .35 + .18, 0, 1) * .8 + .16
+    k = (edge * side * most)[..., None]; a[..., :3] = a[..., :3] * (1 - k) + np.array([206, 226, 255.]) * k; return Image.fromarray(a.clip(0, 255).astype('uint8'), 'RGBA')
+
+
+bm = poly(whole, (W, H)); ears = poly([(178, 355), (232, 355), (232, 425), (178, 425)], (W, H), 0); ears.paste(ears.transpose(Image.FLIP_LEFT_RIGHT), (1, 0), ears.transpose(Image.FLIP_LEFT_RIGHT))
+body = dye(mul(bat, bm), FUR, ears)
+# (the silver ruff is hers: a breath more light over it)
+ruff = Image.new('L', (W, H)); ImageDraw.Draw(ruff).ellipse((206, 250, 295, 300), fill=90); ruff = ruff.filter(ImageFilter.GaussianBlur(9)); a = np.asarray(body, float); k = np.asarray(ruff, float)[..., None] / 255; a[..., :3] += (np.array([236, 242, 255.]) - a[..., :3]) * k * .75; body = Image.fromarray(a.clip(0, 255).astype('uint8'), 'RGBA')
+# her folded wing, gone on with under her body, so that it may move
+wing = bat.crop((0, 0, 250, H)); w = np.asarray(wing).copy(); hide = np.asarray(poly(half + [(250, 121)], (250, H), 0)) > 20; near = hide & (np.arange(250)[None, :] < 224) & (np.arange(H)[:, None] > 122) & (np.arange(H)[:, None] < 316)
+w[hide] = 0; w[near] = (40, 28, 30, 255); w[:, 226:] = 0; w[:122, 200:] = 0; w[400:, 178:] = 0; w[:, :100] = 0; wing = Image.fromarray(w, 'RGBA'); wing = dye(wing, SKIN)
+# her spread wing: the fruit bat's near one
+j = json.load(open(os.path.join(R, 'src/assets/w6to10/creatures/fruitbat-fly.json'))); f = j['frames'][j['seq']['fly'][0]]; fly = A('w6to10/creatures/fruitbat-fly-anim.webp').crop((f['x'], f['y'], f['x'] + 250, f['y'] + 230))
+spread = mul(fly, poly([(-2, 12), (30, -2), (90, -2), (140, 20), (152, 27), (150, 14), (166, 14), (173, 40), (196, 72), (216, 92), (232, 105), (226, 122), (209, 119), (188, 132), (165, 149), (158, 141), (150, 130), (120, 108), (104, 120), (97, 114), (80, 80), (44, 66), (40, 40), (20, 24)], fly.size)).crop((0, 0, 234, 152)); spread = dye(spread, SKIN)
+spread = spread.resize((round(234 * 1.3), round(152 * 1.3)), Image.LANCZOS)
+# her open eye, and half shut: the gold ones that look out of the old tree in 8-2 (w8/giant.webp, ART-W6), a little more honey than orange; and paper white is no light of the moon
+g = json.load(open(os.path.join(R, 'src/assets/w8/giant.json'))); G = A('w8/giant.webp')
+
+
+def eye(n):
+    b = g[n]; c = G.crop((b[0] + 31, b[1] + 28, b[0] + 177, b[1] + 174)); a = np.asarray(c, float); warm = np.clip((a[..., 0] - a[..., 2] - 40) / 60, 0, 1)[..., None]
+    a[..., :3] = a[..., :3] * (1 - warm) + (a[..., :3] * np.array([1.0, 1.08, 1.05]) + np.array([12, 18, 14.])) * warm; return Image.fromarray(a.clip(0, 255).astype('uint8'), 'RGBA').resize((74, 74), Image.LANCZOS)
+
+
+# a page: the written sheet of our scroll (items/scroll.webp), its own ragged sides, laid level
+S = A('items/scroll.webp'); page = mul(S, poly([(163, 122), (200, 116), (262, 104), (330, 92), (372, 84), (380, 120), (384, 150), (380, 168), (390, 190), (396, 228), (404, 262), (398, 276), (350, 284), (300, 292), (230, 304), (178, 312), (180, 280), (172, 250), (178, 232), (168, 206), (170, 176), (160, 150)], S.size, 1.1)).rotate(-9.5, Image.BICUBIC, center=(280, 200)).crop((140, 80, 430, 330)); page = page.crop(page.getbbox()); page = page.resize((120, round(120 * page.height / page.width)), Image.LANCZOS)
+q = np.asarray(page, float); q[..., :3] = (q[..., :3] - 128) * 1.12 + 128 + np.array([26, 28, 44]); page = Image.fromarray(q.clip(0, 255).astype('uint8'), 'RGBA')
+# one of Dot's feathers (props/dot-props.webp), standing: folded down it is her own teal, raised it is gold, and white
+F = A('props/dot-props.webp').crop((1055, 529, 1251, 741)).rotate(32, Image.BICUBIC, expand=True); F = F.crop(F.getbbox()); F = F.resize((round(F.width * 170 / F.height), 170), Image.LANCZOS)
+tint = lambda im, c: Image.fromarray(np.concatenate([(np.asarray(im, float)[..., :3] * np.array(c)).clip(0, 255), np.asarray(im, float)[..., 3:]], -1).astype('uint8'), 'RGBA')
+
+parts = {}
+def add(n, im, x, y, s=1.0): b = im.getbbox(); parts[n] = (im.crop(b), (x + b[0]) * s, (y + b[1]) * s, s)
+up = lambda im: im.rotate(180)
+add('body-h', moon(body, True), -AX, -AY); add('body-u', moon(up(body), True), -(W - AX), -(H - AY))
+add('fold-h', moon(wing, True), -AX, -AY); add('fold-u', moon(up(wing), True), -(250 - AX), -(H - AY))
+add('eye', eye('eyes3'), -37, -37); add('half', eye('eyes2'), -37, -37); add('page', page, -page.width / 2, -page.height / 2)
+for n, c in (('plume', (.42, .92, .92)), ('plumeGold', (1.0, .86, .46)), ('plumeWhite', (1.04, 1.04, 1.04))): add(n, tint(F, c), -F.width / 2, -F.height)
+add('spread-u', moon(spread, True), -215 * 1.3, -110 * 1.3); s2 = spread.transpose(Image.FLIP_TOP_BOTTOM); add('spread-h', moon(s2, True), -215 * 1.3, -(152 - 110) * 1.3)
+
+if __name__ == '__main__':
+    x = y = h = 0; at = {}; WID = 1400
+    for n, (im, *_r) in parts.items():
+        if x + im.width > WID: x = 0; y += h + 2; h = 0
+        at[n] = (x, y); x += im.width + 2; h = max(h, im.height)
+    sheet = Image.new('RGBA', (WID, y + h))
+    for n, (im, *_r) in parts.items(): sheet.paste(im, at[n])
+    sheet.save(os.path.join(R, 'src/assets/w8/monarch.webp'), quality=90, method=6, exact=False)
+    json.dump({n: [*at[n], im.width, im.height, round(px, 2), round(py, 2), im.width, im.height] for n, (im, px, py, s) in parts.items()}, open(os.path.join(R, 'src/assets/w8/monarch.json'), 'w')); print({n: im.size for n, (im, *_r) in parts.items()}, sheet.size)
