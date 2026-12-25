@@ -388,3 +388,11 @@ Picture: in-the-game.jpg, the game itself by touch, Normal upright (2:37, 6 peta
 **Not done:** the full suite on this hash (running), clipcheck, frame time since the painting, a real phone, nobody has HEARD the music.
 
 **3:36 PM:** the lead's yes to ec73ff8bcbd44fc1c08b03f903883fac7d4314fd for the join, the star and the late hands' half minute too. The bar by the three doors shot again: the-doors-again.png. Clipcheck and the full suite are running on it.
+
+## 3:57 PM, 12-25: what a hand-made level owes (2a8314d9fd5df668da8bca677306b2c3d8d9ddcf, on top of ec73ff8bcbd44fc1c08b03f903883fac7d4314fd)
+Picture: flags.jpg (start, second tree, back at the flag of the third; 844x390, 932x400, 390x844).
+1. **Two minutes for the quick player: 137 s on Normal, 130 s on Easy** (wayHands.ts '8-8', tools/difficulty/nightTreeHand.ts; 0.23 s late in all, as 8-7's). Of 18 kinds of hand, eight runs each on both settings, the middle run was never under 126 s; single lucky ones went down to 104 s (Easy) and 116 s (Normal).
+2. **Never over 4 s with nothing to do: 2.9 s at the most.** The reader learned one thing (wayMovers.ts nightTree, with its test): by the three doors an ear that goes up while he moves is the deed; and when all are in bed, his own bed is worth watching.
+3. **Two flags,** at the foot of the second and the third tree. Who comes back finds the trees behind him asleep, his petals his, the little one with her three things: played through the engine's own flag. The trees stand nearer to each other for it. `flagsMet`: on a level that "stays", a flag lit up and was never taken.
+4. **The night helps only who has put one to bed in this tree himself, or after 40 s there** (the lead, after DIRECT-57). Counted, 384 games: thumbs up to 0.2 s late none over, 0.3 s 3 of 48 on Easy; 0.5 s: 48 and 36 of 48 (middle 237 and 189 s, longest 276 and 224). All end.
+**Clipcheck: PASS** (on ec73ff8bc; 46 known). Beside the level 110 tests, 0 fail.
