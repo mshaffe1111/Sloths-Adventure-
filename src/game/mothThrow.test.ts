@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { DT, type Pad } from './realPlay.ts';
 import { chairToy } from './direct/chairsToy.ts';
 import { MOTH_TOY, mothLayout } from './direct/mothHarness.ts';
-import { MOTH_LIGHT, THROW, type MothLightPiece } from './pieces/mothLightPiece.ts';
+import { FLICKER, flicker, MOTH_LIGHT, THROW, type MothLightPiece } from './pieces/mothLightPiece.ts';
 
 const toy = () => { const sim = chairToy(MOTH_TOY, (z) => mothLayout('throw', z), 'normal'), big = sim.platforms.filter((q) => q.height > 120).sort((a, b) => a.x - b.x); return { sim, p: sim.p, big, piece: (sim.e.pieces as unknown as MothLightPiece[]).find((q) => q.kind === 'mothLight')! }; };
 /** at gap g he stands `at` px before the edge, throws, and flicks `wait` s after the light is on (under 0: never), the finger off after 0.12 s, with this thumb */
@@ -128,4 +128,9 @@ test('it flickers for its last two seconds, and never goes out while she has him
   z.sim.stand(z.big[0].x + z.big[0].width - 90, z.big[0].y); for (let k = 0; k < 4; k++) z.sim.frame({});
   z.piece.jar = 'hooked'; j.lits[0] = 1; z.piece.m.mode = 'held'; z.piece.has = j.flew = true; z.piece.a = NaN; z.piece.m.x = M.waits.x + 60; z.piece.m.y = M.waits.y; z.p.grounded = false;
   for (let t = 0; t < 6; t += DT) { z.sim.frame({}); assert.ok(z.piece.has && z.piece.jar === 'hooked' && z.piece.lamps.length > 0, `out after ${t.toFixed(1)} s`); }
+});
+test('the flicker is the light\'s own, whatever the level\'s clock says: bright to begin with, dark at least four times, and each time sooner than the last (DIRECT-55)', () => {
+  assert.equal(flicker(99), 1); assert.ok(Math.abs(flicker(FLICKER) - 1) < 1e-9);
+  const dark: number[] = []; for (let u = 0.004, was = 1, falls = true; u < FLICKER; u += 0.004) { const v = flicker(FLICKER - u); if (falls && v > was) { assert.ok(was < 0.3, 'really dark'); dark.push(u); falls = false; } else if (!falls && v < was) falls = true; was = v; }
+  assert.ok(dark.length >= 4, `${dark.length} times`); for (let k = 2; k < dark.length; k++) assert.ok(dark[k] - dark[k - 1] < dark[k - 1] - dark[k - 2], dark.map((z) => z.toFixed(2)).join());
 });

@@ -225,15 +225,15 @@ export class MothLightPiece implements StagePiece {
   }
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
     if (layer === 'world') {
-      this.lamps.forEach((L, k) => { if (!L.jar) { drawLamp(ctx, L.x, L.y, this.lits[k] * (k === this.at ? flicker(this.left, host.t) : 1), host.t); return; } const here = k === this.at; drawHook(ctx, L.x, L.y); drawLamp(ctx, here ? this.jarX || L.jar.x : L.jar.x, here ? this.jarY || L.jar.y : L.jar.y, this.lits[k] * (here ? flicker(this.left, host.t) : 1), host.t, { x: (L.x + L.jar.x) / 2, y: L.y - 640 }); });
+      this.lamps.forEach((L, k) => { if (!L.jar) { drawLamp(ctx, L.x, L.y, this.lits[k] * (k === this.at ? flicker(this.left) : 1), host.t); return; } const here = k === this.at; drawHook(ctx, L.x, L.y); drawLamp(ctx, here ? this.jarX || L.jar.x : L.jar.x, here ? this.jarY || L.jar.y : L.jar.y, this.lits[k] * (here ? flicker(this.left) : 1), host.t, { x: (L.x + L.jar.x) / 2, y: L.y - 640 }); });
       (this.row.petals ?? []).forEach((q, k) => drawPetal(ctx, q.x, q.y, this.got[k], host.t + k, 1.6));
       if (!this.quiet) drawMoth(ctx, this.m, host.t, this.has, this.lit ? this.lamps[Math.min(this.at, this.lamps.length - 1)].x : host.player.x);
     } else if (this.said && this.said.t >= 0) sayWords(ctx, this.said, host, overHer(host, this.m));
   }
 }
-/** its last two seconds a light flickers, faster and faster (0..1) */
-const flicker = (left: number, t: number): number => (left >= FLICKER ? 1 : 0.62 + 0.38 * Math.sin(t * (14 + 6 * (FLICKER - left))));
 export const FLICKER = 2;
+/** its last two seconds (`left`) a light flickers, faster and faster (0..1): by its own time, never the level's (DIRECT-55) */
+export const flicker = (left: number): number => { const u = FLICKER - left; return u <= 0 ? 1 : 0.62 + 0.38 * Math.cos(u * (14 + 3 * u)); };
 /** gray: an empty hook on its string, where a jar belongs */
 function drawHook(ctx: CanvasRenderingContext2D, x: number, y: number): void {
   ctx.save(); ctx.translate(x, y); ctx.strokeStyle = '#6f7a6a'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(0, -58); ctx.lineTo(0, -900); ctx.stroke();

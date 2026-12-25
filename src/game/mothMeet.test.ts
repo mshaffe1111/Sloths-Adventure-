@@ -53,3 +53,11 @@ test('she minds her own business till his hands close, and is not cross yet; pus
   const q = meet(-1, {}, 1.5); assert.equal(q.piece.m.glad, false); assert.equal(q.piece.m.kicks, 0);
   const z = meet(0.6, { right: true }); assert.ok(z.piece.m.kicks > 0); assert.equal(z.piece.hasTheWord(), true);
 });
+test('nowhere in the wood can he stand where its leaves hide him: every floor is the roof itself, or lies a whole Pokey under them; and one plain flick from anywhere on the last root leaves him on one of those (DIRECT-55)', () => {
+  const { sim, W } = toy(), ok = (y: number) => y <= W.roof + 4 || y >= W.roof + 130;
+  for (const q of sim.platforms) if (q.x < W.x1) assert.ok(ok(q.y), `a floor ${(q.y - W.roof).toFixed(0)} px under the roof, at ${q.x}`);
+  for (let x = 1020; x < WAY_IN.out - 14; x += 19) for (const run of [false, true]) {
+    const { sim: s, p, W: V } = toy(); s.stand(x, V.floor - WAY_IN.roots[2][1]);
+    for (let k = 0; k < 70; k++) { s.frame({ right: k > 0 && (run || k > 2), press: k === 3, jump: k >= 3 && k < 8 }); if (k > 8 && p.grounded) assert.ok(ok(p.y), `from ${x}${run ? ', running' : ''}: he stands ${(p.y - V.roof).toFixed(0)} px under the roof`); }
+  }
+});

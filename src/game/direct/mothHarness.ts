@@ -62,24 +62,24 @@ function lightRun(edge: number, F: number, H: number, end: number, L: Lamps = LI
 }
 function lightLayout(L: Lamps & { edge: number } = LIGHT_WAY): DirectLayout {
   const edge = L.edge, F = 1700, H = F + 620, R = lightRun(edge, F, H, MOTH_ROW.look, L);
-  return { width: R.x, height: H, spawn: { x: 200, floor: F }, exit: { x: R.x - 100, floor: R.F }, gray: 'night', fall: 'heart', moths: [R.row], beats: [{ name: 'the bank', x0: 0, x1: R.beats[0].x0, floors: [down(0, edge, F, H)], flags: [{ x: 330, floor: F }] }, ...R.beats] };
+  return { width: R.x, height: H, spawn: { x: 200, floor: F }, exit: { x: R.x - 100, floor: R.F }, gray: 'night', shrineQuiet: true, fall: 'heart', moths: [R.row], beats: [{ name: 'the bank', x0: 0, x1: R.beats[0].x0, floors: [down(0, edge, F, H)], flags: [{ x: 330, floor: F }] }, ...R.beats] };
 }
 function alongLayout(): DirectLayout {
   const A = ALONG_WAY, F = 1300, H = F + 620, R = alongRun(A.edge, F, H, A.end), width = R.b2 + A.end;
-  return { width, height: H, spawn: { x: 200, floor: F }, exit: { x: width - 90, floor: R.F2 }, gray: 'night', fall: 'heart', moths: [R.row],
+  return { width, height: H, spawn: { x: 200, floor: F }, exit: { x: width - 90, floor: R.F2 }, gray: 'night', shrineQuiet: true, fall: 'heart', moths: [R.row],
     beats: [{ name: 'the bank', x0: 0, x1: A.edge + A.first, floors: [down(0, A.edge, F, H)], flags: [{ x: 330, floor: F }] }, ...R.beats] };
 }
-/** THE WAY IN (pieces/mothMeetPiece.ts): a dark wood; three great roots, each a hop higher than the last (from, how high over its floor), solid, so that nobody walks on under them into the dark; the trunk at `out`; up through its leaves; on its roof she sits on her flower, so far before a bank that is
+/** THE WAY IN (pieces/mothMeetPiece.ts): a dark wood; three great roots, each a hop higher than the last (from, how high over its floor), solid, so that nobody walks on under them into the dark; the trunk at `out`, up to the roof itself: nowhere in its leaves can he stand (DIRECT-55); up through its leaves; on its roof she sits on her flower, so far before a bank that is
  *  too high for his own two hops */
 export const WAY_IN = { roots: [[560, 92], [790, 184], [1010, 276]], roof: 412, out: 1230, she: 470, /** so near that who runs on to the bank stands under her */ before: 62, bank: 236, end: 620 } as const;
 function wayRun(F: number, H: number): { beats: Beat[]; row: MothRow; x: number; F: number } {
   const W = WAY_IN, roof = F - W.roof, top = roof - W.bank, sx = W.out + W.she, wall = sx + W.before;
   return { x: wall, F: top, row: { x: sx, y: roof - 120, x1: wall, buds: [], meets: { x0: -200, x1: wall, floor: F, roof, top, light: { x: W.roots[2][0] + 120, y: F - W.roots[2][1] }, goes: { x: wall + 520, y: top - 210 } } },
-    beats: [{ name: 'the wood', x0: 0, x1: wall, floors: [down(0, W.roots[0][0], F, H), ...W.roots.map(([x0, up], k) => down(x0, W.roots[k + 1]?.[0] ?? W.out, F - up, H)), down(W.out, wall, roof + 40, H), { x0: 0, x1: wall, y: roof, style: 'moss_stone', thin: 40 }], flags: [] }] }; // (nothing can be lost in here)
+    beats: [{ name: 'the wood', x0: 0, x1: wall, floors: [down(0, W.roots[0][0], F, H), ...W.roots.map(([x0, up], k) => down(x0, W.roots[k + 1]?.[0] ?? W.out, F - up, H)), down(W.out, wall, roof, H), { x0: 0, x1: wall, y: roof, style: 'moss_stone', thin: 40 }], flags: [] }] }; // (nothing can be lost in here)
 }
 function wayLayout(): DirectLayout {
   const F = 1700, H = F + 400, R = wayRun(F, H), width = R.x + WAY_IN.end;
-  return { width, height: H, spawn: { x: 200, floor: F }, exit: { x: width - 90, floor: R.F }, gray: 'night', fall: 'heart', moths: [R.row], beats: [...R.beats, { name: 'on the bank', x0: R.x, x1: width, floors: [down(R.x, width, R.F, H)], flags: [{ x: R.x + 200, floor: R.F }] }] };
+  return { width, height: H, spawn: { x: 200, floor: F }, exit: { x: width - 90, floor: R.F }, gray: 'night', shrineQuiet: true, fall: 'heart', moths: [R.row], beats: [...R.beats, { name: 'on the bank', x0: R.x, x1: width, floors: [down(R.x, width, R.F, H)], flags: [{ x: R.x + 200, floor: R.F }] }] };
 }
 export function mothLayout(part: MothPart, _s: Setting): DirectLayout {
   if (part === 'way') return wayLayout();
@@ -108,5 +108,5 @@ export function mothLayout(part: MothPart, _s: Setting): DirectLayout {
   const moon = part === 'whole' || part === 'last', width = x + (moon ? GREAT_MOON.sky : 60);
   beats[beats.length - 1].x1 = width;
   return { width, height: H, spawn: { x: 200, floor: F0 }, exit: { x: moon ? width - 120 : x - 60, floor: F }, // (the level's wall stands at it: past the moon)
-    gray: 'night', fall: 'heart', beats, moths, ...(moon ? { endsSelf: true as const, greatMoth: { x: x + GREAT_MOON.off, y: F - GREAT_MOON.up, r: GREAT_MOON.r } } : {}) };
+    gray: 'night', shrineQuiet: true, fall: 'heart', beats, moths, ...(moon ? { endsSelf: true as const, greatMoth: { x: x + GREAT_MOON.off, y: F - GREAT_MOON.up, r: GREAT_MOON.r } } : {}) };
 }
