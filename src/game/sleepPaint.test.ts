@@ -7,6 +7,7 @@ import AT from '../assets/w8/sleepers.json' with { type: 'json' };
 import { layDirect } from './direct/lay.ts';
 import { SLEEP_FROM, SLEEP_TOY, sleepFixture, sleepLayout, sleepPainted, type SleepWay } from './direct/sleepwalkHarness.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
+import { SleepwalkPiece } from './pieces/sleepwalkPiece.ts';
 import { drawBough, stepsOf } from './sleepArt.ts';
 
 const WAYS: SleepWay[] = ['level', 'tree', 'five', 'six', 'ground', 'meet', 'door', 'bridge'];
@@ -30,4 +31,7 @@ test('every part the painter asks for is in the picture, inside it, and as big a
 test('a foot of theirs finds a step all the way up, on every stair', () => {
   for (const l of [...sleepPainted('tree').sleepwalk!.ladders!, ...sleepPainted('level').sleepwalk!.ground!.up!.ladders!]) { const s = stepsOf(l); assert.ok(s.length >= 8); assert.ok(l.y0 - s[0].y < 20 && s.at(-1)!.y - l.y1 < 22); s.slice(1).forEach((q, i) => assert.ok(s[i].y - q.y === 16 && Math.abs(q.x - s[i].x) < 30)); }
   assert.equal(typeof drawBough, 'function');
+});
+test('in the game itself the guide does not send him about while he goes to and fro for them: there are never two of Dot', () => {
+  for (const L of [sleepLayout('tree'), sleepPainted('tree')]) assert.equal(new SleepwalkPiece(L.sleepwalk!, false).helps, true);
 });
