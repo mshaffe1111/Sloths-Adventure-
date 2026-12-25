@@ -12,7 +12,8 @@ import { PHYS } from './physics.ts';
 
 const S = ['normal', 'easy'] as const, F = [{ x0: 0, x1: 4000, y: 0 }], leaf = (x: number, w = 150): CoolRow => ({ kind: 'leaf', x, w, y: 0 });
 const HOT = { hot: true, cool: false, runs: false }, RUN = { ...HOT, runs: true }, COOL = { hot: false, cool: true, runs: false }, AIR = { hot: false, cool: false, runs: true };
-const toy = (s: Setting) => { const sim = chairToy(HEAT_TOY, heatToyLayout, s); return { sim, piece: (sim.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'heat') as unknown as HeatPiece }; };
+// (he can be hurt here: a RealPlay is `safe` unless told, and then no heart is ever lost, whatever happens)
+const toy = (s: Setting) => { const sim = chairToy(HEAT_TOY, heatToyLayout, s); sim.safe = false; sim.p.invincibleTimer = 0; return { sim, piece: (sim.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'heat') as unknown as HeatPiece }; };
 
 test('he gets hot in the time it says, running sooner than standing, on Easy later; in the air neither hotter nor cooler', () => {
   for (const [him, easy, want] of [[RUN, false, HEAT.run], [HOT, false, HEAT.stand], [RUN, true, HEAT.run * HEAT.easy], [HOT, true, HEAT.stand * HEAT.easy]] as const) {

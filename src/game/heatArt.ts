@@ -120,6 +120,20 @@ const OWN = { w: 200, h: 176, x: 100, y: 160, k: 2 } as const;
 let ownCanvas: HTMLCanvasElement | null = null;
 const own = (): HTMLCanvasElement => { if (!ownCanvas) { ownCanvas = document.createElement('canvas'); ownCanvas.width = OWN.w * OWN.k; ownCanvas.height = OWN.h * OWN.k; } return ownCanvas; };
 
+/** him as he is drawn now, whatever he does, with `paint` laid over his own shape only (feet at 0, 0; up is less than 0): mud on him (coatArt.ts). On the one canvas that is always the same */
+export function drawPaintedHim(ctx: G, p: PlayerState, t: number, paint: (g: G) => void): boolean {
+  const c = own(), g = c.getContext('2d')!;
+  g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.clearRect(0, 0, c.width, c.height);
+  g.setTransform(OWN.k, 0, 0, OWN.k, OWN.x * OWN.k, OWN.y * OWN.k);
+  if (!drawHeroSprite(g, { ...p, x: 0, y: 0, drawDx: 0, noShadow: true }, t)) return false;
+  g.setTransform(OWN.k, 0, 0, OWN.k, OWN.x * OWN.k, OWN.y * OWN.k); g.globalCompositeOperation = 'source-atop'; g.globalAlpha = 1;
+  paint(g);
+  g.globalCompositeOperation = 'source-over';
+  const x = p.x + (p.grounded ? p.drawDx ?? 0 : 0);
+  if (p.grounded && !p.noShadow) { ctx.save(); ctx.translate(x, p.y); drawFootDisc(ctx, p, 22 * 1.05 * HERO_SPRITE_SCALE); ctx.restore(); }
+  ctx.drawImage(c, x - OWN.x, p.y - OWN.y, OWN.w, OWN.h);
+  return true;
+}
 /** the hot ground of a view; no heat goes up where something cool lies on it */
 export function drawHot(ctx: G, h: HotRow, t: number, x0: number, x1: number, cools: readonly CoolRow[], said: readonly HotRow[] = []): void {
   const pic = hotTile(), tall = TILE.over + TILE.under, a = ctx.globalAlpha;

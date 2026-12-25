@@ -33,7 +33,7 @@ Laid wrong, the level does not build and says why (heatFaults): no cool place in
 | Easy: never / late / child | 31 / 54 to 56 / 51 to 62 s | 0 / 0 / 0 to 2 |
 
 The lead's ruling (3:27 PM): a child sat 6 to 10 times, too often. Standing time alone changed almost nothing (3 to 7 s: 5 to 10 sits): it was his slow running that sat him down, so running got longer, too. **The price: who only runs now loses 1 s to the heat, where he lost 6.** The test holds the lead's numbers (child 4, late 5).
-Not one heart lost in any play. Built page, a finger on the glass, to the door: upright and sideways, Normal and Easy (49 s; Easy before the last change of numbers); at each of about 500 to 670 looks on hot ground something cool was in the picture.
+Not one heart lost in any play. (**Corrected:** until 3:42 PM the headless thumbs could not be hurt at all, a RealPlay is `safe` unless told, so their "no heart" proved nothing; the finger on the page could be. Since then they can be hurt, and lose none: the same numbers.) Built page, a finger on the glass, to the door: upright and sideways, Normal and Easy (49 s; Easy before the last change of numbers); at each of about 500 to 670 looks on hot ground something cool was in the picture.
 Each cure taken out turns its test red: the slower pace, the sitting, getting up cooler, ending at once.
 
 ## World 9's list
