@@ -235,14 +235,20 @@ export function drawHotHim(ctx: G, p: PlayerState, r: HeatRun, onHot: boolean, t
   }
   return true;
 }
-/** the steam at his feet, his sweat, and the puff as he is cooled; over him */
-export function drawSteam(ctx: G, p: PlayerState, r: HeatRun, onHot: boolean, t: number): void {
+/** the steam at his feet: BEHIND him, it never lies over his paws (the lead, 12-25) */
+export function drawFootSteam(ctx: G, p: PlayerState, r: HeatRun, onHot: boolean, t: number): void {
+  if (!onHot || r.heat <= 0.06) return;
   const a = ctx.globalAlpha, pf = puff();
-  if (onHot && r.heat > 0.06) for (let k = 0; k < 3; k++) {
-    const u = (t * 1.5 + k / 3) % 1, s = 10 + 18 * u;
+  for (let k = 0; k < 4; k++) {
+    const u = (t * 1.5 + k / 4) % 1, s = 12 + 20 * u, w = k % 2 ? 1 : -1;
     ctx.globalAlpha = a * (1 - u) * Math.min(1, 0.35 + r.heat);
-    ctx.drawImage(pf, p.x + (k - 1) * 17 + 4 * Math.sin(t * 5 + k * 2) - s / 2, p.y - 4 - u * 30 - s / 2, s, s);
+    ctx.drawImage(pf, p.x + w * (16 + (k > 1 ? 9 : 0) + 14 * u) - s / 2, p.y - 5 - u * 34 - s / 2, s, s);
   }
+  ctx.globalAlpha = a;
+}
+/** his sweat, and the puff as he is cooled; over him */
+export function drawSteam(ctx: G, p: PlayerState, r: HeatRun, t: number): void {
+  const a = ctx.globalAlpha, pf = puff();
   if (r.heat >= HEAT.slow || r.sits > 0) for (let k = 0; k < 2; k++) {
     const u = (t * 1.7 + k / 2) % 1, w = k ? 1 : -1, low = r.sits > 0 ? 62 : 86;
     ctx.globalAlpha = a * (1 - u);
