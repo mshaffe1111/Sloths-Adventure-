@@ -777,6 +777,8 @@ export class GameEngine {
   /** where the next particle goes once the cap is reached (the oldest is reused) */
   private particleWrap = 0
   private floatingTexts: FloatingText[] = [];
+  /** [ENG-W5F] a flag's word that has still to be said */
+  private flagWord: { x: number; y: number } | null = null;
   /** the stage's exit (its door), as the last update found it: its plate is drawn with the words in play (drawPopups) */
   private exitItemRef: Collectible | undefined;
   /** the exit's door and all the floor it stands on, found once (sanctuaryDoor.ts doorFloor) */
@@ -1121,6 +1123,11 @@ export class GameEngine {
     flag: () => e.checkpoint ?? { x: e.currentStage.spawnX, y: e.currentStage.spawnY },
     flagAt: (x, y) => { e.checkpoint = { x, y }; },
     forgetGround: () => e.ledges?.forget(),
+    glass: () => {
+      // (what a piece that holds him has taken for this frame is on the glass all the same: giveBackThumb)
+      const i = e.input, s = i.state, has = (k: (typeof HELD)[number]) => s[k] || !!(e.thumbTaken & (1 << HELD.indexOf(k)));
+      return { on: i.touchesDown > 0 || has('left') || has('right') || has('up') || has('down') || has('jumpHeld') || s.punchPressed || s.kickPressed, pushes: has('left') ? -1 : has('right') ? 1 : 0, moves: i.moves };
+    },
     get steer(): -1 | 0 | 1 { return e.inputGrace > 0 ? 0 : e.input.state.left ? -1 : e.input.state.right ? 1 : 0; },
     travel: (row) => e.startTravel(row),
     sinceSaid: (text) => { const at = e.proto?.hints.find((h) => h.text === text)?.saidAt; return at === undefined ? Infinity : e.gameTime - at; }, // (ENG-W7DIG)
@@ -4084,12 +4091,14 @@ export class GameEngine {
             // the Android app keeps it, so a run cut off by the phone comes back here (flagResume.ts)
             if (nativeApp()) saveFlag(this.currentStage.config.id, cp.x, cp.y, this.heldRun());
           }
-          this.addFloatingText('CHECKPOINT!', cp.x, cp.y - (cp.post ? 164 : 90), '#fde047'); // [ENG-W5F] (over a post's bloom: the flower landing is the moment)
+          this.flagWord = { x: cp.x, y: cp.y - (cp.post ? 164 : 90) }; // (said below, once no piece speaks) [ENG-W5F] (over a post's bloom: the flower landing is the moment)
           this.spawnSparkBurst(cp.x, cp.y - 40, '#fde047');
           sound.playCheckpoint();
           buzz('checkpoint');
         }
       }
+      // [ENG-W5F] (its word waits for a line of a piece's, and is dropped if he is far on by then)
+      if (this.flagWord && !this.pieces.some((q) => q.hasTheWord?.())) { if (Math.abs(p.x - this.flagWord.x) < 420) this.addFloatingText('CHECKPOINT!', this.flagWord.x, this.flagWord.y, '#fde047'); this.flagWord = null; }
 
     // --- Fragile Platform Decay ---
     for (const plat of this.platforms) {
@@ -8607,7 +8616,7 @@ export class GameEngine {
   /** a splash, painted: the splash crown where he went in, and puffs of spray thrown up out of it */
   /** every word still rising and every burst on the screen ends now (a put-back's cut under the shut iris, respawnAtCheckpoint) */
   private clearScreenFx() {
-    this.floatingTexts.length = 0;
+    this.floatingTexts.length = 0; this.flagWord = null;
     for (const pt of this.particles) this.particlePool.push(pt);
     this.particles.length = 0;
     this.particleWrap = 0;

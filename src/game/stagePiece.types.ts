@@ -185,6 +185,9 @@ export interface PieceHost {
   flagAt?(x: number, y: number): void;
   /** the ground he stood on before now is no place to put him back on (it lies under water) */
   forgetGround?(): void;
+  /** his thumbs as they are, held by a piece or not (freshThumb.ts, dream.ts): `on`, one is on the glass, or a key or button down; the way it pushes; and how many new inputs there have been
+   *  (InputEngine.moves: a new touch, a new way, a flick). Unset: no input */
+  glass?(): { on: boolean; pushes: -1 | 0 | 1; moves: number };
   /** the way his thumb is held now (pieces/turnPiece.ts: pushing on against a wheel), 0 for neither */
   readonly steer?: -1 | 0 | 1;
   /** the picture leaves him, goes this way and comes back; the world is held meanwhile, and any press ends it (lookAlong.ts) */
@@ -264,6 +267,8 @@ export interface StagePiece {
   carries?(): boolean;
   /** (ENG-W7SENTRY) a short moment of this piece's: his thumb does nothing while it lasts, and he stands (they hold the door for him, and he looks back) */
   stops?(): boolean;
+  /** [ENG-W5F] somebody of this piece is saying something, or is about to: a flag's "CHECKPOINT!" waits till it is said (never over a line; READ-1 on 8-5) */
+  hasTheWord?(): boolean;
   /** one fixed step (dt s) */
   step(dt: number, host: PieceHost): void;
   /** it has him on his back: his thumb does nothing for this step, and what he holds is his again after (pieces/copyHandPiece.ts) */

@@ -1,45 +1,76 @@
 /**
- * "WHOEVER WAKES COMES ALONG", PLAYED ON THE BUILT PAGE by real touch events in real time (ENG-W7SENTRY), both ways up:
- *   node tools/testlink/alongplay.mjs <out dir> [--picks Normal,Easy] [--only upright] [--how stops|hops|runs]
- * He wakes the first, takes the dusty one's present, wakes the third, hops the tiles, stops on the firm steps of the last row till both are over (`hops`: he never stops; `runs`: nor hops), and waits at the door.
- * Exit 1 if the door does not open, a friend is missing at the goodbye, or the page does not say how long it took.
+ * 8-5's "BRING HER ALONG" PLAYED ON THE BUILT PAGE, by touch (ENG-W5F; as mothplay.mjs): python3 tools/testlink/build.py --toy w85, then
+ *   node tools/testlink/alongplay.mjs <out dir> [--as knows|hops|leaves] [--take none|there|back] [--wide] [--react 300] [--stays] [--seed 1] [--limit 60] [--shots --every 9]
+ * `--take`: the petal over the first gap: `there`: and lets himself down on the far side (then he has to go back for her); `back`: he glides back to her side. (The one over the last gap comes with a good push.)
+ * `knows`: walks, and pushes her off only far out over the last gap. `hops`: a child who flicks at every edge and every step, goes back for her, and learns nothing. `leaves`: pushes her off once and goes on without her; after his first fall he goes back for her.
  */
-import fs from 'node:fs'; import http from 'node:http'; import path from 'node:path'; import { createRequire } from 'node:module'; import { fileURLToPath } from 'node:url';
+import fs from 'node:fs';
+import http from 'node:http';
+import path from 'node:path';
+import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
 const { chromium } = createRequire(import.meta.url)('playwright');
-const here = path.dirname(fileURLToPath(import.meta.url)), dist = path.join(here, 'dist-toy-along'), out = process.argv[2], arg = (k, d) => { const i = process.argv.indexOf(`--${k}`); return i > 0 ? process.argv[i + 1] : d; };
+const here = path.dirname(fileURLToPath(import.meta.url)), dist = path.join(here, 'dist-toy-w85'), argv = process.argv.slice(2), has = (k) => argv.includes(`--${k}`), arg = (k, d) => (has(k) ? argv[argv.indexOf(`--${k}`) + 1] : d);
+const out = argv[0], react = Number(arg('react', 300)), limit = Number(arg('limit', 90)) * 1000, [W, H] = has('wide') ? [844, 390] : [390, 844], STEP = 17;
 fs.mkdirSync(out, { recursive: true });
-// (the toy build empties the pictures a toy does not keep: his must be in it, or he is a shadow and an arm)
-if (fs.readdirSync(path.join(dist, 'assets')).filter((f) => /^sentry-anim-.*webp$/.test(f) && fs.statSync(path.join(dist, 'assets', f)).size > 50000).length !== 2) { console.log('the sentry\'s two sheets are not in the page'); process.exit(1); }
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2', '.mp3': 'audio/mpeg', '.webm': 'audio/webm' };
-const srv = http.createServer((q, r) => { const f = path.join(dist, decodeURIComponent(q.url.split('?')[0]).replace(/^\/$/, '/index.html')); if (!f.startsWith(dist) || !fs.existsSync(f)) { r.writeHead(404); r.end(); return; } r.writeHead(200, { 'content-type': TYPES[path.extname(f)] ?? 'application/octet-stream' }); fs.createReadStream(f).pipe(r); });
-await new Promise((r) => srv.listen(0, '127.0.0.1', r));
-const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required'] }), only = arg('only', ''); let bad = 0;
-for (const [name, width, height] of [['upright', 390, 844], ['sideways', 844, 390]].filter((q) => !only || q[0] === only)) {
-  const ctx = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }), page = await ctx.newPage(); page.on('pageerror', (e) => { bad++; console.log('page error', e.message.slice(0, 200)); });
-  await page.goto(`http://127.0.0.1:${srv.address().port}/`); await page.waitForFunction(() => window.__toy?.engine?.()?.player?.grounded, null, { timeout: 60000 });
-  // (a touch end names the finger that is lifted)
-  const cdp = await ctx.newCDPSession(page), pts = new Map(), one = (id) => [{ id, x: pts.get(id)[0], y: pts.get(id)[1] }], all = () => [...pts.keys()].flatMap(one);
-  const down = async (id, x, y) => { pts.set(id, [x, y]); await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: all() }); }, move = async (id, x, y) => { pts.set(id, [x, y]); await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: all() }); }, up = async (id) => { if (!pts.has(id)) return; const t = one(id); pts.delete(id); await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: t }); };
-  const L = [width * 0.25, height * 0.78], R = [width * 0.78, height * 0.72], wait = (ms) => page.waitForTimeout(ms), shot = (n) => page.screenshot({ path: path.join(out, `${n}-${name}.jpg`), type: 'jpeg', quality: 86 });
-  const S = () => page.evaluate(() => { const e = window.__toy.engine(), k = e.pieces.find((q) => q.kind === 'sentry'), p = e.player, h = k.hall; return { x: p.x, y: p.y, vx: p.vx, ground: p.grounded, door: h.row.door, open: h.open, through: h.through, count: h.count, tiles: h.tiles.map((c) => [c.x0, c.x1, c.gone]), men: k.men.men.map((m) => ({ x: m.x, phase: m.phase, dust: m.dust, comes: !!m.row.comes, stands: m.stands, gift: m.gift && !m.gift.got ? m.gift.x : null })), log: k.log.map((q) => q.what) }; });
-  let way = 0; const lean = async (d) => { if (d === way) return; if (!d) await up(1); else { if (!pts.has(1)) await down(1, ...L); await move(1, L[0] + 24 * d, L[1]); await move(1, L[0] + 52 * d, L[1]); } way = d; };
-  const how = arg('how', 'stops'), tap = async () => { await down(2, ...R); await wait(50); await up(2); await wait(120); }, flick = async () => { await down(2, ...R); for (const k of [30, 70, 110]) await move(2, R[0], R[1] - k); };
-  const goTo = async (x, hops = true, ms = 30000) => { const t = Date.now(); let q, up2 = 0; while (Date.now() - t < ms) { q = await S(); if (q.through || Math.abs(x - q.x) < 14) break; const d = Math.sign(x - q.x); await lean(d); if (up2 && Date.now() > up2) { await up(2); up2 = 0; } const lip = q.ground && !up2 && ((hops && q.tiles.some(([a, b]) => { const n = d > 0 ? a - q.x : q.x - b; return n < 34 && n > -4; })) || q.y > 820); if (lip) { await flick(); up2 = Date.now() + 380; } await wait(8); } await up(2); await lean(0); await wait(200); return S(); };
-  for (const pick of arg('picks', 'Normal').split(',')) {
-    await page.tap('.ft-chip'); await wait(150); await page.locator('.ft-pick').getByText(pick, { exact: true }).tap(); await wait(600); if (pick === arg('picks', 'Normal').split(',')[0]) await shot('page-start');
-    const until = async (f, ms) => { const t = Date.now(); let q; while (Date.now() - t < ms) { q = await S(); if (f(q)) break; await wait(16); } return q; }, hops = how !== 'runs'; let q = await S(), n = 0;
-    const [one, dusty, two] = [0, 1, 2]; await goTo(q.men[one].x - 40); await tap(); await until((z) => z.men[one].phase === 'moss', 5000); await wait(500); await shot(`${pick}-1-moss`); await until((z) => z.men[one].phase === 'awake', 3000);
-    await goTo(q.men[dusty].x - 40); await tap(); q = await until((z) => z.men[dusty].gift, 5000); await wait(500); await shot(`${pick}-2-present`); if (q.men[dusty].gift) await goTo(q.men[dusty].gift);
-    await goTo(q.men[two].x - 40, hops); await tap(); await until((z) => z.men[two].phase === 'awake', 7000); const door = q.door - 30; let sunk = 0, going = true;
-    const eye = (async () => { for (let k = 0; going && k < 200; k++) { await wait(90); const z = await S(); if (!sunk && z.men.some((m) => m.phase === 'sinks')) { sunk = 1; await wait(350); await shot(`${pick}-3-sand`); await wait(1700); await shot(`${pick}-3-out-of-it`); } } })();
-    if (how === 'stops') for (const [k, c] of q.tiles.slice(3).entries()) { await goTo(c[1] + 90); await until((z) => z.men.filter((m) => m.comes).some((m) => m.x > c[1] + 14), 4000); if (k === 0) await shot(`${pick}-3-one-at-a-time`); await until((z) => z.men.filter((m) => m.comes).every((m) => m.x > c[1] + 14), 5000); }
-    const paid = (async () => { await until((z) => z.log.includes('petal') || z.log.includes('sneezes'), 40000); await wait(330); await shot(`${pick}-4-petal-or-sneeze`); })();
-    await goTo(door, hops); await paid;
-    for (n = 0; n < 5; n++) { q = await until((z) => z.open, 7000); if (q.open) break; await shot(`${pick}-4-one-eye`); const last = q.men.filter((m) => m.comes && !m.stands).sort((a, b) => a.x - b.x)[0]; if (last) { await goTo(last.x + 60); await goTo(door); } }
-    going = false; await eye; await shot(`${pick}-5-both`); await lean(1); q = await until((z) => z.through, 5000); await wait(2500); await shot(`${pick}-6-goodbye`); await lean(0); await wait(2500); await shot(`${pick}-7-end`); q = await S();
-    const kept = await page.evaluate(() => JSON.parse(localStorage.getItem('along-toy-plays') ?? '[]').at(-1)), good = q.open && q.through && q.count === 2 && q.log.includes('goodbye') && !!kept && (await page.locator('.ft-end').count()) === 1; if (!good) bad++;
-    console.log(`${name} ${pick}: ${good ? 'all of it' : 'NOT ALL OF IT ' + JSON.stringify(q)}; written down: ${kept?.lines?.join(' | ')}`); await wait(300);
-  }
-  await ctx.close();
+const TYPE = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.png': 'image/png', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
+const server = http.createServer((q, r) => { const f = path.join(dist, decodeURIComponent(q.url.split('?')[0]).replace(/\/$/, '/index.html')); if (!f.startsWith(dist) || !fs.existsSync(f)) { r.statusCode = 404; r.end(); return; } r.setHeader('content-type', TYPE[path.extname(f)] ?? 'application/octet-stream'); fs.createReadStream(f).pipe(r); });
+await new Promise((ok) => server.listen(0, '127.0.0.1', ok));
+const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required'] });
+const ctx = await browser.newContext({ viewport: { width: W, height: H }, isMobile: true, hasTouch: true, deviceScaleFactor: 1 }), page = await ctx.newPage(), errors = [];
+page.on('pageerror', (e) => errors.push(e.message));
+const T0 = Date.UTC(2026, 0, 1, 12), sleep = (ms) => new Promise((ok) => setTimeout(ok, ms));
+await page.clock.install({ time: T0 }); await page.clock.pauseAt(T0 + 1000);
+await page.goto(arg('url', '') || `http://127.0.0.1:${server.address().port}/index.html`, { timeout: 180000 });
+for (let i = 0; i < 900 && !(await page.evaluate(() => !!window.__toy?.engine?.()?.pieces?.length)); i++) { await page.clock.runFor(100); await sleep(50); }
+for (let i = 0; i < 25; i++) { await page.clock.runFor(100); await sleep(20); }
+await page.evaluate(() => document.querySelector('.ft-chip').click()); await page.clock.runFor(200);
+if (!(await page.evaluate(() => { const b = [...document.querySelectorAll('.ft-pick button')].find((q) => q.textContent.startsWith('New: bring')); b?.click(); return !!b; }))) throw new Error('no such button');
+for (let i = 0; i < 30; i++) { await page.clock.runFor(100); await sleep(20); }
+const see = () => page.evaluate(() => {
+  const e = window.__toy.engine(), p = e.player, q = e.pieces.find((z) => z.kind === 'along'), f = e.platforms.map((z) => [z.x, z.x + z.width, z.y, z.height]);
+  return { x: p.x, y: p.y, vx: p.vx, g: !!p.grounded, has: q.has, t: q.m.t, mx: q.m.x, my: q.m.y, mode: q.m.mode, sits: q.sits, f, petals: (q.m.row.petals ?? []).map((z, k) => ({ ...z, got: q.got[k] > 0 })), log: q.log.map((l) => [l.what, +l.t.toFixed(1), Math.round(l.x), Math.round(l.y)]), done: !!document.querySelector('.ft-again') };
+});
+let r = Number(arg('seed', 1)) * 7919 + 13; const rnd = () => (r = (Math.imul(r, 1664525) + 1013904223) >>> 0) / 4294967296;
+let r2 = Number(arg('seed', 1)) * 104729 + 7; const dice = () => (r2 = (Math.imul(r2, 1664525) + 1013904223) >>> 0) / 4294967296; // (the finger's own dice)
+const cdp = await ctx.newCDPSession(page), T = { x: W * 0.5, y: H * 0.74, home: W * 0.5, down: false }, as = arg('as', 'knows');
+const send = (type) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x: T.x, y: T.y, id: 1 }] });
+let played = 0, shot = 0; const seen = [];
+const wait = async () => { await page.clock.runFor(STEP); played += STEP; const s = await see(); seen.push(s); if (has('shots') && seen.length % Number(arg('every', 9)) === 0 && shot < 170) await page.screenshot({ path: path.join(out, `${String(++shot).padStart(3, '0')}.png`) }); return s; };
+let wrong = 0;
+const lean = async (d) => { /* (deaf after a quick flick, W8-PITCH-1's README: who sees himself go the wrong way lifts his thumb) */ const v = seen.at(-1)?.vx ?? 0; wrong = d && (v * d < -30 || Math.abs(v) < 5) ? wrong + STEP : 0; if (wrong > react + 400) { wrong = 0; await lift(); return; } if (!T.down) { T.down = true; T.x = T.home; T.y = H * 0.74; await send('touchStart'); await wait(); } const to = T.home + 40 * d; const by = to - T.x; if (Math.abs(by) > 2) T.x += Math.sign(by) * Math.min(14, Math.abs(by)); T.x += seen.length % 2 ? 0.5 : -0.5; await send('touchMove'); };
+const lift = async () => { if (T.down) { T.down = false; await send('touchEnd'); await wait(); } };
+const flick = async (d) => { await lift(); T.down = true; T.x = T.home; T.y = H * 0.76; await send('touchStart'); await wait(); if (d) { T.x += 30 * d; await send('touchMove'); await wait(); } for (let k = 0; k < 3; k++) { T.y -= 20; T.x += 2 * d; await send('touchMove'); await wait(); }
+  // (an ordinary flick: the finger is off again 0.1 to 0.25 s after it began, and his leaf stays shut; DIRECT-64. `--stays`: it stays down, and he glides)
+  if (!has('stays')) { for (let ms = 90; ms < 100 + dice() * 150; ms += STEP) await wait(); await lift(); await wait(); await wait(); } };
+const slide = async (d) => { if (!T.down) { T.down = true; T.x = T.home; T.y = H * 0.74; await send('touchStart'); await wait(); } const to = T.home + 64 * d, by = to - T.x; T.x += Math.sign(by) * Math.min(9, Math.abs(by)); await send('touchMove'); };
+const take = arg('take', 'none'), wants = as === 'knows' && take !== 'none', glide = async (d) => { await slide(d); await wait(); };
+let s = await see(), told = 0, home = false, back = false, still = 0, flicked = 0; const late = react / 1000, when = 1.35 + (rnd() - 0.5) * 0.3;
+while (played < limit && !s.done) {
+  s = seen.at(-1) ?? s; const o = seen[Math.max(0, seen.length - 1 - Math.round(react / STEP))] ?? s;
+  for (; told < s.log.length; told++) console.log(`${(played / 1000).toFixed(1).padStart(5)} s  ${s.log[told].join(' ')}`);
+  const big = s.f.filter((q) => q[3] > 120).sort((a, b) => a[0] - b[0]), last = big.at(-1), on = big.find((q) => s.x > q[0] - 12 && s.x < q[1] + 12) ?? null, edge = on ? on[1] - s.x : 0, step = s.f.find((q) => q[3] <= 120), near = step ? step[0] - s.x : 1e9, over = s.has === 'hangs' && s.x > (big.at(-2)?.[1] ?? 0) - 20;
+  still = s.g && Math.abs(s.vx) < 8 ? still + STEP : 0;
+  // (the petal over the first gap: a push early; and then there, or back to her)
+  const P = s.petals, e0 = big[0][1];
+  if (wants && !P[0].got && s.has === 'hangs' && s.x < e0 + 300 && s.x + s.vx * 0.11 > e0 + 62) { await flick(1); home = take !== 'there'; for (let k = 0; k < 28; k++) await wait(); continue; }
+  if (home && !s.g) { await glide(s.x > e0 - 90 ? -1 : 0); continue; }
+  if (home && s.g) { home = false; await lift(); await wait(); continue; }
+  if (over && o.has === 'hangs' && o.t > when - late * 0.5) { await flick(1); continue; }
+  if (s.g && as === 'leaves' && s.has === 'walks' && s.x > big[0][1] - 200 && !flicked) { flicked = 1; await flick(1); as === 'leaves' && await lean(1); continue; }
+  if (s.g && as === 'hops' && s.has === 'walks' && flicked < 3 && ((edge > 0 && edge < 60) || (near > 0 && near < 70))) { flicked++; await flick(1); continue; }
+  // (she is not with him: he goes back to where she hovers, unless he is the one who leaves her; and by himself he hops)
+  if (s.has === 'no' && s.g && !(as === 'leaves' && s.mx < s.x - 30 && !s.log.some((l) => l[0] === 'fell')) && !(on === last)) { if (o.mode !== 'wait') { await lift(); await wait(); continue; } const d = s.mx - s.x; if (Math.abs(d) > 20) { if (d > 0 && ((edge > 0 && edge < 34) || (near > 0 && near < 50))) await flick(1); else if (d < 0 && (still > 250 || (on && s.x - on[0] < 40))) { await flick(-1); back = true; continue; } else { await lean(Math.sign(d)); await wait(); } continue; } await lift(); await wait(); continue; }
+  if (s.has === 'no' && s.g && ((edge > 0 && edge < 34) || (near > 0 && near < 50))) { await flick(1); continue; }
+  if (s.has === 'no' && !s.g && s.mx < s.x - 40 && take === 'there' && s.x < big[1][0] + 60 && s.log.some((l) => l[0] === 'push' && l[2] > e0) && on !== last) { await lean(s.vx < -40 || s.x > e0 + 330 ? -1 : 1); await wait(); continue; }
+  // (in the air on the way back to her: on that way, not the other)
+  if (s.g) back = false;
+  if (back && s.has === 'no') { await lean(-1); await wait(); continue; }
+  if (still > 900) { still = 0; await lift(); await wait(); continue; }
+  await lean(1); await wait();
 }
-await browser.close(); srv.close(); process.exit(bad ? 1 : 0);
+s = await see();
+for (; told < s.log.length; told++) console.log(`${(played / 1000).toFixed(1).padStart(5)} s  ${s.log[told].join(' ')}`);
+const n = (w) => s.log.filter((l) => l[0] === w).length;
+console.log(`along, ${as}, react ${react} ${has('wide') ? 'sideways' : 'upright'}: ${s.done ? 'OVER' : 'NOT over'} in ${(played / 1000).toFixed(1)} s, pushed her off ${n('push')}, fell ${n('fell')}, petals ${s.petals.filter((z) => z.got).length} of ${s.petals.length}${errors.length ? `, ERRORS ${errors[0]}` : ''}`);
+await browser.close(); server.close(); process.exit(s.done && !errors.length ? 0 : 1);
