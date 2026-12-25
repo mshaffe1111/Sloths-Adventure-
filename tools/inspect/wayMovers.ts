@@ -11,7 +11,8 @@ export type Stir = 'deed' | 'watch' | null;
 type Him = { x: number; y: number; vx: number; grounded: boolean };
 type Any = Record<string, never>;
 /** how near a thing must be for him to have to do with it (px); how long before he comes to it a thing on the slide is something to do (s): his eye, and his thumb */
-export const STIRS = { near: 900, slide: 2.2, /** a petal this far to the side of him on it he has to lean over to (m) */ lean: 0.6, /** what he has done counts as done this long (s) */ now: 0.1 } as const;
+export const STIRS = { near: 900, slide: 2.2, /** a petal this far to the side of him on it he has to lean over to (m) */ lean: 0.6, /** what he has done counts as done this long (s) */ now: 0.1, /** an ear so far up has heard him (tiptoe.ts, 0 to 1); a gift is so long on its way and patted down (s) */ hears: 0.05, gift: 2.2 } as const;
+type Doors = { at: number; babe: string; stare: unknown; gifts: readonly number[]; sleepers: ReadonlyArray<{ door: number; ear: number; eye: number }> };
 
 /** by a piece's kind. `dir`: the way his thumb pushes; `on`: the platform he stands on */
 const OF: Record<string, (q: never, p: Him, dir: number, on: number) => Stir> = {
@@ -50,6 +51,15 @@ const OF: Record<string, (q: never, p: Him, dir: number, on: number) => Stir> = 
   // what he did himself comes back to him, or the round he has won gives way to the next
   copyHand: (q: { it: { todo: readonly unknown[] }; fight: { part: string; waves: ReadonlyArray<{ x: number; d: number }> }; said?: { mode: string; knocks: readonly unknown[] } | null }, p) =>
     (q.fight.part === 'three' && q.said?.mode === 'says') || q.fight.waves.some((w) => (p.x - w.x) * w.d > 0 && Math.abs(p.x - w.x) < STIRS.near / 2) ? 'deed' : q.it.todo.length || q.fight.part === 'broken' || q.fight.part === 'after' || (q.fight.part === 'three' && !!q.said?.knocks.length) ? 'watch' : null,
+  // the night tree (nightTree.ts, tiptoe.ts; ENG-W6LIGHTS). By the three doors, the little one on his back: an ear that has heard him goes up while he moves, and he has to stand before it is all the way up, or
+  // an eye is open on him, or he is looked at: that is the deed, as it is under the basket's ears; what a sleeper gives the little one is on its way. In a tree: all of them are in bed, and the last bed is lit
+  // for him (Dot comes, he lies down). Nobody hears him, everybody strolls far off: nothing
+  nightTree: (q: { doors?: { run: Doors } | null; tree?: { calm: number } }, p) => {
+    const t = q.doors?.run; if (!t) return (q.tree?.calm ?? -1) >= 0 ? 'watch' : null;
+    const own = t.sleepers.filter((s) => s.door === t.at); if (t.babe !== 'back') return null;
+    if (t.stare || own.some((s) => s.eye >= 0 || (s.ear > STIRS.hears && Math.abs(p.vx) > 40))) return 'deed';
+    return t.gifts[t.at] >= 0 && t.gifts[t.at] < STIRS.gift ? 'watch' : null;
+  },
   // a carving, before it begins for him and after it is done
   picture: (q: { run?: unknown }) => (q.run ? 'watch' : null),
 };

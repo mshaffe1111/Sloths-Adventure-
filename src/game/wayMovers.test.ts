@@ -53,3 +53,10 @@ test('the last picture of a level that ends by itself is no play; every hand on 
   for (const id of Object.keys(WAY_HANDS)) assert.ok(DIRECT_LEVELS[id], id);
   assert.ok(KNOWN.length >= 10);
 });
+
+test('the night tree (8-8): by the three doors an ear going up while he moves, an open eye, a look are the deed, and the leaf on its way is worth watching; nobody has heard him, he stands, the ear is another door\'s, or he has not got the little one: nothing. In a tree only when all are in bed and the last one is his', () => {
+  const doors = (ear: number, eye = -1, more: object = {}) => ({ kind: 'nightTree', tree: { calm: 2 }, doors: { run: { at: 1, babe: 'back', stare: null, gifts: [9, -1, -1], sleepers: [{ door: 1, ear, eye }, { door: 0, ear: 1, eye: 1 }], ...more } } }), walks = (q: object): Stir => stirs([q as { kind: string }], { ...HIM, vx: 200 }, 1, -1, () => undefined);
+  assert.deepEqual([walks(doors(0.4)), now(doors(0.4)), walks(doors(0)), now(doors(1, 0.3)), now(doors(0, -1, { stare: { t: 1 } })), walks(doors(0.4, -1, { babe: 'lies' })), walks(doors(0.4, -1, { babe: 'nest' }))], ['deed', null, null, 'deed', 'deed', null, null]);
+  assert.deepEqual([now(doors(0, -1, { gifts: [9, 1, -1] })), now(doors(0, -1, { gifts: [9, 5, -1] }))], ['watch', null]);
+  const tree = (calm: number) => ({ kind: 'nightTree', doors: null, tree: { calm } }); assert.deepEqual([walks(tree(-1)), now(tree(-1)), now(tree(0.5))], [null, null, 'watch']);
+});
