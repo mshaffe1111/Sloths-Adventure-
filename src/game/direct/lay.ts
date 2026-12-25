@@ -99,7 +99,9 @@ import { beamFaults, type BeamRow } from '../beam.ts'; // (ENG-W6LIGHTS)
 import type { HouseRow } from '../oldHouse.ts'; // (ENG-W6MUD)
 import { layBeam, type BeamLaid } from '../pieces/beamPiece.ts'; // (ENG-W6LIGHTS)
 import { treeFaults, type NightTreeRow } from '../nightTree.ts'; // (ENG-W6LIGHTS)
-import { layNightTree, type NightTreeLaid } from '../pieces/nightTreePiece.ts'; // (ENG-W6LIGHTS)
+import { layTiptoe } from '../pieces/tiptoePiece.ts'; // (ENG-W6LIGHTS)
+import { tipFaults, type TipRow } from '../tiptoe.ts'; // (ENG-W6LIGHTS)
+import { layNightTree, type NightTreeLaid, TREE_MOMENTS } from '../pieces/nightTreePiece.ts'; // (ENG-W6LIGHTS)
 import { CHAIR_MOMENTS, chairWallFaults, loneChairFaults, type ChairRow, type ChairWallRow, type FallenChairRow } from '../chairWall.ts'; // (ENG-W6LIGHTS)
 import { layChair, layChairWall, layFallenChair, type ChairLaid, type ChairWallLaid, type FallenChairLaid } from '../pieces/chairWallPiece.ts'; // (ENG-W6LIGHTS)
 import { layTwoBodies, TWO as BODIES, twoBodiesFaults, type TwoBodiesLaid, type TwoBodiesRow } from '../twoBodies.ts';
@@ -405,6 +407,7 @@ const MOMENT_NAMERS: ReadonlyArray<(beats: readonly Beat[]) => readonly string[]
   (beats) => beats.flatMap((b) => (b.rollers ?? []).flatMap((r) => (r.edges?.arms ? [wordLit(r.edges.arms.word)] : []))), // the arms have said theirs (stoneArms.ts, ENG-W6HERD)
   sleeperMoments, // the sleeping stones: leaned on from the other side; a whole laugh is over (roller.ts)
   (beats) => (beats.some((b) => b.dug) ? Object.values(DUG_MOMENTS) : []), (beats) => (beats.some((b) => b.pictures?.some((q) => q.kind.startsWith('dig'))) ? [DIG_HELD] : []), (beats) => beats.flatMap((b) => b.faces ?? []).map((_, i) => faceTop(i)), // the hall he dug has fallen; he held a stone up and let go; a face's stone is up (dugHall.ts, pictures/dig.ts, faceStone.ts, ENG-W7DIG)
+  (beats) => (beats.some((b) => b.nightTree) ? Object.values(TREE_MOMENTS) : []), // the tree that won't go to bed (ENG-W6LIGHTS)
   (beats) => (beats.some((b) => b.ceilings?.length) ? Object.values(CEILING_MOMENTS) : []), (beats) => beats.flatMap((b) => b.pictures ?? []).map((_, i) => pictureOpens(i)), // a roof he knocks on: knocked, cracked, down (pieces/ceilingPiece.ts); he is in a carving (pieces/picturePiece.ts, ENG-W7DIG)
   (beats) => waysMoments(beats.flatMap((b) => b.twoWays ?? [])), // (twoWays.ts, ENG-W6MUD)
   (beats) => neighbourMoments(beats), // the neighbours have yawned; the herd sets off, he is over it (neighbours.ts, ENG-W6HERD)
@@ -885,6 +888,8 @@ export interface Beat extends Omit<FeastBeat, 'cloths'>, Omit<RudeBeat, 'cloths'
   houses?: HouseRow[];
   /** (ENG-W6LIGHTS) THE TREE THAT WON'T GO TO BED (nightTree.ts), one screen, one a level. Checked: treeFaults (both ends, a gap on every storey, a hollow each and one for him, 40 px on the lowest phone) */
   nightTree?: NightTreeRow;
+  /** (ENG-W6LIGHTS, a trial) GRANDMOTHER'S FOOTSTEPS with a little one on his back (tiptoe.ts), one screen, one a level. Checked: tipFaults */
+  tiptoe?: TipRow;
   /** THE STONE SENTRIES (sentryMan.ts SentryRow; ENG-W7SENTRY): who sleeps where, how deep the dust on his feet is, who comes along. Checked: sentryFaults */
   sentries?: SentryRow[];
   /** WHOEVER WAKES COMES ALONG (heavyHall.ts HeavyRow; ENG-W7SENTRY): cracked tiles they are heavy on, a plate that wants two of them, a door that is a face. The floors, and the sand 90 px
@@ -1320,7 +1325,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   const theV: VRow[] = []; // (ENG-W6A)
   let slide: SlideRow | undefined; // (ENG-W5D)
   let fight: Beat['fight'];
-  let nightTree: NightTreeLaid | undefined; // (ENG-W6LIGHTS)
+  let nightTree: NightTreeLaid | undefined, tiptoe: TipRow | undefined; // (ENG-W6LIGHTS)
   const beams: BeamLaid[] = []; // (ENG-W6LIGHTS)
   let copies: CopyRow | undefined; // (ENG-W7DIG)
   const dugs: DugHall[] = [], dugOwn: number[][] = []; // (ENG-W6LIGHTS)
@@ -1517,11 +1522,13 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     }
     if (b.golemBrow) golemBrows.push(layBrow(b.golemBrow, (p) => { const pl = { id: pid++, ...p } as Platform; platforms.push(pl); return pl; }));
     for (const q of b.pictures ?? []) pictures.push(layPicture(q, (p) => { const pl = { id: pid++, ...p } as Platform; platforms.push(pl); return pl; }));
+    // [ENG-W6LIGHTS] grandmother's footsteps
+    if (b.tiptoe) { const bad = [...tipFaults(b.tiptoe), ...(tiptoe ? ['a second one: the view holds one'] : [])]; if (bad.length) throw new Error(`direct level ${config.id}: beat '${b.name}': ${bad.join('; ')}`); tiptoe = b.tiptoe; layTiptoe(tiptoe, (p) => { platforms.push({ id: pid++, type: 'solid', art: 'kit', ...p } as Platform); return pid - 1; }); }
     // [ENG-W6LIGHTS] the tree of night animals
     if (b.nightTree) {
       const bad = [...treeFaults(b.nightTree), ...(b.nightTree.next ? treeFaults(b.nightTree.next) : []), ...(nightTree ? ['a second night tree: the view holds one'] : [])];
       if (bad.length) throw new Error(`direct level ${config.id}: beat '${b.name}': ${bad.join('; ')}`);
-      nightTree = layNightTree(b.nightTree, (p) => { platforms.push({ id: pid++, type: 'solid', art: 'kit', ...p } as Platform); return pid - 1; }, (x, y) => { pick({ type: 'flower', botanicalVariant: 'orchid', x, y, arc: true }); const q = collectibles[collectibles.length - 1]; q.collected = true; return q.id; });
+      nightTree = layNightTree(b.nightTree, (p) => { platforms.push({ id: pid++, type: 'solid', art: 'kit', ...p } as Platform); return pid - 1; }, (x, y) => { pick({ type: 'flower', botanicalVariant: 'orchid', x, y, arc: true }); const q = collectibles[collectibles.length - 1]; q.hidden = true; return q.id; });
     }
     // [ENG-W6LIGHTS] ceilings that stop his head
     for (const r of b.ceilings ?? []) {
@@ -1952,7 +1959,9 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   if (golemBrows.length > 1 || (golemBrows.length && !L.endsSelf)) throw new Error(`direct level ${config.id}: a brow ends its level by itself: one of them, and endsSelf`);
   const lastDoors = ways.filter((q) => q.ends.door).length; // (twoWays.ts EndDoor, ENG-W78)
   if (lastDoors > 1 || (lastDoors && !L.endsSelf)) throw new Error(`direct level ${config.id}: a tower's last door ends its level by itself: one of them, and endsSelf`);
-  if (L.endsSelf && !L.sleepwalk && !golemBrows.length && !lastDoors) throw new Error(`direct level ${config.id}: it ends by itself, and nothing in it does`);
+  // (the night tree ends it as he sleeps in the last of its trees; one that begins again never does. ENG-W6LIGHTS)
+  let lastTree = nightTree; while (lastTree?.next) lastTree = lastTree.next;
+  if (L.endsSelf && !L.sleepwalk && !golemBrows.length && !lastDoors && !(lastTree && !lastTree.row.again)) throw new Error(`direct level ${config.id}: it ends by itself, and nothing in it does`);
   // (a level that ends by itself has no shrine: nothing to reach, and nobody tells him to)
   const overIt = slabOver(L.beats.flatMap((b) => b.words ?? []), L.exit); // (ENG-W7DIG)
   if (!L.endsSelf) pick({ type: 'exit_totem', x: L.exit.x, y: L.exit.floor - SHRINE_UP, ...(great ? { own: true as const } : {}), ...(overIt === undefined ? {} : { under: overIt }) });
@@ -2429,7 +2438,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     config: { ...config, levelWidth: L.width, levelHeight: L.height, ...(setting === 'easy' && config.countSet ? { targetCount: heldEasyGoal(config.targetCount) } : {}) }, trees: [], platforms, vines, ropes, enemies, boss: null, collectibles,
     spawnX: L.spawn.x, spawnY: L.spawn.floor, exitTotemX: L.exit.x, exitTotemY: L.exit.floor, checkpoints: L.flagsMet ? checkpoints : checkpoints.sort((a, b) => a.x - b.x),
     ...(quiet.length ? { quiet } : {}), ...(zones.length ? { zones } : {}), ...(lamp.length ? { lamp } : {}), ...(panels.length ? { panels } : {}), ...(claw.stretches.length ? { claw } : {}), ...(horns.length ? { horns: horns.sort((a, b) => a - b) } : {}), ...(winches.length ? { winches } : {}), ...(notches.length ? { notches } : {}), ...(views.length ? { views } : {}), ...(winchGates.length ? { winchGates } : {}), ...(L.sky ? { sky: L.sky } : {}), ...(hungRows.length ? { hung: hungRows.map((h) => ({ x0: h.x0, x1: h.x1, y: h.y, line: h.line })) } : {}), ...(gorge.faces.length || gorge.lips.length || gorge.mists.length ? { gorge } : {}), ...(cascades.length ? { cascades } : {}), ...(shows.length ? { shows } : {}), ...(feathers.length ? { feathers } : {}), ...(sprays.length ? { sprays } : {}), ...(sprays.length || dives.length ? { updrafts: dives.length ? [...updrafts, ...dives.map(wakeDraft)] : updrafts } : {}), ...(dives.length ? { dives } : {}), ...(moss.length ? { moss } : {}), ...(slideRocks.length ? { slideRocks } : {}), ...(edgeExit ? { edgeExit } : {}), ...(gaits.length ? { gaits } : {}), ...(L.waterY !== undefined ? { waterY: L.waterY } : {}), ...(safeWater.length ? { safeWater } : {}), ...(looks.length ? { looks } : {}),
-    ...(L.sleepwalk ? { sleepwalk: L.sleepwalk } : {}), ...(helps.length ? { helps } : {}), ...(stonePrints.length ? { stonePrints } : {}), ...(L.clocks?.length ? { clocks: L.clocks } : {}), ...(threads.length ? { threads } : {}), ...(fuses.length ? { fuses } : {}), ...(eyes.length ? { eyes } : {}), ...(parades.length ? { parades } : {}), ...(halls.length ? { halls } : {}), ...(golemHalls.length ? { golemHalls } : {}), ...(friends.length ? { friends } : {}), ...(faces.length ? { faces } : {}), ...(cracks.length ? { cracks } : {}), ...(greatDoors.length ? { greatDoors } : {}), ...(twoBodies ? { twoBodies } : {}), ...(L.beats.some((b) => b.standInHeads) ? { standInHeads: L.beats.flatMap((b) => b.standInHeads ?? []) } : {}), ...(L.beats.some((b) => b.whole) ? { wholes: L.beats.flatMap((b) => (b.whole ? [{ ...b.whole }] : [])) } : {}), ...(L.beats.some((b) => b.afar) ? { afar: L.beats.flatMap((b) => b.afar ?? []) } : {}), ...(chairWalls.length ? { chairWalls } : {}), ...(golemBrows.length ? { golemBrow: golemBrows[0] } : {}), ...(L.endsSelf ? { endsSelf: true as const } : {}), ...(loneChairs.length ? { loneChairs } : {}), ...(fallenChairs.length ? { fallenChairs } : {}), ...(ceilings.length ? { ceilings } : {}), ...(nightTree ? { nightTree } : {}) /* (ENG-W6LIGHTS) */, ...(beams.length ? { beams } : {}) /* (ENG-W6LIGHTS) */, ...(L.beats.some((q) => q.houses) ? { houses: L.beats.flatMap((q) => q.houses ?? []) } : {}) /* (ENG-W6MUD) */, ...(sentries.length ? { sentries } : {}), ...(heavies.length ? { heavy: heavies } : {}), ...(sentryWays.length ? { sentryWays } : {}), ...(ways.length ? { ways } : {}), ...(slabs.length ? { slabs } : {}), ...(heads.length ? { heads } : {}), ...(rollers.length ? { rollers } : {}), ...(words.length ? { words: words.map((q) => ({ ...q, floor: floorOf(q, wordFloors) })) } : {}), ...(pictures.length ? { pictures } : {}), ...(L.gray ? { gray: L.gray } : {}), ...(L.ownLight ? { ownLight: true as const } : {}), ...(frogLines.length ? { frogLines } : {}), ...(walkers.length ? { walkers } : {}),
+    ...(L.sleepwalk ? { sleepwalk: L.sleepwalk } : {}), ...(helps.length ? { helps } : {}), ...(stonePrints.length ? { stonePrints } : {}), ...(L.clocks?.length ? { clocks: L.clocks } : {}), ...(threads.length ? { threads } : {}), ...(fuses.length ? { fuses } : {}), ...(eyes.length ? { eyes } : {}), ...(parades.length ? { parades } : {}), ...(halls.length ? { halls } : {}), ...(golemHalls.length ? { golemHalls } : {}), ...(friends.length ? { friends } : {}), ...(faces.length ? { faces } : {}), ...(cracks.length ? { cracks } : {}), ...(greatDoors.length ? { greatDoors } : {}), ...(twoBodies ? { twoBodies } : {}), ...(L.beats.some((b) => b.standInHeads) ? { standInHeads: L.beats.flatMap((b) => b.standInHeads ?? []) } : {}), ...(L.beats.some((b) => b.whole) ? { wholes: L.beats.flatMap((b) => (b.whole ? [{ ...b.whole }] : [])) } : {}), ...(L.beats.some((b) => b.afar) ? { afar: L.beats.flatMap((b) => b.afar ?? []) } : {}), ...(chairWalls.length ? { chairWalls } : {}), ...(golemBrows.length ? { golemBrow: golemBrows[0] } : {}), ...(L.endsSelf ? { endsSelf: true as const } : {}), ...(loneChairs.length ? { loneChairs } : {}), ...(fallenChairs.length ? { fallenChairs } : {}), ...(ceilings.length ? { ceilings } : {}), ...(nightTree ? { nightTree } : {}), ...(tiptoe ? { tiptoe } : {}) /* (ENG-W6LIGHTS) */, ...(beams.length ? { beams } : {}) /* (ENG-W6LIGHTS) */, ...(L.beats.some((q) => q.houses) ? { houses: L.beats.flatMap((q) => q.houses ?? []) } : {}) /* (ENG-W6MUD) */, ...(sentries.length ? { sentries } : {}), ...(heavies.length ? { heavy: heavies } : {}), ...(sentryWays.length ? { sentryWays } : {}), ...(ways.length ? { ways } : {}), ...(slabs.length ? { slabs } : {}), ...(heads.length ? { heads } : {}), ...(rollers.length ? { rollers } : {}), ...(words.length ? { words: words.map((q) => ({ ...q, floor: floorOf(q, wordFloors) })) } : {}), ...(pictures.length ? { pictures } : {}), ...(L.gray ? { gray: L.gray } : {}), ...(L.ownLight ? { ownLight: true as const } : {}), ...(frogLines.length ? { frogLines } : {}), ...(walkers.length ? { walkers } : {}),
     ...(L.crown ? { crown: { ...L.crown } } : {}), ...(L.boughMist ? { boughMist: true as const } : {}), ...(L.tempo ? { tempo: L.tempo } : {}), ...(pods.length ? { pods } : {}), ...(ledges.length ? { ledges } : {}), ...(limbs.length ? { limbs } : {}), ...(backdrops.length ? { backdrops } : {}),
     ...(lanterns.length || leaves.length || border ? { hush: { lanterns, leaves, ...(border ? { border } : {}) } } : {}),
     ...(kit ? { kit } : {}),

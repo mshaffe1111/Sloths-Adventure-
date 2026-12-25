@@ -1,3 +1,5 @@
+import { boughY } from './nightTree.ts';
+import type { NightTreeLaid } from './pieces/nightTreePiece.ts';
 import './headlessDom.ts'; // (a page: the stages asked are the ones played, 4-D and 5-M among them)
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -131,6 +133,7 @@ const stoneLaid = (s: StoneStage): Array<{ kind: string; x0: number; x1: number;
 type Place = { x0: number; x1: number; top: number; bottom: number };
 const NIGHT_ROWS: Readonly<Record<string, { kind: string; at(row: never): Place[] }>> = {
   sleepwalk: { kind: 'sleepwalkers', at: (r: { gaps: ReadonlyArray<{ x0: number; x1: number; y: number }> }) => r.gaps.map((g) => ({ x0: g.x0, x1: g.x1, top: g.y, bottom: g.y })) }, // (8-7: the gaps he bridges)
+  nightTree: { kind: 'night tree', at: (r: NightTreeLaid) => { const out: Place[] = []; for (let t: NightTreeLaid | undefined = r; t; t = t.next) if (t.row.beasts.length) for (const b of t.row.boughs) { const y = boughY(t.row, b.up); out.push({ x0: t.row.x + b.x0, x1: t.row.x + b.x1, top: y, bottom: y }); } return out; } }, // (8-8: the boughs its animals stroll on, tree after tree)
 };
 const nightLaid = (s: object): Array<Place & { kind: string }> => Object.entries(NIGHT_ROWS).flatMap(([row, q]) => { const v = (s as Record<string, unknown>)[row]; return v ? q.at(v as never).map((k) => ({ ...k, kind: q.kind })) : []; });
 /** the pieces of `kind` (DIRECT_PIECE_ROWS) in the BUILT stage, by its list of the row's name */
@@ -454,12 +457,13 @@ test('a hand-made World 6 level holds the tide or the open gray water, built and
 });
 
 test("World 8's night counts where he can come to it, and nothing else does: each level laid by hand by its own kind, which nothing but the thing itself in the BUILT stage gives; that taken out, empty, or lifted out of his reach, it has none", () => {
-  const OWN: Readonly<Record<string, string>> = { '8-7': 'sleepwalkers' }, up = 30000;
+  const OWN: Readonly<Record<string, string>> = { '8-7': 'sleepwalkers', '8-8': 'night tree' }, up = 30000;
   const mine = levels.filter((q) => q.worldIndex === 8 && DIRECT_LEVELS[q.id] && !['ascent', 'boss_lair'].includes(q.objectiveType) && !q.secret); assert.deepEqual(mine.map((l) => l.id), Object.keys(OWN), 'every such level is asked by name');
   for (const l of mine) for (const d of ['normal', 'easy'] as const) {
-    const s = generateStage(l, d), reach = validateStage(s).reachableIds, kinds = (more: object) => [...new Set(handLaid({ ...s, ...more } as typeof s, reach).map((q) => q.kind))].filter((k) => HAND_KINDS[8].includes(k)), w = s.sleepwalk!;
+    const s = generateStage(l, d), reach = validateStage(s).reachableIds, kinds = (more: object) => [...new Set(handLaid({ ...s, ...more } as typeof s, reach).map((q) => q.kind))].filter((k) => HAND_KINDS[8].includes(k));
     assert.deepEqual(kinds({}), [OWN[l.id]], `${l.id} (${d})`);
     assert.deepEqual(kinds(Object.fromEntries(Object.keys(NIGHT_ROWS).map((r) => [r, undefined]))), [], `${l.id} (${d}): none laid`);
-    if (l.id === '8-7') { assert.deepEqual(kinds({ sleepwalk: { ...w, gaps: [] } }), [], 'walkers and no gap to bridge'); assert.deepEqual(kinds({ sleepwalk: { ...w, gaps: w.gaps.map((g) => ({ ...g, y: g.y - up })) } }), [], 'out of his reach'); }
+    if (l.id === '8-7') { const w = s.sleepwalk!; assert.deepEqual(kinds({ sleepwalk: { ...w, gaps: [] } }), [], 'walkers and no gap to bridge'); assert.deepEqual(kinds({ sleepwalk: { ...w, gaps: w.gaps.map((g) => ({ ...g, y: g.y - up })) } }), [], 'out of his reach'); }
+    if (l.id === '8-8') { const change = (t: NightTreeLaid, row: (q: NightTreeLaid['row']) => NightTreeLaid['row']): NightTreeLaid => ({ ...t, row: row(t.row), ...(t.next ? { next: change(t.next, row) } : {}) }), w = s.nightTree!; assert.deepEqual(kinds({ nightTree: change(w, (q) => ({ ...q, beasts: [] })) }), [], 'a tree with nobody in it'); assert.deepEqual(kinds({ nightTree: change(w, (q) => ({ ...q, floor: q.floor - up })) }), [], 'out of his reach'); }
   }
 });

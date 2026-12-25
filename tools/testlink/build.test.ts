@@ -255,3 +255,10 @@ print(d is build.main_guard, g['main_ref'].default, g['fetch'].default)
 `], { encoding: 'utf8' });
   assert.equal(r.stdout.trim(), 'True origin/main True', r.stderr);
 });
+
+test("a toy's build names the pictures its own files ask for: Dot of 8-8, by way of the piece its page names as a type; not the whole game's (12-24: she was a clear pixel on the built page, and nothing said so)", async () => {
+  const { toyAsks } = await import('./vite.testlink.config.ts');
+  const root = path.join(HERE, '..', '..'), asks = toyAsks(path.join(root, 'src/toy/NightTreeToyApp.tsx'));
+  assert.equal(asks.get(path.join(root, 'src/assets/characters/dot-atlas.webp')), 'dotSprite.ts');
+  assert.ok(asks.size < 30, `${asks.size}: the whole game's pictures would say nothing`);
+});
