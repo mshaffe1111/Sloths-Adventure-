@@ -10,7 +10,7 @@
  */
 export const WALK = {
   /** px/s (Normal, Easy); from one to the next; half its width; its height; what it steps up without turning */
-  speed: [120, 98], apart: 35, /** up its pegs, times its pace */ climb: 0.6, half: 11, tall: 30, step: 28,
+  speed: [120, 98], apart: 35, /** up its pegs, times its pace */ climb: 0.6, half: 11, tall: 30, step: 28, /** Dot, the eighth, is in the bed so long, and has settled: only then her last line (s) */ settled: 0.5,
   /** so far it falls (px) before the fireflies have it; how long they take to bring it back (s) */
   drop: 120, back: 1.4, /** and first it sits on its leaf a moment, sound asleep (s) */ rest: 0.6, g: 1500,
   /** he stands still under this (px/s); how near his middle they bump him; how long his tummy shakes */
@@ -137,8 +137,8 @@ export class Sleepwalk {
   /** s since they bumped noses and are all back at their edges (-1: they have not): he only hangs on, and in a while they try again, and he sees how it goes; how often that was; the small one has slipped over */ private jammed = -1; noses = 0; private nosed = -1; shuts = 0;
   /** he has seen them meet and go back, a while ago; now the small one comes over him again: this is when he is told */
   get told(): boolean { const g = this.hangs && this.row.gaps[this.hangs.gap], w = g && this.slowest(g.y); return !!w && this.nosed >= 0 && this.t - this.nosed >= DOOR.hint && !this.shuts && w.how === 'walks' && w.dir === w.back.dir && this.share(w, g) > 0; }
-  /** the eighth is on her way to him and over his tummy (from her first step: over him alone it is too short to be read) */
-  get rides(): Walker | null { const e = this.eighth, g = this.hangs && this.row.gaps[this.hangs.gap]; return e && g && e.how === 'walks' && Math.abs(e.y - g.y) < 60 && ((e.dir > 0 ? g.x1 : g.x0) - e.x) * e.dir > 0 && ((e.dir > 0 ? g.x0 : g.x1) - e.x) * e.dir < 200 ? e : null; }
+  /** the eighth is on her way: to him, over his tummy, and on till she has settled in the bed */
+  get rides(): Walker | null { const e = this.eighth, g = this.hangs && this.row.gaps[this.hangs.gap]; if (e && (e.how === 'walks' ? e.across >= e.rung : e.how === 'home' ? e.t <= WALK.settled : e.how !== 'falls' && e.how !== 'floats' && e.across >= e.rung)) return e; return e && g && e.how === 'walks' && Math.abs(e.y - g.y) < 60 && ((e.dir > 0 ? g.x1 : g.x0) - e.x) * e.dir > 0 && ((e.dir > 0 ? g.x0 : g.x1) - e.x) * e.dir < 200 ? e : null; }
   /** those who have still to get over him at this door, bunch by bunch, in their order */
   turns(y: number): Walker[][] { return this.row.dens.map((_, k) => this.walkers.filter((w) => w.den === k && w.slot !== undefined && w.across < w.rung && Math.abs(w.back.y - y) < 4)).filter((q) => q.length); }
   /** the small one: the last of the first bunch (and he is still on this side) */

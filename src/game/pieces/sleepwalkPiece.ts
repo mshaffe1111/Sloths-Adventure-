@@ -188,7 +188,7 @@ export class SleepwalkPiece implements StagePiece {
       const slot = (i: number) => [nest.x - 30 + (i % 4) * 20, nest.y - 20 - Math.floor(i / 4) * 15] as const, many = row.dens.reduce((n, d) => n + d.n, 0) + (row.late ?? 0); for (let i = 0; i < many; i++) this.hollow(c, ...slot(i));
       R.walkers.forEach((w, i) => { if (w.how === 'home' && w.den >= 0) this.head(c, ...slot(i), this.id(i), 0); });
       // (the last to bed is Dot: she lies on top of them all, and says it in her sleep)
-      if (R.eighth?.how === 'home') { this.bird(c, nest.x, nest.y - 56, 1, 0, false); if (R.eighth.t > 0.5) { c.font = `bold 21px ${FONT_READ}`; c.textAlign = 'center'; const say = 'I was counting them.', wide = c.measureText(say).width; c.fillStyle = '#fffdf4'; c.fillRect(nest.x - wide / 2 - 12, nest.y - 128, wide + 24, 34); c.fillStyle = INK; c.fillText(say, nest.x, nest.y - 104); } }
+      if (R.eighth?.how === 'home') { this.bird(c, nest.x, nest.y - 56, 1, 0, false); if (R.eighth.t > WALK.settled) { c.font = `bold 21px ${FONT_READ}`; c.textAlign = 'center'; const say = 'I was counting them.', wide = c.measureText(say).width; c.fillStyle = '#fffdf4'; c.fillRect(nest.x - wide / 2 - 12, nest.y - 128, wide + 24, 34); c.fillStyle = INK; c.fillText(say, nest.x, nest.y - 104); } }
       return;
     }
     const all = (q: Sleepwalk) => q.walkers.forEach((w, i) => { if (w.den < 0) { if (w.how !== 'home') this.bird(c, w.x, w.y, w.dir, w.way, true, w.teeters ? w.edge : 0); } else if (w.how !== 'home' && !(w.how === 'lost' && w.edge < 0) && !(q instanceof GroundWalk && w === q.rolls) && (w.how !== 'in' || w.slot !== undefined || q.row.dens[w.den].waits)) { const k = w.how === 'in' && w.slot === undefined ? q.walkers.filter((m) => m.den === w.den).indexOf(w) : 0; /* (in their door the first stands, and the others' heads are behind it: all of them are to be seen) */ if (k) this.head(c, w.x + [0, -15, 15, 0][k % 4], w.y - [0, 38, 38, 48][k % 4], q === this.tree?.run ? this.id(i) : i, 0); else { const back = this.looksBack(w); if (back) { c.save(); c.translate(w.x, 0); c.scale(-1, 1); c.translate(-w.x, 0); } this.little(c, w, q === this.tree?.run ? this.id(i) : i, host.t); if (back) { c.restore(); if (this.place(w) === 0) this.wonder(c, w.x - 34, w.y - 52, host.t); } } } }); all(r); if (this.tree && r !== this.tree.run && this.inside > 1) all(this.tree.run); if (this.land_ && r !== this.land_) all(this.land_);
@@ -283,7 +283,7 @@ export class SleepwalkPiece implements StagePiece {
     // (the slow one: first he finds out himself; the next time it comes over him she says it)
     if (this.run.told) this.tell(c, host, 'Flick up. Let the little one through.');
     // (Dot sets out over his tummy, asleep, still counting: for everybody, not only for him who has let go too early)
-    const last = this.run.rides; if (last) this.inSleep(c, last.x, last.y - 58, '…eight…');
+    const last = this.run.rides; if (last) { const N = this.run.row.nest, bed = last.how === 'home'; this.inSleep(c, bed ? N.x : last.x, (bed ? N.y - 56 : last.y) - 62, '…eight…'); }
     const r = this.asks, p = host.player, q = r.want(p); if (!q || r.at(q, p)) return;
     if (r.idle > SIGN) {
       const a = Math.min(1, (r.idle - SIGN) * 3); c.save(); c.globalAlpha = a;
@@ -314,7 +314,7 @@ export class SleepwalkPiece implements StagePiece {
     this.tell(c, host, way === 'up' ? 'Flick up. A whole floor.' : way === 'down' ? 'Pull down. They need you.' : 'Push that way. Hop over.');
   }
   /** what one of them says in its sleep */
-  private inSleep(c: G, x: number, y: number, say: string) { c.fillStyle = '#fffdf4'; c.beginPath(); c.ellipse(x, y, say.length > 4 ? 38 : 23, 13, 0, 0, 7); c.fill(); dot(c, x - 16, y + 15, 3.5, '#fffdf4'); c.fillStyle = INK; c.font = `bold 15px ${FONT_READ}`; c.textAlign = 'center'; c.fillText(say, x, y + 4); }
+  private inSleep(c: G, x: number, y: number, say: string) { c.fillStyle = '#fffdf4'; c.beginPath(); const loud = say.length > 4; /* (Dot's is as big as her last line) */ c.ellipse(x, y, loud ? 52 : 23, loud ? 18 : 13, 0, 0, 7); c.fill(); dot(c, x - 16, y + (loud ? 20 : 15), 3.5, '#fffdf4'); c.fillStyle = INK; c.font = loud ? `bold 21px ${FONT_READ}` : `bold 15px ${FONT_READ}`; c.textAlign = 'center'; c.fillText(say, x, y + (loud ? 6 : 4)); }
   /** himself, faint, standing in an opening */
   private stander(c: G, host: PieceHost, q: { x: number; y: number; who: Walker }) { c.save(); c.globalAlpha = 0.34 + 0.1 * Math.sin(host.t * 3); drawHeroSloth(c, { ...host.player, x: q.x, y: q.y, facing: (Math.sign(q.who.x - q.x) || 1) as 1 | -1, vx: 0, edgeSide: 0, teeter: 0, drawDx: 0, noShadow: true }, host.t); c.restore(); }
   /** himself, faint, across a gap */

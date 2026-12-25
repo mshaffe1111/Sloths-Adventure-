@@ -39,8 +39,8 @@ test('a bunch stays one: the first holds on at the top peg till the one that fel
   assert.equal(count(r, 'falls'), 1); assert.ok(held > 0.4); run(r, 8, away); assert.equal(r.home, 2);
 });
 test('all in bed: one more comes, by herself, and it is over when she is in bed too', () => {
-  const r = new Sleepwalk(row({ last: { x: 100, y: 0, dir: 1, n: 1 } })); let over = 0; const go = (secs: number) => { for (let t = 0; t < secs; t += DT) { r.step(DT, away); if (r.rides) over += DT; } }; r.take(0, hang); go(7);
-  assert.equal(r.home, 3); assert.ok(r.eighth); assert.ok(!r.done); go(5); assert.ok(r.done); assert.ok(over > 1.5, `she counts in her sleep on her way over him: ${over.toFixed(1)} s`); assert.equal(r.rides, null);
+  const r = new Sleepwalk(row({ last: { x: 100, y: 0, dir: 1, n: 1 } })); let over = 0; let set = false; const go = (secs: number) => { for (let t = 0; t < secs; t += DT) { r.step(DT, away); if (r.rides) { over += DT; set = true; } else if (set) { set = false; assert.ok(r.eighth!.how === 'home' && r.eighth!.t > WALK.settled, 'without a break, till she has settled'); } } }; r.take(0, hang); go(7);
+  assert.equal(r.home, 3); assert.ok(r.eighth); assert.ok(!r.done); go(5); assert.ok(r.done); assert.ok(over > 2, `she counts in her sleep on her way over him: ${over.toFixed(1)} s`); assert.equal(r.rides, null);
 });
 test('they walk into him and into one another: the whole line turns about, though he is gone after the first', () => {
   const r = new Sleepwalk(row({ gaps: [], boxes: [box(0, 600)] })), at: Him = { x: 250, y: 0, vx: 0, vy: 0, grounded: true };
