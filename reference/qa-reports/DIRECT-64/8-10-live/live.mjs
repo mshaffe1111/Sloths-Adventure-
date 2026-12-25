@@ -15,6 +15,6 @@ await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 55, everyNthFr
 const pts = new Map(), send = (type) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: [...pts.values()] }); let late = 0;
 const acts = (script ?? '').split(';').map((s) => s.trim()).filter(Boolean).map((s) => { const [ms, c, ...a] = s.split(/\s+/); return { ms: +ms, c, a: a.map(Number) }; }).sort((p, q) => p.ms - q.ms);
 for (const { ms, c, a } of acts) { const w = ms - (Date.now() - t0); if (w > 0) await new Promise((r) => setTimeout(r, w)); else late = Math.max(late, -w);
-  if (c === 'down') { pts.set(a[0], { x: a[1], y: a[2], id: a[0] }); await send('touchStart'); } else if (c === 'move') { pts.set(a[0], { x: a[1], y: a[2], id: a[0] }); await send('touchMove'); } else { pts.delete(a[0]); await send(pts.size ? 'touchMove' : 'touchEnd'); } }
+  if (c === 'down') { pts.set(a[0], { x: a[1], y: a[2], id: a[0] }); await send('touchStart'); } else if (c === 'move') { pts.set(a[0], { x: a[1], y: a[2], id: a[0] }); await send('touchMove'); } else { const q = pts.get(a[0]); pts.delete(a[0]); await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [q] }); } }
 const w = +secs * 1000 - (Date.now() - t0); if (w > 0) await new Promise((r) => setTimeout(r, w));
 const n = await page.evaluate(() => window.__n); console.log(`fps ${((n - n0) / ((Date.now() - t0) / 1000)).toFixed(1)} latest touch ${late} ms, pictures ${fs.readdirSync(out).length}`); await b.close(); srv.close();

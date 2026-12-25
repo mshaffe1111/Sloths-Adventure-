@@ -49,3 +49,13 @@ flick in that same hold was dead. Fixed in `cold.mjs` and `coldurl.mjs` (the fin
 - **8-7:** some of my falls into gaps, on the way out, may be this. The answer about the way back does not rest on them.
 
 NOT RUN: Easy (the toy always opens on Normal; the setting is in its menu), sound, a real phone.
+
+## The small hash, aadc2cb118c99dfb6c6c3a387f931967e2725871 (7:57 PM ET): YES
+
+1. The lifting thumb teaches it: yes, upright and sideways (`thumb-held.jpg`, `thumb-close.jpg`). It can be read as "tap": tapping on
+   and on does not shut his eyes and cost two hearts in 23 s (`thumb-tapped.jpg`). Let it stay up two or three times as long as it is down.
+2. A second finger resting from before: his eyes still shut when the thumb lifts, upright, twice. Sideways NOT RUN.
+3. The page turn: seen in all three looks of a normal round.
+4. The lit first step: yes, with a sign at the edge upright. Up in four hops, both ways.
+
+Whole, in running time, no heart lost: upright 37.3 s, sideways 36.7 s. NOT RUN: Easy, sound, a real phone.
