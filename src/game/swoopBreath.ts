@@ -10,29 +10,9 @@ import { mastReady, paintMast } from './swoopMast.ts';
 import { paintHead, sleepersReady } from './swoopSleepers.ts';
 import { hemReady, layRim } from './swoopTops.ts';
 import { SKETCH } from './swoopArt.ts';
-import { type Crest, type Wood } from './swoop.ts';
+import { BREATH, type Crest, type Wood } from './swoop.ts';
 
-export const BREATH = {
-  /** out and in (s) */
-  out: 2,
-  in: 1.5,
-  /** how fast it lifts an open leaf (px/s), and it dies away over the last of its height (px) */
-  lift: 255,
-  dies: 70,
-  /** it swells and fades in so long (s) */
-  swells: 0.15,
-  fades: 0.25,
-  /** as he comes flying they hurry or dawdle this much, to be ready for him (share) */
-  waits: [0.6, 1.9],
-  /** thrown back on to the rim he stands so long before they breathe out (s) */
-  ready: 0.45,
-  /** WHAT IS SEEN FIRST (the lead, 12-24: the reason, and not only the light): in the last of the in-breath, so long, their chests are full and the leaves on the rim stand up (s); the light in the
-   *  breath comes so long after the leaves have gone up, and is whole so long after that (s) */
-  lifts: 0.5,
-  light: [0.2, 0.35],
-  /** who sets off while they breathe out has the whole breath before him, however late his thumb was: it begins again from here (s) */
-  whole: 0.2,
-} as const;
+export { BREATH };
 
 /** the breath of one crown */
 export class Lungs {

@@ -306,6 +306,32 @@ export const leapFrom = (c: Crown): number => (c.spring ? Math.sqrt(2 * SWOOP.ri
 export const SWOOP_VIEW = { land: 780, port: 720 } as const;
 /** level where he starts and where he comes down */
 export const SWOOP_ENDS = 260;
+/** a tree that breathes (swoopBreath.ts) */
+export const BREATH = {
+  /** out and in (s) */
+  out: 2,
+  in: 1.5,
+  /** how fast it lifts an open leaf (px/s), and it dies away over the last of its height (px) */
+  lift: 255,
+  dies: 70,
+  /** it swells and fades in so long (s) */
+  swells: 0.15,
+  fades: 0.25,
+  /** as he comes flying they hurry or dawdle this much, to be ready for him (share) */
+  waits: [0.6, 1.9],
+  /** thrown back on to the rim he stands so long before they breathe out (s) */
+  ready: 0.45,
+  /** WHAT IS SEEN FIRST (the lead, 12-24: the reason, and not only the light): in the last of the in-breath, so long, their chests are full and the leaves on the rim stand up (s); the light in the
+   *  breath comes so long after the leaves have gone up, and is whole so long after that (s) */
+  lifts: 0.5,
+  light: [0.2, 0.35],
+  /** who sets off while they breathe out has the whole breath before him, however late his thumb was: it begins again from here (s) */
+  whole: 0.2,
+} as const;
+/** he is up on a dead top if he comes this near its middle, at most this much under its tip or over it (px), and not faster up than this (px/s) */
+export const MAST = { wide: 58, short: 45, over: 45, fast: 420 } as const;
+/** ... he comes by it like that in this step (`wasY`: where he was before it) */
+export const onMast = (f: Pick<Flight, 'mode' | 'x' | 'y' | 'vy'>, wasY: number, m: { x: number; y: number }): boolean => (f.mode === 'glide' || f.mode === 'rise') && f.vy > -MAST.fast && Math.abs(f.x - m.x) < MAST.wide && f.y > m.y - MAST.over && Math.min(f.y, wasY) < m.y + MAST.short;
 /** so much of a high crown's near side, from its top down, has leaves to slide up by (px): less than a swoop without the breath comes short by */
 const LEAFY = 100;
 /** that hill's height (px) */

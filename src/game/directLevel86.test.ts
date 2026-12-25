@@ -12,6 +12,8 @@ import { emptyGuideView } from './dotGuideView.ts';
 import { STAGE_LINES } from './pokeyJournal.ts';
 import type { SwoopPiece } from './pieces/swoopPiece.ts';
 import { sound } from './audio.ts';
+import { validateStage } from './levelCheck.ts';
+import { generateStage } from './stageGenerator.ts';
 import { QUIET, QuietBus } from '../audio/quietBus.ts';
 import { BEATS } from './swoopArt.ts';
 import { asNativeApp, levelConfig, run, step } from './saveEngineHarness.ts';
@@ -101,4 +103,13 @@ test('she says her one line as he walks in and not one more: from a moment after
   let bad = 0, opens = -1; fly(r, (z) => { if (z.part === 'foot') return true; const v = view(); if (!v.hushAll || !v.dotOut) bad++; if (opens < 0 && words.length > 1) opens = z.log.filter((e) => e.what === 'open').length; return false; });
   assert.deepEqual([bad, opens, words], [0, 2, ['Hold to fly. Let go to fall.', null]]);
   step(r); assert.deepEqual([view().hushAll, view().dotOut], [false, false], 'on the ground she may speak again'); r.e.stop();
+});
+
+test('the level check flies it: on both settings the door and the map are come to; planted, a valley too wide, a hill too high and a dead top out of reach are each refused, by what cannot be come to', () => {
+  const laid = (s: 'normal' | 'easy') => generateStage(levelConfig(ID), s), faults = (st: ReturnType<typeof laid>) => validateStage(st).errors;
+  for (const s of ['normal', 'easy'] as const) assert.deepEqual(faults(laid(s)), [], s);
+  const st = laid('normal'), row = st.swoop!, on = (n: number, o: object) => ({ ...st, swoop: { ...row, waves: row.waves.map((w, i) => (i === n ? { ...w, ...o } : w)) } }) as typeof st;
+  const top = row.waves.findIndex((w) => w.crown?.mast), door = /^exit platform \d+ is not reachable$/, map = /^find #\d+ at .* is out of reach$/;
+  for (const bad of [faults(on(10, { air: 3000 })), faults(on(9, { up: 560 }))]) assert.ok(bad.some((e) => door.test(e)) && bad.some((e) => map.test(e)), bad.join('; '));
+  const high = faults(on(top, { crown: { ...row.waves[top].crown, mast: [-230, 700] } })); assert.ok(high.length === 1 && map.test(high[0]), high.join('; '));
 });
