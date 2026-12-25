@@ -192,10 +192,10 @@ export class SwoopPiece implements StagePiece {
   /** every picture of the flight is asked for as it is made, so that whoever starts the level can wait for them all (stageReady.ts, ToyPage.tsx): asked for as each is first drawn, gray stand-ins stood in the paint till it came */
   private pictures() { hemReady(); skyReady(); sleepersReady(); dozerReady(); greatReady(); farReady(); breathReady(); canopyReady(); dotReady(); mastReady(); if (this.row.foot) footReady(); }
   step(dt: number, host: PieceHost) {
-    // (he is wide awake, and quiet: no great yawn, arms up and mouth open, among a hundred who sleep)
-    stayAwake(host.t);
     // (nobody can lose a heart up here: the row is away, the bar stays; the lead, 12-25)
     heartRow.keepAway(true);
+    // (he is wide awake, and quiet: no great yawn, arms up and mouth open, among a hundred who sleep)
+    stayAwake(host.t);
     if (this.done) return;
     this.t = host.t; if (this.dotOut()) this.sat += dt;
     if (this.part !== 'flies' && this.onFoot(host)) return;

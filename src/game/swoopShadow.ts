@@ -15,8 +15,8 @@ interface Got { f: Flight; path: WayPoint[]; ok: boolean; /** over the next cres
 /** from this flight, held till x `fold`, folded `drop` s, then held: over the next crest or down on its bed */
 function tryWave(f0: Flight, fold: number, drop: number, to: Crest, row: SwoopRow, c: readonly Crest[], i: number, T: Treetops, bed: readonly [number, number] | null, leap: number, /** down on the next crown is over it too: he goes on from there */ stands = false): Got {
   const f = { ...f0 }, ev: SwoopEvent[] = [], path: WayPoint[] = [], dip = dipOf(row, c, i), nest = row.waves[i].nest ?? [];
-  let foldT = -1, t = 0; T.air = airOut(row, c, i, Math.max(row.warm ?? 0, row.waves[i].warm ?? 0)); // (where the air rises for him it rises under her too, or her way is not true)
-  breathes(T, [c[i], to]);
+  let foldT = -1, t = 0; T.air = airOut(row, c, i, Math.max(row.warm ?? 0, stands ? row.waves[i].warm ?? 0 : 0)); // (on Easy the air rises under her too, or her way is not true. A valley's own little air she does not count on: her way is over it without)
+  if (stands) breathes(T, [c[i], to]);
   const in_ = to.sleepers?.length ? 12 : -4; // (a crown with nobody on it: its very edge too)
   while (t < 9) {
     if (foldT < 0 && f.mode !== 'perch' && f.x >= fold) foldT = t;
@@ -27,7 +27,7 @@ function tryWave(f0: Flight, fold: number, drop: number, to: Crest, row: SwoopRo
     if (f.y > T.at(f.x) - 4 && nest.some((n) => Math.abs(f.x - dip.x - n) < SLEEPER.near)) return { f, path, ok: false, by: 0 };
     // (in air that rises out of every valley he seldom sails over the next crown: he is set down on it, or takes hold of its side and climbs up. That is a way too, the better the higher he
     //  comes to it, and he leaps on from there)
-    if ((T.air || stands) && !bed && f.mode === 'perch' && t > 0.1 && f.x > to.x - to.flat[0]) return { f, path, ok: true, by: to.y - path.find((q) => q.mode === 'climb' || q.x >= to.x - to.flat[0])!.y };
+    if ((row.warm || stands) && !bed && f.mode === 'perch' && t > 0.1 && f.x > to.x - to.flat[0]) return { f, path, ok: true, by: to.y - path.find((q) => q.mode === 'climb' || q.x >= to.x - to.flat[0])!.y };
     if (f.mode === 'down' || (f.mode === 'perch' && t > 0.1)) { const at = bed ? Math.abs(f.x - to.x - (bed[0] + bed[1]) / 2) : 1e9; return { f, path, ok: f.mode === 'perch' && !!bed && f.x - to.x > bed[0] + in_ && f.x - to.x < bed[1] - in_, by: -at }; }
     if (!bed && f.x >= to.x) return { f, path, ok: f.y < to.y - 12, by: to.y - f.y };
     if (bed && f.x > to.x + to.flat[1]) return { f, path, ok: false, by: -1e9 };
@@ -119,9 +119,9 @@ function workOut(row: SwoopRow, from: number, /** what the level check asks: any
     if (i === c.length - 1) return [];
     if (top === i + 1) return upTo(i, f, t);
     // (stood before the same wave so often, each time by another way, and never over it: there is no way)
-    if ((stuck[i] = (stuck[i] ?? 0) + 1) > STUCK) return null;
+    if (any && (stuck[i] = (stuck[i] ?? 0) + 1) > STUCK) return null;
     const ways = over(i, f);
-    if (!ways.length && f.mode === 'perch') { const g = hop(i, f); if (g) for (const q of over(i, { ...g.f, stale: false })) ways.push({ ...q, path: [...g.path, ...q.path.map((p) => ({ ...p, t: p.t + g.path[g.path.length - 1].t }))] }); }
+    if (any && !ways.length && f.mode === 'perch') { const g = hop(i, f); if (g) for (const q of over(i, { ...g.f, stale: false })) ways.push({ ...q, path: [...g.path, ...q.path.map((p) => ({ ...p, t: p.t + g.path[g.path.length - 1].t }))] }); }
     for (const g of ways) {
       const path = g.path.map((q) => ({ ...q, t: t + q.t })), rest = on(i + 1, { ...g.f, stale: false }, path[path.length - 1].t);
       if (rest) return [...path, ...rest];

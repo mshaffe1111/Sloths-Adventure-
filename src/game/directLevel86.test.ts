@@ -36,7 +36,7 @@ test('8-6 is laid, on both settings the same flight, under its own night, with i
   assert.equal(stageBackdropStem(ID), 'w8glide');
   assert.deepEqual([cfg.name, cfg.description], ['Glide by Moonlight', "Don't wake anybody."]);
   assert.equal(STAGE_LINES[ID], "Crossed a whole wood without touching the ground. Everyone was asleep. I landed as softly as I could. I know how I'd feel.");
-  assert.equal(DOT_HINTS.w8_pocket, "Glide by Moonlight. My map! It's up the dead tree. Fall long, fly high.");
+  assert.equal(DOT_HINTS.w8_pocket, "Glide by Moonlight. My map! Up the dead tree. Fall long!");
 });
 
 test('the phone cuts him off in mid-flight: the next start puts him on the last crown he had come to, without a word, and he flies on; on the last bed he still gives the leaf; at the foot of the wood he is at the foot', () => {
