@@ -91,8 +91,22 @@ if (TOY && !TOY_APP[TOY]) throw new Error(`no toy '${TOY}' (${Object.keys(TOY_AP
 if (TOY_FIRST && !(TOY && readFileSync(TOY_APP[TOY], 'utf8').includes(`['${TOY_FIRST}', '`))) throw new Error(`toy '${TOY}' has no picture '${TOY_FIRST}' to open on`);
 const TOY_KEEPS = /\/src\/assets\/(hero|sfx|sfxrec|fonts)\/|\/title\/slab\.webp$|\/creatures\/sentry-anim-|\/w7\/(head(s|round)|ways)\.webp$|\/w7\/hand-(buried|awake)\.webp$/;
 /** a toy that is NOT gray: the pictures its own world is painted with, besides those (7-2: the green water shows only on the painted old wall; the list is what the page loads) */
-const TOY_PAINTED: Record<string, RegExp> = { /* 8-6: the moon behind him, his leaf, all of its own paint, the ground at the foot of the wood and the door */ w86: /\/src\/assets\/(w8\/|backdrops\/w8(night|glide)?-|flora\/leaves-atlas\.|props\/gates\/w8\.|ground\/w8\.|kits\/w8\.|props\/faces810\.|bosses\/boss-fx\.)/, /* 8-7, whole in paint */ w87p: /\/src\/assets\/(w8\/sleepers\.|backdrops\/w8night-|ground\/w8\.|kits\/w8\.|props\/(dress|w1-traps|faces810|stage-art|w8-water|rope-kit|w4-grit)\.|props\/gates\/w8\.|proto\/props-atlas|characters\/dot-(atlas|perch-atlas)\.|hud\/hud-atlas\.|flora\/)/, way: /\/src\/assets\/(w7slide\/|w7\/crumble|w7\/head(s|round)\.|w6to10\/props-made\/w7c\.)/, /* 7-7, whole in paint */ heavy: /\/src\/assets\/(w7\/|ground\/w7|kits\/w7|props\/gates\/w7|props\/(dressnew-w7|stage-art|w4-grit)\.|proto\/props-atlas|w6to10\/props-made\/w7|w6to10\/gemini\/w7a|backdrops\/w7(dusk)?-|pickups\/|flora\/petals|w4\/falls\.)/, crowns: /\/src\/assets\/w7\/(chairs|court|channel|carve|cross)\.webp$/, golemfight: /\/w7\/(hall-side-[ab]|golem|golem-room)\.webp$/, climb: /\/src\/assets\/(w7\/|ground\/w7|kits\/w7|props\/gates\/w7|props\/(dressnew-w7|stage-art|w4-grit)\.|proto\/props-atlas|w6to10\/props-made\/w7|w6to10\/gemini\/w7a|backdrops\/w7court-|pickups\/|flora\/petals|w4\/falls\.)/ };
+const TOY_PAINTED: Record<string, RegExp> = { /* 8-6: the moon behind him, his leaf, all of its own paint, the ground at the foot of the wood and the door */ w86: /\/src\/assets\/(w8\/|backdrops\/w8(night|glide)?-|flora\/leaves-atlas\.|props\/gates\/w8\.|ground\/w8\.|kits\/w8\.|props\/faces810\.|bosses\/boss-fx\.)/, /* 8-7, whole in paint */ w87p: /\/src\/assets\/(w8\/sleepers\.|backdrops\/w8night-|ground\/w8\.|kits\/w8\.|props\/(dress|w1-traps|faces810|stage-art|w8-water|rope-kit|w4-grit)\.|props\/gates\/w8\.|proto\/props-atlas|characters\/dot-(atlas|perch-atlas)\.|hud\/hud-atlas\.|flora\/)/, /* 8-8: Dot, on the rim at its end, and he, asleep */ 'night-tree': /\/(characters\/dot-atlas|story\/hd\/pokey-3|w8\/tree-(folk|rooms)|backdrops\/w8night-far|props\/gates\/w8)\.webp$/, way: /\/src\/assets\/(w7slide\/|w7\/crumble|w7\/head(s|round)\.|w6to10\/props-made\/w7c\.)/, /* 7-7, whole in paint */ heavy: /\/src\/assets\/(w7\/|ground\/w7|kits\/w7|props\/gates\/w7|props\/(dressnew-w7|stage-art|w4-grit)\.|proto\/props-atlas|w6to10\/props-made\/w7|w6to10\/gemini\/w7a|backdrops\/w7(dusk)?-|pickups\/|flora\/petals|w4\/falls\.)/, crowns: /\/src\/assets\/w7\/(chairs|court|channel|carve|cross)\.webp$/, golemfight: /\/w7\/(hall-side-[ab]|golem|golem-room)\.webp$/, climb: /\/src\/assets\/(w7\/|ground\/w7|kits\/w7|props\/gates\/w7|props\/(dressnew-w7|stage-art|w4-grit)\.|proto\/props-atlas|w6to10\/props-made\/w7|w6to10\/gemini\/w7a|backdrops\/w7court-|pickups\/|flora\/petals|w4\/falls\.)/ };
 const CLEAR_PIXEL = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNgYGBgAAAABQABpfZFQAAAAABJRU5ErkJggg==';
+/** THE PICTURES A TOY'S OWN FILES ASK FOR: its page's app, the pieces that app names (a type counts: that is how it names them), and what those draw with; not the page they all share, nor the engine under it.
+ *  Picture (its path from src/assets) to the file that asks. (8-8's Dot was a clear pixel on the built page and there on the dev one, and nothing said so: W8-PITCH-1, 12-24) */
+export function toyAsks(app: string, deep = 2): Map<string, string> {
+  const asks = new Map<string, string>(), seen = new Set<string>();
+  const read = (f: string, left: number) => {
+    if (seen.has(f) || !existsSync(f) || /[\\/](ToyPage\.tsx|engine\.ts|lay\.ts|registry\.ts|audio\.ts)$/.test(f)) return;
+    seen.add(f); const code = readFileSync(f, 'utf8'), dir = path.dirname(f);
+    for (const m of code.matchAll(/['"]([^'"`$\n]+\.(?:webp|png))(?:\?url)?['"]/g)) { const pic = path.resolve(dir, m[1]); if (existsSync(pic) && !asks.has(pic)) asks.set(pic, path.basename(f)); }
+    if (left) for (const m of code.matchAll(/^\s*(?:import|export)\b[^;]*?from\s*['"](\.[^'"]+\.tsx?)['"]/gm)) read(path.resolve(dir, m[1]), left - 1);
+  };
+  read(path.resolve(app), deep);
+  return asks;
+}
+const swapped = new Set<string>();
 const toyApp: Plugin = {
   name: 'testlink-toy',
   enforce: 'pre',
@@ -106,7 +120,13 @@ const toyApp: Plugin = {
     if (!TOY || !f.includes('/src/assets/') || TOY_KEEPS.test(f) || TOY_PAINTED[TOY]?.test(f)) return null;
     // (each empty pixel carries the name of the picture it stands for: tools/testlink/blanks.mjs finds the ones a toy draws all the same)
     if (/\.(webp|png)$/.test(f)) return `export default ${JSON.stringify(`${CLEAR_PIXEL}#${f.split('/src/assets/')[1]}`)};`;
+    if (/\.(webp|png)$/.test(f)) { swapped.add(path.resolve(f)); return `export default ${JSON.stringify(CLEAR_PIXEL)};`; }
     return /\.(mp3|webm)$/.test(f) ? 'export default "data:audio/mpeg;base64,";' : null;
+  },
+  closeBundle() {
+    if (!TOY) return;
+    const gone = [...toyAsks(TOY_APP[TOY])].filter(([pic]) => swapped.has(pic)).map(([pic, by]) => `${path.basename(pic)} (${by})`);
+    console.log(gone.length ? `toy ${TOY}: NOT ON THIS PAGE, a clear pixel in its place, though the toy's own files ask for it: ${gone.join(', ')}. Meant to be seen? TOY_PAINTED in vite.testlink.config.ts` : `toy ${TOY}: every picture its own files ask for is on the page`);
   },
   transformIndexHtml: { order: 'pre', handler: (html) => (TOY ? html.replace(/\s*<link rel="preload" as="image"[^>]*>/g, '').replace(/\s*<img id="boot-bg"[^>]*>/, '')
     // (and it is nobody's game yet: no game's name in its tab, its shared card or its splash)
