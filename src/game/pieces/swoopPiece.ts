@@ -5,7 +5,7 @@
  */
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
-import type { ThumbReader } from '../thumbs.ts';
+import { KEY_THUMB, type ThumbReader } from '../thumbs.ts';
 import { sound } from '../audio.ts';
 import { stayAwake } from '../heroClips.ts';
 import { drawLeafBit } from '../leafSprites.ts';
@@ -39,6 +39,7 @@ export class AnyFinger implements ThumbReader {
   private readonly ran = new Set<number>();
   running = false;
   readonly wantsOld = true as const;
+  touched(): boolean { for (const id of this.on) if (id !== KEY_THUMB) return true; return false; }
   get held(): boolean { return this.on.size > 0; }
   /** is a thumb there that has lain there since before */
   get lies(): boolean { return this.ran.size > 0; }

@@ -2641,7 +2641,7 @@ export class GameEngine {
     {
       // what his thumb holds, for a pause in mid-air (pause / resume)
       const inp = this.input.state;
-      if (inp.jumpHeld) this.heldJumpAt = this.gameTime;
+      if (this.input.askKeys?.(this.gameTime * 1000) || inp.jumpHeld) this.heldJumpAt = this.gameTime; // (askKeys: a flight's one thumb, ENG-SWIM)
       const d = inp.left ? -1 : inp.right ? 1 : 0;
       if (d) {
         this.heldDir = d;

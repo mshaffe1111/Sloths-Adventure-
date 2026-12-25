@@ -17,6 +17,7 @@ import { generateStage } from './stageGenerator.ts';
 import { QUIET, QuietBus } from '../audio/quietBus.ts';
 import { BEATS } from './swoopArt.ts';
 import { asNativeApp, levelConfig, run, step } from './saveEngineHarness.ts';
+import { InputEngine } from './inputEngine.ts';
 import { stageBackdropStem } from './stageBackdrops.ts';
 import { person, PEOPLE } from '../../tools/inspect/swoopPeople.ts';
 
@@ -112,4 +113,18 @@ test('the level check flies it: on both settings the door and the map are come t
   const top = row.waves.findIndex((w) => w.crown?.mast), door = /^exit platform \d+ is not reachable$/, map = /^find #\d+ at .* is out of reach$/;
   for (const bad of [faults(on(10, { air: 3000 })), faults(on(9, { up: 560 }))]) assert.ok(bad.some((e) => door.test(e)) && bad.some((e) => map.test(e)), bad.join('; '));
   const high = faults(on(top, { crown: { ...row.waves[top].crown, mast: [-230, 700] } })); assert.ok(high.length === 1 && map.test(high[0]), high.join('; '));
+});
+
+test('the keys and a pause: Jump held is a finger down, let go it is none; paused in mid-air with the thumb down he flies on as he was till a finger is down again, or a moment after; on a crown nothing is held for him', () => {
+  const r = run(ID, 1), inp = new InputEngine(); r.e.input = inp; r.e.isRunning = true; const q = flight(r), c = q.crests[5];
+  const mode = (): string => q.f.mode, aloft = () => { Object.assign(q, { part: 'flies', took: false, crest: 5 }); Object.assign(q.f, { mode: 'glide', x: c.x + c.flat[1] + 10, y: c.y - 160, vx: 170, vy: 40, t: 0, dove: 0, dropped: true, stale: false }); step(r); };
+  aloft(); assert.equal(inp.thumbs, q.thumb);
+  inp.state.jumpHeld = true; step(r); assert.ok(q.thumb.held && !q.thumb.touched() && mode() === 'glide', 'the keys hold');
+  inp.state.jumpHeld = false; step(r); assert.ok(!q.thumb.held && mode() === 'dive', 'and let go');
+  // (a thumb on the glass; the Menu button: every finger is dropped with it)
+  aloft(); q.thumb.down(7); step(r, 3); r.e.pause(); inp.clearAll(); assert.ok(!q.thumb.held); r.e.resume();
+  step(r, 6); assert.ok(q.thumb.held && mode() === 'glide', `after the pause he flies on (${mode()})`);
+  q.thumb.down(9); step(r); q.thumb.up(9); step(r); assert.ok(!q.thumb.held && mode() === 'dive', 'the first finger is his own again');
+  aloft(); q.thumb.down(7); step(r, 3); r.e.pause(); inp.clearAll(); r.e.resume(); q.f.y -= 300; for (let i = 0; i < 55; i++) step(r); assert.ok(!q.thumb.held, 'nobody there: held for him no longer than a moment');
+  aloft(); Object.assign(q.f, { mode: 'perch', x: c.x, y: c.y, vx: 0, vy: 0 }); step(r, 20); r.e.pause(); inp.clearAll(); r.e.resume(); step(r, 10); assert.ok(!q.thumb.held && mode() === 'perch'); r.e.stop();
 });

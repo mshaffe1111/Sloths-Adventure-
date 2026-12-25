@@ -19,7 +19,13 @@ export interface ThumbReader {
   readonly wantsOld?: true;
   /** it reads four ways and a tap and nothing else: the drawn pad shows that (PadController.tsx) */
   readonly four?: true;
+  /** THE WHOLE GLASS IS ONE QUESTION, any finger anywhere (ENG-SWIM): is one down now, the keys' not counted (KEY_THUMB). So the drawn pad steps aside and hands every finger over, and Jump on the keys is a finger too
+   *  (inputEngine.ts askKeys) */
+  touched?(): boolean;
 }
+
+/** the finger the keys are, to a reader of the whole glass */
+export const KEY_THUMB = -1;
 
 export type FourWayDir = 'left' | 'right' | 'up' | 'down';
 export const FOUR_WAY = {
