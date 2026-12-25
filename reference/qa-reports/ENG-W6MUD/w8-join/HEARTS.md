@@ -1,5 +1,5 @@
 # Which tests of World 8 count hearts, and can they go red?
-12-25, about 4:20 PM ET. `RealPlay` keeps him from every hurt unless a test says otherwise. Saying `r.safe = false` late is **not enough**: his timer still stands at 1e9 from before, so clear it too (`r.p.invincibleTimer = 0`), or say it before he is placed. `p.health` does not exist; his hearts are `p.hp`. A fall takes its heart either way.
+12-25, 4:10 PM ET. `RealPlay` keeps him from every hurt unless a test says otherwise. Saying `r.safe = false` late is **not enough**: his timer still stands at 1e9 from before, so clear it too (`r.p.invincibleTimer = 0`), or say it before he is placed. `p.health` does not exist; his hearts are `p.hp`. A fall takes its heart either way.
 
 **Laid already. The plant: the engine itself hurts him in the middle of the run (`damagePlayer(1, x)`).**
 
