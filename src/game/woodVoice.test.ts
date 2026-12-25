@@ -85,6 +85,8 @@ for (const s of ['normal', 'easy'] as const) {
       q.r.stand(Q, W1.up); calls(4); assert.ok(!small.asleep, `called back: ${[a, b, small].map((k) => k.mode + Math.round(k.x))}`); q.r.stand(WOOD_SLEEP.out, W1.up); calls(5); assert.ok([a, b, small].every((k) => k.x > Q + 200)); }
     // (a moth right on her takes nobody who sleeps)
     for (const k of [a, b]) Object.assign(k, { x: P + 460, to: P + 460, mode: 'sits' }); Object.assign(small, { x: P, to: P, mode: 'sits', asleep: true, trod: false, since: -1, t: 1 }); const m = q.W.moths[2], n = q.W.caught; Object.assign(m, { x: P, y: F, at: 'home' }); q.wait(1); assert.ok(small.asleep && q.W.caught === n);
+    // (he steps on her himself, as she seems to ask: "oof", and she says whose step it must be; every time, a double hop on to her too; she sleeps on)
+    { Object.assign(m, { x: -4000 }); const t0 = q.did('trodden'); q.r.stand(P - 90, F); q.until(() => q.r.p.x > P, { right: true }, 2); q.wait(0.3); assert.ok(small.soft > 0 && small.asleep && q.did('trodden') === t0 + 1); q.wait(0.6); assert.ok(small.soft > 0, 'and it can be read'); q.wait(3); assert.equal(q.did('trodden'), t0 + 1, 'once, while he stands there'); q.hop(2); q.wait(0.2); assert.ok(small.soft > 0 && small.asleep && q.did('trodden') === t0 + 2); }
     // (nobody left on her side to run over her: his own steps do)
     a.mode = b.mode = 'home'; Object.assign(m, { x: -4000 }); q.r.stand(P - 100, F); q.until(() => !small.asleep, { right: true }, 1); q.until(() => !small.asleep, {}, 2); assert.ok(!small.asleep);
   }));
