@@ -65,15 +65,15 @@ def cloth(m, strips, seed):
     for q in strips: a = line(q, 5, .8); b = nd.shift(line(q, 13, 3.), (3 * D, 2.5 * D), order=0); img[:] = (img * (1 - .34 * (b * m)[..., None]) + np.array((96, 62, 48)) * .34 * (b * m)[..., None]).astype(np.uint8); paint(nd.shift(line(q, 3.4, .7), (-3 * D, -2 * D), order=0) * m * .55, (255, 246, 226)); paint(a * m * .62, (112, 76, 58))
     d = nd.distance_transform_edt(m > .5) / D; paint(np.clip(1 - d / 9, 0, 1) * (m > .5) * .42, (104, 70, 54))
 def claw(q, seed): m = area(q, .6); r = light(relief(m, 7), 1.2); paint(m, CREAM(np.clip(.30 + .66 * r, 0, 1)) * np.array((1., .965, .95))); d = nd.distance_transform_edt(m > .5) / D; paint(np.clip(1 - d / 5, 0, 1) * (m > .5) * .5, (94, 58, 48))
-def fold(x, y, w, deep=50, seed=5, l0=.90, locks=None, ramp=fur_colour, lean=0., run=36, keep=None):
+def fold(x, y, w, deep=50, seed=5, l0=.90, locks=None, ramp=fur_colour, lean=0., run=36, keep=None, hang=(0, 0)):
     """A PLACE TO STAND, in px of the world: his own fur thrown into a fold there, level on top and lit; at both ends it sinks back into the coat, and its locks fall into it below"""
-    k = 1 / 4.4; n = locks or max(3, round(w / 58)); r = np.random.default_rng(seed); e0, e1 = run * r.uniform(.8, 1.2), run * r.uniform(.8, 1.2); q = [(x - e0, y + 30), (x - e0 * .5, y + 13), (x - 4, y + 1), (x + 8, y)] + [(x + t * w, y) for t in (.25, .5, .75)] + [(x + w - 8, y), (x + w + 4, y + 1), (x + w + e1 * .5, y + 13), (x + w + e1, y + 30)]; low = []
-    for i in range(n): u = 1 - (i + .5) / n; c = x - e0 * .4 + (w + (e0 + e1) * .4) * u; half = (w + 30) / n * .55; d = deep * (.62 + .62 * r.random()) * (.55 + .60 * math.sin(math.pi * u)); low += [(c + half * .7, y + d * .55 + 12), (c + half * (r.uniform(-.25, .25) + lean), y + d + 12), (c - half * .7, y + d * .62 + 12)]
+    k = 1 / 4.4; n = locks or max(3, round(w / 58)); r = np.random.default_rng(seed); e0, e1 = run * r.uniform(.8, 1.2) + hang[0] * .7, run * r.uniform(.8, 1.2) + hang[1] * .7; q = [(x - e0, y + 30 + hang[0]), (x - e0 * .5, y + 13 + hang[0] * .32), (x - 4, y + 1), (x + 8, y)] + [(x + t * w, y) for t in (.25, .5, .75)] + [(x + w - 8, y), (x + w + 4, y + 1), (x + w + e1 * .5, y + 13 + hang[1] * .32), (x + w + e1, y + 30 + hang[1])]; low = []
+    for i in range(n): u = 1 - (i + .5) / n; c = x - e0 * .4 + (w + (e0 + e1) * .4) * u; half = (w + 30) / n * .55; d = deep * (.62 + .62 * r.random()) * (.55 + .60 * math.sin(math.pi * u)); g = hang[1] * np.clip(u * 2 - 1, 0, 1) ** 1.3 + hang[0] * np.clip(1 - u * 2, 0, 1) ** 1.3; low += [(c + half * .7, y + d * .55 + 12 + g), (c + half * (r.uniform(-.25, .25) + lean), y + d + 12 + g), (c - half * .7, y + d * .62 + 12 + g)]
     m = area([(px * k, py * k) for px, py in curve(q, 8, False)] + [(px * k, py * k) for px, py in low], .5, False); m *= Y / D >= y - 1.5
     # the dark under it: soft, deepest in the middle, nothing at its ends
     mid = np.clip(1 - np.abs((X / D - x - w / 2) / (w / 2 + run * .8)), 0, 1) ** .55; s = nd.shift(nd.gaussian_filter(m, 9 * D), (20 * D, 2 * D), order=0); dk = np.clip(s * .62 * mid, 0, .8) * (alp > 0) * (Y / D > y + 8); img[:] = (img * (1 - dk[..., None]) + np.array((44, 24, 24)) * dk[..., None]).astype(np.uint8)
-    t = np.clip((Y / D - y) / (deep * .95), 0, 1); end = np.clip(np.minimum(X / D - x + run, x + w + run - X / D) / run, 0, 1); base = np.maximum(nd.gaussian_filter(SH, 8 * D), .26); l = ((l0 - .10 * np.clip((X / D - x) / w, 0, 1)) * (1 - t ** .75) * (.35 + .65 * end) + base * (1 - (1 - t ** .75) * (.35 + .65 * end)) - .10 * np.sin(np.pi * t)).astype(np.float32); u = 1 / 4.4; thin = np.random.default_rng(seed + 7).random((H, W)) < np.clip(end * 1.7, 0, 1)
-    fl = lambda a, b: math.pi / 2 - .80 * np.clip((a / u - x) / w * 2 - 1, -1.2, 1.2) ** 3 + .20 * np.sin(a / u * .05 + seed) + .10 * np.sin(a / u * .13 + seed * 2); keep = np.ones((H, W), bool) if keep is None else keep; root_ = (Y / D < y + deep * .70) & (Y / D > y + 2) & thin & keep; strands(m, l, fl, [(3.4, 40, 8, -.09, .8), (4.2, 33, 5.4, -.01, .9), (4., 25, 3.2, .08, 1.)], ramp, root_, seed=seed)
+    t = np.clip((Y / D - y) / (deep * .95), 0, 1); end = np.clip(np.minimum(X / D - x + e0, x + w + e1 - X / D) / run, 0, 1); base = np.maximum(nd.gaussian_filter(SH, 8 * D), .26); l = ((l0 - .10 * np.clip((X / D - x) / w, 0, 1)) * (1 - t ** .75) * (.35 + .65 * end) + base * (1 - (1 - t ** .75) * (.35 + .65 * end)) - .10 * np.sin(np.pi * t)).astype(np.float32); u = 1 / 4.4; thin = np.random.default_rng(seed + 7).random((H, W)) < np.clip(end * 1.7, 0, 1)
+    fl = lambda a, b: math.pi / 2 - .80 * np.clip((a / u - x) / w * 2 - 1, -1.2, 1.2) ** 3 + .20 * np.sin(a / u * .05 + seed) + .10 * np.sin(a / u * .13 + seed * 2); keep = np.ones((H, W), bool) if keep is None else keep; sag = np.clip((X / D - x - w * .5) / (w * .5 + e1), 0, 1) ** 1.5 * hang[1] + np.clip((x + w * .5 - X / D) / (w * .5 + e0), 0, 1) ** 1.5 * hang[0]; root_ = (Y / D < y + deep * .70 + sag) & (Y / D > y + 2) & thin & keep; strands(m, l, fl, [(3.4, 40, 8, -.09, .8), (4.2, 33, 5.4, -.01, .9), (4., 25, 3.2, .08, 1.)], ramp, root_, seed=seed)
     # its top: strands laid flat along it, the lightest there are
     b = (Y / D >= y + .5) & (Y / D < y + 9) & (X / D > x - 6) & (X / D < x + w + 6) & keep; strands(np.ones((H, W), np.float32), np.full((H, W), min(1., l0 + .07), np.float32) - np.clip((Y / D - y) / 50, 0, 1).astype(np.float32), lambda a, b_: .10 + .08 * np.sin(a * 1.7), [(13., 19, 3.4, 0., .14), (8., 15, 2., .07, .16)], ramp, b, seed=seed + 3, order=False)
 def fresh():
@@ -86,12 +86,14 @@ def take(box, n, trim=None):
     x, y, w, h = box; o = np.dstack([img, alp if trim is None else np.minimum(alp, trim)])[round(y * D):round((y + h) * D), round(x * D):round((x + w) * D)]; Image.fromarray(o.copy()).save(f'{out}/{n}.png'); return [x, y, w, h]
 w_ = lambda pts: [(x / 4.4, y / 4.4) for x, y in pts]
 BROWN = ramp_of([(0, (44, 28, 22)), (.35, (84, 56, 41)), (.65, (132, 92, 66)), (.85, (176, 130, 92)), (1, (214, 168, 122))])
-def lid():
+def lid(up=False):
     """his eyelid: a soft heavy fold of the dark round his eye, level on top, its lashes along its foot"""
-    x, y, w = LID; m = area(w_([(x - 26, y + 26), (x - 12, y + 7), (x + 4, y), (x + w * .33, y), (x + w * .66, y), (x + w - 4, y), (x + w + 12, y + 7), (x + w + 28, y + 24), (x + w + 4, y + 37), (x + w * .72, y + 47), (x + w * .5, y + 50), (x + w * .28, y + 47), (x - 4, y + 38)]), .5); m *= Y / D >= y - 1.
-    foot = [(x - 26, y + 27), (x + 6, y + 41), (x + w * .28, y + 48), (x + w * .5, y + 51), (x + w * .72, y + 48), (x + w - 4, y + 40), (x + w + 27, y + 25)]
-    for t in np.linspace(.07, .93, 11): c = curve(foot, 24, False); p = c[int(t * (len(c) - 1))]; f = (t - .5) * 2; l = 25 - 7 * abs(f); paint(line(w_([(p[0], p[1] - 3), (p[0] + f * 9, p[1] + l * .62), (p[0] + f * 22, p[1] + l * .92)]), 6.4, .5), (28, 16, 15))
-    t = np.clip((Y / D - y) / 50, 0, 1); l = (.86 - .62 * t ** .9 - .08 * np.abs((X / D - x) / w - .5)).astype(np.float32); ground(m, BROWN(np.clip(l - .12, 0, 1))); strands(m, l, lambda a, b: math.pi / 2 - .9 * np.clip((a * 4.4 - x) / w * 2 - 1, -1.2, 1.2), [(4., 17, 5, -.07, .5), (5., 14, 3.4, 0., .6), (4., 11, 2.2, .09, .7)], BROWN, (Y / D < y + 40) & (Y / D > y + 1), seed=51)
+    x, y, w = LID; m = area(w_([(x - 26, y + 26), (x - 12, y + 7), (x + 4, y), (x + w * .33, y), (x + w * .66, y), (x + w - 4, y), (x + w + 12, y + 7), (x + w + 28, y + 24), (x + w + 4, y + (32 if up else 37)), (x + w * .72, y + (27 if up else 47)), (x + w * .5, y + (24 if up else 50)), (x + w * .28, y + (27 if up else 47)), (x - 4, y + (32 if up else 38))]), .5); m *= Y / D >= y - 1.
+    foot = [(x - 26, y + 27), (x + 6, y + 41), (x + w * .28, y + 48), (x + w * .5, y + 51), (x + w * .72, y + 48), (x + w - 4, y + 40), (x + w + 27, y + 25)] if not up else [(x - 28, y + 40), (x + 2, y + 31), (x + w * .28, y + 26), (x + w * .5, y + 24), (x + w * .72, y + 26), (x + w - 2, y + 31), (x + w + 29, y + 38)]
+    if up:                                                # open, they stand up and out along its edge, never across his eye
+        for t in (.02, .08, .15, .85, .92, .98): c = curve(foot, 24, False); q = c[int(t * (len(c) - 1))]; f = -1 if t < .5 else 1; l = 26 - 34 * min(t, 1 - t); paint(line(w_([(q[0], q[1]), (q[0] + f * l * .6, q[1] - 1), (q[0] + f * l, q[1] - l * .52)]), 6.2, .5), (28, 16, 15))
+    for t in [] if up else np.linspace(.07, .93, 11): c = curve(foot, 24, False); p = c[int(t * (len(c) - 1))]; f = (t - .5) * 2; l = 25 - 7 * abs(f); paint(line(w_([(p[0], p[1] - 3), (p[0] + f * 9, p[1] + l * .62), (p[0] + f * 22, p[1] + l * .92)]), 6.4, .5), (28, 16, 15))
+    t = np.clip((Y / D - y) / 50, 0, 1); l = (.86 - .62 * t ** .9 - .08 * np.abs((X / D - x) / w - .5)).astype(np.float32); ground(m, BROWN(np.clip(l - .12, 0, 1))); strands(m, l, lambda a, b: math.pi / 2 - .9 * np.clip((a * 4.4 - x) / w * 2 - 1, -1.2, 1.2), [(4., 17, 5, -.07, .5), (5., 14, 3.4, 0., .6), (4., 11, 2.2, .09, .7)], BROWN, (Y / D < y + (18 if up else 40)) & (Y / D > y + 1), seed=51)
     b = (Y / D >= y + .5) & (Y / D < y + 8) & (X / D > x - 2) & (X / D < x + w + 2); strands(np.ones((H, W), np.float32), np.full((H, W), .97, np.float32), lambda a, b_: .06 * np.sin(a * 2.), [(14., 15, 3.2, 0., .10), (8., 12, 2., .04, .12)], BROWN, b, seed=54, order=False); paint(line(w_(foot), 6.5, .7), (30, 17, 16))
 def eye(o):
     """his own eye, big and gentle; o: how far it is open. (The black in it is not here: it grows, and is drawn)"""
@@ -154,7 +156,7 @@ def him(tuft=True):
     moss([(16, 146), (30, 116), (46, 100), (46, 122), (30, 150), (16, 166)], 61); moss([(70, 72), (98, 58), (124, 51), (122, 64), (96, 74), (74, 84)], 62); moss([(160, 18), (182, 8), (206, 7), (226, 14), (216, 26), (190, 22), (166, 27)], 63); moss([(14, 214), (28, 214), (50, 236), (72, 250), (60, 262), (34, 244)], 65, much=.05); moss([(60, 214), (84, 222), (112, 236), (96, 246), (66, 234)], 66, much=-.04); moss([(272, 34), (284, 58), (284, 80), (276, 66)], 67)
     fern(92, 600, 54, -.35, 71, 1.0); fern(120, 628, 38, .1, 72, .84); fern(402, 268, 50, -.25, 73, 1.05); fern(744, 62, 44, -.35, 74, 1.05); fern(784, 52, 32, .25, 75, .92); fern(196, 1010, 48, -.4, 76, .78); fern(232, 1034, 34, .2, 77, .7)
     kp = nd.distance_transform_edt(body < .5) < 9 * D
-    for (x, y, w), sd in zip(STEPS[1:], (32, 33, 34, 35, 36)): fold(x, y, w, 56, sd, keep=kp)
+    for (x, y, w), sd, dp, hg in list(zip(STEPS[1:], (32, 33, 34, 35, 36), (52, 74, 46, 64, 78), ((62, 8), (0, 74), (54, 26), (30, 0), (0, 60))))[::-1]: fold(x, y, w, dp, sd, keep=kp, hang=hg)   # (each its own depth, one end lower than the other: even, they were a stair)
     fold(*RUFF, 66, 41, .90, 9, keep=kp); fold(*HAND, 46, 42, .66, 4, keep=kp)
     if tuft: fold(*TUFT, 50, 43, .95, 4, keep=kp)
 if __name__ == '__main__':
@@ -162,12 +164,12 @@ if __name__ == '__main__':
     him(False); haze = np.clip((Y / D - 1030) / 150, 0, 1)[..., None] * .5; img[:] = (img * (1 - haze) + np.array((172, 206, 170)) * haze).astype(np.uint8); far_off(); at['him'] = take((0, 0, 1298, 1210), 'him')
     bx = (TUFT[0] - 72, TUFT[1] - 8, TUFT[2] + 144, 110)
     fresh(); SH[:] = .5; alp[:] = 0; img[:] = 0; fold(*TUFT, 50, 43, .95, 4); far_off(); at['tuft'] = take(bx, 'tuft')
-    fresh(); lid(); far_off(); at['lid'] = take((LID[0] - 60, LID[1] - 8, LID[2] + 120, 100), 'lid')
+    fresh(); lid(); far_off(); at['lid'] = take((LID[0] - 60, LID[1] - 8, LID[2] + 120, 100), 'lid'); fresh(); lid(True); far_off(); at['lidUp'] = take((LID[0] - 60, LID[1] - 8, LID[2] + 120, 100), 'lidUp')
     for n, o in (('eyeHalf', .45), ('eye', 1.)): fresh(); eye(o); img[:] = (img * .97).astype(np.uint8); at[n] = take((732, 376, 270, 166), n)
     fresh(); cloud(); at['cloud'] = take((450, 850, 848, 360), 'cloud')
     json.dump({'D': D, 'at': at}, open(out + '/parts.json', 'w'))
     def put(B, n, dy=0): i = Image.open(f'{out}/{n}.png'); B.alpha_composite(i, (round(at[n][0] * D), round((at[n][1] + dy) * D)))
-    def look(o): B = Image.new('RGBA', (W, H), (140, 186, 160, 255)); put(B, 'him'); put(B, 'tuft'); [put(B, n) for n in ([] if o == 0 else ['eyeHalf'] if o < 1 else ['eye'])]; put(B, 'lid', -74 * o); put(B, 'cloud'); return B.convert('RGB')
+    def look(o): B = Image.new('RGBA', (W, H), (140, 186, 160, 255)); put(B, 'him'); put(B, 'tuft'); [put(B, n) for n in ([] if o == 0 else ['eyeHalf'] if o < 1 else ['eye'])]; put(B, 'lidUp' if o > .7 else 'lid', -74 * o); put(B, 'cloud'); return B.convert('RGB')
     A = look(0); A.save(out + '/_him.jpg', quality=90); bx = tuple(round(v * D) for v in (640, 330, 1100, 640)); S_ = Image.new('RGB', (3 * 700, 472))
     for k, o in enumerate((0, .5, 1)): S_.paste(look(o).crop(bx).resize((690, 465), Image.LANCZOS), (k * 700, 0))
     S_.save(out + '/_eye.jpg', quality=90)

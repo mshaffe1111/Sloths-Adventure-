@@ -3,7 +3,7 @@ from PIL import Image
 """him and his pieces on one sheet: python3 pack.py <src/assets/w8> <mountain.py's out dir>"""
 S=sys.argv[2]+'/'; J=json.load(open(S+'parts.json')); D=J['D']; im={n:Image.open(S+n+'.png') for n in J['at']}; W=im['him'].width; at={}
 y=im['him'].height+4; at['him']=[0,0]; at['cloud']=[0,y]; x=im['cloud'].width+4; xx,yy,ih=x,y,0
-for n in ('tuft','lid','eye','eyeHalf'):
+for n in ('tuft','lid','eye','eyeHalf','lidUp'):
   i=im[n]
   if xx+i.width>W: xx=0 if yy+ih+4>y+im['cloud'].height else x; yy=max(yy+ih+4, 0); ih=0
   if yy>=y+im['cloud'].height+4 or xx: pass
