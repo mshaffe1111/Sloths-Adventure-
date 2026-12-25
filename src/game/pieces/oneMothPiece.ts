@@ -1,0 +1,67 @@
+/**
+ * pieces/oneMothPiece — ONE MOTH ALL THROUGH (8-5; ENG-W5F, the lead 12-24: "'I'm sorry.' must be to somebody"). The parts of the level, each a piece of its own (mothPiece.ts for a gap, alongPiece.ts where
+ * he brings her along), and one moth who goes from part to part: only the part he is in has her, and as he comes into the next she flies ahead of him, a little crosser each time. He goes back: she goes back.
+ * No stage id, world number or x of its own.
+ */
+import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
+import type { GreatMoth, Moth, MothRow } from '../moth.ts';
+import { AlongPiece, near } from './alongPiece.ts';
+import { MothPiece } from './mothPiece.ts';
+
+/** how cross she already is as each part begins (0..1): a little more each time, and a little less for having carried him */
+const MOOD = [0, 0.2, 0.4, 0.45] as const;
+/** her back to him on the cliff's top so long (s), before she flies on */
+const AWAY = 0.8;
+
+export class OneMothPiece implements StagePiece {
+  readonly kind = 'moth';
+  readonly layers: readonly PieceLayer[] = ['world', 'front'];
+  readonly legs: ReadonlyArray<MothPiece | AlongPiece>;
+  at = 0;
+  /** for the hands and the tests: how often she has changed the part */
+  readonly went: Array<{ t: number; to: number }> = [];
+  constructor(host: PieceHost, private readonly rows: readonly MothRow[], great?: GreatMoth) {
+    this.legs = rows.map((r, i) => (r.along ? new AlongPiece(host, r) : new MothPiece(host, [r], i === rows.length - 1 ? great : undefined)));
+    this.legs.forEach((q, i) => { q.quiet = i !== 0; this.her(i).mood = MOOD[Math.min(i, MOOD.length - 1)]; });
+  }
+  get leg(): MothPiece | AlongPiece { return this.legs[this.at]; }
+  her(i = this.at): Moth { const q = this.legs[i]; return q instanceof AlongPiece ? q.m : q.moths[0]; }
+  // (what the hands read)
+  get along(): AlongPiece | null { return this.leg instanceof AlongPiece ? this.leg : null; }
+  get moths(): Moth[] { return this.legs.map((_, i) => this.her(i)); }
+  get on(): Moth | null { return this.leg instanceof MothPiece ? this.leg.on : null; }
+  get stand() { return this.leg instanceof MothPiece ? this.leg.stand : null; }
+  get moon() { const q = this.legs[this.legs.length - 1]; return q instanceof MothPiece ? q.moon : null; }
+  get got(): readonly number[][] { return this.legs.map((q) => (q instanceof AlongPiece ? q.got : q.got[0])); }
+  get log() { return this.legs.flatMap((q) => q.log as ReadonlyArray<{ t: number; what: string; x: number; y: number }>).sort((a, b) => a.t - b.t); }
+
+  carries(): boolean { return this.leg.carries(); }
+  holdsHim(): boolean { return this.leg.holdsHim(); }
+  stops(): boolean { return this.leg instanceof MothPiece && this.leg.stops(); }
+  ends(): boolean { return this.leg instanceof MothPiece && this.leg.ends(); }
+  ending(): boolean { return this.leg instanceof MothPiece && this.leg.ending(); }
+  step(dt: number, host: PieceHost) {
+    this.leg.step(dt, host);
+    this.legs.forEach((q, i) => { if (i !== this.at && q instanceof MothPiece) q.idle(dt); });
+    const p = host.player, m = this.her();
+    if (!p.grounded || this.leg.busy()) return;
+    let to = this.rows.findIndex((r) => p.x <= r.x1 + 60);
+    if (to < 0) to = this.rows.length - 1;
+    if (to === this.at || (m.mode === 'away' && m.t < AWAY)) return;
+    // (she flies there from where she is)
+    const from = { x: m.x, y: m.y };
+    this.leg.quiet = true; this.leg.leaves(); this.at = to; this.leg.quiet = false;
+    { const r = this.rows[to], q = near(from.x, from.y, r.x, r.y); this.leg.comes(q.x, q.y); }
+    this.went.push({ t: host.t, to });
+  }
+  places(host: PieceHost): boolean { return this.leg.places(host); }
+  respawn() { this.leg.respawn(); }
+  drawHero(ctx: CanvasRenderingContext2D, host: PieceHost): boolean { return this.leg.drawHero(ctx, host); }
+  draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
+    // (the part he is in last: she flies in front of the others' buds)
+    this.legs.forEach((q, i) => { if (i !== this.at) q.draw(ctx, layer, host); });
+    this.leg.draw(ctx, layer, host);
+  }
+}
+
+export const ONE_MOTH_PIECE: PieceKind = { id: 'moth', start: (stage, host) => (stage.moths && stage.moths.length > 1 && stage.moths.some((r) => r.along) ? new OneMothPiece(host, stage.moths, stage.greatMoth) : null) };

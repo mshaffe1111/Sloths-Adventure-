@@ -110,6 +110,7 @@ import { LIT_WORD_PIECE } from './litWordPiece.ts'; // (ENG-W6HERD)
 import { GRAY_PIECE } from './grayPiece.ts';
 import { MOTH_PIECE } from './mothPiece.ts'; // (ENG-W5F: World 8)
 import { ALONG_PIECE } from './alongPiece.ts'; // (ENG-W5F)
+import { ONE_MOTH_PIECE } from './oneMothPiece.ts'; // (ENG-W5F)
 import { HALL_PIECE } from './hallPiece.ts';
 import { AFAR_PIECE } from './afarPiece.ts'; // (DIRECT-64)
 import { PICTURE_PIECE } from './picturePiece.ts';
@@ -128,7 +129,7 @@ PIECE_KINDS.push(COURT_WALL_PIECE, FACE_PIECE, CRACK_PIECE, WHOLE_PIECE, GREAT_D
 PIECE_KINDS.push(FIST_VINE_PIECE, SNEEZE_PIECE, CLIMB_STONES_PIECE, MISS_FALL_PIECE, STONE_BIRD_PIECE, GREAT_BIRD_PIECE); // (ENG-W6LEAF: World 7's)
 PIECE_KINDS.unshift(WALL_WATER_PIECE); // (ENG-W6LEAF: an old wall lies under every other piece)
 PIECE_KINDS.push(ROLLER_PIECE); // (ENG-W6HERD)
-PIECE_KINDS.push(MOTH_PIECE, ALONG_PIECE); // (ENG-W5F: 8-5)
+PIECE_KINDS.push(MOTH_PIECE, ALONG_PIECE, ONE_MOTH_PIECE); // (ENG-W5F: 8-5)
 PIECE_KINDS.push(WAYS_PIECE); // (ENG-W6MUD: 7-8's tower)
 PIECE_KINDS.splice(PIECE_KINDS.indexOf(GRAY_PIECE) + 1, 0, LIT_WORD_PIECE); // (ENG-W6HERD: behind what stands there, and never behind a gray toy's own backdrop)
 

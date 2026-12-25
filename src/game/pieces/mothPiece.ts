@@ -32,6 +32,8 @@ export class MothPiece implements StagePiece {
   readonly kind = 'moth';
   readonly layers: readonly PieceLayer[] = ['world', 'front'];
   readonly moths: Moth[];
+  /** another part of the level has her now (oneMothPiece.ts): not drawn here */
+  quiet = false;
   /** the one he hangs from */
   on: Moth | null = null;
   misses = 0;
@@ -62,7 +64,7 @@ export class MothPiece implements StagePiece {
   private small = false;
   /** how long each row has been shown whole (s) */
   private readonly looked: number[];
-  private readonly got: number[][];
+  readonly got: number[][];
   private readonly stood = { x: 0, y: 0 };
   /** how wide each bud stands now (0..1) */
   private readonly wide: number[][];
@@ -74,6 +76,13 @@ export class MothPiece implements StagePiece {
 
   /** from the second miss on she is kinder; from the fourth, all the way. Where he learns it (`free`), and on Easy, she is from the first: who kicks when the bud is open must meet her again */
   private get soon(): number { const n = this.misses < 2 ? 0 : Math.min(1, (this.misses - 0.5) / 3.5); const free = this.moths[this.last]?.row.free; return this.easy ? free ? MOTH.kind.easy : Math.max(LEARNS, n) : free ? Math.max(LEARNS, n) : n; }
+  /** he is in the middle of something with her */
+  busy(): boolean { return !!this.on || !!this.stand || !!this.edge || !!this.parting || ['shut', 'bursts', 'lifts'].includes(this.moths[0].mode); }
+  leaves() { this.on = null; this.said = null; }
+  /** she comes here from (x, y), where she was */
+  comes(x: number, y: number) { const m = this.moths[0]; m.x = x; m.y = y; m.vx = m.vy = 0; m.mode = 'home'; m.t = 0; this.last = 0; this.misses = 0; }
+  /** nobody is here: only what still springs */
+  idle(dt: number) { for (const s of this.sprung) for (let k = 0; k < s.length; k++) s[k] += dt; for (const g of this.got) for (let k = 0; k < g.length; k++) if (g[k] > 0) g[k] += dt; }
   carries(): boolean { return !!this.on || !!this.edge || !!this.stand || !!this.moon && this.moon.t >= 0; }
   holdsHim(): boolean { return this.fresh.holds(); }
   stops(): boolean { return !!this.parting || this.small; }
@@ -158,7 +167,7 @@ export class MothPiece implements StagePiece {
     this.small = false;
     this.moths.forEach((q, i) => {
       const r = q.row, from = r.x - p.x, all = LOOK.out + LOOK.hold + LOOK.back;
-      if (q.mode !== 'wait' || from < 0 || from > LOOK.ahead) return;
+      if ((q.mode !== 'wait' && q.mode !== 'home') || from < 0 || from > LOOK.ahead) return;
       if (r.shows && from < LOOK.from && this.looked[i] < all && (this.looked[i] > 0 || Math.abs(p.vx) > 60)) {
         const t = (this.looked[i] += dt), u = Math.max(0, Math.min(1, t < LOOK.out ? t / LOOK.out : 1 - (t - LOOK.out - LOOK.hold) / LOOK.back)), k = u * u * (3 - 2 * u);
         BOX.x0 = p.x - 24; BOX.x1 = r.x1 + 130; BOX.y0 = r.y - 60; BOX.y1 = p.y + 40;
@@ -288,7 +297,7 @@ export class MothPiece implements StagePiece {
     return true;
   }
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
-    if (layer === 'world') { if (this.moon) drawGreat(ctx, this.moon, host); for (let i = 0; i < this.moths.length; i++) { const m = this.moths[i], over = m === this.on ? budUnder(m) : -1; m.row.buds.forEach((b, k) => drawBud(ctx, b, m.spent[k], over === k && !!b.tells, m.mode === 'drop' && m.bud === k ? 1 : this.wide[i][k], this.sprung[i][k], host.t, m.mode === 'shut' && m.bud === k ? { t: m.t, up: this.stand ? wobble(this.stand.t) : 0 } : null)); m.row.lift?.petals.forEach((q, k) => drawPetal(ctx, q.x, q.y, this.got[i][k], host.t + k)); if (m.mode !== 'shut') drawMoth(ctx, m, host.t, m === this.on, host.player.x); } return; }
+    if (layer === 'world') { if (this.moon) drawGreat(ctx, this.moon, host); for (let i = 0; i < this.moths.length; i++) { const m = this.moths[i], over = m === this.on ? budUnder(m) : -1; m.row.buds.forEach((b, k) => drawBud(ctx, b, m.spent[k], over === k && !!b.tells, m.mode === 'drop' && m.bud === k ? 1 : this.wide[i][k], this.sprung[i][k], host.t, m.mode === 'shut' && m.bud === k ? { t: m.t, up: this.stand ? wobble(this.stand.t) : 0 } : null)); m.row.lift?.petals.forEach((q, k) => drawPetal(ctx, q.x, q.y, this.got[i][k], host.t + k)); if (m.mode !== 'shut' && !this.quiet) drawMoth(ctx, m, host.t, m === this.on, host.player.x); } return; }
     if (this.said) sayWords(ctx, this.said, host);
   }
 }
@@ -358,7 +367,7 @@ function drawBud(ctx: CanvasRenderingContext2D, b: BudRow, spent: boolean, light
 
 /** gray: a fat body, two pairs of wings, a face that minds more each time */
 export function drawMoth(ctx: CanvasRenderingContext2D, m: Moth, t: number, held: boolean, hisX: number): void {
-  const cross = m.mode === 'looks' ? Math.max(0.2, 1 - Math.max(0, m.t - 0.9)) : Math.min(1, m.kicks / 3), back = sulks(m) || m.mode === 'away', busy = held ? (m.t > mothHolds(m) ? 34 : 22) : m.mode === 'back' ? 26 : 11, flap = Math.sin(t * busy), look = Math.sign(hisX - m.x) || 1;
+  const cross = m.mode === 'looks' ? Math.max(0.2, 1 - Math.max(0, m.t - 0.9)) : (m.mood ?? 0) + (1 - (m.mood ?? 0)) * Math.min(1, m.kicks / 3), back = sulks(m) || m.mode === 'away', busy = held ? (m.t > mothHolds(m) ? 34 : 22) : m.mode === 'back' ? 26 : 11, flap = Math.sin(t * busy), look = Math.sign(hisX - m.x) || 1;
   ctx.save();
   ctx.translate(m.x, m.y + (m.mode === 'wait' ? 5 * Math.sin(t * 2.4) : 0));
   if (m.bump > 0) { ctx.rotate(0.35 * Math.sin(m.bump * 40) * m.bump * 2); ctx.scale(0.88, 1.1); }
@@ -424,4 +433,4 @@ function drawGreat(ctx: CanvasRenderingContext2D, O: NonNullable<MothPiece['moon
   ctx.restore();
 }
 
-export const MOTH_PIECE: PieceKind = { id: 'moth', start: (stage, host) => (stage.moths?.length && !stage.moths[0].along ? new MothPiece(host, stage.moths, stage.greatMoth) : null) };
+export const MOTH_PIECE: PieceKind = { id: 'moth', start: (stage, host) => (stage.moths?.length && !stage.moths.some((r) => r.along) ? new MothPiece(host, stage.moths, stage.greatMoth) : null) };
