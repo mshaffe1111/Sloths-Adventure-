@@ -101,7 +101,7 @@ export function footing(platforms: readonly Platform[], x: number, y: number): {
 }
 
 export class Wood {
-  elder: Elder | null; /** he has been in the quiet place; stands still there so long (s), at x; and what she has said there */ private rested = { been: false, still: 0, x: 0, said: 0 };
+  elder: Elder | null; /** he has been in the quiet place; stands still there so long (s), at x; and what she has said there */ private rested = { been: false, /** he is in it now */ here: false, still: 0, x: 0, said: 0 };
   kids: Kid[]; moths: Moth[]; words: Word[] = [];
   /** he hangs from the bloom, for so long (s) */
 hang: { t: number; /** the push he came with */ way: -1 | 0 | 1; /** since anybody was called, or ran */ quiet: number; /** he has called from here */ called: boolean; at: Bloom } | null = null; private slipped = -9;
@@ -144,7 +144,7 @@ hang: { t: number; /** the push he came with */ way: -1 | 0 | 1; /** since anybo
   /** the quiet place: they come by themselves, sit in a row, and lean on him when he stands still */
   private quiet(dt: number, him: Him, out: WoodEvent[]) {
     const R = this.row.rest, Q = this.rested, W = WOOD.rest; if (!R) return; const here = him.grounded && him.x > R.x0 && him.x < R.x1 && !this.up(him.y);
-    if (here && !Q.been) { Q.been = true; this.nest = R.x; const seats: number[] = []; for (const k of [...this.kids].sort((a, b) => +a.light - +b.light)) if ((k.mode === 'sits' || k.mode === 'comes') && !k.asleep && k.seen >= WOOD.word.meets && Math.abs(k.x - R.x) < 1200) { k.to = R.x + WOOD.kid.gap * this.seat(k.x < R.x ? -1 : 1, seats); k.mode = 'comes'; k.t = 0; } out.push({ what: 'gathers', who: -1, x: R.x, y: him.y }); }
+    if (here && this.kids.some((k) => k.lean)) Q.been = true; /* (they have sat with him: from now on they come only when he calls. Till then, every time he walks in: he may have gone back for somebody) */ const enters = here && !Q.here; Q.here = here; if (enters && !Q.been) { this.nest = R.x; const seats: number[] = []; for (const k of [...this.kids].sort((a, b) => +a.light - +b.light)) if ((k.mode === 'sits' || k.mode === 'comes') && !k.asleep && k.seen >= WOOD.word.meets && Math.abs(k.x - R.x) < 1200) { k.to = R.x + WOOD.kid.gap * this.seat(k.x < R.x ? -1 : 1, seats); k.mode = 'comes'; k.t = 0; } out.push({ what: 'gathers', who: -1, x: R.x, y: him.y }); }
     if (!here || Math.abs(him.x - Q.x) > 1) { Q.still = 0; for (const k of this.kids) k.lean = false; } else Q.still += dt; Q.x = him.x; if (Q.still < W.still) return;
     const row = this.kids.filter((k) => !k.asleep /* (who sleeps on the pillow behind it stays there) */ && (k.mode === 'sits' || k.mode === 'comes') && Math.abs(k.x - him.x) < 260).sort((a, b) => Math.abs(a.x - him.x) - Math.abs(b.x - him.x)), on = { left: 0, right: 0 };
     row.forEach((k, n) => { const s = k.x < him.x ? 'left' : 'right', to = him.x + (s === 'left' ? -1 : 1) * (27 + 25 * on[s]++); if (k.lean || Q.still < W.still + W.each * n) return; if (Math.abs(k.x - to) < 4) { k.lean = true; k.face = s === 'left' ? 1 : -1; } else { k.to = to; k.mode = 'comes'; } });
