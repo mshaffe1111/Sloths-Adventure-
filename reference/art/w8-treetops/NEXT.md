@@ -11,5 +11,7 @@ The painted toy only (`?lessons=off#fixture=swoop-painted`), not in the game.
 **Next, in this order**
 1. She who turns over is the DOZER (the lead's yes, 12-24): `src/assets/enemies/dozer-poses.webp`. Asleep, rolled up in her wings, the golden puff as the sign before she goes over. Warm in colour (the moon moth is the cold one). Her eyes never open; a round mouth only if it is as good as the rest. First thing: these three in the level at phone size.
 2. ENG-SWIM's third pose of the squirrel: a head lifted, one eye open, the leaf slipped half way down. Ask them whether it is still free.
-3. Small: black nicks between the crowns of the long first hill (crest 1); blue specks under the leaves of the last bed.
-4. From ENG-W89, when the lead calls for it: the moon moth with paler wings and a light edge; for 8-9 the roots along the ground and the purple leaves in slate gray.
+3. The lead, 12-24: the crown beside the dead trunk (flight/3-roof-of-boughs.webp) stands like a layer cake, even tiers and straight sides: break its outline.
+4. Small: black nicks between the crowns of the long first hill (crest 1); blue specks under the leaves of the last bed.
+5. Then a build with main's 0.10.24 joined, through ENG-SWIM.
+6. From ENG-W89, when the lead calls for it: the moon moth with paler wings and a light edge; for 8-9 the roots along the ground and the purple leaves in slate gray.
