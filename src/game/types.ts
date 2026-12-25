@@ -138,6 +138,8 @@ export interface PlayerState {
   pushing?: boolean;
   /** game time he reached the exit, while the cheer plays before the stage clears (heroClips.ts) */
   cheerAt?: number;
+  /** ... and he waves instead, without a sound (StagePiece.softly) */
+  cheerSoft?: true;
   /** World 5's soft ground on him (w5Play.ts, w5Kit.ts SOFT): his droop step (0 eyes open .. 3 heaviest) and a seat's hold (sinking in,
    *  held, popping off), for his sleepy frames (heroStandard.ts stdPick). Unset: nothing soft on him */
   sleepy?: { droop: 0 | 1 | 2 | 3; seat: 'sink' | 'held' | 'pop' | null };

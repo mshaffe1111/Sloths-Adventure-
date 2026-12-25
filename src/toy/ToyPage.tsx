@@ -11,12 +11,17 @@ import { bootDone } from '../game/boot.ts';
 import { setDifficulty } from '../game/difficulty.ts';
 import { DIRECT_LEVELS } from '../game/direct/registry.ts';
 import type { DirectLayout } from '../game/direct/lay.ts';
+import { pendingSheets, whenSheetsReady } from '../game/atlasLoader.ts';
+import { setsReady } from '../game/paintedBackdrops.ts';
+import { stageBackdropStem } from '../game/stageBackdrops.ts';
 import { threadFixtureLevel } from '../game/threadFixtureStage.ts';
 import { sound } from '../game/audio.ts';
 
 /** a toy: its stage's id, what it has to choose from, how each is laid, and the one line he is told until `gone` says he has seen it */
-export interface Toy { id: string; ways: ReadonlyArray<readonly [string, string]>; lay(way: string, setting: 'normal' | 'easy', seed: number): DirectLayout; line: string; /** and a second one, as long as it is given (he does nothing for a while) */ later?(pieces: ReadonlyArray<{ kind: string }>): string | null; gone(pieces: ReadonlyArray<{ kind: string }>): boolean; /** the line only while he is here (unset: from the start) */ here?(x: number, way: string): boolean; /** sideways the line stands at the left, clear of the middle */ aside?: true; /** it is over, and stays as it is: the button, low, nothing over the picture */ ends?(pieces: ReadonlyArray<{ kind: string }>): boolean }
+export interface Toy { id: string; ways: ReadonlyArray<readonly [string, string]>; lay(way: string, setting: 'normal' | 'easy', seed: number): DirectLayout; line: string; /** and a second one, as long as it is given (he does nothing for a while) */ later?(pieces: ReadonlyArray<{ kind: string }>): string | null; gone(pieces: ReadonlyArray<{ kind: string }>): boolean; /** the line only while he is here (unset: from the start) */ here?(x: number, way: string, pieces: ReadonlyArray<{ kind: string }>): boolean; /** sideways the line stands at the left, clear of the middle */ aside?: true; /** it is over, and stays as it is: the button, low, nothing over the picture */ ends?(pieces: ReadonlyArray<{ kind: string }>): boolean }
 
+/** the longest it waits for its pictures (ms) */
+const WAITS = 25000;
 export function ToyPage({ toy }: { toy: Toy }) {
   const canvas = React.useRef<HTMLCanvasElement>(null);
   const [input] = React.useState(() => new InputEngine());
@@ -42,17 +47,21 @@ export function ToyPage({ toy }: { toy: Toy }) {
     engine.current = new GameEngine(canvas.current, { ...threadFixtureLevel(toy.id), unlocked: true }, input, {
       onProgressUpdate: none, onDefeat: () => start(), onGuide: none, onFatal: none, onVictory: () => setDone(true),
     } as unknown as ConstructorParameters<typeof GameEngine>[3]);
-    startLoaded(engine.current, false);
+    // (every picture first, as the game's title card waits for them: without it a painted toy began on its gray stand-ins, on a phone for as long as the pictures took. A gray toy has none to wait for)
+    const made = engine.current, stem = stageBackdropStem(toy.id), late = new Promise<void>((ok) => setTimeout(ok, WAITS));
+    void Promise.race([Promise.all([whenSheetsReady(pendingSheets(), WAITS), stem ? setsReady([stem]) : null]), late]).then(() => {
+      if (engine.current !== made) return;
+      made.settlePieces(); bootDone(); startLoaded(made, false);
+    });
   }, [input, toy]);
 
   React.useEffect(() => {
-    bootDone();
     start();
     // (the line goes the moment the picture opens: nothing lies over it)
     let raf = 0;
-    const look = () => { raf = requestAnimationFrame(look); const f = (engine.current as unknown as { pieces: Array<{ kind: string }> } | null)?.pieces; if (f && toy.gone(f)) setTold(false); if (f && toy.later) setLater(toy.later(f)); if (f && toy.ends?.(f)) setRests(true); if (toy.here && f) setHere(toy.here((engine.current as unknown as { player: { x: number } }).player.x, kind.current)); };
+    const look = () => { raf = requestAnimationFrame(look); const f = (engine.current as unknown as { pieces: Array<{ kind: string }> } | null)?.pieces; if (f && toy.gone(f)) setTold(false); if (f && toy.later) setLater(toy.later(f)); if (f && toy.ends?.(f)) setRests(true); if (toy.here && f) setHere(toy.here((engine.current as unknown as { player: { x: number } }).player.x, kind.current, f)); };
     look();
-    (window as unknown as { __toy?: unknown }).__toy = { engine: () => engine.current };
+    (window as unknown as { __toy?: unknown }).__toy = { engine: () => engine.current, /** the sky its number brings (tools/testlink/tours) */ sky: () => stageBackdropStem(toy.id) };
     return () => { cancelAnimationFrame(raf); engine.current?.stop(); };
   }, [start, toy]);
 

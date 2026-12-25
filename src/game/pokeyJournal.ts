@@ -132,7 +132,7 @@ export const STAGE_LINES: Record<string, string> = {
   '8-3': "Long swings through the dark. I couldn't see the next vine until I had it. That's faith, or bad planning.",
   '8-4': 'Carried a jar of fireflies through the dark. It kept going dim. The flowers helped. So did not dawdling, for once.',
   '8-5': "A flower threw me up into the next tree. I hadn't asked it to. It seemed very pleased with itself.",
-  '8-6': 'Glided tree to tree by moonlight. The night wind had other plans. I had a leaf.',
+  '8-6': "Crossed a whole wood without touching the ground. Everyone was asleep. I landed as softly as I could. I know how I'd feel.",
   '8-7': 'Seven little ones walked over my stomach in their sleep. Eight, if you count Dot. She was counting.',
   '8-8': "Put a whole tree to bed. One of them was only pretending. I wasn't.",
   '8-9': "The Monarch's wood is darker than the grotto. Dot didn't say a word about it. She was being brave for me.",

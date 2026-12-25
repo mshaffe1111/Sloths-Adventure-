@@ -19,6 +19,7 @@ import { GameHUD } from './game/../components/GameHUD.tsx';
 import { Wayside } from './components/Wayside.tsx';
 import type { GuideFeed, LessonFeed } from './components/dot/DotGuide.tsx';
 import { MeecaWords } from './components/MeecaWords.tsx';
+import { PieceWords } from './components/PieceWords.tsx';
 import { controlStyle, subscribeControls, type ControlStyle } from './game/controlPrefs.ts';
 import type { CoachStep } from './game/touchCoach.ts';
 import { ControlSwitch } from './components/ControlSwitch.tsx';
@@ -377,6 +378,7 @@ export default function App() {
   calmRef.current = screen === 'playing' && !cinematic && !bossInfo && !reading;
   /** a story panel holding play (stagePanel.ts): its card shows until the engine says the hold is over */
   const [stagePanel, setStagePanel] = useState<StagePanelView | null>(null);
+  const [pieceWords, setPieceWords] = useState<string | null>(null);
   /** 1-1's help offer holds the stage (engine.ts onHelpOffer): the phone may sleep behind it */
   const [helpOffer, setHelpOffer] = useState(false);
   /** the find on screen was the last of the 30 */
@@ -913,9 +915,11 @@ export default function App() {
         let engine: GameEngine;
         try {
         setStagePanel(null);
+        setPieceWords(null);
         engine = new GameEngine(canvasRef.current, lvl, inputEngineRef.current, {
           onFatal: () => setScreen('world_map'),
           onStagePanel: (v) => setStagePanel(v),
+          onPieceWords: (v) => setPieceWords(v),
           onSlowDevice: () => {
             if (!slowTipShown()) setSlowTip(slowTipText(navigator.userAgent));
           },
@@ -1550,6 +1554,8 @@ export default function App() {
           }}
         />
       )}
+
+      {pieceWords && screen === 'playing' && !reading && <PieceWords text={pieceWords} />}
 
       {/* (a story panel holding play: under the HUD, so its Menu button still pauses; StagePanel.tsx) */}
       {stagePanel && (screen === 'playing' || screen === 'paused') && <StagePanel view={stagePanel} onTap={() => engineRef.current?.hurryPanel()} />}

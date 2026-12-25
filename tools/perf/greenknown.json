@@ -46,6 +46,8 @@
   "src/assets/w3-36/hollow-small.webp": {"blocks": 3, "paint": "the hollow's grass"},
   "src/assets/props/dress.webp": {"blocks": 3, "paint": "moss on the stump"},
   "src/assets/enemies/spider-anim.webp": {"blocks": 3, "paint": "the teal spider"},
+  "src/assets/w8/canopy.webp": {"blocks": 204, "paint": "the great leaf he flies by in 8-6, all its shapes: the light along its folds and its rim (looked at by ENG-SWIM 2026-12-25)"},
+  "src/assets/w8/flight-sleepers.webp": {"blocks": 27, "paint": "the one bright leaf that lies over the smallest sleeper at the end of 8-6 (looked at by ENG-SWIM 2026-12-25)"},
   "src/assets/backdrops/w5-near.webp": {"blocks": 0, "owed": "small green slivers between the fern's leaflets (about 230-390, 780-960): too small for the count, they read as leaf in shade; not cleared"},
   "src/assets/backdrops/w5twi2-near.webp": {"blocks": 0, "owed": "a dark green gap between a white flower and its stem (about 3419-3452, 1258-1306): tinted too dark for the count, it reads as a leaf; not cleared"}
  }

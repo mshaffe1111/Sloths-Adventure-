@@ -194,7 +194,7 @@ export class SleepwalkPiece implements StagePiece {
     // (behind the ground: the trunk, and the pond)
     if (layer === 'under') { if (own) { const row = this.root.ground?.up ?? this.root; drawTrunk(c, row, host.view); for (const w of this.root.ground?.water ?? []) drawPond(c, w.x0, w.x1, w.y, host.t); } return; }
     // (what is said is read over the dark of the night)
-    if (layer === 'glow') { if (own) { c.save(); c.translate(-host.view.x, -host.view.y); this.said(c, host); this.words(c, host); c.restore(); } return; }
+    if (layer === 'glow') { if (own) { c.save(); c.translate(-host.view.x, -host.view.y); this.said(c, host); this.sayings(c, host); c.restore(); } return; }
     if (layer === 'world') {
       if (own) drawTree(c, this.root.ground?.up ?? this.root, host.view, [host.player, ...r.walkers]);
       if (ground) this.land(c, host, ground);
@@ -216,7 +216,7 @@ export class SleepwalkPiece implements StagePiece {
     }
     const all = (q: Sleepwalk) => q.walkers.forEach((w, i) => { if (w.den < 0) { if (w.how !== 'home') this.bird(c, w.x, w.y, w.dir, w.way, true, w.teeters ? w.edge : 0); } else if (w.how !== 'home' && !(w.how === 'lost' && w.edge < 0) && !(q instanceof GroundWalk && w === q.rolls) && (w.how !== 'in' || w.slot !== undefined || q.row.dens[w.den].waits)) { const k = w.how === 'in' && w.slot === undefined ? q.walkers.filter((m) => m.den === w.den).indexOf(w) : 0; /* (in their door the first stands, and the others' heads are behind it: all of them are to be seen) */ if (own && w.how === 'in' && w.slot === undefined) { if (k) return; const B = q.walkers.map((m, j) => ({ m, j })).filter(({ m }) => m.den === w.den), id = (j: number) => (q === this.tree?.run ? this.id(j) : j); for (const n of [3, 1, 2]) if (B[n]) drawSleeper(c, id(B[n].j), 's', w.x + [0, -17, 17, 0][n], w.y - [0, 21, 21, 46][n], n === 1 ? -1 : 1, 0.92); /* (whole, one behind the other: nobody ends in the air) */ } if (k) this.head(c, w.x + [0, -15, 15, 0][k % 4], w.y - [0, 38, 38, 48][k % 4], q === this.tree?.run ? this.id(i) : i, 0); else { const back = this.looksBack(w); if (back) { c.save(); c.translate(w.x, 0); c.scale(-1, 1); c.translate(-w.x, 0); } this.little(c, w, q === this.tree?.run ? this.id(i) : i, host.t); if (back) { c.restore(); if (this.place(w) === 0) this.wonder(c, w.x - 34, w.y - 52, host.t); } } } }); all(r); if (this.tree && r !== this.tree.run && this.inside > 1) all(this.tree.run); if (this.land_ && r !== this.land_) all(this.land_);
     for (const l of this.root.ground?.leaves ?? []) if (own) drawThing(c, 'bush', l.x, l.y + 3, 1.08); else for (let k = -2; k <= 2; k++) dot(c, l.x + k * 21, l.y - 66 + Math.abs(k) * 5, 17, k % 2 ? '#7f9a78' : '#6c8a68', 34);
-    if (!own) this.words(c, host);
+    if (!own) this.sayings(c, host);
     // (asleep on their pegs: a z, which grows; and the moment it is their turn, none)
     // (never where somebody has a word over it already)
     const word = r.idle > SIGN || r.stirs.length > 0; r.walkers.forEach((w) => { if (!w.nap || (own && word) || r.walkers.some((m) => m.den === w.den && m.how === 'climbs' && m.y < w.y)) return; const u = (host.t * 0.7) % 1; c.fillStyle = own ? MOON : INK; c.globalAlpha = 1 - u; c.font = `bold ${Math.round(13 + u * 9)}px ${FONT_READ}`; c.textAlign = 'center'; c.fillText('z', w.x + (this.beside_.get(w) ?? 0) + 16 + u * 10, w.y - 40 - u * 22); c.globalAlpha = 1; });
@@ -256,7 +256,7 @@ export class SleepwalkPiece implements StagePiece {
     c.font = `bold 21px ${FONT_READ}`; c.textAlign = 'center'; const wide = c.measureText(say).width; c.fillStyle = '#fffdf4'; c.fillRect(N.x - wide / 2 - 12, N.y - 128, wide + 24, 34); c.fillStyle = INK; c.fillText(say, N.x, N.y - 104);
   }
   /** Dot's count, "mm?", and all that shows him the way */
-  private words(c: G, host: PieceHost) {
+  private sayings(c: G, host: PieceHost) {
     const r = this.run; if (this.dot) this.count(c, this.dot, host.t, host);
     // (a row he has touched: "mm?")
     for (const q of r.stirs) { const row = r.walkers.filter((w) => w.den === q.den), x = row.reduce((n, w) => n + w.x, 0) / row.length, y = row[0].y - 62, u = Math.min(1, q.t * 6); if (this.painted && drawSpeech(c, 'mm?', x, y + 8, host.view, { murmur: true, open: u })) continue; c.save(); c.translate(x, y); c.scale(u, u); c.fillStyle = '#fffdf4'; c.beginPath(); c.ellipse(0, 0, 27, 15, 0, 0, 7); c.fill(); dot(c, -8, 18, 4, '#fffdf4'); c.fillStyle = INK; c.font = `bold 18px ${FONT_READ}`; c.textAlign = 'center'; c.fillText('mm?', 0, 6); c.restore(); }
