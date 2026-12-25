@@ -198,6 +198,8 @@ export interface PieceHost {
   readonly flick?: -1 | 0 | 1;
   /** a pull or a flick straight down */
   readonly pull?: boolean;
+  /** (ENG-W5E) what his thumbs say while a piece holds him (StagePiece.holdsHim), read before they are taken from him; null: none does */
+  readonly held?: { readonly steer: -1 | 0 | 1; readonly jump: boolean } | null;
   /** the picture leaves him, goes this way and comes back; the world is held meanwhile, and any press ends it (lookAlong.ts) */
   travel?(row: import('./lookAlong.ts').TravelRow): void;
   /** how long ago (s) this line of the level's was said, this run; Infinity: it was not (heard on another day it is not said again) (ENG-W7DIG) */
@@ -365,7 +367,7 @@ export interface StagePiece {
   /** (DIRECT-59) it PLACES him this step, in play, after the engine's own step (7-9's halls keep him on the piece that rides): true while he is wholly its own, and no life is lost */
   places?(host: PieceHost): boolean;
   /** it wants his flicks as the fingers make them (PieceHost.flick), whichever thumb it is */
-  readonly flicks?: boolean;
+  readonly wantsFlicks?: boolean;
   /** [ENG-W6LIGHTS] it is ROCK to him from below and from the side: asked each step once he has moved and before the floors are read (where a run's rock holds him too, mossBody.ts), it puts him
    *  out of itself: his x, y, vx, vy (pieces/ceilingPiece.ts) */
   rock?(host: PieceHost): void;

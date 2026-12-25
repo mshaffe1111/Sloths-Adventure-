@@ -77,7 +77,7 @@ export class MonarchPiece implements StagePiece {
   private sets = false;
   /** ONLY A FLICK INTO A FLOWER CATCHES IT (W8-PITCH-1: hopping past one grabbed him): where his last hop began, and which way he was going */
   private hop: { x: number; dir: number } | null = null; private vy = 0;
-  private herFlicks(p: PlayerState, _t: number) {
+  private flicks(p: PlayerState, _t: number) {
     const D = this.dreams; if (!D) return;
     D.may ??= (i) => { const f = D.row.blooms[i], h = this.hop; return !!h && Math.abs(f.x - h.x) < INTO && (f.x - h.x) * h.dir > -30; };
     if (p.grounded) this.hop = null;
@@ -126,7 +126,7 @@ export class MonarchPiece implements StagePiece {
     if (this.dreams) { const to = this.off ? null : m.mode === 'comes' ? (m.dares({ x: p.x, y: p.y, grounded: p.grounded }) ? 1 : m.up * 0.28) : 0; this.dreams.ripe = to === null ? null : (this.dreams.ripe ?? 0) + (to - (this.dreams.ripe ?? 0)) * Math.min(1, dt * 7); }
     this.touches(dt, p); if (p.grounded || !this.foot) this.foot = p.y;
     if (this.r3?.tells) { this.r3.tells = false; this.say(DOT_SAYS.first, 3); }
-    this.herFlicks(p, host.t);
+    this.flicks(p, host.t);
     // (four beats, even, each a note higher: one, two, three, and white)
     const white = m.dares({ x: p.x, y: p.y, grounded: p.grounded }) && m.off === 0; if (white && !this.white) sound.playRoadStep(12); this.white = m.mode === 'comes' && (this.white || white);
     // (the first time of all: at the second feather, and only then)

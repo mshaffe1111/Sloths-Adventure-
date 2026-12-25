@@ -22,7 +22,7 @@ export class WoodVoicePiece implements StagePiece {
   readonly kind = 'woodVoice';
   readonly layers: readonly PieceLayer[] = ['world', 'front', 'screen'];
   /** (only while he hangs) */
-  get flicks() { return !!this.wood.hang; }
+  get wantsFlicks() { return !!this.wood.hang; }
   wood: Wood; /** they are all home: so long ago (s) */ private over = 0; private lids = 0; /** how far each moth has turned over (0..1) */ private readonly lies = new Map<Moth, number>(); readonly log: Array<WoodEvent & { t: number }> = [];
   /** how far the flower has swung out with him (px), and how fast */
   private readonly sway = { x: 0, v: 0 };

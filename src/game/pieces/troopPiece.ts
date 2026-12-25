@@ -1,0 +1,428 @@
+/**
+ * pieces/troopPiece — the night monkeys who play catch with him (8-3 in gray; troop.ts has the rule), on the piece hook. From the catch to the landing he is the piece's own (`places`): his thumbs say two
+ * things, a flick up (let go) and a side held (lean the swing). Drawn in gray: rounds, two arms, and the eyes. No stage id, world number or x of its own.
+ */
+import type { PieceHost, PieceHurt, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
+import { HANG_DROP } from '../rope.ts';
+import { drawMonkey } from '../troopArt.ts';
+import { drawHeroSloth } from '../vectorArt.ts';
+import { sound } from '../audio.ts';
+import { CHAIN, beatOf } from '../chain.ts';
+import { FreshThumb } from '../freshThumb.ts';
+import { put } from '../handsArt.ts';
+import { ChainRun, drawLink, holdsAt } from './chainRun.ts';
+import { HOLDS, paintBank, paintHis, paintLog, paintNight, nightStands, paintSitter, paintWood, painted } from '../troopPaint.ts';
+import { LINGERS, TEACH, TROOP, catchNote, caughtBy, eyesOpen, flown, onward, flyStep, leanIn, openFor, handsAt, hangAt, throwAt, wayAt, whirlAt, type Fly, type MonkeyRow, type TroopRow } from '../troop.ts';
+
+/** what happened, for the toy's page and the tests */
+export interface TroopLog { t: number; what: 'joins' | 'pale' | 'catch' | 'throw' | 'miss' | 'down' | 'asks' | 'back' | 'set'; who: number }
+const BOX = { x0: 0, x1: 0, y0: 0, y1: 0, wide: 1.6 };
+
+/** (in paint) just where his two paws are, for her who has him: in her own turned px */
+const hisPaws = (m: { x: number; y: number }, a: number, h: { x: number; y: number }, off: { x: number; y: number }): [{ x: number; y: number }, { x: number; y: number }] => {
+  const c = Math.cos(a), s = Math.sin(a), at = (e: number) => { const x = h.x + off.x + e * HOLDS * c - m.x, y = h.y + off.y - e * HOLDS * s - m.y; return { x: x * c - y * s, y: x * s + y * c }; }; return [at(-1), at(1)];
+};
+
+export class TroopPiece implements StagePiece {
+  readonly kind = 'troop';
+  readonly layers: readonly PieceLayer[] = ['world', 'screen'];
+  /** who has him (-1 none), the swing's phase, how far it leans */
+  by = -1;
+  phase = 0;
+  lean = 0;
+  /** in the air: where his hands are */
+  fly: Fly | null = null;
+  from = -1;
+  readonly log: TroopLog[] = [];
+  private freeAt: number[];
+  /** what is left between its hands and his as it draws him in */
+  private off = { x: 0, y: 0 };
+  /** who would catch him, let go about now (-1 nobody): it opens its eyes wide and holds up its hands */
+  next = -1;
+  /** ... and one of the other troop, who holds up its hands too */
+  private bait = -1;
+  private up: number[];
+  private pressed = false;
+  private turn = 0;
+  private fresh = false;
+  /** falls since he last got on, and the furthest he has got */
+  private falls = 0;
+  /** nobody he may go to is in reach of a plain swing: that one rocks herself from side to side (lean!) */
+  private rocks = -1;
+  private gloat = 0;
+  /** she shows him how to lean (TEACH): how far into it now (s; -1 not), how often she has, and since when he has hung here without leaning */
+  private shows = -1;
+  private shown = 0;
+  private idle = 0;
+  /** since when she has him (s): from TEACH.fidgets on she grows impatient, and gives him a shake */
+  private held = 0;
+  /** how far into a shake she is (s; -1 not) */
+  private get shaking(): number { const u = (this.held - TEACH.fidgets) % TEACH.fidgets; return this.by >= 0 && this.held > TEACH.fidgets && u < 0.6 && this.shows < 0 && !this.row.monkeys[this.by].back ? u : -1; }
+  private shakes(): number { const u = this.shaking; return u < 0 ? 0 : 0.17 * Math.sin(u * 38) * Math.sin((u / 0.6) * Math.PI); }
+  /** he has got on by leaning */
+  private knows = false;
+  /** what is left of a lean he has let go of (s) */
+  private lingers = 0;
+  private steer: -1 | 0 | 1 = 0;
+  private walked: -1 | 0 | 1 = 0;
+  private thumb: -1 | 0 | 1 = 0;
+  /** the other troop has had him once: the first throw towards them they always get, whatever the flick (the lead, 12-24) */
+  robbed = false;
+  private away = 1e9;
+  /** still going round over the bough (s left), and which way */
+  private whirl = 0;
+  private round: 1 | -1 = 1;
+  private goesRound = false;
+  /** the first of the climb he is on */
+  private begun = -1;
+  /** how far up the tune of this climb he is (troop.ts catchNote), and who had him last */
+  private rung = 0;
+  /** (in paint) where he looks */
+  private way: 1 | -1 = 1;
+  private last = -1;
+  /** the last bough he stood on */
+  private home: NonNullable<TroopRow['rests']>[number] | undefined;
+  private easy = false;
+  /** he has flicked a little too soon: it holds on to him till this time at the most, for the moment */
+  kept = 0;
+  private best = -1;
+  private t = 0;
+  private readonly least = { up: 1e9, side: 1e9 };
+  private cam = { x: 0, y: 0, t: -9 };
+  constructor(readonly row: TroopRow, private readonly tall: number) { row.monkeys.forEach((m, i) => { if (m.chain) this.chains.set(i, new ChainRun(m, m.chain, 1)); }); this.freeAt = row.monkeys.map(() => -9); this.up = row.monkeys.map(() => 0); }
+
+  private get has(): boolean { return this.by >= 0 || !!this.fly; }
+  /** set back with the thumb still down he stands till a fresh one moves him (freshThumb.ts) */
+  private stands: FreshThumb | null = null;
+  holdsHim(): boolean { return this.has || !!this.stands?.holds(); }
+  carries(): boolean { return this.has; }
+  respawn() { this.by = -1; this.fly = null; this.next = -1; }
+
+  /** how far he hangs out now */
+  private angle(): number { return this.shows >= 0 ? this.side() * TEACH.far * Math.sin((this.shows / TEACH.slow) * Math.PI) : this.whirl > 0 ? this.round * whirlAt(1 - this.whirl / TROOP.whirl, (Math.PI * 2) / this.beat) : hangAt(this.phase, this.lean) + this.shakes(); }
+  /** which side the one he has to reach is */
+  private side(): 1 | -1 { return this.rocks >= 0 && this.row.monkeys[this.rocks].x < this.row.monkeys[this.by].x ? -1 : 1; }
+  /** the chain she is the first of (chain.ts): each that has been begun, by her place in the row; the one he hangs from now; and the one that has let go of the bough with him, whole */
+  private readonly chains = new Map<number, ChainRun>();
+  private get chain(): ChainRun | undefined { return this.by >= 0 && this.row.monkeys[this.by].chain ? this.chains.get(this.by) : undefined; }
+  private fullAt = -1;
+  private whole: { n: number; a: number } | null = null;
+  private heap: { x: number; y: number; n: number } | null = null;
+  /** the picture goes over to where the whole chain will come down, once, and back (s since) */
+  private sees = -1;
+  /** somebody holds up her hands, or reaches, for him: the one thing to flick at */
+  get tease(): boolean { return !!this.chain?.tease; }
+  get cue(): boolean { return this.by >= 0 && (this.next >= 0 || !!this.chain?.asks); }
+  private say(what: TroopLog['what'], who: number) { this.log.push({ t: this.t, what, who }); }
+  private take(i: number, hx: number, hy: number, dir: number) {
+    const m = this.row.monkeys[i];
+    this.by = i; this.fly = null; this.next = -1; this.fresh = true; this.gloat = 0; this.walked = this.thumb; this.kept = 0; this.lean = 0; this.shows = -1; this.shown = 0; this.idle = this.held = 0; this.lingers = 0; this.phase = dir > 0 ? 0 : Math.PI;
+    const then = this.row.monkeys[onward(this.row.monkeys, i)[0]];
+    this.round = dir > 0 ? 1 : -1; this.whirl = then && !m.first && !m.back && Math.sign(then.x - m.x) === this.round && Math.abs(then.x - m.x) > 300 ? TROOP.whirl : 0;
+    this.goesRound = this.whirl > 0;
+    if (m.chain) this.chains.set(i, new ChainRun(m, m.chain, dir));
+    this.sees = this.fullAt = -1;
+    const h = this.chain?.at() ?? handsAt(m, hangAt(this.phase, 0));
+    const on = onward(this.row.monkeys, i), far = on.find((k) => !this.row.monkeys[k].back && !this.row.monkeys[k].sits);
+    this.rocks = far !== undefined && !Array.from({ length: 40 }, (_, k) => flown(this.row.monkeys, i, throwAt(m, (k / 40) * Math.PI * 2, 0), 0).by).some((q) => on.includes(q)) ? far : -1;
+    this.off.x = hx - h.x; this.off.y = hy - h.y;
+    if (m.first) this.begun = i;
+    // (what he has missed counts for the whole of this climb, and is forgotten at the next)
+    if (i > this.best) { this.best = i; if (m.first) this.falls = 0; }
+    // (her hands have him: the next note up; back at one he had, a step down; and the pale one laughs)
+    this.rung = m.first ? 0 : Math.max(0, this.rung + (i > this.last ? 1 : -1)); this.last = i;
+    this.say('catch', i); if (m.back) sound.playKnock(); else sound.playRoadStep(catchNote(this.rung));
+  }
+
+  step(dt: number, host: PieceHost) {
+    this.t = host.t; this.easy = host.easy;
+    const p = host.player, rows = this.row.monkeys, thumb = host.held ?? { steer: 0, jump: false }, flick = thumb.jump && !this.pressed;
+    this.pressed = thumb.jump; this.thumb = thumb.steer;
+    for (const [i, c] of this.chains) if (i !== this.by && c.on) c.phase += c.w * dt;
+    if (this.by >= 0) {
+      const m = rows[this.by], w = (Math.PI * 2) / this.beat;
+      if (this.chain) return this.chainStep(this.chain, dt, host, flick);
+      // (she has to show him, or do it for him; TEACH)
+      // (a catch ends the old lean, and the thumb he walked under her with is none: where a plain throw does it, a thumb still held to the side counts again once it has been let go)
+      if (this.walked && (thumb.steer !== this.walked || this.rocks >= 0)) this.walked = 0;
+      const side = this.walked ? 0 : thumb.steer;
+      if (side || this.rocks < 0) { this.idle = 0; if (this.shows >= 0) { this.phase = this.side() > 0 ? 0 : Math.PI; this.shows = -1; } } else this.idle += dt;
+      this.held += dt;
+      const hers = this.shows < 0 && this.idle > (m.does ?? TEACH.does);
+      if (side) this.lingers = LINGERS; else this.lingers = Math.max(0, this.lingers - dt);
+      this.steer = side || (hers ? this.side() : 0);
+      // (the lean `s` from now: it grows while a thumb holds it, stays a little after, and goes)
+      const later = (s: number) => (this.steer ? leanIn(this.lean, 1, s) : leanIn(this.lean, 0, Math.max(0, s - this.lingers)));
+      if (this.shows >= 0 && (this.shows += dt) >= TEACH.slow) { this.shows = -1; this.shown++; this.phase = this.side() > 0 ? Math.PI : 0; }
+      if (this.shows >= 0) { this.next = this.bait = -1; if (!flick) return this.hold(host, dt); this.shows = -1; this.phase = this.side() > 0 ? 0 : Math.PI; }
+      const before = this.phase;
+      this.lean = later(dt);
+      const ph = (s: number) => this.phase + w * Math.max(0, s - this.whirl);
+      if (this.whirl > 0) this.whirl = Math.max(0, this.whirl - dt); else this.phase = (this.phase + w * dt) % (Math.PI * 2);
+      // (as he comes through the middle on his way to that side)
+      const mid = this.side() > 0 ? this.phase < before : before < Math.PI && this.phase >= Math.PI;
+      if (this.rocks >= 0 && mid && !this.knows && this.shown < TEACH.times && this.idle > 0.3 && !hers && this.lean < 0.1) { this.shows = 0; this.phase = this.side() > 0 ? 0 : Math.PI; }
+      const k = Math.exp(-TROOP.draw * dt);
+      this.off.x *= k; this.off.y *= k;
+      const heard = this.next;
+      // (the other troop: it has its fun, and back he goes; his thumb has no say)
+      if (m.back) {
+        if ((this.gloat += dt) < TROOP.gloats) return this.hold(host, dt);
+        const to = rows[this.from], a = handsAt(m, hangAt(this.phase, 0)), s = TROOP.backIn, x = to.x, y = to.y + TROOP.L;
+        this.fly = { x: a.x, y: a.y, vx: (x - a.x) / s, vy: (y - a.y) / s - (TROOP.g * s) / 2 };
+        const me = this.by; this.freeAt[me] = host.t + 1.2; this.freeAt[this.from] = 0; this.woken = { i: this.from, till: host.t + 1.6 }; this.by = -1; this.next = -1; this.turn = 0; this.from = me; this.falls++; this.say('back', me); sound.playWhoosh();
+        return this.hold(host, dt);
+      }
+      // (only one further on asks for him: the one he came from still catches him, and says nothing)
+      this.next = this.bait = -1;
+      const on = onward(rows, this.by);
+      let soon = 1;
+      for (const u of [0, 0.25, 0.5, 0.75, 1]) {
+        const s = (u * this.warns * this.beat) / TROOP.T;
+        if (s < this.whirl) continue;
+        const by = flown(rows, this.by, throwAt(m, ph(s), later(s)), host.t + s).by;
+        if (by < 0 || !on.includes(by)) continue;
+        if (rows[by].back) this.bait = by; else if (this.next < 0) { this.next = by; soon = u; }
+      }
+      // (he is caught in the very middle of a moment: nobody holds up hands for that one, there is no time to see them; whoever is quick may have it all the same)
+      // (nor for one that has come up at short notice, as his lean grows or eyes open: a slow thumb was late for it every time)
+      if (this.next < 0) this.fresh = false; else if (this.fresh || (heard < 0 && soon < 0.5)) { this.fresh = true; this.next = -1; }
+      if (this.next >= 0 && heard < 0) this.log.push({ t: host.t, what: 'asks', who: this.next });
+      const nowTo = this.whirl > 0 ? -1 : flown(rows, this.by, throwAt(m, this.phase, this.lean), host.t).by, lands = on.includes(nowTo) && !rows[nowTo].back;
+      if (flick && !lands && !on.includes(nowTo)) {
+        // (is there a moment coming, soon enough? then: wait ... now)
+        for (let s = 0.05; s <= TROOP.keeps && !this.kept; s += 0.05) { if (s < this.whirl) continue; const q = flown(rows, this.by, throwAt(m, ph(s), later(s)), host.t + s).by; if (on.includes(q) && !rows[q].back) this.kept = host.t + s + 0.1; }
+      }
+      // (kept: not on the very first edge of the moment, but a twentieth of a second into it)
+      const well = lands && flown(rows, this.by, throwAt(m, ph(0.05), later(0.05)), host.t + 0.05).by === nowTo;
+      if (this.kept ? well || host.t > this.kept && !this.whirl : flick && !this.whirl) {
+        this.kept = 0;
+        this.fly = throwAt(m, this.phase, this.lean);
+        this.fly.x += this.off.x; this.fly.y += this.off.y;
+        if (this.rocks >= 0 && lands && (side || this.lingers > 0)) this.knows = true;
+        this.away = 1e9; this.from = this.by; this.freeAt[this.by] = host.t + TROOP.after; this.by = -1; this.next = -1; this.turn = 0;
+        this.say('throw', this.from); sound.playWhoosh();
+      }
+    } else if (this.fly) {
+      const q = this.fly, y0 = q.y + HANG_DROP;
+      // (in the same small steps as it is foretold in, troop.ts flown)
+      this.turn += dt;
+      let by = -1;
+      for (let k = Math.max(1, Math.round(dt * 60)), n = k; n > 0 && by < 0; n--) { flyStep(q, dt / k); by = caughtBy(rows, q, (i) => host.t >= this.freeAt[i] && this.awake(i, host.t)); }
+      if (q.x < 30) { q.x = 30; q.vx = Math.abs(q.vx) * 0.3; }
+      // (their first: he goes by, low and early as he may, and a very long arm comes down)
+      const pale = this.robbed ? -1 : onward(rows, this.from).find((k) => rows[k].back) ?? -1;
+      if (pale >= 0 && Math.sign(q.vx) === Math.sign(rows[pale].x - rows[this.from].x)) { const d = Math.hypot(q.x - rows[pale].x, q.y - rows[pale].y - TROOP.L); if (by === pale || d > this.away) by = pale; this.away = d; }
+      if (by >= 0 && rows[by].back) this.robbed = true;
+      const y1 = q.y + HANG_DROP, floor = q.vy > 0 ? host.platforms.find((f) => !f.broken && q.x > f.x && q.x < f.x + f.width && f.y >= y0 - 1 && f.y <= y1) : undefined;
+      if (by >= 0) this.take(by, q.x, q.y, q.vx);
+      else if (floor || q.vy > 900) {
+        // (down: on something, or past every hand: he falls as ever from here)
+        Object.assign(p, { x: q.x, y: floor ? floor.y - 1 : y1, vx: floor ? 0 : q.vx, vy: floor ? 40 : q.vy, hanging: false });
+        if (floor && rows.some((m) => m.sits && Math.abs(q.x - m.x) <= m.sits + 40 && Math.abs(floor.y - m.y) < 4)) this.falls = 0; else this.falls++;
+        if (this.whole && floor) this.heap = { x: q.x, y: floor.y, n: this.whole.n };
+        this.whole = null;
+        this.fly = null; this.say(floor ? 'down' : 'miss', this.from);
+        const h = floor ? undefined : this.home;
+        if (h) return this.sets(h, host);
+      }
+    } else {
+      // (lost: back at once to the last bough he stood on)
+      if (p.grounded) this.home = (this.row.rests ?? []).find((q) => Math.abs(q.y - p.y) < 6 && p.x > q.x0 - 24 && p.x < q.x1 + 24) ?? this.home;
+      const h = this.home;
+      if (h && !p.grounded && p.y > h.y + TROOP.lost) { this.fly = null; return this.sets(h, host); }
+      // (the first of them reaches down for him as he comes under it)
+      const i = rows.findIndex((m, k) => m.first && host.t >= this.freeAt[k] && eyesOpen(m, host.t) && Math.hypot(p.x - m.x, p.y - HANG_DROP - (m.y + TROOP.L)) < TROOP.scoop && Math.abs(p.x - m.x) < 46);
+      // (it winds up first: back, and then on)
+      if (i >= 0) { this.take(i, p.x, p.y - HANG_DROP, rows[i + 1] && rows[i + 1].x < rows[i].x ? 1 : -1); this.walked = host.steer ?? 0; }
+    }
+    this.hold(host, dt);
+  }
+  /** in the chain: a flick grabs the next one on; and when they are all on, it lets go */
+  private chainStep(c: ChainRun, dt: number, host: PieceHost, flick: boolean) {
+    const rows = this.row.monkeys, k = Math.exp(-TROOP.draw * dt), full = c.full, t = host.t;
+    this.off.x *= k; this.off.y *= k;
+    const heard = this.cue;
+    const got = c.step(dt, flick && !full, t);
+    if (got === 'on') sound.playRoadStep(catchNote(++this.rung)); else if (got) { this.rung = Math.max(0, this.rung - 1); sound.playKnock(); }
+    if (got) this.log.push({ t, what: got === 'on' ? 'joins' : 'pale', who: got === 'on' ? c.on : c.on + 1 });
+    // (over to where they will come down, and back, while the last one is still climbing on)
+    if (c.row.all && c.on === c.row.joins.length && this.sees < 0) this.sees = 0; else if (this.sees >= 0) this.sees += dt;
+    this.next = -1;
+    if (full) {
+      const on = onward(rows, this.by), to = (s: number) => flown(rows, this.by, c.throwIn(s), t + s, 4.5).by;
+      const looks = this.sees >= 0 && this.sees < CHAIN.looks;
+      if (!looks) for (const s of [0, 0.25, 0.5, 0.75, 1]) { const by = to(s * TROOP.sees); if (on.includes(by)) { this.next = by; break; } }
+      // (nobody asks for a moment that is half gone as she grabbed on, or as the picture came back: whoever is quick may have it all the same)
+      if (this.fullAt !== this.by) { this.fullAt = this.by; this.fresh = true; }
+      if (looks) this.fresh = true; else if (this.next < 0) this.fresh = false; else if (this.fresh) this.next = -1;
+      const lands = on.includes(to(0));
+      // (a chain never drops him: a flick at the wrong moment is one more push, and they swing wider)
+      if (flick && !lands) { if (this.next >= 0) this.kept = t + (TROOP.sees * 1.25 * beatOf(c.on + 1)) / TROOP.T; else if (!looks) for (let s = 0.05; s <= TROOP.keeps && !this.kept; s += 0.05) if (on.includes(to(s))) this.kept = t + s + 0.12; if (!this.kept) c.pump(); }
+      if (this.kept && t > this.kept) this.kept = 0;
+      if (!looks && lands && (this.kept ? on.includes(to(0.05)) : flick)) {
+        this.kept = 0;
+        this.fly = c.throwIn(0); this.fly.x += this.off.x; this.fly.y += this.off.y;
+        if (c.row.all) { this.whole = { n: c.on + 1, a: c.at().a }; this.chains.delete(this.by); }
+        this.away = 1e9; this.from = this.by; this.freeAt[this.by] = t + TROOP.after; this.by = -1; this.next = -1; this.turn = 0;
+        this.say('throw', this.from); sound.playWhoosh();
+      }
+    }
+    if (this.cue && !heard) this.log.push({ t, what: 'asks', who: this.next >= 0 ? this.next : c.on });
+    this.hold(host, dt);
+  }
+  /** whose hands are up, and the picture */
+  private hold(host: PieceHost, dt: number) {
+    const rows = this.row.monkeys;
+    rows.forEach((_, i) => { const want = (i === this.next || i === this.bait) && this.by >= 0 || (this.fly && i !== this.from && flown(rows, this.from, this.fly, host.t, this.fly.g ? 4.5 : 1.6).by === i) ? 1 : 0; this.up[i] += (want - this.up[i]) * Math.min(1, dt * 14); });
+    this.look(host);
+  }
+
+  /** one swing there and back, for him now (s) */
+  get beat(): number { return TROOP.T * Math.min(TROOP.slowest, TROOP.slow ** Math.floor((this.falls + (this.easy ? 1 : 0)) / TROOP.misses)); }
+
+  /** how long before the moment they ask for him (s) */
+  private get warns(): number { return this.falls >= TROOP.misses || this.easy ? TROOP.sees : this.row.monkeys[this.begun]?.sees ?? TROOP.sees; }
+
+  /** the picture holds him, the bough he hangs from, and whoever is a throw away */
+  private look(host: PieceHost) {
+    if (!this.has) return;
+    const rows = this.row.monkeys, m = rows[this.by >= 0 ? this.by : this.from], p = host.player;
+    BOX.x0 = m.x - 226; BOX.x1 = m.x + 226; BOX.y0 = Math.min(m.y - 10, p.y - 110); BOX.y1 = Math.max(m.y + TROOP.L + 95, p.y + 6);
+    const c = this.chain, open = c || this.whole ? 2.1 : 1.6;
+    if (c) {
+      const R = (Math.min(c.row.joins.length + 1, c.on + 1.8)) * CHAIN.link;
+      BOX.x0 = m.x - Math.max(226, R * 0.84 + 72); BOX.x1 = m.x + Math.max(226, R * 0.84 + 72); BOX.y0 = m.y - 30; BOX.y1 = m.y + R + 110;
+    }
+    if (this.whole) { BOX.x0 = p.x - 330; BOX.x1 = p.x + 330; BOX.y0 = p.y - 420; BOX.y1 = p.y + 330; }
+    // (over to where they will come down, and back: a leap may be hard, never blind)
+    if (c && this.sees > 0.35 && this.sees < CHAIN.looks - 0.55) { const q = rows[onward(rows, this.by)[0]]; BOX.x0 = q.x - 260; BOX.x1 = q.x + 260; BOX.y0 = q.y - 420; BOX.y1 = q.y + 120; }
+    BOX.wide = open;
+    // (round over the bough with him: there is room over it from the first)
+    if (this.goesRound) BOX.y0 = Math.min(BOX.y0, m.y - 215);
+    // (everyone he may go on to from here)
+    if (!(c && (c.row.all || !c.full)) && !this.whole) for (const k of onward(rows, rows.indexOf(m))) { const q = rows[k]; BOX.x0 = Math.min(BOX.x0, q.x - (q.sits ? q.sits : 60)); BOX.x1 = Math.max(BOX.x1, q.x + 70); BOX.y0 = Math.min(BOX.y0, q.y - (q.sits ? 110 : 16)); }
+    if (this.fly) { BOX.x0 = Math.min(BOX.x0, p.x - 50); BOX.x1 = Math.max(BOX.x1, p.x + 50); }
+    host.frame(openFor(BOX, host.view, this.least));
+  }
+  /** the picture stands on the two of them, and he moves in it: it goes over to them slowly, and never swings with him */
+  layView(host: PieceHost, cam: { x: number; y: number }) {
+    if (!this.has) return;
+    const v = host.view, dt = Math.min(0.1, Math.max(0, host.t - this.cam.t));
+    if (host.t - this.cam.t > 0.3) { this.cam.x = cam.x; this.cam.y = cam.y; }
+    this.cam.t = host.t;
+    const x = (BOX.x0 + BOX.x1) / 2 - v.w / 2, y = v.h > v.w ? BOX.y0 - (v.h - (BOX.y1 - BOX.y0)) * 0.4 : (BOX.y0 + BOX.y1) / 2 - v.h / 2, k = 1 - Math.exp(-5 * dt);
+    this.cam.x += (x - this.cam.x) * k; this.cam.y += (y - this.cam.y) * k;
+    cam.x = Math.max(0, this.cam.x); cam.y = Math.min(this.tall - v.h, this.cam.y);
+  }
+
+  /** after the engine's own step: he is where the hands are */
+  places(host: PieceHost): boolean {
+    const p = host.player;
+    if (this.by >= 0) {
+      const q = this.chain?.at(), a = q?.a ?? this.angle(), h = q ?? handsAt(this.row.monkeys[this.by], a);
+      p.x = h.x + this.off.x + Math.sin(a) * HANG_DROP; p.y = h.y + this.off.y + Math.cos(a) * HANG_DROP;
+      p.facing = wayAt(this.phase);
+    } else if (this.fly) { p.x = this.fly.x; p.y = this.fly.y + HANG_DROP; if (Math.abs(this.fly.vx) > 20) p.facing = this.fly.vx > 0 ? 1 : -1; }
+    else return false;
+    p.vx = p.vy = 0; p.grounded = false;
+    return true;
+  }
+
+  /** lost over the dark: back at once to the last bough he stood on. In a level it costs him a heart, once at each bough */
+  private sets(h: NonNullable<TroopRow['rests']>[number], host: PieceHost): void {
+    const pays = this.row.hearts && !this.paid.has(h); if (pays) { this.paid.add(h); this.due = true; }
+    host.setBack(h.at, h.y, pays); (this.stands ??= new FreshThumb(host)).setBack(); this.say('set', this.begun);
+  }
+  /** she to whom the pale one tosses him back is woken by his shout: her eyes fly open, however they were (nobody is lost for what another did) */
+  private woken = { i: -1, till: 0 };
+  private awake(i: number, t: number): boolean { return eyesOpen(this.row.monkeys[i], t) || (this.woken.i === i && t < this.woken.till); }
+  private readonly paid = new Set<object>();
+  private due = false;
+  hurts(host: PieceHost): PieceHurt | null { if (!this.due) return null; host.player.invincibleTimer = 0; this.due = false; return { amount: 1, fromX: host.player.x, hold: true }; }
+
+  /** hung from its hands, he swings as they do; thrown, he turns over once, slowly, looking exactly as calm */
+  drawHero(ctx: CanvasRenderingContext2D, host: PieceHost): boolean {
+    if (!this.has) return false;
+    const p = host.player, was = { hanging: p.hanging, x: p.x, y: p.y, vx: p.vx };
+    const a = this.by >= 0 ? this.chain?.at().a ?? this.angle() : this.whole ? this.wholeAt() : 0, hx = p.x - Math.sin(a) * HANG_DROP, hy = p.y - Math.cos(a) * HANG_DROP;
+    if (painted()) {
+      const to = this.by >= 0 ? this.row.monkeys[onward(this.row.monkeys, this.by)[0]] : undefined; if (to && this.by >= 0 && !this.chain) this.way = to.x >= this.row.monkeys[this.by].x ? 1 : -1; else if (this.chain || this.whole) this.way = 1;
+      const u = Math.min(1, this.turn / 0.62), spin = this.by >= 0 || this.whole ? undefined : this.way * Math.PI * 2 * (this.row.monkeys[this.from]?.back ? -2 : 1) * (u * u * (3 - 2 * u));
+      paintHis(ctx, { x: hx, y: hy }, a, HOLDS * (this.chain || this.whole ? CHAIN.size : 1), host.t, this.way, spin); return true;
+    }
+    ctx.save();
+    if (this.whole) { ctx.translate(p.x, p.y - HANG_DROP); ctx.rotate(-a); Object.assign(p, { hanging: true, x: 0, y: HANG_DROP, vx: 0 }); drawHeroSloth(ctx, p, host.t); Object.assign(p, was); ctx.restore(); return true; }
+    if (this.by >= 0) { ctx.translate(hx, hy); ctx.rotate(-a); ctx.translate(-hx, -hy); }
+    else { const u = Math.min(1, this.turn / 0.62), s = p.facing * Math.PI * 2 * (this.row.monkeys[this.from]?.back ? -2 : 1) * (u * u * (3 - 2 * u)); ctx.translate(p.x, p.y - 45); ctx.rotate(s); ctx.translate(-p.x, -(p.y - 45)); }
+    Object.assign(p, { hanging: true, x: hx, y: hy + HANG_DROP, vx: 0 });
+    drawHeroSloth(ctx, p, host.t);
+    Object.assign(p, was);
+    ctx.restore();
+    return true;
+  }
+
+  /** how the whole chain lies in the air: he goes first, and they trail after him */
+  private wholeAt(): number { const u = Math.min(1, this.turn / 1.7); return this.whole!.a + 1.1 * u * u * (3 - 2 * u); }
+
+  /** the old one on the last bough: round, slow, both arms up when he can come */
+  private sitter(ctx: CanvasRenderingContext2D, m: MonkeyRow, up: number, p: { x: number; y: number }, t: number) {
+    const x = m.x + 34, y = m.y;
+    if (painted()) { paintSitter(ctx, x, y, up, { x: p.x - x, y: p.y - 45 - (y - 60) }, t, Math.round(m.x) % 7); return; }
+    ctx.strokeStyle = ctx.fillStyle = '#857b8a'; ctx.lineCap = 'round'; ctx.lineWidth = 9;
+    ctx.beginPath(); ctx.ellipse(x, y - 24, 25, 25, 0, 0, 7); ctx.fill();
+    ctx.beginPath(); for (const d of [-1, 1]) { ctx.moveTo(x + d * 18, y - 34); ctx.lineTo(x + d * (30 + 6 * up), y - 14 - (62 + 6 * Math.sin(t * 9)) * up); } ctx.stroke();
+    ctx.beginPath(); ctx.arc(x, y - 58, 23, 0, 7); ctx.fill();
+    const lx = p.x - x, ly = p.y - 45 - (y - 60), n = Math.hypot(lx, ly) || 1;
+    for (const d of [-1, 1]) { ctx.fillStyle = '#f29a2e'; ctx.beginPath(); ctx.arc(x + d * 12.5, y - 60, 12.5 + 3.5 * up, 0, 7); ctx.fill(); ctx.fillStyle = '#1c1a20'; ctx.beginPath(); ctx.arc(x + d * 12.5 + (lx / n) * 5, y - 60 + (ly / n) * 5, 5.5, 0, 7); ctx.fill(); }
+  }
+
+  /** how, without a word: a pale thumb on the glass goes over to that side, and stays there (where only his own lean gets him on, and he has not found it) */
+  private thumbShows(ctx: CanvasRenderingContext2D, host: PieceHost) {
+    const m = this.row.monkeys[this.by];
+    if (!m?.does || this.rocks < 0 || this.thumb || this.shows >= 0 || this.idle < TEACH.fidgets || this.idle > m.does) return;
+    const v = host.view, up = v.h > v.w, u = ((this.idle - TEACH.fidgets) / 1.7) % 1, go = Math.min(1, Math.max(0, (u - 0.18) / 0.25)), k = go * go * (3 - 2 * go);
+    ctx.save(); ctx.scale(1 / v.zoom, 1 / v.zoom);
+    put(ctx, 'thumb', 0, v.w * v.zoom * (up ? 0.26 : 0.16) + this.side() * 62 * k, v.h * v.zoom * (up ? 0.8 : 0.74), up ? 1 : 0.9, 0.92 * Math.min(1, u * 8, (1 - u) * 7));
+    ctx.restore();
+  }
+  /** (our night is all of the view: the world's own scenery is not painted under it) */
+  hides(v: { x0: number; x1: number; y0: number; y1: number }) { return nightStands() ? v : null; }
+  /** the wood by night, in its own paint: the sky, what lies far below, and every floor as a bough or a bank, just where it is */
+  private paintPlace(ctx: CanvasRenderingContext2D, host: PieceHost, moon?: { x: number; y: number; r: number }) {
+    const v = host.view, low = Math.max(...host.platforms.map((f) => f.y)); paintNight(ctx, v, moon); paintWood(ctx, v, moon ? moon.y + 780 : low + 420, moon ? this.row.monkeys.find((m) => m.chain)!.x - 900 : undefined); // (up there, over the tops; not over the ground he came from)
+    for (const f of host.platforms) if (!f.broken && f.x < v.x + v.w + 60 && f.x + f.width > v.x - 60 && f.y < v.y + v.h + 80) { if (f.height > 100) paintBank(ctx, f.x, f.x + f.width, f.y); else paintLog(ctx, f.x, f.x + f.width, f.y); }
+  }
+  draw(ctx: CanvasRenderingContext2D, l: PieceLayer, host: PieceHost) {
+    if (l === 'screen') return this.thumbShows(ctx, host);
+    const v = host.view, p = host.player, paint = painted(), great = this.row.monkeys.find((m) => m.chain?.all);
+    if (paint) this.paintPlace(ctx, host, great && { x: great.x + 830, y: great.y - 240, r: 330 });
+    // (the moon the whole chain flies across)
+    else for (const m of this.row.monkeys) if (m.chain?.all) { ctx.fillStyle = '#e9e3cc'; ctx.beginPath(); ctx.arc(m.x + 830, m.y - 240, 330, 0, 7); ctx.fill(); }
+    // (a toy's few words, where they belong; over the one who has him)
+    ctx.font = '700 23px Outfit, sans-serif'; ctx.textAlign = 'center'; ctx.fillStyle = '#fffbe8';
+    for (const w of this.row.words ?? []) if (this.by === w.at && (!w.robbed || this.robbed) && (this.rocks < 0 || this.knows || this.shown >= TEACH.times)) { const m = this.row.monkeys[w.at]; ctx.fillText(w.text, m.x, m.y - 34); }
+    this.row.monkeys.forEach((m, i) => {
+      if (m.x < v.x - 260 || m.x > v.x + v.w + 260 || m.y > v.y + v.h + 60 || m.y < v.y - 320) return;
+      if (m.sits) return this.sitter(ctx, m, this.up[i], p, host.t);
+      if (m.chain) { const c = this.chains.get(i); if (c) c.draw(ctx, p, host.t, i === this.by); else if (paint) paintLog(ctx, m.x - 120, m.x + 120, m.y - 14); else { ctx.fillStyle = '#4a4a55'; ctx.fillRect(m.x - 95, m.y - 18, 190, 18); } return; }
+      const has = i === this.by, a = has ? this.angle() : i === this.rocks && this.by >= 0 && this.lean < 0.5 ? 0.55 * Math.sin(host.t * 4.2) : 0.05 * Math.sin(host.t * 1.3 + i * 2), up = has ? 1 : this.up[i], open = has || this.awake(i, host.t);
+      let lx = p.x - m.x, ly = p.y - 60 - (m.y + 78);
+      if (has) { const f = throwAt(m, this.phase, this.lean); lx = f.vx; ly = f.vy; if (this.shows >= 0 && this.shows < TEACH.slow * 0.6) { const q = this.row.monkeys[this.rocks]; lx = q.x - m.x; ly = q.y - m.y; } else if (this.kept || this.shows >= 0 || this.shaking >= 0) { lx = p.x - m.x; ly = p.y - m.y; } }
+      drawMonkey(ctx, m, { a, up, open, has, lx, ly, ox: has ? this.off.x : 0, oy: has ? this.off.y : 0, back: m.back, rest: has || this.by >= 0 || this.fly ? 0 : m.first ? 8 : -26, t: host.t, i, ...(paint && has ? { hold: hisPaws(m, a, handsAt(m, a), this.off) } : {}) });
+      // (impatient: she looks at him, and shakes him so that it is to be seen)
+      if (has && this.shaking >= 0) {
+        const h = handsAt(m, a); ctx.save(); ctx.translate(h.x, h.y); ctx.rotate(-a); ctx.strokeStyle = '#f4ead0'; ctx.lineWidth = 6; ctx.lineCap = 'round'; ctx.beginPath();
+        for (const d of [-1, 1]) for (const k of [0, 1]) { const x = d * (50 + 20 * k), l = 26 + 10 * k; ctx.moveTo(x, 34 - l); ctx.quadraticCurveTo(x + d * 9, 34, x, 34 + l); }
+        ctx.stroke(); ctx.restore();
+      }
+    });
+    // the whole chain in the air, from his hands back; and in a heap where it came down
+    if (this.whole && this.fly) {
+      const a = this.wholeAt(); let x = p.x, y = p.y - HANG_DROP, last = a;
+      for (let i = this.whole.n - 1; i >= 0; i--) { const b = a - (this.whole.n - 1 - i) * 0.16 + 0.12 * Math.sin(host.t * 5 + i), at = { x, y }, held = i === this.whole.n - 1 ? a : last; x -= Math.sin(b) * CHAIN.link; y -= Math.cos(b) * CHAIN.link; drawLink(ctx, x, y, b, host.t, i, 1, holdsAt({ x, y }, b, at, held, i === this.whole.n - 1)); last = b; }
+    }
+    if (this.heap) for (let i = 0; i < this.heap.n; i++) { ctx.save(); ctx.translate(this.heap.x - 70 - (i % 3) * 52 + (i > 2 ? 26 : 0), this.heap.y - (i > 2 ? 44 : 0)); ctx.scale(CHAIN.size, CHAIN.size); this.sitter(ctx, { x: -34, y: 0 }, 0.5 + 0.5 * Math.sin(host.t * 6 + i), { x: p.x - this.heap.x + 70, y: p.y - this.heap.y }, host.t + i); ctx.restore(); }
+  }
+}
+export const TROOP_PIECE: PieceKind = { id: 'troop', start: (stage) => (stage.troop ? new TroopPiece(stage.troop, stage.config.levelHeight) : null) };
