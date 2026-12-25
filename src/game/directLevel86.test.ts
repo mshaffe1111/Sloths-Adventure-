@@ -50,3 +50,14 @@ test('the phone cuts him off in mid-flight: the next start puts him on the last 
     for (const r of [a, b, d, e]) r.e.stop();
   } finally { asNativeApp(false); clearFlag(); }
 });
+
+test("Dot's little map hangs on the dead top: his as he lands there, kept at once, and nothing opens and nobody speaks till he is at the door", () => {
+  const r = run(ID, 1), kept: string[] = [], shown: string[] = [], said: string[] = []; Object.assign(r.e.callbacks, { onFind: (id: string) => kept.push(id), onFindShow: (id: string) => shown.push(id), onGuide: (t: string) => said.push(t) }); r.e.isRunning = true;
+  const q = flight(r), finds = (r.e.currentStage.collectibles as Array<{ type: string; findId?: string; x: number; y: number; collected?: boolean }>).filter((c) => c.type === 'find'), m = q.masts[0];
+  assert.deepEqual(finds.map((c) => c.findId), ['w8_pocket']); assert.ok(Math.abs(finds[0].x - m.x) < 60 && m.y - finds[0].y > 20 && m.y - finds[0].y < 110, `the map ${Math.round(finds[0].x - m.x)}, ${Math.round(finds[0].y - m.y)} from where he stands`);
+  q.part = 'flies'; q.crest = 11; Object.assign(q.f, { mode: 'glide', x: m.x - 50, y: m.y - 30, vx: 120, vy: 60, stale: false }); q.thumb.down(1); for (let i = 0; i < 20 && Number.isNaN(m.found); i++) step(r);
+  assert.ok(!Number.isNaN(m.found) && finds[0].collected); assert.deepEqual(kept, ['w8_pocket']);
+  // (he stands up there as long as he likes)
+  q.thumb.up(1); for (let i = 0; i < 180; i++) step(r); assert.equal(q.f.mode, 'perch'); assert.deepEqual([shown, said], [[], []]);
+  r.e.exitTotemReached = true; step(r, 3); assert.deepEqual(shown, ['w8_pocket']); r.e.stop();
+});

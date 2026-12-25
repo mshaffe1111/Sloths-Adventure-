@@ -256,6 +256,8 @@ export interface Crown {
   rolls?: true;
   /** a dead top out of the wood over this crown, so far along and so high over it (px): the find is up there */
   mast?: readonly [number, number];
+  /** a story find caught on that dead top (finds.ts id), beside the scratches: his as he lands there, and shown only at the door (nobody says a word up here) */
+  holds?: string;
 }
 /** A WAVE: so much air between his crown and the next (px, edge to edge, a basin not counted), its dip this deep under the lower of the two, and the next this much higher (px; under 0, lower).
  *  NO TWO ALIKE IN A ROW: a narrow shallow one wants a short fold, a wide deep one a long one, so no steady beat fits them and he has to look */

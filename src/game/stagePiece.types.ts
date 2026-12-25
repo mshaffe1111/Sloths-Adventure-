@@ -102,6 +102,8 @@ export interface PieceHost {
   respawnAt(x: number, y: number): void;
   /** A PLACE KEPT WITHOUT A FLAG (ENG-SWIM, 8-6: no word and no flag up there): a run the phone cuts off comes back here (flagResume.ts), and the piece is given `held` again (StagePiece.resume). Whole numbers, 0 and up */
   keep?(x: number, y: number, held: readonly number[]): void;
+  /** he has this find of the stage's (finds.ts id): kept at once, and nothing opens and nobody speaks till he is at the door (ENG-SWIM) */
+  take?(findId: string): void;
   /**
    * Dot says this line now, as a must on every help setting (a giant's rule said again after his put-backs, gait.ts REMIND). Unset on
    * a host that has no guide (a test's)

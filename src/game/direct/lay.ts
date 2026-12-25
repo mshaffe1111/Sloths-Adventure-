@@ -100,7 +100,7 @@ import { beamFaults, type BeamRow } from '../beam.ts'; // (ENG-W6LIGHTS)
 import type { HouseRow } from '../oldHouse.ts'; // (ENG-W6MUD)
 import { layBeam, type BeamLaid } from '../pieces/beamPiece.ts'; // (ENG-W6LIGHTS)
 import { treeFaults, type NightTreeRow } from '../nightTree.ts'; // (ENG-W6LIGHTS)
-import { SWOOP_VIEW, swoopFaults, type SwoopRow } from '../swoop.ts'; // (ENG-SWIM)
+import { crestsOf, SWOOP_VIEW, swoopFaults, type SwoopRow } from '../swoop.ts'; // (ENG-SWIM)
 import { layNightTree, type NightTreeLaid } from '../pieces/nightTreePiece.ts'; // (ENG-W6LIGHTS)
 import { CHAIR_MOMENTS, chairWallFaults, loneChairFaults, type ChairRow, type ChairWallRow, type FallenChairRow } from '../chairWall.ts'; // (ENG-W6LIGHTS)
 import { layChair, layChairWall, layFallenChair, type ChairLaid, type ChairWallLaid, type FallenChairLaid } from '../pieces/chairWallPiece.ts'; // (ENG-W6LIGHTS)
@@ -1528,6 +1528,11 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
       const bad = [...swoopFaults(b.swoop), ...(swoop ? ['a second swoop: one a level'] : [])];
       if (bad.length) throw new Error(`direct level ${config.id}: beat '${b.name}': ${bad.join('; ')}`);
       swoop = b.swoop;
+      // (what hangs on a dead top: a find in plain sight, a little beside where he stands)
+      for (const c of crestsOf(b.swoop)) if (c.holds) {
+        if (!c.mast || !FIND_BY_ID[c.holds] || !PLAIN_FINDS[c.holds]) throw new Error(`direct level ${config.id}: beat '${b.name}': '${c.holds}' hangs on a dead top: it needs one (mast), to be a find, and a picture of its own (plainFindArt.ts)`);
+        pick({ type: 'find', findId: c.holds, hidden: false, plain: true as const, x: c.x + c.mast[0] + 34, y: c.y - c.mast[1] - 62 });
+      }
     }
     // [ENG-W6LIGHTS] the tree of night animals
     if (b.nightTree) {

@@ -25,7 +25,7 @@ const HIGH: Wave = { air: 540, deep: 460, up: 220, crown: { flat: [60, 50] } };
 const TREES: readonly Wave[] = [
   { air: 500, deep: 490, up: -20, crown: { flat: [110, 80], breath: 400, land: true, rest: true } }, { air: 560, deep: 480, up: 200, crown: { flat: [80, 60] } },
   { air: 450, deep: 380, up: -50, crown: { flat: [110, 80], breath: 400 } }, { air: 560, deep: 430, up: 250, crown: { flat: [110, 60], breath: 400 } },
-  { air: 600, deep: 450, up: 120, crown: { flat: [110, 130], mast: [-230, 270] } },
+  { air: 600, deep: 450, up: 120, crown: { flat: [110, 130], mast: [-230, 270], holds: 'w8_pocket' } },
 ];
 /** SHE TURNS OVER (swoopTurns.ts): she alone, seen for a whole turn from the crest before; and once more, with the small ones on the crown after her, who roll over when she does. The crowns after her stand so high that whoever only holds on after her throw comes down short, and whoever lets go once, early or late, gets over */
 const HER: NonNullable<Wave['crown']> = { flat: [126, 126], land: true, rest: true, turns: true, spring: 480 };
