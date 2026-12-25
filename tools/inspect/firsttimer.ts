@@ -91,6 +91,7 @@ import { firefliesBotStep, notIn } from './firefliesSkill.ts'; // (ENG-W6LIGHTS)
 import { herdBotStep } from './herdSkill.ts'; // (ENG-W6HERD)
 import { pictureBotStep } from './pictureSkill.ts'; // (ENG-W6LIGHTS)
 import { chairBotStep } from './chairSkill.ts'; // (ENG-W6LIGHTS)
+import { fireBotStep } from './fireSkill.ts'; // (ENG-W9FIRE)
 import type { OpenWaterPiece } from '../../src/game/pieces/openWaterPiece.ts'; // (ENG-SWIM)
 import type { FruitTree } from '../../src/game/w4Play.ts';
 import { airStep, ASSIST, blockBeside, canGrabSwing, lipHasRoom, WALL_H, DOUBLE_RISE, FORGIVE, secondJumpV, JUMP_RISE, PHYS, SWING, reachJump, reachJumpHeld, TIMED, pressLaunches, groundStep, takeOffStep, vineAmp, vinePeriod, LAND_HALF } from '../../src/game/physics.ts';
@@ -9300,7 +9301,7 @@ export class FirstTimerRun {
     const tide = tideBotStep(this); if (tide) { if (tide.wait) this.stillSpot = { until: this.t + DT }; return this.thumbOn(tide.pad); } // water that moves, and the wheels that move it (tideSkill.ts, ENG-W6TIDE)
     const ways = waysBotStep(this); if (ways) { this.rudeUntil = this.t + 1; if (ways.wait) this.stillSpot = { until: this.t + DT }; return this.thumbOn(ways.pad); } // the tower with two ways up (waysSkill.ts, ENG-BOTS2)
     const herd = herdBotStep(this); if (herd) { if (herd.wait) this.stillSpot = { until: this.t + DT }; return this.thumbOn(herd.pad); } // the neighbours' backs and the herd (herdSkill.ts, ENG-W6HERD)
-    const pic = pictureBotStep(this) ?? chairBotStep(this); if (pic) { this.rudeUntil = this.t + 1; if (pic.wait) this.stillSpot = { until: this.t + DT }; return this.thumbOn(pic.pad); } // a carving he goes into, and the chairs that come of it (pictureSkill.ts, chairSkill.ts, ENG-W6LIGHTS)
+    const pic = pictureBotStep(this) ?? chairBotStep(this) ?? fireBotStep(this); if (pic) { this.rudeUntil = this.t + 1; if (pic.wait) this.stillSpot = { until: this.t + DT }; return this.thumbOn(pic.pad); } // a carving he goes into, and the chairs that come of it (pictureSkill.ts, chairSkill.ts, ENG-W6LIGHTS)
     const moon = this.moonPad(); // ENG-W5H
     if (moon) return this.thumbOn(moon); // ENG-W5H
     const step = this.roomPad(); // ENG-W5H

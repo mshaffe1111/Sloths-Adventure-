@@ -59,7 +59,7 @@ export class TapCoalPiece implements StagePiece {
       for (const ev of this.events) this.happens(ev, c, r, i, host);
       if (c.phase === 'wait') return;
       // (the picture stands still on the place while they play)
-      if (Math.abs(p.x - r.x) < 420) host.frame({ x0: r.x - 185, x1: r.x + 235, y0: r.floor - 270, y1: r.floor + 70, still: 'both' });
+      if (Math.abs(p.x - r.x) < 420) host.frame({ x0: r.x - 185, x1: r.x + 235, y0: r.floor - 270, y1: r.floor + 70, still: 'both', wide: 1.2 });
       this.touch(c, r, host);
     });
   }
@@ -122,9 +122,9 @@ export class TapCoalPiece implements StagePiece {
   private lamp(ctx: CanvasRenderingContext2D, r: TapCoalRow, c: Coal, t: number) {
     const L = r.lamp!, y = r.floor - L.up, on = c.phase === 'lit';
     if (on) drawGlow(ctx, L.x, y, 170, 0.85 + 0.15 * Math.sin(t * 5));
-    ctx.fillStyle = '#4a4a52'; ctx.fillRect(L.x - 5, y + 14, 10, L.up - 14); ctx.fillRect(L.x - 20, r.floor - 8, 40, 8);
+    ctx.fillStyle = '#8b8a94'; ctx.fillRect(L.x - 5, y + 14, 10, L.up - 14); ctx.fillRect(L.x - 20, r.floor - 8, 40, 8);
     if (on) drawEmber(ctx, L.x, y, TAP.r, 0, 0, t, 1);
-    ctx.fillStyle = '#4a4a52'; ctx.beginPath(); ctx.moveTo(L.x - 30, y + 2); ctx.lineTo(L.x + 30, y + 2); ctx.lineTo(L.x + 16, y + 24); ctx.lineTo(L.x - 16, y + 24); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#8b8a94'; ctx.beginPath(); ctx.moveTo(L.x - 30, y + 2); ctx.lineTo(L.x + 30, y + 2); ctx.lineTo(L.x + 16, y + 24); ctx.lineTo(L.x - 16, y + 24); ctx.closePath(); ctx.fill();
   }
 }
 export const TAP_COAL_PIECE: PieceKind = { id: 'tapCoal', start: (stage) => (stage.tapCoals?.length ? new TapCoalPiece(stage.tapCoals) : null) };

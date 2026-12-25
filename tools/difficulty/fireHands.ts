@@ -3,16 +3,21 @@
  * `late`: sees it, waits, does it late, and never two things at once; `child`: goes on without stopping till something comes, does it a little early or late, taps twice; `never`: a thumb that never
  * stops: it runs, and taps all the time. Each has only what the picture shows him: where things are, how high.
  */
+import { fireAsks } from '../../src/game/fireLine.ts';
+import type { GazePiece } from '../../src/game/pieces/gazePiece.ts';
+import type { LampRoadPiece } from '../../src/game/pieces/lampRoadPiece.ts';
 import type { TapCoalPiece } from '../../src/game/pieces/tapCoalPiece.ts';
 
 export type Who = 'late' | 'child' | 'never';
 export const WHO: readonly Who[] = ['late', 'child', 'never'];
 export interface FirePad { left?: boolean; right?: boolean; down?: boolean; press?: boolean; jump?: boolean; punch?: boolean }
-interface Game { pieces: ReadonlyArray<{ kind: string }>; player: { x: number; y: number; grounded: boolean; vx: number }; gameTime: number }
+interface Game { pieces: ReadonlyArray<{ kind: string }>; player: { x: number; y: number; grounded: boolean; vx: number; ducking?: boolean; hp: number }; platforms: ReadonlyArray<{ x: number; y: number; width: number; height: number; broken?: boolean }>; gameTime: number; exitOn?: boolean; exitTotemReached?: boolean }
+/** what a thumb keeps in mind */
+interface Mind { tapped: number; since: number; hopped: number; down: number; /** the way he hopped */ way: number }
 const pieceOf = <T>(e: Game, kind: string) => e.pieces.find((q) => q.kind === kind) as unknown as T | undefined;
 
 /** the slow coal: he walks to where it is and taps it; null: none is there for him now */
-export function coalPad(e: Game, who: Who, s: { tapped: number; since: number; seen: string }): FirePad | null {
+export function coalPad(e: Game, who: Who, s: Mind): FirePad | null {
   const C = pieceOf<TapCoalPiece>(e, 'tapCoal'), p = e.player, i = C ? C.runs.findIndex((c, k) => c.phase !== 'wait' && c.phase !== 'lit' && Math.abs(C.rows[k].x - p.x) < 600) : -1;
   if (!C || i < 0) return null;
   const c = C.runs[i], d = c.x - p.x, t = e.gameTime, tap = (every: number): FirePad => { if (t - s.tapped < every) return {}; s.tapped = t; return { punch: true }; };
@@ -24,10 +29,54 @@ export function coalPad(e: Game, who: Who, s: { tapped: number; since: number; s
   return tap(who === 'late' ? 0.9 : 0.45);
 }
 
-/** he is through: the last coal is up in its lamp, and he is at the door (or there is no more to do) */
-export const won = (e: Game): boolean => { const C = pieceOf<TapCoalPiece>(e, 'tapCoal'); return !!C && C.runs.every((c) => c.phase === 'lit'); };
+/** the lamp road: he goes to the light's end, stands where the next one has to fly, and answers what comes; the look: he stands still (late: after a while; never: not at all) */
+export function roadPad(e: Game, who: Who, s: Mind): FirePad {
+  const R = pieceOf<LampRoadPiece>(e, 'lampRoad'), G = pieceOf<GazePiece>(e, 'gaze'), p = e.player, t = e.gameTime, n = R?.now ?? null;
+  // (each burn teaches: a child was too soon, and waits a little longer the next time)
+  const burnt = R?.fires.log.filter((q) => q.what === 'touch').length ?? 0;
+  const looked = G?.runs.some((g) => g.phase === 'on') ?? false;
+  if (!looked) s.since = t;
+  const ask = R ? fireAsks(R.fires.list, { x: p.x, y: p.y, vx: p.vx, grounded: p.grounded, ducking: p.ducking }, who === 'late' ? 0.3 : who === 'child' ? 0.46 - 0.05 * Math.min(4, burnt) : 0.36) : null;
+  // (a flick thumb lifts after 0.1 to 0.25 s)
+  if (t - s.hopped < (who === 'late' ? 0.1 : who === 'child' ? 0.16 : 0.24) && !p.grounded) return { jump: true, right: s.way > 0, left: s.way < 0 };
+  if (t < s.down) return { down: true };
+  if (ask) {
+    // (one that never stops hops at everything, till a high one has had him twice)
+    const act = who === 'never' && ask.act === 'duck' && burnt < 2 ? 'hop' : ask.act;
+    if (act === 'duck') { s.down = t + ask.inS + 0.32; return { down: true }; }
+    if (p.grounded && t - s.hopped > 0.5) { s.hopped = t; s.way = who === 'never' ? 1 : 0; return { press: true, jump: true, right: who === 'never' }; }
+  }
+  if (looked && who !== 'never' && t - s.since > (who === 'late' ? 0.55 : 0.2)) return {};
+  if (n && p.x > n.s.x0 && !n.s.on) {
+    // (a wick that ends high: up on what stands there; he sees it does not reach when one has gone by under it)
+    const high = n.s.lamps.some((l, k) => n.r.lit[k] < 0 && l.wick > 100), stone = high && (who === 'child' || R!.log.some((q) => q.what === 'under' && q.stand === n.i)) ? e.platforms.find((q) => q.y < n.s.floor && q.y > n.s.floor - 100 && q.x > n.s.x0 - 10 && q.x + q.width < n.s.edge + 10) : undefined;
+    if (stone && !(p.grounded && p.y < n.s.floor - 20)) return towards(e, s, stone.x + stone.width / 2);
+    if (stone) return {};
+    // (quiet: a child hops as the light does; late waits and one comes; never hops all the time)
+    if (n.s.quiet && who !== 'late' && !R!.fires.list.length && !n.r.queue.length && p.grounded && t - s.hopped > 0.75 && t - n.r.since > 1.2) { s.hopped = t; s.way = 0; return { press: true, jump: true }; }
+    if (who !== 'never' && p.x > n.s.x0 + 130) return {};
+  }
+  return onward(e, s, who);
+}
+/** he goes to x, over what stands in the way */
+function towards(e: Game, s: Mind, x: number): FirePad {
+  const p = e.player, d = x - p.x, t = e.gameTime;
+  if (Math.abs(d) < 14 && p.grounded) return {};
+  const near = Math.abs(d) < 118;
+  if (near && p.grounded && t - s.hopped > 0.4) { s.hopped = t; s.way = Math.sign(d); return { press: true, jump: true, right: d > 0, left: d < 0 }; }
+  return { right: d > 8, left: d < -8, jump: t - s.hopped < 0.25 };
+}
+/** right, and a hop where the floor ends or a step stands */
+function onward(e: Game, s: Mind, _who: Who): FirePad {
+  const p = e.player, t = e.gameTime, over = (x: number) => e.platforms.some((q) => !q.broken && x > q.x && x < q.x + q.width && Math.abs(q.y - p.y) < 8), step = e.platforms.some((q) => !q.broken && q.y < p.y - 26 && q.y + q.height > p.y - 60 && q.x > p.x && q.x < p.x + 62);
+  if (p.grounded && t - s.hopped > 0.3 && (!over(p.x + 34) || step)) { s.hopped = t; s.way = 1; return { press: true, jump: true, right: true }; }
+  return { right: true, jump: t - s.hopped < 0.3 };
+}
+
+/** he is through: at the door; on a coal's own ground, it is up in its lamp */
+export const won = (e: Game): boolean => (e.pieces.some((q) => q.kind === 'lampRoad') ? !!e.exitOn || !!e.exitTotemReached : !!pieceOf<TapCoalPiece>(e, 'tapCoal')?.runs.every((c) => c.phase === 'lit'));
 /** a thumb, for a whole play */
 export function handFor(who: Who): (e: Game) => FirePad {
-  const s = { tapped: -9, since: 0, seen: '' };
-  return (e) => coalPad(e, who, s) ?? { right: true };
+  const s: Mind = { tapped: -9, since: 0, hopped: -9, down: -9, way: 0 };
+  return (e) => coalPad(e, who, s) ?? roadPad(e, who, s);
 }

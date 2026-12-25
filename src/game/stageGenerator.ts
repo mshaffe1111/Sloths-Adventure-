@@ -324,6 +324,11 @@ export interface GeneratedStage {
   ceilings?: import('./pieces/ceilingPiece.ts').CeilingLaid[];
   /** [ENG-W9FIRE] the slow coals he taps back (tapCoal.ts; direct/lay.ts Beat.tapCoals; pieces/tapCoalPiece.ts) */
   tapCoals?: import('./tapCoal.ts').TapCoalRow[];
+  /** [ENG-W9FIRE] fire along a line (fireLine.ts; Beat.fires; pieces/firePiece.ts) */
+  fires?: import('./fireLine.ts').FireRow[];
+  /** [ENG-W9FIRE] the lamps he lights by letting the fire past him (lampRoad.ts); the warm look (gaze.ts) */
+  lampRoad?: import('./lampRoad.ts').LampRoadRow;
+  gazes?: import('./gaze.ts').GazeRow[];
   /** the plain beams that stop his head (beam.ts; direct/lay.ts Beat.beams; pieces/beamPiece.ts) (ENG-W6LIGHTS) */
   beams?: import('./pieces/beamPiece.ts').BeamLaid[];
   /** (ENG-W6MUD) oldHouse.ts */

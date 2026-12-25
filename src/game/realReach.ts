@@ -60,6 +60,10 @@ import { DOOR, type SpireDoor } from './spire/spireDoor.ts';
 import { bloomUp, TUG, tugOut, type RudeRows, type ThirstyState, type TugState } from './w5Rude.ts'; // (ENG-W5D)
 import { breathAt, breathOf, type Moon, type MoonStep, type W5Moon } from './w5Moon.ts'; // (ENG-W5D)
 import type { W5Rooms } from './w5Rooms.ts'; // (ENG-W5D)
+import { fireAsks, type FireKind } from './fireLine.ts'; // [ENG-W9FIRE]
+import { catches } from './lampRoad.ts'; // [ENG-W9FIRE]
+import type { LampRoadPiece } from './pieces/lampRoadPiece.ts'; // [ENG-W9FIRE]
+import type { TapCoalPiece } from './pieces/tapCoalPiece.ts'; // [ENG-W9FIRE]
 import type { Trolley } from './w5Kit.ts'; // (ENG-W5D)
 
 export type NodeKind = 'p' | 'v' | 'r' | 'l' | 'b' | 'n';
@@ -214,6 +218,9 @@ export const REACH_CHAIR = { ladder: true };
 /** the musical web's leaves (ENG-W5E; w5Pads.ts), on unless planted off (padsReach.test.ts plants each off: RED). `tune`: he goes by the tune;
  *  `rung`: a bell's leaves play once its line has been held (off: they never do) */
 export const REACH_PADS = { tune: true, rung: true };
+/** [ENG-W9FIRE] the lamp road (lampRoad.ts) and the slow coal (tapCoal.ts): at the stand that holds him he answers each coal as the fire's own rule asks (fireLine.ts fireAsks), from the footing whose height reaches
+ *  the wick, till the lamps burn; and he taps the coal home till it stays. Only the engine's own lamps open the road. A planted fault turns one off (lampRoadReach.test.ts) */
+export const REACH_FIRE = { answers: true, taps: true };
 
 /** World 5's second half (ENG-W5D): a pot in the middle of his floor (5-5), Dot's tug, the thirsty flower, the trolley's rail and the creep under a cloth (5-6), the note on the empty chair (5-7),
  *  the moonflowers' steps (5-8), the one-screen rooms (5-9), a crumbling step whole again after each try (5-7); on unless planted off (w5ReachPieces.test.ts plants each off: RED) */
@@ -1648,10 +1655,42 @@ export class RealReach {
   }
 
   /** stand still where Dot picks a knot, and on a frond's spot, wherever those spots have been reached */
+  /** [ENG-W9FIRE] the lamp road's stand that holds him, and the slow coal: played where he has got to; true when the light went on (REACH_FIRE) */
+  private workFire(): boolean {
+    const sim = this.sim, all = sim.e.pieces as ReadonlyArray<{ kind: string }>, road = all.find((q) => q.kind === 'lampRoad') as unknown as LampRoadPiece | undefined, tap = all.find((q) => q.kind === 'tapCoal') as unknown as TapCoalPiece | undefined;
+    let changed = false;
+    const n = road?.now;
+    if (n && !n.s.on) {
+      // (where he stands is what it flies at: the first footing of the stand he has got to from which something thrown there reaches the wick)
+      const kinds: FireKind[] = n.s.quiet ? ['low'] : n.s.throws, wick = n.s.lamps.find((_, k) => n.r.lit[k] < 0)!;
+      const spots = [...this.reached.values()].filter((a) => a.kind === 'p' && a.b! > n.s.x0 && a.a! < n.s.edge && a.y! <= n.s.floor).sort((a, b) => b.y! - a.y!);
+      const a = spots.find((q) => kinds.some((kind) => catches(wick, n.s.floor, { kind, y: q.y!, side: 1 })));
+      if (a) {
+        sim.stand((Math.max(n.s.x0 + 20, a.a!) + Math.min(n.s.edge - 40, a.b!)) / 2, a.y!);
+        for (let f = 0; f < 30 * 24 && !n.r.done; f++, this.frames++) {
+          const p = sim.p, ask = REACH_FIRE.answers ? fireAsks(road!.fires.list, { x: p.x, y: p.y, vx: p.vx, grounded: p.grounded, ducking: p.ducking }, 0.3) : null;
+          sim.frame({ press: ask?.act === 'hop' && p.grounded, jump: !p.grounded || ask?.act === 'hop', down: ask?.act === 'duck' });
+        }
+        changed = n.r.done;
+        this.notes.push(`lamp road, stand ${n.i + 1}: ${changed ? 'lit' : 'still dark'}`);
+      }
+    }
+    tap?.rows.forEach((r, i) => {
+      const c = tap.runs[i], a = c.phase === 'lit' || !r.lamp || !REACH_FIRE.taps ? undefined : this.standingNear(r.x - 60, r.x + 60, r.floor, 40);
+      if (!a) return;
+      sim.stand(Math.max(a.a!, Math.min(a.b!, r.x)), r.floor);
+      for (let f = 0; f < 30 * 60 && c.phase !== 'lit'; f++, this.frames++) { const p = sim.p, d = c.x - p.x, down = c.phase === 'spot', far = down && Math.abs(d) > 70; sim.frame({ punch: down && !far && f % 12 === 0, right: far && d > 0, left: far && d < 0 }); }
+      if (c.phase === 'lit') changed = true;
+      this.notes.push(`the slow coal: ${c.phase === 'lit' ? 'up in its lamp' : 'still in play'}`);
+    });
+    if (changed) sim.wait(0.2);
+    return changed;
+  }
+
   private workPieces(): boolean {
     const sim = this.sim;
     // (each in turn, all of them; ENG-W5D)
-    if ([this.workRude(), this.workMoon(), this.workRail()].some(Boolean)) return true;
+    if ([this.workRude(), this.workMoon(), this.workRail(), this.workFire()].some(Boolean)) return true;
     const w4 = sim.w4?.w4;
     if (!w4) return false;
     let changed = false;

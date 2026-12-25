@@ -1,5 +1,5 @@
 /**
- * WORLD 9'S FIRE ON THE BUILT PAGE, BY ONE FINGER (ENG-W9FIRE): node tools/testlink/fireplay.mjs <toy> <out dir> [who=late,child,never] [ways=upright,sideways] [easy] [way=<its switch's name>] [stills=<every s>] [secs=<most s>]
+ * WORLD 9'S FIRE ON THE BUILT PAGE, BY ONE FINGER (ENG-W9FIRE): node tools/testlink/fireplay.mjs <toy> <out dir> [who=late,child,never] [ways=upright,sideways] [easy] [way=<its switch's name>] [stills=<every s>] [secs=<most s>] [sharp: stills twice as fine]
  * The page is build.py --toy <toy>. Real touches go through the browser; the thumb (tools/difficulty/fireHands.ts) looks at the running game and says what it wants; nothing in the game is set. It prints how each play ended, its
  * seconds, hearts, the longest the finger lay still or off (s) and any page error, and exits 1 if one did not get there.
  */
@@ -55,7 +55,7 @@ const play = ([who]) => {
 let bad = 0;
 const jobs = arg('who', 'late,child,never').split(',').flatMap((who) => arg('ways', 'upright,sideways').split(',').map((w) => [who, w]));
 await Promise.all(jobs.map(async ([who, name]) => {
-  const [width, height] = name === 'upright' ? [390, 844] : [844, 390], ctx = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1, isMobile: true, hasTouch: true }), page = await ctx.newPage(), cdp = await ctx.newCDPSession(page), errors = [];
+  const [width, height] = name === 'upright' ? [390, 844] : [844, 390], ctx = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: process.argv.includes('sharp') ? 2 : 1, isMobile: true, hasTouch: true }), page = await ctx.newPage(), cdp = await ctx.newCDPSession(page), errors = [];
   page.on('pageerror', (e) => errors.push(e.message.slice(0, 200)));
   page.on('console', (m) => m.type() === 'error' && errors.push(m.text().slice(0, 200)));
   await page.exposeFunction('__finger', (type, x, y) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y, id: 1 }] }).catch(() => {}));
@@ -66,11 +66,11 @@ await Promise.all(jobs.map(async ([who, name]) => {
   await page.evaluate(play, [who]);
   const t0 = Date.now(); let k = 0, end = null;
   while (Date.now() - t0 < most * 1000) {
-    const q = await page.evaluate(() => { const e = window.__toy.engine(), R = window.__run; return { won: window.__hands.won(e) || !!document.querySelector('.ft-again'), t: e.gameTime - R.t0, x: Math.round(e.player.x), hp: e.player.hp, h0: R.hearts, most: R.most, at: Math.round(R.at), cry: window.__cry }; });
+    const q = await page.evaluate(() => { const e = window.__toy.engine(), R = window.__run; return { won: window.__hands.won(e) || !!document.querySelector('.ft-again'), t: e.gameTime - R.t0, x: Math.round(e.player.x), hp: e.player.hp, h0: R.hearts, most: R.most, at: Math.round(R.at), vw: Math.round(e.camera.viewportWidth), cry: window.__cry }; });
     if (q.cry) errors.push(q.cry);
     end = q;
     if (q.won || q.cry) break;
-    if (every && Date.now() - t0 > k * every * 1000) { await page.screenshot({ path: path.join(out, `${who}-${name}-${String(k).padStart(2, '0')}.jpg`), type: 'jpeg', quality: 80 }); k++; }
+    if (every && Date.now() - t0 > k * every * 1000) { if (process.argv.includes('view')) console.log(`${who} ${name} still ${k}: t ${q.t.toFixed(1)} x ${q.x} view ${q.vw}`); await page.screenshot({ path: path.join(out, `${who}-${name}-${String(k).padStart(2, '0')}.jpg`), type: 'jpeg', quality: 80 }); k++; }
     await page.waitForTimeout(every && every < 0.3 ? 20 : 60);
   }
   await page.screenshot({ path: path.join(out, `${who}-${name}-end.jpg`), type: 'jpeg', quality: 85 });
