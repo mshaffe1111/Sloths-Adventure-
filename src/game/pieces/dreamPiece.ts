@@ -17,10 +17,6 @@ const LOOK = {
   dream: { sky: '#6a5a86', far: '#7a6998', bough: '#e6def6', top: '#ffffff', trunk: '#4a4744', line: 'rgba(38, 32, 58, 0.55)' },
   hill: { sky: '#8fae7a', far: '#9cba86', bough: '#e6def6', top: '#fff6d8', trunk: '#4a4744', line: 'rgba(38, 50, 38, 0.45)' },
 } as const;
-const HIM = new URL('../../assets/hero/journal-poses.webp', import.meta.url).href;
-let him: HTMLImageElement | null = null;
-const asleep = (): HTMLImageElement | null => { if (!him && typeof Image !== 'undefined') { him = new Image(); him.src = HIM; } return him?.complete && him.naturalWidth ? him : null; };
-
 /** how tall he is drawn (px); the engine's box is 48 */
 const TALL = 66;
 let dotImg: HTMLImageElement | null = null; const BIRD = new URL('../../assets/characters/dot-perch-atlas.webp', import.meta.url).href;
@@ -57,7 +53,7 @@ export class DreamPiece implements StagePiece {
   ripe: number | null = null;
   constructor(readonly row: DreamLaid, host: PieceHost, private readonly out: readonly [number, number], /** the level's door is there only while he is awake */ private readonly doorIs: (there: boolean) => void) {
     this.fresh = new FreshThumb(host);
-    if (row.hill) asleep();
+    if (row.hill) art.HIM_SHEET.load();
     this.tapir = row.tapir ? { x: row.tapir.x, y: row.tapir.floor, vx: 0, vy: 0, lies: 9, face: -1 } : null;
     this.set(host, 'awake');
     if (row.opens !== undefined) this.hang(host, row.opens);
@@ -146,9 +142,7 @@ export class DreamPiece implements StagePiece {
     const H = this.row.hill, p = host.player;
     this.ear += dt;
     if (!H || this.world !== 'hill' || this.lid >= 0) return;
-    // (his back is as far as it goes: who runs off it slides down it on to his hip, and does not fall past him to his feet)
-    if (p.x < H.x + 30 && p.y < H.y + (HILL.mid + 24) * H.k && p.y > H.y) { p.x = H.x + 30; p.vx = Math.max(0, p.vx); }
-    // (and further up the line of his back holds: a hop off it ends on the next place down, not two or three further)
+    // (the line of his back holds: a hop off it ends on the next place down, not two or three further)
     if (!p.grounded && H.back) for (let i = 1; i < H.back.length; i++) { const [x0, y0] = H.back[i - 1], [x1, y1] = H.back[i]; if (p.y > y0 || p.y < y1) continue; const x = x0 + ((x1 - x0) * (y0 - p.y)) / (y0 - y1); if (p.x < x) { p.x = x; p.vx = Math.max(0, p.vx); } }
     if (!p.grounded && H.lip && p.y < H.boughs[1][1]) { const x = H.lip[0] + (p.y > H.lip[1] + 4 ? 26 : 0); if (p.x > x && p.x - Math.max(0, p.vx) * dt <= x + 4) { p.x = x; p.vx = 0; } }
     H.boughs.forEach((q, k) => {
@@ -215,7 +209,7 @@ export class DreamPiece implements StagePiece {
     const H = this.row.hill;
     if (this.world === 'hill' && H) {
       // (all of him as he comes and as he is on top; nearer while he climbs)
-      const mid = H.x + 0.52 * HILL.from[2] * H.k, floor = H.boughs[0][1], near = p.y < floor - 150 && p.y > H.lid[1] + 190 && this.lid < 0, half = near ? 235 : 330, m = near ? Math.max(mid - 190, Math.min(mid + 120, p.x)) : mid;
+      const mid = H.x + 0.52 * HILL.from[2] * H.k, floor = H.boughs[0][1], near = p.y < floor - 150 && p.y > H.lid[1] + 190 && this.lid < 0, half = near ? 235 : 430, m = near ? Math.max(mid - 190, Math.min(mid + 120, p.x)) : mid;
       host.frame({ x0: m - half, x1: m + half, y0: p.y - (near ? 330 : 440), y1: p.y + 110, foot: 0.8, wide: 1.6, rate: 1.6 });
       return;
     }
@@ -264,6 +258,8 @@ export class DreamPiece implements StagePiece {
   private upOn(host: PieceHost, more = 0) { const t = this.tapir, p = host.player; if (this.world === 'awake' && t && !this.hangs && this.over === 0 && Math.abs(p.x - t.x) < TAPIR.w / 2 + more && p.y > t.y - TAPIR.h + 6 && p.y < t.y + 10) Object.assign(p, { y: t.y - TAPIR.h - this.up() - 2, vy: Math.max(0, p.vy) }); }
   /** he may stand on it so long (every time it has thrown him it sleeps deeper: who waits gets over too) */
   private long(host: PieceHost): number { return TAPIR.stands * (host.easy ? DREAM.easy : 1) + 0.6 * Math.min(3, this.shrugs); }
+  /** how fast he goes, over the last moments (px a s): who treads to and fro on one spot stands */
+  private going = 0;
   /** how far it is curled up, 0 to 1: a ball is a little higher than its back, and who stands on it is lifted with it */
   curl = 0;
   private curls(dt: number, host: PieceHost, on: boolean) {
@@ -292,9 +288,10 @@ export class DreamPiece implements StagePiece {
       this.over += dt; if (this.over >= TAPIR.turns) { this.over = 0; q.broken = false; t.face = this.next; }
       return;
     }
-    const was = this.back; this.back = on ? this.back + dt : 0; /* (new with each landing: who keeps moving is never thrown) */
+    this.going += (p.vx - this.going) * Math.min(1, dt / 0.2);
+    const was = this.back; this.back = !on ? 0 : Math.abs(this.going) > 60 ? this.back : this.back + dt; /* (new with each landing; and it runs only as he stands: thrown while he was running already he fell into the gap, W8-PITCH-2, 12-25) */
     if (was < long - TAPIR.warns && this.back >= long - TAPIR.warns) sound.playHeadSnore(0, 0.9);
-    if (this.back < long) return;
+    if (this.back < long || this.back === was) return;
     { const was = t.face; t.face = (-was) as 1 | -1; this.next = this.lying(t.x, t.y) || was; t.face = was; }
     this.back = 0; this.over = 0.001; this.shrugs++; this.free = 0.9; /* (thrown, he does not fly into the flower over it) */ q.broken = true;
     this.end = p.x < t.x ? -1 : 1; this.curl = 1;
@@ -304,15 +301,15 @@ export class DreamPiece implements StagePiece {
   /** since when it has seen him, at the very end (s); -1, not yet */
   room = -1;
   /** (it lies before the door still: nobody goes in over it. Free, it is open at once, or he has walked by it) */
-  private blocks(): boolean { return !!this.row.doze && !!this.tapir && (this.room < TAPIR.looks || this.tapir.x - TAPIR.w / 2 < this.out[0] - 30); }
+  private blocks(): boolean { return !!this.row.doze && !!this.tapir && (this.room < TAPIR.looks + TAPIR.eyes || this.tapir.x - TAPIR.w / 2 < this.out[0] - 30); }
   /** AWAKE FOR GOOD, it lies before the door: he comes, one eye opens, and it shuffles over, once, for him */
   private makesRoom(dt: number, host: PieceHost) {
     const t = this.tapir!, D = this.row.doze, p = host.player, q = this.plat(host, this.row.tapirId!); if (!D || this.world !== 'awake') return;
     if (this.room < 0) { if (Math.abs(p.x - t.x) > TAPIR.near) return; this.room = 0; sound.playHeadSnore(0, 0.6); this.log.push({ t: host.t, what: 'tapir opens one eye', at: Math.round(t.x) }); }
     const was = this.room, shut = this.blocks(); this.room += dt;
-    const u = Math.max(0, Math.min(1, (this.room - TAPIR.looks) / TAPIR.moves)); t.x = D.x + (D.to - D.x) * u * u * (3 - 2 * u); q.x = t.x - TAPIR.w / 2;
+    const u = Math.max(0, Math.min(1, (this.room - TAPIR.looks - TAPIR.waits) / TAPIR.moves)); t.x = D.x + (D.to - D.x) * u * u * (3 - 2 * u); q.x = t.x - TAPIR.w / 2;
     if (shut && !this.blocks()) this.doorIs(true);
-    const done = TAPIR.looks + TAPIR.moves; if (was < done && this.room >= done) { sound.playLand(0.4); this.log.push({ t: host.t, what: 'tapir has made room', at: Math.round(t.x) }); }
+    const done = TAPIR.looks + TAPIR.waits + TAPIR.moves; if (was < done && this.room >= done) { sound.playLand(0.4); this.log.push({ t: host.t, what: 'tapir has made room', at: Math.round(t.x) }); }
   }
   /** it lies down where he wakes: on the first bough of the waking tree under that bloom */
   private lieDown(i: number, host: PieceHost) {
@@ -492,42 +489,18 @@ export class DreamPiece implements StagePiece {
   }
   /** himself, asleep, as big as a hill; and as the lid opens, his eye */
   private himself(c: Ctx, host: PieceHost) {
-    const H = this.row.hill!, img = asleep(), [sx, sy, sw, sh] = HILL.from, y1 = H.y + sh * H.k, T = 6;
-    c.fillStyle = '#5f7a4d'; c.fillRect(host.view.x - 40, y1 - 10, host.view.w + 80, 2000);
-    // (WHERE HIS BACK HOLDS, IT IS SEEN: a mane in soft rolls down from his head, behind the picture of him; and a tuft at his chin, by the ledge that catches. Never points: those are thorns)
-    const rolls: Array<[number, number, number]> = [], B = H.back ?? [];
-    for (let k = 1; k < B.length; k++) { const [x0, y0] = B[k - 1], [x1, y1] = B[k], n = Math.max(1, Math.round(Math.hypot(x1 - x0, y1 - y0) / 34)); for (let j = 0; j < n; j++) { const u = (j + 0.5) / n; rolls.push([x0 + (x1 - x0) * u + 8, y0 + (y1 - y0) * u - 22, 30 + 4 * ((j + k) % 2)]); } }
-    // (and a beard, that looks out from under his jaw where the ledge ends: his own, behind his face)
-    if (H.lip) for (const [dx, dy, r] of [[112, -22, 17], [96, 6, 22], [70, 34, 25], [36, 58, 27], [-4, 76, 27], [-46, 86, 26], [-88, 88, 24]] as const) rolls.push([H.lip[0] + dx, H.lip[1] + dy, r]);
-    if (B.length) {
-      c.fillStyle = '#5e3319'; c.beginPath(); for (const [x, y, r] of rolls) { c.moveTo(x + r + 4, y); c.arc(x, y, r + 4, 0, 7); } c.fill();
-      c.fillStyle = '#c17b3f'; c.beginPath(); for (const [x, y, r] of rolls) { c.moveTo(x + r, y); c.arc(x, y, r, 0, 7); } c.fill();
-      c.beginPath(); c.moveTo(H.x + 60 * H.k, B[0][1]); for (const [x, y] of B) c.lineTo(x + 8, y - 22); c.lineTo(H.x + 74 * H.k, B[B.length - 1][1]); c.closePath(); c.fill();
-      c.strokeStyle = 'rgba(94, 51, 25, 0.45)'; c.lineWidth = 3; c.lineCap = 'round'; for (const [x, y, r] of rolls) { c.beginPath(); c.arc(x + 4, y + 2, r * 0.55, 2.4, 3.9); c.stroke(); }
-    }
-    // (in bands, each as high as his breath has it there, and his chest a little wider with it)
-    if (img) for (let y = 0; y < sh; y += T) {
-      const h = Math.min(T, sh - y), a = H.y + y * H.k - breathe(y, host.t), z = H.y + (y + h) * H.k - breathe(y + h, host.t), w = 1 + breathe(y, host.t) * 0.0016;
-      c.drawImage(img, sx, sy + y, sw, h, H.x - (sw * H.k * (w - 1)) / 2, a, sw * H.k * w, z - a + 1.2);
-    }
-    else { c.fillStyle = '#8a5a34'; c.fillRect(H.x, H.y, sw * H.k, sh * H.k); }
-    // (where a foot holds: a soft roll of his own fur, light on top. Never a row of points: those are thorns)
+    const H = this.row.hill!, floor = H.boughs[0][1], rise = (y: number) => breathe(y, host.t);
+    if (!art.himself(c, host.view, host.t, H, floor, HILL.from[3], rise)) { c.fillStyle = '#8a5a34'; c.fillRect(H.x, H.y, HILL.from[2] * H.k, floor - H.y); }
     H.boughs.forEach((q, k) => {
       if (q[3]) return;
-      const y = q[1] - breathe((q[1] - H.y) / H.k, host.t);
-      if (k === H.boughs.length - 1) {
-        // (his ear: it twitches when somebody treads on it)
-        const m = q[0] + q[2] / 2, tw = this.ear < 0.7 ? Math.sin(this.ear * 34) * 0.16 * (1 - this.ear / 0.7) : 0;
-        c.save(); c.translate(m, y + 34); c.rotate(tw);
-        c.fillStyle = '#7a4723'; c.beginPath(); c.ellipse(0, 0, q[2] / 2 + 6, 36, 0, Math.PI, 0); c.fill(); c.fillStyle = '#e2a877'; c.beginPath(); c.ellipse(0, 0, q[2] / 2 - 18, 20, 0, Math.PI, 0); c.fill();
-        c.restore(); return;
-      }
-      c.fillStyle = 'rgba(94, 52, 26, 0.55)'; c.beginPath(); c.roundRect(q[0] - 4, y + 3, q[2] + 8, 22, 11); c.fill(); c.fillStyle = 'rgba(255, 238, 200, 0.92)'; c.beginPath(); c.roundRect(q[0], y, q[2], 10, 5); c.fill();
+      const y = q[1] - rise((q[1] - H.y) / H.k), tuft = k === H.boughs.length - 1, tw = tuft && this.ear < 0.7 ? Math.sin(this.ear * 34) * 0.12 * (1 - this.ear / 0.7) : 0;
+      // (the tuft by his eye twitches when somebody treads on it)
+      if (tw) { c.save(); c.translate(q[0] + q[2] / 2, y); c.rotate(tw); art.roll(c, -q[2] / 2, 0, q[2], 'fur'); c.restore(); } else art.roll(c, q[0], y, q[2], k <= 2 ? 'cloud' : 'fur');
     });
     const ex = H.x + HILL.eye[0] * H.k, ey = H.y + HILL.eye[1] * H.k, up = this.lifted() / 74, L = H.lid;
     if (up > 0) {
-      c.fillStyle = '#4a2c1c'; c.beginPath(); c.ellipse(ex, ey + 14, 92, 14 + 66 * up, 0, 0, 7); c.fill();
-      c.fillStyle = '#fffdf6'; c.beginPath(); c.ellipse(ex, ey + 14, 74, 4 + 58 * up, 0, 0, 7); c.fill();
+      c.fillStyle = '#5a4230'; c.beginPath(); c.ellipse(ex, ey + 6, 88, 12 + 58 * up, 0, 0, 7); c.fill();
+      c.fillStyle = '#fffdf6'; c.beginPath(); c.ellipse(ex, ey + 6, 72, 4 + 50 * up, 0, 0, 7); c.fill();
       const g = Math.max(0, Math.min(1, (this.lid - HILL.stirs - HILL.opens - HILL.looks) / HILL.dark)), n = 36 + 1500 * g ** 3;
       c.fillStyle = '#17120f'; c.beginPath(); c.ellipse(ex, ey + 2, n * (g > 0 ? 1 : Math.min(1, up * 1.2)), Math.min(n, g > 0 ? n : 4 + 50 * up), 0, 0, 7); c.fill();
       if (g < 0.4) { c.fillStyle = '#ffffff'; c.beginPath(); c.arc(ex + 12, ey - 16, 10 * up, 0, 7); c.fill(); }
@@ -630,7 +603,7 @@ export class DreamPiece implements StagePiece {
     const h = this.hangs?.i === D.at && !this.doors ? this.hangs.t : -1, she = h > 1.5 && h < 2.4, img = bird();
     if (!this.paint()) { c.strokeStyle = this.world === 'awake' ? '#5a5650' : '#cfc3ea'; c.lineWidth = 9; c.lineCap = 'round'; c.beginPath(); c.moveTo(D.x - 44, D.y + 3); c.lineTo(D.x + 70, D.y - 4); c.stroke(); }
     if (img) /* (her wings folded; or her beak wide open) */ c.drawImage(img, 264, she ? 0 : 210, 264, 210, D.x - 40, D.y - 66 + Math.sin(host.t * 4) * 1.5, 84, 67);
-    const puff = (x: number, y: number, t: number) => { for (let k = 0; k < 3; k++) { const u = t - k * 0.16; if (u > 0 && u < 0.8) { c.strokeStyle = `rgba(255, 246, 216, ${(0.8 * (1 - u / 0.8)).toFixed(2)})`; c.lineWidth = 4; c.beginPath(); c.arc(x + 46 * u, y - 58 * u, 6 + 16 * u, 0, 7); c.stroke(); } } };
+    const puff = (x: number, y: number, t: number) => { for (let k = 0; k < 3; k++) { const u = t - k * 0.16; if (u > 0 && u < 0.8) { c.strokeStyle = `rgba(255, 246, 216, ${(0.8 * (1 - u / 0.8)).toFixed(2)})`; c.lineWidth = 4; c.beginPath(); c.arc(x + 58 * u, y - 74 * u, 9 + 24 * u, 0, 7); c.stroke(); } } };
     if (h > 0) { puff(host.player.x + 16, host.player.y - 58, h - 0.45); puff(D.x - 36, D.y - 56, h - 1.5); }
   }
   /** the way out: awake it stands, asleep it is a thin line */
@@ -646,7 +619,7 @@ export class DreamPiece implements StagePiece {
     if (!this.tapir) return;
     const at = w === 'awake' && this.world === 'dream' && this.hangs ? this.spot(this.hangs.i) : null, t = at ? { ...this.tapir, x: at[0], y: at[1] } : this.tapir, sleeps = w === 'awake', bob = sleeps ? 0 : Math.sin(host.t * 3) * 7, breath = sleeps ? 1 + 0.03 * Math.sin(host.t * 1.6) : 1;
     if (this.paint()) {
-      const long = this.long(host), here = sleeps && w === this.world, warn = here && this.back > long - TAPIR.warns ? (this.back - long + TAPIR.warns) / TAPIR.warns : 0, peeps = sleeps && this.room > 0 && this.room < TAPIR.looks + TAPIR.moves + TAPIR.settles;
+      const long = this.long(host), here = sleeps && w === this.world, warn = here && this.back > long - TAPIR.warns ? (this.back - long + TAPIR.warns) / TAPIR.warns : 0, peeps = sleeps && this.room > 0 && this.room < TAPIR.looks + TAPIR.waits + TAPIR.moves + TAPIR.settles;
       art.tapir(c, { x: t.x, y: t.y, face: t.face, side: w as 'awake' | 'dream', t: host.t, curl: here ? this.curl : 0, roll: here ? this.over / TAPIR.turns : 0, next: this.next, poked: this.poked, warn, peeps, does: this.scent ? 'nose-up' : this.eats === null ? 'swims' : this.licks > 0 ? 'licks' : 'eats' });
       this.breathOf(c, host, t, sleeps, warn); return;
     }
@@ -677,7 +650,7 @@ export class DreamPiece implements StagePiece {
     // (it licks its lips: a tongue, out and in)
     if (!sleeps && this.licks > 0) { const u = Math.abs(Math.sin((this.licks / TAPIR.licks) * Math.PI * 2)); c.fillStyle = '#ef8fa6'; c.beginPath(); c.ellipse(84, y0 - 24 + 4 * u, 6 + 9 * u, 6 + 3 * u, 0.35, 0, 7); c.fill(); }
     c.save(); c.translate(42, y0 - 74); c.rotate(warn ? 0.9 * Math.sin(this.back * 30) : 0); if (warn) { c.fillStyle = '#fff6d8'; c.scale(1.7, 1.7); } c.beginPath(); c.ellipse(0, -8, 9, 13, 0, 0, 7); c.fill(); c.restore();
-    const peeps = sleeps && this.room > 0 && this.room < TAPIR.looks + TAPIR.moves + TAPIR.settles;
+    const peeps = sleeps && this.room > 0 && this.room < TAPIR.looks + TAPIR.waits + TAPIR.moves + TAPIR.settles;
     if (peeps) { c.fillStyle = '#ffffff'; c.beginPath(); c.arc(62, y0 - 56, 11, 0, 7); c.fill(); c.fillStyle = '#26262b'; c.beginPath(); c.arc(66, y0 - 58, 5.5, 0, 7); c.fill(); c.fillStyle = body; c.fillRect(50, y0 - 69, 24, 8); }
     else if (sleeps) { c.strokeStyle = '#3c3e48'; c.lineWidth = 4; c.beginPath(); c.arc(62, y0 - 54, 8, 0.2, Math.PI - 0.2); c.stroke(); }
     else { c.fillStyle = '#ffffff'; c.beginPath(); c.arc(62, y0 - 56, 11, 0, 7); c.fill(); c.fillStyle = '#26262b'; c.beginPath(); c.arc(65, y0 - 56, 5.5, 0, 7); c.fill(); }

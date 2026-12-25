@@ -26,7 +26,7 @@ const DOOR: DreamRow = {
   mist: 1250,
 };
 /** the hill's place: his own picture, this many px to one of its own */
-const K = 6.4, /** the two stretches put in before it (px) */ FAR = 4885, HX = 6660 + FAR, HY = 500 - 160 * K, on = (x: number, y: number, w: number): Bough => [Math.round(HX + x * K - w / 2), Math.round(HY + y * K), w];
+const K = 4.4, /** the two stretches put in before it (px) */ FAR = 4885, HX = 6032 + FAR, HY = 500 - 262 * K, on = (x: number, y: number, w: number): Bough => [Math.round(HX + x * K - w / 2), Math.round(HY + y * K), w];
 export const ROAD: DreamRow = {
   both: [[0, -900, 60, 3000], /* the trunk with the way through it */ [2280, -900, 250, 1440], [2280, 690, 320, 1500]],
   awake: [
@@ -55,9 +55,10 @@ export const ROAD: DreamRow = {
   tapir: { x: 2440, floor: 690 },
   mist: 1450,
   hill: {
-    x: HX, y: HY, k: K, back: [[18, 116], [31, 83], [36.5, 71], [50.5, 59], [65, 45], [66, 25]].map(([x, y], i) => [Math.round(HX + x * K) - [0, 85, 85, 85, 80, 80][i], Math.round(HY + y * K)] as const), lip: [Math.round(HX + 92 * K) + 90, Math.round(HY + 66 * K)],
-    boughs: [[6230 + FAR, 500, 1500, 400], on(98, 143, 190), /* (wide to the right: a hop the wrong way loses him one or two, not all) */ on(88.7, 131, 230), on(75, 119, 260), on(57.5, 107, 240), on(43, 95, 220), on(31, 83, 170), /* his hip: who slips off his back lands here, and not at his feet */ on(17, 116, 214), /* and who misses his eyelid, here, halfway */ on(92, 66, 190), on(36, 71, 170), on(50, 59, 170), on(64, 45, 160)],
-    lid: on(98, 31, 170), wakes: [7110 + FAR, 400],
+    x: HX, y: HY, k: K, /* (his own back, as it is drawn: who hops off it slides down along it) */ back: [[21, 206], [20, 184], [19, 165], [20, 145], [24, 121], [34, 103], [52, 86], [77, 71], [102, 61], [128, 49]].map(([x, y]) => [Math.round(HX + x * K), Math.round(HY + y * K)] as const), /* (and his other side) */ lip: [Math.round(HX + 277 * K), Math.round(HY + 60 * K)],
+    boughs: [[HX - 300, 500, 2100, 400], /* up the leaves, along his knee and his side, round over his back */ on(205, 244.7, 190), on(182, 227.4, 230), on(150, 210.1, 260), on(112, 192.8, 240), on(80, 175.5, 220), on(44, 158.2, 236), on(95, 141, 170),
+      /* his hip: who slips off his back lands here */ on(38, 195, 190), /* his arm under his chin, and his other hand: who misses his eyelid, here, halfway */ on(184, 157, 458), on(263.5, 158, 190), /* the edge of his hood, by his eye */ on(143, 123.8, 160)],
+    lid: on(197, 105, 170), wakes: [7110 + FAR, 400],
   },
 };
 /** a row, somewhere else */

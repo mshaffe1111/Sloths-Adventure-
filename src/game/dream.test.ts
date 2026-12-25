@@ -141,14 +141,16 @@ test('up on his own eyelid it opens, and he is awake by the door; the door is no
   assert.ok(world() === 'awake' && exit() === door && t.sim.p.grounded, `${t.h.world} ${exit()}`);
 });
 test('who misses his eyelid from the last step lands halfway down, and gets up again from there', () => {
-  for (const [x, flick] of [[11955, false], [11955, true], [12000, false]] as const) {
-    const t = toy('hill'); t.run(3); t.sim.stand(x, 664);
+  const B = toy('hill').h.row.hill!.boughs, last = B[B.length - 1], arm = B[9], next = B[7], end = last[0] + last[2];
+  // (runs off its edge; or flicks too soon, from its middle)
+  for (const [x, flick] of [[end - 45, false], [last[0] + last[2] * 0.6, true], [end - 5, false]] as const) {
+    const t = toy('hill'); t.run(3); t.sim.stand(x, last[1]);
     let air = false;
-    for (let i = 0; i < 90 && !(air && t.sim.p.grounded); i++) { t.sim.frame({ right: true, press: flick && i === 0, jump: flick && i < 9 }); if (!t.sim.p.grounded) air = true; }
-    assert.ok(t.sim.p.grounded && t.sim.p.y < 830 && t.sim.p.y > 770, `from ${x}: ${t.sim.p.x.toFixed(0)} ${t.sim.p.y.toFixed(0)}`);
-    t.sim.stand(12060, t.sim.p.y);
-    for (let i = 0; i < 60 && !(i > 12 && t.sim.p.grounded); i++) t.sim.frame({ left: t.sim.p.x > 11990, right: t.sim.p.x < 11930, press: i === 0 || i === 10, jump: i < 9 || (i >= 10 && i < 20) });
-    assert.ok(t.sim.p.grounded && Math.abs(t.sim.p.y - 664) < 25, `not up again: ${t.sim.p.x.toFixed(0)} ${t.sim.p.y.toFixed(0)}`);
+    for (let i = 0; i < 90 && !(air && t.sim.p.grounded); i++) { t.sim.frame({ right: true, press: flick && i === 0, jump: flick && i < 9 }); if (t.sim.p.y > last[1] + 40) air = true; }
+    assert.ok(t.sim.p.grounded && Math.abs(t.sim.p.y - arm[1]) < 30, `from ${x}: ${t.sim.p.x.toFixed(0)} ${t.sim.p.y.toFixed(0)}`);
+    t.sim.stand(arm[0] + 60, t.sim.p.y);
+    for (let i = 0; i < 60 && !(i > 12 && t.sim.p.grounded); i++) t.sim.frame({ left: t.sim.p.x > next[0] + next[2] - 40, right: t.sim.p.x < next[0] + 40, press: i === 0 || i === 10, jump: i < 9 || (i >= 10 && i < 20) });
+    assert.ok(t.sim.p.grounded && Math.abs(t.sim.p.y - next[1]) < 25, `not up again: ${t.sim.p.x.toFixed(0)} ${t.sim.p.y.toFixed(0)}`);
   }
 });
 test('no pit: from the twig under the wrong flower, the tapir far off, he hops back up to the ledge; Easy has neither the flower nor the twig', () => {
@@ -284,6 +286,8 @@ test('it turns over: awake only, from the hollow on; the ear 0.8 s before; the w
   t.run(0.4); assert.ok(threw(t));
   t.run(TAPIR.turns + 0.4); assert.ok(t.sim.p.grounded && t.sim.p.y === 1540, 'it unrolled on to him, and he is up on it again');
   t.run(1); assert.ok(t.h.falls === 0 && t.sim.p.grounded && !(Math.abs(t.sim.p.x - 7810) < TAPIR.w / 2 && t.sim.p.y > 1540 - TAPIR.h + 6), 'he stands in it');
+  // (running along it, it does not throw him: the clock stands while he runs)
+  { const r = at(7810, 1540); r.run(TAPIR.stands - 0.15); for (let i = 0; i < 14; i++) r.sim.frame({ right: true }); assert.ok(!threw(r), 'thrown as he ran'); }
   const u = at(7810, 1540);
   for (let i = 0; i < 6; i++) { u.run(1); u.run(1 / 30, { press: true, jump: true }); u.run(0.25, { jump: true }); u.run(0.7); }
   assert.ok(!threw(u), 'he kept moving, and was thrown');
@@ -337,7 +341,7 @@ test('the very end: it lies before the door, a rock till he comes; it looks at h
   const t = level(), D = t.h.row.doze!, W = t.h as unknown as { set(host: unknown, w: string): void; woke: boolean }, q = () => t.sim.platforms.find((o) => o.id === t.h.row.tapirId)!;
   t.h.hangs = null; W.woke = true; Object.assign(t.h.tapir!, { x: D.x, y: D.y }); W.set(t.sim.e, 'awake');
   t.sim.stand(D.x - 500, D.y); t.run(2); assert.ok(t.h.room < 0 && t.exit() > 1e5 && Math.abs(q().x + TAPIR.w / 2 - D.x) < 1);
-  let last = 0, opened = 0; for (let i = 0; i < 240 && !opened; i++) { t.sim.frame({ right: true }); const x = t.h.tapir!.x; assert.ok(x >= last - 0.01); last = x; if (t.exit() < 1e5) opened = t.sim.p.x; }
+  let last = 0, opened = 0; for (let i = 0; i < 240 && !opened; i++) { t.sim.frame({ right: true }); const x = t.h.tapir!.x; assert.ok(x >= last - 0.01); last = x; if (t.exit() < 1e5) { opened = t.sim.p.x; assert.ok(t.h.room >= TAPIR.looks + 1.4, 'the eyes have not looked yet'); } }
   assert.ok(opened > 0 && opened < t.exit() - 30, `the door opened with him at ${opened}, it stands at ${t.exit()}`);
   t.run(3); assert.ok(Math.abs(t.h.tapir!.x - D.to) < 1); assert.equal(t.h.log.filter((o) => o.what === 'tapir opens one eye').length, 1);
 });

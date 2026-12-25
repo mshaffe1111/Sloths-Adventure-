@@ -3,6 +3,7 @@
  * dark old tree in the night wood, pale boughs before it. Asleep: the same tree in lilac, clouds under it, slow stars. It knows no rule and no stage. False while the picture is not in: then the gray look is drawn.
  */
 import AT from '../../assets/w8/blooms.json' with { type: 'json' };
+import HIM_AT from '../../assets/w8/giant.json' with { type: 'json' };
 import { trackAtlas } from '../atlasLoader.ts';
 import { CarvedSheet } from '../carvedSheet.ts';
 import { TAPIR, type Bough } from '../dream.ts';
@@ -12,6 +13,8 @@ type Part = keyof typeof AT;
 type Side = 'awake' | 'dream';
 interface View { x: number; y: number; w: number; h: number }
 export const DREAM_SHEET = new CarvedSheet<Part>(new URL('../../assets/w8/blooms.webp', import.meta.url).href, AT as unknown as Record<Part, readonly number[]>, 1);
+/** the last dream: himself, as big as a hill, and the clouds he lies in (reference/art/w8-blooms/giant.py) */
+export const HIM_SHEET = new CarvedSheet<keyof typeof HIM_AT>(new URL('../../assets/w8/giant.webp', import.meta.url).href, HIM_AT as unknown as Record<keyof typeof HIM_AT, readonly number[]>, 1);
 const FAR = new URL('../../assets/backdrops/w8night-far.webp', import.meta.url).href, MID = new URL('../../assets/backdrops/w8night-mid.webp', import.meta.url).href;
 const pics = new Map<string, { im: HTMLImageElement; ok: boolean }>();
 const pic = (url: string): HTMLImageElement | null => {
@@ -178,4 +181,31 @@ export function tapir(c: G, q: TapirLook) {
   if (q.curl > 0.3) { S.put(c, 'curling', 0, 0, L); c.restore(); return; }
   const s = q.poked < 0.5 ? 1 - 0.06 * Math.sin(q.poked * 25) : 1 + 0.012 * Math.sin(q.t * 1.6);
   if (q.warn) c.rotate(0.03 * q.warn * Math.sin(q.t * 38)); c.scale(1, s); S.put(c, q.peeps ? 'one-eye' : 'asleep', 0, 0, L); c.restore();
+}
+
+/** HIMSELF, ASLEEP, AS BIG AS A HILL, in the clouds. `rise`: how far the place at y (his drawing's own px) has gone up with his breath */
+export function himself(c: G, v: View, t: number, H: { x: number; y: number; k: number }, floor: number, tall: number, rise: (y: number) => number): boolean {
+  if (!HIM_SHEET.load()) return false;
+  const b = HIM_SHEET.part('bankB'), f = HIM_SHEET.part('bankF'), h = HIM_SHEET.part('giant'), m = HIM_SHEET.part('moss'); if (!b || !f || !h || !m) return false;
+  ramp(c, '#4d9187', '#cde4b2', v.x - 40, v.y - 40, v.w + 80, v.h + 80);
+  if (S.load()) for (let k = 0; k < 6; k++) S.put(c, 'star', v.x + mod(k * 0.39 * v.w + 120 - v.x * 0.06 + t * 3, v.w + 120) - 60, v.y + mod(40 + k * 97 - v.y * 0.05, v.h * 0.5), false, 0.4 + 0.16 * (k % 3), 0.4 + 0.2 * Math.sin(t * 0.8 + k * 2.1));
+  for (let x = v.x - 40 - mod(v.x * 0.6 - 200 + t * 4, b.w), y = floor - 250; x < v.x + v.w + 40; x += b.w) c.drawImage(b.c, x, y, b.w + 1, b.h);
+  c.fillStyle = 'rgb(206, 232, 196)'; c.fillRect(v.x - 40, floor + 60, v.w + 80, Math.max(0, v.y + v.h - floor));
+  // (in bands, each as high as his breath has it there, and his side a little wider with it)
+  const T = 6; for (let y = 0; y < tall; y += T) {
+    const n = Math.min(T, tall - y), a = H.y + y * H.k - rise(y), z = H.y + (y + n) * H.k - rise(y + n), w = 1 + rise(y) * 0.0012; if (z < v.y - 40 || a > v.y + v.h + 40) continue;
+    c.drawImage(h.c, 0, (y / tall) * h.c.height, h.c.width, (n / tall) * h.c.height, H.x - (h.w * (w - 1)) / 2, a, h.w * w, z - a + 1);
+  }
+  // the ground, and the cloud before him: where the page he came from ended, his foot and his belly go down into it
+  ramp(c, '#7fb08c', '#4f8876', v.x - 40, floor, v.w + 80, 700); for (let x = Math.floor((v.x - 40) / m.w) * m.w; x < v.x + v.w + 40; x += m.w) c.drawImage(m.c, x, floor + m.y, m.w + 0.6, m.h);
+  c.drawImage(f.c, f.c.width * 0.52, 0, f.c.width * 0.48, f.c.height * 0.9, H.x + 112 * H.k, H.y + 201 * H.k, f.w * 0.48, floor - H.y - 201 * H.k + 6);
+  return true;
+}
+/** a place on him where a foot holds: a soft roll of his own fur, light on top; or of the cloud. Never a row of points: those are thorns */
+export function roll(c: G, x: number, y: number, w: number, of: 'fur' | 'cloud') {
+  const n = Math.max(3, Math.round(w / 52)), u = w / n, d = of === 'fur' ? 24 : 30;
+  c.beginPath(); c.moveTo(x, y + 9); c.quadraticCurveTo(x + 2, y, x + 14, y); c.lineTo(x + w - 14, y); c.quadraticCurveTo(x + w - 2, y, x + w, y + 9);
+  for (let k = 0; k < n; k++) { const a = x + w - k * u; c.quadraticCurveTo(a + 1, y + d + 4 * ((k * 7) % 3), a - u / 2, y + d - 2 + 4 * ((k * 5) % 3)); c.quadraticCurveTo(a - u - 1, y + d + 3, a - u, y + 9); }
+  c.closePath(); c.fillStyle = of === 'fur' ? '#c98d54' : '#f7faea'; c.fill(); c.lineWidth = 4; c.lineJoin = 'round'; c.strokeStyle = of === 'fur' ? '#5c341e' : 'rgba(96, 142, 120, 0.75)'; c.stroke();
+  c.lineWidth = 6; c.lineCap = 'round'; c.strokeStyle = of === 'fur' ? '#f3cf9c' : '#ffffff'; c.beginPath(); c.moveTo(x + 14, y + 5); c.lineTo(x + w - 14, y + 5); c.stroke();
 }

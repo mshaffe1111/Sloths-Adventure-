@@ -40,7 +40,7 @@ export interface DreamHand { /** his thumb is so late, every time he has to look
 /** what his thumbs do here */
 export function thumbs(s: DreamSees, h: DreamHand): Does | null {
   if (s.world === 'hill') {
-    const q = (s.boughs ?? []).filter((o) => o[1] < s.y - 45 && Math.max(o[0] - s.x, s.x - o[0] - o[2], 0) < (s.y > 1390 ? 900 : 190)).sort((a, b) => b[1] - a[1])[0]; if (!q) return { way: 0, flicks: 0 };
+    const q = (s.boughs ?? []).filter((o) => o[1] < s.y - 45 && Math.max(o[0] - s.x, s.x - o[0] - o[2], 0) < (s.y > 1390 ? 900 : 260)).sort((a, b) => b[1] - a[1])[0]; if (!q) return { way: 0, flicks: 0 };
     const d = q[0] + q[2] / 2 - s.x, edge = Math.max(q[0] - s.x, s.x - q[0] - q[2], 0); return { way: Math.abs(d) < 18 ? 0 : d > 0 ? 1 : -1, flicks: edge < 60 ? (s.y - q[1] > 84 ? 2 : 1) : 0 };
   }
   const gone0 = Array.isArray(s.gone) ? s.gone.includes(0) : (s.gone as ReadonlySet<number>).has(0);

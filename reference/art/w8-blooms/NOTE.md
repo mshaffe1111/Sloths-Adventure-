@@ -18,3 +18,6 @@ To make it again: `python3 still.py <repo> <level82Layout's row as json> <folder
 
 ## In the toy (12-25)
 `pack.py` cuts and colours all of it once: `src/assets/w8/blooms.webp` (2048 x 3932, 0.5 MB) and `blooms.json`; `src/game/pictures/dreamArt.ts` puts it down; the night is World 8's own two backdrops. New beside the still: the way out (World 8's gate), the fruit (our mango), who sleeps in the knothole (World 8's hollow, its eye drawn by script), all twelve pictures of the tapir. The turn: `reference/qa-reports/DIRECT-82/the-turn-*.jpg`, `waking-sideways.jpg` (`tools/testlink/dreamturn.mjs`).
+
+## The mountain (12-25)
+`giant.py`: himself asleep, from the story page we own (`story/hd/pokey-3.webp`, the curled-up one, 295 x 275), grown 4.4 times: his outline 7 px of the world, the grain between his hands painted over, his cut lower right behind a bank of World 8's cloud. `src/assets/w8/giant.webp` (1760 x 1750, 0.1 MB). The rolls of fur he climbs on and the eye that opens are drawn by script. Pictures: `reference/qa-reports/DIRECT-82/the-mountain.jpg`.
