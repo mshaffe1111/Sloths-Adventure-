@@ -30,7 +30,29 @@ export function bentLevelTrees(): BentTreeRow[] {
   e.mouth = { x: e.x + L.mouth.dx, y: e.floor - L.mouth.up };
   return rows;
 }
+/** THE COUGH and what comes after it, by themselves: the last tree under the mouth, thrown out through a smaller hole over the whole day, and two trees up there where he sleeps badly */
+const ROUGH_STEPS = [{ dx: 330, up: 510 }, { dx: 320, up: 510 }] as const;
+function roughTrees(x: number, floor: number): BentTreeRow[] {
+  const ledge = (at: number) => ({ x0: at - 96, x1: at + LEDGE.front }), rows: BentTreeRow[] = [{ x, floor, far: LEVEL.far, breath: 'rough', risk: true, flag: true, ledge: { x0: x - 170, x1: x + LEDGE.front } }];
+  for (const s of ROUGH_STEPS.slice(0, 1)) { const b = rows[rows.length - 1], at = b.x + s.dx; rows.push({ x: at, floor: b.floor - s.up, far: LEVEL.far, breath: 'rough', risk: true, ledge: ledge(at) }); }
+  const e = rows[rows.length - 1], g = ROUGH_STEPS[1];
+  e.goal = { x0: e.x + g.dx - 96, x1: e.x + g.dx + 90, floor: e.floor - g.up };
+  return rows;
+}
+function coughRows(): BentTreeRow[] {
+  const x = 2600, floor = 3000, m = { x: x + LEVEL.mouth.dx, y: floor - LEVEL.mouth.up }, c = { x: m.x + 66, y: m.y - 820 }, up = roughTrees(m.x - 800, c.y + 330);
+  up[0].day = true;
+  return [{ x, floor, far: LEVEL.far, breath: true, ledge: { x0: x - 300, x1: x + LEDGE.front }, mouth: { ...m, cough: c } }, ...up];
+}
 export function bentToyLayout(_s: Setting, way: string = 'level'): DirectLayout {
+  if (way === 'cough' || way === 'rough') {
+    const rows = way === 'cough' ? coughRows() : roughTrees(1500, 2600), e = rows[rows.length - 1], first = rows[0], width = way === 'cough' ? first.mouth!.x + 700 : 2700, stone = (q: { x0: number; x1: number }, y: number) => ({ ...q, y, thin: 44, style: 'moss_stone' as const });
+    first.ledge = { x0: first.x - 300, x1: first.x + LEDGE.front };
+    return {
+      width, height: first.floor + 700, spawn: { x: first.x - 230, floor: first.floor }, exit: { x: width - 60, floor: first.floor }, gray: true, endsSelf: true,
+      beats: [{ name: 'the cough', x0: 0, x1: width, floors: [...rows.map((q) => stone(q.ledge!, q.floor)), stone(e.goal!, e.goal!.floor), stone({ x0: width - 160, x1: width }, first.floor)], bentTrees: rows }],
+    };
+  }
   if (way === 'level') {
     const rows = bentLevelTrees(), e = rows[rows.length - 1], width = e.mouth!.x + 700, stone = (x0: number, x1: number, y: number) => ({ x0, x1, y, thin: 44, style: 'moss_stone' as const });
     return {

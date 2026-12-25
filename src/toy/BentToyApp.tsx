@@ -5,7 +5,7 @@ import { ToyPage, type Toy } from './ToyPage.tsx';
 
 const TOY: Toy = {
   id: BENT_TOY,
-  ways: [['level', 'Up the mountain'], ['first', 'One tree, two ledges']],
+  ways: [['level', 'Up the mountain'], ['cough', 'The cough'], ['rough', 'Short, short, long'], ['first', 'One tree, two ledges']],
   lay: (way, setting) => bentToyLayout(setting, way),
   line: 'Pull back... and let go!',
   gone: () => false,

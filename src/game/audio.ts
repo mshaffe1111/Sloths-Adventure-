@@ -333,8 +333,10 @@ class SoundEngine {
   playHeadSnore(n: 0 | 1, loud: number) { const v = Math.round(loud * 9); if (v > 0) this.c.fx('headSnore', n * 10 + v); }
   /** the wind leans on a tree and its wood gives (pieces/bentTreePiece.ts) [ENG-STEPFOOT] */
   playTreeCreak() { this.c.fx('treeCreak'); }
-  /** a mountain asleep: one half of its breath, out (0) or in (1) (pieces/bentTreePiece.ts) [ENG-STEPFOOT] */
-  playMountainSnore(way: 0 | 1) { this.c.fx('mountainSnore', way); }
+  /** something tickles in its throat: "hck" (0), and the cough (1) (pieces/bentTreePiece.ts) [ENG-STEPFOOT] */
+  playMountainCough(n: 0 | 1) { this.c.fx('mountainCough', n); }
+  /** a mountain asleep: one half of its breath, out (0) or in (1), or a short one out (2) (pieces/bentTreePiece.ts) [ENG-STEPFOOT] */
+  playMountainSnore(way: 0 | 1 | 2) { this.c.fx('mountainSnore', way); }
   /** a jackfruit whistling: 0, up and away; else coming down for this many seconds, louder till it lands (pieces/jackfruitPiece.ts) [ENG-W6MUD] */
   playFruitWhistle(secs: number) { this.c.fx('fruitWhistle', Math.round(secs * 10)); }
   /** the lunch bell, far off, once, and the birds go quiet with it; and both cut now (pieces/bellPiece.ts) [ENG-W6MUD] */

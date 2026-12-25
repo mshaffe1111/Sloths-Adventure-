@@ -14,8 +14,10 @@ export interface BentTreeRow {
   x: number; floor: number;
   /** a throw from the thumb's full bend lands this far off on its own level (px) */
   far: number;
-  /** the mountain's breath is felt here */
-  breath?: true;
+  /** the mountain's breath is felt here; 'rough': his sleep is spoilt, and he breathes short, short, LONG (roughAt) */
+  breath?: true | 'rough';
+  /** a throw into nothing from here sets him one tree back (never two, never on Easy, and no more once he has missed three times on it); a tree with a flag at its foot is never left so */
+  risk?: true; flag?: true;
   /** the floor he stands on by it (x0..x1): thrown onto that, he hops to the tree by himself */
   ledge?: { x0: number; x1: number };
   /** AN OLD TREE, thick and stiff: it gives to a thumb less, and the breath alone does not move it. Only who HOLDS it bent as the breath begins has the breath with him: it takes hold then */
@@ -25,7 +27,7 @@ export interface BentTreeRow {
   /** thrown onto here (world x), the level is done (a stage that ends by itself) */
   goal?: { x0: number; x1: number; floor: number };
   /** the mouth the breath goes through, close by (its middle): let go of this tree as it draws IN and it takes him, and the level is done; while it blows, or holds still, it spits him back */
-  mouth?: { x: number; y: number };
+  mouth?: { x: number; y: number; /** ... and it is not the end: it coughs him up through a smaller hole here, and out, onto the next tree of the row */ cough?: { x: number; y: number } };
 }
 export const BENT = {
   /** its height, tip to foot */ tall: 170,
@@ -45,6 +47,20 @@ export function breathAt(t: number): number {
   const w = u - BREATH.out - BREATH.hold;
   return w > 0 && w < BREATH.in ? -hump(w / BREATH.in) : 0;
 }
+
+/** THE SPOILT SLEEP (s): two short breaths that give little, then the long one, and in again. `low`: how high a short one is, of the long one */
+export const ROUGH = { short: 0.55, gap: 0.3, low: 0.25, long: 1.6, hold: 0.45, in: 1.2, rest: 0.4 } as const;
+export const ROUGH_ROUND = 2 * (ROUGH.short + ROUGH.gap) + ROUGH.long + ROUGH.hold + ROUGH.in + ROUGH.rest;
+export function roughAt(t: number): number {
+  let u = ((t % ROUGH_ROUND) + ROUGH_ROUND) % ROUGH_ROUND;
+  const hump = (v: number) => Math.sin(Math.PI * v) ** 0.8;
+  for (let i = 0; i < 2; i++) { if (u < ROUGH.short) return ROUGH.low * hump(u / ROUGH.short); u -= ROUGH.short + ROUGH.gap; if (u < 0) return 0; }
+  if (u < ROUGH.long) return hump(u / ROUGH.long);
+  u -= ROUGH.long + ROUGH.hold;
+  return u > 0 && u < ROUGH.in ? -hump(u / ROUGH.in) : 0;
+}
+/** THE COUGH (s): dark in there; the tickle, a lump that jumps up inside the rock, `hcks` times; the great breath in; and out, over the whole day */
+export const COUGH = { dark: 0.8, tickle: 1.5, hcks: 3, draw: 0.8, flies: 2.8, high: 330 } as const;
 
 /** a tree's bend: how far (1: the thumb's full bend) and the side its tip is on */
 export interface Bend { k: number; side: -1 | 1 }
