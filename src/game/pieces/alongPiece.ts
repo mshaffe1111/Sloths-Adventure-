@@ -50,6 +50,7 @@ export class AlongPiece implements StagePiece {
   private called = false;
   private readonly fresh: FreshThumb;
   constructor(host: PieceHost, row: MothRow) { this.home = { x: row.x, y: row.y }; this.m = newMoth({ ...row }); this.fresh = new FreshThumb(host); this.got = (row.petals ?? []).map(() => 0); }
+  hasTheWord(): boolean { return !!this.said || !!this.calls; }
   busy(): boolean { return this.has === 'hangs' || this.has === 'heaves'; }
   /** he goes on into another part: he lets go of her */
   leaves() { this.has = 'no'; this.said = null; this.calls = null; }

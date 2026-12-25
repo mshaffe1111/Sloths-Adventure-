@@ -10,7 +10,7 @@ import { MothPiece } from './mothPiece.ts';
 import { MothLightPiece } from './mothLightPiece.ts';
 
 /** how cross she already is as each part begins (0..1): a little more each time, and a little less for having carried him */
-const MOOD = [0, 0.2, 0.35, 0.4, 0.45] as const;
+const MOOD = [0, 0.2, 0.35, 0.4, 0.45, 0.6, 0.7] as const;
 /** her back to him on the cliff's top so long (s), before she flies on */
 const AWAY = 0.8;
 
@@ -38,6 +38,7 @@ export class OneMothPiece implements StagePiece {
   get got(): readonly number[][] { return this.legs.map((q) => (q instanceof MothPiece ? q.got[0] : q.got)); }
   get log() { return this.legs.flatMap((q) => q.log as ReadonlyArray<{ t: number; what: string; x: number; y: number }>).sort((a, b) => a.t - b.t); }
 
+  hasTheWord(): boolean { return !!this.leg.hasTheWord(); }
   carries(): boolean { return this.leg.carries(); }
   holdsHim(): boolean { return this.leg.holdsHim(); }
   stops(): boolean { return this.leg instanceof MothPiece && this.leg.stops(); }

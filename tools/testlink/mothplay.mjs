@@ -33,7 +33,7 @@ const see = () => page.evaluate(() => {
   const e = window.__toy.engine(), p = e.player, q = e.pieces.find((z) => z.kind === 'moth'), ends = e.platforms.map((z) => z.x + z.width).sort((a, b) => a - b);
   let i = q.moths.findIndex((m) => p.x < m.row.x1 + 20); if (q.on) i = q.moths.indexOf(q.on); const m = q.moths[i] ?? q.moths[q.moths.length - 1];
   return { t: e.gameTime, x: p.x, y: p.y, vx: p.vx, g: !!p.grounded, on: !!q.on, petalsGot: q.got.flat().filter((z) => z > 0).length, stand: q.stand ? q.stand.t : -1, petals: m.row.lift?.petals ?? [], got: (q.got[q.moths.indexOf(m)] ?? []).filter((z) => z > 0).length, hung: q.on ? m.t : 0, i, mx: m.x, my: m.y, mv: m.vx, mode: m.mode, bud: m.row.buds[m.bud] ?? null, kicks: m.kicks, enough: m.row.enough ?? 99, buds: m.row.buds.map((b, k) => ({ x: b.x, near: b.near ?? 42, spent: m.spent[k] })),
-    far: m.row.x1 + 40, edge: ends.find((z) => z > p.x) ?? ends[ends.length - 1], stands: !!q.stops?.(), waits: !!q.holdsHim?.(), al: q.along ? { has: q.along.has, t: q.along.m.t, mx: q.along.m.x, mode: q.along.m.mode, row: q.along.m.row.x, petals: q.along.m.row.petals.map((z, k) => ({ x: z.x, got: q.along.got[k] > 0 })), f: e.platforms.map((z) => [z.x, z.x + z.width, z.height]) } : null, all: (q.got ?? []).flat().filter((z) => z > 0).length, moon: q.moon ? q.moon.t : NaN, li: q.light ? { has: q.light.has, at: q.light.at, got: q.light.got.map((z) => z > 0), round: Number.isNaN(q.light.a) ? null : (Math.abs(q.light.a - Math.PI) * 180) / Math.PI, other: q.light.lamps[q.light.at]?.dir === -1, last: q.light.log.at(-1)?.what, fell: q.light.log.filter((l, i, all) => l.what === 'fell' && all.slice(0, i).findLast((z) => z.what === 'after' || z.what === 'over')?.what === 'after').length } : null, hearts: p.hp, lives: e.lives, log: q.log.map((l) => [l.what, +l.t.toFixed(1), Math.round(l.x), Math.round(l.y)]), done: !!document.querySelector('.ft-again') };
+    far: m.row.x1 + 40, edge: ends.find((z) => z > p.x) ?? ends[ends.length - 1], stands: !!q.stops?.(), waits: !!q.holdsHim?.(), al: q.along ? { has: q.along.has, t: q.along.m.t, mx: q.along.m.x, mode: q.along.m.mode, row: q.along.m.row.x, petals: q.along.m.row.petals.map((z, k) => ({ x: z.x, got: q.along.got[k] > 0 })), f: e.platforms.map((z) => [z.x, z.x + z.width, z.height]) } : null, all: (q.got ?? []).flat().filter((z) => z > 0).length, moon: q.moon ? q.moon.t : NaN, li: q.light ? { jar: q.light.jar, throws: !!q.light.lamps[q.light.at]?.jar, jarX: q.light.lamps[q.light.at]?.jar?.x, foot: !!q.light.lamps[q.light.at]?.foot, hookX: q.light.lamps[q.light.at]?.x, until: q.light.lamps[q.light.at]?.until, mx: q.light.m.x, mode: q.light.m.mode, waits: q.light.holdsHim(), has: q.light.has, at: q.light.at, got: q.light.got.map((z) => z > 0), round: Number.isNaN(q.light.a) ? null : (Math.abs(q.light.a - Math.PI) * 180) / Math.PI, other: q.light.lamps[q.light.at]?.dir === -1, last: q.light.log.at(-1)?.what, fell: q.light.log.filter((l, i, all) => l.what === 'fell' && all.slice(0, i).findLast((z) => z.what === 'after' || z.what === 'over')?.what === 'after').length } : null, hearts: p.hp, lives: e.lives, log: q.log.map((l) => [l.what, +l.t.toFixed(1), Math.round(l.x), Math.round(l.y)]), done: !!document.querySelector('.ft-again') };
 });
 let r = Number(arg('seed', 1)) * 7919 + 13; const rnd = () => (r = (Math.imul(r, 1664525) + 1013904223) >>> 0) / 4294967296;
 let r2 = Number(arg('seed', 1)) * 104729 + 7; const dice = () => (r2 = (Math.imul(r2, 1664525) + 1013904223) >>> 0) / 4294967296; // (the finger's own dice)
@@ -70,12 +70,23 @@ const Q = { held: false, aim: 0 };
 async function light(s, o, late) {
   const a = s.li;
   if (a.has) {
-    if (!Q.held) { Q.held = true; Q.aim = (a.other ? 175 - 25 * Math.min(2, a.fell) : a.at === 2 ? 95 : has('petals') && a.at === 1 && !a.got[0] ? 45 : 115) + (rnd() - 0.5) * 32; await lift(); }
+    if (!Q.held) { Q.held = true; Q.aim = (a.throws ? (a.foot ? 118 : 115) : a.other ? 175 - 25 * Math.min(2, a.fell) : a.at === 2 ? 95 : has('petals') && a.at === 1 && !a.got[0] ? 45 : 115) + (rnd() - 0.5) * 32; await lift(); }
     const at = (a.round ?? 0) % 360, from = Q.aim + (360 / 2.2) * (late / 2 - 0.1);
     if (a.round !== null && o.li?.has && at >= from && at < Q.aim + 70) { await flick(1); return; }
     await wait(); return;
   }
   Q.held = false;
+  // (he throws the light, then leaps as she passes over him: lightplay.mjs)
+  if (a.throws && s.x < a.until) {
+    const stand = a.foot ? a.hookX - 20 : s.edge - 95, b = o.li ?? a;
+    if (s.g && a.waits) { await lift(); await wait(); return; }
+    if (a.jar === 'paws' && s.g) { if (s.x < stand) { if (T.y < H * 0.72) await lift(); await lean(1); await wait(); } else if (Math.abs(s.vx) > 20 || b.jar !== 'paws' || a.mode !== 'wait') { await lift(); await wait(); } else { await flick(0); Q.leapt = false; } return; }
+    if (a.jar === 'flies' || a.jar === 'back') { await lift(); await wait(); return; }
+    if (a.jar === 'hooked') { if (s.g && !Q.leapt && b.jar === 'hooked' && Math.abs(b.mx - o.x) < 150) { await flick(0); Q.leapt = true; } else { await lift(); await wait(); } return; }
+    // (the jar has swung home: back to it)
+    Q.leapt = false;
+    if (a.jar === 'lies' && s.g && a.jarX < s.x - 45) { await lean(-1); await wait(); return; }
+  }
   if (!s.g && a.last === 'after') { await lift(); await wait(); return; }
   if (s.g && T.y < H * 0.72) await lift();
   await lean(1); await wait();
@@ -91,7 +102,7 @@ while (played < limit && !s.done) {
   if (s.g && s.waits && o.waits) { await lift(); await wait(); continue; }
   if (s.g) {
     wish = 0.35 + rnd() * 0.5; err = (rnd() - 0.5) * 44;
-    if (o.i >= 0 && o.mode !== 'wait' && s.x > s.edge - 90) { await lift(); await wait(); continue; }
+    if (o.i >= 0 && o.mode !== 'wait' && s.mode !== 'friend' && s.x > s.edge - 90) { await lift(); await wait(); continue; }
     if (s.x > s.edge - 60 - rnd() * 14) { await flick(1); for (let k = 0; k < 8; k++) { await lean(1); await wait(); } } else { if (T.y < H * 0.72) await lift(); await lean(1); await wait(); }
     continue;
   }
@@ -110,7 +121,7 @@ while (played < limit && !s.done) {
   if (has('mash')) { await flick(1); continue; }
   if (s.bud?.shuts && (s.mode === 'drop' || s.mode === 'shut')) { const d = s.bud.x + err * 0.6 - o.x - s.vx * 0.25; await lean(d > 14 ? 1 : d < -20 ? -1 : 0); await wait(); continue; }
   const ahead = s.buds.some((q) => !q.spent && q.x > s.x - 20);
-  if (s.i < 0 || (!ahead && o.x > s.far - 300)) { await lean(1); await wait(); continue; }
+  if (s.i < 0 || (!ahead && o.x > s.far - 300) || (!s.bud && s.mode === 'drop' && s.x > s.far - 470)) { await lean(1); await wait(); continue; }
   // (W8-PITCH-1's two thumbs: one stays pushed on while she drops, one leans back to stay over her)
   if (has('on') && (o.mode === 'drop' || o.mode === 'bud')) { await lean(1); await wait(); continue; }
   if (has('back') && !o.on) { const d = o.mx + err - o.x - s.vx * 0.12; await lean(d > 14 ? 1 : d < -14 ? -1 : 0); await wait(); continue; }

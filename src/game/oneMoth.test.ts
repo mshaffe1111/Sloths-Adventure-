@@ -42,8 +42,8 @@ test('who grabs her and never flicks stands again, in every entry of the menu an
   for (const part of ['whole', 'first', 'stairs', 'last', 'along', 'light'] as const) for (const pad of [{}, { right: true }, { left: true }]) {
     const lay = () => { const sim = chairToy(MOTH_TOY, (z) => mothLayout(part, z), 'normal'); return { sim, q: (sim.e.pieces as Array<{ kind: string }>).find((z) => ['moth', 'along', 'mothLight'].includes(z.kind)) as unknown as { carries(): boolean; on?: unknown; stand?: unknown; moths?: Moth[]; m?: Moth; at?: number; lamps?: unknown } }; };
     const rows = mothLayout(part, 'normal').moths!;
-    // (the gaps: each row's own, and at the lamps one for each bank they begin from)
-    const gaps = rows.flatMap((r, i) => (r.lamps ? r.lamps.filter((z) => !z.after).map((z) => ({ i, x: z.waits.x, y: z.waits.y, buds: false })) : [{ i, x: r.x, y: r.y, buds: r.buds.length > 0 }]));
+    // (the gaps: each row's own, and at the lamps one for each bank they begin from; a light he throws himself has nobody to hang on to till he leaps: mothThrow.test.ts)
+    const gaps = rows.flatMap((r, i) => (r.ends ? [] : r.lamps ? r.lamps.filter((z) => !z.after && !z.jar).map((z) => ({ i, x: z.waits.x, y: z.waits.y, buds: false })) : [{ i, x: r.x, y: r.y, buds: r.buds.length > 0 }]));
     for (const g of gaps) {
       const { sim, q } = lay(), p = sim.p, bank = sim.platforms.filter((z) => z.height > 120 && z.x < g.x).sort((a, b) => b.x - a.x)[0], has = () => q.carries() || !!q.on, her = () => (q.moths ? q.moths[g.i] : q.m!);
       sim.stand(Math.min(g.x - 200, bank.x + bank.width - 60), bank.y);
@@ -92,13 +92,25 @@ test('with every petal she is not cross at the end: she waits by the edge, flies
   }
 });
 
-test('no petal at all: she looks at him and goes, and nothing hangs round her neck', () => {
-  const { sim, p, big, piece } = toy(), q = big[big.length - 1], last = piece.legs[piece.legs.length - 1] as MothPiece;
-  sim.stand(q.x - 260, q.y); for (let t = 0; t < 0.2; t += DT) sim.frame({});
-  piece.legs.forEach((z, i) => { z.quiet = i !== piece.legs.length - 1; }); piece.at = piece.legs.length - 1;
-  Object.assign(last, { flew: true, last: 0 });
-  p.x = q.x + 90; p.y = q.y - 40; p.vx = 0; p.vy = 100; p.grounded = false;
-  let gone = NaN;
-  for (let t = 0; t < 6 && Number.isNaN(gone); t += DT) { sim.frame({}); if (last.moths[0].mode === 'gone') gone = t; }
-  assert.ok(gone < 4 && !last.moths[0].wears && !last.moths[0].glad, `gone after ${gone.toFixed(1)} s`);
+test('the end keeps her: with every petal, with some, with none, running on or standing still, she comes down beside him, never leaves him again, and flies out with him and the great moon (READ-1: "and her?")', () => {
+  for (const have of [4, 2, 0]) for (const way of ['runs', 'stands'] as const) {
+    const { sim, p, big, piece } = toy(), q = big[big.length - 1], last = piece.legs[piece.legs.length - 1] as MothPiece, where = `${have} petals, ${way}`;
+    let k = 0; for (const g of piece.got as number[][]) for (let i = 0; i < g.length; i++) g[i] = k++ < have ? 1 : 0;
+    sim.stand(q.x + 60, q.y);
+    let met = NaN, far = 0, off = 0, over = NaN;
+    for (let t = 0; t < 26 && Number.isNaN(over); t += DT) {
+      sim.frame(last.stops() || (way === 'stands' && t < 10) ? {} : { right: true });
+      const m = last.moths[0], O = last.moon!;
+      if (m.mode === 'looks' && Number.isNaN(met)) met = t;
+      assert.ok(m.mode !== 'gone' && m.mode !== 'away', `${where}: she goes at ${t.toFixed(1)} s`);
+      if (met >= 0 && !(O.t >= 0)) far = Math.max(far, Math.abs(m.x - p.x));
+      if (O.t > 1.5) off = Math.max(off, Math.hypot(m.x - O.x, m.y - O.y));
+      if (last.ends()) over = t;
+    }
+    assert.ok(met < 2, `${where}: beside him after ${met.toFixed(1)} s`);
+    assert.ok(far < 420 && off < 320, `${where}: ${far.toFixed(0)} px from him, ${off.toFixed(0)} from the moon`);
+    assert.ok(over > 0, `${where}: over`);
+    assert.equal(!!last.moths[0].wears, have > 0, where);
+    assert.equal(!!last.moths[0].glad, have === 4, where);
+  }
 });

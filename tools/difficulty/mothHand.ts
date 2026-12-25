@@ -66,7 +66,7 @@ export function playMoth(part: MothPart, way: Way, late: number, seed: number, c
       else {
         pad.jump = hold;
         const b = m.row.buds[m.bud], left = b?.shuts || m.row.buds.some((q, i) => !m.spent[i] && q.x > s.x - 20);
-        if (way === 'run' || at < 0 || (!left && s.x > m.row.x1 - 260)) pad.right = true;
+        if (way === 'run' || at < 0 || (!left && s.x > m.row.x1 - 260) || (m.bud < 0 && m.mode === 'drop' && s.x > m.row.x1 - 430)) pad.right = true; // (she falls away under him, on no bud: to the ledge)
         else if (b?.shuts && (s.mode === 'drop' || s.mode === 'shut')) { const d = b.x + err * 0.6 - s.x - p.vx * 0.25; if (d > 14) pad.right = true; else if (d < -20) pad.left = true; }
         else if (way === 'stay' && (s.mode === 'drop' || s.mode === 'bud')) pad.right = true;
         else if (way === 'back' && !s.on) { const d = s.mx + err - s.x - p.vx * 0.12; if (d > 14) pad.right = true; else if (d < -14) pad.left = true; }

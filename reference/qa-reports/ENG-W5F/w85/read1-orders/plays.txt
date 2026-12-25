@@ -1,0 +1,6 @@
+w1  whole react 300 upright: OVER, 1 petals in 78.2 s, petals 1, misses 0 (none)
+w2  whole react 300 sideways: OVER, 2 petals in 77.4 s, petals 2, misses 0 (none)
+w3  whole react 500 upright: OVER, 1 petals in 79.1 s, petals 1, misses 0 (none)
+w4  whole react 300 upright: OVER, 4 petals in 88.9 s, petals 4, misses 0 (none)
+w5  whole react 300 sideways: OVER, 3 petals in 85.3 s, petals 3, misses 0 (none)
+w6  whole react 500 sideways: OVER, 1 petals in 85.0 s, petals 1, misses 0 (none)

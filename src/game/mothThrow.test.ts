@@ -5,20 +5,21 @@ import assert from 'node:assert/strict';
 import { DT, type Pad } from './realPlay.ts';
 import { chairToy } from './direct/chairsToy.ts';
 import { MOTH_TOY, mothLayout } from './direct/mothHarness.ts';
-import type { MothLightPiece } from './pieces/mothLightPiece.ts';
+import { MOTH_LIGHT, THROW, type MothLightPiece } from './pieces/mothLightPiece.ts';
 
 const toy = () => { const sim = chairToy(MOTH_TOY, (z) => mothLayout('throw', z), 'normal'), big = sim.platforms.filter((q) => q.height > 120).sort((a, b) => a.x - b.x); return { sim, p: sim.p, big, piece: (sim.e.pieces as unknown as MothLightPiece[]).find((q) => q.kind === 'mothLight')! }; };
 /** at gap g he stands `at` px before the edge, throws, and flicks `wait` s after the light is on (under 0: never), the finger off after 0.12 s, with this thumb */
-const leap = (g: number, at: number, wait: number, thumb: Pad, cap = 12) => {
+const leap = (g: number, at: number, wait: number, thumb: Pad, cap = 12, missed = 0) => {
   const { sim, p, big, piece } = toy(), edge = big[g].x + big[g].width, L = piece.lamps[g];
   sim.stand(L.jar!.x - 60, big[g].y);
+  piece.missed[g] = missed;
   let lit = NaN, thrown = false, leapt = NaN, over = NaN, out = NaN;
   for (let t = 0; t < cap; t += DT) {
     let pad: Pad = {};
     if (piece.jar === 'lies' && !thrown) pad = { right: true };
     else if (piece.jar === 'paws') { if (p.x < edge - at) pad = { right: true }; else if (Math.abs(p.vx) < 30 && piece.m.mode === 'wait') { pad = { press: true, jump: true }; thrown = true; } }
     if (piece.jar === 'hooked' && Number.isNaN(lit)) lit = t;
-    if (lit >= 0 && Number.isNaN(over) && piece.m.x > p.x) over = t - lit;
+    if (lit >= 0 && Number.isNaN(over) && (L.foot ? piece.m.x < p.x : piece.m.x > p.x)) over = t - lit;
     if (lit >= 0 && piece.jar === 'lies' && Number.isNaN(out)) out = t - lit;
     if (wait >= 0 && lit >= 0 && Number.isNaN(leapt) && t - lit >= wait) { pad = { ...thumb, press: true, jump: true }; leapt = t; } else if (leapt >= 0) pad = { ...thumb, jump: t - leapt < 0.12 };
     sim.frame(pad);
@@ -28,7 +29,7 @@ const leap = (g: number, at: number, wait: number, thumb: Pad, cap = 12) => {
   }
   return { end: 'stands', over, out, sim, p, piece };
 };
-const good = (g: number, at: number, thumb: Pad) => { let n = 0; for (let w = 0.1; w < 2; w += DT) if (leap(g, at, w, thumb).end === 'with her') n++; return n * DT; };
+const good = (g: number, at: number, thumb: Pad, missed = 0) => { let n = 0; for (let w = 0.1; w < 2; w += DT) if (leap(g, at, w, thumb, 12, missed).end === 'with her') n++; return n * DT; };
 
 test('his flick throws the jar and no hop comes of it; it lights up over there, and she is on her way for 0.6 s and longer before she is over him', () => {
   for (const g of [0, 1]) for (const at of [130, 90, 50]) {
@@ -71,5 +72,37 @@ test('the lazy ways get nobody over even the first: the thumb held right with a 
       sim.frame({ right: !piece.holdsHim(), press, jump: way === 'leaf' || since < 0.12 }); p.hp = 5;
       assert.ok(!(p.grounded && p.x > big[1].x), `${way}: over after ${t.toFixed(1)} s`);
     }
+  }
+});
+
+test('the third is a cliff: the hook is over his own bank, she sulks up there and comes DOWN toward him; too high for him alone, and a leap where she comes by takes him along', () => {
+  const { piece, big } = toy(), L = piece.lamps[2], wall = big[2].x + big[2].width;
+  assert.ok(L.x < wall && L.waits.x > wall && L.waits.y < big[3].y, 'she waits ahead of him, on the cliff');
+  assert.equal(big[3].x, wall);
+  for (const at of [280, 230, 186, 120]) { const t = good(2, at, {}); assert.ok(t >= 0.5, `${at} before the cliff: ${t.toFixed(2)} s`); }
+});
+test('nobody is told: after three misses, and once more after five, there is more time to leap and more time to let go', () => {
+  for (const g of [0, 1]) { const t = [0, 3, 5].map((m) => good(g, 90, {}, m)); assert.ok(t[1] > t[0] * 1.25 && t[2] > t[1] * 1.2, `throw ${g + 1}, to leap: ${t.map((q) => q.toFixed(2)).join(', ')} s`); }
+  const off = (missed: number) => {
+    let n = 0;
+    for (let deg = 60; deg < 260; deg += 10) {
+      const { sim, p, big, piece } = toy(), L = piece.lamps[0], i = piece as unknown as { flew: boolean; lits: number[] };
+      sim.stand(L.jar!.x - 60, big[0].y); sim.frame({});
+      piece.missed[0] = missed; piece.jar = 'hooked'; i.lits[0] = 1; i.flew = true; piece.has = true; piece.a = Math.PI; piece.m.mode = 'held'; piece.m.x = L.x - L.r; piece.m.y = L.y; p.x = L.x - L.r; p.y = L.y + 120; p.grounded = false;
+      let k = NaN;
+      for (let t = 0; t < 8; t += DT) { let pad: Pad = {}; if (Number.isNaN(k) && ((piece.a - Math.PI) * 180) / Math.PI >= deg) { pad = { right: true, jump: true, press: true }; k = t; } else if (t - k < 0.15) pad = { right: true, jump: true }; else if (k >= 0) pad = { right: true }; sim.frame(pad); if (t > k + 0.1 && (p.grounded || piece.has)) break; }
+      if (p.grounded && p.x > big[1].x - 12) n++;
+    }
+    return (n * 10 * MOTH_LIGHT.round) / 360 / THROW.kind.slower ** THROW.kind.after.filter((q) => missed >= q).length;
+  };
+  const t = [0, 3, 5].map(off);
+  assert.ok(t[0] >= 0.35 && t[1] > t[0] * 1.2 && t[2] > t[1] * 1.1, `to let go: ${t.map((q) => q.toFixed(2)).join(', ')} s`);
+});
+test('without her none of the three can be crossed, with two hops and the leaf', () => {
+  for (const g of [0, 1, 2]) for (const start of [10, 30]) for (let second = 5; second <= 29; second += 4) {
+    const { sim, p, big, piece } = toy(), e = big[g].x + big[g].width; piece.jar = 'back'; piece.m.x = -9000;
+    sim.stand(e - 130, big[g].y); let n = -1;
+    for (let k = 0; k < 130 && !(n > 3 && p.grounded); k++) { if (n < 0 && p.x > e - start) n = 0; else if (n >= 0) n++; piece.m.x = -9000; sim.frame(n < 0 ? { right: true } : { right: true, jump: true, press: n === 0 || n === second }); }
+    assert.ok(!(p.grounded && p.x > big[g + 1].x - 12 && p.y <= big[g + 1].y + 4), `throw ${g + 1}, ${start}, ${second}`);
   }
 });

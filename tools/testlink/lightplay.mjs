@@ -29,7 +29,7 @@ if (!(await page.evaluate(() => { const b = [...document.querySelectorAll('.ft-p
 for (let i = 0; i < 30; i++) { await page.clock.runFor(100); await sleep(20); }
 const see = () => page.evaluate(() => {
   const e = window.__toy.engine(), p = e.player, q = e.pieces.find((z) => z.kind === 'mothLight'), f = e.platforms.map((z) => [z.x, z.x + z.width, z.y, z.height]);
-  return { t: e.t ?? 0, x: p.x, y: p.y, vx: p.vx, g: !!p.grounded, has: q.has, jar: q.jar, throws: !!q.lamps[q.at]?.jar, up: q.m.y, waits: !!q.holdsHim?.(), round: Number.isNaN(q.a) ? null : (Math.abs(q.a - Math.PI) * 180) / Math.PI, other: q.lamps[q.at]?.dir === -1, tall: (72 * innerWidth) / e.camera.viewportWidth, seesHer: q.m.x > e.camera.x + 10 && q.m.y > e.camera.y + 10, at: q.at, mx: q.m.x, my: q.m.y, mode: q.m.mode, f, got: q.got.map((z) => z > 0), log: q.log.map((l) => [l.what, Math.round(l.x), Math.round(l.y), l.a === undefined ? '' : Math.round((Math.abs(l.a - Math.PI) * 180) / Math.PI)]), done: !!document.querySelector('.ft-again') };
+  return { t: e.t ?? 0, x: p.x, y: p.y, vx: p.vx, g: !!p.grounded, has: q.has, jar: q.jar, throws: !!q.lamps[q.at]?.jar, foot: !!q.lamps[q.at]?.foot, hookX: q.lamps[q.at]?.x, until: q.lamps[q.at]?.until ?? 0, jarX: q.lamps[q.at]?.jar?.x, up: q.m.y, waits: !!q.holdsHim?.(), round: Number.isNaN(q.a) ? null : (Math.abs(q.a - Math.PI) * 180) / Math.PI, other: q.lamps[q.at]?.dir === -1, tall: (72 * innerWidth) / e.camera.viewportWidth, seesHer: q.m.x > e.camera.x + 10 && q.m.y > e.camera.y + 10, at: q.at, mx: q.m.x, my: q.m.y, mode: q.m.mode, f, got: q.got.map((z) => z > 0), log: q.log.map((l) => [l.what, Math.round(l.x), Math.round(l.y), l.a === undefined ? '' : Math.round((Math.abs(l.a - Math.PI) * 180) / Math.PI)]), done: !!document.querySelector('.ft-again') };
 });
 let r = Number(arg('seed', 1)) * 7919 + 13; const rnd = () => (r = (Math.imul(r, 1664525) + 1013904223) >>> 0) / 4294967296;
 let r2 = Number(arg('seed', 1)) * 104729 + 7; const dice = () => (r2 = (Math.imul(r2, 1664525) + 1013904223) >>> 0) / 4294967296; // (the finger's own dice)
@@ -61,13 +61,14 @@ while (played < limit && !s.done) {
   held = false;
   // (HE THROWS THE LIGHT: with the jar in his paws to a little before the edge, thumb off, throw; then he watches her come and leaps as she is over him. `guesses`: leaps some time after the light)
   if (s.g && s.waits && o.waits) { await lift(); await wait(); continue; }
-  if (s.throws && as !== 'mash') {
+  if (s.throws && as !== 'mash' && s.x < s.until) {
     const on = s.f.find((q) => q[3] > 120 && s.x > q[0] - 12 && s.x < q[1] + 12), edge = on ? on[1] - s.x : 0;
-    if (s.jar === 'paws' && s.g) { if (edge > 95) { await lean(1); await wait(); } else if (Math.abs(s.vx) > 20 || o.jar !== 'paws' || s.mode !== 'wait') { await lift(); await wait(); } else { await flick(0); leapt = false; when = rnd() * 2; } continue; }
+    if (s.jar === 'paws' && s.g) { if (s.foot ? s.x < s.hookX - 20 : edge > 95) { await lean(1); await wait(); } else if (Math.abs(s.vx) > 20 || o.jar !== 'paws' || s.mode !== 'wait') { await lift(); await wait(); } else { await flick(0); leapt = false; when = rnd() * 2; } continue; }
     if (s.jar === 'flies' || s.jar === 'back') { await lift(); await wait(); continue; }
-    if (s.jar === 'hooked' && s.g && !leapt) { if (lightAt < 0) lightAt = played; if (as === 'guesses' ? played - lightAt > 1000 * when : o.jar === 'hooked' && o.mx > o.x - 150) { await flick(0); leapt = true; lightAt = -1; } else await wait(); continue; }
+    if (s.jar === 'hooked' && s.g && !leapt) { if (lightAt < 0) lightAt = played; if (as === 'guesses' ? played - lightAt > 1000 * when : o.jar === 'hooked' && Math.abs(o.mx - o.x) < 150) { await flick(0); leapt = true; lightAt = -1; } else await wait(); continue; }
     if (s.jar === 'hooked') { await lift(); await wait(); continue; }
     lightAt = -1; leapt = false;
+    if (s.jar === 'lies' && s.g && s.jarX < s.x - 45 && s.x < s.until) { await lean(-1); await wait(); continue; }
   }
   // (she comes after him: he only looks)
   if (!s.g && s.log.at(-1)?.[0] === 'after') { await lift(); await wait(); continue; }
@@ -76,7 +77,7 @@ while (played < limit && !s.done) {
 s = await see();
 for (; told < s.log.length; told++) console.log(`${(played / 1000).toFixed(1).padStart(5)} s  ${s.log[told].join(' ')}`);
 // (thrown lights, from the light till she is over him or has him: how long that is, and for how long of it she was not in the picture)
-const coming = []; { let q = null; for (const z of seen) { if (z.throws && z.jar === 'hooked' && !z.has && z.round === null && z.mx < z.x) { q ??= { t: 0, blind: 0 }; q.t += STEP / 1000; if (!z.seesHer) q.blind += STEP / 1000; } else if (q) { coming.push(q); q = null; } } }
+const coming = []; { let q = null; for (const z of seen) { if (z.throws && z.jar === 'hooked' && !z.has && z.round === null && Math.abs(z.mx - z.x) > 8 && !z.passed) { q ??= { t: 0, blind: 0 }; q.t += STEP / 1000; if (!z.seesHer) q.blind += STEP / 1000; } else if (q) { coming.push(q); q = null; } } }
 const n = (w) => s.log.filter((l) => l[0] === w).length;
-console.log(`light, ${as}, react ${react} ${has('wide') ? 'sideways' : 'upright'}: ${s.done ? 'OVER' : 'NOT over'} in ${(played / 1000).toFixed(1)} s, let go ${n('off')}, fell ${n('fell')}, she came after him ${n('after')}, caught again ${Math.max(0, n('take') - n('off'))}, thrown ${n('throw')}${coming.length ? ` (she comes ${Math.min(...coming.map((q) => q.t)).toFixed(1)} s and more, out of the picture ${Math.max(...coming.map((q) => q.blind)).toFixed(1)} s of it at most)` : ''}, he is at least ${Math.round(Math.min(...seen.filter((z) => z.g).map((z) => z.tall)))} px tall on the ground and ${Math.round(Math.min(...seen.filter((z) => !z.g).map((z) => z.tall)))} in the air, petal ${s.got[0] ? 'yes' : 'no'}${errors.length ? `, ERRORS ${errors[0]}` : ''}`);
+console.log(`light, ${as}, react ${react} ${has('wide') ? 'sideways' : 'upright'}: ${s.done ? 'OVER' : 'NOT over'} in ${(played / 1000).toFixed(1)} s, let go ${n('off')}, fell ${n('fell')}, she came after him ${n('after')}, caught again ${Math.max(0, n('take') - n('off'))}, thrown ${n('throw')}${coming.length ? ` (she comes ${Math.min(...coming.map((q) => q.t)).toFixed(1)} s and more, out of the picture ${Math.max(...coming.map((q) => q.blind)).toFixed(1)} s of it at most; waiting he is ${Math.round(Math.min(...seen.filter((z) => z.throws && z.g && (z.jar === 'flies' || z.jar === 'hooked')).map((z) => z.tall)))} px tall and more)` : ''}, he is at least ${Math.round(Math.min(...seen.filter((z) => z.g).map((z) => z.tall)))} px tall on the ground and ${Math.round(Math.min(...seen.filter((z) => !z.g).map((z) => z.tall)))} in the air, petal ${s.got[0] ? 'yes' : 'no'}${errors.length ? `, ERRORS ${errors[0]}` : ''}`);
 await browser.close(); server.close(); process.exit(errors.length ? 1 : 0);

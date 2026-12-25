@@ -215,13 +215,23 @@ test('the petal beside the cliff: a push that way within three quarters of a sec
   }
 });
 
-test('the last push to the far bank: a quick hand with an ordinary flick makes it nine times of ten, or hardly anybody would have to do the four again only for that', () => {
+test('the last push to the far bank has its own light, and a quick hand with an ordinary flick makes it nine times of ten', () => {
+  const row = mothLayout('last', 'normal').moths![0], home = row.buds[row.buds.length - 1].x, before = row.buds[row.buds.length - 2].x;
   let made = 0, tried = 0;
   for (const way of ['wait', 'back', 'stay', 'new'] as const) for (let seed = 1; seed <= 10; seed++) {
-    let kicks = 0;
-    for (const l of playMoth('last', way, 0.3, seed, 90).log) { if (l.what === 'kick') kicks++; if (l.what === 'over' || l.what === 'miss') { if (kicks >= 5) { tried++; if (l.what === 'over') made++; } kicks = 0; } }
+    let at = NaN;
+    // (a push from the last bud on: what comes before it, into the dark while her back is turned, is another mistake)
+    for (const l of playMoth('last', way, 0.3, seed, 90).log) { if (l.what === 'kick') at = l.x; if (l.what === 'over' || l.what === 'miss') { if (at > (home + before) / 2) { tried++; if (l.what === 'over') made++; } at = NaN; } }
   }
   assert.ok(tried >= 30 && made >= tried * 0.9, `${made} of ${tried}`);
+});
+
+test('while her back is turned every bud is dark, and a push drops her on none; the moment she turns back the light is there', () => {
+  const row = mothLayout('last', 'normal').moths![0];
+  for (const kicks of [2, 3, 4]) for (let x = 0; x < 900; x += 5) {
+    const m = newMoth(row); m.x = row.x + x; m.kicks = kicks; for (let k = 0; k < kicks; k++) m.spent[k] = true; m.mode = 'held';
+    m.t = 0.1; assert.ok(budUnder(m) === -1 && row.buds.every((_, k) => budOpens(m, k) === 0), `after ${kicks} pushes, at ${x}`);
+  }
 });
 
 test('the third bud opens only as she turns her back: before that it is shut wherever she has him, and never two stand open at once', () => {
