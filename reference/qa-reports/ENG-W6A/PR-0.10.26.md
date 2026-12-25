@@ -46,11 +46,11 @@
 | The whole suite and every gate, run 51855490143 | `d19f04f2c`, the frozen commit | GitHub | STILL RUNNING (started 5:10 PM ET); do not merge before it is 37 of 37 |
 | The same before the lists, runs 51846036264 and 51851057777 | `0949a72e1`, `ece8cc786` | GitHub | 36 of 37 jobs green each; the one red both times is the new list check, which waited for the lists (CHECKED) |
 | Paint check, three parts, 102 stages; tierBots, all 320 runs of the record; the engine tools' tests; the 1-1 seed check; padRide with the ponds' new proof | `ece8cc786`, before the lists and the version | REL-52 | PASS, no known breach left; 9 of 9; 66 of 66; 161 of 161 seeds clean on both settings; 27 of 27 (CHECKED) |
-| The layout lock, 3,264 builds | `b0aaca573`, up to 2-2's ponds | ENG-W6A | no layout moved (REPORTED). With the sound pack and the held thumb: STILL RUNNING |
+| The layout lock, 3,264 builds | `ece8cc786`, the last commit that changes play | ENG-W6A | all 102 stages the same as in 0.10.25, no error (REPORTED) |
 | Draw gate, all its levels; clip, 46 known, none new | `e004d8098` | ENG-W6A | PASS (REPORTED) |
 | Draw gate, clip, slots, green, keyboard, coverage | `d19f04f2c` | GitHub | STILL RUNNING in 51855490143; green on `ece8cc786` in run 51851057777 but for the lists (CHECKED) |
 | The lists' check on the built page, 10 levels; types; 123 tests on the lists, the version and the words; the build and its chunk sizes; What's New looked at both ways up | `d19f04f2c` | ENG-W6A | PASS (REPORTED) |
-| Every test file the held thumb can reach, 637 of them | `ece8cc786` | ENG-W6A | STILL RUNNING, 620 done, no red (REPORTED) |
+| Every test file the held thumb can reach, 637 of them | `ece8cc786` | ENG-W6A | 636 green; the one red is `validate.test.ts`, with the same four old reds as before this release (R-165.139; in no CI job) (REPORTED) |
 | Played by touch on the frozen commit | `d19f04f2c` | the lead | OPEN: the lead's line |
 
 ## Play Store §6
@@ -60,7 +60,7 @@
 | 3, 4 | Nothing sent, nothing loaded from the web | the store build of `d19f04f2c`: "Store build check passed", no tracking, ads, collector, service worker or outside addresses; both sound packs are in it (CHECKED) |
 | 5 | Sound stops in the background | 1-2, 2-2, 4-4, 5-1, 7-7, 7-8 and 9-3 on the page of `d19f04f2c`: on while he plays, stopped while the app is away, on again after Resume (CHECKED) |
 | 6 | Leaving, coming back and rotating keep the place | the same seven, turned sideways and back, sent away, brought back: place, flag, lives, hearts, score and petals stay, no page error (CHECKED) |
-| 7 | No dead ends | the level check with "is there a way back?" on `d19f04f2c`: 4-4, 4-9, 7-1, 7-2, 7-4, 7-6, 7-7, 7-8, both settings, pass (CHECKED); the lock up to 2-2's ponds: no layout moved (REPORTED); with the held thumb STILL RUNNING |
+| 7 | No dead ends | the level check with "is there a way back?" on `d19f04f2c`: 4-4, 4-9, 7-1, 7-2, 7-4, 7-6, 7-7, 7-8, both settings, pass (CHECKED); the lock on `ece8cc786`: no layout moved (REPORTED) |
 | 8 | Saves survive | a finished 0.10.25 save (100 stages, 47 finds, 100 trophies) opened on the store build of `d19f04f2c`: 126 keys, none lost, none changed, every find and medal there, no page error (CHECKED) |
 
 ## Not checked, and known
