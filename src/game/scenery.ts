@@ -3432,7 +3432,8 @@ function renderWeather(ctx: CanvasRenderingContext2D, look: Look, world: number,
       if (heavy) {
         // lightning: two quick flashes every ~7s, with the painted bolt (bossFx.ts) forking down from the top
         const ph = time % 7.3;
-        const f = ph < 0.12 ? 1 : ph > 0.28 && ph < 0.38 ? 0.7 : 0;
+        // (a picture that stands still is taken at time 0, the map's small one of World 10: no flash in it, which made it white, and no bolt, whose sheet of 507 KB everybody fetched who opened the map)
+        const f = time <= 0 ? 0 : ph < 0.12 ? 1 : ph > 0.28 && ph < 0.38 ? 0.7 : 0;
         if (f > 0) {
           ctx.fillStyle = `rgba(210,225,255,${0.4 * f})`;
           ctx.fillRect(0, 0, vw, vh);
