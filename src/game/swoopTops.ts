@@ -30,17 +30,19 @@ export function wood(T: Treetops, a: number, b: number): Crown8[] {
   // how far a point stands out over the line (px; under 0: inside), measured across it
   const over = (x: number, y: number) => (T.at(x) - y) * -at(x).ny;
   const rims = (c: Crown8) => KINDS[c.kind].rim.map(([u, v]) => [c.x + (c.flip ? -u : u) * c.k, c.y + v * c.k] as const);
+  // two alike side by side, as large and as high as each other, look like one and its mirror: never
+  const twin = (c: Crown8) => c.k >= 0.45 && out.some((o) => o.kind === c.kind && Math.abs(o.x - c.x) < ((KINDS[c.kind].box[2] / HI) * (o.k + c.k)) * 0.6 && Math.abs(o.y - c.y) < (KINDS[c.kind].box[3] / HI) * c.k * 0.4 && Math.max(o.k, c.k) / Math.min(o.k, c.k) < 1.4);
   let last = '';
   for (const k of CROWNS.sizes) {
     const step = Math.max(1, Math.round((k * 26) / 5)), want = k < 0.24 ? 1 : Math.max(3, Math.round((k * 50) / 5));
     for (let i = Math.floor(rnd() * step); i < N; i += step) {
       const p = line[i]; if (p.done) continue;
       let best: Crown8 | null = null, most = 0;
-      for (let t = 0; t < 5; t++) {
+      for (let t = 0; t < 7; t++) {
         const of = k < 0.45 ? SMALL : NAMES, kind = of[Math.floor(rnd() * of.length)]; if (kind === last && t < 4) continue;
         const h = KINDS[kind].box[3] / HI, w = KINDS[kind].box[2] / HI, c: Crown8 = { kind, x: p.x - p.nx * (w / 2) * k + (rnd() - 0.5) * 30 * k, y: p.y - h * k * (0.62 * (1 + p.ny) + 0.02), k: k * (0.92 + 0.16 * rnd()), flip: rnd() < 0.5, night: 0 };
         for (let n = 0; n < 9; n++) { let far = -1e9; for (const [x, y] of rims(c)) far = Math.max(far, over(x, y)); const d = far - CROWNS.out; if (Math.abs(d) < 0.5) break; c.x -= p.nx * d * 0.9; c.y -= p.ny * d * 0.9; }
-        if (rims(c).some(([x, y]) => over(x, y) > CROWNS.out + 1.5)) continue;
+        if (twin(c) || rims(c).some(([x, y]) => over(x, y) > CROWNS.out + 1.5)) continue;
         const got = new Set<number>(); for (const [x, y] of rims(c)) if (over(x, y) > -CROWNS.in_) for (let j = Math.max(0, lookup[Math.max(0, Math.min(lookup.length - 1, Math.floor((x - a) / 4)))] - 5); j < N && line[j].x < x + 14; j++) if (!line[j].done && Math.hypot(line[j].x - x, line[j].y - y) < 13) got.add(j);
         if (got.size > most) { most = got.size; best = c; }
       }
@@ -62,6 +64,7 @@ export function wood(T: Treetops, a: number, b: number): Crown8[] {
       const px = x + (rnd() - 0.5) * 80, py = y + (rnd() - 0.5) * 50, deep = -over(px, py); if (deep < 60 || py - T.at(px) > CROWNS.deep) continue;
       const c: Crown8 = { kind: NAMES[Math.floor(rnd() * NAMES.length)], x: px, y: py, k: 0.8 + 0.4 * rnd(), flip: rnd() < 0.5, night: 0 };
       if (rims(c).some(([u, v]) => over(u, v) > -16)) { c.k *= 0.6; if (rims(c).some(([u, v]) => over(u, v) > -12)) continue; }
+      for (let t = 1; t < 4 && twin(c); t++) c.kind = NAMES[(NAMES.indexOf(c.kind) + 1) % NAMES.length];
       c.night = 1; c.row = true; out.push(c);
     }
   }
@@ -79,10 +82,10 @@ export function wood(T: Treetops, a: number, b: number): Crown8[] {
   for (let x = a + 300; x < b - 300; x += 10) if (T.at(x) <= T.at(x - 10) && T.at(x) < T.at(x + 10) && T.at(x) < T.at(x + 260) - 80) {
     const found: Array<{ i: number; c: Crown8; seen: number }> = [];
     out.forEach((c, i) => { const [, , w, h] = box(c.kind), H = (h / HI) * c.k, W = (w / HI) * c.k; if (MORE[c.kind] || c.k < 0.6 || Math.abs(c.x - x) > 260 || c.y - T.at(x) > 420) return;
-      for (const u of [-0.12, 0, 0.12]) { const tx = c.x + u * W, ty = c.y + H * (c.kind === 'bush' || c.kind === 'mangrove' ? 0.52 : 0.36); if (over(tx - 40, ty) > -30 || over(tx + 40, ty) > -30) continue; let seen = 0; for (let y = ty + 16; y < ty + 150; y += 12) { if (out.some((q, n) => n > i && !q.row && !MORE[q.kind] && (leaf(q, tx - 16, y) || leaf(q, tx + 16, y)))) break; seen++; } found.push({ i, c: { kind: 'trunk', x: tx, y: ty, k: 0.8 + 0.25 * rnd(), flip: rnd() < 0.5, night: Math.min(0.6, c.night) }, seen }); } });
+      for (const u of [-0.12, 0, 0.12]) { const tx = c.x + u * W, ty = c.y + H * (c.kind === 'bush' || c.kind === 'mangrove' ? 0.6 : 0.44); if (over(tx - 40, ty) > -30 || over(tx + 40, ty) > -30) continue; let seen = 0; for (let y = ty + 16; y < ty + 150; y += 12) { if (out.some((q, n) => n > i && !q.row && !MORE[q.kind] && (leaf(q, tx - 16, y) || leaf(q, tx + 16, y)))) break; seen++; } found.push({ i, c: { kind: 'trunk', x: tx, y: ty, k: 0.8 + 0.25 * rnd(), flip: rnd() < 0.5, night: Math.min(0.6, c.night) }, seen }); } });
     found.sort((p, q) => q.seen - p.seen); const one = found[0], two = found.find((q) => Math.abs(q.c.x - one.c.x) > 110); for (const q of [one, two]) if (q && q.seen > 3) stems.push(q);
   }
-  for (const q of stems.sort((p, q) => q.i - p.i)) out.splice(q.i + 1, 0, q.c);
+  for (const q of stems.sort((p, q) => q.i - p.i)) out.splice(q.i, 0, q.c); // (behind its own crown: laid over it, its top showed through on the leaves)
   return out.filter((c, n) => !(c.row && stems.some((q) => out.indexOf(q.c) < n && [30, 70, 110].some((d) => leaf(c, q.c.x - 14, q.c.y + d) || leaf(c, q.c.x + 14, q.c.y + d)))));
 }
 const laid = new WeakMap<Treetops, Crown8[]>();
@@ -105,4 +108,8 @@ export function layHem(g: CanvasRenderingContext2D, T: Treetops, from: number, x
 export function layRim(g: CanvasRenderingContext2D, x0: number, x1: number, y: (x: number) => number): void {
   const n = Math.max(3, Math.round((x1 - x0) / 26));
   for (let i = 0; i <= n; i++) { const x = x0 + ((x1 - x0) * i) / n, kind = SMALL[(i * 5) % 7 < 4 ? 0 : 1], [, , w, h] = box(kind), k = 0.27 + 0.07 * ((i * 0.618) % 1); g.drawImage(cut(kind, 0.1), x - (w / HI / 2) * k, y(x) - 6 + 5 * ((i * 0.37) % 1), (w / HI) * k, (h / HI) * k); }
+}
+/** one crown by itself, the middle of its top at (x, y) */
+export function layCrown(g: CanvasRenderingContext2D, kind: string, x: number, y: number, k: number, night: number, flip = false): void {
+  const [, , w, h] = box(kind), W = (w / HI) * k; g.save(); g.translate(x, y); if (flip) g.scale(-1, 1); g.drawImage(cut(kind, night), -W / 2, 0, W, (h / HI) * k); g.restore();
 }
