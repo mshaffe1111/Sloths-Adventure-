@@ -22,6 +22,8 @@ import { PUZZLE_KIND } from '../audio/sfxGame.ts';
 import { WORLD_SURFACE } from '../audio/sfxRec.ts';
 import { holdScene, sceneForPanel, sceneForScreen, type Held, type PanelInfo } from '../audio/scenes.ts';
 import { wantAudioFocus } from './audioFocus.ts';
+/** the lullaby itself, as Meeca sings it in a memory (scoreHeart.ts) */
+const LULLABY = 'score_meeca';
 
 type PredatorKind = 'ocelot' | 'jaguar' | 'boa' | 'caiman' | 'tayra';
 
@@ -106,6 +108,8 @@ class SoundEngine {
     // the stage's state (a dark zone, a danger, a boss phase) belongs to that stage: any other screen, or another stage, starts calm
     const stage = screen === 'playing' || screen === 'paused' ? levelId : '';
     if (stage !== this.stateStage) this.c.setMusicState(CALM);
+    // (paused and played on in the lullaby, it stays the lullaby; begun again, the stage says so itself)
+    const lulled = this.lulls && !!stage && stage === this.stateStage;
     this.stateStage = stage;
     // a story's player owns its music, its level and its ambience while it is up (its first picture's effect runs before this one)
     if (storyScreen(screen)) {
@@ -119,11 +123,18 @@ class SoundEngine {
     // (the pause menu plays the stage's own piece, muffled: SN-6. Asked for again, not "kept", so a look in the satchel from the pause menu
     // does not leave the satchel's loop playing under it)
     const s = sceneForScreen(screen === 'paused' ? 'playing' : screen, world, isBoss, levelId, mini, salt, objective);
-    if (s) this.c.setScene(s.id, { intensity: s.intensity, seed: s.seed, tempo: s.tempo, form: s.form });
+    this.lulls = lulled; this.own = s;
+    if (s && !lulled) this.c.setScene(s.id, { intensity: s.intensity, seed: s.seed, tempo: s.tempo, form: s.form });
     this.c.setPaused(screen === 'paused');
     this.inPlay = screen === 'playing';
     this.c.setLowHealth(this.lowHealth && this.inPlay);
   }
+  /** the stage's own piece gives way to Meeca's lullaby, slowly; false: it comes back. Only while a stage is played: any other screen, and another stage, chooses its own again (StagePiece.music) */
+  lullaby(on: boolean) {
+    if (on === this.lulls || (on && !this.inPlay)) return; this.lulls = on; const s = this.own;
+    if (on) this.c.setScene(LULLABY, { intensity: 0.35, fade: 3.5 }); else if (s) this.c.setScene(s.id, { intensity: s.intensity, seed: s.seed, tempo: s.tempo, form: s.form });
+  }
+  private lulls = false; private own: ReturnType<typeof sceneForScreen> = null;
   /** the stage is being played (not paused, nor under a view opened from the pause menu): the low-health heartbeat beats only then */
   private inPlay = false;
   private lowHealth = false;
@@ -177,6 +188,10 @@ class SoundEngine {
   quietPlace(on: boolean) {
     this.c.quiet(on);
   }
+  /** a stage says how much of its tune is heard (StagePiece.soundsLike; ENG-SWIM): 1 all of it, 0 none */
+  tuneShare(share: number) {
+    this.c.quiet(share >= 1 ? false : share);
+  }
   quietLine(name: PhraseName) {
     this.c.phrase(name);
   }
@@ -196,7 +211,16 @@ class SoundEngine {
     this.c.setMusicState(s);
   }
   setAmbient(type: AmbientType | null) {
-    this.c.setAmbient(type);
+    this.worldAir = type;
+    this.c.setAmbient(type && (this.stageAir ?? type));
+  }
+  private worldAir: AmbientType | null = null;
+  private stageAir: AmbientType | null = null;
+  /** a stage has an air of its own (StagePiece.soundsLike; ENG-SWIM), whatever the screens ask for meanwhile (a pause, and on again), till it says null */
+  ownAir(type: AmbientType | null) {
+    if (type === this.stageAir) return;
+    this.stageAir = type;
+    this.setAmbient(this.worldAir);
   }
   /** Dot's bubble opens in play: a soft chirp, once per line, and the music dips a moment (SN-7) */
   /** the Android app went to the background, or lost Android's audio focus (a call ringing, an alarm), or got it back: no sound while either holds */
@@ -319,10 +343,19 @@ class SoundEngine {
   /** what a stone that is somebody says without a word: the giant's laugh (beat by beat), his waking, a small one's grumble, its waking, its going home (audio/stoneVoice.ts) [ENG-W5T] */
   /** the giant asleep: one breath out, soft (pieces/golemPiece.ts) [ENG-W5T] */
   playGiantSleeps() { this.c.fx('giantBreath', 1); }
+  /** a tree full of sleepers breathes out, once, low and soft, for two seconds (swoopBreath.ts) [ENG-SWIM] */
+  /** a big soft one in her sleep: she sighs, a second long; she turns over and comes down beside him (swoopTurns.ts) [ENG-SWIM] */
+  playSheSighs() { this.c.fx('sheSighs'); }
+  playSheFlops() { this.c.fx('sheFlops'); }
+  /** one soft beat of very large wings, somewhere below (8-6's second shadow; ENG-SWIM) */
+  playSheBeats() { this.c.fx('sheBeats'); }
+  playSleepersBreathe() { this.c.fx('sleepersBreathe'); }
   stoneSays(say: 'ha' | 'wakes' | 'no' | 'stirs' | 'home', beat = 0) { if (say === 'wakes') this.c.fx('giantBreath'); this.c.stoneSays(say, beat); }
   /** a teapot's lid tapping and its whistle rising before it pours (`step` 0..7: pieces/darePiece.ts) [ENG-W5F] */
   playPot(step: number) { this.c.fx('kettle', step); }
   playRoadStep(semi: number) { this.c.fx('roadStep', semi); }
+  /** one small music-box note, `semi` over the C of 523 Hz; `soft`: under the tune (pieces/sleepwalkPiece.ts) [ENG-W6HERD] */
+  playSleepNote(semi: number, soft = false) { this.c.fx('sleepNote', soft ? semi + 100 : semi); }
   /** a stone with a face hears him: one low stone note, and a short stone clunk on it: a small phone plays next to nothing of the note (pieces/facePiece.ts; SCOUT-W7) */
   playStoneHears() { this.c.fx('stoneHears'); this.c.puzzleFx('press'); }
   /** a very old stone sighs: it is not him it was waiting for (pieces/chairWallPiece.ts) [ENG-W6LIGHTS] */

@@ -33,7 +33,7 @@ export const PREDATOR_ENTRIES: Record<PredatorId, PredatorEntry> = {
   spider: { id: 'spider', name: 'Jumping Spider', tip: 'Crouches, then rushes. Tap to punch it first.', first: 5 },
   tayra: { id: 'tayra', name: 'Tayra', tip: 'Stands up to sniff, then dashes low. Flick up over it.', first: 6 },
   caiman: { id: 'caiman', name: 'Spectacled Caiman', tip: 'Lunges and snaps. Step back, then punch. Stomps just bounce off.', first: 9 },
-  harpy: { id: 'harpy', name: 'Night Harpy', tip: 'Slides low, then stomps. Flick up twice, punch it while dizzy.', first: 8 },
+  harpy: { id: 'harpy', name: 'Night Harpy', tip: 'Slides low, then stomps. Flick up twice, punch it while dizzy.', first: 9 }, // (World 8's two, 8-7 and 8-8, are laid by hand without her since 12-25)
 };
 
 /** the predator cards in the order the journey meets them (every saved id, once) */

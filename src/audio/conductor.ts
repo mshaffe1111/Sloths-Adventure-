@@ -387,9 +387,9 @@ export class Conductor {
 
   // ---- a quiet place (quietBus.ts, game/quietPlace.ts; ENG-W5E)
   private quietBus: QuietBus | null = null;
-  private wantQuiet = false;
+  private wantQuiet: boolean | number = false;
   /** the music sinks away (over about two seconds), or comes back. Asked every step: only a change does anything */
-  quiet(on: boolean) {
+  quiet(on: boolean | number) {
     this.wantQuiet = on;
     this.quietBus?.set(on);
   }

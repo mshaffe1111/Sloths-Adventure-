@@ -1,0 +1,9 @@
+/* PieceWords.tsx: over the touch layer (z 30) and under the HUD (z 35); it takes no touch */
+.piece-words { position: fixed; z-index: 33; left: 50%; transform: translateX(-50%); bottom: calc(env(safe-area-inset-bottom, 0px) + 12%); box-sizing: border-box; width: max-content; max-width: calc(100% - 32px); margin: 0;
+  padding: 13px 20px 12px; text-align: center; text-wrap: balance; pointer-events: none; color: #3b2412; font-family: var(--font-read, system-ui, sans-serif); font-weight: 700; font-size: 18px; line-height: 1.28;
+  background: #f1dfb3; border: 3px solid #6b4421; border-radius: 15px; animation: pw-in .25s ease-out both; }
+.piece-words.painted { background: none; border-color: transparent; }
+.piece-words canvas { position: absolute; left: -3px; top: -3px; width: calc(100% + 6px); height: calc(100% + 6px); }
+.piece-words span { position: relative; }
+@keyframes pw-in { from { opacity: 0; } to { opacity: 1; } }
+@media (max-height: 430px) and (orientation: landscape) { .piece-words { padding: 10px 18px 9px; font-size: 17px; } }

@@ -80,6 +80,9 @@ export interface WorldInfo {
   ambientType: 'gentle_breeze' | 'river_flow' | 'deep_cave' | 'waterfall' | 'tropical_birds' | 'swamp_croaks' | 'ancient_echo' | 'twilight_crickets' | 'volcanic_hum' | 'thunderstorm';
 }
 
+/** a stage's own word on the map, and one of the painted icons (components/icons/PaintedIcon.tsx PAINTED_NAMES; mapWord.test.ts holds it to them) */
+export interface MapWord { word: string; icon: string }
+
 export interface LevelConfig {
   worldIndex: number; // 1-10
   miniIndex: number;  // 1-10
@@ -94,6 +97,12 @@ export interface LevelConfig {
   objectiveType: ObjectiveType;
   /** what its card asks for in the level's own words, after "This stage:", where it is not the shrine ("all four through the hall") */
   goalWords?: string;
+  /** no clock behind it (stagePlan.ts StageSpec.untimed), so the map names no best time either: nobody is told to hurry through a quiet level (the lead, 12-25) */
+  untimed?: true;
+  /** what the map says beside its number, where the word of its kind would be untrue ("Sprint" on a level nobody runs in): the kind goes on choosing the music and the door (the lead, 12-25) */
+  map?: MapWord;
+  /** (ENG-W6HERD) no trail in the HUD: nothing here is walked along to its end, the level shows itself how far he is */
+  noTrail?: true;
   targetCount: number;
   timeLimit: number;  // seconds (0 = no limit)
   levelWidth: number;
@@ -140,6 +149,8 @@ export interface PlayerState {
   pushing?: boolean;
   /** game time he reached the exit, while the cheer plays before the stage clears (heroClips.ts) */
   cheerAt?: number;
+  /** ... and he waves instead, without a sound (StagePiece.softly) */
+  cheerSoft?: true;
   /** World 5's soft ground on him (w5Play.ts, w5Kit.ts SOFT): his droop step (0 eyes open .. 3 heaviest) and a seat's hold (sinking in,
    *  held, popping off), for his sleepy frames (heroStandard.ts stdPick). Unset: nothing soft on him */
   sleepy?: { droop: 0 | 1 | 2 | 3; seat: 'sink' | 'held' | 'pop' | null };
