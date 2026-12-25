@@ -184,6 +184,9 @@ test('every level has a flag every ~1500px (never more than 2300 apart) and a li
     else if (s.fallPrice && s.waterY === undefined) continue;
     // (nor does the lantern run: every fall sets him back at his last flower, lantern.test.ts drops him into every gap in the real engine)
     else if ((s as { proto?: { lantern?: unknown } }).proto?.lantern && s.waterY === undefined) continue;
+    // (nor do the sleepwalkers: every fall ends in his own hands, he is their bridge. directLevel87.test.ts drops him into every gap of the built ground in the real engine, edge to edge, both settings, four speeds,
+    //  pulling down and out again: red without his catch, and red for a gap that has none. The lead's ruling, 12-25)
+    else if (s.sleepwalk && s.waterY === undefined) continue;
     else assert.ok(s.waterY !== undefined && s.waterY > s.spawnY, `${l.id} has water below the spawn`);
   }
 });
