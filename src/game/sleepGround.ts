@@ -72,12 +72,16 @@ export class GroundWalk extends Sleepwalk {
         if (s.does === 'butts') { const u = (w.t % 1.1) / 1.1, x = s.x - (u < 0.55 ? 16 * (u / 0.55) : u < 0.62 ? 16 * (1 - (u - 0.55) / 0.07) : 0) + 0; w.dir = 1; w.way += Math.abs(x - w.x); w.x = x; w.edge = u > 0.6 && u < 0.8 ? 1 : 0; }
         else if (s.does === 'rounds') { const a = (s.from ?? 0) + (w.t * this.speed * 0.55) / s.r!; w.x = s.x + Math.cos(a) * s.r!; w.dir = Math.sin(a) > 0 ? -1 : 1; w.edge = Math.sin(a); w.way += this.speed * 0.55 * dt; }
         else {
-          // (it has been in the water once: from then on it sets out only when he is before it, where he can turn it)
-          if (!q.begun && (!w.fell || him.x > w.x + GROUND.beside) && Math.abs(him.x - w.x) < (s.near ?? 420)) q.begun = true;
-          if (q.begun) { const x = w.x + this.speed * GROUND.stray * dt; if (this.floor(x, w.y) === undefined && !(g && x > g.x0 && x < g.x1)) { w.edge += dt; w.teeters = true; if (w.edge > BRIDGE.teeter[this.easy ? 1 : 0] * 2) { Object.assign(w, { how: 'falls', t: 0, vy: 0, edge: 0, teeters: false, from: { x, y: w.y } }); w.fell++; this.say('falls', i); } } else { w.x = x; w.way += this.speed * GROUND.stray * dt; } }
+          if (!q.begun && Math.abs(him.x - w.x) < (s.near ?? 420)) q.begun = true;
+          // (to the edge and back again: there it wavers, and turns. If he hangs there it goes over him, the wrong way, and is as lost as before; only if he lets go of it does it fall)
+          if (q.begun) {
+            const x = w.x + w.dir * this.speed * GROUND.stray * dt, on = !!g && Math.abs(w.y - g.y) < 60 && x > g.x0 && x < g.x1, here = this.floor(w.x, w.y) !== undefined || (!!g && w.x > g.x0 && w.x < g.x1);
+            if (!here) { Object.assign(w, { how: 'falls', t: 0, vy: 0, edge: 0, teeters: false, from: { x: w.x, y: w.y } }); w.fell++; this.say('falls', i); }
+            else if (!on && (this.floor(x, w.y) === undefined || (w.dir < 0 && x < s.x))) { w.edge += dt; w.teeters = w.dir > 0; if (w.edge > BRIDGE.teeter[this.easy ? 1 : 0] * 1.5) { w.edge = 0; w.teeters = false; w.dir = -w.dir as 1 | -1; } }
+            else { w.x = x; w.way += this.speed * GROUND.stray * dt; if (on) w.y = belly(g!, this.hangs!.s, x); else w.y = this.floor(x, w.y) ?? w.y; }
+          }
         }
-        // (running up from behind it he does not turn it: he has to be in front, or stand there)
-        const near = Math.abs(him.x - w.x); if (him.grounded && !this.hangs && Math.abs(him.y - w.y) < 24 && near < (still ? GROUND.beside : GROUND.touch) && (s.does !== 'strays' || !q.begun || still || him.x > w.x)) { q.turn = dt; w.turn = dt; w.teeters = false; w.edge = 0; w.dir = him.x > w.x ? 1 : -1; this.shook = WALK.shake; this.say('bump', i, q.found ? 0 : 4); q.found = true; }
+        const near = Math.abs(him.x - w.x); if (him.grounded && !this.hangs && Math.abs(him.y - w.y) < 24 && near < (still ? GROUND.beside : GROUND.touch)) { q.turn = dt; w.turn = dt; w.teeters = false; w.edge = 0; w.dir = him.x > w.x ? 1 : -1; this.shook = WALK.shake; this.say('bump', i, q.found ? 0 : 4); q.found = true; }
         return;
       }
       if (w.how === 'joins') { const u = Math.min(1, w.t / WALK.join), e = u * u * (3 - 2 * u), to = home.x + GROUND.heap * this.home; w.x = w.from.x + (to - w.from.x) * e; w.y = w.from.y + (home.y - w.from.y) * e - Math.sin(Math.PI * u) * 40; if (u >= 1) { w.how = 'home'; w.t = 0; w.y = home.y; this.say('home', i, this.home); } return; }

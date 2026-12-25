@@ -19,11 +19,12 @@ export const WALK = {
   calm: 0.45,
   /** who has just come over him goes by him this long: he hops off, stops for breath a step on, and was a wall to the last of them, who turned and walked back into the gap (s) */
   by: 2.2,
-  /** the first of a bunch holds on, asleep, at the top peg till he hangs in its gap, however long; or till the last of the other bunch is over his middle: so long after that does it set out, on the lowest floor and on the highest (s), and that much later on Easy */ pause: [1.5, 0.3], ease: 0.8,
+  /** on Easy a turned row sleeps so much longer (s) */ ease: 0.8,
   /** he was a wall to the other bunch: so long after the last of those has turned (s: he has the whole floor to run) */ dash: 1.2,
   /** a row answers him when he stands so near one of it (px); and having turned, stands so far nearer the wall */ beside: 54, away: 18,
   /** where two rows sleep: the first so far from the gap (px) */ door: 64,
   /** they walk into him and into one another, and stand there, squashed: from one to the next (px); so long after the last bump (s); then they peel off, the hindmost first, one every so often (s) */ pile: 16, beat: 0.7, /** two bunches nose to nose on him: so long */ nose: 1.3, peel: 0.24,
+  /** nobody there: they sit down so far from a gap, and from a bough's end (px); from one to the next */ off: [16, 66], seat: 22,
   /** the fireflies take one that fell up to its own, when most of them are over (s) */ join: 1.3,
 } as const;
 export const BRIDGE = {
@@ -32,7 +33,7 @@ export const BRIDGE = {
   /** how long he takes to be stretched right across (s) */ take: 0.13,
   /** how far his middle hangs: alone, and for each one on him (px); and how he gives: spring and drag; a foot set down on him pushes so hard (px/s) */
   sag: 9, each: 5, spring: 190, drag: 13, foot: 46, dent: 5,
-  /** nobody there: at the edge it stops, one foot in the air, so long (Normal, Easy: s), before it steps out */ teeter: [0.4, 0.7],
+  /** nobody there: at the edge it stops, one foot in the air, so long (Normal, Easy: s); then it backs off and sits down. Nobody ever steps out */ teeter: [0.4, 0.7],
   /** he lets go: whoever has come this far over him (0..1) gets to the edge with a hop */
   safe: 0.62,
 } as const;
@@ -47,9 +48,9 @@ export interface Ladder { x: number; /** its top, if the pegs slant */ x1?: numb
 export interface Stray { x: number; y: number; does: 'butts' | 'rounds' | 'strays'; /** it is not on the way: nobody tells him of it */ hidden?: boolean; /** round so far (px); from where in its round (rad); how high the stump is (px) */ r?: number; tall?: number; from?: number; /** it sets out as soon as he is this near (px) */ near?: number; /** on its way home it cannot pass the stump of that one: round it goes, once */ falls?: number }
 export interface SleepRow { boxes: readonly Box[]; gaps: readonly Gap[]; ladders?: readonly Ladder[]; dens: readonly Den[]; /** their bed: whoever comes to it is in it */ nest: { x: number; y: number }; /** so many in bed open the way */ enough: number; /** the eighth, when enough are in bed: she comes out of this den by herself */ last?: Den; /** so many he did not find: when the others are in bed the fireflies bring them, one after the other, and only then comes the eighth. In bed there are always all of them */ late?: number; /** the tree's two sides: the view keeps to them */ tree?: { x0: number; x1: number }; /** boughs that end in the air, `dir` the way out: his claws hold there, nobody else's do */ ends?: readonly { x: number; y: number; dir: 1 | -1 }[]; /** floors (y) where the two bunches come at one gap from both sides: they stand asleep in a row, `apart` from one to the next, and set out when he hangs there. Where they meet they turn each other round, go back to their places and sleep on. He touches a sleeping row or stands beside it: it turns to the wall, goes to the wall first, and comes second */ meets?: readonly number[]; /** they have walked off, over land (sleepGround.ts) */ ground?: { home: { x: number; y: number }; strays: readonly Stray[]; water?: readonly { x0: number; x1: number; y: number }[]; /** in this gap, on the way home, the last of them lies down on him and sleeps */ dozes?: number; /** their door stands at the foot of this tree: when he goes up into it, whom he has brought sleep there in its two lowest doors (sleepGround.ts upstairs) */ up?: SleepRow; /** a curtain of leaves before a hidden one */ leaves?: readonly { x: number; y: number }[] } }
 
-export interface Walker { den: number; x: number; y: number; dir: 1 | -1; vy: number; how: 'in' | 'walks' | 'climbs' | 'hops' | 'falls' | 'floats' | 'joins' | 'home' | 'lost' | 'waits' | 'drops'; /** s since that began */ t: number; from: { x: number; y: number }; /** its feet, for the picture (px walked) */ way: number; /** falls so far */ fell: number; /** so long yet it goes by him, whether he stands there or not (s) */ by: number; /** where the fireflies bring it: the way on to this floor */ back: { x: number; y: number; dir: 1 | -1 }; ladder: number; /** which way it walked when it came to the vine */ side: 1 | -1; /** how many floors it has climbed; it holds on at the pegs and waits for the rest of its bunch */ rung: number; nap?: boolean; waits: number; /** s since the way was clear; how many floors it had climbed when it last came over him */ clear: number; across: number; /** the other bunch is over: its turn */ next?: boolean; dash?: boolean; /** he turned it just before its pegs: it finds them from this side too */ freed?: boolean; /** he touched it from behind: it starts (s since) */ start?: number; /** its place in the row, where the two bunches meet; it is on its way back there */ slot?: number; goes?: boolean; /** which way it stepped on to him */ came?: 1 | -1; /** so long it has stood over the edge (s) */ edge: number; teeters?: boolean; /** so long it has stood flat against him, or against the one before it (s; 0: it does not) */ turn: number }
+export interface Walker { den: number; x: number; y: number; dir: 1 | -1; vy: number; how: 'in' | 'walks' | 'climbs' | 'hops' | 'falls' | 'floats' | 'joins' | 'home' | 'lost' | 'waits' | 'drops' | /** nobody was there: it has backed off from the edge and sat down, asleep, till he is */ 'sits'; /** s since that began */ t: number; from: { x: number; y: number }; /** its feet, for the picture (px walked) */ way: number; /** falls so far */ fell: number; /** so long yet it goes by him, whether he stands there or not (s) */ by: number; /** where the fireflies bring it: the way on to this floor */ back: { x: number; y: number; dir: 1 | -1 }; ladder: number; /** which way it walked when it came to the vine */ side: 1 | -1; /** how many floors it has climbed; it holds on at the pegs and waits for the rest of its bunch */ rung: number; nap?: boolean; waits: number; /** s since the way was clear; how many floors it had climbed when it last came over him */ clear: number; across: number; /** he turned it just before its pegs: it finds them from this side too */ freed?: boolean; /** he touched it from behind: it starts (s since) */ start?: number; /** its place in the row, where the two bunches meet; it is on its way back there */ slot?: number; goes?: boolean; /** which way it stepped on to him */ came?: 1 | -1; /** where it sits down (x) */ seat?: number; /** so long it has stood over the edge (s) */ edge: number; teeters?: boolean; /** so long it has stood flat against him, or against the one before it (s; 0: it does not) */ turn: number }
 export interface Him { x: number; y: number; vx: number; vy: number; grounded: boolean; /** hops he has left in the air */ jumpsLeft?: number }
-export type SleepEvent = { t: number; what: 'takes' | 'leaves' | 'on' | 'off' | 'bump' | 'falls' | 'back' | 'home' | 'eighth' | 'dozes'; who?: number; n?: number };
+export type SleepEvent = { t: number; what: 'takes' | 'leaves' | 'on' | 'off' | 'bump' | 'falls' | 'back' | 'home' | 'eighth' | 'dozes' | 'sits'; who?: number; n?: number };
 
 /** the belly under x while he hangs in gap g (its middle `s` px down) */
 export const belly = (g: Gap, s: number, x: number): number => { const u = Math.max(0, Math.min(1, (x - g.x0) / (g.x1 - g.x0))); return g.y + s * 4 * u * (1 - u); };
@@ -97,7 +98,7 @@ export class Sleepwalk {
 
   /** the first of a bunch may set out on the floor at y: he hangs in the gap on its way (else it sleeps on), or the other bunch is just over its own there: then this one is next, and he has to be quick */
   private may(w: Walker, y: number, dt: number, him: Him): boolean {
-    const here = (q: { y: number }) => Math.abs(q.y - y) < 40, others = this.walkers.filter((m) => m.den !== w.den && m.den >= 0 && here({ y: m.how === 'climbs' ? this.row.ladders![m.ladder].y0 : m.y })), ys = this.row.gaps.map((g) => g.y), top = Math.min(...ys), low = Math.max(...ys), easy = this.easy ? 1 : 0;
+    const here = (q: { y: number }) => Math.abs(q.y - y) < 40, others = this.walkers.filter((m) => m.den !== w.den && m.den >= 0 && here({ y: m.how === 'climbs' ? this.row.ladders![m.ladder].y0 : m.y }));
     if (this.row.meets?.some((q) => Math.abs(q - y) < 4)) { w.clear += dt; if (!this.hangs || !here(this.row.gaps[this.hangs.gap])) w.clear = 0; // (he has to come anew: while he only goes on hanging there they sleep on; and never one row while the other is still on its way to bed)
       const rows = this.walkers.filter((m) => m.slot !== undefined && here(m) && m.across < m.rung); const Y = this.row.meets.find((q) => Math.abs(q - y) < 4)!, anew = this.metAt.has(Y) && new Set(rows.map((m) => m.den)).size > 1; if (!this.metAt.has(Y) && this.walkers.some((m) => m.den >= 0 && m.how !== 'home' && (m.how === 'climbs' ? this.row.ladders![m.ladder].y0 : m.y) > y + 40)) return false; // (the first time neither goes without the other)
        return w.clear >= (this.met ? 0.35 : 0.05) && !this.stirs.length && rows.every((m) => this.inRow(m) && m.t >= (anew ? this.hangs!.t : 0)); }
@@ -108,8 +109,6 @@ export class Sleepwalk {
     // (a bough's end: they set out only when he stands on that floor, and further on than they are. Nothing else sends them, not the other bunch, not the time)
     const way = this.heads(w), open = this.ahead({ x: w.x, y, dir: way }) < 0; if (open && w.how === 'climbs' && !this.endless({ y, dir: way })) return true; // (neither gap nor end that way: nobody needs him)
     if (open && this.endless({ y, dir: way })) { if (!this.stands({ x: w.x, y, dir: way }, him)) { w.clear = 0; return false; } return w.clear >= 0.15; }
-    if (others.some(turned)) { w.next = true; w.dash = true; }
-    if (others.some(past) || w.next) { w.next = true; if (w.dash) return w.clear >= WALK.dash + easy * WALK.ease; return w.clear >= WALK.pause[0] + ((WALK.pause[1] - WALK.pause[0]) * (low - y)) / Math.max(1, low - top) + easy * WALK.ease; }
     const next = this.ahead({ x: w.x, y, dir: this.heads(w) }); // (a wall has to stand: while he hangs in the other gap it sleeps on)
     if (!here(him) || (next < 0 ? !!this.hangs || !him.grounded : this.hangs?.gap !== next)) { w.clear = 0; return false; }
     return w.clear >= (w.how === 'in' ? 0.6 : 0.2); // (out of their door only when he has really come to stay: he hops by it on his way up)
@@ -121,25 +120,33 @@ export class Sleepwalk {
   /** that way the bough ends in the air */
   private endless(d: { y: number; dir: 1 | -1 }): boolean { return !!this.row.ends?.some((e) => Math.abs(e.y - d.y) < 20 && e.dir === d.dir); }
   /** he has come to stand there, further on than they are (not on his way by to a gap: they walked off it lap after lap, while he hung elsewhere on that floor) */
-  private stands(d: { x: number; y: number; dir: 1 | -1 }, him: Him): boolean { return !this.hangs && him.grounded && Math.abs(him.vx) < WALK.still && Math.abs(him.y - d.y) < 40 && (him.x - d.x) * d.dir >= 24; }
+  private stands(d: { x: number; y: number; dir: 1 | -1 }, him: Him, far = 24): boolean { return !this.hangs && him.grounded && Math.abs(him.vx) < WALK.still && Math.abs(him.y - d.y) < 40 && (him.x - d.x) * d.dir >= far; }
   /** he is there already */
   at(q: { gap: number; x: number; y: number }, him: Him): boolean { return q.gap >= 0 ? this.hangs?.gap === q.gap : Math.abs(him.y - q.y) < 20 && Math.abs(him.x - q.x) < 90; }
+  /** whom he is told to turn (which row); which one he touched last */ team = -1; private stirred = -1;
   /** where he is needed next: the gap (or the bough's end) before the bunch lowest down, and of two on one floor the nearer. `waits`: it stands still till he comes. Null: nobody asks for him */
   want(him: Him): { gap: number; x: number; y: number; who: Walker; waits: boolean } | null {
     const out: Array<{ gap: number; x: number; y: number; who: Walker; waits: boolean }> = [];
-    // (they have met, and both rows face the gap still: he is shown the nearer row, not the gap)
-    const rows = this.walkers.filter((w) => this.inRow(w) && w.nap); if (this.met >= 1 && rows.length === 2 && rows.every((w) => w.dir === w.back.dir)) { const w = rows.sort((a, b) => Math.abs(a.x - him.x) - Math.abs(b.x - him.x))[0]; return { gap: -1, x: w.x + w.dir * 20, y: w.y, who: w, waits: true }; }
+    // (they have met, and both rows face the gap still: he is shown one row, the one that was nearer when they lay down, and always that one)
+    const rows = this.walkers.filter((w) => this.inRow(w) && w.nap); if (this.met >= 1 && rows.length === 2 && rows.every((w) => w.dir === w.back.dir)) { if (!rows.some((w) => w.den === this.team)) this.team = rows.sort((a, b) => Math.abs(a.x - him.x) - Math.abs(b.x - him.x))[0].den; const w = rows.find((q) => q.den === this.team)!; return { gap: -1, x: w.x + w.dir * 20, y: w.y, who: w, waits: true }; }
     // (Dot at the edge of her gap)
     const e = this.eighth; if (e && e.how === 'walks' && e.across < e.rung) { const k = this.ahead({ x: e.x, y: e.y, dir: e.dir }), g = this.row.gaps[k]; if (g) return { gap: k, x: (g.x0 + g.x1) / 2, y: g.y, who: e, waits: !!e.teeters }; }
     for (const w of this.walkers) {
       if (w.den < 0) continue; const own = this.walkers.filter((m) => m.den === w.den && m !== w), behind = own.some((m) => m.how !== 'home' && m.how !== 'climbs' && m.rung <= w.rung);
-      const first = w.how === 'climbs' && !behind && !own.some((m) => m.how === 'climbs' && m.ladder === w.ladder && m.y < w.y) && !own.some((m) => m.rung > w.rung), held = w.how === 'floats' && w.t > WALK.rest + WALK.back, door = w.how === 'in' && !!w.nap;
+      const first = w.how === 'climbs' && !behind && !own.some((m) => m.how === 'climbs' && m.ladder === w.ladder && m.y < w.y) && !own.some((m) => m.rung > w.rung), held = (w.how === 'floats' && w.t > WALK.rest + WALK.back) || (w.how === 'sits' && this.foremost(w)), door = w.how === 'in' && !!w.nap;
       if (!first && !held && !door) continue;
-      const from = first ? { x: w.x, y: this.row.ladders![w.ladder].y1, dir: this.heads(w) } : w.back, gap = this.ahead(from), g = this.row.gaps[gap], end = this.row.ends?.find((e) => Math.abs(e.y - from.y) < 20 && e.dir === from.dir);
+      const from = first ? { x: w.x, y: this.row.ladders![w.ladder].y1, dir: this.heads(w) } : w.how === 'sits' ? w : w.back, gap = this.ahead(from), g = this.row.gaps[gap], end = this.row.ends?.find((e) => Math.abs(e.y - from.y) < 20 && e.dir === from.dir);
       if (!g && !end) continue; // (nobody needs him there)
       out.push({ gap, x: g ? (g.x0 + g.x1) / 2 : end ? end.x - 30 * end.dir : from.x, y: from.y, who: w, waits: held || door || (first && !!w.nap) });
     }
     return out.sort((a, b) => (Math.abs(a.y - b.y) > 20 ? b.y - a.y : Math.abs(a.x - him.x) - Math.abs(b.x - him.x)))[0] ?? null;
+  }
+  /** of those who sit there, the first */
+  private foremost(w: Walker): boolean { return !this.walkers.some((m) => m !== w && m.how === 'sits' && m.den === w.den && m.dir === w.dir && Math.abs(m.y - w.y) < 20 && (m.x - w.x) * w.dir > 0); }
+  /** it backs off from the edge, and sits down behind whoever sits there already: at a bough's end further off, so that he can stand before them */
+  private sit(w: Walker, i: number, edge: number) {
+    const n = this.walkers.filter((m) => m !== w && m.how === 'sits' && m.den === w.den && m.dir === w.dir && Math.abs(m.y - w.y) < 20).length;
+    Object.assign(w, { how: 'sits', t: 0, edge: 0, turn: 0, teeters: false, goes: false, from: { x: w.x, y: w.y }, seat: edge - w.dir * ((this.endless(w) && this.ahead(w) < 0 ? WALK.off[1] : WALK.off[0]) + WALK.seat * n) }); this.say('sits', i);
   }
   /** the next gap on its way, or -1 */
   private ahead(d: Walker['back']): number { let k = -1; this.row.gaps.forEach((g, i) => { if (Math.abs(g.y - d.y) < 20 && (g.x0 - d.x) * d.dir > 0 && (k < 0 || Math.abs(g.x0 - d.x) < Math.abs(this.row.gaps[k].x0 - d.x))) k = i; }); return k; }
@@ -181,7 +188,7 @@ export class Sleepwalk {
         //  Once turned they stay so till they have been asleep again: he runs back through them and undoes nothing)
         const st = this.stirs.find((q) => q.den === w.den), facing = own.every((m) => m.dir === m.back.dir && m.t > 0.2);
         if (!st && facing && this.met >= 1 && him.grounded && !this.hangs && own.some((m) => Math.abs(him.y - m.y) < 24 && Math.abs(him.x - m.x) < (Math.abs(him.vx) < WALK.still ? WALK.beside : 24))) {
-          this.stirs.push({ den: w.den, t: 0, x: him.x, front: (him.x - own[0].x) * w.dir > 0 }); this.shook = WALK.shake; this.say('bump', i, 3);
+          this.stirred = w.den; this.stirs.push({ den: w.den, t: 0, x: him.x, front: (him.x - own[0].x) * w.dir > 0 }); this.shook = WALK.shake; this.say('bump', i, 3);
         } else if (st) {
           st.t += dt; const hug = st.front ? Math.max(0, Math.min(44, Math.abs(st.x - own[0].slot!) - 27)) : 0, on = Math.min(1, st.t / 0.25);
           own.forEach((m, k) => {
@@ -194,6 +201,8 @@ export class Sleepwalk {
         const air = !!this.row.ends?.some((e) => Math.abs(e.y - w.y) < 20), g6 = air ? gaps.find((q) => Math.abs(q.y - w.y) < 20) : undefined, away = (m: Walker) => m.dir !== m.back.dir;
         if (g6 && away(w)) {
           const rest = this.walkers.filter((m) => m.den !== w.den && m.den >= 0 && m.slot !== undefined && m.across < m.rung && Math.abs((m.how === 'floats' || m.how === 'falls' ? m.back.y : m.y) - w.y) < 40);
+          // (he has turned the other row too: this one, which he turned first, turns back)
+          if (!this.stirs.length && w.den !== this.stirred && rest.length && rest.every((m) => this.inRow(m) && away(m))) { for (const m of own) m.dir = m.back.dir; return; }
           w.clear = this.stirs.length || rest.length ? 0 : w.clear + dt; if (w.clear >= WALK.dash + (this.easy ? WALK.ease : 0)) for (const m of own) Object.assign(m, { how: 'walks', t: 0, nap: false, goes: false, clear: 0, waits: 0 });
           return;
         }
@@ -202,7 +211,7 @@ export class Sleepwalk {
       }
       if (w.how === 'in') {
         const D = dens[w.den], q = D.after, lead = this.walkers.find((m) => m.den === w.den)!;
-        if ((q && this.crossed[q.gap] < q.n) || (D.up !== undefined && this.walkers.some((m) => m.den === D.up && !m.rung && m.how !== 'climbs' && !(m.how === 'walks' && m.dir !== m.back.dir))) || (D.first && (lead.how === 'falls' || lead.how === 'floats')) || (D.waits && (w === lead ? w.t >= 0 && !this.may(w, w.y, dt, him) : lead.how === 'in' && lead.t >= 0))) { w.t -= dt; w.nap = !!D.waits && w === lead && w.waits > 0; return; }
+        if ((q && this.crossed[q.gap] < q.n) || (D.up !== undefined && this.walkers.some((m) => m.den === D.up && !m.rung && m.how !== 'climbs' && !(m.how === 'walks' && m.dir !== m.back.dir))) || (D.first && lead.how === 'floats') || (D.waits && (w === lead ? w.t >= 0 && !this.may(w, w.y, dt, him) : lead.how === 'in' && lead.t >= 0))) { w.t -= dt; w.nap = !!D.waits && w === lead && w.waits > 0; return; }
         w.nap = false; if (w.t >= 0) { w.how = 'walks'; w.t = 0; } return;
       }
       if (w.how === 'hops') {
@@ -226,10 +235,16 @@ export class Sleepwalk {
         if (u >= 1 && this.calm > WALK.calm && Math.abs(him.y - d.y) < 40 && this.kept(d, him) && !this.walkers.some((q) => q !== w && q.how === 'walks' && Math.abs(q.x - d.x) < WALK.apart * 0.9 && Math.abs(q.y - d.y) < 20)) { Object.assign(w, { how: 'walks', t: 0, x: d.x, y: d.y, dir: d.dir, vy: 0, edge: 0, turn: 0 }); this.say('back', i); }
         return;
       }
+      if (w.how === 'sits') {
+        const u = Math.min(1, w.t / 0.4); w.x = w.from.x + (w.seat! - w.from.x) * u; w.nap = u >= 1 && this.foremost(w); w.way += u < 1 ? this.speed * dt * 0.7 : 0; if (u < 1) return;
+        const k = this.ahead(w); if (k >= 0 ? this.hangs?.gap !== k || this.hangs.t < 0.2 : this.endless(w) && !this.stands(w, him, 4)) return;
+        if (this.walkers.some((m) => m !== w && m.den === w.den && m.dir === w.dir && Math.abs(m.y - w.y) < 60 && (m.how === 'sits' || m.how === 'walks') && (m.x - w.x) * w.dir > 0 && (m.x - w.x) * w.dir < WALK.apart * 0.9)) return;
+        Object.assign(w, { how: 'walks', t: 0, nap: false }); this.say('back', i); return;
+      }
       if (w.how === 'joins') {
         const own = this.walkers.filter((m) => m !== w && m.den === w.den), low = own.filter((m) => m.how === 'climbs').sort((a, b) => b.y - a.y)[0], to = low ? { x: low.x, y: low.y + WALK.apart * WALK.climb } : own.some((m) => m.how === 'walks') ? null : nest; if (!to) { w.t = 0; return; }
         const u = Math.min(1, w.t / WALK.join), e = u * u * (3 - 2 * u); w.x = w.from.x + (to.x - w.from.x) * e; w.y = w.from.y + (to.y - w.from.y) * e - Math.sin(Math.PI * u) * 40; if (u < 1) return;
-        if (low) Object.assign(w, { how: 'climbs', t: 0, ladder: low.ladder, side: low.side, dir: low.dir, rung: low.rung, across: low.across, waits: 0, clear: 0, next: false, dash: false, edge: 0 }); else { w.how = 'home'; w.t = 0; this.say('home', i, this.home); }
+        if (low) Object.assign(w, { how: 'climbs', t: 0, ladder: low.ladder, side: low.side, dir: low.dir, rung: low.rung, across: low.across, waits: 0, clear: 0, edge: 0 }); else { w.how = 'home'; w.t = 0; this.say('home', i, this.home); }
         return;
       }
       if (w.how === 'climbs') {
@@ -239,7 +254,7 @@ export class Sleepwalk {
         if (!w.nap && !over.length && w.y - l.y1 < 16 && !mates.some((m) => m.rung > w.rung) && !this.meets(l.y1) && !this.may(w, l.y1, dt, him)) w.nap = true;
         if (w.nap) return; w.x = l.x + ((l.x1 ?? l.x) - l.x) * Math.max(0, Math.min(1, (l.y0 - w.y) / (l.y0 - l.y1)));
         w.y -= this.speed * WALK.climb * dt; w.way += this.speed * WALK.climb * dt;
-        if (w.y <= l.y1) { const dir = l.dir || (-w.side as 1 | -1); Object.assign(w, { how: 'walks', t: 0, y: l.y1, dir, x: l.x1 ?? l.x, back: { x: l.x1 ?? l.x, y: l.y1, dir }, slot: undefined, goes: false, by: 0, rung: w.rung + 1, waits: 0, clear: 0, next: false, dash: false, edge: 0 }); 
+        if (w.y <= l.y1) { const dir = l.dir || (-w.side as 1 | -1); Object.assign(w, { how: 'walks', t: 0, y: l.y1, dir, x: l.x1 ?? l.x, back: { x: l.x1 ?? l.x, y: l.y1, dir }, slot: undefined, goes: false, by: 0, rung: w.rung + 1, waits: 0, clear: 0, edge: 0 }); 
           // (on to a floor where they meet: to its place in the row, the first nearest to the gap)
           const m = this.meets(l.y1) ? gaps[this.ahead({ x: w.x, y: l.y1, dir })] : undefined; if (m) { const n = this.walkers.filter((q) => q !== w && q.den === w.den && q.slot !== undefined && q.back.y === l.y1).length; w.slot = (dir > 0 ? m.x0 : m.x1) - dir * (WALK.door + WALK.apart * 0.6 * n); w.goes = true; w.back = { x: w.slot, y: l.y1, dir }; }
         }
@@ -262,13 +277,20 @@ export class Sleepwalk {
       if (out && w.across >= w.rung && Math.abs(w.y - nest.y) < 4 && this.floor(x0, w.y) !== undefined) { w.dir = -w.dir as 1 | -1; return; }
       // (Dot never steps out: she wavers there, and says the number she has got to, till he comes)
       if (out && w.den < 0) { w.edge += dt; w.teeters = true; return; }
-      if (out && w.edge < BRIDGE.teeter[this.easy ? 1 : 0]) { w.edge += dt; w.teeters = true; return; } w.teeters = false;
+      const over = this.floor(x0, w.y) === undefined; // (he has let go of it: it falls)
+      if (out && !over && w.edge < BRIDGE.teeter[this.easy ? 1 : 0]) { w.edge += dt; w.teeters = true; return; } w.teeters = false;
+      // (nobody there. From a row it goes back to its place in it; else it backs off and sits down, and whoever comes after it behind it)
+      if (out && !over && w.slot !== undefined && this.meets(w.back.y)) { w.edge = 0; w.goes = true; w.dir = -w.dir as 1 | -1; return; }
+      // (he had turned it, and it has come to the others' edge: it turns again, back on its own way)
+      if (out && !over && w.dir !== w.back.dir && Math.abs(w.back.y - w.y) < 20 && w.across < w.rung) { w.edge = 0; w.dir = w.back.dir; return; }
+      if (out && !over) { this.sit(w, i, x0); return; }
+      const before = this.walkers.find((q) => q !== w && q.how === 'sits' && q.den === w.den && q.dir === w.dir && Math.abs(q.y - w.y) < 4 && (q.x - x0) * w.dir > 0 && (q.x - x0) * w.dir < 40 && this.foremost(q)); if (before) { this.sit(w, i, before.seat! + w.dir * (this.endless(w) && this.ahead(w) < 0 ? WALK.off[1] : WALK.off[0])); return; }
       if (this.walkers.some((q) => q !== w && q.how === 'walks' && q.teeters && q.dir === w.dir && Math.abs(q.y - w.y) < 4 && (q.x - x0) * w.dir > 0 && (q.x - x0) * w.dir < 24)) return;
       // (back in its place: it sleeps on, facing the gap)
       if (w.goes && w.slot !== undefined && (w.slot - x0) * (w.slot - x) <= 0) { Object.assign(w, { how: 'in', t: 0, x: w.slot, dir: w.back.dir, goes: false, clear: 0, waits: 0 }); return; }
       w.x = x; w.way += Math.abs(x - x0);
       const up = (this.row.ladders ?? []).findIndex((l) => (l.x - x0) * (l.x - x) <= 0 && Math.abs(w.y - l.y0) < 12 && ((l.from ?? w.dir) === w.dir || w.freed) && (!l.over || w.across >= w.rung));
-      if (up >= 0) { Object.assign(w, { how: 'climbs', t: 0, x: this.row.ladders![up].x, ladder: up, side: w.dir, freed: false, waits: 0, clear: 0, next: false, dash: false }); return; }
+      if (up >= 0) { Object.assign(w, { how: 'climbs', t: 0, x: this.row.ladders![up].x, ladder: up, side: w.dir, freed: false, waits: 0, clear: 0 }); return; }
       if (g && x > g.x0 && x < g.x1 && Math.abs(w.y - g.y) < 60) {
         if (!was) { w.came = w.dir; this.hangs!.v += BRIDGE.foot; this.say('on', i, this.over().length); }
         w.y = belly(g, this.hangs!.s, x); return;

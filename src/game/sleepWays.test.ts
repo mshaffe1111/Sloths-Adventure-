@@ -20,7 +20,7 @@ function below(row: SleepRow, from: Box): Set<number> {
   }
   return gaps;
 }
-for (const way of ['tree', 'five', 'six', 'level', 'meet', 'bridge', 'ground'] as const) test(`${way}: from every floor there is a way down to every gap below it`, () => {
+for (const way of ['tree', 'five', 'six', 'level', 'high', 'meet', 'bridge', 'ground'] as const) test(`${way}: from every floor there is a way down to every gap below it`, () => {
   const row = rowOf(way), tops = row.boxes.filter((b) => b.x1 - b.x0 > 40 && !row.boxes.some((q) => q !== b && q.x0 <= b.x0 && q.x1 >= b.x1 && q.y < b.y && q.bottom > b.y));
   for (const b of tops) { const can = below(row, b); row.gaps.forEach((g, i) => { if (g.y > b.y + 10) assert.ok(can.has(i), `${way}: from the floor at ${b.x0}..${b.x1}, ${b.y} down to the gap at ${g.x0}, ${g.y}`); }); }
 });
@@ -43,12 +43,14 @@ for (const k of TREE.walls) test(`floor ${k + 1}: he hangs in the only gap there
   // (he goes and stands at the bough's end: now they come, and he turns them)
   r.leave(); for (let t = 0; t < 8; t += DT) r.step(DT, { x: end.x - 34 * end.dir, y, vx: 0, vy: 0, grounded: true }); assert.ok(r.log.some((e) => e.what === 'bump')); assert.equal(r.log.filter((e) => e.what === 'falls').length, 0);
 });
-for (const k of TREE.walls) test(`floor ${k + 1}: he only runs by their way, or they fell and he goes to the other gap: nobody walks off it, lap after lap`, () => {
+for (const k of TREE.walls) test(`floor ${k + 1}: he only runs by their way, or he goes to the other gap while they come: nobody ever walks off it`, () => {
   const r = onto(k), y = TREE.foot - TREE.storey * k, gap = r.row.gaps.findIndex((g) => g.y === y), g = r.row.gaps[gap], hang: Him = { x: (g.x0 + g.x1) / 2, y: y + 6, vx: 0, vy: 90, grounded: false }, end = r.row.ends!.find((e) => e.y === y)!, falls = () => r.log.filter((e) => e.what === 'falls').length;
   for (let t = 0; t < 0.6; t += DT) r.step(DT, { x: end.x - (40 + 285 * t) * end.dir, y, vx: -285 * end.dir, vy: 0, grounded: true }); r.take(gap, hang); for (let t = 0; t < 8; t += DT) r.step(DT, hang); assert.equal(falls(), 0, 'he ran by');
-  // (now he stands there, they come, and he goes: those who are under way fall, once)
+  // (now he stands there, they come, and he goes: those who are under way sit down before the end, once)
   r.leave(); while (!r.walkers.some((w) => w.how === 'walks' && w.y === y && w.dir === end.dir)) r.step(DT, { x: end.x - 34 * end.dir, y, vx: 0, vy: 0, grounded: true }); r.take(gap, hang); for (let t = 0; t < 8; t += DT) r.step(DT, hang);
-  const n = falls(); assert.ok(n >= 1 && n <= 4); for (let t = 0; t < 40; t += DT) r.step(DT, hang); assert.equal(falls(), n);
+  const sat = () => r.log.filter((e) => e.what === 'sits').length, n = sat(); assert.ok(n >= 1 && n <= 4); for (let t = 0; t < 40; t += DT) r.step(DT, hang); assert.equal(sat(), n); assert.equal(falls(), 0);
+  // (and he comes back: they get up, and he turns them)
+  r.leave(); for (let t = 0; t < 8; t += DT) r.step(DT, { x: end.x - 16 * end.dir, y, vx: 0, vy: 0, grounded: true }); assert.equal(falls(), 0); assert.ok(r.log.some((e) => e.what === 'bump'));
 });
 for (const [side, last] of [['left', 0], ['right', 1], ['neither', 2]] as const) test(`the end, his last gap ${side}: Dot gets to bed`, () => {
   const r = new Sleepwalk(rowOf('tree')), gs = r.row.gaps.map((g, i) => ({ g, i })).filter(({ g }) => g.y === r.row.nest.y).sort((a, b) => a.g.x0 - b.g.x0), hang = (i: number): Him => ({ x: (r.row.gaps[i].x0 + r.row.gaps[i].x1) / 2, y: r.row.nest.y + 6, vx: 0, vy: 90, grounded: false });
@@ -64,4 +66,9 @@ for (const [way, n] of [['five', 5], ['six', 6]] as const) test(`${way}: the fir
   r.walkers.forEach((w, i) => { if (i) Object.assign(w, { how: 'home', t: 2 }); }); r.walkers[0].t = -99; r.take(g, him); for (let t = 0; t < 3; t += DT) r.step(DT, him); assert.equal(r.brought, 0);
   Object.assign(r.walkers[0], { how: 'home', t: 0 }); for (let t = 0; t < 12; t += DT) r.step(DT, him);
   const at = (what: string) => r.log.filter((e) => e.what === what).map((e) => e.t); assert.equal(r.brought, 7 - n); assert.equal(r.walkers.filter((w) => w.how === 'home' && w.den >= 0).length, 7); assert.equal(at('eighth').length, 1); assert.ok(at('home').slice(0, 7 - n).every((t) => t < at('eighth')[0])); assert.ok(r.done);
+});
+test('he turns them too early, and they come to the edge of the gap that is the others\': they turn there again, and sit down on their own way', () => {
+  const k = TREE.walls[0], r = onto(k), y = TREE.foot - TREE.storey * k, end = r.row.ends!.find((e) => e.y === y)!; r.walkers.forEach((w) => { if (w.den) Object.assign(w, { how: 'home', t: 9 }); });
+  const him: Him = { x: 630, y, vx: 0, vy: 0, grounded: true }; for (let t = 0; t < 2.5; t += DT) r.step(DT, him); assert.ok(r.log.some((e) => e.what === 'bump')); for (let t = 0; t < 25; t += DT) r.step(DT, { ...him, x: 700, y: y + 150 });
+  const own = r.walkers.filter((w) => w.den === 0); assert.ok(own.every((w) => w.how === 'sits' && w.dir === end.dir && w.x < 484), own.map((w) => `${w.how} ${w.x}`).join(', ')); assert.equal(r.log.filter((e) => e.what === 'falls').length, 0); assert.equal(r.want({ ...him, y: y + 150 })!.gap, -1);
 });

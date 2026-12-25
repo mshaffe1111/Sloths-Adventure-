@@ -12,7 +12,7 @@
 |---|---|---|---|
 | **1. The way in** | High in the tallest tree, the darkest hour. A nest with seven hollows in it, still warm, empty. Seven little prints go over the edge. Dot: "I'll count them. You do the rest." He slides down the liana beside the trunk and passes every floor he will climb later | 0:14 | new |
 | **2. Out: the wall** | To the right, after the prints. **One** walks against a log and against it again: he only has to stand there. **Two** go round and round a stump. **One** is on its way into the pond, and there he has to be in front of it in time. **One** at the far end, at the water's edge, wavers with one foot in the air. Each time: bump, turn, off it trots for home. Dot: "One." "Two, three." ... slower each time | 0:22 | new |
-| **3. Back: the bridge** | At the first gap they stand asleep and wait. He hangs, they cross: one gap with two, one with four, one with all he has. A miss costs a leaf ride, no more | 0:23 | new |
+| **3. Back: the bridge** | At the first gap they stand asleep and wait. He hangs, they cross: one gap with two, one with four, one with all he has. Only letting go of them costs a leaf ride | 0:23 | new |
 | **4. The quiet place** | At the tree's foot, in the hollow between two roots, they stop. **If he stands still, thumb off, they lean on him, one after the other, and a firefly sits on his nose.** He may walk straight on; then they go in at the two doors | 0:08 | new |
 | **5. The tree** | Two bunches (one plain floor), wall and bridge at once, the meeting, wall and bridge once more | 0:36 | as it is, less the ground and one plain floor |
 | **6. The higher meeting** | As the first, but with boughs' ends instead of walls: being second at the wrong time costs a fall. Only if W8-PITCH-2 finds the turning alone | 0:10 | new |
@@ -25,7 +25,11 @@
 - **Dot's count is true:** she counts who is with him, one word at a time. At five she falls asleep and counts on in her sleep ("...six..."). One drops off: "Four. ...Four?" At the door she counts again, a word a head. If he goes up while some are missing, she asks once more: "Five...?" He can go back out for them. If they are never found, the fireflies bring them to the bed at the end.
 - **The quiet place:** if he stands still at their door they lean on him, and a firefly sits on his nose. They go in as he goes on in under the tree, and look out of its two lowest doors, half and half.
 - **Up from the ground:** one flick under a gap takes him up a floor, as from bridge to bridge.
-- **The higher meeting:** its boughs end in the air on both sides. The row he turns away sleeps till the others are over, then walks out to the end. So: turn one row, be the other's bridge, the wall at the end, and the bridge again. If nobody stands at the end they fall, and come back. One plain floor follows, so that the ending stays as it was.
+- **One law at every edge** (the lead, 7:43 PM, after READ-2's cold play): nobody ever steps into a hole or into the water, found or not. Whoever comes to an edge with nobody there wavers, backs off and sits down, and gets up when he is the bridge or the wall. The only fall left is when he lets go with somebody on his tummy. This also ends the scripted first fall and "one bunch sets out because the other is over".
+- **One hint at a time:** the lights lead; if his thumb rests for 4 s the pale picture of him comes in their place. In an opening that wants a wall the lights blink. After the bump they hover over the row he has to turn, always the same one.
+- **The pose tells the truth:** one step short of a gap he leans and looks down into it. His arms go out only when he is the bridge.
+- **The end:** when Dot is in bed he pulls himself up, by a thumb or by himself after 3 s, hangs over the rim beside them, yawns and sleeps. Then the button.
+- **The higher meeting waits** (the lead): built, "With a second meeting" in the toy, not in the round. Its boughs end in the air; under the one law its wall is a help and no longer a must, so it needs another thought before it goes in.
 
 **An ordinary hand:** my slow hand needs up to a tenth more in the tree, on Easy a third more; I guess 2:20 to 2:50 in all, a real child longer.
 

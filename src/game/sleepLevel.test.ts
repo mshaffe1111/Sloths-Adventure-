@@ -47,7 +47,7 @@ test('he goes up with five: she asks, once; he may go out again, and whom he fin
 });
 /** the higher meeting: three on the left and four on the right, asleep, and they have met before */
 const high = () => {
-  const R = new Sleepwalk(sleepLayout('level').sleepwalk!.ground!.up!), y = R.row.meets![1], gap = R.row.gaps.findIndex((g) => g.y === y), g = R.row.gaps[gap]; R.met = 1;
+  const R = new Sleepwalk(sleepLayout('high').sleepwalk!.ground!.up!), y = R.row.meets![1], gap = R.row.gaps.findIndex((g) => g.y === y), g = R.row.gaps[gap]; R.met = 1;
   for (const d of [0, 1]) R.walkers.filter((w) => w.den === d).forEach((w, i) => { const dir = d ? -1 : 1, slot = (dir > 0 ? g.x0 : g.x1) - dir * (64 + 21 * i); Object.assign(w, { how: 'in', t: 1, rung: 4, across: 3, x: slot, y, slot, dir, back: { x: slot, y, dir } }); });
   const hang: Him = { x: (g.x0 + g.x1) / 2, y: y + 6, vx: 0, vy: 90, grounded: false }, stand = (x: number, vx = 0): Him => ({ x, y, vx, vy: 0, grounded: true }), end = R.row.ends!.find((e) => e.y === y && e.dir > 0)!, falls = () => R.log.filter((e) => e.what === 'falls').length, four = R.walkers.filter((w) => w.den === 1); return { R, gap, hang, stand, end, falls, four };
 };
@@ -56,6 +56,10 @@ test('the higher meeting: he turns the four, is the bridge of the three, the wal
   while (!R.walkers.filter((w) => w.den === 0).every((w) => w.across === 4) && R.t < 20) R.step(DT, hang); assert.ok(four.every((w) => w.how === 'in'), 'they sleep till then'); run(R, 0.4, hang); R.leave(); for (let t = 0; t < 1.3; t += DT) R.step(DT, stand(Math.min(end.x - 34, hang.x + 285 * t), 285));
   for (let t = 0; t < 9 && !four.every((w) => w.dir < 0); t += DT) R.step(DT, stand(end.x - 34)); assert.ok(four.every((w) => w.dir < 0)); R.take(gap, hang); run(R, 6, hang); assert.ok(four.every((w) => w.across === 4)); assert.equal(falls(), 0);
 });
-test('the higher meeting: nobody stands at the end, and they fall; each comes back to its place, faces the gap, and crosses when he hangs there anew', () => {
-  const { R, gap, hang, stand, falls, four } = high(); run(R, 1.8, stand(four[0].x - 22)); R.take(gap, hang); run(R, 14, hang); assert.equal(falls(), 4); assert.ok(four.every((w) => w.across === 4), 'he only had to go on hanging there');
+test('the higher meeting: nobody stands at the end: they waver there, go back to their places, and cross when he hangs there', () => {
+  const { R, gap, hang, stand, falls, four } = high(); run(R, 1.8, stand(four[0].x - 22)); R.take(gap, hang); run(R, 18, hang); assert.equal(falls(), 0); assert.ok(four.every((w) => w.across === 4), 'he only had to go on hanging there');
+});
+test('the higher meeting: he turns both rows: the first turns back, and nobody waits for ever', () => {
+  const { R, gap, hang, stand, falls, four } = high(), three = R.walkers.filter((w) => w.den === 0); run(R, 1.8, stand(four[0].x - 22)); run(R, 1.8, stand(three[0].x + 22)); run(R, 0.2, stand(1000)); assert.ok(four.every((w) => w.dir < 0)); assert.ok(three.every((w) => w.dir < 0));
+  R.take(gap, hang); run(R, 24, hang); assert.ok(R.walkers.every((w) => w.across === 4)); assert.equal(falls(), 0);
 });

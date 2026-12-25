@@ -14,11 +14,10 @@ test('it butts against its stone till he touches it; then it trots to the gap an
   run(r, 0.2, at(880)); assert.equal(r.found, 1); run(r, 8, away); assert.equal(r.walkers[0].how, 'waits'); assert.ok(r.walkers[0].x >= 516); assert.equal(count(r, 'falls'), 0);
   r.take(0, hang); run(r, 6, hang); assert.equal(r.home, 1); assert.ok(!r.done, 'he is not home yet'); r.leave(); run(r, 0.2, at(200)); assert.ok(r.done);
 });
-test('it makes for the edge: run up from behind it does not mind him; in front of it he turns it', () => {
+test('it makes for the water, wavers there, turns and comes again: it never steps in, found or not; and wherever he touches it, it turns for home', () => {
   const edge: SleepRow = { ...land({ x: 900, y: 0, does: 'strays' }), boxes: [box(0, 400), box(516, 1100)] };
-  const late = new GroundWalk(edge); run(late, 0.2, at(890, 285)); assert.equal(late.found, 0);
-  const wet = new GroundWalk(edge); run(wet, 0.1, at(700)); run(wet, 3.6, away); assert.equal(count(wet, 'falls'), 1); run(wet, 3, away); assert.equal(wet.found, 0, 'a leaf brings it back, and it is as lost as before');
-  const kept = new GroundWalk(edge); run(kept, 3, at(1000)); assert.equal(kept.found, 1); assert.equal(count(kept, 'falls'), 0);
+  const r = new GroundWalk(edge); run(r, 0.1, at(700)); let far = 0, turns = 0, d = 1; for (let t = 0; t < 30; t += DT) { r.step(DT, at(600)); const w = r.walkers[0]; far = Math.max(far, w.x); if (w.dir !== d) { turns++; d = w.dir; } } assert.equal(count(r, 'falls'), 0); assert.ok(far > 1080 && far <= 1100); assert.ok(turns >= 4); assert.equal(r.found, 0);
+  for (const [from, vx] of [[-10, 285], [30, 0], [10, -285]] as const) { const q = new GroundWalk(edge); run(q, 1.5, at(700)); run(q, 0.1, at(q.walkers[0].x + from, vx)); assert.equal(q.found, 1); run(q, 8, away); assert.equal(q.walkers[0].how, 'waits'); assert.equal(count(q, 'falls'), 0); }
 });
 test('he lets go with one on him: it falls, comes back on a leaf to the side it came from, and waits again', () => {
   const r = new GroundWalk(land({ x: 700, y: 0, does: 'butts' })); run(r, 0.2, at(690)); run(r, 4, away); r.take(0, hang); while (r.walkers[0].how !== 'walks' || r.walkers[0].x > 500) r.step(DT, hang); r.leave(); run(r, 4, away);
@@ -35,11 +34,9 @@ test('at the last gap the last of them lies down on him: there it sleeps till he
   // (he lets go of it, or rolls the wrong way: a leaf, and this time it walks across)
   const q = start(); q.tip(1); q.leave(); run(q, 4, away); assert.equal(count(q, 'falls'), 1); assert.equal(q.walkers[1].how, 'waits'); q.take(0, hang); run(q, 6, hang); assert.equal(q.home, 2); assert.equal(count(q, 'dozes'), 1);
 });
-test('it has been in the water: it waits till he is before it, and only then walks on; and he can turn it on its leaf', () => {
-  const edge: SleepRow = { ...land({ x: 900, y: 0, does: 'strays', near: 700 }), boxes: [box(0, 400), box(516, 1100)] }, wet = () => { const r = new GroundWalk(edge); run(r, 0.1, at(300)); run(r, 3.2, away); assert.equal(count(r, 'falls'), 1); return r; };
-  const r = wet(); run(r, 9, at(500)); assert.equal(count(r, 'falls'), 1); assert.equal(r.walkers[0].x, 900); run(r, 0.4, at(1040)); assert.ok(r.walkers[0].x > 900); run(r, 2, at(1040)); assert.equal(r.found, 1);
-  const t = wet(); run(t, 4, at(300)); run(t, 0.1, at(895, 285)); assert.equal(t.found, 1, 'and while it stands, any touch turns it');
-  const q = wet(); while (q.walkers[0].how !== 'floats') q.step(DT, away); run(q, 2.2, at(900)); assert.equal(q.found, 1); run(q, 7, away); assert.equal(q.walkers[0].how, 'waits'); assert.ok(q.walkers[0].x < 600); assert.equal(count(q, 'falls'), 1);
+test('one he has not found goes over him the wrong way; he lets go of it: a leaf brings it back, and he can turn it on its leaf', () => {
+  const odd: SleepRow = { ...land({ x: 300, y: 0, does: 'strays', near: 700 }) }, r = new GroundWalk(odd); r.take(0, hang); while (r.walkers[0].x < 460) r.step(DT, hang); assert.equal(count(r, 'falls'), 0); r.leave(); run(r, 0.2, away); assert.equal(count(r, 'falls'), 1);
+  while (r.walkers[0].how !== 'floats') r.step(DT, away); run(r, 2.2, at(300)); assert.equal(r.found, 1); assert.equal(count(r, 'falls'), 1);
 });
 test('so many are with him: one that falls off him, or goes round the stump again, is not', () => {
   const r = new GroundWalk(land({ x: 700, y: 0, does: 'butts' }, { x: 900, y: 0, does: 'butts' })); run(r, 0.2, at(690)); assert.equal(r.with, 1); run(r, 0.2, at(890)); assert.equal(r.with, 2); run(r, 4, away); r.take(0, hang); while (r.over().length < 1 || r.over()[0].x > 480) r.step(DT, hang); r.leave(); run(r, 0.1, away); assert.ok(r.with < 2); run(r, 5, away); assert.equal(r.with, 2);
