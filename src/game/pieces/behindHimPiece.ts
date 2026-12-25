@@ -20,6 +20,8 @@ export class BehindHimPiece implements StagePiece {
   /** each lantern's swing (how strong it still is) and since when it burns (s) */
   private readonly swing: number[];
   private readonly since: number[];
+  /** since its glint began (s) */
+  private readonly glint: number[];
   /** it has him: how long he still burns back (s) */
   burn = 0;
   /** it has stopped, one hop away: since when (s) */
@@ -35,12 +37,13 @@ export class BehindHimPiece implements StagePiece {
     this.up = row.gates.map(() => 0);
     this.swing = row.lanterns.map(() => 0);
     this.since = row.lanterns.map(() => 9);
+    this.glint = row.lanterns.map(() => 9);
   }
 
   step(dt: number, host: PieceHost) {
     const p = host.player, it = this.it;
     if (!this.plats.length || !host.platforms.includes(this.plats[0])) this.plats = this.ids.map((id) => host.platforms.find((q) => q.id === id)!);
-    for (let k = 0; k < this.swing.length; k++) { this.swing[k] = Math.max(0, this.swing[k] - dt * 0.7); this.since[k] += dt; }
+    for (let k = 0; k < this.swing.length; k++) { this.swing[k] = Math.max(0, this.swing[k] - dt * 0.7); this.since[k] += dt; this.glint[k] += dt; }
     for (const b of this.bits) { b.t -= dt; b.x += b.vx * dt; b.y += b.vy * dt; b.vy += 260 * dt; }
     if (this.bits.length) this.bits = this.bits.filter((b) => b.t > 0);
     this.gates(dt, p);
@@ -59,6 +62,7 @@ export class BehindHimPiece implements StagePiece {
       else if (e.what === 'hops') sound.playStep();
       else if (e.what === 'passes') { this.swing[e.lantern] = 1; if (it.lit[e.lantern] <= 0) sound.playPuzzle('press'); }
       else if (e.what === 'lights') { this.swing[e.lantern] = 1; this.since[e.lantern] = 0; sound.playPuzzle('chime'); }
+      else if (e.what === 'glints') this.glint[e.lantern] = 0;
       else if (e.what === 'holds') sound.playPuzzle('knot');
       else if (e.what === 'stays') { this.still = 0; sound.playPuzzle('hum'); }
       else if (e.what === 'dark') sound.playPuzzle('drop');
@@ -70,7 +74,7 @@ export class BehindHimPiece implements StagePiece {
         return;
       }
     }
-    if (it.it && !it.stays && Math.floor(it.t * 20) !== Math.floor((it.t - dt) * 20)) this.spray(it.it.x, it.it.y - BEHIND.up, 60);
+    if (it.it && !it.stays && !it.rests && Math.floor(it.t * 20) !== Math.floor((it.t - dt) * 20)) this.spray(it.it.x, it.it.y - BEHIND.up, 60);
   }
   private spray(x: number, y: number, v: number) { const s = this.seed++, r = (k: number) => { const q = Math.sin(s * 91.7 + k * 13.1) * 43758.5; return q - Math.floor(q); }; this.bits.push({ x, y, vx: (r(1) - 0.5) * 2 * v, vy: -r(2) * v, t: 0.25 + r(3) * 0.3 }); }
 
@@ -105,6 +109,15 @@ export class BehindHimPiece implements StagePiece {
       ctx.lineWidth = 4; ctx.strokeStyle = C.iron;
       ctx.beginPath(); way.forEach(([a, b], i) => (i ? ctx.lineTo(a, b) : ctx.moveTo(a, b))); ctx.stroke();
       if (far > 0) { ctx.lineWidth = 3; ctx.strokeStyle = C.warm; ctx.setLineDash([far, all + 9]); ctx.stroke(); ctx.setLineDash([]); }
+      // (its glint: one bright bit runs down the cord to the gate, once, so he sees they belong together)
+      const u = this.glint[n] / BEHIND.glint;
+      if (!on && u < 1) {
+        let left = u * all, i = 0;
+        while (i < 2 && left > Math.hypot(way[i + 1][0] - way[i][0], way[i + 1][1] - way[i][1])) { left -= Math.hypot(way[i + 1][0] - way[i][0], way[i + 1][1] - way[i][1]); i++; }
+        const [a, b] = [way[i], way[i + 1]], d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, x = a[0] + ((b[0] - a[0]) * left) / d, yy = a[1] + ((b[1] - a[1]) * left) / d;
+        this.glow(ctx, x, yy, 20, 0.9);
+        ctx.fillStyle = C.hot; ctx.beginPath(); ctx.arc(x, yy, 4, 0, 7); ctx.fill();
+      }
     } });
     R.gates.forEach((g, k) => {
       const h = (g.floor - g.top) * (1 - this.up[k]), w = BEHIND.gate;
@@ -136,6 +149,8 @@ export class BehindHimPiece implements StagePiece {
       ctx.save();
       ctx.translate(l.x, l.y - 22); ctx.rotate(a);
       if (on) this.glow(ctx, 0, 22, 95 + 10 * Math.sin(host.t * 13), 0.55 + 0.35 * it.left(k));
+      // (a wide one: a hoop round it)
+      if (l.near) { ctx.strokeStyle = on ? C.warm : C.iron; ctx.lineWidth = 5; ctx.beginPath(); ctx.ellipse(0, 24, l.near * 0.8, 13, 0, 0, 7); ctx.stroke(); }
       ctx.fillStyle = C.iron; ctx.fillRect(-13, 2, 26, 5); ctx.fillRect(-13, 37, 26, 5); ctx.fillRect(-13, 2, 3, 38); ctx.fillRect(10, 2, 3, 38);
       ctx.fillStyle = on ? '#7a5b2c' : C.cold; ctx.fillRect(-10, 7, 20, 30);
       // (its flame goes down as it burns: how long it still burns is seen)
@@ -172,7 +187,8 @@ export class BehindHimPiece implements StagePiece {
     }
     if (!q) return;
     const y = q.y - BEHIND.up;
-    this.glow(ctx, q.x, y, 34 + 4 * Math.sin(host.t * 31), 0.95);
+    // (it waits while he rests: small, and it breathes)
+    if (it.rests) this.glow(ctx, q.x, y, 24 + 5 * Math.sin(host.t * 3), 0.7); else this.glow(ctx, q.x, y, 34 + 4 * Math.sin(host.t * 31), 0.95);
     ctx.fillStyle = C.hot;
     ctx.beginPath(); ctx.arc(q.x, y, BEHIND.r, 0, 7); ctx.fill();
   }

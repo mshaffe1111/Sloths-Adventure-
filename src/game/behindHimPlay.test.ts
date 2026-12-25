@@ -38,10 +38,10 @@ test('three hands, both settings, eight ways each: all of them hold the last kno
 });
 
 test('he stands still on every storey: a breath, and he is at the last knot again, whole, with nothing burning', () => {
-  for (const [way, at] of [['whole', S98.plain], ['turn', S98.turn], ['long', S98.long], ['two', S98.two], ['last', S98.last]] as const) {
+  for (const [way, at] of [['whole', S98.plain], ['turn', S98.turn], ['long', S98.long], ['hop', S98.hop], ['under', S98.far], ['two', S98.two], ['last', S98.last]] as const) {
     const { r, q } = open(way, 'normal'), K = { ...q.it.home }, hearts = heartsOf(r);
     assert.equal(K.floor, at);
-    for (let k = 0; k < 9; k++) r.frame({ right: true });
+    for (let k = 0; k < 9; k++) r.frame(way === 'last' ? { left: true } : { right: true });
     let n = 0;
     for (; n < 90 && !q.it.count.zings; n++) r.frame({});
     assert.ok(n / 30 > 1 && n / 30 < 1.6, `${way}: it had him after ${(n / 30).toFixed(2)} s`);
@@ -50,6 +50,23 @@ test('he stands still on every storey: a breath, and he is at the last knot agai
     assert.ok(hearts > 0); assert.equal(heartsOf(r), hearts);
     assert.ok(q.it.lit.every((l) => l === 0) && q.it.it === null);
   }
+});
+
+test('HE GOES BACK to a knot he has left and stands there: it waits, for as long as he likes', () => {
+  const { r, q } = open('two', 'normal');
+  for (let k = 0; k < 14; k++) r.frame({ right: true });
+  for (let k = 0; k < 90 && r.p.x > q.it.home.x + 12; k++) r.frame({ left: true });
+  for (let k = 0; k < 30 * 15; k++) r.frame({});
+  assert.equal(q.it.count.zings, 0);
+  assert.equal(q.it.rests, true);
+});
+
+test('he walks through under a lantern that hangs high, and nothing lights: only the hop does it', () => {
+  const { r, q } = open('hop', 'normal');
+  for (let k = 0; k < 90 && r.p.x > 512; k++) r.frame({ left: true });
+  for (let k = 0; k < 90 && !q.it.count.zings; k++) r.frame({});
+  assert.equal(q.it.count.zings, 1);
+  assert.equal(q.it.count.lit, 0);
 });
 
 test('he lets go of the last knot before it has stopped, and it comes on and has him; he holds, and he may stand for good', () => {
