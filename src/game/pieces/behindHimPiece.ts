@@ -5,7 +5,7 @@
 import { sound } from '../audio.ts';
 import { Behind, BEHIND, type BehindRow } from '../behindHim.ts';
 import { glowCopies, glowScaleNow, pickGlow } from '../glow.ts';
-import { heroStill } from '../heroSprite.ts';
+import { drawHeroSprite, heroStill } from '../heroSprite.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import type { Platform } from '../types.ts';
 
@@ -15,6 +15,8 @@ const C = { stone: '#8b8b98', dark: '#2a2a31', edge: '#c3c3cf', thread: '#e9e4d6
  * far each is from there: the ring is as big as that, and hangs that high, so that one closes over the top of it and one round its foot.
  */
 const GRIP = { pose: 'climb_6', x: 26, up: 80, r: 11 } as const;
+/** AT THE DOOR: he goes into its light, it stands there a step longer, and goes in after him, by his hop (s from his touch) */
+export const DOOR_OUT = { him: 0.55, fades: 0.3, waits: 0.6, goes: 0.5, all: 1.35 } as const;
 interface Bit { x: number; y: number; vx: number; vy: number; t: number }
 
 /** the ring he holds, or the last */
@@ -35,13 +37,16 @@ export class BehindHimPiece implements StagePiece {
   burn = 0;
   /** IT STANDS BESIDE HIM (the last ring): where it is */
   private readonly friend = { x: 0, y: 0, from: 0, high: 0, side: 1 as 1 | -1 };
+  /** since he touched the door (s), or -1; and where they both were */
+  private out = -1;
+  private outAt = { x: 0, fx: 0, fy: 0 };
   private bits: Bit[] = [];
   private seed = 1;
   private plats: Platform[] = [];
   /** what happened, for the toy's play log and the tests: [s, what] */
   readonly told: Array<{ t: number; what: string; n?: number; x?: number; y?: number }> = [];
 
-  constructor(readonly row: BehindRow, private readonly ids: readonly number[], host: PieceHost) {
+  constructor(readonly row: BehindRow, private readonly ids: readonly number[], host: PieceHost, private readonly door = 0) {
     this.it = new Behind(row, BEHIND.late, host.easy ? BEHIND.burnsEasy : BEHIND.burns, host.easy ? BEHIND.halfEasy : BEHIND.half);
     this.up = row.gates.map(() => 0);
     this.swing = row.lanterns.map(() => 0);
@@ -56,6 +61,7 @@ export class BehindHimPiece implements StagePiece {
     for (const b of this.bits) { b.t -= dt; b.x += b.vx * dt; b.y += b.vy * dt; b.vy += 260 * dt; }
     if (this.bits.length) this.bits = this.bits.filter((b) => b.t > 0);
     this.gates(dt, p);
+    if (this.out >= 0) { this.outside(dt, p); return; }
     // IT HAS HIM: a moment, seen: what it lit still burns, and the thread burns back past him to the knot
     if (this.burn > 0) {
       this.burn -= dt;
@@ -99,6 +105,23 @@ export class BehindHimPiece implements StagePiece {
       q.height = Math.max(1, (g.floor - g.top) * (1 - this.up[k]));
     });
   }
+  exit(host: PieceHost) { if (!this.it.stays) return; this.out = 0; this.outAt = { x: host.player.x, fx: this.friend.x, fy: this.friend.y }; }
+  exitHolds(): boolean { return this.out >= 0 && this.out < DOOR_OUT.all; }
+  skip() { if (this.out >= 0) this.out = DOOR_OUT.all; }
+  /** how much of him, and of it, is still to be seen at the door (1..0) */
+  get seen(): { him: number; it: number } {
+    const D = DOOR_OUT, left = (from: number) => Math.max(0, Math.min(1, 1 - (this.out - from) / D.fades));
+    return this.out < 0 ? { him: 1, it: 1 } : { him: left(D.him - D.fades), it: left(D.waits + D.goes - D.fades * 0.6) };
+  }
+  private outside(dt: number, p: PieceHost['player']) {
+    const D = DOOR_OUT, A = this.outAt, F = this.friend, was = this.out;
+    this.out += dt;
+    // (it comes to a stand where he stood, looks after him, and does as he did)
+    const u = Math.max(0, Math.min(1, (this.out - D.waits) / D.goes)), k = Math.min(1, this.out / 0.3), near = A.x - 14, y = p.y - 30;
+    F.x = A.fx + (near - A.fx) * k + (this.door - near) * u;
+    F.y = A.fy + (y - A.fy) * k - Math.sin(Math.PI * u) * 30;
+    if (was < D.waits && this.out >= D.waits) { this.told.push({ t: this.it.t, what: 'follows' }); sound.playPuzzle('hum'); }
+  }
   /** the ring he has in his paws now, or null: and where he stands to it, drawn (a step from where he is at the most: he pushes on the stone it hangs on) */
   get grips(): { x: number; y: number; stands: number; side: 1 | -1 } | null {
     const it = this.it;
@@ -109,6 +132,14 @@ export class BehindHimPiece implements StagePiece {
   /** it pulls at him, and he and the ring with it */
   private tug(host: PieceHost) { return this.it.stays ? 0 : Math.sin(host.t * 16) * 1.2; }
   drawHero(ctx: CanvasRenderingContext2D, host: PieceHost): boolean {
+    if (this.out >= 0) {
+      const p = host.player, u = Math.min(1, this.out / DOOR_OUT.him), a = this.seen.him;
+      if (a <= 0) return true;
+      ctx.save(); ctx.globalAlpha *= a;
+      const drew = drawHeroSprite(ctx, { ...p, x: this.outAt.x + (this.door - this.outAt.x) * u, vx: 150 * p.facing, walkCycle: p.walkCycle + this.out * 13, grounded: true, noShadow: true, cheerAt: undefined } as typeof p, host.t);
+      ctx.restore();
+      return drew;
+    }
     const g = this.grips;
     if (!g || this.burn > 0) return false;
     ctx.save();
@@ -238,7 +269,7 @@ export class BehindHimPiece implements StagePiece {
       this.glow(ctx, x, y, 30, 1);
       return;
     }
-    if (it.stays) { const F = this.friend; this.glow(ctx, F.x, F.y, 40 + 3 * Math.sin(host.t * 3.1), 0.95); ctx.fillStyle = C.hot; ctx.beginPath(); ctx.arc(F.x, F.y, BEHIND.r + 1, 0, 7); ctx.fill(); return; }
+    if (it.stays) { const F = this.friend, a = this.seen.it; if (a <= 0) return; this.glow(ctx, F.x, F.y, 40 + 3 * Math.sin(host.t * 3.1), 0.95 * a); ctx.globalAlpha = a; ctx.fillStyle = C.hot; ctx.beginPath(); ctx.arc(F.x, F.y, BEHIND.r + 1, 0, 7); ctx.fill(); return; }
     if (!q) return;
     const y = q.y - BEHIND.up;
     // (he holds on: it is small, and slow, and hangs back)
@@ -250,4 +281,4 @@ export class BehindHimPiece implements StagePiece {
   }
 }
 
-export const BEHIND_PIECE: PieceKind = { id: 'behindHim', start: (stage, host) => (stage.behind ? new BehindHimPiece(stage.behind.row, stage.behind.gates, host) : null) };
+export const BEHIND_PIECE: PieceKind = { id: 'behindHim', start: (stage, host) => (stage.behind ? new BehindHimPiece(stage.behind.row, stage.behind.gates, host, stage.exitTotemX) : null) };
