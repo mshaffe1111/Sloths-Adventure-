@@ -1,0 +1,84 @@
+"""8-6's own night, made from World 8's own paint (ENG-SWIM, 12-24): the middle of `w8night-far.webp`, over the sea of mist, with nothing in front of it. He flies OVER the wood, so no bough may hang
+over him and no leaf stand before him: they are taken out, the clean middle is laid beside its own mirror (so it repeats without a seam), one of the two moons is taken out, and the night goes on up
+out of its own top row. Nothing bought. NOT IN THE GAME: written beside the stills for the lead to choose.
+
+    python3 -I glidesky.py <src/assets/backdrops> <out dir>      -> w8glide-far.webp, w8glide-sky.webp"""
+import sys
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter
+
+back, out = Path(sys.argv[1]), Path(sys.argv[2])
+src = Image.open(back / 'w8night-far.webp').convert('RGB')
+A = np.asarray(src).astype(np.float32)
+H, W, _ = A.shape
+X0, X1 = 1121, 2098  # the clean middle, from the middle of the left rock to the middle of the right one: mirrored there, each rock is whole again
+SKY_FROM = (1560, 1680)  # columns with nothing but sky in them, down to HAZE
+HAZE = 640
+rng = np.random.default_rng(6)
+
+
+def blur1(a, s):
+    k = np.exp(-0.5 * (np.arange(-3 * s, 3 * s + 1) / s) ** 2); k /= k.sum()
+    p = np.pad(a, ((3 * s, 3 * s), (0, 0)), mode='edge')
+    return np.stack([np.convolve(p[:, c], k, 'valid') for c in range(3)], 1)
+
+
+night = blur1(np.median(A[:, SKY_FROM[0]:SKY_FROM[1]], 1), 9)  # the sky's colour, row by row
+P = A[:, X0:X1].copy()
+w = X1 - X0
+
+
+def soft(draw, r=9):
+    m = Image.new('L', (w, H), 0); draw(ImageDraw.Draw(m))
+    return np.asarray(m.filter(ImageFilter.GaussianBlur(r))).astype(np.float32)[..., None] / 255
+
+
+def star(img, x, y, s, a):
+    x0, y0 = int(x) - 7, int(y) - 7
+    if x0 < 0 or y0 < 0 or x0 + 15 > img.shape[1] or y0 + 15 > img.shape[0]: return
+    yy, xx = np.mgrid[y0:y0 + 15, x0:x0 + 15]
+    b = np.exp(-(np.hypot(xx - x, yy - y) / s) ** 2)[..., None] * a
+    img[y0:y0 + 15, x0:x0 + 15] = img[y0:y0 + 15, x0:x0 + 15] * (1 - b) + np.array([226, 236, 250]) * b
+
+
+# the boughs over it: pure sky there
+at = lambda *pts: [(x + 1078 - X0, y) for x, y in pts]
+leaves = soft(lambda d: (d.polygon(at((-90, -40), (500, -40), (490, 70), (420, 120), (330, 150), (285, 235), (150, 250), (-90, 290)), 255), d.polygon(at((880, -40), (1200, -40), (1200, 260), (1010, 215), (900, 110)), 255)))
+P = P * (1 - leaves) + np.repeat(night[:, None], w, 1) * leaves
+for _ in range(26): star(P, rng.uniform(10, 480) if rng.random() < 0.7 else rng.uniform(900, w - 10), rng.uniform(8, 230), rng.uniform(1.3, 2.4), rng.uniform(0.4, 0.95))
+# the leaves at its foot: the clouds beside them, turned round
+foot = P[1165:, 330:330 + 300][:, ::-1]
+m = soft(lambda d: d.rectangle([w - 190, 1180, w + 40, H + 40], 255), 22)[1165:]
+patch = np.zeros_like(P[1165:]); patch[:, w - 300:] = foot
+P[1165:] = P[1165:] * (1 - m) + patch * m
+# the mirror half has no moon and none of the first half's stars: the plain night (with what is left of the moon's glow beside the joint), and its own small stars
+Q = P[:, ::-1].copy()
+cx, cy = (X1 - 1) - 1875, 347
+yy, xx = np.mgrid[0:H, 0:w].astype(np.float32)
+ease = lambda v: (lambda c: c * c * (3 - 2 * c))(np.clip(v, 0, 1))
+glow = blur1(np.median(P[:, w - 12:], 1), 14) - night
+other = blur1(np.median(P[:, :12], 1), 14) - night
+plain = night[:, None] + glow[:, None] * np.exp(-(xx / 170) ** 2)[..., None] + other[:, None] * np.exp(-((w - xx) / 170) ** 2)[..., None]
+gone = np.maximum(ease((560 - yy) / 90), ease((335 - np.hypot(xx - cx, yy - cy)) / 120) * ease((HAZE + 20 - yy) / 90))[..., None]
+gone = np.maximum(gone, ease((62 - np.hypot(xx - 710, yy - 510)) / 22)[..., None])  # one yellow star that stood in the fade
+Q = Q * (1 - gone) + plain * gone
+for _ in range(58): star(Q, rng.uniform(8, w - 8), rng.uniform(8, 520), rng.uniform(1.2, 2.5), rng.uniform(0.35, 0.95))
+# four halves, one moon: two in a strip would both stand in a turned phone's picture
+R = P.copy(); g = (ease((335 - np.hypot(xx - (1875 - X0), yy - 347)) / 120) * ease((HAZE + 20 - yy) / 90))[..., None]
+R = R * (1 - g) + np.repeat(night[:, None], w, 1) * g
+R = R * (1 - ease((xx - (w - 200)) / 200)[..., None] * ease((560 - yy) / 90)[..., None]) + Q[:, ::-1] * (ease((xx - (w - 200)) / 200) * ease((560 - yy) / 90))[..., None]
+far = np.concatenate([P, Q, R, Q], 1)
+Image.fromarray(far.clip(0, 255).round().astype(np.uint8)).resize((far.shape[1] * 3 // 4, H * 3 // 4), Image.LANCZOS).save(out / 'w8glide-far.webp', 'WEBP', quality=88, method=6)
+# the night over it, upright: on up out of its top row, darker, with stars
+keep = round(H * 0.05); E = 448
+t = (np.arange(E, 0, -1, dtype=np.float32) / E)[:, None]
+top = night[:12].mean(0); deep = np.array([9, 12, 44], np.float32)
+up = np.repeat((top + (deep - top) * (t ** 0.9))[:, None], far.shape[1], 1)
+for _ in range(300): star(up, rng.uniform(8, far.shape[1] - 8), rng.uniform(8, E - 8), rng.uniform(1.1, 2.4), rng.uniform(0.3, 0.9))
+up += rng.normal(0, 0.7, up.shape[:2])[..., None]
+s = np.zeros((E + keep, far.shape[1], 4), np.float32); s[:E, :, :3] = up; s[:E, :, 3] = 255; s[E:, :, :3] = far[:keep]
+f = np.linspace(0, 1, keep)[:, None]; s[E:, :, 3] = 255 * (1 - f * f * (3 - 2 * f))
+Image.fromarray(s.clip(0, 255).round().astype(np.uint8), 'RGBA').resize((s.shape[1] * 3 // 4, s.shape[0] * 3 // 4), Image.LANCZOS).save(out / 'w8glide-sky.webp', 'WEBP', quality=88, method=6)
+print('w8glide', far.shape, (out / 'w8glide-far.webp').stat().st_size // 1024, 'KB', (out / 'w8glide-sky.webp').stat().st_size // 1024, 'KB')
