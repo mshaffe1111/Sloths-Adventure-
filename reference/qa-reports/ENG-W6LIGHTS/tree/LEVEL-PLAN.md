@@ -232,3 +232,18 @@ Real touches, built page, both ways up: greedy 10 s from her on his back to the 
 
 ### Sounds
 pieceSounds.test.ts had been red since 5518b8bb4 and I had not run it. Each judged, with its row: the babies' nest creaks on its liana (was claws on bark), who is woken knocks (was that creak), the rest stay.
+
+## 12-24, 10:14 PM: what the doors give stays with her (eee88e45db64359ec5520e0399fc0943af65b591); and what goes when they come in
+
+DIRECT-64, cold, said yes to the doors with two cures (the lead: orders).
+1. Who has woken them and then waits where he stands till they sleep again gets the gift too, right there. Who runs on as soon as she lets him go does not.
+2. Each gives something that stays, into the nest: the tayra's paw lays a leaf over her (the arm goes behind him; it had looked like a pipe), the second friend gives her own nightcap and sleeps on without it, the bird her feather, which sticks in the cap (doors-gifts.jpg).
+Tests 13 of the doors. Real touches on the built page, both ways up: quick 11 s, one that wakes them and waits 19 s, careful 17 to 20 s.
+
+### The length, counted (32 games each; the hand of treeLong.ts; Normal, Easy; first tree + middle tree + crown)
+| | thumbs 0.2 s late | 0.3 s late |
+|---|---|---|
+| as it is, 8 animals in the middle tree | 144, 120 (32 + 74 + 33) | 178, 151 (60 + 81 + 37) |
+| without the second cat and the last tayra: 6 | 119, 105 (32 + 48 + 36) | 175, 145 (60 + 73 + 40) |
+| and in the first tree twice over is enough | 118, 105 (32 + 45 + 36) | 163, 144 (43 + 72 + 48) |
+The doors add about 20 s to that (11 to 34 s, by who plays). So 138 and 183 s on Normal, about 2:40 between the two. Not built yet.
