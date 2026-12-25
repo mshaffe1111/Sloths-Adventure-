@@ -193,7 +193,8 @@ export class Sleepwalk {
       if (!g && !end) continue; // (nobody needs him there)
       out.push({ gap, x: g ? (g.x0 + g.x1) / 2 : end ? end.x - 30 * end.dir : from.x, y: from.y, who: w, waits: held || door || (first && !!w.nap) });
     }
-    return out.sort((a, b) => (Math.abs(a.y - b.y) > 20 ? b.y - a.y : Math.abs(a.x - him.x) - Math.abs(b.x - him.x)))[0] ?? null;
+    // (one thing at a time: on one floor the opening that wants a wall comes before the gap)
+    return out.sort((a, b) => (Math.abs(a.y - b.y) > 20 ? b.y - a.y : +(b.gap < 0) - +(a.gap < 0) || Math.abs(a.x - him.x) - Math.abs(b.x - him.x)))[0] ?? null;
   }
   /** of those who sit there, the first */
   private foremost(w: Walker): boolean { return !this.walkers.some((m) => m !== w && m.how === 'sits' && m.den === w.den && m.dir === w.dir && Math.abs(m.y - w.y) < 20 && (m.x - w.x) * w.dir > 0); }

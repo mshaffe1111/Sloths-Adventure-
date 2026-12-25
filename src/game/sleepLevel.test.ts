@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import './headlessDom.ts';
-import { SLEEP_TOY, sleepLayout } from './direct/sleepwalkHarness.ts';
+import { SLEEP_TOY, sleepLayout, TREE } from './direct/sleepwalkHarness.ts';
 import { GROUND, GroundWalk } from './sleepGround.ts';
 import { Sleepwalk, type Him } from './sleepwalk.ts';
 
@@ -66,4 +66,12 @@ test('the higher meeting: nobody stands at the end: they waver there, go back to
 test('the higher meeting: he turns both rows: the first turns back, and nobody waits for ever', () => {
   const { R, gap, hang, stand, falls, four } = high(), three = R.walkers.filter((w) => w.den === 0); run(R, 1.8, stand(four[0].x - 22)); run(R, 1.8, stand(three[0].x + 22)); run(R, 0.2, stand(1000)); assert.ok(four.every((w) => w.dir < 0)); assert.ok(three.every((w) => w.dir < 0));
   R.take(gap, hang); run(R, 24, hang); assert.ok(R.walkers.every((w) => w.across === 4)); assert.equal(falls(), 0);
+});
+for (const wait of [0, 1, 3, 7]) test(`two thumbs: he hangs where they meet, one leans, the other flicks up ${wait} frames later: into the gap a floor up on that side`, () => {
+  for (const dir of [-1, 1]) for (const k of [TREE.walls[0], TREE.meet]) {
+    const t = chairToy(SLEEP_TOY, (s) => sleepLayout('tree', s), 'normal'), run = () => (t.e as unknown as { pieces: Array<{ kind: string; run: Sleepwalk }> }).pieces.find((q) => q.kind === 'sleepwalk')!.run, y = TREE.foot - TREE.storey * k, lean = dir < 0 ? { left: true } : { right: true }; t.frame({});
+    const G = run().row.gaps, from = G.find((q) => q.y === y)!, mid = (q: { x0: number; x1: number }) => (q.x0 + q.x1) / 2, to = G.find((q) => q.y === y - TREE.storey && (mid(q) - mid(from)) * dir > 40), same = G.some((q) => q.y === y && (mid(q) - mid(from)) * dir > 40); if (!to || same) continue;
+    Object.assign(t.p, { x: mid(from), y: y - 20, vx: 0, vy: 60, grounded: false }); for (let i = 0; i < 20; i++) t.frame({}); assert.equal(run().row.gaps[run().hangs!.gap], from);
+    for (let i = 0; i < wait; i++) t.frame(lean); t.frame({ ...lean, press: true, jump: true }); for (let i = 0; i < 6; i++) t.frame({ ...lean, jump: true }); for (let i = 0; i < 40 && !run().hangs; i++) t.frame({}); assert.equal(run().hangs && run().row.gaps[run().hangs!.gap], to, `floor ${k + 1}, ${dir < 0 ? 'left' : 'right'}`);
+  }
 });
