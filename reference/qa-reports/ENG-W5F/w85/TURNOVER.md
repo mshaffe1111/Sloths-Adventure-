@@ -7,7 +7,7 @@
 **A trap in 2a78941fc, older than today:** on Easy, at the first gap, who only mashes "up" is set back, hops off again before he is seen standing, and she never comes back: he jumps into an empty gap for ever. Who stands still for a moment is free. Cured in b189b0fa9, with a test that goes red without the cure.
 
 ## Tomorrow, in this order
-1. **Read the long list** of b189b0fa9 (`fullD.txt` in the scratchpad, if the container is still there; else run it again: all game, component and art tests). The one of the afternoon ran while files changed and counts for nothing.
+1. ~~Read the long list~~ Done, CHECKED 6:43 PM ET: b189b0fa9, all game, component and art tests, 8372 run, 8372 pass, 0 fail, 0 skipped, nothing changed under it (side checkout).
 2. **Point 6, the rest.**
    - Done: help after two and four misses at a light (was three and five); on Easy the first help is there from the start; a leap that misses at the first two jars costs 2.5 s (was 6.4).
    - Not done: who throws and then only stands there waits 5.5 s; the third jar, over his own bank, still 6.7 s (she comes round to him again after 2.2 s); at the flowers Easy has only what it had before.
