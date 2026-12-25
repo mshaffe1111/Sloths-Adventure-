@@ -26,7 +26,7 @@ const SUN_WASH = {
 /** the painting the night is (World 8's own night, its stars painted out: the one that comes is the first); it comes in so long (s), over before the star can be (SUN.end: he stands in the sun `stand`, and `star` after); it is fetched so many trees before the last */
 export const NIGHT = { set: 'w8first', over: 1.75, ahead: 3 } as const;
 /** the quiet place: he has stood in it so long (s) and the guest comes; so long, and the view goes out over the wood; and how slowly that is over again */
-const NOOK = { after: 0.9, view: 1.8, stay: 2.4 } as const;
+const NOOK = { after: 0.9, view: 1.8, stay: 2.4, shy: 170 } as const;
 /** the look back: so much of the way behind him and before him (px), and no shorter than this for one who runs on, who is held just so long that he does look (s) */
 const BACK = { west: 560, wide: 860, east: 70, least: 1.9, stops: 0.9 } as const;
 /** the mist behind the road: from so far over it to so far under it (px) */
@@ -47,7 +47,7 @@ export class SunPiece implements StagePiece {
   /** he has looked back at the shadow; for so long now (s) */
   private sawIt = false; private back_ = 0;
   /** the find is his; and when each small light of the way out woke (host.t; -1: it sleeps) */
-  private found = false; private woke: number[] = [];
+  private found = false; /** the guest gives way to who runs through its light (0: hangs in it, 1: up out of his reach) */ private shy = 0; private woke: number[] = [];
   /** he has stood still in the quiet place's patch so long (s) */
   private sat = 0;
   /** the height he last stood at */
@@ -100,7 +100,7 @@ export class SunPiece implements StagePiece {
     const X = S.row.find; if (X && !this.found && p.y < X.y + 5 && p.y > X.y - SUN.find.over && Math.abs(p.x - X.x) < SUN.find.side) { this.found = true; this.say('finds', host); sound.playLeafPickup(); }
     sun?.lights?.forEach((q, i) => { if (!this.woke[i] && E && E.at >= E.n && Math.abs(p.x - q.x) < SUN.wakesLight && Math.abs(p.y - q.y) < 260) { this.woke[i] = host.t; this.say('light', host, i); } });
     // the quiet place: he stands still in its patch of sun, and has a guest
-    const N = S.row.nook; if (N) { const still = S.tree === N.tree && p.grounded && !host.steer && Math.abs(p.x - N.x) < SUN.end.half + 14 && Math.abs(p.y - N.y) < 8, was = this.sat; this.sat = still ? this.sat + dt : Math.max(0, Math.min(this.sat, NOOK.stay) - dt * 3); if (still && was < NOOK.after && this.sat >= NOOK.after) { this.say('rests', host); sound.playLeafPickup(); } }
+    const N = S.row.nook; if (N) { const still = S.tree === N.tree && p.grounded && !host.steer && Math.abs(p.x - N.x) < SUN.end.half + 14 && Math.abs(p.y - N.y) < 8, was = this.sat; this.sat = still ? this.sat + dt : Math.max(0, Math.min(this.sat, NOOK.stay) - dt * 3); if (still && was < NOOK.after && this.sat >= NOOK.after) { this.say('rests', host); sound.playLeafPickup(); } const by = host.steer && Math.abs(p.x - N.x) < NOOK.shy && p.y < N.y + 8 && p.y > N.y - 160; this.shy += ((by ? 1 : 0) - this.shy) * Math.min(1, dt * (by ? 6 : 1.6)); }
     // (on a leaf his shadow is this piece's, and keeps to the leaf)
     if (this.paint) p.noShadow = on >= 0 || undefined;
     this.dim += ((S.lights(p.x, p.y - 30) && !(E && this.up_ > 0.35) ? 0 : 1) - this.dim) * Math.min(1, dt * 7);
@@ -222,7 +222,7 @@ export class SunPiece implements StagePiece {
   private drawGuest(ctx: CanvasRenderingContext2D, host: PieceHost, N: NonNullable<SunRow['nook']>): void {
     const v = host.view, p = host.player; if (N.x + 400 < v.x || N.x - 400 > v.x + v.w) return;
     ctx.save(); ctx.fillStyle = 'rgba(255, 206, 96, 0.34)'; ctx.beginPath(); ctx.ellipse(N.x, N.y - 66, SUN.end.half, 120 * 0.72, 0.12, 0, Math.PI * 2); ctx.fill(); ctx.strokeStyle = 'rgba(255, 226, 140, 0.95)'; ctx.lineWidth = 4; ctx.stroke();
-    const u = Math.max(0, Math.min(1, (this.sat - NOOK.after * 0.4) / (NOOK.view - NOOK.after * 0.4))), e = u * u * (3 - 2 * u), a = host.t * 1.9, home = { x: N.x + 60 + Math.sin(a) * 34, y: N.y - 178 + Math.cos(a * 1.4) * 16 }, nose = { x: p.x + p.facing * 15, y: p.y - 55 };
+    const u = Math.max(0, Math.min(1, (this.sat - NOOK.after * 0.4) / (NOOK.view - NOOK.after * 0.4))), e = u * u * (3 - 2 * u), a = host.t * 1.9, home = { x: N.x + 18 + Math.sin(a) * 26 + this.shy * 104, y: N.y - 98 + Math.cos(a * 1.4) * 12 - this.shy * 62 }, nose = { x: p.x + p.facing * 15, y: p.y - 55 };
     const x = home.x + (nose.x - home.x) * e, y = home.y + (nose.y - home.y) * e - Math.sin(e * Math.PI) * 26, r = 22 + Math.sin(host.t * (e > 0.98 ? 2.2 : 5)) * 5, g = ctx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, 'rgba(255, 252, 200, 0.95)'); g.addColorStop(0.25, 'rgba(230, 255, 140, 0.6)'); g.addColorStop(1, 'rgba(200, 255, 120, 0)'); ctx.fillStyle = g; ctx.fillRect(x - r, y - r, r * 2, r * 2); ctx.restore();
   }
   /** the leaf somebody tied back, and the three small scratches beside it (gray) */
