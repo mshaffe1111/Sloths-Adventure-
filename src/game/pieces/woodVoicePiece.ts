@@ -259,15 +259,25 @@ if (this.over > GIANT.comes) {
     if (k.light && !up) { ctx.globalAlpha = 0.5; ctx.strokeStyle = C.eye; ctx.setLineDash([4, 5]); ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(0, -h - 34, 9, 0, 7); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1; } // (she has no light: he carries it)
     ctx.restore(); this.pen = { x: 0, y: 0, s: 1 };
   }
+  /** the moon moth of 8-5, small (one being for both levels: the lead, 12-24, 11:26 PM): a round pale body with a face, four soft wings. Folded, they lie round it like a blanket up to its chin: so it is somebody
+   *  asleep, no moon and no lamp */
   private moth(ctx: CanvasRenderingContext2D, m: Moth, t: number) {
-    const air = m.at === 'flies' || m.at === 'back' || m.at === 'carries', awake = m.at !== 'home', flap = air ? Math.sin(t * 17) : m.at === 'looks' ? 0.75 + 0.1 * Math.sin(t * 3) : 0.35 + 0.04 * Math.sin(t * 1.4), W = m.at === 'looks' ? 46 : 92 - 62 * (this.lies.get(m) ?? 0); /* (sitting up there it folds them, and several sit side by side like birds on a wire) */ ctx.save(); ctx.translate(m.x, m.y - (air ? 30 : 0)); /* (turned over in its sleep: it lies on its side, its wings folded round it, and he walks by before it) */ const lie = this.lies.get(m) ?? 0; if (lie > 0) { ctx.translate(-m.lay * 34 * lie, -23 * lie); ctx.rotate(m.lay * 1.5 * lie); } ctx.strokeStyle = C.ink; ctx.lineWidth = 3;
-    for (const s of [-1, 1]) { ctx.fillStyle = C.wing; ctx.beginPath(); ctx.moveTo(0, -38); ctx.quadraticCurveTo(s * W * 0.7, -70 - 52 * flap, s * W, -44 - 60 * flap); ctx.quadraticCurveTo(s * W * 0.9, -6, s * 10, -8); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.fillStyle = C.moth; ctx.beginPath(); ctx.arc(s * W * 0.58, -40 - 32 * flap, 11, 0, 7); ctx.fill(); }
-    ctx.fillStyle = C.moth; ctx.beginPath(); ctx.ellipse(0, -36, 17, 36, 0, 0, 7); ctx.fill(); ctx.stroke();
-    // (its feelers: down while it sleeps, up as soon as it has heard; and its eyes)
-    const lift = m.at === 'feelers' ? Math.min(1, m.t / 0.15) : awake ? 1 : 0; for (const s of [-1, 1]) { ctx.beginPath(); ctx.moveTo(s * 5, -68); ctx.quadraticCurveTo(s * 20, -82 - 20 * lift, s * (34 - 12 * lift), -64 - 48 * lift); ctx.lineWidth = 4; ctx.stroke(); }
-    // (nobody here: it looks left, it looks right)
-    const seek = m.at === 'looks' ? Math.sign(Math.sin(m.t * 5)) * 3 : 0; if (m.at === 'looks' && m.t > 0.5) { this.pen = { x: m.x, y: m.y, s: 1 }; this.bubble(ctx, '?', 0, -128, 19, C.word); this.pen = { x: 0, y: 0, s: 1 }; } ctx.lineWidth = 3;
-    ctx.fillStyle = awake ? C.eye : C.moth; for (const s of [-1, 1]) { ctx.beginPath(); ctx.ellipse(s * 8, -58, 6, awake ? 6 : 1.2, 0, 0, 7); ctx.fill(); ctx.lineWidth = 2; ctx.stroke(); if (awake) { ctx.fillStyle = C.ink; ctx.beginPath(); ctx.arc(s * 8 + seek, -58, 2.4, 0, 7); ctx.fill(); ctx.fillStyle = C.eye; } }
+    const air = m.at === 'flies' || m.at === 'back' || m.at === 'carries', home = m.at === 'home', awake = !home, lie = home && m.over ? this.lies.get(m) ?? 0 : 0, R = 28, breath = home ? 0.03 * Math.sin(t * 1.6) : 0, lift = m.at === 'feelers' ? Math.min(1, m.t / 0.15) : awake ? 1 : 0, seek = m.at === 'looks' ? Math.sign(Math.sin(m.t * 5)) * 4 : 0;
+    ctx.save(); ctx.translate(m.x, m.y - (air ? 34 : 0)); ctx.lineJoin = ctx.lineCap = 'round'; ctx.strokeStyle = C.ink; ctx.lineWidth = 3;
+    // (turned over in its sleep it has rolled on to its side, and he walks by before it)
+    if (lie > 0) { ctx.translate(m.lay * 10 * lie, -R - 13 * lie); ctx.rotate(m.lay * 1.15 * lie); ctx.translate(0, R); }
+    const cy = -R - (m.at === 'looks' ? 5 : 1), up = air ? Math.sin(t * 17) : 0;
+    if (air || m.at === 'feelers') { const open = air ? 1 : 0.3 + 0.5 * lift, q = 1.28 * R; for (const s of [-1, 1]) { ctx.save(); ctx.translate(0, cy); ctx.scale(s * open, 1);
+      ctx.fillStyle = '#c8c6d6'; ctx.beginPath(); ctx.ellipse(q * 1.2, q * (0.45 - 0.12 * up), q * 0.62, q * 0.42, 0.45, 0, 7); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#b4b2c4'; ctx.beginPath(); ctx.ellipse(q * 1.5, -q * (0.35 + 0.35 * up), q * 1.1, q * (0.62 + 0.12 * up), -0.45 - 0.35 * up, 0, 7); ctx.fill(); ctx.stroke(); ctx.restore(); } }
+    ctx.fillStyle = '#fbf6e4'; ctx.beginPath(); ctx.ellipse(0, cy, R * (1 + breath), R * (1 - breath) * (home ? 0.94 : 1), 0, 0, 7); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#ebe3c9'; for (const [x, y, q] of [[0.16, -0.66, 0.13], [-0.62, -0.42, 0.09]] as const) { ctx.beginPath(); ctx.arc(x * R, cy + y * R, q * R, 0, 7); ctx.fill(); }
+    // (the blanket: two wings laid one over the other before it)
+    if (home || m.at === 'looks') { const w = home ? 46 + 60 * breath : 39, top = cy - (home ? 2 : -4); for (const s of [-1, 1]) { ctx.fillStyle = s < 0 ? '#c8c6d6' : '#b4b2c4'; ctx.beginPath(); ctx.moveTo(s * 25, top - 9); ctx.quadraticCurveTo(s * (w + 5), top + 4, s * w, -5); ctx.quadraticCurveTo(s * w * 0.75, 2, s * 14, 0); ctx.quadraticCurveTo(-s * 12, -1, -s * 9, -9); ctx.quadraticCurveTo(-s * 2, top + 15, s * 25, top - 9); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(s * 28, top + 4); ctx.quadraticCurveTo(s * 32, -14, s * 22, -6); ctx.stroke(); ctx.lineWidth = 3; } }
+    // (its feelers: they hang down over the blanket while it sleeps, and stand as soon as it has heard)
+    for (const s of [-1, 1]) { ctx.lineWidth = 3 + lift; ctx.beginPath(); ctx.moveTo(s * (13 - 5 * lift), cy - R * 0.86); ctx.quadraticCurveTo(s * (38 - 22 * lift), cy - R - 2 - 26 * lift, s * (47 - 23 * lift), cy + 13 - 69 * lift); ctx.stroke(); } ctx.lineWidth = 3;
+    // (its face: two shut lids; or two large dark eyes, and nobody here: it looks left, it looks right)
+    for (const s of [-1, 1]) { const x = s * 11, y = cy - 7; if (!awake) { ctx.beginPath(); ctx.arc(x, y - 2, 6.5, 0.2, Math.PI - 0.2); ctx.stroke(); continue; } ctx.fillStyle = C.ink; ctx.beginPath(); ctx.ellipse(x, y, 7, 8, 0, 0, 7); ctx.fill(); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(x + seek * 0.8, y - 2, 2.8, 0, 7); ctx.fill(); }
+    if (home) { ctx.fillStyle = C.ink; ctx.beginPath(); ctx.ellipse(0, cy + 4, 2.6, 2 + 22 * Math.max(0, breath), 0, 0, 7); ctx.fill(); }
+    if (m.at === 'looks' && m.t > 0.5) { this.pen = { x: m.x, y: m.y, s: 1 }; this.bubble(ctx, '?', 0, -122, 19, C.word); this.pen = { x: 0, y: 0, s: 1 }; }
     ctx.restore();
   }
 }
