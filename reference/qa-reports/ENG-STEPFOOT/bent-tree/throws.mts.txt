@@ -1,0 +1,15 @@
+import { chairToy } from '../src/game/direct/chairsToy.ts';
+import { BENT_TOY, BENT_ROW as T, bentToyLayout } from '../src/game/direct/bentTreeHarness.ts';
+for (const way of ['far', 'aim']) {
+  const out: string[] = [];
+  for (const px of [30, 50, 70, 90, 110, 130, 150, 170]) for (const deg of way === 'far' ? [225] : [190, 210, 225, 240, 255]) {
+    const sim = chairToy(BENT_TOY, (s) => bentToyLayout(s, way), 'normal'), e = sim.e as any, P = e.pieces.find((q: any) => q.kind === 'bentTree');
+    e.player.x = T.tree; e.player.y = T.floor; e.player.grounded = true;
+    let n = 0; while (P.state !== 'on' && n++ < 60) sim.frame();
+    const a = (deg * Math.PI) / 180, dx = Math.cos(a) * px, dy = -Math.sin(a) * px;
+    P.thumb.down(1, 200, 300, 0); P.thumb.move(1, 200 + dx, 300 + dy); sim.frame(); P.thumb.up(1, 400);
+    n = 0; while (!P.shots.length && n++ < 200) sim.frame();
+    const s = P.shots[0]; out.push(`${px}px@${deg}: ${s ? `x ${s.x}${s.fell ? ' FELL' : ''} (${(n / 30).toFixed(1)}s)` : 'none ' + P.state}`);
+  }
+  console.log(way, '\n  ' + out.join('\n  '));
+}

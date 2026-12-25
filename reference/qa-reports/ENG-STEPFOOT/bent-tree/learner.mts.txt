@@ -1,0 +1,15 @@
+import { BENT_ROW as T } from '../src/game/direct/bentTreeHarness.ts';
+import { BENT, pullOf, throwOf, landsAt, type BentTreeRow } from '../src/game/bentTree.ts';
+let s = 11; const r = () => ((s = (s * 1664525 + 1013904223) % 4294967296) / 4294967296), g = () => Math.sqrt(-2 * Math.log(r() + 1e-12)) * Math.cos(6.2831853 * r());
+const land = (row: BentTreeRow, len: number, deg: number) => { const a = deg * Math.PI / 180, p = pullOf(-Math.cos(a) * len, Math.sin(a) * len, 1); if (!p) return 0; const t = throwOf(row, p); return landsAt(t.vx, t.up, BENT.tall, 1 / 30); };
+for (const way of ['far', 'aim'] as const) {
+  const row: BentTreeRow = { x: 0, floor: 0, far: T.far, way };
+  // 1 "further pulled is further thrown": pairs of pulls a hand can tell apart (15 px or more), the way of the pull loose
+  for (const loose of [8, 15, 25]) { let ok = 0, n = 0; while (n < 20000) { const a = 30 + r() * 110, b = 30 + r() * 110; if (Math.abs(a - b) < 15) continue; const x = land(row, a, 45 + g() * loose), y = land(row, b, 45 + g() * loose); n++; if ((a > b) === (x > y + 10) && (a < b) === (y > x + 10)) ok++; } console.log(way, `pairs that agree, way loose by ${loose} deg: ${(100 * ok / n).toFixed(1)} %`); }
+  // 2 a learner who knows one thing: short, pull more; long, pull less. Tries till the far ledge
+  for (const [who, hand, loose] of [['grown-up', 0.07, 6], ['child', 0.15, 15], ['wild child', 0.25, 25]] as const) {
+    const tries: number[] = [];
+    for (let k = 0; k < 20000; k++) { let want = 40 + r() * 110, n = 0, lo = 20, hi = 170; for (; n < 40;) { n++; const len = Math.max(0, want * (1 + g() * hand)), x = land(row, len, 45 + g() * loose), d = x - T.door.at; if (Math.abs(d) < T.door.w / 2 + 10) break; if (d < 0) lo = Math.max(lo, Math.min(want, hi - 10)); else hi = Math.min(hi, Math.max(want, lo + 10)); want = (lo + hi) / 2 + g() * 6; if (r() < 0.25) { lo = 20; hi = 170; } } tries.push(n); }
+    tries.sort((a, b) => a - b); console.log(way, who, `tries: middle ${tries[10000]}, nine in ten within ${tries[18000]}, in three or fewer ${(100 * tries.filter((q) => q <= 3).length / 20000).toFixed(0)} %`);
+  }
+}
