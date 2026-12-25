@@ -32,6 +32,12 @@ test('his friends coming after him, the head or the hand that carries him, a cha
   assert.deepEqual([now({ kind: 'picture', run: {} }), now({ kind: 'picture', run: null }), now({ kind: 'dugHall' })], ['watch', null, null]);
   assert.deepEqual([[], [{ what: 'click' }], [{ what: 'click' }, { what: 'stands' }]].map((log) => now({ kind: 'twoBodies', log })), [null, 'watch', null]);
 });
+test('the sleepwalkers: while one really walks over him he holds still for it; near him on its way, he waits for it; he hangs there with nobody on him, or one asleep on him, or far off: nothing; Dot in bed, it is over', () => {
+  const W = (how: string, x = 1100, y = 600) => ({ how, x, y }), sleep = (hangs: boolean, over: object[], walkers: object[] = []) => ({ kind: 'sleepwalk', run: { hangs: hangs ? { gap: 0 } : null, over: () => over, walkers, done: false } });
+  assert.deepEqual([now(sleep(true, [{}])), now(sleep(true, [])), now(sleep(true, [{ nap: true }])), now(sleep(false, []))], ['deed', null, null, null]);
+  assert.deepEqual([now(sleep(true, [], [W('walks')])), now(sleep(true, [], [W('sits')])), now(sleep(true, [], [W('home')])), now(sleep(true, [], [W('walks', 1900)])), now(sleep(true, [], [W('climbs', 1100, 1200)]))], ['watch', null, null, null, null]);
+  assert.deepEqual([closing([sleep(true, [])]), closing([{ ...sleep(true, []), run: { ...sleep(true, []).run, done: true } }] as never)], [false, true]);
+});
 test('the Golem: a wave that runs at him and the sentence he holds still for are deeds; what comes back to him, and what he has laid, he waits for; asleep, or the wave gone by, nothing', () => {
   const golem = (part: string, o: { todo?: number; wave?: [number, number]; said?: [string, number] } = {}) => ({ kind: 'copyHand', it: { todo: Array(o.todo ?? 0).fill(0) }, fight: { part, waves: o.wave ? [{ x: o.wave[0], d: o.wave[1] }] : [] }, said: o.said ? { mode: o.said[0], knocks: Array(o.said[1]).fill(0) } : null });
   assert.deepEqual([now(golem('game')), now(golem('game', { todo: 1 })), now(golem('one', { wave: [800, 1] })), now(golem('one', { wave: [1200, 1] })), now(golem('one', { wave: [300, 1] }))], [null, 'watch', 'deed', null, null]);

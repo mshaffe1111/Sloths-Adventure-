@@ -51,9 +51,9 @@ const OF: Record<string, (q: never, p: Him, dir: number, on: number) => Stir> = 
   copyHand: (q: { it: { todo: readonly unknown[] }; fight: { part: string; waves: ReadonlyArray<{ x: number; d: number }> }; said?: { mode: string; knocks: readonly unknown[] } | null }, p) =>
     (q.fight.part === 'three' && q.said?.mode === 'says') || q.fight.waves.some((w) => (p.x - w.x) * w.d > 0 && Math.abs(p.x - w.x) < STIRS.near / 2) ? 'deed' : q.it.todo.length || q.fight.part === 'broken' || q.fight.part === 'after' || (q.fight.part === 'three' && !!q.said?.knocks.length) ? 'watch' : null,
   // the sleepwalkers (sleepwalk.ts): while somebody walks over him he has to hold still, and whoever lets go drops them: that is the deed, as it is under the giant's sentence; near him they are on their
-  // way to where he has sent them or waits for them
-  sleepwalk: (q: { run: { hangs: unknown; over(): readonly unknown[]; walkers: ReadonlyArray<{ x: number; y: number; how: string }> } }, p) =>
-    (q.run.hangs && q.run.over().length ? 'deed' : q.run.walkers.some((w) => ['walks', 'climbs', 'hops', 'floats'].includes(w.how) && Math.abs(w.x - p.x) < STIRS.near / 2 && Math.abs(w.y - p.y) < 320) ? 'watch' : null),
+  // way to where he has sent them or waits for them. Hanging there with nobody on him, or with one who has gone to sleep on him, is nothing (the lead, 12-25)
+  sleepwalk: (q: { run: { hangs: unknown; over(): ReadonlyArray<{ nap?: boolean }>; walkers: ReadonlyArray<{ x: number; y: number; how: string }> } }, p) =>
+    (q.run.hangs && q.run.over().some((w) => !w.nap) ? 'deed' : q.run.walkers.some((w) => ['walks', 'climbs', 'hops', 'floats'].includes(w.how) && Math.abs(w.x - p.x) < STIRS.near / 2 && Math.abs(w.y - p.y) < 320) ? 'watch' : null),
   // a carving, before it begins for him and after it is done
   picture: (q: { run?: unknown }) => (q.run ? 'watch' : null),
 };
