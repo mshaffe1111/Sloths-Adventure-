@@ -4,9 +4,11 @@
  */
 import AT from '../assets/w8/far.json' with { type: 'json' };
 import { trackAtlas } from './atlasLoader.ts';
+import { glow } from './swoopGlow.ts';
 import { hemReady, layCrown } from './swoopTops.ts';
 
 const URL_ = new URL('../assets/w8/far.webp', import.meta.url).href, PARTS = AT.parts as unknown as Record<'tree' | 'window' | 'bough' | 'look' | 'walk', readonly [number, number, number, number]>, HT = AT.treeHi, [HX, HY] = AT.hole;
+const CANDLE = [[0, 240, 222, 172, 1], [0.1, 240, 222, 172, 1], [0.45, 226, 206, 160, 0.3], [1, 220, 200, 160, 0]] as const, PANE = [[0, 253, 243, 208, 1], [0.08, 253, 243, 208, 1], [0.48, 236, 215, 156, 1], [1, 143, 120, 80, 0]] as const;
 let pic: HTMLImageElement | null = null, asked = false;
 export function farReady(): boolean {
   if (!asked && typeof Image !== 'undefined') { asked = true; const im = new Image(); trackAtlas(im, URL_, () => { pic = im; }, () => { asked = false; }, () => { pic = null; asked = false; }); }
@@ -43,9 +45,9 @@ function treeWithWindow(ctx: CanvasRenderingContext2D, x: number, y: number, big
   ctx.fillStyle = '#0a1222'; hole(); ctx.fill();
   if (k > 0) {
     const flick = 1 + 0.05 * Math.sin(t * 7.3) + 0.04 * Math.sin(t * 12.7);
-    ctx.globalAlpha = g * k; const l = ctx.createRadialGradient(0, 6, 8, 0, 4, 84); l.addColorStop(0, `rgba(240, 222, 172, ${(0.34 * flick).toFixed(3)})`); l.addColorStop(0.4, `rgba(226, 206, 160, ${(0.1 * flick).toFixed(3)})`); l.addColorStop(1, 'rgba(220, 200, 160, 0)'); ctx.fillStyle = l; ctx.fillRect(-84, -80, 168, 168);
+    ctx.globalAlpha = g * k; glow(ctx, 'candle', CANDLE, 0, 5, 84, 84, 0.34 * flick);
     ctx.save(); hole(); ctx.clip();
-    const s = ctx.createRadialGradient(0, 14, 2, 0, 8, 34 * flick); s.addColorStop(0, '#fdf3d0'); s.addColorStop(0.45, '#ecd79c'); s.addColorStop(1, '#8f7850'); ctx.fillStyle = s; ctx.fillRect(-20, -30, 40, 60);
+    ctx.fillStyle = '#8f7850'; ctx.fillRect(-20, -30, 40, 60); glow(ctx, 'pane', PANE, 0, 11, 34 * flick, 36 * flick, 1);
     if (she) { ctx.translate(she.at * 11, 3 - Math.abs(Math.sin(she.step * 3.1)) * she.bob); ctx.rotate(Math.sin(she.step * 3.1) * 0.03); ctx.scale(0.235, 0.235); she_(ctx, she); }
     ctx.restore();
   }

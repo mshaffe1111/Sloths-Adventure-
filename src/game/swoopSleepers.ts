@@ -15,13 +15,15 @@ export function sleepersReady(): boolean {
 export interface Kin { kid: boolean; face: 1 | -1; bare: boolean }
 interface Lying { x: number; crown: number; dip: number }
 const kin = new WeakMap<object, Kin>();
+/** which way the smallest one looks */
+let bareFace: 1 | -1 = 1;
 /** families, told once: who lies together looks at its middle, a mother and her small ones by turns */
 export function kinOf(q: Lying, all: readonly Lying[], /** where the smallest lies (x) */ small = NaN): Kin {
   const had = kin.get(q); if (had) return had;
   const sib = all.filter((o) => o.crown === q.crown && o.dip === q.dip).sort((a, b) => a.x - b.x);
   let from = 0; const fams: Lying[][] = []; sib.forEach((o, i) => { if (i === sib.length - 1 || sib[i + 1].x - o.x > 90) { fams.push(sib.slice(from, i + 1)); from = i + 1; } });
   fams.forEach((f, k) => { const mid = (f[0].x + f[f.length - 1].x) / 2; f.forEach((o, i) => { const kid = i % 2 === (k + (f.length > 2 ? 1 : 0)) % 2 ? f.length === 1 : true; kin.set(o, { kid, face: o.x < mid || (o.x === mid && k % 2 === 0) ? 1 : -1, bare: false }); }); });
-  for (const o of sib) if (o.dip < 0 && Math.abs(o.x - small) < 1) Object.assign(kin.get(o)!, { bare: true, kid: true });
+  for (const o of sib) if (o.dip < 0 && Math.abs(o.x - small) < 1) { const k = Object.assign(kin.get(o)!, { bare: true, kid: true }); bareFace = k.face; }
   return kin.get(q)!;
 }
 /** feet at (x, y); the rest as drawSleeper's (swoopArt.ts). The whole of him, tail and all, stands over the place he takes: no tail lies over a free bed */
@@ -38,4 +40,9 @@ export function paintSleeper(ctx: CanvasRenderingContext2D, x: number, y: number
 export function paintHead(ctx: CanvasRenderingContext2D, x: number, y: number, kid: boolean, face: 1 | -1, br: number): void {
   const [sx, sy, w, h] = PARTS[kid ? 'kid-asleep' : 'mum-asleep'], W = w / HI, H = h / HI;
   ctx.save(); ctx.translate(x, y); ctx.scale(face, 1 + 0.03 * br); ctx.drawImage(pic!, sx, sy, w, h, -W / 2, -H * 0.5, W, H); ctx.restore();
+}
+/** THE GREAT LEAF, LAID OVER THE SMALLEST ONE (feet at (x, y)): a blanket like everybody's, only fresh and bright. Drawn at the little one's own scale (swoopEnds.ts) */
+export function paintFresh(ctx: CanvasRenderingContext2D, x: number, y: number, t: number): void {
+  const [, , w, h] = PARTS['kid-asleep'], W = w / HI, H = h / HI, br = Math.sin(t * 1.7 + x * 0.05), [lx, ly, lw, lh] = PARTS.fresh, s = 0.92;
+  ctx.save(); ctx.translate(x, y + 6); ctx.scale(bareFace, 1); ctx.translate(W * 0.13, -H * 0.22 - 1.2 * br); ctx.rotate(0.34); ctx.scale(s, s); ctx.drawImage(pic!, lx, ly, lw, lh, -lw / HI / 2, -lh / HI / 2, lw / HI, lh / HI); ctx.restore();
 }

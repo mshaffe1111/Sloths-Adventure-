@@ -16,6 +16,8 @@ import { drawNearWindow, QUIET, type Watcher } from '../swoopQuiet.ts';
 import { darkAt, drawCover, drawFoot, drawGrowingLeaf, drawLaidLeaf, ENDS } from '../swoopEnds.ts';
 import { bedsOn, crestsOf, dipOf, leapFrom, newFlight, SLEEPER, SWOOP, swoopStep, treetopsOf, type Crest, type Flight, type SwoopEvent, type SwoopRow, type Treetops } from '../swoop.ts';
 import { shadowAt, shadowWay, type WayPoint } from '../swoopShadow.ts';
+import { footReady } from '../swoopFoot.ts';
+import { mastReady } from '../swoopMast.ts';
 import { canopyReady } from '../swoopLeafArt.ts';
 import { breathReady } from '../swoopBreathArt.ts';
 import { farReady, paintBough } from '../swoopFar.ts';
@@ -152,7 +154,7 @@ export class SwoopPiece implements StagePiece {
     this.masts = this.crests.flatMap((c) => (c.mast ? [{ x: c.x + c.mast[0], y: c.y - c.mast[1], foot: this.tops.at(c.x + c.mast[0]), found: NaN }] : []));
   }
   exit() { notes(DOOR); }
-  settle() { if (!this.gray) { warmTreetops(this.row); sleepersReady(); greatReady(); farReady(); breathReady(); canopyReady(); } warmHeroRope(); }
+  settle() { if (!this.gray) { warmTreetops(this.row); sleepersReady(); greatReady(); farReady(); breathReady(); canopyReady(); mastReady(); if (this.row.foot) footReady(); } warmHeroRope(); }
   step(dt: number, host: PieceHost) {
     // (he is wide awake, and quiet: no great yawn, arms up and mouth open, among a hundred who sleep)
     stayAwake(host.t);
@@ -358,7 +360,7 @@ export class SwoopPiece implements StagePiece {
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
     const v = host.view, f = this.f, last = this.crests[this.crests.length - 1];
     if (layer === 'screen') { const a = this.dark(); if (a > 0) { ctx.fillStyle = `rgba(13, 15, 20, ${a.toFixed(3)})`; ctx.fillRect(0, 0, v.w, v.h); } return; }
-    if (this.part === 'foot') { if (layer === 'world' || layer === 'back') drawFoot(ctx, this.row.foot!.x, this.row.foot!.y, v, host.t - this.since); return; }
+    if (this.part === 'foot') { if (layer === 'world' || layer === 'back') drawFoot(ctx, this.row.foot!.x, this.row.foot!.y, v, host.t - this.since, this.gray); return; }
     if (layer === 'world') sketchMoon(ctx, v, Math.max(0, Math.min(1, (f.x - this.crests[0].x) / (last.x - this.crests[0].x))));
     if (layer === 'under' || layer === 'world') {
       // (seen only from up here: the higher he swoops the more of it)

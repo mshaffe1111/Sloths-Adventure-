@@ -4,7 +4,9 @@
  * behind him twelve pairs of orange eyes, walking the way he walks (so the monkeys get to 8-9). One picture, no stop.
  */
 import { SKETCH } from './swoopArt.ts';
+import { footReady, paintFootBack, paintFootTree } from './swoopFoot.ts';
 import { drawCanopy } from './swoopRig.ts';
+import { paintFresh, sleepersReady } from './swoopSleepers.ts';
 
 export const ENDS = {
   /** he takes the leaf: looks up at it, and the picture opens to the flight's width (s) */
@@ -40,7 +42,8 @@ export function drawGrowingLeaf(ctx: CanvasRenderingContext2D, x: number, y: num
   ctx.translate(2, -58); ctx.rotate(0.05 * Math.sin(t * 1.6)); drawCanopy(ctx, 0.92 + 0.04 * Math.sin(t * 1.3), 1.5); ctx.restore();
 }
 /** A LEAF FOR A BLANKET, up to the chin, on somebody asleep whose feet are at (x, y), and going up and down with him; awake he has thrown it off: it lies at his feet */
-export function drawCover(ctx: CanvasRenderingContext2D, x: number, y: number, t: number, awake = false, /** the great leaf's own bright green, or a duller one */ bright = false): void {
+export function drawCover(ctx: CanvasRenderingContext2D, x: number, y: number, t: number, awake = false, /** the great leaf's own bright green, or a duller one */ bright = false, /** in paint: the leaf itself (the gray toy: the drawn one) */ size = false): void {
+  if (bright && size && sleepersReady()) return paintFresh(ctx, x, y, t);
   const br = awake ? 0 : Math.sin(t * 1.7 + x * 0.05), h = awake ? 9 : 20 * (1 - 0.05 * br), w = awake ? 38 : 31 * (1 + 0.03 * br);
   ctx.save(); ctx.translate(x, y + 6); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
   // (over the ball of him: high in the middle, the hem in bights on the leaves, the stalk to one side)
@@ -62,13 +65,14 @@ export function drawLaidLeaf(ctx: CanvasRenderingContext2D, x0: number, y0: numb
     ctx.save(); ctx.globalAlpha *= 1 - lies; ctx.beginPath(); ctx.rect(x1 - 400, y1 - 600, 800, 606); ctx.clip();
     ctx.translate(x, y); ctx.rotate(0.12 * (1 - up) + 0.09 * Math.sin(u * 15) * (1 - down) * up); ctx.scale(k, k); drawCanopy(ctx, 0.05 + 0.95 * up, 1.5); ctx.restore();
   }
-  if (lies > 0) { ctx.save(); ctx.globalAlpha *= lies; ctx.translate(x1, y1); ctx.scale(size, size); ctx.translate(-x1, -y1); drawCover(ctx, x1, y1, t, false, true); ctx.restore(); }
+  if (lies > 0) { ctx.save(); ctx.globalAlpha *= lies; ctx.translate(x1, y1); ctx.scale(size, size); ctx.translate(-x1, -y1); drawCover(ctx, x1, y1, t, false, true, size > 0.8); ctx.restore(); }
 }
 /** THE FOOT OF THE WOOD: the great trunk he has come out of, others behind it, and between them in the dark the eyes. `since` s that he is down */
-export function drawFoot(ctx: CanvasRenderingContext2D, x: number, y: number, v: { x: number; y: number; w: number; h: number }, since: number): void {
+export function drawFoot(ctx: CanvasRenderingContext2D, x: number, y: number, v: { x: number; y: number; w: number; h: number }, since: number, /** the gray toy */ flat = true): void {
   if (x - 900 > v.x + v.w || x + 2200 < v.x) return;
   const top = v.y - 30;
-  for (const [dx, w] of [[-560, 120], [-300, 84], [330, 96], [610, 130], [980, 90]] as const) { ctx.fillStyle = SKETCH.far; ctx.beginPath(); ctx.moveTo(x + dx - w * 0.8, y + 6); ctx.quadraticCurveTo(x + dx - w * 0.5, y - 90, x + dx - w * 0.42, top); ctx.lineTo(x + dx + w * 0.42, top); ctx.quadraticCurveTo(x + dx + w * 0.5, y - 90, x + dx + w * 0.8, y + 6); ctx.fill(); }
+  const paint = !flat && footReady(); if (paint) paintFootBack(ctx, x, y, v);
+  if (!paint) for (const [dx, w] of [[-560, 120], [-300, 84], [330, 96], [610, 130], [980, 90]] as const) { ctx.fillStyle = SKETCH.far; ctx.beginPath(); ctx.moveTo(x + dx - w * 0.8, y + 6); ctx.quadraticCurveTo(x + dx - w * 0.5, y - 90, x + dx - w * 0.42, top); ctx.lineTo(x + dx + w * 0.42, top); ctx.quadraticCurveTo(x + dx + w * 0.5, y - 90, x + dx + w * 0.8, y + 6); ctx.fill(); }
   // (they come out from behind the great trunk, one pair behind the other, at their own steps, and go the way he will go; now and then a pair is shut)
   for (let i = 0; i < ENDS.eyes; i++) {
     const at = x + 60 + ENDS.walk * (since - ENDS.from) - i * ENDS.apart, step = at * 0.09 + i * 1.7, h = 34 + ((i * 7) % 5) * 9, ey = y - h - Math.abs(Math.sin(step)) * 5, shut = (since * 0.6 + i * 0.37) % 1.9 < 0.09;
@@ -78,6 +82,7 @@ export function drawFoot(ctx: CanvasRenderingContext2D, x: number, y: number, v:
     ctx.restore();
   }
   // the great trunk, and the way out of it
+  if (paint) return paintFootTree(ctx, x, y, v);
   ctx.fillStyle = SKETCH.trunk; ctx.beginPath(); ctx.moveTo(x - 250, y + 6); ctx.quadraticCurveTo(x - 160, y - 130, x - 150, y - 460); ctx.lineTo(x - 150, top); ctx.lineTo(x + 110, top); ctx.lineTo(x + 110, y - 460); ctx.quadraticCurveTo(x + 120, y - 130, x + 210, y + 6); ctx.fill();
   ctx.fillStyle = '#1d1d22'; ctx.beginPath(); ctx.moveTo(x - 62, y + 6); ctx.bezierCurveTo(x - 66, y - 120, x - 40, y - 168, x - 10, y - 170); ctx.bezierCurveTo(x + 26, y - 168, x + 50, y - 120, x + 46, y + 6); ctx.fill();
 }
