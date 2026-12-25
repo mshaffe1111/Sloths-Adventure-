@@ -66,15 +66,15 @@ export const woodSleepLayout = (s: Setting): DirectLayout => lay(s, WOOD_SLEEP_R
 /** THE LAST STRETCH in gray (`?fixture=woodlast`; w8-9-level.md, part 8): after the first bloom a second, wider hole, and he is so warm that the littlest falls asleep on him. The moth that comes to both flowers sleeps up on a
  *  bough between them, over the road; nobody else is on this side of the wood */
 export const WOOD_LAST_TOY = '8-95';
-export const WOOD_LAST = { hole: [4905, 5205], bloom: 5055, /** (too far to hear a call at the first flower's edge, 4275) */ perch: 4835, leaf: 4650, flag: 4700, door: 5600, exit: 5705, width: 6200 } as const;
+export const WOOD_LAST = { hole: [4905, 5205], bloom: 5055, /** (too far to hear a call at the first flower's edge, 4275) */ perch: 4835, /** so high over the road: no head hits her board on the way to the flower, and nobody gets up to her (190 did both: DIRECT-64, 12-25; on Easy he jumps higher, and 300 was still too low) */ high: 330, leaf: 4650, flag: 4700, door: 5600, exit: 5705, width: 6200 } as const;
 export const WOOD_LAST_ROW: WoodRow = {
-  ...WOOD_SLEEP_ROW, leaves: [...WOOD_SLEEP_ROW.leaves, at(WOOD_LAST.leaf)], moths: [...WOOD_SLEEP_ROW.moths.slice(0, -1), { x: WOOD_LAST.perch, floor: F - UP }],
+  ...WOOD_SLEEP_ROW, leaves: [...WOOD_SLEEP_ROW.leaves, at(WOOD_LAST.leaf)], moths: [...WOOD_SLEEP_ROW.moths.slice(0, -1), { x: WOOD_LAST.perch, floor: F - WOOD_LAST.high }],
   blooms: [...WOOD_SLEEP_ROW.blooms!, { x: WOOD_LAST.bloom, y: F - 128, hole: WOOD_LAST.hole, floor: F, pillow: true }], door: at(WOOD_LAST.door), out: WOOD_LAST.door + 25,
 };
 export const woodLastLayout = (s: Setting): DirectLayout => {
   const L = woodSleepLayout(s), b = L.beats[0], [x0, x1] = WOOD_LAST.hole, from = WOOD_ALL.hole[1];
   const floors = b.floors!.filter((f) => !(f.y === F && f.x0 === from)); // (the last ground, up to the wood's end, is cut in two)
-  return { ...L, width: WOOD_LAST.width, exit: at(WOOD_LAST.exit), beats: [{ ...b, x1: WOOD_LAST.width, woodVoice: WOOD_LAST_ROW, flags: [...b.flags!, at(WOOD_LAST.flag)], floors: [...floors, { x0: from, x1: x0, y: F, style }, { x0: x1, x1: WOOD_LAST.width, y: F, style }, { x0, x1, y: F + 170, style }, thin(x0, x0 + 60, -85), thin(x1 - 60, x1, -85), thin(WOOD_LAST.perch - 80, WOOD_LAST.perch + 80, UP)] }] };
+  return { ...L, width: WOOD_LAST.width, exit: at(WOOD_LAST.exit), beats: [{ ...b, x1: WOOD_LAST.width, woodVoice: WOOD_LAST_ROW, flags: [...b.flags!, at(WOOD_LAST.flag)], floors: [...floors, { x0: from, x1: x0, y: F, style }, { x0: x1, x1: WOOD_LAST.width, y: F, style }, { x0, x1, y: F + 170, style }, thin(x0, x0 + 60, -85), thin(x1 - 60, x1, -85), thin(WOOD_LAST.perch - 80, WOOD_LAST.perch + 80, WOOD_LAST.high)] }] };
 };
 /** ALL OF IT in gray (`?fixture=woodfull`): the quiet place stands between the far branch and the first pillow, and all behind it moves on by its length; the old one of the find sleeps far up over the far branch's end */
 export const WOOD_FULL_TOY = '8-94';

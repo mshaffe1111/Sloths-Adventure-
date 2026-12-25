@@ -1,11 +1,12 @@
 """8-9's little ones: the jaguar cub of 3-9 ($0, nothing generated). Its collar divides head from body, so the heads come off clean and sit on other bodies: twelve poses from its own seven frames.
      python3 tools/art/w8/cubs.py <out folder> <still-side.png of the empty wood, graystill.cjs ... empty>
+   python3 tools/art/w8/cubs.py --sheet     packs src/assets/w8/cubs.webp and cubs.json: every pose with a clean neck and once more with the worn ring (`…Worn`), and two faces
    writes one png a pose, poses.png (large) and poses-small.png (phone size, in the gray wood)"""
 import sys, os, math
 from PIL import Image, ImageDraw, ImageFilter
 import numpy as np
 from scipy import ndimage
-A='src/assets/w3-39/'; S=os.path.join(sys.argv[1],''); os.makedirs(S,exist_ok=True)
+A='src/assets/w3-39/'; S='' if sys.argv[1]=='--sheet' else os.path.join(sys.argv[1],''); S and os.makedirs(S,exist_ok=True)
 def collar(a):
     r,g,b,al=[a[...,i].astype(float) for i in range(4)]; mx=np.maximum(np.maximum(r,g),b); mn=np.minimum(np.minimum(r,g),b)
     gray=(al>120)&(mx-mn<26)&(mx>52)&(mx<205)&(b>=r-14)
@@ -61,8 +62,27 @@ HEADS={'calm':(s,nape('sit')),'walk':(w,nape('stride')),'run':(r,nape('pounce'))
 P=lambda *a,**k: pose(*a,heads=HEADS,**k)
 def flat(q,sx,sy): q=q.crop(q.getbbox()); return q.resize((round(q.width*sx),round(q.height*sy)),Image.LANCZOS)
 def turn(q,t): q=q.crop(q.getbbox()); return q.rotate(t,resample=Image.BICUBIC,expand=True)
-POSES={'waits':P('sit','calm',(-3,-2)),'waits, 3-9 cub':P('sit','calm',(-3,-2),ring=True),'hears something':P('sit','calm',(-4,-2),14),'leans, eyes shut':turn(P('sit','shut',(-15,-1),6,1.0),-10),'asleep':P('lie','shut',(0,0)),'ducks':flat(P('lie','calm',(13,25),-3,1.16),1.04,.9),'trodden: oof!':flat(P('lie','shut',(4,10),0,1.0),1.16,.62),'runs 1':P('pounce','run',(0,0)),'runs 2':P('crouch','walk',(4,4),0,.9),'runs 3':P('stride','walk',(-3,-2)),'stands':P('stand','walk',(-3,-2)),'carried':turn(P('sit','shut',(0,3),6,.95),28)}
-if __name__=='__main__':
+def poses(worn=False):
+    P=lambda *a,**k: pose(*a,heads=HEADS,**{**k,'ring':worn or k.get('ring',False)})
+    return {'waits':P('sit','calm',(-3,-2)),'waits, 3-9 cub':P('sit','calm',(-3,-2),ring=True),'hears something':P('sit','calm',(-4,-2),14),'leans, eyes shut':turn(P('sit','shut',(-15,-1),6,1.0),-10),'asleep':P('lie','shut',(0,0)),'ducks':flat(P('lie','calm',(13,25),-3,1.16),1.04,.9),'trodden: oof!':flat(P('lie','shut',(4,10),0,1.0),1.16,.62),'runs 1':P('pounce','run',(0,0)),'runs 2':P('crouch','walk',(4,4),0,.9),'runs 3':P('stride','walk',(-3,-2)),'stands':P('stand','walk',(-3,-2)),'carried':turn(P('sit','shut',(0,3),6,.95),28)}
+POSES=poses()
+# in the game: each pose's name, and how tall it stands beside Pokey's 89 (px)
+GAME={'waits':('waits',52),'hears':('hears something',53),'leans':('leans, eyes shut',48),'asleep':('asleep',32),'ducks':('ducks',33),'trodden':('trodden: oof!',19),'leap':('runs 1',55),'stride':('runs 3',47),'stands':('stands',48),'carried':('carried',57)}; FINE=3
+def sheet():
+    import json
+    cut=lambda q: q.crop(q.getbbox()); parts={}
+    for worn in (False,True):
+        A_=poses(worn)
+        for n,(k,h) in GAME.items(): q=cut(A_[k]); parts[n+('Worn' if worn else '')]=(q,h)
+    parts['face']=(cut(HEADS['calm'][0]),30); parts['faceShut']=(cut(HEADS['shut'][0]),30)
+    W=2048; x=y=row=0; at={}; im=Image.new('RGBA',(W,4096))
+    for n,(q,h) in sorted(parts.items(),key=lambda z:-z[1][1]):
+        w=q.width*h/q.height; t=q.resize((round(w*FINE),round(h*FINE)),Image.LANCZOS)
+        if x+t.width+4>W: x=0; y+=row+4; row=0
+        im.paste(t,(x,y)); at[n]=[x,y,t.width,t.height,round(w,1),h]; x+=t.width+4; row=max(row,t.height)
+    im=im.crop((0,0,W,y+row)); im.save('src/assets/w8/cubs.webp',quality=88,method=6,alpha_quality=95); open('src/assets/w8/cubs.json','w').write(json.dumps(at)+'\n'); print(im.size,os.path.getsize('src/assets/w8/cubs.webp'))
+if __name__=='__main__' and sys.argv[1]=='--sheet': sheet()
+elif __name__=='__main__':
     import json
     im=Image.new('RGB',(1760,1300),(92,104,134)); d=ImageDraw.Draw(im)
     for i,(k,q) in enumerate(POSES.items()): q=q.crop(q.getbbox()); q=q.resize((round(q.width*1.55),round(q.height*1.55)),Image.LANCZOS); x,y=(i%4)*440,(i//4)*430; im.paste(q,(x+(430-q.width)//2,y+410-q.height),q); d.text((x+8,y+6),k,fill='white')

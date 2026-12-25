@@ -334,6 +334,8 @@ export interface StagePiece {
   exit?(host: PieceHost): void;
   /** it says the level's own door words itself (they stand as long as its exit moment): the engine floats none (ENG-W6BASKET) */
   readonly saysDoor?: boolean;
+  /** its flags light up without a word: somebody is speaking there (ENG-W6BASKET) */
+  readonly hushFlags?: boolean;
   /** a tap during the exit's moment: a piece's exit moment ends now, at its end state */
   skip?(): void;
   /** its exit moment is still playing: the clear card waits for it (each piece bounds its own; a tap ends it, `skip`) */
