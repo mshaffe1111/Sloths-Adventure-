@@ -324,7 +324,9 @@ export class SleepwalkPiece implements StagePiece {
     const own = this.painted, row = q.gap < 0 && q.who.slot !== undefined && q.who.how === 'in', end = q.gap < 0 && !row && (r.row.ends ?? []).some((e) => Math.abs(e.y - q.y) < 20);
     if (r.idle > SIGN) {
       const a = Math.min(1, (r.idle - SIGN) * 3); c.save(); c.globalAlpha = a;
-      c.globalAlpha = a; if ((host.t * 0.5) % 1 < 0.7) this.inSleep(c, q.who.x + (this.beside_.get(q.who) ?? 0) + (own && end && q.x > q.who.x ? -26 : 26), q.who.y - (own && q.who.how === 'in' && q.who.slot === undefined ? /* (over the hole: their heads are in it) */ 118 : 58), q.who.den < 0 ? '…eight…' : 'mm…'); c.restore();
+      c.globalAlpha = a; if ((host.t * 0.5) % 1 < 0.7) { const wx = q.who.x + (this.beside_.get(q.who) ?? 0), far = p.x < wx ? 78 : -78;
+        // (not over the pale picture beside it, and not over his own face: the first of these places that is clear of both)
+        const at = !own ? 26 : [26, -26, far].find((d) => (Math.abs(wx + d - p.x) > 52 || Math.abs(p.y - q.who.y) > 60) && !(end && Math.abs(wx + d - q.x) < 40)) ?? far; this.inSleep(c, wx + at, q.who.y - (own && q.who.how === 'in' && q.who.slot === undefined ? /* (over the hole: their heads are in it) */ 118 : 58), q.who.den < 0 ? '…eight…' : 'mm…'); } c.restore();
     }
     // (a wall is asked for: two lights stay and blink in the opening he has to stand in; and over the row he has to turn)
     if (r.idle > SIGN && row) for (let k = 0; k < 3; k++) { const a = host.t * 2.2 + k * 2.1, x = q.who.x + Math.cos(a) * 26, y = q.y - 74 + Math.sin(a * 1.3) * 6; c.globalAlpha = 0.45 + 0.55 * Math.abs(Math.sin(host.t * 3 + k)); dot(c, x, y, 8, 'rgba(246,216,96,.5)'); dot(c, x, y, 3.8, '#f0c020'); c.globalAlpha = 1; }
@@ -353,7 +355,7 @@ export class SleepwalkPiece implements StagePiece {
   /** where she says it (Dot's own place, the board over her), and since when */ private spot: { say: string; x: number; y: number; tx: number; ty: number; t: number } | null = null;
   /** a free place for a board so big and for her under it: over nobody asleep, not over him, not over the pale picture, not over the bed; as near to where she would be as can be. It stays till somebody walks into it */
   private free(say: string, z: { w: number; h: number }, host: PieceHost): { x: number; y: number } {
-    const v = host.view, p = host.player, h = this.run.hangs, k = 1 / v.zoom, R: Rect[] = [...this.busy], N = this.tree?.run.row.nest ?? this.run.row.nest; R.push([N.x - 64, N.y - 78, N.x + 64, N.y + 6]);
+    const v = host.view, p = host.player, h = this.run.hangs, k = 1 / v.zoom, R: Rect[] = [...this.busy], N = this.tree?.run.row.nest ?? this.run.row.nest; R.push([N.x - 64, N.y - 78, N.x + 64, N.y + 6]); for (const q of [this.run, this.tree?.run]) for (const w of q?.walkers ?? []) if (w.den >= 0 && w.how !== 'home' && this.looksBack(w) && this.place(w) === 0) R.push([w.x - 62, w.y - 92, w.x - 6, w.y - 44]); // (and its "...?")
     if (h) { const g = this.run.row.gaps[h.gap]; R.push([g.x0 - 10, g.y - 8, g.x1 + 10, g.y + 52]); } else R.push([p.x - 28, p.y - 94, p.x + 28, p.y]);
     for (const q of [this.run, this.tree?.run]) for (const w of q?.walkers ?? []) if (w.how === 'in' && w.slot === undefined) { if (q!.row.dens[w.den]?.waits) R.push([w.x - 34, w.y - 98, w.x + 34, w.y]); } else if (w.how !== 'home') { const x = w.x + (this.beside_.get(w) ?? 0); R.push([x - 22, w.y - (w.how === 'climbs' ? 30 : 52), x + 22, w.y + (w.how === 'climbs' ? 28 : 2)]); }
     const lies = (x: number, y: number, m: number) => { let n = 0; const a = x - z.w / 2 - m, b = x + z.w / 2 + m, top = y - 20 - z.h - m, low = y + 12 + m; for (const [x0, y0, x1, y1] of R) n += Math.max(0, Math.min(b, x1) - Math.max(a, x0)) * Math.max(0, Math.min(low, y1) - Math.max(top, y0)); return n; };
