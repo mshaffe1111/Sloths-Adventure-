@@ -64,7 +64,7 @@ function catchLayout(s: Setting, level: boolean): DirectLayout {
   // (the pair: one's eyes, then the other's, and then both shut for a breath)
   const eye = easy ? 1.5 : 1.3, every = eye * 2 + 1;
   return {
-    width: W, height: F0 + 300, spawn: { x: 180, floor: F0 }, exit: { x: W - 180, floor: L5 }, gray: 'night', fall: 'heart',
+    width: W, height: F0 + 300, spawn: { x: level ? 330 : 180, floor: F0 }, exit: { x: W - 180, floor: L5 }, gray: 'night', fall: 'heart',
     beats: [{
       name: 'the monkeys play catch', x0: 0, x1: W, floors,
       flags: [{ x: 330 + IN, floor: F0 }, { x: l1 + 220, floor: L1 }, { x: l2 + 230, floor: L2 }, { x: l3 + 330, floor: L3 }, { x: lm + 640 + QUIET, floor: LM }, { x: l4 + 330, floor: L4 }, ...(level ? [{ x: m5 + 330, floor: M5 }, { x: l5 + 330, floor: L5 }] : [])],
