@@ -1,0 +1,54 @@
+== phone 390 live | runs right, flicks 60 up, bends home by .. px as it rises, stays on the glass: what he does, ms after the flick
+   flick 64 ms | 10:runs  20:runs  25:runs  28:runs  30:runs  32:runs  36:runs  40:runs  45:runs  50:runs  60:runs  80:runs
+   flick 96 ms | 10:runs  20:runs  25:runs  28:runs  30:runs  32:runs  36:runs  40:runs  45:runs  50:runs  60:runs  80:runs
+   flick 144 ms | 10:runs  20:runs  25:runs  28:runs  30:runs  32:runs  36:runs  40:runs  45:runs  50:runs  60:runs  80:runs
+   flick 208 ms | 10:runs  20:runs  25:stop@0  28:stop@0  30:stop@0  32:stop@0  36:stop@0  40:stop@0  45:stop@0  50:stop@-16  60:stop@-16  80:stop@-16
+== phone 390 old | runs right, flicks 60 up, bends home by .. px as it rises, stays on the glass: what he does, ms after the flick
+   flick 64 ms | 10:runs  20:runs  25:runs  28:runs  30:runs  32:runs  36:runs  40:runs  45:runs  50:runs  60:runs  80:runs
+   flick 96 ms | 10:runs  20:runs  25:runs  28:runs  30:runs  32:runs  36:runs  40:runs  45:runs  50:runs  60:runs  80:runs
+   flick 144 ms | 10:runs  20:runs  25:runs  28:runs  30:runs  32:runs  36:runs  40:runs  45:runs  50:runs  60:runs  80:runs
+   flick 208 ms | 10:runs  20:runs  25:stop@0  28:stop@0  30:stop@0  32:stop@0  36:stop@0  40:stop@0  45:stop@0  50:stop@-16  60:stop@-16  80:stop@-16
+== phone 390 new | runs right, flicks 60 up, bends home by .. px as it rises, stays on the glass: what he does, ms after the flick
+   flick 64 ms | 10:runs  20:runs  25:runs  28:runs  30:runs  32:stop@144  36:stop@144  40:stop@144  45:stop@144  50:TURN@144  60:TURN@144  80:TURN@144
+   flick 96 ms | 10:runs  20:runs  25:runs  28:runs  30:runs  32:runs  36:stop@128  40:stop@128  45:stop@128  50:TURN@128  60:TURN@128  80:TURN@128
+   flick 144 ms | 10:runs  20:runs  25:runs  28:runs  30:runs  32:runs  36:stop@96  40:stop@96  45:stop@96  50:TURN@96  60:TURN@96  80:TURN@96
+   flick 208 ms | 10:runs  20:runs  25:runs  28:runs  30:runs  32:runs  36:stop@64  40:stop@64  45:stop@64  50:TURN@64  60:TURN@64  80:TURN@64
+== phone 844 live | runs right, flicks 60 up, bends home by .. px as it rises, stays on the glass: what he does, ms after the flick
+   flick 64 ms | 10:runs  20:runs  25:runs  28:runs  30:runs  32:runs  36:runs  40:runs  45:runs  50:runs  60:runs  80:runs
+   flick 96 ms | 10:runs  20:runs  25:runs  28:runs  30:runs  32:runs  36:runs  40:runs  45:runs  50:runs  60:runs  80:runs
+   flick 144 ms | 10:runs  20:runs  25:runs  28:runs  30:runs  32:runs  36:runs  40:runs  45:runs  50:runs  60:runs  80:runs
+   flick 208 ms | 10:runs  20:runs  25:stop@0  28:stop@0  30:stop@0  32:stop@0  36:stop@0  40:stop@0  45:stop@0  50:stop@-16  60:stop@-16  80:stop@-16
+== phone 844 old | runs right, flicks 60 up, bends home by .. px as it rises, stays on the glass: what he does, ms after the flick
+   flick 64 ms | 10:runs  20:runs  25:runs  28:runs  30:runs  32:runs  36:runs  40:runs  45:runs  50:runs  60:runs  80:runs
+   flick 96 ms | 10:runs  20:runs  25:runs  28:runs  30:runs  32:runs  36:runs  40:runs  45:runs  50:runs  60:runs  80:runs
+   flick 144 ms | 10:runs  20:runs  25:runs  28:runs  30:runs  32:runs  36:runs  40:runs  45:runs  50:runs  60:runs  80:runs
+   flick 208 ms | 10:runs  20:runs  25:stop@0  28:stop@0  30:stop@0  32:stop@0  36:stop@0  40:stop@0  45:stop@0  50:stop@-16  60:stop@-16  80:stop@-16
+== phone 844 new | runs right, flicks 60 up, bends home by .. px as it rises, stays on the glass: what he does, ms after the flick
+   flick 64 ms | 10:runs  20:runs  25:runs  28:runs  30:runs  32:stop@144  36:stop@144  40:stop@144  45:stop@144  50:TURN@144  60:TURN@144  80:TURN@144
+   flick 96 ms | 10:runs  20:runs  25:runs  28:runs  30:runs  32:runs  36:stop@128  40:stop@128  45:stop@128  50:TURN@128  60:TURN@128  80:TURN@128
+   flick 144 ms | 10:runs  20:runs  25:runs  28:runs  30:runs  32:runs  36:stop@96  40:stop@96  45:stop@96  50:TURN@96  60:TURN@96  80:TURN@96
+   flick 208 ms | 10:runs  20:runs  25:runs  28:runs  30:runs  32:runs  36:stop@64  40:stop@64  45:stop@64  50:TURN@64  60:TURN@64  80:TURN@64
+
+== old | the same, and then the thumb drifts forward again 10-20 px / settles
+   forward 0 px in 200 ms | 25:runs  30:runs  36:runs  45:runs  60:runs
+   forward 8 px in 200 ms | 25:runs  30:runs  36:runs  45:runs  60:runs
+   forward 16 px in 200 ms | 25:runs  30:runs  36:runs  45:runs  60:runs
+   forward 24 px in 200 ms | 25:runs  30:runs  36:runs  45:runs  60:runs
+   forward 40 px in 200 ms | 25:runs  30:runs  36:runs  45:runs  60:runs
+== new | the same, and then the thumb drifts forward again 10-20 px / settles
+   forward 0 px in 200 ms | 25:runs  30:runs  36:stop@240  45:stop@240  60:TURN@240
+   forward 8 px in 200 ms | 25:runs  30:runs  36:runs  45:stop@240  60:TURN@240
+   forward 16 px in 200 ms | 25:runs  30:runs  36:runs  45:runs  60:stop@240
+   forward 24 px in 200 ms | 25:runs  30:runs  36:runs  45:runs  60:runs
+   forward 40 px in 200 ms | 25:runs  30:runs  36:runs  45:runs  60:runs
+
+== old | runs right, flicks straight up, then a stroke of its own to the left: ms till left
+   after 0 ms | 30:stop@80  40:stop@64  50:stop@64  70:stop@64  100:stop@64
+   after 32 ms | 30:stop@80  40:stop@64  50:stop@48  70:stop@32  100:stop@32
+   after 96 ms | 30:stop@80  40:stop@64  50:stop@48  70:stop@32  100:stop@32
+   after 200 ms | 30:stop@80  40:stop@64  50:stop@48  70:stop@32  100:stop@32
+== new | runs right, flicks straight up, then a stroke of its own to the left: ms till left
+   after 0 ms | 30:stop@160  40:stop@160  50:TURN@160  70:TURN@160  100:TURN@160
+   after 32 ms | 30:stop@80  40:stop@64  50:stop@48  70:stop@32  100:TURN@160
+   after 96 ms | 30:stop@80  40:stop@64  50:stop@48  70:stop@32  100:stop@32
+   after 200 ms | 30:stop@80  40:stop@64  50:stop@48  70:stop@32  100:stop@32

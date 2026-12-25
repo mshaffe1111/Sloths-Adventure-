@@ -1,0 +1,4 @@
+# caf71f989, up and over: READ-1's read (12-24)
+old = e23be3af5, new = caf71f989, live = the 0.10.23 tree. `c1.mts old new n`, `c2.mts old new 1 [live]` on the recogniser; pg.py on the real page, 1-1, upright, Normal, one steering finger that runs right, flicks 60 px up and bends home as it rises, and stays on the glass.
+FOUND: that bend stops him from 36 px and turns him from 50 px (on-the-real-page.txt; c2.txt). Live and old run on.
+TRIED in a scratch copy, not in any branch: one line after the `f.fe = t` line in move(): `if (f.jumped && !f.flew && t - f.fe <= G) f.jx = x;`. Random bends of 15 to 55 px, runs on: G none 42 %, 0 ms 87.5 %, 16 ms 97.3 %, 32 ms 99.8 %. Meant turns: G 0 loses none of b1, b2; G 16 loses a slide back done within 34 ms straight after a 51 ms flick (18 cells of b2); G 24 and more turn upAndOver.test's THE TURN BACK red.

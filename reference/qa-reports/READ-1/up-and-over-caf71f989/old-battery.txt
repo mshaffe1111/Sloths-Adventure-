@@ -1,0 +1,295 @@
+######## a3: // the same fingers through the old and the new recogniser: what did a good player have that he no longer gets?
+== undefined LEFT half  | up 56 px in 51 ms, waits, leans 60 px in 34/85/150/300 ms, held 1.2 s: ms till right is heard
+    0ms: 29/45/61/93 | 17ms: 29/45/61/93 | 34ms: 29/45/61/93 | 51ms: 29/45/61/93 | 68ms: 29/45/61/93 | 85ms: 29/45/61/93 | 102ms: 29/45/61/93 | 136ms: 29/45/61/93 | 170ms: 29/45/61/93 | 250ms: 29/45/61/93
+== undefined LEFT half  | up 56 px in 85 ms, waits, leans 60 px in 34/85/150/300 ms, held 1.2 s: ms till right is heard
+    0ms: 27/43/59/91 | 17ms: 27/43/59/91 | 34ms: 27/43/59/91 | 51ms: 27/43/59/91 | 68ms: 27/43/59/91 | 85ms: 27/43/59/91 | 102ms: 27/43/59/91 | 136ms: 27/43/59/91 | 170ms: 27/43/59/91 | 250ms: 27/43/59/91
+== undefined LEFT half  | up 56 px in 150 ms, waits, leans 60 px in 34/85/150/300 ms, held 1.2 s: ms till right is heard
+    0ms: 23/39/55/87 | 17ms: 23/39/55/87 | 34ms: 23/39/55/87 | 51ms: 23/39/55/87 | 68ms: 23/39/55/87 | 85ms: 23/39/55/87 | 102ms: 23/39/55/87 | 136ms: 23/39/55/87 | 170ms: 23/39/55/87 | 250ms: 23/39/55/87
+== undefined RIGHT half | up 56 px in 51 ms, waits, leans 60 px in 34/85/150/300 ms, held 1.2 s: ms till right is heard
+    0ms: DEAD/DEAD/DEAD/DEAD | 17ms: DEAD/DEAD/DEAD/DEAD | 34ms: DEAD/DEAD/DEAD/DEAD | 51ms: DEAD/DEAD/DEAD/DEAD | 68ms: DEAD/DEAD/DEAD/DEAD | 85ms: DEAD/DEAD/DEAD/DEAD | 102ms: DEAD/DEAD/DEAD/DEAD | 136ms: DEAD/DEAD/DEAD/DEAD | 1
+== undefined RIGHT half | up 56 px in 85 ms, waits, leans 60 px in 34/85/150/300 ms, held 1.2 s: ms till right is heard
+    0ms: 123/123/123/123 | 17ms: 107/107/107/107 | 34ms: 91/91/91/91 | 51ms: 75/75/75/91 | 68ms: 59/59/59/91 | 85ms: 43/43/59/91 | 102ms: 27/43/59/91 | 136ms: 27/43/59/91 | 170ms: 27/43/59/91 | 250ms: 27/43/59/91
+== undefined RIGHT half | up 56 px in 150 ms, waits, leans 60 px in 34/85/150/300 ms, held 1.2 s: ms till right is heard
+    0ms: 55/55/55/87 | 17ms: 39/39/55/87 | 34ms: 23/39/55/87 | 51ms: 23/39/55/87 | 68ms: 23/39/55/87 | 85ms: 23/39/55/87 | 102ms: 23/39/55/87 | 136ms: 23/39/55/87 | 170ms: 23/39/55/87 | 250ms: 23/39/55/87
+== undefined LEFT half  | up 56 px in 51 ms, waits, leans 60 px in 34/85/150/300 ms, held 1.2 s: ms till right is heard
+    0ms: 29/45/61/93 | 17ms: 29/45/61/93 | 34ms: 29/45/61/93 | 51ms: 29/45/61/93 | 68ms: 29/45/61/93 | 85ms: 29/45/61/93 | 102ms: 29/45/61/93 | 136ms: 29/45/61/93 | 170ms: 29/45/61/93 | 250ms: 29/45/61/93
+== undefined LEFT half  | up 56 px in 85 ms, waits, leans 60 px in 34/85/150/300 ms, held 1.2 s: ms till right is heard
+    0ms: 27/43/59/91 | 17ms: 27/43/59/91 | 34ms: 27/43/59/91 | 51ms: 27/43/59/91 | 68ms: 27/43/59/91 | 85ms: 27/43/59/91 | 102ms: 27/43/59/91 | 136ms: 27/43/59/91 | 170ms: 27/43/59/91 | 250ms: 27/43/59/91
+== undefined LEFT half  | up 56 px in 150 ms, waits, leans 60 px in 34/85/150/300 ms, held 1.2 s: ms till right is heard
+    0ms: 23/39/55/87 | 17ms: 23/39/55/87 | 34ms: 23/39/55/87 | 51ms: 23/39/55/87 | 68ms: 23/39/55/87 | 85ms: 23/39/55/87 | 102ms: 23/39/55/87 | 136ms: 23/39/55/87 | 170ms: 23/39/55/87 | 250ms: 23/39/55/87
+== undefined RIGHT half | up 56 px in 51 ms, waits, leans 60 px in 34/85/150/300 ms, held 1.2 s: ms till right is heard
+    0ms: 173/173/221/285 | 17ms: 157/157/221/269 | 34ms: 141/157/221/253 | 51ms: 125/157/221/237 | 68ms: 109/157/221/221 | 85ms: 109/157/205/205 | 102ms: 109/157/189/189 | 136ms: 45/141/141/157 | 170ms: 45/109/109/157 | 250ms: 29/
+== undefined RIGHT half | up 56 px in 85 ms, waits, leans 60 px in 34/85/150/300 ms, held 1.2 s: ms till right is heard
+    0ms: 171/171/219/283 | 17ms: 155/155/219/267 | 34ms: 139/155/219/251 | 51ms: 123/155/219/235 | 68ms: 107/155/219/219 | 85ms: 107/155/203/203 | 102ms: 107/155/187/187 | 136ms: 43/139/139/155 | 170ms: 43/107/107/155 | 250ms: 27/
+== undefined RIGHT half | up 56 px in 150 ms, waits, leans 60 px in 34/85/150/300 ms, held 1.2 s: ms till right is heard
+    0ms: 55/55/55/87 | 17ms: 39/39/55/87 | 34ms: 23/39/55/87 | 51ms: 23/39/55/87 | 68ms: 23/39/55/87 | 85ms: 23/39/55/87 | 102ms: 23/39/55/87 | 136ms: 23/39/55/87 | 170ms: 23/39/55/87 | 250ms: 23/39/55/87
+######## a4: // the same fingers through the old and the new recogniser: what did a good player have that he no longer gets?
+undefined right half, up and over at once (dead); 0.4 s later the same finger pushes 20 more: 584:jumpup
+undefined right half, up and over at once (dead); 0.4 s later the same finger pushes 30 more: 88:move right,584:move none,584:jumpup
+undefined right half, up and over at once (dead); 0.4 s later the same finger pushes 60 more: 56:move right,584:move none,584:jumpup
+undefined right half, up and over at once (dead); 0.4 s later the same finger pushes -30 more: 88:move left,584:move none,584:jumpup
+undefined right half, up and over at once (dead); 0.4 s later the same finger pushes -60 more: 56:move left,584:move none,584:jumpup
+undefined right half, up and over at once (dead); 0.4 s later the same finger pushes -100 more: 40:move left,584:move none,584:jumpup
+undefined sideways phone, up 56 in 51 ms, over at once:  100:heard 420:heard 424:DEAD 600:DEAD 780:DEAD
+undefined 40px/34ms DEAD  56px/34ms DEAD  80px/34ms DEAD  40px/51ms DEAD  56px/51ms DEAD  80px/51ms DEAD  40px/60ms ok  56px/60ms DEAD  80px/60ms DEAD  40px/68ms ok  56px/68ms DEAD  80px/68ms DEAD  40px/85ms ok  56px/85ms ok  80px
+undefined right half, up and over at once (dead); 0.4 s later the same finger pushes 20 more: 584:move none,584:jumpup
+undefined right half, up and over at once (dead); 0.4 s later the same finger pushes 30 more: 584:move none,584:jumpup
+undefined right half, up and over at once (dead); 0.4 s later the same finger pushes 60 more: 584:move none,584:jumpup
+undefined right half, up and over at once (dead); 0.4 s later the same finger pushes -30 more: 72:move none,584:jumpup
+undefined right half, up and over at once (dead); 0.4 s later the same finger pushes -60 more: 40:move none,72:move left,584:move none,584:jumpup
+undefined right half, up and over at once (dead); 0.4 s later the same finger pushes -100 more: 40:move none,56:move left,584:move none,584:jumpup
+undefined sideways phone, up 56 in 51 ms, over at once:  100:heard 420:heard 424:heard 600:heard 780:heard
+undefined 40px/34ms ok  56px/34ms ok  80px/34ms ok  40px/51ms ok  56px/51ms ok  80px/51ms ok  40px/60ms ok  56px/60ms ok  80px/60ms ok  40px/68ms ok  56px/68ms ok  80px/68ms ok  40px/85ms ok  56px/85ms ok  80px/85ms ok
+######## b1: // the same fingers through the old and the new recogniser: what did a good player have that he no longer gets?
+undefined starts x 120 | pushes right 30, runs 0.3 s, flicks 56 up in 85 ms, waits, slides LEFT 40/70/100/140 px in 120 ms, held 1 s: ms till left is heard
+     wait 0: stops/stops/stops/121 | wait 34: stops/121/105/89 | wait 85: stops/89/73/57 | wait 150: stops/89/73/57 | wait 250: stops/89/73/57 | wait 500: stops/89/73/57
+undefined starts x 120 | pushes right 30, runs 0.3 s, flicks 56 up in 150 ms, waits, slides LEFT 40/70/100/140 px in 120 ms, held 1 s: ms till left is heard
+     wait 0: stops/stops/133/117 | wait 34: stops/117/85/69 | wait 85: stops/85/69/53 | wait 150: stops/85/69/53 | wait 250: stops/85/69/53 | wait 500: stops/85/69/53
+undefined starts x 195 | pushes right 30, runs 0.3 s, flicks 56 up in 51 ms, waits, slides LEFT 40/70/100/140 px in 120 ms, held 1 s: ms till left is heard
+     wait 0: RUNS ON/stops/stops/stops | wait 34: stops/stops/123/107 | wait 85: stops/91/75/59 | wait 150: stops/91/75/59 | wait 250: stops/91/75/59 | wait 500: stops/91/75/59
+undefined starts x 195 | pushes right 30, runs 0.3 s, flicks 56 up in 85 ms, waits, slides LEFT 40/70/100/140 px in 120 ms, held 1 s: ms till left is heard
+     wait 0: stops/stops/stops/121 | wait 34: stops/121/105/89 | wait 85: stops/89/73/57 | wait 150: stops/89/73/57 | wait 250: stops/89/73/57 | wait 500: stops/89/73/57
+undefined starts x 195 | pushes right 30, runs 0.3 s, flicks 56 up in 150 ms, waits, slides LEFT 40/70/100/140 px in 120 ms, held 1 s: ms till left is heard
+     wait 0: stops/stops/133/117 | wait 34: stops/117/85/69 | wait 85: stops/85/69/53 | wait 150: stops/85/69/53 | wait 250: stops/85/69/53 | wait 500: stops/85/69/53
+undefined starts x 280 | pushes right 30, runs 0.3 s, flicks 56 up in 51 ms, waits, slides LEFT 40/70/100/140 px in 120 ms, held 1 s: ms till left is heard
+     wait 0: RUNS ON/stops/stops/stops | wait 34: stops/stops/123/107 | wait 85: stops/91/75/59 | wait 150: stops/91/75/59 | wait 250: stops/91/75/59 | wait 500: stops/91/75/59
+undefined starts x 280 | pushes right 30, runs 0.3 s, flicks 56 up in 85 ms, waits, slides LEFT 40/70/100/140 px in 120 ms, held 1 s: ms till left is heard
+     wait 0: stops/stops/stops/121 | wait 34: stops/121/105/89 | wait 85: stops/89/73/57 | wait 150: stops/89/73/57 | wait 250: stops/89/73/57 | wait 500: stops/89/73/57
+undefined starts x 280 | pushes right 30, runs 0.3 s, flicks 56 up in 150 ms, waits, slides LEFT 40/70/100/140 px in 120 ms, held 1 s: ms till left is heard
+     wait 0: stops/stops/133/117 | wait 34: stops/117/85/69 | wait 85: stops/85/69/53 | wait 150: stops/85/69/53 | wait 250: stops/85/69/53 | wait 500: stops/85/69/53
+undefined starts x 120 | pushes right 30, runs 0.3 s, flicks 56 up in 51 ms, waits, slides LEFT 40/70/100/140 px in 120 ms, held 1 s: ms till left is heard
+     wait 0: stops/187/187/187 | wait 34: stops/187/187/187 | wait 85: stops/91/187/123 | wait 150: stops/91/75/59 | wait 250: stops/91/75/59 | wait 500: stops/91/75/59
+undefined starts x 120 | pushes right 30, runs 0.3 s, flicks 56 up in 85 ms, waits, slides LEFT 40/70/100/140 px in 120 ms, held 1 s: ms till left is heard
+     wait 0: stops/185/185/185 | wait 34: stops/185/185/185 | wait 85: stops/89/73/57 | wait 150: stops/89/73/57 | wait 250: stops/89/73/57 | wait 500: stops/89/73/57
+undefined starts x 120 | pushes right 30, runs 0.3 s, flicks 56 up in 150 ms, waits, slides LEFT 40/70/100/140 px in 120 ms, held 1 s: ms till left is heard
+     wait 0: stops/197/197/197 | wait 34: stops/197/197/197 | wait 85: stops/85/69/53 | wait 150: stops/85/69/53 | wait 250: stops/85/69/53 | wait 500: stops/85/69/53
+undefined starts x 195 | pushes right 30, runs 0.3 s, flicks 56 up in 51 ms, waits, slides LEFT 40/70/100/140 px in 120 ms, held 1 s: ms till left is heard
+     wait 0: stops/187/187/187 | wait 34: stops/187/187/187 | wait 85: stops/91/187/123 | wait 150: stops/91/75/59 | wait 250: stops/91/75/59 | wait 500: stops/91/75/59
+undefined starts x 195 | pushes right 30, runs 0.3 s, flicks 56 up in 85 ms, waits, slides LEFT 40/70/100/140 px in 120 ms, held 1 s: ms till left is heard
+     wait 0: stops/185/185/185 | wait 34: stops/185/185/185 | wait 85: stops/89/73/57 | wait 150: stops/89/73/57 | wait 250: stops/89/73/57 | wait 500: stops/89/73/57
+undefined starts x 195 | pushes right 30, runs 0.3 s, flicks 56 up in 150 ms, waits, slides LEFT 40/70/100/140 px in 120 ms, held 1 s: ms till left is heard
+     wait 0: stops/197/197/197 | wait 34: stops/197/197/197 | wait 85: stops/85/69/53 | wait 150: stops/85/69/53 | wait 250: stops/85/69/53 | wait 500: stops/85/69/53
+undefined starts x 280 | pushes right 30, runs 0.3 s, flicks 56 up in 51 ms, waits, slides LEFT 40/70/100/140 px in 120 ms, held 1 s: ms till left is heard
+     wait 0: stops/187/187/187 | wait 34: stops/187/187/187 | wait 85: stops/91/187/123 | wait 150: stops/91/75/59 | wait 250: stops/91/75/59 | wait 500: stops/91/75/59
+undefined starts x 280 | pushes right 30, runs 0.3 s, flicks 56 up in 85 ms, waits, slides LEFT 40/70/100/140 px in 120 ms, held 1 s: ms till left is heard
+     wait 0: stops/185/185/185 | wait 34: stops/185/185/185 | wait 85: stops/89/73/57 | wait 150: stops/89/73/57 | wait 250: stops/89/73/57 | wait 500: stops/89/73/57
+undefined starts x 280 | pushes right 30, runs 0.3 s, flicks 56 up in 150 ms, waits, slides LEFT 40/70/100/140 px in 120 ms, held 1 s: ms till left is heard
+     wait 0: stops/197/197/197 | wait 34: stops/197/197/197 | wait 85: stops/85/69/53 | wait 150: stops/85/69/53 | wait 250: stops/85/69/53 | wait 500: stops/85/69/53
+######## b2: // the same fingers through the old and the new recogniser: what did a good player have that he no longer gets?
+undefined x 120 push right 30 in 34, run 34 , up 56 in 51, slide left in 34 | wait 0: RUNSON/RUNSON/RUNSON/RUNSON | wait 34: RUNSON/RUNSON/RUNSON/RUNSON | wait 85: stops/stops/43/43 | wait 150: stops/43/43/27 | wait 250: stops/43/
+undefined x 120 push right 30 in 34, run 34 , up 56 in 51, slide left in 120 | wait 0: RUNSON/stops/stops/stops | wait 34: stops/stops/123/107 | wait 85: stops/107/75/59 | wait 150: stops/107/75/59 | wait 250: stops/107/75/59 | wa
+undefined x 120 push right 30 in 34, run 100 , up 56 in 51, slide left in 34 | wait 0: RUNSON/RUNSON/RUNSON/RUNSON | wait 34: RUNSON/RUNSON/RUNSON/RUNSON | wait 85: stops/stops/43/43 | wait 150: stops/43/43/27 | wait 250: stops/43
+undefined x 120 push right 30 in 34, run 100 , up 56 in 51, slide left in 120 | wait 0: RUNSON/stops/stops/stops | wait 34: stops/stops/123/107 | wait 85: stops/107/75/59 | wait 150: stops/107/75/59 | wait 250: stops/107/75/59 | w
+undefined x 195 push right 30 in 34, run 0 , up 56 in 51, slide left in 34 | wait 0: RUNSON/RUNSON/RUNSON/RUNSON | wait 34: RUNSON/RUNSON/RUNSON/RUNSON | wait 85: stops/stops/43/43 | wait 150: stops/43/43/27 | wait 250: stops/43/4
+undefined x 195 push right 30 in 34, run 0 , up 56 in 51, slide left in 120 | wait 0: RUNSON/stops/stops/stops | wait 34: stops/stops/123/107 | wait 85: stops/107/75/59 | wait 150: stops/107/75/59 | wait 250: stops/107/75/59 | wai
+undefined x 195 push right 30 in 34, run 34 , up 56 in 51, slide left in 34 | wait 0: RUNSON/RUNSON/RUNSON/RUNSON | wait 34: RUNSON/RUNSON/RUNSON/RUNSON | wait 85: stops/stops/43/43 | wait 150: stops/43/43/27 | wait 250: stops/43/
+undefined x 195 push right 30 in 34, run 34 , up 56 in 51, slide left in 120 | wait 0: RUNSON/stops/stops/stops | wait 34: stops/stops/123/107 | wait 85: stops/107/75/59 | wait 150: stops/107/75/59 | wait 250: stops/107/75/59 | wa
+undefined x 195 push right 30 in 34, run 100 , up 56 in 51, slide left in 34 | wait 0: RUNSON/RUNSON/RUNSON/RUNSON | wait 34: RUNSON/RUNSON/RUNSON/RUNSON | wait 85: stops/stops/43/43 | wait 150: stops/43/43/27 | wait 250: stops/43
+undefined x 195 push right 30 in 34, run 100 , up 56 in 51, slide left in 120 | wait 0: RUNSON/stops/stops/stops | wait 34: stops/stops/123/107 | wait 85: stops/107/75/59 | wait 150: stops/107/75/59 | wait 250: stops/107/75/59 | w
+undefined x 280 push right 30 in 34, run 0 , up 56 in 51, slide left in 34 | wait 0: RUNSON/RUNSON/RUNSON/RUNSON | wait 34: RUNSON/RUNSON/RUNSON/RUNSON | wait 85: stops/stops/43/43 | wait 150: stops/43/43/27 | wait 250: stops/43/4
+undefined x 280 push right 30 in 34, run 0 , up 56 in 51, slide left in 120 | wait 0: RUNSON/stops/stops/stops | wait 34: stops/stops/123/107 | wait 85: stops/107/75/59 | wait 150: stops/107/75/59 | wait 250: stops/107/75/59 | wai
+undefined x 280 push right 30 in 34, run 34 , up 56 in 51, slide left in 34 | wait 0: RUNSON/RUNSON/RUNSON/RUNSON | wait 34: RUNSON/RUNSON/RUNSON/RUNSON | wait 85: stops/stops/43/43 | wait 150: stops/43/43/27 | wait 250: stops/43/
+undefined x 280 push right 30 in 34, run 34 , up 56 in 51, slide left in 120 | wait 0: RUNSON/stops/stops/stops | wait 34: stops/stops/123/107 | wait 85: stops/107/75/59 | wait 150: stops/107/75/59 | wait 250: stops/107/75/59 | wa
+undefined x 280 push right 30 in 34, run 100 , up 56 in 51, slide left in 34 | wait 0: RUNSON/RUNSON/RUNSON/RUNSON | wait 34: RUNSON/RUNSON/RUNSON/RUNSON | wait 85: stops/stops/43/43 | wait 150: stops/43/43/27 | wait 250: stops/43
+undefined x 280 push right 30 in 34, run 100 , up 56 in 51, slide left in 120 | wait 0: RUNSON/stops/stops/stops | wait 34: stops/stops/123/107 | wait 85: stops/107/75/59 | wait 150: stops/107/75/59 | wait 250: stops/107/75/59 | w
+undefined x 120 push right 30 in 34, run 0 , up 56 in 51, slide left in 34 | wait 0: stops/171/171/171 | wait 34: stops/139/139/139 | wait 85: stops/107/107/107 | wait 150: stops/43/43/27 | wait 250: stops/43/43/27 | wait 400: sto
+undefined x 120 push right 30 in 34, run 0 , up 56 in 51, slide left in 120 | wait 0: stops/187/187/187 | wait 34: stops/187/187/187 | wait 85: stops/107/75/123 | wait 150: stops/107/75/59 | wait 250: stops/107/75/59 | wait 400: s
+undefined x 120 push right 30 in 34, run 34 , up 56 in 51, slide left in 34 | wait 0: stops/171/171/171 | wait 34: stops/139/139/139 | wait 85: stops/107/107/107 | wait 150: stops/43/43/27 | wait 250: stops/43/43/27 | wait 400: st
+undefined x 120 push right 30 in 34, run 34 , up 56 in 51, slide left in 120 | wait 0: stops/187/187/187 | wait 34: stops/187/187/187 | wait 85: stops/107/75/123 | wait 150: stops/107/75/59 | wait 250: stops/107/75/59 | wait 400: 
+undefined x 120 push right 30 in 34, run 100 , up 56 in 51, slide left in 34 | wait 0: stops/171/171/171 | wait 34: stops/139/139/139 | wait 85: stops/107/107/107 | wait 150: stops/43/43/27 | wait 250: stops/43/43/27 | wait 400: s
+undefined x 120 push right 30 in 34, run 100 , up 56 in 51, slide left in 120 | wait 0: stops/187/187/187 | wait 34: stops/187/187/187 | wait 85: stops/107/75/123 | wait 150: stops/107/75/59 | wait 250: stops/107/75/59 | wait 400:
+undefined x 195 push right 30 in 34, run 0 , up 56 in 51, slide left in 34 | wait 0: stops/171/171/171 | wait 34: stops/139/139/139 | wait 85: stops/107/107/107 | wait 150: stops/43/43/27 | wait 250: stops/43/43/27 | wait 400: sto
+undefined x 195 push right 30 in 34, run 0 , up 56 in 51, slide left in 120 | wait 0: stops/187/187/187 | wait 34: stops/187/187/187 | wait 85: stops/107/75/123 | wait 150: stops/107/75/59 | wait 250: stops/107/75/59 | wait 400: s
+undefined x 195 push right 30 in 34, run 34 , up 56 in 51, slide left in 34 | wait 0: stops/171/171/171 | wait 34: stops/139/139/139 | wait 85: stops/107/107/107 | wait 150: stops/43/43/27 | wait 250: stops/43/43/27 | wait 400: st
+undefined x 195 push right 30 in 34, run 34 , up 56 in 51, slide left in 120 | wait 0: stops/187/187/187 | wait 34: stops/187/187/187 | wait 85: stops/107/75/123 | wait 150: stops/107/75/59 | wait 250: stops/107/75/59 | wait 400: 
+undefined x 195 push right 30 in 34, run 100 , up 56 in 51, slide left in 34 | wait 0: stops/171/171/171 | wait 34: stops/139/139/139 | wait 85: stops/107/107/107 | wait 150: stops/43/43/27 | wait 250: stops/43/43/27 | wait 400: s
+undefined x 195 push right 30 in 34, run 100 , up 56 in 51, slide left in 120 | wait 0: stops/187/187/187 | wait 34: stops/187/187/187 | wait 85: stops/107/75/123 | wait 150: stops/107/75/59 | wait 250: stops/107/75/59 | wait 400:
+undefined x 280 push right 30 in 34, run 0 , up 56 in 51, slide left in 34 | wait 0: stops/171/171/171 | wait 34: stops/139/139/139 | wait 85: stops/107/107/107 | wait 150: stops/43/43/27 | wait 250: stops/43/43/27 | wait 400: sto
+undefined x 280 push right 30 in 34, run 0 , up 56 in 51, slide left in 120 | wait 0: stops/187/187/187 | wait 34: stops/187/187/187 | wait 85: stops/107/75/123 | wait 150: stops/107/75/59 | wait 250: stops/107/75/59 | wait 400: s
+undefined x 280 push right 30 in 34, run 34 , up 56 in 51, slide left in 34 | wait 0: stops/171/171/171 | wait 34: stops/139/139/139 | wait 85: stops/107/107/107 | wait 150: stops/43/43/27 | wait 250: stops/43/43/27 | wait 400: st
+undefined x 280 push right 30 in 34, run 34 , up 56 in 51, slide left in 120 | wait 0: stops/187/187/187 | wait 34: stops/187/187/187 | wait 85: stops/107/75/123 | wait 150: stops/107/75/59 | wait 250: stops/107/75/59 | wait 400: 
+undefined x 280 push right 30 in 34, run 100 , up 56 in 51, slide left in 34 | wait 0: stops/171/171/171 | wait 34: stops/139/139/139 | wait 85: stops/107/107/107 | wait 150: stops/43/43/27 | wait 250: stops/43/43/27 | wait 400: s
+undefined x 280 push right 30 in 34, run 100 , up 56 in 51, slide left in 120 | wait 0: stops/187/187/187 | wait 34: stops/187/187/187 | wait 85: stops/107/75/123 | wait 150: stops/107/75/59 | wait 250: stops/107/75/59 | wait 400:
+######## b3: // the same fingers through the old and the new recogniser: what did a good player have that he no longer gets?
+undefined TURN BACK 60/90/120 px, then trembles 0 px every 0 ms: RUNS ON / RUNS ON / RUNS ON
+undefined TURN BACK 60/90/120 px, then trembles 0.5 px every 50 ms: RUNS ON / RUNS ON / RUNS ON
+undefined TURN BACK 60/90/120 px, then trembles 1 px every 50 ms: RUNS ON / RUNS ON / RUNS ON
+undefined TURN BACK 60/90/120 px, then trembles 1 px every 200 ms: RUNS ON / RUNS ON / RUNS ON
+undefined TURN BACK 60/90/120 px, then trembles 2 px every 100 ms: RUNS ON / RUNS ON / RUNS ON
+undefined UP AND OVER, right half, 30/60/90 px, then trembles 0 px every 0 ms: DEAF / DEAF / DEAF
+undefined UP AND OVER, right half, 30/60/90 px, then trembles 1 px every 50 ms: DEAF / DEAF / DEAF
+undefined UP AND OVER, right half, 30/60/90 px, then trembles 2 px every 100 ms: DEAF / DEAF / DEAF
+undefined UP AND OVER, right half, 30/60/90 px, then trembles 4 px every 100 ms: DEAF / DEAF / DEAF
+undefined TURN BACK 60/90/120 px, then trembles 0 px every 0 ms: 155 / 155 / 155
+undefined TURN BACK 60/90/120 px, then trembles 0.5 px every 50 ms: 155 / 155 / 155
+undefined TURN BACK 60/90/120 px, then trembles 1 px every 50 ms: 155 / 155 / 155
+undefined TURN BACK 60/90/120 px, then trembles 1 px every 200 ms: 155 / 155 / 155
+undefined TURN BACK 60/90/120 px, then trembles 2 px every 100 ms: 155 / 155 / 155
+undefined UP AND OVER, right half, 30/60/90 px, then trembles 0 px every 0 ms: 157 / 157 / 157
+undefined UP AND OVER, right half, 30/60/90 px, then trembles 1 px every 50 ms: 157 / 157 / 157
+undefined UP AND OVER, right half, 30/60/90 px, then trembles 2 px every 100 ms: 157 / 157 / 157
+undefined UP AND OVER, right half, 30/60/90 px, then trembles 4 px every 100 ms: 157 / 157 / 157
+######## ab: // the same fingers through the old and the new recogniser: what did a good player have that he no longer gets?
+     100.0 -> 100.0 %  lost 0 won 0 differs 0  side help off stop: lifts, and he stands
+     100.0 -> 100.0 %  lost 0 won 0 differs 0  side help on  stop: lifts, and he stands
+       0.0 ->   0.0 %  lost 0 won 0 differs 0  up   help off holds a run 3 s with a wobbling thumb, no jump, no duck
+       0.0 ->   0.0 %  lost 0 won 0 differs 0  up   help on  holds a run 3 s with a wobbling thumb, no jump, no duck
+       0.0 ->   0.0 %  lost 0 won 0 differs 0  side help off holds a run 3 s with a wobbling thumb, no jump, no duck
+       0.0 ->   0.0 %  lost 0 won 0 differs 0  side help on  holds a run 3 s with a wobbling thumb, no jump, no duck
+     100.0 -> 100.0 %  lost 0 won 0 differs 0  up   help off the free thumb only rests, wobbling, 3 s: nothing happens
+     100.0 -> 100.0 %  lost 0 won 0 differs 0  up   help on  the free thumb only rests, wobbling, 3 s: nothing happens
+      99.9 ->  99.9 %  lost 0 won 0 differs 0  side help off the free thumb only rests, wobbling, 3 s: nothing happens
+     100.0 -> 100.0 %  lost 0 won 0 differs 0  side help on  the free thumb only rests, wobbling, 3 s: nothing happens
+     100.0 -> 100.0 %  lost 0 won 0 differs 0  up   help off the free thumb creeps up 25-45 px slowly while running: no jump
+       4.1 ->   4.1 %  lost 0 won 0 differs 0  up   help on  the free thumb creeps up 25-45 px slowly while running: no jump
+     100.0 -> 100.0 %  lost 0 won 0 differs 0  side help off the free thumb creeps up 25-45 px slowly while running: no jump
+       5.6 ->   5.6 %  lost 0 won 0 differs 0  side help on  the free thumb creeps up 25-45 px slowly while running: no jump
+      86.1 ->  86.1 %  lost 0 won 0 differs 0  up   help off vine: lets go with a quick slanted flick
+      84.8 ->  84.8 %  lost 0 won 0 differs 0  up   help on  vine: lets go with a quick slanted flick
+      89.3 ->  89.3 %  lost 0 won 0 differs 0  side help off vine: lets go with a quick slanted flick
+      86.5 ->  86.5 %  lost 0 won 0 differs 0  side help on  vine: lets go with a quick slanted flick
+      87.9 ->  87.9 %  lost 0 won 0 differs 0  up   help off vine: lets go with a flick after a long rest
+      89.1 ->  89.1 %  lost 0 won 0 differs 0  up   help on  vine: lets go with a flick after a long rest
+      68.8 ->  68.8 %  lost 0 won 0 differs 0  side help off vine: lets go with a flick after a long rest
+      69.5 ->  69.5 %  lost 0 won 0 differs 0  side help on  vine: lets go with a flick after a long rest
+     100.0 -> 100.0 %  lost 0 won 0 differs 0  up   help off vine: climbs up on a slow slide, and stays on
+     100.0 -> 100.0 %  lost 0 won 0 differs 0  up   help on  vine: climbs up on a slow slide, and stays on
+     100.0 -> 100.0 %  lost 0 won 0 differs 0  side help off vine: climbs up on a slow slide, and stays on
+     100.0 -> 100.0 %  lost 0 won 0 differs 0  side help on  vine: climbs up on a slow slide, and stays on
+     100.0 -> 100.0 %  lost 0 won 0 differs 0  up   help off vine: climbs down on a slide
+     100.0 -> 100.0 %  lost 0 won 0 differs 0  up   help on  vine: climbs down on a slide
+     100.0 -> 100.0 %  lost 0 won 0 differs 0  side help off vine: climbs down on a slide
+     100.0 -> 100.0 %  lost 0 won 0 differs 0  side help on  vine: climbs down on a slide
+      97.6 ->  97.6 %  lost 0 won 0 differs 0  up   help off vine: a second thumb flicks slanted to let go while the first holds a climb
+      97.2 ->  97.2 %  lost 0 won 0 differs 0  up   help on  vine: a second thumb flicks slanted to let go while the first holds a climb
+      97.7 ->  97.7 %  lost 0 won 0 differs 0  side help off vine: a second thumb flicks slanted to let go while the first holds a climb
+      97.2 ->  97.2 %  lost 0 won 0 differs 0  side help on  vine: a second thumb flicks slanted to let go while the first holds a climb
+######## ab2: // the same fingers through the old and the new recogniser: what did a good player have that he no longer gets?
+       0.3 ->   0.3 %  lost 0 won 0 differs 0  up   help off stands, left resting; right thumb slides down: ducks and holds
+       0.7 ->   0.7 %  lost 0 won 0 differs 0  up   help on  stands, left resting; right thumb slides down: ducks and holds
+       0.8 ->   0.8 %  lost 0 won 0 differs 0  side help off stands, left resting; right thumb slides down: ducks and holds
+       1.1 ->   1.1 %  lost 0 won 0 differs 0  side help on  stands, left resting; right thumb slides down: ducks and holds
+      93.6 ->  93.6 %  lost 0 won 0 differs 0  up   help off the ducking right thumb comes back up while the left runs: no jump
+      95.1 ->  95.1 %  lost 0 won 0 differs 0  up   help on  the ducking right thumb comes back up while the left runs: no jump
+      92.3 ->  92.3 %  lost 0 won 0 differs 0  side help off the ducking right thumb comes back up while the left runs: no jump
+      91.9 ->  91.9 %  lost 0 won 0 differs 0  side help on  the ducking right thumb comes back up while the left runs: no jump
+      88.8 ->  88.8 %  lost 0 won 0 differs 0  up   help off the only thumb comes back up out of a duck: no jump
+      87.2 ->  87.2 %  lost 0 won 0 differs 0  up   help on  the only thumb comes back up out of a duck: no jump
+      89.2 ->  89.2 %  lost 0 won 0 differs 0  side help off the only thumb comes back up out of a duck: no jump
+      87.5 ->  87.5 %  lost 0 won 0 differs 0  side help on  the only thumb comes back up out of a duck: no jump
+       0.0 ->   0.0 %  lost 0 won 0 differs 0  up   help on  the free thumb shifts its grip up 30-60 px in 150-600 ms, running: no jump
+       0.0 ->   0.0 %  lost 0 won 0 differs 0  side help on  the free thumb shifts its grip up 30-60 px in 150-600 ms, running: no jump
+      97.7 ->  97.7 %  lost 0 won 0 differs 0  up   help on  climb held 4-9 s still, the other lets go with a slanted flick
+      97.6 ->  97.6 %  lost 0 won 0 differs 0  side help off climb held 4-9 s still, the other lets go with a slanted flick
+######## ab3: // the same fingers through the old and the new recogniser: what did a good player have that he no longer gets?
+       0.0 ->   0.0 %  lost 0 won 0 differs 0  side help off out of a duck by a push 60-80 px, slow
+       0.0 ->   0.0 %  lost 0 won 0 differs 0  side help on  out of a duck by a push 60-80 px, slow
+       0.0 ->   0.0 %  lost 0 won 0 differs 0  up   help off out of a duck by a push 85-110 px, slow
+       0.0 ->   0.0 %  lost 0 won 0 differs 0  up   help on  out of a duck by a push 85-110 px, slow
+       0.0 ->   0.0 %  lost 0 won 0 differs 0  side help off out of a duck by a push 85-110 px, slow
+       0.0 ->   0.0 %  lost 0 won 0 differs 0  side help on  out of a duck by a push 85-110 px, slow
+      96.3 ->  96.3 %  lost 0 won 0 differs 0  up   help off out of a duck up and sideways 40-60 px
+      94.3 ->  94.3 %  lost 0 won 0 differs 0  up   help on  out of a duck up and sideways 40-60 px
+      94.5 ->  94.5 %  lost 0 won 0 differs 0  side help off out of a duck up and sideways 40-60 px
+      96.0 ->  96.0 %  lost 0 won 0 differs 0  side help on  out of a duck up and sideways 40-60 px
+       0.0 ->   0.0 %  lost 0 won 0 differs 0  up   help off a slide: runs, dips, pushes on 60-80 the same way
+       0.0 ->   0.0 %  lost 0 won 0 differs 0  up   help on  a slide: runs, dips, pushes on 60-80 the same way
+       0.0 ->   0.0 %  lost 0 won 0 differs 0  side help off a slide: runs, dips, pushes on 60-80 the same way
+       0.0 ->   0.0 %  lost 0 won 0 differs 0  side help on  a slide: runs, dips, pushes on 60-80 the same way
+     100.0 -> 100.0 %  lost 0 won 0 differs 0  up   help off duck held while the thumb drifts sideways 25-55 px in 1-3 s: stays down
+     100.0 -> 100.0 %  lost 0 won 0 differs 0  up   help on  duck held while the thumb drifts sideways 25-55 px in 1-3 s: stays down
+     100.0 -> 100.0 %  lost 0 won 0 differs 0  side help off duck held while the thumb drifts sideways 25-55 px in 1-3 s: stays down
+     100.0 -> 100.0 %  lost 0 won 0 differs 0  side help on  duck held while the thumb drifts sideways 25-55 px in 1-3 s: stays down
+      80.1 ->  80.1 %  lost 0 won 0 differs 0  up   help off the running thumb sinks 50-110 and holds: ducks
+      78.9 ->  78.9 %  lost 0 won 0 differs 0  up   help on  the running thumb sinks 50-110 and holds: ducks
+      82.3 ->  82.3 %  lost 0 won 0 differs 0  side help off the running thumb sinks 50-110 and holds: ducks
+      79.9 ->  79.9 %  lost 0 won 0 differs 0  side help on  the running thumb sinks 50-110 and holds: ducks
+       0.3 ->   0.3 %  lost 0 won 0 differs 0  up   help off the other thumb sinks while one runs: ducks
+       0.3 ->   0.3 %  lost 0 won 0 differs 0  up   help on  the other thumb sinks while one runs: ducks
+       0.1 ->   0.1 %  lost 0 won 0 differs 0  side help off the other thumb sinks while one runs: ducks
+       0.3 ->   0.3 %  lost 0 won 0 differs 0  side help on  the other thumb sinks while one runs: ducks
+     100.0 -> 100.0 %  lost 0 won 0 differs 0  up   help off the free thumb sinks 50-100, comes up slowly (0.45-1.2 s): no jump
+     100.0 -> 100.0 %  lost 0 won 0 differs 0  up   help on  the free thumb sinks 50-100, comes up slowly (0.45-1.2 s): no jump
+     100.0 -> 100.0 %  lost 0 won 0 differs 0  side help off the free thumb sinks 50-100, comes up slowly (0.45-1.2 s): no jump
+     100.0 -> 100.0 %  lost 0 won 0 differs 0  side help on  the free thumb sinks 50-100, comes up slowly (0.45-1.2 s): no jump
+      75.7 ->  75.7 %  lost 0 won 0 differs 0  up   help off the free thumb sinks 50-100, comes up in 120-220 ms: no jump
+      71.2 ->  71.2 %  lost 0 won 0 differs 0  up   help on  the free thumb sinks 50-100, comes up in 120-220 ms: no jump
+      77.1 ->  77.1 %  lost 0 won 0 differs 0  side help off the free thumb sinks 50-100, comes up in 120-220 ms: no jump
+      76.5 ->  76.5 %  lost 0 won 0 differs 0  side help on  the free thumb sinks 50-100, comes up in 120-220 ms: no jump
+######## ab4: // the same fingers through the old and the new recogniser: what did a good player have that he no longer gets?
+     100.0 -> 100.0 %  lost 0 won 0 differs 0  side help off vine: hangs, thumb resting, wobbles 8 px for 3 s: nothing
+     100.0 -> 100.0 %  lost 0 won 0 differs 0  side help on  vine: hangs, thumb resting, wobbles 8 px for 3 s: nothing
+     100.0 -> 100.0 %  lost 0 won 0 differs 0  up   help off vine: hangs, resting thumb rolls 18-30 px sideways in 150-400 ms: nothing
+     100.0 -> 100.0 %  lost 0 won 0 differs 0  up   help on  vine: hangs, resting thumb rolls 18-30 px sideways in 150-400 ms: nothing
+      98.9 ->  98.9 %  lost 0 won 0 differs 0  side help off vine: hangs, resting thumb rolls 18-30 px sideways in 150-400 ms: nothing
+      98.9 ->  98.9 %  lost 0 won 0 differs 0  side help on  vine: hangs, resting thumb rolls 18-30 px sideways in 150-400 ms: nothing
+      67.5 ->  67.5 %  lost 0 won 0 differs 0  up   help off vine: a push 60 px sideways, held: he goes that way
+      68.5 ->  68.5 %  lost 0 won 0 differs 0  up   help on  vine: a push 60 px sideways, held: he goes that way
+      79.2 ->  79.2 %  lost 0 won 0 differs 0  side help off vine: a push 60 px sideways, held: he goes that way
+      83.2 ->  83.2 %  lost 0 won 0 differs 0  side help on  vine: a push 60 px sideways, held: he goes that way
+      87.1 ->  87.1 %  lost 0 won 0 differs 0  up   help off vine: leap off by a quick flick up and over
+      90.0 ->  90.0 %  lost 0 won 0 differs 0  up   help on  vine: leap off by a quick flick up and over
+      93.7 ->  93.7 %  lost 0 won 0 differs 0  side help off vine: leap off by a quick flick up and over
+      90.7 ->  90.7 %  lost 0 won 0 differs 0  side help on  vine: leap off by a quick flick up and over
+      51.9 ->  51.9 %  lost 0 won 0 differs 0  up   help off vine: leap by a flat flick, 60-75 degrees over
+      50.8 ->  50.8 %  lost 0 won 0 differs 0  up   help on  vine: leap by a flat flick, 60-75 degrees over
+      52.4 ->  52.4 %  lost 0 won 0 differs 0  side help off vine: leap by a flat flick, 60-75 degrees over
+      54.1 ->  54.1 %  lost 0 won 0 differs 0  side help on  vine: leap by a flat flick, 60-75 degrees over
+      89.7 ->  89.7 %  lost 0 won 0 differs 0  up   help off vine: climbing, the same thumb flicks up and over to leap
+      87.5 ->  87.5 %  lost 0 won 0 differs 0  up   help on  vine: climbing, the same thumb flicks up and over to leap
+      67.3 ->  67.3 %  lost 0 won 0 differs 0  side help off vine: climbing, the same thumb flicks up and over to leap
+      71.6 ->  71.6 %  lost 0 won 0 differs 0  side help on  vine: climbing, the same thumb flicks up and over to leap
+      65.5 ->  65.5 %  lost 0 won 0 differs 0  up   help off rope: a push 60 px sideways
+      67.2 ->  67.2 %  lost 0 won 0 differs 0  up   help on  rope: a push 60 px sideways
+      80.1 ->  80.1 %  lost 0 won 0 differs 0  side help off rope: a push 60 px sideways
+      79.9 ->  79.9 %  lost 0 won 0 differs 0  side help on  rope: a push 60 px sideways
+     100.0 -> 100.0 %  lost 0 won 0 differs 0  up   help off net: slides any way climbs (side 60)
+     100.0 -> 100.0 %  lost 0 won 0 differs 0  up   help on  net: slides any way climbs (side 60)
+     100.0 -> 100.0 %  lost 0 won 0 differs 0  side help off net: slides any way climbs (side 60)
+     100.0 -> 100.0 %  lost 0 won 0 differs 0  side help on  net: slides any way climbs (side 60)
+     100.0 -> 100.0 %  lost 0 won 0 differs 0  up   help off grabs a vine in mid-air with the steering thumb still pushed right 40-60, held 2 s: stays on it
+     100.0 -> 100.0 %  lost 0 won 0 differs 0  up   help on  grabs a vine in mid-air with the steering thumb still pushed right 40-60, held 2 s: stays on it
+     100.0 -> 100.0 %  lost 0 won 0 differs 0  side help off grabs a vine in mid-air with the steering thumb still pushed right 40-60, held 2 s: stays on it
+     100.0 -> 100.0 %  lost 0 won 0 differs 0  side help on  grabs a vine in mid-air with the steering thumb still pushed right 40-60, held 2 s: stays on it
+######## ab5: // the same fingers through the old and the new recogniser: what did a good player have that he no longer gets?
+      39.2 ->  39.2 %  lost 0 won 0 differs 78  up   help off lazy flick (150-320 ms, 50-90 px) of the right, stays; the left comes down in it and pushes right: one jump, and he runs
+      39.5 ->  39.5 %  lost 0 won 0 differs 77  up   help on  lazy flick (150-320 ms, 50-90 px) of the right, stays; the left comes down in it and pushes right: one jump, and he runs
+      42.5 ->  42.5 %  lost 0 won 0 differs 85  side help off lazy flick (150-320 ms, 50-90 px) of the right, stays; the left comes down in it and pushes right: one jump, and he runs
+      38.7 ->  38.7 %  lost 0 won 0 differs 65  side help on  lazy flick (150-320 ms, 50-90 px) of the right, stays; the left comes down in it and pushes right: one jump, and he runs
+      97.2 ->  97.7 %  lost 0 won 4 differs 150  up   help off the same, the left comes 30-200 ms after the flick
+      97.2 ->  97.7 %  lost 0 won 4 differs 160  up   help on  the same, the left comes 30-200 ms after the flick
+      96.1 ->  96.8 %  lost 0 won 5 differs 149  side help off the same, the left comes 30-200 ms after the flick
+      98.0 ->  98.4 %  lost 0 won 3 differs 136  side help on  the same, the left comes 30-200 ms after the flick
+     100.0 -> 100.0 %  lost 0 won 0 differs 0  up   help off the other way round: left flicks lazily, right comes and taps: one jump, one punch
+     100.0 -> 100.0 %  lost 0 won 0 differs 0  up   help on  the other way round: left flicks lazily, right comes and taps: one jump, one punch
+     100.0 -> 100.0 %  lost 0 won 0 differs 0  side help off the other way round: left flicks lazily, right comes and taps: one jump, one punch
+     100.0 -> 100.0 %  lost 0 won 0 differs 0  side help on  the other way round: left flicks lazily, right comes and taps: one jump, one punch
+     100.0 -> 100.0 %  lost 0 won 0 differs 0  up   help off right creeps up 25-45 slowly, the left comes to steer: runs, no jump
+     100.0 -> 100.0 %  lost 0 won 0 differs 0  up   help on  right creeps up 25-45 slowly, the left comes to steer: runs, no jump
+     100.0 -> 100.0 %  lost 0 won 0 differs 0  side help off right creeps up 25-45 slowly, the left comes to steer: runs, no jump
+     100.0 -> 100.0 %  lost 0 won 0 differs 0  side help on  right creeps up 25-45 slowly, the left comes to steer: runs, no jump
+     100.0 -> 100.0 %  lost 0 won 0 differs 0  up   help off right rests, left comes to steer: no jump
+     100.0 -> 100.0 %  lost 0 won 0 differs 0  up   help on  right rests, left comes to steer: no jump
+      99.9 ->  99.9 %  lost 0 won 0 differs 0  side help off right rests, left comes to steer: no jump
+      99.9 ->  99.9 %  lost 0 won 0 differs 0  side help on  right rests, left comes to steer: no jump
+      98.8 ->  98.8 %  lost 0 won 0 differs 0  up   help off right steers, left comes and flicks quickly: jump, runs on
+     100.0 -> 100.0 %  lost 0 won 0 differs 0  up   help on  right steers, left comes and flicks quickly: jump, runs on
+      98.9 ->  98.9 %  lost 0 won 0 differs 0  side help off right steers, left comes and flicks quickly: jump, runs on
+     100.0 -> 100.0 %  lost 0 won 0 differs 0  side help on  right steers, left comes and flicks quickly: jump, runs on
+######## lazy2: // the same fingers through the old and the new recogniser: what did a good player have that he no longer gets?
+stays  aa0ab20bf | the left thumb: alone  | jump at ms: 60px/80ms 224  60px/120ms 224  60px/160ms 224  60px/200ms 224  60px/250ms 224  60px/320ms 240  80px/200ms 224  80px/300ms 224  45px/120ms 224  45px/200ms 224
+stays  aa0ab20bf | the left thumb: before | jump at ms: 60px/80ms 96  60px/120ms 112  60px/160ms -  60px/200ms -  60px/250ms -  60px/320ms -  80px/200ms 240  80px/300ms -  45px/120ms -  45px/200ms -
+stays  aa0ab20bf | the left thumb: middle | jump at ms: 60px/80ms 96  60px/120ms 112  60px/160ms -  60px/200ms -  60px/250ms -  60px/320ms -  80px/200ms 144  80px/300ms -  45px/120ms -  45px/200ms -
+stays  aa0ab20bf | the left thumb: after  | jump at ms: 60px/80ms 176  60px/120ms 224  60px/160ms 224  60px/200ms 224  60px/250ms 224  60px/320ms 240  80px/200ms 224  80px/300ms 224  45px/120ms -  45px/200ms 224
+stays  e23be3af5 | the left thumb: alone  | jump at ms: 60px/80ms 96  60px/120ms 112  60px/160ms 224  60px/200ms 224  60px/250ms 224  60px/320ms 240  80px/200ms 224  80px/300ms 224  45px/120ms 224  45px/200ms 224
+stays  e23be3af5 | the left thumb: before | jump at ms: 60px/80ms 96  60px/120ms 112  60px/160ms -  60px/200ms -  60px/250ms -  60px/320ms -  80px/200ms 240  80px/300ms -  45px/120ms -  45px/200ms -
+stays  e23be3af5 | the left thumb: middle | jump at ms: 60px/80ms 96  60px/120ms 112  60px/160ms -  60px/200ms -  60px/250ms -  60px/320ms -  80px/200ms 144  80px/300ms -  45px/120ms -  45px/200ms -
+stays  e23be3af5 | the left thumb: after  | jump at ms: 60px/80ms 96  60px/120ms 112  60px/160ms 224  60px/200ms 224  60px/250ms 224  60px/320ms 240  80px/200ms 224  80px/300ms 224  45px/120ms -  45px/200ms 224
+lifts  aa0ab20bf | the left thumb: alone  | jump at ms: 60px/80ms 128  60px/120ms 176  60px/160ms 208  60px/200ms 224  60px/250ms 224  60px/320ms 240  80px/200ms 224  80px/300ms 224  45px/120ms 176  45px/200ms 224
+lifts  aa0ab20bf | the left thumb: before | jump at ms: 60px/80ms 96  60px/120ms 112  60px/160ms 208  60px/200ms -  60px/250ms -  60px/320ms -  80px/200ms 240  80px/300ms -  45px/120ms 176  45px/200ms -
+lifts  aa0ab20bf | the left thumb: middle | jump at ms: 60px/80ms 96  60px/120ms 112  60px/160ms 224  60px/200ms -  60px/250ms -  60px/320ms -  80px/200ms 144  80px/300ms -  45px/120ms 192  45px/200ms -
+lifts  aa0ab20bf | the left thumb: after  | jump at ms: 60px/80ms 128  60px/120ms 176  60px/160ms 208  60px/200ms 224  60px/250ms 224  60px/320ms 240  80px/200ms 224  80px/300ms 224  45px/120ms 176  45px/200ms 224
+lifts  e23be3af5 | the left thumb: alone  | jump at ms: 60px/80ms 96  60px/120ms 112  60px/160ms 208  60px/200ms 224  60px/250ms 224  60px/320ms 240  80px/200ms 224  80px/300ms 224  45px/120ms 176  45px/200ms 224
+lifts  e23be3af5 | the left thumb: before | jump at ms: 60px/80ms 96  60px/120ms 112  60px/160ms 208  60px/200ms -  60px/250ms -  60px/320ms -  80px/200ms 240  80px/300ms -  45px/120ms 176  45px/200ms -
+lifts  e23be3af5 | the left thumb: middle | jump at ms: 60px/80ms 96  60px/120ms 112  60px/160ms 224  60px/200ms -  60px/250ms -  60px/320ms -  80px/200ms 144  80px/300ms -  45px/120ms 192  45px/200ms -
+lifts  e23be3af5 | the left thumb: after  | jump at ms: 60px/80ms 96  60px/120ms 112  60px/160ms 208  60px/200ms 224  60px/250ms 224  60px/320ms 240  80px/200ms 224  80px/300ms 224  45px/120ms 176  45px/200ms 224
