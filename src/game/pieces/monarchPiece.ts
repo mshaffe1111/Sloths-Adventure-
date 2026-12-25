@@ -58,7 +58,7 @@ export class MonarchPiece implements StagePiece {
   private say(text: string, secs: number) { this.word = { text, left: secs, t: 0 }; }
   step(dt: number, host: PieceHost) {
     // (Dot's first line is read before any lid goes down: till then no thumb on the glass is as good as one)
-    const m = this.m, p = host.player, G = host.glass?.(), first = !this.row.from && this.age < 4.4, thumb = !!G?.on || first;
+    const m = this.m, p = host.player, G = host.glass?.(), first = !this.row.from && this.age < 4.4, /* (nor over her page: the words leave first, while she is still far) */ words = !!this.page && (m.mode === 'leaves' || m.mode === 'waits' || (m.mode === 'comes' && !m.up)), thumb = !!G?.on || first || words;
     if (first) this.age += dt;
     if (this.row.from && !this.told.whisper) { this.told = { whisper: true, now: true }; this.shuts = this.woke = true; host.flagAt?.(this.row.start, this.row.floor); m.spared = true; } // (only round one teaches)
     if (!this.told.whisper && this.age > 0.7) { this.told.whisper = true; this.say(DOT_SAYS.whisper, 3.5); host.flagAt?.(this.row.start, this.row.floor); }

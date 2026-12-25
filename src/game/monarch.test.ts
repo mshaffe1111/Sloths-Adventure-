@@ -150,3 +150,11 @@ test('round two: the flower never says "Let go." to who dares, however long he h
   let long = 0, last = 0, hung = 0; monarchTwo({ at: 9, late: 0 }, 'normal', 40, (_t, _m, _p, D) => { if (D.hangs && D.world === 'awake') { hung += 1 / 30; long = Math.max(long, hung); last = Math.max(last, D.hangs.t); } else hung = 0; });
   assert.ok(long > 6 && last < 6, `${long} ${last}`);
 });
+test('no lid goes down over a line that is still to be read: Dot\'s first, and each page', () => {
+  const t = monarchToy(), q = t.q as unknown as { page: object | null; word: { text: string } | null; lids: number; m: Monarch }; glass(t, false);
+  let read = 0; for (let i = 0; i < 30 * 4; i++) { t.sim.frame({}); if (q.word?.text === DOT_SAYS.whisper) { read++; assert.ok(q.lids === 0); } }
+  assert.ok(read > 60);
+  q.m.mode = 'leaves'; q.m.t = 0; q.m.off = 0; q.page = { i: 0, left: 1.6, x: t.sim.p.x, y: t.sim.p.y - 200, side: 1 };
+  let stood = 0; while (q.page) { stood++; assert.ok(q.lids < 0.05 && !['stands', 'carries'].includes(q.m.mode)); t.sim.frame({}); }
+  assert.ok(stood > 40); t.run(1); assert.ok(q.lids > 0.4);
+});
