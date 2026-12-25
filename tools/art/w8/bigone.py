@@ -1,4 +1,5 @@
-"""8-9's last picture ($0): the enormous one who lands above, out of DIRECT-62's Night-Wing Monarch (8-10: src/assets/w8/monarch.webp + .json there), put together as monarchArt.ts does (her): hanging, both wings
+"""(bigone.webp is made by reference/art/w8-bigone/folded.py since 12-25: wrapped in her wings. This one still makes her eye and his lids; run it, then that one.)
+8-9's last picture ($0): the enormous one who lands above, out of DIRECT-62's Night-Wing Monarch (8-10: src/assets/w8/monarch.webp + .json there), put together as monarchArt.ts does (her): hanging, both wings
 spread; then dark: 8-10 is where he meets her, here she is a guess (the lead, 12-25), so nothing of her is told but her outline, wings and ears, with a breath of night light along its upper side. Her eyes are not in it: they open in the game.
      python3 tools/art/w8/bigone.py <monarch.webp> <monarch.json>   -> src/assets/w8/bigone.webp (her feet at x 350, y 20), bigone-eye.webp, lidfur.webp"""
 import sys, json, math; import numpy as np; from PIL import Image, ImageFilter
