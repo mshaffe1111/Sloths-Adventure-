@@ -7,6 +7,8 @@ import { BELLY } from '../stick.ts';
 import type { DirectLayout, Floor, Setting } from './lay.ts';
 
 export const BOUNCE_TOY = '9-91';
+/** the same in its paint (ART-W6; pepperPaintLayout): a number of its own, so the gray one stays gray */
+export const PEPPER_PAINT_TOY = '9-92';
 const Y = 900;
 const f = (x0: number, x1: number, up = 0): Floor => ({ x0, x1, y: Y - up, style: 'moss_stone' }), thin = (x0: number, x1: number, up: number): Floor => ({ x0, x1, y: Y - up, style: 'moss_stone', thin: 24 });
 export function bounceToyLayout(_s: Setting): DirectLayout {
@@ -49,3 +51,5 @@ export function pepperLayout(_s: Setting): DirectLayout {
     ],
   };
 }
+/** ... and in World 9's paint: the pink dawn, its black columns, ART-W6's stick, trees and hot plates (w9Paint.ts) */
+export const pepperPaintLayout = (s: Setting): DirectLayout => { const { gray: _gray, ...l } = pepperLayout(s); return { ...l, lean: true as const }; };

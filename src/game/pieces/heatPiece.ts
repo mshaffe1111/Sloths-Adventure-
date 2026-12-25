@@ -3,6 +3,7 @@
  * hot he is, slows him, sits him down, and lets him go the moment something cool has him. It never hurts him, and names no stage. `log`: what happened to him and when, for the tests.
  */
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
+import { inW9, wearW9 } from '../w9Paint.ts';
 import { sound } from '../audio.ts';
 import { HEAT, HEAT_MOMENTS, coolFloors, coolX, inCool, nextCool, type HeatDoor, newHeatRun, onHot, paceOf, stepHeat, type CoolRow, type HeatEvent, type HeatRun, type HotRow } from '../heatGround.ts';
 import { askHeat, drawCool, drawHot, drawHotHim, drawPatch, drawShimmer, drawSteam, hotFoot, warmHeat } from '../heatArt.ts';
@@ -90,4 +91,6 @@ export class HeatPiece implements StagePiece, HeatDoor {
   }
   drawHero(ctx: CanvasRenderingContext2D, host: PieceHost): boolean { return drawHotHim(ctx, host.player, this.run, this.hot, host.t); }
 }
-export const HEAT_PIECE: PieceKind = { id: 'heat', start: (stage) => (stage.hotGround ? new HeatPiece(stage.hotGround, stage.coolPlaces ?? [], coolFloors(stage.hotGround, stage.platforms.filter((q) => q.width > 0).map((q) => ({ x0: q.x, x1: q.x + q.width, y: q.y })))) : null) };
+/** (its pictures are asked for as the stage begins) */
+const dresses = (paint: boolean) => { wearW9(paint); inW9('ground'); return true; };
+export const HEAT_PIECE: PieceKind = { id: 'heat', start: (stage) => (stage.hotGround && dresses(!stage.gray) ? new HeatPiece(stage.hotGround, stage.coolPlaces ?? [], coolFloors(stage.hotGround, stage.platforms.filter((q) => q.width > 0).map((q) => ({ x0: q.x, x1: q.x + q.width, y: q.y })))) : null) };
