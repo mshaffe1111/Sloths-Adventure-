@@ -47,14 +47,16 @@ let baked: { key: string; q: HTMLCanvasElement; x: number; y: number; w: number;
 /** the view has left the picture there is of it: drawn under the card before the camera stood where it stands in play, the tree lay in a black frame for the whole level (8-8, 12-25) */
 export const outOfRoom = (b: { x: number; y: number; w: number; h: number }, v: View): boolean => v.x < b.x || v.y < b.y || v.x + v.w > b.x + b.w || v.y + v.h > b.y + b.h;
 function room(c: C, v: View, l: number, wide: number, F: number, top: number, leaves: number, rest: number, over: number, more: (c: C) => void) {
+  // (where the picture is hardly wider than the tree, upright, the tree is as wide as the picture: a bright blue strip of sky down each side was a gap, not a sky. DIRECT-57, 12-25)
+  const slim = (gap: number) => (gap > 0 && gap < 48 ? gap + 44 : 0), more1 = slim(l - SIDE - v.x), more2 = slim(v.x + v.w - l - wide - SIDE);
   const m = c.getTransform(), key = [l, F, v.w, v.h, m.a, c.canvas.width].map((q) => Math.round(q * 100)).join();
-  if (baked?.key !== key || outOfRoom(baked, v)) { const x = v.x - 40, y = rest - 40 - over, w = v.w + 80, h = v.h + 80 + over, [q, d] = canvas(w * m.a, h * m.d); d.imageSmoothingQuality = 'high'; d.setTransform(m.a, 0, 0, m.d, -x * m.a, -y * m.d); still(d, x, y, w, h, l, wide, F, top, leaves); more(d); baked = { key, q, x, y, w, h }; }
+  if (baked?.key !== key || outOfRoom(baked, v)) { const x = v.x - 40, y = rest - 40 - over, w = v.w + 80, h = v.h + 80 + over, [q, d] = canvas(w * m.a, h * m.d); d.imageSmoothingQuality = 'high'; d.setTransform(m.a, 0, 0, m.d, -x * m.a, -y * m.d); still(d, x, y, w, h, l, wide, F, top, leaves, more1, more2); more(d); baked = { key, q, x, y, w, h }; }
   c.save(); c.setTransform(1, 0, 0, 1, Math.round(baked.x * m.a + m.e), Math.round(baked.y * m.d + m.f)); c.drawImage(baked.q, 0, 0); c.restore();
 }
 /** (another tree: that picture is done with) */
 export function dropTreeRoom(): void { baked = null; }
 const SIDE = TREE.side;
-function still(c: C, x0: number, y0: number, w: number, h: number, l: number, wide: number, F: number, top: number, leaves: number) {
+function still(c: C, x0: number, y0: number, w: number, h: number, l: number, wide: number, F: number, top: number, leaves: number, more1: number, more2: number) {
   const far = pics[1]!, R = l + wide, k = Math.max(w * 1.2 / far.naturalWidth, h / far.naturalHeight), W = far.naturalWidth * k, lo = Math.min(y0, top - 420);
   c.drawImage(far, x0 - Math.max(0, Math.min(W - w, W * 0.71 - w * 0.88)), y0, W, far.naturalHeight * k);
   const w0 = (wide + 8) / 3, h0 = w0 * 292 / 218; for (let q = 0; q < 3; q++) for (let n = Math.floor(lo / h0); n * h0 < F; n++) { c.save(); c.translate(l - 4 + (q & 1 ? (q + 1) * w0 : q * w0), (n & 1 ? n + 1 : n) * h0); c.scale(q & 1 ? -1 : 1, n & 1 ? -1 : 1); lay(c, 'trunk', -0.3, -0.4, w0 + 0.6, h0 + 0.8); c.restore(); } c.fillStyle = 'rgba(6,10,33,.86)'; c.fillRect(l - 6, lo, wide + 12, F - lo);
@@ -62,7 +64,7 @@ function still(c: C, x0: number, y0: number, w: number, h: number, l: number, wi
   const E = Math.max(0, y0 + h - F), T = 512; c.save(); c.beginPath(); c.rect(x0, F + 14, w, E); c.clip(); for (let X = Math.floor(x0 / T) * T; X < x0 + w; X += T) for (let Y = Math.floor((F + 14) / T) * T; Y < F + 14 + E; Y += T) { const fx = Math.round(X / T) & 1, fy = Math.round(Y / T) & 1; c.save(); c.translate(X + (fx ? T : 0), Y + (fy ? T : 0)); c.scale(fx ? -1 : 1, fy ? -1 : 1); lay(c, 'fill', -0.3, -0.3, T + 0.6, T + 0.6); c.restore(); }
   const g = c.createLinearGradient(0, F, 0, F + 420); g.addColorStop(0, 'rgba(7,11,32,.62)'); g.addColorStop(0.35, 'rgba(5,8,26,.86)'); g.addColorStop(1, 'rgba(3,5,17,.96)'); c.fillStyle = g; c.fillRect(x0, F + 14, w, E);
   if (E > 90) { const m = l + wide / 2, rw = wide + 2 * SIDE + 150, rh = rw * 269 / 600; c.globalAlpha = 0.4; for (const e of [-1, 1]) { c.save(); c.translate(m + e * wide * 0.36, F + 24); c.scale(e * 0.62, 0.78); lay(c, 'roots', -rw / 2, 0, rw, rh); c.restore(); } c.globalAlpha = 1; lay(c, 'roots', m - rw / 2, F - 6, rw, rh * 1.12); } c.restore();
-  for (const left of [true, false]) { const fh = 116 * 1.55; c.drawImage(rim(left, F - lo, SIDE), left ? l - SIDE : R, lo, SIDE, F - lo); c.drawImage(foot(left), left ? l - SIDE - 34 : R + SIDE + 34 - 96, F - fh + 4, 96, fh); }
+  for (const left of [true, false]) { const fh = 116 * 1.55; const e = left ? more1 : more2; c.drawImage(rim(left, F - lo, SIDE), left ? l - SIDE - e : R, lo, SIDE + e, F - lo); c.drawImage(foot(left), left ? l - SIDE - 34 : R + SIDE + 34 - 96, F - fh + 4, 96, fh); }
   const nw = wide + 420, nh = nw * 606 / 1700, part = 1640 / 2460; for (let n = 0; leaves - n * nh * 0.3 > lo; n++) { c.save(); c.translate(0, leaves - n * nh * 0.3); c.scale(n & 1 ? -1 : 1, -1); lay(c, 'near', n & 1 ? -(l - 210) - nw : l - 210, 0, nw, nh, (n % 3) * 380 * part, 0, 1700 * part, 404); c.restore(); }
   for (let X = Math.floor(x0 / 370) * 370; X < x0 + w; X += 370) lay(c, 'lip', X, F - 49 * 0.37, 371, 160 * 0.37);
 }
@@ -94,7 +96,14 @@ export function paintPup(c: C, x: number, y: number, L: number, f: number, turn 
 const small = (c: C, x: number, y: number, t: number) => { c.save(); c.translate(x, y); c.scale(0.55, 0.55); cap(c, 0, 0, 11, CAP, t * 0.3, 0.35); c.restore(); };
 function nest(c: C, t: number, roll: (k: number) => number, pup: { q: number; d: number } | null, worn: { leaf?: boolean; cap?: boolean; feather?: boolean } | null) {
   lay(c, 'nest', -156 * NK, -30, 312 * NK, 187 * NK); NEST7.forEach(([n, x, y, h, a, f], i) => { const [, , w0, h0] = AT[n], q = roll(i), w = w0 * h / h0; c.save(); c.translate(x * 0.8 + q * 7, y + Math.sin(t * 1.7 + i) * 0.7); c.rotate(a + q * 0.12); c.scale(f ? -1 : 1, 1); lay(c, n, -w / 2, -h, w, h); c.restore(); });
-  if (pup) { if (worn?.feather) feather(c, 9 + pup.q, -4 + pup.d, 0.35); paintPup(c, pup.q, 13 + pup.d, 50, 1); if (worn?.cap) small(c, 13 + pup.q, -9 + pup.d, t); } lay(c, 'nestF', -156 * NK, -30, 312 * NK, 187 * NK); if (pup && worn?.leaf) leaf(c, 0, 20, 0.05, 0.9);
+  if (pup) { if (worn?.feather) feather(c, 9 + pup.q, -4 + pup.d, 0.35); paintPup(c, pup.q, 13 + pup.d, 50, 1); if (worn?.cap) small(c, 13 + pup.q, -9 + pup.d, t); } lay(c, 'nestF', -156 * NK, -30, 312 * NK, 187 * NK); if (pup && worn?.leaf) bigLeaf(c, pup.q * 0.6, 3 + pup.d * 0.5, 0.06, 1.05);
+}
+/** A LEAF AS LARGE AS SHE IS, of the same green as every blanket in the tree: with the little one it had been taken for a green patch of her back (DIRECT-57, 12-25). Its middle at (x, y), its stalk to the left */
+export function bigLeaf(c: C, x: number, y: number, turn: number, k = 1, f = 1): void {
+  const shape = (o: number) => { c.beginPath(); c.moveTo(-22 - o, 1); c.quadraticCurveTo(-17 - o * 0.6, -15 - o, 2, -14 - o); c.quadraticCurveTo(17, -12 - o, 27 + o * 1.6, 3); c.quadraticCurveTo(13, 14 + o, -3, 13 + o); c.quadraticCurveTo(-17 - o * 0.6, 12 + o, -22 - o, 1); c.closePath(); };
+  c.save(); c.translate(x, y); c.scale(f * k, k); c.rotate(turn); c.lineCap = 'round'; c.strokeStyle = '#1a1520'; c.lineWidth = 5.4; c.beginPath(); c.moveTo(-20, 1); c.quadraticCurveTo(-27, -1, -31, -7); c.stroke(); c.fillStyle = '#1a1520'; shape(1.8); c.fill(); c.strokeStyle = '#a9cf8c'; c.lineWidth = 2.4;
+  c.beginPath(); c.moveTo(-20, 1); c.quadraticCurveTo(-27, -1, -31, -7); c.stroke(); const g = c.createLinearGradient(0, -14, 0, 13); g.addColorStop(0, '#97c981'); g.addColorStop(0.5, '#6fa862'); g.addColorStop(1, '#3a704e'); c.fillStyle = g; shape(0); c.fill();
+  c.strokeStyle = '#d3efb4'; c.lineWidth = 2; c.beginPath(); c.moveTo(-21, 1); c.quadraticCurveTo(2, -3, 25, 3); c.stroke(); c.strokeStyle = '#a9d592'; c.lineWidth = 1.5; c.beginPath(); for (const [a, b] of [[-10, 1], [1, 4], [12, 5]] as const) { c.moveTo(a, -0.6); c.lineTo(a + b, -9.6 + Math.abs(a) * 0.12); c.moveTo(a, 0); c.lineTo(a + b, 9 - Math.abs(a) * 0.1); } c.stroke(); c.restore();
 }
 const hang = (c: C, high: number) => { twine(c, 0, -high, -48, 11); for (const s of [-1, 1]) { c.save(); c.translate(0, -50); c.rotate(-s * 0.78); twine(c, 0, 0, 62, 8); c.restore(); } };
 /** her tail along under the shelf, as far as a knock is heard there; bristling, when it is */
@@ -109,7 +118,7 @@ export function paintNightTree(c: C, t: NightTree, v: View, time: number, him: {
   t.hollows.forEach((h, i) => {
     const m = h.x + h.end * 27, his = t.calm >= 0 && h.full === null, told = Math.min(1, h.glow * 3), room1 = t.breathes(h, him), lit = his ? 1 : told || (room1 ? 0.32 + 0.22 * Math.sin(time * 2.6) : 0), shake = h.knock >= 0 ? Math.sin(h.knock * 60) * 4 * (1 - h.knock / 0.6) : 0, d = -h.end as -1 | 1; light(c, m, h.y, 55, 80, lit, clip);
     const on = !!r.next && t.calm >= 0 && (h.full === null || h.full === HIS), who = h.full !== null && h.full >= 0 ? t.beasts[h.full] : null, comes = t.beasts.find((b) => b.mode === 'home' && b.t < TREE.eyes && t.hollows[b.hollow] === h);
-    c.save(); c.beginPath(); c.rect(clip[0], h.y - 130, clip[1] - clip[0], 137); c.clip();
+    c.save(); c.beginPath(); c.rect(clip[0] - 14, h.y - 130, clip[1] - clip[0] + 28, 137); c.clip(); // (a nightcap's bobble may lie over the bark's edge: it was cut off there)
     if (on) { c.save(); c.translate(m, h.y); c.scale(0.8, 0.82); c.translate(-m, -h.y); wayUp(c, h); c.restore(); }
     else if (comes && h.full === null) { const u = Math.min(1, (TREE.eyes - comes.t) * 6), blink = comes.stays ? Math.max(0, Math.min(1, (comes.t - 0.15) / 0.7)) : comes.t > 0.35 && comes.t < 0.45 ? 0 : 1; if (u > 0.2) { c.save(); c.beginPath(); c.ellipse(m, h.y - 38, 27, 38, 0, 0, Math.PI * 2); c.clip(); c.translate(m, h.y + 34 - 34 * u); c.scale(d * 0.86, 0.86); head(c, WHO[comes.kind], { open: blink, x: 0.7, hat: capOf(t, t.beasts.indexOf(comes)), time }); c.restore(); } }
     else if (who) { const pal = t.beasts[who.twin], two = pal?.mode === 'bed' && t.hollows[pal.hollow] === h, sly = r.sly === h.full && t.sly?.phase === 'eye' ? t.sly : null; c.translate(m + shake, h.y + 3); inBed(c, who.kind, d, { time, seed: i * 1.7, hat: capOf(t, h.full!), ears: stirs(t, h, him) || !!sly, one: sly ? Math.min(1, sly.t * 7) : h.eye > 0 ? 0.8 : undefined, big: sly ? 1 : 0, look: sly ? (sly.t < 1.1 ? Math.sin(sly.t * 7.5) : Math.sign(him.x - m) * d) : 0.8, deaf: t.deaf(h) || h.leaf > 0, behind: two ? { kind: pal!.kind, hat: capOf(t, h.full!) } : undefined }); }
@@ -135,16 +144,24 @@ function logAt(c: C, t: NightTree, x: number, w: number, F: number, y: number, t
 // ---------------------------------------------------------------- the three doors
 const clamp = (v: number, a = 0, b = 1) => Math.max(a, Math.min(b, v)), upOf = (s: Sleeper, wait = 0) => (s.up >= 0 ? clamp((s.up - wait) / 0.16) : s.lies >= 0 ? 1 - clamp((s.lies - 0.35) / 0.3) : 0), yawnOf = (s: Sleeper) => (s.lies >= 0 ? Math.sin(Math.PI * clamp(s.lies / 0.55)) : 0);
 /** one who sleeps on the floor of its door, `x` from the door's middle: an ear (her head comes up a little), an eye, and up she sits */
-function behind(c: C, s: Sleeper, x: number, time: number, look: number, wait: number, hat: boolean, high: number) {
-  const who = WHO[s.kind], up = upOf(s, wait), yawn = yawnOf(s), d = look < 0 ? -1 : 1, br = Math.sin(time * 1.9 + x) * (s.ear > 0.5 || up ? 0.2 : 1), joke = s.up >= 0 && !hat ? Math.min(2, s.times - 1) : -1, k = hat ? 0.92 : 1.06, y = -25 - high - br - up * (who === 'm' ? 13 : 20) - s.ear * 6 * (1 - up), sits = up > 0.5 && s.up >= 0;
-  if (up > 0.05) { c.save(); c.translate(x, 6 + (1 - up) * 34); c.scale(d, 1); if (who === 'm') put(c, 'm-torso', 1.12); else { c.translate(-9, 0); put(c, 'c-sit', 1); } c.restore(); }
+function behind(c: C, s: Sleeper, x: number, time: number, look: number, wait: number, hat: boolean, high: number, two = false) {
+  const who = WHO[s.kind], up = upOf(s, wait), yawn = yawnOf(s), d = look < 0 ? -1 : 1, br = Math.sin(time * 1.9 + x) * (s.ear > 0.5 || up ? 0.2 : 1), joke = s.up >= 0 && !hat ? Math.min(2, s.times - 1) : -1, k = two ? (hat ? 0.86 : 0.9) : 1.06, y = -25 - high - br - up * (who === 'm' ? 13 : 20) - s.ear * 6 * (1 - up), sits = up > 0.5 && s.up >= 0;
+  if (up > 0.05) { c.save();
+    // (two of them: what of them is behind the bark goes along the edge of the hole, not down a straight line)
+    if (two) { c.beginPath(); c.moveTo(-34, 6); c.lineTo(-37, -26); c.quadraticCurveTo(-43, -72, 0, -140); c.quadraticCurveTo(43, -72, 37, -26); c.lineTo(34, 6); c.closePath(); c.clip(); }
+    c.translate(two ? x - d * k * 5 : x, 6 - high * 0.8 + (1 - up) * 34); c.scale(d * (two ? 0.88 : 1), two ? 0.94 : 1); if (who === 'm') put(c, 'm-torso', 1.12); else { c.translate(-9, 0); put(c, 'c-sit', 1); } c.restore(); }
   const L: Look = { open: sits ? (joke === 1 ? Math.max(0.05, 1 - Math.max(0, s.up - 0.5) / 1.2) : 1) : 0, one: !sits && s.eye >= 0 ? 0.8 : undefined, x: Math.abs(look) * 0.9, y: sits ? 0.35 : 0.5, yawn, cross: sits && joke === 0, hat: hat ? CAP : undefined, time: time * (s.ear > 0.5 ? 2 : 0.4) };
-  c.save(); c.translate(x, y); c.scale(d * k, k); c.rotate(sits ? 0 : 0.1 + Math.sin(time * 30) * 0.03 * (s.ear > 0.5 ? 1 : 0)); head(c, who, L); c.restore();
+  // (two in one bed: `x` is the middle of her HEAD, whichever way she looks. From her neck it reaches twice as far before her as behind, and the edge of the door had cut a face in two: DIRECT-57, 12-25)
+  c.save(); c.translate(two ? x - d * k * 9 : x, y); c.scale(d * k, k); c.rotate(sits ? 0 : 0.1 + Math.sin(time * 30) * 0.03 * (s.ear > 0.5 ? 1 : 0)); head(c, who, L); c.restore();
 }
+/** her neck, from her feet */
+const OWL = [-0.9, -51.5] as const;
 /** she sleeps half out of her door, over the rim, her wings hanging down over the way; caught, her head swings down and looks at him the wrong way up */
 function bird(c: C, s: Sleeper, time: number, look: number) {
   const up = upOf(s), br = Math.sin(time * 1.9) * (s.ear > 0.5 || up ? 0.2 : 1.4), wing = Math.sin(time * 1.3) * 0.08 + (s.ear > 0.3 ? Math.sin(time * 30) * 0.05 * s.ear : 0), hx = look * 7 * up, hy = -84 - br * 0.6 + up * 26 + (up > 0.9 && s.up >= 0 ? Math.sin(s.up * 9) * 5 * Math.exp(-s.up * 2.2) : 0);
-  for (const q of [-1, 1]) { c.save(); c.translate(q * 24, -118); c.scale(q, 1); c.rotate(0.14 - 0.5 * up + wing); put(c, 'o-wing', 1.25); c.restore(); }
+  // (awake she hangs out of it by her feet: her body comes after her head. Her wings had hung there by themselves: DIRECT-57, 12-25)
+  if (up > 0.02) { const [nx, ny] = OWL; c.save(); c.beginPath(); c.rect(-39, -156, 78, 160); c.clip(); c.translate(hx * 0.7, hy - 8 - 34 * (1 - up)); c.rotate(Math.PI); c.scale(1.12, 0.95 + 0.05 * up); c.translate(-nx, -ny); put(c, 'o-body'); c.restore(); }
+  for (const q of [-1, 1]) { c.save(); c.translate(q * 24 + hx * 0.5, -118 + 22 * up); c.scale(q, 1); c.rotate(0.14 - 0.5 * up + wing); put(c, 'o-wing', 1.25); c.restore(); }
   c.save(); c.translate(hx, hy - 14 - 6 * s.ear * (1 - up)); c.rotate(up * Math.PI); c.translate(0, 14); c.scale(1.06, 1.06); head(c, 'o', { open: up > 0.5 && s.up >= 0 ? 1 : 0, one: up <= 0.5 && s.eye >= 0 ? 0.8 : undefined, x: up > 0.5 ? -look * 0.8 : look, y: up > 0.5 ? -0.3 : 0.6, yawn: yawnOf(s), time }); c.restore();
 }
 export function paintTiptoeRoom(c: C, t: Tiptoe, v: View, time: number, him: { x: number; y: number }) {
@@ -156,7 +173,7 @@ export function paintTiptoeRoom(c: C, t: Tiptoe, v: View, time: number, him: { x
   r.doors.forEach((d, k) => {
     const x = t.doorX(k), y = tipY(r, k), who = t.sleepers.filter((s) => s.door === k), D = tipDir(k), look = t.at === k ? clamp((him.x - x) / 55, -1, 1) : D * -0.6; c.save(); c.translate(x, y);
     if (d.over) bird(c, who[0], time, look);
-    else { const two = who.length > 1; c.save(); c.beginPath(); c.rect(-46, -140, 92, 146); c.clip(); if (two) { const s = who[1], turn = s.up >= 0 ? clamp((s.up - 1.5) / 0.35) * 2 - 1 : 1; behind(c, s, D * 17, time, look * turn, 0.3, t.gifts[k] < 0, 14); } behind(c, who[0], two ? -D * 15 : 0, time, look, 0, false, 0); blanket(c, 42, 25 + Math.sin(time * 1.9)); c.restore(); moss(c, 0, 6, 92, false); }
+    else { const two = who.length > 1; c.save(); c.beginPath(); c.rect(two ? -60 : -46, -140, two ? 120 : 92, 146); c.clip(); if (two) { const s = who[1], turn = s.up >= 0 ? clamp((s.up - 1.5) / 0.35) * 2 - 1 : 1; behind(c, s, D * 18, time, look * turn, 0.3, t.gifts[k] < 0, 14, true); } behind(c, who[0], two ? -D * 18 : 0, time, look, 0, false, 0, two); blanket(c, 42, 25 + Math.sin(time * 1.9)); c.restore(); moss(c, 0, 6, 92, false); }
     c.restore();
   });
 }

@@ -6,12 +6,12 @@
  */
 import type { DirectLayout, Setting } from './lay.ts';
 import type { NightTreeRow } from '../nightTree.ts';
-import { BIG, boughs, CROWN, doors, ends, F, LEVEL, log, QUIET, SLY_88, SMALL, SMALL_88, W, X } from './level88.ts';
+import { BIG, boughs, CROWN, doors, ends, F, LEVEL, log, QUIET, SLY_88, SMALL, SMALL_88, TWINS_88, W, X } from './level88.ts';
 
 export const NIGHT_TREE_TOY = '8-88';
 export const NIGHT_TREE_WORDS = { name: 'They Should Be in Bed', description: 'One tree, one screen, and nobody sleeps.' } as const;
 /** he does nothing about the one who only pretends */
-export const NIGHT_TREE_SLY = SLY_88;
+export const NIGHT_TREE_SLY = SLY_88, NIGHT_TREE_TWINS = TWINS_88;
 export type TreeToy = 'two' | 'three' | 'all' | 'first' | 'light3' | 'light7' | 'quiet' | 'nest' | 'crown' | 'w88' | 'tiptoe';
 const ONE: Readonly<Record<'two' | 'three' | 'all', NightTreeRow>> = {
   two: { again: true, x: X, w: W, floor: F, boughs, log: { ...log, bumps: 1 }, hollows: ends([3, -1], [3, 1], [0, 1]), every: 9, about: 2, beasts: [{ kind: 'tayra', hollow: 0 }, { kind: 'ocelot', hollow: 1 }] },

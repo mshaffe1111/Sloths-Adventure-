@@ -1,5 +1,5 @@
 /** THE TREE THAT WON'T GO TO BED as one page (8-8; ENG-W6LIGHTS): python3 tools/testlink/build.py --toy night-tree (direct/nightTreeHarness.ts) */
-import { NIGHT_TREE_SLY, NIGHT_TREE_TOY, nightTreeLayout, type TreeToy } from '../game/direct/nightTreeHarness.ts';
+import { NIGHT_TREE_SLY, NIGHT_TREE_TOY, NIGHT_TREE_TWINS, nightTreeLayout, type TreeToy } from '../game/direct/nightTreeHarness.ts';
 import type { NightTreePiece } from '../game/pieces/nightTreePiece.ts';
 import type { TiptoePiece } from '../game/pieces/tiptoePiece.ts';
 import { ToyPage, type Toy } from './ToyPage.tsx';
@@ -12,7 +12,8 @@ const TOY: Toy = {
   // (it does not say how: does he bump before anybody has said so?)
   line: 'They should be in bed.',
   // (one of them only pretends to sleep, and he does nothing about it for a while)
-  later: (pieces) => ((pieces.find((q) => q.kind === 'nightTree') as unknown as NightTreePiece | undefined)?.tree?.sly?.told ? NIGHT_TREE_SLY : null),
+  // (and the first time one of two friends is over: who goes with whom)
+  later: (pieces) => { const P = pieces.find((q) => q.kind === 'nightTree') as unknown as NightTreePiece | undefined; return P?.tree?.sly?.told ? NIGHT_TREE_SLY : P && P.twins >= 0 && P.now - P.twins < 5 ? NIGHT_TREE_TWINS : null; },
   aside: true,
   // (gone as he bumps, and after four seconds in any case)
   gone: (pieces) => tip(pieces)?.run.babe === 'back' || ((pieces.find((q) => q.kind === 'nightTree') as unknown as NightTreePiece | undefined)?.tree?.time ?? 0) > 4 || !!(pieces.find((q) => q.kind === 'nightTree') as unknown as NightTreePiece | undefined)?.log.some((e) => e.what === 'bump'),

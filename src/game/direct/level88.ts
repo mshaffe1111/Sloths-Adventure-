@@ -11,8 +11,10 @@ import type { NightTreeRow } from '../nightTree.ts';
 import type { TipRow } from '../tiptoe.ts';
 import type { DirectLayout, DirectLevel, Setting } from './lay.ts';
 
-/** he does nothing about the one who only pretends to sleep */
-export const SLY_88 = "She only pretends. Look at her, and walk!";
+/** he does nothing about the one who only pretends to sleep: said once, and once more. What to DO; and from then on it works from every bough (pretender.ts; DIRECT-57, cold, 12-25) */
+export const SLY_88 = "She's pretending. Look at her, and walk!";
+/** the first of two friends is on her back: who goes with whom */
+export const TWINS_88 = 'Same cap, same bed.';
 /** the find of this level: the photo album, crouched for beside a fern */
 export const FIND_88 = 'w8_book';
 export const F = 1200, X = 700, W = 560;
@@ -43,7 +45,7 @@ export function level88Layout(_s: Setting): DirectLayout {
   const width = LAST + CROWN.w + X;
   return {
     width, height: F + 900, spawn: { x: X + LEVEL.w * 0.75, floor: F }, exit: { x: width - 60, floor: F }, endsSelf: true, ownLight: true,
-    beats: [{ name: 'one tree', x0: 0, x1: width, floors: [{ x0: 0, x1: width, y: F, style: 'moss_stone' }], nightTree: LEVEL, finds: [{ id: FIND_88, x: BIG + FERN, floor: F }], says: [{ x: BIG - 40, text: SLY_88, story: 'Dot', on: 'tree:sly', passX: BIG + W + 400 }] }],
+    beats: [{ name: 'one tree', x0: 0, x1: width, floors: [{ x0: 0, x1: width, y: F, style: 'moss_stone' }], nightTree: LEVEL, finds: [{ id: FIND_88, x: BIG + FERN, floor: F }], says: ([['tree:twins', TWINS_88], ['tree:sly', SLY_88], ['tree:sly:again', SLY_88]] as const).map(([on, text]) => ({ x: BIG - 40, text, story: 'Dot' as const, on, passX: BIG + W + 400 })) }],
   };
 }
 export const LEVEL_88: DirectLevel = { id: '8-8', layouts: [{ normal: level88Layout('normal'), easy: level88Layout('easy') }] };

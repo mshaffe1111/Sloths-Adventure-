@@ -59,7 +59,7 @@ export function cap(c: C, x: number, y: number, w: number, [f, band]: readonly [
 export function star(c: C, x: number, y: number, r: number, turn: number) { c.beginPath(); for (let k = 0; k < 10; k++) { const a = turn + k * Math.PI / 5, q = k % 2 ? r * 0.48 : r; c.lineTo(x + Math.cos(a) * q, y + Math.sin(a) * q); } c.closePath(); c.lineJoin = 'round'; c.strokeStyle = G.edge; c.lineWidth = 4; c.stroke(); c.fillStyle = '#ffe28a'; c.fill(); }
 /** one of them, its feet at (0, 0), going right. `leg` its step, `k` how it feels */
 function beast(c: C, b: Beast, t: number, set: 'normal' | 'easy', hat?: readonly [string, string], sly?: Pretender | null) {
-  const f = FUR[b.kind], over = b.mode === 'over', calls = b.becks > 0.8 ? Math.sin(Math.PI * Math.min(1, (b.becks - 0.8) / 0.9)) : 0, walk = Math.sin(t * (b.climb ? 26 : 6 + b.quick * 3 + b.times * 3)) * (b.climb ? 1.4 : b.up >= 0 && b.mode === 'stroll' && b.yawn < 0 && b.sits <= 0 ? 1 : 0), cross = b.hits > 0 || b.times > 0 || (b.start >= 0 && !over), yawn = calls || (sly && sly.yawn >= 0 ? Math.sin(Math.PI * Math.min(1, sly.yawn)) : 0) || (b.yawn >= 0 ? Math.sin(Math.PI * Math.min(1, b.yawn / 0.8)) : 0);
+  const f = FUR[b.kind], over = b.mode === 'over', calls = b.becks > 0.8 ? Math.sin(Math.PI * Math.min(1, (b.becks - 0.8) / 0.9)) : 0, walk = Math.sin(t * (b.climb ? 26 : 6 + b.quick * 3 + b.times * 3)) * (b.climb ? 1.4 : b.up >= 0 && b.mode === 'stroll' && b.yawn < 0 && b.sits <= 0 ? 1 : 0), cross = b.hits > 0 || b.times > 0 || (b.start >= 0 && !over), yawn = calls || (b.yawn >= 0 ? Math.sin(Math.PI * Math.min(1, b.yawn / 0.8)) : 0);
   // (she looks at the nest: her head goes with it, and her lids come down)
   const peer = b.peer > 0 && b.up >= 0 && b.hop < 0 && !over ? Math.min(1, (TREE.peers - b.peer) * 9 + 0.1, b.peer * 8) : !over && b.up >= 0 && b.hop < 0 && b.look <= 0 && b.glare > 0.04 ? b.glare * 0.85 : 0, blinks = b.glare > 0.3 && b.peer <= 0 ? (t % 0.95 < 0.16 || (t % 3.8 > 3.3 && t % 3.8 < 3.48) ? 0.05 : 0.5) : 1, seen = b.look > 0 && !over && !peer ? Math.min(1, b.look / (b.wings ? NEST.hers : NEST.lulls)[set]) : 0, look = seen ? b.gaze * b.d : 1, lids = seen ? 1 - 0.8 * seen * seen : 1;
   c.save(); c.translate(b.x, b.y);
@@ -105,7 +105,7 @@ function beast(c: C, b: Beast, t: number, set: 'normal' | 'easy', hat?: readonly
     c.restore(); return;
   }
   // (SHE ONLY PRETENDS: on tiptoe, her back up, each paw lifted high; and as he looks, she stands as she was, one paw in the air, eyes shut, her head on her chest)
-  const tip = sly?.phase === 'out', froze = !!tip && sly!.seen, gives = sly?.phase === 'goes' && sly.yawn < 0, step = sly && !froze ? sly.feet * Math.PI : 0;
+  const tip = sly?.phase === 'out', froze = !!tip && sly!.seen, step = sly && !froze ? sly.feet * Math.PI : 0;
   if (tip) { const u = sly!.back >= 0 ? Math.sin(Math.PI * Math.min(1, sly!.back / 0.7)) : 0; c.translate(0, -u * 9 - (froze ? 0 : 3)); c.rotate(froze ? Math.sin(t * 2.4) * 0.05 - u * 0.12 : 0.04); if (froze) { c.save(); c.scale(b.d, 1); for (const k of [0, 0.5]) zed(c, 26 * b.d, -78, 10, (t * 0.5 + k) % 1); c.restore(); } }
   // (the second time: under her leaf. He looks, and it is a leaf, and her tail and her paws stick out)
   if (tip && sly!.round) {
@@ -134,7 +134,7 @@ function beast(c: C, b: Beast, t: number, set: 'normal' | 'easy', hat?: readonly
     const hangs = s < 0 && (b.hits > 0 || b.drowsy), ear = (k: number) => { c.beginPath(); if (hangs) { c.moveTo(hx - 3, hy - 16 + k); c.quadraticCurveTo(hx - 35 + k, hy - 33 + k * 1.6, hx - 34 + k * 0.6, hy + 20 - k * 2.4); c.quadraticCurveTo(hx - 17 - k * 0.6, hy + 9, hx - 12 - k * 0.3, hy - 4); } else { c.moveTo(hx + s * (16 - k * 0.8), hy - 6 - k * 0.6); c.lineTo(hx + s * (17 - k * 0.5), hy - 36 + k * 2.2); c.lineTo(hx + s * (2 + k), hy - 13 - k * 0.4); } c.closePath(); };
     c.lineJoin = 'round'; c.strokeStyle = G.edge; c.lineWidth = 3.4; ear(0); c.stroke(); c.fillStyle = f.body; c.fill(); c.fillStyle = f.dark; ear(4); c.fill();
   }
-  if (froze || gives) for (const s of [-1, 1]) line(c, [[hx + 2 + s * 6.5 - 4.5, hy - 2], [hx + 2 + s * 6.5, hy + 1.5], [hx + 2 + s * 6.5 + 4.5, hy - 2]], 2.8, G.edge); else eyes(c, hx + 2, hy - 1, tip ? 14 : 13, tip ? 6.2 : 4.8, (b.drowsy ? 0.42 : 1) * (1 - yawn) * lids, tip ? Math.sin(t * 5) : look, cross);
+  if (froze) for (const s of [-1, 1]) line(c, [[hx + 2 + s * 6.5 - 4.5, hy - 2], [hx + 2 + s * 6.5, hy + 1.5], [hx + 2 + s * 6.5 + 4.5, hy - 2]], 2.8, G.edge); else eyes(c, hx + 2, hy - 1, tip ? 14 : 13, tip ? 6.2 : 4.8, (b.drowsy ? 0.42 : 1) * (1 - yawn) * lids, tip ? Math.sin(t * 5) : look, cross);
   oval(c, hx + 4, hy + 6, 3.4, 2.4, G.edge); if (yawn > 0.1) oval(c, hx + 4, hy + 10, 6 * yawn, 7 * yawn, G.edge); else if (cross) line(c, [[hx - 1, hy + 12], [hx + 4, hy + 10], [hx + 9, hy + 12]], 2, G.edge);
   // (the first of two bumps is in its head: a star goes round it)
   if (b.hits) for (const k of [0, 1, 2]) { const a = t * 5 + k * TAU / 3; star(c, hx + 1 + Math.cos(a) * 27, hy - 32 + Math.sin(a) * 7, 8.5 + Math.sin(a) * 1.5, t * 2 + k); }

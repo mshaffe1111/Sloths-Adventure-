@@ -30,7 +30,7 @@ export const TIP = {
   near: 34, nest: 40,
   /** in at the way up, and out a storey higher (s) */
   through: 0.55, /** he stands by her nest so long, and goes on by himself; whatever he does, so long (s) */ looks: 2.8, stays: 14,
-  /** a gift is so long on its way to her (s) */ falls: 0.7,
+  /** a gift is so long on its way to her (s): long enough to be seen (0.7 was not: DIRECT-57, 12-25) */ falls: 1.15,
   /** he stands so near a sleeper, and not right before her, whose ear has sunk so far: her thing for who creeps, so long (s) */
   by: 135, clear: 60, low: 0.45, gift: 2.2,
 } as const;

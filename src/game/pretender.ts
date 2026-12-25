@@ -2,7 +2,11 @@
  * THE ONE WHO ONLY PRETENDS (8-8, the middle tree; ENG-W6LIGHTS; the lead's yes 12-25): everybody is in bed, and one of them has an eye open. Behind his back she tiptoes out again; he turns to her, and she
  * stands there `asleep`, a paw in the air. He walks at her, looking at her, and step by step she goes backwards into bed, and this time the leaf goes over her ears. It hands over to the three doors, where it is he who may not be seen.
  *   He was quick about it: once more her eye opens, and out she comes under her leaf. He looks, and there lies a leaf on the bough, and it snores; he walks at it, and backwards goes the leaf. Whoever needed long is spared that.
- *   She goes only while he looks away, never fast, and never to the edge of her own bough. Facing her and walking are one press. After two tries that go wrong, or so long, she yawns and goes by herself. It costs him nothing.
+ *   She goes only while he looks away, never fast, and never to the edge of her own bough. Facing her and walking are one press. SHE GOES ONLY BY HIS DOING (the lead, 12-25,
+ * after DIRECT-57's cold play: she had gone to bed twice while they stood thinking, once 13 s without a touch). After two tries that go wrong, or so long, she is tired: she gets no further from her bed than half
+ * the way, and a step at her sends her twice as far. It costs him nothing.
+ *   HE WALKS AT HER on her own bough; and once Dot has said so, from whichever bough he stands on: he looks at her and walks, and that is that (a cold player did just this from the one below, and she only stood there). Not
+ * before: or he had her in bed by the way, and did not know that it was he.
  */
 type Two = { readonly normal: number; readonly easy: number };
 export const SLY = {
@@ -12,13 +16,13 @@ export const SLY = {
   /** he walks at her from so near (px): a step back, so far (px), each so long (s) */ near: 116, step: { normal: 30, easy: 38 } as Two, each: 0.36,
   /** and he comes no nearer to her than this (px): her face is to be seen; and stands he nearer, up through the gap beside her, she makes room, so fast (px/s) */ wall: 60, room: 300,
   /** from the side of her bed: she is past his feet, so fast (px/s) */ past: 420,
-  /** walked back, and nobody looks: out again so far, that try is lost (px) */ lost: 56, /** so often walked at and out again; or so long out of bed (s), and he is not at it: she yawns, so long (s), and goes by herself, so fast (px/s) */ tries: 2, gives: { normal: 20, easy: 20 } as Two, /** all of the night longer than `long` as her eye opens (s): only so much of that, for who needed so long has done enough */ long: { normal: 130, easy: 118 } as Two, least: 0.08, /** ... and so much later whatever it was then (s) */ over: 9, /** and her eye is open only so long then (s) */ blink: 1, /** in bed sooner than this, and not of herself, and all of the night no longer yet than `quick`: she tries it once more, under her leaf (s) */ again: 9, quick: 100, yawns: 0.9, home: 150,
-  /** he has done nothing with her for so long (s): Dot may say it */ asks: 6,
+  /** walked back, and nobody looks: out again so far, that try is lost (px) */ lost: 56, /** so often walked at and out again, or so long out of bed (s): she is tired. So much further a step back, so much slower out, and no further than this (px) */ tries: 2, tires: 14, gives: 2.2, slow: 0.5, half: 110, /** all of the night longer than `long` as her eye opens (s): tired from the first, for who needed so long has done enough */ long: { normal: 130, easy: 118 } as Two, /** and her eye is open only so long then (s) */ blink: 1, /** in bed sooner than this, and all of the night no longer yet than `quick`: she tries it once more, under her leaf (s) */ again: 9, quick: 100,
+  /** he has done nothing with her for so long (s): Dot says it, and says it once more; a page that shows her line shows it so long (s) */ asks: [6, 16], says: 7,
   /** in at her door, from here (px) */ door: 20,
 } as const;
-/** sleeps: all are in bed; eye: hers is open; out: on her feet; goes: she gives in; in: in bed for good */
-export type SlyPhase = 'sleeps' | 'eye' | 'out' | 'goes' | 'in';
-export type SlyEvent = 'peeps' | 'slips' | 'freezes' | 'backs' | 'gives' | 'nods' | 'asks' | 'shuts' | 'tucked';
+/** sleeps: all are in bed; eye: hers is open; out: on her feet; in: in bed for good */
+export type SlyPhase = 'sleeps' | 'eye' | 'out' | 'in';
+export type SlyEvent = 'peeps' | 'slips' | 'freezes' | 'backs' | 'nods' | 'asks' | 'shuts' | 'tucked';
 export interface SlyHim { x: number; y: number; vx: number; grounded: boolean; steer: number; d?: number }
 export class Pretender {
   phase: SlyPhase = 'sleeps';
@@ -26,16 +30,16 @@ export class Pretender {
   x: number; /** where she looks */ d: -1 | 1;
   /** he has his eyes on her; how long now she has stood still under them (s) */ seen = false; still = 0;
   /** this step back: how far through it (0 to 1), or -1; her feet, on tiptoe */ back = -1; feet = 0;
-  /** yawning, before she goes by herself (s), or -1 */ yawn = -1;
-  /** his eyes are shut yet (s) */ private shut = 0; private looks = 0; private tried = 0; private walked = false; private crept = 0; private from = 0; private passes = 0; private idle = 0; private asked = false;
+  /** his eyes are shut yet (s) */ private shut = 0; private looks = 0; private tried = 0; private walked = false; private crept = 0; private from = 0; private passes = 0; private idle = 0; /** how often Dot has said it */ asked = 0; private said = 0;
   /** `door`: the way in to her bed, at which end `end`; `y` her bough; `room`: how far that goes, from the door to its open edge (px) */
   constructor(readonly door: number, readonly y: number, readonly end: -1 | 1, readonly room: number, private readonly set: 'normal' | 'easy') { this.x = door - end * SLY.door; this.d = -end as -1 | 1; }
   /** he has done nothing about her for a while, and she is out */
-  get told(): boolean { return this.asked && this.phase === 'out'; }
-  get out(): boolean { return this.phase === 'out' || this.phase === 'goes'; }
+  get told(): boolean { return this.phase === 'out' && (this.asked > 1 || (this.asked > 0 && this.said < SLY.says)); }
+  get out(): boolean { return this.phase === 'out'; }
+  /** she has been up too long */ get tired(): boolean { return this.tried >= SLY.tries || this.t > SLY.tires || this.night > SLY.long[this.set]; }
   /** which time it is, 0 or 1: the second time she has the leaf over her */ round = 0;
   /** how far from her door (px) */ private get gone(): number { return (this.door - this.x) * this.end; }
-  private get far(): number { return Math.max(60, Math.min(SLY.far, this.room - SLY.edge)); }
+  private get far(): number { return Math.max(60, Math.min(this.tired ? SLY.half : SLY.far, this.room - SLY.edge)); }
   /** he is on her bough, or in the air over it */ private by(him: SlyHim): boolean { return him.y < this.y + 6 && him.y > this.y - 130; }
   /** does he look her way: on whichever bough he stands, all of the tree is before his eyes */
   private sees(him: SlyHim): boolean { const d = this.x - him.x; return this.shut <= 0 && (Math.abs(d) < 8 || (him.d ?? him.steer) * d > 0); }
@@ -48,7 +52,7 @@ export class Pretender {
   private night = 0;
   /** `night`: so long it has been (s) */
   step(dt: number, him: SlyHim, night = 0): SlyEvent[] {
-    if (this.phase === 'sleeps') this.night = night; const most = SLY.gives[this.set] * (this.night > SLY.long[this.set] || night > SLY.long[this.set] + SLY.over ? SLY.least : 1);
+    if (this.phase === 'sleeps') this.night = night; const tired = this.tired;
     const out: SlyEvent[] = []; this.t += dt; this.shut = Math.max(0, this.shut - dt); const to = (p: SlyPhase) => { this.phase = p; this.t = 0; };
     if (this.phase === 'sleeps') { if (this.t >= SLY.waits) { to('eye'); out.push('peeps'); } return out; }
     if (this.phase === 'in') return out;
@@ -58,34 +62,27 @@ export class Pretender {
       if (!this.seen) { to('out'); this.x = this.door - this.end * SLY.door; out.push('slips'); } else if ((this.looks += dt) > SLY.stares - SLY.eye) { this.looks = 0; this.shut = SLY.shut; out.push('nods'); }
       return out;
     }
-    if (this.phase === 'goes') {
-      if (this.yawn >= 0) { if ((this.yawn += dt) > SLY.yawns) this.yawn = -1; return out; }
-      this.d = this.end; this.feet += dt * 2; this.x += this.end * SLY.home * dt; if (this.gone <= SLY.door) this.home(out); return out;
-    }
-    const mine = this.by(him), side = (this.x - him.x) * this.end, near = Math.abs(side) < SLY.near, walks = him.steer || (Math.abs(him.vx) > 40 ? Math.sign(him.vx) : 0);
-    if (!this.asked && (this.idle += dt) > SLY.asks) { this.asked = true; out.push('asks'); }
+    const mine = this.by(him), told = this.asked > 0, side = (this.x - him.x) * this.end, near = Math.abs(side) < SLY.near, walks = him.steer || (Math.abs(him.vx) > 40 ? Math.sign(him.vx) : 0);
+    this.said += dt; if (this.asked < SLY.asks.length && (this.idle += dt) > SLY.asks[this.asked]) { this.asked++; this.said = 0; out.push('asks'); }
     // (past his feet, to the side of her bed)
     if (this.passes > 0) { this.x += this.end * SLY.past * dt; this.passes -= dt; if ((this.x - him.x) * this.end > SLY.wall || this.gone <= SLY.door) this.passes = 0; this.x = this.end > 0 ? Math.min(this.x, this.door - SLY.door) : Math.max(this.x, this.door + SLY.door); return out; }
     if (this.back >= 0) {
-      this.back += dt / SLY.each; const u = Math.min(1, this.back / 0.7), e = u * u * (3 - 2 * u); this.x = this.from + this.end * SLY.step[this.set] * e;
+      this.back += dt / SLY.each; const u = Math.min(1, this.back / 0.7), e = u * u * (3 - 2 * u); this.x = this.from + this.end * SLY.step[this.set] * (tired ? SLY.gives : 1) * e;
       if (this.gone <= SLY.door) { this.home(out); return out; } if (this.back >= 1) this.back = -1;
       return out;
     }
-    // (too long, and he is not at it, or only stands there: she does it herself)
-    if (this.t > most && !(this.seen && mine && near && walks)) { to('goes'); this.yawn = 0; out.push('gives'); return out; }
     if (this.seen) {
       if (this.still <= 0) out.push('freezes'); this.still += dt; if (Math.abs(him.x - this.x) > 4) this.d = him.x < this.x ? -1 : 1;
-      if (mine && side > 0 && side < SLY.wall - 2) { this.idle = 0; this.x += this.end * Math.min(SLY.room * dt, SLY.wall - side); if (this.gone <= SLY.door) { this.home(out); return out; } }
-      if (mine && near && walks === this.end && side > 0) { this.from = this.x; this.back = 0; this.walked = true; this.idle = 0; out.push('backs'); }
+      if (mine && side > 0 && side < SLY.wall - 2) { this.x += this.end * Math.min(SLY.room * dt, SLY.wall - side, Math.max(0, this.gone - SLY.door)); } // (as far as her door, and not in: that is his to do)
+      if ((mine || told) && near && walks === this.end && side > (mine ? 0 : -24)) { this.from = this.x; this.back = 0; this.walked = true; this.idle = 0; out.push('backs'); }
       else if (mine && him.grounded && walks === -this.end && side < 0 && side > -60) { this.passes = 0.6; out.push('slips'); }
       return out;
     }
     // (a try has gone wrong when she is well out again. Each turn of his on his way up to her had counted: thumbs 0.3 s late won 22 of 48)
     if (this.still > 0) { this.still = 0; this.crept = 0; }
     this.crept += SLY.tip[this.set] * dt; if (this.walked && this.crept > SLY.lost) { this.walked = false; this.tried++; }
-    if (this.tried >= SLY.tries) { to('goes'); this.yawn = 0; out.push('gives'); return out; }
     // (nobody looks: out she goes)
-    this.d = -this.end as -1 | 1; if (this.gone < this.far) { const go = SLY.tip[this.set] * dt; this.x -= this.end * go; this.feet += go / 26; }
+    this.d = -this.end as -1 | 1; if (this.gone < this.far) { const go = SLY.tip[this.set] * (tired ? SLY.slow : 1) * dt; this.x -= this.end * go; this.feet += go / 26; }
     return out;
   }
 }

@@ -52,7 +52,7 @@ export class TreeHand {
   private minds = (globalThis as { process?: { env: Record<string, string | undefined> } }).process?.env?.HEED !== '0';
   /** would a bump there wake somebody */
   private loud(up: number, x: number): boolean { return this.minds && this.P.tree.hears(up, x).length > 0; }
-  private slyFor = 0; private slys = (globalThis as { process?: { env: Record<string, string | undefined> } }).process?.env?.SLY !== '0';
+  private round = false; private slyFor = 0; private slys = (globalThis as { process?: { env: Record<string, string | undefined> } }).process?.env?.SLY !== '0';
   private zs = (globalThis as { process?: { env: Record<string, string | undefined> } }).process?.env?.ZS !== '0';
   private waits = (globalThis as { process?: { env: Record<string, string | undefined> } }).process?.env?.FRIEND === '1';
   /** how often he found no quiet place, and bumped a loud one */
@@ -113,8 +113,10 @@ export class TreeHand {
     if (T.sly && T.sly.phase !== 'in') {
       const s = T.sly, h = open.filter((q) => q !== T.hollows[T.beasts[T.r.sly!].hollow])[0]; this.meet = null; this.slyFor = s.phase === 'out' ? this.slyFor + 1 : 0;
       if (this.slyFor <= this.react || !this.slys) return !h ? {} : h.up === me ? (Math.abs(p.x - h.x) < TREE.his - 8 ? {} : this.to(p, h.x, 20)) : this.travel(p, me, h.up, h.x);
-      const up = T.beasts[T.r.sly!].up; if (up !== me) return this.travel(p, me, up, s.x - s.end * 60);
-      const on: Pad = s.end > 0 ? { right: true } : { left: true }, off: Pad = s.end > 0 ? { left: true } : { right: true }, side = (s.x - p.x) * s.end;
+      const on: Pad = s.end > 0 ? { right: true } : { left: true }, off: Pad = s.end > 0 ? { left: true } : { right: true }, side = (s.x - p.x) * s.end, up = T.beasts[T.r.sly!].up;
+      // (Dot has said it, "Look at her, and walk!": from where he stands, whichever bough that is. Past under her he turns round, goes back a little, and at her again)
+      if (up !== me && s.asked > 0) { this.round = side < -16 ? true : side > 70 ? false : this.round; return this.round ? off : on; }
+      if (up !== me) return this.travel(p, me, up, s.x - s.end * 60);
       return side > 0 ? on : off;
     }
     if (T.calm >= 0 && (this.thumb || this.lag)) return {}; // (all in bed, nothing to do: he lets go)

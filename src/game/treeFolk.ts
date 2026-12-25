@@ -57,9 +57,9 @@ export function folk(c: C, b: Beast, t: number, set: 'normal' | 'easy', hat?: re
   const who = WHO[b.kind], d = faces; c.save(); c.translate(b.x, b.y);
   if (b.mode === 'over') { over(c, who, b, t, hat); c.restore(); return; }
   const down = b.up >= 0 && b.hop < 0, cross = b.hits > 0 || b.times > 0 || b.start >= 0, reel = b.reels > 0 && b.up >= 0 ? Math.min(1, b.reels * 1.6) : 0, calls = b.becks > 0.8 ? Math.sin(Math.PI * Math.min(1, (b.becks - 0.8) / 0.9)) : 0;
-  const yawn = calls || (sly && sly.yawn >= 0 ? Math.sin(Math.PI * Math.min(1, sly.yawn)) : 0) || (b.yawn >= 0 ? Math.sin(Math.PI * Math.min(1, b.yawn / 0.8)) : 0);
+  const yawn = calls || (b.yawn >= 0 ? Math.sin(Math.PI * Math.min(1, b.yawn / 0.8)) : 0);
   const glare = down && b.look <= 0 && b.glare > 0.04 ? b.glare : 0, peer = b.peer > 0 && down ? Math.min(1, (TREE.peers - b.peer) * 9 + 0.1, b.peer * 8) : glare * 0.85, seen = b.look > 0 && !peer ? Math.min(1, b.look / (b.wings ? NEST.hers : NEST.lulls)[set]) : 0, gaze = seen ? b.gaze * d : 0, blink = glare > 0.3 && b.peer <= 0 ? (t % 0.95 < 0.16 || (t % 3.8 > 3.3 && t % 3.8 < 3.48) ? 0 : 0.42) : (t + b.x * 0.001) % 3.4 < 0.12 ? 0 : 1;
-  const becks = b.becks > 0 ? Math.min(1, b.becks * 5, (TREE.becks - b.becks) * 5) : 0, peek = b.peek > 0 ? Math.min(1, (TREE.peeks - b.peek) * 6) : becks, tip = sly?.phase === 'out', froze = !!tip && sly!.seen, gives = sly?.phase === 'goes' && sly.yawn < 0;
+  const becks = b.becks > 0 ? Math.min(1, b.becks * 5, (TREE.becks - b.becks) * 5) : 0, peek = b.peek > 0 ? Math.min(1, (TREE.peeks - b.peek) * 6) : becks, tip = sly?.phase === 'out', froze = !!tip && sly!.seen;
   if (b.climb) { const e = -b.d; c.translate(e * 14, 0); c.scale(e, 1); c.rotate(-Math.PI / 2); c.translate(34, 0); } else { c.scale(d, 1); if (b.again >= 0) c.translate(Math.sin(b.again * 60) * 3, 0); }
   if (b.hits > 0 && b.reels > 0) c.rotate(b.up < 0 ? -0.34 : Math.sin(t * 13) * 0.26 * reel);
   const wind = b.stamp >= 0 && b.stamp < TREE.stamp.wind ? Math.sin(Math.min(1, b.stamp / 0.16) * Math.PI / 2) : 0, slam = b.stamp >= TREE.stamp.wind ? Math.max(0, 1 - (b.stamp - TREE.stamp.wind) / 0.3) : 0; if (slam) c.scale(1 + 0.12 * slam, 1 - 0.18 * slam);
@@ -68,7 +68,7 @@ export function folk(c: C, b: Beast, t: number, set: 'normal' | 'easy', hat?: re
   // (which foot: by how far she has gone; on tiptoe by the steps she takes)
   const back = sly && sly.back >= 0 ? Math.sin(Math.PI * Math.min(1, sly.back / 0.7)) : 0, stride = sly ? (froze ? 1 : Math.floor(sly.feet) & 1) : b.climb ? Math.floor(t * 11) & 1 : Math.floor(b.x / 17) & 1, bob = sly ? (froze ? 0 : Math.abs(Math.sin(sly.feet * Math.PI)) * 5 + 2) : b.climb ? 0 : Math.abs(Math.sin(b.x / 17 * Math.PI)) * 1.6;
   if (tip) c.rotate(froze ? Math.sin(t * 2.4) * 0.035 - back * 0.1 : 0.03); c.translate(0, -bob - back * 9);
-  const open = yawn ? 1 : froze || gives ? 0 : tip ? 1 : (b.nods ? 0.3 : b.drowsy ? 0.5 : 1) * blink * (seen ? 1 - 0.95 * seen * seen : 1), L: Look = { open, x: tip ? Math.sin(t * 5) : seen ? gaze : peek ? 0.7 : peer ? 0.75 : 0.6, y: peek ? 0.9 : peer ? -0.75 : 0.05, cross: cross && !tip && !peer && !seen, yawn, hang: who === 'c' && (b.hits > 0 || b.drowsy), hat, time: t };
+  const open = yawn ? 1 : froze ? 0 : tip ? 1 : (b.nods ? 0.3 : b.drowsy ? 0.5 : 1) * blink * (seen ? 1 - 0.95 * seen * seen : 1), L: Look = { open, x: tip ? Math.sin(t * 5) : seen ? gaze : peek ? 0.7 : peer ? 0.75 : 0.6, y: peek ? 0.9 : peer ? -0.75 : 0.05, cross: cross && !tip && !peer && !seen, yawn, hang: who === 'c' && (b.hits > 0 || b.drowsy), hat, time: t };
   if (tip && sly!.round) { leafed(c, sly!, t, froze, step(sly!)); c.restore(); return; }
   if (who === 'o') {
     if ((b.up < 0 && !seen) || b.fly) { c.save(); c.translate(0, 4); c.rotate(-0.12 + Math.sin(t * 24) * 0.1); c.scale(1, 1 + Math.sin(t * 24) * 0.12); put(c, 'o-fly'); c.restore(); if (hat) cap(c, 18, -60, 12, hat, t, 0.35); c.restore(); return; }
@@ -117,7 +117,7 @@ export function blanket(c: C, w: number, h: number) {
 /** in her bed, its floor at (0, 0), its open side to `d`: her head on the moss, the leaf over her. `ears`: she has heard him; `one`: one eye open; `deaf`: the leaf over her ears too; `behind`: her friend, in the same bed */
 export function inBed(c: C, kind: BeastKind, d: -1 | 1, o: { time: number; seed: number; hat?: readonly [string, string]; ears?: boolean; one?: number; big?: number; look?: number; deaf?: boolean; behind?: { kind: BeastKind; hat?: readonly [string, string] } }) {
   const br = Math.sin(o.time * 1.9 + o.seed), who = WHO[kind], put1 = (w: Who, k: number, x: number, y: number, L: Look) => { c.save(); c.translate(x * d, y); c.scale(d * k, k); head(c, w, L); c.restore(); };
-  if (o.behind) put1(WHO[o.behind.kind], 0.72, -11, -43 - br * 0.6, { open: 0, hat: o.behind.hat, time: o.time * 0.3 });
+  if (o.behind) put1(WHO[o.behind.kind], 0.72, o.behind.kind === 'harpy' ? -5 : -8, -43 - br * 0.6, { open: 0, hat: o.behind.hat, time: o.time * 0.3 });
   const shake = o.ears ? Math.sin(o.time * 34) * 0.8 : 0; put1(who, o.big ? 0.95 : o.behind ? 0.76 : 0.84, (o.behind ? 7 : who === 'o' ? 0 : -1) + shake, (o.big ? -28 : who === 'o' ? -17 : -15) - br * 0.7 - (o.ears ? 5 : 0), { open: 0, one: o.one, huge: o.big ? 1.75 : 1, x: o.look ?? 0.8, y: 0.2, hat: o.deaf ? undefined : o.hat, time: o.time * 0.3 });
   if (o.deaf) { c.save(); c.translate(o.behind ? 6 * d : 0, -37 - br); blanket(c, 21, 17); c.restore(); }
   blanket(c, 27, 17 + br);

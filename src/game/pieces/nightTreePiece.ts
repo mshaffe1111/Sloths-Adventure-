@@ -35,7 +35,7 @@ const LIFT = 170;
 /** Dot: so long after the last one is in bed (s), so long on the wing (s), her middle so high over the rim (px), her size */
 const DOT = { waits: 0.5, flies: 1.5, sits: 20, k: 0.5 } as const;
 /** the moments a line may wait on */
-export const TREE_MOMENTS = { over: 'tree:over', tucked: 'tree:tucked', full: 'tree:full', calm: 'tree:calm', his: 'tree:his', woken: 'tree:woken', eye: 'tree:eye', sly: 'tree:sly', /** he has come to the last of its trees */ last: 'tree:last' } as const;
+export const TREE_MOMENTS = { over: 'tree:over', tucked: 'tree:tucked', full: 'tree:full', calm: 'tree:calm', his: 'tree:his', woken: 'tree:woken', eye: 'tree:eye', sly: 'tree:sly', /** and once more */ slyAgain: 'tree:sly:again', /** the first of two friends is on her back */ twins: 'tree:twins', /** he has come to the last of its trees */ last: 'tree:last' } as const;
 
 export class NightTreePiece implements StagePiece {
   readonly kind = 'nightTree';
@@ -85,7 +85,9 @@ export class NightTreePiece implements StagePiece {
   /** HE HOPS, AND THE PICTURE GOES UP WITH HIM, as far as his head needs and no further, and sinks again after him (READ-1, 12-25: in the tree of three storeys, sideways, a double hop took all of him out of it) */
   private lifted = 0;
   private follow(dt: number, host: PieceHost) { const v = host.view, /* (of this tree: on the first step in it the view is still the last one's) */ top = oneScreenView(this.oneScreen, v.w * v.zoom, v.h * v.zoom).y + this.lifted, /* (where he will be this step) */ head = host.player.y + Math.min(0, host.player.vy) * dt - TREE.tall - 26, need = Math.max(0, Math.min(LIFT, top - head)); const was = this.lifted; this.lifted = Math.max(need, this.lifted - 200 * dt); if (this.lifted !== was) this.oneScreen = { ...this.oneScreen, y0: this.oneScreen.y0 - this.lifted + was, y1: this.oneScreen.y1 - this.lifted + was }; }
+  /** the clock (s) */ now = 0;
   step(dt: number, host: PieceHost) {
+    this.now = host.t;
     if (!this.doors) this.follow(dt, host);
     if (this.doors) {
       const q = this.doors; q.step(dt, host); this.oneScreen = q.oneScreen; if (!q.run.done) return;
@@ -121,11 +123,13 @@ export class NightTreePiece implements StagePiece {
     this.dt = dt;
     this.was = { x: p.x, y: p.y };
   }
+  /** when the first of two friends went over (s), or -1: two caps of one colour share a bed, and one who had seen it happen had not understood it (DIRECT-57, cold, 12-25) */
+  twins = -1;
   private tell(e: TreeEvent, host: PieceHost) {
     const m = TREE_MOMENTS;
     switch (e.what) {
       case 'bump': sound.playLog(); host.shake(0.06); break;
-      case 'over': sound.playKnock(); host.moment?.(m.over); break;
+      case 'over': sound.playKnock(); host.moment?.(m.over); if (this.twins < 0 && this.tree.beasts[e.who!]?.twin >= 0) { this.twins = host.t; host.moment?.(m.twins); } break;
       case 'startled': case 'cross': sound.playPunch(); break;
       case 'full': sound.playKnock(); host.moment?.(m.full); break;
       case 'tucked': { const q = this.petals[e.who!], h = this.tree.hollows[this.tree.beasts[e.who!].hollow]; if (q && h && !q.given) { q.given = true; q.from = { x: h.x, y: h.y, end: h.end }; q.at = host.t; q.it.x = h.x; q.it.y = h.y - PETAL.lies; q.it.hidden = q.it.collected = false; } }
@@ -146,7 +150,7 @@ export class NightTreePiece implements StagePiece {
       case 'peeps': case 'freezes': sound.playKnock(); break;
       case 'backs': sound.playLog(); break;
       case 'nods': askYawn(host.t); sound.playWhoosh(); break;
-      case 'asks': host.moment?.(m.sly); break;
+      case 'asks': host.moment?.(this.tree.sly!.asked > 1 ? m.slyAgain : m.sly); break;
       case 'flutter': sound.playWhoosh(); break;
       case 'eye': sound.playWhoosh(); host.moment?.(m.eye); break;
       case 'woken': sound.playKnock(); host.moment?.(m.woken); break;
