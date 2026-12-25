@@ -47,11 +47,12 @@ Each cure taken out turns its test red: the slower pace, the sitting, getting up
 | `hotNow(x0, x1, y)` | this ground is hot now; the glow is drawn here (9-4's look) |
 | `coolNow(x0, x1, y)` | shade here now, as wide as it is by now; the blue on the ground is drawn here, the crown or the sleeper by whoever says so (9-1, 9-6) |
 | `coolHim()` | nothing warms him this step (9-6's mud, 9-9's sock) |
+| `warmHim(by)` | he is this much hotter, once: 9-1's landings (the lead, 3:29 PM: a hop is the way over everywhere, but where a level's own piece says otherwise) |
 | `isHot(x, y)` | is this spot hot now, shade counted (9-1's stick) |
 | `heat`, `sits` | 0 to 1; he sits and fans himself |
 
 - Plain ground never warms him. A level with only another piece's heat lays `hot: []` in a beat.
-- `kind: 'earth'` in `cools`: soft ground where he can MAKE a shade. It is not cool and draws nothing, but it counts as a cool place in sight: 9-1's turn ("no shade is in sight") could not be laid without it.
+- `kind: 'earth'` in `cools`: soft ground where he can MAKE a shade. It is not cool and draws nothing, but it counts as a cool place in sight: 9-1's turn ("no shade is in sight") could not be laid without it. The lead: only where he can make the shade himself and has learned it. No check sees that; it is the level's own to keep.
 - **The check cannot see what is said in play.** That a cool place is in sight from 9-4's look, and that its heat never lasts, is that level's own to test.
 - Looked at on the built page, both ways up, with a stand-in that slides and one that opens. Not yet used by a real level.
 

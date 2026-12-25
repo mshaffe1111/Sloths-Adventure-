@@ -39,7 +39,7 @@ export const HEAT = {
 /** a strip of hot ground: from x0 to x1, on top of the floor at y */
 export interface HotRow { x0: number; x1: number; y: number }
 /** what is cool: a big leaf, a rock that leans over, a cloud, a wing going over, a puddle. `earth`: soft ground where he can MAKE a shade (9-1's planted stick): it is not cool and this piece draws
- *  nothing there, but it counts as a cool place in sight, and the piece that lets a shade grow there asks for it (HeatDoor.coolNow) */
+ *  nothing there, but it counts as a cool place in sight: ONLY where he can make the shade himself and has LEARNED it by then (the lead, 12-25; the level's own to keep). And the piece that lets a shade grow there asks for it (HeatDoor.coolNow) */
 export type CoolKind = 'leaf' | 'rock' | 'cloud' | 'wing' | 'puddle' | 'earth';
 
 /**
@@ -53,6 +53,9 @@ export interface HeatDoor {
   coolNow(x0: number, x1: number, y: number): void;
   /** nothing warms him this step, wherever he stands (a coat of wet mud) */
   coolHim(): void;
+  /** he is this much hotter (0 to 1), at once: once for one landing. Everywhere a hop is the way over hot ground, but where a level's own piece says otherwise (the lead, 12-25: 9-1, where only the
+   *  stick is). Lost when something cool has him, or he sits */
+  warmHim(by: number): void;
   /** is the ground at (x, y) hot now: laid or said, and nothing cool on it? (a stick's foot, a thing put down) */
   isHot(x: number, y: number): boolean;
   /** how hot he is, 0 to 1; he sits and fans himself */
@@ -90,7 +93,7 @@ export type HeatEvent = 'hops' | 'sits' | 'up' | 'cooled' | null;
 export const newHeatRun = (): HeatRun => ({ heat: 0, sits: 0, since: Infinity, was: 0, sat: 0 });
 
 /** one step. `cool`: something cool has him; `hot`: his feet are on hot ground (cool wins); neither: he is in the air */
-export function stepHeat(r: HeatRun, dt: number, him: { hot: boolean; cool: boolean; runs: boolean }, easy: boolean): HeatEvent {
+export function stepHeat(r: HeatRun, dt: number, him: { hot: boolean; cool: boolean; runs: boolean; /** hotter by this much, now (HeatDoor.warmHim) */ adds?: number }, easy: boolean): HeatEvent {
   r.since += dt;
   if (him.cool) {
     const was = r.heat, sat = r.sits > 0;
@@ -106,10 +109,11 @@ export function stepHeat(r: HeatRun, dt: number, him: { hot: boolean; cool: bool
     r.sits = 0; r.heat = HEAT.up;
     return 'up';
   }
-  if (!him.hot) return null;
+  if (!him.hot && !him.adds) return null;
   const was = r.heat;
-  r.heat = Math.min(1, r.heat + dt / ((him.runs ? HEAT.run : HEAT.stand) * (easy ? HEAT.easy : 1)));
-  if (r.heat >= 1) { r.sits = HEAT.sit; r.sat++; return 'sits'; }
+  r.heat = Math.min(1, r.heat + (him.adds ?? 0) + (him.hot ? dt / ((him.runs ? HEAT.run : HEAT.stand) * (easy ? HEAT.easy : 1)) : 0));
+  // (he sits down on the ground, never in the air)
+  if (r.heat >= 1 && him.hot) { r.sits = HEAT.sit; r.sat++; return 'sits'; }
   return was < HEAT.hops && r.heat >= HEAT.hops ? 'hops' : null;
 }
 /** the share of his pace he has */
