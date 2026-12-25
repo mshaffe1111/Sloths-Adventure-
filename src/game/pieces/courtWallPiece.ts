@@ -11,15 +11,17 @@ const banksOf = (p: Platform, all: readonly Platform[]) => (['l', 'r'] as const)
 
 export class CourtWallPiece implements StagePiece {
   readonly kind = 'courtWall';
+  /** its walls and houses lie behind him, and behind the flags (thingsee.mjs) */
+  readonly paintsOver = 'back' as const;
   readonly layers: readonly PieceLayer[] = ['back'];
   readonly walls: CourtWall[];
   readonly backs: LineBack[];
   readonly houses: House[];
   constructor(walls: readonly Platform[], all: readonly Platform[], lines: ReadonlyArray<ReadonlyArray<{ x: number; y: number }>> = [], houses: readonly HouseRow[] = []) {
-    loadAsks(); this.houses = houses.map((q) => ({ ...q }));
+    loadAsks(); this.houses = houses.map((q) => ({ ...q })); const built = houses.some((q) => !q.plain);
     this.backs = lineBacks(lines, all);
     // (its top is worn light only where feet can come: nothing solid lies on it)
-    this.walls = walls.map((p) => ({ p, h: standsOver(p, all), open: houses.length > 0, ...(houses.length ? { bank: banksOf(p, all) } : {}), top: !all.some((q) => q !== p && q.type === 'solid' && q.y < p.y && q.y + q.height > p.y - 30 && q.x < p.x + p.width - 2 && q.x + q.width > p.x + 2) }));
+    this.walls = walls.map((p) => ({ p, h: standsOver(p, all), open: built, ...(built ? { bank: banksOf(p, all) } : {}), top: !all.some((q) => q !== p && q.type === 'solid' && q.y < p.y && q.y + q.height > p.y - 30 && q.x < p.x + p.width - 2 && q.x + q.width > p.x + 2) }));
   }
   step() { /* it stands */ }
   draw(ctx: CanvasRenderingContext2D, _layer: PieceLayer, host: PieceHost) {

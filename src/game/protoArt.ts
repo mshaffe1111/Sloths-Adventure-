@@ -23,7 +23,7 @@ import { drawCutArt } from './w1CutArt.ts';
 import { drawCrumbleTile } from './crumbleArt.ts';
 import { SHOWS_BREAK, breaks, drawCrumbs, dryBough } from './dryBough.ts';
 import { shakeOffset as breakShake } from './spanArt.ts';
-import { drawW7SwingLiana, drawW7TempleWall, HIGH_LEDGE, highLedge, meetsHigher } from './w7TempleArt.ts';
+import { drawW7SwingLiana, drawW7TempleWall, groundUnder, HIGH_LEDGE, highLedge, meetsHigher, standLine } from './w7TempleArt.ts';
 import { drawW7Face } from './w7FaceArt.ts';
 import { drawW810Face } from './w810FaceArt.ts';
 import { shakeOffset } from './spanArt.ts';
@@ -2385,7 +2385,11 @@ function drawGround(ctx: CanvasRenderingContext2D, platforms: Platform[], banks:
       return !q || q.y - p.y >= HIGH_LEDGE;
     };
     const wall = high && { ...high, left: drop('l'), right: drop('r'), ...meetsHigher(p, banks) };
+    // (one that stands on ground ends at its line)
+    const on = wall ? groundUnder(p, banks) : undefined;
+    if (on) { ctx.save(); ctx.beginPath(); standLine(p, on, wall!).forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.closePath(); ctx.clip(); }
     drawBankArt(ctx, p, how.open, false, view.y1 ?? 0, view, wall || undefined);
+    if (on) ctx.restore();
     if (over.length) {
       ctx.restore();
       // (its underside AFTER the ceiling's clip, over its own x span only: the painted strip's edge on the line and its roots hanging

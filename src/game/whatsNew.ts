@@ -20,6 +20,20 @@ export interface Release {
 
 export const WHATS_NEW: Release[] = [
   {
+    version: '0.10.24',
+    date: '2026-12-24',
+    title: 'Into the old ruins',
+    items: [
+      'World 7: ten new stages in the old ruins. The temple door stands open!',
+      '7-3: everybody there has lost their chair. I bring the chairs back!',
+      '7-6: the floors are old. So I dig my way down!',
+      '7-7: somebody small is a long way from home.',
+      '7-9: four of us have to get through the hall. All four!',
+      'Flags that hid behind trees and walls in Worlds 3, 4 and 5 can be seen now.',
+      'Quick flicks are heard more often.',
+    ],
+  },
+  {
     version: '0.10.23',
     date: '2026-12-24',
     title: 'A few bumps, smoothed out',
