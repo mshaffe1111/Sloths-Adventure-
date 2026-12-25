@@ -231,6 +231,8 @@ export interface GeneratedStage {
   roofLeaves?: import('./roofLeaf.ts').RoofLeaf[];
   /** a wall he goes up by his two hands (hands.ts, ENG-W6LEAF; pieces/handsPiece.ts) */
   hands?: import('./hands.ts').StageHands;
+  /** trees he bends and is thrown by (bentTree.ts, ENG-STEPFOOT; pieces/bentTreePiece.ts) */
+  bentTrees?: import('./bentTree.ts').BentTreeRow[];
   /** vines rolled up in stone fists (fistVine.ts, ENG-W6LEAF; pieces/fistVinePiece.ts) */
   fists?: import('./fistVine.ts').FistVineLaid[];
   /** green water inside an old wall, look only (wallWater.ts, ENG-W6LEAF; pieces/wallWaterPiece.ts) */
