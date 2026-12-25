@@ -58,11 +58,6 @@ test('a fall: back on his bank, no heart lost, the light is out, the jar and she
   assert.ok(q.piece.jar === 'lies' || q.piece.jar === 'paws', q.piece.jar);
   assert.equal(q.piece.m.mode, 'wait');
 });
-  assert.equal(q.end, 'fell');
-  sim.stand(big[0].x + 300, big[0].y); assert.equal(p.hp, hp); void piece;
-  for (let t = 0; t < 2; t += DT) q.piece.step(DT, (sim.e as unknown as { pieceHost: never }).pieceHost);
-  assert.equal(q.piece.jar, 'lies');
-});
 test('the lazy ways get nobody over even the first: the thumb held right with a flick at each throw or light, or mashing', () => {
   for (const way of ['throw', 'light', 'mash', 'leaf'] as const) {
     const { sim, p, big, piece } = toy();
