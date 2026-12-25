@@ -62,10 +62,19 @@ const puff = () => bake('puff', 40, 40, (g) => {
 });
 const drop = () => bake('drop', 10, 14, (g) => { g.fillStyle = '#8fd0f0'; g.strokeStyle = '#4c93bd'; g.lineWidth = 1; g.beginPath(); g.moveTo(5, 1); g.quadraticCurveTo(10, 8, 5, 13); g.quadraticCurveTo(0, 8, 5, 1); g.fill(); g.stroke(); });
 /** the leaf he fans himself with: its stalk's end at (6, 40) */
-const fan = () => bake('fan', 58, 52, (g) => {
-  g.strokeStyle = '#3f6b36'; g.lineWidth = 3; g.lineCap = 'round'; g.beginPath(); g.moveTo(6, 40); g.lineTo(20, 28); g.stroke();
-  g.fillStyle = '#6fae55'; g.lineWidth = 2; g.beginPath(); g.moveTo(16, 32); g.bezierCurveTo(12, 6, 38, 0, 55, 4); g.bezierCurveTo(56, 26, 40, 42, 16, 32); g.fill(); g.stroke();
-  g.beginPath(); g.moveTo(18, 30); g.lineTo(48, 9); g.moveTo(28, 22); g.lineTo(28, 11); g.moveTo(34, 19); g.lineTo(45, 21); g.stroke();
+/** (painted as the wood's own leaves are: an ink line, a lit half and a shaded one, pale veins. ART-W6, 12-25) */
+const fan = () => bake('fan', 116, 104, (g) => {
+  g.scale(2, 2); g.lineCap = g.lineJoin = 'round';
+  const line = (w: number, c: string, f: () => void) => { g.strokeStyle = c; g.lineWidth = w; g.beginPath(); f(); g.stroke(); }, rib = () => { g.moveTo(17, 31); g.quadraticCurveTo(33, 22, 52, 6.5); };
+  const leaf = () => { g.beginPath(); g.moveTo(16, 32); g.bezierCurveTo(10, 20, 17, 9, 27, 6); g.lineTo(28.5, 9.5); g.bezierCurveTo(36, 2, 47, 3, 55, 4); g.bezierCurveTo(56, 15, 53, 24, 46, 29); g.lineTo(42.5, 27); g.bezierCurveTo(37, 36, 25, 37, 16, 32); g.closePath(); };
+  line(5, '#1f2a1c', () => { g.moveTo(6, 40); g.quadraticCurveTo(12, 37, 18, 30); }); line(2.4, '#7d9a4c', () => { g.moveTo(6.4, 39.6); g.quadraticCurveTo(12, 36.6, 18, 30); });
+  const lit = g.createLinearGradient(20, 6, 46, 32); lit.addColorStop(0, '#a4cf68'); lit.addColorStop(0.55, '#6faa50'); lit.addColorStop(1, '#4c8a47'); leaf(); g.fillStyle = lit; g.fill();
+  g.save(); leaf(); g.clip();
+  g.fillStyle = 'rgba(28,72,52,0.42)'; g.beginPath(); rib(); g.lineTo(60, 40); g.lineTo(14, 44); g.fill();
+  line(1.1, 'rgba(222,240,170,0.85)', () => { for (const [x, y, u, v] of [[25, 26.6, 21, 13], [33, 21.6, 32, 9], [41, 15.6, 42, 6]]) { g.moveTo(x, y); g.quadraticCurveTo(x - 1, (y + v) / 2, u, v); } });
+  line(1, 'rgba(170,210,130,0.6)', () => { for (const [x, y, u, v] of [[27, 25.4, 37, 31], [35, 20.2, 46, 24], [43, 14, 53, 15]]) { g.moveTo(x, y); g.quadraticCurveTo((x + u) / 2, y + 1, u, v); } });
+  line(1.6, '#dcefb0', rib); g.restore();
+  leaf(); g.strokeStyle = '#1f2a1c'; g.lineWidth = 1.9; g.stroke();
 });
 
 /** a cool thing, whole: its light on the ground, the pale blue under it, and itself */
@@ -208,9 +217,13 @@ export function drawHotHim(ctx: G, p: PlayerState, r: HeatRun, onHot: boolean, t
   if (!drew) return false;
   g.setTransform(OWN.k, 0, 0, OWN.k, OWN.x * OWN.k, OWN.y * OWN.k);
   g.globalCompositeOperation = 'source-atop';
-  const head = sits ? -74 : p.ducking ? -66 : -92, wash = g.createLinearGradient(0, head, 0, head + 84), a = Math.min(0.62, 0.68 * pink);
-  wash.addColorStop(0, `rgba(238,44,44,${a.toFixed(3)})`); wash.addColorStop(0.45, `rgba(240,64,52,${(a * 0.8).toFixed(3)})`); wash.addColorStop(1, `rgba(244,96,64,${(a * 0.22).toFixed(3)})`);
-  g.fillStyle = wash; g.fillRect(-OWN.x, -OWN.y, OWN.w, OWN.h);
+  // (a blush, from the head down: his face first and most, then as far down him as he is hot; under it his own paint stays to be seen. The lead, 12-25: never his whole body one tint)
+  const top = sits ? -74 : p.ducking ? -66 : -92, down = 34 + 46 * pink, k = sits ? 0.7 : 1, wash = g.createLinearGradient(0, top, 0, top + down), a = 0.46 * pink * k;
+  wash.addColorStop(0, `rgba(240,62,58,${a.toFixed(3)})`); wash.addColorStop(0.5, `rgba(242,78,66,${(a * 0.62).toFixed(3)})`); wash.addColorStop(1, 'rgba(244,96,74,0)');
+  g.fillStyle = wash; g.fillRect(-OWN.x, top - 20, OWN.w, down + 20);
+  const cx = p.facing * (sits ? 6 : 8), cy = top + 30, cheek = g.createRadialGradient(cx, cy, 2, cx, cy, 27), c0 = Math.min(0.5, 0.56 * pink) * k;
+  cheek.addColorStop(0, `rgba(255,84,84,${c0.toFixed(3)})`); cheek.addColorStop(0.55, `rgba(255,84,84,${(c0 * 0.5).toFixed(3)})`); cheek.addColorStop(1, 'rgba(255,84,84,0)');
+  g.fillStyle = cheek; g.fillRect(cx - 27, cy - 27, 54, 54);
   g.globalCompositeOperation = 'source-over';
   const x = p.x + (p.grounded ? p.drawDx ?? 0 : 0), up = hop?.up ?? 0;
   if (p.grounded && !p.noShadow) { ctx.save(); ctx.translate(x, p.y); drawFootDisc(ctx, p, 22 * 1.05 * HERO_SPRITE_SCALE * (1 - up / 60)); ctx.restore(); }
