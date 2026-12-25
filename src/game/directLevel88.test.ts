@@ -29,3 +29,14 @@ test('THE THIRD STAR is for the petals, nine of the ten, and never for a run: no
   assert.equal(ten.length, 10); assert.equal(P.star, false); ten.slice(0, 8).forEach((c) => { c.collected = true; }); assert.equal(P.star, false); ten[8].collected = true; assert.equal(P.star, true);
   const stars = (sec: number, done: boolean, hp = 1, lost = 0) => calculateLevelStars(sec, 0, hp, done ? 1 : 0, lost); assert.equal(stars(5, false), 2); assert.equal(stars(900, true), 3); assert.equal(stars(900, true, 1, 1), 2);
 });
+test('WHO PUTS THE PHONE AWAY COMES BACK TO HIS TREE: a flag at the foot of the second and of the third, his as he wakes there; from it the trees behind him are asleep, his petals are his, and the little one has her three things', () => {
+  type E = { checkpoint: { x: number; y: number }; currentStage: { checkpoints: Array<{ x: number; y: number; reached?: boolean }> }; heldRun(): unknown; startAtFlag(at: object): void; collectibles: Array<{ type: string; arc?: boolean; collected: boolean }> };
+  const play = () => { const r = chairToy(NIGHT_TREE_TOY, level88Layout, 'normal'), P = (r.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'nightTree') as unknown as NightTreePiece; return { r, P, e: r.e as unknown as E, on: () => { (P as unknown as { onward(p: unknown): void }).onward(r.p); for (let f = 0; f < 6; f++) r.frame({}); } }; };
+  const cps = play().e.currentStage.checkpoints; assert.equal(cps.length, 2); [0, ...cps.map((c) => c.x)].reduce((a, b) => { assert.ok(b - a < 2300, `${b - a}`); return b; });
+  for (const trees of [1, 2]) {
+    const a = play(); a.e.collectibles.filter((c) => c.type === 'flower' && c.arc)[1].collected = true; for (let k = 0; k < trees; k++) a.on(); const cp = a.e.currentStage.checkpoints[trees - 1]; assert.ok(cp.reached, 'his flag as he wakes'); assert.deepEqual({ x: a.e.checkpoint.x, y: a.e.checkpoint.y }, { x: cp.x, y: cp.y });
+    const b = play(), run = a.e.heldRun(); b.e.startAtFlag({ x: cp.x, y: cp.y, run }); for (let f = 0; f < 10; f++) b.r.frame({}); assert.equal(b.P.tree.r, a.P.tree.r, 'the same tree'); assert.ok(Math.abs(b.P.far() - a.P.far()) < 1e-9 && b.P.far() > 0, `${b.P.far()} ${a.P.far()}`); assert.ok(b.r.p.x > b.P.tree.r.x && b.r.p.x < b.P.tree.r.x + b.P.tree.r.w && b.r.p.y === b.P.tree.r.floor);
+    assert.equal(b.e.collectibles.filter((c) => c.type === 'flower' && c.arc && c.collected).length, 1); assert.deepEqual(b.P.tree.worn, trees === 2 ? { leaf: true, cap: true, feather: true } : null);
+    for (let f = 0; f < 90; f++) b.r.frame({}); assert.ok(b.P.tree.beasts.some((q) => q.mode !== 'wait'), 'and they come out');
+  }
+});
