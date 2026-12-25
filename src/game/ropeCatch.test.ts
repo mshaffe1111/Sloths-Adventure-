@@ -8,13 +8,14 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { RealPlay, DT } from './realPlay.ts';
 import { HANG_DROP, ROPE_OVERLAP, ROPE_RISE, ropeYAt } from './rope.ts';
+import { rolledSample } from './rolledSample.ts';
 import type { Collectible, Platform, Rope } from './types.ts';
 
 const G = 600;
 const plat = (id: number, x: number, x1: number, y = G): Platform => ({ id, x, y, width: x1 - x, height: 400, type: 'solid' }) as Platform;
 /** two ledges, a required rope over the 500 px gap between them (as gen2's rope rule and World 3 hang them) */
 function world(extra: { plats?: Platform[]; ropes?: Rope[]; flowers?: Collectible[] } = {}) {
-  const r = new RealPlay('8-2', 1);
+  const r = new RealPlay(rolledSample('8-9', '8-8', '8-5', '8-1', '1-9'), 1);
   const a = plat(1, 0, 1000), b = plat(2, 1500, 2600);
   const rope: Rope = { id: 1, x0: a.x + a.width - ROPE_OVERLAP, x1: b.x + ROPE_OVERLAP, y: G - ROPE_RISE, g0: G, g1: G, required: true };
   r.bare([a, b, ...(extra.plats ?? [])], [], [rope, ...(extra.ropes ?? [])]);

@@ -1,0 +1,23 @@
+import { createRequire } from 'node:module'; const { chromium } = createRequire('/home/user/Sloths-Adventure-/package.json')('playwright');
+const how=process.argv[2],out='$S/82/lost',[w,h]=how==='up'?[390,844]:[844,390],b=await chromium.launch({args:['--enable-unsafe-swiftshader']});
+const open=async()=>{const c=await b.newContext({viewport:{width:w,height:h},deviceScaleFactor:1,isMobile:true,hasTouch:true}),p=await c.newPage();await c.route(/script\.google\.com/,r=>r.abort());p.on('pageerror',e=>console.log('ERR',e.message.slice(0,200)));
+ await p.addInitScript({content:"localStorage.setItem('sloth_howto_seen','1');localStorage.setItem('sloth_coach_done','1');"});
+ await p.goto('http://127.0.0.1:5231/?lessons=off',{timeout:300000});await p.waitForFunction('typeof window.__play==="function"',null,{timeout:300000});await p.waitForTimeout(3000);
+ for(let t=0;t<14;t++){await p.evaluate("window.__play('8-2',1)").catch(()=>{});await p.waitForTimeout(1500);if(await p.evaluate("window.__engine?.()?.currentStage?.config?.id==='8-2'").catch(()=>false))break;}await p.waitForTimeout(4500);return p;};
+const D=(p,js,...a)=>p.evaluate(([js,a])=>{const e=window.__engine(),d=e.pieces.find(q=>q.kind==='dream');return new Function('e','d','a',js)(e,d,a);},[js,a]);
+const at=(p,world,x,y)=>D(p,"d.hangs=null;d.met=true;if(d.world!==a[0])d.set(e,a[0]);Object.assign(e.player,{x:a[1],y:a[2],vx:0,vy:0,grips:undefined,yawns:undefined});",world,x,y);
+const shot=async(p,n)=>{await p.screenshot({path:`${out}/${how}-${n}.jpg`,type:'jpeg',quality:88});};
+{const p=await open();await at(p,'awake',3060,3498);
+ // (the wayside card is read first, as a child would)
+ await p.waitForTimeout(6000);const card=await p.$('text=Tap here');if(card){await card.tap().catch(()=>{});}
+ const see=async(n,re,most=60,none=false)=>{for(let i=0;i<most;i++){const t=await p.evaluate("document.body.innerText"),m=t.match(re);if(m){await p.waitForTimeout(700);await shot(p,n);console.log(how,n,'said:',m[0],'| world',await D(p,"return d.world"),'lost',await D(p,"return d.lost.toFixed(1)"));return;}await p.waitForTimeout(500);}console.log(how,n,none?'rightly not said':'NOT SAID',await D(p,"return d.lost.toFixed(1)"));};
+ await see('1-first',/Hop up into[^\n]*/);await p.waitForTimeout(33000);
+ await at(p,'awake',4700,3488);await D(p,"d.hung.add(0);d.lost=27");await see('2-awake',/No way on\? Sleep[^\n]*/);await p.waitForTimeout(33000);
+ await at(p,'dream',9640,2204);await D(p,"d.lost=27;Object.assign(d.tapir,{x:9860,y:2260})");await see('3-dream',/No way on\? Wake[^\n]*/);await p.context().close();}
+{const p=await open();await at(p,'awake',4700,3488);await D(p,"d.hung.add(0);d.lost=27");await p.waitForTimeout(4500);console.log(how,'asked for, waits:',await D(p,"return d.lostTold"));await at(p,'dream',9640,2204);let bad=0;for(let i=0;i<60;i++){if(/Sleep on it/.test(await p.evaluate("document.body.innerText")))bad++;await p.waitForTimeout(500);}console.log(how,'4-late','"Sleep on it" over him asleep:',bad,'times in 30 s');await p.context().close();}
+if(process.argv[3]==='cards')for(const want of [14,16]){const p=await open();const P=await D(p,"return d.things.petals.map(q=>[q.it.x,q.it.y,q.in])");let n=0;
+ for(const [x,y,world] of P){n=await D(p,"return d.things.petals.filter(q=>q.it.collected).length");if(n>=want)break;for(let t=0;t<4;t++){await at(p,world,x,y+20);await p.waitForTimeout(120);if(await D(p,"return d.things.petals.filter(q=>q.it.collected).length")>n)break;}}
+ console.log(how,'petals',await D(p,"return d.things.petals.filter(q=>q.it.collected).length"),'star',await D(p,"return d.star"));
+ await at(p,'hill',15600,690);await p.waitForTimeout(5500);const cdp=await p.context().newCDPSession(p),send=(type,touchPoints)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints});await send('touchStart',[{x:w*.24,y:h*.8,id:1}]);await send('touchMove',[{x:w*.24+60,y:h*.8,id:1}]);
+ for(let i=0;i<24;i++){await p.waitForTimeout(700);if(await D(p,"return !!e.exitTotemReached"))break;}await send('touchEnd',[]);await p.waitForTimeout(9000);await shot(p,'card-'+want);console.log((await p.evaluate("document.body.innerText")).replace(/\n+/g,' | ').slice(0,260));await p.context().close();}
+await b.close();

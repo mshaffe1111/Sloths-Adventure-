@@ -8,12 +8,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { RealPlay, DT } from './realPlay.ts';
 import { ROOT_SPEED, ROPE_SPEED, ropeSpeed } from './rope.ts';
+import { rolledSample } from './rolledSample.ts';
 import type { Platform, Rope } from './types.ts';
 
 const G = 600;
 /** one long walkable floor and a root over it, `up` px over the floor (3-2's Normal root is 190), its ends in the roof */
 function world(speed: number | undefined, up = 190) {
-  const r = new RealPlay('8-2', 1);
+  const r = new RealPlay(rolledSample('8-9', '8-8', '8-5', '8-1', '1-9'), 1);
   const floor = { id: 1, x: 0, y: G, width: 3000, height: 400, type: 'solid' } as Platform;
   const rope: Rope = { id: 1, x0: 800, x1: 2200, y: G - up, g0: G, g1: G, required: false, look: 'root', ...(speed !== undefined ? { speed } : {}) };
   r.bare([floor], [], [rope]);

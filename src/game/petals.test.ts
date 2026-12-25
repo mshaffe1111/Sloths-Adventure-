@@ -74,8 +74,8 @@ function met(st: GeneratedStage): Array<{ x: number; y: number }> {
 }
 
 test('spread out (Matt, 2026-10-30): the long petal-free stretches are few; every world but its special stages runs at most 2 screens without a petal', () => {
-  // (4-D and 8-2 hold no petals by design: Dot's stage and 8-2's night blooms; 1-7's long liana run is left to the swing checks)
-  const open = new Set(['4-D', '8-2', '1-7']);
+  // (4-D holds no petals by design: Dot's stage; 1-7's long liana run is left to the swing checks)
+  const open = new Set(['4-D', '1-7']);
   const long: string[] = [];
   for (const l of levels) {
     if (open.has(l.id)) continue;

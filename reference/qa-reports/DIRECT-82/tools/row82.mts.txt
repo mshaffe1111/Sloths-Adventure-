@@ -1,0 +1,3 @@
+import '/home/user/Sloths-Adventure-/src/game/headlessDom.ts';
+import { level82Layout } from '/home/user/Sloths-Adventure-/src/game/direct/level82.ts';
+console.log(JSON.stringify((level82Layout("normal") as any).beats[0].dreams));

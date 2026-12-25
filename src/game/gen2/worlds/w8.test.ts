@@ -13,6 +13,7 @@ import { generateAllLevels } from '../../worldsData.ts';
 import { buildGen2Stage, layLocal, planBudget, rngFor } from '../pipeline.ts';
 import type { SectionTemplate } from '../types.ts';
 import { W8_CREATURES, W8_GEN2_STAGES, W8_MANIFEST, W8_NEW_LINES, W8_PROPS, W8_TIPS, w8Finish } from './w8.ts';
+import { DIRECT_LEVELS } from '../../direct/registry.ts';
 import { W8_DARK_REQUIRED, W8_GAME_STAGES, W8_REQUIRED, W8_SWING_STAGES, w8Falls, w8GameKit } from './w8Game.ts';
 import { W8_SECTIONS, W8_THEME } from './w8Sections.ts';
 import { W8_BRANCH_SECTIONS } from './w8Branch.ts';
@@ -92,7 +93,8 @@ test('the sections lay in their own space, 600-1800 px (+370 a liana, +300 a rop
 
 test('each stage: the themes its sections use are opened by its gates, it holds a dark section, its required sections are its own', () => {
   const themes = new Set<string>(Object.values(W8_THEME));
-  for (const id of W8_GAME_STAGES) {
+  // (one laid by hand has no gates and no kit of its own any more: direct/world8.ts, 8-2 since 12-25)
+  for (const id of W8_GAME_STAGES.filter((q) => !DIRECT_LEVELS[q])) {
     const n = Number(id.split('-')[1]);
     const M = w8GameKit(n).manifest;
     const mine = (s: SectionTemplate) => s.archetypes === 'any' || s.archetypes.includes(cfgOf(id).objectiveType as never);
