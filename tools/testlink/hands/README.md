@@ -21,7 +21,7 @@ It sees a pair lying side by side as one, gets behind it and rolls it; `OLD=1` l
 
 8-7 "The slow one": `slowone.mjs PORT name 2 1 690 300 up 2 8` waits till the small one is on him past x 690, then flicks up 300 ms later.
 
-8-9: `wood.mjs` plays a list of steps, e.g. `'x700;call;w1500;hop:1262:805:1;hang:4450:5000'` (run to, call, wait, one hop, hang on the flower leaning). It prints who is called, taken, set down and brought home.
+8-9: `wood.mjs` plays a list of steps, e.g. `'x700;call;w1500;hop:1262:805:1;hang:4450:5000'` (run to, call, wait, one hop, hang on the flower leaning). It prints who is called, taken, set down and brought home. `flower.mjs PORT name X` tries every way to hold on to the flower at X and to let go.
 
 8-10, folder `w810`. Its page needs `#two` for round two: serve the built folder (`python3 -m http.server`) and give handplay.mjs the address with `#two`.
 - `dream2.mjs` round two (build 2d31263e8 on): `near` / `far` flower, `LOW=1` takes the low road under her, `STAY=14` stands still by her, `NOHIDE=1` does not hide when she comes. `three.mjs` round three: hangs at ring 0-2 (build 565269efd on; it climbs to ring 1) and waits, `ONE=1` stops after one page (late `-1`), or hops as she lands (late in ms); `HOLD=1` keeps a thumb on, `HOLD=1 DARE=0.6` lifts it that many s before she lands. Both play `#all`, after `bat3.mjs` has won round one.
