@@ -38,8 +38,8 @@ All home, no rescue. The pause after a put-back shifted by a few frames (layouts
 - Middle Normal: nothing changes (23, 23): he never missed twice on one side.
 
 ## Tests
-`thirdTry.test.ts` (new): 2 of 2 on both trees; with the rule off, layout 38 goes back to one place three times and more, as planted. Runs with no second miss are the same step for step.
-Other tests that play bots: 17 of the 81 files, 277 tests, all green, and 7-3 and 7-8's pace (4 of 4), on 281897ead. NOT RUN: the other 64 files that use a bot, tierBots.test.ts.
+`thirdTry.test.ts` (new): 2 of 2 on both trees; with the rule off, layout 38 (its pause at 0.6 s) goes back to one place three times and more, as planted. Runs with no second miss are the same step for step.
+Other tests that play bots: 20 files, 277 tests, all green, and 7-3 and 7-8's pace (4 of 4), on 281897ead. NOT RUN: the other files that use a bot (some 65), tierBots.test.ts.
 **tierBots.test.ts will be red with it** until the expert's runs are recorded again: some of them change. Types clean, generality PASS.
 
 # w1-high-walk-up: what do people do there that he doesn't? (first look)

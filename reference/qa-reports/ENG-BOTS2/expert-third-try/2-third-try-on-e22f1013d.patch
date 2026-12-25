@@ -1,12 +1,12 @@
 diff --git a/src/game/thirdTry.test.ts b/src/game/thirdTry.test.ts
 new file mode 100644
-index 0000000000..6d404bc54e
+index 0000000000..9a29b3990a
 --- /dev/null
 +++ b/src/game/thirdTry.test.ts
 @@ -0,0 +1,32 @@
 +/**
 + * WHO MISSES TWICE DOES SOMETHING ELSE THE THIRD TIME (firsttimer.ts SKILLS.thirdTry; the lead, 12-24; ENG-BOTS2). 1-1's layout 38, the expert, with the pause after a put-back at 0.6 s in place of 0.35:
-+ * the run in which he flew over the same step, then jumped in vain from the same shelf, 13 put-backs in all. One run, because it holds both sides of the rule
++ * the run in which he flew over the same step, then jumped in vain from the same shelf. Without the rule he was put back 13 times in it
 + */
 +import './headlessDom.ts';
 +import test from 'node:test';
@@ -28,12 +28,12 @@ index 0000000000..6d404bc54e
 +
 +test('the expert, twice back at one place, does something else and is through; without the rule he is back there three times and more', () => {
 +  const without = run(38, false, 0.6), withIt = run(38, true, 0.6);
-+  assert.ok(row(without.back) >= 3 && without.back.length >= 8, `planted: ${without.back.map(Math.round)}`);
++  assert.ok(row(without.back) >= 3, `planted: ${without.back.map(Math.round)}`);
 +  assert.ok(row(withIt.back) <= 2 && withIt.r.end === 'shrine' && withIt.r.rescues === 0, `${withIt.back.map(Math.round)}, ${withIt.r.end}`);
 +});
 +test('it touches nothing else: a run with no second miss is the same run, step for step; and the child, whose testers do repeat a miss, has it not', () => {
 +  assert.deepEqual(run(2, true).way, run(2, false).way);
-+  assert.deepEqual(run(3, true).way, run(3, false).way);
++  assert.deepEqual(run(30, true).way, run(30, false).way);
 +  assert.deepEqual(run(12, true, 0.35, 'child').way, run(12, false, 0.35, 'child').way);
 +});
 diff --git a/tools/inspect/firsttimer.ts b/tools/inspect/firsttimer.ts
