@@ -31,6 +31,7 @@ import { drawFallsPillar } from './w4FallsArt.ts';
 import { GORGE_ART, gorgePic, warmGorgeArt } from './gorgeArt.ts';
 import type { Collectible, Platform } from './types.ts';
 import { sheetEpoch, trackAtlas } from './atlasLoader.ts';
+import { sheetAddress } from './sheetSkin.ts';
 import { PROTO_FRAMES, type ProtoFrame } from './protoAtlasData.ts';
 import { KIT_FRAMES } from './kitAtlasData.ts';
 import { frameFoot } from './art/inventory.ts';
@@ -197,7 +198,7 @@ const imgs = new Map<number, HTMLImageElement>();
 const ready = new Set<number>();
 /** the address of a world's kit sheet (World 1's is the full props atlas) */
 export function kitUrl(w: number): string {
-  return w === 1 ? new URL('../assets/proto/props-atlas.webp', import.meta.url).href : new URL(`../assets/kits/w${w}.webp`, import.meta.url).href;
+  return sheetAddress(w, 'kit'); // (sheetSkin.ts)
 }
 function load(w: number) {
   if (imgs.has(w) || typeof Image === 'undefined') return;

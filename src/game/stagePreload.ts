@@ -31,6 +31,7 @@ import { SENTRY_URLS, sentryReady } from './sentrySprite.ts';
 import { W7_CHAIRS_URL, w7ChairsReady } from './w7ChairsArt.ts';
 import { W7_TEMPLE_URLS, w7TempleReady } from './w7TempleArt.ts';
 import { enterWorld, releaseSheets, warmSheets, whenSheetsReady } from './atlasLoader.ts';
+import { wearSkin } from './sheetSkin.ts';
 import { creatureAnimUrl, askedAnims, idleAnimUrls, warmCreatureAnims } from './creatureAnim.ts';
 import { BACK_URL, DOT_BRIDGES_URL, DOT_PROPS_URL, dotPropsReady, warmDotSheets } from './dotFlightArt.ts';
 import { DOT_ATLAS_URL } from './dotSprite.ts';
@@ -361,6 +362,7 @@ export function preloadStage(cfg: Cfg, canvas: HTMLCanvasElement | null, live: (
   if (pending?.id === id) return pending.done;
   // (a stage in another world: the last world's sheets go first, as starting the stage would do)
   enterWorld(cfg.worldIndex);
+  if (!live()) wearSkin(cfg.id); // (sheetSkin.ts; under live play the ground he stands on keeps its own)
   // (the dirty water's sheet is the world's own from World 8 on: badWaterArt.ts)
   if (cfg.worldIndex >= 6) setBadWaterWorld(cfg.worldIndex);
   // (and what every stage shows: stageManifest.ts; the rest of a stage's built contents are got in once it is built, stageReady.ts)

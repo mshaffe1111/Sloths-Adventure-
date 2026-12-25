@@ -62,6 +62,7 @@
  * stage on rolls 1-3 and fails when a sheet it draws is not in its list.) The engine still asks for the built stage's own creatures
  * as it starts (sheetWarm.ts warmStageSheets), for a roll that holds something these lists did not foresee.
  */
+import { hasSkin } from './sheetSkin.ts';
 import { DRESS_NEW_URLS } from './dressNewData.ts';
 import { HAND_STAGES, W3_PUZZLES } from './protoStage.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
@@ -227,7 +228,7 @@ export function stageSheets(cfg: Pick<LevelConfig, 'id' | 'worldIndex' | 'object
   // (Worlds 1, 2 and 5 on their built stages, and Worlds 8-10 on every stage: the dressing sets' sheet, artDress.ts dressSets)
   if (((built && (w === 1 || w === 2 || w === 5)) || w >= 8) && cfg.objectiveType !== 'boss_lair') out.push('dress');
   // (Worlds 8-10: the pieces set into their banks' faces, w810FaceArt.ts)
-  if (w >= 8 && cfg.objectiveType !== 'boss_lair') out.push('faces810');
+  if (w >= 8 && cfg.objectiveType !== 'boss_lair' && !hasSkin(cfg.id)) out.push('faces810');
   // (World 8's fungus steps and knot perches: 8-2's and 8-5's steps, 8-3's perches)
   if (w === 8 && isGen2Stage(cfg) && ['8-2', '8-3', '8-5'].includes(cfg.id)) out.push('w8-fungus');
   // (World 3's built stages that draw them: its glowing caps over the shelf hops and the climb-down trunk tops of a down tower,

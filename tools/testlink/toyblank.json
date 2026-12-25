@@ -1,0 +1,491 @@
+{
+ "about": "Pictures a toy's page asks for and does not get, ON PURPOSE: the toy is gray there. By toy, then by the reason (toyblank.mjs reads it; build.py --toy ends red on any other). A picture a player should see never goes here: it goes on TOY_PAINTED in vite.testlink.config.ts.",
+ "every": {},
+ "toys": {
+  "w89": {
+   "the gray toy stands in World 7's place: its wood, ground, bough kit and gate are drawn flat instead (pieces/grayPiece.ts)": [
+    "backdrops/w7-far.webp",
+    "backdrops/w7-mid.webp",
+    "backdrops/w7-near.webp",
+    "backdrops/w7-sky.webp",
+    "ground/w7.webp",
+    "kits/w7.webp",
+    "props/gates/w7.webp",
+    "w6to10/props-made/w7c-b.webp",
+    "w6to10/props-made/w7c.webp",
+    "w7/climb.webp",
+    "w7/temple-run.webp",
+    "w7/vine-anchors.webp"
+   ],
+   "the engine asks for it on every stage; a gray toy has none of it": [
+    "bosses/boss-fx.webp",
+    "flora/flowers-atlas.webp",
+    "flora/leaves-atlas.webp",
+    "flora/plants-atlas.webp",
+    "props/stage-art.webp",
+    "proto/props-atlas.webp"
+   ]
+  },
+  "along": {
+   "swapped when this check was made, 12-25: written down as the page stood, NOT looked at one by one": [
+    "backdrops/w7-far.webp",
+    "backdrops/w7-mid.webp",
+    "backdrops/w7-near.webp",
+    "backdrops/w7-sky.webp",
+    "bosses/boss-fx.webp",
+    "flora/flowers-atlas.webp",
+    "flora/leaves-atlas.webp",
+    "flora/plants-atlas.webp",
+    "ground/w7.webp",
+    "kits/w7.webp",
+    "props/gates/w7.webp",
+    "proto/props-atlas.webp",
+    "w6to10/props-made/w7c-b.webp",
+    "w6to10/props-made/w7c.webp",
+    "w7/asks.webp",
+    "w7/climb.webp",
+    "w7/hall75.webp",
+    "w7/temple-run.webp",
+    "w7/vine-anchors.webp"
+   ]
+  },
+  "bodies": {
+   "swapped when this check was made, 12-25: written down as the page stood, NOT looked at one by one": [
+    "backdrops/w7-far.webp",
+    "backdrops/w7-mid.webp",
+    "backdrops/w7-near.webp",
+    "backdrops/w7-sky.webp",
+    "flora/flowers-atlas.webp",
+    "flora/leaves-atlas.webp",
+    "flora/plants-atlas.webp",
+    "ground/w7.webp",
+    "kits/w7.webp",
+    "pickups/petal.webp",
+    "props/gates/w7.webp",
+    "proto/props-atlas.webp",
+    "w6to10/props-made/w7c-b.webp",
+    "w6to10/props-made/w7c.webp",
+    "w7/climb.webp"
+   ]
+  },
+  "ceiling": {
+   "swapped when this check was made, 12-25: written down as the page stood, NOT looked at one by one": [
+    "backdrops/w7-far.webp",
+    "backdrops/w7-mid.webp",
+    "backdrops/w7-near.webp",
+    "backdrops/w7-sky.webp",
+    "bosses/boss-fx.webp",
+    "flora/flowers-atlas.webp",
+    "flora/leaves-atlas.webp",
+    "flora/plants-atlas.webp",
+    "ground/w7.webp",
+    "kits/w7.webp",
+    "pickups/petal.webp",
+    "props/gates/w7.webp",
+    "props/stage-art.webp",
+    "proto/props-atlas.webp",
+    "w6to10/props-made/w7c-b.webp",
+    "w6to10/props-made/w7c.webp",
+    "w7/climb.webp",
+    "w7/hall76.webp",
+    "w7/temple-run.webp",
+    "w7/vine-anchors.webp"
+   ]
+  },
+  "climb": {
+   "swapped when this check was made, 12-25: written down as the page stood, NOT looked at one by one": [
+    "bosses/boss-fx.webp",
+    "flora/flowers-atlas.webp",
+    "flora/leaves-atlas.webp",
+    "flora/plants-atlas.webp"
+   ]
+  },
+  "cracks": {
+   "swapped when this check was made, 12-25: written down as the page stood, NOT looked at one by one": [
+    "backdrops/w7-far.webp",
+    "backdrops/w7-mid.webp",
+    "backdrops/w7-near.webp",
+    "backdrops/w7-sky.webp",
+    "bosses/boss-fx.webp",
+    "flora/flowers-atlas.webp",
+    "flora/leaves-atlas.webp",
+    "flora/plants-atlas.webp",
+    "ground/w7.webp",
+    "kits/w7.webp",
+    "pickups/petal.webp",
+    "props/gates/w7.webp",
+    "props/stage-art.webp",
+    "proto/props-atlas.webp",
+    "w1-678/w1-livepost-tall.webp",
+    "w6to10/props-made/w7c-b.webp",
+    "w6to10/props-made/w7c.webp",
+    "w7/asks.webp",
+    "w7/climb.webp",
+    "w7/temple-run.webp",
+    "w7/vine-anchors.webp"
+   ]
+  },
+  "crowns": {
+   "swapped when this check was made, 12-25: written down as the page stood, NOT looked at one by one": [
+    "backdrops/w6-mid.webp",
+    "backdrops/w7long-far.webp",
+    "backdrops/w7long-mid.webp",
+    "backdrops/w7long-near.webp",
+    "backdrops/w7long-sky.webp",
+    "bosses/boss-fx.webp",
+    "flora/flowers-atlas.webp",
+    "flora/leaves-atlas.webp",
+    "flora/plants-atlas.webp",
+    "ground/w7.webp",
+    "kits/w7.webp",
+    "pickups/petal.webp",
+    "props/gates/w7.webp",
+    "props/stage-art.webp",
+    "proto/props-atlas.webp",
+    "story/finds/snail.webp",
+    "w6to10/props-made/w7c-b.webp",
+    "w6to10/props-made/w7c.webp",
+    "w7/asks.webp",
+    "w7/climb.webp",
+    "w7/temple-run.webp",
+    "w7/vine-anchors.webp"
+   ]
+  },
+  "dig": {
+   "swapped when this check was made, 12-25: written down as the page stood, NOT looked at one by one": [
+    "backdrops/w7-far.webp",
+    "backdrops/w7-mid.webp",
+    "backdrops/w7-near.webp",
+    "backdrops/w7-sky.webp",
+    "flora/flowers-atlas.webp",
+    "flora/leaves-atlas.webp",
+    "flora/plants-atlas.webp",
+    "ground/w7.webp",
+    "kits/w7.webp",
+    "props/gates/w7.webp",
+    "props/stage-art.webp",
+    "proto/props-atlas.webp",
+    "w6to10/props-made/w7c-b.webp",
+    "w6to10/props-made/w7c.webp",
+    "w7/climb.webp",
+    "w7/cross.webp",
+    "w7/dig.webp",
+    "w7/hall76.webp"
+   ]
+  },
+  "faces": {
+   "swapped when this check was made, 12-25: written down as the page stood, NOT looked at one by one": [
+    "backdrops/w7-far.webp",
+    "backdrops/w7-mid.webp",
+    "backdrops/w7-near.webp",
+    "backdrops/w7-sky.webp",
+    "flora/flowers-atlas.webp",
+    "flora/leaves-atlas.webp",
+    "flora/plants-atlas.webp",
+    "ground/w7.webp",
+    "kits/w7.webp",
+    "props/gates/w7.webp",
+    "proto/props-atlas.webp",
+    "w1-678/w1-livepost-tall.webp",
+    "w6to10/props-made/w7c-b.webp",
+    "w6to10/props-made/w7c.webp",
+    "w7/asks.webp",
+    "w7/climb.webp",
+    "w7/temple-run.webp",
+    "w7/vine-anchors.webp"
+   ]
+  },
+  "golem": {
+   "swapped when this check was made, 12-25: written down as the page stood, NOT looked at one by one": [
+    "backdrops/w7-far.webp",
+    "backdrops/w7-mid.webp",
+    "backdrops/w7-near.webp",
+    "backdrops/w7-sky.webp",
+    "flora/flowers-atlas.webp",
+    "flora/leaves-atlas.webp",
+    "flora/plants-atlas.webp",
+    "ground/w7.webp",
+    "kits/w7.webp",
+    "props/gates/w7.webp",
+    "proto/props-atlas.webp",
+    "w6to10/props-made/w7c-b.webp",
+    "w6to10/props-made/w7c.webp",
+    "w7/climb.webp",
+    "w7/golem-room.webp",
+    "w7/golem.webp",
+    "w7/hall-side-a.webp",
+    "w7/hall-side-b.webp"
+   ]
+  },
+  "golemfight": {
+   "swapped when this check was made, 12-25: written down as the page stood, NOT looked at one by one": [
+    "flora/flowers-atlas.webp",
+    "flora/plants-atlas.webp",
+    "kits/w7.webp",
+    "proto/props-atlas.webp",
+    "w7/asks.webp",
+    "w7/climb.webp",
+    "w7/hall75.webp"
+   ]
+  },
+  "hall3": {
+   "swapped when this check was made, 12-25: written down as the page stood, NOT looked at one by one": [
+    "backdrops/w7blue-far.webp",
+    "backdrops/w7blue-mid.webp",
+    "backdrops/w7blue-near.webp",
+    "backdrops/w7blue-sky.webp",
+    "bosses/boss-fx.webp",
+    "flora/flowers-atlas.webp",
+    "flora/leaves-atlas.webp",
+    "flora/plants-atlas.webp",
+    "ground/w7.webp",
+    "kits/w7.webp",
+    "proto/props-atlas.webp",
+    "w7/asks.webp",
+    "w7/climb.webp",
+    "w7/hall75.webp",
+    "w7/hold.webp"
+   ]
+  },
+  "head": {
+   "swapped when this check was made, 12-25: written down as the page stood, NOT looked at one by one": [
+    "backdrops/w7-far.webp",
+    "backdrops/w7-mid.webp",
+    "backdrops/w7-near.webp",
+    "backdrops/w7-sky.webp",
+    "flora/flowers-atlas.webp",
+    "flora/leaves-atlas.webp",
+    "flora/plants-atlas.webp",
+    "ground/w7.webp",
+    "kits/w7.webp",
+    "props/gates/w7.webp",
+    "proto/props-atlas.webp",
+    "w6to10/props-made/w7c-b.webp",
+    "w6to10/props-made/w7c.webp",
+    "w7/climb.webp"
+   ]
+  },
+  "heads": {
+   "swapped when this check was made, 12-25: written down as the page stood, NOT looked at one by one": [
+    "backdrops/w7-far.webp",
+    "backdrops/w7-mid.webp",
+    "backdrops/w7-near.webp",
+    "backdrops/w7-sky.webp",
+    "bosses/boss-fx.webp",
+    "flora/flowers-atlas.webp",
+    "flora/leaves-atlas.webp",
+    "flora/plants-atlas.webp",
+    "ground/w7.webp",
+    "kits/w7.webp",
+    "props/gates/w7.webp",
+    "props/stage-art.webp",
+    "proto/props-atlas.webp",
+    "w6to10/props-made/w7c-b.webp",
+    "w6to10/props-made/w7c.webp",
+    "w7/climb.webp",
+    "w7/house.webp",
+    "w7/temple-run.webp",
+    "w7/vine-anchors.webp"
+   ]
+  },
+  "heavy": {
+   "swapped when this check was made, 12-25: written down as the page stood, NOT looked at one by one": [
+    "bosses/boss-fx.webp",
+    "flora/flowers-atlas.webp",
+    "flora/leaves-atlas.webp",
+    "flora/plants-atlas.webp",
+    "props/w1-traps.webp"
+   ]
+  },
+  "lean": {
+   "swapped when this check was made, 12-25: written down as the page stood, NOT looked at one by one": [
+    "backdrops/w7-far.webp",
+    "backdrops/w7-mid.webp",
+    "backdrops/w7-near.webp",
+    "backdrops/w7-sky.webp",
+    "flora/flowers-atlas.webp",
+    "flora/leaves-atlas.webp",
+    "flora/plants-atlas.webp",
+    "ground/w7.webp",
+    "kits/w7.webp",
+    "props/gates/w7.webp",
+    "proto/props-atlas.webp",
+    "w6to10/props-made/w7c-b.webp",
+    "w6to10/props-made/w7c.webp",
+    "w7/climb.webp",
+    "w7/heavy.webp",
+    "w7/sleepers.webp",
+    "w7/temple-run.webp",
+    "w7/vine-anchors.webp"
+   ]
+  },
+  "palm": {
+   "swapped when this check was made, 12-25: written down as the page stood, NOT looked at one by one": [
+    "backdrops/w7-far.webp",
+    "backdrops/w7-mid.webp",
+    "backdrops/w7-near.webp",
+    "backdrops/w7-sky.webp",
+    "bosses/boss-fx.webp",
+    "flora/flowers-atlas.webp",
+    "flora/leaves-atlas.webp",
+    "flora/plants-atlas.webp",
+    "ground/w7.webp",
+    "kits/w7.webp",
+    "pickups/petal.webp",
+    "props/gates/w7.webp",
+    "props/stage-art.webp",
+    "proto/props-atlas.webp",
+    "w6to10/props-made/w7c-b.webp",
+    "w6to10/props-made/w7c.webp",
+    "w7/asks.webp",
+    "w7/climb.webp",
+    "w7/temple-run.webp",
+    "w7/vine-anchors.webp"
+   ]
+  },
+  "road": {
+   "swapped when this check was made, 12-25: written down as the page stood, NOT looked at one by one": [
+    "backdrops/w7dawn-far.webp",
+    "backdrops/w7dawn-mid.webp",
+    "backdrops/w7dawn-near.webp",
+    "backdrops/w7dawn-sky.webp",
+    "bosses/boss-fx.webp",
+    "flora/flowers-atlas.webp",
+    "flora/leaves-atlas.webp",
+    "flora/plants-atlas.webp",
+    "ground/w7.webp",
+    "kits/w7.webp",
+    "pickups/petal.webp",
+    "props/stage-art.webp",
+    "proto/props-atlas.webp",
+    "w6to10/props-made/w7c-b.webp",
+    "w6to10/props-made/w7c.webp",
+    "w7/asks.webp",
+    "w7/climb.webp",
+    "w7/far71.webp",
+    "w7/temple-run.webp",
+    "w7/vine-anchors.webp"
+   ]
+  },
+  "sentry": {
+   "swapped when this check was made, 12-25: written down as the page stood, NOT looked at one by one": [
+    "backdrops/w7-far.webp",
+    "backdrops/w7-mid.webp",
+    "backdrops/w7-near.webp",
+    "backdrops/w7-sky.webp",
+    "bosses/boss-fx.webp",
+    "flora/flowers-atlas.webp",
+    "flora/leaves-atlas.webp",
+    "flora/plants-atlas.webp",
+    "ground/w7.webp",
+    "kits/w7.webp",
+    "props/gates/w7.webp",
+    "props/stage-art.webp",
+    "proto/props-atlas.webp",
+    "w6to10/props-made/w7c-b.webp",
+    "w6to10/props-made/w7c.webp",
+    "w7/asks.webp",
+    "w7/climb.webp",
+    "w7/hall75.webp"
+   ]
+  },
+  "wall": {
+   "swapped when this check was made, 12-25: written down as the page stood, NOT looked at one by one": [
+    "backdrops/w7-far.webp",
+    "backdrops/w7-mid.webp",
+    "backdrops/w7-near.webp",
+    "backdrops/w7-sky.webp",
+    "flora/flowers-atlas.webp",
+    "flora/leaves-atlas.webp",
+    "flora/plants-atlas.webp",
+    "ground/w7.webp",
+    "kits/w7.webp",
+    "props/stage-art.webp",
+    "proto/props-atlas.webp",
+    "w6to10/props-made/w7c-b.webp",
+    "w6to10/props-made/w7c.webp",
+    "w7/carve.webp",
+    "w7/chairs.webp",
+    "w7/climb.webp",
+    "w7/cross.webp"
+   ]
+  },
+  "way": {
+   "swapped when this check was made, 12-25: written down as the page stood, NOT looked at one by one": [
+    "backdrops/w7noon-far.webp",
+    "backdrops/w7noon-mid.webp",
+    "backdrops/w7noon-near.webp",
+    "backdrops/w7noon-sky.webp",
+    "backdrops/w7rain-far.webp",
+    "backdrops/w7rain-mid.webp",
+    "backdrops/w7rain-near.webp",
+    "backdrops/w7rain-sky.webp",
+    "bosses/boss-fx.webp",
+    "flora/flowers-atlas.webp",
+    "flora/leaves-atlas.webp",
+    "flora/plants-atlas.webp",
+    "ground/w7.webp",
+    "kits/w7.webp",
+    "pickups/petal.webp",
+    "props/stage-art.webp",
+    "proto/props-atlas.webp",
+    "w6to10/props-made/w7c-b.webp",
+    "w7/asks.webp",
+    "w7/climb.webp",
+    "w7/house.webp",
+    "w7/temple-run.webp",
+    "w7/vine-anchors.webp"
+   ]
+  },
+  "ways": {
+   "swapped when this check was made, 12-25: written down as the page stood, NOT looked at one by one": [
+    "backdrops/w7-far.webp",
+    "backdrops/w7-mid.webp",
+    "backdrops/w7-near.webp",
+    "backdrops/w7-sky.webp",
+    "bosses/boss-fx.webp",
+    "flora/flowers-atlas.webp",
+    "flora/leaves-atlas.webp",
+    "flora/plants-atlas.webp",
+    "ground/w7.webp",
+    "kits/w7.webp",
+    "pickups/petal.webp",
+    "props/gates/w7.webp",
+    "props/stage-art.webp",
+    "proto/props-atlas.webp",
+    "w7/asks.webp",
+    "w7/climb.webp",
+    "w7/hall75.webp",
+    "w7/tower-sky.webp",
+    "w7/tower.webp",
+    "w7/ways-room.webp",
+    "w7/ways-sun.webp"
+   ]
+  },
+  "whoawake": {
+   "swapped when this check was made, 12-25: written down as the page stood, NOT looked at one by one": [
+    "backdrops/w7noon-far.webp",
+    "backdrops/w7noon-mid.webp",
+    "backdrops/w7noon-near.webp",
+    "backdrops/w7noon-sky.webp",
+    "bosses/boss-fx.webp",
+    "flora/flowers-atlas.webp",
+    "flora/leaves-atlas.webp",
+    "flora/plants-atlas.webp",
+    "ground/w7.webp",
+    "kits/w7.webp",
+    "pickups/petal.webp",
+    "props/gates/w7.webp",
+    "props/stage-art.webp",
+    "proto/props-atlas.webp",
+    "w6to10/props-made/w7c-b.webp",
+    "w6to10/props-made/w7c.webp",
+    "w7/asks.webp",
+    "w7/climb.webp",
+    "w7/hall75.webp",
+    "w7/temple-run.webp",
+    "w7/vine-anchors.webp"
+   ]
+  }
+ }
+}

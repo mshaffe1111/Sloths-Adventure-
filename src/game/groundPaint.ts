@@ -13,6 +13,7 @@
  * Every draw returns false (draws nothing) until the world's sheet has loaded; stagePreload.ts asks for it with the world's kit.
  */
 import { trackAtlas } from './atlasLoader.ts';
+import { sheetAddress } from './sheetSkin.ts';
 import { GROUND_FRAMES, type GroundSheet } from './groundAtlasData.ts';
 import { FILL_TRIM } from './groundTrimData.ts';
 import { lookHash } from './artRoll.ts';
@@ -39,7 +40,7 @@ export function hasGround(w: number): boolean {
 }
 /** the address of a world's ground sheet */
 export function groundUrl(w: number): string {
-  return new URL(`../assets/ground/w${w}.webp`, import.meta.url).href;
+  return sheetAddress(w, 'ground'); // (its world's, or the level's own: sheetSkin.ts)
 }
 /** start a world's ground sheet loading; true once it is in */
 export function warmGround(w: number): boolean {
