@@ -40,3 +40,15 @@ double jump, he misses the same one again, up to 13 times in one run (layout 38 
 
 **One test is red: hall.test.ts, "nobody is left behind", Easy** (green on bcaac3325). Not the game: the test's player holds one
 push through a put-back. With a lift there (`hall-test-lifts.patch`, one line) the file is green.
+
+# The third hash, e22f1013d (pools, river, bats are losses too). CHECKED
+
+World 7: 120 of 120 plays to the end, 7-9 12 of 12. hall, setDowns, heldPutBack tests: 62 of 62. Expert, layouts 1 to 40: 25
+put-backs, the same as at bdf2b6850. hall.test.ts is cured there in DIRECT-59's own way; my patch above is not needed.
+
+**Is 0.1 s off, after 0.3 s (child 0.4 s), the hand of a person?** The testers' own pauses between two pushes on 1-1
+(gapQ; not measured after put-backs), 10th / 25th / 50th percentile: expert 0.05 / 0.23 / 0.33 s; middle Normal 0.16 / 0.27 / 0.47, Easy 0.10 / 0.23 / 0.39;
+child Normal 0.27 / 0.42 / 0.63, Easy 0.05 / 0.08 / 0.30. So 0.1 s is quick but real for the expert, and quicker than nine in ten
+of the child's lifts on Normal. The 0.3 and 0.4 s of seeing are in no profile: nobody measured reaction.
+
+**On the bound:** DIRECT-59's 160 expert layouts read 80 put-backs, 0.500 a run: exactly the bound. One more on the last hash fails it.
