@@ -1,0 +1,51 @@
+PASS 1-2 set at {"x":6895,"y":650}
+  up   {"id":"1-2","x":6895,"y":650,"lives":3,"hurt":0,"lost":0,"score":550,"flag":[6895,650],"got":3,"paused":false,"w":390}
+  side {"id":"1-2","x":6895,"y":650,"lives":3,"hurt":0,"lost":0,"score":550,"flag":[6895,650],"got":3,"paused":false,"w":844}
+  up   {"id":"1-2","x":6895,"y":650,"lives":3,"hurt":0,"lost":0,"score":550,"flag":[6895,650],"got":3,"paused":false,"w":390}
+  away {"id":"1-2","x":6895,"y":650,"lives":3,"hurt":0,"lost":0,"score":550,"flag":[6895,650],"got":3,"paused":true,"w":390}
+  back {"id":"1-2","x":6895,"y":650,"lives":3,"hurt":0,"lost":0,"score":550,"flag":[6895,650],"got":3,"paused":true,"w":390}
+  medals of the 0.10.19 save kept true; page errors 0 
+PASS 2-2 set at {"x":10649,"y":590}
+  up   {"id":"2-2","x":10649,"y":590,"lives":3,"hurt":0,"lost":0,"score":550,"flag":[10649,590],"got":3,"paused":false,"w":390}
+  side {"id":"2-2","x":10649,"y":590,"lives":3,"hurt":0,"lost":0,"score":550,"flag":[10649,590],"got":3,"paused":false,"w":844}
+  up   {"id":"2-2","x":10649,"y":590,"lives":3,"hurt":0,"lost":0,"score":550,"flag":[10649,590],"got":3,"paused":false,"w":390}
+  away {"id":"2-2","x":10649,"y":590,"lives":3,"hurt":0,"lost":0,"score":550,"flag":[10649,590],"got":3,"paused":true,"w":390}
+  back {"id":"2-2","x":10649,"y":590,"lives":3,"hurt":0,"lost":0,"score":550,"flag":[10649,590],"got":3,"paused":true,"w":390}
+  medals of the 0.10.19 save kept true; page errors 0 
+PASS 5-1 set at {"x":3870,"y":1095}
+  up   {"id":"5-1","x":3870,"y":1095,"lives":3,"hurt":0,"lost":0,"score":550,"flag":[3870,1095],"got":3,"paused":false,"w":390}
+  side {"id":"5-1","x":3870,"y":1095,"lives":3,"hurt":0,"lost":0,"score":550,"flag":[3870,1095],"got":3,"paused":false,"w":844}
+  up   {"id":"5-1","x":3870,"y":1095,"lives":3,"hurt":0,"lost":0,"score":550,"flag":[3870,1095],"got":3,"paused":false,"w":390}
+  away {"id":"5-1","x":3870,"y":1095,"lives":3,"hurt":0,"lost":0,"score":550,"flag":[3870,1095],"got":3,"paused":true,"w":390}
+  back {"id":"5-1","x":3870,"y":1095,"lives":3,"hurt":0,"lost":0,"score":550,"flag":[3870,1095],"got":3,"paused":true,"w":390}
+  medals of the 0.10.19 save kept true; page errors 0 
+PASS 4-4 set at {"x":4490,"y":720}
+  up   {"id":"4-4","x":4150,"y":640,"lives":3,"hurt":0,"lost":0,"score":550,"flag":[4490,720],"got":3,"paused":false,"w":390}
+  side {"id":"4-4","x":4150,"y":640,"lives":3,"hurt":0,"lost":0,"score":550,"flag":[4490,720],"got":3,"paused":false,"w":844}
+  up   {"id":"4-4","x":4150,"y":640,"lives":3,"hurt":0,"lost":0,"score":550,"flag":[4490,720],"got":3,"paused":false,"w":390}
+  away {"id":"4-4","x":4150,"y":640,"lives":3,"hurt":0,"lost":0,"score":550,"flag":[4490,720],"got":3,"paused":true,"w":390}
+  back {"id":"4-4","x":4150,"y":640,"lives":3,"hurt":0,"lost":0,"score":550,"flag":[4490,720],"got":3,"paused":true,"w":390}
+  medals of the 0.10.19 save kept true; page errors 0 
+PASS all
+PASS 7-7 set at {"x":5710,"y":1000}
+  up   {"id":"7-7","x":5710,"y":1000,"lives":3,"hurt":0,"lost":0,"score":550,"flag":[5710,1000],"got":3,"paused":false,"w":390}
+  side {"id":"7-7","x":5710,"y":1000,"lives":3,"hurt":0,"lost":0,"score":550,"flag":[5710,1000],"got":3,"paused":false,"w":844}
+  up   {"id":"7-7","x":5710,"y":1000,"lives":3,"hurt":0,"lost":0,"score":550,"flag":[5710,1000],"got":3,"paused":false,"w":390}
+  away {"id":"7-7","x":5710,"y":1000,"lives":3,"hurt":0,"lost":0,"score":550,"flag":[5710,1000],"got":3,"paused":true,"w":390}
+  back {"id":"7-7","x":5710,"y":1000,"lives":3,"hurt":0,"lost":0,"score":550,"flag":[5710,1000],"got":3,"paused":true,"w":390}
+  medals of the 0.10.19 save kept true; page errors 0 
+PASS 7-8 set at {"x":922,"y":2645}
+  up   {"id":"7-8","x":922,"y":2645,"lives":3,"hurt":0,"lost":0,"score":550,"flag":[922,2645],"got":3,"paused":false,"w":390}
+  side {"id":"7-8","x":922,"y":2645,"lives":3,"hurt":0,"lost":0,"score":550,"flag":[922,2645],"got":3,"paused":false,"w":844}
+  up   {"id":"7-8","x":922,"y":2645,"lives":3,"hurt":0,"lost":0,"score":550,"flag":[922,2645],"got":3,"paused":false,"w":390}
+  away {"id":"7-8","x":922,"y":2645,"lives":3,"hurt":0,"lost":0,"score":550,"flag":[922,2645],"got":3,"paused":true,"w":390}
+  back {"id":"7-8","x":922,"y":2645,"lives":3,"hurt":0,"lost":0,"score":550,"flag":[922,2645],"got":3,"paused":true,"w":390}
+  medals of the 0.10.19 save kept true; page errors 0 
+PASS 9-3 set at {"x":4954.374830315027,"y":580}
+  up   {"id":"9-3","x":4954,"y":580,"lives":3,"hurt":0,"lost":0,"score":550,"flag":[4954,580],"got":3,"paused":false,"w":390}
+  side {"id":"9-3","x":4954,"y":580,"lives":3,"hurt":0,"lost":0,"score":550,"flag":[4954,580],"got":3,"paused":false,"w":844}
+  up   {"id":"9-3","x":4954,"y":580,"lives":3,"hurt":0,"lost":0,"score":550,"flag":[4954,580],"got":3,"paused":false,"w":390}
+  away {"id":"9-3","x":4954,"y":580,"lives":3,"hurt":0,"lost":0,"score":550,"flag":[4954,580],"got":3,"paused":true,"w":390}
+  back {"id":"9-3","x":4954,"y":580,"lives":3,"hurt":0,"lost":0,"score":550,"flag":[4954,580],"got":3,"paused":true,"w":390}
+  medals of the 0.10.19 save kept true; page errors 0 
+PASS all
