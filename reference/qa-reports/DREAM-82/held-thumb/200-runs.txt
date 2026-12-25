@@ -1,0 +1,50 @@
+runs compared 200 base replays as committed 200 record moved 29 path parts at all 31
+child easy 40 finish 295.2 -> 295.4 put-backs 6 -> 6 lives 0 -> 0 rescues 0 -> 0 {"shrine":40} {"shrine":40}
+child normal 40 finish 408.4 -> 410.3 put-backs 119 -> 119 lives 0 -> 0 rescues 2 -> 2 {"shrine":40} {"shrine":40}
+middle easy 40 finish 194.4 -> 194.5 put-backs 7 -> 7 lives 0 -> 0 rescues 0 -> 0 {"shrine":40} {"shrine":40}
+middle normal 40 finish 203.7 -> 203.3 put-backs 23 -> 21 lives 0 -> 0 rescues 0 -> 0 {"shrine":40} {"shrine":40}
+expert normal 40 finish 173.1 -> 173.7 put-backs 18 -> 25 lives 0 -> 0 rescues 0 -> 0 {"shrine":40} {"shrine":40}
+child-easy-1: parts at 246.43 s, last put-back 246.07 (0.37 s before) | record moved | 291.6 -> 296.7 | put-backs 1 -> 1 | lives 0 -> 0 | rescues 0 -> 0 | shrine -> shrine
+child-normal-1: parts at 94.43 s, last put-back 94.07 (0.37 s before) | record moved | 409.7 -> 419.7 | put-backs 8 -> 5 | lives 0 -> 0 | rescues 1 -> 0 | shrine -> shrine
+child-normal-3: parts at 87.83 s, last put-back 87.47 (0.37 s before) | record moved | 395 -> 417.4 | put-backs 4 -> 5 | lives 0 -> 0 | rescues 0 -> 0 | shrine -> shrine
+child-normal-6: parts at 113.53 s, last put-back 113.17 (0.37 s before) | record moved | 399.8 -> 398.5 | put-backs 1 -> 1 | lives 0 -> 0 | rescues 0 -> 0 | shrine -> shrine
+child-normal-7: parts at 69.5 s, last put-back 69.13 (0.37 s before) | record the same | 418.1 -> 418.1 | put-backs 5 -> 5 | lives 0 -> 0 | rescues 0 -> 0 | shrine -> shrine
+child-normal-10: parts at 105.23 s, last put-back 104.87 (0.37 s before) | record moved | 377 -> 413.8 | put-backs 3 -> 3 | lives 0 -> 0 | rescues 0 -> 0 | shrine -> shrine
+child-normal-12: parts at 84.13 s, last put-back 83.77 (0.37 s before) | record moved | 392.3 -> 438.7 | put-backs 2 -> 6 | lives 0 -> 0 | rescues 0 -> 0 | shrine -> shrine
+child-normal-14: parts at 62.93 s, last put-back 62.57 (0.37 s before) | record moved | 373.7 -> 360.9 | put-backs 3 -> 1 | lives 0 -> 0 | rescues 0 -> 0 | shrine -> shrine
+child-normal-21: parts at 94.47 s, last put-back 94.1 (0.37 s before) | record moved | 397.5 -> 411.4 | put-backs 5 -> 5 | lives 0 -> 0 | rescues 0 -> 0 | shrine -> shrine
+child-normal-22: parts at 91.23 s, last put-back 90.87 (0.37 s before) | record moved | 408.6 -> 396.1 | put-backs 7 -> 9 | lives 0 -> 0 | rescues 0 -> 1 | shrine -> shrine
+child-normal-30: parts at 86.17 s, last put-back 85.8 (0.37 s before) | record moved | 441.1 -> 428.6 | put-backs 4 -> 2 | lives 0 -> 0 | rescues 0 -> 0 | shrine -> shrine
+child-normal-32: parts at 75.57 s, last put-back 75.2 (0.37 s before) | record moved | 430.9 -> 430.4 | put-backs 3 -> 4 | lives 0 -> 0 | rescues 0 -> 0 | shrine -> shrine
+child-normal-33: parts at 355.47 s, last put-back 355.1 (0.37 s before) | record moved | 431.7 -> 435.8 | put-backs 9 -> 10 | lives 0 -> 0 | rescues 1 -> 1 | shrine -> shrine
+child-normal-40: parts at 81.27 s, last put-back 80.9 (0.37 s before) | record moved | 427.3 -> 411.3 | put-backs 5 -> 3 | lives 0 -> 0 | rescues 0 -> 0 | shrine -> shrine
+middle-easy-9: parts at 162.23 s, last put-back 161.87 (0.37 s before) | record the same | 191.1 -> 191.1 | put-backs 1 -> 1 | lives 0 -> 0 | rescues 0 -> 0 | shrine -> shrine
+middle-easy-40: parts at 165.3 s, last put-back 164.93 (0.37 s before) | record moved | 195.8 -> 201.4 | put-backs 1 -> 1 | lives 0 -> 0 | rescues 0 -> 0 | shrine -> shrine
+middle-normal-2: parts at 39.37 s, last put-back 39 (0.37 s before) | record moved | 210.5 -> 204.6 | put-backs 1 -> 1 | lives 0 -> 0 | rescues 0 -> 0 | shrine -> shrine
+middle-normal-3: parts at 51.8 s, last put-back 51.43 (0.37 s before) | record moved | 213.8 -> 205 | put-backs 2 -> 2 | lives 0 -> 0 | rescues 0 -> 0 | shrine -> shrine
+middle-normal-13: parts at 42.87 s, last put-back 42.5 (0.37 s before) | record moved | 208.3 -> 203.5 | put-backs 2 -> 1 | lives 0 -> 0 | rescues 0 -> 0 | shrine -> shrine
+middle-normal-19: parts at 42.67 s, last put-back 42.3 (0.37 s before) | record moved | 224.2 -> 200.8 | put-backs 3 -> 1 | lives 0 -> 0 | rescues 0 -> 0 | shrine -> shrine
+middle-normal-26: parts at 165.03 s, last put-back 164.67 (0.37 s before) | record moved | 198.5 -> 208.7 | put-backs 1 -> 1 | lives 0 -> 0 | rescues 0 -> 0 | shrine -> shrine
+middle-normal-30: parts at 34.37 s, last put-back 34 (0.37 s before) | record moved | 209.7 -> 221.4 | put-backs 1 -> 3 | lives 0 -> 0 | rescues 0 -> 0 | shrine -> shrine
+middle-normal-31: parts at 39.9 s, last put-back 39.53 (0.37 s before) | record moved | 203.6 -> 206.8 | put-backs 1 -> 1 | lives 0 -> 0 | rescues 0 -> 0 | shrine -> shrine
+middle-normal-32: parts at 190.33 s, last put-back 189.97 (0.37 s before) | record moved | 211.1 -> 211.5 | put-backs 1 -> 1 | lives 0 -> 0 | rescues 0 -> 0 | shrine -> shrine
+middle-normal-34: parts at 172.7 s, last put-back 172.33 (0.37 s before) | record moved | 203.8 -> 205.1 | put-backs 2 -> 1 | lives 0 -> 0 | rescues 0 -> 0 | shrine -> shrine
+expert-normal-3: parts at 40.83 s, last put-back 40.47 (0.37 s before) | record moved | 169.8 -> 174.9 | put-backs 1 -> 3 | lives 0 -> 0 | rescues 0 -> 0 | shrine -> shrine
+expert-normal-6: parts at 156.3 s, last put-back 155.93 (0.37 s before) | record moved | 169.1 -> 168.9 | put-backs 2 -> 2 | lives 0 -> 0 | rescues 0 -> 0 | shrine -> shrine
+expert-normal-12: parts at 36.63 s, last put-back 36.27 (0.37 s before) | record moved | 167.2 -> 175.8 | put-backs 2 -> 3 | lives 0 -> 0 | rescues 0 -> 0 | shrine -> shrine
+expert-normal-21: parts at 40.07 s, last put-back 39.7 (0.37 s before) | record moved | 174.8 -> 174.8 | put-backs 2 -> 2 | lives 0 -> 0 | rescues 0 -> 0 | shrine -> shrine
+expert-normal-36: parts at 41.3 s, last put-back 40.93 (0.37 s before) | record moved | 177.7 -> 177.7 | put-backs 2 -> 2 | lives 0 -> 0 | rescues 0 -> 0 | shrine -> shrine
+expert-normal-38: parts at 34.93 s, last put-back 34.57 (0.37 s before) | record moved | 163.6 -> 173.8 | put-backs 1 -> 5 | lives 0 -> 0 | rescues 0 -> 0 | shrine -> shrine
+child easy verdict false -> false
+    {"name":"finishSeconds p50","bot":291.6,"tier":2231,"tol":"12%","pass":false} -> {"name":"finishSeconds p50","bot":293.8,"tier":2231,"tol":"12%","pass":false}
+child normal verdict false -> false
+    {"name":"finishSeconds p50","bot":409.7,"tier":444,"tol":"12%","pass":true} -> {"name":"finishSeconds p50","bot":413.8,"tier":444,"tol":"12%","pass":true}
+middle easy verdict false -> false
+middle normal verdict false -> false
+    {"name":"putbacksPerRun mean","bot":0.57,"tier":0.7,"tol":"max(30%, 0.3)","pass":true} -> {"name":"putbacksPerRun mean","bot":0.53,"tier":0.7,"tol":"max(30%, 0.3)","pass":true}
+    {"name":"top three pieces","bot":"w1-double-teach 0.46, w1-dip-double-teach 0.26, w1-canopy-rungs-level 0","tier":"w1-canopy-rungs-level 0.83, w1-double-teach 0.55, w1-dip-double-teach 0.2","tol":"2 of 3 the same","pass":true} -> {"name":"top three pieces","bot":"w1-double-teach 0.46, w1-dip-double-teach 0.21, w1-canopy-rungs-level 0","tier":"w1-canopy-rungs-level 0.83, w1-double-teach 0.55, w1-dip-double-teach 0.2","tol":"2 of 3 the same","pass":true}
+expert normal verdict true -> false
+   pass true -> false
+    {"name":"finishSeconds p50","bot":171.6,"tier":167,"tol":"12%","pass":true} -> {"name":"finishSeconds p50","bot":173.6,"tier":167,"tol":"12%","pass":true}
+    {"name":"putbacksPerRun mean","bot":0.45,"tier":0.2,"tol":"max(30%, 0.3)","pass":true} -> {"name":"putbacksPerRun mean","bot":0.63,"tier":0.2,"tol":"max(30%, 0.3)","pass":false}
+    {"name":"top three pieces","bot":"w1-double-teach 0.54, w1-dip-double-teach 0.26, w1-log-chain 0.03","tier":"w1-canopy-rungs-level 0.3, w1-log-chain 0.21, w1-dip-double-teach 0.08","tol":"2 of 3 the same","pass":true} -> {"name":"top three pieces","bot":"w1-double-teach 0.69, w1-dip-double-teach 0.47, w1-log-chain 0.03","tier":"w1-canopy-rungs-level 0.3, w1-log-chain 0.21, w1-dip-double-teach 0.08","tol":"2 of 3 the same","pass":true}

@@ -1,0 +1,6 @@
+import fs from 'node:fs';
+const B = process.argv[2], R = `/tmp/claude-0/s/017655336675/scratchpad/${B}/`; const { runTier } = await import(R+'tools/inspect/tierBots.ts');
+const runs = fs.readFileSync('/tmp/claude-0/s/017655336675/scratchpad/wt-ht/reference/qa-reports/R-165.59/calibration-main.jsonl','utf8').trim().split('\n').map((l) => JSON.parse(l)).filter((r) => r.tier);
+const part = Number(process.argv[3]), of = Number(process.argv[4]), T = '/tmp/claude-0/s/017655336675/scratchpad/tr/'; fs.mkdirSync(T, { recursive: true });
+for (let i = part; i < runs.length; i += of) { const w = runs[i], name = `${B}-${w.tier}-${w.setting}-${w.variant}`; if (fs.existsSync(T+name+'.json')) continue; const xs: number[] = [];
+  const r = runTier(w.tier, w.setting, w.variant, '1-1', { onFrame: (sim: any) => { xs.push(sim.p.x, sim.p.y); } }); fs.writeFileSync(T+name+'.bin', Buffer.from(new Float32Array(xs).buffer)); fs.writeFileSync(T+name+'.json', JSON.stringify(r)); } process.exit(0);

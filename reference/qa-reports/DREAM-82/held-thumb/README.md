@@ -1,3 +1,40 @@
+# 7:03 PM, 12-24: loss or way; the bots' hand; the 200 runs (NOT recommitted: one verdict moves)
+
+**bdf2b6850cc7bfff4ec21675189648fc61a6fba2** (branch `held-thumb-bots` in `held-thumb.bundle`; it replaces 845372254, which it contains).
+
+**1. A door is no put-back (ENG-BOTS2's find: 845372254 stopped him behind every door of 7-9).** Everyone who sets him down now says `'loss'` or `'way'`; the types refuse a caller who does not, and `src/game/setDowns.test.ts` lists them all, each with its reason. A `'way'` also forgets an older thumb.
+
+| Who | Which |
+|---|---|
+| A fall off the bottom on Easy; off a rope or a cliff wind there; a soft gap | loss |
+| A life lost; Continue after the last life | loss |
+| A fall that costs a heart; a fall with a price (back on the ledge, or at his last rest) | loss |
+| Caught by a chase; the hunter's tangle | loss |
+| Stuck in a valley of the moss; 8-4: the jar empty, or he fell | loss |
+| An otter caught him (6-7, two places); a great foot came down on him; off the paper birds; into the dark under a hall of 7-9 | loss |
+| **7-9: through a door, into the next hall or the last room** | **way** |
+| A run the phone cut off starts again at its flag | way (a start: nothing was lost) |
+
+**Four more put him back by their own hand, not by this road; nothing changed there, so a held thumb still runs him on:** the teaching pool and the teaching river (a splash, back on the bank), 8-1's sleeping bats, a World 5 one-screen room's door, and 7-6's dug hall as its floor falls. The first three are losses by the rule; the rooms have a pause of their own (0.12 s).
+
+7-9 CHECKED: ENG-BOTS2's hand 12 of 12 to the end, every time the same as on bcaac3325 to the tenth; their held push after a door 276 to 322 px in every hall, as before; whole by touch on the real page, Normal, upright: cleared, and at the five doors where the thumb stayed down he walks on 0.47 s after the dark.
+
+**2. The bots' hand** (`firsttimer.ts` pushAgain, one place every pad passes): put back and standing with a push held, after his own reaction time (0.3 s, the child 0.4 s) the thumb is off for a tenth, then pushes again. It lifts nothing where no push is sent. `firsttimer.test.ts` 27 of 27 as written.
+
+**3. The 200 recorded runs** (`200-runs.txt`; at the commit before the doors, 55cb9d204). On the base all 200 replay as committed. With the cure and the new hand 29 records move, and 2 more paths part with the same record. **All 31 part 0.37 s after a put-back, the frame the old pause ended.** All 200 still reach the shrine, no life lost.
+
+| | Mean finish | Put-backs | Rescues | Verdict |
+|---|---|---|---|---|
+| Child Easy | 295.2 to 295.4 | 6, 6 | 0, 0 | the same |
+| Child Normal | 408.4 to 410.3 | 119, 119 | 2, 2 | the same |
+| Middle Easy | 194.4 to 194.5 | 7, 7 | 0, 0 | the same |
+| Middle Normal | 203.7 to 203.3 | 23, 21 | 0, 0 | the same |
+| **Expert Normal** | 173.1 to 173.7 | **18, 25** | 0, 0 | **true to FALSE: put-backs a run 0.45 to 0.63, the bound is 0.5** |
+
+So this is a finding, not a re-recording. 120 other layouts for the expert, old and new, are running, to tell chance from cause.
+
+**4. `hall.test.ts` "nobody is left behind", Easy, is red.** The game does right: his script holds left, falls, is put back beside the three, and now stands there; so the ride begins, and the script then lifts him by hand to the door in the middle of the ride. The script's hand has to push again as a person does; no bound changes. Not touched yet.
+
 # 5:59 PM, 12-24: THE CURE, first hash (for the release after World 7; nothing merged)
 
 **845372254c376c3a2d88484af8c87b7913cb177e**, three commits on the frozen World 7 (bcaac33254617c57b006deb49c87bbf669c2af02). It is in `held-thumb.bundle` here, because this branch's own tree is an older one and I may push to no other:
