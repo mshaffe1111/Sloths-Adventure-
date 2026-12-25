@@ -28,3 +28,13 @@ test('the thumb held on 20 s after a fall: he stands, nothing burns down, no sec
     t.frame(3, {}); t.frame(9, t.right ? { right: true } : { left: true }); assert.ok(Math.abs(t.p.x - t.x) > 20, `${phase}: ${t.x} to ${t.p.x}`);
   }
 });
+test('and after the dark, as after a fall: a loss is a loss, he stands till a fresh thumb moves him', () => {
+  for (const phase of ['out', 'home'] as const) {
+    const t = held(phase, 5810, 21), k = phase === 'out' ? 0 : 1, way = t.right ? { right: true } : { left: true };
+    // (fresh, and on; and the dark shuts on him with the thumb still down)
+    t.frame(3, {}); t.frame(4, way); t.s.shutT = 0; t.frame(30, way);
+    const lost = t.s.lost[k], x = t.p.x; assert.equal(lost, 2, phase);
+    t.frame(20 * 30, way); assert.equal(t.s.lost[k], 2, `${phase}: held on, ${t.s.lost}`); assert.ok(Math.abs(t.p.x - x) < 3, `${phase}: ${x} to ${t.p.x}`);
+    t.frame(3, {}); t.frame(9, way); assert.ok(Math.abs(t.p.x - x) > 20, phase);
+  }
+});

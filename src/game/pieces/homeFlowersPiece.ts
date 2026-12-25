@@ -109,7 +109,7 @@ export class HomeFlowersPiece implements StagePiece {
     // (ON THE BEAT ANY FRESH TOUCH IS A FLICK, from the moment it comes down: a child with one thumb lifts and presses. A thumb that stays down is none)
     const on = !!host.glass?.().on, flick = this.flick || (on && !this.wasOn); this.flick = false; this.wasOn = on;
     // (put back with the old thumb still down he stands, and nothing runs while he does: no light nods off, no dark comes)
-    this.pause = Math.max(0, this.pause - dt); this.waits = this.fresh.holds() ? this.waits + dt : 0;
+    this.waits = this.fresh.holds() ? this.waits + dt : 0;
     stepHome(r, s, this.holdsHim() ? 0 : dt, p, this.easy, (e, i) => {
       this.note(e, i, p.x);
       if (e === 'wakes') { this.flash = 1; sound.playFlowerPickup(3); } else if (e === 'nods') sound.playPot(s.awake); else if (e === 'last') sound.playWhoosh();
@@ -122,7 +122,7 @@ export class HomeFlowersPiece implements StagePiece {
       if (e === 'deep') sound.playWhoosh();
       if (e === 'down' && r.quiet && s.to.x === r.quiet.x) p.vx = 0;
       if (e === 'heals') this.comes(i);
-      if (e === 'shut') this.putBack(host, true);
+      if (e === 'shut') this.putBack(host);
     }, flick);
     // THE PICTURE LEADS HIM: while the flowers have him it goes on until the next head is in it (PieceHost.frame), and that head opens as he lands
     // (THE BEAT IS HEARD BEFORE IT COMES: a tap while he is still in the air, then his landing, then his flick)
@@ -228,11 +228,9 @@ export class HomeFlowersPiece implements StagePiece {
     return true;
   }
   private note(what: HomeEvent | 'fell', i: number, x: number) { this.log.push({ t: this.run.t, what, i, x }); }
-  /** after a fall the old thumb would run him off again: a fresh one moves him (freshThumb.ts). After the dark there is no edge to run off: a breath, and he goes on */
-  private pause = 0;
   /** so long already he has stood there, the old thumb still down (s) */
   private waits = 0;
-  private putBack(host: PieceHost, dark = false) { const b = backTo(this.row, this.run); host.setBack(b.x, b.floor); if (dark) this.pause = 0.6; else this.fresh.setBack(); }
+  private putBack(host: PieceHost) { const b = backTo(this.row, this.run); host.setBack(b.x, b.floor); this.fresh.setBack(); }
   respawn() { this.runs[this.at] = newHome(this.row); }
   /** home, and a breath to look back at who is still awake */
   ends(): boolean { return this.runs.at(-1)!.phase === 'done' && this.after > BREATH + (this.rows[0].lamp ? GATE.opens + GATE.moth : 0.9); }
@@ -363,7 +361,7 @@ export class HomeFlowersPiece implements StagePiece {
   }
   /** put back with a thumb still pushing he stands till a fresh one moves him (freshThumb.ts) */
   private readonly fresh: FreshThumb;
-  holdsHim(): boolean { return this.pause > 0 || this.fresh.holds(); }
+  holdsHim(): boolean { return this.fresh.holds(); }
   /** how far his own light reaches now (px) */
   ring(p: { y: number }): number {
     const r = this.row, s = this.run, shut = Number.isNaN(s.shutT) ? 0 : s.shutT / HOME.shuts;

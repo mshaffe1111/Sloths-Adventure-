@@ -69,7 +69,7 @@ Model hands, Normal, 12 goes each, all home. Ordinary (0.3 s): 106 to 115 s to t
 - `level-upright.jpg`, `level-sideways.jpg` (in the fourth picture sideways the crown still hangs too high), `level-bed.jpg`: the lights going to bed as it is now, whole both ways up, from two more plays.
 
 ### After W8-PITCH-2 played it cold, gate to door in 7:08 (8:47 PM)
-- **Put back with the old thumb still down, nothing burns:** no light nods off, no dark comes. After 1 s a thumb picture shows it wants a new push. Real engine, held 20 s after a fall, going out and going home: one loss, no second (`pieces/homeFlowersPiece.test.ts`). After the DARK there is no edge to run off: a breath of 0.6 s, and the old thumb carries him on.
+- **Put back with the old thumb still down, nothing burns:** no light nods off, no dark comes. After 1 s a thumb picture shows it wants a new push. Real engine, held 20 s after a fall, after a fall and after the dark, going out and going home: one loss, no second (`pieces/homeFlowersPiece.test.ts`). The same after the dark as after a fall (the lead, 8:50 PM): a loss means "lift and push again", everywhere.
 - **No dark shuts on him under a flower that shines,** the blue one or any other.
 - **The dead end says "home now".** Flicker flies past him and waits on the trunk; the trunk itself turns him round, whether he took its flower or not; his lights strain out of the jar towards home, the gate glows from behind the wood, and Flicker goes before him. A flower no longer throws home whoever is walking outwards.
 - **Three losses at one place, then help:** from then on the light there lasts half a second longer each time, up to double.
