@@ -146,7 +146,7 @@ test('who misses his eyelid from the last step lands halfway down, and gets up a
     for (let i = 0; i < 90 && !(air && t.sim.p.grounded); i++) { t.sim.frame({ right: true, press: flick && i === 0, jump: flick && i < 9 }); if (!t.sim.p.grounded) air = true; }
     assert.ok(t.sim.p.grounded && t.sim.p.y < 830 && t.sim.p.y > 770, `from ${x}: ${t.sim.p.x.toFixed(0)} ${t.sim.p.y.toFixed(0)}`);
     t.sim.stand(12060, t.sim.p.y);
-    for (let i = 0; i < 60 && !(i > 12 && t.sim.p.grounded); i++) t.sim.frame({ left: t.sim.p.x > 11990, press: i === 0 || i === 10, jump: i < 9 || (i >= 10 && i < 20) });
+    for (let i = 0; i < 60 && !(i > 12 && t.sim.p.grounded); i++) t.sim.frame({ left: t.sim.p.x > 11990, right: t.sim.p.x < 11930, press: i === 0 || i === 10, jump: i < 9 || (i >= 10 && i < 20) });
     assert.ok(t.sim.p.grounded && Math.abs(t.sim.p.y - 664) < 25, `not up again: ${t.sim.p.x.toFixed(0)} ${t.sim.p.y.toFixed(0)}`);
   }
 });
