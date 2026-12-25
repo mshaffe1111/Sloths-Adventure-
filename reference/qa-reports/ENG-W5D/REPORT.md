@@ -322,3 +322,18 @@ He takes up what he walks over, one in each hand. A tap puts down the last he to
 - **Not in it:** things as tools, the knock at a door, a last thing that wants empty hands, any sound I have listened to.
 
 **9-8, the lead's question (4:38 PM ET): is the spark ever out of the picture as it lights something?** Measured on the built page (w9play.mjs, f9692621a8ac91b6ef1146b94c9c5d7820245e68): no, by three hands, both ways up; the lantern is in the picture each time as well. A picture planted 170 px smaller at top and foot is told.
+
+### 9-8 after SCOUT-W7's cold read, the lead's eight points (written 5:12 PM ET)
+Code: c1c166e9a8af7c985ab5597cc7e24ce43ffae86c. It takes the place of db9412de89. ENG-W9HEAT's heat and 9-9's tools are under it; 9-8 uses neither.
+1. **A ring on the gate of the two-lamp floor.** He pushes at the shut gate, as everybody does, and has it in both paws: the spark goes at 0.4 of its pace, small, and what burns burns slower with it. He lets go, it runs.
+2. **The end.** He holds the last ring; it comes slowly, does his last hop, stands beside him and breathes as he does. He turns and looks at it, about two seconds. The gate opens, and it goes out with him. No word there.
+3. The one line goes after 4 s; sideways it hangs at the top.
+4. The first lamp stays lit once it has burned.
+5. Stone hangs down between the two lamps: tested from every 10 px, both ways, one hop or two.
+6. No hoops: a lamp that hangs high is simply a bigger one.
+7. The view opens to hold lamp and gate. Measured on the page: they are in the picture at every shut gate, but for the half second in which the view opens (16 of 105 steps, once, sideways at the dead end's gate).
+8. The long way round is out. Seven floors with a question, and the plain way in.
+
+- **Finger plays (CHECKED, w98-1225/plays.txt):** eight, both ways up, all out in 51 to 71 s. 120 slow children headless: none lost, worst 64 s.
+- **Tests:** 66 of 66 (behindHim, behindHimPlay, pieceSounds, copyHand, heatGround, twoHands); tsc 0; generality PASS. Not the full suite.
+- **Rough, and known:** as he holds, two code-drawn arms are laid over his picture, so he has four. That wants a painted pose.
