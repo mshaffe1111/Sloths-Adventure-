@@ -37,6 +37,15 @@ export function sunOldThumb() {
   const at = () => ({ x: Math.round(r.p.x - T.x), foot: Math.round(P.sun.foot), falls: n() }), go = (secs: number, right: boolean) => { for (let i = 0; i < secs * 30; i++) r.frame({ right }); return at(); };
   return { one: go(1, true), four: go(3, true), up: go(0.1, false), fresh: go(0.2, true), then: go(2, false) };
 }
+/** THE FIND: he stands on the last high leaf under it. `waits`: till it folds, then he leaps with a lean, and jumps once more on the way; or he jumps his best at once, while it is open. Has he it, and does he get on to the next tree from there without a fall */
+export function sunFind(waits: boolean, second = 13, lean = 0, holds = false) {
+  const r = chairToy(SUN_TOY, (s) => sunLayout('level', s), 'normal'), P = (r.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'sun') as unknown as SunPiece, X = P.sun.row.find!, T = P.sun.row.trees[X.tree];
+  const L = P.sun.leaves.filter((l) => l.row.of === X.tree && l.row.way === 'up').at(-1)!; r.p.x = T.x; r.p.y = T.y; r.p.vx = r.p.vy = 0; for (let t = 0; t < 6; t++) r.frame({}); P.sun.again(); P.sun.stands = 0; r.p.x = L.row.x + lean; r.p.y = L.row.y; r.p.vy = 0; let waited = 0;
+  for (; waited < 400 && (waits ? L.is !== 'folds' : waited < 5); waited++) r.frame({}); const n = (w: string) => P.log.filter((q) => q.what === w).length;
+  for (let t = 0; t < 60 && !(t > 6 && r.p.grounded); t++) r.frame({ press: t === 0 || t === second, jump: t < 12 || (t >= second && t < second + 14), right: holds || r.p.x < X.x - 8, left: !holds && r.p.x > X.x + 8 });
+  const up = r.p.grounded && Math.abs(r.p.y - X.y) < 6; if (up) for (let t = 0; t < 20; t++) r.frame({}); const has = n('finds') > 0, next = P.sun.row.trees[X.tree + 1];
+  for (let t = 0; t < 240 && P.sun.tree === X.tree && !n('falls'); t++) r.frame({ right: r.p.x < next.x - 6, left: r.p.x > next.x + 20 }); return { has, up, waited: waited / 30, on: P.sun.tree > X.tree, falls: n('falls') };
+}
 /** he only hops, up and down on his first bough, for 40 s: does it get dark, and light again */
 export function sunHop() {
   const r = chairToy(SUN_TOY, () => sunLayout('all'), 'normal'), P = (r.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'sun') as unknown as SunPiece; let dark = false, light = false;

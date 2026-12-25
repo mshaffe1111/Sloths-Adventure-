@@ -8,7 +8,7 @@ import { CROWN, trunksOf } from './crownArt.ts';
 import { GREAT_LEAF, growLeaves, leafCell } from './greatLeafArt.ts';
 import { NIGHT, type SunPiece } from './pieces/sunPiece.ts';
 import { LastSun, Sun, SUN, sunFaults, type SunRow } from './sunLeaves.ts';
-import { sunAfterFall, sunHop, sunOldThumb, sunPlay, sunStand, sunVine } from '../../tools/inspect/sunGames.ts';
+import { sunAfterFall, sunFind, sunHop, sunOldThumb, sunPlay, sunStand, sunVine } from '../../tools/inspect/sunGames.ts';
 
 const row: SunRow = { floor: 1000, trees: [{ x: 100, y: 1000, edge: 200 }, { x: 900, y: 1000, edge: 690 }], leaves: [{ x: 300, y: 1000, way: 'on' }, { x: 300, y: 800, way: 'up' }, { x: 600, y: 1000, way: 'on' }] };
 const run = (s: Sun, secs: number, thumb = true, over = -1) => { for (let i = 0; i < Math.round(secs * 30); i++) s.step(1 / 30, thumb, over, true); };
@@ -162,4 +162,11 @@ test('the quiet place: the shadow waits at its door however long he stays; two l
   const go = (stays: boolean) => { const r = chairToy(SUN_TOY, (s) => sunLayout('level', s), 'normal'), P = (r.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'sun') as unknown as SunPiece; r.p.x = N.x - 60; r.p.y = N.y; r.p.vx = r.p.vy = 0; P.sun.reach(N.tree);
     for (let t = 0; t < 90; t++) r.frame({ right: !stays || r.p.x < N.x - 6 }); return P.log.filter((q) => q.what === 'rests').length; };
   assert.equal(go(true), 1); assert.equal(go(false), 0);
+});
+test('the find: only the leaf that folds throws him up there, whenever he jumps again on the way; his best jump off the open leaf never does; and from there he gets on without a fall', () => {
+  for (const second of [9, 13, 17, 99]) for (const lean of [-30, 0, 30]) { const a = sunFind(true, second, lean), b = sunFind(false, second, lean); assert.deepEqual([a.has, a.on, a.falls], [true, true, 0], `folding, ${second} ${lean}`); assert.equal(b.has, false, `open, ${second} ${lean}`); }
+  for (const second of [9, 13, 17, 99]) for (const lean of [-30, 0, 30]) { assert.equal(sunFind(true, second, lean, true).has, true, `flying by, ${second} ${lean}`); assert.equal(sunFind(false, second, lean, true).has, false, `open, flying by, ${second} ${lean}`); }
+});
+test('the way out: the small lights sleep till she is away, and wake one after another as he goes to the door', () => {
+  const q = sunPlay('level', 9, 'read', 1), r = q.P, L = r.sun.row.last!; assert.equal(q.home, true); assert.equal(r.log.some((e) => e.what === 'light'), false); assert.equal(L.lights!.length, 5); assert.ok(L.lights!.every((l) => l.x > L.land + 200));
 });
