@@ -25,6 +25,7 @@ import type { Person } from '../../tools/inspect/swoopPeople.ts';
 import { onBreath } from '../../tools/inspect/swoopBreathSeen.ts';
 import { chance, clock, flyWith, HOLDS, NEVER, PEOPLE, person, windowOf } from '../../tools/inspect/swoopHands.ts';
 import { neverLearns } from '../../tools/inspect/swoopPeople.ts';
+import { flightSpots, setAloft } from '../../tools/perf/flight.mjs';
 
 const DT = 1 / 30, SIX = swoopRow('six'), WHOLE = swoopRow('whole'), LAND = swoopRow('land'), AIR = swoopRow('breath');
 const hostAt = (): PieceHost & { t: number } => ({ t: 0, player: {}, shake() {}, fell() {}, respawnAt() {}, thumbs() {} }) as unknown as PieceHost & { t: number };
@@ -110,6 +111,15 @@ test('the painted flight asks for every picture of its own the moment it is made
   const dir = new URL('./', import.meta.url), asked = pendingSheets().join(' '), own = fs.readdirSync(dir).filter((f) => /^swoop\w*\.ts$/.test(f) && !f.endsWith('.test.ts')).flatMap((f) => [...fs.readFileSync(new URL(f, dir), 'utf8').matchAll(/assets\/w8\/([\w-]+\.webp)/g)].map((m) => m[1]));
   assert.ok(own.length >= 9, `only ${own.length} pictures found in swoop*.ts`);
   for (const n of own) assert.ok(asked.includes(`/w8/${n}`), `${n} is asked for only when it is first drawn`);
+});
+
+test('the draw check can fly 8-6: from every spot it looks at he is in the air as long as it looks, and its spots go from the first crown to the last bed (tools/perf/flight.mjs; it stood him on floors, and found none)', () => {
+  const crests = crestsOf(WHOLE), spots = flightSpots(crests, 8);
+  assert.ok(spots.length === 8 && spots[0].flight === 0 && spots[7].flight === crests.length - 1 && spots.every((s, i) => !i || s.flight > spots[i - 1].flight));
+  for (const { flight } of spots) {
+    const q = new SwoopPiece(WHOLE), host = hostAt(), p = q as unknown as { back: unknown; sentBack: number }; setAloft(q, flight);
+    for (let i = 0; i < 24; i++) { q.step(DT, host); host.t += DT; assert.ok(q.part === 'flies' && !p.back && !p.sentBack && (q.f.mode !== 'perch' || flight === crests.length - 1), `crown ${flight}, after ${(i * DT).toFixed(1)} s: ${q.f.mode}`); }
+  }
 });
 
 test("nobody says a word at 8-6's door, and it does not call either; every other door does as before (the lead, 12-25)", () => {
