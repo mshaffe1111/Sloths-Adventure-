@@ -18,6 +18,7 @@ import { W5_ROWS, w5Faults } from './w5OwnRowsHarness.ts';
 import { DARK_PROP } from './gen2/dark.ts';
 import { isGen2Stage } from './gen2/game.ts';
 import { crestsOf, type SwoopRow } from './swoop.ts';
+import type { TroopRow } from './troop.ts';
 import { validateStage } from './levelCheck.ts';
 import { CHAIR } from './chairWall.ts';
 import { HALL, wide, type HallLaid } from './hall.ts';
@@ -135,6 +136,7 @@ type Place = { x0: number; x1: number; top: number; bottom: number };
 const NIGHT_ROWS: Readonly<Record<string, { kind: string; at(row: never): Place[] }>> = {
   sleepwalk: { kind: 'sleepwalkers', at: (r: { gaps: ReadonlyArray<{ x0: number; x1: number; y: number }> }) => r.gaps.map((g) => ({ x0: g.x0, x1: g.x1, top: g.y, bottom: g.y })) }, // (8-7: the gaps he bridges)
   nightTree: { kind: 'night tree', at: (r: NightTreeLaid) => { const out: Place[] = []; for (let t: NightTreeLaid | undefined = r; t; t = t.next) if (t.row.beasts.length) for (const b of t.row.boughs) { const y = boughY(t.row, b.up); out.push({ x0: t.row.x + b.x0, x1: t.row.x + b.x1, top: y, bottom: y }); } return out; } }, // (8-8: the boughs its animals stroll on, tree after tree)
+  troop: { kind: 'catch', at: (r: TroopRow) => { const m = r.monkeys; return [{ x0: Math.min(...m.map((q) => q.x)), x1: Math.max(...m.map((q) => q.x)), top: Math.min(...m.map((q) => q.y)) - 260, bottom: Math.max(...m.map((q) => q.y)) + 700 }]; } }, // (8-3: from the first pair of hands to the last)
   // (8-6: over all the air between its first crown and its last bed, a storey over the one to under the other. He crosses it in the air, so it counts where he comes to the ground on both sides of it, and the level check comes to the far side only by flying it: swoopView.ts; ENG-SWIM)
   swoop: { kind: 'flight', at: (r: SwoopRow) => { const c = crestsOf(r), a = c[0], b = c[c.length - 1]; return a && b ? [{ x0: a.x + a.flat[1], x1: b.x - b.flat[0], top: Math.min(a.y, b.y) - 260, bottom: Math.max(a.y, b.y) + 260 }] : []; } },
 };

@@ -5,7 +5,7 @@
  */
 import { TROOP, throwAt, flyStep, type Fly } from './troop.ts';
 
-export interface BabiesRow { /** the bough he hangs from */ x: number; y: number; /** the floor under it */ floor: number; count: number; /** their mother, who waits for the last one, by the way out */ home: number; /** from this many caught on, one of the other troop hangs where the first mother hung, her hands always out: what she gets she tosses back on to his bough */ pale?: number }
+export interface BabiesRow { /** in the level: Dot says the few words, not the picture */ level?: true; /** the bough he hangs from */ x: number; y: number; /** the floor under it */ floor: number; count: number; /** their mother, who waits for the last one, by the way out */ home: number; /** from this many caught on, one of the other troop hangs where the first mother hung, her hands always out: what she gets she tosses back on to his bough */ pale?: number }
 /** the turns in which she has lent him her light (by their row; smallest.ts) */
 export const LENT = new WeakSet<object>();
 export const BABIES = {

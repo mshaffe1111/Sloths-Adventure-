@@ -205,7 +205,8 @@ export const STAGE_PLAN: Record<number, StageSpec[]> = {
   8: ([
     S('sprint', 'As the Light Goes', 'Keep going as the light goes. The fireflies will show the way.'),
     S('harvest', 'Night Blooms', 'Gather the pale night blooms by firefly light.'),
-    S('vine_runner', 'Long Swings', 'Swing through the dark treetops.'),
+    // (direct/level83.ts: the night monkeys play catch with him; its third star: he let no little one fall, BabiesPiece.star)
+    { ...S('vine_runner', 'Long Swings', 'Let the night monkeys throw you across.'), end: 'let the monkeys throw\u00a0you', untimed: true },
     // 8-4 is the special stage, the Firefly Lantern Run (w8Lantern.ts; Matt's pick and the lead's approved name and goal, 2026-10-29)
     S('sprint', 'Lantern Run', 'Carry the firefly jar through the dark treetops.'),
     S('vine_runner', 'Next Branch', 'Next branch, then the one after.'),

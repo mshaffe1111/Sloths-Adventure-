@@ -129,7 +129,7 @@ export const STAGE_LINES: Record<string, string> = {
   // World 8 · Twilight Treetops
   '8-1': "Tiptoed past a boa asleep on the branch. I didn't wake him. I know exactly how that feels.",
   '8-2': 'Picked night blooms by firefly light. They only open after dark. I respect a flower that keeps my hours.',
-  '8-3': "Long swings through the dark. I couldn't see the next vine until I had it. That's faith, or bad planning.",
+  '8-3': "Some monkeys threw me across the night. I've never been so fast. Nobody asked me.",
   '8-4': 'Carried a jar of fireflies through the dark. It kept going dim. The flowers helped. So did not dawdling, for once.',
   '8-5': "A flower threw me up into the next tree. I hadn't asked it to. It seemed very pleased with itself.",
   '8-6': "Crossed a whole wood without touching the ground. Everyone was asleep. I landed as softly as I could. I know how I'd feel.",
