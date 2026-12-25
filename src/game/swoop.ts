@@ -248,6 +248,10 @@ export interface Crown {
   breath?: number;
   /** THE QUIET PLACE (8-6's level page, part 8): he is set down here (`rest`), and in the tree beyond the lit window is near. Stands he still, so does somebody (swoopQuiet.ts) */
   quiet?: true;
+  /** SHE TURNS OVER (swoopTurns.ts): a big soft one sleeps across it, and there is room beside her. Her turning over is what throws him (`spring`), nothing else does */
+  turns?: true;
+  /** and the small ones on this crown, the one after hers, roll over one after the other when she does: the free place runs along the row. All of them lie at one end */
+  rolls?: true;
   /** a dead top out of the wood over this crown, so far along and so high over it (px): the find is up there */
   mast?: readonly [number, number];
 }
@@ -276,6 +280,8 @@ export interface SwoopRow {
 export const CROWN = 48;
 /** how near a sleeper's middle is on top of it, and how near one in a dip the leaves may not stir (px) */
 export const SLEEPER = { half: 30, near: 95 } as const;
+/** and she who turns over lies so far to each side of her middle (px) */
+export const SHE = 74;
 export interface Crest extends Crown { x: number; y: number; flat: readonly [number, number] }
 /** the crests, the first his own */
 export const crestsOf = (r: SwoopRow): Crest[] => {
@@ -333,6 +339,8 @@ export function swoopFaults(r: SwoopRow): string[] {
     if (w.up > most && !c[i].spring && !c[i].breath) bad.push(`${n} climbs ${w.up} px: over ${most} no drop there gives it back, and no bough throws him`);
     if (c[i].spring && w.up > c[i].spring - 40) bad.push(`${n} climbs ${w.up} px, and the bough throws him ${c[i].spring}: he needs 40 more`);
     if ((c[i].spring ?? 0) > 400 && w.air < 520) bad.push(`${n} has ${w.air} px of air after a throw of ${c[i].spring}: so long a drop needs 520 to swing round in`);
+    if (c[i].turns && !(c[i].land && (c[i].spring ?? 0) >= 300 && !c[i].sleepers && c[i].flat[0] + c[i].flat[1] >= 2 * SHE + 100)) bad.push(`${n} leaves from her who turns over: he comes down beside her (land), she throws him 300 px or more (spring), nobody else sleeps there, and there are 100 px beside her`);
+    if (to.rolls && !(c[i].turns && to.land && to.sleepers?.length && bedsOn(to).filter(([a, b]) => b - a >= 60).length === 1)) bad.push(`the small ones after ${n} roll over when she does: she has to sleep on the crown before, and they at one end of theirs`);
     if (i && c[i].spring && !c[i].land) bad.push(`${n} leaves from a bough nobody has to land on`);
     if (to.sleepers?.length && !bedsOn(to).some(([a, b]) => b - a >= 100)) bad.push(`the crown after ${n} has no bed of 100 px between its sleepers`);
     if (to.sleepers?.some((x) => x < -to.flat[0] || x > to.flat[1])) bad.push(`a sleeper of the crown after ${n} lies off it`);

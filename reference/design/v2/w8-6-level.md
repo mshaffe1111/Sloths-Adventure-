@@ -41,6 +41,8 @@
 **Why this one first:** it turns his one button round. Until now holding only ever meant sinking slowly; here it means up, and the question is when to let the best place go. It makes "the longer he fell, the higher he swoops" something he does on purpose. And it explains the end: **the last bed lies in warm air already** (built: he falls slower there, because nine are asleep under him), and today nobody has told him why. **Not fun if** he hangs there waiting; so never longer than one breath. World 4 has rising air that is always on; this one breathes.
 
 ## New idea 2: she turns over
+**Built in gray (10:32 PM), and changed with the lead's yes:** she is the bough. He comes down beside her, she sighs, turns over and throws him up. Nobody waits. The second time the small ones on the next crown roll over after her, one by one, while he is in the air. Toy: "She turns over".
+
 **Rule:** a big soft one sleeps across a whole crown, and there is room for him on the side she is not on. **She sighs, and turns over. Now it is the other side.** Until now he had to ask where; now also when.
 - **Taught:** one crown, seen from the crest before for a whole turn; the sigh comes well before she moves.
 - **Deeper:** two crowns in a row, she on the first and the small ones on the second, who roll over one after the other because she did.

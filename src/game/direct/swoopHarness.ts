@@ -7,9 +7,9 @@
 import type { DirectLayout, Setting } from './lay.ts';
 import { crestsOf, type SwoopRow, type Wave } from '../swoop.ts';
 
-export const SWOOP_TOY = '8-60', SWOOP_ON_TOY = '8-61', SWOOP_SIX_TOY = '8-62', SWOOP_LAND_TOY = '8-63', SWOOP_PAINT_TOY = '8-64', SWOOP_BREATH_TOY = '8-65', SWOOP_LEVEL_TOY = '8-66';
+export const SWOOP_TOY = '8-60', SWOOP_ON_TOY = '8-61', SWOOP_SIX_TOY = '8-62', SWOOP_LAND_TOY = '8-63', SWOOP_PAINT_TOY = '8-64', SWOOP_BREATH_TOY = '8-65', SWOOP_LEVEL_TOY = '8-66', SWOOP_TURNS_TOY = '8-67';
 export const SWOOP_WORDS = { name: 'Glide by Moonlight', description: 'Let go to fall. Hold to fly.' } as const;
-export type SwoopWay = 'whole' | 'six' | 'on' | 'land' | 'painted' | 'breath' | 'level';
+export type SwoopWay = 'whole' | 'six' | 'on' | 'land' | 'painted' | 'breath' | 'level' | 'turns';
 /** (he starts so far along that the painted moon, which drifts slowly back past him, stands behind him upright for most of the flight) */
 const Y = 900, X = 3000;
 /** THE FLYING ALONE, six waves: middling, shallow, wide and deep, two narrow shallow ones in a row, wide and deep again. Their sizes were searched for: of 289 steady beats 44 get over them (reference/qa-reports/ENG-SWIM/8-6/hands.txt) */
@@ -44,9 +44,15 @@ const WHOLE: readonly Wave[] = [
   // the longest fall, one low bough, nine asleep, room for one
   { air: 145, deep: 30, up: -470, crown: { flat: [150, 436], land: true, sleepers: [-124, -76, 128, 174, 220, 266, 312, 358, 404], small: 128 } },
 ];
+/** SHE TURNS OVER (swoopTurns.ts): she alone, seen for a whole turn from the crest before; and once more, with the small ones on the crown after her, who roll over when she does */
+const HER: NonNullable<Wave['crown']> = { flat: [126, 126], land: true, rest: true, turns: true, spring: 480 };
+const TURNS: readonly Wave[] = [
+  { air: 370, deep: 400, up: -60, warm: 0.3, crown: HER }, { ...HIGH, air: 600, up: 240, crown: { flat: [60, 60] } },
+  { air: 400, deep: 380, up: -120, crown: HER }, { air: 520, deep: 470, up: 70, crown: { flat: [170, 216], land: true, sleepers: [10, 54, 98, 142, 186], rolls: true, spring: 480 } }, { ...HIGH, up: 200, crown: { flat: [100, 90], land: true, rest: true } },
+];
 /** THE WAY ON: he takes the leaf at the brink, and the first step down is over solid ground, higher than he likes */
 const STEP: Wave = { air: 150, deep: 30, up: -300, crown: { flat: [150, 420], land: true } };
-const ROWS: Readonly<Record<SwoopWay, readonly Wave[]>> = { whole: WHOLE, painted: [STEP, ...WHOLE], level: [STEP, ...WHOLE], breath: [{ air: 470, deep: 420, up: -40, crown: { flat: [70, 60] } }, ...TREES, { air: 460, deep: 380, up: -60, crown: { flat: [90, 90] } }], six: SIX, on: [SIX, SIX, SIX, SIX].flat(), land: [FAMILY, HIGH, { ...FAMILY, air: 520, deep: 520, up: -40 }] };
+const ROWS: Readonly<Record<SwoopWay, readonly Wave[]>> = { turns: TURNS, whole: WHOLE, painted: [STEP, ...WHOLE], level: [STEP, ...WHOLE], breath: [{ air: 470, deep: 420, up: -40, crown: { flat: [70, 60] } }, ...TREES, { air: 460, deep: 380, up: -60, crown: { flat: [90, 90] } }], six: SIX, on: [SIX, SIX, SIX, SIX].flat(), land: [FAMILY, HIGH, { ...FAMILY, air: 520, deep: 520, up: -40 }] };
 const NIGHT = { shadow: 9 + TREES.length, window: 4, hill: 60 } as const;
 export function swoopRow(what: SwoopWay = 'six'): SwoopRow {
   const row: SwoopRow = { x: X, y: Y, waves: ROWS[what] };

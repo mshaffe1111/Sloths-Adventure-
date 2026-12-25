@@ -3,6 +3,19 @@
 On Matt's phone: the fifth hash, 7:16 PM, code `2a9d450144951fb69a2edbb18e5c0d0ad9dd1605` on t-eng-swim. The section just below is newer and not on his phone. Page: `python3 tools/testlink/build.py --toy w86`. It opens on the PLAIN GRAY SKETCH (no paint, no bar, no hearts); the switch has six empty waves, landing alone, on and on, and the whole flight on the painted wood for the workshop.
 Pictures: `last-bed.webp` (from the last crest to the end, both ways up), `dips-sideways.webp` (the two dips with sleepers, the phone turned), `sketch-upright.webp`, `sketch-sideways.webp`, `whole-upright.webp` (painted, the big shadow still a butterfly in it), `parachute.jpg`. Numbers: `hands.txt`.
 
+## She turns over, in gray, its own entry on the switch (10:32 PM)
+Pictures: `she-turns-over.webp` (rows 1 to 3: thrown with his thumb down; rows 4 and 5: nobody holds). Code: `swoopTurns.ts`. In no whole flight yet: the lead flies it first.
+- **The joke:** everybody has lain in a bed beside somebody heavy who turns over. She sleeps across a crown, three times as wide as the small ones, and there is room for him on the side she is not on. He comes down beside her like a feather; she sighs, goes up on her edge, flops over, and up he goes, 465 px. She is the bough.
+- **Nobody waits for her.** His feet beside her make her stir after a quarter of a second, and his thumb down tips her over: from the thumb to the air it is one second at the longest (tested for seven moments and three places to stand). A thumb there is never dead and never too early.
+- **Nobody holds?** She throws him all the same, he comes down on her belly, slides off, and she sighs again. It goes on till he holds, and costs nothing.
+- **Alone she turns over every 3.4 s,** and sighs a whole second before: from the crest before he sees it, both ways up. The leaf sets him down on her crown wherever he comes; softly on her, she gives and he slides off; hard, and her eyes are open and he is out, as everywhere.
+- **The second time her flop runs on through the leaves** to the next crown, and five small ones roll over one after the other: the free place runs along to the other end while he is in the air, and is at rest a good second before he can be there. That is the question of the beat: not where the room is, but where it will be.
+- **Only to hold on does not get him past her:** the crown after her stands too high. He comes short, loses nothing, and is back beside her.
+- **Hardness,** 40 flights over these five waves: 0.3 s 0 lost in the middle, 2 at most in 9 of 10; 0.5 s 1 and 4, nearly all on the small ones. The hand that never learns, 0.22 to 0.38 s: 72 of 72 home, never more than 5 in one valley.
+- **Time:** about 16 s without a loss, from the crest before her to the crown after the small ones. With it 8-6 would be about 1:45 to 1:50 without a loss.
+- **Not good yet:** her sigh is the breathing trees' breath and her flop a landing; both want a sound of their own. She is a gray stand-in, and who she is, is not mine to say.
+- Tests: five new, swoop 40; 38 files 372 pass, 0 fail. The page was built and looked at.
+
 ## The leaf was invisible on the toy's page (10:24 PM)
 W8-PITCH-2 on 4bc51e8cd: only the two stems of the leaf were drawn. My miss: I had looked at the workshop's page and not at the built one.
 - **Why:** a toy's page leaves out every picture that is not on its list and puts one empty pixel in its place. ART-W6's leaf (`w8/canopy.webp`) is drawn in the gray flights too, since 4bc51e8cd, and `w8/` was not on the list.
