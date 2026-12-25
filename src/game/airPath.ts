@@ -38,8 +38,6 @@ export interface AirWorld {
   /** the world's print (airWorld): one id for every world whose walls, lids, pieces (each one's place and size, in order), body and strip
    *  are the same numbers. Unset: none (every flood is gathered and keyed whole, airFrom) */
   id?: number;
-  /** a FALL is asked (wayBack.ts, ENG-W6HERD): under his take-off he only goes down. Ask it without `id` and cache: they know nothing of it */
-  falls?: true;
 }
 
 const ROW = 16;
@@ -322,7 +320,6 @@ export function airFrom(from: AirStart, world: AirWorld, rise: number, reach: Re
   const g = gather(from, world, top, bottom, X0, X1, pieces);
   if (!cache) {
     const flood = new Flood(from, world.half, world.height, world.land, top, bottom, X0, X1, reach, g.walls, g.lids, g.tops);
-    flood.falls = !!world.falls; // (ENG-W6HERD)
     return (p) => flood.lands(p);
   }
   // ENG-AIRFAST2: the same flood is asked again by the next check (1-1's Easy load floods 1,088 times, 136 of them different): one is
@@ -486,8 +483,6 @@ class Flood {
   private askX0 = 0;
   private askX1 = 0;
   private landed = false;
-  /** under the take-off he only goes down (AirWorld `falls`, ENG-W6HERD) */
-  falls = false;
 
   constructor(private readonly from: AirStart, private readonly half: number, private readonly height: number, private readonly land: number,
     top: number, bottom: number, private readonly X0: number, private readonly X1: number, private readonly reach: ReachAt,
@@ -587,7 +582,7 @@ class Flood {
     const f = stack.pop()!, k = stack.pop()!;
     const s0 = sp[2 * f], s1 = sp[2 * f + 1];
     // up: through anything but a wall
-    if (k > 0 && !(this.falls && this.rows[k] > this.from.y0)) {
+    if (k > 0) {
       const g0 = this.spans(k - 1);
       for (let g = g0, gn = g0 + this.count[k - 1]; g < gn; g++) if (sp[2 * g] < s1 && sp[2 * g + 1] > s0) this.visit(k - 1, g);
     }

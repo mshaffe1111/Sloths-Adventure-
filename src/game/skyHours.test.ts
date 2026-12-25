@@ -2,8 +2,7 @@ import './headlessDom.ts';
 /** THE HOUR A STAGE STANDS IN (skyHours.ts, ENG-W6A): every hour is whole; clear water and gray are never taken for each other; the world's sets each have one. */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { hourDone, layHour, setSkyHour, SKY_HOURS, skyHour, skyHourKey, type Rgba } from './skyHours.ts';
-import { setLean } from './lean.ts';
+import { setSkyHour, SKY_HOURS, skyHour, skyHourKey, type Rgba } from './skyHours.ts';
 import { RealPlay, withFixtureConfig } from './realPlay.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
@@ -64,35 +63,4 @@ test('a level with gray water, clear water, mud, roots and marked roots starts a
       });
     } finally { delete DIRECT_LEVELS[id]; delete FAR_BY_STAGE[6][n]; }
   }
-});
-
-/** the canvas's own rules for the three calls layHour makes, one row of px, alpha only: what is half clear must come out half clear */
-test('an hour laid in strips (drawn lean) keeps and cuts each strip alone: soft edges stay soft, and nothing outside the strip is copied', () => {
-  const N = 48, H = 24, soft = 0.5;
-  type C = { width: number; height: number; a: Float64Array; copied: number; getContext: () => unknown };
-  const canvas = (w: number, h: number): C => {
-    const c: C = { width: w, height: h, a: new Float64Array(4096), copied: 0, getContext: () => g };
-    let clip: [number, number] = [0, 4096]; const m = { a: 1, b: 0, c: 0, d: 1, e: 0, f: 0 };
-    const g = {
-      canvas: c, globalCompositeOperation: 'source-over', fillStyle: '', getTransform: () => m, setTransform() {}, save() {}, restore() { clip = [0, 4096]; }, beginPath() {}, clip() {},
-      rect(_x: number, y: number, _w: number, hh: number) { clip = [y, y + hh]; },
-      clearRect(_x: number, y: number, _w: number, hh: number) { c.a.fill(0, y, y + hh); },
-      fillRect(_x: number, y: number, _w: number, hh: number) { if (g.globalCompositeOperation === 'color') for (let r = y; r < y + hh; r++) c.a[r] = 0.9 + c.a[r] * 0.1; },
-      drawImage(s: C, ...q: number[]) {
-        const [sy, sh, dy] = q.length > 2 ? [q[1], q[3], q[5]] : [0, s.height, q[1]]; c.copied += sh;
-        for (let r = 0; r < c.height; r++) { const inside = r >= dy && r < dy + sh, v = inside ? s.a[r - dy + sy] : 0; if (r < clip[0] || r >= clip[1]) continue; if (g.globalCompositeOperation === 'destination-in') c.a[r] *= v; else if (inside) c.a[r] = v; }
-      },
-    };
-    return c;
-  };
-  const was = document.createElement, made: C[] = [];
-  hourDone();
-  (document as { createElement: unknown }).createElement = () => { const c = canvas(1, 1); made.push(c); return c; };
-  try {
-    setLean(true);
-    const c = canvas(N, H); c.a.fill(soft, 0, H);
-    for (let r = 0; r < H; r++) layHour(c.getContext() as CanvasRenderingContext2D, [20, 40, 60, 0.6], 0, r, N, 1);
-    for (let r = 0; r < H; r++) assert.ok(Math.abs(c.a[r] - soft) < 0.03, `row ${r}: ${c.a[r]} of ${soft}`);
-    assert.equal(c.copied, H, 'each strip cut once'); assert.equal(made[0].copied, H, 'and kept once');
-  } finally { setLean(false); hourDone(); (document as { createElement: unknown }).createElement = was; }
 });

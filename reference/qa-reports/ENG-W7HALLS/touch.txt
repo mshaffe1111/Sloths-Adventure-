@@ -1,6 +1,0 @@
-sideways: on the brow, tipped over 0 times, petals there 0
-upright: on the brow, tipped over 0 times, petals there 0
-sideways: through the doors at 8, 18, 25, 45, 67, 82, 105 s
-sideways: out at 139.0 s; rides: down up down down down; petals 6; 139.0 s  OUT. Hops 6; standing with the thumb off 83.1 s, the longest 3.8 s; no page error
-upright: through the doors at 8, 18, 25, 45, 67, 83, 106 s
-upright: out at 139.6 s; rides: down up down down down; petals 6; 139.5 s  OUT. Hops 6; standing with the thumb off 83.5 s, the longest 3.9 s; no page error

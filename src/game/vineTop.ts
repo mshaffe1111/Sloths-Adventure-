@@ -9,7 +9,7 @@
  * a tower's turn-back, where he walks in facing away from the storey above (1-4, B14c).
  */
 import type { Platform, Vine } from './types.ts';
-import { airStep, PHYS } from './physics.ts';
+import { airStep } from './physics.ts';
 import { climbReach } from './vinePair.ts';
 
 /** how far a climbing vine stands out in front of the face of the bough it leads up to (px): Pokey's half-width (21) and a little */
@@ -59,20 +59,6 @@ export function ledgeOut(v: Vine, platforms: readonly Platform[], dir: 1 | -1): 
 
 /** the vault off a climb's top, as the engine starts it (engine.ts, Natural Exit A): from `over` px over the top, up and out (px/s) */
 export const VAULT = { over: 12, up: 190, out: 160 } as const;
-/**
- * [ENG-W6HERD] A LEAP OFF A `step` VINE toward a ledge beside him, his feet at `y` (the one at its top, or one it goes by): just high enough to be over it, and out like the
- * vault, so he comes down on its near end. The full leap (330 px/s, 95 px up) flew on over the stone he came for and off the far side: the lead's thumb, three times in
- * three. null: no ledge that way within a leap's height, and it is a leap. 'up': something stands on the end of that ledge, higher than a leap goes: he flew at it and under
- * the ledge; the flick takes him on up the vine
- */
-export function stepOff(v: Vine, platforms: readonly Platform[], dir: 1 | -1, y: number): { vx: number; vy: number } | 'up' | null {
-  const most = PHYS.treeLeapV ** 2 / (2 * PHYS.gravUp) - 6, near = v.x + dir * VAULT_GAP;
-  const by = platforms.filter((q) => !q.broken && q.type === 'solid' && Math.min(q.x + q.width, Math.max(v.x, near)) > Math.max(q.x, Math.min(v.x, near)));
-  let top = Infinity;
-  for (const q of by) if (q.y >= y - most && q.y <= y + 16) top = Math.min(top, q.y);
-  if (by.some((q) => q.y < y - most && Math.abs(q.y + q.height - top) < 3)) return 'up';
-  return top === Infinity ? null : { vx: dir * VAULT.out, vy: -Math.min(PHYS.treeLeapV, Math.max(VAULT.up, Math.sqrt(2 * PHYS.gravUp * (Math.max(0, y - top) + 14)))) };
-}
 /** how far out the vault carries him, nothing steering, before he is back down at the top's height (px): flown on the engine's own air step */
 export function vaultCarry(): number {
   const b = { x: 0, y: -VAULT.over, vx: VAULT.out, vy: -VAULT.up };

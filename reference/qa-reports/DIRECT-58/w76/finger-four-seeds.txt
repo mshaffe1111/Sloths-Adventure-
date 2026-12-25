@@ -1,8 +1,0 @@
-upright: AT THE DOOR after 127 s real, 0 hearts lost; 331 touches; page errors 0
-sideways: AT THE DOOR after 127 s real, 0 hearts lost; 332 touches; page errors 0
-upright: AT THE DOOR after 139 s real, 0 hearts lost; 351 touches; page errors 0
-sideways: AT THE DOOR after 141 s real, 0 hearts lost; 363 touches; page errors 0
-upright: AT THE DOOR after 148 s real, 0 hearts lost; 425 touches; page errors 0
-sideways: AT THE DOOR after 150 s real, 0 hearts lost; 453 touches; page errors 0
-upright: AT THE DOOR after 130 s real, 0 hearts lost; 354 touches; page errors 0
-sideways: AT THE DOOR after 130 s real, 0 hearts lost; 356 touches; page errors 0
