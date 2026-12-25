@@ -37,6 +37,7 @@ The lead has 8d02e9995 (ten of ten plays won), if it has not been changed since.
 ## Open
 0. **The ruling on w8Fair** (above). Then the full list to its end on the last hash; the lead: 8-2's join is among tomorrow's first.
 1. **Help for who is stuck: one rule for all levels.** ENG-BOTS2 builds it once, after the lead's go (their count: reference/qa-reports/ENG-BOTS2/unseen-help/README.md on t-eng-bots2). In the same commit my `now` goes out, and a `struggle:lost` line its piece asks for again is no repeat. The gap and the busy limit must be off for `struggle:lost`, or 8-2's first help comes at 30 s again; dream.test.ts holds it. `helped` stays. I read it before it joins.
+   **It is built, and waits for me to read it (NOT READ YET):** t-eng-bots2 3e03ef2d28a22bbd9cc8c55fbe0497a4ae14e29e, reference/qa-reports/ENG-BOTS2/unseen-help/1-help-for-who-has-just-failed.patch (made on 0949a72e1c), README beside it. Look hardest at dotGuide.ts `failedWaits` (two lost lines closer than 6 s wait) and `played` (reading time counts only while he plays), and `waterWarned` in dotGuideWatch.ts. As it joins, `now` goes from engine.ts, dotLines.ts, stagePiece.types.ts and dream.test.ts, that test's numbers unchanged; nobody has run dream.test.ts with the rule yet.
 2. 8-10: DIRECT-62 paints it from this branch; the play is frozen.
 
 ## To go on
