@@ -2,7 +2,7 @@
  * lampRoad — SOMEBODY IS LIGHTING HIS WAY, AND HE IS STANDING IN IT (ENG-W9FIRE; World 9). A dark road with tall lamps. Where the light ends he stops; out of the dark comes a coal (fireLine.ts), at the
  * height of the floor he stands on. Let by, it flies on to the lamp behind him, catches its wick and burns up into the bowl; the lamp shines forward over him, onto the next piece of road. A coal that
  * finds him in its way is out, and another comes. A wick that ends high up is reached only by a coal that flies high: so he chooses where to stand. A QUIET stand: nothing comes. A light
- * rests in the dark. He hops, and it hops, once. He hops again, and it hops twice, and TWO coals come, as far apart as his hops were. Nobody waits for ever: after a while one comes by itself. Three times hit at a stand: they come further apart, and touch him only with their heart (never slower: a slow one is harder to hop).
+ * rests in the dark. He hops, and it hops, once. He hops again, and it hops twice, and TWO coals come, as far apart as his hops were. Nobody waits for ever: after a while one comes by itself. Twice hit at a stand: they come further apart, and touch him only with their heart (never slower: a slow one is harder to hop). Three times: the next one leaps over him, and his lamp is lit.
  * Pure rules (no canvas, no engine, no stage): run by pieces/lampRoadPiece.ts, laid by direct/lay.ts Beat.lampRoad.
  */
 import { FIRE, fireY, type FireKind, type FireThrow } from './fireLine.ts';
@@ -37,13 +37,13 @@ export const ROAD = {
   /** he is held this far before the dark (px), and slowed over so many */
   hold: 14,
   /** hits at one stand till they are kinder; and so much longer between */
-  kind: 3, wait: 1.5,
+  kind: 2, wait: 1.5,
   /** so many hits at one stand, and the next one leaps over him: nobody is held for ever */
-  lets: 6,
+  lets: 3,
   /** two hops within this (s) are two; one alone is answered with a coal after this (s); two coals are never nearer to each other (s) */
   two: 1.9, one: 1.7, apart: 0.62,
-  /** a quiet stand: the light answers his hop so soon, one hop of its own takes so long, and the coals set off so long after his second (s); one comes by itself after this (s) (the lead, 12-25: 4, not 2) */
-  echo: 0.28, hop: 0.42, sets: 0.75, itself: 4,
+  /** a quiet stand: the light answers his hop so soon, one hop of its own takes so long, and the coals set off so long after his second (s); one comes by itself after this, and the next so long after the last has gone by (s): with its glow and its flight no thumb lies still 4 s (the lead, 12-25; measured on the page) */
+  echo: 0.28, hop: 0.42, sets: 0.75, itself: 1.6, more: 0.7,
 } as const;
 
 /** does a coal on this line catch this lamp's wick */
@@ -69,7 +69,7 @@ export function stepStand(s: LampStand, r: StandRun, t: number, flying: number, 
     if (hopped) { r.hops.push(t); r.shown = t + ROAD.echo; r.times = Math.min(2, r.hops.length); }
     if (r.hops.length >= 2) { const [a, b] = r.hops; r.hops.length = 0; if (b - a <= ROAD.two) { r.queue.push(t + ROAD.sets, t + ROAD.sets + Math.max(ROAD.apart, b - a)); return null; } r.hops.push(b); r.times = 1; }
     if (r.hops.length === 1 && t - r.hops[0] > ROAD.one) { r.hops.length = 0; r.queue.push(t); return null; }
-    if (!r.hops.length && t - Math.max(r.since, r.next) >= ROAD.itself) { r.queue.push(t); return null; }
+    if (!r.hops.length && t - Math.max(r.since, r.next) >= (r.lit.some((a) => a >= 0) || r.hits ? ROAD.more : ROAD.itself)) { r.queue.push(t); return null; }
     return null;
   }
   if (flying) { r.next = t + s.every * longer; return null; }

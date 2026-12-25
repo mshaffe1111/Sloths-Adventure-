@@ -21,7 +21,7 @@ export interface FireThrow {
   teach?: true;
   /** after many hits: it leaps over him, and lights his lamp all the same (nobody is held for ever) */
   leaps?: true;
-  /** after three hits: it only touches him with its heart (FIRE.soft of its round) */
+  /** after two hits: it only touches him with its heart (FIRE.soft of its round) */
   soft?: true;
 }
 /** one as a level lays it: it sets off when he, on that line or off it, comes within `ahead` of where it comes out. Once each time he passes, or again every `again` s while he is near */

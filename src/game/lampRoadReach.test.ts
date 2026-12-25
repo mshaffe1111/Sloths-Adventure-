@@ -10,7 +10,7 @@ import { fireRun } from '../../tools/inspect/fireBots.ts';
 import { FIRE_SKILL } from '../../tools/inspect/fireSkill.ts';
 
 const search = (set: 'normal' | 'easy') => onChairToy(LEVEL_94, level94Layout, set, () => new RealReach(LEVEL_94, 1).search());
-/** the road without its kindness (after six hits a coal leaps over him, and even who sees nothing gets through) */
+/** the road without its kindness (after three hits a coal leaps over him, and even who sees nothing gets through) */
 const strict = <X>(fn: () => X): X => { const R = ROAD as { lets: number }, was = R.lets; R.lets = Infinity; try { return fn(); } finally { R.lets = was; } };
 for (const set of ['normal', 'easy'] as const) test(`it lights its way to the door, and finds no trap: ${set}`, (t) => {
   const r = search(set);

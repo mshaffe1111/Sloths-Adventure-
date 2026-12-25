@@ -33,10 +33,10 @@ Also: never one coal too many (one used to come after him down the road when the
 |---|---|
 | 1 the end of the light is no wall | he puts a foot into the dark, steps back with his arms up (his painted step-back), and looks over his shoulder; the next times only the look. Only how he is DRAWN: any other wish of the thumb, or a coal that is near, ends it at once |
 | 2 the high wick | the light ends before the stone; one coal goes under the wick, it sways and stays cold, and only then the light shows the stone (`LampStand.edges`) |
-| 3 two, because he hopped twice | a light rests in the dark; he hops, it hops once; he hops again, it hops twice, then two coals come. One comes by itself after 4 s |
+| 3 two, because he hopped twice | a light rests in the dark; he hops, it hops once; he hops again, it hops twice, then two coals come. One comes by itself after 1.6 s, the next 0.7 s after the last (at 2.5 s a still thumb lay 5.3 to 5.6 s; the 4 s rule wins) |
 | 4 the five move him | after each lamp the light ends 46 px further on |
 | 5 WELCOME, GO AWAY | as it was |
-| nobody is held for ever (mine) | after six hits at a stand the next coal leaps over him and lights his lamp |
+| nobody is held for ever (mine) | after three hits at a stand the next coal leaps over him and lights his lamp |
 
 ## Checked, by me, on this hash's code
 | What | Result |
@@ -44,11 +44,10 @@ Also: never one coal too many (one used to come after him down the road when the
 | tsc | 0 errors |
 | fireLine, tapCoal, sfxRec, pieceSounds, ciTests tests | 40 pass, 0 fail |
 | lampRoadReach.test (search player, bots, planted faults) | 4 pass, 0 fail |
-| Built page by one finger, three thumbs, both ways up, Normal and Easy | 12 of 12 won, 76 to 95 s, no heart lost on Easy, at most 2 of 5 on Normal; the slow coal out of the picture 0.0 s |
-| Five bots, seeds 1-6 | 54 of 54 at the door, 82 to 138 s |
+| Built page by one finger, three thumbs, both ways up | Normal 6 of 6 on this very code, 73 to 83 s, longest still thumb 3.4 s; hearts lost 0 to 2 of 5, ONCE 4 (the thumb that never stops, sideways). Easy: late 2 of 2 on this very code, 90 s, 3.9 s; child and never-stops 4 of 4 just before the last trim of the quiet stand. The slow coal out of the picture 0.0 s |
+| Five bots, seeds 1-5, just before the last trim of the quiet stand | 45 of 45 at the door, 77 to 132 s |
 | generalitycheck | PASS |
 
-**The still thumb: under 4 s everywhere, but NOT at the quiet stand:** who does nothing at all there lies still 6.8 s (Easy 7.1), because the coal that comes by itself waits 4 s (ruling 3).
 **Not checked:** the full suite; the lock over all stages; drawcheck; clipcheck; a real phone; the sniff by ear.
 
 ## Found on the way

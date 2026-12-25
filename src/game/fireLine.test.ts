@@ -95,11 +95,11 @@ test('a wick that ends high: from the floor nothing reaches it and it sways; fro
   assert.deepEqual([from(s.floor, 'low'), from(s.floor, 'high'), from(s.floor - S94.stone, 'low'), from(s.floor - S94.stone, 'high')], [false, false, false, true]);
   for (const [y, lit] of [[s.floor, false], [s.floor - S94.stone, true]] as const) { const o = road('normal'); at(o, 2, y === s.floor ? 2500 : 2695, y); for (let i = 0; i < 260; i++) { const a = fireAsks(o.R.fires.list, { x: o.r.p.x, y: o.r.p.y, vx: 0, grounded: true }); o.r.frame({ down: a?.act === 'duck' }); } assert.equal(o.R.runs[2].done, lit, `from ${y}`); assert.equal(o.R.log.some((q) => q.what === 'under'), !lit); }
 });
-test('it is quiet: a light rests in the dark. He hops, it hops once; he hops again, it hops twice, and two come, as far apart as his hops; one hop alone, one; none, and after 4 s one comes by itself', () => {
+test('it is quiet: a light rests in the dark. He hops, it hops once; he hops again, it hops twice, and two come, as far apart as his hops; one hop alone, one; none, and after a while one comes by itself', () => {
   const quiet = (hops: number[]) => { const o = road('normal'); at(o, 3); const t0 = o.r.t, lights: number[] = []; let was = -9; for (let i = 0; i < 165; i++) { o.r.frame({ press: hops.includes(i), jump: hops.some((h) => i >= h && i < h + 5) }); const r = o.R.runs[3]; if (r.shown !== was && r.times) { was = r.shown; lights.push(r.times); } } return { glow: o.R.fires.log.filter((q) => q.what === 'glow').map((q) => q.t - t0), lights }; };
   const two = quiet([10, 36]); assert.deepEqual(two.lights, [1, 2]); assert.ok(two.glow.length >= 2 && Math.abs(two.glow[1] - two.glow[0] - 26 / 30) < 0.1, two.glow.map((t) => t.toFixed(2)).join()); assert.ok(two.glow[0] < 2.2);
   const one = quiet([10]); assert.deepEqual(one.lights, [1]); assert.ok(one.glow.length >= 1 && one.glow[0] < 2.6 && (one.glow[1] ?? 9) - one.glow[0] > 1.5, one.glow.map((t) => t.toFixed(2)).join());
-  const none = quiet([]); assert.deepEqual(none.lights, []); assert.ok(none.glow[0] < 4.3 && none.glow[0] > 3.8, `${none.glow[0]}`);
+  const none = quiet([]); assert.deepEqual(none.lights, []); assert.ok(none.glow[0] < 2 && none.glow[0] > 1.4, `${none.glow[0]}`);
 });
 test('the high wick: from the floor one goes under it and it stays cold, and only then the light shows the stone; the five: each lamp lit, the light ends one step further on', () => {
   const o = road('normal'); at(o, 2, 2520); const duck = () => { const a = fireAsks(o.R.fires.list, { x: o.r.p.x, y: o.r.p.y, vx: 0, grounded: true }); o.r.frame({ down: a?.act === 'duck' }); };
@@ -108,7 +108,7 @@ test('the high wick: from the floor one goes under it and it stays cold, and onl
   const q = road('normal'); at(q, 5); const ends = [q.R.end]; n = 0; while (!q.R.runs[5].done && n++ < 1500) { const a = fireAsks(q.R.fires.list, { x: q.r.p.x, y: q.r.p.y, vx: 0, grounded: q.r.p.grounded, ducking: q.r.p.ducking }, 0.3); q.r.frame({ press: a?.act === 'hop', jump: a?.act === 'hop' || !q.r.p.grounded, down: a?.act === 'duck' }); if (q.R.end !== ends.at(-1)) ends.push(q.R.end); }
   assert.ok(q.R.runs[5].done); assert.deepEqual(ends.slice(0, 5), STANDS_94[5].edges);
 });
-test('nobody is held for ever: he only stands there, and every coal has him; after six the next one leaps over him, and his lamp is lit', () => {
+test('nobody is held for ever: he only stands there, and every coal has him; after three the next one leaps over him, and his lamp is lit', () => {
   for (const set of SETS) for (const k of [0, 1, 2, 4]) {
     const o = road(set); o.r.safe = true; at(o, k); let n = 0; while (!o.R.runs[k].done && n++ < 30 * 40) o.r.frame({ left: o.r.p.x > STANDS_94[k].x0 + 130, right: o.r.p.x < STANDS_94[k].x0 + 20 });
     assert.ok(o.R.runs[k].done, `${set}, stand ${k + 1}`); assert.equal(o.R.fires.log.filter((q) => q.what === 'touch').length, ROAD.lets);
