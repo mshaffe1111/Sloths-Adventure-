@@ -217,6 +217,8 @@ export class SunPiece implements StagePiece {
   private sunny(ctx: CanvasRenderingContext2D, v: PieceHost['view']): void { const y0 = v.y - 20, y1 = v.y + v.h + 20, a = this.sun.edge(y0), b = this.sun.edge(y1), x = Math.max(a, b, v.x + v.w) + 20; ctx.beginPath(); ctx.moveTo(a, y0); ctx.lineTo(x, y0); ctx.lineTo(x, y1); ctx.lineTo(b, y1); ctx.closePath(); ctx.clip(); }
   /** how high the road runs at a world x: from tree to tree, and where it goes straight up, its foot */
   private road(x: number): number { const T = this.sun.row.trees; let i = 0; while (i < T.length - 1 && T[i + 1].x < x && T[i].y - T[i + 1].y < 500) i++; const a = T[i], b = T[i + 1]; return !b || x <= a.x || a.y - b.y > 500 ? a.y : a.y + ((b.y - a.y) * (x - a.x)) / (b.x - a.x); }
+  /** the foot of the last climb: how high */
+  private get climb(): number | undefined { const T = this.sun.row.trees; return T.find((t, i) => T[i + 1] && t.y - T[i + 1].y > 500)?.y; }
   /** the treetops and their trunks: in the shade, and once more in the sun where the sun is */
   private drawCrowns(ctx: CanvasRenderingContext2D, host: PieceHost): void {
     if (!crownReady()) return;
@@ -226,7 +228,7 @@ export class SunPiece implements StagePiece {
     }
     const v = host.view, foot = v.y + v.h + 10, see = this.crowns.filter((c) => c.x1 + 40 > v.x && c.x0 - 40 < v.x + v.w && c.y < foot && (c.trunks.length > 0 || c.y > v.y - 300));
         for (const c of see) if (c.arm && greatLeafReady()) layStalk(ctx, c.arm, 1.7, (x, y) => this.sun.lights(x, y), v.y - 10, foot);
-    drawUnderwood(ctx, v, (x) => this.road(x));
+    drawUnderwood(ctx, v, (x) => this.road(x), this.climb);
     for (const sun of [false, true]) {
       const light = sun ? SUNNY : SHADE;
       if (sun && this.sun.edge(v.y + v.h) > v.x + v.w && this.sun.edge(v.y) > v.x + v.w) break;

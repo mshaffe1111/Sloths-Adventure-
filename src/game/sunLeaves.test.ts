@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { FORKS, sunLayout, sunLevel, WAY_IN_TREES, SUN_PAINT_TOY, SUN_TOY, sunPaintLayout, sunToyLayout } from './direct/sunHarness.ts';
 import { chairToy } from './direct/chairsToy.ts';
-import { CROWN, trunksOf } from './crownArt.ts';
+import { CROWN, UNDER, trunksOf, underCrown } from './crownArt.ts';
 import { GREAT_LEAF, growLeaves, leafCell } from './greatLeafArt.ts';
 import { LAMP_LINE, NIGHT, THROW_LINE, type SunPiece } from './pieces/sunPiece.ts';
 import { Carried, LastSun, Sun, SUN, sunFaults, type SunRow } from './sunLeaves.ts';
@@ -193,4 +193,8 @@ test('the throw is taught before anything needs it: over ground, one leaf, the n
 });
 test('a fall makes no tree harder: however often he fell there, no first leaf that was open is shut, and a crown\'s shadow lies where it lay (READ-1: a leaf that never opened again)', () => {
   for (const row of [sunLevel().row, sunLevel('easy').row]) row.trees.forEach((_, i) => { const S = new Sun(row); S.reach(i); const open = (): boolean[] => S.leaves.filter((l) => l.row.of === i).map((l) => l.is === 'open'); S.again(); const one = open(), x = S.trunk?.stays ? S.foot + S.trunk.ahead : 0; for (let f = 0; f < 4; f++) { S.again(); open().forEach((o, j) => assert.ok(o || !one[j], `tree ${i}, leaf ${j}, after ${f + 2} falls`)); if (S.trunk?.stays) assert.ok(Math.abs(S.foot + S.trunk.ahead - x) < 0.01); } });
+});
+test('the wood under the road stands in no rows: some crowns are missing, and hardly two side by side at one height', () => {
+  for (const row of [0, 1]) { const all = Array.from({ length: 200 }, (_, n) => underCrown(n, row)), gone = all.filter((c) => !c).length / 200; assert.ok(gone > 0.12 && gone < 0.32, `${gone} of them missing`); let level = 0, pairs = 0; all.forEach((c, i) => { const b = all[i + 1]; if (!c || !b) return; pairs++; if (Math.abs(c.down - b.down) < 14) level++; }); assert.ok(level / pairs < 0.18, `${level} of ${pairs} pairs at one height`); for (const c of all) if (c) assert.ok(c.down > 60, 'never near the road, where one could be taken for a floor'); }
+  assert.ok(UNDER.sink.wide > UNDER.sink.at);
 });
