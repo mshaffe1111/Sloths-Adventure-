@@ -24,8 +24,9 @@ export function coatHand(who, rnd) {
     if (step) {
       const on = s.g && s.y < f.y - 80;
       if (!s.g) return { d: !over(step) && s.y < step.y - 150 ? 1 : go(step.x, 8), up: true };
-      if (Math.abs(s.x - step.x) > 74) return leap(s.x < step.x ? 1 : -1);
-      if (!on) return { d: go(step.x, 50), hop: hop(), up: true };
+      // (up to him, then straight up: a run and a hop go over him)
+      if (Math.abs(s.x - step.x) > (on ? 74 : 52)) return leap(s.x < step.x ? 1 : -1);
+      if (!on) return { d: 0, hop: s.still ? hop() : undefined, once: true, up: true };
       return over(step) ? { d: go(step.x, 30), hop: hop(), up: true } : s.x < step.x - 30 ? { d: 1 } : { d: 1, hop: hop(), up: true };
     }
     // somebody is just putting it on: he waits beside him, or looks on

@@ -30,8 +30,8 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].filter(([n]) =
   const S = () => page.evaluate(() => {
     const e = window.__toy?.engine?.(), c = e?.pieces?.find((q) => q.kind === 'coat'), z = e?.pieces?.find((q) => q.kind === 'heat'); if (!c) return null;
     const p = e.player, L = c.laid;
-    return { t: e.gameTime, x: p.x, y: p.y, g: p.grounded, vy: p.vy, hp: p.hp, on: c.run.on, paw: c.run.paw, look: c.looks, holds: c.holds, sad: c.run.hunters.findIndex((h) => h.sad > 0.4), heat: z.heat, sits: z.sits, easy: e.pieceHost.easy, log: c.log.map((q) => q.what), floors: window.__floors ??= e.platforms.filter((q) => q.art !== 'kit' && q.width > 400 && q.height > 40).map((q) => ({ x0: q.x, x1: q.x + q.width, y: q.y })).sort((a, b) => a.x0 - b.x0),
-      shelf: { x0: 2790, x1: 3500, y: 1334 }, puddles: L.puddles, hunters: L.hunters.map((h, i) => ({ ...h, phase: c.run.hunters[i].phase, given: c.run.hunters[i].given })) };
+    return { t: e.gameTime, x: p.x, y: p.y, g: p.grounded, vx: p.vx, vy: p.vy, hp: p.hp, on: c.run.on, paw: c.run.paw, look: c.looks, holds: c.holds, sad: c.run.hunters.findIndex((h) => h.sad > 0.4), heat: z.heat, sits: z.sits, easy: e.pieceHost.easy, log: c.log.map((q) => q.what), floors: window.__floors ??= e.platforms.filter((q) => q.art !== 'kit' && q.width > 400 && q.height > 40).map((q) => ({ x0: q.x, x1: q.x + q.width, y: q.y })).sort((a, b) => a.x0 - b.x0),
+      shelf: { x0: 2790, x1: 3500, y: 1346 }, puddles: L.puddles, hunters: L.hunters.map((h, i) => ({ ...h, phase: c.run.hunters[i].phase, given: c.run.hunters[i].given })) };
   });
   const cdp = await ctx.newCDPSession(page), tx = width * 0.4, ty = height * 0.8;
   let on = 0, n = 0;
@@ -53,14 +53,14 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].filter(([n]) =
       if (q.x > 5030) break;
       if (Date.now() > end) throw new Error(`230 s and still at ${Math.round(q.x)}, ${Math.round(q.y)}`);
       if (q.hp < hp) lost += hp - q.hp; hp = q.hp;
-      const m = hand({ ...q, exit: 5080 }), k = q.hunters.findIndex((h) => Math.abs(h.x - q.x) < 260 && Math.abs(h.y - q.y) < 260 && !['ash', 'sinks'].includes(h.phase));
+      const m = hand({ ...q, still: Math.abs(q.vx) < 60, exit: 5080 }), k = q.hunters.findIndex((h) => Math.abs(h.x - q.x) < 260 && Math.abs(h.y - q.y) < 260 && !['ash', 'sinks'].includes(h.phase));
       if (q.on && q.g) await once('coat');
       for (const h of q.hunters) if (['brings', 'comes'].includes(h.phase)) await once(h.phase);
       if (k >= 0) await once(`${k}-${q.hunters[k].phase}`);
       if (q.holds) await once('holds'); if (q.sad >= 0) await once('sad');
       if (q.look) await once(`looks-${q.look}`);
       if (q.paw > 0) await once('paw'); if (q.paw > 0.85) await once('plop'); if (q.paw > 1.9) await once('cloud');
-      if (m.hop && q.g) { await flick(m.d); up2 = q.t + 0.24; continue; }
+      if (m.hop && q.g) { await flick(m.d); up2 = m.once ? 0 : q.t + 0.24; continue; }
       if (up2 && q.t > up2 && !q.g) { up2 = 0; await flick(m.d); await slide(m.d); continue; }
       if (q.g) up2 = up2 && q.t < up2 ? up2 : 0;
       if (!up2 || q.g) await slide(m.d);

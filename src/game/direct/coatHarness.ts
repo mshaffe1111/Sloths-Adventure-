@@ -15,7 +15,7 @@ import type { CoolRow, HotRow } from '../heatGround.ts';
 import type { DirectLayout, Floor, Setting } from './lay.ts';
 
 export const COAT_TOY = '9-96';
-const F = 2000, UP = 222;
+const F = 2000, UP = 218;
 /** each place, from its left end: how long; its mud; who sits and who grabs; what is hot. The ledges are too high for his double jump, and a big one's back brings him up */
 export const COAT_TOY_ROW = {
   up: UP,

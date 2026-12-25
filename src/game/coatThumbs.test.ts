@@ -15,9 +15,9 @@ export function play(s: 'normal' | 'easy', who: string, seed: number) {
   const coat = (sim.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'coat') as unknown as CoatPiece, hand = coatHand(who, seeded(seed * 7919)), t0 = sim.t, up: number[] = [];
   let held = 0, second = -1, high = false, lost = 0, hp = sim.p.hp, still = 0, most = 0, was = 0;
   while (sim.p.x < T.exit - 40 && sim.t - t0 < 300) {
-    const m = hand({ t: sim.t, x: sim.p.x, y: sim.p.y, g: sim.p.grounded, on: coat.run.on, floors: T.floors, shelf: T.shelf, puddles: T.coat.puddles, exit: T.exit, hunters: T.coat.hunters.map((h, i) => ({ ...h, phase: coat.run.hunters[i].phase, given: coat.run.hunters[i].given })) }) as { d: number; hop?: true; high?: true; up?: true };
+    const m = hand({ still: Math.abs(sim.p.vx) < 60, t: sim.t, x: sim.p.x, y: sim.p.y, g: sim.p.grounded, on: coat.run.on, floors: T.floors, shelf: T.shelf, puddles: T.coat.puddles, exit: T.exit, hunters: T.coat.hunters.map((h, i) => ({ ...h, phase: coat.run.hunters[i].phase, given: coat.run.hunters[i].given })) }) as { d: number; hop?: true; high?: true; up?: true; once?: true };
     const pad: Pad = m.d > 0 ? { right: true } : m.d < 0 ? { left: true } : {};
-    if (m.hop && sim.p.grounded) { held = Math.round(0.6 / DT); second = Math.round(0.3 / DT); high = true; }
+    if (m.hop && sim.p.grounded) { held = Math.round(0.6 / DT); second = Math.round(0.3 / DT); high = !m.once; }
     if (held > 0) { pad.jump = true; pad.press = held === Math.round(0.6 / DT) || (high && --second === 0); held--; }
     sim.frame(pad);
     if (sim.p.hp < hp) lost += hp - sim.p.hp; hp = sim.p.hp;

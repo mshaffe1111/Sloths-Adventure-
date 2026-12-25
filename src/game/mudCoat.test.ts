@@ -69,6 +69,9 @@ for (const s of S) test(`${s}: no jump gets him up a ledge, the lip and the leaf
     for (const second of [3, 6, 9, 12, 15, 18]) { const q = toy(s); asleep(q); q.sim.stand(h.x, h.y - HUNTER.big.h); q.sim.frame({}); let up = false; for (let k = 0; k < 90 && !up; k++) { q.sim.frame({ right: true, jump: k < 12 || (k >= second && k < second + 12), press: k === 0 || k === second }); up = q.sim.p.grounded && q.sim.p.y <= top + 1; } assert.ok(up, `ledge at ${x}, second hop after ${(second * DT).toFixed(2)} s`); }
   }
 });
+for (const s of S) test(`${s}: one hop is enough to get on to who sleeps, big or little, from the side or from before him`, () => {
+  for (const i of [0, 1, 3]) for (const dx of [-60, -30, 0, 30]) { const q = toy(s), h = H[i], K = HUNTER[h.who]; asleep(q); if (Math.abs(dx) > K.w / 2 - 20) continue; q.sim.stand(h.x + dx, h.y); q.sim.frame({}); let up = false; for (let k = 0; k < 40 && !up; k++) { q.sim.frame({ jump: k < 8, press: k === 0 }); up = q.sim.p.grounded && Math.abs(q.sim.p.y - (h.y - K.h)) < 2; } assert.ok(up, `${h.who}, from ${dx}`); }
+});
 for (const s of S) test(`${s}: the choice: the shelf only from the back of the big one under it, and from the shelf over the gap; the ledge from the other's`, () => {
   const h = H[3], up = (from: number, at: number) => { for (const second of [6, 9, 12, 15]) for (const dx of [-40, 0, 40]) { const q = toy(s); asleep(q); q.sim.stand(at + dx, from); q.sim.frame({}); for (let k = 0; k < 60; k++) { q.sim.frame({ jump: true, press: k === 0 || k === second }); if (q.sim.p.grounded && q.sim.p.y <= T.shelf.y + 1) return true; if (k > 4 && q.sim.p.grounded) break; } } return false; };
   assert.equal(up(h.y, 3080), false); assert.equal(up(h.y - HUNTER.big.h, h.x), true);

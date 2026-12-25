@@ -36,7 +36,7 @@ export const COAT = {
   paw: 1.5, plop: 0.8,
 } as const;
 /** each kind: how far to each side and how high he reaches when he pops out; how long and how high he lies */
-export const HUNTER = { small: { reach: 46, tall: 74, w: 112, h: 52 }, big: { reach: 62, tall: 112, w: 172, h: 106 } } as const;
+export const HUNTER = { small: { reach: 46, tall: 74, w: 112, h: 52 }, big: { reach: 62, tall: 112, w: 172, h: 98 } } as const;
 export type HunterKind = keyof typeof HUNTER;
 
 export interface PuddleRow { x: number; w: number; y: number }

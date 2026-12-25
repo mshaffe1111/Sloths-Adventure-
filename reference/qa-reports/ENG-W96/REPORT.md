@@ -19,9 +19,12 @@
 4. **The hop over the little one's grab** is asked for from place 2 on, on the way to a big one who needs the coat. (The plank over him, from my second round, is out again: it took the hop away.)
 5. **Without mud** the big one sees two empty paws, his ears hang. No blow.
 6. **Place 3 is a choice:** two big ones. The first is under the shelf: high and short, with petals. The other is under the ledge: low and long, more mud, hot ground, a greedy one. Whoever gets none looks after him.
-7. **Upright the hand-over is inside the picture** (tested: 440 px at most). The ledge forgives: 222 high, not 252, and the second hop may come 0.1 to 0.6 s after the first (tested on all four, both settings); still out of reach without him. Mud is one hot stretch away everywhere.
+7. **Upright the hand-over is inside the picture** (tested: 440 px at most). The ledge forgives: 218 high, not 252, and the second hop may come 0.1 to 0.6 s after the first (tested on all four, both settings); still out of reach without him. Mud is one hot stretch away everywhere.
 
 From the list before that: drying is out; he steps aside, looks at his shorts, then at us; shade is dark, in the shape of who makes it; Easy costs no heart.
+
+## Found by the page and not by the tests
+Three page plays failed sideways, 230 s in the same place, while every test was green: with a running double jump the finger flew over the sleeper, to and fro. The hand was clumsy, but the level had asked for it: his back was 106 high, and one hop does not quite reach that. Now it is 98, one hop gets on to him (tested), and the ledges came down with it.
 
 ## Measured
 (The final plays and tests are running; the numbers come with the next commit.)
