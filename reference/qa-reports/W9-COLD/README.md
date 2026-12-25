@@ -1,4 +1,4 @@
-# World 9, two gray sketches read cold (SCOUT-W7, Fri 12-25, 3:45 to 4:00 PM)
+# World 9, gray sketches read cold (SCOUT-W7, Fri 12-25): 9-5 and 9-7 (3:45 to 4:00 PM), 9-6 below
 **How I played:** the built toy pages in a browser at phone size, with real finger touches on the glass, 9-5 at f91c96042 and 9-7 at f2f5bf99d, each once upright on Normal and once sideways on Easy, to the end.
 **What that can't tell you:** I stop the clock between moves and look at still pictures, so I had all the time in the world to think. Whether 0.75 s a beat is too fast is not in here. I heard no sound. I drew 9-5's walls, and where I used my tool's best way I say so. Of 9-7 I had seen the builder's commit text by accident, so I half knew that the breath bends the tree. "Laugh" and "stop" are mine, not a child's.
 
@@ -27,3 +27,25 @@
 - **Is it dull? No. Keep the tree.** Pull, bend, let go feels right in the first second, without a word. What is missing is a second idea after tree 4, and the leaves that catch him.
 - **Against Matt's card:** it promised "the steam on the way bends his flight." Here the breath bends the tree and never touches him in the air. Your decision; I'd say it to him.
 - **Not tried:** pulling, HOLDING through a change of breath, and only then letting go.
+
+## 9-6 Ash Fields ("Mud!"), at 3446a0f98 (Fri 12-25, 4:02 to 4:12 PM; upright Normal, sideways Easy, both to the end)
+**On purpose, or did it happen to me?**
+- **Happened to me: everything up to the first ledge.** I held right and did nothing else. Muddy by itself, robbed twice by itself, and the second robber fell asleep exactly where I needed a step. The second time in the ash too: the little one had my coat before I had thought about him.
+- **On purpose: hopping onto his back, that I saw at once. The coat itself, only about 70 s in,** when I went back for more mud to bring it to the big one. From there on it was mine: fetching mud, bringing it, and, sideways, hopping over the little one while he grabs at the air. That hop is the game. It came late, and nothing asked me for it.
+- **What I wanted to do and couldn't: give.** See 2.
+
+**Worst first**
+1. **On Easy the game doesn't happen if you just run.** Hold right from the start: both hunters pop up when I'm already past, nobody takes the coat, and I stand at the wall, muddy, with the big one beside me. I waited (sideways): he came up three times, paws round me, and went down again without it. One small step back toward him, and he took it. Checked upright and sideways, one run each. On Normal it happened to me at the second big one. (`96-easy-nobody-takes-it.jpg`) Whoever reaches for me and has me in his paws must get it.
+2. **The tired little one doesn't take the coat from me.** He lies there flat, I'm muddy, I stood ON him for four seconds: nothing. It is the one moment in the level where I wanted to be kind, and only the big one may be. Let him take it from me too; the big one can look on, and be next. (`96-he-cant-give.jpg`, left)
+3. **Upright, the best moment is off the screen.** The big one gets up with my coat, walks out to the left, comes back without it. I never saw whom he gave it to and thought he had thrown it away. Sideways it is all there, and lovely. (`96-gift-off-screen.jpg`; right half of `96-he-cant-give.jpg`)
+4. **Without mud the big one costs me a blow, and he lies right where I look for the way up.** Robbed by the little one, on to the wall, hit; back for mud. He hit me four times upright, and a little one once sideways, never while I was doing anything wrong. No hearts on this page, so I can't say what it costs. "Nobody is bad" doesn't fit that. Let him come up, see no mud, and sink back sadly.
+5. **Here I wanted to stop:** at the second ledge, fetching mud for the third time, 4 s back and 4 s there over the same hot ground. (Twice I turned round a step short of the puddle: my own fault.)
+6. **The ledge from his back needs both hops, the second one early.** Too late, and I missed by a hair, twice. A child will think the step is too low and look for something else. A little lower, or he grabs the edge.
+7. **The third place isn't a choice.** One big one, under a shelf: of course him. The little one on the far right never mattered, except that I fell down to him.
+- **Laughed:** the spotted shorts, every time. The big one with the sloth ears, asleep. Pokey sitting down on the big one's head to fan himself with a leaf. The paw at the end that slaps mud on his head.
+- **Loved most:** the big one with no coat, scratching his ear and looking sideways at me. He doesn't grab any more, he's shy. I walked in to him because I WANTED to. That look belongs much earlier.
+- **Lost:** at the first ledge, but that was my rig (below). **Understood too late:** that who gets it matters, only when I was back at the mud in place 2.
+- **Something new, place by place?** Coat and robber: yes. He's the step: yes. The little one in between: yes. The shelf: no. He passes it on: yes, the best.
+- **Is it fun to choose?** I chose once, whom to hop over. Bringing the coat is fun; choosing isn't in it yet.
+
+**What this can't tell you:** the clock was stopped between moves, no sound. I knew the idea from my hard read, so "understood" is worth less than usual. At the first ledge I was stuck for 35 s because my test hand couldn't do the second hop while the other thumb steered (my mistake, repaired). I looked into the level's list then, and saw where everybody lies before I had been there. Upright 167 s with that, sideways 83 s. No page errors.
