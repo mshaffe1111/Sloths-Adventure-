@@ -36,3 +36,22 @@ What I called an arm is now plainly her tail: painted fur, a brush at its end, a
 Played on Normal, start to end, upright and sideways. The owl, the cat's face, the armadillo, the leaf on the nest and the feather are all right there too. On Easy I played it to this one moment, upright and sideways: the same tail, just as good (`look3-the-tail-easy.jpg`). In the two files I read of the four that changed since the last one there is only drawing.
 Still open, none of them a reason to wait: from the ground, walking at the pretender does nothing.
 **Put right:** I wrote above that on Easy the monkey gives no leaf. Twice today she did, once with only one eye open (he had jumped beside her) and once wide awake (he had walked to and fro). The two times she gave none, I had walked up and stood close against her bed. So it is sometimes, not always; I do not know what decides it.
+
+# Fourth look, 3:47 PM: still YES
+
+`ec73ff8bcbd44fc1c08b03f903883fac7d4314fd`, the hash for the game, the built page. It is still the level I said yes to, and a little better.
+
+| Play | To the end? | Time to Pokey's last tree |
+|---|---|---|
+| Normal, upright | yes | 2 min 13 s |
+| Normal, upright, half a second late | yes | 2 min 5 s |
+| Easy, sideways, half a second late | yes | 3 min 18 s |
+| Easy, sideways, no lateness, twice | **no: my script's fault**, it kept missing one jump in the first tree. The lit ladder stood open all the time | |
+
+"Late" means the script that steers knew where the animals were half a second ago. On Easy only the late play is whole.
+- **The gifts:** leaf, cap and feather, all three, in every whole play; on the Easy one he went by quickly.
+- **The pretender from the ground: cured.** The late one walked at her from the ground and she shuffled each time; in bed after 15 s. From the shelf above (Easy) 6 s.
+- **New to me and a joy:** put to bed once, she creeps out again with her blanket on, only two ears and four paws showing (`look4-the-blanket.jpg`). I laughed.
+- No drawing got worse that I could see.
+
+**The worst thing left:** on Easy the tree sometimes does his work for him. After a very long first tree (my stuck script, almost six minutes) the first two monkeys of the second tree were in bed about 4 s after it opened, and he had done nothing. Earlier today, on 116e17ad0, four of five went in 17 s without a touch. It is meant as kindness; for a slow child it may take the fun away just when he arrives. No reason to wait.
