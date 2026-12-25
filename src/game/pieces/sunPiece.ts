@@ -28,7 +28,7 @@ export const NIGHT = { set: 'w8first', over: 1.75, ahead: 3 } as const;
 /** the quiet place: he has stood in it so long (s) and the guest comes; so long, and the view goes out over the wood; and how slowly that is over again */
 const NOOK = { after: 0.9, view: 1.8, stay: 2.4, shy: 170 } as const;
 /** the look back: so much of the way behind him and before him (px), and no shorter than this for one who runs on, who is held just so long that he does look (s) */
-const BACK = { west: 560, wide: 860, east: 70, least: 1.9, stops: 0.9 } as const;
+const BACK = { west: 560, wide: 860, east: 70, least: 1.35, stops: 0.95 } as const;
 /** Dot's one word at the throw's lesson, after he fell short so often */
 export const THROW_LINE = { after: 3, text: 'Stay on the leaf. When it shakes, jump!' } as const;
 /** Dot's one word on the way out, after so many falls there */

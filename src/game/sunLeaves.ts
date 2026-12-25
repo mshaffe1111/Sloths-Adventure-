@@ -17,7 +17,7 @@ export const SUN = {
   /** the leap off a folding one: up, and on (px/s) */
   leap: { up: 900, on: 300 },
   /** where it first is seen (`wakes`): from so far behind its place (px) it comes to it in the time he looks back (s) */
-  wakes: { from: 760, stand: 1.5 },
+  wakes: { from: 760, stand: 1 },
   /** at a tree the shadow stands so long, for him to look (s). At a flag, after a fall, it waits for his thumb */
   looks: 1,
   /** and from his thumb's first move after a fall it stands so long yet (s): he is no worse off than when he came here first */
