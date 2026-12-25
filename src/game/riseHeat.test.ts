@@ -67,12 +67,15 @@ test('what is drawn is true: whoever walks into a chimney from the floor under i
   assert.ok(until(r, 4, () => r.p.grounded && Math.abs(r.p.y - R.ys[3]) < 2), 'down on the floor under his line');
   wait(r, 1); assert.ok(r.p.grounded, 'and he has a second to walk off');
 });
-test('a hole right at a wall: whichever way he comes up it, leans or drops in it, he is never in the wall', () => {
-  for (const c of [0, 2]) for (let k = 0; k < 24; k++) {
-    const { r, R, X, mid } = play('one'), d = k % 3 - 1; breakAt(R.run, 1, c); if (k % 2) breakAt(R.run, 2, c); R.run.since = k < 12 ? 9 : 0;
-    r.stand(mid(c) + (k % 4) * 12 - 18, R.ys[k % 5 ? 0 : 1] - (k % 5 ? 0 : 3)); r.frame({ press: true, jump: true });
-    for (let i = 0; i < 60; i++) { r.frame({ press: i === 6 + (k % 7), jump: true, right: d > 0, left: d < 0 }); if (r.p.y < R.ys[0] - 40) assert.ok(r.p.x > X + 12 && r.p.x < X + 408, `column ${c}, ${k}: x ${Math.round(r.p.x - X)} at ${Math.round(R.ys[0] - r.p.y)}`); }
+test('the cork goes fast in the very hole he hangs in, right at a wall: it waits for him or lifts him on its back; he is never put in the wall, where he fell past every floor', () => {
+  let was = 0;
+  for (const c of [0, 2]) for (let deep = 0; deep < 60; deep += 4) for (const off of [-34, -12, 12, 34]) {
+    const { r, R, X, mid } = play('all'), Y = R.ys[8];
+    breakAt(R.run, 7, c); breakAt(R.run, 8, c); r.stand(mid(1), R.ys[7]); assert.ok(until(r, 3, () => R.cat.phase === 'comes' && R.cat.t > RISE.comes - 0.05));
+    // (there he hangs, his feet so far under the hole's edge, as it comes)
+    for (let i = 0; i < 6; i++) { if (R.cat.phase === 'comes') { r.p.x = mid(c) + off; r.p.y = Y + deep; r.p.vy = 0; r.p.vx = 0; } r.frame({}); if (R.cat.phase === 'stuck') was++; assert.ok(r.p.x > X + 18 && r.p.x < X + 402, `column ${c}, ${deep} deep, ${off}: x ${Math.round(r.p.x - X)}`); }
   }
+  assert.ok(was > 20, 'it did go fast with him there');
 });
 test('three lifts that fall short, and two holes open in one line by themselves', () => {
   const { r, R, mid } = play('one');

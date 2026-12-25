@@ -106,9 +106,10 @@ export class RisePiece implements StagePiece {
       if (h.n > 1 && !h.last && !this.thrown) { this.thrown = true; this.say(host, 'thrown', h.top, h.c, h.n); if (this.row.floors[h.top]?.cells[h.c] === 'p') this.short++; sound.playWhoosh(); host.shake(0.15); host.moment?.(RISE_MOMENTS.thrown); }
       if (h.n === 1 && !h.last && !this.floated) { this.floated = true; this.say(host, 'floats', h.top, h.c); if (h.top + 1 === sectionOf(this.row, this.at).roof) this.short++; host.moment?.(RISE_MOMENTS.floats); }
     }
-    // (the whole of what he is in, side to side, from the floor he starts on to over its high roof: he sees it before his first hole)
+    // (the whole of what he is in, side to side, from the floor he starts on to over its high roof: he sees it before his first hole.
+    //  Sideways from the floor he is on: the whole of it all the time made him a tenth of the picture)
     const w = this.mids[0].length * RISE.w, top = this.ys.length - 1, sec = sectionOf(this.row, Math.min(this.at, top - 1));
-    if (p.x > this.row.x - 60 && p.x < this.row.x + w + 20 && (this.at < top || p.y > this.ys[top] + 4)) host.frame({ x0: this.row.x - 6, x1: this.row.x + w + 6, y0: Math.min(p.y - 110, this.ys[sec.roof] - (this.end ? 190 : 34)), y1: Math.max(p.y, this.ys[sec.base]) + 44 });
+    if (p.x > this.row.x - 60 && p.x < this.row.x + w + 20 && (this.at < top || p.y > this.ys[top] + 4)) host.frame({ x0: this.row.x - 6, x1: this.row.x + w + 6, y0: Math.min(p.y - 110, this.ys[sec.roof] - (this.end ? 190 : 34)), y1: Math.max(p.y, this.ys[host.view.w > host.view.h ? Math.min(this.at, sec.roof - 1) : sec.base]) + 44 });
     this.dt = dt; this.was = { x: p.x, y: p.y };
     this.place();
   }

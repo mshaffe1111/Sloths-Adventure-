@@ -1,0 +1,18 @@
+sideways, hand sure: up in 41.6 s; holes 14, floated 3, thrown at 10, 12, 16, 20, 21, 27, 29, 31, 35, 39 s, fell 2, sat in the heat 0, helped 1, hearts lost 0; longest still 1.4 s; the view 1218 x 563
+upright, hand sure: up in 45.9 s; holes 15, floated 6, thrown at 10, 12, 20, 22, 25, 27, 33, 39 s, fell 3, sat in the heat 0, helped 0, hearts lost 0; longest still 1.3 s; the view 482 x 1044
+upright, hand child: up in 50.9 s; holes 16, floated 5, thrown at 13, 14, 19, 20, 24, 25, 44 s, fell 2, sat in the heat 0, helped 0, hearts lost 0; longest still 0.8 s; the view 487 x 1053
+sideways, hand child: up in 57.0 s; holes 15, floated 5, thrown at 8, 10, 15, 16, 20, 24, 25, 29, 31, 36, 50 s, fell 2, sat in the heat 1, helped 1, hearts lost 0; longest still 1.3 s; the view 1422 x 657
+upright, hand late: up in 93.3 s; holes 17, floated 5, thrown at 11, 12, 13, 23, 24, 29, 32, 34, 37, 38, 45, 87 s, fell 2, sat in the heat 1, helped 1, hearts lost 0; longest still 1.6 s; the view 489 x 1058
+sideways, hand late: up in 94.1 s; holes 18, floated 5, thrown at 16, 19, 20, 30, 42, 46, 51, 52, 56, 59, 65, 88 s, fell 3, sat in the heat 4, helped 1, hearts lost 0; longest still 1.6 s; the view 1422 x 657
+sideways, hand never: up in 64.9 s; holes 18, floated 2, thrown at 12, 30, 32, 39, 41, 46, 52, 58 s, fell 2, sat in the heat 0, helped 1, hearts lost 0; longest still 2.3 s; the view 1226 x 567
+upright, hand never: up in 65.1 s; holes 15, floated 6, thrown at 10, 10, 33, 34, 38, 39, 44, 50, 54, 59 s, fell 1, sat in the heat 3, helped 2, hearts lost 0; longest still 1.2 s; the view 479 x 1037
+
+hands that see nothing (headless, real engine), whole shaft:
+all normal up 200 of 200 median 77.5 worst 157.9 worst fall 2
+all easy up 200 of 200 median 74.4 worst 150.4 worst fall 2
+all normal up 200 of 200 median 78.6 worst 156.7 worst fall 2
+
+riseHeat, pieceSounds, heatGround, ceilingStone:
+# tests 40
+# pass 40
+# fail 0
