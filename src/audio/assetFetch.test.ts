@@ -1,5 +1,5 @@
 /**
- * Audit C (audio) #9, 2026-11-11: 44 of the game's 51 effect names live in one pack (sfxrec/takes.mp3). If that one fetch failed, the
+ * Audit C (audio) #9, 2026-11-11: 44 of the game's 51 effect names live in one pack (sfxrec/takes.mp3, two packs since 12-25). If that one fetch failed, the
  * rejected job was remembered per core and every one of those effects was silent until the app restarted, with nothing said; a world's
  * ambience bed that failed was stored as "none" for good; and a 404 page was handed to the decoder as if it were the sound.
  */
@@ -12,7 +12,7 @@ test('a fetch that fails (404, 500) is a failure, not bytes to decode', async ()
   const was = g.fetch;
   g.fetch = async () => ({ ok: false, status: 404, arrayBuffer: async () => new ArrayBuffer(8) });
   try {
-    await assert.rejects(bytesOf('/assets/takes.mp3'), /404/);
+    await assert.rejects(bytesOf('/assets/takes-his.mp3'), /404/);
   } finally {
     g.fetch = was;
   }

@@ -1,19 +1,22 @@
 /**
- * Loads the recorded effect set into recBank. The effect takes come packed in one file, src/assets/sfxrec/takes.mp3 (named .mp3 so every
- * host serves it as audio; it is a pack, not one mp3), made by tools/audio/sfxv1/pack.py: [4-byte header length][JSON [[<effect>_<n>.mp3,
- * bytes], ...]][the mp3s]. It is fetched and decoded as soon as the
- * audio is unlocked, the frequent moves first, so the first jump already has its sound (270 separate files took 11 s to arrive). The
- * world beds (bed<world>_0.mp3, 20 s each) are separate files, fetched only when that world's ambience starts (loadBed).
+ * Loads the recorded effect set into recBank. The takes come in two packs (named .mp3 so every host serves them as audio; each is a pack, not one mp3), made by
+ * tools/audio/sfxv1/pack.py, which says who is in which: [4-byte header length][JSON [[<effect>_<n>.mp3, bytes], ...]][the mp3s].
+ *   takes-his.mp3    what Pokey does himself in a level's first ten seconds: fetched and decoded as soon as the audio is unlocked, the frequent moves first, so the first
+ *                    jump already has its sound (270 separate files took 11 s to arrive)
+ *   takes-rest.mp3   everything else, once nobody needs the line (line.ts): a level that opens stops it, and it is asked for again when he stands
+ * An effect that is not in yet is silent, and never comes late: playRec (sfxRec.ts) plays now or not at all. The world beds (bed<world>_0.mp3, 20 s each) are separate
+ * files, fetched only when that world's ambience starts (loadBed).
  *
  * Everything is decoded at 24 kHz where the browser allows it: the recordings carry nothing above 8 kHz, and a decoded second at the
  * context's own 48 kHz (an iPhone) costs twice the memory (the orchestra's memory audit, 2026-10-25).
  */
 import type { AudioCore } from './core.ts';
 import { bytesOf, onceUntilFailed } from './assetFetch.ts';
+import { dropWhenHeld, lineFree, lineIdle } from './line.ts';
 import { recBank } from './sfxRec.ts';
 
 const files = import.meta.glob('../assets/sfxrec/*.mp3', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
-const packs = import.meta.glob('../assets/sfxrec/takes.mp3', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
+const pack = (which: string) => Object.entries(files).find(([path]) => path.endsWith(`/${which}.mp3`))?.[1];
 
 /** split a pack into its takes: [[file name, bytes], ...] */
 export function unpack(buf: ArrayBuffer): Array<[string, ArrayBuffer]> {
@@ -59,41 +62,55 @@ export async function decode(core: AudioCore, bytes: ArrayBuffer): Promise<Audio
   return core.ctx.decodeAudioData(bytes);
 }
 
-function store(fx: string, i: number, buf: AudioBuffer) {
-  const list = recBank.get(fx) ?? [];
-  list[i] = buf;
-  recBank.set(fx, list);
-}
-
 const isBed = (fx: string) => /^bed\d+$/.test(fx);
 const started = new WeakMap<AudioCore, Promise<void>>();
 
 /** fetch and decode every recorded effect once (the beds wait for loadBed); a failed load is forgotten, so the next call tries again */
 export function loadRec(core: AudioCore): Promise<void> {
-  return onceUntilFailed(started, core, () => loadPack(core), 'the recorded effects (sfxrec/takes.mp3)');
+  return onceUntilFailed(started, core, () => loadHis(core), 'the recorded effects (sfxrec/takes-his.mp3)');
 }
 
-async function loadPack(core: AudioCore): Promise<void> {
-  const url = Object.values(packs)[0];
+async function loadHis(core: AudioCore): Promise<void> {
+  const url = pack('takes-his');
   if (!url) return;
-  const entries = unpack(await bytesOf(url))
-    .map(([name, bytes]) => ({ n: parseRecName('/' + name), bytes }))
-    .filter((e): e is { n: { fx: string; i: number }; bytes: ArrayBuffer } => !!e.n && !isBed(e.n.fx));
-  // the frequent moves first, so they are ready by the first jump
+  await decodeAll(core, unpack(await bytesOf(url)));
+  void loadRest(core).catch(() => {});
+}
+
+/** the rest, when the line is nobody's; stopped by a level that opens, and by a line that fails, it is asked for again (`tries` for the failures) */
+export async function loadRest(core: AudioCore, get = bytesOf, url = pack('takes-rest'), tries = 5, wait = 4000): Promise<void> {
+  while (url && tries > 0) {
+    await lineFree();
+    await lineIdle();
+    const stop = new AbortController(), isIn = dropWhenHeld(() => stop.abort());
+    const bytes = await get(url, stop.signal).catch(() => null);
+    isIn();
+    if (bytes) return decodeAll(core, unpack(bytes));
+    if (!stop.signal.aborted) { tries--; await new Promise((r) => setTimeout(r, wait)); }
+  }
+}
+
+/** decode a pack's takes, the frequent moves first; an effect is in the bank once all its takes are, in their order (a take that will not decode is missing: its effect plays its others) */
+async function decodeAll(core: AudioCore, takes: Array<[string, ArrayBuffer]>): Promise<void> {
+  const entries = takes.map(([name, bytes]) => ({ n: parseRecName('/' + name), bytes })).filter((e): e is { n: { fx: string; i: number }; bytes: ArrayBuffer } => !!e.n && !isBed(e.n.fx));
   const first = (fx: string) => (/^(jump|step|landing|swish|flower|uiTap)/.test(fx) ? 0 : 1);
   entries.sort((a, b) => first(a.n.fx) - first(b.n.fx));
-  const queue = [...entries];
+  const left = new Map<string, number>(), done = new Map<string, AudioBuffer[]>();
+  for (const e of entries) left.set(e.n.fx, (left.get(e.n.fx) ?? 0) + 1);
   const worker = async () => {
-    for (let e = queue.shift(); e; e = queue.shift()) {
+    for (let e = entries.shift(); e; e = entries.shift()) {
+      const { fx, i } = e.n, list = done.get(fx) ?? [];
+      done.set(fx, list);
       try {
-        store(e.n.fx, e.n.i, await decode(core, e.bytes));
+        list[i] = await decode(core, e.bytes);
       } catch {
-        /* a take that will not decode is simply missing: its effect plays its other takes */
+        /* missing */
       }
+      left.set(fx, left.get(fx)! - 1);
+      if (!left.get(fx) && list.some(Boolean)) recBank.set(fx, list.filter(Boolean));
     }
   };
   await Promise.all([worker(), worker(), worker(), worker()]);
-  for (const [fx, list] of recBank) recBank.set(fx, list.filter(Boolean));
 }
 
 /**

@@ -6,10 +6,12 @@ import { TAKE_DB, BED_DB } from './sfxRecLevels.ts';
 import { ENEMY_ORDER, hitArg, MATERIALS } from './combat.ts';
 import { AMB_SHOTS, AMB_WORLD, AMBIENT_TYPES } from './ambience.ts';
 
-// the takes are packed in takes.mp3 (tools/audio/sfxv1/pack.py); the beds are their own files
-const pack = fs.readFileSync(new URL('../assets/sfxrec/takes.mp3', import.meta.url));
-const headLen = pack.readUInt32LE(0);
-const packed = JSON.parse(pack.subarray(4, 4 + headLen).toString('utf8')) as Array<[string, number]>;
+// the takes are in two packs, takes-his.mp3 and takes-rest.mp3 (tools/audio/sfxv1/pack.py); the beds are their own files
+const packs = ['his', 'rest'].map((w) => {
+  const pack = fs.readFileSync(new URL(`../assets/sfxrec/takes-${w}.mp3`, import.meta.url)), headLen = pack.readUInt32LE(0);
+  return { pack, headLen, packed: JSON.parse(pack.subarray(4, 4 + headLen).toString('utf8')) as Array<[string, number]> };
+});
+const packed = packs.flatMap((p) => p.packed);
 const beds = fs.readdirSync(new URL('../assets/sfxrec/', import.meta.url)).filter((f) => /^bed\d+_\d+\.mp3$/.test(f));
 const files = [...packed.map(([n]) => n), ...beds];
 const takes = (fx: string) => files.filter((f) => new RegExp(`^${fx}_\\d+\\.mp3$`).test(f)).length;
@@ -107,10 +109,10 @@ test('every place has its recorded bed and level, and its one-shots exist', () =
   }
 });
 
-test('the recorded set stays small: under 3 MB in all, no take over 200 KB, and the pack adds up', () => {
-  let total = pack.length;
+test('the recorded set stays small: under 3 MB in all, no take over 200 KB, and each pack adds up', () => {
+  let total = packs.reduce((a, p) => a + p.pack.length, 0);
   for (const [n, len] of packed) assert.ok(len < 200_000, `${n}: ${len}`);
-  assert.equal(4 + headLen + packed.reduce((a, [, n]) => a + n, 0), pack.length);
+  for (const { pack, headLen, packed: own } of packs) assert.equal(4 + headLen + own.reduce((a, [, n]) => a + n, 0), pack.length);
   for (const f of beds) {
     total += fs.statSync(new URL(`../assets/sfxrec/${f}`, import.meta.url)).size;
   }

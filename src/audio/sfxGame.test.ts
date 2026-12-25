@@ -53,8 +53,7 @@ test('twelve puzzle sounds, and every puzzle event the stages fire has one of th
 });
 
 test('every puzzle sound has its recorded takes (sfxRec.ts recForPuzzle)', () => {
-  const pack = fs.readFileSync(new URL('../assets/sfxrec/takes.mp3', import.meta.url));
-  const files = (JSON.parse(pack.subarray(4, 4 + pack.readUInt32LE(0)).toString('utf8')) as Array<[string, number]>).map(([n]) => n);
+  const files = ['his', 'rest'].flatMap((w) => { const pack = fs.readFileSync(new URL(`../assets/sfxrec/takes-${w}.mp3`, import.meta.url)); return (JSON.parse(pack.subarray(4, 4 + pack.readUInt32LE(0)).toString('utf8')) as Array<[string, number]>).map(([n]) => n); });
   for (const k of PUZZLE_SOUNDS) {
     const fx = recForPuzzle(k).fx;
     assert.ok(files.some((f) => f.startsWith(fx + '_')), `${k} -> ${fx} has no takes`);
