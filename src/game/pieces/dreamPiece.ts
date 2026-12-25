@@ -92,7 +92,9 @@ export class DreamPiece implements StagePiece {
   /** the fruit it is at, and stays; what its nose has just found, since when (s); and those it has slept by: eaten */
   eats: number | null = null; scent: { i: number; t: number } | null = null; readonly gone = new Set<number>();
   /** he stands on its back, so long; it is turning over, so long (s) */
-  back = 0; over = 0; private shrugs = 0;
+  back = 0; over = 0; private shrugs = 0; private lay = 0;
+  /** it has turned from him to a fruit: since when (s) */
+  private bites = 9;
   /** what he has found */
   readonly found = new Set<number>(); private glad = 9;
   private get at() { return this.eats === null ? null : this.row.fruits![this.eats]; }
@@ -208,7 +210,10 @@ export class DreamPiece implements StagePiece {
     }
     // (as near as the next step lets it be: he must see where he will land, and no more. ruled 12-24)
     const h = this.hangs, w = h && (this.off > 0 || h.t < 0.4) ? this.to(h.i) : this.world, w1 = w === 'hill' ? 'awake' : w, y = h ? b[h.i].y + 130 : p.y;
-    host.frame({ x0: p.x - 105, x1: this.ahead(w1, p.x, y, host), y0: y - 250, y1: y + 175, foot: 0.72, wide: 1.64, rate: 1.7 });
+    // (its nose goes up, and it goes for the fruit: that is seen, it and he and what is right before him; upright it was off the left edge)
+    const t = this.tapir, nose = this.world === 'dream' && !h && t && (this.scent || this.bites < 0.8) && Math.abs(p.x - t.x) < 480 && Math.abs(p.y - t.y) < 330, x1 = this.ahead(w1, p.x, y, host);
+    if (nose) { host.frame({ x0: Math.min(p.x - 105, t.x - 100), x1: Math.max(t.x + 130, Math.min(x1, p.x + 130)), y0: Math.min(y - 250, t.y - 190), y1: Math.max(y + 130, t.y + 30), foot: 0.72, wide: 1.64, rate: 5 }); return; }
+    host.frame({ x0: p.x - 105, x1, y0: y - 250, y1: y + 175, foot: 0.72, wide: 1.64, rate: 1.7 });
   }
   /** the other world is all there is, and his hands open */
   private goThrough(host: PieceHost) {
@@ -243,14 +248,14 @@ export class DreamPiece implements StagePiece {
     const was = this.back; this.back = on ? this.back + dt : 0; /* (new with each landing: who keeps moving is never thrown) */
     if (was < long - TAPIR.warns && this.back >= long - TAPIR.warns) sound.playHeadSnore(0, 0.9);
     if (this.back < long) return;
-    this.back = 0; this.over = 0.001; this.shrugs++; q.broken = true;
+    this.back = 0; this.over = 0.001; this.shrugs++; this.free = 0.9; /* (thrown, he does not fly into the flower over it) */ q.broken = true;
     Object.assign(p, { vx: (p.x < t.x ? -1 : 1) * 190, vy: -150, grounded: false, jumpsLeft: 0 });
     this.log.push({ t: host.t, what: 'tapir turns over', at: Math.round(t.x) }); sound.playLand(0.5);
   }
   /** it lies down where he wakes: on the first bough of the waking tree under that bloom */
   private lieDown(i: number, host: PieceHost) {
     const t = this.tapir!, [x, y] = this.spot(i);
-    t.x = x; t.y = y; this.shrugs = 0;
+    t.x = x; t.y = y; if (Math.abs(x - this.lay) > 40) { this.lay = x; this.shrugs = 0; } /* (at the same place again it sleeps as deep as before) */
     t.vx = t.vy = 0; t.lies = 0;
     this.log.push({ t: host.t, what: 'tapir lies', at: Math.round(t.x) });
   }
@@ -268,7 +273,8 @@ export class DreamPiece implements StagePiece {
     // (led by a fruit it stops, its nose goes up, and it goes there: sooner than after him)
     const led = Math.hypot(p.x - t.x, p.y - t.y) < TAPIR.led;
     if (this.met && this.eats === null && !this.scent && led) { const i = (this.row.fruits ?? []).findIndex((f, k) => !this.gone.has(k) && Math.hypot(f.x - t.x, f.y + 70 - t.y) < TAPIR.smells); if (i >= 0) { this.scent = { i, t: 0 }; sound.playHeadSnore(0, 0.5); this.log.push({ t: host.t, what: 'tapir smells', at: i }); } }
-    if (this.scent && (this.scent.t += dt) >= TAPIR.sniffs) { this.eats = this.scent.i; this.scent = null; this.log.push({ t: host.t, what: 'tapir eats', at: this.eats }); }
+    this.bites += dt;
+    if (this.scent && (this.scent.t += dt) >= TAPIR.sniffs) { this.eats = this.scent.i; this.scent = null; this.bites = 0; this.log.push({ t: host.t, what: 'tapir eats', at: this.eats }); }
     const f = this.at;
     // (a dream has no weight: it swims after him through the air, and waits under the flower he hangs on)
     const h = this.hangs, q = h && this.row.blooms[h.i], tx = this.scent ? t.x : f ? f.x - 92 : q ? q.x : p.x - p.facing * 150, ty = this.scent ? t.y : f ? f.y + 84 : q ? q.y + 268 : p.y - 6, dx = tx - t.x, dy = ty - t.y, d = Math.hypot(dx, dy), v = Math.min(TAPIR.pace, d * 2.6);

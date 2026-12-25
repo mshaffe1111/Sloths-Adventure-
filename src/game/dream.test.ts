@@ -209,5 +209,7 @@ test('no dead end: who runs, hops and lets go as it comes for a while, anywhere,
   }
   // (and from each twig under a fruit there is a way back up)
   for (const x of [8750, 10310]) { const t = asleep(x, 1540, 5000, 1700); (t.h as unknown as { set(host: unknown, w: string): void }).set(t.sim.e, 'awake'); t.sim.stand(x, 1540); for (let i = 0; i < 400 && t.sim.p.y > 1305; i++) t.sim.frame({ left: true, press: i % 40 === 2 || i % 40 === 13, jump: i % 40 >= 2 && i % 40 < 30 }); assert.ok(t.sim.p.grounded && Math.abs(t.sim.p.y - 1300) < 6, `from ${x}: ${t.sim.p.x.toFixed(0)} ${t.sim.p.y.toFixed(0)}`); }
+  // (thrown, he is not in the flower over it; and after a few times it lies long enough for him)
+  { const t = toy('road'), W = t.h as unknown as { set(host: unknown, w: string): void }; t.h.hangs = null; t.h.doors = 5; Object.assign(t.h.tapir!, { x: 9310, y: 1540 }); W.set(t.sim.e, 'awake'); t.sim.stand(9300, 1540 - TAPIR.h); t.run(3.2); assert.ok(t.h.log.some((q) => q.what === 'tapir turns over') && !t.h.log.some((q) => q.what.startsWith('hangs') && q.at > 0), 'thrown into the flower'); }
   assert.ok(dreamWalk({ late: 0.35, off: 15, loose: true, seed: 5, pauses: 2.5 }, 'normal', 240).won);
 });

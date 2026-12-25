@@ -49,7 +49,7 @@ const ROAD: DreamRow = {
   blooms: [{ x: 690, y: 560 }, { x: 1410, y: 530 }, { x: 2150, y: 500 }, { x: 3372, y: 602 }, { x: 3720, y: 470 }, { x: 4105, y: 420, decoy: true }, { x: 4890, y: 635 },
     { x: 5410, y: 440 }, { x: 5790, y: 480 }, { x: 6545, y: 700, decoy: true },
     { x: 7080, y: 262 }, { x: 7230, y: 525 }, { x: 8200, y: 262 }, { x: 9310, y: 385 }, { x: 9860, y: 262 }, { x: 11280, y: 385 }, { x: 7110 + FAR, y: 262, beetle: true }],
-  fruits: [{ x: 6155, y: 610, step: true }, { x: 6765, y: 370, step: true }, { x: 7810, y: 610, step: true }, { x: 8750, y: 560 }, { x: 10310, y: 590 }, { x: 10960, y: 60 }], finds: [{ x: 7130, y: -365 }], restless: 6660, doors: [2, 1.2, 0.6],
+  fruits: [{ x: 6155, y: 610, step: true }, { x: 6765, y: 370, step: true }, { x: 7810, y: 510, step: true }, { x: 8750, y: 560 }, { x: 10310, y: 590 }, { x: 10960, y: 60 }], finds: [{ x: 7130, y: -365 }], restless: 6660, doors: [2, 1.2, 0.6],
   opens: 0,
   tapir: { x: 2440, floor: 690 },
   mist: 1450,
