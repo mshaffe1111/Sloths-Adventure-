@@ -1,0 +1,75 @@
+/**
+ * WHAT WORLD 7'S THINGS ASK OF HIM WHILE HIS THUMB IS STILL OR HE WALKS ON (ENG-BOTS2, for wayPace.ts Doing; the lead, 12-24: "so that 'never 4 s with nothing to do' is read and not assumed"). Read off
+ * each piece as it stands this step, never off a level's name or place:
+ *
+ *   deed    something has a clock on him now: the tile under him goes, a gate he has opened sags again and he is on his way to it, the slide has something ahead of him
+ *   watch   a thing HE set going is on its way, and he waits for it: a stone he has asked, a stone he has rolled, his friends coming after him, the floor or the head that carries him, a chair. It counts as
+ *           Watch counts everything he watches: for 4 s at the most between two real deeds. Longer is idle as ever
+ *   null    nothing. A piece that only stands there, breathes or blinks is nothing
+ */
+export type Stir = 'deed' | 'watch' | null;
+type Him = { x: number; y: number; vx: number; grounded: boolean };
+type Any = Record<string, never>;
+/** how near a thing must be for him to have to do with it (px); how long before he comes to it a thing on the slide is something to do (s): his eye, and his thumb */
+export const STIRS = { near: 900, slide: 2.2, /** a petal this far to the side of him on it he has to lean over to (m) */ lean: 0.6, /** what he has done counts as done this long (s) */ now: 0.1 } as const;
+
+/** by a piece's kind. `dir`: the way his thumb pushes; `on`: the platform he stands on */
+const OF: Record<string, (q: never, p: Him, dir: number, on: number) => Stir> = {
+  // a stone with a face: asked, it takes a breath and moves; a gate stands open for a while (faceStone.ts)
+  face: (q: { rows: ReadonlyArray<{ ask: number; stone: number; gate?: unknown }>; runs: ReadonlyArray<{ phase: string; on: boolean; t: number }>; xOf?: (id: number) => number | undefined }, p, dir, on) => {
+    let out: Stir = null;
+    q.rows.forEach((l, i) => {
+      const r = q.runs[i];
+      if (r.phase === 'shut') return;
+      // (he has trodden on it this very moment: he has asked)
+      if (r.phase === 'breath' && r.t < STIRS.now) { out = 'deed'; return; }
+      if (on === l.ask && (r.phase === 'breath' || r.phase === 'move')) out ??= 'watch';
+      const x = l.gate ? q.xOf?.(l.stone) : undefined;
+      if (x !== undefined && dir && r.phase !== 'breath' && (x - p.x) * dir > 0 && Math.abs(x - p.x) < STIRS.near * 2) out = 'deed';
+    });
+    return out;
+  },
+  // the great door: he treads on its doorstep, its eye opens, it yawns (greatDoor.ts)
+  greatDoor: (q: { runs: ReadonlyArray<{ phase: string; t: number }> }) => { const r = q.runs.find((k) => k.phase === 'breath' || k.phase === 'eye' || k.phase === 'yawn'); return !r ? null : r.phase === 'breath' && r.t < STIRS.now ? 'deed' : 'watch'; },
+  // a cracked tile under his feet (crackTile.ts: the engine lets it go)
+  crack: (q: { rows: ReadonlyArray<{ tile: number }> }, _p, _d, on) => (q.rows.some((c) => c.tile === on) ? 'deed' : null),
+  // his friends, on their way to where he is (sentryMan.ts)
+  sentry: (q: { men: { men: ReadonlyArray<{ x: number; y: number; goes: boolean; row: { comes?: unknown } }> } }, p) => (q.men.men.some((m) => m.row.comes && m.goes && Math.abs(m.x - p.x) < STIRS.near && Math.abs(m.y - p.y) < 400) ? 'watch' : null),
+  // a stone he has rolled, till it lies again; home in its hollow is a moment of the level, and then the wall goes down (roller.ts)
+  roller: (q: { stones: ReadonlyArray<{ row: number; r: { phase: string; t: number; x: number; y: number } }>; ways?: ReadonlyArray<{ k: number }> }, p) => (q.stones.some((s) => (s.r.phase === 'think' || s.r.phase === 'in') && s.r.t < STIRS.now) ? 'deed' : q.stones.some((s) => s.r.phase === 'in' && (q.ways?.[s.row]?.k ?? 1) < 1 && Math.abs(s.r.x - p.x) < STIRS.near) || q.stones.some((s) => s.r.phase !== 'sleep' && !(s.r.phase === 'in') && !(s.r.phase === 'bed') && Math.abs(s.r.x - p.x) < STIRS.near && Math.abs(s.r.y - p.y) < 500) ? 'watch' : null),
+  // the head under him, on its way (headPiece.ts)
+  head: (q: { on: string; carries(): boolean }) => (q.carries() ? 'watch' : null),
+  // the two bodies at the bottom, from the moment a head he has brought clicks home till they stand (twoBodies.ts)
+  twoBodies: (q: { log: ReadonlyArray<{ what: string }> }) => { const w = q.log.at(-1)?.what; return w && w !== 'stands' ? 'watch' : null; },
+  // the hand that carries all four, and the three on their way on to it (hall.ts)
+  hall: (q: { now: number; runs: ReadonlyArray<{ ride: unknown; three: ReadonlyArray<{ goes: boolean }> }>; palms?: { lifts?: unknown } }) => (q.runs[q.now]?.ride || q.palms?.lifts || q.runs[q.now]?.three.some((t) => t.goes) ? 'watch' : null),
+  // the chairs of a wall on their way out, or the one under him about to go (chairWall.ts)
+  chairWall: (q: { walls: ReadonlyArray<{ laid: { row: { x: number } }; run: { seats: ReadonlyArray<{ k: number; trod: number }> } }>; lone: ReadonlyArray<{ run: { seat: { trod: number } } }> }, p) =>
+    (q.walls.some((w) => w.run.seats.some((s) => s.trod >= 0)) || q.lone.some((l) => l.run.seat.trod >= 0) ? 'deed' : q.walls.some((w) => Math.abs(w.laid.row.x - p.x) < STIRS.near && w.run.seats.some((s) => s.k > 0 && s.k < 1)) ? 'watch' : null),
+  // the Golem (copyHand.ts, golemFight.ts, golemSentence.ts): while the giant says his sentence the deed is to hold still, as under the basket's ears (wayPace.ts watched); a wave that runs at him; and
+  // what he did himself comes back to him, or the round he has won gives way to the next
+  copyHand: (q: { it: { todo: readonly unknown[] }; fight: { part: string; waves: ReadonlyArray<{ x: number; d: number }> }; said?: { mode: string; knocks: readonly unknown[] } | null }, p) =>
+    (q.fight.part === 'three' && q.said?.mode === 'says') || q.fight.waves.some((w) => (p.x - w.x) * w.d > 0 && Math.abs(p.x - w.x) < STIRS.near / 2) ? 'deed' : q.it.todo.length || q.fight.part === 'broken' || q.fight.part === 'after' || (q.fight.part === 'three' && !!q.said?.knocks.length) ? 'watch' : null,
+  // the sleepwalkers (sleepwalk.ts): while somebody walks over him he has to hold still, and whoever lets go drops them: that is the deed, as it is under the giant's sentence; near him they are on their
+  // way to where he has sent them or waits for them
+  sleepwalk: (q: { run: { hangs: unknown; over(): readonly unknown[]; walkers: ReadonlyArray<{ x: number; y: number; how: string }> } }, p) =>
+    (q.run.hangs && q.run.over().length ? 'deed' : q.run.walkers.some((w) => ['walks', 'climbs', 'hops', 'floats'].includes(w.how) && Math.abs(w.x - p.x) < STIRS.near / 2 && Math.abs(w.y - p.y) < 320) ? 'watch' : null),
+  // a carving, before it begins for him and after it is done
+  picture: (q: { run?: unknown }) => (q.run ? 'watch' : null),
+};
+/** the strongest of them all this step */
+export function stirs(pieces: readonly { kind: string }[], p: Him, dir: number, on: number, xOf: (id: number) => number | undefined, slide?: { sliding: boolean; sim: { z: number; x: number; c: { speed: number; obstacles: ReadonlyArray<{ z: number }>; petals: ReadonlyArray<{ z: number; x: number }> } } } | null): Stir {
+  // (on the slide: something to get by, or a petal to lean over to. One in his own line he slides through, as he walks through one on a floor: that is nothing)
+  if (slide?.sliding) { const { z, x, c } = slide.sim, ahead = (o: { z: number }) => o.z > z && o.z < z + STIRS.slide * c.speed; if (c.obstacles.some(ahead) || c.petals.some((q) => ahead(q) && Math.abs(q.x - x) > STIRS.lean)) return 'deed'; }
+  let out: Stir = null;
+  for (const q of pieces) {
+    const s = OF[q.kind]?.(q.kind === 'face' ? ({ rows: (q as unknown as Any).rows, runs: (q as unknown as Any).runs, xOf } as never) : (q as never), p, dir, on) ?? null;
+    if (s === 'deed') return s;
+    out ??= s;
+  }
+  return out;
+}
+/** the level is over and shows him its last picture by itself: from here on it is no play (7-9: the brow lies level, and he opens his eyes; 7-10: the giant is won) */
+export const closing = (pieces: readonly { kind: string }[]): boolean => pieces.some((q) => (q.kind === 'hall' && !!(q as unknown as { brow?: { run: { done: unknown } } }).brow?.run.done) || (q.kind === 'copyHand' && (q as unknown as { fight?: { part: string } }).fight?.part === 'end') || (q.kind === 'sleepwalk' && (q as unknown as { run: { done: boolean } }).run.done));
+/** the kinds it knows (for its test) */
+export const KNOWN = Object.keys(OF);

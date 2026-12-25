@@ -1,0 +1,31 @@
+out  7-6 easy seed 1: 326 s, 0 hearts, thumb taken 21 times
+out  7-6 easy seed 4: 232 s, 0 hearts, thumb taken 14 times
+out  7-6 easy seed 7: 322 s, 0 hearts, thumb taken 22 times
+out  7-6 easy seed 10: 294 s, 0 hearts, thumb taken 19 times
+out  7-6 easy seed 13: 246 s, 0 hearts, thumb taken 15 times
+out  7-6 easy seed 16: 666 s, 0 hearts, thumb taken 16 times
+     649 s: the hand climbs at 13368,3466 and does nothing; any thumb: on after 367 s, at 13434,2766
+out  7-6 easy seed 19: 222 s, 0 hearts, thumb taken 16 times
+out  7-6 easy seed 22: 391 s, 0 hearts, thumb taken 22 times
+     85 s: the hand stands at 1065,1000 and does nothing; any thumb: on after 22 s, at 1271,1000
+out  7-6 easy seed 25: 375 s, 0 hearts, thumb taken 25 times
+out  7-6 easy seed 28: 252 s, 0 hearts, thumb taken 16 times
+out  7-6 easy seed 31: 230 s, 0 hearts, thumb taken 13 times
+out  7-6 easy seed 34: 405 s, 0 hearts, thumb taken 21 times
+     173 s: the hand stands at 1065,1000 and does nothing; any thumb: on after 108 s, at 1215,1000
+out  7-6 easy seed 37: 309 s, 0 hearts, thumb taken 19 times
+     66 s: the hand stands at 1065,1000 and does nothing; any thumb: on after 2 s, at 1220,1000
+out  7-6 easy seed 40: 280 s, 0 hearts, thumb taken 19 times
+out  7-6 easy seed 43: 268 s, 0 hearts, thumb taken 17 times
+out  7-6 easy seed 46: 342 s, 0 hearts, thumb taken 20 times
+     95 s: the hand stands at 1065,1000 and does nothing; any thumb: on after 31 s, at 1204,1000
+out  7-6 easy seed 49: 247 s, 0 hearts, thumb taken 17 times
+out  7-6 easy seed 52: 306 s, 0 hearts, thumb taken 21 times
+     64 s: the hand stands at 1065,1000 and does nothing; any thumb: on after 1 s, at 1220,1000
+out  7-6 easy seed 55: 254 s, 0 hearts, thumb taken 16 times
+out  7-6 easy seed 58: 243 s, 0 hearts, thumb taken 14 times
+out  7-6 easy seed 61: 274 s, 0 hearts, thumb taken 19 times
+out  7-6 easy seed 64: 260 s, 0 hearts, thumb taken 17 times
+out  7-6 easy seed 67: 255 s, 0 hearts, thumb taken 16 times
+out  7-6 easy seed 70: 234 s, 0 hearts, thumb taken 14 times
+7-6 easy: 24 runs, 0 did not come to the door, 0 times no thumb found the way on; thumb taken 429 times, 55 s

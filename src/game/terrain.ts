@@ -4,6 +4,7 @@
  * Backdrops (scenery.ts) are soft and unoutlined; everything the player can touch gets a
  * dark outline, a bright top edge and real texture so it always reads against the scene.
  */
+import { isCourt } from './courtKind.ts'; // [ENG-W6MUD]
 import type { Platform, Vine, TreeStructure } from './types.ts';
 import {
   rng, tone, mix, lighten, darken, rgba, drawCrown, drawFrond, drawGrass, drawFlower, drawMushroom, keptGradient, opaqueMerge,
@@ -410,7 +411,7 @@ function topDecor(ctx: CanvasRenderingContext2D, p: Platform, look: Look, r: RNG
 
 function topItem(ctx: CanvasRenderingContext2D, p: Platform, look: Look, r: RNG, px: number, capT: Tone) {
   {
-    if (paintDecorAt(ctx, curWorld, look, px, p.y, r)) return;
+    if (paintDecorAt(ctx, curWorld, look, px, p.y, r, p)) return;
     const roll = r();
     if (roll < 0.5) drawGrass(ctx, px, p.y - 2, 13 + r() * 11, capT, r, 5);
     else if (roll < 0.72) {
@@ -1503,11 +1504,12 @@ export function footingOf(p: Platform, f: FootingInput): Footing {
   const base = p.y + p.height;
   if (p.chase || p.crown) return { drawn: 'set piece', bodyBottom: base };
   if (p.art) return { drawn: `own art (${p.art})`, bodyBottom: base };
+  if (isCourt(p)) return { drawn: 'own art (court stone)', bodyBottom: base }; // [ENG-W6MUD]
   if (f.painted.has(p.id)) {
     if (p.push) return { drawn: 'painted push', bodyBottom: base };
     if (p.hollow) return { drawn: 'painted hollow log', bodyBottom: base };
     // (a painted rock is its boulder, drawn to 3 px under its collider: protoArt.ts drawProtoScene)
-    if ((p.height === 50 && p.style === 'moss_stone') || p.art === 'rock') return { drawn: 'painted rock', bodyBottom: base + 3 };
+    if ((p.height === 50 && p.style === 'moss_stone' && p.art !== 'kit') || p.art === 'rock') return { drawn: 'painted rock', bodyBottom: base + 3 };
     return { drawn: 'painted thin piece', bodyBottom: base };
   }
   if (f.rivers && (p.lily || p.type === 'drift')) return { drawn: 'river art', bodyBottom: base };
