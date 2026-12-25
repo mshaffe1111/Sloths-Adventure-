@@ -82,7 +82,7 @@ export function poolDepth(world: number): number {
 }
 
 /** the worlds whose unlit flag, and whose door, stand in one soft light and no ring (World 5's lace flag asks for its own: w5Play.ts) */
-const FLAG_SOFT: Readonly<Record<number, true>> = { 6: true };
+const FLAG_SOFT: Readonly<Record<number, true>> = { 6: true, 8: true };
 /** an unlit flag's light, centred on it: the gold rim, or in a world of FLAG_SOFT the one soft light, `k` of it (its hour's: skyHours.ts `flag`) */
 export function drawFlagAura(ctx: CanvasRenderingContext2D, world: number, time: number, phase: number, k: number): void {
   if (!FLAG_SOFT[world]) return drawAura(ctx, 'take', world, 30, 40, time, phase, 1, false);
