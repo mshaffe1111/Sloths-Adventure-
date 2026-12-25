@@ -55,3 +55,9 @@ The two stills: `9-1-pink-dawn.webp`, `9-4-doorstep.webp` (780 x 1688, a phone u
 **About $2 in all, cap $4.** The prices come from reference/art/HF-SPEND.md: six pictures cost $0.64 to $0.89 (12-01, 12-02), eight short movements $0.44 to $0.70. A second try is reckoned in, a third is not. The last balance on main is about $35.6 (12-02); I do not know what was spent since. Matt's tap for each run, and he sees the first picture.
 
 If nothing may be spent: 1 becomes the jaguar on his back with his eyes shut, 2 becomes shorts I draw on his running pictures (risky: they must sit right on every one), 3 becomes stone seats from World 7. It would work. The shorts are the ones I would not save on.
+
+## 5. The lead's word on the stills (12-25, 3:00 PM ET), for whoever paints these levels
+- **9-1:** the planted trees' legs are drawn lines beside a painted crown: give them bark. The stick he digs in must look like a branch of the same tree.
+- **9-4:** under the lamp he keeps his brown; only his edge catches the light. The doormat lies ON the step, seen a little from above; in the still it hangs on the front of the ground like a sign.
+- **The lava lizard goes into 9-5:** he sits on the wall and shows red and black before the first step.
+- **Buying waits:** first the gray sketches have to prove 9-6 and 9-9, then the lead takes the shorts and the jaguar to Matt.
