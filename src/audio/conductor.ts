@@ -33,6 +33,7 @@ import { taiko, woodblock } from './instruments.ts';
 import { CueClock, HUM_LEVEL, SOFT_TONE, humVoice, type HumBuses } from './humVoice.ts';
 import { HumPointVoice } from './humPointVoice.ts';
 import { MonarchHum, type HumAt } from './monarchHum.ts'; // (DIRECT-65)
+import { lineFree } from './line.ts';
 import { STINGS } from './stingers.ts';
 import { busLevels, DEFAULT_MUSIC, DEFAULT_SFX } from './volumeCurve.ts';
 
@@ -199,6 +200,7 @@ export class Conductor {
           // (through the quiet places' own gain, quietBus.ts: the music can sink away and nothing else with it)
           this.quietBus = new QuietBus(core, this.wantQuiet);
           this.loops = new LoopPlayer(ctx, this.quietBus.input, m.manifest, m.musicUrl);
+          this.loops.line = lineFree;
           if (this.wantTheme) this.startTheme(this.wantTheme, this.wantOpts, true);
         })
         .catch(() => {});
@@ -245,7 +247,7 @@ export class Conductor {
       .then((m) => {
         const need = new Set<string>();
         for (const n of STORY_STING_NAMES) for (const v of stingVoices(n)) for (const g of m.VOICE_GROUPS[v] ?? []) if (!core.orch.has(g)) need.add(g);
-        return need.size ? m.loadOrch(core, need) : undefined;
+        return need.size ? m.loadOrch(core, need, true) : undefined;
       })
       .catch(() => {});
   }
@@ -315,7 +317,8 @@ export class Conductor {
     void loops.play(rec, fade, !!opts.restart).then(() => {
       if (!opts.form || loops.playing !== rec) return;
       this.aheadTimer = setTimeout(() => {
-        if (loops.playing === rec) loops.prefetch(AFTER_STAGE);
+        // (and only once the line is nobody's: 1 MB, and he has the whole level to play before it is heard)
+        if (loops.playing === rec) void lineFree().then(() => { if (loops.playing === rec) loops.prefetch(AFTER_STAGE); });
       }, (fade + 1) * 1000);
     });
   }
@@ -333,7 +336,7 @@ export class Conductor {
         for (const n of Object.keys(STINGS)) for (const v of stingVoices(n)) voices.add(v);
         const need = new Set<string>();
         for (const v of voices) for (const g of m.VOICE_GROUPS[v] ?? []) need.add(g);
-        return m.loadOrch(core, need);
+        return m.loadOrch(core, need, true);
       })
       .catch(() => {});
   }

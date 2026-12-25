@@ -5,15 +5,20 @@ Stands on `w7-5-shared.md` (SCOUT-W7, accepted) and `w7-words.md`. It takes the 
 **A child says:** "No dust on his feet. THIS one's awake!"
 **The goal line** (ruled): Find out who is awake.
 
-## Where it stands (Wed 12-23, 11:42 PM ET, stopped for the night on Matt's word)
-Code `5c0bf0b37f66066a9fc6a20a8c2e6f4924bd55f4` (t-direct-63). The lead plays it first when we start again.
-**Since READ-1's cold reading:** whoever forgets a friend is no longer held (he wakes by himself at the door, comes late and says "I was only resting my eyes."); a knock is for the nearest sleeper; doors open wherever he stops at them; sleepers on the sand snore as he comes near; Dot's tip "Punch is a knock. Try it on him."; a long low slab comes under the last hole after his second fall there.
-**The tools:** `d75missed` (forgets every friend: must say "never held"), `d75doors` (stops at every spot before each door), `d75byes` (looks from every spot of the steps), `d75flicks` (the shared hand by real flicks), `d75fingers` (whole plays on the page).
-**Open:**
-- One slow-thumb play of seven on the page (`d75fingers --style screen --only upright --late 0.45`) stood on the island between the two holes of beat 8 for good, full hearts, three friends beside him, just after a "MEGA PUNCH!". Not repeated, not explained. Script or level: not known.
-- The goodbye comes from every spot of the three lower steps if he looks their way. From the step 505 px up it does NOT (they answer only up to 300 px over them): whoever never looks back can still miss it there.
-- REL-52's newer join `a23b7d607d202feee2d8e19f4374ebadd0b6b399` (this code with 7-8's tower) waits. With it: `keeps: true` on the row `first`.
-- Not done: a human thumb, READ on the cured doors, lock, the whole unit suite, the door at the top that lights the word, paint.
+## Where it stands (Thu 12-24, 5:33 PM ET)
+**Painted, and GO** by its builder on `ef60c93915ed4a848073e39802a50ab76a91089a` (ENG-W6BASKET's, on World 7's one tree t-eng-w6a, with SCOUT-W6's paint); the lead took the go and plays it whole. The layout is `src/game/direct/hall75Harness.ts`.
+**Changed since the numbers below were taken (they are the gray level's of 12-23):**
+- The first dark hole is 40 px shorter (Easy 34): one early flick now works there for 0.35 s, not 0.21. Everything after it stands that much further left.
+- A flag on the island between holes 2 and 3 (widest gap 2,245 px); four petals over fallen blocks, three moved.
+- Whoever forgets a friend waits however he likes at the door, standing, hopping, punching, wandering: he comes. The sentries never speak: the late one only yawns. The tip is Pokey's: "In here, a punch is a knock."
+- The slabs of the fallen wall are lower: 66, 142 and 218, the top at 290.
+- THE GOODBYE waits for no look: the three set out for the sill at once and lift their moss as soon as he and they are in one picture, once. Before, whoever ran on got none (0 of 48), and whoever stopped over them only if he happened to look right. Now 48 of 48.
+- `keeps` on the friend with the flower: whoever was thanked finds him awake in 7-8.
+**The play that stood on an island for good (12-23)** was the controls, not the level: a right thumb that rests on the glass and then slides up was taken for the steering thumb. ENG-W6LIGHTS cured it.
+**The tools (`tools/engine/`):** `d75fingers` (whole plays by touch; `--end` only the last steps), `d75runner` and `d75end` and `d75bye` (the goodbye), `d75hop`, `d75missed`, `d75doors`, `d75tiles` (is anybody ever held), `d75window` (how wide each first leap is), `d75flicks` (the shared hand), `d75looks` (a still at every flag, heart, hole, tile and door), `d75remembers` (7-5 into 7-8), `d75sandhand`.
+- The slab after the goodbye begins 55 px sooner (`b285c59c5`; in World 7's tree since `4ba7ad7df`): one flick has 0.37 s there, not 0.18.
+**A slowed page (`--slow 4`)** is only a fair test with the thumbs inside the page (`--inpage`, now always on with `--slow`): with it 2 of 2 whole plays are out, 2:14 and 2:27. Every slow play before 12-24, 5:30 PM, measured the script's own detour through node.
+**Not done:** a human thumb, the sound heard by anybody.
 
 ## The numbers it stands on
 | | |

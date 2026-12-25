@@ -1,0 +1,6 @@
+out  7-8 easy adult 2: shrine 237 s, thumb taken 16 times, helped on 0
+out  7-8 easy adult 5: shrine 252 s, thumb taken 17 times, helped on 0
+out  7-8 easy adult 8: shrine 221 s, thumb taken 16 times, helped on 0
+out  7-8 easy adult 11: shrine 249 s, thumb taken 17 times, helped on 0
+7-8 easy adult: 4 runs, 0 not through by itself, thumb taken 66 times, 76 s
+   where the thumb was taken (x, y in thousands): 0,2: 1 | 0,5: 1 | 0,6.5: 1 | 0,7: 2 | 1,0.5: 4 | 1,1: 4 | 1,1.5: 5 | 1,2: 6 | 1,2.5: 2 | 1,3: 3 | 1,3.5: 4 | 1,4: 3 | 1,4.5: 5 | 1,5: 3 | 1,5.5: 6 | 1,6: 6 | 1,6.5: 2 | 1,7: 5 | 1,7.5: 3

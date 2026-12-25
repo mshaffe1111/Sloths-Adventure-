@@ -341,6 +341,8 @@ function upFrom(h: DugHall, c: number, r: number, x: number): -1 | 0 | 1 {
   for (const d of [-1, 1] as const) for (let k = c; k >= 0 && k < dugCols(h) && !rockAt(h, k, r); k += d) if (!rockAt(h, k, r - 1)) { const at = Math.abs((d < 0 ? leftOf(h, k + 1) : leftOf(h, k)) - x); if (at < far) { far = at; best = d; } break; }
   return best;
 }
+/** he hangs from a roof one end of which leads up: there up is a way to go, held or fresh, as on the wall he came from, and to a thumb it is one climb (engine.ts onVine; READ-1, 12-24) */
+export const roofLeadsUp = (h: DugHall, s: DugHold): boolean => s.on === 'roof' && upFrom(h, colAt(h, s.hx), rowAt(h, s.hy + 1), s.hx) !== 0;
 /** one frame of holding on: changes `s`, says where his feet are and whether he left it */
 export function dugStep(h: DugHall, s: DugHold, pad: DugPad, dt: number): DugPlace {
   if (pad.y !== 1) s.fresh = true;
