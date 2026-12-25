@@ -190,7 +190,8 @@ export const STAGE_PLAN: Record<number, StageSpec[]> = {
   // ACT III · THE IRON ROAD
   8: [
     S('sprint', 'As the Light Goes', 'Keep going as the light goes. The fireflies will show the way.'),
-    S('harvest', 'Night Blooms', 'Gather the pale night blooms by firefly light.'),
+    // (8-2 is a direct level (direct/level82.ts): two worlds on one tree; nothing is counted. The line is DIRECT-65's until the lead picks one, 12-25)
+    S('sprint', 'Night Blooms', 'Hold on to a flower. Then let go.'),
     S('vine_runner', 'Long Swings', 'Swing through the dark treetops.'),
     // 8-4 is the special stage, the Firefly Lantern Run (w8Lantern.ts; Matt's pick and the lead's approved name and goal, 2026-10-29)
     S('sprint', 'Lantern Run', 'Carry the firefly jar through the dark treetops.'),

@@ -12,7 +12,7 @@
  *   6 AWAKE               the door, and it lies before it, in the way, as at the very beginning. It opens one eye, shuffles over for him, and sleeps on: the one time it moves awake. Beside the door two huge eyes open: 8-3
  */
 import { TAPIR, type Bloom, type Bough, type DreamRow } from '../dream.ts';
-import { PETAL_UP, type DirectLayout, type Setting } from './lay.ts';
+import { PETAL_UP, type DirectLayout, type DirectLevel, type Setting } from './lay.ts';
 import { eased, moved, ROAD } from './dreamHarness.ts';
 
 /** 3. the tree, in the first half's own px: its foot is the ledge. FLIGHTS times: awake up two boughs, to a flower; asleep up three, to the next; and he wakes on its back, a flight higher. Then the last step, up to where the second half begins */
@@ -62,3 +62,6 @@ export function level82Layout(s: Setting): DirectLayout {
   const r = s === 'easy' ? eased(all) : all, end = r.hill!.wakes, width = end[0] + 1250;
   return { width, height: 1330 + FIRST.dy + 500, spawn: { x: 180, floor: 1330 + FIRST.dy }, exit: { x: end[0] + 690, floor: end[1] }, gray: 'night', quietDoor: true, beats: [{ name: 'night blooms', x0: 0, x1: width, floors: [], dreams: r, petals: PETALS.map(([x, y]) => ({ x, floor: y + PETAL_UP, n: 1 })), finds: [BELL], flags: FLAGS }] };
 }
+/** 8-2 in the game (world8.ts). Its own page draws it as a gray toy; here its piece paints the whole view in both worlds, so nothing of World 8's own sky, leaves or haze is laid under it or over it */
+const placed = (s: Setting): DirectLayout => ({ ...level82Layout(s), gray: undefined, lean: true, ownLight: true });
+export const LEVEL_82: DirectLevel = { id: '8-2', layouts: [{ normal: placed('normal'), easy: placed('easy') }] };
