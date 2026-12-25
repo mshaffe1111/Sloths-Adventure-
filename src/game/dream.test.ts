@@ -81,14 +81,15 @@ test('awake nobody gets over the sleeping tapir in the trunk: from both sides, a
 });
 test('in the pit before the high wall without his step: two flicks up to the flower over it, he sleeps, it comes, and he wakes with it under him', () => {
   const t = toy('road'), W = t.h as unknown as { set(host: unknown, w: string): void; met: boolean }, i = t.h.row.blooms.findIndex((q) => q.x === 3372);
+  const world = (): string => t.h.world, hung = (): number | undefined => t.h.hangs?.i;
   t.h.hangs = null; t.h.doors = 5; W.met = true; Object.assign(t.h.tapir!, { x: 2440, y: 1590 }); W.set(t.sim.e, 'awake');
   t.sim.stand(3372, 1800); t.run(0.3);
-  for (let f = 0; f < 40 && !t.h.hangs; f++) t.sim.frame({ press: f === 0 || f === 10, jump: f < 9 || (f >= 10 && f < 20) });
-  assert.equal(t.h.hangs?.i, i);
+  for (let f = 0; f < 40 && hung() === undefined; f++) t.sim.frame({ press: f === 0 || f === 10, jump: f < 9 || (f >= 10 && f < 20) });
+  assert.equal(hung(), i);
   t.run(3.5); /* (asleep, his hands open; on the bough under it) */
-  assert.equal(t.h.world, 'dream');
+  assert.equal(world(), 'dream');
   t.run(2.5); t.h.hangs = { i, t: 0, bend: 0 }; t.run(1.4);
-  assert.ok(t.h.world === 'awake' && Math.abs(t.h.tapir!.x - 3372) < 60, `${t.h.world} ${t.h.tapir!.x}`);
+  assert.ok(world() === 'awake' && Math.abs(t.h.tapir!.x - 3372) < 60, `${world()} ${t.h.tapir!.x}`);
 });
 test('the flower he has just woken from leaves him alone till he has stood on something other than the tapir under it', () => {
   const t = toy('road'), i = 3, q = t.h.row.blooms[i];
