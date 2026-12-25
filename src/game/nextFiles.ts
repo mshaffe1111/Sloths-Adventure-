@@ -10,7 +10,7 @@ import { lineAhead, lineHeld } from '../audio/line.ts';
 import { difficulty } from './difficulty.ts';
 
 /** for each level: what it needs to open on Normal, the same on Easy, and what it asks for once he stands in it (recordfiles.mjs) */
-interface Lists { files: string[]; levels: Record<string, number[][]> }
+interface Lists { files: string[]; levels: Record<string, number[][]>; /** each file's size (KB) */ kb?: number[] }
 /** so many at a time while nobody plays (a browser opens six to one address; two are left for what is asked for meanwhile) */
 const MANY = 4;
 
@@ -93,7 +93,12 @@ export function leaveLine(id?: string): void {
   const mine = ++turn;
   now = null;
   lineAhead(false);
-  if (going.size) void load().then((L) => { const want = new Set(L && id ? inOrder(L, id)[0] : []); for (const [f, stop] of going) if (!want.has(f)) stop.abort(); });
+  opens = null;
+  if (id || going.size) void load().then((L) => {
+    const list = L && id ? inOrder(L, id)[0] : [], want = new Set(list);
+    if (L?.kb && list.length && mine === turn) { const at = new Map(L.files.map((f, i) => [f, L.kb![i] ?? 0])); opens = list.map((f) => [f, at.get(f) ?? 0]); }
+    for (const [f, stop] of going) if (!want.has(f)) stop.abort();
+  });
   if (!stored()) void (async () => { do { store('hold'); await sleep(1500); } while (lineHeld() && mine === turn); if (mine === turn) store('go'); })();
 }
 /**
@@ -117,6 +122,17 @@ export function fetchWhilePlaying(here: string, next: string | null, calm: () =>
     store('go');
   })();
   return () => { on = false; };
+}
+/** what has come in this session, whoever asked for it (by name; the browser tells) */
+const came = new Set<string>();
+if (typeof PerformanceObserver !== 'undefined') try { new PerformanceObserver((l) => { for (const e of l.getEntries()) came.add(e.name.slice(e.name.lastIndexOf('/') + 1)); }).observe({ type: 'resource', buffered: true }); } catch { /* a browser that does not tell: the card counts pictures (pictureHold.ts) */ }
+let opens: Array<[string, number]> | null = null;
+/** how much of what the level he has tapped opens with is in, by size, 0 to 1: the title card's ring (ScreenVeil.tsx); null: not known */
+export function shareIn(have: ReadonlySet<string> = came): number | null {
+  if (!opens || !have.size) return null;
+  let all = 0, got = 0;
+  for (const [f, kb] of opens) { all += kb; if (have.has(f)) got += kb; }
+  return all > 0 ? got / all : null;
 }
 /** for a test: as at the start, with this list */
 export function forget(l: Lists | null = null): void { asked.clear(); lists = l && Promise.resolve(withEvery(l)); now = null; turn++; }

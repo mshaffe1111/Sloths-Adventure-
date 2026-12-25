@@ -618,10 +618,11 @@ export const TitleScene = React.forwardRef<
       // which world is showing, how far into its turn, and the one before it while it fades out
       const idx = list.length > 1 ? Math.floor(arr / hold) % list.length : 0;
       const into = list.length > 1 ? arr - Math.floor(arr / hold) * hold : arr;
-      const cur = get(list[idx]);
+      // (while the next level's files are on their way this world stays, audio/line.ts: the next one's strips are 0.8 MB)
+      const cur = cache.has(list[idx]) || !lineAhead() ? get(list[idx]) : first;
       const nextN = list[(idx + 1) % list.length];
       if (list.length > 1) {
-        get(nextN);
+        if (!lineAhead()) get(nextN);
         for (const k of [...cache.keys()]) if (k !== list[0] && k !== list[idx] && k !== nextN && k !== list[(idx - 1 + list.length) % list.length]) cache.delete(k);
       }
       const prevW = list.length > 1 && arr > hold && into < FADE ? cache.get(list[(idx - 1 + list.length) % list.length]) : undefined;

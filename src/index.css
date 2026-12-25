@@ -1507,7 +1507,7 @@
 /* (a slow line: the ring round the leaf fills as the level's pictures come in, ScreenVeil.tsx) */
 @property --in { syntax: '<number>'; inherits: false; initial-value: 0; }
 .sv-leaf { position: relative; }
-.sv-leaf.counts::after { content: ''; position: absolute; inset: -9px; border-radius: 50%; background: conic-gradient(#f0c46a calc(var(--in) * 360deg), rgba(255, 246, 200, .16) 0); -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 5px), #000 calc(100% - 4px)); mask: radial-gradient(closest-side, transparent calc(100% - 5px), #000 calc(100% - 4px)); --in: inherit; transition: --in .3s linear; }
+.sv-leaf.counts::after { content: ''; position: absolute; inset: -9px; border-radius: 50%; background: conic-gradient(#f0c46a calc(var(--in) * 360deg), rgba(255, 246, 200, .16) 0); -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 5px), #000 calc(100% - 4px)); mask: radial-gradient(closest-side, transparent calc(100% - 5px), #000 calc(100% - 4px)); --in: inherit; transition: --in 1.2s ease-out; }
 @keyframes sv-cover { from { opacity: 0; } to { opacity: 1; } }
 @keyframes sv-open { 0% { --sv-r: 0%; } 100% { --sv-r: 125%; } }
 @keyframes sv-card-in { from { opacity: 0; transform: translateY(10px) scale(.94); } to { opacity: 1; transform: none; } }

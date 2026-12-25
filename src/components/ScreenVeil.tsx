@@ -2,6 +2,7 @@ import React from 'react';
 import type { GameScreen } from '../game/types.ts';
 import { setVeilShut } from '../game/introCard.ts';
 import { openingShare, waitsForPictures } from '../game/pictureHold.ts';
+import { shareIn } from '../game/nextFiles.ts';
 import { VEIL_LEAF } from './veilLeaf.ts';
 
 /** App.tsx sends this once a stage's first frames are drawing (the iris opens on it) */
@@ -81,7 +82,7 @@ export const ScreenVeil: React.FC<{ screen: GameScreen; stage: { kicker: string;
     setShare(null);
     if (!shut) return;
     let t = 0;
-    const look = () => { const s = openingShare(); if (s !== null) setShare((q) => Math.max(q ?? 0, s)); t = window.setTimeout(look, 200); };
+    const look = () => { const s = shareIn() ?? openingShare(); if (s !== null) setShare((q) => Math.max(q ?? 0, s)); t = window.setTimeout(look, 200); };
     t = window.setTimeout(look, 1200);
     return () => window.clearTimeout(t);
   }, [shut, which]);

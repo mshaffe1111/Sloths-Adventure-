@@ -39,3 +39,7 @@ export function lineFree(ms = 45000): Promise<void> {
     waiting.push(() => { clearTimeout(t); r(); });
   });
 }
+/** resolves when nobody needs the line: no level opens and none is being fetched ahead; or after `ms`. For what is heard minutes from now (the stings' recordings, 100 files and 2 MB, went before every picture on a new player's first tap) */
+export async function lineIdle(ms = 90000, every = 300): Promise<void> {
+  for (let t = 0; (held || ahead) && t < ms; t += every) await new Promise((r) => setTimeout(r, every));
+}

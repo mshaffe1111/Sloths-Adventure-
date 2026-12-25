@@ -9,7 +9,7 @@ import { mergeBest, type StageBest } from './game/stageBest.ts';
 import { runDifficulty, startRun } from './game/difficulty.ts';
 import { InputEngine } from './game/inputEngine.ts';
 import { GameEngine, type StagePanelView } from './game/engine.ts';
-import { enterWorld } from './game/atlasLoader.ts';
+import { enterWorld, pendingSheets } from './game/atlasLoader.ts';
 import { setExtraLives, startingLives } from './game/assist.ts';
 import { rollLayoutVariant, setLayoutVariant } from './game/stageGenerator.ts';
 import { forgetLayout, layoutForEntry } from './game/layoutMemory.ts';
@@ -798,7 +798,7 @@ export default function App() {
     if (screen === 'story_cutscene') leaveLine();
     lineAhead(true); // (the title's own extras after it: TitleScene.tsx)
     let t = 0;
-    const look = () => { if (document.readyState === 'complete' && [...document.images].every((im) => im.complete)) void fetchNext(ahead); else t = window.setTimeout(look, 500); };
+    const look = () => { if (document.readyState === 'complete' && [...document.images].every((im) => im.complete) && !pendingSheets().length) void fetchNext(ahead); else t = window.setTimeout(look, 500); };
     t = window.setTimeout(look, 1000);
     return () => window.clearTimeout(t);
   }, [screen, ahead]);

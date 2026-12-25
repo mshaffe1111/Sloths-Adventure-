@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { EVERY, fetchNext, fetchWhilePlaying, forget, inOrder, leaveLine, withEvery } from './nextFiles.ts';
+import { EVERY, fetchNext, fetchWhilePlaying, forget, inOrder, leaveLine, shareIn, withEvery } from './nextFiles.ts';
 import { holdLine, lineFree, lineHeld } from '../audio/line.ts';
 
 const L = { files: ['a-1.webp', 'stage.bed-2.webm', 'idle-yawn-3.webp', 'b-4.webp', 'c-5.webp', 'n1-6.webp', 'n2-7.webp', 'next.bed-8.webm'], levels: { '7-5': [[0, 3], [0, 3, 4], [1, 2, 4]], '7-6': [[0, 5], [0, 5], [7, 6]] } };
@@ -27,6 +27,10 @@ test('WHAT EVERY LEVEL OPENS WITH is a list of its own, and comes first', async 
 });
 test('HE HAS TAPPED: nothing more is fetched ahead, what is on its way comes in', async () => {
   forget(L); const o = line(20); void fetchNext('7-5'); await sleep(30); leaveLine(); await sleep(120); assert.deepEqual(o.asked, ['a-1.webp', 'b-4.webp']);
+});
+test('THE CARD\'S RING goes by size: how much of what this level opens with is in, whoever asked for it', async () => {
+  forget({ ...L, kb: L.files.map((_, i) => (i === 0 ? 100 : 300)) }); line(2); leaveLine('7-5'); assert.equal(shareIn(new Set(['x'])), null, 'the list is not here yet'); await sleep(10);
+  assert.equal(shareIn(new Set()), null); assert.equal(shareIn(new Set(['x.webp'])), 0); assert.equal(shareIn(new Set(['a-1.webp'])), 0.25); assert.equal(shareIn(new Set(['a-1.webp', 'b-4.webp', 'stage.bed-2.webm'])), 1); leaveLine(); assert.equal(shareIn(new Set(['a-1.webp'])), null);
 });
 test('a file that did not come is asked for again; a level with no list asks for nothing', async () => {
   forget(L); const o = line(2, ['b-4.webp']); await fetchNext('7-5'); leaveLine(); await fetchNext('7-5'); assert.equal(o.asked.filter((f) => f === 'b-4.webp').length, 2); const n = o.asked.length; await fetchNext('9-99'); assert.equal(o.asked.length, n);
