@@ -19,6 +19,8 @@ It sees a pair lying side by side as one, gets behind it and rolls it; `OLD=1` l
 `w84/greedy.js` takes every flower on the long road out, to the tree; `w84/short.js` the short road and home (set LAND and TAKE before it).
 `w84/dark.js` the way home in the dark, `w84dark` (before it: `let SECS=60,EVERY=0.45,MISSAT,MISSN=0,WAIT=300;`, MISSAT=n lets the n-th beat go). `TAP=1` makes every flick a tap.
 
+8-7 "The slow one": `slowone.mjs PORT name 2 1 690 300 up 2 8` waits till the small one is on him past x 690, then flicks up 300 ms later.
+
 8-9: `wood.mjs` plays a list of steps, e.g. `'x700;call;w1500;hop:1262:805:1;hang:4450:5000'` (run to, call, wait, one hop, hang on the flower leaning). It prints who is called, taken, set down and brought home.
 
 8-10, folder `w810`. Its page needs `#two` for round two: serve the built folder (`python3 -m http.server`) and give handplay.mjs the address with `#two`.
