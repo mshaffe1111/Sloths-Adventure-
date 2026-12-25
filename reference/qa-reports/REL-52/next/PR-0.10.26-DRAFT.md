@@ -1,6 +1,6 @@
 **DRAFT (REL-52, 12-25). The lead opens the pull request. OPEN means: not proved yet. More joins may come this evening.**
 
-**0.10.26, "Three stars at the top"** (title and words OPEN: the lead's yes). Candidate: `t-eng-w6a-26`, read up to `e004d8098944b0199e3f9d2e667a0da2c9ee78b5`; the frozen commit and its GitHub run: OPEN. Built on 0.10.25 (PR #102, main `f4ea3b3b5d093c174d96db1c55388dc966ad3fb5`, which is in it).
+**0.10.26, "Three stars at the top"**. Candidate: `t-eng-w6a-26`, read up to `e004d8098944b0199e3f9d2e667a0da2c9ee78b5`; the frozen commit and its GitHub run: OPEN. Built on 0.10.25 (PR #102, main `f4ea3b3b5d093c174d96db1c55388dc966ad3fb5`, which is in it).
 **Merging:** please use **"Create a merge commit"** (the other two buttons would stop the live site from publishing).
 
 ## What a player gets
@@ -9,7 +9,7 @@
 - **A forest that comes late** on a slow line fades in without a stop; three pictures were unpacked in one frame, 215 to 290 ms in which nothing moved.
 - **World 2's lantern, round door and town crier** are whole: the forest and the river shone through them.
 - **World 7:** 7-7's hanging creeper is there from the start; when 7-4's floor cracks and goes, the picture no longer stops for a moment.
-- **What's New** (OPEN: the lead's yes): "7-8 can give all three stars now. Every heart kept, all the way to the top!" / "When the internet is slow, stages open a bit sooner again." / "And if the forest comes late, it fades in softly. No more hiccup while I run!" / "World 2's lantern, the round door and the town crier are whole again."
+- **What's New** (the lead's yes): "7-8 can give all three stars now. Every heart kept, all the way to the top!" / "When the internet is slow, stages open a bit sooner again." / "And if the forest comes late, it fades in softly. No more hiccup while I run!" / "World 2's lantern, the round door and the town crier are whole again."
 
 ## What changed, join by join (on 0.10.25)
 | Commit | From | In one line |
