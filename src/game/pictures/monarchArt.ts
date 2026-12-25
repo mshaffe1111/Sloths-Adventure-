@@ -86,6 +86,14 @@ export function her(c: G, x: number, y: number, o: Her, hangs: boolean, t: numbe
 }
 /** her page alone, its middle at (0, 0) of where the canvas stands: as wide as the gray one */
 export const sheet = (c: G, x: number, y: number, a: number) => { c.save(); c.translate(x, y); c.rotate(a); S.put(c, 'page', 0, 0, false, 0.3); c.restore(); };
+/** SMALL LIGHTS, each made once at the size it is seen (two px to one): a big glow shrunk to a dot a hundred times a frame is what a phone pays for (drawcheck: shrunkOver2_5x) */
+const minis = new Map<string, HTMLCanvasElement>();
+function mini(c: G, key: string, size: number, paint: (g: G, m: number) => void, x: number, y: number, s: number, a: number, /** px of it to one of the world */ dense = 2) {
+  if (a <= 0.01) return; let q = minis.get(key);
+  if (!q) { if (!D.part('warm')) return; q = document.createElement('canvas'); q.width = q.height = Math.round(size * dense); const g = q.getContext('2d'); if (g) { g.scale(dense, dense); g.imageSmoothingQuality = 'high'; paint(g, size / 2); } minis.set(key, q); }
+  const was = c.globalAlpha, w = size * s; c.globalAlpha = was * Math.min(1, a); c.drawImage(q, x - w / 2, y - w / 2, w, w); c.globalAlpha = was;
+}
+const spark = (g: G, m: number) => { D.put(g, 'warm', m, m, false, 0.07); D.put(g, 'star', m, m, false, 0.13); };
 /** Dot on his head; `f`: she looks the other way. `up`: her three feathers, 0 to 1; `white`: so near that she looks no more */
 export function dot(c: G, x: number, y: number, f: 1 | -1, up: readonly number[], big: number, white: boolean, t: number, /** he hangs, and she is under him: her fan goes out to the side, never over him */ under = false) {
   for (let i = 0; i < 3; i++) {
@@ -94,17 +102,17 @@ export function dot(c: G, x: number, y: number, f: 1 | -1, up: readonly number[]
   c.save(); c.translate(x, y + 11); c.scale(f * 0.6, 0.6); if (white) S.put(c, 'dotHid', 0, 0, false, 84 / 264); else wood.dot(c, 0, 0, false); c.restore();
 }
 /** a firefly: a soft light, and no hard dot */
-export const fly = (c: G, x: number, y: number, a: number, /** it sits on her: only a spark, or a hundred lights burn her face out */ sits = 0) => { if (sits < 1) D.put(c, 'warm', x, y, false, 0.24, a * 0.75 * (1 - sits)); D.put(c, 'warm', x, y, false, 0.07, a); D.put(c, 'star', x, y, false, 0.13, a); };
+export const fly = (c: G, x: number, y: number, a: number, /** it sits on her: only a spark, or a hundred lights burn her face out */ sits = 0) => { mini(c, 'fly', 48, (g, m) => { D.put(g, 'warm', m, m, false, 0.24, 0.75); spark(g, m); }, x, y, 1, a * (1 - sits)); if (sits > 0) mini(c, 'spark', 16, spark, x, y, 1, a * sits); };
 /** a light that stands for something: where to go, where she comes; `r`: how big */
-export const lamp = (c: G, x: number, y: number, r: number, a: number) => { D.put(c, 'warm', x, y, false, r * 0.036, a * 0.8); D.put(c, 'star', x, y, false, r * 0.04, a); };
+export const lamp = (c: G, x: number, y: number, r: number, a: number) => { if (r > 12) { D.put(c, 'warm', x, y, false, r * 0.036, a * 0.8); D.put(c, 'star', x, y, false, r * 0.04, a); } else mini(c, r > 5 ? 'lampB' : 'lampA', r > 5 ? 64 : 32, (g, m) => { const q = r > 5 ? 9 : 4.5; D.put(g, 'warm', m, m, false, q * 0.036, 0.8); D.put(g, 'star', m, m, false, q * 0.04); }, x, y, r / (r > 5 ? 9 : 4.5), a); };
 /** HOW LONG YET, round a place: a ring of small lights that go out one after another, from the top round */
 export function ring(c: G, x: number, y: number, rx: number, ry: number, left: number, t: number, a = 1) {
-  const n = Math.max(14, Math.round((rx + ry) / 5)); for (let i = 0; i < n; i++) { const u = Math.max(0, Math.min(1, left * n - i)), w = -Math.PI / 2 + (Math.PI * 2 * i) / n; if (u <= 0) continue; const px = x + Math.cos(w) * rx, py = y + Math.sin(w) * ry; D.put(c, 'warm', px, py, false, 0.13 + 0.012 * Math.sin(t * 5 + i), a * u); D.put(c, 'warm', px, py, false, 0.055, a * u); D.put(c, 'warm', px, py, false, 0.04, a * u); }
+  const n = Math.max(14, Math.round((rx + ry) / 5)); for (let i = 0; i < n; i++) { const u = Math.max(0, Math.min(1, left * n - i)), w = -Math.PI / 2 + (Math.PI * 2 * i) / n; if (u <= 0) continue; const px = x + Math.cos(w) * rx, py = y + Math.sin(w) * ry; mini(c, 'bead', 26, (g, m) => { D.put(g, 'warm', m, m, false, 0.13); D.put(g, 'warm', m, m, false, 0.055); D.put(g, 'warm', m, m, false, 0.04); }, px, py, 1 + 0.09 * Math.sin(t * 5 + i), a * u); }
 }
 /** his own eye, open or shut, as large as it takes to see which (he hangs, so it stands on its head as he does) */
 export function hisEye(c: G, x: number, y: number, w: number, shut: boolean) { const p = wood.MOUNTAIN.part(shut ? 'lid' : 'eye'); if (!p) return; const h = (p.c.height * w) / p.c.width; c.save(); c.translate(x, y); c.rotate(Math.PI); c.drawImage(p.c, -w / 2, -h / 2, w, h); c.restore(); }
 /** a point of light in his sleep, `r` px; `cold`: a place she could hang */
-export const point = (c: G, x: number, y: number, r: number, a: number, cold: boolean) => D.put(c, cold ? 'halo' : 'warm', x, y, false, r * 0.034, Math.min(1, a * 1.35));
+export const point = (c: G, x: number, y: number, r: number, a: number, cold: boolean) => mini(c, cold ? 'cold' : 'dot', 14, (g, m) => D.put(g, cold ? 'halo' : 'warm', m, m, false, 0.073), x, y, (r * 6.53) / 14, a * 1.35, 1.4);
 /** he himself in his sleep: a soft light that comes and goes with his breath; no ring */
 export const asleepHere = (c: G, x: number, y: number, big: number, t: number, a: number) => { D.put(c, 'halo', x, y, false, big * (1.25 + 0.14 * Math.sin(t * 1.9)), a * 0.75); };
 /** a breath of light on its way out from somebody: no line drawn with a compass */
@@ -134,5 +142,5 @@ export function eyelids(c: G, w: number, h: number, shut: number) {
 let night: HTMLCanvasElement | null = null;
 export function lids(c: G, w: number, h: number, t: number) {
   if (!night) { night = document.createElement('canvas'); night.width = 2; night.height = 256; const g = night.getContext('2d'); if (g) { const f = g.createLinearGradient(0, 0, 0, 256); f.addColorStop(0, '#0d0a26'); f.addColorStop(0.6, '#241a4e'); f.addColorStop(1, '#35286a'); g.fillStyle = f; g.fillRect(0, 0, 2, 256); } }
-  c.drawImage(night, 0, 0, w, h); for (let k = 0; k < 9; k++) D.put(c, 'star', ((k * 0.37 + 0.11) % 1) * w, ((k * 0.23 + 0.05) % 0.62) * h, false, 0.2 + 0.09 * (k % 3), 0.35 + 0.25 * Math.sin(t * 0.8 + k * 2.1));
+  c.drawImage(night, 0, 0, w, h); for (let k = 0; k < 9; k++) mini(c, 'star', 32, (g, m) => D.put(g, 'star', m, m, false, 0.4), ((k * 0.37 + 0.11) % 1) * w, ((k * 0.23 + 0.05) % 0.62) * h, 0.5 + 0.22 * (k % 3), 0.35 + 0.25 * Math.sin(t * 0.8 + k * 2.1));
 }

@@ -114,6 +114,9 @@ for n, c in (('plumeGold', (1.0, .86, .46)), ('plumeWhite', (1.04, 1.04, 1.04)))
 add('spread-u', moon(spread, True), -215 * 1.3, -110 * 1.3); s2 = spread.transpose(Image.FLIP_TOP_BOTTOM); add('spread-h', moon(s2, True), -215 * 1.3, -(152 - 110) * 1.3)
 
 if __name__ == '__main__':
+    # (what is only ever seen small is kept small: a big picture shrunk every frame is what a phone pays for)
+    LESS = {'eye': .55, 'half': .55, 'page': .7, 'plumeGold': .55, 'plumeWhite': .55, 'dotHid': .5, 'claw': .8, 'yawn-h': .8, 'yawn-u': .8, 'bed': .75}; full = {n: q[0].size for n, q in parts.items()}
+    for n, k in LESS.items(): im, *r = parts[n]; parts[n] = (im.resize((max(1, round(im.width * k)), max(1, round(im.height * k))), Image.LANCZOS), *r)
     x = y = h = 0; at = {}; WID = 1400
     for n, (im, *_r) in parts.items():
         if x + im.width > WID: x = 0; y += h + 2; h = 0
@@ -121,4 +124,4 @@ if __name__ == '__main__':
     sheet = Image.new('RGBA', (WID, y + h))
     for n, (im, *_r) in parts.items(): sheet.paste(im, at[n])
     sheet.save(os.path.join(R, 'src/assets/w8/monarch.webp'), quality=90, method=6, exact=False)
-    json.dump({n: [*at[n], im.width, im.height, round(px, 2), round(py, 2), im.width, im.height] for n, (im, px, py, s) in parts.items()}, open(os.path.join(R, 'src/assets/w8/monarch.json'), 'w')); print({n: im.size for n, (im, *_r) in parts.items()}, sheet.size)
+    json.dump({n: [*at[n], im.width, im.height, round(px, 2), round(py, 2), *full[n]] for n, (im, px, py, s) in parts.items()}, open(os.path.join(R, 'src/assets/w8/monarch.json'), 'w')); print({n: im.size for n, (im, *_r) in parts.items()}, sheet.size)

@@ -1,4 +1,31 @@
 # 8-10, the Monarch, in paint (DIRECT-62, 12-25, 3:50 PM ET)
+## Second pass, 4:30 PM ET: the lead's three, and her in the story
+**The lead's three**
+1. **His sleep:** the edge he stands on is bright as snow, its foot dark, the trunk behind pale (`round-two-upright.jpg`). Only in 8-10; 8-2 looks as it did.
+2. **Stems** of the hanging flowers go out of the picture at the top. In 8-2 they still end in the air: the same fault, DIRECT-65's to say.
+3. **The words** cover neither her nor her page: they make room under them as she carries him off, and her page flies over them.
+
+**Her in the story** (`story-upright.jpg`, `story-sideways.jpg`, `ending-card-before-and-after.jpg`). The rule, from w8-picks: "only a shadow until 8-10".
+| where | when it is seen | was | is |
+|---|---|---|---|
+| World 8's arrival, her talk before 8-10 | before | the red-eyed bat (the talk: in full light) | a shadow with golden eyes |
+| map, the card "Guardian ahead", beside her name | before and after | the red-eyed bat | her shadow before the moon |
+| the ten in the opening | before | her old shape | her shape, all dark |
+| her talk after 8-10, the fortress wall, the ending's wall | after | the red-eyed bat | herself |
+| the satchel's card | once won | the red-eyed bat | herself |
+| **the ending card** (night-wing-monarch.webp) | after World 10 | a butterfly | **herself, with her page** |
+
+The ending card shows her face, and not a shadow: it comes after World 10, and its words are "She wrote it down". A test (`src/game/monarchSmall.test.ts`) goes through every scene before 8-10 and fails if her face is in one.
+
+**Still the old red-eyed bat:** the old 8-10 fight in the game today (`enemies/monarch-atlas.webp`). It goes when the new 8-10 goes in.
+**Read by no screen, left in:** `w6to10/bosses/monarch-anim.webp` and `.json` (1.4 MB), her three lair pictures (1 MB), `free-monarch` in `guardiansfree.webp`, two frames of her in `story/hd/guard-2.webp`. None of the first five files is loaded by anything. To take the sheet out one word must go from a test that lists it (`artCutin.test.ts`, "bosses"): that is the lead's word to give.
+
+**Gates:** drawcheck on the three painted rounds, both ways up (`8-70,8-71,8-72`): PASS. It failed at first: a hundred big glows shrunk to dots, 204 where 32 are allowed; now 19 at the most. At most 3.5 screens of 7.5. Clipcheck, the whole run: PASS. By touch on the built page, Normal: 6 of 6 rounds won.
+**The full suite:** still running when this was written, 1795 passed, 0 failed so far; its end is told to the lead.
+**Not run:** paintcheck, a phone, sounds by ear, Easy again after this pass. The new pictures are not in the master catalog.
+
+---
+## First pass
 **No person has played it in paint.** The play is DIRECT-65's and frozen: no rule, place or time changed. Her look has the lead's yes from the first stills.
 Page: `python3 tools/testlink/build.py --toy w810p` (the gray one stays `w810`). $0, no Hugging Face.
 
@@ -7,7 +34,7 @@ Page: `python3 tools/testlink/build.py --toy w810p` (the gray one stays `w810`).
 2. **Still drawn by code:** the word bubbles, Dot's chatter bubble, the half-rings of how far she hears (soft light now), and the small music notes. We own no painted note.
 3. **Her yawn's mouth** is the one thing on her that is new: a small dark round with a tongue, made in the script. None of ours fits a bat upside down.
 4. In round two his mountain and giant pictures load though 8-10 shows only his eye and the fur of his lids (it shares 8-2's sheets). The page is 26 MB.
-5. The story's pictures still show her as a butterfly (`story/cards/night-wing-monarch.webp`), and her old boss sheet is the red-eyed bat. Three Monarchs in one game: the lead's to decide.
+5. (Done in the second pass: her in the story.)
 
 ## Whose paint it is
 | piece | from |
