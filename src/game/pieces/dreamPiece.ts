@@ -45,6 +45,8 @@ export class DreamPiece implements StagePiece {
   private met = false;
   /** the ring that has just closed the old world: it runs on past the picture's edge */
   private wash = 0;
+  /** the flower he fell from last, and has stood on nothing since */
+  private fellFrom = -1;
   private from: { x: number; y: number } = { x: 0, y: 0 };
 
   /** (8-10, DIRECT-65) whoever owns this piece may say which flower takes him, now; unset, each does */
@@ -180,11 +182,12 @@ export class DreamPiece implements StagePiece {
         this.falls++; this.dim = 1; this.fresh.setBack();
         this.log.push({ t: host.t, what: 'falls', at: Math.round(p.x) });
         if (this.stood) host.setDown?.(this.stood.x, this.stood.y, p.facing as 1 | -1);
-        else { if (this.doors > 0) { this.doors--; this.set(host, this.world === 'awake' ? 'dream' : 'awake'); } this.hang(host, this.last); host.setDown?.(b[this.last].x, b[this.last].y + DREAM.arm, p.facing as 1 | -1); }
+        // (but let him not wake over nothing again and again: the second time, if there is no ground under that flower on the side he fell on, and there is on the other, he hangs in it on this side: he lets go, and it is under him)
+        else { const f = b[this.last], O = this.world === 'awake' ? 'dream' : 'awake', ground = (w: 'awake' | 'dream') => { const y = under([...this.row.both, ...this.row[w]], f.x, f.y + 40); return y !== null && y < f.y + DREAM.arm + (this.row.deep ?? 640); }; const again = this.fellFrom === this.last; this.fellFrom = this.last; if (this.doors > 0 && (!again || this.world === 'hill' || ground(this.world) || !ground(O))) { this.doors--; this.set(host, this.world === 'awake' ? 'dream' : 'awake'); } this.hang(host, this.last); host.setDown?.(b[this.last].x, b[this.last].y + DREAM.arm, p.facing as 1 | -1); }
       } else if (p.grounded && host.standingOnId >= 0) {
         // (two bodies in from its end, or its middle)
         const q = this.plat(host, host.standingOnId);
-        if (q) this.stood = { x: setBackX(q, p.x), y: q.y };
+        this.fellFrom = -1; if (q) this.stood = { x: setBackX(q, p.x), y: q.y };
       }
     }
     this.moveTapir(dt, host);
@@ -213,6 +216,8 @@ export class DreamPiece implements StagePiece {
       host.frame({ x0: m - half, x1: m + half, y0: p.y - (near ? 330 : 440), y1: p.y + 110, foot: 0.8, wide: 1.6, rate: 1.6 });
       return;
     }
+    // (at the very end: him, it, the door, and who sits in the tree behind it)
+    const E = this.row.doze; if (E && this.room >= 0) { host.frame({ x0: Math.min(p.x - 80, E.eyes[0] - 160), x1: Math.max(E.eyes[0] + 160, p.x + 80), y0: E.y - 480, y1: E.y + 90, foot: 0.72, wide: 1.64, rate: 3 }); return; }
     // (as near as the next step lets it be: he must see where he will land, and no more. ruled 12-24)
     const h = this.hangs, w = h && (this.off > 0 || h.t < 0.4) ? this.to(h.i) : this.world, w1 = w === 'hill' ? 'awake' : w, y = h ? b[h.i].y + 130 : p.y;
     // (its nose goes up, and it goes for the fruit: that is seen, it and he and what is right before him; upright it was off the left edge)
@@ -340,6 +345,8 @@ export class DreamPiece implements StagePiece {
     if (this.scent && (this.scent.t += dt) >= TAPIR.sniffs) { this.eats = this.scent.i; this.scent = null; this.bites = 0; this.log.push({ t: host.t, what: 'tapir eats', at: this.eats }); }
     // (it does not eat for ever: then it looks up, licks, and comes. By one that makes it his step the while runs only as he stands and waits for it: who goes to a flower finds it there)
     if (this.eats !== null) {
+      // (he has fallen far from it, and needs it there: it leaves its fruit and comes)
+      if (!this.licks && this.at!.step && !this.scent && (this.hangs ? this.row.blooms[this.hangs.i].y : p.grounded ? p.y : -Infinity) - this.at!.y > TAPIR.leaves) { this.licks = 0.001; sound.playHeadSnore(0, 0.5); }
       if (this.licks > 0) { if ((this.licks += dt) > TAPIR.licks) { this.gone.add(this.eats); this.log.push({ t: host.t, what: 'tapir comes', at: this.eats }); this.eats = null; this.licks = this.fed = 0; } }
       else if (!this.at!.step || (p.grounded && !this.hangs && Math.abs(p.vx) < 40)) { this.fed += dt; if (this.fed >= TAPIR.eats) { this.licks = 0.001; sound.playHeadSnore(0, 0.5); } }
     } else this.licks = this.fed = 0;
@@ -436,6 +443,7 @@ export class DreamPiece implements StagePiece {
     this.row.blooms.forEach((q, i) => { if (q.x > v.x - 40 && q.x < v.x + v.w + 40 && q.y > v.y - 60 && q.y < v.y + v.h + 320) art.stem(c, q.x, q.y, q.x + (this.hangs?.i === i ? this.hangs.bend * 14 : 0), w); });
     for (const q of all) if (q[3] === undefined && seen(q)) art.bough(c, q, r.trunks ?? [], w);
     if (r.dot && Math.abs(r.dot.x - host.player.x) < 900) art.bough(c, [r.dot.x - 40, r.dot.y - 2, 104], [], w);
+    if (w === 'awake' && r.doze) art.who(c, r.doze.eyes[0], r.doze.y, this.room - TAPIR.looks, TAPIR.eyes);
     this.door(c, w); this.fruit(c, host, w); this.beast(c, host, w);
   }
   /** the flower he has just left shuts, and does not only stop being open */
@@ -589,6 +597,7 @@ export class DreamPiece implements StagePiece {
   private beetle(c: Ctx, host: PieceHost) {
     const q = this.row.blooms.find((o) => o.beetle);
     if (!q || this.world === 'hill') return;
+    if (this.paint()) { art.beetle(c, q.x, q.y, host.t, this.woke); return; }
     const x = q.x + 15, y = q.y - 74, woke = this.woke;
     c.fillStyle = '#c94f3d'; c.beginPath(); c.ellipse(x, y, 13, 19, 0.2, 0, 7); c.fill();
     c.fillStyle = '#2b2228'; c.beginPath(); c.arc(x - 3, y - 19, 8, 0, 7); c.fill(); c.fillRect(x - 1, y - 17, 2, 34);
@@ -598,6 +607,7 @@ export class DreamPiece implements StagePiece {
   /** beside the door, in the dark, once it has made room: two huge orange eyes (8-3's) */
   private eyes(c: Ctx) {
     const D = this.row.doze, s = this.room - TAPIR.looks, u = Math.min(1, s / 0.35, (TAPIR.eyes - s) / 0.3); if (!D || s <= 0 || u <= 0) return;
+    if (this.paint()) return; // (they are in the picture: art.who)
     for (const d of [-62, 62]) { const x = D.eyes[0] + d, y = D.eyes[1]; c.fillStyle = '#ff9a2e'; c.beginPath(); c.ellipse(x, y, 52, 52 * u, 0, 0, 7); c.fill(); c.fillStyle = '#14141c'; c.beginPath(); c.ellipse(x - 12, y + 6 * u, 19, 21 * u, 0, 0, 7); c.fill(); c.fillStyle = '#fff'; c.beginPath(); c.arc(x - 18, y - 4 * u, 5 * u, 0, 7); c.fill(); }
   }
   /** DOT by the first flower, wings folded. He yawns as he takes hold (a breath out of him), and a second later so does she */

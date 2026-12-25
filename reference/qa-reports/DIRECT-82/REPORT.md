@@ -1,4 +1,33 @@
-# 8-2 "Night Blooms", the whole level in gray (DIRECT-65, 12-25, 12:26 PM ET)
+# 8-2 "Night Blooms", the whole level in paint (DIRECT-65, 12-25, 1:54 PM ET)
+**No person has played it.** W8-PITCH-2 played the gray level (5c6d893e3, YES) and the paint up to the mountain (a4fd3bd15: hops YES, paint not yet, for dark patches in the rock; they are gone).
+Toy: `python3 tools/testlink/build.py --toy w82`. The paint: `reference/art/w8-blooms/NOTE.md`. $0.
+
+## Look at
+`the-turn-upright.jpg`, `the-turn-sideways.jpg`, `waking-sideways.jpg` (0.1 s apart) | `the-bridge.jpg` | `the-mountain.jpg` | `the-end.jpg`. (The bright strip at the rock's left edge in the older ones is darker now.)
+
+## New since the gray level
+- **The tree:** two turns went, one new one came. Asleep a mango hangs before the trunk, the tapir's nose goes up, it stays there; awake it lies there, and its back is the bridge to the other side. From the bare stump under it nobody gets across (0 of 54 tries), from its back 49 of 54.
+- **It turns over:** it curls up and lifts him 10 px, then sets him down on the side with ground. Never while he runs.
+- **The mountain:** himself, curled up, from our own story page. Eleven places to climb and his eyelid; 6 to 8 s for the computer's hand.
+- **The door** takes him only after somebody in the tree behind it has opened his eyes, looked at him, and shut them (ART-W6's).
+
+## Found and mended by hands that wander at random
+1. Awake there is no ground under the first flower. Who let go there again and again fell for ever. The second time he is now set back on the side where there is ground.
+2. Fallen far down the tree, he waited in vain: the tapir stayed at the new mango. It leaves the fruit now when he is 700 px below it.
+3. One gap on the mountain was too wide (up to 47 s lost there). One step moved.
+
+## Checked
+- 33 tests of the dream among 81; tsc; generality.
+- The computer's hands: the level 48 of 48, the heart 68 of 68, and 60 of 60 that ran, hopped and let go at random for 15 s first.
+- Length: quick 112 to 124 s, ordinary 121 to 148 s, Easy 134 to 156 s. **The very quickest is up to 8 s under two minutes;** W8-PITCH-2's plays of the longer tree took 165 to 218 s on Normal.
+- By touch: see the last lines.
+- Drawing: at most 6 screens a frame (7.5 allowed), no gradients made in a frame, counted before the bridge, the tree behind the door and the beetle came in.
+
+## Not checked, not in it
+A phone; the full suite; the slow gates; sounds by ear. The pictures are not in the master catalog yet. Still by script: the firefly to find, "Z!" and "!", the rolls of fur he climbs on, the eye that opens. Not in the level: the pink bell with its note, flags, petals, Dot's missing feather, his own yawn.
+
+---
+## Older: the whole level in gray (DIRECT-65, 12-25, 12:26 PM ET)
 **Nobody has played it.** The heart was played by W8-PITCH-2 (a21a376d1, YES); parts 1, 3 and 6 are new, and only my scripts have been through them.
 Toy: `python3 tools/testlink/build.py --toy w82` (it opens the level; "The heart alone" is the old road). Laid in `src/game/direct/level82.ts`. Picture: `the-level-in-gray.jpg`.
 

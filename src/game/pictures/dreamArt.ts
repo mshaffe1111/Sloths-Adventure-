@@ -25,7 +25,7 @@ const pic = (url: string): HTMLImageElement | null => {
 };
 const S = DREAM_SHEET, mod = (a: number, b: number) => ((a % b) + b) % b;
 /** is it all in? */
-export const painted = (): boolean => { const a = S.load(), b = pic(FAR), c = pic(MID); return a && !!b && !!c; };
+export const painted = (): boolean => { const a = S.load(), b = pic(FAR), c = pic(MID), d = HIM_SHEET.load(); return a && d && !!b && !!c; };
 
 /** FROM ONE COLOUR DOWN INTO ANOTHER, made once and stretched: no gradient is made in a frame (tools/perf/limits.json: two at the most) */
 const ramps = new Map<string, HTMLCanvasElement>();
@@ -215,7 +215,8 @@ export function himself(c: G, v: View, t: number, H: { x: number; y: number; k: 
   }
   // the ground, and the cloud before him: where the page he came from ended, his foot and his belly go down into it
   ramp(c, '#7fb08c', '#4f8876', v.x - 40, floor, v.w + 80, 700); for (let x = Math.floor((v.x - 40) / m.w) * m.w; x < v.x + v.w + 40; x += m.w) c.drawImage(m.c, x, floor + m.y, m.w + 0.6, m.h);
-  c.drawImage(f.c, f.c.width * 0.52, 0, f.c.width * 0.48, f.c.height * 0.9, H.x + 112 * H.k, H.y + 201 * H.k, f.w * 0.48, floor - H.y - 201 * H.k + 6);
+  // (and its end runs out where the same bank begins again)
+  const cy = H.y + 201 * H.k, ch = floor - cy + 6, cx = H.x + 112 * H.k; c.drawImage(f.c, f.c.width * 0.52, 0, f.c.width * 0.48, f.c.height * 0.9, cx, cy, f.w * 0.48, ch); c.drawImage(f.c, 0, 0, f.c.width * 0.055, f.c.height * 0.9, cx + f.w * 0.48 - 1, cy, f.w * 0.055, ch);
   return true;
 }
 /** a place on him where a foot holds: a soft roll of his own fur, light on top; or of the cloud. Never a row of points: those are thorns */
@@ -225,4 +226,12 @@ export function roll(c: G, x: number, y: number, w: number, of: 'fur' | 'cloud')
   for (let k = 0; k < n; k++) { const a = x + w - k * u; c.quadraticCurveTo(a + 1, y + d + 4 * ((k * 7) % 3), a - u / 2, y + d - 2 + 4 * ((k * 5) % 3)); c.quadraticCurveTo(a - u - 1, y + d + 3, a - u, y + 9); }
   c.closePath(); c.fillStyle = of === 'fur' ? '#c98d54' : '#f7faea'; c.fill(); c.lineWidth = 4; c.lineJoin = 'round'; c.strokeStyle = of === 'fur' ? '#5c341e' : 'rgba(96, 142, 120, 0.75)'; c.stroke();
   c.lineWidth = 6; c.lineCap = 'round'; c.strokeStyle = of === 'fur' ? '#f3cf9c' : '#ffffff'; c.beginPath(); c.moveTo(x + 14, y + 5); c.lineTo(x + w - 14, y + 5); c.stroke();
+}
+
+/** the last sleeper on his stem (ART-W6): the bubble at his nose grows and shrinks; or he is awake, and glad */
+export const beetle = (c: G, x: number, y: number, t: number, up: boolean) => HIM_SHEET.put(c, up ? 'beetleUp' : t % 2 < 1 ? 'beetle1' : 'beetle2', x, y);
+/** THE OLD TREE BEHIND THE DOOR, and in its fork somebody big and soft (ART-W6; 8-3 is about him). He is there from the start, asleep: one more crown. `s`: how long ago he heard somebody (s), `long`: he looks so long in all */
+export function who(c: G, x: number, ground: number, s: number, long: number) {
+  const u = Math.min(s, long - s), k = u <= 0 ? 0 : u < 0.2 ? 1 : u < 0.42 ? 2 : 3;
+  HIM_SHEET.put(c, 'who', x, ground); HIM_SHEET.put(c, (['eyes0', 'eyes1', 'eyes2', 'eyes3'] as const)[k], x, ground);
 }

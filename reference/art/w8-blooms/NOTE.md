@@ -21,3 +21,5 @@ To make it again: `python3 still.py <repo> <level82Layout's row as json> <folder
 
 ## The mountain (12-25)
 `giant.py`: himself asleep, from the story page we own (`story/hd/pokey-3.webp`, the curled-up one, 295 x 275), grown 4.4 times: his outline 7 px of the world, the grain between his hands painted over, his cut lower right behind a bank of World 8's cloud. `src/assets/w8/giant.webp` (1760 x 1750, 0.1 MB). The rolls of fur he climbs on and the eye that opens are drawn by script. Pictures: `reference/qa-reports/DIRECT-82/the-mountain.jpg`.
+
+Besides in `giant.webp` (now 1760 x 3132, 0.2 MB): the beetle and who sits in the tree behind the door, ART-W6's, 209d8293c, `reference/art/w8-small/`.

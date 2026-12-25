@@ -1,7 +1,7 @@
 /** 8-2's road as a hand walks it that knows it (DIRECT-59's hand8.mjs, carried on; DIRECT-65): for its test and for tools/testlink/dreamplay.mts. Where he runs and where he flicks: how a player answers, not what the rule says */
 import { chairToy } from './direct/chairsToy.ts';
 import { DREAM_TOY, dreamLayout, type DreamWay } from './direct/dreamHarness.ts';
-import { FIRST, level82Layout, SECOND } from './direct/level82.ts';
+import { FIRST, level82Layout, SECOND, LEDGE } from './direct/level82.ts';
 import type { DreamPiece } from './pieces/dreamPiece.ts';
 import { TAPIR, type Bough } from './dream.ts';
 import type { Pad } from './realPlay.ts';
@@ -48,6 +48,8 @@ export function thumbs(s: DreamSees, h: DreamHand): Does | null {
   if (s.world === 'awake' && s.x > 2175 && s.x < 2345 && Math.abs((s.tapir ?? 0) - 2440) < 120) return walk(s, 2150, 'low', true); // (it lies in the trunk: he dreams)
   if (s.world === 'awake' && s.x > 2275 && s.x < 2605 && s.y < 1700) return { way: 1, flicks: 0 }; // (through the trunk)
   if (s.world === 'awake' && s.x > 3700 && s.x < 3960 && s.y < 1600) return walk(s, 3720, 'low', true); // (back up from under the wrong flower)
+  // (on the stump before it, and it lies elsewhere: the flower over it calls him, and brings it)
+  if (s.world === 'awake' && s.x > 4745 && s.x < 5060 && s.y > 1700 && Math.abs((s.tapir ?? 4870) - 4870) > 200) return walk(s, 4890, 'low', true);
   // (awake at the ledge with no flower by it, and no step there: he dreams again)
   if (s.world === 'awake' && s.x > 5420 && s.x < 6250 && s.y > 1410 && Math.abs((s.tapir ?? 6155) - 6155) > 80) return walk(s, 5790, 'low', true);
   if (s.x > 6440) {
@@ -106,7 +108,7 @@ const T82 = { first: FIRST.dx, foot: 6645 + FIRST.dx, top: 7340 + FIRST.dx };
 export function thumbs82(s: DreamSees, h: DreamHand): Does | null {
   const at = (dx: number, dy: number): DreamSees => ({ ...s, x: s.x - dx, y: s.y - dy, tapir: s.tapir === undefined ? undefined : s.tapir - dx, ground: s.ground?.map((q) => [q[0] - dx, q[1] - dy, q[2]] as const), boughs: s.boughs?.map((q) => [q[0] - dx, q[1] - dy, q[2]] as const), blooms: s.blooms?.map((q) => ({ x: q.x - dx, y: q.y - dy })) });
   if (s.x < T82.first + 660 && s.world === 'awake') return s.x > T82.first + 510 ? { way: 1, flicks: 1 } : s.x > T82.first + 60 ? { way: 1, flicks: 0 } : strolls(s);
-  if (s.x >= T82.foot && s.x < T82.top - 5 && s.y < 440 + FIRST.dy) { if (s.world === 'awake' && s.y < SECOND.dy + 400 + 130 && s.x > T82.foot + 440) return walk(s, T82.top + 200, 'high'); return climbs(s); }
+  if (s.x >= T82.foot && s.x < T82.top - 5 && s.y < 440 + FIRST.dy) { if (s.world === 'awake' && ((s.y < SECOND.dy + 400 + 130 && s.x > T82.foot + 440) || (Math.abs(s.y - LEDGE[1]) < 10 && s.x < LEDGE[0] + 180))) return walk(s, T82.top + 200, 'high'); return climbs(s); }
   const P = s.x < T82.foot ? FIRST : SECOND, q = thumbs(at(P.dx, P.dy - 900), h); return q?.to ? { ...q, to: [q.to[0] + P.dx, q.to[1] + P.dx] } : q;
 }
 /** in the air: on as he set off, and back if he is past where he meant to land */

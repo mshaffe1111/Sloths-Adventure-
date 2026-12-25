@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { count, DREAM, letGo, petals, TAPIR, under } from './dream.ts';
 import { dreamWalk } from './dreamPlays.ts';
-import { level82Layout } from './direct/level82.ts';
+import { BRIDGE_AT, FIRST, LEDGE, level82Layout, SECOND } from './direct/level82.ts';
 import { chairToy } from './direct/chairsToy.ts';
 import { DREAM_TOY, dreamLayout, type DreamWay } from './direct/dreamHarness.ts';
 import type { DreamPiece } from './pieces/dreamPiece.ts';
@@ -330,7 +330,9 @@ test('8-2 whole, by a hand that knows it: two minutes, a little more or less; up
     const q = dreamWalk({ late: 0.15, off: 10, fork, past, seed: 77 }, 'normal', 260, 'level');
     assert.ok(q.won && q.t > 112 && q.t < 150, `${fork}: ${q.won} ${q.t.toFixed(0)}`); assert.equal(q.finds, fork === 'find' ? 1 : 0);
     const B = level().h.row.blooms, first = q.log.findIndex((o) => o.what === 'awake' && B[o.at]?.y < B[7].y - 300), up = q.log.slice(first).filter((o) => o.what === 'awake').slice(0, 4).map((o) => o.at);
-    for (const i of up) { const lies = q.log.find((o, k) => o.what === 'tapir lies' && q.log[k + 1]?.what === 'awake' && q.log[k + 1].at === i)!; assert.ok(Math.abs(lies.at - B[i].x) < 60, `at flower ${i} it lies ${lies.at - B[i].x} px off`); }
+    for (const i of up.slice(0, 2)) { const lies = q.log.find((o, k) => o.what === 'tapir lies' && q.log[k + 1]?.what === 'awake' && q.log[k + 1].at === i)!; assert.ok(Math.abs(lies.at - B[i].x) < 60, `at flower ${i} it lies ${lies.at - B[i].x} px off`); }
+    // (and the last time not under him but where its fruit hung, before the trunk: between him and the way on)
+    const over = q.log.find((o) => o.what === 'tapir lies' && Math.abs(o.at - (BRIDGE_AT[0] + 145)) < 30); assert.ok(over && q.log.some((o) => o.what === 'tapir smells' && o.at === 6 && o.t < over.t), 'it did not lie down where its fruit was');
   }
   assert.ok(dreamWalk({ late: 0.5, off: 30, loose: true, seed: 77 }, 'easy', 300, 'level').won);
 });
@@ -357,4 +359,33 @@ test('set off as it rolls, he always has ground under him: at every place it can
     }
   }
   assert.ok(n >= 12, `${n} places tried`);
+});
+test('the bridge: over its back he gets to the other side of the tree, and from the bare stump of a branch he does not; from there he gets back up to where he woke', () => {
+  const t = level(), W = t.h as unknown as { set(host: unknown, w: string): void; free: number }, [bx, by, bw] = BRIDGE_AT, top = SECOND.dy + 400, tries = (tapir: boolean, x: number, y: number, right: boolean, at: number) => {
+    let n = 0, all = 0;
+    for (const from of [0, 20, 40]) for (const next of [8, 11, 14, 17]) {
+      t.h.hangs = null; t.h.doors = 9; Object.assign(t.h.tapir!, tapir ? { x: bx + bw / 2, y: by, vx: 0, vy: 0 } : { x: 3000, y: 4000 }); W.set(t.sim.e, 'awake'); t.sim.stand(right ? x - from : x + from, y); W.free = 9;
+      for (let i = 0; i < 60 && !(i > 8 && (t.sim.p.grounded || t.h.hangs)); i++) t.sim.frame({ right, left: !right && t.sim.p.x > LEDGE[0] + 110, press: i === 1 || i === 1 + next, jump: (i >= 1 && i < 9) || (i >= 1 + next && i < 10 + next) });
+      all++; if (t.h.hangs ? !right /* (or the flower over it has him) */ : t.sim.p.grounded && Math.abs(t.sim.p.y - at) < 4) n++;
+    }
+    return n / all;
+  };
+  assert.equal(tries(false, bx + bw - 5, by, true, top), 0, 'the way on is there without it');
+  assert.ok(tries(true, bx + bw / 2 + 70, by - TAPIR.h, true, top) > 0.8);
+  assert.ok(tries(false, bx + 60, by, false, LEDGE[1]) > 0.8, 'he sits on the stump for ever');
+});
+test('who has fallen back down the tree does not wait for it in vain: it leaves its fruit up there and comes; by the fruit itself it stays', () => {
+  const t = level(), F = t.h.row.fruits!, i = F.findIndex((f) => Math.abs(f.x - BRIDGE_AT[0] - 145) < 2), W = t.h as unknown as { set(host: unknown, w: string): void; met: boolean }, low = t.h.row.blooms.findIndex((q) => Math.abs(q.x - (6942 + FIRST.dx)) < 30 && q.y > F[i].y + 900);
+  W.met = true; t.h.doors = 9; W.set(t.sim.e, 'dream'); t.sim.stand(F[i].x, F[i].y); t.h.eats = i; Object.assign(t.h.tapir!, { x: F[i].x - 92, y: F[i].y + 84 });
+  const near = t.h.row.blooms.findIndex((q) => q.x === 6938 + FIRST.dx && Math.abs(q.y - F[i].y) < 260); t.h.hangs = { i: near, t: 0, bend: 0 }; for (let k = 0; k < 10; k++) { t.run(0.3); t.h.hangs!.t = 0; t.h.off = 0; } assert.equal(t.h.eats, i);
+  t.h.hangs = { i: low, t: 0, bend: 0 }; for (let k = 0; k < 10; k++) { t.run(0.3); t.h.hangs!.t = 0; t.h.off = 0; } assert.ok(t.h.eats === null && Math.abs(t.h.tapir!.y - t.h.row.blooms[low].y) < 500, `it is still up there: ${t.h.tapir!.y} ${t.h.row.blooms[low].y}`);
+});
+test('set back, he is never made to wake over nothing for ever: at every flower, letting go again and again, he is on his feet in the end', () => {
+  const n = level().h.row.blooms.length;
+  for (let i = 0; i < n; i++) for (const w of ['awake', 'dream'] as const) {
+    const t = level(), W = t.h as unknown as { set(host: unknown, w: string): void; last: number; stood: unknown }; if (t.h.row.blooms[i].beetle) continue;
+    t.h.doors = 5; W.set(t.sim.e, w); W.last = i; W.stood = null; t.h.hangs = { i, t: 0, bend: 0 }; let feet = false;
+    for (let k = 0; k < 30 * 14 && !feet; k++) { t.sim.frame({}); feet = t.sim.p.grounded && !t.h.hangs; }
+    assert.ok(feet, `flower ${i}, ${w}: he falls for ever (${t.h.falls} falls)`);
+  }
 });
