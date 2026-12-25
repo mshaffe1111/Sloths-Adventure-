@@ -98,7 +98,7 @@ function climbs(s: DreamSees): Does | null {
 function strolls(s: DreamSees): Does | null {
   const G = s.ground ?? [], me = G.find((q) => s.x > q[0] - 24 && s.x < q[0] + q[2] + 24 && Math.abs(q[1] - s.y) < 10); if (!me) return null;
   const q = G.filter((o) => o !== me && o[0] + o[2] > s.x + 60 && Math.abs(me[1] - o[1]) < 170 && (me[1] > o[1] || o[0] > me[0] + me[2] - 40) && o[0] - s.x < 700).sort((a, b) => a[0] - b[0])[0]; if (!q) { // (he has fallen beside the last one: back to it)
-    const b = G.filter((o) => me[1] - o[1] > 45 && me[1] - o[1] < 180).sort((a, c) => Math.abs(a[0] + a[2] / 2 - s.x) - Math.abs(c[0] + c[2] / 2 - s.x))[0]; if (!b) return { way: 1, flicks: 0 };
+    const b = G.filter((o) => me[1] - o[1] > 45 && me[1] - o[1] < 150).sort((a, c) => Math.abs(a[0] + a[2] / 2 - s.x) - Math.abs(c[0] + c[2] / 2 - s.x))[0]; if (!b) return { way: 1, flicks: 0 };
     const d = b[0] + b[2] / 2 - s.x, off = Math.max(b[0] - s.x, s.x - b[0] - b[2], 0); return { way: Math.abs(d) < 12 ? 0 : d > 0 ? 1 : -1, to: [b[0], b[0] + b[2]], flicks: off < 62 ? 2 : 0 };
   }
   const gap = q[0] - s.x, up = me[1] - q[1], end = me[0] + me[2] - s.x; return { way: 1, to: [q[0], q[0] + q[2]], flicks: gap < 95 || end < 40 ? (up > 88 || gap > 150 ? 2 : 1) : 0 };

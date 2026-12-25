@@ -140,6 +140,11 @@ test('up on his own eyelid it opens, and he is awake by the door; the door is no
   t.run(4);
   assert.ok(world() === 'awake' && exit() === door && t.sim.p.grounded, `${t.h.world} ${exit()}`);
 });
+test('before the first flower: whoever falls has a bough an easy double jump over him, and is up again soon', () => {
+  const list = level82Layout('normal').beats[0].dreams!.awake.filter((q) => q[0] + q[2] <= FIRST.dx + 600), floors = list.filter((q) => (q[3] ?? 0) > 500).slice(0, -1), boughs = list.filter((q) => !q[3]);
+  assert.equal(floors.length, 4); for (const f of floors) assert.ok(boughs.some((q) => q[0] < f[0] + f[2] && q[0] + q[2] > f[0] && f[1] - q[1] <= 135), `from the floor at ${f[1]} nothing is within an easy double jump`);
+  for (const x of [2480, 2600, 2740]) { let put = false; const q = dreamWalk({ late: 0.5, off: 30, loose: true, seed: 9 }, 'normal', 15, 'level', (_t, _H, p) => { if (!put) { put = true; Object.assign(p, { x, y: floors[3][1] }); } }); assert.ok(q.log.some((o) => o.what === 'hangs awake' && o.at === 0), `from ${x} he is not at the flower in 15 s`); }
+});
 test('who misses his eyelid from the last step lands halfway down, and gets up again from there', () => {
   const B = toy('hill').h.row.hill!.boughs, last = B[B.length - 1], arm = B[9], next = B[7], end = last[0] + last[2];
   // (runs off its edge; or flicks once, too soon)
