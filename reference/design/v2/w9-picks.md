@@ -1,11 +1,23 @@
 # World 9: what we build (the lead's choice, Fri 12-25, from Matt's nine games and four pitches)
 
 Matt, 12-25, 12:51 PM: "Give me 3 options, and then you can design the levels." His nine games: `w9-choice/matt-picks.txt`. The ground: `w9-ground.md`, the engine: `w9-pieces.md` (both on t-w7-scout).
-The pitches: 1 the game (t-read-1 5749fda62), 2 the player (t-w8-pitch-2 ad1c3d27d), 3 the story (t-w8-pitch-1 9b180fbac), 4 the surprise (t-w6-scout c42df4dd9). **Where this page and a pitch differ, this page wins.** Nothing is played. A hard read by SCOUT-W7 follows; what it changes is written at the bottom.
+The pitches: 1 the game (t-read-1 5749fda62), 2 the player (t-w8-pitch-2 ad1c3d27d), 3 the story (t-w8-pitch-1 9b180fbac), 4 the surprise (t-w6-scout c42df4dd9). **Where this page and a pitch differ, this page wins.** Nothing is played. **Version 2, 2:55 PM: SCOUT-W7's hard read (t-w7-scout e8e6d1f50, w9-hard-read.md) is worked in; the section CORRECTED below wins over the level texts.**
 
 ## The line under all nine
 **Somebody up there does what I do.** Nobody ever says it. Badly in 9-2 (his smoke rings, after Pokey's round holes), in rhythm in 9-4 (the coals come in the order of Pokey's last flips), hop for hop in 9-8. And for the thumb: **what comes at me plays by my rules, so I can use it.**
 World 9 has to make a child laugh out loud. Heat costs time, lava costs a heart. No gauge, no drawn thumb, ring, arrow or line of flight.
+
+## CORRECTED after the hard read (wins over the texts below)
+- **9-5: the boulder HUNTS.** Always the step nearest to him, one hop for every two of his. It flips what it lands on. **He may jump on it from the first meeting: black and still for three of his hops.** (Counted with a model: a boulder that goes his own way leaves him never more than two black steps, and can never reach a step he can't.) Every wall that is laid is run through `w9-hard-read/steps.py` first. When red's second is over the step sinks and he drops one step. It stays an enemy he outwits: at the end a stone gone cold, and he sits down on it. Waits for nobody.
+- **9-2: some storeys are too HIGH to knock** (135 he can, from 210 he can't: `ceilingStone.ts`). Only the heat of two holes in one line throws him there. So he looks up and decides: a high one coming, line them up and risk a fall of two; low ones, side by side. Somebody up there copies the PUFF out of his hole, not the hole.
+- **9-9: he can always take a thing out again, and the door shuts.** Every order is allowed, nobody is locked out. On the cushion, in a glass: a twig with one green leaf. With something in his hands a tap puts it down; with empty hands the same tap knocks.
+- **9-1: the stick wears down.** It gets shorter, bounces lower, smokes. A whole new one only from a tree he grew. The question is: plant here, or three more bounces? The hot stretch is wider than 313 (no leaf there).
+- **9-3: first half real branches**, black bark, **and the fork: from the top he hops to the higher branch, from below he drops to the lower.** The insects are the second half, tickled, never burnt. The first sketch is the first half. At the end he HOLDS the pot up under the small flame that drops: 9-10 needs that. Way over the lava wider than 700, or a low roof. He does not look back here.
+- **9-4: no dance.** Instead he hops twice for nothing, and TWO coals come: he copies me. The lamp a coal lights stands behind him, tall, and shines forward over him onto the next road. Of the six slow coals the last three come down beside him, left or right, so he walks to them.
+- **9-6: the humps are there to see, each in its place;** he walks to the one he wants. Ledge 250 or higher, measured on Easy with the lip.
+- **9-7: one mouth, far right. Out blows LEFT, in draws RIGHT.** He pulls as he likes; his landing is not the next pull. Gaps wider than 700. From the last tree he sees the whole day; the end is the same mouth, IN.
+- **9-8: the way folds upward, always;** 1.5 s behind on level ground is out of the picture. The last knot HOLDS him, his thumb kept down. The sketch asks only whether one lantern and one gate are fun; the drawing of Dot comes later.
+- Over all: "what comes at me is good for me" stays in 9-4 (a gift), 9-6 (giving), 9-8 (a partner), nowhere else. "He does what I do" is protected where the thumb causes it: the puff, the two coals, the spark. The look in 9-5 and the cloud in 9-6 go first if anything must go.
 
 ## The nine
 **9-1 PEPPER AIR (DuckTales). "On my stick, nothing's hot!"** From 4, with 1's bellies.
@@ -67,5 +79,5 @@ World 9 has to make a child laugh out loud. Heat costs time, lava costs a heart.
 Tapping back is playing: 9-4. The pot: 9-1, 9-3. Water hisses: 9-1, 9-3. Standing still is safe: 9-4, and the end of 9-8. High and low with a shadow: 9-4. Crust: 9-3 (holds once), 9-5 (flips). Empty hands: 9-9.
 
 ## The gray sketches: who waits for what
-Heat and shade: ENG-W7DIG. Fire along a line: 9-4 builds it (9-3 waits, needs the underside). The one behind him: 9-8 builds it (9-5 waits, step to step). Crust: 9-5 builds it (9-9 waits).
+Heat and shade: ENG-W7DIG. Fire along a line: 9-4 builds it (9-3 waits, needs the underside). The one behind him: 9-8 builds it (nobody waits). Crust: 9-5 builds it (9-9 waits).
 A sketch is 60 to 90 seconds of plain gray, on a toy page of its own, both ways up, and answers ONE question: is the turn found, and is it fun?
