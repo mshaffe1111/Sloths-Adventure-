@@ -42,8 +42,12 @@ const play = ([who, seed]) => {
   };
   const was = e.update.bind(e);
   // (how much of the time what follows him is in the picture)
-  const V98 = window.__view = { n: 0, out: 0, run: 0, worst: 0 };
-  const look = () => { const z = e.pieces.find((k) => k.kind === 'behindHim')?.it.it, c = e.camera; if (!z) { V98.run = 0; return; } V98.n++; const y = z.y - 20; if (y < c.y || y > c.y + c.viewportHeight || z.x < c.x || z.x > c.x + c.viewportWidth) { V98.out++; V98.worst = Math.max(V98.worst, ++V98.run); } else V98.run = 0; };
+  const V98 = window.__view = { n: 0, out: 0, run: 0, worst: 0, lights: 0, dark: [] };
+  const look = () => { const z = e.pieces.find((k) => k.kind === 'behindHim')?.it.it, c = e.camera; if (!z) { V98.run = 0; return; } V98.n++; const y = z.y - 20;
+    // (the moment it lights something: it and the lantern, both in the picture?)
+    const Q = e.pieces.find((k) => k.kind === 'behindHim'), seen = (a, b) => a > c.x && a < c.x + c.viewportWidth && b > c.y && b < c.y + c.viewportHeight;
+    while (V98.lights < Q.told.length) { const w = Q.told[V98.lights++]; if (w.what === 'lights') { const l = Q.row.lanterns[w.n]; if (!seen(z.x, y) || !seen(l.x, l.y)) V98.dark.push(`${w.t.toFixed(1)} s lantern ${w.n}: it ${seen(z.x, y) ? 'seen' : 'NOT SEEN'}, the lantern ${seen(l.x, l.y) ? 'seen' : 'NOT SEEN'} (${Math.round(l.y - c.y)} of ${Math.round(c.viewportHeight)})`); } }
+    if (y < c.y || y > c.y + c.viewportHeight || z.x < c.x || z.x > c.x + c.viewportWidth) { V98.out++; V98.worst = Math.max(V98.worst, ++V98.run); } else V98.run = 0; };
   e.update = (dt) => { was(dt); look(); if (!document.querySelector('.ft-over')) { try { act(h.pad()); } catch (q) { window.__cry = String(q?.stack ?? q).slice(0, 500); e.update = was; } } };
 };
 await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].map(async ([name, width, height]) => {
@@ -66,7 +70,7 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].map(async ([na
   const t0 = Date.now(); let q, next = 0;
   for (;;) { q = await S(); if (q.done || q.cry || Date.now() - t0 > 1000 * Number(process.env.SECS ?? 150)) break; if (Number(every) && q.t >= next) { await shot(q.t.toFixed(1).padStart(4, '0')); next = q.t + Number(every); } await page.waitForTimeout(Number(every) ? 15 : 60); }
   if (q.cry || !q.done) bad++;
-  console.log(`${name} ${set} ${who} ${seed}: ${q.done ? 'AT THE DOOR' : `NOT THERE (step ${q.n}, ${q.x}, ${q.y}) ${q.cry ?? ''}`} ${q.t.toFixed(1)} s, ${q.count}; view ${q.view.w} by ${q.view.h}${q.view.n ? `, it is out of the picture ${((100 * q.view.out) / q.view.n).toFixed(1)}% of the time, at most ${q.view.worst} steps on end` : ''}\n  ${q.told.map((w) => `${w.t.toFixed(1)} ${w.what}${w.n ?? ''}${w.x ? ` (${w.x},${w.y})` : ''}`).join(', ')}`);
+  console.log(`${name} ${set} ${who} ${seed}: ${q.done ? 'AT THE DOOR' : `NOT THERE (step ${q.n}, ${q.x}, ${q.y}) ${q.cry ?? ''}`} ${q.t.toFixed(1)} s, ${q.count}; view ${q.view.w} by ${q.view.h}${q.view.n ? `, it is out of the picture ${((100 * q.view.out) / q.view.n).toFixed(1)}% of the time, at most ${q.view.worst} steps on end; it lights something out of the picture: ${q.view.dark.length ? q.view.dark.join('; ') : 'never'}` : ''}\n  ${q.told.map((w) => `${w.t.toFixed(1)} ${w.what}${w.n ?? ''}${w.x ? ` (${w.x},${w.y})` : ''}`).join(', ')}`);
 }));
 await browser.close(); srv.close();
 process.exit(bad ? 1 : 0);
