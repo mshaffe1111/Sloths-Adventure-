@@ -1,4 +1,4 @@
-# World 9, gray sketches read cold (SCOUT-W7, Fri 12-25): 9-5, 9-7 (3:45 to 4:00 PM), 9-6, 9-8, 9-4
+# World 9, gray sketches read cold (SCOUT-W7, Fri 12-25): 9-5, 9-7 (3:45 to 4:00 PM), 9-6, 9-8, 9-4, 9-1
 **How I played:** the built toy pages in a browser at phone size, with real finger touches on the glass, 9-5 at f91c96042 and 9-7 at f2f5bf99d, each once upright on Normal and once sideways on Easy, to the end.
 **What that can't tell you:** I stop the clock between moves and look at still pictures, so I had all the time in the world to think. Whether 0.75 s a beat is too fast is not in here. I heard no sound. I drew 9-5's walls, and where I used my tool's best way I say so. Of 9-7 I had seen the builder's commit text by accident, so I half knew that the breath bends the tree. "Laugh" and "stop" are mine, not a child's.
 
@@ -100,3 +100,29 @@
 - **Still on my mind:** who is it? They're shy, not angry, I knew that by the door. And: did that little coal want to be in the bowl?
 
 **What this can't tell you:** clock stopped between moves, no sound, so nothing about whether 1 s of glow is enough. I knew the World 9 list, and I steered the dodging sideways with a small helper that hops and ducks on time, so "easy" is not in here either. I was hit twice upright, both times my own hand. Upright 118 s, 36 of them at the slow coal. No page errors.
+
+## 9-1 Pepper Air, painted, at 31e513d15 (Fri 12-25, 4:50 to 5:00 PM; upright Normal, then sideways Easy, both to the door)
+**Is there somebody in it I grow fond of?** Yes: the jaguars. They lie on their backs in the heat, paws up, two of them nose to nose. I bounce on their bellies, the belly gives, and I fly. There are ten of them, and they carry me through the whole level.
+
+**What does the level do about it? Nothing yet.** I stood beside one, nudged it, waited. It never looked at me. And then the picture that stays with me: I let go in the dark soil, my stick grows into a tree, the first shade in this burnt land. Two steps away lies a jaguar in the sun, its head toward the tree. I waited 9 seconds. It stayed where it was. (`91-the-tree-and-the-jaguar.jpg`)
+
+**The answer is already lying there; it only has to move:**
+- **Whoever gets a tree beside it comes into the shade,** rolls over, sleeps. If I don't plant one, it stays where it is.
+- **At the end** I sit in a cool pool with my tree beside me, and the last jaguar lies one step above, in the heat, in the same picture. (`91-the-pool-and-the-last-jaguar.jpg`) Let it slide in with me. Then the others look over the edge. Then the door.
+
+**Worst first**
+1. **That.** Everything else is small beside it.
+2. **The bounce doesn't come if I start it while he is fanning himself.** I flicked up, left my thumb there as the words told me, and nothing happened, for over ten seconds: he fanned, got up, grew hot, fanned again. Only a new flick did it. A child who does exactly what it's told is stuck there. Let the thumb count as soon as he is up again.
+3. **He walks and falls through the jaguars.** I walked past in front of them as if they were painted on the wall, and when I came down on head or shoulder I landed on the ground in front of the body. (`91-walks-through-them.jpg`) Only the middle of the belly carries. Make it wider, and let him climb over them.
+4. **The wide hot field: I was put back three times,** because the stick broke halfway and without it I can't get across on foot. Upright it has seven bounces, sideways on Easy nine. That it's used up I saw only afterwards; it needs to be visible on the stick (it gets shorter, the leaves fall). After the third time a tree stood on the first dark patch, and I didn't know who had planted it.
+5. **The higher bounce:** upright on Normal nobody told me; I stood at the first wall and bounced against it for six bounces, then found it by trying. Sideways on Easy it says "Pull down. Higher!" at that place. I don't know whether the words are missing on Normal or I was too quick for them.
+6. **At the second wall, upright,** I didn't see that dark soil means: let go here. I let go because I was out of ideas. The tree was a surprise, a wonderful one. On the first patch I could already have learned it, but I bounced straight over it.
+7. **At the end, upright, the tree hides half the words on the door** ("...ch the door!").
+- **Laughed:** at the first jaguar, simply because of how it lies there. When the belly gives. And the white teapot at the pool that goes flying when I land.
+- **Loved most:** the stick becomes a tree. And the last run, belly, belly, belly, belly, downhill, each one with petals over it. That's the best stretch in the five levels I've played, and it's what the whole level should feel like.
+- **Wanted to do and couldn't:** give a jaguar shade. Take one along to the pool.
+- **Wanted to stop:** on the wide hot field, the third time.
+- **The painting:** the pink sky, the smoke, the black stone, the red flowers: a place, not a backdrop. Pokey is easy to see everywhere, even when he's red.
+- **Something new, place by place?** The stick: yes. Higher: yes. Bellies: yes. The stick runs out: yes. Plant it: yes, the best. Bellies as stairs: yes. Bellies downhill: the same, but as a reward, and right.
+
+**What this can't tell you:** clock stopped between moves, no sound. I knew from the World 9 list that it's the DuckTales one, so I expected bouncing on a stick. From the second field on I steered with a small helper and read from the level's list where the bellies lie, so "how hard is it to hit them" is not in here. Upright 140 s with three times put back, sideways 98 s. No page errors.
