@@ -283,3 +283,14 @@ Code: ed5e7d5b7595891a3d62c8b0225e4dcdd998bf65, one commit on World 7's base fa6
 **First thing next time (REPORTED by DIRECT-58, not checked by me yet):** w7SlideArt.ts:376, `P(v, X, CAVE_ROOF, farZ)![0]` throws in the slide's last frames: the far point is at most 4 m past the end, he runs on to 12.2 m past it, so from about 7.9 m on it lies behind the camera, P gives null, and the rest of that frame is not drawn (plain dark). Likely in today's 7-4 too: play that first, then skip the rock where there is none left, and hold the frames before it to the pixel.
 
 **The slide's price (REPORTED by ENG-LIGHT, 12-23, 10:36 PM ET; not checked by me; no change before the lead's word):** in the new 7-4 (73d19fe7e, walked beside 4-3, bar 1.2) the slide is the level's dearest stretch, up to 2.2 upright and 2.4 sideways over 2 s; the whole level 1.36 and 1.00. drawSlide's own drawImage calls, 794 to 846 a frame upright and 735 sideways, are 22 of about 36 ms upright and 31 of 47 sideways; its two full-screen fills 2.7 to 2.9; walls and props 4 to 9. Places: steps 1,750, 1,930, 2,050. Stills: 3b6b4582ff2f62e08ded821da76857d04980aa2a, reference/qa-reports/ENG-LIGHT/w7/. Today's 7-4 draws the same slide and has not been walked. Any cure is held to the pixel, like the dark frames above.
+
+## 12-25: 9-8, Pell's Thread, in gray (written 3:42 PM ET)
+Code: 3991553d817056b2482dff9d73cf3803dcc71833 (two commits on main f4ea3b3b5d). Take that, not this branch's head. Page: `python3 tools/testlink/build.py --toy w98`; the switch starts at any of its five parts.
+A tower that folds upward. The thread lies where he went; the spark burns along it 1.5 s later, hop for hop. A lantern on his way; one behind him; one at a dead end, so he meets the spark and hops it; two for one gate; the last knot, held.
+
+- **Played (CHECKED), one finger on the built page, both ways up:** plays.txt in w98-1225/. Headless: three hands, both settings, eight seeds each, all to the end (behindHimPlay.test.ts).
+- **Every hand knows the way.** None of them shows that a child FINDS the turn.
+- **Tests:** 12 of 12 (behindHim, behindHimPlay, pieceSounds) on the last commit; copyHand 15 of 15 and the two World 5 chair tests on the commit before; tsc 0; generality PASS. The full suite was not run.
+- **The breath is the level's measure.** At 2 s on Easy he met the spark in the shaft and no hand got by. Easy has the same 1.5 s, a longer flame and a smaller body for the spark to touch.
+- **Found on the way:** three tests (copyHand, w5ChairsHard, w5ChairsReal) compared a heart count the engine does not have, so "no heart lost" proved nothing. They read his real hearts now, and are green.
+- **Learned:** where he meets what follows him is half a breath of way back from a dead end. Lay open floor there, never a shaft or an edge.
