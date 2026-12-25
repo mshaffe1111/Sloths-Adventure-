@@ -6,7 +6,7 @@ import { drawBaby as grayBaby, drawMonkey, eyePair } from '../troopArt.ts';
 import { paintBaby, paintGlow, paintHis, paintJar, paintLog, paintSitter, painted } from '../troopPaint.ts';
 import { sound } from '../audio.ts';
 import { LINGERS, TROOP, catchNote, flyStep, hangAt, leanIn, openFor, type Fly } from '../troop.ts';
-import { BABIES, LENT, MOTHERS, babyThrow, beatFor, comesTo, nearMother, type BabiesRow } from '../babies.ts';
+import { BABIES, LENT, MOTHERS, babyHurl, beatFor, nearMother, type BabiesRow } from '../babies.ts';
 
 export interface BabyLog { t: number; what: 'hangs' | 'asks' | 'throw' | 'caught' | 'bonk' | 'dropped' | 'holdsOn' | 'down' | 'home'; who: number }
 type Part = 'wait' | 'climb' | 'throws' | 'slows' | 'carries' | 'home';
@@ -65,6 +65,9 @@ export class BabiesPiece implements StagePiece {
   /** how a high one is reached, said again to who has thrown short for her twice (READ-1: six in a row, the words were five minutes ago), till one is caught there */
   private short = 0;
   get tells(): boolean { return this.open >= 2 && this.part === 'throws' && this.short >= 2 && !this.thumb && !this.last; }
+  /** how many of them since the last one caught; and the lean of a flick kept */
+  private fails = 0;
+  private keptLean: -1 | 0 | 1 = 0;
   respawn() { if (this.part !== 'carries' && this.part !== 'home') { this.part = 'wait'; this.caught = 0; this.on.fill(0); this.fly = null; this.loose = []; this.open = 1; } }
   private say(what: BabyLog['what'], who: number, t: number) { this.log.push({ t, what, who }); }
 
@@ -94,7 +97,7 @@ export class BabiesPiece implements StagePiece {
       if (this.idle > BABIES.does + BABIES.keep) this.idle = 0;
       // (as in the monkeys' hands: a lean goes with the baby it threw, and one thumb alone can hold to the side, and then flick)
       if (this.old && (thumb.steer !== this.old || this.open >= 2)) this.old = 0;
-      const mine = this.old ? 0 : thumb.steer, steer = mine || (this.idle > BABIES.does ? 1 : 0);
+      const mine = this.old ? 0 : thumb.steer, steer = mine || (this.kept ? this.keptLean : 0) || (this.idle > BABIES.does ? 1 : 0);
       this.lingers = mine ? LINGERS : Math.max(0, this.lingers - dt);
       const later = (s: number) => (steer ? leanIn(this.lean, 1, s) : leanIn(this.lean, 0, Math.max(0, s - this.lingers)));
       this.lean = later(dt);
@@ -102,7 +105,8 @@ export class BabiesPiece implements StagePiece {
       const ready = !this.fly && this.got >= BABIES.drop;
       const heard = this.asks;
       // (she asks as the next one is still dropping into his arms; and one who drops in the middle of a moment is not asked for in that one: there is no time to see it)
-      const soon = this.part === 'throws' && !this.fly && [0, 0.25, 0.5, 0.75, 1].some((q) => comesTo(r, babyThrow(r, this.phase + w * q * TROOP.sees, later(q * TROOP.sees))).by === this.open);
+      const goes = (s: number) => babyHurl(r, this.phase + w * s, later(s), this.open);
+      const soon = this.part === 'throws' && !this.fly && [0, 0.25, 0.5, 0.75, 1].some((q) => goes(q * TROOP.sees).by === this.open);
       if (this.got < 0.1) this.fresh = soon; else if (!soon) this.fresh = false;
       this.asks = soon && !this.fresh;
       if (flick && !ready && !this.fly) this.kept = t + BABIES.drop + TROOP.keeps;
@@ -114,11 +118,11 @@ export class BabiesPiece implements StagePiece {
         if (this.flicks >= BABIES.holds || this.held > (this.flicks > 0 ? BABIES.holdsFor : BABIES.holdsFor * 2)) { this.part = 'slows'; this.since = 0; }
       } else if (ready && this.part === 'throws' && (flick || this.kept)) {
         // (flicked a little too soon: he holds on to it till the moment, as the monkeys do)
-        const lands = (s: number) => comesTo(r, babyThrow(r, this.phase + w * s, later(s))).by === this.open;
-        if (!this.kept && !lands(0)) for (let s = 0.05; s <= TROOP.keeps && !this.kept; s += 0.05) if (lands(s)) this.kept = t + s + 0.1;
+        const lands = (s: number) => goes(s).by === this.open, keeps = this.fails > 0 ? (Math.PI * 2) / w + 0.05 : TROOP.keeps; // (one has just fallen: the next he lets go at her moment, whenever it comes)
+        if (!this.kept && !lands(0)) for (let s = 0.05; s <= keeps && !this.kept; s += 0.05) if (lands(s)) { this.kept = t + s + 0.1; this.keptLean = mine; }
         if (this.kept && !lands(0) && t <= this.kept) return this.rest(dt, host);
         this.kept = 0;
-        this.fly = { ...babyThrow(r, this.phase, this.lean), turn: 0, to: this.open };
+        this.fly = { ...goes(0).fly, turn: 0, to: this.open };
         this.say('throw', this.open, t); sound.playWhoosh();
       }
       if (this.part === 'slows') {
@@ -133,14 +137,14 @@ export class BabiesPiece implements StagePiece {
     // the one in the air
     const q = this.fly;
     if (q) {
-      flyStep(q, dt); q.turn += dt * 9 * Math.sign(q.vx || 1);
-      const by = nearMother(r, q);
+      // (in the same small steps as it is foretold in, babies.ts comesTo: in bigger ones a throw at the edge of a moment missed that was promised)
+      let by = -1; for (let n = Math.max(1, Math.round(dt * 60)), h = dt / n; n > 0 && by < 0; n--) { flyStep(q, h); by = nearMother(r, q); } q.turn += dt * 9 * Math.sign(q.vx || 1);
       if (by >= 0 && by === this.open) {
-        this.fly = null; this.got = 0; if (by >= 2) this.short = 0; this.caught++; this.on[by]++; this.say('caught', by, t); sound.playRoadStepSoft(catchNote(this.caught - 1)); this.wake(); this.old = this.thumb; this.lean = 0; this.lingers = 0;
+        this.fly = null; this.got = 0; if (by >= 2) this.short = 0; this.fails = 0; this.caught++; this.on[by]++; this.say('caught', by, t); sound.playRoadStepSoft(catchNote(this.caught - 1)); this.wake(); this.old = this.thumb; this.lean = 0; this.lingers = 0;
       } else if (by >= 0) {
         // (shut eyes don't catch: she bounces off, delighted)
-        this.fly = null; this.got = 0; this.bonk[by] = 1; this.loose.push({ x: q.x, y: q.y, vx: -q.vx * 0.35, vy: -260, turn: q.turn, t: 0 }); this.say('bonk', by, t); sound.playBounce(); if (by === 0 && this.robber) this.glad = 1.1;
-      } else if (q.vy > 0 && q.y > r.y + 190) { this.fly = null; this.got = 0; this.loose.push({ ...q, t: 0 }); if (this.open >= 2) this.short++; this.say('dropped', -1, t); }
+        this.fly = null; this.got = 0; this.bonk[by] = 1; this.loose.push({ x: q.x, y: q.y, vx: -q.vx * 0.35, vy: -260, turn: q.turn, t: 0 }); this.fails++; this.say('bonk', by, t); sound.playBounce(); if (by === 0 && this.robber) this.glad = 1.1;
+      } else if (q.vy > 0 && q.y > r.y + 190) { this.fly = null; this.got = 0; this.loose.push({ ...q, t: 0 }); this.fails++; if (this.open >= 2) this.short++; this.say('dropped', -1, t); }
     }
     for (const l of this.loose) { l.t += dt; l.vy += TROOP.g * dt; l.x += l.vx * dt; l.y += l.vy * dt; l.turn += dt * 7; if (l.y > r.floor - 14 && l.vy > 0) { l.y = r.floor - 14; l.vy *= -0.45; } }
     this.loose = this.loose.filter((l) => l.t < 1.4);

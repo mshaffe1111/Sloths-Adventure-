@@ -15,10 +15,10 @@ import { FreshThumb } from '../freshThumb.ts';
 import { TUG, TugRun } from '../tug.ts';
 import { ChainRun, drawLink, holdsAt } from './chainRun.ts';
 import { HOLDS, paintBank, paintHis, paintLog, paintNight, nightStands, paintShade, paintSitter, paintTrunk, paintWood, painted } from '../troopPaint.ts';
-import { LINGERS, TEACH, TROOP, catchNote, caughtBy, eyesOpen, flown, onward, flyStep, leanIn, openFor, handsAt, hangAt, throwAt, wayAt, whirlAt, type Fly, type MonkeyRow, type TroopRow } from '../troop.ts';
+import { LINGERS, TEACH, TROOP, catchNote, caughtBy, eyesOpen, flown, hurl, onward, flyStep, leanIn, openFor, handsAt, hangAt, throwAt, wayAt, whirlAt, type Fly, type MonkeyRow, type TroopRow } from '../troop.ts';
 
 /** what happened, for the toy's page and the tests */
-export interface TroopLog { t: number; what: 'joins' | 'pale' | 'catch' | 'throw' | 'miss' | 'down' | 'asks' | 'back' | 'set' | 'heave' | 'yank' | 'wins'; who: number }
+export interface TroopLog { t: number; what: 'joins' | 'pale' | 'catch' | 'throw' | 'miss' | 'down' | 'asks' | 'back' | 'set' | 'heave' | 'yank' | 'wins' | 'spared'; who: number }
 const BOX = { x0: 0, x1: 0, y0: 0, y1: 0, wide: 1.6 };
 
 /** (in paint) just where his two paws are, for her who has him: in her own turned px */
@@ -117,6 +117,17 @@ export class TroopPiece implements StagePiece {
   /** somebody holds up her hands, or reaches, for him: the one thing to flick at */
   get tease(): boolean { return !!this.chain?.tease; }
   get cue(): boolean { return this.by >= 0 && (this.next >= 0 || !!this.chain?.asks || !!this.tug?.asks); }
+  /** the lean that belongs to a flick kept; and she has held on to him once already, this time */
+  private keptLean: -1 | 0 | 1 = 0;
+  private spared = 0;
+  /** THE PALE ONE HAS HAD HIM SO OFTEN THAT SHE CAN NOT ANY MORE: from then on she laughs, both hands over her mouth, and he goes by (the chain's pale ones do it too, chain.ts tires). Nobody says so */
+  private readonly had: number[] = [];
+  private rowsNow: MonkeyRow[] | null = null;
+  private tired(i: number): boolean { return !!this.row.monkeys[i].back && !this.row.monkeys[i].tugs && (this.had[i] ?? 0) >= TROOP.tires && this.by !== i; }
+  /** everybody as they are now: who laughs too hard catches nobody */
+  private get rows(): readonly MonkeyRow[] { return this.rowsNow ?? this.row.monkeys; }
+  /** the friend he is to go to hangs far across, or only a lean gets him there: which way (0: neither). Who has fallen in this climb, or been thrown back, has it so on every one of them */
+  private wideTo(on: readonly number[]): -1 | 0 | 1 { const m = this.row.monkeys[this.by], k = on.find((q) => !this.row.monkeys[q].back); if (k === undefined) return 0; const dx = this.row.monkeys[k].x - m.x; return Math.abs(dx) >= TROOP.far || this.rocks >= 0 || this.falls > 0 ? (dx < 0 ? -1 : 1) : 0; }
   /** where only his own lean gets him on: how, said while he only hangs there, and at once if he has fallen from here. In words: nothing is ever drawn on the glass (Matt, 10-26) */
   get tells(): string | null { const m = this.row.monkeys[this.by]; return m?.does && this.row.help && this.rocks >= 0 && !this.thumb && this.idle <= m.does && (this.idle >= TEACH.fidgets || this.falls > 0) ? this.row.help : null; }
   /** two have him at once (tug.ts); and whose tugs he has won */
@@ -125,7 +136,7 @@ export class TroopPiece implements StagePiece {
   private say(what: TroopLog['what'], who: number) { this.log.push({ t: this.t, what, who }); }
   private take(i: number, hx: number, hy: number, dir: number) {
     const m = this.row.monkeys[i];
-    this.by = i; this.fly = null; this.next = -1; this.fresh = true; this.gloat = 0; this.walked = this.thumb; this.kept = 0; this.lean = 0; this.shows = -1; this.shown = 0; this.idle = this.held = 0; this.lingers = 0; this.phase = dir > 0 ? 0 : Math.PI;
+    this.by = i; this.fly = null; this.next = -1; this.fresh = true; this.gloat = 0; this.walked = this.thumb; this.kept = 0; this.spared = 0; if (m.back) this.had[i] = (this.had[i] ?? 0) + 1; this.lean = 0; this.shows = -1; this.shown = 0; this.idle = this.held = 0; this.lingers = 0; this.phase = dir > 0 ? 0 : Math.PI;
     const then = this.row.monkeys[onward(this.row.monkeys, i)[0]];
     this.round = dir > 0 ? 1 : -1; this.whirl = then && !m.first && !m.back && Math.sign(then.x - m.x) === this.round && Math.abs(then.x - m.x) > 300 ? TROOP.whirl : 0;
     this.goesRound = this.whirl > 0;
@@ -134,7 +145,7 @@ export class TroopPiece implements StagePiece {
     this.sees = this.fullAt = -1;
     const h = this.tug?.at() ?? this.chain?.at() ?? handsAt(m, hangAt(this.phase, 0));
     const on = onward(this.row.monkeys, i), far = on.find((k) => !this.row.monkeys[k].back && !this.row.monkeys[k].sits);
-    this.rocks = far !== undefined && !Array.from({ length: 40 }, (_, k) => flown(this.row.monkeys, i, throwAt(m, (k / 40) * Math.PI * 2, 0), 0).by).some((q) => on.includes(q)) ? far : -1;
+    this.rocks = far !== undefined && !Array.from({ length: 40 }, (_, k) => flown(this.rows, i, throwAt(m, (k / 40) * Math.PI * 2, 0), 0).by).some((q) => on.includes(q)) ? far : -1;
     this.off.x = hx - h.x; this.off.y = hy - h.y;
     if (m.first) this.begun = i;
     // (what he has missed counts for the whole of this climb, and is forgotten at the next)
@@ -146,7 +157,7 @@ export class TroopPiece implements StagePiece {
 
   step(dt: number, host: PieceHost) {
     this.t = host.t; this.easy = host.easy;
-    const p = host.player, rows = this.row.monkeys, thumb = host.held ?? { steer: 0, jump: false }, flick = thumb.jump && !this.pressed;
+    const p = host.player, rows = this.rows, thumb = host.held ?? { steer: 0, jump: false }, flick = thumb.jump && !this.pressed;
     this.pressed = thumb.jump; this.thumb = thumb.steer;
     for (const [i, c] of this.chains) if (i !== this.by && c.on) c.phase += c.w * dt;
     if (this.by >= 0) {
@@ -163,7 +174,7 @@ export class TroopPiece implements StagePiece {
       // (she has to show him, or do it for him; TEACH)
       // (a catch ends the old lean, and the thumb he walked under her with is none: where a plain throw does it, a thumb still held to the side counts again once it has been let go)
       if (this.walked && (thumb.steer !== this.walked || this.rocks >= 0)) this.walked = 0;
-      const side = this.walked ? 0 : thumb.steer;
+      const side = this.walked ? 0 : thumb.steer || (this.kept > 0 ? this.keptLean : 0); // (a flick that waits for its moment keeps the lean it was made with: his thumb has done its part)
       if (side || this.rocks < 0) { this.idle = 0; if (this.shows >= 0) { this.phase = this.side() > 0 ? 0 : Math.PI; this.shows = -1; } } else this.idle += dt;
       this.held += dt;
       const hers = this.shows < 0 && this.idle > (m.does ?? TEACH.does);
@@ -189,36 +200,41 @@ export class TroopPiece implements StagePiece {
         const up = m.lifts && this.steep > TROOP.high && this.log.some((l) => l.what === 'back' && l.who === this.by) ? m.lifts : undefined;
         const to = rows[this.from], a = handsAt(m, hangAt(this.phase, 0)), s = up ? TROOP.liftIn : TROOP.backIn, x = up?.x ?? to.x, y = up ? up.y - HANG_DROP : to.y + TROOP.L;
         this.fly = { x: a.x, y: a.y, vx: (x - a.x) / s, vy: (y - a.y) / s - (TROOP.g * s) / 2 };
-        const me = this.by; this.freeAt[me] = host.t + 1.2; this.freeAt[this.from] = 0; this.woken = { i: this.from, till: host.t + 1.6 }; this.by = -1; this.next = -1; this.turn = 0; this.from = me; this.falls++; this.say('back', me); sound.playWhoosh();
+        const me = this.by; this.freeAt[me] = host.t + 1.2; this.freeAt[this.from] = 0; this.woken = { i: this.from, till: host.t + 1.6 }; this.by = -1; this.next = -1; this.turn = 0; this.from = me; this.falls++; if ((this.had[me] ?? 0) >= TROOP.tires) this.rowsNow = this.row.monkeys.map((q, k) => (k === me || (q.back && this.tired(k)) ? { ...q, asleep: true } : q)); this.say('back', me); sound.playWhoosh();
         return this.hold(host, dt);
       }
       // (only one further on asks for him: the one he came from still catches him, and says nothing)
       this.next = this.bait = -1;
-      const on = onward(rows, this.by);
+      const on = onward(rows, this.by), goes = (s: number) => hurl(rows, this.by, ph(s), later(s), host.t + s);
       let soon = 1;
       for (const u of [0, 0.25, 0.5, 0.75, 1]) {
         const s = (u * this.warns * this.beat) / TROOP.T;
         if (s < this.whirl) continue;
-        const by = flown(rows, this.by, throwAt(m, ph(s), later(s)), host.t + s).by;
+        const by = goes(s).by;
         if (by < 0 || !on.includes(by)) continue;
         // (and it lasts: she does not call for one that is over before a thumb is there, as her eyes shut again)
-        if (rows[by].back) this.bait = by; else if (this.next < 0 && (!rows[by].dozes || flown(rows, this.by, throwAt(m, ph(s + 0.07), later(s + 0.07)), host.t + s + 0.07).by === by)) { this.next = by; soon = u; }
+        if (rows[by].back) this.bait = by; else if (this.next < 0 && (!rows[by].dozes || goes(s + 0.07).by === by)) { this.next = by; soon = u; }
       }
       // (he is caught in the very middle of a moment: nobody holds up hands for that one, there is no time to see them; whoever is quick may have it all the same)
       // (nor for one that has come up at short notice, as his lean grows or eyes open: a slow thumb was late for it every time)
       if (this.next < 0) this.fresh = false; else if (this.fresh || (heard < 0 && soon < 0.9)) { this.fresh = true; this.next = -1; }
       if (this.next >= 0 && heard < 0) this.log.push({ t: host.t, what: 'asks', who: this.next });
-      const nowTo = this.whirl > 0 ? -1 : flown(rows, this.by, throwAt(m, this.phase, this.lean), host.t).by, lands = on.includes(nowTo) && !rows[nowTo].back;
+      const now = hurl(rows, this.by, this.phase, this.lean, host.t), nowTo = this.whirl > 0 ? -1 : now.by, lands = on.includes(nowTo) && !rows[nowTo].back;
+      const wide = this.wideTo(on);
       if (flick && !lands && !on.includes(nowTo)) {
-        // (is there a moment coming, soon enough? then: wait ... now)
-        const keeps = this.next >= 0 ? Math.max(TROOP.keeps, (this.warns * this.beat) / TROOP.T + 0.05) : TROOP.keeps; /* (whoever has been called may answer at once, however slowly they swing by now) */
-        for (let s = 0.05; s <= keeps && !this.kept; s += 0.05) { if (s < this.whirl) continue; const q = flown(rows, this.by, throwAt(m, ph(s), later(s)), host.t + s).by; if (on.includes(q) && !rows[q].back) this.kept = host.t + s + 0.1; }
+        // (is there a moment coming, soon enough? then: wait ... now. On a WIDE throw anywhere in this half swing, on the way there: Matt flicked through the bottom of it, and flew off sideways)
+        const half = wide ? ((((wide > 0 ? Math.PI / 2 : Math.PI * 1.5) - this.phase) % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2) : 9, there = this.falls > 0 ? (Math.PI * 2) / w + 0.05 : half <= Math.PI ? (half + TROOP.late * Math.PI * 2) / w : 0; // (who has fallen in this climb already: the next moment, whenever it comes)
+        const keeps = Math.max(there, this.next >= 0 ? Math.max(TROOP.keeps, (this.warns * this.beat) / TROOP.T + 0.05) : TROOP.keeps); /* (whoever has been called may answer at once, however slowly they swing by now) */
+        for (let s = 0.05; s <= keeps && !this.kept; s += 0.05) { if (s < this.whirl) continue; const q = goes(s).by; if (on.includes(q) && !rows[q].back) { this.kept = host.t + s + 0.1; this.keptLean = side; } }
       }
       // (kept: not on the very first edge of the moment, but a twentieth of a second into it)
-      const well = lands && flown(rows, this.by, throwAt(m, ph(0.05), later(0.05)), host.t + 0.05).by === nowTo;
-      if (this.kept ? well || host.t > this.kept && !this.whirl : flick && !this.whirl) {
+      const well = lands && goes(0.05).by === nowTo;
+      const late = this.kept > 0 && !well && host.t > this.kept && !this.whirl, goesNow = this.kept ? well || late : flick && !this.whirl;
+      // (a wide one, and it would go into nothing: the first time she holds on to him and swings on, a little wider for his trouble; the second time he has his way; who has fallen here already, the third)
+      if (goesNow && wide && nowTo < 0 && this.spared < (this.falls > 0 ? 2 : 1)) { this.spared++; this.kept = 0; sound.playWhoosh(); this.say('spared', this.by); }
+      else if (goesNow) {
         this.kept = 0;
-        this.fly = throwAt(m, this.phase, this.lean);
+        this.fly = now.fly;
         this.fly.x += this.off.x; this.fly.y += this.off.y;
         if (this.rocks >= 0 && lands && (side || this.lingers > 0)) this.knows = true;
         this.away = 1e9; this.from = this.by; this.freeAt[this.by] = host.t + TROOP.after; this.by = -1; this.next = -1; this.turn = 0;
@@ -294,7 +310,7 @@ export class TroopPiece implements StagePiece {
   }
   /** whose hands are up, and the picture */
   private hold(host: PieceHost, dt: number) {
-    const rows = this.row.monkeys;
+    const rows = this.rows;
     rows.forEach((_, i) => { const want = (i === this.next || i === this.bait) && this.by >= 0 || (this.fly && i !== this.from && flown(rows, this.from, this.fly, host.t, this.fly.g ? 4.5 : 1.6).by === i) ? 1 : 0; this.up[i] += (want - this.up[i]) * Math.min(1, dt * 14); });
     this.look(host);
   }
@@ -360,7 +376,7 @@ export class TroopPiece implements StagePiece {
   }
   /** she to whom the pale one tosses him back is woken by his shout: her eyes fly open, however they were (nobody is lost for what another did) */
   private woken = { i: -1, till: 0 };
-  private awake(i: number, t: number): boolean { return eyesOpen(this.row.monkeys[i], t) || (this.woken.i === i && t < this.woken.till); }
+  private awake(i: number, t: number): boolean { return !this.tired(i) && eyesOpen(this.row.monkeys[i], t) || (this.woken.i === i && t < this.woken.till && !this.tired(i)); }
   /** how far out she who threw him let him go (rad) */
   private steep = 0;
   private readonly paid = new Set<object>();
@@ -462,10 +478,10 @@ export class TroopPiece implements StagePiece {
         const mine = i === this.by, e = mine ? -g.dir : g.dir, px = his.x + this.off.x + e * 31 * Math.cos(his.a) - m.x, py = his.y + this.off.y - e * 31 * Math.sin(his.a) - m.y, a = Math.atan2(px, 150) * 0.62, c = Math.cos(a), s = Math.sin(a), at = (d: number) => { const x = px + d * 7, y = py - Math.abs(d) * 2; return { x: x * c - y * s, y: x * s + y * c }; };
         drawMonkey(ctx, m, { a, up: mine && g.asks ? 1 : 0.3, open: true, has: !(mine && g.asks), lx: px, ly: py - 78, back: m.back, rest: 0, t: host.t, i, laughs: 0, hold: [at(-1), at(1)] }); return;
       }
-      const has = i === this.by, a = has ? this.angle() : i === this.rocks && this.by >= 0 && this.lean < 0.5 ? 0.55 * Math.sin(host.t * 4.2) : 0.05 * Math.sin(host.t * 1.3 + i * 2), up = has ? 1 : this.up[i], open = has || this.awake(i, host.t);
+      const has = i === this.by, a = has ? this.angle() : i === this.rocks && this.by >= 0 && this.lean < 0.5 ? 0.55 * Math.sin(host.t * 4.2) : 0.05 * Math.sin(host.t * 1.3 + i * 2), up = has ? 1 : this.up[i], open = has || this.tired(i) || this.awake(i, host.t);
       let lx = p.x - m.x, ly = p.y - 60 - (m.y + 78);
       if (has) { const f = throwAt(m, this.phase, this.lean); lx = f.vx; ly = f.vy; if (this.shows >= 0 && this.shows < TEACH.slow * 0.6) { const q = this.row.monkeys[this.rocks]; lx = q.x - m.x; ly = q.y - m.y; } else if (this.kept || this.shows >= 0 || this.shaking >= 0) { lx = p.x - m.x; ly = p.y - m.y; } }
-      drawMonkey(ctx, m, { a, up, open, has, lx, ly, ox: has ? this.off.x : 0, oy: has ? this.off.y : 0, back: m.back, rest: has || this.by >= 0 || this.fly ? 0 : m.first ? 8 : -26, laughs: m.tugs ? (this.won.has(i - 1) ? 2 : 1) : 0, t: host.t, i, ...(paint && has ? { hold: hisPaws(m, a, handsAt(m, a), this.off) } : {}) });
+      drawMonkey(ctx, m, { a, up, open, has, lx, ly, ox: has ? this.off.x : 0, oy: has ? this.off.y : 0, back: m.back, rest: has || this.by >= 0 || this.fly ? 0 : m.first ? 8 : -26, laughs: m.tugs ? (this.won.has(i - 1) ? 2 : 1) : this.tired(i) ? 2 : 0, t: host.t, i, ...(paint && has ? { hold: hisPaws(m, a, handsAt(m, a), this.off) } : {}) });
       // (impatient: she looks at him, and shakes him so that it is to be seen)
       if (has && this.shaking >= 0 && !paint) {
         const h = handsAt(m, a); ctx.save(); ctx.translate(h.x, h.y); ctx.rotate(-a); ctx.strokeStyle = '#f4ead0'; ctx.lineWidth = 6; ctx.lineCap = 'round'; ctx.beginPath();
