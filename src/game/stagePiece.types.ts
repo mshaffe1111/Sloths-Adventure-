@@ -187,6 +187,10 @@ export interface PieceHost {
   forgetGround?(): void;
   /** the way his thumb is held now (pieces/turnPiece.ts: pushing on against a wheel), 0 for neither */
   readonly steer?: -1 | 0 | 1;
+  /** any thumb is on the glass, still or pushing (or a key or a button is held) */
+  readonly thumb?: boolean;
+  /** he has flicked this frame, and this way: a sideways flick; or a jump flick, the way it leaned, else the way he steers or faces. 0: no flick */
+  readonly flick?: -1 | 0 | 1;
   /** the picture leaves him, goes this way and comes back; the world is held meanwhile, and any press ends it (lookAlong.ts) */
   travel?(row: import('./lookAlong.ts').TravelRow): void;
   // [/ENG-W6TIDE]
@@ -335,6 +339,8 @@ export interface StagePiece {
   carry?(host: PieceHost): boolean;
   /** (DIRECT-59) it PLACES him this step, in play, after the engine's own step (7-9's halls keep him on the piece that rides): true while he is wholly its own, and no life is lost */
   places?(host: PieceHost): boolean;
+  /** it wants his flicks as the fingers make them (PieceHost.flick), whichever thumb it is */
+  readonly flicks?: boolean;
   /** [ENG-W6LIGHTS] it is ROCK to him from below and from the side: asked each step once he has moved and before the floors are read (where a run's rock holds him too, mossBody.ts), it puts him
    *  out of itself: his x, y, vx, vy (pieces/ceilingPiece.ts) */
   rock?(host: PieceHost): void;

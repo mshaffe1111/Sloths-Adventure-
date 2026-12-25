@@ -1,0 +1,114 @@
+#!/usr/bin/env python3
+"""World 8's gray hour (8-9; ENG-W6BASKET, 12-24): one set of strips out of our own w8 painting, nothing painted new, no money.
+The last hour before morning: slate above, one nearly white band low down behind the trees, mist between the trunks.
+
+ - the wood is w8-mid. The file fades its crowns out towards the top, but the paint under the fade is whole: the fade is taken out again. The painting ends there at a straight line;
+   over that line stand three different leaf clumps of the same painting, in three sizes, turned and mirrored, no two humps in a row alike;
+ - the far trees are the same wood again, small and pale (the old far strip has the moon in it);
+ - near: w8-near with the blue taken out.
+
+  python3 tools/art/w8/grayhour.py <out dir> [stem, w8gray]
+"""
+import os, sys
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter, ImageOps
+SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'src/assets/backdrops')
+H, CUT, FULL = 1302, 342, 534  # the strip's height; the painting's straight top; from here down the file never faded
+load = lambda p: Image.open(f'{SRC}/w8-{p}.webp').convert('RGBA')
+to = lambda a: Image.fromarray(np.clip(a, 0, 255).astype('uint8'))
+
+def tint(im, lo, hi, k, light=1.0):
+    a = im.getchannel('A'); g = ImageOps.grayscale(im.convert('RGB')).point(lambda v: min(255, int(v * light)))
+    r = Image.blend(im.convert('RGB'), ImageOps.colorize(g, lo, hi), k).convert('RGBA'); r.putalpha(a); return r
+
+def whole(im):
+    a = np.array(im).astype(float); m = a[..., 3].max(axis=1) / 255; al = a[..., 3]
+    al[:FULL] = np.clip(al[:FULL] / np.maximum(m[:FULL, None], .02), 0, 255); al[:CUT] = 0; return to(a)
+
+def one(c):
+    """only the biggest piece of it: no scraps in the air"""
+    from scipy import ndimage
+    a = np.array(c); lab, n = ndimage.label(a[..., 3] > 90); big = 1 + np.argmax(ndimage.sum(np.ones(lab.shape), lab, range(1, n + 1)))
+    a[..., 3] = np.minimum(a[..., 3], np.array(to((lab == big) * 255.0).filter(ImageFilter.MaxFilter(3)))); return Image.fromarray(a)
+def cut(im, pts):
+    x0, y0, x1, y1 = min(p[0] for p in pts), min(p[1] for p in pts), max(p[0] for p in pts), max(p[1] for p in pts); c = im.crop((x0, y0, x1, y1))
+    m = Image.new('L', (c.width * 2, c.height * 2)); ImageDraw.Draw(m).polygon([((x - x0) * 2, (y - y0) * 2) for x, y in pts], fill=255)
+    c.putalpha(to(np.array(c)[..., 3] * (np.array(m.resize(c.size, Image.LANCZOS)) / 255.0))); return one(c)
+def soft(c, bottom, left=0, right=0):
+    a = np.array(c).astype(float); h, w = a.shape[:2]; k = np.clip(np.linspace(1, 0, h)[:, None] / bottom, 0, 1); k = k * k * (3 - 2 * k) * np.ones((1, w)); x = np.arange(w)[None, :]
+    if left: k = k * np.clip(x / left, 0, 1)
+    if right: k = k * np.clip((w - 1 - x) / right, 0, 1)
+    a[..., 3] *= k; return to(a)
+
+def clumps(im):
+    W = im.width; two = Image.new('RGBA', (W + 500, H)); two.paste(im, (0, 0)); two.paste(im.crop((0, 0, 500, H)), (W, 0))
+    # the round one: the banyan's left shoulder and the right half of the bough beside it
+    s = 1302 / 720; P = lambda pts: [(int(x * s), int(y * s)) for x, y in pts]
+    b = cut(two, P([(806, 300), (806, 256), (842, 232), (872, 209), (912, 209), (912, 300)])); a = cut(two, P([(602, 229), (660, 229), (735, 270), (735, 318), (602, 318)]))
+    m = Image.new('RGBA', (b.width + a.width - 47, 200)); t = m.copy(); t.paste(soft(a, .01, 40), (b.width - 47, 0)); m.paste(b, (0, 14)); m = one(Image.alpha_composite(m, t).crop((0, 0, m.width, 166)))
+    # the long one, where the picture begins again; the little bush on its own bough
+    p = cut(two, [(3126, 640), (3124, 590), (3136, 562), (3150, 546), (3186, 537), (3186, 519), (3206, 506), (3226, 505), (3233, 486), (3250, 470), (3300, 452), (3336, 449), (3352, 490), (3400, 494), (3456, 520), (3446, 560), (3400, 586), (3376, 590), (3300, 600), (3290, 640)])
+    q = cut(two, [(18, 966), (18, 950), (34, 905), (64, 900), (62, 872), (96, 850), (128, 846), (212, 872), (238, 900), (230, 930), (194, 948), (150, 946), (110, 966), (100, 1000), (46, 1000)])
+    # (the bush is full of light leaves: brought down to the shade of the others, or they look at you)
+    d = np.array(q).astype(float); l = d[..., :3].mean(axis=2, keepdims=True); d[..., :3] *= np.minimum(1, (62 + np.maximum(0, l - 62) * .18) / np.maximum(1, l)); q = to(d)
+    # (hangs: with its own lower leaves, for where nothing of the crown is under it)
+    return {'round': soft(m, .4), 'long': soft(p, .4), 'bush': soft(q, .35), 'hangs': p}
+
+def crowned(seed=11):
+    im = whole(load('mid')); W = im.width; al0 = np.array(im)[..., 3]; on = al0[CUT + 3] > 100; C = clumps(im); r = np.random.default_rng(seed); o = im.copy(); runs = []; s = None
+    for x in range(W + 1):
+        k = x < W and on[x]
+        if k and s is None: s = x
+        if not k and s is not None: runs.append([s, x]); s = None
+    if len(runs) > 1 and runs[0][0] == 0 and runs[-1][1] == W: runs[0][0] = runs.pop()[0] - W  # (one crown goes on where the picture begins again)
+    js = [runs[0]]
+    for a in runs[1:]:
+        if a[0] - js[-1][1] < 84: js[-1][1] = a[1]
+        else: js.append(a)
+    def stamp(x, y, what, k, flip):
+        """x: its middle; y: its top"""
+        nonlocal o
+        w0 = C[what].width * k / 2; low = [CUT + 40, int(max(CUT + 60, y + C[what].height * k * .92))]; under = np.mean([al0[z, int(u) % W] > 128 for z in low for u in np.linspace(x - w0, x + w0, 24)])
+        if under < .82: k = min(.8, k * C[what].width / C['hangs'].width); y += 6; what = 'hangs'
+        q = C[what].rotate(r.uniform(-13, 13), Image.BICUBIC, expand=True); q = q.resize((max(8, int(q.width * k * r.uniform(.92, 1.12))), max(8, int(q.height * k * r.uniform(.92, 1.1)))), Image.LANCZOS)
+        q = ImageOps.mirror(q) if flip else q; d = np.array(q).astype(float); d[..., :3] *= r.uniform(.86, 1.08); q = to(d)
+        for ox in (0, W, -W):
+            px = int(x - q.width / 2) + ox
+            if -q.width < px < W: t = Image.new('RGBA', o.size); t.paste(q, (px, int(y))); o = Image.alpha_composite(o, t)
+        return q.width
+    size = {'round': 1.0, 'long': .95, 'bush': .8}  # (each brought to about the same breadth, then small, middle or big)
+    for a, b in js:
+        L = b - a; last = (None, None)
+        if L < 110: stamp((a + b) / 2, CUT - 26, 'bush', .6, r.random() < .5); continue
+        for row in (1, 0):
+            x = a + (.12 if row else .015) * L; end = b - (.14 if row else .05) * L
+            while x < end:
+                u = np.clip((x - a) / L, 0, 1); dome = 1 - (2 * u - 1) ** 2
+                pick = [(w, z) for w in ('round', 'long', 'bush') for z in (.62, .9, 1.25) if w != last[0] and z != last[1] and (z < 1.2 or dome > .45)]
+                w, z = pick[r.integers(len(pick))]; last = (w, z); k = z * size[w]; h = C[w].height * k
+                step = C[w].width * k * r.uniform(.42, .6); stamp(x + step * .5, CUT + 8 - h * (.34 + .16 * dome) - row * (22 + 74 * dome) * r.uniform(.7, 1.15), w, k, r.random() < .5); x += step
+    # (no straight cut may show: over it there is paint wherever there is paint under it)
+    al = np.array(o)[..., 3]; bare = [x for x in range(W) if al0[CUT + 3, x] > 200 and al[CUT - 6, x] < 235]
+    n = 0
+    while bare and n < 90: stamp(bare[0] + 40, CUT - 40, 'round' if n % 2 else 'long', .4, r.random() < .5); n += 1; al = np.array(o)[..., 3]; bare = [x for x in range(W) if al0[CUT + 3, x] > 200 and al[CUT - 6, x] < 235]
+    print('crowns', js, 'patched', n, 'bare columns left', len(bare)); return o
+
+def rows(h, ys, cs): t = np.arange(h); return np.stack([np.interp(t, [y * H for y in ys], [c[i] for c in cs]) for i in range(3)], 1)
+SKY = ([-.36, .1, .337, .495, .595, .653, .96], [(66, 78, 110), (86, 100, 133), (130, 143, 166), (190, 196, 196), (232, 231, 216), (226, 224, 212), (140, 146, 164)])
+MIST = np.array((200, 204, 210), float)
+def far(wood, W=3200):
+    grain = np.random.default_rng(1).uniform(-.8, .8, (H, W, 1)); c = to(np.repeat(rows(H, *SKY)[:, None, :], W, axis=1) + grain).convert('RGBA')
+    for n, lo, hi, foot, shift, turn in [(3, (158, 168, 186), (186, 193, 205), .737, 300, False), (2, (118, 127, 152), (160, 168, 184), .79, 1190, True)]:
+        w = W // n; h = round(H * w / wood.width); s = wood.resize((w, h), Image.LANCZOS); s = tint(ImageOps.mirror(s) if turn else s, lo, hi, .97); y = int(H * foot - h * .97); t = Image.new('RGBA', c.size)
+        for i in range(-1, n + 1): t.paste(s, (i * w + shift % w, y))
+        a = np.array(t); under = a[y + h - 5, :, :3].mean(axis=0); a[y + h - 4:, :, :3] = under; a[y + h - 4:, :, 3] = 255; c = Image.alpha_composite(c, Image.fromarray(a))
+        yy = np.arange(H)[:, None] / H; f = np.zeros((H, W, 4)); f[..., :3] = MIST; f[..., 3] = 150 * np.clip(1 - np.abs(yy - foot + .02) / .11, 0, 1) ** 1.3; c = Image.alpha_composite(c, to(f))
+    return c.convert('RGB')
+def sky(W=3200, h=513):
+    ys, cs = SKY; g = rows(h, [(y * H + h - .05 * H) / H for y in ys], cs); a = np.zeros((h, W, 4)); a[..., :3] = g[:, None, :] + np.random.default_rng(2).uniform(-.8, .8, (h, W, 1)); a[..., 3] = 255 * np.clip((h - 1 - np.arange(h)) / (.05 * H), 0, 1)[:, None]; return to(a)
+def mid(wood):
+    a = np.array(tint(wood, (44, 47, 68), (194, 200, 209), .84)).astype(float); k = .30 * np.clip(1 - np.abs(np.arange(H) / H - .76) / .17, 0, 1)[:, None, None]; a[..., :3] += (MIST - a[..., :3]) * k; return to(a)
+
+if __name__ == '__main__':
+    out, stem = sys.argv[1], (sys.argv[2:] + ['w8gray'])[0]; os.makedirs(out, exist_ok=True); w = crowned()
+    for n, im in (('far', far(w)), ('sky', sky()), ('mid', mid(w)), ('near', tint(load('near'), (24, 26, 38), (214, 218, 214), .7))): im.save(f'{out}/{stem}-{n}.webp', quality=84, method=5); print(n, im.size, os.path.getsize(f'{out}/{stem}-{n}.webp') // 1024, 'KB')

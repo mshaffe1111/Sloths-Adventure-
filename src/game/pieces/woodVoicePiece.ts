@@ -12,24 +12,27 @@ const GIANT = { comes: 1.2, down: 2.8 } as const;
 export class WoodVoicePiece implements StagePiece {
   readonly kind = 'woodVoice';
   readonly layers: readonly PieceLayer[] = ['world', 'front', 'screen'];
+  /** (only while he hangs) */
+  get flicks() { return !!this.wood.hang; }
   wood: Wood; /** they are all home: so long ago (s) */ private over = 0; private lids = 0; /** how far each moth has turned over (0..1) */ private readonly lies = new Map<Moth, number>(); readonly log: Array<WoodEvent & { t: number }> = [];
-  private taps = 0; private shoved = 0; /** he stands at the big door and somebody is still out: so long (s); and he has called from there */ private waits = 0; /** her feather goes back toward whom he left (s) */ private turned = 0; private asked = false; /** who the bubble over his head shows */ private lost: Kid[] = [];
+  private taps = 0; /** he swings himself off the flower */ private swing: { from: [number, number]; to: [number, number]; t: number } | null = null; private push: { way: -1 | 0 | 1; at: number } = { way: 0, at: -9 }; private shoved = 0; /** he stands at the big door and somebody is still out: so long (s); and he has called from there */ private waits = 0; /** her feather goes back toward whom he left (s) */ private turned = 0; private asked = false; /** who the bubble over his head shows */ private lost: Kid[] = [];
   constructor(readonly row: WoodRow, private readonly easy: boolean) { this.wood = new Wood(row, easy); }
   step(dt: number, host: PieceHost) {
     const p = host.player, out: WoodEvent[] = [];
     this.wood.meet(Math.min(host.view.x, p.x - 210), Math.max(host.view.x + host.view.w, p.x + 210), dt); /* (in the picture, or right beside him) */ for (; this.taps > 0; this.taps--) out.push(...this.wood.tap(p));
-    for (const m of this.wood.moths) this.lies.set(m, Math.max(0, Math.min(1, (this.lies.get(m) ?? 0) + (m.over ? dt / 0.25 : -dt / 0.35)))); this.shoved = Math.max(0, this.shoved - dt); this.turned = Math.max(0, this.turned - dt);
-    out.push(...this.wood.step(dt, { x: p.x, y: p.y, vy: p.vy, grounded: p.grounded, held: !!host.steer, twice: !!p.isDoubleJumping }, host.platforms));
+    for (const m of this.wood.moths) this.lies.set(m, Math.max(0, Math.min(1, (this.lies.get(m) ?? 0) + (m.over || (m.at === 'home' && this.low(m)) ? dt / 0.25 : -dt / 0.35)))); this.shoved = Math.max(0, this.shoved - dt); this.turned = Math.max(0, this.turned - dt);
+    out.push(...this.wood.step(dt, { x: p.x, y: p.y, vy: p.vy, grounded: p.grounded, held: host.thumb ?? !!host.steer, flick: this.flick(host), twice: !!p.isDoubleJumping }, host.platforms));
     const H = this.wood.hang; /* (his eyes close when the moth has sat down on the flower, so both are seen; without one, after a while) */ /* (all over: his eyes open by themselves, and he may let go) */ const over = !!H && this.wood.kids.every((k) => k.mode === 'home' || k.x > H.at.hole[1]), on = !!H && this.wood.kids.some((k) => k.mode !== 'carried' && k.x > H.at.hole[0] && k.y > H.at.floor - 60) /* (not before the first of them is on him) */, shut = !!H && !over && (on || this.lids > 0) && (this.lids > 0 || H.t > 3.5 || this.wood.moths.some((m) => m.at === 'looks' && m.t > 0.5 && Math.abs(m.x - p.x) < 60)); this.lids = shut ? Math.min(0.8, this.lids + dt * 0.24) : Math.max(0, this.lids - dt * 2); /* (only when he is awake again and stands: never while his eyes are shut) */ if (this.wood.kids.every((k) => k.mode === 'home') && !H && this.lids <= 0 && (this.over > 0 || p.grounded)) this.over += dt;
     // (nobody goes out by the big door while one of them is still in the wood: he stops, turns round by himself, and calls once)
     const O = this.row.out; if (O !== undefined && p.x > O - 1 && Math.abs(p.y - this.row.door.floor) < 260 && this.missing().length) { p.x = Math.min(p.x, O); p.vx = Math.min(0, p.vx); if (p.grounded) { p.facing = -1; if (!this.asked) { this.asked = true; this.taps++; } this.waits = 2.4; this.lost = this.missing(); } }
     if (p.grounded || this.wood.hang) this.waits = Math.max(0, this.waits - dt); /* (pushed off while he reads it: it stays till he stands again) */ if (O !== undefined && p.x < O - 240) this.asked = false;
     for (const e of out) {
-      if (e.what === 'shoved') { const side = p.x < e.x ? -1 : 1; p.x = e.x + side * 72; if (p.vx * side < 0) p.vx = 0; if (this.shoved > 0) continue; this.shoved = 0.8; this.wood.push(e.who, p.x); host.toss?.(300, (p.x < e.x ? -1 : 1) * 420); sound.playWhoosh(); this.log.push({ ...e, t: host.t }); continue; }
+      if (e.what === 'shoved') { let side = p.x < e.x ? -1 : 1; if (this.walled(host, e.x + side * 72) && !this.walled(host, e.x - side * 72)) side = -side; /* (never into something solid: he came out on its other side) */ p.x = e.x + side * 72; if (p.vx * side < 0) p.vx = 0; if (this.shoved > 0) continue; this.shoved = 0.8; this.wood.push(e.who, p.x); host.toss?.(300, side * 420); sound.playWhoosh(); this.log.push({ ...e, t: host.t }); continue; }
       this.log.push({ ...e, t: host.t });
       if (e.what === 'call') { if (H) this.lids = Math.max(0, this.lids - 0.32); /* (his own call keeps him awake) */ sound.playPuzzle('press'); const v = this.seen, far = this.missing().filter((k) => k.seen >= WOOD.word.meets && k.mode === 'sits' && !k.asleep && k.hm > 0 && (k.x < v.x0 || k.x > v.x1)); if (far.length && this.waits < 0.5) { this.waits = 1.6; this.lost = far; } } // (called, and somebody is too far off: who, and which way)
       else if (e.what === 'hangs') { sound.playPuzzle('press'); p.facing = 1; }
-      else if (e.what === 'slips') { const B = this.row.blooms!.find((q) => q.x === e.x)!; if (this.wood.kids.every((k) => k.mode === 'home' || k.x > B.hole[1] - 4)) host.toss?.(430, (B.hole[1] - B.x + 45) / 0.42); sound.playWhoosh(); } // (they are all over: he swings himself across after them)
+      else if (e.what === 'slips') sound.playWhoosh();
+      else if (e.what === 'swings') { this.swing = { from: [p.x, p.y], to: [e.x, e.y], t: 0 }; p.facing = e.who < 0 ? -1 : 1; sound.playWhoosh(); }
       else if (e.what === 'dropped') sound.playCrumble();
       else if (e.what === 'answers') sound.playHeadSnore(1, 0.9);
       else if (e.what === 'waits') { sound.playStoneSigh(); this.waits = 2.2; this.lost = this.wood.left(); this.turned = 1.6; }
@@ -55,20 +58,33 @@ export class WoodVoicePiece implements StagePiece {
   private overHim(k: Kid) { const B = this.wood.hang?.at; return !!B?.pillow && k.x > B.hole[0] && k.x < B.hole[1]; }
   /** who is still out in the wood */
   private missing() { return this.wood.kids.filter((k) => k.mode !== 'home'); }
+  /** something solid stands at x, where he is now */
+  private walled(host: PieceHost, x: number) { const y = host.player.y; return host.platforms.some((q) => !q.broken && x + 20 > q.x && x - 20 < q.x + q.width && q.y < y - 12 && q.y + q.height > y - 50 && q.height > 40); }
+  /** it sleeps in a burrow, too low to sit up in */
+  private low(m: Moth) { return !!this.row.burrows?.some((b) => m.row.x > b.x0 && m.row.x < b.x1 && Math.abs(m.row.floor - b.floor) < 8); }
+  /** a burrow through something solid: a dark low way, a mossy lip at each end */
+  private burrow(ctx: CanvasRenderingContext2D, b: NonNullable<WoodRow['burrows']>[number]) {
+    const y = b.floor, t = y - b.high, m = (b.x0 + b.x1) / 2; ctx.fillStyle = '#3f3f49'; ctx.beginPath(); ctx.moveTo(b.x0, y); ctx.lineTo(b.x0, t + 14); ctx.quadraticCurveTo(m - 40, t - 5, m, t + 2); ctx.quadraticCurveTo(m + 40, t - 5, b.x1, t + 14); ctx.lineTo(b.x1, y); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = C.leaf; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(b.x0 + 1, t + 34); ctx.lineTo(b.x0 + 1, t + 14); ctx.quadraticCurveTo(m - 40, t - 5, m, t + 2); ctx.quadraticCurveTo(m + 40, t - 5, b.x1 - 1, t + 14); ctx.lineTo(b.x1 - 1, t + 34); ctx.stroke();
+  }
   /** he hangs from the bloom */
-  places(host: PieceHost) { const B = this.wood.hang?.at; if (!B) return false; const p = host.player; const f = B.y + WOOD.bloom.feet; p.x += (B.x - p.x) * 0.3; p.y += (f - p.y) * 0.3; p.vx = p.vy = 0; p.grounded = false; return true; }
+  places(host: PieceHost) {
+    const S = this.swing, L = WOOD.bloom.swing; if (S) {
+      const p = host.player, u = Math.min(1, (S.t += 1 / 30) / L.long); p.x = S.from[0] + (S.to[0] - S.from[0]) * u; p.y = S.from[1] + (S.to[1] - 3 - S.from[1]) * u - Math.sin(Math.PI * u) * L.high; p.vx = (S.to[0] - S.from[0]) / L.long * (u < 1 ? 1 : 0.2); p.vy = u < 1 ? 0 : 120; p.grounded = false; if (u >= 1) this.swing = null; return true;
+    }
+    const B = this.wood.hang?.at; if (!B) return false; const p = host.player; const f = B.y + WOOD.bloom.feet; p.x += (B.x - p.x) * 0.3; p.y += (f - p.y) * 0.3; p.vx = p.vy = 0; p.grounded = false; return true; }
   /** a tap is his voice */
   takesTap(want: 'punch' | 'kick' | 'mega') { if (want === 'punch') this.taps++; }
-  respawn() { this.taps = 0; }
+  respawn() { this.taps = 0; this.swing = null; }
+  /** his flick; and the thumb that steers has only brushed the glass sideways and is gone: that is one too */
+  private flick(host: PieceHost): -1 | 0 | 1 { const s = host.steer ?? 0, was = this.push; if (s !== was.way) this.push = { way: s, at: host.t }; return host.flick || (!s && was.way && host.t - was.at < 0.28 && !host.thumb ? was.way : 0); }
 
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
     const W = this.wood, p = host.player, v = host.view; ctx.save(); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
     if (layer === 'world') {
-      const R = this.row.rest; if (R) this.tree(ctx, R.x0, R.x1, this.row.door.floor);
+      for (const b of this.row.burrows ?? []) this.burrow(ctx, b); const R = this.row.rest; if (R) this.tree(ctx, R.x0, R.x1, this.row.door.floor);
       for (const h of this.row.hollows ?? []) { const y = this.row.door.floor; ctx.fillStyle = '#4c4c55'; ctx.beginPath(); ctx.ellipse(h - 14, y + 4, 62, 13, 0, 0, Math.PI); ctx.fill(); ctx.strokeStyle = '#6f9a5e'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(h - 78, y); ctx.quadraticCurveTo(h - 70, y - 13, h - 62, y); ctx.moveTo(h + 34, y); ctx.quadraticCurveTo(h + 42, y - 13, h + 50, y); ctx.stroke(); }
       for (const q of this.row.pillows ?? []) this.pillow(ctx, q); this.row.kids.forEach((k) => { if (k.asleep) this.pillow(ctx, k.x); });
-      // (three taken by the same moth: the moon falls on the place before it, up on the bough and no lower: there it does no harm to speak)
-      W.moths.forEach((m, i) => { const h = W.kind(i) ? (this.row.hollows ?? []).filter((q) => q < m.row.x).sort((a, b) => b - a)[0] : undefined; if (h === undefined) return; const y = Math.max(W.bough(h, m.row.floor), m.row.floor - 400), g = ctx.createLinearGradient(0, y - 700, 0, y); g.addColorStop(0, 'rgba(255,244,196,0)'); g.addColorStop(1, `rgba(255,244,196,${0.62 + 0.1 * Math.sin(host.t * 2)})`); ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(h - 24, y - 700); ctx.lineTo(h + 24, y - 700); ctx.lineTo(h + 52, y); ctx.lineTo(h - 52, y); ctx.fill(); ctx.fillStyle = 'rgba(255,244,196,0.95)'; ctx.beginPath(); ctx.ellipse(h, y + 1, 46, 6, 0, 0, 7); ctx.fill(); });
       for (const l of this.row.leaves) { ctx.fillStyle = C.leaf; ctx.beginPath(); ctx.ellipse(l.x, l.floor + 2, 46, 11, 0, 0, 7); ctx.fill(); }
       const D = this.row.door; ctx.fillStyle = C.door; ctx.strokeStyle = C.ink; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(D.x - 28, D.floor); ctx.lineTo(D.x - 28, D.floor - 46); ctx.arc(D.x, D.floor - 46, 28, Math.PI, 0); ctx.lineTo(D.x + 28, D.floor); ctx.closePath(); ctx.fill(); ctx.stroke();
       for (const B of this.row.blooms ?? []) { const mine = W.hang?.at === B;
@@ -78,13 +94,13 @@ export class WoodVoicePiece implements StagePiece {
         if (mine) { ctx.strokeStyle = '#9a5f38'; ctx.lineWidth = 15; ctx.beginPath(); ctx.moveTo(p.x - 7, B.y + 40); ctx.lineTo(p.x - 9, p.y - 52); ctx.moveTo(p.x + 7, B.y + 40); ctx.lineTo(p.x + 9, p.y - 52); ctx.stroke(); ctx.lineWidth = 19; ctx.beginPath(); ctx.moveTo(B.hole[0] - 6, B.floor + 11); ctx.quadraticCurveTo(B.x - 40, B.floor + 16, B.x, B.floor - 22); ctx.quadraticCurveTo(B.x + 40, B.floor + 16, B.hole[1] + 6, B.floor + 11); ctx.stroke(); }
       }
       if (W.elder && W.elder.mode !== 'home') this.old(ctx, W.elder, host.t);
-      for (const m of W.moths) this.moth(ctx, m, host.t); for (const k of W.kids) if (k.mode !== 'home' && !this.overHim(k) && !(k.soft > 0)) this.kid(ctx, k, host.t, W.calls === 0 && !W.hang && k === W.kids[0], p.x);
+      for (const m of W.moths) this.moth(ctx, m, host.t); for (const k of W.kids) if (k.mode !== 'home' && !this.overHim(k) && !(k.soft > 0)) this.kid(ctx, k, host.t, p.x);
       // (at the little door it waves till nobody looks)
       const eyes = (x: number, y: number, r: number) => { for (const q of [-1, 1]) { ctx.fillStyle = C.ink; ctx.beginPath(); ctx.arc(x + q * r * 1.5, y, r, 0, 7); ctx.fill(); } }; // (each a pair of eyes in the doorway; the old one's are half shut)
       W.kids.forEach((k, i) => { if (k.mode === 'home') { ctx.fillStyle = C.come; ctx.beginPath(); ctx.arc(D.x - 12 + 12 * i, D.floor - (k.light ? 11 : 15) - (i === 1 ? 5 : 0), k.light ? 9 : 11, 0, 7); ctx.fill(); eyes(D.x - 12 + 12 * i, D.floor - (k.light ? 12 : 17) - (i === 1 ? 5 : 0), 1.8); } });
       if (W.elder?.mode === 'home') { ctx.fillStyle = '#7b8894'; ctx.beginPath(); ctx.ellipse(D.x + 2, D.floor - 48, 20, 15, 0, 0, 7); ctx.fill(); ctx.strokeStyle = C.ink; ctx.lineWidth = 2.5; for (const q of [-1, 1]) { ctx.beginPath(); ctx.arc(D.x + 2 + q * 7, D.floor - 50, 4, 0.1, Math.PI - 0.1); ctx.stroke(); } }
     } else if (layer === 'front') {
-      for (const k of W.kids) if (this.overHim(k) || k.soft > 0) this.kid(ctx, k, host.t, false, p.x); // (on his belly, and running over it: before him)
+      for (const k of W.kids) if (this.overHim(k) || k.soft > 0) this.kid(ctx, k, host.t, p.x); // (on his belly, and running over it: before him)
       // (Dot, asleep on his head: her mouth opens when she says it)
       const s = W.words.at(-1), warns = W.warns(p), stir = warns ? 1 : W.stirs * 0.5, says = (!!s?.dot && s.t < 0.7), x = p.x - p.facing * 4, y = p.y - 78 + Math.sin(host.t * 1.7) * 1.5; ctx.fillStyle = '#57b9c9'; ctx.strokeStyle = C.ink; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.ellipse(x, y, 17, 12, 0, 0, 7); ctx.fill(); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(x + p.facing * 5 - 4, y - 3); ctx.lineTo(x + p.facing * 5 + 4, y - 3); ctx.stroke(); ctx.fillStyle = C.ink; ctx.beginPath(); ctx.ellipse(x + p.facing * 11, y + 4, 3.5, says ? 5 : 1.2, 0, 0, 7); ctx.fill();
@@ -153,7 +169,7 @@ if (this.over > GIANT.comes) {
     const say = this.says(k), size = oof ? 18 : 15; ctx.font = `700 ${size}px 'Outfit', sans-serif`; const half = ctx.measureText(say).width / 2 + 12, clear = Math.max(0, 40 + half - Math.abs(k.x - him)) * (him < k.x ? 1 : -1);
     if (say && k.soft > 0) this.bubble(ctx, say, k.x, k.y - 150, size, C.word); /* (he stands on her: over his head, and over his own word) */ else if (say && !lap) /* (on him she says it under his arms, over his eyelids: layer 'screen') */ this.bubble(ctx, say, k.x + clear, k.y - 60, size, C.word); else { ctx.fillStyle = C.ink; ctx.textAlign = 'center'; for (const i of [0, 1, 2]) { const u = (t * 0.45 + i / 3) % 1; ctx.globalAlpha = Math.min(1, 3 * (1 - u)) * Math.min(1, u * 6); ctx.font = `700 ${11 + 10 * u}px 'Outfit', sans-serif`; ctx.fillText('z', k.x + 16 + 18 * u + 4 * Math.sin(u * 7), k.y - 34 - 40 * u); } ctx.globalAlpha = 1; }
   }
-  private kid(ctx: CanvasRenderingContext2D, k: Kid, t: number, first: boolean, him: number) {
+  private kid(ctx: CanvasRenderingContext2D, k: Kid, t: number, him: number) {
     if (k.asleep) { this.asleep(ctx, k, t, him); return; }
     if (k.starts > 0) this.bubble(ctx, '!', k.x, k.y - 66 - 26 * Math.sin((1 - k.starts / 0.7) * Math.PI), 20, C.word);
     const runs = k.mode === 'comes', up = k.mode === 'carried', step = Math.sin(k.gone * 0.16), h = runs || up ? 25 : 17; ctx.save(); ctx.translate(k.x, k.y - (runs ? Math.abs(step) * 4 : 0) - (k.starts > 0 ? 24 * Math.sin((1 - k.starts / 0.7) * Math.PI) : 0) - (this.wood.hang ? (this.wood.hang.at.pillow ? 64 : 92) * Math.max(0, 1 - ((k.x - this.wood.hang.at.x) / 62) ** 2) : 0) /* (up his arm, over his head and Dot's, and down the other) */); if (k.light) ctx.scale(0.76, 0.76); ctx.strokeStyle = C.ink; ctx.lineWidth = 3;
@@ -165,7 +181,6 @@ if (this.over > GIANT.comes) {
     ctx.fillStyle = C.ink; ctx.beginPath(); if (k.lean) { ctx.lineWidth = 2; ctx.arc(k.face * 3 - 5, -h - 4, 2.8, 0.1, Math.PI - 0.1); ctx.moveTo(k.face * 3 + 7.8, -h - 4); ctx.arc(k.face * 3 + 5, -h - 4, 2.8, 0.1, Math.PI - 0.1); ctx.stroke(); ctx.lineWidth = 3; } else { ctx.arc(k.face * 3 - 5, -h - 3, 2.6, 0, 7); ctx.arc(k.face * 3 + 5, -h - 3, 2.6, 0, 7); ctx.fill(); }
     if (!(runs || up)) { ctx.fillStyle = C.skin; ctx.beginPath(); ctx.arc(-4, -h + 6, 5, 0, 7); ctx.arc(4, -h + 6, 5, 0, 7); ctx.fill(); ctx.stroke(); } // (both hands over its mouth)
     if (k.light && !up) { ctx.globalAlpha = 0.5; ctx.strokeStyle = C.eye; ctx.setLineDash([4, 5]); ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(0, -h - 34, 9, 0, 7); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1; } // (she has no light: he carries it)
-    if (first) { const u = (t * 0.9) % 1; ctx.globalAlpha = 1 - u; ctx.strokeStyle = C.word; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(0, -h - 48, 6 + u * 20, 0, 7); ctx.stroke(); ctx.globalAlpha = 1; this.bubble(ctx, 'tap', 0, -h - 48, 15, C.word); }
     ctx.restore();
   }
   private moth(ctx: CanvasRenderingContext2D, m: Moth, t: number) {
