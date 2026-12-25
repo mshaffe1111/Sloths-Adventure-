@@ -4,6 +4,7 @@
  * curve down wherever she does not hang straight; and hands go exactly where they are told to hold. Her eyes lie BEHIND her face, in two holes with a painted rim, her brow's shadow on them: they look where he
  * will fly, their pupils are wide in the dark and small toward the moon, and they blink. Nothing here is a rule: every place comes from who asks.
  */
+import { HER, herWings } from './herShade.ts';
 import { glowPic } from './glow.ts';
 import { trackAtlas } from './atlasLoader.ts';
 import type { MonkeyLook } from './troopArt.ts';
@@ -152,9 +153,11 @@ export function paintGaze(ctx: G, x: number, y: number, k: number, open: number,
   const g = 0.66 * 1.32; for (const [ex, ey] of EYES.calm) put(ctx, 'pupil', -ex + (look.x / n) * 1.7, -ey + (look.y / n) * 1.7, 0, g, g); ctx.restore();
 }
 /** a dark trunk behind the way, from its roots at x, y up past `top` */
-export function paintTrunk(ctx: G, x: number, y: number, top: number): void {
-  const p = P.root, k = p[6], cut = 10, up = 300; ctx.drawImage(im!, p[0], p[1] + cut, p[2], p[3] - cut, x - p[4] / k, y + 8 - (p[5] - cut) / k, p[2] / k, (p[3] - cut) / k);
-  for (let at = y + 8 - (p[5] - cut) / k, i = 0; at > top; at -= up / k - 0.5, i++) { ctx.save(); ctx.translate(x - p[4] / k, at + 0.5); if (i % 2 === 0) ctx.scale(1, -1); else ctx.translate(0, -up / k); ctx.drawImage(im!, p[0], p[1] + cut, p[2], up, 0, 0, p[2] / k, up / k); ctx.restore(); }
+export function paintTrunk(ctx: G, x: number, y: number, top: number, foot = y): void {
+  const p = P.root, k = p[6], cut = 10, up = 430, h = up / k, at0 = y + 8 - (p[5] - cut) / k;
+  if (at0 < foot) ctx.drawImage(im!, p[0], p[1] + cut, p[2], p[3] - cut, x - p[4] / k, at0, p[2] / k, (p[3] - cut) / k);
+  // (only what is in the picture: `top` to `foot`)
+  for (let i = Math.max(0, Math.floor((at0 - foot) / (h - 0.5))), at = at0 - i * (h - 0.5); at > top; at -= h - 0.5, i++) { ctx.save(); ctx.translate(x - p[4] / k, at + 0.5); if (i % 2 === 0) ctx.scale(1, -1); else ctx.translate(0, -h); ctx.drawImage(im!, p[0], p[1] + cut, p[2], up, 0, 0, p[2] / k, h); ctx.restore(); }
 }
 export const paintJar = (ctx: G, x: number, y: number, k: number): void => put(ctx, 'jar', x, y, 0, k, k);
 /** warm light round a place, so far across */
@@ -182,8 +185,16 @@ export function paintWood(ctx: G, v: { x: number; y: number; w: number; h: numbe
 }
 /** something very great goes by before the stars, `u` (0..1) of its way: a shape, soft, and gone */
 export function paintShade(ctx: G, v: { x: number; y: number; w: number; h: number }, u: number): void {
-  if (u >= 1.25) return; const k = Math.max(5.2, (v.w / 166) * 0.85), x = v.x + v.w * (-0.45 + 1.9 * (u / 1.25)), y = v.y + v.h * (0.3 + 0.08 * Math.sin(u * 5)), was = ctx.globalAlpha; ctx.globalAlpha = was * 0.62 * Math.min(1, u * 6, (1.25 - u) * 6);
-  put(ctx, 'shadow', x, y, 0.35, k * (0.78 + 0.22 * Math.cos(u * 15)), k); ctx.globalAlpha = was;
+  if (u >= 1.25) return; const k = Math.min((v.w / 640) * 0.95, (v.h / 640) * 0.72), x = v.x + v.w * (-0.45 + 1.9 * (u / 1.25)), y = v.y + v.h * (0.34 + 0.06 * Math.sin(u * 5)), was = ctx.globalAlpha, q = herSoft(Math.round((Math.sin(u * 13) + 1) * (HER_BEATS - 1) / 2)); if (!q) return;
+  ctx.save(); ctx.globalAlpha = was * 0.6 * Math.min(1, u * 6, (1.25 - u) * 6); ctx.translate(x, y); ctx.rotate(0.5); ctx.drawImage(q, -HER.wide * 0.62 * k, -HER.wide * 0.62 * k, HER.wide * 1.24 * k, HER.wide * 1.24 * k); ctx.restore();
+}
+/** the Monarch's own shadow (herShade.ts: one outline for all of World 8), its edge soft: baked once for each beat of her wings, never blurred in a frame */
+const HER_BEATS = 7, herPics: Array<HTMLCanvasElement | undefined> = [];
+function herSoft(i: number): HTMLCanvasElement | null {
+  const had = herPics[i]; if (had) return had; if (typeof document === 'undefined') return null;
+  const n = 256, k = n / (HER.wide * 1.24), c = document.createElement('canvas'); c.width = c.height = n; const g = c.getContext('2d'); if (!g) return null;
+  // (only the shadow of the shape falls into the picture: the shape itself stands outside it)
+  g.shadowColor = '#070e20'; g.shadowBlur = 5; g.shadowOffsetX = n * 2; g.fillStyle = '#000'; g.translate(n / 2 - n * 2, n / 2); g.scale(k, k); herWings(g, 1, (i / (HER_BEATS - 1)) * 2 - 1); g.fill(); herPics[i] = c; return c;
 }
 /** is all of the view under our own night by now: then nothing of the world's is painted beneath it */
 export const nightStands = (): boolean => painted() && !!night(0);

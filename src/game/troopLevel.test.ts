@@ -6,7 +6,7 @@ import './headlessDom.ts';
 import { moments, onward, type MonkeyRow } from './troop.ts';
 import { smallRun, smallStep, SMALLEST } from './smallest.ts';
 import { TugRun } from './tug.ts';
-import { CHAIN } from './chain.ts';
+import { CHAIN, waitsAt } from './chain.ts';
 import { ChainRun } from './pieces/chainRun.ts';
 import { TROOP_TOY, troopLevelLayout, troopPartLayout } from './direct/troopHarness.ts';
 import { chairToy } from './direct/chairsToy.ts';
@@ -45,7 +45,9 @@ test('whom the pale one tosses him back to has him, though her eyes were shut th
 test('lost over the dark: a heart the first time at a bough, none the second, and set down on it', () => {
   const { r, t } = start(5), hearts: number[] = [], full = r.p.hp, h = L.troop!.rests![3];
   for (let f = 0; f < 30; f++) r.frame({});
-  for (let n = 1; n <= 2; n++) { Object.assign(r.p, { x: h.x1 + 200, y: h.y + 340, vx: 0, vy: 300, grounded: false }); for (let f = 0; f < 50; f++) r.frame({}); hearts.push(r.p.hp); assert.equal(t.log.filter((l) => l.what === 'set').length, n); assert.ok(Math.abs(r.p.y - h.y) < 6 && Math.abs(r.p.x - h.at) < 40, `at ${r.p.x}, ${r.p.y}`); }
+  // (he can be hurt: else "none the second" would prove nothing. ENG-W6MUD, 12-25)
+  r.safe = false; r.p.invincibleTimer = 0;
+  for (let n = 1; n <= 2; n++) { Object.assign(r.p, { x: h.x1 + 200, y: h.y + 340, vx: 0, vy: 300, grounded: false }); for (let f = 0; f < 50; f++) r.frame({}); hearts.push(r.p.hp); r.p.invincibleTimer = 0; assert.equal(t.log.filter((l) => l.what === 'set').length, n); assert.ok(Math.abs(r.p.y - h.y) < 6 && Math.abs(r.p.x - h.at) < 40, `at ${r.p.x}, ${r.p.y}`); }
   assert.deepEqual(hearts, [full - 1, full - 1]);
 });
 
@@ -123,4 +125,16 @@ test('where only a lean gets him on, it is said in words: after a while of only 
   hangs(0); r.frame({}); assert.equal(t.tells, null); let f = 0; for (; f < 120 && !t.tells; f++) r.frame({}); assert.equal(t.tells, 'Hold to a side: wider!'); assert.ok(f > 40, `after ${f} frames`);
   r.frame({ right: true }); r.frame({ right: true }); assert.equal(t.tells, null, 'he does it: no word');
   hangs(1); r.frame({}); r.frame({}); assert.equal(t.tells, 'Hold to a side: wider!', 'he has fallen from here: at once');
+});
+
+test('no log hangs in the open sky (Matt: a branch hangs on something): each has a trunk behind it, its chains\' small boughs too, on both settings', () => {
+  // (a trunk is 250 px across over its foot, a short log 148, a chain's great one 240 and its small boughs 94)
+  for (const set of ['normal', 'easy'] as const) {
+    const q = troopLevelLayout(set).beats[0].troop!, by = (x: number, half: number) => q.trunks!.some((z) => Math.abs(z.x - x) < 125 + half);
+    q.monkeys.forEach((m, i) => {
+      if (m.sits) return; assert.ok(by(m.x, m.chain ? 115 : 70), `${set}: monkey ${i + 1} at ${m.x}`); if (!m.chain) return;
+      m.chain.joins.forEach((s, k) => assert.ok(by(m.x + waitsAt(m.chain!, k).x + s * 44, 45), `${set}: bough ${k + 1} of the chain at ${m.x}`));
+      for (const k of m.chain.pale ?? []) assert.ok(by(m.x + waitsAt(m.chain, k, true).x - m.chain.joins[k] * 44, 45), `${set}: the pale one's bough ${k + 1} at ${m.x}`);
+    });
+  }
 });

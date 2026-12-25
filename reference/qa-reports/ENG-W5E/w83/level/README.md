@@ -21,3 +21,13 @@
 - **The tug answers** (tug-answers-upright.jpg, a flick at each call; tug-answers-sideways.jpg, mashing; dev page): every flick yanks him 46 world px at once, the pale one's arms stretch, and she draws him back slowly. Of a flick at the call the friend keeps some; a wrong one costs nothing any more. Nobody flicking: still about 10 s.
 - **Built page, start to door, 0.3 s hand, standing still for the smallest one:** 145.9 s upright, 147.0 s sideways, one fall each. Smallest 52.9 and 42.1 px, most pictures 271 and 292.
 - **Hands in the engine, to the light:** quick 118.8 s (119.5 before), ordinary 132.6 s, slow about 177 s and still falling: 3.0 in the high climb, 1.6 and 1.9 in the next two.
+
+## 4 to 7, and her shadow (4:30 PM ET)
+- **The slow hand** (hands.txt, 20 plays each, 0.5 s; before and after with the same corrected test hand): third climb 0.9 falls to 0.1; the high climb 3.0 to 0.7; two at once 0.8 to 0.7, hardly better; far over them 0.9 to 0.1. Ordinary: 1.4 to none in the high climb. Quick: none before or after. All 20 slow plays get home (19 before).
+  THE OLD NUMBERS WERE TOO HIGH in the last two climbs (1.6 and 1.9): my tool counted one landing in each as a fall. It also walked back under the monkey it had just left. Both cured (troopHands.ts; the walk in troopplay.mjs too).
+  What helped: her first call as he begins to lean came 0.24 s before the moment, and now nobody calls so late; the chimney is wider (0.27 s a leap, now 0.31); the last long leap is higher and nearer (0.27, now 0.38); who has fallen once is swung slower at once, not after two; a quick flick is kept till her moment, however slowly they swing.
+  The price: a slow thumb may now hang up to 5.8 s in one pair of hands (4.8 before).
+- **Trunks** (trunks-*.jpg): behind every log; a test holds it. Their bark slid with the picture before; it stands still now. Most pictures in a frame: 272 upright, 300 sideways.
+- **Her shadow** (her-shadow-a-bat.jpg): herShade.ts of cccee92f4, baked soft once for each beat; it falls over the trunks and under everybody. The butterfly is off the sheet.
+- **Words and door** (words-and-door.jpg): "Hold to a side!" again after the second short throw; no line at the door; the toy's white sheet comes 1.8 s later.
+- **Built page, start to door, 0.3 s hand:** 138.8 s upright, 149.5 s sideways, no fall. Smallest 52.9 and 42.5 px.

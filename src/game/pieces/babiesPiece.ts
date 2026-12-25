@@ -62,6 +62,9 @@ export class BabiesPiece implements StagePiece {
   /** (and no thumb walks him past the moment she gives him her light) */
   holdsHim(): boolean { return this.his || (this.part === 'home' && this.since < BABIES.still); }
   carries(): boolean { return this.his; }
+  /** how a high one is reached, said again to who has thrown short for her twice (READ-1: six in a row, the words were five minutes ago), till one is caught there */
+  private short = 0;
+  get tells(): boolean { return this.open >= 2 && this.part === 'throws' && this.short >= 2 && !this.thumb && !this.last; }
   respawn() { if (this.part !== 'carries' && this.part !== 'home') { this.part = 'wait'; this.caught = 0; this.on.fill(0); this.fly = null; this.loose = []; this.open = 1; } }
   private say(what: BabyLog['what'], who: number, t: number) { this.log.push({ t, what, who }); }
 
@@ -133,11 +136,11 @@ export class BabiesPiece implements StagePiece {
       flyStep(q, dt); q.turn += dt * 9 * Math.sign(q.vx || 1);
       const by = nearMother(r, q);
       if (by >= 0 && by === this.open) {
-        this.fly = null; this.got = 0; this.caught++; this.on[by]++; this.say('caught', by, t); sound.playRoadStepSoft(catchNote(this.caught - 1)); this.wake(); this.old = this.thumb; this.lean = 0; this.lingers = 0;
+        this.fly = null; this.got = 0; if (by >= 2) this.short = 0; this.caught++; this.on[by]++; this.say('caught', by, t); sound.playRoadStepSoft(catchNote(this.caught - 1)); this.wake(); this.old = this.thumb; this.lean = 0; this.lingers = 0;
       } else if (by >= 0) {
         // (shut eyes don't catch: she bounces off, delighted)
         this.fly = null; this.got = 0; this.bonk[by] = 1; this.loose.push({ x: q.x, y: q.y, vx: -q.vx * 0.35, vy: -260, turn: q.turn, t: 0 }); this.say('bonk', by, t); sound.playBounce(); if (by === 0 && this.robber) this.glad = 1.1;
-      } else if (q.vy > 0 && q.y > r.y + 190) { this.fly = null; this.got = 0; this.loose.push({ ...q, t: 0 }); this.say('dropped', -1, t); }
+      } else if (q.vy > 0 && q.y > r.y + 190) { this.fly = null; this.got = 0; this.loose.push({ ...q, t: 0 }); if (this.open >= 2) this.short++; this.say('dropped', -1, t); }
     }
     for (const l of this.loose) { l.t += dt; l.vy += TROOP.g * dt; l.x += l.vx * dt; l.y += l.vy * dt; l.turn += dt * 7; if (l.y > r.floor - 14 && l.vy > 0) { l.y = r.floor - 14; l.vy *= -0.45; } }
     this.loose = this.loose.filter((l) => l.t < 1.4);
@@ -193,6 +196,7 @@ export class BabiesPiece implements StagePiece {
     if (r.x < v.x - 500 && r.home < v.x - 200 || r.x > v.x + v.w + 500 || r.y > v.y + v.h + 400 || r.floor < v.y - 200) return;
     const paint = painted(); if (paint) paintLog(ctx, r.x - 172, r.x + 172, r.y - 12); else { ctx.fillStyle = '#4a4a55'; ctx.fillRect(r.x - 90, r.y - 13, 180, 13); }
     if (this.part === 'wait' || this.part === 'climb') { ctx.font = `700 23px ${FONT_UI}`; ctx.textAlign = 'center'; ctx.fillStyle = '#fffbe8'; ctx.fillText('Your turn!', r.x, r.y - 74); }
+    if (this.tells) { ctx.font = `700 23px ${FONT_UI}`; ctx.textAlign = 'center'; ctx.fillStyle = '#fffbe8'; ctx.fillText('Hold to a side!', r.x, r.y - 74); }
     const q = this.at(), hold = { x: q.x + Math.sin(q.a) * BABIES.arm.L, y: q.y + Math.cos(q.a) * BABIES.arm.L }, busy = this.part === 'throws' || this.part === 'slows', look = this.fly ?? hold;
     // the mothers, each with the babies she has
     MOTHERS.forEach((m, i) => {

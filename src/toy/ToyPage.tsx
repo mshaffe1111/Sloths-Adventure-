@@ -30,16 +30,17 @@ export function ToyPage({ toy }: { toy: Toy }) {
   const [here, setHere] = React.useState(!toy.here);
   const [muted, setMuted] = React.useState(sound.isMuted);
 
+  const ends = React.useRef(0);
   const start = React.useCallback(() => {
     if (!canvas.current) return;
     engine.current?.stop();
-    setOpen(false); setDone(false); setTold(true);
+    window.clearTimeout(ends.current); setOpen(false); setDone(false); setTold(true);
     setDifficulty(easy.current ? 'easy' : 'normal');
     const n = seed.current++, none = () => {};
     DIRECT_LEVELS[toy.id] = { id: toy.id, layouts: [{ normal: toy.lay(kind.current, 'normal', n), easy: toy.lay(kind.current, 'easy', n) }] };
     input.clearAll();
     engine.current = new GameEngine(canvas.current, { ...threadFixtureLevel(toy.id), unlocked: true }, input, {
-      onProgressUpdate: none, onDefeat: () => start(), onGuide: none, onFatal: none, onVictory: () => setDone(true),
+      onProgressUpdate: none, onDefeat: () => start(), onGuide: none, onFatal: none, onVictory: () => { ends.current = window.setTimeout(() => setDone(true), 1800); }, // (he goes in at the door first: nothing lies over that, READ-1 12-25)
     } as unknown as ConstructorParameters<typeof GameEngine>[3]);
     startLoaded(engine.current, false);
   }, [input, toy]);
@@ -52,7 +53,7 @@ export function ToyPage({ toy }: { toy: Toy }) {
     const look = () => { raf = requestAnimationFrame(look); const f = (engine.current as unknown as { pieces: Array<{ kind: string }> } | null)?.pieces; if (f && toy.gone(f)) setTold(false); if (toy.here && f) setHere(toy.here((engine.current as unknown as { player: { x: number } }).player.x, kind.current)); };
     look();
     (window as unknown as { __toy?: unknown }).__toy = { engine: () => engine.current };
-    return () => { cancelAnimationFrame(raf); engine.current?.stop(); };
+    return () => { cancelAnimationFrame(raf); window.clearTimeout(ends.current); engine.current?.stop(); };
   }, [start, toy]);
 
   return (
@@ -93,6 +94,7 @@ const CSS = `
 .ft-pick { position: absolute; z-index: 80; left: calc(env(safe-area-inset-left, 0px) + 10px); top: calc(env(safe-area-inset-top, 0px) + 62px); display: grid; gap: 8px; min-width: 236px; max-width: calc(100vw - 20px); box-sizing: border-box; max-height: calc(100vh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 72px); max-height: calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 72px); overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; -webkit-overflow-scrolling: touch; background: #fff; border-radius: 14px; padding: 12px; box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25); }
 .ft-row { display: flex; gap: 8px; }
 .ft-row > button { flex: 1; }
-.ft-over { position: absolute; inset: 0; z-index: 70; display: flex; align-items: center; justify-content: center; background: rgba(217, 217, 222, 0.6); }
+.ft-over { position: absolute; inset: 0; z-index: 70; display: flex; align-items: center; justify-content: center; background: rgba(217, 217, 222, 0.6); animation: ft-comes 0.5s ease-out; }
+@keyframes ft-comes { from { opacity: 0; } }
 .ft .ft-again { width: 104px; height: 104px; border-radius: 56px; display: grid; place-items: center; background: #fffbe8; }
 `;
