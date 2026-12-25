@@ -26,7 +26,7 @@ About 1:55 to 2:00 for a quick hand, 2:20 for an ordinary one (counted from the 
 | For | Ours |
 |---|---|
 | Awake | w8night (sky, far, trees, front), World 8's bark, moss and logs |
-| Asleep | w8sunset's sky and w8night's trees, turned violet; the same logs, lighter. 8-1 uses that sky for its own evening: tinted, it must not look like the same place |
+| Asleep | (the lead, 11:56 AM) no trees, no mountains: a violet sky, a floor of cloud below him, big slow stars, from cloud pictures we own (w8dawn, w8), so nobody takes it for 8-1's evening. The same logs, lighter |
 | The flower | the moonflower of World 5, bud and open, hung head down |
 | The fruit | the mango |
 | He yawns, Dot yawns, Dot asleep | idle-yawn; Dot's open beak (dot-perch-atlas) and her sleeping pose. The missing feather: painted out of her tail |
