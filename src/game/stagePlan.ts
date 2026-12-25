@@ -203,7 +203,8 @@ export const STAGE_PLAN: Record<number, StageSpec[]> = {
   ],
   // ACT III · THE IRON ROAD
   8: ([
-    S('sprint', 'As the Light Goes', 'Keep going as the light goes. The fireflies will show the way.'),
+    // (8-1 is a direct level (direct/level81.ts): the hill's shadow comes after him, and the great leaves fold in it; the shrine alone opens its exit)
+    { ...S('sprint', 'As the Light Goes', 'The sun is going down. Stay in what is left of it.'), end: 'stay in the sun', untimed: true },
     S('harvest', 'Night Blooms', 'Gather the pale night blooms by firefly light.'),
     // (direct/level83.ts: the night monkeys play catch with him; its third star: he let no little one fall, BabiesPiece.star)
     { ...S('vine_runner', 'Long Swings', 'Let the night monkeys throw you across.'), end: 'let the monkeys throw\u00a0you', untimed: true },

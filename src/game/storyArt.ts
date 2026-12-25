@@ -5,6 +5,7 @@ import { drawGolemEyes } from './golemSmall.ts';
 import { POKEY, drawPokeyFace, VISEMES, warmStoryHero } from './heroStory.ts';
 import { cameraAt, drawFx, flashAt, poseAt, shakeAt } from './storyShots.ts';
 import { devScale, renderScenery, renderOverlay, withBakeScale } from './scenery.ts';
+import { clearHeroScreen } from './heroLane.ts';
 import { drawHeroSloth, drawGirlfriendDaisy } from './vectorArt.ts';
 import { MEECA, warmStoryMeeca } from './jennifurSprite.ts';
 import { releaseHd } from './storyHd.ts';
@@ -1412,6 +1413,7 @@ function drawPlanned(ctx: CanvasRenderingContext2D, scene: StoryScene, t: number
     // (upright, storyTall.ts's worlds: the painting is not blown up to the tall screen, where only a few leaves of it were left, but as near as in the levels, its land behind the ground he stands on and its sky over it)
     //  (its nearest trees end just at the top of the screen, however tall that is: past their end the painting is only stripes)
     const tall = vh > w * 1.3 ? tallStrips(scene.world, top + h * ground) : null, view = tall?.view ?? vh * (1 + lift) + 4;
+    clearHeroScreen(); // (no hero stands in it: the last level's place for him is not kept clear here)
     withBakeScale(STORY_BAKE, () => renderScenery(ctx, scene.world, camX, 0, w, view, t, true, tall?.strips ?? view));
     ctx.restore();
     drawSetPieceScrolled(ctx, scene.world, scene.mood, w, h, t, scene.castle, scroll, top, vh > w * 1.3 ? { from: h * ground - (h * ground + top - lift * vh) * 0.8, floor: h * ground } : undefined);

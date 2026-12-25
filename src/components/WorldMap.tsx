@@ -8,7 +8,6 @@ import { testUnlockOn } from '../game/testUnlock.ts';
 import type { LevelConfig } from '../game/types.ts';
 import { WORLDS_DATA, stageDescription } from '../game/worldsData.ts';
 import { difficulty, subscribeDifficulty } from '../game/difficulty.ts';
-import { WorldThumb, requestThumbs } from './VistaCanvas.tsx';
 import { SceneBackdrop } from './title/TitleScene.tsx';
 import { Plaque } from './KitParts.tsx';
 import { SaveLoadDialog } from './SaveLoadDialog.tsx';
@@ -117,12 +116,6 @@ export const WorldMap: React.FC<WorldMapProps> = ({
     return () => window.clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [picked?.id, pickedOpen]);
-
-  // paint the little world pictures one by one, this world first
-  useEffect(() => {
-    requestThumbs([activeWorldId, ...WORLDS_DATA.map((w) => w.id).filter((id) => id !== activeWorldId)]);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
 
   // trail geometry follows the space it is given
   const trailRef = useRef<HTMLDivElement | null>(null);

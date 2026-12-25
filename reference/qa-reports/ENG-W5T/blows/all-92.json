@@ -1,0 +1,370 @@
+{
+ "levelStart": {
+  "output": -6.9,
+  "channel": -13.3
+ },
+ "ko_harpy": {
+  "output": -7.5,
+  "channel": -14.2
+ },
+ "bossSlam": {
+  "output": -7.6,
+  "channel": -11.9
+ },
+ "bossAppear": {
+  "output": -7.6,
+  "channel": -11.9
+ },
+ "jaguarCall_2": {
+  "output": -8.1,
+  "channel": -9.6
+ },
+ "hit_fur_heavy": {
+  "output": -8.3,
+  "channel": -5.9
+ },
+ "boaCall_2": {
+  "output": -8.4,
+  "channel": -10.3
+ },
+ "roar_1": {
+  "output": -8.5,
+  "channel": -15.4
+ },
+ "ko_boss": {
+  "output": -9.1,
+  "channel": -14.1
+ },
+ "ocelotCall_2": {
+  "output": -9.1,
+  "channel": -12.4
+ },
+ "power_1": {
+  "output": -9.2,
+  "channel": -16.9
+ },
+ "hit_generic_heavy": {
+  "output": -9.3,
+  "channel": -7.1
+ },
+ "caimanCall_2": {
+  "output": -9.3,
+  "channel": -11.5
+ },
+ "ko_unknown": {
+  "output": -9.4,
+  "channel": -7.3
+ },
+ "ko_frog": {
+  "output": -9.7,
+  "channel": -10.1
+ },
+ "roar_2": {
+  "output": -9.7,
+  "channel": -15.0
+ },
+ "roar_5": {
+  "output": -9.7,
+  "channel": -15.1
+ },
+ "hit_feather_light": {
+  "output": -9.9,
+  "channel": -9.3
+ },
+ "ko_snake": {
+  "output": -9.9,
+  "channel": -15.0
+ },
+ "ko_boa": {
+  "output": -9.9,
+  "channel": -16.3
+ },
+ "roar_0": {
+  "output": -10.0,
+  "channel": -15.3
+ },
+ "roar_4": {
+  "output": -10.0,
+  "channel": -15.2
+ },
+ "ko_tayra": {
+  "output": -10.1,
+  "channel": -18.4
+ },
+ "ko_ocelot": {
+  "output": -10.3,
+  "channel": -15.2
+ },
+ "ko_jaguar": {
+  "output": -10.4,
+  "channel": -19.0
+ },
+ "roar_8": {
+  "output": -10.5,
+  "channel": -15.8
+ },
+ "ko_eagle": {
+  "output": -10.6,
+  "channel": -18.1
+ },
+ "roar_9": {
+  "output": -10.7,
+  "channel": -16.2
+ },
+ "bossTell_7": {
+  "output": -10.8,
+  "channel": -16.0
+ },
+ "power_0": {
+  "output": -10.8,
+  "channel": -19.6
+ },
+ "roar_3": {
+  "output": -10.9,
+  "channel": -16.2
+ },
+ "roar_10": {
+  "output": -11.0,
+  "channel": -16.5
+ },
+ "bossTell_11": {
+  "output": -11.1,
+  "channel": -17.6
+ },
+ "bossTell_2": {
+  "output": -11.3,
+  "channel": -17.3
+ },
+ "roar_6": {
+  "output": -11.3,
+  "channel": -16.5
+ },
+ "splash_0": {
+  "output": -11.4,
+  "channel": -18.7
+ },
+ "tayraCall_2": {
+  "output": -11.4,
+  "channel": -14.1
+ },
+ "ko_ant_hazard": {
+  "output": -11.5,
+  "channel": -17.6
+ },
+ "ko_spider": {
+  "output": -11.7,
+  "channel": -20.1
+ },
+ "hit_feather_heavy": {
+  "output": -11.8,
+  "channel": -13.6
+ },
+ "ko_caiman": {
+  "output": -11.9,
+  "channel": -19.1
+ },
+ "bossTell_3": {
+  "output": -12.0,
+  "channel": -20.3
+ },
+ "bossTell_8": {
+  "output": -12.0,
+  "channel": -24.6
+ },
+ "roar_7": {
+  "output": -12.0,
+  "channel": -17.1
+ },
+ "bossTell_9": {
+  "output": -12.1,
+  "channel": -17.4
+ },
+ "hit_scale_light": {
+  "output": -12.3,
+  "channel": -15.4
+ },
+ "hit_scale_heavy": {
+  "output": -12.3,
+  "channel": -13.7
+ },
+ "bossTell_6": {
+  "output": -12.3,
+  "channel": -12.3
+ },
+ "jaguarCall_0": {
+  "output": -12.3,
+  "channel": -18.5
+ },
+ "bossTell_1": {
+  "output": -12.5,
+  "channel": -23.5
+ },
+ "bossTell_10": {
+  "output": -12.5,
+  "channel": -12.6
+ },
+ "bossTell_5": {
+  "output": -12.6,
+  "channel": -23.2
+ },
+ "hit_armor_heavy": {
+  "output": -12.9,
+  "channel": -12.9
+ },
+ "bossTell_4": {
+  "output": -13.1,
+  "channel": -24.6
+ },
+ "glide_0": {
+  "output": -14.5,
+  "channel": -16.4
+ },
+ "pz_lift": {
+  "output": -14.6,
+  "channel": -17.9
+ },
+ "power_2": {
+  "output": -14.8,
+  "channel": -22.5
+ },
+ "pz_throw": {
+  "output": -14.8,
+  "channel": -14.8
+ },
+ "hit_chitin_light": {
+  "output": -14.9,
+  "channel": -24.4
+ },
+ "splash_1": {
+  "output": -15.1,
+  "channel": -21.6
+ },
+ "log": {
+  "output": -15.3,
+  "channel": -14.0
+ },
+ "hit_armor_light": {
+  "output": -15.4,
+  "channel": -19.5
+ },
+ "crumble": {
+  "output": -15.6,
+  "channel": -25.1
+ },
+ "boaCall_0": {
+  "output": -15.6,
+  "channel": -27.3
+ },
+ "tayraCall_0": {
+  "output": -15.9,
+  "channel": -25.6
+ },
+ "gate": {
+  "output": -16.0,
+  "channel": -20.9
+ },
+ "pz_wrap": {
+  "output": -16.1,
+  "channel": -21.9
+ },
+ "hit_chitin_heavy": {
+  "output": -16.4,
+  "channel": -23.7
+ },
+ "hit_fur_light": {
+  "output": -16.5,
+  "channel": -24.3
+ },
+ "hit_generic_light": {
+  "output": -17.4,
+  "channel": -25.5
+ },
+ "kick": {
+  "output": -18.2,
+  "channel": -22.2
+ },
+ "pz_solved": {
+  "output": -18.2,
+  "channel": -27.3
+ },
+ "punch": {
+  "output": -18.6,
+  "channel": -23.8
+ },
+ "fruitWhistle": {
+  "output": -19.1,
+  "channel": -29.0
+ },
+ "ocelotCall_0": {
+  "output": -19.6,
+  "channel": -31.9
+ },
+ "pz_shift": {
+  "output": -19.7,
+  "channel": -28.5
+ },
+ "heartbeat": {
+  "output": -19.7,
+  "channel": -25.5
+ },
+ "horn": {
+  "output": -19.9,
+  "channel": -27.1
+ },
+ "caimanCall_0": {
+  "output": -19.9,
+  "channel": -26.7
+ },
+ "splash_2": {
+  "output": -20.0,
+  "channel": -28.1
+ },
+ "pz_press": {
+  "output": -20.4,
+  "channel": -29.3
+ },
+ "pz_pick": {
+  "output": -20.5,
+  "channel": -31.8
+ },
+ "pz_drop": {
+  "output": -21.5,
+  "channel": -30.1
+ },
+ "pz_lever": {
+  "output": -22.0,
+  "channel": -29.8
+ },
+ "thorns": {
+  "output": -22.2,
+  "channel": -32.5
+ },
+ "land_1": {
+  "output": -23.6,
+  "channel": -33.9
+ },
+ "glide_1": {
+  "output": -23.7,
+  "channel": -32.4
+ },
+ "kettle": {
+  "output": -23.7,
+  "channel": -34.6
+ },
+ "pz_reset": {
+  "output": -24.8,
+  "channel": -36.2
+ },
+ "glide_2": {
+  "output": -26.0,
+  "channel": -34.8
+ },
+ "land_0.5": {
+  "output": -30.7,
+  "channel": -39.3
+ },
+ "land_0.3": {
+  "output": -31.4,
+  "channel": -39.6
+ }
+}

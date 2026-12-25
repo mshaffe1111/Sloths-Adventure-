@@ -113,7 +113,8 @@ test('each stage: the themes its sections use are opened by its gates, it holds 
 });
 
 test('Easy is the same stage as Normal under kinder rules: the same sections, never more animals', () => {
-  for (const id of ['8-1', '8-6', '8-8']) {
+  // (three the generator still makes: 8-6 and 8-8 are laid by hand since 12-25, direct/world8.ts)
+  for (const id of ['8-1', '8-5', '8-9']) {
     for (let seed = 1; seed <= 4; seed++) {
       const n = w8Finish(buildGen2Stage({ config: cfgOf(id), kit: w8GameKit(Number(id.split('-')[1]), 'normal'), seed, difficulty: 'normal' }));
       const e = w8Finish(buildGen2Stage({ config: cfgOf(id), kit: w8GameKit(Number(id.split('-')[1]), 'easy'), seed, difficulty: 'easy' }));

@@ -81,9 +81,15 @@ test("1-6's posts and 8-1's sliver: RED without the narrow-bank drawer, GREEN wi
     assert.ok(Math.abs(b.y + (LIVE_POST_PX.pad / LIVE_POST_PX.h) * b.h - floor) < 0.5, 'its root pad stands on the floor');
     assert.ok(Math.abs((b.h / LIVE_POST_PX.h) / sx - 1) <= 0.25, "the picture's own shape kept within 25%");
   }
-  // (8-1, seed 38747 (layout 16), both settings: the 14 px sliver flush beside the log bank it continues)
+  // (8-1 as it was rolled till 12-25, seed 38747, both settings: the 14 px sliver flush beside the log bank it continues. The game's 8-1 is laid by hand now, and no roll of any other stage has such a sliver, so it is
+  //  built here from its seed)
+  const { buildGen2Stage } = await import('../../src/game/gen2/pipeline.ts'), { w8GameKit } = await import('../../src/game/gen2/worlds/w8Game.ts'), { w8Finish } = await import('../../src/game/gen2/worlds/w8.ts');
+  const rolled = (setting: 'normal' | 'easy') => {
+    const c = generateAllLevels().find((l) => l.id === '8-1')!, raw = w8Finish(buildGen2Stage({ config: { ...c, unlocked: true }, kit: w8GameKit(1, setting), seed: 38747, difficulty: setting })), st = setting === 'easy' ? easyStage(withGoals(raw)) : withGoals(raw);
+    return { st, inp: stagePaintInput(st, c)! };
+  };
   for (const setting of ['normal', 'easy'] as const) {
-    const b = await build('8-1', 16, setting);
+    const b = rolled(setting);
     const red = sideWalls(b.st.platforms, b.inp.f, none);
     assert.ok(red.length >= 1, `planted: 8-1 ${setting} without the drawer is caught`);
     assert.deepEqual(sideWalls(b.st.platforms, b.inp.f), [], `8-1 ${setting} with the drawer`);
