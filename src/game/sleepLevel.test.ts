@@ -49,25 +49,7 @@ for (const held of [1, 3, 9]) test(`under the bough with the leaves one flick ta
   const t = chairToy(SLEEP_TOY, (s) => sleepLayout('ground', s), 'normal'), l = sleepLayout('ground').sleepwalk!.ground!.leaves![0]; t.frame({}); Object.assign(t.p, { x: l.x - 60, y: 1000, vx: 0, vy: 0 }); for (let i = 0; i < 8; i++) t.frame({});
   for (let i = 0; i < held; i++) t.frame({ press: i === 0, jump: true }); for (let i = 0; i < 40; i++) t.frame({}); assert.equal(t.p.y, l.y); assert.ok(t.p.grounded);
 });
-/** the higher meeting: three on the left and four on the right, asleep, and they have met before */
-const high = () => {
-  const R = new Sleepwalk(sleepLayout('high').sleepwalk!.ground!.up!), y = R.row.meets![1], gap = R.row.gaps.findIndex((g) => g.y === y), g = R.row.gaps[gap]; R.met = 1;
-  for (const d of [0, 1]) R.walkers.filter((w) => w.den === d).forEach((w, i) => { const dir = d ? -1 : 1, slot = (dir > 0 ? g.x0 : g.x1) - dir * (64 + 21 * i); Object.assign(w, { how: 'in', t: 1, rung: 4, across: 3, x: slot, y, slot, dir, back: { x: slot, y, dir } }); });
-  const hang: Him = { x: (g.x0 + g.x1) / 2, y: y + 6, vx: 0, vy: 90, grounded: false }, stand = (x: number, vx = 0): Him => ({ x, y, vx, vy: 0, grounded: true }), end = R.row.ends!.find((e) => e.y === y && e.dir > 0)!, falls = () => R.log.filter((e) => e.what === 'falls').length, four = R.walkers.filter((w) => w.den === 1); return { R, gap, hang, stand, end, falls, four };
-};
-test('the higher meeting: he turns the four, is the bridge of the three, the wall of the four at the bough\'s end, and their bridge; nobody falls', () => {
-  const { R, gap, hang, stand, end, falls, four } = high(); run(R, 1.8, stand(four[0].x - 22)); assert.ok(four.every((w) => w.dir > 0), 'turned'); R.take(gap, hang);
-  while (!R.walkers.filter((w) => w.den === 0).every((w) => w.across === 4) && R.t < 20) R.step(DT, hang); assert.ok(four.every((w) => w.how === 'in'), 'they sleep till then'); run(R, 0.4, hang); R.leave(); for (let t = 0; t < 1.3; t += DT) R.step(DT, stand(Math.min(end.x - 34, hang.x + 285 * t), 285));
-  for (let t = 0; t < 9 && !four.every((w) => w.dir < 0); t += DT) R.step(DT, stand(end.x - 34)); assert.ok(four.every((w) => w.dir < 0)); R.take(gap, hang); run(R, 6, hang); assert.ok(four.every((w) => w.across === 4)); assert.equal(falls(), 0);
-});
-test('the higher meeting: nobody stands at the end: they waver there, go back to their places, and cross when he hangs there', () => {
-  const { R, gap, hang, stand, falls, four } = high(); run(R, 1.8, stand(four[0].x - 22)); R.take(gap, hang); run(R, 18, hang); assert.equal(falls(), 0); assert.ok(four.every((w) => w.across === 4), 'he only had to go on hanging there');
-});
-test('the higher meeting: he turns both rows: the first turns back, and nobody waits for ever', () => {
-  const { R, gap, hang, stand, falls, four } = high(), three = R.walkers.filter((w) => w.den === 0); run(R, 1.8, stand(four[0].x - 22)); run(R, 1.8, stand(three[0].x + 22)); run(R, 0.2, stand(1000)); assert.ok(four.every((w) => w.dir < 0)); assert.ok(three.every((w) => w.dir < 0));
-  R.take(gap, hang); run(R, 24, hang); assert.ok(R.walkers.every((w) => w.across === 4)); assert.equal(falls(), 0);
-});
-for (const wait of [0, 1, 3, 7]) test(`two thumbs: he hangs where they meet, one leans, the other flicks up ${wait} frames later: into the gap a floor up on that side`, () => {
+for (let wait = 0; wait <= 30; wait++) test(`two thumbs: he hangs where they meet, one leans, the other flicks up ${wait} frames later (up to a second): into the gap a floor up on that side`, () => {
   for (const dir of [-1, 1]) for (const k of [TREE.walls[0], TREE.meet]) {
     const t = chairToy(SLEEP_TOY, (s) => sleepLayout('tree', s), 'normal'), run = () => (t.e as unknown as { pieces: Array<{ kind: string; run: Sleepwalk }> }).pieces.find((q) => q.kind === 'sleepwalk')!.run, y = TREE.foot - TREE.storey * k, lean = dir < 0 ? { left: true } : { right: true }; t.frame({});
     const G = run().row.gaps, from = G.find((q) => q.y === y)!, mid = (q: { x0: number; x1: number }) => (q.x0 + q.x1) / 2, to = G.find((q) => q.y === y - TREE.storey && (mid(q) - mid(from)) * dir > 40), same = G.some((q) => q.y === y && (mid(q) - mid(from)) * dir > 40); if (!to || same) continue;

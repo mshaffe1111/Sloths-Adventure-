@@ -15,7 +15,7 @@
 | **3. Back: the bridge** | At the first gap they stand asleep and wait. He hangs, they cross: one gap with two, one with four, one with all he has. Only letting go of them costs a leaf ride | 0:23 | new |
 | **4. The quiet place** | At the tree's foot, in the hollow between two roots, they stop. **If he stands still, thumb off, they lean on him, one after the other, and a firefly sits on his nose.** He may walk straight on; then they go in at the two doors | 0:08 | new |
 | **5. The tree** | Two bunches (one plain floor), wall and bridge at once, the meeting, wall and bridge once more | 0:36 | as it is, less the ground and one plain floor |
-| **6. The higher meeting** | As the first, but with boughs' ends instead of walls: being second at the wrong time costs a fall. Only if W8-PITCH-2 finds the turning alone | 0:10 | new |
+| **6. The slow one** | On the floor over the second wall, once: he holds the door for the smallest, then one plain floor. (The first try, a meeting on boughs' ends, is out and its code is gone) | 0:20 | built, see below |
 | **7. The bed, the lullaby, the eighth** | Law | 0:16 | as it is |
 
 **Measured in gray since (6:30 PM, "The ground" in the toy, quick hand, real touches): parts 2 and 3 together 37 s with all seven, 26 s with only the five.** So the whole is about 2:01 with seven and 1:50 with five, as long as parts 1 and 4 are guesses.
@@ -29,15 +29,15 @@
 - **One hint at a time:** the lights lead; if his thumb rests for 4 s the pale picture of him comes in their place. In an opening that wants a wall the lights blink. After the bump they hover over the row he has to turn, always the same one.
 - **The pose tells the truth:** one step short of a gap he leans and looks down into it. His arms go out only when he is the bridge.
 - **After READ-2's yes (8:40 PM):** nobody gets by a wall across his tummy: a bunch he has turned turns again at the others' gap, whoever hangs there, and the pegs behind a wall take only those he has turned. They set out for an opening only when he stands in it, and lights blink there till he does. On the pegs one holds on to the left, the next to the right, so seven are always seen as seven. Sideways the tree stands in the middle, as big as the height allows: his floor and the one over it.
-- **For others, two thumbs:** a lean and a flick up to 0.36 s apart are one leap. Where he hangs with no gap on that side of the floor but one above it, a push to the side does not let go at once; it waits that long for the other thumb's flick, and only then hops (sleepwalkPiece.ts, `LEAN`). A one-thumb test hand never finds this: test with two touches.
-- **No drawn thumb or hand** (Matt, 10-26, HANDOFF.md; the lead, 9:09 PM): Dot sits on her ring, its arrow shows the way; the ring fills for press and empties for let go.
+- **For others, two thumbs:** a lean and a flick up are one leap. Where he hangs with no gap on that side of the floor but one above it, a push to the side does not let go at once; it waits 0.36 s for the other thumb's flick, and only then hops (sleepwalkPiece.ts, `LEAN`). A flick that comes later still, up to 0.7 s after he has let go (`LATE`), takes him into that gap from wherever he is in the air (READ-2's cure: a child leans first). A one-thumb test hand never finds this: test with two touches.
+- **No drawn thumb, hand, ring or arrow** (Matt, 10-26 and 10-29: "Its ugly and gives everything away"; the lead, 9:12 PM). What stands: Dot comes beside him and says it, in eight words at most ("Flick up. Let the little one through."), and the pale picture of him in the opening. While Dot walks in her sleep herself, at the end, there are no words: never two of her.
 - **The end:** when Dot is in bed he pulls himself up, by a thumb or by himself after 3 s, hangs over the rim beside them, yawns and sleeps. Then the button.
-- **The last meeting: he holds the door for the slow one** (the lead's words, 8:46 PM; "The slow one" in the toy, a piece of its own, not in the round; it goes in only if the next cold hand can say in one sentence what they did). Three from the left; the last is the smallest, in a striped cap too long for it, and yawns. The two quick ones are over and up on their pegs, and look back for it: "...?". When it is nearly over him, four come from the right, and they stand nose to nose on his tummy for 1.8 s. He lets go with a flick straight up: the hole keeps the row off, the small one slips over, slowed so that it can be seen (1.3 s), he drops back, and the row walks over him. A flick before the noses have met solves nothing and drops nobody. If he only hangs on they go back and try again; after the second bump a thumb shows it. The first door (two by two, against the clock) was played cold by W8-PITCH-2 and is out: one flick solved it by luck.
+- **He holds the door for the slow one** (the lead, 8:46 and 9:12 PM; played cold by W8-PITCH-1, seven of seven solved; in the tree once, and alone in the toy as "The slow one"). Three from the left; the last is the smallest, in a striped cap too long for it, and yawns. The two quick ones are over and up on their pegs, and look back for it: "...?". Four come from the right, and they stand nose to nose on his tummy. He lets go with a flick straight up: the hole keeps the row off, the small one slips over, slowed so that it can be seen (1.3 s), he drops back, and the row walks over him. **Once the small one is past his middle a flick counts, noses met or not; before that it hops back softly and nobody falls.** If he only hangs on they go back and try again; Dot says it from the first bump on. The very first door (two by two, against the clock) was played cold by W8-PITCH-2 and is out: one flick solved it by luck.
 
-**An ordinary hand:** my slow hand needs up to a tenth more in the tree, on Easy a third more; I guess 2:20 to 2:50 in all, a real child longer.
+**The whole round with the slow one in it** (real touches, from the nest to Dot in bed, 9:33 PM): quick hand 2:03, ordinary hand (0.5 s behind) 2:15 to 2:20, a very slow one (0.8 s, Easy) 2:44 to 2:48 with one leaf ride. These hands know the way; a real child is slower.
 
 ## What is taught where
-Wall alone, nothing at stake (the log) → wall in time (the pond) → bridge alone, they wait for him (first gap) → bridge with a line → both, one after the other (first floor) → both at once (wall floor) → which of the two FIRST (the meeting). The faint picture with the thumb stays for the flick up and the pull down, on the first floor. **The scripted first fall moves to the pond:** one steps in before he can be there and comes back on a leaf.
+Wall alone, nothing at stake (the log) → wall in time (the pond) → bridge alone, they wait for him (first gap) → bridge with a line → both, one after the other (first floor) → both at once (wall floor) → which of the two FIRST (the meeting) → WHEN may I go (the slow one). For the flick up and the pull down Dot says the words, on the first floor. No scripted fall any more: one law at every edge.
 
 ## The find: Dot stops counting
 **Five are on the way. Two are not.** Dot counts aloud, slower and slower, and after five not at all; nobody mentions it (ruled). So nobody tells him that two are missing. He could know: seven hollows in the nest, seven prints at the start, and twice a small print that leaves the path.
@@ -68,7 +68,7 @@ Wall alone, nothing at stake (the log) → wall in time (the pond) → bridge al
 4. **The nest with seven hollows,** empty and full.
 5. **Dot on foot, eyes shut.**
 
-By code, and it should stay so: prints, fireflies, the "mm?", the faint picture with the thumb.
+By code, and it should stay so: prints, fireflies, the "mm?", the faint picture of him in an opening.
 
 ## Work, and what I am not sure of
 - **New engine pieces, small:** they wait asleep at a gap's edge on the ground (today only on their pegs and in their rows); the bunches in the tree are filled with whoever he brings. The rest of the ground is the rule as it stands.
@@ -77,6 +77,6 @@ By code, and it should stay so: prints, fireflies, the "mm?", the faint picture 
 - **Can he pass a line on a narrow bough** without turning somebody? Running he may (built); standing still among them he is a wall. A child will do that by mistake. It may be funny, or a nuisance.
 - **8-9 is an errand with little ones too, and 7-3 and 2-3 were.** Here they never listen, never follow and never wake; there they come when he calls. That difference has to be seen in the first ten seconds.
 - **Speed:** not measured at all, not even the gray tree on a phone.
-- **If it gets too long, first to go:** the higher meeting, then the second at the stump.
+- **If it gets too long, first to go:** the slow one with its plain floor (20 s), then the second at the stump.
 
 **Order:** your yes to this page → the ground half in gray, a toy of its own (out, back, five and the two hidden ones) → W8-PITCH-1 or 2 plays it cold → ground and tree joined, played with five and with seven → picture 1 and picture 2, one still each, and look → the rest.

@@ -20,7 +20,7 @@ function below(row: SleepRow, from: Box): Set<number> {
   }
   return gaps;
 }
-for (const way of ['tree', 'five', 'six', 'level', 'high', 'meet', 'bridge', 'ground'] as const) test(`${way}: from every floor there is a way down to every gap below it`, () => {
+for (const way of ['tree', 'five', 'six', 'level', 'meet', 'bridge', 'ground'] as const) test(`${way}: from every floor there is a way down to every gap below it`, () => {
   const row = rowOf(way), tops = row.boxes.filter((b) => b.x1 - b.x0 > 40 && !row.boxes.some((q) => q !== b && q.x0 <= b.x0 && q.x1 >= b.x1 && q.y < b.y && q.bottom > b.y));
   for (const b of tops) { const can = below(row, b); row.gaps.forEach((g, i) => { if (g.y > b.y + 10) assert.ok(can.has(i), `${way}: from the floor at ${b.x0}..${b.x1}, ${b.y} down to the gap at ${g.x0}, ${g.y}`); }); }
 });

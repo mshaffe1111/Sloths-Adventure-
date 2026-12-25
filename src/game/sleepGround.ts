@@ -5,6 +5,8 @@
  */
 import { belly, BRIDGE, Sleepwalk, WALK, type Him, type SleepEvent, type SleepRow, type Walker } from './sleepwalk.ts';
 
+/** which of them is the smallest, in the cap too long for it */
+export const SMALL = 2;
 export const GROUND = {
   /** homeward they trot: times their pace */ trot: 1.45, /** on their way into the water they do not (times) */ stray: 0.8,
   /** he is as near as this: it is touched (px), running, and standing */ touch: 24, beside: 42,
@@ -33,7 +35,7 @@ export class GroundWalk extends Sleepwalk {
   override get done(): boolean { return !this.row.ground!.up && this.ready && this.walkers.every((w) => w.how === 'home'); }
   /** the tree with whom he has brought: half in either door; `ids`: who of these is who there, the missing last */
   upstairs(): { run: Sleepwalk; ids: number[] } {
-    const T = this.row.ground!.up!, ids = this.walkers.map((_, i) => i).sort((a, b) => +this.of[b].found - +this.of[a].found || a - b), n = this.found, one = Math.floor(n / 2);
+    const T = this.row.ground!.up!, ids = this.walkers.map((_, i) => i).sort((a, b) => +this.of[b].found - +this.of[a].found || a - b), n = this.found, one = Math.floor(n / 2), at = ids.indexOf(SMALL); if (at >= 0 && at < n && one > 0) { ids.splice(at, 1); ids.splice(one - 1, 0, SMALL); } // (the small one is the last of the first bunch: it is the slow one, up there)
     return { ids, run: new Sleepwalk({ ...T, late: this.walkers.length - n, dens: T.dens.map((d, k) => ({ ...d, n: k ? n - one : one })) }, this.easy) };
   }
   override take(gap: number, p: Him) { super.take(gap, p); this.passed = 0; }
