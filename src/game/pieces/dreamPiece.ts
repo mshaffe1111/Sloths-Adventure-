@@ -502,13 +502,18 @@ export class DreamPiece implements StagePiece {
   private himself(c: Ctx, host: PieceHost) {
     const H = this.row.hill!, floor = H.boughs[0][1], rise = (y: number) => breathe(y, host.t);
     if (!art.himself(c, host.view, host.t, H, floor, HILL.from[3], rise)) { c.fillStyle = '#8a5a34'; c.fillRect(H.x, H.y, HILL.from[2] * H.k, floor - H.y); }
+    const painted = this.paint();
     H.boughs.forEach((q, k) => {
-      if (q[3]) return;
+      if (q[3] || (painted && k < H.boughs.length - 1)) return; // (in paint they are folds of him)
       const y = q[1] - rise((q[1] - H.y) / H.k), tuft = k === H.boughs.length - 1, tw = tuft && this.ear < 0.7 ? Math.sin(this.ear * 34) * 0.12 * (1 - this.ear / 0.7) : 0;
       // (the tuft by his eye twitches when somebody treads on it)
+      if (painted) { art.tuft(c, H, rise((q[1] - H.y) / H.k), tw); return; }
       if (tw) { c.save(); c.translate(q[0] + q[2] / 2, y); c.rotate(tw); art.roll(c, -q[2] / 2, 0, q[2], 'fur'); c.restore(); } else art.roll(c, q[0], y, q[2], k <= 2 ? 'cloud' : 'fur');
     });
     const ex = H.x + HILL.eye[0] * H.k, ey = H.y + HILL.eye[1] * H.k, up = this.lifted() / 74, L = H.lid;
+    if (painted) {
+      const g = Math.max(0, Math.min(1, (this.lid - HILL.stirs - HILL.opens - HILL.looks) / HILL.dark)); art.eyeOfHim(c, H, 0, up, this.lifted(), this.lid >= 0 && this.lid < HILL.stirs ? Math.sin(this.lid * 60) * 4 : 0, g > 0 ? 1500 * g ** 3 : 0, H.x + 867, H.y + 462); return;
+    }
     if (up > 0) {
       c.fillStyle = '#5a4230'; c.beginPath(); c.ellipse(ex, ey + 6, 88, 12 + 58 * up, 0, 0, 7); c.fill();
       c.fillStyle = '#fffdf6'; c.beginPath(); c.ellipse(ex, ey + 6, 72, 4 + 50 * up, 0, 0, 7); c.fill();
