@@ -446,7 +446,7 @@ export class SwoopPiece implements StagePiece {
       const at = this.soonOver(); drawMistSleepers(ctx, this.asleep.filter((q) => q.dip === at), v);
       const o = this.other();
       this.comes = o ? Math.min(1, this.comes + 1 / 18) : 0;
-      if (o) { this.wings += ((o.held ? 1 : 0) - this.wings) * 0.35; const g = ctx.globalAlpha; ctx.globalAlpha = g * this.comes; drawBigShadow(ctx, this.tops, o.x, this.tops.at(o.x) - o.y, this.wings, host.t, v); ctx.globalAlpha = g; }
+      if (o) { this.wings += ((o.held ? 1 : 0) - this.wings) * 0.35; const g = ctx.globalAlpha; ctx.globalAlpha = g * this.comes; drawBigShadow(ctx, this.tops, o.x, this.tops.at(o.x) - o.y, this.wings, host.t, v, this.gray ? undefined : this.row); ctx.globalAlpha = g; }
       if (this.done && !this.way) return;
       // (standing he holds it furled by its stalk, like an umbrella)
       if (f.mode === 'perch' && !this.back && this.part !== 'walks' && this.part !== 'lays') { ctx.save(); ctx.translate(f.x + 17, f.y - 26); ctx.rotate(0.12); ctx.scale(0.86, 0.86); drawCanopy(ctx, this.rig.open, 1.5); ctx.restore(); }

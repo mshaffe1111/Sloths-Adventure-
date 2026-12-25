@@ -178,9 +178,10 @@ export function drawOwnShadow(ctx: CanvasRenderingContext2D, T: Treetops, x: num
 /** THE SECOND SHADOW on the leaves at x, `high` px under the one who throws it. ONE WHOLE SHAPE, never bent to the leaves (the lead and W8-PITCH-2, 12-24: bent it read as a crack): two wings,
  *  spread along the slope and tilted with it as a whole while he should hold; folded, a slim dart with its head down the slope when he should let go. Its edge is moonlit, and once in a while
  *  the wings beat, so the eye knows it lives. Where the leaves lie under the picture it lies flat on the mist along the picture's foot: it is never out of sight */
-export function drawBigShadow(ctx: CanvasRenderingContext2D, T: Treetops, x: number, high: number, open: number, t: number, v: View): void {
+export function drawBigShadow(ctx: CanvasRenderingContext2D, T: Treetops, x: number, high: number, open: number, t: number, v: View, /** in paint: the wood she lies on */ wood?: SwoopRow): void {
   const R = 95, a = T.at(x - R), b = T.at(x + R), lean = Math.max(-1.05, Math.min(1.05, Math.atan2(b - a, 2 * R))), on = (T.at(x) * 2 + a + b) / 4 + 50 * Math.cos(lean), foot = v.y + v.h - 50, tilt = lean * Math.max(0, 1 - Math.max(0, on - foot) / 90), k = Math.max(0.78, 1 - high / 2200);
   const q = (t % 2.4) / 0.6, beat = q < 1 ? Math.sin(q * Math.PI) ** 2 : 0, o = 0.2 + 0.8 * open * (1 - 0.45 * beat), shut = 1 - open, down = lean >= 0 ? 1 : -1;
+  if (wood && glint(ctx, wood, x - Math.sin(tilt) * 50, Math.min(on, foot), (c) => { c.rotate(tilt + down * shut * (Math.PI / 2)); c.scale(k * (0.95 + 0.2 * shut), k * (0.9 + 0.3 * shut)); wings(c, o); })) return;
   ctx.save();
   // (in on the leaves, not out over the air beside them)
   ctx.translate(x - Math.sin(tilt) * 50, Math.min(on, foot));
@@ -191,6 +192,24 @@ export function drawBigShadow(ctx: CanvasRenderingContext2D, T: Treetops, x: num
   ctx.globalAlpha = g * 0.84; ctx.fillStyle = '#020407'; ctx.fill(); ctx.globalAlpha = g * 0.95;
   ctx.strokeStyle = '#9db6cf'; ctx.lineWidth = 4; ctx.stroke();
   ctx.restore();
+}
+/** IT HAS TO BE SEEN TO BE FOLLOWED, on leaves as dark as itself (the lead, 12-24: "the leaves glint in the moonlight round her outline"): round her the wood's own leaves shine out, softly to nothing, and never
+ *  the air beside them. The same baked wood once more, cut out by a soft round in a small canvas of its own and laid on itself with `lighter`: no clip, no blend that has to read the picture back. And she herself lies on
+ *  leaves only: her outline cut out of the same wood. `path`: her outline, drawn round (0, 0) */
+const GLINT = { reach: 205, sharp: 0.75, bright: [1, 0.4], dark: 0.8 } as const;
+let shine: HTMLCanvasElement | null = null, round: HTMLCanvasElement | null = null;
+function glint(ctx: CanvasRenderingContext2D, r: SwoopRow, x: number, y: number, path: (c: CanvasRenderingContext2D) => void): boolean {
+  const tiles = baked.get(r); if (!tiles) return false;
+  const { reach: R, sharp } = GLINT, side = Math.round(2 * R * sharp);
+  if (!shine || !round) {
+    shine = document.createElement('canvas'); round = document.createElement('canvas'); shine.width = shine.height = round.width = round.height = side;
+    const m = round.getContext('2d')!, l = m.createRadialGradient(side / 2, side / 2, side * 0.2, side / 2, side / 2, side / 2); l.addColorStop(0, 'rgba(0,0,0,1)'); l.addColorStop(0.45, 'rgba(0,0,0,0.75)'); l.addColorStop(1, 'rgba(0,0,0,0)'); m.fillStyle = l; m.fillRect(0, 0, side, side);
+  }
+  const c = shine.getContext('2d')!, leaves = () => { c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = 'source-over'; c.clearRect(0, 0, side, side); c.setTransform(sharp, 0, 0, sharp, (R - x) * sharp, (R - y) * sharp); for (const q of tiles) if (q.x1 > x - R && q.x0 < x + R && q.y1 > y - R && q.y0 < y + R) c.drawImage(q.c, q.x0, q.y0, q.x1 - q.x0, q.y1 - q.y0); };
+  leaves(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = 'destination-in'; c.drawImage(round, 0, 0);
+  const g = ctx.globalAlpha; ctx.save(); ctx.globalCompositeOperation = 'lighter'; for (const b of GLINT.bright) { ctx.globalAlpha = g * b; ctx.drawImage(shine, x - R, y - R, 2 * R, 2 * R); }
+  leaves(); c.globalCompositeOperation = 'source-in'; c.translate(x, y); path(c); c.fillStyle = '#02050b'; c.fill();
+  ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = g * GLINT.dark; ctx.drawImage(shine, x - R, y - R, 2 * R, 2 * R); ctx.restore(); return true;
 }
 /** THE BIG ONE IS A BAT (the lead, 12-24; in 8-10 she says so): one half of its outline from between the ears to the tail, spread and folded, x out from its middle, its head up the page */
 const BAT = {
