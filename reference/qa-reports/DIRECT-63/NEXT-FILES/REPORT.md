@@ -59,3 +59,9 @@ A real phone, iPhone or Android; Safari; how the late music sounds when it fades
 ## Learned
 1. The biggest waits were not the level's own pictures but what others had left on the line: music for the card after the level, the orchestra, a closed story's cast.
 2. A figure is worth nothing until the picture he stands in has been looked at.
+
+## 12-25, on the joined tree ddb8e5473 (stopped measuring 1:23 PM ET)
+**The lists of all 102 levels recorded again.** New: `props/dress-under` in all of World 1's nine levels, `props/w4-bellies` in all of World 4 and in every guardian's level but World 7's, `w7/short-slab` in all of World 7, the noon forest in 7-4 (which no longer asks for `w7/asks`). By the roll of a layout, not by a change: `bounce` in 8-9, 9-3 and 9-6, the snail in 10-3; and four small files of 1-4 and 1-5 (the falling pod among them, a danger) did not come up this time and were put back by hand: a recording should add to the old list and name what it did not see, not drop it (next release).
+**Frames**, against the same tree without the loading, nothing else running. 4-3 with everything in, three rounds: middle 1.01, 1.01, 1.02x, slowest twentieth 1.01, 1.00, 1.03x. With about 70 files coming in: middle 1.01, 0.98x, slowest twentieth 1.01, 1.02x. (A 1.59x of this morning came from other programs running beside it.) In real play on an empty phone, the first 40 s: middle frame 23 ms with it, 38 without; 17 and 6 frames over 50 ms, without 49 and 44.
+**One jerk, with and without it**: when the far forest arrives while he plays, one frame of about a quarter of a second (it is cut to size at once). Next release: spread it.
+**Memory**, ten levels in a row, two rounds: 1,366 and 1,385 MB after the tenth, before 1,345 and 1,341.
