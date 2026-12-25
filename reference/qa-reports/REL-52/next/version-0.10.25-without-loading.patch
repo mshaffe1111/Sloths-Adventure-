@@ -12,7 +12,7 @@ index 2e67363830..b6c9719686 100644
    "scripts": {
      "dev": "vite --port=3000 --host=0.0.0.0",
 diff --git a/src/game/whatsNew.ts b/src/game/whatsNew.ts
-index 729fe56836..121c910642 100644
+index 729fe56836..9e90fd42e3 100644
 --- a/src/game/whatsNew.ts
 +++ b/src/game/whatsNew.ts
 @@ -19,6 +19,16 @@ export interface Release {
@@ -22,9 +22,9 @@ index 729fe56836..121c910642 100644
 +  {
 +    version: '0.10.25',
 +    date: '2026-12-25',
-+    title: 'Up and over, in one stroke',
++    title: 'Smoother off the mark',
 +    items: [
-+      'One stroke up and over steers me from anywhere. And a quick flick is never lost!',
++      'A lazy flick is a jump now, even when my other thumb lands at the same time.',
 +      '7-4 sets off smoothly now. No more stutter in my first steps!',
 +      'World 4\'s monkeys, and Meeca on the title, are whole again. No forest shines through!',
 +    ],

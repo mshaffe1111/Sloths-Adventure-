@@ -1,49 +1,76 @@
-**DRAFT (REL-52, 12-25). The lead opens the pull request, not I. OPEN: the version number and What's New (the lead's), the frozen commit, GitHub's run, every row marked "open". More joins may come today.**
+**DRAFT (REL-52, 12-25). The lead opens the pull request, not I. OPEN means: not proved yet. If the loading comes out (joins 17 and 27, the lead's word), everything marked [LOADING] goes with it.**
 
-**Candidate:** `t-eng-w6a`, OPEN. Built on 0.10.24 (PR #101, main `3de665660b4a00b3aa6b3e8981693a67f6aa3e8f`).
+**0.10.25, "Quicker off the mark"** ([LOADING] out: "Smoother off the mark"). Candidate: `t-eng-w6a`, OPEN (join 29 is `ddb8e547321d8edfff5974bc45eeb2a1c84244d1`; the picture lists and the version come on top). Built on 0.10.24 (PR #101, main `3de665660b4a00b3aa6b3e8981693a67f6aa3e8f`).
 **Merging:** please use **"Create a merge commit"** (the other two buttons would stop the live site from publishing).
 
 ## What a player gets
-- **The thumbs.** A lazy flick is a jump even when the other thumb lands before it is decided, and that thumb's push is not forgotten when the first one lifts. (ENG-STEPFOOT; one commit, so it can be taken out alone.)
-- **The next level's files are fetched before he needs them,** so a level starts sooner on a slow line. On the website the offline store, which on a first visit brings the whole game, steps aside meanwhile and goes on by itself; the Android app has no such store. (DIRECT-63. HELD until its own suite and draw check are through: the lead's word.)
-- **The story pictures, all worlds:** no flat drawn pieces over the paintings any more (webs, a blue band, a cone, leaf strands, a second moon); held upright each painting is at its right size. The ending: the collars and the reunion in World 10's own light, home stands at home, tea at four at the Queen's table with the General in the chair, Meeca with her scarf, the snail, the squirrels and their sign, Dot white with flour.
-- **World 7, what 0.10.24 left open:**
-  - 7-1: the last gate's stone runs up out of the picture, no end of it in the open sky.
-  - 7-2: on the second wall one stone stands 60 px nearer the wall; a child no longer flies over it and falls a whole storey.
-  - 7-4: the slide's stutter: its dark scene is drawn smaller while it rushes, whole at its start, under a pause and at its end; and its pictures are made ready under the title card, not in his first second.
-  - 7-6: a fresh push up under a roof he dug himself takes him along it; the two plants at x 4,167 and 13,795 stand on their ground; the fall of the hall is lighter to draw.
-  - 7-9: its halls and the great face's walls are kept ready in squares, so the picture stutters less.
-  - Words: the last doors say their whole sentence; five start cards and 7-5's end card say what the level is; the eleventh chair is named.
-  - Short carved slabs and long carved ledges have pictures of their own length, no carving pressed or pulled. The stone sentry's edge and spear are smooth.
-- **Painted plants and flowers whole again,** in every world that has them: no scraps of a neighbour, no leaf cut straight at the top.
-- **World 4's monkeys** have whole bellies, hands, feet, ears and tongues in all thirteen poses; one saw the forest through them.
-- **4-9 on Easy:** nobody can get on to a door's walls any more, and so not into the shaft nobody could leave. (Live since before 0.10.24.)
+- **The thumbs.** One stroke up and over steers him from anywhere, and a quick flick is never lost, even when the other thumb lands at the same moment. The curl at a flick's end turns nobody round.
+- [LOADING] **Stages open sooner on a slow line.** The next level's files are fetched before he needs them, and in the order of what they are worth: the ground and Pokey first, the far forest last. On the website the offline store, which on a first visit brings the whole game, steps aside meanwhile and goes on by itself; the Android app has no such store.
+- **7-4** no longer stutters in his first steps, and its slide is lighter to draw.
+- **World 4's monkeys, World 1's coati and white hibiscus, and Meeca on the title** are whole again: one saw the forest through them. 34 painted plants and flowers are whole too.
+- **The story pictures, all worlds:** nothing flat drawn over the paintings any more, each at its right size held upright. The ending stands where it says it stands: home at home, the collars and the reunion in World 10, tea at four at the Queen's table with the General in the chair.
+- **What's New** (the lead's yes): "A lazy flick is a jump now, even when my other thumb lands at the same time." / [LOADING] "When the internet is slow, stages open sooner. The floor first, the forest after!" / "7-4 sets off smoothly now. No more stutter in my first steps!" / "World 4's monkeys, and Meeca on the title, are whole again. No forest shines through!"
 
-## For us
-- CI runs the tests in twelve parts, and the two longest test files are cut into five by whole tests: names and count the same (42 and 13); every one of the 1,315 files runs once (CHECKED, `tools/team/shardproof.sh`). A run should take about 37 minutes, not 52.
-- One stray row of paint out of World 8's middle sky; no level that is live shows it.
-
-## Known, and left for later
-OPEN: to be filled from the last read. Not in this release: the held thumb (DIRECT-59; the lead's word, 12-25); World 8; World 7's old generator (about 2,650 lines) goes out after this release.
+## What changed, join by join (on `281897ead`, 0.10.24's head)
+| # | From | In one line |
+|---|---|---|
+| 1 | DIRECT-64 | 4-9: nobody gets on to a door's walls any more, and so not into the shaft between them (open on Easy, live); 7-1's last gate runs up out of the picture |
+| 2 | ENG-W6MUD | 34 painted plants and flowers whole; in World 7 none stands half in the air at the end of its ground (7-6) |
+| 3 | DIRECT-62 | Story pictures in our own paint: no drawn webs, bands, cones or second moons; the ending's home at home |
+| 4 | ENG-W7DIG | 7-6: a fresh push up under his own roof does what a held one does |
+| 5 | DIRECT-62 | World 7's words: five start cards and 7-5's end card say what the level is; the eleventh chair is named and in view |
+| 6 | DIRECT-62 | Story pictures 1 to 4: the collars and the reunion in World 10's light, Meeca at her desk and window |
+| 7 | ENG-LIGHT | 7-9's stones are kept ready in squares, not laid anew each frame |
+| 8 | ENG-W6MUD | Plant 24 grows where the torn plant 20 did, in Worlds 3, 5, 8 and 10 |
+| 9 | DIRECT-62 | Story pictures 5, 6 and 10: the snail, the squirrels and their sign, Dot white with flour |
+| 10 | ENG-W7DIG | World 7's last doors say their whole sentence |
+| 11 | DIRECT-62 | Tea at four, the scarf, the carving; the old tea painting is out of the game |
+| 12 | ENG-W6MUD | 7-2: one stone 60 px nearer the wall; a child no longer flies over it and falls a whole storey |
+| 13 | ART-W6 | One stray row of paint out of World 8's middle sky; no live level shows it |
+| 14 | ENG-LIGHT | 7-4's slide: its dark scene at three quarters of the size while it rushes, whole when it stands |
+| 15 | ENG-STEPFOOT | THE CONTROLS, above; one commit, can be taken out alone |
+| 16 | ENG-BOTS2 | 7-2's scripted child begins the wall again after a lost life (a test) |
+| 17 | DIRECT-63 | [LOADING] The next level's files before he needs them; one commit, can be taken out (with 27) |
+| 18 | ENG-LIGHT | 7-6 and 7-2: nothing is drawn under the falling carving; a square of ground takes only its own part of a bank's underside |
+| 19 | ENG-LIGHT | The stone sentry's edge and spear are smooth in 7-8 and 7-9 |
+| 20, 21 | DIRECT-52 | World 7's short slabs and long ledges have pictures of their own length, nothing pressed or pulled |
+| 22 | REL-52 | GitHub's tests in twelve parts, the two longest test files cut into five (no game code) |
+| 23, 25 | ENG-W6MUD | World 4's monkeys: bellies, hands, feet, ears and tongues, all thirteen poses |
+| 24 | ENG-LIGHT | 7-4 makes its slide's pictures ready under the title card, not in his first second |
+| 26 | ENG-W6MUD | World 1's coati and hibiscus whole; two mushrooms and a butterfly without another tree's corner |
+| 27 | DIRECT-63 | [LOADING] The floor before the forest; three of Pokey's clips after the opening, painted poses stand in |
+| 28 | ENG-W6MUD | Meeca on the title: eyes, headband, bib and shoes whole |
+| 29 | ENG-W89 | Worlds 6 and 7: trunks sawn off flat at the ground strip's edge are stumps with a top |
+| 30 | DIRECT-63 | [LOADING] OPEN: the picture lists recorded again on the last tree |
 
 ## The checks
 | Check | On | By | Result |
 |---|---|---|---|
-| The tree rebuilt from 0.10.24's head with the lead's page alone, by a second pair of hands | tree `d6592bd96d95263bceca028b3b7c03700c8fceba` (joins 1 to 22) | REL-52 | every proof on the page the same, the end tree the same to the last byte (CHECKED) |
-| Every join read a second time | `2e7166076` (joins 1 to 25; later ones OPEN) | REL-52 | no line of either side lost, no test file deleted, none skipped, no known list grew; six test lines were replaced, each read, none looser (CHECKED) |
-| Types, generality, known lists, picture sizes, times | `2e7166076` | REL-52 | pass (CHECKED) |
-| The whole test suite, on two machines | OPEN | ENG-W6A, REL-52 | OPEN |
-| GitHub's run of the frozen commit | OPEN | GitHub | OPEN |
-| The layout lock against 0.10.24 | OPEN | OPEN | OPEN |
-| Draw, paint, green, slot, clip and keyboard checks | OPEN | OPEN | OPEN |
+| The whole suite and every gate, last run | OPEN: the frozen commit | GitHub | OPEN |
+| The same before it, run 51823065716 | `36f09cb7b` (joins 1 to 28) | GitHub | OPEN |
+| The open suite on two machines: every file that the joins can reach | joins 22 to 25 | ENG-W6A, REL-52 | REL-52: 567 files, no red (CHECKED); ENG-W6A: 446 less the 133 answered here, all green (REPORTED) |
+| The tree rebuilt from 0.10.24's head with the lead's page alone, by a second pair of hands | joins 1 to 22 | REL-52 | the same tree to the last byte, `d6592bd96d95263bceca028b3b7c03700c8fceba` (CHECKED) |
+| Every join read a second time | joins 1 to 29 | REL-52 | no line of either side lost; no test file deleted, none skipped, no known list grew; every replaced test line read, none looser (CHECKED) |
+| Types, generality, known lists, picture sizes, times | `36f09cb7b` | REL-52 | pass (CHECKED) |
+| The layout lock | join 28 or before | ENG-W6A | 3,264 builds the same as at join 15; outside World 7 only 4-9 differs from live, as meant (REPORTED) |
+| Paint check, three parts; engine tools' tests; tierBots; the 1-1 seed check | `36f09cb7b` | REL-52 | OPEN, running |
+| Slots, coverage, draw gate, green, keyboard, clip, builds | OPEN | ENG-W6A | OPEN |
 | Played by touch | OPEN | the lead | OPEN |
 
 ## Play Store §6
 | # | Item | Proof |
 |---|---|---|
-| 1, 2 | Insets; Back on a new screen | OPEN |
-| 3, 4 | Nothing sent, nothing loaded from the web | OPEN: the store build again; the offline store's new helper file (`src/sw-line.js`) must be in the web build only |
+| 1, 2 | Insets; Back on a new screen | OPEN: clipcheck; no new screen |
+| 3, 4 | Nothing sent, nothing loaded from the web | the store build of `36f09cb7b`: "Store build check passed", no tracking, ads, collector, service worker or outside addresses, and neither the lists nor the offline store's helper is in it (CHECKED); OPEN: again on the frozen commit |
 | 5 | Sound stops in the background | OPEN |
 | 6 | Leaving, coming back and rotating keep the place | OPEN |
-| 7 | No dead ends | OPEN |
+| 7 | No dead ends | the lock: no layout outside World 7 moved but 4-9's, which closes a dead end; 7-2 and 7-6: OPEN |
 | 8 | Saves survive | OPEN: a finished 0.10.24 save |
+
+## Not checked, and known
+- **No phone.** Frame times were read on a machine with no graphics chip; the slow line is a slowed line in a browser here, not a real one.
+- **Not looked at by me:** the story pictures and the repaired animals inside a running level; the lanes and the lead saw them (REPORTED).
+- **Left for later:** the held thumb (DIRECT-59); World 8; World 7's old generator, about 2,650 lines, goes out after this release; of 0.10.24's list, nobody has said these are done: 7-4's thin dark line in the back wall sideways (x 5,275) and two faint specks upright; "four minutes" in the opening against 7-9's card; 5-3's small flag and petals upright; the map's end-of-world card over some stars on very small screens. (OPEN: the lead strikes what is done.)
+
+---
+_Generated by [Claude Code](https://claude.ai/code)_
