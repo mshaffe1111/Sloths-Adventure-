@@ -33,5 +33,10 @@ test('no fall leaves the world, and none costs anything: into every gap of the g
       let low = 0; for (let i = 0; i < 45; i++) { r.frame(down && i > 15 ? { down: true } : {}); low = Math.max(low, r.p.y); }
       assert.ok(low < 1640, `${at}: he went down to ${Math.round(low)}`); assert.ok(r.p.grounded && (run.run.hangs || Math.abs(r.p.y - 1500) < 8), `${at}: he is at ${Math.round(r.p.x)}, ${Math.round(r.p.y)}`); assert.equal(r.p.hp, hp, `${at}: a heart`);
     }
+    // (and out of it again, by a flick: straight up, to the left, to the right. Wherever he comes down, he is on a floor or hangs)
+    for (const [a, b] of holes) for (const way of [{}, { left: true }, { right: true }]) {
+      Object.assign(r.p, { x: (a + b) / 2, y: 1470, vx: 0, vy: 300, grounded: false }); for (let i = 0; i < 30; i++) r.frame({}); let low = 0; for (let i = 0; i < 90; i++) { r.frame({ ...way, ...(i < 6 ? { jump: true, press: i === 0 } : {}) }); low = Math.max(low, r.p.y); }
+      assert.ok(low < 1640, `${s}: out of the gap ${a}..${b} ${JSON.stringify(way)}: down to ${Math.round(low)}`); assert.equal(r.p.hp, hp);
+    }
   }
 });
