@@ -24,7 +24,7 @@ export function hand99(e, _way, who, seed) {
     const go = (x, near) => { if (Math.abs(p.x - x) <= near && p.grounded && Math.abs(p.vx) < 30) return true; if (Math.abs(p.x - x) > near) out[p.x < x ? 'right' : 'left'] = true; return false; };
     if (w.do === 'go') {
       const to = m.places[w.way.to], a = w.way.at;
-      if (w.way.vine) { if (p.climbing || go(a, 10)) { delete out.left; delete out.right; out[p.y < to.floor - 6 ? 'down' : 'up'] = true; if (Math.abs(p.y - to.floor) < 6 && p.grounded) ask = 0; } return out; }
+      if (w.way.vine) { if (p.climbing || go(a, 10)) { delete out.left; delete out.right; if (Math.abs(p.y - to.floor) < 6 && p.grounded) ask = 0; else out[to.floor > m.places[w.way.from].floor ? 'down' : 'up'] = true; } return out; }
       if (w.way.needs === 'stick') {
         // (up, his thumb left there; and he leans at the wall till he is over it)
         if (!up) { if (!go(a, 20)) return out; up = true; low = 0; out.press = out.jump = true; return out; }
