@@ -9,7 +9,7 @@
 4. **The easy wall doesn't teach.** I was done in 4 hops; the boulder had landed once, and its landing had turned a red step BLACK. I learned: it helps me. That it hunts me I learned a wall later. Let it land on a step he has already made black.
 5. **The lead's turn happened to me, I didn't do it.** The boulder went down to the low step by itself and made it black. A lovely surprise, once. That I can send it there I understood only after I was caught.
 6. **Understood too late: red sinks.** Not before I went down with it, in wall 2. After that, never again.
-7. **Sideways, before the first step:** from a step's width away "up and right" only hops him on the spot. Nine flicks and two little walks until it took me.
+7. **Sideways, before the first step:** from a step's width away "up and right" only hops him on the spot. Seven such flicks and two little walks until it took me.
 - **Laughed:** when I jumped on the boulder and it was a stone under my feet. The best moment of the level, and I found it myself, in the middle wall, at the second try. The cracks that glow before it wakes: read at once.
 - **Loved:** the end, when the picture opens and the whole black tower is there. **Lost:** nowhere for longer than one try. The hard wall I finished with my tool's way, not by myself.
 - **Something new, wall by wall?** Flip: yes. Order, and red sinks: yes. It hunts: **no** (4). Jump on it: yes, the best. The far step: yes. The boulder as a step: yes.
