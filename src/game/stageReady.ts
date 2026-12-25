@@ -52,6 +52,8 @@ export interface ReadyEngine {
   stepKs(): number[];
   /** its pieces make what they draw from */
   settlePieces?(): void;
+  /** ... and what is too much for one go, a piece at a time: true while there is more */
+  settleNext?(): boolean;
 }
 
 /**
@@ -177,6 +179,7 @@ export async function readyBuiltStage(
   if (!live()) settleDecorBakes();
   // (and the stage's pieces theirs: open water's gray with its trees, StagePiece.settle; then the hour's scratch is let go, skyHours.ts)
   if (!live()) { engine.settlePieces?.(); hourDone(); }
+  while (!live() && engine.settleNext?.()) await sleep(0);
   if (!live()) warmEnds(stage.platforms as readonly Platform[]);
   if (!live() && (stage.vines as ReadonlyArray<{ vineType?: string }> | undefined)?.some((v) => v.vineType === 'swing_liana')) warmLooseEnd(); // (ENG-W6STROKE)
   // (and the earth of the blocks further on, a kind at a time: terrain.ts)

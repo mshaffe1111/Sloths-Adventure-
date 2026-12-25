@@ -20,6 +20,17 @@ export interface Release {
 
 export const WHATS_NEW: Release[] = [
   {
+    version: '0.10.25',
+    date: '2026-12-25',
+    title: 'Up and over, in one stroke',
+    items: [
+      'One stroke up and over steers me from anywhere. And a quick flick is never lost!',
+      '7-4 sets off smoothly now. No more stutter in my first steps!',
+      'World 4\'s monkeys, and Meeca on the title, are whole again. No forest shines through!',
+      'When the internet is slow, stages open sooner. The floor first, the forest after!',
+    ],
+  },
+  {
     version: '0.10.24',
     date: '2026-12-24',
     title: 'Into the old ruins',
