@@ -333,6 +333,8 @@ export interface StagePiece {
   ending?(): boolean;
   /** how far he is, 0 to 1, for the bar at the top, where his place cannot say it (halls one beside the other, entered by doors); unset: the travel mode's */
   far?(): number;
+  /** the door is dark yet (this piece opens it): no "Touch the door!" stands on it till then [ENG-W5T] */
+  doorDark?(): boolean;
   /** he has reached the open exit (the door's own moment begins): a piece's exit moment starts here */
   exit?(host: PieceHost): void;
   /** a tap during the exit's moment: a piece's exit moment ends now, at its end state */

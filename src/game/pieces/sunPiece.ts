@@ -79,7 +79,8 @@ export class SunPiece implements StagePiece {
     this.find(host);
     const p = host.player, S = this.sun, on = p.grounded ? this.laid.ids.indexOf(host.standingOnId) : -1, trees = S.row.trees;
     // he leaps off a leaf that folds, and is flung up
-    if (this.stood >= 0 && !p.grounded && p.vy < -200 && S.leaves[this.stood].is === 'folds') {
+    if (this.stood >= 0 && !p.grounded && p.vy < -200 && (S.leaves[this.stood].is === 'folds' || /* (a blink too early, where only the throw gets him on) */ (S.needs(this.stood) && S.soon(this.stood, SUN.early.leap)))) {
+      const thrown = this.stood; this.tryFrom = -1; this.thrownFrom = thrown;
       const way = host.steer || (Math.abs(p.vx) > 60 ? Math.sign(p.vx) : 0);
       host.toss?.(SUN.leap.up, way ? way * SUN.leap.on : p.vx);
       sound.playBounce(); this.say('leaps', host, this.stood); this.sprung = { leaf: this.stood, t: host.t, x: p.x, y: S.leaves[this.stood].row.y };
@@ -94,13 +95,13 @@ export class SunPiece implements StagePiece {
     const E = S.last, sun = S.row.last;
     if (E && sun && S.tree === last) {
       this.up_ += dt;
-      if (E.stood > 0) this.night = Math.min(1, this.night + dt / NIGHT.over);
+      /* (the night comes while he stands in the last sun, and stays once it is out; for who runs past it is evening yet) */ this.night = E.stood > 0.12 || E.out >= 0 ? Math.min(1, this.night + dt / NIGHT.over) : Math.max(0, this.night - dt / 0.6);
       const said = E.step(dt, on < 0 && p.grounded && !host.steer && Math.abs(p.x - sun.x) < SUN.end.half + 14, on >= 0 && S.leaves[on].row.kept ? S.kept.indexOf(S.leaves[on]) : p.grounded && p.x > sun.land ? E.n : -1);
       if (said) this.say(said, host);
       if (said === 'holds') sound.playLeafPickup();
     }
     // the throw he needed and did not wait for: he left such a leaf before it folded, and is down again
-    if (this.stood >= 0 && !p.grounded) this.tryFrom = S.leaves[this.stood].is !== 'folds' && S.needs(this.stood) ? this.stood : -1; else if (p.grounded && this.tryFrom >= 0) { if (p.y > S.leaves[this.tryFrom].row.y - 40) this.missed(host); this.tryFrom = -1; }
+    if (this.stood >= 0 && !p.grounded) { this.tryFrom = this.thrownFrom !== this.stood && S.leaves[this.stood].is !== 'folds' && S.needs(this.stood) ? this.stood : -1; this.thrownFrom = -1; } else if (p.grounded && this.tryFrom >= 0) { if (p.y > S.leaves[this.tryFrom].row.y - 40) this.missed(host); this.tryFrom = -1; }
     // (back on an earlier bough, and he stays there: that tree again)
     const at = p.grounded && on < 0 && S.tree < last + 1 && !(E && E.out >= 0) ? trees.findIndex((t, i) => i < S.tree && !t.wakes && Math.abs(p.x - t.x) < (t.w ?? 150) / 2 + 20 && Math.abs(p.y - t.y) < 8) : -1; this.backOn = at >= 0 ? this.backOn + dt : 0; if (this.backOn > 0.5) { this.backOn = 0; S.returns(at); this.say('back', host, at); }
     this.wayOut(dt, host, on);
@@ -130,7 +131,9 @@ export class SunPiece implements StagePiece {
     // (he looks back, once: the shadow lets go of the hill's foot and comes. He may run on; for a moment he sees it all the same)
     if (from.wakes && !this.sawIt && S.stands < Infinity) { this.back_ += dt; if ((!host.steer || this.stops()) && p.grounded && this.back_ > 0.15) p.facing = -1; if (this.back_ > (host.steer ? BACK.least : SUN.wakes.stand + 0.7)) this.sawIt = true; else return host.frame({ x0: p.x - (upright ? BACK.west : BACK.wide), x1: p.x + BACK.east, y0: from.y - 260, y1: from.y + (upright ? 300 : 150), rate: 5 }); }
     if (this.sat > NOOK.view) { const w = upright ? 380 : 620; return host.frame({ x0: p.x - w, x1: p.x + w, y0: p.y - (upright ? 640 : 300), y1: p.y + (upright ? 360 : 190), wide: 1.95, rate: 0.9 }); }
-    host.frame({ x0: p.x - (tall ? 330 : 110), x1: p.x + (tall ? 330 : 590), y0, y1, foot: upright ? 0.72 : 0.95, still: 'both' });
+    // (held sideways the board with his way on it hangs in the middle: up a climb he stands left of it, and the next leaves are clear of it)
+    const west = tall ? (upright ? 330 : 150) : 110, east = tall ? (upright ? 330 : 940) : 590;
+    host.frame({ x0: p.x - west, x1: p.x + east, y0, y1, foot: upright ? 0.72 : 0.95, still: 'both' });
   }
   private low(host: PieceHost): boolean { const p = host.player; return !!this.sun.row.last?.out?.low.some((b) => p.x > b.x0 && p.x < b.x1 && Math.abs(this.floor - b.y) < 8); }
   /** THE WAY OUT: the small lights come along after him, and the shut leaves open where they are */
@@ -147,13 +150,14 @@ export class SunPiece implements StagePiece {
   /** how far tree `i`'s bough goes */
   private readonly boughs = new Map<number, { x0: number; x1: number } | null>();
   private bough(host: PieceHost, i: number): { x0: number; x1: number } | null { if (!this.boughs.has(i)) { const t = this.sun.row.trees[i], q = host.platforms.find((f) => !this.laid.ids.includes(f.id) && Math.abs(f.y - t.y) < 4 && f.x <= t.x && f.x + f.width >= t.x); this.boughs.set(i, q ? { x0: q.x, x1: q.x + q.width } : null); } return this.boughs.get(i)!; }
-  private backOn = 0; private tryFrom = -1;
+  private backOn = 0; private tryFrom = -1; private thrownFrom = -1;
   /** he missed the throw once more at this tree: after three times Dot says how (at the lesson its own count does) */
   private missed(host: PieceHost): void { const S = this.sun, t = S.row.trees[S.tree]; if (this.tryFrom < 0 || t.throws) return; this.tryFrom = -1; this.say('missed', host); if (++S.missed === THROW_LINE.after) host.help?.(THROW_LINE.text, { key: `sun.throw.${S.tree}`, at: { x: t.x, y: this.floor - 150 } }); }
   /** the leaf that threw him, and when (host.t): it springs up after him */
   private sprung = { leaf: -1, t: -9, x: 0, y: 0 };
   private back(): void { this.sun.again(); this.stood = -1; this.floors(); }
   respawn(): void { this.back(); }
+  doorDark(): boolean { return !!this.sun.row.last?.out && this.door < 1; }
   /** the look back holds him for a breath, once */
   stops(): boolean { return !this.sawIt && this.back_ > 0 && this.back_ < BACK.stops; }
   holdsHim(): boolean { return this.fresh.holds(); }
@@ -180,9 +184,9 @@ export class SunPiece implements StagePiece {
         const { x, y } = l.row, w = l.row.w ?? SUN.wide;
         if (x + w < v.x || x - w > v.x + v.w) return;
         // (shut: rolled up, hanging; open: flat; folding: it shivers and droops)
-        const k = l.is === 'shut' ? Math.max(0, 1 - l.t / 0.16) : 1, shake = l.is === 'folds' ? Math.sin(l.t * 60) * 3 : 0, dip = l.is === 'folds' ? 10 * (l.t / S.trembles(l.row)) : 0;
+        const k = l.is === 'shut' ? Math.max(0, 1 - l.t / 0.16) : 1, shake = l.is === 'folds' ? Math.sin(l.t * 60) * 3 : S.soon(i, SUN.early.stirs) ? Math.sin(host.t * 48) * 1.6 : 0, dip = l.is === 'folds' ? 10 * (l.t / S.trembles(l.row)) : 0;
         // (THE THROW, to be seen: he presses its middle down and its ends come up, more and more; when it throws him it snaps up after him, and swings)
-        const s = i === this.sprung.leaf ? host.t - this.sprung.t : 9, swing = s < 0.9 ? Math.cos(s * 21) * Math.exp(-s * 4.2) : 0, bend = swing ? -0.42 * swing : l.is === 'folds' && this.stood === i ? 0.12 + 0.26 * Math.min(1, l.t / 0.4) : 0, lift = -30 * Math.max(0, swing) - 9 * Math.min(0, swing);
+        const s = i === this.sprung.leaf ? host.t - this.sprung.t : 9, swing = s < 0.9 ? Math.cos(s * 21) * Math.exp(-s * 4.2) : 0, bend = swing ? -0.42 * swing : this.stood !== i ? 0 : l.is === 'folds' ? 0.16 + 0.24 * Math.min(1, l.t / 0.4) : S.soon(i, SUN.early.stirs) ? 0.16 * (1 - S.left(i) / SUN.early.stirs) : 0, lift = -30 * Math.max(0, swing) - 9 * Math.min(0, swing);
         ctx.save();
         ctx.translate(x + shake, y + lift);
         const art = this.paint && greatLeafReady();
@@ -354,15 +358,30 @@ export class SunPiece implements StagePiece {
     if (S.lights(p.x, p.y - 30)) { const y = p.y - p.height / 2 - 8, g = ctx.createRadialGradient(p.x, y, 8, p.x, y, 74); g.addColorStop(0, 'rgba(255, 214, 110, 0.5)'); g.addColorStop(0.55, 'rgba(255, 190, 70, 0.28)'); g.addColorStop(1, 'rgba(255, 190, 60, 0)'); ctx.fillStyle = g; ctx.fillRect(p.x - 76, y - 76, 152, 152); }
     ctx.restore();
   }
+  /** the last light, painted: dusk everywhere but round one warm place, with no edge to it; a shaft of the sun comes down to it, it lies on the bough, and dust goes through it. `k`: so much of it is left */
+  private drawLastLight(ctx: CanvasRenderingContext2D, v: PieceHost['view'], x: number, y: number, k: number, dark: number, dusk: number): void {
+    const cy = y - 62; ctx.save();
+    if (k > 0) { const rx = 40 + 78 * k, m = 1.75; ctx.save(); ctx.translate(x, cy); ctx.scale(1, m); const g = ctx.createRadialGradient(0, 0, 0, 0, 0, rx); for (const [at, a] of [[0, 1 - k], [0.42, 1 - 0.94 * k], [0.72, 1 - 0.42 * k], [1, 1]] as const) g.addColorStop(at, `rgba(40, 32, 78, ${(dark * a).toFixed(3)})`); ctx.fillStyle = g; ctx.fillRect(v.x - 20 - x, (v.y - 20 - cy) / m, v.w + 40, (v.h + 40) / m); ctx.restore(); }
+    else { ctx.fillStyle = `rgba(40, 32, 78, ${dark.toFixed(3)})`; ctx.fillRect(v.x - 20, v.y - 20, v.w + 40, v.h + 40); }
+    if (k > 0) {
+      ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = dusk * k; const half = SUN.end.half, top = y - 330;
+      for (let i = 0; i < 5; i++) { const q = 1 - i * 0.17, g = ctx.createLinearGradient(0, top, 0, y); g.addColorStop(0, 'rgba(255, 190, 96, 0)'); g.addColorStop(0.55, 'rgba(255, 190, 96, 0.05)'); g.addColorStop(1, 'rgba(255, 184, 84, 0.075)'); ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(x + 96 - 26 * q, top); ctx.lineTo(x + 96 + 26 * q, top); ctx.lineTo(x + (half + 22) * q, y); ctx.lineTo(x - (half + 22) * q, y); ctx.closePath(); ctx.fill(); }
+      ctx.save(); ctx.translate(x, y + 2); ctx.scale(1, 0.2); const r = half + 44, p = ctx.createRadialGradient(0, 0, 4, 0, 0, r); p.addColorStop(0, 'rgba(255, 214, 128, 0.8)'); p.addColorStop(0.55, 'rgba(255, 186, 88, 0.42)'); p.addColorStop(1, 'rgba(255, 170, 60, 0)'); ctx.fillStyle = p; ctx.fillRect(-r, -r, 2 * r, 2 * r); ctx.restore();
+      for (let i = 0; i < 10; i++) { const u = (this.up_ * (0.03 + (i % 3) * 0.011) + i * 0.137) % 1; ctx.fillStyle = `rgba(255, 236, 178, ${(0.8 * Math.sin(Math.PI * u)).toFixed(3)})`; ctx.beginPath(); ctx.arc(x + 70 * (1 - u) + Math.sin(this.up_ * 0.5 + i * 2.1) * 30, y - 230 + 222 * u, 1.2 + (i % 3) * 0.6, 0, 7); ctx.fill(); }
+    }
+    ctx.restore();
+  }
   /** all is dusk but one patch, no wider than he is; it goes out; the first star; and somebody small on the next leaf */
   private drawEnd(ctx: CanvasRenderingContext2D, v: PieceHost['view'], E: LastSun, x: number, dusk: number, /** the feather flies up in his wind since so long (s) */ blown = 0): void {
     const S = this.sun, y = S.row.trees[S.row.trees.length - 1].y, k = E.out < 0 ? 1 : Math.max(0, 1 - E.out / SUN.end.out), rx = SUN.end.half * k, ry = 120 * k, cy = y - 66;
     ctx.save();
+    if (this.paint) this.drawLastLight(ctx, v, x, y, k, 0.6 * dusk * (1 - 0.5 * this.night), dusk); else {
     ctx.fillStyle = `rgba(40, 32, 78, ${(0.6 * dusk * (1 - 0.5 * this.night)).toFixed(3)})`; ctx.beginPath(); ctx.rect(v.x - 20, v.y - 20, v.w + 40, v.h + 40); if (k > 0) ctx.ellipse(x, cy, rx, ry, 0.12, 0, Math.PI * 2, true); ctx.fill('evenodd');
     if (k > 0) { ctx.globalAlpha = dusk; ctx.fillStyle = 'rgba(255, 206, 96, 0.34)'; ctx.beginPath(); ctx.ellipse(x, cy, rx, ry, 0.12, 0, Math.PI * 2); ctx.fill(); ctx.strokeStyle = 'rgba(255, 226, 140, 0.95)'; ctx.lineWidth = 5; ctx.stroke(); ctx.globalAlpha = 1; }
+    }
     // the first star (so far off that it stands still in the sky as he walks)
     if (E.out > SUN.end.star) {
-      const g = Math.min(1, (E.out - SUN.end.star) / 0.5), r = (9 + Math.sin(E.out * 3) * 1.5) * g, sx = this.paint ? v.x + v.w * 0.55 : x + 60, sy = this.paint ? v.y + v.h * 0.3 : y - 330;
+      const g = Math.min(1, (E.out - SUN.end.star) / 0.5), r = (9 + Math.sin(E.out * 3) * 1.5) * g, sx = this.paint ? v.x + v.w * 0.55 : x + 60, sy = this.paint ? v.y + v.h * (v.h > v.w ? 0.39 : 0.3) : y - 330;
       const halo = ctx.createRadialGradient(sx, sy, 0, sx, sy, 60 * g + 1); halo.addColorStop(0, 'rgba(255, 246, 214, 0.55)'); halo.addColorStop(1, 'rgba(255, 246, 214, 0)'); ctx.fillStyle = halo; ctx.fillRect(sx - 62, sy - 62, 124, 124);
       ctx.fillStyle = '#fffbe8'; ctx.beginPath(); for (let i = 0; i < 8; i++) { const a = (i * Math.PI) / 4, q = i % 2 ? r * 0.35 : r * 1.9; ctx.lineTo(sx + Math.sin(a) * q, sy - Math.cos(a) * q); } ctx.closePath(); ctx.fill();
     }

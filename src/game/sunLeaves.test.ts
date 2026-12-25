@@ -211,3 +211,14 @@ test('the tower, by thumbs that have not noticed the throw and never wait: up ev
 test('no way down between a bank and the ground that catches him: under every bank with ground after it stands a trunk', () => {
   const l = sunLevel().layout, F = l.beats[0].floors!, row = sunLevel().row; row.trees.forEach((t, i) => { if (!t.ground || !i) return; const g = F.find((f) => f.y === t.ground && f.x1 > t.x + 200)!, post = F.find((f) => f.x1 - f.x0 < 60 && f.x0 >= t.x && f.x1 <= t.x + 75 && f.y > t.y)!; assert.ok(post && g.x0 <= post.x0, `tree ${i}`); assert.ok(t.ground! - (post.y + post.thin!) < 40, 'he does not fit under it'); });
 });
+test('the last light goes out before his eyes, whatever he did before: who runs through it, or stands in it a blink and leaves, has the evening back (DIRECT-58: the night was up already)', () => {
+  const e = new LastSun(5); for (let t = 0; t < 12; t++) e.step(1 / 30, true, -1); assert.ok(e.stood > 0.3 && e.out < 0); for (let t = 0; t < 12; t++) e.step(1 / 30, false, -1); assert.equal(e.stood, 0); assert.equal(e.out, -1);
+  const r = chairToy(SUN_PAINT_TOY, sunPaintLayout, 'normal'), P = (r.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'sun') as unknown as SunPiece, T = P.sun.row.trees.at(-1)!, L = P.sun.row.last!; P.sun.reach(P.sun.row.trees.length - 1);
+  r.p.x = L.x - 30; r.p.y = T.y; for (let t = 0; t < 10; t++) r.frame({}); for (let t = 0; t < 60 && r.p.x > T.x - 40; t++) r.frame({ left: true }); for (let t = 0; t < 30; t++) r.frame({}); assert.equal(P.hourBy!()!.k, 0, 'he left it: it is evening');
+  for (let t = 0; t < 90 && r.p.x < L.x - 4; t++) r.frame({ right: true }); for (let t = 0; t < 30 * 3; t++) r.frame({}); assert.equal(P.hourBy!()!.k, 1, 'he stood in it: it is night'); assert.ok(P.sun.last!.out > 0);
+});
+test('the throw forgives a blink too early, where only the throw gets him on, and nowhere else; there a leaf folds slower; and it stirs before it folds (DIRECT-58: half a second, and nothing said why)', () => {
+  const row = sunLevel().row, i = row.trees.findIndex((t, k) => t.lean && row.leaves.some((l) => l.of === k && l.way === 'on')), at = row.leaves.findIndex((l) => l.of === i && l.way === 'on'), S = new Sun(row); assert.equal(S.needs(at), true); assert.ok(S.trembles(row.leaves[at]) >= SUN.droop + SUN.early.slower); assert.ok(SUN.early.stirs > SUN.early.leap);
+  S.reach(i); S.again(); let soon = 0, open = 0; for (let t = 0; t < 30 * 6 && S.leaves[at].is === 'open'; t++) { S.step(1 / 30, true); if (S.leaves[at].is === 'open') { open++; if (S.soon(at, SUN.early.leap)) soon++; else assert.equal(soon, 0, 'only the last of it'); } } assert.ok(soon >= 6 && soon <= 10 && open > soon, `${soon} steps early`);
+  const easy = row.leaves.findIndex((l, k) => l.of === 6 && l.way === 'on' && !S.needs(k)); assert.ok(easy >= 0 && S.trembles(row.leaves[easy]) < SUN.droop + SUN.early.slower);
+});
