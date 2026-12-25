@@ -295,3 +295,18 @@ A tower that folds upward. The thread lies where he went; the spark burns along 
 - **The breath is the level's measure.** At 2 s on Easy he met the spark in the shaft and no hand got by. Easy has the same 1.5 s, a longer flame and a smaller body for the spark to touch.
 - **Found on the way:** three tests (copyHand, w5ChairsHard, w5ChairsReal) compared a heart count the engine does not have, so "no heart lost" proved nothing. They read his real hearts now, and are green.
 - **Learned:** where he meets what follows him is half a breath of way back from a dead end. Lay open floor there, never a shaft or an edge.
+
+### 9-8 again, with the lead's five rulings (written 4:20 PM ET)
+Code: db9412de89a5917267eef7f44c558eb8bd9bd849 (four commits on main f4ea3b3b5d). It takes the place of d08f332f3f.
+1. **Glint:** the first time he stands near a cold lantern, a bright bit runs along the cord to its gate, 0.8 s, once.
+2. **Rest:** he stands on any knot, an old one too, and the spark waits where it is. When he goes, it is a breath behind him again, no more.
+3. **Kind knot:** after three catches from the two-lantern knot the spark comes at half pace, once, and the lanterns burn twice as long. The dead end below it has the same (my addition).
+4. **Sideways:** the view is closer, 430 tall and not 540, so the tower fills 54 in 100. The price: the spark is out of the picture 13.6% of the time and not 5.9% (measured on the page). Upright: never. A tower wider only sideways would need two layouts, and he may turn the phone in mid-level.
+5. **The hop for nothing:** one high lantern over bare floor, then two; then one in a dead end, where he lands as the spark takes off and runs out under it.
+
+- **Finger plays (CHECKED, w98-1225/plays.txt):** a hand that knows the way needs 59 s; the child's hands 58 to 72 s; all to the end, both ways up. The six plays below the first two are from one build earlier; since then only the glint's moment moved and a camera wish that gained nothing went.
+- **60 slow children headless a setting:** see the lines here.
+  - normal lost 0 secs median 58 worst 72 zings median 0 worst 4 by knot {"knot0":5,"knot6":28,"knot5":2,"knot1":5,"knot2":4,"knot4":2} most in a row {"knot0":2,"knot6":3,"knot5":1,"knot1":1,"knot2":2,"knot4":1}
+  - easy lost 0 secs median 57 worst 75 zings median 0 worst 4 by knot {"knot5":2,"knot6":26,"knot1":4,"knot2":7,"knot0":3,"knot3":1} most in a row {"knot5":1,"knot6":3,"knot1":1,"knot2":1,"knot0":2,"knot3":1}
+- **Tests:** 32 of 32 (behindHim, behindHimPlay, pieceSounds, copyHand); tsc 0; generality PASS. Not the full suite.
+- **Learned:** the spark goes only where he was, so it can never light what he cannot touch himself. What proves he understood is a hop with no other reason.
