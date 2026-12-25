@@ -2,6 +2,7 @@
 wood (the hollow stump M-06-a), dark or with a candle's light in it: she who walks there is only a shape; the bough is World 2's limb (w2-props limbShort), by moonlight. Nothing bought.
     python3 far.py <game tree> <out dir>   -> far.webp, far.json, look-far.jpg"""
 import csv, json, re, sys
+import os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cv2, numpy as np
 import scipy.ndimage as nd
 from PIL import Image
@@ -29,7 +30,9 @@ for q in csv.reader(open(root + '/reference/art/CATALOG-MASTER.csv')):
 B = np.asarray(Image.open(root + '/' + f).convert('RGBA').crop((g[0], g[1], g[0] + g[2], g[1] + g[3]))).astype(np.float32); on = B[..., 3] > 128; t = flat(B[..., :3] @ W3, on, 34); t[:, 268:292] = np.minimum(t, nd.uniform_filter1d(t, 9, axis=1))[:, 268:292]; green = nd.gaussian_filter(((B[..., 1] * 1.09 > B[..., 0]) & on).astype(np.float32), 1.)[..., None]
 first = np.where(on.any(0), on.argmax(0), g[3]); d = np.clip((np.mgrid[0:g[3], 0:g[2]][0] - first[None]) / 60, 0, 1); v = .20 + .50 * t + .24 * (1 - d)
 B[..., :3] = ramp(v, [(9, 14, 26), (26, 36, 54), (64, 80, 104), (124, 146, 172), (204, 222, 236)]) * (1 - green) + ramp(v, [(7, 13, 25), (14, 34, 48), (34, 74, 92), (92, 140, 158), (212, 232, 240)]) * green; bough = fit(B, .9)
-parts = {'tree': tree.astype(np.uint8), 'window': win, 'bough': bough}; at = {'tree': [0, 0, tree.shape[1], tree.shape[0]], 'window': [tree.shape[1] + 4, 0, win.shape[1], win.shape[0]], 'bough': [tree.shape[1] + 4, win.shape[0] + 4, bough.shape[1], bough.shape[0]]}
+import she
+parts = {'look': she.draw('look'), 'walk': she.draw('walk'), 'tree': tree.astype(np.uint8), 'window': win, 'bough': bough}; at = {'tree': [0, 0, tree.shape[1], tree.shape[0]], 'window': [tree.shape[1] + 4, 0, win.shape[1], win.shape[0]], 'bough': [tree.shape[1] + 4, win.shape[0] + 4, bough.shape[1], bough.shape[0]]}; X = tree.shape[1] + 4
+for n in ('look', 'walk'): at[n] = [X + (0 if n == 'look' else parts[n].shape[1] + 4), win.shape[0] + bough.shape[0] + 8, parts[n].shape[1], parts[n].shape[0]]
 I = Image.new('RGBA', (tree.shape[1] + 4 + bough.shape[1], tree.shape[0])); [I.paste(Image.fromarray(parts[n]), tuple(at[n][:2])) for n in parts]; I.save(out + '/far.webp', quality=86, method=6)
-json.dump({'treeHi': HT, 'hole': [round(577 * K, 1), round(770 * K, 1)], 'parts': at}, open(out + '/far.json', 'w'))
+json.dump({'treeHi': HT, 'hole': [round(577 * K, 1), round(770 * K, 1)], 'she': [[round(float(x), 1), round(float(y), 1)] for x, y in she.FRONT], 'parts': at}, open(out + '/far.json', 'w'))
 Z = Image.new('RGB', I.size, (30, 80, 140)); Z.paste(I, (0, 0), I); Z.save(out + '/look-far.jpg', quality=92); print(I.size, at)
