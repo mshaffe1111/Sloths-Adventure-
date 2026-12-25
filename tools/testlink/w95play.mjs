@@ -36,7 +36,7 @@ for (const [name, width, height] of [['upright', 390, 844], ['sideways', 844, 39
   const S = () => page.evaluate(() => {
     const e = window.__toy.engine(), f = e.pieces.find((q) => q.kind === 'flip'), w = f.wall, p = e.player, it = w.it;
     return { over: !!document.querySelector('.ft-over'), ending: !Number.isNaN(f.over), lift: !!f.lift, x: p.x, y: p.y, hearts: p.hp, lives: e.lives, on: f.on, k: f.k, n: f.rows.length, at: w.at, still: w.still, whole: w.whole, foot: w.row.foot, steps: w.row.steps, far: w.row.far ?? [], out: w.row.out ?? null, short: w.row.short ?? -1, enter: w.row.boulder ?? -1,
-      red: w.steps.map((s) => s.red), there: w.steps.map((s) => s.there), heat: w.at >= 0 ? w.steps[w.at].heat : 0, B: w.beatS, it: it && { at: it.at, to: it.to, phase: it.phase, t: it.t, aims: it.phase === 'sits' ? w.aims : it.to }, onIt: w.onIt, tries: w.tries };
+      red: w.steps.map((s) => s.red), there: w.steps.map((s) => s.there), heat: w.at >= 0 ? w.steps[w.at].heat : 0, B: w.beatS, it: it && { at: it.at, to: it.to, phase: it.phase, t: it.t, till: w.coldTill, aims: it.phase === 'sits' ? w.aims : it.to }, onIt: w.onIt, tries: w.tries };
   });
   const touch = (type, x, y) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y, id: 1 }] });
   const hx = width * 0.62, hy = height * 0.68;
@@ -69,7 +69,7 @@ for (const [name, width, height] of [['upright', 390, 844], ['sideways', 844, 39
     const now = { black: mask, he: s.at, it: -1, clock: 0, cold: 0 };
     if (it && it.phase !== 'away') {
       if (it.phase === 'drop') now.clock = 1;
-      else if (it.phase === 'cold') { now.it = it.at; now.cold = Math.max(1, Math.ceil((3.6 * s.B - it.t) / s.B)); }
+      else if (it.phase === 'cold') { now.it = it.at; now.cold = Math.max(1, Math.ceil((it.till - it.t) / s.B)); }
       else { now.it = it.at; now.clock = it.phase === 'leap' ? 1 : it.t > 0.8 * s.B ? 1 : 0; }
     }
     const key = (q) => [q.black, q.he, q.it, q.clock, q.cold].join(), seen = new Set([key(now)]), q = [[now, null]];

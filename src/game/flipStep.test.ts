@@ -2,7 +2,7 @@
 import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { BOULDER, FLIP, LIZARD, FlickThumb, FlipWall, FOOT, OUT, boulderNext, fewest, flipFaults, type FlipRow } from './flipStep.ts';
+import { BOULDER, FLIP, FlickThumb, FlipWall, FOOT, OUT, boulderNext, fewest, flipFaults, type FlipRow } from './flipStep.ts';
 import { LAVA_TOY, lastWall95, lavaToyLayout, wall95, WALLS95, wallOf } from './direct/lavaHarness.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
 import { RealPlay, withFixtureConfig } from './realPlay.ts';
@@ -13,33 +13,28 @@ import type { FlipPiece } from './pieces/flipPiece.ts';
 const DT = 1 / 30, UR = [0.66, -0.75] as const, UL = [-0.66, -0.75] as const, DR = [0.66, 0.75] as const, DL = [-0.66, 0.75] as const;
 /** the wall of five with ground at its foot */
 const FIVE = ['....#', '.#.#.', '#.#..', '.^...'];
-const { read, solve, begin, step: beat, RULES } = await import('../../tools/engine/flipwall.mjs' as string);
+const { read, begin, step: beat, RULES } = await import('../../tools/engine/flipwall.mjs' as string);
 const row = (pic: readonly string[], o: Partial<FlipRow> = {}) => wallOf(pic.map((l) => l.replaceAll('#', 'o')), 1000, 1000, o);
-/** one beat of the tool with the two things the sketch adds: the lizard (it comes a beat sooner; a beat later it is cold for a beat, and its step black; not once he has jumped on it himself), and the longer
- *  stay beside a far step */
-interface Beat { black: number; he: number; it: number; clock: number; cold: number; caught?: boolean; due?: boolean; knows?: boolean; nap?: boolean }
-const more = (w: any, s: Beat, to: number, R: any, o: { lizard?: boolean; slow?: boolean }): Beat | null => {
-  const far = w.cells.findIndex((q: { ch: string }) => q.ch === 'x'), slow = o.slow && s.it >= 0 && w.all[s.it].includes(far), n: Beat | null = beat(w, s, to, { ...R, ...(slow ? { every: BOULDER.slow } : {}), ...(o.lizard && !s.knows ? { enters: R.enters - LIZARD.cold } : {}) });
-  if (!n || n.caught || !o.lizard) return n;
-  n.knows = !!s.knows || (to !== s.he && s.it === to && s.cold === 0);
-  if (s.nap && n.cold === 0) n.clock = 1;
-  n.nap = !!s.due && !n.knows; n.due = !n.knows && s.it < 0 && n.it >= 0;
-  if (n.nap) { n.black |= 1 << s.it; n.cold = LIZARD.cold; n.clock = 0; }
-  return n;
+/** one beat of the tool, with the longer stay beside a far step */
+interface Beat { black: number; he: number; it: number; clock: number; cold: number; caught?: boolean }
+const more = (w: any, s: Beat, to: number, R: any, slow = false): Beat | null => beat(w, s, to, slow && s.it >= 0 && w.all[s.it].includes(w.cells.findIndex((q: { ch: string }) => q.ch === 'x')) ? { ...R, every: BOULDER.slow } : R);
+/** from each of these beginnings: in how few beats it is done (Infinity: never); and how many safe places he can get himself into from which it never is */
+const search = (w: any, begins: Beat[], R: any, slow = false, done = (s: Beat) => s.black === w.full) => {
+  const key = (s: Beat) => ((((s.black * 16 + s.he) * 16 + s.it + 1) * 8 + s.clock) * 8) + s.cold, at = new Map<number, number>(), q: Beat[] = [], next: number[][] = [];
+  const add = (s: Beat) => { const k = key(s); let i = at.get(k); if (i === undefined) { at.set(k, (i = q.length)); q.push(s); } return i; };
+  const b = begins.map(add);
+  for (let i = 0; i < q.length; i++) { next[i] = []; if (!done(q[i])) for (const to of [...w.his[q[i].he], q[i].he]) { const n = more(w, q[i], to, R, slow); if (n && !n.caught) next[i].push(add(n)); } }
+  const back: number[][] = q.map(() => []), d = q.map((s) => (done(s) ? 0 : Infinity)), ring = [...d.keys()].filter((i) => !d[i]);
+  next.forEach((g, i) => g.forEach((n) => back[n].push(i)));
+  for (const u of ring) for (const v of back[u]) if (d[v] === Infinity) { d[v] = d[u] + 1; ring.push(v); }
+  const alive = new Set([...d.keys()].filter((i) => d[i] === Infinity));
+  for (let on = true; on;) { on = false; for (const i of alive) if (!next[i].some((n) => alive.has(n))) { alive.delete(i); on = true; } }
+  return { beats: b.map((i) => d[i]), places: q.length, stuck: alive.size };
 };
-/** every place he can get into: can it be done, in how few, and from how many can it never be done though he is safe */
-const search = (w: any, R: any, o: { lizard?: boolean; slow?: boolean }) => {
-  const key = (s: Beat) => [s.black, s.he, s.it, s.clock, s.cold, +!!s.due, +!!s.knows, +!!s.nap].join(), a: Beat = begin(w), seen = new Map([[key(a), 0]]), next = new Map<string, string[]>(), q: Beat[] = [a], good = new Set<string>(); let best = Infinity;
-  for (const s of q) {
-    const k = key(s), go: string[] = []; next.set(k, go);
-    if (s.black === w.full) { good.add(k); best = Math.min(best, seen.get(k)!); continue; }
-    for (const to of [...w.his[s.he], s.he]) { const n = more(w, s, to, R, o); if (!n || n.caught) continue; const m = key(n); go.push(m); if (!seen.has(m)) { seen.set(m, seen.get(k)! + 1); q.push(n); } }
-  }
-  for (let on = true; on;) { on = false; for (const [k, go] of next) if (!good.has(k) && go.some((m) => good.has(m))) { good.add(k); on = true; } }
-  const alive = new Set([...seen.keys()].filter((k) => !good.has(k)));
-  for (let on = true; on;) { on = false; for (const k of alive) if (!next.get(k)!.some((m) => alive.has(m))) { alive.delete(k); on = true; } }
-  return { best, places: seen.size, stuck: alive.size };
-};
+/** a wall of the sketch as the tool has it: its boulder's own first step black too, where the sketch says so */
+const tool = (k: keyof typeof WALLS95) => { const w = read(WALLS95[k].join('\n')); if (k === 'hunt' || k === 'lead') w.black |= 1 << w.enter; return w; };
+/** every coloring he can be sent back to: his first step is black */
+const colors = (w: any): number[] => [...Array(w.full + 1).keys()].filter((m) => m & (1 << w.start));
 const run = (w: FlipWall, s: number) => { for (let t = 0; t < s; t += DT) w.step(DT); };
 const hop = (w: FlipWall, d: readonly [number, number], wait = FLIP.hop + 0.05) => { w.flick(d[0], d[1]); run(w, wait); };
 
@@ -104,73 +99,111 @@ test('all black: the wall is whole, and turns no more; the first hop of the toy\
   for (const pic of Object.values(WALLS95)) assert.deepEqual(flipFaults(row(pic)), []);
 });
 
-test("every wall with a boulder can be done, and nobody can get stuck in it (SCOUT-W7's tool), also with the help after three misses; and where the jump on it is the lesson, no help takes it away", () => {
-  for (const k of ['five', 'hunt', 'jump', 'lead'] as const) for (const helped of [false, true]) {
-    const w = read(WALLS95[k].join('\n')), late = wall95(k).helpLate, R = { ...RULES, ...(helped ? (late ? { enters: BOULDER.late } : { cold: BOULDER.colder }) : {}) }, a = solve(w, R);
-    assert.ok(a.can && a.stuck === 0, `${k}, helped ${helped}: can ${a.can}, stuck ${a.stuck}`);
-    if (k === 'jump' || k === 'lead') assert.ok(!solve(w, { ...R, jumpOn: false }).can, `${k}, helped ${helped}: not to be done without the jump`);
+test("the colors stay after a miss: from every coloring of every wall it can be done, and nobody can get stuck (SCOUT-W7's tool): the boulder just landed or cold, with the longer stay, with the help; the first with a boulder without the jump too, and where the jump is the lesson no help takes it away", () => {
+  let n = 0;
+  for (const k of ['hunt', 'jump', 'lead'] as const) for (const cold of [BOULDER.cold, BOULDER.colder]) for (const slow of k === 'lead' ? [false, true] : [false]) {
+    const w = tool(k), R = { ...RULES, cold }, cs = colors(w), from = (m: number): Beat[] => (k === 'hunt' ? [0, 1, 2, 3].map((c) => ({ black: m, he: w.start, it: w.enter, clock: 0, cold: c })) : [{ ...begin(w), black: m }]);
+    const a = search(w, cs.flatMap(from), R, slow); n += cs.length;
+    assert.ok(a.beats.every((d) => d < Infinity) && a.stuck === 0, `${k}, cold ${cold}, slow ${slow}: ${a.beats.filter((d) => d === Infinity).length} beginnings of ${a.beats.length} cannot be done, stuck ${a.stuck}`);
+    const no = search(w, k === 'hunt' ? cs.map((m) => from(m)[0]) : from(w.black), { ...R, jumpOn: false }, slow);
+    if (k === 'hunt') assert.ok(no.beats.every((d) => d < Infinity), 'without the jump, however he has colored it'); else assert.equal(no.beats[0], Infinity, `${k}: not to be done without the jump`);
   }
-  // (with the lizard on the first; and with the longer stay on the third; helped or not)
-  for (const R of [RULES, { ...RULES, enters: BOULDER.late }]) { const a = search(read(WALLS95.hunt.join('\n')), R, { lizard: true }); assert.ok(a.best < 9 && a.stuck === 0, `with the lizard: best ${a.best}, stuck ${a.stuck} of ${a.places}`); }
-  for (const R of [RULES, { ...RULES, cold: BOULDER.colder }]) { const a = search(read(WALLS95.lead.join('\n')), R, { slow: true }); assert.ok(a.best < 15 && a.stuck === 0, `the longer stay: best ${a.best}, stuck ${a.stuck} of ${a.places}`); }
+  assert.equal(n, 2 * 128 + 2 * 128 + 4 * 64);
+  // (the second wall, with no boulder: from every coloring too)
+  const five = row(WALLS95.five), black = (m: number) => five.steps.map((_, i) => i).filter((i) => (m >> i) & 1);
+  for (let m = 0; m < 1 << five.steps.length; m++) if (m & (1 << five.start!)) assert.notEqual(fewest({ ...five, black: black(m) }), null, `the second wall, colored ${m}`);
+  // (the last one: onto the boulder's back, on the middle step)
+  const l = read('..o\n.o.\nS..'); l.enter = l.start; const mid = l.cells.findIndex((q: { r: number }) => q.r === 1), e = search(l, colors(l).map((m) => ({ ...begin(l), black: m })), RULES, false, (s) => s.he === mid && s.it === mid && s.cold > 0);
+  assert.ok(e.beats.every((d) => d < Infinity) && e.stuck === 0, `the last: ${e.beats}, stuck ${e.stuck}`);
   assert.deepEqual([RULES.enters, RULES.every, RULES.cold], [BOULDER.enters, BOULDER.every, BOULDER.cold]);
 });
 
-test('the boulder as it runs is the boulder of the tool: 150 plays by chance or more on each wall, beat by beat, with the lizard and the longer stay too: the same steps black, it on the same step, him caught at the same beat', () => {
-  let seed = 5, beats = 0, caught = 0, cold = 0, shown = 0; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-  for (const [k, help] of [['hunt', 0], ['jump', 0], ['lead', 0], ['jump', 1], ['lead', 1], ['lead', 2]] as const) {
-    const R = { ...RULES, cold: help === 1 ? BOULDER.colder : BOULDER.cold }, w = read(WALLS95[k].join('\n')), c0 = w.cells[w.start];
-    for (let p = 0; p < (k === 'hunt' ? 300 : 150); p++) {
+test("the first wall with a boulder teaches that it hunts: its first hop is always onto a step that was black, toward him; it is never done before three such hops; the far step's wall is all black but that one, and it is not turned by itself", () => {
+  const w = tool('hunt'), b0: Beat = { black: w.black, he: w.start, it: w.enter, clock: 0, cold: 0 }; let level: Beat[] = [b0];
+  for (let n = 1; n <= 6; n++) {
+    const next = new Map<string, Beat>();
+    for (const s of level) for (const to of [...w.his[s.he], ...(n > 1 ? [s.he] : [])]) {
+      const q = more(w, s, to, RULES); if (!q) continue;
+      if (n === 2) { assert.ok(w.far[q.it][q.he] < w.far[w.enter][q.he], 'toward him'); assert.ok(q.caught || !(q.black & (1 << q.it)), 'and red again'); }
+      if (!q.caught) { assert.notEqual(q.black, w.full, `done after ${n} beats`); next.set(JSON.stringify(q), q); }
+    }
+    level = [...next.values()];
+  }
+  const l = tool('lead'), x = l.cells.findIndex((q: { ch: string }) => q.ch === 'x'); assert.equal(l.black, l.full & ~(1 << x));
+  let first = Infinity, at: Beat[] = [begin(l)]; at[0].black = l.black;
+  for (let n = 1; n < 14 && first === Infinity; n++) { const next = new Map<string, Beat>(); for (const s of at) for (const to of [...l.his[s.he], s.he]) { const q = more(l, s, to, RULES); if (!q || q.caught) continue; if (q.black & (1 << x)) first = Math.min(first, n); next.set(JSON.stringify(q), q); } at = [...next.values()]; }
+  assert.ok(first >= 6, `the far step can turn after ${first} beats`);
+});
+
+test('the boulder as it runs is the boulder of the tool: 150 plays by chance on each wall, beat by beat, the longer stay and the help too: the same steps black, it on the same step, him caught at the same beat', () => {
+  let seed = 5, beats = 0, caught = 0, cold = 0; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  for (const [k, help] of [['hunt', 0], ['hunt', 1], ['hunt', 3], ['jump', 0], ['lead', 0], ['jump', 1], ['lead', 1], ['lead', 2]] as const) {
+    const R = { ...RULES, cold: help === 1 ? BOULDER.colder : BOULDER.cold }, w = tool(k), c0 = w.cells[w.start];
+    for (let p = 0; p < 150; p++) {
       const f = new FlipWall(wall95(k)), dt = f.beatS / 24, S = f.row.steps;
       const mine: number[] = w.cells.map((q: { r: number; c: number; ch: string }) => S.findIndex((a, i) => Math.abs(a.x - (q.c - c0.c) * FLIP.dx) < 1 && Math.round((a.y - (f.row.far?.includes(i) ? 78 : 0)) / FLIP.dy) === q.r - c0.r));
-      f.tries = help === 1 ? BOULDER.tries : 0;
-      let s: Beat = begin(w);
+      f.tries = help === 1 ? BOULDER.tries : 0; f.knows = help === 3;
+      let s: Beat = { ...begin(w), black: w.black };
+      // (that one is there before he begins, and the lizard has been on it; or he knows, and its landing has turned its step)
+      if (k === 'hunt') { run(f, 4); assert.equal(f.it!.phase, 'sits'); s.it = w.enter; if (f.knows) s.black &= ~(1 << w.enter); }
       for (let n = 0; n < 40; n++) {
         const opts: number[] = [...w.his[s.he], ...(n && (s.black >> s.he) & 1 && rnd() < 0.3 ? [s.he] : [])], to = opts[Math.floor(rnd() * opts.length)], was = s;
-        s = more(w, s, to, R, { lizard: k === 'hunt', slow: help === 2 })!; if (help === 2) f.asked = BOULDER.asks;
+        s = more(w, s, to, R, help === 2)!; if (help === 2) f.asked = BOULDER.asks;
         // (he stands where it comes down: the tool counts whole beats there, the game does not wait for them)
-        if (was.it < 0 && was.clock + 1 >= RULES.enters - (k === 'hunt' ? LIZARD.cold : 0) && s.he === w.enter) break;
+        if (was.it < 0 && was.clock + 1 >= RULES.enters && s.he === w.enter) break;
         if (to !== was.he) f.flick((w.cells[to].c - w.cells[was.he].c) * FLIP.dx, (w.cells[to].r - w.cells[was.he].r) * FLIP.dy);
         f.says.length = 0;
         let c = false; for (let i = 0; i < (n ? 24 : 26) && !c; i++) { f.step(dt); c = f.says.includes('caught'); }
-        beats++; if (f.says.includes('shown')) shown++;
+        beats++;
         // (all black before it lands again: done, and it never lands)
-        if (!f.reds) break;
-        assert.equal(c, !!s.caught, `${k}, play ${p}, beat ${n + 1}: caught`);
+        if (!c && !f.reds) break;
+        assert.equal(c, !!s.caught, `${k} ${help}, play ${p}, beat ${n + 1}: caught`);
         if (c) { caught++; break; }
         if (s.cold) cold++;
         const it = !f.it || f.it.phase === 'away' || f.it.phase === 'drop' ? -1 : mine.indexOf(f.it.phase === 'leap' ? f.it.to : f.it.at);
-        assert.deepEqual([w.cells.map((_: unknown, i: number) => +!f.steps[mine[i]].red).join(''), mine.indexOf(f.at), it], [w.cells.map((_: unknown, i: number) => (s.black >> i) & 1).join(''), s.he, s.it], `${k}, play ${p}, beat ${n + 1}`);
+        assert.deepEqual([w.cells.map((_: unknown, i: number) => +!f.steps[mine[i]].red).join(''), mine.indexOf(f.at), it], [w.cells.map((_: unknown, i: number) => (s.black >> i) & 1).join(''), s.he, s.it], `${k} ${help}, play ${p}, beat ${n + 1}`);
       }
     }
   }
-  assert.ok(beats > 3000 && caught > 100 && cold > 500 && shown > 100, `${beats} beats, ${caught} caught, ${cold} with it cold, ${shown} shown by the lizard`);
+  assert.ok(beats > 3000 && caught > 100 && cold > 500, `${beats} beats, ${caught} caught, ${cold} with it cold`);
 });
 
-test('he jumps on it: its step is black, it is cold and still, and he stands higher; it wakes when he is off; caught, he begins this wall again; after three misses it comes later, or stays cold longer', () => {
+test('he jumps on it: its step is black, it is cold and still, and he stands higher; it wakes when he is off; caught, he begins this wall again with every color as it was; after three misses it stays cold longer', () => {
   const w = new FlipWall(lastWall95()), until = (f: () => boolean, s = 6) => { for (let t = 0; t < s && !f(); t += DT) w.step(DT); assert.ok(f()); };
   hop(w, UR); hop(w, UR); assert.equal(w.at, 2); assert.equal(w.aim(-1, -1.2), null, 'the ledge is out of reach');
+  assert.ok(w.row.out!.y <= w.row.steps[1].y - 2 * FLIP.dy, 'and hangs two steps over it');
   until(() => w.it?.phase === 'sits' && w.it.at === 1);
   hop(w, DL); assert.ok(w.onIt && !w.steps[1].red); assert.equal(w.y, w.row.steps[1].y - BOULDER.top);
-  hop(w, UL); assert.equal(w.at, OUT); assert.ok(w.says.includes('up'));
-  const c = new FlipWall(row(WALLS95.hunt, { helpLate: true })), at = c.at; const s0 = c.steps.map((q) => q.red).join();
-  const lose = () => { hop(c, UL); let t = 0; for (; t < 20 && !c.says.includes('comes'); t += DT) c.step(DT); for (; t < 20 && !c.says.includes('caught'); t += DT) c.step(DT); const q = c.says.includes('caught'); c.says.length = 0; assert.ok(q); assert.equal(c.at, at); assert.equal(c.steps.map((x) => x.red).join(), s0); };
-  const comes = () => { hop(c, UL); let t = 0; for (; t < 20 && !c.says.includes('comes'); t += DT) c.step(DT); return t; };
-  const first = new FlipWall(row(WALLS95.hunt)); hop(first, UL); let t1 = 0; for (; !first.says.includes('comes'); t1 += DT) first.step(DT);
-  lose(); lose(); lose(); assert.equal(c.tries, 3); assert.ok(comes() > t1 + 2);
-  const j = new FlipWall(row(WALLS95.jump)); assert.equal(j.coldFor, 3); j.tries = 3; assert.equal(j.coldFor, 5);
+  hop(w, UL, 0.5); assert.equal(w.at, OUT); assert.ok(w.says.includes('up'));
+  const c = new FlipWall(wall95('jump')), reds = () => c.steps.map((q) => +q.red).join('');
+  hop(c, UL); let was = reds(); for (let t = 0; t < 20 && !c.says.includes('caught'); t += DT) { if (c.it?.phase !== 'cold') was = reds(); c.step(DT); }
+  assert.ok(c.says.includes('caught') && c.at === c.row.start && c.tries === 1); assert.equal(reds(), was); assert.ok(was.split('0').length > 2 && !c.steps[c.row.start!].red, 'not all red again');
+  assert.equal(c.coldFor, 3); c.tries = 3; assert.equal(c.coldFor, 5);
+  // (over the lava the same; and his first step is hard again, whatever he left it)
+  const f = new FlipWall(wall95('five')); hop(f, UL); hop(f, DR); hop(f, UL); hop(f, DR); assert.equal(f.at, f.row.start); const left = f.steps.map((q) => +q.red);
+  hop(f, UR); run(f, 0.1); hop(f, UL); hop(f, DR); run(f, 3); assert.ok(f.says.includes('burn')); assert.ok(!f.steps[f.row.start!].red && f.at === f.row.start); assert.equal(left.length, 6);
 });
 
-test("nobody has to guess that he may jump on it: the lizard does it first, from where he cannot come, and the boulder hunts him from the same beat as without it; it lets him go first, and stops once he has done it; Dot's line is the next wall's", () => {
-  const r = wall95('hunt'), q = r.show!; for (const p of r.steps) assert.ok(Math.hypot(p.x - q.x, p.y - q.y) > 110 || Math.abs(p.x - q.x) < 40, 'no step is a hop from its ledge');
+test('a hop he cannot make he tries, and shakes his head; the next flick is heard at once; it costs him nothing', () => {
+  const w = new FlipWall(wall95('lead')); w.flick(0.4, 0.9); assert.ok(w.nope && w.at === w.row.start && w.says.includes('no'));
+  run(w, FLIP.nope.tries + FLIP.nope.shakes + 0.1); assert.equal(w.nope, null); assert.equal(w.landed, 0); assert.equal(w.it!.t, 0, 'the boulder waits still');
+  w.flick(0.4, 0.9); w.step(DT); w.flick(...UR); assert.ok(w.hop && !w.nope);
+});
+
+test('he stands where it comes down: it hangs over him, never in him, and falls when he goes', () => {
+  const w = new FlipWall(wall95('jump')), B = w.row.boulder!, S = w.row.steps, to = (i: number) => { const a = w.place(w.at); w.flick(S[i].x - a.x, S[i].y - a.y); run(w, 0.32); };
+  const mid = S.findIndex((q) => Math.abs(q.x - (S[B].x + S[w.row.start!].x) / 2) < 1 && q.y < S[B].y); to(mid); to(B); assert.equal(w.at, B);
+  for (let t = 0; t < 5; t += DT) { w.step(DT); assert.ok(w.it!.y <= S[B].y - BOULDER.hangs + 1e-6 || w.at !== B); if (w.steps[B].red) w.steps[B].heat = 0; }
+  assert.ok(w.it!.hangs && !w.says.includes('caught')); w.flick(...UL); assert.ok(w.hop); run(w, 0.4); assert.equal(String(w.it!.phase), 'sits');
+});
+
+test("nobody has to guess that he may jump on it: as the wall is there the lizard does it, from where he cannot come; the boulder waits for his first hop; he may be first; once is enough; Dot's line is the next wall's", () => {
+  const r = wall95('hunt'), q = r.show!; for (const p of r.steps) assert.ok(Math.hypot(p.x - q.x, p.y - q.y) > 110, 'no step is a hop from its ledge');
   const w = new FlipWall(r), until = (f: () => boolean, s = 8) => { let t = 0; for (; t < s && !f(); t += DT) w.step(DT); assert.ok(f()); return t; };
-  hop(w, UL); until(() => w.lizard!.phase === 'on'); assert.ok(w.it!.phase === 'cold' && !w.steps[w.it!.at].red && w.it!.at === r.boulder && !w.knows);
-  until(() => w.lizard!.phase === 'home'); assert.ok(String(w.it!.phase) === 'sits' && w.lizard!.x === q.x, 'home, and it is awake');
-  const leaps = (r: FlipRow) => { const u = new FlipWall(r); hop(u, UL); let t = 0; for (; t < 9 && !u.says.includes('leap'); t += DT) u.step(DT); return t; };
-  assert.ok(Math.abs(leaps(r) - leaps({ ...r, show: undefined })) < 0.04, `its first hop: ${leaps(r)}, ${leaps({ ...r, show: undefined })}`);
-  const m = new FlipWall(r); hop(m, UL); for (let t = 0; t < 6 && m.it!.phase !== 'sits'; t += DT) m.step(DT);
-  m.flick(...UL); run(m, 4); assert.ok(m.knows && !m.says.includes('shows'), 'he was first');
-  m.again(); hop(m, UL); run(m, 1.8); assert.ok(!m.says.includes('shows') && m.knows, 'and once is enough');
+  assert.ok(until(() => w.lizard!.phase === 'on') < 1.5); assert.ok(w.it!.phase === 'cold' && !w.steps[w.it!.at].red && w.it!.at === r.boulder && !w.knows);
+  until(() => w.lizard!.phase === 'home'); run(w, 6); assert.ok(String(w.it!.phase) === 'sits' && w.it!.at === r.boulder && w.lizard!.x === q.x, 'home, and the boulder is awake, and waits');
+  hop(w, UL); until(() => w.it!.at !== r.boulder); assert.ok(w.steps[w.it!.at].red);
+  const m = new FlipWall(r); m.knows = true; run(m, 4); assert.ok(!m.says.includes('shows') && m.it!.phase === 'sits', 'he knows: nobody shows him');
   assert.equal(wall95('jump').tell?.after, 2); assert.equal(wall95('hunt').tell, undefined);
 });
 

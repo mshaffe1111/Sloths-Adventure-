@@ -8,13 +8,14 @@ import type { DirectLayout, Floor, Setting } from './lay.ts';
 
 export const LAVA_TOY = '9-95';
 /** THE WALLS, from the bottom up, drawn as tools/engine/flipwall.mjs reads them: `o` red, `b` black, `S` he begins on it, `B` the boulder comes down on it, `x` only the boulder can reach it; and `^`
- *  the ground at the first one's foot, `*` a way out. SCOUT-W7's: hunt, jump, lead. `five`: the hop everybody makes first, up to the right, costs nine; left first, and it is five */
+ *  the ground at the first one's foot. `jump` is SCOUT-W7's. `hunt`: the boulder's first hop is onto a step that was black, straight down to him; it can be done without the jump, however he has colored it.
+ *  `lead`: all of it black but the one he cannot reach; in every short way the boulder's landing on that one is the end. `five`: the hop everybody makes first, up to the right, costs nine; left first, and it is five */
 export const WALLS95 = {
   three: ['  o ', ' o  ', '  o ', ' ^  '],
   five: ['....o', '.o.o.', 'o.o..', '.S...'],
-  hunt: ['..B..', '.o.o.', 'o.o.S'],
+  hunt: ['o...B', '.o.b.', 'o.o.b', '...S.'],
   jump: ['o.o.o', '.B.S.', 'o.o.o'],
-  lead: ['.o.o.B', 'o.o.o.', '.S.x.o'],
+  lead: ['...B.b', 'b.S.b.', '.b.x..'],
 } as const;
 export type Wall95 = keyof typeof WALLS95;
 /** a far step lies this much lower than its place in the wall (px): out of his reach, and seen to be */
@@ -39,16 +40,17 @@ export function wallOf(pic: readonly string[], x: number, y: number, o: Partial<
   const low = Math.max(y, ...steps.map((q) => q.y));
   return { steps, foot: { x, y }, bed: low + (more.start === undefined ? 120 : DEEP), ...(more.start === undefined ? {} : { lava: true as const }), ...(black.length ? { black } : {}), ...(far.length ? { far } : {}), ...more, ...o };
 }
-/** the last: two steps, then none. The ledge is a flick up to the left from the top of the boulder, on the middle step: he turns round and jumps on what comes after him */
+/** the last: two steps, then none. The ledge hangs two steps over the middle one, and is a flick up to the left from the top of the boulder there: he turns round and jumps on what comes after him */
 export function lastWall95(x = 0, y = 0): FlipRow {
   const steps = [0, 1, 2].map((i) => ({ x: x + i * FLIP.dx, y: y - i * FLIP.dy }));
-  return { steps, foot: { x, y }, bed: y + DEEP, lava: true, start: 0, boulder: 0, short: 1, out: { x: steps[1].x - FLIP.dx, y: steps[1].y - BOULDER.top - FLIP.dy } };
+  return { steps, foot: { x, y }, bed: y + DEEP, lava: true, start: 0, boulder: 0, short: 1, out: { x: steps[1].x - FLIP.dx, y: steps[1].y - BOULDER.top - BOULDER.up } };
 }
-/** a wall as the sketch lays it: the first with a boulder can be done without the jump, its help is a later start, and the lizard's ledge is over it, up to the right; the next asks for the jump, and Dot
+/** a wall as the sketch lays it: the first with a boulder can be done without the jump, and the lizard's ledge is over it; the next asks for the jump, and Dot
  *  says it to who has lost two hearts there and not found it (the lead's words, 12-25) */
 export const wall95 = (k: Wall95): FlipRow => {
   const r = wallOf(WALLS95[k], 0, 0);
-  if (k === 'hunt') { const b = r.steps[r.boulder!]; return { ...r, helpLate: true, show: { x: b.x + 142, y: b.y - 58 } }; }
+  if (k === 'hunt') { const b = r.steps[r.boulder!]; return { ...r, black: [...r.black!, r.boulder!], waits: true, show: { x: b.x - 134, y: b.y - 58 } }; }
+  if (k === 'lead') return { ...r, black: [...r.black!, r.boulder!] };
   return k === 'jump' ? { ...r, tell: { after: 2, say: "It can't bite its own back!" } } : r;
 };
 export type Sketch95 = 'sketch' | Wall95 | 'last';
