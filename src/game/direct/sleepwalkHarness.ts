@@ -7,7 +7,7 @@
  *            sides, up, in to the middle, up. On two floors one bunch has a bough's end in place of its gap: he is its wall, and runs the whole floor to be the other's bridge. A push takes him from one bridge to the other, a flick to one a floor up. A bed at the top, and one more who comes by herself
  *   five, six   the tree with whom he has found: two and three, three and three; the fireflies bring the others at the end
  *   meet     two bunches at one gap, from both sides: they meet on him and turn each other round; he holds one off first, and lets the other over
- *   door     the bridge is a door: two from the left, three from the right, two from the left, one gap; he has to let go twice, at the right moment (sleepwalk.ts DOOR)
+ *   door     he holds the door for the slow one: three from the left, the last small and hardly awake, and four from the right who meet it on his tummy; he lets go, and it slips over (sleepwalk.ts DOOR)
  *   ground   the first half: they have walked off. Out to the right, five on the way and two hidden, he turns them; back to the left over the same ground, he is their bridge (sleepGround.ts)
  *   bridge   the bridge alone: four little ones, two gaps, a bed. He hangs in the first till they are over, and runs ahead of them to the second
  */
@@ -43,7 +43,7 @@ function doorLayout(): DirectLayout {
   const X = 400, L = 232, G = 116, W = 2 * L + G, width = W + 2 * X, height = 1700, y0 = 1200, y1 = y0 - 150, a = X + L, b = a + G, WALL = 24, mid = a + G / 2;
   const floors: Floor[] = [stone(X, a, y0, 24), stone(b, X + W, y0, 24), stone(X + 62, X + W - 62, y1, 24), stone(X - WALL, X, y1 - 200, 374), stone(X + W, X + W + WALL, y1 - 200, 374), stone(0, width, y0 + 200)];
   const sleepwalk: SleepRow = { boxes: boxes(floors, height), gaps: [{ x0: a, x1: b, y: y0 }], tree: { x0: X - WALL, x1: X + W + WALL }, meets: [y0], doors: [y0],
-    dens: [{ x: a - DOOR.row, y: y0, dir: 1, n: 2, waits: true }, { x: b + DOOR.row, y: y0, dir: -1, n: 3, waits: true }, { x: a - DOOR.row - 78, y: y0, dir: 1, n: 2, waits: true }],
+    dens: [{ x: a - 64, y: y0, dir: 1, n: 3, waits: true }, { x: b + DOOR.row, y: y0, dir: -1, n: 4, waits: true }],
     ladders: [{ x: b + 40, y0, y1, dir: -1, from: 1, over: true }, { x: a - 40, y0, y1, dir: 1, from: -1, over: true }], nest: { x: mid, y: y1 }, enough: 7 };
   return { width, height, spawn: { x: mid, floor: y0 }, exit: { x: X + W - 60, floor: y1 }, gray: true, endsSelf: true, sleepwalk, beats: [{ name: 'the door', x0: 0, x1: width, floors }] };
 }

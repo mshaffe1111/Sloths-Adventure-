@@ -10,7 +10,7 @@ import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece
 const FUR = '#a8794f', DARK = '#7b5537', PALE = '#e3c9a3', INK = '#2b2b30', TINT = ['#7fa0d8', '#e08a72', '#7dbb68', '#e0b94c', '#a986d0', '#5cb8bd', '#dd7fae'], /** a lullaby everybody knows: three little ones over him are its first line, the four its second; and with all of them in bed it plays to its end */ SONG = [4, 4, 7, 4, 7, 12, 11], END = [4, 4, 7, 4, 4, 7, 4, 7, 12, 11, 9, 9, 7], /** they walk into him, and into one another: up a chord */ BUMP = [-8, -5, 0, 4], BEAT = [0, 0.3, 0.6, 1.3, 1.6, 1.9, 2.6, 2.9, 3.2, 3.8, 4.4, 4.7, 5];
 type G = CanvasRenderingContext2D;
 /** nobody stirs for so long, and he is shown where (s) */
-const /** he lets go on the spot: times a jump's speed */ LET = 0.66, SIGN = 1.5, /** and if his thumb has not moved for so long, the picture comes in the lights' place (s) */ LEAD = 4;
+const /** he lets go on the spot: times a jump's speed */ LET = 0.66, /** the small one slips over: so long the hole is to be seen, slowed (s) */ SLIP = 1.3, SIGN = 1.5, /** and if his thumb has not moved for so long, the picture comes in the lights' place (s) */ LEAD = 4;
 /** his spring from one bridge to the one over it: times a jump's speed, for 140 px and a little */
 const NUMBER = ['', 'One.', 'Two.', 'Three.', 'Four...', 'Fi...ve......'], /** and again at their door, a word a head */ HOME = ['', 'One.', 'Two.', 'Three.', 'Four.', 'Five.', 'Six.', 'Seven.'], /** from one word to the next (s) */ WORD = 0.42, /** they go in at the door: from one to the next, and how long each (s) */ IN = [0.09, 0.4], SPRING = 1.32, /** the little ones are drawn so much larger than they are to walk among: upright they were 20 px on a phone */ BIG = 1.25, /** to the other gap on the same floor */ HOP = 1.05;
 const dot = (c: G, x: number, y: number, r: number, f: string, ry = r) => { c.fillStyle = f; c.beginPath(); c.ellipse(x, y, r, ry, 0, 0, 7); c.fill(); };
@@ -57,7 +57,7 @@ export class SleepwalkPiece implements StagePiece {
       const g = r.row.gaps[r.hangs.gap], mid = (g.x0 + g.x1) / 2, under = () => this.row.boxes.concat(r.row.gaps.map((q) => ({ ...q, bottom: q.y }))).some((q) => q.y - g.y > 40 && q.y - g.y < 320 && mid > q.x0 && mid < q.x1), dir = host.steer ?? 0;
       if (!dir || dir !== this.came) this.came = 0;
       // (a flick up springs him out of his own stretched arms, a whole floor: into the gap over him, or over the other one where it leans)
-      if (!p.grounded && p.vy < -60 && r.hangs.t > 0.1) { this.asleep?.tip(dir); const door = !dir && !!r.row.doors?.includes(g.y) && r.turns(g.y).length > 0; r.leave(); this.done.up = true; if (door) { sound.playSleepNote(12, true); host.toss?.(PHYS.jumpV * LET, (mid - p.x) / 0.6); return false; } /* (a door: he lets go, and drops back into the same gap) */ sound.playSleepNote(12, true); if (!dir || this.row.tree) this.fling(host, r.row.gaps.indexOf(g), dir, PHYS.jumpV * SPRING, true); return false; }
+      if (!p.grounded && p.vy < -60 && r.hangs.t > 0.1) { this.asleep?.tip(dir); const door = !dir && !!r.row.doors?.includes(g.y) && r.turns(g.y).length > 0; r.leave(); this.done.up = true; if (door) { if (r.slipped) { r.slipped = false; host.slowMo(SLIP); sound.playSleepNote(16); } sound.playSleepNote(12, true); host.toss?.(PHYS.jumpV * LET, (mid - p.x) / 0.6); return false; } /* (a door: he lets go, and drops back into the same gap) */ sound.playSleepNote(12, true); if (!dir || this.row.tree) this.fling(host, r.row.gaps.indexOf(g), dir, PHYS.jumpV * SPRING, true); return false; }
       // (a push to one side, begun since he hangs there: a hop to the other gap on this floor)
       if (dir && !this.came && r.hangs.t > 0.12) { this.asleep?.tip(dir); r.leave(); this.done.side = true; sound.playSleepNote(9, true); this.fling(host, r.row.gaps.indexOf(g), dir, PHYS.jumpV * HOP, false); return false; }
       if (p.ducking && r.hangs.t > 0.12 && under()) { r.drop(); this.done.down = true; sound.playSleepNote(0, true); p.vy = 120; p.grounded = false; return false; }
@@ -119,6 +119,7 @@ export class SleepwalkPiece implements StagePiece {
       else if (e.what === 'bump') { this.bumps = e.n ? this.bumps + 1 : 0; sound.playSleepNote(BUMP[Math.min(3, this.bumps)]); }
       else if (e.what === 'home') { if (!this.row.ground && this.run.walkers[e.who!].den >= 0) sound.playSleepNote(SONG[(e.n! - 1) % SONG.length]); }
       else if (e.what === 'eighth') this.sung = 0;
+      else if (e.what === 'yawns') { sound.playSleepNote(4, true); this.after.push({ t: 0.5, semi: -3 }); }
       else if (e.what === 'dozes') { sound.playSleepNote(0, true); this.after.push({ t: 0.7, semi: -5 }, { t: 1.4, semi: -8 }); }
       else if (e.what === 'sits') sound.playSleepNote(-8, true);
       else if (e.what === 'falls') sound.playSleepNote(-12, true);
@@ -184,7 +185,7 @@ export class SleepwalkPiece implements StagePiece {
       if (R.eighth?.how === 'home') { this.bird(c, nest.x, nest.y - 56, 1, 0, false); if (R.eighth.t > 0.5) { c.font = 'bold 21px sans-serif'; c.textAlign = 'center'; const say = 'I was counting them.', wide = c.measureText(say).width; c.fillStyle = '#fffdf4'; c.fillRect(nest.x - wide / 2 - 12, nest.y - 128, wide + 24, 34); c.fillStyle = INK; c.fillText(say, nest.x, nest.y - 104); } }
       return;
     }
-    const all = (q: Sleepwalk) => q.walkers.forEach((w, i) => { if (w.den < 0) { if (w.how !== 'home') this.bird(c, w.x, w.y, w.dir, w.way, true, w.teeters ? w.edge : 0); } else if (w.how !== 'home' && !(w.how === 'lost' && w.edge < 0) && !(q instanceof GroundWalk && w === q.rolls) && (w.how !== 'in' || w.slot !== undefined || q.row.dens[w.den].waits)) { const k = w.how === 'in' && w.slot === undefined ? q.walkers.filter((m) => m.den === w.den).indexOf(w) : 0; /* (in their door the first stands, and the others' heads are behind it: all of them are to be seen) */ if (k) this.head(c, w.x + [0, -15, 15, 0][k % 4], w.y - [0, 38, 38, 48][k % 4], q === this.tree?.run ? this.id(i) : i, 0); else this.little(c, w, q === this.tree?.run ? this.id(i) : i, host.t); } }); all(r); if (this.tree && r !== this.tree.run && this.inside > 1) all(this.tree.run); if (this.land_ && r !== this.land_) all(this.land_);
+    const all = (q: Sleepwalk) => q.walkers.forEach((w, i) => { if (w.den < 0) { if (w.how !== 'home') this.bird(c, w.x, w.y, w.dir, w.way, true, w.teeters ? w.edge : 0); } else if (w.how !== 'home' && !(w.how === 'lost' && w.edge < 0) && !(q instanceof GroundWalk && w === q.rolls) && (w.how !== 'in' || w.slot !== undefined || q.row.dens[w.den].waits)) { const k = w.how === 'in' && w.slot === undefined ? q.walkers.filter((m) => m.den === w.den).indexOf(w) : 0; /* (in their door the first stands, and the others' heads are behind it: all of them are to be seen) */ if (k) this.head(c, w.x + [0, -15, 15, 0][k % 4], w.y - [0, 38, 38, 48][k % 4], q === this.tree?.run ? this.id(i) : i, 0); else { const back = this.looksBack(w); if (back) { c.save(); c.translate(w.x, 0); c.scale(-1, 1); c.translate(-w.x, 0); } this.little(c, w, q === this.tree?.run ? this.id(i) : i, host.t); if (back) { c.restore(); if (this.place(w) === 0) this.wonder(c, w.x - 34, w.y - 52, host.t); } } } }); all(r); if (this.tree && r !== this.tree.run && this.inside > 1) all(this.tree.run); if (this.land_ && r !== this.land_) all(this.land_);
     for (const l of this.root.ground?.leaves ?? []) for (let k = -2; k <= 2; k++) dot(c, l.x + k * 21, l.y - 66 + Math.abs(k) * 5, 17, k % 2 ? '#7f9a78' : '#6c8a68', 34);
     if (this.dot) this.count(c, this.dot, host.t, host);
     // (a row he has touched: "mm?")
@@ -269,7 +270,7 @@ export class SleepwalkPiece implements StagePiece {
     // (an opening that wants a wall: lights blink in it from the moment somebody means to go there, and till he stands in it)
     for (const e of this.asks.openings(host.player)) if (Math.abs(e.y - host.player.y) < 230) for (let k = 0; k < 3; k++) { const a = host.t * 2.2 + k * 2.1, x = e.x - 30 * e.dir + Math.cos(a) * 20, y = e.y - 36 + Math.sin(a * 1.3) * 20; c.globalAlpha = 0.45 + 0.55 * Math.abs(Math.sin(host.t * 3 + k)); dot(c, x, y, 8, 'rgba(246,216,96,.5)'); dot(c, x, y, 3.8, '#f0c020'); c.globalAlpha = 1; }
     // (they have bumped noses, and he has not yet let go in time: now is the moment)
-    if (this.run.hangs && this.run.noses >= 1 && !this.run.shuts && this.run.now()) { const g = this.run.row.gaps[this.run.hangs.gap]; this.thumb(c, (g.x0 + g.x1) / 2, g.y + 70, 0, -1, 0.35); }
+    if (this.run.hangs && this.run.noses >= 2 && !this.run.shuts && this.run.now()) { const g = this.run.row.gaps[this.run.hangs.gap]; this.thumb(c, (g.x0 + g.x1) / 2, g.y + 78, 0, -1, (host.t * 1.1) % 1); }
     const r = this.asks, p = host.player, q = r.want(p); if (!q || r.at(q, p)) return;
     if (r.idle > SIGN) {
       const a = Math.min(1, (r.idle - SIGN) * 3); c.save(); c.globalAlpha = a;
@@ -318,7 +319,10 @@ export class SleepwalkPiece implements StagePiece {
     c.strokeStyle = INK; c.lineWidth = 2.4; c.beginPath(); c.moveTo(x + dir * 14, b - 25); c.lineTo(x + dir * 28, b - 23); c.stroke(); c.lineWidth = 1.7; c.beginPath(); c.arc(x + dir * 8, b - 27, 2.8, 0.2, Math.PI - 0.2); c.stroke();
     c.strokeStyle = '#1f7a50'; c.lineWidth = 5; c.beginPath(); c.moveTo(x - dir * 12, b - 15); c.lineTo(x - dir * 22, b - 10); c.stroke(); c.restore();
   }
-  private isLast(w: Walker): boolean { if (!this.run.row.doors || w.den < 0 || this.run instanceof GroundWalk) return false; const own = this.run.walkers.filter((m) => m.den === w.den); return own[own.length - 1] === w; }
+  private isLast(w: Walker): boolean { if (!this.run.row.doors || w.den < 0 || this.run instanceof GroundWalk) return false; if (w.den) return false; const own = this.run.walkers.filter((m) => !m.den); return own[own.length - 1] === w; }
+  /** up on its pegs beyond a door, and the small one is still down there: it has turned round for it */
+  private looksBack(w: Walker): boolean { const r = this.run; return !!r.row.doors && !w.den && w.how === 'climbs' && !!w.nap && !!r.slowest(r.row.ladders![w.ladder].y0); }
+  private wonder(c: G, x: number, y: number, t: number) { if ((t * 0.45) % 1 > 0.72) return; c.fillStyle = '#fffdf4'; c.beginPath(); c.ellipse(x, y, 19, 13, 0, 0, 7); c.fill(); dot(c, x + 15, y + 13, 3.5, '#fffdf4'); c.fillStyle = INK; c.font = 'bold 16px sans-serif'; c.textAlign = 'center'; c.fillText('…?', x, y + 5); }
   private readonly beside_ = new WeakMap<Walker, number>();
   /** its place in its bunch */
   private place(w: Walker): number { const all = this.run.walkers.includes(w) ? this.run.walkers : this.tree?.run.walkers ?? []; return all.filter((m) => m.den === w.den).indexOf(w); }
@@ -331,6 +335,8 @@ export class SleepwalkPiece implements StagePiece {
     if (w.how === 'sits' && w.t > 0.4) { const n = Math.min(1, (w.t - 0.4) / 0.25); c.translate(0, 6 * n); dot(c, x + w.dir * 6, w.y - 9, 5, '#5c5c66', 3); } else { c.strokeStyle = '#5c5c66'; c.lineWidth = 4; for (const k of [1, -1]) { c.beginPath(); c.moveTo(x + k * 4, y - 8); c.lineTo(x + k * 4 + s * k * 5, w.y - (s * k > 0 ? 3 : 0)); c.stroke(); } }
     dot(c, x, y - 12, 9.5, TINT[i % TINT.length], 9); c.strokeStyle = TINT[i % TINT.length]; c.lineWidth = 5; c.beginPath(); c.moveTo(x + w.dir * 4, y - 15); c.lineTo(x + w.dir * 16, y - 16 + s); c.stroke();
     this.head(c, x + w.dir * 2, y - 25, i, w.dir);
+    // (it stops for a great yawn: mouth wide, arms up; and the others, up on their pegs, have turned round for it)
+    if (tail && (w.yawn ?? 0) > 0) { const o = Math.sin(Math.PI * Math.min(1, w.yawn! / 1)); dot(c, x + w.dir * 4, y - 20, 2.5 + 2 * o, '#7b3b34', 1.5 + 5 * o); c.strokeStyle = TINT[i % TINT.length]; c.lineWidth = 5; for (const k of [-1, 1]) { c.beginPath(); c.moveTo(x + k * 6, y - 15); c.lineTo(x + k * 15, y - 15 - 16 * o); c.stroke(); } }
     // (the last of a bunch at a door: the smallest, in a cap too big for it, its tail far behind)
     if (tail) {
       const hx = x + w.dir * 2, hy = y - 31, d = w.dir, o = Math.sin(w.way / 9 + t * 2) * 4; c.fillStyle = '#46589a'; c.beginPath(); c.moveTo(hx + d * 10, hy); c.quadraticCurveTo(hx + d * 5, hy - 13, hx - d * 8, hy - 9); c.quadraticCurveTo(hx - d * 22, hy - 3 + o, hx - d * 27, hy + 19 + o); c.quadraticCurveTo(hx - d * 17, hy + 6, hx - d * 10, hy + 2); c.fill();

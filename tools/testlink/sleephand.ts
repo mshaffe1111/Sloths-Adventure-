@@ -9,7 +9,7 @@ export interface Look { t: number; x: number; y: number; vx: number; g: boolean;
 interface Job { gap?: number; x: number; y: number }
 const RUN = 285, UP = 0.95, DOWN = 0.5;
 
-export function hand(far = 5, /** false: it never stands in anybody's way; 'ground': only there */ may: boolean | 'ground' = true, /** over the ground he leaves the hidden two */ five = false, /** at a door he lets go when he sees the last of them so far over him */ aim = 0.42) {
+export function hand(far = 5, /** false: it never stands in anybody's way; 'ground': only there */ may: boolean | 'ground' = true, /** over the ground he leaves the hidden two */ five = false, /** at a door he lets go when he sees the last of them so far over him */ aim = 0.5) {
   let job: Job | null = null, next = 0, seen = false; const fine = (q: Job, row: SleepRow): boolean => q.gap !== undefined || may === true || (may === 'ground' && Math.abs(q.y - row.gaps[0].y) < 20);
   /** how long from where he is to that job (s): a hop or a run on the same floor; to another, up or down the column of gaps he hangs in */
   const way = (s: Look, to: Job): number => {
@@ -64,11 +64,11 @@ export function hand(far = 5, /** false: it never stands in anybody's way; 'grou
     // (nobody there yet: out to the bough's end and down the liana)
     if (!s.walkers.length) { if (!s.row.ends) return { do: 'stand' }; const e = s.row.ends.filter((q) => q.dir > 0).sort((a, b) => a.y - b.y)[0]; return e.x - 20 - s.x > 30 ? { do: 'run', dir: 1 } : { do: 'slide' }; }
     if (s.row.ground) return land(s);
-    // (the bridge is a door: he hangs, and lets go when the hindmost of these is well over his middle and others come from the other side)
+    // (a door: he hangs. Till they have stood nose to nose once he has no idea; from then on, when the small one is over his middle, he lets go)
     for (const y of s.row.doors ?? []) {
-      const T = s.row.dens.map((_, k) => s.walkers.filter((w) => w.den === k && w.slot !== undefined && w.across < w.rung && Math.abs(w.back.y - y) < 4)).filter((q) => q.length), k = s.row.gaps.findIndex((q) => q.y === y), g = s.row.gaps[k]; if (!T.length || s.walkers.some((w) => w.how !== 'home' && w.back.y > y + 40)) continue;
+      const T = s.walkers.filter((w) => w.slot !== undefined && w.across < w.rung && Math.abs(w.back.y - y) < 4), k = s.row.gaps.findIndex((q) => q.y === y), g = s.row.gaps[k]; if (!T.length || s.walkers.some((w) => w.how !== 'home' && w.back.y > y + 40)) continue;
       if (s.hangs !== k) { if (s.g && s.hangs === null && Math.abs(s.y - y) < 20) return { do: 'run', dir: Math.sign((g.x0 + g.x1) / 2 - s.x) }; if (!s.g && Math.abs(s.x - (g.x0 + g.x1) / 2) < 50) return { do: 'stand' }; continue; }
-      return T[1] && T[0].every((w) => w.how === 'walks' && !w.turn && w.dir === w.back.dir && (w.dir > 0 ? w.x - g.x0 : g.x1 - w.x) / (g.x1 - g.x0) > aim - 0.17 * Math.min(3, s.noses ?? 0)) ? /* (each time they bump he lets go a little sooner) */ { do: 'flick', dir: 0 } : { do: 'stand' };
+      const small = s.walkers.filter((w) => w.den === 0).at(-1)!; return T.includes(small) && s.noses && small.how === 'walks' && small.dir === small.back.dir && (small.dir > 0 ? small.x - g.x0 : g.x1 - small.x) / (g.x1 - g.x0) > aim ? { do: 'flick', dir: 0 } : { do: 'stand' };
     }
     if (s.t >= next || !job) { job = think(s); next = s.t + 0.2; }
     const J = job, up = s.y - J.y > 40, down = J.y - s.y > 40, px = s.x + s.vx * 0.2, near = s.row.gaps.filter((g) => Math.abs(g.y - s.y) < 40).map((g) => (g.x0 + g.x1) / 2).sort((p, q) => Math.abs(p - J.x) - Math.abs(q - J.x))[0];
