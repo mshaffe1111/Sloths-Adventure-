@@ -9731,7 +9731,7 @@ export class GameEngine {
     out.dangers = this.guideDangers;
     // (a story panel holding play: her tips wait, and a card up steps aside until it closes: DotGuide.tsx; job 15)
     out.storyPanel = !!this.panelHolding || (!!this.travelLook && !this.travelLook.said) /* [ENG-W6TIDE] */ || !!this.picture /* [ENG-W7DIG] */ || !!this.w5?.quiet; // (ENG-W5H: and while he walks on behind the great flower's light)
-    out.hushAll = !!this.w5?.hushAll; // (ENG-W5H: and there every card, up or waiting, is let go)
+    out.hushAll = !!this.w5?.hushAll || this.pieces.some((q) => q.hushes?.()); // (ENG-W5H: and there every card, up or waiting, is let go)
     out.kit = this.kit?.guideThings ?? NO_W5_THINGS;
     out.moments = this.moments;
     out.popups = this.floatingTexts;

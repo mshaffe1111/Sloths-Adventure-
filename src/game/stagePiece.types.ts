@@ -303,6 +303,8 @@ export interface StagePiece {
   /** (ENG-W6A) under the title card, once every sheet the stage asked for is in: what it draws from is made now, so nothing is baked in play */
   settle?(): void;
   /** WHAT IS TO BE HEARD while this piece has him (asked every step): so much of the level's tune (0 to 1), and the air round him in place of the world's own (audio/ambience.ts). Both go back when the level ends (ENG-SWIM) */
+  /** nobody says a word now: every card goes, up or waiting (GuideView.hushAll; ENG-SWIM: 8-6, in the air) */
+  hushes?(): boolean;
   soundsLike?(): { tune: number; air?: 'wind_only' };
   /** the level starts, and the last run of it was cut off at a place this piece had kept (PieceHost.keep): go on from there. False: it cannot, and he starts at the beginning */
   resume?(host: PieceHost, held: readonly number[]): boolean;

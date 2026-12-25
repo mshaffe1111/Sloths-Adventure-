@@ -175,6 +175,8 @@ export class SwoopPiece implements StagePiece {
   }
   exit() { notes(DOOR); }
   /** the night's tune, half as loud as elsewhere, on his feet and again on the last bed; between them only the wind, and somebody's wings (the lead, 12-25) */
+  /** (Dot keeps her word: from his first leap to the ground not one line, hers or anybody's; the lead, 12-25) */
+  hushes(): boolean { return (this.log.length > 0 || this.crest > 0) && this.part !== 'foot' && !this.done; }
   private opened = false; private beat = -9;
   soundsLike(): { tune: number; air?: 'wind_only' } { return this.part === 'flies' && Number.isNaN(this.home) ? ONLY_WIND : NIGHT_TUNE; }
   settle() { if (!this.gray) { this.pictures(); warmTreetops(this.row); } warmHeroRope(); }
