@@ -14,7 +14,8 @@ import { BREATH, Lungs } from './swoopBreath.ts';
 import { inWindow, QUIET } from './swoopQuiet.ts';
 import { peekAt } from './swoopSleepers.ts';
 import type { PieceHost } from './stagePiece.types.ts';
-import { swoopRow, swoopToyLayout } from './direct/swoopHarness.ts';
+import { SWOOP_LEVEL_TOY, SWOOP_PAINT_TOY, swoopRow, swoopToyLayout } from './direct/swoopHarness.ts';
+import { buildThreadFixtureStage, threadFixtureLevel } from './threadFixtureStage.ts';
 import { TouchGestures } from './touchGestures.ts';
 import type { ThumbReader } from './thumbs.ts';
 import { ENDS } from './swoopEnds.ts';
@@ -93,12 +94,17 @@ test('thrown back with the thumb still down he stands: it must lift before it me
   q.thumb.up(1); q.step(DT, host); q.thumb.down(2); q.step(DT, host); assert.equal(q.f.mode, 'rise');
 });
 
-test('never blind, the phone turned or not: who sleeps in a dip or on a crown and the bed he must come down on are in the picture, or their shadows on its mist, a full second before he is down there', () => {
+test('never blind, the phone turned or not: who sleeps in a dip or on a crown and the bed he must come down on are themselves in the picture a full second before he is down there', () => {
   for (const [w, h] of [[844, 390], [667, 375], [390, 844]]) for (const e of seen(w, h, 8)) {
     if (e.what === 'the next top') continue; // (its own test, below)
     if (e.what === "the dip's bottom" || (h > w && e.wave === WHOLE.waves.length - 1 && e.what.startsWith('asleep'))) continue; // (nobody is hurt by a bottom he has a second to pull up from; and upright the last seven sleep on beyond the picture's right)
     assert.ok(e.low >= 1, `${w} x ${h}, wave ${e.wave + 1}, ${e.what}: ${e.low.toFixed(2)} s`);
   }
+});
+
+test("nobody says a word at 8-6's door, and it does not call either; every other door does as before (the lead, 12-25)", () => {
+  for (const set of ['normal', 'easy'] as const) for (const id of [SWOOP_PAINT_TOY, SWOOP_LEVEL_TOY]) { const st = buildThreadFixtureStage(threadFixtureLevel(id), set); assert.ok(st.quietDoor && st.noDoorCall, `${id}, ${set}`); }
+  assert.equal(buildThreadFixtureStage(threadFixtureLevel('8-8'), 'normal').noDoorCall, undefined);
 });
 
 test('the next crown, how high and how far: its near shoulder is in the picture half a second before he lets go over a wave, or half a second before he is lowest, the phone turned or not', () => {

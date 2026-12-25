@@ -26,7 +26,7 @@ import { greatReady } from '../swoopGreat.ts';
 import { hemReady, layRim } from '../swoopTops.ts';
 import { drawSky } from '../swoopSky.ts';
 import { kinOf, peekAt, sleepersReady } from '../swoopSleepers.ts';
-import { drawBedLight, drawBigShadow, drawGap, drawHanging, drawOwnShadow, paintOwnShadow, HANG, HANGS_SHORT, drawMistShadow, drawMistSleepers, drawMoonStone, drawSleeper, drawTreetops, drawWindow, sketchHills, sketchMoon, warmTreetops } from '../swoopArt.ts';
+import { drawBedLight, drawBigShadow, drawGap, drawHanging, drawOwnShadow, paintOwnShadow, HANG, HANGS_SHORT, drawMoonStone, drawSleeper, drawTreetops, drawWindow, sketchHills, sketchMoon, warmTreetops } from '../swoopArt.ts';
 
 /** any finger, anywhere: down or not. `running`: he came here on his own feet, and a thumb that lay there already is the one he ran with: it is no hold yet (`counts`). One that comes down now always is */
 export class AnyFinger implements ThumbReader {
@@ -453,9 +453,6 @@ export class SwoopPiece implements StagePiece {
       for (const q of this.asleep) if (q.x > v.x - 60 && q.x < v.x + v.w + 60) { const w = host.t - q.woke, turned = q.roll ? Math.max(0, Math.min(1, (host.t - q.roll.at) / TURN.over)) : 0; if (turned) { ctx.save(); ctx.translate(q.x, q.y - 18 - 14 * Math.sin(turned * Math.PI)); ctx.rotate(Math.sign(q.roll!.to - q.roll!.from) * turned * Math.PI * 2); ctx.translate(-q.x, 18 - q.y); } const small = q.crown === this.crests.length - 1 && last.small !== undefined && Math.abs(q.x - last.x - last.small) < 1; const less = this.gray ? 0.7 : 0.86; if (small) { ctx.save(); ctx.translate(q.x, q.y); ctx.scale(less, less); ctx.translate(-q.x, -q.y); } drawSleeper(ctx, q.x, q.y, host.t - q.sat < 0.6 ? 0 : host.t, !(w >= 0 && w < AWAKE.stare + AWAKE.shut) ? -1 : w, w - AWAKE.stare, f.x, peekAt(host.t - q.peeks), Math.max(0, 1 - (host.t - q.sat) / 0.6) || 0, this.gray ? undefined : kinOf(q, this.asleep, last.x + (last.small ?? NaN))); if (this.gray && !small) drawCover(ctx, q.x, q.y, host.t, w >= 0 && w < AWAKE.stare + AWAKE.shut); if (small) ctx.restore(); if (turned) ctx.restore(); }
       if (this.part === 'walks') drawGrowingLeaf(ctx, this.grows, this.crests[0].y, host.t);
       if (this.part === 'lays') { const q = this.smallest(); drawLaidLeaf(ctx, f.x + 17, f.y - 26, q.x, q.y, Math.min(1, (host.t - this.since) / ENDS.over), host.t, this.gray ? 0.7 : 0.86); }
-      // where he can come down, on the mist, while it lies under the picture
-      if (this.part !== 'walks') for (let i = this.crest + 1; i < this.crests.length; i++) { const c = this.crests[i]; if ((c.land || i === this.crests.length - 1) && c.y > v.y + v.h - 6) { drawMistShadow(ctx, c.turns || c.rolls ? { ...c, sleepers: c.turns ? [-45, 0, 45].map((d) => this.turners.find((q) => q.i === i)!.x - c.x + d) : this.asleep.filter((q) => q.crown === i).map((q) => q.x - c.x) } : c, v); break; } }
-      const at = this.soonOver(); drawMistSleepers(ctx, this.asleep.filter((q) => q.dip === at), v);
       const o = this.other();
       this.comes = o ? Math.min(1, this.comes + 1 / 18) : 0;
       if (o) { this.wings += ((o.held ? 1 : 0) - this.wings) * 0.35; const g = ctx.globalAlpha; ctx.globalAlpha = g * this.comes; drawBigShadow(ctx, this.tops, o.x, this.tops.at(o.x) - o.y, this.wings, host.t, v, this.gray ? undefined : this.row); ctx.globalAlpha = g; }

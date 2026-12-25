@@ -111,38 +111,6 @@ export function drawSleeper(ctx: CanvasRenderingContext2D, x: number, y: number,
   else { ctx.lineWidth = 2.4; for (const s of [-1, 1]) { if (peeks > 0.1 && s === d) { ctx.fillStyle = '#fff6c9'; ctx.beginPath(); ctx.ellipse(s * 8, -26, 5.5, 5.5 * peeks, 0, 0, 7); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#151b20'; ctx.beginPath(); ctx.ellipse(s * 8 + d * 1.6, -25, 2.4, 2.4 * peeks, 0, 0, 7); ctx.fill(); continue; } ctx.beginPath(); ctx.arc(s * 8, -27, 4.5, 0.25, Math.PI - 0.25); ctx.stroke(); } }
   ctx.restore();
 }
-let mist: HTMLCanvasElement | null = null;
-/** one soft band of mist, baked once, pulled as wide as the picture */
-function mistBand(): HTMLCanvasElement {
-  if (mist) return mist;
-  mist = document.createElement('canvas'); mist.width = 8; mist.height = 96;
-  const g = mist.getContext('2d')!, l = g.createLinearGradient(0, 0, 0, 96);
-  l.addColorStop(0, 'rgba(176, 198, 220, 0)'); l.addColorStop(0.45, 'rgba(176, 198, 220, 0.55)'); l.addColorStop(1, 'rgba(176, 198, 220, 0.8)');
-  g.fillStyle = l; g.fillRect(0, 0, 8, 96);
-  return mist;
-}
-/** WHERE HE CAN COME DOWN, while it lies under the picture: its shadow on the mist along the picture's foot, the crown a dark bank, each sleeper a bump, the bed the lit gap */
-export function drawMistShadow(ctx: CanvasRenderingContext2D, c: Crest, v: View): void {
-  const under = c.y - (v.y + v.h), k = Math.max(0, Math.min(1, (under + 6) / 60));
-  if (k <= 0 || c.x + c.flat[1] < v.x || c.x - c.flat[0] > v.x + v.w) return;
-  const y = v.y + v.h - 30, g = ctx.globalAlpha;
-  ctx.globalAlpha = g * k; ctx.drawImage(mistBand(), v.x, y - 62, v.w, 96);
-  ctx.globalAlpha = g * k * 0.8; ctx.fillStyle = '#0b1118';
-  ctx.beginPath(); ctx.roundRect(c.x - c.flat[0], y + 10, c.flat[0] + c.flat[1], 60, 12); ctx.fill();
-  for (const s of c.sleepers ?? []) { ctx.beginPath(); ctx.ellipse(c.x + s, y + 12, 25, 20, 0, 0, 7); ctx.fill(); }
-  const b = bedsOn(c).reduce((p, q) => (q[1] - q[0] > p[1] - p[0] ? q : p));
-  ctx.globalAlpha = g * k; ctx.fillStyle = '#ffe9a3'; ctx.beginPath(); ctx.roundRect(c.x + b[0] + 6, y + 6, b[1] - b[0] - 12, 6, 3); ctx.fill();
-  ctx.globalAlpha = g;
-}
-/** WHO SLEEPS IN THE NEXT DIP, while they lie under the picture (he is very high, the phone turned): their shadows on the mist along the picture's foot, two ears each. Feet at (x, y) */
-export function drawMistSleepers(ctx: CanvasRenderingContext2D, who: ReadonlyArray<{ x: number; y: number }>, v: View): void {
-  if (!who.length) return;
-  const k = Math.max(0, Math.min(1, (who[0].y - (v.y + v.h) + 6) / 40)), y = v.y + v.h - 30, g = ctx.globalAlpha;
-  if (k <= 0) return;
-  ctx.globalAlpha = g * k; ctx.drawImage(mistBand(), v.x, y - 62, v.w, 96); ctx.globalAlpha = g * k * 0.85; ctx.fillStyle = '#0b1118';
-  for (const q of who) { ctx.beginPath(); ctx.ellipse(q.x, y + 10, 27, 22, 0, 0, 7); ctx.arc(q.x - 15, y - 9, 7, 0, 7); ctx.arc(q.x + 15, y - 9, 7, 0, 7); ctx.fill(); }
-  ctx.globalAlpha = g;
-}
 /** A SHADOW LIES ON THE LEAVES: laid along them to both sides of x, over a crown and down its sides, never out over the air. `half` its reach along the leaves, `deep(u)` how far down it
  *  comes at u (-1 to 1) of that */
 function layShadow(ctx: CanvasRenderingContext2D, T: Treetops, x: number, half: number, deep: (u: number) => number): void {
@@ -178,11 +146,11 @@ export function drawOwnShadow(ctx: CanvasRenderingContext2D, T: Treetops, x: num
 }
 /** THE SECOND SHADOW on the leaves at x, `high` px under the one who throws it. ONE WHOLE SHAPE, never bent to the leaves (the lead and W8-PITCH-2, 12-24: bent it read as a crack): two wings,
  *  spread along the slope and tilted with it as a whole while he should hold; folded, a slim dart with its head down the slope when he should let go. Its edge is moonlit, and once in a while
- *  the wings beat, so the eye knows it lives. Where the leaves lie under the picture it lies flat on the mist along the picture's foot: it is never out of sight */
+ *  the wings beat, so the eye knows it lives. Where the leaves lie under the picture it lies flat along the picture's foot: it is never out of sight */
 export function drawBigShadow(ctx: CanvasRenderingContext2D, T: Treetops, x: number, high: number, open: number, t: number, v: View, /** in paint: the wood she lies on */ wood?: SwoopRow): void {
   const R = 95, a = T.at(x - R), b = T.at(x + R), lean = Math.max(-1.05, Math.min(1.05, Math.atan2(b - a, 2 * R))), on = (T.at(x) * 2 + a + b) / 4 + 50 * Math.cos(lean), foot = v.y + v.h - 50, tilt = lean * Math.max(0, 1 - Math.max(0, on - foot) / 90), k = Math.max(0.78, 1 - high / 2200);
   const q = (t % 2.4) / 0.6, beat = q < 1 ? Math.sin(q * Math.PI) ** 2 : 0, o = 0.2 + 0.8 * open * (1 - 0.45 * beat), shut = 1 - open, down = lean >= 0 ? 1 : -1;
-  if (wood && glint(ctx, wood, x - Math.sin(tilt) * 50, Math.min(on, foot), (c) => { c.rotate(tilt + down * shut * (Math.PI / 2)); c.scale(k * (0.95 + 0.2 * shut), k * (0.9 + 0.3 * shut)); wings(c, o); })) return;
+  if (wood && glint(ctx, wood, x - Math.sin(tilt) * 50, Math.min(on, foot), (c) => { c.rotate(tilt + down * shut * (Math.PI / 2)); c.scale(GLINT.size * k * (0.95 + 0.2 * shut), GLINT.size * k * (0.9 + 0.3 * shut)); wings(c, o); })) return;
   ctx.save();
   // (in on the leaves, not out over the air beside them)
   ctx.translate(x - Math.sin(tilt) * 50, Math.min(on, foot));
@@ -197,7 +165,7 @@ export function drawBigShadow(ctx: CanvasRenderingContext2D, T: Treetops, x: num
 /** IT HAS TO BE SEEN TO BE FOLLOWED, on leaves as dark as itself (the lead, 12-24: "the leaves glint in the moonlight round her outline"): round her the wood's own leaves shine out, softly to nothing, and never
  *  the air beside them. The same baked wood once more, cut out by a soft round in a small canvas of its own and laid on itself with `lighter`: no clip, no blend that has to read the picture back. And she herself lies on
  *  leaves only: her outline cut out of the same wood. `path`: her outline, drawn round (0, 0) */
-const GLINT = { reach: 205, sharp: 0.75, bright: [1, 0.4], dark: 0.8 } as const;
+const GLINT = { reach: 205, sharp: 0.75, bright: [1, 0.4], /** calm and even inside, the leaves only just showing (ART-W6, 12-25: at 0.8 she broke up on the needles, and was a hole in them) */ dark: 0.93, /** so much smaller than on the gray hills: whole on the crown she lies on, both wings and her ears */ size: 0.72 } as const;
 let shine: HTMLCanvasElement | null = null, round: HTMLCanvasElement | null = null;
 function glint(ctx: CanvasRenderingContext2D, r: SwoopRow, x: number, y: number, path: (c: CanvasRenderingContext2D) => void): boolean {
   const tiles = baked.get(r); if (!tiles) return false;

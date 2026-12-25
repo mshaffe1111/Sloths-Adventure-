@@ -247,6 +247,8 @@ export interface GeneratedStage {
   greatBird?: import('./greatBird.ts').GreatBirdRow;
   /** its door says nothing as he goes in (engine.ts SHRINE_LINE): where the door is somebody who opens her eyes (the great bird; the lead, 12-23) */
   quietDoor?: true;
+  /** its open door does not call "Touch the door!" either (sanctuaryDoor.ts): 8-6, where nobody says a word at the end (the lead, 12-25) */
+  noDoorCall?: true;
   inDark?: import('./roofLeaf.ts').InDark[];
   /** HIS CLIMB PAINTS THE PICTURE (stroke.ts; pieces/strokePiece.ts runs and draws it; direct/lay.ts DirectLayout.stroke, ENG-W6STROKE) */
   stroke?: import('./stroke.ts').StrokeRow;

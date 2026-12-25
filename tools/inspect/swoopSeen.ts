@@ -15,8 +15,8 @@ import { PEOPLE, person } from './swoopPeople.ts';
 const arg = (k: string, d: number) => { const i = process.argv.indexOf(`--${k}`); return i > 0 ? Number(process.argv[i + 1]) : d; };
 const RUNS = arg('runs', 20), LEAST = arg('least', 1), DT = 1 / 30;
 export interface Seen { what: string; wave: number; fold: number; low: number }
-/** `w`, `h`: the phone (css px). A crown he must come down on that lies under the picture is seen as its shadow on the mist along the foot (swoopArt.ts drawMistShadow), and who sleeps in the next dip too: `mist` counts that */
-export function seen(w: number, h: number, runs = RUNS, mist = true): Seen[] {
+/** `w`, `h`: the phone (css px). Only what is itself whole in the picture counts */
+export function seen(w: number, h: number, runs = RUNS): Seen[] {
   const land = w > h, zoom = Math.max(ZOOM_RANGE.min, land ? h / SWOOP_VIEW.land : w / SWOOP_VIEW.port), vh = h / zoom, vw = w / zoom, // (the engine draws nothing smaller than ZOOM_RANGE.min: asked for 900 px on a turned phone it shows 780)
     row = swoopRow('whole'), out = new Map<string, Seen>();
   for (const o of Object.values(PEOPLE)) for (const follows of [false, true]) for (let seed = 1; seed <= runs; seed++) {
@@ -35,7 +35,7 @@ export function seen(w: number, h: number, runs = RUNS, mist = true): Seen[] {
       if (hand(q, host.t)) q.thumb.down(1); else q.thumb.up(1);
       q.step(DT, host); host.t += DT; q.layView(host, view);
       let i0 = 0; c.forEach((k, n) => { if (q.f.x + 150 > k.x) i0 = n; });
-      for (const z of things) { const on = z.x0 >= view.x && z.x1 <= view.x + vw && z.y0 >= view.y && (z.y1 <= view.y + vh || (mist && (z.what.includes('asleep in') ? i0 === z.wave : z.what.includes('dip') ? false : c.findIndex((k, n) => n > q.crest && (k.land || n === c.length - 1)) === z.wave + 1))); if (!on && z.x0 >= view.x) z.since = NaN; else if (on && Number.isNaN(z.since)) z.since = host.t; }
+      for (const z of things) { const on = z.x0 >= view.x && z.x1 <= view.x + vw && z.y0 >= view.y && z.y1 <= view.y + vh; if (!on && z.x0 >= view.x) z.since = NaN; else if (on && Number.isNaN(z.since)) z.since = host.t; }
       let i = 0; c.forEach((k, n) => { if (q.f.x > k.x) i = n; }); i = Math.min(i, c.length - 2);
       const held = things.map((z) => (Number.isNaN(z.since) ? 0 : host.t - z.since));
       if (q.f.mode === 'dive' && was !== 'dive') drop = { i, x: q.f.x, fold: held, low: held, y: q.f.y };
@@ -58,8 +58,6 @@ if (process.argv[1]?.endsWith('swoopSeen.ts')) {
   let bad = 0;
   for (const [name, w, h] of [['sideways 844 x 390', 844, 390], ['sideways 667 x 375', 667, 375], ['upright 390 x 844', 390, 844], ['upright 360 x 640', 360, 640]] as const) {
     const all = seen(w, h), short = all.filter((e) => e.low < LEAST); bad += short.length;
-    const bare = seen(w, h, RUNS, false).filter((e) => e.low < LEAST);
-    if (bare.length > short.length) console.log(`(${name}, the shadows on the mist not counted: ${bare.map((e) => `wave ${e.wave + 1} ${e.what} ${e.fold.toFixed(2)}/${e.low.toFixed(2)}`).join('; ')})`);
     console.log(`${name}: ${all.length} things; seen under ${LEAST} s before he was lowest: ${short.length}`);
     for (const e of short) console.log(`  wave ${e.wave + 1}, ${e.what}: ${e.fold.toFixed(2)} s when he let go, ${e.low.toFixed(2)} s when he was lowest`);
   }
