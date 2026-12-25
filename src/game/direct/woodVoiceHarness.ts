@@ -55,15 +55,16 @@ export const WOOD_ALL = { ...rest(440), near: 2707, meet: 2980 } as const;
 const between = { hollows: [WOOD_ALL.near, WOOD_ALL.meet], leaves: [2630] }, lay = (s: Setting, row: WoodRow) => whole(s, WOOD_ALL, row, [thin(WOOD_ALL.meet - 42, WOOD_ALL.meet + 42, STEP)], [2790]);
 export const WOOD_ALL_ROW = rowOf(WOOD_ALL, between);
 export const woodAllLayout = (s: Setting): DirectLayout => lay(s, WOOD_ALL_ROW);
-/** THE SAME WITH THE SLEEPER (`?fixture=woodsleep`): one pillow on open ground between the two low boughs, the second between the pair of moths */
+/** THE SAME WITH THE SLEEPER (`?fixture=woodsleep`): one pillow, on open ground between the two low boughs, no moth sleeping near. (There was a second between the pair of moths: the only place where W8-PITCH-1 got
+ *  tired, 12-24. A late hand lost 4.9 little ones from there to the flower with it, 3.1 without, and as many as before with it behind the pair) */
 export const WOOD_SLEEP_TOY = '8-96';
 export const WOOD_SLEEP = { ...WOOD_ALL, pillow: 2840 } as const;
-export const WOOD_SLEEP_ROW = rowOf(WOOD_ALL, { ...between, asleep: true, pillows: [WOOD_SLEEP.pillow, WOOD_SLEEP.mid + 58] });
+export const WOOD_SLEEP_ROW = rowOf(WOOD_ALL, { ...between, asleep: true, pillows: [WOOD_SLEEP.pillow] });
 export const woodSleepLayout = (s: Setting): DirectLayout => lay(s, WOOD_SLEEP_ROW);
 /** THE LAST STRETCH in gray (`?fixture=woodlast`; w8-9-level.md, part 8): after the first bloom a second, wider hole, and he is so warm that the littlest falls asleep on him. The moth that comes to both flowers sleeps up on a
  *  bough between them, over the road; nobody else is on this side of the wood */
 export const WOOD_LAST_TOY = '8-95';
-export const WOOD_LAST = { hole: [4905, 5205], bloom: 5055, perch: 4725, leaf: 4650, flag: 4700, door: 5600, exit: 5705, width: 6200 } as const;
+export const WOOD_LAST = { hole: [4905, 5205], bloom: 5055, /** (too far to hear a call at the first flower's edge, 4275) */ perch: 4835, leaf: 4650, flag: 4700, door: 5600, exit: 5705, width: 6200 } as const;
 export const WOOD_LAST_ROW: WoodRow = {
   ...WOOD_SLEEP_ROW, leaves: [...WOOD_SLEEP_ROW.leaves, at(WOOD_LAST.leaf)], moths: [...WOOD_SLEEP_ROW.moths.slice(0, -1), { x: WOOD_LAST.perch, floor: F - UP }],
   blooms: [...WOOD_SLEEP_ROW.blooms!, { x: WOOD_LAST.bloom, y: F - 128, hole: WOOD_LAST.hole, floor: F, pillow: true }], door: at(WOOD_LAST.door), out: WOOD_LAST.door + 25,
