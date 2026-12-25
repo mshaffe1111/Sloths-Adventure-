@@ -54,13 +54,13 @@
 | Every join read a second time | all of it, `9cb9895cc` | REL-52 | no line of either side lost; no test file deleted, none skipped, no known list grew; every replaced test line read, none looser (CHECKED) |
 | Types, generality, known lists, picture sizes, times | `9cb9895cc` | REL-52 | pass (CHECKED) |
 | The picture lists | `9cb9895cc` | REL-52 | 102 levels, none empty, all 793 files there, the new pictures in the lists of the worlds that draw them (CHECKED) |
-| The layout lock, 3,264 builds | `0fd4e665b` (joins 1 to 26) | ENG-W6A | no error, the same as at join 15; outside World 7 only 4-9's platforms differ from 0.10.23, as meant (REPORTED); OPEN: again on `9cb9895cc`, running |
+| The layout lock, 3,264 builds | `9cb9895cc` | ENG-W6A | no error; outside World 7 only 4-9's platforms differ from 0.10.23, as meant (REPORTED) |
 | Paint check, three parts, 102 stages | `36f09cb7b` | REL-52 | PASS, no known breach left (CHECKED) |
 | tierBots; the engine tools' tests; the 1-1 seed check | `36f09cb7b` | REL-52 | 9 of 9; 66 of 66; 161 of 161 seeds clean on both settings (CHECKED) |
 | Draw gate, all its levels; green, 1,292 pictures; keyboard; clip, 46 known, none new | `36f09cb7b` | ENG-W6A | PASS (REPORTED); all asked again on the frozen commit by run 51830632276 |
 | Slots, 3,264 builds, no slot | `0fd4e665b` (joins 1 to 26) | ENG-W6A | PASS (REPORTED); asked again by run 51830632276 |
 | Build and chunk sizes; the hang tool names nothing in World 7 | `9cb9895cc` | ENG-W6A | PASS (REPORTED) |
-| Coverage | `36f09cb7b` | GitHub, a step of run 51823065716 | green (CHECKED); asked again on the frozen commit by run 51830632276 |
+| Coverage | `9cb9895cc` | ENG-W6A | PASS, 5 known gaps, none new (REPORTED); green on `36f09cb7b` in run 51823065716 (CHECKED) |
 | Played on the built page, start to door, upright and sideways: 4-8, 4-9, 6-1, 7-2 (a grown hand and a child's), 7-6 | `ddb8e5473` with main | the lead | all reach the door; nothing wrong seen that is not named below. In 4-8, 7-2 and 7-6 the taped hand passes over the puzzle rooms (4, 27 and 3 of them): those were played by their builders and readers, not by the lead (REPORTED) |
 | 7-4, by the level's own practice hand | `43eef049b` (join 30) | the lead | OPEN, being played |
 | 1-2 on the built page, start to door: Normal upright and sideways, Easy upright | `9cb9895cc` | REL-52 | the door three times out of three, 123 and 127 s, no heart and no life lost, no page error; every still looked at (CHECKED). A test player's thumbs, given to the page's own controls frame by frame; no finger on glass |
