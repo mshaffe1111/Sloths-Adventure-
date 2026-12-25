@@ -194,7 +194,7 @@ export const STAGE_PLAN: Record<number, StageSpec[]> = {
   8: [
     S('sprint', 'As the Light Goes', 'Keep going as the light goes. The fireflies will show the way.'),
     // (8-2 is a direct level (direct/level82.ts): two worlds on one tree; nothing is counted. The words: the lead's pick, 12-25)
-    { ...S('sprint', 'Night Blooms', 'Hold on to a flower. Then let go.'), end: 'wake up by the\u00a0door' },
+    { ...S('sprint', 'Night Blooms', 'Hold on to a flower. Then let go.'), end: 'wake up by the\u00a0door', untimed: true },
     S('vine_runner', 'Long Swings', 'Swing through the dark treetops.'),
     // 8-4 is the special stage, the Firefly Lantern Run (w8Lantern.ts; Matt's pick and the lead's approved name and goal, 2026-10-29)
     S('sprint', 'Lantern Run', 'Carry the firefly jar through the dark treetops.'),

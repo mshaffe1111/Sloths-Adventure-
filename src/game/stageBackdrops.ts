@@ -32,7 +32,7 @@ export const FAR_BY_STAGE: Record<number, Record<number, string>> = {
   // (World 7 is one day too, SCOUT-W6 12-24, tools/art/w7/hours.py: dawn at the shut door, gold morning, mist, rain and out into noon (level74.ts hourOut), noon, white dust, late gold,
   // blue dusk. 7-8's tower has a tall sky of its own over it, 7-10 is under the stone)
   7: { 1: 'w7dawn', 2: 'w7court', 3: 'w7long', 4: 'w7rain', 5: 'w7noon', 6: 'w7dust', 7: 'w7dusk', 8: 'w7court', 9: 'w7blue' },
-  8: { 1: 'w8dawn', 2: 'w8sunset', 3: 'w8dawn', 5: 'w8sunset', 7: 'w8night', 8: 'w8dawn', 9: 'w8night' },
+  8: { 1: 'w8dawn', 2: 'w8night', 3: 'w8dawn', 5: 'w8sunset', 7: 'w8night', 8: 'w8dawn', 9: 'w8night' },
   9: { 1: 'w9dawn', 2: 'w9ash', 3: 'w9dawn', 5: 'w9ash', 7: 'w9night', 8: 'w9ash', 9: 'w9night' },
   // (World 10's rain falls on every stage, so its new sets are storms too: a grey gale over the pass, then the night thunderstorm at the
   // summit. w10after, the sky clearing after the storm, and w10night, the summit under clear stars (painted 2026-11-01), wait until the

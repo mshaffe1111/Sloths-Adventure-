@@ -169,6 +169,8 @@ export class DreamPiece implements StagePiece {
     });
   }
   private earOn = false;
+  /** the third star: three in four of its petals, or the firefly on its shelf. Never a run (the lead, 12-25). A row with no petals gives none */
+  get star(): boolean | undefined { const P = this.things.petals; return P.length ? this.found.size > 0 || P.filter((q) => q.it.collected).length >= 0.75 * P.length : undefined; }
   /** how far along the level he is, 0 to 1 (the bar at the top): the door it is measured to elsewhere is away while he dreams */
   far(): number { return this.along; }
   private at0: number | null = null; private along = 0;
