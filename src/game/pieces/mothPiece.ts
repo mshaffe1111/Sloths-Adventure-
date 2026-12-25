@@ -286,21 +286,23 @@ export class MothPiece implements StagePiece {
   }
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
     if (layer === 'world') { if (this.moon) drawGreat(ctx, this.moon, host); for (let i = 0; i < this.moths.length; i++) { const m = this.moths[i], over = m === this.on ? budUnder(m) : -1; m.row.buds.forEach((b, k) => drawBud(ctx, b, m.spent[k], over === k && !!b.tells, m.mode === 'drop' && m.bud === k ? 1 : this.wide[i][k], this.sprung[i][k], host.t, m.mode === 'shut' && m.bud === k ? { t: m.t, up: this.stand ? wobble(this.stand.t) : 0 } : null)); m.row.lift?.petals.forEach((q, k) => drawPetal(ctx, q.x, q.y, this.got[i][k], host.t + k)); if (m.mode !== 'shut') drawMoth(ctx, m, host.t, m === this.on, host.player.x); } return; }
-    const s = this.said;
-    if (!s) return;
-    ctx.save();
-    ctx.globalAlpha = Math.min(1, (1 - s.t) * 3);
-    ctx.font = "700 20px 'Outfit', sans-serif";
-    ctx.textAlign = 'center';
-    ctx.lineWidth = 5; ctx.strokeStyle = '#fffbe8'; ctx.fillStyle = '#26262b';
-    // (over his head, and never past the edge of the picture)
-    const v = host.view, half = ctx.measureText(s.text).width / 2 + 8, x = Math.max(v.x + half, Math.min(v.x + v.w - half, host.player.x)), y = host.player.y - 104 - 16 * s.t;
-    ctx.strokeText(s.text, x, y);
-    ctx.fillText(s.text, x, y);
-    ctx.restore();
+    if (this.said) sayWords(ctx, this.said, host);
   }
 }
 
+/** what he says to her, over his head, 1 s */
+export function sayWords(ctx: CanvasRenderingContext2D, s: { text: string; t: number }, host: PieceHost): void {
+  ctx.save();
+  ctx.globalAlpha = Math.min(1, (1 - s.t) * 3);
+  ctx.font = "700 20px 'Outfit', sans-serif";
+  ctx.textAlign = 'center';
+  ctx.lineWidth = 5; ctx.strokeStyle = '#fffbe8'; ctx.fillStyle = '#26262b';
+  // (over his head, and never past the edge of the picture)
+  const v = host.view, half = ctx.measureText(s.text).width / 2 + 8, x = Math.max(v.x + half, Math.min(v.x + v.w - half, host.player.x)), y = host.player.y - 104 - 16 * s.t;
+  ctx.strokeText(s.text, x, y);
+  ctx.fillText(s.text, x, y);
+  ctx.restore();
+}
 /** he waits on the bud: it pushes upward by itself, 0..1 */
 const wobble = (t: number): number => { const u = t - SHUT.waits; return u < 0 ? 0 : Math.max(0, Math.sin(Math.min(1, (u % SHUT.again) / 0.5) * Math.PI)); };
 /** gray: a petal that hangs in the air; caught, it is gone */
@@ -352,7 +354,7 @@ function drawBud(ctx: CanvasRenderingContext2D, b: BudRow, spent: boolean, light
 }
 
 /** gray: a fat body, two pairs of wings, a face that minds more each time */
-function drawMoth(ctx: CanvasRenderingContext2D, m: Moth, t: number, held: boolean, hisX: number): void {
+export function drawMoth(ctx: CanvasRenderingContext2D, m: Moth, t: number, held: boolean, hisX: number): void {
   const cross = m.mode === 'looks' ? Math.max(0.2, 1 - Math.max(0, m.t - 0.9)) : Math.min(1, m.kicks / 3), back = sulks(m) || m.mode === 'away', busy = held ? (m.t > mothHolds(m) ? 34 : 22) : m.mode === 'back' ? 26 : 11, flap = Math.sin(t * busy), look = Math.sign(hisX - m.x) || 1;
   ctx.save();
   ctx.translate(m.x, m.y + (m.mode === 'wait' ? 5 * Math.sin(t * 2.4) : 0));
@@ -419,4 +421,4 @@ function drawGreat(ctx: CanvasRenderingContext2D, O: NonNullable<MothPiece['moon
   ctx.restore();
 }
 
-export const MOTH_PIECE: PieceKind = { id: 'moth', start: (stage, host) => (stage.moths?.length ? new MothPiece(host, stage.moths, stage.greatMoth) : null) };
+export const MOTH_PIECE: PieceKind = { id: 'moth', start: (stage, host) => (stage.moths?.length && !stage.moths[0].along ? new MothPiece(host, stage.moths, stage.greatMoth) : null) };

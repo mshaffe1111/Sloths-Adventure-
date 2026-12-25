@@ -1,0 +1,6 @@
+h: along, hops, react 300 upright: OVER in 20.1 s, pushed her off 3, fell 3, she came by herself 1
+hw: along, hops, react 500 sideways: OVER in 31.7 s, pushed her off 4, fell 4, she came by herself 1
+k: along, knows, react 300 upright: OVER in 13.4 s, pushed her off 1, fell 0, she came by herself 0
+k5: along, knows, react 500 upright: OVER in 13.6 s, pushed her off 1, fell 0, she came by herself 0
+kw: along, knows, react 300 sideways: OVER in 13.4 s, pushed her off 1, fell 0, she came by herself 0
+l: along, leaves, react 300 upright: OVER in 19.8 s, pushed her off 2, fell 2, she came by herself 1

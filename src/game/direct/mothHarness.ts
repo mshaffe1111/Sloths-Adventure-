@@ -24,8 +24,17 @@ const stairsMoth = (a: number, b: number, F: number): MothRow => { const S = STA
   lift: { x: b + 120, y: F - S.up, petals: [270, 430].map((h, k) => ({ x: x + S.first + (S.n - 1) * S.every + (k % 2 ? -1 : 1) * S.petals, y: F - h })) } }; };
 const lastMoth = (a: number, b: number, F: number): MothRow => { const y = F - MOTH_ROW.line, x = a + MOTH_ROW.waits; return { x, y, x1: b - 40, enough: LAST_GAP.enough, holds: LAST_GAP.holds, parts: true, shows: true, buds: LAST_GAP.buds.map((q) => ({ x: x + q.at, y: y + MOTH_ROW.deep + q.low, on: q.on, ...('near' in q ? { near: q.near } : {}) })) }; };
 
-export type MothPart = 'whole' | 'first' | 'stairs' | 'last';
+/** BRING HER ALONG (idea 1, a trial of its own; pieces/alongPiece.ts): she hovers over the first bank; a gap to walk over; a low log; a gap that nobody gets over without her: `gap` wide, `up` higher */
+export const ALONG_WAY = { edge: 860, she: 520, first: 300, bank: 900, log: [420, 520, 44], gap: 460, up: 130, end: 620 } as const;
+export type MothPart = 'whole' | 'first' | 'stairs' | 'last' | 'along';
+function alongLayout(): DirectLayout {
+  const A = ALONG_WAY, F = 1300, H = F + 620, b1 = A.edge + A.first, e1 = b1 + A.bank, b2 = e1 + A.gap, F2 = F - A.up, width = b2 + A.end, top = b1 + A.log[0], log: Floor = { x0: top, x1: b1 + A.log[1], y: F - A.log[2], style: 'moss_stone', thin: A.log[2] };
+  return { width, height: H, spawn: { x: 200, floor: F }, exit: { x: width - 90, floor: F2 }, gray: 'night', fall: 'heart',
+    beats: [{ name: 'the bank', x0: 0, x1: b1, floors: [down(0, A.edge, F, H)], flags: [{ x: 330, floor: F }] }, { name: 'the log', x0: b1, x1: b2, floors: [down(b1, e1, F, H), log], flags: [{ x: b1 + 150, floor: F }] }, { name: 'over', x0: b2, x1: width, floors: [down(b2, width, F2, H)], flags: [{ x: b2 + 200, floor: F2 }] }],
+    moths: [{ x: A.she, y: F - 128, x1: b2, buds: [], along: true }] };
+}
 export function mothLayout(part: MothPart, _s: Setting): DirectLayout {
+  if (part === 'along') return alongLayout();
   const F0 = part === 'whole' ? 2500 : part === 'last' ? 2000 : 1700, H = F0 + 560, beats: Beat[] = [], moths: MothRow[] = [];
   let x: number = MOTH_ROW.edge, F = F0;
   const beat = (name: string, x0: number, x1: number, y: number, flag: number) => beats.push({ name, x0, x1, floors: [down(x0, x1, y, H)], flags: [{ x: flag, floor: y }] });
