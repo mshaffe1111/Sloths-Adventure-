@@ -26,7 +26,6 @@ Today my quick hand takes 1:22 and W8-PITCH-1 took 1:58, start to door. I add 0:
 ## Flags, Dot, words
 - **Five flags:** the end of the way in, both long boughs before the trunks, the quiet place, halfway up the climb. That is never more than about 2,300 px along. After a fall he is back at his last tree, as now.
 - **Dot says one line and is gone.** Nothing when he falls or is hurt: that has to be switched off for this level (SCOUT-W7's `w8-words.md`). No tips. The goal card says "Up or on?".
-- **The small bird at the end needs a tail:** the ruling is that hers has one, and mine is a gray blob.
 - **The journal's line for 8-1 is about a boa he tiptoed past.** Wrong level now. *(draft)* "The sun went to bed. Somebody left the leaves open for me."
 
 ## Paint: what we have
@@ -36,15 +35,15 @@ Today my quick hand takes 1:22 and W8-PITCH-1 took 1:58, start to door. I add 0:
 | Boughs, trunks, the vine | `w8.webp` kit: bough, perch shelf, trunk, climbing liana. In violet and blue: right for the shaded side; they need the gold on them in the light |
 | The hollow | `w8c` tree-hollow is a doorway only; good from outside |
 | The gate, the closed flower | `gates/w8`; `w5moon/moonflower` in bud |
-| Dot, the firefly, the feather's fall | Dot and the fireflies are in the game; the feather is new |
+| Dot, the firefly, the feather's fall | Dot and the fireflies are in the game; the feather is made (picture 4) |
 
 **The sunset painting: kept, and mended from our own paint; nothing bought** (ruled 12-24). (1) Its sun stands low in front of him, and that is right: he runs after the setting sun, and the night follows him. (2) Its stars and its shooting star are painted out, because our end is the FIRST star. (3) Its middle strip had a square-cut bough at one end and a tree whose top was a haze with a scrap over it at the other: both have whole edges now (`tools/art/w8/lastlight.py`). 8-5 stands on the same painting, so it loses its stars too. 8-1 loads `w8sunset`, not `w8dawn`; 8-2 `w8night`, because two neighbours may not share a sky.
 
 ## New pictures, in the order I would buy them
-1. ~~The great leaf, open, folding, shut~~ **Made from our own paint** (`tools/art/w8/greatleaf.py`): World 4's lily leaf, turned down about its stalk in five steps, and lit through by the sun; its stalk is the lily bud's. Three candidates on one still: `reference/qa-reports/ENG-W5T/w8-1/leaves-three-sideways.jpg`, `leaves-three-upright.jpg`; the lead picks. The petal is the game's own.
+1. ~~The great leaf, open, folding, shut~~ **Made from our own paint** (`tools/art/w8/greatleaf.py`): World 4's lily leaf (the lead's pick of three, 12-24), turned down about its stalk in five steps, and lit through by the sun. Where leaves stand one over another they grow on one winding stem that forks where the way does (`greatLeafArt.ts` growLeaves). The petal is the game's own.
 2. ~~The sunset's far picture again~~ Not needed: see above.
 3. **The hollow from inside,** with its window.
-4. **The small bird as a shadow:** sitting, hopping, flying off. With a tail. And one feather.
+4. ~~The small bird as a shadow, and one feather~~ **Made from our own paint** (`tools/art/w8/smallbird.py`): Dot's own sitting and flying poses as a shadow with a thin rim of the last light, her tail kept, her long beak made short so that nobody says who. The feather is the pale one of her own flight, not 6-6's gray one.
 5. **The tied leaf and the scratches.**
 
 **Drawn by code, and it should stay so:** the shadow's edge with its gold line, the patch, the star. Everything under it must keep its shape in the dark, or a child cannot see which leaf is shut.
@@ -52,9 +51,9 @@ Today my quick hand takes 1:22 and W8-PITCH-1 took 1:58, start to door. I add 0:
 ## Work, and what I am not sure of
 - **New engine pieces: one, small:** the shadow that waits outside (it stands still till he leaves the hollow). The look back, the view from the window and the firefly on who stands still: I believe we have each in some form, but I have not opened that code.
 - **Speed: measured, and cheap** (12-24, toy without its gray, real `w8sunset` behind it, one walk each way). Against 4-3, middle frame: 0.78x upright, 0.62x sideways (bar 1.2). That walk outruns the shadow, so I also measured the sheet alone, standing still, at its six biggest places: about 1 ms (0.4 to 1.2) of a 14 to 22 ms frame, over 62 to 85% of the picture. No cheaper way needed. A software renderer, not a phone; the painted leaves come on top and are measured again.
-- **The light he wants to be in: built in the toy's painted mode, 8-82** (`reference/qa-reports/ENG-W5T/w8-1/sunlit-upright.jpg`, `sunlit-sideways.jpg`). Gold goes INTO the backdrop on the sun's side (overlay: it takes the blue out and leaves the darks dark), a bright band runs along the edge, boughs and leaves glow. The world's blue haze, fireflies and hanging strands are off (`ownAir`), the vine is a green creeper. Measured with all of it on, painted leaves too: 0.74x of 4-3 upright, 0.60x sideways (one walk each way). The light alone is 3 to 8 ms of a frame here, far more than the shadow; if a phone minds, the gold can be baked into the backdrop, which costs nothing.
-- **The painted stand-ins left are at the end:** the small bird and the feather (4), drawn by code.
+- **The light he wants to be in: built in the toy's painted mode, 8-82** (`reference/qa-reports/ENG-W5T/w8-1/sunlit-upright.jpg`, `sunlit-sideways.jpg`). Gold goes INTO the backdrop on the sun's side (overlay: it takes the blue out and leaves the darks dark), a bright band runs along the edge, boughs and leaves glow. The world's blue haze, fireflies and hanging strands are off (`ownAir`), the vine is a green creeper. Measured with all of it on, painted leaves too: 0.80x of 4-3 upright, 0.61x sideways (one walk each way). The light alone is 3 to 8 ms of a frame here, far more than the shadow; if a phone minds, the gold can be baked into the backdrop, which costs nothing.
+- **After the light goes out the painted sun still stands on the horizon,** pale. The change to `w8night` at the star (see Sky and wood) takes it away; the toy does not have that change.
 - **Is it too long before the first danger?** 18 seconds of gold may feel slow on the second play. First thing to cut: the two hops.
 - **The leaves in paint: they differ in shape,** flat, bowed, hanging like a closed umbrella. Judged on stills only; not yet on a phone.
 
-**Order:** Matt plays → the forks he does not like → the way in, the quiet place and the find in gray → the pictures still to buy (3 to 5).
+**Order:** Matt plays → the forks he does not like → the way in, the quiet place and the find in gray → the pictures still to buy (3 and 5).

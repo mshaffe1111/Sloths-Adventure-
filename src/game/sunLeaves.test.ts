@@ -4,8 +4,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { FORKS, SUN_PAINT_TOY, SUN_TOY, sunPaintLayout, sunToyLayout } from './direct/sunHarness.ts';
 import { chairToy } from './direct/chairsToy.ts';
-import { GREAT_LEAF, leafCell } from './greatLeafArt.ts';
-import { stemsOf } from './pieces/sunPiece.ts';
+import { GREAT_LEAF, growLeaves, leafCell } from './greatLeafArt.ts';
 import { LastSun, Sun, SUN, sunFaults, type SunRow } from './sunLeaves.ts';
 import { sunAfterFall, sunHop, sunOldThumb, sunPlay, sunStand, sunVine } from '../../tools/inspect/sunGames.ts';
 
@@ -123,8 +122,11 @@ test('on the real pictures the level has a light and an air of its own; in gray 
   const paint = at(SUN_PAINT_TOY, sunPaintLayout), gray = at(SUN_TOY, sunToyLayout);
   assert.equal(paint.ownAir, true); assert.equal(gray.ownAir, false); assert.deepEqual(paint.sun!.row, gray.sun!.row);
 });
-test('a leaf over another grows from it, so a stair of leaves is one plant; a leaf alone grows from out of sight; and open, folding and shut are three pictures', () => {
-  const [low, high, far] = stemsOf([{ x: 100, y: 600 }, { x: 130, y: 450 }, { x: 400, y: 450 }]);
-  assert.equal(low[0], Infinity); assert.equal(far[0], Infinity); assert.equal(high[0], 600); assert.ok(Math.abs(130 + high[1] * 150 - 100) < 0.01, 'it ends on the leaf under it');
+test('leaves one over another share one stem that winds, each on its own arm; a pair is one plant; a leaf alone grows from out of sight; and open, folding and shut are three pictures', () => {
+  const stair = Array.from({ length: 8 }, (_, k) => ({ x: 1000 + (k % 2 ? 60 : -60), y: 2000 - k * 130 })), g = growLeaves([...stair, { x: 3000, y: 2000 }, { x: 3020, y: 1850 }, { x: 4000, y: 2000 }]);
+  assert.equal(g.stems.length, 1); const st = g.stems[0];
+  for (let i = 1; i < st.length; i++) assert.ok(st[i][1] >= st[i - 1][1] && Math.abs(st[i][0] - st[i - 1][0]) < 20, 'the stem has no break and no corner');
+  stair.forEach((l, i) => { assert.equal(g.own[i], null); const a = g.arms[i]; if (i === 7) return; assert.ok(Math.abs(a![0][0] - l.x) < 1, 'the arm ends under its leaf'); const e = a![a!.length - 1]; assert.ok(st.some((p) => Math.hypot(p[0] - e[0], p[1] - e[1]) < 1), 'and starts on the stem'); });
+  assert.deepEqual([g.own[8]![0], g.own[9]![0], g.own[10]![0]], [Infinity, 2000, Infinity]);
   assert.equal(leafCell(0, true), GREAT_LEAF.lit); assert.equal(leafCell(0, false), GREAT_LEAF.open); assert.equal(leafCell(1, false), GREAT_LEAF.shut); const half = leafCell(0.5, true); assert.ok(half > GREAT_LEAF.open && half < GREAT_LEAF.shut);
 });

@@ -5,7 +5,7 @@
 import { sound } from '../audio.ts';
 import { FreshThumb } from '../freshThumb.ts';
 import { vineTile } from '../castArt.ts';
-import { drawGreatLeaf, drawGreatStalk, greatLeafReady, leafCell } from '../greatLeafArt.ts';
+import { drawGreatLeaf, drawGreatStalk, drawSmallBird, greatLeafReady, growLeaves, smallBirdReady, layStalk, leafCell, type Grown } from '../greatLeafArt.ts';
 import { layRope } from '../ropeArt.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import { Sun, SUN, type LastSun, type SunRow } from '../sunLeaves.ts';
@@ -21,10 +21,6 @@ const SUN_WASH = {
   // (behind him the light goes INTO the picture: overlay takes the blue out of its browns and leaves its darks dark; over everything only the bright band, no wider than it can be seen)
   far: { op: 'overlay', gold: '255, 150, 24', band: 0.95, near: 0.8, far: 0.62 }, front: { op: 'lighter', gold: '255, 160, 50', band: 0.34, near: 0, far: 0 },
 } as const;
-export const stemsOf = (leaves: ReadonlyArray<{ x: number; y: number }>): Array<[number, number]> => leaves.map((l, i) => {
-  let under: { x: number; y: number } | null = null; for (const q of leaves) if (q.y > l.y + 40 && Math.abs(q.x - l.x) < 0.3 * (q.y - l.y) && (!under || q.y < under.y)) under = q;
-  return under ? [under.y, (under.x - l.x) / (under.y - l.y)] : [Infinity, ((i * 7) % 5 - 2) * 0.016];
-});
 export type SunWhat = 'petal' | 'tree' | 'leaps' | 'falls' | 'on' | 'up' | 'out' | 'star' | 'holds' | 'away';
 export class SunPiece implements StagePiece {
   readonly kind = 'sun';
@@ -45,9 +41,9 @@ export class SunPiece implements StagePiece {
   /** the trunk's shadow of the tree before, fading (looks only) */
   private fades: { ahead: number; wide: number; t: number } | null = null;
   /** `paint`: on the real pictures, not in gray: the light side is lit (drawSun) */
-  constructor(private readonly laid: SunLaid, host: PieceHost, private readonly paint: { worldIndex: number; miniIndex: number } | null = null) { this.fresh = new FreshThumb(host); this.sun = new Sun(laid.row); this.stems = stemsOf(laid.row.leaves); this.floor = laid.row.trees[0].y; this.find(host); this.floors(); }
-  /** where each leaf's stalk ends, and how it leans: on the leaf under it, so a stair of leaves is one plant; else out of sight below */
-  private readonly stems: ReadonlyArray<[number, number]>;
+  constructor(private readonly laid: SunLaid, host: PieceHost, private readonly paint: { worldIndex: number; miniIndex: number } | null = null) { this.fresh = new FreshThumb(host); this.sun = new Sun(laid.row); this.grown = growLeaves(laid.row.leaves); if (paint) { greatLeafReady(); smallBirdReady(); } this.floor = laid.row.trees[0].y; this.find(host); this.floors(); }
+  /** the stems, arms and stalks its leaves stand on */
+  private readonly grown: Grown;
   private find(host: PieceHost): void { if (this.plats.length && host.platforms.includes(this.plats[0])) return; this.plats = this.laid.ids.map((id) => host.platforms.find((q) => q.id === id)!); }
   private floors(): void { this.plats.forEach((q, i) => { q.broken = !this.sun.holds(i); }); }
   private say(what: SunWhat, host: PieceHost, leaf?: number): void { this.log.push({ t: host.t, what, x: Math.round(host.player.x), ...(leaf !== undefined ? { leaf } : {}) }); }
@@ -102,7 +98,16 @@ export class SunPiece implements StagePiece {
     if (layer === 'world') {
       if (this.paint) this.drawRims(ctx, host);
       // (every stalk is behind every leaf)
-      if (this.paint && greatLeafReady()) S.leaves.forEach((l, i) => { const { x, y } = l.row, [end, lean] = this.stems[i], tall = Math.min(end, v.y + v.h + 10) - y; if (tall < 0 || end < v.y || x + 70 < v.x || x - 70 > v.x + v.w) return; ctx.save(); ctx.transform(1, 0, lean, 1, x, y); drawGreatStalk(ctx, tall, l.is === 'open' && !l.row.kept, v.y - y); ctx.restore(); });
+      if (this.paint && greatLeafReady()) {
+        const lit = (x: number, y: number): boolean => S.lights(x, y), top = v.y - 10, foot = v.y + v.h + 10;
+        for (const st of this.grown.stems) if (st.some((p) => p[1] > top && p[1] < foot && Math.abs(p[0] - v.x - v.w / 2) < v.w / 2 + 40)) layStalk(ctx, st, 1.25, lit, top, foot);
+        S.leaves.forEach((l, i) => {
+          const { x, y } = l.row, arm = this.grown.arms[i], o = this.grown.own[i]; if (x + 160 < v.x || x - 160 > v.x + v.w) return;
+          if (arm) layStalk(ctx, arm, 0.8, lit, top, foot);
+          if (!o || o[0] < v.y || foot < y) return;
+          ctx.save(); ctx.transform(1, 0, o[1], 1, x, y); drawGreatStalk(ctx, Math.min(o[0], foot) - y, l.is === 'open' && !l.row.kept, v.y - y); ctx.restore();
+        });
+      }
       S.leaves.forEach((l, i) => {
         const { x, y } = l.row, w = l.row.w ?? SUN.wide;
         if (x + w < v.x || x - w > v.x + v.w) return;
@@ -172,9 +177,9 @@ export class SunPiece implements StagePiece {
     ctx.save();
     ctx.fillStyle = `rgba(40, 32, 78, ${(0.6 * dusk).toFixed(3)})`; ctx.beginPath(); ctx.rect(v.x - 20, v.y - 20, v.w + 40, v.h + 40); if (k > 0) ctx.ellipse(x, cy, rx, ry, 0.12, 0, Math.PI * 2, true); ctx.fill('evenodd');
     if (k > 0) { ctx.globalAlpha = dusk; ctx.fillStyle = 'rgba(255, 206, 96, 0.34)'; ctx.beginPath(); ctx.ellipse(x, cy, rx, ry, 0.12, 0, Math.PI * 2); ctx.fill(); ctx.strokeStyle = 'rgba(255, 226, 140, 0.95)'; ctx.lineWidth = 5; ctx.stroke(); ctx.globalAlpha = 1; }
-    // the first star
+    // the first star (so far off that it stands still in the sky as he walks)
     if (E.out > SUN.end.star) {
-      const g = Math.min(1, (E.out - SUN.end.star) / 0.5), r = (9 + Math.sin(E.out * 3) * 1.5) * g, sx = x + 60, sy = y - 330;
+      const g = Math.min(1, (E.out - SUN.end.star) / 0.5), r = (9 + Math.sin(E.out * 3) * 1.5) * g, sx = this.paint ? v.x + v.w * 0.55 : x + 60, sy = this.paint ? v.y + v.h * 0.3 : y - 330;
       const halo = ctx.createRadialGradient(sx, sy, 0, sx, sy, 60 * g + 1); halo.addColorStop(0, 'rgba(255, 246, 214, 0.55)'); halo.addColorStop(1, 'rgba(255, 246, 214, 0)'); ctx.fillStyle = halo; ctx.fillRect(sx - 62, sy - 62, 124, 124);
       ctx.fillStyle = '#fffbe8'; ctx.beginPath(); for (let i = 0; i < 8; i++) { const a = (i * Math.PI) / 4, q = i % 2 ? r * 0.35 : r * 1.9; ctx.lineTo(sx + Math.sin(a) * q, sy - Math.cos(a) * q); } ctx.closePath(); ctx.fill();
     }
@@ -182,11 +187,13 @@ export class SunPiece implements StagePiece {
     const kept = S.kept.map((l) => l.row), spot = (i: number) => (i < 0 ? { x: x + 72, y } : kept[Math.min(i, kept.length - 1)]), away = E.at >= E.n ? E.hop : 0, to = spot(E.at), was = E.at >= E.n ? to : spot(E.at - 1), h = E.at < 0 ? 1 : Math.min(1, E.hop / SUN.end.hop);
     if (away < 1.7) {
       ctx.save(); ctx.translate(was.x + (to.x - was.x) * h + away * 300, was.y + (to.y - was.y) * h - Math.sin(h * Math.PI) * 56 - away * 210); ctx.fillStyle = '#17132c';
+      if (!(this.paint && drawSmallBird(ctx, h < 1 || away > 0 ? (Math.sin(E.out * 30) > 0 ? 1 : 2) : 0))) {
       ctx.beginPath(); ctx.ellipse(0, -13, 11, 13, 0, 0, 7); ctx.fill(); ctx.beginPath(); ctx.arc(7, -27, 8, 0, 7); ctx.fill(); ctx.beginPath(); ctx.moveTo(13, -31); ctx.lineTo(23, -26); ctx.lineTo(13, -22); ctx.fill();
       if (h < 1 || away > 0) { const w = Math.sin(E.out * 30) * 14; ctx.beginPath(); ctx.moveTo(-2, -20); ctx.lineTo(-27, -20 - w); ctx.lineTo(-4, -6); ctx.fill(); }
+      }
       ctx.restore();
     }
-    if (away > 0) { const fy = Math.min(y - 6, y - 210 + away * 120), q = (fy - y + 210) / 80; ctx.save(); ctx.translate((S.row.last!.land ?? to.x + 120) + 330 + Math.sin(q * 2.6) * 34, fy); ctx.rotate(fy < y - 6 ? Math.cos(q * 2.6) * 0.6 : 0.1); ctx.fillStyle = '#f4ecd8'; ctx.strokeStyle = '#26262b'; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(0, 0, 17, 5, 0, 0, 7); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.moveTo(-24, 0); ctx.lineTo(14, 0); ctx.stroke(); ctx.restore(); }
+    if (away > 0) { const fy = Math.min(y - 6, y - 210 + away * 120), q = (fy - y + 210) / 80; ctx.save(); ctx.translate((S.row.last!.land ?? to.x + 120) + 330 + Math.sin(q * 2.6) * 34, fy); ctx.rotate(fy < y - 6 ? Math.cos(q * 2.6) * 0.6 : 0.1); if (!(this.paint && drawSmallBird(ctx, 3))) { ctx.fillStyle = '#f4ecd8'; ctx.strokeStyle = '#26262b'; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(0, 0, 17, 5, 0, 0, 7); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.moveTo(-24, 0); ctx.lineTo(14, 0); ctx.stroke(); } ctx.restore(); }
     ctx.restore();
   }
 }
