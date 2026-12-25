@@ -319,13 +319,13 @@ export class HomeFlowersPiece implements StagePiece {
   private scratches(ctx: G, q: Place) { ctx.strokeStyle = '#e9d7a4'; ctx.lineWidth = 4; ctx.lineCap = 'round'; for (const a of [-0.5, 0, 0.5]) { ctx.beginPath(); ctx.moveTo(q.x - 34, q.floor + 38); ctx.lineTo(q.x - 34 + Math.sin(a) * 26, q.floor + 38 - Math.cos(a) * 26); ctx.stroke(); } }
   private tree(ctx: G, r: HomeRow, s: HomeRun, t: number) {
     // (its trunk is the end of the road: he cannot run past it)
-    const { x, floor } = r.bed, cx = x + dirOf(r) * 80;
+    const { x, floor } = r.bed, cx = x + dirOf(r) * 80, high = r.foot ? 210 : 350; // (up in the crown, sideways too, they go to bed in the picture)
     ctx.fillStyle = '#4d4d57';
-    ctx.beginPath(); ctx.arc(cx, floor - 350, 120, 0, TAU); ctx.fill();
+    ctx.beginPath(); ctx.arc(cx, floor - high, 120, 0, TAU); ctx.fill();
     const up = s.phase === 'home' || s.phase === 'done' ? 1 : s.phase === 'bed' ? s.bedT / bedOf(r) : 0;
     if (up > 0) for (let k = 0; k < HOME.lights - 1 - s.given.length - s.healed.length - (s.firstTo >= 0 ? 1 : 0); k++) {
       // (six of the seven: the last one sleeps on in the jar, dark, until 8-9)
-      const u = Math.max(0, Math.min(1, r.foot ? up * 2.4 - k * 0.26 : up * 1.7 - k * 0.1)), e = u * u * (3 - 2 * u), a = (k / (HOME.lights - 1)) * TAU, tx = cx + Math.cos(a) * 66, ty = floor - 350 + Math.sin(a) * 60;
+      const u = Math.max(0, Math.min(1, r.foot ? up * 2.4 - k * 0.26 : up * 1.7 - k * 0.1)), e = u * u * (3 - 2 * u), a = (k / (HOME.lights - 1)) * TAU, tx = cx + Math.cos(a) * 66, ty = floor - high + Math.sin(a) * 60;
       this.dot(ctx, x + (tx - x) * e + Math.sin(u * 9 + k) * 18 * (1 - e), floor - 50 + (ty - floor + 50) * e, 5 + Math.sin(t * 2 + k), 1);
     }
   }

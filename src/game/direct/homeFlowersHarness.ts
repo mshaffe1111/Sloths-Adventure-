@@ -33,12 +33,12 @@ const LEVEL_END: Road = { boughs: [[530, 700, 50], [800, 970, 110], [1070, 1240,
  *  one that fills his jar again (a plain hop: here everybody needs it) behind it in the same picture: here he does not take, he gives. Then, on the way home, the quiet place, and two stretches to the tree; who has picked neither low one of these
  *  two himself is thrown on to a bough over the quiet place */
 const LEVEL: Road = {
-  boughs: [...LONG.boughs.slice(0, -1), [4680, 5300, 0], [5400, 5600, -75], [5700, 5910, -150], [6010, 6210, -75], [6320, 7110, 0], [7210, 7410, -75], [7510, 7720, -150], [7820, 8020, -75], [8130, 8830, 0], [8930, 9130, -75], [9230, 9470, -150], [9580, 9780, -75], [9890, 10840, 0]],
-  flowers: [...LONG.flowers.map((f) => (f.road ? { ...f, road: f.road.slice(0, 3), to: f.road[3] } : f)),
-    { u: 5800, kind: 'old' }, { u: 6420, kind: 'low', cold: true, road: [6110, 5800, 5480], to: 5140 }, { u: 6680, kind: 'low' },
-    { u: 7610, kind: 'old' }, { u: 8230, kind: 'low', road: [7920, 7610, 7290], to: 6950, twice: 2, find: { left: [13, 16], u: 7190, up: 330 } }, { u: 8710, kind: 'high' }, { u: 9350, kind: 'old' }, 
+  boughs: [...LONG.boughs.slice(0, -1), [4680, 5300, 0], [5400, 5600, -75], [5700, 5910, -150], [6010, 6210, -75], [6320, 7110, 0], [7210, 7410, -75], [7510, 7720, -150], [7820, 8020, -75], [8090, 8830, 0], [8930, 9130, -75], [9230, 9470, -150], [9580, 9780, -75], [9890, 10840, 0]],
+  flowers: [...LONG.flowers.map((f) => (f.road ? { ...f, road: f.road.slice(0, 3), to: f.road[3] } : f.u === 5020 ? { ...f, u: 5060 } : f)),
+    { u: 5870, kind: 'old' }, { u: 6520, kind: 'low', cold: true, road: [6190, 5870, 5550], to: 5200 }, { u: 6760, kind: 'low' },
+    { u: 7610, kind: 'old' }, { u: 8215, kind: 'low', road: [7920, 7610, 7290], to: 6950, twice: 2, find: { left: [13, 16], u: 7190, up: 330 } }, { u: 8560, kind: 'high' }, { u: 9350, kind: 'old' }, 
     // (the first ride home begins in the crown: a cold one, which the light that flies back wakes; down it goes, over three boughs beside the tree)
-    { u: 9980, kind: 'low' }, { u: 10280, kind: 'high' }, { u: 10490, kind: 'low', on: 400 }, { u: 10120, kind: 'low', cold: true, on: 1200, road: [9850, 9510, 9160], to: 8810, air: [660, 410, 170] }],
+    { u: 9980, kind: 'low' }, { u: 10280, kind: 'high' }, { u: 10490, kind: 'low', on: 400 }, { u: 10120, kind: 'low', cold: true, on: 1200, road: [9780, 9420, 9060], to: 8695, air: [660, 410, 170] }],
   bed: 10480, asleep: [150], quiet: 6950, tree: { trunk: 10640, storeys: [[10590, 10420, 10560, 400], [10445, 10472, 10612, 800], [10588, 10060, 10560, 1200]] },
 };
 const roadsOf = (way: HomeWay): ReadonlyArray<readonly [Road, 1 | -1]> => (way === 'level' ? [[LEVEL_END, 1], [LEVEL, -1]] : way === 'dark' ? [[{ ...LONG, dark: { took: [2, 4, 5, 8] } }, -1]] : way === 'road' ? [[LONG, -1]] : [[DEAD_END, 1], [LONG, -1]]);

@@ -49,6 +49,25 @@ Not part of the toy Matt plays; the first try at the level's second half. He sta
 - Real touches: home in all seven plays (flicks 0.3 and 0.5 s and taps 0.3 s, upright and sideways; taps 0.5 s upright), 10 beats, none missed, 0 tries lost, 23.5 to 24.9 s on the page. A held thumb: not home, one try lost.
 - **Not known: how it sounds.** I can check that the notes are asked for, not hear them.
 
+## The whole level in gray (8:23 PM; `python3 tools/testlink/build.py --toy w84level`; what is in it: `reference/design/v2/w8-4-level.md`)
+Played by `homeplay.mjs <out> --level`. The six plays, all home, nobody helped, no page errors:
+
+| Hand | | On the game's clock | Tries lost out / home |
+|---|---|---|---|
+| 0.15 s, no look at the wood, the high flowers | upright | 113 s | 0 / 0 |
+| 0.3 s, the high flowers | upright | 114 s | 0 / 0 |
+| 0.3 s, the high flowers | sideways | 122 s | 3 / 0 |
+| 0.55 s, the high flowers | upright | 124 s | 2 / 0 |
+| 0.3 s, takes everything, only taps | upright | 122 s | 1 / 0 |
+| 0.5 s, the low flowers | sideways | 120 s | 0 / 0 |
+
+The game's clock stands still while a picture travels: the last one adds 11 s, the look over the wood 8. All tries were lost in the first three stretches, which are the toy's.
+Model hands, Normal, 12 goes each, all home. Ordinary (0.3 s): 106 to 115 s to the door; 0 lost, except "none but the first" 5.0 (it takes nothing till its jar is dark) and "coin" 1.3. Slow (0.5 s): 117 to 126 s, 3.2 to 7.3 lost (aim 6 for a child).
+- **Upright, the next head is only half in the picture** when a quick thumb leaves after a tenth of a second, on a few heads. It is whole as he flies.
+- After these plays the crown of the tree was hung lower, so that the lights going to bed are in the picture sideways too: drawing only, looked at in one more play.
+- The toy and the dark half, whose code this shares, played once more each: home, 2 and 0 lost.
+- `level-upright.jpg`, `level-sideways.jpg` (in the fourth picture sideways the crown still hangs too high).
+
 ## A held thumb does not get him home
 Real engine, 60 s, the thumb leaning home and never lifted, with and without jump held: one try lost, no beat made, still 3760 px or more from the door. On the page, 30 s: not home, one try lost.
 

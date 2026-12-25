@@ -133,7 +133,7 @@ export const backTo = (r: HomeRow, s: HomeRun): Place => {
   if (s.last === -3) return r.quiet!;
   if (s.last < 0) return { x: r.door.x + dirOf(r) * 50, floor: r.door.floor };
   const p = s.last >= r.flowers.length ? r.bed : r.flowers[s.last];
-  return s.phase === 'home' ? p : { x: p.x - dirOf(r) * 60, floor: p.floor };
+  return s.phase === 'home' ? p : { x: p.x - (s.last < r.flowers.length && r.flowers[s.last].kind === 'high' ? 0 : dirOf(r) * 60), floor: p.floor };
 };
 /** the flower a light comes down to: the next low one ahead that he took, for it can lift him (-1: none, or two have come down already) */
 export function heals(r: HomeRow, s: HomeRun): number {
@@ -226,7 +226,7 @@ export function stepHome(r: HomeRow, s: HomeRun, dt: number, h: Hero, easy: bool
       if (s.taken[i] || p.kind === 'old' || !touches(h, p)) return;
       // (only a hop from its own bough is a hop into a low one: who flies over the gap and lands under it has not chosen it)
       if (p.kind === 'low' && Math.abs(s.stood - p.floor) > 20) return;
-      s.taken[i] = s.took[i] = true; s.awake = jarOf(r, s); s.nod = 0; s.breath = 1; say('wakes', i);
+      s.taken[i] = s.took[i] = true; s.last = i; s.awake = jarOf(r, s); s.nod = 0; s.breath = 1; say('wakes', i);
     });
     if (rests(r, s, h)) { /* (by the trunk they rest) */ } else if (s.awake > 0) { s.nod += dt; if (s.nod >= (easy ? HOME.nodsEasy : HOME.nods)) { s.nod = 0; s.awake--; say(s.awake ? 'nods' : 'last', s.awake); } } else { s.breath = Math.max(0, s.breath - dt / HOME.out); if (s.breath <= 0) { s.shutT = 0; say('dark', -1); } }
     if (r.turns) { if (s.taken[n - 1]) { s.phase = 'home'; s.shutT = NaN; s.last = n - 1; say('turns', 0); sendFirst(r, s, say); } return; }
@@ -267,7 +267,8 @@ if (p.road && (p.kind !== 'low' || !p.down || !p.road.length)) out.push(`the roa
     for (const [k, q] of (p.road ?? []).entries()) if ((q.x - (k ? p.road![k - 1].x : p.x)) * dir > -100 || q.under - q.floor < 180) out.push(`the road '${r.id}': the head at x ${q.x} stands on towards home, 100 px at the least, and high over its bough`);
     if (p.kind !== 'old' && (r.asleep ?? []).some((q) => Math.abs(q.x - p.x) < 100 && Math.abs(q.floor - p.floor) < 60)) out.push(`the road '${r.id}': somebody sleeps under the flower at x ${p.x}: one hop would be two answers`);
   }
-  const lit = [r.door.x + dir * (r.lamp ?? 0), ...r.flowers.filter((p) => p.kind !== 'old' && !p.cold).map((p) => p.x), r.bed.x];
-  for (let i = 1; i < lit.length; i++) if (Math.abs(lit[i] - lit[i - 1]) > (r.awake ?? HOME.lights) * HOME.nods * HOME.run) out.push(`the road '${r.id}': no jar lasts from ${lit[i - 1]} to ${lit[i]}`);
+  // (a light he has laid in a cold one is no more in his jar; the one up in the crown he comes to when they are in bed)
+  const lit = [r.door.x + dir * (r.lamp ?? 0), ...r.flowers.filter((p) => p.kind !== 'old' && !p.cold).map((p) => p.x), r.bed.x], held = (x: number) => (r.awake ?? HOME.lights) - r.flowers.filter((p) => p.cold && (x - p.x) * dir > 0 && !(r.foot && Math.abs(p.floor - r.bed.floor) < 100)).length;
+  for (let i = 1; i < lit.length; i++) if (Math.abs(lit[i] - lit[i - 1]) > held(lit[i - 1]) * HOME.nods * HOME.run) out.push(`the road '${r.id}': no jar lasts from ${lit[i - 1]} to ${lit[i]}`);
   return out;
 }
