@@ -40,7 +40,7 @@ What he stands on and climbs is 2.7 MB in the middle level; about 3.7 MB fit. Mo
 
 **The usual ways, on this build**: 7-5 after 7-4 1.0, from the map 3.6; new player who skips the story 34.1 (his 1-1 not looked at on this build). One step earlier in the same evening's code: 7-6 after 7-5 1.2, 4-9 after 4-8 1.0, 7-1 after 6-10 3.4 (15 s watched), 4-9 from the map 3.1, storecheck.mjs new, flight, gone and little.
 
-**State at 11:27 PM, 12-24.** `f5088d192` (join 17): the whole suite was stopped at 3,243 passed, 0 failed, NOT finished; the draw gate has not run on it. The floor-first commit after it: types, generality, known, and the 63 test files that read a touched file (295 passed); NOT the whole suite, the draw gate, the screen gate, frames or memory.
+**State at 11:25 PM, 12-24.** `f5088d192` (join 17): the whole suite was stopped at 3,243 passed, 0 failed, NOT finished; the draw gate has not run on it. The floor-first commit after it: types, generality, known, and the 63 test files that read a touched file (295 passed); NOT the whole suite, the draw gate, the screen gate, frames or memory.
 
 **Next**: 1. the whole suite and the draw gate, on the floor-first commit; 2. clipcheck, pairwalk 4-3 and 7-9, ten levels in a row, storecheck whole; 3. the lead looks at `three-moments.jpg`; 4. the lists recorded again, once, on the hash after the last join (`recordfiles.mjs`, 25 min).
 
