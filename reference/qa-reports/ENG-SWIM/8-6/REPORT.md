@@ -3,6 +3,21 @@
 On Matt's phone: the fifth hash, 7:16 PM, code `2a9d450144951fb69a2edbb18e5c0d0ad9dd1605` on t-eng-swim. The section just below is newer and not on his phone. Page: `python3 tools/testlink/build.py --toy w86`. It opens on the PLAIN GRAY SKETCH (no paint, no bar, no hearts); the switch has six empty waves, landing alone, on and on, and the whole flight on the painted wood for the workshop.
 Pictures: `last-bed.webp` (from the last crest to the end, both ways up), `dips-sideways.webp` (the two dips with sleepers, the phone turned), `sketch-upright.webp`, `sketch-sideways.webp`, `whole-upright.webp` (painted, the big shadow still a butterfly in it), `parachute.jpg`. Numbers: `hands.txt`.
 
+## TURNOVER, WORK IN PROGRESS (12-25, 6:03 PM), code `fb78d547ba31136c1ae9156c5c731d6c47c47c6c`. NOT THE HASH FOR READ-1 OR READ-2 YET
+World 8's joined tree `23a6affba17f3c9fb73bc925d704e8998520d927` and ART-W6's painted Dozer eyes `a2d916c8259265cd97fe26d9bec79b1325dc415f` are in.
+
+**Done: READ-1's eight.** One law of waking (`swoopPiece.ts` `hits`): with the leaf open nobody wakes, a hard fall wakes whoever he hits, everywhere; learned on the first step down, where it costs nothing. A level walk in (leaf his after 4.0 s, one thumb). "Fall long, then hold: up you go!" from the first valley. "Now I may talk again." on the ground. The card's line. Easy: more rising air, all of it after two misses, narrower only where he flies over. No line on the trunk. Also mine: off a belly at the last bed a press was a hop that woke them all; he is home now.
+**Done: the three valleys (the lead's yes, 5:00 PM)**, `swoopHer.ts`: she combs the treetops, she turns over, she comes beside him; seen both ways up on the shipping build. The Monarch's one outline in three of five places; the window's two pictures (`walk`, `look`) are paint, ART-W6's.
+**Length**, 12 runs a hand, whole level: Normal, who knows it 124 s in the middle (121 to 145), ordinary 125; Easy, ordinary 130. (Before: 107 to 111.)
+
+**OPEN, first thing next time**
+1. The last two flights by real finger on Normal lost far more than the hands in the engine do: upright 13 (182 s in the air), earlier today 2 and 3 on the same script. Easy lost 1 and 1. NOT UNDERSTOOD: the script's own lag, or the level. Fly seed 5 again on a quiet machine, look at where, before any hash.
+2. `levels.test.ts` "every level has a flag every ~1500px" is red on 8-6, "last flag too far from goal" (REPORTED by DIRECT-68 and ENG-W6MUD; I have not run it). A flag nearer the last bed, or a branch of its own as 8-4 has, which needs the lead's yes.
+3. The whole test suite has never run to its end on 8-6 as the level. Run it once on the final hash. `handMadePace` and `stageQuality` not run either; the hand's numbers say they pass.
+4. Not run on this code: draw check (last PASS on `3ffc0fb88`, before the three valleys and `lean`), paint check, menu check, the lock of Worlds 1 to 7 (only 8-6's own files and the results card's praise changed since).
+5. `hands.txt`, the star counts and the strips (`level-*.webp`) are from before today's changes.
+6. The door is not in the picture upright at the foot of the wood (READ-1); left, the twelve pairs of eyes need the road.
+
 ## 8-6 IS THE LEVEL (12-25, 4:04 PM), code `bab3096eb5059484743043701845d4fcfc0e0a61`
 It is 8-6 in the game now: `src/game/direct/level86.ts`, in World 8's shared list `direct/world8.ts`. The old rolled 8-6 is not played any more. Main 0.10.25 (`f4ea3b3b5`) and ENG-W6MUD's `e823ab22f` are in. Pictures, all from the SHIPPING build, played by finger from the map to the results card: `level-upright.webp`, `level-sideways.webp` (Normal), `level-easy-upright.webp`.
 
