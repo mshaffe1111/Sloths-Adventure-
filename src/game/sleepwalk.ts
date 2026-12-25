@@ -145,7 +145,11 @@ export class Sleepwalk {
   /** that way the bough ends in the air */
   private endless(d: { y: number; dir: 1 | -1 }): boolean { return !!this.row.ends?.some((e) => Math.abs(e.y - d.y) < 20 && e.dir === d.dir); }
   /** he has come to stand there, further on than they are (not on his way by to a gap: they walked off it lap after lap, while he hung elsewhere on that floor) */
-  private stands(d: { x: number; y: number; dir: 1 | -1 }, him: Him, far = 24): boolean { return !this.hangs && him.grounded && Math.abs(him.vx) < WALK.still && Math.abs(him.y - d.y) < 40 && (him.x - d.x) * d.dir >= far; }
+  private stands(d: { x: number; y: number; dir: 1 | -1 }, him: Him, far = 24): boolean { return !this.hangs && him.grounded && Math.abs(him.vx) < WALK.still && Math.abs(him.y - d.y) < 40 && (him.x - d.x) * d.dir >= far && !this.row.ladders?.some((l) => l.from === -d.dir && !l.over && Math.abs(l.y0 - d.y) < 20 && (him.x - l.x) * d.dir < 12); }
+  /** the openings that want a wall, till he stands in one: somebody is on its way there, or asleep over it on the pegs, and has not been turned there yet */
+  openings(him: Him): Array<{ x: number; y: number; dir: 1 | -1 }> {
+    return (this.row.ends ?? []).filter((e) => !(this.stands({ x: e.x - 60 * e.dir, y: e.y, dir: e.dir }, him, 4)) && this.walkers.some((w) => w.den >= 0 && w.slot === undefined && w.how !== 'home' && (w.how === 'climbs' ? w.nap && Math.abs(this.row.ladders![w.ladder].y1 - e.y) < 20 && this.heads(w) === e.dir && this.ahead({ x: this.row.ladders![w.ladder].x, y: e.y, dir: e.dir }) < 0 : Math.abs(w.y - e.y) < 40 && Math.abs(w.back.y - e.y) < 20 && w.back.dir === e.dir && w.across < w.rung && this.ahead(w.back) < 0)));
+  }
   /** he is there already */
   at(q: { gap: number; x: number; y: number }, him: Him): boolean { return q.gap >= 0 ? this.hangs?.gap === q.gap : Math.abs(him.y - q.y) < 20 && Math.abs(him.x - q.x) < 90; }
   /** whom he is told to turn (which row); which one he touched last */ team = -1; private stirred = -1;
@@ -290,6 +294,9 @@ export class Sleepwalk {
         return;
       }
       if (w.how !== 'walks') return;
+      // (turned about, on the floor it came up to: at the edge it turns again, whoever hangs there. Its own way is over the other side; nobody gets by a wall across his tummy)
+      const to = w.x + w.dir * (this.speed * dt + 1);
+      if (w.den >= 0 && !w.turn && w.dir !== w.back.dir && w.across < w.rung && Math.abs(w.back.y - w.y) < 20 && !(w.slot !== undefined && this.meets(w.back.y)) && this.floor(w.x, w.y) !== undefined && this.floor(to, w.y) === undefined && gaps.some((q) => Math.abs(q.y - w.y) < 12 && to > q.x0 && to < q.x1)) { w.dir = w.back.dir; w.edge = 0; w.teeters = false; return; }
       const x0 = w.x, was = !!g && x0 > g.x0 && x0 < g.x1 && Math.abs(w.y - g.y) < 60, pace = this.speed * (w.slot !== undefined && this.isDoor(w.y) && w.across < w.rung && w.dir === w.back.dir ? DOOR.slow : 1); let x = x0 + w.dir * pace * dt;
       // (it stands flat against him, or against the one before it; then it turns about)
       if (w.turn > 0) { w.turn += dt; return; }
@@ -322,7 +329,7 @@ export class Sleepwalk {
       // (back in its place: it sleeps on, facing the gap)
       if (w.goes && w.slot !== undefined && (w.slot - x0) * (w.slot - x) <= 0) { Object.assign(w, { how: 'in', t: 0, x: w.slot, dir: w.back.dir, goes: false, clear: 0, waits: 0 }); return; }
       w.x = x; w.way += Math.abs(x - x0);
-      const up = (this.row.ladders ?? []).findIndex((l) => (l.x - x0) * (l.x - x) <= 0 && Math.abs(w.y - l.y0) < 12 && ((l.from ?? w.dir) === w.dir || w.freed) && (!l.over || w.across >= w.rung));
+      const up = (this.row.ladders ?? []).findIndex((l) => (l.x - x0) * (l.x - x) <= 0 && Math.abs(w.y - l.y0) < 12 && ((l.from ?? w.dir) === w.dir || w.freed) && (!l.over || w.across >= w.rung) && (!l.from || l.over || w.back.dir === -l.from));
       if (up >= 0) { Object.assign(w, { how: 'climbs', t: 0, x: this.row.ladders![up].x, ladder: up, side: w.dir, freed: false, waits: 0, clear: 0 }); return; }
       if (g && x > g.x0 && x < g.x1 && Math.abs(w.y - g.y) < 60) {
         if (!was) { w.came = w.dir; this.hangs!.v += BRIDGE.foot; this.say('on', i, this.over().length); }

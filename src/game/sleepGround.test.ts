@@ -41,3 +41,7 @@ test('one he has not found goes over him the wrong way; he lets go of it: a leaf
 test('so many are with him: one that falls off him, or goes round the stump again, is not', () => {
   const r = new GroundWalk(land({ x: 700, y: 0, does: 'butts' }, { x: 900, y: 0, does: 'butts' })); run(r, 0.2, at(690)); assert.equal(r.with, 1); run(r, 0.2, at(890)); assert.equal(r.with, 2); run(r, 4, away); r.take(0, hang); while (r.over().length < 1 || r.over()[0].x > 480) r.step(DT, hang); r.leave(); run(r, 0.1, away); assert.ok(r.with < 2); run(r, 5, away); assert.equal(r.with, 2);
 });
+test('one he let go of before he had found it: it is as lost as before, and stands where the leaf set it down till he is near; then it walks to the edge, and does not step in', () => {
+  const r = new GroundWalk(land({ x: 300, y: 0, does: 'strays', near: 260 })); r.take(0, hang); while (r.walkers[0].x < 460) r.step(DT, hang); r.leave(); run(r, 3.2, at(900)); assert.equal(count(r, 'falls'), 1); assert.equal(r.walkers[0].how, 'lost'); assert.equal(r.found, 0);
+  run(r, 20, at(900)); assert.equal(r.walkers[0].x, 300, 'he is far off: it waits'); run(r, 0.6, at(520)); assert.ok(r.walkers[0].x > 310, 'he is near: it goes'); run(r, 15, at(520)); assert.equal(count(r, 'falls'), 1); assert.ok(r.walkers[0].x <= 400);
+});

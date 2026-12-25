@@ -62,7 +62,7 @@ test('one fell, one sits at the edge, one is asleep on the pegs: he is told wher
   const r = new Sleepwalk(row({ boxes: [box(0, 200), box(300, 600), { x0: 300, x1: 600, y: -150, bottom: -130 }], ladders: [{ x: 400, y0: 0, y1: -150, dir: 1 }], nest: { x: 560, y: -150 } }));
   r.take(0, hang); while (r.walkers[0].x < 200 + 100 * (BRIDGE.safe + 0.02)) r.step(DT, away); r.leave(); const up: Him = { x: 500, y: -150, vx: 0, vy: 0, grounded: true };
   for (let t = 0; t < 20 && r.idle < 1.5; t += DT) r.step(DT, up);
-  assert.ok(r.idle >= 1.5); run(r, 5, up); assert.ok(r.walkers[0].nap); const q = r.want(up)!; assert.equal(q.gap, 0); assert.ok(['floats', 'sits'].includes(q.who.how)); assert.ok(q.waits);
+  assert.ok(r.idle >= 1.5); run(r, 5, up); assert.ok(r.walkers[0].nap); const q = r.want(up)!; assert.equal(q.gap, 0); assert.deepEqual(r.walkers.map((w) => w.how), ['climbs', 'floats', 'sits'], 'the second was on him and he let go of it; the third had not stepped on him yet'); assert.equal(q.who, r.walkers[1]); assert.ok(q.waits);
   r.take(0, hang); r.step(DT, hang); assert.equal(r.idle, 0, 'he is there: nobody is told anything');
 });
 test('two bunches from both sides meet on him, go back to their places and sleep on, for as long as he only hangs there', () => {
