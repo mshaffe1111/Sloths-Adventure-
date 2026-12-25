@@ -225,3 +225,18 @@ test('the third miss on a tree brings two long breaths in a row, from the start 
   let top = 0; const outs: number[] = []; for (let t = 0; t <= ROUGH_ROUND + 0.01; t += 0.01) { const b = kindAt(t); if (b > 0) top = Math.max(top, b); else if (top) { outs.push(Math.round(top * 100) / 100); top = 0; } }
   assert.deepEqual(outs, [1, 1]); assert.ok(kindAt(ROUGH_ROUND - 0.05) === 0 && kindAt(0) === 0 && kindAt(ROUGH_ROUND - 0.8) < 0);
 });
+test('the whole level, eighteen trees: every ledge can be had with the bend its tree asks for, at its moment, on both settings; no heart is lost', () => {
+  for (const setting of ['normal', 'easy'] as const) {
+    const t = toy('whole', setting), hp = t.e.player.hp, rows = t.P.rows; t.walk(1);
+    for (let i = 0; i < rows.length; i++) {
+      t.until(() => t.P.state === 'on' && t.P.at === rows[i], 330, `on tree ${i + 1}`);
+      const r = rows[i], want = t.P.asks!, was = t.P.shots.length, wind = () => (t.P as unknown as { wind: number }).wind, px = r.mouth ? 120 : r.old || (r.breath && !r.still && want.k > 1) ? BENT.pull : BENT.dead + Math.min(1, want.k) * (BENT.pull - BENT.dead);
+      if (r.old) t.until(() => wind() <= 0, 200, 'before the wind');
+      t.P.thumb.down(1, 300, 300, 0); t.P.thumb.move(1, 300 + want.side * px, 300); t.sim.frame();
+      t.until(() => (r.mouth ? wind() < -0.4 : !r.breath || !!r.still || (want.k > 1 ? t.P.bend.k >= want.k - 0.05 : Math.abs(t.P.bend.k - want.k) < 0.08)), 300, `the moment on tree ${i + 1}`);
+      t.P.thumb.up(1, 900); t.until(() => t.P.shots.length > was, 220, 'down');
+      const s = t.P.shots[was]; assert.ok(!s.fell && (s.caught || s.y < -200), `${setting}, tree ${i + 1}: bend ${s.k.toFixed(2)}, asked ${want.k.toFixed(2)}: ${s.x},${s.y}`);
+    }
+    t.until(() => t.P.ends(), 120, 'done'); assert.equal(t.e.player.hp, hp);
+  }
+});

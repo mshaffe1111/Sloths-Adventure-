@@ -52,7 +52,63 @@ function coughRows(): BentTreeRow[] {
   up[0].day = true;
   return [{ x, floor, far: LEVEL.far, breath: true, ledge: { x0: x - 300, x1: x + LEDGE.front }, mouth: { ...m, cough: c } }, ...up];
 }
+/**
+ * THE WHOLE OF 9-7 IN GRAY (reference/design/v2/w9-7-plan.md): eighteen trees. THE FIRST HALF STANDS BY ITSELF (lowerTrees), so that it can change without the second: that only asks where
+ * the first mouth is.
+ */
+type Step = { dx: number; up: number; back?: number; front?: number } & Partial<BentTreeRow>;
+function laid(x: number, floor: number, first: Partial<BentTreeRow>, steps: readonly Step[]): BentTreeRow[] {
+  const rows: BentTreeRow[] = [];
+  [{ dx: 0, up: 0, ...first } as Step, ...steps].forEach(({ dx, up, back, front, ...more }, i, all) => {
+    const b = rows[rows.length - 1], at = b ? b.x + dx : x, left = (all[i + 1]?.dx ?? 1) < 0, long = back ?? LEDGE.back, short = front ?? LEDGE.front;
+    rows.push({ x: at, floor: b ? b.floor - up : floor, far: LEVEL.far, ledge: left ? { x0: at - short, x1: at + long } : { x0: at - long, x1: at + short }, ...more });
+  });
+  return rows;
+}
+/** the slope, and the snore up to the first mouth */
+function lowerTrees(x: number, floor: number): BentTreeRow[] {
+  const rows = laid(x, floor, { flag: true }, [
+    { dx: 165, up: 260 }, { dx: 260, up: 260 }, // not all the way; nearly
+    { dx: -230, up: 280 }, { dx: 250, up: 260, breath: true }, // the other side; and a breath begins, any moment will do
+    { dx: 250, up: 260, breath: true, flag: true }, // WAIT FOR THE WIND
+    { dx: 310, up: 450, breath: true, old: true, back: 118, front: 410 }, // BE THERE BEFORE IT
+    { dx: 330, up: 455, breath: true, back: 96 }, // thin again, and old again: he reads the trunk himself
+    { dx: 310, up: 450, breath: true, old: true, back: 118, front: 410 },
+    { dx: 330, up: 455, breath: true, back: 118, flag: true }, // the mouth: GO WITH IT
+  ]), e = rows[rows.length - 1];
+  e.mouth = { x: e.x + LEVEL.mouth.dx, y: e.floor - LEVEL.mouth.up };
+  return rows;
+}
+/** close to the sleeper: from where the cough of the mouth `m` sets him down */
+function upperTrees(m: { x: number; y: number }): BentTreeRow[] {
+  const rough = { breath: 'rough', risk: true } as const, row = { breath: 'row', old: true, risk: true, back: 100 } as const;
+  const rows = laid(m.x - 1660, m.y - 490, { ...rough, flag: true, day: true }, [
+    { dx: 330, up: 510, back: 96, ...rough }, // short, short, LONG
+    { dx: 320, up: 510, ...row }, { dx: 330, up: 455, ...row }, { dx: 330, up: 455, ...row }, // one breath for each
+    { dx: 330, up: 455, breath: 'row', still: { table: 215 }, flag: true, back: 100, front: 445 }, // none at all
+    { dx: 165, up: 260, breath: true, back: 80 }, { dx: 250, up: 260, breath: true }, // it breathes again; and the last mouth
+  ]), e = rows[rows.length - 1];
+  e.mouth = { x: e.x + LEVEL.mouth.dx, y: e.floor - LEVEL.mouth.up };
+  return rows;
+}
+export function wholeTrees(): BentTreeRow[] {
+  const low = lowerTrees(1500, 7700), m = low[low.length - 1].mouth!;
+  m.cough = { x: m.x + 66, y: m.y - 820 };
+  return [...low, ...upperTrees(m)];
+}
 export function bentToyLayout(_s: Setting, way: string = 'level'): DirectLayout {
+  if (way === 'whole') {
+    const rows = wholeTrees(), first = rows[0], e = rows[rows.length - 1], width = e.mouth!.x + 700, foot = first.floor;
+    return {
+      width, height: foot + 500, spawn: { x: first.x - 260, floor: foot }, exit: { x: width - 60, floor: e.floor }, gray: true, endsSelf: true,
+      beats: [{
+        name: 'vent riding, whole', x0: 0, x1: width,
+        floors: [{ x0: 0, x1: first.ledge!.x1, y: foot, style: 'moss_stone' }, ...rows.slice(1).map((q) => ({ ...q.ledge!, y: q.floor, thin: 44, style: 'moss_stone' as const })), { x0: width - 160, x1: width, y: e.floor, thin: 44, style: 'moss_stone' }],
+        flags: rows.filter((q) => q.flag).slice(1).map((q) => ({ x: q.x - 66, floor: q.floor })),
+        bentTrees: rows,
+      }],
+    };
+  }
   if (way === 'cough' || way === 'rough' || way === 'row' || way === 'still') {
     const rows = way === 'cough' ? coughRows() : way === 'rough' ? roughTrees(1500, 2600) : rowTrees(1000, 2900, way === 'still'), e = rows[rows.length - 1], first = rows[0], width = way === 'cough' ? first.mouth!.x + 700 : 3000, stone = (q: { x0: number; x1: number }, y: number) => ({ ...q, y, thin: 44, style: 'moss_stone' as const });
     first.ledge = { x0: first.x - 300, x1: first.still ? first.ledge!.x1 : first.x + LEDGE.front };
