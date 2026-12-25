@@ -79,8 +79,8 @@ export class DreamPiece implements StagePiece {
     }
   }
   /** where his last hop began, and which way (1, -1, 0: straight up): a flower he hops AWAY from does not take him back */
-  private hop: { x: number; dir: number } | null = null; private vyWas = 0; private ups = 0;
-  private hops(p: PieceHost['player']) { if (p.grounded) this.hop = null; else if (p.vy < -250 && this.vyWas > p.vy + 150) { const first = !this.hop; this.hop = { x: p.x, dir: Math.abs(p.vx) < 40 ? 0 : Math.sign(p.vx) }; /* (on its back, right under the flower he fell from: twice up from there, and he means the flower) */ if (first) this.ups = this.hop.dir ? 0 : this.ups + 1; if (this.ups > 1) this.spent = -1; } this.vyWas = p.grounded ? 0 : p.vy; }
+  private hop: { x: number; y: number; dir: number } | null = null; private vyWas = 0; private ups = 0;
+  private hops(p: PieceHost['player']) { if (p.grounded) this.hop = null; else if (p.vy < -250 && this.vyWas > p.vy + 150) { const first = !this.hop; this.hop = { x: p.x, y: first ? p.y : this.hop!.y, dir: Math.abs(p.vx) < 40 ? 0 : Math.sign(p.vx) }; /* (on its back, right under the flower he fell from: twice up from there, and he means the flower) */ if (first) this.ups = this.hop.dir ? 0 : this.ups + 1; if (this.ups > 1) this.spent = -1; } this.vyWas = p.grounded ? 0 : p.vy; }
   private leaves(x: number) { const h = this.hop; return !!h && (x - h.x) * h.dir < -18; }
   private hang(host: PieceHost, i: number) {
     this.hangs = { i, t: 0, bend: 0 };
@@ -172,7 +172,7 @@ export class DreamPiece implements StagePiece {
     } else {
       if (p.grounded) { this.free = 0; if (host.standingOnId >= 0 && host.standingOnId !== this.row.tapirId) this.spent = -1; }
       // (no flower grows in the beetle's dream: his own eyelid is the way out)
-      const i = this.world === 'hill' || this.free > 0 || p.vy < -430 ? -1 : b.findIndex((q, k) => k !== this.spent && (!this.may || this.may(k)) && !this.leaves(q.x) && (q.beetle ? !this.woke : !p.grounded) && Math.abs(q.x - p.x) < DREAM.near && p.y - (q.y + DREAM.arm) > -DREAM.above && p.y - (q.y + DREAM.arm) < DREAM.below);
+      const i = this.world === 'hill' || this.free > 0 || p.vy < -430 ? -1 : b.findIndex((q, k) => k !== this.spent && (!this.may || this.may(k)) && !this.leaves(q.x) && (!q.low || (this.hop?.y ?? -Infinity) > q.y + DREAM.arm - 30) && (q.beetle ? !this.woke : !p.grounded) && Math.abs(q.x - p.x) < DREAM.near && p.y - (q.y + DREAM.arm) > -DREAM.above && p.y - (q.y + DREAM.arm) < DREAM.below);
       if (i >= 0) { this.hang(host, i); sound.playVineGrab(); }
       else if (p.y > this.row.mist) {
         // (the mist sets him back on the last bough he stood on in this world. Has he stood on none since the door, he woke, or slept, over nothing: he hangs on that flower again as he came to it)

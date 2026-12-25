@@ -17,7 +17,7 @@ import type { Platform } from './types.ts';
 export type World = 'awake' | 'dream' | 'hill';
 /** x, top, width; and how thick (unset: a bough) */
 export type Bough = readonly [x: number, y: number, w: number, h?: number];
-export interface Bloom { /** asleep here he sees from x to x before he goes on: what there is to choose from */ sees?: readonly [number, number]; x: number; /** its head; he hangs DREAM.arm under it */ y: number; /** only the last: whose dream it opens on */ beetle?: true; /** a flower that leads nowhere he wants: not there on Easy */ decoy?: true }
+export interface Bloom { /** asleep here he sees from x to x before he goes on: what there is to choose from */ sees?: readonly [number, number]; x: number; /** its head; he hangs DREAM.arm under it */ y: number; /** it takes only who hops up to it: he falls past it (down in a hollow) */ low?: true; /** only the last: whose dream it opens on */ beetle?: true; /** a flower that leads nowhere he wants: not there on Easy */ decoy?: true }
 export interface DreamRow {
   /** boughs of the one world, of the other, and what is there in both (trunks, the ground) */
   awake: readonly Bough[]; dream: readonly Bough[]; both: readonly Bough[];

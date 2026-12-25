@@ -214,6 +214,12 @@ test('two fruits, one tapir: who stands and waits gets the near one, the way ove
   // (both are what he sees there)
   const f = toy('road').h.row, b = f.blooms.find((q) => q.sees)!; assert.ok(f.fruits!.slice(1, 3).every((q) => q.x > b.sees![0] && q.x < b.sees![1]));
 });
+test('down in the hollow the flower takes who hops up to it, and lets him by who drops in', () => {
+  const t = toy('road'), i = t.h.row.blooms.findIndex((q) => q.low), W = t.h as unknown as { set(host: unknown, w: string): void }; t.h.hangs = null; t.h.doors = 5; Object.assign(t.h.tapir!, { x: 7420, y: 1540 }); W.set(t.sim.e, 'awake');
+  for (const x of [7060, 7100, 7130]) { t.sim.stand(x, 1300); for (let k = 0; k < 45; k++) { t.sim.frame({ right: t.sim.p.x < 7300 }); assert.equal(t.h.hangs, null); } assert.equal(t.sim.p.y, t.sim.p.x < 7332 ? 1540 : 1432); }
+  t.sim.stand(7230, 1540); t.run(0.1); for (let k = 0; k < 40 && !t.h.hangs; k++) t.sim.frame({ press: k === 0, jump: k < 10 });
+  assert.equal((t.h.hangs as { i: number } | null)?.i, i);
+});
 test('a fruit it has slept by is eaten, for one dream; by the one after it has grown again', () => {
   const t = asleep(8650, 1520, 8560, 1510), sleepAt = (i: number) => { t.h.hangs = { i, t: 0, bend: 0 }; t.run(1.2); };
   t.run(1.2);
