@@ -43,10 +43,12 @@ const warm = () => once('warm', () => { const [q, c] = canvas(190, 84); lay(c, '
  * The still part of a room, drawn once into a picture of its own at the screen's own size (every frame anew it cost more than all of 4-3), with 40 px to spare on each side for a shake, and `over` px more at
  * the top, where the picture goes up with him
  */
-let baked: { key: string; q: HTMLCanvasElement; x: number; y: number } | null = null;
+let baked: { key: string; q: HTMLCanvasElement; x: number; y: number; w: number; h: number } | null = null;
+/** the view has left the picture there is of it: drawn under the card before the camera stood where it stands in play, the tree lay in a black frame for the whole level (8-8, 12-25) */
+export const outOfRoom = (b: { x: number; y: number; w: number; h: number }, v: View): boolean => v.x < b.x || v.y < b.y || v.x + v.w > b.x + b.w || v.y + v.h > b.y + b.h;
 function room(c: C, v: View, l: number, wide: number, F: number, top: number, leaves: number, rest: number, over: number, more: (c: C) => void) {
   const m = c.getTransform(), key = [l, F, v.w, v.h, m.a, c.canvas.width].map((q) => Math.round(q * 100)).join();
-  if (baked?.key !== key) { const x = v.x - 40, y = rest - 40 - over, w = v.w + 80, h = v.h + 80 + over, [q, d] = canvas(w * m.a, h * m.d); d.imageSmoothingQuality = 'high'; d.setTransform(m.a, 0, 0, m.d, -x * m.a, -y * m.d); still(d, x, y, w, h, l, wide, F, top, leaves); more(d); baked = { key, q, x, y }; }
+  if (baked?.key !== key || outOfRoom(baked, v)) { const x = v.x - 40, y = rest - 40 - over, w = v.w + 80, h = v.h + 80 + over, [q, d] = canvas(w * m.a, h * m.d); d.imageSmoothingQuality = 'high'; d.setTransform(m.a, 0, 0, m.d, -x * m.a, -y * m.d); still(d, x, y, w, h, l, wide, F, top, leaves); more(d); baked = { key, q, x, y, w, h }; }
   c.save(); c.setTransform(1, 0, 0, 1, Math.round(baked.x * m.a + m.e), Math.round(baked.y * m.d + m.f)); c.drawImage(baked.q, 0, 0); c.restore();
 }
 /** (another tree: that picture is done with) */

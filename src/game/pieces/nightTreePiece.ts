@@ -17,6 +17,7 @@ import { drawNightTree, drawSly, drawTreeFront } from '../nightTreeArt.ts';
 import { oneScreenView } from '../oneScreen.ts';
 import { paintNightTree, paintSly, warmTreePaint } from '../nightTreePaint.ts';
 import { warmSleepingPokey } from '../sleepingPokey.ts';
+import { drawCollectible } from '../vectorArt.ts';
 import { layTiptoe, TiptoePiece } from './tiptoePiece.ts';
 
 /** a tree as the stage holds it: its boughs, and its log, as platforms */
@@ -25,6 +26,8 @@ type Put = (p: { x: number; y: number; width: number; height: number }) => numbe
 export const layNightTree = (r: NightTreeRow, put: Put, petal: (x: number, y: number) => number): NightTreeLaid => ({ row: r, ids: r.boughs.map((b) => put({ x: r.x + b.x0, y: boughY(r, b.up), width: b.x1 - b.x0, height: TREE.thick })), petals: r.beasts.map(() => petal(r.x + r.w / 2, r.floor - 40)), ...(r.via ? { via: layTiptoe(r.via, put) } : {}), ...(r.next ? { next: layNightTree(r.next, put, petal) } : {}) });
 /** a petal hops out of the hollow as somebody is in bed: so far along the bough, so high (px), in so long (s), and lies so high over it */
 const PETAL = { far: 96, high: 56, t: 0.7, lies: 30 } as const;
+/** he has come to a tree: this long after it (s) */
+const COMES = 1.2;
 /** he has slept so long: that is the end (s) */
 const SLEPT = 5;
 /** so far the picture goes up with him at the most (px) */
@@ -32,7 +35,7 @@ const LIFT = 170;
 /** Dot: so long after the last one is in bed (s), so long on the wing (s), her middle so high over the rim (px), her size */
 const DOT = { waits: 0.5, flies: 1.5, sits: 20, k: 0.5 } as const;
 /** the moments a line may wait on */
-export const TREE_MOMENTS = { over: 'tree:over', tucked: 'tree:tucked', full: 'tree:full', calm: 'tree:calm', his: 'tree:his', woken: 'tree:woken', eye: 'tree:eye', sly: 'tree:sly' } as const;
+export const TREE_MOMENTS = { over: 'tree:over', tucked: 'tree:tucked', full: 'tree:full', calm: 'tree:calm', his: 'tree:his', woken: 'tree:woken', eye: 'tree:eye', sly: 'tree:sly', /** he has come to the last of its trees */ last: 'tree:last' } as const;
 
 export class NightTreePiece implements StagePiece {
   readonly kind = 'nightTree';
@@ -61,7 +64,11 @@ export class NightTreePiece implements StagePiece {
   hold: TreeHold = { held: false, hidden: false, to: null, toss: 0 };
   private at = { x: 0, y: 0 };
 
-  constructor(laid: NightTreeLaid, private readonly easy: boolean, private readonly things: readonly Collectible[] = []) { this.laid = laid; let n = 0; for (let q: NightTreeLaid | undefined = laid; q; q = q.next) n += q.row.beasts.length; this.all = n; this.plant(laid); }
+  constructor(laid: NightTreeLaid, private readonly easy: boolean, private readonly things: readonly Collectible[] = []) { this.laid = laid; let n = 0; for (let q: NightTreeLaid | undefined = laid; q; q = q.next) n += q.row.beasts.length; this.all = n; this.plant(laid);
+    // (what lies in the tree is drawn by the tree, over its paint: its petals, and the fern with the album)
+    this.ferns = things.filter((q) => q.type === 'find'); for (const q of [...this.ferns, ...things.filter((c) => c.type === 'flower' && c.arc)]) q.own = true;
+  }
+  private readonly ferns: readonly Collectible[];
   /** THE THREE DOORS between two trees: while he carries the little one up */
   doors: TiptoePiece | null = null;
   /** this is the tree now */
@@ -91,6 +98,7 @@ export class NightTreePiece implements StagePiece {
     this.hold = s.hold;
     for (const e of [...out, ...s.out]) { this.log.push({ ...e, t: host.t }); this.tell(e, host); }
     if (T.calm > 0 && T.calm <= dt * 1.5) host.moment?.(TREE_MOMENTS.calm);
+    if (this.behind && !T.r.next && !T.r.again && T.time >= COMES && T.time - dt < COMES) host.moment?.(TREE_MOMENTS.last);
     if (this.dot < 0 && T.calm > DOT.waits && !T.r.next && !T.r.again) this.dot = host.t;
     // (he has slept: another night here, or he wakes at the foot of the next tree)
     if (s.out.some((e) => e.what === 'night')) {
@@ -190,6 +198,14 @@ export class NightTreePiece implements StagePiece {
   }
   /** WITH EVERY ONE IN BED THE MUSIC GETS THINNER (the lead, 12-25); and when the last of them sleeps, only the lullaby. (A tree that begins again has the whole music) */
   music() { if (this.laid.row.again) return null; const n = this.behind + this.tree.beasts.filter((b) => b.mode === 'bed').length; return { full: 1 - n / this.all, lullaby: !this.laid.next && !this.doors && this.tree.calm > 0 }; }
+  /** the bar at the top: how many of them all are in bed */
+  far(): number { return (this.behind + this.tree.beasts.filter((b) => b.mode === 'bed').length) / this.all; }
+  /** every one that is up, on whatever bough: the bar at the top hung over the top one, the view sideways */
+  mustSee(out: Array<{ x0: number; y0: number; x1: number; y1: number }>) { if (this.doors) return; for (const b of this.tree.beasts) if (b.mode === 'stroll' || b.mode === 'over') out.push({ x0: b.x - 34, y0: b.y - 62, x1: b.x + 34, y1: b.y }); }
+  /** the babies' nest: her card is never laid over it */
+  guideWants(out: Array<{ x0: number; y0: number; x1: number; y1: number }>) { const r = this.tree.r, n = r.nest; if (!this.doors && n) { const x = r.x + n.x, y = boughY(r, n.up); out.push({ x0: x - 44, y0: y - 100, x1: x + 44, y1: y + 10 }); } }
+  /** she sits over his bed */
+  dotOut(): boolean { return this.dot >= 0; }
   /** he sleeps, a while of nothing but that: the level is over (a stage that ends by itself) */
   ends(): boolean { const T = this.tree; return !T.r.next && !T.r.again && T.him.bed > SLEPT; }
   holdsHim() { return !!this.fresh?.holds() || !!this.doors?.holdsHim(); }
@@ -206,7 +222,7 @@ export class NightTreePiece implements StagePiece {
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
     if (this.doors) { this.doors.draw(ctx, layer, host); return; }
     const paint = warmTreePaint();
-    if (layer === 'world') { if (paint) paintNightTree(ctx, this.tree, host.view, host.t, host.player, host.view.y + this.lifted, topOf(this.tree.r) > 2 ? LIFT : 0); else drawNightTree(ctx, this.tree, host.view, host.t, host.player); for (const q of this.petals) if (q.from && !q.it.collected) drawLoosePetal(ctx, q.it.x, q.it.y, host.t); } else { drawTreeFront(ctx, this.tree, host.t); (paint ? paintSly : drawSly)(ctx, this.tree, host.t); if (this.dot >= 0) this.drawDot(ctx, host.t); }
+    if (layer === 'world') { if (paint) paintNightTree(ctx, this.tree, host.view, host.t, host.player, host.view.y + this.lifted, topOf(this.tree.r) > 2 ? LIFT : 0); else drawNightTree(ctx, this.tree, host.view, host.t, host.player); for (const q of this.petals) if (q.from && !q.it.collected) drawLoosePetal(ctx, q.it.x, q.it.y, host.t); for (const q of this.ferns) if (q.x > host.view.x - 90 && q.x < host.view.x + host.view.w + 90) drawCollectible(ctx, q, host.t); } else { drawTreeFront(ctx, this.tree, host.t); (paint ? paintSly : drawSly)(ctx, this.tree, host.t); if (this.dot >= 0) this.drawDot(ctx, host.t); }
   }
 }
 export const NIGHT_TREE_PIECE: PieceKind = { id: 'nightTree', start: (stage: GeneratedStage & { platforms: Platform[] }, host) => (stage.nightTree ? new NightTreePiece(stage.nightTree, host.easy, stage.collectibles) : null) };
