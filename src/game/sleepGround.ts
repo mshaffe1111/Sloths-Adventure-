@@ -11,22 +11,32 @@ export const GROUND = {
   /** squashed against him so long, before it turns (s) */ turn: 0.55, /** bumped on its way home it goes back so long, and then remembers (s) */ lose: 0.6,
   /** asleep at a gap: from one to the next (px); and so long he has hung there before the first sets out (s) */ row: 24, wait: 0.2,
   /** they sit down round their door (px from one to the next) */ heap: 26,
+  /** home with whom he has, and somebody is missing: so long after the last of them sat down the fireflies go for the others (s) (no tree to go up into) */ fetch: 5.2, /** he has gone out again so far: then he is not home (px) */ off: 460, /** the quiet place: so long nobody asks anything of him there (s) */ quiet: 7,
 } as const;
 /** what one of them is about here */
 interface Astray { found: boolean; /** round whose stump it goes now, on its way home (once: `fooled`) */ stump?: number; fooled?: boolean; from: number; begun: boolean; turn: number; lose: number }
 
 export class GroundWalk extends Sleepwalk {
-  readonly of: Astray[]; /** he has come home with them; so many have gone over him since he hangs in this gap */ came = false; passed = 0; /** who sleeps on his tummy, since when (s); it does so once */ dozer: Walker | null = null; dozing = 0; private dozed = false;
+  readonly of: Astray[]; /** he has come home with them; so many have gone over him since he hangs in this gap */ came = false; passed = 0; /** who sleeps on his tummy, since when (s); it does so once */ dozer: Walker | null = null; dozing = 0; private dozed = false; /** it rolls over with him, held to his tummy, till he is on his feet */ rolls: Walker | null = null; rolling = 0;
+  /** so long he has stood still among them at their door (s) */ rest = 0; private missed = 0;
   constructor(row: SleepRow, easy = false) {
     super(row, easy);
     this.of = row.ground!.strays.map(() => ({ found: false, from: 0, begun: false, turn: 0, lose: 0 }));
     for (const s of row.ground!.strays) this.walkers.push({ den: 0, x: s.x, y: s.y, dir: 1, vy: 0, how: 'lost', t: 0, from: { x: s.x, y: s.y }, way: 0, fell: 0, by: 0, back: { x: s.x, y: s.y, dir: 1 }, ladder: -1, side: 1, rung: 0, waits: 0, clear: 0, across: -1, edge: 0, turn: 0 });
   }
   get found(): number { return this.of.filter((q) => q.found).length; }
-  override get done(): boolean { return this.came && this.home >= Math.min(this.found, this.row.enough); }
+  /** enough are found, all of those sit at their door, and he is there */
+  get ready(): boolean { return this.came && this.found >= this.row.enough && this.walkers.every((w, i) => !this.of[i].found || w.how === 'home'); }
+  /** nobody is left out: over the ground alone it ends with all of them; with a tree it does not end here */
+  override get done(): boolean { return !this.row.ground!.up && this.ready && this.walkers.every((w) => w.how === 'home'); }
+  /** the tree with whom he has brought: half in either door; `ids`: who of these is who there, the missing last */
+  upstairs(): { run: Sleepwalk; ids: number[] } {
+    const T = this.row.ground!.up!, ids = this.walkers.map((_, i) => i).sort((a, b) => +this.of[b].found - +this.of[a].found || a - b), n = this.found, one = Math.floor(n / 2);
+    return { ids, run: new Sleepwalk({ ...T, late: this.walkers.length - n, dens: T.dens.map((d, k) => ({ ...d, n: k ? n - one : one })) }, this.easy) };
+  }
   override take(gap: number, p: Him) { super.take(gap, p); this.passed = 0; }
   /** he rolls over homeward with the one asleep on him: it is set down on the far side */
-  tip(dir: number) { const w = this.dozer; if (!w || dir >= 0) return; Object.assign(w, { how: 'hops', t: 0, nap: false, from: { x: w.x, y: w.y } }); this.dozer = null; }
+  tip(dir: number) { const w = this.dozer; if (!w || dir >= 0) return; Object.assign(w, { how: 'hops', t: 0, nap: false, from: { x: w.x, y: w.y } }); this.dozer = null; this.rolls = w; this.rolling = 0; }
   /** he lets go: who is nearly over gets there with a hop, the others fall at once */
   override leave() {
     const on = this.over(), g = this.hangs && this.row.gaps[this.hangs.gap]; super.leave(); if (this.dozer) this.dozer.nap = false; this.dozer = null;
@@ -36,12 +46,23 @@ export class GroundWalk extends Sleepwalk {
   private gapAt(w: Walker): number { return this.row.gaps.findIndex((g) => Math.abs(g.y - w.y) < 12 && w.x - g.x1 > -4 && w.x - g.x1 < 200 && !this.row.gaps.some((q) => q !== g && Math.abs(q.y - w.y) < 12 && q.x1 <= w.x + 4 && q.x1 > g.x1)); }
   override want(him: Him): ReturnType<Sleepwalk['want']> {
     // (whoever waits furthest from home first)
-    const w = this.walkers.filter((q) => q.how === 'waits').sort((a, b) => b.x - a.x)[0]; if (!w || him.y < -1e6) return null; const gap = this.gapAt(w), g = this.row.gaps[gap]; return g ? { gap, x: (g.x0 + g.x1) / 2, y: g.y, who: w, waits: true } : null;
+    const w = this.walkers.filter((q) => q.how === 'waits').sort((a, b) => b.x - a.x)[0];
+    // (all he has found sit at their door, and he is somewhere else: home to them. And from there in under the tree, once he has had his quiet)
+    if (!w) {
+      const { home, up } = this.row.ground!, near = this.walkers.filter((q) => q.how === 'home').sort((a, b) => a.x - b.x)[0]; if (!near || this.found < this.row.enough || this.walkers.some((q, i) => this.of[i].found && q.how !== 'home')) return null;
+      return !this.came ? { gap: -1, x: home.x + 190, y: home.y, who: near, waits: true } : up && (this.rest === 0 || this.rest > GROUND.quiet) ? { gap: -1, x: home.x - 150, y: home.y, who: near, waits: true } : null;
+    }
+    const gap = this.gapAt(w), g = this.row.gaps[gap]; return g ? { gap, x: (g.x0 + g.x1) / 2, y: g.y, who: w, waits: true } : null;
   }
   override step(dt: number, him: Him): SleepEvent[] {
     const n0 = this.log.length, { gaps } = this.row, { home, strays } = this.row.ground!; this.holds(dt, him); this.dozing = this.dozer ? this.dozing + dt : 0;
     const g = this.hangs && gaps[this.hangs.gap], still = Math.abs(him.vx) < WALK.still, stands = !this.hangs && him.grounded && still, want = this.want(him), pace = this.speed * GROUND.trot;
     this.idle = want && this.found >= this.row.enough && !this.walkers.some((w, i) => w.how === 'lost' && this.of[i].found) && !this.at(want, him) && !this.walkers.some((w) => w.how === 'walks' || w.how === 'falls') ? this.idle + dt : 0;
+    if (him.x > home.x + GROUND.off) this.came = false;
+    this.rest = this.came && stands && him.x > home.x - 90 && him.x < home.x + 260 ? this.rest + dt : Math.max(0, this.rest - dt * 4);
+    // (somebody is missing still: the fireflies go for them, one after the other)
+    this.missed = this.ready && !this.row.ground!.up ? this.missed + dt : 0; const gone = this.missed > GROUND.fetch && !this.walkers.some((w) => w.how === 'joins') ? this.walkers.find((w) => w.how !== 'home') : undefined;
+    if (gone) Object.assign(gone, { how: 'joins', t: 0, turn: 0, edge: 0, teeters: false, dir: -1, from: { x: home.x + 420, y: home.y - 300 } });
     this.walkers.forEach((w, i) => {
       const q = this.of[i], own = strays[i], s = q.stump === undefined ? own : { ...strays[q.stump], from: q.from }; w.t += dt; w.by = Math.max(0, w.by - dt);
       if (w.how === 'lost') {
@@ -56,6 +77,11 @@ export class GroundWalk extends Sleepwalk {
         // (running up from behind it he does not turn it: he has to be in front, or stand there)
         const near = Math.abs(him.x - w.x); if (him.grounded && !this.hangs && Math.abs(him.y - w.y) < 24 && near < (still ? GROUND.beside : GROUND.touch) && (s.does !== 'strays' || !q.begun || still || him.x > w.x)) { q.turn = dt; w.turn = dt; w.teeters = false; w.edge = 0; w.dir = him.x > w.x ? 1 : -1; this.shook = WALK.shake; this.say('bump', i, q.found ? 0 : 4); q.found = true; }
         return;
+      }
+      if (w.how === 'joins') { const u = Math.min(1, w.t / WALK.join), e = u * u * (3 - 2 * u), to = home.x + GROUND.heap * this.home; w.x = w.from.x + (to - w.from.x) * e; w.y = w.from.y + (home.y - w.from.y) * e - Math.sin(Math.PI * u) * 40; if (u >= 1) { w.how = 'home'; w.t = 0; w.y = home.y; this.say('home', i, this.home); } return; }
+      if (w === this.rolls) {
+        const z = gaps.find((k) => w.from.x > k.x0 && w.from.x < k.x1)!; this.rolling += dt; w.x = him.x; w.y = him.y; if (this.rolling < 0.15 || (!him.grounded && !this.hangs && this.rolling < 1.4)) return;
+        this.rolls = null; w.x = Math.min(him.x - 6, z.x0 - 8); w.y = z.y; w.how = 'walks'; w.t = 0; w.by = WALK.by; return;
       }
       if (w.how === 'hops') {
         const p = gaps.find((z) => w.from.x > z.x0 && w.from.x < z.x1)!, to = p.x0 - 8, u = Math.min(1, w.t / 0.3); w.x = w.from.x + (to - w.from.x) * u; w.y = w.from.y + (p.y - w.from.y) * u - Math.sin(Math.PI * u) * 20; if (u >= 1) { w.how = 'walks'; w.t = 0; w.y = p.y; w.by = WALK.by; } return;
@@ -99,9 +125,9 @@ if (w.dir < 0 && this.walkers.some((z) => z !== w && z.how === 'waits' && Math.a
       }
       const y = this.floor(x, w.y); if (y === undefined) { Object.assign(w, { how: 'falls', t: 0, vy: 0, from: { x, y: w.y } }); w.fell++; this.say('falls', i); return; }
       w.y += Math.max(-150 * dt, Math.min(150 * dt, y - w.y));
-      if (x < home.x + GROUND.heap * this.home && Math.abs(w.y - home.y) < 20) { w.how = 'home'; w.t = 0; w.x = x; this.say('home', i, this.home); }
+      if (x < home.x + GROUND.heap * this.home && Math.abs(w.y - home.y) < 20) { w.how = 'home'; w.t = 0; w.x = home.x + GROUND.heap * (this.home - 1); this.say('home', i, this.home); }
     });
-    if (this.found >= this.row.enough && him.grounded && !this.hangs && him.x < home.x + 230 && this.walkers.every((w, i) => !this.of[i].found || w.how === 'home')) this.came = true;
+    if (this.found >= this.row.enough && him.grounded && !this.hangs && him.x < home.x + GROUND.off - 60 && this.walkers.every((w, i) => !this.of[i].found || w.how === 'home')) this.came = true;
     return this.log.slice(n0);
   }
 }

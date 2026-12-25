@@ -21,7 +21,7 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].filter(([n]) =
   if (app) { await ctx.route(/script\.google\.com/, (q) => q.abort()); await page.addInitScript((easy) => { localStorage.setItem('sloth_difficulty', easy ? 'easy' : 'normal'); }, argv.includes('--easy')); await page.goto(`http://127.0.0.1:${app}/?lessons=off&layout=0`, { timeout: 90000 }); await page.waitForFunction(() => typeof window.__play === 'function', null, { timeout: 90000 }); await page.waitForTimeout(800); await page.evaluate(() => { window.__toy = { engine: () => (typeof window.__engine === 'function' ? window.__engine() : window.__engine ?? null) }; window.__play('8-70', 1); }); }
   else await page.goto(`http://127.0.0.1:${srv.address().port}/`); await page.waitForFunction(() => window.__toy?.engine()?.player && window.__toy.engine().pieces?.some((q) => q.kind === 'sleepwalk') && window.__toy.engine().gameTime > 0.2, null, { timeout: 60000 });
   if (!app && argv.includes('--easy')) { await page.tap('.ft-chip'); await page.waitForTimeout(150); await page.getByText('Normal', { exact: true }).tap(); await page.waitForTimeout(400); }
-  if (way) { await page.tap('.ft-chip'); await page.waitForTimeout(150); await page.getByText({ ground: 'The ground', meet: 'The meeting', bridge: 'The bridge alone', five: 'The tree with five', six: 'The tree with six', tree: 'The tree' }[way] ?? way, { exact: true }).tap(); await page.waitForTimeout(500); }
+  if (way) { await page.tap('.ft-chip'); await page.waitForTimeout(150); await page.getByText({ ground: 'The ground', meet: 'The meeting', bridge: 'The bridge alone', five: 'The tree with five', six: 'The tree with six', tree: 'The tree', level: 'Both together' }[way] ?? way, { exact: true }).tap(); await page.waitForTimeout(500); }
   const S = () => page.evaluate(() => { const e = window.__toy.engine(), p = e.player, s = e.pieces.find((q) => q.kind === 'sleepwalk'), r = s.run; return { t: r.t, x: p.x, y: p.y, vx: p.vx, g: p.grounded, hangs: r.hangs?.gap ?? null, walkers: r.walkers.map((w) => ({ ...w })), crossed: [...r.crossed], row: r.row, easy: r.easy, done: r.done }; });
   const cdp = await ctx.newCDPSession(page), tx = width * 0.4, ty = height * 0.82; let on = 0;
   const touch = (type, x = tx, y = ty) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y, id: 1 }] });
@@ -29,7 +29,7 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].filter(([n]) =
   const run = async (d) => { if (on === d) return; await lift(); await page.waitForTimeout(30); await touch('touchStart'); for (const k of [14, 34, 58, 72]) await touch('touchMove', tx + d * k); on = d; };
   const flick = async (d) => { await lift(); await page.waitForTimeout(30); await touch('touchStart'); for (const k of [1, 2, 3, 4, 5]) await touch('touchMove', tx + d * k * 13, ty - k * 15); on = d || 9; };
   const pull = async () => { if (on === 7) return; await lift(); await page.waitForTimeout(30); await touch('touchStart'); for (const k of [14, 34, 58, 72]) await touch('touchMove', tx, ty + k); on = 7; };
-  const hand = newHand(4, argv.includes("--five") ? "ground" : argv.includes('--never') ? false : argv.includes('--never-up') ? 'ground' : true), seen = []; let shot = 0, longest = 0, last = 0, act = { do: 'stand' }, next = act, due = 0, hung = false;
+  const hand = newHand(4, argv.includes('--never') ? false : argv.includes('--never-up') ? 'ground' : true, argv.includes('--five')), seen = []; let shot = 0, longest = 0, last = 0, act = { do: 'stand' }, next = act, due = 0, hung = false;
   for (const end = Date.now() + 200000; Date.now() < end; await page.waitForTimeout(16)) {
     const s = await S(), now = Date.now(); seen.push([now, s]); if (s.done) break;
     if (s.hangs !== null && !hung && act.do === 'run') { await lift(); act = next = { do: 'stand' }; } hung = s.hangs !== null;
@@ -44,8 +44,8 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].filter(([n]) =
     if (shots && s.t > shot * +opt('every', 1.25)) { await page.screenshot({ path: path.join(out, `${name}-${String(shot).padStart(3, '0')}.png`) }); shot++; }
   }
   await lift(); const s = await S(); await page.waitForTimeout(1300); await page.screenshot({ path: path.join(out, `${name}-end.png`) });
-  const log = await page.evaluate(() => window.__toy.engine().pieces.find((q) => q.kind === 'sleepwalk').run.log);
-  console.log(`${name}, hand ${late} s${argv.includes('--easy') ? ', Easy' : ''}: ${s.done ? 'HOME' : 'NOT DONE'} at ${s.t.toFixed(1)} s, ${log.filter((e) => e.what === 'falls').length} fell, ${log.filter((e) => e.what === 'takes').length} bridges, longest without a move ${longest.toFixed(1)} s`);
+  const whole = (await page.evaluate(() => window.__toy.engine().gameTime)) - 1.3, log = await page.evaluate(() => window.__toy.engine().pieces.find((q) => q.kind === 'sleepwalk').run.log);
+  console.log(`${name}, hand ${late} s${argv.includes('--easy') ? ', Easy' : ''}: ${s.done ? 'HOME' : 'NOT DONE'} at ${s.t.toFixed(1)} s, the whole round ${whole.toFixed(0)} s, ${log.filter((e) => e.what === 'falls').length} fell, ${log.filter((e) => e.what === 'takes').length} bridges, longest without a move ${longest.toFixed(1)} s`);
   console.log('  ', log.filter((e) => !['on', 'off'].includes(e.what)).map((e) => `${e.t.toFixed(1)} ${e.what}${e.who ?? ''}${e.n !== undefined ? `/${e.n}` : ''}`).join(', '));
 }));
 await browser.close(); srv.close();

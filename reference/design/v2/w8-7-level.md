@@ -20,6 +20,8 @@
 
 **Measured in gray since (6:30 PM, "The ground" in the toy, quick hand, real touches): parts 2 and 3 together 37 s with all seven, 26 s with only the five.** So the whole is about 2:01 with seven and 1:50 with five, as long as parts 1 and 4 are guesses.
 
+**Joined in gray (7:28 PM, "Both together" in the toy; my hand, real touches):** parts 2 to 5 and 7 as one round, 93 to 99 s with seven, 94 to 96 s with five. Not in it yet: the way in (1) and the higher meeting (6). At their door there are seven empty places from the start. Coming home Dot counts again, a word a head; with some places empty, "Five...?". Who stands still there has them lean on him, and a firefly on his nose. They go in as he goes on in under the tree, and look out of its two lowest doors, half and half. From the ground one flick under a gap takes him up a floor, as from bridge to bridge. Once he hangs in the tree he can no longer fetch a missing one himself; the fireflies bring those at the end.
+
 **An ordinary hand:** my slow hand needs up to a tenth more in the tree, on Easy a third more; I guess 2:20 to 2:50 in all, a real child longer.
 
 ## What is taught where

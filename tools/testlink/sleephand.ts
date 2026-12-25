@@ -9,7 +9,7 @@ export interface Look { t: number; x: number; y: number; vx: number; g: boolean;
 interface Job { gap?: number; x: number; y: number }
 const RUN = 285, UP = 0.95, DOWN = 0.5;
 
-export function hand(far = 5, /** false: it never stands in anybody's way; 'ground': only there */ may: boolean | 'ground' = true) {
+export function hand(far = 5, /** false: it never stands in anybody's way; 'ground': only there */ may: boolean | 'ground' = true, /** over the ground he leaves the hidden two */ five = false) {
   let job: Job | null = null, next = 0, seen = false; const fine = (q: Job, row: SleepRow): boolean => q.gap !== undefined || may === true || (may === 'ground' && Math.abs(q.y - row.gaps[0].y) < 20);
   /** how long from where he is to that job (s): a hop or a run on the same floor; to another, up or down the column of gaps he hangs in */
   const way = (s: Look, to: Job): number => {
@@ -39,20 +39,21 @@ export function hand(far = 5, /** false: it never stands in anybody's way; 'grou
     if (mine && (mine.t < 0.5 || !reach || mine.t < reach.t)) return here!;
     if (reach) return reach.job;
     // (nobody about to fall: a bunch on its pegs, or in its door: he is there before it: the one lowest down, and of two on one floor the nearer)
-    const naps = s.walkers.filter((w) => (w.how === 'climbs' && !s.walkers.some((m) => m.den === w.den && m.how !== 'home' && m.rung <= w.rung && m.how !== 'climbs')) || (w.how === 'in' && w.nap)).map((w) => { const l = w.ladder >= 0 && w.how === 'climbs' ? s.row.ladders![w.ladder] : null; return l ? place(s.row, l.x, l.y1, l.dir || -w.side) : place(s.row, w.x, w.y, w.dir); }).sort((p, q) => q.y - p.y || Math.abs(p.x - s.x) - Math.abs(q.x - s.x)); const nap = naps.find((q) => fine(q, s.row)); if (nap) return nap;
+    const naps = s.walkers.filter((w) => (w.how === 'climbs' && !s.walkers.some((m) => m.den === w.den && m.how !== 'home' && m.rung <= w.rung && m.how !== 'climbs')) || (w.how === 'in' && w.nap)).map((w) => { const l = w.ladder >= 0 && w.how === 'climbs' ? s.row.ladders![w.ladder] : null; return l ? place(s.row, l.x, l.y1, l.dir || -w.side) : place(s.row, w.x, w.y, w.dir); }).sort((p, q) => q.y - p.y || Math.abs(p.x - s.x) - Math.abs(q.x - s.x)); const nap = naps.find((q) => fine(q, s.row)), low = s.walkers.filter((w) => w.how === 'floats').sort((p, q) => q.back.y - p.back.y)[0]; /* (one on its leaf further down: first that one) */ if (nap && !(low && low.back.y > nap.y + 40)) return nap;
     const held = s.walkers.filter((w) => w.how === 'floats' || w.how === 'falls').sort((p, q) => q.back.y - p.back.y)[0]; if (held) { const q = place(s.row, held.back.x, held.back.y, held.back.dir); if (fine(q, s.row)) return q; }
     const L = s.row.last; if (L && s.walkers.every((w) => w.how === 'home')) return place(s.row, L.x, L.y, L.dir);
     // (nothing yet: where the lowest of them goes next, over him)
     return live[0]?.job ?? here ?? job ?? place(s.row, s.walkers[0].x, s.walkers[0].y, s.walkers[0].dir);
   };
-  /** over the ground: out, to one after another that he sees, and back, from gap to gap, the furthest first. `may` 'ground': he knows of the hidden two and leaves them */
+  /** over the ground: out, to one after another that he sees, and back, from gap to gap, the furthest first; and up into the tree */
   const land = (s: Look): Act => {
-    const G = s.row.ground!, gaps = s.row.gaps, lost = s.walkers.map((w, i) => { const own = G.strays[i], st = own.falls === undefined ? undefined : G.strays[own.falls]; return { w, s: st && w.how === 'lost' && Math.abs(w.x - st.x) <= st.r! + 2 ? st : own }; }).filter((q) => ((q.w.how === 'lost' && !q.w.turn) || (q.w.back.dir > 0 && (q.w.how === 'falls' || q.w.how === 'floats'))) && (may === true || !q.s.hidden)).sort((a, b) => a.w.x - b.w.x), dir = (x: number) => Math.sign(x - s.x);
+    const G = s.row.ground!, gaps = s.row.gaps, lost = s.walkers.map((w, i) => { const own = G.strays[i], st = own.falls === undefined ? undefined : G.strays[own.falls]; return { w, s: st && w.how === 'lost' && Math.abs(w.x - st.x) <= st.r! + 2 ? st : own }; }).filter((q) => ((q.w.how === 'lost' && !q.w.turn) || (q.w.back.dir > 0 && (q.w.how === 'falls' || q.w.how === 'floats'))) && (!five || !q.s.hidden)).sort((a, b) => a.w.x - b.w.x), dir = (x: number) => Math.sign(x - s.x);
     const on = s.hangs === null ? null : gaps[s.hangs], edge = (d: number) => gaps.some((g) => Math.abs(g.y - s.y) < 20 && (d > 0 ? g.x0 - s.x > 0 && g.x0 - s.x < 34 : s.x - g.x1 > 0 && s.x - g.x1 < 34));
     const go = (x: number): Act => { const d = dir(x); if (on) return { do: 'flick', dir: d }; if (!s.g) return { do: 'run', dir: d }; if (Math.abs(x - s.x) < 16) return { do: 'stand' }; return edge(d) ? { do: 'flick', dir: d } : { do: 'run', dir: d, stop: x }; };
-    if (lost.length) { const q = lost[0], up = q.w.y < s.y - 60; if (up) return Math.abs(q.w.x - 60 - s.x) > 34 ? go(q.w.x - 60) : { do: 'twice' }; if (s.y < q.w.y - 60) return { do: 'run', dir: 1 }; if (s.g && s.y < q.w.y - 40) return { do: 'run', dir: dir(q.w.x) || 1 }; /* (he has come up on to the stump) */ if (q.w.how !== 'lost' || (q.s.does === 'strays' && q.w.x < s.x)) return Math.abs(s.x - 2455) < 40 ? { do: 'stand' } : go(2455); /* (it comes to him) */ return go(q.s.does === 'strays' && q.w.x > s.x - 30 ? Math.min(Math.ceil((q.w.x + 40) / 60) * 60, 2470) : q.s.does === 'rounds' ? q.s.x : q.s.x - 14); }
+    if (lost.length) { const q = lost[0], up = q.w.y < s.y - 60; if (up) return Math.abs(q.w.x - 60 - s.x) > 34 ? go(q.w.x - 60) : { do: 'twice' }; if (s.y < q.w.y - 60) return { do: 'run', dir: 1 }; if (s.g && s.y < q.w.y - 40) return { do: 'run', dir: dir(q.w.x) || 1 }; /* (he has come up on to the stump) */ if (q.w.how !== 'lost' || (q.s.does === 'strays' && q.w.x < s.x)) return Math.abs(s.x - G.home.x - 2215) < 40 ? { do: 'stand' } : go(G.home.x + 2215); /* (it comes to him) */ return go(q.s.does === 'strays' && q.w.x > s.x - 30 ? Math.min(Math.ceil((q.w.x + 40) / 60) * 60, G.home.x + 2230) : q.s.does === 'rounds' ? q.s.x : q.s.x - 14); }
     // (home: the gap furthest out that somebody has still to come over)
     const out = s.walkers.filter((w) => w.how !== 'home' && w.how !== 'lost'), k = gaps.map((g, i) => ({ g, i })).filter(({ g }) => out.some((w) => w.x > g.x0 + (w.how === 'walks' ? 20 : 0))).sort((a, b) => b.g.x0 - a.g.x0)[0];
+    if (!k && G.up && !on) { const g = G.up.gaps[1], x = (g.x0 + g.x1) / 2; return Math.abs(s.x - x) > 30 ? go(x) : s.g && Math.abs(s.vx) < 60 ? { do: 'flick', dir: 0 } : { do: 'stand' }; }
     if (!k) return go(G.home.x + 190); if (s.hangs === k.i) return s.walkers.some((w) => w.how === 'walks' && w.nap) ? { do: 'flick', dir: -1 } : { do: 'stand' }; /* (one asleep on him: over with it) */ const mid = (k.g.x0 + k.g.x1) / 2, d = dir(mid);
     if (on) return s.walkers.some((w) => w.how === 'walks' && Math.abs(w.y - on.y) < 60 && w.x > on.x0 + 44 && w.x < on.x1) ? { do: 'stand' } : { do: 'flick', dir: d }; if (!s.g) return Math.abs(mid - s.x) < 40 ? { do: 'stand' } : { do: 'run', dir: d };
     return Math.abs(mid - s.x) > 150 && edge(d) ? { do: 'flick', dir: d } : { do: 'run', dir: d };
@@ -66,6 +67,8 @@ export function hand(far = 5, /** false: it never stands in anybody's way; 'grou
     if (s.hangs !== null) return J.gap === s.hangs ? { do: 'stand' } : up ? { do: 'flick', dir: Math.abs(J.x - s.x) > 60 ? Math.sign(J.x - s.x) : 0 } : down ? { do: 'down' } : { do: 'run', dir: Math.sign(J.x - s.x) };
     if (!s.g) return !up && !down && J.gap === undefined && Math.abs(J.x - px) > 40 ? { do: 'run', dir: Math.sign(J.x - s.x), stop: J.x } : { do: 'keep' };
     if (!up && !down) return J.gap === undefined ? (Math.abs(J.x - s.x) < 40 ? { do: 'stand' } : { do: 'run', dir: Math.sign(J.x - s.x), stop: J.x }) : { do: 'run', dir: Math.sign(J.x - s.x) };
+    // (on the ground, and needed above: under the gap over him, and up)
+    const T0 = s.row.tree, over = s.row.gaps.filter((g) => s.y - g.y > 40 && s.y - g.y < 200).map((g) => (g.x0 + g.x1) / 2).sort((p, q) => Math.abs(p - s.x) - Math.abs(q - s.x))[0]; if (T0 && up && over !== undefined && !s.row.gaps.some((g) => Math.abs(g.y - s.y) < 40 && g.x0 > T0.x0 && g.x1 < T0.x1)) return Math.abs(over - s.x) > 34 ? { do: 'run', dir: Math.sign(over - s.x), stop: over } : { do: 'flick', dir: 0 };
     // (another floor: into the gap nearest to it on this one; none here: a flick and another, up through the thin floor)
     if (near !== undefined) return { do: 'run', dir: Math.sign(near - s.x) };
     const T = s.row.tree; return T && (px < T.x0 + 60 || px > T.x1 - 60) ? { do: 'run', dir: Math.sign((T.x0 + T.x1) / 2 - px) } : { do: 'twice' };
