@@ -27,6 +27,6 @@ Same hash `4f18e0de01c5031ac10d04085fd8fa64632ff4c6`, `--toy w81p`, all by my ow
 - **Easy, sideways, start to door: about 3:10, 2 falls.** One at the lip before the long road (x 7310: I waited too long on the leaf), one off the last road (I jumped before the bird had opened the leaf). None on the tall stalk (4 there on Easy at `300f2d6ab3`).
 - One throw jumped a blink too early (the tall tree with the tied leaf, x about 6600): it cost nothing, he landed on the next tree. That find I have still not reached.
 - **The long bough, Normal, sideways:** first touch at about x 3107, past the old limit 3045. The shadow wakes, he looks back, the leaves fold; run off its left end, he is put back on it (x 2950). Picture 8.
-- **To look at:** at x 13046, at the edge of the last light and already lit by it, he stood 5 s and nothing happened (picture 9). It counts only within 46 px of x 13112 (`SUN.end.half`). At 13061 and 13072 it worked. The same happened in my first play at `300f2d6ab3`.
+- **To look at:** at x 13046, at the edge of the last light and already lit by it, he stood 5 s and nothing happened (picture 9). It counts only within 60 px of x 13112 (`sunPiece.ts:101`, `SUN.end.half` + 14); he stood 66 away. At 13061 and 13072 it worked. The same happened in my first play at `300f2d6ab3`.
 
 Not tried: sound, a phone, the long bough on Easy.
