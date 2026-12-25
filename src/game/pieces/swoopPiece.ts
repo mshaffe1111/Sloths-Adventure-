@@ -14,6 +14,7 @@ import { drawCanopy, RIG_OVER, SwoopRig } from '../swoopRig.ts';
 import { darkAt, drawFoot, drawGrowingLeaf, drawLaidLeaf, ENDS } from '../swoopEnds.ts';
 import { bedsOn, crestsOf, dipOf, leapFrom, newFlight, SLEEPER, SWOOP, swoopStep, treetopsOf, type Crest, type Flight, type SwoopEvent, type SwoopRow, type Treetops } from '../swoop.ts';
 import { shadowAt, shadowWay, type WayPoint } from '../swoopShadow.ts';
+import { kinOf, sleepersReady } from '../swoopSleepers.ts';
 import { drawBedLight, drawBigShadow, drawGap, drawHanging, drawOwnShadow, HANG, drawMistShadow, drawMistSleepers, drawMoonStone, drawSleeper, drawTreetops, drawWindow, sketchHills, sketchMoon, warmTreetops } from '../swoopArt.ts';
 
 /** any finger, anywhere: down or not */
@@ -120,7 +121,7 @@ export class SwoopPiece implements StagePiece {
     if (this.lungs.length) this.tops = { ...this.tops, lift: (x, y) => this.lungs.reduce((a, q) => Math.max(a, q.lift(x, y)), 0), drift: (x) => this.lungs.find((q) => q.over(x))?.drift ?? SWOOP.cruise, bare: (x, y) => !!bare?.(x, y) && !(this.f.lifted && this.backs >= HELPS.leaves) };
     this.masts = this.crests.flatMap((c) => (c.mast ? [{ x: c.x + c.mast[0], y: c.y - c.mast[1], foot: this.tops.at(c.x + c.mast[0]), found: NaN }] : []));
   }
-  settle() { if (!this.gray) warmTreetops(this.row); warmHeroRope(); }
+  settle() { if (!this.gray) { warmTreetops(this.row); sleepersReady(); } warmHeroRope(); }
   step(dt: number, host: PieceHost) {
     if (this.done) return;
     this.t = host.t;
@@ -319,7 +320,7 @@ export class SwoopPiece implements StagePiece {
       if (this.gray) sketchHills(ctx, this.tops, v, this.row.walk ? this.row.x - 260 : undefined); else drawTreetops(ctx, this.row, v);
       if (this.way) drawBedLight(ctx, last, this.call);
       for (const q of this.lungs) if (q.c.x > v.x - 300 && q.c.x < v.x + v.w + 300) drawBreath(ctx, q, host.t, this.gray);
-      for (const q of this.asleep) if (q.x > v.x - 60 && q.x < v.x + v.w + 60) { const w = host.t - q.woke; const small = q.crown === this.crests.length - 1 && last.small !== undefined && Math.abs(q.x - last.x - last.small) < 1; if (small) { ctx.save(); ctx.translate(q.x, q.y); ctx.scale(0.7, 0.7); ctx.translate(-q.x, -q.y); } drawSleeper(ctx, q.x, q.y, host.t - q.sat < 0.6 ? 0 : host.t, !(w >= 0 && w < AWAKE.stare + AWAKE.shut) ? -1 : w, w - AWAKE.stare, f.x, host.t - q.peeks < 1.3, Math.max(0, 1 - (host.t - q.sat) / 0.6) || 0); if (small) ctx.restore(); }
+      for (const q of this.asleep) if (q.x > v.x - 60 && q.x < v.x + v.w + 60) { const w = host.t - q.woke; const small = q.crown === this.crests.length - 1 && last.small !== undefined && Math.abs(q.x - last.x - last.small) < 1; const less = this.gray ? 0.7 : 0.86; if (small) { ctx.save(); ctx.translate(q.x, q.y); ctx.scale(less, less); ctx.translate(-q.x, -q.y); } drawSleeper(ctx, q.x, q.y, host.t - q.sat < 0.6 ? 0 : host.t, !(w >= 0 && w < AWAKE.stare + AWAKE.shut) ? -1 : w, w - AWAKE.stare, f.x, host.t - q.peeks < 1.3, Math.max(0, 1 - (host.t - q.sat) / 0.6) || 0, this.gray ? undefined : kinOf(q, this.asleep, last.x + (last.small ?? NaN))); if (small) ctx.restore(); }
       if (this.part === 'walks') drawGrowingLeaf(ctx, this.grows, this.crests[0].y, host.t);
       if (this.part === 'lays') { const q = this.smallest(); drawLaidLeaf(ctx, f.x + 17, f.y - 26, q.x, q.y, Math.min(1, (host.t - this.since) / ENDS.over), host.t); }
       // where he can come down, on the mist, while it lies under the picture
