@@ -101,14 +101,14 @@ export class NightTreePiece implements StagePiece {
       case 'through': case 'out': sound.playKnock(); break;
       case 'his': if (this.tree.r.next) { sound.playTreeClimb(); break; } sound.playExitChime(); host.moment?.(m.his); break;
       case 'bounce': sound.playKnock(); break;
-      case 'rock': sound.playTreeClimb(); break;
+      case 'rock': sound.playVineGrab(); break;
       case 'lulled': sound.playWhoosh(); host.moment?.(m.over); break;
       case 'turns': sound.playWhoosh(); break;
       case 'taken': sound.playKnock(); host.moment?.(m.full); break;
       case 'copies': sound.playWhoosh(); break;
       case 'flutter': sound.playWhoosh(); break;
       case 'eye': sound.playWhoosh(); host.moment?.(m.eye); break;
-      case 'woken': sound.playVineGrab(); host.moment?.(m.woken); break;
+      case 'woken': sound.playKnock(); host.moment?.(m.woken); break;
       case 'climbs': sound.playTreeClimb(); break;
     }
   }

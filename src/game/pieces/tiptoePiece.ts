@@ -25,7 +25,7 @@ export class TiptoePiece implements StagePiece {
     const p = host.player, r = this.run.row; if (this.caught) { Object.assign(p, { x: this.spot.x, y: this.spot.y, vx: 0, vy: 0, grounded: true }); return; }
     p.x = Math.max(r.x0 + 19, Math.min(r.x1 - 19, p.x)); const roof = tipY(r, this.run.at + 1) + TIP.thick + TIP.tall; if (p.y < roof) { p.y = roof; p.vy = Math.max(0, p.vy); }
   }
-  private tell(e: TipEvent) { switch (e.what) { case 'has': sound.playPuzzle('lift'); break; case 'eye': sound.playWhoosh(); break; case 'up': sound.playKnock(); break; case 'down': sound.playWhoosh(); break; case 'through': sound.playTreeClimb(); break; case 'gift': sound.playPuzzle('lift'); break; case 'home': sound.playExitChime(); break; case 'pat': case 'shut': break; } }
+  private tell(e: TipEvent) { switch (e.what) { case 'has': sound.playPuzzle('lift'); break; case 'eye': sound.playWhoosh(); break; case 'up': sound.playKnock(); break; case 'down': sound.playWhoosh(); break; case 'through': sound.playTreeClimb(); break; case 'home': sound.playExitChime(); break; case 'gift': case 'pat': case 'shut': break; } }
   /** seen, or in the way up: he stands, whatever his thumb does */
   holdsHim() { return this.run.held; }
   drawHero(ctx: CanvasRenderingContext2D, host: PieceHost) {
