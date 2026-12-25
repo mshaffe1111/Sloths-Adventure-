@@ -149,6 +149,13 @@ for (const s of ['normal', 'easy'] as const) {
     const e = q.r.e as unknown as { currentStage: { doorSays?: string }; popups?: unknown }, got: string[] = [], was = (q.r.e as unknown as { addFloatingText(...a: unknown[]): void }).addFloatingText; (q.r.e as unknown as { addFloatingText(...a: unknown[]): void }).addFloatingText = function (this: unknown, ...a: unknown[]) { got.push(`${a[0]} ${a[3]}`); return was.apply(this, a); };
     assert.equal(e.currentStage.doorSays, DOOR_SAYS); assert.ok(DOOR_SAYS.split(' ').length <= 8); q.W.kids.forEach((k) => { k.mode = 'home'; }); q.r.stand(WOOD_FULL_ROW.door.x + 40, F); q.until(() => got.length > 0, { right: true }, 8); assert.deepEqual(got.filter((t) => !/CHECKPOINT/.test(t)), [`${DOOR_SAYS} #fffbe8`]);
   }));
+  test(`${s}: the watch handed over: he stands still, and she is asleep on his head in under five seconds, and only then says the first word; who runs, hops or calls at once waits for nobody, and moves from the first moment; it never comes again`, () => {
+    const begin = (f: (q: ReturnType<typeof hand>) => void) => onWood(s, WOOD_FULL_TOY, f), said = (q: ReturnType<typeof hand>) => q.W.words.some((w) => w.text === FIRST);
+    begin((q) => { assert.ok(q.W.watch); let n = 0; while (q.W.watch && n++ < 300) { assert.ok(!said(q)); q.f(); } assert.ok(n / 30 < 5, `${n / 30}`); q.wait(1); assert.ok(said(q)); assert.equal(q.did('call') + q.did('word'), 0); q.to(700); q.to(184); q.wait(2); assert.equal(q.W.watch, null); });
+    for (const [name, p] of [['runs', { right: true }], ['hops', { jump: true, press: true }], ['calls', { punch: true }]] as const) begin((q) => { q.wait(0.4); const x = q.r.p.x; q.f(p); q.until(() => !q.W.watch, name === 'runs' ? p : {}, 2); assert.ok(!q.W.watch, name); if (name === 'runs') assert.ok(q.r.p.x > x + 30); q.wait(0.3); assert.equal(q.did('call'), name === 'calls' ? 1 : 0); });
+    // (from the first moment he runs exactly as he does where nobody hands anything over)
+    const run = (off: boolean) => { let x = 0; begin((q) => { if (off) q.W.watch = null; for (let i = 0; i < 45; i++) q.f({ right: true }); x = q.r.p.x; }); return x; }; assert.equal(run(false), run(true));
+  });
   test(`${s}: Dot says the first word, in her sleep, at most eight words, till he has called; and never again`, () => onWood(s, ONE, (q) => {
     const said = () => q.W.words.some((w) => w.text === FIRST); assert.ok(FIRST.split(/\s+/).length <= 8); q.wait(1); assert.ok(said()); q.wait(20); assert.ok(said()); assert.equal(q.did('word'), 0); q.to(400); assert.ok(said()); q.tap(); q.f(); assert.ok(!said()); q.wait(5); assert.ok(!said());
   }));

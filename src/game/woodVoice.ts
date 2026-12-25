@@ -35,6 +35,9 @@ export const MUMBLES = { hop: ['...mind the gap...', '...left. No. Left...', '..
 const WAIT = '...wait...';
 /** the first thing she says, in her sleep, till he has called once (a draft; nothing is drawn that shows the gesture: Matt, 10-26 and 10-29) */
 export const FIRST = '...tap... and they come...';
+/** THE WATCH HANDED OVER (level page, part 1; no word): Dot on the hollow's rim holds one eye open with a wing till `holds` (s), sees that he is awake till `sees`, walks up his arm till `walks`, turns round once on his head till `turns`,
+ *  is asleep, and only then sits down, by `sits`. Who runs, hops or calls before that waits for nobody: she is on his head asleep within `hurry` */
+export const WATCH = { holds: 1.9, sees: 2.5, walks: 3.7, turns: 4.2, sits: 4.6, hurry: 0.3, moves: 12 } as const;
 /** what she says in the quiet place (drafts): the second is for the child who remembers the leaves of 8-1; she never says who */
 const TRUE = ["...I'm not asleep...", '...held it open... all the way...'] as const;
 
@@ -62,6 +65,8 @@ export interface WoodRow {
   elder?: { x: number; y: number };
   /** low ways through something solid on the road: the little ones fit through, he does not */
   burrows?: ReadonlyArray<{ x0: number; x1: number; floor: number; high: number }>;
+  /** he opens his eyes here, in a hollow, and Dot hands the watch over */
+  wakes?: { x: number; floor: number };
   /** pillows of moss on the road: the littlest curls up on each, once */
   pillows?: readonly number[];
   /** the little door they go in at */
@@ -98,8 +103,10 @@ hang: { t: number; off: number; /** since anybody was called, or ran */ quiet: n
   private readonly dreamt = new Set<object>(); private dozed = 0; private dozeAt: object | null = null; private readonly lain = new Set<number>(); private readonly behind = new Set<Kid>(); private nest = 0; private floors: readonly Platform[] = [];
   /** taken so often, by each moth; and fallen off him under the bloom */
   readonly misses: number[]; fallen = 0; private readonly uttered = { hop: 0, drop: 0, dream: 0, ground: 0 };
-  private begun = false; private sunk = false; said = 0; calls = 0; caught = 0; private t = 0; private last = -9; private fell = 0; private stood = 0; private twice = false; /** a moth has just pushed him off: she sleeps through that fall */ private pushed = false;
+  /** the watch is being handed over: so long (s); and he would not wait, so long ago (s, -1 he does) */
+  watch: { t: number; hurry: number; x: number } | null = null; private slept = 0; private begun = false; private sunk = false; said = 0; calls = 0; caught = 0; private t = 0; private last = -9; private fell = 0; private stood = 0; private twice = false; /** a moth has just pushed him off: she sleeps through that fall */ private pushed = false;
   constructor(readonly row: WoodRow, readonly easy: boolean) {
+    if (row.wakes) this.watch = { t: 0, hurry: -1, x: row.wakes.x };
     this.elder = row.elder ? { ...row.elder, mode: 'sleeps', heard: 0, hm: 0, gone: 0, wings: 0 } : null; this.kids = row.kids.map((k) => ({ lean: false, legs: k.legs ?? 1, light: !!k.light, x: k.x, y: k.floor, face: -1, mode: 'sits', to: k.x, gone: 0, t: 0, leaf: 0, hm: 0, asleep: !!k.asleep, turns: 0, starts: 0, asked: 0, since: -1, trod: false, flat: 0, soft: 0, off: true, seen: k.later ? 0 : 9 }));
     this.moths = row.moths.map((m) => ({ row: m, x: m.x, y: m.floor, face: -1, at: 'home', t: 9, long: 0, from: [m.x, m.floor], to: [m.x, m.floor], kid: -1, shoves: 0, hit: -9, over: false, lay: 1 })); this.misses = this.moths.map(() => 0);
   }
@@ -187,7 +194,8 @@ hang: { t: number; off: number; /** since anybody was called, or ran */ quiet: n
     this.fell = him.grounded ? 0 : Math.max(him.vy, 0);
     // (up on such a place for the first time: a word in her sleep, unless she has just said one there)
     for (const d of this.row.dreams ?? []) { if (this.dreamt.has(d)) continue; const on = him.grounded && him.x > d.x0 && him.x < d.x1 && him.y < this.row.door.floor - 40, spoke = this.words.some((w) => w.dot && w.far > 0 && w.x > d.x0 && w.x < d.x1 && w.y < this.row.door.floor - 40); this.dozed = on ? this.dozed + dt : this.dozeAt === d ? 0 : this.dozed; if (on) this.dozeAt = d; if (spoke) { this.dreamt.add(d); this.dozed = 0; } else if (on && this.dozed > 0.35) { const said = this.speak(him.x, him.y, true, d.loud ? WOOD.hears.dot : WOOD.hears.him, d.loud ? 'hop' : 'dream'); if (said.length) { this.dreamt.add(d); this.dozed = 0; out.push(...said); } /* (he is just calling: then right after) */ } }
-    for (const w of this.words) { w.t += dt; if (w.along) { w.x = him.x; w.y = him.y; } } if (!this.calls && !this.begun && this.t > 0.6) { this.begun = true; this.words.push({ x: him.x, y: him.y, t: 0, dot: true, far: 0, text: FIRST, along: true, stays: 1e6, first: true }); } this.words = this.words.filter((w) => !(w.first && this.calls) && w.t < (w.stays ?? WOOD.word.stands));
+    for (const w of this.words) { w.t += dt; if (w.along) { w.x = him.x; w.y = him.y; } } { const V = this.watch; if (V) { V.t += dt; if (V.hurry >= 0) V.hurry += dt; else if (this.calls || !him.grounded || Math.abs(him.x - V.x) > WATCH.moves) V.hurry = 0; if (V.t >= WATCH.sits || V.hurry >= WATCH.hurry) { this.watch = null; this.slept = this.t; } } }
+    if (!this.calls && !this.begun && !this.watch && this.t > this.slept + 0.6) { this.begun = true; this.words.push({ x: him.x, y: him.y, t: 0, dot: true, far: 0, text: FIRST, along: true, stays: 1e6, first: true }); } this.words = this.words.filter((w) => !(w.first && this.calls) && w.t < (w.stays ?? WOOD.word.stands));
     this.bloom(dt, him, out); this.leaves(him, out); this.quiet(dt, him, out); this.old(dt, out);
     this.kids.forEach((k, i) => this.sleep(k, i, dt, him, out)); this.kids.forEach((k, i) => this.walk(k, i, dt, platforms, out)); this.moths.forEach((m, i) => this.fly(m, i, dt, him, out));
     return out;

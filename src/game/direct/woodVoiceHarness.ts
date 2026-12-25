@@ -82,6 +82,6 @@ export const WOOD_FULL = { from: 2790, by: 520, rest: { x0: 2850, x1: 3300, x: 3
 const on = (x: number) => (x >= WOOD_FULL.from ? x + WOOD_FULL.by : x), onAt = <T extends { x: number }>(q: T): T => ({ ...q, x: on(q.x) });
 export const WOOD_FULL_ROW: WoodRow = {
   ...WOOD_LAST_ROW, leaves: WOOD_LAST_ROW.leaves.map(onAt), moths: WOOD_LAST_ROW.moths.map(onAt), hollows: WOOD_LAST_ROW.hollows!.map(on), pillows: WOOD_LAST_ROW.pillows!.map(on), blooms: WOOD_LAST_ROW.blooms!.map((b) => ({ ...onAt(b), hole: [on(b.hole[0]), on(b.hole[1])] as const })),
-  door: onAt(WOOD_LAST_ROW.door), out: on(WOOD_LAST_ROW.out!), rest: WOOD_FULL.rest, elder: WOOD_FULL.elder,
+  door: onAt(WOOD_LAST_ROW.door), out: on(WOOD_LAST_ROW.out!), rest: WOOD_FULL.rest, elder: WOOD_FULL.elder, wakes: { x: WOOD_ONE.spawn, floor: F },
 };
 export const woodFullLayout = (s: Setting): DirectLayout => { const L = woodLastLayout(s), b = L.beats[0]; return { ...L, width: on(L.width), exit: onAt(L.exit), beats: [{ ...b, x1: on(b.x1), woodVoice: WOOD_FULL_ROW, flags: b.flags!.map(onAt), floors: b.floors!.map((f) => ({ ...f, x0: on(f.x0), x1: on(f.x1) })) }] }; };
