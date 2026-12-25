@@ -2,10 +2,10 @@
  * swoopSleepers — WHO SLEEPS ON THE TREETOPS, in paint (8-6; ENG-SWIM's drawSleeper, ART-W6's pictures): World 1's own squirrels put to sleep, mother and small ones, a leaf for a blanket, by moonlight
  * (reference/art/w8-sleepers/family.py on t-art-w6). The gray stand-ins are drawn until the picture is in.
  */
-import AT from '../assets/w8/sleepers.json' with { type: 'json' };
+import AT from '../assets/w8/flight-sleepers.json' with { type: 'json' };
 import { trackAtlas } from './atlasLoader.ts';
 
-const URL_ = new URL('../assets/w8/sleepers.webp', import.meta.url).href, PARTS = AT.parts as unknown as Record<string, readonly [number, number, number, number]>, HI = AT.hi;
+const URL_ = new URL('../assets/w8/flight-sleepers.webp', import.meta.url).href, PARTS = AT.parts as unknown as Record<string, readonly [number, number, number, number]>, HI = AT.hi;
 let pic: HTMLImageElement | null = null, asked = false;
 export function sleepersReady(): boolean {
   if (!asked && typeof Image !== 'undefined') { asked = true; const im = new Image(); trackAtlas(im, URL_, () => { pic = im; }, () => { asked = false; }, () => { pic = null; asked = false; }); }

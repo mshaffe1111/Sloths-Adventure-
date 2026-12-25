@@ -18,24 +18,37 @@ let arrived = 0;
 let made: Set<HTMLImageElement> | null = null, plain: typeof Image | null = null, waits = false;
 /** what of PICTURES_MS this stage's start has left */
 let left = PICTURES_MS;
+/** told once, when what the stage opens with is in (or given up): the line is free for its music (App.tsx, audio/line.ts) */
+let told: (() => void) | null = null;
+const tell = () => { const f = told; told = null; f?.(); };
 /** the card is up for pictures only (ScreenVeil.tsx: its own limit waits with it): from the first wait of a start till the stage opens, for between its waits it bakes what came, and a card that opened
  *  there showed a picture that did not answer his thumb (REL-52) */
 export const waitsForPictures = (): boolean => waits;
 
 /** a stage is about to be built: note every picture made from here on, until what this gives back is called (it opens; a later stage's watch is not ended by an earlier one's) */
 export function watchPictures(): () => void {
+  tell();
   const mine = (made = new Set<HTMLImageElement>());
-  forgetFails(); left = PICTURES_MS; waits = false;
+  forgetFails(); left = PICTURES_MS; waits = false; arrived = 0;
   if (!plain && typeof Image !== 'undefined') {
     const Plain = (plain = Image);
     globalThis.Image = class extends Plain { constructor(w?: number, h?: number) { super(w, h); made?.add(this); } };
   }
   return () => {
     if (made !== mine) return;
+    tell();
     if (plain) globalThis.Image = plain;
     plain = made = null; waits = false;
   };
 }
+/** what comes between that wait and the last one: the first view's forest (stageReady.ts FOREST_MS), and 3 s of building the level: the whole stays the card's 32 s */
+const FIRST_VIEW = 7000;
+/** the files it opens with are being fetched in their order (nextFiles.ts openFirst): the card waits for them too, and what that took is off the limit */
+export function cardWaits(): (ms: number) => void { waits = true; return (ms) => { left = Math.max(1500, left - ms - FIRST_VIEW); if (ms < 500) waits = false; }; }
+/** call this once, when what the start now watched opens with is in, given up, or no longer watched */
+export function whenPicturesIn(f: () => void): void { tell(); told = f; }
+/** how much of what this start has asked for is in, 0 to 1 (the title card's ring, ScreenVeil.tsx) */
+export const openingShare = (): number | null => { const late = picturesLate(); return made && arrived + late > 0 ? arrived / (arrived + late) : null; };
 /** are pictures still on their way: how many, by both counts (a sheet is a plain picture too), 0 when none is */
 export function picturesLate(): number {
   let n = 0;
@@ -49,7 +62,7 @@ export function picturesLate(): number {
  * taken off what a second call may wait: one wait for one start; and there is no second on a line that has just been given up.
  */
 export async function picturesIn(frame: () => void, live: () => boolean, ms = left, now: () => number = () => performance.now(), sleep: (ms: number) => Promise<void> = (t) => new Promise((r) => { setTimeout(r, t); })): Promise<boolean> {
-  if (!picturesLate()) return true;
+  if (!picturesLate()) { tell(); return true; }
   const from = now(), until = from + ms;
   let again = now() + 1000, had = arrived, came = from;
   try {
@@ -70,5 +83,5 @@ export async function picturesIn(frame: () => void, live: () => boolean, ms = le
       frame();
       if (!picturesLate()) return true;
     }
-  } finally { left = Math.max(0, left - (now() - from)); }
+  } finally { left = Math.max(0, left - (now() - from)); tell(); }
 }

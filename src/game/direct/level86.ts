@@ -13,9 +13,7 @@
  *
  * The flight's rows are swoopHarness.ts's (swoop.ts, pieces/swoopPiece.ts); Easy is the same flight with warm air out of every valley.
  */
-import type { DirectLayout, Setting } from './lay.ts';
+import type { DirectLevel } from './lay.ts';
 import { swoopToyLayout } from './swoopHarness.ts';
 
-export function level86Layout(s: Setting): DirectLayout {
-  return swoopToyLayout(s, 'painted');
-}
+export const LEVEL_86: DirectLevel = { id: '8-6', layouts: [{ normal: swoopToyLayout('normal', 'painted'), easy: swoopToyLayout('easy', 'painted') }] };

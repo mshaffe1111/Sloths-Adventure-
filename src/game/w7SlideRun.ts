@@ -6,7 +6,7 @@
  * engine's, through `SlideHost`.
  */
 import { SlideSim, type SlideStage } from './w7Slide.ts';
-import { drawCrumble, drawFall, drawHallLight, drawSlide, prewarmSlide, warmSlide } from './w7SlideArt.ts';
+import { drawCrumble, drawFall, drawHallLight, drawSlide, dropRush, prewarmSlide, warmSlide } from './w7SlideArt.ts';
 import type { InputState } from './types.ts';
 import { sound } from './audio.ts';
 import { FONT_UI } from './fonts.ts';
@@ -57,6 +57,13 @@ export class SlideRun {
 
   get sliding() {
     return this.phase === 'slide';
+  }
+
+  /** (ENG-LIGHT) the next of the flume's eight warm drawings, under the title card (stageReady.ts, with a breath between two, so the card never stands still for all of them): they were made in his
+   *  first second on the floor. False: there is none left, or its pictures are not in yet and overlay() makes the rest as ever */
+  settleNext(W: number, H: number, dpr: number): boolean {
+    if (this.warmed >= 8 || !prewarmSlide(this.sim, W, H, dpr, this.warmed)) return false;
+    return ++this.warmed < 8;
   }
 
   /** a line of his, in the bubble (World 7: his own voice) */
@@ -156,6 +163,7 @@ export class SlideRun {
         this.phase = 'out';
         this.host.comeOut(this.st.outAt.x, this.st.outAt.y);
         sound.playLevelStart();
+        dropRush();
         this.cameOut();
       }
     }
@@ -167,8 +175,8 @@ export class SlideRun {
   }
 
   /** the slide's picture (css px; the engine has set the scale) */
-  draw(ctx: CanvasRenderingContext2D, W: number, H: number, dpr: number) {
-    drawSlide(ctx, this.sim, W, H, dpr, this.say);
+  draw(ctx: CanvasRenderingContext2D, W: number, H: number, dpr: number, stands = false) {
+    drawSlide(ctx, this.sim, W, H, dpr, this.say, stands);
   }
 
   /**

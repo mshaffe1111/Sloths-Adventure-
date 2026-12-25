@@ -175,15 +175,15 @@ export const STAGE_PLAN: Record<number, StageSpec[]> = {
   7: [
     // (World 7 is direct levels: direct/world7.ts. Nothing is counted in it; what they were played with as toys, 12-24)
     // (7-1's door is back over the climb)
-    { ...S('sprint', 'The Open Door', 'The temple door stands open. Go in.'), travel: 'up' },
+    { ...S('sprint', 'The Open Door', 'The temple door stands open. Go in.'), travel: 'up', end: 'the temple door stands open. Go\u00a0in.' },
     S('ascent', W7_NAMES.two, "Climb the old wall. Don't get comfortable."),
-    S('sprint', 'The Hollow Crowns', 'Give everybody back their chair.'),
+    { ...S('sprint', 'The Hollow Crowns', 'Give everybody back their chair.'), end: 'give everybody back\u00a0their\u00a0chair' },
     // (it goes down first: the card does not tell the joke before the floor does)
-    { ...S('sprint', 'The Way Up', 'Climb up through the temple. Nobody here will tell you the way.'), travel: 'down' },
-    S('sprint', 'Stone Sentries', 'Find out who is awake.'),
+    { ...S('sprint', 'The Way Up', 'Climb up through the temple. Nobody here will tell you the way.'), travel: 'down', end: 'find the way\u00a0up' },
+    { ...S('sprint', 'Stone Sentries', 'Find out who is awake.'), end: 'find out who is\u00a0awake' },
     { ...S('sprint', 'Falling Floors', 'Dig your way down. The floors are old.'), end: 'dig your own way\u00a0down' },
     // (the Thorn Gate stands in it: secret.ts, Beat.thornGate)
-    S('sprint', W7_NAMES.seven, 'Somebody small is a long way from home.'),
+    { ...S('sprint', W7_NAMES.seven, 'Somebody small is a long way from home.'), end: 'somebody small is a\u00a0long way from\u00a0home' },
     S('ascent', W7_NAMES.eight, 'Climb the tower. He takes the other side.'),
     { ...S('sprint', "The Golem's Hall", 'Get all four of you through the hall.'), travel: 'stay', end: 'all four through the\u00a0hall' },
   ],
