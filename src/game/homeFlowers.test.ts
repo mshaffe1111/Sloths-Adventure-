@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { aheadOf, backTo, breathOf, dirOf, flight, headOf, jarOf, lose, HOME, type Hero, type HomeEvent, type HomeRow, homeFaults, type HomeRun, lightAt, newHome, sitOf, stepHome } from './homeFlowers.ts';
+import { aheadOf, backTo, COLD, breathOf, dirOf, flight, headOf, jarOf, lose, HOME, type Hero, type HomeEvent, type HomeRow, homeFaults, longer, type HomeRun, lightAt, newHome, sitOf, stepHome } from './homeFlowers.ts';
 import { homeFlowersLayout } from './direct/homeFlowersHarness.ts';
 
 const DT = 1 / 30, ROW: HomeRow = { id: 't', door: { x: 0, floor: 0 }, bed: { x: 2000, floor: 0 }, flowers: [{ x: 500, floor: 0, kind: 'low', road: [{ x: 380, floor: -290, under: 0 }, { x: 240, floor: -290, under: 0 }], down: { x: 60, floor: 0 } }, { x: 750, floor: 0, kind: 'high' }, { x: 1200, floor: 0, kind: 'old' }, { x: 1600, floor: 0, kind: 'low', road: [{ x: 1450, floor: -290, under: 0 }], down: { x: 1300, floor: 0 } }] };
@@ -82,7 +82,7 @@ test('the level: by the gate`s lamp nothing nods off; a cold flower takes one li
   const r: HomeRow = { ...ROW, lamp: 200, flowers: ROW.flowers.map((f, i) => (i === 1 ? { ...f, cold: true as const } : f)) }, s = newHome(r), d = dirOf(r), f = r.flowers[1], go = (x: number, y: number, t: number, grounded = true) => steps(r, s, { x, y, grounded }, t);
   assert.equal(s.taken[1], true, 'it stands shut'); go(r.door.x + d * 190, r.door.floor, 5); assert.equal(s.phase, 'before'); go(r.door.x + d * 210, r.door.floor, 0.1); assert.equal(s.phase, 'out');
   // (the sleepiest: one that has nodded off already, and none of those awake)
-  go(f.x - d * 200, f.floor, HOME.nods * 2.2); const awake = s.awake; assert.equal(awake, HOME.lights - 2);
+  go(f.x - d * (COLD.from + 40), f.floor, HOME.nods * 2.2); go(f.x - d * 300, f.floor, 5); const awake = s.awake; assert.equal(awake, HOME.lights - 2);
   s.stood = f.floor; assert.ok(go(f.x, headOf(f).floor + HOME.chest, 0.04, false).includes('gives')); assert.equal(s.awake, awake); assert.equal(s.taken[1], false); assert.deepEqual(s.given, [1]); assert.equal(jarOf(r, s), HOME.lights - 1);
   assert.ok(!go(f.x, headOf(f).floor + HOME.chest, 0.2, false).some((e) => e === 'gives' || e === 'wakes'), 'what he gave he does not take back');
 });
@@ -93,4 +93,16 @@ test('the level: past the quiet place the dark half begins, once; set down in th
   const i = r.flowers.findIndex((f) => f.find), f = r.flowers[i], end = (took: number[]) => aheadOf(r, { lift: i, pad: f.road!.length - 1, taken: s.taken, took: r.flowers.map((_, n) => took.includes(n)) }).to;
   assert.equal(end([]), f.find!.to); assert.equal(end([f.find!.left[1]]), f.down); assert.ok(f.down!.floor - f.find!.to.floor > 280, 'no jump reaches it');
   assert.equal(r.flowers.filter((p) => p.road).reduce((a, p) => a + p.road!.length + p.road!.filter((z) => z.twice).length, 0), 19, 'nineteen beats home');
+});
+test('W8-PITCH-2`s finds: no dark under a flower that shines; the dead end`s trunk itself turns him round; who goes out again is not thrown home', () => {
+  const s = newHome(ROW); steps(ROW, s, at(80), 0.1); s.awake = 0;
+  assert.ok(!steps(ROW, s, at(ROW.flowers[2].x + 60), 6).includes('dark')); assert.ok(steps(ROW, s, at(935), 6).includes('dark'));
+  const [r] = homeFlowersLayout('level').beats[0].homeFlowers!, d = dirOf(r), t = newHome(r), stand = (x: number, vx = 0): Hero => ({ x, y: r.bed.floor, grounded: true, vx });
+  steps(r, t, stand(r.door.x + d * (r.lamp! + 20)), 0.1); assert.ok(!steps(r, t, stand(r.bed.x), 0.1).includes('turns')); assert.ok(steps(r, t, stand(r.bed.x + d * 40), 0.1).includes('turns')); assert.equal(t.taken.at(-1), false);
+  const i = r.flowers.findIndex((f) => f.road); assert.ok(!steps(r, t, stand(r.flowers[i].x, d * 200), 0.1).includes('lifts')); assert.ok(steps(r, t, stand(r.flowers[i].x, -d * 200), 0.1).includes('lifts'));
+});
+test('nobody loses much more than three at one place without help: from the third on the light there lasts half a second longer each time, up to double; at the next light it is as ever', () => {
+  const s = newHome(ROW); steps(ROW, s, at(80), 0.1); const got: number[] = [], whole = HOME.lights * HOME.nods + HOME.out;
+  for (let k = 0; k < 40; k++) { got.push(longer(s, whole)); lose(ROW, s, true, () => {}); }
+  assert.deepEqual(got.slice(0, 6), [0, 0, 0, 0.5, 1, 1.5]); assert.equal(got.at(-1), whole); s.last = 1; assert.equal(longer(s, whole), 0);
 });
