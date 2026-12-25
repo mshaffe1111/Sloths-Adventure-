@@ -11,6 +11,7 @@ WHAT = {
     'open': ('the moonflower open, a light warm in its throat', 'decor near', 'n'), 'front': ('its two front petals alone, laid over his lap as he sits in it', 'decor near', 'n'), 'double': ('the orange petals behind a double one, which throws him twice', 'decor near', 'n'),
     'shut': ('its bud hung head down, dusky: one whose light he took', 'decor near', 'n'), 'cold': ('its bud hung head down, pale blue: a cold one, which wants a light', 'decor near', 'n'), 'leaf': ("a leaf at a stalk's foot", 'decor near', 'n'),
     'jar': ('his jar, empty: its lights are drawn alive', 'decor near', 'y'), 'moth': ('the first moth, in the last picture', 'decor near', 'n'), 'foot': ("the great trunk's foot and roots", 'decor mid', 'n'), 'wood': ('its wood, to go on up for ever', 'decor mid', 'n'),
+    'afar': ('the same tree far off, its trunk going down behind the wood', 'backdrop', 'n'),
     'tuft': ('a clump of leaves on the end of a trunk he climbs', 'decor mid', 'n'), 'crown': ("the tree's crown, where the lights go to bed", 'decor mid', 'n'), 'gate': ("World 8's gate, tied shut", 'decor mid', 'y'), 'gateOpen': ("World 8's gate, open", 'decor mid', 'y')}
 rows = []
 for n, (_, _, w, h, _, _, gw, gh) in json.load(open('src/assets/w8/home.json')).items():

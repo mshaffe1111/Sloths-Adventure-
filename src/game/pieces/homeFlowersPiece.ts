@@ -30,11 +30,13 @@ const LOOK = { after: 0.5, go: 5.5, back: 1.8, home: 9.5 } as const;
 const LIFT = 'Lift your thumb. Then push again.';
 /** the gate: at the end it opens, and the first moth goes by (s) */
 const GATE = { opens: 0.9, moth: 2.4 } as const;
+/** the dark is painted at this much of the picture's size */
+const DARK = 0.5;
 /** so long a flower he took tries to lift its head (s) */
 const TRIES = 1.3;
 export class HomeFlowersPiece implements StagePiece {
   readonly kind = 'homeFlowers';
-  readonly layers: readonly PieceLayer[] = ['back', 'world', 'front'];
+  readonly layers: readonly PieceLayer[] = ['far', 'back', 'world', 'front'];
   readonly rows: readonly HomeRow[];
   readonly runs: HomeRun[];
   /** what happened and when: the hands' and the page's log */
@@ -142,7 +144,7 @@ export class HomeFlowersPiece implements StagePiece {
     }
     // (each light that goes up to bed has its note)
     if (r.foot && s.phase === 'bed') { const n = (t: number) => Math.floor((t / bedOf(r)) * 7.5); if (n(s.bedT) !== n(s.bedT - dt) && n(s.bedT) < 6) sound.playRoadStep(TUNE[5 - n(s.bedT)]); }
-    this.glows(dt); this.grounds(dt, p.x); this.walks(dt, host); this.flies(dt, p); this.looksAhead(dt, host);
+    this.glows(dt); this.grounds(dt, p.x); this.walks(dt, host); this.flies(dt, p); this.looksAhead(dt, host); this.sees(dt, p);
     // (THE GREAT FLOWER HE WAKES ON looks as if it threw him, and so it does: a hop off it is a high soft one, towards home)
     const great = r.dark && s.phase === 'before' ? r.bed : s.phase === 'home' && !s.deep && s.lift < 0 ? r.quiet : undefined;
     if (great) { if (p.grounded) this.sprung = false; else if (!this.sprung && p.vy < -200 && Math.abs(p.x - great.x) < 90) { this.sprung = true; host.toss?.(GREAT.up, -dirOf(r) * GREAT.along); sound.playBounce(); chord(7, 12); } }
@@ -244,6 +246,7 @@ export class HomeFlowersPiece implements StagePiece {
   ends(): boolean { return this.runs.at(-1)!.phase === 'done' && this.after > BREATH + (this.rows[0].lamp ? GATE.opens + GATE.moth : 0.9); }
 
   draw(ctx: G, layer: PieceLayer, host: PieceHost) {
+    if (layer === 'far') { this.drawAfar(ctx, host); return; }
     if (layer === 'back') { this.drawBehind(ctx, host); return; }
     if (layer === 'world') { this.drawRoad(ctx, host); return; }
     this.drawDark(ctx, host);
@@ -264,6 +267,23 @@ export class HomeFlowersPiece implements StagePiece {
   }
   /** the head he sits in, for its two front petals over his lap */
   private readonly seat = { on: false, x: 0, y: 0, kx: 1, ky: 1 };
+  /** THE GREAT TREE FROM AFAR, once, on the wide bough half way there: a dark crown over all the others, with lights in it: where the lights go home to, seen before he stands in it. The dark opens on it as he comes
+   *  and shuts again behind him; it is far off, so it stays before him, and never slides by. `seen`: how far the dark is open there (0..1) */
+  private seen = 0;
+  private sees(dt: number, p: { x: number }) { const r = this.row, on = !!r.afar && this.run.phase === 'out' && Math.abs(p.x - r.afar.x) < 320; this.seen = Math.max(0, Math.min(1, this.seen + (on ? dt / 0.9 : -dt / 1.1))); }
+  /** where it stands in the picture (px of the view, from its corner), and how large */
+  private afarAt(host: PieceHost): { x: number; y: number; k: number } {
+    const v = host.view, wide = v.w > v.h, d = dirOf(this.row);
+    return { x: v.w * (0.5 + d * (wide ? 0.21 : 0.17)) + (this.row.afar!.x - host.player.x) * 0.05, y: v.h * (wide ? 0.25 : 0.21), k: wide ? 1.12 : 1 };
+  }
+  private drawAfar(ctx: G, host: PieceHost) {
+    if (this.seen <= 0 || !this.row.afar || !HOME_ART.load()) return;
+    const { x, y, k } = this.afarAt(host);
+    // (a paler sky behind it, so that it stands there dark)
+    soft(ctx, '#7f9be6', x, y - 6 * k, 230 * k, 0.5 * this.seen);
+    ctx.globalAlpha = this.seen; HOME_ART.put(ctx, 'afar', x, y, k); ctx.globalAlpha = 1;
+    for (const [i, [u, w]] of [[-78, 2], [-44, -38], [-8, -66], [18, -14], [52, -44], [84, 6]].entries()) { const a = this.seen * (0.72 + 0.28 * Math.sin(host.t * 1.7 + i * 2.1)), q = x + (u + Math.sin(host.t * 0.7 + i) * 3) * k, z = y + (w + Math.cos(host.t * 0.9 + i * 1.7) * 3) * k; soft(ctx, '#ffd873', q, z, 17, 0.8 * a); soft(ctx, '#fff3c4', q, z, 4.5, a); }
+  }
   /** behind the boughs: the trunk at each road's end, the tree's crown, the gate; and leaves on the end of every trunk he climbs */
   private drawBehind(ctx: G, host: PieceHost) {
     if (!HOME_ART.load()) return;
@@ -413,11 +433,13 @@ export class HomeFlowersPiece implements StagePiece {
     const v = host.view, p = host.player, r = this.row, s = this.run, W = Math.ceil(v.w) + 4, H = Math.ceil(v.h) + 4, x0 = v.x - 2, y0 = v.y - 2;
     if (typeof document === 'undefined') return;
     const c = (this.cover ??= document.createElement('canvas'));
-    if (c.width !== W || c.height !== H) { c.width = W; c.height = H; }
+    // (all of it is soft: at half the size it is the same to the eye, and a quarter of the work, the dearest thing in the frame)
+    const w2 = Math.ceil(W * DARK), h2 = Math.ceil(H * DARK);
+    if (c.width !== w2 || c.height !== h2) { c.width = w2; c.height = h2; }
     const g = c.getContext('2d');
     if (!g) return;
     const night = r.dark ? (s.phase === 'before' ? 0.85 : s.phase === 'done' ? 0.5 : 0.93) : s.phase === 'before' ? 0.55 : s.phase === 'done' ? 0.5 : 0.9 + (Number.isNaN(s.shutT) ? 0 : 0.1 * (s.shutT / HOME.shuts));
-    g.globalCompositeOperation = 'copy'; g.fillStyle = `rgba(10, 12, 30, ${night})`; g.fillRect(0, 0, W, H);
+    g.setTransform(DARK, 0, 0, DARK, 0, 0); g.globalCompositeOperation = 'copy'; g.fillStyle = `rgba(10, 12, 30, ${night})`; g.fillRect(0, 0, W, H);
     g.globalCompositeOperation = 'destination-out';
     const at = (x: number, y: number, rad: number, a: number) => { if (rad > 0 && x + rad >= x0 && x - rad <= x0 + W && y + rad >= y0 && y - rad <= y0 + H) hole(g, x - x0, y - y0, rad, a); };
     at(p.x, p.y - 36, this.ring(p), 1);
@@ -437,12 +459,13 @@ export class HomeFlowersPiece implements StagePiece {
     // (a cold one is seen, shut, in his own light and a little of its own)
     if (s.phase === 'out') r.flowers.forEach((f, i) => { if (f.cold && s.taken[i]) at(f.x, headOf(f).floor + 40, 230, 0.9); });
     for (const q of this.seeds) if (q.t > 0) at(q.x, q.y - 26 * q.big, 105 * q.big, this.wakes(q.t));
+    if (this.seen > 0 && r.afar) { const q = this.afarAt(host); at(v.x + q.x, v.y + q.y + 10, 270 * q.k, 0.96 * this.seen * this.seen * (3 - 2 * this.seen)); }
     const gr = this.ground;
     if (gr.k > 0) { at(gr.x, gr.floor - 20, 210, gr.k); at(gr.x, gr.floor + 10, 150, gr.k); }
     // (every ledge is seen in the dark, its wood too: a leap may be hard, never blind)
     for (const q of this.ledges(host, x0, W)) { g.globalAlpha = 0.5 * q.k; g.fillRect(q.x - x0 + 3, q.y - y0 - 1, q.w - 6, 16); g.globalAlpha = 0.28 * q.k; g.fillRect(q.x - x0, q.y - y0 - 4, q.w, 24); }
     g.globalAlpha = 1;
-    ctx.drawImage(c, x0, y0);
+    ctx.drawImage(c, x0, y0, w2 / DARK, h2 / DARK);
     if (this.seat.on) { const q = this.seat; ctx.save(); ctx.translate(q.x, q.y); ctx.scale(q.kx, q.ky); HOME_ART.put(ctx, 'front', 0, 0); ctx.restore(); }
     // (the brightest thing in the picture at that moment: the bough under him, warm, end to end)
     if (gr.k > 0) for (const q of host.platforms) if (!q.broken && q.type === 'solid' && Math.abs(q.y - gr.floor) < 4 && gr.x >= q.x && gr.x <= q.x + q.width) {

@@ -5,8 +5,8 @@
                                       and the level's sky, src/assets/backdrops/w8deep-sky.webp and -far.webp (World 6's night, its moon taken out)
 
 The flower is World 5's moonflower (w5moon/moonflower.webp): the open one without its stem, its light warm at the throat and its veins kept; the bud, hung head down, for one he took and,
-pale blue, for a cold one. `front` is its two front petals, laid over his lap. The crown is the firefly tree's (w8/lantern.webp), whose top the old picture cuts off flat: two of its own
-clumps of leaves are laid over the cut and two over its trunk. The trunk is World 8's kit's, its wood twice, once upside down, so that it meets itself without a seam.
+pale blue, for a cold one. `front` is its two front petals, laid over his lap. The crown is ART-W6's leafy domes, those without hanging moss (crowns.webp of 8-6, t-eng-swim f67a213e6; kept
+with their great tree seen from afar in reference/art/w8-home/leafy.webp), laid over each other and turned from the sea's green to night blue. The trunk is World 8's kit's, its wood twice, once upside down, so that it meets itself without a seam.
 """
 import json, os
 import numpy as np
@@ -59,33 +59,30 @@ K = rd('kits/w8.webp'); TOP = 8; tr = K.crop((142, TOP, 514, 604)); k = 290 / 37
 parts['foot'] = (tr, -145, -(604 - TOP) * k + 2, 290, (604 - TOP) * k)
 wood = tr.crop((0, 0, 372, 300)); two = Image.new('RGBA', (372, 600)); two.paste(wood, (0, 0)); two.paste(wood.transpose(Image.FLIP_TOP_BOTTOM), (0, 300))
 parts['wood'] = (two, -145, -600 * k, 290, 600 * k)
-C = L.crop((513, 0, 1107, 440)); 
-# (one clump of its leaves, along its own ink line, in the picture at twice its size)
-TUFT = [(72, 390), (105, 372), (112, 350), (150, 334), (195, 344), (215, 352), (235, 330), (275, 321), (315, 340), (328, 382), (345, 355), (375, 344), (397, 365), (402, 384), (440, 374), (482, 385), (490, 410), (472, 431), (500, 440), (509, 465),
-        (500, 491), (470, 498), (456, 494), (461, 520), (446, 538), (420, 538), (399, 529), (390, 551), (360, 558), (336, 551), (342, 580), (325, 606), (300, 616), (277, 613), (274, 645), (250, 671), (225, 676), (200, 666), (183, 645), (180, 627),
-        (165, 638), (145, 631), (131, 610), (132, 585), (145, 565), (155, 556), (110, 545), (75, 543), (40, 541), (15, 526), (2, 500), (4, 475), (20, 455), (55, 445), (75, 437), (45, 436), (26, 420), (27, 404), (60, 404)]
-tuft = poly(C, [(x / 2, y / 2) for x, y in TUFT], .6)
-def crisp(im, k):
-    """bigger by k, its ink about as fine as it was: drawn up, each line's soft rim given back to the leaf beside it, and sharpened a little"""
-    b = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS); al = np.asarray(b.getchannel('A')).astype(float); q = b.convert('RGB')
-    q = Image.blend(q, q.filter(ImageFilter.MaxFilter(3)), .6).filter(ImageFilter.UnsharpMask(1.6, 70, 2)).convert('RGBA')
-    q.putalpha(Image.fromarray(np.clip((al - 96) * 2.6 + 96, 0, 255).astype('uint8'))); return q
-crown = Image.new('RGBA', (660, 540)); ox, oy = 33, 78
-def lay(im, x, y, k, flip=False, dim=1.0):
-    b = im.crop(im.getbbox()); b = b.transpose(Image.FLIP_LEFT_RIGHT) if flip else b; b = b.resize((round(b.width * k), round(b.height * k)), Image.LANCZOS)
-    a = np.asarray(b).astype(float).copy(); a[..., :3] *= dim; b = Image.fromarray(np.clip(a, 0, 255).astype('uint8')); crown.alpha_composite(b, (round(ox + x - b.width / 2), round(oy + y - b.height / 2)))
-crown.alpha_composite(poly(C, [(0, 0), (594, 0), (594, 440), (400, 440), (400, 372), (210, 372), (210, 440), (0, 440)], 1), (ox, oy))
-# (over the flat cut, the back ones first; then over the trunk)
-for x, y, k, flip, dim in ((212, 30, .8, 0, .92), (396, 34, .84, 1, .92), (330, -8, .78, 1, 1.0), (262, 2, .86, 0, 1.06), (236, 372, .8, 1, .8), (372, 374, .82, 0, .84), (304, 398, .7, 1, .92)): lay(tuft, x, y, k, bool(flip), dim)
-tq = tuft.crop(tuft.getbbox()); parts['tuft'] = (crisp(tq, 1.1), -62, -46, 124, 124 * tq.height / tq.width)  # (on the end of each trunk he climbs)
-c0 = 1.42; parts['crown'] = (crisp(crown, 2.1), -330 * c0, -290 * c0, 660 * c0, 540 * c0)
+LEAFY, LAT = Image.open('reference/art/w8-home/leafy.webp').convert('RGBA'), json.load(open('reference/art/w8-home/leafy.json'))
+leafy = lambda n: LEAFY.crop((LAT[n][0], LAT[n][1], LAT[n][0] + LAT[n][2], LAT[n][1] + LAT[n][3]))
+def night(im, dim, mul=(.88, .88, 1.1)):
+    a = np.asarray(im).astype(float).copy(); a[..., :3] = np.clip(a[..., :3] * np.array(mul) * dim, 0, 255); return Image.fromarray(a.astype('uint8'))
+Z, CW, CH = 1.4, 940, 760; crown = Image.new('RGBA', (round(CW * Z), round(CH * Z)))
+def lay(n, x, y, k, flip, dim):
+    b = leafy(n); b = b.transpose(Image.FLIP_LEFT_RIGHT) if flip else b; b = night(b.resize((round(b.width * k * Z / 1.6), round(b.height * k * Z / 1.6)), Image.LANCZOS), dim)
+    crown.alpha_composite(b, (max(0, round(x * Z - b.width / 2)), max(0, round(y * Z - b.height / 2))))
+# (first the shade inside it, so that no sky shows between its boughs; then its domes from the back to the front, the high ones in the moon)
+for x, y, k in ((300, 250, 1.5), (640, 250, 1.5), (470, 340, 1.6), (240, 420, 1.5), (700, 420, 1.5), (470, 500, 1.6)): lay('mangrove', x, y, k, x > 470, .34)
+for n, x, y, k, flip, dim in (('ceiba', 470, 112, 1.2, 0, .98), ('fig', 262, 190, 1.08, 1, .88), ('ceiba', 688, 196, 1.12, 1, .88), ('mangrove', 476, 216, 1.12, 0, .96), ('ceiba', 188, 336, 1.06, 0, .8), ('fig', 752, 344, 1.06, 0, .8),
+                              ('mangrove', 336, 318, 1.06, 1, .86), ('mangrove', 616, 326, 1.08, 0, .84), ('fig', 214, 492, 1.1, 0, .68), ('ceiba', 736, 496, 1.1, 1, .68), ('mangrove', 480, 440, 1.1, 1, .72), ('mangrove', 352, 600, 1.0, 0, .58), ('mangrove', 600, 604, 1.0, 1, .58), ('bush', 476, 640, 1.2, 0, .54)): lay(n, x, y, k, flip, dim)
+tq = night(leafy('bush'), .8); parts['tuft'] = (tq, -56, -46, 112, 112 * tq.height / tq.width)  # (on the end of each trunk he climbs)
+parts['crown'] = (crown, -CW / 2, -372, CW, CH)
+# (the same tree from afar: its crown and the top of its trunk, which goes down behind the wood)
+af = np.asarray(night(leafy('afar'), .62, (.8, .86, 1.0))).astype(float).copy(); u = np.clip((np.arange(af.shape[0]) - 480) / 380, 0, 1)[:, None]; af[..., 3] *= 1 - u * u * (3 - 2 * u)
+parts['afar'] = (Image.fromarray(af.astype('uint8')), -130, -112, 260, 260 * af.shape[0] / af.shape[1])
 
 # the gate, shut and open
 G = rd('props/gates/w8.webp'); gw = 176; kg = gw / 487
 parts['gate'] = (G.crop((0, 0, 487, 552)), -gw / 2, -552 * kg + 4, gw, 552 * kg)
 parts['gateOpen'] = (G.crop((490, 0, 974, 566)), -gw / 2, -566 * kg + 8, gw, 566 * kg)
 
-SCALE = {'open': 3, 'front': 3, 'double': 3, 'shut': 3, 'cold': 3, 'leaf': 2.5, 'moth': 2.2, 'gate': 2.2, 'gateOpen': 2.2}
+SCALE = {'afar': 2.5, 'tuft': 2.2, 'open': 3, 'front': 3, 'double': 3, 'shut': 3, 'cold': 3, 'leaf': 2.5, 'moth': 2.2, 'gate': 2.2, 'gateOpen': 2.2}
 cut = {}
 for n, (im, x, y, w, h) in parts.items():
     if n in SCALE: im = im.resize((round(w * SCALE[n]), round(h * SCALE[n])), Image.LANCZOS)
