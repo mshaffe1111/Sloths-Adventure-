@@ -37,7 +37,7 @@ export const LIGHT_WAY = { edge: 760, waits: [-40, 128], bank: 560, gaps: [
   { lamps: [{ on: 230, up: 225, r: 118 }, { on: 550, up: 225, r: 122, dir: -1, after: true }], gap: 750, high: 100 }] } as const;
 /** HE THROWS THE LIGHT (a trial by itself; pieces/mothLightPiece.ts THROW): the jar hangs so far back from the edge and so high; she sulks so far back and so high over the bank: that high she passes over him. The first is
  *  wide open to a miss, the second higher */
-export const THROW_WAY = { edge: 900, bank: 700, gaps: [{ lamps: [{ on: 235, up: 265, r: 118, jar: [150, 60, 106], waits: [-310, 175] }], gap: 412, high: 138 }, { lamps: [{ on: 240, up: 270, r: 118, jar: [150, 60, 94], waits: [-310, 184] }], gap: 418, high: 138 },
+export const THROW_WAY = { edge: 900, bank: 700, gaps: [{ lamps: [{ on: 235, up: 265, r: 118, jar: [150, 60, 106], waits: [-310, 175] }], gap: 412, high: 138 }, { lamps: [{ on: 240, up: 270, r: 118, jar: [150, 60, 94], waits: [-275, 184] }], gap: 418, high: 138 },
   // (the third is a cliff, too high for his two hops: the hook hangs over HIS bank, she sulks up on the cliff, and comes down toward him, to the foot of the light)
   { lamps: [{ on: -186, up: 328, r: 122, foot: true, jar: [360, 60, 96], waits: [120, 330] }], gap: 0, high: 205 }] } as const;
 /** its two gaps and the log, from where its first bank ends (`edge`) on floor F; its last bank reaches to `end` */

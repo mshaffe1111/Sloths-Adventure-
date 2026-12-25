@@ -29,7 +29,7 @@ const leap = (g: number, at: number, wait: number, thumb: Pad, cap = 12, missed 
   }
   return { end: 'stands', over, out, sim, p, piece };
 };
-const good = (g: number, at: number, thumb: Pad, missed = 0) => { let n = 0; for (let w = 0.1; w < 2; w += DT) if (leap(g, at, w, thumb, 12, missed).end === 'with her') n++; return n * DT; };
+const good = (g: number, at: number, thumb: Pad, missed = 0, till = 2) => { let n = 0; for (let w = 0.1; w < till; w += DT) if (leap(g, at, w, thumb, 12, missed).end === 'with her') n++; return n * DT; };
 
 test('his flick throws the jar and no hop comes of it; it lights up over there, and she is on her way for 0.6 s and longer before she is over him', () => {
   for (const g of [0, 1]) for (const at of [130, 90, 50]) {
@@ -82,7 +82,8 @@ test('the third is a cliff: the hook is over his own bank, she sulks up there an
   for (const at of [280, 230, 186, 120]) { const t = good(2, at, {}); assert.ok(t >= 0.5, `${at} before the cliff: ${t.toFixed(2)} s`); }
 });
 test('nobody is told: after three misses, and once more after five, there is more time to leap and more time to let go', () => {
-  for (const g of [0, 1]) { const t = [0, 3, 5].map((m) => good(g, 90, {}, m)); assert.ok(t[1] > t[0] * 1.25 && t[2] > t[1] * 1.2, `throw ${g + 1}, to leap: ${t.map((q) => q.toFixed(2)).join(', ')} s`); }
+  for (const g of [0, 1]) { const t = [0, 3, 5].map((m) => good(g, 90, {}, m, 3)); // (her slowest pass ends at 2.6 s)
+    assert.ok(t[1] > t[0] * 1.25 && t[2] > t[1] * 1.2, `throw ${g + 1}, to leap: ${t.map((q) => q.toFixed(2)).join(', ')} s`); }
   const off = (missed: number) => {
     let n = 0;
     for (let deg = 60; deg < 260; deg += 10) {

@@ -17,7 +17,7 @@ export const MOTH_LIGHT = { pace: 330, round: 2.2, keeps: 1.2, hop: 330, again: 
 /** HE THROWS THE LIGHT (the lead, 12-24): a jar on a long string over his bank; walked into, he has it in his paws (from this near, px), and his flick throws it instead of a hop: it swings over to its hook (s), lights up,
  *  and she, sulking behind him, sees it (s later) and flies to it over his head, too high for him from the ground: only a leap as she passes takes him along (his hands close from this near, across and up or down, px).
  *  A miss: round the light so often without him, then it goes out, the jar swings back (s), and she comes back by herself */
-export const THROW = { takes: 40, flies: 0.5, sees: 0.32, across: 58, high: 62, rounds: 1.5, back: 0.7, /** nobody is told: after so many misses at one of them, and again after so many, she comes slower (times), his hands reach her from further off (px), and she flies round the light as much slower, at every lamp: more time to let go */ kind: { after: [3, 5], slower: 0.8, more: 22 } } as const;
+export const THROW = { takes: 40, flies: 0.5, sees: 0.32, /** her pace over his head to the light (px/s): seen 0.9 s before, in a picture where he is 45 px tall */ comes: 270, across: 58, high: 62, rounds: 1.5, back: 0.7, /** nobody is told: after so many misses at one of them, and again after so many, she comes slower (times), his hands reach her from further off (px), and she flies round the light as much slower, at every lamp: more time to let go */ kind: { after: [3, 5], slower: 0.8, more: 22 } } as const;
 const BOX = { x0: 0, y0: 0, x1: 0, y1: 0 };
 
 export class MothLightPiece implements StagePiece {
@@ -104,7 +104,7 @@ export class MothLightPiece implements StagePiece {
       if (d > 0.01) { m.vx = ((tx - m.x) / d) * MOTH_LIGHT.after; m.x += ((tx - m.x) / d) * by; m.y += ((ty - m.y) / d) * by; }
     } else if (Number.isNaN(this.a)) {
       // (to the circle's near side, where she can turn into it)
-      const dir = L.dir ?? 1, a0 = L.foot ? Math.PI / 2 : Math.PI, pace = L.jar && !this.has ? MOTH_LIGHT.pace * THROW.kind.slower ** this.eased : MOTH_LIGHT.pace, tx = L.x + Math.cos(a0) * L.r, ty = L.y + Math.sin(a0) * L.r, d = Math.hypot(tx - m.x, ty - m.y), by = pace * dt;
+      const dir = L.dir ?? 1, a0 = L.foot ? Math.PI / 2 : Math.PI, pace = L.jar && !this.has ? THROW.comes * THROW.kind.slower ** this.eased : MOTH_LIGHT.pace, tx = L.x + Math.cos(a0) * L.r, ty = L.y + Math.sin(a0) * L.r, d = Math.hypot(tx - m.x, ty - m.y), by = pace * dt;
       if (d <= by) this.a = a0 + (by - d) / L.r * dir; else { m.vx = ((tx - m.x) / d) * pace; m.vy = ((ty - m.y) / d) * pace; m.x += m.vx * dt; m.y += m.vy * dt; }
     }
     if (!Number.isNaN(this.a)) {
@@ -131,10 +131,10 @@ export class MothLightPiece implements StagePiece {
     } else if (this.jar === 'hooked') {
       if ((m.mode === 'wait' || m.mode === 'home') && this.jarT > THROW.sees) { m.mode = 'held'; m.t = 0; this.a = NaN; }
       // (she has gone round it without him: it goes out, and all is as it was)
-      if (!this.has && !this.flew && !Number.isNaN(this.a) && Math.abs(this.a - Math.PI) > THROW.rounds * Math.PI * 2) { this.miss(); this.lits.fill(0); this.a = NaN; m.mode = 'home'; this.jarBack(); }
+      if (!this.has && !this.flew && !Number.isNaN(this.a) && Math.abs(this.a - (L.foot ? Math.PI / 2 : Math.PI)) > Math.max(1.1, THROW.rounds * THROW.kind.slower ** this.eased) * Math.PI * 2) { this.miss(); this.lits.fill(0); this.a = NaN; m.mode = 'home'; this.jarBack(); }
     }
     // (him, her behind him, the hook: she is seen coming all the way)
-    if (p.grounded && (L.until ?? L.x) > p.x && this.jar !== 'back' && (this.jar !== 'lies' || J.x - p.x < 260)) { const sees = this.jar !== 'lies'; BOX.x0 = Math.min(p.x - 40, sees && m.x < p.x ? Math.max(m.x - 24, p.x - 244) : p.x - 40); BOX.x1 = Math.max(L.x + 22, p.x + 40, sees && m.x > p.x ? Math.min(m.x + 24, p.x + 330) : 0); BOX.y0 = Math.min(L.y - 36, m.y - 34); BOX.y1 = p.y + 14; host.frame({ ...BOX, wide: 1.55, rate: 4 }); host.focus(BOX); }
+    if (p.grounded && (L.until ?? L.x) > p.x && this.jar !== 'back' && (this.jar !== 'lies' || J.x - p.x < 260)) { const sees = this.jar !== 'lies'; BOX.x0 = Math.min(p.x - 40, sees && m.x < p.x ? Math.max(m.x - 4, p.x - 200) : p.x - 40); BOX.x1 = Math.max(L.x + 2, p.x + 40, sees && m.x > p.x ? Math.min(m.x + 4, p.x + 306) : 0); BOX.y0 = Math.min(L.y - 36, m.y - 34); BOX.y1 = p.y + 14; host.frame({ ...BOX, wide: 1.55, rate: 4 }); host.focus(BOX); }
   }
   places(host: PieceHost): boolean {
     const p = host.player, m = this.m, J = this.lamps[this.at]?.jar;
@@ -147,7 +147,8 @@ export class MothLightPiece implements StagePiece {
       if (p.isDoubleJumping && p.jumpsLeft === 0) {
         // (he lets go: on the way she was going)
         this.has = false; this.since = 0;
-        { const as = THROW.kind.slower ** -this.eased; host.toss?.(MOTH_LIGHT.hop - m.vy * MOTH_LIGHT.keeps * as, m.vx * MOTH_LIGHT.keeps * as); } // (as far as ever) p.jumpsLeft = 0;
+        { const as = THROW.kind.slower ** -this.eased; host.toss?.(MOTH_LIGHT.hop - m.vy * MOTH_LIGHT.keeps * as, m.vx * MOTH_LIGHT.keeps * as); } // (as far as ever)
+        p.jumpsLeft = 0;
         this.said = { text: 'Thank you!', t: -0.2 }; // (once he is clear of her)
         this.log.push({ t: host.t, what: 'off', x: p.x, y: p.y, a: this.a }); sound.playKnock();
         return false;
