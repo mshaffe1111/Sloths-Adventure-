@@ -10490,7 +10490,9 @@ export class GameEngine {
   /** the stage's pieces make what they draw from (stageReady.ts, under the title card) */
   /** what he has been shown since the game was opened (PieceHost.shownBefore) */
   private readonly shown = new Set<string>();
-  settlePieces() { for (const q of this.pieces) q.settle?.(); this.slideRun?.settle(this.viewCssW, this.viewCssH, this.renderDpr()); if (this.currentStage.searchFerns?.length) settleFerns(); }
+  /** ... and what is too much to make in one go, a piece at a time; true while there is more */
+  settleNext(): boolean { return !!this.slideRun?.settleNext(this.viewCssW, this.viewCssH, this.renderDpr()); }
+  settlePieces() { for (const q of this.pieces) q.settle?.(); if (this.currentStage.searchFerns?.length) settleFerns(); }
   public render() {
     const ctx = this.ctx;
     const dpr = this.renderDpr();

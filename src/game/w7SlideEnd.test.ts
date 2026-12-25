@@ -92,10 +92,13 @@ test('drawn lean the dark scene is smaller only while it rushes at him: whole at
 test('all that the flume draws from is made under the title card, not in his first second on the floor (ENG-LIGHT, 12-24: eight frames of 65 to 180 ms); a picture that comes later is made then', async () => {
   const { RealPlay } = await import('./realPlay.ts');
   type Run = { warmed: number; overlay: (...a: unknown[]) => void };
-  const r = new RealPlay('7-4', 1), e = r.e as unknown as { slideRun: Run; settlePieces(): void };
+  const r = new RealPlay('7-4', 1), e = r.e as unknown as { slideRun: Run; settleNext(): boolean };
   assert.equal(e.slideRun.warmed, 0);
   // (as stageReady.ts does it, after the last picture is in)
-  for (let i = 0; i < 60 && e.slideRun.warmed < 8; i++) { e.settlePieces(); await new Promise((ok) => setTimeout(ok, 1)); }
+  let was8 = 0, goes = 0;
+  for (let i = 0; i < 60 && e.slideRun.warmed < 8; i++) { const more = e.settleNext(); assert.ok(e.slideRun.warmed - was8 <= 1, 'one at a time'); if (e.slideRun.warmed > was8) { goes++; assert.equal(more, e.slideRun.warmed < 8, 'and it says whether there is more'); } was8 = e.slideRun.warmed; await new Promise((ok) => setTimeout(ok, 1)); }
+  assert.equal(goes, 8); assert.equal(e.settleNext(), false);
+  const { readFileSync } = await import('node:fs'); assert.match(readFileSync(new URL('./stageReady.ts', import.meta.url), 'utf8'), /while \(!live\(\) && engine\.settleNext\?\.\(\)\) await sleep\(0\);/, 'with a breath between two');
   assert.equal(e.slideRun.warmed, 8, 'all eight points of it');
   // (and nothing of it is left for play)
   let made = 0;
