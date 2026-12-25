@@ -66,6 +66,7 @@ for (const [n, W, H] of [['upright', 390, 844], ['sideways', 844, 390]].filter((
         if (q.sits >= 0 && landed !== q.n) { landed = q.n; await page.waitForTimeout(q.pad === 0 ? lag : Math.max(0, 110 + (Math.random() - 0.5) * (slow ? 400 : 200))); f.x = W * 0.5; f.y = H * 0.76; f.on = true; await send('touchStart', pts()); if (press === 'lean') await move(q.d * 45, 0, 3); else if (press !== 'tap') await move(8, -70, 3); await page.waitForTimeout(40); await off(); }
         continue;
       }
+      if (q.phase === 'bed' && Date.now() - last > 1000) { last = Date.now(); await shot(`${String(shots++).padStart(2, '0')}-abed`); }
       if (Date.now() < hold || q.phase === 'bed' || q.phase === 'done') { still = 0; continue; }
       // (the quiet place: he sits still, and looks as long as it lasts)
       if (q.look && !quick) { await off(); still = 0; if (Date.now() - last > 900) { last = Date.now(); await shot(`${String(shots++).padStart(2, '0')}-look`); } continue; }

@@ -66,7 +66,7 @@ Model hands, Normal, 12 goes each, all home. Ordinary (0.3 s): 106 to 115 s to t
 - **Upright, the next head is only half in the picture** when a quick thumb leaves after a tenth of a second, on a few heads. It is whole as he flies.
 - After these plays the crown of the tree was hung lower, so that the lights going to bed are in the picture sideways too: drawing only, looked at in one more play.
 - The toy and the dark half, whose code this shares, played once more each: home, 2 and 0 lost.
-- `level-upright.jpg`, `level-sideways.jpg` (in the fourth picture sideways the crown still hangs too high).
+- `level-upright.jpg`, `level-sideways.jpg` (in the fourth picture sideways the crown still hangs too high), `level-bed.jpg`: the lights going to bed as it is now, whole both ways up, from two more plays.
 
 ## A held thumb does not get him home
 Real engine, 60 s, the thumb leaning home and never lifted, with and without jump held: one try lost, no beat made, still 3760 px or more from the door. On the page, 30 s: not home, one try lost.
