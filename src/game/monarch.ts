@@ -24,9 +24,9 @@ export const MONARCH = {
   far: 1350, pace: 300, touch: 40,
   /** DOT'S THREE FEATHERS: one goes up at each (px), and at `dare` they turn white: four beats, 0.8 s apart, like a count (the lead: so that a thumb can be on time without reading). In the plan 650, 480 and 330, at 200 px/s, with the hop at the end counted against him; in the real engine he hops as he runs, and got to her
    *  from the first feather every time: so all of it is half as far again, and as fast, and the feathers go up at the plan's own seconds */
-  feathers: [980, 740, 500],
+  feathers: [1030, 790, 550],
   /** as near as this as his thumb lifts, and she reads two (px) */
-  dare: 260, /** his thumb off, she comes no nearer than this (px) */ stops: 100,
+  dare: 310, /* (0.9 s before she has him: a late thumb needs 0.3 of it; the lead, 12-24; and the three before it as much earlier, or the count is not even) */ /** his thumb off, she comes no nearer than this (px) */ stops: 100,
   /** her one breath, from his eyes open to her being off (s) */
   breath: { normal: 2, easy: 2.5 }, /** who only blinked: she had not even folded her wings (s). Played by hands: with the whole breath he ran and hopped on luck, and looking was worth nothing */ blink: { normal: 0.8, easy: 1.4 },
   /** never nearer to him than this does she hang herself up (px): he has to come to her */
@@ -38,7 +38,7 @@ export const MONARCH = {
   /** round two: she reads so long by one flower, then she moves on to the next (s); never by a flower nearer to him than this (px); eyes open somewhere else, and she is off so soon (s) */
   readsOn: { normal: 18, easy: 24 }, other: 250, off: 0.7,
   /** she hears him so far from her head, on the side of her ears: half a round, and it is drawn just so (px); so long, and she looks up; quiet again, it is gone in `calms`; she looks round so long before she goes on (s); woken then, he has her so near (px) */
-  hears: 300, head: 122, stirs: { normal: 2.8, easy: 4.4 }, calms: 1.6, looks: 2, woken: 740,
+  hears: 300, head: 122, stirs: { normal: 2.8, easy: 4.4 }, calms: 1.6, looks: 2, woken: 790,
   /** the third page: she stays away so much longer while he is not up there yet (s) */
   climbs: 2.4,
   /** she hums far off at the start till he has had time to look round (s) */
@@ -56,6 +56,8 @@ export const PAGES: readonly string[] = ['She held the light for him. He thought
 /** Dot (w8-boss.md: her whisper, ruled; "Now. Shut.", the lead after DIRECT-64's cold play; the tip, ruled) */
 export const DOT_SAYS = { whisper: "I'm up. I'm up. Shut your eyes. I've got this one.", now: 'Now. Shut.', tip: 'She only stops when your eyes are shut.', /** round three, the first time he goes to where she is (the lead, 12-24) */ first: 'Be there first.' } as const;
 
+/** which of the nine she reads as the `i`th of a round that begins with `from`: on Easy, one fewer, the first is left out of rounds two and three, so that each ends on its own last line, and the last of all is always read (the lead, 12-24); round one keeps its first, where the story begins */
+export const pageAt = (from: number, i: number, easy: boolean): string => PAGES[from + i + (easy && from ? MONARCH.pages.normal - MONARCH.pages.easy : 0)];
 /** a place under a bough where she can hang: its middle, the bough's underside, which row (0 the lower) */
 export interface Perch { x: number; y: number; row: number }
 export interface MonarchRow {
@@ -104,6 +106,8 @@ export class Monarch {
   spared = false;
   /** ROUND TWO: how far she is woken by him (0 to 1), which side her ears are to, and she has looked up */
   stir = 0; ear: -1 | 1 = -1; looks = false;
+  /** he has touched her, and she is showing him the flower: so long she does not stir (s) */
+  calm = 0;
   /** the feathers up now, and the most of this coming */
   up = 0;
   /** the pages she will read this time */
@@ -159,7 +163,7 @@ export class Monarch {
       case 'waits':
         // (his eyes shut, she only waits: she sets out once they are open, and never at a sleeper)
         // (round two: whoever dreams has somebody to go to)
-        if (this.row.flowers && this.half) { this.hangsUp(him, dream); break; }
+        if (this.row.flowers && this.half) { this.gives = 1; this.hangsUp(him, dream); break; }
         if (!this.half && this.t >= (!this.begun ? MONARCH.begins : MONARCH.gone + (this.misses >= MONARCH.help.after ? MONARCH.help.gone : 0) + (this.high && him.y > this.row.boughs[0].y + 4 ? MONARCH.climbs : 0))) { this.sets(him, facing); out.push('comes'); }
         break;
       case 'comes': {
@@ -211,7 +215,7 @@ export class Monarch {
     return out;
   }
   /** her ears: to the side he is on, till she stirs */
-  private listens(him: Him) { this.stir = 0; this.looks = false; this.ear = him.x < this.perch!.x ? -1 : 1; }
+  private listens(him: Him) { this.stir = this.calm = 0; this.looks = false; this.ear = him.x < this.perch!.x ? -1 : 1; }
   /** ROUND TWO: he comes near in his dream, and she stirs, and looks up; true: he woke as she did, and she comes at him */
   private hears(dt: number, him: Him, dream: Dreams | undefined, out: MonarchEvent[]): boolean {
     if (this.looks) {
@@ -219,6 +223,7 @@ export class Monarch {
       const s = him.x < this.perch!.x ? 1 : -1; this.side = s; this.x = him.x + s * MONARCH.woken; this.y = him.y - 45; this.misses++; this.perch = null; this.out = this.looks = false; this.stir = 0; this.count.comes++;
       this.up = MONARCH.feathers.filter((f) => this.near(him) < f).length; this.go('comes'); out.push('comes'); return true;
     }
+    if (this.calm > 0) { this.calm -= dt; this.stir = 0; return false; }
     if (!dream?.on) return false;
     const dx = him.x - this.perch!.x, near = Math.hypot(dx, him.y - 45 - this.perch!.y - MONARCH.head) <= MONARCH.hears && (this.stir > 0 || (dx < 0 ? -1 : 1) === this.ear), was = this.stir;
     this.stir = Math.max(0, Math.min(1, this.stir + (near ? dt / (MONARCH.stirs[this.easy ? 'easy' : 'normal'] + (this.misses >= MONARCH.help.after ? 1 : 0)) : -dt / MONARCH.calms)));

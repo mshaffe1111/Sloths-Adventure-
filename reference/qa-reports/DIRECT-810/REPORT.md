@@ -65,6 +65,16 @@ f1, f2, f3: lets go at that feather. "lost": visits without a page.
 3. The tune sinks as his eyes shut (`conductor.ts` sinkMusic: by his lids, not by the bar, for a bar of that tune is as long as a whole sleep; 78 % of it gone when he sleeps, back at once). The toy has no music, so it has a test and no ear. Not measured on a phone.
 4. `pieceSounds.test.ts` is red in this tree, not by 8-10: three sounds of 8-2's dreamPiece have no line in its list (nor at 2a7f723b1).
 
+# After READ-2's cold play of c55ad56a4
+READ-2 had seen nothing of it, and played it whole, upright on Normal and sideways on Easy: **"YES for Matt's phone, and it is a worthy end of a world."** Their report: t-read-2 d763d2920, `reference/qa-reports/READ-2/8-10-c55ad56a/`. What it changed (nobody has played these yet):
+1. **Round two says why he cannot take the page** (`round-two-she-shows-him.jpg`). He touches her in the dream: she holds the page tight, leans to the flower beside her and looks at it, and sparks run there. From the second touch on that flower opens and stays lit. While she shows him (2.4 s, the first three times in the round) she does not stir. No text.
+2. **Hearts**: on Normal one thing costs one, in every round: she reaches him with his eyes open, always awake. Eyes held open for 30 s by real touches on the built page: 3 hearts in round one (her first visit is free), 3 in round two, 1 in round three. White now comes 0.9 s before she has him (rounds one and two). On Easy nothing does, so there none are shown.
+3. **The again-button** (`the-end-and-the-button.jpg`) comes 6 s after her eyes shut, at the bottom, clear of the two of them.
+4. **Easy reads her last line**: rounds two and three leave out their first page there; round one keeps its first.
+5. **Every page is on her in round two.** Who let go before she came was shown none (her count of pages stood at 0). Mine, and a test holds it now.
+6. **The thumb comes OFF the glass** (`the-thumb-comes-off.jpg`): it lies there already, on a spot of light; it goes up and away, once; an arrow says which way. No ring runs out any more: that is how a tap is drawn.
+7. Small: the note goes up over the bough as he drops off; the empty windows are seen on the purple; Dot's words stand over the tips of her feathers; he never hangs from beyond a bough's end; "She only stops when your eyes are shut." comes in round two only when she has just taken him.
+
 # The seam: from round one into round two
 **Not seen by a person yet.** `the-seam-upright.jpg` (its first picture has Dot's first line in it only because the script jumped straight to page three). Page three read, they hang there a moment; she lets go of the bough, turns over, takes him up in her feet, asleep, and is off with him; it goes dark; round two opens with her bringing him down, hanging him into the first flower, and going up again. 2.1 s and 1.0 s, no word, and then he has his hands. The same when she has carried him in round two: into the flower. Round one alone ends with her carrying him off.
 
@@ -82,7 +92,7 @@ f1, f2, f3: lets go at that feather. "lost": visits without a page.
    - **The near flower**: the short road, with its one leap from the second place on. She stirs as he comes: it fills from her outward in 2.8 s (Easy 4.4). He is awake before that, and has the page.
    - **The far one is behind her back**: down, along the long road under her, up the stair. She hears nothing. About 3 s longer.
    - Slipping past right under her does not help: once she stirs, her ears go with him.
-   - **She looks up**: asleep, she touches nobody. She goes on to the next place 2 s later. Who opens his eyes just then has her coming at him from 740 px (the first visit of a page starts at 1,350).
+   - **She looks up**: asleep, she touches nobody. She goes on to the next place 2 s later. Who opens his eyes just then has her coming at him from 790 px (the first visit of a page starts at 1,350).
    - Letting go before the second feather sends her to the far end.
 5. The circle that opens is not touched.
 6. **Only a flick into a flower catches it**: one begun within 85 px of it and not moving away. A hop past it, or a fall, does not (W8-PITCH-1: it grabbed them by accident).

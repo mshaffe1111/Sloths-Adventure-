@@ -126,6 +126,14 @@ export function hopPast(dx: number): boolean {
   let hopped = false; for (let i = 0; i < 60; i++) { const now = !hopped && sim.p.x >= F.x + dx; if (now) hopped = true; sim.frame(now ? { right: true, press: true, jump: true, up: true } : { right: true, jump: hopped }); if (D.hangs) return true; if (hopped && sim.p.grounded && sim.p.x > F.x + dx + 60) return false; }
   return false;
 }
+/** ROUND TWO, in the dream: he is put beside her twice; what she shows him right then, 3 s later, at the second touch, and 3 s later */
+export function touchHer(): Array<{ n: number; i: number; lit: boolean; open: boolean }> {
+  const sim = chairToy(MONARCH_TWO, monarchTwoLayout, 'normal'), P = (sim.e as unknown as { pieces: Array<{ kind: string }> }).pieces, q = P.find((k) => k.kind === 'monarch') as unknown as MonarchPiece, D = P.find((k) => k.kind === 'dream') as unknown as DreamPiece, m = q.m, v = q as unknown as { touch: { n: number; i: number }; shown: { open: boolean } | null }, out: ReturnType<typeof touchHer> = [], touch = (n: number) => { (sim.e as unknown as { input: { touchesDown: number } }).input.touchesDown = n; };
+  touch(0); for (let i = 0; i < 30 * 5 && !(D.world === 'dream' && m.mode === 'hangs'); i++) sim.frame({}); touch(1);
+  const take = () => out.push({ n: v.touch.n, i: v.touch.i, lit: !!v.shown, open: !!v.shown?.open }), wait = (s: number) => { for (let i = 0; i < s * 30; i++) { m.stir = 0; m.t = 1; sim.frame({}); } };
+  for (let k = 0; k < 2; k++) { Object.assign(sim.p, { x: m.x + 30, y: m.y + 150, vx: 0, vy: 0, grounded: false }); D.hangs = null; for (let i = 0; i < 3; i++) sim.frame({}); take(); wait(3); take(); }
+  return out;
+}
 /** ROUND THREE: he hangs himself up, and flicks again so many frames after: does he let go? */
 export function flickDrops(after: number): boolean {
   const sim = chairToy(MONARCH_THREE, monarchThreeLayout, 'normal'), m = ((sim.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((k) => k.kind === 'monarch') as unknown as MonarchPiece).m as MonarchRound;

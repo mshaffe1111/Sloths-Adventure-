@@ -2,11 +2,11 @@
 import './headlessDom.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { DOT_SAYS, Monarch, MONARCH, PAGES } from './monarch.ts';
+import { DOT_SAYS, Monarch, MONARCH, PAGES, pageAt } from './monarch.ts';
 import { MONARCH_TWO, monarchTwoLayout, ROUND_ROW, TWO_ROW, WOOD_ROW } from './direct/monarchHarness.ts';
 import { MonarchRound, ROUND } from './monarchRound.ts';
 import { DREAM } from './dream.ts';
-import { flickDrops, flickOff, hopPast, monarchPlay, monarchThree, monarchToy, monarchTwo, type MonarchHand } from './monarchPlays.ts';
+import { flickDrops, flickOff, hopPast, touchHer, monarchPlay, monarchThree, monarchToy, monarchTwo, type MonarchHand } from './monarchPlays.ts';
 
 const HAND: MonarchHand = { at: 3, late: 0.3, shut: 2.2, climbs: true };
 const glass = (t: ReturnType<typeof monarchToy>, on: boolean) => { (t.sim.e as unknown as { input: { touchesDown: number } }).input.touchesDown = on ? 1 : 0; };
@@ -28,7 +28,7 @@ test('how near is a question: who lets go at the first feather is too far off, s
 });
 test('PAGE OUT = SHE STAYS: only once he sleeps, only where one breath reaches her; on the floor her upper bough is out of it', () => {
   const run = (x: number, lift: number, pages = 0) => { const m = new Monarch(WOOD_ROW, false), him = { x, y: WOOD_ROW.floor, grounded: true }; m.pages = pages; m.spared = true; while (m.mode !== 'comes' || m.near(him) > lift) m.step(1 / 30, him, true, 1); let early = false; for (let i = 0; i < 30 * 5; i++) { m.step(1 / 30, him, false, 1); if (m.out && m.off < MONARCH.asleep) early = true; } return { m, early, d: Math.abs(m.perch!.x - x) }; };
-  for (let x = 90; x <= 2870; x += 60) for (const [lift, pages] of [[1000, 0], [740, 1], [500, 0], [500, 1], [260, 1], [120, 0], [500, 2], [900, 2]] as const) { const r = run(x, lift, pages); assert.ok(!r.early && r.m.mode === 'hangs'); assert.equal(r.m.out, r.d <= MONARCH.reach && pages < 2, `${x} ${lift} ${pages}: ${r.d}`); if (lift <= 500 && pages < 2) assert.ok(r.m.out, `${x} ${lift}: ${r.d}`); }
+  for (let x = 90; x <= 2870; x += 60) for (const [lift, pages] of [[1000, 0], [740, 1], [500, 0], [500, 1], [550, 0], [550, 1], [550, 2], [310, 1], [260, 1], [120, 0], [500, 2], [900, 2]] as const) { const r = run(x, lift, pages); assert.ok(!r.early && r.m.mode === 'hangs'); assert.equal(r.m.out, r.d <= MONARCH.reach && pages < 2, `${x} ${lift} ${pages}: ${r.d}`); if (lift <= 500 && pages < 2) assert.ok(r.m.out, `${x} ${lift}: ${r.d}`); }
 });
 test('from the moment the thumb lifts she may not take him: at the very last too; and a count: four beats, even', () => {
   for (const near of [45, 60, 100, 260]) { const m = new Monarch(WOOD_ROW, false), him = { x: 1480, y: WOOD_ROW.floor, grounded: true }; m.spared = true; while (m.mode !== 'comes' || m.near(him) > near) m.step(1 / 30, him, true, 1); for (let i = 0; i < 90; i++) assert.ok(!m.step(1 / 30, him, false, 1).includes('taken'), `${near}`); assert.ok(m.out); }
@@ -172,6 +172,17 @@ test('her wings: heard only while she is on them, louder the nearer; hanging, re
   const m = new Monarch(WOOD_ROW, false), him = { x: 1480, y: WOOD_ROW.floor, grounded: true }; m.spared = true; m.pages = 1; let last = 0, most = 0;
   while (m.up < 3) { m.step(1 / 30, him, true, 1); if (m.mode !== 'comes') { assert.equal(m.wings(him), 0); continue; } const w = m.wings(him); assert.ok(w >= last - 1e-9); last = w; most = w; }
   assert.ok(most > 0.5); while (m.mode !== 'hangs') m.step(1 / 30, him, false, 1); assert.equal(m.wings(him), 0); m.mode = 'reads'; assert.equal(m.wings(him), 0);
+});
+test('her last line is always read, on Easy too, and nothing on Easy costs a heart', () => {
+  for (const easy of [false, true]) { const need = MONARCH.pages[easy ? 'easy' : 'normal'], all = [0, 3, 6].flatMap((from) => Array.from({ length: need }, (_, i) => pageAt(from, i, easy))); assert.ok(all[0] === PAGES[0] && all.at(-1) === PAGES[8] && all.includes(PAGES[5]) && new Set(all).size === 3 * need); }
+});
+test('round two: every page she reads is on her as she hangs there: whoever lets go before she comes sees one too', () => {
+  const m = new Monarch(TWO_ROW, false), him = { x: TWO_ROW.start, y: TWO_ROW.floor, grounded: true }; m.pages = 1; m.gives = 0; m.spared = true;
+  for (let i = 0; i < 30 * 4; i++) m.step(1 / 30, him, false, 1, { on: i > 50, woke: null, hangs: true }); assert.ok(m.mode === 'hangs' && m.gives === 1 && m.out);
+});
+test('round two: he touches her in the dream: she looks at the flower beside him; the second time it is lit, till he sleeps no more', () => {
+  const seen = touchHer(); assert.deepEqual(seen.map((q) => [q.n, q.i, q.lit]), [[1, seen[0].i, true], [1, seen[0].i, false], [2, seen[0].i, true], [2, seen[0].i, true]]); assert.ok(!seen[0].open && seen[3].open);
+  const m = new Monarch(TWO_ROW, false), q = TWO_ROW.perches[1], him = { x: q.x - 150, y: TWO_ROW.floor, grounded: true }; for (let i = 0; i < 120; i++) m.step(1 / 30, i < 90 ? { ...him, x: 290 } : him, false, 1, { on: true, woke: null, hangs: true }); m.calm = 2.4; m.stir = 0; let quiet = 0; while (!m.stir) { m.step(1 / 30, him, true, 1, { on: true, woke: null, hangs: false }); quiet += 1 / 30; } assert.ok(quiet > 2.3 && quiet < 2.6, `${quiet}`);
 });
 test('round two: which flower? The near one is sooner, and she stirs; the far one is behind her back, longer, and she hears nothing', () => {
   for (const s of ['normal', 'easy'] as const) {

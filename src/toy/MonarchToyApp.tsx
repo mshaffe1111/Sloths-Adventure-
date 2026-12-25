@@ -43,7 +43,7 @@ export default function App() {
     <div className="mt">
       <canvas ref={canvas} className="mt-canvas" />
       {!done && <ControlSwitch inputEngine={input} world={8} />}
-      <div className="mt-top"><div className="mt-hearts" aria-label={`${hp} hearts`}>{[0, 1, 2, 3, 4].map((i) => <span key={i} className={i < hp ? 'on' : ''}>♥</span>)}</div><div className="mt-pages" aria-label={`${read} pages of ${need}`}>{Array.from({ length: need }, (_, i) => <i key={i} className={i < read ? 'on' : i < read + glow ? 'glow' : ''} />)}</div></div>
+      <div className="mt-top">{/* (Easy: nothing there costs a heart, so none are shown) */ setting !== 'easy' && <div className="mt-hearts" aria-label={`${hp} hearts`}>{[0, 1, 2, 3, 4].map((i) => <span key={i} className={i < hp ? 'on' : ''}>♥</span>)}</div>}<div className="mt-pages" aria-label={`${read} pages of ${need}`}>{Array.from({ length: need }, (_, i) => <i key={i} className={i < read ? 'on' : i < read + glow ? 'glow' : ''} />)}</div></div>
       <button type="button" className="mt-chip" aria-label="Start again, and the setting" aria-expanded={open} /* (a finger on the menu is no finger on the glass: the world stands still from the moment it comes down, her breath and his eyes too) */ onPointerDown={() => engine.current?.pause()} onPointerCancel={() => { if (!open) engine.current?.resume(); }} /* (a second finger's tap is no click on a phone: the finger going up is what counts; a click without one is a key's) */ onPointerUp={toggle} onClick={(e) => { if (e.detail === 0) toggle(); }}>•••</button>
       {open && <div className="mt-card" role="dialog" aria-label="Switches">
         <button type="button" onClick={() => start(now.current, 1)}>Start again</button>
@@ -67,12 +67,12 @@ const CSS = `
 .mt-hearts { font-size: 26px; line-height: 1; color: #4b525e; }
 .mt-hearts .on { color: #e2574c; }
 .mt-pages { display: flex; gap: 6px; }
-.mt-pages i { width: 18px; height: 24px; border-radius: 3px; border: 2px solid #6d6d88; }
+.mt-pages i { width: 18px; height: 24px; border-radius: 3px; border: 2px solid #b9b9d2; background: rgba(20, 22, 40, 0.75); box-shadow: 0 0 0 1.5px #14162a; }
 .mt-pages i.on { background: #fffdf2; border-color: #fffdf2; }
 .mt-pages i.glow { border-color: #ffd98a; background: rgba(255, 217, 138, 0.45); box-shadow: 0 0 12px 3px #ffd98a; animation: mt-glow .5s ease-in-out infinite alternate; }
 @keyframes mt-glow { from { transform: scale(1); } to { transform: scale(1.18); } }
 .mt-card { position: absolute; z-index: 80; left: 8px; top: 60px; display: flex; flex-direction: column; gap: 8px; padding: 10px; background: #fffbe8; border-radius: 12px; }
 .mt-row { display: flex; gap: 8px; }
-.mt-over { position: absolute; inset: 0; z-index: 70; display: flex; align-items: center; justify-content: center; background: rgba(10, 11, 20, 0.5); }
-.mt .mt-again { width: 104px; height: 104px; border-radius: 56px; display: grid; place-items: center; background: #fffbe8; }
+.mt-over { position: absolute; inset: 0; z-index: 70; display: flex; align-items: flex-end; justify-content: center; padding-bottom: calc(env(safe-area-inset-bottom, 0px) + min(14px, 3vh)); pointer-events: none; } /* (at the bottom, clear of the two sleepers) */
+.mt .mt-again { pointer-events: auto; width: 88px; height: 88px; border-radius: 48px; display: grid; place-items: center; background: #fffbe8; }
 `;
