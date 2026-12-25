@@ -5,7 +5,7 @@ Toy: on Matt's phone; with the sleeper it is `?fixture=woodsleep`. **All "new" b
 **Law, not one line of it changes:** his tap is a call. Who hears it comes, little ones and moths alike. Up on a bough it can cost nobody anything. Dot calls too, in her sleep, but only up on a bough, and she carries further than he does. Nobody follows by himself. Asleep, a little one hears nobody, and no moth takes her.
 
 ## The clock: 2:00, honest
-My script's hand that knows the level takes about 1:03 with the sleeper, W8-PITCH-2 about 1:05 without it. A child will take longer; nobody has measured one. So the new parts must bring a full minute, and none of it may be waiting.
+My script's hand that knows the level takes about 1:03 with the sleeper and 1:20 with the last stretch as well, W8-PITCH-2 1:21 with the sleeper. A child will take longer; nobody has measured one. So the new parts must bring a full minute, and none of it may be waiting.
 
 | | What | Time | |
 |---|---|---|---|
@@ -22,6 +22,8 @@ My script's hand that knows the level takes about 1:03 with the sleeper, W8-PITC
 Sum: 2:00. **If it must be shorter:** cut the quiet place's words, not the place; then the second hop of part 1.
 
 ## The last stretch: what it asks that no other level asks
+**In gray since 12-24, 7:50 PM: `?fixture=woodlast`** (not on Matt's page before he has played the first). What came out: a thumb holds 9 to 10.5 s; three calls (come over me, back over her, and all); with one thumb alone, never calling, 20 s, and all three are over too; the whole wood with it 1:19 to 1:24 for a hand that knows it. Played by hand once on Easy, upright: the moment she lies down on him and his eyes close is the best in the toy; what was missing was a sign that he may let go, so his eyes open by themselves when all three are over.
+
 All of World 8 has taught one thing: let go. Out of the bloom (8-2), out of the monkeys' hands (8-3), at the top of the swoop (8-6), both thumbs at the very end (8-8). **Here he must hold on, while everything asks him to let go.** Today that is one thumb for about four seconds, and it is the best place in the toy (the lead, W8-PITCH-2). To make it a finale, one more turn and no new piece:
 
 1. The first bloom, as it is: he hangs, he calls, they run over him, his eyes begin to close.
@@ -44,7 +46,7 @@ Cost of letting go: they are back on their side, he climbs out, as today. After 
 - **Five flags, as in the toy:** before each new thing, never more than about 1,000 px apart. No heart is ever lost here; what is lost is a little one, back to its leaf.
 - **All words are Dot's, in her sleep,** and go with what he has just done. Never a tip. Flicker is silent: he has no light to spare. No goal card with a rule on it, only "Bring them home."
 - In the quiet place *(drafts)*: "...I'm not asleep..." / "...held it open... all the way..." The second is for the child who remembers the leaves of 8-1. **She never says who.**
-- The littlest *(as built)*: "...five more minutes..." "...not now..." "...you must step on me..."
+- The littlest *(as built)*: "...five more minutes..." "...not now..." "...somebody step on me..."; and when he does it himself: "oof!" "...too soft... call them..."
 - **The journal's line** *(draft)*: "Everybody was asleep, so I stayed up. It is very long, being the last one."
 - The game's own lesson cards lay over Pokey, sideways, in DIRECT-64's play. **None may come up in this level.** Here a tap is his voice, and a card eats it.
 
@@ -70,10 +72,10 @@ Not the moon again. **The last hour before morning, when nothing has a colour ye
 Drawn by code, and it should stay so: the rings and bubbles of the voices, his closing eyelids, the light on the bough after three misses, the faces at the edge.
 
 ## Work, and what I am not sure of
-- **New in the engine: small.** A second hole and bloom in one level (today the rule knows one); a pillow that is he himself; calls that open his eyes; the row in the quiet place; a fourth who only hears her. All of it in this level's own two files.
+- **New in the engine: small.** Built with the last stretch: more than one bloom in a level, a pillow that is he himself, calls that open his eyes. Still to build: the row in the quiet place; a fourth who only hears her. All of it in this level's own two files.
 - **Speed: not measured.** Circles and lines today. The painted moths are large, up to three at once, and the eyelids cover much of the picture: measure those two first.
 - **Too much at once?** By part 7 a child must know: who hears, who comes, what is up, who sleeps. If one thing goes, it is the second pillow (part 7), because the last stretch asks the same thing again and better.
 - **Easy:** the same way; the moths go home a little sooner, so there is less waiting. Nobody has played Easy by hand yet, only my script.
-- **Never measured with a child:** whether "...you must step on me..." is read at all by one who cannot read. The two running over her at the start must teach it without words.
+- **Never measured with a child:** whether her lines are read at all by one who cannot read. The two running over her at the start, and her one ear up to them, must teach it without words.
 
 **Order:** Matt plays → what he does not like → the last stretch in gray (it decides whether the level is worth its paint) → the quiet place, the find, the two ends → the little ones' faces → the rest.
