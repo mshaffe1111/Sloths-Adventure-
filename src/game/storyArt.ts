@@ -13,6 +13,8 @@ import { drawMilo } from './miloVariants.ts';
 import type { StoryScene, SceneActor, ScenePhoto, BloomStage } from './story.ts';
 import { drawGiant, giantK } from './storyGiant.ts';
 import { drawStatue, statueK } from './storyStatue.ts';
+import { drawTen } from './storyTen.ts';
+import { tallStrips } from './storyTall.ts';
 import { drawCastleBackdrop, FORTRESS_CASTLE } from './castleSprites.ts';
 import { drawDotStoryFrame, poseFrame, warmStoryDot } from './dotSprite.ts';
 import { leaveStoryGuardians, warmStoryGuardians } from './storyGuard.ts';
@@ -21,6 +23,7 @@ import { FLICKER_ANIM_FPS, FLICKER_ANIM_H, FLICKER_ANIM_UP } from './flickerAnim
 import { SOLDIER_CLIPS } from './soldierClips.ts';
 import { SOLDIER_ANIM, SOLDIER_ANIM_UP, SOLDIER_SEQ } from './soldierAnimData.ts';
 import { photoUrl } from './photos.ts';
+import { PHOTO, photoFit, photoInk } from './photoFit.ts';
 import { plateImage, preloadPlates, releasePlates } from './plates.ts';
 import { drawLivePlate, preloadLivePlates, releaseLivePlates } from './livePlates.ts';
 import { CEL_HD, CEL_K, CELS, drawCel, releaseCels, warmCels } from './storyCels.ts';
@@ -724,8 +727,8 @@ function drawMemoryWash(ctx: CanvasRenderingContext2D, w: number, h: number, t: 
   ctx.restore();
 }
 
-/** an old photograph held up in front of the picture: the scene dims, the card settles in and drifts closer */
-function drawPhotoCard(ctx: CanvasRenderingContext2D, ph: ScenePhoto, w: number, h: number, t: number) {
+/** an old photograph held up in front of the picture: the scene dims, the card settles in and drifts closer; `bottom`: where the words box begins (photoFit.ts) */
+function drawPhotoCard(ctx: CanvasRenderingContext2D, ph: ScenePhoto, w: number, h: number, t: number, bottom?: number) {
   const fade = Math.min(1, t / 0.6);
   ctx.save();
   ctx.fillStyle = `rgba(10, 7, 4, ${0.66 * fade})`;
@@ -739,9 +742,9 @@ function drawPhotoCard(ctx: CanvasRenderingContext2D, ph: ScenePhoto, w: number,
   const cw = pw + padX * 2;
   const chh = ph_ + padTop + padBot;
   const settle = 1 - Math.pow(1 - fade, 3);
-  const drift = 1 + 0.05 * Math.min(t / 9, 1);
-  ctx.translate(w / 2, h * 0.4 + (1 - settle) * 26);
-  ctx.rotate(ph.tilt ?? -0.025);
+  const tilt = ph.tilt ?? -0.025, fit = photoFit(cw, chh, tilt, h, bottom), drift = fit.k * (1 + PHOTO.drift * Math.min(t / 9, 1));
+  ctx.translate(w / 2, fit.y + (1 - settle) * 26);
+  ctx.rotate(tilt);
   ctx.scale(drift * (0.96 + 0.04 * settle), drift * (0.96 + 0.04 * settle));
   ctx.globalAlpha = fade;
   // the card, with a soft shadow
@@ -763,7 +766,7 @@ function drawPhotoCard(ctx: CanvasRenderingContext2D, ph: ScenePhoto, w: number,
   ctx.strokeRect(-pw / 2, -chh / 2 + padTop, pw, ph_);
   if (ph.caption) {
     ctx.fillStyle = '#3b2f22';
-    ctx.font = `italic 24px ${FONT_READ}`;
+    ctx.font = `italic ${photoInk(fit.k)}px ${FONT_READ}`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText(ph.caption, 0, chh / 2 - padBot / 2 + 2);
@@ -935,6 +938,7 @@ function drawActor(ctx: CanvasRenderingContext2D, a: SceneActor, w: number, h: n
   if (a.kind === 'flicker') { drawFlickerActor(ctx, a, w, h, t, scroll); return; }
   if (a.kind === 'soldier') { drawSoldierActor(ctx, a, w, h, t, ground, scroll); return; }
   if (a.kind === 'giant') { const pokey = giantLooksAt === null ? -0.8 : Math.max(-1, Math.min(1, (giantLooksAt - a.x) * 2.2)); drawGiant(ctx, a.x * w - scroll, ground * h + SINK, giantK(w) * (a.scale ?? 1), a.giant ?? 'listens', pokey, t); return; }
+  if (a.kind === 'ten') { drawTen(ctx, w, ground * h + SINK, a.scale ?? 1, a.x * w - scroll, ground * h - 235 * giantK(w), t); return; }
   if (a.kind === 'statue') { drawStatue(ctx, a.x * w - scroll, ground * h + SINK, statueK(w) * (a.scale ?? 1)); return; }
   if (a.kind === 'cel') { drawCelActor(ctx, a, w, h, t, ground, scroll); return; }
   // Pokey and Meeca: the painted characters, one engine (moods, moves, ground, shadow)
@@ -1138,7 +1142,7 @@ function drawSetPiece(ctx: CanvasRenderingContext2D, world: number, mood: StoryS
       }
       break;
     }
-    // (World 7 has none: its painting's own ruins are the picture. Until 12-24 a temple gate of flat gray blocks stood before them, SCOUT-W6)
+    // (World 7 has none: its painting's own ruins are the picture. No last case for whoever has none: World 7 fell into World 1's sun shafts for an afternoon, 12-24)
     case 8: {
       // huge moon
       const mx = w * 0.78;
@@ -1351,7 +1355,7 @@ function drawSetPiece(ctx: CanvasRenderingContext2D, world: number, mood: StoryS
       });
       break;
     }
-    default: {
+    case 1: {
       // Emerald Canopy: warm sun shafts (from the top of the view, upright too)
       ctx.translate(0, -top);
       h += top;
@@ -1583,7 +1587,10 @@ function drawPlanned(ctx: CanvasRenderingContext2D, scene: StoryScene, t: number
   } else {
     ctx.save();
     ctx.translate(0, -top);
-    withBakeScale(STORY_BAKE, () => renderScenery(ctx, scene.world, camX, 0, w, vh * (1 + lift) + 4, t, true));
+    // (upright, World 7: the painting is not blown up to the tall screen, where only a few leaves of it were left, but as near as in the levels, its land behind the ground he stands on and its sky over it)
+    //  (its nearest trees end just at the top of the screen, however tall that is: past their end the painting is only stripes)
+    const tall = scene.world === 7 && vh > w * 1.3 ? tallStrips(top + h * ground) : null, view = tall?.view ?? vh * (1 + lift) + 4;
+    withBakeScale(STORY_BAKE, () => renderScenery(ctx, scene.world, camX, 0, w, view, t, true, tall?.strips ?? view));
     ctx.restore();
     drawSetPieceScrolled(ctx, scene.world, scene.mood, w, h, t, scene.castle, scroll, top);
   }
@@ -1608,7 +1615,7 @@ function drawPlanned(ctx: CanvasRenderingContext2D, scene: StoryScene, t: number
   ctx.save();
   ctx.translate(0, -top);
   if (scene.memory) drawMemoryWash(ctx, w, vh, t);
-  if (scene.photo) drawPhotoCard(ctx, scene.photo, w, vh, t);
+  if (scene.photo) drawPhotoCard(ctx, scene.photo, w, vh, t, plan.o.free?.bottom);
   if (scene.card) drawEndCard(ctx, scene.card, w, vh, feetMax, t);
   paintFinish(ctx, w, vh, scene.mood);
   // cinematic vignette (baked once per size: PERFORMANCE-RULES §2.3)

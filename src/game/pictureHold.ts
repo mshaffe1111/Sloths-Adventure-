@@ -1,5 +1,5 @@
 /**
- * pictureHold — NOTHING OPENS ON A GRAY BOX (the lead, 2:21 PM ET 12-24: 7-10's three small guards stood as flat gray squares on a cold start, and on a slow net the whole room did). A figure whose
+ * pictureHold — NOTHING OPENS ON A GRAY BOX (the lead, 12-24: 7-10's three small guards stood as flat gray squares on a cold start, and on a slow net the whole room did). A figure whose
  * picture is not in yet is drawn as its plain stand-in, or not at all. The title card used to wait READY_MS for the pictures and then open whatever was missing; now it stays up while any picture the
  * stage has asked for is still on its way (stageReady.ts), so no level opens half painted. It asks the engine, not the figure: every sheet that goes through atlasLoader.ts, and every plain
  * picture made (`new Image()`) from the moment the stage is built until it opens. PICTURES_MS is the end of it: a phone with no line at all must still open.
@@ -8,9 +8,13 @@ import { failingSheets, forgetFails, pendingSheets } from './atlasLoader.ts';
 
 /** the most the card waits for pictures after its ordinary wait, in ALL of one stage's start, however often it is asked (ms; the lead, 12-24) */
 export const PICTURES_MS = 30000;
+/** not one picture has come in for so long (ms): the line is dead, whatever it says, and the card lets go. One that failed and is asked for again is no sign of life (DIRECT-65) */
+export const SILENT_MS = 20000;
 /** a sheet that has failed this often is not coming (the file is gone, or there is no line): the card stops waiting for it (atlasLoader.ts asks again every 4 s) */
 export const FAILS = 3;
 
+/** pictures that have come in since the watch began */
+let arrived = 0;
 let made: Set<HTMLImageElement> | null = null, plain: typeof Image | null = null, waits = false;
 /** what of PICTURES_MS this stage's start has left */
 let left = PICTURES_MS;
@@ -35,23 +39,25 @@ export function watchPictures(): () => void {
 /** are pictures still on their way: how many, by both counts (a sheet is a plain picture too), 0 when none is */
 export function picturesLate(): number {
   let n = 0;
-  if (made) for (const im of made) { if (im.complete) made.delete(im); else if (im.src) n++; }
+  if (made) for (const im of made) { if (im.complete) { made.delete(im); if (im.naturalWidth > 0) arrived++; } else if (im.src) n++; }
   return n + pendingSheets().length + failingSheets(FAILS).length;
 }
 
 /**
  * Waits until no picture is on its way, or `ms` is up, or play has begun (`live`). `frame` draws the opening frame under the card: a picture asks for the next one (a sheet that failed is asked for
  * again by the draw, and what a figure stands on is asked for once the figure is there), so a frame that asks for nothing new is the end. False: it opens with something missing. What it waited is
- * taken off what a second call may wait: one wait for one start.
+ * taken off what a second call may wait: one wait for one start; and there is no second on a line that has just been given up.
  */
 export async function picturesIn(frame: () => void, live: () => boolean, ms = left, now: () => number = () => performance.now(), sleep: (ms: number) => Promise<void> = (t) => new Promise((r) => { setTimeout(r, t); })): Promise<boolean> {
   if (!picturesLate()) return true;
   const from = now(), until = from + ms;
-  let again = now() + 1000;
+  let again = now() + 1000, had = arrived, came = from;
   try {
     for (;;) {
       if (live()) return false;
       if (picturesLate()) {
+        if (arrived !== had) { had = arrived; came = now(); }
+        if (now() - came >= SILENT_MS) { left = 0; return false; }
         if (now() >= until) return false;
         waits = true;
         await sleep(50);

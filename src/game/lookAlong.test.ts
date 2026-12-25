@@ -16,7 +16,7 @@ import { DIRECT_LEVELS } from './direct/registry.ts';
 import { layDirect, type DirectLayout } from './direct/lay.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { MARKS, MARKS_TOY, marksToyLayout } from './direct/tideHarness.ts';
-import { ALONG, alongRow, startTravel, stepTravel, TRAVEL, travelEye, travelTime, type LookAlongRow, type Travel } from './lookAlong.ts';
+import { sayLook, ALONG, alongRow, startTravel, stepTravel, TRAVEL, travelEye, travelTime, type LookAlongRow, type Travel } from './lookAlong.ts';
 import { LookAlongPiece } from './pieces/lookAlongPiece.ts';
 import { setDifficulty } from './difficulty.ts';
 import type { PieceHost } from './stagePiece.types.ts';
@@ -175,4 +175,11 @@ test('the rows: each bad one throws as the level is laid, in words', () => {
   assert.throws(lay({ speed: 1900 }), /1900 px\/s/);
   assert.throws(lay({ speed: 100 }), /100 px\/s/);
   assert.throws(lay({ path: [[4000, 600]] }), /over 2\.6/);
+});
+
+test('a line that looks at what it speaks of: over to it with him still in the picture, his card up all the while; nothing moves if it is there to see already (ENG-W7DIG)', () => {
+  const up = { x: 7719, y: 2016, w: 440, h: 952 }, him = { x: 7851, y: 2540 }, at = [7660, 2405] as const, l = sayLook(at, up, him)!;
+  assert.ok(l.said); const [x, y] = l.path[0], v = { x: x - up.w / 2, y: y - up.h / 2 };
+  assert.ok(him.x < v.x + up.w - 80 && him.y < v.y + up.h - 80, 'he is in it'); assert.ok(at[0] > v.x + 100 && at[1] > v.y + 100, 'and it is');
+  assert.equal(sayLook(at, { x: 7415, y: 2242, w: 1168, h: 540 }, him), null);
 });
