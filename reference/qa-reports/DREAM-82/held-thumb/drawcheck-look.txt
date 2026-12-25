@@ -1,0 +1,2 @@
+played 58 of 58 asked (scenario x orientation)
+PASS (1311 s; raw results in /tmp/drawcheck-VdAE8G)

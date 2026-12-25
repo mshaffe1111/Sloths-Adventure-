@@ -1,3 +1,18 @@
+# 1:21 PM, 12-25: every check has run once; it waits for tonight's tree (the NEXT release)
+
+**The hash to put on it: 104f7f71d9409af39c9661eb8ed6c87086851339** (`held-thumb-4.bundle`, branch `lift-again-2`, on ba7b38f7f52df578a533ee403cdec70e392f3f44).
+
+| Check | Result |
+|---|---|
+| The 716 files that play the engine, the touch layer, Dot's cards or a hand (`716-files.txt`) | all run; red only padRide 24 and tierBots (the record); riverRide is green, 31 of 31, since its plants stand anew |
+| Draw check | PASS, 58 of 58, 22 minutes |
+| Lock, 16 layouts, both settings, against bcaac3325 | 102 of 102 stages unchanged |
+| Generality | PASS |
+| The bots, A FIRST LOOK THAT DOES NOT COUNT | 29 of the 200 records moved, as before; nobody lost a life, all finish, rescues 2 as before; four verdicts stay. The expert on 1 to 160: 80 put-backs, 0.500, exactly on the bound, passes; the three places on 1 to 40 pass |
+
+**Holding it:** padRide 24 (waitRise: ENG-BOTS2 found that a neighbour skill does its work; the lead decides what becomes of the test); the final tree's hash.
+**On that hash, in this order:** join; types; the 716 again; draw check, alone; lock against that tree; generality; then THE RECORD, once: the 200 and the expert's 160, with `record160.patch` and BOTS.md in the same change; tierBots; the hash to the lead and to ENG-BOTS2.
+
 # 12:37 PM, 12-25: the four skills, seeds 1 to 40, whole (goes into the NEXT release, first in line: the lead, 12-25)
 
 Lives lost, the skill on and off, the same seeds in the old game (bcaac3325) and the cured one (9ed9d024b, the bots' new hand). Every seed: `four-skills.txt`, `.json`.
