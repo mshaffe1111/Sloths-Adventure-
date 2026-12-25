@@ -105,7 +105,7 @@ export function flipNext(row: Pick<FlipRow, 'steps' | 'foot' | 'start' | 'far'>,
 export function boulderNext(row: Pick<FlipRow, 'steps' | 'far'>): number[][] {
   return row.steps.map((a, i) => row.steps.flatMap((b, k) => (k !== i && Math.abs(Math.abs(b.x - a.x) - FLIP.dx) <= FLIP.slack && (Math.abs(Math.abs(b.y - a.y) - FLIP.dy) <= FLIP.slack || (row.far?.includes(k) && b.y > a.y && b.y - a.y < FLIP.dy * 3) || (row.far?.includes(i) && a.y > b.y && a.y - b.y < FLIP.dy * 3)) ? [k] : [])));
 }
-export interface BoulderRun { at: number; phase: 'away' | 'drop' | 'sits' | 'leap' | 'cold'; t: number; to: number; x: number; y: number; /** cold for the lizard: so long (s) */ nap?: number; /** he stands where it comes down */ hangs?: true }
+export interface BoulderRun { at: number; phase: 'away' | 'drop' | 'sits' | 'leap' | 'cold'; t: number; to: number; x: number; y: number; /** cold for the lizard: so long (s) */ nap?: number; /** he stands where it comes down */ hangs?: true; /** at the end it looks here */ look?: FlipPlace }
 
 /** the lizard: on its ledge, on its way over, on the boulder, on its way home */
 export interface LizardRun { phase: 'home' | 'over' | 'on' | 'back'; t: number; x: number; y: number; x0: number; y0: number }

@@ -17,8 +17,10 @@ export const RISE = {
   lift: 1.15, each: 0.32, apart: 0.055, deep: 130,
   /** the next wall's lowest step stands this far over the last one's highest (px); the lava stays this far under a wall's lowest */
   clear: 205,
-  /** the end (s): the lava goes down, and the whole way he came is there, black */
-  look: 3.4, /** ... and the view opens this wide for it (times the usual) */ wide: 2.75,
+  /** the end (s): the boulder he came up by wakes, comes after him one last time, up onto the ledge, so far to the side (px), and goes to sleep beside him; he steps back so far (px) */
+  wakes: 0.5, comes: 0.95, lands: 1.4, sleeps: 1.9, beside: 40, back: 24,
+  /** ... then the lava goes down, and the whole way he came is there, black */
+  opens: 2.3, look: 5.4, /** ... and the view opens this wide for it (times the usual) */ wide: 2.75,
   /** sideways the view moves in for one wall, this far at most (times the usual); so much air over a wall's top step (px), upright and sideways (there the room the frame leaves over it holds his head) */
   close: 0.62, air: 84, airWide: 81, /** ... and it stands in the middle, under the progress card (it reaches 68 css px down), not under the corners' hearts */ band: 72,
 } as const;
@@ -121,14 +123,28 @@ export class FlipPiece implements StagePiece {
     const was = this.over; this.over += dt;
     this.dot = null;
     const o = this.wall.row.out!, first = this.walls[0].row;
-    this.wall.facing = this.over > 0.5 ? -1 : 1; this.put(host, o.x, o.y, true);
-    this.lava = this.wall.row.bed + (first.bed + 260 - this.wall.row.bed) * ease(Math.max(0, Math.min(1, (this.over - 0.5) / (RISE.look - 1.4))));
-    if (Math.floor(was * 5) !== Math.floor(this.over * 5) && this.over < RISE.look - 0.8) sound.playStep();
+    this.wall.facing = this.over > RISE.opens + 0.6 ? -1 : 1; this.comes(was, host);
+    this.put(host, o.x - RISE.back * ease(Math.max(0, Math.min(1, (this.over - RISE.comes) / 0.3))), o.y, true);
+    this.lava = this.wall.row.bed + (first.bed + 260 - this.wall.row.bed) * ease(Math.max(0, Math.min(1, (this.over - RISE.opens) / (RISE.look - RISE.opens - 0.9))));
+    if (Math.floor(was * 5) !== Math.floor(this.over * 5) && this.over > RISE.opens && this.over < RISE.look - 0.8) sound.playStep();
     host.show();
+    if (this.over < RISE.opens) { this.frame(host, this.wall.row); return; }
     const b = this.box, side = FLIP.w / 2 + 16;
     b.x0 = o.x - 76; b.x1 = o.x + 76; b.y0 = o.y - 84; b.y1 = first.foot.y + 60; b.wide = host.view.h > host.view.w ? RISE.wide : undefined; /* (sideways it cannot all fit: he is not to be tiny for it) */ b.close = b.band = undefined;
     for (const w of this.walls) for (const q of w.row.steps) { b.x0 = Math.min(b.x0, q.x - side); b.x1 = Math.max(b.x1, q.x + side); }
     host.frame(b); host.focus(b);
+  }
+  /** who has hunted him all the way only wanted to be where he is */
+  private comes(was: number, host: PieceHost) {
+    const it = this.wall.it, o = this.wall.row.out!, now = (t: number) => was < t && this.over >= t;
+    if (!it) return;
+    const from = this.wall.row.steps[it.at], to = { x: o.x + RISE.beside, y: o.y };
+    if (now(RISE.wakes)) { Object.assign(it, { phase: 'sits', t: 0.2, nap: undefined, look: { x: o.x, y: o.y - 40 } }); sound.playStoneHears(); }
+    if (now(RISE.comes)) sound.playStep();
+    if (this.over >= RISE.comes && this.over < RISE.lands) { const u = (this.over - RISE.comes) / (RISE.lands - RISE.comes); it.x = from.x + (to.x - from.x) * u + 52 * Math.sin(u * Math.PI); /* (round the ledge's end, not through it) */ it.y = from.y + (to.y - from.y) * u - BOULDER.over * 4 * u * (1 - u); }
+    if (now(RISE.lands)) { it.x = to.x; it.y = to.y; it.t = 0; it.look = { x: o.x - RISE.back, y: o.y - 30 }; sound.playLand(0.7); host.shake(0.05); }
+    if (this.over >= RISE.lands && this.over < RISE.sleeps) it.t = Math.min(0.2, this.over - RISE.lands);
+    if (now(RISE.sleeps)) { it.phase = 'cold'; it.t = -Infinity; }
   }
   ends(): boolean { return this.over >= RISE.look; }
   /** the whole wall and its lava in one picture (`y`: and him, on his way up to it) */
@@ -238,9 +254,9 @@ function drawFlip(ctx: CanvasRenderingContext2D, x: number, y: number, s: { red:
   ctx.restore();
 }
 function drawLedge(ctx: CanvasRenderingContext2D, x: number, y: number) {
-  ctx.fillStyle = LOOK.stone; ctx.fillRect(x - 60, y, 120, 40);
-  ctx.fillStyle = LOOK.light; ctx.fillRect(x - 60, y, 120, 8);
-  ctx.fillStyle = LOOK.edge; ctx.fillRect(x - 60, y + 8, 120, 3);
+  ctx.fillStyle = LOOK.stone; ctx.fillRect(x - 72, y, 144, 40);
+  ctx.fillStyle = LOOK.light; ctx.fillRect(x - 72, y, 144, 8);
+  ctx.fillStyle = LOOK.edge; ctx.fillRect(x - 72, y + 8, 144, 3);
 }
 /** the boulder on its step, on its way, or cold: its middle over (it.x, it.y) */
 function drawBoulder(ctx: CanvasRenderingContext2D, w: FlipWall, t: number) {
@@ -269,7 +285,7 @@ function drawBoulder(ctx: CanvasRenderingContext2D, w: FlipWall, t: number) {
   ctx.beginPath(); ctx.moveTo(-R * 0.7, -4); ctx.lineTo(-8, 3); ctx.lineTo(2, -9); ctx.lineTo(R * 0.6, -3); ctx.moveTo(-3, 0); ctx.lineTo(4, R * 0.65); ctx.moveTo(-14, 14); ctx.lineTo(-8, 3); ctx.stroke();
   ctx.restore();
   // (its eyes: hot, they are on the step it means to hop to; cold, they are shut: it sleeps, and one lid lifts as it wakes; on its way down, or hanging over him, down)
-  const e = S[w.eyes], drops = it.phase === 'drop', dx = drops ? 0 : e.x - it.x, dy = drops ? 1 : e.y - it.y, d = Math.hypot(dx, dy) || 1, ex = (dx / d) * 5, ey = (dy / d) * 5;
+  const e = it.look ?? S[w.eyes], drops = it.phase === 'drop', dx = drops ? 0 : e.x - it.x, dy = drops ? 1 : e.y - it.y, d = Math.hypot(dx, dy) || 1, ex = (dx / d) * 5, ey = (dy / d) * 5;
   ctx.save(); ctx.translate(x, y - R + 2 + R * squash); ctx.lineCap = 'round';
   for (const s of [-1, 1]) {
     if (cold && wakes <= 0) { ctx.strokeStyle = LOOK.light; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(s * 10, -1, 6, 0.25, Math.PI - 0.25); ctx.stroke(); continue; }

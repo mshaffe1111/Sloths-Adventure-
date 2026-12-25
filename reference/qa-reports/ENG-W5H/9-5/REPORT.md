@@ -15,7 +15,7 @@ One flick, one hop: up or down, to either side. Red holds him 1 s (Easy 1.7), sa
 | 5 (new) | 7 | all black but one, and that one he can't reach. Lead the boulder there | 10 beats |
 | 6 | 3 | a step short: turn round, jump on it, up from its top | |
 
-End: he is on the ledge, the lava goes down, and the whole way he came stands there in black, a boulder asleep on every wall that had one.
+End: he is on the ledge. The boulder he came up by wakes, looks up, and comes after him one last time, onto the ledge; he steps back; it only wanted to sit there, and goes to sleep beside him. Then the lava goes down, and the whole way he came stands there in black, a boulder asleep on every wall that had one.
 A miss: a heart, back to this wall's foot, **every color as it was**. After three misses the boulder is cold for five beats, not three.
 Wall 4 and the boulder's rules are SCOUT-W7's; walls 3 and 5 I found by a search on their tool.
 
@@ -24,7 +24,7 @@ Wall 4 and the boulder's rules are SCOUT-W7's; walls 3 and 5 I found by a search
 2. **The lava lizard shows him that he may jump on the boulder.** As wall 3 stands there, before he has hopped: the boulder comes down, the lizard hops on its back, both go black, eyes shut; it hops home, the boulder wakes and waits for his first hop. At every try, till he has done it himself. In wall 4, after two hearts lost and the jump not found, Dot: "It can't bite its own back!"
 3. **Wall 5, after 40 s without the far step turned:** beside that step the boulder stays a beat longer. First its eyes go down to the step it is wanted on, then it leans the way it will hop.
 4. **Sideways the view moves in**, and a wall in the middle may use the room up to the progress card (`FocusBox.close` and `band`, small marked pieces in the engine; nobody else asks for them, so nobody else's view changes). A step of wall 4 is 83 px wide now, was 70; of wall 5 64, was 58.
-5. **The boulder has eyes.** Open they look where it means to hop; asleep they are shut. In the last picture it sleeps on the last step, and on the far step he led it to. Upright the view opens on his whole way down; sideways on about half of it.
+5. **The boulder has eyes.** Open they look where it means to hop; asleep they are shut. In the last picture it sleeps beside him, and on the far step he led it to. Upright the view opens on his whole way down; sideways on about half of it.
 
 ## The second five, from SCOUT-W7's cold read
 1. **A hop he can't make:** he leaps, falls back and shakes his head (he turns left, right, left: a stand-in for a drawn shake). The next flick is heard at once. The ledge at the end hangs two steps up, not one and a half.
@@ -33,6 +33,9 @@ Wall 4 and the boulder's rules are SCOUT-W7's; walls 3 and 5 I found by a search
 4. **Wall 3 teaches that it hunts.** It sits on a step that is black already. Its first hop is always toward him, and always turns a black step red. Nobody can finish the wall before its third hop (all plays of six beats tried, in the test). It can be done without the jump, however he has colored it.
 5. **Wall 5: all black but the far step, from the start.** Nothing moves till he hops. On the old wall the boulder was down there by itself after six beats in at least half the plays of a model hand that does not jump; here that takes sixteen beats, and can never come before the sixth. On the shortest way its turning ends the wall.
 Also: he took the wall's thumb only within 38 px of its foot (their seven lost flicks sideways); now 96, and he walks the rest.
+
+## Who he grows fond of (the lead's rule for World 9)
+The boulder. It has hunted him for four walls, and the best moment is standing on it. At the end it comes to him by itself, and lies down. It costs nothing, nothing can be lost by it, and not a word is said. (6-upright-it-comes-to-sleep-beside-him.jpg)
 
 ## Files
 `src/game/flipStep.ts` the rule (FlipStep: one step alone; FlipWall; the boulder; the lizard; the thumb) · `src/game/pieces/flipPiece.ts` · `direct/lay.ts` Beat.flips · `direct/lavaHarness.ts` · `src/toy/LavaToyApp.tsx` · `tools/engine/flipwall.mjs` SCOUT-W7's tool · `tools/engine/flipkids.ts` · `tools/testlink/w95play.mjs`. Drawn in flat shapes: a named stand-in; the lizard is the painted one (`w6to10/creatures/lavalizard-anim`).
@@ -46,7 +49,7 @@ Also: he took the wall's thumb only within 38 px of its foot (their seven lost f
 | The last heart lost at a later wall, on the page, both ways up (wall 6's shape) | back at his wall, a flick still hops |
 | The toy's smoke | OK, 0 problems |
 
-After the last of these runs only one number changed: how wide the last picture opens. One more play upright: home.
+The seconds were taken before the boulder's last visit was built: that makes the end 2 s longer. After it, one play each, all home: good 47 s upright and 50 s sideways, late upright 66 s, a child's on Easy sideways 97 s; tests 22 of 22 (flipStep, pieceSounds, ciTests).
 
 ## What the programs' hands say (hands-normal.txt, hands-easy.txt; 400 plays a wall)
 They put walls in order. They know nothing of fun, or of what a child understands; they see neither the lizard nor the boulder's eyes. Normal, a child's hand that has not found the jump: walls 1 to 6 half are done in 4, 7, 10, 24, 30 and 9 s. Wall 5: 23 in 100 were not through in 3 minutes; now none.
@@ -67,4 +70,4 @@ They put walls in order. They know nothing of fun, or of what a child understand
 - "It happened to me by itself" can be counted: when does the thing happen in plays that do not aim at it?
 
 ## Hours
-2:52 to 3:35 PM ET; the ten words 3:47 to 5:00 PM ET.
+2:52 to 3:35 PM ET; the ten words and the last visit 3:47 to 5:06 PM ET.

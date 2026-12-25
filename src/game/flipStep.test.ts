@@ -232,7 +232,10 @@ for (const s of ['normal', 'easy'] as const) test(`${s}: the toy on the real eng
       assert.ok(r.p.hp < h0, `it costs a heart: ${h0}, ${r.p.hp}`);
       for (let i = 0; i < 40; i++) r.frame({});
       go(UR); go(UR); wait(() => f.wall.it?.phase === 'sits' && f.wall.it.at === 1); go(DL); go(UL);
-      wait(() => !Number.isNaN(f.over)); assert.ok(!f.ends()); wait(() => f.ends()); assert.ok(f.lava > f.walls[0].row.bed, 'the lava is gone from the whole road');
+      wait(() => !Number.isNaN(f.over)); assert.ok(!f.ends());
+      // (who hunted him comes up once more, and goes to sleep beside him; it costs him nothing)
+      const h1 = r.p.hp, out = f.wall.row.out!; wait(() => f.wall.it!.y === out.y && f.wall.it!.phase === 'cold'); assert.ok(f.wall.it!.x - r.p.x > BOULDER.r + 20 && f.lava < f.walls[0].row.bed && r.p.hp === h1, 'beside him, before the lava goes');
+      wait(() => f.ends()); assert.ok(f.lava > f.walls[0].row.bed, 'the lava is gone from the whole road');
     });
   } finally { delete DIRECT_LEVELS[LAVA_TOY]; setDifficulty('normal'); }
 });

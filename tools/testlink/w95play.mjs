@@ -114,7 +114,7 @@ for (const [name, width, height] of [['upright', 390, 844], ['sideways', 844, 39
     let since = Date.now();
     while (Date.now() < end) {
       s = await S();
-      if (s.ending && !s.over) { if (!walls.done) { walls.done = true; walls.push(((Date.now() - since) / 1000).toFixed(1)); await page.waitForTimeout(900); await shot('up'); await page.waitForTimeout(1500); await shot('road'); } await page.waitForTimeout(100); continue; }
+      if (s.ending && !s.over) { if (!walls.done) { walls.done = true; walls.push(((Date.now() - since) / 1000).toFixed(1)); for (const [at, what] of [[0.7, 'wakes'], [1.15, 'up'], [2.05, 'beside'], [4.9, 'road']]) { await page.waitForFunction((at) => { const f = window.__toy.engine()?.pieces.find((q) => q.kind === 'flip'); return !f || f.over >= at || !!document.querySelector('.ft-over'); }, at); await shot(what); } } await page.waitForTimeout(100); continue; }
       if (s.over) break;
       if (!s.on) { const go = Math.sign(s.foot.x - s.x) || 1; await touch('touchStart', 160, height * 0.8); await touch('touchMove', 160 + go * 60, height * 0.8); await page.waitForTimeout(150); await touch('touchEnd'); continue; }
       // (--die: at the second wall he has one heart left, goes up and stands: a life, and he must be back at THIS wall)
