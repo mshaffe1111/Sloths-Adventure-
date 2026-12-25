@@ -35,7 +35,7 @@ function bake(r: SwoopRow): Pic[] {
       g.globalCompositeOperation = 'source-atop';
       for (let x = x0; x < x1; x += 16) {
         const y = p.y + (q.y - p.y) * Math.max(0, Math.min(1, (x - p.x) / Math.max(1, q.x - p.x))), n = g.createLinearGradient(0, y, 0, y + 1300);
-        for (const [at, a] of [[0, 0], [0.1, 0.05], [0.35, 0.3], [0.7, 0.62], [1, 0.9]] as const) n.addColorStop(at, `rgba(${r0}, ${g0}, ${b0}, ${a})`);
+        for (const [at, a] of [[0, 0], [0.07, 0.03], [0.2, 0.3], [0.36, 0.56], [0.6, 0.76], [1, 0.92]] as const) n.addColorStop(at, `rgba(${r0}, ${g0}, ${b0}, ${a})`);
         g.fillStyle = n; g.fillRect(x, y0, 16, y1 - y0);
       }
       const n = g.createLinearGradient(0, y1 - 200, 0, y1 - 4); n.addColorStop(0, `rgba(${r0}, ${g0}, ${b0}, 0)`); n.addColorStop(1, `rgb(${r0}, ${g0}, ${b0})`); g.fillStyle = n; g.fillRect(x0 - 5, y1 - 200, x1 - x0 + 10, 200);
