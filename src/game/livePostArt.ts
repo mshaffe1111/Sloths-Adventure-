@@ -51,3 +51,8 @@ export function drawLivePosts(ctx: CanvasRenderingContext2D, posts: ReadonlyArra
     ctx.drawImage(img!, 0, 0, LIVE_POST_PX.w, LIVE_POST_PX.h, b.x, b.y, b.w, b.h);
   }
 }
+
+/** the picture alone, its shaft's middle at `x`, its top at `top`, its foot `under` below the ground (the story's sign stands on it: storySmall.ts); `k` 1 is as tall as the picture */
+export function drawPost(ctx: CanvasRenderingContext2D, x: number, top: number, under: number, k: number): void {
+  if (livePostReady()) ctx.drawImage(img!, x - LIVE_POST_PX.mid * k, top + under, LIVE_POST_PX.w * k, LIVE_POST_PX.h * k);
+}

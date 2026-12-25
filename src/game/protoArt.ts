@@ -6,6 +6,7 @@
  * floor and the root wall. Every draw returns false until the atlas has loaded, and the caller then draws the old shapes.
  */
 import { climbLook, loadClimb, stoneColumn } from './climbStone.ts';
+import { drawShortSlab, loadShortSlabs, slabsIn } from './shortSlab.ts';
 import { w6Deck } from './w6Deck.ts';
 import { drawW6Trunk, warmW6Trunk } from './w6TrunkArt.ts'; // (ENG-W6HERD)
 import { drawLeafPiece } from './leafSprites.ts';
@@ -69,6 +70,7 @@ export function setKitWorld(w: number) {
   kitWorld = hasKit(w) ? w : 1;
   stageWorld = w;
   if (w === 6) warmW6Trunk(); // (ENG-W6HERD)
+  if (w === 7) loadShortSlabs();
   if (w === 7) loadClimb(); // (its green way up is in before the first climb comes into view: asked for only then, 7-2's one climb stood there in the kit's brown vines first)
 }
 /** the world being played (World 1 paints its pits: w1Pits.ts) */
@@ -1133,6 +1135,18 @@ export function drawBranchArt(ctx: CanvasRenderingContext2D, p: Platform, state:
     fall('snapR', p.x + half * 1.5, 1210, -0.4, land?.[1] ?? Infinity);
     return true;
   }
+  // (World 7's short slabs have pictures of their own length: the one carved ledge pressed into them was a scribble, shortSlab.ts)
+  if (kitWorld === 7 && state === 'whole' && !p.bare && p.drawX0 === undefined && p.drawX1 === undefined) {
+    const n = slabsIn(p.width, h * ledgeShape()), one = p.width / n;
+    if (n > 1) {
+      // (the dark between two of them: they are narrower at the waist, and the bright sky stood in every joint like a slot)
+      ctx.fillStyle = '#23211e';
+      for (let i = 1; i < n; i++) ctx.fillRect(p.x + i * one - 8, p.y + h * 0.12, 16, h * 0.72);
+      for (let i = 0; i < n; i++) drawLedgeStone(ctx, p.x + i * one, p.x + (i + 1) * one, p.y, h);
+      return true;
+    }
+    if (shortLedge(ctx, p.x, p.x + p.width, y, h)) return true;
+  }
   const { img, f: fr } = own ?? frameOf(name);
   // (each slice 0.5 px wider, so no hairline of background shows between them)
   // (bare: only the bark, from just above the walkable top down; the painted plant and moss above it left out)
@@ -1156,9 +1170,15 @@ export function drawBranchArt(ctx: CanvasRenderingContext2D, p: Platform, state:
   return true;
 }
 
+/** World 7: the ledge's painted ends on x0 and x1, its picture's top at y, h tall, where that is shorter than it is painted. False: it is not, or the short ones are not in */
+function shortLedge(ctx: CanvasRenderingContext2D, x0: number, x1: number, y: number, h: number): boolean {
+  const { f } = frameOf('branch'), span = measure('branch'), k = (f.w * h) / f.h, mL = span ? (span.l + span.L) / 2 : 0.03, mR = span ? (span.r + span.R) / 2 : 0.97;
+  return drawShortSlab(ctx, x0 - mL * k, y, x1 - x0 + (mL + 1 - mR) * k, h, f.w);
+}
 /** one of this world's own ledges as ONE stone in a row of them (beamArt.ts): its painted ends on x0 and x1, its top on y, drawn h tall, in one picture. False while the art is not in */
 export function drawLedgeStone(ctx: CanvasRenderingContext2D, x0: number, x1: number, y: number, h: number): boolean {
   if (!protoArtReady()) return false;
+  if (kitWorld === 7 && shortLedge(ctx, x0, x1, y + 2 - solidTop('branch', 0.29) * h, h)) return true;
   const { img, f } = frameOf('branch'), span = measure('branch'), mL = span ? (span.l + span.L) / 2 : 0.03, mR = span ? (span.r + span.R) / 2 : 0.97, w = (x1 - x0) / Math.max(0.3, mR - mL);
   const s = frameCopy(img, f, Math.max(h / f.h, w / f.w) * devicePx(ctx));
   ctx.drawImage(s.img, s.x, s.y, s.w, s.h, x0 - mL * w, y + 2 - solidTop('branch', 0.29) * h, w, h);
