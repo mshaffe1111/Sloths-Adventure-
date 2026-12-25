@@ -320,6 +320,9 @@ export interface StagePiece {
   readonly helps?: true;
   /** on a stage that ends by itself (GeneratedStage.endsSelf): it ends now, where he stands. The engine then does all that a touched door does */
   ends?(): boolean;
+  /** WHAT THE THIRD STAR IS FOR on a level with no clock behind it (stagePlan.ts StageSpec.untimed): has he done it? Something the level can give, asked as it ends. A piece that has nothing of the kind
+   *  leaves it out (ENG-W6MUD, the lead 12-25) */
+  readonly star?: boolean;
   /** the level's own ending is playing: the HUD steps aside (hearts, sign, all of it) till it is over */
   ending?(): boolean;
   /** how far he is, 0 to 1, for the bar at the top, where his place cannot say it (halls one beside the other, entered by doors); unset: the travel mode's */
