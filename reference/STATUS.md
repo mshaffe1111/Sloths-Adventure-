@@ -1,61 +1,81 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8. Fri 12-25, 5:17 PM ET. RUNNING.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8. Fri 12-25, 6:04 PM ET. STOPPED 6:15 PM on Matt's word.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it; REPORTED = a helper said so. Every time comes from `date`.
 The lead's branch: `claude/practical-hopper-ddpvwh` (the only one this session may push). Helpers read RULES.md, cards and methods from `ccr-30301e37-pzupmq`.
-Everything before, with every hash and ruling: `reference/archive/status/2026-12-25-0245pm.md` and `2026-12-25-0012am.md`, and the pages it names.
+Everything before, with every hash and ruling: `reference/archive/status/2026-12-25-0517pm.md`, and the pages it names.
 
 ## MATT'S WORDS THAT STEER
-- 12-25, 4:55 PM, on 8-3: "The timing on 8.3, most of them are good, but some of them are almost impossible to make. Like when you have to do the wider, it just flings them sideways." FOUND by the lead: monkey 4 teaches "Hold to a side: wider!", the widest gaps come right after, and there a held side shrinks the good moment from 0.30 to 0.43 s down to 0.12 to 0.21 s. A fault in the level, not his timing. ENG-W5E cures it, page hash about 6:00 PM; the lead and SCOUT-W7 play it holding to the side at every wide gap, then his page. PROMISED TONIGHT. New rule: a test hand does what it was taught, everywhere it looks right; a taught move is never worse than leaving it.
-- 12-24, 10:55 PM: "After the merge lets start ahutting down for tonight". Done that night. 12-25, 11:38 AM: "Merry Christmas, Claude. Let's start up the project." Lane look 62 at 4:30 PM.
-- 12-25, 12:51 PM, on finishing World 9: "You go through the list, and games we haven't played or used yet in this. Give me 3 options, and then you can design the levels." So: he taps one of three old games per level, 9-1 to 9-9; then stories, designs and gray sketches are the lead's, no more questions. He was told honestly: World 9 finished today about 0, all in gray sketches tonight about 60% if he picks by 2 PM.
-- 12-23, 9:53 PM: "Let's push everything we can to GitHub." Finished work goes out as release PRs; he merges each ("Create a merge commit").
-- 12-24, 1:26 PM: "You can make these decisions. You don't have to ask me for this stuff." Names, wording, design: the lead's. Releases, first pictures, spending: his.
-- 12-24, 3:32 PM: "let's actually start working on World 8 and getting the prototypes down ... I will let you pick the best of all of them. And go from there."
-- His bar: 4-9 "dont ever half ass a level like this again"; 7-2's flat faces "Never allow this quality ever". No level goes out before the lead has played it whole at phone size, both shapes, and Matt has seen pictures.
+- 12-25, 5:21 PM: "Going to have an early day. Lets stop at 615p". Every lane pushed its work, wrote a turnover note and stopped. No lane look is set. Start again on his word.
+- 12-25, 4:55 PM, on 8-3: "The timing on 8.3, most of them are good, but some of them are almost impossible to make. Like when you have to do the wider, it just flings them sideways." CURED and on his page 5:59 PM (below).
+- 12-25, 12:51 PM: World 9's stories, designs and gray sketches are the lead's, no more questions about it.
+- 12-23, 9:53 PM: "Let's push everything we can to GitHub." The lead opens each release PR, he merges ("Create a merge commit").
+- 12-24, 1:26 PM: "You can make these decisions. You don't have to ask me for this stuff." Releases, first pictures of big things, spending: his.
+- His bar: "dont ever half ass a level like this again"; "Never allow this quality ever". No level goes out before the lead has played it whole at phone size, both shapes, and he has seen pictures.
 
-## WHAT IS OUT: 0.10.25 (CHECKED)
-PR 102 merged 2:39 PM, main f4ea3b3b5d093c174d96db1c55388dc966ad3fb5. Website LIVE 3:27 PM (38 of 38 jobs, gh-pages 185179cdd169db014f15450e3981910184cde68c, deployment success). APK v0.10.25-70 sent to him in the chat (nobody has installed it on a phone yet). Test link renewed 3:26 PM, version 1798230407-9eef, built from 12d62f78e (main plus DIRECT-63's tool fix): smoke green, 5-1 and 4-8 played to the exit both ways up.
-Known fault in it, told to Matt: 7-8 never gives its third star (cured for 0.10.26).
+## WHAT IS OUT: 0.10.25. WHAT WAITS FOR HIS MERGE: 0.10.26, PR 103 (opened 6:01 PM, not a draft, clean)
+Head `t-eng-w6a-26` d19f04f2c11a4179a9777834a4b73b4758993401; run 51855490143: 37 of 37 green (CHECKED). REL-52 YES. The lead played 2-2, 4-3, 4-4, 5-1, 7-8 on its built page, both ways up: ten of ten to the door, nothing lost (CHECKED).
+After his merge: watch the deploy (gh-pages, deployment status), the APK on Releases (send it in the chat with the version in its file name), renew the test link (slug 6f9a6a43-ac66-4d58-a876-d14b7a84d968, base version 1798230407-9eef).
 
-## TODAY, IN THIS ORDER
-1. RELEASE 0.10.25: OUT, everything promised about it is done.
-2. WORLD 9: chosen and corrected: `reference/design/v2/w9-picks.md` (section "CORRECTED after the hard read" wins), brief `reference/handoffs/briefs-1225/w9-gray.md`. Gray, each on `--toy`:
-   - 9-1 ENG-W6LEAF second round 94ae01a22, painted by ART-W6 at $0, belly and crowns now cured 31e513d157c1489d39d46ec32e1fc64e5bf6797e (CHECKED on stills: YES), whole hash about 6:30, then SCOUT-W7. 9-2 ENG-W5G 112484f4df7f2ad9d841146031a6b03d67329923 `w92` YES, five rulings, next about 6:15, then SCOUT-W7. 9-3 ENG-W9FIRE, first half, now. 9-4 e47c68d245a70c306fb499bb1b789f291713e65a `w94` with all rulings: SCOUT-W7 reads it cold now, then his page; ART-W6 paints it next. 9-5 ENG-W5H 253e9bdbb `w95`, rulings, page tonight.
-   - 5:17 PM: 9-1 ENG-W6LEAF 851caafa525c4784e3a82a9e7e54530f98837e20 painted, YES; SCOUT-W7's list, next about 7:00. 9-2 ENG-W5G 0f65096665171a6cbe0d5200225c1ceac3723e24 stills YES (the ocelot sits down in the steam), a flick in a stop must be kept, then SCOUT-W7. 9-4 ENG-W9FIRE nine rulings, about 6:15; painted by ART-W6 4a2bd05c47242b747f4fdee33d1c5cec5342fb4f `w94p`: YES, sent to Matt 5:03 PM. 9-5 ENG-W5H 9d9c8848864fe499dc608680d99fd2fb23d11351 `w95` built (w95a), won by script by a late and a child's hand both ways up; SCOUT-W7 short look, then his page.
-   - 9-6 ENG-W9HEAT, eight rulings, 6:30 to 7:15. 9-7 ENG-STEPFOOT 0822c8f67c5e730c0d90c7627bb0fc1c4caaede8: all pieces in gray, now all 18 trees as one level; DIRECT-57 plays the six trees as a stranger; page 6b98e723-7403-4f7a-92a7-9ffb95b83a75 (52092b8bd) swaps on their word. 9-8 ENG-W5D c1c166e9a8af7c985ab5597cc7e24ce43ffae86c `w98`: SCOUT-W7 now; before Matt: no four arms, door further off. 9-9 ENG-W5D, tools, about 7:30. 9-3 ENG-W9FIRE after 9-4.
-   - Mood pictures and the paint list: t-art-w6 66e200d55, reference/art/w9-mood (sent to Matt 3:01 PM). To buy LATER, about $2, only after the gray 9-6 and 9-9 are proven, with a price and his yes: spotted shorts, sleeping jaguar, the chairs.
-3. WORLD 8 (0.11.0): ENG-W6MUD joins on a real tree since the merge: 8-7 first (laid, played to its card by touch both ways), then 8-6, 8-9, 8-2, the rest as they get ready, 8-3 before 8-4. The story sign "a net tied shut with a bow" moves from 8-8 to 8-5's quiet place (that one wayside test is red until then, on purpose). FLAG_SOFT for all of World 8; `lean` (ENG-LIGHT: 8-4 and 8-2 were over the speed bar upright, now 0.86 and 0.75 of 4-3) for all of it in one place.
-   - THE STALL IS EXPLAINED (DIRECT-65): a flick with one thumb, a push with the other before the first lifts, and the push was lost, 1 in 45; 0.10.25 cures it (0 of 240,000). Pages built without main f4ea3b3b5 still have it.
-4. NEXT RELEASE 0.10.26, joiner ENG-W6A, second reader REL-52, t-eng-w6a-26. FINAL TREE d19f04f2c11a4179a9777834a4b73b4758993401; LAST FULL RUN 51855490143 since 5:10 PM, about 5:50. (Second run 51851057777: 36 of 37 green, only the picture lists, now in.) Then REL-52's yes, the lead's own play (being built in play53), PR for Matt, not a draft.
-   - THE HELD THUMB SHIPS (lead's ruling 4:44 PM): live, a thumb that is never lifted loses three lives and the game without a word; new, one life, he stands, Dot says why. Said openly in the PR: the bots' put-back bound (0.50 a run) is untouched, but on the old 40 layouts it would be 0.63, on the 160 now used exactly 0.50; put-backs past the first forty did not rise (57 before, 55 now).
-   - For the release after: ENG-BOTS2 counted 70 levels: of 235 help lines due after a fall 181 are never shown ("said before"), worst 2-8, 5-1, 4-4 (REPORTED, 67c582e75). GO: help counts anew at a new place, waits for no gap, dropped once he is past; water line without a log "Flick up a little before the edge."; then the nuts on 1-8 Easy, then a child's hand for World 8. DIRECT-63: 5 s less loading in 4-3.
-5. NOTHING IS BOUGHT: all of World 8 is made from our own paint. World 9's ground strip (t-art-w6 d5c0700f0): hot, crust, lava YES; the shade looks like water, not yet.
+## HIS PAGES (all private)
+| Level | What is on it | Page, version |
+|---|---|---|
+| 8-1 | painted 4f18e0de0 | 031b2980-bed8-476f-b62c-3f27631df615, 1798232969-126b |
+| 8-2 | painted 8d02e9995 | 86c4f584-227f-4857-bec2-f6ca03f3a333, 1798229774-624f |
+| 8-3 | painted, wide throws cured 109e2b66f6cb9fb50be0554e89f529060a28906f (folder w83x) | 6dea1718-f37a-4295-ae6a-162bcf6160a9, 1798239580-1f1e |
+| 8-4 | painted 43a267944 | 7aea96a2-c4be-45d1-b2ba-8ac8e528aa0d, 1798228837-06a1 |
+| 8-5 | painted b189b0fa9a6956e7bce8d8e83465f5d70dee1fec (folder w85w), NEW 5:52 PM | dde480d6-950a-4536-920b-eceb00d92473, 1798239160-77ed |
+| 8-6 | painted f5aa51f64 | 0a7b3e10-8e06-4d6f-ae70-0913ce227640, 1798223780-edd9 |
+| 8-7 | painted 52ad021b0 | 510441b0-99a7-431a-accd-4f0ee854a6c5, 1798233729-edb2 |
+| 8-8 | painted ec73ff8bc | b1e0f31e-fa57-49fb-829c-d196d6f64542, 1798231829-3c31 |
+| 8-9 | painted 54abd2465 | 6fe66560-6729-4a62-afcb-30f5a54488fe, 1798237534-5525 |
+| 8-10 | painted 780c71617 | c3eba8a1-0425-4b57-8134-eba33e359a82, 1798236532-ae48 |
+| 9-5 | painted trial 7bcfe09aad5692e6b848ada58938e1edc31965d4 (folder w95e), NEW 5:56 PM | 46ea710d-29e6-4246-8126-14e31c41f5c4, 1798239361-9da8 |
+| 9-7 | gray, shorter pull, the cough as its end 4a2e080724e9512629c4a42041aa7683df252058 (folder w97e), 6:03 PM. He has not been told about the breath, on purpose | 6b98e723-7403-4f7a-92a7-9ffb95b83a75, 1798239810-0d43 |
+
+## FIRST TOMORROW, IN THIS ORDER
+1. After his merge: the four steps above. Then ENG-W6MUD merges 0.10.26 into World 8's tree and runs the full list once.
+2. DIRECT-68's find: `partSheet.ts` cut a part out of its picture before the picture was in and kept the blank for the whole stage. World 7's stone pieces use the same file: LOOK WHETHER THE LIVE GAME HAS IT, cure in the next release. New rule for builders: a level is looked at in the game itself, not only on its toy page.
+3. 8-3: the thumb that flicks quite at random is lost at monkey 20 again and again (CHECKED: 9 and 6 times in 150 s; before the cure 8 and 9).
+4. 8-5's opening is not good enough (CHECKED, told Matt): upright a black empty sky over a straight strip of leaves, the lamp's light a hard triangle with plain white dots. ENG-W5F with ART-W6.
+5. SCOUT-W7 cold: 9-2, 9-6, 9-1, then 9-4 and 9-8's three changes. Pages for 9-8, 9-1, 9-4 after that.
+
+## THE LEAD'S RULINGS, to send when the lanes start
+- ENG-W6MUD: climbTime's 7 becomes 6, YES (8-7 is laid by hand). 10-9's list: the recorder names what any layout can have. Third full level for SCOUT-W6: 8-1.
+- ENG-W5T: the line that 8-1's falls end, proven by their own test: YES. ENG-W5E: 8-3 keeps `w8night`; 8-2 gets a sky of its own (DIRECT-65 looks at `w8first` first).
+- DIRECT-65: w8Fair: the row about steps without a trunk goes to 8-5, the two about the old rolled 8-2 go with it: YES.
+- ENG-W5F: the firefly she goes after with him in tow: YES. ENG-W89: the pit's edge is the level line where the wood behind turns lighter; the one pillow where he carries her stays the exception.
+- DIRECT-62: no heart per round on Easy, nothing there costs one. First the small windows for her pages, then the old fight and its pictures out.
+- ENG-BOTS2: ropes get "Slide your thumb to creep along."; the taught hand on 8-1 (t-eng-w5t), 8-5 (t-eng-w5f), 8-9 (t-eng-w6basket).
+- ENG-STEPFOOT: about 24 trees and three short walks to 2:00: YES, then measure. ENG-W5H: the tower with roads that come back: YES; the heart for each wall: yes on Easy, Normal after the lead has read the plan.
+- ENG-W9FIRE: the unused light piece goes; the foot in the dark must read as a foot. Owed an answer: "the dark gets hills". ENG-W6LEAF: the eight ideas for the other 80 s. ENG-LIGHT: the sheet of effects at the first skid, after a look at the px it moves. DIRECT-59: the shared touch layer, after 0.10.26 is out.
+- SCOUT-W6's five points on 8-7 go to ENG-W6HERD (first: help when the smallest has stood on him 6 s).
+
+## WORLD 8, THE REAL LEVELS. Plan: `reference/design/v2/w8-picks.md`. Common tree: ENG-W6MUD 4eae0f6527821e53774807b8489b35dcf5dc5017 on t-eng-w6mud (8-1, 8-6, 8-7, 8-8 in it)
+Red on it, all known: 8-8's bow (until 8-5 has the line), 8-6's last flag too far (ENG-SWIM), climbTime (ruled above). All below REPORTED at 5:30 to 6:05 PM.
+| Level | Lane | Real level | Turnover |
+|---|---|---|---|
+| 8-1 | ENG-W5T | in the tree, 9f693773bee09138e011c1c4267af12c073e464c; flags and star not played by hand | reference/qa-reports/ENG-W5T/TURNOVER-8-1.md |
+| 8-2 | DIRECT-65 | eb7574aaa85f1b3aad8a50e4bee90b0c0da747ac, ready but for w8Fair and the full list | reference/qa-reports/DIRECT-82/TURNOVER.md |
+| 8-3 | ENG-W5E | merge c567b4c4e3304f8b30a4b56576d22b0f379d0c92, checks running, not ready | t-eng-w5e |
+| 8-4 | DIRECT-68 | c94241ca83ccb827e1d6583bc6868eea0f58c38f, 2:15, full list owed, end card to look at | reference/design/v2/w8-4-TURNOVER.md |
+| 8-5 | ENG-W5F | a521e7766999d97fc3e455e02a65ba2e3b10ac7c, 1:35 to 1:45, seconds missing | reference/qa-reports/ENG-W5F/w85/TURNOVER.md |
+| 8-6 | ENG-SWIM | in the tree; three more valleys, last flag | t-eng-swim |
+| 8-7 | ENG-W6HERD | in the tree; SCOUT-W6: not yet, one silent standstill, then yes | reference/qa-reports/SCOUT-W6/8-7/READ.md on t-w6-scout |
+| 8-8 | ENG-W6LIGHTS | in the tree; frame time passes; suite's last parts running | t-eng-w6lights |
+| 8-9 | ENG-W89 | the littlest carried home, gray and painted: 62711737f17b38c8cca3d9bafe435d6e616d5503, 1:43 without the end scene; DIRECT-58 reads it | reference/qa-reports/ENG-W89/TURNOVER.md |
+| 8-10 | DIRECT-62 | c1707db7bd4016e74ac7ded608006d02630bc8fa, one level, won both ways up, not switched on | reference/qa-reports/DIRECT-810P/TURNOVER.md |
+
+## WORLD 9. Plan: `reference/design/v2/w9-picks.md` ("Whoever he grows fond of, the level answers, without a word")
+- 9-1 ENG-W6LEAF 44968b4df245514bc83231ae140aa808f2475653, painted. 9-2 ENG-W5G c07bd928a7b02777bf3a9912c3d9c3cdf9dc42ca, gray. 9-3 ENG-W9FIRE first half 40ecb59b4807c4a2e82ece2a7f642f649b3d0ac2, gray.
+- 9-4 ENG-W9FIRE ec9688772ae906d5cb6930b825fa39ab54a2ab45, gray and painted; ART-W6's second paint 4161c78d63c7fa72f167c020b35cc0514509fc78 not joined, not opened by the lead.
+- 9-5 ENG-W5H 03b49ead3dfaf64d154f47fde58d018cb86b50a8; plan for the whole level `reference/design/v2/w9-5-plan.md` on t-eng-w5h. 9-6 ENG-W9HEAT d22bd0ff1c5ec2ad5f6ca7afc80ee6ccc13d1fb5, gray.
+- 9-7 ENG-STEPFOOT 4a2e08072, 18 trees laid, 1:04 for a sure hand. 9-8 ENG-W5D 57346b855418506f77b22080851bb35bf0e9a3fc, gray, two arms, longer way to the door: ready for a page. 9-9 ENG-W5D tools 8565642f024f30ef8ce14d2ae5235432a77c9a79, SCOUT-W7 next.
+
+## THE RELEASE AFTER 0.10.26. Joiner ENG-W6A (eight things in their TURNOVER.md, t-eng-w6a), second reader REL-52
+ENG-BOTS2's help rule and the nuts (two patches, 3e03ef2d28a22bbd9cc8c55fbe0497a4ae14e29e), DIRECT-63's two loading cures (4-3 26.8 to 23.6 s, one run), partSheet's cure, 10-9's list. The older list: `reference/handoffs/after-world-7-tree.md` and the archive page.
 
 ## WAITING FOR MATT
-Nothing blocks. Welcome: his words on the ten sketches, 8-6's parachute, 8-6 in paint (sent 11:16 PM), whether 8-5 is hard enough. Only he can open the lock, the seeds and the draw check for ENG-LIGHT's session (told once).
-
-## WORLD 8: the plan is `reference/design/v2/w8-picks.md` (rulings at the bottom win). All nine are whole and playable in gray.
-From every place he can stand or hang there is a way on or back. A toy's heart 80 to 110 s for a hand that knows it, the LEVEL 2:00 or more, never stretched for the clock. Each page stays as it is until Matt has played it. freshThumb.ts in every toy that puts him back.
-| Level | Old game he picked | Builder | Where it is |
-|---|---|---|---|
-| 8-1 | Super Mario Bros. 3 | ENG-W5T | PAINTED ON HIS PHONE 4:09 PM: 4f18e0de01c5031ac10d04085fd8fa64632ff4c6 (page 031b2980-bed8-476f-b62c-3f27631df615, version 1798232969-126b, folder w81s, `--toy w81p`). REAL LEVEL c815b65f41c88454368589a8ed6cc17172ec94c3 (stills opened: YES; 2:25, three stars; frames 0.87 and 0.80 of 4-3), map line in 61a8513e886d1f4d9775a55f4c6d591ea72286b0; DIRECT-58 plays it by hand; DIRECT-58 YES; two flags and small ones 4ba3352c4da54b2cc6db31a83030f6f3ecb630e5, full checks until about 7, then the join |
-| 8-2 | A Link to the Past | DIRECT-65 | PAINTED ON HIS PHONE 3:16 PM: 8d02e9995a238600c87101501a86f9d5f38aff21 (page 86c4f584-227f-4857-bec2-f6ca03f3a333, version 1798229774-624f, folder w82y). REAL LEVEL a8ba608951c40d3d07a99866f95e2e05103a3f7c: full tests RED on the general check that walks it as one world; CURED at 61d8279196eae3bcb642174ca7659def5bc95377 (the check walks both worlds, no dead end), full tests again till about 6 PM |
-| 8-3 | Donkey Kong Country | ENG-W5E | PAINTED ON HIS PHONE, renewed 4:42 PM: 1ceb813d34a8c3f1f78e0cce929a19a529497bb7 (page 6dea1718-f37a-4295-ae6a-162bcf6160a9, version 1798234946-d472, folder w83t, `--toy w83p`); her shadow is a bat, slow hand's falls 3.0 to 0.7; the lead's script played it whole both ways up. MATT 4:55: the wide throws are nearly impossible, cure about 6:00. Real level paused at bfbab244e |
-| 8-4 | Adventure Island | DIRECT-68 | PAINTED ON HIS PHONE 3:01 PM: 43a267944 (page 7aea96a2-c4be-45d1-b2ba-8ac8e528aa0d, version 1798228837-06a1, folder w84t, `--toy w84level`). REAL LEVEL 41e7d46ba1bea796231b1e81873aebb9fd0ad427: stills opened 4:49 PM: YES; owed: one flag at the turning point, the new end (a flower alone in the dark, "It\'s cold. Sit with it."), 2:00 or more, the suite; SCOUT-W6 plays it cold |
-| 8-5 | Klonoa | ENG-W5F | Phone: gray (page dde480d6-950a-4536-920b-eceb00d92473, version 1798173509-ac04, folder w85p). PAINTED 083e6e9cd92df62f909761dcd5aead4182c636c4 `--toy w85p`, built (w85s) and looked at: lovely; READ-1 cold: YES, "the finest ending I have read"; page waits for one hash about 5:45: ART-W6's roof, ferns, net (4a8d6793b), the second flick that kicks him off her, the black petals on her mouth, stalks, trunk foot, plank |
-| 8-6 | Super Mario World | ENG-SWIM | PAINTED ON HIS PHONE 1:36 PM: f5aa51f64db90ed8601a9685e85ae9761286a6d8 (page 0a7b3e10-8e06-4d6f-ae70-0913ce227640, version 1798223780-edd9, `--toy w86`). REAL LEVEL f1ff9a178cd7868f4915f77b265f842cc09d6683; eight finds in 3ffc0fb88ec16f8872a4d7f0b0000d59c6752d35, too short (1:50): three more valleys, about 6:15; the sleeper opens her eyes in paint a2d916c82 (seen: YES) |
-| 8-7 | Lemmings | ENG-W6HERD | PAINTED ON HIS PHONE 4:22 PM: 52ad021b09abda648a44cd16cd73347e59081f98 (page 510441b0-99a7-431a-accd-4f0ee854a6c5, version 1798233729-edb2, folder w87x, `--toy w87p`), READ-2 yes, my own play both ways up. Full suite running, then laid again by ENG-W6MUD |
-| 8-8 | Mario Bros. 7800 | ENG-W6LIGHTS | PAINTED ON HIS PHONE, renewed 3:50 PM: ec73ff8bcbd44fc1c08b03f903883fac7d4314fd (page b1e0f31e-fa57-49fb-829c-d196d6f64542, version 1798231829-3c31, folder w88x, `--toy night-tree`). DIRECT-57 YES. In the real tree. Owed: on Easy the tree works only after he has; clipcheck, frame time, suite; nobody has heard its music |
-| 8-9 | Oddworld: Abe's Oddysee | ENG-W89 | Phone: gray (page 6fe66560-6729-4a62-afcb-30f5a54488fe, version 1798221193-f261, folder w89y). PAINTED with all points 54abd2465af2564d7a5f327bb0dc437dcc5e5853 `--toy w89p`; DIRECT-58 plays it now, then the lead builds, then his page. Long Log and second moths begun in gray |
-| 8-10 | the Monarch | DIRECT-62 | PAINTED ON HIS PHONE 5:09 PM: 780c71617595192b1b7c7c96b63c2f865e43f7db (page c3eba8a1-0425-4b57-8134-eba33e359a82, version 1798236532-ae48, folder w810v, `--toy w810p`), all three rounds won by script both ways up. REAL LEVEL: playable about 6:45, old fight and its pictures out about 8:30, then the suite |
-
-## THE RELEASE AFTER WORLD 7
-ONE JOINER: ENG-W6A. Tree, order of joins, what each lane still owes: `reference/handoffs/after-world-7-tree.md` ("the last words" at its foot are the newest). Seventeen in; nothing of World 8 in it. Lock, seeds and draw check run on the joined tree.
-- HELD FROM THIS RELEASE: the held thumb (first into the next one). 5-1's red one at x 15,229: a restless hand must be through within 3 falls in 18 of 20, else it is a real trap.
-- LONG RUNS die when a container falls asleep: only as a tracked background task, in parts, each writing what is done.
-- A TEST HAND LIFTS: every flick in a test or player lifts the finger after 0.1 to 0.25 s, and one run holds it.
-- NO DRAWN THUMB, RING OR ARROW anywhere (Matt 10-26, 10-29): Dot and her words only.
-- Player tools: thumbs live inside the page (`--inpage`).
+The merge of PR 103. Welcome, none blocks: his words on 8-3, 8-5, 9-5, 9-7. Only he can open the lock, the seeds and the draw check for ENG-LIGHT's session (told once).
 
 ## KEEP
-Lane looks every 30 minutes while a lane runs; about 25 machines is the ceiling, one stays free for Matt; every lane's push carries [skip ci]. Hugging Face about $48 by the log, $10 stays.
+Lane looks every 30 minutes while a lane runs; about 25 machines is the ceiling, one stays free for Matt; every lane's push carries [skip ci]. Nothing is bought: Hugging Face about $48 by the log, $10 stays; World 9 later about $2, with a price and his yes. Long runs only as a tracked background task. A test hand lifts, does what it was taught, and one run holds. No drawn thumb, ring or arrow anywhere.
