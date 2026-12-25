@@ -69,7 +69,7 @@ Not the moon again. **The last hour before morning, when nothing has a colour ye
 | For | Ours | To make |
 |---|---|---|
 | **The three little ones** | **Jaguar cubs, from 3-9's own frames** (the lead, 12-25; not the monkey babies of 8-3 any more). One of them IS 3-9's cub, free: only a worn ring of fur says so. Twelve poses cut, `reference/qa-reports/ENG-W89/cub-poses.webp` | A wave at the little door; one gathered running step |
-| **The moth** | The one from 8-5's moon: one painting for two levels (ruled; to be asked of ENG-W5F) | Asleep (feelers down), feelers up, flying, sitting with folded wings and looking left and right |
+| **The moth** | **8-5's moon moth, small: one round being for both levels** (ruled 12-24). **In gray since 12-25, 11:55 AM:** asleep she is a round body with a face, her wings laid round her like a blanket; awake two large dark eyes (`round-moth.webp`) | Painted large and in pieces for 8-5 (body with eyes shut and open, four wings, feelers, no glow); for us one picture more: the folded wings |
 | **Dot asleep on his head** | Her sleeping pose is in the game | The one feather: lying, standing. It must be seen upright on a phone |
 | **The gray hour** | See above | Recoloured, by our own tool |
 | **The bloom** | `w5moon/moonflower`, 8-2's | The way it bends when he hangs |
