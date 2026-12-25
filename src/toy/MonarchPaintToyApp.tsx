@@ -13,5 +13,5 @@ for (const [id, lay] of [[MONARCH_TOY, monarchLayout], [MONARCH_TWO, monarchTwoL
 export default function PaintApp() {
   const [there, setThere] = React.useState(painted);
   React.useEffect(() => { if (there) return; const w = window.setInterval(() => { if (painted()) setThere(true); }, 100); return () => window.clearInterval(w); }, [there]);
-  return there ? <><App /><style>{'.mt .mt-over { justify-content: flex-end; padding-right: max(16px, env(safe-area-inset-right)); } .mt .mt-again { width: 72px; height: 72px; }'}</style></> : null;
+  return there ? <><App /><style>{'.mt .mt-over { justify-content: flex-end; padding-right: max(16px, env(safe-area-inset-right)); } .mt .mt-again { width: 72px; height: 72px; padding: 0; }'}</style></> : null;
 }

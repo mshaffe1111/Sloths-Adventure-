@@ -110,7 +110,7 @@ M = A('w8/mountain.webp').crop((1190, 540, 1400, 760)).filter(ImageFilter.Gaussi
 # HER BED: the wood's own moss and small flowers (blooms.webp mossA), thin at both ends
 bl = json.load(open(os.path.join(R, 'src/assets/w8/blooms.json')))['mossA']; mo = A('w8/blooms.webp').crop((bl[0], bl[1], bl[0] + bl[2], bl[1] + bl[3])); q = np.asarray(mo, float); xs = np.arange(mo.width) / mo.width; q[..., 3] *= np.clip(np.minimum(xs, 1 - xs) / .22, 0, 1)[None, :] ** .8 * (np.arange(mo.height)[:, None] < 44 - 14 * np.abs(xs - .5)[None, :] * 2); q[..., :3] *= 1.18; add('bed', Image.fromarray(q.clip(0, 255).astype('uint8'), 'RGBA'), -mo.width / 2, 0)
 add('eye', eye('eyes3'), -37, -37); add('half', eye('eyes2'), -37, -37); add('page', page, -page.width / 2, -page.height / 2)
-for n, c in (('plume', (.42, .92, .92)), ('plumeGold', (1.0, .86, .46)), ('plumeWhite', (1.04, 1.04, 1.04))): add(n, tint(F, c), -F.width / 2, -F.height)
+for n, c in (('plumeGold', (1.0, .86, .46)), ('plumeWhite', (1.04, 1.04, 1.04))): add(n, tint(F, c), -F.width / 2, -F.height)
 add('spread-u', moon(spread, True), -215 * 1.3, -110 * 1.3); s2 = spread.transpose(Image.FLIP_TOP_BOTTOM); add('spread-h', moon(s2, True), -215 * 1.3, -(152 - 110) * 1.3)
 
 if __name__ == '__main__':

@@ -64,7 +64,7 @@ const EYES = [[-26, 283], [27, 283]] as const, EAR = [-38.5, 310] as const;
 export function her(c: G, x: number, y: number, o: Her, hangs: boolean, t: number) {
   const u = hangs ? 1 : -1, n = hangs ? 'h' : 'u', open = Math.max(0, Math.min(1, o.open)), beat = Math.sin(o.flap), breath = 1 + 0.008 * Math.sin(t * 1.7);
   c.save(); c.translate(x, y); c.scale(K, K * breath);
-  const ears = () => { for (const s of [1, -1] as const) { c.save(); c.translate(EAR[0] * s, EAR[1] * u); c.scale(s, 1); const twitch = (t + (s > 0 ? 0 : 2.3)) % 5.1; c.rotate((o.ears ?? 0) * -0.4 * s + (twitch < 0.24 ? 0.12 * Math.sin((twitch / 0.24) * Math.PI) * u : 0)); S.put(c, `ear-${n}` as Part, 0, 0); c.restore(); } };
+  const ears = () => { for (const s of [1, -1] as const) { c.save(); c.translate(EAR[0] * s * u, EAR[1] * u); c.scale(s, 1); const twitch = (t + (s > 0 ? 0 : 2.3)) % 5.1; c.rotate((o.ears ?? 0) * -0.4 * s * u + (twitch < 0.24 ? 0.12 * Math.sin((twitch / 0.24) * Math.PI) * u : 0)); S.put(c, `ear-${n}` as Part, 0, 0); c.restore(); } };
   if (o.wrapped && hangs) { ears(); S.put(c, 'wrap', 0, 0); c.restore(); return; }
   // her wings, behind her
   const spread = open > 0.12, tight = o.tight ?? 0;
@@ -87,9 +87,9 @@ export function her(c: G, x: number, y: number, o: Her, hangs: boolean, t: numbe
 /** her page alone, its middle at (0, 0) of where the canvas stands: as wide as the gray one */
 export const sheet = (c: G, x: number, y: number, a: number) => { c.save(); c.translate(x, y); c.rotate(a); S.put(c, 'page', 0, 0, false, 0.3); c.restore(); };
 /** Dot on his head; `f`: she looks the other way. `up`: her three feathers, 0 to 1; `white`: so near that she looks no more */
-export function dot(c: G, x: number, y: number, f: 1 | -1, up: readonly number[], big: number, white: boolean, t: number) {
+export function dot(c: G, x: number, y: number, f: 1 | -1, up: readonly number[], big: number, white: boolean, t: number, /** he hangs, and she is under him: her fan goes out to the side, never over him */ under = false) {
   for (let i = 0; i < 3; i++) {
-    const u = up[i]; if (u < 0.03) continue; const shake = white ? Math.sin(t * 55 + i * 2) * 0.07 : 0; c.save(); c.translate(x - f * (3 - i * 5) * big, y - 11); c.rotate(f * (i - 1) * 0.26 + shake); const s = ((0.14 + 0.86 * u) * 42 * big) / 170; S.put(c, white ? 'plumeWhite' : 'plumeGold', 0, 0, false, s); c.restore();
+    const u = up[i]; if (u < 0.03) continue; const shake = white ? Math.sin(t * 55 + i * 2) * 0.07 : 0; c.save(); c.translate(x - f * (3 - i * 5) * (under ? 0.4 : 1) * big + (under ? f * 9 : 0), y + (under ? 0 : -11)); c.rotate(f * ((i - 1) * (under ? 0.4 : 0.26) + (under ? 1.75 : 0)) + shake); const s = ((0.14 + 0.86 * u) * (under ? 36 : 42) * big) / 170; S.put(c, white ? 'plumeWhite' : 'plumeGold', 0, 0, false, s); c.restore();
   }
   c.save(); c.translate(x, y + 11); c.scale(f * 0.6, 0.6); if (white) S.put(c, 'dotHid', 0, 0, false, 84 / 264); else wood.dot(c, 0, 0, false); c.restore();
 }
@@ -99,8 +99,10 @@ export const fly = (c: G, x: number, y: number, a: number, /** it sits on her: o
 export const lamp = (c: G, x: number, y: number, r: number, a: number) => { D.put(c, 'warm', x, y, false, r * 0.036, a * 0.8); D.put(c, 'star', x, y, false, r * 0.04, a); };
 /** HOW LONG YET, round a place: a ring of small lights that go out one after another, from the top round */
 export function ring(c: G, x: number, y: number, rx: number, ry: number, left: number, t: number, a = 1) {
-  const n = Math.max(14, Math.round((rx + ry) / 5)); for (let i = 0; i < n; i++) { const u = Math.max(0, Math.min(1, left * n - i)), w = -Math.PI / 2 + (Math.PI * 2 * i) / n; if (u > 0) D.put(c, 'warm', x + Math.cos(w) * rx, y + Math.sin(w) * ry, false, 0.085 + 0.012 * Math.sin(t * 5 + i), a * u); }
+  const n = Math.max(14, Math.round((rx + ry) / 5)); for (let i = 0; i < n; i++) { const u = Math.max(0, Math.min(1, left * n - i)), w = -Math.PI / 2 + (Math.PI * 2 * i) / n; if (u <= 0) continue; const px = x + Math.cos(w) * rx, py = y + Math.sin(w) * ry; D.put(c, 'warm', px, py, false, 0.13 + 0.012 * Math.sin(t * 5 + i), a * u); D.put(c, 'warm', px, py, false, 0.055, a * u); D.put(c, 'warm', px, py, false, 0.04, a * u); }
 }
+/** his own eye, open or shut, as large as it takes to see which (he hangs, so it stands on its head as he does) */
+export function hisEye(c: G, x: number, y: number, w: number, shut: boolean) { const p = wood.MOUNTAIN.part(shut ? 'lid' : 'eye'); if (!p) return; const h = (p.c.height * w) / p.c.width; c.save(); c.translate(x, y); c.rotate(Math.PI); c.drawImage(p.c, -w / 2, -h / 2, w, h); c.restore(); }
 /** a point of light in his sleep, `r` px; `cold`: a place she could hang */
 export const point = (c: G, x: number, y: number, r: number, a: number, cold: boolean) => D.put(c, cold ? 'halo' : 'warm', x, y, false, r * 0.034, Math.min(1, a * 1.35));
 /** he himself in his sleep: a soft light that comes and goes with his breath; no ring */

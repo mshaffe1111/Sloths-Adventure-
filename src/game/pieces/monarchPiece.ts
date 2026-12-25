@@ -264,6 +264,7 @@ export class MonarchPiece implements StagePiece {
   /** twigs where she can hang; her, where his light reaches her */
   private wood(c: Ctx, host: PieceHost) {
     const m = this.m, p = host.player, P = this.paint;
+    if (P && this.shut) return; // (his eyes are shut for good, and the wood behind them is not seen)
     if (P && !this.row.flowers) { art.hall(c, host.view, host.t, this.row); if (this.r3) for (const q of this.row.perches) art.bed(c, q.x, q.y - 24); } // (round two is the flowers' own picture: pieces/dreamPiece.ts)
     if (this.off) { const S = this.shown, to = S ? Math.sign(S.x - m.x) : 0, k = S && this.touch.t < 2.2 ? Math.min(1, this.touch.t * 6, (2.2 - this.touch.t) * 3) : 0; if (m.perch && !m.has) { c.save(); c.translate(m.x, m.y); c.rotate(-0.17 * to * k); c.translate(-m.x, -m.y); this.upside(c, m.x, m.y, { tight: k, looks: to * k, open: m.mode === 'settles' ? 0.9 : m.looks ? 0.75 : 0.3 * m.stir, flap: host.t * (m.looks ? 5 : 9), reads: m.mode === 'hangs' && !m.looks ? m.gives : 0, turns: m.stir > 0 ? 0 : this.turning(host.t), ears: m.ear, f: m.ear }); c.restore(); } return; }
     c.strokeStyle = '#46464e'; c.lineWidth = 6;
@@ -432,6 +433,7 @@ export class MonarchPiece implements StagePiece {
     // (he sleeps on, and nothing has happened: his lids open a crack by themselves and fall shut again, and not again for 6 s; in round three only after she has been all the way round, for he is reading the map (W8-PITCH-1). Sooner the first time; never while he hangs at a perch, where shut is right. NOTHING IS DRAWN FOR HIS THUMB, no finger,
     //  no ring, no dot: Matt, 10-26 and 10-29; Dot, her feathers and her words, and himself, say it)
     const peeks = this.dream >= 1 && this.held === null && this.r3?.how !== 'on' ? this.m.off - (this.r3 ? this.r3.lap + MONARCH.asleep : this.woke ? 6 : 3.2) : -1, w = peeks > 0 ? Math.max(0, Math.sin(Math.min(1, (peeks % (this.r3 ? this.r3.lap : 6)) / 0.9) * Math.PI)) : 0;
+    this.shut = this.dream >= 1 && w <= 0 && !this.row.flowers;
     if (this.dream > 0) this.asleep(c, host, this.dream * (1 - 0.8 * w));
     if (w > 0.02) (this.paint ? art.eyelids : drawEyelids)(c, v.w, v.h, 1 - 0.6 * w);
     // (shut, there is no lid to see any more: the wood is behind it)
@@ -444,7 +446,7 @@ export class MonarchPiece implements StagePiece {
     const R3 = this.r3, hung = !R3 && m.perch && (m.mode === 'settles' || m.mode === 'hangs' || m.mode === 'breath'), end = p.x + (p.x - R.x0 > R.x1 - p.x ? -1 : 1) * 640, q = hung || R3 ? { x: m.x, y: m.y } : { x: Math.max(R.x0 + 80, Math.min(R.x1 - 80, end)) + Math.sin(t * 0.8) * 60, y: R.boughs[0].y - 40 + Math.cos(t * 1.1) * 14 };
     const up = !R3 && !this.dreams && m.pages >= 2 && p.y > R.boughs[0].y + 4 ? this.ledge(p) : null, /* (his way up is in the picture too, on whichever side) */ lo = Math.min(p.x, q.x, up ? up.x0 : Infinity), hi = Math.max(p.x, q.x, up ? up.x1 : -Infinity), across = R3 ? R.x1 - R.x0 + 60 : Math.min(R.x1 - R.x0 + 60, Math.max(tall ? 1150 : 1900, hi - lo + (up ? 160 : 420), Math.abs(q.x - p.x) + 420)), k = v.w / across, ky = tall ? (R3 ? (0.62 * v.h) / (R.floor - R.boughs.reduce((o, q) => Math.min(o, q.y), R.floor) + 90) : k * 1.75) : k * 1.15, mid = Math.max(R.x0 - 30 + across / 2, Math.min(R.x1 + 30 - across / 2, (lo + hi) / 2)), top = Math.min(...R.boughs.map((o) => o.y)), X = (x: number) => v.w / 2 + (x - mid) * k, Y = (y: number) => v.h * (tall ? (R3 ? 0.53 : 0.46) : 0.5) + (y - (R.floor + top) / 2) * ky, big = Math.min(1, (tall ? 2 : 1.7) * k);
     c.globalAlpha = a; if (this.paint) art.lids(c, v.w, v.h, t); else { c.fillStyle = '#05060c'; c.fillRect(0, 0, v.w, v.h); }
-    const point = (x: number, y: number, r: number, al: number, f: string) => { if (this.paint) { c.globalAlpha = a; art.point(c, x, y, r, al, f === '#8fd0ff'); return; } c.globalAlpha = a * al; c.fillStyle = f; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); };
+    const point = (x: number, y: number, r: number, al: number, f: string) => { if (this.paint) { c.globalAlpha = a; if (r > 3) art.lamp(c, x, y, r, al); else art.point(c, x, y, r, al, f === '#8fd0ff'); return; } c.globalAlpha = a * al; c.fillStyle = f; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); };
     const line = (x0: number, x1: number, y: number, r: number) => { const n = Math.max(2, Math.round((x1 - x0) / 36)); for (let i = 0; i <= n; i++) if (X(x0 + ((x1 - x0) * i) / n) > -4 && X(x0 + ((x1 - x0) * i) / n) < v.w + 4) point(X(x0 + ((x1 - x0) * i) / n), Y(y), r, 0.55 + 0.25 * Math.sin(t * 1.5 + i + y), C.light); };
     line(R.x0, R.x1, R.floor, 2.2); for (const q of R.boughs) line(q.x0, q.x1, q.y, q.row === 2 ? 1.6 : 2.2);
     if (!R3) for (const q of R.perches) point(X(q.x), Y(q.y) + 5, 1.8, 0.7, '#8fd0ff');
@@ -461,6 +463,7 @@ export class MonarchPiece implements StagePiece {
     const fold = m.out ? 1 : hung && m.reached ? Math.max(0, Math.min(1, (m.off - MONARCH.asleep + 0.35) / (MONARCH.folds + 0.35))) : 0;
     c.save(); c.translate(X(q.x), Y(q.y)); c.scale(big, big);
     if (R3) { if (R3.mode === 'hangs') this.upside(c, 0, 0, { open: 0.5, flap: 0, f: 1 }); else this.her(c, 0, 0, { open: 1, flap: t * 8, f: R3.stop(R3.k).x < R3.x ? -1 : 1 }); }
+    else if (hung && this.paint && !m.reached) { art.asleepHere(c, 0, 66, 0.8, 0, a * 0.8); this.upside(c, 0, 0, { wrapped: true, open: 0, flap: 0, f: 1 }); }
     else if (hung) this.upside(c, 0, 0, { wrapped: !m.reached, open: m.reached ? 0.85 * (1 - fold) : 0, flap: t * 3, reads: m.out ? m.gives : 0, turns: this.turning(m.off - MONARCH.asleep - 0.5), f: p.x < q.x ? -1 : 1 }); else this.her(c, 0, 0, { open: 1, flap: t * 5, f: p.x < q.x ? -1 : 1 });
     if (m.out || R3) for (let i = 0; i < 3; i++) { const w = (t * 0.4 + i / 3) % 1; this.note(c, 52 + w * 34, 80 - w * 60, 26, 1 - w, a); }
     c.restore();
@@ -470,9 +473,10 @@ export class MonarchPiece implements StagePiece {
     if (R3 && R3.how === 'on') {
       const g = R3.stop(R3.howAt), T = R3.howT, left = X(g.x) > v.w / 2, b1 = big * 1.5, x = X(g.x) + (left ? -46 : 46), y = Y(g.y), shut = T > -ROUND.dare + 0.2, n = T > -ROUND.dare ? 3 : ROUND.beats.filter((q) => T > -q).length, pop = Math.max(0, Math.min(1, (T - 0.05) / 0.25));
       c.save(); c.globalAlpha = 0.95; c.translate(x, y); c.scale(b1, b1); const side = this.side; this.side = left ? -1 : 1; this.hung(c, shut ? { ...p, sleepy: { droop: 3, seat: null } } : { ...p, sleepy: undefined }, t, 0, 0, 1);
-      if (!shut) for (const k of [-10, 10]) { this.el(c, k, 66, 9.5, 9.5, '#ffffff', C.ink); this.el(c, k - this.side * 2.5, 66, 4, 4.6, C.ink); } else for (const k of [-10, 10]) { c.strokeStyle = C.ink; c.lineWidth = 4.5; c.beginPath(); c.arc(k, 62, 7, Math.PI + 0.3, -0.3); c.stroke(); }
+      if (this.paint) for (const k of [-11, 11]) art.hisEye(c, k, shut ? 63 : 66, 21, shut);
+      else if (!shut) for (const k of [-10, 10]) { this.el(c, k, 66, 9.5, 9.5, '#ffffff', C.ink); this.el(c, k - this.side * 2.5, 66, 4, 4.6, C.ink); } else for (const k of [-10, 10]) { c.strokeStyle = C.ink; c.lineWidth = 4.5; c.beginPath(); c.arc(k, 62, 7, Math.PI + 0.3, -0.3); c.stroke(); }
       this.bird(c, this.side * 44, 92, this.side, host, { /* (beside his head: his eyes are what this is about) */ n, white: T > -ROUND.dare }); this.side = side; c.restore();
-      if (pop > 0) { const px = Math.max(52, Math.min(v.w - 52, X(g.x))), py = y + 62 * k + (tall ? 88 : 66); c.globalAlpha = 0.35 * pop; c.fillStyle = C.gold; c.beginPath(); c.arc(px, py, 42 * pop, 0, 7); c.fill(); c.globalAlpha = 1; for (const s of [0, 1]) { c.save(); c.translate(px - 13 + s * 26, py - s * 5); c.scale(1.15 * pop, 1.15 * pop); this.sheet(c, 0, 0, s ? 0.18 : -0.14); c.restore(); } }
+      if (pop > 0) { const px = Math.max(52, Math.min(v.w - 52, X(g.x))), py = y + 62 * k + (tall ? 88 : 66); if (this.paint) { c.globalAlpha = 1; art.asleepHere(c, px, py, 0.75, 0, pop); art.lamp(c, px, py, 26 * pop, 0.7); } else { c.globalAlpha = 0.35 * pop; c.fillStyle = C.gold; c.beginPath(); c.arc(px, py, 42 * pop, 0, 7); c.fill(); } c.globalAlpha = 1; for (const s of [0, 1]) { c.save(); c.translate(px - 13 + s * 26, py - s * 5); c.scale(1.15 * pop, 1.15 * pop); this.sheet(c, 0, 0, s ? 0.18 : -0.14); c.restore(); } }
     }
     c.globalAlpha = 1;
   }
@@ -512,7 +516,7 @@ export class MonarchPiece implements StagePiece {
     const t = host.t, stop = this.feather[2] > 0.5, q = host.player, dares = as ? as.white : this.m.dares({ x: q.x, y: q.y, grounded: q.grounded }), shake = dares ? Math.sin(t * 55) * 4 : 0,
       // (as large to the eye sideways as upright)
       px = (c.canvas?.clientWidth || host.view.w) / host.view.w, big = this.dream > 0 ? 1 : Math.max(1, Math.min(1.8, 0.88 / px));
-    if (this.paint) art.dot(c, x, y, f, as ? [0, 1, 2].map((i) => +(as.n > i)) : this.feather, big, dares, t);
+    if (this.paint) art.dot(c, x, y, f, as ? [0, 1, 2].map((i) => +(as.n > i)) : this.feather, big, dares, t, this.held !== null || !!as);
     else {
     for (let i = 0; i < 3; i++) {
       const u = as ? +(as.n > i) : this.feather[i], bx = x - f * (5 - i * 4) * big, lean = f * (i - 1) * (9 - 1 * u) + shake * (i % 2 ? -1 : 1), len = (5 + 37 * u) * big;
@@ -536,6 +540,8 @@ export class MonarchPiece implements StagePiece {
   private pale = 1;
   /** the clock of this picture (s): she breathes and blinks by it */
   private now = 0;
+  /** nothing of the wood is seen: his sleep lies over all of it */
+  private shut = false;
   private bubble(c: Ctx, text: string, x: number, y: number, fill: string, v: PieceHost['view'], /** `y` is its foot, not its middle */ foot = false) {
     // (never under 17 px on the glass, both ways up)
     const s = Math.max(19, (17 * v.w) / (c.canvas?.clientWidth || v.w)), L = s * 1.26;
