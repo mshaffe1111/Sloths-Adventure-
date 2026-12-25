@@ -345,7 +345,7 @@ export const WorldMap: React.FC<WorldMapProps> = ({
                       <PaintedIcon key={n} name="star" size={19} className={n <= picked.stars ? 'on' : 'pic-off'} />
                     ))}
                   </span>
-                  {picked.completed && <span>Best {fmtTime(picked.bestTime)}</span>}
+                  {picked.completed && !picked.untimed && <span>Best {fmtTime(picked.bestTime)}</span>}
                   {picked.completed && picked.highScore > 0 && <span>{picked.highScore.toLocaleString()} pts</span>}
                 </div>
               ) : (

@@ -97,6 +97,8 @@ export interface LevelConfig {
   objectiveType: ObjectiveType;
   /** what its card asks for in the level's own words, after "This stage:", where it is not the shrine ("all four through the hall") */
   goalWords?: string;
+  /** no clock behind it (stagePlan.ts StageSpec.untimed), so the map names no best time either: nobody is told to hurry through a quiet level (the lead, 12-25) */
+  untimed?: true;
   /** what the map says beside its number, where the word of its kind would be untrue ("Sprint" on a level nobody runs in): the kind goes on choosing the music and the door (the lead, 12-25) */
   map?: MapWord;
   /** (ENG-W6HERD) no trail in the HUD: nothing here is walked along to its end, the level shows itself how far he is */
