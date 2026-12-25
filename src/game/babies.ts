@@ -34,5 +34,11 @@ export function comesTo(row: BabiesRow, q0: Fly, secs = 1.3): { by: number; at: 
   for (let s = dt; s < secs; s += dt) { flyStep(q, dt); const by = nearMother(row, q); if (by >= 0) return { by, at: s }; }
   return { by: -1, at: secs };
 }
+/** ... leaned, only as hard as is needed (as the monkeys, troop.ts hurl): of all speeds from his whole lean down, the hardest that comes to her whose eyes are open; else his whole lean */
+export function babyHurl(row: BabiesRow, f: number, lean: number, open: number): { fly: Fly; by: number } {
+  const whole = babyThrow(row, f, lean), by = comesTo(row, whole).by; if (lean < 0.02 || by === open) return { fly: whole, by };
+  const v = BABIES.arm.v[0] + (BABIES.arm.v[1] - BABIES.arm.v[0]) * lean, least = BABIES.arm.v[0] * (TROOP.least / TROOP.v[0]);
+  for (let w = v - TROOP.try; ; w -= TROOP.try) { const k = Math.max(w, least) / v, q = { ...whole, vx: whole.vx * k, vy: whole.vy * k }; if (comesTo(row, q).by === open) return { fly: q, by: open }; if (w <= least) return { fly: whole, by }; }
+}
 export const nearMother = (row: BabiesRow, q: { x: number; y: number }): number => MOTHERS.findIndex((m) => Math.hypot(q.x - row.x - m.x, q.y - row.y - m.y - TROOP.L) < BABIES.reach);
 export const babyThrow = (row: BabiesRow, f: number, lean: number): Fly => throwAt(row, f, lean, BABIES.arm);
