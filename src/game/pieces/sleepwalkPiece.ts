@@ -66,7 +66,9 @@ export class SleepwalkPiece implements StagePiece {
     // (his claws hold at a bough's end: he does not run off it. A leap takes him over)
     if (!r.hangs && p.grounded) for (const e of this.row.ends ?? []) if (Math.abs(p.y - e.y) < 8 && (p.x - e.x) * e.dir > -16 && (p.x - e.x) * e.dir < 12) { p.x = e.x - 16 * e.dir; if (p.vx * e.dir > 0) p.vx = 0; }
     // (he stands under a gap and flicks straight up: a whole floor, as from bridge to bridge)
-    const T = r.row.tree ? r.row : this.tree?.run.row, up = T && this.stood && !p.grounded && p.vy < -60 && !host.steer ? this.over(p, T) : undefined; this.stood = p.grounded && !r.hangs; if (up) host.toss?.(PHYS.jumpV * SPRING, ((up.x0 + up.x1) / 2 - p.x) / 0.7);
+    const T = r.row.tree ? r.row : this.tree?.run.row, flick = this.stood && !p.grounded && p.vy < -60 && !host.steer, up = T && flick ? this.over(p, T) : undefined;
+    // (and under the bough with the leaves the same: up on to it)
+    if (flick && !up && this.root.ground?.leaves?.some((l) => p.y - l.y > 60 && p.y - l.y < 200 && Math.abs(p.x - l.x) < 86)) host.toss?.(PHYS.jumpV * 1.12, 0); this.stood = p.grounded && !r.hangs; if (up) host.toss?.(PHYS.jumpV * SPRING, ((up.x0 + up.x1) / 2 - p.x) / 0.7);
     if (!r.hangs) {
       // (out over the ground again: there the others are)
       const L = this.land_, t = this.tree; if (L && t && r === t.run && p.x > t.run.row.tree!.x1 + 60 && p.y > L.row.ground!.home.y - 130) { this.run = L; return this.places(host); }

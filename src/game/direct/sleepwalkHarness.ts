@@ -29,12 +29,12 @@ export function sleepLayout(way: SleepWay = 'tree', _s: Setting = 'normal'): Dir
 
 /** the ground: home on the left, a gap, one that butts against a stone, a gap, a bough overhead with one asleep behind leaves, two round a stump, a gap, two that make for the pond, and one beyond it */
 function groundLayout(X = 0, y = 1000): DirectLayout {
-  const G = 116, STUMP = 58, ends = [620, 1300, 1950, 2500, 2740].map((e) => X + e), width = X + 3300, height = y + 500, last = X + 3080, floors: Floor[] = [];
-  let x = 0; for (const e of ends) { floors.push(stone(x, e, y)); x = e + G; } floors.push(stone(x, last, y), stone(last, last + 40, y - 330, 830), stone(X + 1470, X + 1650, y - 150, 24), /* (the stump's top: it looks like a step up to the bough, and is one) */ stone(X + 1715, X + 1775, y - STUMP, 24));
+  const G = 116, STUMP = 58, /** (one flick reaches it, a short one from the stump) */ BOUGH = 100, ends = [620, 1300, 1950, 2500, 2740].map((e) => X + e), width = X + 3300, height = y + 500, last = X + 3080, floors: Floor[] = [];
+  let x = 0; for (const e of ends) { floors.push(stone(x, e, y)); x = e + G; } floors.push(stone(x, last, y), stone(last, last + 40, y - 330, 830), stone(X + 1470, X + 1650, y - BOUGH, 24), /* (the stump's top: it looks like a step up to the bough, and is one) */ stone(X + 1715, X + 1775, y - STUMP, 24));
   const sleepwalk: SleepRow = { boxes: boxes(floors, height), gaps: ends.map((e) => ({ x0: e, x1: e + G, y })), dens: [], nest: { x: X + 240, y }, enough: 5,
-    ground: { home: { x: X + 240, y }, dozes: 0, water: [{ x0: ends[3], x1: ends[3] + G, y: y + 34 }, { x0: ends[4], x1: ends[4] + G, y: y + 34 }], leaves: [{ x: X + 1600, y: y - 150 }], strays: [
+    ground: { home: { x: X + 240, y }, dozes: 0, water: [{ x0: ends[3], x1: ends[3] + G, y: y + 34 }, { x0: ends[4], x1: ends[4] + G, y: y + 34 }], leaves: [{ x: X + 1600, y: y - BOUGH }], strays: [
       { x: X + 930, y, does: 'butts' }, { x: X + 1745, y, does: 'rounds', r: 58, tall: STUMP, from: 0.6 }, { x: X + 1745, y, does: 'rounds', r: 58, tall: STUMP, from: 3.4 },
-      { x: X + 2330, y, does: 'strays', near: 720, falls: 1 }, { x: X + 2190, y, does: 'strays', near: 300 }, { x: X + 1600, y: y - 150, does: 'butts', hidden: true }, { x: X + 2990, y, does: 'butts', hidden: true }] } };
+      { x: X + 2330, y, does: 'strays', near: 720, falls: 1 }, { x: X + 2190, y, does: 'strays', near: 300 }, { x: X + 1600, y: y - BOUGH, does: 'butts', hidden: true }, { x: X + 2990, y, does: 'butts', hidden: true }] } };
   return { width, height, spawn: { x: X + 330, floor: y }, exit: { x: X + 120, floor: y }, gray: true, endsSelf: true, sleepwalk, beats: [{ name: 'they have walked off', x0: 0, x1: width, floors }] };
 }
 /** the meeting alone: one gap, three from the left and four from the right. Walls on both sides, so nobody falls for being turned round. Each bunch's pegs stand just beyond the gap, for who has come over him */

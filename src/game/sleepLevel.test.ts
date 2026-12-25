@@ -45,6 +45,10 @@ test('he goes up with five: she asks, once; he may go out again, and whom he fin
   // (one drops off: she says so, and wonders)
   Object.assign(q.tells, { n: 6 }); Object.assign(L.walkers[6], { how: 'floats', t: -1 }); wait(0.6); assert.equal(q.tells.say, 'Five. ...Five?');
 });
+for (const held of [1, 3, 9]) test(`under the bough with the leaves one flick takes him up on to it, the thumb on it for ${held} frames`, () => {
+  const t = chairToy(SLEEP_TOY, (s) => sleepLayout('ground', s), 'normal'), l = sleepLayout('ground').sleepwalk!.ground!.leaves![0]; t.frame({}); Object.assign(t.p, { x: l.x - 60, y: 1000, vx: 0, vy: 0 }); for (let i = 0; i < 8; i++) t.frame({});
+  for (let i = 0; i < held; i++) t.frame({ press: i === 0, jump: true }); for (let i = 0; i < 40; i++) t.frame({}); assert.equal(t.p.y, l.y); assert.ok(t.p.grounded);
+});
 /** the higher meeting: three on the left and four on the right, asleep, and they have met before */
 const high = () => {
   const R = new Sleepwalk(sleepLayout('high').sleepwalk!.ground!.up!), y = R.row.meets![1], gap = R.row.gaps.findIndex((g) => g.y === y), g = R.row.gaps[gap]; R.met = 1;

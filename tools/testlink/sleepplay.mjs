@@ -29,9 +29,10 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].filter(([n]) =
   const run = async (d) => { if (on === d) return; await lift(); await page.waitForTimeout(30); await touch('touchStart'); for (const k of [14, 34, 58, 72]) await touch('touchMove', tx + d * k); on = d; };
   const flick = async (d) => { await lift(); await page.waitForTimeout(30); await touch('touchStart'); for (const k of [1, 2, 3, 4, 5]) await touch('touchMove', tx + d * k * 13, ty - k * 15); on = d || 9; };
   const pull = async () => { if (on === 7) return; await lift(); await page.waitForTimeout(30); await touch('touchStart'); for (const k of [14, 34, 58, 72]) await touch('touchMove', tx, ty + k); on = 7; };
-  const hand = newHand(4, argv.includes('--never') ? false : argv.includes('--never-up') ? 'ground' : true, argv.includes('--five')), seen = []; let shot = 0, longest = 0, last = 0, act = { do: 'stand' }, next = act, due = 0, hung = false;
+  const trail = [], began = Date.now(), hand = newHand(4, argv.includes('--never') ? false : argv.includes('--never-up') ? 'ground' : true, argv.includes('--five')), seen = []; let shot = 0, longest = 0, last = 0, act = { do: 'stand' }, next = act, due = 0, hung = false;
   for (const end = Date.now() + 200000; Date.now() < end; await page.waitForTimeout(16)) {
     const s = await S(), now = Date.now(); seen.push([now, s]); if (s.done) break;
+    if (now > (trail.at(-1)?.[0] ?? 0) + 3000) trail.push([now, `${((now - began) / 1000).toFixed(0)} s: him ${Math.round(s.x)},${Math.round(s.y)}${s.g ? '' : ' air'}${s.hangs === null ? '' : ` hangs ${s.hangs}`}, thumb ${JSON.stringify(act)} | ${s.walkers.map((w) => `${w.how}${Math.round(w.x)}`).join(' ')}`]);
     if (s.hangs !== null && !hung && act.do === 'run') { await lift(); act = next = { do: 'stand' }; } hung = s.hangs !== null;
     // (what he acts on is what stood there `late` s ago; where he himself is he feels at once)
     const old = seen.findLast(([t]) => t <= now - late * 1000)?.[1] ?? seen[0][1], w = hand({ ...s, walkers: old.walkers });
@@ -46,6 +47,7 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].filter(([n]) =
   await lift(); const s = await S(); await page.waitForTimeout(1300); await page.screenshot({ path: path.join(out, `${name}-end.png`) });
   const whole = (await page.evaluate(() => window.__toy.engine().gameTime)) - 1.3, log = await page.evaluate(() => window.__toy.engine().pieces.find((q) => q.kind === 'sleepwalk').run.log);
   console.log(`${name}, hand ${late} s${argv.includes('--easy') ? ', Easy' : ''}: ${s.done ? 'HOME' : 'NOT DONE'} at ${s.t.toFixed(1)} s, the whole round ${whole.toFixed(0)} s, ${log.filter((e) => e.what === 'falls').length} fell, ${log.filter((e) => e.what === 'takes').length} bridges, longest without a move ${longest.toFixed(1)} s`);
+  if (!s.done || whole > opt('long', 130)) console.log('   the trail:\n    ', trail.map((q) => q[1]).join('\n     '));
   console.log('  ', log.filter((e) => !['on', 'off'].includes(e.what)).map((e) => `${e.t.toFixed(1)} ${e.what}${e.who ?? ''}${e.n !== undefined ? `/${e.n}` : ''}`).join(', '));
 }));
 await browser.close(); srv.close();
