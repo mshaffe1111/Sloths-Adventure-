@@ -50,7 +50,6 @@ export const TROOP = {
   lost: 330,
   /** the other troop: it has him this long (s) before it throws him back, and he is this long in the air (s) */
   gloats: 0.62, backIn: 0.6, /** and after so many times she laughs too hard to catch him */ tires: 3,
-  /** thrown so many times into nothing by the same one, where only a lean gets him on, and never a lean: from then on she leans out for him at once */ twice: 2,
   /** thrown up by her: so long in the air (s), and only who was let go this far out (rad) */
   liftIn: 0.95, high: 0.85,
 } as const;

@@ -191,15 +191,3 @@ test('the jump that brings him into her hands is no flick: pressed as she takes 
     assert.equal(t.by, i, `jump ${late}: a wrong flick, and she holds him`); assert.equal(t.log.at(-1)!.what, 'spared');
   }
 });
-
-test('where only a lean gets him on, a thumb that flicks at random and never leans is not lost for good: thrown into nothing twice, she leans out for him at once', () => {
-  const { r, t } = start(5), q = t as unknown as { take(i: number, x: number, y: number, d: number): void; rocks: number; lean: number; fly: unknown }, i = rows.findIndex((m) => m.does);
-  q.take(i, rows[i].x, rows[i].y + 150, 1); assert.ok(q.rocks >= 0, 'only a lean gets him on from her'); const to = q.rocks; let falls = 0, on = false; const soon: number[] = [];
-  while (falls < 6 && !on) {
-    q.take(i, rows[i].x, rows[i].y + 150, 1); const n = t.log.length; let lean = 0;
-    for (let f = 1; f < 300 && !on; f++) { r.frame({ press: f % 33 === 0 }); if (f < 45 && t.by === i) lean = Math.max(lean, Math.abs(q.lean)); on = t.by === to; if (t.by !== i && !q.fly && !on) break; }
-    soon.push(lean); assert.ok(t.log.length > n); if (!on) falls++;
-  }
-  assert.ok(on, `he gets on to ${to + 1}`); assert.equal(falls, TROOP.twice, 'by the third time');
-  assert.ok(soon.slice(0, TROOP.twice).every((l) => l < 0.05) && soon[TROOP.twice] > 0.3, `she leans for him only then: ${soon}`);
-});
