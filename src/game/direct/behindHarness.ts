@@ -14,6 +14,8 @@ const style = 'moss_stone' as const;
 const X0 = 400, X1 = 900, F = 3000, H = 176, UP = 88, T = 24, HIGH = 290;
 /** sideways the view is this tall: what it shows of the tower, and of what follows him */
 const LAND = 430;
+/** past the last gate the tower ends, and he walks out under the sky: so far to the door, about a second and a half of it, with what followed him at his side */
+const WIDE = 1400, DOOR = 1236;
 const HOP = F - 4 * H, ROW = HOP - HIGH, FAR = ROW - HIGH, DEEP = FAR - H, TWO = DEEP - HIGH, LAST = TWO - H;
 /** each storey's floor: the plain way, the lantern on his way, the turn, the hop for its sake (one; then two, and a ring to hold), a dead end with such a lantern in it, two lanterns, the last ring */
 export const S98 = { plain: F, back: F - H, first: F - 2 * H, turn: F - 3 * H, hop: HOP, row: ROW, far: FAR, deep: DEEP, two: TWO, last: LAST } as const;
@@ -28,12 +30,12 @@ export function behindLayout(_s: Setting, way: Way98 = 'whole'): DirectLayout {
   const storey = (x0: number, x1: number, y: number): Floor => ({ x0, x1, y, style, thin: T, roof: true });
   const right = (y: number) => solid(810, X1, y - UP, UP), left = (y: number) => solid(X0, 490, y - UP, UP), mirror = (f: Floor): Floor => ({ ...f, x0: M(f.x1), x1: M(f.x0) });
   return {
-    width: 1300, height: F + 200, spawn: { x: k.x, floor: k.floor }, exit: { x: M(436), floor: S.last }, gray: 'night', room: { x0: X0, x1: X1, land: LAND },
+    width: WIDE, height: F + 200, spawn: { x: k.x, floor: k.floor }, exit: { x: DOOR, floor: S.last }, gray: 'night', room: { x0: X0, x1: X1, land: LAND, out: { from: M(490) + 14, floor: S.last, x1: DOOR + 90 } },
     beats: [{
-      name: 'the thread', x0: 0, x1: 1300,
+      name: 'the thread', x0: 0, x1: WIDE,
       climbs: [{ x: 434, top: S.hop, bottom: S.turn }, ...[{ x: 434, top: S.row, bottom: S.hop }, { x: 862, top: S.far, bottom: S.row }, { x: 438, top: S.two, bottom: S.far }].map(turned)],
       floors: [
-        { x0: 0, x1: 1300, y: F, style }, solid(0, X0, top, F - top), solid(X1, 1300, top, F - top),
+        { x0: 0, x1: WIDE, y: F, style }, solid(0, X0, top, F - top), solid(X1, WIDE, S.last, F - S.last),
         right(S.plain), storey(X0, 790, S.back), solid(610, 650, S.back - 60, 60),
         left(S.back), storey(510, X1, S.first),
         right(S.first), storey(X0, 790, S.turn),
