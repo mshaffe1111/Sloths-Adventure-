@@ -142,10 +142,10 @@ export function paintSitter(ctx: G, x: number, y: number, up: number, look: Pt, 
 export function paintLog(ctx: G, x0: number, x1: number, y: number): void {
   const p = P.log, k = p[6], one = p[2] / k, n = Math.max(1, Math.round((x1 - x0) / (one * 0.96))), w = (x1 - x0) / n; for (let i = 0; i < n; i++) { const f = i % 2 ? -1 : 1; ctx.save(); ctx.translate(x0 + w * (i + 0.5), y); ctx.scale((f * (w + 8)) / p[2], 1 / k); ctx.drawImage(im!, p[0], p[1], p[2], p[3], -p[2] / 2, -p[5], p[2], p[3]); ctx.restore(); }
 }
-/** a bank: the ground's own strip, as deep as it is */
+/** a bank: the ground's own strip, whose rock goes away into the dark (parts.py), and that dark below it */
 export function paintBank(ctx: G, x0: number, x1: number, y: number): void {
-  const p = P.bank, k = p[6], w = p[2] / k; const top = 86, deep = p[3] - top; for (let x = x0; x < x1; x += w) { const l = Math.min(w, x1 - x); ctx.drawImage(im!, p[0], p[1], l * k, p[3], x, y - p[5] / k, l, p[3] / k); for (let r = 0, yy = y + (p[3] - p[5]) / k; r < 3; r++, yy += deep / k) { ctx.save(); ctx.translate(x, yy + (r % 2 ? 0 : deep / k)); ctx.scale(1, r % 2 ? 1 : -1); ctx.drawImage(im!, p[0], p[1] + top, l * k, deep - 1, 0, 0, l, deep / k + 1); ctx.restore(); } }
-  ctx.fillStyle = 'rgba(8,16,32,.55)'; ctx.fillRect(x0, y + (p[3] - p[5]) / k, x1 - x0, 480);
+  const p = P.bank, k = p[6], w = p[2] / k, foot = y + (p[3] - p[5]) / k; ctx.fillStyle = '#0b1526'; ctx.fillRect(x0, foot - 1, x1 - x0, 480);
+  for (let x = x0; x < x1; x += w) { const l = Math.min(w, x1 - x); if (x < seen.x1 && x + l > seen.x0) ctx.drawImage(im!, p[0], p[1], l * k, p[3], x, y - p[5] / k, l + 0.5, p[3] / k); }
 }
 /** the wood far below, at `y`: ART-W6's crowns in three rows, the lower the nearer; always the same ones at the same place */
 export function paintWood(ctx: G, v: { x: number; y: number; w: number; h: number }, y: number): void {
