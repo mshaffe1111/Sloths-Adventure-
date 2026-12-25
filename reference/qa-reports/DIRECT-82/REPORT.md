@@ -2,6 +2,36 @@
 **No person has played it.** W8-PITCH-2 played the gray level (5c6d893e3, YES) and the paint up to the mountain (a4fd3bd15: hops YES, paint not yet, for dark patches in the rock; they are gone).
 Toy: `python3 tools/testlink/build.py --toy w82`. The paint: `reference/art/w8-blooms/NOTE.md`. $0.
 
+## The level check walks both worlds (4:29 PM ET, 12-25)
+
+- The full tests on a8ba60895 went red in four places (stopped at 3,277 passed): a wrong font in a gray label, and three where the general level check took 8-2 for one world and found no way to the door. No exception was made: **the check learned it** (`dreamCheck.ts`, as `waysCheck.ts` for 7-8's tower).
+- New, and true of the whole level on both settings: **from every floor he can stand on, awake or asleep, there is a way to the door**, wherever the tapir lies. Proven red by planting: a pit in each world, twelve flowers taken away, the tapir, his eyelid, the boughs of the tree, a petal in the wrong world and one in the rock.
+- What it does not judge: time, and that the tapir turns over. Those stay with the hands that play it.
+
+## Looked at on the screen: who is lost, and the stars (3:41 PM ET, 12-25)
+
+- `who-is-lost.jpg`: Dot's three lines, both ways up. **They had never been said:** on Tips, the setting a child has, the game lets only a key that begins `struggle:lost` through, and mine did not. The test asks the setting now.
+- **Late is worse than lost:** "Sleep on it." waited its turn and came up over him asleep. As he gets on, what still waits is taken back (`PieceHost.helped`, over the guide's own closeAbout). Not said once in 30 s, both ways up.
+- **Help before the joke** (the lead): the first line does not wait out the 30 s between two lines on Tips (`help`'s `now`). In the game, both ways up: asked for at 12 s, there at 13 s, with the joke tapped away before it; it was about 30 s.
+- The game's general "Try over here." is quiet here (`StagePiece.helps`): to and fro is how this is played.
+- `two-stars-three-stars.jpg`: 14 petals two stars, 16 three, both ways up. He was set from petal to petal by a script for these, so their times mean nothing.
+
+## In its place in the game (3:21 PM ET, 12-25)
+
+- **8-2 is on World 8's list** (a61012fee, one commit), with main 0.10.25 and ENG-W6MUD's e823ab22f under it. Nothing is counted, no clock. Third star: 15 of the 20 petals. The words are the lead's picks; three short lines for who is lost, and for nobody else.
+- **Played to the end card in the real game** by touch, both ways up, Normal: 139 s sideways (14 petals), 143 s upright (16), no falls (`in-the-game.jpg`). Those two still had the first rule for the third star (the firefly counted too).
+- **The stall had a name:** one thumb flicks, the other lands and pushes before the first has lifted: the touch code before 0.10.25 lost that push in 12 of 519 tries, today's in 0 of 240,000. A test in touchGestures.test.ts, red on the old code. Then ten of ten whole plays on the page won (8d02e9995), five Normal and one Easy sideways, three and one upright, 132 to 174 s.
+- **Cheaper to draw** (ENG-LIGHT): drawn lean, and World 8's own sky no longer lies unseen under it, on the page and in the game. The look compared at five places upright: the same to my eye. ENG-LIGHT measures the gain.
+- **What it loads first:** 26 pictures of the old stage's animals and props out, 8 in.
+- NOT CHECKED: a phone, the sounds by ear, the slow gates, the new pictures in the master catalog.
+
+## Mended after the page went out (2:42 PM ET, 12-25)
+
+- **Before the first flower** a slow thumb that fell beside the last boughs stood there for minutes: the only boughs over it were 170 px up. One is 42 px lower now (128 px, an easy double jump), and a test holds it for every floor there.
+- ART-W6's second mountain (1de4dbfde): kind lashes, uneven folds. The pale strip and the thin black line at the steps of the ground are gone (pack.py `noline`).
+- The world's line at the door is off here (`quietDoor`, a level may say it now, not only the great bird); a test with the switch on and off. Nobody comes past the door any more.
+- **Touch plays:** upright won (162 s, 1 fall); sideways, the same hand, won once (165 s, 3 falls) and once stood still in the tree from 72 s to the end of its 200 s. It was the game's old touch code (above).
+
 ## His mountain painted, and the mango waits (2:28 PM ET, 12-25)
 
 - **The last dream is ART-W6's painting now** (9691e4733, joined): the places to stand are folds of his own fur, his lid is the last step, his own brown eye opens under it and its black takes the picture (`the-mountain-wakes-up.jpg`, `-side.jpg`). Drawing: 2.9 screens a frame upright, 2.2 sideways, 0 gradients (limits 7.5 and 2).

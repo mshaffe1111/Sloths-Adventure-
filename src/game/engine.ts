@@ -626,7 +626,7 @@ const WARN_LINE = { warn: true } as const;
  *  sayRaceEnd; dotLines.ts engineGuideLine makes it a story line, on the story switch like the wayside's beats) */
 export interface GuideOpts { /** on a level of rooms it belongs to none: a door does not take it away (ENG-W5H: a rule for every room after it) */ stays?: true; teach?: true; lock?: true; who?: SayWho; /** a stage's warning (StageHint.warn): a must on every setting */ warn?: true; /** `who`'s line is one the stage's data lays at a place (StageHint.story): GuideLine.laid */ laid?: true; /** where the thing the tip is about stands (world x): behind him, it is old news (GuideLine.pastX, ENG-DQ) */ pastX?: number; /** Dot's help when he is lost (lostWatch.ts, ENG-37B): its rung's key and, at rung 2, where she flies to (world px) */ lost?: LostLine; /** the wants (ids) the line is about: done when one is calmed (GuideLine.about) */ about?: readonly string[]; /** this want (id) is calmed: every line about it is done at once, and this line (when it has words) is said at once (GuideQueue.closeAbout) */ closes?: string; /** the thing the line teaches (StageHint.thing, a kit's tip: a dotTips.ts FIRST_OF thing): Tips says a thing once per save, whichever line comes first (dotLines.ts engineGuideLine) */ thing?: string; /** ENG-CARDLIFE job 4: the gust lane (zone index) the line is about: a lane's chime tip going up drops its gust line waiting (GuideLine.gustLane) */ gustLane?: number; /** the moment of play the line waited on, and where that was (GuideLine.moment) */ moment?: LineMoment; /** a lesson's thing (GuideLine.place) */ place?: LessonPlace; /** the room the line is said for (GuideLine.room; set by `guide` where the level has rooms) */ room?: number; /** he is through this room's door: its lines are over (GuideQueue.leaveRoom) */ leaves?: number }
 /** a lost rung as the guide gets it (lostWatch.ts LostRung): the queue's key, and where she flies to at rung 2 */
-export interface LostLine { key: string; at?: { x: number; y: number } }
+export interface LostLine { key: string; at?: { x: number; y: number }; /** before any aside (StagePiece host.help `now`) */ now?: true }
 
 /** Dot carrying the light (dotLamp.ts) over his front shoulder, where a find's words rise (ENG-36Z: 36L's lamp over 36F's words): the box
  *  (half width and half height, screen px) of her sprite and her glowworm's glow that no floating word is drawn on (drawPopups lifts it
@@ -1111,7 +1111,8 @@ export class GameEngine {
     savePlace: (x, y, how) => e.savePlace(x, y, how),
     // [/ENG-W5F]
     // (Dot's help when he is lost, lostWatch.ts: struggle help in its own key; at rung 2 she flies toward the place)
-    help: (text, o) => e.guide(text, TIP_SAY_S, { lost: { key: o.key, ...(o.at ? { at: { ...o.at } } : {}) } }),
+    help: (text, o) => e.guide(text, TIP_SAY_S, { lost: { key: o.key, ...(o.at ? { at: { ...o.at } } : {}), ...(o.now ? { now: true as const } : {}) }, ...(o.about ? { about: [o.about] } : {}) }),
+    helped: (about) => e.callbacks.onGuide?.('', 0, undefined, { closes: about }),
     shake: (n) => {
       e.camera.trauma = Math.min(1, e.camera.trauma + n);
     },

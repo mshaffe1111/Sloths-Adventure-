@@ -6,7 +6,7 @@
 import type { DirectLevel } from './lay.ts';
 // (8-1's import, ENG-W5T)
 
-// (8-2's import, DIRECT-65)
+import { LEVEL_82 } from './level82.ts';
 
 // (8-3's import, ENG-W5E)
 
@@ -27,7 +27,7 @@ import { LEVEL_88 } from './level88.ts';
 export const WORLD_8: readonly DirectLevel[] = [
   // (8-1: LEVEL_81, here)
 
-  // (8-2: LEVEL_82, here)
+  LEVEL_82,
 
   // (8-3: LEVEL_83, here)
 

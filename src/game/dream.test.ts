@@ -4,10 +4,13 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { count, DREAM, letGo, petals, TAPIR, under } from './dream.ts';
 import { dreamWalk } from './dreamPlays.ts';
+import { helpAllows } from './dotGuideHelp.ts';
+import { FADE_K, GUIDE, GuideQueue, TIPS_GAP_MS, type GuideLine } from './dotGuide.ts';
+import { engineGuideLine } from './dotLines.ts';
 import { BRIDGE_AT, FIRST, LEDGE, level82Layout, SECOND } from './direct/level82.ts';
 import { chairToy } from './direct/chairsToy.ts';
 import { DREAM_TOY, dreamLayout, type DreamWay } from './direct/dreamHarness.ts';
-import type { DreamPiece } from './pieces/dreamPiece.ts';
+import { LOST, type DreamPiece } from './pieces/dreamPiece.ts';
 import type { Pad } from './realPlay.ts';
 
 function toy(way: DreamWay, setting: 'normal' | 'easy' = 'normal') {
@@ -330,6 +333,7 @@ const level = (setting: 'normal' | 'easy' = 'normal') => {
   const sim = chairToy(DREAM_TOY, (s) => level82Layout(s), setting), h = (sim.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((q) => q.kind === 'dream') as unknown as DreamPiece;
   return { sim, h, exit: () => (sim.stage as { exitTotemX: number }).exitTotemX, run: (secs: number, pad: Pad = {}) => { for (let i = 0; i < secs * 30; i++) sim.frame(pad); } };
 };
+const asleepAt = (x: number, y: number) => { const t = level(); t.h.hangs = null; t.h.doors = 9; Object.assign(t.h as unknown as { met: boolean }, { met: true }); Object.assign(t.h.tapir!, { x: x - 150, y }); (t.h as unknown as { set(host: unknown, w: string): void }).set(t.sim.e, 'dream'); t.sim.stand(x, y); return t; };
 test('8-2 whole, by a hand that knows it: two minutes, a little more or less; up the tree it follows him, and lies under him wherever he wakes', () => {
   for (const [fork, past] of [['waits', 'high'], ['find', 'low']] as const) {
     const q = dreamWalk({ late: 0.15, off: 10, fork, past, seed: 77 }, 'normal', 260, 'level');
@@ -351,6 +355,44 @@ test('the very end: it lies before the door, a rock till he comes; it looks at h
   let last = 0, opened = 0; for (let i = 0; i < 240 && !opened; i++) { t.sim.frame({ right: true }); const x = t.h.tapir!.x; assert.ok(x >= last - 0.01); last = x; if (t.exit() < 1e5) { opened = t.sim.p.x; assert.ok(t.h.room >= TAPIR.looks + TAPIR.eyes, 'the eyes have not looked and shut yet'); } }
   assert.ok(opened > 0 && opened < t.exit() - 30, `the door opened with him at ${opened}, it stands at ${t.exit()}`);
   t.run(3); assert.ok(Math.abs(t.h.tapir!.x - D.to) < 1); assert.equal(t.h.log.filter((o) => o.what === 'tapir opens one eye').length, 1);
+});
+test('the door says nothing: nobody talks over the eyes in the tree (quietDoor, not the bird\'s alone); with the switch off the world says its line; and nobody comes past the door', () => {
+  const said = (quiet: boolean) => {
+    const t = level(), D = t.h.row.doze!, W = t.h as unknown as { set(host: unknown, w: string): void; woke: boolean }, e = t.sim.e as unknown as { addFloatingText: (...a: unknown[]) => void; currentStage: { quietDoor?: true; shrineQuiet?: true } }, heard: string[] = [], was = e.addFloatingText.bind(e);
+    assert.equal(e.currentStage.quietDoor, true); assert.equal(e.currentStage.shrineQuiet, undefined, 'he is still told to reach the shrine'); if (!quiet) delete e.currentStage.quietDoor;
+    e.addFloatingText = (...a) => { heard.push(String(a[0])); was(...a); };
+    t.h.hangs = null; W.woke = true; Object.assign(t.h.tapir!, { x: D.x, y: D.y }); W.set(t.sim.e, 'awake'); t.sim.stand(D.to + 60, D.y); t.run(0.1); assert.ok(t.sim.p.x <= t.h.row.doze!.to - 200, `past the door: ${t.sim.p.x}`);
+    t.sim.stand(D.x - 300, D.y); t.run(8, { right: true }); return heard;
+  };
+  assert.deepEqual(said(true), []); assert.equal(said(false).length, 1);
+});
+test('the mango before the trunk: the tapir smells it only once HE is on the bough beside it, so he sees that he led it there', () => {
+  const t = asleepAt(9640, 1722); t.run(6); assert.ok(!t.h.log.some((o) => o.what === 'tapir smells'), 'it went for the fruit by itself');
+  t.sim.stand(9950, 1606); t.run(2); assert.ok(t.h.log.some((o) => o.what === 'tapir smells' && o.at === 6), 'he is beside the fruit, and it does not smell it');
+});
+test('only who is lost is told: by the first flower, awake, and asleep, one line each, once; a hand that finds its way hears none, and the toy says none', () => {
+  type W = { set(host: unknown, w: string): void; guided: boolean; hung: Set<number>; step(dt: number, host: unknown): void };
+  const t = level(), W = t.h as unknown as W, B = t.h.row.blooms, said: string[] = [], e = t.sim.e as unknown as { guide: (...a: unknown[]) => void }; e.guide = (text, _s, o) => {
+    said.push(String(text)); const l = engineGuideLine(String(text), '8-2', o as Parameters<typeof engineGuideLine>[2]); assert.ok(l && helpAllows(l, 'reminders', new Set()) && helpAllows(l, 'teach', new Set()), `not said on Tips, the setting a child has: ${l?.key}`); assert.ok(!helpAllows(l, 'quiet', new Set()));
+  };
+  t.h.hangs = null; t.sim.stand(3100, 3498); t.run(20); assert.deepEqual(said, [], 'the toy has no guide');
+  W.guided = true; t.sim.stand(700, 4128); t.run(20); assert.deepEqual(said, [], 'he is not at the flower yet');
+  t.sim.stand(3100, 3498); t.run(11); assert.deepEqual(said, []); t.run(2); assert.deepEqual(said, [LOST.says.first]);
+  W.hung.add(0); (W as unknown as { lost: number }).lost = 0; t.run(29); assert.equal(said.length, 1); t.run(2); assert.deepEqual(said.slice(1), [LOST.says.awake]); t.run(40); assert.equal(said.length, 2, 'once');
+  // (what still waits its turn as he gets on is taken back: "Sleep on it." came up over him asleep)
+  const shut: string[] = [], cb = (t.sim.e as unknown as { callbacks: { onGuide?: (...a: unknown[]) => void } }).callbacks, was = cb.onGuide; cb.onGuide = (...a) => { const o = a[3] as { closes?: string } | undefined; if (o?.closes) shut.push(o.closes); was?.(...a); };
+  t.run(1); assert.deepEqual(shut, []); W.set(t.sim.e, 'dream'); t.run(0.1); assert.deepEqual(shut, [LOST.about]); W.set(t.sim.e, 'awake'); t.run(0.1); assert.equal(shut.length, 1, 'nothing waits any more');
+  const u = asleepAt(9640, 1722), heard: string[] = []; (u.sim.e as unknown as { guide: (...a: unknown[]) => void }).guide = (text) => { heard.push(String(text)); }; Object.assign(u.h as unknown as W, { guided: true }); (u.h as unknown as W).hung.add(0); u.run(31); assert.deepEqual(heard, [LOST.says.dream]); assert.ok(B.length > 1);
+  for (const s of Object.values(LOST.says)) assert.ok(s.split(' ').length <= 12);
+});
+test('a child stuck at the first flower is helped before any joke: her line does not wait out the 30 s between two lines on Tips, and a joke that waits stays behind it', () => {
+  const joke: GuideLine = { key: 'story:joke', text: "My saved joke's gone. It had a bird in it.", kind: 'story', who: 'Dot', source: 'story', waitMs: 60000 }, line = (now: boolean) => engineGuideLine(LOST.says.first, '8-2', { lost: { key: 'struggle:lost:dream:first', ...(now ? { now: true as const } : {}) } })!;
+  // (when the help came up, s after the stage began: the joke sent at `jokeAt`, the help at `helpAt`; `tapAt`: he taps the joke away)
+  const at = (now: boolean, jokeAt: number, helpAt: number, tapAt = Infinity): [number, number] => { const q = new GuideQueue(true, TIPS_GAP_MS), up: Record<string, number> = {}; q.fadeK = FADE_K; q.readDone = true; q.seesScreen = true; const seen = new Set<number>();
+    for (let ms = 0; ms < 60000; ms += 33) { if (Math.floor(ms / 33) === Math.floor((jokeAt * 1000) / 33)) q.push(joke, ms); if (Math.floor(ms / 33) === Math.floor((helpAt * 1000) / 33)) q.push(line(now), ms); if (ms >= tapAt * 1000 && q.cur?.line.key === 'story:joke') q.tap(ms); const c = q.tick(ms, { danger: false, moveCount: () => 0, px: 3000 }); if (c) { up[c.line.key] ??= ms / 1000; if (!seen.has(c.n) && ms - c.startedAt >= GUIDE.flyMs) { seen.add(c.n); q.onScreen(ms); } } q.drain(); }
+    return [up['struggle:lost:dream:first'] ?? Infinity, up['story:joke'] ?? Infinity]; };
+  assert.ok(at(true, 4, 14, 10)[0] < 15, `after the joke: ${at(true, 4, 14, 10)}`); assert.ok(at(false, 4, 14, 10)[0] > 30, `what it was like before: ${at(false, 4, 14, 10)}`);
+  assert.ok(at(true, 4, 14)[0] < 16, `the joke still up, and read: ${at(true, 4, 14)}`); const both = at(true, 14, 14); assert.ok(both[0] < 16 && both[1] > both[0], `asked for together: ${both}`);
 });
 test('set off as it rolls, he always has ground under him: at every place it can lie, from either end of its back', () => {
   const L = level82Layout('normal').beats[0].dreams!; let n = 0;

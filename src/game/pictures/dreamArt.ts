@@ -173,23 +173,13 @@ export function bough(c: G, q: Bough, trees: ReadonlyArray<readonly [number, num
 /** NOT YET: the next one of the other side that he can reach, a breath of it, its own painted outline */
 export function faint(c: G, q: Bough, seenFrom: Side, a: number) { const was = c.globalAlpha; c.globalAlpha = was * a; slices(c, seenFrom === 'awake' ? 'faintA' : 'faintD', q[0], q[1], q[2]); c.globalAlpha = was; }
 
-const stems: Partial<Record<Side, HTMLCanvasElement | null>> = {};
-function stalk(edge: string, body: string): HTMLCanvasElement | null {
-  const q = document.createElement('canvas'), g = q.getContext('2d'); q.width = 80; q.height = 580; if (!g) return null; g.scale(2, 2); g.lineCap = 'round';
-  for (const [w, rgb] of [[9, edge], [4.5, body]] as const) { const f = g.createLinearGradient(0, 0, 0, 240); f.addColorStop(0, `rgba(${rgb}, 0)`); f.addColorStop(1, `rgb(${rgb})`); g.strokeStyle = f; g.lineWidth = w; g.beginPath(); g.moveTo(26, 0); g.bezierCurveTo(32, 90, 14, 200, 20, 284); g.stroke(); }
-  return q;
-}
-/** its stem: dusky violet, or pale lilac: not green, or somebody climbs it */
-export function stem(c: G, x: number, y: number, bx: number, side: Side, /** it hangs from up there, out of the picture: the stem goes on to here */ top?: number) {
-  const D = side === 'dream';
-  if (top !== undefined) {
-    const a = Math.min(top, y - 120), h = y - a; c.lineCap = 'round';
-    for (const [w, rgb] of [[9, D ? '120, 100, 176' : '34, 26, 62'], [4.5, D ? '214, 200, 246' : '116, 92, 156']] as const) { c.strokeStyle = `rgb(${rgb})`; c.lineWidth = w; c.beginPath(); c.moveTo(x + 6, a); c.bezierCurveTo(x + 12, a + h * 0.35, x - 7, a + h * 0.75, bx, y - 16); c.stroke(); }
-    return;
-  }
-  const q = stems[side] ?? (stems[side] = stalk(D ? '120, 100, 176' : '34, 26, 62', D ? '214, 200, 246' : '116, 92, 156')); if (!q) return;
-  // (bent by his thumb: it leans)
-  c.save(); c.transform(1, 0, (bx - x) / 284, 1, x, y - 300); c.drawImage(q, -20, 0, 40, 290); c.restore();
+/** its stem: dusky violet, or pale lilac: not green, or somebody climbs it. It hangs from high up, so it goes out over the top of the picture (`top`), or up into the rock over it. Its bends stand still in the world: the picture
+ *  climbs with him, and it does not swim. `bx`: where his thumb leans it to; `a`: how much of it is seen; `tx`: where it comes from, if another flower hangs on it higher up: one stem, and not two side by side */
+export function stem(c: G, x: number, y: number, bx: number, side: Side, top: number, a: number, tx = x) {
+  const D = side === 'dream', h = y - 16 - top, at = (u: number) => x + (tx - x) * (u / h) + 6 * Math.sin(u / 62) * Math.min(1, u / 120, tx === x ? 1 : (h - u) / 60) + (bx - x) * Math.max(0, 1 - u / 284) ** 2; if (h <= 0 || a <= 0.01) return;
+  const was = c.globalAlpha; c.globalAlpha = was * a; c.lineCap = 'round'; c.lineJoin = 'round';
+  for (const [w, rgb] of [[9, D ? '120, 100, 176' : '34, 26, 62'], [4.5, D ? '214, 200, 246' : '116, 92, 156']] as const) { c.strokeStyle = `rgb(${rgb})`; c.lineWidth = w; c.beginPath(); c.moveTo(at(0), y - 16); for (let u = 22; u < h; u += 22) c.lineTo(at(u), y - 16 - u); c.lineTo(at(h), top); c.stroke(); }
+  c.globalAlpha = was;
 }
 /** `o`: how wide it stands, 0 a bud; `big`: he hangs in it */
 let paleBud: { of: HTMLCanvasElement; c: HTMLCanvasElement } | null = null;
@@ -202,10 +192,10 @@ function budInMoon(c: G, x: number, y: number) {
 export function flower(c: G, x: number, y: number, o: number, big: boolean, warm: number, t: number, moon = false) {
   S.put(c, warm > 0 ? 'warm' : 'halo', x, y + (big ? 60 : 14), false, big ? 1.5 + 0.5 * warm : 0.62 + 0.05 * Math.sin(t * 1.7), big ? 1 : 0.75);
   if (o <= 0.02) { if (moon) { S.put(c, 'halo', x, y + 14, false, 0.5, 0.6); budInMoon(c, x, y); } else S.put(c, 'bud', x, y, false, 1); return; }
-  c.save(); c.translate(x, y - 40); c.scale(0.36 + 0.64 * o, 0.7 + 0.3 * o); S.put(c, 'open', 0, 40, false, 1); c.restore();
+  c.save(); c.imageSmoothingQuality = 'high'; /* (its fine outline, small: a lean level draws the big soft things with less) */ c.translate(x, y - 40); c.scale(0.36 + 0.64 * o, 0.7 + 0.3 * o); S.put(c, 'open', 0, 40, false, 1); c.restore();
 }
-export const mango = (c: G, x: number, y: number, side: Side, n: number, t: number) => {
-  c.lineWidth = 4.5; c.lineCap = 'round'; c.strokeStyle = side === 'dream' ? 'rgba(214, 200, 246, 0.9)' : 'rgba(150, 126, 176, 0.4)'; c.beginPath(); c.moveTo(x, y - 190); c.quadraticCurveTo(x + 16, y - 90, x + 2, y - 30); c.stroke();
+export const mango = (c: G, x: number, y: number, side: Side, n: number, t: number, top: number) => {
+  c.lineWidth = 4.5; c.lineCap = 'round'; c.strokeStyle = side === 'dream' ? 'rgba(214, 200, 246, 0.9)' : 'rgba(150, 126, 176, 0.4)'; c.beginPath(); c.moveTo(x + 2, y - 30); for (let u = 22; u < y - 30 - top; u += 22) c.lineTo(x + 2 + 7 * Math.sin(u / 62), y - 30 - u); c.lineTo(x + 2 + 7 * Math.sin((y - 30 - top) / 62), top); c.stroke();
   S.put(c, side === 'dream' ? 'mango' : 'mangoA', x + n * 3, y + (side === 'dream' ? 2 * Math.sin(t * 1.4) : 0), false, 0.9);
 };
 export const gate = (c: G, x: number, y: number, a: number) => S.put(c, 'gate', x, y, false, 1, a);
@@ -219,7 +209,7 @@ export function nook(c: G, x: number, y: number, t: number) {
 
 export interface TapirLook { x: number; y: number; face: 1 | -1; /** in which world */ side: Side; t: number; /** curled up so far; and rolled so far (0 to 1); which way it lies after */ curl: number; roll: number; next: 1 | -1; poked: number; warn: number; peeps: boolean; does: 'swims' | 'nose-up' | 'eats' | 'licks' }
 export function tapir(c: G, q: TapirLook) {
-  c.save(); c.translate(q.x, q.y);
+  c.save(); c.imageSmoothingQuality = 'high'; c.translate(q.x, q.y);
   const L = q.face < 0;
   if (q.side === 'dream') { c.translate(0, 7 * Math.sin(q.t * 3)); S.put(c, q.does === 'swims' ? (`swims-${1 + (Math.floor(q.t * 5) % 4)}` as Part) : q.does, 0, 0, L); c.restore(); return; }
   if (q.curl > 0.7 || q.roll > 0) {
@@ -266,7 +256,7 @@ export function tuft(c: G, H: { x: number; y: number }, up: number, turn: number
 export function eyeOfHim(c: G, H: { x: number; y: number }, breath: number, o: number, up: number, shake: number, black: number, ex: number, ey: number) {
   if (o > 0) { const was = c.globalAlpha; MOUNTAIN.put(c, 'eyeHalf', H.x, H.y - breath); c.globalAlpha = was * Math.max(0, Math.min(1, (o - 0.45) / 0.35)); MOUNTAIN.put(c, 'eye', H.x, H.y - breath); c.globalAlpha = was; }
   if (black > 0) { c.fillStyle = '#17120f'; c.beginPath(); c.arc(ex, ey, 30 + black, 0, Math.PI * 2); c.fill(); }
-  MOUNTAIN.put(c, 'lid', H.x + shake, H.y - up);
+  MOUNTAIN.put(c, o > 0.6 ? 'lidUp' : 'lid', H.x + shake, H.y - up); // (open, its lashes stand up and its foot is bowed: the look is warm)
 }
 export const beetle = (c: G, x: number, y: number, t: number, up: boolean) => HIM_SHEET.put(c, up ? 'beetleUp' : t % 2 < 1 ? 'beetle1' : 'beetle2', x, y);
 /** THE OLD TREE BEHIND THE DOOR, and in its fork somebody big and soft (ART-W6; 8-3 is about him). He is there from the start, asleep: one more crown. `s`: how long ago he heard somebody (s), `long`: he looks so long in all */

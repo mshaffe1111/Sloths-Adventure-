@@ -13,6 +13,7 @@ import { faceView } from './faceView.ts';
 import { swoopView } from './swoopView.ts'; // (ENG-SWIM)
 import { tideCheck } from './tideCheck.ts';
 import { waysCheck } from './waysCheck.ts'; // (ENG-W6MUD)
+import { dreamCheck } from './dreamCheck.ts'; // (DIRECT-65)
 import { asLaid, isDeck, swimView } from './openWater.ts'; // (ENG-SWIM)
 import { clawLinks, lianaRoots } from './clawReach.ts'; // (ENG-W6CLAW)
 import { neighbourView } from './neighbours.ts'; // (ENG-W6HERD)
@@ -825,6 +826,8 @@ export function validateStage(stage: GeneratedStage, opts: CheckOptions = {}): C
   if (stage.tides?.length || stage.tanks?.length || (stage.buckets?.length && !opts.from /* (one of its own walks: it keeps its buckets, for the shelves he walks in under) */)) return tideCheck(stage, opts, validateStage);
   // (a tower where his friend goes the other way: each stone only while it is there, waysCheck.ts, ENG-BOTS2)
   if (stage.ways?.length) return waysCheck(stage, opts, validateStage, (st) => walkUnderSlotsAll(st).filter((q) => !SLOT_KNOWN.has(q.id)));
+  // (two worlds on one tree: each walked as it stands, the flowers the way between, dreamCheck.ts, DIRECT-65)
+  if (stage.dream) return dreamCheck(stage, opts, validateStage, (a, b) => jumpOK(a, b).ok, (st) => walkUnderSlotsAll(st).filter((q) => !SLOT_KNOWN.has(q.id)));
   // (steps and pads that come and go are a way on, and only those: comesAndGoes.ts, ENG-W5H)
   stage = asIfThere(stage);
   stage = climbView(stage); // (ENG-W6LEAF: the stones that climb with him, and the noses that sneeze: climbView.ts)

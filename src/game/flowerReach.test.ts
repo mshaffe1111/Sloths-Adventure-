@@ -102,6 +102,8 @@ function outOfReach(st: GeneratedStage, glide: boolean): Collectible[] {
   if (bad.length && met.climbStones?.length) { const P = climbView(met).platforms; bad = bad.filter((c) => !P.some((p) => p.leaves && c.x > p.x && c.x < p.x + p.width && Math.abs(p.y - 20 - c.y) <= 30 && !P.some((o) => o !== p && o.type === 'solid' && c.x > o.x && c.x < o.x + o.width && o.y < p.y && o.y + o.height > p.y - 54))); }
   // (a tower where his friend goes the other way has each stone only while it is there: the level check walks it step by step, waysCheck.ts, and names what he cannot get)
   if (bad.length && met.ways?.length) { const named = validateAsJudged(st).errors; bad = bad.filter((c) => named.some((e) => e.startsWith(`${c.type} #${c.id} `))); }
+  // (two worlds on one tree: a petal hangs in one of them, and the level check walks each as it stands, dreamCheck.ts, and names what he cannot get)
+  if (bad.length && met.dream) { const named = validateAsJudged(st).errors; bad = bad.filter((c) => named.some((e) => e.startsWith(`${c.type} #${c.id} `))); }
   if (!bad.length || !met.openWater?.some((w) => w.kind === 'clear' || w.lights?.length || met.tides?.length)) return bad;
   const inn = stageAt(met, () => true), swum = swimsTo(inn);
   bad = bad.filter((c) => !swum(c.x, c.y));

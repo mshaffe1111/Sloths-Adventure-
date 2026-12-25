@@ -1,6 +1,7 @@
 """8-2 "Night Blooms": what the level is painted with, cut and coloured once, on one sheet (DIRECT-65, 12-25). $0: all of it is ours (NOTE.md).
   python3 pack.py <repo> <row.json> <ART-W6's reference/art/w8-tapir/cut, dd09d9a39> <out dir>  ->  src/assets/w8/blooms.webp and blooms.json: a part's name, its box on the sheet, and its box in the world (px) from its own (0, 0)"""
 import os, sys
+import numpy as np
 src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'still.py')).read(); exec(src[:src.index('def still(W, H')]) # its cuts, its joints, its clouds
 P = {} # name: picture, its left and top from its own (0, 0), dots a px
 def put(n, im, x, y, d): P[n] = (im, x, y, d)
@@ -16,7 +17,10 @@ w = w.crop((0, 1020, 1240, 2040)); put('wall', lum(w, (.74, .82, 1.0)), 0, 0, 1.
 e = column(345, turn * 4, 0); T2 = 2 * (int(TREE.height * 345 / TREE.width) - 70); e = e.crop((0, T2, 345, T2 * 2)) if e.height >= 2 * T2 else column(345, T2 * 3, 0).crop((0, T2, 345, T2 * 2))
 def side(im, right):
     n = 190; s = im.crop((im.width - n, 0, im.width, im.height)) if right else im.crop((0, 0, n, im.height)); m = Image.new('L', (n, 1)); [m.putpixel(((n - 1 - v) if right else v, 0), int(255 * min(1, (n - v) / 105))) for v in range(n)]; s.putalpha(ImageChops.multiply(s.getchannel('A'), m.resize(s.size))); return s
-put('left', lum(side(e, False), (.46, .56, .72)), 0, 0, 1.2); put('right', lum(side(e, True), (.62, .7, .86)), -190 / 1.2, 0, 1.2)
+def noline(im, out=7, dim=44): # (the lead, 12-25: at the steps of the ground its lit rim stood out as a pale strip with a thin black line beside it: the line is cut off, the rim is as dark as the wood)
+    q = np.asarray(im).astype(float); m = q[..., 3] > 128; first = np.where(m.any(1), m.argmax(1), 0)[:, None]; d = np.arange(q.shape[1])[None] - first
+    u = np.clip(1 - (d - out) / dim, 0, 1)[..., None] ** .8 * .82; q[..., :3] = q[..., :3] * (1 - u) + np.array((25, 34, 66.)) * u; q[..., 3] *= np.clip((d - out + 1) / 2, 0, 1); return Image.fromarray(q.astype('uint8'), 'RGBA')
+put('left', noline(lum(side(e, False), (.46, .56, .72))), 0, 0, 1.2); put('right', lum(side(e, True), (.62, .7, .86)), -190 / 1.2, 0, 1.2)
 # moss on top of whatever is thick; it goes on and on
 m = MOSS.crop((0, 0, MOSS.width, int(MOSS.height * .4))); mh = 66; m = m.resize((int(m.width * mh / m.height), mh), Image.LANCZOS); put('mossA', lum(m, (.92, .96, 1.04)), 0, -18.5, 1.5); put('mossD', ramp(m, (110, 92, 176), (236, 222, 252), 20, 150), 0, -18.5, 1.5)
 # A BOUGH, 62 px high, its top at 0: this world's, and the other one's, a breath of it with its own painted outline
