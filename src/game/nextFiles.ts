@@ -33,12 +33,13 @@ export function withEvery(L: Lists): Lists {
 const music = (f: string) => /\.(webm|mp3)$/.test(f);
 /** his idle clips, 3 MB: he shows them only when he has stood for a while (heroClips: warmLateClips), so they come last */
 const idle = (f: string) => /^(idle-yawn|belly-scratch|look-around|wave|cheer)-/.test(f);
-/** (heroClips: SOON_CLIPS: the level opens without them) */
+/** three of his clips, 1 MB: the opening waits for them as for the rest (lateClips.test.ts), but no level begins with them, so of what it opens with they are fetched last */
 const soon = (f: string) => /^(hurt|push|move-mega)-/.test(f);
-/** a level's files in the order they are wanted: what it opens with on this setting; three of his clips and its music; what it asks for later; what he does when nothing happens */
+/** a level's files in the order they are wanted: what it opens with on this setting; its music; what it asks for later; what he does when nothing happens */
 export function inOrder(L: Lists, id: string, set: 'normal' | 'easy' = difficulty()): string[][] {
   const g = (L.levels[id] ?? []).map((q) => q.map((i) => L.files[i]).filter(Boolean)), open = g[set === 'easy' ? 1 : 0] ?? [], other = [...(g[2] ?? []), ...(g[set === 'easy' ? 0 : 1] ?? [])].filter((f, i, all) => !open.includes(f) && all.indexOf(f) === i);
-  return [open.filter((f) => !music(f) && !idle(f) && !soon(f)), [...[...open, ...other].filter(soon), ...[...open, ...other].filter(music)], other.filter((f) => !music(f) && !idle(f) && !soon(f)), [...open, ...other].filter(idle)];
+  const opens = open.filter((f) => !music(f) && !idle(f));
+  return [[...opens.filter((f) => !soon(f)), ...opens.filter(soon)], [...open, ...other].filter(music), other.filter((f) => !music(f) && !idle(f)), [...open, ...other].filter(idle)];
 }
 
 /** the files that are in (or on their way) this session, by name */

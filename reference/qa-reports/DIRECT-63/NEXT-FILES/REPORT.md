@@ -16,9 +16,11 @@ Shipping build, 1.6 Mbit/s, 300 ms, the offline store on the same line, an empty
 
 **Picked on the map after one level played**, 3 s on its card: 7-1 32.2 > 4.0; 7-5 32.2 > 4.0; 7-8 32.6 > 1.9; 7-9 16.0 > 1.7; 3-4 32.3 > 2.8. (32 s is the card's own limit: it opened with pictures missing.)
 
-**A new player**: the title 33.5 > 31.1. He reads the story for 45 s: from its end to standing in 1-1 42.4 > 24.2. He skips it at once: 33.8 > 33.7, but before, 1-1 opened on an empty sky.
+**A new player**: the title 33.5 > 31.1. He reads the story for 45 s: from its end to standing in 1-1 42.4 > 24.2. He skips it at once: 33.8 > 38.2, but before, 1-1 opened on an empty sky; now it is whole.
 
-**Not met**: an empty phone with a save far on, 7-5 picked at once: 32.1 (pictures missing) > 37.6 (whole). About 7 MB: 12 s needs lighter pictures.
+**Not met**: an empty phone with a save far on, 7-5 picked at once: 32.1 > 32.1, the card's own limit both times: he still stands there without the forest and the effects. About 7 MB: 12 s needs lighter pictures.
+
+**A shortcut taken out again.** `30866f892` let the level open without three of Pokey's clips (hurt, push, the mega blow: 1 MB). It saved 5 s where nothing is on the phone yet (new player 33.3, the empty phone 37.5 and whole), but `heldSheet.test.ts` and `lateClips.test.ts` say the opening waits for them, `hurt` by name. The tests stand, the shortcut went; whether the rule changes is the lead's to say. Measured again without it: 7-5 after 7-4 1.1, 3-4 after 3-3 0.9, from the map 7-5 2.7 and 7-1 2.1. The table's other figures are from before it was taken out: they come after a level, when those clips are long in. (The empty phone was run twice: 32.2, 32.1.)
 
 ## The other proofs
 - **Nothing fetched twice**: in every run the only files served twice were index.html, registerSW.js and sw-line.js, a few KB. What is stopped halfway at the tap (the title's extras, the map's music) is asked for again when it is wanted.
