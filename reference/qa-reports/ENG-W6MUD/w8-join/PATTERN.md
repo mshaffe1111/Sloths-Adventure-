@@ -25,6 +25,8 @@ Base: your branch with main f4ea3b3b5 and `world8.ts` (9720453e4) in it. Hand ov
 | 15 | **A flag that lights up and is not taken:** with `travel: 'stay'` the game never thinks he is further on. `flagsMet: true` on the layout (ENG-W6LIGHTS) | no flag in it |
 | 16 | **Dot's line for who is lost** needs a key that begins with `struggle:lost`, or the setting "reminders" shuts it out. The test asks the setting itself: `helpAllows(engineGuideLine(text, id, { lost: { key } }), 'reminders', new Set())` must be true. Then look for it on the screen (DIRECT-65) | |
 | 17 | **Lean** is set for all nine in `direct/world8.ts`. Leave it out of your level; a test of yours that looks at the layout expects `lean: true` | |
+| 18 | **The small text on the map's card** (`desc` in your `stagePlan.ts` row) tells YOUR level, not the old one (the lead, 12-25). Still the old ones: 8-1 "The fireflies will show the way", 8-2 "Gather the pale night blooms by firefly light", 8-4 "Carry the firefly jar", 8-9 "Fight through the Monarch's wood". With the last level laid there comes a test: no card of World 8 names a thing its level does not have | "Get the little sleepwalkers home to bed." |
+| 19 | **The map's word and small picture** are in one table, `W8_MAP`; leave them out of your row. The kind goes on choosing the music and the door. With `untimed` the card names no best time | "Bedtime" |
 
 **Then play it to the END CARD, by touch, both ways up, in the game itself** (dev server, `__play('8-N', 1)`), and look at the card. On 8-7 that found a star nobody could win: the live 7-8 had the same fault.
 
