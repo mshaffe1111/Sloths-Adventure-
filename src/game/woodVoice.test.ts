@@ -261,6 +261,9 @@ for (const s of ['normal', 'easy'] as const) {
     q.wait(8); assert.equal(q.did('mumbles'), 2); assert.ok(q.did('feelers') === 0 && q.did('word') === 0); q.to(R.x + 200); assert.ok(kids.every((k) => !k.lean && k.mode === 'sits')); q.wait(12); assert.equal(q.did('mumbles'), 2, 'she says it once');
     kids.forEach((k, i) => Object.assign(k, { x: R.x - 28 * i })); q.r.stand(R.x0 - 40, F); const t = q.until(() => q.r.p.x > R.x1 + 60, { right: true }, 2.5); assert.ok(t, 'straight through');
   }));
+  test(`${s}: the quiet place: he looks in, goes back, and somebody calls them away: when he walks in again they come again; once they have sat with him, no more`, () => onWood(s, WOOD_FULL_TOY, (q) => {
+    const R = WOOD_FULL.rest, kids = q.W.kids, away = () => kids.forEach((k, i) => Object.assign(k, { x: 2540 - 28 * i, to: 2540, mode: 'sits', asleep: false })); away(); q.r.stand(R.x0 - 40, F); q.to(R.x0 + 30); q.wait(0.3); assert.ok(kids.every((k) => k.mode === 'comes')); q.r.stand(2700, F); away(); q.wait(0.5); q.r.stand(R.x0 - 40, F); q.to(R.x); q.wait(0.3); assert.ok(kids.every((k) => k.mode === 'comes'), 'the second time too'); assert.ok(q.until(() => kids.every((k) => k.lean), {}, 9)); q.wait(1); q.r.stand(2700, F); away(); q.wait(0.5); q.r.stand(R.x0 - 40, F); q.to(R.x); q.wait(1); assert.ok(kids.every((k) => k.mode === 'sits' && k.x < 2600), 'once is enough');
+  }));
   test(`${s}: at the first flower's edge, on the ground, the moth of the last stretch does not hear him; from the flower itself she comes`, () => onWood(s, WOOD_FULL_TOY, (q) => {
     const B = WOOD_FULL_ROW.blooms![0], m = q.W.moths[4]; q.W.moths.slice(0, 4).forEach((k) => { k.row = { ...k.row, x: -4000 }; k.x = -4000; }); for (const x of [B.hole[0] - 25, B.hole[0] - 80]) { q.r.stand(x, F); q.wait(0.4); q.tap(); q.wait(1); assert.equal(m.at, 'home', `${x}`); } q.W.speak(B.x, F, false); assert.equal(m.at, 'feelers');
   }));
