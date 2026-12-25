@@ -1,5 +1,6 @@
 /** 8-3's monkeys in gray (ENG-W5E): rounds, two arms, and the eyes. A stand-in for paint; the eyes are what the level is read by. */
-export interface MonkeyLook { /** how it hangs out (rad) */ a: number; /** its hands up and its eyes wide, 0..1 */ up: number; open: boolean; has?: boolean; /** she hangs from no bough of her own */ bare?: boolean; /** her arms stretched this much further (px) */ long?: number; /** one hand over her mouth, shaking with laughter (1); both hands, she can no more (2) */ laughs?: number; /** the way it looks */ lx: number; ly: number; ox?: number; oy?: number; back?: boolean; rest: number; t: number; i: number }
+import { paintBough, painted, paintMonkey } from './troopPaint.ts';
+export interface MonkeyLook { /** how it hangs out (rad) */ a: number; /** its hands up and its eyes wide, 0..1 */ up: number; open: boolean; has?: boolean; /** she hangs from no bough of her own */ bare?: boolean; /** her arms stretched this much further (px) */ long?: number; /** one hand over her mouth, shaking with laughter (1); both hands, she can no more (2) */ laughs?: number; /** (in paint: troopPaint.ts Grip) who she is, where in the world, and what she holds, in her own turned px */ key?: string; wx?: number; wy?: number; hold?: readonly [{ x: number; y: number }, { x: number; y: number }]; /** the way it looks */ lx: number; ly: number; ox?: number; oy?: number; back?: boolean; rest: number; t: number; i: number }
 const ARM = 144;
 export function eyePair(ctx: CanvasRenderingContext2D, x: number, y: number, k: number, r: number, open: boolean, ex: number, ey: number, iris = '#f29a2e') {
   for (const d of [-1, 1]) {
@@ -9,6 +10,7 @@ export function eyePair(ctx: CanvasRenderingContext2D, x: number, y: number, k: 
   }
 }
 export function drawMonkey(ctx: CanvasRenderingContext2D, m: { x: number; y: number }, o: MonkeyLook) {
+  if (painted()) { if (!o.bare) paintBough(ctx, m.x, m.y); paintMonkey(ctx, m, o.bare ? o : { wx: m.x, wy: m.y, ...o }); return; }
   const { a, up, open } = o, has = !!o.has, ox = o.ox ?? 0, oy = o.oy ?? 0;
   if (!o.bare) { ctx.fillStyle = '#4a4a55'; ctx.fillRect(m.x - 74, m.y - 13, 148, 13); }
   const ha = o.laughs ?? 0;

@@ -10,7 +10,8 @@ import { sound } from '../audio.ts';
 import { CHAIN, beatOf } from '../chain.ts';
 import { FreshThumb } from '../freshThumb.ts';
 import { put } from '../handsArt.ts';
-import { ChainRun, drawLink } from './chainRun.ts';
+import { ChainRun, drawLink, holdsAt } from './chainRun.ts';
+import { HOLDS, paintBank, paintHis, paintLog, paintNight, paintSitter, paintWood, painted } from '../troopPaint.ts';
 import { LINGERS, TEACH, TROOP, catchNote, caughtBy, eyesOpen, flown, onward, flyStep, leanIn, openFor, handsAt, hangAt, throwAt, wayAt, whirlAt, type Fly, type MonkeyRow, type TroopRow } from '../troop.ts';
 
 /** what happened, for the toy's page and the tests */
@@ -71,6 +72,8 @@ export class TroopPiece implements StagePiece {
   private begun = -1;
   /** how far up the tune of this climb he is (troop.ts catchNote), and who had him last */
   private rung = 0;
+  /** (in paint) where he looks */
+  private way: 1 | -1 = 1;
   private last = -1;
   /** the last bough he stood on */
   private home: NonNullable<TroopRow['rests']>[number] | undefined;
@@ -326,6 +329,11 @@ export class TroopPiece implements StagePiece {
     if (!this.has) return false;
     const p = host.player, was = { hanging: p.hanging, x: p.x, y: p.y, vx: p.vx };
     const a = this.by >= 0 ? this.chain?.at().a ?? this.angle() : this.whole ? this.wholeAt() : 0, hx = p.x - Math.sin(a) * HANG_DROP, hy = p.y - Math.cos(a) * HANG_DROP;
+    if (painted()) {
+      const to = this.by >= 0 ? this.row.monkeys[onward(this.row.monkeys, this.by)[0]] : undefined; if (to && this.by >= 0 && !this.chain) this.way = to.x >= this.row.monkeys[this.by].x ? 1 : -1; else if (this.chain || this.whole) this.way = 1;
+      const u = Math.min(1, this.turn / 0.62), spin = this.by >= 0 || this.whole ? undefined : this.way * Math.PI * 2 * (this.row.monkeys[this.from]?.back ? -2 : 1) * (u * u * (3 - 2 * u));
+      paintHis(ctx, { x: hx, y: hy }, a, HOLDS * (this.chain || this.whole ? CHAIN.size : 1), host.t, this.way, spin); return true;
+    }
     ctx.save();
     if (this.whole) { ctx.translate(p.x, p.y - HANG_DROP); ctx.rotate(-a); Object.assign(p, { hanging: true, x: 0, y: HANG_DROP, vx: 0 }); drawHeroSloth(ctx, p, host.t); Object.assign(p, was); ctx.restore(); return true; }
     if (this.by >= 0) { ctx.translate(hx, hy); ctx.rotate(-a); ctx.translate(-hx, -hy); }
@@ -343,6 +351,7 @@ export class TroopPiece implements StagePiece {
   /** the old one on the last bough: round, slow, both arms up when he can come */
   private sitter(ctx: CanvasRenderingContext2D, m: MonkeyRow, up: number, p: { x: number; y: number }, t: number) {
     const x = m.x + 34, y = m.y;
+    if (painted()) { paintSitter(ctx, x, y, up, { x: p.x - x, y: p.y - 45 - (y - 60) }, t, Math.round(m.x) % 7); return; }
     ctx.strokeStyle = ctx.fillStyle = '#857b8a'; ctx.lineCap = 'round'; ctx.lineWidth = 9;
     ctx.beginPath(); ctx.ellipse(x, y - 24, 25, 25, 0, 0, 7); ctx.fill();
     ctx.beginPath(); for (const d of [-1, 1]) { ctx.moveTo(x + d * 18, y - 34); ctx.lineTo(x + d * (30 + 6 * up), y - 14 - (62 + 6 * Math.sin(t * 9)) * up); } ctx.stroke();
@@ -360,18 +369,24 @@ export class TroopPiece implements StagePiece {
     put(ctx, 'thumb', 0, v.w * v.zoom * (up ? 0.26 : 0.16) + this.side() * 62 * k, v.h * v.zoom * (up ? 0.8 : 0.74), up ? 1 : 0.9, 0.92 * Math.min(1, u * 8, (1 - u) * 7));
     ctx.restore();
   }
+  /** the wood by night, in its own paint: the sky, what lies far below, and every floor as a bough or a bank, just where it is */
+  private paintPlace(ctx: CanvasRenderingContext2D, host: PieceHost, moon?: { x: number; y: number; r: number }) {
+    const v = host.view, low = Math.max(...host.platforms.map((f) => f.y)); paintNight(ctx, v, moon); paintWood(ctx, v, moon ? moon.y + 780 : low + 420);
+    for (const f of host.platforms) if (!f.broken && f.x < v.x + v.w + 60 && f.x + f.width > v.x - 60 && f.y < v.y + v.h + 80) { if (f.height > 100) paintBank(ctx, f.x, f.x + f.width, f.y); else paintLog(ctx, f.x, f.x + f.width, f.y); }
+  }
   draw(ctx: CanvasRenderingContext2D, l: PieceLayer, host: PieceHost) {
     if (l === 'screen') return this.thumbShows(ctx, host);
-    const v = host.view, p = host.player;
+    const v = host.view, p = host.player, paint = painted(), great = this.row.monkeys.find((m) => m.chain?.all);
+    if (paint) this.paintPlace(ctx, host, great && { x: great.x + 830, y: great.y - 240, r: 330 });
     // (the moon the whole chain flies across)
-    for (const m of this.row.monkeys) if (m.chain?.all) { ctx.fillStyle = '#e9e3cc'; ctx.beginPath(); ctx.arc(m.x + 830, m.y - 240, 330, 0, 7); ctx.fill(); }
+    else for (const m of this.row.monkeys) if (m.chain?.all) { ctx.fillStyle = '#e9e3cc'; ctx.beginPath(); ctx.arc(m.x + 830, m.y - 240, 330, 0, 7); ctx.fill(); }
     // (a toy's few words, where they belong; over the one who has him)
     ctx.font = '700 23px Outfit, sans-serif'; ctx.textAlign = 'center'; ctx.fillStyle = '#fffbe8';
     for (const w of this.row.words ?? []) if (this.by === w.at && (!w.robbed || this.robbed) && (this.rocks < 0 || this.knows || this.shown >= TEACH.times)) { const m = this.row.monkeys[w.at]; ctx.fillText(w.text, m.x, m.y - 34); }
     this.row.monkeys.forEach((m, i) => {
       if (m.x < v.x - 260 || m.x > v.x + v.w + 260 || m.y > v.y + v.h + 60 || m.y < v.y - 320) return;
       if (m.sits) return this.sitter(ctx, m, this.up[i], p, host.t);
-      if (m.chain) { const c = this.chains.get(i); if (c) c.draw(ctx, p, host.t, i === this.by); else { ctx.fillStyle = '#4a4a55'; ctx.fillRect(m.x - 95, m.y - 18, 190, 18); } return; }
+      if (m.chain) { const c = this.chains.get(i); if (c) c.draw(ctx, p, host.t, i === this.by); else if (paint) paintLog(ctx, m.x - 120, m.x + 120, m.y - 14); else { ctx.fillStyle = '#4a4a55'; ctx.fillRect(m.x - 95, m.y - 18, 190, 18); } return; }
       const has = i === this.by, a = has ? this.angle() : i === this.rocks && this.by >= 0 && this.lean < 0.5 ? 0.55 * Math.sin(host.t * 4.2) : 0.05 * Math.sin(host.t * 1.3 + i * 2), up = has ? 1 : this.up[i], open = has || eyesOpen(m, host.t);
       let lx = p.x - m.x, ly = p.y - 60 - (m.y + 78);
       if (has) { const f = throwAt(m, this.phase, this.lean); lx = f.vx; ly = f.vy; if (this.shows >= 0 && this.shows < TEACH.slow * 0.6) { const q = this.row.monkeys[this.rocks]; lx = q.x - m.x; ly = q.y - m.y; } else if (this.kept || this.shows >= 0 || this.shaking >= 0) { lx = p.x - m.x; ly = p.y - m.y; } }
@@ -385,8 +400,8 @@ export class TroopPiece implements StagePiece {
     });
     // the whole chain in the air, from his hands back; and in a heap where it came down
     if (this.whole && this.fly) {
-      const a = this.wholeAt(); let x = p.x, y = p.y - HANG_DROP;
-      for (let i = this.whole.n - 1; i >= 0; i--) { const b = a - (this.whole.n - 1 - i) * 0.16 + 0.12 * Math.sin(host.t * 5 + i); x -= Math.sin(b) * CHAIN.link; y -= Math.cos(b) * CHAIN.link; drawLink(ctx, x, y, b, host.t, i, 1); }
+      const a = this.wholeAt(); let x = p.x, y = p.y - HANG_DROP, last = a;
+      for (let i = this.whole.n - 1; i >= 0; i--) { const b = a - (this.whole.n - 1 - i) * 0.16 + 0.12 * Math.sin(host.t * 5 + i), at = { x, y }, held = i === this.whole.n - 1 ? a : last; x -= Math.sin(b) * CHAIN.link; y -= Math.cos(b) * CHAIN.link; drawLink(ctx, x, y, b, host.t, i, 1, holdsAt({ x, y }, b, at, held, i === this.whole.n - 1)); last = b; }
     }
     if (this.heap) for (let i = 0; i < this.heap.n; i++) { ctx.save(); ctx.translate(this.heap.x - 70 - (i % 3) * 52 + (i > 2 ? 26 : 0), this.heap.y - (i > 2 ? 44 : 0)); ctx.scale(CHAIN.size, CHAIN.size); this.sitter(ctx, { x: -34, y: 0 }, 0.5 + 0.5 * Math.sin(host.t * 6 + i), { x: p.x - this.heap.x + 70, y: p.y - this.heap.y }, host.t + i); ctx.restore(); }
   }

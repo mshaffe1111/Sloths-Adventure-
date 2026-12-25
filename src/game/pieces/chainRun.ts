@@ -2,6 +2,7 @@
 import { CHAIN, beatOf, chainAt, chainThrow, nearHer, waitsAt, type ChainRow } from '../chain.ts';
 import { TROOP, type Fly } from '../troop.ts';
 import { drawMonkey, type MonkeyLook } from '../troopArt.ts';
+import { handsOf, HOLDS, painted, paintBough, paintLog } from '../troopPaint.ts';
 import { sound } from '../audio.ts';
 
 export class ChainRun {
@@ -63,10 +64,10 @@ export class ChainRun {
   }
   draw(ctx: CanvasRenderingContext2D, p: { x: number; y: number }, t: number, has: boolean) {
     const k = CHAIN.size;
-    ctx.fillStyle = '#4a4a55'; ctx.fillRect(this.m.x - 95, this.m.y - 18, 190, 18);
+    if (painted()) paintLog(ctx, this.m.x - 120, this.m.x + 120, this.m.y - 14); else { ctx.fillStyle = '#4a4a55'; ctx.fillRect(this.m.x - 95, this.m.y - 18, 190, 18); }
     // she whose turn it is on her own small bough (she comes down to it as her turn comes; so there are never more than the two to look at: her, and the pale one), and she who was shaken off, on her way back
-    const bough = (x: number, y: number) => { ctx.fillStyle = '#4a4a55'; ctx.fillRect(x - 55, y - 10, 111, 10); }, down = 420 * (1 - this.comes) ** 2, gone = 520 * this.comes ** 2;
-    const one = (x: number, y: number, o: Partial<MonkeyLook>) => { ctx.save(); ctx.translate(x, y); ctx.scale(k, k); drawMonkey(ctx, { x: 0, y: 0 }, { a: 0, up: 0, open: true, lx: p.x - x, ly: p.y - y - 100, rest: -26, t, i: 0, bare: true, ...o }); ctx.restore(); };
+    const bough = (x: number, y: number) => { if (painted()) { paintBough(ctx, x, y, 0.85); return; } ctx.fillStyle = '#4a4a55'; ctx.fillRect(x - 55, y - 10, 111, 10); }, down = 420 * (1 - this.comes) ** 2, gone = 520 * this.comes ** 2;
+    const one = (x: number, y: number, o: Partial<MonkeyLook>) => { ctx.save(); ctx.translate(x, y); ctx.scale(k, k); drawMonkey(ctx, { x: 0, y: 0 }, { a: 0, up: 0, open: true, lx: p.x - x, ly: p.y - y - 100, rest: -26, t, i: 0, bare: true, key: `c${Math.round(this.m.x)}:${o.i}`, wx: x, wy: y, ...o }); ctx.restore(); };
     const th = this.theft, home = (i: number, pale = false) => { const s = pale ? -this.row.joins[i] : this.row.joins[i], w = waitsAt(this.row, i, pale); return { s, x: this.m.x + w.x + s * 44, y: this.m.y + w.y - CHAIN.link }; };
     this.row.joins.forEach((_, i) => {
       if (i > this.on + 1 || (i > 0 && !has) || (i > this.on && this.comes >= 1)) return;
@@ -88,11 +89,22 @@ export class ChainRun {
       const u = sm(Math.min(1, th.t / CHAIN.pulls)), v = sm(Math.min(1, Math.max(0, (th.t - CHAIN.laughs) / (CHAIN.back - CHAIN.laughs)))), x1 = th.x + (hand.x - th.x) * u, y1 = th.y + (hand.y - th.y) * u;
       one(x1 + (k0.x - x1) * v, y1 + (k0.y - y1) * v - 190 * Math.sin(v * Math.PI), { a: (1 - v) * (0.3 * Math.sin(th.t * 11) + p0.s * 0.12), up: 1 - v, i: th.i });
     }
-    if (has || this.on) this.links(ctx, chainJoints(this.m, this.phase, this.n, this.big), t, this.on < 1 ? undefined : (() => { const s = this.row.joins[this.on - 1], w = waitsAt(this.row, this.on - 1); return { x: this.m.x + w.x + s * 44, y: this.m.y + w.y - CHAIN.link }; })());
-    else { ctx.save(); ctx.translate(this.m.x, this.m.y); ctx.scale(k, k); drawMonkey(ctx, { x: 0, y: 0 }, { a: 0.05 * Math.sin(t * 1.3), up: 0, open: true, lx: p.x - this.m.x, ly: p.y - this.m.y - 100, rest: -26, t, i: 9, bare: true }); ctx.restore(); }
+    if (has || this.on) this.links(ctx, chainJoints(this.m, this.phase, this.n, this.big), t, this.on < 1 ? undefined : (() => { const s = this.row.joins[this.on - 1], w = waitsAt(this.row, this.on - 1); return { x: this.m.x + w.x + s * 44, y: this.m.y + w.y - CHAIN.link }; })(), has);
+    else { ctx.save(); ctx.translate(this.m.x, this.m.y); ctx.scale(k, k); drawMonkey(ctx, { x: 0, y: 0 }, { a: 0.05 * Math.sin(t * 1.3), up: 0, open: true, lx: p.x - this.m.x, ly: p.y - this.m.y - 100, rest: -26, t, i: 9, bare: true, key: `c${Math.round(this.m.x)}`, wx: this.m.x, wy: this.m.y }); ctx.restore(); }
   }
   /** the chain itself along its joints; the last one of them still comes over from where she hung (`from`) */
-  private links(ctx: CanvasRenderingContext2D, j: ReturnType<typeof chainJoints>, t: number, from?: { x: number; y: number }) {
+  private links(ctx: CanvasRenderingContext2D, j: ReturnType<typeof chainJoints>, t: number, from?: { x: number; y: number }, has = true) {
+    if (painted()) {
+      // (from the lowest up: each one's hands lie over the feet they hold. While the last one is still climbing on, the one before keeps him by the paws until she is there)
+      const n = j.length - 1, his = this.at(), u = from && n > 0 ? Math.min(1, Math.max(0, this.n - Math.floor(this.n - 1e-6))) : 1, v = Math.min(1, Math.max(0, (u - 0.35) / 0.45)), w = v * v * (3 - 2 * v), at = j.map((q, i) => (i === n && from && u < 1 ? { x: from.x + (q.x - from.x) * u, y: from.y + (q.y - from.y) * u, a: q.a } : q));
+      for (let i = n; i >= 0; i--) {
+        const me = at[i], free = i === n && !has; let hold = i === n ? holdsAt(me, me.a, his, his.a, true) : holdsAt(me, me.a, at[i + 1], at[i + 1].a, false);
+        if (i === n - 1 && w < 1) { const h = holdsAt(me, me.a, his, his.a, true); hold = hold.map((q, k) => ({ x: h[k].x + (q.x - h[k].x) * w, y: h[k].y + (q.y - h[k].y) * w })) as typeof hold; }
+        if (i === n && n > 0 && w < 1) { const r = handsOf({ a: me.a, up: 1, open: true, lx: 0, ly: 1, rest: 0, t, i }); hold = hold.map((q, k) => ({ x: r[k].x + (q.x - r[k].x) * w, y: r[k].y + (q.y - r[k].y) * w })) as typeof hold; }
+        drawLink(ctx, me.x, me.y, me.a, t, i, this.asks ? 1 : 0, free ? undefined : hold);
+      }
+      return;
+    }
     j.forEach((q, i) => {
       const u = i === j.length - 1 && from ? Math.min(1, Math.max(0, this.n - Math.floor(this.n - 1e-6))) : 1, x = from && u < 1 ? from.x + (q.x - from.x) * u : q.x, y = from && u < 1 ? from.y + (q.y - from.y) * u : q.y;
       drawLink(ctx, x, y, q.a, t, i, this.asks ? 1 : 0);
@@ -103,8 +115,13 @@ export class ChainRun {
 export function chainJoints(m: { x: number; y: number }, f: number, n: number, big = 0): Array<{ x: number; y: number; a: number }> {
   return Array.from({ length: Math.ceil(n - 1e-6) }, (_, i) => { const q = chainAt(f, i, big), a = chainAt(f, i + 1, big).a; return { x: m.x + q.x, y: m.y + q.y, a }; });
 }
-export function drawLink(ctx: CanvasRenderingContext2D, x: number, y: number, a: number, t: number, i: number, wide: number) {
+/** (in paint) what she whose feet are at `me`, hanging by `a`, takes hold of: the feet of the next one, at `at`, who hangs by `b`; or `his` paws. In her own turned px (troopPaint.ts Grip) */
+export function holdsAt(me: { x: number; y: number }, a: number, at: { x: number; y: number }, b: number, his: boolean): [{ x: number; y: number }, { x: number; y: number }] {
+  const k = CHAIN.size, h = his ? HOLDS * k : 9 * k, dn = his ? 0 : 3 * k, c = Math.cos(a), s = Math.sin(a);
+  return [-1, 1].map((e) => { const x = (at.x + e * h * Math.cos(b) + dn * Math.sin(b) - me.x) / k, y = (at.y - e * h * Math.sin(b) + dn * Math.cos(b) - me.y) / k; return { x: x * c - y * s, y: x * s + y * c }; }) as [{ x: number; y: number }, { x: number; y: number }];
+}
+export function drawLink(ctx: CanvasRenderingContext2D, x: number, y: number, a: number, t: number, i: number, wide: number, hold?: [{ x: number; y: number }, { x: number; y: number }]) {
   ctx.save(); ctx.translate(x, y); ctx.scale(CHAIN.size, CHAIN.size);
-  drawMonkey(ctx, { x: 0, y: 0 }, { a, up: wide, has: true, open: true, lx: Math.sin(a) + 0.4 * Math.sin(t * 2 + i), ly: 1, rest: 0, t, i, bare: true });
+  drawMonkey(ctx, { x: 0, y: 0 }, { a, up: wide, has: true, open: true, lx: Math.sin(a) + 0.4 * Math.sin(t * 2 + i), ly: 1, rest: 0, t, i, bare: true, key: `link${i}`, wx: x, wy: y, hold });
   ctx.restore();
 }
