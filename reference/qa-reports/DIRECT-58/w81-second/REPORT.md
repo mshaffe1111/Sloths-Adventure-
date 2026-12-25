@@ -19,3 +19,14 @@ Limits: the game's clock stood still while I looked; no sound; a browser, not a 
 Cured: he lands at x 12883 (past the old limit 12857) and the light and the bird are there; run past, fall, and he is back on the same road at sunset; night, star, bird, fireflies and door all follow (pictures 6, 7). No sky under the crown, leaves on the vine (picture 5), no dark band.
 
 Not tried by me: Easy; the long bough where the shadow wakes; landings other than 12883; sound; a phone.
+
+# Easy, whole, sideways, and the long bough (Fri 12/25)
+
+Same hash `4f18e0de01c5031ac10d04085fd8fa64632ff4c6`, `--toy w81p`, all by my own touches (the page built with the engine readable from outside, to read positions and falls; not kept, not pushed).
+
+- **Easy, sideways, start to door: about 3:10, 2 falls.** One at the lip before the long road (x 7310: I waited too long on the leaf), one off the last road (I jumped before the bird had opened the leaf). None on the tall stalk (4 there on Easy at `300f2d6ab3`).
+- One throw jumped a blink too early (the tall tree with the tied leaf, x about 6600): it cost nothing, he landed on the next tree. That find I have still not reached.
+- **The long bough, Normal, sideways:** first touch at about x 3107, past the old limit 3045. The shadow wakes, he looks back, the leaves fold; run off its left end, he is put back on it (x 2950). Picture 8.
+- **To look at:** at x 13046, at the edge of the last light and already lit by it, he stood 5 s and nothing happened (picture 9). It counts only within 46 px of x 13112 (`SUN.end.half`). At 13061 and 13072 it worked. The same happened in my first play at `300f2d6ab3`.
+
+Not tried: sound, a phone, the long bough on Easy.
