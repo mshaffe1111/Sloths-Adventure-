@@ -115,6 +115,18 @@ test('the little moth flies on and out while he hangs on the moon', () => {
   assert.ok(O.t > 1 && m.x < x - 500, `she is ${(x - m.x).toFixed(0)} px on`);
 });
 
+test('she flies him back against the rock he came from: they bump, she turns and carries him on', () => {
+  const { sim, piece, edge, floor } = toy('last'), p = sim.p, m = piece.moths[0];
+  m.mode = 'back'; m.kicks = 2; m.x = edge + 70; m.y = m.row.y + 80; m.vx = m.vy = 0;
+  p.x = edge + 74; p.y = m.y + MOTH.hang - 10; p.vx = p.vy = 0; p.grounded = false;
+  let least = 1e9, turned = NaN, bumped = false;
+  for (let t = 0; t < 2.2; t += DT) { sim.frame({}); if (p.y > floor + 6 || piece.on) least = Math.min(least, p.x); if (m.bump > 0) { bumped = true; if (Number.isNaN(turned)) turned = t; } }
+  assert.ok(piece.on === m, 'he still hangs from her');
+  assert.ok(bumped && turned < 0.8, `they bump after ${turned.toFixed(2)} s`);
+  assert.ok(least >= edge + 14, `he is not in the rock (${(least - edge).toFixed(0)} px off it)`);
+  assert.ok(p.x > edge + 100, `and on she goes: ${(p.x - edge).toFixed(0)}`);
+});
+
 test('she never flies through rock, not even to come and look at him', () => {
   const { sim, piece } = toy('last'), p = sim.p, m = piece.moths[0], F = sim.platforms[1];
   for (const [x, y] of [[F.x - 60, F.y + 300], [F.x + 40, F.y + 160], [F.x - 300, F.y + 420]]) {
