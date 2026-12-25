@@ -6587,6 +6587,7 @@ export class GameEngine {
     return {
       win,
       stars,
+      ...(win && this.pieces.some((q) => q.star === false) ? { missedStar: true as const } : {}),
       livesLost: this.statLivesLost,
       heartsLost: this.statHeartsLost,
       falls: this.statHeartsLost + this.freeFalls(),

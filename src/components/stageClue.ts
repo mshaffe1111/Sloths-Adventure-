@@ -7,6 +7,8 @@
 export interface StageClue {
   title: string;
   text: string;
+  /** said in its place when he ran past what the third star is for (StageStats.missedStar): so that a child can guess it the second time round (the lead, 12-25) */
+  missed?: { title: string; text: string };
 }
 
 const C = (title: string, text: string): StageClue => ({ title, text });
@@ -94,7 +96,7 @@ export const STAGE_CLUES: Record<string, StageClue> = {
   '7-9': C('A Long Good Morning', 'He has said GOOD. The MORNING may take a little longer.'),
   '7-10': C('An Unfinished Sentence', 'The Golem is still working on his sentence. He waves you on, slowly.'),
   // ── World 8 · Twilight Treetops (Dot is back)
-  '8-1': C('Fireflies', 'The fireflies come out one by one. Flicker nods to each of them.'),
+  '8-1': { ...C('Fireflies', 'The fireflies come out one by one. Flicker nods to each of them.'), missed: { title: 'Held Open', text: "Somebody tied a leaf open, up high. I'd love to know who." } },
   '8-2': C('Night Blooms', 'The night blooms only open after dark. They understand slow.'),
   '8-3': C('Moon Shadow', 'Something passes in front of the moon, and the whole branch goes dark.'),
   '8-4': C('Tiptoes', 'Every bat is still asleep. You have never tiptoed better.'),
@@ -131,8 +133,9 @@ export const STAGE_CLUES: Record<string, StageClue> = {
 /** a stage with no clue of its own (the secret stages): the trail goes on */
 const ONWARD = C('The Trail Goes On', 'Meeca\'s trail goes on, north.');
 
-export function getStageClue(levelId: string): StageClue {
-  return STAGE_CLUES[levelId] ?? ONWARD;
+export function getStageClue(levelId: string, missedStar = false): StageClue {
+  const c = STAGE_CLUES[levelId] ?? ONWARD;
+  return missedStar && c.missed ? c.missed : c;
 }
 
 /** the card's heading. Worlds 1 to 5 are Meeca's trail; from World 6 on what he finds is mostly somebody else's, so it is the find's own name alone (the lead, 12-23): one

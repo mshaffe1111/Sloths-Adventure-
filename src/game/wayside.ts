@@ -277,6 +277,7 @@ export const WAYSIDE: Record<number, WorldWay> = {
   // 2 Night Blooms · 3 Long Swings · 4 Lantern Run · 5 Next Branch · 6 Glide by Moonlight · 7 The Tallest Tree · 8 Night Hunters · 9 Monarch's Wood
   8: {
     stages: {
+      1: pokey('half', 'I\'m not running. This is walking, with a reason.'),
       2: dot('start', 'I had a joke saved for you in the mangrove. Three days of flying and it\'s gone. It had a bird in it.'),
       4: pokey('start', 'Turns out I\'m brave exactly as far as the jar reaches.'),
       // (Dot and Flicker: she bosses, he holds his ground; STORY-REVIEW-2026-10-27.md item 9, word for word)
