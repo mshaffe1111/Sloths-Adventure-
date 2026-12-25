@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import './headlessDom.ts';
-import { moments, onward, type MonkeyRow } from './troop.ts';
+import { flown, hurl, landsOn, moments, onward, throwAt, TROOP, type MonkeyRow } from './troop.ts';
 import { smallRun, smallStep, SMALLEST } from './smallest.ts';
 import { TugRun } from './tug.ts';
 import { CHAIN, waitsAt } from './chain.ts';
@@ -137,4 +137,46 @@ test('no log hangs in the open sky (Matt: a branch hangs on something): each has
       for (const k of m.chain.pale ?? []) assert.ok(by(m.x + waitsAt(m.chain, k, true).x - m.chain.joins[k] * 44, 45), `${set}: the pale one's bough ${k + 1} at ${m.x}`);
     });
   }
+});
+
+test('A LEAN IS NEVER WORSE THAN NONE (Matt, 12-25: "when you have to do the wider, it just flings them sideways"): from everybody in the level, however far he leans, the moment for a friend further on is as long as a plain one\'s', () => {
+  const N = 150, longest = (hit: boolean[]) => { let b = 0, r = 0; for (let k = 0; k < N * 2; k++) { r = hit[k % N] ? r + 1 : 0; b = Math.max(b, Math.min(r, N)); } return (b / N) * TROOP.T; };
+  const open = (i: number, lean: number, how: (f: number) => number) => { const on = onward(awake, i).filter((k) => !awake[k].back); void lean; return longest(Array.from({ length: N }, (_, k) => on.includes(how((k / N) * Math.PI * 2)))); };
+  // (Easy hangs them in the very same places)
+  assert.deepEqual(troopLevelLayout('easy').beats[0].troop!.monkeys.map((m) => [m.x, m.y]), rows.map((m) => [m.x, m.y]));
+  let old = 0, many = 0;
+  awake.forEach((m, i) => {
+    if (m.sits || m.asleep || m.back || m.chain) return; many++; const plain = open(i, 0, (f) => hurl(awake, i, f, 0, 0).by);
+    for (const lean of [0.1, 0.25, 0.5, 0.75, 1]) {
+      const now = open(i, lean, (f) => hurl(awake, i, f, lean, 0).by), was = open(i, lean, (f) => landsOn(awake, i, throwAt(awake[i], f, lean), 0)); if (was < plain - 0.005) old++;
+      assert.ok(now >= plain - 0.005, `monkey ${i + 1}, lean ${lean}: ${now.toFixed(2)} s, plain ${plain.toFixed(2)}`);
+    }
+  });
+  assert.ok(many > 20 && old > 30, `thrown as hard as he leans it was so ${old} times (the test can go red)`);
+});
+
+test('what is asked many times a step is asked quickly, and says the same as the whole flight', () => {
+  for (let i = 0; i < rows.length; i++) { if (rows[i].sits) continue; for (let k = 0; k < 24; k++) for (const lean of [0, 0.5, 1]) for (const t of [0, 1.7]) { const q = throwAt(rows[i], (k / 24) * Math.PI * 2, lean); assert.equal(landsOn(rows, i, q, t), flown(rows, i, q, t).by, `monkey ${i + 1}, ${k}/24, lean ${lean}, at ${t}`); } }
+});
+
+test('a wide throw: a flick through the bottom of the swing, on the way there, waits for its moment; one on the way back is held on to, once, and the second goes', () => {
+  const i = rows.findIndex((m, k) => !m.sits && !m.back && !m.chain && !m.first && rows[k + 1] && !rows[k + 1].sits && Math.abs(rows[k + 1].x - m.x) >= 300); assert.ok(i > 0);
+  type Priv = { take(i: number, x: number, y: number, d: number): void; phase: number; whirl: number; falls: number; best: number }; const { r, t } = start(1), q = t as unknown as Priv;
+  const hangs = (phase: number) => { for (let k = 0; k < 40; k++) r.frame({}); (t as unknown as { fly: unknown }).fly = null; q.take(i, rows[i].x, rows[i].y + 150, 1); q.whirl = 0; q.falls = 0; q.best = 99; q.phase = phase; t.log.length = 0; };
+  const seen = () => t.log.map((l) => l.what).filter((w) => w !== 'asks'), way = Math.sign(rows[i + 1].x - rows[i].x);
+  // (0: through the middle to the right; a tenth of a swing after it)
+  for (const lean of [false, true]) { hangs(way > 0 ? 0.3 : Math.PI + 0.3); r.frame({ press: true, right: lean }); for (let f = 0; f < 45 && !t.log.some((l) => l.what === 'catch' || l.what === 'miss'); f++) r.frame({ right: lean && f < 3 }); assert.deepEqual(seen().slice(0, 2), ['throw', 'catch'], `leaned ${lean}: ${seen()}`); assert.equal(t.by, i + 1); }
+  // (on the way back, and nobody there at all: not even she he came from)
+  const back = Array.from({ length: 40 }, (_, k) => (way > 0 ? Math.PI * 0.62 : Math.PI * 1.62) + k * 0.05).find((f) => [0, 0.1, 0.2, 0.3].every((d) => hurl(rows, i, f + d, 0, 0).by < 0))!; assert.ok(back > 0);
+  hangs(back); r.frame({ press: true }); r.frame({}); assert.deepEqual(seen(), ['spared']); assert.equal(t.by, i, 'she has him still'); r.frame({}); q.phase = back; r.frame({ press: true }); r.frame({}); assert.deepEqual(seen(), ['spared', 'throw']);
+});
+
+test('the pale one who has had him three times laughs too hard to catch him: he flies by her, to his friend', () => {
+  const i = rows.findIndex((m) => m.back && !m.tugs) - 1, pale = rows[i + 1]; type Priv = { take(i: number, x: number, y: number, d: number): void; from: number; robbed: boolean; fly: unknown; had: number[] };
+  const { r, t } = start(3), q = t as unknown as Priv; q.robbed = true;
+  for (let n = 1; n <= TROOP.tires; n++) { q.take(i, rows[i].x, rows[i].y + 150, 1); q.from = i; q.take(i + 1, pale.x, pale.y + 150, 1); q.from = i; for (let f = 0; f < 90 && t.log.filter((l) => l.what === 'back').length < n; f++) r.frame({}); assert.equal(t.log.filter((l) => l.what === 'back').length, n); }
+  for (let f = 0; f < 60 && t.by !== i; f++) r.frame({}); const n = t.log.length; let was = 0;
+  // (at the top of the swing, where she always had him)
+  for (let f = 0; f < 200 && t.by === i; f++) { const ph = (t as unknown as { phase: number }).phase; r.frame({ press: was < 1.3 && ph >= 1.3 && ph < 2 }); was = ph; } for (let f = 0; f < 60 && t.by < 0 && (t as unknown as { fly: unknown }).fly; f++) r.frame({});
+  assert.ok(!t.log.slice(n).some((l) => l.what === 'catch' && l.who === i + 1), t.log.slice(n).map((l) => `${l.what} ${l.who + 1}`).join(', '));
 });

@@ -20,6 +20,10 @@ export const TROOP = {
   /** how wide it swings (rad), and how hard it lets go (px/s): plain, and leaned all the way */
   wide: [1.05, 1.3],
   v: [700, 860],
+  /** leaned, she lets go only as hard as is NEEDED (hurl): never softer than `least`, tried in steps of `try` (px/s) */
+  least: 600, try: 40,
+  /** a friend so far across is a WIDE throw (px), as is any that needs a lean: a flick on the way there waits for its moment, and the first wrong one is not a throw */
+  far: 300,
   /** he falls softer in a throw than off a ledge (px/s2): he is to be looked at */
   g: 1500,
   /** it catches him when his hands come this near its own */
@@ -43,7 +47,7 @@ export const TROOP = {
   /** this far under the bough a climb began on he is lost, and set back (px) */
   lost: 330,
   /** the other troop: it has him this long (s) before it throws him back, and he is this long in the air (s) */
-  gloats: 0.62, backIn: 0.6,
+  gloats: 0.62, backIn: 0.6, /** and after so many times she laughs too hard to catch him */ tires: 3,
   /** thrown up by her: so long in the air (s), and only who was let go this far out (rad) */
   liftIn: 0.95, high: 0.85,
 } as const;
@@ -136,11 +140,38 @@ export function flown(rows: readonly MonkeyRow[], from: number, q0: Fly, t: numb
   }
   return { by: -1, at: secs, top, end: q };
 }
+/** who can be thrown to from `i` at all, near enough (his whole flight is under 1300 px across): what flown asks of everybody, asked of these alone */
+const NEAR = new WeakMap<readonly MonkeyRow[], number[][]>();
+function nearTo(rows: readonly MonkeyRow[], i: number): number[] {
+  let l = NEAR.get(rows); if (!l) NEAR.set(rows, (l = []));
+  return (l[i] ??= rows.flatMap((m, k) => (k !== i && !m.tugs && Math.abs(m.x - rows[i].x) < 1500 + (m.sits ?? 0) && Math.abs(m.y - rows[i].y) < 1700 ? [k] : [])));
+}
+/** flown's `by` alone, quickly: it is asked many times a step (a test holds the two together) */
+export function landsOn(rows: readonly MonkeyRow[], from: number, q0: Fly, t: number, secs = 1.6): number {
+  const near = nearTo(rows, from), dt = 1 / 60, g = (q0.g ?? TROOP.g) * dt, r2 = TROOP.reach * TROOP.reach; let { x, y, vx, vy } = q0, low = -Infinity; for (const k of near) low = Math.max(low, rows[k].y + TROOP.L + TROOP.reach);
+  for (let s = dt; s <= secs; s += dt) {
+    vy += g; x += vx * dt; y += vy * dt; if (vy > 0 && y > low) return -1;
+    let best = -1, d2 = r2; if (vy > 0) for (const k of near) { const m = rows[k]; if (m.sits && Math.abs(x - m.x) < m.sits - 16 && y + HANG_DROP >= m.y && y + HANG_DROP - vy * dt < m.y) return k; }
+    for (const k of near) { const m = rows[k]; if (m.sits) continue; const dx = x - m.x, dy = y - m.y - TROOP.L, d = dx * dx + dy * dy; if (d < d2 && eyesOpen(m, t + s)) { d2 = d; best = k; } }
+    if (best >= 0) return best;
+  }
+  return -1;
+}
+/**
+ * SHE LETS HIM GO, AS HARD AS IS NEEDED AND NO HARDER (Matt, 12-25: "when you have to do the wider, it just flings them sideways"; the lead's cure). Plain, as ever. Leaned, she would throw him right past a friend who
+ * hangs nearer: so of all speeds from his whole lean down to `least` she takes the hardest that lands with a friend further on. If none does, his whole lean. So a lean is never worse than none, whoever comes next.
+ */
+export function hurl(rows: readonly MonkeyRow[], i: number, f: number, lean: number, t: number): { fly: Fly; by: number } {
+  const whole = throwAt(rows[i], f, lean), by = landsOn(rows, i, whole, t); if (lean < 0.02) return { fly: whole, by };
+  const on = onward(rows, i), good = (k: number) => k >= 0 && on.includes(k) && !rows[k].back; if (good(by)) return { fly: whole, by };
+  const v = TROOP.v[0] + (TROOP.v[1] - TROOP.v[0]) * lean;
+  for (let w = v - TROOP.try; ; w -= TROOP.try) { const k = Math.max(w, TROOP.least) / v, q = { x: whole.x, y: whole.y, vx: whole.vx * k, vy: whole.vy * k }, who = landsOn(rows, i, q, t); if (good(who)) return { fly: q, by: who }; if (w <= TROOP.least) return { fly: whole, by }; }
+}
 /** every moment of one swing (from phase 0) that lands in somebody's hands: [who, from s, to s] */
 export function moments(rows: readonly MonkeyRow[], i: number, lean: number): Array<[number, number, number]> {
   const out: Array<[number, number, number]> = [], n = 150;
   for (let k = 0; k < n * 1.5; k++) {
-    const s = (k / n) * TROOP.T, by = flown(rows, i, throwAt(rows[i], (k / n) * Math.PI * 2, lean), 0).by, l = out[out.length - 1];
+    const s = (k / n) * TROOP.T, by = hurl(rows, i, (k / n) * Math.PI * 2, lean, 0).by, l = out[out.length - 1];
     if (by < 0) continue;
     if (l && l[0] === by && s - l[2] < 0.02) l[2] = s; else out.push([by, s, s]);
   }
