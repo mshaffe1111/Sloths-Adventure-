@@ -39,3 +39,6 @@ He was closer on 11-08: something in the bot or the engine since then has moved 
 
 ## Tests
 asPlayed.test.ts 4 of 4; types clean, generality PASS. The line about today's 1-1 stands in asPlayed.ts and over the checks in tierBots.ts. Only that patch's own tests were run. tierBots.test.ts is not changed.
+
+**The lead, 10:03 PM:** the frozen level joins on its own in the release AFTER the coming one, with this table; the old check stays in CI untouched, with one sentence over it (in the patch). The low step's cure stays in the folder.
+NEXT STEP: DIRECT-59's last hash: the 200 of all bots, and the expert's 160 as he is in the game; the three places judged on layouts 1 to 40, the put-backs on all 160.

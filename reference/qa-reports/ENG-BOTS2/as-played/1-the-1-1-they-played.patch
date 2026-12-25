@@ -98,15 +98,14 @@ index 0000000000..cb28e01ac6
 +/** one of the calibration's runs, on the 1-1 its testers played */
 +export const runAsPlayed = (tier: Tier, layout: number, opts: TierOpts = {}): TierRun => asPlayed(() => runTier(tier, 'normal', layout, '1-1', opts));
 diff --git a/tools/inspect/tierBots.ts b/tools/inspect/tierBots.ts
-index e7744a77d1..b75e936ef9 100644
+index e7744a77d1..291ca3faa2 100644
 --- a/tools/inspect/tierBots.ts
 +++ b/tools/inspect/tierBots.ts
-@@ -148,6 +148,8 @@ export function topPieces(rates: Record<string, { runs: number; hurt: number }>,
+@@ -148,6 +148,7 @@ export function topPieces(rates: Record<string, { runs: number; hurt: number }>,
  }
  
  /**
-+ * ON TODAY'S 1-1 THESE CHECKS SAY NOTHING ABOUT PEOPLE: the testers played 0.9.5's, and 1-1 was laid again on 11-11 (asPlayed.ts has theirs). No claim about people on today's 1-1 is made anywhere
-+ * until people have played it (the lead, 12-24).
++ * Compares today's 1-1 with people who played 0.9.5's; says nothing about people until today's 1-1 has been played by some (the lead, 12-24; theirs: asPlayed.ts)
   * The R-165.59 checks: finish p50 within 12%; lives and put-backs a run (means) within max(30%, 0.3); the second press's delay p50 within
   * 25%; the top three pieces by rate, two of three the same; and no rescue in a middle or expert run. `checked` is false for the child on
   * Easy (one run, an outlier) and the result is printed only.
