@@ -11230,7 +11230,7 @@ export class GameEngine {
       if (this.openW && skyHour()) setHangLift(this.openHang);
       if (this.currentStage.swoop) { setHangLift(NOTHING_HANGS); setWeatherFloor(NO_AIR); } // (ENG-SWIM: over the wood there is no light but the moon's: no glowing strands at the picture's top, no green lights about him; the lead 12-24)
       setVignetteOff(this.pieces.some((q) => q.evenLight)); setStrandsOff(this.pieces.some((q) => q.noStrands)); // (ENG-W6HERD)
-      if (!this.currentStage.gray && !ownFloors && !this.currentStage.ownLight && !this.stroke?.bareAir && !this.pieces.some((q) => q.ownAir)) renderOverlay(ctx, world.id, this.camera.x, this.camera.viewportWidth, this.camera.viewportHeight, this.gameTime, this.quality > 0, ownScene, false);
+      if (!this.currentStage.gray && !ownFloors && !this.currentStage.ownLight && !this.currentStage.bareAir && !this.stroke?.bareAir && !this.pieces.some((q) => q.ownAir)) renderOverlay(ctx, world.id, this.camera.x, this.camera.viewportWidth, this.camera.viewportHeight, this.gameTime, this.quality > 0, ownScene, false);
       if (this.openW || this.currentStage.swoop) setWeatherFloor(null);
       setHangLift(null);
     }
