@@ -15,6 +15,7 @@ import { NEST } from '../cradle.ts';
 import { boughY, HIS, NightTree, sideAt, topOf, TREE, treeSlabs, type NightTreeRow, type TreeEvent, type TreeHold } from '../nightTree.ts';
 import { drawNightTree, drawSly, drawTreeFront } from '../nightTreeArt.ts';
 import { oneScreenView } from '../oneScreen.ts';
+import { paintNightTree, paintSly, warmTreePaint } from '../nightTreePaint.ts';
 import { warmSleepingPokey } from '../sleepingPokey.ts';
 import { layTiptoe, TiptoePiece } from './tiptoePiece.ts';
 
@@ -24,6 +25,8 @@ type Put = (p: { x: number; y: number; width: number; height: number }) => numbe
 export const layNightTree = (r: NightTreeRow, put: Put, petal: (x: number, y: number) => number): NightTreeLaid => ({ row: r, ids: r.boughs.map((b) => put({ x: r.x + b.x0, y: boughY(r, b.up), width: b.x1 - b.x0, height: TREE.thick })), petals: r.beasts.map(() => petal(r.x + r.w / 2, r.floor - 40)), ...(r.via ? { via: layTiptoe(r.via, put) } : {}), ...(r.next ? { next: layNightTree(r.next, put, petal) } : {}) });
 /** a petal hops out of the hollow as somebody is in bed: so far along the bough, so high (px), in so long (s), and lies so high over it */
 const PETAL = { far: 96, high: 56, t: 0.7, lies: 30 } as const;
+/** so far the picture goes up with him at the most (px) */
+const LIFT = 170;
 /** Dot: so long after the last one is in bed (s), so long on the wing (s), her middle so high over the rim (px), her size */
 const DOT = { waits: 0.5, flies: 1.5, sits: 20, k: 0.5 } as const;
 /** the moments a line may wait on */
@@ -69,7 +72,7 @@ export class NightTreePiece implements StagePiece {
   private onward(p: PieceHost['player']) { this.plant(this.laid.next!); const n = this.tree.r, h = this.tree.hollows.find((q) => !q.up)!; this.tree.him.safe = 1.5; Object.assign(p, { x: h.x - h.end * (TREE.half + 60), y: n.floor, vx: 0, vy: 0, facing: -h.end as -1 | 1, grounded: true }); this.at = { x: p.x, y: p.y }; this.was = null; }
   /** HE HOPS, AND THE PICTURE GOES UP WITH HIM, as far as his head needs and no further, and sinks again after him (READ-1, 12-25: in the tree of three storeys, sideways, a double hop took all of him out of it) */
   private lifted = 0;
-  private follow(dt: number, host: PieceHost) { const v = host.view, /* (of this tree: on the first step in it the view is still the last one's) */ top = oneScreenView(this.oneScreen, v.w * v.zoom, v.h * v.zoom).y + this.lifted, /* (where he will be this step) */ head = host.player.y + Math.min(0, host.player.vy) * dt - TREE.tall - 26, need = Math.max(0, Math.min(170, top - head)); const was = this.lifted; this.lifted = Math.max(need, this.lifted - 200 * dt); if (this.lifted !== was) this.oneScreen = { ...this.oneScreen, y0: this.oneScreen.y0 - this.lifted + was, y1: this.oneScreen.y1 - this.lifted + was }; }
+  private follow(dt: number, host: PieceHost) { const v = host.view, /* (of this tree: on the first step in it the view is still the last one's) */ top = oneScreenView(this.oneScreen, v.w * v.zoom, v.h * v.zoom).y + this.lifted, /* (where he will be this step) */ head = host.player.y + Math.min(0, host.player.vy) * dt - TREE.tall - 26, need = Math.max(0, Math.min(LIFT, top - head)); const was = this.lifted; this.lifted = Math.max(need, this.lifted - 200 * dt); if (this.lifted !== was) this.oneScreen = { ...this.oneScreen, y0: this.oneScreen.y0 - this.lifted + was, y1: this.oneScreen.y1 - this.lifted + was }; }
   step(dt: number, host: PieceHost) {
     if (!this.doors) this.follow(dt, host);
     if (this.doors) {
@@ -192,7 +195,8 @@ export class NightTreePiece implements StagePiece {
   drawHero(ctx: CanvasRenderingContext2D, host: PieceHost) { return this.doors ? this.doors.drawHero(ctx, host) : this.hold.hidden; }
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
     if (this.doors) { this.doors.draw(ctx, layer, host); return; }
-    if (layer === 'world') { drawNightTree(ctx, this.tree, host.view, host.t, host.player); for (const q of this.petals) if (q.from && !q.it.collected) drawLoosePetal(ctx, q.it.x, q.it.y, host.t); } else { drawTreeFront(ctx, this.tree, host.t); drawSly(ctx, this.tree, host.t); if (this.dot >= 0) this.drawDot(ctx, host.t); }
+    const paint = warmTreePaint();
+    if (layer === 'world') { if (paint) paintNightTree(ctx, this.tree, host.view, host.t, host.player, host.view.y + this.lifted, topOf(this.tree.r) > 2 ? LIFT : 0); else drawNightTree(ctx, this.tree, host.view, host.t, host.player); for (const q of this.petals) if (q.from && !q.it.collected) drawLoosePetal(ctx, q.it.x, q.it.y, host.t); } else { drawTreeFront(ctx, this.tree, host.t); (paint ? paintSly : drawSly)(ctx, this.tree, host.t); if (this.dot >= 0) this.drawDot(ctx, host.t); }
   }
 }
 export const NIGHT_TREE_PIECE: PieceKind = { id: 'nightTree', start: (stage: GeneratedStage & { platforms: Platform[] }, host) => (stage.nightTree ? new NightTreePiece(stage.nightTree, host.easy, stage.collectibles) : null) };

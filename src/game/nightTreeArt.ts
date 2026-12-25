@@ -45,7 +45,7 @@ export function eyes(c: C, x: number, y: number, gap: number, r: number, open: n
 /** two friends wear one kind of nightcap, each two their own: that is how he sees they are friends */
 export const GREEN = ['#58b39b', '#ffe9c9'] as const;
 const CAPS = [['#d9604a', '#ffe9c9'], GREEN] as const;
-const capOf = (t: NightTree, i: number): readonly [string, string] | undefined => { const b = t.beasts[i]; if (!b || b.twin < 0) return undefined; const first = Math.min(i, b.twin); return CAPS[t.beasts.filter((q, k) => k < first && q.twin > k).length % CAPS.length]; };
+export const capOf = (t: NightTree, i: number): readonly [string, string] | undefined => { const b = t.beasts[i]; if (!b || b.twin < 0) return undefined; const first = Math.min(i, b.twin); return CAPS[t.beasts.filter((q, k) => k < first && q.twin > k).length % CAPS.length]; };
 /** a nightcap on a head whose top is at (x, y), `w` half as wide as that head, its tip hanging back and swinging */
 export function cap(c: C, x: number, y: number, w: number, [f, band]: readonly [string, string], t: number, turn = 0) {
   c.save(); c.translate(x, y); c.rotate(turn); const s = Math.sin(t * 5) * 2.5;
@@ -56,7 +56,7 @@ export function cap(c: C, x: number, y: number, w: number, [f, band]: readonly [
 }
 
 /** a fat star, going round a head that has had one: to be seen at phone size */
-function star(c: C, x: number, y: number, r: number, turn: number) { c.beginPath(); for (let k = 0; k < 10; k++) { const a = turn + k * Math.PI / 5, q = k % 2 ? r * 0.48 : r; c.lineTo(x + Math.cos(a) * q, y + Math.sin(a) * q); } c.closePath(); c.lineJoin = 'round'; c.strokeStyle = G.edge; c.lineWidth = 4; c.stroke(); c.fillStyle = '#ffe28a'; c.fill(); }
+export function star(c: C, x: number, y: number, r: number, turn: number) { c.beginPath(); for (let k = 0; k < 10; k++) { const a = turn + k * Math.PI / 5, q = k % 2 ? r * 0.48 : r; c.lineTo(x + Math.cos(a) * q, y + Math.sin(a) * q); } c.closePath(); c.lineJoin = 'round'; c.strokeStyle = G.edge; c.lineWidth = 4; c.stroke(); c.fillStyle = '#ffe28a'; c.fill(); }
 /** one of them, its feet at (0, 0), going right. `leg` its step, `k` how it feels */
 function beast(c: C, b: Beast, t: number, set: 'normal' | 'easy', hat?: readonly [string, string], sly?: Pretender | null) {
   const f = FUR[b.kind], over = b.mode === 'over', calls = b.becks > 0.8 ? Math.sin(Math.PI * Math.min(1, (b.becks - 0.8) / 0.9)) : 0, walk = Math.sin(t * (b.climb ? 26 : 6 + b.quick * 3 + b.times * 3)) * (b.climb ? 1.4 : b.up >= 0 && b.mode === 'stroll' && b.yawn < 0 && b.sits <= 0 ? 1 : 0), cross = b.hits > 0 || b.times > 0 || (b.start >= 0 && !over), yawn = calls || (sly && sly.yawn >= 0 ? Math.sin(Math.PI * Math.min(1, sly.yawn)) : 0) || (b.yawn >= 0 ? Math.sin(Math.PI * Math.min(1, b.yawn / 0.8)) : 0);
@@ -150,7 +150,7 @@ export function feather(c: C, x: number, y: number, turn: number) { c.save(); c.
 const mouth = (c: C, h: Pick<Hollow, 'x' | 'y' | 'end'>, grow = 0) => { const m = h.x + h.end * 27; c.beginPath(); c.moveTo(m - 29 - grow, h.y); c.lineTo(m - 29 - grow, h.y - 50); c.quadraticCurveTo(m - 27 - grow, h.y - 96 - grow, m, h.y - 98 - grow); c.quadraticCurveTo(m + 27 + grow, h.y - 96 - grow, m + 29 + grow, h.y - 50); c.lineTo(m + 29 + grow, h.y); c.closePath(); };
 
 /** he is under the stretch where a bump would wake who sleeps in it: its ear goes up */
-const stirs = (t: NightTree, h: Hollow, him: { x: number; y: number }): boolean => him.y > h.y + 1 && him.y < h.y + TREE.storey + 6 && t.hears(h.up, him.x).includes(h);
+export const stirs = (t: NightTree, h: Hollow, him: { x: number; y: number }): boolean => him.y > h.y + 1 && him.y < h.y + TREE.storey + 6 && t.hears(h.up, him.x).includes(h);
 /** a line that bends softly through its points */
 const soft = (c: C, p: ReadonlyArray<readonly [number, number]>, w: number, s: string) => { c.strokeStyle = s; c.lineWidth = w; c.lineCap = c.lineJoin = 'round'; c.beginPath(); c.moveTo(p[0][0], p[0][1]); for (let i = 1; i < p.length - 1; i++) c.quadraticCurveTo(p[i][0], p[i][1], (p[i][0] + p[i + 1][0]) / 2, (p[i][1] + p[i + 1][1]) / 2); c.lineTo(p[p.length - 1][0], p[p.length - 1][1]); c.stroke(); };
 /** how far a bump would wake it: ITS TAIL hangs along under the bough, that far, where his head would hit; the tip twitches in its sleep. Under it, or its one eye open, and the tail is all bristles. (It was a blue
@@ -223,6 +223,13 @@ function hollow(c: C, t: NightTree, h: Hollow, i: number, time: number, up = fal
   c.restore();
 }
 
+/** crumbs of bark: from under her where she stamps; and as she looks over an edge, down to where she will land */
+export function drawTreeCrumbs(c: C, t: NightTree) {
+  const r = t.r;
+  // (she looks over an edge: crumbs of bark run down to where she will land)
+  for (const b of t.beasts) if (b.mode === 'stroll' && b.peek > 0) { const to = t.below(b), x = b.x + b.d * 24; c.fillStyle = G.cream; for (let k = 0; k < 7; k++) { const u = ((TREE.peeks - b.peek) * 2.2 + k * 0.143) % 1; if (u < (TREE.peeks - b.peek) * 2.2) c.fillRect(x + ((k * 7) % 17) - 8, b.y + 6 + (to - b.y - 10) * u * u, 4, 4); } c.globalAlpha = 0.5; oval(c, x, to - 1, 26, 4, G.cream); c.globalAlpha = 1; }
+  for (const w of t.waves) if (w.down) { const y = boughY(r, w.up) + TREE.thick, u = w.t / TREE.wave; c.fillStyle = G.cream; c.globalAlpha = 1 - u * u; for (let k = 0; k < 11; k++) c.fillRect(w.x + (k * 17 % 54) - 27, y + 24 + 34 * u + (k * 7 % 13), 5, 5); c.globalAlpha = 1; }
+}
 export function drawNightTree(c: C, t: NightTree, v: { x: number; y: number; w: number; h: number; zoom: number }, time: number, him: { x: number; y: number }) {
   const r = t.r, l = r.x, R = r.x + r.w, F = r.floor, top = boughY(r, topOf(r)), vw = v.w, vh = v.h, S = TREE.side;
   c.fillStyle = G.night; c.fillRect(v.x - 40, v.y - 40, vw + 80, vh + 80);
@@ -279,10 +286,8 @@ export function drawNightTree(c: C, t: NightTree, v: { x: number; y: number; w: 
     strip(0, TREE.thick, G.boughUnder, 5); strip(0, TREE.thick - 8, G.bough, 1); strip(0, 5, G.boughTop, 0);
   }
   if (r.light) t.hollows.forEach((h, i) => { if (h.full !== null && h.up > 0 && t.hears(h.up, h.x).includes(h)) tailUnder(c, t, h, i, time, stirs(t, h, him)); });
-  // (she looks over an edge: crumbs of bark run down to where she will land)
-  for (const b of t.beasts) if (b.mode === 'stroll' && b.peek > 0) { const to = t.below(b), x = b.x + b.d * 24; c.fillStyle = G.cream; for (let k = 0; k < 7; k++) { const u = ((TREE.peeks - b.peek) * 2.2 + k * 0.143) % 1; if (u < (TREE.peeks - b.peek) * 2.2) c.fillRect(x + ((k * 7) % 17) - 8, b.y + 6 + (to - b.y - 10) * u * u, 4, 4); } c.globalAlpha = 0.5; oval(c, x, to - 1, 26, 4, G.cream); c.globalAlpha = 1; }
+  drawTreeCrumbs(c, t);
   for (const b of t.beasts) if (b.mode === 'stroll' || b.mode === 'over') { const y = b.y, d = b.d; if (b.up > 0) b.y = y - boughLift(t, b.up, b.x); /* (she cannot take her eyes off the light, whichever way she hops) */ if (t.nest && b.wings && b.mode === 'stroll' && b.up > 0 && !b.climb && !b.nods && t.nest.shines) b.d = t.nest.x < b.x ? -1 : 1; beast(c, b, time, t.set, capOf(t, t.beasts.indexOf(b))); b.y = y; b.d = d; }
-  for (const w of t.waves) if (w.down) { const y = boughY(r, w.up) + TREE.thick, u = w.t / TREE.wave; c.fillStyle = G.cream; c.globalAlpha = 1 - u * u; for (let k = 0; k < 11; k++) c.fillRect(w.x + (k * 17 % 54) - 27, y + 24 + 34 * u + (k * 7 % 13), 5, 5); c.globalAlpha = 1; }
   if (t.nest) cradle(c, t, time);
   // (snores)
   for (const [i, h] of t.hollows.entries()) if (h.full !== null && !(h.full === HIS && r.next) && !(t.sly?.phase === 'eye' && h.full === r.sly)) for (const k of [0, 0.5]) zed(c, h.x + h.end * 20, h.y - 62, 6, (time * 0.36 + i * 0.37 + k) % 1);
