@@ -57,7 +57,7 @@ Not the moon again. **The last hour before morning, when nothing has a colour ye
 - **From our own paint, nothing bought:** the air of `w6predawn` without its water and mangroves, and World 8's own wood (`w8` far, mid, near) with the blue taken out and the moon painted away. The still: `reference/qa-reports/ENG-W89/greyhour-2.webp` (upright beside it; `greyhour.py` there makes it, and nothing was bought). 6-7 stands before the same air, two worlds earlier, over water; I think nobody will put the two together, but the lead should look.
 - **Everything that matters keeps its colour, and only that:** the little ones orange when they run, the moths violet, Dot blue, the bloom white, the doorway gold. So the picture says by itself who can be called.
 - **It grows lighter by very little, never to morning** (`hourRow.ts` does that already). When the enormous one lands, her wings take the pale band away: that is how 8-10 can be the last of the dark.
-- **To mend in the mock** (the lead, 7:22 PM): the crowns fade to nothing at the top, they need their own tops or run out of the picture; a gray plank hangs in the air; the pale band is cut in blots behind the trees; the yellow paler, nearly white.
+- **Mended since the first mock** (the lead's four faults, 7:22 PM): whole crowns, no plank in the air, whole trees behind the trees, the light nearly white. **Still to do:** cut it into the game's layers; seen from near, the tops repeat one leaf clump.
 - **Today's list gives 8-9 `w8night`** (`stageBackdrops.ts`), which 8-2 has now. That line changes when the picture is made.
 
 ## Pictures, in the order I would make them
