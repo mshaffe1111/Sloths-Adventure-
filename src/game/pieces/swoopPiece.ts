@@ -468,7 +468,7 @@ export class SwoopPiece implements StagePiece {
     }
     // (head first in the leaves: they close round him)
     if (this.back && !this.back.up && this.rig.headDown) {
-      if (!this.gray && hemReady()) layRim(ctx, f.x - 44, f.x + 96, (x) => this.tops.at(x) + INTO - 12, this.tops.wood?.(f.x));
+      if (!this.gray && hemReady()) layRim(ctx, f.x - 62, f.x + 122, (x) => this.tops.at(x) + INTO - 12, this.tops.wood?.(f.x), true);
       else for (let i = 0; i < 7; i++) { const x = f.x - 26 + i * 13, y = this.tops.at(x) + INTO - 2 + ((i * 5) % 7); drawLeafBit(ctx, 'green', i * 5 + 2, x, y, 19, i * 2.1, 0.8, 1); }
     }
     for (const b of this.bits) { const q = host.t - b.at; drawLeafBit(ctx, 'green', b.c, b.x + b.vx * q, b.y + b.vy * q + 260 * q * q, 17, b.r + q * 6, Math.abs(Math.cos(b.r + q * 7)), Math.max(0, 1 - q / 1.1)); }
