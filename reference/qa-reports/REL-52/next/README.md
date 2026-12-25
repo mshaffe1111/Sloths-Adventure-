@@ -11,5 +11,5 @@
 
 - `PR-0.10.25.md`: the text and the proof list of 0.10.25 (PR #102). Merged 12-25 at 2:39 PM ET as f4ea3b3b5d093c174d96db1c55388dc966ad3fb5; APK up 2:43 PM, website live 3:27 PM.
 - `version-0.10.25-with-loading.patch`: package.json to 0.10.25, "Up and over, in one stroke", the four lines the lead said yes to (the second version, 12-25); `version-0.10.25-without-loading.patch`: the same without the last line, if joins 17 and 27 come out. `git apply` ONE of them on join 29 or later. whatsNew, version and playerText tests: 89 of 89 with either.
-- `PR-0.10.26-DRAFT.md`: the next release, begun 12-25. `version-0.10.26-without-held-thumb.patch`: four lines; `version-0.10.26-with-held-thumb.patch`: the held thumb first and World 2's line out. Both have the lead's yes (3:57 PM ET). Text tests 89 of 89 with either.
+- The text of 0.10.26 is `reference/qa-reports/ENG-W6A/PR-0.10.26.md` on `t-eng-w6a`. `version-0.10.26-without-held-thumb.patch`: four lines; `version-0.10.26-with-held-thumb.patch`: the held thumb first and World 2's line out. Both have the lead's yes (3:57 PM ET). Text tests 89 of 89 with either.
 - `held-thumb/`: 4-4 with a real thumb laid down and never lifted, the script and a still (12-25).
