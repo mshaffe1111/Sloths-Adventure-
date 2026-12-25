@@ -8,6 +8,7 @@
  */
 import { trackAtlas } from './atlasLoader.ts';
 import { W4_FRAMES } from './w4PropsData.ts';
+import { W4_BELLIES } from './w4BelliesData.ts';
 
 export type W4Piece = keyof typeof W4_FRAMES;
 
@@ -20,6 +21,14 @@ function load() {
   const im = new Image();
   img = im;
   trackAtlas(im, W4_PROPS_URL, () => { ready = true; }, () => { img = null; }, () => { img = null; ready = false; });
+}
+
+/** [ENG-W6MUD] the cream of five capuchins' bellies and throats, laid under their pose: it was cut away with the paper, and one saw the forest through them (ENG-W89's find, 12-24; fill.py) */
+export const W4_BELLIES_URL = new URL('../assets/props/w4-bellies.webp', import.meta.url).href;
+let bellies: HTMLImageElement | null = null, belliesIn = false;
+export function w4BelliesReady(): boolean {
+  if (!bellies && typeof Image !== 'undefined') { const im = (bellies = new Image()); trackAtlas(im, W4_BELLIES_URL, () => { belliesIn = true; }, () => { bellies = null; }, () => { bellies = null; belliesIn = false; }); }
+  return belliesIn && !!bellies;
 }
 
 /** the tests set the sheet straight in (a stand-in with its size), or clear it */
@@ -53,6 +62,8 @@ export function drawW4(ctx: CanvasRenderingContext2D, n: W4Piece, x: number, bot
   if (opts.rot) ctx.rotate(opts.rot);
   if (opts.flip) ctx.scale(-1, 1);
   if (opts.alpha !== undefined) ctx.globalAlpha *= opts.alpha;
+  const b = W4_BELLIES[n], k = w / f.w; // [ENG-W6MUD]
+  if (b && w4BelliesReady()) ctx.drawImage(bellies!, b.x, b.y, b.w, b.h, -w / 2 + b.dx * k, -h + b.dy * k, b.w * k, b.h * k);
   ctx.drawImage(img!, f.x, f.y, f.w, f.h, -w / 2, -h, w, h);
   ctx.restore();
   return true;
