@@ -1,52 +1,70 @@
-"""8-9's little ones, tried with the jaguar cub of 3-9 ($0, nothing generated): its iron collar painted out, its worried brows off, a small smile; who waits is paler than who runs. A trial for one still, not art for the game.
-     python3 tools/art/w8/cubs.py <the same scratch folder as graystill.py>"""
+"""8-9's little ones: the jaguar cub of 3-9 ($0, nothing generated). Its collar divides head from body, so the heads come off clean and sit on other bodies: twelve poses from its own seven frames.
+     python3 tools/art/w8/cubs.py <out folder> <still-side.png of the empty wood, graystill.cjs ... empty>
+   writes one png a pose, poses.png (large) and poses-small.png (phone size, in the gray wood)"""
 import sys, os
 from PIL import Image, ImageDraw, ImageFilter
 import numpy as np
 from scipy import ndimage
-A='src/assets/w3-39/'; O=os.path.join(sys.argv[1],''); os.makedirs(O,exist_ok=True); S=O
+A='src/assets/w3-39/'; S=os.path.join(sys.argv[1],''); os.makedirs(S,exist_ok=True)
 def collar(a):
     r,g,b,al=[a[...,i].astype(float) for i in range(4)]; mx=np.maximum(np.maximum(r,g),b); mn=np.minimum(np.minimum(r,g),b)
     gray=(al>120)&(mx-mn<26)&(mx>52)&(mx<205)&(b>=r-14)
     lab,n=ndimage.label(ndimage.binary_dilation(gray,iterations=1)); sz=ndimage.sum(np.ones(lab.shape),lab,range(1,n+1)); m=lab==1+int(np.argmax(sz)); return m
-# ---- without the collar, without the worry
 K=4
 def disk(r): y,x=np.mgrid[-r:r+1,-r:r+1]; return x*x+y*y<=r*r
-def bare(n,spots):
-    a=np.array(Image.open(A+f'cub-{n}.webp').convert('RGBA')).astype(float); m=collar(a); al=a[...,3]>120; near=ndimage.binary_dilation(m,disk(9)); wide=ndimage.binary_dilation(m,disk(3))&al
-    sil=np.where(near,ndimage.binary_opening(al,disk(7)),al) ; sil=ndimage.binary_opening(sil,disk(1))|(al&~near)
-    lum=a[...,:3].max(-1); fur=al&~ndimage.binary_dilation(m,disk(4))&(lum>150); idx=ndimage.distance_transform_edt(~fur,return_distances=False,return_indices=True); fill=a[...,:3][idx[0],idx[1]]; w=wide.astype(float)
-    sm=np.stack([ndimage.gaussian_filter(fill[...,i],1.1) for i in range(3)],-1); k=ndimage.gaussian_filter(w,.8)[...,None]; k=np.maximum(k,w[...,None]); a[...,:3]=a[...,:3]*(1-k)+sm*k
-    # (the neck's outline, drawn smooth: at four times the size, then small again)
-    B=ndimage.zoom(ndimage.gaussian_filter(sil.astype(float),1.6),K,order=1); on=B>.5; ink=on&(ndimage.distance_transform_edt(on)<3.1*K); sm4=lambda q:np.array(Image.fromarray((q*255).astype('uint8')).resize((a.shape[1],a.shape[0]),Image.LANCZOS)).astype(float)/255
-    A4,I4=sm4(on),sm4(ink); zone=np.clip(ndimage.gaussian_filter((ndimage.binary_dilation(m,disk(6))).astype(float),1.2)*1.6,0,1); a[...,:3]=a[...,:3]*(1-(I4*zone)[...,None])+np.array([14,10,10])*(I4*zone)[...,None]; a[...,3]=a[...,3]*(1-zone)+255*A4*zone
-    im=Image.fromarray(a.clip(0,255).astype('uint8')); big=Image.new('RGBA',(im.width*K,im.height*K)); d=ImageDraw.Draw(big)
-    for x,y,p,q,t in spots:
-        e=Image.new('RGBA',big.size); ImageDraw.Draw(e).ellipse(((x-p)*K,(y-q)*K,(x+p)*K,(y+q)*K),fill=(42,26,24,255)); big.alpha_composite(e.rotate(t,center=(x*K,y*K),resample=Image.BICUBIC))
-    im.alpha_composite(big.resize(im.size,Image.LANCZOS)); return im
 def patch(im,x,y,p,q,frm):
     c=im.getpixel(frm)[:3]+(255,); m=Image.new('L',im.size,0); ImageDraw.Draw(m).ellipse((x-p,y-q,x+p,y+q),fill=255); m=m.filter(ImageFilter.GaussianBlur(.9)); im.paste(Image.new('RGBA',im.size,c),(0,0),m)
 def draw(im,f):
     b=Image.new('RGBA',(im.width*K,im.height*K)); f(ImageDraw.Draw(b)); im.alpha_composite(b.resize(im.size,Image.LANCZOS))
 INK=(28,18,18,255)
-def lid(im,x,y,p,q,frm,shut=.55):
-    """the upper part of the eye under a lid of its own fur"""
-    c=im.getpixel(frm)[:3]+(255,); m=Image.new('L',(im.width*K,im.height*K),0); d=ImageDraw.Draw(m); d.ellipse(((x-p-1)*K,(y-q-1)*K,(x+p+1)*K,(y+q+1)*K),fill=255); cut=y-q+2*q*shut; e=Image.new('L',m.size,0); ImageDraw.Draw(e).polygon([(0,0),(m.width,0),(m.width,cut*K)]+[((x+p*1.3*np.cos(t))*K,(cut+3.2*np.sin(t))*K) for t in np.linspace(0,np.pi,16)]+[(0,cut*K)],fill=255)
-    from PIL import ImageChops
-    im.paste(Image.new('RGBA',im.size,c),(0,0),ImageChops.multiply(m,e).resize(im.size,Image.LANCZOS)); draw(im,lambda d:d.line([((x+(p+1.5)*np.cos(t))*K,(cut+3.2*np.sin(t))*K) for t in np.linspace(0,np.pi,20)],fill=INK,width=int(3*K),joint='curve'))
 def smile(im,x,y,w,frm):
     patch(im,x,y,w+1,4,frm); draw(im,lambda d:(d.arc(((x-w)*K,(y-7)*K,(x+.4)*K,(y+2.5)*K),35,165,fill=INK,width=int(1.9*K)),d.arc(((x-.4)*K,(y-7)*K,(x+w*.8)*K,(y+2.5)*K),15,145,fill=INK,width=int(1.9*K))))
-sit=bare('sit',[(104,84,4,6,20),(122,92,4,3,0)]); patch(sit,141,28,9,6,(130,36)); smile(sit,165,71,8,(150,78))
-run=bare('pounce',[(134,104,3,5,-20),(142,128,4,3,-40)]); patch(run,179,86,8,6,(168,92));
-lie=bare('lie',[(141,58,3,5,0),(147,78,3,4,-20)])
-st=bare('stride',[(156,86,4,6,15),(180,104,5,4,-10),(196,112,4,3,0)]); patch(st,206,32,10,7,(192,42)); smile(st,235,82,9,(216,90))
-smile(run,200,133,8,(188,124))
-def clean(im):
-    a=np.array(im); lab,n=ndimage.label(ndimage.binary_dilation(a[...,3]>70,iterations=1)); z=ndimage.sum(np.ones(lab.shape),lab,range(1,n+1)); a[...,3][lab!=1+int(np.argmax(z))]=0; return Image.fromarray(a)
-def pale(im,k=.42):
-    """who waits is paler than who runs (ruled for the gray toy: cream and orange)"""
-    a=np.array(im).astype(float); L=(a[...,:3]@[.3,.59,.11])[...,None]/255; c=np.array([246,226,186.])*np.clip(L*1.25,0,1); w=np.clip((L-.25)/.2,0,1)*k; a[...,:3]=a[...,:3]*(1-w)+c*w; return Image.fromarray(a.clip(0,255).astype('uint8'))
-sit,run,lie,st=pale(clean(sit)),clean(run),pale(clean(lie),.3),clean(st)
-im=Image.new('RGB',(1650,1250),(92,104,134))
-for (n,q),(x,y) in zip((('cubSit',sit),('cubRun',run),('cubLie',lie),('cubWalk',st)),((0,0),(800,0),(0,640),(820,640))): q.save(O+n+'.png'); q=q.resize((q.width*3,q.height*3),Image.LANCZOS); im.paste(q,(x,y),q)
-im.save(S+'cub2.png')
+CUT={'pounce':[[(178,143),(190,146),(206,146),(222,142),(236,140)],[(131,94),(127,80),(124,68),(121,56)]],'crouch':[[(193,105),(198,113),(206,116),(222,114),(240,110)],[(139,50),(132,41),(125,33),(120,26)]],'lie':[[(168,92),(184,96),(204,102),(222,104),(229,99),(236,92),(244,86),(262,82)]]}
+def split(n):
+    """the frame without its collar, in two: head and body, each its own picture on the frame's own canvas"""
+    a=np.array(Image.open(A+f'cub-{n}.webp').convert('RGBA')).astype(float); m=collar(a); al=a[...,3]>90; wall=ndimage.binary_dilation(m,disk(2))
+    if n in CUT:
+        L=Image.new('L',(a.shape[1],a.shape[0]),0); [ImageDraw.Draw(L).line(q,fill=255,width=3) for q in CUT[n]]; wall|=np.array(L)>0
+    lab,k=ndimage.label(al&~wall); z=ndimage.sum(np.ones(lab.shape),lab,range(1,k+1)); o=np.argsort(-z)[:2]; two=[lab==i+1 for i in o]; two.sort(key=lambda q:np.argwhere(q).mean(0)[0] - np.argwhere(q).mean(0)[1]*.6); H,B=two
+    # (whiskers and what else hangs loose by the head go with it)
+    idx=ndimage.distance_transform_edt(~(H|B),return_distances=False,return_indices=True); far=ndimage.distance_transform_edt(~m)>10; loose=(a[...,3]>8)&far&~H&~B; toH=H[idx[0],idx[1]]; H,B=H|(loose&toH),B|(loose&~toH); return a,m,H,B
+def upscaleInk(on,shape,w):
+    B4=ndimage.zoom(ndimage.gaussian_filter(on.astype(float),1.3),K,order=1)>.5; ink=B4&(ndimage.distance_transform_edt(B4)<w*K); f=lambda q:np.array(Image.fromarray((q*255).astype('uint8')).resize((shape[1],shape[0]),Image.LANCZOS)).astype(float)/255; return f(B4),f(ink)
+def head(n):
+    """the head with a drawn edge where the collar was"""
+    a,m,H,B=split(n); e=a.copy(); e[...,3]=np.where(H,a[...,3],0); core=ndimage.binary_opening(H,disk(2)); near=ndimage.binary_dilation(m,disk(7)) if n not in CUT else (ndimage.binary_dilation(m,disk(7)))
+    fill=a[...,:3]; lum=fill.max(-1); fur=core&(lum>150); idx=ndimage.distance_transform_edt(~fur,return_distances=False,return_indices=True); grown=ndimage.binary_dilation(core,disk(3)); add=grown&~core&near; e[...,:3][add]=fill[idx[0],idx[1]][add]; e[...,3][add]=255
+    A4,I4=upscaleInk(ndimage.binary_opening(grown,disk(3)),core.shape,2.9); zone=np.clip(ndimage.gaussian_filter((near&grown).astype(float),.8)*1.5,0,1); k=(I4*zone)[...,None]; e[...,:3]=e[...,:3]*(1-k)+np.array([14,10,10])*k; e[...,3]=np.where(near,e[...,3]*(1-zone)+255*np.minimum(A4,1)*zone,e[...,3]); return Image.fromarray(e.clip(0,255).astype('uint8'))
+def body(n,ring=False):
+    """the body with fur where the collar was, up to under the chin; `ring`: worn short there"""
+    a,m,H,B=split(n); band=ndimage.binary_opening(ndimage.binary_dilation(m,disk(3)),disk(5)); on=ndimage.binary_closing(B|band,disk(3)); on=ndimage.binary_opening(on,disk(3))|(B&(a[...,3]>120)); e=a.copy(); lum=a[...,:3].max(-1); clear=B&~ndimage.binary_dilation(m,disk(4)); fur=clear&(lum>165); idx=ndimage.distance_transform_edt(~fur,return_distances=False,return_indices=True)
+    new=on&~clear; f=np.stack([ndimage.gaussian_filter(a[...,i][idx[0],idx[1]],1.4) for i in range(3)],-1); e[...,:3][new]=f[new]; e[...,3]=np.where(on,255,0); e[...,3]=np.where(clear,a[...,3],e[...,3])
+    if ring:
+        c=ndimage.gaussian_filter(ndimage.binary_erosion(ndimage.binary_dilation(m,disk(1)),disk(4)).astype(float),1.0)[...,None]*.6; yy,xx=np.mgrid[0:a.shape[0],0:a.shape[1]]; hair=(.86+.14*np.sin(xx*1.3+yy*.5+np.sin(yy*1.1)))[...,None]; e[...,:3]=e[...,:3]*(1-c)+np.array([176,134,104])*hair*c
+    A4,I4=upscaleInk(on,on.shape,3.0); zone=np.clip(ndimage.gaussian_filter(ndimage.binary_dilation(m,disk(6)).astype(float),1)*1.6,0,1); k=(I4*zone)[...,None]; e[...,:3]=e[...,:3]*(1-k)+np.array([14,10,10])*k; e[...,3]=e[...,3]*(1-zone)+255*A4*zone; return Image.fromarray(e.clip(0,255).astype('uint8'))
+def nape(n):
+    a,m,_,_=split(n); p=np.argwhere(m); return float(p[:,1].mean()),float(p[:,0].mean())
+PAD=70
+def pose(b,h,at=(0,0),tilt=0,size=1.0,ring=False,heads={},bodies={}):
+    """head `h` on body `b`: moved by `at`, tilted (degrees, + to the left) about the neck"""
+    if (b,ring) not in bodies: bodies[(b,ring)]=body(b,ring)
+    B=bodies[(b,ring)]; Hd=heads[h][0]; hx,hy=heads[h][1]; bx,by=nape(b); c=Image.new('RGBA',(B.width+2*PAD,B.height+2*PAD)); c.alpha_composite(B,(PAD,PAD)); q=Image.new('RGBA',(c.width*2,c.height*2)); q.alpha_composite(Hd.resize((round(Hd.width*size*2),round(Hd.height*size*2)),Image.LANCZOS),(round((bx+PAD+at[0])*2-hx*size*2),round((by+PAD+at[1])*2-hy*size*2))); q=q.rotate(tilt,center=((bx+PAD+at[0])*2,(by+PAD+at[1])*2),resample=Image.BICUBIC).resize(c.size,Image.LANCZOS); c.alpha_composite(q); return c
+s=head('sit'); patch(s,141,28,9,6,(130,36)); smile(s,165,71,8,(150,78)); w=head('stride'); patch(w,206,32,10,7,(192,42)); smile(w,235,82,9,(216,90)); r=head('pounce'); patch(r,179,86,8,6,(168,92)); smile(r,200,133,8,(188,124))
+HEADS={'calm':(s,nape('sit')),'walk':(w,nape('stride')),'run':(r,nape('pounce')),'shut':(head('lie'),nape('lie'))}
+P=lambda *a,**k: pose(*a,heads=HEADS,**k)
+def flat(q,sx,sy): q=q.crop(q.getbbox()); return q.resize((round(q.width*sx),round(q.height*sy)),Image.LANCZOS)
+def turn(q,t): q=q.crop(q.getbbox()); return q.rotate(t,resample=Image.BICUBIC,expand=True)
+POSES={'waits':P('sit','calm',(-3,-2)),'waits, 3-9 cub':P('sit','calm',(-3,-2),ring=True),'hears something':P('sit','calm',(-6,-3),17),'leans, eyes shut':turn(P('sit','shut',(-15,-1),6,1.0),-10),'asleep':P('lie','shut',(0,0)),'ducks':flat(P('lie','calm',(13,25),-3,1.16),1.04,.9),'trodden: oof!':flat(P('lie','shut',(4,10),0,1.0),1.16,.62),'runs 1':P('pounce','run',(0,0)),'runs 2':P('crouch','walk',(4,4),0,.9),'runs 3':P('stride','walk',(-3,-2)),'stands':P('stand','walk',(-3,-2)),'carried':turn(P('sit','shut',(-3,0),10,.92),28)}
+if __name__=='__main__':
+    import json
+    im=Image.new('RGB',(1760,1300),(92,104,134)); d=ImageDraw.Draw(im)
+    for i,(k,q) in enumerate(POSES.items()): q=q.crop(q.getbbox()); q=q.resize((round(q.width*1.55),round(q.height*1.55)),Image.LANCZOS); x,y=(i%4)*440,(i//4)*430; im.paste(q,(x+(430-q.width)//2,y+410-q.height),q); d.text((x+8,y+6),k,fill='white')
+    for k,q in POSES.items(): q.crop(q.getbbox()).save(S+'cub-'+k.split(':')[0].replace(', ','-').replace(' ','-')+'.png')
+    im.save(S+'poses.png')
+    # and at phone size, in the gray wood: the same picture's ground, a cub's height as in the still
+    HGT={'waits':52,'waits, 3-9 cub':52,'hears something':52,'leans, eyes shut':47,'asleep':31,'ducks':33,'trodden: oof!':19,'runs 1':48,'runs 2':43,'runs 3':50,'stands':50,'carried':57}; bg=Image.open(sys.argv[2]).convert('RGB'); W=bg.crop((0,330,1688,620)); im=Image.new('RGB',(1688,290*2+6),(24,26,38)); names=list(POSES); s2=2*844/(1688/1.0)*1.41
+    for row in (0,1):
+        w=W.copy(); d=ImageDraw.Draw(w)
+        for i,k in enumerate(names[row*6:row*6+6]): q=POSES[k]; q=q.crop(q.getbbox()); h=HGT[k]*1.40; q=q.resize((round(q.width*h/q.height),round(h)),Image.LANCZOS); x=150+i*270; e=Image.new('RGBA',w.size); ImageDraw.Draw(e).ellipse((x-34,232,x+34,243),fill=(12,14,26,90 if k!='carried' else 0)); w.paste(e,(0,0),e); w.paste(q,(x-q.width//2,round(240-h-(70 if k=='carried' else 0))),q); d.text((x-40,262),k,fill='white')
+        im.paste(w,(0,row*296))
+    im.save(S+'poses-small.png')
