@@ -350,3 +350,19 @@ Pictures: ../../../art/w8-tree/pretender-ten.jpg, painted-level.jpg; how the par
 **Real touches** (same hash): Normal upright 121 s, Easy sideways 105 s, Easy upright with thumbs 0.3 s late 132 s; all three end.
 **Tests:** beside the level 95, 0 fail; types clean; generality PASS; no picture over 4096 px; two new sheets, 230 and 259 KB. The rules have not changed since 820331357427c234f3797efef6227b5a6d5ee209, so its count of 384 games stands.
 **Not done:** the full suite (running on this hash), clipcheck, a cold reader, a real phone.
+
+## 2:49 PM, 12-25: after the cold play (toy 116e17ad0d4b44b1a48832b7586d5b6db614d3a2, main f4ea3b3b5 in it)
+Picture: after-the-cold-play.jpg (left what the reader sent, right now).
+1. **The one who pretends goes by his doing alone.** Gone: into bed after 20 s, after two failed tries, and (this had caught the reader on Normal) pushed in by his only standing beside her. Instead she gets tired (14 s, or two tries, or a long night): comes out half as fast and half as far, and each step at her sends her 2.2 times as far.
+   - **The line: "She's pretending. Look at her, and walk!"** (7 words), after 6 s of nothing, and once more 10 s later. Not "Turn your back on her!": behind his back she comes OUT.
+   - Once Dot has said it, it works from every bough. The reader had walked at her from the one below, and she only stood there. Before the line only on her own bough, or he had her in bed by the way and did not know it was he.
+2. **The owl** hangs out of her hole by her feet, body, head and wings one piece.
+3. **Every face whole:** all three kinds, alone and two in a bed, at both ends of the tree and in the big bed, asleep and awake. Two more found and cured: a bobble and an owl's cheek at the trunk's edge.
+4. **No sticker's edge** on the armadillo, nor on the seven in the nest, who had it too (rooms.py `bare`). **No blue strips:** where the picture is hardly wider than the tree, the trunk reaches its edge. **The leaf** is as large as she is, held up, carried over his head and laid on her, 1.15 s (0.7 before).
+5. **Two friends:** as the first of them goes over, "Same cap, same bed."
+
+**Counted, 384 games, ONE over:** Easy, thumbs half a second late, 191 s against 180. Longest on Normal 199 s (210). The counting hand now does what Dot's line says, from where it stands; without that, hands half a second late had 24 of 48 over on Normal.
+**Real touches, built rules in a browser:** Normal upright 164 s, Easy sideways 118 s; both end.
+**Tests:** beside the level 155, 0 fail; types clean, generality PASS, pictures PASS. **By the lead's order two tests say something else:** "she yawns and goes by herself" is now "a minute of nothing, and she is out yet" and "whoever walks at her has her in bed"; and in IT HAS AN END he puts her to bed himself.
+**Also in this hash, not asked for yet and not checked whole:** 8-8 in its place in the game (direct/level88.ts, world8.ts), the seven words, the album in a fern, the petals' cure, the thinner music. The toy page shows none of it but the music.
+**Not done:** the full suite on this hash (it starts now; on 8d6c77e46 two of twelve parts had ended, 1,557 tests, 0 fail, when I stopped it for this one), clipcheck, frame time again, a real phone.
