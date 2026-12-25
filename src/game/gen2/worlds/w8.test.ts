@@ -113,10 +113,12 @@ test('each stage: the themes its sections use are opened by its gates, it holds 
 });
 
 test('Easy is the same stage as Normal under kinder rules: the same sections, never more animals', () => {
+  // (8-6 is laid by hand now, a quiet level, 'stealth'; as long as its rolls are listed they are built as what they were rolled as, a 'sprint')
+  const cfg = (id: string) => ({ ...cfgOf(id), ...(id === '8-6' ? { objectiveType: 'sprint' as const } : {}) });
   for (const id of ['8-1', '8-6', '8-8']) {
     for (let seed = 1; seed <= 4; seed++) {
-      const n = w8Finish(buildGen2Stage({ config: cfgOf(id), kit: w8GameKit(Number(id.split('-')[1]), 'normal'), seed, difficulty: 'normal' }));
-      const e = w8Finish(buildGen2Stage({ config: cfgOf(id), kit: w8GameKit(Number(id.split('-')[1]), 'easy'), seed, difficulty: 'easy' }));
+      const n = w8Finish(buildGen2Stage({ config: cfg(id), kit: w8GameKit(Number(id.split('-')[1]), 'normal'), seed, difficulty: 'normal' }));
+      const e = w8Finish(buildGen2Stage({ config: cfg(id), kit: w8GameKit(Number(id.split('-')[1]), 'easy'), seed, difficulty: 'easy' }));
       assert.deepEqual(e.gen2.sections.map((s) => [s.template, s.mirrored]), n.gen2.sections.map((s) => [s.template, s.mirrored]), `${id} ${seed}`);
       assert.ok(e.enemies.length <= n.enemies.length, `${id} ${seed}: Easy ${e.enemies.length}, Normal ${n.enemies.length}`);
     }

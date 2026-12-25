@@ -50,8 +50,9 @@ test('no shipped gen2 stage has a soft floor under the death line or under a ban
 test('8-6\'s dark glides (five shipped Normal rolls had a floor running under a bank\'s foot, 51-85 px): every shipped seed on Normal', async () => {
   const e = GEN2_SEEDS['8-6'];
   const stage = await resolveStage('8-6', e.kit);
+  // (8-6 is laid by hand now, a quiet level, 'stealth'; its rolls are still listed, and they were rolled as a 'sprint': built as what they are)
   for (const s of e.seeds) {
-    const st = buildGen2Stage({ config: stage.config, kit: stage.kit, seed: s.seed, difficulty: 'normal', recent: e.recent });
+    const st = buildGen2Stage({ config: { ...stage.config, objectiveType: 'sprint' }, kit: stage.kit, seed: s.seed, difficulty: 'normal', recent: e.recent });
     assert.deepEqual(pitFaults(st), [], `8-6 seed ${s.seed}`);
   }
 });
