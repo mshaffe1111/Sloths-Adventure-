@@ -79,6 +79,7 @@ export function speakerX(scene: StoryScene, speaker: string): number | null {
     if (speaker === 'Flicker' && k === 'flicker') return at(a, 0.5);
     if (speaker === 'Thornbark' && k === 'thornbark') return at(a, 0.6);
     if (speaker === 'Soldier' && k === 'soldier') return at(a, 0.7);
+    if (speaker === 'Stone Idol Golem' && k === 'giant') return at(a, 0.62);
     if (k === 'boss' && GUARDIAN_WORLD[speaker] !== undefined && a.world === GUARDIAN_WORLD[speaker]) return at(a, 0.7);
     if (k === 'cel' && a.cel) {
       const c = CEL_CAST[a.cel];
@@ -95,7 +96,7 @@ function speakerHeight(scene: StoryScene, speaker: string): number {
   for (const a of scene.actors) {
     const sc = a.scale ?? (a.kind === 'cel' && a.cel ? CEL_CAST[a.cel]?.scale ?? 1 : 1);
     const k = a.kind;
-    const tall = k === 'cel' || k === 'boss' ? 0.45 : k === 'thornbark' ? 0.6 : k === 'dot' || k === 'flicker' ? 0.1 : 0.26;
+    const tall = k === 'cel' || k === 'boss' ? 0.45 : k === 'giant' ? 1.1 : k === 'thornbark' ? 0.6 : k === 'dot' || k === 'flicker' ? 0.1 : 0.26;
     if (speakerX({ ...scene, actors: [a] }, speaker) !== null) h = Math.max(h, tall * sc);
   }
   return h;

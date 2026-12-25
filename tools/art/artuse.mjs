@@ -167,6 +167,21 @@ const KNOWN_UNDRAWN = [
     why: 'the dome cageB stands in for it (riverArt.ts ~410); no draw call names cageA' },
   { id: 'asset:assets/w6to10/gemini/river-king-peek.webp', file: 'src/assets/w6to10/gemini/river-king-peek.webp', key: '', world: 'W2',
     why: 'loaded with the gemini glob, never drawn (ART-TO-GET.md:13 wants it at the end of 2-2)' },
+  // (12-23, World 7's base: seven whose names now stand in the code for something else)
+  { id: 'src/game/w4PropsData.ts#ledgeB', file: 'src/game/w4PropsData.ts', key: 'ledgeB', world: 'W4',
+    why: "the climbing stones' own code-drawn names (`ledge${i}`, climbStonesArt.ts) read like it; no draw call takes it from this sheet" },
+  { id: 'src/game/w4PropsData.ts#ledgeTrickle', file: 'src/game/w4PropsData.ts', key: 'ledgeTrickle', world: 'W4',
+    why: "the climbing stones' own code-drawn names (`ledge${i}`, climbStonesArt.ts) read like it; no draw call takes it from this sheet" },
+  { id: 'src/assets/w1to4art/w4-new.json#ledge-whole', file: 'src/assets/w1to4art/w4-new.json', key: 'ledge-whole', world: 'W4',
+    why: "the climbing stones' own code-drawn names (`ledge${i}`, climbStonesArt.ts) read like it; no draw call takes it from this sheet" },
+  { id: 'src/assets/w1to4art/w4-new.json#ledge-cracking', file: 'src/assets/w1to4art/w4-new.json', key: 'ledge-cracking', world: 'W4',
+    why: "the climbing stones' own code-drawn names (`ledge${i}`, climbStonesArt.ts) read like it; no draw call takes it from this sheet" },
+  { id: 'src/assets/w1to4art/w4-new.json#ledge-gone', file: 'src/assets/w1to4art/w4-new.json', key: 'ledge-gone', world: 'W4',
+    why: "the climbing stones' own code-drawn names (`ledge${i}`, climbStonesArt.ts) read like it; no draw call takes it from this sheet" },
+  { id: 'src/assets/w6to10/gemini/story21-dot-flour.json#sneeze', file: 'src/assets/w6to10/gemini/story21-dot-flour.json', key: 'sneeze', world: 'story/characters',
+    why: "World 7's noses use the word (sneezePiece.ts, sentryMan.ts); Dot's picture is drawn nowhere" },
+  { id: 'src/assets/w6to10/props-made/w10b.json#crate', file: 'src/assets/w6to10/props-made/w10b.json', key: 'crate', world: 'W10',
+    why: "6-5's crate is a floor's name (level65.ts); this picture is drawn nowhere" },
 ];
 
 const WHY = {
