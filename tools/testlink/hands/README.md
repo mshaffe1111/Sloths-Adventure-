@@ -6,6 +6,7 @@ A trap: `run.mjs` walks to the edge of anything wider than 130 px before it leap
 
 `moth5.mjs <port> <name> <secs> <late ms> <jitter ms> [film|trace]`: the whole of 8-5 (the moth), or its last gap: takes her, throws her when a bud glows,
 meets her again, lands. `HOLD=1` keeps the thumb to the right while she drops; without it the hand leans back over her. `FIRST=1` stops at the first fall.
+`moth7.mjs` is moth5 for the build of 12-25 on (flicks lifted, presses again when he is held); `LEAN=-1` / `LEAN=0` after the second push: thumb hard left / off the glass. Choose "The last gap, and the moon" in the menu first.
 `moon.mjs <port> <name> <lip x> one|two`: from the last bank, jumps at the lip into the moon and times it to the end.
 
 8-3 with the pale one: `chain.mjs <port> <name> <react ms> <secs> <a picture every s, 0 none>` answers whoever truly asks (the piece's own log), so it is never fooled by itself;
