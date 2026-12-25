@@ -1,6 +1,6 @@
 /**
  * 8-5's MOTH PLAYED ON THE BUILT PAGE, by touch (ENG-W5F; the page's clock held, as crownsplay.mjs): python3 tools/testlink/build.py --toy w85, then
- *   node tools/testlink/mothplay.mjs <out dir> [--wide] [--react 300] [--seed 1] [--way whole|stairs|last] [--off] [--mash] [--stay] [--easy] [--on | --back] [--petals] [--limit 90] [--shots]
+ *   node tools/testlink/mothplay.mjs <out dir> [--wide] [--react 300] [--seed 1] [--way whole|stairs|last] [--off] [--mash] [--stay] [--easy] [--on | --back] [--petals] [--limit 90] [--shots [--every 9] [--from s]]
  * `--url http://127.0.0.1:5785/`: a dev server (`TOY=w85 npx vite -c tools/testlink/vite.testlink.config.ts --port 5785`), while no page can be built.
  * One thumb: it leans by dragging, flicks up to jump and to kick off, stays on the glass to hold the leaf, and lifts to flick again. It acts on what it saw `react` ms ago, and never aims truer than some px.
  * Where he brings her along (oneMothPiece.ts) it walks her over; `--petals`: it goes for the four on the way.
@@ -39,7 +39,7 @@ let r = Number(arg('seed', 1)) * 7919 + 13; const rnd = () => (r = (Math.imul(r,
 const cdp = await ctx.newCDPSession(page), T = { x: W * 0.5, y: H * 0.74, home: W * 0.5, down: false };
 const send = (type) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x: T.x, y: T.y, id: 1 }] });
 let played = 0, shot = 0; const seen = [];
-const wait = async () => { await page.clock.runFor(STEP); played += STEP; const s = await see(); seen.push(s); if (has('shots') && seen.length % Number(arg('every', 9)) === 0 && shot < 170) await page.screenshot({ path: path.join(out, `${String(++shot).padStart(3, '0')}.png`) }); return s; };
+const wait = async () => { await page.clock.runFor(STEP); played += STEP; const s = await see(); seen.push(s); if (has('shots') && played >= 1000 * Number(arg('from', 0)) && seen.length % Number(arg('every', 9)) === 0 && shot < 170) await page.screenshot({ path: path.join(out, `${String(++shot).padStart(3, '0')}.png`) }); return s; };
 const old = () => seen[Math.max(0, seen.length - 1 - Math.round(react / STEP))];
 const lean = async (d) => { if (!T.down) { T.down = true; T.x = T.home; T.y = H * 0.74; await send('touchStart'); await wait(); } const to = T.home + 36 * d; if (Math.abs(T.x - to) > 2) { T.x = to; } T.x += seen.length % 2 ? 0.5 : -0.5; await send('touchMove'); };
 const lift = async () => { if (T.down) { T.down = false; await send('touchEnd'); await wait(); } };

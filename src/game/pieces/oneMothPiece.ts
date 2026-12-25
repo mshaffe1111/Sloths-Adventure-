@@ -43,7 +43,10 @@ export class OneMothPiece implements StagePiece {
   stops(): boolean { return this.leg instanceof MothPiece && this.leg.stops(); }
   ends(): boolean { return this.leg instanceof MothPiece && this.leg.ends(); }
   ending(): boolean { return this.leg instanceof MothPiece && this.leg.ending(); }
+  /** he has every petal there is: at the end she is not cross (mothPiece.ts FRIEND) */
+  get all(): boolean { const g = this.got.flat(); return g.length > 0 && g.every((z) => z > 0); }
   step(dt: number, host: PieceHost) {
+    { const q = this.legs[this.legs.length - 1]; if (q instanceof MothPiece) q.friend = this.all; }
     this.leg.step(dt, host);
     this.legs.forEach((q, i) => { if (i !== this.at && !(q instanceof AlongPiece)) q.idle(dt); });
     const p = host.player, m = this.her();

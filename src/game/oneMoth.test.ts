@@ -6,6 +6,7 @@ import { DT } from './realPlay.ts';
 import { chairToy } from './direct/chairsToy.ts';
 import { MOTH_TOY, mothLayout } from './direct/mothHarness.ts';
 import { MOTH, type Moth } from './moth.ts';
+import type { MothPiece } from './pieces/mothPiece.ts';
 import type { OneMothPiece } from './pieces/oneMothPiece.ts';
 
 const toy = () => { const sim = chairToy(MOTH_TOY, (z) => mothLayout('whole', z), 'normal'), big = sim.platforms.filter((q) => q.height > 120).sort((a, b) => a.x - b.x); return { sim, p: sim.p, big, piece: (sim.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'moth') as unknown as OneMothPiece }; };
@@ -57,4 +58,34 @@ test('who grabs her and never flicks stands again, in every entry of the menu an
     }
   }
   assert.equal(tried, 3 * (7 + 1 + 1 + 1 + 1 + 3));
+});
+
+test('with every petal she is not cross at the end: she waits by the edge, flies him round the great moon and sets him on it, and they fly out together; one petal short she goes, as ever', () => {
+  for (const all of [true, false]) for (const way of ['walks', 'flicks', 'stands'] as const) {
+    const { sim, p, big, piece } = toy(), q = big[big.length - 1], last = piece.legs[piece.legs.length - 1] as MothPiece, hp = p.hp;
+    for (const g of piece.got as number[][]) for (let k = 0; k < g.length; k++) g[k] = 1;
+    if (!all) (piece.got as number[][]).find((g) => g.length)![0] = 0;
+    // (he comes down on the last bank, over the last gap)
+    sim.stand(q.x - 260, q.y); for (let t = 0; t < 0.2; t += DT) sim.frame({});
+    piece.legs.forEach((z, i) => { z.quiet = i !== piece.legs.length - 1; }); piece.at = piece.legs.length - 1;
+    (last as unknown as { flew: boolean; last: number }).flew = true; (last as unknown as { last: number }).last = 0;
+    p.x = q.x + 90; p.y = q.y - 40; p.vx = 0; p.vy = 100; p.grounded = false;
+    let carried = 0, moon = NaN, over = NaN, away = 0, glad = false;
+    for (let t = 0; t < 24 && Number.isNaN(over); t += DT) {
+      const took = !!last.round?.has;
+      sim.frame(last.stops() || way === 'stands' && t < 6 ? {} : { right: true, ...(way === 'flicks' && (took ? carried > 1 : p.x > q.x + q.width - 60) ? { press: true, jump: true } : {}) });
+      if (last.round?.has) carried += DT;
+      if (last.moths[0].glad) glad = true;
+      if (Number.isNaN(moon) && last.moon!.t >= 0) moon = t;
+      if (last.moon!.t > 0 && last.round) away = Math.max(away, Math.hypot(last.moths[0].x - last.moon!.x, last.moths[0].y - last.moon!.y));
+      if (last.ends()) over = t;
+    }
+    const where = `${all ? 'all' : 'one short'}, ${way}`;
+    assert.ok(moon >= 0 && over > moon, `${where}: on the moon at ${moon.toFixed(1)}, over at ${over.toFixed(1)}`);
+    assert.equal(p.hp, hp, where);
+    assert.equal(glad, all, where);
+    if (all && way !== 'flicks') assert.ok(carried > 3 && carried < 5, `${where}: she had him ${carried.toFixed(1)} s`);
+    if (!all) assert.equal(carried, 0, where);
+    if (all) assert.ok(away < 700, `${where}: she stays with them, ${away.toFixed(0)} px off at most`);
+  }
 });
