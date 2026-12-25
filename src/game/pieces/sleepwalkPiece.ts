@@ -266,13 +266,13 @@ export class SleepwalkPiece implements StagePiece {
    *  yet is shown the first time it is the one he needs: himself, faint, in the gap it takes him to, and a thumb that does it */
   private sign(c: G, host: PieceHost) {
     for (const l of this.lights) { const u = l.t / l.secs, x = l.x + (l.tx - l.x) * u, y = l.y + (l.ty - l.y) * u; c.save(); c.globalAlpha = Math.min(1, u * 6, (1 - u) * 6); dot(c, x, y, 7, 'rgba(246,216,96,.45)'); dot(c, x, y, 3.4, '#f0c020'); c.restore(); }
-    const z = this.asleep; if (z && z.dozing > SIGN + 1) { const g = z.row.gaps[z.hangs!.gap]; this.thumb(c, (g.x0 + g.x1) / 2, g.y + 78, -1, 0, (host.t * 0.8) % 1); return; }
+    const z = this.asleep; if (z && z.dozing > SIGN + 1) { const g = z.row.gaps[z.hangs!.gap]; this.guide(c, (g.x0 + g.x1) / 2, g.y + 78, -1, 0, (host.t * 0.8) % 1, host.t); return; }
     // (the way in: to the bough's end, and there down)
-    if (this.lone > SIGN + 1.5 && this.run !== this.land_ && !this.run.hangs) { const e = (this.row.ends ?? []).filter((q) => Math.abs(q.y - host.player.y) < 20 && q.dir > 0)[0], P = host.player; if (e) { const far = e.x - 20 - P.x > 40; this.thumb(c, P.x, P.y + 62, far ? 1 : 0, far ? 0 : 1, (host.t * 0.8) % 1); } return; }
+    if (this.lone > SIGN + 1.5 && this.run !== this.land_ && !this.run.hangs) { const e = (this.row.ends ?? []).filter((q) => Math.abs(q.y - host.player.y) < 20 && q.dir > 0)[0], P = host.player; if (e) { const far = e.x - 20 - P.x > 40; this.guide(c, P.x, P.y + 62, far ? 1 : 0, far ? 0 : 1, (host.t * 0.8) % 1, host.t); } return; }
     // (an opening that wants a wall: lights blink in it from the moment somebody means to go there, and till he stands in it)
     for (const e of this.asks.openings(host.player)) if (Math.abs(e.y - host.player.y) < 230) for (let k = 0; k < 3; k++) { const a = host.t * 2.2 + k * 2.1, x = e.x - 30 * e.dir + Math.cos(a) * 20, y = e.y - 36 + Math.sin(a * 1.3) * 20; c.globalAlpha = 0.45 + 0.55 * Math.abs(Math.sin(host.t * 3 + k)); dot(c, x, y, 8, 'rgba(246,216,96,.5)'); dot(c, x, y, 3.8, '#f0c020'); c.globalAlpha = 1; }
     // (they have bumped noses, and he has not yet let go in time: now is the moment)
-    if (this.run.hangs && this.run.noses >= 2 && !this.run.shuts && this.run.now()) { const g = this.run.row.gaps[this.run.hangs.gap]; this.thumb(c, (g.x0 + g.x1) / 2, g.y + 78, 0, -1, (host.t * 1.1) % 1); }
+    if (this.run.hangs && this.run.noses >= 2 && !this.run.shuts && this.run.now()) { const g = this.run.row.gaps[this.run.hangs.gap]; this.guide(c, (g.x0 + g.x1) / 2, g.y + 78, 0, -1, (host.t * 0.8) % 1, host.t, true); }
     const r = this.asks, p = host.player, q = r.want(p); if (!q || r.at(q, p)) return;
     if (r.idle > SIGN) {
       const a = Math.min(1, (r.idle - SIGN) * 3); c.save(); c.globalAlpha = a;
@@ -285,22 +285,22 @@ export class SleepwalkPiece implements StagePiece {
     if (r.idle > SIGN && r instanceof GroundWalk && q.who.how === 'waits') { const w = q.who, s = Math.sign(p.x - w.x) || 1, o = Math.max(0, Math.sin(host.t * 1.6)); dot(c, w.x + (w.dir * 2 + s * 4) * BIG, w.y - 21 * BIG, 2 + 2.6 * o, '#7b3b34', 1 + 4.6 * o); }
     const h = r.hangs; if (this.still < LEAD || r.idle < SIGN) return;
     // (the picture: himself, faint, where he is needed, if that is on this floor)
-    if (end && p.grounded && Math.abs(q.y - p.y) >= 20 && Math.abs(q.y - p.y) < 220) this.stander(c, host, q); // (a floor off: himself in the opening, and the thumb that takes him there; no bridge that nobody asks for)
+    if (end && p.grounded && Math.abs(q.y - p.y) >= 20 && Math.abs(q.y - p.y) < 220) this.stander(c, host, q); // (a floor off: himself in the opening, and her ring, the way there; no bridge that nobody asks for)
     if ((!h || end) && p.grounded && Math.abs(q.y - p.y) < 20 && (q.gap >= 0 || end)) { if (q.gap >= 0) this.ghost(c, r.row.gaps[q.gap], 0.3 + 0.1 * Math.sin(host.t * 3)); else this.stander(c, host, q); return; }
-    // (he stands about, and has been told a good while: the thumb alone, the way to go. Needed below: to the nearer open end of the floor he stands on)
+    // (he stands about, and has been told a good while: her ring alone, the way to go. Needed below: to the nearer open end of the floor he stands on)
     if (!h && p.grounded) {
       const on = r.row.boxes.filter((b) => Math.abs(b.y - p.y) < 6 && p.x >= b.x0 - 4 && p.x <= b.x1 + 4)[0], shut = (x: number) => r.row.boxes.some((b) => x > b.x0 && x < b.x1 && b.y < p.y - 30 && b.bottom > p.y - 60);
       const ways = on ? [-1, 1].filter((d) => !shut((d < 0 ? on.x0 : on.x1) + d * 6)).sort((a, b) => Math.abs((a < 0 ? on.x0 : on.x1) - p.x) - Math.abs((b < 0 ? on.x0 : on.x1) - p.x)) : [];
       // (needed above: under a gap one flick takes him up; else to the gap he can hang in on this floor, or the one over it, whichever is nearer)
       const high = q.y < p.y - 60, gate = high ? r.row.gaps.filter((g) => (on && g.y === p.y && (g.x0 === on.x1 || g.x1 === on.x0) && !!this.over({ x: (g.x0 + g.x1) / 2, y: g.y }, r.row)) || (p.y - g.y > 40 && p.y - g.y < 200)).map((g) => (g.x0 + g.x1) / 2).sort((a, b) => Math.abs(a - p.x) - Math.abs(b - p.x))[0] : undefined, lift = high && !!this.over(p, r.row);
-      const sx = q.y > p.y + 60 ? ways[0] ?? 0 : high ? (lift || gate === undefined ? 0 : Math.sign(gate - p.x)) : Math.sign(q.x - p.x), sy = high && lift ? -1 : 0; if (sx || sy) this.thumb(c, p.x, p.y + 62, sx, sy, (host.t * 0.8) % 1); return;
+      const sx = q.y > p.y + 60 ? ways[0] ?? 0 : high ? (lift || gate === undefined ? 0 : Math.sign(gate - p.x)) : Math.sign(q.x - p.x), sy = high && lift ? -1 : 0; if (sx || sy) this.guide(c, p.x, p.y + 62, sx, sy, (host.t * 0.8) % 1, host.t); return;
     }
     if (!h || h.t < 0.35 || r.over().length || r.walkers.some((w) => w.how === 'walks' && w.den >= 0 && w.across < w.rung && Math.abs(w.y - r.row.gaps[h.gap].y) < 20)) return;
     const g = r.row.gaps[h.gap], mid = (g.x0 + g.x1) / 2, col = r.row.gaps.some((z) => z !== g && z.y === g.y && Math.abs((z.x0 + z.x1) / 2 - q.x) < 20), way = q.y < g.y - 60 ? 'up' : q.y > g.y + 60 && !(Math.abs(q.x - mid) > 60 && col) ? 'down' : 'side';  // (down in the other row of gaps: first over to that one)
     const x = (z: Gap) => (z.x0 + z.x1) / 2, to = r.row.gaps.filter((z) => z !== g && (way === 'side' ? z.y === g.y : way === 'up' ? g.y - z.y > 60 && g.y - z.y < 200 : z.y - g.y > 60 && z.y - g.y < 200 && Math.abs(x(z) - mid) < 20)).sort((m, n) => Math.abs(x(m) - q.x) - Math.abs(x(n) - q.x))[0] as Gap | undefined, X = to ? x(to) : mid, Y = to?.y ?? 0;
     const u = (host.t * 0.8) % 1, sx = way === 'down' ? 0 : to ? Math.sign(Math.round((X - mid) / 60)) : way === 'side' ? Math.sign(q.x - mid) : 0, sy = way === 'up' ? -1 : way === 'down' ? 1 : 0;
-    if (to && !end) this.ghost(c, to, 0.38 * Math.min(1, u * 5) * Math.min(1, (1 - u) * 4)); // (a floor with no gap that way: the thumb alone)
-    this.thumb(c, mid, g.y + 62, sx, sy, u);
+    if (to && !end) this.ghost(c, to, 0.38 * Math.min(1, u * 5) * Math.min(1, (1 - u) * 4)); // (a floor with no gap that way: her ring alone)
+    this.guide(c, mid, g.y + 62, sx, sy, u, host.t);
   }
   /** himself, faint, standing in an opening */
   private stander(c: G, host: PieceHost, q: { x: number; y: number; who: Walker }) { c.save(); c.globalAlpha = 0.34 + 0.1 * Math.sin(host.t * 3); drawHeroSloth(c, { ...host.player, x: q.x, y: q.y, facing: (Math.sign(q.who.x - q.x) || 1) as 1 | -1, vx: 0, edgeSide: 0, teeter: 0, drawDx: 0, noShadow: true }, host.t); c.restore(); }
@@ -308,10 +308,15 @@ export class SleepwalkPiece implements StagePiece {
   private ghost(c: G, to: Gap, a: number) {
     const X = (to.x0 + to.x1) / 2, Y = to.y; c.save(); c.lineCap = 'round'; c.globalAlpha = a; c.strokeStyle = DARK; c.lineWidth = 11; c.beginPath(); c.moveTo(to.x0 - 4, Y); c.lineTo(to.x0 + 24, Y + 18); c.moveTo(to.x1 + 4, Y); c.lineTo(to.x1 - 24, Y + 18); c.stroke(); c.strokeStyle = FUR; c.lineWidth = 30; c.beginPath(); c.moveTo(to.x0 + 26, Y + 20); c.quadraticCurveTo(X, Y + 32, to.x1 - 26, Y + 20); c.stroke(); dot(c, to.x1 - 24, Y + 24, 19, FUR); dot(c, to.x1 - 25, Y + 25, 14, PALE); c.restore();
   }
-  /** a thumb that slides `sx`, `sy`; u: 0..1 through it */
-  private thumb(c: G, x: number, y: number, sx: number, sy: number, u: number) {
-    const e = 1 - (1 - Math.min(1, u / 0.45)) ** 2, n = Math.hypot(sx, sy) || 1, tx = x + (sx / n) * 62 * e, ty = y + (sy / n) * 62 * e, fade = Math.min(1, (1 - u) * 3); c.save(); c.lineCap = 'round'; c.globalAlpha = 0.5 * fade; c.strokeStyle = '#fff'; c.lineWidth = 16; c.beginPath(); c.moveTo(x, y); c.lineTo(tx, ty); c.stroke();
-    c.globalAlpha = fade; dot(c, tx, ty, 16, '#fff'); c.strokeStyle = INK; c.lineWidth = 3; c.beginPath(); c.arc(tx, ty, 16, 0, 7); c.stroke(); c.restore();
+  /** no thumb and no hand anywhere (Matt, 10-26): Dot sits on her ring, and its arrow shows the way, `sx`, `sy`; the ring fills: press; it empties: let go. u: 0..1 through it. (Where she flies beside him already, the ring alone) */
+  private guide(c: G, x: number, y: number, sx: number, sy: number, u: number, t: number, letGo = false) {
+    const R = 17, n = Math.hypot(sx, sy) || 1, dx = sx / n, dy = sy / n, k = Math.min(1, u / 0.7), full = letGo ? 1 - k : k, out = R + 9 + 5 * Math.sin(Math.PI * Math.min(1, u * 1.4)), fade = Math.min(1, (1 - u) * 5, u * 8 + 0.4); if (sy < 0) y += 34; c.save(); c.translate(x, y); c.scale(1.35, 1.35); c.translate(-x, -y); c.lineCap = 'round'; c.lineJoin = 'round'; c.globalAlpha = fade;
+    dot(c, x, y, R + 3, 'rgba(255,253,244,.92)'); c.strokeStyle = 'rgba(43,43,48,.22)'; c.lineWidth = 6; c.beginPath(); c.arc(x, y, R - 2, 0, 7); c.stroke(); if (full > 0.01) { c.strokeStyle = '#2f9e6b'; c.beginPath(); c.arc(x, y, R - 2, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * full); c.stroke(); }
+    // (the arrow, out of the ring's middle)
+    c.strokeStyle = INK; c.fillStyle = INK; c.lineWidth = 5; c.beginPath(); c.moveTo(x - dx * 5, y - dy * 5); c.lineTo(x + dx * out, y + dy * out); c.stroke(); const ax = x + dx * (out + 11), ay = y + dy * (out + 11); c.beginPath(); c.moveTo(ax, ay); c.lineTo(ax - dx * 13 - dy * 8, ay - dy * 13 + dx * 8); c.lineTo(ax - dx * 13 + dy * 8, ay - dy * 13 - dx * 8); c.closePath(); c.fill(); c.globalAlpha = 1;
+    // (she sits on it, on the side the arrow does not go)
+    if (!this.dot) { const up = sy < 0, bx = x - (up ? R + 7 : sx * 5), by = y - (up ? 3 : R + 9), f = up || sx >= 0 ? 1 : -1, nod = Math.sin(t * 5) * 1.2; dot(c, bx, by, 8, '#2f9e6b', 9); dot(c, bx + 5 * f, by - 9 + nod, 6.5, '#38b87c'); dot(c, bx + 7 * f, by - 10 + nod, 1.8, INK); c.strokeStyle = INK; c.lineWidth = 2; c.beginPath(); c.moveTo(bx + 11 * f, by - 9 + nod); c.lineTo(bx + 21 * f, by - 8 + nod); c.stroke(); c.strokeStyle = '#1f7a50'; c.lineWidth = 4; c.beginPath(); c.moveTo(bx - 6 * f, by + 1); c.lineTo(bx - 14 * f, by + 7); c.stroke(); }
+    c.restore();
   }
   private head(c: G, x: number, y: number, i: number, dir: number) {
     dot(c, x, y, 10.5, TINT[i % TINT.length]); c.strokeStyle = INK; c.lineWidth = 1.6;
