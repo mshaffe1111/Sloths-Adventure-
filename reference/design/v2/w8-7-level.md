@@ -29,7 +29,7 @@
 - **One hint at a time:** the lights lead; if his thumb rests for 4 s the pale picture of him comes in their place. In an opening that wants a wall the lights blink. After the bump they hover over the row he has to turn, always the same one.
 - **The pose tells the truth:** one step short of a gap he leans and looks down into it. His arms go out only when he is the bridge.
 - **The end:** when Dot is in bed he pulls himself up, by a thumb or by himself after 3 s, hangs over the rim beside them, yawns and sleeps. Then the button.
-- **The higher meeting waits** (the lead): built, "With a second meeting" in the toy, not in the round. Its boughs end in the air; under the one law its wall is a help and no longer a must, so it needs another thought before it goes in.
+- **The higher meeting, a new thought: the bridge is a door** (the lead's yes, 8:29 PM; "The bridge as a door" in the toy, a piece of its own, not in the round). One gap, bunches by turns from the left and from the right: two, three, two. As soon as he hangs, those whose turn it is get up, and the next ones on the other side too. He lets go when the last of these is as good as over (the small one in the long cap), before the first of those steps on him: 0.7 s, 1.05 s on Easy. Too early, and she falls on to the leaf. Too late, and they bump noses, sit down at their edges and try again. He lets go with a flick straight up and drops back into the same gap. They walk slower here, else he would never have to let go at all. The first try, with boughs' ends, is still in the toy ("With a second meeting"); it goes if the door is a joy.
 
 **An ordinary hand:** my slow hand needs up to a tenth more in the tree, on Easy a third more; I guess 2:20 to 2:50 in all, a real child longer.
 

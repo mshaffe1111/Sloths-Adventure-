@@ -17,7 +17,7 @@ for (const [set, late, far] of [['normal', 0.2, 4], ['normal', 0.3, 4], ['normal
       const q = run(), p = r.p; seen.push(q.walkers.map((w) => ({ ...w }))); const old = seen[Math.max(0, seen.length - 1 - Math.round(late * 30))];
       // (he hangs: the thumb that ran him in lifts)
       if (q.hangs && !hung && act.do === 'run') { act = next = { do: 'stand' }; was = ''; } hung = !!q.hangs;
-      const want: A = hand({ t: q.t, x: p.x, y: p.y, vx: p.vx, g: p.grounded, hangs: q.hangs?.gap ?? null, walkers: old, crossed: q.crossed, row: q.row, easy: q.easy });
+      const want: A = hand({ t: q.t, x: p.x, y: p.y, vx: p.vx, g: p.grounded, hangs: q.hangs?.gap ?? null, walkers: old, crossed: q.crossed, row: q.row, easy: q.easy, noses: q.noses });
       if (argv.includes('--why') && seed === 1 && late === opt('hand', 0.3) && set === 'normal' && q.t > opt('from', 0) && q.t < opt('until', 12) && k % 6 === 0) console.log(q.t.toFixed(1), Math.round(p.x - TREE.x), Math.round(TREE.foot - p.y), p.grounded, q.hangs?.gap, JSON.stringify(want), JSON.stringify(next), JSON.stringify(act));
       want0 = want;
       // (a new thought reaches the thumb a little later, never twice alike)

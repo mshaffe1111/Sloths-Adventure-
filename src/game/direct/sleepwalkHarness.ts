@@ -7,21 +7,22 @@
  *            sides, up, in to the middle, up. On two floors one bunch has a bough's end in place of its gap: he is its wall, and runs the whole floor to be the other's bridge. A push takes him from one bridge to the other, a flick to one a floor up. A bed at the top, and one more who comes by herself
  *   five, six   the tree with whom he has found: two and three, three and three; the fireflies bring the others at the end
  *   meet     two bunches at one gap, from both sides: they meet on him and turn each other round; he holds one off first, and lets the other over
+ *   door     the bridge is a door: two from the left, three from the right, two from the left, one gap; he has to let go twice, at the right moment (sleepwalk.ts DOOR)
  *   ground   the first half: they have walked off. Out to the right, five on the way and two hidden, he turns them; back to the left over the same ground, he is their bridge (sleepGround.ts)
  *   bridge   the bridge alone: four little ones, two gaps, a bed. He hangs in the first till they are over, and runs ahead of them to the second
  */
 import type { DirectLayout, Floor, Setting } from './lay.ts';
-import type { Box, SleepRow } from '../sleepwalk.ts';
+import { DOOR, type Box, type SleepRow } from '../sleepwalk.ts';
 
 export const SLEEP_TOY = '8-70';
-export type SleepWay = 'level' | 'high' | 'tree' | 'five' | 'six' | 'bridge' | 'meet' | 'ground';
+export type SleepWay = 'level' | 'high' | 'tree' | 'five' | 'six' | 'bridge' | 'meet' | 'ground' | 'door';
 /** the tree: its left side; how wide its two ledges, its two gaps and the middle are; floor to floor; the ground; how many floors. From the middle of one gap to the middle of the other is one hop of his */
 export const TREE = { x: 400, ledge: 84, gap: 116, mid: 130, storey: 150, foot: 1500, floors: 7, /** the floor with the bough on the left, and on the right */ walls: [3, 5], /** the floor with one gap in its middle, where the two bunches meet on him */ meet: 4 } as const;
 const stone = (x0: number, x1: number, y: number, thin?: number): Floor => ({ x0, x1, y, style: 'moss_stone', ...(thin ? { thin } : {}) });
 const F = 1000, GAP = 116;
 const boxes = (floors: readonly Floor[], height: number): Box[] => floors.map((f) => ({ x0: f.x0, x1: f.x1, y: f.y, bottom: f.y + (f.thin ?? height - f.y) }));
 export function sleepLayout(way: SleepWay = 'tree', _s: Setting = 'normal'): DirectLayout {
-  if (way === 'level' || way === 'high') return levelLayout(way === 'high'); if (way === 'tree') return treeLayout(); if (way === 'five') return treeLayout(2, 3); if (way === 'six') return treeLayout(3, 3); if (way === 'meet') return meetLayout(); if (way === 'ground') return groundLayout();
+  if (way === 'level' || way === 'high') return levelLayout(way === 'high'); if (way === 'tree') return treeLayout(); if (way === 'five') return treeLayout(2, 3); if (way === 'six') return treeLayout(3, 3); if (way === 'meet') return meetLayout(); if (way === 'door') return doorLayout(); if (way === 'ground') return groundLayout();
   const width = 1500, height = 1500, a = 420, b = a + GAP + 290, floors: Floor[] = [[0, a], [a + GAP, b], [b + GAP, width]].map(([x0, x1]) => ({ x0, x1, y: F, style: 'moss_stone', thin: 60 }));
   const sleepwalk: SleepRow = { boxes: boxes(floors, height), gaps: [{ x0: a, x1: a + GAP, y: F }, { x0: b, x1: b + GAP, y: F }], dens: [{ x: 190, y: F, dir: 1, n: 4, wait: 0.2 }], nest: { x: b + GAP + 260, y: F }, enough: 4 };
   return { width, height, spawn: { x: 60, floor: F }, exit: { x: width - 60, floor: F }, gray: true, endsSelf: true, sleepwalk, beats: [{ name: 'the bridge', x0: 0, x1: width, floors }] };
@@ -36,6 +37,15 @@ function groundLayout(X = 0, y = 1000): DirectLayout {
       { x: X + 930, y, does: 'butts' }, { x: X + 1745, y, does: 'rounds', r: 58, tall: STUMP, from: 0.6 }, { x: X + 1745, y, does: 'rounds', r: 58, tall: STUMP, from: 3.4 },
       { x: X + 2330, y, does: 'strays', near: 720, falls: 1 }, { x: X + 2190, y, does: 'strays', near: 300 }, { x: X + 1600, y: y - BOUGH, does: 'butts', hidden: true }, { x: X + 2990, y, does: 'butts', hidden: true }] } };
   return { width, height, spawn: { x: X + 330, floor: y }, exit: { x: X + 120, floor: y }, gray: true, endsSelf: true, sleepwalk, beats: [{ name: 'they have walked off', x0: 0, x1: width, floors }] };
+}
+/** the door alone: as the meeting, a little wider */
+function doorLayout(): DirectLayout {
+  const X = 400, L = 232, G = 116, W = 2 * L + G, width = W + 2 * X, height = 1700, y0 = 1200, y1 = y0 - 150, a = X + L, b = a + G, WALL = 24, mid = a + G / 2;
+  const floors: Floor[] = [stone(X, a, y0, 24), stone(b, X + W, y0, 24), stone(X + 62, X + W - 62, y1, 24), stone(X - WALL, X, y1 - 200, 374), stone(X + W, X + W + WALL, y1 - 200, 374), stone(0, width, y0 + 200)];
+  const sleepwalk: SleepRow = { boxes: boxes(floors, height), gaps: [{ x0: a, x1: b, y: y0 }], tree: { x0: X - WALL, x1: X + W + WALL }, meets: [y0], doors: [y0],
+    dens: [{ x: a - DOOR.row, y: y0, dir: 1, n: 2, waits: true }, { x: b + DOOR.row, y: y0, dir: -1, n: 3, waits: true }, { x: a - DOOR.row - 78, y: y0, dir: 1, n: 2, waits: true }],
+    ladders: [{ x: b + 40, y0, y1, dir: -1, from: 1, over: true }, { x: a - 40, y0, y1, dir: 1, from: -1, over: true }], nest: { x: mid, y: y1 }, enough: 7 };
+  return { width, height, spawn: { x: mid, floor: y0 }, exit: { x: X + W - 60, floor: y1 }, gray: true, endsSelf: true, sleepwalk, beats: [{ name: 'the door', x0: 0, x1: width, floors }] };
 }
 /** the meeting alone: one gap, three from the left and four from the right. Walls on both sides, so nobody falls for being turned round. Each bunch's pegs stand just beyond the gap, for who has come over him */
 function meetLayout(): DirectLayout {
