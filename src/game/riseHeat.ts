@@ -5,7 +5,7 @@
  *   HE KNOCKS a crust with his head from below: it breaks at once, a round hole, and he is up through it with the next hop.
  *   ONE HOLE A FLOOR. The heat goes for the new one, and the old one crusts over. So he can never break a floor to pieces, and any hole he does not want is shut by making another.
  *   THE HEAT COMES AFTER HIM, a moment later (RISE.fill). Out of one hole it floats him up to a low crust and his head knocks on it: that hole is then in one line with the one he stepped into.
- *   TWO IN ONE LINE ARE A CHIMNEY: it throws him up through both and through the crust over them, however high that is. A third in the line, and the lowest crusts over: he falls two floors, never more.
+ *   TWO IN ONE LINE ARE A CHIMNEY: it throws him up through both and through the crust over them, however high that is. A third in the line, and the lowest shuts as he is over it: he falls two floors, never more.
  *   A HIGH STOREY (RISE.high) is out of reach of hop and second hop, and of one hole's heat: that carries him up, short of the roof, tires (RISE.tires) and lets him down through its hole. Only a
  *   chimney gets there. So he looks up. And so NOBODY IS STUCK: under a high roof the hole on his own floor would else blow him back each time, and the line is made from the floor below.
  *   THE FLOOR ROUND A HOLE THAT BLOWS GETS HOT, further and further out (RISE.spreads): heatGround.ts's own rule for him, time and never a heart. So he does not stay.
@@ -23,13 +23,13 @@ export const RISE = {
   /** floor to floor: a low storey (two hops), and a high one: his second hop puts his head 278 over the floor (physics.ts, flown), the roof's underside is 290 over it */
   low: 135, high: 320,
   /** a new hole to the heat in it (s), Normal and Easy; how long the last breath still holds him (s); an old hole to its crust (s) */
-  fill: 1.1, fillEasy: 0.9, holds: 0.7, close: 0.45,
+  fill: 1.1, fillEasy: 0.9, holds: 0.7, close: 0.45, waits: 1.2,
   /** the column of heat, either side of a hole's middle, and how far under the hole it begins to draw (px) */
   half: 54, under: 74,
   /** one hole: how fast it floats him (px/s), and how high over its floor he hangs with no roof there (px) */
   float: 300, hang: 92,
-  /** so long it holds him where there is nothing for his head to break (s); then it has no more for him till he has stood */
-  tires: 0.6,
+  /** so long it holds him where there is nothing for his head to break (s); then it has no more for him till he has stood clear of it, or on one spot this long (s) */
+  tires: 0.6, rests: 1.6,
   /** so many lifts that fell short of one roof, and he is helped */
   kind: 3,
   /** a chimney: how fast (px/s), and how far over the new floor his feet come out (px) */
@@ -58,8 +58,6 @@ export function breakAt(r: RiseRun, f: number, c: number): void {
   if (old >= 0 && old !== c) r.shuts.push({ f, c: old, t: 0 });
   r.shuts = r.shuts.filter((q) => !(q.f === f && q.c === c));
   r.holes[f] = c;
-  // (three in one line: the lowest goes)
-  for (let k = f - 2; k <= f; k++) if (k > 0 && r.holes[k] === c && r.holes[k + 1] === c && r.holes[k + 2] === c) { r.shuts.push({ f: k, c, t: 0 }); r.holes[k] = -1; }
   r.since = 0; r.last = c;
 }
 /** the floor he starts from under the next high roof (0: the ground), and that roof's floor (the last one, if none is high) */
@@ -80,10 +78,19 @@ export function overIt(row: RiseRow, r: RiseRun, f: number): boolean {
   r.shuts.push({ f, c: r.holes[f], t: 0, solid: true }); r.holes[f] = -1;
   return true;
 }
+/** three in one line: the lowest shuts as soon as he is over it, and bears him: he falls two floors, never three. While he is still under it, it is his way up, and stays */
+export function noThree(r: RiseRun, ys: readonly number[], y: number): void {
+  for (let f = 1; f + 2 < r.holes.length; f++) { const c = r.holes[f]; if (c >= 0 && r.holes[f + 1] === c && r.holes[f + 2] === c && y <= ys[f]) { r.shuts.push({ f, c, t: 0, solid: true }); r.holes[f] = -1; } }
+}
 /** one step; `inIt`: he is in that hole now, so it waits for him. The holes that have just crusted over */
 export function stepRise(r: RiseRun, dt: number, inIt: (f: number, c: number) => boolean): Array<{ f: number; c: number }> {
   r.since += dt;
   for (const q of r.shuts) q.t += dt;
+  // (he stays in one that would shut: then it is the floor's hole, and the other shuts. It waited for him, the heat held him in it, and that had no end)
+  for (const q of r.shuts.filter((k) => !k.solid && k.t >= RISE.waits && inIt(k.f, k.c))) {
+    const old = r.holes[q.f]; r.shuts = r.shuts.filter((k) => k !== q); r.holes[q.f] = q.c;
+    if (old >= 0 && old !== q.c) r.shuts.push({ f: q.f, c: old, t: 0 });
+  }
   const done = r.shuts.filter((q) => q.t >= RISE.close && (q.solid || !inIt(q.f, q.c)));
   if (done.length) r.shuts = r.shuts.filter((q) => !done.includes(q));
   return done;
@@ -96,12 +103,15 @@ export function linesOf(r: RiseRun): Array<{ c: number; top: number; n: number }
 }
 /** how full of heat the holes are, 0..1; at 1 it blows */
 export const fullOf = (r: RiseRun, easy: boolean): number => Math.min(1, r.since / (easy ? RISE.fillEasy : RISE.fill));
+/** where a line's heat begins (y), and it is drawn from there: a chimney's from the floor under it, so whoever stands in the rush is taken; one hole's a little way under the hole: he hops into it, and does
+ *  not go up by standing still */
+export const heatFoot = (ys: readonly number[], q: { top: number; n: number }): number => (q.n > 1 ? ys[q.top - q.n] : ys[q.top] + RISE.thick + RISE.under);
 /** the line of heat he is in (x, his feet y), or null. `last`: only its last breath, which holds him and lifts him no more */
 export function heatAt(row: RiseRow, ys: readonly number[], r: RiseRun, x: number, y: number, easy: boolean): { c: number; top: number; n: number; last: boolean } | null {
   const c = Math.floor((x - row.x) / RISE.w), full = fullOf(r, easy) >= 1, last = !full && r.since < RISE.holds && r.last === c;
   if ((!full && !last) || Math.abs(x - row.x - (c + 0.5) * RISE.w) > RISE.half) return null;
   for (const q of linesOf(r)) {
-    if (q.c !== c || y > ys[q.top - q.n + 1] + RISE.thick + RISE.under || (ys[q.top + 1] !== undefined && y < ys[q.top + 1] + RISE.thick)) continue;
+    if (q.c !== c || y > heatFoot(ys, q) + 1 || (ys[q.top + 1] !== undefined && y < ys[q.top + 1] + RISE.thick)) continue;
     return { ...q, last };
   }
   return null;

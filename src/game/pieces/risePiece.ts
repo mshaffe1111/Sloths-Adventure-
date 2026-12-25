@@ -7,8 +7,8 @@ import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece
 import type { GeneratedStage } from '../stageGenerator.ts';
 import type { Platform } from '../types.ts';
 import { PHYS } from '../physics.ts';
-import { CEIL, holdHim, newPaws, pawsOn, type CeilingStone, type Paws } from '../ceilingStone.ts';
-import { breakAt, breaks, fullOf, heatAt, linesOf, newRise, openAt, RISE, riseV, lineFor, sectionOf, overIt, riseYs, stepRise, type RiseRow, type RiseRun } from '../riseHeat.ts';
+import { CEIL, holdUnder, newPaws, pawsOn, slabsOf, type CeilingStone, type Paws } from '../ceilingStone.ts';
+import { breakAt, breaks, fullOf, heatAt, linesOf, newRise, openAt, RISE, riseV, lineFor, sectionOf, noThree, overIt, riseYs, stepRise, type RiseRow, type RiseRun } from '../riseHeat.ts';
 import { HEAT, newHeatRun, paceOf, stepHeat, type HeatRun } from '../heatGround.ts';
 import { askHeat, drawHotHim, drawSteam, hotFoot, warmHeat } from '../heatArt.ts';
 import { drawBack, drawBits, drawCat, drawGlow, drawSmoke, drawThick, SMOKES, type Smoke, drawCrusts, drawHeat, drawPuffs, type Bit } from '../riseArt.ts';
@@ -41,6 +41,8 @@ export class RisePiece implements StagePiece {
   private floated = false;
   /** how long one hole's heat has held him with nothing to break over it (s) */
   private hung = 0;
+  /** how long he has stood (s) */
+  private rest = 0;
   private readonly bump = new Map<string, number>();
   private bits: Bit[] = [];
   private puffs: Array<{ x: number; y: number; t: number; seen?: boolean }> = [];
@@ -82,14 +84,18 @@ export class RisePiece implements StagePiece {
     this.bits = this.bits.filter((b) => b.t < 0.7);
     for (const q of this.puffs) q.t += dt;
     this.puffs = this.puffs.filter((q) => q.t < 1.3);
+    noThree(this.run, this.ys, p.y);
     // (a high roof he has come out over: shut, now)
     if (p.x > this.row.x - 20 && p.x < this.row.x + this.mids[0].length * RISE.w + 20) for (let f = 1; f < this.ys.length; f++) if (p.y <= this.ys[f] && this.run.holes[f] >= 0 && !(this.end && this.end.phase === 'lifts') && overIt(this.row, this.run, f)) { this.at = Math.max(this.at, f); this.best = Math.max(this.best, f); }
     if (p.grounded) {
       const f = this.ys.findIndex((y) => Math.abs(p.y - y) < 4);
       if (f >= 0 && p.x > this.row.x - 30 && p.x < this.row.x + this.mids[0].length * RISE.w + 30) { if (f < this.at) this.say(host, 'fell', f, this.at - f); this.at = f; this.best = Math.max(this.best, f); }
-      this.stood = p.y; this.paws = this.ys.map(newPaws); this.thrown = false; this.floated = false; this.hung = 0;
+      this.stood = p.y; this.paws = this.ys.map(newPaws); this.thrown = false; this.floated = false;
+      // (tired of him: till he has stood clear of the holes, or a while)
+      this.rest += dt; if (this.rest > RISE.rests || !linesOf(this.run).some((q) => Math.abs(p.x - this.midX(q.c)) < RISE.half + 12)) this.hung = 0;
     }
     this.kindly(host); this.warm(dt, host); this.cork(dt, host); this.last(dt, host); this.answers(dt, host);
+    if (!p.grounded) this.rest = 0;
     // THE HEAT HAS HIM (a corked line has none)
     const h = p.climbing || p.hanging || this.cat.phase === 'stuck' || this.cat.phase === 'comes' || this.lastOne ? null : heatAt(this.row, this.ys, this.run, p.x, p.y, host.easy);
     // (nothing over it that his head can break: it tires of him)
@@ -152,9 +158,12 @@ export class RisePiece implements StagePiece {
       q.x += (this.midX(q.c) - q.x) * Math.min(1, dt * 6);
       q.y = under + 60 + (Y + 26 - under - 60) * Math.min(1, q.t / RISE.comes);
       // (never into him: it waits under him)
-      const inWay = Math.abs(p.x - q.x) < 60 && p.y > Y + 2 && p.y - CEIL.tall < q.y + 10;
+      const by = Math.abs(p.x - q.x) < RISE.hole / 2 + CEIL.half, inWay = by && p.y > Y + CEIL.lip && p.y - CEIL.tall < Y + RISE.thick + 60;
       if (inWay) q.t = Math.min(q.t, RISE.comes * 0.5);
-      if (q.t >= RISE.comes) { q.phase = 'stuck'; q.t = 0; q.y = Y + 26; this.say(host, 'cork', f, q.c); sound.playKnock(); host.shake(0.1); host.moment?.(RISE_MOMENTS.cork); }
+      if (q.t >= RISE.comes) {
+        // (he hangs in that very hole: the back of the cork lifts him out of it)
+        if (by && p.y > Y && p.y <= Y + CEIL.lip) { p.y = Y; p.vy = 0; }
+        q.phase = 'stuck'; q.t = 0; q.y = Y + 26; this.say(host, 'cork', f, q.c); sound.playKnock(); host.shake(0.1); host.moment?.(RISE_MOMENTS.cork); }
       return;
     }
     if (q.phase === 'stuck') {
@@ -180,6 +189,8 @@ export class RisePiece implements StagePiece {
     const q = this.end, p = host.player, f = this.ys.length - 1, Y = this.ys[f];
     if (!q) return;
     q.t += dt;
+    // (the heat gathers under it while the ring comes and lies down: it is full as it goes)
+    if (q.phase === 'crack' || q.phase === 'lies') this.run.since = (0.97 * (host.easy ? RISE.fillEasy : RISE.fill) * (q.phase === 'crack' ? q.t : RISE.ring + q.t)) / (RISE.ring + RISE.lies);
     if (q.phase === 'crack' && q.t >= RISE.ring) { q.phase = 'lies'; q.t = 0; this.say(host, 'ring', f, q.c); sound.playLand(0.3); host.moment?.(RISE_MOMENTS.ring); }
     if (q.phase === 'lies' && q.t >= RISE.lies) { q.phase = 'lifts'; q.t = 0; this.run.holes[f] = q.c; this.run.since = 0; for (let i = 0; i < 12; i++) this.bits.push({ x: this.midX(q.c) - 55 + i * 10, y: Y + 14, vx: (i - 5.5) * 50, vy: -340, s: 11, t: 0 }); sound.playCrumble(); sound.playWhoosh(); this.place(); }
     if (q.phase !== 'lifts') return;
@@ -216,13 +227,27 @@ export class RisePiece implements StagePiece {
   }
   /** he has moved: his head at the crusts, his paws on a hole's edge */
   rock(host: PieceHost) {
+    this.edges(host);
+    // (whatever a crust or a hole's edge did: never into the shaft's own walls. Its left one begins over the way in)
+    const p = host.player, top = this.ys.length - 1, w = this.mids[0].length * RISE.w;
+    if (p.y > this.ys[top] + 2 && p.y <= this.ys[0] + 2 && p.x > this.row.x - 60 && p.x < this.row.x + w + 260) {
+      if (p.x > this.row.x + w - CEIL.half) { p.x = this.row.x + w - CEIL.half; p.vx = Math.min(0, p.vx); }
+      if (p.y <= this.ys[1] + RISE.thick && p.x < this.row.x + CEIL.half) { p.x = this.row.x + CEIL.half; p.vx = Math.max(0, p.vx); }
+    }
+  }
+  private edges(host: PieceHost) {
     const p = host.player, far = !this.was || Math.hypot(p.x - this.was.x, p.y - this.was.y) > 80, was = far ? { x: p.x, y: p.y } : this.was!, n = this.mids[0].length;
     if (p.climbing || p.hanging || p.x < this.row.x - 40 || p.x > this.row.x + n * RISE.w + 40) return;
     for (let f = 1; f < this.ys.length; f++) {
       const Y = this.ys[f], row = { x: this.row.x, y: Y, stones: this.row.floors[f - 1].cells }, st = this.stones(f);
-      const up = this.stood > Y + RISE.thick && (this.stood <= Y + CEIL.reach || this.thrown) && !far && !(this.thrown && p.vy < 0) ? pawsOn(row, st, p, was, this.paws[f], this.dt, { steer: host.steer ?? 0, low: (this.row.floors[f]?.up ?? RISE.high) < RISE.high, ends: this.sides[f] }) : null;
+      // (only an edge he is near: one he had hung on a while ago pulled him back down to it from two floors over it)
+      if (p.y < Y - 24) this.paws[f] = newPaws();
+      const up = p.y >= Y - 24 && this.stood > Y + RISE.thick && (this.stood <= Y + CEIL.reach || this.thrown) && !far && !(this.thrown && p.vy < 0) ? pawsOn(row, st, p, was, this.paws[f], this.dt, { steer: host.steer ?? 0, low: (this.row.floors[f]?.up ?? RISE.high) < RISE.high, ends: this.sides[f] }) : null;
       if (up) { p.x = up.x; p.y = up.y; p.vx = up.vx; p.vy = up.vy; if (this.paws[f].to !== null || up.y > Y) return; }
-      const q = holdHim(row, st, p, was);
+      // (its two ends are one piece with the walls beside them: the rim of a hole at the wall pushed him into the wall, and there he fell past every floor)
+      const slabs = slabsOf(row, st), last = slabs.length - 1;
+      if (last >= 0) { if (!this.sides[f][0] && slabs[0].x0 <= this.row.x + 0.5) slabs[0].x0 -= 200; if (!this.sides[f][1] && slabs[last].x1 >= this.row.x + n * RISE.w - 0.5) slabs[last].x1 += 200; }
+      const q = holdUnder(Y, RISE.thick, slabs, p, was);
       if (!q) continue;
       const c = q.knocked;
       if (c >= 0 && breaks(this.row, f, c, this.thrown)) {

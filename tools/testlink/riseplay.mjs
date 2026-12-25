@@ -90,7 +90,8 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].filter(([n]) =
       if (q.cat === 'comes' || q.cat === 'stuck') { if (f === base + 2) await go(mid(L), 20); else await lift(); continue; }
       if (q.since < 1.15) { if (c === L) await slide(side); else await lift(); continue; }
       // (his line stands under plain rock: into it all the same; it bumps his head, and lets him down to where he can begin again)
-      const at = h1 >= 0 && h1 !== L ? h1 : L;
+      // (or the floor he is on has shut and the line stands over it: into the rush)
+      const at = h1 >= 0 && h1 !== L ? h1 : h1 < 0 && h2 >= 0 ? h2 : L;
       await once(h2 === at ? `line-${base}` : `steam-${base}`);
       await go(mid(at), 6);
     }

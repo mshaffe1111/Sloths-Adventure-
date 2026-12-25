@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { DT, type RealPlay } from './realPlay.ts';
 import { chairToy } from './direct/chairsToy.ts';
 import { RISE_TOY, RISE_WAYS, riseLayout } from './direct/riseHarness.ts';
-import { breakAt, breaks, linesOf, lineFor, newRise, openAt, overIt, RISE, riseFaults, riseYs, sectionOf, type RiseRow } from './riseHeat.ts';
+import { breakAt, breaks, linesOf, lineFor, newRise, noThree, openAt, overIt, RISE, riseFaults, riseYs, sectionOf, stepRise, type RiseRow } from './riseHeat.ts';
 import type { RisePiece } from './pieces/risePiece.ts';
 
 type Set = 'normal' | 'easy';
@@ -18,8 +18,9 @@ test('the rule alone: one hole a floor, the old one shuts; two in line, and a th
   const w = row([135, 'ttt'], [135, 'ttt'], [320, 'ttt'], [135, 'ttt']), r = newRise(4);
   breakAt(r, 1, 0); breakAt(r, 1, 2);
   assert.deepEqual([r.holes[1], openAt(r, 1, 0), r.shuts.length], [2, true, 1], 'the old one still lets him through while it shuts');
+  { const k = newRise(4); breakAt(k, 1, 0); breakAt(k, 1, 2); for (let t = 0; t < 1.5; t += DT) stepRise(k, DT, (f, c) => f === 1 && c === 0); assert.ok(k.holes[1] === 0 && k.shuts.some((q) => q.c === 2), 'the one he stays in is the hole'); }
   breakAt(r, 2, 2); assert.deepEqual(linesOf(r), [{ c: 2, top: 2, n: 2 }]);
-  breakAt(r, 3, 2); assert.deepEqual([r.holes, linesOf(r)], [[-1, -1, 2, 2, -1], [{ c: 2, top: 3, n: 2 }]]);
+  breakAt(r, 3, 2); noThree(r, riseYs(w), 900); assert.equal(r.holes[1], 2, 'under it still: his way up'); noThree(r, riseYs(w), 860); assert.deepEqual([r.holes, linesOf(r)], [[-1, -1, 2, 2, -1], [{ c: 2, top: 3, n: 2 }]]);
   assert.ok(!overIt(w, r, 2) && overIt(w, r, 3) && !openAt(r, 3, 2), 'and it bears him at once');
   assert.ok(breaks(w, 1, 0, false) && !breaks(w, 3, 0, false) && breaks(w, 3, 0, true));
   assert.deepEqual([sectionOf(w, 0), sectionOf(w, 2), sectionOf(w, 3)], [{ base: 0, roof: 3 }, { base: 0, roof: 3 }, { base: 3, roof: 4 }]);
@@ -58,6 +59,20 @@ test('under a high roof one hole\'s heat lifts him, gives out and lets him down 
   breakAt(R.run, 1, 0); breakAt(R.run, 2, 1); R.run.since = 9;
   r.stand(mid(1), R.ys[2] - 2);
   assert.ok(until(r, 4, () => r.p.grounded && Math.abs(r.p.y - R.ys[1]) < 2), 'on the floor under it, where he can put it right');
+});
+test('what is drawn is true: whoever walks into a chimney from the floor under it is thrown; who stands under one hole is not taken; and a line under plain rock lets him go, he is not thrown at it again where he lands', () => {
+  { const { r, R, mid } = play('one'); breakAt(R.run, 1, 1); breakAt(R.run, 2, 1); R.run.since = 9; r.stand(mid(0), R.ys[0]); wait(r, 0.2); assert.ok(until(r, 2, () => R.thrown, { right: true })); assert.ok(until(r, 3, () => r.p.y < R.ys[3])); }
+  { const { r, R, mid } = play('one'); breakAt(R.run, 1, 1); R.run.since = 9; r.stand(mid(1), R.ys[0]); wait(r, 3); assert.ok(r.p.grounded && Math.abs(r.p.y - R.ys[0]) < 2, 'standing still takes nobody up'); }
+  const { r, R, mid } = play('all'); breakAt(R.run, 4, 0); breakAt(R.run, 5, 0); R.run.since = 9; r.stand(mid(0), R.ys[5] - 2);
+  assert.ok(until(r, 4, () => r.p.grounded && Math.abs(r.p.y - R.ys[3]) < 2), 'down on the floor under his line');
+  wait(r, 1); assert.ok(r.p.grounded, 'and he has a second to walk off');
+});
+test('a hole right at a wall: whichever way he comes up it, leans or drops in it, he is never in the wall', () => {
+  for (const c of [0, 2]) for (let k = 0; k < 24; k++) {
+    const { r, R, X, mid } = play('one'), d = k % 3 - 1; breakAt(R.run, 1, c); if (k % 2) breakAt(R.run, 2, c); R.run.since = k < 12 ? 9 : 0;
+    r.stand(mid(c) + (k % 4) * 12 - 18, R.ys[k % 5 ? 0 : 1] - (k % 5 ? 0 : 3)); r.frame({ press: true, jump: true });
+    for (let i = 0; i < 60; i++) { r.frame({ press: i === 6 + (k % 7), jump: true, right: d > 0, left: d < 0 }); if (r.p.y < R.ys[0] - 40) assert.ok(r.p.x > X + 12 && r.p.x < X + 408, `column ${c}, ${k}: x ${Math.round(r.p.x - X)} at ${Math.round(R.ys[0] - r.p.y)}`); }
+  }
 });
 test('three lifts that fall short, and two holes open in one line by themselves', () => {
   const { r, R, mid } = play('one');

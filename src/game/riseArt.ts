@@ -3,7 +3,7 @@
  * is light that climbs: it fills a hole from below, then stands in it; out of a chimney it is a white rush.
  */
 import { CEIL } from './ceilingStone.ts';
-import { RISE, fullOf, linesOf, openAt, type RiseRow, type RiseRun } from './riseHeat.ts';
+import { RISE, fullOf, heatFoot, linesOf, openAt, type RiseRow, type RiseRun } from './riseHeat.ts';
 type G = CanvasRenderingContext2D;
 const C = { rock: '#55555f', rockTop: '#77777f', under: '#3a3a43', thin: '#a9a9b2', thinTop: '#c9c9d0', thinUnder: '#7d7d87', crack: '#6a6a74', joint: '#2c2c33', new: '#26262b', last: '#8b8b95', back: '#43434c', back2: '#4b4b55', heat: '#fff6dc' } as const;
 const DEEP = 12;
@@ -49,7 +49,7 @@ export function drawBack(ctx: G, row: RiseRow, ys: readonly number[]): void {
 export function drawHeat(ctx: G, row: RiseRow, ys: readonly number[], run: RiseRun, easy: boolean, t: number, cork: 'comes' | 'stuck' | null = null): void {
   const full = cork === 'comes' ? 0 : fullOf(run, easy), a0 = ctx.globalAlpha;
   for (const q of linesOf(run)) {
-    const x = row.x + (q.c + 0.5) * RISE.w, foot = ys[q.top - q.n], roof = ys[q.top + 1], high = roof === undefined || ys[q.top] - roof >= RISE.high;
+    const x = row.x + (q.c + 0.5) * RISE.w, foot = heatFoot(ys, q), roof = ys[q.top + 1], high = roof === undefined || ys[q.top] - roof >= RISE.high;
     const head = cork && q.n > 1 ? ys[q.top] + 40 : q.n > 1 ? (roof === undefined ? ys[q.top] - 420 : roof + RISE.thick) : high ? ys[q.top] - RISE.hang - 70 : roof + RISE.thick;
     if (full < 1) {
       // (on its way: a glow that climbs into the hole)
@@ -59,7 +59,7 @@ export function drawHeat(ctx: G, row: RiseRow, ys: readonly number[], run: RiseR
       continue;
     }
     const strong = q.n > 1, tall = foot - head, g = ctx.createLinearGradient(0, foot, 0, head);
-    g.addColorStop(0, `rgba(255,246,220,${strong ? 0.75 : 0.42})`); g.addColorStop(0.75, `rgba(255,246,220,${strong ? 0.6 : 0.26})`); g.addColorStop(1, `rgba(255,246,220,${strong || !high ? 0.35 : 0})`);
+    g.addColorStop(0, `rgba(255,246,220,${strong ? 0.75 : 0})`); if (!strong) g.addColorStop(0.2, 'rgba(255,246,220,0.42)'); g.addColorStop(0.75, `rgba(255,246,220,${strong ? 0.6 : 0.26})`); g.addColorStop(1, `rgba(255,246,220,${strong || !high ? 0.35 : 0})`);
     ctx.fillStyle = g; ctx.fillRect(x - RISE.half, head, RISE.half * 2, tall);
     ctx.fillStyle = C.heat;
     // (what climbs in it: slow and round out of one hole, long and fast in a chimney)
@@ -114,7 +114,8 @@ function smoke(ctx: G, kind: Smoke['kind'] | 'ring', k: number): void {
   ctx.strokeStyle = '#f1f0ea'; ctx.lineWidth = 15 * k; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.beginPath();
   if (kind === 'sausage') { ctx.lineWidth = 24 * k; ctx.moveTo(-34 * k, 6 * k); ctx.quadraticCurveTo(0, -12 * k, 34 * k, 6 * k); } else if (kind === 'square') ctx.rect(-32 * k, -24 * k, 64 * k, 48 * k);
   else if (kind === 'egg') { ctx.moveTo(-36 * k, 6 * k); ctx.bezierCurveTo(-40 * k, -34 * k, 12 * k, -34 * k, 36 * k, -6 * k); ctx.bezierCurveTo(44 * k, 22 * k, -26 * k, 34 * k, -36 * k, 6 * k); } else ctx.ellipse(0, 0, 58 * k, 22 * k, 0, 0, Math.PI * 2);
-  ctx.stroke();
+  // (a dark edge under it: the last ones float over the pale sky)
+  const w = ctx.lineWidth, light = ctx.strokeStyle; ctx.lineWidth = w + 7; ctx.strokeStyle = '#80808b'; ctx.stroke(); ctx.lineWidth = w; ctx.strokeStyle = light; ctx.stroke();
 }
 export function drawSmoke(ctx: G, all: readonly Smoke[], t: number): void {
   for (const q of all) { const u = q.t / 4; ctx.save(); ctx.globalAlpha *= 0.85 * Math.min(1, u * 5, (1 - u) * 3); ctx.translate(q.x + 8 * Math.sin(t * 1.3), q.y + 170 * u); ctx.rotate(0.08 * Math.sin(t * 1.7)); smoke(ctx, q.kind, 0.85 + 0.25 * u); ctx.restore(); }
