@@ -139,3 +139,27 @@ W8-PITCH-1 found her invisible there. A toy's page leaves out nearly every pictu
 The build now prints the pictures a toy's own files ask for and that are not on its page. The first time it ran it named some for three other toys: wall (carve, court, cross, dig), way (house), golem (hall-side-a, hall-side-b, golem, golem-room). Whether those are meant to be seen there, their builders know.
 
 **Easy against Normal by real touches, upright, thumbs 0.2 s late, same seed:** 345 and 160 s, 299 and 237 s, 195 and 262 s. All in bed each time. Easy was longer in two of three; the count says it should be shorter. Not explained yet.
+
+## 12-24, 8:11 PM: the finding out, after READ-1's cold play on Easy (5518b8bb4c1b8bb11827aca9cbb5dd11b805fe55)
+
+**Not proved, first**
+- Nobody has played this build cold. The hands below know the rules; what a new player needs to find out, only a new player shows.
+- Whole level, a hand that knows it: 92 / 94 s, under two minutes. A little late it is 145 / 124 s.
+- In the crown a hand that runs after her where it sees her, Normal, 0.2 s late, still went over 20 s without one over in 6 of 24 games (the longest 30 s).
+
+1. **The bird.** Three bumps that send her up will do: down again she looks up at the nest, yawns, and is over, within 3.5 s of the third. The friends' harpy, who has no nest, yawns and goes over by herself after three. Once the nest has her eye a bump is nothing to her.
+2. **A full bed.** At the first push toward it, long before she is there, who is in it pulls the leaf over its head, and the free doors glow once: on her storey; else on the next one down that has any.
+3. **The ledge.** Taken away, there was nowhere to bump the upper right one from (first tree 18 to 33 s), so it leads up now: the upper gap is wider than the lower, and he gets up from both sides. The FIRST tree had the same ledge; cured too. A test, by the engine: from every bough of the level he gets up, or there is a bed at its end. The middle tree's lower right one has a bed and no way up: left as it is.
+4. **Easy's sleepers** lie 13 s (10 before), and two friends have 6 s left at the least once the second lies (3).
+5. **One who comes down on the ground on her back:** the low door glows as she lands.
+6. **The menu:** 2f8341734.
+
+| whole level, 24 starts each, Normal / Easy | middle | longest |
+|---|---|---|
+| steady | 92 / 94 s | 100 / 103 s |
+| thumbs 0.2 s late | 145 / 124 s | 172 / 157 s |
+| thumbs 0.3 s late (a warning only; 48 starts) | 156 and 161 / 138 and 141 s | 216 / 186 s |
+
+All 192 ended. The hand had to learn the wider gap too (it climbed through the middle of any gap, and no edge was in reach there: 262 s in the crown till it did), so these are not quite the same hand as before.
+Real touches, 0.2 s late: Easy 166 s sideways, 196 and 108 s upright (195 to 345 s earlier tonight, upright); Normal 181 s.
+Tests: 55 of the tree and the nest, 8 beside them, 0 fail. Seen on the built page, both ways up (finding-out.jpg).
