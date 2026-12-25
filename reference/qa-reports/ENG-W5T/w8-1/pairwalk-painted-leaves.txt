@@ -1,8 +1,8 @@
 b43 4-3 upright {"frames":2106,"W":21000,"H":2000,"tall":false,"canvas":[780,1688]}
 sun 8-82 upright {"frames":1005,"W":10542,"H":5600,"tall":false,"canvas":[780,1688]}
-upright b43 4-3 x1: middle 18.1 p95 32.7 worst 62.8 ms (2112 frames, every one drawn at 780x1688@q0) | over 33.4: 97 | over 50: 5 | over 85: 0 | to b43: 1.000x middle, 1.000x p95
-upright sun 8-82 x1: middle 12.5 p95 19.2 worst 31.7 ms (2112 frames, every one drawn at 780x1688@q0) | over 33.4: 0 | over 50: 0 | over 85: 0 | to b43: 0.691x middle, 0.587x p95
+upright b43 4-3 x1: middle 23.1 p95 42.4 worst 99 ms (2112 frames, every one drawn at 780x1688@q0) | over 33.4: 313 | over 50: 15 | over 85: 1 at x13738,y820 99 | to b43: 1.000x middle, 1.000x p95
+upright sun 8-82 x1: middle 15 p95 22.8 worst 30.2 ms (2112 frames, every one drawn at 780x1688@q0) | over 33.4: 0 | over 50: 0 | over 85: 0 | to b43: 0.649x middle, 0.538x p95
 b43 4-3 sideways {"frames":2106,"W":21000,"H":2000,"tall":false,"canvas":[1688,780]}
 sun 8-82 sideways {"frames":1005,"W":10542,"H":5600,"tall":false,"canvas":[1688,780]}
-sideways b43 4-3 x1: middle 22.9 p95 37.9 worst 69.3 ms (2112 frames, every one drawn at 1688x780@q0) | over 33.4: 205 | over 50: 23 | over 85: 0 | to b43: 1.000x middle, 1.000x p95
-sideways sun 8-82 x1: middle 12.2 p95 18.4 worst 27.1 ms (2112 frames, every one drawn at 1688x780@q0) | over 33.4: 0 | over 50: 0 | over 85: 0 | to b43: 0.533x middle, 0.485x p95
+sideways b43 4-3 x1: middle 27 p95 46.8 worst 73.9 ms (2112 frames, every one drawn at 1688x780@q0) | over 33.4: 640 | over 50: 40 | over 85: 0 | to b43: 1.000x middle, 1.000x p95
+sideways sun 8-82 x1: middle 14.6 p95 21.7 worst 34.3 ms (2112 frames, every one drawn at 1688x780@q0) | over 33.4: 1 | over 50: 0 | over 85: 0 | to b43: 0.541x middle, 0.464x p95

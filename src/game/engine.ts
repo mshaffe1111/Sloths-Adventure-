@@ -13838,6 +13838,7 @@ export class GameEngine {
    * through his new land-and-recover frames. Now 54 at most, the side puffs 30.)
    */
   private spawnJumpDust(x: number, y: number, speed = 0) {
+    if (this.pieces.some((q) => q.dustless?.(x, y))) return;
     const k = Math.max(0, Math.min(1, speed / PHYS.maxFall));
     const life = 0.36 + 0.2 * k;
     this.emit({ x, y: y + 2, vx: 0, vy: -8, color: '', size: 32 + 22 * k, life, maxLife: life, type: 'puff' });

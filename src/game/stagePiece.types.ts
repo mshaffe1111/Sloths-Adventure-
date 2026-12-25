@@ -267,6 +267,8 @@ export interface StagePiece {
   stops?(): boolean;
   /** (ENG-W5T) its level has a light and an air of its own: none of the world's hanging leaves, drifting lights, haze and edge shade is laid over it (scenery.ts renderOverlay) */
   readonly ownAir?: boolean;
+  /** (ENG-W5T) what stands under his feet here throws up no dust: a leaf (engine.ts spawnJumpDust) */
+  dustless?(x: number, y: number): boolean;
   /** (ENG-W5T) the hour turns when this piece says, not at a place: to the painting `set`, `k` of the way (0..1), once `near` is true so far that its strips are to be fetched. Null: not this piece's */
   hourBy?(): { set: string; k: number; near: boolean } | null;
   /** one fixed step (dt s) */

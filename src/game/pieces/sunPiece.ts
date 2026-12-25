@@ -82,6 +82,8 @@ export class SunPiece implements StagePiece {
     if (this.fades && (this.fades.t += dt) > 0.6) this.fades = null;
     this.stood = on;
     this.floors();
+    // (on a leaf his shadow is this piece's, and keeps to the leaf)
+    if (this.paint) p.noShadow = on >= 0 || undefined;
     this.dim += ((S.lights(p.x, p.y - 30) && !(E && this.up_ > 0.35) ? 0 : 1) - this.dim) * Math.min(1, dt * 7);
     // under the lowest thing between his last tree and the next: gone
     const from = trees[S.tree], to = trees[S.tree + 1] ?? from;
@@ -134,6 +136,8 @@ export class SunPiece implements StagePiece {
         if (!this.paint && l.row.petal && !this.has.has(i) && l.is !== 'shut') { ctx.fillStyle = '#e8568a'; ctx.beginPath(); ctx.ellipse(0, -46 + Math.sin(host.t * 3 + i) * 4, 13, 9, 0.5, 0, 7); ctx.fill(); ctx.stroke(); }
         ctx.restore();
       });
+      const him = host.player, under = this.paint && him.noShadow && him.grounded ? S.leaves[this.stood]?.row : undefined;
+      if (under) { const r = 25, half = (under.w ?? SUN.wide) / 2 - r - 6, x = Math.max(under.x - half, Math.min(under.x + half, him.x)); ctx.fillStyle = 'rgba(74, 34, 20, 0.34)'; ctx.beginPath(); ctx.ellipse(x, him.y + 2, r, 5.5, 0, 0, Math.PI * 2); ctx.fill(); }
       if (this.paint) S.leaves.forEach((l, i) => { if (l.row.petal && !this.has.has(i) && l.is !== 'shut') this.drawPetal(ctx, host, i, l.row.x, l.row.y - 46); });
       S.row.air?.forEach((q, i) => { if (this.has.has(1000 + i)) return; const x = q.x + Math.sin(host.t * 1.6) * 5; if (this.paint) { this.drawPetal(ctx, host, i, x, q.y); return; } ctx.save(); ctx.strokeStyle = '#4a4a55'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(q.x, q.y - 70); ctx.quadraticCurveTo(q.x, q.y - 30, x, q.y - 8); ctx.stroke(); ctx.fillStyle = '#e8568a'; ctx.strokeStyle = '#26262b'; ctx.beginPath(); ctx.ellipse(x, q.y, 13, 9, 0.5, 0, 7); ctx.fill(); ctx.stroke(); ctx.restore(); });
       return;
@@ -158,6 +162,7 @@ export class SunPiece implements StagePiece {
   /** how dark it is where he is, eased (0..1): so bright is the last light round him */
   private dim = 0;
   hourBy(): { set: string; k: number; near: boolean } | null { return this.paint && this.sun.row.last ? { set: NIGHT.set, k: this.night, near: this.sun.tree >= this.sun.row.trees.length - 1 - NIGHT.ahead } : null; }
+  dustless(x: number, y: number): boolean { return this.sun.row.leaves.some((l) => Math.abs(x - l.x) < (l.w ?? SUN.wide) / 2 + 24 && Math.abs(y - l.y) < 24); }
   get ownAir(): boolean { return !!this.paint; }
   /** the petal every level has */
   private drawPetal(ctx: CanvasRenderingContext2D, host: PieceHost, i: number, x: number, y: number): void { drawCollectible(ctx, Object.assign(this.shown, { x, y, bobPhase: i }), host.t, this.paint!.worldIndex, this.paint!.miniIndex); }

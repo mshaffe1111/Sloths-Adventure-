@@ -1,6 +1,6 @@
 /**
  * 8-1'S PAINTED TOY PLAYED THROUGH BY TOUCH, on the real page, in its own time, from the first bough to the feather (ENG-W5T): npx vite --port 5301 --host 127.0.0.1, then
- *   node tools/inspect/sunTouch.mjs <out dir> <upright|sideways> [style: read] [react: 9] [seed: 1]
+ *   node tools/inspect/sunTouch.mjs <out dir> <upright|sideways> [style: read] [react: 9] [seed: 1]          ALL=1: a picture of everything that happens on the way too
  * Two thumbs on the glass (touch events on the game's own touch surface): one steers, one flicks up to jump and holds. SunHand decides, from what is on the screen, nobody is ever put anywhere.
  * It takes a picture at each thing that happens at the end, and prints when each thing of the way was, the falls, the time, and how the night stood when the star came.
  */
@@ -38,7 +38,7 @@ for (;;) {
   const T = await p.evaluate(() => ({ n: window.__T.marks.length, marks: window.__T.marks, done: window.__T.done, t: window.__T.t, last: window.__eng().pieces.find((q) => q.kind === 'sun').sun.last?.stood ?? 0, glass: window.__T.glass }));
   if (!T.glass) { console.log('no glass'); bad++; break; }
   if (T.last > 0.2 && !late) { late = 1; await snap('in-the-last-sun'); }
-  while (seen < T.n) { const q = T.marks[seen++]; if (END.has(q.what)) await snap(q.what); }
+  while (seen < T.n) { const q = T.marks[seen++]; if (END.has(q.what) || (process.env.ALL && q.what !== 'petal')) await snap(q.what); }
   if (T.done) { await snap('the-feather'); break; } if (Date.now() - t0 > 280000) { console.log('OUT OF TIME'); bad++; await snap('late'); break; }
   await p.waitForTimeout(60);
 }
