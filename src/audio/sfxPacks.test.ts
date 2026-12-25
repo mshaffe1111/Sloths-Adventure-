@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import type { AudioCore } from './core.ts';
 import { hitArg, MATERIALS } from './combat.ts';
-import { holdLine } from './line.ts';
+import { holdLine, lineAhead, musicTurn } from './line.ts';
 import { playRec, recBank, recFor } from './sfxRec.ts';
 
 // (the loader's list of files is the bundler's: import.meta.glob; here it has none, and the pack is given to it)
@@ -38,8 +38,10 @@ test('the rest: not while a level opens, stopped by one that does and asked for 
   const head = new TextEncoder().encode(JSON.stringify([['rock_0.mp3', 3], ['rock_1.mp3', 4]])), bytes = new Uint8Array(4 + head.length + 7); new DataView(bytes.buffer).setUint32(0, head.length, true); bytes.set(head, 4);
   const asked: Array<{ cut: boolean; come: () => void }> = [], get = (_u: string, s?: AbortSignal) => new Promise<ArrayBuffer>((yes, no) => { const a = { cut: false, come: () => yes(bytes.buffer) }; asked.push(a); s?.addEventListener('abort', () => { a.cut = true; no(new Error('cut')); }); });
   recBank.delete('rock');
-  let go = holdLine(); void loadRest(core, get, 'rest.mp3', 5, 1); await sleep(20);
-  assert.equal(asked.length, 0, 'a level opens: its pictures first'); go(); await sleep(20); assert.equal(asked.length, 1, 'he stands: now');
+  // (on the title the next level's files go before it; then he taps)
+  lineAhead(true); void loadRest(core, get, 'rest.mp3', 5, 1); await sleep(20); assert.equal(asked.length, 0);
+  let go = holdLine(), tune = 0; lineAhead(false); void musicTurn().then(() => { tune++; }); await sleep(320);
+  assert.equal(asked.length, 0, 'a level opens: its pictures first'); go(); await sleep(5); assert.equal(asked.length, 1, 'he stands: now, in that moment'); await sleep(90); assert.equal(tune, 0, 'and before the music');
   go = holdLine(); await sleep(5); assert.ok(asked[0].cut, 'the next one opens: it stops'); go(); await sleep(20); assert.equal(asked.length, 2, 'and is asked for again');
   assert.equal(playRec(core, { fx: 'rock' }), false); asked[1].come(); await sleep(20);
   assert.deepEqual(started, [], 'what he did before it was in is not heard now');

@@ -3,7 +3,7 @@
  * tools/audio/sfxv1/pack.py, which says who is in which: [4-byte header length][JSON [[<effect>_<n>.mp3, bytes], ...]][the mp3s].
  *   takes-his.mp3    what Pokey does himself in a level's first ten seconds: fetched and decoded as soon as the audio is unlocked, the frequent moves first, so the first
  *                    jump already has its sound (270 separate files took 11 s to arrive)
- *   takes-rest.mp3   everything else, once nobody needs the line (line.ts): a level that opens stops it, and it is asked for again when he stands
+ *   takes-rest.mp3   everything else, once nobody needs the line (line.ts), before the music: a level that opens stops it, and it is asked for again when he stands
  * An effect that is not in yet is silent, and never comes late: playRec (sfxRec.ts) plays now or not at all. The world beds (bed<world>_0.mp3, 20 s each) are separate
  * files, fetched only when that world's ambience starts (loadBed).
  *
@@ -12,7 +12,7 @@
  */
 import type { AudioCore } from './core.ts';
 import { bytesOf, onceUntilFailed } from './assetFetch.ts';
-import { dropWhenHeld, lineFree, lineIdle } from './line.ts';
+import { dropWhenHeld, goesFirst, lineAhead, lineFree } from './line.ts';
 import { recBank } from './sfxRec.ts';
 
 const files = import.meta.glob('../assets/sfxrec/*.mp3', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
@@ -80,10 +80,13 @@ async function loadHis(core: AudioCore): Promise<void> {
 /** the rest, when the line is nobody's; stopped by a level that opens, and by a line that fails, it is asked for again (`tries` for the failures) */
 export async function loadRest(core: AudioCore, get = bytesOf, url = pack('takes-rest'), tries = 5, wait = 4000): Promise<void> {
   while (url && tries > 0) {
+    // (woken by the line itself, in the moment it is let go: looking in now and then, it came after the music. The next level's files, fetched ahead on the title, go before it)
     await lineFree();
-    await lineIdle();
+    if (lineAhead()) { await new Promise((r) => setTimeout(r, 300)); continue; }
     const stop = new AbortController(), isIn = dropWhenHeld(() => stop.abort());
-    const bytes = await get(url, stop.signal).catch(() => null);
+    const job = get(url, stop.signal);
+    goesFirst(job);
+    const bytes = await job.catch(() => null);
     isIn();
     if (bytes) return decodeAll(core, unpack(bytes));
     if (!stop.signal.aborted) { tries--; await new Promise((r) => setTimeout(r, wait)); }
