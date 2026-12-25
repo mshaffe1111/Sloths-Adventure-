@@ -41,6 +41,7 @@ Only 7-10 is made new. STILL OLD punch fights from October, live and winnable: 1
 2. DIRECT-68's find: `partSheet.ts` cut a part out of its picture before the picture was in and kept the blank for the whole stage. World 7's stone pieces use the same file: LOOK WHETHER THE LIVE GAME HAS IT, cure in the next release. New rule for builders: a level is looked at in the game itself, not only on its toy page.
 3. 8-3: the thumb that flicks quite at random is lost at monkey 20 again and again (CHECKED: 9 and 6 times in 150 s; before the cure 8 and 9). CURE IN (REPORTED 6:20 PM): 4f20c38256686d735eceeb2fdd95bc17b9a2a775, 109e2b66f plus one commit, `--toy w83p`: build, play by touch with a random thumb both ways up, then his page.
 4. 8-5's opening is not good enough (CHECKED, told Matt): upright a black empty sky over a straight strip of leaves, the lamp's light a hard triangle with plain white dots. ENG-W5F with ART-W6.
+4b. 8-4's page: 033f0b84afff42de9fe85edb17c6630536f07ec5 `--toy w84level`, its six test parts green (REPORTED 6:47 PM): build, play, his page. 8-5's page hash passed its 8,372 tests (REPORTED 6:43 PM); ask him if the lights are too easy. 8-2: about 670 test files never run on its branch, so its join comes after that run.
 5. SCOUT-W7 cold: 9-2, 9-6, 9-1, then 9-4 and 9-8's three changes. Pages for 9-8, 9-1, 9-4 after that.
 
 ## THE LEAD'S RULINGS, to send when the lanes start
