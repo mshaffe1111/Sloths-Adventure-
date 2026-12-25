@@ -200,8 +200,8 @@ export const STAGE_PLAN: Record<number, StageSpec[]> = {
     S('vine_runner', 'Next Branch', 'Next branch, then the one after.'),
     S('sprint', 'Glide by Moonlight', 'Glide from tree to tree by moonlight.'),
     S('ascent', 'The Tallest Tree', 'Climb the tallest tree to see the way ahead.'),
-    // (8-8 is a direct level, direct/level88.ts: three trees put to bed, and it ends by itself when he sleeps)
-    { ...S('sprint', 'Light Sleepers', 'The whole tree is up. Put them all to bed.'), travel: 'stay', end: 'put the whole tree to\u00a0bed' },
+    // (8-8 is a direct level, direct/level88.ts: three trees put to bed, and it ends by itself when he sleeps; its third star is for the petals that hop out of the beds)
+    { ...S('stealth', 'Light Sleepers', 'The whole tree is up. Put them all to bed.'), untimed: true, travel: 'stay', end: 'put the whole tree to\u00a0bed' },
     S('gauntlet', "Monarch's Wood", "Fight through the Monarch's wood and reach the shrine."),
   ],
   9: [

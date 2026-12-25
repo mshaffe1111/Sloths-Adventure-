@@ -15,6 +15,7 @@ import { NEST } from '../cradle.ts';
 import { boughY, HIS, NightTree, sideAt, topOf, TREE, treeSlabs, type NightTreeRow, type TreeEvent, type TreeHold } from '../nightTree.ts';
 import { drawNightTree, drawSly, drawTreeFront } from '../nightTreeArt.ts';
 import { oneScreenView } from '../oneScreen.ts';
+import { TIP } from '../tiptoe.ts';
 import { paintNightTree, paintSly, warmTreePaint } from '../nightTreePaint.ts';
 import { warmSleepingPokey } from '../sleepingPokey.ts';
 import { drawCollectible } from '../vectorArt.ts';
@@ -66,9 +67,12 @@ export class NightTreePiece implements StagePiece {
 
   constructor(laid: NightTreeLaid, private readonly easy: boolean, private readonly things: readonly Collectible[] = []) { this.laid = laid; let n = 0; for (let q: NightTreeLaid | undefined = laid; q; q = q.next) n += q.row.beasts.length; this.all = n; this.plant(laid);
     // (what lies in the tree is drawn by the tree, over its paint: its petals, and the fern with the album)
-    this.ferns = things.filter((q) => q.type === 'find'); for (const q of [...this.ferns, ...things.filter((c) => c.type === 'flower' && c.arc)]) q.own = true;
+    this.falls = things.filter((c) => c.type === 'flower' && c.arc);
+    this.ferns = things.filter((q) => q.type === 'find'); for (const q of [...this.ferns, ...this.falls]) q.own = true;
   }
-  private readonly ferns: readonly Collectible[];
+  private readonly ferns: readonly Collectible[]; private readonly falls: readonly Collectible[];
+  /** THE THIRD STAR (StagePiece.star; the level has no clock): he has picked up what hops out of the beds, all but one at the most. The end card shows him the count; and slow thumbs can do it */
+  get star(): boolean { return this.falls.filter((q) => q.collected).length >= this.falls.length - 1; }
   /** THE THREE DOORS between two trees: while he carries the little one up */
   doors: TiptoePiece | null = null;
   /** this is the tree now */
@@ -201,11 +205,13 @@ export class NightTreePiece implements StagePiece {
     }
   }
   /** WITH EVERY ONE IN BED THE MUSIC GETS THINNER (the lead, 12-25); and when the last of them sleeps, only the lullaby. (A tree that begins again has the whole music) */
-  music() { if (this.laid.row.again) return null; const n = this.behind + this.tree.beasts.filter((b) => b.mode === 'bed').length; return { full: 1 - n / this.all, lullaby: !this.laid.next && !this.doors && this.tree.calm > 0 }; }
+  music() { if (this.laid.row.again) return null; return { full: 1 - this.asleep / this.all, lullaby: !this.laid.next && !this.doors && this.tree.calm > 0 }; }
   /** the bar at the top: how many of them all are in bed */
-  far(): number { return (this.behind + this.tree.beasts.filter((b) => b.mode === 'bed').length) / this.all; }
+  far(): number { return this.asleep / this.all; }
+  /** in bed so far, in this tree and the ones behind him (by the three doors: all of the tree he comes from) */
+  private get asleep(): number { return this.behind + this.tree.beasts.filter((b) => this.doors || b.mode === 'bed').length; }
   /** every one that is up, on whatever bough: the bar at the top hung over the top one, the view sideways */
-  mustSee(out: Array<{ x0: number; y0: number; x1: number; y1: number }>) { if (this.doors) return; for (const b of this.tree.beasts) if (b.mode === 'stroll' || b.mode === 'over') out.push({ x0: b.x - 34, y0: b.y - 62, x1: b.x + 34, y1: b.y }); }
+  mustSee(out: Array<{ x0: number; y0: number; x1: number; y1: number }>) { if (this.doors) { const t = this.doors.run, y = t.row.y - (t.row.doors.length - 1) * TIP.storey; for (const x of [t.doorX(t.row.doors.length - 1), t.nestX]) out.push({ x0: x - 48, y0: y - 160, x1: x + 48, y1: y - 20 }); return; } for (const b of this.tree.beasts) if (b.mode === 'stroll' || b.mode === 'over') out.push({ x0: b.x - 34, y0: b.y - 62, x1: b.x + 34, y1: b.y }); }
   /** the babies' nest: her card is never laid over it */
   guideWants(out: Array<{ x0: number; y0: number; x1: number; y1: number }>) { const r = this.tree.r, n = r.nest; if (!this.doors && n) { const x = r.x + n.x, y = boughY(r, n.up); out.push({ x0: x - 44, y0: y - 100, x1: x + 44, y1: y + 10 }); } }
   /** she sits over his bed */
