@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import './headlessDom.ts';
 import { KIT_FRAMES } from './kitAtlasData.ts';
-import { LENGTHS, SLAB_TALL, lengthFor } from './shortSlab.ts';
+import { LENGTHS, SLAB_TALL, lengthFor, slabsIn } from './shortSlab.ts';
 import { generateAllLevels } from './worldsData.ts';
 import { generateStage } from './stageGenerator.ts';
 
@@ -24,4 +24,10 @@ test('every short ledge of World 7\'s levels has its length, on both settings', 
   for (const l of generateAllLevels().filter((q) => q.worldIndex === 7)) for (const s of ['normal', 'easy'] as const)
     for (const p of generateStage({ ...l, unlocked: true }, s).platforms) if (p.height < 50 && !p.art && !p.stone && p.width >= 40 && p.width / K < WHOLE * 0.95) { n++; assert.ok(lengthFor(p.width / K, WHOLE), `${l.id} ${s}: ${p.width} px`); }
   assert.ok(n > 100, `${n} of them`);
+});
+
+test('a long ledge is several slabs end to end, each near the length it is painted; one up to a third longer is one', () => {
+  const one = (54 * WHOLE) / TALL;
+  for (let w = 340; w < 4000; w += 3) { const n = slabsIn(w, one), pull = w / n / one; assert.ok(n === 1 ? pull <= 1.33 : pull > 0.66 && pull < 1.26, `${w} px in ${n}: ${pull.toFixed(2)}`); }
+  assert.deepEqual([420, 520, 960, 1500].map((w) => slabsIn(w, one)), [1, 2, 3, 5]);
 });
