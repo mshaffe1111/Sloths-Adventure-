@@ -3,7 +3,7 @@ Against `w9-picks.md` at 6653667f7. I read the four pitches first, then yours. *
 
 ## Three that can't work as written
 **1. 9-5: a boulder that goes his way undoes him for good. CHECKED** (`w9-hard-read/steps.py`: every order of hops on four walls of 6 to 10 steps). If it flips each step he flipped, two hops later, **he never has more than TWO black at once.** And it can never reach "the step out of his reach": it only goes where he went. *(My mistake too: I said it shares a piece with 9-8. It doesn't.)*
-> **Instead:** it HUNTS: always the step nearest to him, one hop for every two of his. **And he may jump on it from the first time he meets it,** not only at the end: black, and still, for three of his hops. With that all four walls can be done (6 to 12 hops). Without the jump most can't. With one hop for each of his, half can't.
+> **Instead:** it HUNTS: always the step nearest to him, one hop for every two of his. **And he may jump on it from the first time he meets it,** not only at the end: black, and still, for three of his hops. With that all four walls can be done (5 to 12 hops at best, whichever way it colors). Without the jump most can't. With one hop for each of his, half can't.
 
 So 9-5 waits for nobody, and the danger is a real opponent. *(The model has one start and one tie rule; any wall that is laid has to be run through it.)*
 
