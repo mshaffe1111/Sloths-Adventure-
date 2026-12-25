@@ -6,6 +6,7 @@ import { drawPaintedButterfly } from '../../game/butterflySprites.ts';
 import { drawPlantAt, plantsPainted } from '../../game/plantSprites.ts';
 import { frameAt, sharedMoments, timeline, type Cast, type ClipFrame, type Segment } from './clipPlayer.ts';
 import { MEECA_CAST, PAIR_LAUGH, POKEY_CAST } from './titleCast.ts';
+import { drawMeecaUnder, letMeecaUnderGo, wantMeecaUnder } from './meecaUnder.ts';
 
 /**
  * The living title scene (Matt, 2026-10-28: "a highly polished start screen"): one canvas, drawn at the game's own 30 frames a second.
@@ -277,6 +278,7 @@ export function letTitleGo(): void {
   }
   if (pairPic && 'close' in pairPic) pairPic.close();
   pairPic = undefined;
+  letMeecaUnderGo(); // [ENG-W6MUD]
 }
 /** the worlds the title shows, in turn: it always opens on the first */
 export const TITLE_WORLDS = [1, 2, 4, 6, 3, 8, 5, 7, 9, 10];
@@ -399,6 +401,7 @@ function loadCasts() {
   if (!meeca) meeca = liveCast(MEECA_CAST, 5);
   ensure(pokey, POKEY_CAST.idle);
   ensure(meeca, MEECA_CAST.idle);
+  wantMeecaUnder(); // [ENG-W6MUD]
 }
 /** the frame to draw at time t (the idle's, while a moment's sheet is still on its way); fetches what comes next, lets go of the rest */
 function castFrame(live: LiveCast, t: number): { pic: Pic; f: ClipFrame } | null {
@@ -828,6 +831,7 @@ export const TitleScene = React.forwardRef<
           const lc = lightCv.getContext('2d')!;
           lc.globalCompositeOperation = 'source-over';
           lc.clearRect(0, 0, lightCv.width, lightCv.height);
+          drawMeecaUnder(lc, f); // [ENG-W6MUD]
           lc.drawImage(pic, f.x, f.y, f.w, f.h, 0, 0, f.w, f.h);
           lc.globalCompositeOperation = 'source-atop';
           const gr = lc.createLinearGradient(0, fy - POKEY_CAST.height, 0, fy);
