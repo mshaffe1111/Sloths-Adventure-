@@ -129,7 +129,7 @@ hang: { t: number; off: number; /** since anybody was called, or ran */ quiet: n
     const R = this.row.rest, Q = this.rested, W = WOOD.rest; if (!R) return; const here = him.grounded && him.x > R.x0 && him.x < R.x1 && !this.up(him.y);
     if (here && !Q.been) { Q.been = true; this.nest = R.x; const seats: number[] = []; for (const k of [...this.kids].sort((a, b) => +a.light - +b.light)) if ((k.mode === 'sits' || k.mode === 'comes') && !k.asleep && k.seen >= WOOD.word.meets && Math.abs(k.x - R.x) < 1200) { k.to = R.x + WOOD.kid.gap * this.seat(k.x < R.x ? -1 : 1, seats); k.mode = 'comes'; k.t = 0; } out.push({ what: 'gathers', who: -1, x: R.x, y: him.y }); }
     if (!here || Math.abs(him.x - Q.x) > 1) { Q.still = 0; for (const k of this.kids) k.lean = false; } else Q.still += dt; Q.x = him.x; if (Q.still < W.still) return;
-    const row = this.kids.filter((k) => (k.mode === 'sits' || k.mode === 'comes') && Math.abs(k.x - him.x) < 260).sort((a, b) => Math.abs(a.x - him.x) - Math.abs(b.x - him.x)), on = { left: 0, right: 0 };
+    const row = this.kids.filter((k) => !k.asleep /* (who sleeps on the pillow behind it stays there) */ && (k.mode === 'sits' || k.mode === 'comes') && Math.abs(k.x - him.x) < 260).sort((a, b) => Math.abs(a.x - him.x) - Math.abs(b.x - him.x)), on = { left: 0, right: 0 };
     row.forEach((k, n) => { const s = k.x < him.x ? 'left' : 'right', to = him.x + (s === 'left' ? -1 : 1) * (27 + 25 * on[s]++); if (k.lean || Q.still < W.still + W.each * n) return; if (Math.abs(k.x - to) < 4) { k.lean = true; k.face = s === 'left' ? 1 : -1; } else { k.to = to; k.mode = 'comes'; } });
     if (Q.said < TRUE.length && Q.still > W.says[Q.said]) { this.words.push({ x: him.x, y: him.y, t: 0, dot: true, far: 0, text: TRUE[Q.said++], along: true, stays: W.stays }); out.push({ what: 'mumbles', who: -1, x: him.x, y: him.y }); }
   }
@@ -215,7 +215,7 @@ hang: { t: number; off: number; /** since anybody was called, or ran */ quiet: n
     // (his own step is too soft: she goes flat, and says whose it must be; every time he steps on her)
     const on = him.grounded && Math.abs(him.x - k.x) < P.bump && Math.abs(him.y - k.y) < 40; if (!k.trod && on && k.off) { k.soft = P.soft; out.push({ what: 'trodden', who: i, x: k.x, y: k.y }); } k.off = !on;
     if (!k.trod || k.since < P.says) return; k.flat += dt; if (k.flat < P.oof) return;
-    const ran = this.kids.some((q) => q !== k && !far(q)); k.asleep = false; k.starts = 0.7; k.t = 0; out.push({ what: 'wakes', who: i, x: k.x, y: k.y });
+    const ran = this.kids.some((q) => q !== k && !far(q)); k.asleep = false; k.starts = 0.7; k.soft = 0; k.t = 0; out.push({ what: 'wakes', who: i, x: k.x, y: k.y });
     if (ran) { k.mode = 'comes'; k.to = B && k.x < B.hole[1] ? B.hole[1] + 68 + WOOD.kid.gap : this.nest + (k.x < this.nest ? -1 : 1) * WOOD.kid.gap * 2; }
   }
   private walk(k: Kid, i: number, dt: number, platforms: readonly Platform[], out: WoodEvent[]) {
