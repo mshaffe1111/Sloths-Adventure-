@@ -1,17 +1,17 @@
-# World 8, played by W8-PITCH-2 (12-24)
+# World 8, played by W8-PITCH-2 (12-24 and 12-25)
 
 The player on the sofa: gray toys, played by real touches from a script. Not a phone, not a real thumb, no sound heard.
 **A yes counts only for its hash.** Where it says "by hand", Pokey was set down there and not played there.
 
 | Level | Hash | Word | Still open |
 |---|---|---|---|
-| 8-2 the dream | a21a376d1 (t-direct-65) | YES | the first fruit (6765) is no choice, the tapir always takes it; leading it past a fruit worked once; Easy played sideways |
+| 8-2 "Night Blooms", the whole level, gray | 5c6d893e3 (t-direct-65) | YES | the bed at x 13125: thrown while he runs, he drops into the gap; the tree has one pair of turns too many; the door cuts the last joke short; Easy played upright only |
 | 8-4 the lights | 3a2fd39d9 (t-direct-68) | YES | the last picture is empty for about 3 s upright: it goes straight to the bed while the road stays low; Easy not played |
-| 8-6 the flight | 44a371fdd (t-eng-swim) | YES | long for a slow hand (about 5 min, some 40 lost): air sooner in the second half, and Easy its own; "With the way on and off" not played on this hash |
+| 8-6 the flight, painted | 3163eb0d8 (t-eng-swim) | YES (last valleys only; whole flights on a6e13ae6e) | sideways the deep valleys' floor comes into the picture late; the peek after a light bump never seen |
 | 8-7 the tree | 10b4ee2a1 | YES | the ground (2d58c4046) not yet, the bridge as a door (1784c40dc) left out, the joined version never played |
 | 8-9 the wood | 87ae2d567 | YES (sideways, Easy) | the first tap (7598e3567) went to W8-PITCH-1 |
 
-## 8-6, whole flight, live, Normal
+## 8-6, whole flight, live and Normal unless the row says otherwise
 
 | Hash | Thumb late | Upright | Sideways |
 |---|---|---|---|
@@ -19,6 +19,21 @@ The player on the sofa: gray toys, played by real touches from a script. Not a p
 | 4bc51e8cd | 220 to 380 ms | 183 s, 16 lost | 191 s, 21 lost |
 | 44a371fdd | 100 to 260 ms | 167 s, 6 lost | 146 s, 4 lost |
 | 44a371fdd | 220 to 380 ms | 284 s, 37 lost | 316 s, 42 lost |
+| a6e13ae6e, clock held | 100 to 260 ms | 158 s, 2 lost | 157 s, 1 lost |
+| a6e13ae6e, clock held | 220 to 380 ms | 225 s, 15 lost | 209 s, 10 lost |
+| a6e13ae6e, Easy, held | 100 to 260 ms | 151 s, 0 lost | 141 s, 0 lost |
+| a6e13ae6e, Easy, held | 220 to 380 ms | 168 s, 3 lost | 164 s, 2 lost |
+
+## 8-2, whole level, live, 5c6d893e3
+
+| Hand | Way up | Time | Falls |
+|---|---|---|---|
+| ordinary, Normal | upright | 211 s | 0 |
+| ordinary, Normal | sideways | 218 s | 1 |
+| slow (600 to 1000 ms), Normal | sideways | 276 s | 0, thrown twice |
+| ordinary, Easy | upright | 201 s | 0 |
+
+No fall costs a heart. The one cold play (96b9ee437, upright) took about 417 s, with detours.
 
 ## What I learned about my own hand (look here before you blame the game)
 - A flick must be fast: 70 px in 30 ms. At 60 px in 60 ms the game often counts it only when the finger lifts, and the second hop comes too late.
@@ -28,8 +43,12 @@ The player on the sofa: gray toys, played by real touches from a script. Not a p
 - An open menu swallows the touches at its place.
 - Look at the BUILT page, not only at numbers: in 4bc51e8cd his leaf was invisible, because the toy's picture list did not name its folder, and four whole flights did not notice.
 
+- Several painted pages open at once make live touches arrive 1 to 4 s late: fly one at a time, or hold the clock and say so.
+- Something set down by hand must be moved whole: the tapir's drawing without its solid left Pokey standing on air.
+
 ## The hands: `tools/testlink/hands/`
 They work with `handplay.mjs` (one page per port) and expect to lie in `/tmp/hands`, with `handplay.mjs` beside them. Copied from my workshop after the session; not run again from there.
 - `open3.sh <toy> <port> <out> [--wide]` opens a page built in `/home/user/play-<toy>`; `p.sh <port> <height> "moves"` sends moves; `g2.py` lays pictures side by side.
 - `fly6.py <port> live 40 200 <late ms> <secs>` flies 8-6 (the lateness spreads 80 ms to either side); `dive.py <port> <crest>/<px past the edge>/<px over the bottom>` one valley.
 - `d.py <port> <out> <name> cmds…` plays 8-2 (runs, hops, flowers); `hill4.py <port>` climbs its giant.
+- `fly7.py <port> held|live 40 200 <late ms> <secs>` flies the painted 8-6. `pol.py <port> <out> <secs> <stop x>` plays 8-2 from wherever he stands, one rule per ledge (`rules.py`, fits 5c6d893e3); `hill5.py <port>` then climbs the giant.
