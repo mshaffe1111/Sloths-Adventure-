@@ -22,7 +22,7 @@ export const NEST = {
   /** by itself, for her to look (rad/s); and kept going so long as she sits tired, the first time, the second, the third (s) */
   nod: 0.75, sways: [1, 2, 6],
   /** a bump that sent her up (rad/s) */
-  answers: 1.5, enough: 5,
+  answers: 1.5, enough: 3, /** that last one: down again she looks up, yawns wide, and is over in so long (s) */ soon: 1.5,
   /** shoved so often in quick succession (one is forgotten after `cools` s): "Again!", so long to be read (s) */
   wild: 1.7, cools: 1.6, says: 1.3,
 } as const;

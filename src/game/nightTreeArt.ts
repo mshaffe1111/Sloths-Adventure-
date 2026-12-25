@@ -124,8 +124,8 @@ function snored(c: C, t: NightTree, h: Hollow, i: number, time: number, up: bool
 }
 
 function hollow(c: C, t: NightTree, h: Hollow, i: number, time: number, up = false, room = false) {
-  const m = h.x + h.end * 27, shake = h.knock >= 0 ? Math.sin(h.knock * 60) * 4 * (1 - h.knock / 0.6) : 0, his = t.calm >= 0 && h.full === null, glow = his ? 0.5 + 0.5 * Math.sin(time * 3) : room ? 0.6 + 0.6 * Math.sin(time * 2.6) : 0;
-  c.fillStyle = room ? '#a9b6c9' : h.full === null ? G.rim : G.bark2; mouth(c, h, 7 + glow * 3); c.fill();
+  const m = h.x + h.end * 27, shake = h.knock >= 0 ? Math.sin(h.knock * 60) * 4 * (1 - h.knock / 0.6) : 0, his = t.calm >= 0 && h.full === null, told = Math.min(1, h.glow * 2), glow = told ? 3.2 * told : his ? 0.5 + 0.5 * Math.sin(time * 3) : room ? 0.6 + 0.6 * Math.sin(time * 2.6) : 0;
+  c.fillStyle = told ? '#ffe9b0' : room ? '#a9b6c9' : h.full === null ? G.rim : G.bark2; mouth(c, h, 7 + glow * 3); c.fill();
   c.fillStyle = his ? '#3c3b33' : G.hole; mouth(c, h); c.fill();
   // (a pillow: this is a bed)
   oval(c, m, h.y - 7, 23, 8, h.full === null ? '#5f6270' : G.blanket);
@@ -133,7 +133,7 @@ function hollow(c: C, t: NightTree, h: Hollow, i: number, time: number, up = fal
   if (who >= 0 && h.full === null) { const b = t.beasts[who], u = Math.min(1, (TREE.eyes - b.t) * 6), blink = b.t > 0.35 && b.t < 0.45 ? 0.1 : 1; if (u > 0.2) eyes(c, m, h.y - 40, 19, 7.5, u * blink, -h.end); }
   if (h.full === null || (h.full === HIS && t.r.next)) return;
   const br = Math.sin(time * 1.9 + i * 1.7), f = h.full === HIS ? { body: '#a08a72', pale: '#e8d9c0', dark: '#5c4b3a' } : FUR[t.beasts[h.full].kind], u = Math.min(1, h.t * 5);
-  const deaf = t.deaf(h), me = h.full === HIS ? undefined : t.beasts[h.full], pal = me ? t.beasts[me.twin] : undefined, two = pal?.mode === 'bed' && t.hollows[pal.hollow] === h, hat = me && capOf(t, h.full);
+  const deaf = t.deaf(h) || h.leaf > 0, me = h.full === HIS ? undefined : t.beasts[h.full], pal = me ? t.beasts[me.twin] : undefined, two = pal?.mode === 'bed' && t.hollows[pal.hollow] === h, hat = me && capOf(t, h.full);
   c.save(); c.translate(m + shake, h.y); c.scale(1, 0.4 + 0.6 * u);
   // (her friend behind her, in the same bed)
   if (two) { const q = FUR[pal!.kind], X = h.end * 7, b2 = Math.sin(time * 1.9 + i * 1.7 + 1.6), Y = -58 - b2 * 0.8; oval(c, X, Y + 14, 18, 16, q.body); for (const s of [-1, 1]) oval(c, X + s * 10, Y - 9, 5, 5, q.dark); oval(c, X, Y, 14.5, 12, q.pale); for (const s of [-1, 1]) line(c, [[X + s * 6 - 3.5, Y - 1], [X + s * 6, Y + 1.5], [X + s * 6 + 3.5, Y - 1]], 2.2, G.edge); if (hat) { c.save(); c.scale(h.end, 1); cap(c, X * h.end, Y - 9, 9.5, hat, time * 0.3); c.restore(); } }

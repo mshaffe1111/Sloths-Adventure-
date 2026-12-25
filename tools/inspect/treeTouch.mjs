@@ -32,6 +32,9 @@ for (const [name, W, H] of [['upright', 390, 844], ['sideways', 844, 390]].filte
     await page.waitForTimeout(12);
   }
   const log = await page.evaluate(() => { const o = {}; for (const e of window.__P.log) o[e.what] = (o[e.what] || 0) + 1; return JSON.stringify(o); }), n = await page.evaluate(() => window.__want.n), sec = (Date.now() - t0) / 1000;
+  // (how long each tree took; how many bumps moved nobody; the longest he went without one over)
+  const trees = await page.evaluate(() => { const L = window.__P.log, t0 = L[0]?.t ?? 0, ends = L.filter((e) => e.what === 'his').map((e) => e.t), of = (t) => ends.findIndex((q) => t <= q); const o = ends.map((e, i) => ({ s: Math.round(e - (i ? ends[i - 1] : t0)), idle: 0, long: 0 })); let last = t0; L.forEach((e, i) => { const k = of(e.t); if (k < 0) return; if (e.what === 'bump' && !L.slice(i + 1, i + 4).some((q) => q.t - e.t < 0.05 && ['over', 'cross', 'startled', 'flutter', 'eye', 'woken'].includes(q.what))) o[k].idle++; if (['over', 'copies', 'lulled', 'his'].includes(e.what)) { o[k].long = Math.max(o[k].long, Math.round(e.t - last)); last = e.t; } }); return o.map((q) => `${q.s} s (${q.idle} bumps at nobody, ${q.long} s the longest without one over)`).join(' + '); });
+  console.log(`      trees: ${trees}`);
   if (!done) console.log(`${name}, his last minute:\n  ` + (await page.evaluate(() => window.__W.slice(-60).filter((_, i) => i % 4 === 0))).join('\n  '));
   await page.waitForTimeout(600); await page.screenshot({ path: `${out}/${name}-${what}-${react}-end.png` });
   if (!done || errors.length) bad++;

@@ -18,7 +18,7 @@ export class TreeHand {
   private aim = 0; private off = 0;
   private storey(p: Me): number { const r = this.P.tree.r; for (let k = topOf(r); k > 0; k--) if (p.y <= boughY(r, k) + 3) return k; return 0; }
   /** the gap of storey `up`, its middle and half its width */
-  private gap(up: number): { x: number; half: number; x0: number; x1: number } { const r = this.P.tree.r, row = r.boughs.filter((b) => b.up === up).sort((a, b) => a.x0 - b.x0); let best = { x: 0, half: 0, x0: 0, x1: 0 }; row.slice(1).forEach((b, i) => { const a = row[i].x1; if ((b.x0 - a) / 2 > best.half) best = { x: r.x + (a + b.x0) / 2, half: (b.x0 - a) / 2, x0: r.x + a, x1: r.x + b.x0 }; }); return best; }
+  private gap(up: number): { x: number; half: number; x0: number; x1: number } { const r = this.P.tree.r, row = [{ x0: 0, x1: 0 }, ...r.boughs.filter((b) => b.up === up).sort((a, b) => a.x0 - b.x0), { x0: r.w, x1: r.w }]; let best = { x: 0, half: 0, x0: 0, x1: 0 }; row.slice(1).forEach((b, i) => { const a = row[i].x1; if ((b.x0 - a) / 2 > best.half) best = { x: r.x + (a + b.x0) / 2, half: (b.x0 - a) / 2, x0: r.x + a, x1: r.x + b.x0 }; }); return best; }
   /** with late thumbs he runs as people do: one look, one run of about the right length, a stop, and a look again. (Correcting all the while, always a moment too late, it swung across a gap for ten seconds) */
   private step = 0;
   private pressed = -99;
@@ -32,11 +32,16 @@ export class TreeHand {
     return far > 0 ? { right: true } : { left: true };
   }
   private to(p: Me, x: number, near = 8): Pad { return this.thumb ? this.go(p, x, near) : Math.abs(p.x - x) < near ? {} : p.x < x ? { right: true } : { left: true }; }
+  private across = 0;
   /** up through the gap of the storey over him, and over to its `side` */
   private climb(p: Me, up: number, side: number): Pad {
     const g = this.gap(up);
-    if (p.grounded) { this.air = 0; this.second = false; const at = g.x + side * Math.min(20, g.half - 26) + this.miss.x, near = this.thumb ? 20 : 12; if (Math.abs(p.x - at) > near || (this.thumb && Math.abs(p.vx) > 30)) return this.to(p, at, 6); this.miss = { x: (this.rnd() - 0.5) * 2 * this.sloppy.x, vy: (this.rnd() - 0.5) * 2 * this.sloppy.vy }; return { press: true, jump: true }; }
+    if (p.grounded) { this.across = 0; this.air = 0; this.second = false; const r = this.P.tree.r, edge = Math.max(Math.min(20, g.half - 26), g.half - 45), at = g.x + side * edge + this.miss.x, own = up > 1 ? r.boughs.find((b) => b.up === up - 1 && p.x > r.x + b.x0 - 8 && p.x < r.x + b.x1 + 8) : undefined;
+      // (a wide gap, and that side of it is over the other bough of this storey: he runs, and hops across to it)
+      if (own && (at < r.x + own.x0 - 4 || at > r.x + own.x1 + 4)) { const d = at > p.x ? 1 : -1, end = r.x + (d > 0 ? own.x1 : own.x0), on: Pad = d > 0 ? { right: true } : { left: true }; if ((end - p.x) * d < 34 + Math.abs(p.vx) * this.thumb / 60) { this.across = d; return { press: true, jump: true, ...on }; } return on; }
+      const near = this.thumb ? 20 : 12; if (Math.abs(p.x - at) > near || (this.thumb && Math.abs(p.vx) > 30)) return this.to(p, at, 6); this.miss = { x: (this.rnd() - 0.5) * 2 * this.sloppy.x, vy: (this.rnd() - 0.5) * 2 * this.sloppy.vy }; return { press: true, jump: true }; }
     this.air++;
+    if (this.across) { const on: Pad = this.across > 0 ? { right: true } : { left: true }; return { jump: this.air < 9, ...on }; }
     const y = boughY(this.P.tree.r, up), lean = p.y < y + 30 ? (side > 0 ? { right: true } : { left: true }) : this.thumb ? {} : this.to(p, g.x + side * (g.half - 24), 5);
     if (!this.second && p.vy > -260 + this.miss.vy) { this.second = true; return { press: true, jump: true, ...lean }; }
     return { jump: true, ...lean };

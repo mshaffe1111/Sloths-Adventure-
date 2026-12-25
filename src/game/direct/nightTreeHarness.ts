@@ -17,8 +17,10 @@ const SMALL = 500, BIG = X + SMALL + 1500;
 /** LIGHT SLEEPERS: eight to put to bed. Two friends first, by themselves, before anybody sleeps; later two again, and one of them the harpy with wings, whom only her friend's yawn puts down (nightTree.ts, TWO FRIENDS); a hollow each, one for two friends, and one over; each one in bed takes an end of a bough, and which are left he has chosen himself by the beds he filled. The last is the quickest */
 const QUIET: NightTreeRow = { x: X, w: W, floor: F, light: true, boughs, log: { ...log, bumps: 2 }, hollows: ends([3, -1], [3, 1], [2, -1], [2, 1], [1, -1], [1, 1], [0, 1]), every: 12, about: 2,
   beasts: [{ kind: 'tayra', hollow: 0 }, { kind: 'tayra', hollow: 0, twin: true }, { kind: 'ocelot', hollow: 1 }, { kind: 'tayra', hollow: 0 }, { kind: 'harpy', hollow: 0, wings: true, twin: true }, { kind: 'ocelot', hollow: 0 }, { kind: 'harpy', hollow: 1 }, { kind: 'tayra', hollow: 0, quick: 1.5 }] };
+/** From BOTH lower boughs he can get up, the upper gap being wider than the lower by more than his body on each side: the right one was covered whole by the bough over it, and he hopped under one who lay up
+ *  there for 40 s and more, his head on that bough (READ-1, cold, 12-24). Taken away, it left nowhere to bump the upper right one from. So too the first tree of the level (nightTreeLayout) */
 /** THE CROWN: two storeys, three hunters, and the babies' nest in the gap of the upper one (cradle.ts), where all three stroll: he may bump them in the middle of their boughs, or rock the nest. The harpy last */
-const CROWN: NightTreeRow = { x: X, w: 540, floor: F, light: true, boughs: [{ up: 1, x0: 0, x1: 312 }, { up: 1, x0: 424, x1: 540 }, { up: 2, x0: 0, x1: 195 }, { up: 2, x0: 325, x1: 540 }], hollows: ends([2, 1], [2, -1], [1, -1], [0, 1]), every: 12, about: 2, nest: { x: 260, up: 2 },
+const CROWN: NightTreeRow = { x: X, w: 540, floor: F, light: true, boughs: [{ up: 1, x0: 0, x1: 220 }, { up: 1, x0: 320, x1: 540 }, { up: 2, x0: 0, x1: 160 }, { up: 2, x0: 380, x1: 540 }], hollows: ends([2, 1], [2, -1], [1, -1], [0, 1]), every: 12, about: 2, nest: { x: 270, up: 2 },
   beasts: [{ kind: 'tayra', hollow: 0 }, { kind: 'ocelot', hollow: 1 }, { kind: 'harpy', hollow: 0, wings: true }] };
 const ONE: Readonly<Record<'two' | 'three' | 'all', NightTreeRow>> = {
   two: { again: true, x: X, w: W, floor: F, boughs, log: { ...log, bumps: 1 }, hollows: ends([3, -1], [3, 1], [0, 1]), every: 9, about: 2, beasts: [{ kind: 'tayra', hollow: 0 }, { kind: 'ocelot', hollow: 1 }] },
@@ -35,7 +37,7 @@ export const TREES: Readonly<Record<Exclude<TreeToy, 'w88'>, NightTreeRow>> = {
   crown: CROWN,
   light3: { ...ONE.three, light: true }, light7: { ...ONE.all, light: true, again: undefined }, quiet: QUIET,
 };
-export function nightTreeLayout(what: TreeToy = 'two', tree: NightTreeRow = what === 'w88' ? { ...TREES.first, gives: 4, next: { ...QUIET, x: BIG, next: { ...CROWN, x: BIG + W + 1500 } } } : TREES[what]): DirectLayout {
+export function nightTreeLayout(what: TreeToy = 'two', tree: NightTreeRow = what === 'w88' ? { ...TREES.first, w: 520, boughs: [{ up: 1, x0: 0, x1: 210 }, { up: 1, x0: 310, x1: 520 }, { up: 2, x0: 0, x1: 150 }, { up: 2, x0: 370, x1: 520 }], gives: 4, next: { ...QUIET, x: BIG, next: { ...CROWN, x: BIG + W + 1500 } } } : TREES[what]): DirectLayout {
   const last = tree.next?.next ?? tree.next ?? tree, width = last.x + last.w + X;
   return {
     width, height: F + 900, spawn: { x: X + tree.w * 0.75, floor: F }, exit: { x: width - 60, floor: F }, gray: true,

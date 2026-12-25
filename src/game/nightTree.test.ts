@@ -59,7 +59,7 @@ test('bumped from under it one goes over; a little further off it starts and tur
 test('it lies there so long, a second longer each time, for it is late; then it is up, cross and quicker, twice and no more; on Easy longer, and never quicker', () => {
   for (const easy of [false, true]) {
     const t = tree([{ kind: 'tayra', up: 2, x: 400 }], [], easy), b = t.beasts[0], v: number[] = [];
-    for (let k = 0; k < 4; k++) { bump(t, 2, b.x - L); let s = 0; for (; s < 15 && !has(run(t, DT), 'up'); s += DT); assert.ok(Math.abs(s - BEASTS.tayra.lies[t.set] - k * TREE.late) < 0.3, `the ${k + 1}. time ${s} s: each time one longer`); run(t, 1); const x = b.x; run(t, 0.2); v.push(Math.round(Math.abs(b.x - x) / 0.2)); Object.assign(b, { x: L + 400, up: 2, y: boughY(R, 2), vy: 0 }); }
+    for (let k = 0; k < 4; k++) { bump(t, 2, b.x - L); let s = 0; for (; s < 20 && !has(run(t, DT), 'up'); s += DT); assert.ok(Math.abs(s - BEASTS.tayra.lies[t.set] - k * TREE.late) < 0.3, `the ${k + 1}. time ${s} s: each time one longer`); run(t, 1); const x = b.x; run(t, 0.2); v.push(Math.round(Math.abs(b.x - x) / 0.2)); Object.assign(b, { x: L + 400, up: 2, y: boughY(R, 2), vy: 0 }); }
     assert.deepEqual(v, easy ? [90, 90, 90, 90] : [117, 144, 144, 144]);
   }
 });
@@ -374,4 +374,25 @@ test('THE BEDS WITH ROOM BREATHE while he is by one who lies, all on her storey 
 test('DOT comes down as all of them are in bed, in the last tree only, on to the rim of the bed that is his, and stays as he sleeps', () => {
   const { r, P, T } = toy('crown'); let k = 0; assert.equal(P.dot, -1); T.beasts.forEach((b, i) => { const h = T.hollows[k++]; Object.assign(b, { mode: 'bed', hollow: i, x: h.x, y: h.y, up: -1 }); h.full = i; }); wait(r, 30); assert.ok(P.dot >= 0); const h = T.hollows[k], at = P.rim!; assert.ok(Math.abs(at.x - h.x) < 40 && h.y - at.y > 90); wait(r, 30 * 9); assert.ok(T.him.bed > 0); assert.deepEqual(P.rim, at);
   const f = toy('w88'); f.T.beasts.forEach((b, i) => { const g = f.T.hollows[i]; Object.assign(b, { mode: 'bed', hollow: i, x: g.x, y: g.y, up: -1 }); g.full = i; }); wait(f.r, 45); assert.equal(f.P.dot, -1);
+});
+
+// (READ-1's cold play on Easy, 12-24)
+/** the toy with this tree alone in it, nobody out */
+const onTree = (t: NightTreeRow) => { const r = chairToy(NIGHT_TREE_TOY, () => nightTreeLayout('quiet', { ...t, next: undefined }), 'normal'), P = (r.e.pieces as unknown as NightTreePiece[]).find((q) => q.kind === 'nightTree')!; P.tree.beasts.forEach((b) => { b.mode = 'bed'; }); return { r, P }; };
+test('NO LEDGE THAT LEADS NOWHERE in the level: from every bough he can get up to the next storey, or there is a bed at its end', () => {
+  let n = 0; for (let t: NightTreeRow | undefined = toy('w88').T.r; t; t = t.next) { n++; assert.deepEqual(treeFaults(t), []); const top = Math.max(...t.boughs.map((b) => b.up));
+    for (const b of t.boughs) { if (b.up === top) continue; let ups = 0; for (const e of [-1, 1] as const) { if (e < 0 ? b.x0 <= 0 : b.x1 >= t.w) continue; // (from its open end, a hop toward the gap and back over the bough above, or on to the one across)
+        for (const back of [30, 45, 60]) for (const turn of [10, 14, 18]) for (const to of [-1, 1]) { const { r, P } = onTree(t); r.stand(t.x + (e < 0 ? b.x0 + back : b.x1 - back), boughY(t, b.up)); for (let f = 0; f < 60; f++) { const d = f < turn ? e : to; r.frame({ ...(d < 0 ? { left: true } : { right: true }), press: f === 2 || f === 12, jump: f > 1 && f < 30 }); if (r.p.grounded && Math.abs(r.p.y - boughY(t, b.up + 1)) < 3) { ups++; break; } } void P; } }
+      assert.ok(ups >= 3 || t.hollows.some((h) => h.up === b.up && (h.end < 0 ? b.x0 <= 0 : b.x1 >= t!.w)), `tree ${n}, storey ${b.up} at ${b.x0}: up ${ups} times, and no bed`); } }
+  assert.equal(n, 3);
+});
+test('ROLLED AT A FULL BED the first push already says so: who is in it pulls the leaf over its head, and the open beds glow, once: those of her storey, else of the next one down', () => {
+  for (const other of [false, true]) { const { t, bed } = light(), b = t.beasts[3], r = t.r, y = boughY(r, 3), h = bed(0, 3, -1); if (other) bed(2, 3, 1); Object.assign(b, { mode: 'over', t: 9, up: 3, x: r.x + 150, y, vx: 0, vy: 0 });
+    let x = b.x + 60; const seen: string[] = []; let at = 0; for (let f = 0; f < 10; f++) { x -= 285 * DT; const o = t.step(DT, { x, y, vx: -285, vy: 0, grounded: true, steer: -1 }).out.map((e) => e.what); if (o.includes('taken')) { at = b.x - r.x; assert.ok(h.leaf > 1); assert.deepEqual(t.hollows.filter((q) => q.glow > 0).map((q) => `${q.up}${q.end}`).sort(), other ? ['2-1', '21'] : ['31']); } seen.push(...o); }
+    assert.equal(seen.filter((e) => e === 'taken').length, 1); assert.ok(at > 80, `long before she is there: ${at}`); assert.ok(t.knows); still(t, TREE.tells + 0.1); assert.ok(t.hollows.every((q) => q.glow === 0 && q.leaf === 0)); }
+});
+test('ONE WITH WINGS and no nest: bumped three times, down again she yawns and goes over by herself; and one who comes down on the ground on her back: the low door glows', () => {
+  for (const set of ['normal', 'easy'] as const) { const { t, bump } = light(set), i = t.beasts.findIndex((q) => q.wings), w = t.beasts[i], r = t.r; t.beasts.forEach((q) => { if (q !== w && q !== t.beasts[w.twin]) q.mode = 'wait'; }); Object.assign(t.beasts[w.twin], { mode: 'stroll', up: 1, x: r.x + 60, y: boughY(r, 1) });
+    Object.assign(w, { mode: 'stroll', up: 3, x: r.x + 420, y: boughY(r, 3), d: 1 }); for (let k = 0; k < 3; k++) { assert.deepEqual(bump(3, w.x).filter((e) => e !== 'startled'), ['flutter']); let g = 0; for (; g < 60 && w.up < 0; g++) t.step(DT, FAR); assert.equal(w.mode, 'stroll'); } let s = 0; for (; s < 4 && (w.mode as string) !== 'over'; s += DT) t.step(DT, FAR); assert.ok((w.mode as string) === 'over' && s > 0.6 && s < 2.5, `${s}`); }
+  const { t } = light(), b = t.beasts[2], r = t.r, low = t.hollowAt(0, 1)!; Object.assign(b, { mode: 'over', t: 9, up: -1, x: r.x + 480, y: boughY(r, 1) + 40, vx: 0, vy: 0 }); let g = 0; for (let f = 0; f < 40; f++) { t.step(DT, FAR); g = Math.max(g, low.glow); } assert.ok(b.up === 0 && g > 1);
 });
