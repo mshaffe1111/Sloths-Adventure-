@@ -13,7 +13,8 @@
 ## What is green, and where
 **On 1056cce09 (the last hash of the game):** tsc; generalitycheck; artcheck; drawcheck for 8-2 alone, in the real game, both ways up (5.6 screens a frame at the most, limit 7.5; 0 gradients); 225 of 225 art and hero tests; dream, dreamCheck, directLevel82, monarch, fonts, pieceSounds, ciTests; finds and flowerReach.
 
-**The full list, on 61d827919 (before the two paint commits): NOT THROUGH.** 1,313 files in two parts. At 5:42 PM: 1,733 tests passed in the first part (969 files, everything the run on a8ba60895 had not come to); of the second part (344 files: audio, and src/game a to f) none on this hash, but on a8ba60895 those gave 3,277 passed and four red, and the four are mended since. The run goes on by itself in my container; if that is still there, its output is in SCRATCH/82/fullB.txt and fullA.txt.
+**The full list, on 61d827919 (before the two paint commits): NOT THROUGH, and stopped.** My two-hour limit for one background command ended it at 6:29 PM. 1,818 tests passed; the last file it reported is src/game/gen2/worlds/w3Tower.test.ts, about number 290 of the 969 files of its first part. **Most of src/game from g to z has no result on this hash, nor on a8ba60895**, and the second part (344 files: audio, src/game a to f) did not start; on a8ba60895 that part gave 3,277 passed and four red, mended since.
+Tomorrow: run it in pieces of under two hours, the slow src/game/gen2 files (222 of them, most of the time) apart from the rest, on the last hash.
 
 **Red in it, all of them tests that named the old rolled 8-2, none about the level:**
 | Test | What I did (this hash, after 1056cce09; tests only) |
