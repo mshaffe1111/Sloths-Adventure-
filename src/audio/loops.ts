@@ -15,6 +15,7 @@
  * Each file holds one period of its stem with a short guard either side (the end of the loop before it, its start after it), so wherever a
  * decoder puts the first sample, the stretch the player loops is exactly one period: no seam.
  */
+import { dropWhenHeld } from './line.ts';
 import { CALM, layerMix, toneCutoff, type MusicState, type Role } from './adaptive.ts';
 
 export type StemName = 'mix' | 'bed' | 'beat' | 'top' | 'drive' | 'shine' | 'dark' | 'boss';
@@ -206,17 +207,19 @@ export class LoopPlayer {
     job = (async () => {
       const bufs: Loaded['bufs'] = {};
       await this.line?.();
+      // (a level opens while it is still coming: its pictures take the line, and this piece is asked for again when it is wanted)
+      const stop = new AbortController(), isIn = this.line ? dropWhenHeld(() => stop.abort()) : null;
       await Promise.all(
         (Object.entries(piece.stems) as Array<[StemName, string]>).map(async ([stem, file]) => {
           const url = this.source(file);
           if (!url) throw new Error('missing stem ' + file);
-          const res = await fetch(url);
+          const res = await fetch(url, { signal: stop.signal });
           if (!res.ok) throw new Error(`${file}: ${res.status}`);
           const buf = await this.decode(await res.arrayBuffer(), DECODE_RATE[stem]);
           for (let c = 0; c < buf.numberOfChannels; c++) smoothSeam(buf.getChannelData(c), buf.sampleRate, piece.guard, piece.length);
           bufs[stem] = buf;
         }),
-      );
+      ).finally(() => isIn?.());
       return { id, piece, bufs };
     })().catch(() => {
       this.decoded.delete(id);

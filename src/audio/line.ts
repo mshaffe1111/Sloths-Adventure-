@@ -3,12 +3,24 @@
  * he stood in the level. So: the pictures a level opens with come first. While they are on their way the line is held, and the recorded music waits (conductor.ts); his own sound effects never do.
  * (In the sound's layer, because the game may ask the sound and not the other way round: tools/perf/chunkplan.mjs.)
  */
-let held = 0, waiting: Array<() => void> = [];
+let held = 0, waiting: Array<() => void> = [], ahead = false;
+const drops = new Set<() => void>();
+
+/** something is on its way that nobody misses once a level opens (the map's music, a moment of the title's pair): `drop` is called when the line is taken, unless what this gives back was called first (it is in) */
+export function dropWhenHeld(drop: () => void): () => void {
+  drops.add(drop);
+  return () => { drops.delete(drop); };
+}
+/** the next level's files are being fetched ahead (nextFiles.ts): the title's extras wait */
+export const lineAhead = (on?: boolean): boolean => (on === undefined ? ahead : (ahead = on));
 
 /** the pictures of a level that opens are on their way: what this gives back lets the line go (once; a second call does nothing) */
 export function holdLine(): () => void {
   let on = true;
   held++;
+  const gone = [...drops];
+  drops.clear();
+  for (const f of gone) f();
   return () => {
     if (!on) return;
     on = false;

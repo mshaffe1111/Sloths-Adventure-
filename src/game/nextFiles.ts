@@ -6,7 +6,7 @@
  *   while he plays: the next level only, one file at a time, once all of this one is in, and only while `calm()` says so (no fight, no story picture, no pause)
  * Once the offline store holds the game (its worker answers for the page) there is nothing to fetch, and nothing is.
  */
-import { lineHeld } from '../audio/line.ts';
+import { lineAhead, lineHeld } from '../audio/line.ts';
 import { difficulty } from './difficulty.ts';
 
 /** for each level: what it needs to open on Normal, the same on Easy, and what it asks for once he stands in it (recordfiles.mjs) */
@@ -33,10 +33,12 @@ export function withEvery(L: Lists): Lists {
 const music = (f: string) => /\.(webm|mp3)$/.test(f);
 /** his idle clips, 3 MB: he shows them only when he has stood for a while (heroClips: warmLateClips), so they come last */
 const idle = (f: string) => /^(idle-yawn|belly-scratch|look-around|wave|cheer)-/.test(f);
-/** a level's files in the order they are wanted: what it opens with on this setting; its music; what it asks for later; what he does when nothing happens */
+/** (heroClips: SOON_CLIPS: the level opens without them) */
+const soon = (f: string) => /^(hurt|push|move-mega)-/.test(f);
+/** a level's files in the order they are wanted: what it opens with on this setting; three of his clips and its music; what it asks for later; what he does when nothing happens */
 export function inOrder(L: Lists, id: string, set: 'normal' | 'easy' = difficulty()): string[][] {
   const g = (L.levels[id] ?? []).map((q) => q.map((i) => L.files[i]).filter(Boolean)), open = g[set === 'easy' ? 1 : 0] ?? [], other = [...(g[2] ?? []), ...(g[set === 'easy' ? 0 : 1] ?? [])].filter((f, i, all) => !open.includes(f) && all.indexOf(f) === i);
-  return [open.filter((f) => !music(f) && !idle(f)), [...open, ...other].filter(music), other.filter((f) => !music(f) && !idle(f)), [...open, ...other].filter(idle)];
+  return [open.filter((f) => !music(f) && !idle(f) && !soon(f)), [...[...open, ...other].filter(soon), ...[...open, ...other].filter(music)], other.filter((f) => !music(f) && !idle(f) && !soon(f)), [...open, ...other].filter(idle)];
 }
 
 /** the files that are in (or on their way) this session, by name */
@@ -49,15 +51,19 @@ function store(say: 'hold' | 'go'): void {
   void navigator.serviceWorker.getRegistration().then((r) => r?.installing?.postMessage(`line:${say}`)).catch(() => {});
 }
 
+/** what is on its way, and how to stop it */
+const going = new Map<string, AbortController>();
 async function one(f: string): Promise<void> {
   if (asked.has(f)) return;
   asked.add(f);
   store('hold');
+  const stop = new AbortController();
+  going.set(f, stop);
   try {
-    const r = await fetch(`${base()}assets/${f}`);
+    const r = await fetch(`${base()}assets/${f}`, { signal: stop.signal });
     // (read to its end, or the browser keeps nothing of it; a blob stays out of the page's own memory)
     if (r.ok) await r.blob(); else asked.delete(f);
-  } catch { asked.delete(f); }
+  } catch { asked.delete(f); } finally { going.delete(f); }
 }
 /** the offline store answers for this page: everything is on the phone */
 const stored = () => typeof navigator !== 'undefined' && !!navigator.serviceWorker?.controller;
@@ -72,18 +78,22 @@ export function fetchNext(id: string): Promise<void> {
   if (now?.id === id) return now.on;
   const mine = ++turn, job = { id, on: Promise.resolve() };
   now = job;
+  lineAhead(true);
   job.on = (async () => {
     const L = stored() ? null : await load();
-    if (!L?.levels[id] || mine !== turn) return;
+    if (mine !== turn) return;
+    if (!L?.levels[id]) { lineAhead(false); return; }
     for (const p of [...(id === EVERY ? [] : inOrder(L, EVERY).slice(0, 1)), ...inOrder(L, id)]) await Promise.all(Array.from({ length: id === EVERY ? 2 : MANY }, async () => { while (p.length && mine === turn) await one(p.shift()!); }));
-    if (mine === turn) store('go');
+    if (mine === turn) { lineAhead(false); store('go'); }
   })();
   return job.on;
 }
-/** he has tapped: nothing more is fetched ahead, the line is the level's; and the store waits till it lets it go (audio/line.ts) */
-export function leaveLine(): void {
+/** he has tapped `id`: nothing more is fetched ahead, what is on its way and not for this level's opening stops, the line is the level's; and the store waits till it lets it go (audio/line.ts) */
+export function leaveLine(id?: string): void {
   const mine = ++turn;
   now = null;
+  lineAhead(false);
+  if (going.size) void load().then((L) => { const want = new Set(L && id ? inOrder(L, id)[0] : []); for (const [f, stop] of going) if (!want.has(f)) stop.abort(); });
   if (!stored()) void (async () => { do { store('hold'); await sleep(1500); } while (lineHeld() && mine === turn); if (mine === turn) store('go'); })();
 }
 /**
