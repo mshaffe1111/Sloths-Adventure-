@@ -1,4 +1,4 @@
-# World 9, gray sketches read cold (SCOUT-W7, Fri 12-25): 9-5, 9-7 (3:45 to 4:00 PM), 9-6, 9-8
+# World 9, gray sketches read cold (SCOUT-W7, Fri 12-25): 9-5, 9-7 (3:45 to 4:00 PM), 9-6, 9-8, 9-4
 **How I played:** the built toy pages in a browser at phone size, with real finger touches on the glass, 9-5 at f91c96042 and 9-7 at f2f5bf99d, each once upright on Normal and once sideways on Easy, to the end.
 **What that can't tell you:** I stop the clock between moves and look at still pictures, so I had all the time in the world to think. Whether 0.75 s a beat is too fast is not in here. I heard no sound. I drew 9-5's walls, and where I used my tool's best way I say so. Of 9-7 I had seen the builder's commit text by accident, so I half knew that the breath bends the tree. "Laugh" and "stop" are mine, not a child's.
 
@@ -77,3 +77,26 @@
 - **Still on my mind:** it isn't after me. It does what I did because it wants to be where I am. The level knows that and doesn't say it. If the last floor said it, without a word, this would be the one people tell each other about.
 
 **What this can't tell you:** clock stopped between moves, no sound, so nothing about how tight it feels. From my hard read I knew that something follows his path, and your notes had asked about "going back", so steps 1 and 3 are worth less than they look. I was caught about thirty times upright, most of them my test hand (missed hops, standing and thinking), so please don't count that against the level. Sideways I knew every floor. Only the last ring I looked up in the code. Upright 231 s, sideways 128 s, no page errors.
+
+## 9-4 The Doorstep at e47c68d24 (Fri 12-25, 4:41 to 4:50 PM; upright Normal to the door, sideways Easy up to the last lamp, then the slow coal alone, both ways)
+**The builder's three questions**
+- **Where did I not know what to do?** Twice. At the short cord, for one coal only: it flew by underneath, the cord swung, the picture opened and there was the block. Well done. And with the slow coal: 35 s of trying (see 1).
+- **What did I think when the lamps lit?** At the first: "What I just jumped over has lit MY lamp." That is the idea of the level, and it's there after five seconds, without a word. From the third on I also thought: whoever sits in the dark is burning their own dark away. I liked them for it.
+- **Was the slow coal still fun the third time?** The coal, yes. The lamp, no: by then I knew it goes in on the sixth tap whatever I do.
+
+**Worst first**
+1. **The last lamp is a counter, and it pretends to be a throw.** I noticed: it always flies off up to the right. So I went to the left of the lamp. Too flat. So I hopped and hit it in the air: higher! Two steps to the left, hop, hit, and it lay in the bowl. I was proud, it was the best moment of the level. It was only the sixth tap. **CHECKED: four times out of four it goes in on tap six**, twice in the level, once with six plain taps right under the lamp, once hopping and aiming from the best spot; taps one to five never. (`94-the-sixth-tap.jpg`) The game already flies differently from where I stand and how high I am. So let a good hit go in, on tap one if it's good, and keep the sixth as the gift for whoever doesn't get it.
+2. **Upright, the lamp lights outside the picture.** The coal reaches the cord, the picture moves on to the right, and the flame climbs up out of sight. I see it getting lighter, not why. The same at the end of each group. Sideways you see all of it, and it's wonderful. (`94-lamp-lights-off-screen.jpg`, `94-sideways-the-lamp-shows.jpg`) Stay until the lamp burns, then move.
+3. **Between the block and the slow coal nothing new is asked.** Nine coals, low or high: hop, hop; duck, duck; hop, duck, hop, hop, duck. The block had shown me that I decide how high the coal flies. Then nobody asks for it again. Two cords of different length side by side, and I choose from where I stand which one it lights: that's the level I was waiting for.
+4. **The light from above I didn't understand.** It comes twice, stands on me, the ground glows, he turns red, it goes. It has the color of the good lamps, and it does me no harm I could feel. Who is looking? What should I do? I just stood there.
+5. **The dark stops him like a wall, and says nothing.** I pressed on to the right and he stood. Let him feel for it with his paw, or shake his head.
+6. **Five lamps like organ pipes:** one look and I know, five are coming. A lovely picture. But upright they slide off to the left as they burn, and in the end I never see all five lit.
+7. **Sideways, half the picture is black.** For the coals it's good, you see them coming for longer. While nothing comes, it's empty.
+- **Laughed:** "WELCOME", and underneath, small, "GO AWAY". Out loud.
+- **Loved most:** the slow coal. It hops after him, waits when he waits, turns up on his other side, and comes back every time I knock it away. In the version without a lamp it came with me all the way to the door.
+- **Wanted to do and couldn't:** take it along. Whoever throws eleven hot coals and then sends out one small one that only wants to come with me, that's a story. I put it in a bowl and leave.
+- **Wanted to stop:** no. The second pair of low coals was the nearest.
+- **Something new, lamp by lamp?** 1 low: yes. 2 high: yes. 3 the block: yes, clever. 4 and 5: no. 6 and 7: only the light from above. 8 to 12: no, but a finale. 13 the slow coal: yes, the best.
+- **Still on my mind:** who is it? They're shy, not angry, I knew that by the door. And: did that little coal want to be in the bowl?
+
+**What this can't tell you:** clock stopped between moves, no sound, so nothing about whether 1 s of glow is enough. I knew the World 9 list, and I steered the dodging sideways with a small helper that hops and ducks on time, so "easy" is not in here either. I was hit twice upright, both times my own hand. Upright 118 s, 36 of them at the slow coal. No page errors.
