@@ -292,3 +292,8 @@ In this order:
 
 Then the counts again (384 games, none over 210 s or 180 s), because 3 and 4 take away help that a slow hand has now; the full suite; the frame time beside 4-3.
 To be kept, in READ-2's words: the eyes before anybody comes out, a cat sent up the bark when her storey has no bed, creeping rewarded with the tail and the leaf, his eyes in the other door, his yawn that the harpy catches.
+
+### 11:30 PM, 12-24: the lead's order for tomorrow, and the suite's state
+The lead: 1 his own head with shut lids; 2 the cat's first knock looks like a hit at phone size (ear, and she staggers); 3 in the crown whoever goes to sleep goes by HIS doing while he is trying: nobody dozes off within 6 s of a knock of his or while he is on his way, and the nest answers at once with his bump, not 2.5 s later; 4 what to do with one on her back is seen before he touches her (the gold door may answer her fall); 5 the second door on Normal: one step of 0.2 s after a stop may not wake both.
+
+**Full suite on 70942893b: NOT FINISHED, so not green.** 1,287 files in 8 parts. Part 1 whole: 1,461 passed, 0 failed. Parts 2 and 8 stopped by me part way: 331 and 448 passed, 0 failed. Parts 3 to 7 never began. In all 2,240 passed, no red, more than half not run. It is slow, not stuck: single tests take 40 to 110 s here. Run it on tomorrow's build, not again on this one. The frame time beside 4-3: not measured.
