@@ -655,7 +655,7 @@ export class DreamPiece implements StagePiece {
     if (this.hangs) { const i = this.hangs.i; if (!this.hung.has(i)) { this.hung.add(i); this.lost = 0; } return; }
     const first = !this.hung.size; if (first && Math.abs(host.player.x - this.row.blooms[0].x) > LOST.by) { this.lost = 0; return; }
     const was = this.lost, after = first ? LOST.first : LOST.after; this.lost += dt;
-    if (was < after && this.lost >= after) { this.lostTold = true; host.help?.(first ? LOST.says.first : this.world === 'dream' ? LOST.says.dream : LOST.says.awake, { key: `struggle:lost:dream:${first ? 'first' : this.world}`, about: LOST.about }); }
+    if (was < after && this.lost >= after) { this.lostTold = true; host.help?.(first ? LOST.says.first : this.world === 'dream' ? LOST.says.dream : LOST.says.awake, { key: `struggle:lost:dream:${first ? 'first' : this.world}`, about: LOST.about, ...(first ? { now: true as const } : {}) }); }
   }
   /** its general help ("Try over here.") stays quiet: to go to and fro, asleep and awake, is how this is played (StagePiece.helps) */
   get helps(): true | undefined { return this.guided ? true : undefined; }

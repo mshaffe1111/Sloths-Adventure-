@@ -113,7 +113,7 @@ export interface PieceHost {
    * time), said on Help and Tips, never on Quiet. `key` is the rung's own (said once); `at` is where she flies to (world px), a little way
    * toward the place. Unset on a host that has no guide (a test's)
    */
-  help?(text: string, o: { key: string; at?: { x: number; y: number }; /** what it is about, by any name: `helped` takes it back */ about?: string }): void;
+  help?(text: string, o: { key: string; at?: { x: number; y: number }; /** what it is about, by any name: `helped` takes it back */ about?: string; /** before any aside: it does not wait out the time between two lines, and a story card that has been read makes way (a child stuck at the first new thing) */ now?: true }): void;
   /** he has got there: the help about this is done, on the screen or still waiting its turn (late is worse than lost; DIRECT-65). Unset: no guide */
   helped?(about: string): void;
   /** shake the view (0..1 added to the camera's trauma, which dies away by itself; the player's shake setting scales it) */

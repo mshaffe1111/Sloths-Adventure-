@@ -6,6 +6,7 @@ Toy: `python3 tools/testlink/build.py --toy w82`. The paint: `reference/art/w8-b
 
 - `who-is-lost.jpg`: Dot's three lines, both ways up. **They had never been said:** on Tips, the setting a child has, the game lets only a key that begins `struggle:lost` through, and mine did not. The test asks the setting now.
 - **Late is worse than lost:** "Sleep on it." waited its turn and came up over him asleep. As he gets on, what still waits is taken back (`PieceHost.helped`, over the guide's own closeAbout). Not said once in 30 s, both ways up.
+- **Help before the joke** (the lead): the first line does not wait out the 30 s between two lines on Tips (`help`'s `now`). In the game, both ways up: asked for at 12 s, there at 13 s, with the joke tapped away before it; it was about 30 s.
 - The game's general "Try over here." is quiet here (`StagePiece.helps`): to and fro is how this is played.
 - `two-stars-three-stars.jpg`: 14 petals two stars, 16 three, both ways up. He was set from petal to petal by a script for these, so their times mean nothing.
 

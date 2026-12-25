@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import { count, DREAM, letGo, petals, TAPIR, under } from './dream.ts';
 import { dreamWalk } from './dreamPlays.ts';
 import { helpAllows } from './dotGuideHelp.ts';
+import { FADE_K, GUIDE, GuideQueue, TIPS_GAP_MS, type GuideLine } from './dotGuide.ts';
 import { engineGuideLine } from './dotLines.ts';
 import { BRIDGE_AT, FIRST, LEDGE, level82Layout, SECOND } from './direct/level82.ts';
 import { chairToy } from './direct/chairsToy.ts';
@@ -383,6 +384,15 @@ test('only who is lost is told: by the first flower, awake, and asleep, one line
   t.run(1); assert.deepEqual(shut, []); W.set(t.sim.e, 'dream'); t.run(0.1); assert.deepEqual(shut, [LOST.about]); W.set(t.sim.e, 'awake'); t.run(0.1); assert.equal(shut.length, 1, 'nothing waits any more');
   const u = asleepAt(9640, 1722), heard: string[] = []; (u.sim.e as unknown as { guide: (...a: unknown[]) => void }).guide = (text) => { heard.push(String(text)); }; Object.assign(u.h as unknown as W, { guided: true }); (u.h as unknown as W).hung.add(0); u.run(31); assert.deepEqual(heard, [LOST.says.dream]); assert.ok(B.length > 1);
   for (const s of Object.values(LOST.says)) assert.ok(s.split(' ').length <= 12);
+});
+test('a child stuck at the first flower is helped before any joke: her line does not wait out the 30 s between two lines on Tips, and a joke that waits stays behind it', () => {
+  const joke: GuideLine = { key: 'story:joke', text: "My saved joke's gone. It had a bird in it.", kind: 'story', who: 'Dot', source: 'story', waitMs: 60000 }, line = (now: boolean) => engineGuideLine(LOST.says.first, '8-2', { lost: { key: 'struggle:lost:dream:first', ...(now ? { now: true as const } : {}) } })!;
+  // (when the help came up, s after the stage began: the joke sent at `jokeAt`, the help at `helpAt`; `tapAt`: he taps the joke away)
+  const at = (now: boolean, jokeAt: number, helpAt: number, tapAt = Infinity): [number, number] => { const q = new GuideQueue(true, TIPS_GAP_MS), up: Record<string, number> = {}; q.fadeK = FADE_K; q.readDone = true; q.seesScreen = true; const seen = new Set<number>();
+    for (let ms = 0; ms < 60000; ms += 33) { if (Math.floor(ms / 33) === Math.floor((jokeAt * 1000) / 33)) q.push(joke, ms); if (Math.floor(ms / 33) === Math.floor((helpAt * 1000) / 33)) q.push(line(now), ms); if (ms >= tapAt * 1000 && q.cur?.line.key === 'story:joke') q.tap(ms); const c = q.tick(ms, { danger: false, moveCount: () => 0, px: 3000 }); if (c) { up[c.line.key] ??= ms / 1000; if (!seen.has(c.n) && ms - c.startedAt >= GUIDE.flyMs) { seen.add(c.n); q.onScreen(ms); } } q.drain(); }
+    return [up['struggle:lost:dream:first'] ?? Infinity, up['story:joke'] ?? Infinity]; };
+  assert.ok(at(true, 4, 14, 10)[0] < 15, `after the joke: ${at(true, 4, 14, 10)}`); assert.ok(at(false, 4, 14, 10)[0] > 30, `what it was like before: ${at(false, 4, 14, 10)}`);
+  assert.ok(at(true, 4, 14)[0] < 16, `the joke still up, and read: ${at(true, 4, 14)}`); const both = at(true, 14, 14); assert.ok(both[0] < 16 && both[1] > both[0], `asked for together: ${both}`);
 });
 test('set off as it rolls, he always has ground under him: at every place it can lie, from either end of its back', () => {
   const L = level82Layout('normal').beats[0].dreams!; let n = 0;
