@@ -27,7 +27,7 @@ Rule `src/game/homeFlowers.ts` (13 tests), piece `src/game/pieces/homeFlowersPie
 | | careful (every low flower left) | greedy (every low one taken) |
 |---|---|---|
 | model hand 0.3 s, Normal, 24 goes | 16.5 | 19.6 |
-| model hand 0.5 s, Normal, 24 goes | 17.6 | 22.7 |
+| model hand 0.5 s, Normal, 24 goes | 17.6 | 21.8 |
 | real touches, one play each | 16.5 (upright, 0.3 s, flicks), 16.6 (upright, 0.3 s, only presses sideways on the beat) | 20.2 (upright, 0.3 s, only taps), 20.3 (upright, 0.5 s, only taps), 19.9 (sideways, 0.5 s, only taps) |
 
 **One missed beat costs 0 to 1.7 s** (real engine, each of the fifteen missed in turn); no try lost.
@@ -45,7 +45,7 @@ Not part of the toy Matt plays; the first try at the level's second half. He sta
 Real engine, 60 s, the thumb leaning home and never lifted, with and without jump held: one try lost, no beat made, still 3760 px or more from the door. On the page, 30 s: not home, one try lost.
 
 ## Tries lost, and the length
-Model hands, Normal, 24 goes each, all home. "Takes all": 0.3 s hand 0, 53 s; 0.5 s hand 2.6, 60 s (aim 6). "The high ones": 0, 49 s; 0.9, 53 s. "None but the first": 2.0, 52 s; 3.0, 57 s. The longest wait for the thumb: 3.9 s.
+Model hands, Normal, 24 goes each, all home. "Takes all": 0.3 s hand 0, 52 s; 0.5 s hand 1.7, 57 s (aim 6). "The high ones": 0, 49 s; 0.9, 53 s. "None but the first": 2.0, 52 s; 3.0, 57 s. The longest wait for the thumb: 3.9 s.
 Real touches, the five plays of the table, all home, 52 to 61 s, no page errors: 0 or 1 try lost, on the way out. They came just before the ride on the short road. Two more on this build, taking everything: upright 0.3 s, only taps, 55 s; sideways 0.5 s, flicks, 56 s; both had the ride on the short road and the first one from the tree; no try lost.
 The model hands know where the edges are. A person in the dark will lose more; nobody has measured how much.
 
