@@ -1,3 +1,23 @@
+# 9:42 PM, 12-24: on ENG-STEPFOOT's last hash; Dot tells who holds on (NOT finished: tests are running)
+
+`held-thumb-4.bundle`, branch `lift-again-2` (needs ba7b38f7f52df578a533ee403cdec70e392f3f44 from t-eng-stepfoot):
+- **9ed9d024b59d41391b097222d37509f9a378e985**: the held thumb, all of it, with no conflict.
+- **3c5788ff84fad7976a817f2addfa9245136d5fac**: Dot's line on top.
+
+**"Lift your thumb. Then push again."** (`src/game/liftAgain.ts`.) Who is put back and only holds on stands there, and is never put back a second time, so no help would ever come. Now Dot is beside him and says it. Nothing is drawn on the screen for it: no thumb (Matt, 10-26), no ring or arrow (Matt, 10-29). Where she is away it is Pokey's own thought, as tips there already are.
+| CHECKED on the page (`lift-page.mjs`; the machine was busy) | Readable after the put-back, game time |
+|---|---|
+| 4-4 upright | 1.03 s |
+| 3-4 upright | 1.13 s |
+| 5-3 sideways | 1.17 s |
+| 7-3 sideways, Dot away | 0.77 s |
+| 8-1 sideways | 1.13 s |
+
+It stays through a lift; the engine takes it down the frame after he has moved, and the card fades as it always does. `liftAgain.test.ts`, 5 of 5: every level of the ten worlds but 4-D (he is not in it); never for who lifts in time, at a way, with no thumb down, or again on that visit once he has lifted by himself.
+Stills: `lift-upright.jpg` (4-4, 3-4, 7-3), `lift-sideways.jpg` (5-3, 7-3, 8-1).
+
+**Still open:** the 316 files on 9ed9d024b; the tests of Dot's cards on 3c5788ff8; four planted bot tests (riverRide 7, 16, 22; padRide 24) that no longer show their skill; then the draw check, the 200 and the expert's 160.
+
 # 8:57 PM, 12-24: on ENG-STEPFOOT's, for reading only (their hash is still moving; NOT the last one)
 
 **5416b033583445fb4571cfc85d6259c6c4ede858** in `held-thumb-3.bundle` (branch `held-thumb-3`; needs b9fda339195c70900f4a8f9fda09564f5f2ae806 from t-eng-stepfoot, which sits on World 7's 281897ead).
