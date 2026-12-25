@@ -200,8 +200,8 @@ export class MonarchPiece implements StagePiece {
     if ((m.mode === 'breath' || m.mode === 'hangs') && m.perch && m.seen) this.upside(c, m.perch.x, m.perch.y, { open: m.mode === 'breath' ? Math.max(m.out ? 0 : 0.6, Math.max(0, (m.t / m.breath - 0.35) / 0.65) * 0.8) : 0, flap: 0, reads: m.out ? m.gives : 0, f: p.x < m.perch.x ? -1 : 1 });
     if (m.mode === 'leaves' && m.perch) { const u = m.t / MONARCH.leaves; this.her(c, m.perch.x + m.side * u * 300, m.perch.y + 60 - u * 30, { open: 1, flap: host.t * 9, f: m.side }); }
   }
-  /** the one thing that is alive in his sleep: she turns her page, by itself, every few seconds */
-  private turning(t: number) { const u = (t % 3.6) / 0.6; return u < 1 ? u : 0; }
+  /** the one thing that is alive in his sleep: she turns her page, by itself: half a second after the dark opens, and every few seconds from then on */
+  private turning(t: number) { const u = (t % 3.6) / 0.6; return u >= 0 && u < 1 ? u : 0; }
   /** his own small light, and the dark round it */
   private dark(c: Ctx, host: PieceHost) {
     if (this.off) return;
@@ -231,8 +231,15 @@ export class MonarchPiece implements StagePiece {
       const x = q.x0 + ((i + 0.5) * (q.x1 - q.x0)) / 4, on = Math.max(0, Math.sin(t * 5 - Math.abs(x - R.start) / 70)); c.globalAlpha = 0.35 + 0.65 * on; c.fillStyle = C.gold; c.beginPath(); c.arc(x, q.y - 9 - 5 * on, 4.5, 0, 7); c.fill();
     }
     c.globalAlpha = 1;
-    // (and on the last step of each stair one of Dot's feathers stands: up there)
-    if (below) for (const q of R.boughs) if (q.row === 2 && q.y === Math.min(...R.boughs.filter((o) => o.row === 2).map((o) => o.y))) { const x = (q.x0 + q.x1) / 2, sway = Math.sin(t * 2.4) * 5; for (const [w, f] of [[11, C.ink], [7, C.gold]] as const) { c.strokeStyle = f; c.lineWidth = w; c.beginPath(); c.moveTo(x, q.y - 4); c.quadraticCurveTo(x + sway * 0.4, q.y - 26, x + sway, q.y - 48); c.stroke(); } }
+    // (THE STEP HE TAKES NEXT is lit from end to end, the first one while he is on the floor: brightly when she hangs up there; and one of Dot's feathers stands on it)
+    const hangs = m.mode === 'hangs' || m.mode === 'breath' || m.mode === 'settles', over = R.boughs.filter((o) => o.row === 2 && o.y < p.y - 12), next = Math.max(...over.map((o) => o.y));
+    // (out of the picture, it is at the picture's edge on its side: his feather, and which way)
+    if (below) { const q = over.filter((o) => o.y === next).sort((g, h) => Math.abs((g.x0 + g.x1) / 2 - p.x) - Math.abs((h.x0 + h.x1) / 2 - p.x))[0], side = !q ? 0 : q.x1 < v.x + 30 ? -1 : q.x0 > v.x + v.w - 30 ? 1 : 0;
+      if (q && side) { const X = side < 0 ? v.x + 42 : v.x + v.w - 42, Y = Math.max(v.y + 150, Math.min(v.y + v.h - 120, q.y - 30)), big = 1 + 0.08 * Math.sin(t * 6);
+        c.save(); c.translate(X, Y); c.scale(big, big); c.fillStyle = 'rgba(38,32,58,0.85)'; c.strokeStyle = C.gold; c.lineWidth = 5; c.beginPath(); c.arc(0, 0, 28, 0, 7); c.fill(); c.stroke();
+        for (const [w, f] of [[10, C.ink], [6, C.gold]] as const) { c.strokeStyle = f; c.lineWidth = w; c.beginPath(); c.moveTo(-3, 15); c.quadraticCurveTo(-1, 0, 4, -15); c.stroke(); }
+        c.fillStyle = C.gold; c.beginPath(); c.moveTo(side * 35, -10); c.lineTo(side * 50, 0); c.lineTo(side * 35, 10); c.fill(); c.restore(); } }
+    if (below) for (const q of over) if (q.y === next) { c.globalAlpha = (hangs ? 0.85 : 0.4) + 0.15 * Math.sin(t * 6); c.fillStyle = C.gold; c.fillRect(q.x0, q.y - 3, q.x1 - q.x0, hangs ? 9 : 6); c.globalAlpha = 1; const x = (q.x0 + q.x1) / 2, sway = Math.sin(t * 2.4) * 5; for (const [w, f] of [[11, C.ink], [7, C.gold]] as const) { c.strokeStyle = f; c.lineWidth = w; c.beginPath(); c.moveTo(x, q.y - 4); c.quadraticCurveTo(x + sway * 0.4, q.y - 26, x + sway, q.y - 48); c.stroke(); } }
     // where he saw her
     if (m.mode === 'breath' && m.seen && m.perch) {
       const q = m.perch, left = 1 - m.t / m.breath;
@@ -279,8 +286,18 @@ export class MonarchPiece implements StagePiece {
     if (this.dream > 0) this.asleep(c, host, this.dream);
     // (shut, there is no lid to see any more: the wood is behind it)
     if (this.dream < 1) drawEyelids(c, v.w, v.h, this.lids * (1 - this.dream));
+    // HOW: a thumb that lifts off the glass, where his own would lie: from "Now. Shut." till she is there, at every coming till he has once let go in time, and never again
+    if (this.told.now && !this.shuts && (this.m.mode === 'stands' || (this.m.mode === 'comes' && this.m.up >= 2))) this.thumb(c, v.w / 2, v.h * 0.82, host.t);
     // (he sleeps on: a thumb opens them. Sooner the first time; and again whenever nothing has happened for 4 s)
     if (this.dream >= 1 && this.m.off > (this.woke ? 6 : 3.2)) { const u = (host.t * 0.8) % 1; c.globalAlpha = 1 - u; c.strokeStyle = C.word; c.lineWidth = 5; c.beginPath(); c.arc(v.w / 2, v.h * 0.82, 14 + 26 * u, 0, 7); c.stroke(); c.globalAlpha = 0.8; c.fillStyle = C.word; c.beginPath(); c.arc(v.w / 2, v.h * 0.82, 12, 0, 7); c.fill(); c.globalAlpha = 1; }
+  }
+  /** a thumb on the glass, that lifts, and stays off a while; again and again */
+  private thumb(c: Ctx, x: number, y: number, t: number) {
+    const u = (t % 1.6) / 1.6, up = u < 0.25 ? 0 : Math.min(1, (u - 0.25) / 0.2), e = up * up * (3 - 2 * up), gone = u > 0.88 ? (1 - u) / 0.12 : 1, r = u < 0.25 ? 0 : Math.min(1, (u - 0.25) / 0.4);
+    c.save(); c.globalAlpha = 0.9 * (1 - r); c.strokeStyle = C.word; c.lineWidth = 5; c.beginPath(); c.ellipse(x, y, 24 + 34 * r, 24 + 34 * r, 0, 0, 7); c.stroke();
+    c.globalAlpha = 0.95 * gone; c.translate(x + 10 * e, y - 46 * e); c.rotate(-0.35 + 0.12 * e);
+    c.fillStyle = C.word; c.strokeStyle = C.ink; c.lineWidth = 3.5; c.beginPath(); c.roundRect(-19, -24, 38, 104, 19); c.fill(); c.stroke();
+    c.lineWidth = 2.5; c.beginPath(); c.roundRect(-11, -17, 22, 24, 10); c.stroke(); c.restore();
   }
   /** THE WHOLE WOOD, in points of light: every bough, himself, and her. Upright its boughs stand further apart than they do, and as much of it as lies round the two of them */
   private asleep(c: Ctx, host: PieceHost, a: number) {
@@ -306,11 +323,11 @@ export class MonarchPiece implements StagePiece {
     const fold = m.out ? 1 : hung && m.reached ? Math.max(0, Math.min(1, (m.off - MONARCH.asleep + 0.35) / (MONARCH.folds + 0.35))) : 0;
     c.save(); c.translate(X(q.x), Y(q.y)); c.scale(big, big);
     if (R3) { if (R3.mode === 'hangs') this.upside(c, 0, 0, { open: 0.5, flap: 0, f: 1 }); else this.her(c, 0, 0, { open: 1, flap: t * 8, f: R3.stop(R3.k).x < R3.x ? -1 : 1 }); }
-    else if (hung) this.upside(c, 0, 0, { open: 0.85 * (1 - fold), flap: t * 3, reads: m.out ? m.gives : 0, turns: this.turning(t), f: p.x < q.x ? -1 : 1 }); else this.her(c, 0, 0, { open: 1, flap: t * 5, f: p.x < q.x ? -1 : 1 });
+    else if (hung) this.upside(c, 0, 0, { open: 0.85 * (1 - fold), flap: t * 3, reads: m.out ? m.gives : 0, turns: this.turning(m.off - MONARCH.asleep - 0.5), f: p.x < q.x ? -1 : 1 }); else this.her(c, 0, 0, { open: 1, flap: t * 5, f: p.x < q.x ? -1 : 1 });
     if (m.out || R3) for (let i = 0; i < 3; i++) { const w = (t * 0.4 + i / 3) % 1; this.note(c, 52 + w * 34, 80 - w * 60, 26, 1 - w, a); }
     c.restore();
     // (the third page is one bough up: the lights run up the steps on his side)
-    if (!R3 && m.pages >= 2 && p.y > R.boughs[0].y + 4) for (const o of R.boughs) if (o.row === 2) for (let i = 0; i < 4; i++) { const x = o.x0 + ((i + 0.5) * (o.x1 - o.x0)) / 4, on = Math.max(0, Math.sin(t * 5 - Math.abs(x - R.start) / 70)); point(X(x), Y(o.y) - 3 * on, 2 + 2.4 * on, 0.4 + 0.6 * on, C.gold); }
+    if (!R3 && m.pages >= 2 && p.y > R.boughs[0].y + 4) for (const o of R.boughs) if (o.row === 2) for (let i = 0; i < 4; i++) { const x = o.x0 + ((i + 0.5) * (o.x1 - o.x0)) / 4, on = o.y > p.y - 100 && o.y < p.y - 12 ? 1 : Math.max(0, Math.sin(t * 5 - Math.abs(x - R.start) / 70)); point(X(x), Y(o.y) - 3 * on, 2 + 2.4 * on, 0.4 + 0.6 * on, C.gold); }
     c.globalAlpha = 1;
   }
 
