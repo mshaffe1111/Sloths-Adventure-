@@ -73,10 +73,10 @@ export class HomeFlowersPiece implements StagePiece {
     this.opens = s.lift >= 0 && s.sits ? Math.min(1, this.opens + dt * 6) : Math.max(0, this.opens - dt * 3);
     if (s.lift >= 0) {
       const q = this.looks(), b = this.box, x = Math.max(p.x - HOME.shows, Math.min(p.x + HOME.shows, q.x));
-      b.x0 = Math.min(p.x, x) + 4; b.x1 = Math.max(p.x, x) - 4; b.y0 = Math.min(p.y - 70, q.floor - 20); b.y1 = Math.min(Math.max(p.y, q.floor), p.y + 140);
+      b.x0 = Math.min(p.x, x) + 4; b.x1 = Math.max(p.x, x) - 4; b.y0 = Math.min(p.y - 70, q.floor - 20); b.y1 = s.pad < 0 && r.dark ? Math.max(p.y, q.floor) + 60 : Math.min(Math.max(p.y, q.floor), p.y + 140);
       host.frame(b);
     }
-    this.glows(dt);
+    this.glows(dt); this.grounds(dt, p.x);
     // (he feels his way in the black)
     if (p.grounded && Math.abs(p.vx) > 120 && s.phase === 'home' && !s.inLight && s.awake <= 0) p.x -= Math.sign(p.vx) * HOME.feels * dt;
     // (he ran into somebody: held where he is, a hand's breadth back)
@@ -98,6 +98,8 @@ export class HomeFlowersPiece implements StagePiece {
     const v = host.view, p = host.player, q = this.looks(), d = -dirOf(this.row), ahead = Math.min(HOME.shows, Math.abs(q.x - p.x)), back = Math.max(56, Math.min(v.w * 0.34, v.w - ahead - 48)), x = d > 0 ? p.x - back : p.x + back - v.w;
     if (Number.isNaN(this.leadX)) this.leadX = cam.x;
     this.leadX += (x - this.leadX) * 0.2; cam.x = this.leadX;
+    // (let down in the dark half, the bough he comes to is in the picture before he is on it)
+    if (this.row.dark && s.pad < 0) cam.y += (Math.max(cam.y, s.to.floor + 70 - v.h) - cam.y) * 0.35;
   }
   /** THE DARK HALF: how much of its light each flower gives now (0..1, by its x), eased */
   private readonly glow = new Map<number, number>();
@@ -110,6 +112,13 @@ export class HomeFlowersPiece implements StagePiece {
       const want = !up || x === s.to.x || x === next ? 1 : 0, was = this.glow.get(x) ?? 1;
       this.glow.set(x, was + Math.sign(want - was) * Math.min(Math.abs(want - was), dt * (want ? 4 : 2.5)));
     }
+  }
+  /** where he comes down in the dark half: the bough lights up as he falls towards it, and stays lit while he stands there (0..1, eased) */
+  private ground = { x: 0, floor: 0, k: 0 };
+  private grounds(dt: number, x: number) {
+    const s = this.run, to = !this.row.dark ? null : s.lift >= 0 ? (s.pad < 0 ? s.to : null) : this.ground.k > 0 && Math.abs(x - this.ground.x) < 130 ? this.ground : null, g = this.ground;
+    if (to && (g.x !== to.x || g.k === 0)) { g.x = to.x; g.floor = to.floor; g.k = 0; }
+    g.k = Math.max(0, Math.min(1, g.k + dt * (to ? 6 : -1.5)));
   }
   private lit(k: number, x: number): number { return this.rows[k].dark ? (this.glow.get(x) ?? 1) : 1; }
   /** the flowers have him: thrown over in an arc, or down and up with the head he sits on */
@@ -249,7 +258,15 @@ export class HomeFlowersPiece implements StagePiece {
       if (row.dark) { hole(row.bed.x, row.bed.floor - 50, 240, 0.95 * (q.phase === 'before' ? 1 : Math.max(0.35, 1 - q.t / 3))); return; }
       if (q.phase === 'home' || q.phase === 'bed' || q.phase === 'done') hole(row.bed.x + dirOf(row) * 30, row.bed.floor - 160, 330, 0.95); else hole(row.bed.x + dirOf(row) * 80, row.bed.floor - 340, 150, 0.45);
     });
+    const gr = this.ground;
+    if (gr.k > 0) { hole(gr.x, gr.floor - 20, 210, gr.k); hole(gr.x, gr.floor + 10, 150, gr.k); }
     ctx.drawImage(c, x0, y0);
+    // (the brightest thing in the picture at that moment: the bough under him, warm, end to end)
+    if (gr.k > 0) for (const q of host.platforms) if (!q.broken && q.type === 'solid' && Math.abs(q.y - gr.floor) < 4 && gr.x >= q.x && gr.x <= q.x + q.width) {
+      const a = Math.max(q.x, gr.x - 190), b = Math.min(q.x + q.width, gr.x + 190), l = ctx.createLinearGradient(0, q.y - 46, 0, q.y + 40);
+      l.addColorStop(0, 'rgba(255, 226, 150, 0)'); l.addColorStop(0.53, `rgba(255, 226, 150, ${0.42 * gr.k})`); l.addColorStop(1, 'rgba(255, 226, 150, 0)');
+      ctx.fillStyle = l; ctx.fillRect(a, q.y - 46, b - a, 86); ctx.fillStyle = `rgba(255, 240, 196, ${0.95 * gr.k})`; ctx.fillRect(a, q.y, b - a, 6);
+    }
     // EVERY LANDING KEEPS A RIM OF LIGHT: the top edge of the ground, and its ends brighter, whatever the dark does
     for (const q of host.platforms) {
       if (q.broken || q.type !== 'solid' || q.x > x0 + W || q.x + q.width < x0) continue;

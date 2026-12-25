@@ -36,7 +36,7 @@ Rule `src/game/homeFlowers.ts` (13 tests), piece `src/game/pieces/homeFlowersPie
 Not part of the toy Matt plays; the first try at the level's second half. He starts on the great flower of the quiet place. The highs are taken and the middle low one, so it is a ride, a stretch of low road, a ride.
 - **Up there only two flowers glow:** the one under him, or the one he flies to, and the next, which opens out of a bud from a third of the way through his flight on. The light round him goes down to a glimmer, so that he is still seen.
 - **He floats:** every throw takes a quarter longer than in the toy. The beat's window is the same.
-- **A miss is the softest place in it:** he comes down on a lit bough, and the next flower bends to him. The low road is as it was.
+- **A miss is the softest place in it:** the bough under him lights up warm, end to end, the brightest thing in the picture, and is in the picture before he reaches it, sideways too (the lead's eye, 7:08 PM); then the next flower bends to him. The low road is as it was.
 - Real touches, 0.3 s upright and sideways, 0.5 s upright: home each time, 10 beats, none missed, 0 tries lost, 22 s from the great flower to the door. A held thumb: not home.
 - **Not known: whether a small child finds it a dream or a worry.** Nobody has played it. It is dark, and quieter than anything else in the toy.
 - `dark-upright.jpg`, `dark-sideways.jpg`.
