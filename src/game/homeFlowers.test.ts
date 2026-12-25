@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { backTo, breathOf, flight, lose, HOME, type Hero, type HomeEvent, type HomeRow, homeFaults, type HomeRun, lightAt, newHome, sitOf, stepHome } from './homeFlowers.ts';
+import { aheadOf, backTo, breathOf, dirOf, flight, headOf, jarOf, lose, HOME, type Hero, type HomeEvent, type HomeRow, homeFaults, type HomeRun, lightAt, newHome, sitOf, stepHome } from './homeFlowers.ts';
 import { homeFlowersLayout } from './direct/homeFlowersHarness.ts';
 
 const DT = 1 / 30, ROW: HomeRow = { id: 't', door: { x: 0, floor: 0 }, bed: { x: 2000, floor: 0 }, flowers: [{ x: 500, floor: 0, kind: 'low', road: [{ x: 380, floor: -290, under: 0 }, { x: 240, floor: -290, under: 0 }], down: { x: 60, floor: 0 } }, { x: 750, floor: 0, kind: 'high' }, { x: 1200, floor: 0, kind: 'old' }, { x: 1600, floor: 0, kind: 'low', road: [{ x: 1450, floor: -290, under: 0 }], down: { x: 1300, floor: 0 } }] };
@@ -75,6 +75,22 @@ test('the dark half begins on the way home, with what he took already taken, and
   for (const pad of [0, 1, 2]) assert.ok(sitOf({ pad, slow: s.slow }, false) >= 0.8); assert.equal(sitOf({ pad: 1, slow: 1 }, false), HOME.sit);
 });
 test('the toy`s roads are sound, and a road too dark between two sure lights is refused', () => {
-  for (const way of ['whole', 'road', 'dark'] as const) for (const b of homeFlowersLayout(way).beats) for (const r of b.homeFlowers ?? []) assert.deepEqual(homeFaults(r), []);
+  for (const way of ['whole', 'road', 'dark', 'level'] as const) for (const b of homeFlowersLayout(way).beats) for (const r of b.homeFlowers ?? []) assert.deepEqual(homeFaults(r), []);
   assert.ok(homeFaults({ ...ROW, bed: { x: 4000, floor: 0 } }).some((f) => /of dark/.test(f)));
+});
+test('the level: by the gate`s lamp nothing nods off; a cold flower takes one light, once, and the jar is that much poorer', () => {
+  const r: HomeRow = { ...ROW, lamp: 200, flowers: ROW.flowers.map((f, i) => (i === 1 ? { ...f, cold: true as const } : f)) }, s = newHome(r), d = dirOf(r), f = r.flowers[1], go = (x: number, y: number, t: number, grounded = true) => steps(r, s, { x, y, grounded }, t);
+  assert.equal(s.taken[1], true, 'it stands shut'); go(r.door.x + d * 190, r.door.floor, 5); assert.equal(s.phase, 'before'); go(r.door.x + d * 210, r.door.floor, 0.1); assert.equal(s.phase, 'out');
+  // (the sleepiest: one that has nodded off already, and none of those awake)
+  go(f.x - d * 200, f.floor, HOME.nods * 2.2); const awake = s.awake; assert.equal(awake, HOME.lights - 2);
+  s.stood = f.floor; assert.ok(go(f.x, headOf(f).floor + HOME.chest, 0.04, false).includes('gives')); assert.equal(s.awake, awake); assert.equal(s.taken[1], false); assert.deepEqual(s.given, [1]); assert.equal(jarOf(r, s), HOME.lights - 1);
+  assert.ok(!go(f.x, headOf(f).floor + HOME.chest, 0.2, false).some((e) => e === 'gives' || e === 'wakes'), 'what he gave he does not take back');
+});
+test('the level: past the quiet place the dark half begins, once; set down in the great flower he sinks in; the find is for him who left them himself', () => {
+  const [, r] = homeFlowersLayout('level').beats[0].homeFlowers!, d = dirOf(r), q = r.quiet!, s = newHome(r); s.phase = 'home'; s.awake = 0; s.last = r.flowers.length;
+  assert.ok(!steps(r, s, { x: q.x, y: q.floor, grounded: true }, 1).includes('deep')); assert.equal(s.slow, 1); assert.deepEqual(backTo(r, s), q);
+  assert.equal(steps(r, s, { x: q.x - d * 70, y: q.floor, grounded: true }, 0.5).filter((e) => e === 'deep').length, 1); assert.equal(s.slow, HOME.floats);
+  const i = r.flowers.findIndex((f) => f.find), f = r.flowers[i], end = (took: number[]) => aheadOf(r, { lift: i, pad: f.road!.length - 1, taken: s.taken, took: r.flowers.map((_, n) => took.includes(n)) }).to;
+  assert.equal(end([]), f.find!.to); assert.equal(end([f.find!.left[1]]), f.down); assert.ok(f.down!.floor - f.find!.to.floor > 280, 'no jump reaches it');
+  assert.equal(r.flowers.filter((p) => p.road).reduce((a, p) => a + p.road!.length + p.road!.filter((z) => z.twice).length, 0), 19, 'nineteen beats home');
 });

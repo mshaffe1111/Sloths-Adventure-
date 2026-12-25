@@ -42,6 +42,8 @@ export const HOME = {
   floats: 1.25,
   /** and every head there has so much more patience: in the dark he looks first and flicks then (s) */
   patient: 0.3,
+  /** set down in the great flower he sinks into it so long (s) */
+  sinks: 1,
   /** THE BEAT: he sits on a tall one's head so long, and a flick in that time throws him on (s; Easy; any fresh touch is one, from the moment it comes down); on the first head of a road, where the rhythm begins, so much longer; one that came so long before he landed counts too */
   sit: 0.5, sitEasy: 0.72, first: 0.4, early: 0.16, spring: 0.07,
   /** and in the black, with nothing but his breath to see by, he feels his way: so much slower (px/s) */
@@ -62,11 +64,11 @@ export interface Place { x: number; floor: number }
 /** a head of the road home: its x and its height, the bough `under` it, and which flower it is, if it is one of the row's own (taken, it is passed over) */
 export interface Pad extends Place { under: number; of?: number; /** it throws him straight up first, and catches him: two flicks */ twice?: true }
 /** `road`: the heads a low one throws him to, one after the other, and `down`, the ground at their end (the next low one's foot, or the door's bough); `up`: its own height over the floor, unset by its kind */
-export interface Flower extends Place { kind: 'low' | 'high' | 'old'; up?: number; road?: readonly Pad[]; down?: Place }
+export interface Flower extends Place { kind: 'low' | 'high' | 'old'; up?: number; road?: readonly Pad[]; down?: Place; /** A COLD ONE: it has no light of its own, and stands shut. On the way out a hop into it lays one of his in it, the sleepiest: his jar is one light poorer from then on, and it will carry him home */ cold?: true; /** THE FIND: he has never taken these himself, and the last head throws him higher, on to a bough no jump reaches */ find?: { left: readonly number[]; to: Place } }
 /** a walk out and back along one road: the door it begins and ends at, its flowers in the order of the way out, where the lights sleep, who sleeps on the road, and how many lights are awake as he sets out */
-export interface HomeRow { id: string; door: Place; flowers: readonly Flower[]; bed: Place; asleep?: readonly Place[]; awake?: number; /** A DEAD END: a trunk, no tree to go to bed in; the flower at its end taken, he turns round, his jar still in his hand (`bed` is only where it ends) */ turns?: true; /** THE DARK HALF: it begins at `bed`, a great flower and no tree, on the way home, with these already taken; the light round him is spent, and up there only the flower under him and the next one glow */ dark?: { took: readonly number[] } }
+export interface HomeRow { id: string; door: Place; flowers: readonly Flower[]; bed: Place; asleep?: readonly Place[]; awake?: number; /** A DEAD END: a trunk, no tree to go to bed in; the flower at its end taken, he turns round, his jar still in his hand (`bed` is only where it ends) */ turns?: true; /** THE DARK HALF: it begins at `bed`, a great flower and no tree, on the way home, with these already taken; the light round him is spent, and up there only the flower under him and the next one glow */ dark?: { took: readonly number[] }; /** THE GATE'S LAMP: so far from the door no light falls asleep (px; unset: a step) */ /** THE TREE HE CLIMBS: its foot; `bed` is the bough up in its crown (unset: he puts them to bed from the ground) */ foot?: Place; lamp?: number; /** and where Flicker waits for him in it, one after the other, before it goes back to the gate */ leads?: readonly Place[]; /** THE QUIET PLACE on the way home: a great flower; from there on it is the dark half */ quiet?: Place }
 export type HomePhase = 'before' | 'out' | 'bed' | 'home' | 'done';
-export type HomeEvent = 'nods' | 'wakes' | 'last' | 'bed' | 'empty' | 'turns' | 'lit' | 'flies' | 'first' | 'lifts' | 'again' | 'lands' | 'throws' | 'misses' | 'down' | 'dark' | 'shut' | 'heals' | 'bumps' | 'home';
+export type HomeEvent = 'nods' | 'wakes' | 'last' | 'bed' | 'empty' | 'turns' | 'lit' | 'flies' | 'first' | 'lifts' | 'again' | 'lands' | 'throws' | 'misses' | 'down' | 'dark' | 'shut' | 'heals' | 'bumps' | 'home' | 'quiet' | 'deep' | 'gives';
 
 export interface HomeRun {
   phase: HomePhase;
@@ -85,6 +87,10 @@ export interface HomeRun {
   /** how often the dark has shut or he has fallen, out and home; how often in a row from the same light; how often he ran into somebody, was lifted; the shutting under way (s, NaN: not) */
   /** how slow his flights are (1, or HOME.floats) */
   slow: number;
+  /** he is in the dark half, and since when (s); which flowers he has taken himself, whatever has woken since */
+  /** into which cold ones he has laid a light */
+  given: number[];
+  deep: boolean; deepT: number; took: boolean[];
   lost: [number, number]; again: number; bumps: number; lifts: number; shutT: number;
   /** held where he stumbled (s left), and over whom (-1 nobody): only once a time */
   held: number; over: number;
@@ -92,33 +98,39 @@ export interface HomeRun {
   firstT: number; firstTo: number; stood: number; mark: Place | null;
   t: number; bedT: number; homeAt: number;
 }
-export const newHome = (r: HomeRow): HomeRun => ({ phase: 'before', awake: r.dark ? 0 : r.awake ?? HOME.lights, nod: 0, taken: r.flowers.map((_, i) => !!r.dark?.took.includes(i)), healed: [], bows: r.flowers.map(() => 0), breath: 1, last: -2, inLight: true, lift: -1, liftT: 0, from: r.door, pad: -1, sits: false, open: -1, off: -1, flick: 9, to: r.door, caught: false, beats: 0, missed: 0, slow: r.dark ? HOME.floats : 1, lost: [0, 0], again: 0, bumps: 0, lifts: 0, shutT: NaN, held: 0, over: -1, firstT: NaN, firstTo: -1, stood: r.door.floor, mark: null, t: 0, bedT: 0, homeAt: NaN });
+export const newHome = (r: HomeRow): HomeRun => ({ phase: 'before', awake: r.dark ? 0 : r.awake ?? HOME.lights, nod: 0, taken: r.flowers.map((f, i) => !!f.cold || !!r.dark?.took.includes(i)), healed: [], bows: r.flowers.map(() => 0), breath: 1, last: -2, inLight: true, lift: -1, liftT: 0, from: r.door, pad: -1, sits: false, open: -1, off: -1, flick: 9, to: r.door, caught: false, beats: 0, missed: 0, slow: r.dark ? HOME.floats : 1, deep: !!r.dark, deepT: 0, took: r.flowers.map(() => false), given: [], lost: [0, 0], again: 0, bumps: 0, lifts: 0, shutT: NaN, held: 0, over: -1, firstT: NaN, firstTo: -1, stood: r.door.floor, mark: null, t: 0, bedT: 0, homeAt: NaN });
 
 export interface Hero { x: number; y: number; grounded: boolean }
 export const dirOf = (r: HomeRow): 1 | -1 => (r.bed.x > r.door.x ? 1 : -1);
 /** a flower's head, hanging over its place */
 export const headOf = (p: Flower): Place => ({ x: p.x, floor: p.floor - (p.up ?? HOME.head[p.kind]) });
 /** how far a head leans over to him now (px) */
-export const leanOf = (h: Hero, p: Flower): number => (p.kind === 'high' && !h.grounded && Math.abs(h.x - p.x) < 220 && h.y < p.floor + 60 ? Math.max(-HOME.lean, Math.min(HOME.lean, h.x - p.x)) : 0);
+export const leanOf = (h: Hero, p: Flower): number => (p.kind === 'high' && !h.grounded && Math.abs(h.x - p.x) < 220 && h.y < p.floor + 60 && h.y > p.floor - 380 ? Math.max(-HOME.lean, Math.min(HOME.lean, h.x - p.x)) : 0);
 /** he has hopped into it */
 export const touches = (h: Hero, p: Flower): boolean => !h.grounded && Math.hypot(h.x - p.x - leanOf(h, p), h.y - HOME.chest - headOf(p).floor) < HOME.touch;
+/** how many lights his jar holds now */
+export const jarOf = (r: HomeRow, s: Pick<HomeRun, 'given'>): number => (r.awake ?? HOME.lights) - s.given.length;
+/** how long they take to bed (s): up in the crown, one by one */
+export const bedOf = (r: HomeRow): number => (r.foot ? 3.6 : HOME.bed);
 /** his breath, whole, in the dark (s) */
 export const breathOf = (easy: boolean): number => (easy ? HOME.breathEasy : HOME.breath);
-/** the light he stands in on the way home: a flower's number, flowers.length the bed, -2 the door, -1 none */
+/** the light he stands in on the way home: a flower's number, flowers.length the bed, -2 the door, -3 the quiet place, -1 none */
 export function lightAt(r: HomeRow, s: HomeRun, h: Hero): number {
   const near = (p: Place, d: number) => Math.abs(h.x - p.x) <= d && h.y < p.floor + 140 && h.y > p.floor - 320;
   if (near(r.door, HOME.pool)) return -2;
-  if (!r.turns && near(r.bed, HOME.bedPool)) return r.flowers.length;
+  if (!r.turns && (near(r.bed, HOME.bedPool) || (r.foot && near(r.foot, HOME.bedPool)))) return r.flowers.length;
+  if (r.quiet && s.phase === 'home' && near(r.quiet, HOME.bedPool)) return -3;
   return r.flowers.findIndex((p, i) => !s.taken[i] && near(p, p.kind === 'old' ? HOME.oldPool : HOME.pool));
 }
 /** the next light the way he goes that is still awake: out, the next flower or the bed; home, the last he left or the door */
 export function nextLight(r: HomeRow, s: HomeRun, x: number): Place | null {
   const way = dirOf(r) * (s.phase === 'home' ? -1 : 1);
-  return [...r.flowers.filter((_, i) => !s.taken[i]), ...(s.phase === 'home' ? [r.door] : r.turns ? [] : [r.bed])].filter((p) => (p.x - x) * way > 40).sort((a, b) => Math.abs(a.x - x) - Math.abs(b.x - x))[0] ?? null;
+  return [...r.flowers.filter((_, i) => !s.taken[i]), ...(s.phase === 'home' ? [r.door, ...(r.quiet ? [r.quiet] : [])] : r.turns ? [] : [r.bed])].filter((p) => (p.x - x) * way > 40).sort((a, b) => Math.abs(a.x - x) - Math.abs(b.x - x))[0] ?? null;
 }
 /** where the dark puts him back: at the last light he had; out, a step before the last flower he passed */
 export const backTo = (r: HomeRow, s: HomeRun): Place => {
   if (s.phase === 'home' && s.mark) return s.mark;
+  if (s.last === -3) return r.quiet!;
   if (s.last < 0) return { x: r.door.x + dirOf(r) * 50, floor: r.door.floor };
   const p = s.last >= r.flowers.length ? r.bed : r.flowers[s.last];
   return s.phase === 'home' ? p : { x: p.x - dirOf(r) * 60, floor: p.floor };
@@ -126,14 +138,14 @@ export const backTo = (r: HomeRow, s: HomeRun): Place => {
 /** the flower a light comes down to: the next low one ahead that he took, for it can lift him (-1: none, or two have come down already) */
 export function heals(r: HomeRow, s: HomeRun): number {
   if (s.healed.length >= HOME.down) return -1;
-  const way = -dirOf(r), from = s.last < 0 ? r.door : s.last >= r.flowers.length ? r.bed : r.flowers[s.last];
+  const way = -dirOf(r), from = s.last === -3 ? r.quiet! : s.last < 0 ? r.door : s.last >= r.flowers.length ? r.bed : r.flowers[s.last];
   return r.flowers.map((p, i) => ({ i, d: (p.x - from.x) * way })).filter((q) => s.taken[q.i] && r.flowers[q.i].road && q.d > -60).sort((a, b) => a.d - b.d)[0]?.i ?? -1;
 }
 
 /** he has fallen, or the dark has shut: it cost a try */
 export function lose(r: HomeRow, s: HomeRun, dark: boolean, say: (e: HomeEvent, i: number) => void): void {
   s.breath = 1; s.held = 0; s.lift = -1;
-  if (s.phase !== 'home') { s.lost[0]++; s.awake = r.awake ?? HOME.lights; s.nod = 0; return; }
+  if (s.phase !== 'home') { s.lost[0]++; s.awake = jarOf(r, s); s.nod = 0; return; }
   s.lost[1]++; s.again++;
   // (put back right under a tall one that would bend, he goes on to the one after it: nothing takes him up by itself)
   if (s.open >= 0) s.off = Math.max(s.off, r.flowers[s.open].road!.findIndex((q) => q.of !== undefined && q.of === s.last));
@@ -141,7 +153,7 @@ export function lose(r: HomeRow, s: HomeRun, dark: boolean, say: (e: HomeEvent, 
   if (i >= 0) { s.again = 0; s.taken[i] = false; s.healed.push(i); say('heals', i); }
 }
 /** how long a throw takes (s) */
-export const flight = (s: Pick<HomeRun, 'from' | 'to' | 'pad' | 'slow'>): number => s.slow * (s.to.x === s.from.x && s.pad >= 0 ? HOME.up2 : (s.pad === 0 ? HOME.lift : HOME.throw) + Math.abs(s.to.x - s.from.x) * HOME.perPx);
+export const flight = (s: Pick<HomeRun, 'from' | 'to' | 'pad' | 'slow'>): number => s.slow * (s.to.x === s.from.x && s.pad >= 0 ? HOME.up2 : (s.pad === 0 ? HOME.lift : HOME.throw) + Math.abs(s.to.x - s.from.x) * HOME.perPx + Math.max(0, Math.abs(s.to.floor - s.from.floor) - 200) * HOME.perPx);
 /** where he is now, thrown or sitting: over in an arc; on a head, down with it and up again */
 export function liftAt(s: Pick<HomeRun, 'from' | 'to' | 'pad' | 'slow' | 'sits' | 'liftT'>, easy: boolean): Place {
   if (s.sits) return { x: s.to.x, floor: s.to.floor + bowOf(s, easy) };
@@ -153,10 +165,10 @@ export const sitOf = (s: Pick<HomeRun, 'pad' | 'slow'>, easy: boolean): number =
 /** how far a head is bowed under him (px) */
 export const bowOf = (s: Pick<HomeRun, 'liftT' | 'pad' | 'slow'>, easy: boolean): number => 34 * Math.sin(Math.min(1, s.liftT / sitOf(s, easy)) * Math.PI * 0.6);
 /** where he is thrown next from the head he sits on, or the first of the road if he is only just lifted: the head, or the ground at the road's end */
-export function aheadOf(r: HomeRow, s: Pick<HomeRun, 'lift' | 'pad' | 'taken'>, k = s.pad): { n: number; to: Place } {
+export function aheadOf(r: HomeRow, s: Pick<HomeRun, 'lift' | 'pad' | 'taken' | 'took'>, k = s.pad): { n: number; to: Place } {
   const f = r.flowers[s.lift], road = f.road!;
   let n = k + 1; while (n < road.length && road[n].of !== undefined && s.taken[road[n].of!]) n++;
-  return n < road.length ? { n, to: { x: road[n].x, floor: road[n].floor } } : { n: -1, to: f.down! };
+  return n < road.length ? { n, to: { x: road[n].x, floor: road[n].floor } } : { n: -1, to: f.find?.left.every((i) => !s.took[i]) ? f.find.to : f.down! };
 }
 /** on to the next head of flower i's road after head k that is still there; the last of them throws him down to the ground at the road's end */
 function throwOn(r: HomeRow, s: HomeRun, k: number, at: Place): void {
@@ -167,7 +179,7 @@ function ride(r: HomeRow, s: HomeRun, dt: number, flick: boolean, easy: boolean,
   s.liftT += dt; s.breath = 1; s.flick = flick ? 0 : s.flick + dt;
   if (!s.sits) {
     if (s.liftT < flight(s)) return;
-    if (s.pad < 0) { s.lift = -1; s.mark = { ...s.to }; say('down', 0); return; }
+    if (s.pad < 0) { s.lift = -1; s.mark = { ...s.to }; if (r.quiet && s.to.x === r.quiet.x) s.held = HOME.sinks; say('down', 0); return; }
     s.sits = true; s.liftT = 0; say('lands', s.pad); return;
   }
   if (s.flick <= s.liftT + HOME.early && s.liftT >= HOME.spring) {
@@ -194,12 +206,13 @@ export function stepHome(r: HomeRow, s: HomeRun, dt: number, h: Hero, easy: bool
   if (s.phase === 'done') return;
   const dir = dirOf(r), n = r.flowers.length;
   if (s.phase === 'before' && r.dark) { if ((h.x - r.bed.x) * dir < -60) { s.phase = 'home'; s.last = n; say('empty', 0); } else return; }
-  if (s.phase === 'before') { if ((h.x - r.door.x) * dir > 60) s.phase = 'out'; else return; }
+  if (s.phase === 'before') { if ((h.x - r.door.x) * dir > (r.lamp ?? 60)) s.phase = 'out'; else return; }
   s.t += dt;
   s.held = Math.max(0, s.held - dt);
   if (h.grounded && s.lift < 0) s.stood = h.y;
-  if (!Number.isNaN(s.firstT) && ((s.firstT += dt) >= HOME.first1[r.turns ? 1 : 0] || Math.abs(h.x - r.flowers[s.firstTo].x) < HOME.sooner[r.turns ? 1 : 0])) { s.firstT = NaN; s.taken[s.firstTo] = false; say('first', s.firstTo); }
+  if (!Number.isNaN(s.firstT) && ((s.firstT += dt) >= HOME.first1[r.turns ? 1 : 0] || Math.abs(h.x - r.flowers[s.firstTo].x) < HOME.sooner[r.turns || r.foot ? 1 : 0])) { s.firstT = NaN; s.taken[s.firstTo] = false; say('first', s.firstTo); }
   if (!Number.isNaN(s.shutT)) { s.shutT += dt; if (s.shutT >= HOME.shuts) { s.shutT = NaN; lose(r, s, true, say); say('shut', s.last); } return; }
+  if (s.deep && s.phase === 'home') s.deepT += dt;
   if (s.lift >= 0) { ride(r, s, dt, flick, easy, say); return; }
   // somebody asleep on the road: over him, or into him
   const on = (r.asleep ?? []).findIndex((p) => Math.abs(h.x - p.x) < HOME.back_.w / 2 + 16 && h.y > p.floor - HOME.back_.h + 6 && h.y < p.floor + 20);
@@ -208,22 +221,26 @@ export function stepHome(r: HomeRow, s: HomeRun, dt: number, h: Hero, easy: bool
   if (s.phase === 'out') {
     r.flowers.forEach((p, i) => {
       if (Math.abs(h.x - p.x) < 60 && Math.abs(h.y - p.floor) < 260 && h.grounded) s.last = i;
+      // (a cold one: the sleepiest light goes into it, one that has nodded off already if there is one)
+      if (p.cold) { if (s.taken[i] && touches(h, p)) { s.taken[i] = false; s.given.push(i); s.awake = Math.min(s.awake, jarOf(r, s)); say('gives', i); } return; }
       if (s.taken[i] || p.kind === 'old' || !touches(h, p)) return;
       // (only a hop from its own bough is a hop into a low one: who flies over the gap and lands under it has not chosen it)
       if (p.kind === 'low' && Math.abs(s.stood - p.floor) > 20) return;
-      s.taken[i] = true; s.awake = r.awake ?? HOME.lights; s.nod = 0; s.breath = 1; say('wakes', i);
+      s.taken[i] = s.took[i] = true; s.awake = jarOf(r, s); s.nod = 0; s.breath = 1; say('wakes', i);
     });
     if (rests(r, s, h)) { /* (by the trunk they rest) */ } else if (s.awake > 0) { s.nod += dt; if (s.nod >= (easy ? HOME.nodsEasy : HOME.nods)) { s.nod = 0; s.awake--; say(s.awake ? 'nods' : 'last', s.awake); } } else { s.breath = Math.max(0, s.breath - dt / HOME.out); if (s.breath <= 0) { s.shutT = 0; say('dark', -1); } }
     if (r.turns) { if (s.taken[n - 1]) { s.phase = 'home'; s.shutT = NaN; s.last = n - 1; say('turns', 0); sendFirst(r, s, say); } return; }
-    if ((h.x - r.bed.x) * dir > -40 && h.grounded) { s.phase = 'bed'; s.bedT = 0; s.shutT = NaN; s.last = n; say('bed', s.awake); }
+    if ((h.x - r.bed.x) * dir > -40 && h.grounded && Math.abs(h.y - r.bed.floor) < 60) { s.phase = 'bed'; s.bedT = 0; s.shutT = NaN; s.last = n; say('bed', s.awake); }
     return;
   }
-  if (s.phase === 'bed') { s.bedT += dt; if (s.bedT >= HOME.bed) {
+  if (s.phase === 'bed') { s.bedT += dt; if (s.bedT >= bedOf(r)) {
     s.phase = 'home'; s.awake = 0; s.breath = 1; say('empty', 0);
     sendFirst(r, s, say);
   } return; }
   // (back from a dead end the jar is in his hand still, and nods off on the way: his breath is only wanted after the last)
   if (s.awake > 0 && !rests(r, s, h) && (s.nod += dt) >= (easy ? HOME.nodsEasy : HOME.nods)) { s.nod = 0; s.awake--; say(s.awake ? 'nods' : 'last', s.awake); }
+  // (THE QUIET PLACE behind him, the light round him has gone out: from here on they float)
+  if (r.quiet && !s.deep && (h.x - r.quiet.x) * dir < -60) { s.deep = true; s.slow = HOME.floats; say('deep', 0); }
   // a flower he left, right before him: he steps on it, and up
   const up = r.flowers.findIndex((p, i) => p.road && !s.taken[i] && h.grounded && Math.abs(h.x - p.x) < HOME.near && Math.abs(h.y - p.floor) < 20);
   if (up >= 0) { s.lift = up; s.lifts++; s.last = up; s.again = 0; throwOn(r, s, -1, { x: h.x, floor: h.y }); say('lifts', up); return; }
@@ -239,17 +256,18 @@ export function stepHome(r: HomeRow, s: HomeRun, dt: number, h: Hero, easy: bool
 
 /** what is wrong with a road, in words */
 export function homeFaults(r: HomeRow): string[] {
-  const dir = dirOf(r), xs = [r.door.x, ...r.flowers.map((p) => p.x), r.bed.x], out: string[] = [];
-  if (xs.some((x, i) => i > 0 && (x - xs[i - 1]) * dir < 100)) out.push(`the road '${r.id}': its flowers stand in a row from the door to the bed, 100 px apart at the least`);
+  const dir = dirOf(r), all = [r.door, ...r.flowers, r.bed], out: string[] = [];
+  // (one over the other, a storey of the tree apart, they may stand as they like)
+  if (all.some((p, i) => i > 0 && Math.abs(p.floor - all[i - 1].floor) < 300 && (p.x - all[i - 1].x) * dir < 100)) out.push(`the road '${r.id}': its flowers stand in a row from the door to the bed, 100 px apart at the least`);
   // (nobody goes home in the black: from one light nobody can take to the next is one breath, feeling his way on the ground and flying as ever, with a tenth over)
-  const sure: Array<[number, number]> = [[r.door.x, HOME.pool], ...r.flowers.filter((p) => p.kind === 'old').map((p): [number, number] => [p.x, HOME.oldPool]), ...(r.turns ? [] : [[r.bed.x, HOME.bedPool] as [number, number]])];
+  const sure: Array<[number, number]> = [[r.door.x, HOME.pool], ...r.flowers.filter((p) => p.kind === 'old').map((p): [number, number] => [p.x, HOME.oldPool]), ...(r.quiet ? [[r.quiet.x, HOME.bedPool] as [number, number]] : []), ...(r.turns ? [] : [[r.bed.x, HOME.bedPool] as [number, number]])]; sure.sort((a, b) => (a[0] - b[0]) * dir);
   for (let i = 1; i < sure.length; i++) { const d = Math.abs(sure[i][0] - sure[i - 1][0]) - sure[i][1] - sure[i - 1][1]; if (d > HOME.breath * (HOME.run - HOME.feels / 3) * 0.9) out.push(`the road '${r.id}': ${Math.round(d)} px of dark between two lights nobody can take`); }
   for (const p of r.flowers) {
 if (p.road && (p.kind !== 'low' || !p.down || !p.road.length)) out.push(`the road '${r.id}': the flower at x ${p.x} throws him from low, to a head at the least, and to the ground at its end`);
     for (const [k, q] of (p.road ?? []).entries()) if ((q.x - (k ? p.road![k - 1].x : p.x)) * dir > -100 || q.under - q.floor < 180) out.push(`the road '${r.id}': the head at x ${q.x} stands on towards home, 100 px at the least, and high over its bough`);
     if (p.kind !== 'old' && (r.asleep ?? []).some((q) => Math.abs(q.x - p.x) < 100 && Math.abs(q.floor - p.floor) < 60)) out.push(`the road '${r.id}': somebody sleeps under the flower at x ${p.x}: one hop would be two answers`);
   }
-  const lit = [r.door.x, ...r.flowers.filter((p) => p.kind !== 'old').map((p) => p.x), r.bed.x];
+  const lit = [r.door.x + dir * (r.lamp ?? 0), ...r.flowers.filter((p) => p.kind !== 'old' && !p.cold).map((p) => p.x), r.bed.x];
   for (let i = 1; i < lit.length; i++) if (Math.abs(lit[i] - lit[i - 1]) > (r.awake ?? HOME.lights) * HOME.nods * HOME.run) out.push(`the road '${r.id}': no jar lasts from ${lit[i - 1]} to ${lit[i]}`);
   return out;
 }
