@@ -1,6 +1,6 @@
 # World 9, pitch 1: THE GAME (READ-1, Fri 12-25, for the lead)
 
-Lens: the old game. For each level, the moment that made people put in another coin, and that moment, whole, in ours. Nothing here is played or built. Every sign, gag and ending that isn't in the ground file is mine and needs your yes. The level texts keep to 170 words; what I looked up and the prototypes stand in two tables below, so they aren't in that count.
+Lens: the old game. For each level, the moment that made people put in another coin, and that moment, whole, in ours. Nothing here is played or built. Every sign, gag and ending that isn't in the ground file is mine and needs your yes. The level texts keep to about 170 words; what I looked up and the prototypes stand in two tables below, so they aren't in that count.
 
 **What I found under the nine.** In each old game the danger had one law and you had another. Here they share one. The heat climbs through the holes he makes. The boulder flips steps as he does. The spark hops where he hopped. **"It plays by my rules. So I can use it."** That is the one line that ties them together, and it is also how you play with the Drake: a coal is only a thing that goes over and comes back.
 
@@ -144,7 +144,7 @@ Numbers I use: his double jump rises about 168 px (I measured it today in the 8-
 | 9-6 | one puddle, three hunters, a ledge too high | nobody ever gives the coat away on purpose | coat S, poppers M | the hunters' pictures *(guess)* |
 | 9-7 | two trees, one steam, the seeds | they wait more than they fly | the pull **L** (stroke, picture, flight), seeds S | steam on a clock *(read)* |
 | 9-8 | six pegs, one dead end, one lamp | they keep running and never plan a hop | recorded path M, thread S | a giant hand that copies him *(read)*: near, not the same |
-| 9-9 | three rooms, two things, one hole | it is only fetching | two hands M, tools S each | carrying one thing, floors on a beat *(read)* |
+| 9-9 | three rooms, two things, one hole | it is only fetching | two hands M, tools S each | floors on a beat *(read)*; carrying one thing *(from STAGE-RULES, not the code)* |
 
 # The seven questions, and the heat: where my answer is weak
 1. **Decide or keep up?** 9-3's first two beats only ask him to keep up. It begins to decide at the black bark.
