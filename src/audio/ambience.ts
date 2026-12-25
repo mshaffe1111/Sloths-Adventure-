@@ -20,12 +20,15 @@ export type AmbientType =
   | 'ancient_echo'
   | 'twilight_crickets'
   | 'volcanic_hum'
-  | 'thunderstorm';
+  | 'thunderstorm'
+  // (no world's: the first world's wind with nobody singing in it: high up at night, 8-6; ENG-SWIM)
+  | 'wind_only';
 
 /** each place's recorded bed: the world it was made for */
 export const AMB_WORLD: Readonly<Record<AmbientType, number>> = {
   gentle_breeze: 1, river_flow: 2, deep_cave: 3, waterfall: 4, tropical_birds: 5,
   swamp_croaks: 6, ancient_echo: 7, twilight_crickets: 8, volcanic_hum: 9, thunderstorm: 10,
+  wind_only: 1,
 };
 export const AMBIENT_TYPES = Object.keys(AMB_WORLD) as AmbientType[];
 

@@ -177,6 +177,10 @@ class SoundEngine {
   quietPlace(on: boolean) {
     this.c.quiet(on);
   }
+  /** a stage says how much of its tune is heard (StagePiece.soundsLike; ENG-SWIM): 1 all of it, 0 none */
+  tuneShare(share: number) {
+    this.c.quiet(share >= 1 ? false : share);
+  }
   quietLine(name: PhraseName) {
     this.c.phrase(name);
   }
@@ -192,7 +196,16 @@ class SoundEngine {
     this.c.setMusicState(s);
   }
   setAmbient(type: AmbientType | null) {
-    this.c.setAmbient(type);
+    this.worldAir = type;
+    this.c.setAmbient(type && (this.stageAir ?? type));
+  }
+  private worldAir: AmbientType | null = null;
+  private stageAir: AmbientType | null = null;
+  /** a stage has an air of its own (StagePiece.soundsLike; ENG-SWIM), whatever the screens ask for meanwhile (a pause, and on again), till it says null */
+  ownAir(type: AmbientType | null) {
+    if (type === this.stageAir) return;
+    this.stageAir = type;
+    this.setAmbient(this.worldAir);
   }
   /** Dot's bubble opens in play: a soft chirp, once per line, and the music dips a moment (SN-7) */
   /** the Android app went to the background, or lost Android's audio focus (a call ringing, an alarm), or got it back: no sound while either holds */
@@ -319,6 +332,8 @@ class SoundEngine {
   /** a big soft one in her sleep: she sighs, a second long; she turns over and comes down beside him (swoopTurns.ts) [ENG-SWIM] */
   playSheSighs() { this.c.fx('sheSighs'); }
   playSheFlops() { this.c.fx('sheFlops'); }
+  /** one soft beat of very large wings, somewhere below (8-6's second shadow; ENG-SWIM) */
+  playSheBeats() { this.c.fx('sheBeats'); }
   playSleepersBreathe() { this.c.fx('sleepersBreathe'); }
   stoneSays(say: 'ha' | 'wakes' | 'no' | 'stirs' | 'home', beat = 0) { if (say === 'wakes') this.c.fx('giantBreath'); this.c.stoneSays(say, beat); }
   /** a teapot's lid tapping and its whistle rising before it pours (`step` 0..7: pieces/darePiece.ts) [ENG-W5F] */

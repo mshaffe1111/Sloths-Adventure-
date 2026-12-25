@@ -10,6 +10,9 @@ import { DOT_HINTS } from './finds.ts';
 import { clearFlag, flagFor } from './flagResume.ts';
 import { STAGE_LINES } from './pokeyJournal.ts';
 import type { SwoopPiece } from './pieces/swoopPiece.ts';
+import { sound } from './audio.ts';
+import { QUIET, QuietBus } from '../audio/quietBus.ts';
+import { BEATS } from './swoopArt.ts';
 import { asNativeApp, levelConfig, run, step } from './saveEngineHarness.ts';
 import { stageBackdropStem } from './stageBackdrops.ts';
 import { person, PEOPLE } from '../../tools/inspect/swoopPeople.ts';
@@ -60,4 +63,27 @@ test("Dot's little map hangs on the dead top: his as he lands there, kept at onc
   // (he stands up there as long as he likes)
   q.thumb.up(1); for (let i = 0; i < 180; i++) step(r); assert.equal(q.f.mode, 'perch'); assert.deepEqual([shown, said], [[], []]);
   r.e.exitTotemReached = true; step(r, 3); assert.deepEqual(shown, ['w8_pocket']); r.e.stop();
+});
+
+test('what is heard: the night tune at half on the ground; in the air no tune, the wind, and each beat of her wings while they are open; the tune again on the last bed; and all of it back as it was when he leaves', () => {
+  const was = { t: sound.tuneShare, a: sound.ownAir, b: sound.playSheBeats }, log: string[] = [], beats: number[] = [], opens: number[] = []; let last = '', open = false, r: Run | null = null, tune = -1, air: string | null = 'none';
+  sound.tuneShare = (n) => { tune = n; }; sound.ownAir = (n) => { air = n; }; sound.playSheBeats = () => { assert.ok(flight(r!).other()?.held, 'heard and not there, or folded'); beats.push(r!.e.gameTime); };
+  try {
+    r = run(ID, 1); r.e.isRunning = true; const p = flight(r); step(r); const now = () => { const s = `${tune} ${air}`; if (s !== last) log.push((last = s)); };
+    now(); p.part = 'flies'; Object.assign(p.f, { mode: 'perch', x: p.crests[0].x, y: p.crests[0].y, stale: false, rested: true });
+    fly(r, (q) => { now(); const o = !!q.other()?.held; if (o && !open) opens.push(r!.e.gameTime); open = o; return q.part === 'foot'; }); now();
+    assert.deepEqual(log, ['0.5 null', '0 wind_only', '0.5 null']);
+    assert.ok(opens.length >= 3 && opens.every((o) => beats.some((t) => Math.abs(o - t) < 0.75)) && beats.every((t) => t % BEATS < 0.05 || opens.some((o) => Math.abs(o - t) < 0.05)), `${beats.length} beats (${beats.map((t) => t.toFixed(1))}), ${opens.length} times she opened: as she is seen, never else`);
+    assert.ok(beats.every((t, i) => !i || t - beats[i - 1] > 0.7), 'never two on top of each other');
+    r.e.stop(); now(); assert.equal(last, '1 null');
+  } finally { Object.assign(sound, { tuneShare: was.t, ownAir: was.a, playSheBeats: was.b }); }
+});
+
+test('half a tune: it sinks to a half at the pace of a quiet place and no further, from there to nothing, and back; the air a level has of its own holds through the pause screen, and the world\'s comes back after it', () => {
+  const calls: Array<[number, number]> = [], ctx = { currentTime: 0, createGain: () => ({ connect() {}, gain: { value: 1, cancelScheduledValues() {}, setValueAtTime() {}, linearRampToValueAtTime: (v: number, t: number) => calls.push([v, t]) } }) };
+  const b = new QuietBus({ ctx, music: {} } as never); b.set(0.5); b.set(0.5); ctx.currentTime = 10; b.set(0); ctx.currentTime = 20; b.set(false);
+  assert.deepEqual(calls, [[0.5, QUIET.sink / 2], [0, 10 + QUIET.sink / 2], [1, 20 + QUIET.sink]]);
+  const c = (sound as unknown as { c: { setAmbient(t: string | null): void } }).c, set = c.setAmbient, airs: Array<string | null> = []; c.setAmbient = (t) => { airs.push(t); };
+  try { sound.setAmbient('twilight_crickets'); sound.ownAir('wind_only'); sound.ownAir('wind_only'); sound.setAmbient('twilight_crickets'); sound.setAmbient(null); sound.setAmbient('twilight_crickets'); sound.ownAir(null); } finally { c.setAmbient = set; sound.setAmbient(null); }
+  assert.deepEqual(airs, ['twilight_crickets', 'wind_only', 'wind_only', null, 'wind_only', 'twilight_crickets']);
 });

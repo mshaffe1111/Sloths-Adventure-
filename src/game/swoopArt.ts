@@ -170,12 +170,14 @@ export function drawOwnShadow(ctx: CanvasRenderingContext2D, T: Treetops, x: num
   layShadow(ctx, T, x, (18 + 42 * k) * (0.55 + 0.75 * open), (u) => 4 + (7 + 13 * k) * Math.sqrt(Math.max(0, 1 - u * u)));
   ctx.globalAlpha = g;
 }
+/** one beat of her wings every so often (s); heard too, swoopPiece.ts */
+export const BEATS = 2.4;
 /** THE SECOND SHADOW on the leaves at x, `high` px under the one who throws it. ONE WHOLE SHAPE, never bent to the leaves (the lead and W8-PITCH-2, 12-24: bent it read as a crack): two wings,
  *  spread along the slope and tilted with it as a whole while he should hold; folded, a slim dart with its head down the slope when he should let go. Its edge is moonlit, and once in a while
  *  the wings beat, so the eye knows it lives. Where the leaves lie under the picture it lies flat along the picture's foot: it is never out of sight */
 export function drawBigShadow(ctx: CanvasRenderingContext2D, T: Treetops, x: number, high: number, open: number, t: number, v: View, /** in paint: the wood she lies on */ wood?: SwoopRow): void {
   const R = 95, a = T.at(x - R), b = T.at(x + R), lean = Math.max(-1.05, Math.min(1.05, Math.atan2(b - a, 2 * R))), on = (T.at(x) * 2 + a + b) / 4 + 50 * Math.cos(lean), foot = v.y + v.h - 50, tilt = lean * Math.max(0, 1 - Math.max(0, on - foot) / 90), k = Math.max(0.78, 1 - high / 2200);
-  const q = (t % 2.4) / 0.6, beat = q < 1 ? Math.sin(q * Math.PI) ** 2 : 0, o = 0.2 + 0.8 * open * (1 - 0.45 * beat), shut = 1 - open, down = lean >= 0 ? 1 : -1;
+  const q = (t % BEATS) / 0.6, beat = q < 1 ? Math.sin(q * Math.PI) ** 2 : 0, o = 0.2 + 0.8 * open * (1 - 0.45 * beat), shut = 1 - open, down = lean >= 0 ? 1 : -1;
   if (wood && glint(ctx, wood, x - Math.sin(tilt) * 50, Math.min(on, foot), (c) => { c.rotate(tilt + down * shut * (Math.PI / 2)); c.scale(GLINT.size * k * (0.95 + 0.2 * shut), GLINT.size * k * (0.9 + 0.3 * shut)); wings(c, o); })) return;
   ctx.save();
   // (in on the leaves, not out over the air beside them)

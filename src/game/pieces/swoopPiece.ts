@@ -29,7 +29,7 @@ import { greatReady } from '../swoopGreat.ts';
 import { hemReady, layRim } from '../swoopTops.ts';
 import { drawSky } from '../swoopSky.ts';
 import { kinOf, peekAt, sleepersReady } from '../swoopSleepers.ts';
-import { drawBedLight, drawBigShadow, drawGap, drawHanging, drawOwnShadow, paintOwnShadow, HANG, HANGS_SHORT, drawMoonStone, drawSleeper, drawTreetops, drawWindow, sketchHills, sketchMoon, warmTreetops } from '../swoopArt.ts';
+import { BEATS, drawBedLight, drawBigShadow, drawGap, drawHanging, drawOwnShadow, paintOwnShadow, HANG, HANGS_SHORT, drawMoonStone, drawSleeper, drawTreetops, drawWindow, sketchHills, sketchMoon, warmTreetops } from '../swoopArt.ts';
 
 /** any finger, anywhere: down or not. `running`: he came here on his own feet, and a thumb that lay there already is the one he ran with: it is no hold yet (`counts`). One that comes down now always is */
 export class AnyFinger implements ThumbReader {
@@ -74,6 +74,8 @@ const notes = (all: readonly number[]): void => { for (const n of all) sound.pla
 const AIR = { after: 3, some: 0.65, all: 5, /** once it has had to come in so many valleys it stays, for the rest of the flight (the lead, 12-24) */ stays: 3 } as const;
 /** how deep into the leaves he is still seen (px) */
 const INTO = 30;
+/** WHAT IS HEARD (the lead, 12-25): on the ground the night's tune at half; in the air no tune and no crickets, the wind and her wings; and the tune again as he comes down on the last bed */
+const NIGHT_TUNE = { tune: 0.5 } as const, ONLY_WIND = { tune: 0, air: 'wind_only' } as const;
 /** he is up on a dead top if he comes this near its middle, at most this much under its tip or over it (px), and not faster up than this (px/s) */
 const MAST = { wide: 58, short: 45, over: 45, fast: 420 } as const;
 /** somebody asleep: where, on which crown (or in which wave's dip), and when he woke */
@@ -172,6 +174,9 @@ export class SwoopPiece implements StagePiece {
     this.masts = this.crests.flatMap((c) => (c.mast ? [{ holds: c.holds, x: c.x + c.mast[0], y: c.y - c.mast[1], foot: this.tops.at(c.x + c.mast[0]), found: NaN }] : []));
   }
   exit() { notes(DOOR); }
+  /** the night's tune, half as loud as elsewhere, on his feet and again on the last bed; between them only the wind, and somebody's wings (the lead, 12-25) */
+  private opened = false; private beat = -9;
+  soundsLike(): { tune: number; air?: 'wind_only' } { return this.part === 'flies' && Number.isNaN(this.home) ? ONLY_WIND : NIGHT_TUNE; }
   settle() { if (!this.gray) { this.pictures(); warmTreetops(this.row); } warmHeroRope(); }
   /** every picture of the flight is asked for as it is made, so that whoever starts the level can wait for them all (stageReady.ts, ToyPage.tsx): asked for as each is first drawn, gray stand-ins stood in the paint till it came */
   private pictures() { hemReady(); skyReady(); sleepersReady(); dozerReady(); greatReady(); farReady(); breathReady(); canopyReady(); mastReady(); if (this.row.foot) footReady(); }
@@ -187,6 +192,8 @@ export class SwoopPiece implements StagePiece {
     // (and the one he ran in with, still lying there a good while after: "hold to fly", it says, and he holds)
     if (this.thumb.lies && !this.log.length && !this.thumb.held && host.t - this.since > ENDS.means) { this.thumb.counts(); this.f.stale = false; }
     const f = this.f; this.turnsOver(dt, host);
+    // (the second shadow is heard as she is seen: as her wings open, and at every beat of them, swoopArt.ts drawBigShadow)
+    const open = !!this.other()?.held; if (open && (!this.opened || Math.floor(host.t / BEATS) !== Math.floor((host.t - dt) / BEATS)) && host.t - this.beat > 0.7) { sound.playSheBeats(); this.beat = host.t; } this.opened = open;
     // (beside her a thumb down is "ready", and tips her over: it is she who throws him)
     const waits = !this.flops && f.mode === 'perch' && !!this.turners.find((q) => q.i === this.crest), held = this.thumb.held && !(waits && !f.stale); this.flops = false; // (one that is stale stays so till it lifts)
     // (seen at once: his leaf opens over him as he presses, and he waits for her with it)

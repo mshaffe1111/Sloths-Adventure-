@@ -386,6 +386,12 @@ export const SFX: Record<string, Fx> = {
     noise(core, { t, type: 'lowpass', f0: 1100, f1: 260, q: 0.7, peak: 0.34, attack: 0.012, dec: 0.2, dst: d, pink: true });
     noise(core, { t: t + 0.05, type: 'bandpass', f0: 2300, f1: 1300, q: 0.8, peak: 0.2, attack: 0.06, dec: 0.45, dst: d, pink: true });
   },
+  /** [ENG-SWIM] one slow beat of very large wings a way off (8-6's second shadow): a soft push of air down, and a smaller one as they come up. Nothing in it is a knock: he may just think he heard it */
+  sheBeats(core) {
+    const t = core.ctx.currentTime, d = out(core, 1.1);
+    noise(core, { t, type: 'bandpass', f0: 900, f1: 380, q: 0.8, peak: 0.5, attack: 0.07, dec: 0.26, dst: d, pink: true });
+    noise(core, { t: t + 0.34, type: 'bandpass', f0: 1300, f1: 820, q: 1, peak: 0.18, attack: 0.09, dec: 0.2, dst: d, pink: true });
+  },
   /** [ENG-SWIM] a hollow tree full of small sleepers breathes out (swoopBreath.ts): one soft breath, two seconds, falling; many noses, so two a little apart. Softer than a sleeper's snore */
   sleepersBreathe(core) {
     const t = core.ctx.currentTime, d = out(core, 0.8);

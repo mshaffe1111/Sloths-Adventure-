@@ -12,14 +12,16 @@ const b = await chromium.launch(), page = await (await b.newContext()).newPage()
 await page.goto(`http://127.0.0.1:${port}/`);
 const all = await page.evaluate(async () => {
   const { AudioCore } = await import('/src/audio/core.ts'), { runFx } = await import('/src/audio/sfx.ts');
+  const { loadBed } = await import('/src/audio/sfxRecLoader.ts'), { BED_DB } = await import('/src/audio/sfxRecLevels.ts');
+  const bed = (w) => async (c) => { const q = c.ctx.createBufferSource(), g = c.ctx.createGain(); q.buffer = await loadBed(c, w); g.gain.value = 10 ** (BED_DB[w] / 20); q.connect(g); g.connect(c.amb); q.start(0, 5); };
   const res = {};
   for (const [name, secs, go] of [
-    ['she sighs', 1.8, (c) => runFx('sheSighs', c, null, 0)], ['she flops', 1.2, (c) => runFx('sheFlops', c, null, 0)], ['the trees breathe', 2.4, (c) => runFx('sleepersBreathe', c, null, 0)],
+    ['she sighs', 1.8, (c) => runFx('sheSighs', c, null, 0)], ['she flops', 1.2, (c) => runFx('sheFlops', c, null, 0)], ['she beats her wings', 1.4, (c) => runFx('sheBeats', c, null, 0)], ['the trees breathe', 2.4, (c) => runFx('sleepersBreathe', c, null, 0)],
     ['down on the last bed', 1.4, (c) => { for (const n of [0, 7, 12]) runFx('roadStep', c, null, n); }], ['they wake', 1.2, (c) => { for (const n of [-5, -4]) runFx('roadStep', c, null, n); }],
-    ['for comparison: he lands softly', 1, (c) => runFx('land', c, null, 0.12)], ['for comparison: he lands, 0.35', 1, (c) => runFx('land', c, null, 0.35)], ['for comparison: a thump', 1, (c) => runFx('land', c, null, 1)], ['for comparison: leaves', 1, (c) => runFx('leaf', c, null, 0)],
+    ['the wind in the air', 3, bed(1)], ['for comparison: the crickets on the ground', 3, bed(8)], ['for comparison: he lands softly', 1, (c) => runFx('land', c, null, 0.12)], ['for comparison: he lands, 0.35', 1, (c) => runFx('land', c, null, 0.35)], ['for comparison: a thump', 1, (c) => runFx('land', c, null, 1)], ['for comparison: leaves', 1, (c) => runFx('leaf', c, null, 0)],
   ]) {
     const ctx = new OfflineAudioContext(2, Math.round(secs * 44100), 44100), core = new AudioCore(ctx, { lightRoom: true, recorded: true });
-    go(core);
+    await go(core);
     const buf = await ctx.startRendering(), l = buf.getChannelData(0), r = buf.getChannelData(1);
     let peak = 0, loud = 0;
     for (let i = 0; i < l.length; i++) peak = Math.max(peak, Math.abs(l[i]), Math.abs(r[i]));

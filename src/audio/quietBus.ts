@@ -23,30 +23,31 @@ const valueAt = (r: Ramp, t: number) => (t >= r.t1 ? r.to : r.from + ((r.to - r.
 export class QuietBus {
   /** the music plays into this */
   readonly input: GainNode;
-  quiet = false;
+  quiet: boolean | number = false;
   private ramp: Ramp = { from: 1, to: 1, t0: 0, t1: 0 };
   private line: { bus: GainNode; until: number } | null = null;
 
-  constructor(private readonly core: AudioCore, quiet = false) {
+  constructor(private readonly core: AudioCore, quiet: boolean | number = false) {
     this.input = core.ctx.createGain();
     this.input.connect(core.music);
-    if (quiet) {
-      this.quiet = true;
-      this.ramp = { from: 0, to: 0, t0: 0, t1: 0 };
-      this.input.gain.setValueAtTime(0, core.ctx.currentTime);
+    if (quiet !== false) {
+      const to = typeof quiet === 'number' ? quiet : 0;
+      this.quiet = quiet;
+      this.ramp = { from: to, to, t0: 0, t1: 0 };
+      this.input.gain.setValueAtTime(to, core.ctx.currentTime);
     }
   }
 
-  /** the music sinks away, or comes back: from wherever it is, at the same pace */
-  set(quiet: boolean) {
+  /** the music sinks away, or comes back: from wherever it is, at the same pace. A number: only so far that this much of it is left (0 to 1; ENG-SWIM) */
+  set(quiet: boolean | number) {
     if (quiet === this.quiet) return;
     this.quiet = quiet;
-    const t = this.core.ctx.currentTime, from = valueAt(this.ramp, t), to = quiet ? 0 : 1, g = this.input.gain;
+    const t = this.core.ctx.currentTime, from = valueAt(this.ramp, t), to = typeof quiet === 'number' ? quiet : quiet ? 0 : 1, g = this.input.gain;
     this.ramp = { from, to, t0: t, t1: t + QUIET.sink * Math.abs(to - from) };
     g.cancelScheduledValues(t);
     g.setValueAtTime(from, t);
     g.linearRampToValueAtTime(to, this.ramp.t1);
-    if (!quiet) this.letGo();
+    if (to > 0) this.letGo();
   }
 
   /** one line, alone, soft: returns how long it sounds (s) */
