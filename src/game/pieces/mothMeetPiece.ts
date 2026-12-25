@@ -4,6 +4,7 @@
  * is too high for his own two hops: his flick pushes him off her and up on to it. "Sorry!" Who only hangs on is set down again, and she goes back to her flower. So he knows what she is before anything is under him but
  * a floor. No stage id, world number or x of its own.
  */
+import { SecondFlick } from './secondFlick.ts';
 import { drawLeafDeep, drawLeafRoof, loadNightWood } from '../nightWood.ts';
 import { mothPaint } from '../mothArt.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
@@ -46,6 +47,7 @@ export class MothMeetPiece implements StagePiece {
   private sprung = 9;
   private said: { text: string; t: number } | null = null;
   private readonly fresh: FreshThumb;
+  private readonly second = new SecondFlick();
   private readonly sat: { x: number; y: number };
   private readonly roof: number;
   constructor(host: PieceHost, readonly row: MothRow) { this.m = newMoth({ ...row }); this.sat = { x: row.x, y: row.y }; this.roof = row.meets!.roof; this.fresh = new FreshThumb(host); this.sit(); this.t = 9; }
@@ -76,7 +78,7 @@ export class MothMeetPiece implements StagePiece {
     if (this.mode === 'holds') {
       const k = Math.min(1, this.t / MEET.rises), top = this.sat.y - MEET.high * k * (2 - k);
       if (this.t < MEET.holds) { m.vy = (top - m.y) / dt; m.y = top; m.vx = 0; m.x = this.sat.x + 3 * Math.sin(host.t * 9); } else { m.vy = MEET.down; m.y = Math.min(this.sat.y, m.y + MEET.down * dt); }
-      p.jumpsLeft = 1; p.isDoubleJumping = false; p.vx = 0; p.vy = -110;
+      p.jumpsLeft = this.second.jumps(host); p.isDoubleJumping = false; p.vx = 0; p.vy = -110;
     } else if (this.mode === 'back') {
       // (she sets him down, shakes herself, and sits again as if nothing had been)
       const d = this.sat.y - m.y; m.y += d * Math.min(1, 8 * dt); if (this.t > 0.4) this.sit();
@@ -109,7 +111,7 @@ export class MothMeetPiece implements StagePiece {
       return true;
     }
     if (!this.quiet && this.mode === 'sits' && this.t > MEET.again && Math.abs(p.x - m.x) < MEET.near && Math.abs(p.y - MOTH.hang - m.y) < MEET.tall) {
-      this.mode = 'holds'; this.t = 0; m.mode = 'held'; m.t = 0; m.glad = false; m.mood = 0; this.ox = p.x - m.x; this.oy = p.y - MOTH.hang - m.y; this.said = null;
+      this.second.took(host); this.mode = 'holds'; this.t = 0; m.mode = 'held'; m.t = 0; m.glad = false; m.mood = 0; this.ox = p.x - m.x; this.oy = p.y - MOTH.hang - m.y; this.said = null;
       p.grounded = false; p.jumpsLeft = 1; p.isDoubleJumping = false; p.vy = 0; p.facing = 1;
       this.note(host, 'take'); sound.playKnock();
       return true;
@@ -140,12 +142,12 @@ export class MothMeetPiece implements StagePiece {
     if (this.out <= 0 || y0 > this.roof || mothPaint.on) return; // (its own sky is full of them)
     drawStars(ctx, x0, x1, y0, this.roof - 60, this.out, () => 1, host.platforms);
   }
-  /** in paint: a line of light on the grass of every step, and down its edge: on a phone in daylight he sees where he can stand (the lead, 12-25) */
+  /** in paint: a line of light on the grass of every step: on a phone in daylight he sees where he can stand (the lead, 12-25) */
   private rims(ctx: CanvasRenderingContext2D, host: PieceHost, x0: number, x1: number) {
     const W = this.row.meets!; ctx.lineCap = 'round';
-    for (const [w, c, a] of [[22, '#5f9aa8', 0.13], [11, '#79b4bd', 0.2], [2.4, '#b9dcd8', 0.42]] as const) {
+    for (const [w, c, a, in_] of [[20, '#5f9aa8', 0.14, 14], [10, '#79b4bd', 0.24, 9], [3, '#c4e4de', 0.6, 3]] as const) {
       ctx.globalAlpha = a * (1 - this.out); ctx.strokeStyle = c; ctx.lineWidth = w; ctx.beginPath();
-      for (const q of host.platforms) { if (q.art === 'kit' || q.broken || q.x >= W.x1 - 2 || q.x + q.width < x0 || q.x > x1 || q.y < this.roof + 20) continue; const l = Math.max(q.x + 2, x0), r = Math.min(q.x + q.width - 2, x1); const edge = w > 9 && q.x > W.x0 + 210; if (edge) ctx.moveTo(q.x + 4, q.y + 54); ctx[edge ? 'lineTo' : 'moveTo'](l + 4, q.y + 3); for (let x = l + 12; x < r; x += 17) ctx.lineTo(x, q.y + 1 + 2.6 * Math.sin(x * 0.05) + 1.5 * Math.sin(x * 0.17)); ctx.lineTo(r, q.y + 2); }
+      for (const q of host.platforms) { if (q.art === 'kit' || q.broken || q.x >= W.x1 - 2 || q.x + q.width < x0 || q.x > x1 || q.y < this.roof + 20) continue; const l = Math.max(q.x + in_, x0), r = Math.min(q.x + q.width - in_, x1); ctx.moveTo(l, q.y + 2); for (let x = l + 8; x < r; x += 17) ctx.lineTo(x, q.y + 1 + 2.6 * Math.sin(x * 0.05) + 1.5 * Math.sin(x * 0.17)); ctx.lineTo(r, q.y + 2); }
       ctx.stroke();
     }
   }

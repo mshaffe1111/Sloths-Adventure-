@@ -1,6 +1,6 @@
 /**
  * 8-5's MOTH PLAYED ON THE BUILT PAGE, by touch (ENG-W5F; the page's clock held, as crownsplay.mjs): python3 tools/testlink/build.py --toy w85, then
- *   node tools/testlink/mothplay.mjs <out dir> [--wide] [--paint (the page w85p)] [--react 300] [--stays] [--seed 1] [--way whole|stairs|last] [--off] [--mash] [--stay] [--easy] [--on | --back] [--petals] [--finds] [--limit 140] [--shots [--every 9] [--from s]]
+ *   node tools/testlink/mothplay.mjs <out dir> [--wide] [--paint (the page w85p)] [--react 300] [--stays] [--seed 1] [--way whole|stairs|last] [--off] [--mash] [--stay] [--easy] [--on | --back] [--twice (a second flick after each that brought him to her)] [--petals] [--finds] [--limit 140] [--shots [--every 9] [--from s]]
  * `--url http://127.0.0.1:5785/`: a dev server (`TOY=w85 npx vite -c tools/testlink/vite.testlink.config.ts --port 5785`), while no page can be built.
  * One thumb: it leans by dragging, flicks up to jump and to kick off, stays on the glass to hold the leaf, and lifts to flick again. It acts on what it saw `react` ms ago, and never aims truer than some px.
  * Where he brings her along (oneMothPiece.ts) it walks her over; `--petals`: it goes for the four on the way.
@@ -47,7 +47,11 @@ const lift = async () => { if (T.down) { T.down = false; await send('touchEnd');
 /** after a straight flick the thumb rests where it ended, then slides that way, as a thumb does (touchGestures.ts: a spent finger's push counts from where it rested) */
 const slide = async (d) => { if (!T.down) { T.down = true; T.x = T.home; T.y = H * 0.74; await send('touchStart'); await wait(); } const to = T.home + 64 * d, by = to - T.x; T.x += Math.sign(by) * Math.min(9, Math.abs(by)); await send('touchMove'); };
 /** a flick up, leaning that way, and the thumb stays where it ends */
-const flick = async (d) => { await lift(); T.down = true; T.x = T.home; T.y = H * 0.76; await send('touchStart'); await wait(); if (d) { T.x += 30 * d; await send('touchMove'); await wait(); } for (let k = 0; k < 3; k++) { T.y -= 20; T.x += 2 * d; await send('touchMove'); await wait(); }
+const flick = async (d) => { const began = played; await stroke(d); if (!has('twice')) return;
+  // (a child's second flick, 0.3 to 0.7 s after the first, wherever something has hold of him by then: READ-1's childrens-hands.md)
+  const at = began + 300 + dice() * 400; while (played < at) await wait(); const q = seen.at(-1); if (q && (q.on || q.al?.has === 'hangs' || q.li?.has || q.me?.has || q.qu?.has)) { twice++; await stroke(0); const z = seen.at(-1); if (!(z.on || z.al?.has === 'hangs' || z.al?.has === 'walks' || z.li?.has || z.me?.has || z.qu?.has)) { lost++; console.log(`${(played / 1000).toFixed(1).padStart(5)} s  a second flick ${((began ? at - began : 0) / 1000).toFixed(2)} s after the first let go: ${z.bud ? 'she drops on to a lit flower' : `${z.li ? `the light, at ${Math.round(q.li?.round ?? 0)}` : z.al ? 'the walk' : z.me ? 'the way in' : `the gap, ${Math.round(z.far - z.x)} px before the ledge`}`}`); } } };
+let twice = 0, lost = 0;
+const stroke = async (d) => { await lift(); T.down = true; T.x = T.home; T.y = H * 0.76; await send('touchStart'); await wait(); if (d) { T.x += 30 * d; await send('touchMove'); await wait(); } for (let k = 0; k < 3; k++) { T.y -= 20; T.x += 2 * d; await send('touchMove'); await wait(); }
   // (an ordinary flick: the finger is off again 0.1 to 0.25 s after it began, and his leaf stays shut; DIRECT-64. `--stays`: it stays down, and he glides)
   if (!has('stays')) { for (let ms = 90; ms < 100 + dice() * 150; ms += STEP) await wait(); await lift(); await wait(); await wait(); } };
 /** he brings her along (as alongplay.mjs `knows`) */
@@ -156,5 +160,6 @@ while (played < limit && !s.done) {
 s = await see();
 for (; told < s.log.length; told++) console.log(`${(played / 1000).toFixed(1).padStart(5)} s  ${s.log[told].join(' ')}`);
 const L = s.log.map((l) => l[0]).filter((w) => w !== 'push' && w !== 'comes'), over = s.done;
+if (has('twice')) console.log(`second flicks while he was held: ${twice}, of them ${lost} let him go`);
 console.log(`${way} ${has('mash') ? 'MASH' : `react ${react}`} ${has('wide') ? 'sideways' : 'upright'}${has('easy') ? ' EASY' : ''}${has('back') ? ' LEANS BACK' : has('on') ? ' STAYS ON' : ''}: ${over ? 'OVER' : 'NOT over'}${s.petalsGot ? `, ${s.petalsGot} petals` : ''} in ${(played / 1000).toFixed(1)} s, petals ${s.all}${has('finds') ? `, the find ${s.keep ? 'yes' : 'NO'}` : ''}, misses ${L.filter((q) => q === 'miss').length} (${Object.entries(missed).map(([k, v]) => `moth ${Number(k) + 1}: ${v}`).join(', ') || 'none'})${errors.length ? `, ERRORS ${errors[0]}` : ''}`);
 await browser.close(); server.close(); process.exit(over && !errors.length ? 0 : 1);

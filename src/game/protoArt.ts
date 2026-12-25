@@ -2409,7 +2409,7 @@ function drawGround(ctx: CanvasRenderingContext2D, platforms: Platform[], banks:
     // (World 7's high ledges are faced with the temple wall: no root wall beside it)
     if (how.isWall && !high) {
       const wallBottom = banks.find((q) => Math.abs(q.x + q.width - p.x) < 2)!.y + SOIL_TUCK;
-      drawWallArt(ctx, p.x, p.y + (BARE_WALL.has(kitWorld) ? 34 : 0), wallBottom, 230);
+      drawWallArt(ctx, p.x + (BARE_WALL.has(kitWorld) ? 14 : 0) /* [ENG-W5F] (its flared foot stood out past the cliff, a pale blue notch in the corner: READ-1, 12-25) */, p.y + (BARE_WALL.has(kitWorld) ? 34 : 0), wallBottom, 230);
     }
     // (every bank, moss floors too, is the painted ground: the moss strip is for the journal's small scenes)
     // (a World 7 high ledge's sides over a floor HIGH_LEDGE or more below: the soil wraps round the wall's corner there, w7TempleArt.ts)

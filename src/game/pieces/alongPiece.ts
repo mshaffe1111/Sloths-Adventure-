@@ -3,6 +3,7 @@
  * him; he walks on over an edge and she carries him, sinking; at a low step she heaves him up. But a flick pushes her off, on the ground as in the air: with her in his hands he has no hop to spare. Pushed off
  * over ground she sits down there, sulks, and hovers where she sat, till he comes for her. A gray trial of its own: the toy of mothPiece.ts knows nothing of it. No stage id, world number or x of its own.
  */
+import { SecondFlick } from './secondFlick.ts';
 import { mothPaint } from '../mothArt.ts';
 import { drawKitPiece } from '../protoArt.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
@@ -51,6 +52,9 @@ export class AlongPiece implements StagePiece {
   private calls: { text: string; t: number } | null = null;
   private called = false;
   private readonly fresh: FreshThumb;
+  private readonly second = new SecondFlick();
+  /** a flick now is the second of two (asked before the engine takes it) */
+  private soon = false;
   constructor(host: PieceHost, row: MothRow) { this.home = { x: row.x, y: row.y }; this.m = newMoth({ ...row }); this.fresh = new FreshThumb(host); this.got = (row.petals ?? []).map(() => 0); }
   hasTheWord(): boolean { return !!this.said || !!this.calls; }
   busy(): boolean { return this.has === 'hangs' || this.has === 'heaves'; }
@@ -65,7 +69,7 @@ export class AlongPiece implements StagePiece {
   private goes(x: number, y: number, pace = 420) { this.pace = pace; this.home.x = x; this.home.y = y; this.sits = -1; if (this.m.mode !== 'wait') { this.m.mode = 'home'; this.m.t = 0; } else { this.m.mode = 'home'; } }
   private floorUnder(host: PieceHost, x: number, y: number) { let best: PieceHost['platforms'][number] | null = null; for (const q of host.platforms) if (!q.broken && x > q.x - 10 && x < q.x + q.width + 10 && q.y >= y - 4 && (!best || q.y < best.y)) best = q; return best; }
   step(dt: number, host: PieceHost) {
-    const p = host.player, m = this.m;
+    const p = host.player, m = this.m; this.soon = this.second.tooSoon(host);
     if (this.said && (this.said.t += dt) > 1) this.said = null;
     if (this.calls && (this.calls.t += dt) > 1.2) this.calls = null;
     (m.row.petals ?? []).forEach((q, k) => { if (this.got[k]) this.got[k] += dt; else if ([50, 104].some((h) => Math.hypot(q.x - p.x, q.y - (p.y - h)) < ALONG.petal)) { this.got[k] = 0.01; host.petal?.(q.x, q.y, this.got.filter((z) => z > 0).length); } });
@@ -92,7 +96,7 @@ export class AlongPiece implements StagePiece {
     if (this.has === 'hangs') {
       m.t += dt; const ease = (v: number, goal: number, by: number) => (v < goal ? Math.min(goal, v + by) : Math.max(goal, v - by));
       m.vx = ease(m.vx, this.dir * ALONG.on, 420 * dt); m.vy = ease(m.vy, m.t > ALONG.holds ? ALONG.tired : ALONG.sink, (m.vy > ALONG.sink ? 1400 : 420) * dt); m.x += m.vx * dt; m.y += m.vy * dt;
-      p.jumpsLeft = 1; p.isDoubleJumping = false; p.vx = m.vx; p.vy = -110;
+      p.jumpsLeft = this.second.jumps(host); p.isDoubleJumping = false; p.vx = m.vx; p.vy = -110;
     } else if (this.has === 'heaves') { this.up.t += dt; p.jumpsLeft = 0; p.vx = 0; p.vy = -110; }
     else if (this.has === 'walks') {
       // (over him, dragged a little behind)
@@ -134,6 +138,7 @@ export class AlongPiece implements StagePiece {
     }
     if (this.has === 'walks') {
       if (!p.grounded) {
+        if (p.vy < -150 && this.soon) { p.y = this.stood.y; p.vy = 0; p.grounded = true; p.jumpsLeft = 2; p.isDoubleJumping = false; return true; } // (the second of two flicks: he keeps her)
         if (p.vy < -150) return this.push(host, true);
         const q = this.floorUnder(host, p.x, p.y);
         // (only a step down: she comes down with him)
@@ -171,7 +176,7 @@ export class AlongPiece implements StagePiece {
     const wing = !p.grounded && m.x > this.stood.x0 - 10 && m.x < this.stood.x1 + 10; // (over the bank he hopped from, not across a gap)
     if ((m.mode === 'wait' || m.mode === 'home') && this.sits < 0 && Math.abs(p.x - m.x) < (wing ? ALONG.wing[0] : ALONG.near) && Math.abs(p.y - MOTH.hang - m.y) < (wing ? ALONG.wing[1] : 74)) {
       this.called = false; this.calls = null;
-      m.mode = 'held'; m.t = 0; this.note(host, 'take'); sound.playKnock();
+      m.mode = 'held'; m.t = 0; this.second.took(host); this.note(host, 'take'); sound.playKnock();
       if (p.grounded) { this.has = 'walks'; return false; }
       this.has = 'hangs'; this.dir = p.vx < -40 ? -1 : 1; takeMoth(m, p.vx, p.vy); m.vx = p.vx; this.ox = p.x - m.x; this.oy = p.y - MOTH.hang - m.y; this.feet = p.y;
       return true;

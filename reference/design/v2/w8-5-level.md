@@ -1,8 +1,8 @@
 # 8-5 Next Branch: from the toy to a level (ENG-W5F, Thu 12-24, for the lead)
 **One sentence a child says:** "She carries me and I keep pushing her off. Sorry! ...SORRY!" Toy: `12ebeef02` on `t-eng-w5f`. **Nothing here is built before Matt has played it.** All "new" below is paper, not in a hand.
 **Ruled (the lead, 12-24, 7:02 PM):** the sky, yes; ONE moth all through, yes; the find where she offers, yes; idea 1, start it; **idea 2, no.** So the level is about 1:40 on paper, and if idea 1 is fun and it still lacks time, a third verb is wanted, not a longer gap.
-**Since then built in gray and in the toy (12-25):** idea 1, bring her along; the third verb, **moths go to light**; **he throws the light**, three times, just before "I'm sorry."; one moth all through; four petals and what they do. **The way in** (0:10; her light goes by over the dark stair) and **the quiet place** (the hunters' net with its bow; who stands still is offered her feet; the keepsake in the ferns on a bough no hop reaches) are joined to it, and all of it is **in paint** (ART-W6; page `w85p`). **Not built: the way out.**
-**The clock as it is now, by touch:** the joined toy 1:39 to 1:55, the moon in it, with the find 10 s more. With the way out (0:12) 1:51 to 2:07; wanted are 2:05 to 2:15, and two minutes for the quick hand. The table below is the first plan; its times are old.
+**Since then built in gray and in the toy (12-25):** idea 1, bring her along; the third verb, **moths go to light**; **he throws the light**, three times, just before "I'm sorry."; one moth all through; four petals and what they do. **The way in** (0:10; her light goes by over the dark stair) and **the quiet place** (the hunters' net with its bow; who stands still is offered her feet; the keepsake in the ferns on a bough no hop reaches) are joined to it, and all of it is **in paint** (ART-W6; page `w85p`). **The way out** (12 s: the great one carries him on under the stars, sets him down on the last bank, the little one comes to his face, and there is a door) is built too: nothing is missing from the toy.
+**The clock as it is now, by touch, start to the last door:** 1:35 to 2:00 (nine plays, 12-25; with the find 1:47 to 2:00). Wanted are 2:05 to 2:15, and two minutes for the quick hand: **10 to 25 s are missing.** The table below is the first plan; its times are old.
 
 ## What the plays have taught (binding for this level)
 - **An ordinary flick lifts the finger, 0.1 to 0.25 s after it began, and then his leaf stays shut.** Every gap and lamp is laid for that; the leaf is a gift for who holds on. Every hand and every test flicks like that (DIRECT-64: at the first two lamps nobody got over who did).
@@ -10,12 +10,13 @@
 - **Who goes on without her** has her behind him at the edge of the picture, sulking ("Hmph!"). A fall never fetches her.
 - **The third flower of the last gap** has one light, from a third of a second after the grab till she is past it.
 - **Who only hangs on** is never carried off for ever: too deep his hands let go; at a lamp the fireflies go to sleep after five rounds.
-- **All four petals:** at "I'm sorry." they settle round her neck, her brows go up, she flies him round the great moon and goes with them. One short: she goes, as ever.
-- **He gives her the petals he has,** one or four; the empty places in the collar stay dark. **She always comes along at the end, whatever he does before the moon.**
+- **All four petals:** at "I'm sorry." they stand up behind her head like a crown, her brows go up, she flies him round the great moon and goes with them. One short: she goes, as ever.
+- **He gives her the petals he has,** one or four; no empty place is shown (READ-1: black petals over her mouth looked like teeth). **She always comes along at the end, whatever he does before the moon.**
 - **He throws the light:** a dark jar over his bank, his flick throws it to its hook, and she flies to it over his head, too high for him: only a leap as she passes takes him along. The third hook is on the other side, over his own bank, and she comes down toward him. She is seen 0.9 s before she is over him, and he is 45 px tall upright while he waits.
 - **Who leaps by guess gets over in the end, and nobody is told:** after three misses at one gap she comes slower and his hands reach further, once more after five. The light goes round as much slower.
 - **A let-go at a light always goes somewhere** (DIRECT-55): nobody takes him back by herself. While she carries him up he is over, or back on his bank; on the way down it is his fall. Between two lamps she comes after him.
 - **Nobody is over the first gap without its flower,** the leaf held or not. Its one tip: "Push her onto the light. She comes back!"
+- **The second flick does nothing** (READ-1): a child's flick is often two. Whatever has just caught him does not let go for a flick within 0.75 s of the one that brought him there, on Easy 1.15 s; only over a lit flower, or right before the far ledge, does it count, because there it is the right push.
 - **Only a loss takes the old thumb away.** After a look at the whole gap the thumb that is still down moves him again.
 - **While she sulks the flower is dark.** "CHECKPOINT!" waits until her line, or his, is over.
 - **They fly out of the picture first,** the small moon stays, and only then is it over.

@@ -4,6 +4,7 @@
  * (nobody who only puts the phone down is carried off), and the one time she LISTENS: she goes up with him, and to this side and that as his thumb says, and over the great bough up there, where no hop
  * reaches, she sets him down among the ferns (the level lays what lies in them). Then she looks away as if nothing had been. Who walks on walks on. No stage id, world number or x of its own.
  */
+import { SecondFlick } from './secondFlick.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import { drawBowNet, drawNightFern, loadNightWood } from '../nightWood.ts';
 import { sound } from '../audio.ts';
@@ -47,6 +48,7 @@ export class MothQuietPiece implements StagePiece {
   private told = false;
   private said: { text: string; t: number } | null = null;
   private readonly fresh: FreshThumb;
+  private readonly second = new SecondFlick();
   private readonly Q: NonNullable<MothRow['quiet']>;
   constructor(host: PieceHost, private readonly row: MothRow) { this.m = newMoth({ ...row }); this.Q = row.quiet!; this.fresh = new FreshThumb(host); this.sit(row.x); }
   private get has(): boolean { return this.mode === 'rides' || this.mode === 'down'; }
@@ -101,7 +103,7 @@ export class MothQuietPiece implements StagePiece {
     } else if (this.mode === 'down') {
       const s = host.steer ?? 0; m.mode = 'held'; m.vx += (s * QUIET.side * 0.6 - m.vx) * Math.min(1, QUIET.by * dt); m.vy += (QUIET.down - m.vy) * Math.min(1, 3 * dt); m.x = Math.max(Q.x0 + 50, Math.min(Q.x1 - 50, m.x + m.vx * dt)); m.y += m.vy * dt;
     }
-    if (this.has) { p.jumpsLeft = 1; p.isDoubleJumping = false; p.vx = m.vx; p.vy = -110; }
+    if (this.has) { p.jumpsLeft = this.second.jumps(host); p.isDoubleJumping = false; p.vx = m.vx; p.vy = -110; }
     // (him, her, and up there the bough, once he is on his way)
     if (here && !this.quiet) {
       BOX.x0 = Math.min(p.x, m.x) - 90; BOX.x1 = Math.max(p.x, m.x) + 90; BOX.y0 = Math.min(p.y - 190, m.y - 60); BOX.y1 = p.y + 40;
@@ -121,7 +123,7 @@ export class MothQuietPiece implements StagePiece {
       return true;
     }
     if (!this.quiet && this.mode === 'offers' && this.t > 0.35 && !p.grounded && Math.abs(p.x - m.x) < QUIET.near && p.y - MOTH.hang < m.y + 60) {
-      this.go('rides'); m.mode = 'held'; m.vx = m.vy = 0; this.ox = p.x - m.x; this.oy = p.y - MOTH.hang - m.y; p.jumpsLeft = 1; p.isDoubleJumping = false; p.vy = 0; this.note(host, 'take'); sound.playKnock();
+      this.second.took(host); this.go('rides'); m.mode = 'held'; m.vx = m.vy = 0; this.ox = p.x - m.x; this.oy = p.y - MOTH.hang - m.y; p.jumpsLeft = 1; p.isDoubleJumping = false; p.vy = 0; this.note(host, 'take'); sound.playKnock();
       return true;
     }
     return false;
@@ -138,8 +140,14 @@ export class MothQuietPiece implements StagePiece {
   /** gray: the old trunk, and in its bark, up by the bough, three small scratches, a bird's foot */
   private trunk(ctx: CanvasRenderingContext2D, t: number) {
     const Q = this.Q, H = { x: Q.trunk, y: Q.bough.y - 96 };
-    ctx.save(); if (!mothReady() || !drawKitTree(ctx, H.x, H.y - 700, Q.floor + 14, 250)) { ctx.fillStyle = '#45454f'; ctx.beginPath(); ctx.moveTo(H.x - 96, Q.floor); ctx.quadraticCurveTo(H.x - 58, Q.floor - 120, H.x - 66, H.y - 700); ctx.lineTo(H.x + 60, H.y - 700); ctx.quadraticCurveTo(H.x + 54, Q.floor - 120, H.x + 88, Q.floor); ctx.fill(); }
-    if (mothPaint.on && loadNightWood()) for (const [dx, big, flip] of [[-84, 0.62, false], [90, 0.58, true], [-30, 0.44, true], [36, 0.5, false]] as const) drawNightFern(ctx, H.x + dx, Q.floor + 9, big, 0.04 * Math.sin(t * 1.3 + dx), flip); // (its roots stand in ferns)
+    ctx.save(); if (!mothReady() || !drawKitTree(ctx, H.x, H.y - 700, Q.floor + 10, 250)) { ctx.fillStyle = '#45454f'; ctx.beginPath(); ctx.moveTo(H.x - 96, Q.floor); ctx.quadraticCurveTo(H.x - 58, Q.floor - 120, H.x - 66, H.y - 700); ctx.lineTo(H.x + 60, H.y - 700); ctx.quadraticCurveTo(H.x + 54, Q.floor - 120, H.x + 88, Q.floor); ctx.fill(); }
+    if (mothPaint.on) {
+      // (the bank's own grass goes up over the foot of its bark, blade by blade: it stands in the ground, not on it)
+      const y = Q.floor, g = ctx.createLinearGradient(0, y - 2, 0, y + 15); g.addColorStop(0, '#38596a'); g.addColorStop(0.55, '#34535e'); g.addColorStop(1, '#2b414c'); ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(H.x - 134, y + 13);
+      for (let k = 0; k <= 67; k++) { const u = k / 67, h = Math.abs(Math.sin((k + 3) * 12.9898) * 43758.5) % 1, end = Math.min(1, u * 9, (1 - u) * 9); ctx.lineTo(H.x - 134 + 268 * u, y + 7 - end * (k % 2 ? 5 + 9 * h : 1 + 2 * h)); }
+      ctx.lineTo(H.x + 134, y + 13); ctx.closePath(); ctx.fill();
+    }
+    if (mothPaint.on && loadNightWood()) for (const [dx, big, flip] of [[-104, 0.6, false], [106, 0.56, true], [-30, 0.44, true], [36, 0.5, false]] as const) drawNightFern(ctx, H.x + dx, Q.floor + 9, big, 0.04 * Math.sin(t * 1.3 + dx), flip); // (its roots stand in ferns)
     ctx.strokeStyle = '#a9a9b8'; ctx.globalAlpha = 0.6 + 0.3 * Math.sin(t * 2.1); ctx.lineWidth = 5; ctx.lineCap = 'round'; ctx.beginPath(); for (const a of [-0.55, 0, 0.55]) { ctx.moveTo(H.x, H.y + 22); ctx.lineTo(H.x + 34 * Math.sin(a), H.y + 22 - 40 * Math.cos(a)); } ctx.moveTo(H.x, H.y + 22); ctx.lineTo(H.x, H.y + 34); ctx.stroke(); ctx.restore();
   }
   /** gray: the net on its branch: a bag of string with nothing in it, and a bow, with loops */

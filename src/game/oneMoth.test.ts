@@ -62,7 +62,7 @@ test('who grabs her and never flicks stands again, in every entry of the menu an
   assert.equal(tried, 3 * (7 + 1 + 1 + 1 + 1 + 3));
 });
 
-test('with every petal she is not cross at the end: she waits by the edge, flies him round the great moon and sets him on it, and they fly on together; one petal short she wears the three he has, one place stays empty, and she goes', () => {
+test('with every petal she is not cross at the end: she waits by the edge, flies him round the great moon and sets him on it, and they fly on together; one petal short she wears the three he has, and she goes', () => {
   for (const all of [true, false]) for (const way of ['walks', 'flicks', 'stands'] as const) {
     const { sim, p, big, piece } = toy(), q = big[big.length - 2], last = piece.legs[piece.legs.length - 1] as MothPiece, hp = p.hp;
     for (const g of piece.got as number[][]) for (let k = 0; k < g.length; k++) g[k] = 1;
@@ -87,7 +87,7 @@ test('with every petal she is not cross at the end: she waits by the edge, flies
     assert.ok(moon >= 0 && over > moon, `${where}: on the moon at ${moon.toFixed(1)}, over at ${over.toFixed(1)}`);
     assert.equal(p.hp, hp, where);
     assert.equal(glad, all, where);
-    if (all) assert.ok(worn <= smiles, `${where}: the petals are round her neck (${worn.toFixed(1)} s) before she smiles (${smiles.toFixed(1)} s)`); else assert.deepEqual([last.moths[0].wears?.n, last.moths[0].wears?.of], [3, 4], `${where}: she wears the three, and one place is empty`);
+    if (all) assert.ok(worn <= smiles, `${where}: the petals are on her head (${worn.toFixed(1)} s) before she smiles (${smiles.toFixed(1)} s)`); else assert.deepEqual([last.moths[0].wears?.n, last.moths[0].wears?.of], [3, 4], `${where}: she wears the three`);
     if (all && way !== 'flicks') assert.ok(carried > 3 && carried < 5, `${where}: she had him ${carried.toFixed(1)} s`);
     if (!all) assert.equal(carried, 0, where);
     if (all) assert.ok(away < 700, `${where}: she stays with them, ${away.toFixed(0)} px off at most`);

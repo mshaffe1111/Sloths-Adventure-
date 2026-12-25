@@ -4,6 +4,7 @@
  * FROM LAMP TO LAMP (the lead, 12-24): two jars over one gap. He lets go of her at the first, into the dark; it goes out, the second lights up, and she comes after him, catches him, and goes round it the other way.
  * No stage id, world number or x of its own.
  */
+import { SecondFlick } from './secondFlick.ts';
 import { mothPaint, mothPic, mothReady, stalk } from '../mothArt.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import { sound } from '../audio.ts';
@@ -76,6 +77,7 @@ export class MothLightPiece implements StagePiece {
   private readonly stood = { x: 0, y: 0, x0: 0, x1: 0 };
   private said: { text: string; t: number } | null = null;
   private readonly fresh: FreshThumb;
+  private readonly second = new SecondFlick();
   constructor(host: PieceHost, private readonly row: MothRow) { this.m = newMoth({ ...row }); this.lamps = row.lamps ?? []; this.lits = this.lamps.map(() => 0); this.got = (row.petals ?? []).map(() => 0); this.fresh = new FreshThumb(host); }
   carries(): boolean { return this.has; }
   hasTheWord(): boolean { return !!this.said || this.flew; }
@@ -137,7 +139,7 @@ export class MothLightPiece implements StagePiece {
       this.a += stay ? 0 : w * dt; m.x = L.x + Math.cos(this.a) * L.r; m.y = L.y + Math.sin(this.a) * L.r; m.vx = -Math.sin(this.a) * L.r * w; m.vy = Math.cos(this.a) * L.r * w;
     }
     if (this.has && !Number.isNaN(this.a) && Math.abs(this.a - Math.PI) > MOTH_LIGHT.rounds * Math.PI * 2) { this.has = false; this.asleep = true; p.vx = m.vx * 0.3; p.vy = 0; }
-    if (this.has) { p.jumpsLeft = 1; p.isDoubleJumping = false; p.vx = m.vx; p.vy = -110; }
+    if (this.has) { p.jumpsLeft = this.second.jumps(host); p.isDoubleJumping = false; p.vx = m.vx; p.vy = -110; }
     // (from the bank: the lamp, and the next one if it hangs over the same gap; on the light: all of the circle, and what he can reach from it, the ledge or the next lamp)
     const N = this.lamps[this.at + 1]?.after ? this.lamps[this.at + 1] : null, far = host.platforms.find((z) => !z.broken && z.height > 120 && z.x > L.x), lit = this.lit > 0 && !p.grounded, falls = !p.grounded && !this.has && p.y > L.y + L.r + 140, to = N ? N.x + 20 : far && (lit || far.x - p.x < 600) ? far.x + 60 : L.x + 40;
     if ((lit && !falls && (this.has || this.flew || !L.jar)) || (p.grounded && !L.jar && L.x > p.x && to - p.x < (N ? 780 : 700))) {
@@ -190,7 +192,7 @@ export class MothLightPiece implements StagePiece {
     }
     if (!this.asleep && (!this.free || this.chases) && this.since > MOTH_LIGHT.again && Math.abs(p.x - m.x) < (J ? (J.near ?? THROW.across) + THROW.kind.more * this.eased : MOTH_LIGHT.near) && Math.abs(p.y - MOTH.hang - m.y) < (J ? THROW.high + THROW.kind.more * this.eased : 80) && (!J || this.jar === 'hooked') && ((!J && m.mode === 'wait') || (!p.grounded && (m.mode === 'home' || m.mode === 'held')))) {
       this.has = true; this.chases = this.free = false; this.flies = null; this.flew = true; this.said = null; // (it would stand across her face)
-      m.mode = 'held'; m.t = 0; this.ox = p.x - m.x; this.oy = p.y - MOTH.hang - m.y; p.jumpsLeft = 1; p.isDoubleJumping = false; p.vy = 0;
+      this.second.took(host); m.mode = 'held'; m.t = 0; this.ox = p.x - m.x; this.oy = p.y - MOTH.hang - m.y; p.jumpsLeft = 1; p.isDoubleJumping = false; p.vy = 0;
       this.log.push({ t: host.t, what: 'take', x: p.x, y: p.y }); sound.playKnock();
       return true;
     }
