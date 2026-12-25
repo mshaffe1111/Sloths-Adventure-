@@ -607,7 +607,7 @@ export interface Beat extends Omit<FeastBeat, 'cloths'>, Omit<RudeBeat, 'cloths'
   // [/ENG-W6HERD]
   /** a story find (finds.ts id): hidden by a fern unless it is a note or the snail, by its own kind (as every generated stage lays it).
    *  `plain` (ENG-W6LIGHTS): it lies in plain sight as itself, `floor` its foot, taken at a touch: for a place where he cannot crouch, the water above all */
-  finds?: Array<Spot & { id: string; plain?: true }>;
+  finds?: Array<Spot & { id: string; plain?: true; /** [ENG-W5F] its word rises this much higher (Collectible.wordUp) */ wordUp?: number }>;
   /** THE THORN GATE (secret.ts): the way out of the level into Thornbark's Hollow, one in the whole game and off the way: `x`, `floor` where it stands. He goes in by walking to it.
    *  It leaves the level, so a flag stands before it and nothing he must do lies past it. Checked: solid ground at `floor` under it, 60 px of it to each side, no flag on its own height nearer than 200 px */
   thornGate?: Spot;
@@ -1802,7 +1802,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     for (const f of b.finds ?? []) {
       const kind = FIND_BY_ID[f.id]?.kind;
       if (f.plain && !PLAIN_FINDS[f.id]) throw new Error(`direct level ${config.id}: beat '${b.name}': the find '${f.id}' lies in plain sight and has no picture of its own (plainFindArt.ts PLAIN_FINDS: ${Object.keys(PLAIN_FINDS).join(', ')})`); // (ENG-W6LIGHTS)
-      pick({ type: 'find', findId: f.id, hidden: !f.plain && kind !== undefined && kind !== 'note' && kind !== 'snail', ...(f.plain ? { plain: true as const } : {}), x: f.x, y: f.floor - 26 });
+      pick({ type: 'find', findId: f.id, hidden: !f.plain && kind !== undefined && kind !== 'note' && kind !== 'snail', ...(f.plain ? { plain: true as const } : {}), ...(f.wordUp ? { wordUp: f.wordUp } : {}), x: f.x, y: f.floor - 26 });
     }
     if (b.thornGate) {
       const g = b.thornGate, on = platforms.find((p) => p.type === 'solid' && !p.broken && Math.abs(p.y - g.floor) < 2 && p.x <= g.x - 60 && p.x + p.width >= g.x + 60);

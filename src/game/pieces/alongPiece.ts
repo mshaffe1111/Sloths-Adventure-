@@ -4,6 +4,7 @@
  * over ground she sits down there, sulks, and hovers where she sat, till he comes for her. A gray trial of its own: the toy of mothPiece.ts knows nothing of it. No stage id, world number or x of its own.
  */
 import { mothPaint } from '../mothArt.ts';
+import { drawKitPiece } from '../protoArt.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import { sound } from '../audio.ts';
 import { FreshThumb } from '../freshThumb.ts';
@@ -199,7 +200,7 @@ export class AlongPiece implements StagePiece {
     return true;
   }
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
-    if (layer === 'world') { (this.m.row.petals ?? []).forEach((q, k) => drawPetal(ctx, q.x, q.y, this.got[k], host.t + k, 1.6)); if (!this.quiet) drawMoth(ctx, this.m, host.t, this.has !== 'no', host.player.x); }
+    if (layer === 'world') { for (const q of host.platforms) if (q.art === 'kit' && q.height < 60 && q.width < 200) drawKitPiece(ctx, 'stump', q.x - 16, q.y - 5, q.width + 32, q.height + 12); (this.m.row.petals ?? []).forEach((q, k) => drawPetal(ctx, q.x, q.y, this.got[k], host.t + k, 1.6)); if (!this.quiet) drawMoth(ctx, this.m, host.t, this.has !== 'no', host.player.x); }
     else { if (this.said) sayWords(ctx, this.said, host, overHer(host, this.m)); if (this.calls && this.calls.t >= 0 && !this.quiet) sayWords(ctx, this.calls, host, { x: this.m.x, y: this.m.y - 52 }); }
   }
 }

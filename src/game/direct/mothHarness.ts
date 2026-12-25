@@ -20,6 +20,8 @@ export const FIRST_GAP = { gap: 700, /** so high that nobody gets over without h
 export const STAIRS = { first: 150, every: 230, rise: 50, on: 130, n: 2, near: 54, gap: 650, up: 460, /** one petal beside the way up, on the side away from the cliff: how far beside, how high */ petal: [56, 430] } as const;
 /** each bud: how far on from where she waits, how much lower than the rest, how far on it throws her */
 export const LAST_GAP = { gap: 1130, /** the far bank so much lower */ down: 60, enough: 3, holds: 1.8, buds: [{ at: 110, low: 0, on: 200 }, { at: 440, low: 60, on: 250, near: 36 }, { at: 610, low: 80, on: 140, near: 50, stays: true }, { at: 750, low: 20, on: 110, near: 36 }, /** the last push's light */ { at: 872, low: 60, on: 90, near: 46 }] } as const;
+/** THE WAY OUT, in the whole toy: she sets him down so far on from where she hung and so high over that bank; the bank begins so far before it and ends so far past it; its door */
+export const HOME_BANK = { on: 1650, up: 90, before: 240, past: 900, door: 740 } as const;
 export const GREAT_MOON = { off: 262, up: 132, r: 150, /** the stage goes on so far past the last bank: the view must be able to stay with them to the end */ sky: 1600 } as const;
 
 const down = (x0: number, x1: number, y: number, H: number): Floor => ({ x0, x1, y, style: 'moss_stone', thin: H - y });
@@ -89,7 +91,7 @@ export const QUIET_PLACE = { /** the hunters' net, tied shut with a bow: the fir
 const QUIET_AT = 200;
 const quietRow = (x: number, F: number): MothRow => { const P = QUIET_PLACE; return { x: x + P.she, y: F - 36, x1: x + P.wide - 60, buds: [], quiet: { x0: x + 60, x1: x + P.wide, floor: F, net: x + P.net, trunk: x + P.trunk, bough: { x0: x + P.bough[0], x1: x + P.bough[1], y: F - P.bough[2] }, ferns: x + P.ferns, top: F - P.bough[2] - 120 - 80 } }; };
 const quietBough = (x: number, F: number): Floor => { const P = QUIET_PLACE; return { x0: x + P.bough[0], x1: x + P.bough[1], y: F - P.bough[2], style: 'branch', thin: 30 }; };
-const quietFind = (x: number, F: number) => ({ id: 'w8_keepsake', x: x + QUIET_PLACE.ferns, floor: F - QUIET_PLACE.bough[2] });
+const quietFind = (x: number, F: number) => ({ id: 'w8_keepsake', wordUp: 46, x: x + QUIET_PLACE.ferns, floor: F - QUIET_PLACE.bough[2] });
 function quietLayout(): DirectLayout {
   const F = 1300, H = F + 500, at = 160, width = at + QUIET_PLACE.wide + 420;
   return { width, height: H, spawn: { x: 200, floor: F }, exit: { x: width - 90, floor: F }, gray: 'night', shrineQuiet: true, fall: 'heart', moths: [quietRow(at, F)], beats: [{ name: 'the quiet place', x0: 0, x1: width, floors: [down(0, width, F, H), quietBough(at, F)], finds: [quietFind(at, F)], flags: [{ x: 110, floor: F }] }] };
@@ -125,8 +127,14 @@ export function mothLayout(part: MothPart, _s: Setting): DirectLayout {
   }
   const moon = part === 'whole' || part === 'last', width = x + (moon ? GREAT_MOON.sky : 60);
   beats[beats.length - 1].x1 = width;
+  if (part === 'whole') {
+    // (and there is a door again: the way out)
+    const B = HOME_BANK, great = { x: x + GREAT_MOON.off, y: F - GREAT_MOON.up, r: GREAT_MOON.r }, lands = { x: great.x + B.on, y: F - B.up }, x0 = lands.x - B.before, x1 = lands.x + B.past;
+    beats[beats.length - 1].x1 = x0; beats.push({ name: 'the way out', x0, x1, floors: [down(x0, x1, lands.y, H)], flags: [{ x: lands.x + 330, floor: lands.y }] });
+    return { width: x1, height: H, spawn: { x: 200, floor: F0 + W0 }, exit: { x: lands.x + B.door, floor: lands.y }, gray: 'night', shrineQuiet: true, fall: 'heart', beats, moths, greatMoth: { ...great, lands } };
+  }
   return { width, height: H, spawn: { x: 200, floor: way ? F0 + W0 : F0 }, exit: { x: moon ? width - 120 : x - 60, floor: F }, // (the level's wall stands at it: past the moon)
     gray: 'night', shrineQuiet: true, fall: 'heart', beats, moths, ...(moon ? { endsSelf: true as const, greatMoth: { x: x + GREAT_MOON.off, y: F - GREAT_MOON.up, r: GREAT_MOON.r } } : {}) };
 }
 /** 8-5 IN ITS PAINT (ART-W6, a trial): World 8's boughs, the starry night with no moon in it */
-export const mothPaintLayout = (part: MothPart, s: Setting): DirectLayout => { const { gray: _gray, ...l } = mothLayout(part, s); return { ...l, /* (upright the edge's shade the right way round: the moon was gray) */ lean: true as const, clearNight: true as const, beats: l.beats.map((b) => ({ ...b, floors: b.floors?.map((f) => ({ ...f, style: "moss_stone" as const })) })) }; };
+export const mothPaintLayout = (part: MothPart, s: Setting): DirectLayout => { const { gray: _gray, ...l } = mothLayout(part, s); return { ...l, /* (upright the edge's shade the right way round: the moon was gray) */ lean: true as const, clearNight: true as const, beats: l.beats.map((b) => ({ ...b, /* (the wood's roof is its leaves, and the low log on the walk a stump: their pieces draw them) */ floors: b.floors?.map((f) => ({ ...f, style: "moss_stone" as const, ...(f.thin === 40 || f.thin === ALONG_WAY.log[2] ? { kit: true as const } : {}) })) })) }; };

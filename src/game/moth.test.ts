@@ -276,3 +276,22 @@ test('an arm\'s length from the far ledge and high enough for it his hands are f
     assert.ok(p.grounded && p.x > far - 12 && Math.abs(p.y - ledge.y) < 6 && !piece.log.some((l) => l.what === 'take'), `${part}, feet ${over} under its top, ${off} before it`);
   }
 });
+
+test('a flower that looks lit counts: from the first frame its light is seen to the last, and a tenth of a second on, a push drops her on that flower; and none that is not lit shows any of its light (DIRECT-55, the lead 12-25)', () => {
+  for (const part of ['first', 'stairs', 'last'] as const) {
+    // (he hangs on and never pushes: which frames is a flower lit)
+    const go = (pushAt: number) => {
+      const { sim, edge, floor } = toy(part), p = sim.p, piece = (sim.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'moth') as unknown as MothPiece, m = piece.moths[0], lit: Array<{ k: number; bud: number }> = [];
+      sim.stand(edge - 60, floor); for (let k = 0; k < 30; k++) sim.frame({});
+      p.x = m.x; p.y = m.y + MOTH.hang + 6; p.vx = 150; p.vy = 60; p.grounded = false;
+      for (let k = 0; k < 120; k++) {
+        sim.frame(k === pushAt ? { right: true, press: true, jump: true } : { right: k > pushAt && pushAt >= 0 });
+        if (k === pushAt) return { lit, bud: m.bud, mode: m.mode };
+        const n = piece.litNow(); if (n >= 0) lit.push({ k, bud: n });
+      }
+      return { lit, bud: -1, mode: m.mode };
+    };
+    const { lit } = go(-1); assert.ok(lit.length > 4, `${part}: ${lit.length} frames of light`);
+    for (const q of lit) for (const late of q === lit[lit.length - 1] || !lit.some((z) => z.k === q.k + 1) ? [1, 2] : [1]) { const r = go(q.k + late); assert.equal(r.bud, q.bud, `${part}: lit at frame ${q.k}, pushed ${late} later: flower ${r.bud}`); }
+  }
+});

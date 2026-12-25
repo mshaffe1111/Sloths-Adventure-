@@ -2124,7 +2124,7 @@ export class GameEngine {
     this.runScore += 300;
     sound.playRelicFound();
     this.spawnSparkBurst(c.x, c.y, '#fde68a');
-    this.addFloatingText(`FOUND: ${FIND_BY_ID[c.findId ?? '']?.title ?? 'a find'}`, c.x, c.y - 34, '#fde68a');
+    this.addFloatingText(`FOUND: ${FIND_BY_ID[c.findId ?? '']?.title ?? 'a find'}`, c.x, c.y - 34 - (c.wordUp ?? 0) /* [ENG-W5F] */, '#fde68a');
     if (!c.findId) return;
     // the app keeps it now, however the run then ends (shown as found is found); it stops the stage to show it only once he is
     // standing or holding on, like a lesson card (lessonTick -> onFindShow)

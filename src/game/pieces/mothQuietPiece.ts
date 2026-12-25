@@ -10,7 +10,7 @@ import { FreshThumb } from '../freshThumb.ts';
 import { drawHeroSloth } from '../vectorArt.ts';
 import { MOTH, newMoth, type Moth, type MothRow } from '../moth.ts';
 import { mothPaint, mothReady, stalk } from '../mothArt.ts';
-import { drawKitColumn } from '../protoArt.ts';
+import { drawKitTree } from '../protoArt.ts';
 import { drawStars } from './mothMeetPiece.ts';
 import { drawMoth, overHer, sayWords } from './mothPiece.ts';
 
@@ -137,7 +137,7 @@ export class MothQuietPiece implements StagePiece {
   /** gray: the old trunk, and in its bark, up by the bough, three small scratches, a bird's foot */
   private trunk(ctx: CanvasRenderingContext2D, t: number) {
     const Q = this.Q, H = { x: Q.trunk, y: Q.bough.y - 96 };
-    ctx.save(); if (!mothReady() || !drawKitColumn(ctx, 'trunk', H.x, H.y - 700, Q.floor + 10, 190)) { ctx.fillStyle = '#45454f'; ctx.beginPath(); ctx.moveTo(H.x - 96, Q.floor); ctx.quadraticCurveTo(H.x - 58, Q.floor - 120, H.x - 66, H.y - 700); ctx.lineTo(H.x + 60, H.y - 700); ctx.quadraticCurveTo(H.x + 54, Q.floor - 120, H.x + 88, Q.floor); ctx.fill(); }
+    ctx.save(); if (!mothReady() || !drawKitTree(ctx, H.x, H.y - 700, Q.floor + 14, 250)) { ctx.fillStyle = '#45454f'; ctx.beginPath(); ctx.moveTo(H.x - 96, Q.floor); ctx.quadraticCurveTo(H.x - 58, Q.floor - 120, H.x - 66, H.y - 700); ctx.lineTo(H.x + 60, H.y - 700); ctx.quadraticCurveTo(H.x + 54, Q.floor - 120, H.x + 88, Q.floor); ctx.fill(); }
     ctx.strokeStyle = '#a9a9b8'; ctx.globalAlpha = 0.6 + 0.3 * Math.sin(t * 2.1); ctx.lineWidth = 5; ctx.lineCap = 'round'; ctx.beginPath(); for (const a of [-0.55, 0, 0.55]) { ctx.moveTo(H.x, H.y + 22); ctx.lineTo(H.x + 34 * Math.sin(a), H.y + 22 - 40 * Math.cos(a)); } ctx.moveTo(H.x, H.y + 22); ctx.lineTo(H.x, H.y + 34); ctx.stroke(); ctx.restore();
   }
   /** gray: the net on its branch: a bag of string with nothing in it, and a bow, with loops */

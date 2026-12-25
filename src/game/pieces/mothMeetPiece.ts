@@ -20,7 +20,7 @@ type Mode = 'sits' | 'holds' | 'back' | 'dropped' | 'goes';
 
 /** the wood's own dark: over his head, in it, the mass of its leaves, one that flies; gray, and in the level's night (nothing under the roof may look like the sky he comes out under) */
 const GRAY_WOOD = { dark: 0.34, veil: '#0d0d14', over: '#23232b', mass: '#2b2b34', leaf: '#6a7466' } as const;
-const NIGHT_WOOD = { dark: 0.62, veil: '#040817', over: '#070e22', mass: '#0b1731', leaf: '#4b7d78' } as const;
+const NIGHT_WOOD = { dark: 0.3, veil: '#040817', over: '#070e22', mass: '#0b1731', leaf: '#4b7d78' } as const;
 /** how deep the leaves hang under the roof at x (px): where they are thin he is seen standing right under them */
 export const leavesHang = (W: NonNullable<MothRow['meets']>, x: number): number => (Math.abs(x - W.light.x) < W.light.half ? 26 : 88);
 
@@ -121,7 +121,7 @@ export class MothMeetPiece implements StagePiece {
     const W = this.row.meets!, v = host.view, x0 = v.x - 40, x1 = v.x + v.w + 40;
     if (layer === 'world') {
       // (in paint the wood's dark lies behind him, not on him)
-      if (mothPaint.on && this.out < 1 && W.x0 < x1 && W.x1 > x0) { const a = Math.max(x0, W.x0), b = Math.min(x1, W.x1); ctx.save(); ctx.globalAlpha = NIGHT_WOOD.dark * (1 - this.out); ctx.fillStyle = NIGHT_WOOD.veil; ctx.fillRect(a, this.roof - 900, b - a, W.floor - this.roof + 2100); ctx.restore(); }
+      if (mothPaint.on && this.out < 1 && W.x0 < x1 && W.x1 > x0) { const a = Math.max(x0, W.x0), b = Math.min(x1, W.x1); ctx.save(); ctx.globalAlpha = NIGHT_WOOD.dark * (1 - this.out); ctx.fillStyle = NIGHT_WOOD.veil; ctx.fillRect(a, this.roof - 900, b - a, W.floor - this.roof + 2100); this.rims(ctx, host, a, b); ctx.restore(); }
       this.sky(ctx, x0, x1, v.y - 40, host);
       // (her flower, on the roof: its stalk goes into the leaves)
       // (from down in the wood nothing of her is seen)
@@ -138,6 +138,15 @@ export class MothMeetPiece implements StagePiece {
   private sky(ctx: CanvasRenderingContext2D, x0: number, x1: number, y0: number, host: PieceHost) {
     if (this.out <= 0 || y0 > this.roof || mothPaint.on) return; // (its own sky is full of them)
     drawStars(ctx, x0, x1, y0, this.roof - 60, this.out, () => 1, host.platforms);
+  }
+  /** in paint: a line of light on the grass of every step, and down its edge: on a phone in daylight he sees where he can stand (the lead, 12-25) */
+  private rims(ctx: CanvasRenderingContext2D, host: PieceHost, x0: number, x1: number) {
+    const W = this.row.meets!; ctx.lineCap = 'round';
+    for (const [w, c, a] of [[9, '#6fa3b8', 0.28], [3.2, '#cfe6ee', 0.8]] as const) {
+      ctx.globalAlpha = a * (1 - this.out); ctx.strokeStyle = c; ctx.lineWidth = w; ctx.beginPath();
+      for (const q of host.platforms) { if (q.art === 'kit' || q.broken || q.x >= W.x1 - 2 || q.x + q.width < x0 || q.x > x1 || q.y < this.roof + 20) continue; const l = Math.max(q.x + 2, x0), r = Math.min(q.x + q.width - 2, x1); if (q.x > W.x0 + 210) ctx.moveTo(q.x, q.y + 64); ctx[q.x > W.x0 + 210 ? 'lineTo' : 'moveTo'](l, q.y + 2); for (let x = l; x < r; x += 34) ctx.lineTo(x, q.y - 1 + 2.2 * Math.sin(x * 0.05)); ctx.lineTo(r, q.y); }
+      ctx.stroke();
+    }
   }
   /** in paint: single leaves along the roof's edge, some of them caught by the starlight from above */
   private leafy(ctx: CanvasRenderingContext2D, x0: number, x1: number, t: number, down: number, alpha: number) {

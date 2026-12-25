@@ -725,6 +725,17 @@ export function drawKitColumn(ctx: CanvasRenderingContext2D, n: Name, cx: number
     ctx.drawImage(img, f.x, f.y, f.w, f.h, cx - w / 2, y, w, h);
   }
 }
+/** [ENG-W5F] the kit's great tree (its 'wall' picture, roots and all) standing on `foot`, `w` wide, up to `top`: once whole, and above it its upper part again and again, every other one upside down, so that bark meets
+ *  its own bark. False until the kit has loaded */
+export function drawKitTree(ctx: CanvasRenderingContext2D, cx: number, top: number, foot: number, w: number): boolean {
+  if (!protoArtReady() || foot <= top) return false;
+  const { img, f } = pieceOf('wall'), k = w / f.w, x = cx - w / 2, part = f.h * 0.42, h = part * k;
+  for (let y = foot - f.h * k - h, over = true; y + h > top; y -= h, over = !over) {
+    ctx.save(); ctx.translate(x, over ? y + h : y); ctx.scale(1, over ? -1 : 1); ctx.drawImage(img, f.x, f.y + 2, f.w, part - 2, 0, -1, w, h + 2); ctx.restore();
+  }
+  ctx.drawImage(img, f.x, f.y + 2, f.w, f.h - 2, x, foot - f.h * k, w, f.h * k);
+  return true;
+}
 /** one piece of the painted World 1 kit filling a box (the journal's demo scenes); false until the kit has loaded */
 export function drawKitPiece(ctx: CanvasRenderingContext2D, n: Name, x: number, y: number, w: number, h: number): boolean {
   if (!protoArtReady()) return false;

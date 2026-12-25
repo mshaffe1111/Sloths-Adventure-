@@ -61,9 +61,9 @@ test('who grabs her and never flicks stands again, in every entry of the menu an
   assert.equal(tried, 3 * (7 + 1 + 1 + 1 + 1 + 3));
 });
 
-test('with every petal she is not cross at the end: she waits by the edge, flies him round the great moon and sets him on it, and they fly out together; one petal short she wears the three he has, one place stays empty, and she goes', () => {
+test('with every petal she is not cross at the end: she waits by the edge, flies him round the great moon and sets him on it, and they fly on together; one petal short she wears the three he has, one place stays empty, and she goes', () => {
   for (const all of [true, false]) for (const way of ['walks', 'flicks', 'stands'] as const) {
-    const { sim, p, big, piece } = toy(), q = big[big.length - 1], last = piece.legs[piece.legs.length - 1] as MothPiece, hp = p.hp;
+    const { sim, p, big, piece } = toy(), q = big[big.length - 2], last = piece.legs[piece.legs.length - 1] as MothPiece, hp = p.hp;
     for (const g of piece.got as number[][]) for (let k = 0; k < g.length; k++) g[k] = 1;
     if (!all) (piece.got as number[][]).find((g) => g.length)![0] = 0;
     // (he comes down on the last bank, over the last gap)
@@ -80,7 +80,7 @@ test('with every petal she is not cross at the end: she waits by the edge, flies
       { const w = last.moths[0].wears; if (Number.isNaN(worn) && w && w.t >= FRIEND.each * (w.n - 1) + FRIEND.flies) { worn = t; assert.deepEqual([w.n, w.of], [all ? 4 : 3, 4]); } }
       if (Number.isNaN(moon) && last.moon!.t >= 0) moon = t;
       if (last.moon!.t > 0 && last.round) away = Math.max(away, Math.hypot(last.moths[0].x - last.moon!.x, last.moths[0].y - last.moon!.y));
-      if (last.ends()) over = t;
+      if (last.log.some((l) => l.what === 'home')) over = t; // (she has set him down: the way out)
     }
     const where = `${all ? 'all' : 'one short'}, ${way}`;
     assert.ok(moon >= 0 && over > moon, `${where}: on the moon at ${moon.toFixed(1)}, over at ${over.toFixed(1)}`);
@@ -93,9 +93,9 @@ test('with every petal she is not cross at the end: she waits by the edge, flies
   }
 });
 
-test('the end keeps her: with every petal, with some, with none, running on or standing still, she comes down beside him, never leaves him again, and flies out with him and the great moon (READ-1: "and her?")', () => {
+test('the end keeps her: with every petal, with some, with none, running on or standing still, she comes down beside him, never leaves him again, and flies on with him and the great moon (READ-1: "and her?")', () => {
   for (const have of [4, 2, 0]) for (const way of ['runs', 'stands'] as const) {
-    const { sim, p, big, piece } = toy(), q = big[big.length - 1], last = piece.legs[piece.legs.length - 1] as MothPiece, where = `${have} petals, ${way}`;
+    const { sim, p, big, piece } = toy(), q = big[big.length - 2], last = piece.legs[piece.legs.length - 1] as MothPiece, where = `${have} petals, ${way}`;
     let k = 0; for (const g of piece.got as number[][]) for (let i = 0; i < g.length; i++) g[i] = k++ < have ? 1 : 0;
     sim.stand(q.x + 60, q.y);
     let met = NaN, far = 0, off = 0, over = NaN;
@@ -106,12 +106,32 @@ test('the end keeps her: with every petal, with some, with none, running on or s
       assert.ok(m.mode !== 'gone' && m.mode !== 'away', `${where}: she goes at ${t.toFixed(1)} s`);
       if (met >= 0 && !(O.t >= 0)) far = Math.max(far, Math.abs(m.x - p.x));
       if (O.t > 1.5) off = Math.max(off, Math.hypot(m.x - O.x, m.y - O.y));
-      if (last.ends()) over = t;
+      if (last.log.some((l) => l.what === 'home')) over = t; // (she has set him down: the way out)
     }
     assert.ok(met < 2, `${where}: beside him after ${met.toFixed(1)} s`);
     assert.ok(far < 420 && off < 320, `${where}: ${far.toFixed(0)} px from him, ${off.toFixed(0)} from the moon`);
     assert.ok(over > 0, `${where}: over`);
     assert.equal(!!last.moths[0].wears, have > 0, where);
     assert.equal(!!last.moths[0].glad, have === 4, where);
+  }
+});
+
+test('the way out: the great one carries him on, his thumb swings him and nothing more, she sets him down on the last bank, the little one comes to his face, they fly off, and the door is before him; no heart lost, whatever he does', () => {
+  for (const have of [4, 0]) for (const thumb of [{}, { right: true }, { left: true }] as const) {
+    const { sim, p, big, piece } = toy(), q = big[big.length - 2], bank = big[big.length - 1], last = piece.legs[piece.legs.length - 1] as MothPiece, hp = p.hp, where = `${have} petals, ${JSON.stringify(thumb)}`, O = last.moon!, lands = O.at.lands!;
+    let k = 0; for (const g of piece.got as number[][]) for (let i = 0; i < g.length; i++) g[i] = k++ < have ? 1 : 0;
+    sim.stand(q.x + 60, q.y); let down = NaN, flew = 0, swing = 0, near = Infinity, gone = NaN, seenDown = 0;
+    for (let t = 0; t < 40 && Number.isNaN(gone); t += DT) {
+      const home = last.log.some((l) => l.what === 'home'), flies = O.t > 2.4 && !home;
+      sim.frame(home ? {} : flies ? thumb : last.stops() ? {} : { right: true });
+      if (flies) { flew += DT; swing = Math.max(swing, Math.abs(p.x - O.x)); }
+      if (home) { if (Number.isNaN(down)) down = t; if (t - down < 1.8) near = Math.min(near, Math.hypot(last.moths[0].x - p.x, last.moths[0].y - (p.y - 60))); if (p.grounded) seenDown++; if (O.y + O.at.r < p.y - 900) gone = t; }
+    }
+    assert.ok(down > 0 && p.grounded && seenDown > 20 && Math.abs(p.y - lands.y) < 4 && Math.abs(p.x - lands.x) < 30, `${where}: he stands where she set him down`);
+    assert.ok(flew > 4 && flew < 6, `${where}: ${flew.toFixed(1)} s in the air`); assert.ok('right' in thumb || 'left' in thumb ? swing > 40 && swing < 110 : swing < 40, `${where}: swings ${swing.toFixed(0)} px`);
+    assert.ok(near < 130, `${where}: she is by his face, ${near.toFixed(0)} px`); assert.ok(gone - down > 1.8 && gone - down < 6, `${where}: off after ${(gone - down).toFixed(1)} s`);
+    assert.equal(p.hp, hp, where); assert.equal(last.ends(), false); assert.equal(last.ending(), false);
+    // (and the door)
+    let t = 0; for (; t < 6 && !(sim.e as unknown as { exitTotemReached: boolean }).exitTotemReached; t += DT) sim.frame({ right: true }); assert.ok(t < 5, `${where}: at the door after ${t.toFixed(1)} s`); assert.ok(p.x > bank.x);
   }
 });
