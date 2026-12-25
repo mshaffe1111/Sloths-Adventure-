@@ -27,7 +27,7 @@ export const WOOD = {
   /** the first of his own that a moth finds she only lifts, so long (s), and sets down where it was; and for so long after no moth takes it (s) */
   first: { lifts: 1.3, spared: 3, aside: 66 },
   /** a pillow: she curls up so near its middle (px), and who runs by her so near wakes her, when she has slept so long (s) */
-  pillow: { near: 8, bump: 34, least: 0.3, /** she says it first, so long that it is read (s); then "oof!", flat, so long; then she is up */ says: 0.75, oof: 0.85, /** he has stepped on her himself: "oof!", and then so long what she wants (s) */ soft: 3 },
+  pillow: { near: 8, bump: 34, /** he calls so near her (px) that he stands beside her */ beside: 110, least: 0.3, /** she says it first, so long that it is read (s); then "oof!", flat, so long; then she is up */ says: 0.75, oof: 0.85, /** he has stepped on her himself: "oof!", and then so long what she wants (s) */ soft: 3 },
   /** the quiet place: he stands still so long (s), then one after another leans on him; and then she says something, twice */
   rest: { still: 0.8, each: 0.7, says: [3.4, 7.5], stays: 3 },
   /** the old one: down his trunk, along the road, and when they are all home (px/s); her second word no sooner than this after the first (s) */
@@ -145,7 +145,7 @@ hang: { t: number; /** the push he came with */ way: -1 | 0 | 1; /** since anybo
   }
   /** nobody sits on somebody: the nearest free place to x, further from the door first */
   private free(k: Kid, x: number, floor: number): number {
-    const W = WOOD.kid.seat[1]; for (const n of [0, -1, 1, -2, 2, -3]) { const at = x + n * W; if (this.kids.some((q) => q !== k && (q.mode === 'sits' || (q.mode === 'comes' && Math.abs(q.to - at) < 2)) && Math.abs((q.mode === 'sits' ? q.x : q.to) - at) < W - 3 && Math.abs(q.y - floor) < 40)) continue; if (!n || this.floors.some((f) => !f.broken && Math.abs(f.y - floor) < 8 && at > f.x + 10 && at < f.x + f.width - 10)) return at; } return x;
+    const W = WOOD.kid.seat[1]; for (const n of [0, -1, 1, -2, 2, -3]) { const at = x + n * W; if (this.kids.some((q) => q !== k && (q.mode === 'sits' || q.mode === 'comes') && Math.abs((q.mode === 'sits' ? q.x : q.to) - at) < W - 3 && Math.abs(q.y - floor) < 40)) continue; if (!n || this.floors.some((f) => !f.broken && Math.abs(f.y - floor) < 8 && at > f.x + 10 && at < f.x + f.width - 10)) return at; } return x;
   }
   /** it cannot go on: it sits down there, or, if somebody sits there already, beside them */
   private stops(k: Kid) { const at = this.free(k, k.x, k.y); k.t = 0; if (Math.abs(at - k.x) < 2) { k.mode = 'sits'; k.to = k.x; } else { k.to = at; k.mode = 'comes'; } }
@@ -203,10 +203,12 @@ hang: { t: number; /** the push he came with */ way: -1 | 0 | 1; /** since anybo
     this.last[dot ? 'dot' : 'him'] = this.t; const n = dot ? this.said++ : this.calls++, out: WoodEvent[] = [{ what: dot ? 'word' : 'call', who: n, x, y }], hears = (q: { x: number; y: number }) => Math.hypot(q.x - x, q.y - y) <= far;
     this.words.push({ x, y, t: 0, dot, far, text: dot ? MUMBLES[why][this.uttered[why]++ % MUMBLES[why].length] : 'Come!' });
     // (they gather in the hollow, if there is one right there)
-    const nest = this.nest = [...(this.row.hollows ?? [])].sort((a, c) => Math.abs(a - x) - Math.abs(c - x)).find((h) => Math.abs(h - x) < WOOD.word.hollow) ?? x, B = this.hang && !dot ? this.hang.at : undefined; let i = 0; const first = !dot && this.calls === 1, seats: number[] = []; if (B) { this.hang!.quiet = 0; this.hang!.called = true; }
+    const nest = this.nest = [...(this.row.hollows ?? [])].sort((a, c) => Math.abs(a - x) - Math.abs(c - x)).find((h) => Math.abs(h - x) < WOOD.word.hollow) ?? x, B = this.hang && !dot ? this.hang.at : undefined; let i = 0; const bed = B || dot ? undefined : this.kids.find((k) => k.asleep && Math.abs(k.x - x) < WOOD.pillow.beside && Math.abs(k.y - y) < 60); const first = !dot && this.calls === 1, seats: number[] = []; if (B) { this.hang!.quiet = 0; this.hang!.called = true; }
     for (const k of [...this.kids].sort((a, b) => +a.light - +b.light || Math.abs(a.x - x) - Math.abs(b.x - x))) { // (the littlest always sits hindmost)
       const off = Math.hypot(k.x - x, k.y - y) - (dot ? 0 : WOOD.hears.more); if (k.mode !== 'sits' && k.mode !== 'comes') continue; if (k.seen < WOOD.word.meets) { if (!k.asleep && off < far * WOOD.word.hm) k.hm = 1.9; continue; } if (k.asleep) { if (off <= far) this.ask(k); continue; }
       if (off > (k.mode === 'comes' ? far * WOOD.word.running : far)) { if (off < far * WOOD.word.hm) k.hm = 1.9; continue; }
+      // (he stands beside her who sleeps, and somebody awake sits by: over her, to her other side, wherever he stands and whichever side they are on; her own line asks for just that. DIRECT-56, 12-25)
+      if (bed && !(k.mode === 'comes' && (k.to - bed.x) * (k.x - bed.x) < 0) && Math.abs(k.x - bed.x) < WOOD.pillow.beside * 2) { const side = k.x < bed.x ? 1 : -1; k.to = bed.x + side * (52 + 27 * i++); k.mode = 'comes'; k.t = 0; k.hm = 0; continue; }
       // (over him, from the bloom; else beside him, never behind him: on the side it came from, the next on the other)
       k.to = B ? this.over(k, B, i) : nest + spot(this.seat(k.x < nest - 40 && !first ? -1 : 1, seats)) + (first ? 26 : 0) /* (his very first call: it runs right past him and sits where all of it is seen) */ /* (who sat right by him already goes round him, on the door's side: no call ever leads back) */; i++; k.mode = 'comes'; k.t = 0; k.hm = 0;
     }
@@ -264,7 +266,7 @@ hang: { t: number; /** the push he came with */ way: -1 | 0 | 1; /** since anybo
     const on = him.grounded && Math.abs(him.x - k.x) < P.bump && Math.abs(him.y - k.y) < 40; if (!k.trod && on && k.off) { k.soft = P.soft; out.push({ what: 'trodden', who: i, x: k.x, y: k.y }); } k.off = !on;
     if (!k.trod || k.since < P.says) return; k.flat += dt; if (k.flat < P.oof) return;
     const ran = this.kids.some((q) => q !== k && !far(q)); k.asleep = false; k.starts = 0.7; k.soft = 0; k.t = 0; out.push({ what: 'wakes', who: i, x: k.x, y: k.y });
-    if (ran) { k.mode = 'comes'; k.to = B && k.x < B.hole[1] ? B.hole[1] + 68 + spot(1) : this.nest + spot(k.x < this.nest ? -2 : 2); }
+    if (ran) { k.mode = 'comes'; k.to = B && k.x < B.hole[1] ? B.hole[1] + 68 + spot(1) : this.free(k, this.nest + spot(k.x < this.nest ? -2 : 2), k.y); }
   }
   private walk(k: Kid, i: number, dt: number, platforms: readonly Platform[], out: WoodEvent[]) {
     const K = WOOD.kid; k.t += dt; k.hm = Math.max(0, k.hm - dt); k.spared = Math.max(0, k.spared - dt); if (k.mode === 'home' || k.mode === 'carried') return;
