@@ -16,6 +16,8 @@
 It stays through a lift; the engine takes it down the frame after he has moved, and the card fades as it always does. `liftAgain.test.ts`, 5 of 5: every level of the ten worlds but 4-D (he is not in it); never for who lifts in time, at a way, with no thumb down, or again on that visit once he has lifted by himself.
 Stills: `lift-upright.jpg` (4-4, 3-4, 7-3), `lift-sideways.jpg` (5-3, 7-3, 8-1).
 
+- **3fd33492688b10f956dc29d83ff044d556daca41**: a thumb that lay still while a piece had the thumbs; the tests moved into upAndOver.test.ts.
+
 **Still open:** the 316 files on 9ed9d024b; the tests of Dot's cards on 3c5788ff8; four planted bot tests (riverRide 7, 16, 22; padRide 24) that no longer show their skill; then the draw check, the 200 and the expert's 160.
 
 # 8:57 PM, 12-24: on ENG-STEPFOOT's, for reading only (their hash is still moving; NOT the last one)
