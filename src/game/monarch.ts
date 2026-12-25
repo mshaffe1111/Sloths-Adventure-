@@ -130,6 +130,8 @@ export class Monarch {
     const level = hid ? 0.5 : 0.3 + 0.46 * u * u, close = hid ? 0.5 : u;
     return { level: level + (1 - level) * s, close: close + (1 - close) * s, side };
   }
+  /** her wings, as he hears them: only while she is on them, and near (0 to 1). They tell no more than her hum does */
+  wings(him: Him): number { return ['comes', 'stands', 'settles', 'leaves', 'carries'].includes(this.mode) ? Math.max(0, Math.min(1, 1 - (this.near(him) - 120) / 900)) : 0; }
   /** he is hers, or beside her: nothing his thumb does moves him */
   get has() { return this.mode === 'carries' || this.mode === 'reads' || this.mode === 'won'; }
   near(him: Him): number { return Math.hypot(this.x - him.x, this.y - (him.y - 45)); }

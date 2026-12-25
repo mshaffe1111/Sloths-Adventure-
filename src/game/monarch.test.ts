@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import { DOT_SAYS, Monarch, MONARCH, PAGES } from './monarch.ts';
 import { MONARCH_TWO, monarchTwoLayout, ROUND_ROW, TWO_ROW, WOOD_ROW } from './direct/monarchHarness.ts';
 import { MonarchRound, ROUND } from './monarchRound.ts';
+import { DREAM } from './dream.ts';
 import { flickOff, monarchPlay, monarchThree, monarchToy, monarchTwo, type MonarchHand } from './monarchPlays.ts';
 
 const HAND: MonarchHand = { at: 3, late: 0.3, shut: 2.2, climbs: true };
@@ -158,6 +159,19 @@ test('no lid goes down over a line that is still to be read: Dot\'s first, and e
   q.m.mode = 'leaves'; q.m.t = 0; q.m.off = 0; q.page = { i: 0, left: 1.6, x: t.sim.p.x, y: t.sim.p.y - 200, side: 1 };
   let stood = 0; while (q.page) { stood++; assert.ok(q.lids < 0.05 && !['stands', 'carries'].includes(q.m.mode)); t.sim.frame({}); }
   assert.ok(stood > 40); t.run(1); assert.ok(q.lids > 0.4);
+});
+test('the seam: her third page read, she takes him up asleep and off, in under three seconds, no word; round two opens with her bringing him down into the flower, and then he has his hands', () => {
+  const t = monarchToy(), q = t.q as unknown as { m: Monarch; word: object | null; over: number; hurt: object | null }, m = q.m; let won = 0; (t.sim.e as unknown as { pieceHost: { wins: () => void } }).pieceHost.wins = () => { won ||= q.over; };
+  t.run(1); m.pages = MONARCH.pages.normal - 1; m.gives = 1; m.perch = WOOD_ROW.perches.find((k) => k.row === 1 && k.x > 1400)!; m.x = m.perch.x; m.y = m.perch.y; m.mode = 'reads'; m.t = MONARCH.reads - 0.1; const x = m.x; let far = 0;
+  for (let i = 0; i < 30 * 4 && !won; i++) { t.sim.frame({ right: i % 2 === 0, press: i % 9 === 0, jump: true }); if (q.over > 0.75) { assert.equal(q.word, null); far = Math.max(far, Math.abs(t.sim.p.x - x)); } }
+  assert.ok(won > 1.5 && won < 3 && far > 250 && (m.mode as string) === 'won' && !q.hurt, `${won} ${far}`);
+  let held = 0, first = 0; monarchTwo({ at: 9, late: 0 }, 'normal', 4, (s, k, p, D) => { const y = D.row.blooms[0].y + DREAM.arm; first ||= p.y; if (p.y < y - 12) held = s; else if (s > held + 0.2) assert.ok(D.hangs?.i === 0 && Math.abs(p.y - y) < 14, `${s} ${p.y}`); assert.ok(s > 2 || k.mode === 'waits'); });
+  assert.ok(first < 1342 - 200 && held < 1.2, `${first} ${held}`);
+});
+test('her wings: heard only while she is on them, louder the nearer; hanging, reading, none', () => {
+  const m = new Monarch(WOOD_ROW, false), him = { x: 1480, y: WOOD_ROW.floor, grounded: true }; m.spared = true; m.pages = 1; let last = 0, most = 0;
+  while (m.up < 3) { m.step(1 / 30, him, true, 1); if (m.mode !== 'comes') { assert.equal(m.wings(him), 0); continue; } const w = m.wings(him); assert.ok(w >= last - 1e-9); last = w; most = w; }
+  assert.ok(most > 0.5); while (m.mode !== 'hangs') m.step(1 / 30, him, false, 1); assert.equal(m.wings(him), 0); m.mode = 'reads'; assert.equal(m.wings(him), 0);
 });
 test('round two: which flower? The near one is sooner, and she stirs; the far one is behind her back, longer, and she hears nothing', () => {
   for (const s of ['normal', 'easy'] as const) {

@@ -62,13 +62,18 @@ f1, f2, f3: lets go at that feather. "lost": visits without a page.
 ## What I am not sure of
 1. Letting go too early costs a visit but hardly any time now: she comes on from where she is. Kinder, and a little less of a question; daring is where the choice is.
 2. **Nobody has heard her hum or the four beats.** `her-hum-one-meeting.mp3`; hum loudest 0.4 s: far -33 dB, near -26, asleep -23, a plain effect about -18. The toy has no music.
-3. The tune sinks as his eyes shut (`conductor.ts` sinkMusic: by his lids, not by the bar, for a bar of that tune is as long as a whole sleep; 78 % of it gone when he sleeps, back at once). The toy has no music, so it has a test and no ear. Her wingbeats are not in. Not measured on a phone.
+3. The tune sinks as his eyes shut (`conductor.ts` sinkMusic: by his lids, not by the bar, for a bar of that tune is as long as a whole sleep; 78 % of it gone when he sleeps, back at once). The toy has no music, so it has a test and no ear. Not measured on a phone.
 4. `pieceSounds.test.ts` is red in this tree, not by 8-10: three sounds of 8-2's dreamPiece have no line in its list (nor at 2a7f723b1).
+
+# The seam: from round one into round two
+**Not seen by a person yet.** `the-seam-upright.jpg` (its first picture has Dot's first line in it only because the script jumped straight to page three). Page three read, they hang there a moment; she lets go of the bough, turns over, takes him up in her feet, asleep, and is off with him; it goes dark; round two opens with her bringing him down, hanging him into the first flower, and going up again. 2.1 s and 1.0 s, no word, and then he has his hands. The same when she has carried him in round two: into the flower. Round one alone ends with her carrying him off. From round two to three there is still a plain cut.
+
+**Her wings** (`monarchHum.ts`): a soft fan of air every 0.42 s while she is on them, louder the nearer; hanging or reading, none. Loudest 0.4 s: -35 dB right beside him, her hum there -26, a plain effect about -18. In `her-hum-one-meeting.mp3` with the hum. Nobody has heard them.
 
 # Round two: the way over is only there for a sleeper
 **Not fun yet: only my scripted hands and a finger script have played this version.** Written 8:08 PM ET, 12-24, after W8-PITCH-1's notes and the lead's rulings on them. Pictures: `round-two-upright.jpg` (the short road, he stands about by her, she stirs, looks up, he wakes and she comes), `round-two-sideways.jpg` (the long road, behind her back).
 
-1. **It begins with him hanging in the first flower**, and begins there again after she has carried him or he lost his last heart. (The scene where she sets him down there after page three is not built; round two just follows.)
+1. **It begins with him hanging in the first flower**, and begins there again after she has carried him or he lost his last heart. 
 2. **Awake, no dotted outlines.** Most of the fireflies sit along the dream's boughs; nothing else hints.
 3. **A flick within half a second of catching a flower does nothing.** After that he hops off as before.
 4. **Which flower to wake in.** She hangs between two flowers, three places in all. Three bows show which side she listens to: the side he comes from.

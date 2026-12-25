@@ -1,7 +1,7 @@
 // HER HUM (monarchHum.ts; 8-10, DIRECT-65): three low notes down the chord, a phrase that fits the shortest sleep, nothing sudden; and it is let go when the sound is off.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { HUM, humNotes } from './monarchHum.ts';
+import { HUM, humNotes, WINGS } from './monarchHum.ts';
 const g = globalThis as unknown as Record<string, unknown>;
 g.window ??= { setTimeout: () => 0, clearTimeout: () => {} }; g.localStorage ??= { getItem: () => null, setItem: () => {} };
 const { Conductor, SUNK } = await import('./conductor.ts');
@@ -11,6 +11,7 @@ test('three low notes, falling, in every key; the phrase is 2 s, no note begins 
   assert.equal(HUM.phrase, 2); assert.ok(HUM.in >= 0.08 && HUM.out >= 0.12);
   HUM.notes.forEach(([at, held], i) => assert.ok(at + held <= (HUM.notes[i + 1]?.[0] ?? HUM.phrase) && held > HUM.in + HUM.out));
 });
+test('her wings: slow, none begins or ends at once, and each has died before the next', () => { assert.ok(WINGS.every >= 0.35 && WINGS.swells >= 0.08 && WINGS.dies >= 0.12 && WINGS.swells + WINGS.dies < WINGS.every); });
 test('muted, or the app away, or no sound yet: she is let go, and none is made', () => {
   for (const [muted, state] of [[true, 'running'], [false, 'suspended']] as const) {
     let stopped = 0; const c = new Conductor() as unknown as { core: unknown; muted: boolean; herHum: unknown; monarchHums(q: object): void };
