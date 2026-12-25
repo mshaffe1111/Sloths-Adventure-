@@ -8,7 +8,7 @@ thinking is not in them, and a thumb 0.2 s late was NOT tested. **No sound.** Se
 
 ## 5. For Matt's phone: YES
 
-**Cure first: the owl in the room with the nest** (164 to 176 s). I bumped her nine times or so and she only yawned. When I gave
+**Cure first: the owl in the room with the nest** (164 to 176 s). I bumped 13 times; she hopped and yawned and stayed up. When I gave
 up and stood still she went over by herself. I saw the nest swing and never connected it with her. It is the last one of the
 night, and I won without knowing why. Let her plainly turn her head to the nest, and let the nest be what lights up.
 
