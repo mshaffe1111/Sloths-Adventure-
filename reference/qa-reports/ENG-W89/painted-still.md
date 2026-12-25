@@ -1,5 +1,16 @@
 # 8-9 in paint: one still, from what we own ($0, nothing bought)
 
+**The lead's word, 12-24, 10:51 PM: the place is a yes** (the gray hour, the planks, Dot asleep on his head). **The little ones are a no:** World 4's monkeys shout and stare, three scared faces tell another story than "...five more minutes...". **Buy nothing yet:** so the prices below stand still, and lines 6 to 13 change with whoever the little ones become.
+
+## Next step (morning of 12-25)
+1. **Three candidates side by side in the gray wood**, at phone size, one sheet, and my pick. Calm or shut-eyed, or made so with a lid and a closed mouth (ENG-W6HERD: `9640397ad`, `reference/art/w8-sleepers/lids.py`). Different from 8-7's four if we have it.
+   - **Best find so far: the jaguar cub of 3-9** (`src/assets/w3-39/cub-*.webp`, `jaguar-cub-poses.webp` here). One hand painted seven poses: sits, **lies asleep with its eyes shut**, stands, strides, crouches, leaps. Nearly all this level asks for. To settle: its iron collar with thorns must be painted out; its brows are worried; it is one cub of the story, and here there would be three.
+   - The squirrels of 1-1 and 1-8 (`w1-new.webp#squirrel-sit` calm, `story18-squirrels.webp#kids`): two painters' hands, none asleep.
+   - Not looked at yet: 8-6's sleepers (`src/assets/w8/sleepers.webp` on t-eng-swim), the ones in the reeds of 2-8, tamarins.
+2. **The arch cut flat in World 8's ground** (`src/assets/ground/w8.webp`): mine to cure for World 8.
+3. **The moth: one painting for 8-5 and 8-9** (ruled). My five poses went to ENG-W5F at 11:01 PM; their list is still to come, then one list for both.
+4. World 4's belly hole goes to ENG-W6MUD (the lead).
+
 `painted-still-up.webp` (upright), `painted-still-side.webp` (sideways), both the real game at phone size, twice as sharp. It shows a **picture**, not a level: the pieces are laid in as the page loads (`tools/art/w8/graystill.py`, then `graystill.cjs`), nothing in the game uses them yet.
 
 ## Not right yet
