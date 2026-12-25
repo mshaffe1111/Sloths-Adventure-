@@ -11,7 +11,8 @@ import { DotSay } from '../../game/dotSay.ts';
 import { PUZZLE_STEPS, laidAhead, laidSoon } from '../../game/dotTips.ts';
 import { dotLine, dotText, engineGuideLine, passedKeys, swapLine } from '../../game/dotLines.ts';
 import { countedText, FADE_K, GUIDE, GuideQueue, hushAll, isUrgent, repeatHoldPx, wholeHoldPx, noteSaid, roomMaySay, readMs, storyWaits, wordCount, type GuideLine, type LessonPlace, type LineMoment, type MoveId, type Showing, type TickEnv, type TopicId } from '../../game/dotGuide.ts';
-import { MoveWatch, StruggleWatch, inDanger, needsEyes, type DeathCause, type StruggleHelp } from '../../game/dotGuideWatch.ts';
+import { breathFellAt } from '../../game/breathAim.ts';
+import { MoveWatch, POND_DUE, StruggleWatch, pondRoom, inDanger, needsEyes, type DeathCause, type StruggleHelp } from '../../game/dotGuideWatch.ts';
 import { SKIP_ARM_MS, SKIP_DONE, SKIP_DONE_MS, dotHelp, helpAllows, markMoveDone, markSkillSeen, markSkipOffered, markTapLearned, movesDone, offersSkip, seenSkills, skipTapCounts, skipTips, tapLearned, type DotHelp } from '../../game/dotGuideHelp.ts';
 import { recorder } from '../../game/playRecorder.ts';
 import { cardTrail, touchTime } from '../../game/dotCardHit.ts';
@@ -66,6 +67,7 @@ import {
   type SafeArea,
   type Target,
 } from '../../game/dotGuidePerch.ts';
+import { LIFT, LIFT_LINE, liftGuideLine } from '../../game/liftAgain.ts';
 import { HURT_WINDOW_MS, dotPresent, dueLine, isHurtFlag, markShown, wasShown, wayBox, WayPlace, wayCard, waysideApplies, waysideEnabled, type HurtThing, type WayFlag } from '../../game/wayside.ts';
 import { loadFinds } from '../../game/finds.ts';
 import { DOT_ATLAS_SIZE, DOT_ATLAS_URL, DOT_FRAMES, flyFrame, warmDot } from '../../game/dotSprite.ts';
@@ -455,7 +457,8 @@ export class GuideRun {
 
   sayHelp(h: StruggleHelp, topic: TopicId | undefined): void {
     const v = helpVoice(h.text, this.dot, !!speakerOn('Flicker', this.view.w5, this.view.px, viewNow(this.view)));
-    this.say({ key: h.key, text: v.text, kind: 'struggle', who: v.who, topic: topic ?? (h.kind === 'kicks' ? 'controls' : undefined), source: 'struggle' });
+    if (h.cause === 'breath' && this.help !== 'quiet') pondRoom(this.queue, this.clock);
+    this.say({ key: h.key, text: v.text, kind: 'struggle', who: v.who, topic: topic ?? (h.kind === 'kicks' ? 'controls' : undefined), source: 'struggle', ...(h.cause === 'breath' ? POND_DUE : {}) });
   }
 
   /**
@@ -463,6 +466,8 @@ export class GuideRun {
    * closes it), and what is said is Matt's approved line for it (dotLines.ts). A cut line is not said.
    */
   engineLine(text: string, ms: number, teach?: boolean, lock?: boolean, who?: SayWho, warn?: boolean, laid?: boolean, pastX?: number, lost?: LostLine, about?: readonly string[], closes?: string, thing?: string, gustLane?: number, moment?: LineMoment, place?: LessonPlace, room?: number): void {
+    // (put back, and he holds his old push for nothing: liftAgain.ts. On every setting)
+    if (text === LIFT_LINE) { this.queue.push(liftGuideLine(helpVoice(text, this.dot, false).who), this.clock); return; }
     // (1-1's help ladder, helpLadder.ts: its lines go straight in as struggle help, on Help and Tips, never on Quiet. Her tip rules
     // dropped them as a move already taught, R-165.62)
     const help = helpGuideLine(text, this.help, ms);
@@ -506,7 +511,7 @@ export class GuideRun {
   passedLine(text: string): void {
     // (1-1's help ladder: its line is keyed by its own words, and goes at once: her clock stands still while he blinks, so a "passed"
     // that waited for its minimum time held it up, and the step line behind it, for good: INT-1-1 in the browser)
-    if (isHelpLine(text)) {
+    if (isHelpLine(text) || text === LIFT_LINE) {
       this.queue.clear((q) => q.key === `engine:${text}`, this.clock, true);
       return;
     }
@@ -1380,7 +1385,8 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
       dotCut = toggle(dotRef.current, 'cut', away, dotCut);
       dotOn = toggle(dotRef.current, 'on', vis && !perched && !v.light?.held, dotOn);
       if (run.state === 'flying' && p) {
-        const u = Math.min(1, (now - run.flyT0) / FLY_MS);
+        // (to one who holds his old push for nothing she is quick: her words are up 1.2 s after his put-back, liftAgain.ts)
+        const u = Math.min(1, (now - run.flyT0) / (cur?.line.text === LIFT_LINE ? LIFT.flyMs : FLY_MS));
         const k = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
         spotNow(p, spot);
         // (a perch is her feet; in flight she is drawn from her middle)
@@ -1836,7 +1842,8 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
         }
         if (v.lives < run.prevLives) {
           const fell = run.alive.y > v.levelH - 140 || (run.alive.falling && !run.alive.foe);
-          const h = run.struggle.death(run.alive.x, run.alive.y, deathCause(v, run.alive, fell), run.help === 'teach');
+          const pond = v.lostTo === 'water' ? breathFellAt(v.platforms, run.alive.x) ?? undefined : undefined;
+          const h = run.struggle.death(run.alive.x, run.alive.y, pond ? 'breath' : deathCause(v, run.alive, fell), run.help === 'teach', pond);
           // (two deaths at a puzzle are its two failed tries: the puzzle's own next step, not the death help)
           const atPuzzle = !!run.puzzle && Math.abs(run.alive.x - run.puzzle.x) < PUZZLE_NEAR;
           if (h && !(atPuzzle && run.puzzleHelp())) run.sayHelp(h, h.cause === 'fall' || h.cause === 'gapWide' ? 'gap' : h.cause === 'foe' ? 'foe' : h.cause === 'pushLog' || h.cause === 'water' ? 'log' : h.cause === 'crumble' ? 'crumble' : undefined);

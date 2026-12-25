@@ -25,6 +25,8 @@ export interface GuidePlatform {
   broken?: boolean;
   push?: { min: number; max: number };
   chase?: boolean;
+  /** a pad and the clock it keeps (breathAim.ts reads which pond he fell in) */
+  pad?: import('./types.ts').Platform['pad'];
   /** a painted piece's name ('poolLog': 4-3's floating log, a thing Dot can point at) */
   art?: string;
 }

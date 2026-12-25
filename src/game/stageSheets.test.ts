@@ -19,7 +19,8 @@ const levels = generateAllLevels();
 const lvl = (id: string) => levels.find((l) => l.id === id)!;
 
 test('4-2 gets World 4 ready: both kit sheets, the World 4 props and the puzzle sheets it is dressed with, nothing else', () => {
-  assert.deepEqual(stageSheets(lvl('4-2'), on), ['kit:1', 'kit:4', 'w4-props', 'kit-pieces', 'dress:4', 'perch', 'stage-art', 'gate:4', 'pit-water:4']);
+  // (ENG-W6MUD 12-25, the lead's word: 'dress:4' out of this list, for the direct levels lay no dressing and no longer load it; dressLoad.test.ts holds the rule, stricter)
+  assert.deepEqual(stageSheets(lvl('4-2'), on), ['kit:1', 'kit:4', 'w4-props', 'kit-pieces', 'perch', 'stage-art', 'gate:4', 'pit-water:4']);
   // (a World 4 stage with falls, found by the property, never by its id: the old 4-3 was pinned here, DIRECT-43)
   const falls = [...W4_FALL_STAGES].sort()[0];
   assert.ok(falls, 'a World 4 stage has falls');
@@ -31,7 +32,8 @@ test('every hand-built World 3 stage gets the World 3 props and kit; 3-3 (the di
     const s = stageSheets(lvl(`3-${m}`), on);
     assert.deepEqual(s.slice(0, 3), ['kit:1', 'kit:3', 'w3-props'], `3-${m}`);
   }
-  assert.deepEqual(stageSheets(lvl('3-3'), on).slice(3), ['giant', 'hum-thread', 'kit-pieces', 'water-signs', 'dress:3', 'perch', ...everyStage(3)]);
+  // (ENG-W6MUD 12-25, the lead's word: 'dress:3' out of this list, for the direct levels lay no dressing and no longer load it; dressLoad.test.ts holds the rule, stricter)
+  assert.deepEqual(stageSheets(lvl('3-3'), on).slice(3), ['giant', 'hum-thread', 'kit-pieces', 'water-signs', 'perch', ...everyStage(3)]);
 });
 
 test('every stage but Dot\'s flight gets the painted checkpoint, pickups and finds sheet, its world\'s gate, and Worlds 1, 3, 4 and 5 their pit water (hf-art-stage)', () => {
@@ -64,7 +66,8 @@ test('a boss lair and a generated stage get only what they draw', () => {
   assert.deepEqual(stageSheets(roll, on), ['kit:1', `kit:${w}`, ...rest]);
   assert.deepEqual(stageSheets(roll, { ...on, paint: false }), rest, 'painting off: the two kits go, nothing else');
   // (and 5-6, hand-made, with no creature on it, asks for none)
-  assert.deepEqual(stageSheets(lvl('5-6'), on), ['kit:1', 'kit:5', 'w5-props', 'dress', 'water-signs', 'dress:5', 'perch', ...everyStage(5)]);
+  // (ENG-W6MUD 12-25, the lead's word: 'dress' and 'dress:5' out of this list, for the direct levels lay no dressing and no longer load it; dressLoad.test.ts holds the rule, stricter)
+  assert.deepEqual(stageSheets(lvl('5-6'), on), ['kit:1', 'kit:5', 'w5-props', 'water-signs', 'perch', ...everyStage(5)]);
   // with the hand-built stages switched off (?proto=0), a hand-built World 3 stage is a generated stage: no World 3 props
   // (ENG-REDS 12-04: this read 3-1, hand-built until 771cfa5ca listed it. The stage is now picked by that property, from the tables: the
   //  first World 3 stage with a hand-built plan that no list rolls)

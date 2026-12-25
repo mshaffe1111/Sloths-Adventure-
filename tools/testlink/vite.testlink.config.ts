@@ -7,6 +7,7 @@ import path from 'node:path';
 import type { Plugin } from 'vite';
 // @ts-ignore (a plain .mjs tool, the live build's own plan: vite.config.ts)
 import { chunkOf, LAYERS } from '../perf/chunkplan.mjs';
+import { stageFiles } from '../perf/stagefilesplugin.ts';
 
 // The test-link build: the same game as the GitHub Pages deploy, but with relative paths and no service worker, so it runs as
 // Matt's private Claude artifact (https://claude.ai/artifact/EnK5hmtGubQeKhKEdgignb). Run it from the repo root with
@@ -117,7 +118,7 @@ export default defineConfig({
   // the new HUD and Dot (beta) is on by default here, off on the real game (src/game/newLook.ts)
   // (a QA build: the control test, #ctest, opens here and not in the shipped game: src/game/playRecorder.ts qaBuild, UI-15)
   define: { __TOY_FIRST__: JSON.stringify(TOY_FIRST), __GIT_COMMIT__: JSON.stringify(gitCommit()), __BUILD_TIME__: JSON.stringify(t), 'import.meta.env.VITE_QA_BUILD': JSON.stringify('1') },
-  plugins: [...(TOY ? [toyApp] : []), artImports, react(), tailwindcss()],
+  plugins: [...(TOY ? [toyApp] : [stageFiles()]), artImports, react(), tailwindcss()],
   // (small pictures, under 96 KB since 11-20 LINK-ROOM (R-165.252: 479 files at 64 KB, one under build.py's 480 cap, with index.js at
   // 14.6 MB of the artifact's 16 MB a file), are inlined as data: urls, and every picture module goes in the art packs (artpack-*.js,
   // each at most ART_PACK bytes) instead of the script that imports it: 408 files, index.js 4.6 MB, the largest pack about 10 MB.

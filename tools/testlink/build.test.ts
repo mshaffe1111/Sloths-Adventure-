@@ -255,3 +255,18 @@ print(d is build.main_guard, g['main_ref'].default, g['fetch'].default)
 `], { encoding: 'utf8' });
   assert.equal(r.stdout.trim(), 'True origin/main True', r.stderr);
 });
+
+test('the levels\' lists come with this build too, by the live build\'s own plugin, and name only files that are there: a sound in a pack or a picture inlined is never asked for (12-25: smoke had 6 times 404)', () => {
+  for (const f of ['vite.config.ts', 'tools/testlink/vite.testlink.config.ts']) assert.match(fs.readFileSync(path.join(path.join(HERE, '../..'), f), 'utf8'), /stageFiles\(\)/, f);
+  const d = fs.mkdtempSync(path.join(os.tmpdir(), 'tl-lists-'));
+  fs.mkdirSync(path.join(d, 'assets'));
+  for (const f of ['a-1.webp', 'song-1.webm']) fs.writeFileSync(path.join(d, 'assets', f), f);
+  fs.writeFileSync(path.join(d, 'index.html'), '<html><head></head></html>');
+  fs.writeFileSync(path.join(d, 'stage-files.json'), JSON.stringify({ files: ['a-1.webp', '', 'song-1.webm', 'gone-1.webp'], kb: [1, 0, 1, 1], levels: { '1-1': [[0, 1, 2, 3], [0], []] } }));
+  const r = spawnSync('python3', ['-c', `import sys; from pathlib import Path; sys.path.insert(0, ${JSON.stringify(path.join(path.join(HERE, '../..'), 'tools/testlink'))}); import build; d = Path(${JSON.stringify(d)}); build.pack_audio(d); print(build.own_files_only(d))`], { encoding: 'utf8' });
+  assert.equal(r.stdout.trim(), '1', r.stderr);
+  const L = JSON.parse(fs.readFileSync(path.join(d, 'stage-files.json'), 'utf8'));
+  assert.deepEqual(L.files, ['a-1.webp', '', '', ''], 'the places stay: the levels point at them by number');
+  assert.deepEqual(L.levels['1-1'][0], [0, 1, 2, 3]);
+  fs.rmSync(d, { recursive: true, force: true });
+});

@@ -40,6 +40,7 @@
     {"test": "tools/roadmapcheck.test.mjs", "minutes": 0.1},
     {"test": "tools/perf/knowncheck.test.mjs", "minutes": 0.1},
     {"test": "tools/perf/drawcheck.test.mjs", "minutes": 0.1},
+    {"test": "tools/perf/filelist.test.mjs", "minutes": 0.1},
     {"test": "tools/inspect/lineBot.test.ts", "minutes": 4.5},
     {"test": "tools/inspect/snapRide.test.ts", "minutes": 0.1},
     {"test": "tools/inspect/snapperBonk.test.ts", "minutes": 0.1},

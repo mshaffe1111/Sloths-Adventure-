@@ -3,9 +3,9 @@
  *   1. Every mapped number equals its tester-profile field (tools/playtesters/profiles/tiers/<tier>.json, `all.<setting>`), every kept
  *      field equals FT_KID's (child) or FT_ADULT's (middle, expert), and each tuning field holds its calibrated value
  *      (reference/qa-reports/R-165.59/BOTS.md has the table).
- *   2. The calibration: the committed runs (reference/qa-reports/R-165.59/calibration-main.jsonl, the current 1-1, variants 1-40; the
+ *   2. The calibration: the committed runs (reference/qa-reports/R-165.59/calibration-main.jsonl, the current 1-1, variants 1-40, the expert's on Normal 1-160; the
  *      runs the bots were calibrated on, 0.9.5's 1-1, are calibration-0.9.5.jsonl: recommitted by INT-1-1 for C1's re-lay) re-judged
- *      give the committed table, and EVERY committed run (5 tiers and settings x variants 1-40: 200) replays exactly as committed, so a
+ *      give the committed table, and EVERY committed run (320: recordLayouts) replays exactly as committed, so a
  *      change to the bots, the engine or the stage that moves any run is caught here (R-165.317: a replay of three variants a tier missed
  *      child Easy variant 25's move on t-build-24c).
  *   npx tsx --test tools/inspect/tierBots.test.ts   (about 4 min: 200 runs replayed in 206 s on 4 cores, 11-19)
@@ -16,7 +16,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { isDeepStrictEqual } from 'node:util';
 import { FT_ADULT, FT_KID, type FirstTimer, type Q5 } from './firsttimer.ts';
-import { BOTS, calibrate, loadProfile, runTier, type Calibration, type Setting, type Tier, type TierRun } from './tierBots.ts';
+import { BOTS, judgeRecord, loadProfile, recordLayouts, runTier, type Calibration, type Setting, type Tier, type TierRun } from './tierBots.ts';
 
 const tiersDir = path.join(import.meta.dirname, '../playtesters/profiles/tiers');
 const prof = (tier: Tier) => JSON.parse(fs.readFileSync(path.join(tiersDir, `${tier}.json`), 'utf8'));
@@ -89,7 +89,7 @@ test('the committed calibration runs, judged again, give the committed table', (
   for (const c of table) {
     const rs = runs.filter((r) => r.tier === c.tier && r.setting === c.setting);
     if (c.checked) assert.ok(rs.length >= 40, `${c.tier} ${c.setting}: at least 40 runs (${rs.length})`);
-    assert.deepEqual(calibrate(c.tier, c.setting, rs, loadProfile(c.tier, c.setting)!), c, `${c.tier} ${c.setting}`);
+    assert.deepEqual(judgeRecord(c.tier, c.setting, rs, loadProfile(c.tier, c.setting)!), c, `${c.tier} ${c.setting}`);
   }
 });
 
@@ -105,15 +105,15 @@ function movedRuns(committed: readonly TierRun[], replay: (tier: Tier, setting: 
   return out;
 }
 
-test('every tier and setting in the table has its 40 variants committed, once each', () => {
+test('every tier and setting in the table has its variants committed, once each: 40, and 160 for the expert on Normal (recordLayouts)', () => {
   for (const c of table) {
     const vs = runs.filter((r) => r.tier === c.tier && r.setting === c.setting).map((r) => r.variant).sort((a, b) => a - b);
-    assert.deepEqual(vs, Array.from({ length: 40 }, (_, i) => i + 1), `${c.tier} ${c.setting}`);
+    assert.deepEqual(vs, Array.from({ length: recordLayouts(c.tier, c.setting) }, (_, i) => i + 1), `${c.tier} ${c.setting}`);
   }
-  assert.equal(runs.length, table.length * 40);
+  assert.equal(runs.length, table.reduce((n, c) => n + recordLayouts(c.tier, c.setting), 0));
 });
 
-test('the replay check (planted, R-165.317): one moved run among 200, outside the first three variants, is named, and every run is replayed', () => {
+test('the replay check (planted, R-165.317): one moved run among them all, outside the first three variants, is named, and every run is replayed', () => {
   // (BUILD-24c's case: child Easy variant 25 finished 303.6 s, then 303.5 s; the old replay of variants 1-3 passed it)
   const asCommitted = (tier: Tier, setting: Setting, variant: number) => structuredClone(runs.find((r) => r.tier === tier && r.setting === setting && r.variant === variant)!);
   let calls = 0;
@@ -130,7 +130,7 @@ test('the replay check (planted, R-165.317): one moved run among 200, outside th
   assert.match(named[0], /^child easy variant 25: finishSeconds \d+(\.\d+)? -> \d+(\.\d+)?$/);
 });
 
-test('every committed run (all 200) replays exactly as committed', () => {
+test('every committed run (all 320) replays exactly as committed', () => {
   const moved = movedRuns(runs, runTier);
   assert.deepEqual(moved, [], `${moved.length} of ${runs.length} runs moved: re-run the calibration and recommit calibration-main.jsonl (BOTS.md)\n${moved.join('\n')}`);
 });

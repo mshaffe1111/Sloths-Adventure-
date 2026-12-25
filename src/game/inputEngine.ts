@@ -118,6 +118,8 @@ export class InputEngine {
    * was eaten).
    */
   public moves = 0;
+  /** which finger steers and where it is now, across (css px), or null: the touch layer says it (freshThumb.ts) */
+  public steerFinger: (() => { id: number; x: number; lean?: -1 | 0 | 1 } | null) | null = null;
   /** what resume() put back as held (carry): taken away again at the first fresh input */
   private carried: { jump: boolean; dir: -1 | 0 | 1 } | null = null;
   private padPrev = { left: false, right: false, up: false, down: false, jump: false, punch: false, kick: false, mega: false };
