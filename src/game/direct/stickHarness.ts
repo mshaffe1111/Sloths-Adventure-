@@ -25,7 +25,7 @@ export function bounceToyLayout(_s: Setting): DirectLayout {
 export const PEPPER = {
   y: Y, spawn: 130, stand: 430,
   /** wider than a double jump (313) */
-  hot1: [900, 1240], stand2: 1480, /** only a deep bounce gets up here */ step: [1580, 1800, 196],
+  hot1: [900, 1240], stand2: 1530, /** only a deep bounce gets up here */ step: [1580, 1800, 196],
   /** three on their backs over hot ground; only a belly throws him as high as the rock behind them, and there is the last stand */
   hot2: [1800, 2860], bellies: [2080, 2420, 2750], rest: [2860, 3220, 250], stand3: 3040, /** and one at its foot: down there with none in his hands he could not get back up */ stand4: 3270,
   /** no shade in sight: hot all the way, soft earth every few bounces, a wall at its end */

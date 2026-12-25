@@ -52,7 +52,7 @@ for (const [name, width, height] of [['upright', 390, 844], ['sideways', 844, 39
       if (rnd() < 0.004) { await up(); await wait(200); }
       await wait(16); continue;
     }
-    const bed = BEDS.some(([a, b]) => s.x > a - 90 && s.x < b - 150);
+    const bed = BEDS.some(([a, b]) => s.x > a - 90 && s.x < (b === WALL ? b : b - 150));
     if (s.x > 1300 && s.x < 1580 && s.y > 705) { await steer(1); if (falls) { await pull(); await wait(250); } }
     else if (s.x > 5290 && s.x < WALL && s.tree) { const over = s.y < TOP - 4, above = s.y < FLOOR - s.tree.h + 6, d = s.tree.x - s.x; await steer(over || (above && s.vy > -300) ? 1 : above ? 0 : Math.abs(d) > 24 ? Math.sign(d) : 0); if (falls && !over) { await pull(); await wait(250); } }
     else { await steer(1); if (bed && falls) { await pull(); await wait(200); } }
@@ -61,6 +61,7 @@ for (const [name, width, height] of [['upright', 390, 844], ['sideways', 844, 39
   await up(); await snap('end');
   const log = await page.evaluate(() => window.__toy.engine().pieces.find((q) => q.kind === 'stick').log.map((l) => l.what)), n = (w) => log.filter((q) => q === w).length;
   console.log(`${name} ${who}: ${s.won || (await look()).won ? 'OUT' : 'NOT OUT'} in ${((Date.now() - t0) / 1000).toFixed(0)} s, x ${Math.round(s.x)}; ${n('on')} times on it, ${n('lands')} landings, ${n('pull')} pulls, ${n('plants')} planted, ${n('gone')} burnt out, ${n('red')} red${errs.length ? `, PAGE ERRORS ${errs}` : ''}`);
+  if (arg('log', '')) console.log(await page.evaluate(() => JSON.stringify([window.__toy.engine().pieces.find((q) => q.kind === 'stick').log.slice(0, 30), window.__toy.engine().player.y, window.__toy.engine().input.state])));
   if (errs.length || !(s.won || (await look()).won)) bad++;
   await ctx.close();
 }

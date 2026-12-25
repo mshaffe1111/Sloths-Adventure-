@@ -71,9 +71,20 @@ for (const s of ['normal', 'easy'] as const) {
   });
 }
 test('bare feet get nowhere on hot ground: red, and back where he last took a stick; three times, and an old root sprouts in the next earth by itself', () => {
-  const { sim, k } = pepperToy('normal');
-  sim.stand(T.rest[1] - 20, T.y - T.rest[2]);
-  for (let i = 0; i < 3; i++) { k.run.has = false; const n = k.misses; for (let j = 0; j < 400 && k.log.filter((l) => l.what === 'red').length <= i; j++) { k.run.has = false; sim.frame({ right: true }); } assert.ok(sim.p.x < T.hot3[0] + 500, `${n}`); }
+  const { sim, k } = pepperToy('normal'), reds = () => k.log.filter((l) => l.what === 'red').length;
+  (k.row as { stands?: unknown }).stands = undefined; // (none to be had on his way)
+  sim.frame({}); sim.frame({});
+  for (let i = 0; i < 3; i++) { sim.stand(T.hot3[0] + 10, T.y); for (let j = 0; j < 400 && reds() <= i; j++) { k.run.has = false; sim.frame({ right: true, press: j % 25 === 0, jump: true }); } assert.equal(reds(), i + 1); assert.ok(sim.p.x < T.hot3[0]); }
   assert.equal(k.trees.length, 1);
   assert.ok(k.trees[0].x > T.beds[0][0] && k.trees[0].x < T.beds[0][1]);
+});
+test('a tree planted right at the foot of the wall stands clear of it, and its shade ends where the hot ground does', () => {
+  const { sim, k } = pepperToy('normal');
+  k.run.has = true; k.run.left = STICK.hots;
+  sim.stand(T.hot3[1] - 24, T.y); sim.frame({}); sim.frame({ right: true, press: true, jump: true });
+  for (let i = 0; i < 90 && !k.trees.length; i++) sim.frame({ right: true, jump: true, down: i > 12 });
+  assert.equal(k.trees.length, 1);
+  const q = k.trees[0]; assert.ok(q.x <= T.hot3[1] - q.w * 0.25); assert.ok(k.shadeOf(q)[1] <= T.hot3[1]);
+  for (let i = 0; i < 60 && !k.run.has; i++) sim.frame({});
+  assert.ok(k.run.has, 'and he has a new stick off it from where he stands');
 });

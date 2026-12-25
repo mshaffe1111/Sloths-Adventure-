@@ -12,15 +12,15 @@ import { drawPatch } from '../heatArt.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 
 /** a tree: how long it grows (s); how tall and wide from a stump and from a whole stick (px); he takes a stick this near its trunk, this soon after it stands */
-export const TREE = { grows: 0.55, low: 98, high: 172, narrow: 130, wide: 236, reach: 52, snaps: 0.22, crown: 22 } as const;
+export const TREE = { grows: 0.55, low: 98, high: 172, narrow: 130, wide: 236, reach: 60, snaps: 0.22, crown: 22 } as const;
 /** the basin is wider than a bounce is long: nobody bounces over it */
 const BASIN = 240, SHADE = { x0: 0, x1: 0, y: 0 };
 export interface Tree { x: number; y: number; share: number; t: number; h: number; w: number; plat: number | null }
 /**
- * BARE FEET ON THIS LEVEL'S HOT GROUND. The heat itself is heatGround.ts's: he goes red, sits, fans himself. Here two things more, or the stick would be for nothing (hopping barefoot is as quick): every
- * landing on hot ground burns too (`lands`: this share of all he can bear), and who has no stick any more and cannot bear it is back where he took his last one. A heart never
+ * BARE FEET ON THIS LEVEL'S HOT GROUND. The heat itself is heatGround.ts's: he goes red, sits, fans himself. Here two things more, or the stick would be for nothing (hopping barefoot is as quick): it
+ * burns more, each landing (`lands`, a share of all he can bear) and each second he stands on it; and who has no stick any more and had to sit is back where he took his last one. A heart never
  */
-export const FEET = { lands: 0.3, cools: 0.9, helpAfter: 3 } as const;
+export const FEET = { lands: 0.26, stands: 0.75, helpAfter: 3 } as const;
 interface Puff { x: number; y: number; vx: number; vy: number; r: number; t: number; for: number; dark: boolean }
 
 export class StickPiece implements StagePiece {
@@ -34,8 +34,7 @@ export class StickPiece implements StagePiece {
   private was = false;
   private near = 0;
   private lean = 0;
-  /** how sore his feet are from landing on hot ground (0..1), the last place he took a stick (the start, till then): that is where he comes back to; and how often he did */
-  sore = 0;
+  /** the last place he took a stick (the start, till then): that is where he comes back to; and how often he did */
   private sits = false;
   private looked = false;
   private stood = true;
@@ -45,7 +44,7 @@ export class StickPiece implements StagePiece {
   private readonly oof: number[] = [];
   splash = -1;
   private bud = 0;
-  constructor(readonly row: StickLaid, easy: boolean) {
+  constructor(readonly row: StickLaid, easy: boolean, private readonly hot: ReadonlyArray<{ x0: number; x1: number; y: number }> = []) {
     this.hots = easy ? STICK.easyHots : STICK.hots;
     this.run = newStick(this.hots, !row.stands?.length);
   }
@@ -54,6 +53,8 @@ export class StickPiece implements StagePiece {
   offGround() { return this.run.on; }
   get share() { return shareOf(this.run, this.hots); }
   /** (under a crown the earth is full of roots: a stick pushed in there springs, and that is how he gets up on it) */
+  /** how far its shade lies on the ground now: as wide as its crown is, and no further than the ground it stands on is hot */
+  shadeOf(q: Tree): readonly [number, number] { const u = Math.min(1, q.t / TREE.grows), s = 1 - (1 - u) ** 3, h = this.hot.find((o) => q.x > o.x0 && q.x < o.x1 && Math.abs(o.y - q.y) < 12); return [Math.max(h?.x0 ?? -Infinity, q.x - (q.w / 2) * s), Math.min(h?.x1 ?? Infinity, q.x + (q.w / 2) * s)]; }
   /** shade: under a crown that is open */
   shadeAt(x: number, y: number): boolean { return this.trees.some((q) => q.t >= TREE.grows * 0.6 && Math.abs(x - q.x) < q.w / 2 && Math.abs(y - q.y) < 30); }
   private hotAt(host: PieceHost, x: number, y: number): boolean { return !!host.heat?.()?.isHot(x, y); }
@@ -102,7 +103,10 @@ export class StickPiece implements StagePiece {
     this.burst(x, y, 6, true);
   }
   private grow(x: number, y: number, share: number) {
-    const t: Tree = { x, y, share, t: 0, h: TREE.low + (TREE.high - TREE.low) * share, w: TREE.narrow + (TREE.wide - TREE.narrow) * share, plat: null };
+    const w = TREE.narrow + (TREE.wide - TREE.narrow) * share, h = this.hot.find((o) => x > o.x0 - 40 && x < o.x1 + 40 && Math.abs(o.y - y) < 12);
+    // (clear of a wall the hot ground ends at)
+    const at = h ? Math.max(h.x0 + w * 0.25, Math.min(h.x1 - w * 0.25, x)) : x;
+    const t: Tree = { x: at, y, share, t: 0, h: TREE.low + (TREE.high - TREE.low) * share, w, plat: null };
     this.trees.push(t);
   }
   private stepTrees(dt: number, host: PieceHost) {
@@ -111,7 +115,7 @@ export class StickPiece implements StagePiece {
       const was = q.t;
       q.t += dt;
       // (its shade is as wide as its crown is by now, and the shade is the hot ground's own: heatPiece.ts)
-      { const u = Math.min(1, q.t / TREE.grows), s = 1 - (1 - u) ** 3; host.heat?.()?.coolNow(q.x - (q.w / 2) * s, q.x + (q.w / 2) * s, q.y); }
+      { const [x0, x1] = this.shadeOf(q); host.heat?.()?.coolNow(x0, x1, q.y); }
       if (was < TREE.grows && q.t >= TREE.grows) {
         sound.playStoneHears();
         // (its crown is a step: one of the stage's spare ledges goes there)
@@ -120,12 +124,13 @@ export class StickPiece implements StagePiece {
       }
     }
     // a whole stick off a tree he stands under, or off the stand
-    // (on foot he takes a breath over it; bouncing by he has it in passing)
-    const by = r.on ? 140 : 12, at = (x: number, y: number) => Math.abs(x - p.x) < TREE.reach && y - p.y < by && y - p.y > -12;
-    const src = this.splash < 0 && (p.grounded || r.on) ? (this.trees.find((q) => q.t >= TREE.grows && (at(q.x, q.y) || (p.grounded && host.standingOnId === q.plat))) ?? this.row.stands?.find((q) => at(q.x, q.y))) : undefined;
+    // (on foot he takes a breath over it; bouncing by, or flying past with none, he has it in passing, and comes down on it)
+    const flies = !p.grounded && !r.has && !p.climbing && !p.hanging && !p.isVineSwinging, by = r.on || flies ? 140 : 12, at = (x: number, y: number) => Math.abs(x - p.x) < TREE.reach && y - p.y < by && y - p.y > -12;
+    const src = this.splash < 0 && (p.grounded || r.on || flies) ? (this.trees.find((q) => q.t >= TREE.grows && (at(q.x, q.y) || (p.grounded && host.standingOnId === q.plat))) ?? this.row.stands?.find((q) => at(q.x, q.y))) : undefined;
     this.near = src && (!r.has || r.left < this.hots) ? this.near + dt : 0;
-    if (!src || this.near < (r.on ? dt : TREE.snaps)) return;
+    if (!src || this.near < (r.on || flies ? dt : TREE.snaps)) return;
     this.near = 0; r.has = true; r.left = this.hots; if (!r.on) r.pull = false;
+    if (flies) { r.on = true; r.touch = 0; r.air = 0; }
     this.cool = { x: src.x, y: src.y };
     const l = this.row.look;
     if (l && !this.looked && !r.on && src.x > l.x0 && src.x < l.x1) { this.looked = true; host.travel?.({ path: [l.to], go: 0.7, hold: 0.7, back: 0.6 }); }
@@ -149,12 +154,10 @@ export class StickPiece implements StagePiece {
     const hot = p.grounded && !this.run.on && this.hotAt(host, p.x, p.y), lands = hot && !this.stood;
     this.stood = p.grounded;
     this.cool ??= p.grounded ? { x: p.x, y: p.y } : null;
-    // (each landing; and it wears off again where he stands cool)
-    if (lands) this.sore = Math.min(1, this.sore + FEET.lands);
-    else if (p.grounded && !hot) this.sore = Math.max(0, this.sore - dt / FEET.cools);
+    if (hot) door?.warmHim((lands ? FEET.lands : 0) + dt * FEET.stands);
     const sat = this.sits; this.sits = !!door?.sits;
-    if (this.run.has || !this.cool || !(this.sore >= 1 || (sat && !this.sits && hot))) { if (this.sore >= 1) this.sore = 0.99; return; }
-    this.sore = 0; this.misses++;
+    if (!sat || this.sits || this.run.has || !this.cool || this.shadeAt(p.x, p.y) || !p.grounded) return;
+    this.misses++;
     this.log.push({ t: host.t, what: 'red', x: p.x, y: p.y, n: this.misses });
     // (three times: an old root in the next soft earth sprouts by itself)
     const c = this.cool, bed = this.misses >= FEET.helpAfter && this.row.soft.find((q) => q.x1 > c.x && !this.trees.some((t) => t.x > q.x0 - 10 && t.x < q.x1 + 10));
@@ -174,7 +177,7 @@ export class StickPiece implements StagePiece {
     const v = host.view, a = v.x - 40, b = v.x + v.w + 40, p = host.player;
     if (layer === 'front') { const w = this.row.basin; if (w && w.x + 140 > a && w.x - 140 < b) drawBasinFront(ctx, w.x, w.y, this.splash < 0 ? 1 : Math.min(1, (host.t - this.splash) / 1.3)); return; }
     for (const q of this.row.soft) if (q.x1 > a && q.x0 < b) drawEarth(ctx, q.x0, q.x1, q.y);
-    for (const q of this.trees) if (q.x + q.w > a && q.x - q.w < b) { const u = Math.min(1, q.t / TREE.grows), s = 1 - (1 - u) * (1 - u) * (1 - u); SHADE.x0 = q.x - (q.w / 2) * s; SHADE.x1 = q.x + (q.w / 2) * s; SHADE.y = q.y; drawPatch(ctx, SHADE); drawTree(ctx, q.x, q.y, q.h, q.w, s); }
+    for (const q of this.trees) if (q.x + q.w > a && q.x - q.w < b) { const u = Math.min(1, q.t / TREE.grows), s = 1 - (1 - u) * (1 - u) * (1 - u); [SHADE.x0, SHADE.x1] = this.shadeOf(q); SHADE.y = q.y; drawPatch(ctx, SHADE); drawTree(ctx, q.x, q.y, q.h, q.w, s); }
     this.row.bellies?.forEach((q, i) => { if (q.x + 120 > a && q.x - 120 < b) drawBelly(ctx, q.x, q.y, host.t, this.oof[i] ?? -9); });
     if (this.row.basin) drawBasin(ctx, this.row.basin.x, this.row.basin.y, this.splash < 0);
     for (const s of this.row.stands ?? []) if (s.x > a - 40 && s.x < b + 40) for (const [i, d] of [-22, 0, 20].entries()) drawStanding(ctx, s.x + d, s.y, 1, (i - 1) * 0.12);
@@ -182,4 +185,4 @@ export class StickPiece implements StagePiece {
     for (const q of this.puffs) { const u = q.t / q.for; stampPuff(ctx, q.x, q.y, q.r * (0.7 + 0.8 * u), 1 - u, q.dark); }
   }
 }
-export const STICK_PIECE: PieceKind = { id: 'stick', start: (stage, host) => (stage.stick ? new StickPiece(stage.stick, !!host.easy) : null) };
+export const STICK_PIECE: PieceKind = { id: 'stick', start: (stage, host) => (stage.stick ? new StickPiece(stage.stick, !!host.easy, stage.hotGround) : null) };
