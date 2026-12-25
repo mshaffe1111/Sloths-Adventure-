@@ -23,3 +23,15 @@ test('no clock: the third star is for all seven brought home by him, however lon
   setDifficulty('normal'); const t = new RealPlay('8-7', 1), piece = (t.e as unknown as { pieces: StagePiece[] }).pieces.find((q) => q.kind === 'sleepwalk')!; assert.equal(piece.star, false);
   assert.equal(calculateLevelStars(900, c.timeLimit, 1, 0, 0), 2); assert.equal(calculateLevelStars(900, c.timeLimit, 1, 1, 0), 3);
 });
+test('no fall leaves the world, and none costs anything: into every gap of the ground, from edge to edge and at any speed, he catches himself and hangs; and a pull down there lets nobody through', () => {
+  for (const s of ['normal', 'easy'] as const) {
+    setDifficulty(s); const st = generateStage(levelConfig('8-7'), s), W = st.config.levelWidth, floor = st.platforms.filter((q) => q.type === 'solid' && q.y >= 1400).map((q) => [q.x, q.x + q.width] as const).sort((a, b) => a[0] - b[0]); assert.equal(st.waterY, undefined);
+    const holes: Array<[number, number]> = []; let to = 0; for (const [a, b] of floor) { if (a - to > 20) holes.push([to, a]); to = Math.max(to, b); } assert.ok(to >= W, 'the ground goes on to the right edge'); assert.ok(holes.length >= 4, 'the gaps are there');
+    const r = new RealPlay('8-7', 1), run = (r.e as unknown as { pieces: Array<{ kind: string; run: { hangs: unknown } }> }).pieces.find((q) => q.kind === 'sleepwalk')!; for (let i = 0; i < 20; i++) r.frame({});
+    const hp = r.p.hp; for (const [a, b] of holes) for (const u of [0.06, 0.3, 0.5, 0.7, 0.94]) for (const vy of [0, 300, 900, 1500]) for (const down of [false, true]) {
+      const x = a + (b - a) * u, at = `${s}: the gap ${a}..${b}, at ${Math.round(x)}, ${vy} px/s${down ? ', pulling down' : ''}`; Object.assign(r.p, { x, y: 1470, vx: 0, vy, grounded: false, climbing: false });
+      let low = 0; for (let i = 0; i < 45; i++) { r.frame(down && i > 15 ? { down: true } : {}); low = Math.max(low, r.p.y); }
+      assert.ok(low < 1640, `${at}: he went down to ${Math.round(low)}`); assert.ok(r.p.grounded && (run.run.hangs || Math.abs(r.p.y - 1500) < 8), `${at}: he is at ${Math.round(r.p.x)}, ${Math.round(r.p.y)}`); assert.equal(r.p.hp, hp, `${at}: a heart`);
+    }
+  }
+});
