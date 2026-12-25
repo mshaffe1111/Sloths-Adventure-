@@ -19,12 +19,14 @@ function bake(r: SwoopRow): Pic[] {
   for (let i = 0; i < cuts.length - 1; i++) {
     const x0 = cuts[i], x1 = cuts[i + 1]; let hi = 1e9, lo = -1e9;
     for (let x = x0; x <= x1; x += 10) { const y = T.at(x); hi = Math.min(hi, y); lo = Math.max(lo, y); }
+    // (the wood before the first hill goes down as deep as what comes after it: its foot was dark where the next picture's was not, a seam from top to bottom)
+    if (hemReady()) for (let x = x1; x <= x1 + 700; x += 10) lo = Math.max(lo, T.at(x));
     const y0 = hi - OVER, y1 = lo + UNDER, pic = document.createElement('canvas');
     pic.width = Math.ceil((x1 - x0) * DENSITY); pic.height = Math.ceil((y1 - y0) * DENSITY);
     const g = pic.getContext('2d')!;
     g.scale(DENSITY, DENSITY); g.translate(-x0, -y0);
     g.fillStyle = hemReady() ? `rgb(${NIGHT.join()})` : DEEP; g.beginPath(); g.moveTo(x0 - 5, y1);
-    for (let x = x0 - 5; x <= x1 + 5; x += 5) g.lineTo(x, T.at(x) + 14);
+    for (let x = x0 - 5; x <= x1 + 5; x += 5) g.lineTo(x, T.at(x) + (hemReady() ? 34 * Math.hypot(1, T.slope(x)) : 14)); // (34 px in from the edge on the steep sides too: it stood as black nicks between the leaves there)
     g.lineTo(x1 + 5, y1); g.fill();
     if (hemReady()) {
       layHem(g, T, c[0].x - SWOOP_ENDS - 1420, x0, x1, DENSITY);
