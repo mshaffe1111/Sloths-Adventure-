@@ -106,3 +106,29 @@ All 192 ended. Tests: 45 of the tree and the nest, 8 beside them (freshThumb, ci
 
 **Draw cost.** Every call counted in whole games, the worst frame (the gate's limit): fills and strokes 413 upright, 560 sideways (1,800); pictures 60 and 73 (400); no blur, no readback; gradients 3 in one frame while something is baked (the limit of 2 is for the average frame; 0 there). The perf gate on 8-88: pass.
 Time, on this machine without a graphics chip, painting forced: a whole frame 12 ms upright, 17 ms sideways, nearly all of it the world's own backdrop; the tree's own dearest single paint 0.5 ms. NOT a phone's time: that is not measured.
+
+## 12-24, 7:25 PM: what W8-PITCH-1 could not tell, cured; the beds breathe; Dot on the rim (8f309ddf93d33a41a4c3c3f5fb05feeb3e5ed5dd)
+
+**Not proved, first**
+- No person has played it; no real phone.
+- Two games by real touches on Easy took 253 and 276 s, longer than Normal's 178 and 205 s, though the count has Easy shorter (136 s). One pair: not known whether chance.
+- A double hop across the gap still goes over them, on to the other side of them.
+
+**Two faults of mine they found**
+1. Two lay by the open end of a bough, and he fell through the gap beside them for 75 s. Hopping at them across the gap had them in bed in 284 of 1,296 tries, and in 0 of 216 on the middle storey's left. A single hop now: 382 of 432 (112 before), on the middle storey 144 of 144, counted before the next cure came on top.
+   - His paws have the end of the bough if somebody lies by it, level across the gap; he runs on and takes them along.
+   - Nobody rests by an open end: she rolls in, up to 72 px. A test puts one or two of them at every place on every bough of all three trees, and pushes from both sides.
+   - Pushed away from the open bed beside her, the first time she only turns over, and he is past her, on the right side.
+2. The nest's harpy fell to an ordinary bump now and then: coming down on a bough that still shook. "Only the nest gets her" was not true. It is now. Each bump: the nest swings wide and she looks up at it (answers.jpg). After five it swings on by itself, and once it has her eye a bump is nothing to her. Who only ever bumps: 43 s for the crown (it had become 140 s on the way here).
+
+**New** (dot.jpg)
+- The beds with room breathe, all on her storey, while he is by one who lies: on Easy always, on Normal from the first time he has rolled one at a full bed.
+- In the last tree, all of them in bed, Dot flies down and sits on the rim of his, awake, and stays.
+
+| whole level, 24 starts each, Normal / Easy | middle | longest |
+|---|---|---|
+| steady | 117 / 98 s | 144 / 117 s |
+| thumbs 0.2 s late | 148 / 136 s | 195 / 169 s |
+| thumbs 0.3 s late (a warning only; 48 starts) | 165 and 163 / 147 and 157 s | 207 / 231 s |
+
+All 192 ended. Tests: 52 of the tree and the nest, 0 fail. In two I wrote earlier today a bound is wider: how near two friends lie on a short bough (60 px, was 97), and how long till one nods off (15 s, was 13).
