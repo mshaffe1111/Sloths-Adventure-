@@ -186,7 +186,7 @@ export class TreeHand {
   private meet: { i: number; up: number; x: number; t: number; loud?: boolean } | null = null;
   /** what he saw, gone on for so many steps by itself */
   private soon(seen: Beast[], steps: number): Beast[] { const g = this.copy(seen); for (let k = 0; k < steps; k++) g.step(1 / 30, this.here); return g.beasts; }
-  private copy(beasts: Beast[]): NightTree { const T = this.P.tree, g = new NightTree(T.r, T.set === 'easy'); g.beasts = beasts.map((b) => ({ ...b })); T.hollows.forEach((h, i) => Object.assign(g.hollows[i], h)); g.night = T.night; g.time = T.time; g.log = { ...T.log }; return g; }
+  private copy(beasts: Beast[]): NightTree { const T = this.P.tree, { sly: _none, ...row } = T.r, g = new NightTree(row, T.set === 'easy'); /* (she who only pretends is not to be read ahead) */ g.beasts = beasts.map((b) => ({ ...b })); T.hollows.forEach((h, i) => Object.assign(g.hollows[i], h)); g.night = T.night; g.time = T.time; g.log = { ...T.log }; return g; }
   private ahead(p: Me, me: number, loud = false): { i: number; up: number; x: number; t: number; loud?: boolean } | null {
     const T = this.P.tree, g = this.copy(T.beasts), r = T.r;
     for (let k = 1; k < 7 * 30; k++) {
