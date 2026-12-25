@@ -10,7 +10,8 @@ import { layRope } from '../ropeArt.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import { Sun, SUN, type LastSun, type SunRow } from '../sunLeaves.ts';
 import type { Collectible, Platform } from '../types.ts';
-import { drawCollectible } from '../vectorArt.ts';
+import { drawRimLight } from '../rimLight.ts';
+import { drawCollectible, drawHeroSloth } from '../vectorArt.ts';
 
 export interface SunLaid { row: SunRow; ids: number[] }
 type Put = (box: { x: number; y: number; width: number; height: number }) => number;
@@ -21,6 +22,8 @@ const SUN_WASH = {
   // (behind him the light goes INTO the picture: overlay takes the blue out of its browns and leaves its darks dark; over everything only the bright band, no wider than it can be seen)
   far: { op: 'overlay', gold: '255, 150, 24', band: 0.95, near: 0.8, far: 0.62 }, front: { op: 'lighter', gold: '255, 160, 50', band: 0.34, near: 0, far: 0 },
 } as const;
+/** the painting the night is (World 8's own night, its stars painted out: the one that comes is the first); it comes in so long (s), over before the star can be (SUN.end: he stands in the sun `stand`, and `star` after); it is fetched so many trees before the last */
+export const NIGHT = { set: 'w8first', over: 1.75, ahead: 3 } as const;
 export type SunWhat = 'petal' | 'tree' | 'leaps' | 'falls' | 'on' | 'up' | 'out' | 'star' | 'holds' | 'away';
 export class SunPiece implements StagePiece {
   readonly kind = 'sun';
@@ -67,6 +70,7 @@ export class SunPiece implements StagePiece {
     const E = S.last, sun = S.row.last;
     if (E && sun && S.tree === last) {
       this.up_ += dt;
+      if (E.stood > 0) this.night = Math.min(1, this.night + dt / NIGHT.over);
       const said = E.step(dt, on < 0 && p.grounded && !host.steer && Math.abs(p.x - sun.x) < SUN.end.half + 14, on >= 0 && S.leaves[on].row.kept ? S.kept.indexOf(S.leaves[on]) : p.grounded && p.x > sun.land ? E.n : -1);
       if (said) this.say(said, host);
       if (said === 'holds') sound.playLeafPickup();
@@ -78,6 +82,7 @@ export class SunPiece implements StagePiece {
     if (this.fades && (this.fades.t += dt) > 0.6) this.fades = null;
     this.stood = on;
     this.floors();
+    this.dim += ((S.lights(p.x, p.y - 30) && !(E && this.up_ > 0.35) ? 0 : 1) - this.dim) * Math.min(1, dt * 7);
     // under the lowest thing between his last tree and the next: gone
     const from = trees[S.tree], to = trees[S.tree + 1] ?? from;
     if (p.y > Math.max(from.y, to.y) + (S.row.deep ?? 330)) { this.say('falls', host); this.back(); host.setBack(from.x, from.y); this.fresh.setBack(); }
@@ -146,7 +151,13 @@ export class SunPiece implements StagePiece {
     ctx.strokeStyle = 'rgba(255, 226, 140, 0.95)'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(a, y0); ctx.lineTo(b, y1); ctx.stroke();
     ctx.restore();
     if (E && sun && dusk) this.drawEnd(ctx, v, E, sun.x, dusk);
+    if (this.paint) { const p = host.player; drawRimLight(ctx, 'rgb(255, 206, 140)', this.dim * 0.9, 1.4, p.x - 70, p.y - 124, 140, 134, (c) => drawHeroSloth(c, { ...p, noShadow: true }, host.t)); }
   }
+  /** THE NIGHT: it comes while he stands in the last patch of sun, and is there before the first star. It stays, whatever befalls him */
+  private night = 0;
+  /** how dark it is where he is, eased (0..1): so bright is the last light round him */
+  private dim = 0;
+  hourBy(): { set: string; k: number; near: boolean } | null { return this.paint && this.sun.row.last ? { set: NIGHT.set, k: this.night, near: this.sun.tree >= this.sun.row.trees.length - 1 - NIGHT.ahead } : null; }
   get ownAir(): boolean { return !!this.paint; }
   /** the petal every level has */
   private drawPetal(ctx: CanvasRenderingContext2D, host: PieceHost, i: number, x: number, y: number): void { drawCollectible(ctx, Object.assign(this.shown, { x, y, bobPhase: i }), host.t, this.paint!.worldIndex, this.paint!.miniIndex); }
@@ -175,7 +186,7 @@ export class SunPiece implements StagePiece {
   private drawEnd(ctx: CanvasRenderingContext2D, v: PieceHost['view'], E: LastSun, x: number, dusk: number): void {
     const S = this.sun, y = S.row.trees[S.row.trees.length - 1].y, k = E.out < 0 ? 1 : Math.max(0, 1 - E.out / SUN.end.out), rx = SUN.end.half * k, ry = 120 * k, cy = y - 66;
     ctx.save();
-    ctx.fillStyle = `rgba(40, 32, 78, ${(0.6 * dusk).toFixed(3)})`; ctx.beginPath(); ctx.rect(v.x - 20, v.y - 20, v.w + 40, v.h + 40); if (k > 0) ctx.ellipse(x, cy, rx, ry, 0.12, 0, Math.PI * 2, true); ctx.fill('evenodd');
+    ctx.fillStyle = `rgba(40, 32, 78, ${(0.6 * dusk * (1 - 0.5 * this.night)).toFixed(3)})`; ctx.beginPath(); ctx.rect(v.x - 20, v.y - 20, v.w + 40, v.h + 40); if (k > 0) ctx.ellipse(x, cy, rx, ry, 0.12, 0, Math.PI * 2, true); ctx.fill('evenodd');
     if (k > 0) { ctx.globalAlpha = dusk; ctx.fillStyle = 'rgba(255, 206, 96, 0.34)'; ctx.beginPath(); ctx.ellipse(x, cy, rx, ry, 0.12, 0, Math.PI * 2); ctx.fill(); ctx.strokeStyle = 'rgba(255, 226, 140, 0.95)'; ctx.lineWidth = 5; ctx.stroke(); ctx.globalAlpha = 1; }
     // the first star (so far off that it stands still in the sky as he walks)
     if (E.out > SUN.end.star) {
@@ -184,7 +195,7 @@ export class SunPiece implements StagePiece {
       ctx.fillStyle = '#fffbe8'; ctx.beginPath(); for (let i = 0; i < 8; i++) { const a = (i * Math.PI) / 4, q = i % 2 ? r * 0.35 : r * 1.9; ctx.lineTo(sx + Math.sin(a) * q, sy - Math.cos(a) * q); } ctx.closePath(); ctx.fill();
     }
     // somebody small: by the sun, on the next leaf, and away over the trees. What is left is a feather
-    const kept = S.kept.map((l) => l.row), spot = (i: number) => (i < 0 ? { x: x + 72, y } : kept[Math.min(i, kept.length - 1)]), away = E.at >= E.n ? E.hop : 0, to = spot(E.at), was = E.at >= E.n ? to : spot(E.at - 1), h = E.at < 0 ? 1 : Math.min(1, E.hop / SUN.end.hop);
+    const kept = S.kept.map((l) => l.row), spot = (i: number) => (i < 0 ? { x: x + 72, y } : { x: kept[Math.min(i, kept.length - 1)].x + (this.paint ? 34 : 0), y: kept[Math.min(i, kept.length - 1)].y }), away = E.at >= E.n ? E.hop : 0, to = spot(E.at), was = E.at >= E.n ? to : spot(E.at - 1), h = E.at < 0 ? 1 : Math.min(1, E.hop / SUN.end.hop);
     if (away < 1.7) {
       ctx.save(); ctx.translate(was.x + (to.x - was.x) * h + away * 300, was.y + (to.y - was.y) * h - Math.sin(h * Math.PI) * 56 - away * 210); ctx.fillStyle = '#17132c';
       if (!(this.paint && drawSmallBird(ctx, h < 1 || away > 0 ? (Math.sin(E.out * 30) > 0 ? 1 : 2) : 0))) {

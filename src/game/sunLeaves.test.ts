@@ -5,6 +5,7 @@ import { test } from 'node:test';
 import { FORKS, SUN_PAINT_TOY, SUN_TOY, sunPaintLayout, sunToyLayout } from './direct/sunHarness.ts';
 import { chairToy } from './direct/chairsToy.ts';
 import { GREAT_LEAF, growLeaves, leafCell } from './greatLeafArt.ts';
+import { NIGHT } from './pieces/sunPiece.ts';
 import { LastSun, Sun, SUN, sunFaults, type SunRow } from './sunLeaves.ts';
 import { sunAfterFall, sunHop, sunOldThumb, sunPlay, sunStand, sunVine } from '../../tools/inspect/sunGames.ts';
 
@@ -118,9 +119,11 @@ test('put back with his thumb still down: he stands, and the shadow with him, ti
   const q = sunOldThumb(); assert.equal(q.one.falls, 1); assert.deepEqual(q.four, q.one, 'the old thumb moved something'); assert.ok(q.fresh.x > q.four.x, 'a fresh push moves him'); assert.ok(q.then.foot > q.four.foot, 'and the shadow, a breath later');
 });
 test('on the real pictures the level has a light and an air of its own; in gray nothing of it, and the leaves are the same', () => {
-  const at = (id: string, lay: typeof sunToyLayout) => { const r = chairToy(id, lay, 'normal'); return (r.e.pieces as Array<{ kind: string; ownAir?: boolean; sun?: Sun }>).find((q) => q.kind === 'sun')!; };
+  const at = (id: string, lay: typeof sunToyLayout) => { const r = chairToy(id, lay, 'normal'); return (r.e.pieces as Array<{ kind: string; ownAir?: boolean; hourBy?(): unknown; sun?: Sun }>).find((q) => q.kind === 'sun')!; };
   const paint = at(SUN_PAINT_TOY, sunPaintLayout), gray = at(SUN_TOY, sunToyLayout);
-  assert.equal(paint.ownAir, true); assert.equal(gray.ownAir, false); assert.deepEqual(paint.sun!.row, gray.sun!.row);
+  assert.equal(paint.ownAir, true); assert.equal(gray.ownAir, false);
+  // the night: on the real pictures only, not begun at the start, and whole before the first star can be
+  assert.deepEqual(paint.hourBy!(), { set: NIGHT.set, k: 0, near: false }); assert.equal(gray.hourBy!(), null); assert.ok(NIGHT.over < SUN.end.stand + SUN.end.star); assert.deepEqual(paint.sun!.row, gray.sun!.row);
 });
 test('leaves one over another share one stem that winds, each on its own arm; a pair is one plant; a leaf alone grows from out of sight; and open, folding and shut are three pictures', () => {
   const stair = Array.from({ length: 8 }, (_, k) => ({ x: 1000 + (k % 2 ? 60 : -60), y: 2000 - k * 130 })), g = growLeaves([...stair, { x: 3000, y: 2000 }, { x: 3020, y: 1850 }, { x: 4000, y: 2000 }]);

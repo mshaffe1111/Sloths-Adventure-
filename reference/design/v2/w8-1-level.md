@@ -31,7 +31,7 @@ Today my quick hand takes 1:22 and W8-PITCH-1 took 1:58, start to door. I add 0:
 ## Paint: what we have
 | For | Ours |
 |---|---|
-| Sky and wood | `w8sunset` mid and near; `w8night`, all four, from the star on. The change of hour at a moment is built (`hourRow.ts` HourOut, made for 7-4) |
+| Sky and wood | `w8sunset` mid and near; `w8first` from the last patch of sun on (`w8night` without its stars; its trees and near strip are `w8night`'s) |
 | Boughs, trunks, the vine | `w8.webp` kit: bough, perch shelf, trunk, climbing liana. In violet and blue: right for the shaded side; they need the gold on them in the light |
 | The hollow | `w8c` tree-hollow is a doorway only; good from outside |
 | The gate, the closed flower | `gates/w8`; `w5moon/moonflower` in bud |
@@ -51,8 +51,8 @@ Today my quick hand takes 1:22 and W8-PITCH-1 took 1:58, start to door. I add 0:
 ## Work, and what I am not sure of
 - **New engine pieces: one, small:** the shadow that waits outside (it stands still till he leaves the hollow). The look back, the view from the window and the firefly on who stands still: I believe we have each in some form, but I have not opened that code.
 - **Speed: measured, and cheap** (12-24, toy without its gray, real `w8sunset` behind it, one walk each way). Against 4-3, middle frame: 0.78x upright, 0.62x sideways (bar 1.2). That walk outruns the shadow, so I also measured the sheet alone, standing still, at its six biggest places: about 1 ms (0.4 to 1.2) of a 14 to 22 ms frame, over 62 to 85% of the picture. No cheaper way needed. A software renderer, not a phone; the painted leaves come on top and are measured again.
-- **The light he wants to be in: built in the toy's painted mode, 8-82** (`reference/qa-reports/ENG-W5T/w8-1/sunlit-upright.jpg`, `sunlit-sideways.jpg`). Gold goes INTO the backdrop on the sun's side (overlay: it takes the blue out and leaves the darks dark), a bright band runs along the edge, boughs and leaves glow. The world's blue haze, fireflies and hanging strands are off (`ownAir`), the vine is a green creeper. Measured with all of it on, painted leaves too: 0.80x of 4-3 upright, 0.61x sideways (one walk each way). The light alone is 3 to 8 ms of a frame here, far more than the shadow; if a phone minds, the gold can be baked into the backdrop, which costs nothing.
-- **After the light goes out the painted sun still stands on the horizon,** pale. The change to `w8night` at the star (see Sky and wood) takes it away; the toy does not have that change.
+- **The light he wants to be in: built in the toy's painted mode, 8-82** (`reference/qa-reports/ENG-W5T/w8-1/sunlit-upright.jpg`, `sunlit-sideways.jpg`). Gold goes INTO the backdrop on the sun's side (overlay: it takes the blue out and leaves the darks dark), a bright band runs along the edge, boughs and leaves glow. The world's blue haze, fireflies and hanging strands are off (`ownAir`), the vine is a green creeper. Measured with all of it on, painted leaves too: 0.69x of 4-3 upright, 0.53x sideways (one walk each way). The light alone is 3 to 8 ms of a frame here, far more than the shadow; if a phone minds, the gold can be baked into the backdrop, which costs nothing.
+- **The night comes while he stands in the last patch of sun,** and is whole before the star (built in the painted toy: the piece tells the engine, `hourBy`). It is World 8's own night with its stars painted out (`w8first`, `tools/art/w8/firststar.py`), so the star that comes really is the first; 8-2 then has them all. In the dark he has the same thin rim of last light the small bird has (`rimLight.ts`).
 - **Is it too long before the first danger?** 18 seconds of gold may feel slow on the second play. First thing to cut: the two hops.
 - **The leaves in paint: they differ in shape,** flat, bowed, hanging like a closed umbrella. Judged on stills only; not yet on a phone.
 
