@@ -94,7 +94,7 @@
 7. **Sideways, half the picture is black.** For the coals it's good, you see them coming for longer. While nothing comes, it's empty.
 - **Laughed:** "WELCOME", and underneath, small, "GO AWAY". Out loud.
 - **Loved most:** the slow coal. It hops after him, waits when he waits, turns up on his other side, and comes back every time I knock it away. In the version without a lamp it came with me all the way to the door.
-- **Wanted to do and couldn't:** take it along. Whoever throws eleven hot coals and then sends out one small one that only wants to come with me, that's a story. I put it in a bowl and leave.
+- **Wanted to do and couldn't:** take it along. Whoever throws twelve hot coals and then sends out one small one that only wants to come with me, that's a story. I put it in a bowl and leave.
 - **Wanted to stop:** no. The second pair of low coals was the nearest.
 - **Something new, lamp by lamp?** 1 low: yes. 2 high: yes. 3 the block: yes, clever. 4 and 5: no. 6 and 7: only the light from above. 8 to 12: no, but a finale. 13 the slow coal: yes, the best.
 - **Still on my mind:** who is it? They're shy, not angry, I knew that by the door. And: did that little coal want to be in the bowl?
