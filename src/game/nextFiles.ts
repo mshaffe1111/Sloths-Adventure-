@@ -61,8 +61,9 @@ async function one(f: string): Promise<void> {
   going.set(f, stop);
   try {
     const r = await fetch(`${base()}assets/${f}`, { signal: stop.signal });
-    // (read to its end, or the browser keeps nothing of it; a blob stays out of the page's own memory)
-    if (r.ok) await r.blob(); else asked.delete(f);
+    // (read to its end, or the browser keeps nothing of it; and let go piece by piece: as a blob each stayed in memory till the page next tidied up)
+    if (!r.ok) asked.delete(f);
+    else if (r.body) { const q = r.body.getReader(); while (!(await q.read()).done); } else await r.blob();
   } catch { asked.delete(f); } finally { going.delete(f); }
 }
 /** the offline store answers for this page: everything is on the phone */

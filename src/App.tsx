@@ -1059,10 +1059,10 @@ export default function App() {
           recorder.event('launch', `${lvl.id} sheets ${ms(launchAt, at.ready)} timer ${ms(at.ready, at.timer)} build ${ms(at.timer, at.built)} ready ${ms(at.built, now)} total ${ms(launchAt, now)}`);
           startLoaded(engine, pausedRef.current);
           warmLateClips();
-          // (and while he plays, the next level's files, once all of this one's are in: nextFiles.ts)
-          { const i = levelsRef.current.findIndex((l) => l.id === lvl.id); stopAhead.current = fetchWhilePlaying(lvl.id, i >= 0 ? levelsRef.current[i + 1]?.id ?? null : null, () => calmRef.current && !pausedRef.current); }
           // (the screen's iris opens once the stage is drawing: ScreenVeil.tsx)
           window.dispatchEvent(new Event(STAGE_LIVE_EVENT));
+          // (and while he plays, the next level's files, once all of this one's are in: nextFiles.ts)
+          { const i = levelsRef.current.findIndex((l) => l.id === lvl.id); stopAhead.current = fetchWhilePlaying(lvl.id, i >= 0 ? levelsRef.current[i + 1]?.id ?? null : null, () => calmRef.current && !pausedRef.current); }
         };
         void readyBuiltStage(lvl, engine, canvasRef.current, inPlay, launchAt + READY_MS).then(go, go);
       }, 20);
