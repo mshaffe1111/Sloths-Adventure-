@@ -1,0 +1,17 @@
+   0.0 s  before: {"lives":3,"cp":{"x":5199,"y":6806}}
+   1.4 s  the life is gone: {"lives":2,"over":false,"hp":5}, back at 5199, 6806
+   6.7 s  walked to the second wall: 6140, 6806
+   6.7 s  the second wall
+   6.7 s  the second wall, storey 1  (5 hearts)
+   8.4 s  missed 6180, 6724: down at 6286, 6806 (5 hearts)
+  13.5 s  the second wall, storey 2  (5 hearts)
+  24.1 s  the second wall, storey 3  (5 hearts)
+  32.0 s  the second wall, storey 4  (5 hearts)
+  40.9 s  the second wall, storey 5  (5 hearts)
+  48.8 s  the second wall, storey 6  (5 hearts)
+  53.5 s  the second wall, storey 7  (5 hearts)
+  61.6 s  the second wall, storey 8  (5 hearts)
+  69.7 s  the second wall, storey 9  (5 hearts)
+  79.0 s  the second wall, storey 10  (5 hearts)
+  92.2 s  THE TOP. Missed 1, 5 hearts
+exit 0

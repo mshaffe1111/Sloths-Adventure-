@@ -1,0 +1,12 @@
+180a181,191
+> if (has('dies')) {
+>   // (the play of ENG-BOTS2's seed 1: on the second wall, storey 10, his last heart; he goes off the fifth stone to the left with the thumb still down, and falls the storey)
+>   await page.evaluate(() => { const e = window.__toy.engine(); const f = e.currentStage.checkpoints.map((c) => [c.x, c.y]).sort((a, b) => a[0] - b[0]).filter((c) => Math.abs(c[1] - 6806) < 5).pop(); e.checkpoint = { x: f[0], y: f[1] }; e.player.x = 6284; e.player.y = 4900; e.player.vx = 0; e.player.vy = 0; e.player.hp = 1; });
+>   const L0 = await page.evaluate(() => { const e = window.__toy.engine(); return { lives: e.lives, cp: e.checkpoint }; }); say(`before: ${JSON.stringify(L0)}`);
+>   await down(); await drag(-50, 0, 51); let back = null;
+>   for (let i = 0; i < 700 && !back; i++) { s = await wait(STEP); if (Math.abs(s.x - L0.cp.x) < 60 && Math.abs(s.y - L0.cp.y) < 30) back = s; }
+>   const L1 = await page.evaluate(() => { const e = window.__toy.engine(); return { lives: e.lives, over: e.isGameOver, hp: e.player.hp }; }); say(`the life is gone: ${JSON.stringify(L1)}, back at ${back && back.x}, ${back && back.y}`); await picture('back at the flag');
+>   if (has('holds')) { for (let i = 0; i < 240; i++) s = await wait(STEP); say(`the same thumb held 4 s more: he stands at ${s.x}, ${s.y}`); await picture('thumb held'); }
+>   await lift(); await wait(react);
+>   s = await walk(B.x0 + 100); say(`walked to the second wall: ${s.x}, ${s.y}`); await picture('at the wall again');
+> }
