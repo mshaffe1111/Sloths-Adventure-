@@ -318,3 +318,23 @@ Picture: three-small.jpg, from the built page.
 - **His own door is as gold as theirs** when it is his turn (in every tree; it was a dark olive).
 - **He never leaves the picture.** One hop from the top bough already took his hair out of it, a double hop all of him. The two trees of two storeys now show 280 px over the top bough, his highest double hop with his head (277 on Easy). He is drawn smaller for it sideways: 57 px high on a phone 390 high, as in the middle tree; it was 73. Upright nothing changes. The middle tree has three storeys and no room for that on a small phone: there his head goes into the leaves and he rises no higher than by one hop (at most 32 px of him, his hair, are out).
 Counted again: 384 games, none over; longest 201 and 178 s. Beside the level 65 tests, 0 fail, one new. The full suite runs on this hash (the run on 3411d3bd8 was stopped at 1,011 passed, 0 failed).
+
+## 1:25 PM, 12-25: the lead's six, in gray (toy 820331357427c234f3797efef6227b5a6d5ee209)
+Picture: lead-six.jpg, from the built page.
+1. **THE ONE WHO ONLY PRETENDS** (`pretender.ts`, the middle tree). All five are in bed; the spotted cat's door has one big eye in it, open 1.5 s at the least before she stirs. He looks away: out she tiptoes, 70 px/s (Easy 55), never nearer than 50 px to her bough's edge. He looks: she stands there "asleep", a paw in the air, a z. He walks at her: a step back for each 0.36 s, and in. **New, my own idea on top, say no and it goes: whoever was quick gets her once more, under her leaf.** He looks, and there lies a leaf, and it snores; he walks at it, and backwards goes the leaf. That is what brings the length: once only took a quick hand 4 s.
+   - If he keeps looking at her in bed, he yawns himself, eyes shut, and she is out. From the side of her bed he walks at her: past his feet she goes. His head at the bough under her is a step back too.
+   - Never stuck: two tries that go wrong, or 20 s, and she yawns and goes by herself; late in a long night after 1.6 s. No heart. Nobody else wakes. Dot's line, once, after 6 s of nothing: "She only pretends. Look at her, and walk!"
+   - Won by him, 48 starts each, all of it beginning in the middle tree: thumbs 0 and 0.2 s late 48 of 48 on both settings; 0.3 s late and up to 25 px off, Normal 48, Easy 46.
+2. **The bird.** The nest is lit as long as she is up, without a bump; she looks into it from wherever she hops, squints and blinks; it swings, the light sinks, her head goes with it, lids, a yawn, over. 1.5 s (Easy 1.2), it was 0.9 and 0.8: there was no time to see her head move.
+3. **A door is always lit** where one lies: on her storey; else the next one down with room; else the lowest over her. In every tree, the tenth time as the first.
+4. **One push, one end.** Rolled at the trunk with no bed from there down, she runs up and is in the first open bed at that end. Before, only one who was "sleepy enough" by a hidden count.
+5. **Two friends far over him, he waits below:** one comes to the edge, looks down, yawns. And nobody nods off any more where he cannot get at her.
+6. **The picture goes up with him** in the middle tree and comes down after him: on phones 844x390 and 667x375 his head is in it through the highest double hop. The roof that cut his hop there is gone.
+
+**Found on the way and cured:** two friends side by side on a short bough shoved each other to and fro for a minute and never got up; late in the night two lay down in turns, each as the other got up, 40 s long; a z's time began again when she was "tired" as well.
+
+**Length:** the counting hand's middle tree 63 s at the middle on Normal; I reckon a quick person at about 2:10 (READ-1's 113 and 116 s and the 13 to 15 s of the new part). Nobody has played it yet, so that is a reckoning.
+**Counted: 384 games, ONE over:** Easy, thumbs half a second late, 181 s against 180. Longest on Normal 196 s (210). I left it, rather than turn screws for one second.
+**Real touches:** (on 3c86c8db3, the hash before; since then only the picture's going up) Normal upright 112 s, Easy sideways 102 s, Normal sideways with thumbs 0.3 s late 173 s.
+**Tests:** beside the level 95, 0 fail, 14 new; all direct levels and components 730, 0 fail (on 3c86c8db3); types clean, generality PASS. Two tests say something else than before, by order: a door is lit every time (it was: only till he knows); the picture moves up (it was: his head goes into the leaves). One list grew by one row: a knock sound for her eye.
+**Not done:** the full suite (by order once, on the painted hash); clipcheck; frame time; nobody has seen it cold.
