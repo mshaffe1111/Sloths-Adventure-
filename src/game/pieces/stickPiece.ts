@@ -44,6 +44,9 @@ export class StickPiece implements StagePiece {
   private readonly oof: number[] = [];
   splash = -1;
   private bud = 0;
+  /** he pushes on and comes down on the same spot: where, and how often */
+  private spotX = NaN;
+  private spots = 0;
   constructor(readonly row: StickLaid, easy: boolean, private readonly hot: ReadonlyArray<{ x0: number; x1: number; y: number }> = []) {
     this.hots = easy ? STICK.easyHots : STICK.hots;
     this.run = newStick(this.hots, !row.stands?.length);
@@ -67,10 +70,12 @@ export class StickPiece implements StagePiece {
     if (held && r.on) r.on = false;
     const hands = host.hands?.(r.on || (rises && r.has)) ?? { held: false, pull: false };
     this.was = p.grounded;
+    // (stuck: he shows himself, coming down)
+    if (r.on && this.spots >= STICK.stuck && r.touch <= 0 && p.vy > 0 && !r.pull) { hands.pull = true; this.spots = 0; }
     for (const ev of stepStick(r, dt, hands, { grounded: p.grounded, rises, hot: this.hotAt(host, p.x, p.y), soft: this.softAt(p.x, p.y) }, p.vx, this.hots)) {
       this.log.push({ t: host.t, what: ev.what, x: p.x, y: p.y, n: r.left });
       if (ev.what === 'pull') sound.playWhoosh();
-      else if (ev.what === 'lands') { if (ev.hot && !ev.soft) this.burst(p.x + p.facing * 13, p.y, ev.deep ? 5 : 3, true); if (ev.soft) { this.bud = 0.55; sound.playLeafPickup(); } }
+      else if (ev.what === 'lands') { this.spots = host.steer && !ev.deep && Math.abs(p.x - this.spotX) < STICK.spot ? this.spots + 1 : 0; this.spotX = p.x; if (ev.hot && !ev.soft) this.burst(p.x + p.facing * 13, p.y, ev.deep ? 5 : 3, true); if (ev.soft) { this.bud = 0.55; sound.playLeafPickup(); } }
       else if (ev.what === 'throws') {
         host.toss?.(speedFor(ev.rise, PHYS.gravUp, dt), r.vx);
         this.was = false;

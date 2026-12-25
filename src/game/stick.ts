@@ -15,6 +15,8 @@ export const STICK = {
   sinks: 0.13, softRise: 84,
   /** a pull counts from this long after the flick that threw him up: a thumb falls back by itself */
   settle: 0.16,
+  /** pushing on, and still on the same spot (px) for so many landings: the next time he pushes it in by himself, and so sees how */
+  stuck: 4, spot: 16,
 } as const;
 
 /** what his hands say this step */

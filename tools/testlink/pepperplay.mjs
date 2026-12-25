@@ -1,7 +1,7 @@
 /**
  * PEPPER AIR'S PAGE, PLAYED ON THE BUILT PAGE by one thumb of real touch events in real time (ENG-W6LEAF; direct/stickHarness.ts), both ways up:
- *   node tools/testlink/pepperplay.mjs <out dir> [--only upright] [--who late,child,steady] [--shots 1]
- * late: knows the way, sees everything 0.3 s late. child: holds on, lifts its flicks, pulls now and then where it gets no further. steady: never stops: right all the way, up and down again and again.
+ *   node tools/testlink/pepperplay.mjs <out dir> [--only upright] [--who late,child,steady,holds] [--shots 1]
+ * late: knows the way, sees everything 0.3 s late. child: holds on, lifts its flicks, pulls now and then where it gets no further. holds: once on it, it only holds on to the right, and never pulls. steady: never stops: right all the way, up and down again and again.
  * Red if one of them does not get out, or the page throws.
  */
 import fs from 'node:fs'; import http from 'node:http'; import path from 'node:path'; import { createRequire } from 'node:module'; import { fileURLToPath } from 'node:url';
@@ -13,7 +13,7 @@ const srv = http.createServer((q, r) => { const f = path.join(dist, decodeURICom
 await new Promise((r) => srv.listen(0, '127.0.0.1', r));
 const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required'] }); let bad = 0;
 const BEDS = [[4090, 4210], [4900, 5030], [5310, 5570]], WALL = 5570, FLOOR = 900, TOP = 550;
-for (const [name, width, height] of [['upright', 390, 844], ['sideways', 844, 390]].filter((q) => !arg('only', '') || q[0] === arg('only', ''))) for (const who of arg('who', 'late,child,steady').split(',')) {
+for (const [name, width, height] of [['upright', 390, 844], ['sideways', 844, 390]].filter((q) => !arg('only', '') || q[0] === arg('only', ''))) for (const who of arg('who', 'late,child,steady,holds').split(',')) {
   const ctx = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }), page = await ctx.newPage(), errs = [];
   page.on('pageerror', (e) => errs.push(e.message.slice(0, 160)));
   await page.goto(`http://127.0.0.1:${srv.address().port}/`); await page.waitForFunction(() => window.__toy?.engine?.()?.player?.grounded, null, { timeout: 90000 });
@@ -35,6 +35,7 @@ for (const [name, width, height] of [['upright', 390, 844], ['sideways', 844, 39
     if (now.x > far + 30) { far = now.x; farAt = Date.now(); }
     const falls = s.vy > 60 && !s.g, stuck = Date.now() - farAt > 2500;
     if (s.end) { await steer(1); await wait(30); continue; }
+    if (who === 'holds') { if (s.g && !s.on && !now.on && s.has) { await up(); await wait(40); await steer(1); await flick(); await wait(250); } else await steer(1); await wait(16); continue; }
     if (who === 'steady') {
       await steer(1);
       if (Date.now() - beat > 1100) { beat = Date.now(); if (now.on) await pull(); else { await up(); await flick(); await steer(1); } }

@@ -66,6 +66,9 @@ for (const s of ['normal', 'easy'] as const) {
   test(`${s}: a hand that knows gets to the basin, planting in every bed, in every second or in two, and loses no heart`, () => {
     for (const beds of [[0, 1, 2, 3, 4], [1, 3, 4], [2, 4]]) { const r = playPepper(s, beds, 90); assert.ok(r.won, `beds ${beds}: x ${Math.round(r.sim.p.x)}`); assert.ok(r.k.splash > 0); assert.equal(r.sim.p.hp, r.sim.p.maxHp); }
   });
+  test(`${s}: a thumb that only ever holds on, to the right, and never pulls: he shows it himself where he is stuck, and gets there`, () => {
+    const r = childPepper(s, 1, 'never', 240); assert.ok(r.won, `x ${r.x}`); assert.ok(r.trees.length > 0);
+  });
   test(`${s}: children who are told nothing of the earth find the tree by themselves, and get there`, () => {
     for (const kind of ['child', 'lifts'] as const) for (const seed of [1, 2, 3, 4]) { const r = childPepper(s, seed, kind, 200); assert.ok(r.won, `${kind} ${seed}: x ${r.x}`); assert.ok(r.trees.length > 0); }
   });
