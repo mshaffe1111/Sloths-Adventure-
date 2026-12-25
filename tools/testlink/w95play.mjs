@@ -117,6 +117,15 @@ for (const [name, width, height] of [['upright', 390, 844], ['sideways', 844, 39
       if (s.ending && !s.over) { if (!walls.done) { walls.done = true; walls.push(((Date.now() - since) / 1000).toFixed(1)); await page.waitForTimeout(900); await shot('up'); await page.waitForTimeout(1500); await shot('road'); } await page.waitForTimeout(100); continue; }
       if (s.over) break;
       if (!s.on) { const go = Math.sign(s.foot.x - s.x) || 1; await touch('touchStart', 160, height * 0.8); await touch('touchMove', 160 + go * 60, height * 0.8); await page.waitForTimeout(150); await touch('touchEnd'); continue; }
+      // (--die: at the second wall he has one heart left, goes up and stands: a life, and he must be back at THIS wall)
+      if (has('die') && s.k === 1 && !s.lift && s.still) {
+        await page.evaluate(() => { window.__toy.engine().player.hp = 1; }); await page.waitForTimeout(300);
+        const was = await S(); await flick(64, -72); let q = await S(); for (let i = 0; i < 80 && q.lives === was.lives; i++) { await page.waitForTimeout(100); q = await S(); }
+        await shot('died'); await page.waitForTimeout(2500); q = await S(); await shot('back');
+        const w = q.steps[q.at] ?? q.foot, good = q.lives === was.lives - 1 && q.k === 1 && q.on && Math.abs(q.x - w.x) < 2 && Math.abs(q.y - w.y) < 2 && q.hearts > 1;
+        console.log(`${good ? 'BACK AT HIS WALL' : 'LOST'}: lives ${was.lives} > ${q.lives}, hearts ${q.hearts}, wall ${q.k + 1}, at ${q.at}, he ${q.x.toFixed(0)},${q.y.toFixed(0)}, his step ${w.x},${w.y}, thumb his wall's ${q.on}`);
+        await flick(64, -72); await page.waitForTimeout(500); console.log('and a flick still hops:', (await S()).at !== q.at); process.exit(good ? 0 : 1);
+      }
       if (s.k !== k) { walls.push(((Date.now() - since) / 1000).toFixed(1)); since = Date.now(); k = s.k; await page.waitForTimeout(450); await shot(`wall${k + 1}`); continue; }
       if (s.lift || !s.still || (s.short < 0 && s.red.every((r) => !r))) { await page.waitForTimeout(16); continue; }
       const me = s.at < 0 ? s.foot : s.steps[s.at], late = thumb === 'late' ? 250 + rnd() * 350 : thumb === 'child' ? 150 + rnd() * 500 : 30;

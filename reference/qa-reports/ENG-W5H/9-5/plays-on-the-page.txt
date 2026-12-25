@@ -1,0 +1,10 @@
+Node.js v22.24.0
+HOME sideways child: 111.1 s, flicks 117, {"hops":116,"sank":0,"no":1,"burnt":0,"caught":2,"jumpedOn":11}, wall 6 of 6, seconds a wall 3.5 23.5 10.4 39.9 23.7 4.8, hearts 3, lives 3
+Node.js v22.24.0
+HOME upright child: 103.1 s, flicks 105, {"hops":104,"sank":0,"no":0,"burnt":0,"caught":1,"jumpedOn":11}, wall 6 of 6, seconds a wall 3.5 23.8 10.5 23.1 31.5 5.5, hearts 4, lives 3
+HOME sideways good: 41.8 s, flicks 39, {"hops":39,"sank":0,"no":0,"burnt":0,"caught":0,"jumpedOn":4}, wall 6 of 6, seconds a wall 3.2 5.0 4.4 9.8 9.3 5.0, hearts 5, lives 3
+HOME upright good: 42.5 s, flicks 39, {"hops":39,"sank":0,"no":0,"burnt":0,"caught":0,"jumpedOn":4}, wall 6 of 6, seconds a wall 3.3 5.3 4.4 9.7 9.5 5.0, hearts 5, lives 3
+HOME sideways late: 73.9 s, flicks 55, {"hops":52,"sank":0,"no":3,"burnt":0,"caught":4,"jumpedOn":3}, wall 6 of 6, seconds a wall 4.4 7.1 19.5 17.5 13.5 6.9, hearts 1, lives 3
+HOME upright late: 74.4 s, flicks 55, {"hops":52,"sank":0,"no":3,"burnt":0,"caught":4,"jumpedOn":3}, wall 6 of 6, seconds a wall 4.4 7.3 19.6 17.6 13.5 6.8, hearts 1, lives 3
+HOME sideways never: 43.7 s, flicks 39, {"hops":39,"sank":0,"no":0,"burnt":0,"caught":0,"jumpedOn":4}, wall 6 of 6, seconds a wall 3.4 5.5 4.7 10.2 9.5 5.2, hearts 5, lives 3
+HOME upright never: 44.1 s, flicks 39, {"hops":39,"sank":0,"no":0,"burnt":0,"caught":0,"jumpedOn":4}, wall 6 of 6, seconds a wall 3.5 5.6 4.7 10.2 9.6 5.3, hearts 5, lives 3
