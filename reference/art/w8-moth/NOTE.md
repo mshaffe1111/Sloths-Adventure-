@@ -13,3 +13,10 @@ Game commit 5833a462a80832a7ac9cbbb635cfee75bbabfba4, on ENG-W5F's daeb9adf6. Th
 `pack.py` puts it all in moth5.webp, greatmoth.webp and moth5.json; `src/game/mothArt.ts` draws it, only where the stage is not gray.
 
 Still open: World 8's lit mushrooms, green strands and drifting lights (ruled off, still on); the real moon at the very end is a plain disc; the "+100", the scribbles out of the flower and the beam over the first two are as in the gray; a way in, quiet place and way out when they are joined; drawcheck and a phone.
+
+## The leaf roof, the ferns, the net and its bow, the sky (12-25, 4:30 PM ET, for ENG-W5F; `roof-net-ferns.webp`)
+- `nightwood.py` makes `src/assets/w8/nightwood.webp`; `src/game/nightWood.ts` stamps it. Called in the paint branches of mothMeetPiece.ts and mothQuietPiece.ts; what moves and where it stands is unchanged.
+- The big trunk ended in a straight cut on the grass: ferns stand at its foot now.
+- `sky.py`: **my own mistake in `stars.py`**: a sky strip lies over the far strip's first 65 rows and must fade out there in alpha (scenery.ts SKY_OVERLAP). Mine was solid, so upright it ended in a hard line.
+- The strip of bark over the grass at two cliffs: the root wall the engine paints behind a cliff's face starts 14 px over it. In most kits that is moss, in World 8 bare bark. It starts under the grass there now
+  (protoArt.ts BARE_WALL), in every World 8 level.
