@@ -168,7 +168,7 @@ export const StageCleared: React.FC<StageClearedProps> = ({ levelConfig, starsEa
   const counted = ms >= COUNT_START_MS + COUNT_MS;
   const medalsIn = ms >= medalsAtMs(secret ? 0 : starsEarned);
 
-  const clue = getStageClue(levelConfig.id);
+  const clue = getStageClue(levelConfig.id, starsEarned);
   // Pokey's pose follows the result: arms up for three stars, a fist pump for two, a content smile for one
   const pose = starsEarned >= 3 ? 'cheer_b' : starsEarned === 2 ? 'cheer_a' : 'idle';
   const poseLabel = starsEarned >= 3 ? 'Pokey cheers with both arms up' : starsEarned === 2 ? 'Pokey pumps a fist' : 'Pokey smiles, pleased with himself';

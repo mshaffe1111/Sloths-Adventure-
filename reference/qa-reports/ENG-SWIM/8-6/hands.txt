@@ -40,3 +40,9 @@ EASY
 0.25-0.25 opens 250: 16/16, lost mid 0 most 0, 108 s | a flight 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 | worst 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
 
 BEFORE THE TREES, 13 waves:
+
+WHOM THEY WAKE (12-25, the third star: nobody), 40 flights a hand; where: the crown's number and how often
+normal  an ordinary hand, 0.3 s    woke nobody 26, once 9, twice 2, more 3; 4: 5, 6: 2, 13: 8, 17: 6, 22: 3
+normal  a slow hand, 0.5 s         woke nobody 18, once 11, twice 6, more 5; 3: 1, 4: 7, 13: 11, 17: 17, 22: 4
+easy    an ordinary hand, 0.3 s    woke nobody 33, once 6, twice 1, more 0; 4: 4, 13: 4
+easy    a slow hand, 0.5 s         woke nobody 25, once 12, twice 3, more 0; 4: 4, 6: 2, 13: 6, 17: 6
