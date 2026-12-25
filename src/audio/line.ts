@@ -43,6 +43,20 @@ export function lineFree(ms = 45000): Promise<void> {
     waiting.push(() => { clearTimeout(t); r(); });
   });
 }
+let first: Promise<void> | null = null;
+/** the rest of the game's sounds are on their way (sfxRecLoader.ts): until `job` is done, or has failed, the music lets them by. What he does is heard at once; a tune a few seconds later is missed by nobody */
+export function goesFirst(job: Promise<unknown>): void {
+  const mine: Promise<void> = job.then(() => {}, () => {}).then(() => { if (first === mine) first = null; });
+  first = mine;
+}
+/** the music's turn: nobody holds the line, and no sounds that go first are on their way (or they have had `ms`) */
+export async function musicTurn(ms = 8000): Promise<void> {
+  await lineFree();
+  // (the sounds are let go by the same moment: they get the time to ask)
+  await new Promise((r) => setTimeout(r, 60));
+  if (first) await Promise.race([first, new Promise((r) => setTimeout(r, ms))]);
+  if (held) await musicTurn(ms);
+}
 /** resolves when nobody needs the line: no level opens and none is being fetched ahead; or after `ms`. For what is heard minutes from now (the stings' recordings, 100 files and 2 MB, went before every picture on a new player's first tap) */
 export async function lineIdle(ms = 90000, every = 300): Promise<void> {
   for (let t = 0; (held || ahead) && t < ms; t += every) await new Promise((r) => setTimeout(r, every));
