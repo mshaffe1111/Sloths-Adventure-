@@ -42,12 +42,14 @@ export function lastWall95(x = 0, y = 0): FlipRow {
   const steps = [0, 1, 2].map((i) => ({ x: x + i * FLIP.dx, y: y - i * FLIP.dy }));
   return { steps, foot: { x, y }, bed: y + 120, lava: true, start: 0, boulder: 0, short: 1, out: { x: steps[1].x - FLIP.dx, y: steps[1].y - BOULDER.top - FLIP.dy } };
 }
+/** a wall as the sketch lays it: the first with a boulder can be done without the jump, and its help is a later start */
+export const wall95 = (k: Wall95): FlipRow => wallOf(WALLS95[k], 0, 0, k === 'hunt' ? { helpLate: true } : {});
 export type Sketch95 = 'sketch' | Wall95 | 'last';
 /** the sketch is all of them in their order; or the ground and one alone, to try it */
 export function lavaToyLayout(_s: Setting, which: Sketch95 = 'sketch'): DirectLayout {
   const F = 4300, x = 1500, style = 'moss_stone' as const, first = { ...wallOf(WALLS95.three, x, F), bed: F };
-  const all = [first, ...(['five', 'hunt', 'jump', 'lead'] as const).map((k) => wallOf(WALLS95[k], 0, 0)), lastWall95()];
-  const flips = which === 'sketch' ? all : which === 'three' ? [first, all[5]] : which === 'last' ? [first, all[5]] : [first, wallOf(WALLS95[which], 0, 0), all[5]];
+  const all = [first, ...(['five', 'hunt', 'jump', 'lead'] as const).map((k) => wall95(k)), lastWall95()];
+  const flips = which === 'sketch' ? all : which === 'three' ? [first, all[5]] : which === 'last' ? [first, all[5]] : [first, wall95(which), all[5]];
   return {
     width: 3000, height: F + 500, gray: true, endsSelf: true, spawn: { x: x - 300, floor: F }, exit: { x, floor: F - 3200 },
     beats: [{ name: 'the steps', x0: 0, x1: 3000, floors: [{ x0: 0, x1: 3000, y: F, style }], flips }],

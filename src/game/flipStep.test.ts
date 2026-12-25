@@ -3,7 +3,7 @@ import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { BOULDER, FLIP, FlickThumb, FlipWall, FOOT, OUT, fewest, flipFaults, type FlipRow } from './flipStep.ts';
-import { LAVA_TOY, lastWall95, lavaToyLayout, WALLS95, wallOf } from './direct/lavaHarness.ts';
+import { LAVA_TOY, lastWall95, lavaToyLayout, wall95, WALLS95, wallOf } from './direct/lavaHarness.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
 import { RealPlay, withFixtureConfig } from './realPlay.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
@@ -79,26 +79,27 @@ test('all black: the wall is whole, and turns no more; the first hop of the toy\
   for (const pic of Object.values(WALLS95)) assert.deepEqual(flipFaults(row(pic)), []);
 });
 
-test("every wall with a boulder can be done, and nobody can get stuck in it (SCOUT-W7's tool), also when it comes late after three misses", () => {
-  for (const k of ['five', 'hunt', 'jump', 'lead'] as const) for (const enters of [BOULDER.enters, BOULDER.late]) {
-    const a = solve(read(WALLS95[k].join('\n')), { ...RULES, enters });
-    assert.ok(a.can && a.stuck === 0, `${k}, it comes after ${enters}: can ${a.can}, stuck ${a.stuck}`);
+test("every wall with a boulder can be done, and nobody can get stuck in it (SCOUT-W7's tool), also with the help after three misses; and where the jump on it is the lesson, no help takes it away", () => {
+  for (const k of ['five', 'hunt', 'jump', 'lead'] as const) for (const helped of [false, true]) {
+    const w = read(WALLS95[k].join('\n')), late = wall95(k).helpLate, R = { ...RULES, ...(helped ? (late ? { enters: BOULDER.late } : { cold: BOULDER.colder }) : {}) }, a = solve(w, R);
+    assert.ok(a.can && a.stuck === 0, `${k}, helped ${helped}: can ${a.can}, stuck ${a.stuck}`);
+    if (k === 'jump' || k === 'lead') assert.ok(!solve(w, { ...R, jumpOn: false }).can, `${k}, helped ${helped}: not to be done without the jump`);
   }
-  assert.ok(!solve(read(WALLS95.jump.join('\n')), { ...RULES, jumpOn: false }).can, 'jump on it: not to be done without');
   assert.deepEqual([RULES.enters, RULES.every, RULES.cold], [BOULDER.enters, BOULDER.every, BOULDER.cold]);
 });
 
 test('the boulder as it runs is the boulder of the tool: 150 plays by chance on each wall, beat by beat, the same steps black, it on the same step, him caught at the same beat', () => {
   let seed = 5, beats = 0, caught = 0, cold = 0; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-  for (const k of ['hunt', 'jump', 'lead'] as const) {
-    const w = read(WALLS95[k].join('\n')), c0 = w.cells[w.start];
+  for (const [k, help] of [['hunt', 0], ['jump', 0], ['lead', 0], ['jump', 1], ['lead', 1]] as const) {
+    const R = { ...RULES, cold: help ? BOULDER.colder : BOULDER.cold }, w = read(WALLS95[k].join('\n')), c0 = w.cells[w.start];
     for (let p = 0; p < 150; p++) {
-      const f = new FlipWall(wallOf(WALLS95[k], 0, 0)), dt = f.beatS / 24, S = f.row.steps;
+      const f = new FlipWall(wall95(k)), dt = f.beatS / 24, S = f.row.steps;
       const mine: number[] = w.cells.map((q: { r: number; c: number; ch: string }) => S.findIndex((a, i) => Math.abs(a.x - (q.c - c0.c) * FLIP.dx) < 1 && Math.round((a.y - (f.row.far?.includes(i) ? 78 : 0)) / FLIP.dy) === q.r - c0.r));
+      f.tries = help ? BOULDER.tries : 0;
       let s = begin(w);
       for (let n = 0; n < 40; n++) {
         const opts: number[] = [...w.his[s.he], ...(n && (s.black >> s.he) & 1 && rnd() < 0.3 ? [s.he] : [])], to = opts[Math.floor(rnd() * opts.length)], was = s;
-        s = beat(w, s, to);
+        s = beat(w, s, to, R);
         // (he stands where it comes down: the tool counts whole beats there, the game does not wait for them)
         if (was.it < 0 && was.clock + 1 >= RULES.enters && s.he === w.enter) break;
         if (to !== was.he) f.flick((w.cells[to].c - w.cells[was.he].c) * FLIP.dx, (w.cells[to].r - w.cells[was.he].r) * FLIP.dy);
@@ -118,17 +119,18 @@ test('the boulder as it runs is the boulder of the tool: 150 plays by chance on 
   assert.ok(beats > 3000 && caught > 100 && cold > 500, `${beats} beats, ${caught} caught, ${cold} with it cold`);
 });
 
-test('he jumps on it: its step is black, it is cold and still, and he stands higher; it wakes when he is off; caught, he begins this wall again; after three misses it comes later', () => {
+test('he jumps on it: its step is black, it is cold and still, and he stands higher; it wakes when he is off; caught, he begins this wall again; after three misses it comes later, or stays cold longer', () => {
   const w = new FlipWall(lastWall95()), until = (f: () => boolean, s = 6) => { for (let t = 0; t < s && !f(); t += DT) w.step(DT); assert.ok(f()); };
   hop(w, UR); hop(w, UR); assert.equal(w.at, 2); assert.equal(w.aim(-1, -1.2), null, 'the ledge is out of reach');
   until(() => w.it?.phase === 'sits' && w.it.at === 1);
   hop(w, DL); assert.ok(w.onIt && !w.steps[1].red); assert.equal(w.y, w.row.steps[1].y - BOULDER.top);
   hop(w, UL); assert.equal(w.at, OUT); assert.ok(w.says.includes('up'));
-  const c = new FlipWall(row(WALLS95.hunt)), at = c.at; const s0 = c.steps.map((q) => q.red).join();
+  const c = new FlipWall(row(WALLS95.hunt, { helpLate: true })), at = c.at; const s0 = c.steps.map((q) => q.red).join();
   const lose = () => { hop(c, UL); let t = 0; for (; t < 20 && !c.says.includes('comes'); t += DT) c.step(DT); for (; t < 20 && !c.says.includes('caught'); t += DT) c.step(DT); const q = c.says.includes('caught'); c.says.length = 0; assert.ok(q); assert.equal(c.at, at); assert.equal(c.steps.map((x) => x.red).join(), s0); };
   const comes = () => { hop(c, UL); let t = 0; for (; t < 20 && !c.says.includes('comes'); t += DT) c.step(DT); return t; };
   const first = new FlipWall(row(WALLS95.hunt)); hop(first, UL); let t1 = 0; for (; !first.says.includes('comes'); t1 += DT) first.step(DT);
   lose(); lose(); lose(); assert.equal(c.tries, 3); assert.ok(comes() > t1 + 2);
+  const j = new FlipWall(row(WALLS95.jump)); assert.equal(j.coldFor, 3); j.tries = 3; assert.equal(j.coldFor, 5);
 });
 
 for (const s of ['normal', 'easy'] as const) test(`${s}: the toy on the real engine: his thumb is the wall's from the first foot to the end, all black lifts him to the next, the lava comes after; a miss is a heart and this wall again; the end ends it`, () => {

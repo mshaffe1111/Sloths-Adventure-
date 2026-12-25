@@ -214,7 +214,7 @@ function drawLedge(ctx: CanvasRenderingContext2D, x: number, y: number) {
 }
 /** the boulder on its step, on its way, or cold: its middle over (it.x, it.y) */
 function drawBoulder(ctx: CanvasRenderingContext2D, w: FlipWall, t: number) {
-  const it = w.it!, R = BOULDER.r, S = w.row.steps, cold = it.phase === 'cold', wakes = cold ? Math.max(0, it.t - (BOULDER.cold * w.beatS - 0.2)) / 0.65 : 0;
+  const it = w.it!, R = BOULDER.r, S = w.row.steps, cold = it.phase === 'cold', wakes = cold ? Math.max(0, it.t - (w.coldFor * w.beatS - 0.2)) / 0.65 : 0;
   // (where it will come down: a shadow that grows)
   if (it.phase === 'drop') { const u = Math.min(1, it.t / BOULDER.drop), q = S[it.at]; ctx.globalAlpha = 0.25 + 0.4 * u; ctx.fillStyle = LOOK.line; ctx.beginPath(); ctx.ellipse(q.x, q.y + 3, 16 + 24 * u, 6, 0, 0, 7); ctx.fill(); ctx.globalAlpha = 1; }
   let x = it.x, y = it.y, lean = 0, squash = 0;

@@ -32,8 +32,8 @@ export const FLIP = {
   whole: 0.3,
 } as const;
 
-/** the boulder: a beat (one hop of his at a child's pace, s); it comes down after `enters` beats (after so many `tries` lost at this wall, `late`), hops every `every`, is cold for `cold`; its leap and its fall (s); how high he stands on it (px) */
-export const BOULDER = { beat: { normal: 0.75, easy: 1.1 }, enters: 2, late: 5, tries: 3, every: 2, cold: 3, leap: 0.34, drop: 0.6, lean: 0.5, over: 40, top: 46, r: 29 } as const;
+/** the boulder: a beat (one hop of his at a child's pace, s); it comes down after `enters` beats, hops every `every`, is cold for `cold`. HELP, after so many `tries` lost at this wall: it is cold for `colder`, so the jump is still his to find; or, where the row says so, it comes `late`; its leap and its fall (s); how high he stands on it (px) */
+export const BOULDER = { beat: { normal: 0.75, easy: 1.1 }, enters: 2, late: 5, tries: 3, every: 2, cold: 3, colder: 5, leap: 0.34, drop: 0.6, lean: 0.5, over: 40, top: 46, r: 29 } as const;
 
 export interface FlipPlace { x: number; y: number }
 /** one wall: its steps (the middle of each and its top), the ground at its foot he hops up from, where he falls to with nothing under him (`lava`: a heart; else ground), and the steps black from the start. Once it is whole the next one comes up round him: the step he stands on is its `start` */
@@ -42,6 +42,8 @@ export interface FlipRow { steps: FlipPlace[]; foot: FlipPlace; bed: number; lav
   start?: number;
   /** the boulder comes down on this step */
   boulder?: number;
+  /** after BOULDER.tries misses it comes later here, instead of staying cold longer: a wall that does not need the jump */
+  helpLate?: true;
   /** steps only the boulder can reach */
   far?: number[];
   /** THE LAST ONE, A STEP SHORT: it is never whole. Its way `out` is one flick from the top of the boulder on this step, and from nowhere else */
@@ -120,6 +122,10 @@ export class FlipWall {
   private fresh() { return this.row.steps.map((_, i) => new FlipStep(!this.row.black?.includes(i) && i !== this.row.start)); }
   private waits(): BoulderRun | null { const i = this.row.boulder; return i === undefined ? null : { at: i, phase: 'away', t: 0, to: i, x: this.row.steps[i].x, y: this.row.steps[i].y - 900 }; }
   get beatS(): number { return this.easy ? BOULDER.beat.easy : BOULDER.beat.normal; }
+  /** he has lost it often enough to be helped */
+  get helped(): boolean { return this.tries >= BOULDER.tries; }
+  /** how long it is cold (beats) */
+  get coldFor(): number { return this.helped && !this.row.helpLate ? BOULDER.colder : BOULDER.cold; }
   /** where he stands on a step: on the boulder, if it is there */
   private topOf(i: number): number { return this.place(i).y - (i >= 0 && this.it && this.it.at === i && (this.it.phase === 'sits' || this.it.phase === 'cold') ? BOULDER.top : 0); }
   place(i: number): FlipPlace { return i === FOOT ? this.row.foot : i === OUT ? this.row.out! : this.row.steps[i]; }
@@ -199,7 +205,7 @@ export class FlipWall {
     if (it.phase === 'away') {
       if (it.t === 0) return;
       it.t += dt;
-      const enters = this.tries >= BOULDER.tries ? BOULDER.late : BOULDER.enters;
+      const enters = this.helped && this.row.helpLate ? BOULDER.late : BOULDER.enters;
       if (it.t >= enters * B - BOULDER.drop) { it.phase = 'drop'; it.t -= enters * B - BOULDER.drop; this.says.push('comes'); }
       return;
     }
@@ -220,7 +226,7 @@ export class FlipWall {
     } else if (it.phase === 'sits') {
       if (it.t >= BOULDER.every * B - BOULDER.leap) { it.to = this.aims; it.phase = 'leap'; it.t -= BOULDER.every * B - BOULDER.leap; this.says.push('leap'); }
     } else if (it.phase === 'cold') {
-      if (it.t >= BOULDER.cold * B + (B - FLIP.hop) && !this.onIt) { const over = it.t - BOULDER.cold * B - (B - FLIP.hop); it.phase = 'sits'; it.t = over < 0.034 && !(this.hop && this.at === it.at) ? over : -0.94 * B; /* (he was on it still: it takes a beat more, from the moment he is off) */ this.says.push('wakes'); }
+      if (it.t >= this.coldFor * B + (B - FLIP.hop) && !this.onIt) { const over = it.t - this.coldFor * B - (B - FLIP.hop); it.phase = 'sits'; it.t = over < 0.034 && !(this.hop && this.at === it.at) ? over : -0.94 * B; /* (he was on it still: it takes a beat more, from the moment he is off) */ this.says.push('wakes'); }
     } else {
       const u = Math.min(1, it.t / BOULDER.leap), a = S[it.at], b = S[it.to];
       it.x = a.x + (b.x - a.x) * u; it.y = a.y + (b.y - a.y) * u - BOULDER.over * 4 * u * (1 - u);

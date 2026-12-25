@@ -3,11 +3,11 @@
 // nothing about fun, nor about what a child understands.
 //   npx tsx tools/engine/flipkids.ts [plays] [easy]
 import { FlipWall, FOOT, OUT, flipNext, type FlipRow } from '../../src/game/flipStep.ts';
-import { lastWall95, WALLS95, wallOf } from '../../src/game/direct/lavaHarness.ts';
+import { lastWall95, wall95, WALLS95, wallOf } from '../../src/game/direct/lavaHarness.ts';
 const N = Number(process.argv[2] ?? 400), easy = process.argv.includes('easy');
 let seed = 11; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
 const HANDS = { 'child, has not found the jump': { wait: [0.35, 0.9], looks: 0.75, jumps: 0 }, 'child, has found it': { wait: [0.35, 0.9], looks: 0.75, jumps: 0.6 }, 'grown, has found it': { wait: [0.2, 0.45], looks: 1, jumps: 0.6 } } as const;
-const WALLS: Array<[string, FlipRow]> = [...(Object.keys(WALLS95) as Array<keyof typeof WALLS95>).map((k): [string, FlipRow] => [k, wallOf(WALLS95[k], 0, 0, k === "three" ? { bed: 0 } : { lava: true })]), ['last', { ...lastWall95(), lava: true }]];
+const WALLS: Array<[string, FlipRow]> = [...(Object.keys(WALLS95) as Array<keyof typeof WALLS95>).map((k): [string, FlipRow] => [k, k === 'three' ? wallOf(WALLS95[k], 0, 0, { bed: 0 }) : wall95(k)]), ['last', { ...lastWall95(), lava: true }]];
 for (const [name, h] of Object.entries(HANDS)) {
   console.log(name);
   for (const [k, row] of WALLS) {
