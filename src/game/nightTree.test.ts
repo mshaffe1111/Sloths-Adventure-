@@ -52,7 +52,7 @@ test('bumped from under it one goes over; a little further off it starts and tur
   const t = tree([{ kind: 'tayra', up: 2, x: 300 }, { kind: 'tayra', up: 2, x: 390, d: -1 }, { kind: 'tayra', up: 2, x: 540 }, { kind: 'tayra', up: 1, x: 300 }]);
   assert.deepEqual(bump(t, 2, 300 + TREE.on), ['bump', 'over0', 'over1']);
   const u = tree([{ kind: 'tayra', up: 2, x: 300, d: 1 }, { kind: 'tayra', up: 2, x: 500 }]); assert.deepEqual(bump(u, 2, 300 + TREE.on + 6), ['bump', 'startled0']); assert.equal(u.beasts[0].d, -1);
-  const o = tree([{ kind: 'ocelot', up: 2, x: 300 }]); assert.deepEqual(bump(o, 2, 300), ['bump', 'cross0']); run(o, 1); const v = o.beasts[0].x; run(o, 0.5); assert.ok(Math.abs(Math.abs(o.beasts[0].x - v) - BEASTS.ocelot.cross / 2) < 3, 'cross, and quicker');
+  const o = tree([{ kind: 'ocelot', up: 2, x: 300 }]); assert.deepEqual(bump(o, 2, 300), ['bump', 'cross0']); /* (she reels on the spot first) */ run(o, 0.6); const v0 = o.beasts[0].x; run(o, 0.5); assert.equal(o.beasts[0].x, v0, 'she reels where she was hit'); run(o, 0.4); const v = o.beasts[0].x; run(o, 0.5); assert.ok(Math.abs(Math.abs(o.beasts[0].x - v) - BEASTS.ocelot.cross / 2) < 3, 'cross, and quicker');
   assert.deepEqual(bump(o, 2, o.beasts[0].x - L), ['bump', 'over0']);
   const h = tree([{ kind: 'harpy', up: 2, x: 300 }]); for (let i = 0; i < 90 && h.beasts[0].hop < 0; i++) h.step(DT, FAR); assert.deepEqual(bump(h, 2, h.beasts[0].x - L), ['bump'], 'in the air it does not reach her'); for (let i = 0; i < 90 && h.beasts[0].hop >= 0; i++) h.step(DT, FAR); assert.deepEqual(bump(h, 2, h.beasts[0].x - L), ['bump', 'over0']);
 });
@@ -430,4 +430,17 @@ test('a sleepy harpy on her way down hops INTO the gap, not to and fro over it: 
 test('late, not all of them stay in at once: the first who is called stays, the next one comes, and between two who stay there are more than three seconds', () => {
   const t = new NightTree(TREES.quiet, false); t.time = TREE.work.tree.normal + 1; const stays: number[] = [], out: number[] = []; let s = 0; for (let f = 0; f < 9 * 30; f++) { s += DT; for (const e of t.step(DT, FAR).out) { if (e.what === 'tucked') stays.push(s); if (e.what === 'out') out.push(s); } }
   assert.ok(stays.length && out.length, `${stays.length} stayed, ${out.length} came`); const n = new Set(t.beasts.filter((b) => b.mode === 'bed').map((b) => b.hollow)).size; assert.ok(n <= 2, `${n} beds in nine seconds`);
+});
+
+test('BY HIS DOING WHILE HE IS TRYING (READ-2, 12-24): z\'s over her, and he runs about under her: she waits, as long as he does; one knock of his by her, not only right under, and she is over, a cat too; and he stands still, and she goes by herself', () => {
+  for (const set of ['normal', 'easy'] as const) {
+    const make = () => { const t = tree([{ kind: 'ocelot', up: 2, x: 300 }], [], set === 'easy', { ...R, light: true }), b = t.beasts[0]; Object.assign(b, { nods: true, sits: TREE.naps, yawn: -1 }); return { t, b }; }, busy: TreeHim = { x: L + 300, y: boughY(R, 1), vx: 200, vy: 0, grounded: true, steer: 1 }, still: TreeHim = { ...busy, vx: 0, steer: 0 };
+    { const { t, b } = make(); assert.ok(!has(run(t, TREE.sat - TREE.naps - 0.5, busy), 'over') && b.mode === 'stroll' && b.nods, 'she waits for him'); assert.deepEqual(bump(t, 2, 300 + 100), ['bump', 'over0'], 'one knock near her'); }
+    { const { t } = make(); run(t, 3, busy); const s = run(t, TREE.tries - 0.4, still); assert.ok(!has(s, 'over'), 'not yet: he has only just stopped'); assert.ok(has(run(t, 0.8, still), 'over'), 'and then by herself'); }
+    { const { t } = make(); assert.ok(has(run(t, TREE.sat + 1, busy), 'over'), 'nor does he run for ever'); }
+  }
+});
+test('SEEN BEFORE HE TOUCHES HER (READ-2, 12-24): she is over, and the beds with room light up as she lies, till he has rolled one of them; after that at his touch', () => {
+  const t = tree([{ kind: 'tayra', up: 2, x: 300 }]), h = t.hollows.filter((q) => q.up === 2); assert.deepEqual(bump(t, 2, 300), ['bump', 'over0']); run(t, 1); assert.ok(h.length === 2 && h.every((q) => q.glow > 0), 'both lit, and he has touched nobody');
+  const u = tree([{ kind: 'tayra', up: 2, x: 300 }]); u.rolled = true; bump(u, 2, 300); run(u, 1); assert.ok(u.hollows.every((q) => q.glow <= 0), 'he knows by then');
 });

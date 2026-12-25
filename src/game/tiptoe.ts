@@ -21,7 +21,7 @@ export const TIP = {
   /** he stands: her ear is down again from all the way up in so long (s); the late one hears everything so much later (s) */
   sinks: { normal: 0.95, easy: 0.75 } as By2, late: 0.5,
   /** the eye is open so long (s); so long he may still take to stop */
-  eye: 1.15, grace: { normal: 0.35, easy: 0.5 } as By2,
+  eye: 1.15, grace: { normal: 0.35, easy: 0.5 } as By2, /** he had stood still: a step no longer than this wakes nobody, whatever eye is open (s). (One of 0.2 s, and both sat up: READ-2, 12-24) */ step: { normal: 0.45, easy: 0.6 } as By2,
   /** she looks at him so long at the least; the little one pats his head; she has had enough (s) */
   least: 0.9, pats: 4, tires: 8,
   /** she yawns and lies down (s); and then she sleeps like a stone, so long: he can go on */
@@ -60,7 +60,7 @@ export class Tiptoe {
   readonly gifts: number[];
   /** she looked at him, and he has not moved since */
   private waits = false;
-  t = 0; private air = false; private heard: boolean[] = [];
+  t = 0; /** on the move without a stop so long (s) */ private going = 0; private air = false; private heard: boolean[] = [];
   /** he is through, and on his way to the next tree */
   done = false;
   constructor(readonly row: TipRow, easy = false, /** behind her nest the way goes on */ readonly on = false) {
@@ -87,7 +87,7 @@ export class Tiptoe {
     if (this.open(this.at) && !this.stare && him.grounded && (end - him.x) * D < TIP.mouth && him.vx * D > 20) { this.via = TIP.through; out.push({ what: 'through' }); return { out, to: null }; }
     // (she is in bed, and no thumb: he goes on by himself)
     if (this.on && this.babe === 'nest' && ((!him.push && this.since > TIP.looks) || this.since > TIP.stays)) { this.via = TIP.through; out.push({ what: 'through' }); return { out, to: null }; }
-    const thud = this.air && him.grounded, moving = !this.stare && him.grounded && Math.abs(him.vx) > TIP.moves; this.air = !him.grounded;
+    const thud = this.air && him.grounded, moving = !this.stare && him.grounded && Math.abs(him.vx) > TIP.moves; this.air = !him.grounded; this.going = moving ? this.going + dt : him.grounded ? 0 : this.going;
     const loud = this.babe === 'back' ? this.loud(him.x) : 0, noise = loud > 0 && (moving || thud);
     this.heard.push(noise); const n = Math.round(TIP.late / dt), before = this.heard.length > n ? this.heard[this.heard.length - 1 - n] : false; if (this.heard.length > n + 2) this.heard.shift();
     if (this.stare) {
@@ -100,7 +100,7 @@ export class Tiptoe {
       if (s.up >= 0) { s.up += dt; return; }
       if (s.eye >= 0) {
         s.eye += dt;
-        if (here && loud && moving && s.eye > TIP.grace[S]) { this.stare = { door: s.door, t: 0 }; out.push({ what: 'up', who: i }); for (const q of this.sleepers) if (q.door === s.door) Object.assign(q, { eye: -1, up: 0, lies: -1, times: q.times + 1 }); return; }
+        if (here && loud && moving && s.eye > TIP.grace[S] && this.going > TIP.step[S]) { this.stare = { door: s.door, t: 0 }; out.push({ what: 'up', who: i }); for (const q of this.sleepers) if (q.door === s.door) Object.assign(q, { eye: -1, up: 0, lies: -1, times: q.times + 1 }); return; }
         if (s.eye > TIP.eye) { s.eye = -1; s.ear = 0.3; out.push({ what: 'shut', who: i }); }
         return;
       }

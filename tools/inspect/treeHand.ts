@@ -52,6 +52,7 @@ export class TreeHand {
   private minds = (globalThis as { process?: { env: Record<string, string | undefined> } }).process?.env?.HEED !== '0';
   /** would a bump there wake somebody */
   private loud(up: number, x: number): boolean { return this.minds && this.P.tree.hears(up, x).length > 0; }
+  private zs = (globalThis as { process?: { env: Record<string, string | undefined> } }).process?.env?.ZS !== '0';
   private waits = (globalThis as { process?: { env: Record<string, string | undefined> } }).process?.env?.FRIEND === '1';
   /** how often he found no quiet place, and bumped a loud one */
   forced = 0;
@@ -109,6 +110,9 @@ export class TreeHand {
     const open = T.hollows.filter((h) => h.full === null);
     if (T.calm >= 0 && (this.thumb || this.lag)) return {}; // (all in bed, nothing to do: he lets go)
     if (T.calm >= 0) { const h = open[0]; if (!h) return {}; if (h.up === me) return Math.abs(p.x - h.x) < TREE.his - 8 ? {} : this.to(p, h.x); return this.travel(p, me, h.up, h.x); }
+    // (z's over one of them, and nobody lies: he goes under her and knocks, as READ-2 did, 12-24; anywhere near is near enough. ZS=0: he knows nothing of it)
+    const z = this.zs && !seen.some((b, i) => b.mode === 'over' && T.beasts[i].mode === 'over') ? seen.find((b, i) => b.nods && b.mode === 'stroll' && b.sits > 0 && b.up > 0 && T.beasts[i].mode === 'stroll') : undefined;
+    if (z) { const k = r.boughs.find((q) => q.up === z.up && z.x > r.x + q.x0 - 1 && z.x < r.x + q.x1 + 1), x = [0, -40, 40, -80, 80].map((d) => z.x + d).find((q) => !!k && q > r.x + k.x0 + 6 && q < r.x + k.x1 - 6 && !this.loud(z.up, q)) ?? z.x; this.meet = null; if (z.up - 1 !== me) return this.dodge(p, seen, this.travel(p, me, z.up - 1, x)); if (Math.abs(p.x - x) < 30 && Math.abs(p.x - z.x) < TREE.near - 15) return { press: true, jump: true }; return this.dodge(p, seen, this.to(p, x, 10)); }
     const wild = T.nest && this.fled(T) ? T.beasts.find((b) => b.mode === 'stroll') : undefined;
     if (wild && T.r.nest) return this.rock(p, me, T.r.nest.up);
     this.long++;

@@ -57,7 +57,7 @@ test('IT ANSWERS ONLY HIS PUSH: he does nothing, and it never swings and she nev
     const asks: number[] = []; let s = 0, was = -1; for (; s < TREE.work.tree[t.set] - 1; s += DT) { const o = t.step(DT, FAR).out; assert.ok(!o.some((e) => e.what === 'over') && n.swing === 0, `${easy} ${up} ${x}: ${s.toFixed(1)} s, it swings ${n.swing}`); if (was < 0 && n.asks >= 0) asks.push(s); was = n.asks; }
     assert.ok(asks.length >= 2 && asks[0] >= NEST.asks - 0.1 && asks[0] < NEST.asks + 2, asks.map((q) => q.toFixed(0)).join()); assert.ok(n.shines);
     let k = 0; for (; k < 90 && (b.up < 1 || b.climb || b.hop >= 0); k++) t.step(DT, FAR);
-    const out = t.step(DT, { x: n.at.x - 30, y: n.at.y + 60, vx: 285, vy: 0, grounded: false, steer: 0 }).out.map((e) => e.what); assert.ok(out.includes('rock') && n.asks < 0); let slept = -1; for (let q = 0; q < 5; q += DT) if (slept < 0 && t.step(DT, FAR).out.some((e) => e.what === 'lulled')) slept = q; assert.ok(slept > 1 && slept < 4, `${easy} ${up} ${x}: asleep ${slept.toFixed(1)} s after one push`);
+    const out = t.step(DT, { x: n.at.x - 30, y: n.at.y + 60, vx: 285, vy: 0, grounded: false, steer: 0 }).out.map((e) => e.what); assert.ok(out.includes('rock') && n.asks < 0); let slept = -1; for (let q = 0; q < 5; q += DT) if (slept < 0 && t.step(DT, FAR).out.some((e) => e.what === 'lulled')) slept = q; /* (at once: the lead, READ-2, 12-24. It was up to 4 s) */ assert.ok(slept > 0.4 && slept < 1.7, `${easy} ${up} ${x}: asleep ${slept.toFixed(1)} s after one push`);
   }
 });
 test('and nobody is up for ever: so late that the night does its work she nods off without it, after three bumps by her, and in the end after none; a bump does not begin her nap again', () => {

@@ -49,3 +49,10 @@ test('who has woken them and waits till they sleep again gets it too, right ther
     const runs = walk(easy, (t) => !(t.stare && t.stare.t > 0.6)); assert.equal(runs.log.filter((e) => e.what === 'gift').length, 0, JSON.stringify(runs.log.map((e) => e.what + e.at)));
   }
 });
+test('ONE SHORT STEP after he has stood still wakes nobody, whatever eye is open; he runs on, and they are up (READ-2, 12-24, the second door on Normal)', () => {
+  for (const easy of [false, true]) for (const [step, up] of [[0.2, false], [0.4, false], [2.5, true]] as const) for (const since of [0.4, 0.7]) {
+    const t = new Tiptoe(row, easy); t.babe = 'back'; t.at = 1; const own = t.sleepers.filter((s) => s.door === 1), x0 = t.doorX(1) - tipDir(1) * 60, out: string[] = []; own.forEach((s) => { s.ear = 1; s.eye = 0; });
+    const go = (secs: number, vx: number) => { for (let q = 0; q < secs - 1e-9; q += DT) out.push(...t.step(DT, { x: x0, y: tipY(row, 1), vx, vy: 0, grounded: true, push: vx !== 0 }).out.map((e) => e.what)); };
+    go(since, 0); assert.ok(own.every((s) => s.eye >= 0), 'both look'); go(step, RUN * tipDir(1)); assert.equal(out.includes('up'), up, `${easy ? 'Easy' : 'Normal'}: ${step} s, ${since} s after the eyes opened`);
+  }
+});

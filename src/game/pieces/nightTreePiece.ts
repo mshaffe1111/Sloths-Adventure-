@@ -14,6 +14,7 @@ import { CEIL, holdUnder } from '../ceilingStone.ts';
 import { NEST } from '../cradle.ts';
 import { boughY, HIS, NightTree, sideAt, topOf, TREE, treeSlabs, type NightTreeRow, type TreeEvent, type TreeHold } from '../nightTree.ts';
 import { drawNightTree, drawTreeFront } from '../nightTreeArt.ts';
+import { warmSleepingPokey } from '../sleepingPokey.ts';
 import { layTiptoe, TiptoePiece } from './tiptoePiece.ts';
 
 /** a tree as the stage holds it: its boughs, and its log, as platforms */
@@ -58,7 +59,7 @@ export class NightTreePiece implements StagePiece {
   /** this is the tree now */
   private plant(laid: NightTreeLaid) {
     const r = laid.row;
-    const knows = this.tree?.knows; this.laid = laid; this.spent += this.tree?.time ?? 0; this.tree = new NightTree(r, this.easy, this.spent); this.tree.knows = !!knows; this.dot = -1; if (!r.next && !r.again) warmDot();
+    const knows = this.tree?.knows; this.laid = laid; this.spent += this.tree?.time ?? 0; this.tree = new NightTree(r, this.easy, this.spent); this.tree.knows = !!knows; this.dot = -1; if (!r.next && !r.again) { warmDot(); warmSleepingPokey(); }
     this.petals = laid.petals.flatMap((id) => { const it = this.things.find((q) => q.id === id); return it ? [{ it, from: null, at: 0, given: false }] : []; });
     this.oneScreen = { x0: r.x - TREE.side - 4, x1: r.x + r.w + TREE.side + 4, y0: boughY(r, topOf(r)) - (r.nest ? NEST.view : TREE.over), y1: r.floor + 18, foot: 0.64 };
   }
