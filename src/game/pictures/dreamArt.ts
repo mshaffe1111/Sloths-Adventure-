@@ -1,0 +1,166 @@
+/**
+ * dreamArt — TWO WORLDS ON ONE TREE, IN PAINT (8-2; blooms.webp, how it is made and whose paint it is: reference/art/w8-blooms/): dreamPiece.ts asks for its things by name, in the world's own px. Awake: one
+ * dark old tree in the night wood, pale boughs before it. Asleep: the same tree in lilac, clouds under it, slow stars. It knows no rule and no stage. False while the picture is not in: then the gray look is drawn.
+ */
+import AT from '../../assets/w8/blooms.json' with { type: 'json' };
+import { trackAtlas } from '../atlasLoader.ts';
+import { CarvedSheet } from '../carvedSheet.ts';
+import { TAPIR, type Bough } from '../dream.ts';
+
+type G = CanvasRenderingContext2D;
+type Part = keyof typeof AT;
+type Side = 'awake' | 'dream';
+interface View { x: number; y: number; w: number; h: number }
+export const DREAM_SHEET = new CarvedSheet<Part>(new URL('../../assets/w8/blooms.webp', import.meta.url).href, AT as unknown as Record<Part, readonly number[]>, 1);
+const FAR = new URL('../../assets/backdrops/w8night-far.webp', import.meta.url).href, MID = new URL('../../assets/backdrops/w8night-mid.webp', import.meta.url).href;
+const pics = new Map<string, { im: HTMLImageElement; ok: boolean }>();
+const pic = (url: string): HTMLImageElement | null => {
+  if (typeof Image === 'undefined') return null;
+  let p = pics.get(url);
+  if (!p) { const n = { im: new Image(), ok: false }; pics.set(url, (p = n)); trackAtlas(n.im, url, () => { n.ok = true; }, () => { pics.delete(url); }, () => { pics.delete(url); }); }
+  return p.ok ? p.im : null;
+};
+const S = DREAM_SHEET, mod = (a: number, b: number) => ((a % b) + b) % b;
+/** is it all in? */
+export const painted = (): boolean => { const a = S.load(), b = pic(FAR), c = pic(MID); return a && !!b && !!c; };
+
+/** a column that meets itself, from `top` on, `w` wide: only what is seen of it */
+function run(c: G, n: Part, v: View, x: number, w: number, top: number, low: number) {
+  const p = S.part(n); if (!p) return;
+  const h = (p.h * w) / p.w, y0 = Math.max(top, v.y - 50), y1 = Math.min(low, v.y + v.h + 50);
+  if (y1 <= y0) return;
+  for (let y = top + Math.floor((y0 - top) / h) * h; y < y1; y += h) {
+    const a = Math.max(y, top), b = Math.min(y + h, low), k = p.c.height / h;
+    c.drawImage(p.c, 0, (a - y) * k, p.c.width, (b - a) * k, x, a, w, b - a + 0.6);
+  }
+}
+/** a strip that goes on along the ground */
+function strip(c: G, n: Part, v: View, x: number, w: number, y: number, flip = false) {
+  const p = S.part(n); if (!p) return;
+  for (let a = x; a < x + w; a += p.w) {
+    const b = Math.min(p.w, x + w - a); if (a + b < v.x - 50 || a > v.x + v.w + 50) continue;
+    const s = (b / p.w) * p.c.width;
+    if (flip) { c.save(); c.translate(0, y); c.scale(1, -1); c.drawImage(p.c, 0, 0, s, p.c.height, a, p.y, b + 0.5, p.h); c.restore(); } else c.drawImage(p.c, 0, 0, s, p.c.height, a, y + p.y, b + 0.5, p.h);
+  }
+}
+/** a bank of cloud across the whole picture, its foot run out into `near` */
+function bank(c: G, v: View, n: Part, x0: number, y: number, near: string) {
+  const p = S.part(n); if (!p) return;
+  const at = y + p.h * 0.72;
+  for (let x = v.x - 40 - mod(v.x - 40 - x0, p.w); x < v.x + v.w + 40; x += p.w) c.drawImage(p.c, x, y, p.w + 1, p.h);
+  if (at > v.y + v.h + 40) return;
+  const g = c.createLinearGradient(0, at, 0, y + p.h); g.addColorStop(0, `rgba(${near}, 0)`); g.addColorStop(1, `rgb(${near})`); c.fillStyle = g; c.fillRect(v.x - 40, at, v.w + 80, v.y + v.h + 80 - at);
+}
+/** behind everything. `ground`: where the forest's floor is, so that the wood sinks away as he climbs */
+export function sky(c: G, v: View, t: number, side: Side, ground: number) {
+  if (side === 'dream') {
+    const g = c.createLinearGradient(0, v.y, 0, v.y + v.h); g.addColorStop(0, '#5c4aa0'); g.addColorStop(1, '#b08ed6'); c.fillStyle = g; c.fillRect(v.x - 40, v.y - 40, v.w + 80, v.h + 80);
+    for (let k = 0; k < 8; k++) S.put(c, 'star', v.x + mod(k * 0.37 * v.w + 90 - v.x * 0.1 + t * 3, v.w + 120) - 60, v.y + mod(50 + k * 137 + k * k * 29 - v.y * 0.08, v.h * 0.62), false, 0.42 + 0.2 * (k % 3) + 0.05 * Math.sin(t * 0.9 + k * 1.7), 0.66 + 0.24 * Math.sin(t * 0.7 + k * 2.1));
+    bank(c, v, 'cloud0', v.x * 0.84 + 300 - t * 4, v.y + v.h * 0.55, '176, 152, 226');
+    bank(c, v, 'cloud1', v.x * 0.72 - 900 + t * 5, v.y + v.h * 0.68, '208, 190, 244');
+    return;
+  }
+  const f = pic(FAR), m = pic(MID); if (!f || !m) return;
+  const k = Math.max((v.h * 1.06) / f.height, 0.55), w = f.width * k; for (let x = v.x - 40 - mod(v.x * 0.08 + w * 0.2, w); x < v.x + v.w + 40; x += w) c.drawImage(f, x, v.y - 20, w + 1, f.height * k);
+  // (the wood in between sinks away as he climbs)
+  const j = Math.min(0.62, (v.h * 0.85) / m.height), mw = m.width * j, mh = m.height * j, y = v.y + v.h - mh + 30 + Math.max(0, ground - v.y - v.h) * 0.16;
+  if (y < v.y + v.h) for (let x = v.x - 40 - mod(v.x * 0.2, mw); x < v.x + v.w + 40; x += mw) c.drawImage(m, 0, 4, m.width, m.height - 4, x, y, mw + 1, mh);
+}
+/** the tree, behind; asleep it goes down into a cloud */
+export function tree(c: G, v: View, q: readonly [number, number, number, number], side: Side) {
+  if (q[0] < v.x + v.w + 40 && q[0] + q[2] > v.x - 40) run(c, side === 'dream' ? 'treeD' : 'treeA', v, q[0], q[2], q[1], q[1] + q[3]);
+}
+export const cloudBefore = (c: G, v: View, t: number) => bank(c, v, 'cloud2', v.x * 0.5 + 500 - t * 7, v.y + v.h * 0.79, '250, 236, 255');
+
+/** how far down each thick piece's sides are seen: a neighbour as high as it, or higher, hides one */
+const sides = new WeakMap<Bough, readonly [number, number]>();
+function seenSides(q: Bough, all: readonly Bough[]): readonly [number, number] {
+  let s = sides.get(q); if (s) return s;
+  const low = q[1] + q[3]!, by = (x: number, right: boolean) => { let y = low; for (const o of all) if (o !== q && o[3] !== undefined && Math.abs((right ? o[0] : o[0] + o[2]) - x) < 4 && o[1] < y && o[1] + o[3] > q[1] + 40) y = Math.max(q[1], o[1]); return y; };
+  sides.set(q, (s = [by(q[0], false), by(q[0] + q[2], true)])); return s;
+}
+function wood(c: G, v: View, xa: number, xb: number, ya: number, yb: number, dark: CanvasGradient) {
+  const p = S.part('wall'), x0 = Math.max(xa, v.x - 40), x1 = Math.min(xb, v.x + v.w + 40), y0 = Math.max(ya, v.y - 40), y1 = Math.min(yb, v.y + v.h + 40); if (!p || x1 <= x0 || y1 <= y0) return;
+  const k = p.c.width / p.w;
+  for (let ty = Math.floor(y0 / p.h) * p.h; ty < y1; ty += p.h) for (let tx = Math.floor(x0 / p.w) * p.w; tx < x1; tx += p.w) {
+    const u0 = Math.max(tx, x0), u1 = Math.min(tx + p.w, x1), w0 = Math.max(ty, y0), w1 = Math.min(ty + p.h, y1);
+    c.drawImage(p.c, (u0 - tx) * k, (w0 - ty) * k, (u1 - u0) * k, (w1 - w0) * k, u0, w0, u1 - u0 + 0.5, w1 - w0 + 0.5);
+  }
+  c.fillStyle = dark; c.fillRect(x0, y0, x1 - x0, y1 - y0);
+}
+/** the edge of the other world as it grows: light, and no line drawn with a compass */
+export function rim(c: G, x: number, y: number, r: number) {
+  const n = Math.min(34, r * 0.6), g = c.createRadialGradient(x, y, r - n, x, y, r + n); for (const [k, a] of [[0, 0], [0.3, 0.1], [0.44, 0.42], [0.5, 0.95], [0.56, 0.42], [0.7, 0.1], [1, 0]] as const) g.addColorStop(k, `rgba(255, 240, 206, ${a})`);
+  c.strokeStyle = g; c.lineWidth = 2 * n; c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.stroke();
+}
+/** whatever is thick: a stump, a trunk, or an old giant, its moon side lit and the rest gone into the dark */
+export function thick(c: G, v: View, q: Bough, all: readonly Bough[], side: Side) {
+  const [x, y, w] = q, h = q[3]!, low = y + h, D = side === 'dream';
+  if (w <= 330) run(c, D ? 'stumpD' : 'stumpA', v, x - 4, w + 8, y, low);
+  else {
+    const [l, r] = seenSides(q, all), g = c.createLinearGradient(0, y, 0, y + 420); g.addColorStop(0, 'rgba(5, 9, 26, 0.12)'); g.addColorStop(1, 'rgba(5, 9, 26, 0.84)');
+    // (where a side is seen its painted edge stands out a little past the wood; below that the wood goes to the end)
+    wood(c, v, x + (l > y ? 10 : 0), x + w - (r > y ? 10 : 0), y, low, g); if (l > y && l < low) wood(c, v, x, x + 10, l, low, g); if (r > y && r < low) wood(c, v, x + w - 10, x + w, r, low, g);
+    if (l > y) run(c, 'left', v, x - 4, 158, y, l);
+    if (r > y) run(c, 'right', v, x + w - 154, 158, y, r);
+    // (down where a neighbour begins to hide it, it goes into the dark, and is not cut off)
+    for (const [e, x0] of [[l, x], [r, x + w - 156]] as const) if (e > y + 40 && e < low) { const f = c.createLinearGradient(0, e - 170, 0, e); f.addColorStop(0, 'rgba(8, 13, 34, 0)'); f.addColorStop(1, 'rgba(8, 13, 34, 0.94)'); c.fillStyle = f; c.fillRect(x0, Math.max(y, e - 170), 156, Math.min(170, e - y)); }
+  }
+  strip(c, D ? 'mossD' : 'mossA', v, x - 4, w + 8, y);
+  if (low < v.y + v.h + 40) { const g = c.createLinearGradient(0, low - 130, 0, low), n = D ? '60, 44, 120' : '4, 7, 22'; g.addColorStop(0, `rgba(${n}, 0)`); g.addColorStop(1, `rgba(${n}, ${D ? 0.5 : 0.75})`); c.fillStyle = g; c.fillRect(x + 1, low - 130, w - 2, 130); strip(c, D ? 'mossD' : 'mossA', v, x - 4, w + 8, low - 12, true); }
+}
+function slices(c: G, n: Part, x: number, y: number, w: number) {
+  const p = S.part(n); if (!p) return;
+  const E = 0.24, W = w + 18, X = x - 9, e = Math.min(p.w * E, W * 0.46), sw = p.c.width, sh = p.c.height;
+  c.drawImage(p.c, 0, 0, sw * E, sh, X, y + p.y, e, p.h); 
+  // (its middle as often as it takes: a long bough is a longer bough, and not one pulled long)
+  const mid = W - 2 * e, n1 = Math.max(1, Math.round(mid / (p.w * (1 - 2 * E)))), step = mid / n1; for (let k = 0; k < n1; k++) c.drawImage(p.c, sw * E, 0, sw * (1 - 2 * E), sh, X + e + k * step - 0.3, y + p.y, step + 0.6, p.h);
+  c.drawImage(p.c, sw * (1 - E), 0, sw * E, sh, X + W - e, y + p.y, e, p.h);
+}
+/** a bough, and its shade on the tree behind it */
+export function bough(c: G, q: Bough, trees: ReadonlyArray<readonly [number, number, number, number]>, side: Side) {
+  const D = side === 'dream', s = S.part(D ? 'shadeD' : 'shadeA');
+  if (s) for (const o of trees) { const a = Math.max(q[0] - 30, o[0]), b = Math.min(q[0] + q[2] + 30, o[0] + o[2]); if (b > a && q[1] > o[1] && q[1] < o[1] + o[3]) { const k = s.c.width / (q[2] + 60); c.drawImage(s.c, (a - q[0] + 30) * k, 0, (b - a) * k, s.c.height, a, q[1] + 10, b - a, 84); } }
+  slices(c, D ? 'boughD' : 'boughA', q[0], q[1], q[2]);
+}
+/** NOT YET: the next one of the other side that he can reach, a breath of it, its own painted outline */
+export function faint(c: G, q: Bough, seenFrom: Side, a: number) { const was = c.globalAlpha; c.globalAlpha = was * a; slices(c, seenFrom === 'awake' ? 'faintA' : 'faintD', q[0], q[1], q[2]); c.globalAlpha = was; }
+
+/** its stem: dusky violet, or pale lilac: not green, or somebody climbs it */
+export function stem(c: G, x: number, y: number, bx: number, side: Side) {
+  const D = side === 'dream', top = y - 300, line = (w: number, rgb: string) => { const g = c.createLinearGradient(0, top, 0, y - 60); g.addColorStop(0, `rgba(${rgb}, 0)`); g.addColorStop(1, `rgb(${rgb})`); c.strokeStyle = g; c.lineWidth = w; c.lineCap = 'round'; c.beginPath(); c.moveTo(x + 6, top); c.bezierCurveTo(x + 12, y - 210, x - 6, y - 100, bx, y - 18); c.stroke(); };
+  line(9, D ? '120, 100, 176' : '34, 26, 62'); line(4.5, D ? '214, 200, 246' : '116, 92, 156');
+}
+/** `o`: how wide it stands, 0 a bud; `big`: he hangs in it */
+export function flower(c: G, x: number, y: number, o: number, big: boolean, warm: number, t: number) {
+  S.put(c, warm > 0 ? 'warm' : 'halo', x, y + (big ? 60 : 14), false, big ? 1.5 + 0.5 * warm : 0.62 + 0.05 * Math.sin(t * 1.7), big ? 1 : 0.75);
+  if (o <= 0.02) { S.put(c, 'bud', x, y, false, 1); return; }
+  c.save(); c.translate(x, y - 40); c.scale(0.36 + 0.64 * o, 0.7 + 0.3 * o); S.put(c, 'open', 0, 40, false, 1); c.restore();
+}
+export const mango = (c: G, x: number, y: number, side: Side, n: number, t: number) => {
+  c.lineWidth = 4.5; c.lineCap = 'round'; c.strokeStyle = side === 'dream' ? 'rgba(214, 200, 246, 0.9)' : 'rgba(150, 126, 176, 0.4)'; c.beginPath(); c.moveTo(x, y - 190); c.quadraticCurveTo(x + 16, y - 90, x + 2, y - 30); c.stroke();
+  S.put(c, side === 'dream' ? 'mango' : 'mangoA', x + n * 3, y + (side === 'dream' ? 2 * Math.sin(t * 1.4) : 0), false, 0.9);
+};
+export const gate = (c: G, x: number, y: number, a: number) => S.put(c, 'gate', x, y, false, 1, a);
+/** who lives on the old giant beside the tree: somebody asleep in a knothole, and a line of small pale flowers. Never in the way */
+export function nook(c: G, x: number, y: number, t: number) {
+  S.put(c, 'knot', x, y);
+  c.lineCap = 'round'; c.strokeStyle = 'rgba(178, 196, 236, 0.8)'; c.lineWidth = 3; const b = 1.5 * Math.sin(t * 0.8); c.beginPath(); c.arc(x + 1, y - 9 + b, 11, 0.25, Math.PI - 0.25); c.stroke();
+  c.lineWidth = 2; for (const d of [-0.55, 0, 0.55]) { const a = Math.PI / 2 + d; c.beginPath(); c.moveTo(x + 1 + Math.cos(a) * 12, y - 9 + b + Math.sin(a) * 12); c.lineTo(x + 1 + Math.cos(a) * 16, y - 9 + b + Math.sin(a) * 16); c.stroke(); }
+  for (const [k, [dx, dy]] of ([[-46, 92], [-20, 104], [8, 98], [34, 110], [62, 104], [84, 116]] as const).entries()) S.put(c, 'pale', x + dx, y + dy, k % 2 === 1, 0.8 + 0.12 * (k % 3));
+}
+
+export interface TapirLook { x: number; y: number; face: 1 | -1; /** in which world */ side: Side; t: number; /** curled up so far; and rolled so far (0 to 1); which way it lies after */ curl: number; roll: number; next: 1 | -1; poked: number; warn: number; peeps: boolean; does: 'swims' | 'nose-up' | 'eats' | 'licks' }
+export function tapir(c: G, q: TapirLook) {
+  c.save(); c.translate(q.x, q.y);
+  const L = q.face < 0;
+  if (q.side === 'dream') { c.translate(0, 7 * Math.sin(q.t * 3)); S.put(c, q.does === 'swims' ? (`swims-${1 + (Math.floor(q.t * 5) % 4)}` as Part) : q.does, 0, 0, L); c.restore(); return; }
+  if (q.curl > 0.7 || q.roll > 0) {
+    // (the ball turns, and its light stays where the moon is. Half way its face is under it: there it is turned round, if it is to lie the other way)
+    const same = q.next === q.face, u = q.roll, late = !same && u > 0.5, a = (same ? u * 360 : late ? -132 * (1 - u) : 132 * u) * (Math.PI / 180) * q.face, k = 1 - 0.05 * Math.max(0, 1 - Math.min(u, 1 - u) * 8);
+    c.translate(0, -TAPIR.ball * k); c.scale(1 / k, k); c.save(); c.rotate(a); S.put(c, 'ball', 0, 0, late ? !L : L); c.restore(); S.put(c, 'ball-light', 0, 0); c.restore(); return;
+  }
+  if (q.curl > 0.3) { S.put(c, 'curling', 0, 0, L); c.restore(); return; }
+  const s = q.poked < 0.5 ? 1 - 0.06 * Math.sin(q.poked * 25) : 1 + 0.012 * Math.sin(q.t * 1.6);
+  if (q.warn) c.rotate(0.03 * q.warn * Math.sin(q.t * 38)); c.scale(1, s); S.put(c, q.peeps ? 'one-eye' : 'asleep', 0, 0, L); c.restore();
+}

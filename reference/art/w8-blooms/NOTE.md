@@ -15,3 +15,6 @@
 
 Not shown, not known: how the turn from awake to asleep looks in paint; the frame time; a phone.
 To make it again: `python3 still.py <repo> <level82Layout's row as json> <folder of ART-W6's cut/> <out>`.
+
+## In the toy (12-25)
+`pack.py` cuts and colours all of it once: `src/assets/w8/blooms.webp` (2048 x 3932, 0.5 MB) and `blooms.json`; `src/game/pictures/dreamArt.ts` puts it down; the night is World 8's own two backdrops. New beside the still: the way out (World 8's gate), the fruit (our mango), who sleeps in the knothole (World 8's hollow, its eye drawn by script), all twelve pictures of the tapir. The turn: `reference/qa-reports/DIRECT-82/the-turn-*.jpg`, `waking-sideways.jpg` (`tools/testlink/dreamturn.mjs`).

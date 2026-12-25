@@ -24,6 +24,9 @@ export interface DreamRow {
   blooms: readonly Bloom[];
   /** (8-10's round two, DIRECT-65) awake, nothing is drawn of the boughs that are only in the dream */
   bare?: true;
+  /** in paint (pictures/dreamArt.ts), not in gray; and where somebody small lives in the wood beside the way (x, y) */
+  painted?: true;
+  nooks?: ReadonlyArray<readonly [number, number]>;
   /** he begins hanging on this bloom, no thumb needed */
   opens?: number;
   tapir?: { x: number; floor: number };
