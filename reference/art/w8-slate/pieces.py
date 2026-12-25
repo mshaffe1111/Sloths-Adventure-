@@ -50,16 +50,20 @@ def leaves(n):
     """a sprig of the kit's thin bough, without the bough"""
     x, y, w, h = {'a': (1179, 616, 72, 50), 'b': (1311, 616, 90, 52), 'c': (903, 762, 92, 52), 'd': (1255, 756, 60, 42)}[n]; i = KIT.crop((x, y, x + w, y + h)); a = np.asarray(i).astype(np.float32); f = np.linspace(0, 1, h)[:, None]; a[..., 3] *= np.clip((1 - f) * 9, 0, 1) if n in 'ab' else np.clip(f * 9, 0, 1); return Image.fromarray(a.round().astype(np.uint8))
 def burrow():
-    p = Pic(224, 210, -16, 200); L, R_ = wob(1.), wob(4.); arch = lambda x: 62 + 14 * math.sin(math.pi * min(1, max(0, x / 192))) ** .7
-    full = p.area([(L(y) if y < 184 else 0, y) for y in range(-2, 191, 8)] + [(0, 190), (192, 190)] + [(192 + R_(y) if y < 184 else 192, y) for y in range(188, -3, -8)], .4, False); low = p.area([(-14, -2), (-14, arch(0)), *[(x, arch(x)) for x in range(0, 193, 8)], (206, arch(192)), (206, -2)], .4, False)
+    p = Pic(224, 210, -16, 200); L0, R0 = wob(1., 1.9), wob(4., 1.9); L, R_ = (lambda y: L0(y) - 7 * math.exp(-((y - 128) / 26) ** 2) + 5 * math.exp(-((y - 172) / 12) ** 2)), (lambda y: R0(y) + 8 * math.exp(-((y - 112) / 24) ** 2) - 5 * math.exp(-((y - 166) / 12) ** 2)); arch = lambda x: 62 + 14 * math.sin(math.pi * min(1, max(0, x / 192))) ** .7
+    full = p.area([(L(y) if y < 184 else 0, y) for y in range(-4, 191, 8)] + [(0, 190), (192, 190)] + [(192 + R_(y) if y < 184 else 192, y) for y in range(188, -5, -8)] + [(192, -4)], .4, False); low = p.area([(-14, -2), (-14, arch(0)), *[(x, arch(x)) for x in range(0, 193, 8)], (206, arch(192)), (206, -2)], .4, False)
     ends = np.clip(1 - np.minimum(p.x, 192 - p.x) / 46, 0, 1); hole(p, full * low, [([(x, -4), (x + 3 * math.sin(x), 34), (x - 2, 84)], 3) for x in (26, 49, 78, 104, 131, 158, 174)], glow=ends * .8 + .15 * np.clip(1 - p.y / 30, 0, 1))
     wood = full * (1 - low); c = p.bark(1.55, 30, 40); c = c * np.clip(1.06 - .34 * np.clip((110 - p.y) / 60, 0, 1), 0, 2)[..., None]; p.put(c, wood); edges(p, wood)
     # the flat top he stands on: the cut wood, a pale line; its edge is the edge
-    top = np.clip((p.y - 183.5) * K, 0, 1) * wood; p.on(np.array((158, 167, 189)) * (1 + .05 * np.sin(p.x * .9))[..., None], top * .9); p.on(INK, p.line([(0, 183), (60, 182), (130, 183.5), (192, 183)], 1.2) * wood * .8); p.on(INK, np.clip(1.2 - np.abs(p.y - 189.6), 0, 1) * wood)
+    top = np.clip((p.y - 183.5) * K, 0, 1) * wood; p.on(np.array((158, 167, 189)) * (1 + .05 * nd.gaussian_filter(rng.standard_normal((p.H, p.W)), (.5, 7)) * 4)[..., None], top * .9); p.on(INK, p.line([(0, 183), (60, 182), (130, 183.5), (192, 183)], 1.2) * wood * .8); p.on(INK, np.clip(1.2 - np.abs(p.y - 189.6), 0, 1) * wood)
     p.on(INK, nd.gaussian_filter(np.clip(1 - np.abs(p.y - (62 + 14 * np.clip(np.sin(np.pi * np.clip(p.x / 192, 0, 1)), 0, 1) ** .7) - 5) / 9, 0, 1), 3) * wood * .5); p.moss([(x, arch(x) + 4) for x in np.arange(-2, 195, 1.7)], 12, 5)
     for x, l in ((14, 20), (22, 13), (171, 15), (181, 24)): p.put(INK * 1.3, p.line([(x, arch(x) + 2), (x + 2, arch(x) - l * .5), (x - 1, arch(x) - l)], 1.8))
     for x in (5, 188): p.moss([(x + rng.normal(0, 5), 3) for _ in range(12)], 9, 3)
-    p.save('burrow')
+    # an old stump, not a box: a knot, a cut branch, sprigs and shelves of fungus on its sides
+    for x, y, rx, ry in ((58, 132, 13, 17), (143, 146, 8, 10)):
+        for q, c in ((1., (46, 52, 74)), (.72, (92, 101, 128)), (.44, (40, 46, 66))): p.on(c, p.area([(x + rx * q * math.cos(t) + .3 * math.sin(2 * t), y + ry * q * math.sin(t)) for t in np.linspace(0, 6.28, 16, endpoint=False)], .8) * wood * .85)
+    for x, y, w, sd in ((190, 104, 26, 1), (194, 91, 18, 1), (-3, 142, 22, -1)): f = p.area([(x - w * .5, y), (x, y + 6), (x + w * .5, y + 1), (x + w * .42, y - 4), (x, y - 5), (x - w * .42, y - 4)], .4); p.put(np.array((104, 114, 140)) * (1 + .5 * np.clip((p.y - y) / 6, -1, 1))[..., None], f); edges(p, f, 1.6)
+    p.paste(leaves('d'), -4, 116, 26, -60); p.paste(leaves('c'), 199, 128, 34, 62); p.save('burrow')
 def door():
     p = Pic(240, 190, -92, 180); s = Image.open(root + '/src/assets/w1to4art/w1-cut.webp').convert('RGBA').crop((416, 0, 731, 288)); sys.argv = ['x', root, out]
     a = np.asarray(s).astype(np.float32); l = a[..., :3] @ np.array((.34, .48, .18)); X = (0, 14, 34, 62, 96, 134, 176, 216, 255); R = np.array([(12, 14, 25), (19, 22, 38), (34, 39, 60), (54, 61, 86), (82, 91, 119), (118, 128, 154), (162, 171, 190), (204, 210, 218), (240, 241, 238.)]); s = Image.fromarray(np.dstack([np.stack([np.interp(l * .98, X, R[:, i]) for i in range(3)], -1), a[..., 3]]).clip(0, 255).astype(np.uint8)); wide = 214; hi = wide * 288 / 315; p.paste(s, 28, hi / 2 - 33, wide)
@@ -83,7 +87,7 @@ def dip():
     p = Pic(152, 24, -12, 4); m = p.area([(0, 1), *[(64 - 64 * math.cos(t), -13 * math.sin(t)) for t in np.linspace(0, math.pi, 24)], (128, 1)], .5, False); p.put(np.array((28, 32, 50.)) * np.interp(-p.y, (0, 13), (.8, 1.5))[..., None], m); e = nd.distance_transform_edt(m > .5) / K; p.on(INK, np.clip(1.8 - e, 0, 1) * (p.y < -1) * m); p.on(PALE, np.clip(1 - np.abs(p.y + 10.5) / 2, 0, 1) * np.clip(1 - np.abs(p.x - 64) / 36, 0, 1) * .25 * m); p.save('dip')
     g = Pic(152, 50, -12, 34)
     for n, col, lo in ((150, (40, 46, 68), 24), (120, (66, 74, 101), 22), (70, (104, 114, 142), 17)):
-        x = rng.uniform(-3, 131, n); t = g.tufts([(a, -13 * math.sin(math.pi * min(1, max(0, a / 128))) - 2) for a in x], lo + 13, 4.6, False, .30); t = t * np.clip((g.y + 18) / 3, 0, 1); g.put(INK, np.clip(nd.gaussian_filter(t, 1.3) * 1.6, 0, 1) * .75); g.put(np.array(col) * (.82 + .5 * np.clip(g.y / 26, 0, 1))[..., None], t)
+        x = rng.uniform(-3, 131, n); t = g.tufts([(a, -13 * math.sin(math.pi * min(1, max(0, a / 128))) - 2) for a in x], lo + 13, 4.6, False, .30); t = t * np.clip((g.y + 18) / 3, 0, 1); g.put(INK, np.clip(nd.gaussian_filter(t, 1.3) * 1.6, 0, 1) * .75); g.put(np.array(col) * (.55 + .80 * np.clip((g.y + 12) / 34, 0, 1))[..., None], t)
     for a, b in ((22, 15), (83, 19), (112, 12)): [g.put((196, 203, 214), g.area([(a + 3.4 * math.cos(q + t), b + 3.4 * math.sin(q + t)) for t in ()] or [(a + 2.6 * math.cos(q) + 1.9 * math.cos(t), b + 2.6 * math.sin(q) + 1.9 * math.sin(t)) for t in np.linspace(0, 6.28, 9, endpoint=False)], .4)) for q in np.linspace(0, 6.28, 5, endpoint=False)]
     g.save('dip-grass')
 def quiet():
@@ -96,7 +100,8 @@ def quiet():
     for (i, n, wd, fl) in ((20, 'b', 46, False), (37, 'a', 34, False), (58, 'b', 50, True), (70, 'a', 36, True)): x, y = o_[i]; p.paste(leaves(n), x, y + 13, wd, (45 - i) * .9, fl)
     for x, s in ((-6, -1), (W + 6, 1)): q = p.area([(x - s * 22, 60), (x - s * 4, 34), (x + s * 14, 12), (x + s * 28, -5), (x - s * 24, -5)], .4, True); p.put(p.bark(1.6, 60, 90) * .84, q); edges(p, q)
     p.o[..., 3:] *= np.clip((p.y + 5) / 5, 0, 1)[..., None]; p.save('quiet')
+GATE = lambda a: (lambda m: nd.gaussian_filter(m, 1.2))((lambda y, x: ((x > 647) & (x < 820) & (y > 137) & (y < 566)).astype(np.float32))(*np.mgrid[0:a.shape[0], 0:a.shape[1]]))
 def gate():
     """World 8's own big door in the same slate; only the light in it keeps its colour, a little warmer"""
-    a = np.asarray(Image.open(root + '/src/assets/props/gates/w8.webp').convert('RGBA')).astype(np.float32); c = a[..., :3]; X = (0, 14, 34, 62, 96, 134, 176, 216, 255); R = np.array([(12, 14, 25), (19, 22, 38), (34, 39, 60), (54, 61, 86), (82, 91, 119), (118, 128, 154), (162, 171, 190), (204, 210, 218), (240, 241, 238.)]); l = np.clip(c @ np.array((.36, .46, .18), np.float32), 0, 255); g = np.stack([np.interp(l, X, R[:, i]) for i in range(3)], -1); k = GATE(a)[..., None]; warm = np.clip(c * np.array((1.06, 1.0, .88)) + np.array((6, 3, 0)), 0, 255); o = np.dstack([g * (1 - k) + warm * k, a[..., 3]]); Image.fromarray(o.round().clip(0, 255).astype(np.uint8)).save(out + '/gate.webp', quality=90, method=6); print('gate', a.shape)
-if __name__ == '__main__': burrow(); door(); bed(); dip(); quiet()
+    a = np.asarray(Image.open(root + '/src/assets/props/gates/w8.webp').convert('RGBA')).astype(np.float32); c = a[..., :3]; X = (0, 14, 34, 62, 96, 134, 176, 216, 255); R = np.array([(12, 14, 25), (19, 22, 38), (34, 39, 60), (54, 61, 86), (82, 91, 119), (118, 128, 154), (162, 171, 190), (204, 210, 218), (240, 241, 238.)]); l = np.clip(c @ np.array((.36, .46, .18), np.float32), 0, 255); g = np.stack([np.interp(l, X, R[:, i]) for i in range(3)], -1); k = GATE(a)[..., None]; warm = np.clip(255 * (c / 255) ** .86 * np.array((1.05, 1.0, .87)), 0, 255); o = np.dstack([g * (1 - k) + warm * k, a[..., 3]]); Image.fromarray(o.round().clip(0, 255).astype(np.uint8)).save(out + '/gate.webp', quality=90, method=6); print('gate', a.shape)
+if __name__ == '__main__': burrow(); door(); bed(); dip(); quiet(); gate()
