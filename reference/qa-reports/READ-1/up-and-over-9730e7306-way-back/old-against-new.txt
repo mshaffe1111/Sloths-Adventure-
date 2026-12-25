@@ -1,0 +1,52 @@
+right half: flick with its own curl 10-55, lifts in 0-130 ms | one jump                       old 100.0% new 100.0%  lost 0 won 1
+right half: flick with its own curl 10-55, lifts in 0-130 ms | he never moves                 old  86.3% new  99.2%  lost 1 won 259
+right half: flick with its own curl 10-55, lifts in 0-130 ms | no kick, punch, duck           old 100.0% new 100.0%  lost 0 won 0
+right half: flick, curl 10-55, stays resting 0.3-0.9 s     | one jump                       old 100.0% new 100.0%  lost 0 won 0
+right half: flick, curl 10-55, stays resting 0.3-0.9 s     | he never moves                 old  91.3% new  52.6%  lost 836 won 62
+right half: flick straight, back DOWN 40-90 in .1-.4 s, rests | one jump                       old  93.2% new 100.0%  lost 0 won 137
+right half: flick straight, back DOWN 40-90 in .1-.4 s, rests | no duck                        old  99.8% new  99.8%  lost 2 won 0
+right half: flick straight, back DOWN 40-90 in .1-.4 s, rests | he never moves                 old  99.0% new 100.0%  lost 0 won 21
+right half: three flicks, never lifted                     | 3 jumps                        old   0.0% new 100.0%  lost 0 won 2000
+right half: three flicks, never lifted                     | 2 or more                      old   0.0% new 100.0%  lost 0 won 2000
+right half: three flicks, never lifted                     | no duck                        old 100.0% new 100.0%  lost 0 won 0
+runs right, flicks, arc home 15-55, stays and runs on      | one jump                       old 100.0% new 100.0%  lost 0 won 0
+runs right, flicks, arc home 15-55, stays and runs on      | runs right all through         old 100.0% new 100.0%  lost 0 won 0
+runs right, flicks, arc home 15-55, stays and runs on      | never turns left               old 100.0% new 100.0%  lost 0 won 0
+runs right, flicks, arc home AND back down (a hook)        | one jump                       old 100.0% new 100.0%  lost 0 won 0
+runs right, flicks, arc home AND back down (a hook)        | runs right all through         old  29.9% new  29.9%  lost 0 won 0
+runs right, flicks, arc home AND back down (a hook)        | never turns left               old 100.0% new 100.0%  lost 0 won 0
+runs right, flicks, arc home AND back down (a hook)        | no duck                        old 100.0% new 100.0%  lost 0 won 0
+air right half: flick with its own curl 10-55, lifts in 0-130 ms | one jump                       old 100.0% new 100.0%  lost 0 won 0
+air right half: flick with its own curl 10-55, lifts in 0-130 ms | he never moves                 old  86.4% new  99.1%  lost 1 won 255
+air right half: flick with its own curl 10-55, lifts in 0-130 ms | no kick, punch, duck           old 100.0% new 100.0%  lost 0 won 0
+air right half: flick, curl 10-55, stays resting 0.3-0.9 s | one jump                       old 100.0% new 100.0%  lost 0 won 0
+air right half: flick, curl 10-55, stays resting 0.3-0.9 s | he never moves                 old  88.7% new  53.8%  lost 788 won 89
+air right half: flick straight, back DOWN 40-90 in .1-.4 s, rests | one jump                       old  92.7% new 100.0%  lost 0 won 146
+air right half: flick straight, back DOWN 40-90 in .1-.4 s, rests | no duck                        old 100.0% new  99.8%  lost 2 won 0
+air right half: flick straight, back DOWN 40-90 in .1-.4 s, rests | he never moves                 old  98.2% new 100.0%  lost 0 won 37
+air right half: three flicks, never lifted                 | 3 jumps                        old   0.0% new 100.0%  lost 0 won 2000
+air right half: three flicks, never lifted                 | 2 or more                      old   0.0% new 100.0%  lost 0 won 2000
+air right half: three flicks, never lifted                 | no duck                        old 100.0% new 100.0%  lost 0 won 0
+air runs right, flicks, arc home 15-55, stays and runs on  | one jump                       old 100.0% new 100.0%  lost 0 won 0
+air runs right, flicks, arc home 15-55, stays and runs on  | runs right all through         old 100.0% new 100.0%  lost 0 won 0
+air runs right, flicks, arc home 15-55, stays and runs on  | never turns left               old 100.0% new 100.0%  lost 0 won 0
+air runs right, flicks, arc home AND back down (a hook)    | one jump                       old 100.0% new 100.0%  lost 0 won 0
+air runs right, flicks, arc home AND back down (a hook)    | runs right all through         old  29.1% new  29.1%  lost 0 won 0
+air runs right, flicks, arc home AND back down (a hook)    | never turns left               old 100.0% new 100.0%  lost 0 won 0
+air runs right, flicks, arc home AND back down (a hook)    | no duck                        old 100.0% new 100.0%  lost 0 won 0
+kick near: stroke 45-110 sideways, first rising 8-35, lifts | a kick                         old  87.0% new  87.0%  lost 0 won 0
+kick near: stroke 45-110 sideways, first rising 8-35, lifts | no jump                        old  91.1% new  91.1%  lost 0 won 0
+kick near: stroke 45-110 sideways, first rising 8-35, lifts | no run                         old   2.0% new   2.1%  lost 0 won 1
+kick near: the same, hooked up steeply 30-60 first         | a kick                         old  13.2% new   8.9%  lost 84 won 0
+kick near: the same, hooked up steeply 30-60 first         | a jump                         old  86.7% new  90.8%  lost 0 won 84
+kick near: the same, hooked up steeply 30-60 first         | neither                        old   0.2% new   0.2%  lost 0 won 0
+kick near: straight flick up, lifts                        | one jump                       old 100.0% new 100.0%  lost 0 won 0
+kick near: straight flick up, lifts                        | no kick                        old 100.0% new 100.0%  lost 0 won 0
+right flicks and stays; left lands .05-.5 s later, runs; right flicks again | runs right                     old 100.0% new 100.0%  lost 0 won 0
+right flicks and stays; left lands .05-.5 s later, runs; right flicks again | 2 jumps                        old   0.0% new   0.0%  lost 0 won 0
+right flicks and stays; left lands .05-.5 s later, runs; right flicks again | no duck, punch                 old 100.0% new 100.0%  lost 0 won 0
+left runs, lifts; right flicks; left lands again and runs on | runs right                     old 100.0% new 100.0%  lost 0 won 0
+left runs, lifts; right flicks; left lands again and runs on | 1 jump                         old 100.0% new 100.0%  lost 0 won 0
+left runs, lifts; right flicks; left lands again and runs on | never left                     old 100.0% new 100.0%  lost 0 won 0
+right flicks and stays; the left TAPS to punch             | a punch                        old 100.0% new 100.0%  lost 0 won 0
+right flicks and stays; the left TAPS to punch             | 1 jump                         old 100.0% new 100.0%  lost 0 won 0

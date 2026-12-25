@@ -1,0 +1,8 @@
+live  side 1 jump lost: wait 0: 0/432  wait 17: 0/432  wait 34: 0/432  wait 51: 0/432  wait 85: 0/432 | ends: turned 696 stands 840 runs on 624 of 2160
+live  side -1 jump lost: wait 0: 0/432  wait 17: 0/432  wait 34: 0/432  wait 51: 0/432  wait 85: 0/432 | ends: turned 696 stands 840 runs on 624 of 2160
+e23   side 1 jump lost: wait 0: 0/432  wait 17: 0/432  wait 34: 0/432  wait 51: 0/432  wait 85: 0/432 | ends: turned 696 stands 840 runs on 624 of 2160
+e23   side -1 jump lost: wait 0: 0/432  wait 17: 0/432  wait 34: 0/432  wait 51: 0/432  wait 85: 0/432 | ends: turned 696 stands 840 runs on 624 of 2160
+9730  side 1 jump lost: wait 0: 0/432  wait 17: 0/432  wait 34: 0/432  wait 51: 0/432  wait 85: 0/432 | ends: turned 696 stands 840 runs on 624 of 2160
+9730  side -1 jump lost: wait 0: 0/432  wait 17: 0/432  wait 34: 0/432  wait 51: 0/432  wait 85: 0/432 | ends: turned 696 stands 840 runs on 624 of 2160
+ba7   side 1 jump lost: wait 0: 0/432  wait 17: 0/432  wait 34: 0/432  wait 51: 0/432  wait 85: 0/432 | ends: turned 1620 stands 489 runs on 51 of 2160
+ba7   side -1 jump lost: wait 0: 0/432  wait 17: 0/432  wait 34: 0/432  wait 51: 0/432  wait 85: 0/432 | ends: turned 1620 stands 489 runs on 51 of 2160
