@@ -313,6 +313,8 @@ export interface GeneratedStage {
   cracks?: import('./crackTile.ts').CrackLaid[];
   /** the laid great doors (greatDoor.ts; direct/lay.ts Beat.greatDoor, run by pieces/greatDoorPiece.ts) */
   greatDoors?: import('./greatDoor.ts').GreatDoorLaid[];
+  /** sleepwalkers (sleepwalk.ts; ENG-W6HERD) */
+  sleepwalk?: import('./sleepwalk.ts').SleepRow;
   /** two bodies waiting for their heads (twoBodies.ts; direct/lay.ts Beat.twoBodies, run by pieces/twoBodiesPiece.ts), and a toy's stand-in heads */
   twoBodies?: import('./twoBodies.ts').TwoBodiesLaid;
   standInHeads?: import('./pieces/standInHeadsPiece.ts').StandInHead[];
@@ -332,6 +334,8 @@ export interface GeneratedStage {
   swoop?: import('./swoop.ts').SwoopRow;
   /** the tree of night animals (nightTree.ts; direct/lay.ts Beat.nightTree; pieces/nightTreePiece.ts) (ENG-W6LIGHTS) */
   nightTree?: import('./pieces/nightTreePiece.ts').NightTreeLaid;
+  /** grandmother's footsteps (tiptoe.ts; direct/lay.ts Beat.tiptoe; pieces/tiptoePiece.ts) (ENG-W6LIGHTS) */
+  tiptoe?: import('./tiptoe.ts').TipRow;
   loneChairs?: import('./pieces/chairWallPiece.ts').ChairLaid[];
   fallenChairs?: import('./pieces/chairWallPiece.ts').FallenChairLaid[];
   /** the stone sentries (sentryMan.ts; direct/lay.ts Beat.sentries, run by pieces/sentryPiece.ts; ENG-W7SENTRY) */

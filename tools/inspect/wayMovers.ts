@@ -11,7 +11,8 @@ export type Stir = 'deed' | 'watch' | null;
 type Him = { x: number; y: number; vx: number; grounded: boolean };
 type Any = Record<string, never>;
 /** how near a thing must be for him to have to do with it (px); how long before he comes to it a thing on the slide is something to do (s): his eye, and his thumb */
-export const STIRS = { near: 900, slide: 2.2, /** a petal this far to the side of him on it he has to lean over to (m) */ lean: 0.6, /** what he has done counts as done this long (s) */ now: 0.1 } as const;
+export const STIRS = { near: 900, slide: 2.2, /** a petal this far to the side of him on it he has to lean over to (m) */ lean: 0.6, /** what he has done counts as done this long (s) */ now: 0.1, /** an ear so far up has heard him (tiptoe.ts, 0 to 1); a gift is so long on its way and patted down (s) */ hears: 0.05, gift: 2.2 } as const;
+type Doors = { at: number; babe: string; stare: unknown; gifts: readonly number[]; sleepers: ReadonlyArray<{ door: number; ear: number; eye: number }> };
 
 /** by a piece's kind. `dir`: the way his thumb pushes; `on`: the platform he stands on */
 const OF: Record<string, (q: never, p: Him, dir: number, on: number) => Stir> = {
@@ -50,6 +51,20 @@ const OF: Record<string, (q: never, p: Him, dir: number, on: number) => Stir> = 
   // what he did himself comes back to him, or the round he has won gives way to the next
   copyHand: (q: { it: { todo: readonly unknown[] }; fight: { part: string; waves: ReadonlyArray<{ x: number; d: number }> }; said?: { mode: string; knocks: readonly unknown[] } | null }, p) =>
     (q.fight.part === 'three' && q.said?.mode === 'says') || q.fight.waves.some((w) => (p.x - w.x) * w.d > 0 && Math.abs(p.x - w.x) < STIRS.near / 2) ? 'deed' : q.it.todo.length || q.fight.part === 'broken' || q.fight.part === 'after' || (q.fight.part === 'three' && !!q.said?.knocks.length) ? 'watch' : null,
+  // the sleepwalkers (sleepwalk.ts): while somebody walks over him he has to hold still, and whoever lets go drops them: that is the deed, as it is under the giant's sentence; near him they are on their
+  // way to where he has sent them or waits for them. Hanging there with nobody on him, or with one who has gone to sleep on him, is nothing (the lead, 12-25). And
+  // where two rows stand nose to nose on him, holding on is the wrong thing: they try again and again, and whoever is stuck there is not busy (ENG-BOTS2)
+  sleepwalk: (q: { run: { hangs: unknown; over(): ReadonlyArray<{ nap?: boolean }>; walkers: ReadonlyArray<{ x: number; y: number; how: string }>; noses?: number; shuts?: unknown } }, p) =>
+    (q.run.hangs && q.run.over().some((w) => !w.nap) ? (q.run.noses && !q.run.shuts ? 'watch' : 'deed') : q.run.walkers.some((w) => ['walks', 'climbs', 'hops', 'floats'].includes(w.how) && Math.abs(w.x - p.x) < STIRS.near / 2 && Math.abs(w.y - p.y) < 320) ? 'watch' : null),
+  // the night tree (nightTree.ts, tiptoe.ts; ENG-W6LIGHTS). By the three doors, the little one on his back: an ear that has heard him goes up while he moves, and he has to stand before it is all the way up, or
+  // an eye is open on him, or he is looked at: that is the deed, as it is under the basket's ears; what a sleeper gives the little one is on its way. In a tree: all of them are in bed, and the last bed is lit
+  // for him (Dot comes, he lies down). Nobody hears him, everybody strolls far off: nothing
+  nightTree: (q: { doors?: { run: Doors } | null; tree?: { calm: number } }, p) => {
+    const t = q.doors?.run; if (!t) return (q.tree?.calm ?? -1) >= 0 ? 'watch' : null;
+    const own = t.sleepers.filter((s) => s.door === t.at); if (t.babe !== 'back') return null;
+    if (t.stare || own.some((s) => s.eye >= 0 || (s.ear > STIRS.hears && Math.abs(p.vx) > 40))) return 'deed';
+    return t.gifts[t.at] >= 0 && t.gifts[t.at] < STIRS.gift ? 'watch' : null;
+  },
   // a carving, before it begins for him and after it is done
   picture: (q: { run?: unknown }) => (q.run ? 'watch' : null),
 };
@@ -65,7 +80,8 @@ export function stirs(pieces: readonly { kind: string }[], p: Him, dir: number, 
   }
   return out;
 }
-/** the level is over and shows him its last picture by itself: from here on it is no play (7-9: the brow lies level, and he opens his eyes; 7-10: the giant is won) */
-export const closing = (pieces: readonly { kind: string }[]): boolean => pieces.some((q) => (q.kind === 'hall' && !!(q as unknown as { brow?: { run: { done: unknown } } }).brow?.run.done) || (q.kind === 'copyHand' && (q as unknown as { fight?: { part: string } }).fight?.part === 'end'));
+/** the level is over and shows him its last picture by itself: from here on it is no play (7-9: the brow lies level, and he opens his eyes; 7-10: the giant is won; 8-6: he is down on the last bed and gives the leaf away, till he stands at the foot of the wood and walks again) */
+export const closing = (pieces: readonly { kind: string }[]): boolean => pieces.some((q) => (q.kind === 'hall' && !!(q as unknown as { brow?: { run: { done: unknown } } }).brow?.run.done) || (q.kind === 'copyHand' && (q as unknown as { fight?: { part: string } }).fight?.part === 'end') || (q.kind === 'sleepwalk' && (q as unknown as { run: { done: boolean } }).run.done)
+  || (q.kind === 'swoop' && ((s: { part: string; home: number }) => s.part === 'lays' || (s.part === 'flies' && !Number.isNaN(s.home)))(q as never)));
 /** the kinds it knows (for its test) */
 export const KNOWN = Object.keys(OF);

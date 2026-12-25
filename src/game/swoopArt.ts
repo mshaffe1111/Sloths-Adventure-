@@ -3,7 +3,8 @@
  */
 import { bedsOn, crestsOf, SWOOP_ENDS, treetopsOf, type Crest, type SwoopRow, type Treetops } from './swoop.ts';
 import { hemReady, layBehind, layGaps, layHem } from './swoopTops.ts';
-import { farReady, paintWindow, sheStands } from './swoopFar.ts';
+import { farReady, paintWindow } from './swoopFar.ts';
+import { herWings, herWrapped } from './herShade.ts';
 import { glow } from './swoopGlow.ts';
 import { greatReady, paintBed, paintGreat } from './swoopGreat.ts';
 import { paintSleeper, sleepersReady, type Kin } from './swoopSleepers.ts';
@@ -175,19 +176,17 @@ export const BEATS = 2.4;
 /** THE SECOND SHADOW on the leaves at x, `high` px under the one who throws it. ONE WHOLE SHAPE, never bent to the leaves (the lead and W8-PITCH-2, 12-24: bent it read as a crack): two wings,
  *  spread along the slope and tilted with it as a whole while he should hold; folded, a slim dart with its head down the slope when he should let go. Its edge is moonlit, and once in a while
  *  the wings beat, so the eye knows it lives. Where the leaves lie under the picture it lies flat along the picture's foot: it is never out of sight */
-export function drawBigShadow(ctx: CanvasRenderingContext2D, T: Treetops, x: number, high: number, open: number, t: number, v: View, /** in paint: the wood she lies on */ wood?: SwoopRow): void {
-  const R = 95, a = T.at(x - R), b = T.at(x + R), lean = Math.max(-1.05, Math.min(1.05, Math.atan2(b - a, 2 * R))), on = (T.at(x) * 2 + a + b) / 4 + 50 * Math.cos(lean), foot = v.y + v.h - 50, tilt = lean * Math.max(0, 1 - Math.max(0, on - foot) / 90), k = Math.max(0.78, 1 - high / 2200);
-  const q = (t % BEATS) / 0.6, beat = q < 1 ? Math.sin(q * Math.PI) ** 2 : 0, o = 0.2 + 0.8 * open * (1 - 0.45 * beat), shut = 1 - open, down = lean >= 0 ? 1 : -1;
-  if (wood && glint(ctx, wood, x - Math.sin(tilt) * 50, Math.min(on, foot), (c) => { c.rotate(tilt + down * shut * (Math.PI / 2)); c.scale(GLINT.size * k * (0.95 + 0.2 * shut), GLINT.size * k * (0.9 + 0.3 * shut)); wings(c, o); })) return;
+export function drawBigShadow(ctx: CanvasRenderingContext2D, T: Treetops, x: number, high: number, open: number, t: number, v: View, /** in paint: the wood she lies on */ wood?: SwoopRow, /** so much larger, and turned over so far: 1 as ever, -1 on her back (swoopHer.ts) */ how: { size: number; turn: number } = { size: 1, turn: 1 }): void {
+  const R = 95, a = T.at(x - R), b = T.at(x + R), lean = Math.max(-1.05, Math.min(1.05, Math.atan2(b - a, 2 * R))), on = (T.at(x) * 2 + a + b) / 4 + 50 * Math.cos(lean), foot = v.y + v.h - 50, tilt = lean * Math.max(0, 1 - Math.max(0, on - foot) / 90), k = Math.max(0.78, 1 - high / 2200) * how.size;
+  const q = (t % BEATS) / 0.6, beat = q < 1 ? -Math.sin(q * 2 * Math.PI) : 0, shut = 1 - open, down = lean >= 0 ? 1 : -1;
+  if (wood && glint(ctx, wood, x - Math.sin(tilt) * 50, Math.min(on, foot), (c) => { c.rotate(tilt + down * shut * (Math.PI / 2)); c.scale(GLINT.size * k * (0.95 + 0.2 * shut), GLINT.size * k * (0.9 + 0.3 * shut)); c.scale(how.turn, 1); her(c, open, beat); })) return;
   ctx.save();
   // (in on the leaves, not out over the air beside them)
   ctx.translate(x - Math.sin(tilt) * 50, Math.min(on, foot));
-  ctx.rotate(tilt + down * shut * (Math.PI / 2)); ctx.scale(k * (0.95 + 0.2 * shut), k * (0.9 + 0.3 * shut)); ctx.lineJoin = 'round';
-  wings(ctx, o);
-  const g = ctx.globalAlpha;
-  ctx.globalAlpha = g * 0.22; ctx.strokeStyle = '#a9c4de'; ctx.lineWidth = 16; ctx.stroke();
-  ctx.globalAlpha = g * 0.84; ctx.fillStyle = '#020407'; ctx.fill(); ctx.globalAlpha = g * 0.95;
-  ctx.strokeStyle = '#9db6cf'; ctx.lineWidth = 4; ctx.stroke();
+  ctx.rotate(tilt + down * shut * (Math.PI / 2)); ctx.scale(k * (0.95 + 0.2 * shut) * how.turn, k * (0.9 + 0.3 * shut)); ctx.lineJoin = 'round';
+  her(ctx, open, beat);
+  // (a gray sketch: its light edge lies under it, for spread she is three shapes, and a line round each would be seen inside her)
+  const g = ctx.globalAlpha; ctx.globalAlpha = g * 0.3; ctx.strokeStyle = '#a9c4de'; ctx.lineWidth = 16; ctx.stroke(); ctx.globalAlpha = g * 0.9; ctx.fillStyle = '#020407'; ctx.fill();
   ctx.restore();
 }
 /** IT HAS TO BE SEEN TO BE FOLLOWED, on leaves as dark as itself (the lead, 12-24: "the leaves glint in the moonlight round her outline"): round her the wood's own leaves shine out, softly to nothing, and never
@@ -210,31 +209,10 @@ function glint(ctx: CanvasRenderingContext2D, r: SwoopRow, x: number, y: number,
   leaves(); c.globalCompositeOperation = 'source-in'; c.translate(x, y); path(c); c.fillStyle = '#050d20'; c.fill();
   ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = g * GLINT.dark; ctx.drawImage(shine, x - R, y - R, 2 * R, 2 * R); ctx.restore(); return true;
 }
-/** THE BIG ONE IS A BAT (the lead, 12-24; in 8-10 she says so): one half of its outline from between the ears to the tail, spread and folded, x out from its middle, its head up the page */
-const BAT = {
-  // (a small round head, two small points set apart: ART-W6's outline of her, swoopFar.ts sheStands; upright ears on a broad cape would be somebody else)
-  top: -64, ear: [[6.4, -62.6], [16.6, -74], [15.8, -63]], cheek: [14.4, -51], neck: [12.4, -40.4],
-  /** the wing's wrist, its pointed tip, the fingers' ends along the lower edge, the tail */
-  spread: { wrist: [64, -70], tip: [152, -8], fingers: [[106, 24], [66, 32], [30, 38]], tail: [0, 58] },
-  folded: { wrist: [23, -47], tip: [14.6, 69], fingers: [[9.4, 70], [6, 74.6], [3, 78.5]], tail: [0, 76] },
-  /** folded, the skin lies round her: this is how far out it is pulled on its way from wrist to tip */
-  cape: [33, -4],
-} as const;
-/** the outline of the bat: `open` 1 its wings spread, 0.2 and less folded along it */
-function wings(ctx: CanvasRenderingContext2D, open: number): void {
-  const k = Math.max(0, Math.min(1, (open - 0.2) / 0.8)), at = (a: readonly number[], b: readonly number[]): [number, number] => [b[0] + (a[0] - b[0]) * k, b[1] + (a[1] - b[1]) * k], S = BAT.spread, F = BAT.folded;
-  const wrist = at(S.wrist, F.wrist), tip = at(S.tip, F.tip), ends = [...S.fingers.map((q, i) => at(q, F.fingers[i])), at(S.tail, F.tail)];
-  ctx.beginPath();
-  for (const s of [1, -1]) {
-    const to = (x: number, y: number) => ctx.lineTo(s * x, y), bow = (cx: number, cy: number, x: number, y: number) => ctx.quadraticCurveTo(s * cx, cy, s * x, y);
-    ctx.moveTo(0, BAT.top); to(BAT.ear[0][0], BAT.ear[0][1]); to(BAT.ear[1][0], BAT.ear[1][1]); to(BAT.ear[2][0], BAT.ear[2][1]);
-    bow(BAT.cheek[0] + 3, BAT.cheek[1] - 4, BAT.cheek[0], BAT.cheek[1]); bow(BAT.neck[0] + 4, BAT.neck[1] - 2, BAT.neck[0], BAT.neck[1]);
-    bow((BAT.neck[0] + wrist[0]) / 2, (BAT.neck[1] + wrist[1]) / 2 + 9 * k, wrist[0], wrist[1]);
-    { const [bx, by] = at([S.wrist[0] + (S.tip[0] - S.wrist[0]) * 0.55, S.wrist[1] + (S.tip[1] - S.wrist[1]) * 0.12], BAT.cape); bow(bx, by, tip[0], tip[1]); }
-    // (the skin hung between the fingers: scallops)
-    let from = tip; for (const e of ends) { const mx = (from[0] + e[0]) / 2, my = (from[1] + e[1]) / 2; bow(mx + (wrist[0] - mx) * 0.2 * k, my + (wrist[1] - my) * 0.26 * k, e[0], e[1]); from = e; }
-  }
-}
+/** THE BIG ONE IS THE NIGHT-WING MONARCH (the lead, 12-25: one outline of her in all of World 8, herShade.ts; in 8-10 she says so), so much smaller than there: her path round her own middle, her head up; `open` 1 her
+ *  wings out, 0 wrapped in them. Spread it is never stroked: three shapes, and the lines would be seen inside her */
+const HER_SIZE = 0.45;
+function her(c: CanvasRenderingContext2D, open: number, beat = 0): void { c.save(); c.scale(HER_SIZE, HER_SIZE); if (open > 0.06) herWings(c, open, beat); else herWrapped(c); c.restore(); }
 /** a great trunk behind the last bed, the moon full on it: both their shadows fall there */
 export function drawMoonStone(ctx: CanvasRenderingContext2D, x: number, y: number, v: View, flat = false, /** the crown with the bed (in paint: the hollow stands over it), and how it calls him */ c?: Crest, call = 0): void {
   if (c && !flat && greatReady()) { const [a, b] = bedsOn(c).reduce((p, q) => (q[1] - q[0] > p[1] - p[0] ? q : p)); return paintGreat(ctx, c.x + (a + b) / 2, c.y, v, call); }
@@ -249,14 +227,14 @@ export function drawHanging(ctx: CanvasRenderingContext2D, x: number, y: number,
   ctx.save();
   // (gone from up there, and then somebody stands behind him: twice as tall as he is, only a shadow)
   const stands = Number.isNaN(his) ? 0 : k(home, H.till + H.gone * 0.6, 0.7) * (1 - k(home, leaves, 0.5));
-  if (stands > 0) { ctx.save(); ctx.translate(his - 25, y - 82); ctx.scale(1.08, 1.08); sheStands(ctx); ctx.fillStyle = `rgba(12, 18, 26, ${(0.55 * stands).toFixed(3)})`; ctx.fill(); ctx.restore(); }
+  if (stands > 0) { ctx.save(); ctx.translate(his - 25, y - 82); ctx.scale(1.04, 1.04); her(ctx, 0); ctx.fillStyle = `rgba(12, 18, 26, ${(0.55 * stands).toFixed(3)})`; ctx.fill(); ctx.restore(); }
   if (here > 0) {
     // (up the trunk with three beats, its head up; then over, head down, and folded)
     const rise = k(up, 0, H.climbs), over = k(up, H.climbs, H.turns), folds = k(up, H.climbs + H.turns * 0.6, H.up), beat = Math.sin(Math.min(up, H.climbs) * 11) * (1 - over);
     ctx.translate(x, y - 170 - 240 * rise + 70 * over); ctx.rotate(Math.PI * over); ctx.scale(1.15, 1.1);
-    wings(ctx, 0.2 + (0.45 + 0.2 * beat) * (1 - folds)); ctx.globalAlpha *= here; ctx.fillStyle = `rgba(14, 20, 32, ${0.62 - 0.12 * folds})`; ctx.fill();
+    her(ctx, (0.62 + 0.2 * beat) * (1 - folds), beat); ctx.globalAlpha *= here; ctx.fillStyle = `rgba(14, 20, 32, ${0.62 - 0.12 * folds})`; ctx.fill();
     // (the light on its edge, a soft long stretch of it, going down: short and bright, on a shape nobody saw, it was broken white lines down the bark, READ-1, 12-25)
-    if (home > H.glint) {
+    if (home > H.glint && folds >= 1) {
       const at = 110 - 230 * Math.max(0, Math.min(1, (home - H.glint) / H.runs)), g = ctx.createLinearGradient(0, at + 110, 0, at - 110);
       g.addColorStop(0, 'rgba(226, 240, 255, 0)'); g.addColorStop(0.5, 'rgba(200, 220, 246, 0.36)'); g.addColorStop(1, 'rgba(226, 240, 255, 0)');
       ctx.strokeStyle = g; ctx.lineWidth = 2; ctx.lineJoin = 'round'; ctx.stroke();

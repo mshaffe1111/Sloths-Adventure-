@@ -51,7 +51,11 @@ const WHOLE: readonly Wave[] = [
   // THE QUIET PLACE, the highest crown of all, the window near; and only then the second shadow
   { ...HIGH, up: 200, crown: { flat: [100, 50], land: true, rest: true, quiet: true } },
   // the second shadow: a long one, two short ones, a little warm air in each: who follows it misses nothing
-  { air: 580, deep: 500, up: -40, warm: 0.35, crown: { flat: [70, 50] } }, { air: 400, deep: 380, up: -70, warm: 0.35, crown: { flat: [44, 60] } }, { air: 400, deep: 350, up: -65, warm: 0.35, crown: { flat: [90, 70], land: true, rest: true, spring: 35 } },
+  { air: 580, deep: 500, up: -40, warm: 0.35, crown: { flat: [70, 50] } }, { air: 400, deep: 380, up: -70, warm: 0.35, crown: { flat: [44, 60] } },
+  // THREE MORE, and over each she does what she has not done yet, and he after her (swoopHer.ts; the lead, 12-25): she combs the treetops, petals fly; she turns over once; she comes beside him for one breath,
+  // over a long glide down, and is gone. The last one he flies alone
+  { air: 640, deep: 610, up: -20, warm: 0.35, her: 'combs', crown: { flat: [70, 60] } }, { air: 550, deep: 460, up: -50, warm: 0.35, her: 'rolls', crown: { flat: [60, 60] } }, { air: 560, deep: 520, up: -560, warm: 0.7, her: 'beside', crown: { flat: [130, 600] } },
+  { air: 400, deep: 350, up: -65, warm: 0.35, crown: { flat: [90, 70], land: true, rest: true, spring: 35 } },
   // the longest fall, one low bough, nine asleep, room for one
   { air: 145, deep: 30, up: -470, crown: { flat: [150, 436], land: true, sleepers: [-124, -76, 128, 174, 220, 266, 312, 358, 404], small: 128 } },
 ];

@@ -128,7 +128,7 @@ export function layRim(g: CanvasRenderingContext2D, x0: number, x1: number, y: (
 }
 /** one crown by itself, the middle of its top at (x, y) */
 export function layCrown(g: CanvasRenderingContext2D, kind: string, x: number, y: number, k: number, night: number, flip = false): void {
-  const [, , w, h] = box(kind), W = (w / HI) * k; g.save(); g.translate(x, y); if (flip) g.scale(-1, 1); g.drawImage(cut(kind, night), -W / 2, 0, W, (h / HI) * k); g.restore();
+  const [, , w, h] = box(kind), W = (w / HI) * k; g.save(); g.translate(x, y); if (flip) g.scale(-1, 1); g.imageSmoothingQuality = 'high'; /* (small, out of a big picture: through the plain filter its edge stood jagged, ENG-LIGHT) */ g.drawImage(cut(kind, night), -W / 2, 0, W, (h / HI) * k); g.restore();
 }
 
 interface Hill { x: number; y: number; flat: readonly [number, number] }

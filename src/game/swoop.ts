@@ -264,7 +264,7 @@ export interface Crown {
 }
 /** A WAVE: so much air between his crown and the next (px, edge to edge, a basin not counted), its dip this deep under the lower of the two, and the next this much higher (px; under 0, lower).
  *  NO TWO ALIKE IN A ROW: a narrow shallow one wants a short fold, a wide deep one a long one, so no steady beat fits them and he has to look */
-export interface Wave { air: number; deep: number; up: number; /** the crown it comes to */ crown?: Crown; /** who sleeps in the dip, each one's middle from its bottom: leaves brushed beside one wake them all */ nest?: readonly number[]; /** its bottom is level this far to each side (unset: 0): room to sweep across over a nest */ basin?: number; /** warm air rises out of it from the first (0 to 1; SWOOP.air): over who sleeps there, and where he is still learning */ warm?: number }
+export interface Wave { air: number; deep: number; up: number; /** the crown it comes to */ crown?: Crown; /** who sleeps in the dip, each one's middle from its bottom: leaves brushed beside one wake them all */ nest?: readonly number[]; /** its bottom is level this far to each side (unset: 0): room to sweep across over a nest */ basin?: number; /** warm air rises out of it from the first (0 to 1; SWOOP.air): over who sleeps there, and where he is still learning */ warm?: number; /** what the second shadow does over it, and he after her (swoopHer.ts): only to be seen */ her?: 'combs' | 'rolls' | 'beside' }
 /** ONE FLIGHT OVER THE TREETOPS, as a level lays it (direct/lay.ts Beat.swoop): from the tree he stands on at (x, y), wave by wave to the one he comes down on */
 export interface SwoopRow {
   x: number;
@@ -339,10 +339,12 @@ export const onMast = (f: Pick<Flight, 'mode' | 'x' | 'y' | 'vy'>, wasY: number,
 const LEAFY = 100;
 /** that hill's height (px) */
 const HILL = 900;
+/** where she comes beside him (swoopHer.ts) who has fallen long is thrown up so high over the next crown (px): one long glide over all of it, wing to leaf */
+const SOAR = 480;
 /** the air that rises out of the valley behind crest `i`, so much of it (0 to 1). A bed close under the crest is no valley: none there */
 export function airOut(r: SwoopRow, c: readonly Crest[], i: number, k: number): Treetops['air'] {
   const w = r.waves[i], a = c[i], b = c[i + 1];
-  return w && b && w.air >= 360 && k > 0 ? { k, x0: a.x + a.flat[1] + 10, x1: b.x - b.flat[0] + 10, top: b.y, ...(b.mast ? { far: [SWOOP.air.far, b.y - b.mast[1]] as const } : {}) } : undefined;
+  return w && b && w.air >= 360 && k > 0 ? { k, x0: a.x + a.flat[1] + 10, x1: b.x - b.flat[0] + 10, top: b.y, ...(b.mast ? { far: [SWOOP.air.far, b.y - b.mast[1]] as const } : w.her === 'beside' ? { far: [SWOOP.air.far, b.y - SOAR] as const } : {}) } : undefined;
 }
 export function treetopsOf(r: SwoopRow): Treetops {
   const c = crestsOf(r), last = c[c.length - 1], pts: Array<[number, number]> = [[c[0].x - SWOOP_ENDS, c[0].y]];

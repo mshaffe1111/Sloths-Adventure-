@@ -73,16 +73,16 @@ test("Dot's little map hangs on the dead top: his as he lands there, kept at onc
   r.e.exitTotemReached = true; step(r, 3); assert.deepEqual(shown, ['w8_pocket']); r.e.stop();
 });
 
-test('what is heard: the night tune at half on the ground; in the air no tune, the wind, and each beat of her wings while they are open; the tune again on the last bed; and all of it back as it was when he leaves', () => {
-  const was = { t: sound.tuneShare, a: sound.ownAir, b: sound.playSheBeats }, log: string[] = [], beats: number[] = [], opens: number[] = []; let last = '', open = false, r: Run | null = null, tune = -1, air: string | null = 'none';
-  sound.tuneShare = (n) => { tune = n; }; sound.ownAir = (n) => { air = n; }; sound.playSheBeats = () => { assert.ok(flight(r!).other()?.held, 'heard and not there, or folded'); beats.push(r!.e.gameTime); };
+test('what is heard: the night tune at half on the ground; in the air no tune, the wind, and each beat of her wings while they are open, and one as she goes up and away; the tune again on the last bed; and all of it back as it was when he leaves', () => {
+  const was = { t: sound.tuneShare, a: sound.ownAir, b: sound.playSheBeats }, log: string[] = [], beats: number[] = [], opens: number[] = []; let last = '', open = false, r: Run | null = null, away = 0, tune = -1, air: string | null = 'none';
+  sound.tuneShare = (n) => { tune = n; }; sound.ownAir = (n) => { air = n; }; sound.playSheBeats = () => { const q = flight(r!); if (q.her.leaves) { away++; return; } assert.ok(q.other()?.held, 'heard and not there, or folded'); beats.push(r!.e.gameTime); };
   try {
     r = run(ID, 1); r.e.isRunning = true; const p = flight(r); step(r); const now = () => { const s = `${tune} ${air}`; if (s !== last) log.push((last = s)); };
     now(); p.part = 'flies'; Object.assign(p.f, { mode: 'perch', x: p.crests[0].x, y: p.crests[0].y, stale: false, rested: true });
     fly(r, (q) => { now(); const o = !!q.other()?.held; if (o && !open) opens.push(r!.e.gameTime); open = o; return q.part === 'foot'; }); now();
     assert.deepEqual(log, ['0.5 null', '0 wind_only', '0.5 null']);
     assert.ok(opens.length >= 3 && opens.every((o) => beats.some((t) => Math.abs(o - t) < 0.75)) && beats.every((t) => t % BEATS < 0.05 || opens.some((o) => Math.abs(o - t) < 0.05)), `${beats.length} beats (${beats.map((t) => t.toFixed(1))}), ${opens.length} times she opened: as she is seen, never else`);
-    assert.ok(beats.every((t, i) => !i || t - beats[i - 1] > 0.7), 'never two on top of each other');
+    assert.ok(beats.every((t, i) => !i || t - beats[i - 1] > 0.7), 'never two on top of each other'); assert.equal(away, 1, 'one as she goes');
     r.e.stop(); now(); assert.equal(last, '1 null');
   } finally { Object.assign(sound, { tuneShare: was.t, ownAir: was.a, playSheBeats: was.b }); }
 });

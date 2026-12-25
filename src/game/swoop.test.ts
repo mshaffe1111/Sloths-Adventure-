@@ -600,3 +600,29 @@ test('the rows: what nobody can fly, and what everybody can asleep, throws in wo
   assert.match(says([{ ...W, crown: { flat: [110, 110], breath: 400 } }, { ...W, up: 320 }]), /needs 100 more/);
   assert.match(says([{ ...W, crown: { flat: [60, 60], breath: 400 } }, W]), /narrower than 170/);
 });
+
+// ── HER THREE VALLEYS (swoopHer.ts; the lead, 12-25: "in each she does something she has not done yet, and he copies it. No new danger, no word")
+test('her three valleys: she combs the treetops and petals fly for her and for him; she turns over once and his leaf turns him after her; she comes beside him over a long glide, for a breath, and is gone; on both settings, every hand', () => {
+  for (const set of ['normal', 'easy'] as const) for (const [name, o] of Object.entries(PEOPLE)) for (const seed of [1, 2, 3, 4]) {
+    const row = swoopRow('painted', set), q = new SwoopPiece(row), host = hostAt(), hand = person(o, seed), at = (t: string) => row.waves.findIndex((w) => w.her === t), [a, b, c] = ['combs', 'rolls', 'beside'].map(at), by = `${set}, ${name}, ${seed}`;
+    assert.ok(a > row.shadow! && b === a + 1 && c === b + 1 && c < row.waves.length - 2, 'behind the quiet place, and the last one before the bed he flies alone');
+    let held = false, before = 0, turned = 0, hers = 0, near = 0, was = 0; const petals = () => q.her.petals.filter((p) => !Number.isNaN(p.up)).length;
+    q.part = 'flies'; q.crest = a; Object.assign(q.f, { mode: 'perch', x: q.crests[a].x, y: q.crests[a].y, rested: true, stale: false });
+    while (host.t < 90 && q.crest <= c + 1) {
+      const h = hand(q, host.t); if (h !== held) { held = h; if (h) q.thumb.down(1); else q.thumb.up(1); } q.step(DT, host); host.t += DT;
+      const o_ = q.other(), look = o_ && q.her.look(o_.x, q.f.x, q.crest);
+      if (q.crest === a && !before && petals()) before = q.her.petals.some((p) => Math.abs(p.x - q.f.x) < 64) && q.tops.at(q.f.x) - q.f.y < 130 ? 2 : 1; // (2: he was there himself)
+      if (q.crest === b) { if (look && look.turn < 0) hers++; const u = q.her.turned; if (u) { turned = Math.min(turned, u); if (!was) assert.ok(hers > 0, `${by}: he turns before she has`); } was = u; }
+      if (look && q.her.glides && Math.abs(look.x - q.f.x - 112) < 12 && q.f.mode !== 'perch') near += DT;
+    }
+    assert.equal(before, 1, `${by}: her wing lifts the first petals, before he is there`); assert.ok(petals() >= 18, `${by}: ${petals()} petals`);
+    assert.ok(turned < -5.5 && q.her.turned === 0, `${by}: he turned ${turned.toFixed(1)}`); assert.ok(near > 1.5, `${by}: beside him ${near.toFixed(1)} s`); assert.ok(q.her.leaves && !q.other(), `${by}: and gone`);
+  }
+});
+test('and nothing of it moves him: over the first two the same thumb flies the same way, step by step, whether she does it or not; and her way there is worked out in a moment, or the level would stand still as it starts', () => {
+  const row = swoopRow('painted'), bare: SwoopRow = { ...row, waves: row.waves.map(({ her, ...w }) => (her === 'beside' ? { ...w, her } : w)) }, i = row.waves.findIndex((w) => w.her === 'combs');
+  const fly = (r: SwoopRow) => { const q = new SwoopPiece(r), host = hostAt(), hand = person(PEOPLE['an ordinary hand, 0.3 s'], 7), out: string[] = []; let held = false; q.part = 'flies'; q.crest = i; Object.assign(q.f, { mode: 'perch', x: q.crests[i].x, y: q.crests[i].y, rested: true, stale: false }); while (host.t < 12) { const h = hand(q, host.t); if (h !== held) { held = h; if (h) q.thumb.down(1); else q.thumb.up(1); } q.step(DT, host); host.t += DT; out.push(`${q.f.x.toFixed(3)} ${q.f.y.toFixed(3)} ${q.f.mode}`); } return out; };
+  assert.deepEqual(fly(row), fly(bare));
+  // (12-25: with a crown a little longer there was no way for her at all, and the search for one took 51 s)
+  for (const s of ['normal', 'easy'] as const) { const r = { ...swoopRow('painted', s), x: 3001 }, t = performance.now(); assert.ok(shadowWay(r)?.length, s); assert.ok(performance.now() - t < 6000, `${s}: ${((performance.now() - t) / 1000).toFixed(1)} s`); }
+});

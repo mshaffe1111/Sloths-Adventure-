@@ -121,7 +121,8 @@ function workOut(row: SwoopRow, from: number, /** what the level check asks: any
     // (stood before the same wave so often, each time by another way, and never over it: there is no way)
     if (any && (stuck[i] = (stuck[i] ?? 0) + 1) > STUCK) return null;
     const ways = over(i, f);
-    if (any && !ways.length && f.mode === 'perch') { const g = hop(i, f); if (g) for (const q of over(i, { ...g.f, stale: false })) ways.push({ ...q, path: [...g.path, ...q.path.map((p) => ({ ...p, t: p.t + g.path[g.path.length - 1].t }))] }); }
+    // (a crown as long as three of his hops: down on it, if he came gliding, and one after the other, till a way goes on from there)
+    if (any && !ways.length) { let at = f; const been: WayPoint[] = []; for (let n = 0; n < 4 && !ways.length; n++) { const g = hop(i, at), t0 = been.at(-1)?.t ?? 0; if (!g) break; been.push(...g.path.map((p) => ({ ...p, t: p.t + t0 }))); at = { ...g.f, stale: false }; const on = been.at(-1)!.t; for (const q of over(i, at)) ways.push({ ...q, path: [...been, ...q.path.map((p) => ({ ...p, t: p.t + on }))] }); } }
     for (const g of ways) {
       const path = g.path.map((q) => ({ ...q, t: t + q.t })), rest = on(i + 1, { ...g.f, stale: false }, path[path.length - 1].t);
       if (rest) return [...path, ...rest];

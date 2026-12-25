@@ -3201,6 +3201,9 @@ function vignettePic(col: string, viewW: number, viewH: number): HTMLCanvasEleme
 const vignetteCol = (world: number): string => darken(lookFor(world).sky[0], 0.6);
 /** the frame's vignette was taken (takeVignette): the next renderOverlay leaves it out, once, and lifts its glow motes */
 let vignetteTaken = false;
+/** (ENG-W6HERD: a piece whose stage has no dark edge, StagePiece.evenLight) */
+let vignetteOff = false;
+export const setVignetteOff = (off: boolean): void => { vignetteOff = off; };
 /**
  * TAKE a world's screen-edge darkening for this frame, as the picture to stretch over a vw x vh view: the frame's dark veil carries it
  * under itself (zoneArt.ts drawDarkness `under`), and the next renderOverlay does not draw it. The same picture renderOverlay
@@ -3302,7 +3305,7 @@ export function renderOverlay(ctx: CanvasRenderingContext2D, world: number, camX
   // pictures each stretched over the whole screen were two full-screen draws a frame, a dark stage's dearest pair)
   const taken = vignetteTaken;
   vignetteTaken = false;
-  if (!taken) drawVignette(ctx, vignetteCol(world), vw, vh);
+  if (!taken && !vignetteOff) drawVignette(ctx, vignetteCol(world), vw, vh);
   renderOverlayWeather(ctx, world, camX, vw, vh, time, lite, drift, taken);
 }
 
