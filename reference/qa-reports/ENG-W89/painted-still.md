@@ -8,11 +8,11 @@
    - The squirrels of 1-1 and 1-8 (`w1-new.webp#squirrel-sit` calm, `story18-squirrels.webp#kids`): two painters' hands, none asleep.
    - Not looked at yet: 8-6's sleepers (`src/assets/w8/sleepers.webp` on t-eng-swim), the ones in the reeds of 2-8, tamarins.
 2. **The arch cut flat in World 8's ground** (`src/assets/ground/w8.webp`): mine to cure for World 8.
-3. **The moth: one painting for 8-5 and 8-9** (ruled). ENG-W5F's list came at 11:25 PM, and **the two are not the same shape yet: the lead has to say.**
+3. **The moth: one painting for 8-5 and 8-9** (ruled). ENG-W5F's list came at 11:25 PM, and **RULED by the lead, 11:26 PM: one round moth for both**, by the proposal below. **First try 8-9's round one in gray and show it at phone size.** Condition: at 92 px it must still read as something asleep, "not as a little moon or a lamp"; if it doesn't, say so, and ours keeps its narrow body. Keep it pale: 8-6's big sleeper, the Dozer (lilac, golden puff), is a third moth.
    - **8-5:** a round pale disc that passes for the moon, eyes shut, no wings, no feelers; the same disc with two large dark eyes; flying, wings up and wings down. Always straight from the front. The disc 300 px across, 700 to 780 with the wings open. Never folded.
    - **8-9:** asleep with folded wings, feelers down; feelers up; flying, wings up and down; sitting folded, looking to one side. 92 px folded, 184 px open. In gray she has a narrow body, not a disc.
    - **Shared:** the two flying pictures, eyes shut and open, pale wings with a light edge.
-   - **How it could be one painting (my proposal, not asked yet):** paint 8-5's, large, in pieces: the body with eyes shut and with eyes open, the wings by themselves, the feelers by themselves, no glow. 8-9 takes the same pieces small, and her folded wings are the only extra picture. Then 8-9's moth becomes round too, which the toy has not tried.
+   - **How it could be one painting (my proposal, taken):** paint 8-5's, large, in pieces: the body with eyes shut and with eyes open, the wings by themselves, the feelers by themselves, no glow. 8-9 takes the same pieces small, and her folded wings are the only extra picture. Then 8-9's moth becomes round too, which the toy has not tried.
    - **Colours:** not settled in 8-5. In gray: disc #fbf6e4, spots #ebe3c9, wings #b4b2c4 and #c8c6d6.
    - **To check:** they count Pokey as about 72 px, I count 89 (the catalog's figure, 89.1).
 4. World 4's belly hole goes to ENG-W6MUD (the lead).
