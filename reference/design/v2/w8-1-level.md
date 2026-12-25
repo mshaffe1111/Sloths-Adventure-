@@ -32,7 +32,7 @@ Today my quick hand takes 1:22 and W8-PITCH-1 took 1:58, start to door. I add 0:
   - Hints, only for who is stuck: "Stay on the leaf. When it shakes, jump!" and "Wait for the lights. They open the leaves."
   - The third star is for standing by the leaf somebody tied back; there is no clock. Who ran past it reads on the end card: "Held Open. Somebody tied a leaf open, up high. I'd love to know who."
   - The tied leaf has no find card and is counted nowhere: World 8 keeps its five finds, none of them here.
-- **No flags were laid** (the plan was five; after a fall he is back at his last tree, and no life is ever lost there, so a flag would only matter to a child who closes the game halfway). The plan: the end of the way in, both long boughs before the trunks, the quiet place, halfway up the climb. That is never more than about 2,300 px along. After a fall he is back at his last tree, as now.
+- **Two flags** (the lead, 12-25; the plan had five): on the long bough past the place where he looks back, and out of the hollow before the climb, clear of the quiet place's light. After a fall he is back at his last tree, as ever, and no life is lost there: a flag is for the run the phone cuts off. He goes on at it with the shadow and the light as they belong to that tree, and keeps the petals he has and the leaf he stood by (`SunPiece.forFlag`, `restored`; `directLevel81.test.ts`).
 
 ## Paint: what we have
 | For | Ours |

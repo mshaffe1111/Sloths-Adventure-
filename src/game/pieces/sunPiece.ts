@@ -164,6 +164,13 @@ export class SunPiece implements StagePiece {
   private sprung = { leaf: -1, t: -9, x: 0, y: 0 };
   private back(): void { this.sun.again(); this.stood = -1; this.floors(); }
   respawn(): void { this.back(); }
+  /** at a flag: whether he has stood by the tied leaf, and the petals he has */
+  forFlag(): number[] { return [this.found ? 1 : 0, ...this.has]; }
+  /** the run goes on at a flag: the tree whose bough it stands on is his last one, with the shadow and the light as they belong there */
+  restored(host: PieceHost, [found, ...has]: readonly number[]): void {
+    this.found = !!found; for (const i of has) this.has.add(i);
+    this.sun.resumes(this.sun.row.trees.reduce((last, _t, i) => (this.arrived(host, i) ? i : last), 0)); this.stood = -1; this.floor = host.player.y; this.floors();
+  }
   doorLit(): number { return this.sun.row.last?.out ? this.door : 1; }
   /** the look back holds him for a breath, once */
   stops(): boolean { return !this.sawIt && this.back_ > 0 && this.back_ < BACK.stops; }

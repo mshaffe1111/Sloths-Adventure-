@@ -321,6 +321,9 @@ export interface StagePiece {
   soundsLike?(): { tune: number; air?: 'wind_only' };
   /** the level starts, and the last run of it was cut off at a place this piece had kept (PieceHost.keep): go on from there. False: it cannot, and he starts at the beginning */
   resume?(host: PieceHost, held: readonly number[]): boolean;
+  /** (ENG-W5T) what this piece holds that a flag must keep (whole numbers, 0 and up): given back by `restored` when a run the phone cut off goes on at that flag, he stands there already. One piece a level */
+  forFlag?(): number[];
+  restored?(host: PieceHost, held: readonly number[]): void;
   /** [ENG-W6LIGHTS] every piece of the stage has started, before its first picture */
   placed?(host: PieceHost): void;
   /** [ENG-W6LIGHTS] a priced drop at x puts him back here, not on the last ledge he left (Flicker's lantern); null: the ledge, as ever */
