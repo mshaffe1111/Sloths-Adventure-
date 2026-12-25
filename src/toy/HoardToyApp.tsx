@@ -10,4 +10,6 @@ const TOY: Toy = {
   gone: (pieces) => !!(pieces.find((q) => q.kind === 'twoHands') as unknown as TwoHandsPiece | undefined)?.told.some((w) => w.what === 'puts' || w.what === 'fits'),
 };
 (window as unknown as { __route9?: unknown }).__route9 = () => HOARD_WAY;
-export default function App() { return <ToyPage toy={TOY} />; }
+/** (sideways the line lay over him in the room below: there it hangs at the top) */
+const LINE = '@media (orientation: landscape) { .ft .ft-line { bottom: auto; top: calc(env(safe-area-inset-top, 0px) + 8px); } }';
+export default function App() { return <><ToyPage toy={TOY} /><style>{LINE}</style></>; }
