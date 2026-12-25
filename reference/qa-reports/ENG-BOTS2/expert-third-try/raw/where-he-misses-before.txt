@@ -1,0 +1,18 @@
+j72 g0 v1 37.7s from x6634 lip in -10, vx 172; next 254+296@0; came down at 16 SHORT 238; back 6498
+j72 g0 v1 40.3s from x6577 lip in 47, vx 0; next 254+296@0; came down at 212 SHORT 42; back 6498
+j72 g0 v3 40.5s from x7363 lip in 35, vx 285; next 0+232@35; came down at 278 OVER 46; back 7328
+j72 g0 v6 42.1s from x7939 lip in -9, vx 268; next 256+296@0; came down at 18 SHORT 238; back 7801
+j72 g0 v6 155.9s from x29506 lip in -7, vx 285; next -30+140@-90 60+514@74; came down at 257 OVER 147; back 29349
+j72 g0 v12 36.3s from x6309 lip in 35, vx 268; next 0+225@35; came down at 269 OVER 44; back 6274
+j72 g0 v12 38.9s from x6325 lip in 19, vx 0; next 0+225@35; came down at 277 OVER 52; back 6274
+j72 g0 v19 33.3s from x6484 lip in 57, vx 0; next 253+267@0; came down at 229 SHORT 24; back 6426
+j72 g0 v19 36.8s from x6550 lip in -9, vx 268; next 253+267@0; came down at 184 SHORT 69; back 6426
+j72 g0 v19 163.3s from x29333 lip in 59, vx 0; next 60+437@74; came down at 6 SHORT 54; back 29242
+j72 g0 v21 39.7s from x7466 lip in 43, vx 87; next 0+239@35; came down at 266 OVER 27; back 7439
+j72 g0 v21 42s from x7484 lip in 25, vx 0; next 0+239@35; came down at 277 OVER 38; back 7439
+j72 g0 v30 35.5s from x6581 lip in -7, vx 285; next 255+248@0; came down at 16 SHORT 239; back 6453
+j72 g0 v33 33.8s from x6240 lip in 19, vx 0; next 0+232@35; came down at 258 OVER 26; back 6189
+j72 g0 v36 38.1s from x7259 lip in 47, vx 268; next 0+236@35; came down at 275 OVER 39; back 7236
+j72 g0 v36 40.9s from x7548 lip in -6, vx 285; next 256+274@0; came down at 172 SHORT 84; back 7424
+j72 g0 v38 34.6s from x6046 lip in 23, vx 0; next 0+222@35; came down at 258 OVER 36; back 5999
+j72 g0 v39 34.7s from x6476 lip in 0, vx 285; next 254+233@0; came down at 176 SHORT 78; back 6356

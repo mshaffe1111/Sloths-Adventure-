@@ -1,0 +1,196 @@
+diff --git a/src/game/thirdTry.test.ts b/src/game/thirdTry.test.ts
+new file mode 100644
+index 0000000000..6d404bc54e
+--- /dev/null
++++ b/src/game/thirdTry.test.ts
+@@ -0,0 +1,32 @@
++/**
++ * WHO MISSES TWICE DOES SOMETHING ELSE THE THIRD TIME (firsttimer.ts SKILLS.thirdTry; the lead, 12-24; ENG-BOTS2). 1-1's layout 38, the expert, with the pause after a put-back at 0.6 s in place of 0.35:
++ * the run in which he flew over the same step, then jumped in vain from the same shelf, 13 put-backs in all. One run, because it holds both sides of the rule
++ */
++import './headlessDom.ts';
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import { GameEngine } from './engine.ts';
++import { SKILLS } from '../../tools/inspect/firsttimer.ts';
++import { runTier, type Tier } from '../../tools/inspect/tierBots.ts';
++
++type Falls = { softFall(...a: unknown[]): boolean; inputGrace: number; player: { x: number } };
++/** his put-backs (where he was set down), and every step of his way */
++function run(variant: number, on: boolean, pause = 0.35, tier: Tier = 'expert') {
++  const proto = GameEngine.prototype as unknown as Falls, was = proto.softFall, back: number[] = [], way: number[] = [], skill = SKILLS.thirdTry;
++  proto.softFall = function (this: Falls, ...a: unknown[]) { const r = was.apply(this, a); if (r !== false) { this.inputGrace = pause; back.push(this.player.x); } return r; };
++  SKILLS.thirdTry = on;
++  try { const r = runTier(tier, 'normal', variant, '1-1', { onFrame: (s) => way.push(s.p.x, s.p.y) }); return { r, back, way }; } finally { proto.softFall = was; SKILLS.thirdTry = skill; }
++}
++/** the most put-backs to one place, one after the other */
++const row = (l: number[]) => l.reduce(([n, most, x], q) => { const m = Math.abs(q - x) < 40 ? n + 1 : 1; return [m, Math.max(most, m), q]; }, [0, 0, -1e9])[1];
++
++test('the expert, twice back at one place, does something else and is through; without the rule he is back there three times and more', () => {
++  const without = run(38, false, 0.6), withIt = run(38, true, 0.6);
++  assert.ok(row(without.back) >= 3 && without.back.length >= 8, `planted: ${without.back.map(Math.round)}`);
++  assert.ok(row(withIt.back) <= 2 && withIt.r.end === 'shrine' && withIt.r.rescues === 0, `${withIt.back.map(Math.round)}, ${withIt.r.end}`);
++});
++test('it touches nothing else: a run with no second miss is the same run, step for step; and the child, whose testers do repeat a miss, has it not', () => {
++  assert.deepEqual(run(2, true).way, run(2, false).way);
++  assert.deepEqual(run(3, true).way, run(3, false).way);
++  assert.deepEqual(run(12, true, 0.35, 'child').way, run(12, false, 0.35, 'child').way);
++});
+diff --git a/tools/inspect/firsttimer.ts b/tools/inspect/firsttimer.ts
+index b491311961..c5e102e940 100644
+--- a/tools/inspect/firsttimer.ts
++++ b/tools/inspect/firsttimer.ts
+@@ -592,6 +592,8 @@ export interface FirstTimer {
+   gapShare?: number;
+   /** where a jump has failed him before, his hold is drawn from this quantile of holdQ up (he holds on longer): a tuning field, no profile */
+   retryHold?: number;
++  /** twice missed on the same side, he does something else the third time (SKILLS.thirdTry, THIRD) */
++  thirdTry?: boolean;
+   /** he knows the double jump from the start (doubleUsedShare 1.0: every tester run used it): a gap one jump does not cross gets one */
+   knowsDouble?: boolean;
+   /** the chase skill REMOVED (level.md rule 21's planted toy test only, tools/inspect/chaseBots.test.ts): on a running chase he stands at
+@@ -745,7 +747,7 @@ const ms = (q: Q5): Q5 => q.map((v) => v / 1000) as Q5;
+ const KEPT_KID = { look: FT_KID.look, heed: FT_KID.heed, stopReact: FT_KID.stopReact, thumb: FT_KID.thumb, hold: FT_KID.hold, short: 0, upOnly: FT_KID.upOnly, upOnlyT: FT_KID.upOnlyT, dblAt: FT_KID.dblAt, hopFoe: FT_KID.hopFoe, hesitate: FT_KID.hesitate, swap: FT_KID.swap, drift: FT_KID.drift, thumbSpeed: FT_KID.thumbSpeed, slip: FT_KID.slip, slipFrames: FT_KID.slipFrames, release: FT_KID.release, releaseMax: FT_KID.releaseMax };
+ const KEPT_ADULT = { look: FT_ADULT.look, heed: FT_ADULT.heed, stopReact: FT_ADULT.stopReact, thumb: FT_ADULT.thumb, hold: FT_ADULT.hold, short: 0, upOnly: FT_ADULT.upOnly, upOnlyT: FT_ADULT.upOnlyT, dblAt: FT_ADULT.dblAt, hopFoe: FT_ADULT.hopFoe, hesitate: FT_ADULT.hesitate, swap: FT_ADULT.swap, drift: FT_ADULT.drift, thumbSpeed: FT_ADULT.thumbSpeed, slip: FT_ADULT.slip, slipFrames: FT_ADULT.slipFrames, release: FT_ADULT.release, releaseMax: FT_ADULT.releaseMax };
+ export const FT_EXPERT: FirstTimer = {
+-  ...KEPT_ADULT, name: 'EXPERT', setting: 'normal', gapShare: 0.5, upOnly: 0.2, edgeAim: 61, knowsDouble: true, readHold: 0.5, readDbl: 0.75, readGap: [0.4, 0.9], readAim: 0.5,
++  ...KEPT_ADULT, name: 'EXPERT', setting: 'normal', thirdTry: true, gapShare: 0.5, upOnly: 0.2, edgeAim: 61, knowsDouble: true, readHold: 0.5, readDbl: 0.75, readGap: [0.4, 0.9], readAim: 0.5,
+   holdQ: ms([84, 125, 180, 278, 701]), aimQ: [17, 36, 61, 91, 131], lateShare: 0.073, lateQ: ms([17, 41, 92, 157, 259]),
+   standShare: 0.206, standQ: ms([100, 133, 200, 300, 500]), dblShare: 0.236, dbl2Q: ms([284, 329, 441, 559, 683]),
+   steerQ: ms([137, 267, 563, 1128, 1853]), gapQ: ms([50, 230, 328, 469, 763]),
+@@ -1380,7 +1382,7 @@ const ROLL_STOP_AT = 0.9;
+  * ROLL_JUMP_HOLD s: head-on the way he is going; a ball from behind stops him (ROLL_STOP_AT) and he jumps straight up; it rolls under him. Any stage by its data. With it off he walks on into the ball
+  * (helpBots.ts --off jumpRoll: the planted run, hit).
+  */
+-export const SKILLS = { railHunter: true, trunkCatch: true, ride: true, upstream: true, bankUp: true, handed: true, dropOnLog: true, vineFromLog: true, vineOverTail: true, bonkAfterSnap: true, rideWheel: true, boardWatch: true, waitOutSleeper: true, railReact: true, stepOff: true, bonkBrake: true, letItSnap: true, race: true, rideOnly: false, fromTakeoff: true, boardLog: true, boardHop: true, floatSure: true, reAim: true, runUp: true, ringToCall: true, baitAndClimb: true, waitForLight: true, bead: true, want: true, jumpRoll: true, lead: true, deliver: true, friends: true, leafStepOff: true, diveStand: true, ropeAlong: true };
++export const SKILLS = { railHunter: true, trunkCatch: true, ride: true, upstream: true, bankUp: true, handed: true, dropOnLog: true, vineFromLog: true, vineOverTail: true, bonkAfterSnap: true, rideWheel: true, boardWatch: true, waitOutSleeper: true, railReact: true, stepOff: true, bonkBrake: true, letItSnap: true, race: true, rideOnly: false, fromTakeoff: true, boardLog: true, boardHop: true, floatSure: true, reAim: true, runUp: true, ringToCall: true, baitAndClimb: true, waitForLight: true, bead: true, want: true, jumpRoll: true, lead: true, deliver: true, friends: true, leafStepOff: true, diveStand: true, ropeAlong: true, thirdTry: true };
+ /**
+  * (ENG-BOTLEAF) `leafStepOff`, a known leaf over a plain step down: walked off a ledge (no jump of his own in flight), with the floor a
+  * fall lands him on carrying his way on (fallsOntoWay: the route's next points lie on its top), he lets himself fall onto it, as a player
+@@ -2345,6 +2347,9 @@ export const raceStandPx = (who: { releaseMax: [number, number] }): number => fr
+  *  walked to the front and no hop was judged landing; c27 walked to 31 and hopped on to #85. No kid case was traced) */
+ export const c26StandPx = (who: { releaseMax: [number, number]; reAim?: boolean }): number => frontStandPx(SKILLS.reAim && who.reAim ? who : { releaseMax: [0, 2] });
+ 
++/** SKILLS.thirdTry: after so many misses on one side; the next floor is looked for so far on, up and down (px); he goes back to so far from the edge (px), for so long at the most (s); his second flick
++ *  from this quantile of his own on; a step on the other side: so near (px), so high, and he stands so far from its end */
++const THIRD = { after: 2, look: 420, up: 190, down: 60, run: 170, back: 2.5, late: 0.5, beside: 120, step: [40, 165], stand: 45 } as const;
+ export class FirstTimerRun {
+   readonly sim: RealPlay;
+   readonly e: Eng;
+@@ -2807,6 +2812,7 @@ export class FirstTimerRun {
+       const p = this.sim.p;
+       this.harms.push({ kind: 'life', t: this.sim.t, x: p.x, y: p.y, cause: this.tangleOpen ? 'tangle' : reason === 'hurt' ? this.lastCause : reason, onScreen: null });
+       this.tangleOpen = false;
++      if (reason !== 'hurt') this.noteMiss(p.x);
+       const j = this.jump;
+       if (j) this.tries.push({ x: j.x, y: j.y, dir: j.dir, t0: j.t0, t1: this.t, kind: j.kind, ok: false, hurt: true, running: j.running, hold: j.hold });
+       if (TRACE) process.stderr.write(`  ${this.t.toFixed(2)} ${j ? `${j.kind} from ${Math.round(j.x)},${Math.round(j.y)} hold ${j.hold.toFixed(2)}${j.d2 >= 0 ? ` d2 ${j.d2.toFixed(2)} 2nd ${j.pressed2}` : ''} run ${j.running}` : `no jump, ground ${Math.round(this.ground.x)},${Math.round(this.ground.y)}`} -> LIFE LOST\n`);
+@@ -2833,6 +2839,7 @@ export class FirstTimerRun {
+         const best = this.prog.best;
+         if (proto[put].call(e) === false) return false;
+         this.softFalls.push(at);
++        this.noteMiss(at.x);
+         const j = this.jump;
+         if (j) this.tries.push({ x: j.x, y: j.y, dir: j.dir, t0: j.t0, t1: this.t, kind: j.kind, ok: false, hurt: true, running: j.running, hold: j.hold });
+         if (TRACE) process.stderr.write(`  ${this.t.toFixed(2)} ${j ? `${j.kind} from ${Math.round(j.x)},${Math.round(j.y)} hold ${j.hold.toFixed(2)}${j.d2 >= 0 ? ` d2 ${j.d2.toFixed(2)} 2nd ${j.pressed2}` : ''} run ${j.running}` : `no jump, ground ${Math.round(this.ground.x)},${Math.round(this.ground.y)}`} -> PUT BACK\n`);
+@@ -3042,6 +3049,49 @@ export class FirstTimerRun {
+     // (a narrow gap missed is a weak tap from a stand, not a width: he doubled at every 60 px gap after it, over the shelf past it. ENG-W5H's find and cure)
+     if (gap >= reachJump(0, false) / 2 && gap <= reachJump(0, false) && (x - lip) * j.dir < gap + LAND_HALF) this.shortGap = Math.min(this.shortGap, gap);
+   }
++  /**
++   * WHO MISSES TWICE DOES SOMETHING ELSE THE THIRD TIME (SKILLS.thirdTry; the lead, 12-24). Seen on 1-1: at a step 35 px up and 230 px long he doubled right over it into the hole behind, and
++   * was given "a double, he fell here" for it (SpotMemory), up to 13 times in one run. So each fall is remembered by the floor he left and the side he missed on: twice OVER the next floor, one
++   * jump and no more; twice SHORT of it, some steps back for a run, off nearer to the edge, the second flick later. All of it inside what his testers did (aimQ, dbl2Q); no floor, no number of 1-1's
++   */
++  private readonly sides = new Map<string, { over: number; short: number }>();
++  /** he walks back for a run: on this floor, to there, till then */
++  private runBack: { id: number; dir: -1 | 1; x: number; until: number } | null = null;
++  private tired: 'over' | 'short' | null = null;
++  private noteMiss(x: number): void {
++    if (!SKILLS.thirdTry || !this.who.thirdTry) return;
++    const g = this.ground, dir = this.jump?.dir || (Math.sign(x - g.x) as -1 | 0 | 1), on = (q: Platform) => Math.abs(q.y - g.y) <= 8 && g.x >= q.x - LAND_HALF && g.x <= q.x + q.width + LAND_HALF, from = this.sim.platforms.find(on);
++    if (!from || !dir) return;
++    const lip = dir > 0 ? from.x + from.width : from.x;
++    let next: Platform | null = null, gap: number = THIRD.look;
++    for (const q of this.sim.platforms) {
++      if (q === from || q.broken || from.y - q.y > THIRD.up || q.y - from.y > THIRD.down) continue;
++      const d = dir > 0 ? q.x - lip : lip - (q.x + q.width);
++      if (d >= -LAND_HALF && d < gap) { gap = d; next = q; }
++    }
++    if (!next) return;
++    const key = `${from.id}:${dir}`, m = this.sides.get(key) ?? { over: 0, short: 0 };
++    m[dir * (x - (dir > 0 ? next.x + next.width : next.x)) > 0 ? 'over' : 'short']++;
++    this.sides.set(key, m);
++    if (this.side(from, dir) === 'short') this.runBack = { id: from.id, dir, x: dir > 0 ? Math.max(from.x + LAND_HALF, lip - THIRD.run) : Math.min(from.x + from.width - LAND_HALF, lip + THIRD.run), until: this.t + THIRD.back };
++  }
++  /** the side he has missed on twice from here, and more often than on the other */
++  private side(here: Platform | null, dir: -1 | 0 | 1): 'over' | 'short' | null {
++    const m = here && dir !== 0 ? this.sides.get(`${here.id}:${dir}`) : undefined;
++    return !m ? null : m.over >= THIRD.after && m.over > m.short ? 'over' : m.short >= THIRD.after && m.short > m.over ? 'short' : null;
++  }
++  /** the way on lies over his head and twice he has jumped for it in vain: the nearest step there is on either side, from beside it */
++  private otherStep(here: Platform, p: { x: number; y: number; vx: number }): Pad | null {
++    let best: Platform | null = null, near: number = THIRD.beside;
++    for (const q of this.sim.platforms) {
++      const rise = here.y - q.y, d = Math.max(q.x - here.x - here.width, here.x - q.x - q.width);
++      if (q !== here && !q.broken && q.type === 'solid' && rise >= THIRD.step[0] && rise <= THIRD.step[1] && d < near) { near = d; best = q; }
++    }
++    if (!best) return null;
++    const d = best.x + best.width / 2 > here.x + here.width / 2 ? 1 : -1, x = Math.max(here.x + 8, Math.min(here.x + here.width - 8, (d > 0 ? best.x : best.x + best.width) - d * THIRD.stand));
++    if (Math.abs(p.x - x) > 12) return p.x < x ? { right: true } : { left: true };
++    return Math.abs(p.vx) > 40 ? {} : this.decide(d, 'double', false, {});
++  }
+   /** a jump over a gap ended under it, at `p`: short of the far floor's far end (into the gap or under that floor), or over it (missed) */
+   private missSide(dir: -1 | 0 | 1, p: { x: number; y: number }): void {
+     if (dir === 0) return;
+@@ -3062,6 +3112,8 @@ export class FirstTimerRun {
+     //  time (a double); over it, never more (the gap's own read below). By the spot alone (SpotMemory, 60 px from the take-off) a press late
+     //  off the lip was not found from where he decides the next one, 79 px back, and he took the same single short three times: 4-9 kid
+     //  Normal 14 at the 380 px glide gap, x 27,950; and a miss over got a double, which goes further over. ENG-BOTS2)
++    if (this.tired === 'over') return 'single';
++    if (this.tired === 'short') return 'double';
+     const side = here && dir !== 0 && this.leafKnown() ? this.missed.get(`${here.id}:${dir}`) : undefined;
+     if (here && dir !== 0 && this.flownOver.has(`${here.id}:${dir}`)) return 'single';
+     const plan = side === 'short' ? 'double' : side === 'over' ? 'single' : this.mem.plan(p.x, p.y);
+@@ -5418,6 +5470,17 @@ export class FirstTimerRun {
+       // (a tier bot stopped at a face reads it as he reads an edge: a step over one jump's height gets a double)
+       return this.decide(fdir, who.holdQ ? this.jumpFor(p, fdir, this.floorAt(p.x, p.y, 6)) : this.mem.plan(p.x, p.y), false, side(dir));
+     }
++    // (twice missed from here on the same side: something else, THIRD)
++    if (p.grounded) this.tired = this.side(this.floorAt(p.x, p.y, 6), fdir);
++    if (this.runBack) {
++      const b = this.runBack, on = p.grounded ? this.floorAt(p.x, p.y, 6) : null;
++      if (on && on.id === b.id && t < b.until && b.dir * (p.x - b.x) > 0) return b.dir > 0 ? { left: true } : { right: true };
++      if (on || t >= b.until) this.runBack = null;
++    }
++    if (up && dir === 0 && this.tired === 'short' && p.grounded) {
++      const on = this.floorAt(p.x, p.y, 6), step = on && this.otherStep(on, p);
++      if (step) return step;
++    }
+     // the way goes up right here (a ledge over him): jump for it
+     if (up && dir === 0 && tgt && tgt.y < p.y - 60) return this.decide(fdir, this.mem.plan(p.x, p.y), false, {});
+     // (on a tower's own route, which has corners and no jump arcs (towerRoute.ts): the way rises across a stair of ledges over him, each
+@@ -8512,6 +8575,8 @@ export class FirstTimerRun {
+       const u = r();
+       const how = u < (w.lateShare ?? 0) ? 'late' : r() < (w.standShare ?? 0) ? 'stand' : 'run';
+       this.edge = { aim: drawQ(r, w.aimQ!, 0), how, stand: w.standQ ? drawQ(r, w.standQ, DT) : 0.2, late: w.lateQ ? drawQ(r, w.lateQ, 0) : 0.05 };
++      // (twice short from here: on the run, off nearer to the edge than three in four of his)
++      if (this.tired === 'short') { this.edge.how = 'run'; this.edge.aim = Math.min(this.edge.aim, w.aimQ![1]); }
+     }
+     // (on a running chase he stands at an edge only as long as the front leaves him: the stand he drew must fit the stop budget it
+     // leaves now, with a margin; else he takes the edge in stride)
+@@ -10027,12 +10092,12 @@ export class FirstTimerRun {
+     let hold = flickHold(this.r, who, who.retryHold && this.mem.fails(p.x, p.y) > 0 ? who.retryHold : needs ? (who.readHold ?? 0) : 0);
+     let d2 = -1;
+     if (who.dbl2Q) {
+-      if (kind === 'single' && !this.aimedDrop && this.r() < (who.dblShare ?? 0)) kind = 'double';
++      if (kind === 'single' && !this.aimedDrop && this.r() < (who.dblShare ?? 0) && this.tired !== 'over') kind = 'double';
+       // (up a step, the second press early enough to climb: from dbl2Q's quantiles up to readDbl; across a gap, his own delay)
+       const here = this.floorAt(p.x, p.y, 6);
+       const climb = overhead || (needs && dir !== 0 && !!here && this.stepUp(here, dir));
+       const [lo, hi] = climb ? [0, who.readDbl ?? 1] : needs ? (who.readGap ?? [0, 1]) : [0, 1];
+-      d2 = drawQ(this.r, who.dbl2Q, 2 * DT, lo, hi);
++      d2 = drawQ(this.r, who.dbl2Q, 2 * DT, this.tired === 'short' ? Math.max(lo, Math.min(hi, THIRD.late)) : lo, hi);
+       if (kind === 'double') hold = Math.min(hold, d2 - DT);
+       this.edge = null;
+       this.lateArmed = null;

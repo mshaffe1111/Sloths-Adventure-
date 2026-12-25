@@ -1,0 +1,3 @@
+j72 grace 0.3 total 17 2 1 2 2 1 2 1 1 2 2 1
+j72 grace 0.35 total 17 2 1 2 2 2 2 1 1 2 1 1
+j72 grace 0.38 total 19 2 2 2 2 2 2 1 1 2 2 1
