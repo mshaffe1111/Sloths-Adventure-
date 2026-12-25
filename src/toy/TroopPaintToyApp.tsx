@@ -5,10 +5,12 @@ import { paintTroop } from '../game/troopPaint.ts';
 import type { TroopPiece } from '../game/pieces/troopPiece.ts';
 
 paintTroop(true);
+/** he begins so near that the first one, hanging, is in the very first picture, upright too: up is where they are */
+const near = (l: ReturnType<typeof troopAloneLayout>) => ({ ...l, spawn: { ...l.spawn, x: 390 } });
 const TOY: Toy = {
   id: TROOP_TOY,
   ways: [['alone', 'Three monkeys'], ['4', 'The chain']],
-  lay: (w, s) => (w === 'alone' ? troopAloneLayout(s) : troopPartLayout(s, Number(w))),
+  lay: (w, s) => (w === 'alone' ? near(troopAloneLayout(s)) : troopPartLayout(s, Number(w))),
   line: 'Flick up: they let go!',
   gone: (pieces) => ((pieces.find((q) => q.kind === 'troop') as unknown as TroopPiece | undefined)?.log ?? []).filter((l) => l.what === 'catch').length > 1,
   here: (x, w) => x > 480 && x < 900 && w === 'alone',

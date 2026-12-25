@@ -36,7 +36,7 @@ const put = (c: G, n: string, x: number, y: number, a = 0, sx = 1, sy = 1): void
 };
 /** a strip of the picture (its joint at the top) along the curve A, B, C: its length goes from A to C, `over` px of it stand out at each end; so many pieces as it bends */
 function strip(c: G, n: string, A: Pt, B: Pt, C: Pt, long: number, wide = 1, end = 1): void {
-  const p = P[n], k = p[6], bend = Math.abs(turn(A, B, C)), N = Math.max(1, Math.min(9, Math.ceil(bend / 0.17))), y0 = p[5], y1 = p[5] + long * k, at = (u: number): Pt => ({ x: (1 - u) ** 2 * A.x + 2 * u * (1 - u) * B.x + u * u * C.x, y: (1 - u) ** 2 * A.y + 2 * u * (1 - u) * B.y + u * u * C.y });
+  const p = P[n], k = p[6], bend = Math.abs(turn(A, B, C)), N = Math.max(1, Math.min(6, Math.ceil(bend / 0.24))), y0 = p[5], y1 = p[5] + long * k, at = (u: number): Pt => ({ x: (1 - u) ** 2 * A.x + 2 * u * (1 - u) * B.x + u * u * C.x, y: (1 - u) ** 2 * A.y + 2 * u * (1 - u) * B.y + u * u * C.y });
   let q = at(0);
   for (let i = 0; i < N; i++) {
     const r = at((i + 1) / N), dx = r.x - q.x, dy = r.y - q.y, l = Math.hypot(dx, dy) || 1, sy = (l * N * k) / (y1 - y0), up = i === 0 ? y0 : 1.6, dn = i === N - 1 ? (p[3] - y1) * end : 1.6, s0 = y0 + ((y1 - y0) * i) / N, h = (y1 - y0) / N;
@@ -81,7 +81,7 @@ export function paintMonkey(ctx: G, m: Pt, o: MonkeyLook & Grip): void {
   const hip = { x: sag.x * 0.45 + aside * 0.6, y: 20 + low + sag.y * 0.3 }, chest = { x: sag.x + late * 0.5 + aside, y: 62 + low + sag.y * 0.6 }, face = { x: sag.x * 1.1 + late + aside * 1.15, y: 83 + low + sag.y + (o.has ? 1.5 : 0) + Math.sin(o.t * 1.7 + o.i * 2) * 0.7 };
   // her tail, from the hip, after her
   const d = o.i % 2 ? 1 : -1, ta = q.tail - a + 0.16 * d + 0.1 * Math.sin(o.t * 1.4 + o.i), tx = Math.sin(ta), ty = Math.cos(ta), t0 = { x: hip.x + d * 12, y: hip.y + 6 }, curl = d * (26 + 9 * Math.sin(o.t * 0.9 + o.i * 2.1)) - q.tail * 14;
-  if (low > 6) { const w = Math.min(1, (low - 6) / 20), up = { x: d * 20, y: -9 }; strip(ctx, `tail${pale}`, { x: hip.x + d * 7, y: hip.y + 8 }, { x: d * (6 + 26 * w), y: hip.y * 0.45 }, up, 90, 0.9); }
+  if (low > 6) { const w = Math.min(1, (low - 6) / 20), up = { x: d * 20, y: -15 }; strip(ctx, `tail${pale}`, { x: hip.x + d * 7, y: hip.y + 8 }, { x: d * (6 + 26 * w), y: hip.y * 0.45 }, up, 90, 0.9); }
   else strip(ctx, `tail${pale}`, t0, { x: t0.x + tx * 64 - ty * d * 3, y: t0.y + ty * 64 + tx * d * 3 }, { x: t0.x + tx * 66 + ty * curl, y: t0.y + ty * 66 - tx * curl }, 90, 0.85);
   // her legs: feet stay where they hold
   for (const e of [-1, 1]) { const f = { x: e * (9 + low * 0.1) + aside * 0.5, y: -5 + low * 0.92 }, h = { x: hip.x + e * 8, y: hip.y + 15 }, l = Math.hypot(h.x - f.x, h.y - f.y); put(ctx, `leg${pale}`, f.x, f.y, Math.atan2(h.y - f.y, h.x - f.x) - Math.PI / 2, -e, l / 42); }
@@ -100,19 +100,17 @@ export function paintMonkey(ctx: G, m: Pt, o: MonkeyLook & Grip): void {
   const wx = o.wx ?? 0, wy = o.wy ?? 0, md = Math.hypot(sky.x - wx, sky.y - wy), toward = md < 1100 ? Math.max(0, ((sky.x - wx) * o.lx + (sky.y - wy) * o.ly) / (md * n)) * Math.min(1, (1100 - md) / 500) : 0; q.pup += (0.62 + 0.1 * o.up - 0.3 * toward - q.pup) * 0.12;
   // (a blink every few seconds, each at her own time; asleep they are shut)
   const b = (o.t + o.i * 1.37) % (3.1 + (o.i % 3) * 0.7), shut = !o.open ? 1 : b < 0.16 && !(o.up > 0.6 && !o.has) ? Math.sin((b / 0.16) * Math.PI) : 0;
-  for (const [ex, ey] of EYES[face0]) {
-    if (shut < 0.97) { put(ctx, `iris${pale}`, ex, ey); const g = q.pup * 1.32; put(ctx, 'pupil', ex + lx * 3.7, ey + ly * 3.7, 0, g, g); const hx = -0.55 * c + 0.7 * s, hy = -0.55 * s - 0.7 * c; put(ctx, 'glint', ex + lx * 3.2 + hx * 4.6, ey + ly * 3.2 + hy * 4.6); put(ctx, 'shade', ex, ey); }
-    if (shut > 0.03) { const p = P[`lid${pale}`], h = p[3] * shut; ctx.save(); ctx.translate(ex, ey); ctx.scale(1 / p[6], 1 / p[6]); ctx.drawImage(im!, p[0], p[1], p[2], p[3], -p[4], p[5] - h, p[2], h); ctx.restore(); }
-  }
-  put(ctx, face0 + pale, 0, 0);
+  put(ctx, (shut > 0.5 ? 'shut' : face0) + pale, 0, 0); if (shut <= 0.5) pupils(ctx, face0, lx, ly, q.pup, a - tilt);
   if (tilt) ctx.rotate(-tilt); ctx.translate(-face.x, -face.y);
   if (o.hands !== false) for (const [i, e] of [[0, -1], [1, 1]] as const) if (!none && !(one && e > 0)) paintHand(ctx, sh(e), to[i], e, pale);
   ctx.restore();
 }
+/** her two pupils, where she looks (lx, ly in her own px), never over the edge of her eyes; `up`: how far the picture is turned, for the light in them comes from above */
+function pupils(c: G, face: string, lx: number, ly: number, size: number, up: number): void { const g = size * 1.32, r = Math.min(3.7, 10 - 8 * g); for (const [ex, ey] of EYES[face]) put(c, 'pupil', ex + lx * r, ey + ly * r, up, g, g); }
 /** a hand, shut on what it holds: from the shoulder's side */
 function paintHand(c: G, from: Pt, at: Pt, e: number, pale: string): void { put(c, `hand${pale}`, at.x - ((at.x - from.x) / 94) * 10, at.y - 10, Math.atan2(at.y - from.y, at.x - from.x) - Math.PI / 2, e, 1); }
 /** her own small bough, her feet over it */
-export function paintBough(c: G, x: number, y: number, wide = 1): void { put(c, 'bough', x, y + 1, 0, wide, 1); }
+export function paintBough(c: G, x: number, y: number, wide = 1): void { put(c, 'bough', x, y - 13, 0, wide, wide); }
 /** so far from the middle his paws are, where she holds him (her own px) */
 export const HOLDS = 17;
 /**
@@ -134,9 +132,8 @@ export function paintSitter(ctx: G, x: number, y: number, up: number, look: Pt, 
   ctx.save(); ctx.translate(x, y); ctx.scale(k, k); const br = Math.sin(t * 1.5 + i) * 0.7;
   for (const e of [-1, 1]) { const S = { x: e * 14, y: -38 + br }, H = { x: e * (30 - 4 * up), y: -14 - (84 + 5 * Math.sin(t * 9 + e)) * up }, B = { x: e * (38 + 8 * up), y: -34 - 18 * up }; if (up > 0.04 || e > 0) { strip(ctx, `arm${P_}`, S, B, H, 88, 0.95); put(ctx, `hand${P_}`, H.x, H.y, Math.atan2(H.y - B.y, H.x - B.x) - Math.PI / 2, e, 1); } }
   put(ctx, `sit${P_}`, 0, 1); ctx.translate(who.asleep ? -4 : 0, (who.asleep ? -56 : -62) + br); if (who.asleep) ctx.rotate(-0.16 + 0.03 * Math.sin(t * 0.8 + i)); ctx.rotate(Math.PI);
-  const n = Math.hypot(look.x, look.y) || 1, lx = -look.x / n, ly = -look.y / n, b = (t + i * 1.9) % 4.3, shut = who.asleep ? 1 : b < 0.2 ? Math.sin((b / 0.2) * Math.PI) : who.young ? 0 : 0.16;
-  for (const [ex, ey] of EYES.calm) { put(ctx, `iris${P_}`, ex, ey); put(ctx, 'pupil', ex + lx * 3.6, ey + ly * 3.6, 0, 0.8, 0.8); put(ctx, 'glint', ex + lx * 3 + 2.4, ey + ly * 3 + 3); put(ctx, 'shade', ex, ey); const p = P[`lid${P_}`], h = p[3] * shut; if (!h) continue; ctx.save(); ctx.translate(ex, ey); ctx.scale(1 / p[6], 1 / p[6]); ctx.drawImage(im!, p[0], p[1], p[2], p[3], -p[4], p[5] - h, p[2], h); ctx.restore(); }
-  put(ctx, `calm${P_}`, 0, 0); if (!who.young) { ctx.rotate(Math.PI); put(ctx, 'beard', -2, 19); } ctx.restore();
+  const n = Math.hypot(look.x, look.y) || 1, lx = -look.x / n, ly = -look.y / n, shut = who.asleep || (t + i * 1.9) % 4.3 < 0.12, face = who.young ? 'calm' : 'old';
+  put(ctx, (shut ? 'shut' : face) + P_, 0, 0); if (!shut) pupils(ctx, 'calm', lx, ly, 0.6, Math.PI); if (!who.young) { ctx.rotate(Math.PI); put(ctx, 'beard', -2, 19); } ctx.restore();
 }
 /** the great bough of a chain, and a floor of the wood: the log, whole, one after another, its ends its own */
 export function paintLog(ctx: G, x0: number, x1: number, y: number): void {
