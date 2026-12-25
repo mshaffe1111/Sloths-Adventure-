@@ -17,17 +17,21 @@ export const PAWS = { deep: 118, near: 24, holds: 0.14, up: 0.5 } as const;
 export const FRIEND = { off: 85, round: 2.9, turns: 1.25, pace: 420, near: 62, /** with fewer petals she does not carry him: she hovers so high by the edge, out of his reach (px), and flies round him and the moon all the same; with none she goes there so soon (s) */ high: 235, soon: 1.9, /** before it, as he says he is sorry: his petals leave his pouch (s after she has come down), one after the other (s), each so long on its way (s); then her brows go up (s), and she goes to the edge (s) */ gives: 0.9, each: 0.18, flies: 0.6, glad: 2.15, goes: 2.9 } as const;
 /** so deep under her line (px) his hands let go of her, and where a fall costs nothing he is put back, so far back from where he left the bank (px) */
 const FREE = { deep: 520, back: 70, moon: 330 } as const;
+/** so near the far ledge (px) he does not take her any more */
+const THERE = 70;
 const LEARNS = 0.6;
 /** the shut bud: he stands on it from this near across (px), so high over its middle (px); it wobbles upward once he has waited so long (s), and again every so often (s); how his flick lifts him before
  *  she has him (px/s); on the way up a push swings him so far (px), so fast (1/s), and a petal is his from this near (px) */
-export const SHUT = { half: 106, top: 34, waits: 4, again: 1.5, hop: 330, swing: 56, by: 8, petal: 42 } as const;
+export const SHUT = { /** the view goes up to the cliff's top for so long (s) */ shows: 1.7, half: 106, top: 34, waits: 4, again: 1.5, hop: 330, swing: 56, by: 8, petal: 42 } as const;
 /** she is in the picture from so far before where she waits (px), the view so wide at most (times the usual: he stays 34 px and more). The look at the whole gap: from so far before her (px); out, held and back
  *  so long (s), so wide at most; and he stands while it is wider than he may run in */
-export const LOOK = { ahead: 920, near: 2.05, from: 370, out: 0.9, hold: 0.7, back: 0.8, wide: 4.6, runs: 2.1 } as const;
+export const LOOK = { ahead: 920, near: 2.05, /** (so far that a thumb held down through it still has over a second of bank before him) */ from: 540, out: 0.9, hold: 0.7, back: 0.8, wide: 4.6, runs: 2.1 } as const;
 /** once more, properly, on the ground */
 const LAST_SORRY = 'I\'m sorry.';
 /** she has run him against the rock, and he is off her */
 const BUMP = 'Oof!';
+/** he waits on the shut bud: Dot, once (at most 8 words) */
+export const SHUT_SAYS = 'Jump! She wants out!';
 const SAYS = ['Sorry!', '...Sorry!', 'SORRY!', 'So sorry!'] as const;
 const BOX = { x0: 0, y0: 0, x1: 0, y1: 0 };
 
@@ -75,6 +79,7 @@ export class MothPiece implements StagePiece {
   private slid = false;
   /** he stands on the bud that shut over her (which bud's row, and how long, s) */
   stand: { m: Moth; t: number } | null = null;
+  private told = false;
   private lastY = 0;
   /** the view's usual width (px), and is he too small in it now to run */
   private usual = Infinity;
@@ -199,10 +204,10 @@ export class MothPiece implements StagePiece {
     for (const g of this.got) for (let k = 0; k < g.length; k++) if (g[k] > 0) g[k] += dt;
     const S = this.stand;
     if (S) {
-      S.t += dt;
+      S.t += dt; if (S.t > SHUT.waits && !this.told) { this.told = true; host.say?.(SHUT_SAYS); }
       p.jumpsLeft = 1; p.isDoubleJumping = false; p.vx = 0; p.vy = -110;
       const b = S.m.row.buds[S.m.bud];
-      BOX.x0 = b.x - 130; BOX.x1 = b.x + 150; BOX.y0 = b.y - 330; BOX.y1 = b.y + 60; host.focus(BOX); host.frame(BOX);
+      BOX.x0 = b.x - 130; BOX.x1 = b.x + 150; BOX.y0 = S.m.row.lift && S.t < SHUT.shows ? Math.min(b.y - 330, S.m.row.lift.y - 70) : b.y - 330; BOX.y1 = b.y + 60; host.focus(BOX); host.frame({ ...BOX, wide: 1.7, rate: 3 }); // (the cliff's top is shown him first, then the view comes back to him: DIRECT-55)
     }
     if (this.edge) { p.jumpsLeft = 0; p.vx = 0; p.vy = -110; }
     // (the flower beside her: whole in the picture, sideways too, as long as she has him before it)
@@ -225,7 +230,6 @@ export class MothPiece implements StagePiece {
   /** he walks toward a gap: she is in the picture long before its edge; and one gap is shown whole, once: the view eases out and back, and while he is too small in it he stands */
   private approach(dt: number, host: PieceHost) {
     const p = host.player, usual = (this.usual = Math.min(this.usual, host.view.w));
-    const was = this.small;
     this.small = false;
     this.moths.forEach((q, i) => {
       const r = q.row, from = r.x - p.x, all = LOOK.out + LOOK.hold + LOOK.back;
@@ -238,8 +242,7 @@ export class MothPiece implements StagePiece {
         host.frame({ ...BOX, wide, rate: 14 });
       } else { BOX.x0 = p.x - 50; BOX.x1 = r.x + 84; BOX.y0 = Math.min(r.y - 50, p.y - 90); BOX.y1 = p.y + 40; host.frame({ ...BOX, wide: LOOK.near, rate: 5 }); }
     });
-    // (the look is over: a thumb held right all through it does not send him off the edge by itself; he waits for a new push, READ-1)
-    if (was && !this.small) this.fresh.setBack();
+    // (the look is over: a thumb still down moves him again by itself. Only a loss takes the old thumb away; the lead, 12-25)
   }
   /** after the engine's own step: he hangs where she is; or he has kicked; or his hands close */
   places(host: PieceHost): boolean {
@@ -349,7 +352,7 @@ export class MothPiece implements StagePiece {
       return true;
     }
     if (this.slid || p.grounded || p.climbing || p.hanging || p.isVineSwinging) return false;
-    for (const q of this.moths) if (mothTaken(q, p.x, p.y, this.soon)) {
+    for (const q of this.moths) if (mothTaken(q, p.x, p.y, this.soon) && !this.there(host, q)) {
       takeMoth(q, p.vx, p.vy);
       this.ox = p.x - q.x; this.oy = p.y - MOTH.hang - q.y; this.feet = p.y;
       this.on = q;
@@ -363,6 +366,8 @@ export class MothPiece implements StagePiece {
     }
     return false;
   }
+  /** the far ledge is right before him, and he is high enough for it: his hands are for that, or she turns round with him an arm's length from it */
+  private there(host: PieceHost, m: Moth): boolean { const p = host.player, far = m.row.x1 + 40; if (far - p.x > THERE || p.vx < -20 || p.x > far + 60) return false; const q = host.platforms.find((z) => !z.broken && z.height >= 50 && Math.abs(z.x - far) < 14); return !!q && p.y < q.y + PAWS.deep - 8; }
   respawn() { this.round = null; this.looksFor = 0; this.on = null; this.stand = null; this.edge = null; this.slid = false; for (const m of this.moths) sendHome(m); this.fresh.setBack(); }
 
   drawHero(ctx: CanvasRenderingContext2D, host: PieceHost): boolean {
@@ -372,10 +377,14 @@ export class MothPiece implements StagePiece {
     return true;
   }
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
-    if (layer === 'world') { if (this.moon) drawGreat(ctx, this.moon, host); for (let i = 0; i < this.moths.length; i++) { const m = this.moths[i], over = m === this.on ? budUnder(m) : -1; m.row.buds.forEach((b, k) => drawBud(ctx, b, m.spent[k], over === k && !!b.tells, m.mode === 'drop' && m.bud === k ? 1 : this.wide[i][k], this.sprung[i][k], host.t, m.mode === 'shut' && m.bud === k ? { t: m.t, up: this.stand ? wobble(this.stand.t) : 0 } : null)); m.row.lift?.petals.forEach((q, k) => drawPetal(ctx, q.x, q.y, this.got[i][k], host.t + k)); if (m.mode !== 'shut' && !this.quiet) drawMoth(ctx, m, host.t, m === this.on || !!this.round?.has && this.round.m === m, host.player.x); } return; }
-    if (this.said) sayWords(ctx, this.said, host);
+    if (layer === 'world') { if (this.moon) drawGreat(ctx, this.moon, host); for (const m of this.moths) if (m.row.buds.length) { const q = host.platforms.find((z) => z.height >= 120 && Math.abs(z.x - m.row.x1 - 40) < 14); if (q) drawRoot(ctx, q.x, q.y); } for (let i = 0; i < this.moths.length; i++) { const m = this.moths[i], over = m === this.on ? budUnder(m) : -1; m.row.buds.forEach((b, k) => drawBud(ctx, b, m.spent[k], over === k && !!b.tells, m.mode === 'drop' && m.bud === k ? 1 : this.wide[i][k], this.sprung[i][k], host.t, m.mode === 'shut' && m.bud === k ? { t: m.t, up: this.stand ? wobble(this.stand.t) : 0 } : null)); m.row.lift?.petals.forEach((q, k) => drawPetal(ctx, q.x, q.y, this.got[i][k], host.t + k)); if (m.mode !== 'shut' && !this.quiet) drawMoth(ctx, m, host.t, m === this.on || !!this.round?.has && this.round.m === m, host.player.x); } return; }
+    if (this.said) sayWords(ctx, this.said, host, overHer(host, this.moths[this.last]));
   }
 }
+/** over his head; and over hers too, as long as they are together: never across her face */
+export function overHer(host: PieceHost, m: Moth): { x: number; y: number } { const p = host.player, near = Math.max(0, Math.min(1, (170 - Math.abs(p.x - m.x)) / 60)), y = p.y - 104, top = Math.min(y, m.y - 58); return { x: p.x, y: y + (top - y) * near }; }
+/** gray: a young root at the edge of a bank, for his hand on the way up */
+function drawRoot(ctx: CanvasRenderingContext2D, x: number, y: number): void { ctx.save(); ctx.translate(x, y); ctx.strokeStyle = '#6f7a6a'; ctx.lineWidth = 9; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(34, 4); ctx.quadraticCurveTo(4, -8, -8, -40); ctx.quadraticCurveTo(-14, -66, -2, -86); ctx.moveTo(6, 2); ctx.quadraticCurveTo(-16, 6, -14, 46); ctx.stroke(); ctx.restore(); }
 
 /** what he says to her, over his head, 1 s */
 export function sayWords(ctx: CanvasRenderingContext2D, s: { text: string; t: number }, host: PieceHost, over = { x: host.player.x, y: host.player.y - 104 }): void {
@@ -417,7 +426,7 @@ function drawShut(ctx: CanvasRenderingContext2D, b: BudRow, t: number, up: numbe
   ctx.restore();
 }
 /** gray: a round bud on a stalk. Ready it is pale and a little open; it opens as she comes near, and is wide when a kick is right (`light`: a beam too, where he learns it); it has thrown: shut, dark */
-function drawBud(ctx: CanvasRenderingContext2D, b: BudRow, spent: boolean, light: boolean, wide: number, since: number, t: number, inside: { t: number; up: number } | null): void {
+export function drawBud(ctx: CanvasRenderingContext2D, b: BudRow, spent: boolean, light: boolean, wide: number, since: number, t: number, inside: { t: number; up: number } | null): void {
   if (inside) return drawShut(ctx, b, inside.t, inside.up);
   const { x, y } = b, lean = b.on < 0 ? -0.5 : 0.12, give = since < 0.5 ? Math.sin(Math.min(1, since / BUD.holds) * Math.PI * 0.5) * Math.max(0, 1 - Math.max(0, since - BUD.holds) * 5) : 0, open = since < 0.45 ? 1 : spent ? 0 : 0.3 + 0.04 * Math.sin(t * 2 + x) * (1 - wide) + 0.7 * wide;
   ctx.save();
@@ -524,4 +533,4 @@ function drawGreat(ctx: CanvasRenderingContext2D, O: NonNullable<MothPiece['moon
   ctx.restore();
 }
 
-export const MOTH_PIECE: PieceKind = { id: 'moth', start: (stage, host) => (stage.moths?.length && !stage.moths.some((r) => r.along || r.lamps) ? new MothPiece(host, stage.moths, stage.greatMoth) : null) };
+export const MOTH_PIECE: PieceKind = { id: 'moth', start: (stage, host) => (stage.moths?.length && !stage.moths.some((r) => r.along || r.lamps || r.meets) ? new MothPiece(host, stage.moths, stage.greatMoth) : null) };

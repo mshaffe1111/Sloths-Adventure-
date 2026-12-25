@@ -139,15 +139,18 @@ test('she never flies through rock, not even to come and look at him', () => {
 });
 
 test('the look at the whole gap: he stands while he is too small to run, and is let go again; and she is in the picture two seconds before the first edge', () => {
-  const { sim, edge, floor } = toy('last'), p = sim.p;
-  sim.stand(edge - 620, floor);
-  let stood = 0;
-  for (let t = 0; t < 8; t += DT) { sim.frame({ right: true }); if (Math.abs(p.vx) < 5 && t > 0.3) stood += DT; }
-  assert.ok(p.grounded && p.x < edge - 60, `a thumb held right all through it does not send him off the edge: ${(edge - p.x).toFixed(0)} px before it`);
-  assert.ok(stood > 4, 'he waits');
-  for (let k = 0; k < 3; k++) sim.frame({});
-  for (let t = 0; t < 2 && p.x < edge - 20; t += DT) sim.frame({ right: true });
-  assert.ok(p.x >= edge - 20, 'a new push, and he goes');
+  for (const [w, h] of [[390, 844], [844, 390]]) {
+  const { sim, edge, floor } = toy('last'), p = sim.p, e = sim.e as unknown as Record<string, unknown>;
+  delete e.updateCamera; e.viewCssW = w; e.viewCssH = h; // (the real camera on a phone, both ways up)
+  sim.stand(edge - 760, floor);
+  // (the lead, 12-25: only a loss takes the old thumb away. The picture draws back, stands, and the thumb that is still down moves him again by itself, with over a second of bank before him)
+  let stood = 0, on = NaN, at = NaN; const from = p.x;
+  // (sideways he is big enough all the while: he runs on through it)
+  if (w > h) { for (let t = 0; t < 8 && p.x < edge - 20; t += DT) { sim.frame({ right: true }); assert.ok(p.x < from + 20 || Math.abs(p.vx) > 100, 'sideways he never stops'); } assert.ok(p.x >= edge - 20); continue; }
+  for (let t = 0; t < 8 && p.x < edge - 20; t += DT) { sim.frame({ right: true }); if (Math.abs(p.vx) < 5 && p.x > from + 20) stood += DT; else if (stood > 0.5 && Number.isNaN(on)) { on = t; at = p.x; } if (p.x >= edge - 20) assert.ok(t - on >= 1, `over a second to the edge: ${(t - on).toFixed(2)} s`); }
+  assert.ok(stood > 1 && stood < 3, `he waits ${stood.toFixed(1)} s, no longer than the look`); assert.ok(p.x <= edge + 20, 'and has not fallen');
+  assert.ok(edge - at > 300 && p.x >= edge - 20, `the same thumb, and he goes, ${(edge - at).toFixed(0)} px before the edge`);
+  }
 });
 
 for (const part of ['first', 'stairs', 'last'] as const) test(`${part}: a quick and a slow hand get over with an ordinary flick, the finger off within a quarter of a second, and with one that stays; mashing or holding right never does`, () => {
@@ -242,5 +245,34 @@ test('the third bud opens only as she turns her back: before that it is shut whe
     const open = row.buds.map((_, k) => budOpens(m, k)).filter((q) => q === 1).length;
     if (kicks < 2) assert.ok(budOpens(m, 2) === 0 && budUnder(m) !== 2, `after ${kicks} pushes, at ${x}`);
     assert.ok(open <= 1, `after ${kicks} pushes, at ${x}: ${open} open`);
+  }
+});
+
+test('the first gap teaches the trick: with one push nobody is over without her flower, whenever he pushes, one hop or two, the leaf held or not (DIRECT-55)', () => {
+  let ways = 0;
+  for (const hops of [1, 2]) for (const leaf of [false, true]) for (let w = 0.1; w < 3.2; w += 0.15) {
+    const { sim, edge, floor } = toy('first'), p = sim.p, piece = (sim.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'moth') as unknown as MothPiece, m = piece.moths[0];
+    sim.stand(edge - 220, floor); for (let k = 0; k < 20; k++) sim.frame({});
+    let hop = NaN, hung = 0, off = NaN;
+    for (let t = 0; t < 9; t += DT) {
+      let pad: Pad = { right: true };
+      if (Number.isNaN(hop) && p.x > edge - 24) { hop = t; pad = { right: true, press: true, jump: true }; } else if (hop >= 0 && hops === 2 && !piece.on && Number.isNaN(off) && Math.abs(t - hop - 0.3) < DT / 2) pad = { right: true, press: true, jump: true }; else if (t < hop + 0.15) pad.jump = true;
+      if (piece.on && Number.isNaN(off)) { hung += DT; if (hung >= w) { pad = { right: true, press: true, jump: true }; off = t; } } else if (off >= 0) pad = { right: true, jump: t < off + 0.12 || leaf };
+      sim.frame(pad);
+      if (p.grounded && p.x > m.row.x1 + 34) { assert.ok(m.spent.some(Boolean), `over without a flower: ${hops} hops, ${leaf ? 'leaf' : 'no leaf'}, push after ${w.toFixed(2)} s`); break; }
+      if (hop >= 0 && t > hop + 0.5 && p.grounded) break;
+    }
+    ways++;
+  }
+  assert.ok(ways > 80);
+});
+
+test('an arm\'s length from the far ledge and high enough for it his hands are for the ledge: she does not take him away from it with her back turned', () => {
+  for (const part of ['first', 'last'] as const) for (const over of [-30, 10, 50]) for (const off of [20, 50]) {
+    const { sim } = toy(part), p = sim.p, piece = (sim.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'moth') as unknown as MothPiece, m = piece.moths[0], far = m.row.x1 + 40, ledge = sim.platforms.find((q) => q.height >= 50 && Math.abs(q.x - far) < 14)!;
+    for (let k = 0; k < 4; k++) sim.frame({});
+    m.kicks = 5; m.mode = 'back'; m.x = far - off; m.y = ledge.y + over - MOTH.hang; m.line = m.y; p.x = far - off; p.y = ledge.y + over; p.vx = 150; p.vy = 80; p.grounded = false;
+    for (let t = 0; t < 2.5 && (!p.grounded || piece.carries()); t += DT) sim.frame({ right: true });
+    assert.ok(p.grounded && p.x > far - 12 && Math.abs(p.y - ledge.y) < 6 && !piece.log.some((l) => l.what === 'take'), `${part}, feet ${over} under its top, ${off} before it`);
   }
 });

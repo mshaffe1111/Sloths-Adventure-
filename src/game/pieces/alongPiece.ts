@@ -8,11 +8,11 @@ import { sound } from '../audio.ts';
 import { FreshThumb } from '../freshThumb.ts';
 import { drawHeroSloth } from '../vectorArt.ts';
 import { kickMoth, MOTH, newMoth, takeMoth, type Moth, type MothRow } from '../moth.ts';
-import { drawMoth, drawPetal, sayWords } from './mothPiece.ts';
+import { drawMoth, drawPetal, overHer, sayWords } from './mothPiece.ts';
 
 /** she hovers so high over a floor (px); his hands reach her from so near across (px); she sulks where she sat so long (s); she heaves him up a step this high at most (px), so fast (s); a fall is over so far
  *  under the bank he left (px), and he is back so far from its edge (px) */
-export const ALONG = { hover: 128, near: 46, sulks: 1.1, step: 92, heave: 0.3, deep: 330, back: 170, /** he has gone on without her: this far ahead of her (px) she comes after him, never nearer than that by herself, so he always sees her (DIRECT-64) */ trails: 250, /** pushed off over a gap she waits so near the edge of the bank he left (px): one ordinary hop back, and his hands reach her */ edge: 60, /** he jumps to her: coming down so near her (px) he sees her bend toward him, so fast (px/s) */ bends: { from: 210, by: 280 }, /** off an edge she carries him on nearly level so long (s), so fast (px/s), sinking so slowly (px/s); then she can no more (px/s): she has to be worth the two hops he gives up for her */ holds: 1.7, on: 215, sink: 12, tired: 210, /** pushed off she throws him so high: clearly higher than his own two hops (px/s) */ up: 960, /** a petal is his from this near his body or his paws (px) */ petal: 44, /** the picture comes close to him from so far before an edge he walks to with her (px) till so long after (s) */ close: { from: 150, s: 0.55 } } as const;
+export const ALONG = { hover: 128, near: 46, /** in the air her wing will do: so near across, up or down (px; READ-1) */ wing: [80, 96], sulks: 1.1, step: 92, heave: 0.3, deep: 330, back: 170, /** he has gone on without her: this far ahead of her (px) she comes after him, never nearer than that by herself, so he always sees her (DIRECT-64) */ trails: 250, /** pushed off over a gap she waits so near the edge of the bank he left (px): one ordinary hop back, and his hands reach her */ edge: 60, /** he jumps to her: coming down so near her (px) he sees her bend toward him, so fast (px/s) */ bends: { from: 210, by: 280 }, /** off an edge she carries him on nearly level so long (s), so fast (px/s), sinking so slowly (px/s); then she can no more (px/s): she has to be worth the two hops he gives up for her */ holds: 1.7, on: 215, sink: 12, tired: 210, /** pushed off she throws him so high: clearly higher than his own two hops (px/s) */ up: 960, /** a petal is his from this near his body or his paws (px) */ petal: 44, /** the picture comes close to him from so far before an edge he walks to with her (px) till so long after (s) */ close: { from: 150, s: 0.55 } } as const;
 const SAYS = ['Sorry!', '...Sorry!', 'SORRY!', 'So sorry!'] as const;
 const BOX = { x0: 0, y0: 0, x1: 0, y1: 0 };
 
@@ -166,7 +166,8 @@ export class AlongPiece implements StagePiece {
       return true;
     }
     // (his hands close by themselves, walking under her or in the air)
-    if ((m.mode === 'wait' || m.mode === 'home') && this.sits < 0 && Math.abs(p.x - m.x) < ALONG.near && Math.abs(p.y - MOTH.hang - m.y) < 74) {
+    const wing = !p.grounded && m.x > this.stood.x0 - 10 && m.x < this.stood.x1 + 10; // (over the bank he hopped from, not across a gap)
+    if ((m.mode === 'wait' || m.mode === 'home') && this.sits < 0 && Math.abs(p.x - m.x) < (wing ? ALONG.wing[0] : ALONG.near) && Math.abs(p.y - MOTH.hang - m.y) < (wing ? ALONG.wing[1] : 74)) {
       this.called = false; this.calls = null;
       m.mode = 'held'; m.t = 0; this.note(host, 'take'); sound.playKnock();
       if (p.grounded) { this.has = 'walks'; return false; }
@@ -198,7 +199,7 @@ export class AlongPiece implements StagePiece {
   }
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
     if (layer === 'world') { (this.m.row.petals ?? []).forEach((q, k) => drawPetal(ctx, q.x, q.y, this.got[k], host.t + k, 1.6)); if (!this.quiet) drawMoth(ctx, this.m, host.t, this.has !== 'no', host.player.x); }
-    else { if (this.said) sayWords(ctx, this.said, host); if (this.calls && this.calls.t >= 0 && !this.quiet) sayWords(ctx, this.calls, host, { x: this.m.x, y: this.m.y - 52 }); }
+    else { if (this.said) sayWords(ctx, this.said, host, overHer(host, this.m)); if (this.calls && this.calls.t >= 0 && !this.quiet) sayWords(ctx, this.calls, host, { x: this.m.x, y: this.m.y - 52 }); }
   }
 }
 

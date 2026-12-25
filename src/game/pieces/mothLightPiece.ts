@@ -7,9 +7,10 @@
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import { sound } from '../audio.ts';
 import { FreshThumb } from '../freshThumb.ts';
+import { PHYS } from '../physics.ts';
 import { drawHeroSloth } from '../vectorArt.ts';
 import { MOTH, newMoth, type Moth, type MothRow } from '../moth.ts';
-import { drawMoth, drawPetal, sayWords } from './mothPiece.ts';
+import { drawMoth, drawPetal, overHer, sayWords } from './mothPiece.ts';
 
 /** her pace to the light (px/s); once round it (s); as he lets go he keeps so much of her pace, and hops so high on top (px/s); his hands close again after so long (s), from so near (px); a fall is over so far
  *  under the bank he left (px); she comes after him once he is so far past the lamp (px) and still so high over the bank (px), at this pace (px/s); who only hangs on: after so many rounds the fireflies go to sleep, and his hands let go */
@@ -17,7 +18,12 @@ export const MOTH_LIGHT = { pace: 330, round: 2.2, keeps: 1.2, hop: 330, again: 
 /** HE THROWS THE LIGHT (the lead, 12-24): a jar on a long string over his bank; walked into, he has it in his paws (from this near, px), and his flick throws it instead of a hop: it swings over to its hook (s), lights up,
  *  and she, sulking behind him, sees it (s later) and flies to it over his head, too high for him from the ground: only a leap as she passes takes him along (his hands close from this near, across and up or down, px).
  *  A miss: round the light so often without him, then it goes out, the jar swings back (s), and she comes back by herself */
-export const THROW = { takes: 40, flies: 0.5, sees: 0.32, /** her pace over his head to the light (px/s): seen 0.9 s before, in a picture where he is 45 px tall */ comes: 270, across: 58, high: 62, rounds: 1.5, back: 0.7, /** nobody is told: after so many misses at one of them, and again after so many, she comes slower (times), his hands reach her from further off (px), and she flies round the light as much slower, at every lamp: more time to let go */ kind: { after: [3, 5], slower: 0.8, more: 22 } } as const;
+export const THROW = { takes: 40, /** ... and a punch from this near sends it off without his paws on it (px) */ fist: 90, flies: 0.5, sees: 0.32, /** her pace over his head to the light (px/s): seen 0.9 s before, in a picture where he is 45 px tall */ comes: 270, across: 58, high: 62, rounds: 1.5, back: 0.7, /** nobody is told: after so many misses at one of them, and again after so many, she comes slower (times), his hands reach her from further off (px), and she flies round the light as much slower, at every lamp: more time to let go */ kind: { after: [3, 5], slower: 0.8, more: 22, /** and at a light over his own bank she waits for him, right over him, so long (s; the lead, 12-25); and once more with him, on each round, where letting go brings him over (radians on from the near side) */ waits: 1, there: 2.18 } } as const;
+/** let go while she carries him UP: that always takes him somewhere (DIRECT-55, the lead 12-25): over, if a push this strong at most will do it (px/s), so fast on (px/s) and so far on to the ledge (px); if not, back on to the bank he came from,
+ *  so far from its edge */
+export const RISING = { up: 780, on: 285, past: 34, back: 60 } as const;
+/** how long he is in the air (s), thrown up so fast (px/s), till he is `drop` lower (the engine's own pull: physics.ts) */
+const airTime = (up: number, drop: number): number => { const h = (up * up) / (2 * PHYS.gravUp), down = Math.max(0, h + drop), t = PHYS.maxFall / PHYS.gravDown, first = (PHYS.gravDown / 2) * t * t; return up / PHYS.gravUp + (down < first ? Math.sqrt((2 * down) / PHYS.gravDown) : t + (down - first) / PHYS.maxFall); };
 const BOX = { x0: 0, y0: 0, x1: 0, y1: 0 };
 
 export class MothLightPiece implements StagePiece {
@@ -42,6 +48,10 @@ export class MothLightPiece implements StagePiece {
   private chases = false;
   /** the fireflies have gone to sleep: till he stands again */
   private asleep = false;
+  /** he has let go of her: nobody takes him back till he has stood somewhere, or she has come after him from lamp to lamp (DIRECT-55, the lead 12-25) */
+  private free = false;
+  /** ... and so fast he flies then, whatever his thumb does, till he stands */
+  private flies: number | null = null;
   private since = 9;
   /** the jar of the lamp he is before: on its string over his bank, in his paws, on its way over, on its hook; on its way back */
   jar: 'lies' | 'paws' | 'flies' | 'hooked' | 'back' = 'lies';
@@ -49,7 +59,14 @@ export class MothLightPiece implements StagePiece {
   readonly missed: number[] = [];
   private get eased(): number { const n = this.missed[this.at] ?? 0; return THROW.kind.after.filter((q) => n >= q).length; }
   private miss() { this.missed[this.at] = (this.missed[this.at] ?? 0) + 1; }
+  /** so long it still burns (s; unset: nobody asks) */
+  private left = 99;
+  /** she has waited over him so long, this throw (s) */
+  private waited = 0;
+  private there = 0;
   private jarT = 0;
+  private hit = false;
+  private dt = 0;
   private jarX = 0;
   private jarY = 0;
   private ox = 0;
@@ -70,6 +87,7 @@ export class MothLightPiece implements StagePiece {
   private get lit(): number { return this.lits[this.at]; }
   holdsHim(): boolean { return this.fresh.holds(); }
   step(dt: number, host: PieceHost) {
+    this.dt = dt;
     const p = host.player, m = this.m;
     if (this.said && (this.said.t += dt) > 1) this.said = null;
     this.since += dt;
@@ -77,7 +95,8 @@ export class MothLightPiece implements StagePiece {
     if (p.grounded && !this.has) {
       const q = host.platforms.find((z) => !z.broken && z.height > 120 && p.x > z.x - 12 && p.x < z.x + z.width + 12 && Math.abs(z.y - p.y) < 14);
       if (q) { this.stood.x = p.x; this.stood.y = p.y; this.stood.x0 = q.x; this.stood.x1 = q.x + q.width; }
-      this.asleep = false;
+      if (this.flies !== null && this.flies < 0) this.fresh.setBack(); // (brought back: the thumb that still pushes on does not send him off the edge again)
+      this.asleep = this.free = false; this.flies = null;
       // (on firm ground: the light behind him goes out, and she is before the next one, or before the same again)
       this.chases = false; let k = this.lamps.findIndex((z) => (z.until ?? z.x) > p.x && !z.after); if (k < 0) k = this.lamps.length;
       if (this.flew) { this.flew = false; if (k !== this.at) this.log.push({ t: host.t, what: 'over', x: p.x, y: p.y }); else this.miss(); }
@@ -91,8 +110,10 @@ export class MothLightPiece implements StagePiece {
       // (he flies into the dark: this lamp goes out, the next lights up, and she comes for him)
       this.at++; this.a = NaN; this.chases = true; this.lits[this.at] = 0.01; m.mode = 'held'; this.log.push({ t: host.t, what: 'after', x: p.x, y: p.y });
     }
+    if (this.flies !== null) { p.vx = this.flies; if (p.y > this.stood.y + 40) this.flies = null; }
     const L = this.lamps[this.at];
     this.lits.forEach((v, k) => { this.lits[k] = k === this.at ? (!this.asleep && (this.has || this.chases || v > 0) ? Math.min(1, v + 3 * dt) : Math.max(0, v - 4 * dt)) : Math.max(0, v - 4 * dt); });
+    this.left = 99; if (this.has && !Number.isNaN(this.a)) this.left = (MOTH_LIGHT.rounds * Math.PI * 2 - Math.abs(this.a - Math.PI)) / this.pace();
     if (L.jar) this.throws(L, L.jar, dt, host);
     m.mood = this.mood * (1 - this.lit); // (cross with him, till she sees the light)
     if (m.mode === 'home' || m.mode === 'wait') {
@@ -100,7 +121,7 @@ export class MothLightPiece implements StagePiece {
       const q = L.waits, dx = q.x - m.x, dy = q.y - m.y, d = Math.hypot(dx, dy), by = Math.min(d, (d > 700 ? 1500 : 700) * dt);
       if (d < 2) { m.mode = 'wait'; m.vx = m.vy = 0; } else { m.x += (dx / d) * by; m.y += (dy / d) * by; m.vx = dx; }
     } else if (this.chases) {
-      const tx = p.x, ty = p.y - MOTH.hang, d = Math.hypot(tx - m.x, ty - m.y), by = Math.min(d, MOTH_LIGHT.after * dt);
+      const tx = p.x, ty = p.y - MOTH.hang, d = Math.hypot(tx - m.x, ty - m.y), by = Math.min(d, Math.max(MOTH_LIGHT.after, p.vy + 300) * dt); // (faster than he falls)
       if (d > 0.01) { m.vx = ((tx - m.x) / d) * MOTH_LIGHT.after; m.x += ((tx - m.x) / d) * by; m.y += ((ty - m.y) / d) * by; }
     } else if (Number.isNaN(this.a)) {
       // (to the circle's near side, where she can turn into it)
@@ -108,8 +129,11 @@ export class MothLightPiece implements StagePiece {
       if (d <= by) this.a = a0 + (by - d) / L.r * dir; else { m.vx = ((tx - m.x) / d) * pace; m.vy = ((ty - m.y) / d) * pace; m.x += m.vx * dt; m.y += m.vy * dt; }
     }
     if (!Number.isNaN(this.a)) {
-      const dir = L.dir ?? 1, w = ((Math.PI * 2) / MOTH_LIGHT.round) * dir * THROW.kind.slower ** this.eased;
-      this.a += w * dt; m.x = L.x + Math.cos(this.a) * L.r; m.y = L.y + Math.sin(this.a) * L.r; m.vx = -Math.sin(this.a) * L.r * w; m.vy = Math.cos(this.a) * L.r * w;
+      const dir = L.dir ?? 1, w = this.pace() * dir;
+      const kind = !!L.foot && !!L.jar && this.eased >= THROW.kind.after.length, on = this.a - Math.PI - THROW.kind.there, near = on - Math.floor(on / (Math.PI * 2)) * Math.PI * 2 < 0.2;
+      if (!near) this.there = 0;
+      const stay = kind && (this.has ? near && (this.there += dt) < THROW.kind.waits : !this.flew && (this.waited += dt) < THROW.kind.waits);
+      this.a += stay ? 0 : w * dt; m.x = L.x + Math.cos(this.a) * L.r; m.y = L.y + Math.sin(this.a) * L.r; m.vx = -Math.sin(this.a) * L.r * w; m.vy = Math.cos(this.a) * L.r * w;
     }
     if (this.has && !Number.isNaN(this.a) && Math.abs(this.a - Math.PI) > MOTH_LIGHT.rounds * Math.PI * 2) { this.has = false; this.asleep = true; p.vx = m.vx * 0.3; p.vy = 0; }
     if (this.has) { p.jumpsLeft = 1; p.isDoubleJumping = false; p.vx = m.vx; p.vy = -110; }
@@ -129,16 +153,21 @@ export class MothLightPiece implements StagePiece {
       this.jarX += (to.x - this.jarX) * k; this.jarY += (to.y - this.jarY) * k;
       if (u >= 1) { this.jarX = to.x; this.jarY = to.y; if (this.jar === 'flies') { this.jar = 'hooked'; this.jarT = 0; this.lits[this.at] = 0.01; this.log.push({ t: host.t, what: 'lit', x: p.x, y: p.y }); sound.playKnock(); } else this.jar = 'lies'; }
     } else if (this.jar === 'hooked') {
-      if ((m.mode === 'wait' || m.mode === 'home') && this.jarT > THROW.sees) { m.mode = 'held'; m.t = 0; this.a = NaN; }
+      if ((m.mode === 'wait' || m.mode === 'home') && this.jarT > THROW.sees) { m.mode = 'held'; m.t = 0; this.a = NaN; this.waited = 0; }
       // (she has gone round it without him: it goes out, and all is as it was)
-      if (!this.has && !this.flew && !Number.isNaN(this.a) && Math.abs(this.a - (L.foot ? Math.PI / 2 : Math.PI)) > Math.max(1.1, THROW.rounds * THROW.kind.slower ** this.eased) * Math.PI * 2) { this.miss(); this.lits.fill(0); this.a = NaN; m.mode = 'home'; this.jarBack(); }
+      const over = Math.max(1.1, THROW.rounds * THROW.kind.slower ** this.eased) * Math.PI * 2 - Math.abs(this.a - (L.foot ? Math.PI / 2 : Math.PI)); if (!this.has && over >= 0) this.left = over / this.pace(); // (its last two seconds it flickers)
+      if (!this.has && !this.flew && over < 0 && p.grounded) { this.miss(); this.lits.fill(0); this.a = NaN; m.mode = 'home'; this.jarBack(); }
     }
     // (him, her behind him, the hook: she is seen coming all the way)
     if (p.grounded && (L.until ?? L.x) > p.x && this.jar !== 'back' && (this.jar !== 'lies' || J.x - p.x < 260)) { const sees = this.jar !== 'lies'; BOX.x0 = Math.min(p.x - 40, sees && m.x < p.x ? Math.max(m.x - 4, p.x - 200) : p.x - 40); BOX.x1 = Math.max(L.x + 2, p.x + 40, sees && m.x > p.x ? Math.min(m.x + 4, p.x + 306) : 0); BOX.y0 = Math.min(L.y - 36, m.y - 34); BOX.y1 = p.y + 14; host.frame({ ...BOX, wide: 1.55, rate: 4 }); host.focus(BOX); }
   }
   places(host: PieceHost): boolean {
     const p = host.player, m = this.m, J = this.lamps[this.at]?.jar;
-    // (the jar in his paws: his flick throws it, and he stays where he stands)
+    // (all the way he was thrown, whatever his thumb does; not into a wall)
+    if (this.flies !== null && !p.grounded && !this.has && p.vx * this.flies > 0 && Math.abs(p.vx) > 60) { p.x += (this.flies - p.vx) * this.dt; p.vx = this.flies; }
+    // (the jar in his paws: a punch throws it as well as a flick)
+    { const hits = !!(p.punching || p.kicking), now = hits && !this.hit; this.hit = hits; if (J && now && p.grounded && (this.jar === 'paws' || (this.jar === 'lies' && Math.abs(p.x - J.x) < THROW.fist))) { this.jar = 'flies'; this.jarT = 0; this.log.push({ t: host.t, what: 'throw', x: p.x, y: p.y }); } }
+    // (his flick throws it, and he stays where he stands)
     if (J && this.jar === 'paws' && !p.grounded) {
       if (p.vy < -150) { p.y = this.stood.y; p.vy = 0; p.grounded = true; p.jumpsLeft = 2; p.isDoubleJumping = false; this.jar = 'flies'; this.jarT = 0; this.log.push({ t: host.t, what: 'throw', x: p.x, y: p.y }); return true; }
       if (p.y > this.stood.y + 30) this.jarBack(); // (over the edge with it: it slips out of his paws)
@@ -146,8 +175,8 @@ export class MothLightPiece implements StagePiece {
     if (this.has) {
       if (p.isDoubleJumping && p.jumpsLeft === 0) {
         // (he lets go: on the way she was going)
-        this.has = false; this.since = 0;
-        { const as = THROW.kind.slower ** -this.eased; host.toss?.(MOTH_LIGHT.hop - m.vy * MOTH_LIGHT.keeps * as, m.vx * MOTH_LIGHT.keeps * as); } // (as far as ever)
+        this.has = false; this.since = 0; this.free = true;
+        { const as = THROW.kind.slower ** -this.eased, v = this.goes(host, MOTH_LIGHT.hop - m.vy * MOTH_LIGHT.keeps * as, m.vx * MOTH_LIGHT.keeps * as); host.toss?.(v.up, v.vx); } // (as far as ever)
         p.jumpsLeft = 0;
         this.said = { text: 'Thank you!', t: -0.2 }; // (once he is clear of her)
         this.log.push({ t: host.t, what: 'off', x: p.x, y: p.y, a: this.a }); sound.playKnock();
@@ -158,15 +187,34 @@ export class MothLightPiece implements StagePiece {
       p.x = x; p.y = y; p.vx = m.vx; p.vy = 0; p.grounded = false;
       return true;
     }
-    if (!this.asleep && this.since > MOTH_LIGHT.again * (1 + 0.6 * this.eased) && Math.abs(p.x - m.x) < (J ? (J.near ?? THROW.across) + THROW.kind.more * this.eased : MOTH_LIGHT.near) && Math.abs(p.y - MOTH.hang - m.y) < (J ? THROW.high + THROW.kind.more * this.eased : 80) && (!J || this.jar === 'hooked') && ((!J && m.mode === 'wait') || (!p.grounded && (m.mode === 'home' || m.mode === 'held')))) {
-      this.has = true; this.chases = false; this.flew = true; this.said = null; // (it would stand across her face)
+    if (!this.asleep && (!this.free || this.chases) && this.since > MOTH_LIGHT.again && Math.abs(p.x - m.x) < (J ? (J.near ?? THROW.across) + THROW.kind.more * this.eased : MOTH_LIGHT.near) && Math.abs(p.y - MOTH.hang - m.y) < (J ? THROW.high + THROW.kind.more * this.eased : 80) && (!J || this.jar === 'hooked') && ((!J && m.mode === 'wait') || (!p.grounded && (m.mode === 'home' || m.mode === 'held')))) {
+      this.has = true; this.chases = this.free = false; this.flies = null; this.flew = true; this.said = null; // (it would stand across her face)
       m.mode = 'held'; m.t = 0; this.ox = p.x - m.x; this.oy = p.y - MOTH.hang - m.y; p.jumpsLeft = 1; p.isDoubleJumping = false; p.vy = 0;
       this.log.push({ t: host.t, what: 'take', x: p.x, y: p.y }); sound.playKnock();
       return true;
     }
     return false;
   }
-  respawn() { this.jarBack(); this.has = this.chases = this.asleep = false; this.lits.fill(0); while (this.lamps[this.at]?.after) this.at--; this.a = NaN; this.m.mode = 'home'; this.fresh.setBack(); }
+  /** how fast she goes round (radians/s) */
+  private pace(): number { return ((Math.PI * 2) / MOTH_LIGHT.round) * THROW.kind.slower ** this.eased; }
+  /** how he flies off her: the way she was going; while she carries him up, somewhere he can stand */
+  private goes(host: PieceHost, up: number, vx: number): { up: number; vx: number } {
+    const p = host.player, L = this.lamps[this.at], R = RISING, x = (L.until ?? NaN) + 18, far = host.platforms.find((q) => !q.broken && q.height > 120 && Math.abs(q.x - x) < 6);
+    if (this.m.vy > 60 || (this.m.y > L.y + 0.9 * L.r && (this.m.vx > 0 || this.m.vy > -20) && !this.lamps[this.at + 1]?.after)) return { up, vx }; // (down, or along the foot and away from his bank: that is his fall)
+    // (from lamp to lamp: out into the dark, and she comes after him)
+    if (this.lamps[this.at + 1]?.after) { const dx = L.x + MOTH_LIGHT.past + 30 - p.x, low = this.stood.y - MOTH_LIGHT.over - 30 - p.y; let u = up; while (u < R.up && airTime(u, low) < dx / R.on) u += 10; this.flies = Math.max(vx, R.on); return { up: u, vx: this.flies }; }
+    if (!far) return { up, vx };
+    const dx = far.x + R.past - p.x, t = dx / R.on; let need = 200; while (need <= R.up && airTime(need, far.y - p.y) < t) need += 10;
+    if (vx * airTime(up, far.y - p.y) >= dx) this.flies = vx;
+    else if (need <= R.up) { up = Math.max(up, need); this.flies = vx = dx / airTime(up, far.y - p.y); }
+    else if (!L.foot) {
+      const home = (this.stood.x1 - R.back - p.x) / airTime(MOTH_LIGHT.hop, this.stood.y - p.y);
+      // (that bank is two lamps away: over then, with all there is)
+      if (Math.abs(home) < R.on * 1.6) { up = MOTH_LIGHT.hop; this.flies = vx = home; } else { up = R.up; this.flies = vx = dx / airTime(up, far.y - p.y); }
+    }
+    return { up, vx };
+  }
+  respawn() { this.flies = null; this.jarBack(); this.has = this.chases = this.asleep = this.free = false; this.lits.fill(0); while (this.lamps[this.at]?.after) this.at--; this.a = NaN; this.m.mode = 'home'; this.fresh.setBack(); }
   drawHero(ctx: CanvasRenderingContext2D, host: PieceHost): boolean {
     if (!this.has) return false;
     const p = host.player, lean = Math.max(-0.5, Math.min(0.5, -this.m.vx / 900));
@@ -177,12 +225,15 @@ export class MothLightPiece implements StagePiece {
   }
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
     if (layer === 'world') {
-      this.lamps.forEach((L, k) => { if (!L.jar) { drawLamp(ctx, L.x, L.y, this.lits[k], host.t); return; } const here = k === this.at; drawHook(ctx, L.x, L.y); drawLamp(ctx, here ? this.jarX || L.jar.x : L.jar.x, here ? this.jarY || L.jar.y : L.jar.y, this.lits[k], host.t, { x: (L.x + L.jar.x) / 2, y: L.y - 640 }); });
+      this.lamps.forEach((L, k) => { if (!L.jar) { drawLamp(ctx, L.x, L.y, this.lits[k] * (k === this.at ? flicker(this.left, host.t) : 1), host.t); return; } const here = k === this.at; drawHook(ctx, L.x, L.y); drawLamp(ctx, here ? this.jarX || L.jar.x : L.jar.x, here ? this.jarY || L.jar.y : L.jar.y, this.lits[k] * (here ? flicker(this.left, host.t) : 1), host.t, { x: (L.x + L.jar.x) / 2, y: L.y - 640 }); });
       (this.row.petals ?? []).forEach((q, k) => drawPetal(ctx, q.x, q.y, this.got[k], host.t + k, 1.6));
       if (!this.quiet) drawMoth(ctx, this.m, host.t, this.has, this.lit ? this.lamps[Math.min(this.at, this.lamps.length - 1)].x : host.player.x);
-    } else if (this.said && this.said.t >= 0) sayWords(ctx, this.said, host);
+    } else if (this.said && this.said.t >= 0) sayWords(ctx, this.said, host, overHer(host, this.m));
   }
 }
+/** its last two seconds a light flickers, faster and faster (0..1) */
+const flicker = (left: number, t: number): number => (left >= FLICKER ? 1 : 0.62 + 0.38 * Math.sin(t * (14 + 6 * (FLICKER - left))));
+export const FLICKER = 2;
 /** gray: an empty hook on its string, where a jar belongs */
 function drawHook(ctx: CanvasRenderingContext2D, x: number, y: number): void {
   ctx.save(); ctx.translate(x, y); ctx.strokeStyle = '#6f7a6a'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(0, -58); ctx.lineTo(0, -900); ctx.stroke();

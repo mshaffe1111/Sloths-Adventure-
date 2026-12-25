@@ -14,7 +14,7 @@ import type { Beat, DirectLayout, Floor, Setting } from './lay.ts';
 export const MOTH_TOY = '8-95';
 /** the first bank's end; her line over a bank, and where she waits past its edge; how deep her buds stand under her line */
 export const MOTH_ROW = { edge: 900, line: 128, waits: 150, deep: 250, bank: 430, /** before the last gap: room for the look at it */ look: 640 } as const;
-export const FIRST_GAP = { gap: 700, up: 140, line: 214, waits: 140, bud: 170, near: 50, /** the last push has its light too: a bud so far before the ledge */ home: 100, homeNear: 46, /** ... and it throws her back a little, never into the rock */ homeOn: -60, /** so long she can hold him here (s) */ holds: 1.8 } as const;
+export const FIRST_GAP = { gap: 700, /** so high that nobody gets over without her flower, the leaf held or not (DIRECT-55) */ up: 230, line: 214, waits: 140, bud: 170, near: 50, /** the last push has its light too: a bud so far before the ledge */ home: 100, homeNear: 46, /** ... and it throws her back a little, never into the rock */ homeOn: -60, /** so long she can hold him here (s) */ holds: 1.8 } as const;
 export const STAIRS = { first: 150, every: 230, rise: 50, on: 130, n: 2, near: 54, gap: 650, up: 460, /** one petal beside the way up, on the side away from the cliff: how far beside, how high */ petal: [56, 430] } as const;
 /** each bud: how far on from where she waits, how much lower than the rest, how far on it throws her */
 export const LAST_GAP = { gap: 1130, /** the far bank so much lower */ down: 60, enough: 3, holds: 1.8, buds: [{ at: 110, low: 0, on: 200 }, { at: 440, low: 60, on: 250, near: 36 }, { at: 610, low: 80, on: 140, near: 50, stays: true }, { at: 750, low: 20, on: 110, near: 36 }, /** the last push's light */ { at: 872, low: 60, on: 90, near: 46 }] } as const;
@@ -28,7 +28,7 @@ const lastMoth = (a: number, b: number, F: number): MothRow => { const y = F - M
 
 /** BRING HER ALONG (idea 1, a trial of its own; pieces/alongPiece.ts): she hovers over the first bank; a gap to walk over; a low log; a gap that nobody gets over without her: `gap` wide, `up` higher */
 export const ALONG_WAY = { edge: 860, she: 520, first: 200, bank: 900, log: [420, 520, 44], gap: 440, up: 150, end: 620, /** two petals (from the edge before them; over that floor), higher than his own two hops: over the first gap any push off her throws him to it; over the last one the push that brings him over, a little early */ petals: { first: [195, 335], last: [365, 315] } } as const;
-export type MothPart = 'whole' | 'first' | 'stairs' | 'last' | 'along' | 'light' | 'throw';
+export type MothPart = 'whole' | 'first' | 'stairs' | 'last' | 'along' | 'light' | 'throw' | 'way';
 /** MOTHS GO TO LIGHT (pieces/mothLightPiece.ts): each gap has its lamps: how far on from the edge, how high over the floor, how far round; the ledge past it: how far from the edge, how much higher. The second has a
  *  petal: a little early he has it; over the third hang two, and she goes round the last one the other way */
 export const LIGHT_WAY = { edge: 760, waits: [-40, 128], bank: 560, gaps: [
@@ -69,7 +69,20 @@ function alongLayout(): DirectLayout {
   return { width, height: H, spawn: { x: 200, floor: F }, exit: { x: width - 90, floor: R.F2 }, gray: 'night', fall: 'heart', moths: [R.row],
     beats: [{ name: 'the bank', x0: 0, x1: A.edge + A.first, floors: [down(0, A.edge, F, H)], flags: [{ x: 330, floor: F }] }, ...R.beats] };
 }
+/** THE WAY IN (pieces/mothMeetPiece.ts): a dark wood; three great roots, each a hop higher than the last (from, how high over its floor), solid, so that nobody walks on under them into the dark; the trunk at `out`; up through its leaves; on its roof she sits on her flower, so far before a bank that is
+ *  too high for his own two hops */
+export const WAY_IN = { roots: [[560, 92], [790, 184], [1010, 276]], roof: 412, out: 1230, she: 470, /** so near that who runs on to the bank stands under her */ before: 62, bank: 236, end: 620 } as const;
+function wayRun(F: number, H: number): { beats: Beat[]; row: MothRow; x: number; F: number } {
+  const W = WAY_IN, roof = F - W.roof, top = roof - W.bank, sx = W.out + W.she, wall = sx + W.before;
+  return { x: wall, F: top, row: { x: sx, y: roof - 120, x1: wall, buds: [], meets: { x0: -200, x1: wall, floor: F, roof, top, light: { x: W.roots[2][0] + 120, y: F - W.roots[2][1] }, goes: { x: wall + 520, y: top - 210 } } },
+    beats: [{ name: 'the wood', x0: 0, x1: wall, floors: [down(0, W.roots[0][0], F, H), ...W.roots.map(([x0, up], k) => down(x0, W.roots[k + 1]?.[0] ?? W.out, F - up, H)), down(W.out, wall, roof + 40, H), { x0: 0, x1: wall, y: roof, style: 'moss_stone', thin: 40 }], flags: [] }] }; // (nothing can be lost in here)
+}
+function wayLayout(): DirectLayout {
+  const F = 1700, H = F + 400, R = wayRun(F, H), width = R.x + WAY_IN.end;
+  return { width, height: H, spawn: { x: 200, floor: F }, exit: { x: width - 90, floor: R.F }, gray: 'night', fall: 'heart', moths: [R.row], beats: [...R.beats, { name: 'on the bank', x0: R.x, x1: width, floors: [down(R.x, width, R.F, H)], flags: [{ x: R.x + 200, floor: R.F }] }] };
+}
 export function mothLayout(part: MothPart, _s: Setting): DirectLayout {
+  if (part === 'way') return wayLayout();
   if (part === 'along') return alongLayout();
   if (part === 'light') return lightLayout();
   if (part === 'throw') return lightLayout(THROW_WAY);

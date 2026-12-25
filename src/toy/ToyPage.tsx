@@ -15,7 +15,7 @@ import { threadFixtureLevel } from '../game/threadFixtureStage.ts';
 import { sound } from '../game/audio.ts';
 
 /** a toy: its stage's id, what it has to choose from, how each is laid, and the one line he is told until `gone` says he has seen it */
-export interface Toy { id: string; ways: ReadonlyArray<readonly [string, string]>; lay(way: string, setting: 'normal' | 'easy', seed: number): DirectLayout; line: string; /** [ENG-W5F] his hearts come back as soon as he stands: this toy counts no lives, and no "2 lives left" is said */ lasts?: true; gone(pieces: ReadonlyArray<{ kind: string }>): boolean; /** the line only while he is here (unset: from the start) */ here?(x: number, way: string): boolean }
+export interface Toy { id: string; ways: ReadonlyArray<readonly [string, string]>; lay(way: string, setting: 'normal' | 'easy', seed: number): DirectLayout; line: string | ((way: string) => string); /** [ENG-W5F] his hearts come back as soon as he stands: this toy counts no lives, and no "2 lives left" is said */ lasts?: true; gone(pieces: ReadonlyArray<{ kind: string }>): boolean; /** the line only while he is here (unset: from the start) */ here?(x: number, way: string): boolean; /** [ENG-W5F] what Dot says in this toy: these lines are shown for three seconds when a piece says them */ dot?: readonly string[] }
 
 export function ToyPage({ toy }: { toy: Toy }) {
   const canvas = React.useRef<HTMLCanvasElement>(null);
@@ -28,6 +28,8 @@ export function ToyPage({ toy }: { toy: Toy }) {
   const [done, setDone] = React.useState(false);
   const [told, setTold] = React.useState(true);
   const [here, setHere] = React.useState(!toy.here);
+  const [dot, setDot] = React.useState('');
+  React.useEffect(() => { if (!dot) return; const id = window.setTimeout(() => setDot(''), 3000); return () => window.clearTimeout(id); }, [dot]);
   const [muted, setMuted] = React.useState(sound.isMuted);
 
   const start = React.useCallback(() => {
@@ -39,7 +41,7 @@ export function ToyPage({ toy }: { toy: Toy }) {
     DIRECT_LEVELS[toy.id] = { id: toy.id, layouts: [{ normal: toy.lay(kind.current, 'normal', n), easy: toy.lay(kind.current, 'easy', n) }] };
     input.clearAll();
     engine.current = new GameEngine(canvas.current, { ...threadFixtureLevel(toy.id), unlocked: true }, input, {
-      onProgressUpdate: none, onDefeat: () => start(), onGuide: none, onFatal: none, onVictory: () => setDone(true),
+      onProgressUpdate: none, onDefeat: () => start(), onGuide: toy.dot ? (text: string) => { if (toy.dot!.includes(text)) setDot(text); } : none, onFatal: none, onVictory: () => setDone(true),
     } as unknown as ConstructorParameters<typeof GameEngine>[3]);
     startLoaded(engine.current, false);
   }, [input, toy]);
@@ -60,7 +62,8 @@ export function ToyPage({ toy }: { toy: Toy }) {
       <canvas ref={canvas} className="ft-canvas" />
       {!done && <ControlSwitch inputEngine={input} world={7} />}
       <button type="button" className="ft-chip" aria-label="Switch" aria-expanded={open} onClick={() => setOpen(!open)}>•••</button>
-      {told && here && !done && !open && <p className="ft-line">{toy.line}</p>}
+      {told && here && !done && !open && <p className="ft-line">{typeof toy.line === 'string' ? toy.line : toy.line(kind.current)}</p>}
+      {dot && !done && !open && <p className="ft-line">{dot}</p>}
       {open && (
         <div className="ft-pick" role="dialog" aria-label="The toy">
           <div className="ft-row">

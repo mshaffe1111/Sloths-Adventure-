@@ -107,3 +107,25 @@ test('without her none of the three can be crossed, with two hops and the leaf',
     assert.ok(!(p.grounded && p.x > big[g + 1].x - 12 && p.y <= big[g + 1].y + 4), `throw ${g + 1}, ${start}, ${second}`);
   }
 });
+test('a punch throws the jar as well as a flick, out of his paws or where it hangs before him (DIRECT-55)', () => {
+  for (const near of [0, 70]) {
+    const { sim, big, piece } = toy(), J = piece.lamps[0].jar!;
+    sim.stand(J.x - near, big[0].y); for (let k = 0; k < 6; k++) sim.frame({});
+    assert.equal(piece.jar as string, near ? 'lies' : 'paws');
+    sim.frame({ punch: true }); for (let k = 0; k < 4 && (piece.jar as string) !== 'flies'; k++) sim.frame({});
+    assert.equal(piece.jar, 'flies', `${near} px before it`);
+  }
+});
+test('it flickers for its last two seconds, and never goes out while she has him on their way to it, however late he leapt', () => {
+  const { sim, big, piece } = toy(), L = piece.lamps[0], i = piece as unknown as { left: number; lits: number[] };
+  sim.stand(big[0].x + big[0].width - 90, big[0].y); for (let k = 0; k < 4; k++) sim.frame({});
+  piece.jar = 'hooked'; i.lits[0] = 1; piece.m.mode = 'held'; piece.m.x = L.waits.x; piece.m.y = L.waits.y; piece.a = NaN;
+  let warned = 0;
+  for (let t = 0; t < 12 && piece.jar === 'hooked'; t += DT) { sim.frame({}); if (piece.jar === 'hooked' && i.left < 2) warned += DT; }
+  assert.ok(warned > 1.8 && warned < 2.2 && piece.jar !== 'hooked', `${warned.toFixed(2)} s of warning`);
+  // (he has her a moment before it would have gone out)
+  const z = toy(), M = z.piece.lamps[0], j = z.piece as unknown as { left: number; lits: number[]; flew: boolean };
+  z.sim.stand(z.big[0].x + z.big[0].width - 90, z.big[0].y); for (let k = 0; k < 4; k++) z.sim.frame({});
+  z.piece.jar = 'hooked'; j.lits[0] = 1; z.piece.m.mode = 'held'; z.piece.has = j.flew = true; z.piece.a = NaN; z.piece.m.x = M.waits.x + 60; z.piece.m.y = M.waits.y; z.p.grounded = false;
+  for (let t = 0; t < 6; t += DT) { z.sim.frame({}); assert.ok(z.piece.has && z.piece.jar === 'hooked' && z.piece.lamps.length > 0, `out after ${t.toFixed(1)} s`); }
+});

@@ -20,7 +20,7 @@ const go = (k: number, deg: number, off: number, then: Pad, before = 90) => {
     if (!one && piece.has && piece.at === first && round() >= before) { pad = { ...FLICK, press: true }; one = true; }
     if (piece.has && piece.at === k && since < 0 && round() >= deg) { pad = { ...FLICK, press: true }; since = 0; }
     sim.frame(pad);
-    const end = piece.log.some((l) => l.what === 'fell') ? 'fell' : since < 0 || pad.press ? '' : piece.has ? (piece.at > k ? 'the next lamp' : 'her hands') : p.grounded && p.x > big[bank + 1].x - 12 ? 'over' : '';
+    const end = piece.log.some((l) => l.what === 'fell') ? 'fell' : since < 0 || pad.press ? '' : piece.has ? (piece.at > k ? 'the next lamp' : 'her hands') : p.grounded && p.x > big[bank + 1].x - 12 ? 'over' : p.grounded && since > 0.4 ? 'his bank' : '';
     if (end) return { end, petal: piece.got[0] > 0, at: piece.at };
   }
   return { end: piece.has ? 'still with her' : 'nowhere', petal: piece.got[0] > 0, at: piece.at };
@@ -34,23 +34,54 @@ test('an ordinary flick gets him over at every lamp, whether his finger lifts so
   for (const k of [0, 1, 3]) {
     const s = FLICKS.map(([off, then]) => (good(k, off, then).length * 10 * MOTH_LIGHT.round) / 360), held = (good(k, 99, { right: true, jump: true }).length * 10 * MOTH_LIGHT.round) / 360;
     assert.ok(Math.min(...s) >= 0.35, `lamp ${k + 1}: ${s.map((q) => q.toFixed(2)).join(', ')} s`);
-    assert.ok(held > Math.max(...s), `lamp ${k + 1}: held ${held.toFixed(2)} s, a flick ${Math.max(...s).toFixed(2)} s`);
+    assert.ok(held >= Math.max(...s), `lamp ${k + 1}: held ${held.toFixed(2)} s, a flick ${Math.max(...s).toFixed(2)} s`);
   }
 });
-test('too early at the first two he is only back in her hands; on the way down and along the foot he falls', () => {
-  for (const k of [0, 1]) for (const [off, then] of FLICKS) { for (const deg of [30, 60]) assert.equal(go(k, deg, off, then).end, 'her hands', `lamp ${k + 1}, ${deg}`); for (const deg of [210, 250]) assert.equal(go(k, deg, off, then).end, 'fell', `lamp ${k + 1}, ${deg}`); }
+// (the lead, 12-25, after DIRECT-55: he was back in her hands a quarter of a second later, as if nothing had happened)
+test('too early at the first two he is back on his own bank; on the way down and along the foot he falls', () => {
+  for (const k of [0, 1]) for (const [off, then] of FLICKS) { for (const deg of [30, 50]) assert.equal(go(k, deg, off, then).end, 'his bank', `lamp ${k + 1}, ${deg}`); for (const deg of [210, 250]) assert.equal(go(k, deg, off, then).end, 'fell', `lamp ${k + 1}, ${deg}`); }
 });
 test('who never lets go is carried round five times, and then the fireflies go to sleep and he falls', () => {
   assert.equal(go(0, 1e9, 0.1, {}).end, 'fell');
   assert.equal(go(0, 4 * 360 + 130, 0.1, RIGHT).end, 'over', 'in the fifth round he still can');
 });
-test('the petal: a little early he has it, and is back in her hands; at the moment that brings him over it is out of his way', () => {
-  for (const [off, then] of FLICKS) { for (const deg of [60, 75]) assert.deepEqual(go(1, deg, off, then), { end: 'her hands', petal: true, at: 1 }, `${deg}`); assert.deepEqual(go(1, 140, off, then), { end: 'over', petal: false, at: 1 }); }
+test('the petal: a little early he has it, and is just over; later it is out of his way, and too early he is back without it', () => {
+  for (const [off, then] of FLICKS) { for (const deg of [72, 82]) assert.deepEqual(go(1, deg, off, then), { end: 'over', petal: true, at: 1 }, `${deg}`); assert.deepEqual(go(1, 45, off, then), { end: 'his bank', petal: false, at: 1 }); assert.deepEqual(go(1, 140, off, then), { end: 'over', petal: false, at: 1 }); }
 });
 test('from lamp to lamp: he lets go at the first, into the dark, and she comes after him, however he flicks', () => {
   for (const [off, then] of FLICKS) for (const deg of [75, 100, 130]) assert.deepEqual(go(2, deg, off, then), { end: 'the next lamp', petal: false, at: 3 }, `${deg} ${off}`);
 });
 test('round the last one she goes the other way: what was right before is wrong here', () => {
-  for (const [off, then] of FLICKS) for (const deg of [80, 95, 110]) assert.notEqual(go(3, deg, off, then).end, 'over', `${deg}`);
+  for (const [off, then] of FLICKS) for (const deg of [60, 75, 90]) assert.notEqual(go(3, deg, off, then).end, 'over', `${deg}`);
 });
-test('who falls at the last lamp is back on the bank before both, and she with him', () => { const q = go(3, 110, 0.25, RIGHT); assert.deepEqual([q.end, q.at], ['fell', 2]); });
+test('who falls at the last lamp is back on the bank before both, and she with him', () => { const q = go(3, 80, 0.25, RIGHT); assert.deepEqual([q.end, q.at], ['fell', 2]); });
+
+/** he hangs at lamp `g` of this toy (behind it the bank he came from), and lets go `deg` degrees round from her near side, the finger off after 0.12 s, with this thumb: what comes of it, and has she had him again before it was over */
+const letsGo = (part: 'light' | 'throw', g: number, deg: number, thumb: Pad) => {
+  const sim = chairToy(MOTH_TOY, (z) => mothLayout(part, z), 'normal'), p = sim.p, piece = (sim.e.pieces as unknown as MothLightPiece[]).find((q) => q.kind === 'mothLight')!, i = piece as unknown as { flew: boolean; lits: number[] }, L = piece.lamps[g], m = piece.m;
+  const big = sim.platforms.filter((q) => q.height > 120).sort((a, b) => a.x - b.x), bank = big[L.after ? g - 1 : g], dir = L.dir ?? 1, a0 = L.foot ? Math.PI / 2 : Math.PI, hp = p.hp;
+  sim.stand(L.jar?.x ?? bank.x + bank.width - 150, bank.y); for (let k = 0; k < 6; k++) sim.frame({});
+  piece.at = g; if (L.jar) piece.jar = 'hooked'; i.lits.fill(0); i.lits[g] = 1; m.mode = 'held'; piece.a = a0; m.x = L.x + Math.cos(a0) * L.r; m.y = L.y + Math.sin(a0) * L.r; piece.has = i.flew = true; p.grounded = false; p.x = m.x; p.y = m.y + 120;
+  let off = NaN, rising = false, took = 0, was = true, home = 0;
+  for (let t = 0; t < 12; t += DT) {
+    let pad: Pad = {};
+    if (Number.isNaN(off) && ((piece.a - Math.PI) * 180 * dir) / Math.PI >= deg) { pad = { ...thumb, press: true, jump: true }; off = t; rising = m.vy < -20 && (m.vx < 0 || m.y < L.y + 0.9 * L.r); } else if (off >= 0) pad = { ...thumb, jump: t - off < 0.12 };
+    sim.frame(pad);
+    if (home > 0) { if (piece.log.some((l) => l.what === 'fell') || p.y > bank.y + 12) return { end: 'fell', rising, took, after: false, lost: p.hp < hp }; if ((home += DT) > 1) return { end: 'back', rising, took, after: false, lost: false }; continue; }
+    if (off >= 0) { if (piece.has && !was) took++; was = piece.has; if (piece.log.some((l) => l.what === 'fell')) return { end: 'fell', rising, took, after: piece.at > g, lost: p.hp < hp }; if (p.grounded && !(p.x > bank.x + bank.width - 12 && p.y < bank.y - 20) && piece.at === g) { home = DT; continue; } // (his thumb still pushes: a second later he stands there yet)
+      if (p.grounded || (took && piece.at > g)) return { end: p.x > bank.x + bank.width - 12 && p.y < bank.y - 20 ? 'over' : piece.at > g ? 'with her' : 'back', rising, took, after: piece.at > g, lost: false }; }
+  }
+  return { end: 'nowhere', rising, took, after: false, lost: false };
+};
+test('let-goes all round the circle: she never takes him back by herself at the same lamp; let go as she carries him up he is over, or back on his bank, or she comes after him to the next lamp: never a fall (DIRECT-55)', () => {
+  for (const [part, n] of [['light', 4], ['throw', 3]] as const) for (let g = 0; g < n; g++) for (const thumb of [{}, { right: true }] as Pad[]) {
+    const ends = new Set<string>();
+    for (let deg = 370; deg < 730; deg += 15) {
+      const q = letsGo(part, g, deg, thumb), where = `${part} ${g + 1}, ${deg - 360} degrees, ${JSON.stringify(thumb)}: ${q.end}`;
+      assert.notEqual(q.end, 'nowhere', where); if (!q.after) assert.equal(q.took, 0, `${where}, taken back`); assert.equal(q.lost, false, where);
+      if (q.rising) assert.notEqual(q.end, 'fell', where);
+      ends.add(q.end);
+    }
+    assert.ok(ends.has('over') || ends.has('with her'), `${part} ${g + 1}: somewhere it takes him on`);
+  }
+});
