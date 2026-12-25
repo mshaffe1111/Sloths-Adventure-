@@ -448,7 +448,7 @@ test('HE NEVER LEAVES THE PICTURE (READ-2, 12-24): in every tree of the level hi
   for (const set of ['normal', 'easy'] as const) for (let k = 0; k < 3; k++) for (const second of [9, 12, 15, 18]) {
     const r = chairToy(NIGHT_TREE_TOY, () => nightTreeLayout('w88'), set), P = (r.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'nightTree') as unknown as NightTreePiece, plant = P as unknown as { plant(l: unknown): void; laid: { next?: unknown } }; for (let n = 0; n < k; n++) plant.plant(plant.laid.next);
     const T = P.tree, up = Math.max(...T.r.boughs.map((b) => b.up)), y = boughY(T.r, up); (T as unknown as { came: number; stamped: number }).came = -999; Object.assign(r.p, { x: T.r.x + 60, y, vx: 0, vy: 0, grounded: true }); for (let f = 0; f < 5; f++) r.frame({});
-    let top = y, out = -Infinity; const y0 = P.oneScreen.y0; for (let f = 0; f < 75; f++) { r.frame(f === 0 || f === second ? { press: true, jump: true } : { jump: true }); top = Math.min(top, r.p.y); out = Math.max(out, P.oneScreen.y0 - (r.p.y - TREE.tall)); }
+    let top = y, out = -Infinity; const y0 = P.oneScreen.y0, Z = r.e as unknown as { zoom: number; camera: { viewportWidth: number; viewportHeight: number } }, C = Z.camera; for (let f = 0; f < 75; f++) { r.frame(f === 0 || f === second ? { press: true, jump: true } : { jump: true }); top = Math.min(top, r.p.y); out = Math.max(out, oneScreenView(P.oneScreen, C.viewportWidth * Z.zoom, C.viewportHeight * Z.zoom).y - (r.p.y - TREE.tall)); }
     for (let f = 0; f < 60; f++) r.frame({}); assert.ok(Math.abs(P.oneScreen.y0 - y0) < 0.5, 'and it is back where it was');
     assert.ok(out <= 0, `${set}, tree ${k + 1}, the second hop after ${second}: ${out.toFixed(0)} px of him out`); assert.ok(y - top > 90, 'and he hops as high as ever');
   }
@@ -486,4 +486,7 @@ test('TWO FRIENDS ON A SHORT BOUGH, one by the bark and one by the edge: they li
     let way = 0, late = 0; for (let f = 0; f < 14 * 30; f++) { const w = [0, 1].map((i) => t.beasts[i].x); t.step(DT, FAR); if ([0, 1].every((i) => t.beasts[i].mode === 'over')) { late = f / 30; if (f > 60) way += Math.abs(t.beasts[0].x - w[0]) + Math.abs(t.beasts[1].x - w[1]); } }
     assert.ok(way < 12, `${a}, ${c}: ${way.toFixed(0)} px to and fro`); assert.ok(late < 11, `${a}, ${c}: ${late} s on their backs`);
   }
+});
+test('INTO THE NEXT TREE the picture stands at once where it belongs: it does not go up for the place he had in the last one', () => {
+  const { r, P } = toy('w88'), q = P as unknown as { onward(p: unknown): void; laid: { next?: unknown } }; for (let n = 0; n < 2; n++) { wait(r, 1); q.onward(r.p); const y0 = P.oneScreen.y0; for (let f = 0; f < 20; f++) { r.frame({}); assert.equal(P.oneScreen.y0, y0, `tree ${n + 2}, step ${f}`); } }
 });

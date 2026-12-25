@@ -14,6 +14,7 @@ import { CEIL, holdUnder } from '../ceilingStone.ts';
 import { NEST } from '../cradle.ts';
 import { boughY, HIS, NightTree, sideAt, topOf, TREE, treeSlabs, type NightTreeRow, type TreeEvent, type TreeHold } from '../nightTree.ts';
 import { drawNightTree, drawSly, drawTreeFront } from '../nightTreeArt.ts';
+import { oneScreenView } from '../oneScreen.ts';
 import { warmSleepingPokey } from '../sleepingPokey.ts';
 import { layTiptoe, TiptoePiece } from './tiptoePiece.ts';
 
@@ -68,7 +69,7 @@ export class NightTreePiece implements StagePiece {
   private onward(p: PieceHost['player']) { this.plant(this.laid.next!); const n = this.tree.r, h = this.tree.hollows.find((q) => !q.up)!; this.tree.him.safe = 1.5; Object.assign(p, { x: h.x - h.end * (TREE.half + 60), y: n.floor, vx: 0, vy: 0, facing: -h.end as -1 | 1, grounded: true }); this.at = { x: p.x, y: p.y }; this.was = null; }
   /** HE HOPS, AND THE PICTURE GOES UP WITH HIM, as far as his head needs and no further, and sinks again after him (READ-1, 12-25: in the tree of three storeys, sideways, a double hop took all of him out of it) */
   private lifted = 0;
-  private follow(dt: number, host: PieceHost) { const v = host.view, top = v.y + this.lifted, head = host.player.y - TREE.tall - 8, need = Math.max(0, Math.min(140, top - head)); const was = this.lifted; this.lifted = Math.max(need, this.lifted - 200 * dt); if (this.lifted !== was) this.oneScreen = { ...this.oneScreen, y0: this.oneScreen.y0 - this.lifted + was, y1: this.oneScreen.y1 - this.lifted + was }; }
+  private follow(dt: number, host: PieceHost) { const v = host.view, /* (of this tree: on the first step in it the view is still the last one's) */ top = oneScreenView(this.oneScreen, v.w * v.zoom, v.h * v.zoom).y + this.lifted, /* (where he will be this step) */ head = host.player.y + Math.min(0, host.player.vy) * dt - TREE.tall - 26, need = Math.max(0, Math.min(170, top - head)); const was = this.lifted; this.lifted = Math.max(need, this.lifted - 200 * dt); if (this.lifted !== was) this.oneScreen = { ...this.oneScreen, y0: this.oneScreen.y0 - this.lifted + was, y1: this.oneScreen.y1 - this.lifted + was }; }
   step(dt: number, host: PieceHost) {
     if (!this.doors) this.follow(dt, host);
     if (this.doors) {
