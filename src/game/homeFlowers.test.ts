@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { aheadOf, backTo, COLD, breathOf, dirOf, flight, headOf, jarOf, lose, HOME, type Hero, type HomeEvent, type HomeRow, homeFaults, longer, type HomeRun, lightAt, newHome, sitOf, stepHome } from './homeFlowers.ts';
+import { aheadOf, backTo, COLD, breathOf, dirOf, flight, headOf, jarOf, lose, HOME, type Hero, type HomeEvent, type HomeRow, homeFaults, longer, type HomeRun, lightAt, newHome, roadBack, sitOf, stepHome } from './homeFlowers.ts';
+import { startTravel, travelEye, type TravelRow } from './lookAlong.ts';
 import { homeFlowersLayout } from './direct/homeFlowersHarness.ts';
 
 const DT = 1 / 30, ROW: HomeRow = { id: 't', door: { x: 0, floor: 0 }, bed: { x: 2000, floor: 0 }, flowers: [{ x: 500, floor: 0, kind: 'low', road: [{ x: 380, floor: -290, under: 0 }, { x: 240, floor: -290, under: 0 }], down: { x: 60, floor: 0 } }, { x: 750, floor: 0, kind: 'high' }, { x: 1200, floor: 0, kind: 'old' }, { x: 1600, floor: 0, kind: 'low', road: [{ x: 1450, floor: -290, under: 0 }], down: { x: 1300, floor: 0 } }] };
@@ -72,7 +73,7 @@ test('the dark half begins on the way home, with what he took already taken, and
   steps(r, s, at(1990), 1); assert.equal(s.phase, 'before', 'the light waits for him'); const ev = steps(r, s, at(1900), 0.1); assert.equal(s.phase, 'home'); assert.ok(!ev.includes('flies'));
   assert.ok(steps(r, s, at(1600), 0.1).includes('lifts')); assert.ok(flight(s) > 1.2 * flight({ ...s, slow: 1 }));
   // (a hand more than half a second late, and as long again as it takes to flick, still holds every head there; in the light the beat stays as it was)
-  for (const pad of [0, 1, 2]) assert.ok(sitOf({ pad, slow: s.slow }, false) >= 0.8); assert.equal(sitOf({ pad: 1, slow: 1 }, false), HOME.sit);
+  for (const pad of [0, 1, 2]) assert.ok(sitOf({ pad, calm: s.calm }, false) >= 0.8); assert.equal(sitOf({ pad: 1, calm: newHome(ROW).calm }, false), HOME.sit);
 });
 test('the toy`s roads are sound, and a road too dark between two sure lights is refused', () => {
   for (const way of ['whole', 'road', 'dark', 'level'] as const) for (const b of homeFlowersLayout(way).beats) for (const r of b.homeFlowers ?? []) assert.deepEqual(homeFaults(r), []);
@@ -105,4 +106,17 @@ test('nobody loses much more than three at one place without help: from the thir
   const s = newHome(ROW); steps(ROW, s, at(80), 0.1); const got: number[] = [], whole = HOME.lights * HOME.nods + HOME.out;
   for (let k = 0; k < 40; k++) { got.push(longer(s, whole)); lose(ROW, s, true, () => {}); }
   assert.deepEqual(got.slice(0, 6), [0, 0, 0, 0.5, 1, 1.5]); assert.equal(got.at(-1), whole); s.last = 1; assert.equal(longer(s, whole), 0);
+});
+test('the last picture is never empty: at every moment of its way back a flower or a floor stands in it, upright and sideways; and every head of the level waits as long as the next', () => {
+  const L = homeFlowersLayout('level'), r = L.beats[0].homeFlowers![1], dir = dirOf(r), row = { path: roadBack(r), go: 9.5, hold: 0.3, back: 0.8 };
+  const heads = r.flowers.flatMap((f) => [headOf(f), ...(f.road ?? [])]);
+  const seen = (path: TravelRow['path'], w: number, h: number): number => {
+    let empty = 0; const l = startTravel({ ...row, path }, { x: r.door.x - dir * 60, y: r.door.floor - 150 }, false)!;
+    for (; l.t < row.go + row.hold; l.t += DT) { const e = travelEye(l), x = Math.max(0, Math.min(L.width - w, e.x - w / 2)), y = Math.max(0, Math.min(L.height - h, e.y - h / 2)), on = (px: number, py: number) => px > x + 10 && px < x + w - 10 && py > y + 10 && py < y + h - 10; if (!heads.some((q) => on(q.x, q.floor)) && !L.beats[0].floors!.some((q) => q.x0 < x + w - 30 && q.x1 > x + 30 && q.y > y + 10 && q.y < y + h - 10)) empty++; }
+    return empty * DT;
+  };
+  for (const [w, h] of [[380, 822], [1169, 540]] as const) assert.equal(seen(row.path, w, h), 0, `${w} by ${h}`);
+  // (the fault itself: straight from the door to the bed)
+  const straight = seen([[r.flowers.at(-1)!.x, r.flowers.at(-1)!.floor - 60]], 380, 822); assert.ok(straight > 1.5, `${straight.toFixed(1)} s with nothing in it`);
+  const s = newHome(r); assert.deepEqual([1, 2].map((pad) => sitOf({ pad, calm: s.calm }, false)), [HOME.sit + HOME.patient, HOME.sit + HOME.patient]);
 });

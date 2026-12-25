@@ -1,6 +1,6 @@
 /**
  * HOME BY THE FLOWERS (8-4's toy; toy/HomeFlowersToyApp.tsx), PLAYED WITH REAL TOUCHES by touch-sized Chromium in real time, both ways up (DIRECT-68):
- *   node tools/testlink/homeplay.mjs <out dir> [--take all|none|low|high] [--dark: the dark half's own page, w84dark] [--level: the whole level, w84level] [--held] [--press flick|tap|lean: what his thumb does on the beat] [--blind] [--slow] [--quick: 0.15 s, and no look at the wood] [--lag <ms>] [--keep: nothing into the cold one] [--way <name on the switch>]
+ *   node tools/testlink/homeplay.mjs <out dir> [--take all|none|low|high] [--dark: the dark half's own page, w84dark] [--level: the whole level, w84level] [--held] [--press flick|tap|lean: what his thumb does on the beat] [--blind] [--slow] [--quick: 0.15 s, and no look at the wood] [--lag <ms>] [--easy] [--keep: nothing into the cold one] [--way <name on the switch>]
  * It serves tools/testlink/dist-toy-w84. A thumb leans, and flicks up out of the lean: over every gap, and into the flowers its rule says. A hand looks, and acts 0.3 s later (--slow: 0.5). Stills on
  * the way, and what happened when. Exit 1 when he did not get home or an error came.
  */
@@ -47,6 +47,7 @@ for (const [n, W, H] of [['upright', 390, 844], ['sideways', 844, 390]].filter((
   try {
     await page.goto(url); await page.waitForFunction(() => window.__toy?.engine?.()?.player?.grounded, null, { timeout: 60000 });
     if (way) { await page.locator('.ft-chip').tap(); await page.getByRole('button', { name: way, exact: true }).tap(); }
+    if (process.argv.includes('--easy')) { await page.locator('.ft-chip').tap(); await page.getByRole('button', { name: 'Normal', exact: true }).tap(); await page.waitForFunction(() => window.__toy.engine().pieces.find((q) => q.kind === 'homeFlowers')?.easy && window.__toy.engine().player.grounded, null, { timeout: 20000 }); }
     await page.waitForTimeout(900); await shot('00-start');
     await page.evaluate(() => { window.__seen = {}; window.__si = setInterval(() => { const e = window.__toy.engine(), h = e.pieces.find((q) => q.kind === 'homeFlowers'), s = h.run, r = h.row; if (!(s.lift >= 0 && s.sits)) return; const d = Math.sign(r.door.x - r.bed.x), w = e.camera.viewportWidth, at = (x) => { const u = (x - e.camera.x) / w; return d > 0 ? u : 1 - u; }; (window.__seen[`${h.rows.indexOf(r) + 1}.${s.lift}.${s.pad}`] ??= []).push([s.liftT, Math.round(w), at(e.player.x), at(h.looks().x)]); }, 25); });
     const T0 = Date.now(); let seen = 0, shots = 1, still = 0, back = 0, t1 = 0,  landed = -1, hold = Date.now() + lag, will = {}, last = 0;
@@ -86,7 +87,7 @@ for (const [n, W, H] of [['upright', 390, 844], ['sideways', 844, 390]].filter((
     await page.waitForTimeout(400); await shot('99-end');
     // (does he see the next head while he sits?)
     for (const [k, v] of Object.entries(await page.evaluate(() => { clearInterval(window.__si); return window.__seen; }))) { const a = v.find((z) => z[3] <= 0.96), l = v.at(-1); console.log(`  head ${k}: the next one is in the picture ${a ? `${a[0].toFixed(2)} s after he lands` : 'NOT AT ALL'}; as he leaves (${l[0].toFixed(2)} s) the view is ${l[1]} wide, he at ${l[2].toFixed(2)} of it, the next at ${l[3].toFixed(2)}`); }
-    const q = await st(); said = `${n}, take ${take}, ${lag} ms, ${((Date.now() - T0) / 1000).toFixed(0)} s on the wall with ${shots} stills: ${q.over ? 'HOME' : 'NOT HOME'} at ${q.t.toFixed(1)} s, tries lost out ${q.lost[0]} home ${q.lost[1]}, left ${q.taken.filter((z) => !z).length}, beats ${q.beats}, missed ${q.missed}, way home ${q.way.toFixed(1)} s; ${q.log.filter((z) => !/nods/.test(z)).join(', ')}`;
+    const q = await st(); said = `${n}${process.argv.includes('--easy') ? ', EASY' : ''}, take ${take}, ${lag} ms, ${((Date.now() - T0) / 1000).toFixed(0)} s on the wall with ${shots} stills: ${q.over ? 'HOME' : 'NOT HOME'} at ${q.t.toFixed(1)} s, tries lost out ${q.lost[0]} home ${q.lost[1]}, left ${q.taken.filter((z) => !z).length}, beats ${q.beats}, missed ${q.missed}, way home ${q.way.toFixed(1)} s; ${q.log.filter((z) => !/nods/.test(z)).join(', ')}`;
     if (!q.over !== held) bad++;
   } catch (e) { said = `${n}: ${e.message.slice(0, 300)}`; bad++; }
   console.log(said, errors.length ? `PAGE ERRORS ${errors.join(' | ')}` : ''); if (errors.length) bad++;

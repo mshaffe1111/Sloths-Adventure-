@@ -77,6 +77,11 @@ Model hands, Normal, 12 goes each, all home. Ordinary (0.3 s): 106 to 115 s to t
 - **A flower he has taken** hangs low, shut and grey.
 - Four plays by real touches, before the thumb picture, the help after three and the glow of the gate were in: all home, 0 or 1 tries lost. One more on the finished code (upright, 0.3 s): home, none lost, 114 s. Stills set up by a script: `level-finds.jpg`.
 
+### W8-PITCH-2's second round: YES for Matt's phone, on `3a2fd39d9`; and what they found (9:12 PM)
+- **The last picture went empty** upright: straight from the door to the crown, over the road. It follows the road's own height now and climbs at the tree's foot. Test: at no moment, upright or sideways, is there neither a flower nor a floor in it. `level-back.jpg` (a script set him at the door).
+- **Every head waits alike, from gate to gate.** In the dark half they waited 0.8 s, in the light half from the second one on 0.5: theirs, at x 3270, was one of those. Real touches there, four each: before, 0.43 s held and 0.5 s was missed; now 0.77 s holds.
+- Real touches on this code, all home: sideways 0.3 s, 0 lost; **Easy** upright 0.3 s, 2 lost; **Easy sideways** 0.5 s, 0 lost; upright, takes everything, 2 lost. The ride home sideways is in both sideways plays: 20 and 7 beats, none missed. Model hands on Easy, 8 goes each: all home, ordinary 0 lost if it takes what it needs, slow 3.4 to 4.8.
+
 ## A held thumb does not get him home
 Real engine, 60 s, the thumb leaning home and never lifted, with and without jump held: one try lost, no beat made, still 3760 px or more from the door. On the page, 30 s: not home, one try lost.
 

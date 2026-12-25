@@ -6,7 +6,7 @@ import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece
 import { sound } from '../audio.ts';
 import { FreshThumb } from '../freshThumb.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
-import { aheadOf, backTo, bedOf, bends, coldBy, bowOf, dirOf, flight, type Flower, headOf, HOME, leanOf, type HomeEvent, type HomeRow, type HomeRun, liftAt, lose, newHome, nextLight, type Place, stepHome, touches } from '../homeFlowers.ts';
+import { aheadOf, backTo, bedOf, bends, coldBy, bowOf, dirOf, flight, type Flower, headOf, HOME, leanOf, type HomeEvent, type HomeRow, type HomeRun, liftAt, lose, newHome, nextLight, roadBack, type Place, stepHome, touches } from '../homeFlowers.ts';
 
 type G = CanvasRenderingContext2D;
 const TAU = Math.PI * 2;
@@ -151,7 +151,7 @@ export class HomeFlowersPiece implements StagePiece {
     if (s.held > 0) { p.vx = 0; if (s.over >= 0) { const q = r.asleep![s.over], side = Math.sign(p.x - q.x) || 1; p.x = q.x + side * (HOME.back_.w / 2 + 17); } if (s.held <= dt) s.held = 0; }
     if (s.phase === 'done') {
       if (this.at + 1 < this.rows.length) this.at++;
-      else { if (this.after < BREATH && this.after + dt >= BREATH) { const far = r.flowers.at(-1)!; host.travel?.({ path: [[far.x, far.floor - 60]], go: r.quiet ? LOOK.home : 4.2, hold: 0.3, back: 0.8, runs: true }); } this.after += dt; }
+      else { if (this.after < BREATH && this.after + dt >= BREATH) { host.travel?.({ path: roadBack(r), go: r.quiet ? LOOK.home : 4.2, hold: 0.3, back: 0.8, runs: true }); } this.after += dt; }
     }
   }
   /** a light comes down out of its bed to flower i */
