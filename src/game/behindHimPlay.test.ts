@@ -130,8 +130,11 @@ test('OUT WITH HIM: from the open gate to the door is about a second and a half 
   const { r, q, end } = open('last', 'normal'), h = hand98(r.e, behindRoute('last'), 'never', 1);
   for (let k = 0; k < 600 && !(q.it.stays && q.it.stood >= BEHIND.opens); k++) r.frame(h.pad());
   let n = 0, far = 0;
-  for (; n < 200 && !end.won && r.e.gameState !== 'victory'; n++) { r.frame({ right: true }); if (n > 6) far = Math.max(far, Math.abs(q.beside!.x - r.p.x)); }
-  assert.ok(n / 30 > 1.3 && n / 30 < 2, `${(n / 30).toFixed(2)} s`);
+  const gone = { touch: 0, him: 0, it: 0 };
+  for (; n < 200 && !end.won && r.e.gameState !== 'victory'; n++) { r.frame({ right: true }); if (!q.exitHolds() && !gone.touch) { if (n > 6) far = Math.max(far, Math.abs(q.beside!.x - r.p.x)); } else gone.touch ||= n; if (!q.seen.him) gone.him ||= n; if (!q.seen.it) gone.it ||= n; }
+  // (at the door: he is in its light first, and it goes in after him, a step later; the card waits for both)
+  assert.ok(gone.him > 0 && gone.it - gone.him > 9 && gone.it - gone.him < 24 && n >= gone.it, `he is in after ${gone.him} steps, it after ${gone.it}, the end after ${n}`);
+  assert.ok(gone.touch / 30 > 1.3 && gone.touch / 30 < 2, `${(gone.touch / 30).toFixed(2)} s`);
   assert.ok(far < 60, `${far.toFixed(0)} px from him`);
 });
 
