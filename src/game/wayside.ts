@@ -284,8 +284,7 @@ export const WAYSIDE: Record<number, WorldWay> = {
       5: pokey('start', 'I tell myself, "Next branch, then the one after." That\'s all a long way is.'),
       6: petal('half', 'Flicker\'s family blinks on along the branch ahead, one by one.'),
       7: pokey('near', 'I\'m climbing slowly so Dot can rest. Turns out I\'ve been training for this my whole life.'),
-      // (hand-made, direct/level88.ts: she says it as he comes to the last tree; the end answers it. The lead's yes, 12-25)
-      8: { at: 'on', on: 'tree:last', who: 'Dot', text: 'And who puts you to bed, Pokey?' },
+      // (8: none. 8-8 is hand-made, direct/level88.ts, and says its own lines itself, where they belong)
     },
     hurt: [
       hDot('Ow. Oh, that was you. I\'m so used to it being me.', 1, 5),

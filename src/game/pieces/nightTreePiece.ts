@@ -23,7 +23,7 @@ import { layTiptoe, TiptoePiece } from './tiptoePiece.ts';
 /** a tree as the stage holds it: its boughs, and its log, as platforms */
 export interface NightTreeLaid { row: NightTreeRow; ids: number[]; /** one petal for each in bed, by id */ petals: number[]; /** the storeys of the doors between it and the next */ via?: number[]; next?: NightTreeLaid }
 type Put = (p: { x: number; y: number; width: number; height: number }) => number;
-export const layNightTree = (r: NightTreeRow, put: Put, petal: (x: number, y: number) => number): NightTreeLaid => ({ row: r, ids: r.boughs.map((b) => put({ x: r.x + b.x0, y: boughY(r, b.up), width: b.x1 - b.x0, height: TREE.thick })), petals: r.beasts.map(() => petal(r.x + r.w / 2, r.floor - 40)), ...(r.via ? { via: layTiptoe(r.via, put) } : {}), ...(r.next ? { next: layNightTree(r.next, put, petal) } : {}) });
+export const layNightTree = (r: NightTreeRow, put: Put, petal: (x: number, y: number) => number): NightTreeLaid => ({ row: r, ids: r.boughs.map((b) => put({ x: r.x + b.x0, y: boughY(r, b.up), width: b.x1 - b.x0, height: TREE.thick })), petals: r.beasts.map((_, i) => petal(r.x + 130 + i * 56, r.floor - 40)) /* (till one is in bed, not there: Collectible.hidden; a place each, for the level check) */, ...(r.via ? { via: layTiptoe(r.via, put) } : {}), ...(r.next ? { next: layNightTree(r.next, put, petal) } : {}) });
 /** a petal hops out of the hollow as somebody is in bed: so far along the bough, so high (px), in so long (s), and lies so high over it */
 const PETAL = { far: 96, high: 56, t: 0.7, lies: 30 } as const;
 /** he has come to a tree: this long after it (s) */

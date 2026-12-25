@@ -75,7 +75,7 @@ export function folk(c: C, b: Beast, t: number, set: 'normal' | 'easy', hat?: re
     const hop = b.hop >= 0 ? Math.sin(Math.PI * Math.min(1, b.hop / 0.6)) : 0; c.rotate(hop * 0.1 * (b.d === d ? 1 : -1)); put(c, 'o-body'); const [nx, ny] = PARTS['o-body'].neck as P2; if (hop) { c.save(); c.translate(-22, -47); c.rotate(-0.9 * hop + Math.sin(t * 30) * 0.12); put(c, 'o-wing', 1.05); c.restore(); }
     c.save(); c.translate(nx + (seen ? gaze * 5 : 0), ny - (seen ? 2 * Math.abs(gaze) : 0) + peek * 12); c.rotate(-(peer ? 0.34 * peer : 0) - (seen ? (0.2 - 0.26 * gaze) * Math.min(1, seen * 8) : 0) + peek * 0.5 - yawn * 0.14); head(c, 'o', L); c.restore();
   } else {
-    const body = wind > 0.3 ? `${who}-up` : `${who}-${stride ? 'b' : 'a'}`, p = PARTS[body], [nx, ny] = p.neck as P2; if (wind > 0.3) c.translate(0, -5 * wind);
+    const body = wind > 0.3 ? (who === 'm' ? 'm-up' : 'c-up') : `${who}-${stride ? 'b' : 'a'}`, p = PARTS[body], [nx, ny] = p.neck as P2; if (wind > 0.3) c.translate(0, -5 * wind);
     if (p.tail) strip(c, 'm-tail', swish(p.tail as P2, 1, t, b.climb ? 0.2 : 1), 1);
     put(c, body); c.save(); c.translate(nx + peek * 5 + (seen ? gaze * 5 : 0) + (froze ? -1 : 0), ny + peek * 17 + (froze ? 5 + Math.sin(t * 2.4) * 1.5 : 0) + slam * 5); c.rotate(peek * 0.42 + (froze ? 0.2 : 0) - yawn * 0.2 - peer * 0.3 + (b.climb ? 0.7 : 0) + (seen ? 0.1 * gaze : 0) + Math.sin(b.x / 17 * Math.PI) * 0.02 * (down && !sly ? 1 : 0)); head(c, who, L); c.restore();
     if (froze) { c.save(); c.scale(d, 1); for (const k of [0, 0.5]) zed(c, 26 * d, -84, 10, (t * 0.5 + k) % 1); c.restore(); }
