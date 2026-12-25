@@ -1,0 +1,34 @@
+# One commit that makes a World 8 level whole (the pattern is 8-7; ENG-W6MUD, Fri 12-25)
+Base: your branch with main f4ea3b3b5 and `world8.ts` (9720453e4) in it. Hand over one hash. Everything below is in it, or your message says what is not, and why.
+
+| | Where | 8-7 as the example |
+|---|---|---|
+| 1 | **The level's file:** `src/game/direct/level8N.ts`, `LEVEL_8N`. The painted layout, both settings. No switch, no address word, no `gray` | `sleepPainted('level', s)`, five lines and a head that says what ends it and what the star is for |
+| 2 | **Its place:** your two notes in `direct/world8.ts` | |
+| 3 | **Its row in `stagePlan.ts`:** kind, name, goal line; `end` (what the goal card says after "This stage:"); `travel`; and only if you need them `untimed`, `noTrail`, `asides: false` | kind `stealth` (its music sneaks), `end: 'get them to bed'`, `travel: 'stay'`, all three |
+| 4 | **What opens the end.** Either the shrine, with nothing counted, or `endsSelf` and your piece's `ends()`. **Never the kinds `harvest`, `purge` or `gauntlet`:** they lock the door until petals or animals are gathered that you do not lay | Dot is in bed |
+| 5 | **The third star.** With `untimed` it is for hearts and lives, and for one thing the level can give, if your piece has `readonly star` (true: he did it). Never for a run | all seven brought home by him |
+| 6 | **Words:** journal (`pokeyJournal.ts`), clue (`stageClue.ts`), wayside and hurt lines (`wayside.ts`). SCOUT-W7's `w8-words.md` has them; then LOOK at each on the screen at the moment it comes | Pokey's old line stood under Dot's hint and was not true there: out |
+| 7 | **Its find,** if it has one (note 8-2, snail 8-3, keepsake 8-5, map 8-6, album 8-8): laid with `finds`, and its hint in `finds.ts` in 11 words or fewer, Dot's voice, true for the level as it is now. **Send me the hint too, I collect the five for the lead** | none |
+| 8 | **Its sky:** your number in `FAR_BY_STAGE[8]` | `w8night` stood there already |
+| 9 | **Its first loads:** `RECORD=1 BASE_PATH=/Sloths-Adventure-/ npx vite build --outDir <dist>`, then `node tools/perf/recordfiles.mjs <dist> --only 8-N`. Read what came and went | 21 pictures of the old climb's animals out, 2 in |
+| 10 | **A test of its place:** `directLevel8N.test.ts` (copy 8-7's): it is the painted one, nothing is asked that is not laid, what ends it, what the star asks | 4 tests |
+| 11 | **What named the old stage:** `git grep "'8-N'"`. A test that needs an old-style stage gets the next one that still is; say which. Delete what only the old stage used, or name it and leave it to me | `castEngine.test.ts` now asks 9-2 |
+| 12 | **Your toy page** stays until World 8 ships. Its number is not the level's | |
+
+**Then play it to the END CARD, by touch, both ways up, in the game itself** (dev server, `__play('8-N', 1)`), and look at the card. On 8-7 that found a star nobody could win: the live 7-8 had the same fault.
+
+**What to send me:** the hash; what you CHECKED and what was NOT run; the stills you looked at (goal card, middle, end card, both ways up); your hint, if you have a find; what your third star asks.
+
+## Third stars, my proposals. The builder knows better
+| | Kind | The star |
+|---|---|---|
+| 8-1 | sprint, untimed | all the petals round the leaf that folds: only who has understood the leaf gets there |
+| 8-2 | stealth, untimed | hearts alone, or the fruit the tapir did not need. DIRECT-65 says |
+| 8-3 | vine_runner, untimed | every little one that comes to HIM is thrown on to its mother |
+| 8-4 | sprint, untimed | all seven lights home to bed |
+| 8-5 | vine_runner, untimed | all four petals round her neck |
+| 8-6 | sprint, untimed | nobody woken: the goal says it already |
+| 8-7 | stealth, untimed | all seven brought home by him (built) |
+| 8-8 | stealth, untimed | nobody he put to bed gets up again |
+| 8-9 | stealth, untimed | Dot has slept through |
