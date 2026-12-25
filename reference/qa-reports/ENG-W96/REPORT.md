@@ -30,7 +30,7 @@ Ledges 252 high. In the real engine on Normal and Easy, lip and leaf too: not fr
 |---|---|---|---|---|---|
 | has understood | 38 s | 0 | 42 to 44 s | 0 | 40 s |
 | child (5 plays) | 42 to 58 s | 0 to 2 | 71 to 74 s | 1 | 43 to 45 s; page 45 to 46 s, 0 hearts |
-| late (5 plays) | 45 to 47 s | 0 | 54 to 57 s | 0 | 46 to 49 s |
+| late (5 plays) | 45 to 48 s | 0 | 54 to 57 s | 0 | 46 to 49 s |
 | never stops | 55 s | 3 | 57 s | 3 | 37 s |
 
 The brief asks for 60 to 90 s: who has understood is faster.
