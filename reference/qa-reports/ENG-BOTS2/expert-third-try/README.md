@@ -45,7 +45,7 @@ With the third try he has 2.08 put-backs a run instead of 2.98; real children ha
 
 ## Tests
 `thirdTry.test.ts` (new): 3 of 3 on both trees, each fault planted with its cure off. Types clean on both.
-STILL RUNNING on 281897ead: the 107 test files that play a bot. So far 43 done, red: none.
+The 107 other test files that play a bot, on 281897ead with the patch: all green, 1,489 tests. darkBots takes an hour alone, with the patch and without (42 of 42 both ways).
 NOT RUN: tierBots.test.ts. It will be red until the expert's runs are recorded again.
 
 # w1-high-walk-up: what do people do there that he doesn't? (first look)
