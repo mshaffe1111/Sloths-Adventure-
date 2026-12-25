@@ -25,7 +25,7 @@ test('no sound is asked for while a picture is on its way; nothing is asked for 
 test('WHAT EVERY LEVEL OPENS WITH is a list of its own, and comes first', async () => {
   assert.deepEqual(withEvery(L).levels[EVERY][0], [0]); forget(L); const o = line(2); await fetchNext(EVERY); assert.deepEqual(o.asked, ['a-1.webp']); await fetchNext('7-6'); assert.ok(!o.asked.slice(1).includes('a-1.webp'));
 });
-test('HE HAS TAPPED: nothing more is fetched ahead, what is on its way comes in', async () => {
+test('HE HAS TAPPED: nothing more is fetched ahead; what is on its way for his level comes in, what is not stops', async () => {
   forget(L); const o = line(20); void fetchNext('7-5'); await sleep(30); leaveLine(); await sleep(120); assert.deepEqual(o.asked, ['a-1.webp', 'b-4.webp']);
 });
 test('THE CARD\'S RING goes by size: how much of what this level opens with is in, whoever asked for it', async () => {
@@ -46,6 +46,8 @@ test('the line: held twice it is free when both let go; letting go twice counts 
 });
 test('the recorded list: every level of the game, and every file of it is there', () => {
   const Q = JSON.parse(fs.readFileSync(new URL('./stageFiles.json', import.meta.url), 'utf8')) as { files: string[]; levels: Record<string, number[][]> };
-  for (let w = 1; w <= 10; w++) for (let m = 1; m <= 10; m++) assert.ok((Q.levels[`${w}-${m}`]?.[0]?.length ?? 0) > 5 && Q.levels[`${w}-${m}`][1].length > 5, `${w}-${m}: tools/perf/recordfiles.mjs`);
+  // (each opens with Pokey's movements, a forest and at least 50 files: the first recording was made with the game's getting ready switched off and held half of it)
+  const ids = [...Array.from({ length: 100 }, (_, i) => `${Math.floor(i / 10) + 1}-${(i % 10) + 1}`), '4-D', '5-M'];
+  for (const id of ids) for (const set of [0, 1]) { const f = (Q.levels[id]?.[set] ?? []).map((i) => Q.files[i]); assert.ok(f.length >= 50 && (id === '4-D' || f.includes('hero/clips/move-run.webp')) && (/-10$/.test(id) || f.some((n) => n.startsWith('backdrops/'))), `${id} opens with ${f.length} files: tools/perf/recordfiles.mjs`); }
   const gone = Q.files.filter((f) => !fs.existsSync(new URL(`../assets/${f}`, import.meta.url))); assert.deepEqual(gone, [], 'renamed or gone: record again (tools/perf/recordfiles.mjs)');
 });

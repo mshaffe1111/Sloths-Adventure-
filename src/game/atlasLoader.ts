@@ -73,6 +73,7 @@ function letGo(h: Held) {
   h.img.onerror = null;
   const sh = sheets.get(h.url);
   if (sh?.img === h.img) dropSheet(h.url, sh);
+  if (h.img.complete === false) h.img.src = ''; // (still on its way: it stops there. `=== false`: a sheet cut small is a canvas by now, keepSmall)
   try {
     h.forget();
   } catch {
