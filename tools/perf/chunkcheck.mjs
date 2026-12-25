@@ -13,6 +13,8 @@
  * it imports, the whole way down), none may import the main script and none may sit in an import loop. A loop changes the order the
  * game's code runs in; without one, every module runs after the modules it imports, as it did in one file.
  *   BASE_PATH=/Sloths-Adventure-/ npx vite build && node tools/perf/chunkcheck.mjs     (seconds; exit 1 on any breach)
+ *   node tools/perf/chunkcheck.mjs <dist>     another build's folder, read from where you stand. (It used to be passed over without a word and
+ *   ./dist read instead, a PASS for a build nobody had looked at: DIRECT-63, 12-25. The folder read is named in the first line it prints.)
  *   CHUNKCHECK_BUDGET=<bytes> CHUNKCHECK_DIR=<dist> CHUNKCHECK_BASE=<base>   (the budget, 3,994,304; the build folder, dist; the
  *   deploy's base, /Sloths-Adventure-/)
  */
@@ -23,7 +25,12 @@ import { fileURLToPath } from 'node:url';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.join(here, '..', '..');
 const BUDGET = Number(process.env.CHUNKCHECK_BUDGET ?? 3_994_304);
-const dir = path.resolve(root, process.env.CHUNKCHECK_DIR ?? 'dist');
+const given = process.argv.slice(2);
+if (given.length > 1 || given[0]?.startsWith('-')) {
+  console.log(`chunkcheck: FAIL: one build folder, or none for dist; not ${given.join(' ')}`);
+  process.exit(1);
+}
+const dir = given.length ? path.resolve(given[0]) : path.resolve(root, process.env.CHUNKCHECK_DIR ?? 'dist');
 const BASE = process.env.CHUNKCHECK_BASE || '/Sloths-Adventure-/';
 
 const chunks = [];
@@ -79,7 +86,7 @@ for (const [f, deps] of graph) if (f !== entry && deps.includes(entry)) shape.pu
 }
 chunks.sort((a, b) => b.bytes - a.bytes);
 const over = chunks.filter((c) => c.bytes > BUDGET);
-console.log(`chunkcheck: base ${BASE}, budget ${BUDGET.toLocaleString('en-US')} B a chunk, ${chunks.length} JS files, ${graph.size} loaded at the start`);
+console.log(`chunkcheck: ${dir}, base ${BASE}, budget ${BUDGET.toLocaleString('en-US')} B a chunk, ${chunks.length} JS files, ${graph.size} loaded at the start`);
 for (const c of chunks.slice(0, 8)) {
   console.log(`  ${c.bytes > BUDGET ? 'OVER' : 'ok  '} ${c.bytes.toLocaleString('en-US').padStart(11)} B  ${(BUDGET - c.bytes).toLocaleString('en-US').padStart(11)} spare  ${c.file}`);
 }
