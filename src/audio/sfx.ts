@@ -371,6 +371,11 @@ export const SFX: Record<string, Fx> = {
     noise(core, { t, type: 'bandpass', f0: 620, f1: 230, q: 0.9, peak: 0.42 * v, attack: 0.35 * long, dec: 1.1 * long, dst: d, pink: true });
     noise(core, { t: t + 0.1, type: 'bandpass', f0: 1500, f1: 700, q: 1.2, peak: 0.07 * v, attack: 0.3 * long, dec: 0.8 * long, dst: d, pink: true });
   },
+  /** [ENG-SWIM] a hollow tree full of small sleepers breathes out (swoopBreath.ts): one soft breath, two seconds, falling; many noses, so two a little apart. Softer than a sleeper's snore */
+  sleepersBreathe(core) {
+    const t = core.ctx.currentTime, d = out(core, 0.8);
+    for (const [at, f0, f1, peak] of [[0, 760, 340, 0.085], [0.12, 1180, 560, 0.04]] as const) noise(core, { t: t + at, type: 'bandpass', f0, f1, q: 1, peak, attack: 0.55, dec: 1.35, dst: d, pink: true });
+  },
   /** [ENG-W6HERD] one word out of a very great stone (pieces/rollerPiece.ts, the arms): far down, it swells, opens and is shut off */
   stoneWord(core) {
     const t = core.ctx.currentTime, d = out(core, 0.85);

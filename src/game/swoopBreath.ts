@@ -47,6 +47,8 @@ export class Lungs {
     this.inside = here;
     this.air += dt * (this.out ? 0.75 * Math.max(0.3, this.strength) : -0.3);
   }
+  /** on over it (px/s): from its rim to its edge in one breath, less what he still has of his own way */
+  get drift(): number { return (this.c.flat[0] + this.c.flat[1] - 73) / BREATH.out; }
   /** what an open leaf is carried up at here (px/s); 0: nothing */
   lift(x: number, y: number): number {
     const top = this.c.y - this.c.breath!;

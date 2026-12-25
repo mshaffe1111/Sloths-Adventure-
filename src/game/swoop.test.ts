@@ -13,6 +13,7 @@ import { BREATH, Lungs } from './swoopBreath.ts';
 import type { PieceHost } from './stagePiece.types.ts';
 import { swoopRow } from './direct/swoopHarness.ts';
 import { seen } from '../../tools/inspect/swoopSeen.ts';
+import { onBreath } from '../../tools/inspect/swoopBreathSeen.ts';
 import { chance, clock, flyWith, HOLDS, NEVER, PEOPLE, person, windowOf } from '../../tools/inspect/swoopHands.ts';
 
 const DT = 1 / 30, SIX = swoopRow('six'), WHOLE = swoopRow('whole'), LAND = swoopRow('land'), AIR = swoopRow('breath');
@@ -123,16 +124,16 @@ test('two tries lost there, the light calls: dim till it is time, one swell to l
 const breath = (w: number, fold: number, open: number, late = 0) => {
   const q = new SwoopPiece(AIR), host = hostAt(), c = q.crests[w], l = q.lungs.find((k) => k.i === w)!; let at = NaN, top = Infinity, hangs = 0;
   q.crest = w; q.step(DT, host); Object.assign(q.f, { mode: 'perch', x: c.x - c.flat[0] + 36, y: c.y, rested: true, stale: false }); l.set(); l.t = late ? BREATH.out + late : 0.2;
-  while (host.t < 12 && !q.lost && q.crest === w && Number.isNaN(q.masts[0].found)) {
+  while (host.t < 12 && !q.lost && q.crest === w && Number.isNaN(q.masts[0].found) && !q.log.some((e) => e.what === 'float')) {
     if (Number.isNaN(at) && q.f.mode !== 'perch' && q.f.x > c.x + c.flat[1] + fold) at = host.t;
     if (host.t - at < open) q.thumb.up(1); else q.thumb.down(1);
     host.t += DT; q.step(DT, host); if (Number.isNaN(at)) { top = Math.min(top, q.f.y); if (q.f.mode === 'glide' && l.over(q.f.x) && Math.abs(q.f.vy) < 40) hangs += DT; }
   }
-  return { q, up: c.y - top, hangs, there: !q.lost && q.crest > w, mast: !Number.isNaN(q.masts[0].found) };
+  return { up: c.y - top, hangs, there: !q.lost && q.crest > w, floats: q.log.some((e) => e.what === 'float'), q, mast: !Number.isNaN(q.masts[0].found) };
 };
 const TREES = crestsOf(AIR).flatMap((c, i) => (c.breath ? [i] : []));
 test('a tree that breathes: an open leaf goes up with the breath, high over the wood, and is out over the edge when it ends: he never hangs there half a second', () => {
-  for (const w of TREES) { const b = breath(w, 30, 0.7); assert.ok(b.up > 360 && b.up < 460 && b.hangs < 0.5 && b.there, `tree ${w}: ${b.up.toFixed(0)} px up, hangs ${b.hangs.toFixed(2)} s, there ${b.there}`); }
+  for (const w of TREES) { const b = breath(w, 30, 0.7); assert.ok(b.up > 330 && b.up < 460 && b.hangs < 0.5 && (b.there || b.mast), `tree ${w}: ${b.up.toFixed(0)} px up, hangs ${b.hangs.toFixed(2)} s, there ${b.there}`); }
   // (and breathing in it does not carry him)
   for (const w of TREES) assert.ok(breath(w, 30, 0.7, 0.1).up < 140);
 });
@@ -145,15 +146,23 @@ test('it is never against him: whenever he comes flying they begin to breathe ou
   }
   const l = new Lungs(crestsOf(AIR)[TREES[0]], TREES[0]); l.set(); let t = 0; while (!l.out) { l.step(DT, null, true); t += DT; } assert.ok(t < 0.55, `${t.toFixed(2)} s`);
 });
-test('the crown behind it stands higher than any swoop: with the breath he gets there wherever he lets go in a quarter of a second, without it never', () => {
-  for (const w of TREES.slice(1)) {
-    for (const fold of [0, 40, 80, 120]) { let all = 0; for (let d = 0.4; d < 1.3; d += DT) if (breath(w, fold, d).there) all++; assert.ok(all * DT > 0.25, `tree ${w}, let go ${fold} px past the edge: ${(all * DT).toFixed(2)} s`); }
-    for (const fold of [-20, 0, 40, 80, 120, 160]) for (let d = 0.2; d < 1.3; d += DT) assert.equal(breath(w, fold, d, 0.1).there, false, `tree ${w}, no breath, let go ${fold} px past, open after ${d.toFixed(2)} s`);
+test('who only floats comes down short of the next crown, whichever tree it was, and it costs him nothing: the wind takes him back, and he may go again', () => {
+  for (const w of TREES) {
+    const { q, floats } = breath(w, 1e6, 0); assert.ok(floats && !q.lost && q.crest === w, `tree ${w}: floats ${floats}, lost ${q.lost}, crest ${q.crest}`);
+    const host = hostAt(); q.thumb.up(1); for (let t = 0; t < 1.2; t += DT) { host.t += DT; q.step(DT, host); } assert.ok(q.f.mode === 'perch' && q.lungs.find((k) => k.i === w)!.over(q.f.x), `tree ${w}: ${q.f.mode}`);
   }
 });
-test('the find: only a deep fall from the top of the last breath comes up to the dead top; a short one does not', () => {
-  const w = TREES[TREES.length - 1]; let deep = 0; for (const fold of [20, 40, 60]) for (const d of [0.77, 0.8, 0.83, 0.87]) if (breath(w, fold, d).mast) deep++;
-  assert.ok(deep >= 9, `${deep} of 12`); for (const fold of [0, 40, 80, 120]) for (const d of [0.3, 0.4, 0.5]) assert.equal(breath(w, fold, d).mast, false);
+test('wherever he lets go past the edge a dive gets him on, a quarter of a second wide; the crown behind the second tree stands higher than any swoop: without the breath he never gets there', () => {
+  for (const w of TREES) for (const fold of [0, 40, 80]) { let all = 0; for (let d = 0.4; d < 1.3; d += DT) { const b = breath(w, fold, d); if (b.there || b.mast) all++; } assert.ok(all * DT > 0.25, `tree ${w}, let go ${fold} px past the edge: ${(all * DT).toFixed(2)} s`); }
+  for (const fold of [-20, 0, 40, 80, 120, 160]) for (let d = 0.2; d < 1.3; d += DT) assert.equal(breath(TREES[1], fold, d, 0.1).there, false, `no breath, let go ${fold} px past, open after ${d.toFixed(2)} s`);
+});
+test('the third tree has two good answers: let go early he gets on and does not come near the dead top; from the very top of the breath he comes up on it, for a fifth of a second and more', () => {
+  const w = TREES[2]; let early = 0; for (let d = 0.4; d < 1.3; d += DT) for (const fold of [-40, -20]) { const b = breath(w, fold, d); assert.equal(b.mast, false); if (b.there) early++; } assert.ok(early >= 8, `${early}`);
+  for (const fold of [20, 40]) { let n = 0; for (let d = 0.4; d < 1.3; d += DT) if (breath(w, fold, d).mast) n++; assert.ok(n * DT >= 0.2, `let go ${fold} px past the edge: ${(n * DT).toFixed(2)} s`); }
+  for (const fold of [0, 20, 40]) assert.equal(breath(w, fold, 0.4).mast, false);
+});
+test('in the picture, the phone turned or not: he and the edge of the next crown together from when he lets go; the dead top a second and more before he does', () => {
+  for (const way of ['breath', 'whole'] as const) for (const [w, h] of [[844, 390], [667, 375], [390, 844], [360, 640]]) for (const e of onBreath(w, h, 6, way)) { if (!Number.isNaN(e.both)) assert.ok(e.both > 0.8, `${way} ${w} x ${h}, tree ${e.tree}: ${(100 * e.both).toFixed(0)} %`); if (!Number.isNaN(e.mast)) assert.ok(e.mast >= 1, `${way} ${w} x ${h}: ${e.mast.toFixed(2)} s`); }
 });
 test('the three trees by hand: everybody gets there with less than one try lost on average, holding on or never holding does not, and hardly a steady beat does', () => {
   for (const o of Object.values(PEOPLE)) { const all = Array.from({ length: 40 }, (_, i) => flyWith(AIR, person(o, i + 1), 200)); assert.ok(all.every((f) => f.done)); assert.ok(all.reduce((a, f) => a + f.lost, 0) < all.length); }
@@ -234,7 +243,10 @@ test('the leaves brushed beside a nest wake it', () => {
 });
 
 test('the rows: what nobody can fly, and what everybody can asleep, throws in words', () => {
-  for (const w of ['six', 'on', 'land', 'whole'] as const) { assert.deepEqual(swoopFaults(swoopRow(w)), [], w); if (w !== 'on') assert.ok(wayOver(swoopRow(w)), `${w}: no way over`); }
+  for (const w of ['six', 'on', 'land', 'whole'] as const) { assert.deepEqual(swoopFaults(swoopRow(w)), [], w); if (w !== 'on' && w !== 'whole') assert.ok(wayOver(swoopRow(w)), `${w}: no way over`); }
+  // (the planner knows no breath: the whole flight up to its three trees, and on from the crown after them; over the trees fly the tests above)
+  const from = crestsOf(WHOLE).findIndex((c) => c.breath) - 1, on = crestsOf(WHOLE).findIndex((c) => c.mast);
+  assert.ok(from === 7 && on === 12 && wayOver({ ...WHOLE, waves: WHOLE.waves.slice(0, from) }) && wayOver(WHOLE, on), `whole: no way over (${from}, ${on})`);
   assert.deepEqual(swoopFaults(AIR), []); // (its way over needs the breath: the hands above fly it)
   const says = (waves: Wave[]) => swoopFaults({ x: 0, y: 0, waves } as SwoopRow).join('; '), W: Wave = { air: 540, deep: 540, up: 0 };
   assert.match(says([{ ...W, air: 300 }]), /300 px of air/);
@@ -246,5 +258,5 @@ test('the rows: what nobody can fly, and what everybody can asleep, throws in wo
   assert.match(says([{ ...W, crown: { flat: [100, 100], land: true, sleepers: [-60, 0, 60] } }]), /no bed/);
   assert.match(says([{ ...W, crown: { flat: [100, 100], land: true, spring: 480 } }, { ...W, air: 460, up: 200 }]), /needs 520/);
   assert.match(says([{ ...W, crown: { flat: [110, 110], breath: 400 } }, { ...W, up: 320 }]), /needs 100 more/);
-  assert.match(says([{ ...W, crown: { flat: [60, 60], breath: 400 } }, W]), /narrower than 200/);
+  assert.match(says([{ ...W, crown: { flat: [60, 60], breath: 400 } }, W]), /narrower than 170/);
 });

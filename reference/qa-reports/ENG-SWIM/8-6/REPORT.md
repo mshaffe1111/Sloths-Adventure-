@@ -3,6 +3,17 @@
 On Matt's phone: the fifth hash, 7:16 PM, code `2a9d450144951fb69a2edbb18e5c0d0ad9dd1605` on t-eng-swim. The section just below is newer and not on his phone. Page: `python3 tools/testlink/build.py --toy w86`. It opens on the PLAIN GRAY SKETCH (no paint, no bar, no hearts); the switch has six empty waves, landing alone, on and on, and the whole flight on the painted wood for the workshop.
 Pictures: `last-bed.webp` (from the last crest to the end, both ways up), `dips-sideways.webp` (the two dips with sleepers, the phone turned), `sketch-upright.webp`, `sketch-sideways.webp`, `whole-upright.webp` (painted, the big shadow still a butterfly in it), `parachute.jpg`. Numbers: `hands.txt`.
 
+## The joined flight (8:40 PM): the three trees are in the whole flight, 18 waves
+Pictures: `breath-upright.webp`, `breath-sideways.webp` (new). They stand after the two dips with sleepers and before the bed between two families. The switch "The tree that breathes" has them alone.
+- **Time:** without a loss about 1:13 (0.3 s) in the fast runs; on the page in real time, two seeds, both hands, both ways up, 76 to 93 s with one to four tries lost.
+- **Hardness:** 40 flights a hand, all 160 there. Lost: 0.3 s 0 in the middle and 3 at most in 9 of 10; 0.5 s 1 and 4. That is one try more than before the trees. 289 steady beats and 100 at random, three minutes each: none gets there.
+- **Floating is no way on, at any of the three trees.** The breath over, the leaf spills (a third faster for a second) and the crown behind the first tree stands 120 px higher. Who only floats comes down short, and the wind takes him back to the tree: no try lost, about five seconds.
+- **In the picture together:** he and the edge of the next crown, from when he lets go: all the time in the middle flight, 87 % at the worst, on four sizes of phone. The bare bottom of the dip may leave the picture for it. (`tools/inspect/swoopBreathSeen.ts`)
+- **The find is seen in time:** the dead top stands over the valley now, nearer. It is in the picture 2.0 s before he lets go upright, 2.9 s turned; at the worst 1.4 and 2.3 s.
+- **The third tree has two good answers.** Let go early he gets on. From the top he can come up on the dead top, with 0.2 to 0.3 s to open in. A hand that does not mean to comes up there in 26 of 120 flights.
+- **One breath out,** two seconds, low and soft, made for it (`sleepersBreathe`). I have not heard it: there are no ears here.
+- Tests: swoop 27, sounds 224, all pass.
+
 ## The treetops, a trial from our own leaves (8:16 PM)
 `treetops-one.webp` (one still upright), `treetops-upright.webp`, `treetops-sideways.webp`: real stills of the toy's painted flight. Only the sky behind it is still laid in outside the game.
 - **The leaves:** World 5's wood seen from its roof (`w5crown-near`), its purple turned to moonlit blue, made into one long hem (`tools/art/w8/treetops.py`, 33 KB) that is laid along any hill, leaves pointing out. Inside, tree stands behind tree and it gets darker. Nothing bought.
@@ -11,8 +22,9 @@ Pictures: `last-bed.webp` (from the last crest to the end, both ways up), `dips-
 - **For a painter's eye:** a fine comb of lines on the very steep side before the last bed, and in the bottom of the dips. The trunk, the sleepers and the bat are still stand-ins.
 
 ## Idea 1, the tree that breathes, in gray (8:02 PM)
+(Its numbers are from before the joined flight, above, where they differ.)
 (The toy's menu is ENG-W6LIGHTS's: Normal/Easy and Sound first, and it scrolls on a turned phone.)
-On the toy page's switch: "The tree that breathes" (`#fixture=swoop-breath`, 8-65). Pictures: `breath-upright.webp`, `breath-sideways.webp`. Code: `swoopBreath.ts`. The whole flight is untouched: 160 flights and 90 cheats give the same numbers as d69899dad, to the letter.
+On the toy page's switch: "The tree that breathes" (`#fixture=swoop-breath`, 8-65). Code: `swoopBreath.ts`. The whole flight is untouched: 160 flights and 90 cheats give the same numbers as d69899dad, to the letter.
 - **What he does:** an open leaf over a hollow crown goes up as long as they breathe out, 2 seconds, 400 px. Then the breath ends and he drifts out over the edge. Letting go there is the longest fall there is. Seven waves, three such trees, about 0:29.
 - **Never against him:** whenever he comes flying they begin to breathe out as he comes over them. Standing on the rim he has to go with the breath: breathing in it does not carry him. Thrown back there he waits less than half a second for it.
 - **Never a hang:** at the top he stands still for 0.1 s, not half a second (test).

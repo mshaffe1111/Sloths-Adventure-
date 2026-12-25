@@ -20,11 +20,20 @@ const SIX: readonly Wave[] = [
 /** a family at the far end and room to come down before it; the bough throws him up to the high crowns */
 const FAMILY: Wave = { air: 560, deep: 500, up: 0, crown: { flat: [130, 280], land: true, sleepers: [160, 206, 250], spring: 480 } };
 const HIGH: Wave = { air: 540, deep: 460, up: 220, crown: { flat: [60, 50] } };
+/** THE THREE TREES THAT BREATHE (the lead, 12-24). The first lifts him, and only a dive from up there gets him on: who floats comes down short, and the wind takes him back for nothing. The second has a
+ *  crown behind it that no swoop reaches. The third has two good answers: let go early he gets on; from the very top he comes up on the dead top over the valley, and there is the find */
+const TREES: readonly Wave[] = [
+  { air: 500, deep: 490, up: -20, crown: { flat: [110, 80], breath: 400 } }, { air: 600, deep: 540, up: 120, crown: { flat: [80, 60] } },
+  { air: 450, deep: 400, up: -50, crown: { flat: [110, 80], breath: 400 } }, { air: 600, deep: 380, up: 270, crown: { flat: [110, 60], breath: 400 } },
+  { air: 600, deep: 450, up: 120, crown: { flat: [110, 130], mast: [-230, 270] } },
+];
 const WHOLE: readonly Wave[] = [
   { ...SIX[0], deep: 450 }, { ...SIX[1], air: 470 }, FAMILY, HIGH,
-  // sleepers at the bottom of the dips: up again over their heads. The highest crown of all is the first the bough throws him to, and by it a window is lit
+  // sleepers at the bottom of the dips: up again over their heads. By the first crown the bough throws him to a window is lit
   { air: 420, deep: 345, up: -20, nest: [-20, 24], basin: 80, crown: { flat: [50, 64] } }, { air: 440, deep: 460, up: -40, crown: { flat: [46, 54] } },
   { air: 440, deep: 360, up: -20, nest: [0], basin: 80, crown: { flat: [76, 60] } },
+  // up on a warm breath, three times
+  ...TREES,
   // a bed between two families
   { air: 420, deep: 360, up: -130, crown: { flat: [170, 300], land: true, sleepers: [-140, -94, 168, 214, 260], spring: 480 } }, { ...HIGH, up: 120 },
   // the second shadow: a long one, two short ones
@@ -32,15 +41,8 @@ const WHOLE: readonly Wave[] = [
   // the longest fall, one low bough, nine asleep, room for one
   { air: 145, deep: 30, up: -470, crown: { flat: [150, 436], land: true, sleepers: [-124, -76, 128, 174, 220, 266, 312, 358, 404] } },
 ];
-/** THE TREE THAT BREATHES, alone (the lead, 12-24): one that lifts him, and the longest fall so far, over a valley anybody gets over; one with a crown behind it that no swoop reaches; and there the
- *  next, with a dead top over its far crown that only the best fall from the very top of a breath reaches */
-const BREATH: readonly Wave[] = [
-  { air: 470, deep: 450, up: -40, crown: { flat: [70, 60] } }, { air: 500, deep: 490, up: -20, crown: { flat: [110, 110], breath: 400 } }, { air: 600, deep: 600, up: 0, crown: { flat: [80, 60] } },
-  { air: 450, deep: 400, up: -50, crown: { flat: [110, 110], breath: 400 } }, { air: 600, deep: 480, up: 290, crown: { flat: [110, 110], breath: 400 } },
-  { air: 600, deep: 520, up: 200, crown: { flat: [110, 130], mast: [-60, 250] } }, { air: 460, deep: 440, up: -60, crown: { flat: [90, 90] } },
-];
-const ROWS: Readonly<Record<SwoopWay, readonly Wave[]>> = { whole: WHOLE, painted: WHOLE, breath: BREATH, six: SIX, on: [SIX, SIX, SIX, SIX].flat(), land: [FAMILY, HIGH, { ...FAMILY, air: 520, deep: 520, up: -40 }] };
-export const swoopRow = (what: SwoopWay = 'six'): SwoopRow => ({ x: X, y: Y, waves: ROWS[what], ...(what === 'whole' || what === 'painted' ? { shadow: 9, hill: 60 } : {}) });
+const ROWS: Readonly<Record<SwoopWay, readonly Wave[]>> = { whole: WHOLE, painted: WHOLE, breath: [{ air: 470, deep: 450, up: -40, crown: { flat: [70, 60] } }, ...TREES, { air: 460, deep: 440, up: -60, crown: { flat: [90, 90] } }], six: SIX, on: [SIX, SIX, SIX, SIX].flat(), land: [FAMILY, HIGH, { ...FAMILY, air: 520, deep: 520, up: -40 }] };
+export const swoopRow = (what: SwoopWay = 'six'): SwoopRow => ({ x: X, y: Y, waves: ROWS[what], ...(what === 'whole' || what === 'painted' ? { shadow: 9 + TREES.length, window: 4, hill: 60 } : {}) });
 export function swoopToyLayout(_s: Setting, what: SwoopWay = 'whole'): DirectLayout {
   const row = swoopRow(what), c = crestsOf(row), end = c[c.length - 1], low = Math.max(...c.map((q) => q.y)), width = end.x + end.flat[1] + 1100;
   return {

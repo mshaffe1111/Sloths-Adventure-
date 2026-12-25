@@ -1,53 +1,11 @@
-THE WHOLE FLIGHT, 40 runs a hand (tools/inspect/swoopHands.ts --waves whole), code 2a9d450144951fb69a2edbb18e5c0d0ad9dd1605
-an ordinary hand, 0.3 s      40/40 there; the first try gets past 13 of 13 (all of them, first try: 30); lost, middle 0, 9 in 10 at most 2; 52 s; thumps 7, not over 2, woke somebody 17; tries lost a flight on each wave: 0.1 0.0 0.0 0.1 0.3 0.0 0.1 0.1 0.0 0.0 0.0 0.0 0.0
-a slow hand, 0.5 s           40/40 there; the first try gets past 13 of 13 (all of them, first try: 21); lost, middle 0, 9 in 10 at most 4; 55 s; thumps 24, not over 1, woke somebody 34; tries lost a flight on each wave: 0.1 0.0 0.1 0.1 0.3 0.0 0.2 0.3 0.0 0.0 0.1 0.1 0.0
-an ordinary hand, 0.3 s, follows her 40/40 there; the first try gets past 13 of 13 (all of them, first try: 30); lost, middle 0, 9 in 10 at most 2; 52 s; thumps 10, not over 2, woke somebody 17; tries lost a flight on each wave: 0.1 0.0 0.0 0.1 0.3 0.0 0.1 0.1 0.0 0.0 0.0 0.0 0.0
-a slow hand, 0.5 s, follows her 40/40 there; the first try gets past 13 of 13 (all of them, first try: 23); lost, middle 0, 9 in 10 at most 4; 54 s; thumps 22, not over 0, woke somebody 34; tries lost a flight on each wave: 0.1 0.0 0.1 0.1 0.3 0.0 0.2 0.3 0.0 0.0 0.0 0.0 0.0
-holds on all the way         0/1 there; the first try gets past 0 of 13 (all of them, first try: 0); lost, middle 14, 9 in 10 at most 14; 60 s; thumps 0, not over 14, woke somebody 0; tries lost a flight on each wave: 14.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0
-never holds                  0/1 there; the first try gets past 0 of 13 (all of them, first try: 0); lost, middle 20, 9 in 10 at most 20; 60 s; thumps 23, not over 0, woke somebody 0; tries lost a flight on each wave: 20.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0
-taps like a clock, 48 ways   0/48 there; the first try gets past 0 of 13 (all of them, first try: 0); lost, middle 11, 9 in 10 at most 16; 60 s; thumps 534, not over 86, woke somebody 42; tries lost a flight on each wave: 5.7 1.1 3.0 0.4 0.2 0.1 0.1 0.2 0.0 0.0 0.0 0.0 0.0
-taps at random               0/40 there; the first try gets past 0 of 13 (all of them, first try: 0); lost, middle 10, 9 in 10 at most 13; 60 s; thumps 522, not over 9, woke somebody 89; tries lost a flight on each wave: 1.6 1.8 3.8 1.2 1.8 0.1 0.1 0.0 0.0 0.0 0.0 0.0 0.0
+THE WHOLE FLIGHT WITH ITS THREE TREES, 18 waves, 40 runs a hand (tools/inspect/swoopHands.ts --waves whole)
+an ordinary hand, 0.3 s      40/40 there; the first try gets past 18 of 18 (all of them, first try: 21); lost, middle 0, 9 in 10 at most 3; 73 s; thumps 20, not over 2, woke somebody 30; tries lost a flight on each wave: 0.1 0.0 0.0 0.1 0.3 0.0 0.1 0.0 0.0 0.0 0.0 0.0 0.4 0.0 0.0 0.0 0.0 0.0
+a slow hand, 0.5 s           40/40 there; the first try gets past 12 of 18 (all of them, first try: 11); lost, middle 1, 9 in 10 at most 4; 79 s; thumps 31, not over 3, woke somebody 43; tries lost a flight on each wave: 0.1 0.0 0.1 0.1 0.3 0.0 0.2 0.0 0.0 0.0 0.1 0.0 0.5 0.0 0.0 0.0 0.0 0.1
+an ordinary hand, 0.3 s, follows her 40/40 there; the first try gets past 18 of 18 (all of them, first try: 21); lost, middle 0, 9 in 10 at most 3; 73 s; thumps 20, not over 2, woke somebody 30; tries lost a flight on each wave: 0.1 0.0 0.0 0.1 0.3 0.0 0.1 0.0 0.0 0.0 0.0 0.0 0.4 0.0 0.0 0.0 0.0 0.0
+a slow hand, 0.5 s, follows her 40/40 there; the first try gets past 12 of 18 (all of them, first try: 11); lost, middle 1, 9 in 10 at most 4; 78 s; thumps 33, not over 3, woke somebody 42; tries lost a flight on each wave: 0.1 0.0 0.1 0.1 0.3 0.0 0.2 0.0 0.0 0.0 0.1 0.0 0.5 0.0 0.0 0.0 0.0 0.0
+holds on all the way         0/1 there; the first try gets past 0 of 18 (all of them, first try: 0); lost, middle 14, 9 in 10 at most 14; 60 s; thumps 0, not over 14, woke somebody 0; tries lost a flight on each wave: 14.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0
+never holds                  0/1 there; the first try gets past 0 of 18 (all of them, first try: 0); lost, middle 20, 9 in 10 at most 20; 60 s; thumps 23, not over 0, woke somebody 0; tries lost a flight on each wave: 20.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0
+taps like a clock, 48 ways   0/48 there; the first try gets past 0 of 18 (all of them, first try: 0); lost, middle 11, 9 in 10 at most 16; 60 s; thumps 536, not over 86, woke somebody 32; tries lost a flight on each wave: 5.7 1.1 3.0 0.4 0.2 0.1 0.1 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0
+taps at random               0/40 there; the first try gets past 0 of 18 (all of them, first try: 0); lost, middle 10, 9 in 10 at most 13; 60 s; thumps 522, not over 9, woke somebody 89; tries lost a flight on each wave: 1.6 1.8 3.8 1.2 1.8 0.1 0.1 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0
 
-289 STEADY BEATS over the six empty waves, 60 s each: 47 there with at most 2 lost (16 %); over the whole flight in 60 s: none
-
-THE LAST BED in real time on the built page, by touch (tools/inspect/swoopLast.mjs): seeds 1 to 20, 0.3 and 0.5 s, upright and sideways: 80 landings, no try lost
-
-WHAT WAS IN THE PICTURE, AND WHEN (tools/inspect/swoopSeen.ts, at the size the engine really shows)
-(sideways 844 x 390, the shadows on the mist not counted: wave 3 the dip's bottom 0.00/0.53; wave 4 the dip's bottom 0.00/0.23; wave 5 asleep in the dip 0.00/0.60; wave 5 the dip's bottom 0.00/0.60; wave 6 the dip's bottom 0.00/0.37; wave 7 asleep in the dip 0.00/0.50; wave 7 the dip's bottom 0.00/0.50; wave 8 the dip's bottom 0.00/0.43; wave 9 the dip's bottom 0.00/0.20; wave 10 the dip's bottom 0.00/0.13; wave 11 the dip's bottom 0.00/0.27; wave 12 the dip's bottom 0.00/0.23)
-sideways 844 x 390: 21 things; seen under 1 s before he was lowest: 10
-  wave 3, the dip's bottom: 0.00 s when he let go, 0.53 s when he was lowest
-  wave 4, the dip's bottom: 0.00 s when he let go, 0.23 s when he was lowest
-  wave 5, the dip's bottom: 0.00 s when he let go, 0.60 s when he was lowest
-  wave 6, the dip's bottom: 0.00 s when he let go, 0.37 s when he was lowest
-  wave 7, the dip's bottom: 0.00 s when he let go, 0.50 s when he was lowest
-  wave 8, the dip's bottom: 0.00 s when he let go, 0.43 s when he was lowest
-  wave 9, the dip's bottom: 0.00 s when he let go, 0.20 s when he was lowest
-  wave 10, the dip's bottom: 0.00 s when he let go, 0.13 s when he was lowest
-  wave 11, the dip's bottom: 0.00 s when he let go, 0.27 s when he was lowest
-  wave 12, the dip's bottom: 0.00 s when he let go, 0.23 s when he was lowest
-(sideways 667 x 375, the shadows on the mist not counted: wave 1 the dip's bottom 0.00/0.43; wave 2 the dip's bottom 0.30/0.97; wave 3 the dip's bottom 0.00/0.43; wave 4 the dip's bottom 0.00/0.17; wave 5 asleep in the dip 0.00/0.50; wave 5 the dip's bottom 0.00/0.50; wave 6 the dip's bottom 0.00/0.33; wave 7 asleep in the dip 0.00/0.43; wave 7 the dip's bottom 0.00/0.43; wave 8 the dip's bottom 0.00/0.40; wave 9 the dip's bottom 0.00/0.17; wave 10 the dip's bottom 0.00/0.10; wave 11 the dip's bottom 0.00/0.20; wave 12 the dip's bottom 0.00/0.20)
-sideways 667 x 375: 21 things; seen under 1 s before he was lowest: 12
-  wave 1, the dip's bottom: 0.00 s when he let go, 0.43 s when he was lowest
-  wave 2, the dip's bottom: 0.30 s when he let go, 0.97 s when he was lowest
-  wave 3, the dip's bottom: 0.00 s when he let go, 0.43 s when he was lowest
-  wave 4, the dip's bottom: 0.00 s when he let go, 0.17 s when he was lowest
-  wave 5, the dip's bottom: 0.00 s when he let go, 0.50 s when he was lowest
-  wave 6, the dip's bottom: 0.00 s when he let go, 0.33 s when he was lowest
-  wave 7, the dip's bottom: 0.00 s when he let go, 0.43 s when he was lowest
-  wave 8, the dip's bottom: 0.00 s when he let go, 0.40 s when he was lowest
-  wave 9, the dip's bottom: 0.00 s when he let go, 0.17 s when he was lowest
-  wave 10, the dip's bottom: 0.00 s when he let go, 0.10 s when he was lowest
-  wave 11, the dip's bottom: 0.00 s when he let go, 0.20 s when he was lowest
-  wave 12, the dip's bottom: 0.00 s when he let go, 0.20 s when he was lowest
-upright 390 x 844: 21 things; seen under 1 s before he was lowest: 0
-upright 360 x 640: 21 things; seen under 1 s before he was lowest: 2
-  wave 11, the dip's bottom: 0.00 s when he let go, 1.00 s when he was lowest
-  wave 12, the dip's bottom: 0.00 s when he let go, 0.80 s when he was lowest
-
-THE TREE THAT BREATHES, 40 runs a hand (tools/inspect/swoopHands.ts --waves breath)
-an ordinary hand, 0.3 s      40/40 there; the first try gets past 7 of 7 (all of them, first try: 33); lost, middle 0, 9 in 10 at most 1; 27 s; thumps 9, not over 2, woke somebody 0; tries lost a flight on each wave: 0.0 0.1 0.0 0.0 0.1 0.1 0.1
-a slow hand, 0.5 s           40/40 there; the first try gets past 7 of 7 (all of them, first try: 27); lost, middle 0, 9 in 10 at most 2; 30 s; thumps 28, not over 8, woke somebody 0; tries lost a flight on each wave: 0.1 0.0 0.0 0.1 0.3 0.1 0.3
-holds on all the way         0/1 there; the first try gets past 0 of 7 (all of them, first try: 0); lost, middle 15, 9 in 10 at most 15; 60 s; thumps 0, not over 15, woke somebody 0; tries lost a flight on each wave: 15.0 0.0 0.0 0.0 0.0 0.0 0.0
-never holds                  0/1 there; the first try gets past 0 of 7 (all of them, first try: 0); lost, middle 20, 9 in 10 at most 20; 60 s; thumps 22, not over 0, woke somebody 0; tries lost a flight on each wave: 20.0 0.0 0.0 0.0 0.0 0.0 0.0
-taps like a clock, 48 ways   1/48 there; the first try gets past 0 of 7 (all of them, first try: 0); lost, middle 8, 9 in 10 at most 17; 60 s; thumps 543, not over 126, woke somebody 0; tries lost a flight on each wave: 4.3 2.5 0.9 0.1 2.0 0.0 0.0
-taps at random               0/40 there; the first try gets past 0 of 7 (all of them, first try: 0); lost, middle 8, 9 in 10 at most 11; 60 s; thumps 626, not over 26, woke somebody 0; tries lost a flight on each wave: 1.5 1.8 1.8 0.7 2.3 0.0 0.0
+BEFORE THE TREES, 13 waves:

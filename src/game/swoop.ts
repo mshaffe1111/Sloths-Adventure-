@@ -57,8 +57,8 @@ export const SWOOP = {
   /** OPENED TOO EARLY HE IS NOT THROWN BACK (the lead's ruling, 12-24): he drifts into the hill's near side and slides up over it at this pace along the leaves (px/s), and stands on it this far in
    *  from its edge (px), his speed gone. Only after a real dive, at least this deep (px, a third of a second): who holds on, or only taps, is thrown back (with taps of 0.2 s let through, one steady beat crossed the whole level) */
   climb: 340,
-  /** over a tree that breathes out (swoopBreath.ts) the open leaf goes up, and on only this fast (px/s) */
-  drift: 62,
+  /** the breath over, the leaf spills: he sinks this much faster for so long (share, s), if he does not let go: who only floats comes down short of the next crown */
+  spills: [1.35, 1],
   inside: 18,
   dared: 115,
 } as const;
@@ -81,17 +81,20 @@ export interface Flight {
   rested: boolean;
   /** he has let go since he last stood somewhere */
   dropped: boolean;
+  /** the leaf spills for so long yet (s); it has been carried up by a breath */
+  spill: number;
+  lifted: boolean;
   /** what the turn has left to take from his speed */
   left: number;
   /** a thumb that was down as he came to rest must lift before it means anything */
   stale: boolean;
 }
 /** the treetops: the height of the leaves at x, and how steep they are there */
-export interface Treetops { at(x: number): number; slope(x: number): number; /** is this a crown, level, where he may stand */ crown(x: number): boolean; /** the last one of all: opened over it from ever so high the leaf sets him down, there is nowhere further to swoop to */ last?(x: number): boolean; /** a crown to rest on: sailing over it he is set down */ rests?(x: number): boolean; /** the middle of the one free place on the last crown, between those who sleep there (x) */ free?: number; /** warm breath from below: an open leaf is carried up here this fast (px/s; 0: none) */ lift?(x: number, y: number): number; /** the hill's near side is bare here: nobody slides up over it */ bare?(x: number): boolean }
+export interface Treetops { at(x: number): number; slope(x: number): number; /** is this a crown, level, where he may stand */ crown(x: number): boolean; /** the last one of all: opened over it from ever so high the leaf sets him down, there is nowhere further to swoop to */ last?(x: number): boolean; /** a crown to rest on: sailing over it he is set down */ rests?(x: number): boolean; /** the middle of the one free place on the last crown, between those who sleep there (x) */ free?: number; /** warm breath from below: an open leaf is carried up here this fast (px/s; 0: none) */ lift?(x: number, y: number): number; /** and on so slowly that it comes to the crown's edge as the breath ends (px/s) */ drift?(x: number): number; /** the hill's near side is bare here: nobody slides up over it */ bare?(x: number): boolean }
 /** what happened this step */
 export type SwoopEvent = { what: 'fold' | 'open' | 'catch' | 'top' | 'leap' | 'soft' | 'thump' | 'flank' | 'climb'; v: number };
 
-export const newFlight = (x: number, y: number): Flight => ({ x, y, vx: 0, vy: 0, mode: 'perch', t: 0, foldY: y, took: 0, dove: 0, rested: false, dropped: false, left: 1, stale: false });
+export const newFlight = (x: number, y: number): Flight => ({ x, y, vx: 0, vy: 0, mode: 'perch', t: 0, foldY: y, took: 0, dove: 0, rested: false, dropped: false, spill: 0, lifted: false, left: 1, stale: false });
 
 /** the share of his speed a drop at v gives back */
 export const keepOf = (v: number): number => {
@@ -110,7 +113,7 @@ export function swoopStep(f: Flight, held: boolean, T: Treetops, dt: number, out
   if (f.mode === 'perch') {
     f.rested = true;
     if (!hold) return;
-    f.vx = S.cruise; f.vy = -leap; f.mode = 'rise'; f.dropped = false;
+    f.vx = S.cruise; f.vy = -leap; f.mode = 'rise'; f.dropped = false; f.lifted = false; f.spill = 0;
     out.push({ what: 'leap', v: leap });
   }
   // ── the thumb
@@ -132,7 +135,9 @@ export function swoopStep(f: Flight, held: boolean, T: Treetops, dt: number, out
   if (f.mode === 'glide' && free !== undefined) { f.mode = 'settle'; f.took = 0; }
   // (warm breath under an open leaf: up)
   const lift = T.lift && hold && (f.mode === 'glide' || (f.mode === 'rise' && -f.vy < SWOOP.cruise)) ? T.lift(f.x, f.y) : 0;
-  if (lift > 0) f.mode = 'glide';
+  if (lift > 0) { f.mode = 'glide'; f.lifted = true; f.dropped = false; f.spill = S.spills[1]; }
+  else if (f.mode !== 'glide') f.spill = 0;
+  else f.spill = Math.max(0, f.spill - dt);
   // ── the way he goes
   if (f.mode === 'dive') {
     const warm = T.last?.(f.x) && !T.rests?.(f.x), most = warm ? S.warm[1] : S.most;
@@ -156,8 +161,8 @@ export function swoopStep(f: Flight, held: boolean, T: Treetops, dt: number, out
     f.vx += ((free === undefined ? S.across * (T.last?.(f.x) ? 0.12 : 0.3) : bears) - f.vx) * Math.min(1, 6 * dt);
     if (!T.crown(f.x)) f.mode = 'glide';
   } else if (f.mode === 'glide') {
-    f.vy += ((lift > 0 ? -lift : S.sink) - f.vy) * Math.min(1, (lift > 0 ? 5 : 9) * dt);
-    f.vx += ((lift > 40 ? S.drift : S.cruise) - f.vx) * Math.min(1, S.settle * dt);
+    f.vy += ((lift > 0 ? -lift : S.sink * (f.spill > 0 ? S.spills[0] : 1)) - f.vy) * Math.min(1, (lift > 0 ? 5 : 9) * dt);
+    f.vx += ((lift > 40 && T.drift ? T.drift(f.x) : S.cruise) - f.vx) * Math.min(1, S.settle * dt);
   }
   f.x += f.vx * dt;
   f.y += f.vy * dt;
@@ -246,6 +251,8 @@ export interface SwoopRow {
   waves: ReadonlyArray<Wave>;
   /** the second shadow comes in over this wave (its number, from 0) and shows him the way from there to the end (swoopShadow.ts) */
   shadow?: number;
+  /** the crest with the lit window in the tree behind it (its number; unset: the highest) */
+  window?: number;
   /** behind the last bed a hill too high to fly over stands this far on (px): who sails on past the bed is caught by it and thrown back. The flight then ends by itself, with no door */
   hill?: number;
 }
@@ -278,7 +285,7 @@ export function treetopsOf(r: SwoopRow): Treetops {
   else pts.push([last.x + last.flat[1] + SWOOP_ENDS, last.y]);
   const gap = last.sleepers ? bedsOn(last).filter(([a, b]) => b - a >= 60 && a > -last.flat[0] && b < last.flat[1]).sort((p, q) => q[1] - q[0] - (p[1] - p[0]))[0] : undefined;
   // (the crown after a tree that breathes stands higher than any swoop: its near side is bare)
-  const bare = r.waves.flatMap((w, i) => (c[i].breath && w.up > 100 ? [[c[i].x + c[i].flat[1], c[i + 1].x - c[i + 1].flat[0]] as const] : []));
+  const bare = r.waves.flatMap((w, i) => (c[i].breath && w.up > 150 ? [[c[i].x + c[i].flat[1], c[i + 1].x - c[i + 1].flat[0]] as const] : []));
   return { ...treetops(pts), ...(bare.length ? { bare: (x: number) => bare.some(([a, b]) => x > a && x < b) } : {}), ...(gap ? { free: last.x + (gap[0] + gap[1]) / 2 } : {}), last: (x) => (x >= last.x - last.flat[0] && x <= last.x + last.flat[1]) || c.some((q) => q.rest && x >= q.x - q.flat[0] && x <= q.x + q.flat[1]), rests: (x) => c.some((q) => q.rest && x >= q.x - q.flat[0] + 10 && x <= q.x + q.flat[1]), crown: (x) => c.some((q, i) => x >= q.x - q.flat[0] - (i ? 0 : SWOOP_ENDS) && x <= q.x + q.flat[1] + (i === c.length - 1 ? (r.hill ?? SWOOP_ENDS) : 0)) };
 }
 /** the free places on a crown between its sleepers, x from its middle: [from, to] */
@@ -300,11 +307,11 @@ export function swoopFaults(r: SwoopRow): string[] {
     if (was && r.waves[i - 2] && Math.max(w.deep, was.deep, r.waves[i - 2].deep) - Math.min(w.deep, was.deep, r.waves[i - 2].deep) < 60) bad.push(`${n} is the third in a row as deep as the last: one steady beat fits them all`);
     if (w.nest?.length && !((w.basin ?? 0) >= 70)) bad.push(`${n} has sleepers in its dip and no basin of 70 px to sweep across over them`);
     if (cliff ? w.deep < 0 || w.deep > 660 : w.deep < 340 || w.deep > 660) bad.push(`${n} is ${w.deep} px deep: 340 to 660`);
-    if (w.deep < 440 && w.up > -20) bad.push(`${n} is only ${w.deep} px deep: so short a drop gives less back than it cost, and the next crown has to lie 20 px lower or more`);
+    if (w.deep < 440 && w.up > -20 && !c[i].breath) bad.push(`${n} is only ${w.deep} px deep: so short a drop gives less back than it cost, and the next crown has to lie 20 px lower or more`);
     if (c[i].breath && (c[i].breath! < 300 || c[i].breath! > 440)) bad.push(`${n} leaves from a tree that breathes him ${c[i].breath} px high: 300 to 440`);
     if (c[i].breath && w.up > c[i].breath! - 100) bad.push(`${n} climbs ${w.up} px, and the breath lifts him ${c[i].breath}: he needs 100 more`);
     if (c[i].breath && w.air < 520) bad.push(`${n} has ${w.air} px of air after a breath: so long a drop needs 520 to swing round in`);
-    if (c[i].breath && c[i].flat[0] + c[i].flat[1] < 200) bad.push(`the tree that breathes before ${n} is narrower than 200 px: one breath carries him past it`);
+    if (c[i].breath && c[i].flat[0] + c[i].flat[1] < 170) bad.push(`the tree that breathes before ${n} is narrower than 170 px: one breath carries him past it`);
     if (w.up > most && !c[i].spring && !c[i].breath) bad.push(`${n} climbs ${w.up} px: over ${most} no drop there gives it back, and no bough throws him`);
     if (c[i].spring && w.up > c[i].spring - 40) bad.push(`${n} climbs ${w.up} px, and the bough throws him ${c[i].spring}: he needs 40 more`);
     if ((c[i].spring ?? 0) > 400 && w.air < 520) bad.push(`${n} has ${w.air} px of air after a throw of ${c[i].spring}: so long a drop needs 520 to swing round in`);
