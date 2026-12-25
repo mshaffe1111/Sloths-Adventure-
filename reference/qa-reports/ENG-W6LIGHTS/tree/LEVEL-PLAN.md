@@ -132,3 +132,10 @@ Time, on this machine without a graphics chip, painting forced: a whole frame 12
 | thumbs 0.3 s late (a warning only; 48 starts) | 165 and 163 / 147 and 157 s | 207 / 231 s |
 
 All 192 ended. Tests: 52 of the tree and the nest, 0 fail. In two I wrote earlier today a bound is wider: how near two friends lie on a short bough (60 px, was 97), and how long till one nods off (15 s, was 13).
+
+## 12-24, 7:44 PM: Dot on the BUILT page (5b0fde4db56709c356aafd1583565047b0f00854)
+
+W8-PITCH-1 found her invisible there. A toy's page leaves out nearly every picture of the game and puts a clear pixel in its place; hers was one of them. I had looked at the page as it runs while one works on it, not at the built one. She is on it now, seen on the built page, its clock running, both ways up (built.jpg).
+The build now prints the pictures a toy's own files ask for and that are not on its page. The first time it ran it named some for three other toys: wall (carve, court, cross, dig), way (house), golem (hall-side-a, hall-side-b, golem, golem-room). Whether those are meant to be seen there, their builders know.
+
+**Easy against Normal by real touches, upright, thumbs 0.2 s late, same seed:** 345 and 160 s, 299 and 237 s, 195 and 262 s. All in bed each time. Easy was longer in two of three; the count says it should be shorter. Not explained yet.
