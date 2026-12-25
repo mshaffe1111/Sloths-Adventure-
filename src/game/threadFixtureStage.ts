@@ -25,6 +25,7 @@ import type { LurePost } from './predators/lure.ts';
 import type { ProtoExtras } from './protoStage.ts';
 import { HUSH_FIXTURE_ID, hushToyLayout } from './hushFixtureStage.ts';
 import { FERN_TOY, fernToyLayout, WALL_TOY, wallToyLayout } from './direct/fernHarness.ts';
+import { LAVA_TOY, lavaToyLayout } from './direct/lavaHarness.ts'; // (ENG-W5H)
 import { DOOR_TOY, doorToyLayout } from './direct/doorHarness.ts';
 import { HUNTED_TOY, huntedToyLayout } from './direct/huntedHarness.ts';
 import { CHOOSE_TOY, chooseRow, HANDS_TOUCH_TOY, HANDS_TOY, HANDS_WORDS, handsToyLayout } from './direct/handsHarness.ts'; // (ENG-W6LEAF)
@@ -581,6 +582,7 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   ways: { id: WAYS_TOY, layout: waysToyLayout, from: '7-1', cfg: { asides: false, travel: 'up' } }, // (ENG-W6MUD: you go one way, he goes the other)
   sentry: { id: SENTRY_TOY, layout: sentryToyLayout, from: '7-1', cfg: { travel: 'right', asides: false } },
   whoawake: { id: HALL75_TOY, layout: hall75Layout, from: '7-1', cfg: { travel: 'right', asides: false } }, // (DIRECT-63: 7-5 in gray, without its heart)
+  lava: { id: LAVA_TOY, layout: lavaToyLayout, from: '7-1', cfg: { asides: false, travel: 'up' } }, // (ENG-W5H: 9-5 in gray)
   slab: { id: SLAB_TOY, layout: slabToyLayout, from: '7-1', cfg: { travel: 'right', asides: false } },
   along: { id: ALONG_TOY, layout: alongToyLayout, from: '7-1', cfg: { travel: 'right', asides: false } },
   faces: { id: FACE_TOY, layout: faceToyLayout, from: '7-1', cfg: { travel: 'right', asides: false } },

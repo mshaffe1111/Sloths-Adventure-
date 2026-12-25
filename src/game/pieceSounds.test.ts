@@ -33,6 +33,9 @@ const SAYS: ReadonlyArray<readonly [piece: string, word: Word, n: number, why: s
   ['theVPiece', 'Knock', 1, 'the V burps (was the mushroom\'s boing)'],
   ['tidePiece', 'Knock', 1, 'the mast stands up, or lies down (was a rock that lands: it is wood)'],
   ['turnPiece', 'Knock', 1, 'the wheel comes round (was a rock that lands)'],
+  // World 9
+  ['flipPiece', 'Knock', 1, 'a black step turns red again under him: a soft wrong note beside the landing of a good one'],
+  ['flipPiece', 'Checkpoint', 1, 'the whole wall is black'],
   // World 7
   ['browRoom', 'Knock', 2, 'a stone set in its notch, with its own note; one that slides back (were a landing rock, grit)'],
   ['ceilingPiece', 'RockFalls', 1, 'the stone comes down off the ceiling and lies on the floor: he has to jump into each', 0.6],
