@@ -1,11 +1,11 @@
-# ENG-W5D, turnover (5:27 PM ET, Fri 12-25)
-**Code:** cacd62937fc700857282db1413dd24069aef9871: 9-8 and 9-9 in gray, with ENG-W9HEAT's heat. Take that hash, not this branch's head (reports only on top). No pull request. What each does and what was checked: REPORT.md, the last sections.
+# ENG-W5D, turnover (5:34 PM ET, Fri 12-25)
+**Code:** 57346b855418506f77b22080851bb35bf0e9a3fc: 9-8 and 9-9 in gray, with ENG-W9HEAT's heat. Take that hash, not this branch's head (reports only on top). No pull request. What each does and what was checked: REPORT.md, the last sections.
 
 ## 9-8, Pell's thread (toy w98)
-Ready for Matt. The lead's eight points, the pose on the ring and the longer way out are in. Open:
-- No person has played it; SCOUT-W7 reads the rings and the end. All seconds are from hands I wrote.
+Ready for Matt. The lead's eight points, the pose on the ring, the longer way out and the spark through the door after him are in. Open:
+- SCOUT-W7 has read it and says yes (before the last three things). No child has played it; all seconds are from hands I wrote.
 - The dead end (floor 5) is where hands are caught most: watch Matt's thumb there first.
-- Sideways the spark is out of the picture 9 to 15% of the time; it never lights anything there.
+- Sideways the spark is out of the picture up to 12% of the time; it never lights anything there.
 - Nobody has listened to it. All of it but Pokey is code-drawn gray.
 
 ## 9-9, a thing in each hand (toy w99)
@@ -18,4 +18,4 @@ Four rooms: the loft (which two?), the hot floor and the sock's door, the high l
 ## How to run either
 `python3 tools/testlink/build.py --toy w98` (or w99), then `SECS=110 node tools/testlink/w9play.mjs w98 <out> whole normal late 2 0.3`, alone on the machine: a loaded one makes the hand late and it is caught.
 
-**Next step:** SCOUT-W7 on both; then what Matt says of 9-8.
+**Next step:** SCOUT-W7 on 9-9; Matt on 9-8.
