@@ -38,13 +38,15 @@ function ramp(c: G, from: string, to: string, x: number, y: number, w: number, h
   if (w > 0 && h > 0) c.drawImage(q, 0, a * 256, 2, Math.max(0.5, (b - a) * 256), x, y, w, h);
 }
 /** a column that meets itself, from `top` on, `w` wide: only what is seen of it */
+/** a repeated picture without its outermost rows: they are half see-through, and showed as a gray line across the bark wherever it begins again (dots) */
+const RIM = 3;
 function run(c: G, n: Part, v: View, x: number, w: number, top: number, low: number) {
   const p = S.part(n); if (!p) return;
   const h = (p.h * w) / p.w, y0 = Math.max(top, v.y - 50), y1 = Math.min(low, v.y + v.h + 50);
   if (y1 <= y0) return;
   for (let y = top + Math.floor((y0 - top) / h) * h; y < y1; y += h) {
-    const a = Math.max(y, top), b = Math.min(y + h, low), k = p.c.height / h;
-    c.drawImage(p.c, 0, (a - y) * k, p.c.width, (b - a) * k, x, a, w, b - a + 0.6);
+    const a = Math.max(y, top), b = Math.min(y + h, low), k = (p.c.height - 2 * RIM) / h;
+    c.drawImage(p.c, 0, RIM + (a - y) * k, p.c.width, (b - a) * k, x, a, w, b - a + 0.6);
   }
 }
 /** a strip that goes on along the ground */

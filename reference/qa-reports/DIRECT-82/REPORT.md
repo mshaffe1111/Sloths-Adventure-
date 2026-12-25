@@ -2,6 +2,12 @@
 **No person has played it.** W8-PITCH-2 played the gray level (5c6d893e3, YES) and the paint up to the mountain (a4fd3bd15: hops YES, paint not yet, for dark patches in the rock; they are gone).
 Toy: `python3 tools/testlink/build.py --toy w82`. The paint: `reference/art/w8-blooms/NOTE.md`. $0.
 
+## The stems (4:51 PM ET, 12-25; paint only)
+
+- `the-stems.jpg`: no stem ends in the air any more, awake or asleep, the mangoes' neither. They go up out of the picture, into the rock over them, or to the next flower up on the same stem. The bends stand still in the world, for this picture climbs with him. One whose flower is far down under the picture fades out.
+- The faint gray line across the bark, wherever its picture begins again, is gone.
+- Drawing at ten places: 5.2 screens a frame at the most, 0 gradients (counted before the bark line).
+
 ## The level check walks both worlds (4:29 PM ET, 12-25)
 
 - The full tests on a8ba60895 went red in four places (stopped at 3,277 passed): a wrong font in a gray label, and three where the general level check took 8-2 for one world and found no way to the door. No exception was made: **the check learned it** (`dreamCheck.ts`, as `waysCheck.ts` for 7-8's tower).
