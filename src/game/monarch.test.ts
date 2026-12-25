@@ -160,6 +160,14 @@ test('no lid goes down over a line that is still to be read: Dot\'s first, and e
   let stood = 0; while (q.page) { stood++; assert.ok(q.lids < 0.05 && !['stands', 'carries'].includes(q.m.mode)); t.sim.frame({}); }
   assert.ok(stood > 40); t.run(1); assert.ok(q.lids > 0.4);
 });
+test('the way up is lit ledge by ledge from the floor to the shelf itself, on the side he looks to, and in the air it does not fall back', () => {
+  const t = monarchToy(), q = t.q as unknown as { foot: number; ledge(p: { x: number; facing: number }): { x0: number; x1: number; y: number } | null }, F = WOOD_ROW.floor, shelf = WOOD_ROW.boughs[0].y;
+  for (const dir of [1, -1]) { let x = 1480, y = F; const ys: number[] = []; for (let i = 0; i < 6; i++) { q.foot = y; const l = q.ledge({ x, facing: dir }); if (!l) break; assert.ok(l.y < y && y - l.y < 80 && ((l.x0 + l.x1) / 2 - 1480) * dir > 0, `${dir} ${x} ${y} ${JSON.stringify(l)}`); x = (l.x0 + l.x1) / 2; y = l.y; ys.push(F - y); } assert.deepEqual(ys, [59, 118, 177, F - shelf]); }
+});
+test('Dot looks at who is coming, from whichever side, once her first feather is up', () => {
+  const t = monarchToy(), q = t.q as unknown as { m: Monarch; eyes(p: { x: number; facing: number }): number }; q.m.mode = 'comes'; q.m.up = 1;
+  for (const facing of [1, -1]) for (const side of [1, -1]) { q.m.x = 1000 + side * 400; assert.equal(q.eyes({ x: 1000, facing }), -side); q.m.up = 0; assert.equal(q.eyes({ x: 1000, facing }), facing); q.m.up = 1; }
+});
 test('the seam: her third page read, she takes him up asleep and off, in under three seconds, no word; round two opens with her bringing him down into the flower, and then he has his hands', () => {
   const t = monarchToy(), q = t.q as unknown as { m: Monarch; word: object | null; over: number; hurt: object | null }, m = q.m; let won = 0; (t.sim.e as unknown as { pieceHost: { wins: () => void } }).pieceHost.wins = () => { won ||= q.over; };
   t.run(1); m.pages = MONARCH.pages.normal - 1; m.gives = 1; m.perch = WOOD_ROW.perches.find((k) => k.row === 1 && k.x > 1400)!; m.x = m.perch.x; m.y = m.perch.y; m.mode = 'reads'; m.t = MONARCH.reads - 0.1; const x = m.x; let far = 0;

@@ -24,13 +24,13 @@ Three pages (Easy two): she comes from ahead, then from behind, then from above,
 | 5 | feathers sideways | drawn up to 1.8 times as large, to the eye as upright |
 | 6 | two pages must be seen | two boxes of the bar glow at white, and she carries two sheets |
 | 7 | something alive in the dream | she turns her page, every 3.6 s; the thumb ring comes back after 4 s of nothing |
-| | the way up for the third page | one of Dot's feathers stands on the last step, lights run up the steps, awake and asleep, and she stays away 2.4 s longer while he is not up |
+| | the way up for the third page | lights run to the next ledge and gather over it, awake and asleep, and she stays away 2.4 s longer while he is not up |
 
 ## For Matt's page (after W8-PITCH-1's and DIRECT-64's plays, both YES)
 - **A forgotten second finger** keeps no eyes open (`src/game/restingFinger.ts`): one that has lain still since before the other lifted counts as not there, till it pushes or comes down anew; nor does one at the phone's side edge that only lies there. By real touches: eyes shut and she stays, 12 of 12: left, right and at the edge, down before the thumb or after it, both ways up. A lone thumb that rests keeps them open, as before.
 - **How:** (first a drawn thumb; since 9:50 PM nothing drawn, see below) under "Now. Shut."; at every coming till he has once let go in time, then never again.
 - She turns her page half a second after the dark opens, every time.
-- **The way up for the third page:** the step he takes next is lit from end to end, with Dot's feather on it; out of the picture, a sign at the picture's edge says which way.
+- **The way up for the third page:** (since 10:05 PM lights only, see below; no feather, no sign, no arrow)
 
 ## Checked, real engine, 24 dice a row, 120 s at most
 ```
@@ -77,6 +77,15 @@ READ-2 had seen nothing of it, and played it whole, upright on Normal and sidewa
 8. Small: the note goes up over the bough as he drops off; the empty windows are seen on the purple; Dot's words stand over the tips of her feathers; he never hangs from beyond a bough's end; "She only stops when your eyes are shut." comes in round two only when she has just taken him.
 
 **READ-2 again, on f4ea78798: YES.** (t-read-2 b79422dfc2.) Two cures from that play: the sparks and her look go to the flower where she does NOT hear, never to the one inside her hearing; and Dot's words stand clear of the page windows and the menu, and under him while he hangs. Still open: that his eyes shut when the thumb LETS GO is said nowhere, only shown by his lids. A stranger will read it cold.
+
+**READ-1, round one of f4ea78798, really cold: all three pages at the first try, no heart lost, 41 s; letting go found by itself at 11 s.** (t-read-1 b70559aa05.) Cured from it (`round-one-the-way-up.jpg`), nobody has played it yet:
+1. **The lights lead all the way**, ledge by ledge from the floor to the shelf itself; in the air they do not jump back.
+2. **Out of reach she looks it**: her wings round her, her face away, nothing in her hands.
+3. **The way up is lights**, never Dot's feather: that one means "stand".
+4. **Dot looks at who is coming**, from whichever side, from her first feather on.
+5. **A page read flies to its window** from the first moment.
+6. **No arrow anywhere** (Matt): the sign at the picture's edge is gone; from her round signs in rounds two and three the triangle is gone, her picture and the ring of her time stay.
+7. The note goes out below and comes up above him, never across him.
 
 ## How hard is she? 20 whole plays by a hand that does not know the fight
 `npx tsx tools/inspect/monarchTwenty.mts 20`. **What is assumed of that hand is mine; nobody has measured one**: 0.3 s late, give or take 0.1, up to 25 px off; at her first visit it only looks; the next it gets wrong every second time (its thumb stays on), from then on every tenth; four times in ten it waits for white; by her in the dream it stands about up to 2 s.
