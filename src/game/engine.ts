@@ -1817,7 +1817,7 @@ export class GameEngine {
     // (the ground's look from the stage's world data: The Long Branch's bough, ENG-LOOK2; what its banks join: every solid, its chase's too)
     setGroundLook(this.currentStage.groundLook);
     // (and whether its banks stand in open water: a narrow one is a pillar there, protoArt.ts pillarHold)
-    setOpenWaterBanks(!!this.currentStage.openWater?.length, this.currentStage.platforms);
+    setOpenWaterBanks(!!this.currentStage.openWater?.length || !!this.currentStage.sleepwalk?.ground?.water?.length, this.currentStage.platforms); // (a sleepwalk's pond too: ENG-W6HERD)
     // (a level whose hour turns as he goes: what is baked stands in its own place's, hourRow.ts, ENG-LIGHT)
     const hours = this.currentStage.hours, out = this.currentStage.hourOut, own = stageBackdropStem(config.id);
     this.hourSt = this.outSt = null;

@@ -11,8 +11,8 @@ K, PAD, INK = 4, 60, (58, 28, 20, 255)
 # px of the atlas for one px of the world: the little ones, the wood
 SHARP, WOOD = 3, 2.5
 def moon(im, wide=9):
-    """a thin rim of moonlight round it: brown fur goes under in the dark trunk without one"""
-    a = im.getchannel('A').filter(ImageFilter.MaxFilter(wide)).filter(ImageFilter.GaussianBlur(1.2)); rim = Image.new('RGBA', im.size, (196, 220, 255, 255)); rim.putalpha(a.point(lambda v: int(v * .9))); rim.alpha_composite(im); return rim
+    """a thin rim of moonlight on it, for brown fur goes under in the dark trunk without one: bright on its top, where the moon is, and hardly there at its feet (all round and alike it read as a sticker's edge: ENG-W6MUD, 12-25)"""
+    a = im.getchannel('A').filter(ImageFilter.MaxFilter(wide)).filter(ImageFilter.GaussianBlur(1.2)); rim = Image.new('RGBA', im.size, (196, 220, 255, 255)); box = im.getchannel('A').getbbox(); fall = Image.new('L', (1, im.height)); fall.putdata([int(255 * (.8 - .66 * max(0, min(1, ((y - box[1]) / (box[3] - box[1]) - .12) / .6)))) for y in range(im.height)]); rim.putalpha(ImageChops.multiply(a, fall.resize(im.size))); rim.alpha_composite(im); return rim
 
 def shape(im, pts, col, lines=(), stripe=None):
     big = Image.new('RGBA', (im.width * K, im.height * K)); d = ImageDraw.Draw(big); P = [(x * K, y * K) for x, y in pts]
