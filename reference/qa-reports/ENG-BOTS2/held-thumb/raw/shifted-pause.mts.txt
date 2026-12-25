@@ -1,0 +1,6 @@
+const [t, kind, ...vals] = process.argv.slice(2); const W = `/tmp/claude-0/s/827842345022/scratchpad/${t}/`; await import(W+'src/game/headlessDom.ts'); const F = await import(W+'tools/inspect/firsttimer.ts'); const T = await import(W+'tools/inspect/tierBots.ts'); const { GameEngine } = await import(W+'src/game/engine.ts');
+const P = F.FirstTimerRun.prototype as any, E = GameEngine.prototype as any; let val = 0;
+if (kind === 'react') { const o = P.pushAgain; P.pushAgain = function (pad: any) { const w = this.who; this.who = { ...w, stopReact: val }; const q = o.call(this, pad); this.who = w; return q; }; }
+else { for (const k of ['softFall', 'respawnAtCheckpoint']) { const o = E[k]; E[k] = function (...a: any[]) { const r = o.apply(this, a); if (r !== false) this.inputGrace = val; return r; }; } }
+const V = [1,3,6,12,19,21,30,33,36,38,39];
+for (const x of vals) { val = +x; const n = V.map((v) => T.runTier('expert', 'normal', v).putbacks); console.log(t, kind, x, 'total', n.reduce((a: number, b: number) => a + b, 0), n.join(' ')); }

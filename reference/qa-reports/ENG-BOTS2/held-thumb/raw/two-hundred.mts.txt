@@ -1,0 +1,5 @@
+import fs from 'node:fs';
+const [t, ...jobs] = process.argv.slice(2); const W = `/tmp/claude-0/s/827842345022/scratchpad/${t}/`; await import(W+'src/game/headlessDom.ts'); const T = await import(W+'tools/inspect/tierBots.ts');
+for (const j of jobs) { const [tier, set] = j.split(':'); const rows: any[] = [];
+  for (let v = 1; v <= 40; v++) { const xs: number[] = []; let first = -1, g0 = 0; const r = T.runTier(tier as any, set as any, v, '1-1', { onFrame: (s: any) => { const g = s.e.inputGrace ?? 0; if (first < 0 && g > 0.3 && !(g0 > 0.3) && xs.length > 30) first = xs.length; g0 = g; xs.push(Math.round(s.p.x * 10), Math.round(s.p.y * 10)); } }); rows.push({ r, first: first < 0 ? -1 : first / 2, xs }); }
+  fs.writeFileSync(`/tmp/claude-0/s/827842345022/scratchpad/tr/${t}-${tier}-${set}.json`, JSON.stringify(rows)); const c = T.calibrate(tier as any, set as any, rows.map((q) => q.r), T.loadProfile(tier as any, set as any)!); console.log(t, tier, set, JSON.stringify(c)); }

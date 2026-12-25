@@ -1,0 +1,14 @@
+diff --git a/src/game/hall.test.ts b/src/game/hall.test.ts
+index 906ef0e70d..c2e98fbfb8 100644
+--- a/src/game/hall.test.ts
++++ b/src/game/hall.test.ts
+@@ -280,7 +280,8 @@ test('nobody is left behind: in hall 4 he gets over the holes to the door by him
+     for (let i = 0; i < 30 * 40 && !there; i++) {
+       const x = t.x(), p = t.sim.p, ps = t.s().pieces, hole = p.grounded && wayAt(r, t.s(), x - 26) === null;
+       if (t.s().g !== 1 || t.s().ride || ps.filter((q) => q.g === 1).length > 1) break;
+-      t.sim.frame({ left: true, press: hole || (!p.grounded && p.vy > 0 && p.vy < 90), jump: true });
++      // (put back, he lifts and pushes again: freshThumb.ts)
++      t.sim.frame({ left: !(t.sim.e as unknown as { oldThumb: { holds(): boolean } }).oldThumb.holds(), press: hole || (!p.grounded && p.vy > 0 && p.vy < 90), jump: true });
+       if (t.x() < 20 && t.sim.p.grounded) there = t.sim.t;
+     }
+     // (on Easy these jumps carry him differently: he is set there)

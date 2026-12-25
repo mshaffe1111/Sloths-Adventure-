@@ -1,0 +1,59 @@
+j72 asis 1 shrine 182.1 putbacks 2 stripped 0 
+      42.7s x6498 -> 0.90s run-up 79 vx 0 pad -
+      45.3s x6498 -> 0.67s run-up 91 vx 268 pad R ["w1-double-teach:2"]
+j72 asis 2 shrine 166.8 putbacks 0 stripped 0  []
+j72 asis 3 shrine 169.8 putbacks 1 stripped 0 
+      45.5s x7328 -> 0.53s run-up 45 vx 285 pad R ["w1-double-teach:1"]
+j72 asis 4 shrine 180.2 putbacks 0 stripped 0  []
+j72 asis 5 shrine 167.7 putbacks 0 stripped 0  []
+j72 asis 6 shrine 169.1 putbacks 2 stripped 0 
+      47.2s x7801 -> 1.37s run-up 89 vx 268 pad R
+      161.0s x29349 -> 1.40s run-up 126 vx 285 pad - ["w1-bank-double-teach:1","w1-canopy-rungs:1"]
+j72 asis 7 shrine 161.6 putbacks 0 stripped 0  []
+j72 asis 8 shrine 169.5 putbacks 0 stripped 0  []
+j72 asis 9 shrine 174.3 putbacks 0 stripped 0  []
+j72 asis 10 shrine 167.7 putbacks 0 stripped 0  []
+j72 asis 11 shrine 197.4 putbacks 0 stripped 0  []
+j72 asis 12 shrine 167.2 putbacks 2 stripped 0 
+      41.3s x6274 -> 0.90s run-up 51 vx 0 pad R
+      43.9s x6274 -> 0.57s run-up 51 vx 0 pad R ["w1-bank-double-teach:2"]
+j72 asis 13 shrine 173.6 putbacks 0 stripped 0  []
+j72 asis 14 shrine 165.9 putbacks 0 stripped 0  []
+j72 asis 15 shrine 171.6 putbacks 0 stripped 0  []
+j72 asis 16 shrine 183.6 putbacks 0 stripped 0  []
+j72 asis 17 shrine 167.7 putbacks 0 stripped 0  []
+j72 asis 18 shrine 166.5 putbacks 0 stripped 0  []
+j72 asis 19 shrine 184.2 putbacks 3 stripped 0 
+      38.3s x6426 -> 2.27s run-up 133 vx 268 pad R
+      41.8s x6426 -> 0.77s run-up 109 vx 268 pad R
+      168.4s x29242 -> 1.43s run-up 111 vx 87 pad R ["w1-dip-double-teach:2","w1-log-chain:1"]
+j72 asis 20 shrine 172.9 putbacks 0 stripped 0  []
+j72 asis 21 shrine 174.8 putbacks 2 stripped 0 
+      44.7s x7439 -> 0.57s run-up 51 vx 0 pad R
+      47.0s x7439 -> 0.97s run-up 36 vx 268 pad R ["w1-dip-double-teach:2"]
+j72 asis 22 shrine 165.4 putbacks 0 stripped 0  []
+j72 asis 23 shrine 166.8 putbacks 0 stripped 0  []
+j72 asis 24 shrine 174.9 putbacks 0 stripped 0  []
+j72 asis 25 shrine 177.9 putbacks 0 stripped 0  []
+j72 asis 26 shrine 180.6 putbacks 0 stripped 0  []
+j72 asis 27 shrine 184.1 putbacks 0 stripped 0  []
+j72 asis 28 shrine 163.1 putbacks 0 stripped 0  []
+j72 asis 29 shrine 169.6 putbacks 0 stripped 0  []
+j72 asis 30 shrine 178.6 putbacks 1 stripped 0 
+      40.5s x6453 -> 0.97s run-up 74 vx 87 pad R ["w1-bank-double-teach:1"]
+j72 asis 31 shrine 169.5 putbacks 0 stripped 0  []
+j72 asis 32 shrine 176.7 putbacks 0 stripped 0  []
+j72 asis 33 shrine 182.7 putbacks 1 stripped 0 
+      38.8s x6189 -> 1.40s run-up 51 vx 0 pad R ["w1-double-teach:1"]
+j72 asis 34 shrine 177.3 putbacks 0 stripped 0  []
+j72 asis 35 shrine 168.7 putbacks 0 stripped 0  []
+j72 asis 36 shrine 177.7 putbacks 2 stripped 0 
+      43.2s x7236 -> 0.60s run-up 45 vx 285 pad R
+      46.0s x7424 -> 1.27s run-up 74 vx 87 pad R ["w1-double-teach:2"]
+j72 asis 37 shrine 168.0 putbacks 0 stripped 0  []
+j72 asis 38 shrine 163.6 putbacks 1 stripped 0 
+      39.6s x5999 -> 0.73s run-up 23 vx 0 pad - ["w1-dip-double-teach:1"]
+j72 asis 39 shrine 174.9 putbacks 1 stripped 0 
+      39.7s x6356 -> 0.63s run-up 91 vx 268 pad R ["w1-double-teach:1"]
+j72 asis 40 shrine 171.6 putbacks 0 stripped 0  []
+j72 asis TOTAL 18
