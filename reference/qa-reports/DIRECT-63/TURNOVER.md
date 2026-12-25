@@ -1,4 +1,4 @@
-# DIRECT-63, turnover, Fri 12-25 (written 5:51 PM ET)
+# DIRECT-63, turnover, Fri 12-25 (written 5:47 PM ET)
 
 **Where it stands.** 0.10.26's final tree is `d19f04f2c11a4179a9777834a4b73b4758993401` (ENG-W6A, t-eng-w6a-26); my part of it: the small sheet of everyday effects, music that stops, the sound pack in two, the test link's lists. 4-3 on it: 26.7, 26.7, 26.1 s (0.10.25: 32.1 to 32.2). Told the lead and ENG-W6A.
 
