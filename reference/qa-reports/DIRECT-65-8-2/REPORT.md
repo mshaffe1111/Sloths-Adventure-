@@ -66,3 +66,22 @@ The full test suite, the slow performance gates, a phone, the sounds by ear, how
 6. The door is in the picture when he wakes under the beetle, upright too.
 
 The whole road again by touch on this version: upright 88 s with the find, sideways 91 s, no fall, no page error. On the engine 68 plays, all won: 77 to 80 s for a hand that knows it, 82 to 116 s ordinary, 92 to 103 s Easy; an ordinary hand misses at the leaps in 12 of 36 plays. 92 lost hands: all got to the end.
+
+---
+# The two fruits are a choice (the lead, 10:50 PM; written 11:16 PM ET)
+**W8-PITCH-2 has played a21a376d1 (YES). What follows here nobody has played yet.** Picture: `two-fruits-a-choice-upright.jpg`.
+1. He falls asleep between the two fruits, and both are in the picture, upright too.
+2. The tapir comes by the near one. Who stands and waits gets it: his step to a shelf that goes over dry, the plain way on.
+3. Who goes on and waits beyond the far one has led it past the near one. Awake it lies in the hollow then: his step to a twig, something to find, and out. The find costs about 5 s on the engine. On the engine a hand up to 0.5 s late led it past in 40 of 40 plays, at 0.8 s in 9 of 10, at 1.2 s in 2 of 10.
+4. The flower down in the hollow caught everybody who dropped in. It takes only who hops up to it now.
+5. The twig is nearer and lower than in my first version: one hand by touch had missed it for 40 s.
+6. Main's release 3de665660 is joined; the 39 other test files the join touches: 521 passed, one old marked to-do.
+
+By touch on this version, all won, no fall, no page error: upright 88 s (find), sideways 98 s (find) and 83 s, Easy upright: WON 104.3 s, falls 0. On the engine 96 plays of all ways, all won, 75 to 110 s; 54 lost hands, all got to the end.
+
+## Open, for tomorrow (W8-PITCH-2's list, in the lead's order)
+1. The first fruit on its way to him: done above, to be played.
+2. **Standing still may never cost him the low way.** In the last stretch it went up to the high fruit (10960, 60) by itself while he stood 0.7 s. Not done. Next step: a fruit it cannot be led to by standing: smell only what is nearer to it than he is, or move that fruit up and on; a test with a hand that stands 0.5 to 3 s on every bough there.
+3. **While it eats it never comes.** Not done. Next step: after about 4 s it looks up, licks, and comes after him, the fruit gone for that dream; where the fruit makes it his step (`step`) decide whether it stays: there he wakes sooner than 4 s only if he knows.
+4. **On the giant a hop with a sideways push flies past the next ledge.** Halfway up there is a catching ledge now, for the last step only. Next step: the ledges on his left side wider, or a lip.
+Never checked for 8-2: the full test suite, the slow performance gates, a phone, the sounds by ear.

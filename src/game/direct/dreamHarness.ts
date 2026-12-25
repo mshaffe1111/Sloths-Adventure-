@@ -34,7 +34,7 @@ const ROAD: DreamRow = {
     /* past the trunk: low ground, and a ledge too high */ [2600, 900, 900], [3500, 660, 420, 1500],
     /* the gap: a twig that leads nowhere but back up its step to the ledge (it was a pit: W8-PITCH-2), a stump, and the far side */ [3934, 785, 76], [4030, 900, 150], [4825, 870, 130, 1300],
     /* THE LEDGE WITH NO FLOWER BY IT: the floor under it, the ledge, a twig in the hole behind it, and the last floor */ [5060, 640, 1190, 1500], [6250, 400, 190, 1800], [6465, 900, 160], [6645, 400, 505, 1800],
-    /* TWO FRUITS, ONE TAPIR: over a hollow a shelf, too high, that goes over dry: by the near fruit it is his step to that. Down in the hollow, by the far one, it is his step to a twig, to something to find, and out */ [7150, 640, 750, 1500], [6940, 160, 805], [7600, 395, 130], [7440, 290, 100], [7900, 400, 520, 1800],
+    /* TWO FRUITS, ONE TAPIR: over a hollow a shelf, too high, that goes over dry: by the near fruit it is his step to that. Down in the hollow, by the far one, it is his step to a twig, to something to find, and out */ [7150, 640, 750, 1500], [6940, 160, 805], [7570, 410, 160], [7440, 290, 100], [7900, 400, 520, 1800],
     /* GET IT PAST ONE: a stump in the gap, a twig under the fruit and a step back up from it, the last floor */ [8665, 640, 170], [8420, 520, 190], [9230, 640, 160, 1500], [9590, 400, 490, 1800],
     /* PAST TWO, one low, one high: twigs under them (a step back up from the low one), the stump, the last floor */ [10225, 640, 170], [10080, 520, 130], [10875, 250, 170], [11200, 640, 160, 1500], [11560, 400, 985, 1800],
   ],
