@@ -273,6 +273,8 @@ test('Easy: warm air out of every valley from the first try, and nothing else is
 
 test('the second shadow is there on Easy too, her way is true in its air, and the end is played (12-25: worked out for it she had no way at all, was gone, and the end with her; a count of who follows her saw nothing)', () => {
   for (const set of ['normal', 'easy'] as const) for (const w of ['whole', 'level', 'painted'] as const) assert.ok(shadowWay(swoopRow(w, set)), `${w}, ${set}: no way for her`);
+  // (and worked out once, however often he starts again; Easy's is another than Normal's)
+  const one = shadowWay(swoopRow('whole')); assert.equal(shadowWay(swoopRow('whole')), one); assert.notEqual(shadowWay(swoopRow('whole', 'easy')), one);
   for (const set of ['normal', 'easy'] as const) {
     const row = swoopRow('whole', set), q = new SwoopPiece(row), host = hostAt(), hand = person(PEOPLE['an ordinary hand, 0.3 s'], 3), seen = new Set<number>(); let held = false, home = NaN;
     while (host.t < 200 && !q.ends()) {

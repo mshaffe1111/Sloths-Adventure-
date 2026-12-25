@@ -11,7 +11,7 @@ import { paintSleeper, sleepersReady, type Kin } from './swoopSleepers.ts';
 /** px of picture over the highest leaf; how far down it goes under the deepest dip; its sharpness; how far a clump sits from the next */
 const OVER = 70, UNDER = 380, DENSITY = 0.8, EVERY = 38;
 interface Pic { c: HTMLCanvasElement; x0: number; x1: number; y0: number; y1: number }
-const baked = new WeakMap<SwoopRow, Pic[]>();
+let baked = new WeakMap<SwoopRow, Pic[]>();
 const DEEP = '#10161c';
 /** the dark inside the painted wood */
 const NIGHT = [9, 15, 28] as const, INSIDE = 28;
@@ -91,15 +91,20 @@ function bake(r: SwoopRow): Pic[] {
     }
     out.push({ c: pic, x0, x1, y0, y1 });
   }
-  baked.set(r, out);
   return out;
 }
-export const warmTreetops = (r: SwoopRow): void => { if (typeof document !== 'undefined' && !baked.has(r) && hemReady()) bake(r); }; // (the crowns not in yet: baked at the first draw, never a stand-in first and then again)
+/** THE SAME WOOD IS BAKED ONCE, however often he starts again: each start lays a row of its own, so it is known by what is in it. The last one is held loosely: with its level gone it goes too */
+let before: { key: string; row: WeakRef<SwoopRow> } | null = null;
+function woodOf(r: SwoopRow): Pic[] {
+  const hem = hemReady(); if (hem && !hemmed) { hemmed = true; baked = new WeakMap(); before = null; } // (the leaves are in: it is baked again, in paint)
+  const had = baked.get(r); if (had) return had;
+  const key = JSON.stringify(r), old = before?.key === key ? before.row.deref() : undefined, pics = (old && baked.get(old)) ?? bake(r);
+  baked.set(r, pics); before = { key, row: new WeakRef(r) }; return pics;
+}
+export const warmTreetops = (r: SwoopRow): void => { if (typeof document !== 'undefined' && hemReady()) woodOf(r); }; // (the crowns not in yet: baked at the first draw, never a stand-in first and then again)
 let hemmed = false;
 export function drawTreetops(ctx: CanvasRenderingContext2D, r: SwoopRow, v: { x: number; y: number; w: number; h: number }): void {
-  // (the leaves are in: the wood is baked again, in paint)
-  if (!hemmed && hemReady()) { hemmed = true; baked.delete(r); }
-  for (const q of baked.get(r) ?? bake(r)) {
+  for (const q of woodOf(r)) {
     if (q.x1 < v.x || q.x0 > v.x + v.w) continue;
     ctx.drawImage(q.c, q.x0, q.y0, q.x1 - q.x0 + 0.5, q.y1 - q.y0);
     if (q.y1 < v.y + v.h) { ctx.fillStyle = hemmed ? `rgb(${NIGHT.join()})` : DEEP; ctx.fillRect(q.x0, q.y1 - 3, q.x1 - q.x0 + 0.5, v.y + v.h - q.y1 + 4); }

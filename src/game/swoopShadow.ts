@@ -43,10 +43,15 @@ export function wayOver(row: SwoopRow, from = 0): WayPoint[] | null {
 /** THE SECOND SHADOW'S OWN WAY: from the crest it comes in over to the last crest, never on over the last bed. Worked out once a row, however often he starts again */
 export function shadowWay(row: SwoopRow): WayPoint[] | null {
   if (row.shadow === undefined) return null;
-  if (!short.has(row)) short.set(row, { ...row, waves: row.waves.slice(0, -1) });
+  if (!short.has(row)) {
+    // (each start lays a row of its own: the same one as last time has the same way)
+    const key = JSON.stringify(row); if (last?.key !== key) last = { key, row: { ...row, waves: row.waves.slice(0, -1) } };
+    short.set(row, last.row);
+  }
   return wayOver(short.get(row)!, row.shadow);
 }
 const short = new WeakMap<SwoopRow, SwoopRow>();
+let last: { key: string; row: SwoopRow } | null = null;
 /** worked out once a row */
 const ways = new WeakMap<SwoopRow, Map<number, WayPoint[] | null>>();
 function workOut(row: SwoopRow, from: number): WayPoint[] | null {
