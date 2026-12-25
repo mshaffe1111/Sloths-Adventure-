@@ -1,0 +1,83 @@
+/**
+ * crustPaint: 9-5'S CRUST IN PAINT (ART-W6, 12-25; reference/art/w9-crust). The step that is hot: light, round, it bulges, sags under him and drips; the step that is cold: dark, flat and cut square out of World 9's
+ * columns. So they are told apart without their color, by light, shape and movement. A wall that is whole has a little green on its steps: they turn no more. On a stage that is not gray flipPiece.ts draws these in its own
+ * places; till the sheet is in, its flat shapes. Three dots are one px of the world.
+ */
+import { trackAtlas } from './atlasLoader.ts';
+import { drawLavaW9, drawTrembleW9, inW9, stampW9, wearW9 } from './w9Paint.ts';
+
+type G = CanvasRenderingContext2D;
+const AT = {
+  ledge: [0, 0, 516, 276],
+  nub: [520, 0, 300, 234],
+  'ball-hot': [824, 0, 228, 228],
+  'ball-light': [0, 280, 228, 228],
+  'ball-cold': [232, 280, 228, 228],
+  hot0: [464, 280, 354, 192],
+  hot1: [822, 280, 354, 192],
+  hot2: [0, 512, 354, 192],
+  hot3: [358, 512, 354, 192],
+  post: [716, 512, 120, 180],
+  cold0: [840, 512, 312, 132],
+  cold1: [0, 708, 312, 132],
+  cold2: [316, 708, 312, 132],
+  puff: [632, 708, 132, 132],
+  root: [768, 708, 228, 102],
+  eyes: [1000, 708, 156, 102],
+  brows: [0, 844, 156, 102],
+  shut: [160, 844, 156, 102],
+  waking: [320, 844, 156, 102],
+  drop: [480, 844, 300, 60],
+  pupil: [784, 844, 30, 30],
+} as const satisfies Record<string, readonly [number, number, number, number]>;
+type Name = keyof typeof AT;
+let im: HTMLImageElement | null = null, there = false, painted = false;
+function load(): boolean {
+  if (!im && typeof Image !== 'undefined') { im = new Image(); trackAtlas(im, new URL('../assets/w9/w9-crust.webp', import.meta.url).href, () => { there = true; }, () => { im = null; }, () => { im = null; there = false; }); }
+  return there;
+}
+/** (said by its piece as a stage starts) */
+export const wearCrust = (paint: boolean): void => { painted = paint; wearW9(paint); if (paint) { load(); inW9('ground'); } };
+export const inCrust = (): boolean => painted && load() && inW9('ground');
+/** a picture with its left upper corner at x, y; of it only what lies from `u` on, `du` wide, and `dv` high (px of the world) */
+function stamp(g: G, n: Name, x: number, y: number, u = 0, du?: number, dv?: number): void { const [sx, sy, sw, sh] = AT[n], w = du ?? sw / 3 - u, h = dv ?? sh / 3; g.drawImage(im!, sx + u * 3, sy, w * 3, h * 3, x, y, w, h); }
+/** which of the cold ones stands here: always the same one at one place */
+const pick = (x: number, y: number): 0 | 1 | 2 => (Math.abs(Math.round(x / 64) * 7 + Math.round(y / 72) * 5) % 3) as 0 | 1 | 2;
+
+/** a step, its top's middle at 0, 0. `hot` 0..1 how far it has given under him; `green` 0..1: it turns no more; `since` it last turned (s) */
+export function paintStep95(g: G, x: number, y: number, red: boolean, hot: number, since: number, t: number, green: number, /** a foot under it: it holds him, whatever its color */ root: boolean): void {
+  if (root && !red) stamp(g, 'root', -38, 20);
+  if (red) {
+    const f = `hot${Math.floor(t * 5) % 4}` as Name, sag = hot * 13, b = 1 + 0.05 * Math.sin(t * 3);
+    if (sag < 0.5) { g.save(); g.scale(1, b); stamp(g, f, -59, -16); g.restore(); }
+    // (it sags in its middle under him: slices, each leaning as the line does there)
+    else for (let i = 0, N = 24, w = 118 / N; i < N; i++) { const at = (q: number) => sag * Math.max(0, 1 - ((q - 59) / 46) ** 2), a = i * w, d0 = at(a), d1 = at(a + w); g.save(); g.transform(1, (d1 - d0) / w, 0, 1, a - 59, d0 - 16); stamp(g, f, 0, 0, a, w + (i < N - 1 ? 0.5 : 0)); g.restore(); }
+    // (the hot one sits IN its foot: the stone before it, or its drops hid it)
+    if (root) { const q = 17 + sag * 0.5; stamp(g, 'root', -38, q); g.fillStyle = '#16111a'; g.fillRect(-33, q - 3.6, 66, 4.6); g.fillStyle = '#86828c'; g.fillRect(-31.8, q - 2.5, 63.6, 2.4); }
+  } else {
+    stamp(g, `cold${pick(x, y)}`, -52, -7);
+    if (green > 0) { const h = 24 * green; g.save(); if (pick(x, y) === 1) g.scale(-1, 1); stampW9(g, 'alive', -40, 1 - h, 80, h); g.restore(); }
+  }
+  // (it hisses as it goes cold)
+  if (!red && since < 0.5) { const u = since / 0.5, a = g.globalAlpha; g.globalAlpha = a * (1 - u) * 0.8; for (const s of [-1, 1]) { const z = 0.55 + 0.5 * u; g.save(); g.translate(s * (38 + 16 * u), 4 - 20 * u); g.scale(s * z, z); stamp(g, 'puff', -22, -22); g.restore(); } g.globalAlpha = a; }
+}
+/** the post under a step that has carried him up, from y0 down to y1 */
+export function paintPost(g: G, x: number, y0: number, y1: number): void { for (let q = y0; q < y1; q += 60) { const h = Math.min(60, y1 - q); stamp(g, 'post', x - 20, q, 0, 40, h); } }
+export const paintLedge = (g: G, x: number, y: number): void => stamp(g, 'ledge', x - 86, y - 24);
+export const paintNub = (g: G, x: number, y: number): void => stamp(g, 'nub', x - 50, y - 22);
+/** the shadow of who comes down: `u` 0..1 how near it is */
+export function paintDrop(g: G, x: number, y: number, u: number): void { const a = g.globalAlpha, w = 40 + 52 * u; g.globalAlpha = a * (0.35 + 0.5 * u); const [sx, sy, sw, sh] = AT.drop; g.drawImage(im!, sx, sy, sw, sh, x - w / 2, y - 6, w, 12); g.globalAlpha = a; }
+/** the boulder, its middle at 0, 0: hot it turns with its way and looks where it means to go, cross; cold it sleeps; `wakes` 0..1: its cracks light again and one lid lifts */
+export function paintBoulder(g: G, cold: boolean, wakes: number, turn: number, lx: number, ly: number): void {
+  if (!cold) { g.save(); g.rotate(turn); stamp(g, 'ball-hot', -38, -38); g.restore(); stamp(g, 'ball-light', -38, -38); g.save(); g.translate(lx * 0.8, ly * 0.6 - 2); stamp(g, 'eyes', -26, -17); for (const s of [-1, 1]) stamp(g, 'pupil', s * 10.5 - 5 + lx * 0.62, -4 + ly * 0.5); stamp(g, 'brows', -26, -17); g.restore(); return; }
+  stamp(g, 'ball-cold', -38, -38);
+  if (wakes > 0) { const a = g.globalAlpha; g.globalAlpha = a * 0.55 * wakes * wakes; stamp(g, 'ball-hot', -38, -38); g.globalAlpha = a; }
+  stamp(g, wakes > 0 ? 'waking' : 'shut', -26, -18);
+}
+/** the glowing rock below, its top at y, and the hot air over it */
+export function paintLava95(g: G, y: number, x0: number, x1: number, y1: number, t: number): void {
+  // (its strip is 124 deep under its top; its last red goes on down, and darker)
+  if (y1 > y + 120) { const d = g.createLinearGradient(0, y + 120, 0, y + 420); d.addColorStop(0, '#76171b'); d.addColorStop(1, '#3a0c14'); g.fillStyle = d; g.fillRect(x0, y + 120, x1 - x0, y1 - y - 120); }
+  drawLavaW9(g, x0, x1, y, Math.max(20, y1 - y), t);
+  for (let k = Math.ceil(x0 / 150); k * 150 < x1; k++) { const u = (t * 0.35 + k * 0.618) % 1; drawTrembleW9(g, k * 150 + ((k * 53) % 60), y - 6, u, t); }
+}

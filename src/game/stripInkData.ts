@@ -33,7 +33,7 @@ export const STRIP_INK: Readonly<Record<string, number>> = {"w1-far":0, "w1-mid"
   "w8dawn-sky":0, "w8night-far":0, "w8night-mid":693, "w8night-near":1179, "w8night-sky":0, "w8sunset-far":0, "w8sunset-mid":702,
   "w8sunset-near":1140, "w8sunset-sky":0, "w9-far":0, "w9-mid":404, "w9-near":756, "w9-sky":0, "w9ash-far":0, "w9ash-mid":746,
   "w9ash-near":1186, "w9ash-sky":0, "w9dawn-far":0, "w9dawn-mid":709, "w9dawn-near":1092, "w9dawn-sky":0, "w9night-far":0, "w9night-mid":514,
-  "w9night-near":989, "w9night-sky":0};
+  "w9night-near":989, "w9night-sky":0, "w9noon-far":0, "w9noon-mid":746, "w9noon-near":1186, "w9noon-sky":0};
 
 /** the pictures the rows were measured on (stripInk.test.ts alone reads it) */
 export const STRIP_SHA: Readonly<Record<string, string>> = {"w1-far":"38337b0613", "w1-mid":"10b406bfc7", "w1-near":"d12713fb81", "w1-sky":"40436e6b09", "w10-far":"b4e4b8e5a1", "w10-mid":"b6bbe46828",
@@ -86,4 +86,5 @@ export const STRIP_SHA: Readonly<Record<string, string>> = {"w1-far":"38337b0613
   "w8night-sky":"323b6c5d3b", "w8sunset-far":"6d7eb22bec", "w8sunset-mid":"9bf6b14a01", "w8sunset-near":"ca6a2aa39a", "w8sunset-sky":"c11a86b2a6",
   "w9-far":"0496848230", "w9-mid":"7068478432", "w9-near":"b2acb10f75", "w9-sky":"07a23e28d9", "w9ash-far":"082fbc9726", "w9ash-mid":"323a201c1f",
   "w9ash-near":"d27cb7b390", "w9ash-sky":"56ca153537", "w9dawn-far":"5bcd2fe9b6", "w9dawn-mid":"35e4037cf9", "w9dawn-near":"c6c556750e",
-  "w9dawn-sky":"005103094b", "w9night-far":"b4d868b5a6", "w9night-mid":"78c686ad54", "w9night-near":"22f94c3cd8", "w9night-sky":"5b40569ffb"};
+  "w9dawn-sky":"005103094b", "w9night-far":"b4d868b5a6", "w9night-mid":"78c686ad54", "w9night-near":"22f94c3cd8", "w9night-sky":"5b40569ffb",
+  "w9noon-far":"ee14bd8244", "w9noon-mid":"8e72a0a6f3", "w9noon-near":"df69249217", "w9noon-sky":"9ae85badd7"};
