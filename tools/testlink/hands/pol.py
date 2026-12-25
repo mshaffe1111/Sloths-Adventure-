@@ -1,7 +1,9 @@
 """pol.py <port> <out> <secs> <stop x> [pics]: plays 8-2 "Night Blooms" by touch, one rule per ledge"""
 import urllib.request,re,sys,json,random,time
-P,O=sys.argv[1:3]; SECS=float(sys.argv[3]); STOP=float(sys.argv[4]); PIC=len(sys.argv)>5
-def go(m): return urllib.request.urlopen('http://127.0.0.1:'+P,data=m.encode(),timeout=110).read().decode()
+P,O=sys.argv[1:3]; SECS=float(sys.argv[3]); STOP=float(sys.argv[4]); PIC='pics' in sys.argv; HELD='held' in sys.argv
+def go(m):
+    if HELD: m=m.replace('live; ','').replace('live','hold')
+    return urllib.request.urlopen('http://127.0.0.1:'+P,data=m.encode(),timeout=110).read().decode()
 D="e.pieces.find(z=>z.kind=='dream')"
 def js(x): return json.loads(json.loads(go(f'read JSON.stringify({x})').split(' = ',1)[1].split('\n')[0]))
 def st(): return js(f"[Math.round(p.x),Math.round(p.y),{D}.world,{D}.hangs?{D}.hangs.i:-1,!!p.grounded,Math.round({D}.tapir.x),{D}.falls,+e.gameTime.toFixed(1)]")

@@ -6,6 +6,7 @@ The player on the sofa: gray toys, played by real touches from a script. Not a p
 | Level | Hash | Word | Still open |
 |---|---|---|---|
 | 8-2 "Night Blooms", the whole level, gray | 5c6d893e3 (t-direct-65) | YES | the bed at x 13125: thrown while he runs, he drops into the gap; the tree has one pair of turns too many; the door cuts the last joke short; Easy played upright only |
+| 8-2 in paint, without the mountain | a4fd3bd15 (t-direct-65) | hops YES, painting NOT YET | dark square patches in the rock (x 10900, the hollow); thrown while he runs at 13125; he stands above the round rump; Easy and a whole play in real time not done |
 | 8-4 the lights | 3a2fd39d9 (t-direct-68) | YES | the last picture is empty for about 3 s upright: it goes straight to the bed while the road stays low; Easy not played |
 | 8-6 the flight, painted | 3163eb0d8 (t-eng-swim) | YES (last valleys only; whole flights on a6e13ae6e) | sideways the deep valleys' floor comes into the picture late; the peek after a light bump never seen |
 | 8-7 the tree | 10b4ee2a1 | YES | the ground (2d58c4046) not yet, the bridge as a door (1784c40dc) left out, the joined version never played |
@@ -33,6 +34,7 @@ The player on the sofa: gray toys, played by real touches from a script. Not a p
 | slow (600 to 1000 ms), Normal | sideways | 276 s | 0, thrown twice |
 | ordinary, Easy | upright | 201 s | 0 |
 
+a4fd3bd15 to the mountain's flower, clock held, Normal: 165 s upright, 165 s sideways, 0 falls.
 No fall costs a heart. The one cold play (96b9ee437, upright) took about 417 s, with detours.
 
 ## What I learned about my own hand (look here before you blame the game)
@@ -51,4 +53,4 @@ They work with `handplay.mjs` (one page per port) and expect to lie in `/tmp/han
 - `open3.sh <toy> <port> <out> [--wide]` opens a page built in `/home/user/play-<toy>`; `p.sh <port> <height> "moves"` sends moves; `g2.py` lays pictures side by side.
 - `fly6.py <port> live 40 200 <late ms> <secs>` flies 8-6 (the lateness spreads 80 ms to either side); `dive.py <port> <crest>/<px past the edge>/<px over the bottom>` one valley.
 - `d.py <port> <out> <name> cmds…` plays 8-2 (runs, hops, flowers); `hill4.py <port>` climbs its giant.
-- `fly7.py <port> held|live 40 200 <late ms> <secs>` flies the painted 8-6. `pol.py <port> <out> <secs> <stop x>` plays 8-2 from wherever he stands, one rule per ledge (`rules.py`, fits 5c6d893e3); `hill5.py <port>` then climbs the giant.
+- `fly7.py <port> held|live 40 200 <late ms> <secs>` flies the painted 8-6. `pol.py <port> <out> <secs> <stop x>` plays 8-2 from wherever he stands, one rule per ledge (`rules.py`, fits a4fd3bd15; the word `held` at the end holds the clock, better for painted pages); `hill5.py <port>` then climbs the giant.
