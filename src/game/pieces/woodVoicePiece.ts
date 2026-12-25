@@ -6,7 +6,7 @@ import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece
 import { sound } from '../audio.ts';
 import { SNORES, Wood, WOOD, type Elder, type Kid, type Moth, type WoodEvent, type WoodRow } from '../woodVoice.ts';
 
-const C = { ink: '#2c2c33', come: '#e8903a', wait: '#8fa3b8', skin: '#f6dfc3', moth: '#5b5470', wing: '#8d84a8', eye: '#ffe9a8', word: '#fffbe8', leaf: '#6f9a5e', door: '#ffd98a' };
+const C = { ink: '#2c2c33', come: '#e8903a', wait: '#ead2ab', skin: '#f6dfc3', moth: '#5b5470', wing: '#8d84a8', eye: '#ffe9a8', word: '#fffbe8', leaf: '#6f9a5e', door: '#ffd98a' };
 /** the enormous one at the end (s after the last one is home and he is awake): a bat's shadow and nothing else, no face, no sound: her wings come down over the light, and it is dark again (who she is, 8-10 says) */
 const GIANT = { comes: 1.2, down: 2.8 } as const;
 export class WoodVoicePiece implements StagePiece {
