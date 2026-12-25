@@ -445,6 +445,8 @@ export class DreamPiece implements StagePiece {
   }
   /** in paint, and the paint is there */
   private paint(): boolean { return !!this.row.painted && art.painted(); }
+  /** how far up a stem goes that hangs over (x, y): into the rock over it, or out of the picture */
+  private roof(all: readonly Bough[], x: number, y: number, top: number): number { return all.reduce((m, o) => (o[3] !== undefined && x > o[0] && x < o[0] + o[2] && o[1] + o[3] < y ? Math.max(m, o[1] + o[3] - 6) : m), top - 30); }
   private inPaint(c: Ctx, host: PieceHost, w: 'awake' | 'dream') {
     const v = host.view, r = this.row, seen = (q: Bough) => q[0] < v.x + v.w + 80 && q[0] + q[2] > v.x - 80 && q[1] < v.y + v.h + 80 && q[1] + (q[3] ?? 90) > v.y - 60, O = w === 'awake' ? 'dream' : 'awake', all = [...r.both, ...r[w]];
     art.sky(c, v, host.t, w, r.mist);
@@ -454,7 +456,12 @@ export class DreamPiece implements StagePiece {
     if (w === 'awake') for (const [x, y] of r.nooks ?? []) if (x > v.x - 120 && x < v.x + v.w + 120 && y > v.y - 150 && y < v.y + v.h + 90) art.nook(c, x, y, host.t);
     const br = 0.5 + 0.5 * Math.sin(host.t * 2.2);
     this.boughs(O).forEach((q, k) => { const a = this.lines.get(`${O}${k}`) ?? 0; if (a > 0.03 && seen(q)) art.faint(c, q, w, a * (0.5 + 0.22 * br)); });
-    this.row.blooms.forEach((q, i) => { if (q.x > v.x - 40 && q.x < v.x + v.w + 40 && q.y > v.y - 60 && q.y < v.y + v.h + 320) art.stem(c, q.x, q.y, q.x + (this.hangs?.i === i ? this.hangs.bend * 14 : 0), w); });
+    // (each stem up out of the picture, or into the rock its flower hangs under, or on to the next flower up on the same stem; and one whose flower is far down under the picture is not there: a rope to nowhere)
+    this.row.blooms.forEach((q, i) => {
+      if (q.x < v.x - 40 || q.x > v.x + v.w + 40 || q.y < v.y - 60) return; const a = 1 - (q.y - v.y - v.h) / 260; if (a <= 0) return;
+      const roof = this.roof(all, q.x, q.y, v.y), on = r.blooms.reduce<Bloom | null>((m, o) => (Math.abs(o.x - q.x) < 40 && o.y < q.y && o.y > roof && (!m || o.y > m.y) ? o : m), null);
+      art.stem(c, q.x, q.y, q.x + (this.hangs?.i === i ? this.hangs.bend * 14 : 0), w, on ? on.y : roof, Math.min(1, a), on?.x);
+    });
     for (const q of all) if (q[3] === undefined && seen(q)) art.bough(c, q, r.trunks ?? [], w);
     if (r.dot && Math.abs(r.dot.x - host.player.x) < 900) art.bough(c, [r.dot.x - 40, r.dot.y - 2, 104], [], w);
     if (w === 'awake' && r.doze) art.who(c, r.doze.eyes[0], r.doze.y, this.room - TAPIR.looks, TAPIR.eyes);
@@ -609,7 +616,7 @@ export class DreamPiece implements StagePiece {
     (this.row.fruits ?? []).forEach((f, i) => { if (!this.gone.has(i)) this.oneFruit(c, host, w, f, i); });
   }
   private oneFruit(c: Ctx, host: PieceHost, w: World, f: { x: number; y: number }, i: number) {
-    if (w !== 'hill' && this.paint()) { art.mango(c, f.x, f.y, w, this.eats === i && w === 'dream' ? 0.5 + 0.5 * Math.sin(host.t * 9) : 0, host.t); return; }
+    if (w !== 'hill' && this.paint()) { const v = host.view, a = Math.min(1, 1 - (f.y - v.y - v.h) / 260); if (a <= 0 || f.y < v.y - 60 || f.x < v.x - 60 || f.x > v.x + v.w + 60) return; c.save(); c.globalAlpha *= a; art.mango(c, f.x, f.y, w, this.eats === i && w === 'dream' ? 0.5 + 0.5 * Math.sin(host.t * 9) : 0, host.t, this.roof([...this.row.both, ...this.row[w]], f.x, f.y, v.y)); c.restore(); return; }
     c.lineWidth = 5; c.strokeStyle = w === 'dream' ? '#8f7bb5' : LOOK.awake.line; if (w === 'awake') c.lineWidth = 2.5;
     c.beginPath(); c.moveTo(f.x, f.y - 190); c.quadraticCurveTo(f.x + 16, f.y - 90, f.x, f.y - 30); c.stroke();
     const n = this.eats === i && w === 'dream' ? 0.5 + 0.5 * Math.sin(host.t * 9) : 0;
