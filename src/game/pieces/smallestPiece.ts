@@ -2,7 +2,7 @@
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import { sound } from '../audio.ts';
 import { setJarHero } from '../heroSprite.ts';
-import { jarFrame, jarHeroImage } from '../w8LanternRun.ts';
+import { jarFrame, jarHeroImage } from '../jarHero.ts';
 import { SMALLEST, smallRun, smallStep, type SmallestRow, type SmallRun } from '../smallest.ts';
 import { paintBaby, paintFly, paintGaze, paintGlow, paintJar, painted } from '../troopPaint.ts';
 import { LENT, type BabiesRow } from '../babies.ts';

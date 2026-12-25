@@ -371,7 +371,8 @@ export class TroopPiece implements StagePiece {
     if (painted()) {
       const to = this.by >= 0 ? this.row.monkeys[onward(this.row.monkeys, this.by)[0]] : undefined; if (to && this.by >= 0 && !this.chain) this.way = to.x >= this.row.monkeys[this.by].x ? 1 : -1; else if (this.chain || this.whole) this.way = 1;
       const u = Math.min(1, this.turn / 0.62), spin = this.by >= 0 || this.whole ? undefined : this.way * Math.PI * 2 * (this.row.monkeys[this.from]?.back ? -2 : 1) * (u * u * (3 - 2 * u));
-      paintHis(ctx, { x: hx, y: hy }, a, this.tug ? 25 : HOLDS * (this.chain || this.whole ? CHAIN.size : 1), host.t, this.way, spin); return true;
+      if (this.tug) this.way = this.tug.gains;
+      paintHis(ctx, { x: hx, y: hy }, a, this.tug ? 31 : HOLDS * (this.chain || this.whole ? CHAIN.size : 1), host.t, this.way, spin, this.tug ? 13 + 5 * Math.abs(this.tug.jerk) : 0); return true;
     }
     ctx.save();
     if (this.whole) { ctx.translate(p.x, p.y - HANG_DROP); ctx.rotate(-a); Object.assign(p, { hanging: true, x: 0, y: HANG_DROP, vx: 0 }); drawHeroSloth(ctx, p, host.t); Object.assign(p, was); ctx.restore(); return true; }
@@ -436,7 +437,7 @@ export class TroopPiece implements StagePiece {
       // (the two who both have him: each leans out to him, and holds him by the paw on her side)
       const g = this.tug, his = g && (i === this.by || i === this.by + 1) ? g.at() : undefined;
       if (g && his) {
-        const mine = i === this.by, e = mine ? -g.dir : g.dir, px = his.x + this.off.x + e * 25 * Math.cos(his.a) - m.x, py = his.y + this.off.y - e * 25 * Math.sin(his.a) - m.y, a = Math.atan2(px, 150) * 0.62, c = Math.cos(a), s = Math.sin(a), at = (d: number) => { const x = px + d * 7, y = py - Math.abs(d) * 2; return { x: x * c - y * s, y: x * s + y * c }; };
+        const mine = i === this.by, e = mine ? -g.dir : g.dir, px = his.x + this.off.x + e * 31 * Math.cos(his.a) - m.x, py = his.y + this.off.y - e * 31 * Math.sin(his.a) - m.y, a = Math.atan2(px, 150) * 0.62, c = Math.cos(a), s = Math.sin(a), at = (d: number) => { const x = px + d * 7, y = py - Math.abs(d) * 2; return { x: x * c - y * s, y: x * s + y * c }; };
         drawMonkey(ctx, m, { a, up: mine && g.asks ? 1 : 0.3, open: true, has: !(mine && g.asks), lx: px, ly: py - 78, back: m.back, rest: 0, t: host.t, i, laughs: 0, hold: [at(-1), at(1)] }); return;
       }
       const has = i === this.by, a = has ? this.angle() : i === this.rocks && this.by >= 0 && this.lean < 0.5 ? 0.55 * Math.sin(host.t * 4.2) : 0.05 * Math.sin(host.t * 1.3 + i * 2), up = has ? 1 : this.up[i], open = has || this.awake(i, host.t);

@@ -49,6 +49,9 @@ test('lost over the dark: a heart the first time at a bough, none the second, an
 test('both have him: a slow thumb wins it as well as a quick one, and one that flicks at nobody helps the other', () => {
   const play = (react: number) => { const g = new TugRun({ x: 0, y: 0 }, 1, 4); let due = -1, was = false, t = 0; for (; t < 30 && !g.won; t += 1 / 30) { if (g.asks && !was && due < 0) due = t + react; was = g.asks; const flick = due >= 0 && t >= due; if (flick) due = -1; g.step(1 / 30, flick); } return g.won ? t : Infinity; };
   assert.ok(play(0.25) < 7, `quick: ${play(0.25)}`); assert.ok(play(0.6) < 12, `slow: ${play(0.6)}`); assert.ok(play(0.7) < 16, `very slow: ${play(0.7)}`);
+  // (nobody is stuck in it: who only ever flicks wrong, and who never flicks at all)
+  const stuck = (flick: (g: TugRun, f: number) => boolean) => { const g = new TugRun({ x: 0, y: 0 }, 1, 4); let f = 0; for (; f < 1200 && !g.won; f++) g.step(1 / 30, flick(g, f)); return g.won ? f / 30 : Infinity; };
+  assert.ok(stuck((g, f) => f % 20 === 0 && !g.asks && g.phase < -0.5) < 20, 'always wrong'); assert.ok(stuck(() => false) < 20, 'never');
   const g = new TugRun({ x: 0, y: 0 }, 1, 4); g.heaves = 2; g.phase = -2; assert.equal(g.step(1 / 30, true), 'lost'); assert.equal(g.heaves, 1);
 });
 

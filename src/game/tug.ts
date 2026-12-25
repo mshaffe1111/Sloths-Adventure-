@@ -10,8 +10,8 @@ export const TUG = {
   T: 1.5, hot: 0.93,
   /** from her place to the pale one's, his paws under them, how far it goes to and fro, and how far a heave brings him over (px) */
   apart: 232, down: 116, sway: 17, gains: 11,
-  /** she calls so long before the moment, and a flick still counts so long after it (s); and for who has helped the wrong one twice, so much longer each, and all of it slower */
-  sees: 0.46, late: 0.2, waits: 0.2, slower: 1.2,
+  /** she calls so long before the moment, and a flick still counts so long after it (s); and for who has helped the wrong one twice, so much longer each, and all of it slower. Who has helped the wrong one `alone` times, or is still in it after so many calls that nobody answered, need do no more: she heaves by herself at every call (the lead: nobody is stuck in it) */
+  sees: 0.46, late: 0.2, waits: 0.2, slower: 1.2, alone: 4, silent: 4,
 } as const;
 export class TugRun {
   phase = -Math.PI * 0.8;
@@ -23,6 +23,9 @@ export class TugRun {
   jerk = 0;
   private kept = false;
   private lost = 0;
+  private silent = 0;
+  /** she does it without him */
+  get alone(): boolean { return this.lost >= TUG.alone || this.silent >= TUG.silent; }
   private get waits(): number { return this.lost >= TROOP.misses ? TUG.waits : 0; }
   private fresh = true;
   /** `dir`: the side the pale one is on */
@@ -36,10 +39,13 @@ export class TugRun {
     if (!soon) this.fresh = false; this.asks = soon && !this.fresh && !this.kept;
     this.over += (this.heaves * TUG.gains - this.over) * Math.min(1, dt * 9); this.jerk *= Math.exp(-dt * 6);
     let out: 'heave' | 'lost' | null = null;
-    if (flick) { if (soon) this.kept = true; else if (!this.kept) { this.heaves = Math.max(0, this.heaves - 1); this.jerk = -1; this.lost++; out = 'lost'; } }
+    if (flick) { if (soon) this.kept = true; else if (this.alone) { /* (it does no harm any more) */ } else if (!this.kept) { this.heaves = Math.max(0, this.heaves - 1); this.jerk = -1; this.lost++; out = 'lost'; } }
+    if (was < Math.PI / 2 && this.phase >= Math.PI / 2 && !this.kept) { if (this.alone) this.kept = true; else this.silent++; }
     if (this.kept && (was < Math.PI / 2 && this.phase >= Math.PI / 2 || till < 0)) { this.kept = false; this.heaves++; this.jerk = 1; this.phase = Math.PI / 2 + w * (TUG.late + this.waits / 2) * 1.05; out = 'heave'; }
     return out;
   }
+  /** who gains just now: the side he looks to (1 right, -1 left) */
+  get gains(): 1 | -1 { return (this.jerk < -0.12 || (this.heaves === 0 && this.jerk < 0.12) ? this.dir : -this.dir) as 1 | -1; }
   /** where his paws are, between them, and how he hangs */
   at(): { x: number; y: number; a: number } {
     const s = Math.sin(this.phase), x = this.m.x + this.dir * (TUG.apart / 2 - TUG.sway * s - this.over - 13 * this.jerk);
