@@ -22,7 +22,7 @@ P = np.asarray(Image.open(S + 'w1-1109/M-06-a.png').convert('RGBA').crop((360, 1
 half = [(188, 50), (172, 74), (152, 98), (132, 128), (117, 164), (113, 200), (121, 236), (139, 266), (164, 290), (188, 297)]; hole = [(x - 60, y) for x, y in half] + [(128 + (188 - x) * .86, y + 5 * np.sin(y / 40)) for x, y in half[::-1]]
 m = np.zeros((h, w), np.uint8); cv2.fillPoly(m, [np.int32(hole)], 255, cv2.LINE_AA); inn = nd.gaussian_filter(m / 255., 1.6); far = nd.distance_transform_edt(m < 128)
 t = flat(P[..., :3] @ W3, np.ones((h, w), bool), 30); v = .30 + .44 * t; c = ramp(v, [(12, 22, 44), (20, 36, 66), (34, 58, 94), (58, 90, 130), (104, 142, 180)])
-lit = np.exp(-far / 13.) * (.45 + .75 * t) * (.55 + .45 * np.linspace(0, 1, h)[:, None]); c = c + lit[..., None] * np.array((120, 100, 62.)); P = np.dstack([np.clip(c, 0, 255), 255 * np.clip((36 - far) / 16, 0, 1) * (1 - inn)]); win = fit(P[8:334], .52)
+lit = np.exp(-far / 13.) * (.45 + .75 * t) * (.55 + .45 * np.linspace(0, 1, h)[:, None]); c = c + lit[..., None] * np.array((120, 100, 62.)); P = np.dstack([np.clip(c, 0, 255), 255 * np.clip((36 - far) / 16, 0, 1) * (1 - inn)]); win = fit(P[8:334], 1.)
 # ---- the bough
 for q in csv.reader(open(root + '/reference/art/CATALOG-MASTER.csv')):
     if q[0] == 'w2-props#limbShort': f, *g = re.match(r'(\S+?)#\S+ \((\d+),(\d+) (\d+)x(\d+)\)', q[2]).groups(); g = [int(n) for n in g]
