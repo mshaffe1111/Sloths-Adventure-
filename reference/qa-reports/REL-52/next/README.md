@@ -4,3 +4,7 @@
 - `share-1-dry-b3ffceed2.tsv`: the dry run of share 1, 209 of 209 files, 208 green, artUse case 1 red (12:22 to 1:07 PM ET). The version patch: tsc clean, whatsNew.test.ts 4 of 4, playerText.test.ts 82 of 82.
 
 **The pull request text of 0.10.21 is finished: `PR-0.10.21.md`**, for `t-eng-w5join` at `bdaed9ed4564bb327565a753442e2fab9ffb48d4` into main. CI 51469868033: 31 of 31 jobs green, 7,808 tests, 7,807 pass, 1 todo (R-165.312). The lead opens the pull request, on Matt's "push" only. (`PR-0.10.21-DRAFT.md` and `pr-fill.py` made it.)
+
+# Kept safe on 12-25 (both were only in REL-52's container)
+- `twelve-parts-on-281897ead.patch`: CI's tests in twelve parts and the two long test files cut by whole tests (local commit 129a294ed05636fa9d8cf5ecb11af9c8e106705d). `git am` it on 0.10.24's head 281897ead or on main 3de665660. For ENG-W6A, on the lead's word. The five cut files pass; `tools/team/shardproof.sh` passes (1,305 files, each in one part only). No full CI run of it yet: the next release's own run is the proof.
+- `linkpack-on-d9f4d8650.patch`: Matt's test page packed, 438 files to 371 (local commit 89fc4060f). It waits for Matt's word on a branch of its own, `t-eng-linkpack`.
