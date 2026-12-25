@@ -148,7 +148,10 @@ for n, (d, turn) in enumerate([(0, False), (230, True), (470, False), (610, True
     if n: m.paste(Image.linear_gradient('L').rotate(90).resize((join, q.height)), (0, 0))
     weave.paste(q, (x, 0), m); x += q.width - join
 great = Image.new('RGB', (218, 584)); great.paste(trunk.convert('RGB'), (0, 0)); great.paste(trunk.convert('RGB').transpose(Image.FLIP_TOP_BOTTOM), (0, 292)); great = great.resize((BW, 2 * BH), Image.BICUBIC).filter(ImageFilter.GaussianBlur(14))
-weave = Image.blend(weave, great, .42); moonlit = Image.blend(weave, Image.new('RGB', weave.size, (124, 130, 170)), .4); put('trunk', moonlit.convert('RGBA'), 566 / BW, 0, 0) # (moonlight; its dark sides: sleepArt.ts)
+weave = Image.blend(weave, great, .42); moonlit = Image.blend(weave, Image.new('RGB', weave.size, (124, 130, 170)), .4); 
+dark = Image.new('L', (BW, 1)); at = [(0, .8), (.1, .62), (.3, .12), (.5, 0), (.7, .12), (.9, .62), (1, .8)] # (the moon lies on its middle, so whoever climbs there stands against something lighter; dark at both sides)
+for x in range(BW): u = x / (BW - 1); k = next(n for n in range(6) if u <= at[n + 1][0]); (a0, v0), (a1, v1) = at[k], at[k + 1]; dark.putpixel((x, 0), round(255 * (v0 + (v1 - v0) * (u - a0) / (a1 - a0))))
+moonlit.paste((9, 15, 46), (0, 0), dark.resize(moonlit.size)); put('trunk', moonlit.convert('RGBA'), 566 / BW, 0, 0)
 side = art('kits/w8.webp', 196, 5, 268, 330) # (its first rows are the edge it was cut at)
 for lit in (1, 0):
     for n, x in (('l', 0), ('r', 192)): put(f'rim{n}{lit}', NIGHT(side.crop((x, 0, x + 76, 330)), 0 if lit else .6), .5, 0, 0)
@@ -169,11 +172,11 @@ def island(im, x, y):
 stump, post = island(whole, 495, 980), island(whole, 1290, 250); put('stump', stump, 74 / stump.width, stump.width / 2, stump.height); put('post', post, 42 / post.width, post.width / 2, post.height)
 leaf = art('w6to10/props-made/w8c.webp', 698, 0, 260, 322).rotate(-62, resample=Image.BICUBIC, expand=True); leaf = leaf.crop(leaf.getbbox()); leaf = leaf.resize((leaf.width, round(leaf.height * .42)), Image.LANCZOS); put('float', leaf, 54 / leaf.width, leaf.width / 2, leaf.height * .5)
 tree = island(whole, 300, 300); tree = tree.crop((0, 5, tree.width, tree.height)); put('tree', tree, .52, tree.width / 2, tree.height) # (the last one: its flared foot; above it the bark runs on, sleepArt.ts)
-bush = Image.new('RGBA', (360, 300)); clump = [bough.crop(q) for q in ((460, 0, 554, 52), (328, 20, 410, 52), (52, 0, 114, 52))]
-for n in range(22): # (in rows, from the back to the front: each row hides the feet of the one behind it)
-    r, k = divmod(n, 6); q = clump[(n * 2 + r) % 3]; z = 1.75 + .25 * ((n * 7) % 3) / 2; q = q.resize((round(q.width * z), round(q.height * z)), Image.LANCZOS).rotate(((n * 53) % 31) - 15, resample=Image.BICUBIC, expand=True)
-    x = 34 + r * 6 + k * (52 - r * 1) + (r % 2) * 22 - q.width // 2; y = 88 + r * 58 + (abs(k - 2.5) ** 2 * (7 if r == 0 else 1.5)) - q.height + 8; bush.alpha_composite(q, (max(0, min(360 - q.width, round(x + 10))), max(0, min(300 - q.height, round(y)))))
-put('bush', bush, .36, 180, 292)
+# (the bush: World 1's berry bush, w1-1109/M-12-i, turned to night leaf by leaf and lit by the moon from above as one round clump: 8-6's own way with its crowns, ART-W6's reference/art/w8-treetops/crowns.py
+#  on t-art-w6: crown('bush', 'M-12-i.png', (0, 0, 615, 498), [(0, 470), (615, 470)], 128, [(.42, .30, .30), (.17, .62, .22), (.76, .52, .25), (.5, .84, .24)], wood=False, leaf=62, gain=1.12), HI 2.6.
+#  Its lowest leaves hang over the edge of its plank)
+bush = Image.open('reference/art/w8-sleepers/bush-night.png').convert('RGBA'); deep = bush.convert('L').point(lambda v: round(max(0, 1 - v / 120) * 58)) # (night, but not black: its lowest leaves are seen too)
+bush = Image.merge('RGBA', (*Image.composite(Image.new('RGB', bush.size, (58, 74, 140)), bush.convert('RGB'), deep).split(), bush.getchannel('A'))); put('bush', bush, 132 / bush.width, bush.width / 2, bush.height - 34)
 
 # --- POKEY AS THE HAMMOCK, all of it his own paint: his body as he hangs between two vines (hero-climb2), laid on its back: feet to the left, belly up, bag down; one arm as he hangs on a rope (hero-rope);
 # his heads from the story's faces, looking left along himself. The game lays the body along his belly's line in slices (sleepArt.ts)

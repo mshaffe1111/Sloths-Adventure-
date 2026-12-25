@@ -61,8 +61,7 @@ function drawStair(c: G, l: Ladder, who: ReadonlyArray<{ x: number; y: number }>
 export function drawTrunk(c: G, row: SleepRow, v: { x: number; y: number; w: number; h: number }) {
   const T = row.tree; if (!T || T.x0 - 14 > v.x + v.w || T.x1 + 14 < v.x) return;
   const w = T.x1 - T.x0 - 12, p = PARTS.trunk, h = (w * p[3]) / p[2]; for (let k = Math.floor(v.y / h); k * h < v.y + v.h; k++) { c.save(); c.translate(T.x0 + 6, (k & 1 ? k + 1 : k) * h); c.scale(1, k & 1 ? -1 : 1); c.drawImage(im!, p[0], p[1] + 0.5, p[2], p[3] - 1, 0, -0.4, w, h + 0.8); c.restore(); }
-  // (the moon lies on its middle, so whoever climbs there stands against something lighter; dark at both sides)
-  c.drawImage(once(`shade ${w}`, w, 2, (g) => { const f = g.createLinearGradient(0, 0, w, 0); for (const [at, a] of [[0, 0.8], [0.1, 0.62], [0.3, 0.12], [0.5, 0], [0.7, 0.12], [0.9, 0.62], [1, 0.8]] as const) f.addColorStop(at, `rgba(9,15,46,${a})`); g.fillStyle = f; g.fillRect(0, 0, w, 2); }), T.x0 + 6, v.y, w, v.h);
+  // (its dark sides are in its picture: laid over it they were one more whole screen of paint a frame)
   const high = PARTS.riml1[7], strip = (n: string, x: number, a: number, b: number, on = c) => { const q = PARTS[n]; for (let k = Math.floor(a / high); k * high < b; k++) { const y0 = Math.max(a, k * high), y1 = Math.min(b, (k + 1) * high), up = k & 1 ? (k + 1) * high - y1 : y0 - k * high, s = q[3] / high; if (y1 - y0 < 0.5) continue; on.save(); if (k & 1) { on.translate(0, y0 + y1); on.scale(1, -1); } on.drawImage(im!, q[0], q[1] + up * s, q[2], (y1 - y0) * s, x, y0 - 0.3, q[6], y1 - y0 + 0.6); on.restore(); } };
   for (const side of ['l', 'r'] as const) {
     const x = side === 'l' ? T.x0 - 12 : T.x1 - 26, at = side === 'l' ? T.x0 + 12 : T.x1 - 12, walls = row.boxes.filter((b) => b.bottom - b.y > b.x1 - b.x0 && b.x1 - b.x0 < 60 && Math.abs((b.x0 + b.x1) / 2 - at) < 6); strip(`rim${side}0`, x, v.y, v.y + v.h);
