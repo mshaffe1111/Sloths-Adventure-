@@ -217,6 +217,13 @@ function spireFallFaults(s: GeneratedStage): string[] {
   return out;
 }
 
+test('8-8 needs no water because its ground has no gap, and for no other reason: one gap cut into it, and the proof is red (the lead, 12-25)', () => {
+  const l = levels.find((x) => x.id === '8-8')!, s = generateStage(l); assert.equal(s.waterY, undefined); assert.deepEqual(spireFallFaults(s), []);
+  const H = s.config.levelHeight, i = s.platforms.findIndex((p) => p.y + p.height >= H && p.width > 400), g = s.platforms[i], at = g.x + 150, wide = 120;
+  const cut = [...s.platforms.slice(0, i), { ...g, width: at - g.x }, { ...g, x: at + wide, width: g.x + g.width - at - wide }, ...s.platforms.slice(i + 1)];
+  assert.ok(spireFallFaults({ ...s, platforms: cut }).some((f) => f.startsWith('no ground to the bed')), `a gap of ${wide} px at ${Math.round(at)}`);
+});
+
 // --- the validator must actually catch broken levels ---------------------------------------
 
 function broken(id: string, mutate: (s: GeneratedStage) => void) {
