@@ -34,6 +34,8 @@ export const TROOP = {
   late: 0.1,
   /** the lean comes on and goes (1/s) */
   leanOn: 2.4, leanOff: 3,
+  /** so long after she has scooped him off a bough his thumb is still at the jump that brought him there: no flick (s) */
+  jumped: 0.35,
   /** its hands take him to its own swing this fast (1/s) */
   draw: 9,
   /** the one who is thrown to opens its eyes and holds up its hands this long before the moment (s): a thumb needs it */

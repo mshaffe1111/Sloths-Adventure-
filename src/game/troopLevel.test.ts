@@ -180,3 +180,14 @@ test('the pale one who has had him three times laughs too hard to catch him: he 
   for (let f = 0; f < 200 && t.by === i; f++) { const ph = (t as unknown as { phase: number }).phase; r.frame({ press: was < 1.3 && ph >= 1.3 && ph < 2 }); was = ph; } for (let f = 0; f < 60 && t.by < 0 && (t as unknown as { fly: unknown }).fly; f++) r.frame({});
   assert.ok(!t.log.slice(n).some((l) => l.what === 'catch' && l.who === i + 1), t.log.slice(n).map((l) => `${l.what} ${l.who + 1}`).join(', '));
 });
+
+test('the jump that brings him into her hands is no flick: pressed as she takes him or just after, it costs him nothing, and his first wrong flick is still held', () => {
+  for (const late of [-3, -1, 0, 1, 2, 4, 7]) {
+    const { r, t } = start(2), q = t as unknown as { phase: number; spared: number }, i = rows.findIndex((m) => m.asleep) - 1; let from = -1;
+    // (he walks under her, and jumps `late` frames after she has him; before it, as many before)
+    const x = rows[i].x - 46 + late * 9.5; for (let f = 0; f < 200 && (from < 0 || (t.by !== i && !t.log.length) || f < from + 12); f++) { const now = late < 0 ? from < 0 && r.p.x > x && r.p.grounded : from >= 0 && f === from + late; if (late < 0 && now) from = f; if (late >= 0 && from < 0 && t.by === i) from = f; r.frame({ right: t.by < 0, press: late < 0 ? now : from >= 0 && f === from + late }); }
+    assert.equal(t.by, i, `jump ${late}: she has him`); assert.equal(q.spared, 0, `jump ${late} took her patience`); assert.ok(!t.log.some((l) => l.what === 'throw' || l.what === 'spared'), `jump ${late}: ${t.log.map((l) => l.what)}`);
+    for (let f = 0; f < 14; f++) r.frame({}); const back = Array.from({ length: 60 }, (_, k) => Math.PI * 0.62 + k * 0.05).find((f) => [0, 0.1, 0.2, 0.3].every((d) => hurl(rows, i, f + d, 0, 0).by < 0))!; q.phase = back; r.frame({ press: true }); r.frame({});
+    assert.equal(t.by, i, `jump ${late}: a wrong flick, and she holds him`); assert.equal(t.log.at(-1)!.what, 'spared');
+  }
+});
