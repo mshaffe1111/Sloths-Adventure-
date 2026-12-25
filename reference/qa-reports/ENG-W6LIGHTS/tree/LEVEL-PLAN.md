@@ -164,7 +164,7 @@ All 192 ended. The hand had to learn the wider gap too (it climbed through the m
 Real touches, 0.2 s late: Easy 166 s sideways, 196 and 108 s upright (195 to 345 s earlier tonight, upright); Normal 181 s.
 Tests: 55 of the tree and the nest, 8 beside them, 0 fail. Seen on the built page, both ways up (finding-out.jpg).
 
-## 12-24, 8:35 PM: a trial, alone in gray: grandmother's footsteps (96d81b7d2e94d89043c356de1879451f4aa86f62)
+## 12-24, 8:34 PM: a trial, alone in gray: grandmother's footsteps (96d81b7d2e94d89043c356de1879451f4aa86f62)
 
 On the toy's menu, the last entry ("A trial: one more to carry"); nowhere in the level. Own files: tiptoe.ts, tiptoeArt.ts, pieces/tiptoePiece.ts, tiptoe.test.ts.
 
@@ -174,3 +174,27 @@ On the toy's menu, the last entry ("A trial: one more to carry"); nowhere in the
 
 He walks into the little one and has her on his back. Near a door an ear goes up while he moves, and sinks while he stands. Too long, and ONE eye opens; he stands, it shuts. Moving still, she sits up: he freezes in mid-stride, both hold their breath with their cheeks full, she yawns and lies down. She looks at him; the second time her eyes fall shut as she sits; the third time it is she who says "Shh!". Nothing is lost, nothing begins again. The pace is his own.
 Nobody hears him without the little one. Real touches on the built page, upright and sideways, one that never lets go and one that does: no error (tiptoe-upright.jpg, tiptoe-sideways.jpg). A thumb up to 0.35 s late that heeds the ear is never looked at (tests, Normal and Easy). Tests 11, 0 fail. Drawing: 384 fills and strokes at the worst (limit 1,800), 39 pictures (400).
+
+## 12-24, 9:03 PM: DIRECT-64's four finds, he sleeps once, the crown's long wait (17aeef2e8eb6febce9d35b62e2562732f6557bb8)
+
+**Not proved, first**
+- Nobody has played it cold. Whether the bird's look and the tails are understood without a word, only a new player shows.
+- By real touches with thumbs 0.2 s late, Normal, upright, it is long: 303, 187, 349 and 223 s (the build before, the same evening: 207, 218, 137). The same seed gave 303 and 187, and in the two slowest of the last three the new rule of the middle tree never came up, so I take it for chance, not for a change; the count below says the same. Two of the four are over five minutes or near it.
+- No sound heard, no real phone, no full suite, no clipcheck.
+
+1. **The bird by the nest.** Every bump near her counts, beside her and in the middle of a hop too; down again she turns her head up to the nest and holds it for a second, and the nest is lit from the first bump till she lies. The third has her, within 4 s, by the nest.
+2. **Pushed from the wrong side by a free bed.** Its door no further from her than 96 px (one and a half of her body): she rolls into it, past his feet. Further off as before: he chooses.
+3. **The blue fringe is gone.** The sleeper's own tail hangs along under the bough as far as a bump would wake it; two friends, two tails. Under it, or one eye open, and it bristles.
+4. **A cat's ears count.** Two up: two bumps. One hanging: one more. Woken and drowsy she takes one, and one hangs already.
+5. **He sleeps once.** Between two trees the last hollow is no bed but the way up, with light and rungs; he goes in and is in the next tree.
+6. **The crown's long wait** (8fb4628de): after 12 s without one over the bird sits down, yawns, z's.
+
+| whole level, 24 starts each, Normal / Easy | middle | longest |
+|---|---|---|
+| steady | 93 / 84 s | 108 / 114 s |
+| thumbs 0.2 s late | 136 / 122 s | 160 / 157 s |
+| thumbs 0.3 s late | 145 / 131 s | 166 / 161 s |
+
+All 144 ended. A hand that runs after them, the longest without one over: up to 0.2 s late 18 s, over 20 s in 0 of 96 (crown and whole level); 0.3 s late 21 s, 7 of 96.
+Real touches, 0.2 s late: Normal sideways 190 s; Easy 150 s upright, 143 s sideways.
+Drawing: 577 fills and strokes at the worst (limit 1,800), 73 pictures (400). Tests 91, 0 fail; one of them, the bird's look after a bump, now asks for the held second. Seen on the built page both ways up (four-finds.jpg, four-finds-sideways.jpg).
