@@ -105,16 +105,3 @@ test('releaseSheets lets go of just the sheets named: each one forgets its pictu
   assert.deepEqual(gone, ['y-anim.webp']);
   assert.equal(releaseWorldArt(), 2);
 });
-
-test('a creeper hung over a ledge\'s end is World 1\'s painted vine: its sheet is asked for with the stage\'s, not as he first sees it (7-7: 70 to 100 ms in the middle of play, and a plain stroke till it was in; ENG-LIGHT, 12-25)', () => {
-  const st = (v: object) => ({ enemies: [], vines: [{ vineType: 'tree_climb', ...v }] });
-  assert.equal(stageExtras(st({ hung: 640 })).vineRope, true);
-  assert.equal(stageExtras(st({ hung: 0 })).vineRope, true, 'a ledge that ends at 0 too');
-  assert.equal(stageExtras(st({})).vineRope, false, 'a stone climb asks for nothing');
-});
-
-test('and the level that has them says so by itself: 7-7, as it is built', async () => {
-  const { RealPlay } = await import('./realPlay.ts');
-  const vines = (new RealPlay('7-7', 1).e as unknown as { currentStage: { vines: Array<{ hung?: number }> } }).currentStage.vines;
-  assert.ok(vines.some((v) => v.hung !== undefined)); assert.equal(stageExtras({ enemies: [], vines } as never).vineRope, true);
-});

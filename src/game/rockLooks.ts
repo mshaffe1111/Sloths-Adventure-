@@ -18,7 +18,7 @@ import W2_ROCKS from '../assets/w2-rocks/w2-rocks.json';
 
 /** a rock the painted layer draws (drawProtoScene: a 50-unit moss stone, or art 'rock'): the drawn ground leaves it alone (terrain.ts),
  *  or it drew a code earth body under the painted boulder, three gradients a stone a frame (the mixer's 1-5 n4 fork, drawcheck) */
-export const isPaintedRock = (p: Platform) => (p.height === 50 && p.style === 'moss_stone' && p.art !== 'kit') || p.art === 'rock';
+export const isPaintedRock = (p: Platform) => (p.height === 50 && p.style === 'moss_stone') || p.art === 'rock';
 
 /** the kit boulder of whatever world is drawing (its own kit, or World 1's) */
 export const KIT_BOULDER = 'kit#boulder';

@@ -72,18 +72,11 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleDebug
 
-      # (every release called it app-debug.apk, and a phone that has some thirty of them can't save one more: the download reached its last byte and never finished, Matt, 12-24)
-      - name: Give the APK a name of its own (version and run)
-        run: |
-          APK_FILE="sloths-adventure-${APP_VERSION_NAME}-${GITHUB_RUN_NUMBER}.apk"
-          cp android/app/build/outputs/apk/debug/app-debug.apk "$APK_FILE"
-          echo "APK_FILE=$APK_FILE" >> "$GITHUB_ENV"
-
       - name: Upload Sloths Adventure APK
         uses: actions/upload-artifact@v4
         with:
           name: sloths-adventure-apk
-          path: ${{ env.APK_FILE }}
+          path: android/app/build/outputs/apk/debug/*.apk
           retention-days: 14
 
       # the upload key, from the repo's secrets (Settings > Secrets and variables > Actions); skipped when they are not set yet
@@ -137,5 +130,5 @@ jobs:
           name: Sloths Adventure v${{ env.APP_VERSION_NAME }} (${{ steps.rel.outputs.day }})
           make_latest: true
           # (the debug APK only: the paid store bundle is never posted where anyone can download it)
-          files: ${{ env.APK_FILE }}
+          files: android/app/build/outputs/apk/debug/*.apk
           generate_release_notes: true

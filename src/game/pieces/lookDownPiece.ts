@@ -71,11 +71,9 @@ export function stepPanelLook(l: PanelLook, press: boolean, dt: number): boolean
   return l.cut ? l.t < l.cut.t + P.quick - eps : l.t < P.down + P.hold + P.back - eps;
 }
 
-/** the jump's bit in heldBits */
-export const HELD_JUMP = 16;
 /** what is held down now, a bit each: a bit on that was off the step before is a new press (letting go is none) */
 export const heldBits = (s: InputState): number =>
-  (s.left ? 1 : 0) | (s.right ? 2 : 0) | (s.up ? 4 : 0) | (s.down ? 8 : 0) | (s.jumpPressed || s.jumpHeld ? HELD_JUMP : 0) | (s.punchPressed ? 32 : 0) | (s.kickPressed ? 64 : 0);
+  (s.left ? 1 : 0) | (s.right ? 2 : 0) | (s.up ? 4 : 0) | (s.down ? 8 : 0) | (s.jumpPressed || s.jumpHeld ? 16 : 0) | (s.punchPressed ? 32 : 0) | (s.kickPressed ? 64 : 0);
 
 class LookDownPiece implements StagePiece {
   readonly kind = 'lookDown';

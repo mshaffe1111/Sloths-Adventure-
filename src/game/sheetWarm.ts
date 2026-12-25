@@ -100,8 +100,8 @@ export function stageExtras(st: StageDraws): { vine: boolean; props2: boolean; r
   // (a friends' chimney's root is hung later, as its bats land: its look is warmed with the stage's, friends.ts)
   const late = !!st.friends?.some((f) => f.pieces.some((p) => p.kind === 'root'));
   const rope = !!st.ropes?.length || late;
-  // (and a draped pair of climbing strands, pairArt.ts, or a vine field, vineFieldArt.ts, or a creeper over a ledge's end, hungVine.ts: the same painted vine)
-  const vineRope = late || !!st.ropes?.some((r) => r.look === 'vine' || r.look === 'root') || (st.vines ?? []).some((v) => !!(v as { pair?: number; field?: unknown }).pair || !!(v as { field?: unknown }).field || (v as { hung?: number }).hung !== undefined);
+  // (and a draped pair of climbing strands, pairArt.ts, or a vine field, vineFieldArt.ts: the same painted vine)
+  const vineRope = late || !!st.ropes?.some((r) => r.look === 'vine' || r.look === 'root') || (st.vines ?? []).some((v) => !!(v as { pair?: number; field?: unknown }).pair || !!(v as { field?: unknown }).field);
   return { vine, props2, rope, vineRope };
 }
 

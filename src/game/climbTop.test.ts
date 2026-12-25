@@ -14,8 +14,6 @@ import { KIT_FRAMES } from './kitAtlasData.ts';
 import { PROTO_FRAMES } from './protoAtlasData.ts';
 import type { Platform } from './types.ts';
 import { W6_TRUNK } from './w6TrunkArt.ts';
-import { loadClimb } from './climbStone.ts';
-import COLUMN from '../assets/w7/climb.json' with { type: 'json' };
 
 const G = globalThis as unknown as Record<string, unknown>;
 G.Image ??= class {
@@ -29,7 +27,7 @@ G.Image ??= class {
 /** a 2D context that records every picture drawn (its source rect and its box in world px) and the clip in force */
 function recorder() {
   type Box = { x0: number; x1: number; y0: number; y1: number };
-  const draws: Array<{ im: { width: number; height: number }; src: number[]; box: Box; clip: Box | null }> = [];
+  const draws: Array<{ src: number[]; box: Box; clip: Box | null }> = [];
   let m = { a: 1, d: 1, e: 0, f: 0 };
   let clip: Box | null = null, path: Box | null = null;
   const stack: Array<{ m: typeof m; clip: Box | null }> = [];
@@ -42,10 +40,10 @@ function recorder() {
     beginPath: () => void (path = null),
     rect: (x: number, y: number, w: number, h: number) => void (path = { x0: m.e + m.a * x, x1: m.e + m.a * (x + w), y0: m.f + m.d * y, y1: m.f + m.d * (y + h) }),
     clip: () => void (clip = path && clip ? { x0: Math.max(clip.x0, path.x0), x1: Math.min(clip.x1, path.x1), y0: Math.max(clip.y0, path.y0), y1: Math.min(clip.y1, path.y1) } : path ?? clip),
-    drawImage: (im: { width: number; height: number }, ...a: number[]) => {
+    drawImage: (_src: unknown, ...a: number[]) => {
       const [dx, dy, dw, dh] = a.length >= 8 ? a.slice(4) : a;
       const xa = m.e + m.a * dx, xb = m.e + m.a * (dx + dw);
-      draws.push({ im, src: a.length >= 8 ? a.slice(0, 4) : [], box: { x0: Math.min(xa, xb), x1: Math.max(xa, xb), y0: m.f + m.d * dy, y1: m.f + m.d * (dy + dh) }, clip });
+      draws.push({ src: a.length >= 8 ? a.slice(0, 4) : [], box: { x0: Math.min(xa, xb), x1: Math.max(xa, xb), y0: m.f + m.d * dy, y1: m.f + m.d * (dy + dh) }, clip });
     },
   };
   // (no getTransform: the ground's baked squares are not this test's business; the ground is then drawn live, as other ground tests do)
@@ -75,10 +73,7 @@ test('a climb whose top carries a perch ends at its top (no trunk above the walk
     assert.ok(protoArtReady(), `World ${w}: the stubbed sheets loaded`);
     const trunkRects = [PROTO_FRAMES.trunk, KIT_FRAMES[w]?.trunk].filter(Boolean).map((f) => [f!.x, f!.y, f!.w, f!.h].join(','));
     // (World 6 draws its climbs from a picture of their own, always the whole of its width: w6TrunkArt.ts)
-    // (World 7's is its own old column, a shaft and, where it stands free, a head on it, each cut out of the sheet once: told by the size of the cut. climbStone.ts; since the green leaf of 12-24)
-    for (let i = 0; w === 7 && i < 50 && !loadClimb(); i++) await new Promise((r) => setTimeout(r, 5));
-    const isTrunk = ({ im, src }: { im: { width: number; height: number }; src: number[] }) => (w === 7 ? [COLUMN.shaft, COLUMN.head].some((q) => im.width === q[2] && im.height === q[3])
-      : trunkRects.includes(src.join(',')) || (w === 6 && src[0] === 0 && src[2] === W6_TRUNK.w));
+    const isTrunk = (src: number[]) => trunkRects.includes(src.join(',')) || (w === 6 && src[0] === 0 && src[2] === W6_TRUNK.w);
     const platforms = CASES.map((c) => c.p);
     const vines = CASES.map((c) => ({ vineType: 'tree_climb', x: c.trunkX, topY: Y - 2, bottomY: Y + 440 }));
     const { ctx, draws } = recorder();
@@ -87,7 +82,7 @@ test('a climb whose top carries a perch ends at its top (no trunk above the walk
       const tag = `W${w} ${c.name} (climb x ${c.trunkX})`;
       // (the climb's trunk pieces: its frame's pictures drawn over the climb's x, where they show)
       const shown = draws
-        .filter((d) => isTrunk(d) && d.box.x0 < c.trunkX && d.box.x1 > c.trunkX)
+        .filter((d) => isTrunk(d.src) && d.box.x0 < c.trunkX && d.box.x1 > c.trunkX)
         .map((d) => ({ y0: d.clip ? Math.max(d.box.y0, d.clip.y0) : d.box.y0, y1: d.clip ? Math.min(d.box.y1, d.clip.y1) : d.box.y1 }))
         .filter((s) => s.y1 - s.y0 > 0.5);
       if (!shown.length) { misses.push(`${tag}: no trunk piece drawn (nothing to read)`); continue; }
@@ -99,17 +94,4 @@ test('a climb whose top carries a perch ends at its top (no trunk above the walk
   }
   assert.ok(read >= 3, 'no climb read');
   assert.deepEqual(misses, [], `${misses.length} climb tops drawn wrong:\n${misses.join('\n')}`);
-});
-
-test("World 7's climbs stand free: none ends under a floor its column would stand up through, head and all (it has one unless a perch or its holds join it to the ledge)", async () => {
-  const { generateAllLevels } = await import('./worldsData.ts'), { generateStage } = await import('./stageGenerator.ts');
-  const head = -COLUMN.head[5] + 30; let climbs = 0;
-  /** the floors right over it that lie where its top 30 px and its head are drawn (one beside it is where he steps off: 7-2's stands at a cliff's edge) */
-  const through = (platforms: readonly Platform[], v: { x: number; topY: number }) => platforms.filter((p) => !p.broken && v.x > p.x && v.x < p.x + p.width && p.y > v.topY - head && p.y < v.topY + 30);
-  for (const l of generateAllLevels().filter((q) => q.worldIndex === 7 && !q.secret)) for (const d of ['normal', 'easy'] as const) {
-    const st = generateStage(l, d);
-    for (const v of st.vines) { if (v.vineType !== 'tree_climb' || v.rope || v.holds) continue; climbs++; assert.deepEqual(through(st.platforms, v).map((p) => p.id), [], `${l.id} ${d}: the climb at x ${v.x}, its top at y ${v.topY}`); }
-  }
-  assert.ok(climbs >= 40, `${climbs} climbs`);
-  assert.equal(through([plat(1, 900, 400)], { x: 1100, topY: Y - 2 }).length, 1, 'planted: a wide floor at its top');
 });

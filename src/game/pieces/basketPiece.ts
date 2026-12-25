@@ -390,7 +390,7 @@ export class BasketPiece implements StagePiece {
     let by = -1;
     w.otters.forEach((o, i) => {
       const was = r.lights![i], now = (r.lights![i] = lightAt(s, i, r.clock, this.easy));
-      if (near && Math.abs(o.x - p.x) < 420 && now.ears >= 0 && was.ears < 0) sound.playKnock();
+      if (near && Math.abs(o.x - p.x) < 420 && now.ears >= 0 && was.ears < 0) sound.playUiTap();
       if (inLight(s, o.x, now, p.x) && Math.abs(p.y - w.floor) < 320) by = i;
     });
     // (he cannot time what he cannot see: the ones ahead of him whose lights he has to read are in the picture with him)
@@ -411,7 +411,7 @@ export class BasketPiece implements StagePiece {
     r.who = r.mild ? sleepy : nose >= 0 ? nose : lunch >= 0 ? lunch : all.find((i) => i > r.who) ?? all[0];
     r.side = x < o[r.who].x ? -1 : 1;
     r.seen = 0;
-    if (Math.abs(o[r.who].x - this.px) < 520) sound.playKnock();
+    if (Math.abs(o[r.who].x - this.px) < 520) sound.playUiTap();
   }
 
   private stepQueue(r: RowNow, was: LookPhase, host: PieceHost) {
@@ -462,7 +462,7 @@ export class BasketPiece implements StagePiece {
     this.speaks();
     const say = r.row.caughtSay;
     if (say && host.says && !this.told.has(say) && this.tries < SAID.tries) { this.tries++; this.caught.say = say; this.caught.read = NaN; host.says(say, 'Otter'); }
-    sound.playKnock();
+    sound.playBounce();
   }
   /** the guide has shown this line long enough to read (engine.ts takeShown) */
   heard(text: string) { if (this.rows.some((r) => r.row.caughtSay === text)) this.told.add(text); }
