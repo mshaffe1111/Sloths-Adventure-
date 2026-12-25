@@ -27,3 +27,9 @@ Commit f2f5bf99d80ad87b4da63033bed2bd656e3b773e. Page: `python3 tools/testlink/b
 | never stops | 99 s, 42 misses (35 on the tree to the left) | 41 s, 14 misses (12 there) |
 
 He is 52 px on the glass upright, 37 sideways. The high ledges want 1.13 to 1.15 of a full pull at the least; the breath gives that for 1.3 to 1.4 s of every 4.2.
+
+# Second round (the lead, 3:43 PM)
+
+Commit 52092b8bdc19c4ec4447a0319bb6b7ae565639b9. The smoke pulls and HOLDS before it lets go; the snore (`node tools/audio/mountainSnore.mjs`: loudest at 0.8 s out, 0.8 to 0.9 s in; the breath's height is 0.8 s); the whole day from the last tree; pictures round2-*.jpg, runs three-thumbs-round2.txt.
+
+**A fault in f2f5bf99d, found now:** sideways, waiting without a pull on trees 4 to 6, he sank to the foot of the picture and partly out of it. My first pictures were all taken while he pulled, so they did not show it. Fixed; the player now looks at him every step: not whole in the picture in 0 of all looks, every thumb, both ways up. Nobody has HEARD the snore: it is given in numbers.
