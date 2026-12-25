@@ -1,7 +1,7 @@
 /**
  * EVERY HOLE LETS THE HEAT IN PLAYED ON THE BUILT PAGE WITH ONE FINGER (9-2; ENG-W5G; direct/riseHarness.ts), upright and sideways side by side, to the way out. Real touches, real time; a flick's thumb lifts
  * after 0.1 to 0.25 s. It reads where he is and where the holes are, so it proves a thumb can do it, not that a child will: `never` reads nothing but its clock (to and fro, a flick now and then).
- *   python3 tools/testlink/build.py --toy w92 && node tools/testlink/riseplay.mjs [out dir] [--upright | --sideways] [--two] (pictures at 2 px a point) [--hand sure | late | child | never]
+ *   python3 tools/testlink/build.py --toy w92 && node tools/testlink/riseplay.mjs [out dir] [--upright | --sideways] [--two] (pictures at 2 px a point) [--easy] [--hand sure | late | child | never]
  */
 import fs from 'node:fs';
 import http from 'node:http';
@@ -28,7 +28,7 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].filter(([n]) =
   const S = () => page.evaluate(() => {
     const e = window.__toy?.engine?.(), h = e?.pieces?.find((q) => q.kind === 'rise'); if (!h) return null;
     const p = e.player, v = e.pieceHost.view;
-    return { t: e.gameTime, x: p.x - h.laid.row.x, y: p.y, g: p.grounded, vy: p.vy, hp: p.hp, ys: h.ys, at: h.at, holes: h.run.holes, since: h.run.since, thrown: h.thrown, cat: h.cat.phase, catX: h.cat.x - h.laid.row.x, end: h.end && { ...h.end }, sits: h.heat.sits > 0, watches: h.stops() && !(h.heat.sits > 0), first: h.first ? h.first.t : -1, petals: h.log.filter((k) => k.what === 'petal').length, travels: !!e.travelLook, pink: h.heat.heat, smoke: h.smokes.map((k) => k.kind), kind: h.log.filter((k) => k.what === 'kind').length, cells: h.laid.row.floors.map((f) => f.cells), ups: h.laid.row.floors.map((f) => f.up), log: h.log.map((q) => q.what), view: { x: v.x, y: v.y, w: v.w, h: v.h, zoom: v.zoom } };
+    return { cheers: h.cheers, easy: e.pieceHost.easy, t: e.gameTime, x: p.x - h.laid.row.x, y: p.y, g: p.grounded, vy: p.vy, hp: p.hp, ys: h.ys, at: h.at, holes: h.run.holes, since: h.run.since, thrown: h.thrown, cat: h.cat.phase, catX: h.cat.x - h.laid.row.x, end: h.end && { ...h.end }, sits: h.heat.sits > 0, watches: h.stops() && !(h.heat.sits > 0), first: h.first ? h.first.t : -1, petals: h.log.filter((k) => k.what === 'petal').length, travels: !!e.travelLook, pink: h.heat.heat, smoke: h.smokes.map((k) => k.kind), kind: h.log.filter((k) => k.what === 'kind').length, cells: h.laid.row.floors.map((f) => f.cells), ups: h.laid.row.floors.map((f) => f.up), log: h.log.map((q) => q.what), view: { x: v.x, y: v.y, w: v.w, h: v.h, zoom: v.zoom } };
   });
   const cdp = await ctx.newCDPSession(page), tx = width * 0.4, ty = height * 0.8;
   let on = 0, n = 0;
@@ -41,6 +41,7 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].filter(([n]) =
   const wait = (ms) => page.waitForTimeout(ms), mid = (c) => (c + 0.5) * 140;
   try {
     await page.goto(`http://127.0.0.1:${srv.address().port}/`);
+    if (argv.includes('--easy')) { await page.getByRole('button', { name: 'Switch' }).click(); await page.getByRole('button', { name: 'Normal', exact: true }).click(); await page.waitForTimeout(200); if (await page.getByText('Normal', { exact: true }).count()) await page.getByRole('button', { name: 'Switch' }).click(); }
     let q; for (const end = Date.now() + 60000; !(q = await S()) || !q.g || q.t < 0.4; await wait(20)) if (Date.now() > end) throw new Error('it never starts');
     const t0 = q.t, hp = q.hp; await shot('start');
     const top = q.ys.length - 1, W = q.cells[0].length * 140, n = q.cells[0].length, shots = new Set(), slow = hand === 'late' ? 700 : hand === 'child' ? 260 : 0, cap = argv.includes('--cap') ? Number(argv[argv.indexOf('--cap') + 1]) : 240;
@@ -58,7 +59,8 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].filter(([n]) =
       if (q.end?.phase === 'lifts') await once('lifts');
       if (q.end?.phase === 'gone') await once('out');
       if (q.cat === 'waves') await once('waves');
-      if (q.log.at(-1) === 'cheer' && q.g) await once(`cheer-${q.at}`);
+      // (his thumb rests a moment, the first time: he cheers)
+      if (q.g && q.cheers < 0.9 && !got.has('cheer')) { await lift(); await wait(70); await once('cheer'); }
       if (q.travels) await once(`looks-${q.at}`);
       if (q.first > 0.35 && q.first < 0.9) await once('his-puff'); if (q.first > 1.6 && q.first < 2.05) await once('answer-comes'); if (q.first > 2.15) await once('answer-lies');
       // (is all of him in the picture?)
@@ -105,8 +107,10 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].filter(([n]) =
       await go(mid(at), 6);
     }
     await lift(); await wait(250); await shot('up');
+    for (let i = 0; i < 100 && (q = await S()).cat !== 'waves'; i++) await wait(30);
+    await wait(400); await shot('waves');
     q = await S();
-console.log(`${name}, hand ${hand}: up in ${(q.t - t0).toFixed(1)} s; holes ${q.log.filter((w) => w === 'hole').length}, floated ${q.log.filter((w) => w === 'floats').length}, thrown at ${secs.join(', ')} s, fell ${q.log.filter((w) => w === 'fell').length}, sat in the heat ${q.log.filter((w) => w === 'sits').length}, petals ${q.petals}, helped ${q.kind}, out of the picture ${outside} of ${looks} looks (${Math.round(worst)} px), hearts lost ${hp - q.hp}; longest still ${longest.toFixed(1)} s; the view ${Math.round(q.view.w)} x ${Math.round(q.view.h)}`);
+console.log(`${name}, hand ${hand}${q.easy ? ', Easy' : ''}: up in ${(q.t - t0).toFixed(1)} s; holes ${q.log.filter((w) => w === 'hole').length}, floated ${q.log.filter((w) => w === 'floats').length}, thrown at ${secs.join(', ')} s, fell ${q.log.filter((w) => w === 'fell').length}, sat in the heat ${q.log.filter((w) => w === 'sits').length}, petals ${q.petals}, helped ${q.kind}, out of the picture ${outside} of ${looks} looks (${Math.round(worst)} px), hearts lost ${hp - q.hp}; longest still ${longest.toFixed(1)} s; the view ${Math.round(q.view.w)} x ${Math.round(q.view.h)}`);
   } catch (e) { bad++; console.log(`FAIL ${e.message}`); await shot('fail'); }
   if (errs.length) { bad++; console.log(`${name}: page errors: ${errs.slice(0, 3).join(' | ')}`); }
   await ctx.close();

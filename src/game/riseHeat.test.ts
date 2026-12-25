@@ -55,6 +55,16 @@ test('his own hole floats him to the next crust, in line with it; the line throw
     assert.equal(r.p.hp, r.p.maxHp ?? r.p.hp);
   }
 });
+test('a cheer is never taken back: whoever bursts through a high roof lands on it, from anywhere in the line, thumb still, held or pushing to a side, and does not break the low crust over it', () => {
+  const bad: string[] = []; let n = 0;
+  for (const set of ['normal', 'easy'] as const) for (const c of [0, 1, 2]) for (let off = -36; off <= 36; off += 9) for (const pad of [{}, { jump: true }, { left: true }, { right: true }]) for (const lift of [2, 11]) {
+    const { r, R, mid } = play('all', set); breakAt(R.run, 1, c); breakAt(R.run, 2, c); R.run.since = 9; r.stand(mid(c) + off, R.ys[1] - lift);
+    if (!until(r, 3, () => R.log.some((q) => q.what === 'cheer'))) continue; n++;
+    until(r, 1.6, () => r.p.grounded, pad);
+    if (!r.p.grounded || Math.abs(r.p.y - R.ys[3]) > 2 || R.run.holes[4] >= 0) bad.push(`${set} ${c} ${off} ${JSON.stringify(pad)} ${lift}: ${Math.round(R.ys[3] - r.p.y)} over it, crust ${R.run.holes[4]}`);
+  }
+  assert.ok(n > 150, `${n} bursts`); assert.deepEqual(bad.slice(0, 6), [], `${bad.length} of ${n}`);
+});
 test('under a high roof one hole\'s heat lifts him, gives out and lets him down through it: nobody is shut in up there', () => {
   const { r, R, mid } = play('one');
   breakAt(R.run, 1, 0); breakAt(R.run, 2, 1); R.run.since = 9;
@@ -114,8 +124,8 @@ test('THE FIRST ANSWER: after his first hole he stands and looks, never longer t
     assert.ok(until(r, 1.5, () => !!R.first && R.first.t > 0), 'down again, he looks'); const x = r.p.x; let held = 0;
     for (; R.stops() && held < 5; held += DT) { r.frame({ right: true, press: true, jump: true }); if (R.first!.t < 1.2) assert.equal(R.run.since, 0, 'one thing at a time'); }
     const q = R.first!, far = (q.at - r.p.x) * r.p.facing;
-    assert.ok(held > 2 && held <= 2.6, `held ${held.toFixed(2)} s`); assert.ok(Math.abs(q.at - x) > 40 && Math.abs(q.at - x) < 100 && far > 30, `column ${c}, looking ${d}: ${Math.round(far)} before him`);
-    assert.ok(q.at > X + 40 && q.at < X + 380 && R.log.filter((k) => k.what === 'answer').length === 1);
+    assert.ok(held > 2 && held <= 2.6, `held ${held.toFixed(2)} s`); assert.ok(Math.abs(q.at - x) > 40 && Math.abs(q.at - x) < 110 && far > 95, `column ${c}, looking ${d}: ${Math.round(far)} before him`);
+    assert.ok(q.at > X + 78 && q.at < X + 342 && R.log.filter((k) => k.what === 'answer').length === 1);
     const t = q.t; breakAt(R.run, 2, 1); r.stand(mid(1), R.ys[1]); wait(r, 1); assert.ok(R.first === q && q.t > t && !R.stops(), 'once');
   }
 });

@@ -44,7 +44,7 @@ export const RISE = {
 /** WHAT RIDES IN A CHIMNEY THAT GOES THROUGH ITS ROOF, once for each: so many petals, the last so far under the roof, and he has one this near (px); over the roof he cheers so long (s) */
 export const GIFT = { n: 7, roof: 70, near: 46, cheer: 0.8 } as const;
 /** THE FIRST ANSWER (s from his first hole; he stands and looks up): his puff is gone over the picture; theirs comes; it lies before his feet; he is free; and it melts */
-export const FIRST = { gone: 0.95, comes: 1.25, lands: 2.05, free: 2.5, melts: 6 } as const;
+export const FIRST = { off: 102, gone: 0.95, comes: 1.25, lands: 2.05, free: 2.5, melts: 6 } as const;
 /** t thin crust, p plain rock (never breaks), k the last floor's: too thick */
 export type RiseCell = 't' | 'p' | 'k';
 /** a shaft: its left end, the ground's y, and its floors from the lowest up: how high over the last one, and its cells ('ttt') */

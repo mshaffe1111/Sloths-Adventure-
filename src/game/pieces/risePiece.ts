@@ -153,8 +153,8 @@ export class RisePiece implements StagePiece {
     // (from when he is down again: his head has just knocked)
     if (q.t === 0 && !p.grounded) return;
     if (q.t === 0) {
-      const w = this.mids[0].length * RISE.w, d = p.facing || 1, to = p.x + 70 * d;
-      q.at = to < this.row.x + 46 || to > this.row.x + w - 46 ? p.x - 70 * d : to; q.floor = p.y;
+      const w = this.mids[0].length * RISE.w, d = p.facing || 1, to = p.x + FIRST.off * d;
+      q.at = to < this.row.x + 80 || to > this.row.x + w - 80 ? p.x - FIRST.off * d : to; q.floor = p.y;
       if ((q.at - p.x) * p.facing < 0) p.facing = -p.facing as 1 | -1;
     }
     const was = q.t; q.t += dt;
@@ -248,10 +248,12 @@ export class RisePiece implements StagePiece {
   private home(dt: number, host: PieceHost) {
     const q = this.cat, e = this.end, Y = this.ys[this.ys.length - 1];
     if (!e || e.phase !== 'gone' || q.phase === 'none') return;
-    if (q.phase !== 'home' && q.phase !== 'waves') { if (e.t < 0.7) return; Object.assign(q, { phase: 'home', t: 0, x: this.midX(e.c), y: Y + 120 }); sound.playGlide(1); }
+    if (q.phase !== 'home' && q.phase !== 'waves') { if (e.t < 0.3) return; Object.assign(q, { phase: 'home', t: 0, x: this.midX(e.c), y: Y + 120 }); sound.playGlide(1); }
+    const p = host.player;
     if (q.phase !== 'home') { q.t += dt; return; }
     q.t += dt; const u = Math.min(1, q.t / 0.8); q.y = Y + 120 * (1 - u) - 150 * Math.sin(u * Math.PI);
-    if (u >= 1) { q.phase = 'waves'; q.t = 0; q.y = Y; sound.playLand(0.5); this.say(host, 'pop', 0, 0); }
+    // (whoever stands turns to him)
+    if (u >= 1) { q.phase = 'waves'; q.t = 0; q.y = Y; sound.playLand(0.5); if (p.grounded && !(host.steer ?? 0) && Math.abs(p.x - q.x) > 20) p.facing = p.x > q.x ? -1 : 1; }
   }
   /** THE LAST FLOOR: his crack, the ring, and out */
   private last(dt: number, host: PieceHost) {
@@ -325,8 +327,9 @@ export class RisePiece implements StagePiece {
         // (thrown: through it, and out over the new floor)
 if (this.thrown) {
           // (his head stays under a low crust over that floor: one roof a throw. A high one is shut behind him from now, solid as soon as he is over it)
+          // (and the half step of gravity the frame takes off his rise put back: it is 11 px, he came up 1 px short of his floor, had his cheer and fell down the hole again, every other time)
           const over = this.row.floors[f]?.up === RISE.low ? 10 : RISE.pop;
-          p.x = Math.max(this.midX(c) - 38, Math.min(this.midX(c) + 38, p.x)); host.toss?.(Math.sqrt(2 * PHYS.gravUp * (p.y - Y + over)));
+          p.x = Math.max(this.midX(c) - 38, Math.min(this.midX(c) + 38, p.x)); host.toss?.(Math.sqrt(2 * PHYS.gravUp * (p.y - Y + over)) + (PHYS.gravUp * this.dt) / 2);
           if (this.row.floors[f - 1].up >= RISE.high) { this.thrown = false; this.cheers = 0; this.say(host, 'cheer', f, c); sound.playStar(2); host.shake(0.3); }
           return;
         }
