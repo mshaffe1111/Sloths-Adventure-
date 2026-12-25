@@ -55,6 +55,30 @@ test('a flick on the ground pushes her off: she sits, sulks, hovers where she sa
   assert.equal(piece.has, 'walks');
 });
 
+test('she goes the way he goes: off an edge to the left, too, and he is over on the other side', () => {
+  const { sim, p, big, piece } = toy();
+  piece.m.x = big[1].x + 120; piece.m.y = big[1].y - 128;
+  sim.stand(big[1].x + 220, big[1].y);
+  for (let t = 0; t < 5 && !(p.grounded && p.x < big[0].x + big[0].width - 60); t += DT) sim.frame({ left: true });
+  assert.ok(p.grounded && piece.has === 'walks' && p.x < big[0].x + big[0].width, `${p.x.toFixed(0)}, ${piece.has}`);
+});
+
+test('the petals hang higher than his own two hops, and she throws him to them', () => {
+  for (const her of [true, false]) {
+    let best = 0;
+    for (let second = 6; second <= 26; second += 4) {
+      const { sim, p, big, piece } = toy(), x = piece.m.row.petals![0].x;
+      piece.m.x = her ? x : -9000; piece.m.y = big[0].y - 128;
+      sim.stand(x, big[0].y);
+      for (let k = 0; k < 12; k++) sim.frame({});
+      for (let k = 0; k < 45; k++) sim.frame({ press: k === 0 || (!her && k === second), jump: true });
+      best = Math.max(best, piece.got[0]);
+      assert.ok(p.x > x - 60 && p.x < x + 60);
+    }
+    assert.equal(best > 0, her, her ? 'off her' : 'alone');
+  }
+});
+
 test('never a dead end: without her he falls at the last gap twice, loses nothing, and then she comes by herself', () => {
   const { sim, p, big, piece } = toy(), edge = big[1].x + big[1].width, hp = p.hp;
   piece.m.x = 300; piece.m.y = big[0].y - 128;

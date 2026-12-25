@@ -142,9 +142,12 @@ test('the look at the whole gap: he stands while he is too small to run, and is 
   const { sim, edge, floor } = toy('last'), p = sim.p;
   sim.stand(edge - 620, floor);
   let stood = 0;
-  for (let t = 0; t < 8 && p.grounded && p.x < edge - 20; t += DT) { sim.frame({ right: true }); if (Math.abs(p.vx) < 5 && t > 0.3) stood += DT; }
-  assert.ok(p.x >= edge - 20, 'he gets to the edge');
-  assert.ok(stood < 3, `he stood ${stood.toFixed(1)} s`);
+  for (let t = 0; t < 8; t += DT) { sim.frame({ right: true }); if (Math.abs(p.vx) < 5 && t > 0.3) stood += DT; }
+  assert.ok(p.grounded && p.x < edge - 60, `a thumb held right all through it does not send him off the edge: ${(edge - p.x).toFixed(0)} px before it`);
+  assert.ok(stood > 4, 'he waits');
+  for (let k = 0; k < 3; k++) sim.frame({});
+  for (let t = 0; t < 2 && p.x < edge - 20; t += DT) sim.frame({ right: true });
+  assert.ok(p.x >= edge - 20, 'a new push, and he goes');
 });
 
 for (const part of ['first', 'stairs', 'last'] as const) test(`${part}: both hands get over, and mashing or holding right never does`, () => {

@@ -32,7 +32,7 @@ const see = () => page.evaluate(() => {
   const e = window.__toy.engine(), p = e.player, q = e.pieces.find((z) => z.kind === 'moth'), ends = e.platforms.map((z) => z.x + z.width).sort((a, b) => a - b);
   let i = q.moths.findIndex((m) => p.x < m.row.x1 + 20); if (q.on) i = q.moths.indexOf(q.on); const m = q.moths[i] ?? q.moths[q.moths.length - 1];
   return { t: e.gameTime, x: p.x, y: p.y, vx: p.vx, g: !!p.grounded, on: !!q.on, petalsGot: q.got.flat().filter((z) => z > 0).length, stand: q.stand ? q.stand.t : -1, petals: m.row.lift?.petals ?? [], got: (q.got[q.moths.indexOf(m)] ?? []).filter((z) => z > 0).length, hung: q.on ? m.t : 0, i, mx: m.x, my: m.y, mv: m.vx, mode: m.mode, bud: m.row.buds[m.bud] ?? null, kicks: m.kicks, enough: m.row.enough ?? 99, buds: m.row.buds.map((b, k) => ({ x: b.x, near: b.near ?? 42, spent: m.spent[k] })),
-    far: m.row.x1 + 40, edge: ends.find((z) => z > p.x) ?? ends[ends.length - 1], stands: !!q.stops?.(), moon: q.moon ? q.moon.t : NaN, hearts: p.hp, lives: e.lives, log: q.log.map((l) => [l.what, +l.t.toFixed(1), Math.round(l.x), Math.round(l.y)]), done: !!document.querySelector('.ft-again') };
+    far: m.row.x1 + 40, edge: ends.find((z) => z > p.x) ?? ends[ends.length - 1], stands: !!q.stops?.(), waits: !!q.holdsHim?.(), moon: q.moon ? q.moon.t : NaN, hearts: p.hp, lives: e.lives, log: q.log.map((l) => [l.what, +l.t.toFixed(1), Math.round(l.x), Math.round(l.y)]), done: !!document.querySelector('.ft-again') };
 });
 let r = Number(arg('seed', 1)) * 7919 + 13; const rnd = () => (r = (Math.imul(r, 1664525) + 1013904223) >>> 0) / 4294967296;
 const cdp = await ctx.newCDPSession(page), T = { x: W * 0.5, y: H * 0.74, home: W * 0.5, down: false };
@@ -51,6 +51,7 @@ while (played < limit && !s.done) {
   s = seen.at(-1) ?? s; const o = seen.length ? old() : s, late = react / 1000;
   for (; told < s.log.length; told++) { console.log(`${(played / 1000).toFixed(1).padStart(5)} s  ${s.log[told].join(' ')}`); if (s.log[told][0] === 'miss') missed[s.i] = (missed[s.i] ?? 0) + 1; }
   if (s.moon >= 0 || s.stands) { await lift(); await wait(); continue; }
+  if (s.g && s.waits && o.waits) { await lift(); await wait(); continue; }
   if (s.g) {
     wish = 0.35 + rnd() * 0.5; err = (rnd() - 0.5) * 44;
     if (o.i >= 0 && o.mode !== 'wait' && s.x > s.edge - 90) { await lift(); await wait(); continue; }

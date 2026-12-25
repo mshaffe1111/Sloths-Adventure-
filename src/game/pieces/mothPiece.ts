@@ -154,6 +154,7 @@ export class MothPiece implements StagePiece {
   /** he walks toward a gap: she is in the picture long before its edge; and one gap is shown whole, once: the view eases out and back, and while he is too small in it he stands */
   private approach(dt: number, host: PieceHost) {
     const p = host.player, usual = (this.usual = Math.min(this.usual, host.view.w));
+    const was = this.small;
     this.small = false;
     this.moths.forEach((q, i) => {
       const r = q.row, from = r.x - p.x, all = LOOK.out + LOOK.hold + LOOK.back;
@@ -166,6 +167,8 @@ export class MothPiece implements StagePiece {
         host.frame({ ...BOX, wide, rate: 14 });
       } else { BOX.x0 = p.x - 50; BOX.x1 = r.x + 84; BOX.y0 = Math.min(r.y - 50, p.y - 90); BOX.y1 = p.y + 40; host.frame({ ...BOX, wide: LOOK.near, rate: 5 }); }
     });
+    // (the look is over: a thumb held right all through it does not send him off the edge by itself; he waits for a new push, READ-1)
+    if (was && !this.small) this.fresh.setBack();
   }
   /** after the engine's own step: he hangs where she is; or he has kicked; or his hands close */
   places(host: PieceHost): boolean {
@@ -306,9 +309,9 @@ export function sayWords(ctx: CanvasRenderingContext2D, s: { text: string; t: nu
 /** he waits on the bud: it pushes upward by itself, 0..1 */
 const wobble = (t: number): number => { const u = t - SHUT.waits; return u < 0 ? 0 : Math.max(0, Math.sin(Math.min(1, (u % SHUT.again) / 0.5) * Math.PI)); };
 /** gray: a petal that hangs in the air; caught, it is gone */
-function drawPetal(ctx: CanvasRenderingContext2D, x: number, y: number, got: number, t: number): void {
+export function drawPetal(ctx: CanvasRenderingContext2D, x: number, y: number, got: number, t: number, big = 1): void {
   if (got > 0.25) return;
-  ctx.save(); ctx.translate(x, y + 3 * Math.sin(t * 2.2)); ctx.rotate(0.5 + 0.2 * Math.sin(t * 1.7)); ctx.globalAlpha = got ? 1 - got * 4 : 1; if (got) ctx.scale(1 + got * 3, 1 + got * 3);
+  ctx.save(); ctx.translate(x, y + 3 * Math.sin(t * 2.2)); ctx.scale(big, big); ctx.rotate(0.5 + 0.2 * Math.sin(t * 1.7)); ctx.globalAlpha = got ? 1 - got * 4 : 1; if (got) ctx.scale(1 + got * 3, 1 + got * 3);
   ctx.fillStyle = '#f3c6d3'; ctx.strokeStyle = '#55555c'; ctx.lineWidth = 2.5;
   ctx.beginPath(); ctx.moveTo(0, 13); ctx.quadraticCurveTo(-14, 0, 0, -14); ctx.quadraticCurveTo(14, 0, 0, 13); ctx.fill(); ctx.stroke(); ctx.restore();
 }

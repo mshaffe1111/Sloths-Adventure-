@@ -25,13 +25,13 @@ const stairsMoth = (a: number, b: number, F: number): MothRow => { const S = STA
 const lastMoth = (a: number, b: number, F: number): MothRow => { const y = F - MOTH_ROW.line, x = a + MOTH_ROW.waits; return { x, y, x1: b - 40, enough: LAST_GAP.enough, holds: LAST_GAP.holds, parts: true, shows: true, buds: LAST_GAP.buds.map((q) => ({ x: x + q.at, y: y + MOTH_ROW.deep + q.low, on: q.on, ...('near' in q ? { near: q.near } : {}) })) }; };
 
 /** BRING HER ALONG (idea 1, a trial of its own; pieces/alongPiece.ts): she hovers over the first bank; a gap to walk over; a low log; a gap that nobody gets over without her: `gap` wide, `up` higher */
-export const ALONG_WAY = { edge: 860, she: 520, first: 300, bank: 900, log: [420, 520, 44], gap: 460, up: 130, end: 620 } as const;
+export const ALONG_WAY = { edge: 860, she: 520, first: 300, bank: 900, log: [420, 520, 44], gap: 460, up: 190, end: 620, /** petals so high over the floor: only off her. One over the first bank; two over the first gap; one over the last, where only an early push has it */ high: 345, petals: { bank: 710, first: [165, 245], last: 290 } } as const;
 export type MothPart = 'whole' | 'first' | 'stairs' | 'last' | 'along';
 function alongLayout(): DirectLayout {
   const A = ALONG_WAY, F = 1300, H = F + 620, b1 = A.edge + A.first, e1 = b1 + A.bank, b2 = e1 + A.gap, F2 = F - A.up, width = b2 + A.end, top = b1 + A.log[0], log: Floor = { x0: top, x1: b1 + A.log[1], y: F - A.log[2], style: 'moss_stone', thin: A.log[2] };
   return { width, height: H, spawn: { x: 200, floor: F }, exit: { x: width - 90, floor: F2 }, gray: 'night', fall: 'heart',
     beats: [{ name: 'the bank', x0: 0, x1: b1, floors: [down(0, A.edge, F, H)], flags: [{ x: 330, floor: F }] }, { name: 'the log', x0: b1, x1: b2, floors: [down(b1, e1, F, H), log], flags: [{ x: b1 + 150, floor: F }] }, { name: 'over', x0: b2, x1: width, floors: [down(b2, width, F2, H)], flags: [{ x: b2 + 200, floor: F2 }] }],
-    moths: [{ x: A.she, y: F - 128, x1: b2, buds: [], along: true }] };
+    moths: [{ x: A.she, y: F - 128, x1: b2, buds: [], along: true, petals: [A.petals.bank, ...A.petals.first.map((q) => A.edge + q), e1 + A.petals.last].map((x) => ({ x, y: F - A.high })) }] };
 }
 export function mothLayout(part: MothPart, _s: Setting): DirectLayout {
   if (part === 'along') return alongLayout();
