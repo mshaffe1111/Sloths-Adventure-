@@ -51,13 +51,14 @@ test('THE CROWN: the harpy has wings: a bump sends her up, and down again, and t
   Object.assign(b, { mode: 'stroll', t: 0, up: 1, y, vy: 0, hop: -1, sits: 0, start: -1, look: 0 }); const n = t.nest!, all: string[] = []; for (let k = 0; k < 5 && !all.includes('lulled'); k++) { const d = Math.sign(n.om) || 1; all.push(...t.step(DT, { x: n.at.x - d * 30, y: n.at.y + 60, vx: d * 285, vy: 0, grounded: false, steer: 0 }).out.map((e) => e.what), ...run(t, 1)); } assert.ok(all.includes('lulled'), all.join(' '));
 });
 
-test('ONLY THE NEST GETS THE HARPY: before anybody has touched anything it swings once by itself, and her head goes with it; tired she sits, yawns and looks at it, each time longer; the third time it is enough: so she is always had, and by what she looks at', () => {
+test('ONLY THE NEST GETS THE HARPY: before anybody has touched anything it swings once by itself, and her head goes with it; tired she sits, yawns and looks at it, each time longer; and nothing else happening it swings on till she is over: so she is always had, and by what she looks at', () => {
   for (const easy of [false, true]) for (const x of [60, 220, 440, 500]) for (const up of [1, 2]) {
     const t = new NightTree(TREES.crown, easy), b = t.beasts[2], r = t.r, row = r.boughs.find((k) => k.up === up && x > k.x0 + 10 && x < k.x1 - 10); if (!row) continue;
     t.beasts.slice(0, 2).forEach((q, i) => { const h = t.hollows[i]; Object.assign(q, { mode: 'bed', hollow: i, x: h.x, y: h.y, up: -1 }); h.full = i; }); Object.assign(b, { mode: 'stroll', up, x: r.x + x, y: r.floor - up * TREE.storey, d: 1 });
     let shown = -1, end = -1, over = 0; const looks: number[] = []; let look = 0, s = 0;
-    for (; s < 120 && end < 0; s += DT) { const o = t.step(DT, FAR).out; if (b.look > look) look = b.look; else if (look && b.look <= 0) { looks.push(look); look = 0; } if (shown < 0 && b.look > 0.5) shown = s; if (o.some((e) => e.what === 'lulled')) end = s; else if (o.some((e) => e.what === 'over')) over++; if (s < 11) assert.ok(b.mode === 'stroll' || b.mode === 'home', 'the first look alone does not do it'); }
-    assert.ok(shown >= 0 && shown < 9, `${x} ${up}: first look ${shown}`); assert.ok(end > 11 && end < 75, `${x} ${up} ${easy}: asleep after ${end}`); assert.equal(over, 0); assert.equal(t.nest!.shoves, 0);
+    for (; s < 120 && end < 0; s += DT) { const o = t.step(DT, FAR).out; if (b.look > look) look = b.look; else if (look && b.look <= 0) { looks.push(look); look = 0; } if (shown < 0 && b.look > 0.5) shown = s; if (o.some((e) => e.what === 'lulled')) end = s; else if (o.some((e) => e.what === 'over')) over++; if (s < TREE.alone1 - 0.1) assert.ok(b.mode === 'stroll' || b.mode === 'home', 'the first look alone does not do it'); }
+    // (at the latest: she may be on the ground just then, and on her way up again)
+    assert.ok(shown >= 0 && shown < 9, `${x} ${up}: first look ${shown}`); assert.ok(end > TREE.alone1 && end < TREE.alone1 + 16, `${x} ${up} ${easy}: asleep after ${end}`); assert.equal(over, 0); assert.equal(t.nest!.shoves, 0);
   }
 });
 

@@ -77,7 +77,7 @@ export const TREE = {
    *  under her: 2 minutes and more without one over) */
   dull: { normal: 5, easy: 4 } as Two,
   /** and for so long (s): she who has been up the longest yawns, and tips over by herself; not one with no open bed from there down: she is on her way up. (He stood on their own bough, where nobody can come over him) */
-  nods: { normal: 9, easy: 6 } as Two,
+  nods: { normal: 9, easy: 6 } as Two, /** she sits first, yawns, z's over her: so long (s) */ naps: 2, /** the nest's harpy, last of all: so long, on both settings, that he has tried the nest or her (s) */ alone1: 12,
   /** it is late: each time she has been over, or has sat down so, she lies, or sits, so much longer the next time (s), and never more than so much: whatever he misses, the next try is easier */
   late: 1, latest: 7,
   /** in a tree of light sleepers: over, or sat down so, this often in one night, it is so sleepy that it goes home of itself, and a bump only makes it hop (the lead: he may not be at it for ever) */
@@ -277,10 +277,12 @@ export class NightTree {
     // two who meet turn round
     for (const [i, a] of this.beasts.entries()) for (const b of this.beasts.slice(i + 1)) if (a.mode === 'stroll' && b.mode === 'stroll' && a.up === b.up && this.down(a) && this.down(b)) { const d = b.x - a.x; if (a.twin !== this.beasts.indexOf(b) && Math.abs(d) < 66 && a.d === Math.sign(d) && b.d === -a.d) { a.d = -a.d as -1 | 1; b.d = -b.d as -1 | 1; } }
     this.his(dt, him, out, hold);
-    this.dull = this.calm >= 0 || this.beasts.some((b) => b.mode === 'over') || !this.beasts.some((b) => b.mode === 'stroll') ? 0 : this.dull + dt;
+    this.dull = this.calm >= 0 || this.beasts.some((b) => b.mode === 'over') ? 0 : this.beasts.some((b) => b.mode === 'stroll') ? this.dull + dt : this.dull; // (one on her way through the tree by its doors: it waits, and does not begin again)
     if (this.dull >= TREE.nods[this.set] && !this.beasts.some((b) => b.nods && b.mode === 'stroll')) {
-      const b = this.beasts.filter((q) => q.mode === 'stroll' && q.up > 0 && q.hop < 0 && !q.climb && !this.gives(q) && !this.closed(q.up) && !(q.wings && this.nest)).sort((p, q) => q.awake - p.awake)[0];
-      if (b) Object.assign(b, { nods: true, sits: 1, yawn: 0 });
+      const b = this.beasts.filter((q) => q.mode === 'stroll' && q.up > 0 && q.hop < 0 && !q.climb && !this.gives(q) && !this.closed(q.up) && !(q.wings && this.nest && this.dull < TREE.alone1)).sort((p, q) => q.awake - p.awake)[0];
+      if (b) Object.assign(b, { nods: true, sits: TREE.naps, yawn: 0 });
+      // (the nest's harpy too, but it is the nest that has her: it swings on, and she looks at it as she sits. She alone was still up at the end of every long chase)
+      if (b?.wings && this.nest) { this.nest.nods(NEST.sways.length); b.look = Math.max(b.look, NEST.lulls[this.set] - TREE.naps); }
     }
     if (out.some((e) => e.what === 'full')) this.knows = true;
     if (him.grounded) this.spot = { x: him.x, y: him.y };
@@ -297,7 +299,7 @@ export class NightTree {
   }
   /** she has wings: up she goes, and down again; and her nest answers */
   private flutter(b: Beast, i: number, out: TreeEvent[]) { Object.assign(b, { vy: -430, up: -1, start: 0, hop: -1, sat: -0.7, look: this.nest ? b.look : 0 }); out.push({ what: 'flutter', who: i, x: b.x, y: b.y }); b.flown++;
-    if (this.nest) { this.nest.stir(); b.d = this.nest.x < b.x ? -1 : 1; if (this.nest.gets) b.look = Math.max(b.look, NEST.lulls[this.set] - NEST.soon); } else if (b.flown >= TREE.enough && !this.gives(b)) Object.assign(b, { nods: true, sits: 1, yawn: -1 }); }
+    if (this.nest) { this.nest.stir(); b.d = this.nest.x < b.x ? -1 : 1; if (this.nest.gets) b.look = Math.max(b.look, NEST.lulls[this.set] - NEST.soon); } else if (b.flown >= TREE.enough && !this.gives(b)) Object.assign(b, { nods: true, sits: TREE.naps, yawn: -1 }); }
   /** which end of her bough is an open one: -1 left, 1 right, 0: neither */
   private openEnd(b: Pick<Beast, 'x' | 'up'>): -1 | 0 | 1 { const k = this.r.boughs[this.bough(b)]; return !k ? 0 : k.x0 > 0 ? -1 : k.x1 < this.r.w ? 1 : 0; }
   /** so far in from its open end nobody rests (px): on a short bough less, or she would roll into bed by herself */
@@ -448,7 +450,7 @@ export class NightTree {
         }
       }
       if (b.t <= 0 && b.up >= 0) { Object.assign(b, { mode: 'stroll', vx: 0, again: 0, hits: 0, d: d < 0 ? -1 : 1, times: b.times + 1, hop: -1, sat: 0 }); out.push({ what: 'up', who: i }); }
-    } else if (b.up >= 0 && b.sits > 0) { b.sits -= dt; if (b.nods && b.sits <= 0) { const up = b.up; this.tip(b, i, out); Object.assign(b, { up, vy: 0, dozes: true }); } }
+    } else if (b.up >= 0 && b.sits > 0) { b.sits -= dt; if (b.nods && b.sits <= 0 && b.wings && this.nest) b.nods = false; else if (b.nods && b.sits <= 0) { const up = b.up; this.tip(b, i, out); Object.assign(b, { up, vy: 0, dozes: true }); } }
     else if (b.up >= 0 && b.yawn < 0 && b.again < 0) {
       const home = b.hop < 0 && this.gives(b) ? this.homeward(b) : null;
       if (home) { b.d = home.d; if (home.up && end === b.d && past > -rim - 4) { this.run(b, end, i, out); return; } }

@@ -76,6 +76,8 @@ function beast(c: C, b: Beast, t: number, set: 'normal' | 'easy', hat?: readonly
   else { c.scale(b.d, 1); if (b.again >= 0) c.translate(Math.sin(b.again * 60) * 3, 0); }
   // (and sits there, getting her breath)
   if (seen) c.scale(1 + 0.05 * seen, 1 - 0.14 * seen);
+  // (so sleepy that she will be over in a moment: z's, to be seen from the other end of the tree)
+  if (b.nods && b.up >= 0) { c.save(); c.scale(b.d, 1); for (const k of [0, 0.5]) zed(c, 18 * b.d, -78, 11, (t * 0.6 + k) % 1); c.restore(); }
   if (b.sits > 0 && b.up >= 0) c.scale(1 + Math.sin(t * 11) * 0.03, 0.86 + Math.sin(t * 11) * 0.05);
   if (b.kind === 'harpy') {
     const air = b.hop >= 0 || b.up < 0, w = air ? Math.sin(t * 24) * 20 : 0;
