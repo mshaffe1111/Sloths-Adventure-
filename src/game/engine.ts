@@ -299,7 +299,7 @@ import { releaseDecorPics } from './envKit.ts';
 import { trunkHides } from './greatTreeArt.ts'; // ENG-W5G
 import { setBackdropHidden, type Hidden } from './backdropOpen.ts';
 import { backdropBox } from './backdrop.ts';
-import { bushHeight, drawBranchArt, drawBushArt, drawEarthWall, earthWallCovers, setGroundSeen, setLianaTops, drawCurtainArt, drawHollowArt, drawProtoScene, hidesFloors, drawSeedArt, groundCoverTop, hasKit, releaseGroundChunks, paintedKitEnabled, setDecoTrunks, setDepthView, setGroundPaint, setGroundSlopes, setKitWorld, setOpenWaterBanks, setRockLooks, setGroundLook, setBoughJoins, paintedPlatforms, protoArtReady, type ProtoSceneState , setGroundStacks, riverLid, riverUnderside, drawKitColumn, setClimbFeet, stackViewFloor } from './protoArt.ts';
+import { bushHeight, groundGoes, drawBranchArt, drawBushArt, drawEarthWall, earthWallCovers, setGroundSeen, setLianaTops, drawCurtainArt, drawHollowArt, drawProtoScene, hidesFloors, drawSeedArt, groundCoverTop, hasKit, releaseGroundChunks, paintedKitEnabled, setDecoTrunks, setDepthView, setGroundPaint, setGroundSlopes, setKitWorld, setOpenWaterBanks, setRockLooks, setGroundLook, setBoughJoins, paintedPlatforms, protoArtReady, type ProtoSceneState , setGroundStacks, riverLid, riverUnderside, drawKitColumn, setClimbFeet, stackViewFloor } from './protoArt.ts';
 import { dressFeet } from './columnDress.ts';
 import { drawPorchPosts, porchPosts, type PorchPost } from './porchPosts.ts';
 import { drawFx, fxFrame, PARTICLE_TINTS } from './bossFx.ts';
@@ -11684,6 +11684,7 @@ export class GameEngine {
       },
       score: (n) => (this.runScore += n),
       shake: (n) => (this.camera.trauma = Math.min(1, this.camera.trauma + n)),
+      floorGoes: groundGoes,
       dropFloor: (ids) => {
         const gone = (pl: Platform) => !ids.includes(pl.id);
         this.platforms = this.platforms.filter(gone);

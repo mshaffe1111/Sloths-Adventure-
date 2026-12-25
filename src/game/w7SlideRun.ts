@@ -18,6 +18,8 @@ export interface SlideHost {
   shake(n: number): void;
   /** the crumble: these platforms are gone */
   dropFloor(ids: number[]): void;
+  /** ... and that it will, a second ahead: the ground without it is painted meanwhile (protoArt.ts groundGoes) */
+  floorGoes?(ids: number[]): void;
   /** out of the chute: put him side-on at this spot, moving right */
   comeOut(x: number, y: number): void;
 }
@@ -88,6 +90,7 @@ export class SlideRun {
       if (p.x + 40 >= this.st.crumbleX && p.x < at.x1 && Math.abs(p.y - at.y) < 500) {
         this.phase = 'crack';
         this.t = 0;
+        this.host.floorGoes?.(this.st.crumbleIds);
         this.line('Uh oh. This floor...', 1.6);
         this.host.shake(0.5);
         // the rumble and the crack (SOUNDS in the README: classic effects, for the sound helper to tune)
