@@ -180,8 +180,8 @@ test('round two: every page she reads is on her as she hangs there: whoever lets
   const m = new Monarch(TWO_ROW, false), him = { x: TWO_ROW.start, y: TWO_ROW.floor, grounded: true }; m.pages = 1; m.gives = 0; m.spared = true;
   for (let i = 0; i < 30 * 4; i++) m.step(1 / 30, him, false, 1, { on: i > 50, woke: null, hangs: true }); assert.ok(m.mode === 'hangs' && m.gives === 1 && m.out);
 });
-test('round two: he touches her in the dream: she looks at the flower beside him; the second time it is lit, till he sleeps no more', () => {
-  const seen = touchHer(); assert.deepEqual(seen.map((q) => [q.n, q.i, q.lit]), [[1, seen[0].i, true], [1, seen[0].i, false], [2, seen[0].i, true], [2, seen[0].i, true]]); assert.ok(!seen[0].open && seen[3].open);
+test('round two: he touches her in the dream: she looks at the flower where she does not hear; the second time it is lit, till he sleeps no more', () => {
+  const seen = touchHer(); assert.deepEqual(seen.map((q) => [q.n, q.i, q.lit]), [[1, seen[0].i, true], [1, seen[0].i, false], [2, seen[0].i, true], [2, seen[0].i, true]]); assert.ok(!seen[0].open && seen[3].open && seen[0].quiet);
   const m = new Monarch(TWO_ROW, false), q = TWO_ROW.perches[1], him = { x: q.x - 150, y: TWO_ROW.floor, grounded: true }; for (let i = 0; i < 120; i++) m.step(1 / 30, i < 90 ? { ...him, x: 290 } : him, false, 1, { on: true, woke: null, hangs: true }); m.calm = 2.4; m.stir = 0; let quiet = 0; while (!m.stir) { m.step(1 / 30, him, true, 1, { on: true, woke: null, hangs: false }); quiet += 1 / 30; } assert.ok(quiet > 2.3 && quiet < 2.6, `${quiet}`);
 });
 test('round two: which flower? The near one is sooner, and she stirs; the far one is behind her back, longer, and she hears nothing', () => {

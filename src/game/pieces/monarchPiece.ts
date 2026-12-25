@@ -84,7 +84,7 @@ export class MonarchPiece implements StagePiece {
     else if (p.vy < -250 && this.vy > p.vy + 150) this.hop = { x: p.x, dir: Math.abs(p.vx) < 40 ? 0 : Math.sign(p.vx) };
     this.vy = p.grounded ? 0 : p.vy;
   }
-  /** ROUND TWO: he touches her in the dream, and gets nothing: she turns her ears to him, holds the page tight and looks at the flower beside her; from the second time on that flower opens and is lit, till he hangs in it.
+  /** ROUND TWO: he touches her in the dream, and gets nothing: she turns her ears to him, holds the page tight and looks at the flower where she does not hear; from the second time on that flower opens and is lit, till he hangs in it.
    *  `t`: since the last touch (s); `n`: how often; `i`: the flower */
   private touch = { t: 9, n: 0, i: -1, on: false }; private taught = 0;
   private touches(dt: number, p: PlayerState) {
@@ -92,7 +92,7 @@ export class MonarchPiece implements StagePiece {
     if (D.world !== 'dream') { T.n = 0; T.on = false; T.t = 9; return; }
     if (m.mode !== 'hangs' || D.hangs) return;
     const dx = Math.abs(p.x - m.x), dy = Math.abs(p.y - 45 - (m.y + 66)); if (dx > 125 || dy > 145) T.on = false;
-    if (dx < 90 && dy < 118 && !T.on && !m.looks) { T.on = true; T.n++; T.t = 0; if (++this.taught < 4) m.calm = 2.4; /* (while she tells him she does not stir; not for ever, or touching her were the way) */ const k = m.row.perches.indexOf(m.perch!) * m.row.flowers!, F = D.row.blooms; T.i = Math.abs(F[k].x - p.x) < Math.abs(F[k + 1].x - p.x) ? k : k + 1; sound.playRoadStep(T.n > 1 ? 7 : 0); }
+    if (dx < 90 && dy < 118 && !T.on && !m.looks) { T.on = true; T.n++; T.t = 0; if (++this.taught < 4) m.calm = 2.4; /* (while she tells him she does not stir; not for ever, or touching her were the way) */ T.i = m.row.perches.indexOf(m.perch!) * m.row.flowers! + (m.ear > 0 ? 0 : 1); /* (the quiet one, behind her ears: READ-2 was sent to the one she hears) */ sound.playRoadStep(T.n > 1 ? 7 : 0); }
   }
   /** the flower she looks at, and how lit (0 to 1) */
   private get shown() { const T = this.touch, D = this.dreams; if (!D || !this.off || T.i < 0 || this.m.mode !== 'hangs') return null; const a = T.n > 1 ? 1 : T.t < 2.2 ? 1 - Math.max(0, T.t - 1.6) / 0.6 : 0; return a > 0 && T.n ? { ...D.row.blooms[T.i], a, open: T.n > 1 } : null; }
@@ -345,7 +345,8 @@ export class MonarchPiece implements StagePiece {
     else if (this.swing >= 1) this.bird(c, p.x, p.y + 8, this.side, host);
     else if (this.taking >= 1) this.bird(c, p.x - p.facing * 3, p.y - 82, p.facing as 1 | -1, host);
     for (const s of this.sheets) this.sheet(c, s.x, s.y, 0.2 * Math.sin(t * 3 + s.p));
-    if (this.word && this.dream < 0.5) this.bubble(c, this.word.text, p.x, p.y - 92 - 66 * Math.max(1, Math.min(1.8, (0.88 * v.w) / (c.canvas?.clientWidth || v.w))), C.word, v, true); // (over the tips of the feathers)
+    if (this.word && this.dream < 0.5 && this.held !== null) this.bubble(c, this.word.text, p.x, p.y + 76, C.word, v); // (he hangs: Dot is under him, and so are her words)
+    else if (this.word && this.dream < 0.5) this.bubble(c, this.word.text, p.x, p.y - 92 - 66 * Math.max(1, Math.min(1.8, (0.88 * v.w) / (c.canvas?.clientWidth || v.w))), C.word, v, true); // (over the tips of the feathers)
     // (he drops off: the note goes up over the bough, out of his way)
     if (this.page) { const u = m.mode === 'reads' || m.mode === 'won' ? 0 : Math.min(1, (1.6 - this.page.left) / 0.25), e = u * u * (3 - 2 * u); this.bubble(c, pageAt(this.row.from, this.page.i, m.easy), this.page.x, this.page.y + 214 - 290 * e, C.page, v); }
     if (shut > 0) { c.globalAlpha = Math.min(1, shut); c.fillStyle = `rgb(${C.dark})`; c.fillRect(v.x - 40, v.y - 40, v.w + 80, v.h + 80); c.globalAlpha = 1; }
@@ -498,7 +499,7 @@ export class MonarchPiece implements StagePiece {
     const s = Math.max(19, (17 * v.w) / (c.canvas?.clientWidth || v.w)), L = s * 1.26;
     c.font = `700 ${s.toFixed(1)}px 'Outfit', sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle';
     const most = Math.min(v.w - 60, 15.3 * s), lines = ['']; for (const w of text.split(' ')) { const l = `${lines.at(-1)} ${w}`.trim(); if (c.measureText(l).width > most) lines.push(w); else lines[lines.length - 1] = l; }
-    const w = Math.max(...lines.map((l) => c.measureText(l).width)) / 2 + 14, h = lines.length * L + 14; if (foot) y -= h / 2; const X = Math.max(v.x + w + 8, Math.min(v.x + v.w - w - 8, x));
+    const w = Math.max(...lines.map((l) => c.measureText(l).width)) / 2 + 14, h = lines.length * L + 14; if (foot) y -= h / 2; const px = v.w / (c.canvas?.clientWidth || v.w); y = Math.max(y, v.y + h / 2 + 8 * px); const high = y - h / 2 < v.y + 74 * px, /* (as high as the page windows and the menu, it stands clear of them) */ X = Math.max(v.x + w + (high ? 66 * px : 8), Math.min(v.x + v.w - w - (high ? 140 * px : 8), x));
     c.fillStyle = fill; c.strokeStyle = C.ink; c.lineWidth = 2.5; c.beginPath(); c.roundRect(X - w, y - h / 2, 2 * w, h, 12); c.fill(); c.stroke();
     c.fillStyle = C.ink; lines.forEach((l, i) => c.fillText(l, X, y - h / 2 + 7 + L * (i + 0.5)));
   }
