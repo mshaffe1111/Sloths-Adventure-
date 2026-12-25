@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import './headlessDom.ts';
 import { moments, onward, type MonkeyRow } from './troop.ts';
 import { smallRun, smallStep, SMALLEST } from './smallest.ts';
+import { TugRun } from './tug.ts';
 import { TROOP_TOY, troopLevelLayout, troopPartLayout } from './direct/troopHarness.ts';
 import { chairToy } from './direct/chairsToy.ts';
 import type { TroopPiece } from './pieces/troopPiece.ts';
@@ -20,7 +21,7 @@ test('from every pair of hands in the level somebody he may go to can be reached
 });
 
 test('the last climb: a plain throw goes to the other troop every time, and only a leaned one over them', () => {
-  const over = awake.map((m, i) => i).filter((i) => i > 36 && awake[i + 1]?.back && awake[i].to?.[0] === 2);
+  const over = awake.map((m, i) => i).filter((i) => i > 36 && awake[i + 1]?.back && !awake[i + 1].tugs && awake[i].to?.[0] === 2);
   assert.equal(over.length, 2);
   for (const i of over) { const on = moments(awake, i, 0).filter(([, a]) => a < 0.6).map(([w]) => w); assert.deepEqual([...new Set(on)], [i + 1], `monkey ${i + 1} plain`); assert.ok(moments(awake, i, 1).some(([w, a, b]) => w === i + 2 && b - a > 0.25), `monkey ${i + 1} leaned`); }
 });
@@ -43,6 +44,12 @@ test('lost over the dark: a heart the first time at a bough, none the second, an
   for (let f = 0; f < 30; f++) r.frame({});
   for (let n = 1; n <= 2; n++) { Object.assign(r.p, { x: h.x1 + 200, y: h.y + 340, vx: 0, vy: 300, grounded: false }); for (let f = 0; f < 50; f++) r.frame({}); hearts.push(r.p.hp); assert.equal(t.log.filter((l) => l.what === 'set').length, n); assert.ok(Math.abs(r.p.y - h.y) < 6 && Math.abs(r.p.x - h.at) < 40, `at ${r.p.x}, ${r.p.y}`); }
   assert.deepEqual(hearts, [full - 1, full - 1]);
+});
+
+test('both have him: a slow thumb wins it as well as a quick one, and one that flicks at nobody helps the other', () => {
+  const play = (react: number) => { const g = new TugRun({ x: 0, y: 0 }, 1, 4); let due = -1, was = false, t = 0; for (; t < 30 && !g.won; t += 1 / 30) { if (g.asks && !was && due < 0) due = t + react; was = g.asks; const flick = due >= 0 && t >= due; if (flick) due = -1; g.step(1 / 30, flick); } return g.won ? t : Infinity; };
+  assert.ok(play(0.25) < 7, `quick: ${play(0.25)}`); assert.ok(play(0.6) < 12, `slow: ${play(0.6)}`); assert.ok(play(0.7) < 16, `very slow: ${play(0.7)}`);
+  const g = new TugRun({ x: 0, y: 0 }, 1, 4); g.heaves = 2; g.phase = -2; assert.equal(g.step(1 / 30, true), 'lost'); assert.equal(g.heaves, 1);
 });
 
 test('the find: the pale one lifts only who comes to her a second time, thrown high and late; on to its bough, over solid ground', () => {

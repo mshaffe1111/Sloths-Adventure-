@@ -56,6 +56,6 @@ while (Date.now() - wall0 < secs * 1000) {
 }
 s = await S();
 const c = (l, w) => l.filter((q) => q.what === w).length;
-console.log(`${way} ${shape} react ${blind ? 'BLIND' : react}: ${s.done ? 'OUT' : `NOT OUT (at ${s.x}, ${s.y})`} after ${(s.t - g0).toFixed(1)} s; throws ${c(s.log, 'throw')}, catches ${c(s.log, 'catch')}, thrown back ${c(s.log, 'back')}, fell ${c(s.log, 'down') + c(s.log, 'miss')}; babies ${c(s.blog, 'caught')} caught, ${c(s.blog, 'bonk')} on shut eyes, ${c(s.blog, 'dropped')} dropped; longest in one pair of hands ${(idleMost / 1000).toFixed(1)} s; wall ${((Date.now() - wall0) / 1000).toFixed(0)} s`);
+console.log(`${way} ${shape} react ${blind ? 'BLIND' : react}: ${s.done ? 'OUT' : `NOT OUT (at ${s.x}, ${s.y})`} after ${(s.t - g0).toFixed(1)} s; throws ${c(s.log, 'throw')}, catches ${c(s.log, 'catch')}, thrown back ${c(s.log, 'back')}, came down on a bough ${c(s.log, 'down')}, lost over the dark ${c(s.log, 'set')}; babies ${c(s.blog, 'caught')} caught, ${c(s.blog, 'bonk')} on shut eyes, ${c(s.blog, 'dropped')} dropped; longest in one pair of hands ${(idleMost / 1000).toFixed(1)} s; wall ${((Date.now() - wall0) / 1000).toFixed(0)} s`);
 fs.writeFileSync(path.join(out, `${shape}-log.txt`), [...s.log, ...s.blog].sort((a, b) => a.t - b.t).map((l) => `${(l.t - g0).toFixed(1)} ${l.what} ${l.who + 1}`).join('\n')); if (errors.length) console.log('ERRORS', errors.join(' || '));
 await b.close();
