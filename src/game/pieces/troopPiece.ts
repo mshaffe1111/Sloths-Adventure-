@@ -11,7 +11,7 @@ import { CHAIN, beatOf } from '../chain.ts';
 import { FreshThumb } from '../freshThumb.ts';
 import { put } from '../handsArt.ts';
 import { ChainRun, drawLink } from './chainRun.ts';
-import { LINGERS, TEACH, TROOP, caughtBy, eyesOpen, flown, onward, flyStep, leanIn, openFor, handsAt, hangAt, throwAt, wayAt, whirlAt, type Fly, type MonkeyRow, type TroopRow } from '../troop.ts';
+import { LINGERS, TEACH, TROOP, catchNote, caughtBy, eyesOpen, flown, onward, flyStep, leanIn, openFor, handsAt, hangAt, throwAt, wayAt, whirlAt, type Fly, type MonkeyRow, type TroopRow } from '../troop.ts';
 
 /** what happened, for the toy's page and the tests */
 export interface TroopLog { t: number; what: 'joins' | 'pale' | 'catch' | 'throw' | 'miss' | 'down' | 'asks' | 'back' | 'set'; who: number }
@@ -69,6 +69,9 @@ export class TroopPiece implements StagePiece {
   private goesRound = false;
   /** the first of the climb he is on */
   private begun = -1;
+  /** how far up the tune of this climb he is (troop.ts catchNote), and who had him last */
+  private rung = 0;
+  private last = -1;
   /** the last bough he stood on */
   private home: NonNullable<TroopRow['rests']>[number] | undefined;
   private easy = false;
@@ -118,7 +121,9 @@ export class TroopPiece implements StagePiece {
     if (m.first) this.begun = i;
     // (what he has missed counts for the whole of this climb, and is forgotten at the next)
     if (i > this.best) { this.best = i; if (m.first) this.falls = 0; }
-    this.say('catch', i); sound.playVineGrab();
+    // (her hands have him: the next note up; back at one he had, a step down; and the pale one laughs)
+    this.rung = m.first ? 0 : Math.max(0, this.rung + (i > this.last ? 1 : -1)); this.last = i;
+    this.say('catch', i); if (m.back) sound.playKnock(); else sound.playRoadStep(catchNote(this.rung));
   }
 
   step(dt: number, host: PieceHost) {
@@ -231,6 +236,7 @@ export class TroopPiece implements StagePiece {
     this.off.x *= k; this.off.y *= k;
     const heard = this.cue;
     const got = c.step(dt, flick && !full, t);
+    if (got === 'on') sound.playRoadStep(catchNote(++this.rung)); else if (got) { this.rung = Math.max(0, this.rung - 1); sound.playKnock(); }
     if (got) this.log.push({ t, what: got === 'on' ? 'joins' : 'pale', who: got === 'on' ? c.on : c.on + 1 });
     // (over to where they will come down, and back, while the last one is still climbing on)
     if (c.row.all && c.on === c.row.joins.length && this.sees < 0) this.sees = 0; else if (this.sees >= 0) this.sees += dt;
