@@ -311,3 +311,10 @@ The counting hand had to learn one thing: z's over her, he goes under her and kn
 Real touches: Normal upright 103 s, Easy sideways 104 s (yesterday 143 and, on Normal, 110). READ-2 needed 2:25 cold.
 Tests beside the level: 113, 0 fail; three new; two say something else than before, by order (she answers at once; she reels before she runs). Types clean, generality PASS.
 Not done yet: the full suite (running), the frame time beside 4-3. Not in the lead's five and left alone: sideways in the first room the double hop from the top bough leaves the picture for 0.7 s; his own door hardly glows; the log reads as a flashlight.
+
+## 12:06 PM, 12-25: the three small ones (toy 26c7b65b9ca52cf06039c4b0ba968c4c8f8e9be2)
+Picture: three-small.jpg, from the built page.
+- **The log is a log:** both ends sawn, with their rings, rough bark, a stub, hung in two lianas; split, its halves show sawn ends too.
+- **His own door is as gold as theirs** when it is his turn (in every tree; it was a dark olive).
+- **He never leaves the picture.** One hop from the top bough already took his hair out of it, a double hop all of him. The two trees of two storeys now show 280 px over the top bough, his highest double hop with his head (277 on Easy). He is drawn smaller for it sideways: 57 px high on a phone 390 high, as in the middle tree; it was 73. Upright nothing changes. The middle tree has three storeys and no room for that on a small phone: there his head goes into the leaves and he rises no higher than by one hop (at most 32 px of him, his hair, are out).
+Counted again: 384 games, none over; longest 201 and 178 s. Beside the level 65 tests, 0 fail, one new. The full suite runs on this hash (the run on 3411d3bd8 was stopped at 1,011 passed, 0 failed).
