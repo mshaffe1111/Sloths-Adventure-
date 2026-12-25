@@ -56,15 +56,37 @@ very moment it is in, so no pad is seen to jump.
   over (planted); the first two tries as laid; Easy untouched.
 - No level, no picture and no physics is touched.
 
+## What Dot says there (the lead's line)
+
+After the second fall at one spot Dot said "That spot again. Slow down and look first." Slowing down is what drowns him here. At a pond whose pads
+breathe she now says **"Don't stop on the pads. Keep hopping!"** after his second life lost in it, wherever in it he fell; her general line stays
+everywhere else. The help for moving platforms, "Flick up when it swings close.", is quiet at these ponds and still speaks at a platform that swings.
+
+On the page the line first never showed: the warning "This river's deep. Don't touch the water!" stays up three times its reading time while nobody
+taps it, and help waits behind it. So the line is due at once, as the 1-1 help ladder's lines are, and that warning gives way to it. Now it is up as
+he is back from his second fall: 4 plays of 4, upright and sideways (`dots-line.jpg`; the 13 lives there are my hand's, so that he can go on falling).
+On Easy a fall costs no life there, and she says nothing new.
+
+## The bots on 2-2, without and with the cure
+
+| | runs | lives lost | most in one run | passed |
+|---|---|---|---|---|
+| child, Normal | 40 | 107 -> 100 | 10 -> 6 | all |
+| kid, Normal | 15 | 13 -> 13 | 2 -> 2 | all |
+| middle, Normal | 15 | 29 -> 29 | 5 -> 5 | all |
+| child, kid, middle, Easy | 5 each | the same | the same | all |
+
 ## Tests
 
-The full suite is still running on this base with the patch (2,446 green, none red at 2:33 PM).
+**This patch needs waitRise's new proof** (`../wait-rise/1-the-proof-by-what-it-does.patch`) before it or with it: the old seven-seed test is red with
+the cure (seed 4 loses 4 lives with the skill and 4 without), which is luck again. Both patches together on the base:
 
-## For Matt's words: Dot says the wrong thing here
-
-After the second fall at one spot Dot says "That spot again. Slow down and look first." Here slowing down is what drowns him. It is a general line
-from the guide, and I have not touched it. A line for these ponds would be the opposite: keep hopping.
+- padRide 27 of 27, castBots 30 of 30, tsc clean, chunkcheck, generalitycheck and knowncheck green.
+- breathHelp.test.ts 7 of 7. Each rule has its planted case, which goes red.
+- tierBots 9 of 9 (the recorded 1-1 runs) and artcheck, with the cure and the line, before the warning gave way to it (that touches only Dot's queue).
+- The full suite, first half (612 of 1,305 files), with the cure and before Dot's line: green but for one test marked TODO before (R-165.312).
+- The 161 files that read Dot's lines or the ponds, and then the second half: running.
 
 ## Not checked
 
-No child has played this. Only layouts 1 and 6 of the first pond were played as laid; the later ponds and the cure on layout 1.
+No child has played this. drawcheck, clipcheck and paintcheck were not run: nothing here draws anything new but the words on Dot's card. Only layouts 1 and 6 of the first pond were played as laid; the later ponds and the cure on layout 1.
