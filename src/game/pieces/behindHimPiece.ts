@@ -5,10 +5,16 @@
 import { sound } from '../audio.ts';
 import { Behind, BEHIND, type BehindRow } from '../behindHim.ts';
 import { glowCopies, glowScaleNow, pickGlow } from '../glow.ts';
+import { heroStill } from '../heroSprite.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import type { Platform } from '../types.ts';
 
-const C = { stone: '#8b8b98', dark: '#2a2a31', edge: '#c3c3cf', thread: '#e9e4d6', iron: '#17171c', cold: '#4b4b56', warm: '#ffcf7a', hot: '#fff6dc', fur: '#b0743c', paw: '#e8c79a' };
+const C = { stone: '#8b8b98', dark: '#2a2a31', edge: '#c3c3cf', thread: '#e9e4d6', iron: '#17171c', cold: '#4b4b56', warm: '#ffcf7a', hot: '#fff6dc' };
+/**
+ * HE HOLDS ON, in his own sheet's pose (climb_6: one foot braced, both paws before him, the one over the other). Where the middle between his paws is in it, from his feet, facing right, and how
+ * far each is from there: the ring is as big as that, and hangs that high, so that one closes over the top of it and one round its foot.
+ */
+const GRIP = { pose: 'climb_6', x: 26, up: 80, r: 11 } as const;
 interface Bit { x: number; y: number; vx: number; vy: number; t: number }
 
 /** the ring he holds, or the last */
@@ -93,6 +99,24 @@ export class BehindHimPiece implements StagePiece {
       q.height = Math.max(1, (g.floor - g.top) * (1 - this.up[k]));
     });
   }
+  /** the ring he has in his paws now, or null: and where he stands to it, drawn (a step from where he is at the most: he pushes on the stone it hangs on) */
+  get grips(): { x: number; y: number; stands: number; side: 1 | -1 } | null {
+    const it = this.it;
+    if (!(it.stays ? it.stood < BEHIND.turns : it.held)) return null;
+    const l = R0(this.row.rings, it.ring), x = l.x + l.side * 30;
+    return { x, y: l.floor - GRIP.up, stands: x - l.side * GRIP.x, side: l.side };
+  }
+  /** it pulls at him, and he and the ring with it */
+  private tug(host: PieceHost) { return this.it.stays ? 0 : Math.sin(host.t * 16) * 1.2; }
+  drawHero(ctx: CanvasRenderingContext2D, host: PieceHost): boolean {
+    const g = this.grips;
+    if (!g || this.burn > 0) return false;
+    ctx.save();
+    ctx.translate(g.stands + this.tug(host) * 0.6, host.player.y); ctx.scale(g.side, 1);
+    const drew = heroStill(ctx, GRIP.pose);
+    ctx.restore();
+    return drew;
+  }
   /** (it has him; or it stands beside him, and he looks at it) */
   get beside(): { x: number; y: number } | null { return this.it.stays ? this.friend : null; }
   holdsHim() { return this.burn > 0 || (this.it.stays && this.it.stood < BEHIND.opens); }
@@ -101,9 +125,9 @@ export class BehindHimPiece implements StagePiece {
     const p = host.player, t = this.it.stood, F = this.friend, B = BEHIND, to = p.x + F.side * 40;
     if (t < B.opens) { p.vx = 0; p.facing = t < B.turns ? (-F.side as 1 | -1) : F.side; }
     if (t < B.hop) { const u = t / B.hop; F.x = F.from + (to - F.from) * u; F.y = F.high + (p.y - 30 - F.high) * u - Math.sin(Math.PI * u) * 30; return; }
-    // (as he stands: as high as his heart, and it breathes as he does)
+    // (as he stands: as high as his heart, and it breathes as he does; as he walks, at his side and no further behind)
     const k = Math.min(1, dt * 7);
-    F.x += (to - F.x) * k; F.y += (p.y - 30 + Math.sin(host.t * 3.1) * 2.5 - F.y) * (p.grounded ? Math.min(1, dt * 9) : Math.min(1, dt * 5));
+    F.x += (to + p.vx * 0.12 - F.x) * k; F.y += (p.y - 30 + Math.sin(host.t * 3.1) * 2.5 - F.y) * (p.grounded ? Math.min(1, dt * 9) : Math.min(1, dt * 5));
   }
   /** sideways a lamp may hang over the picture while he waits at its gate: then the view holds both */
   private look(host: PieceHost) {
@@ -162,15 +186,16 @@ export class BehindHimPiece implements StagePiece {
       ctx.strokeStyle = mine ? C.thread : C.dark; ctx.lineWidth = 3;
       for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.moveTo(q.x - 11, q.floor - 26 + i * 5); ctx.lineTo(q.x + 11, q.floor - 24 + i * 5); ctx.stroke(); }
     });
-    // the rings: on the stone he pushes against, at his hands
+    // the rings: on the stone he pushes against, where his paws are as he holds on
     for (const [k, l] of (R.rings ?? []).entries()) {
       // (it hangs on its gate, and goes up with it)
       const x = l.x + l.side * 30, mine = it.ring === k || (it.stays && !!l.last), g = R.gates.findIndex((q) => q.floor === l.floor && Math.abs(q.x - x) < 12), up = g < 0 ? 0 : this.up[g];
       if (up > 0.55) continue;
-      const y = l.floor - 42 - (g < 0 ? 0 : up * (R.gates[g].floor - R.gates[g].top));
-      ctx.strokeStyle = C.iron; ctx.lineWidth = 10; ctx.beginPath(); ctx.arc(x, y, 14, 0, 7); ctx.stroke();
-      ctx.strokeStyle = mine ? C.warm : C.stone; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(x, y, 14, 0, 7); ctx.stroke();
-      ctx.fillStyle = C.iron; ctx.fillRect(x - 4, y - 24, 8, 12);
+      const y = l.floor - GRIP.up - (g < 0 ? 0 : up * (R.gates[g].floor - R.gates[g].top));
+      const hx = x + (mine ? this.tug(host) : 0);
+      ctx.fillStyle = C.iron; ctx.fillRect(hx - 4, y - GRIP.r - 14, 8, 14);
+      ctx.strokeStyle = C.iron; ctx.lineWidth = 9; ctx.beginPath(); ctx.arc(hx, y, GRIP.r, 0, 7); ctx.stroke();
+      ctx.strokeStyle = mine ? C.warm : C.stone; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(hx, y, GRIP.r, 0, 7); ctx.stroke();
     }
     R.lanterns.forEach((l, k) => {
       const on = it.lit[k] > 0, a = this.swing[k] * 0.4 * Math.sin(host.t * 9);
@@ -212,16 +237,6 @@ export class BehindHimPiece implements StagePiece {
       const x = p.x + (K.x - p.x) * k * k, y = p.y - 26 + (K.floor - p.y) * k * k;
       this.glow(ctx, x, y, 30, 1);
       return;
-    }
-    // HE HOLDS ON: both paws on the ring
-    if (it.stays ? it.stood < BEHIND.turns : it.held) {
-      const l = R0(this.row.rings, it.ring), x = l.x + l.side * 30, y = l.floor - 42, tug = it.stays ? 0 : Math.sin(host.t * 16) * 1.2;
-      // (from the side of him they reach out, one over the other)
-      for (const [dy, a] of [[-5, -1], [6, 1]] as const) {
-        const hx = x - l.side * 12 * Math.cos(a), hy = y + 13 * Math.sin(a);
-        for (const [c, w] of [[C.iron, 11], [C.fur, 7.5]] as const) { ctx.strokeStyle = c; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(p.x + l.side * 11, p.y - 40 + dy); ctx.lineTo(hx + tug, hy); ctx.stroke(); }
-        ctx.fillStyle = C.iron; ctx.beginPath(); ctx.arc(hx + tug, hy, 6.5, 0, 7); ctx.fill(); ctx.fillStyle = C.paw; ctx.beginPath(); ctx.arc(hx + tug, hy, 4.8, 0, 7); ctx.fill();
-      }
     }
     if (it.stays) { const F = this.friend; this.glow(ctx, F.x, F.y, 40 + 3 * Math.sin(host.t * 3.1), 0.95); ctx.fillStyle = C.hot; ctx.beginPath(); ctx.arc(F.x, F.y, BEHIND.r + 1, 0, 7); ctx.fill(); return; }
     if (!q) return;

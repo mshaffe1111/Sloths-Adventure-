@@ -126,6 +126,29 @@ test('he lets go of the last ring before it has stopped, and it comes on and has
   assert.ok(on.end.won && on.q.it.count.zings === 0);
 });
 
+test('OUT WITH HIM: from the open gate to the door is about a second and a half of walk, and all of it is at his side; he never lets the thumb wait for it', () => {
+  const { r, q, end } = open('last', 'normal'), h = hand98(r.e, behindRoute('last'), 'never', 1);
+  for (let k = 0; k < 600 && !(q.it.stays && q.it.stood >= BEHIND.opens); k++) r.frame(h.pad());
+  let n = 0, far = 0;
+  for (; n < 200 && !end.won && r.e.gameState !== 'victory'; n++) { r.frame({ right: true }); if (n > 6) far = Math.max(far, Math.abs(q.beside!.x - r.p.x)); }
+  assert.ok(n / 30 > 1.3 && n / 30 < 2, `${(n / 30).toFixed(2)} s`);
+  assert.ok(far < 60, `${far.toFixed(0)} px from him`);
+});
+
+test('HE HOLDS A RING in the pose his paws meet it in: drawn within a step of where he stands, never by the way he does not push', () => {
+  for (const way of ['row', 'last'] as const) {
+    const { r, q } = open(way, 'normal'), L = q.row.rings![way === 'row' ? 0 : 1], push = { [L.side < 0 ? 'left' : 'right']: true };
+    const h = way === 'last' ? hand98(r.e, behindRoute('last'), 'never', 1) : null;
+    assert.equal(q.grips, null);
+    for (let k = 0; k < 300 && !q.it.held; k++) { r.frame(h ? h.pad() : push); }
+    for (let k = 0; k < 6; k++) r.frame(push);
+    const g = q.grips!;
+    assert.ok(g, `${way}: he holds it`);
+    assert.ok(Math.abs(g.stands - r.p.x) <= 12, `${way}: drawn at ${g.stands}, he stands at ${r.p.x.toFixed(0)}`);
+    assert.equal(g.side, L.side);
+  }
+});
+
 test('a row that cannot be played is said', () => {
   const row = behindLayout('normal').beats[0].behind!;
   assert.deepEqual(behindFaults(row), []);
