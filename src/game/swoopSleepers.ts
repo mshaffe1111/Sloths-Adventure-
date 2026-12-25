@@ -26,10 +26,18 @@ export function kinOf(q: Lying, all: readonly Lying[], /** where the smallest li
   for (const o of sib) if (o.dip < 0 && Math.abs(o.x - small) < 1) { const k = Object.assign(kin.get(o)!, { bare: true, kid: true }); bareFace = k.face; }
   return kin.get(q)!;
 }
+/** A LITTLE TOO HARD beside him, and he opens one eye: his head comes up, he looks so long, and sinks back (s) */
+export const PEEK = { up: 0.22, stays: 0.75, down: 0.45 } as const;
+/** how far up he is, `since` seconds after it: 0 asleep, 1 looking */
+export function peekAt(since: number): number {
+  if (!(since >= 0)) return 0;
+  const soft = (u: number) => u * u * (3 - 2 * u), on = since - PEEK.up - PEEK.stays;
+  return since < PEEK.up ? soft(since / PEEK.up) : on < 0 ? 1 : on < PEEK.down ? soft(1 - on / PEEK.down) : 0;
+}
 /** feet at (x, y); the rest as drawSleeper's (swoopArt.ts). The whole of him, tail and all, stands over the place he takes: no tail lies over a free bed */
-export function paintSleeper(ctx: CanvasRenderingContext2D, x: number, y: number, t: number, woke: number, shove: number, at: number, peeks: boolean, sat: number, k: Kin): void {
+export function paintSleeper(ctx: CanvasRenderingContext2D, x: number, y: number, t: number, woke: number, shove: number, at: number, /** 0 to 1 (peekAt) */ peeks: number, sat: number, k: Kin): void {
   const awake = woke >= 0, br = awake ? 0 : Math.sin(t * 1.7 + x * 0.05), up = awake ? Math.min(1, woke / 0.12) : 0, push = shove > 0 && shove < 0.3 ? Math.sin((shove / 0.3) * Math.PI) : 0, d = Math.sign(at - x) || 1;
-  const who = k.kid ? 'kid' : 'mum', [sx, sy, w, h] = PARTS[`${who}-${awake ? 'awake' : peeks ? 'peek' : 'asleep'}`], W = w / HI, H = h / HI;
+  const who = k.kid ? 'kid' : 'mum', [sx, sy, w, h] = PARTS[`${who}-${awake ? 'awake' : peeks > 0.4 ? 'peek' : 'asleep'}`], W = w / HI, H = h / HI;
   ctx.save(); ctx.translate(x + d * 16 * push, y + 6); ctx.scale(awake ? d : k.face, 1);
   ctx.save(); ctx.rotate(awake ? 0 : 0.05 + 0.012 * br); ctx.scale(1.04 + 0.018 * br - 0.04 * up + 0.2 * sat, 0.95 - 0.028 * br + 0.09 * up + 0.08 * push - 0.3 * sat);
   ctx.drawImage(pic!, sx, sy, w, h, -W / 2, -H, W, H); ctx.restore();

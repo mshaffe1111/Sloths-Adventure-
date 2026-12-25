@@ -12,6 +12,7 @@ import { AHEAD, shadowAt, shadowWay, wayOver } from './swoopShadow.ts';
 import { SwoopPiece } from './pieces/swoopPiece.ts';
 import { BREATH, Lungs } from './swoopBreath.ts';
 import { inWindow, QUIET } from './swoopQuiet.ts';
+import { peekAt } from './swoopSleepers.ts';
 import type { PieceHost } from './stagePiece.types.ts';
 import { swoopRow, swoopToyLayout } from './direct/swoopHarness.ts';
 import { TouchGestures } from './touchGestures.ts';
@@ -304,6 +305,10 @@ test('a little late is a bump: one of them opens one eye, and he stays', () => {
   const { q } = comeDown(0, 600, 90);
   assert.ok(q.bumps === 1 && !q.woken && !q.lost, `bumps ${q.bumps}, woke ${q.woken}`);
   assert.equal(q.asleep.filter((s) => !Number.isNaN(s.peeks)).length, 1);
+  // (his head comes up slowly, he looks, and sinks back; before and long after there is nothing)
+  const up = Array.from({ length: 60 }, (_, i) => peekAt(i * DT)), most = up.indexOf(1);
+  assert.ok(peekAt(NaN) === 0 && peekAt(-1) === 0 && up[0] === 0 && most > 4 && up[59] === 0);
+  assert.ok(up.every((v, i) => !i || Math.abs(v - up[i - 1]) < 0.3), `it jumps: ${up.map((v) => v.toFixed(1)).join(' ')}`);
 });
 
 test('softly on top of somebody: nobody is frightened, and he slides down into the bed', () => {

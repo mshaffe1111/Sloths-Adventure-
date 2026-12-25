@@ -99,7 +99,7 @@ export function sketchHills(ctx: CanvasRenderingContext2D, T: Treetops, v: View,
   ctx.beginPath(); for (let x = x0; x <= x1; x += 10) { const y = T.at(x) + 3; if (x === x0) ctx.moveTo(x, y); else ctx.lineTo(x, y); } ctx.strokeStyle = SKETCH.rim; ctx.lineWidth = 6; ctx.lineJoin = 'round'; ctx.stroke();
 }
 /** somebody asleep, his feet at (x, y): a ball that breathes. `woke` under 0: asleep; else so long awake (s), eyes on `at`. `shove` over 0: that long since they shoved */
-export function drawSleeper(ctx: CanvasRenderingContext2D, x: number, y: number, t: number, woke: number, shove: number, at: number, /** one eye open */ peeks = false, /** him on his belly, 1 now to 0 gone */ sat = 0, /** his place in the family: in paint; none: the gray one */ kin?: Kin): void {
+export function drawSleeper(ctx: CanvasRenderingContext2D, x: number, y: number, t: number, woke: number, shove: number, at: number, /** one eye open, 0 to 1 (swoopSleepers.ts peekAt) */ peeks = 0, /** him on his belly, 1 now to 0 gone */ sat = 0, /** his place in the family: in paint; none: the gray one */ kin?: Kin): void {
   if (kin && sleepersReady()) return paintSleeper(ctx, x, y, t, woke, shove, at, peeks, sat, kin);
   const awake = woke >= 0, br = awake ? 0 : Math.sin(t * 1.7 + x * 0.05), up = awake ? Math.min(1, woke / 0.12) : 0, push = shove > 0 && shove < 0.3 ? Math.sin((shove / 0.3) * Math.PI) : 0, d = Math.sign(at - x) || 1;
   ctx.save(); ctx.translate(x + d * 16 * push, y + 5); ctx.scale(1 + 0.03 * br - 0.08 * up + 0.2 * sat, 1 - 0.05 * br + 0.24 * up + 0.12 * push - 0.34 * sat);
@@ -108,7 +108,7 @@ export function drawSleeper(ctx: CanvasRenderingContext2D, x: number, y: number,
   for (const s of [-1, 1]) { ctx.beginPath(); ctx.arc(s * 15, -40, 7, 0, 7); ctx.fill(); ctx.stroke(); }
   ctx.fillStyle = '#c3ccd4'; ctx.beginPath(); ctx.ellipse(0, -19, 17, 13, 0, 0, 7); ctx.fill();
   if (awake) for (const s of [-1, 1]) { ctx.fillStyle = '#fff6c9'; ctx.beginPath(); ctx.arc(s * 8, -26, 6.5, 0, 7); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#151b20'; ctx.beginPath(); ctx.arc(s * 8 + d * 2.2, -26, 2.8, 0, 7); ctx.fill(); }
-  else { ctx.lineWidth = 2.4; for (const s of [-1, 1]) { if (peeks && s === d) { ctx.fillStyle = '#fff6c9'; ctx.beginPath(); ctx.arc(s * 8, -26, 5.5, 0, 7); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#151b20'; ctx.beginPath(); ctx.arc(s * 8 + d * 1.6, -25, 2.4, 0, 7); ctx.fill(); continue; } ctx.beginPath(); ctx.arc(s * 8, -27, 4.5, 0.25, Math.PI - 0.25); ctx.stroke(); } }
+  else { ctx.lineWidth = 2.4; for (const s of [-1, 1]) { if (peeks > 0.1 && s === d) { ctx.fillStyle = '#fff6c9'; ctx.beginPath(); ctx.ellipse(s * 8, -26, 5.5, 5.5 * peeks, 0, 0, 7); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#151b20'; ctx.beginPath(); ctx.ellipse(s * 8 + d * 1.6, -25, 2.4, 2.4 * peeks, 0, 0, 7); ctx.fill(); continue; } ctx.beginPath(); ctx.arc(s * 8, -27, 4.5, 0.25, Math.PI - 0.25); ctx.stroke(); } }
   ctx.restore();
 }
 let mist: HTMLCanvasElement | null = null;
