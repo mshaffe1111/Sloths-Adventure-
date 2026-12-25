@@ -296,7 +296,10 @@ export class DreamPiece implements StagePiece {
     if (this.world !== 'dream') return;
     // (led by a fruit it stops, its nose goes up, and it goes there: sooner than after him)
     const led = Math.hypot(p.x - t.x, p.y - t.y) < TAPIR.led;
-    if (this.met && this.eats === null && !this.scent && led) { /* (of two, the one HE is nearer to: a child who runs to a fruit has chosen it. The lead, 12-25) */ const F = this.row.fruits ?? [], far = (f: { x: number; y: number }) => Math.hypot(f.x - p.x, f.y - p.y), his = Math.min(...F.filter((_, k) => !this.gone.has(k)).map(far)), i = F.findIndex((f, k) => !this.gone.has(k) && far(f) <= his + 1 && Math.hypot(f.x - t.x, f.y + 70 - t.y) < (f.smells ?? TAPIR.smells)); if (i >= 0) { this.scent = { i, t: 0 }; sound.playHeadSnore(0, 0.5); this.log.push({ t: host.t, what: 'tapir smells', at: i }); } }
+    // (of two, the one HE is nearer to: a child who runs to a fruit has chosen it (the lead, 12-25). And for its first bites he may still run to the other: it turns, and comes after him)
+    const F = this.row.fruits ?? [], far = (f: { x: number; y: number }) => Math.hypot(f.x - p.x, f.y - p.y), his = F.reduce((a, f, k) => (!this.gone.has(k) && (a < 0 || far(f) < far(F[a])) ? k : a), -1), goes = this.scent?.i ?? this.eats;
+    if (goes !== null && his >= 0 && his !== goes && !this.hangs && !this.licks && far(F[his]) < 170 && (this.scent || this.bites < TAPIR.minds) && F[his].step && F[goes].step) { this.scent = null; this.eats = null; this.bites = 9; this.log.push({ t: host.t, what: 'tapir turns to him', at: goes }); }
+    if (this.met && this.eats === null && !this.scent && led && his >= 0 && Math.hypot(F[his].x - t.x, F[his].y + 70 - t.y) < (F[his].smells ?? TAPIR.smells)) { this.scent = { i: his, t: 0 }; sound.playHeadSnore(0, 0.5); this.log.push({ t: host.t, what: 'tapir smells', at: his }); }
     this.bites += dt;
     if (this.scent && (this.scent.t += dt) >= TAPIR.sniffs) { this.eats = this.scent.i; this.scent = null; this.bites = 0; this.log.push({ t: host.t, what: 'tapir eats', at: this.eats }); }
     // (it does not eat for ever: then it looks up, licks, and comes. By one that makes it his step the while runs only as he stands and waits for it: who goes to a flower finds it there)

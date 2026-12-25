@@ -213,6 +213,14 @@ test('of the two fruits the one he stands beside wins, from wherever it comes', 
     assert.equal(t.h.eats, i, `he at ${x}, it from ${from}`);
   }
 });
+test('he looks first, up to a second and a half, and then runs to the far one: it is still his to choose', () => {
+  for (const looks of [0, 0.5, 1, 1.5]) {
+    const t = asleep(7080, 1340, 6150, 1540); t.run(looks);
+    for (let k = 0; k < 90 && t.sim.p.x < 7405; k++) t.sim.frame({ right: true, press: Math.abs(t.sim.p.x - 7150) < 5, jump: t.sim.p.x > 7145 && t.sim.p.x < 7230 });
+    let eats: number | null = null; for (let k = 0; k < 150; k++) { t.run(1 / 30); eats = t.h.eats; }
+    assert.equal(eats, 2, `he looked for ${looks} s; he is at ${t.sim.p.x.toFixed(0)} ${t.sim.p.y.toFixed(0)}`);
+  }
+});
 test('two fruits, one tapir: who stands and waits gets the near one, the way over dry; who goes on, up to 0.6 s late, and waits beyond the far one has led it past, to the find', () => {
   for (const set of ['normal', 'easy'] as const) for (const [fork, late, i] of [['waits', 0.3, 1], ['find', 0.15, 2], ['find', 0.6, 2]] as const) {
     const q = dreamWalk({ late, off: 10, fork, seed: 31 }, set, 140), first = q.log.find((o) => o.what === 'tapir smells' && (o.at === 1 || o.at === 2));

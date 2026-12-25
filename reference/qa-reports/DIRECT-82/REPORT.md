@@ -39,3 +39,6 @@ The pink bell with its note, flags and petals (they come when the level gets its
 
 ## Checked, and not
 Checked: tsc, 27 tests of the dream (three new for the level), monarch, piece sounds, ciTests, generality. **Not checked:** the full suite, the slow performance gates (the tree and the cloud floor draw more than before), a phone, sounds by ear.
+
+## 12:34 PM ET: whichever fruit he stands beside wins (the lead, from W8-PITCH-2)
+Of the two, the tapir takes the one he is nearer to; and for 2.5 s after it has set off it still minds him: if he runs to the other, it turns and comes after him. By touch 4 of 4: he stops beside the right one or the left one, upright and sideways, and it eats that one. My first cure passed on the engine and failed by touch: a hand looks for a second first.
