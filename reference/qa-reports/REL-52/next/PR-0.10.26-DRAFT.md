@@ -1,16 +1,17 @@
 **DRAFT (REL-52, 12-25). The lead opens the pull request. OPEN means: not proved yet. More joins may come this evening.**
 
-**0.10.26, "Three stars at the top"**. Candidate: `t-eng-w6a-26`, read up to `0949a72e1c3b1ff1dc173b2a881f72affe79604f`; the frozen commit and its GitHub run: OPEN. Built on 0.10.25 (PR #102, main `f4ea3b3b5d093c174d96db1c55388dc966ad3fb5`, which is in it).
+**0.10.26, "Three stars at the top"**. Candidate: `t-eng-w6a-26`, read up to `ece8cc78627cc45980ab9e1a42dcab8fecd39efa`, the last commit that changes play; the frozen commit and its GitHub run: OPEN. Built on 0.10.25 (PR #102, main `f4ea3b3b5d093c174d96db1c55388dc966ad3fb5`, which is in it).
 **Merging:** please use **"Create a merge commit"** (the other two buttons would stop the live site from publishing).
 
 ## What a player gets
+- **After a fall he waits for a new push.** Put back with the thumb still down, he ran straight off the same edge again: in 4-4 one held thumb lost all three lives within 12 seconds. Now that old push does nothing; lift, turn, flick or push anew, and he goes at once. Who goes on holding is told by Dot within a second: "Lift your thumb. Then push again." Through doors nothing changes: there the held thumb walks him on.
 - **7-8 can give its third star.** It ends by itself, and its stars were counted a step before its end was: a climb without a scratch gave two. "3 stars on every stage" could not be earned. Whoever has two there gets the third by climbing it once more; old results are not changed.
-- **Stages open sooner on a slow line, once more:** 1 to 4 seconds of about 32 (measured on a slowed line in a browser: 4-3 32.1 to 31.0 s, 6-2 34.1 to 32.7, 7-1 32.3 to 28.5, a new player's first 1-1 34.3 to 32.8). A level no longer fetches the guardians' big sheets or a dressing sheet it draws nothing from, and music he has left behind stops coming.
+- **Stages open sooner on a slow line, once more:** 3 to 6 seconds of 32 to 34 (on a slowed line in a browser, three times each, from the tap to standing; REPORTED, DIRECT-63: 4-3 32.1 to about 29 s, 6-2 34.1 to 28.5, 7-1 32.3 to 25.9, a new player's first 1-1 34.3 to 29.8). A level no longer fetches the guardians' big sheets or a dressing sheet it draws nothing from, music he has left behind stops coming, and his own sounds come first, all others once he stands. **The price, on such a line only:** the level's music starts 15 to 18 seconds after he stands, before 6 to 9.
 - **A forest that comes late** on a slow line fades in without a stop; three pictures were unpacked in one frame, 215 to 290 ms in which nothing moved.
 - **2-2's breathing ponds wait for who keeps falling.** A child who stopped to look on every lily pad was too late at the last one, every time: 10 falls in 10 tries. Now, after the second fall at a pond its pads stay up half as long again, after the fourth twice as long, till the stage starts anew; and Dot says how: "Don't stop on the pads. Keep hopping!" Whoever crosses in one or two tries sees no change, and Easy is as it was.
 - **World 2's lantern, round door and town crier** are whole: the forest and the river shone through them.
 - **World 7:** 7-7's hanging creeper is there from the start; when 7-4's floor cracks and goes, the picture no longer stops for a moment.
-- **What's New** (the lead's yes): "7-8 can give all three stars now. Every heart kept, all the way to the top!" / "At 2-2's ponds the lily pads wait for me now, if I keep falling in!" / "When the internet is slow, stages open a bit sooner again." / "World 2's lantern, the round door and the town crier are whole again." (With the held thumb: "After a fall I wait till you push again. I don't run off the same edge twice!" goes first and World 2's line goes out.)
+- **What's New** (the lead's yes): "After a fall I wait till you push again. I don't run off the same edge twice!" / "7-8 can give all three stars now. Every heart kept, all the way to the top!" / "At 2-2's ponds the lily pads wait for me now, if I keep falling in!" / "When the internet is slow, stages open a bit sooner again."
 
 ## What changed, join by join (on 0.10.25)
 | Commit | From | In one line |
@@ -24,15 +25,20 @@
 | `0d890fc33` | DIRECT-63 | The everyday touches (dust, sparks, splashes, feathers, wind) on a small sheet of their own, 138 KB; the guardians' two sheets, 748 KB, only where a level draws them; music he has left stops |
 | `6a601e71c` | ENG-BOTS2 | A test player's skill at the ponds is proved by what it does, no longer by seven picked layouts (a test; the lead's ruling) |
 | `b0aaca573` | ENG-BOTS2 | 2-2's breathing ponds |
+| `08cea78d8` | DIRECT-63 | His sound pack in two: what he does himself first, the rest once he stands and before the music; a sound that is not in is silent, never late |
+| `ece8cc786` | DIRECT-59 | THE HELD THUMB, above; one commit, can be taken out alone |
 | OPEN | ENG-W6MUD | The picture lists recorded again on the last tree. Until then every level's list still names the guardians' sheets, and the new check is red (CHECKED on `e004d8098`) |
 
 ## The checks
 | Check | On | By | Result |
 |---|---|---|---|
-| Every join read a second time, line by line | up to `0949a72e1` | REL-52 | no line lost, no test deleted or skipped, no known list grew; three replaced sheet lists name fewer sheets, a new test holds the rule both ways (CHECKED) |
+| Every join read a second time, line by line | up to `ece8cc786` | REL-52 | no line lost, no test deleted or skipped, no known list grew; three replaced sheet lists name fewer sheets, a new test holds the rule both ways (CHECKED) |
 | Who draws from the guardians' sheets | `0d890fc33` | REL-52 | every drawing looked up: only what the loader knows (CHECKED) |
 | Types, generality, known lists, picture sizes, times, chunk sizes; every test file in one of the twelve parts, once | `e004d8098` | REL-52 | pass; 1,322 files (CHECKED) |
 | 2-2's pond: its seven tests; the pads change on 2-2 alone, of 102 levels; a restart sets them back; the new proof of the test player's skill, broken on purpose | `0949a72e1` | REL-52 | 7 of 7; and red as it must be when broken (CHECKED) |
+| 4-4 with a real thumb laid down for 12 s and never lifted, upright and sideways | live 0.10.25 against `ece8cc786` | REL-52 | live: three lives, game over; now: one life, Dot's line after 0.8 to 0.9 s, a new push moves him (CHECKED) |
+| The sound pack | `08cea78d8` | REL-52 | 278 takes are 160 and 118, byte for byte the same (CHECKED) |
+| Everyone who sets him down says whether it is a loss or the way on | `ece8cc786` | REL-52 | each read at its place; a test holds the list (CHECKED) |
 | 7-8 climbed whole on the built page, before and after, both ways up | OPEN: the hash | ENG-W6A | two stars live, three with the cure, all five hearts kept (REPORTED) |
 | The whole suite and every gate | OPEN | GitHub | OPEN |
 | Lock, draw gate, seeds, paint, bots, clip, slots, green, coverage | OPEN | OPEN | OPEN |
@@ -42,6 +48,7 @@
 OPEN, all eight, on the frozen commit: store build, a finished 0.10.25 save, sound, turning, no dead ends.
 
 ## Not checked, and known
+- **The bots' record passes on a larger sample than before, and exactly on its bound.** The expert on Normal in 1-1 is put back 80 times on layouts 1 to 160: 0.50 a run, and 0.50 is the most allowed. The old sample was layouts 1 to 40; there he has 25, 0.63 a run (18 before this change), which would be over. The lead ruled for 160 before they were run, because forty say more about luck than about him; on layouts 41 to 160 nothing rose (57 before, REPORTED; 55 now, CHECKED). The bound itself is untouched.
 - **No phone;** the slow line is a slowed line in a browser.
-- **A slow line is still slow:** about 30 seconds from the tap, and a brand-new player waits about as long for the title before that. His sound pack, 1.1 MB, is fetched first of all; cutting it in two would win most of 4 seconds more (DIRECT-63's proposal, not built).
+- **A slow line is still slow:** 26 to 30 seconds from the tap, and a brand-new player waits about 31 seconds for the title before that.
 - **Still open from before:** 7-4's slide costs an ordinary thumb hearts, two of them about a second apart; 7-4's thin dark line sideways; "four minutes" against 7-9's card; 5-3's small flag upright; the end-of-world card over some stars.
