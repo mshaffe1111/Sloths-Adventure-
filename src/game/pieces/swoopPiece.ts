@@ -58,7 +58,7 @@ const EDGE = 26, ROLL = { from: 130, in: 24 } as const;
 /** missed the same crown this often, the leaf is kinder over its bed: with each miss more he may open so much sooner, and later (share), at most so many times. On Easy so over the last bed from the first try: who lets go there opens too late (W8-PITCH-2, 12-25) */
 const KIND = { after: 2, more: 0.18, most: 3 } as const;
 /** where he is in the picture: so far in from its left; and upright and sideways the crests lie this far down it, and he never nearer its top or further down than this (shares) */
-const VIEW = { beside: 0.4, before: 0.06, in: { up: 0.15, side: 0.24 }, crest: { up: 0.4, side: 0.4 }, home: { up: 0.62, side: 0.84 }, least: { up: 0.13, side: 0.05 }, most: { up: 0.66, side: 0.68 }, ease: 7, dive: 15, /** the next wave is laid in the picture so far before its crest, and so much is seen under its lowest leaves (px) */ soon: 150, under: 34, /** so much of the picture's top the bar takes (px); and carried up by a breath, upright, he stands so far in, to see further on */ bar: 112, ahead: 0.12 } as const;
+const VIEW = { /** what stands over his middle head first: his feet (px) */ head: 78, beside: 0.4, before: 0.06, in: { up: 0.15, side: 0.24 }, crest: { up: 0.4, side: 0.4 }, home: { up: 0.62, side: 0.84 }, least: { up: 0.13, side: 0.05 }, most: { up: 0.66, side: 0.68 }, ease: 7, dive: 15, /** the next wave is laid in the picture so far before its crest, and so much is seen under its lowest leaves (px) */ soon: 150, under: 34, /** so much of the picture's top the bar takes (px); and carried up by a breath, upright, he stands so far in, to see further on */ bar: 112, ahead: 0.12 } as const;
 /** the light on the last bed calls after so many tries lost there: to let go while he is so far past the crest's edge (px, from and to), to open so low over the bed (px); dim before, and it swells
  *  in so long (s) */
 const CALL = { after: 2, at: [95, 200], low: 330, dim: -0.6, swells: 0.1 } as const;
@@ -150,6 +150,8 @@ export class SwoopPiece implements StagePiece {
   private t = 0;
   private camY = NaN;
   private camIn = -1;
+  /** so much of him and his leaf stands over his middle, as the picture reckons it (px) */
+  private over = RIG_OVER;
   private bits: Bit[] = [];
   private readonly out: SwoopEvent[] = [];
   private brushed = 0;
@@ -402,9 +404,11 @@ export class SwoopPiece implements StagePiece {
     const home = !Number.isNaN(this.home);
     let y = line - (home ? VIEW.home : VIEW.crest)[up] * v.h;
     if (!home) { y = Math.min(y, f.y - RIG_OVER - VIEW.least[up] * v.h); y = Math.max(y, f.y - VIEW.most[up] * v.h); }
+    // (head first his leaf points down: nothing of him stands so high over him any more, and the picture may go down that much sooner to the floor he falls to)
+    this.over += ((this.rig.headDown ? VIEW.head : RIG_OVER) - this.over) * (this.rig.headDown ? 0.3 : 0.5);
     // (NEVER BLIND, sideways above all: as soon as he comes to a crest the picture goes down till the bottom of the next dip, and the bed after it, are whole in it, with him and his leaf still
     //  under its top: tools/inspect/swoopSeen.ts measures it)
-    if (!home) { const n = this.soonOver(), next = this.crests[n + 1], low = Math.max(dipOf(this.row, this.crests, n).y, next.land ? next.y : -Infinity) + VIEW.under; y = Math.max(y, Math.min(low - v.h, f.y - RIG_OVER - 0.02 * v.h)); }
+    if (!home) { const n = this.soonOver(), next = this.crests[n + 1], low = Math.max(dipOf(this.row, this.crests, n).y, next.land ? next.y : -Infinity) + VIEW.under; y = Math.max(y, Math.min(low - v.h, f.y - this.over - 0.02 * v.h)); }
     // (a crown that stands high over this one stays in it, under the bar, while he falls and swings up to it; the bare bottom of the dip may go. And going up on a breath he sees the dead top there is to reach)
     if (!home && b.y < a.y - 100 && f.mode !== 'perch') y = Math.min(y, b.y - VIEW.bar);
     const m = (f.lifted && !f.dropped) || (f.mode !== 'dive' && this.lungs.some((q) => f.x > q.c.x - q.c.flat[0] - 300 && f.x < q.c.x + q.c.flat[1])) ? this.masts.find((q) => Number.isNaN(q.found) && q.x > f.x && q.x < f.x + v.w) : undefined, carried = !home && f.lifted && !f.dropped && f.mode === 'glide';
@@ -412,7 +416,7 @@ export class SwoopPiece implements StagePiece {
     if (!home) y = Math.max(y, f.y + 30 - v.h);
     this.camY = Number.isNaN(this.camY) ? y : this.camY + (y - this.camY) * Math.min(1, (home ? (this.part === 'lays' ? 14 : 2.6) : f.mode === 'dive' ? VIEW.dive : VIEW.ease) / 30);
     // (never his leaf out of the top, however quick he goes up)
-    if (!home) this.camY = Math.min(this.camY, f.y - RIG_OVER - 0.02 * v.h);
+    if (!home) this.camY = Math.min(this.camY, f.y - this.over - 0.02 * v.h);
     // (upright: beside her he stands further in, or she is cut off behind him; and on the crest before her nearer the edge, so that the whole of her turning over is seen)
     const by = up === 'up' && f.mode === 'perch' && !this.back ? (this.crests[this.crest].turns ? VIEW.beside : this.crests[this.crest + 1]?.turns ? VIEW.before : undefined) : undefined;
     this.camIn += ((home ? 0.42 : by ?? (carried && up === 'up' ? VIEW.ahead : VIEW.in[up])) - this.camIn) * (this.camIn < 0 ? 1 : 2.6 / 30);

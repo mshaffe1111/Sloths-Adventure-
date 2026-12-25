@@ -117,6 +117,16 @@ test("nobody says a word at 8-6's door, and it does not call either; every other
   assert.equal(buildThreadFixtureStage(threadFixtureLevel('8-8'), 'normal').noDoorCall, undefined);
 });
 
+test("sideways, in the deep valleys whose floor he comes near, the floor is in the picture a third of a second before he is lowest, and he is never cut off at the top (W8-PITCH-2, 12-25: \"it comes late\"; head first his leaf points down, so the picture may go down sooner)", () => {
+  for (const e of seen(844, 390, 8)) if (e.what === "the dip's bottom" && [11, 12, 13, 15].includes(e.wave)) assert.ok(e.low >= 0.33, `wave ${e.wave}: ${e.low.toFixed(2)} s`);
+  const q = new SwoopPiece(WHOLE), view = { x: 0, y: 0, w: 1688, h: 780, zoom: 1 }, host = Object.assign(hostAt(), { view }), hand = person(PEOPLE['an ordinary hand, 0.3 s'], 3); let held = false, least = Infinity;
+  while (host.t < 200 && !q.ends()) {
+    const h = hand(q, host.t); if (h !== held) { held = h; if (h) q.thumb.down(1); else q.thumb.up(1); }
+    q.step(DT, host); host.t += DT; q.layView(host, view); const p = q as unknown as { back: unknown; rig: { headDown: boolean } }; if (q.f.mode !== 'perch' && !p.back) least = Math.min(least, q.f.y - (p.rig.headDown ? 70 : 150) - view.y);
+  }
+  assert.ok(least >= -2, `${least.toFixed(0)} px over the top of the picture`);
+});
+
 test('the next crown, how high and how far: its near shoulder is in the picture half a second before he lets go over a wave, or half a second before he is lowest, the phone turned or not', () => {
   for (const [w, h] of [[844, 390], [667, 375], [390, 844], [360, 640]]) for (const e of seen(w, h, 8)) if (e.what === 'the next top') assert.ok(Math.max(e.fold, e.low) >= 0.5, `${w} x ${h}, wave ${e.wave + 1}: ${e.fold.toFixed(2)} s, ${e.low.toFixed(2)} s`);
 });
