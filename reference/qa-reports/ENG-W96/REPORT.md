@@ -1,35 +1,27 @@
-# 9-6 in gray: "They don't want me. They want my mud!" (ENG-W9HEAT), Fri 12-25, second round
+# 9-6 in gray: "They don't want me. They want my mud!" (ENG-W9HEAT), Fri 12-25, third round
 
 `python3 tools/testlink/build.py --toy w96`, or `?fixture=w96` (stage 9-96). Rule: src/game/mudCoat.ts. Level: src/game/direct/coatHarness.ts. In no world's list.
 
+**The idea in one line: little ones grab, big ones ask. Standing still beside somebody with the coat IS giving.**
+
 ## What I do not trust, worst first
-1. **Whether a child brings a coat to somebody ON PURPOSE is not known.** The fork asks for it now, but my thumbs are programs: who "has understood" goes over the top because I told him to.
-2. **Who has understood is through in 41 s,** not over 60. The fork and the look at his shorts made it no longer for him; a child takes about 70 s.
-3. **The camera on the hand-over:** it holds all three while Pokey is within 520 px. Who runs straight back to the mud (about 660 px) does not see the end of it: upright the two ends do not fit in one picture.
-4. Who never stops loses 3 of his 5 hearts on Normal.
-5. The shorts are drawn over him, a stand-in: they sit wrong in some poses.
-6. No real phone, nobody has heard it. Not run: the full test list, the draw check.
+1. **Does a child find out that standing still gives?** Nothing says so. Who runs past stands at the wall beside the big one, and gives as soon as he lets go. So it may still "happen to him" the first time. A push at the wall does not give, only a thumb that has let go.
+2. **The choice in place 3 is clear, not hard.** The shelf way has petals, less way and no greedy one. The low way has only the other big one who wants a coat too. Kindness is its whole pull.
+3. **Who has understood is through in about 40 s,** a child in 45 to 60 s, not over 60.
+4. **Hearts:** a bare bump by a little one is the only thing that costs one, and in none of these plays did it happen. The level may be too kind now.
+5. The camera on the hand-over holds all three within an upright picture (440 px) while Pokey is there; who runs straight off for mud leaves it before the end.
+6. The shorts and the coat in his paw are drawn over a painted pose, stand-ins. No real phone, nobody has heard it.
 
-## The lead's six rulings (4:02 PM), and what came of them
-1. **Drying is out,** rule, pictures and tests. He has the coat till somebody takes it.
-2. **He steps aside** to where he goes on, so the face stays free (they sleep with their heads to the left), looks down at his shorts, then at us: 1.9 s. The first time he is held for it; after that it plays only while he stands, and he goes when he likes. Nothing warms him meanwhile.
-3. **The camera stays** with the hand-over, and lets go when the big one sits again. It eases, it never cuts. (See 3 above.)
-4. **The fork:** mud, then two ways: straight on into the arms of a greedy small one, or up on a plank over his head. Only behind him is the big one under the ledge. Given to the wrong one: he snores, and the mud is 390 px back.
-5. Time: see 2 above.
-6. **Shade is dark now,** in the shape of who makes it: a leaf's lobes, a cloud's humps, a wing's feathers, a cat with round ears. Only a puddle of water is blue.
+## SCOUT-W7's cold read and the lead's rulings (4:12 PM), one by one
+1. **He can give.** Beside anybody hot without a coat, big, little or tired, he stands still 0.8 s; from 0.2 s on he holds it out, a little coat with ears; they take it. He moves: it is his again.
+2. **The shy look comes first.** Every big one sits there without a coat, scratches an ear, looks sideways at him. None of them pops out, takes or hurts any more.
+3. **Easy:** a greedy one who gets nothing stays up, paws out, till Pokey is 230 px away. Tested with a thumb that only holds right.
+4. **The hop over the little one's grab** is asked for from place 2 on, on the way to a big one who needs the coat. (The plank over him, from my second round, is out again: it took the hop away.)
+5. **Without mud** the big one sees two empty paws, his ears hang. No blow.
+6. **Place 3 is a choice:** two big ones. The first is under the shelf: high and short, with petals. The other is under the ledge: low and long, more mud, hot ground, a greedy one. Whoever gets none looks after him.
+7. **Upright the hand-over is inside the picture** (tested: 440 px at most). The ledge forgives: 222 high, not 252, and the second hop may come 0.1 to 0.6 s after the first (tested on all four, both settings); still out of reach without him. Mud is one hot stretch away everywhere.
 
-## Also changed
-- **Easy:** the greedy one notices him from farther off (235 px, not 150): before, a runner was past him, and the fork decided nothing. A bump on Easy throws him back and takes no heart.
-- The way up at the fork is one jump (108 px); it was too high for one at first.
+From the list before that: drying is out; he steps aside, looks at his shorts, then at us; shade is dark, in the shape of who makes it; Easy costs no heart.
 
 ## Measured
-Ledges 252 high: in the real engine, both settings, lip and leaf too, not from the ground, yes from a big one's back; the shelf not from a small one's.
-
-(The final plays and tests are still running; the numbers come with the next commit.)
-
-Nobody is stuck: mud is never used up, whoever sleeps sleeps for good, also after a lost life.
-
-## Found in the first round
-- **A pocket:** a gap between a sleeper and the wall. Whoever drops in jumps at the wall for ever. Now they sleep with their backs to the wall, and a level with such a pocket does not build.
-- Bare, the same one bumped a child again and again under the ledge. After a bump he stays under 2.6 s longer.
-- My tests could not hurt him at first (see ENG-W9HEAT/REPORT.md, corrected).
+(The final plays and tests are running; the numbers come with the next commit.)

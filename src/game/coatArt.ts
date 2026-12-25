@@ -5,7 +5,7 @@
  *   asleep     a loaf of a cat with Pokey's coat pulled over him, his ears in the coat's ears: a sloth's, round, at the sides; he smiles
  */
 import type { PlayerState } from './types.ts';
-import { drawPaintedHim, shadowOf } from './heatArt.ts';
+import { drawPaintedHim, drawStoryHim, shadowOf } from './heatArt.ts';
 import { COAT, HUNTER, type HunterKind, type HunterRow, type HunterRun, type PuddleRow } from './mudCoat.ts';
 
 type G = CanvasRenderingContext2D;
@@ -30,8 +30,9 @@ const oval = (g: G, x: number, y: number, a: number, b: number, fill: string, li
 const size = (who: HunterKind) => (who === 'big' ? 1.5 : 1);
 
 /** a cat's head, its middle at 0, 0, 25 px round: hot (tongue out), glad (eyes shut), shy (looking aside) */
-function head(g: G, mood: 'hot' | 'glad' | 'shy' | 'tired', ears: 'own' | 'coat') {
-  if (ears === 'own') for (const d of [-1, 1]) { g.beginPath(); g.moveTo(d * 24, -8); g.lineTo(d * 22, -34); g.lineTo(d * 5, -23); g.closePath(); g.fillStyle = FUR; g.fill(); g.stroke(); g.beginPath(); g.moveTo(d * 19, -14); g.lineTo(d * 19, -26); g.lineTo(d * 11, -21); g.closePath(); g.fillStyle = HOT; g.fill(); }
+function head(g: G, mood: 'hot' | 'glad' | 'shy' | 'tired' | 'sad', ears: 'own' | 'coat') {
+  if (ears === 'own' && mood === 'sad') for (const d of [-1, 1]) { g.beginPath(); g.moveTo(d * 16, -19); g.lineTo(d * 45, -14); g.lineTo(d * 27, 3); g.closePath(); g.fillStyle = FUR; g.fill(); g.stroke(); g.beginPath(); g.moveTo(d * 23, -14); g.lineTo(d * 38, -12); g.lineTo(d * 28, -3); g.closePath(); g.fillStyle = HOT; g.fill(); } // (they hang)
+  else if (ears === 'own') for (const d of [-1, 1]) { g.beginPath(); g.moveTo(d * 24, -8); g.lineTo(d * 22, -34); g.lineTo(d * 5, -23); g.closePath(); g.fillStyle = FUR; g.fill(); g.stroke(); g.beginPath(); g.moveTo(d * 19, -14); g.lineTo(d * 19, -26); g.lineTo(d * 11, -21); g.closePath(); g.fillStyle = HOT; g.fill(); }
   oval(g, 0, 0, 27, 23, FUR);
   if (mood !== 'glad') { g.globalAlpha = mood === 'shy' ? 0.45 : 0.75; oval(g, -17, 6, 8, 6, HOT, false); oval(g, 17, 6, 8, 6, HOT, false); g.globalAlpha = 1; }
   if (ears === 'coat') {
@@ -45,6 +46,7 @@ function head(g: G, mood: 'hot' | 'glad' | 'shy' | 'tired', ears: 'own' | 'coat'
   if (mood === 'hot') { g.moveTo(-14, -8); g.lineTo(-7, -4); g.lineTo(-14, -1); g.moveTo(14, -8); g.lineTo(7, -4); g.lineTo(14, -1); g.stroke(); g.beginPath(); g.ellipse(0, 12, 6, 5, 0, 0, TAU); g.fillStyle = LINE; g.fill(); oval(g, 3, 18, 4.5, 8, '#e58a94'); }
   else if (mood === 'glad') { g.arc(-10, -5, 5, 0.1, Math.PI - 0.1); g.moveTo(15, -4.5); g.arc(10, -5, 5, 0.1, Math.PI - 0.1); g.moveTo(-8, 9); g.quadraticCurveTo(-4, 15, 0, 9); g.quadraticCurveTo(4, 15, 8, 9); g.stroke(); }
   else if (mood === 'tired') { g.moveTo(-15, -4); g.lineTo(-6, -4); g.moveTo(6, -4); g.lineTo(15, -4); g.moveTo(-5, 12); g.quadraticCurveTo(0, 9, 5, 12); g.stroke(); oval(g, 5, 15, 3.5, 5, '#e58a94'); }
+  else if (mood === 'sad') { oval(g, -10, -4, 5.5, 5.5, '#ffffff'); oval(g, 10, -4, 5.5, 5.5, '#ffffff'); oval(g, -10, -1, 2.4, 2.4, LINE, false); oval(g, 10, -1, 2.4, 2.4, LINE, false); g.beginPath(); g.moveTo(-18, -10); g.lineTo(-6, -15); g.moveTo(18, -10); g.lineTo(6, -15); g.moveTo(-7, 14); g.quadraticCurveTo(0, 8, 7, 14); g.stroke(); }
   else { oval(g, -9, -5, 5, 5, '#ffffff'); oval(g, 11, -5, 5, 5, '#ffffff'); oval(g, -12, -4, 2.2, 2.2, LINE, false); oval(g, 8, -4, 2.2, 2.2, LINE, false); g.beginPath(); g.moveTo(-5, 12); g.lineTo(5, 11); g.stroke(); }
   g.lineWidth = 3;
 }
@@ -60,6 +62,10 @@ const putsOn = () => pic('puts', 100, 104, 50, 98, (g) => { g.beginPath(); g.mov
 /** him on his feet, on all fours, looking right: with the coat over his back, or without */
 const walks = (coat: boolean) => pic(coat ? 'walks' : 'back', 134, 102, 62, 96, (g) => { for (const x of [-34, -16, 14, 30]) { g.fillStyle = FUR; g.beginPath(); g.roundRect(x - 7, -26, 14, 27, 6); g.fill(); g.stroke(); } oval(g, -4, -36, 44, 22, FUR); g.lineWidth = 9; g.strokeStyle = LINE; g.beginPath(); g.moveTo(-44, -40); g.quadraticCurveTo(-60, -56, -48, -72); g.stroke(); g.lineWidth = 5; g.strokeStyle = FUR; g.stroke(); g.lineWidth = 3; g.strokeStyle = LINE; if (coat) { g.beginPath(); g.moveTo(-44, -30); g.bezierCurveTo(-46, -66, 24, -66, 26, -34); g.bezierCurveTo(10, -24, -8, -34, -22, -24); g.bezierCurveTo(-30, -20, -36, -26, -44, -30); g.fillStyle = MUD; g.fill(); g.stroke(); } g.translate(36, -54); head(g, coat ? 'shy' : 'shy', 'own'); });
 const sits = () => pic('shy', 104, 116, 52, 110, (g) => { g.beginPath(); g.moveTo(-32, 3); g.bezierCurveTo(-36, -34, -20, -52, 0, -52); g.bezierCurveTo(20, -52, 36, -34, 32, 3); g.closePath(); g.fillStyle = FUR; g.fill(); g.stroke(); oval(g, 0, -18, 15, 18, '#d8cfc8', false); g.save(); g.translate(0, -60); head(g, 'shy', 'own'); g.restore(); /* (a paw at his neck) */ g.lineWidth = 15; g.beginPath(); g.moveTo(22, -28); g.quadraticCurveTo(44, -34, 29, -50); g.stroke(); g.lineWidth = 9; g.strokeStyle = FUR; g.stroke(); });
+/** no mud: his ears hang, his two empty paws before him */
+const sadly = () => pic('sad', 110, 116, 55, 110, (g) => { g.beginPath(); g.moveTo(-32, 3); g.bezierCurveTo(-36, -34, -20, -50, 0, -50); g.bezierCurveTo(20, -50, 36, -34, 32, 3); g.closePath(); g.fillStyle = FUR; g.fill(); g.stroke(); oval(g, 0, -16, 15, 17, '#d8cfc8', false); g.save(); g.translate(0, -54); head(g, 'sad', 'own'); g.restore(); for (const d of [-1, 1]) { g.lineWidth = 14; g.strokeStyle = LINE; g.beginPath(); g.moveTo(d * 26, -28); g.quadraticCurveTo(d * 30, -14, d * 13, -15); g.stroke(); g.lineWidth = 8; g.strokeStyle = FUR; g.stroke(); g.lineWidth = 3; g.strokeStyle = LINE; } });
+/** the coat off him, held up by its hood: round ears, two short arms, it drips */
+const coat = () => pic('coat', 60, 76, 30, 8, (g) => { for (const d of [-1, 1]) { oval(g, d * 15, 6, 7, 7, MUD); oval(g, d * 15, 6, 3.4, 3.6, MUDLIGHT, false); } g.beginPath(); g.moveTo(-13, 2); g.bezierCurveTo(-8, -5, 8, -5, 13, 2); g.lineTo(15, 20); g.lineTo(27, 34); g.lineTo(18, 41); g.lineTo(15, 36); g.lineTo(18, 60); g.quadraticCurveTo(0, 66, -18, 60); g.lineTo(-15, 36); g.lineTo(-18, 41); g.lineTo(-27, 34); g.lineTo(-15, 20); g.closePath(); g.fillStyle = MUD; g.fill(); g.stroke(); oval(g, -5, 30, 5, 4, MUDDARK, false); oval(g, 7, 46, 4, 3, MUDDARK, false); });
 /** he sleeps: 112 by 52, his flat back at the top of it (a big one is the same, larger) */
 const asleep = () => pic('asleep', 176, 78, 88, 70, (g) => {
   g.lineWidth = 9; g.beginPath(); g.moveTo(-50, -10); g.quadraticCurveTo(-72, -6, -60, -26); g.stroke(); g.lineWidth = 5; g.strokeStyle = FUR; g.stroke(); g.lineWidth = 3; g.strokeStyle = LINE;
@@ -76,11 +82,11 @@ const paw = () => pic('paw', 110, 170, 55, 20, (g) => { g.beginPath(); g.moveTo(
 const blob = () => pic('blob', 60, 44, 30, 22, (g) => { g.beginPath(); g.moveTo(-26, 8); g.bezierCurveTo(-30, -20, 30, -20, 26, 8); g.bezierCurveTo(20, 18, 8, 10, 2, 18); g.bezierCurveTo(-6, 10, -18, 18, -26, 8); g.fillStyle = MUD; g.fill(); g.strokeStyle = MUDDARK; g.stroke(); });
 
 /** (under the title card) every picture is made now */
-export function warmCoat(): void { ash(); peek(); popped(); putsOn(); walks(true); walks(false); sits(); asleep(); flat(); puddle(); paw(); blob(); catShadow(); }
+export function warmCoat(): void { ash(); peek(); popped(); putsOn(); walks(true); walks(false); sits(); sadly(); coat(); asleep(); flat(); puddle(); paw(); blob(); catShadow(); }
 
 export const drawPuddle = (ctx: G, q: PuddleRow): void => put(ctx, puddle(), q.x, q.y, q.w / 152, 1);
 /** a hunter where he is, and what he does; `t` the game's time */
-export function drawHunter(ctx: G, row: HunterRow, h: HunterRun, t: number, /** a wall stands at the end of him as he sleeps: no shade on it */ wall = false): void {
+export function drawHunter(ctx: G, row: HunterRow, h: HunterRun, t: number, /** a wall stands at the end of him as he sleeps: no shade on it */ wall = false, /** where Pokey is */ px = -1e9): void {
   const z = size(row.who), far = Math.abs(h.x - row.x) > 1;
   const up = h.phase === 'up' ? 1 - (1 - Math.min(1, h.t / 0.12)) ** 2 : h.phase === 'sinks' ? 1 - Math.min(1, h.t / 0.25) : 0;
   if (h.phase === 'ash' || h.phase === 'shivers' || h.phase === 'sinks' || h.phase === 'up') {
@@ -94,7 +100,13 @@ export function drawHunter(ctx: G, row: HunterRow, h: HunterRun, t: number, /** 
   if (h.phase === 'puts') { const u = Math.min(1, h.t / COAT.puts); put(ctx, putsOn(), h.x, row.y, z * (1 + 0.05 * Math.sin(u * Math.PI * 4)), z * (u < 0.7 ? 1 : 1 - 0.35 * ((u - 0.7) / 0.3))); return; }
   if (h.phase === 'looks') { put(ctx, putsOn(), h.x, row.y, z, z); return; }
   if (h.phase === 'brings' || h.phase === 'comes') { put(ctx, walks(h.phase === 'brings'), h.x, row.y - Math.abs(Math.sin(t * 9)) * 3, h.way * z * 0.95, z * 0.95); return; }
-  if (h.phase === 'shy') { put(ctx, sits(), h.x, row.y, z, z); return; }
+  if (h.phase === 'shy') {
+    // (he scratches; he looks over to where Pokey is, and away again when Pokey is close)
+    const side = px < h.x ? 1 : -1;
+    if (h.sad > 0.25) put(ctx, sadly(), h.x, row.y, z, z * (1 - 0.03 * Math.min(1, (h.sad - 0.25) * 4)));
+    else put(ctx, sits(), h.x, row.y, side * z, z * (1 + 0.012 * Math.sin(t * 13) * (Math.sin(t * 1.3 + row.x) > 0.2 ? 1 : 0)));
+    return;
+  }
   sleeper(ctx, h.x, row.y, row.who, t, row.left, wall);
 }
 const catShadow = () => { const q = asleep(); return shadowOf('asleep', q.c, q.w, 28, 14, 72); };
@@ -121,6 +133,12 @@ export function drawCoated(ctx: G, p: PlayerState, t: number): boolean {
   });
   if (did) { ctx.fillStyle = MUD; for (let k = 0; k < 3; k++) { const u = (t * 1.1 + k / 3) % 1; ctx.globalAlpha = 1 - u; ctx.beginPath(); ctx.arc(p.x + (k - 1) * 17, p.y - 34 + 34 * u * u, 3, 0, TAU); ctx.fill(); } ctx.globalAlpha = 1; }
   return did;
+}
+/** he holds his coat out to somebody on his `to` side; `u` 0..1: it comes nearer */
+export function drawHoldsOut(ctx: G, p: PlayerState, to: 1 | -1, u: number, t: number): boolean {
+  if (!drawStoryHim(ctx, { ...p, facing: to }, 'talk_a')) return false;
+  put(ctx, coat(), p.x + (p.drawDx ?? 0) + to * (40 + 12 * Math.max(0, Math.min(1, u))), p.y - 60, 0.9, 0.9 * (1 + 0.03 * Math.sin(t * 7)));
+  return true;
 }
 /** (a gray stand-in) bare, once he has had a coat: big white shorts with spots */
 export function drawShorts(ctx: G, p: PlayerState, t: number, still = false): void {

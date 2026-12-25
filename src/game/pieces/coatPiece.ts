@@ -5,7 +5,7 @@
 import type { PieceHost, PieceHurt, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import { sound } from '../audio.ts';
 import { drawCool, drawStoryHim } from '../heatArt.ts';
-import { drawCoated, drawHunter, drawPaw, drawPuddle, drawShorts, drawSplat, drawTired, warmCoat } from '../coatArt.ts';
+import { drawCoated, drawHoldsOut, drawHunter, drawPaw, drawPuddle, drawShorts, drawSplat, drawTired, warmCoat } from '../coatArt.ts';
 import { COAT, COAT_MOMENTS, HUNTER, newCoatRun, stepCoat, type CoatEvent, type CoatLaid, type CoatRun } from '../mudCoat.ts';
 
 /** the shade beside who sleeps: so far past each end of him (px) */
@@ -29,12 +29,14 @@ export class CoatPiece implements StagePiece {
   step(dt: number, host: PieceHost) {
     const p = host.player, r = this.run, heat = host.heat?.() ?? null, L = this.laid;
     this.bump = null; this.now.length = 0;
-    stepCoat(L, r, dt, p, host.easy, this.now);
+    HIM.x = p.x; HIM.y = p.y; HIM.grounded = p.grounded; HIM.still = Math.abs(p.vx) < 12 && !host.steer && !this.aside;
+    stepCoat(L, r, dt, HIM, host.easy, this.now);
     for (const e of this.now) {
       this.log.push({ t: host.t, ...e });
       if (e.what === 'mud' || e.what === 'plop') { sound.playSplash(1); this.splat = { x: p.x, y: e.what === 'mud' ? p.y : p.y - 84, t: host.t }; host.moment?.(COAT_MOMENTS.mud); }
       else if (e.what === 'shivers') sound.playHiss(0);
       else if (e.what === 'pops') sound.playWhoosh();
+      else if (e.what === 'given') { sound.playSplash(2); sound.playStoneSighs(1); host.moment?.(COAT_MOMENTS.takes); this.aside = { from: p.x, to: L.hunters[e.who].gives! + COAT.aside.small, t: 0, held: !this.seen }; this.seen = true; }
       else if (e.what === 'takes') { sound.playHiss(1); host.moment?.(COAT_MOMENTS.takes); const h = L.hunters[e.who]; this.aside = { from: p.x, to: h.x + COAT.aside[h.who], t: 0, held: !this.seen }; this.seen = true; }
       else if (e.what === 'gives') sound.playSplash(2);
       else if (e.what === 'sleeps') { sound.playStoneSighs(1.2); host.moment?.(COAT_MOMENTS.sleeps); }
@@ -68,6 +70,8 @@ export class CoatPiece implements StagePiece {
       host.frame(BOX);
     });
   }
+  /** he holds the coat out */
+  private get holds(): boolean { return this.run.on && this.run.hold > COAT.give.shows; }
   /** what he does aside now: he looks down, he looks at us; null: neither */
   private get looks(): 'look_down' | 'shock' | null { const a = this.aside; return !a || a.t <= COAT.steps ? null : a.t < COAT.down ? 'look_down' : 'shock'; }
   /** who sleeps is a floor, and shade */
@@ -80,26 +84,28 @@ export class CoatPiece implements StagePiece {
   stops() { const a = this.aside; return (this.run.paw >= 0 && this.run.paw < COAT.paw) || (!!a && a.t > 0 && a.t < (a.held ? COAT.us : COAT.steps)); }
   holdsHim() { return this.stops(); }
   /** (a lost life takes his coat; who sleeps sleeps on, and who is on his way with a coat has brought it) */
-  respawn() { const r = this.run; r.on = false; this.aside = null; r.safe = 0; r.paw = -1; this.bump = null; r.hunters.forEach((h, i) => { if (h.phase === 'sleeps' || h.phase === 'shy') return; const l = this.laid.hunters[i]; if (l.gives !== undefined && (h.phase === 'looks' || h.phase === 'brings' || h.phase === 'comes' || (h.phase === 'puts' && !h.given))) { h.given = true; h.x = l.x; h.phase = 'shy'; } else h.phase = h.phase === 'puts' ? 'sleeps' : 'ash'; h.t = 0; }); }
+  respawn() { const r = this.run; r.on = false; r.hold = 0; this.aside = null; r.safe = 0; r.paw = -1; this.bump = null; r.hunters.forEach((h, i) => { if (h.phase === 'sleeps' || h.phase === 'shy') return; const l = this.laid.hunters[i]; if (l.gives !== undefined && (h.phase === 'looks' || h.phase === 'brings' || h.phase === 'comes' || (h.phase === 'puts' && !h.given))) { h.given = true; h.x = l.x; h.phase = 'shy'; } else h.phase = h.phase === 'puts' ? 'sleeps' : 'ash'; h.t = 0; }); }
 
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
     const v = host.view, L = this.laid, r = this.run, t = host.t, sees = (x: number, y: number) => x > v.x - 200 && x < v.x + v.w + 200 && y > v.y - 60 && y < v.y + v.h + 200;
     if (layer === 'world') {
       for (const q of L.puddles) if (sees(q.x, q.y)) drawPuddle(ctx, q);
       L.hunters.forEach((h, i) => { if (h.gives !== undefined && sees(h.gives, h.y)) drawTired(ctx, h.gives, h.y, r.hunters[i].given, t); });
-      L.hunters.forEach((h, i) => { if (sees(r.hunters[i].x, h.y)) drawHunter(ctx, h, r.hunters[i], t, this.walls[i]); });
+      L.hunters.forEach((h, i) => { if (sees(r.hunters[i].x, h.y)) drawHunter(ctx, h, r.hunters[i], t, this.walls[i], host.player.x); });
       if (L.paw) { drawPaw(ctx, L.paw.x, L.paw.y, r.paw); if (r.paw >= COAT.plop) drawCool(ctx, CLOUD, t, v.x, v.x + v.w); }
       return;
     }
-    if (r.bare && !r.on) drawShorts(ctx, host.player, t, !!this.looks);
+    if ((r.bare && !r.on) || this.holds) drawShorts(ctx, host.player, t, !!this.looks || this.holds);
     drawSplat(ctx, this.splat.x, this.splat.y, t - this.splat.t);
   }
   drawHero(ctx: CanvasRenderingContext2D, host: PieceHost): boolean {
     const look = this.looks, p = host.player;
     if (look && p.grounded) return drawStoryHim(ctx, p, look);
+    if (this.holds) return drawHoldsOut(ctx, p, this.run.to, (this.run.hold - COAT.give.shows) / (COAT.give.wait - COAT.give.shows), host.t);
     return this.run.on && drawCoated(ctx, p, host.t);
   }
 }
+const HIM = { x: 0, y: 0, grounded: false, still: false };
 const BOX = { x0: 0, x1: 0, y0: 0, y1: 0 };
 const CLOUD = { kind: 'cloud' as const, x: 0, w: 180, y: 0 };
 export const COAT_PIECE: PieceKind = { id: 'coat', start: (stage) => (stage.coat ? new CoatPiece(stage.coat, stage.coat.hunters.map((h) => { const x = h.x + HUNTER[h.who].w / 2; return stage.platforms.some((q) => q.x >= x - 2 && q.x < x + 16 && q.y < h.y - 60); })) : null) };

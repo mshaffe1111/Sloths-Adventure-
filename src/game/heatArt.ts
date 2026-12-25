@@ -201,7 +201,7 @@ export function drawShimmer(ctx: G, c: HotRow, u: number): void {
   ctx.globalAlpha = a;
 }
 /** him in one of his story pictures (looking down at himself, at us), feet where he stands; false till they are in */
-export function drawStoryHim(ctx: G, p: PlayerState, name: 'look_down' | 'shock'): boolean {
+export function drawStoryHim(ctx: G, p: PlayerState, name: 'look_down' | 'shock' | 'talk_a'): boolean {
   if (!story) return false;
   const f = STORY_FRAMES[name], k = POKEY_K, x = p.x + (p.drawDx ?? 0);
   ctx.save(); ctx.translate(x, p.y); drawFootDisc(ctx, p, 22 * 1.05 * HERO_SPRITE_SCALE); ctx.scale(p.facing, 1); ctx.imageSmoothingQuality = 'high';
