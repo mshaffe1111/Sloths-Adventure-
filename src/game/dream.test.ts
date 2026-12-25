@@ -201,10 +201,18 @@ test('fruit is better than he is: led by one it stops, its nose goes up, and 0.6
   t.run(0.2);
   assert.equal(t.h.eats, 1);
   t.sim.stand(7700, 1470); t.run(3);
-  assert.ok(t.h.eats === 1 && Math.abs(t.h.tapir!.x - (6765 - 92)) < 30 && at().includes('tapir smells'), 'it left the fruit for him');
+  assert.ok(t.h.eats === 1 && Math.abs(t.h.tapir!.x - (t.h.row.fruits![1].x - 92)) < 30 && at().includes('tapir smells'), 'it left the fruit for him');
   const u = asleep(7350, 1330, 6560, 1340);
   u.run(0.4);
   assert.ok(u.h.scent === null && u.h.eats === null, 'he was far off, and it went by itself');
+});
+test('two fruits, one tapir: who stands and waits gets the near one, the way over dry; who goes on, up to 0.6 s late, and waits beyond the far one has led it past, to the find', () => {
+  for (const set of ['normal', 'easy'] as const) for (const [fork, late, i] of [['waits', 0.3, 1], ['find', 0.15, 2], ['find', 0.6, 2]] as const) {
+    const q = dreamWalk({ late, off: 10, fork, seed: 31 }, set, 140), first = q.log.find((o) => o.what === 'tapir smells' && (o.at === 1 || o.at === 2));
+    assert.ok(q.won && first?.at === i && q.finds === (i === 2 ? 1 : 0), `${set} ${fork} ${late}: ${first?.at}, finds ${q.finds}`);
+  }
+  // (both are what he sees there)
+  const f = toy('road').h.row, b = f.blooms.find((q) => q.sees)!; assert.ok(f.fruits!.slice(1, 3).every((q) => q.x > b.sees![0] && q.x < b.sees![1]));
 });
 test('a fruit it has slept by is eaten, for one dream; by the one after it has grown again', () => {
   const t = asleep(8650, 1520, 8560, 1510), sleepAt = (i: number) => { t.h.hangs = { i, t: 0, bend: 0 }; t.run(1.2); };
@@ -238,18 +246,18 @@ test('woken by a low flower with it under him, he is on its back, and not in its
   assert.ok(t.h.world === 'awake' && Math.abs(t.sim.p.y - (1540 - TAPIR.h)) < 3, `${t.sim.p.y}`);
 });
 test('the whole road, by a hand that answers: either fruit, either way past the next, Normal and Easy; 75 to 110 s for one that knows it; it can be got past the next fruits, and it can go to them', () => {
-  for (const [fork, past] of [['low', 'high'], ['high', 'low']] as const) {
+  for (const [fork, past] of [['waits', 'high'], ['find', 'low']] as const) {
     const q = dreamWalk({ late: 0.15, off: 10, fork, past, seed: 11 });
     assert.ok(q.won && q.t > 75 && q.t < 110, `${fork} ${past}: ${q.won} ${q.t.toFixed(0)} s`);
     assert.equal(q.log.some((o) => o.what === 'tapir smells' && o.at > 2), past === 'low');
-    assert.equal(q.finds, fork === 'high' ? 1 : 0);
+    assert.equal(q.finds, fork === 'find' ? 1 : 0);
     const e = dreamWalk({ late: 0.5, off: 30, loose: true, fork, past, seed: 77 }, 'easy');
     assert.ok(e.won && e.t < 130, `Easy ${fork} ${past}: ${e.won} ${e.t.toFixed(0)} s`);
   }
 });
 test('no dead end: who runs, hops and lets go as it comes for a while, anywhere, finds on; who always waits till it throws him, too', () => {
   for (const [k, from] of [20, 40, 47, 55, 64, 72, 60, 68].entries()) {
-    const r = dreamWalk({ late: 0.3, off: 15, loose: true, seed: 13 + k * 71, fork: k % 2 ? 'high' : 'low', past: k % 4 < 2 ? 'high' : 'low', lost: [from, from + 15] }, k % 3 === 2 ? 'easy' : 'normal', 240);
+    const r = dreamWalk({ late: 0.3, off: 15, loose: true, seed: 13 + k * 71, fork: k % 2 ? 'find' : 'waits', past: k % 4 < 2 ? 'high' : 'low', lost: [from, from + 15] }, k % 3 === 2 ? 'easy' : 'normal', 240);
     assert.ok(r.won, `lost from ${from} s on: ${r.t.toFixed(0)}`);
   }
   // (and from each twig under a fruit there is a way back up)

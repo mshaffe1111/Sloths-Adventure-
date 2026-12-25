@@ -1,5 +1,5 @@
 /**
- * TWO WORLDS ON ONE TREE BY TWO THUMBS (8-2's gray toy; DIRECT-65): npx tsx tools/testlink/dreamplay.mts <out dir> [up|side] [normal|easy] [late=0.3] [fork=low|high] [past=high|low] [pauses=0: s he stands on its back first]
+ * TWO WORLDS ON ONE TREE BY TWO THUMBS (8-2's gray toy; DIRECT-65): npx tsx tools/testlink/dreamplay.mts <out dir> [up|side] [normal|easy] [late=0.3] [fork=waits|find] [past=high|low] [pauses=0: s he stands on its back first]
  *   [most=200] [strip=0: a picture every so many ms] [from=0 to=999: of these seconds only] [seed=]
  * On the built page (build.py --toy w82), real touch events in real time: the left thumb steers, the right one flicks up and is lifted after 100 to 250 ms; to let go he lifts both. Where he goes: src/game/dreamPlays.ts,
  * the very hand of the tests. A picture at each thing that happens; what happened, last.
@@ -10,7 +10,7 @@ import { TAPIR } from '../../src/game/dream.ts';
 import { aloft, thumbs, type DreamHand, type DreamSees } from '../../src/game/dreamPlays.ts';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const [out, how = 'up', set = 'normal', ...rest] = process.argv.slice(2), val = (k: string) => rest.find((r) => r.startsWith(`${k}=`))?.split('=')[1], num = (k: string, d: number) => (val(k) ? +val(k)! : d);
-const LATE = num('late', 0.3) * 1000, PAUSE = num('pauses', 0) * 1000, MOST = num('most', 200), STRIP = num('strip', 0), FROM = num('from', 0), TO = num('to', 999), H8: DreamHand = { late: LATE / 1000, fork: (val('fork') ?? 'low') as 'low', past: (val('past') ?? 'high') as 'high' };
+const LATE = num('late', 0.3) * 1000, PAUSE = num('pauses', 0) * 1000, MOST = num('most', 200), STRIP = num('strip', 0), FROM = num('from', 0), TO = num('to', 999), H8: DreamHand = { late: LATE / 1000, fork: (val('fork') ?? 'waits') as 'waits', past: (val('past') ?? 'high') as 'high' };
 let seed = num('seed', 7); const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 const dist = path.join(path.dirname(fileURLToPath(import.meta.url)), 'dist-toy-w82'); fs.mkdirSync(out, { recursive: true });
 const TYPES: Record<string, string> = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2', '.mp3': 'audio/mpeg' };

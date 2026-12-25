@@ -35,9 +35,7 @@ function walk(s: DreamSees, x: number, keep: 'high' | 'low', into = false): Does
   const flat = can.filter((q) => q[1] - me[1] < (keep === 'high' ? 100 : 180)), best = (flat.length ? flat : can).sort((a, b) => (Math.abs(near(a) - near(b)) > 90 ? near(a) - near(b) : keep === 'high' ? a[1] - b[1] : b[1] - a[1]))[0], up = me[1] - best[1], edge = Math.abs(end - s.x);
   return { way: w, to: [best[0], best[0] + best[2]], flicks: edge > 48 ? 0 : up > 88 || near(best) > 135 ? 2 : (up < -100 && near(best) < 30) || (up < -120 && near(best) < 80) ? 0 : 1 };
 }
-/** the climb over the shelf: his feet's height, which way on, from which x, to which */
-const CLIMB: ReadonlyArray<readonly [number, -1 | 1, number, number]> = [[1060, 1, 7130, 7315], [945, 1, 7325, 7495], [830, -1, 7475, 7315], [715, -1, 7295, 7140]];
-export interface DreamHand { /** his thumb is so late, every time he has to look (s) */ late: number; fork?: 'low' | 'high'; past?: 'low' | 'high'; /** he flicks up to so many px too soon or too late (px) */ off?: number; /** his second flick comes 0.23 to 0.5 s after the first */ loose?: boolean }
+export interface DreamHand { /** his thumb is so late, every time he has to look (s) */ late: number; /** two fruits: he stands and waits, or leads it past the near one, to the find */ fork?: 'waits' | 'find'; past?: 'low' | 'high'; /** he flicks up to so many px too soon or too late (px) */ off?: number; /** his second flick comes 0.23 to 0.5 s after the first */ loose?: boolean }
 /** what his thumbs do here */
 export function thumbs(s: DreamSees, h: DreamHand): Does | null {
   if (s.world === 'hill') {
@@ -53,18 +51,21 @@ export function thumbs(s: DreamSees, h: DreamHand): Does | null {
     const B = s.blooms ?? [], X = (x: number) => B.find((f) => f.x === x)!, awake = s.world === 'awake', t = s.tapir ?? 0;
     // (fallen into the hole behind the first ledge, or not over it yet)
     if (s.x < 6640 && s.y > 1400) return awake ? walk(s, 6545, 'low', true) : walk(s, 5790, 'high');
-    const had = (k: number) => (s.gone instanceof Set ? s.gone.has(k) : (s.gone as readonly number[]).includes(k)), to = h.fork === 'high' && s.y < 1500 && !had(1) ? 6765 : 7790;
+    const had = (k: number) => (s.gone instanceof Set ? s.gone.has(k) : (s.gone as readonly number[]).includes(k));
     if (s.x < 7900) {
-      if (!awake && had(2)) return walk(s, 9310, 'high'); // (he is past it already, and has come back)
-      if (!awake && s.eats === 2 && s.x < 7430) return s.y > 1500 ? walk(s, 7230, 'low', true) : { way: s.x > 7230 ? -1 : 1, flicks: 0 }; // (off the end, and down into it)
-      if (!awake) return s.eats === null ? walk(s, to, 'low') : s.eats === 1 ? (s.y > 1500 ? walk(s, 7600, 'high') : walk(s, 7080, 'high', true)) : s.eats === 2 ? walk(s, 7230, 'low', s.y > 1550) : walk(s, to, 'low');
-      if (!s.finds && s.x < 7760) { // (up the crown to what there is to find: from each step to the middle of the next)
-        const c = CLIMB.find((q) => Math.abs(q[0] - s.y) < 20); if (c) { const d = c[3] - s.x; return s.stands === false ? { way: Math.abs(d) < 16 ? 0 : d > 0 ? 1 : -1, flicks: 0 } : (s.x - c[2]) * c[1] < 0 ? { way: c[1], flicks: 0 } : c[0] === 1060 && s.x > 7215 ? { way: -1, flicks: 0 } : { way: c[1], flicks: 2 }; }
-        if (s.y < 620) return { way: s.x < 7130 ? 1 : -1, flicks: 0 };
+      if (!awake) {
+        if (had(2)) return walk(s, 9310, 'high'); // (he is past it already, and has come back)
+        // (it is at one of them: back to the flower. Down in the hollow: to the one there)
+        if (s.eats !== null) return s.y > 1500 ? walk(s, 7230, 'low', true) : walk(s, 7080, 'high', true);
+        return h.fork === 'find' || had(1) || s.y > 1500 ? walk(s, 7570, 'high') : { way: 0, flicks: 0 }; // (he stands and waits; or goes on at once, and waits beyond the far one)
       }
-      if (s.eats === 1 && s.y < 1310) return s.y < 1100 ? walk(s, 8000, 'high') : s.y < 1250 ? (s.x < 6785 ? { way: 1, flicks: 0 } : { way: 1, flicks: 2 }) : s.x > 6915 ? { way: -1, flicks: 0 } : { way: -1, flicks: 1 };
-      if (s.y > 1400) return t > 7600 && s.eats === 2 ? (s.y < 1500 ? { way: 1, flicks: s.x > 7825 ? 2 : 0 } : { way: 1, flicks: s.x > 7630 ? 1 : 0 }) : walk(s, 7230, 'low', true);
-      return walk(s, 7080, 'low', true);
+      if (s.y < 1100) return walk(s, 8000, 'high'); // (the shelf)
+      if (Math.abs(t - 6830) < 60 && s.y < 1310 && s.x < 7160) return s.y < 1250 ? { way: 1, flicks: s.x < 6860 ? 0 : 2 } : s.x > 6980 ? { way: -1, flicks: 0 } : { way: -1, flicks: 1 };
+      if (Math.abs(t - 7420) < 60) { // (up on it, up to the twig, back to what there is to find, and out)
+        if (s.y > 1310) return s.y > 1500 ? walk(s, 7420, 'low') : walk(s, 7660, 'high');
+        return s.finds ? walk(s, 8000, 'high') : s.y > 1250 && s.x < 7160 ? { way: 1, flicks: 0 } : walk(s, 7480, 'high');
+      }
+      return s.y > 1310 ? walk(s, 7230, 'low', true) : walk(s, 7080, 'low', true);
     }
     const legs = [[8200, 9310, 8420], [9860, 11280, 10080]] as const, L = legs.find((q) => s.x < q[1] + 170);
     if (!L) return walk(s, 14000, 'high') && (Math.abs(s.x - B.at(-1)!.x) < 60 && awake ? { way: 1, flicks: 1 } : { way: 1, flicks: 0 });

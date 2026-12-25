@@ -214,6 +214,9 @@ export class DreamPiece implements StagePiece {
     // (as near as the next step lets it be: he must see where he will land, and no more. ruled 12-24)
     const h = this.hangs, w = h && (this.off > 0 || h.t < 0.4) ? this.to(h.i) : this.world, w1 = w === 'hill' ? 'awake' : w, y = h ? b[h.i].y + 130 : p.y;
     // (its nose goes up, and it goes for the fruit: that is seen, it and he and what is right before him; upright it was off the left edge)
+    // (asleep where there is a choice: all there is to choose from, till he goes on)
+    const S = w === 'dream' ? b.find((q) => q.sees && Math.abs(q.x - p.x) < 130 && Math.abs(q.y + 140 - p.y) < 200)?.sees : undefined;
+    if (S) { host.frame({ x0: Math.min(S[0], p.x - 60), x1: Math.max(S[1], p.x + 60), y0: y - 250, y1: y + 175, foot: 0.72, wide: 1.65, rate: 3.2 }); return; }
     const t = this.tapir, nose = this.world === 'dream' && !h && t && (this.scent || this.bites < 0.8) && Math.abs(p.x - t.x) < 480 && Math.abs(p.y - t.y) < 330, door = this.woke && this.world === 'awake' && this.out[0] > p.x && this.out[0] - p.x < 540 ? this.out[0] + 70 : 0, /* (awake for good: the door is in the picture) */ x1 = Math.max(door, this.ahead(w1, p.x, y, host));
     if (nose) { host.frame({ x0: Math.min(p.x - 105, t.x - 100), x1: Math.max(t.x + 130, Math.min(x1, p.x + 130)), y0: Math.min(y - 250, t.y - 190), y1: Math.max(y + 130, t.y + 30), foot: 0.72, wide: 1.64, rate: 5 }); return; }
     host.frame({ x0: p.x - 105, x1, y0: y - 250, y1: y + 175, foot: 0.72, wide: 1.64, rate: 1.7 });
