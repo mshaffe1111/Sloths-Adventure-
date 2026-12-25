@@ -20,6 +20,11 @@ Base: your branch with main f4ea3b3b5 and `world8.ts` (9720453e4) in it. Hand ov
 | | `levels.test.ts`: a fall must end. No water below: a proof of its own in your level's test, and the lead's word | he catches himself in every gap |
 | | `helpVoice.test.ts`: your goal words in its list, if you set `end` | |
 | 12 | **Your toy page** stays until World 8 ships. Its number is not the level's | |
+| 13 | **THE MONARCH'S SHADOW IS A BAT'S, everywhere** (the lead, 12-25, 3:56 PM): one outline for all of World 8, from DIRECT-62's sheet of her (286ccd984798585916d7baf647b5449bad2bad2b): `herWings` and `herWrapped` in `src/game/herShade.ts`. Never a butterfly, never a bat of your own. `her-shadow.jpg` shows who draws her how today; the list is in `HER-SHADOW.md` | not in it |
+| 14 | **A test that counts hearts must be able to go red.** `RealPlay` keeps him from every hurt; `r.safe = false; r.p.invincibleTimer = 0;` lets him be hurt (the first alone is not enough once he stands); and `p.health` does not exist, his hearts are `p.hp`. Plant a sure hurt once (the engine's own `damagePlayer(1, x)`, in the middle of the run) and see it fail. Falls take a heart either way | see `HEARTS.md` |
+| 15 | **A flag that lights up and is not taken:** with `travel: 'stay'` the game never thinks he is further on. `flagsMet: true` on the layout (ENG-W6LIGHTS) | no flag in it |
+| 16 | **Dot's line for who is lost** needs a key that begins with `struggle:lost`, or the setting "reminders" shuts it out. The test asks the setting itself: `helpAllows(engineGuideLine(text, id, { lost: { key } }), 'reminders', new Set())` must be true. Then look for it on the screen (DIRECT-65) | |
+| 17 | **Lean** is set for all nine in `direct/world8.ts`. Leave it out of your level; a test of yours that looks at the layout expects `lean: true` | |
 
 **Then play it to the END CARD, by touch, both ways up, in the game itself** (dev server, `__play('8-N', 1)`), and look at the card. On 8-7 that found a star nobody could win: the live 7-8 had the same fault.
 
