@@ -23,7 +23,7 @@ def tint(a, R): l = a[..., :3] @ LUM; return np.stack([np.interp(l, X_, R[:, i])
 def over(a, b): k = b[..., 3:] / 255; al = b[..., 3:] + a[..., 3:] * (1 - k); return np.dstack([(b[..., :3] * b[..., 3:] + a[..., :3] * a[..., 3:] * (1 - k)) / np.maximum(al, 1e-3), al])
 def place(a, size, about, to, deg=0., kx=1., ky=None, flip=False):
     ky = ky or kx; c, s = math.cos(math.radians(deg)), math.sin(math.radians(deg)); M = np.array([[c, -s], [s, c]]) @ np.diag([kx * (-1 if flip else 1), ky]); t = np.array(to, float) - M @ np.array(about, float); p = np.dstack([a[..., :3] * a[..., 3:] / 255, a[..., 3]]).astype(np.float32); p = np.clip(cv2.warpAffine(p, np.hstack([M, t[:, None]]).astype(np.float32), size, flags=cv2.INTER_CUBIC), 0, 255); p[..., :3] = np.clip(p[..., :3] / np.maximum(p[..., 3:] / 255, 1e-2), 0, 255); return p
-PAD = 80; P = up(1644, 2170, 267, 152, PAD); H, W = P.shape[:2]; Q = lambda pts: [(x + PAD, y + PAD) for x, y in pts]; SH = (H, W); yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); al = P[..., 3] / 255
+PAD = 200; P = up(1644, 2170, 267, 152, PAD); H, W = P.shape[:2]; Q = lambda pts: [(x + PAD, y + PAD) for x, y in pts]; SH = (H, W); yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); al = P[..., 3] / 255
 def head_paint(c, a, state):
     """c: his colours, a: how solid; the muzzle becomes a trunk, the ears get white tips"""
     # the box of the muzzle, the tooth: gone; his jaw ends round, under the trunk
@@ -43,8 +43,8 @@ def trunk(c, a, pts, creases, tip):
     open_ = nd.gaussian_filter((nd.binary_erosion(a > .5, iterations=6)).astype(np.float32), 2); ink = np.clip((8.5 - d) / 2, 0, 1) * (m > .02) * (1 - open_); f = lay(f, INK, ink); f = f * (1 - np.clip(1 - d / 60, 0, 1)[..., None] * open_[..., None]) + c * np.clip(1 - d / 60, 0, 1)[..., None] * open_[..., None]; c = c * (1 - m[..., None]) + f * m[..., None]; return c, np.maximum(a, m)
 TRUNK = [(880, 78), (946, 82), (1008, 104), (1054, 152), (1076, 220), (1086, 290), (1078, 334), (1040, 346), (1012, 324), (1004, 286), (978, 270), (930, 270), (880, 220)]; FOLDS = ([Q([(1006, 160), (1036, 172), (1064, 164)]), Q([(1012, 212), (1044, 224), (1076, 216)]), Q([(1016, 262), (1050, 274), (1084, 266)])], [Q([(1040, 318), (1052, 326), (1064, 320)])])
 SADDLE = Q([(262, 200), (430, 190), (640, 176), (668, 260), (640, 380), (600, 470), (560, 640), (250, 640), (226, 500), (222, 330)])
-def swims():
-    c, a = head_paint(tint(P, GRAY), al.copy(), 'open'); s = area(SH, SADDLE, 5); c = c * (1 - s[..., None]) + tint(P, PALE) * s[..., None]
+def swims(fur=None):
+    c, a = head_paint(tint(P, GRAY), al.copy(), 'open'); s = np.maximum(area(SH, SADDLE, 5 if fur is None else 2), 0 if fur is None else fur); c = c * (1 - s[..., None]) + tint(P, PALE) * s[..., None]
     c, a = trunk(c, a, Q(TRUNK), *FOLDS)
     return np.dstack([np.clip(c, 0, 255), np.clip(a, 0, 1) * 255])
 def save(a, n): ys, xs = np.where(a[..., 3] > 12); Image.fromarray(np.clip(a, 0, 255).round().astype(np.uint8)[ys.min():ys.max() + 1, xs.min():xs.max() + 1]).save(f'{out}/{n}.png')
