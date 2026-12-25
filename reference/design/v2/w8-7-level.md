@@ -61,12 +61,8 @@ Wall alone, nothing at stake (the log) → wall in time (the pond) → bridge al
 | The pond | `w8-water` |
 | The leaf that catches them | `w8c` firefly-leaf, laid flat |
 
-## New pictures, in the order I would buy them
-1. **The little one:** walking with its arms out and eyes shut, squashed, asleep on its feet, climbing. One animal, seven tints or seven small differences. It is on the screen every second. **Ruled by the lead (6:16 PM): baby sloths, each with a small blanket of its own color,** so that seven stay seven in a heap.
-2. **Pokey as the bridge,** belly up, seen from the side, with a middle that bends. In the toy he is drawn by code, and the bend, the shaking and the dents under their feet have to live on in the paint. **This is the hardest picture of the level.** First one still, beside the gray one.
-3. **Pokey bending over them.** Today his standing picture, tilted.
-4. **The nest with seven hollows,** empty and full.
-5. **Dot on foot, eyes shut.**
+## New pictures
+**Everything about paint is now in `w8-7-paint.md`:** a still made of what we own, and the shopping list with prices. The little ones are no baby sloths any more (the lead, 10:04 PM): they are the duckling, the otter and the capybara he brought home in 2-3, two of each, and the pangolin pup from 3-9 in the striped cap. Dot is the eighth.
 
 By code, and it should stay so: prints, fireflies, the "mm?", the faint picture of him in an opening.
 
