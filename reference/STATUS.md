@@ -12,9 +12,10 @@ Everything before, with every hash and ruling: `reference/archive/status/2026-12
 - 12-24, 1:26 PM: "You can make these decisions. You don't have to ask me for this stuff." Releases, first pictures of big things, spending: his.
 - His bar: "dont ever half ass a level like this again"; "Never allow this quality ever". No level goes out before the lead has played it whole at phone size, both shapes, and he has seen pictures.
 
-## WHAT IS OUT: 0.10.25. WHAT WAITS FOR HIS MERGE: 0.10.26, PR 103 (opened 6:01 PM, not a draft, clean)
+## 0.10.26 IS MERGED: PR 103, Matt, 6:09 PM, main b1670be5fa1bc4610ffd698127ad79426233b890 (same files as the checked head)
+Website run 51862203923 and APK run 51862203847 were running at 6:11 PM; the lead watches both and sends him the APK. Test link renewed to 0.10.26 at 6:12 PM.
 Head `t-eng-w6a-26` d19f04f2c11a4179a9777834a4b73b4758993401; run 51855490143: 37 of 37 green (CHECKED). REL-52 YES. The lead played 2-2, 4-3, 4-4, 5-1, 7-8 on its built page, both ways up: ten of ten to the door, nothing lost (CHECKED).
-After his merge: watch the deploy (gh-pages, deployment status), the APK on Releases (send it in the chat with the version in its file name), renew the test link (slug 6f9a6a43-ac66-4d58-a876-d14b7a84d968, base version 1798230407-9eef).
+Still to see: gh-pages and its deployment, the APK on Releases, sent in the chat with the version in its file name. Test link: slug 6f9a6a43-ac66-4d58-a876-d14b7a84d968.
 
 ## HIS PAGES (all private)
 | Level | What is on it | Page, version |
@@ -33,7 +34,7 @@ After his merge: watch the deploy (gh-pages, deployment status), the APK on Rele
 | 9-7 | gray, shorter pull, the cough as its end 4a2e080724e9512629c4a42041aa7683df252058 (folder w97e), 6:03 PM. He has not been told about the breath, on purpose | 6b98e723-7403-4f7a-92a7-9ffb95b83a75, 1798239810-0d43 |
 
 ## FIRST TOMORROW, IN THIS ORDER
-1. After his merge: the four steps above. Then ENG-W6MUD merges 0.10.26 into World 8's tree and runs the full list once.
+1. Whatever is left of the release above. Then ENG-W6MUD merges 0.10.26 into World 8's tree and runs the full list once.
 2. DIRECT-68's find: `partSheet.ts` cut a part out of its picture before the picture was in and kept the blank for the whole stage. World 7's stone pieces use the same file: LOOK WHETHER THE LIVE GAME HAS IT, cure in the next release. New rule for builders: a level is looked at in the game itself, not only on its toy page.
 3. 8-3: the thumb that flicks quite at random is lost at monkey 20 again and again (CHECKED: 9 and 6 times in 150 s; before the cure 8 and 9).
 4. 8-5's opening is not good enough (CHECKED, told Matt): upright a black empty sky over a straight strip of leaves, the lamp's light a hard triangle with plain white dots. ENG-W5F with ART-W6.
@@ -76,7 +77,7 @@ Red on it, all known: 8-8's bow (until 8-5 has the line), 8-6's last flag too fa
 ENG-BOTS2's help rule and the nuts (two patches, 3e03ef2d28a22bbd9cc8c55fbe0497a4ae14e29e), DIRECT-63's two loading cures (4-3 26.8 to 23.6 s, one run), partSheet's cure, 10-9's list. The older list: `reference/handoffs/after-world-7-tree.md` and the archive page.
 
 ## WAITING FOR MATT
-The merge of PR 103. Welcome, none blocks: his words on 8-3, 8-5, 9-5, 9-7. Only he can open the lock, the seeds and the draw check for ENG-LIGHT's session (told once).
+Nothing. Welcome: his words on 8-3, 8-5, 9-5, 9-7. Only he can open the lock, the seeds and the draw check for ENG-LIGHT's session (told once).
 
 ## KEEP
 Lane looks every 30 minutes while a lane runs; about 25 machines is the ceiling, one stays free for Matt; every lane's push carries [skip ci]. Nothing is bought: Hugging Face about $48 by the log, $10 stays; World 9 later about $2, with a price and his yes. Long runs only as a tracked background task. A test hand lifts, does what it was taught, and one run holds. No drawn thumb, ring or arrow anywhere.
