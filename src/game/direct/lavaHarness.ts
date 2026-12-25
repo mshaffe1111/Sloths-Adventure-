@@ -7,6 +7,8 @@ import { BOULDER, FLIP, type FlipRow } from '../flipStep.ts';
 import type { DirectLayout, Floor, Setting } from './lay.ts';
 
 export const LAVA_TOY = '9-95';
+/** the same in its paint, at noon (ART-W6; crustPaint.ts): a number of its own, so the gray one stays gray */
+export const LAVA_PAINT_TOY = '9-97';
 /** THE WALLS, from the bottom up, drawn as tools/engine/flipwall.mjs reads them: `o` red, `b` black, `S` he begins on it, `B` the boulder comes down on it, `x` only the boulder can reach it; and `^`
  *  the ground at the first one's foot. `jump` is SCOUT-W7's. `hunt`: the boulder's first hop is onto a step that was black, straight down to him; it can be done without the jump, however he has colored it.
  *  `lead`: all of it black but the one he cannot reach; in every short way the boulder's landing on that one is the end. `five`: the hop everybody makes first, up to the right, costs nine; left first, and it is five */
@@ -64,3 +66,4 @@ export function lavaToyLayout(_s: Setting, which: Sketch95 = 'sketch'): DirectLa
     beats: [{ name: 'the steps', x0: 0, x1: 3000, floors: [{ x0: 0, x1: 3000, y: F, style }], flips }],
   };
 }
+export const lavaPaintLayout = (s: Setting, which: Sketch95 = 'sketch'): DirectLayout => { const { gray: _gray, ...l } = lavaToyLayout(s, which); return { ...l, lean: true as const }; };

@@ -2147,7 +2147,7 @@ function carryUp(c: CanvasRenderingContext2D, img: HTMLImageElement, up: StripUp
 /** (ENG-LIGHT) and in an hour's dark water under it lie a few long lights, on toward him (farWater.ts) */
 function layFarLights(ctx: CanvasRenderingContext2D, near: Layer, camX: number, vw: number, vh: number, s: number, yOff: number): void {
   const hour = skyHour(), { top, dh } = stripTop('near', vh, s, yOff), y = top + dh * (1 - FAR_WATER.over);
-  if (!hour || y >= Math.min(vh, backdropStop)) return;
+  if (!hour || hour.deep || y >= Math.min(vh, backdropStop)) return;
   const pitch = tileW(near) * s * STRIP_FIT.near.k;
   drawFarLights(ctx, hour.pool.col, -((camX * 0.42) % pitch), y, vw, Math.min(vh, backdropStop), s);
 }
@@ -2183,7 +2183,7 @@ function sinkInDark(c: CanvasRenderingContext2D, cv: HTMLCanvasElement, bw: numb
   g.drawImage(cv, 0, cv.height - n, bw, n, 0, 0, 1, 1);
   g.drawImage(t, 0, 0, 1, 1, 0, 0, 96, 32);
   const hour = skyHour();
-  g.fillStyle = hour ? hour.gray[2] : 'rgba(8, 5, 12, 0.72)';
+  g.fillStyle = hour ? hour.deep ?? hour.gray[2] : 'rgba(8, 5, 12, 0.72)';
   g.globalAlpha = hour ? 0.8 : 1;
   g.fillRect(0, 0, 96, 32);
   g.globalAlpha = 1;
