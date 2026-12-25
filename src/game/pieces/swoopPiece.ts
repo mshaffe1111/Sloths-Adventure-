@@ -16,6 +16,8 @@ import { drawNearWindow, QUIET, type Watcher } from '../swoopQuiet.ts';
 import { darkAt, drawCover, drawFoot, drawGrowingLeaf, drawLaidLeaf, ENDS } from '../swoopEnds.ts';
 import { bedsOn, crestsOf, dipOf, leapFrom, newFlight, SLEEPER, SWOOP, swoopStep, treetopsOf, type Crest, type Flight, type SwoopEvent, type SwoopRow, type Treetops } from '../swoop.ts';
 import { shadowAt, shadowWay, type WayPoint } from '../swoopShadow.ts';
+import { canopyReady } from '../swoopLeafArt.ts';
+import { breathReady } from '../swoopBreathArt.ts';
 import { farReady, paintBough } from '../swoopFar.ts';
 import { greatReady } from '../swoopGreat.ts';
 import { kinOf, sleepersReady } from '../swoopSleepers.ts';
@@ -147,7 +149,7 @@ export class SwoopPiece implements StagePiece {
     this.masts = this.crests.flatMap((c) => (c.mast ? [{ x: c.x + c.mast[0], y: c.y - c.mast[1], foot: this.tops.at(c.x + c.mast[0]), found: NaN }] : []));
   }
   exit() { notes(DOOR); }
-  settle() { if (!this.gray) { warmTreetops(this.row); sleepersReady(); greatReady(); farReady(); } warmHeroRope(); }
+  settle() { if (!this.gray) { warmTreetops(this.row); sleepersReady(); greatReady(); farReady(); breathReady(); canopyReady(); } warmHeroRope(); }
   step(dt: number, host: PieceHost) {
     // (he is wide awake, and quiet: no great yawn, arms up and mouth open, among a hundred who sleep)
     stayAwake(host.t);

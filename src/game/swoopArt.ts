@@ -268,7 +268,7 @@ export function drawBedLight(ctx: CanvasRenderingContext2D, c: Crest, call = 0, 
 export function drawWindow(ctx: CanvasRenderingContext2D, c: Crest, on: number, high: number, t: number, flat = false): void {
   const k = Math.max(0, Math.min(1, (high - 40) / 80)) * Math.max(0, Math.min(1, (on + 160) / 120)) * Math.max(0, Math.min(1, (760 - on) / 160));
   const step = 11 * 0.5, u = (t % (2 * step)) / step, walk = u < 1 ? u : 2 - u, g = ctx.globalAlpha;
-  if (!flat && farReady()) return paintWindow(ctx, c.x - 330, c.y - 130, k, walk, Math.abs(Math.sin(t * Math.PI * 2)) * 1.5);
+  if (!flat && farReady()) return paintWindow(ctx, c.x - 330, c.y - 130, k, t);
   ctx.save(); ctx.translate(c.x - 330, c.y - 130);
   // (the far tree it is in, always there)
   ctx.fillStyle = flat ? SKETCH.far : '#141d2b'; ctx.beginPath(); ctx.moveTo(-62, 900); ctx.quadraticCurveTo(-48, 60, -78, -70); ctx.quadraticCurveTo(0, -150, 78, -70); ctx.quadraticCurveTo(48, 60, 66, 900); ctx.fill();
