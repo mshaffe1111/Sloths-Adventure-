@@ -39,6 +39,8 @@ export class SleepwalkPiece implements StagePiece {
   get row(): Sleepwalk['row'] { return this.run.row; }
   /** both halves, and he goes from the one to the other as he likes: the ground's rule; the tree with whom he has brought, `n` of them, asleep in its doors till he hangs in it; s since they went in at the door (-1: not yet) */
   private declare land_: GroundWalk | null; private declare tree: { run: Sleepwalk; ids: number[]; n: number } | null; private declare inside: number;
+  /** he has brought all seven home to their door himself: nobody is left for the fireflies to fetch (what the level's own star is for) */
+  get allSeven(): boolean { const w = this.land_?.walkers; return !!w?.length && w.every((q) => q.how === 'home'); }
   /** at their door Dot counts them again: so many said, how long ago; how many sat there, as she counted the last of them */
   private declare count2: { n: number; t: number }; /** where he stood when they leaned on him */ private leanX = 0;
   /** whose need he is told of: when they are in at the door, the tree's */
