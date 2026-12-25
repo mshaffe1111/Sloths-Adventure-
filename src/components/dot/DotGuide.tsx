@@ -11,7 +11,8 @@ import { DotSay } from '../../game/dotSay.ts';
 import { PUZZLE_STEPS, laidAhead, laidSoon } from '../../game/dotTips.ts';
 import { dotLine, dotText, engineGuideLine, passedKeys, swapLine } from '../../game/dotLines.ts';
 import { countedText, FADE_K, GUIDE, GuideQueue, hushAll, isUrgent, repeatHoldPx, wholeHoldPx, noteSaid, roomMaySay, readMs, storyWaits, wordCount, type GuideLine, type LessonPlace, type LineMoment, type MoveId, type Showing, type TickEnv, type TopicId } from '../../game/dotGuide.ts';
-import { MoveWatch, StruggleWatch, inDanger, needsEyes, type DeathCause, type StruggleHelp } from '../../game/dotGuideWatch.ts';
+import { breathFellAt } from '../../game/breathAim.ts';
+import { MoveWatch, POND_DUE, StruggleWatch, pondRoom, inDanger, needsEyes, type DeathCause, type StruggleHelp } from '../../game/dotGuideWatch.ts';
 import { SKIP_ARM_MS, SKIP_DONE, SKIP_DONE_MS, dotHelp, helpAllows, markMoveDone, markSkillSeen, markSkipOffered, markTapLearned, movesDone, offersSkip, seenSkills, skipTapCounts, skipTips, tapLearned, type DotHelp } from '../../game/dotGuideHelp.ts';
 import { recorder } from '../../game/playRecorder.ts';
 import { cardTrail, touchTime } from '../../game/dotCardHit.ts';
@@ -455,7 +456,8 @@ export class GuideRun {
 
   sayHelp(h: StruggleHelp, topic: TopicId | undefined): void {
     const v = helpVoice(h.text, this.dot, !!speakerOn('Flicker', this.view.w5, this.view.px, viewNow(this.view)));
-    this.say({ key: h.key, text: v.text, kind: 'struggle', who: v.who, topic: topic ?? (h.kind === 'kicks' ? 'controls' : undefined), source: 'struggle' });
+    if (h.cause === 'breath' && this.help !== 'quiet') pondRoom(this.queue, this.clock);
+    this.say({ key: h.key, text: v.text, kind: 'struggle', who: v.who, topic: topic ?? (h.kind === 'kicks' ? 'controls' : undefined), source: 'struggle', ...(h.cause === 'breath' ? POND_DUE : {}) });
   }
 
   /**
@@ -1836,7 +1838,8 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
         }
         if (v.lives < run.prevLives) {
           const fell = run.alive.y > v.levelH - 140 || (run.alive.falling && !run.alive.foe);
-          const h = run.struggle.death(run.alive.x, run.alive.y, deathCause(v, run.alive, fell), run.help === 'teach');
+          const pond = v.lostTo === 'water' ? breathFellAt(v.platforms, run.alive.x) ?? undefined : undefined;
+          const h = run.struggle.death(run.alive.x, run.alive.y, pond ? 'breath' : deathCause(v, run.alive, fell), run.help === 'teach', pond);
           // (two deaths at a puzzle are its two failed tries: the puzzle's own next step, not the death help)
           const atPuzzle = !!run.puzzle && Math.abs(run.alive.x - run.puzzle.x) < PUZZLE_NEAR;
           if (h && !(atPuzzle && run.puzzleHelp())) run.sayHelp(h, h.cause === 'fall' || h.cause === 'gapWide' ? 'gap' : h.cause === 'foe' ? 'foe' : h.cause === 'pushLog' || h.cause === 'water' ? 'log' : h.cause === 'crumble' ? 'crumble' : undefined);

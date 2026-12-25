@@ -337,7 +337,7 @@ import { W2_FRAMES } from './w2PropsData.ts';
 import { drawEdgeMarks, drawThingMark, edgeMarks, safeInsets, stillMarks, thingMark, type EdgeMark, type MarkView, type ThingMark } from './edgeMarker.ts';
 import { cardTrail } from './dotCardHit.ts';
 import { lineFaces, type Face } from './followFaces.ts';
-import { aimBreaths, noteArrivals, type BreathWatch } from './breathAim.ts';
+import { aimBreaths, breathFellAt, breathMore, noteArrivals, type BreathWatch } from './breathAim.ts';
 import type { PodCost } from './podfall.ts';
 import { raceEndLine } from './pacer.ts';
 import { fallPriceAt, LedgeMemory } from './fallPrice.ts'; // ENG-W5T
@@ -832,6 +832,8 @@ export class GameEngine {
    *  aimed and not yet reached */
   private readonly breathLags = new Map<string, number>();
   private breathWatch: BreathWatch[] = [];
+  /** his put-backs at each breathing row, by its clock (breathAim.ts BREATH_HELP) */
+  private readonly breathFalls = new Map<string, number>();
   /** the stage's bar and its phrases (phrase.ts; ENG-34A, the ONE CLOCK): made at the start of a stage with a tempo, stepped right after
    *  the clock, told of every put-back. null on a stage with no tempo */
   private bar: BarRun | null = null;
@@ -1776,6 +1778,7 @@ export class GameEngine {
     // the stage's beats (beat.ts, clock.ts): every hazard on a beat reads them; the game's time is kept
     this.clock = beatClock(st.clocks ?? [], this.easy, this.clock.time());
     this.breathLags.clear();
+    this.breathFalls.clear();
     this.breathWatch = [];
     // (the stage's bar on that same clock, and its listening ledges: phrase.ts)
     this.bar = st.tempo ? new BarRun(st.tempo, this.easy, st.ledges ?? []) : null;
@@ -7644,6 +7647,12 @@ export class GameEngine {
 
   /** a put-back off 1-1 at world x: counted at its piece; at the 3rd, Dot's taught line for it, once (after a lost life: `later`) */
   private rungPutBack(fx: number, later = false) {
+    const breath = breathFellAt(this.platforms, fx);
+    if (breath && !this.easy) {
+      const n = (this.breathFalls.get(breath) ?? 0) + 1;
+      this.breathFalls.set(breath, n);
+      if (breathMore(n) > breathMore(n - 1)) this.clock.rest(breath, breathMore(n));
+    }
     const rung = this.rung;
     // (no help in a boss fight: Dot's lines there are the fight's own)
     if (!rung || (this.boss && !this.boss.defeated)) return;
@@ -7657,7 +7666,8 @@ export class GameEngine {
     const act = rung.putBack(piece);
     if (!act.say) return;
     // (a crumbling ledge drawn in the spire's stone look: its own words, spireArt.ts LEDGE_LOOK)
-    const text = own ? own.text : piece.move === 'cross' && this.spire ? dotText(LEDGE_LOOK.crumbleTip) : rungLine(piece.move, lessonInputMode());
+    // (nor the ride's words at a breathing pond: its pads never swing close, and Dot has just told him to keep hopping, dotGuideWatch.ts)
+    const text = own ? own.text : breath && piece.move === 'ride' ? null : piece.move === 'cross' && this.spire ? dotText(LEDGE_LOOK.crumbleTip) : rungLine(piece.move, lessonInputMode());
     // (the recorder, help.md §5: the line given (or none taught), its piece's key, the put-backs there, the setting, the move)
     recorder.event('help', `${text ? 'move' : 'untaught'} ${piece.k} ${act.count} ${this.easy ? 'E' : 'N'} ${own ? 'its own' : piece.move}`);
     if (!text) return;
