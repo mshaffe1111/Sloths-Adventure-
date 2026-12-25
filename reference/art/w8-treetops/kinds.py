@@ -81,17 +81,20 @@ needles('needleB', 230, (1060, 700), [(4, .52, .46, .40, .30, 6), (2, .34, .32, 
 needles('needleC', 150, (760, 520), [(2, .46, .34, .44, .36, 7), (1, .32, 0, .5, .54, 9)])
 # ---- WHAT STANDS BEHIND THE HILLS and breaks their outline: whole trees and a bough, a little into the blue of the distance, so that nobody takes them for leaves to land on
 FAR, extra = np.array((17, 48, 80.)), {}
-def stand(name, kind, V, P, wide, away=.36):
-    h, w = V.shape; ys, xs = np.where(P > .3); V, P = (q[ys.min():ys.max() + 1, xs.min():xs.max() + 1] for q in (V, P)); h, w = V.shape; yy = np.mgrid[0:h, 0:w][0] / h; v = np.clip(V * (1.0 - .5 * yy), 0, 1); col = np.stack([np.interp(v, X, RAMPS[kind][:, i]) for i in range(3)], -1); col = col * (1 - away) + FAR * away; P = P * np.clip((1 - yy) / .12, 0, 1)
+def stand(name, kind, V, P, wide, away=.36, dim=1.):
+    h, w = V.shape; ys, xs = np.where(P > .3); V, P = (q[ys.min():ys.max() + 1, xs.min():xs.max() + 1] for q in (V, P)); h, w = V.shape; yy = np.mgrid[0:h, 0:w][0] / h; v = np.clip(V * dim * (1.0 - .5 * yy), 0, 1); col = np.stack([np.interp(v, X, RAMPS[kind][:, i]) for i in range(3)], -1); col = col * (1 - away) + FAR * away; P = P * np.clip((1 - yy) / .12, 0, 1)
     p = np.dstack([col * P[..., None], P * 255]).astype(np.float32); k = wide * C.HI * .8 / w; p = cv2.resize(p, None, fx=k, fy=k, interpolation=cv2.INTER_AREA); p[..., :3] /= np.maximum(p[..., 3:] / 255, 1e-3); extra[name] = np.clip(p, 0, 255).round().astype(np.uint8)
 def whole(a, tone=.5, far=40): t, al = leaf(a, far); return tone + (t - .42) * .42, al
-stand('palm0', 'fan', *whole(cut(M + 'M-09-b.png', (0, 0, 785, 1500), [(0, 60), (330, 60), (345, 75), (440, 75), (455, 20), (785, 60), (785, 1500), (0, 1500)])), 190); stand('palm1', 'fan', *whole(cut(M + 'M-10-b.png')), 200)
+stand('palm0', 'fan', *whole(cut(M + 'M-09-b.png', (0, 0, 785, 1500), [(0, 60), (330, 60), (345, 75), (440, 75), (455, 20), (785, 60), (785, 1500), (0, 1500)])), 190, .4, .62); stand('palm1', 'fan', *whole(cut(M + 'M-10-b.png')), 200, .4, .62)
 stand('tree0', 'round', *whole(cut(M + 'M-09-a.png', (0, 0, 1156, 1300))), 300)
 bt, ba = whole(cut(B + 'w1-mid.webp', (384, 626, 850, 905), [(150, 96), (240, 92), (250, 110), (360, 90), (466, 180), (466, 279), (380, 279), (300, 200), (150, 279), (100, 279), (60, 120)]), .5)
-stand('bough0', 'roof', *lay((760, 460), [((bt, ba), 440, 110, 560, 0, .42, False), (cei, 250, 128, 330, 4, .34, True), (cei, 300, 60, 420, -3, .5, False)] ), 250)
+stand('bough0', 'roof', *lay((760, 460), [((bt, ba), 440, 110, 560, 0, .42, False), (cei, 255, 132, 330, 4, .34, True), (cei, 300, 72, 420, -3, .5, False)] ), 250)
 fw, fh = 900, 1500; bits = []
 for r in range(12): y = .86 - r * .069; bits += star(fw / 2 + rng.uniform(-8, 8), y * fh, 7 if r < 10 else 5, (.27 - r * .0185) * fh, .28 + r * .024, 92 if r < 10 else 60)
 stand('fir0', 'needle', *lay((fw, fh), bits, 6, 9), 200, .36)
+# ---- the great trunks one sees in the gaps: World 1's own tree, with its forks and its roots, and the strangler fig on its many legs
+def whole2(a, tone=.4, far=70): t, al = leaf(a, far); al = nd.gaussian_filter(nd.binary_fill_holes(al > .5).astype(np.float32), .6) * 0 + al; return tone + (t - .42) * .5, al
+stand('stem0', 'roof', *whole2(cut(B + 'w1-mid.webp', (480, 430, 1580, 1268))), 330, .22); stand('stem1', 'roof', *whole2(cut(M + 'M-10-a.png', (60, 150, 925, 745))), 300, .22)
 C.MORE = extra; C.OF = of
 if __name__ == '__main__':
     C.out = out; C.pack(); J = json.load(open(out + '/crowns.json'))
