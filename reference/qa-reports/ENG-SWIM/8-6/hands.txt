@@ -43,3 +43,11 @@ upright 390 x 844: 21 things; seen under 1 s before he was lowest: 0
 upright 360 x 640: 21 things; seen under 1 s before he was lowest: 2
   wave 11, the dip's bottom: 0.00 s when he let go, 1.00 s when he was lowest
   wave 12, the dip's bottom: 0.00 s when he let go, 0.80 s when he was lowest
+
+THE TREE THAT BREATHES, 40 runs a hand (tools/inspect/swoopHands.ts --waves breath)
+an ordinary hand, 0.3 s      40/40 there; the first try gets past 7 of 7 (all of them, first try: 33); lost, middle 0, 9 in 10 at most 1; 27 s; thumps 9, not over 2, woke somebody 0; tries lost a flight on each wave: 0.0 0.1 0.0 0.0 0.1 0.1 0.1
+a slow hand, 0.5 s           40/40 there; the first try gets past 7 of 7 (all of them, first try: 27); lost, middle 0, 9 in 10 at most 2; 30 s; thumps 28, not over 8, woke somebody 0; tries lost a flight on each wave: 0.1 0.0 0.0 0.1 0.3 0.1 0.3
+holds on all the way         0/1 there; the first try gets past 0 of 7 (all of them, first try: 0); lost, middle 15, 9 in 10 at most 15; 60 s; thumps 0, not over 15, woke somebody 0; tries lost a flight on each wave: 15.0 0.0 0.0 0.0 0.0 0.0 0.0
+never holds                  0/1 there; the first try gets past 0 of 7 (all of them, first try: 0); lost, middle 20, 9 in 10 at most 20; 60 s; thumps 22, not over 0, woke somebody 0; tries lost a flight on each wave: 20.0 0.0 0.0 0.0 0.0 0.0 0.0
+taps like a clock, 48 ways   1/48 there; the first try gets past 0 of 7 (all of them, first try: 0); lost, middle 8, 9 in 10 at most 17; 60 s; thumps 543, not over 126, woke somebody 0; tries lost a flight on each wave: 4.3 2.5 0.9 0.1 2.0 0.0 0.0
+taps at random               0/40 there; the first try gets past 0 of 7 (all of them, first try: 0); lost, middle 8, 9 in 10 at most 11; 60 s; thumps 626, not over 26, woke somebody 0; tries lost a flight on each wave: 1.5 1.8 1.8 0.7 2.3 0.0 0.0

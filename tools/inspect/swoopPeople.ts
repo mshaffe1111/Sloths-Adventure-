@@ -29,7 +29,7 @@ export function person(o: Person, seed: number, follows = false): Hand {
       else if (on >= 0 && c[on].land) { const b = bed(c[on]); if (e.what === 'thump') flare += 12 + r() * 15; else off += (c[on].x + (b[0] + b[1]) / 2 - e.x) * 0.6; }
       else if (e.what === 'thump' || e.what === 'woke') left += 0.04 + r() * 0.05; else left -= 0.03 + r() * 0.04;
     }
-    if (f.mode === 'perch' || f.mode === 'down') { seen.length = 0; due = -1; folded = q.crest - 1; if (f.mode === 'down' || f.stale) { down = false; wait = t + 0.35; } else if (t > wait) down = true; return down; }
+    if (f.mode === 'perch' || f.mode === 'down') { seen.length = 0; due = -1; folded = q.crest - 1; if (f.mode === 'down' || f.stale) { down = false; wait = t + 0.35; } else if (t > wait && breathes(q, o.late)) down = true; return down; }
     let i = 0; c.forEach((k, z) => { if (k.x - k.flat[0] <= f.x) i = z; });
     const sh = follows ? q.other() : null;
     seen.push({ t, x: f.x, y: f.y, vy: f.vy, over: bottom(q, f.x) - f.y, mode: f.mode, other: sh ? sh.held : null });
@@ -68,6 +68,8 @@ export function person(o: Person, seed: number, follows = false): Hand {
     return down;
   };
 }
+/** standing on the rim of a tree that breathes he waits till he has seen them begin to breathe out */
+const breathes = (q: SwoopPiece, late: number): boolean => { const l = q.lungs.find((k) => k.i === q.crest); return !l || q.f.y < l.c.y - 20 || (l.out && l.t >= late && l.t < late + 0.35); };
 const bed = (c: SwoopPiece['crests'][number]): [number, number] => bedsOn(c).reduce((a, b) => (b[1] - b[0] > a[1] - a[0] ? b : a));
 /** over the bottom of the dip as he let go */
 const over0 = (q: SwoopPiece): number => bottom(q, q.f.x) - q.f.foldY;

@@ -2,7 +2,7 @@
  * HANDS FOR 8-6's FLYING (ENG-SWIM), on the real piece (pieces/swoopPiece.ts) with its own rules, no page: thousands of flights in a second.
  *   people   see the picture `late` s late, wobble, begin with a guess at when to open, and learn from each miss (a thump: sooner; not over: later)
  *   cheats   hold on all the way, never hold, tap like a clock, tap at random: none may do as well as somebody who looks
- *   npx tsx tools/inspect/swoopHands.ts [--waves whole|six|on|land] [--runs 60]
+ *   npx tsx tools/inspect/swoopHands.ts [--waves whole|six|on|land|breath] [--runs 60]
  */
 import '../../src/game/headlessDom.ts';
 import { SwoopPiece } from '../../src/game/pieces/swoopPiece.ts';

@@ -57,7 +57,7 @@ export function drawTreetops(ctx: CanvasRenderingContext2D, r: SwoopRow, v: { x:
 
 type View = { x: number; y: number; w: number; h: number };
 /** THE PLAIN GRAY SKETCH (the stage laid `gray`, pieces/grayPiece.ts; the lead, 12-24: nothing goes to Matt with a stand-in on a painted ground): flat tones on its flat night, no paint */
-const SKETCH = { hill: '#5c5c66', rim: '#8e8e9a', trunk: '#73737f', far: '#2a2a31', moon: '#a4a4ae' } as const;
+export const SKETCH = { hill: '#5c5c66', rim: '#8e8e9a', trunk: '#73737f', far: '#2a2a31', moon: '#a4a4ae' } as const;
 /** the moon a plain disc, drifting slowly back past him; `along` 0 at the start, 1 at the end */
 export function sketchMoon(ctx: CanvasRenderingContext2D, v: View, along: number): void {
   const up = v.h > v.w, r = up ? v.w * 0.24 : v.h * 0.24;

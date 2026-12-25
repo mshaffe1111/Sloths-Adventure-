@@ -9,6 +9,7 @@ import type { ThumbReader } from '../thumbs.ts';
 import { sound } from '../audio.ts';
 import { drawLeafBit } from '../leafSprites.ts';
 import { warmHeroRope } from '../heroRope.ts';
+import { drawBreath, drawMast, Lungs } from '../swoopBreath.ts';
 import { drawCanopy, RIG_OVER, SwoopRig } from '../swoopRig.ts';
 import { bedsOn, crestsOf, dipOf, leapFrom, newFlight, SLEEPER, SWOOP, swoopStep, treetopsOf, type Crest, type Flight, type SwoopEvent, type SwoopRow, type Treetops } from '../swoop.ts';
 import { shadowAt, shadowWay, type WayPoint } from '../swoopShadow.ts';
@@ -38,6 +39,8 @@ const KIND = { after: 2, more: 0.18, most: 3 } as const;
 const VIEW = { in: { up: 0.15, side: 0.24 }, crest: { up: 0.4, side: 0.4 }, home: { up: 0.62, side: 0.84 }, least: { up: 0.13, side: 0.05 }, most: { up: 0.66, side: 0.68 }, ease: 7, dive: 15, /** the next wave is laid in the picture so far before its crest, and so much is seen under its lowest leaves (px) */ soon: 150, under: 34 } as const;
 /** the light on the last bed calls after so many tries lost there: so far before the crest's edge (px), so low over the bed (px), and swells in so long (s) */
 const CALL = { after: 2, before: 40, low: 330, swells: 0.12 } as const;
+/** he is up on a dead top if he comes this near its middle, and at most this much under its tip (px) */
+const MAST = { wide: 58, short: 42 } as const;
 /** somebody asleep: where, on which crown (or in which wave's dip), and when he woke */
 interface Asleep { x: number; y: number; crown: number; dip: number; woke: number; /** one eye, since when */ peeks: number; /** him on his belly, since when */ sat: number }
 interface Bit { x: number; y: number; vx: number; vy: number; at: number; c: number; r: number }
@@ -46,9 +49,13 @@ export class SwoopPiece implements StagePiece {
   readonly kind = 'swoop';
   readonly layers: readonly PieceLayer[];
   readonly thumb = new AnyFinger();
-  readonly tops: Treetops;
+  tops: Treetops;
   readonly crests: Crest[];
   readonly asleep: Asleep[] = [];
+  /** the trees that breathe */
+  readonly lungs: readonly Lungs[];
+  /** the dead tops, and when he came up there (game time) */
+  readonly masts: Array<{ x: number; y: number; foot: number; found: number }>;
   /** how often somebody woke */
   woken = 0;
   bumps = 0;
@@ -69,7 +76,7 @@ export class SwoopPiece implements StagePiece {
   private up = NaN;
   readonly f: Flight;
   /** what happened, and when (game time): for the tests and the toy's play log */
-  readonly log: Array<{ what: SwoopEvent['what'] | 'woke' | 'gust'; v: number; t: number; x: number; y: number }> = [];
+  readonly log: Array<{ what: SwoopEvent['what'] | 'woke' | 'gust' | 'mast'; v: number; t: number; x: number; y: number }> = [];
   /** the crest he has come to, tries lost, and is he done (his thumbs his own again) */
   crest = 0;
   lost = 0;
@@ -96,6 +103,9 @@ export class SwoopPiece implements StagePiece {
     this.peak = this.crests.reduce((a, c, i) => (c.y < this.crests[a].y ? i : a), 0);
     const z = this.crests[this.crests.length - 1]; this.past = z.x + Math.max(...bedsOn(z).filter(([a, b]) => b - a >= 60).map(([, b]) => (b < z.flat[1] ? b : -Infinity)), z.sleepers ? -Infinity : z.flat[1]) + AGAIN.past;
     this.way = shadowWay(row);
+    this.lungs = this.crests.flatMap((c, i) => (c.breath ? [new Lungs(c, i)] : []));
+    if (this.lungs.length) this.tops = { ...this.tops, lift: (x, y) => this.lungs.reduce((a, q) => Math.max(a, q.lift(x, y)), 0) };
+    this.masts = this.crests.flatMap((c) => (c.mast ? [{ x: c.x + c.mast[0], y: c.y - c.mast[1], foot: c.y, found: NaN }] : []));
   }
   settle() { if (!this.gray) warmTreetops(this.row); warmHeroRope(); }
   step(dt: number, host: PieceHost) {
@@ -104,7 +114,7 @@ export class SwoopPiece implements StagePiece {
     if (!this.took) { this.took = true; host.thumbs?.(this.thumb); }
     const f = this.f, held = this.thumb.held;
     this.bits = this.bits.filter((b) => host.t - b.at < 1.1);
-    if (this.back) { this.comeBack(dt, host); return; }
+    if (this.back) { for (const q of this.lungs) q.step(dt, null, false); this.comeBack(dt, host); if (!this.back) this.lungs.find((q) => q.over(f.x))?.set(); return; }
     if (this.slide) {
       const s = this.slide; s.t += dt;
       const u = Math.min(1, s.t / 0.55), k = u * u * (3 - 2 * u);
@@ -112,12 +122,16 @@ export class SwoopPiece implements StagePiece {
       if (u >= 1) { this.slide = null; f.y = this.tops.at(f.x); f.stale = held; }
       return;
     }
+    for (const q of this.lungs) q.step(dt, f.mode !== 'perch' && q.i === this.crest + 1 ? q.c.x - q.c.flat[0] - f.x : null, q.over(f.x));
+    const wasY = f.y;
     this.out.length = 0;
     const under = f.y > this.tops.at(f.x) - 6;
     swoopStep(f, held, this.tops, dt, this.out, leapFrom(this.crests[this.crest]), 1 + KIND.more * Math.max(0, Math.min(KIND.most, this.missed - KIND.after + 1)));
     // (his feet in the leaves as he goes: they fly up behind him)
     if (f.mode !== 'perch' && f.mode !== 'down' && f.y > this.tops.at(f.x) - 6) { this.brushed += dt; if (!under) sound.playLeafPickup(); if (Math.floor(this.brushed * 30) % 2 === 0) this.throwLeaves(host.t, 2, 0.5); }
     for (const e of this.out) this.tell(e, host);
+    // (up on a dead top, from above or just short of it: he stands there)
+    for (const m of this.masts) if (Number.isNaN(m.found) && !this.back && (f.mode === 'glide' || f.mode === 'rise') && f.vy > -140 && Math.abs(f.x - m.x) < MAST.wide && f.y > m.y - 4 && Math.min(f.y, wasY) < m.y + MAST.short) { Object.assign(f, { mode: 'perch', x: m.x, y: m.y, vx: 0, vy: 0, t: 0, stale: held }); m.found = host.t; this.log.push({ what: 'mast', v: 0, t: host.t, x: f.x, y: f.y }); sound.playLand(0.12); sound.playWindChime(); }
     // (the leaves stir beside a nest)
     if (!this.back && f.mode !== 'perch' && f.y > this.tops.at(f.x) - 4) { const n = this.asleep.find((q) => q.dip >= 0 && Math.abs(q.x - f.x) < SLEEPER.near); if (n) { this.wake(n, host); this.fall(host); } }
     // (a crown he must come down on counts once he has; the others as he goes over)
@@ -188,7 +202,7 @@ export class SwoopPiece implements StagePiece {
   private comeBack(dt: number, host: PieceHost) {
     const b = this.back!, f = this.f, c = this.crests[this.crest], stays = b.stays;
     b.t += dt;
-    const u = Math.max(0, Math.min(1, (b.t - b.lies) / b.flies)), x = stays ? b.x : this.nearBy() ? c.x + c.flat[1] - 14 : c.x - (c.sleepers ? 0 : 24), y = this.tops.at(x);
+    const u = Math.max(0, Math.min(1, (b.t - b.lies) / b.flies)), x = stays ? b.x : this.nearBy() ? c.x + c.flat[1] - 14 : c.breath ? c.x - c.flat[0] + 36 : c.x - (c.sleepers ? 0 : 24), y = this.tops.at(x);
     if (b.t >= b.lies && !b.up && !stays) { b.up = true; sound.playWhoosh(); this.throwLeaves(host.t, 8, 1); }
     f.x = b.x + (x - b.x) * u; f.y = b.y + (y - b.y) * u - (stays ? 0 : 4 * BACK.over * u * (1 - u));
     this.rig.step(dt, f, b.gust ? null : stays ? 0.5 * (1 - u) : u > 0 && u < 1 ? -u * Math.PI * 2 : 0.9);
@@ -238,11 +252,13 @@ export class SwoopPiece implements StagePiece {
       // (seen only from up here: the higher he swoops the more of it)
       if (this.way && this.crests[this.peak - 1]) drawWindow(ctx, this.crests[this.peak], f.x - this.crests[this.peak - 1].x, this.crests[this.peak - 1].y - f.y, host.t, this.gray);
       if (this.way) { drawMoonStone(ctx, last.x + 40, last.y, v, this.gray); drawHanging(ctx, last.x + 78, last.y, host.t - this.up, host.t - this.home, Number.isNaN(this.home) ? NaN : f.x); drawGap(ctx, last, v, this.call); }
+      for (const m of this.masts) if (m.x > v.x - 90 && m.x < v.x + v.w + 90) drawMast(ctx, m.x, m.y, m.foot, host.t - m.found, this.gray);
       if (layer === 'under') return;
     }
     if (layer === 'back' || layer === 'world') {
       if (this.gray) sketchHills(ctx, this.tops, v); else drawTreetops(ctx, this.row, v);
       if (this.way) drawBedLight(ctx, last, this.call);
+      for (const q of this.lungs) if (q.c.x > v.x - 300 && q.c.x < v.x + v.w + 300) drawBreath(ctx, q, host.t, this.gray);
       for (const q of this.asleep) if (q.x > v.x - 60 && q.x < v.x + v.w + 60) { const w = host.t - q.woke; drawSleeper(ctx, q.x, q.y, host.t - q.sat < 0.6 ? 0 : host.t, !(w >= 0 && w < AWAKE.stare + AWAKE.shut) ? -1 : w, w - AWAKE.stare, f.x, host.t - q.peeks < 1.3, Math.max(0, 1 - (host.t - q.sat) / 0.6) || 0); }
       // where he can come down, on the mist, while it lies under the picture
       for (let i = this.crest + 1; i < this.crests.length; i++) { const c = this.crests[i]; if ((c.land || i === this.crests.length - 1) && c.y > v.y + v.h - 6) { drawMistShadow(ctx, c, v); break; } }

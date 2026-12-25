@@ -3,6 +3,18 @@
 On Matt's phone: the fifth hash, 7:16 PM, code `2a9d450144951fb69a2edbb18e5c0d0ad9dd1605` on t-eng-swim. The section just below is newer and not on his phone. Page: `python3 tools/testlink/build.py --toy w86`. It opens on the PLAIN GRAY SKETCH (no paint, no bar, no hearts); the switch has six empty waves, landing alone, on and on, and the whole flight on the painted wood for the workshop.
 Pictures: `last-bed.webp` (from the last crest to the end, both ways up), `dips-sideways.webp` (the two dips with sleepers, the phone turned), `sketch-upright.webp`, `sketch-sideways.webp`, `whole-upright.webp` (painted, the big shadow still a butterfly in it), `parachute.jpg`. Numbers: `hands.txt`.
 
+## Idea 1, the tree that breathes, in gray (8:02 PM)
+On the toy page's switch: "The tree that breathes" (`#fixture=swoop-breath`, 8-65). Pictures: `breath-upright.webp`, `breath-sideways.webp`. Code: `swoopBreath.ts`. The whole flight is untouched: 160 flights and 90 cheats give the same numbers as d69899dad, to the letter.
+- **What he does:** an open leaf over a hollow crown goes up as long as they breathe out, 2 seconds, 400 px. Then the breath ends and he drifts out over the edge. Letting go there is the longest fall there is. Seven waves, three such trees, about 0:29.
+- **Never against him:** whenever he comes flying they begin to breathe out as he comes over them. Standing on the rim he has to go with the breath: breathing in it does not carry him. Thrown back there he waits less than half a second for it.
+- **Never a hang:** at the top he stands still for 0.1 s, not half a second (test).
+- **It turns the button round and is needed:** the crowns behind the second and third tree stand 290 and 200 px higher. With the breath he gets there from anywhere he lets go; without it from nowhere (a test tries about 200 ways for each).
+- **The find, the mast:** three scratches on a dead top, 450 px over the last tree. Only a deep fall from the very top reaches it. 17 of 80 flights came up there without meaning to; who means to has about 0.2 s to open in. He sees it as the breath lifts him.
+- **Not harder:** 40 flights a hand, all there, none lost in the middle; in 9 of 10 at most one (0.3 s) or two (0.5 s). On the page in real time, 12 flights, both ways up: 28 to 35 s, none or one lost. In the ones I looked at it was the landing at the end, not a tree.
+- **Steady beats:** 10 of 289 get over in 90 s. Holding on, never holding, 40 at random: none.
+- **Not fun yet, or not known:** no thumb has flown it. He can also float from the top of a breath almost across to the next crown without diving; the last bit he rolls on. Turned, the next crown goes up behind the bar at the top while he falls. No sound of breathing yet. Seven crowns in a row have nobody to land beside.
+- Tests: five new, swoop 25, all pass.
+
 ## New since b25db80a5 (7:45 PM): the lead's two notes
 Pictures: `last-bed-light-upright.webp`, `last-bed-light-sideways.webp` (opened early and carried in, three stills; the light calling him to let go; calling him to open; the ninth wave).
 - **Over the last bed the open leaf carries him into the light.** Once he has let go, it bears him to the middle of the gap, slowly if he opened early. A test lets go at 7 places and opens after 6 different times: 42 of 42 come down in the light. Still a miss: never letting go (he sails past), and not opening (a thump).
