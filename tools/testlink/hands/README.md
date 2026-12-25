@@ -18,3 +18,7 @@ meets her again, lands. `HOLD=1` keeps the thumb to the right while she drops; w
 It sees a pair lying side by side as one, gets behind it and rolls it; `OLD=1` leaves that out. `harpy.mjs` bumps her slowly, `watch.mjs` only looks at her.
 `w84/greedy.js` takes every flower on the long road out, to the tree; `w84/short.js` the short road and home (set LAND and TAKE before it).
 `w84/dark.js` the way home in the dark, `w84dark` (before it: `let SECS=60,EVERY=0.45,MISSAT,MISSN=0,WAIT=300;`, MISSAT=n lets the n-th beat go). `TAP=1` makes every flick a tap.
+
+8-10, folder `w810`. Its page needs `#two` for round two: serve the built folder (`python3 -m http.server`) and give handplay.mjs the address with `#two`.
+`bat3.mjs <port> <name> <secs> <near px> <listen ms> <film s>` round one: thumb on till she is so near, off, listens, runs, jumps. `two.mjs <port> <name> <secs> <film s>` round two through the flowers.
+`look2.mjs` thumb on/off by a plan, with the log; `leap.mjs` a jump and when he lets go.

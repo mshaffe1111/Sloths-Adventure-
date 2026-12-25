@@ -1,0 +1,17 @@
+// 8-10 round two: thumb on till she is NEAR px off, thumb off, listens LISTEN ms after his eyes are shut, runs and jumps at where she hung; argv: port name secs near listen film
+import { mk } from '../me.mjs'; const [,, port, name, secs, near0, listen, film] = process.argv, h = mk(+port);
+const Q = `((q)=>[q.m.mode,Math.round(q.m.x),Math.round(q.m.y),+q.lids.toFixed(1),q.m.pages,q.log.length])(e.pieces.find(z=>z.kind=='monarch'))`;
+let s = await h.do('wait 1'); const T = s.t; let ev = (await h.read(Q))[5], lp = -9, n = 0, on = null, shut = 0, st = 'rest', since = s.t, mark, jumped = 0, hp = s.hp, tries = 0, pg = 0; const say = (...a) => console.log((s.t - T).toFixed(1), ...a);
+const thumb = async (w) => { if (w === on) return; if (on !== null) await h.do('up a'); if (w === 0) await h.do('down a .5 .82'); else if (w) await h.do(`down a .22 .75; move a ${40 * w} 0 17`); on = w; }, go = (q) => { st = q; since = s.t; };
+while (s.t - T < +secs) { s = await h.do('wait 34'); if (s.over) { say('OVER'); break; } const [mode, x, y, lids, pages, len] = await h.read(Q), d = Math.abs(x - s.x);
+  if (+film && s.t - lp > +film) { lp = s.t; await h.pic(name); n++; }
+  if (len > ev) { const L = await h.read(`e.pieces.find(z=>z.kind=='monarch').log.slice(${ev}).map(q=>q.what+':'+Math.round(q.near))`); ev = len; if (process.env.TALK !== '0') say(L.join(' '), '| she', mode, x, y, 'he', s.x, s.y, st, 'pages', pages, 'hp', s.hp, 'pic', n); }
+  if (pages === 0 && pg === 3) { say('ROUND TWO'); break; } if (pages !== pg) { pg = pages; say('*** PAGE', pages, 'after tries', tries); go('rest'); await thumb(null); if (jumped) await h.do('up b'); jumped = 0; } if (s.hp < hp) { say('*** HURT', s.hp, 'in', st); hp = s.hp; await thumb(null); if (jumped) await h.do('up b'); jumped = 0; go('rest'); }
+  shut = lids > 0.95 ? shut || s.t : 0;
+  if (st === 'rest' && pages === 2 && s.ground && s.y > 1180 && !process.env.LOW) { await thumb(null); if (s.t - since > 0.5) { say('  climbs, from', s.x, s.y); s = await h.walk(1096, 12, 2600); s = await h.hop(1010, 1341, true); s = await h.hop(1120, 1164, true); if (s.y < 1180) { s = await h.walk(1300, 14, 1500); } say('  up?', s.x, s.y, await h.read(Q)); on = null; go('rest'); } }
+  else if (st === 'rest') { await thumb(null); if (s.t - since > 0.6 && s.ground && /waits|comes|leaves/.test(mode)) { await thumb(0); go('call'); } else if (mode === 'hangs' && shut && s.ground && s.t - since > 0.6) go('listen'); }
+  else if (st === 'call') { if (mode === 'comes' && d < +near0) { await thumb(null); say('  shuts his eyes, she is', d, 'off'); go('listen'); } else if (mode === 'hangs') { await thumb(null); go('listen'); } }
+  else if (st === 'listen') { if (mode === 'hangs' && shut && s.t - shut > +listen / 1000) { mark = { x, y }; tries++; say('  goes', x - s.x); jumped = 0; go('run'); } else if (s.t - since > 6) go('rest'); }
+  if (st === 'run') { const dx = mark.x - s.x; await thumb(Math.abs(dx) > 24 ? Math.sign(dx) : jumped ? null : 0); if (s.ground && Math.abs(dx) < 110 && !jumped) { await h.do('down b .78 .75; move b 0 -56 34'); jumped = 1; } else if (jumped === 1 && !s.ground && s.vy > -250) { await h.do('up b; down b .78 .75; move b 0 -56 34'); jumped = 2; } if ((jumped && s.ground && s.t - since > 0.6 && jumped === 2) || s.t - since > 5) { await thumb(null); await h.do('up b'); jumped = 0; go('rest'); } }
+  else if (jumped) { await h.do('up b'); jumped = 0; } }
+await thumb(null); console.log('ends pages', pg, 'hp', s.hp, 'tries', tries, (s.t - T).toFixed(1));
