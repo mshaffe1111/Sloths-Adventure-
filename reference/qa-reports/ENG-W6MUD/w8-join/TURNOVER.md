@@ -16,6 +16,7 @@ Also in it: `direct/world8.ts`, the map's own words and pictures, no best time o
 1. `wayside.test.ts`, "plants and payoffs": the bow on the net goes from 8-8 to 8-5. Red on purpose until 8-5 is laid; the lead: cure it no other way.
 2. `levels.test.ts`, "every level has a flag": 8-6, "last flag too far from goal". ENG-SWIM knows.
 3. `climbTime.test.ts`: "old climbs: 6", it asks for 7. Proven: the seven were 8-7, 9-2, 9-7, 10-2, 10-4, 10-5, 10-8, and 8-7 is laid by hand now. The number wants the lead's word (it went down the same way with World 7).
+4. `dotLines.test.ts` (reported by ENG-W5E, 6:57 PM, not run by me): 8-1's aside "I'm not running. This is walking, with a reason." has no approved line in `dotLines.ts`. ENG-W5T has been told.
 
 ## CHECKED and NOT
 - CHECKED on the tree before 8-1 (cccee92f4): the lock, all 100 stages, only 8-6, 8-7 and 8-8 moved; the draw check on those three, both ways up; build, chunkcheck.
@@ -28,9 +29,9 @@ Also in it: `direct/world8.ts`, the map's own words and pictures, no best time o
 3. **8-6**, ENG-SWIM's new hash. **8-1**: play it by touch to its card, both ways up.
 4. **8-4**, DIRECT-68's next hash (one flag at the turning point, a last flower in the dark). Not 41e7d46ba.
 5. **8-2**, only on DIRECT-65's or the lead's word: eb7574aaa85f1b3aad8a50e4bee90b0c0da747ac, not yet (w8Fair.test.ts is red, the lead rules on it in the morning; the full list is not through). It changes gen2/w8Game.test and worlds/w8.test to leave out whatever is laid by hand: take theirs over mine there. More: reference/qa-reports/DIRECT-82/TURNOVER.md. Look at its `helped` switch with my own eyes; 8-9's older woodVoice files stay out.
-6. **8-3**, after the fault Matt found in the wide throws is cured (ENG-W5E). It brings its hint: "Long Swings. The pale one throws highest. He's up there."
+6. **8-3**, when ENG-W5E sends the hash (laid on 4eae0f652, their full list still runs). Two things wait for the lead: 8-2 and 8-3 would stand side by side under the same sky, `w8night`, and `stageBackdrops.test.ts` forbids that (asked by ENG-W5E, 5:59 PM); and its hint is a new one, "Long Swings. Pale one, twice! Let go late. She throws high.", where the lead had approved "The pale one throws highest. He's up there." Its star: he let no little one fall. They changed `noThumb.test.ts` to let by one line of 8-7's (`ghost`, pale Pokey in the gap): look at it at the join.
 7. **8-9**, only when ENG-W89 gives the real level (the painted page is c32e8a31ee0b34bebae9ebb1875ba31f40bb5c39). **8-5** (ENG-W5F), which also ends red 1. **8-10** (DIRECT-62 and DIRECT-65); with it her old picture goes from the map, the boss card and beside her words.
 8. The recorder (`recordfiles.mjs`) names only what the ONE layout it saw asks for: 10-9 and 10-7 can have a mushroom and do not name its sheet (found by the check of all 102 lists on 0.10.26: 101 hold, 10-9 does not; harmless, the level asks for it itself). Make it the sum over the layouts.
 9. After the last one: the test that no card of World 8 names a thing its level does not have; one row for the haze and glow switches; the old generated World 8 out (mind: `sideWall.test.ts` still builds an old 8-1 with it); all lists recorded; lock; draw check of all nine.
 
-What every level needs before it is laid: `PATTERN.md`, 20 points. Who shows the Monarch: `HER-SHADOW.md`. Which tests count hearts: `HEARTS.md`. The shrine's gold line in Worlds 1 to 7: `last-words-worlds-1-to-7.jpg`.
+What every level needs before it is laid: `PATTERN.md`, 21 points. Who shows the Monarch: `HER-SHADOW.md`. Which tests count hearts: `HEARTS.md`. The shrine's gold line in Worlds 1 to 7: `last-words-worlds-1-to-7.jpg`.
