@@ -23,11 +23,11 @@ export function loadCubs(): boolean {
 }
 /** a cub in this pose, its feet at (0, 0), looking right */
 export function drawCub(g: G, pose: CubPose, worn: boolean): boolean {
-  if (!loadCubs()) return false; const n = worn ? `${pose}Worn` : pose, p = CUBS[n]; g.drawImage(cuts.get(n)!, -p[4] / 2, 2 - p[5], p[4], p[5]); return true;
+  if (!loadCubs()) return false; const n = worn ? `${pose}Worn` : pose, p = CUBS[n], was = g.imageSmoothingQuality; g.imageSmoothingQuality = 'high'; /* (with World 8's plain filter their dark outline was jagged as they ran: ENG-LIGHT, 12-25) */ g.drawImage(cuts.get(n)!, -p[4] / 2, 2 - p[5], p[4], p[5]); g.imageSmoothingQuality = was; return true;
 }
 /** its face alone, `r` px from the middle to its edge */
 export function drawCubFace(g: G, x: number, y: number, r: number, shut: boolean): boolean {
-  if (!loadCubs()) return false; const n = shut ? 'faceShut' : 'face', p = CUBS[n], k = (2 * r) / p[5]; g.drawImage(cuts.get(n)!, x - (p[4] * k) / 2, y - r, p[4] * k, 2 * r); return true;
+  if (!loadCubs()) return false; const n = shut ? 'faceShut' : 'face', p = CUBS[n], k = (2 * r) / p[5], was = g.imageSmoothingQuality; g.imageSmoothingQuality = 'high'; g.drawImage(cuts.get(n)!, x - (p[4] * k) / 2, y - r, p[4] * k, 2 * r); g.imageSmoothingQuality = was; return true;
 }
 /** THE RUN: a stride, then a leap, up and tipped, down and tipped the other way: so far each goes (px), so high (px), turned by (radians) */
 const RUN = [{ pose: 'stride', goes: 14, high: 2, turns: -0.07 }, { pose: 'leap', goes: 36, high: 9, turns: -0.24 }, { pose: 'leap', goes: 29, high: 6, turns: 0.1 }] as const;
