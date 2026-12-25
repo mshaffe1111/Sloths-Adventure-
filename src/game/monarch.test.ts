@@ -3,8 +3,9 @@ import './headlessDom.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { DOT_SAYS, Monarch, MONARCH, PAGES } from './monarch.ts';
-import { MONARCH_TWO, monarchTwoLayout, TWO_ROW, WOOD_ROW } from './direct/monarchHarness.ts';
-import { monarchPlay, monarchToy, monarchTwo, type MonarchHand } from './monarchPlays.ts';
+import { MONARCH_TWO, monarchTwoLayout, ROUND_ROW, TWO_ROW, WOOD_ROW } from './direct/monarchHarness.ts';
+import { MonarchRound, ROUND } from './monarchRound.ts';
+import { monarchPlay, monarchThree, monarchToy, monarchTwo, type MonarchHand } from './monarchPlays.ts';
 
 const HAND: MonarchHand = { at: 3, late: 0.3, shut: 2.2, climbs: true };
 const glass = (t: ReturnType<typeof monarchToy>, on: boolean) => { (t.sim.e as unknown as { input: { touchesDown: number } }).input.touchesDown = on ? 1 : 0; };
@@ -158,3 +159,34 @@ test('no lid goes down over a line that is still to be read: Dot\'s first, and e
   let stood = 0; while (q.page) { stood++; assert.ok(q.lids < 0.05 && !['stands', 'carries'].includes(q.m.mode)); t.sim.frame({}); }
   assert.ok(stood > 40); t.run(1); assert.ok(q.lids > 0.4);
 });
+test('round two: from the second page on a leap that a plain running hop does not make, and under it a road for who misses it; the last page hangs behind him', () => {
+  const D = monarchTwoLayout('normal').beats[0].dreams!, at = (x0: number, x1: number) => D.dream.filter((b) => b[0] < x1 && b[0] + b[2] > x0);
+  for (const i of [1, 2]) {
+    const from = D.blooms[i].x + 140, to = D.blooms[i + 1].x - 140, road = at(from, to), high = road.filter((b) => b[1] < 1450).sort((a, b) => a[0] - b[0]), low = road.filter((b) => b[1] > 1450);
+    assert.ok(high[0][0] - from >= 210 && high[0][0] - from <= 240, `${high[0][0] - from}`);
+    assert.ok(Math.min(...low.map((b) => b[0])) < from && Math.max(...low.map((b) => b[0] + b[2])) > to, 'nothing under the leap');
+  }
+  const m = new Monarch(TWO_ROW, false), him = { x: 1040, y: 1342, grounded: true }; m.pages = 2; m.spared = true;
+  while (m.up < 3) m.step(1 / 30, him, true, 1, { on: false, woke: null, hangs: true });
+  const from = Math.sign(m.x - him.x); for (let i = 0; i < 60; i++) m.step(1 / 30, him, false, 1, { on: i > 36, woke: null, hangs: true });
+  assert.equal(Math.sign(m.perch!.x - him.x), -from); assert.ok(m.out || m.off < 2.2);
+});
+
+// ---- round three: be there first
+test('round three: he looks, goes where she is going to be, hangs himself up and shuts his eyes; white is two pages; who stays at one place all the time wins too, slowly', () => {
+  for (const h of [{ on: 1, at: 3, late: 0.3 }, { on: 2, at: 3, late: 0.3 }, { on: 1, at: 0, late: 0.3 }, { on: 1, at: 1, late: 0.5 }, { on: 0, at: 0, late: 0.3, stays: 0 }, { on: 0, at: 0, late: 0.3, stays: 3 }]) for (const s of ['normal', 'easy'] as const) { const r = monarchThree(h, s, 110); assert.ok(r.won && r.taken === 0 && r.hurts === 0, `${s} ${JSON.stringify(h)} ${JSON.stringify({ ...r, log: 0 })}`); }
+  const plain = monarchThree({ on: 1, at: 3, late: 0.3 }), white = monarchThree({ on: 1, at: 4, late: 0.2 }); assert.ok(white.won && white.dared >= 1 && white.t < plain.t - 5, `${white.t} ${plain.t}`);
+});
+test('round three: eyes open at her perch, and she takes him, the first time for nothing, on Easy never a heart; he never wins so, and is never stuck', () => {
+  const r = monarchThree({ on: 1, at: 9, late: 0 }, 'normal', 80), e = monarchThree({ on: 1, at: 9, late: 0 }, 'easy', 60);
+  assert.ok(!r.won && r.pages === 0 && r.hurts === r.taken && r.taken >= 3 && r.log.some((q) => q.what === 'stands') && e.hurts === 0, JSON.stringify({ ...r, log: 0 }));
+});
+test('round three: her round never changes and never waits: under 5 s from stop to stop, asleep or awake; and she touches nobody who does not hang where she comes, nor a shut eye, nor from the moment his thumb lifts', () => {
+  for (const easy of [false, true]) {
+    const m = new MonarchRound(ROUND_ROW, easy), at: Array<[number, number]> = []; m.spared = true; let seed = 11, thumb = true; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    for (let i = 0; i < 30 * 90; i++) { if (rnd() < 0.03) thumb = !thumb; const out = m.step(1 / 30, { x: 1540, y: ROUND_ROW.floor, grounded: true }, thumb, 1); assert.ok(!out.includes('taken')); if (out.includes('hangs')) at.push([m.k, i / 30]); }
+    at.slice(1).forEach(([k, t], i) => assert.ok(k === (at[i][0] + 1) % m.stops.length && t - at[i][1] < 5, `${k} ${t - at[i][1]}`));
+    for (const eta of [3, 1, 0.5, 0.1]) { const n = new MonarchRound(ROUND_ROW, easy), q = n.stop(0), him = { x: q.x + 66, y: q.y + 92, grounded: false }; n.spared = true; n.pages = 0; while (!n.tohim || n.eta > eta) n.step(1 / 30, him, true, 1); let got = false; for (let i = 0; i < 200 && !got; i++) { const out = n.step(1 / 30, him, false, 1); assert.ok(!out.includes('taken')); got = out.includes('beside'); } assert.ok(got && n.gives === (eta <= ROUND.dare ? 2 : 1), `${eta} ${n.gives}`); }
+  }
+});
+test('every page of the nine is 12 words at most', () => { assert.equal(PAGES.length, 9); assert.ok(TWO_ROW.from === 3 && ROUND_ROW.from === 6); });

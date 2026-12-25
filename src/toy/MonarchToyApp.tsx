@@ -1,4 +1,4 @@
-/** HOW NEAR DO YOU LET HER COME? as one page (8-10's rounds one and two, gray; DIRECT-65): python3 tools/testlink/build.py --toy w810 (direct/monarchHarness.ts, monarch.ts). His hearts, her pages, no Dot, no save */
+/** HOW NEAR DO YOU LET HER COME? as one page (8-10's three rounds, gray; DIRECT-65): python3 tools/testlink/build.py --toy w810 (direct/monarchHarness.ts, monarch.ts). His hearts, her pages, no Dot, no save */
 import React from 'react';
 import { GameEngine } from '../game/engine.ts';
 import { InputEngine } from '../game/inputEngine.ts';
@@ -7,26 +7,28 @@ import { startLoaded } from '../components/screenFlow.ts';
 import { bootDone } from '../game/boot.ts';
 import { setDifficulty } from '../game/difficulty.ts';
 import { DIRECT_LEVELS } from '../game/direct/registry.ts';
-import { MONARCH_TOY, MONARCH_TWO, monarchLayout, monarchTwoLayout } from '../game/direct/monarchHarness.ts';
+import { MONARCH_THREE, MONARCH_TOY, MONARCH_TWO, monarchLayout, monarchThreeLayout, monarchTwoLayout } from '../game/direct/monarchHarness.ts';
 import type { MonarchPiece } from '../game/pieces/monarchPiece.ts';
 import { threadFixtureLevel } from '../game/threadFixtureStage.ts';
 import { sound } from '../game/audio.ts';
 
 type Setting = 'normal' | 'easy';
-/** round two is there only on `#two`, till round one has been in a hand (the lead, 12-24) */
-const TWO = typeof location !== 'undefined' && location.hash === '#two';
+type Round = 1 | 2 | 3;
+/** rounds two and three are there only on `#two` or `#all`, till round one has been in a hand (the lead, 12-24) */
+const TWO = typeof location !== 'undefined' && /^#(two|all)$/.test(location.hash);
 DIRECT_LEVELS[MONARCH_TWO] = { id: MONARCH_TWO, layouts: [{ normal: monarchTwoLayout('normal'), easy: monarchTwoLayout('easy') }] };
+DIRECT_LEVELS[MONARCH_THREE] = { id: MONARCH_THREE, layouts: [{ normal: monarchThreeLayout('normal'), easy: monarchThreeLayout('easy') }] };
 DIRECT_LEVELS[MONARCH_TOY] = { id: MONARCH_TOY, layouts: [{ normal: monarchLayout('normal'), easy: monarchLayout('easy') }] };
 export default function App() {
-  const canvas = React.useRef<HTMLCanvasElement>(null), [input] = React.useState(() => new InputEngine()), engine = React.useRef<GameEngine | null>(null), now = React.useRef<Setting>('normal'), round = React.useRef<1 | 2>(1);
-  const [part, setPart] = React.useState<1 | 2>(1);
+  const canvas = React.useRef<HTMLCanvasElement>(null), [input] = React.useState(() => new InputEngine()), engine = React.useRef<GameEngine | null>(null), now = React.useRef<Setting>('normal'), round = React.useRef<Round>(1);
+  const [part, setPart] = React.useState<Round>(1);
   const [setting, setSetting] = React.useState<Setting>('normal'), [open, setOpen] = React.useState(false), [hp, setHp] = React.useState(5), [done, setDone] = React.useState(false), [read, setRead] = React.useState(0), [need, setNeed] = React.useState(3), [glow, setGlow] = React.useState(0), [muted, setMuted] = React.useState(sound.isMuted);
-  const start = React.useCallback((s: Setting, r: 1 | 2 = round.current) => {
+  const start = React.useCallback((s: Setting, r: Round = round.current) => {
     if (!canvas.current) return;
     engine.current?.stop();
-    now.current = s; round.current = r; setPart(r); setSetting(s); const id = r === 1 ? MONARCH_TOY : MONARCH_TWO; setOpen(false); setDone(false); setDifficulty(s); setHp(5); setRead(0);
+    now.current = s; round.current = r; setPart(r); setSetting(s); const id = [MONARCH_TOY, MONARCH_TWO, MONARCH_THREE][r - 1]; setOpen(false); setDone(false); setDifficulty(s); setHp(5); setRead(0);
     input.clearAll();
-    const none = () => {}, e = new GameEngine(canvas.current, { ...threadFixtureLevel(id), unlocked: true }, input, { onProgressUpdate: (_a: number, _b: number, _c: number, h: number) => setHp(h), onDefeat: () => start(now.current), onGuide: none, onFatal: none, onVictory: () => { if (TWO && round.current === 1) start(now.current, 2); else setDone(true); } /* (round two follows by itself) */ } as unknown as ConstructorParameters<typeof GameEngine>[3]);
+    const none = () => {}, e = new GameEngine(canvas.current, { ...threadFixtureLevel(id), unlocked: true }, input, { onProgressUpdate: (_a: number, _b: number, _c: number, h: number) => setHp(h), onDefeat: () => start(now.current), onGuide: none, onFatal: none, onVictory: () => { if (TWO && round.current < 3) start(now.current, (round.current + 1) as Round); else setDone(true); } /* (the next round follows by itself) */ } as unknown as ConstructorParameters<typeof GameEngine>[3]);
     engine.current = e;
     startLoaded(e, false);
   }, [input]);
@@ -47,7 +49,7 @@ export default function App() {
       <button type="button" className="mt-chip" aria-label="Start again, and the setting" aria-expanded={open} /* (a finger on the menu is no finger on the glass: the world stands still from the moment it comes down, her breath and his eyes too) */ onPointerDown={() => engine.current?.pause()} onPointerCancel={() => { if (!open) engine.current?.resume(); }} /* (a second finger's tap is no click on a phone: the finger going up is what counts; a click without one is a key's) */ onPointerUp={toggle} onClick={(e) => { if (e.detail === 0) toggle(); }}>•••</button>
       {open && <div className="mt-card" role="dialog" aria-label="Switches">
         <button type="button" onClick={() => start(now.current, 1)}>Start again</button>
-        {TWO && <div className="mt-row">{([1, 2] as const).map((r) => <button type="button" key={r} className={part === r ? 'on' : ''} onClick={() => start(now.current, r)}>{r === 1 ? 'Round one' : 'Round two'}</button>)}</div>}
+        {TWO && <div className="mt-row">{([1, 2, 3] as const).map((r) => <button type="button" key={r} className={part === r ? 'on' : ''} onClick={() => start(now.current, r)}>{['Round one', 'Round two', 'Round three'][r - 1]}</button>)}</div>}
         {(['normal', 'easy'] as const).map((s) => <button type="button" key={s} className={setting === s ? 'on' : ''} onClick={() => start(s)}>{s === 'easy' ? 'Easy' : 'Normal'}</button>)}
         <button type="button" onClick={() => { sound.toggleMute(); setMuted(sound.isMuted); }}>{muted ? 'Sound is off' : 'Sound is on'}</button>
       </div>}

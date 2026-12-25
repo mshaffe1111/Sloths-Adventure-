@@ -45,9 +45,10 @@ export const MONARCH = {
    *  after so many */
   help: { after: 3, more: 0.6, gone: 2.4, shows: 2, /** and she comes that much slower: a slow thumb has time too */ pace: 0.7 },
 } as const;
-/** what she reads: the nine pages (w8-journey.md, ruled 12-24, 4:20 PM); round one has the first three, round two the next */
+/** what she reads: the nine pages (w8-journey.md, ruled 12-24, 4:20 PM); three a round. (8-7's and 8-9's are cut to the law's 12 words, nothing added: for the lead's yes) */
 export const PAGES: readonly string[] = ['She held the light for him. He thought it was the sun.', 'He asked a tapir to move over. In its own dream.', 'They threw him. He said thank you each time.',
-  'He put the jar down. The lights went up to bed.', 'He jumped on the moon. It was a moth. He apologised.', 'He landed. I did not hear it. I am a bat.'];
+  'He put the jar down. The lights went up to bed.', 'He jumped on the moon. It was a moth. He apologised.', 'He landed. I did not hear it. I am a bat.',
+  'Seven walked over him, and then the bird.', 'He tucked them all in. One of them twice.', 'The bird slept, and he did not. I had nothing to write.'];
 /** Dot (w8-boss.md: her whisper, ruled; "Now. Shut.", the lead after DIRECT-64's cold play; the tip, ruled) */
 export const DOT_SAYS = { whisper: "I'm up. I'm up. Shut your eyes. I've got this one.", now: 'Now. Shut.', tip: 'She only stops when your eyes are shut.' } as const;
 
@@ -61,6 +62,8 @@ export interface MonarchRow {
   perches: readonly Perch[];
   /** round two: the perches are by these flowers, one each, in their order (dream.ts blooms) */
   flowers?: true;
+  /** round three (monarchRound.ts): she flies from perch to perch in this order, always the same; on Easy these */
+  round?: { normal: readonly number[]; easy: readonly number[] };
   /** the first of her pages this round */
   from: number;
 }
@@ -90,7 +93,7 @@ export class Monarch {
   /** one breath reaches her where she hangs */
   reached = true;
   /** how near she was as his thumb lifted (px) */
-  private lift = Infinity;
+  protected lift = Infinity;
   pages = 0;
   /** misses running: too far, or taken */
   misses = 0;
@@ -100,10 +103,10 @@ export class Monarch {
   /** the pages she will read this time */
   gives = 1;
   readonly count = { taken: 0, far: 0, comes: 0, dared: 0 };
-  private begun = false;
+  protected begun = false;
   /** all its time (s): which side she takes is by when he let go, to the hundredth: nobody can learn it */
-  private age = 0;
-  private from = { x: 0, y: 0 };
+  protected age = 0;
+  protected from = { x: 0, y: 0 };
   constructor(readonly row: MonarchRow, readonly easy: boolean) { this.x = row.x1; this.y = row.floor - 300; }
   get need() { return MONARCH.pages[this.easy ? 'easy' : 'normal']; }
   get half() { return this.off >= MONARCH.half; }
@@ -132,7 +135,7 @@ export class Monarch {
   get rest() { return this.need - this.pages; }
   /** a tap turns the page: nobody has to wait for it */
   turn() { if (this.mode === 'reads' && this.t > 0.9) this.t = MONARCH.reads; }
-  private go(mode: Mode) { this.mode = mode; this.t = 0; }
+  protected go(mode: Mode) { this.mode = mode; this.t = 0; }
 
   step(dt: number, him: Him, thumb: boolean, facing: 1 | -1, dream?: Dreams): MonarchEvent[] {
     const out: MonarchEvent[] = [], was = this.off;
@@ -204,12 +207,14 @@ export class Monarch {
     // (round two: only from a flower is there a way to her)
     this.reached = this.row.flowers ? !!(dream?.hangs || dream?.on) : (Math.abs(this.perch.x - him.x) <= MONARCH.reach && him.y - this.perch.y <= MONARCH.up); this.from = { x: this.x, y: this.y }; this.seen = false; this.go('settles');
   }
-  private away(out: MonarchEvent[]) { this.go('leaves'); out.push('leaves'); }
+  protected away(out: MonarchEvent[]) { this.go('leaves'); out.push('leaves'); }
   /** she sets out: the first time from ahead, then from behind him, then from above; where the wood ends at once on that side, from the other */
   private sets(him: Him, facing: 1 | -1) {
     const R = this.row, open = (s: number) => (s < 0 ? him.x - R.x0 : R.x1 - him.x) > 760;
     let s: -1 | 1 = !this.begun ? facing : this.pages === 1 ? (-facing as -1 | 1) : (-this.side as -1 | 1);
     if (!open(s) && open(-s)) s = -s as -1 | 1;
+    // (round two: out of the middle of the wood, so that his way is not twice the one he knows)
+    if (R.flowers) s = him.x < (R.x0 + R.x1) / 2 ? 1 : -1;
     this.begun = true; this.side = s; this.above = this.high; this.perch = null; this.out = this.seen = false; this.up = 0; this.count.comes++;
     this.x = him.x + s * MONARCH.far * (this.above ? 0.7 : 1); this.y = him.y - 45 - (this.above ? 0.714 * MONARCH.far : 0);
     this.go('comes');
@@ -219,6 +224,9 @@ export class Monarch {
     if (this.row.flowers) {
       // (never nearer to him than she is: the flower she has just passed, or is at)
       const all = this.row.perches.filter((q) => Math.abs(q.x - him.x) >= MONARCH.other), s = Math.sign(this.x - him.x), d = Math.abs(this.x - him.x), back = all.filter((q) => (q.x - him.x) * s >= d + 40), some = back.length ? back : all;
+      // (THE LAST PAGE: she has slipped past him, and hangs on the side she did not come from; who runs off without looking loses his way, never a heart)
+      const behind = this.rest === 1 && this.pages ? all.filter((q) => (q.x - him.x) * s < 0) : [];
+      if (behind.length) return behind.reduce((a, b) => (Math.abs(b.x - him.x) < Math.abs(a.x - him.x) ? b : a));
       return some.reduce((a, b) => (Math.abs(b.x - this.x) < Math.abs(a.x - this.x) ? b : a));
     }
     const over = (q: Perch) => him.y - q.y > 100, row = this.high ? 1 : Math.min(...this.row.perches.filter(over).map((q) => q.row)), all = this.row.perches.filter((q) => q.row === row && Math.abs(q.x - him.x) >= MONARCH.room);

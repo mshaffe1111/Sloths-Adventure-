@@ -1,7 +1,7 @@
 # 8-10, the Monarch, in gray (DIRECT-65)
 
 **Not fun yet: the lead has played round one by hand, DIRECT-64 cold; Matt has not.** Written 7:13 PM ET, 12-24.
-Build it: `python3 tools/testlink/build.py --toy w810`. The page is round one; round two is there on `#two` only.
+Build it: `python3 tools/testlink/build.py --toy w810`. The page is round one; rounds two and three are there on `#all` (or `#two`) only.
 Pictures: `round-one-upright.jpg`, `round-one-sideways.jpg`. Base bcaac3325; taken, not rebuilt: DIRECT-59's thumbs on the glass and freshThumb (2a7f723b1), ENG-W6BASKET's tap hook and lids (746a63a41).
 
 # Round one
@@ -60,33 +60,52 @@ f1, f2, f3: lets go at that feather. "lost": visits without a page.
 4. `pieceSounds.test.ts` is red in this tree, not by 8-10: three sounds of 8-2's dreamPiece have no line in its list (nor at 2a7f723b1).
 
 # Round two: the way over is only there for a sleeper
-**Not fun yet: only my scripted hands and a finger script have played it.** Written 7:18 PM ET, 12-24. On the page at `#two`: it follows round one by itself, and the chip, top left, goes straight to it. Pictures: `round-two-upright.jpg`, `round-two-sideways.jpg` (from before the glowing boxes).
+**Not fun yet: only my scripted hands and a finger script have played it.** Written 7:35 PM ET, 12-24. Pictures: `round-two-upright.jpg` (the leap missed, the long road, the stair, awake beside her), `round-two-sideways.jpg`.
 
-**8-2's piece as it stands** (2a7f723b1, not a line of it changed): four flowers over a drop, a stump under each. He hangs, lets go, and crosses on the dream's boughs to the flower she hangs by; there he lets go again, and wakes beside her.
-**One rule carries over from round one, how near he lets her come:** she takes the flower she has just come by as his eyes go. Let go early, and she is two flowers off; late, and she is at the next one; at white, and she reads two pages. Asleep on his feet, without a flower, there is no way to her: her wings stay open.
-In the dream he sees her, a ring round her for how long she will still read (16 s, Easy 22). Out of the picture she is at its edge, on her side. When the ring is empty she moves on to another flower.
-8-2's own "Let go." after 6 s on a flower is kept quiet here: he holds on because he dares, and it is Dot who tells.
+**8-2's piece as it stands** (2a7f723b1, not a line of it changed): four flowers over a drop, a stump under each. He hangs, lets go, and crosses on the dream's boughs to the flower she hangs by; there he lets go again, and wakes beside her. Early, she is two flowers off; late, at the next one; at white, two pages. A ring round her for how long she still reads (16 s, Easy 22); then she moves on.
+**After the lead's "too easy":**
+- Page one is as it was.
+- From page two on **a leap of 230 px**: a plain running hop makes 200, so he uses the last of the bough, or hops twice. Under it a **long road**, and a stair up at either end: who misses loses seconds, nothing else.
+- **On the last page she hangs behind him**, on the side she did not come from. She is there already as he falls asleep, so "page out = she stays" holds.
 
-One play a row ("dreams": his ways over, s):
+16 dice a row: a hand that never makes the leap (one plain hop) lands on the long road twice a round and is there all the same: 42 s, 16 of 16; about 1.4 s a miss for a hand that climbs well. **She never had to move on.** So it asks more now, but it still does not cost the plan's three tries for a child. I did not shorten her 16 s, as told. And who dares on page one never sees the leap: two pages at once, and the last one hangs behind him, over the plain road.
+
+# Round three: be there first
+**Not fun yet: the same.** Pictures: `round-three-upright.jpg`, `round-three-sideways.jpg`. `src/game/monarchRound.ts`.
+
+She stops for him no more: she flies her round, always the same, five perches (Easy four), 4.3 s from one to the next (Easy 4.8). Awake he only hears her pass. **Eyes shut he sees the round, and her on it.** So he goes where she is going to be, hangs himself up there, upside down, and shuts his eyes.
+- **Dot's four beats count her last seconds, and only when it is HIS perch she is coming to.** So they tell him he chose right. Shut in time: she hangs up beside him. At white: two pages. Open: she takes him (a heart, on Easy none; the first time nothing).
+- Awake again, a gold ring stands where he saw her going and runs out as she comes there; out of the picture it is at its edge.
+- Twice round without a page, and he sees her light with his eyes open too.
+- After the ninth page she yawns, shuts her eyes, and the fireflies come and sit down on her. The built scene would begin there.
+
+One play a row ("next, beat 3": goes for her very next stop, shuts his eyes at the third beat):
 ```
-normal first     WON 41 s pages 3 comes 3 taken 0 falls 0 dared 0 dreams 5.8 5.8 5.8
-normal second    WON 37 s pages 3 comes 3 taken 0 falls 0 dared 0 dreams 3.5 3.5 3.5
-normal third     WON 39 s pages 3 comes 3 taken 0 falls 0 dared 0 dreams 3.5 3.5 3.5
-normal dares     WON 32 s pages 3 comes 2 taken 0 falls 0 dared 1 dreams 3.5 3.5
-normal third .5  WON 40 s pages 3 comes 3 taken 0 falls 0 dared 0 dreams 3.5 3.5 3.5
-normal never     --- 149 s pages 0 comes 14 taken 14 falls 0 dared 0 dreams 
-normal lost 3 s  WON 52 s pages 3 comes 3 taken 0 falls 4 dared 0 dreams 6.7 9.6 6.7
-easy first     WON 31 s pages 2 comes 2 taken 0 falls 0 dared 0 dreams 6.3 6.3
-easy second    WON 28 s pages 2 comes 2 taken 0 falls 0 dared 0 dreams 4 4
-easy third     WON 30 s pages 2 comes 2 taken 0 falls 0 dared 0 dreams 4 4
-easy dares     WON 20 s pages 2 comes 1 taken 0 falls 0 dared 1 dreams 4
-easy third .5  WON 30 s pages 2 comes 2 taken 0 falls 0 dared 0 dreams 4 4
-easy never     --- 149 s pages 0 comes 14 taken 14 falls 0 dared 0 dreams 
-easy lost 3 s  WON 39 s pages 2 comes 2 taken 0 falls 2 dared 0 dreams 7.2 10.1
+normal next, beat 3       --- 149 s pages 1 taken 1 hearts 1 dared 0 longest wait 1.5
+normal one after, 3       WON 52 s pages 3 taken 0 hearts 0 dared 0 longest wait 4.1
+normal two after, 3       WON 56 s pages 3 taken 0 hearts 0 dared 0 longest wait 11.2
+normal next, white        --- 149 s pages 2 taken 1 hearts 1 dared 1 longest wait 1.6
+normal after, white       WON 31 s pages 3 taken 0 hearts 0 dared 1 longest wait 4.3
+normal after, at once     WON 52 s pages 3 taken 0 hearts 0 dared 0 longest wait 4.1
+normal never shuts        --- 149 s pages 0 taken 14 hearts 14 dared 0 longest wait 4.3
+normal stays at 4         WON 73 s pages 3 taken 0 hearts 0 dared 0 longest wait 20.3
+normal stays at 0, white  WON 35 s pages 3 taken 0 hearts 0 dared 1 longest wait 20.4
+easy next, beat 3       WON 25 s pages 2 taken 0 hearts 0 dared 0 longest wait 1.9
+easy one after, 3       WON 30 s pages 2 taken 0 hearts 0 dared 0 longest wait 5.6
+easy two after, 3       WON 39 s pages 2 taken 0 hearts 0 dared 0 longest wait 14.2
+easy next, white        WON 12 s pages 2 taken 0 hearts 0 dared 1 longest wait 2
+easy after, white       WON 16 s pages 2 taken 0 hearts 0 dared 1 longest wait 5.1
+easy after, at once     WON 30 s pages 2 taken 0 hearts 0 dared 0 longest wait 5.6
+easy never shuts        --- 150 s pages 0 taken 13 hearts 0 dared 0 longest wait 4.9
+easy stays at 4         --- 147 s pages 0 taken 0 hearts 0 dared 0 longest wait 0
+easy stays at 0, white  WON 12 s pages 2 taken 0 hearts 0 dared 1 longest wait 4.4
 ```
-One finger on the built page, all won, the page ends: upright, daring, 31.9 s; sideways, first feather, 39.6 s; Easy upright 30.0 s; both rounds in one go upright (30 + 32 s).
+- Always grabbing the very next stop fails on Normal: there is no time to get up a bough. The one after is the way; white saves twenty seconds.
+- Who hangs at one place all the time and sleeps wins too, slowly: a one-thumb child can. ("stays at 4" on Easy has no fourth stop: the hand's fault, not the round's.)
 
-**For the lead**
-1. Page four, "He let the lights go up to bed. He did not see that one stayed.", has 15 words, and the law is 12. The short one from the same row of w8-journey.md is in: "He put the jar down. The lights went up to bed."
-2. I doubt it is hard enough: nobody who heads for her loses a try, and the ring never ran out on any hand but a lost one. The dream road is plain on purpose, one bough between two flowers; there is room for more.
-3. A bough shorter than a running hop is flown over by a finger. Every one here is 144 px or longer.
+**One finger on the built page, all three rounds in one go, no heart lost:** sideways, Normal, daring: 30 + 32 + 31 s. Upright, Easy: 23 + 30 + 30 s. Round three upright, Normal, third beat: 52 s (before the last changes to its looks).
+
+## For the lead
+1. **Words, for your yes:** two ruled pages are over 12 words. I cut and added nothing: 8-7 "Seven walked over him, and then the bird." 8-9 "The bird slept, and he did not. I had nothing to write."
+2. The whole guardian is about a minute and a half for a hand that knows it; the plan says three minutes. A person will take longer; how much, only a person can say.
+3. Not in: her wingbeats, "Rest a thumb to sleep", the built opening and the built last scene. Nothing of it heard, nothing measured on a phone.
