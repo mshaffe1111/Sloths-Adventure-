@@ -1,0 +1,3 @@
+import '/tmp/claude-0/s/814435744300/scratchpad/w7/src/game/headlessDom.ts';
+const R=process.argv[2]; const { generateAllLevels }=await import(R+'/src/game/worldsData.ts'); const { generateStage }=await import(R+'/src/game/stageGenerator.ts'); const { easyStage }=await import(R+'/src/game/easyMode.ts'); const { validateStage }=await import(R+'/src/game/levelCheck.ts');
+for (const id of process.argv[3].split(',')) { const c=generateAllLevels().find((l:any)=>l.id===id)!; const n=generateStage(c); for (const [k,s] of [['normal',n],['easy',easyStage(n)]] as const) { const e=validateStage(s as any).errors; console.log(id,k,e.length?e.map((x:string)=>x.slice(0,330)).join('\n   '):'ok'); } }
