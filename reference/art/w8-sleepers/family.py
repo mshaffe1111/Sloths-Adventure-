@@ -53,7 +53,8 @@ for who, tall, big in (('mum', 70, 1.), ('kid', 50, 1.12)):
 # the blanket: 4-3's broad leaf without its note, its bow and its stalk
 L = np.asarray(Image.open(root + '/src/assets/w4-43/leaf-open.webp').convert('RGBA')).astype(np.float32); h, w = L.shape[:2]; m = np.zeros((h, w), np.uint8); cv2.fillPoly(m, [np.array([(108, 58), (150, 44), (170, 84), (128, 106)])], 255)
 L[..., :3] = cv2.inpaint(L[..., :3].astype(np.uint8), cv2.dilate(m, np.ones((5, 5))), 7, cv2.INPAINT_TELEA); k = np.zeros((h, w), np.uint8); cv2.fillPoly(k, [np.array([(70, -5), (310, -5), (310, 150), (95, 150), (104, 100), (96, 86), (70, 70)])], 255); L[..., 3] *= nd.gaussian_filter(k / 255., .6)
-parts['leaf'] = small(moon(L[:140, 66:], .70), 420 * 56 / 234)  # (56 px wide in the world)
+Q = moon(L[:140, 66:], .86); al = Q[..., 3] > 128; e = nd.distance_transform_edt(al); hem = np.clip(1 - np.abs(e - 5.5) / 3.5, 0, 1)[..., None] * .75; Q[..., :3] = Q[..., :3] * (1 - hem) + np.array((150, 206, 170)) * hem  # (a lighter hem, so that the pair stands out from the crown it lies on)
+parts['leaf'] = small(Q, 420 * 56 / 234)  # (56 px wide in the world)
 def pack():
     x = y = hh = 0; at = {}; W_ = 1000
     for n, p in parts.items():
