@@ -4,6 +4,9 @@
  * his hands open. A thumb back before that, and it all goes back into the flower. In the dream he plays as always. The other world always stands as a thin line.
  *
  * THE TAPIR sleeps across the road, awake as rock. In the dream it is awake, floats after him, and lies down under the bloom he wakes at: a wall, a step, a bridge.
+ *   IT HAS A WILL (the lead, 12-24): it follows him because it is lonely, and FRUIT IS BETTER THAN HE IS. Led by one, close behind him, it stops, its nose goes up, and it goes there and stays, and sleeps there when he
+ *   wakes. A fruit it has slept by is eaten: the next dream it follows him again (and by the one after, the fruit has grown back: no dead end). So he leads it to one, or past one.
+ *   IT TURNS OVER in its sleep, from `restless` on: who stands on its back too long is shrugged off; an ear, and a grunt, `warns` s before. Awake only: asleep nothing can cost him anything.
  * THE LAST SLEEPER is a beetle: in its dream the mountain he climbs is himself, and the last ledge is his own eyelid.
  *
  * Pure: the rule and what is laid. pieces/dreamPiece.ts runs and draws it.
@@ -24,8 +27,14 @@ export interface DreamRow {
   /** he begins hanging on this bloom, no thumb needed */
   opens?: number;
   tapir?: { x: number; floor: number };
-  /** WHAT A TAPIR DREAMS OF: a fruit, there only in the dream. It comes by it, stays and eats, and follows him no more: so he can leave it where he needs it, and wake somewhere else */
-  fruit?: { x: number; y: number };
+  /** WHAT A TAPIR DREAMS OF: fruits, there only in the dream; `step`: by this one it lies as his step, and stays at it till he is past it */
+  fruits?: ReadonlyArray<{ x: number; y: number; step?: true }>;
+  /** from this x on it turns over in its sleep */
+  restless?: number;
+  /** something to find, off the short way: a small light that goes with him */
+  finds?: ReadonlyArray<{ x: number; y: number }>;
+  /** how long he lets go at the nth door (s), the last for all after it; unset, as DREAM has it */
+  doors?: readonly number[];
   /** below this he is caught by the mist and hangs on his last bloom again */
   mist: number;
   /** THE BEETLE'S DREAM: himself asleep, as big as a hill (his picture's top left corner, and how many px one of its is). Its boughs are places on him; `lid`: his own eyelid, the last of them. He
@@ -46,7 +55,7 @@ export const DREAM = {
   rests: 14,
   bough: 30,
 } as const;
-export const TAPIR = { w: 176, h: 108, pace: 420, /** it smells the fruit from here (px) */ smells: 300 } as const;
+export const TAPIR = { w: 176, h: 108, pace: 420, /** it smells a fruit from here, and only when he has led it: it is no further behind him than this (px); its nose goes up so long first (s) */ smells: 300, led: 380, sniffs: 0.6, /** he may stand on its back so long, an ear and a grunt so long before the end, and it is over so long (s) */ stands: 1.9, warns: 0.8, turns: 0.7 } as const;
 export interface DreamLaid extends DreamRow { ids: Record<World, number[]>; tapirId: number | null; lidId: number | null }
 /** his picture on the hill: the sheet's part (px), where its closed eye is, and how long his eye takes (s): the lid stirs, it opens, it looks at him, its dark is all there is */
 export const HILL = { from: [36, 212, 130, 162], eye: [98, 33], stirs: 0.5, opens: 0.5, looks: 0.9, dark: 0.5, /** he breathes: a breath (s), how far his chest goes up and down with it (px), and where on him that is (its middle and half its height, the sheet's px) */ breath: 4.2, chest: 20, mid: 95, half: 42 } as const;
@@ -60,7 +69,7 @@ export function layDream(r: DreamRow, add: (q: Omit<Platform, 'id'>) => Platform
   return { ...r, ids: { awake: r.awake.map((q) => lay(q)), dream: r.dream.map((q) => lay(q, true)), hill: (r.hill?.boughs ?? []).map((q) => lay(q, true)) }, lidId: r.hill ? lay(r.hill.lid, true) : null, tapirId: r.tapir ? lay([r.tapir.x - TAPIR.w / 2, r.tapir.floor - TAPIR.h, TAPIR.w, TAPIR.h]) : null };
 }
 /** how long he must have let go at the nth door (0, 1, 2 …) */
-export const letGo = (door: number, easy = false): number => (door < DREAM.quick ? DREAM.first : DREAM.then) * (easy ? DREAM.easy : 1);
+export const letGo = (door: number, easy = false, doors?: readonly number[]): number => (doors ? doors[Math.min(door, doors.length - 1)] : door < DREAM.quick ? DREAM.first : DREAM.then) * (easy ? DREAM.easy : 1);
 /** the count, one step: it runs while no thumb is on, and falls back fast when one is */
 export const count = (c: number, off: boolean, need: number, dt: number): number => (off ? Math.min(need, c + dt) : Math.max(0, c - (need / DREAM.back) * dt));
 /** how open the flower he hangs in is, t s after he took hold: 0, shut round him; 1, it is time */

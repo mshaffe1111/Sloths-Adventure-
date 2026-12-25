@@ -2,7 +2,8 @@
 import './headlessDom.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { count, DREAM, letGo, petals, under } from './dream.ts';
+import { count, DREAM, letGo, petals, TAPIR, under } from './dream.ts';
+import { dreamWalk } from './dreamPlays.ts';
 import { chairToy } from './direct/chairsToy.ts';
 import { DREAM_TOY, dreamLayout, type DreamWay } from './direct/dreamHarness.ts';
 import type { DreamPiece } from './pieces/dreamPiece.ts';
@@ -79,7 +80,7 @@ test('the flower he has just woken from leaves him alone till he has stood on so
   assert.equal(t.h.hangs, null, 'it took his first hop off the tapir');
 });
 test('the fruit: the tapir stays there and eats, and lies there when he wakes at another flower; on Easy the flower over the hole is not there', () => {
-  const t = toy('road'), f = t.h.row.fruit!, rock = t.sim.platforms.find((q) => q.id === t.h.row.tapirId)!, R = t.h.row.blooms.findIndex((q) => q.x === 5790);
+  const t = toy('road'), f = t.h.row.fruits![0], rock = t.sim.platforms.find((q) => q.id === t.h.row.tapirId)!, R = t.h.row.blooms.findIndex((q) => q.x === 5790);
   t.h.doors = 2;
   t.sim.stand(2150, 1590);
   t.h.hangs = { i: 2, t: 0, bend: 0 };
@@ -87,7 +88,7 @@ test('the fruit: the tapir stays there and eats, and lies there when he wakes at
   t.sim.stand(f.x, 1660);
   Object.assign(t.h.tapir!, { x: f.x - 200, y: f.y });
   t.run(1.5);
-  assert.ok(t.h.eats);
+  assert.equal(t.h.eats, 0);
   t.h.hangs = { i: R, t: 0, bend: 0 };
   t.run(2);
   assert.ok(t.h.world === 'awake' && Math.abs(rock.x + rock.width / 2 - f.x) < 1 && rock.y + rock.height === 1540, `${rock.x} ${rock.y}`);
@@ -130,6 +131,81 @@ test('let go over nothing: he falls, and hangs on that flower again as he came t
   assert.ok(t.h.falls === 1 && world() === 'awake' && t.h.hangs?.i === 1);
   t.run(0.3, { right: true });
   t.run(0.1, { right: true, press: true, jump: true });
+  assert.ok(t.h.hangs, 'a flick within half a second threw him off');
+  t.run(0.3, { right: true }); /* (0.6 s and more: one rule with 8-10, the lead 12-24) */
+  t.run(0.1, { right: true, press: true, jump: true });
   t.run(0.8);
   assert.ok(t.sim.p.grounded && world() === 'awake' && !t.h.hangs, `${t.sim.p.x} ${t.sim.p.y}`);
+});
+
+/** asleep in the new half, on his feet at (x, y), it beside him */
+const asleep = (x: number, y: number, tx: number, ty: number, setting: 'normal' | 'easy' = 'normal') => {
+  const t = toy('road', setting), W = t.h as unknown as { set(host: unknown, w: string): void; met: boolean };
+  t.h.hangs = null; t.h.doors = 5; W.set(t.sim.e, 'dream'); W.met = true;
+  Object.assign(t.h.tapir!, { x: tx, y: ty });
+  t.sim.stand(x, y);
+  return t;
+};
+test('fruit is better than he is: led by one it stops, its nose goes up, and 0.6 s later it goes there and stays; not led, it does not smell it', () => {
+  const t = asleep(6650, 1340, 6560, 1340), at = () => t.h.log.map((q) => q.what);
+  for (let i = 0; i < 90 && !t.h.scent; i++) t.run(1 / 30);
+  assert.equal(t.h.scent?.i, 1);
+  const x = t.h.tapir!.x;
+  t.run(TAPIR.sniffs - 0.1);
+  assert.ok(t.h.eats === null && Math.abs(t.h.tapir!.x - x) < 90, 'it went before it was seen to smell it');
+  t.run(0.2);
+  assert.equal(t.h.eats, 1);
+  t.sim.stand(7700, 1470); t.run(3);
+  assert.ok(t.h.eats === 1 && Math.abs(t.h.tapir!.x - (6765 - 92)) < 30 && at().includes('tapir smells'), 'it left the fruit for him');
+  const u = asleep(7350, 1330, 6560, 1340);
+  u.run(0.4);
+  assert.ok(u.h.scent === null && u.h.eats === null, 'he was far off, and it went by itself');
+});
+test('a fruit it has slept by is eaten, for one dream; by the one after it has grown again', () => {
+  const t = asleep(8650, 1520, 8560, 1510), sleepAt = (i: number) => { t.h.hangs = { i, t: 0, bend: 0 }; t.run(1.2); };
+  t.run(1.2);
+  assert.equal(t.h.eats, 3);
+  const i = t.h.row.blooms.findIndex((q) => q.x === 9310);
+  sleepAt(i); assert.equal(t.h.world, 'awake');
+  assert.ok(Math.abs(t.h.tapir!.x - 8750) < 5, 'it does not sleep by its fruit');
+  sleepAt(i); assert.equal(t.h.world, 'dream');
+  assert.ok(t.h.eats === null && t.h.gone.has(3));
+  sleepAt(i); assert.equal(t.h.world, 'awake');
+  assert.ok(Math.abs(t.h.tapir!.x - 9310) < 5, 'it did not come after him');
+  sleepAt(i); assert.equal(t.h.gone.size, 0);
+});
+test('it turns over: awake only, from the hollow on; the ear 0.8 s before; the while is new with each landing; and it is never on top of him', () => {
+  const at = (x: number, y: number, on: 'awake' | 'dream' = 'awake') => { const t = toy('road'), W = t.h as unknown as { set(host: unknown, w: string): void }; t.h.hangs = null; t.h.doors = 5; Object.assign(t.h.tapir!, { x, y }); W.set(t.sim.e, on); t.sim.stand(x, y - TAPIR.h); return t; };
+  const threw = (t: ReturnType<typeof at>) => t.h.log.some((q) => q.what === 'tapir turns over');
+  const old = at(4890, 1770); old.run(5); assert.ok(!threw(old), 'before the hollow it turned over');
+  const t = at(7810, 1540);
+  t.run(TAPIR.stands - 0.2); assert.ok(!threw(t) && t.h.back > TAPIR.stands - TAPIR.warns);
+  t.run(0.4); assert.ok(threw(t));
+  t.run(2.5); assert.ok(t.h.falls === 0 && t.sim.p.grounded && !(Math.abs(t.sim.p.x - 7810) < TAPIR.w / 2 && t.sim.p.y > 1540 - TAPIR.h + 6), 'he stands in it');
+  const u = at(7810, 1540);
+  for (let i = 0; i < 6; i++) { u.run(1); u.run(1 / 30, { press: true, jump: true }); u.run(0.25, { jump: true }); u.run(0.7); }
+  assert.ok(!threw(u), 'he kept moving, and was thrown');
+  const d = at(7810, 1540, 'dream'); d.run(4); assert.ok(!threw(d));
+});
+test('woken by a low flower with it under him, he is on its back, and not in its belly', () => {
+  const t = asleep(5700, 1680, 5790, 1640), i = t.h.row.blooms.findIndex((q) => q.x === 5790);
+  t.h.hangs = { i, t: 0, bend: 0 }; t.h.gone.add(0); t.run(2);
+  assert.ok(t.h.world === 'awake' && Math.abs(t.sim.p.y - (1540 - TAPIR.h)) < 3, `${t.sim.p.y}`);
+});
+test('the whole road, by a hand that answers: either fruit, either way past the next, Normal and Easy; 80 to 110 s for one that knows it', () => {
+  for (const [fork, past] of [['low', 'high'], ['high', 'low']] as const) {
+    const q = dreamWalk({ late: 0.15, off: 10, fork, past, seed: 11 });
+    assert.ok(q.won && q.t > 80 && q.t < 110, `${fork} ${past}: ${q.won} ${q.t.toFixed(0)} s`);
+    const e = dreamWalk({ late: 0.5, off: 30, loose: true, fork, past, seed: 77 }, 'easy');
+    assert.ok(e.won && e.t < 130, `Easy ${fork} ${past}: ${e.won} ${e.t.toFixed(0)} s`);
+  }
+});
+test('no dead end: who runs, hops and lets go as it comes for a while, anywhere, finds on; who always waits till it throws him, too', () => {
+  for (const [k, from] of [20, 40, 47, 55, 64, 72, 60, 68].entries()) {
+    const r = dreamWalk({ late: 0.3, off: 15, loose: true, seed: 13 + k * 71, fork: k % 2 ? 'high' : 'low', past: k % 4 < 2 ? 'high' : 'low', lost: [from, from + 15] }, k % 3 === 2 ? 'easy' : 'normal', 240);
+    assert.ok(r.won, `lost from ${from} s on: ${r.t.toFixed(0)}`);
+  }
+  // (and from each twig under a fruit there is a way back up)
+  for (const x of [8750, 10310]) { const t = asleep(x, 1540, 5000, 1700); (t.h as unknown as { set(host: unknown, w: string): void }).set(t.sim.e, 'awake'); t.sim.stand(x, 1540); for (let i = 0; i < 400 && t.sim.p.y > 1305; i++) t.sim.frame({ left: true, press: i % 40 === 2 || i % 40 === 13, jump: i % 40 >= 2 && i % 40 < 30 }); assert.ok(t.sim.p.grounded && Math.abs(t.sim.p.y - 1300) < 6, `from ${x}: ${t.sim.p.x.toFixed(0)} ${t.sim.p.y.toFixed(0)}`); }
+  assert.ok(dreamWalk({ late: 0.35, off: 15, loose: true, seed: 5, pauses: 2.5 }, 'normal', 240).won);
 });

@@ -76,6 +76,10 @@ export class DreamPiece implements StagePiece {
       if (w === 'awake') Object.assign(q, { x: t.x - TAPIR.w / 2, y: t.y - TAPIR.h });
     }
   }
+  /** where his last hop began, and which way (1, -1, 0: straight up): a flower he hops AWAY from does not take him back */
+  private hop: { x: number; dir: number } | null = null; private vyWas = 0; private ups = 0;
+  private hops(p: PieceHost['player']) { if (p.grounded) this.hop = null; else if (p.vy < -250 && this.vyWas > p.vy + 150) { const first = !this.hop; this.hop = { x: p.x, dir: Math.abs(p.vx) < 40 ? 0 : Math.sign(p.vx) }; /* (on its back, right under the flower he fell from: twice up from there, and he means the flower) */ if (first) this.ups = this.hop.dir ? 0 : this.ups + 1; if (this.ups > 1) this.spent = -1; } this.vyWas = p.grounded ? 0 : p.vy; }
+  private leaves(x: number) { const h = this.hop; return !!h && (x - h.x) * h.dir < -18; }
   private hang(host: PieceHost, i: number) {
     this.hangs = { i, t: 0, bend: 0 };
     this.last = i;
@@ -83,10 +87,15 @@ export class DreamPiece implements StagePiece {
     if (host.player) host.player.vy = 0; // (as a stage opens he is not there yet)
     this.log.push({ t: host.t, what: `hangs ${this.world}`, at: i });
   }
-  need(): number { return letGo(this.doors, this.easy); }
+  need(): number { return letGo(this.doors, this.easy, this.row.doors); }
   private easy = false;
-  /** it is at the fruit, and stays */
-  eats = false;
+  /** the fruit it is at, and stays; what its nose has just found, since when (s); and those it has slept by: eaten */
+  eats: number | null = null; scent: { i: number; t: number } | null = null; readonly gone = new Set<number>();
+  /** he stands on its back, so long; it is turning over, so long (s) */
+  back = 0; over = 0; private shrugs = 0;
+  /** what he has found */
+  readonly found = new Set<number>(); private glad = 9;
+  private get at() { return this.eats === null ? null : this.row.fruits![this.eats]; }
   /** somebody has poked it as it sleeps, or landed on it: since when (s) */
   private poked = 9;
   private swings = 0;
@@ -121,7 +130,8 @@ export class DreamPiece implements StagePiece {
   private lifted(): number { const u = Math.max(0, Math.min(1, (this.lid - HILL.stirs) / HILL.opens)); return this.lid < 0 ? 0 : 74 * u * u * (3 - 2 * u); }
   /** set back, he waits for a fresh thumb */
   readonly fresh: FreshThumb;
-  holdsHim(): boolean { return this.lid >= 0 || this.fresh.holds(); }
+  /** (and the flick that brought him into a flower does not throw him out of it again: half a second, as in 8-10) */
+  holdsHim(): boolean { return this.lid >= 0 || (!!this.hangs && this.hangs.t < 0.5) || this.fresh.holds(); }
 
   /** he breathes, and what he stands on of himself goes up and down with it */
   private breathes(dt: number, host: PieceHost) {
@@ -143,7 +153,7 @@ export class DreamPiece implements StagePiece {
     this.easy = host.easy;
     this.breathes(dt, host);
     if (this.eye(dt, host)) { this.dim = Math.max(0, this.dim - dt / 0.6); this.look(host); return; }
-    const p = host.player, b = this.row.blooms;
+    const p = host.player, b = this.row.blooms; this.hops(p);
     this.dim = Math.max(0, this.dim - dt / 0.35);
     this.free = Math.max(0, this.free - dt);
     if (this.wash > 0) { this.wash += dt; if (this.wash > 0.5) this.wash = 0; }
@@ -157,7 +167,7 @@ export class DreamPiece implements StagePiece {
     } else {
       if (p.grounded) { this.free = 0; if (host.standingOnId >= 0 && host.standingOnId !== this.row.tapirId) this.spent = -1; }
       // (no flower grows in the beetle's dream: his own eyelid is the way out)
-      const i = this.world === 'hill' || this.free > 0 || p.vy < -430 ? -1 : b.findIndex((q, k) => k !== this.spent && (!this.may || this.may(k)) && (q.beetle ? !this.woke : !p.grounded) && Math.abs(q.x - p.x) < DREAM.near && p.y - (q.y + DREAM.arm) > -DREAM.above && p.y - (q.y + DREAM.arm) < DREAM.below);
+      const i = this.world === 'hill' || this.free > 0 || p.vy < -430 ? -1 : b.findIndex((q, k) => k !== this.spent && (!this.may || this.may(k)) && !this.leaves(q.x) && (q.beetle ? !this.woke : !p.grounded) && Math.abs(q.x - p.x) < DREAM.near && p.y - (q.y + DREAM.arm) > -DREAM.above && p.y - (q.y + DREAM.arm) < DREAM.below);
       if (i >= 0) { this.hang(host, i); sound.playVineGrab(); }
       else if (p.y > this.row.mist) {
         // (the mist sets him back on the last bough he stood on in this world. Has he stood on none since the door, he woke, or slept, over nothing: he hangs on that flower again as he came to it)
@@ -172,6 +182,7 @@ export class DreamPiece implements StagePiece {
       }
     }
     this.moveTapir(dt, host);
+    this.glad += dt; (this.row.finds ?? []).forEach((f, i) => { if (this.world === 'awake' && !this.found.has(i) && Math.hypot(f.x - p.x, f.y - (p.y - 45)) < 62) { this.found.add(i); this.glad = 0; sound.playRoadStep(12); this.log.push({ t: host.t, what: 'finds', at: i }); } });
     this.look(host);
     const lit = !!this.hangs;
     if (lit !== !!p.noShadow) p.noShadow = lit || undefined;
@@ -203,23 +214,43 @@ export class DreamPiece implements StagePiece {
   private goThrough(host: PieceHost) {
     const p = host.player, i = this.hangs!.i, q = this.row.blooms[i], to = this.to(i);
     if (to === 'awake' && this.world === 'dream' && this.tapir) this.lieDown(i, host);
+    if (to === 'dream') { this.gone.clear(); const f = this.at; if (this.eats !== null && !(f!.step && (q.decoy || q.x < f!.x))) { this.gone.add(this.eats); this.eats = null; } } /* (eaten, for the next dream; by the one after it has grown again: there is always a way on. And at one that makes it his step it is still, if he falls asleep before he is past it) */ this.scent = null;
     this.set(host, to);
-    this.hangs = null; this.off = 0; this.doors++; this.free = 0.7; this.spent = i; this.stood = null;
+    this.hangs = null; this.off = 0; this.doors++; this.free = 0.7; this.spent = i; this.stood = null; this.ups = 0;
     this.wash = 0.001; this.from = { x: q.x, y: q.y };
     p.grips = undefined;
     Object.assign(p, { vx: 0, vy: 40, grounded: false });
+    // (a low flower, and it lies right under it: he wakes on its back, not in its belly)
+    this.upOn(host, 24);
     sound.playLand(0.5);
     this.log.push({ t: host.t, what: to === 'awake' ? 'awake' : to === 'hill' ? 'the beetle dreams' : 'asleep', at: i });
   }
   /** where it will lie if he wakes at this flower */
   private spot(i: number): [number, number] {
-    const t = this.tapir!, q = this.row.blooms[i], r = this.row, near = this.met && !this.eats && Math.abs(t.x - q.x) < 700 && Math.abs(t.y - q.y) < 700, x = near ? q.x : this.eats ? r.fruit!.x : t.x, y = under([...r.awake, ...r.both], x, near ? q.y + 60 : t.y - 60);
-    return y === null ? [r.tapir!.x, r.tapir!.floor] : [x, y];
+    const t = this.tapir!, q = this.row.blooms[i], r = this.row, near = this.met && this.eats === null && Math.abs(t.x - q.x) < 1000 && Math.abs(t.y - q.y) < 1000, x = near ? q.x : this.at?.x ?? t.x, y = under([...r.awake, ...r.both], x, near ? q.y + 60 : t.y - 60);
+    if (y !== null) return [x, y];
+    // (nothing under it there: on the nearest bough there is, never back where the level began, or he had lost it for good)
+    const all = [...r.awake, ...r.both].filter((o) => o[2] >= 120), c = (o: Bough) => Math.max(o[0] - x, x - o[0] - o[2], 0) + 0.5 * Math.abs(o[1] - t.y), o = all.reduce((a, b) => (c(b) < c(a) ? b : a));
+    return [Math.max(o[0] + 60, Math.min(o[0] + o[2] - 60, x)), o[1]];
+  }
+  /** where it lies there is no room for him: whoever would be in it is on its back (woken by a low flower; it has turned over on to him; set back on the ground under it) */
+  private upOn(host: PieceHost, more = 0) { const t = this.tapir, p = host.player; if (this.world === 'awake' && t && !this.hangs && this.over === 0 && Math.abs(p.x - t.x) < TAPIR.w / 2 + more && p.y > t.y - TAPIR.h + 6 && p.y < t.y + 10) Object.assign(p, { y: t.y - TAPIR.h - 2, vy: Math.max(0, p.vy) }); }
+  /** AWAKE, from `restless` on: who stands on its back too long is shrugged off, to the side he came from; seen and heard before */
+  private turnsOver(dt: number, host: PieceHost, on: boolean) {
+    const t = this.tapir!, p = host.player, q = this.plat(host, this.row.tapirId!), /* (every time it has thrown him it sleeps deeper: who waits gets over too) */ long = TAPIR.stands * (host.easy ? DREAM.easy : 1) + 0.6 * Math.min(3, this.shrugs);
+    if (this.world !== 'awake' || t.x < (this.row.restless ?? Infinity)) { this.back = this.over = 0; return; }
+    if (this.over > 0) { this.over += dt; if (this.over >= TAPIR.turns) { this.over = 0; q.broken = false; } return; }
+    const was = this.back; this.back = on ? this.back + dt : 0; /* (new with each landing: who keeps moving is never thrown) */
+    if (was < long - TAPIR.warns && this.back >= long - TAPIR.warns) sound.playHeadSnore(0, 0.9);
+    if (this.back < long) return;
+    this.back = 0; this.over = 0.001; this.shrugs++; q.broken = true;
+    Object.assign(p, { vx: (p.x < t.x ? -1 : 1) * 190, vy: -150, grounded: false, jumpsLeft: 0 });
+    this.log.push({ t: host.t, what: 'tapir turns over', at: Math.round(t.x) }); sound.playLand(0.5);
   }
   /** it lies down where he wakes: on the first bough of the waking tree under that bloom */
   private lieDown(i: number, host: PieceHost) {
     const t = this.tapir!, [x, y] = this.spot(i);
-    t.x = x; t.y = y;
+    t.x = x; t.y = y; this.shrugs = 0;
     t.vx = t.vy = 0; t.lies = 0;
     this.log.push({ t: host.t, what: 'tapir lies', at: Math.round(t.x) });
   }
@@ -232,19 +263,24 @@ export class DreamPiece implements StagePiece {
     const n = host.swings ?? 0, on = p.grounded && host.standingOnId === this.row.tapirId;
     if (this.world === 'awake' && ((n !== this.swings && Math.abs(p.x - t.x) < 170 && Math.abs(p.y - t.y) < 150) || (on && !this.trod))) { this.poked = 0; sound.playHeadSnore(0, 0.7); }
     this.swings = n; this.trod = on;
+    this.turnsOver(dt, host, on); this.upOn(host);
     if (this.world !== 'dream') return;
-    const f = this.row.fruit;
-    if (f && this.met && !this.eats && Math.hypot(f.x - t.x, f.y + 70 - t.y) < TAPIR.smells) { this.eats = true; this.log.push({ t: host.t, what: 'tapir eats', at: Math.round(f.x) }); }
+    // (led by a fruit it stops, its nose goes up, and it goes there: sooner than after him)
+    const led = Math.hypot(p.x - t.x, p.y - t.y) < TAPIR.led;
+    if (this.met && this.eats === null && !this.scent && led) { const i = (this.row.fruits ?? []).findIndex((f, k) => !this.gone.has(k) && Math.hypot(f.x - t.x, f.y + 70 - t.y) < TAPIR.smells); if (i >= 0) { this.scent = { i, t: 0 }; sound.playHeadSnore(0, 0.5); this.log.push({ t: host.t, what: 'tapir smells', at: i }); } }
+    if (this.scent && (this.scent.t += dt) >= TAPIR.sniffs) { this.eats = this.scent.i; this.scent = null; this.log.push({ t: host.t, what: 'tapir eats', at: this.eats }); }
+    const f = this.at;
     // (a dream has no weight: it swims after him through the air, and waits under the flower he hangs on)
-    const h = this.hangs, q = h && this.row.blooms[h.i], tx = this.eats ? f!.x - 92 : q ? q.x : p.x - p.facing * 150, ty = this.eats ? f!.y + 84 : q ? q.y + 268 : p.y - 6, dx = tx - t.x, dy = ty - t.y, d = Math.hypot(dx, dy), v = Math.min(TAPIR.pace, d * 2.6);
+    const h = this.hangs, q = h && this.row.blooms[h.i], tx = this.scent ? t.x : f ? f.x - 92 : q ? q.x : p.x - p.facing * 150, ty = this.scent ? t.y : f ? f.y + 84 : q ? q.y + 268 : p.y - 6, dx = tx - t.x, dy = ty - t.y, d = Math.hypot(dx, dy), v = Math.min(TAPIR.pace, d * 2.6);
     // (it has eyes for nobody till he first comes by it)
     const gap = Math.hypot(p.x - t.x, p.y - t.y);
     if (!this.met && gap < 330) { this.met = true; this.log.push({ t: host.t, what: 'tapir looks', at: Math.round(t.x) }); }
-    if (!this.met || gap > 1500) return;
+    if (!this.met) return;
     const k = Math.min(1, dt * 5);
     t.vx += ((d > 4 ? (dx / d) * v : 0) - t.vx) * k; t.vy += ((d > 4 ? (dy / d) * v : 0) - t.vy) * k;
     t.x += t.vx * dt; t.y += t.vy * dt;
-    if (this.eats) t.face = 1;
+    if (this.scent) t.face = this.row.fruits![this.scent.i].x > t.x ? 1 : -1;
+    else if (f) t.face = 1;
     else if (Math.abs(p.x - t.x) > 12) t.face = p.x > t.x ? 1 : -1;
   }
   places(host: PieceHost): boolean {
@@ -391,11 +427,13 @@ export class DreamPiece implements StagePiece {
   }
   /** what a tapir dreams of; awake, a thin line where it was */
   private fruit(c: Ctx, host: PieceHost, w: World) {
-    const f = this.row.fruit;
-    if (!f) return;
+    (this.row.finds ?? []).forEach((f, i) => { if (w !== 'awake') return; const p = host.player, got = this.found.has(i), x = got ? p.x - p.facing * (30 + i * 16) : f.x, y = got ? p.y - 78 - 5 * Math.sin(host.t * 3 + i) : f.y + 5 * Math.sin(host.t * 2 + i); c.fillStyle = 'rgba(255, 233, 160, 0.28)'; c.beginPath(); c.arc(x, y, got ? 15 : 28, 0, 7); c.fill(); c.fillStyle = '#ffe9a0'; c.beginPath(); c.arc(x, y, got ? 6 : 11, 0, 7); c.fill(); });
+    (this.row.fruits ?? []).forEach((f, i) => { if (!this.gone.has(i)) this.oneFruit(c, host, w, f, i); });
+  }
+  private oneFruit(c: Ctx, host: PieceHost, w: World, f: { x: number; y: number }, i: number) {
     c.lineWidth = 5; c.strokeStyle = w === 'dream' ? '#8f7bb5' : LOOK.awake.line; if (w === 'awake') c.lineWidth = 2.5;
     c.beginPath(); c.moveTo(f.x, f.y - 190); c.quadraticCurveTo(f.x + 16, f.y - 90, f.x, f.y - 30); c.stroke();
-    const n = this.eats && w === 'dream' ? 0.5 + 0.5 * Math.sin(host.t * 9) : 0;
+    const n = this.eats === i && w === 'dream' ? 0.5 + 0.5 * Math.sin(host.t * 9) : 0;
     c.beginPath(); c.ellipse(f.x + n * 3, f.y, 25, 32, 0, 0, 7);
     if (w === 'awake') { c.fillStyle = 'rgba(255, 179, 71, 0.26)'; c.fill(); c.save(); c.setLineDash([0.1, 9]); c.lineCap = 'round'; c.lineWidth = 3.5; c.stroke(); c.beginPath(); c.ellipse(f.x + 14, f.y - 36, 17, 8, -0.5, 0, 7); c.moveTo(f.x + 1, f.y - 30); c.lineTo(f.x + 26, f.y - 43); c.stroke(); c.restore(); return; }
     c.fillStyle = '#ffb347'; c.fill(); c.fillStyle = '#ffe2a6'; c.beginPath(); c.ellipse(f.x - 8, f.y - 10, 7, 11, 0.4, 0, 7); c.fill();
@@ -422,18 +460,22 @@ export class DreamPiece implements StagePiece {
     if (!this.tapir) return;
     const at = w === 'awake' && this.world === 'dream' && this.hangs ? this.spot(this.hangs.i) : null, t = at ? { ...this.tapir, x: at[0], y: at[1] } : this.tapir, sleeps = w === 'awake', bob = sleeps ? 0 : Math.sin(host.t * 3) * 7, breath = sleeps ? 1 + 0.03 * Math.sin(host.t * 1.6) : 1;
     c.save();
-    c.translate(t.x, t.y + bob); c.scale(t.face, this.poked < 0.5 ? 1 - 0.07 * Math.sin(this.poked * 25) : 1);
+    const long = TAPIR.stands * (host.easy ? DREAM.easy : 1), warn = sleeps && w === this.world && this.back > long - TAPIR.warns ? (this.back - long + TAPIR.warns) / TAPIR.warns : 0, roll = sleeps && w === this.world ? this.over / TAPIR.turns : 0, nose = !sleeps && this.scent ? Math.min(1, this.scent.t / 0.25) : 0;
+    c.translate(t.x, t.y + bob); if (warn) c.rotate(0.05 * warn * Math.sin(this.back * 38)); if (roll) { c.translate(0, -TAPIR.h / 2); c.scale(1, Math.cos(Math.PI * 2 * roll) || 0.01); c.translate(0, TAPIR.h / 2); } c.scale(t.face, this.poked < 0.5 ? 1 - 0.07 * Math.sin(this.poked * 25) : 1);
     const body = sleeps ? '#8d8f98' : '#c9cbe0', pale = sleeps ? '#c9c9cf' : '#ffffff';
     if (!sleeps) { c.fillStyle = body; for (const k of [0, 1, 2, 3]) { const a = Math.sin(host.t * 7 + k * 1.6) * 10; c.fillRect(-60 + k * 34 + a, -34, 16, 34); } }
     const h = TAPIR.h * breath, y0 = sleeps ? 0 : -26;
     c.fillStyle = body; c.beginPath(); c.roundRect(-TAPIR.w / 2, y0 - h * (sleeps ? 1 : 0.76), TAPIR.w - 26, h * (sleeps ? 1 : 0.76), 38); c.fill();
     c.fillStyle = pale; c.beginPath(); c.roundRect(-30, y0 - h * (sleeps ? 1 : 0.76), 62, h * (sleeps ? 1 : 0.76), 20); c.fill();
     // its head, its nose, its ear; an eye, shut or on him
-    c.fillStyle = body; c.beginPath(); c.roundRect(28, y0 - 78, 60, 58, 24); c.fill(); c.beginPath(); c.roundRect(72, y0 - 50, 26, 34, 12); c.fill(); c.beginPath(); c.ellipse(42, y0 - 82, 9, 13, 0, 0, 7); c.fill();
+    // (its nose goes up to a fruit it smells; its ear flaps, big and light, before it turns over)
+    c.fillStyle = body; c.beginPath(); c.roundRect(28, y0 - 78, 60, 58, 24); c.fill(); c.save(); c.translate(78, y0 - 46); c.rotate(-2.1 * nose - 0.15 * nose * Math.sin(host.t * 22)); c.beginPath(); c.roundRect(-6, -4, 26, 34 + 12 * nose, 12); c.fill(); c.restore();
+    c.save(); c.translate(42, y0 - 74); c.rotate(warn ? 0.9 * Math.sin(this.back * 30) : 0); if (warn) { c.fillStyle = '#fff6d8'; c.scale(1.7, 1.7); } c.beginPath(); c.ellipse(0, -8, 9, 13, 0, 0, 7); c.fill(); c.restore();
     if (sleeps) { c.strokeStyle = '#3c3e48'; c.lineWidth = 4; c.beginPath(); c.arc(62, y0 - 54, 8, 0.2, Math.PI - 0.2); c.stroke(); }
     else { c.fillStyle = '#ffffff'; c.beginPath(); c.arc(62, y0 - 56, 11, 0, 7); c.fill(); c.fillStyle = '#26262b'; c.beginPath(); c.arc(65, y0 - 56, 5.5, 0, 7); c.fill(); }
     c.restore();
-    if (sleeps && this.poked < 0.9) { c.fillStyle = 'rgba(255, 255, 255, 0.95)'; c.font = '700 40px sans-serif'; c.fillText('Z!', t.x + t.face * 84, t.y - 104 - this.poked * 40); }
+    if (warn) { c.fillStyle = '#fff6d8'; c.font = '700 44px sans-serif'; c.fillText('!', t.x + t.face * 60, t.y - 128); }
+    else if (sleeps && this.poked < 0.9) { c.fillStyle = 'rgba(255, 255, 255, 0.95)'; c.font = '700 40px sans-serif'; c.fillText('Z!', t.x + t.face * 84, t.y - 104 - this.poked * 40); }
     else if (sleeps) for (const k of [0, 1]) { const u = (host.t * 0.4 + k * 0.5) % 1; c.fillStyle = `rgba(230, 230, 240, ${(0.7 * (1 - u)).toFixed(2)})`; c.font = `700 ${Math.round(18 + 14 * u)}px sans-serif`; c.fillText('z', t.x + t.face * 90 + u * 20, t.y - 90 - u * 70); }
   }
 }

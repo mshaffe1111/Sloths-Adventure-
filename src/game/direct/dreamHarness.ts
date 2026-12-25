@@ -6,7 +6,9 @@
  *   road    all of it. THE TAPIR lies in the only way through a trunk. Asleep it is up, and he goes through; he wakes, and it lies under him: a step to a ledge too high. Then a gap with a stump
  *           in the middle, too low, and two flowers to wake at: under the first is a twig that leads nowhere, under the second the stump. 
  *           THEN A LEDGE TOO HIGH WITH NO FLOWER BY IT: only a fruit, in the dream. It stays there and eats: he leaves it, goes to another flower, and wakes with a step where he needs one. Three
- *           flowers: the one he came by, one on the floor that leads there, one over a hole (Easy: not that). The last flower is a beetle's
+ *           flowers: the one he came by, one on the floor that leads there, one over a hole (Easy: not that).
+ *           THEN TWO FRUITS AND ONE TAPIR: by the low one it is his step out of the hollow, the short way; by the high one his step to a shelf, dry, with something to find. THEN PAST ONE: he needs it on the stump, under
+ *           himself, and the short road leads by a fruit. From here on it turns over in its sleep. The last flower is a beetle's
  *   hill    the beetle's dream alone
  */
 import { DREAM, type Bough, type DreamRow } from '../dream.ts';
@@ -23,40 +25,47 @@ const DOOR: DreamRow = {
   mist: 1250,
 };
 /** the hill's place: his own picture, this many px to one of its own */
-const K = 6.4, HX = 6660, HY = 500 - 160 * K, on = (x: number, y: number, w: number): Bough => [Math.round(HX + x * K - w / 2), Math.round(HY + y * K), w];
+const K = 6.4, /** the two stretches put in before it (px) */ FAR = 4885, HX = 6660 + FAR, HY = 500 - 160 * K, on = (x: number, y: number, w: number): Bough => [Math.round(HX + x * K - w / 2), Math.round(HY + y * K), w];
 const ROAD: DreamRow = {
   both: [[0, -900, 60, 3000], /* the trunk with the way through it */ [2280, -900, 250, 1440], [2280, 690, 320, 1500]],
   awake: [
     [60, 700, 440], /* (three to hop, no flat run) */ [1370, 690, 250], [1690, 630, 190], [1950, 690, 330],
     /* past the trunk: low ground, and a ledge too high */ [2600, 900, 900], [3500, 660, 420, 1500],
     /* the gap: a twig that leads nowhere but back up its step to the ledge (it was a pit: W8-PITCH-2), a stump, and the far side */ [3934, 785, 76], [4030, 900, 150], [4825, 870, 130, 1300],
-    /* THE LEDGE WITH NO FLOWER BY IT: the floor under it, the ledge, a twig in the hole behind it, and the last floor */ [5060, 640, 1190, 1500], [6250, 400, 190, 1800], [6465, 900, 160], [6645, 400, 1015, 1800],
+    /* THE LEDGE WITH NO FLOWER BY IT: the floor under it, the ledge, a twig in the hole behind it, and the last floor */ [5060, 640, 1190, 1500], [6250, 400, 190, 1800], [6465, 900, 160], [6645, 400, 505, 1800],
+    /* TWO FRUITS, ONE TAPIR: a hollow too deep, the ledge behind it; over all of it a shelf, too high, that goes over dry, with something to find */ [7150, 640, 750, 1500], [6940, 160, 805], [7900, 400, 520, 1800],
+    /* GET IT PAST ONE: a stump in the gap, a twig under the fruit and a step back up from it, the last floor */ [8665, 640, 170], [8420, 520, 190], [9230, 640, 160, 1500], [9590, 400, 490, 1800],
+    /* PAST TWO, one low, one high: twigs under them (a step back up from the low one), the stump, the last floor */ [10225, 640, 170], [10080, 520, 130], [10875, 250, 170], [11200, 640, 160, 1500], [11560, 400, 985, 1800],
   ],
   dream: [
     [560, 740, 320], [940, 660, 330], [2040, 690, 240],
     /* up through the crown, and down to its flower */ [2670, 640, 215], [2960, 570, 180], [3150, 660, 170], [3297, 830, 150],
     /* over the gap */ [3600, 690, 300], [3990, 610, 245], [4280, 635, 145], [4470, 610, 225], [4815, 830, 150],
     /* past the first flower and under the second to the fruit, over the place he needs; and on to the third, over a hole */ [5320, 690, 190], [5560, 775, 110], [5690, 780, 215], [5950, 740, 120], [6090, 760, 170], [6330, 850, 110], [6470, 930, 150],
+    /* to the left the one fruit, to the right the other */ [6690, 440, 200], [6960, 440, 230], [7290, 430, 150], [7490, 490, 140], [7680, 570, 210], /* (under the flower down in the hollow: he drops into it on his way back, and never by the way there; and up again from there: who woke there with no step is not caught) */ [7110, 730, 180], [7330, 640, 115],
+    /* the low road, short, by the fruit; and the high one */ [8090, 440, 230], [8390, 540, 170], [8640, 620, 220], [8940, 580, 160], [8390, 365, 130], [8575, 290, 140], [8770, 220, 190], [9020, 270, 120], [9180, 500, 280],
+    /* over the first and under the second; or by the one, or by the other */ [9750, 440, 230], [10050, 365, 130], [10235, 290, 140], [10430, 240, 200], [10690, 380, 150], [10900, 530, 200], [11160, 510, 220], [10050, 540, 170], [10290, 630, 220], [10580, 590, 240], [10700, 210, 140], [10900, 180, 190], [11150, 280, 120],
   ],
   blooms: [{ x: 690, y: 560 }, { x: 1410, y: 530 }, { x: 2150, y: 500 }, { x: 3372, y: 602 }, { x: 3720, y: 470 }, { x: 4105, y: 420, decoy: true }, { x: 4890, y: 635 },
-    { x: 5410, y: 440 }, { x: 5790, y: 480 }, { x: 6545, y: 700, decoy: true }, { x: 7110, y: 262, beetle: true }],
-  fruit: { x: 6155, y: 610 },
+    { x: 5410, y: 440 }, { x: 5790, y: 480 }, { x: 6545, y: 700, decoy: true },
+    { x: 7080, y: 262 }, { x: 7230, y: 525 }, { x: 8200, y: 262 }, { x: 9310, y: 385 }, { x: 9860, y: 262 }, { x: 11280, y: 385 }, { x: 7110 + FAR, y: 262, beetle: true }],
+  fruits: [{ x: 6155, y: 610, step: true }, { x: 6765, y: 370, step: true }, { x: 7810, y: 610, step: true }, { x: 8750, y: 560 }, { x: 10310, y: 590 }, { x: 10960, y: 60 }], finds: [{ x: 7240, y: 100 }], restless: 6660, doors: [2, 1.2, 0.6],
   opens: 0,
   tapir: { x: 2440, floor: 690 },
   mist: 1450,
   hill: {
     x: HX, y: HY, k: K,
-    boughs: [[6230, 500, 1500, 400], on(98, 143, 190), on(84, 131, 170), on(68, 119, 170), on(52, 107, 170), on(39, 95, 170), on(31, 83, 170), /* his hip: who slips off his back lands here, and not at his feet */ on(17, 116, 214), on(36, 71, 170), on(50, 59, 170), on(64, 45, 160)],
-    lid: on(98, 31, 170), wakes: [7110, 400],
+    boughs: [[6230 + FAR, 500, 1500, 400], on(98, 143, 190), on(84, 131, 170), on(68, 119, 170), on(52, 107, 170), on(39, 95, 170), on(31, 83, 170), /* his hip: who slips off his back lands here, and not at his feet */ on(17, 116, 214), on(36, 71, 170), on(50, 59, 170), on(64, 45, 160)],
+    lid: on(98, 31, 170), wakes: [7110 + FAR, 400],
   },
 };
 const down = (r: DreamRow, dy: number): DreamRow => {
   const m = (q: Bough): Bough => (q[3] === undefined ? [q[0], q[1] + dy, q[2]] : [q[0], q[1] + dy, q[2], q[3]]);
-  return { ...r, both: r.both.map(m), awake: r.awake.map(m), dream: r.dream.map(m), blooms: r.blooms.map((q) => ({ ...q, y: q.y + dy })), mist: r.mist + dy, ...(r.fruit ? { fruit: { ...r.fruit, y: r.fruit.y + dy } } : {}), ...(r.tapir ? { tapir: { ...r.tapir, floor: r.tapir.floor + dy } } : {}), ...(r.hill ? { hill: { ...r.hill, y: r.hill.y + dy, boughs: r.hill.boughs.map(m), lid: m(r.hill.lid), wakes: [r.hill.wakes[0], r.hill.wakes[1] + dy] } } : {}) };
+  return { ...r, both: r.both.map(m), awake: r.awake.map(m), dream: r.dream.map(m), blooms: r.blooms.map((q) => ({ ...q, y: q.y + dy })), mist: r.mist + dy, ...(r.fruits ? { fruits: r.fruits.map((q) => ({ ...q, y: q.y + dy })) } : {}), ...(r.finds ? { finds: r.finds.map((q) => ({ ...q, y: q.y + dy })) } : {}), ...(r.tapir ? { tapir: { ...r.tapir, floor: r.tapir.floor + dy } } : {}), ...(r.hill ? { hill: { ...r.hill, y: r.hill.y + dy, boughs: r.hill.boughs.map(m), lid: m(r.hill.lid), wakes: [r.hill.wakes[0], r.hill.wakes[1] + dy] } } : {}) };
 };
 export function dreamLayout(s: Setting, way: DreamWay = 'road'): DirectLayout {
   const DY = 900, all = way === 'door' ? DOOR : down(way === 'hill' ? { ...ROAD, blooms: ROAD.blooms.slice(-1), opens: 0 } : ROAD, DY), /* (Easy: one flower fewer to choose from) */ twigs = all.blooms.filter((q) => q.decoy).map((q) => q.x), r = s === 'easy' ? { ...all, blooms: all.blooms.filter((q) => !q.decoy), /* (nor what lies under it: a pit without its flower; nor the step up from there) */ awake: all.awake.filter((q) => q[2] >= 100 && !twigs.some((x) => x > q[0] && x < q[0] + q[2] && q[2] < 200)) } : all, y = way === 'door' ? 0 : DY;
-  const width = way === 'door' ? 2300 : 7860, at = way === 'hill' ? { x: 6860, floor: 400 + y } : { x: 400, floor: 700 + y };
-  return { width, height: 2000 + y, spawn: at, exit: way === 'door' ? { x: 2080, floor: 690 } : { x: 7510, floor: 400 + y }, gray: 'night', beats: [{ name: 'the dream', x0: 0, x1: width, floors: [], dreams: r }] };
+  const width = way === 'door' ? 2300 : 7860 + FAR, at = way === 'hill' ? { x: 6860 + FAR, floor: 400 + y } : { x: 400, floor: 700 + y };
+  return { width, height: 2000 + y, spawn: at, exit: way === 'door' ? { x: 2080, floor: 690 } : { x: 7510 + FAR, floor: 400 + y }, gray: 'night', beats: [{ name: 'the dream', x0: 0, x1: width, floors: [], dreams: r }] };
 }
 export { DREAM };
