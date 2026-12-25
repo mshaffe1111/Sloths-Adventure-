@@ -56,3 +56,33 @@ If they stayed on until somebody stands there, birds awake or not, I would have 
 
 ## Files
 finds.jpg, no-hint.jpg, end.jpg; plays/moves.txt (every move, plays 1 and 2), plays/hand2.mjs, plays/running-hand.log. No game file changed.
+
+---
+# Second part: the lead's five questions, and upright (added 8:42 PM; upright.jpg, plays/moves-upright.txt)
+
+Upright I played from the menu to the four and the three on floor 3, up to 1:57, on the same build. Not the rest of the tower.
+
+**1. YES.** Finds 1 and 2 are the same upright (the way round the wall worked at the first try there too).
+
+**2. Is it still a game, or only kind?** Still a game, at one place per gap: *when may I go?* I let go too soon on purpose with three behind me (0:51).
+Purple dropped, Dot said "Six. ...Six?", a leaf took it up, a trail of lights led back, "Seven." It cost me about 7 s and I felt it. That is the right size of price.
+But it only bites with a row behind him: with one bird on him I left while it was still crossing, and it hopped over by itself.
+In the tower the last thing I had to judge in the first play was at 2:13, floor 2, left or right; I would have lost nothing: the wrong answer was the shorter way.
+After that I only aimed jumps. Played as meant, the last judgment is the right wall and gap on floor 4 and the top, about 2:15 to 2:25.
+So: kind on the ground is right; the tower needs find 2 closed to stay a game.
+
+**3. Teal's bough: yes, one flick.** Standing right under it, a flick of about 0.1 s and one of about 0.4 s both put him on it. In all three plays he also landed on it by himself, coming up out of the gap.
+
+**4. The end: it landed.** He pulls himself out, sits against the nest with his arm over them, and falls asleep. I would change nothing.
+(A detail for the painted version: he sits half over the bough's left end.)
+
+**5. The rewritten tests.** I read the whole diff of the four test files and ran them: 56 of 56 pass. Most became stricter (0 falls where 1 to 4 were allowed). Three remarks:
+- Only made weaker, one line: sleepwalk.test.ts, "one fell, one sits at the edge, one is asleep on the pegs": it asked for the one that *floats*, now it takes *floats or sits*. The title promises both; say which one he is sent to.
+- Gone without a successor: sleepGround.test.ts, "it has been in the water: it waits till he is before it, and only then walks on". An unfound bird can still fall (he lets go of it), and the new test only checks turning it on its leaf, not that it waits afterwards.
+- Missing: nothing tests what I found. "He turns them too early" lets them come to the others' gap, but with him *not* hanging there, and they turn back. With him in it they cross. And nothing checks that seven birds waiting can be seen as seven.
+
+**One new find, upright only:** walk right at once and Dot's first line runs off the screen: "I'll count them. You d" (0:04). It is the line that explains the level.
+
+**Correction to part 4 above:** "no bird ever needed the leaf" is true of the three sideways plays; upright I made one need it.
+
+**Time and tries:** sideways 2:59 and about 2:44, one try each, no bird lost (last time 3:17, upright). Upright to 1:57 with one bird dropped on purpose.
