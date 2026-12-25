@@ -20,8 +20,8 @@ Toy: `python3 tools/testlink/build.py --toy w82`. The paint: `reference/art/w8-b
 - 33 tests of the dream among 81; tsc; generality.
 - The computer's hands: the level 48 of 48, the heart 68 of 68, and 60 of 60 that ran, hopped and let go at random for 15 s first.
 - Length: quick 112 to 124 s, ordinary 121 to 148 s, Easy 134 to 156 s. **The very quickest is up to 8 s under two minutes;** W8-PITCH-2's plays of the longer tree took 165 to 218 s on Normal.
-- By touch: see the last lines.
-- Drawing: at most 6 screens a frame (7.5 allowed), no gradients made in a frame, counted before the bridge, the tree behind the door and the beetle came in.
+- By touch, whole plays in real time, on 4adb2d72b (since then only the pictures of him at the door changed): upright 147 s with the find, 1 fall; sideways 134 s, 2 falls; both won, no page error. On the build before, Easy upright 141 s, sideways 165 s with the find; both won.
+- Drawing: 6.1 screens a frame at the most (by the door, upright; 7.5 allowed), no gradient made in a frame. Counted at four places, both ways up; not on the mountain.
 
 ## Not checked, not in it
 A phone; the full suite; the slow gates; sounds by ear. The pictures are not in the master catalog yet. Still by script: the firefly to find, "Z!" and "!", the rolls of fur he climbs on, the eye that opens. Not in the level: the pink bell with its note, flags, petals, Dot's missing feather, his own yawn.

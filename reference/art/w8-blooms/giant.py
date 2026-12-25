@@ -31,7 +31,7 @@ def bank(far, near, fl):
     c = ramp(CLOUD, tuple(int(v * .82) for v in far), near, 20, 104); b = Image.new('RGBA', CLOUD.size, near + (0,)); mm = Image.new('L', (1, CLOUD.height)); [mm.putpixel((0, v), int(min(255, 170 * min(1, v / 190) + max(0, v - 250) * 2))) for v in range(CLOUD.height)]; b.putalpha(ImageChops.multiply(mm.resize(CLOUD.size), CLOUD.getchannel('A'))); c = Image.alpha_composite(c, b); c = ImageOps.mirror(c) if fl else c; return c.resize((1760, 233), Image.LANCZOS)
 m = MOSS.crop((0, 0, MOSS.width, int(MOSS.height * .4))); m = m.resize((int(m.width * 66 / m.height), 66), Image.LANCZOS); m = ramp(m, (40, 78, 62), (214, 236, 168), 14, 150)
 P = [('giant', o, 0, 0, 1), ('bankB', bank((150, 196, 170), (206, 232, 196), False), 0, 0, 1760 / 2400), ('bankF', bank((222, 232, 200), (250, 250, 230), True), 0, 0, 1760 / 2300), ('moss', m, 0, -18.5, 1.5)]
-# the last sleeper, and who sits in the old tree behind the door (ART-W6, 209d8293c, reference/art/w8-small/cut)
+# the last sleeper, and who sits in the old tree behind the door (ART-W6, 13a6f6bbd, reference/art/w8-small/cut)
 sm = lambda n, k: (lambda q: q.resize((round(q.width * k), round(q.height * k)), Image.LANCZOS))(Image.open(f'{small4}/{n}.webp').convert('RGBA'))
 P += [('who', sm('who', .75), -350, -616, 1.5)] + [(f'eyes{k}', sm(f'who-{f}', 2 / 3), -95, -388, 2) for k, f in enumerate(('shut', 'sleepy', 'half', 'open'))] + [(n, sm(f, 2 / 3), -60, -128, 2) for n, f in (('beetle1', 'beetle-asleep'), ('beetle2', 'beetle-asleep2'), ('beetleUp', 'beetle-awake'))]
 rows = []; x = 0
