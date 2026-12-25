@@ -81,6 +81,13 @@ export function drawTree(c: G, row: SleepRow, v: { x: number; y: number; w: numb
   for (const b of row.boxes) if (b.bottom - b.y === 24 && b.x1 - b.x0 > 62 && seen(v, b.x0 - 4, b.x1 + 4, b.y - 20, b.y + 46)) drawBough(c, b);
   for (const l of row.ladders ?? []) if (seen(v, Math.min(l.x, l.x1 ?? l.x) - 26, Math.max(l.x, l.x1 ?? l.x) + 26, l.y1 - 8, l.y0 + 8)) drawStair(c, l, who);
 }
+/** a whole tree with its foot at (x, y), the left side of its bark at x: up out of the picture, the upper half of its picture turned over again and again */
+export function drawTall(c: G, x: number, y: number, v: { x: number; y: number; w: number; h: number }) {
+  const p = PARTS.tree, w = p[6], h = p[7], mid = x + w * 0.36; if (mid + w / 2 < v.x || mid - w / 2 > v.x + v.w) return;
+  // (over its flare it is of one width: so much of it runs on)
+  const run = 0.5, rh = h * run; for (let k = 0, top = y - h; top > v.y; k++) { c.save(); c.translate(mid - w / 2, k & 1 ? top - rh : top); c.scale(1, k & 1 ? 1 : -1); c.drawImage(im!, p[0], p[1], p[2], p[3] * run, 0, -0.4, w, rh + 0.8); c.restore(); top -= rh; }
+  put(c, 'tree', mid, y);
+}
 export const drawNest = (c: G, x: number, y: number) => put(c, 'nest', x, y + 8);
 /** the nest's front rim, over who lies in it */
 export function drawNestFront(c: G, x: number, y: number) { const p = PARTS.nest, x0 = x + p[4], y0 = y + 8 + p[5], w = p[6], h = p[7]; c.save(); c.beginPath(); c.moveTo(x0, y0 + h * 0.3); c.quadraticCurveTo(x0 + w * 0.16, y0 + h * 0.6, x0 + w * 0.5, y0 + h * 0.62); c.quadraticCurveTo(x0 + w * 0.84, y0 + h * 0.6, x0 + w, y0 + h * 0.3); c.lineTo(x0 + w, y0 + h); c.lineTo(x0, y0 + h); c.clip(); put(c, 'nest', x, y + 8); c.restore(); }

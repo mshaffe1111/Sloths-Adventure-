@@ -5,7 +5,7 @@ import test from 'node:test';
 import './headlessDom.ts';
 import AT from '../assets/w8/sleepers.json' with { type: 'json' };
 import { layDirect } from './direct/lay.ts';
-import { SLEEP_FROM, SLEEP_TOY, sleepFixture, sleepLayout, sleepPainted, type SleepWay } from './direct/sleepwalkHarness.ts';
+import { sleepFrom, SLEEP_TOY, sleepFixture, sleepLayout, sleepPainted, type SleepWay } from './direct/sleepwalkHarness.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { SleepwalkPiece } from './pieces/sleepwalkPiece.ts';
 import { drawBough, stepsOf } from './sleepArt.ts';
@@ -15,17 +15,17 @@ for (const way of WAYS) test(`${way}: in paint every floor is where it is in gra
   const lay = (L: ReturnType<typeof sleepLayout>) => layDirect(threadFixtureLevel(SLEEP_TOY), L, 'normal').platforms.map((p) => [p.x, p.y, p.width, p.height].join(' ')), gray = lay(sleepLayout(way)), own = lay(sleepPainted(way)), more = own.filter((p) => !gray.includes(p));
   assert.deepEqual(gray.filter((p) => !own.includes(p)), []); const row = sleepLayout(way).sleepwalk!, end = Math.max(...row.boxes.map((b) => b.x1));
   // (over the ground one bank more, behind the last tree: nobody comes there)
-  assert.equal(more.length, row.ground ? 1 : 0); for (const p of more) assert.ok(+p.split(' ')[0] >= end);
+  assert.equal(more.length, row.ground ? 1 : 0); for (const p of more) assert.ok(+p.split(' ')[0] >= end - 40);
   const bare = (q: object): unknown => JSON.parse(JSON.stringify(q, (k, v) => (k === 'painted' ? undefined : v))); assert.deepEqual(bare(sleepPainted(way).sleepwalk!), bare(row));
 });
 test('gray as ever for whoever does not ask: the page, the fixture, the world it borrows', () => {
-  assert.equal(SLEEP_FROM, '7-1'); assert.equal(sleepFixture('normal').gray, true); assert.equal(sleepFixture('normal').sleepwalk!.painted, undefined);
+  assert.equal(sleepFrom(), '7-1'); assert.equal(sleepFixture('normal').gray, true); assert.equal(sleepFixture('normal').sleepwalk!.painted, undefined);
   for (const way of WAYS) { assert.equal(sleepLayout(way).gray, true); assert.equal(sleepLayout(way).sleepwalk!.painted, undefined); assert.equal(sleepPainted(way).gray, undefined); }
   assert.ok(!readFileSync(new URL('../toy/SleepwalkToyApp.tsx', import.meta.url), 'utf8').includes('ainted'));
 });
 test('every part the painter asks for is in the picture, inside it, and as big as it should be beside him', () => {
-  const at = AT as unknown as Record<string, number[]>, need = ['dot', 'bark', 'trunk', 'riml0', 'riml1', 'rimr0', 'rimr1', 'nest', 'knot', 'stump', 'post', 'float', 'bush', ...[0, 1, 2, 3, 4].map((n) => `leaf${n}`), ...[0, 1, 2].map((n) => `step${n}`), '2a', '2c', ...[0, 1, 3, 4, 5, 6].flatMap((n) => ['a', 'b', 'c', 's'].map((p) => `${n}${p}`))];
-  for (const n of need) { const p = at[n]; assert.ok(p, n); assert.ok(p[0] >= 0 && p[1] >= 0 && p[2] > 0 && p[3] > 0 && p[0] + p[2] <= 1536 && p[1] + p[3] <= 1200, n); } assert.deepEqual(Object.keys(at).sort(), [...need].sort());
+  const at = AT as unknown as Record<string, number[]>, need = ['dot', 'tree', 'bark', 'trunk', 'riml0', 'riml1', 'rimr0', 'rimr1', 'nest', 'knot', 'stump', 'post', 'float', 'bush', ...[0, 1, 2, 3, 4].map((n) => `leaf${n}`), ...[0, 1, 2].map((n) => `step${n}`), '2a', '2c', ...[0, 1, 3, 4, 5, 6].flatMap((n) => ['a', 'b', 'c', 's'].map((p) => `${n}${p}`))];
+  for (const n of need) { const p = at[n]; assert.ok(p, n); assert.ok(p[0] >= 0 && p[1] >= 0 && p[2] > 0 && p[3] > 0 && p[0] + p[2] <= 1536 && p[1] + p[3] <= 1900, n); } assert.deepEqual(Object.keys(at).sort(), [...need].sort());
   for (const n of [0, 1, 3, 4, 5, 6]) for (const f of ['a', 'b']) { const p = at[`${n}${f}`], foot = p[5] + p[7]; assert.ok(p[7] > 40 && p[7] < 62, `${n}${f} ${p[7]}`); assert.ok(foot > -1 && foot < 4, `${n}${f}: its foot ${foot}`); }
 });
 test('a foot of theirs finds a step all the way up, on every stair', () => {

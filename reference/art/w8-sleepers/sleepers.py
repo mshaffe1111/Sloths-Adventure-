@@ -135,8 +135,20 @@ NIGHT = lambda im, a: Image.composite(im, im, im.getchannel('A')) if not a else 
 bough = art('kits/w8.webp', 851, 617, 578, 198); bark = bough.crop((0, 53, 578, 148)); B = .3
 put('bark', bark, B, 0, 2)
 for n, (x, y, w, h) in enumerate([(52, 0, 62, 52), (328, 20, 82, 32), (460, 0, 94, 52), (54, 149, 92, 49), (403, 148, 62, 44)]): put(f'leaf{n}', bough.crop((x, y, x + w, y + h)), B, w / 2, h - 1 if n < 3 else 1)
-trunk = art('kits/w8.webp', 1742, 0, 218, 292); moonlit = Image.blend(trunk.convert('RGB'), Image.new('RGB', trunk.size, (124, 130, 170)), .5); put('trunk', moonlit.convert('RGBA'), 1, 0, 0) # (moonlight; its dark sides: sleepArt.ts)
-side = art('kits/w8.webp', 196, 0, 268, 330)
+trunk = art('kits/w8.webp', 1742, 0, 218, 292); 
+# (woven, not stretched: strips of it at their own sharpness side by side, each moved up or down and every other one turned round, running out into its neighbour, so no line stops and nothing
+#  is its own mirror; over it the one great strip, faint, for the light and dark of the whole. Its lower half is the upper one turned over: it runs on without end)
+BW, BH, Z = 680, 365, 1.25
+def up(im, d): return ImageChops.offset(im, 0, d)
+strip = trunk.convert('RGB').resize((round(218 * Z), BH), Image.LANCZOS); weave = Image.new('RGB', (BW, 2 * BH)); tall = Image.new('RGB', (strip.width, 2 * BH)); tall.paste(strip, (0, 0)); tall.paste(strip.transpose(Image.FLIP_TOP_BOTTOM), (0, BH))
+join = 90; x = -40
+for n, (d, turn) in enumerate([(0, False), (230, True), (470, False), (610, True)]):
+    q = up(tall, d); q = q.transpose(Image.FLIP_LEFT_RIGHT) if turn else q; m = Image.new('L', q.size, 255)
+    if n: m.paste(Image.linear_gradient('L').rotate(90).resize((join, q.height)), (0, 0))
+    weave.paste(q, (x, 0), m); x += q.width - join
+great = Image.new('RGB', (218, 584)); great.paste(trunk.convert('RGB'), (0, 0)); great.paste(trunk.convert('RGB').transpose(Image.FLIP_TOP_BOTTOM), (0, 292)); great = great.resize((BW, 2 * BH), Image.BICUBIC).filter(ImageFilter.GaussianBlur(14))
+weave = Image.blend(weave, great, .42); moonlit = Image.blend(weave, Image.new('RGB', weave.size, (124, 130, 170)), .4); put('trunk', moonlit.convert('RGBA'), 566 / BW, 0, 0) # (moonlight; its dark sides: sleepArt.ts)
+side = art('kits/w8.webp', 196, 5, 268, 330) # (its first rows are the edge it was cut at)
 for lit in (1, 0):
     for n, x in (('l', 0), ('r', 192)): put(f'rim{n}{lit}', NIGHT(side.crop((x, 0, x + 76, 330)), 0 if lit else .6), .5, 0, 0)
 nest = art('w6to10/props-made/w8c.webp', 962, 196, 312, 181); put('nest', nest, .4, 156, 181)
@@ -155,6 +167,7 @@ def island(im, x, y):
     a = im.getchannel('A').point(lambda v: 255 if v > 40 else 0); ImageDraw.floodfill(a, (x, y), 128); m = a.point(lambda v: 255 if v == 128 else 0); b = m.getbbox(); return im.crop(b)
 stump, post = island(whole, 495, 980), island(whole, 1290, 250); put('stump', stump, 74 / stump.width, stump.width / 2, stump.height); put('post', post, 42 / post.width, post.width / 2, post.height)
 leaf = art('w6to10/props-made/w8c.webp', 698, 0, 260, 322).rotate(-62, resample=Image.BICUBIC, expand=True); leaf = leaf.crop(leaf.getbbox()); leaf = leaf.resize((leaf.width, round(leaf.height * .42)), Image.LANCZOS); put('float', leaf, 54 / leaf.width, leaf.width / 2, leaf.height * .5)
+tree = island(whole, 300, 300); tree = tree.crop((0, 5, tree.width, tree.height)); put('tree', tree, .52, tree.width / 2, tree.height) # (the last one: its flared foot; above it the bark runs on, sleepArt.ts)
 bush = Image.new('RGBA', (360, 300)); clump = [bough.crop(q) for q in ((460, 0, 554, 52), (328, 20, 410, 52), (52, 0, 114, 52))]
 for n in range(22): # (in rows, from the back to the front: each row hides the feet of the one behind it)
     r, k = divmod(n, 6); q = clump[(n * 2 + r) % 3]; z = 1.75 + .25 * ((n * 7) % 3) / 2; q = q.resize((round(q.width * z), round(q.height * z)), Image.LANCZOS).rotate(((n * 53) % 31) - 15, resample=Image.BICUBIC, expand=True)

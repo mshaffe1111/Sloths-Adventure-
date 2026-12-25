@@ -2,6 +2,7 @@
  * THE SLEEPWALKERS' TOY PLAYED BY REAL TOUCHES (8-7 in gray; ENG-W6HERD), upright and sideways: python3 tools/testlink/build.py --toy w87 && npx tsx tools/testlink/sleepplay.mjs <out dir> [--way bridge] [--hand 0.3] [--easy] [--upright | --sideways] [--shots]
  * --query paint: (with app=) the builder's switch, the toy in its own paint; "paint&way=level" for another part of it.
  * --with <file.js>: that script is put into the page after the way is chosen (other paint over the same play); --sharp 2: pictures at a phone's sharpness.
+ * --paint: the painted page (build.py --toy w87p).
  * app=<port>: in the game itself on a dev server there (npx vite --port <port>), with no page built.
  * The hand is sleephand.ts's; what it sees of them is `--hand` s old, and its thumb goes once it has made up its mind, a little later still.
  */
@@ -12,7 +13,7 @@ import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { hand as newHand } from './sleephand.ts';
 const { chromium } = createRequire(import.meta.url)('playwright');
-const here = path.dirname(fileURLToPath(import.meta.url)), argv = process.argv.slice(2), dist = path.join(here, 'dist-toy-w87'), out = argv[0], opt = (k, d) => (argv.includes(`--${k}`) ? argv[argv.indexOf(`--${k}`) + 1] : d), way = opt('way', 'tree'), late = +opt('hand', 0.3), shots = argv.includes('--shots'), app = argv.find((a) => a.startsWith('app='))?.slice(4);
+const here = path.dirname(fileURLToPath(import.meta.url)), argv = process.argv.slice(2), dist = path.join(here, `dist-toy-${process.argv.includes('--paint') ? 'w87p' : 'w87'}`), out = argv[0], opt = (k, d) => (argv.includes(`--${k}`) ? argv[argv.indexOf(`--${k}`) + 1] : d), way = opt('way', 'tree'), late = +opt('hand', 0.3), shots = argv.includes('--shots'), app = argv.find((a) => a.startsWith('app='))?.slice(4);
 fs.mkdirSync(out, { recursive: true });
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2' };
 const srv = http.createServer((q, r) => { const f = path.join(dist, decodeURIComponent(q.url.split('?')[0]).replace(/^\/$/, '/index.html')); if (!f.startsWith(dist) || !fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': TYPES[path.extname(f)] ?? 'application/octet-stream' }); fs.createReadStream(f).pipe(r); });
@@ -23,7 +24,7 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].filter(([n]) =
   if (app) { await ctx.route(/script\.google\.com/, (q) => q.abort()); await page.addInitScript((easy) => { localStorage.setItem('sloth_difficulty', easy ? 'easy' : 'normal'); }, argv.includes('--easy')); await page.goto(`http://127.0.0.1:${app}/?lessons=off&layout=0${argv.includes('--query') ? `&${opt('query')}` : ''}`, { timeout: 90000 }); await page.waitForFunction(() => typeof window.__play === 'function', null, { timeout: 90000 }); await page.waitForTimeout(800); await page.evaluate(() => { window.__toy = { engine: () => (typeof window.__engine === 'function' ? window.__engine() : window.__engine ?? null) }; window.__play('8-70', 1); }); }
   else await page.goto(`http://127.0.0.1:${srv.address().port}/`); await page.waitForFunction(() => window.__toy?.engine()?.player && window.__toy.engine().pieces?.some((q) => q.kind === 'sleepwalk') && window.__toy.engine().gameTime > 0.2, null, { timeout: 60000 });
   if (!app && argv.includes('--easy')) { await page.tap('.ft-chip'); await page.waitForTimeout(150); await page.getByText('Normal', { exact: true }).tap(); await page.waitForTimeout(400); }
-  if (way && !app) { await page.tap('.ft-chip'); await page.waitForTimeout(150); await page.getByText({ ground: 'The ground', meet: 'The meeting', bridge: 'The bridge alone', five: 'The tree with five', six: 'The tree with six', tree: 'The tree', level: 'Both together', door: 'The slow one' }[way] ?? way, { exact: true }).tap(); await page.waitForTimeout(500); }
+  if (way && !app) { await page.tap('.ft-chip'); await page.waitForTimeout(150); await page.getByText({ ground: 'The ground', meet: 'The meeting', bridge: 'The bridge alone', five: 'The tree with five', six: 'The tree with six', tree: 'The tree', level: argv.includes('--paint') ? 'The whole level' : 'Both together', door: 'The slow one' }[way] ?? way, { exact: true }).tap(); await page.waitForTimeout(500); }
   if (argv.includes('--with')) await page.addScriptTag({ path: opt('with') }); // (a script put into the page: other paint over the same play, for a still)
   const S = () => page.evaluate(() => { const e = window.__toy.engine(), p = e.player, s = e.pieces.find((q) => q.kind === 'sleepwalk'), r = s.run; return { t: r.t, x: p.x, y: p.y, vx: p.vx, g: p.grounded, hangs: r.hangs?.gap ?? null, walkers: r.walkers.map((w) => ({ ...w })), crossed: [...r.crossed], row: r.row, easy: r.easy, noses: r.noses, done: r.done }; });
   const cdp = await ctx.newCDPSession(page), tx = width * 0.4, ty = height * 0.82; let on = 0;

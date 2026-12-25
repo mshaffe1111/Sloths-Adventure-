@@ -97,11 +97,13 @@ function levelLayout(): DirectLayout {
 /** the same in its own paint (sleepArt.ts): the engine paints the ground and the night, the piece the tree and whoever is on it. Not one floor stands elsewhere; behind the last tree, where nobody comes, the bank goes on */
 export function sleepPainted(way: SleepWay = 'tree', s: Setting = 'normal'): DirectLayout {
   const { gray: _, ...L } = sleepLayout(way, s), row = L.sleepwalk!, up = row.ground?.up;
-  return { ...L, sleepwalk: { ...row, painted: true, ...(up ? { ground: { ...row.ground!, up: { ...up, painted: true } } } : {}) }, beats: L.beats.map((b) => ({ ...b, floors: b.floors?.map((f) => (f.thin === 24 || f.x1 - f.x0 < 30 ? { ...f, kit: true as const } : f)).concat(row.ground ? [stone(Math.max(...row.boxes.map((q) => q.x1)), L.width, row.ground.home.y)] : []), /* (the liana hangs from the bough's end) */ climbs: b.climbs?.map((q) => ({ ...q, hung: q.x + 20 })) })) };
+  return { ...L, sleepwalk: { ...row, painted: true, ...(up ? { ground: { ...row.ground!, up: { ...up, painted: true } } } : {}) }, beats: L.beats.map((b) => ({ ...b, floors: b.floors?.map((f) => (f.thin === 24 || f.x1 - f.x0 < 50 ? { ...f, kit: true as const } : f)).concat(row.ground ? [stone(Math.max(...row.boxes.map((q) => q.x1)) - 40, L.width, row.ground.home.y)] : []), /* (the liana hangs from the bough's end) */ climbs: b.climbs?.map((q) => ({ ...q, hung: q.x + 20 })) })) };
 }
+/** is it asked for in paint: in the address, or by the painted page, which is nothing else (toy/SleepPaintToyApp.tsx) */
+const isPainted = (): boolean => !!(globalThis as { __sleepPaint?: true }).__sleepPaint || (typeof location !== 'undefined' && new URLSearchParams(location.search).has('paint'));
 /** THE BUILDER'S SWITCH, in the address and in no menu: `?fixture=sleepwalk&paint`, and `&way=level` for another part of the toy */
 export function sleepFixture(s: Setting): DirectLayout {
-  const q = typeof location === 'undefined' ? null : new URLSearchParams(location.search), way = (q?.get('way') ?? 'tree') as SleepWay; return q?.has('paint') ? sleepPainted(way, s) : sleepLayout(way, s);
+  const q = typeof location === 'undefined' ? null : new URLSearchParams(location.search), way = (q?.get('way') ?? 'tree') as SleepWay; return isPainted() ? sleepPainted(way, s) : sleepLayout(way, s);
 }
 /** whose world it borrows: in its own paint the night it belongs to */
-export const SLEEP_FROM = typeof location !== 'undefined' && new URLSearchParams(location.search).has('paint') ? '8-7' : '7-1';
+export const sleepFrom = (): string => (isPainted() ? '8-7' : '7-1');

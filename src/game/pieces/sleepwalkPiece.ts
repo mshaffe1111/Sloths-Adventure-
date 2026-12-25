@@ -4,7 +4,7 @@ import { sound } from '../audio.ts';
 import { PHYS } from '../physics.ts';
 import { GroundWalk, SMALL } from '../sleepGround.ts';
 import { belly, BRIDGE, Sleepwalk, WALK, type Gap, type Walker } from '../sleepwalk.ts';
-import { bedOf, drawDotAsleep, drawFace, drawNest, drawNestFront, drawPond, drawSleeper, drawThing, drawTree, drawTrunk, loadSleepers, stepsOf, type Pose } from '../sleepArt.ts';
+import { bedOf, drawDotAsleep, drawFace, drawNest, drawNestFront, drawTall, drawPond, drawSleeper, drawThing, drawTree, drawTrunk, loadSleepers, stepsOf, type Pose } from '../sleepArt.ts';
 import { drawDotFrame, flyFrame, warmDot } from '../dotSprite.ts';
 import { drawSpeech } from '../speechArt.ts';
 import { stayAwake } from '../heroClips.ts';
@@ -216,6 +216,8 @@ export class SleepwalkPiece implements StagePiece {
   /** what stands on the land: their door, their prints, the stone and the stump, the water; who is home already */
   private land(c: G, host: PieceHost, r: GroundWalk) {
     const { home, strays, water } = r.row.ground!, own = this.painted;
+    // (the wall at the end is a tree)
+    if (own) for (const b of r.row.boxes) if (b.y < home.y - 200 && b.bottom > home.y && b.x1 - b.x0 < 60 && b.x0 > home.x + 900) drawTall(c, b.x0 - 4, home.y + 6, host.view);
     if (!own) for (const w of water ?? []) { c.fillStyle = '#8fb6cf'; c.fillRect(w.x0, w.y, w.x1 - w.x0, 500); c.fillStyle = '#c4dbe8'; c.fillRect(w.x0, w.y, w.x1 - w.x0, 4); }
     const T = this.root.ground!.up?.tree, door = own && T ? Math.min(home.x - 70, T.x1 - 54) : home.x - 70; if (own) drawThing(c, 'knot', door, home.y + 2, 1.06); else dot(c, home.x - 70, home.y - 46, 50, '#3a3a42', 52);
     // (their prints: from the door on, over the edges, and at two places off the path)

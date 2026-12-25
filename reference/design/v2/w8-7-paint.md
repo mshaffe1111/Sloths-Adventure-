@@ -2,8 +2,8 @@
 **The seven are the little ones he once brought home, and now they walk over him in their sleep:** two ducklings, two otters, two capybaras (2-3), and the pangolin pup (3-9), the smallest. Dot is the eighth. (The lead, 10:04 PM; it replaces the baby sloths.)
 
 ## In the toy, in paint ($0, nothing generated)
-**All of 8-7 plays in its own paint, behind the builder's switch:** `npx vite --port 4712`, then in the address `?fixture=sleepwalk&paint`, and `&way=level` for the whole round. It is in no menu, and Matt's page stays gray and does not load the picture. **The only gray thing left is Pokey as the hammock** (also bending over them, rolling, and over the rim of the nest).
-- **One picture,** `src/assets/w8/sleepers.webp` (292 KB, catalog row `w8#sleepers`), put together by `reference/art/w8-sleepers/sleepers.py`; painted by `src/game/sleepArt.ts`. The engine paints the night, the banks and the creeper itself, as on every World 8 level.
+**All of 8-7 plays in its own paint, behind the builder's switch:** `npx vite --port 4712`, then in the address `?fixture=sleepwalk&paint`, and `&way=level` for the whole round. Or as a page of its own, as it goes on a phone: `python3 tools/testlink/build.py --toy w87p` (four ways to choose; built only, put nowhere). It is in no menu, and Matt's page (`--toy w87`) stays gray and does not load the picture. **The only gray thing left is Pokey as the hammock** (also bending over them, rolling, and over the rim of the nest).
+- **One picture,** `src/assets/w8/sleepers.webp` (335 KB, catalog row `w8#sleepers`), put together by `reference/art/w8-sleepers/sleepers.py`; painted by `src/game/sleepArt.ts`. The engine paints the night, the banks and the creeper itself, as on every World 8 level.
 - **The paint moves no floor:** `sleepPaint.test.ts` holds it for all eight parts of the toy. (One bank more, behind the last tree, where nobody comes.)
 - Look: `reference/art/w8-sleepers/phone-upright.jpg` (at a phone's own size), `still-upright.jpg`, `still-sideways.jpg`, `in-the-nest.jpg`, `the-seven.jpg` (the whole picture).
 
@@ -15,13 +15,16 @@
 | Dot | her perched picture asleep, her flying frames awake | an eyelid |
 | Boughs | the World 8 kit | each length one whole bough: its own two ends, its leaves somewhere else each time |
 | Trunk | the World 8 trunk | up out of the picture; the moon lies on its middle, dark at both sides and under the ground, so each of them stands on something lighter than itself; its rims lit where they are walls, in the shade where he can go in and out |
+| The last tree, right of the ground | the World 8 trunk | whole, its foot in the bank; it is the level's end wall |
 | Steps | the World 8 shelf fungus | three shapes, always just where a foot goes; sunk into the bark, every other one smaller, an edge that shines only near him or one of them |
 | Words | the painted parchment of Dot's cards | `speechArt.ts`: the same bubble and size as her cards; she waits till the level's card is gone and never says two things at once |
 | Their doors | the hole of the hollow tree | a knothole with a hard lip of bark, lit as the trunk is |
 | Nest | the World 8 nest | they lie in it, its rim over them |
 | Pond, stump, post, bush, leaf | the World 8 kit; the water by code | the water runs in under the banks |
 
-**Not good yet:** the bark in the middle of the trunk is soft (a small picture drawn large). The last tree has a tuft of bank hanging at its top. The bush is a heap of the bough's own leaves.
+**Not good yet:** the bush is a heap of the bough's own leaves.
+
+**Cured Fri 12-25:** the bark in the middle of the trunk was soft (a small picture drawn large): now woven from its strips at the size it is seen. The last tree ended in a tuft of bank: now a tree, up out of the picture.
 
 **Measured (Thu 12-24, both ways up):** drawcheck passes for the tree and for the whole level: at most 197 of 400 pictures a frame and 4.5 of 7.5 screens. No dark edge is laid over this level (`evenLight`), and there is no trail in the HUD (`noTrail`). Frame time beside 4-3: `reference/qa-reports/ENG-W87TOY/speed/SPEED.md`. Never measured on a phone.
 
