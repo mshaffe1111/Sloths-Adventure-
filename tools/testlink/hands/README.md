@@ -19,6 +19,8 @@ It sees a pair lying side by side as one, gets behind it and rolls it; `OLD=1` l
 `w84/greedy.js` takes every flower on the long road out, to the tree; `w84/short.js` the short road and home (set LAND and TAKE before it).
 `w84/dark.js` the way home in the dark, `w84dark` (before it: `let SECS=60,EVERY=0.45,MISSAT,MISSN=0,WAIT=300;`, MISSAT=n lets the n-th beat go). `TAP=1` makes every flick a tap.
 
+8-9: `wood.mjs` plays a list of steps, e.g. `'x700;call;w1500;hop:1262:805:1;hang:4450:5000'` (run to, call, wait, one hop, hang on the flower leaning). It prints who is called, taken, set down and brought home.
+
 8-10, folder `w810`. Its page needs `#two` for round two: serve the built folder (`python3 -m http.server`) and give handplay.mjs the address with `#two`.
 - `dream2.mjs` round two (build 2d31263e8 on): `near` / `far` flower, `LOW=1` takes the low road under her, `STAY=14` stands still by her, `NOHIDE=1` does not hide when she comes. `three.mjs` round three: hangs at ring 0-4 and waits (late `-1`), or hops as she lands (late in ms); `HOLD=1` keeps a thumb on, `HOLD=1 DARE=0.6` lifts it that many s before she lands. Both play `#all`, after `bat3.mjs` has won round one.
 `bat3.mjs <port> <name> <secs> <near px> <listen ms> <film s>` round one: thumb on till she is so near, off, listens, runs, jumps. `two.mjs <port> <name> <secs> <film s>` round two through the flowers.
