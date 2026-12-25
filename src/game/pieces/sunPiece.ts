@@ -7,7 +7,7 @@ import { FreshThumb } from '../freshThumb.ts';
 import { vineTile } from '../castArt.ts';
 import { crownReady, DIM, drawBranches, drawCrown, drawTrunk, drawUnderwood, SHADE, SUNNY, trunksOf } from '../crownArt.ts';
 import { drawHollow, drawLedge, hollowReady } from '../hollowArt.ts';
-import { drawGreatLeaf, drawGreatStalk, drawSmallBird, greatLeafReady, growLeaves, smallBirdReady, layStalk, leafCell, type Grown } from '../greatLeafArt.ts';
+import { budReady, drawBud, drawGreatLeaf, drawGreatStalk, drawSmallBird, greatLeafReady, growLeaves, smallBirdReady, layStalk, leafCell, type Grown } from '../greatLeafArt.ts';
 import { layRope } from '../ropeArt.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import { Carried, Sun, SUN, type LastSun, type SunRow } from '../sunLeaves.ts';
@@ -64,7 +64,7 @@ export class SunPiece implements StagePiece {
   /** the trunk's shadow of the tree before, fading (looks only) */
   private fades: { ahead: number; wide: number; t: number } | null = null;
   /** `paint`: on the real pictures, not in gray: the light side is lit (drawSun) */
-  constructor(private readonly laid: SunLaid, host: PieceHost, private readonly paint: { worldIndex: number; miniIndex: number } | null = null) { this.fresh = new FreshThumb(host); this.sun = new Sun(laid.row); this.grown = growLeaves(laid.row.leaves); if (paint) { greatLeafReady(); smallBirdReady(); crownReady(); if (laid.row.nook) hollowReady(); } this.floor = laid.row.trees[0].y; this.find(host); this.floors(); }
+  constructor(private readonly laid: SunLaid, host: PieceHost, private readonly paint: { worldIndex: number; miniIndex: number } | null = null) { this.fresh = new FreshThumb(host); this.sun = new Sun(laid.row); this.grown = growLeaves(laid.row.leaves); if (paint) { greatLeafReady(); smallBirdReady(); crownReady(); if (laid.row.nook) hollowReady(); if (laid.row.last?.out) budReady(); } this.floor = laid.row.trees[0].y; this.find(host); this.floors(); }
   /** the stems, arms and stalks its leaves stand on */
   private readonly grown: Grown;
   /** the treetops: every floor of the level that is this piece's to draw and no leaf, with its trunks, or the arm that bears it on the winding stem */
@@ -275,6 +275,8 @@ export class SunPiece implements StagePiece {
       for (const c of see) { for (const x of c.trunks) if (c.y + 40 < foot) { if (c.y > v.y - 160) drawBranches(ctx, x, c.y, light); drawTrunk(ctx, x, c.y + 40 > v.y ? c.y + 40 : v.y - ((v.y - c.y - 40) % 100), foot, light); } if (c.y > v.y - 130) drawCrown(ctx, c.x0, c.x1, c.y, light, c.one); }
       ctx.restore();
     }
+    // the closed white flower by the door: it is the next level's, and stays shut; it nods as the lights come
+    const O = this.sun.row.last?.out; if (O && budReady() && Math.abs(O.door.x + 128 - v.x - v.w / 2) < v.w / 2 + 60) drawBud(ctx, O.door.x + 128, O.door.y + 4, Math.sin(host.t * 1.1) * 0.03 + Math.sin(host.t * 7) * 0.05 * (this.door > 0 && this.door < 1 ? 1 : 0), this.door);
     // (the great trunk's own top, dim as all that is no floor)
     if (roof) { drawCrown(ctx, roof.x0 - 46, roof.x0 + 330, roof.y0 - 44, DIM, 0); drawCrown(ctx, roof.x0 + 220, roof.x1 + 6, roof.y0 - 30, DIM, 2); }
   }

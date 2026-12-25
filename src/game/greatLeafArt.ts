@@ -81,3 +81,16 @@ export function growLeaves(leaves: ReadonlyArray<{ x: number; y: number }>): Gro
   }
   return { stems, arms, own };
 }
+
+const BUD_URL = new URL('../assets/w8/bud.webp', import.meta.url).href;
+let bud: HTMLImageElement | null = null, wanted = false;
+export function budReady(): boolean {
+  if (!wanted && typeof Image !== 'undefined') { wanted = true; const im = new Image(); trackAtlas(im, BUD_URL, () => { bud = im; }, () => { wanted = false; }, () => { bud = null; wanted = false; }); }
+  return !!bud;
+}
+/** the closed flower by the door, its foot at (x, y), leaning so far; `glow` 0 to 1: lights are by it */
+export function drawBud(ctx: CanvasRenderingContext2D, x: number, y: number, lean: number, glow: number): void {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(lean);
+  if (glow > 0.02) { const g = ctx.createRadialGradient(0, -78, 6, 0, -78, 62); g.addColorStop(0, `rgba(244, 248, 255, ${(0.5 * glow).toFixed(3)})`); g.addColorStop(1, 'rgba(200, 220, 255, 0)'); ctx.fillStyle = g; ctx.fillRect(-62, -140, 124, 124); }
+  ctx.drawImage(bud!, -17.6, -104, 35.2, 108); ctx.restore();
+}
