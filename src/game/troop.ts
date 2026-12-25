@@ -89,6 +89,11 @@ export const leanIn = (lean: number, steer: number, s: number): number => Math.m
  * 12-24: nothing for the thumb never longer than 4 s).
  */
 export const TEACH = { far: 1.5, slow: 1.7, times: 1, does: 2.6, fidgets: 2.4 } as const;
+/**
+ * WHAT IT SOUNDS LIKE: every catch is one soft note (audio.ts playRoadStep), and each further one is the next step up of a scale with no wrong neighbours; so a climb without a miss plays its own tune, and who is
+ * thrown back goes down a step. `n`: how many steps up (0 the first); in half tones over middle C.
+ */
+export const catchNote = (n: number): number => { const k = Math.max(0, Math.min(11, n)); return [0, 2, 4, 7, 9][k % 5] + 12 * Math.floor(k / 5); };
 /** a lean let go stays on this long (s): one thumb alone can hold to the side, and then flick */
 export const LINGERS = 0.6;
 export const eyesOpen = (m: MonkeyRow, t: number): boolean => !m.asleep && (!m.dozes || (((t - (m.dozes.at ?? 0)) % m.dozes.every) + m.dozes.every) % m.dozes.every < m.dozes.open);

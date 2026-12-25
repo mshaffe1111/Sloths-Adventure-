@@ -319,6 +319,8 @@ class SoundEngine {
   /** a teapot's lid tapping and its whistle rising before it pours (`step` 0..7: pieces/darePiece.ts) [ENG-W5F] */
   playPot(step: number) { this.c.fx('kettle', step); }
   playRoadStep(semi: number) { this.c.fx('roadStep', semi); }
+  /** the same, as soft as a petal's: for many in quick turns (pieces/babiesPiece.ts) [ENG-W5E] */
+  playRoadStepSoft(semi: number) { this.c.fx('roadStepSoft', semi); }
   /** a stone with a face hears him: one low stone note, and a short stone clunk on it: a small phone plays next to nothing of the note (pieces/facePiece.ts; SCOUT-W7) */
   playStoneHears() { this.c.fx('stoneHears'); this.c.puzzleFx('press'); }
   /** a very old stone sighs: it is not him it was waiting for (pieces/chairWallPiece.ts) [ENG-W6LIGHTS] */

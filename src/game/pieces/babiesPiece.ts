@@ -3,7 +3,7 @@ import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece
 import { drawHeroSloth } from '../vectorArt.ts';
 import { drawBaby, drawMonkey, eyePair } from '../troopArt.ts';
 import { sound } from '../audio.ts';
-import { LINGERS, TROOP, flyStep, hangAt, leanIn, openFor, type Fly } from '../troop.ts';
+import { LINGERS, TROOP, catchNote, flyStep, hangAt, leanIn, openFor, type Fly } from '../troop.ts';
 import { BABIES, MOTHERS, babyThrow, beatFor, comesTo, nearMother, type BabiesRow } from '../babies.ts';
 
 export interface BabyLog { t: number; what: 'hangs' | 'asks' | 'throw' | 'caught' | 'bonk' | 'dropped' | 'holdsOn' | 'down' | 'home'; who: number }
@@ -72,7 +72,7 @@ export class BabiesPiece implements StagePiece {
     this.since += dt;
     if (this.part === 'wait') {
       // (standing under it, or over in a leap: nobody gets past his own turn)
-      if (Math.abs(p.x - r.x) < 40 && p.y > r.y - 420 && p.y < r.floor + 6) { this.part = 'climb'; this.since = 0; this.x0 = p.x; this.y0 = p.y; this.phase = Math.PI; this.wide = 0; sound.playVineGrab(); this.say('hangs', 0, t); }
+      if (Math.abs(p.x - r.x) < 40 && p.y > r.y - 420 && p.y < r.floor + 6) { this.part = 'climb'; this.since = 0; this.x0 = p.x; this.y0 = p.y; this.phase = Math.PI; this.wide = 0; sound.playKnock(); this.say('hangs', 0, t); }
     } else if (this.part === 'climb') {
       if (this.since > 0.55) { this.part = 'throws'; this.since = 0; this.got = 0; }
     } else if (this.part === 'throws' || this.part === 'slows') {
@@ -100,7 +100,7 @@ export class BabiesPiece implements StagePiece {
       if (this.last && this.part === 'throws' && ready) {
         // (the last one: he lets go, and she does not)
         this.held += dt;
-        if (flick) { this.flicks++; sound.playBounce(); this.say('holdsOn', this.flicks, t); }
+        if (flick) { this.flicks++; sound.playKnock(); this.say('holdsOn', this.flicks, t); }
         if (this.flicks >= BABIES.holds || this.held > (this.flicks > 0 ? BABIES.holdsFor : BABIES.holdsFor * 2)) { this.part = 'slows'; this.since = 0; }
       } else if (ready && this.part === 'throws' && (flick || this.kept)) {
         // (flicked a little too soon: he holds on to it till the moment, as the monkeys do)
@@ -115,7 +115,7 @@ export class BabiesPiece implements StagePiece {
         this.wide = Math.max(0, 1 - this.since / 1.3); this.lean = 0;
         if (this.since > 1.5) { this.part = 'carries'; Object.assign(p, { x: r.x, y: r.floor - 1, vx: 0, vy: 40, hanging: false }); this.say('down', 0, t); }
       }
-    } else if (this.part === 'carries' && p.grounded && p.x > r.home - 60) { this.part = 'home'; this.since = 0; sound.playCheckpoint(); this.say('home', 0, t); }
+    } else if (this.part === 'carries' && p.grounded && p.x > r.home - 60) { this.part = 'home'; this.since = 0; for (const n of [0, 7, 12]) sound.playRoadStep(n); this.say('home', 0, t); }
     this.rest(dt, host);
   }
   private rest(dt: number, host: PieceHost) {
@@ -126,7 +126,7 @@ export class BabiesPiece implements StagePiece {
       flyStep(q, dt); q.turn += dt * 9 * Math.sign(q.vx || 1);
       const by = nearMother(r, q);
       if (by >= 0 && by === this.open) {
-        this.fly = null; this.got = 0; this.caught++; this.on[by]++; this.say('caught', by, t); sound.playFlowerPickup(this.caught); this.wake(); this.old = this.thumb; this.lean = 0; this.lingers = 0;
+        this.fly = null; this.got = 0; this.caught++; this.on[by]++; this.say('caught', by, t); sound.playRoadStepSoft(catchNote(this.caught - 1)); this.wake(); this.old = this.thumb; this.lean = 0; this.lingers = 0;
       } else if (by >= 0) {
         // (shut eyes don't catch: she bounces off, delighted)
         this.fly = null; this.got = 0; this.bonk[by] = 1; this.loose.push({ x: q.x, y: q.y, vx: -q.vx * 0.35, vy: -260, turn: q.turn, t: 0 }); this.say('bonk', by, t); sound.playBounce();

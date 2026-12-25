@@ -57,8 +57,8 @@ export class ChainRun {
     else if (flick && !turn && this.on < this.row.joins.length) { this.kept = t + 0.6; this.hers = false; }
     if (near(0)) this.lastNear = t;
     if (!flick && t >= this.kept) return null;
-    if (near(0)) { this.on++; this.kept = 0; this.asks = false; this.up = this.comes = 0; sound.playVineGrab(); sound.playBounce(); return 'on'; }
-    if (pale(0) && (this.hers || (flick && !this.asks))) { this.had[this.on] = (this.had[this.on] ?? 0) + 1; const j = chainJoints(this.m, this.phase, this.n, this.big), q = j[j.length - 1]; this.on--; this.theft = { i: this.on, by: this.on + 1, x: q.x, y: q.y, t: 0 }; this.kept = 0; this.comes = 0; this.up = 0; sound.playVineGrab(); sound.playBounce(); return 'pale'; }
+    if (near(0)) { this.on++; this.kept = 0; this.asks = false; this.up = this.comes = 0; return 'on'; }
+    if (pale(0) && (this.hers || (flick && !this.asks))) { this.had[this.on] = (this.had[this.on] ?? 0) + 1; const j = chainJoints(this.m, this.phase, this.n, this.big), q = j[j.length - 1]; this.on--; this.theft = { i: this.on, by: this.on + 1, x: q.x, y: q.y, t: 0 }; this.kept = 0; this.comes = 0; this.up = 0; return 'pale'; }
     return null;
   }
   draw(ctx: CanvasRenderingContext2D, p: { x: number; y: number }, t: number, has: boolean) {
