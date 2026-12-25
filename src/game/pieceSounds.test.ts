@@ -37,6 +37,7 @@ const SAYS: ReadonlyArray<readonly [piece: string, word: Word, n: number, why: s
   ['browRoom', 'Knock', 2, 'a stone set in its notch, with its own note; one that slides back (were a landing rock, grit)'],
   ['ceilingPiece', 'RockFalls', 1, 'the stone comes down off the ceiling and lies on the floor: he has to jump into each', 0.6],
   ['ceilingPiece', 'RockWarn', 1, 'it cracks: the grit that comes before the stone'],
+  ['behindHimPiece', 'Knock', 1, 'a gate of bars comes down again as its lantern goes out (World 9, a gray toy\'s)'],
   ['ceilingPiece', 'Knock', 2, 'his head against it; the crack itself (were a landing rock)'],
   ['chairWallPiece', 'Knock', 3, 'a chair goes in or out, a lone one stays, a fallen one is pushed (were a landing rock, claws on bark)'],
   ['climbStonesPiece', 'Knock', 1, 'a stone slides out: every step of his way up (was a landing rock)'],

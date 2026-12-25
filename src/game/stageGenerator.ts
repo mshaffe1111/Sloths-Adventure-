@@ -178,6 +178,8 @@ export interface GeneratedStage {
   fireflies?: import('./fireflies.ts').FirefliesLaid[];
   /** THE HAND THAT DOES WHAT HE DID (copyHand.ts; pieces/copyHandPiece.ts; direct/lay.ts Beat.copies; ENG-W7DIG) */
   copies?: import('./copyHand.ts').CopyRow;
+  /** THE ONE BEHIND HIM (behindHim.ts; pieces/behindHimPiece.ts; direct/lay.ts Beat.behind; ENG-W5D); `gates`: its gates' platforms */
+  behind?: { row: import('./behindHim.ts').BehindRow; gates: readonly number[] };
   /** THE RUNE ONLY HE CAN BREAK (golemFight.ts; pieces/golemPiece.ts; direct/lay.ts Beat.fight; DIRECT-65), beside `copies` */
   fight?: import('./golemFight.ts').FightRow;
   /** the stage is one room: the view never leaves it sideways (cameraFollow.ts roomXRange; direct/lay.ts DirectLayout.room) */

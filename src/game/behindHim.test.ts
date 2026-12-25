@@ -1,0 +1,86 @@
+/** THE ONE BEHIND HIM (behindHim.ts; World 9; ENG-W5D): it goes where he went, so much later, and nothing else. */
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { Behind, BEHIND, type BehindEvent, type BehindHim, type BehindRow, type Was } from './behindHim.ts';
+
+const DT = 1 / 30, F = 1000;
+const ROW: BehindRow = { knots: [{ x: 100, floor: F }, { x: 900, floor: F }], lanterns: [{ x: 400, y: F - 40 }], gates: [{ x: 60, top: F - 200, floor: F, by: [0] }] };
+const him = (x: number, y = F, o: Partial<BehindHim> = {}): BehindHim => ({ x, y, facing: 1, grounded: y === F, climbing: false, ...o });
+const play = (row = ROW, late: number = BEHIND.late) => {
+  const b = new Behind(row, late, BEHIND.burns), all: Array<BehindEvent & { t: number }> = [], ways: BehindHim[] = [];
+  const go = (h: BehindHim) => { ways.push(h); for (const e of b.step(DT, h)) all.push({ ...e, t: b.t }); };
+  return { b, all, ways, go, stand: (x: number, s: number) => { for (let k = 0; k < Math.round(s / DT); k++) go(him(x)); }, walk: (a: number, z: number, v = 280) => { const n = Math.round(Math.abs(z - a) / v / DT); for (let k = 1; k <= n; k++) go(him(a + ((z - a) * k) / n)); } };
+};
+const saw = (all: BehindEvent[], what: BehindEvent['what']) => all.filter((e) => e.what === what).length;
+
+test('at the knot nothing comes, however long he stands; he goes, and a breath later it is where he was, step for step', () => {
+  const p = play(), spark = (): Was | null => (p.b as { it: Was | null }).it;
+  p.stand(100, 6);
+  assert.ok(!spark());
+  assert.equal(p.b.thread.length, 0);
+  const n0 = p.ways.length;
+  p.walk(100, 700);
+  p.walk(700, 420);
+  const late = Math.round(BEHIND.late / DT);
+  assert.ok(spark(), 'it is on its way');
+  assert.equal(spark()?.x, p.ways[p.ways.length - 1 - late].x, 'it is where he was a breath ago');
+  assert.equal(saw(p.all, 'comes'), 1);
+  assert.ok(p.ways.length - n0 > late);
+  // (what lies between them is his own way, from it to him)
+  assert.equal(p.b.thread[0].x, spark()?.x);
+  assert.equal(p.b.thread.at(-1)!.x, 420);
+});
+
+test('he stands still anywhere but at a knot, and it has him; burnt back, nothing is out and nothing burns', () => {
+  const p = play();
+  p.stand(100, 0.2); p.walk(100, 400); p.stand(400, 1);
+  assert.equal(saw(p.all, 'zing'), 0, 'not before a breath is over');
+  p.stand(400, 0.6);
+  assert.ok(saw(p.all, 'zing') >= 1);
+  p.b.back();
+  assert.ok(!p.b.it);
+  assert.equal(p.b.open(0), false);
+  const n = saw(p.all, 'zing');
+  p.stand(100, 4);
+  assert.equal(saw(p.all, 'zing'), n);
+});
+
+test('A LANTERN: he passes, nothing; it passes, light. The gate stands open as long as it burns, and he is a breath of way off by then', () => {
+  const p = play();
+  p.stand(100, 0.2); p.walk(100, 410);
+  assert.equal(saw(p.all, 'passes'), 1);
+  assert.equal(p.b.open(0), false, 'it does nothing for him');
+  const t = p.b.t;
+  // (back again, over it where they meet: he is in the air there)
+  const n = Math.round(330 / 280 / DT);
+  for (let k = 1; k <= n; k++) { const x = 410 - (330 * k) / n, s = Math.min(1, Math.max(0, (k * DT - 0.35) / 0.8)); p.go(him(x, F - Math.sin(Math.PI * s) * 97, { facing: -1, grounded: s <= 0 || s >= 1 })); }
+  assert.equal(saw(p.all, 'zing'), 0, 'a hop clears it');
+  for (let k = 0; k < 14 && !p.b.open(0); k++) p.go(him(80, F, { facing: -1 }));
+  const lit = p.all.find((e) => e.what === 'lights');
+  assert.ok(lit && lit.t - t > BEHIND.late - 0.3 && lit.t - t < BEHIND.late + 0.1, `lit ${lit && (lit.t - t).toFixed(2)} s after he was there`);
+  assert.equal(p.b.open(0), true);
+});
+
+test('the next knot lets go what is behind it: it goes out, and he may stand', () => {
+  const p = play();
+  p.stand(100, 0.2); p.walk(100, 900); p.stand(900, 5);
+  assert.equal(saw(p.all, 'ties'), 2);
+  assert.equal(saw(p.all, 'zing'), 0);
+  assert.ok(!p.b.it);
+});
+
+test('where he hopped it hops, and he walks under', () => {
+  const p = play();
+  p.stand(100, 0.2); p.walk(100, 300);
+  // (up on the spot, 0.8 s, and off back; a breath after the hop began it is in the air there)
+  const up = (k: number) => F - Math.sin((Math.PI * k) / 24) * 97;
+  for (let k = 1; k <= 24; k++) p.go(him(300, k === 24 ? F : up(k)));
+  p.walk(300, 380, 160);
+  for (let k = 0; k < 18; k++) p.go(him(380));
+  const hop = p.all.filter((e) => e.what === 'hops').length;
+  assert.equal(hop, 1, 'it is in the air');
+  const top = p.b.it as Was | null;
+  assert.ok(top?.air && F - top.y > 60, `it is ${top && F - top.y} up`);
+  p.go(him(300));
+  assert.equal(saw(p.all, 'zing'), 0, 'he stands under it, and it does not have him');
+});

@@ -105,6 +105,7 @@ import { STONE_PRINTS_PIECE } from './stonePrintsPiece.ts'; // (ENG-W6LEAF)
 import { SLAB_PIECE } from './slabPiece.ts'; // (ENG-W7SENTRY)
 import { HELP_SLAB_PIECE } from './helpSlabPiece.ts'; // (ENG-W7SENTRY)
 import { HEAD_PIECE } from './headPiece.ts'; // (ENG-W7HEAD)
+import { BEHIND_PIECE } from './behindHimPiece.ts'; // (ENG-W5D)
 import { ROLLER_PIECE } from './rollerPiece.ts'; // (ENG-W6HERD)
 import { LIT_WORD_PIECE } from './litWordPiece.ts'; // (ENG-W6HERD)
 import { GRAY_PIECE } from './grayPiece.ts';
@@ -126,6 +127,7 @@ PIECE_KINDS.push(COURT_WALL_PIECE, FACE_PIECE, CRACK_PIECE, WHOLE_PIECE, GREAT_D
 PIECE_KINDS.push(FIST_VINE_PIECE, SNEEZE_PIECE, CLIMB_STONES_PIECE, MISS_FALL_PIECE, STONE_BIRD_PIECE, GREAT_BIRD_PIECE); // (ENG-W6LEAF: World 7's)
 PIECE_KINDS.unshift(WALL_WATER_PIECE); // (ENG-W6LEAF: an old wall lies under every other piece)
 PIECE_KINDS.push(ROLLER_PIECE); // (ENG-W6HERD)
+PIECE_KINDS.push(BEHIND_PIECE); // (ENG-W5D: World 9's)
 PIECE_KINDS.push(WAYS_PIECE); // (ENG-W6MUD: 7-8's tower)
 PIECE_KINDS.splice(PIECE_KINDS.indexOf(GRAY_PIECE) + 1, 0, LIT_WORD_PIECE); // (ENG-W6HERD: behind what stands there, and never behind a gray toy's own backdrop)
 
