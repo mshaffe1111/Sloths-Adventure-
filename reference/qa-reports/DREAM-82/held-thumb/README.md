@@ -1,3 +1,22 @@
+# 7:09 PM, 12-24: the expert: CHANCE; and the four by their own hand
+
+**e22f1013d4d871a89fa08d36e2a9d1aaded08c77** (`held-thumb.bundle`, branch `held-thumb-bots`).
+
+**The expert on 120 layouts the 200 do not have (1-1 Normal, 41 to 160), the same layouts old and new** (`expert-120.txt`; the new side at 55cb9d204 and bdf2b6850, which play 1-1 alike):
+
+| | Old hand, old engine | New hand, the cure |
+|---|---|---|
+| Put-backs | 56 (0.467 a run) | 55 (0.458 a run) |
+| Of those, missed again at once at the same gap | 19 (34%) | 17 (31%) |
+| Layouts 41-80 / 81-120 / 121-160, a run | 0.53 / 0.38 / 0.53 | 0.55 / 0.35 / 0.47 |
+| Rescues; not finished | 0; 0 | 0; 0 |
+
+113 layouts the same count, 2 more, 5 fewer; the mean difference is -0.017 a run, give or take 0.026. So the game did not get harder for the expert: the 25 on layouts 1 to 40 is chance. **And the old side itself fails the bound of 0.5 on two of these three forties (0.53):** forty runs are too few for a bound that near. All 160 together: old 74 (0.463), new 80 (0.500, just on the bound). The bound is not touched.
+
+**By their own hand (the lead's ruling):** the teaching pool, the teaching river and 8-1's bats are now losses; a World 5 room's door and 7-6's falling hall are ways. All five are in `setDowns.test.ts`, and a held thumb at a pool is tested on the engine: one splash, then he stands. `hall.test.ts` "nobody is left behind": its hand lifts and pushes again after a fall, no bound changed. The three files: 62 of 62.
+
+**Still to come:** the 200 runs again on the last hash (these pools are new since), the whole test set, 7-9 by touch sideways and on Easy, the draw check, ENG-STEPFOOT's hash under it.
+
 # 7:03 PM, 12-24: loss or way; the bots' hand; the 200 runs (NOT recommitted: one verdict moves)
 
 **bdf2b6850cc7bfff4ec21675189648fc61a6fba2** (branch `held-thumb-bots` in `held-thumb.bundle`; it replaces 845372254, which it contains).
