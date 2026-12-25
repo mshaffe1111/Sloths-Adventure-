@@ -255,3 +255,18 @@ print(d is build.main_guard, g['main_ref'].default, g['fetch'].default)
 `], { encoding: 'utf8' });
   assert.equal(r.stdout.trim(), 'True origin/main True', r.stderr);
 });
+
+// 12-25 (ENG-W6BASKET): 8-9's three little ones went out invisible. The toy build swaps every picture not on the toy's list for a clear pixel, and nothing said so (DIRECT-58 found it on the page)
+test('a toy page that asks for a swapped picture fails with its name, and one that is gray on purpose does not', async () => {
+  const { askedFor, unlisted } = (await import(new URL('./toyblank.mjs', import.meta.url).href)) as { askedFor(d: string): Promise<{ asked: Array<{ f: string; drawn: boolean }>; faults: string[]; walked: number }>; unlisted(a: Array<{ f: string }>, l: unknown, t: string): Array<{ f: string }> };
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'toyblank-')), px = (f: string) => `data:image/png;f=${encodeURIComponent(f)};base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNgYGBgAAAABQABpfZFQAAAAABJRU5ErkJggg==`;
+  fs.writeFileSync(path.join(dir, 'index.html'), `<!doctype html><canvas id=c width=50 height=50></canvas><img src="${px('ui/leaf.webp')}"><script>const c = document.getElementById('c').getContext('2d'), a = new Image(), b = new Image(); a.src = '${px('w8/cubs.webp')}'; b.src = '${px('kits/w7.webp')}';
+    const p = { x: 0, y: 0 }; let late = null; setInterval(() => { c.drawImage(a, 0, 0); if (p.x > 700 && !late) { late = document.createElement('img'); late.setAttribute('src', '${px('w8/door.webp')}'); } }, 30); window.__toy = { engine: () => ({ player: p, currentStage: { width: 1000, platforms: [{ x: 0, y: 9, width: 1000 }] } }) };</script>`);
+  const got = await askedFor(dir); assert.deepEqual(got.asked, [{ f: 'kits/w7.webp', drawn: false }, { f: 'ui/leaf.webp', drawn: false }, { f: 'w8/cubs.webp', drawn: true }, { f: 'w8/door.webp', drawn: false }]); assert.deepEqual(got.faults, []); assert.ok(got.walked >= 6, 'walked through it, both ways up');
+  assert.deepEqual(unlisted(got.asked, { every: {}, toys: { t: { 'gray there': ['kits/w7.webp', 'ui/leaf.webp', 'w8/door.webp'] }, other: { x: ['w8/cubs.webp'] } } }, 't').map((q) => q.f), ['w8/cubs.webp']);
+});
+test('no picture is on both lists: what a toy shows (TOY_PAINTED) is never called gray on purpose; and every name there is a picture we have', () => {
+  const cfg = fs.readFileSync(new URL('./vite.testlink.config.ts', import.meta.url), 'utf8'), list = JSON.parse(fs.readFileSync(new URL('./toyblank.json', import.meta.url), 'utf8')) as { toys: Record<string, Record<string, string[]>> }, line = cfg.split('\n').find((l) => l.startsWith('const TOY_PAINTED'))!;
+  const painted = new Function(`${line.replace(': Record<string, RegExp>', '')} return TOY_PAINTED;`)() as Record<string, RegExp>; assert.ok(painted.w89.test('/x/src/assets/w8/cubs.webp'));
+  for (const [t, why] of Object.entries(list.toys)) for (const [reason, names] of Object.entries(why)) { assert.ok(reason.length > 20, `${t}: say why`); for (const n of names) { assert.ok(fs.existsSync(new URL(`../../src/assets/${n}`, import.meta.url)), `${t}: no picture ${n}`); assert.ok(!painted[t]?.test(`/src/assets/${n}`), `${t}: ${n} is on both lists`); } }
+});

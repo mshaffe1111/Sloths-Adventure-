@@ -85,3 +85,8 @@ export const WOOD_FULL_ROW: WoodRow = {
   door: onAt(WOOD_LAST_ROW.door), out: on(WOOD_LAST_ROW.out!), rest: WOOD_FULL.rest, elder: WOOD_FULL.elder, wakes: { x: WOOD_ONE.spawn, floor: F },
 };
 export const woodFullLayout = (s: Setting): DirectLayout => { const L = woodLastLayout(s), b = L.beats[0]; return { ...L, width: on(L.width), exit: onAt(L.exit), beats: [{ ...b, x1: on(b.x1), woodVoice: WOOD_FULL_ROW, flags: b.flags!.map(onAt), floors: b.floors!.map((f) => ({ ...f, x0: on(f.x0), x1: on(f.x1) })) }] }; };
+/** THE SAME IN PAINT, for the lead only (`?fixture=woodpaint`): World 8's wood in the gray hour (sheetSkin.ts). What has no picture yet still stands there drawn flat */
+export const WOOD_PAINT_TOY = '8-93';
+/** (the thick roofs over the moths and the thin boughs that run on from them are one bough there: a short thick piece is painted as a post down to the road, right behind the moth) */
+const oneBough = (floors: readonly Floor[]): Floor[] => { const up = floors.filter((f) => f.thin && f.y === F - UP).sort((a, b) => a.x0 - b.x0), out: Floor[] = []; for (const f of up) { const l = out.at(-1); if (l && f.x0 <= l.x1) l.x1 = Math.max(l.x1, f.x1); else out.push({ ...f, thin: 20 }); } return [...floors.filter((f) => !up.includes(f)), ...out]; };
+export const woodPaintLayout = (s: Setting): DirectLayout => { const L = woodFullLayout(s); return { ...L, gray: undefined, beats: L.beats.map((b) => ({ ...b, floors: oneBough(b.floors!) })) }; };

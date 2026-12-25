@@ -175,6 +175,9 @@ def build_toy(toy: str, here: Path = HERE, first: str = '') -> int:
     bad = room_problems(dist)
     for b in bad:
         print(f'toy {toy}: FAIL: {b}')
+    # (the built page itself, opened and walked through both ways up: no picture it asks for may be missing without a word, toyblank.mjs)
+    if subprocess.run(['node', 'tools/testlink/toyblank.mjs', str(dist), toy], cwd=REPO).returncode:
+        bad = [*bad, 'pictures']
     size = sum(p.stat().st_size for p in dist.rglob('*') if p.is_file()) / 1e6
     print(f'toy {toy}: {count_files(dist)} files, {size:.0f} MB, largest {largest_mb(dist):.1f} MB -> {dist}/index.html (built only: not put anywhere)')
     return 1 if bad else 0

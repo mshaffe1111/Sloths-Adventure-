@@ -1,0 +1,30 @@
+/**
+ * A LEVEL IN ITS WORLD'S OWN SHAPES, OTHERWISE COLOURED (ENG-W6BASKET, 12-25; 8-9's gray hour: only who can be called keeps a colour). The ground sheet and the kit are the
+ * same pictures, same size, same places (tools: ART-W6's slate.py), so nothing that cuts them knows. Who wears what goes by the level's strip set (stageBackdrops.ts):
+ * the wood behind him and the ground under him change together, and there is no second list to forget.
+ * Both sheets are kept by world number, so on a change the two that were worn are let go first (atlasLoader.ts releaseSheets), as when play goes to another world.
+ */
+import { releaseSheets } from './atlasLoader.ts';
+import { stageBackdropStem } from './stageBackdrops.ts';
+
+export type SkinSheet = 'ground' | 'kit';
+interface Skin { world: number; ground: string; kit: string }
+const SKINS: Record<string, Skin> = {
+  w8gray: { world: 8, ground: new URL('../assets/w8/ground-slate.webp', import.meta.url).href, kit: new URL('../assets/w8/kit-slate.webp', import.meta.url).href },
+};
+let worn: Skin | null = null;
+
+const own = (w: number, sheet: SkinSheet): string =>
+  sheet === 'ground' ? new URL(`../assets/ground/w${w}.webp`, import.meta.url).href : w === 1 ? new URL('../assets/proto/props-atlas.webp', import.meta.url).href : new URL(`../assets/kits/w${w}.webp`, import.meta.url).href;
+/** the address of a world's ground sheet or kit, as the level on now wears it */
+export const sheetAddress = (w: number, sheet: SkinSheet): string => (worn?.world === w ? worn[sheet] : own(w, sheet));
+
+/** the level on wears its own colours: then none of the world's own lights stand in it either (what glows in the ground, what hangs and floats in the air) */
+export const skinOn = (): boolean => worn !== null;
+export const hasSkin = (stageId: string): boolean => !!SKINS[stageBackdropStem(stageId) ?? ''];
+
+/** a level begins (or its sheets are asked for, with nothing being played): it wears its own, or its world's. True when that is a change */
+export function wearSkin(stageId: string): boolean {
+  const next = SKINS[stageBackdropStem(stageId) ?? ''] ?? null; if (next === worn) return false;
+  releaseSheets([worn, next].flatMap((s) => (s ? [sheetAddress(s.world, 'ground'), sheetAddress(s.world, 'kit')] : []))); worn = next; return true;
+}
