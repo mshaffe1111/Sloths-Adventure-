@@ -1,46 +1,63 @@
-# 8-10, the Monarch, in gray: rounds one and two (DIRECT-65)
+# 8-10, the Monarch, in gray (DIRECT-65)
 
-**ROUND TWO is at the end of this page.** What follows first is round one.
+**Not fun yet: the lead has played round one by hand, DIRECT-64 cold; Matt has not.** Written 7:13 PM ET, 12-24.
+Build it: `python3 tools/testlink/build.py --toy w810`. The page is round one; round two is there on `#two` only.
+Pictures: `round-one-upright.jpg`, `round-one-sideways.jpg`. Base bcaac3325; taken, not rebuilt: DIRECT-59's thumbs on the glass and freshThumb (2a7f723b1), ENG-W6BASKET's tap hook and lids (746a63a41).
 
-**Not fun yet: only my scripted hands and a finger script have played it, no person.** Written 6:40 PM ET, 12-24.
-Build it: `python3 tools/testlink/build.py --toy w810`. Pictures: `round-one-upright.jpg`, `round-one-sideways.jpg`.
-
-## What is there
+# Round one
 Three pages (Easy two): she comes from ahead, then from behind, then from above, one bough up. Hearts, a life, back in the middle; what was read stays read. The first time cannot be lost.
-**The nearer she is, the more she reads:** a little past the third feather Dot hides her eyes; let go then, and she reads two pages in one visit. A tap turns a page.
-**Where she hangs, only shut eyes show:** from page two on, either side of him, by a coin. Awake he does not see her until he has seen her asleep.
-Taken, not rebuilt: DIRECT-59's thumbs on the glass and freshThumb (2a7f723b1); ENG-W6BASKET's tap hook and lids (746a63a41).
+- **The nearer she is, the more she reads.** Four beats 0.8 s apart, each a note higher: one, two, three, white. Let go at white, and she reads two pages.
+- **Page out = she stays. Wings open = not yet.** She folds her wings only when he sleeps, and only where one breath reaches her.
+- **Where she hangs, only shut eyes show.** From page two on, either side of him.
 
-## Changed against the plan, and why
-| | Plan | Here | Why |
-|---|---|---|---|
-| Dot's feathers | 650, 480, 330 px, she at 200 px/s | 1000, 760, 500, she at 300 | the plan counted the hop at the end against him; in the engine he hops as he runs, and got to her from the first feather every time. The seconds are the plan's |
-| Her breath, if he only blinked | 2.0 s | **0.8 s, Easy 1.4** | the lead's yes, 12-24. With a coin alone, a blink and a lucky run was as fast as looking (34 s against 33). Now it is 69 against 33 |
-| The wood | about 2,200 wide | 2,960 | the steps up are each as long as a running hop: at 86 and 130 px a finger flew over them |
-| A perch | every 160 px | every 105 | or she had only one side to hang on |
+## The lead's four, and DIRECT-64's seven
+| | What | Now |
+|---|---|---|
+| L1 | she looked the same when she was not to be reached | my fault: asleep before she had set out, the dream drew her hanging with her page where she was not. Now she is drawn where she is: far off on the wing, or hung with her wings open, or folded, page out |
+| L2 | 800 px away at the right end | the same phantom. A test tries every 60 px of the floor: page out only within 480 px, and always when he let go at the third beat |
+| L3 | the feathers' beat | even, 0.8 s, and heard; from the third to her hands 1.5 s now, not 0.5 |
+| L4 | the ring hides her | 2 px thin far off, thick as he comes near |
+| 1 | "Now. Eyes." | "Now. Shut." |
+| 2 | letting go counts at once | from the moment the thumb lifts she may not take him; tested from 45 px |
+| 3 | the menu | the world stands still while a finger is on it or it is open; a second finger too |
+| 4 | the bird's first line | no lid moves till it has been read (4.4 s) |
+| 5 | feathers sideways | drawn up to 1.8 times as large, to the eye as upright |
+| 6 | two pages must be seen | two boxes of the bar glow at white, and she carries two sheets |
+| 7 | something alive in the dream | she turns her page, every 3.6 s; the thumb ring comes back after 4 s of nothing |
+| | the way up for the third page | one of Dot's feathers stands on the last step, lights run up the steps, awake and asleep, and she stays away 2.4 s longer while he is not up |
 
 ## Checked, real engine, 24 dice a row, 120 s at most
-| Normal | won | seconds | visits | hearts lost |
-|---|---|---|---|---|
-| lets go at the first feather | 15 of 24 | 91 | 10.4 | 0 |
-| second feather, child / ordinary | 24, 24 | 35, 38 | 3.0, 3.5 | 0 |
-| third feather, child / ordinary / sure | 24, 24, 24 | 28, 33, 32 | 2.0, 3.0, 3.0 | 0 |
-| dares, 0.6 s / 0.8 s after the third | 24, 24 | 32, 32 | 2.5, 2.6 | 0.2, 0.6 |
-| a slow thumb, 1.0 s / 1.4 s | 24, 24 | 55, 92 | 5.4, 9.3 | 2.5, 6.3 |
-| blinks, does not look | 24 | 69 | 8.0 | 0 |
-
-- On Easy every row is 24 of 24, 16 to 51 s, no heart ever.
-- Who never lets go never wins and is never stuck. Who touches nothing is never touched. Sixty random thumbs, 90 s each: nobody touched with his eyes shut.
-- One finger on the built page, all won, the level ends: upright, daring, 28.6 s; sideways 35.9 s; Easy upright 23.7 s. (This finger is told where she hangs: it proves the way, not the seeing.)
-- Five hearts lost are one life; he comes back whole (by finger on the build before the last two cures; the code of it is the same, and has its test).
+```
+normal  f1 ordinary  won 24/24    35 s visits 3.0 lost 1.0 hearts 0.0 dared 0.0
+normal  f2 child     won 24/24    36 s visits 3.0 lost 0.0 hearts 0.0 dared 0.0
+normal  f2 ordinary  won 24/24    35 s visits 3.0 lost 0.0 hearts 0.0 dared 0.0
+normal  f3 child     won 24/24    36 s visits 2.9 lost 0.0 hearts 0.0 dared 0.1
+normal  f3 ordinary  won 24/24    36 s visits 3.0 lost 0.0 hearts 0.0 dared 0.0
+normal  f3 sure      won 24/24    35 s visits 3.0 lost 0.0 hearts 0.0 dared 0.0
+normal  dares (1.0)  won 24/24    31 s visits 2.0 lost 0.0 hearts 0.0 dared 1.0
+normal  greedy (1.3) won 24/24    32 s visits 2.0 lost 0.0 hearts 0.0 dared 1.0
+normal  slow 1.4     won 24/24    44 s visits 3.4 lost 0.9 hearts 0.9 dared 1.0
+normal  blinks       won 23/24    75 s visits 8.5 lost 5.5 hearts 0.0 dared 0.0
+easy    f1 ordinary  won 24/24    24 s visits 2.0 lost 1.0 hearts 0.0 dared 0.0
+easy    f2 child     won 24/24    24 s visits 2.0 lost 0.0 hearts 0.0 dared 0.0
+easy    f2 ordinary  won 24/24    23 s visits 2.0 lost 0.0 hearts 0.0 dared 0.0
+easy    f3 child     won 24/24    23 s visits 1.9 lost 0.0 hearts 0.0 dared 0.1
+easy    f3 ordinary  won 24/24    23 s visits 2.0 lost 0.0 hearts 0.0 dared 0.0
+easy    f3 sure      won 24/24    23 s visits 2.0 lost 0.0 hearts 0.0 dared 0.0
+easy    dares (1.0)  won 24/24    17 s visits 1.0 lost 0.0 hearts 0.0 dared 1.0
+easy    greedy (1.3) won 24/24    18 s visits 1.0 lost 0.0 hearts 0.0 dared 1.0
+easy    slow 1.4     won 24/24    24 s visits 1.8 lost 0.3 hearts 0.0 dared 1.0
+easy    blinks       won 24/24    29 s visits 3.0 lost 1.0 hearts 0.0 dared 0.0
+```
+f1, f2, f3: lets go at that feather. "lost": visits without a page.
+- Tests: `src/game/monarch.test.ts`, 17. Nobody is ever touched with his eyes shut, nor from the moment his thumb lifts.
+- One finger on the built page, all won, the page ends: upright 29.9 s and sideways 30.0 s (daring), upright 35.2 s (first feather), sideways 36.6 s (third), sideways Easy 23.5 s.
 
 ## What I am not sure of
-1. **Daring wins a visit, not seconds.** Two visits instead of three, but now and then he is carried back: on average it is no faster. A person will say if the greed is felt.
-2. **Her hum is in** (`src/audio/monarchHum.ts`), and I cannot hear it: listen to `her-hum-one-meeting.mp3` (she comes from the right, he shuts his eyes at 3.9 s, sleeps at 5.6). Three low notes, 220, 185, 147 Hz, down the chord of whatever tune plays, a phrase in 2 s. Loudest 0.4 s: far -33 dB, near -26, asleep -23; a plain effect is about -18. Until he has seen her it comes from neither side, so it never gives away where she hangs. The toy has no music, so under the tune it is not yet heard. No wingbeats yet.
-3. Two seconds with the eyes shut, two or three times: only a hand can say if that is calm or dull.
-4. Not measured on a phone.
-5. "Rest a thumb to sleep" (w8-boss.md) is not in: no such setting is in this tree.
-6. `pieceSounds.test.ts` is red in this tree, not by 8-10: 8-2's dreamPiece plays a vine, a knock and a chime that have no line in its list (nor at 2a7f723b1).
+1. Letting go too early costs a visit but hardly any time now: she comes on from where she is. Kinder, and a little less of a question; daring is where the choice is.
+2. **Nobody has heard her hum or the four beats.** `her-hum-one-meeting.mp3`; hum loudest 0.4 s: far -33 dB, near -26, asleep -23, a plain effect about -18. The toy has no music.
+3. The tune sinking as his eyes shut, and her wingbeats, are not in. Not measured on a phone.
+4. `pieceSounds.test.ts` is red in this tree, not by 8-10: three sounds of 8-2's dreamPiece have no line in its list (nor at 2a7f723b1).
 
 ---
 

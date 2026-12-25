@@ -10,7 +10,7 @@ export interface MonarchHand {
   at: number;
   /** his thumb is so late, every time (s); `wobble`: more or less by so much, by these dice */
   late: number; wobble?: number; seed?: number;
-  /** he keeps them shut so long (s): 2.2 sees her, 0.8 blinks and guesses */
+  /** he keeps them shut so long (s): 2 or more, till her page is out, 0.8 blinks and guesses */
   shut: number;
   /** he runs at the notes while she comes; or stands */
   runs?: boolean;
@@ -36,7 +36,7 @@ export function monarchPlay(h: MonarchHand, setting: 'normal' | 'easy' = 'normal
     if (shut !== want) { want = shut; due = t + late(); }
     let pad: Pad = { left: false }, thumb = true;
     if (want && t >= due) { thumb = false; off = t; }
-    else if (!want && off > 0 && (m.mode === 'settles' || m.mode === 'hangs') && m.off < h.shut + 0) thumb = false;
+    else if (!want && off > 0 && (m.mode === 'settles' || m.mode === 'hangs') && (h.shut < 2 ? m.off < h.shut : !m.out && m.off < 3)) thumb = false; // (he waits for her page; and if it does not come, her wings open, he goes on)
     if (hold > 0) hold--;
     since = thumb ? since + 1 / 30 : 0;
     // (who only blinked has not seen where she hangs: he runs to the side she came from, hopping)

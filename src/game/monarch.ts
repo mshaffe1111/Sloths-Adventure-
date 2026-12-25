@@ -1,10 +1,12 @@
 /**
  * monarch — HOW NEAR DO YOU LET HER COME? (8-10, the Night-Wing Monarch; reference/design/v2/w8-boss.md, w8-picks.md; DIRECT-65). Eyes open he can move and cannot see her, and she comes. Eyes shut he
  * sees her, and she stops: she has never in her life touched anybody who was asleep. So he lets go when she is near, looks where she hangs, opens his eyes, and has ONE BREATH of hers to hang beside her.
- *   THE CLOCK: no thumb on the glass for `half`, his eyes are half shut, and she hangs herself up on the nearest perch; for `asleep`, and he sees her. A thumb opens them, and her breath begins.
+ *   THE CLOCK: from the moment the thumb lifts she may not take him; after `half` his eyes are half shut, and she hangs herself up on the nearest perch; for `asleep`, and he sees her. A thumb opens them, and her breath begins.
+ *   PAGE OUT = SHE STAYS (the lead, 12-24, after his own play). Her wings stay open till he sleeps; then she folds them and takes out her page, and only then has he the whole breath. Where one breath does
+ *   not reach her she never takes it out: wings open, not yet. Let go too early, and she only comes on from there.
  *   WHO ONLY BLINKED has no breath to speak of: she had not yet folded her wings (`blink`).
  *   ONE BREATH, ONCE: shutting his eyes again does not give it back. Then she is off, and comes from the other side.
- *   THE NEARER SHE IS, THE MORE SHE READS (the lead, 12-24: daring must pay): one page; and two, one after the other, if she was as near as `dare` when his eyes were half shut. Dot hides her eyes then.
+ *   THE NEARER SHE IS, THE MORE SHE READS (the lead, 12-24: daring must pay): one page; and two, one after the other, if she was as near as `dare` when his thumb lifted. Dot hides her eyes then, and the second page on the bar glows.
  *   WHERE SHE HANGS only shut eyes show: the first time ahead, where he expects her; from the second page on, on either side of him, whichever she came from.
  *   THE FIRST TIME cannot be lost: she stops right behind him, breathes, and goes away again.
  *
@@ -18,21 +20,23 @@ export const MONARCH = {
   half: 0.6, asleep: 2, /** a thumb back, and they are open (s) */ opens: 0.2,
   /** she sets out so far from him, comes so fast, and has him at so near (px, px/s) */
   far: 1350, pace: 300, touch: 40,
-  /** DOT'S THREE FEATHERS: one goes up at each (px). In the plan 650, 480 and 330, at 200 px/s, with the hop at the end counted against him; in the real engine he hops as he runs, and got to her
+  /** DOT'S THREE FEATHERS: one goes up at each (px), and at `dare` they turn white: four beats, 0.8 s apart, like a count (the lead: so that a thumb can be on time without reading). In the plan 650, 480 and 330, at 200 px/s, with the hop at the end counted against him; in the real engine he hops as he runs, and got to her
    *  from the first feather every time: so all of it is half as far again, and as fast, and the feathers go up at the plan's own seconds */
-  feathers: [1000, 760, 500],
-  /** as near as this as his eyes are half shut, and she reads two (px) */
-  dare: 175,
+  feathers: [980, 740, 500],
+  /** as near as this as his thumb lifts, and she reads two (px) */
+  dare: 260, /** his thumb off, she comes no nearer than this (px) */ stops: 100,
   /** her one breath, from his eyes open to her being off (s) */
   breath: { normal: 2, easy: 2.5 }, /** who only blinked: she had not even folded her wings (s). Played by hands: with the whole breath he ran and hopped on luck, and looking was worth nothing */ blink: { normal: 0.8, easy: 1.4 },
   /** never nearer to him than this does she hang herself up (px): he has to come to her */
-  room: 90, /** and let go at the last feather, never further off than this: he gets there in one breath */ reach: 480,
+  room: 90, /** so far he gets in one breath, and up so far from where he stands: further off she never takes her page out (px) */ reach: 480, up: 300, /** asleep, and she has folded her wings and has it out (s, after `asleep`) */ folds: 0.2,
   /** he is beside her: so near across, his feet so far under her bough (px) */
   beside: { across: 84, under: [36, 200] }, /** where he hangs, from her (px) */ apart: 66,
   /** her times (s): to her perch, off it, gone before she comes again; the first time, behind him; a page; he is carried */
   settles: 0.4, leaves: 0.8, gone: 0.35, stands: 1.8, reads: 3, carries: 1.5,
   /** round two: she reads so long by one flower, then she moves on to the next (s); never by a flower nearer to him than this (px); eyes open somewhere else, and she is off so soon (s) */
   readsOn: { normal: 16, easy: 22 }, other: 250, off: 0.7,
+  /** the third page: she stays away so much longer while he is not up there yet (s) */
+  climbs: 2.4,
   /** she hums far off at the start till he has had time to look round (s) */
   begins: 3.4,
   /** pages a round (Easy: one fewer) */
@@ -44,8 +48,8 @@ export const MONARCH = {
 /** what she reads: the nine pages (w8-journey.md, ruled 12-24, 4:20 PM); round one has the first three, round two the next */
 export const PAGES: readonly string[] = ['She held the light for him. He thought it was the sun.', 'He asked a tapir to move over. In its own dream.', 'They threw him. He said thank you each time.',
   'He put the jar down. The lights went up to bed.', 'He jumped on the moon. It was a moth. He apologised.', 'He landed. I did not hear it. I am a bat.'];
-/** Dot (w8-boss.md: her whisper, ruled; "Now. Eyes.", the lead's draft; the tip, ruled) */
-export const DOT_SAYS = { whisper: "I'm up. I'm up. Shut your eyes. I've got this one.", now: 'Now. Eyes.', tip: 'She only stops when your eyes are shut.' } as const;
+/** Dot (w8-boss.md: her whisper, ruled; "Now. Shut.", the lead after DIRECT-64's cold play; the tip, ruled) */
+export const DOT_SAYS = { whisper: "I'm up. I'm up. Shut your eyes. I've got this one.", now: 'Now. Shut.', tip: 'She only stops when your eyes are shut.' } as const;
 
 /** a place under a bough where she can hang: its middle, the bough's underside, which row (0 the lower) */
 export interface Perch { x: number; y: number; row: number }
@@ -63,7 +67,7 @@ export interface MonarchRow {
 /** what his dream is doing, in round two: he dreams (his eyes are shut whatever his thumb does); the flower he has just woken at, this step */
 export interface Dreams { on: boolean; woke: number | null }
 export type Mode = 'waits' | 'comes' | 'stands' | 'settles' | 'hangs' | 'breath' | 'leaves' | 'reads' | 'carries' | 'won';
-export type MonarchEvent = 'comes' | 'feather' | 'stands' | 'half' | 'hangs' | 'asleep' | 'breath' | 'leaves' | 'beside' | 'page' | 'taken' | 'down' | 'help' | 'moves' | 'won';
+export type MonarchEvent = 'comes' | 'feather' | 'stands' | 'half' | 'hangs' | 'asleep' | 'folds' | 'breath' | 'leaves' | 'beside' | 'page' | 'taken' | 'down' | 'help' | 'moves' | 'won';
 export interface Him { x: number; y: number; grounded: boolean }
 
 /** a coin out of a number */
@@ -81,6 +85,12 @@ export class Monarch {
   off = 0;
   /** he has seen where she hangs, since his eyes last shut */
   seen = false;
+  /** she has folded her wings and has her page out: she stays */
+  out = false;
+  /** one breath reaches her where she hangs */
+  reached = true;
+  /** how near she was as his thumb lifted (px) */
+  private lift = Infinity;
   pages = 0;
   /** misses running: too far, or taken */
   misses = 0;
@@ -98,7 +108,7 @@ export class Monarch {
   get need() { return MONARCH.pages[this.easy ? 'easy' : 'normal']; }
   get half() { return this.off >= MONARCH.half; }
   get asleep() { return this.off >= MONARCH.asleep; }
-  get breath() { return (this.seen ? MONARCH.breath : MONARCH.blink)[this.easy ? 'easy' : 'normal'] + (this.misses >= MONARCH.help.after ? MONARCH.help.more : 0); }
+  get breath() { return (this.out ? MONARCH.breath : MONARCH.blink)[this.easy ? 'easy' : 'normal'] + (this.misses >= MONARCH.help.after ? MONARCH.help.more : 0); }
   /** the third page's: out of the boughs, and one bough up */
   private get high() { return !this.row.flowers && this.pages >= 2; }
   /** HER HUM as he hears it: how loud, how near (0 to 1), and from which side (-1 to 1). Softer the further off she is, close and kind once he sleeps. Where she HANGS it never tells before he has seen her:
@@ -116,8 +126,10 @@ export class Monarch {
   near(him: Him): number { return Math.hypot(this.x - him.x, this.y - (him.y - 45)); }
   /** he goes on missing her up there: the way up is shown */
   get showsUp() { return this.high && this.misses >= MONARCH.help.shows; }
-  /** she is so near now that, let go this moment, he gets two: seen on Dot. (He has `half` s of her coming still before him) */
-  dares(him: Him): boolean { return this.mode === 'comes' && this.near(him) <= MONARCH.dare + MONARCH.pace * MONARCH.half; }
+  /** she is so near now that, let go this moment, he gets two: seen on Dot, and on the bar */
+  dares(him: Him): boolean { return this.mode === 'comes' && (this.off > 0 ? this.lift : this.near(him)) <= MONARCH.dare; }
+  /** so many pages may still be read this round */
+  get rest() { return this.need - this.pages; }
   /** a tap turns the page: nobody has to wait for it */
   turn() { if (this.mode === 'reads' && this.t > 0.9) this.t = MONARCH.reads; }
   private go(mode: Mode) { this.mode = mode; this.t = 0; }
@@ -127,17 +139,22 @@ export class Monarch {
     this.t += dt; this.age += dt;
     // (awake at a flower: his eyes are open, though no thumb is on the glass: that was the letting go)
     this.off = this.has || typeof dream?.woke === 'number' ? 0 : thumb && !dream?.on ? 0 : this.off + dt;
+    if (!was && this.off > 0) this.lift = this.near(him);
     if (was < MONARCH.half && this.half) out.push('half');
-    if (was < MONARCH.asleep && this.asleep) { out.push('asleep'); if (this.mode === 'hangs' || this.mode === 'settles') this.seen = true; }
+    if (was < MONARCH.asleep && this.asleep) out.push('asleep');
+    if (this.asleep && (this.mode === 'hangs' || this.mode === 'settles')) this.seen = true;
+    if (this.mode === 'hangs' && this.reached && this.off >= MONARCH.asleep + MONARCH.folds && !this.out) { this.out = true; out.push('folds'); }
     switch (this.mode) {
       case 'waits':
         // (his eyes shut, she only waits: she sets out once they are open, and never at a sleeper)
         // (round two: whoever dreams has somebody to go to)
         if (this.row.flowers && this.half) { this.hangsUp(him); break; }
-        if (!this.half && this.t >= (!this.begun ? MONARCH.begins : MONARCH.gone + (this.misses >= MONARCH.help.after ? MONARCH.help.gone : 0))) { this.sets(him, facing); out.push('comes'); }
+        if (!this.half && this.t >= (!this.begun ? MONARCH.begins : MONARCH.gone + (this.misses >= MONARCH.help.after ? MONARCH.help.gone : 0) + (this.high && him.y > this.row.boughs[0].y + 4 ? MONARCH.climbs : 0))) { this.sets(him, facing); out.push('comes'); }
         break;
       case 'comes': {
-        if (this.half) { this.gives = this.near(him) <= MONARCH.dare ? 2 : 1; this.hangsUp(him); break; }
+        if (this.half) { this.gives = this.lift <= MONARCH.dare ? Math.min(2, this.rest) : 1; this.hangsUp(him); break; }
+        // (his thumb off: she may not take him, she only comes a little nearer)
+        if (this.off > 0 && this.near(him) <= MONARCH.stops) break;
         const d = this.near(him), k = Math.min(1, (MONARCH.pace * (this.misses >= MONARCH.help.after ? MONARCH.help.pace : 1) * dt) / Math.max(1, d));
         this.x += (him.x - this.x) * k; this.y += (him.y - 45 - this.y) * k;
         const n = MONARCH.feathers.filter((f) => this.near(him) < f).length;
@@ -152,12 +169,14 @@ export class Monarch {
       case 'settles': {
         const u = Math.min(1, this.t / MONARCH.settles), e = u * u * (3 - 2 * u), q = this.perch!;
         this.x = this.from.x + (q.x - this.from.x) * e; this.y = this.from.y + (q.y - this.from.y) * e;
-        if (u >= 1) { this.go('hangs'); out.push('hangs'); if (this.asleep) this.seen = true; }
+        if (u >= 1) { this.go('hangs'); out.push('hangs'); }
         break;
       }
       case 'hangs':
         if (!this.half) {
           if (this.row.flowers && dream?.woke === this.row.perches.indexOf(this.perch!)) { this.misses = 0; if (this.gives > 1) this.count.dared++; this.go('reads'); out.push('beside'); break; }
+          // (he let go too early: nothing lost, she comes on from where she is; but one bough up from him, he is let go first)
+          if (!this.reached && !this.row.flowers && this.perch && him.y - this.perch.y <= MONARCH.up) { this.up = MONARCH.feathers.filter((f) => this.near(him) < f).length; this.count.far++; this.go('comes'); out.push('comes'); break; }
           this.go('breath'); out.push('breath');
         } else if (this.row.flowers && this.t >= MONARCH.readsOn[this.easy ? 'easy' : 'normal'] + (this.misses >= MONARCH.help.after ? 6 : 0)) {
           // (she turns the page and moves on, to the next flower along)
@@ -180,14 +199,17 @@ export class Monarch {
     return out;
   }
   /** she hangs herself up, where she is */
-  private hangsUp(him: Him) { this.perch = this.take(him); this.from = { x: this.x, y: this.y }; this.seen = false; this.go('settles'); }
+  private hangsUp(him: Him) {
+    this.perch = this.take(him); this.out = false;
+    this.reached = !!this.row.flowers || (Math.abs(this.perch.x - him.x) <= MONARCH.reach && him.y - this.perch.y <= MONARCH.up); this.from = { x: this.x, y: this.y }; this.seen = false; this.go('settles');
+  }
   private away(out: MonarchEvent[]) { this.go('leaves'); out.push('leaves'); }
   /** she sets out: the first time from ahead, then from behind him, then from above; where the wood ends at once on that side, from the other */
   private sets(him: Him, facing: 1 | -1) {
     const R = this.row, open = (s: number) => (s < 0 ? him.x - R.x0 : R.x1 - him.x) > 760;
     let s: -1 | 1 = !this.begun ? facing : this.pages === 1 ? (-facing as -1 | 1) : (-this.side as -1 | 1);
     if (!open(s) && open(-s)) s = -s as -1 | 1;
-    this.begun = true; this.side = s; this.above = this.high; this.perch = null; this.up = 0; this.count.comes++;
+    this.begun = true; this.side = s; this.above = this.high; this.perch = null; this.out = this.seen = false; this.up = 0; this.count.comes++;
     this.x = him.x + s * MONARCH.far * (this.above ? 0.7 : 1); this.y = him.y - 45 - (this.above ? 0.714 * MONARCH.far : 0);
     this.go('comes');
   }
@@ -200,7 +222,9 @@ export class Monarch {
     }
     const over = (q: Perch) => him.y - q.y > 100, row = this.high ? 1 : Math.min(...this.row.perches.filter(over).map((q) => q.row)), all = this.row.perches.filter((q) => q.row === row && Math.abs(q.x - him.x) >= MONARCH.room);
     // (let go at the last feather there is always one he can get to: never across a gap of the lower bough from him)
-    const on = this.high ? this.row.boughs.find((b) => b.row === 0 && him.x >= b.x0 - 20 && him.x <= b.x1 + 20) : undefined, near = this.up < 3 ? [] : all.filter((q) => Math.abs(q.x - him.x) <= MONARCH.reach && (!on || (q.x > on.x0 - 220 && q.x < on.x1 + 220))), some = near.length ? near : all;
+    const on = this.high ? this.row.boughs.find((b) => b.row === 0 && him.x >= b.x0 - 20 && him.x <= b.x1 + 20) : undefined, near = this.up < 3 ? [] : all.filter((q) => Math.abs(q.x - him.x) <= MONARCH.reach && (!on || (q.x > on.x0 - 220 && q.x < on.x1 + 220))), d = Math.abs(this.x - him.x),
+      // (and never further off than she is, or who lets go too early by a gap would send her back over it for ever)
+      by = all.filter((q) => Math.abs(q.x - him.x) <= d + 60), some = near.length ? near : by.length ? by : all;
     const to = this.pages && coin(Math.floor(this.age * 100) + Math.floor(him.x * 8) * 4099 + this.count.comes * 7919) ? -1 : 1, side = some.filter((q) => Math.sign(q.x - him.x) === to * Math.sign(this.x - him.x)), from = side.length ? side : some;
     return from.reduce((a, b) => (Math.abs(b.x - this.x) < Math.abs(a.x - this.x) ? b : a));
   }

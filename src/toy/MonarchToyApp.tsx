@@ -13,38 +13,41 @@ import { threadFixtureLevel } from '../game/threadFixtureStage.ts';
 import { sound } from '../game/audio.ts';
 
 type Setting = 'normal' | 'easy';
+/** round two is there only on `#two`, till round one has been in a hand (the lead, 12-24) */
+const TWO = typeof location !== 'undefined' && location.hash === '#two';
 DIRECT_LEVELS[MONARCH_TWO] = { id: MONARCH_TWO, layouts: [{ normal: monarchTwoLayout('normal'), easy: monarchTwoLayout('easy') }] };
 DIRECT_LEVELS[MONARCH_TOY] = { id: MONARCH_TOY, layouts: [{ normal: monarchLayout('normal'), easy: monarchLayout('easy') }] };
 export default function App() {
   const canvas = React.useRef<HTMLCanvasElement>(null), [input] = React.useState(() => new InputEngine()), engine = React.useRef<GameEngine | null>(null), now = React.useRef<Setting>('normal'), round = React.useRef<1 | 2>(1);
   const [part, setPart] = React.useState<1 | 2>(1);
-  const [setting, setSetting] = React.useState<Setting>('normal'), [open, setOpen] = React.useState(false), [hp, setHp] = React.useState(5), [done, setDone] = React.useState(false), [read, setRead] = React.useState(0), [need, setNeed] = React.useState(3), [muted, setMuted] = React.useState(sound.isMuted);
+  const [setting, setSetting] = React.useState<Setting>('normal'), [open, setOpen] = React.useState(false), [hp, setHp] = React.useState(5), [done, setDone] = React.useState(false), [read, setRead] = React.useState(0), [need, setNeed] = React.useState(3), [glow, setGlow] = React.useState(0), [muted, setMuted] = React.useState(sound.isMuted);
   const start = React.useCallback((s: Setting, r: 1 | 2 = round.current) => {
     if (!canvas.current) return;
     engine.current?.stop();
     now.current = s; round.current = r; setPart(r); setSetting(s); const id = r === 1 ? MONARCH_TOY : MONARCH_TWO; setOpen(false); setDone(false); setDifficulty(s); setHp(5); setRead(0);
     input.clearAll();
-    const none = () => {}, e = new GameEngine(canvas.current, { ...threadFixtureLevel(id), unlocked: true }, input, { onProgressUpdate: (_a: number, _b: number, _c: number, h: number) => setHp(h), onDefeat: () => start(now.current), onGuide: none, onFatal: none, onVictory: () => { if (round.current === 1) start(now.current, 2); else setDone(true); } /* (round two follows by itself) */ } as unknown as ConstructorParameters<typeof GameEngine>[3]);
+    const none = () => {}, e = new GameEngine(canvas.current, { ...threadFixtureLevel(id), unlocked: true }, input, { onProgressUpdate: (_a: number, _b: number, _c: number, h: number) => setHp(h), onDefeat: () => start(now.current), onGuide: none, onFatal: none, onVictory: () => { if (TWO && round.current === 1) start(now.current, 2); else setDone(true); } /* (round two follows by itself) */ } as unknown as ConstructorParameters<typeof GameEngine>[3]);
     engine.current = e;
     startLoaded(e, false);
   }, [input]);
   React.useEffect(() => {
     bootDone(); start('normal');
     let raf = 0;
-    const look = () => { raf = requestAnimationFrame(look); const q = (engine.current as unknown as { pieces: Array<{ kind: string }> } | null)?.pieces?.find((k) => k.kind === 'monarch') as unknown as MonarchPiece | undefined; if (q) { setRead(q.m.pages); setNeed(q.m.need); } };
+    const look = () => { raf = requestAnimationFrame(look); const q = (engine.current as unknown as { pieces: Array<{ kind: string }> } | null)?.pieces?.find((k) => k.kind === 'monarch') as unknown as MonarchPiece | undefined; if (q) { setRead(q.m.pages); setNeed(q.m.need); setGlow(q.glows(engine.current as unknown as Parameters<MonarchPiece['glows']>[0])); } };
     look();
     (window as unknown as { __toy?: unknown }).__toy = { engine: () => engine.current };
     return () => { cancelAnimationFrame(raf); engine.current?.stop(); };
   }, [start]);
+  const toggle = () => { if (open) engine.current?.resume(); else engine.current?.pause(); setOpen(!open); };
   return (
     <div className="mt">
       <canvas ref={canvas} className="mt-canvas" />
       {!done && <ControlSwitch inputEngine={input} world={8} />}
-      <div className="mt-top"><div className="mt-hearts" aria-label={`${hp} hearts`}>{[0, 1, 2, 3, 4].map((i) => <span key={i} className={i < hp ? 'on' : ''}>♥</span>)}</div><div className="mt-pages" aria-label={`${read} pages of ${need}`}>{Array.from({ length: need }, (_, i) => <i key={i} className={i < read ? 'on' : ''} />)}</div></div>
-      <button type="button" className="mt-chip" aria-label="Start again, and the setting" aria-expanded={open} onClick={() => setOpen(!open)}>•••</button>
+      <div className="mt-top"><div className="mt-hearts" aria-label={`${hp} hearts`}>{[0, 1, 2, 3, 4].map((i) => <span key={i} className={i < hp ? 'on' : ''}>♥</span>)}</div><div className="mt-pages" aria-label={`${read} pages of ${need}`}>{Array.from({ length: need }, (_, i) => <i key={i} className={i < read ? 'on' : i < read + glow ? 'glow' : ''} />)}</div></div>
+      <button type="button" className="mt-chip" aria-label="Start again, and the setting" aria-expanded={open} /* (a finger on the menu is no finger on the glass: the world stands still from the moment it comes down, her breath and his eyes too) */ onPointerDown={() => engine.current?.pause()} onPointerCancel={() => { if (!open) engine.current?.resume(); }} /* (a second finger's tap is no click on a phone: the finger going up is what counts; a click without one is a key's) */ onPointerUp={toggle} onClick={(e) => { if (e.detail === 0) toggle(); }}>•••</button>
       {open && <div className="mt-card" role="dialog" aria-label="Switches">
         <button type="button" onClick={() => start(now.current, 1)}>Start again</button>
-        <div className="mt-row">{([1, 2] as const).map((r) => <button type="button" key={r} className={part === r ? 'on' : ''} onClick={() => start(now.current, r)}>{r === 1 ? 'Round one' : 'Round two'}</button>)}</div>
+        {TWO && <div className="mt-row">{([1, 2] as const).map((r) => <button type="button" key={r} className={part === r ? 'on' : ''} onClick={() => start(now.current, r)}>{r === 1 ? 'Round one' : 'Round two'}</button>)}</div>}
         {(['normal', 'easy'] as const).map((s) => <button type="button" key={s} className={setting === s ? 'on' : ''} onClick={() => start(s)}>{s === 'easy' ? 'Easy' : 'Normal'}</button>)}
         <button type="button" onClick={() => { sound.toggleMute(); setMuted(sound.isMuted); }}>{muted ? 'Sound is off' : 'Sound is on'}</button>
       </div>}
@@ -66,6 +69,8 @@ const CSS = `
 .mt-pages { display: flex; gap: 6px; }
 .mt-pages i { width: 18px; height: 24px; border-radius: 3px; border: 2px solid #6d6d88; }
 .mt-pages i.on { background: #fffdf2; border-color: #fffdf2; }
+.mt-pages i.glow { border-color: #ffd98a; background: rgba(255, 217, 138, 0.45); box-shadow: 0 0 12px 3px #ffd98a; animation: mt-glow .5s ease-in-out infinite alternate; }
+@keyframes mt-glow { from { transform: scale(1); } to { transform: scale(1.18); } }
 .mt-card { position: absolute; z-index: 80; left: 8px; top: 60px; display: flex; flex-direction: column; gap: 8px; padding: 10px; background: #fffbe8; border-radius: 12px; }
 .mt-row { display: flex; gap: 8px; }
 .mt-over { position: absolute; inset: 0; z-index: 70; display: flex; align-items: center; justify-content: center; background: rgba(10, 11, 20, 0.5); }

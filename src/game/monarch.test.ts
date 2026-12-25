@@ -19,10 +19,18 @@ test('who lets go at the third feather gets there every time, a child\'s thumb t
     assert.ok(r.won && r.taken === 0 && r.hurts === 0, `${set} ${late}: ${JSON.stringify({ ...r, log: 0 })}`);
   }
 });
-test('how near is a question: at the first feather, on Normal, he is hardly ever there in one breath, and loses nothing by it; on Easy he gets there in the end', () => {
-  const r = monarchPlay({ ...HAND, at: 1 }, 'normal', 80);
-  assert.ok(r.far >= 5 && r.taken === 0 && r.hurts === 0, JSON.stringify({ ...r, log: 0 }));
-  assert.ok(monarchPlay({ ...HAND, at: 1 }, 'easy', 110).won);
+test('how near is a question: who lets go at the first feather is too far off, sees her wings stay open, and loses never a heart: she comes on from there; who dares is there sooner', () => {
+  const r = monarchPlay({ ...HAND, at: 1 }, 'normal', 80), a = monarchPlay({ ...HAND, late: 0.95 }, 'normal', 80);
+  assert.ok(r.won && r.far >= 1 && r.taken === 0 && r.hurts === 0 && a.t < r.t - 2, JSON.stringify({ ...r, log: 0 }));
+  assert.ok(monarchPlay({ ...HAND, at: 1 }, 'easy', 80).won);
+});
+test('PAGE OUT = SHE STAYS: only once he sleeps, only where one breath reaches her; on the floor her upper bough is out of it', () => {
+  const run = (x: number, lift: number, pages = 0) => { const m = new Monarch(WOOD_ROW, false), him = { x, y: WOOD_ROW.floor, grounded: true }; m.pages = pages; m.spared = true; while (m.mode !== 'comes' || m.near(him) > lift) m.step(1 / 30, him, true, 1); let early = false; for (let i = 0; i < 30 * 5; i++) { m.step(1 / 30, him, false, 1); if (m.out && m.off < MONARCH.asleep) early = true; } return { m, early, d: Math.abs(m.perch!.x - x) }; };
+  for (let x = 90; x <= 2870; x += 60) for (const [lift, pages] of [[1000, 0], [740, 1], [500, 0], [500, 1], [260, 1], [120, 0], [500, 2], [900, 2]] as const) { const r = run(x, lift, pages); assert.ok(!r.early && r.m.mode === 'hangs'); assert.equal(r.m.out, r.d <= MONARCH.reach && pages < 2, `${x} ${lift} ${pages}: ${r.d}`); if (lift <= 500 && pages < 2) assert.ok(r.m.out, `${x} ${lift}: ${r.d}`); }
+});
+test('from the moment the thumb lifts she may not take him: at the very last too; and a count: four beats, even', () => {
+  for (const near of [45, 60, 100, 260]) { const m = new Monarch(WOOD_ROW, false), him = { x: 1480, y: WOOD_ROW.floor, grounded: true }; m.spared = true; while (m.mode !== 'comes' || m.near(him) > near) m.step(1 / 30, him, true, 1); for (let i = 0; i < 90; i++) assert.ok(!m.step(1 / 30, him, false, 1).includes('taken'), `${near}`); assert.ok(m.out); }
+  const b = [...MONARCH.feathers, MONARCH.dare]; for (let i = 1; i < b.length; i++) assert.equal(b[i - 1] - b[i], 240);
 });
 test('who never lets go never wins, and is never stuck: the first time costs nothing, then a heart each time, on Easy none; she always comes again', () => {
   const r = monarchPlay({ at: 0, late: 0, shut: 0 }, 'normal', 80), e = monarchPlay({ at: 0, late: 0, shut: 0 }, 'easy', 80);
@@ -36,8 +44,8 @@ test('to look is worth its two seconds: who only blinks does not know on which s
   assert.ok(won <= 3 && far >= 12, `${won} ${far}`);
 });
 test('THE NEARER SHE IS, THE MORE SHE READS: who dares a little longer than the third feather has two pages in one visit; Dot says when; a tap turns the page', () => {
-  const a = monarchPlay(HAND, 'normal', 60), b = monarchPlay({ ...HAND, late: 0.65 }, 'normal', 60);
-  assert.ok(a.won && a.comes === 3, JSON.stringify({ ...a, log: 0 })); assert.ok(b.won && b.dared === 2 && b.comes === 2 && b.taken === 0, JSON.stringify({ ...b, log: 0 }));
+  const a = monarchPlay(HAND, 'normal', 60), b = monarchPlay({ ...HAND, late: 0.95 }, 'normal', 60);
+  assert.ok(a.won && a.comes === 3, JSON.stringify({ ...a, log: 0 })); assert.ok(b.won && b.dared >= 1 && b.comes === 2 && b.taken === 0, JSON.stringify({ ...b, log: 0 }));
   const m = new Monarch(WOOD_ROW, false), him = { x: 1480, y: WOOD_ROW.floor, grounded: true };
   while (!m.dares(him)) m.step(1 / 30, him, true, 1);
   // (she is one step of hers past it as he sees it, and his thumb is off a tenth later)
@@ -70,7 +78,7 @@ test('NOBODY IS EVER TOUCHED WITH HIS EYES SHUT, whatever his thumb does; and wh
 test('one breath, once: shutting them again does not give it back', () => {
   const m = new Monarch(WOOD_ROW, false), him = { x: 1480, y: WOOD_ROW.floor, grounded: true };
   const go = (s: number, on: boolean) => { const out: string[] = []; for (let i = 0; i < s * 30; i++) out.push(...m.step(1 / 30, him, on, 1)); return out; };
-  go(6.4, true); go(2.2, false);
+  go(6.4, true); go(2.6, false);
   assert.equal(m.mode, 'hangs'); go(1, true); assert.equal(m.mode, 'breath');
   assert.ok(go(1.1, false).includes('leaves'));
 });
@@ -113,7 +121,7 @@ test('her hum: softer the further off she is, whole once he sleeps, and it never
 
 // ---- round two: a drop, four flowers, and the way over is only there for a sleeper (8-2's piece)
 test('round two: over the dream to the flower she hangs by, and he wakes beside her; how near he let her come is how long his way is; daring still pays; a child\'s late thumb wins', () => {
-  const far = monarchTwo({ at: 1, late: 0.3 }, 'normal', 80), near = monarchTwo({ at: 3, late: 0.3 }, 'normal', 80), dares = monarchTwo({ at: 3, late: 0.65 }, 'normal', 80);
+  const far = monarchTwo({ at: 1, late: 0.3 }, 'normal', 80), near = monarchTwo({ at: 3, late: 0.3 }, 'normal', 80), dares = monarchTwo({ at: 3, late: 0.95 }, 'normal', 80);
   for (const r of [far, near, dares, monarchTwo({ at: 2, late: 0.5 }, 'normal', 80), monarchTwo({ at: 3, late: 0.5 }, 'easy', 80)]) assert.ok(r.won && r.taken === 0 && r.hurts === 0 && r.falls === 0, JSON.stringify({ ...r, log: 0 }));
   assert.ok(Math.min(...far.dreams) > Math.max(...near.dreams) + 1.5, `${far.dreams} ${near.dreams}`);
   assert.ok(dares.dared >= 1 && dares.comes < near.comes);

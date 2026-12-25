@@ -12,7 +12,7 @@ const srv = http.createServer((q, r) => { const f = path.join(dist, decodeURICom
 await new Promise((r) => srv.listen(0, '127.0.0.1', r));
 const [w, h] = how === 'up' ? [390, 844] : [844, 390], b = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] }), ctx = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, isMobile: true, hasTouch: true }), page = await ctx.newPage();
 let bad = 0; page.on('pageerror', (e) => { bad++; console.log('PAGE ERROR', e.message.slice(0, 300)); });
-await page.goto(`http://127.0.0.1:${srv.address().port}/`);
+await page.goto(`http://127.0.0.1:${srv.address().port}/${num('round', 1) === 2 || rest.includes('both') ? '#two' : ''}`);
 const ready = () => page.waitForFunction(() => window.__toy?.engine?.()?.player?.grounded, null, { timeout: 60000 }); await ready();
 if (set === 'easy') { await page.click('.mt-chip'); await page.click('text=Easy'); await page.waitForTimeout(300); await ready(); }
 if (num('round', 1) === 2) { await page.click('.mt-chip'); await page.click('text=Round two'); await page.waitForTimeout(300); await ready(); }
@@ -20,7 +20,7 @@ const cdp = await ctx.newCDPSession(page), f = { x: w * 0.6, y: h * 0.78 }; let 
 const send = (type) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x: f.x, y: f.y, id: 1 }] }), wait = (ms) => page.waitForTimeout(ms);
 const down = async () => { if (on) return; f.x = w * 0.6; f.y = h * 0.78; dir = 0; on = true; await send('touchStart'); }, up = async () => { if (!on) return; on = false; dir = 0; await send('touchEnd'); };
 const steer = async (d) => { await down(); if (d === dir) return; if (!d) { await up(); await down(); return; } dir = d; for (let i = 0; i < 3; i++) { f.x += d * 18; await send('touchMove'); } }, flick = async () => { await down(); for (let i = 0; i < 3; i++) { f.y -= 24; await send('touchMove'); await wait(12); } await wait(140); f.y += 72; await send('touchMove'); };
-const st = () => page.evaluate(() => { const e = window.__toy.engine(), q = e.pieces.find((k) => k.kind === 'monarch'), m = q.m; return { t: e.gameTime, x: e.player.x, y: e.player.y, g: e.player.grounded, hp: e.player.hp, mode: m.mode, up: m.up + (m.dares(e.player) ? 1 : 0), off: m.off, pages: m.pages, at: m.perch, seen: m.seen, floor: m.row.floor, taken: m.count.taken, far: m.count.far, comes: m.count.comes, n: q.log.length, two: !!m.row.flowers, ...(m.row.flowers ? (() => { const D = e.pieces.find((k) => k.kind === 'dream'), f = e.platforms.find((k) => k.id === e.standingOnId); return { world: D.world, hang: D.hangs?.i ?? null, flowers: D.row.blooms.map((k) => k.x), i: m.perch ? m.row.perches.indexOf(m.perch) : -1, f: f ? [f.x, f.x + f.width] : null, falls: D.falls, held: D.fresh.holds() }; })() : {}) }; });
+const st = () => page.evaluate(() => { const e = window.__toy.engine(), q = e.pieces.find((k) => k.kind === 'monarch'), m = q.m; return { t: e.gameTime, x: e.player.x, y: e.player.y, g: e.player.grounded, hp: e.player.hp, mode: m.mode, up: m.up + (m.dares(e.player) ? 1 : 0), off: m.off, pages: m.pages, at: m.perch, seen: m.seen, out: m.out, floor: m.row.floor, taken: m.count.taken, far: m.count.far, comes: m.count.comes, n: q.log.length, two: !!m.row.flowers, ...(m.row.flowers ? (() => { const D = e.pieces.find((k) => k.kind === 'dream'), f = e.platforms.find((k) => k.id === e.standingOnId); return { world: D.world, hang: D.hangs?.i ?? null, flowers: D.row.blooms.map((k) => k.x), i: m.perch ? m.row.perches.indexOf(m.perch) : -1, f: f ? [f.x, f.x + f.width] : null, falls: D.falls, held: D.fresh.holds() }; })() : {}) }; });
 let k = 0; const shot = async (name) => page.screenshot({ path: path.join(out, `${how}-${set === 'easy' ? 'easy-' : ''}${String(k++).padStart(3, '0')}-${name}.jpg`), type: 'jpeg', quality: 84 });
 let lives = -1; let last = '', pic = 0, saw = null; const t0 = Date.now();
 await shot('start'); await down();
@@ -45,7 +45,7 @@ for (;;) {
     if (s.g && (Math.abs(d) < 60 || (s.world !== 'awake' && s.f && (d > 0 ? s.f[1] - s.x : s.x - s.f[0]) < 40))) await flick(); await wait(12); continue;
   }
   if (s.mode === 'comes' && FEATHER && s.up >= FEATHER) { if (on) { await wait(LATE); await up(); } else await wait(20); continue; }
-  if ((s.mode === 'settles' || s.mode === 'hangs') && !on) { if (s.off >= SHUT) { await wait(150); saw = s.at; await down(); } else await wait(20); continue; }
+  if ((s.mode === 'settles' || s.mode === 'hangs') && !on) { if (SHUT > 2 ? s.out || s.off >= 3 : s.off >= SHUT) { await wait(150); saw = s.at; await down(); } else await wait(20); continue; }
   if ((s.mode === 'hangs' || s.mode === 'breath') && s.at) { const d = s.at.x - s.x; if (Math.abs(d) > 45) await steer(Math.sign(d)); if (Math.abs(d) < 75 && s.g) await flick(); await wait(16); continue; }
   if ((s.mode === 'comes' || s.mode === 'waits' || s.mode === 'leaves') && s.pages >= 2 && !below && s.y > s.floor - 230) {
     const rise = s.floor - s.y, left = s.x < 1480, at = left ? 1480 - s.x : s.x - 1480 /* from the middle, outward */, inside = rise < 20 && at > 580;

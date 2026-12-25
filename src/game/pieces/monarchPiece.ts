@@ -17,7 +17,8 @@ type Ctx = CanvasRenderingContext2D;
 const C = { dark: '20,22,40', fur: '#5e5e78', head: '#6d6d88', snout: '#8c8ca6', wing: '#4a4a60', ink: '#23232f', eye: '#f7f0d8', gold: '#ffd98a', page: '#fffdf2', line: 'rgba(226, 214, 255, 0.8)', dot: '#57b9c9', word: '#fffbe8', light: '#ffe9a0' };
 /** how far his own light reaches, whole and at all (px) */
 const LIGHT = { whole: 105, all: 215 } as const;
-type Look = { open: number; flap: number; shut?: boolean; reads?: boolean; f: 1 | -1 };
+/** `reads`: so many sheets in her hands; `turns`: how far the page she turns is over (0 to 1) */
+type Look = { open: number; flap: number; shut?: boolean; reads?: number; turns?: number; f: 1 | -1 };
 
 export class MonarchPiece implements StagePiece {
   readonly kind = 'monarch';
@@ -27,6 +28,8 @@ export class MonarchPiece implements StagePiece {
   readonly m: Monarch;
   /** what happened, for the tests, the hands and the page */
   readonly log: Array<{ t: number; what: MonarchEvent | 'hurt'; near: number }> = [];
+  /** the first time he held on till she stood there: Dot says why, once */
+  private late = false;
   private hurt: PieceHurt | null = null;
   private readonly fresh: FreshThumb;
   /** how far his lids are down (0..1), and how much of the sleeping picture there is */
@@ -41,6 +44,8 @@ export class MonarchPiece implements StagePiece {
   private told = { whisper: false, now: false };
   private over = 0;
   private age = 0;
+  /** the fourth beat, white, has been heard this coming */
+  private white = false;
   /** he has once shut them for her, and once opened them again: he knows how */
   private shuts = false; private woke = false;
   constructor(readonly row: MonarchRow, host: PieceHost) { this.m = new Monarch(row, host.easy); this.fresh = new FreshThumb(host); }
@@ -51,9 +56,11 @@ export class MonarchPiece implements StagePiece {
   private get off() { return !!this.dreams && this.dreams.world !== 'awake'; }
   private say(text: string, secs: number) { this.word = { text, left: secs, t: 0 }; }
   step(dt: number, host: PieceHost) {
-    const m = this.m, p = host.player, G = host.glass?.(), thumb = !!G?.on;
+    // (Dot's first line is read before any lid goes down: till then no thumb on the glass is as good as one)
+    const m = this.m, p = host.player, G = host.glass?.(), first = !this.row.from && this.age < 4.4, thumb = !!G?.on || first;
+    if (first) this.age += dt;
     if (this.row.from && !this.told.whisper) { this.told = { whisper: true, now: true }; this.shuts = this.woke = true; host.flagAt?.(this.row.start, this.row.floor); m.spared = true; } // (only round one teaches)
-    if (!this.told.whisper && (this.age += dt) > 0.7) { this.told.whisper = true; this.say(DOT_SAYS.whisper, 3.4); host.flagAt?.(this.row.start, this.row.floor); }
+    if (!this.told.whisper && this.age > 0.7) { this.told.whisper = true; this.say(DOT_SAYS.whisper, 3.5); host.flagAt?.(this.row.start, this.row.floor); }
     if (this.word) { this.word.t += dt; if ((this.word.left -= dt) <= 0) this.word = null; }
     let woke: number | null = null;
     if (this.row.flowers) {
@@ -62,6 +69,8 @@ export class MonarchPiece implements StagePiece {
       if (D) for (; this.read < D.log.length; this.read++) if (D.log[this.read].what === 'awake') woke = D.log[this.read].at;
     }
     for (const e of m.step(dt, { x: p.x, y: p.y, grounded: p.grounded }, thumb, p.facing as 1 | -1, this.dreams ? { on: this.off, woke } : undefined)) this.does(e, host);
+    // (four beats, even, each a note higher: one, two, three, and white)
+    const white = m.dares({ x: p.x, y: p.y, grounded: p.grounded }) && m.off === 0; if (white && !this.white) sound.playRoadStep(12); this.white = m.mode === 'comes' && (this.white || white);
     // (the first time of all: at the second feather, and only then)
     if (m.mode === 'comes' && m.up === 2 && !m.spared && !m.pages && !this.told.now) { this.told.now = true; this.say(DOT_SAYS.now, 1.8); }
     // (on a flower, and in the dream, it is the flower's ring that shows it, not his lids)
@@ -84,10 +93,10 @@ export class MonarchPiece implements StagePiece {
     this.log.push({ t: host.t, what: e, near: Math.round(m.near({ x: p.x, y: p.y, grounded: p.grounded })) });
     if (e === 'half' && m.mode === 'comes') this.shuts = true;
     if (e === 'breath') this.woke = true;
-    if (e === 'feather') sound.playPuzzle('press');
-    else if (e === 'stands') sound.playStoneSigh();
+    if (e === 'feather') sound.playRoadStep([0, 4, 7][m.up - 1] ?? 0);
+    else if (e === 'stands') { sound.playStoneSigh(); this.late = true; }
     else if (e === 'hangs') sound.playLand(0.2);
-    else if (e === 'leaves') sound.playWhoosh();
+    else if (e === 'leaves') { sound.playWhoosh(); if (this.late) { this.late = false; this.say(DOT_SAYS.tip, 3); } }
     else if (e === 'help') this.say(DOT_SAYS.tip, 3.4);
     else if (e === 'taken') {
       if (this.dreams) { this.dreams.hangs = null; this.dreams.off = 0; p.grips = undefined; }
@@ -131,6 +140,8 @@ export class MonarchPiece implements StagePiece {
     if (both) host.frame({ x0: Math.min(p.x - 60, q.x - 60), x1: Math.max(p.x + 60, q.x + 60), y0: Math.min(p.y - 250, q.y - 20), y1: p.y + 60, wide: 1.9, rate: m.mode === 'hangs' ? 9 : 3 });
     else host.frame({ x0: p.x - 170, x1: p.x + 170, y0: p.y - 330, y1: p.y + 60, rate: 3 });
   }
+  /** so many boxes of the bar glow now: what he would get for letting go this moment, or has coming to him */
+  glows(host: { player: { x: number; y: number; grounded: boolean } }): number { const m = this.m; return m.dares(host.player) ? Math.min(2, m.rest) : m.mode === 'reads' || (m.out && (m.mode === 'hangs' || m.mode === 'breath')) ? Math.min(m.gives, m.rest) : 0; }
   far() { return this.m.pages / this.m.need; }
 
   /** him: asleep on his feet, his eyes shut; and upside down beside her, his feet on the bough */
@@ -156,16 +167,18 @@ export class MonarchPiece implements StagePiece {
   /** twigs where she can hang; her, where his light reaches her */
   private wood(c: Ctx, host: PieceHost) {
     const m = this.m, p = host.player;
-    if (this.off) { if (m.perch && !m.has) this.upside(c, m.x, m.y, { open: m.mode === 'settles' ? 0.9 : 0, flap: host.t * 9, reads: m.mode === 'hangs', f: p.x < m.x ? -1 : 1 }); return; }
+    if (this.off) { if (m.perch && !m.has) this.upside(c, m.x, m.y, { open: m.mode === 'settles' ? 0.9 : 0, flap: host.t * 9, reads: m.mode === 'hangs' ? m.gives : 0, turns: this.turning(host.t), f: p.x < m.x ? -1 : 1 }); return; }
     c.strokeStyle = '#46464e'; c.lineWidth = 6;
     for (const q of this.row.perches) { c.beginPath(); c.moveTo(q.x - 16, q.y); c.lineTo(q.x - 9, q.y + 9); c.lineTo(q.x + 9, q.y + 9); c.lineTo(q.x + 16, q.y); c.stroke(); }
     if (m.mode === 'carries') { this.her(c, m.x, m.y, { open: 1, flap: host.t * 9, f: -m.side as 1 | -1 }); return; }
-    if (m.mode === 'reads' || m.mode === 'won') { this.upside(c, m.perch!.x, m.perch!.y, { open: 0, flap: 0, reads: m.mode === 'reads', f: this.side }); return; }
+    if (m.mode === 'reads' || m.mode === 'won') { this.upside(c, m.perch!.x, m.perch!.y, { open: 0, flap: 0, reads: m.mode === 'reads' ? m.gives : 0, f: this.side }); return; }
     if (m.mode === 'stands') { const u = Math.min(1, m.t * 4, (MONARCH.stands - m.t) * 4), s = -p.facing; this.her(c, p.x + s * (62 + (1 - u) * 170), p.y - 34 + Math.sin(host.t * 4) * 4, { open: 0.75, flap: host.t * 5, f: -s as 1 | -1 }); return; }
     // (eyes open he cannot see her, near as she may hang: only once he has seen her asleep)
-    if ((m.mode === 'breath' || m.mode === 'hangs') && m.perch && m.seen) this.upside(c, m.perch.x, m.perch.y, { open: m.mode === 'breath' ? Math.max(0, (m.t / m.breath - 0.35) / 0.65) * 0.8 : 0, flap: 0, f: p.x < m.perch.x ? -1 : 1 });
+    if ((m.mode === 'breath' || m.mode === 'hangs') && m.perch && m.seen) this.upside(c, m.perch.x, m.perch.y, { open: m.mode === 'breath' ? Math.max(m.out ? 0 : 0.6, Math.max(0, (m.t / m.breath - 0.35) / 0.65) * 0.8) : 0, flap: 0, reads: m.out ? m.gives : 0, f: p.x < m.perch.x ? -1 : 1 });
     if (m.mode === 'leaves' && m.perch) { const u = m.t / MONARCH.leaves; this.her(c, m.perch.x + m.side * u * 300, m.perch.y + 60 - u * 30, { open: 1, flap: host.t * 9, f: m.side }); }
   }
+  /** the one thing that is alive in his sleep: she turns her page, by itself, every few seconds */
+  private turning(t: number) { const u = (t % 3.6) / 0.6; return u < 1 ? u : 0; }
   /** his own small light, and the dark round it */
   private dark(c: Ctx, host: PieceHost) {
     if (this.off) return;
@@ -188,21 +201,26 @@ export class MonarchPiece implements StagePiece {
       c.globalAlpha = a * (0.45 + 0.35 * Math.sin(t * 2 + i)); c.fillStyle = C.light; c.beginPath(); c.arc(x + Math.sin(t * 0.7 + i) * 5, y + Math.cos(t * 0.9 + i) * 4, 3.4, 0, 7); c.fill();
     }
     // (he goes on missing her up there: they run up the steps, one after another)
-    if (!this.dreams && m.showsUp && p.y > R.boughs[0].y + 4 && !m.has) for (const q of R.boughs) if (q.row === 2 && (q.x0 < R.start) === (p.x < R.start)) for (let i = 0; i < 4; i++) {
+    const below = !this.dreams && m.pages >= 2 && p.y > R.boughs[0].y + 4 && !m.has;
+    if (below) for (const q of R.boughs) if (q.row === 2 && (q.x0 < R.start) === (p.x < R.start)) for (let i = 0; i < 4; i++) {
       const x = q.x0 + ((i + 0.5) * (q.x1 - q.x0)) / 4, on = Math.max(0, Math.sin(t * 5 - Math.abs(x - R.start) / 70)); c.globalAlpha = 0.35 + 0.65 * on; c.fillStyle = C.gold; c.beginPath(); c.arc(x, q.y - 9 - 5 * on, 4.5, 0, 7); c.fill();
     }
     c.globalAlpha = 1;
+    // (and on the last step of each stair one of Dot's feathers stands: up there)
+    if (below) for (const q of R.boughs) if (q.row === 2 && q.y === Math.min(...R.boughs.filter((o) => o.row === 2).map((o) => o.y))) { const x = (q.x0 + q.x1) / 2, sway = Math.sin(t * 2.4) * 5; for (const [w, f] of [[11, C.ink], [7, C.gold]] as const) { c.strokeStyle = f; c.lineWidth = w; c.beginPath(); c.moveTo(x, q.y - 4); c.quadraticCurveTo(x + sway * 0.4, q.y - 26, x + sway, q.y - 48); c.stroke(); } }
     // where he saw her
     if (m.mode === 'breath' && m.seen && m.perch) {
       const q = m.perch, left = 1 - m.t / m.breath;
-      c.strokeStyle = C.line; c.lineWidth = 4; c.setLineDash([0.1, 10]); c.beginPath(); c.ellipse(q.x, q.y + 62, 40, 66, 0, 0, 7); c.stroke(); c.setLineDash([]);
+      // (thin while he is far off, so that it hides nothing of her; as he comes near it is a ring to jump at)
+      const by = Math.max(0, Math.min(1, 1 - (Math.abs(p.x - q.x) - 90) / 200));
+      c.strokeStyle = C.line; c.lineWidth = 2.5 + 1.5 * by; c.setLineDash([0.1, 10]); c.beginPath(); c.ellipse(q.x, q.y + 62, 40, 66, 0, 0, 7); c.stroke(); c.setLineDash([]);
       // (her breath, running out round her)
-      c.strokeStyle = C.gold; c.lineWidth = 6; c.beginPath(); c.ellipse(q.x, q.y + 62, 50, 78, 0, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.max(0, left)); c.stroke();
+      if (m.out) { c.strokeStyle = C.gold; c.lineWidth = 2 + 4 * by; c.beginPath(); c.ellipse(q.x, q.y + 62, 50, 78, 0, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.max(0, left)); c.stroke(); }
     }
     if (m.mode !== 'reads' && m.mode !== 'won') this.bird(c, p.x - p.facing * 3, p.y - 82, p.facing as 1 | -1, host);
     else if (this.swing >= 1) this.bird(c, p.x, p.y + 8, this.side, host);
     for (const s of this.sheets) this.sheet(c, s.x, s.y, 0.2 * Math.sin(t * 3 + s.p));
-    if (this.word && this.dream < 0.5) this.bubble(c, this.word.text, p.x, p.y - 190, C.word, v);
+    if (this.word && this.dream < 0.5) this.bubble(c, this.word.text, p.x, p.y - 190 - 42 * (Math.max(1, Math.min(1.8, (0.88 * v.w) / (c.canvas?.clientWidth || v.w))) - 1), C.word, v);
     if (this.page) this.bubble(c, PAGES[this.row.from + this.page.i], this.page.x, this.page.y + 214, C.page, v);
     c.restore();
   }
@@ -213,7 +231,7 @@ export class MonarchPiece implements StagePiece {
     if (!out) { c.strokeStyle = C.gold; c.lineWidth = 6; c.beginPath(); c.ellipse(x, y, 52, 82, 0, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * left); c.stroke(); for (let i = 0; i < 3; i++) { const u = (t * 0.4 + i / 3) % 1; this.note(c, x + 62 + u * 26, y + 10 - u * 60, 22, 1 - u); } return; }
     const X = out < 0 ? v.x + 44 : v.x + v.w - 44, Y = Math.max(v.y + 150, Math.min(v.y + v.h * 0.6, y));
     c.fillStyle = 'rgba(38,32,58,0.85)'; c.beginPath(); c.arc(X, Y, 32, 0, 7); c.fill(); c.strokeStyle = C.gold; c.lineWidth = 6; c.beginPath(); c.arc(X, Y, 32, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * left); c.stroke();
-    c.save(); c.translate(X, Y - 30); c.scale(0.42, 0.42); this.upside(c, 0, 0, { open: 0, flap: 0, reads: true, f: -out as 1 | -1 }); c.restore();
+    c.save(); c.translate(X, Y - 30); c.scale(0.42, 0.42); this.upside(c, 0, 0, { open: 0, flap: 0, reads: m.gives, f: -out as 1 | -1 }); c.restore();
     c.fillStyle = C.gold; c.beginPath(); c.moveTo(X + out * 40, Y - 9); c.lineTo(X + out * 54, Y); c.lineTo(X + out * 40, Y + 9); c.fill();
     for (let i = 0; i < 2; i++) { const u = (t * 0.5 + i / 2) % 1; this.note(c, X - out * (30 + u * 26), Y - 30 - u * 26, 20, 1 - u); }
   }
@@ -223,14 +241,14 @@ export class MonarchPiece implements StagePiece {
     if (this.dream > 0) this.asleep(c, host, this.dream);
     // (shut, there is no lid to see any more: the wood is behind it)
     if (this.dream < 1) drawEyelids(c, v.w, v.h, this.lids * (1 - this.dream));
-    // (he sleeps on, and has never yet opened them himself: a thumb does)
-    if (this.dream >= 1 && !this.woke && this.m.off > 3.2) { const u = (host.t * 0.8) % 1; c.globalAlpha = 1 - u; c.strokeStyle = C.word; c.lineWidth = 5; c.beginPath(); c.arc(v.w / 2, v.h * 0.82, 14 + 26 * u, 0, 7); c.stroke(); c.globalAlpha = 0.8; c.fillStyle = C.word; c.beginPath(); c.arc(v.w / 2, v.h * 0.82, 12, 0, 7); c.fill(); c.globalAlpha = 1; }
+    // (he sleeps on: a thumb opens them. Sooner the first time; and again whenever nothing has happened for 4 s)
+    if (this.dream >= 1 && this.m.off > (this.woke ? 6 : 3.2)) { const u = (host.t * 0.8) % 1; c.globalAlpha = 1 - u; c.strokeStyle = C.word; c.lineWidth = 5; c.beginPath(); c.arc(v.w / 2, v.h * 0.82, 14 + 26 * u, 0, 7); c.stroke(); c.globalAlpha = 0.8; c.fillStyle = C.word; c.beginPath(); c.arc(v.w / 2, v.h * 0.82, 12, 0, 7); c.fill(); c.globalAlpha = 1; }
   }
   /** THE WHOLE WOOD, in points of light: every bough, himself, and her. Upright its boughs stand further apart than they do, and as much of it as lies round the two of them */
   private asleep(c: Ctx, host: PieceHost, a: number) {
     const v = host.view, R = this.row, m = this.m, p = host.player, t = host.t, tall = v.h > v.w;
-    // (while she waits far off for him to open his eyes, she hangs at the wood's other end)
-    const q = m.perch && (m.mode === 'settles' || m.mode === 'hangs' || m.mode === 'breath') ? m.perch : R.perches.filter((o) => o.row === 0).reduce((g, o) => (Math.abs(Math.abs(o.x - p.x) - 620) < Math.abs(Math.abs(g.x - p.x) - 620) ? o : g));
+    // (she is drawn where she is, and as she is: hung up, or still on the wing far off, wings open, no page: not yet)
+    const hung = m.perch && (m.mode === 'settles' || m.mode === 'hangs' || m.mode === 'breath'), end = p.x + (p.x - R.x0 > R.x1 - p.x ? -1 : 1) * 640, q = hung ? { x: m.x, y: m.y } : { x: Math.max(R.x0 + 80, Math.min(R.x1 - 80, end)) + Math.sin(t * 0.8) * 60, y: R.boughs[0].y - 40 + Math.cos(t * 1.1) * 14 };
     const across = Math.min(R.x1 - R.x0 + 60, Math.max(tall ? 1150 : 1900, Math.abs(q.x - p.x) + 420)), k = v.w / across, ky = tall ? k * 1.75 : k * 1.15, mid = Math.max(R.x0 - 30 + across / 2, Math.min(R.x1 + 30 - across / 2, (p.x + q.x) / 2)), top = Math.min(...R.boughs.map((o) => o.y)), X = (x: number) => v.w / 2 + (x - mid) * k, Y = (y: number) => v.h * (tall ? 0.46 : 0.5) + (y - (R.floor + top) / 2) * ky, big = Math.min(1, (tall ? 2 : 1.7) * k);
     c.globalAlpha = a; c.fillStyle = '#05060c'; c.fillRect(0, 0, v.w, v.h);
     const point = (x: number, y: number, r: number, al: number, f: string) => { c.globalAlpha = a * al; c.fillStyle = f; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); };
@@ -240,7 +258,14 @@ export class MonarchPiece implements StagePiece {
     const u = (t % 2) / 2; c.globalAlpha = a * 0.6 * (1 - u); c.strokeStyle = C.light; c.lineWidth = 2; c.beginPath(); c.arc(X(p.x), Y(p.y) - 40 * big, (30 + u * 46) * big * 1.6, 0, 7); c.stroke();
     c.globalAlpha = a;
     c.save(); c.translate(X(p.x), Y(p.y)); c.scale(big, big); drawHeroSprite(c, { ...p, x: 0, y: 0, vx: 0, vy: 0, grounded: true, sleepy: { droop: 3, seat: null } }, t); this.bird(c, -p.facing * 3, -82, p.facing as 1 | -1, host); c.restore();
-    c.save(); c.translate(X(q.x), Y(q.y)); c.scale(big, big); this.upside(c, 0, 0, { open: 0, flap: 0, reads: true, f: p.x < q.x ? -1 : 1 }); for (let i = 0; i < 3; i++) { const w = (t * 0.4 + i / 3) % 1; this.note(c, 52 + w * 34, 80 - w * 60, 26, 1 - w, a); } c.restore();
+    // (she folds her wings as he goes under, and then her page is out: she stays. Out of one breath's reach they stay open)
+    const fold = m.out ? 1 : hung && m.reached ? Math.max(0, Math.min(1, (m.off - MONARCH.asleep + 0.35) / (MONARCH.folds + 0.35))) : 0;
+    c.save(); c.translate(X(q.x), Y(q.y)); c.scale(big, big);
+    if (hung) this.upside(c, 0, 0, { open: 0.85 * (1 - fold), flap: t * 3, reads: m.out ? m.gives : 0, turns: this.turning(t), f: p.x < q.x ? -1 : 1 }); else this.her(c, 0, 0, { open: 1, flap: t * 5, f: p.x < q.x ? -1 : 1 });
+    if (m.out) for (let i = 0; i < 3; i++) { const w = (t * 0.4 + i / 3) % 1; this.note(c, 52 + w * 34, 80 - w * 60, 26, 1 - w, a); }
+    c.restore();
+    // (the third page is one bough up: the lights run up the steps on his side)
+    if (m.pages >= 2 && p.y > R.boughs[0].y + 4) for (const o of R.boughs) if (o.row === 2) for (let i = 0; i < 4; i++) { const x = o.x0 + ((i + 0.5) * (o.x1 - o.x0)) / 4, on = Math.max(0, Math.sin(t * 5 - Math.abs(x - R.start) / 70)); point(X(x), Y(o.y) - 3 * on, 2 + 2.4 * on, 0.4 + 0.6 * on, C.gold); }
     c.globalAlpha = 1;
   }
 
@@ -264,16 +289,19 @@ export class MonarchPiece implements StagePiece {
       this.el(c, x + k, Y(101), 7, 7, C.eye, '#e9c46a');
       if (o.shut) { c.strokeStyle = C.ink; c.beginPath(); c.moveTo(x + k - 4, Y(101)); c.lineTo(x + k + 4, Y(101)); c.stroke(); } else this.el(c, x + k + o.f * 1.5, Y(100 + (o.reads ? 2 : 0)), 2.8, 3.2, C.ink);
     }
-    if (o.reads) this.sheet(c, x, Y(72), 0);
+    // (two sheets, one behind the other, if she will read two; one turns over by itself now and then)
+    for (let i = (o.reads ?? 0) - 1; i >= 0; i--) { c.save(); c.translate(x + i * 9, Y(72 - i * 8)); if (!i && o.turns) c.scale(Math.max(0.08, Math.abs(Math.cos(Math.PI * o.turns))), 1); this.sheet(c, 0, 0, i * 0.16); c.restore(); }
   }
   private sheet(c: Ctx, x: number, y: number, a: number) { c.save(); c.translate(x, y); c.rotate(a); c.fillStyle = C.page; c.strokeStyle = '#8a8468'; c.lineWidth = 1.5; c.beginPath(); c.roundRect(-17, -12, 34, 24, 3); c.fill(); c.stroke(); for (let i = 0; i < 3; i++) { c.beginPath(); c.moveTo(-11, -6 + i * 6); c.lineTo(i ? 11 : 4, -6 + i * 6); c.stroke(); } c.restore(); }
   /** Dot on his head, facing BACKWARD; her three feathers */
   private bird(c: Ctx, x: number, y: number, f: 1 | -1, host: PieceHost) {
-    const t = host.t, stop = this.feather[2] > 0.5, q = host.player, dares = this.m.dares({ x: q.x, y: q.y, grounded: q.grounded }), shake = dares ? Math.sin(t * 55) * 4 : 0;
+    const t = host.t, stop = this.feather[2] > 0.5, q = host.player, dares = this.m.dares({ x: q.x, y: q.y, grounded: q.grounded }), shake = dares ? Math.sin(t * 55) * 4 : 0,
+      // (as large to the eye sideways as upright)
+      px = (c.canvas?.clientWidth || host.view.w) / host.view.w, big = this.dream > 0 ? 1 : Math.max(1, Math.min(1.8, 0.88 / px));
     for (let i = 0; i < 3; i++) {
-      const u = this.feather[i], bx = x - f * (5 - i * 4), lean = f * (i - 1) * (9 - 1 * u) + shake * (i % 2 ? -1 : 1), len = 5 + 37 * u;
-      c.strokeStyle = C.ink; c.lineWidth = 6 + 4 * u; c.beginPath(); c.moveTo(bx, y - 22); c.lineTo(bx + lean, y - 22 - len); c.stroke();
-      c.strokeStyle = dares ? '#ffffff' : u > 0.4 ? C.gold : C.dot; c.lineWidth = 3.4 + 3.6 * u; c.beginPath(); c.moveTo(bx, y - 22); c.lineTo(bx + lean, y - 22 - len); c.stroke();
+      const u = this.feather[i], bx = x - f * (5 - i * 4) * big, lean = f * (i - 1) * (9 - 1 * u) + shake * (i % 2 ? -1 : 1), len = (5 + 37 * u) * big;
+      c.strokeStyle = C.ink; c.lineWidth = (6 + 4 * u) * big; c.beginPath(); c.moveTo(bx, y - 22); c.lineTo(bx + lean, y - 22 - len); c.stroke();
+      c.strokeStyle = dares ? '#ffffff' : u > 0.4 ? C.gold : C.dot; c.lineWidth = (3.4 + 3.6 * u) * big; c.beginPath(); c.moveTo(bx, y - 22); c.lineTo(bx + lean, y - 22 - len); c.stroke();
     }
     this.el(c, x, y - 7, 13, 11, C.dot, C.ink); this.el(c, x - f * 6, y - 18, 9, 8.5, C.dot, C.ink);
     // (so near that she looks no more: both wings over her eyes, and all three feathers shake)
