@@ -328,6 +328,13 @@ export const SFX: Record<string, Fx> = {
     tone(core, { t, f0: f * 2, dec: 0.4, attack: 0.012, peak: 0.04, dst: d });
   },
 
+  /** [ENG-W6HERD] a sleepwalker's foot on him (pieces/sleepwalkPiece.ts): one small music-box note (`arg`: its semitones over the C of 523 Hz; +100: softer yet, under the tune) */
+  sleepNote(core, _k, arg = 0) {
+    const t = core.ctx.currentTime, low = arg > 50, d = out(core, 0.7), f = 523.2 * 2 ** ((low ? arg - 100 : arg) / 12), p = low ? 0.025 : 0.06;
+    tone(core, { t, f0: f, dec: 0.5, attack: 0.008, peak: p, dst: d });
+    tone(core, { t, f0: f * 2, dec: 0.22, attack: 0.008, peak: p * 0.3, dst: d });
+  },
+
   /** a stone with a face hears him (pieces/facePiece.ts): one low note from inside the stone, at once, with a knock of grit on its front */
   stoneHears(core) {
     const t = core.ctx.currentTime, d = out(core, 0.8);

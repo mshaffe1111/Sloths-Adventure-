@@ -3197,6 +3197,12 @@ function vignettePic(col: string, viewW: number, viewH: number): HTMLCanvasEleme
 const vignetteCol = (world: number): string => darken(lookFor(world).sky[0], 0.6);
 /** the frame's vignette was taken (takeVignette): the next renderOverlay leaves it out, once, and lifts its glow motes */
 let vignetteTaken = false;
+/** (ENG-W6HERD: a piece whose stage has no dark edge, StagePiece.evenLight) */
+let vignetteOff = false;
+export const setVignetteOff = (off: boolean): void => { vignetteOff = off; };
+/** (ENG-W6HERD: StagePiece.noStrands) */
+let strandsOff = false;
+export const setStrandsOff = (off: boolean): void => { strandsOff = off; };
 /**
  * TAKE a world's screen-edge darkening for this frame, as the picture to stretch over a vw x vh view: the frame's dark veil carries it
  * under itself (zoneArt.ts drawDarkness `under`), and the next renderOverlay does not draw it. The same picture renderOverlay
@@ -3290,7 +3296,7 @@ export function renderOverlay(ctx: CanvasRenderingContext2D, world: number, camX
     drawTile(ctx, set.front, 1.25, camX, vw, vh, s, 0, 0.96, rig ? { layer: 'front', rig, time, sway: !lite && polishTier() < 1 } : undefined);
     if (!foot) ctx.restore();
   }
-  if (strands && RICH_MID(look, world)) renderLifeFront(ctx, look, world, camX, vw, vh, time);
+  if (strands && !strandsOff && RICH_MID(look, world)) renderLifeFront(ctx, look, world, camX, vw, vh, time);
   if (rig && !lite) polishFront(ctx, rig, world, camX, vw, vh, time);
   // the dark edge vignette stays on at every quality (it is one small cached picture stretched over the screen): dropping it at lower
   // quality made the whole picture suddenly lighter when the quality governor stepped down
@@ -3298,7 +3304,7 @@ export function renderOverlay(ctx: CanvasRenderingContext2D, world: number, camX
   // pictures each stretched over the whole screen were two full-screen draws a frame, a dark stage's dearest pair)
   const taken = vignetteTaken;
   vignetteTaken = false;
-  if (!taken) drawVignette(ctx, vignetteCol(world), vw, vh);
+  if (!taken && !vignetteOff) drawVignette(ctx, vignetteCol(world), vw, vh);
   renderOverlayWeather(ctx, world, camX, vw, vh, time, lite, drift, taken);
 }
 
