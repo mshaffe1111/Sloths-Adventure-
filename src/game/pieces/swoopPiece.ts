@@ -118,7 +118,7 @@ export class SwoopPiece implements StagePiece {
     // (a crown he must come down on counts once he has; the others as he goes over)
     if (!this.back) for (let i = this.crest + 1; i < this.crests.length; i++) {
       const c = this.crests[i], must = c.land || i === this.crests.length - 1;
-      if (f.x < c.x - (must ? c.flat[0] + EDGE : 20) || (must && f.mode !== 'perch')) break;
+      if (f.x < c.x - (must || f.mode === 'perch' ? c.flat[0] + EDGE : 20) || (must && f.mode !== 'perch')) break;
       this.crest = i; this.missed = 0; host.respawnAt(c.x, c.y);
     }
     if (!this.back && this.nearBy() && f.mode !== 'dive' && f.mode !== 'settle' && f.mode !== 'perch' && f.x > this.past) this.fall(host, true);
