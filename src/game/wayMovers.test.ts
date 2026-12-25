@@ -36,6 +36,7 @@ test('the sleepwalkers: while one really walks over him he holds still for it; n
   const W = (how: string, x = 1100, y = 600) => ({ how, x, y }), sleep = (hangs: boolean, over: object[], walkers: object[] = []) => ({ kind: 'sleepwalk', run: { hangs: hangs ? { gap: 0 } : null, over: () => over, walkers, done: false } });
   assert.deepEqual([now(sleep(true, [{}])), now(sleep(true, [])), now(sleep(true, [{ nap: true }])), now(sleep(false, []))], ['deed', null, null, null]);
   assert.deepEqual([now(sleep(true, [], [W('walks')])), now(sleep(true, [], [W('sits')])), now(sleep(true, [], [W('home')])), now(sleep(true, [], [W('walks', 1900)])), now(sleep(true, [], [W('climbs', 1100, 1200)]))], ['watch', null, null, null, null]);
+  const nose = (noses: number, shuts: boolean) => { const q = sleep(true, [{}]); return { ...q, run: { ...q.run, noses, shuts } }; }; assert.deepEqual([now(nose(0, false)), now(nose(1, false)), now(nose(3, true))], ['deed', 'watch', 'deed'], 'nose to nose he has to let go: hanging on is no deed');
   assert.deepEqual([closing([sleep(true, [])]), closing([{ ...sleep(true, []), run: { ...sleep(true, []).run, done: true } }] as never)], [false, true]);
 });
 test('the Golem: a wave that runs at him and the sentence he holds still for are deeds; what comes back to him, and what he has laid, he waits for; asleep, or the wave gone by, nothing', () => {
