@@ -53,3 +53,12 @@ At first the thumb that never stops could not get out of "short, short, long" in
 Commit 0822c8f67c5e730c0d90c7627bb0fc1c4caaede8, on the page's switch: "Three old trees" (and the still one after them), "The still tree". Runs: three-thumbs-row.txt; pictures: smoke-table.jpg, smoke-table-and-row-upright.jpg and -sideways.jpg.
 Whom he grows fond of, and the answer: the sloth of smoke gets up and gives him its chair: the visitor it was dreamt for has come.
 The late and the child's thumb go through the row without a miss, but by accident: they pull in the middle of one breath, miss its height, and hold on till the next. So their runs do not say whether the row is read.
+
+# For the page, after DIRECT-57's cold play
+
+Commit 4a2e080724e9512629c4a42041aa7683df252058. The pull 75 px, less near an edge; the end answers; Dot names the breath; her line clear of the tree. Runs: three-thumbs-page.txt (thumbs resting 90 px from the left or the right edge); pictures: the-end-*.jpg.
+**My miss:** my players' thumbs always came down with half a screen of room, so a pull of 150 px that no left thumb has upright looked fine for four rounds.
+
+# The whole level laid (work in progress, on the page's switch: "The whole level")
+
+Eighteen trees, five flags, the first half by itself (lowerTrees). A sure hand: **64 s**, not the 2:10 the plan had added up. Child 111 and 120 s, late 101 s, the one that never stops 221 and 239 s. Runs: three-thumbs-whole.txt.
