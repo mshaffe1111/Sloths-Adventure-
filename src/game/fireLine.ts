@@ -21,6 +21,8 @@ export interface FireThrow {
   teach?: true;
   /** after many hits: it leaps over him, and lights his lamp all the same (nobody is held for ever) */
   leaps?: true;
+  /** the dark glows so much longer before it comes out (s): one that sets off nearer, so that it is as long in sight */
+  wait?: number;
   /** after two hits: it only touches him with its heart (FIRE.soft of its round) */
   soft?: true;
 }
@@ -54,7 +56,7 @@ export interface Fire { spec: FireThrow; phase: 'glow' | 'fly' | 'gone'; t: numb
 /** the middle's height of one on this line */
 export const fireY = (s: Pick<FireThrow, 'kind' | 'y' | 'side'>): number => s.y - s.side * (s.kind === 'low' ? FIRE.r : FIRE.high);
 export const fireSpeed = (s: Pick<FireThrow, 'speed'>, easy: boolean): number => s.speed * (easy ? FIRE.easy : 1);
-export const fireGlow = (easy: boolean): number => (easy ? FIRE.glow.easy : FIRE.glow.normal);
+export const fireGlow = (easy: boolean, s: Pick<FireThrow, 'wait'> = {}): number => (easy ? FIRE.glow.easy : FIRE.glow.normal) + (s.wait ?? 0);
 export const newFire = (spec: FireThrow, easy: boolean): Fire => ({ spec, phase: 'glow', t: 0, x: spec.from, y: fireY(spec), vx: Math.sign(spec.to - spec.from) * fireSpeed(spec, easy), hit: false, past: false });
 
 /** the least distance from him it may come out at, so that he has `seen` s though he runs at it (px) */
@@ -71,7 +73,7 @@ export function fireTouches(x: number, y: number, h: FireHim, s: Pick<FireThrow,
 export function stepFire(q: Fire, dt: number, him: FireHim, easy: boolean): 'out' | 'touch' | 'past' | 'end' | null {
   if (q.phase === 'gone') return null;
   q.t += dt;
-  if (q.phase === 'glow') { if (q.t < fireGlow(easy)) return null; q.phase = 'fly'; q.t = 0; return 'out'; }
+  if (q.phase === 'glow') { if (q.t < fireGlow(easy, q.spec)) return null; q.phase = 'fly'; q.t = 0; return 'out'; }
   const was = q.x;
   q.x += q.vx * dt;
   if (q.spec.leaps) { const d = Math.abs(q.x - him.x) / FIRE.leapNear; q.y = fireY(q.spec) - (d < 1 ? FIRE.leapUp[q.spec.kind] * Math.cos((d * Math.PI) / 2) ** 0.7 : 0); }

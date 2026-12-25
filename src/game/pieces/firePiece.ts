@@ -80,7 +80,7 @@ export class Fires {
   drawOver(ctx: CanvasRenderingContext2D, host: PieceHost) {
     const v = host.view;
     for (const q of this.list) {
-      if (q.phase === 'glow') { drawGlow(ctx, Math.max(v.x + 26, Math.min(v.x + v.w - 26, q.x)), q.y, 66, 0.35 + (q.t / fireGlow(host.easy)) * 0.75); continue; }
+      if (q.phase === 'glow') { drawGlow(ctx, Math.max(v.x + 26, Math.min(v.x + v.w - 26, q.x)), q.y, 66, 0.35 + (q.t / fireGlow(host.easy, q.spec)) * 0.75); continue; }
       if (q.x > v.x - 90 && q.x < v.x + v.w + 90) drawEmber(ctx, q.x, q.y, FIRE.r, q.vx * 1.5, 0, host.t, 0.8);
       else if (q.x > v.x + v.w && q.vx < 0) drawGlow(ctx, v.x + v.w - 26, q.y, 66, 1);
       else if (q.x < v.x && q.vx > 0) drawGlow(ctx, v.x + 26, q.y, 66, 1);

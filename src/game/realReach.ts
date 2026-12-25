@@ -1661,14 +1661,23 @@ export class RealReach {
   }
 
   /** stand still where Dot picks a knot, and on a frond's spot, wherever those spots have been reached */
+  /** where the lamp road's light ended when he last looked */
+  private lit = -Infinity;
   /** [ENG-W9FIRE] the lamp road's stand that holds him, and the slow coal: played where he has got to; true when the light went on (REACH_FIRE) */
   private workFire(): boolean {
     const sim = this.sim, all = sim.e.pieces as ReadonlyArray<{ kind: string }>, road = all.find((q) => q.kind === 'lampRoad') as unknown as LampRoadPiece | undefined, tap = all.find((q) => q.kind === 'tapCoal') as unknown as TapCoalPiece | undefined;
     let changed = false;
     const n = road?.now;
+    // (the light has gone on, by whatever he did on a move of his: where he stood at its end he can walk on now)
+    const end = road?.end ?? 0;
+    if (road && end !== this.lit) {
+      this.lit = end;
+      const ends = road.row.stands.flatMap((q) => [q.edge, ...(q.edges ?? [])]).filter((e) => e < end);
+      for (const a of [...this.reached.values()]) if (a.kind === 'p' && ends.some((e) => a.b! > e - 60 && a.b! < e)) { const pl = sim.platforms.find((q) => q.id === a.id), m = this.reached.size; this.stretches.set(a.id, (this.stretches.get(a.id) ?? []).filter((k) => k.b !== a.b)); if (pl) this.add(this.standAnchor(pl, a.b! - 2), a.key); changed ||= this.reached.size > m; }
+    }
     if (n && !n.s.on) {
       // (where he stands is what it flies at: the first footing of the stand he has got to from which something thrown there reaches the wick)
-      const kinds: FireKind[] = n.s.quiet ? ['low'] : n.s.throws, wick = n.s.lamps.find((_, k) => n.r.lit[k] < 0)!;
+      const kinds: FireKind[] = n.s.copies ? ['low', 'high'] : n.s.throws, wick = n.s.lamps.find((l, k) => !l.petal && n.r.lit[k] < 0)!;
       const spots = [...this.reached.values()].filter((a) => a.kind === 'p' && a.b! > n.s.x0 && a.a! < n.s.edge && a.y! <= n.s.floor).sort((a, b) => b.y! - a.y!);
       const a = spots.find((q) => kinds.some((kind) => catches(wick, n.s.floor, { kind, y: q.y!, side: 1 })));
       if (a) {

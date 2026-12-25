@@ -2,7 +2,8 @@
  * tapCoal — THE SLOW COAL HE TAPS BACK (ENG-W9FIRE; World 9): somebody out of sight rolls him a coal. It comes up to him in hops and waits an arm's length off, hopping on the spot, as a
  * dog's ball does. A tap sends it home, and it comes again. HOW he meets it is how it comes back: low along the ground, it comes low; out of the air, it comes high. Taken out of the air
  * before it has settled it is quicker each time, and a note higher; let it settle, and the next one is slow again; belted (a held punch, a kick) it goes far, there is a sniff and a wait, and then it comes again very gently. The last
- * few come down beside him, left or right, so he walks to them. The last tap puts it up in the lamp, and there it stays. It never costs a heart: walked into, it is hot, and he hops back.
+ * few come down beside him, left or right, so he walks to them. THE LAMP IS A REAL THROW: a tap whose flight goes by over its bowl puts it in, be it the first; one that is a little too low knocks on it, and it swings. The last tap is a gift: it goes in
+ * however he hits it. There it stays. It never costs a heart: walked into, it is hot, and he hops back.
  * Pure rules (no canvas, no engine, no stage): run by pieces/tapCoalPiece.ts, laid by direct/lay.ts Beat.tapCoals.
  */
 export interface TapCoalRow {
@@ -14,6 +15,8 @@ export interface TapCoalRow {
   n: number; beside: number;
   /** the lamp's bowl: where the last one stays; none: it is never the last (a toy that goes on) */
   lamp?: { x: number; up: number };
+  /** a small spark hops out of the lamp when it burns and comes with him, to the mat here (littleSpark.ts) */
+  mat?: number;
 }
 
 export const TAP = {
@@ -44,12 +47,14 @@ export const TAP = {
   beside: [118, -104, 132] as readonly number[],
   /** walked into: his middle this near (px) while it is this low; thrown back so (px/s); it does it again after (s) */
   touch: 27, touchUp: 46, hopUp: 260, hopBack: 190, cool: 0.7,
-  /** into the lamp (s) */
-  intoLamp: 0.85,
+  /** into the lamp (s); a flight that goes over the bowl so little too low, or so much over it, falls in (px); lower than that, and no more than so much, it knocks on it (px) */
+  intoLamp: 0.85, bowl: [-16, 36], rim: -70,
+  /** hit out of his own jump: this high a lob at the least, and so much more by how high he is himself, up to so many px */
+  loft: [0.5, 0.5, 100],
 } as const;
 
 export type CoalPhase = 'wait' | 'come' | 'hops' | 'spot' | 'home' | 'away' | 'lamp' | 'lit';
-export type CoalEvent = 'comes' | 'lands' | 'hop' | 'settles' | 'tap' | 'belt' | 'home' | 'sniff' | 'lamp' | 'lit';
+export type CoalEvent = 'rim' | 'comes' | 'lands' | 'hop' | 'settles' | 'tap' | 'belt' | 'home' | 'sniff' | 'lamp' | 'lit';
 /** a flight or a hop: from a to b over T s, h px over the straight line at its middle */
 export interface Arc { x0: number; y0: number; x1: number; y1: number; h: number; T: number }
 export interface Coal {
@@ -95,6 +100,14 @@ export function inReach(c: Coal, him: { x: number; y: number; facing: number; gr
   return ahead < TAP.reach && ahead > -TAP.back && up > (him.grounded ? TAP.low : TAP.lowAir) && up < TAP.high;
 }
 
+/** where a tap sends it now: home, low or high, by how he met it (`loft`) */
+const homeOf = (c: Coal, r: TapCoalRow, easy: boolean): Arc => ({ x0: c.x, y0: c.y, x1: r.from.x, y1: r.floor - r.from.up, h: TAP.homeArch + TAP.homeArchMore * c.loft, T: (TAP.home + TAP.homeMore * c.loft) * paceOf(c.run, easy) });
+/** how far over the bowl that flight goes by (px, under it: less than 0); null: it never comes by there */
+export function overBowl(a: Arc, r: TapCoalRow): number | null {
+  const u = (r.lamp!.x - a.x0) / (a.x1 - a.x0);
+  return u > 0.06 && u < 0.94 ? r.floor - r.lamp!.up - (a.y0 + (a.y1 - a.y0) * u - 4 * a.h * u * (1 - u)) : null;
+}
+
 /** one step. `him`: his middle, feet, and whether he stands; `hit`: a swing of his is live now, belted or not. Several things may happen in a step: `out` has them in order */
 export function stepCoal(c: Coal, r: TapCoalRow, dt: number, him: { x: number; y: number; facing: number; grounded: boolean }, hit: 'tap' | 'belt' | null, easy: boolean, out: CoalEvent[]): void {
   out.length = 0;
@@ -107,11 +120,13 @@ export function stepCoal(c: Coal, r: TapCoalRow, dt: number, him: { x: number; y
     c.taps++;
     c.run = air ? c.run + 1 : 0;
     // (how high it was over the ground, or he: a tap from a jump is a lob)
-    c.loft = Math.max(0, Math.min(1, Math.max((coalUp(c, r.floor) - 14) / 74, him.grounded ? 0 : 0.8)));
-    if (r.lamp && c.taps >= r.n) { fly(c, r.lamp.x, r.floor - r.lamp.up, 90, TAP.intoLamp); c.phase = 'lamp'; out.push('tap', 'lamp'); return; }
+    c.loft = Math.max(0, Math.min(1, Math.max((coalUp(c, r.floor) - 14) / 74, him.grounded ? 0 : TAP.loft[0] + (TAP.loft[1] * Math.min(TAP.loft[2], r.floor - him.y)) / TAP.loft[2])));
+    const thrown = homeOf(c, r, easy), by = hit === 'tap' && r.lamp ? overBowl(thrown, r) : null;
+    if (r.lamp && (c.taps >= r.n || (by !== null && by >= TAP.bowl[0] && by <= TAP.bowl[1]))) { fly(c, r.lamp.x, r.floor - r.lamp.up, by === null ? 90 : 60 + Math.max(0, by) / 2, TAP.intoLamp * (by === null ? 1 : 0.8)); c.phase = 'lamp'; out.push('tap', 'lamp'); return; }
     if (hit === 'belt') { fly(c, r.from.x, r.floor - r.from.up - 40, TAP.beltArch, TAP.belt); c.phase = 'away'; c.sulks = true; c.loft = 0; c.run = 0; out.push('belt'); return; }
-    fly(c, r.from.x, r.floor - r.from.up, TAP.homeArch + TAP.homeArchMore * c.loft, (TAP.home + TAP.homeMore * c.loft) * paceOf(c.run, easy));
+    fly(c, thrown.x1, thrown.y1, thrown.h, thrown.T);
     c.phase = 'home'; out.push('tap');
+    if (by !== null && by >= TAP.rim && by < TAP.bowl[0]) out.push('rim');
     return;
   }
   switch (c.phase) {
@@ -156,6 +171,7 @@ export function tapCoalFaults(r: TapCoalRow, floors: ReadonlyArray<{ x0: number;
   if (!on) say('it wants level floor from 200 before him to 220 past him');
   if (!(r.n >= 1) || r.beside < 0 || r.beside >= r.n) say(`${r.beside} of ${r.n} come down beside him: fewer than all`);
   if (r.from.x < r.x + 230 || r.from.x > r.x + TAP.seen) say(`it comes out of the dark 230 to ${TAP.seen} px off: further, and upright it is out of the picture`);
+  if (r.mat !== undefined && (!r.lamp || r.mat < r.lamp.x + 200 || !on || on.x1 < r.mat + 60)) say('its spark goes from a lamp to a mat 200 px or more further on, on the same floor');
   if (r.lamp && (r.lamp.up < 100 || Math.abs(r.lamp.x - r.x) > 330)) say('its lamp stands over his head, and in the picture');
   return out;
 }

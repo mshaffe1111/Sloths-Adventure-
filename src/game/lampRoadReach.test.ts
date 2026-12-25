@@ -20,7 +20,7 @@ for (const set of ['normal', 'easy'] as const) test(`it lights its way to the do
 test('planted: it taps no coal, or a wick nobody can reach: the door is never reached, the dark is never passed', () => {
   REACH_FIRE.taps = false;
   try { assert.equal(search('normal').exitReached, false); } finally { REACH_FIRE.taps = true; }
-  const r = strict(() => onChairToy(LEVEL_94, level94Layout, 'normal', () => { const rr = new RealReach(LEVEL_94, 1), l = rr.sim.stage.lampRoad!.stands[2].lamps[0], { wick, up } = l; Object.assign(l, { wick: 400, up: 500 }); try { return rr.search(); } finally { Object.assign(l, { wick, up }); } }));
+  const r = strict(() => onChairToy(LEVEL_94, level94Layout, 'normal', () => { const rr = new RealReach(LEVEL_94, 1), l = rr.sim.stage.lampRoad!.stands[3].lamps[0], { wick, up } = l; Object.assign(l, { wick: 400, up: 500 }); try { return rr.search(); } finally { Object.assign(l, { wick, up }); } }));
   assert.equal(r.exitReached, false); const far = Math.max(...[...r.reached.values()].filter((q) => q.kind === 'p').map((q) => q.a!)); assert.ok(far < 2960, `it got to x ${far}`);
 });
 test('the bots play it to the door with no rescue, a child\'s thumb and a middling one; planted: one that reads no coal, or taps none, does not', () => {

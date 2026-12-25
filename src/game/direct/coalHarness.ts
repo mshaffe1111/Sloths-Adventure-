@@ -8,7 +8,7 @@ import type { TapCoalRow } from '../tapCoal.ts';
 export const COAL_TOY = '9-94';
 export const COAL_WORDS = { name: 'The Slow Coal', description: 'Somebody rolls it back.' } as const;
 export const COAL_AT = { floor: 1000, x: 640, spawn: 260, width: 1500 } as const;
-export const coalRow = (x: number, floor: number, more: Partial<TapCoalRow> = {}): TapCoalRow => ({ x, floor, from: { x: x + 290, up: 150 }, n: 6, beside: 3, lamp: { x: x + 150, up: 205 }, ...more });
+export const coalRow = (x: number, floor: number, more: Partial<TapCoalRow> = {}): TapCoalRow => ({ x, floor, from: { x: x + 290, up: 150 }, n: 6, beside: 3, lamp: { x: x + 150, up: 250 }, ...more });
 export function coalLayout(on = false): DirectLayout {
   const C = COAL_AT;
   return {

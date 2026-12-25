@@ -6,6 +6,7 @@
 import { inEmber, paintLamp } from '../emberPaint.ts';
 import { sound } from '../audio.ts';
 import { drawEmber, drawEmberShadow, drawGlow, EMBER, Sparks } from '../emberArt.ts';
+import { newSpark, SPARK, stepSpark, type Spark } from '../littleSpark.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import { coalUp, newCoal, paceOf, stepCoal, TAP, type Coal, type CoalEvent, type TapCoalRow } from '../tapCoal.ts';
 
@@ -35,6 +36,9 @@ export class TapCoalPiece implements StagePiece {
   private squash = 1;
   /** seconds since the last tap: its ring */
   private ring = { t: 9, x: 0, y: 0, big: false };
+  /** the little one that comes with him, by row; and how the lamp swings that was knocked on (s left) */
+  readonly little = new Map<number, Spark>();
+  private readonly knock = new Map<number, number>();
   private was = { x: 0, y: 0, vx: 0, vy: 0 };
 
   constructor(readonly rows: readonly TapCoalRow[]) { this.runs = rows.map(newCoal); }
@@ -55,9 +59,15 @@ export class TapCoalPiece implements StagePiece {
     this.ring.t += dt;
     this.squash += (1 - this.squash) * Math.min(1, dt * 14);
     this.sparks.step(dt);
+    for (const [i, s] of this.knock) this.knock.set(i, Math.max(0, s - dt));
+    for (const [i, q] of this.little) {
+      const r = this.rows[i], ev = stepSpark(q, dt, p.x, r.floor, r.mat!);
+      if (ev === 'out') this.say('out', () => sound.playRoadStep(19)); else if (ev === 'lies') this.say('lies', () => sound.playRoadStep(7));
+      if (ev === 'hop' && host.view.x < q.x && q.x < host.view.x + host.view.w) this.sparks.burst(q.x0, r.floor - 2, 1, 40, true);
+    }
     Object.assign(this.him, { x: p.x, y: p.y, facing: p.facing, grounded: p.grounded });
     this.rows.forEach((r, i) => {
-      const c = this.runs[i], x0 = c.x, y0 = c.y, court = () => host.frame({ x0: r.x - 185, x1: Math.max(r.x + 235, r.from.x + 14), y0: r.floor - 270, y1: r.floor + 70, still: 'both', wide: 1.4 });
+      const c = this.runs[i], x0 = c.x, y0 = c.y, court = () => host.frame({ x0: r.x - 185, x1: Math.max(r.x + 235, r.from.x + 14), y0: r.floor - Math.max(270, (r.lamp?.up ?? 0) + 60), y1: r.floor + 70, still: 'both', wide: 1.4 });
       if (c.phase === 'lit') return;
       // (the first waits till the dark it comes out of is in the picture: the view opens as he comes up. A second at most)
       if (c.phase === 'wait' && Math.abs(p.x - r.x) < TAP.near) { court(); this.opens += dt; if (host.view.x + host.view.w < r.from.x + 6 && this.opens < 1) return; }
@@ -86,8 +96,9 @@ export class TapCoalPiece implements StagePiece {
       this.say('hit', () => sound.playHitImpact(ev === 'belt'));
       if (ev === 'tap') this.say('note', () => sound.playRoadStep(TUNE[Math.min(TUNE.length - 1, c.taps - 1)]));
       host.moment?.(ev === 'tap' ? TAP_MOMENTS.tap : TAP_MOMENTS.belt);
-    } else if (ev === 'sniff') this.say('sniff', () => sound.playSniff());
-    else if (ev === 'lit') { this.sparks.burst(c.x, c.y, 18, 170); this.say('lit', () => sound.playRoadStep(TUNE[TUNE.length - 1])); host.moment?.(TAP_MOMENTS.lit); }
+    } else if (ev === 'rim') { this.knock.set(row, 0.9); this.sparks.burst(r.lamp!.x, r.floor - r.lamp!.up, 5, 90); this.say('rim', () => sound.playPuzzle('press')); }
+    else if (ev === 'sniff') this.say('sniff', () => sound.playSniff());
+    else if (ev === 'lit') { if (r.mat !== undefined) this.little.set(row, newSpark(r.lamp!.x, r.floor - r.lamp!.up)); this.sparks.burst(c.x, c.y, 18, 170); this.say('lit', () => sound.playRoadStep(TUNE[TUNE.length - 1])); host.moment?.(TAP_MOMENTS.lit); }
   }
 
   /** walked into: it is hot. He hops back from it, if there is room to; it stays where it is */
@@ -111,12 +122,17 @@ export class TapCoalPiece implements StagePiece {
       const c = this.runs[i];
       if (r.x + 700 < v.x || r.x - 700 > v.x + w) return;
       if (layer === 'world') {
-        if (r.lamp) this.lamp(ctx, r, c, host.t);
+        const k = this.knock.get(i) ?? 0;
+        if (r.lamp) { ctx.save(); if (k > 0) { ctx.translate(r.lamp.x, r.floor); ctx.rotate(Math.sin(k * 22) * 0.045 * k); ctx.translate(-r.lamp.x, -r.floor); } this.lamp(ctx, r, c, host.t); ctx.restore(); }
+        const q = this.little.get(i);
+        if (q && q.phase !== 'in') drawEmberShadow(ctx, q.x, r.floor, SPARK.r, 1 - Math.min(1, (r.floor - q.y) / 120));
         // (where it will come down: from the moment it sets off)
         if (c.phase === 'come') drawEmberShadow(ctx, c.arc.x1, r.floor, TAP.r, Math.min(1, c.t / c.arc.T));
         else if (c.phase === 'hops' || c.phase === 'spot') drawEmberShadow(ctx, c.x, r.floor, TAP.r, 1 - Math.min(1, coalUp(c, r.floor) / 160));
         return;
       }
+      const q = this.little.get(i);
+      if (q && q.phase !== 'in') { const lies = q.phase === 'lies', k = lies ? 0.75 + 0.25 * Math.sin(q.t * 2.2) : 1; drawGlow(ctx, q.x, q.y, 40, 0.5 * k); drawEmber(ctx, q.x, q.y, SPARK.r, lies ? 0 : (q.x1 - q.x0) / q.T, 0, host.t, 0.7 * k, lies ? 0.8 : 1); }
       // (the light in the dark, at the picture's edge, before it comes)
       const soon = c.phase === 'away' ? 1 - ((c.sulks ? TAP.sulk : TAP.rest * paceOf(c.run, host.easy)) - (c.t - c.arc.T)) / TELL : c.phase === 'come' ? 1 - c.t / 0.3 : 0;
       if (soon > 0) drawGlow(ctx, Math.min(r.from.x, v.x + w - 26), r.floor - r.from.up, 84, soon);

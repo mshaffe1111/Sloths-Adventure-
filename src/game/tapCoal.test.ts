@@ -6,19 +6,23 @@ import { sound } from './audio.ts';
 import { chairToy } from './direct/chairsToy.ts';
 import { COAL_AT, COAL_TOY, coalLayout, coalRow } from './direct/coalHarness.ts';
 import type { TapCoalPiece } from './pieces/tapCoalPiece.ts';
-import { tapCoalFaults } from './tapCoal.ts';
-import { handFor, WHO } from '../../tools/difficulty/fireHands.ts';
+import { newSpark, SPARK, stepSpark } from './littleSpark.ts';
+import { TAP, tapCoalFaults } from './tapCoal.ts';
+import { LEVEL_94, level94Layout, S94, STANDS_94 } from './direct/level94.ts';
+import { PHYS } from './physics.ts';
+import type { LampRoadPiece } from './pieces/lampRoadPiece.ts';
+import { handFor, WHO, won } from '../../tools/difficulty/fireHands.ts';
 
 const SETS = ['normal', 'easy'] as const;
 const on = (set: 'normal' | 'easy', ever = false) => { const r = chairToy(COAL_TOY, () => coalLayout(ever), set), C = (r.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'tapCoal') as unknown as TapCoalPiece; r.safe = false; return { r, C, c: () => C.runs[0] }; };
 const till = (o: ReturnType<typeof on>, ok: () => boolean, pad: () => object = () => ({}), most = 300) => { let n = 0; while (!ok() && n++ < most) o.r.frame(pad()); assert.ok(ok(), `not so after ${most} steps: ${o.c().phase}, he at ${Math.round(o.r.p.x)}`); };
 const count = (o: ReturnType<typeof on>, what: string) => o.C.log.filter((q) => q.what === what).length;
 
-test('three thumbs, late, a child\'s, one that never stops: each taps six home, the last stays in the lamp, no heart is lost, both settings', () => {
+test('three thumbs, late, a child\'s, one that never stops: six home, or fewer when one goes by over the bowl; the last stays in the lamp, no heart is lost, both settings', () => {
   for (const set of SETS) for (const who of WHO) {
     const o = on(set), hand = handFor(who), hp = o.r.p.hp; let n = 0;
     while (o.c().phase !== 'lit' && n++ < 30 * 40) o.r.frame(hand(o.r.e as never));
-    assert.equal(o.c().phase, 'lit', `${set} ${who}`); assert.equal(count(o, 'tap'), 6); assert.equal(o.r.p.hp, hp);
+    assert.equal(o.c().phase, 'lit', `${set} ${who}`); assert.ok(who === 'never' ? count(o, 'tap') <= 6 : count(o, 'tap') === 6, `${set} ${who}: ${count(o, 'tap')}`); assert.equal(o.r.p.hp, hp);
   }
 });
 test('it is heard and seen: every tap a thump, a note and sparks, every landing its dust and its sound, counted at the speaker', () => {
@@ -29,6 +33,38 @@ test('it is heard and seen: every tap a thump, a note and sparks, every landing 
   assert.ok(heard('playHitImpact') >= 6); assert.equal(heard('playRoadStep'), 7, 'six notes and the lamp\'s'); assert.ok(heard('playWhoosh') >= 6);
   assert.equal(heard('playPuzzle'), count(o, 'lands') + count(o, 'hot')); assert.ok(!said.some((q) => q.includes('no such')), said.join());
   assert.equal(o.C.sparks.made, count(o, 'tap') + count(o, 'lands') + count(o, 'hot') + 1);
+});
+/** he stands at x, the coal has settled at his arm's length; he taps it from the ground, or hops, and taps it in the air so many steps on. Did it go in, and what else */
+const thrown = (set: 'normal' | 'easy', x: number, hop: number | null) => {
+  const o = on(set); till(o, () => Math.abs(o.r.p.x - x) < 9 && Math.abs(o.r.p.vx) < 5, () => ({ right: o.r.p.x < x - 6, left: o.r.p.x > x + 6 })); till(o, () => o.c().phase === 'spot');
+  if (hop !== null) for (let i = 0; i < hop; i++) o.r.frame({ press: i === 0, jump: true }); o.r.frame({ punch: true, jump: hop !== null }); for (let i = 0; i < 12; i++) o.r.frame({});
+  return { taps: o.c().taps, goes: o.c().phase === 'lamp', rim: count(o, 'rim') > 0, o };
+};
+test('THE LAMP IS A REAL THROW: hopped at and hit in the air from the left of the lamp it goes in, on the very first tap; tapped from the ground it is too flat from everywhere, till the sixth, which goes in whatever he does; and where and how high he hits it counts: near under the lamp it knocks on the bowl, at the top of his hop from far off it flies over', () => {
+  const L = coalRow(COAL_AT.x, COAL_AT.floor).lamp!; let knocks = 0;
+  for (const set of SETS) {
+    let good = 0, all = 0; for (let x = COAL_AT.x - 200; x <= COAL_AT.x + 180; x += 40) for (const hop of [1, 3, 5, 8, 10]) { const q = thrown(set, x, hop); if (q.taps !== 1) continue; all++; if (q.goes) good++; if (q.rim) knocks++; }
+    assert.ok(all >= 40 && good / all > 0.45 && good / all < 0.8, `${set}: ${good} of ${all} hits out of a hop went in`);
+    for (let x = COAL_AT.x - 120; x <= COAL_AT.x + 90; x += 30) { const q = thrown(set, x, null); assert.equal(q.taps, 1, `${set} at ${x}`); assert.ok(!q.goes, `${set}: a settled one tapped from the ground at ${x} went in`); }
+    assert.ok(thrown(set, COAL_AT.x - 40, 4).goes, `${set}: the first tap, well hit`); assert.ok(thrown(set, L.x + 10, 4).rim, `${set}: from right under the lamp it knocks`); { const over = thrown(set, COAL_AT.x - 120, 8); assert.ok(over.taps === 1 && !over.goes && !over.rim, `${set}: over it`); }
+    const o = on(set); till(o, () => o.r.p.x > COAL_AT.x - 60, () => ({ right: true })); for (let n = 1; n <= 6; n++) { till(o, () => o.c().phase === 'spot', () => ({}), 400); if (Math.abs(o.c().x - o.r.p.x) > 70) till(o, () => Math.abs(o.c().x - o.r.p.x) < 66, () => ({ right: o.c().x > o.r.p.x, left: o.c().x < o.r.p.x })); o.r.frame({ punch: true }); till(o, () => o.c().taps === n, undefined, 20); assert.equal(o.c().phase === 'lamp', n === 6, `${set}: tap ${n}`); }
+  }
+  assert.ok(knocks >= 6); assert.ok(TAP.rim < TAP.bowl[0]);
+});
+test('one that goes by a little too low knocks on the bowl, and is heard', () => {
+  let n = 0; for (const set of SETS) for (let x = COAL_AT.x - 60; x <= COAL_AT.x + 110; x += 10) for (const hop of [2, 4, 6]) { const q = thrown(set, x, hop); if (!q.rim) continue; n++; assert.ok(!q.goes && q.o.C.heard.includes('rim')); } assert.ok(n > 0, 'none knocked');
+});
+test('THE LITTLE COAL COMES WITH HIM: out of the bowl when the lamp burns, after him, waiting where he waits, never left behind however he runs, and at last it lies on the mat; nothing he does hurts it', () => {
+  for (const how of ['runs', 'stops', 'turns back'] as const) {
+    const q = newSpark(1000, 750), mat = 2000, floor = 1000, dt = 1 / 30; let him = 1000, most = 0, rest = 0; const said: string[] = [];
+    for (let i = 0; i < 900 && q.phase !== 'lies'; i++) { const t = i * dt, go = how === 'runs' ? 1 : how === 'stops' ? (t % 4 < 2 ? 1 : 0) : t < 3 ? 1 : t < 5 ? -1 : 1; him = Math.min(mat + 120, him + go * PHYS.maxRun * dt); const ev = stepSpark(q, dt, him, floor, mat); if (ev) said.push(ev); if (q.phase === 'with' && i > 60) { most = Math.max(most, Math.abs(q.x - him)); if (!go && t % 4 > 3 && Math.abs(q.x - him) < SPARK.behind + 20) rest++; } assert.ok(q.y <= floor - SPARK.r + 0.01); }
+    assert.equal(q.phase, 'lies', how); assert.equal(q.x, mat); assert.deepEqual([said[0], said.at(-1)], ['out', 'lies']); assert.ok(most < 330, `${how}: ${Math.round(most)} px behind him`); if (how === 'stops') assert.ok(rest > 20);
+  }
+  // (and in 9-4: it lies on the mat before he is at the door)
+  for (const set of SETS) for (const who of WHO) {
+    const r = chairToy(LEVEL_94, level94Layout, set), P = (k: string) => (r.e.pieces as Array<{ kind: string }>).find((q) => q.kind === k), R = P('lampRoad') as unknown as LampRoadPiece, C = P('tapCoal') as unknown as TapCoalPiece; r.safe = false; R.runs.forEach((q, i) => { if (i < 6) { q.done = true; q.lit.fill(0); } }); r.stand(STANDS_94[6].x0 - 40, S94.floor);
+    const hand = handFor(who); let n = 0; while (!won(r.e as never) && n++ < 1500) r.frame(hand(r.e as never)); assert.ok(won(r.e as never), `${set} ${who}`); assert.equal(C.little.get(0)!.phase, 'lies', `${set} ${who}`); assert.ok(C.heard.includes('out') && C.heard.includes('lies'));
+  }
 });
 test('how he meets it is how it comes back: settled it goes low; out of a jump it is a lob, and comes again higher', () => {
   const tall = (jump: boolean) => {

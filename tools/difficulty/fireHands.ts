@@ -53,8 +53,12 @@ export function roadPad(e: Game, who: Who, s: Mind): FirePad {
     const high = n.s.lamps.some((l, k) => n.r.lit[k] < 0 && l.wick > 100), stone = high && n.r.under ? e.platforms.find((q) => q.y < n.s.floor && q.y > n.s.floor - 100 && q.x > n.s.x0 - 10 && q.x + q.width < n.s.edge + 10) : undefined;
     if (stone && !(p.grounded && p.y < n.s.floor - 20)) return towards(e, s, stone.x + stone.width / 2);
     if (stone) return {};
-    // (quiet: a child hops as the light does; late waits and one comes; never hops all the time)
-    if (n.s.quiet && who !== 'late' && !R!.fires.list.length && !n.r.queue.length && p.grounded && t - s.hopped > 0.75 && t - n.r.since > 1.2) { s.hopped = t; s.way = 0; return { press: true, jump: true }; }
+    // (where they do what he did: a child hops, ducks, hops, to see it do it; late does nothing, and they come; never hops all the time)
+    if (n.s.copies && who !== 'late' && !R!.fires.list.length && !n.r.queue.length && p.grounded && t - s.hopped > 0.75 && t - n.r.since > 0.8 && n.r.acts.length < n.r.lit.filter((a) => a < 0).length) {
+      s.hopped = t; s.way = 0;
+      if (who === 'child' && n.r.acts.length % 3 === 1) { s.down = t + 0.3; return { down: true }; }
+      return { press: true, jump: true };
+    }
     if (who !== 'never' && p.x > n.s.x0 + 130) return {};
   }
   return onward(e, s, who);
