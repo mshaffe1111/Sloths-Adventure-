@@ -69,13 +69,13 @@ Model hands, Normal, 12 goes each, all home. Ordinary (0.3 s): 106 to 115 s to t
 - `level-upright.jpg`, `level-sideways.jpg` (in the fourth picture sideways the crown still hangs too high), `level-bed.jpg`: the lights going to bed as it is now, whole both ways up, from two more plays.
 
 ### After W8-PITCH-2 played it cold, gate to door in 7:08 (8:47 PM)
-- **Put back with the old thumb still down, nothing burns:** no light nods off, no dark comes. After 1 s a thumb picture shows it wants a new push. Real engine, held 20 s after a fall, after a fall and after the dark, going out and going home: one loss, no second (`src/game/homeFlowersPiece.test.ts`). The same after the dark as after a fall (the lead, 8:50 PM): a loss means "lift and push again", everywhere.
+- **Put back with the old thumb still down, nothing burns:** no light nods off, no dark comes. After 1 s Dot is beside him and says it: "Lift your thumb. Then push again." No hand, no ring, no arrow (Matt, 10-26 and 10-29); `level-dot.jpg`. In the finished level the house's own Dot has to say it (`PieceHost.say`). Real engine, held 20 s after a fall, after a fall and after the dark, going out and going home: one loss, no second (`src/game/homeFlowersPiece.test.ts`). The same after the dark as after a fall (the lead, 8:50 PM): a loss means "lift and push again", everywhere.
 - **No dark shuts on him under a flower that shines,** the blue one or any other.
 - **The dead end says "home now".** Flicker flies past him and waits on the trunk; the trunk itself turns him round, whether he took its flower or not; his lights strain out of the jar towards home, the gate glows from behind the wood, and Flicker goes before him. A flower no longer throws home whoever is walking outwards.
 - **Three losses at one place, then help:** from then on the light there lasts half a second longer each time, up to double.
 - **The blue flower** glows by itself, one of his lights flies ahead to it from 520 px, the picture opens for it, and no light nods off till he is past.
 - **A flower he has taken** hangs low, shut and grey.
-- Four plays by real touches, before the thumb picture, the help after three and the glow of the gate were in: all home, 0 or 1 tries lost. One more on the finished code (upright, 0.3 s): home, none lost, 114 s. Stills set up by a script: `level-finds.jpg`.
+- Four plays by real touches, before Dot's words, the help after three and the glow of the gate were in: all home, 0 or 1 tries lost. One more on the finished code (upright, 0.3 s): home, none lost, 114 s. Stills set up by a script: `level-finds.jpg`.
 
 ### W8-PITCH-2's second round: YES for Matt's phone, on `3a2fd39d9`; and what they found (9:12 PM)
 - **The last picture went empty** upright: straight from the door to the crown, over the road. It follows the road's own height now and climbs at the tree's foot. Test: at no moment, upright or sideways, is there neither a flower nor a floor in it. `level-back.jpg` (a script set him at the door).

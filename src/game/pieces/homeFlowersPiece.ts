@@ -4,6 +4,7 @@
  */
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import { sound } from '../audio.ts';
+import { drawDotFrame, flyFrame, warmDot } from '../dotSprite.ts';
 import { FreshThumb } from '../freshThumb.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
 import { aheadOf, backTo, bedOf, bends, coldBy, bowOf, dirOf, flight, type Flower, headOf, HOME, leanOf, type HomeEvent, type HomeRow, type HomeRun, liftAt, lose, newHome, nextLight, roadBack, type Place, stepHome, touches } from '../homeFlowers.ts';
@@ -21,6 +22,8 @@ const TUNE = [0, 2, 4, 7, 9, 12, 14, 16, 19, 16, 14, 12, 9, 7, 4, 2] as const;
 const SEEDS = { every: 52, ahead: 3, step: 170, glows: 2 } as const;
 /** sat still so long he sees the wood; so long the picture goes ahead and back, and at the end of a whole level back along the road (s) */
 const LOOK = { after: 0.5, go: 5.5, back: 1.8, home: 9.5 } as const;
+/** Dot's words when the old thumb is still down after a loss */
+const LIFT = 'Lift your thumb. Then push again.';
 /** the gate: at the end it opens, and the first moth goes by (s) */
 const GATE = { opens: 0.9, moth: 2.4 } as const;
 /** so long a flower he took tries to lift its head (s) */
@@ -92,7 +95,7 @@ export class HomeFlowersPiece implements StagePiece {
   private cover: HTMLCanvasElement | null = null;
   /** the light that comes down out of its bed to a flower he took: where to, and since when (s) */
   private down: { x: number; y: number; t: number; from?: { x: number; y: number } } | null = null;
-  constructor(private readonly stage: GeneratedStage, host: PieceHost) { this.rows = stage.homeFlowers!; this.runs = this.rows.map((r) => newHome(r)); this.easy = host.easy; this.fresh = new FreshThumb(host); }
+  constructor(private readonly stage: GeneratedStage, host: PieceHost) { this.rows = stage.homeFlowers!; this.runs = this.rows.map((r) => newHome(r)); this.easy = host.easy; this.fresh = new FreshThumb(host); warmDot(); }
   get row(): HomeRow { return this.rows[this.at]; }
   get run(): HomeRun { return this.runs[this.at]; }
 
@@ -372,16 +375,18 @@ export class HomeFlowersPiece implements StagePiece {
     const jar = s.awake > 0 ? 100 + 32 * (s.awake - Math.min(1, s.nod / 0.7) * 0.4) + this.flash * 40 : 0;
     return Math.max(jar, 56 + 120 * s.breath) * (1 - shut * 0.8);
   }
-  /** THE THUMB PICTURE, after a second of it: a thumb that lifts off the glass, and comes down anew and pushes the way he goes. Low in the picture, where his own is */
-  private thumb(ctx: G, host: PieceHost) {
+  /** AFTER A SECOND OF IT DOT IS BESIDE HIM and says it: herself and her words, no hand, no ring, no arrow (Matt, 10-26 and 10-29). She is gone the moment a fresh thumb comes. (In the finished level the
+   *  house's own Dot says it, PieceHost.say) */
+  private dotSays(ctx: G, host: PieceHost) {
     if (this.waits < 1) return;
-    const v = host.view, s = this.run, way = dirOf(this.row) * (s.phase === 'home' ? -1 : 1), u = ((this.waits - 1) % 1.7) / 1.7, up = u < 0.35 ? Math.sin((u / 0.35) * (Math.PI / 2)) : u < 0.5 ? 1 - (u - 0.35) / 0.15 : 0, on = up < 0.15, go = u < 0.5 ? 0 : Math.min(1, (u - 0.5) / 0.3), k = v.w / 390 > 1.6 ? 1.25 : 1;
-    const x = v.x + v.w / 2 + way * 46 * k * go, y = v.y + v.h * 0.74;
-    ctx.save(); ctx.globalAlpha = Math.min(1, (this.waits - 1) * 3); ctx.translate(x, y);
-    ctx.strokeStyle = on ? '#ffe9a8' : 'rgba(255, 233, 168, 0.45)'; ctx.lineWidth = on ? 5 : 3; ctx.beginPath(); ctx.arc(0, 0, (on ? 34 : 26) * k, 0, TAU); ctx.stroke();
-    ctx.translate(10 * k * up, -44 * k * up); ctx.scale(k * (1 + up * 0.14), k * (1 + up * 0.14)); ctx.rotate(-0.25);
-    ctx.fillStyle = '#e9e6dc'; ctx.strokeStyle = '#26262b'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-17, 78); ctx.lineTo(-17, 2); ctx.arc(0, 2, 17, Math.PI, 0); ctx.lineTo(17, 78); ctx.closePath(); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = '#fffbe8'; ctx.beginPath(); ctx.ellipse(0, 3, 10, 12, 0, 0, TAU); ctx.fill(); ctx.restore();
+    const v = host.view, p = host.player, wide = v.w > v.h, u = Math.min(1, (this.waits - 1) / 0.45), e = u * u * (3 - 2 * u), side = p.x < v.x + v.w / 2 ? 1 : -1, size = wide ? 23 : 16;
+    const x = p.x + side * (62 + 90 * (1 - e)), y = p.y - 82 - 70 * (1 - e) + Math.sin(host.t * 3) * 4;
+    ctx.save(); ctx.globalAlpha = Math.min(1, u * 2);
+    if (!drawDotFrame(ctx, flyFrame(host.t), x, y, 0.6, -side as 1 | -1)) { ctx.fillStyle = '#10b981'; ctx.beginPath(); ctx.arc(x, y, 11, 0, TAU); ctx.fill(); }
+    ctx.globalAlpha = Math.max(0, Math.min(1, (this.waits - 1.35) * 5));
+    ctx.font = `600 ${size}px 'Outfit', sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    const w = ctx.measureText(LIFT).width + size * 1.8, h = size * 2.3, cx = Math.max(v.x + w / 2 + 12, Math.min(v.x + v.w - w / 2 - 12, p.x)), cy = Math.max(v.y + h / 2 + 12, p.y - 172);
+    ctx.fillStyle = '#fffbe8'; ctx.beginPath(); ctx.roundRect(cx - w / 2, cy - h / 2, w, h, size * 0.7); ctx.fill(); ctx.fillStyle = '#26262b'; ctx.fillText(LIFT, cx, cy + 1); ctx.restore();
   }
   private drawDark(ctx: G, host: PieceHost) {
     const v = host.view, p = host.player, r = this.row, s = this.run, W = Math.ceil(v.w) + 4, H = Math.ceil(v.h) + 4, x0 = v.x - 2, y0 = v.y - 2;
@@ -489,7 +494,7 @@ export class HomeFlowersPiece implements StagePiece {
         q.addColorStop(0, `rgba(255, 216, 115, ${0.75 * k})`); q.addColorStop(1, 'rgba(255, 216, 115, 0)'); ctx.fillStyle = q; ctx.fillRect(ex - 90, ey - 90, 180, 180);
       }
     }
-    this.thumb(ctx, host);
+    this.dotSays(ctx, host);
   }
 }
 export const HOME_FLOWERS_PIECE: PieceKind = { id: 'homeFlowers', start: (stage, host) => (stage.homeFlowers?.length ? new HomeFlowersPiece(stage, host) : null) };
