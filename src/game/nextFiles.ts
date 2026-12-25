@@ -30,21 +30,31 @@ const music = (f: string) => /\.(webm|mp3)$/.test(f);
 const idle = (f: string) => /^(idle-yawn|belly-scratch|look-around|wave|cheer)-/.test(f);
 /** three of his clips, 1 MB: the level opens without them, and they come in this order (heroClips: SOON_CLIPS) */
 const soonAt = (f: string) => ['move-mega-', 'push-', 'hurt-'].findIndex((n) => f.startsWith(n)), soon = (f: string) => soonAt(f) >= 0;
-/** of the pieces he stands on, the level's own before what many levels share (4-9's tower stood behind the falls and the props of all World 4): from 0, no other level opens with it, up to nearly 1 */
-const shares = new WeakMap<Lists, number[]>();
-function sharedBy(L: Lists): number[] {
-  const had = shares.get(L);
+/** a file so small (KB) costs its asking, not the line */
+const SMALL = 40;
+/** the files' part in the order within one worth, for a level of `world`. Of what he stands on: the level's own pieces (4-9's tower stood behind the falls and the props of all World 4); the small ones; the big sheets of his world
+ *  (most levels that open with it are in it); then those of others, by how many levels share one times its size (3-4's glowworms and its rope stood behind 1 MB of another world's rivers: no worm, and a bare line). 0 to nearly 1 */
+interface Use { n: number; world: string | null }
+const uses = new WeakMap<Lists, Use[]>();
+function usesOf(L: Lists): Use[] {
+  const had = uses.get(L);
   if (had) return had;
-  const all = Object.values(L.levels), n = L.files.map(() => 0);
-  for (const g of all) for (const i of new Set([...(g[0] ?? []), ...(g[1] ?? [])])) n[i]++;
-  const out = n.map((k, i) => (L.rank?.[i] === 1 ? Math.max(0, k - 1) / (all.length + 1) : 0));
-  shares.set(L, out);
+  const by: Array<Map<string, number>> = L.files.map(() => new Map());
+  for (const [id, g] of Object.entries(L.levels)) for (const i of new Set([...(g[0] ?? []), ...(g[1] ?? [])])) { const w = id.split('-')[0]; by[i].set(w, (by[i].get(w) ?? 0) + 1); }
+  const out = by.map((m) => { const n = [...m.values()].reduce((a, b) => a + b, 0), top = [...m].sort((a, b) => b[1] - a[1])[0]; return { n, world: top && top[1] * 2 > n ? top[0] : null }; });
+  uses.set(L, out);
   return out;
+}
+function placeOf(L: Lists, i: number, world: string): number {
+  if (L.rank?.[i] !== 1) return 0;
+  const u = usesOf(L)[i], kb = L.kb?.[i] ?? 99;
+  if (u.n <= 2) return Math.max(0, u.n - 1) * 0.1;
+  return kb <= SMALL ? 0.2 : (u.world === world ? 0.3 : 0.6) + 0.29 * Math.min(1, (u.n * kb) / 40000);
 }
 /** a level's files in the order they are wanted: what it opens with on this setting, the floor first and the far strips last (fileRank.ts); three of his clips and its music; what it asks for later; what he does when nothing happens */
 export function inOrder(L: Lists, id: string, set: 'normal' | 'easy' = difficulty()): string[][] {
   const g = (L.levels[id] ?? []).map((q) => q.map((i) => L.files[i]).filter(Boolean)), open = g[set === 'easy' ? 1 : 0] ?? [], other = [...(g[2] ?? []), ...(g[set === 'easy' ? 0 : 1] ?? [])].filter((f, i, all) => !open.includes(f) && all.indexOf(f) === i);
-  const rank = new Map(L.files.map((f, i) => [f, (L.rank?.[i] ?? 0) + sharedBy(L)[i]])), first = open.filter((f) => !music(f) && !idle(f) && !soon(f)), all = [...open, ...other];
+  const rank = new Map(L.files.map((f, i) => [f, (L.rank?.[i] ?? 0) + placeOf(L, i, id.split('-')[0])])), first = open.filter((f) => !music(f) && !idle(f) && !soon(f)), all = [...open, ...other];
   return [first.map((f, i) => [f, i] as const).sort(([f, i], [q, k]) => rank.get(f)! - rank.get(q)! || i - k).map(([f]) => f), [...all.filter(soon).sort((f, q) => soonAt(f) - soonAt(q)), ...all.filter(music)], other.filter((f) => !music(f) && !idle(f) && !soon(f)), all.filter(idle)];
 }
 
@@ -126,13 +136,13 @@ export async function openFirst(id: string, ms: number, live: () => boolean): Pr
   const list = L?.levels[id] ? inOrder(L, id)[0] : [], mine = leaveLine(new Set(list));
   if (L?.kb && list.length) { const at = new Map(L.files.map((f, i) => [f, L.kb![i] ?? 0])); opens = list.map((f) => [f, at.get(f) ?? 0]); }
   // (what the screen before it still wants of the scenery steps back)
-  const worth = new Map(L?.files.map((f, i) => [f, L.rank?.[i] ?? 0])), name = (u: string) => u.slice(u.lastIndexOf('/') + 1);
+  const worth = new Map(L?.files.map((f, i) => [f, L.rank?.[i] ?? 0])), sizes = new Map(L?.files.map((f, i) => [f, L.kb?.[i] ?? 0])), name = (u: string) => u.slice(u.lastIndexOf('/') + 1);
   if (list.length) putOff((u) => (worth.get(name(u)) ?? 0) >= SCENERY);
   heard = Date.now();
   const on = () => live() && mine === turn && Date.now() < until && Date.now() - heard < DEAD, todo = list.filter((f) => !asked.has(f) || going.has(f));
   await Promise.race([
-    // (two at a time while it is the floor: a big piece that shares the line with three others comes at the last moment, 4-9's wall did)
-    Promise.all(Array.from({ length: MANY }, async (_, k) => { while (todo.length && on()) if (k > 1 && (worth.get(todo[0]) ?? 0) < FLOOR) await sleep(100); else await one(todo.shift()!); })),
+    // (two big ones at a time while it is the floor: a big piece that shares the line with three others comes at the last moment, 4-9's wall did)
+    Promise.all(Array.from({ length: MANY }, async (_, k) => { while (todo.length && on()) if (k > 1 && (worth.get(todo[0]) ?? 0) < FLOOR && (sizes.get(todo[0]) ?? 99) > SMALL) await sleep(100); else await one(todo.shift()!); })),
     (async () => { while (on()) await sleep(100); })(),
   ]);
   // (some of it is still on its way: a browser lets only so many pictures be asked for at once, and one that is HERE waits its turn behind those that are not: 4-9's walls did. So what he stands on and what hurts is opened now, before
