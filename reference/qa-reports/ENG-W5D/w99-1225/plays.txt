@@ -14,3 +14,7 @@ upright normal greedy 1: AT THE DOOR 23.9 s, {"taken":4,"put":0,"thrown":1,"fits
   1.7 takes0, 2.3 takes1, 2.8 throws0, 3.4 lands0, 4.1 takes0, 5.4 fits1, 6.3 fits0, 6.4 opens1, 7.5 takes2, 11.9 fits2, 19.1 out0, 19.2 shuts1, 22.9 fits0, 23.0 opens0
 sideways normal greedy 1: AT THE DOOR 26.5 s, {"taken":4,"put":0,"thrown":1,"fits":4,"out":1,"lost":0}; view 1356 by 626
   1.7 takes0, 2.3 takes1, 2.9 throws0, 3.4 lands0, 4.1 takes0, 5.4 fits1, 6.4 fits0, 6.4 opens1, 7.6 takes2, 12.0 fits2, 21.7 out0, 21.7 shuts1, 25.5 fits0, 25.6 opens0
+upright normal greedy 1: AT THE DOOR 23.3 s, {"taken":4,"put":0,"thrown":1,"fits":4,"out":1,"lost":0}; view 555 by 1200
+  1.7 takes0, 2.3 takes1, 2.8 throws0, 3.4 lands0, 4.1 takes0, 5.4 fits1, 6.4 fits0, 6.4 opens1, 7.5 takes2, 12.0 fits2, 18.4 out0, 18.5 shuts1, 22.3 fits0, 22.3 opens0
+sideways normal greedy 1: AT THE DOOR 30.2 s, {"taken":4,"put":0,"thrown":1,"fits":4,"out":1,"lost":0}; view 1356 by 626
+  1.7 takes0, 2.2 takes1, 2.7 throws0, 3.3 lands0, 4.8 takes0, 6.1 fits1, 7.1 fits0, 7.1 opens1, 8.3 takes2, 12.8 fits2, 25.4 out0, 25.4 shuts1, 29.3 fits0, 29.3 opens0
