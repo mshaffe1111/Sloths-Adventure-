@@ -13,7 +13,7 @@ My script's hand that knows the level takes about 1:03 with the sleeper and 1:20
 | **2. Come!** | One little one, two calls | 0:16 | as it is |
 | **3. She calls too** | The step, her "...next branch...", the moth that comes up and looks silly; through the empty log | 0:07 | as it is |
 | **4. The far branch** | Three now. Too far for his voice, not for hers | 0:05 | as it is |
-| **5. The quiet place** | A hollow tree, no moth in it. The three sit down in a row beside him, on his own side, without a call: the only place where they do. **Thumb off, and they lean on him one after another, and Dot says something true** (see words). He may walk straight through | 0:12 | new |
+| **5. The quiet place** | A hollow tree, no moth in it. **In gray: `?fixture=woodfull`.** As he comes in, the three come after him by themselves and sit down in a row: the only place where they do. **Thumb off, and they lean on him one after another, and Dot says something true** (see words). He may walk straight through | 0:12 | new |
 | **6. The pillow** | The littlest curls up. He calls from where the other two run over her | 0:11 | as it is |
 | **7. Two moths, one pillow** | Two come out and one does not | 0:16 | as it is |
 | **8. He is the road, he is the pillow** | The last stretch, below | 0:25 | 7 s as it is, the rest new |
@@ -22,7 +22,7 @@ My script's hand that knows the level takes about 1:03 with the sleeper and 1:20
 Sum: 2:00. **If it must be shorter:** cut the quiet place's words, not the place; then the second hop of part 1.
 
 ## The last stretch: what it asks that no other level asks
-**In gray since 12-24, 7:50 PM: `?fixture=woodlast`** (not on Matt's page before he has played the first). What came out: a thumb holds 9 to 10.5 s; three calls (come over me, back over her, and all); with one thumb alone, never calling, 20 s, and all three are over too; the whole wood with it 1:19 to 1:24 for a hand that knows it. Played by hand once on Easy, upright: the moment she lies down on him and his eyes close is the best in the toy; what was missing was a sign that he may let go, so his eyes open by themselves when all three are over.
+**In gray since 12-24, 7:50 PM: `?fixture=woodlast`**, on Matt's page since 8:22 PM. What came out: a thumb holds 9 to 10.5 s; three calls (come over me, back over her, and all); with one thumb alone, never calling, 16 s, and all three are over too (one says "...hm?" at once, after 2.5 s they set out); the whole wood with it 1:19 to 1:24 for a hand that knows it. Played by hand once on Easy, upright: the moment she lies down on him and his eyes close is the best in the toy; what was missing was a sign that he may let go, so his eyes open by themselves when all three are over.
 
 All of World 8 has taught one thing: let go. Out of the bloom (8-2), out of the monkeys' hands (8-3), at the top of the swoop (8-6), both thumbs at the very end (8-8). **Here he must hold on, while everything asks him to let go.** Today that is one thumb for about four seconds, and it is the best place in the toy (the lead, W8-PITCH-2). To make it a finale, one more turn and no new piece:
 
@@ -39,8 +39,10 @@ Cost of letting go: they are back on their side, he climbs out, as today. After 
 - **One rhythm of hand proves nothing.** My script said "fine" eight times, and the lead lost two in his first play. Since then every place is played with a dozen rhythms (`JITTER=<n>`).
 
 ## The find (ruled: yes, and only up on the bough; if he shuts a way or slows the others, he goes)
-**Somebody else answers.** Between the far branch and the pillow, when Dot calls loudly up on the high bough, one more "...hm?" comes from above, out of the picture, very low and very slow. Call again from up there, louder than his own voice can (a second hop, so she does it), and he comes: **the old beetle from 8-2, the one with the mountain in his dream.** He is slower than the littlest, no moth wants him, and he goes home with the others: four pairs of eyes in the doorway. It is for the child who has understood that her voice is a thing he can use.
-**To prove:** that he is no burden on the way, and no way is shut without him.
+**In gray since 12-24, 8:30 PM: `?fixture=woodfull`.** Somebody else answers. When Dot calls loudly up on the far branch, one more "...hm...?" comes from above, out of the picture, very low and very slow. Every child hears it, because she always calls there once. Who climbs up again and hops a second time, so that she calls once more, hears "...coming...": **the old beetle from 8-2, the one with the mountain in his dream.** He climbs down his trunk behind them and goes home by himself, slowly, over the holes on his wings. His own voice never reaches the beetle. It is for the child who has understood that her voice is a thing he can use.
+**Proved (test):** he wakes nobody (he steps over the sleeper), no moth cares, no way waits for him and the big door does not either. In my script's plays he was home two to five seconds before the three, so when they reach their mother's doorway he lies in it already, asleep.
+Pictures: `reference/qa-reports/ENG-W89/find-and-quiet.webp`. The whole wood by touch with everything in it: 91 to 108 s for a hand that knows it.
+
 
 ## Flags, Dot, words
 - **Five flags, as in the toy:** before each new thing, never more than about 1,000 px apart. No heart is ever lost here; what is lost is a little one, back to its leaf.
