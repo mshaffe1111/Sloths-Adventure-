@@ -28,7 +28,7 @@ const lastMoth = (a: number, b: number, F: number): MothRow => { const y = F - M
 
 /** BRING HER ALONG (idea 1, a trial of its own; pieces/alongPiece.ts): she hovers over the first bank; a gap to walk over; a low log; a gap that nobody gets over without her: `gap` wide, `up` higher */
 export const ALONG_WAY = { edge: 860, she: 520, first: 200, bank: 900, log: [420, 520, 44], gap: 440, up: 150, end: 620, /** two petals (from the edge before them; over that floor), higher than his own two hops: over the first gap any push off her throws him to it; over the last one the push that brings him over, a little early */ petals: { first: [195, 335], last: [365, 315] } } as const;
-export type MothPart = 'whole' | 'first' | 'stairs' | 'last' | 'along' | 'light' | 'throw' | 'way';
+export type MothPart = 'whole' | 'first' | 'stairs' | 'last' | 'along' | 'light' | 'throw' | 'way' | 'quiet';
 /** MOTHS GO TO LIGHT (pieces/mothLightPiece.ts): each gap has its lamps: how far on from the edge, how high over the floor, how far round; the ledge past it: how far from the edge, how much higher. The second has a
  *  petal: a little early he has it; over the third hang two, and she goes round the last one the other way */
 export const LIGHT_WAY = { edge: 760, waits: [-40, 128], bank: 560, gaps: [
@@ -71,31 +71,47 @@ function alongLayout(): DirectLayout {
 }
 /** THE WAY IN (pieces/mothMeetPiece.ts): a dark wood; three great roots, each a hop higher than the last (from, how high over its floor), solid, so that nobody walks on under them into the dark; the trunk at `out`, up to the roof itself: nowhere in its leaves can he stand (DIRECT-55); up through its leaves; on its roof she sits on her flower, so far before a bank that is
  *  too high for his own two hops */
-export const WAY_IN = { roots: [[560, 92], [790, 184], [1010, 276]], roof: 412, out: 1230, she: 470, /** so near that who runs on to the bank stands under her */ before: 62, bank: 236, end: 620 } as const;
+export const WAY_IN = { roots: [[560, 92], [790, 184], [1010, 276]], /** the last step like the others: one hop (DIRECT-55) */ roof: 368, out: 1230, she: 470, /** so near that who runs on to the bank stands under her */ before: 62, bank: 236, end: 620 } as const;
 function wayRun(F: number, H: number): { beats: Beat[]; row: MothRow; x: number; F: number } {
   const W = WAY_IN, roof = F - W.roof, top = roof - W.bank, sx = W.out + W.she, wall = sx + W.before;
-  return { x: wall, F: top, row: { x: sx, y: roof - 120, x1: wall, buds: [], meets: { x0: -200, x1: wall, floor: F, roof, top, light: { x: W.roots[2][0] + 120, y: F - W.roots[2][1] }, goes: { x: wall + 520, y: top - 210 } } },
+  return { x: wall, F: top, row: { x: sx, y: roof - 120, x1: wall, buds: [], meets: { gleam: 330, x0: -200, x1: wall, floor: F, roof, top, light: { x: W.roots[2][0] + 110, y: F - W.roots[2][1], half: 110 }, goes: { x: wall + 520, y: top - 210 } } },
     beats: [{ name: 'the wood', x0: 0, x1: wall, floors: [down(0, W.roots[0][0], F, H), ...W.roots.map(([x0, up], k) => down(x0, W.roots[k + 1]?.[0] ?? W.out, F - up, H)), down(W.out, wall, roof, H), { x0: 0, x1: wall, y: roof, style: 'moss_stone', thin: 40 }], flags: [] }] }; // (nothing can be lost in here)
 }
 function wayLayout(): DirectLayout {
   const F = 1700, H = F + 400, R = wayRun(F, H), width = R.x + WAY_IN.end;
   return { width, height: H, spawn: { x: 200, floor: F }, exit: { x: width - 90, floor: R.F }, gray: 'night', shrineQuiet: true, fall: 'heart', moths: [R.row], beats: [...R.beats, { name: 'on the bank', x0: R.x, x1: width, floors: [down(R.x, width, R.F, H)], flags: [{ x: R.x + 200, floor: R.F }] }] };
 }
+/** THE QUIET PLACE (pieces/mothQuietPiece.ts): so wide; the old trunk, she, and the great bough with ferns on it, where no hop reaches (from its near end; how high); World 8's keepsake lies in them (finds.ts: "Crouch beside a fern") */
+export const QUIET_PLACE = { /** the hunters' net, tied shut with a bow: the first thing he comes to, and well apart from the keepsake */ net: 130, wide: 1330, trunk: 480, she: 1190, bough: [440, 710, 420], ferns: 600 } as const;
+/** in the whole toy: so far on from the cliff's edge, where she has set him down */
+const QUIET_AT = 200;
+const quietRow = (x: number, F: number): MothRow => { const P = QUIET_PLACE; return { x: x + P.she, y: F - 36, x1: x + P.wide - 60, buds: [], quiet: { x0: x + 60, x1: x + P.wide, floor: F, net: x + P.net, trunk: x + P.trunk, bough: { x0: x + P.bough[0], x1: x + P.bough[1], y: F - P.bough[2] }, ferns: x + P.ferns, top: F - P.bough[2] - 120 - 80 } }; };
+const quietBough = (x: number, F: number): Floor => { const P = QUIET_PLACE; return { x0: x + P.bough[0], x1: x + P.bough[1], y: F - P.bough[2], style: 'branch', thin: 30 }; };
+const quietFind = (x: number, F: number) => ({ id: 'w8_keepsake', x: x + QUIET_PLACE.ferns, floor: F - QUIET_PLACE.bough[2] });
+function quietLayout(): DirectLayout {
+  const F = 1300, H = F + 500, at = 160, width = at + QUIET_PLACE.wide + 420;
+  return { width, height: H, spawn: { x: 200, floor: F }, exit: { x: width - 90, floor: F }, gray: 'night', shrineQuiet: true, fall: 'heart', moths: [quietRow(at, F)], beats: [{ name: 'the quiet place', x0: 0, x1: width, floors: [down(0, width, F, H), quietBough(at, F)], finds: [quietFind(at, F)], flags: [{ x: 110, floor: F }] }] };
+}
 export function mothLayout(part: MothPart, _s: Setting): DirectLayout {
   if (part === 'way') return wayLayout();
+  if (part === 'quiet') return quietLayout();
   if (part === 'along') return alongLayout();
   if (part === 'light') return lightLayout();
   if (part === 'throw') return lightLayout(THROW_WAY);
-  const F0 = part === 'whole' ? 3300 : part === 'last' ? 2000 : 1700, H = F0 + 560, beats: Beat[] = [], moths: MothRow[] = [];
-  let x: number = MOTH_ROW.edge, F = F0;
+  // (the whole begins in the wood, so much lower)
+  const W0 = WAY_IN.roof + WAY_IN.bank, F0 = part === 'whole' ? 3300 : part === 'last' ? 2000 : 1700, H = F0 + (part === 'whole' ? W0 : 0) + 560, beats: Beat[] = [], moths: MothRow[] = [], way = part === 'whole' ? wayRun(F0 + W0, H) : null, from = way ? way.x : 0;
+  if (way) { beats.push(...way.beats); moths.push(way.row); }
+  let x: number = from + (way ? MOTH_ROW.edge - 120 : MOTH_ROW.edge), F = F0;
   const beat = (name: string, x0: number, x1: number, y: number, flag: number) => beats.push({ name, x0, x1, floors: [down(x0, x1, y, H)], flags: [{ x: flag, floor: y }] });
-  beat('the bank', 0, x, F, 330);
+  beat('the bank', from, x, F, from + 330);
   /** a gap, and the bank past it */
   const gap = (name: string, wide: number, up: number, moth: (a: number, b: number, F: number) => MothRow, bank: number = MOTH_ROW.bank) => { const a = x, b = a + wide; moths.push(moth(a, b, F)); F -= up; x = b + bank; beats[beats.length - 1].x1 = b; beat(name, b, x, F, b + (moths[moths.length - 1].parts || moths[moths.length - 1].lift ? 300 : 150)); };
   if (part === 'whole' || part === 'first') gap('over the first gap', FIRST_GAP.gap, FIRST_GAP.up, firstMoth, part === 'whole' ? ALONG_WAY.edge - 160 : MOTH_ROW.bank);
   // (and there he brings her along: one moth all through, pieces/oneMothPiece.ts)
   if (part === 'whole') { const R = alongRun(x, F, H, MOTH_ROW.bank); beats[beats.length - 1].x1 = R.beats[0].x0; beats.push(...R.beats); moths.push(R.row); F = R.F2; x = R.b2 + MOTH_ROW.bank; }
-  if (part === 'whole' || part === 'stairs') gap('up the stairs', STAIRS.gap, STAIRS.up, stairsMoth, part === 'whole' ? LIGHT_WAY.bank : MOTH_ROW.bank);
+  if (part === 'whole' || part === 'stairs') gap('up the stairs', STAIRS.gap, STAIRS.up, stairsMoth, part === 'whole' ? QUIET_AT + QUIET_PLACE.wide + 260 : MOTH_ROW.bank);
+  // (up there it is quiet)
+  if (part === 'whole') { const at = x - QUIET_PLACE.wide - 260, b = beats[beats.length - 1]; moths.push(quietRow(at, F)); b.floors!.push(quietBough(at, F)); b.finds = [quietFind(at, F)]; }
   // (she forgets him over a light: pieces/mothLightPiece.ts)
   if (part === 'whole') { const R = lightRun(x, F, H, MOTH_ROW.look); beats[beats.length - 1].x1 = R.beats[0].x0; beats.push(...R.beats); moths.push(R.row); F = R.F; x = R.x; }
   if (part === 'whole' || part === 'last') gap('no moth is left', LAST_GAP.gap, -LAST_GAP.down, lastMoth, part === 'whole' ? THROW_WAY.bank : MOTH_ROW.bank);
@@ -107,6 +123,6 @@ export function mothLayout(part: MothPart, _s: Setting): DirectLayout {
   }
   const moon = part === 'whole' || part === 'last', width = x + (moon ? GREAT_MOON.sky : 60);
   beats[beats.length - 1].x1 = width;
-  return { width, height: H, spawn: { x: 200, floor: F0 }, exit: { x: moon ? width - 120 : x - 60, floor: F }, // (the level's wall stands at it: past the moon)
+  return { width, height: H, spawn: { x: 200, floor: way ? F0 + W0 : F0 }, exit: { x: moon ? width - 120 : x - 60, floor: F }, // (the level's wall stands at it: past the moon)
     gray: 'night', shrineQuiet: true, fall: 'heart', beats, moths, ...(moon ? { endsSelf: true as const, greatMoth: { x: x + GREAT_MOON.off, y: F - GREAT_MOON.up, r: GREAT_MOON.r } } : {}) };
 }

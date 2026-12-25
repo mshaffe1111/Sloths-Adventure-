@@ -1,6 +1,6 @@
 /**
  * 8-5's MOTH PLAYED ON THE BUILT PAGE, by touch (ENG-W5F; the page's clock held, as crownsplay.mjs): python3 tools/testlink/build.py --toy w85, then
- *   node tools/testlink/mothplay.mjs <out dir> [--wide] [--react 300] [--stays] [--seed 1] [--way whole|stairs|last] [--off] [--mash] [--stay] [--easy] [--on | --back] [--petals] [--limit 90] [--shots [--every 9] [--from s]]
+ *   node tools/testlink/mothplay.mjs <out dir> [--wide] [--react 300] [--stays] [--seed 1] [--way whole|stairs|last] [--off] [--mash] [--stay] [--easy] [--on | --back] [--petals] [--finds] [--limit 140] [--shots [--every 9] [--from s]]
  * `--url http://127.0.0.1:5785/`: a dev server (`TOY=w85 npx vite -c tools/testlink/vite.testlink.config.ts --port 5785`), while no page can be built.
  * One thumb: it leans by dragging, flicks up to jump and to kick off, stays on the glass to hold the leaf, and lifts to flick again. It acts on what it saw `react` ms ago, and never aims truer than some px.
  * Where he brings her along (oneMothPiece.ts) it walks her over; `--petals`: it goes for the four on the way.
@@ -13,7 +13,7 @@ import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const here = path.dirname(fileURLToPath(import.meta.url)), dist = path.join(here, 'dist-toy-w85'), argv = process.argv.slice(2), has = (k) => argv.includes(`--${k}`), arg = (k, d) => (has(k) ? argv[argv.indexOf(`--${k}`) + 1] : d);
-const out = argv[0], react = Number(arg('react', 300)), limit = Number(arg('limit', 90)) * 1000, [W, H] = has('wide') ? [844, 390] : [390, 844], STEP = 17;
+const out = argv[0], react = Number(arg('react', 300)), limit = Number(arg('limit', 140)) * 1000, [W, H] = has('wide') ? [844, 390] : [390, 844], STEP = 17;
 fs.mkdirSync(out, { recursive: true });
 const TYPE = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.png': 'image/png', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
 const server = http.createServer((q, r) => { const f = path.join(dist, decodeURIComponent(q.url.split('?')[0]).replace(/\/$/, '/index.html')); if (!f.startsWith(dist) || !fs.existsSync(f)) { r.statusCode = 404; r.end(); return; } r.setHeader('content-type', TYPE[path.extname(f)] ?? 'application/octet-stream'); fs.createReadStream(f).pipe(r); });
@@ -32,8 +32,8 @@ if (has('easy')) { await page.evaluate(() => { if (!document.querySelector('.ft-
 const see = () => page.evaluate(() => {
   const e = window.__toy.engine(), p = e.player, q = e.pieces.find((z) => z.kind === 'moth'), ends = e.platforms.map((z) => z.x + z.width).sort((a, b) => a - b);
   let i = q.moths.findIndex((m) => p.x < m.row.x1 + 20); if (q.on) i = q.moths.indexOf(q.on); const m = q.moths[i] ?? q.moths[q.moths.length - 1];
-  return { t: e.gameTime, x: p.x, y: p.y, vx: p.vx, g: !!p.grounded, on: !!q.on, petalsGot: q.got.flat().filter((z) => z > 0).length, stand: q.stand ? q.stand.t : -1, petals: m.row.lift?.petals ?? [], got: (q.got[q.moths.indexOf(m)] ?? []).filter((z) => z > 0).length, hung: q.on ? m.t : 0, i, mx: m.x, my: m.y, mv: m.vx, mode: m.mode, bud: m.row.buds[m.bud] ?? null, kicks: m.kicks, enough: m.row.enough ?? 99, buds: m.row.buds.map((b, k) => ({ x: b.x, near: b.near ?? 42, spent: m.spent[k] })),
-    far: m.row.x1 + 40, edge: ends.find((z) => z > p.x) ?? ends[ends.length - 1], stands: !!q.stops?.(), waits: !!q.holdsHim?.(), al: q.legs && q.along ? { has: q.along.has, t: q.along.m.t, mx: q.along.m.x, mode: q.along.m.mode, row: q.along.m.row.x, petals: q.along.m.row.petals.map((z, k) => ({ x: z.x, got: q.along.got[k] > 0 })), f: e.platforms.map((z) => [z.x, z.x + z.width, z.height]) } : null, all: (q.got ?? []).flat().filter((z) => z > 0).length, moon: q.moon ? q.moon.t : NaN, li: q.light ? { jar: q.light.jar, throws: !!q.light.lamps[q.light.at]?.jar, jarX: q.light.lamps[q.light.at]?.jar?.x, foot: !!q.light.lamps[q.light.at]?.foot, hookX: q.light.lamps[q.light.at]?.x, until: q.light.lamps[q.light.at]?.until, mx: q.light.m.x, mode: q.light.m.mode, waits: q.light.holdsHim(), has: q.light.has, at: q.light.at, got: q.light.got.map((z) => z > 0), round: Number.isNaN(q.light.a) ? null : (Math.abs(q.light.a - Math.PI) * 180) / Math.PI, other: q.light.lamps[q.light.at]?.dir === -1, last: q.light.log.at(-1)?.what, fell: q.light.log.filter((l, i, all) => l.what === 'fell' && all.slice(0, i).findLast((z) => z.what === 'after' || z.what === 'over')?.what === 'after').length } : null, hearts: p.hp, lives: e.lives, log: q.log.map((l) => [l.what, +l.t.toFixed(1), Math.round(l.x), Math.round(l.y)]), done: !!document.querySelector('.ft-again') };
+  return { keep: e.collectibles.some((z) => z.findId === 'w8_keepsake' && z.collected), t: e.gameTime, x: p.x, y: p.y, vx: p.vx, g: !!p.grounded, on: !!q.on, petalsGot: q.got.flat().filter((z) => z > 0).length, stand: q.stand ? q.stand.t : -1, petals: m.row.lift?.petals ?? [], got: (q.got[q.moths.indexOf(m)] ?? []).filter((z) => z > 0).length, hung: q.on ? m.t : 0, i, mx: m.x, my: m.y, mv: m.vx, mode: m.mode, bud: m.row.buds[m.bud] ?? null, kicks: m.kicks, enough: m.row.enough ?? 99, buds: m.row.buds.map((b, k) => ({ x: b.x, near: b.near ?? 42, spent: m.spent[k] })),
+    far: m.row.x1 + 40, edge: ends.find((z) => z > p.x) ?? ends[ends.length - 1], stands: !!q.stops?.(), waits: !!q.holdsHim?.(), me: q.leg?.kind === 'mothMeet' ? { wall: q.leg.row.x1, roof: q.leg.row.meets.roof, has: q.leg.carries(), f: e.platforms.map((z) => [z.x, z.x + z.width, z.y]) } : null, qu: q.leg?.kind === 'mothQuiet' ? { has: q.leg.carries(), mode: q.leg.mode, mid: (q.leg.row.quiet.bough.x0 + q.leg.row.quiet.bough.x1) / 2, up: p.y < q.leg.row.quiet.floor - 100, fern: q.leg.row.quiet.ferns, at: q.leg.row.quiet.x0 + 760, rode: q.leg.log.some((l) => l.what === 'take'), found: e.collectibles.some((z) => z.findId === 'w8_keepsake' && z.collected) } : null, al: q.legs && q.along ? { has: q.along.has, t: q.along.m.t, mx: q.along.m.x, mode: q.along.m.mode, row: q.along.m.row.x, petals: q.along.m.row.petals.map((z, k) => ({ x: z.x, got: q.along.got[k] > 0 })), f: e.platforms.map((z) => [z.x, z.x + z.width, z.height]) } : null, all: (q.got ?? []).flat().filter((z) => z > 0).length, moon: q.moon ? q.moon.t : NaN, li: q.light ? { jar: q.light.jar, throws: !!q.light.lamps[q.light.at]?.jar, jarX: q.light.lamps[q.light.at]?.jar?.x, foot: !!q.light.lamps[q.light.at]?.foot, hookX: q.light.lamps[q.light.at]?.x, until: q.light.lamps[q.light.at]?.until, mx: q.light.m.x, mode: q.light.m.mode, waits: q.light.holdsHim(), has: q.light.has, at: q.light.at, got: q.light.got.map((z) => z > 0), round: Number.isNaN(q.light.a) ? null : (Math.abs(q.light.a - Math.PI) * 180) / Math.PI, other: q.light.lamps[q.light.at]?.dir === -1, last: q.light.log.at(-1)?.what, fell: q.light.log.filter((l, i, all) => l.what === 'fell' && all.slice(0, i).findLast((z) => z.what === 'after' || z.what === 'over')?.what === 'after').length } : null, hearts: p.hp, lives: e.lives, log: q.log.map((l) => [l.what, +l.t.toFixed(1), Math.round(l.x), Math.round(l.y)]), done: !!document.querySelector('.ft-again') };
 });
 let r = Number(arg('seed', 1)) * 7919 + 13; const rnd = () => (r = (Math.imul(r, 1664525) + 1013904223) >>> 0) / 4294967296;
 let r2 = Number(arg('seed', 1)) * 104729 + 7; const dice = () => (r2 = (Math.imul(r2, 1664525) + 1013904223) >>> 0) / 4294967296; // (the finger's own dice)
@@ -64,6 +64,27 @@ async function along(s, o, late) {
   if (a.has === 'hangs' && s.x > e1 - 20) { if (o.al?.has === 'hangs' && o.al.t > 1.35 - late * 0.5) { await flick(1); return; } await next(1); return; }
   if (a.has === 'no' && s.g) { if (s.x > e1 + 100) { await next(1); return; } if ((o.al ?? a).mode !== 'wait') { if (T.down && a.mx < s.x + 400) { await lift(); } else if (a.mx > s.x + 60 && edge > 90) { await next(1); return; } await wait(); return; } const d = a.mx - s.x; if (Math.abs(d) < 20) { await lift(); await wait(); return; } if (d > 0 && ((edge > 0 && edge < 34) || (near > 0 && near < 50))) { await flick(1); return; } if (d < 0 && at && s.x - at[0] < 40) { await flick(-1); J.back = true; return; } await next(Math.sign(d)); return; }
   await next(1);
+}
+/** up out of the wood, on to her, and off her on to the bank (as wayplay.mjs) */
+const E = { since: -1, when: 0, second: -1 };
+async function wayIn(s, o) {
+  const a = s.me;
+  if (a.has) { if (!o.me?.has) { E.since = -1; await lift(); await wait(); return; } if (E.since < 0) { E.since = played; E.when = 200 + rnd() * 1000; } if (played - E.since > E.when) { E.since = -1; await flick(1); } else await wait(); return; }
+  E.since = -1;
+  if (s.g) { E.second = -1; const up = s.y > a.roof + 20 ? a.f.filter((q) => q[2] < s.y - 20 && q[1] > s.x + 20).sort((x, y) => y[2] - x[2])[0] : null; if (up && s.x > up[0] - 50 + rnd() * 30) { if (s.y - up[2] > 96) E.second = played + 330; await flick(1); return; } if (T.y < H * 0.72) await lift(); }
+  else if (E.second > 0 && played > E.second) { E.second = -1; await flick(1); return; }
+  await lean(1); await wait();
+}
+/** the quiet place: through it; `--finds`: he stands still, takes her feet, and crouches by the ferns up there (as quietplay.mjs) */
+let offered = -1;
+async function quiet(s, o) {
+  const a = s.qu;
+  if (a.has) { if (o.qu?.has && Math.abs(a.mid - o.x) > 30) await lean(Math.sign(a.mid - o.x)); else await lift(); await wait(); return; }
+  if (has('finds') && s.g && a.up && !a.found) { if (Math.abs(a.fern - s.x) > 16) { await lean(Math.sign(a.fern - s.x)); await wait(); } else { await lift(); T.down = true; T.x = T.home; T.y = H * 0.74; await send('touchStart'); await wait(); for (let k = 0; k < 5; k++) { T.y += 14; await send('touchMove'); await wait(); } for (let k = 0; k < 40 && !(await see()).qu?.found; k++) await wait(); await lift(); } return; }
+  if (!has('finds') || a.rode || s.x < a.at) { if (T.y < H * 0.72) await lift(); await lean(1); await wait(); return; }
+  await lift();
+  if (o.qu?.mode === 'offers') { if (offered < 0) offered = played + 500 + rnd() * 700; if (played > offered && s.g) { offered = -1; await flick(0); return; } }
+  await wait();
 }
 /** she flies round a light with him (as lightplay.mjs `sees`) */
 const Q = { held: false, aim: 0 };
@@ -97,6 +118,8 @@ while (played < limit && !s.done) {
   for (; told < s.log.length; told++) { console.log(`${(played / 1000).toFixed(1).padStart(5)} s  ${s.log[told].join(' ')}`); if (s.log[told][0] === 'miss') missed[s.i] = (missed[s.i] ?? 0) + 1; }
   if (s.moon >= 0 || s.stands) { await lift(); await wait(); continue; }
   if (s.g && s.waits && o.waits) { await lift(); await wait(); continue; }
+  if (s.me && !has('mash')) { await wayIn(s, o); continue; }
+  if (s.qu && !has('mash')) { await quiet(s, o); continue; }
   if (s.al && !has('mash')) { await along(s, o, late); continue; }
   if (s.li && !has('mash')) { await light(s, o, late); continue; }
   if (s.g && s.waits && o.waits) { await lift(); await wait(); continue; }
@@ -132,5 +155,5 @@ while (played < limit && !s.done) {
 s = await see();
 for (; told < s.log.length; told++) console.log(`${(played / 1000).toFixed(1).padStart(5)} s  ${s.log[told].join(' ')}`);
 const L = s.log.map((l) => l[0]).filter((w) => w !== 'push' && w !== 'comes'), over = s.done;
-console.log(`${way} ${has('mash') ? 'MASH' : `react ${react}`} ${has('wide') ? 'sideways' : 'upright'}${has('easy') ? ' EASY' : ''}${has('back') ? ' LEANS BACK' : has('on') ? ' STAYS ON' : ''}: ${over ? 'OVER' : 'NOT over'}${s.petalsGot ? `, ${s.petalsGot} petals` : ''} in ${(played / 1000).toFixed(1)} s, petals ${s.all}, misses ${L.filter((q) => q === 'miss').length} (${Object.entries(missed).map(([k, v]) => `moth ${Number(k) + 1}: ${v}`).join(', ') || 'none'})${errors.length ? `, ERRORS ${errors[0]}` : ''}`);
+console.log(`${way} ${has('mash') ? 'MASH' : `react ${react}`} ${has('wide') ? 'sideways' : 'upright'}${has('easy') ? ' EASY' : ''}${has('back') ? ' LEANS BACK' : has('on') ? ' STAYS ON' : ''}: ${over ? 'OVER' : 'NOT over'}${s.petalsGot ? `, ${s.petalsGot} petals` : ''} in ${(played / 1000).toFixed(1)} s, petals ${s.all}${has('finds') ? `, the find ${s.keep ? 'yes' : 'NO'}` : ''}, misses ${L.filter((q) => q === 'miss').length} (${Object.entries(missed).map(([k, v]) => `moth ${Number(k) + 1}: ${v}`).join(', ') || 'none'})${errors.length ? `, ERRORS ${errors[0]}` : ''}`);
 await browser.close(); server.close(); process.exit(over && !errors.length ? 0 : 1);

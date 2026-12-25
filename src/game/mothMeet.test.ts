@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { DT, type Pad } from './realPlay.ts';
 import { chairToy } from './direct/chairsToy.ts';
 import { MOTH_TOY, mothLayout, WAY_IN } from './direct/mothHarness.ts';
-import { MEET, type MothMeetPiece } from './pieces/mothMeetPiece.ts';
+import { leavesHang, MEET, type MothMeetPiece } from './pieces/mothMeetPiece.ts';
 
 const toy = () => { const sim = chairToy(MOTH_TOY, (z) => mothLayout('way', z), 'normal'), piece = (sim.e.pieces as unknown as MothMeetPiece[]).find((q) => q.kind === 'mothMeet')!, row = mothLayout('way', 'normal').moths![0]; return { sim, p: sim.p, piece, row, W: row.meets! }; };
 /** he walks on to her and flicks `at` s after his hands have closed (under 0: never), the finger off after 0.12 s, with this thumb */
@@ -22,8 +22,8 @@ const meet = (at: number, thumb: Pad, cap = 9) => {
   return { p, piece, W, had, up: p.grounded && p.y < W.top + 8 };
 };
 
-test('out of the wood: each root is one hop, the leaves are two, and nobody can walk past them into a dead end', () => {
-  const { sim, p, W } = toy(), steps = [...WAY_IN.roots.map((q) => q[1])];
+test('out of the wood: each root is one hop, and so are the leaves, and nobody can walk past them into a dead end', () => {
+  const { sim, p, W } = toy(), steps = [...WAY_IN.roots.map((q) => q[1]), WAY_IN.roof];
   steps.forEach((up, k) => assert.ok(up - (steps[k - 1] ?? 0) <= 96, `root ${k + 1}`));
   // (a thumb held right and a flick whenever he stands still)
   let still = 0, t = 0;
@@ -53,11 +53,13 @@ test('she minds her own business till his hands close, and is not cross yet; pus
   const q = meet(-1, {}, 1.5); assert.equal(q.piece.m.glad, false); assert.equal(q.piece.m.kicks, 0);
   const z = meet(0.6, { right: true }); assert.ok(z.piece.m.kicks > 0); assert.equal(z.piece.hasTheWord(), true);
 });
-test('nowhere in the wood can he stand where its leaves hide him: every floor is the roof itself, or lies a whole Pokey under them; and one plain flick from anywhere on the last root leaves him on one of those (DIRECT-55)', () => {
-  const { sim, W } = toy(), ok = (y: number) => y <= W.roof + 4 || y >= W.roof + 130;
-  for (const q of sim.platforms) if (q.x < W.x1) assert.ok(ok(q.y), `a floor ${(q.y - W.roof).toFixed(0)} px under the roof, at ${q.x}`);
-  for (let x = 1020; x < WAY_IN.out - 14; x += 19) for (const run of [false, true]) {
+test('nowhere in the wood can he stand where its leaves hide him: every floor is the roof itself, or two thirds of him are seen under them; and one plain flick from anywhere on the last root, standing or running, brings him out on the roof, or he stands where he stood (DIRECT-55)', () => {
+  const { sim, W } = toy(), ok = (y: number, x: number) => y <= W.roof + 4 || y - W.roof >= leavesHang(W, x) + 48;
+  for (const q of sim.platforms) if (q.x < W.x1) for (const x of [q.x + 1, q.x + q.width / 2, q.x + q.width - 1]) assert.ok(ok(q.y, x), `a floor ${(q.y - W.roof).toFixed(0)} px under the roof, at ${q.x}`);
+  let out = 0, tries = 0;
+  for (let x = 1020; x < WAY_IN.out - 14; x += 19) for (const run of [false, true]) { tries++;
     const { sim: s, p, W: V } = toy(); s.stand(x, V.floor - WAY_IN.roots[2][1]);
-    for (let k = 0; k < 70; k++) { s.frame({ right: k > 0 && (run || k > 2), press: k === 3, jump: k >= 3 && k < 8 }); if (k > 8 && p.grounded) assert.ok(ok(p.y), `from ${x}${run ? ', running' : ''}: he stands ${(p.y - V.roof).toFixed(0)} px under the roof`); }
+    for (let k = 0; k < 70; k++) { s.frame({ right: k > 0 && (run || k > 2), press: k === 3, jump: k >= 3 && k < 8 }); if (k === 60) out += p.y <= V.roof + 4 ? 1 : 0; if (k > 8 && p.grounded) assert.ok(ok(p.y, p.x), `from ${x}${run ? ', running' : ''}: he stands ${(p.y - V.roof).toFixed(0)} px under the roof`); }
   }
+  assert.equal(out, tries, 'one hop is enough, from anywhere on it');
 });

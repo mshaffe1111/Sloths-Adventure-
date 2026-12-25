@@ -15,7 +15,7 @@ import { threadFixtureLevel } from '../game/threadFixtureStage.ts';
 import { sound } from '../game/audio.ts';
 
 /** a toy: its stage's id, what it has to choose from, how each is laid, and the one line he is told until `gone` says he has seen it */
-export interface Toy { id: string; ways: ReadonlyArray<readonly [string, string]>; lay(way: string, setting: 'normal' | 'easy', seed: number): DirectLayout; line: string | ((way: string) => string); /** [ENG-W5F] his hearts come back as soon as he stands: this toy counts no lives, and no "2 lives left" is said */ lasts?: true; gone(pieces: ReadonlyArray<{ kind: string }>): boolean; /** the line only while he is here (unset: from the start) */ here?(x: number, way: string): boolean; /** [ENG-W5F] what Dot says in this toy: these lines are shown for three seconds when a piece says them */ dot?: readonly string[] }
+export interface Toy { id: string; ways: ReadonlyArray<readonly [string, string]>; lay(way: string, setting: 'normal' | 'easy', seed: number): DirectLayout; /** (a function [ENG-W5F]: asked all the time, what he is told just here; '': nothing) */ line: string | ((way: string, x: number, pieces: ReadonlyArray<{ kind: string }>) => string); /** [ENG-W5F] his hearts come back as soon as he stands: this toy counts no lives, and no "2 lives left" is said */ lasts?: true; gone(pieces: ReadonlyArray<{ kind: string }>): boolean; /** the line only while he is here (unset: from the start) */ here?(x: number, way: string): boolean; /** [ENG-W5F] what Dot says in this toy: these lines are shown when a piece says them, for as long as they take to read */ dot?: readonly string[] }
 
 export function ToyPage({ toy }: { toy: Toy }) {
   const canvas = React.useRef<HTMLCanvasElement>(null);
@@ -28,8 +28,9 @@ export function ToyPage({ toy }: { toy: Toy }) {
   const [done, setDone] = React.useState(false);
   const [told, setTold] = React.useState(true);
   const [here, setHere] = React.useState(!toy.here);
+  const [tip, setTip] = React.useState('');
   const [dot, setDot] = React.useState('');
-  React.useEffect(() => { if (!dot) return; const id = window.setTimeout(() => setDot(''), 3000); return () => window.clearTimeout(id); }, [dot]);
+  React.useEffect(() => { if (!dot) return; const id = window.setTimeout(() => setDot(''), Math.max(3000, 1200 + 300 * dot.split(' ').length)); return () => window.clearTimeout(id); }, [dot]);
   const [muted, setMuted] = React.useState(sound.isMuted);
 
   const start = React.useCallback(() => {
@@ -51,7 +52,7 @@ export function ToyPage({ toy }: { toy: Toy }) {
     start();
     // (the line goes the moment the picture opens: nothing lies over it)
     let raf = 0;
-    const look = () => { raf = requestAnimationFrame(look); const f = (engine.current as unknown as { pieces: Array<{ kind: string }> } | null)?.pieces; if (f && toy.gone(f)) setTold(false); if (toy.lasts) { const p = (engine.current as unknown as { player: { hp: number; maxHp: number; grounded: boolean } }).player; if (p.grounded && p.hp < p.maxHp) p.hp = p.maxHp; } if (toy.here && f) setHere(toy.here((engine.current as unknown as { player: { x: number } }).player.x, kind.current)); };
+    const look = () => { raf = requestAnimationFrame(look); const f = (engine.current as unknown as { pieces: Array<{ kind: string }> } | null)?.pieces; if (f && toy.gone(f)) setTold(false); if (toy.lasts) { const p = (engine.current as unknown as { player: { hp: number; maxHp: number; grounded: boolean } }).player; if (p.grounded && p.hp < p.maxHp) p.hp = p.maxHp; } if (typeof toy.line === 'function' && f) setTip(toy.line(kind.current, (engine.current as unknown as { player: { x: number } }).player.x, f)); if (toy.here && f) setHere(toy.here((engine.current as unknown as { player: { x: number } }).player.x, kind.current)); };
     look();
     (window as unknown as { __toy?: unknown }).__toy = { engine: () => engine.current };
     return () => { cancelAnimationFrame(raf); engine.current?.stop(); };
@@ -62,7 +63,7 @@ export function ToyPage({ toy }: { toy: Toy }) {
       <canvas ref={canvas} className="ft-canvas" />
       {!done && <ControlSwitch inputEngine={input} world={7} />}
       <button type="button" className="ft-chip" aria-label="Switch" aria-expanded={open} onClick={() => setOpen(!open)}>•••</button>
-      {told && here && !done && !open && <p className="ft-line">{typeof toy.line === 'string' ? toy.line : toy.line(kind.current)}</p>}
+      {(typeof toy.line === 'string' ? told && here && toy.line : !dot && tip) && !done && !open && <p className="ft-line">{typeof toy.line === 'string' ? toy.line : tip}</p>}
       {dot && !done && !open && <p className="ft-line">{dot}</p>}
       {open && (
         <div className="ft-pick" role="dialog" aria-label="The toy">

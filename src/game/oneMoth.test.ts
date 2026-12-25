@@ -9,12 +9,12 @@ import { MOTH, type Moth } from './moth.ts';
 import { FRIEND, type MothPiece } from './pieces/mothPiece.ts';
 import type { OneMothPiece } from './pieces/oneMothPiece.ts';
 
-const toy = () => { const sim = chairToy(MOTH_TOY, (z) => mothLayout('whole', z), 'normal'), big = sim.platforms.filter((q) => q.height > 120).sort((a, b) => a.x - b.x); return { sim, p: sim.p, big, piece: (sim.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'moth') as unknown as OneMothPiece }; };
+const toy = () => { const sim = chairToy(MOTH_TOY, (z) => mothLayout('whole', z), 'normal'), wood = mothLayout('whole', 'normal').moths![0].x1, big = sim.platforms.filter((q) => q.height > 120 && q.x >= wood).sort((a, b) => a.x - b.x); /* (the banks past the wood) */ return { sim, p: sim.p, big, piece: (sim.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'moth') as unknown as OneMothPiece }; };
 
 test('on every bank the one moth is in the part he is in, there within a second, and nobody else is seen; he goes back, and so does she', () => {
   const { sim, p, big, piece } = toy();
-  // (bank -> part: before the first gap; the two banks of the walk with her; before the cliff; on top of it)
-  const parts = [0, 1, 1, 2, 3];
+  // (bank -> part: before the first gap; the two banks of the walk with her; before the cliff; on top of it, where it is quiet. The wood is part 0)
+  const parts = [1, 2, 2, 3, 4];
   for (const k of [0, 1, 2, 3, 4, 3, 1, 0, 4]) {
     const q = big[k];
     piece.leg.leaves();
@@ -24,7 +24,7 @@ test('on every bank the one moth is in the part he is in, there within a second,
       sim.frame({});
       assert.ok(piece.legs.filter((z) => !z.quiet).length === 1, 'one moth');
       const m = piece.her();
-      if (Number.isNaN(there) && piece.at === parts[k] && Math.abs(m.x - p.x) < 1100 && (m.mode === 'wait' || m.mode === 'held')) there = t;
+      if (Number.isNaN(there) && piece.at === parts[k] && Math.abs(m.x - p.x) < 1100 && (['wait', 'held'].includes(m.mode) || (piece.at === 4 && m.mode === 'away'))) there = t;
     }
     assert.equal(piece.at, parts[k], `bank ${k}`);
     assert.ok(there <= 1.2, `bank ${k}: there after ${there.toFixed(1)} s`);
@@ -32,7 +32,8 @@ test('on every bank the one moth is in the part he is in, there within a second,
 });
 
 test('she is crosser from part to part, and what he said in one part is not heard in the next', () => {
-  const { piece } = toy(), moods = piece.legs.map((_, i) => piece.her(i).mood ?? 0);
+  const { piece } = toy(), moods = piece.legs.flatMap((q, i) => (['mothMeet', 'mothQuiet'].includes(q.kind) ? [] : [piece.her(i).mood ?? 0])); // (as he first meets her she smiles, and where it is quiet she is quiet)
+  assert.equal(moods.length, piece.legs.length - 2);
   assert.ok(moods.every((q, i) => !i || q > moods[i - 1]), moods.join(' '));
   for (const q of piece.legs) { (q as unknown as { said: unknown }).said = { text: 'Sorry!', t: 0 }; q.leaves(); assert.equal((q as unknown as { said: unknown }).said, null); }
 });
@@ -43,7 +44,7 @@ test('who grabs her and never flicks stands again, in every entry of the menu an
     const lay = () => { const sim = chairToy(MOTH_TOY, (z) => mothLayout(part, z), 'normal'); return { sim, q: (sim.e.pieces as Array<{ kind: string }>).find((z) => ['moth', 'along', 'mothLight'].includes(z.kind)) as unknown as { carries(): boolean; on?: unknown; stand?: unknown; moths?: Moth[]; m?: Moth; at?: number; lamps?: unknown } }; };
     const rows = mothLayout(part, 'normal').moths!;
     // (the gaps: each row's own, and at the lamps one for each bank they begin from; a light he throws himself has nobody to hang on to till he leaps: mothThrow.test.ts)
-    const gaps = rows.flatMap((r, i) => (r.ends ? [] : r.lamps ? r.lamps.filter((z) => !z.after && !z.jar).map((z) => ({ i, x: z.waits.x, y: z.waits.y, buds: false })) : [{ i, x: r.x, y: r.y, buds: r.buds.length > 0 }]));
+    const gaps = rows.flatMap((r, i) => (r.ends || r.meets || r.quiet ? [] : r.lamps ? r.lamps.filter((z) => !z.after && !z.jar).map((z) => ({ i, x: z.waits.x, y: z.waits.y, buds: false })) : [{ i, x: r.x, y: r.y, buds: r.buds.length > 0 }]));
     for (const g of gaps) {
       const { sim, q } = lay(), p = sim.p, bank = sim.platforms.filter((z) => z.height > 120 && z.x < g.x).sort((a, b) => b.x - a.x)[0], has = () => q.carries() || !!q.on, her = () => (q.moths ? q.moths[g.i] : q.m!);
       sim.stand(Math.min(g.x - 200, bank.x + bank.width - 60), bank.y);
