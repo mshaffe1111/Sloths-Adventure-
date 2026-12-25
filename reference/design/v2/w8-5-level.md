@@ -1,6 +1,18 @@
 # 8-5 Next Branch: from the toy to a level (ENG-W5F, Thu 12-24, for the lead)
 **One sentence a child says:** "She carries me and I keep pushing her off. Sorry! ...SORRY!" Toy: `12ebeef02` on `t-eng-w5f`. **Nothing here is built before Matt has played it.** All "new" below is paper, not in a hand.
 **Ruled (the lead, 12-24, 7:02 PM):** the sky, yes; ONE moth all through, yes; the find where she offers, yes; idea 1, start it; **idea 2, no.** So the level is about 1:40 on paper, and if idea 1 is fun and it still lacks time, a third verb is wanted, not a longer gap.
+**Since then built in gray and in the toy (12-24, 10:25 PM, `18b00d2de`):** idea 1, bring her along; the third verb, **moths go to light**; one moth all through; four petals and what they do. Not built: the way in, the quiet place and its find, the way out, **and "he throws the light"** (ruled yes; waits for DIRECT-64's play).
+**The clock as it is now, quick hand by touch:** the whole toy 0:59 to 1:09, the moon in it. With the three parts that are still paper (0:16, 0:14, 0:12) about 1:45; with the thrown light (a guess: 0:15 to 0:20) about 2:00 to 2:05. The table below is the first plan; its times for parts 3 and 6 are old.
+
+## What the plays have taught (binding for this level)
+- **An ordinary flick lifts the finger, 0.1 to 0.25 s after it began, and then his leaf stays shut.** Every gap and lamp is laid for that; the leaf is a gift for who holds on. Every hand and every test flicks like that (DIRECT-64: at the first two lamps nobody got over who did).
+- **After the stairs, moths go to light:** a dark jar of fireflies hangs past the edge, lights up as she has him, and she flies round it and forgets him. He only decides when he lets go. Twice alone; then **from lamp to lamp**: he lets go into the dark, she comes after him for the first time, and goes round the other way. "Thank you!" there, not "Sorry!".
+- **Who goes on without her** has her behind him at the edge of the picture, sulking ("Hmph!"). A fall never fetches her.
+- **The third flower of the last gap** has one light, from a third of a second after the grab till she is past it.
+- **Who only hangs on** is never carried off for ever: too deep his hands let go; at a lamp the fireflies go to sleep after five rounds.
+- **All four petals:** at "I'm sorry." they settle round her neck, her brows go up, she flies him round the great moon and goes with them. One short: she goes, as ever.
+- **They fly out of the picture first,** the small moon stays, and only then is it over.
+
 **Law:** "Now she grabs him"; the third grab in the last gap, where she turns her back; "I'm sorry." on the ground; the moon that opens its eyes.
 
 ## The clock: 1:56 on paper, for the hand that knows it
