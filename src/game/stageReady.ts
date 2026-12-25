@@ -35,6 +35,7 @@ import type { Carving } from './w5Kit.ts';
 import { backdropReady, backdropStem, firstViewStands, setsReady, revealSet, stageUsesCanopy } from './paintedBackdrops.ts';
 import { perfNote } from './perfLog.ts';
 import { warmGroundKinds } from './terrain.ts';
+import { picturesIn } from './pictureHold.ts';
 import { warmEnds, warmLooseEnd } from './protoArt.ts';
 import { builtStageKeys, revealOf, type BuiltStage, type RevealStrips } from './stageManifest.ts';
 import { readyInvDress } from './art/invDress.ts';
@@ -50,6 +51,8 @@ export interface ReadyEngine {
   stepKs(): number[];
   /** its pieces make what they draw from */
   settlePieces?(): void;
+  /** ... and what is too much for one go, a piece at a time: true while there is more */
+  settleNext?(): boolean;
 }
 
 /**
@@ -101,7 +104,7 @@ export async function readyBuiltStage(
   // (ENG-LIGHT: a level whose light passes by his x: the backdrop it opens in, and the next one's where a turn is near, in place of the
   //  stage's own: w5LightRow.ts HOLD)
   const light = lightSets(stage, engine);
-  const back = Promise.all([light ? setsReady(light) : backdropReady(cfg.worldIndex, cfg.id, stageUsesCanopy(cfg)), reveal ? revealReady(reveal, deadline) : null]);
+  const back = Promise.all([stage.ownLight ? null : light ? setsReady(light) : backdropReady(cfg.worldIndex, cfg.id, stageUsesCanopy(cfg)), reveal ? revealReady(reveal, deadline) : null]);
   const left = () => deadline - performance.now();
   // the first frame, drawn here under the card: whatever it asks for starts loading now (a boss and its lair, a sheet a module loads
   // the first time something draws it), and everything asked for so far is waited for
@@ -124,7 +127,10 @@ export async function readyBuiltStage(
   letAnimalsGo(cfg, keys);
   await waitAll(urls);
   // (the time is up on a slow phone: the first view's forest stands all the same, or is waited for while its files are still coming)
-  if (!live()) await firstViewStands(light?.[0] ?? backdropStem(cfg.worldIndex, cfg.id), FOREST_MS);
+  if (!live() && !stage.ownLight) await firstViewStands(light?.[0] ?? backdropStem(cfg.worldIndex, cfg.id), FOREST_MS);
+  // (and no figure opens as its plain stand-in: past the deadline too, as long as its picture is on its way: pictureHold.ts; what came so late still gets its first draw under the card)
+  await picturesIn(frame, live);
+  deadline = Math.max(deadline, performance.now() + 1500);
   // each creature's clips baked (a clip sheet bakes as it arrives: this is a last check, for one still on its way), then shrunk to the
   // size the last stage's draws showed it needs: in play a bake only ever grows (creatureAnim.ts)
   const foes = keys.filter((k) => k.startsWith('foe:')).map((k) => k.slice(4));
@@ -161,6 +167,7 @@ export async function readyBuiltStage(
     if (live()) return;
     drawn += warm(ctx, plains, deadline);
   }
+  await picturesIn(frame, live);
   // (the painted sprites drawn through sheetBake.ts bake their sheets at the size the frames above drew them at: only here, never in play)
   if (!live()) settleSheetBakes();
   // (and their mipmaps built, for the quality steps' smaller draws: sheetBake.ts warmSheetMips)
@@ -169,6 +176,7 @@ export async function readyBuiltStage(
   if (!live()) settleDecorBakes();
   // (and the stage's pieces theirs: open water's gray with its trees, StagePiece.settle; then the hour's scratch is let go, skyHours.ts)
   if (!live()) { engine.settlePieces?.(); hourDone(); }
+  while (!live() && engine.settleNext?.()) await sleep(0);
   if (!live()) warmEnds(stage.platforms as readonly Platform[]);
   if (!live() && (stage.vines as ReadonlyArray<{ vineType?: string }> | undefined)?.some((v) => v.vineType === 'swing_liana')) warmLooseEnd(); // (ENG-W6STROKE)
   // (and the earth of the blocks further on, a kind at a time: terrain.ts)

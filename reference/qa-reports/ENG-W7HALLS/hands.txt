@@ -1,0 +1,2 @@
+hall 3, 4000 hands: {"rides":5974,"back":1974,"stuck":0,"out":1092,"petals":1036,"missed":0}; the good hand's slowest way out 8.6 s
+hall 6, 4000 hands: {"rides":24474,"back":0,"stuck":0,"out":25,"petals":12798,"missed":6800}; the good hand's slowest way out 21.2 s

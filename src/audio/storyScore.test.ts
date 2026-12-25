@@ -30,7 +30,7 @@ function everyPanel(): StoryPanel[] {
   for (const p of Object.values(WORLD_MID)) all.push(...p);
   for (const m of Object.values(MEMORIES)) all.push(...m.panels);
   for (let w = 1; w <= 10; w++) {
-    const boss = BOSS_STORIES[w].intro[0].speaker;
+    const boss = BOSS_STORIES[w].defeat.find((l) => l.speaker !== 'Pokey' && l.speaker !== 'Dot')!.speaker;
     all.push(...bossPanels(w, 'intro', boss), ...bossPanels(w, 'defeat', boss));
   }
   all.push(...thornbarkPanels('intro'), ...thornbarkPanels('defeat'));
@@ -137,7 +137,7 @@ test('a new scene, and the big cues, change the piece without waiting (but not t
 test('read at eight seconds a panel, the story\'s music changes piece every few scenes\' worth of panels, not every two', () => {
   const runs: Array<{ id: string; panels: StoryPanel[] }> = [{ id: 'prologue', panels: INTRO_PANELS }, { id: 'ending', panels: ENDING_PANELS }];
   for (let w = 1; w <= 10; w++) {
-    const boss = BOSS_STORIES[w].intro[0].speaker;
+    const boss = BOSS_STORIES[w].defeat.find((l) => l.speaker !== 'Pokey' && l.speaker !== 'Dot')!.speaker;
     runs.push({ id: `w${w}`, panels: WORLD_STORIES[w].panels }, { id: `m${w}`, panels: WORLD_MID[w] }, { id: `b${w}`, panels: bossPanels(w, 'intro', boss) });
   }
   for (const [id, m] of Object.entries(MEMORIES)) runs.push({ id, panels: m.panels });
