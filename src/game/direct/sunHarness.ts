@@ -60,6 +60,7 @@ const BOTH: Fork = { is: 'there is time for both', light: 1.4, on: [[185, 0], [3
 const SHUTS: Fork = { is: 'the low way is shutting already: its first leaf is shut and the second folds while he still stands on the bank', light: -0.45, comes: true, skip: 1, on: [[185, -30], [345, -60], [500, -30]], up: [[120, 150, 150], [300, 270, 150], [490, 240, 150]], next: [690, 0] };
 // (its first leaf lies open in the sun, and folds as he gets there. Ground under it: he falls a step, walks on, and has seen it)
 const LESSON: Fork = { is: 'low can be shut: over ground, where it costs nothing', light: 0.25, ground: 95, on: [[185, 0], [345, 0], [500, 0]], up: [[110, 150], [330, 290]], next: [645, 0] };
+// (a leaf beside its bough's end is no more than 14 px over it: he walks on to it. Higher, he walked in under it and fell: the level check's slot, 12-25)
 export const FORKS: readonly Fork[] = [
   LESSON, SHUTS, BOTH,
   { is: 'low is quick and has the light; the high way has a leap as wide as he can go, over nothing', light: 0.8, skip: 1, high: 1, on: [[185, 0], [345, 10], [505, 0]], up: [[110, 150], [415, 230]], easy: [[262, 200]], next: [690, 0] },
@@ -72,9 +73,9 @@ export const FORKS: readonly Fork[] = [
   // (every step a child must make: the next leaf's near edge is within 50 px or so of straight up, for a thumb that leans late: READ-1 measured 28 to 56 px after 0.3 s. Only the leap he may choose is wide)
   // the sun is nearly gone: its last light lies flat and rises. No petals, no way but up; and where he can't leap so high, the shadow lifts him
   { is: 'the climb', light: 1.1, lean: 6, v: 850, on: [], up: [[60, 145], [150, 280], [50, 415], [150, 550]], next: [80, 690] },
-  { is: 'still up or on, two ladders at once: right, two steps and a petal, going dark, and it throws him; left, three steps, gold', light: 0.85, lean: 6, v: 800, bare: 'first', on: [[130, 20], [135, 250]], up: [[-185, 105], [-225, 215], [-140, 320]], easy: [[-100, 80]], both: [[40, 395], [130, 525], [45, 655]], next: [90, 790] },
+  { is: 'still up or on, two ladders at once: right, two steps and a petal, going dark, and it throws him; left, three steps, gold', light: 0.85, lean: 6, v: 800, bare: 'first', on: [[130, 14], [135, 244]], up: [[-185, 105], [-225, 215], [-140, 320]], easy: [[-100, 80]], both: [[40, 392], [130, 525], [45, 655]], next: [90, 790] },
   { is: 'quicker', light: 0.7, lean: 6, v: 850, on: [], up: [[90, 145], [185, 360], [85, 495], [185, 710]], next: [90, 845] },
-  { is: 'near the top, two ladders once more, the other way round', light: 0.8, lean: 6, v: 950, bare: 'first', on: [[-125, 20], [-125, 250]], up: [[190, 105], [230, 215], [145, 320]], easy: [[105, 85]], both: [[-30, 400], [60, 605], [150, 735]], next: [282, 950] },
+  { is: 'near the top, two ladders once more, the other way round', light: 0.8, lean: 6, v: 950, bare: 'first', on: [[-125, 14], [-125, 244]], up: [[190, 105], [230, 215], [145, 320]], easy: [[105, 85]], both: [[-30, 397], [60, 605], [150, 735]], next: [282, 950] },
 ];
 /** THE WAY OUT, from the ground beyond the last leaf on [from, to, how much higher] (px): he brings the light. Its first shut leaf hangs over solid ground and is the only way up; then two flights of shut leaves, each over
  *  a long low bough: a fall costs the walk back. From the first low bough only that leaf gets him up, from the second one hop back to the bough before it */

@@ -44,8 +44,8 @@ test('nothing in it can take a heart, on either setting: he falls at every tree 
   for (const s of BOTH) {
     const { r, P } = open(s), T = P.sun.row.trees, O = P.sun.row.last!.out!, hp = r.p.hp; r.safe = false;
     const falls = (x: number, y: number, plant = false) => { r.p.x = x; r.p.y = y; r.p.vx = 0; r.p.vy = 300; r.p.grounded = false; r.p.invincibleTimer = 0; for (let i = 0; i < 30 * 7; i++) { r.frame({}); if (plant && i === 60) { r.p.invincibleTimer = 0; (r.e as unknown as { damagePlayer(n: number, x: number): void }).damagePlayer(1, x); } } };
-    for (let i = 1; i < T.length; i++) { P.sun.reach(i); const next = T[i + 1]; falls(next ? (T[i].x + next.x) / 2 : T[i].x + 520, T[i].y + 150); assert.equal(r.p.hp, hp, `${s}, tree ${i}: a fall takes no heart`); assert.equal(P.sun.tree >= i, true); }
-    falls(O.low[0].x0 + 900, O.low[0].y - 40); assert.equal(r.p.hp, hp, 'nor in the way out');
+    for (let i = 1; i < T.length; i++) { P.sun.reach(i); const next = T[i + 1]; for (const k of [0.3, 0.5, 0.75]) { falls(next ? T[i].x + (next.x - T[i].x) * k : T[i].x + 480 + 700 * k, T[i].y + 150); const at = T[P.sun.tree]; assert.equal(r.p.hp, hp, `${s}, tree ${i}: a fall takes no heart`); assert.ok(P.sun.tree >= i && r.p.grounded && [at.y, at.ground ?? at.y, T[P.sun.tree - 1]?.ground ?? at.y].some((y) => Math.abs(r.p.y - y) < 8), `${s}, tree ${i}, ${k}: the fall ends on his tree or the ground under it: ${Math.round(r.p.y - at.y)}, tree ${P.sun.tree}`); } }
+    for (let x = O.low[0].x0 + 60; x < O.door.x; x += 260) { falls(x, O.low[0].y - 500); assert.equal(r.p.hp, hp, 'nor in the way out'); assert.ok(r.p.grounded && r.p.y <= O.low[0].y + 8, `and there a floor is under ${Math.round(x)}`); }
     falls(T.at(-1)!.x, T.at(-1)!.y - 40, true); assert.equal(r.p.hp, hp - 1, 'and this test would have seen one: a sure hurt shows');
   }
 });

@@ -211,6 +211,17 @@ export class Sun {
   /** the light leaves this one in so many seconds, if the shadow comes on as it does */
   left(i: number): number { const l = this.leaves[i].row; return Math.max(0, (l.x - this.edge(l.y)) / this.v); }
 }
+/** so high and so far a folding leaf throws him, his second jump counted (px): what sunLeaves.test.ts plays, no more. For the level check, which knows only his own leaps */
+export const THROWS = { up: 240, on: 240 } as const;
+/** every place the throw off a folding leaf gets him to and his own leap does not: from leaf `from` to a leaf of its own ladder, the next bough (`tree`) or the find's ledge */
+export function sunThrows(r: SunRow): Array<{ from: number; x: number; y: number }> {
+  const out: Array<{ from: number; x: number; y: number }> = [];
+  r.leaves.forEach((l, i) => {
+    if (l.of === undefined || l.kept || l.lamp) return; const t = r.trees[l.of + 1], F = r.find;
+    for (const to of [...r.leaves.filter((q) => q.of === l.of && (!q.way || !l.way || q.way === l.way)), ...(t ? [t] : []), ...(F && F.tree === l.of ? [F] : [])]) { const up = l.y - to.y; if (up > 120 && up <= THROWS.up && Math.abs(to.x - l.x) <= THROWS.on) out.push({ from: i, x: to.x, y: to.y }); }
+  });
+  return out;
+}
 export function sunFaults(r: SunRow): string[] {
   const out: string[] = [];
   if (r.trees.length < 2) out.push('the sun has no tree to go to');
