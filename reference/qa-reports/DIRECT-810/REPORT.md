@@ -26,6 +26,12 @@ Three pages (Easy two): she comes from ahead, then from behind, then from above,
 | 7 | something alive in the dream | she turns her page, every 3.6 s; the thumb ring comes back after 4 s of nothing |
 | | the way up for the third page | one of Dot's feathers stands on the last step, lights run up the steps, awake and asleep, and she stays away 2.4 s longer while he is not up |
 
+## For Matt's page (after W8-PITCH-1's and DIRECT-64's plays, both YES)
+- **A forgotten second finger** keeps no eyes open (`src/game/restingFinger.ts`): one that has lain still since before the other lifted counts as not there, till it pushes or comes down anew; nor does one at the phone's side edge that only lies there. By real touches: eyes shut and she stays, 12 of 12: left, right and at the edge, down before the thumb or after it, both ways up. A lone thumb that rests keeps them open, as before.
+- **How:** a thumb that lifts off the glass, under "Now. Shut."; at every coming till he has once let go in time, then never again.
+- She turns her page half a second after the dark opens, every time.
+- **The way up for the third page:** the step he takes next is lit from end to end, with Dot's feather on it; out of the picture, a sign at the picture's edge says which way.
+
 ## Checked, real engine, 24 dice a row, 120 s at most
 ```
 normal  f1 ordinary  won 24/24    35 s visits 3.0 lost 1.0 hearts 0.0 dared 0.0

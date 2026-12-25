@@ -1126,7 +1126,7 @@ export class GameEngine {
     glass: () => {
       // (what a piece that holds him has taken for this frame is on the glass all the same: giveBackThumb)
       const i = e.input, s = i.state, has = (k: (typeof HELD)[number]) => s[k] || !!(e.thumbTaken & (1 << HELD.indexOf(k)));
-      return { on: i.touchesDown > 0 || has('left') || has('right') || has('up') || has('down') || has('jumpHeld') || s.punchPressed || s.kickPressed, pushes: has('left') ? -1 : has('right') ? 1 : 0, moves: i.moves };
+      return { on: (i.thumbsDown?.() ?? i.touchesDown) > 0 || has('left') || has('right') || has('up') || has('down') || has('jumpHeld') || s.punchPressed || s.kickPressed, pushes: has('left') ? -1 : has('right') ? 1 : 0, moves: i.moves };
     },
     get steer(): -1 | 0 | 1 { return e.inputGrace > 0 ? 0 : e.input.state.left ? -1 : e.input.state.right ? 1 : 0; },
     travel: (row) => e.startTravel(row),
