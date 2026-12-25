@@ -84,6 +84,12 @@ export interface OpenWaterRow {
   fish?: number;
   /** it lies in a channel of planks (trough.ts): its picture ends in the walls, and there is no sand */
   trough?: true;
+  /** where the bank at an end has open air or another water under or behind it: how far down (y) its earth hides this water's picture there; openWaterArt.ts openUnder */
+  past?: { l?: number; r?: number };
+  /** [ENG-W6MUD] gray only, where nobody swims: which painted water it is (channelWater.ts); unset: World 6's gray. A look, nothing else */
+  look?: 'channel';
+  /** where green water falls into a channel out of its far wall (px, x). A picture */
+  drains?: readonly number[];
 }
 
 /** a clear water as the pool he swims in */

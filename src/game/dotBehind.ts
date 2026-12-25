@@ -19,7 +19,7 @@ export function thingBehind(x: number, v: Pick<GuideView, 'px' | 'pw' | 'travel'
 }
 
 /** where the stage's find still hidden in a fern stands (the wayside fern card is about it), or undefined (none, or found) */
-export function hiddenFindX(cs: readonly Pick<GuideCollectible, 'type' | 'x' | 'hidden' | 'collected'>[]): number | undefined {
-  for (const c of cs) if (c.type === 'find' && c.hidden && !c.collected) return c.x;
+export function hiddenFindX(cs: ReadonlyArray<Pick<GuideCollectible, 'type' | 'x' | 'hidden' | 'collected'> & { plain?: boolean }>): number | undefined {
+  for (const c of cs) if (c.type === 'find' && c.hidden && !c.plain && !c.collected) return c.x;
   return undefined;
 }

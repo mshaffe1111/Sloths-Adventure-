@@ -29,8 +29,10 @@ function everything(): { where: string; panels: StoryPanel[] }[] {
   for (const [w, p] of Object.entries(WORLD_GATE)) all.push({ where: `world ${w} gate`, panels: p });
   for (const m of Object.values(MEMORIES)) all.push({ where: `scene ${m.id}`, panels: m.panels });
   for (let w = 1; w <= 10; w++) {
-    all.push({ where: `boss ${w} intro`, panels: bossPanels(w, 'intro', BOSS_STORIES[w].intro[0].speaker) });
-    all.push({ where: `boss ${w} defeat`, panels: bossPanels(w, 'defeat', BOSS_STORIES[w].intro[0].speaker) });
+    const who = BOSS_STORIES[w].defeat.find((l) => l.speaker !== 'Pokey' && l.speaker !== 'Dot')!.speaker;
+    // (the seventh says nothing before: his level opens on him, level710.test.ts)
+    if (BOSS_STORIES[w].intro.length) all.push({ where: `boss ${w} intro`, panels: bossPanels(w, 'intro', who) });
+    all.push({ where: `boss ${w} defeat`, panels: bossPanels(w, 'defeat', who) });
   }
   all.push({ where: 'thornbark intro', panels: thornbarkPanels('intro') }, { where: 'thornbark defeat', panels: thornbarkPanels('defeat') });
   return all;
@@ -52,8 +54,9 @@ test('the story is long: hundreds of pictures, ten worlds, a halfway scene in ev
     assert.ok(BOSS_STORIES[w], `world ${w} has a guardian`);
     // (the intro replays on every attempt, so it stays short: five lines, six where Dot gets a word in, and the General's nine, the one
     // argument of the game, 2026-10-29 story report)
-    assert.ok(BOSS_STORIES[w].intro.length >= 3 && BOSS_STORIES[w].intro.length <= (w === 10 ? 9 : w === 4 ? 6 : 5), `world ${w}: a guardian speaks before the fight`);
-    assert.ok(BOSS_STORIES[w].defeat.length >= 2 && BOSS_STORIES[w].defeat.length <= 7, `world ${w}: and after it`);
+    // (and none for the seventh: his level opens on him, level710.test.ts; the lead, 12-24)
+    assert.ok(w === 7 ? BOSS_STORIES[w].intro.length === 0 : BOSS_STORIES[w].intro.length >= 3 && BOSS_STORIES[w].intro.length <= (w === 10 ? 9 : w === 4 ? 6 : 5), `world ${w}: a guardian speaks before the fight`);
+    assert.ok(BOSS_STORIES[w].defeat.length >= 2 && BOSS_STORIES[w].defeat.length <= (w === 7 ? 8 : 7), `world ${w}: and after it`);
   }
 });
 
@@ -254,6 +257,7 @@ test('boss lines are short enough to read, and Pokey never speaks for a guardian
   for (let w = 1; w <= 10; w++) {
     for (const kind of ['intro', 'defeat'] as const) {
       const lines = BOSS_STORIES[w][kind];
+      if (w === 7 && kind === 'intro') { assert.equal(lines.length, 0, 'the Golem says nothing before his itch is gone'); continue; }
       assert.ok(lines.some((l) => l.speaker !== 'Pokey' && l.speaker !== 'Dot'), `world ${w} ${kind}: the guardian speaks`);
       for (const l of lines) assert.ok(l.text.length <= 300, `world ${w} ${kind}: "${l.text.slice(0, 30)}" is too long`);
     }
@@ -303,4 +307,23 @@ test('every stage has a real name and line of its own (no generic mission names 
     assert.ok(l.name && !/Sprint|Gauntlet|Idol Hunt|Thicket|Boss Lair|Purge/.test(l.name), `${l.id}: "${l.name}"`);
     assert.ok(l.description && !/Exit Shrine|sanctuary|reach the exit/i.test(l.description), `${l.id}: "${l.description}"`);
   }
+});
+
+test('World 7, the quiet: Pokey asks a statue that is there: the same one, in the same place, as long as he speaks to it, he looks up at it, and it is gone when he goes further in', () => {
+  const p = WORLD_MID[7], stone = p.map((q) => q.scene.actors.find((a) => a.kind === 'statue')), n = p.findIndex((q) => q.text === 'The statue said nothing.');
+  assert.equal(n, 1); assert.ok(stone[0]); for (const k of [1, 2]) assert.deepEqual(stone[k], stone[0]); assert.ok(stone.slice(3).every((a) => !a));
+  for (const k of [0, 1]) { const him = p[k].scene.actors.find((a) => a.kind === 'milo')!; assert.deepEqual(him.seq, [{ at: 0, frame: 'look_up' }]); assert.ok(him.x < stone[0]!.x && him.facing !== -1); }
+});
+
+test('World 7, an upright story picture: the painting is fitted so that its nearest trees end at the top of the screen, on a short phone and the tallest, never lower (past them it is stripes), and it is far less blown up than the whole screen', async () => {
+  const { tallStrips } = await import('./storyTall.ts'); const { stripTop } = await import('./scenery.ts'); const { sceneSpace } = await import('./storyFaces.ts');
+  for (const [cw, ch] of [[390, 844], [360, 640], [412, 915], [360, 800], [320, 568]]) {
+    const { h, top } = sceneSpace(cw, ch), floor = top + 0.8 * h, { strips, view } = tallStrips(floor), near = stripTop('near', view, (strips / 720) * 1.75);
+    assert.ok(near.top <= 0 && near.top > -60, `${cw} x ${ch}: ${Math.round(near.top)}`); assert.ok(strips < 0.72 * (h + top)); assert.ok(near.top + near.dh > floor, 'and its land goes down behind the ground');
+  }
+});
+
+test('the ending: the Golem has his company: he is there, and all ten sit at his feet, each once', async () => {
+  const p = finalePanels([]).find((q) => /all ten chairs were full/.test(q.text))!; assert.deepEqual(p.scene.actors.map((a) => a.kind), ['giant', 'ten']);
+  const { TEN } = await import('./storyTen.ts'); assert.deepEqual([...TEN].sort((a, b) => a - b), [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]);
 });

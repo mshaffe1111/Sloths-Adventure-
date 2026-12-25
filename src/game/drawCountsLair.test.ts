@@ -118,7 +118,7 @@ function lairFrame(ctx: CanvasRenderingContext2D, sim: BossPlay, at: number, zoo
   drawLairFront(ctx, lair, v, time);
   ctx.restore();
 }
-const LAIRS = ['1-10', '2-10', '3-10', '4-10', '5-10', '6-10', '7-10', '8-10', '9-10', '10-10'];
+const LAIRS = ['1-10', '2-10', '3-10', '4-10', '5-10', '6-10', '8-10', '9-10', '10-10'];
 
 for (const id of LAIRS) {
   test(`${id}: a warm lair makes no gradient and sets no shadowBlur, wherever the camera is, however it zooms, in either look`, () => withPage(() => {
@@ -168,7 +168,7 @@ for (const id of LAIRS) {
   }));
 }
 
-test('a boss winding up, his open weak point and his columns of fire, crystal and light: no gradient made on a warm frame', () => withPage(() => {
+test('a boss winding up, his open weak point and his columns of fire and light: no gradient made on a warm frame', () => withPage(() => {
   const sim = new BossPlay('9-10');
   const { ctx, n, paints } = recorder();
   const floor = sim.arena.floor;
@@ -189,7 +189,7 @@ test('a boss winding up, his open weak point and his columns of fire, crystal an
     assert.equal(made('stun', move, 0.2 + f / 30), idle, `the open weak point, frame ${f}`);
   }
   assert.ok([...gradsOf(paints)].some((g) => g.stops[1]?.[1] === 'rgba(253,224,71,0.7)'), 'the weak point\'s glow was painted');
-  for (const look of ['lava', 'crystal', '']) {
+  for (const look of ['lava', '']) {
     const col = (x: number) => ({ id: 1, kind: 'column', x, y: floor - 60, floorY: floor, w: 60, h: 120, vx: 0, vy: 0, warn: 0, warnMax: 1, life: 0.5, maxLife: 1, dmg: 1, dir: 1, color: '#f97316', color2: '#7c2d12', look, seed: 1 }) as never;
     drawHazards(ctx, [col(200)], 40);
     const g = n.gradients || 0;
