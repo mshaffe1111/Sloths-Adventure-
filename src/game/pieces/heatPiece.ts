@@ -6,7 +6,7 @@ import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece
 import { inW9, wearW9 } from '../w9Paint.ts';
 import { sound } from '../audio.ts';
 import { HEAT, HEAT_MOMENTS, coolFloors, coolX, inCool, nextCool, type HeatDoor, newHeatRun, onHot, paceOf, stepHeat, type CoolRow, type HeatEvent, type HeatRun, type HotRow } from '../heatGround.ts';
-import { askHeat, drawCool, drawHot, drawHotHim, drawPatch, drawShimmer, drawSteam, hotFoot, warmHeat } from '../heatArt.ts';
+import { askHeat, drawCool, drawHot, drawHotHim, drawFootSteam, drawPatch, drawShimmer, drawSteam, hotFoot, warmHeat } from '../heatArt.ts';
 
 /** stretches said for one step: the rows are kept and used again, nothing is made in play */
 class Said {
@@ -83,11 +83,12 @@ export class HeatPiece implements StagePiece, HeatDoor {
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
     const v = host.view, x0 = v.x - 40, x1 = v.x + v.w + 40;
     if (layer === 'front' && this.show) drawShimmer(ctx, this.show.at, (host.t - this.show.t) / HEAT.shimmer);
-    if (layer === 'front') { drawSteam(ctx, host.player, this.run, this.hot, host.t); return; }
+    if (layer === 'front') { drawSteam(ctx, host.player, this.run, host.t); return; }
     for (const h of this.hots) if (h.x1 > x0 && h.x0 < x1 && h.y > v.y - 60 && h.y < v.y + v.h + 120) drawHot(ctx, h, host.t, x0, x1, this.cools, this.coolNows.rows);
     for (const h of this.hotNows.rows) if (h.x1 > x0 && h.x0 < x1) drawHot(ctx, h, host.t, x0, x1, this.cools, this.coolNows.rows);
     for (const c of this.coolNows.rows) if (c.x1 > x0 && c.x0 < x1) drawPatch(ctx, c);
     for (const c of this.cools) if (c.y > v.y - 60 && c.y < v.y + v.h + 300) drawCool(ctx, c, host.t, x0, x1);
+    drawFootSteam(ctx, host.player, this.run, this.hot, host.t);
   }
   drawHero(ctx: CanvasRenderingContext2D, host: PieceHost): boolean { return drawHotHim(ctx, host.player, this.run, this.hot, host.t); }
 }

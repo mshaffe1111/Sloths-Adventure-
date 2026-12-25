@@ -1,6 +1,6 @@
 # 9-1 Pepper Air, third round (ENG-W6LEAF, Fri 12-25)
 
-**Pages:** gray `python3 tools/testlink/build.py --toy w91`, painted `--toy w91p` (ART-W6's 807863ca7 is in): one layout, one set of rules.
+**Pages:** gray `python3 tools/testlink/build.py --toy w91`, painted `--toy w91p` (ART-W6's 4e1006ea5 is in): one layout, one set of rules.
 
 **Who is he fond of, and what does that one do?** The jaguars he bounces on. A tree beside one gives it shade: it rolls into it and sleeps there. At the end the last one, who threw him into the pool, comes in too and floats on his back; who climbs on his belly now is not thrown, he may lie there and is carried to the far rim. No word, no skill, nothing to lose.
 
