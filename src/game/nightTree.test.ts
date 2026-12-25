@@ -319,7 +319,7 @@ test('TWO FRIENDS: she who comes to look is not bumped over, she only hops; and 
 // (W8-PITCH-1's five, 12-24)
 test('IT HAS AN END: in the last tree he sleeps on, nobody gets up again, and no thumb wakes him; and at the next tree, the old thumb still down, he stands till a new one', () => {
   const { r, P } = toy('w88'); const bed = () => { const T = P.tree, h = T.hollows.find((q) => !q.up)!; let k = 0; T.beasts.forEach((b, i) => { const pal = T.r.beasts[i].twin ? T.beasts[i - 1].hollow : -1; if (T.hollows[k] === h) k++; const at = pal >= 0 ? pal : k++; Object.assign(b, { mode: 'bed', hollow: at, x: T.hollows[at].x, y: T.hollows[at].y, up: -1 }); T.hollows[at].full ??= i; }); r.stand(h.x - h.end * 70, T.r.floor); };
-  for (let n = 0; n < 2; n++) { const was = P.tree; bed(); let f = 0; for (; f < 200 && P.tree === was && !P.doors; f++) r.frame({ right: true });
+  for (let n = 0; n < 2; n++) { const was = P.tree; bed(); let f = 0; for (; f < (n ? 45 * 30 : 200) && P.tree === was && !P.doors; f++) r.frame({ right: true });
     // (after the second one the three doors: he creeps by them, and on)
     if (P.doors) { assert.equal(n, 1); const h = new TreeHand(P, 6, false, 3); wait(r, 2); for (f = 0; f < 60 * 30 && P.doors; f++) r.frame(h.pad(r.p)); assert.ok(!P.doors && P.tree.worn?.leaf && P.tree.worn.cap && P.tree.worn.feather, `${f / 30} s`); for (f = 0; f < 3; f++) r.frame({ right: true }); }
     assert.ok(P.tree !== was, 'the next tree'); const x = r.p.x; for (f = 0; f < 45; f++) r.frame({ right: true }); assert.ok(Math.abs(r.p.x - x) < 3, `the old thumb: ${r.p.x - x}`); wait(r, 2); for (f = 0; f < 12; f++) r.frame({ left: true }); assert.ok(r.p.x < x - 15, 'a new one'); }
@@ -440,15 +440,50 @@ test('BY HIS DOING WHILE HE IS TRYING (READ-2, 12-24): z\'s over her, and he run
     { const { t } = make(); assert.ok(has(run(t, TREE.sat + 1, busy), 'over'), 'nor does he run for ever'); }
   }
 });
-test('SEEN BEFORE HE TOUCHES HER (READ-2, 12-24): she is over, and the beds with room light up as she lies, till he has rolled one of them; after that at his touch', () => {
+test('SEEN BEFORE HE TOUCHES HER (READ-2, 12-24): she is over, and the beds with room light up as she lies, the tenth time as the first (READ-1, 12-25: she lay there and no door was lit)', () => {
   const t = tree([{ kind: 'tayra', up: 2, x: 300 }]), h = t.hollows.filter((q) => q.up === 2); assert.deepEqual(bump(t, 2, 300), ['bump', 'over0']); run(t, 1); assert.ok(h.length === 2 && h.every((q) => q.glow > 0), 'both lit, and he has touched nobody');
-  const u = tree([{ kind: 'tayra', up: 2, x: 300 }]); u.rolled = true; bump(u, 2, 300); run(u, 1); assert.ok(u.hollows.every((q) => q.glow <= 0), 'he knows by then');
+  const u = tree([{ kind: 'tayra', up: 2, x: 300 }]); u.rolled = true; bump(u, 2, 300); run(u, 1); assert.ok(u.hollows.filter((q) => q.up === 2).every((q) => q.glow > 0), 'and so again once he knows');
 });
-test('HE NEVER LEAVES THE PICTURE (READ-2, 12-24): in the level\'s trees of two storeys his highest double hop from the top bough is in it, head and all; in the one of three his head goes into the leaves, and most of him stays', () => {
+test('HE NEVER LEAVES THE PICTURE (READ-2, 12-24): in every tree of the level his highest double hop from the top bough is in it, head and all; where there is no room over it the picture goes up with him, and down again (READ-1, 12-25)', () => {
   for (const set of ['normal', 'easy'] as const) for (let k = 0; k < 3; k++) for (const second of [9, 12, 15, 18]) {
     const r = chairToy(NIGHT_TREE_TOY, () => nightTreeLayout('w88'), set), P = (r.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'nightTree') as unknown as NightTreePiece, plant = P as unknown as { plant(l: unknown): void; laid: { next?: unknown } }; for (let n = 0; n < k; n++) plant.plant(plant.laid.next);
     const T = P.tree, up = Math.max(...T.r.boughs.map((b) => b.up)), y = boughY(T.r, up); (T as unknown as { came: number; stamped: number }).came = -999; Object.assign(r.p, { x: T.r.x + 60, y, vx: 0, vy: 0, grounded: true }); for (let f = 0; f < 5; f++) r.frame({});
-    let top = y; for (let f = 0; f < 60; f++) { r.frame(f === 0 || f === second ? { press: true, jump: true } : { jump: true }); top = Math.min(top, r.p.y); }
-    const out = P.oneScreen.y0 - (top - TREE.tall); assert.ok(up > 2 ? out <= 32 : out <= 0, `${set}, tree ${k + 1}, the second hop after ${second}: ${out.toFixed(0)} px of him out`); assert.ok(y - top > 90, 'and he hops as high as ever');
+    let top = y, out = -Infinity; const y0 = P.oneScreen.y0; for (let f = 0; f < 75; f++) { r.frame(f === 0 || f === second ? { press: true, jump: true } : { jump: true }); top = Math.min(top, r.p.y); out = Math.max(out, P.oneScreen.y0 - (r.p.y - TREE.tall)); }
+    for (let f = 0; f < 60; f++) r.frame({}); assert.ok(Math.abs(P.oneScreen.y0 - y0) < 0.5, 'and it is back where it was');
+    assert.ok(out <= 0, `${set}, tree ${k + 1}, the second hop after ${second}: ${out.toFixed(0)} px of him out`); assert.ok(y - top > 90, 'and he hops as high as ever');
+  }
+});
+
+// ---- the lead's six, after READ-1 (12-25)
+/** a tree of the level by its number, from 0 */
+const treeOf = (n: number): NightTreeRow => { let q = nightTreeLayout('w88').beats[0].nightTree!; for (let k = 0; k < n; k++) q = q.next!; return q; };
+test('A DOOR IS LIT WHEREVER SHE LIES, the tenth time as the first: on her own storey; else on the next one down with room; else on the lowest over her', () => {
+  const lit = (full: number[], up: number) => { const t = tree([{ kind: 'tayra', up, x: 300 }], full); t.rolled = true; bump(t, up, 300); run(t, 1); assert.equal(t.beasts[0].mode, 'over'); return [...new Set(t.hollows.filter((q) => q.glow > 0).map((q) => q.up))]; }, on = (...ups: number[]) => R.hollows.flatMap((h, i) => (ups.includes(h.up) ? [i] : []));
+  for (const up of [1, 2]) assert.deepEqual(lit([], up), [up]);
+  assert.deepEqual(lit(on(2), 2), [1]); assert.deepEqual(lit(on(2, 1), 2), [0]); assert.deepEqual(lit(on(0, 1), 1), [2]); assert.deepEqual(lit(on(0, 1, 2), 1), [3]);
+});
+test('ONE PUSH, ONE END: rolled at the trunk with no bed from there down, up she runs and into the first open bed at that end, bumped before or not, tired or not', () => {
+  for (const set of [false, true]) for (const [late, met] of [[0, false], [0, true], [3, true]] as const) for (const free of [2, 3]) {
+    const t = tree([{ kind: 'tayra', up: 1, x: 120, over: true }], R.hollows.flatMap((h, i) => (h.end < 0 && h.up === free ? [] : [i])), set); Object.assign(t.beasts[0], { late, met }); const out = roll(t, 0, -1, 5);
+    assert.ok(has(out, 'climbs') && t.beasts[0].mode === 'bed' && t.hollows[t.beasts[0].hollow].up === free, `${set ? 'easy' : 'normal'}, over ${late}, bed on ${free}: ${t.beasts[0].mode} on ${t.beasts[0].up}, ${out.map((e) => e.what)}`);
+  }
+});
+test('TWO FRIENDS FAR OVER HIM, and he waits below: one of them comes to the edge, looks down and yawns; not while he is right under them', () => {
+  for (const [he, does] of [[0, true], [2, false]] as const) { const t = new NightTree(treeOf(1), false); t.beasts.slice(0, 2).forEach((b, i) => Object.assign(b, { mode: 'stroll', up: 3, x: t.r.x + 60 + i * 90, y: boughY(t.r, 3), d: 1 })); let becks = 0, edge = Infinity;
+    for (let f = 0; f < 8 * 30; f++) { t.step(DT, { x: t.r.x + (he ? 500 : 480), y: boughY(t.r, he), vx: 0, vy: 0, grounded: true, steer: 0 }); const b = t.beasts.find((q) => q.becks > 0.9 && q.becks < TREE.becks); if (b) { becks++; const k = t.r.boughs.find((q) => q.up === 3 && q.x0 <= 0)!; edge = Math.min(edge, t.r.x + k.x1 - b.x); } }
+    assert.equal(becks > 0, does, `he on storey ${he}: ${becks}`); if (does) assert.ok(edge < 40, `${edge} from the edge`); }
+});
+test('HER LIGHT KEEPS HER AWAKE: with the bird up in the last tree the nest is lit before he does anything, it is in her eyes; it swings, the light sinks, she follows it for over a second, and is over', () => {
+  for (const set of ['normal', 'easy'] as const) {
+    const t = new NightTree(treeOf(2), set === 'easy'), b = t.beasts[2], n = t.nest!; [0, 1].forEach((i) => { Object.assign(t.beasts[i], { mode: 'bed', hollow: i }); t.hollows[i].full = i; }); Object.assign(b, { mode: 'stroll', up: 2, x: t.r.x + 90, y: boughY(t.r, 2), d: -1 }); const him: TreeHim = { x: t.r.x + 430, y: t.r.floor, vx: 0, vy: 0, grounded: true, steer: 0 };
+    let glare = 0; for (let f = 0; f < 45; f++) { t.step(DT, him); glare = Math.max(glare, b.glare); } assert.ok(n.lit > 0.95 && glare > 0.8, `${n.lit} ${glare}`); assert.equal(b.mode, 'stroll');
+    n.om = 1.7; n.shoves = 1; let s = 0, low = 1; for (; s < 4 && (b.mode as string) === 'stroll'; s += DT) { t.step(DT, him); low = Math.min(low, n.lit); } assert.ok((b.mode as string) === 'over' && s > 1 && s < 3, `${set}: ${b.mode} after ${s}`); assert.ok(low < 0.4, `the light: ${low}`);
+  }
+});
+test('TWO FRIENDS ON A SHORT BOUGH, one by the bark and one by the edge: they lie still, and get up in their time (they had shoved each other to and fro for a minute)', () => {
+  for (const set of [false, true]) for (const [a, c] of [[39, 85], [30, 70], [45, 120], [85, 39]]) {
+    const t = new NightTree(treeOf(1), set), l = t.r.x; for (const [i, x] of [a, c].entries()) Object.assign(t.beasts[i], { mode: 'over', up: 2, x: l + x, y: boughY(t.r, 2), t: 6, dozes: true }); t.hollows.forEach((h) => { if (h.up === 2) h.full = 2; }); Object.assign(t.beasts[2], { mode: 'bed' });
+    let way = 0, late = 0; for (let f = 0; f < 14 * 30; f++) { const w = [0, 1].map((i) => t.beasts[i].x); t.step(DT, FAR); if ([0, 1].every((i) => t.beasts[i].mode === 'over')) { late = f / 30; if (f > 60) way += Math.abs(t.beasts[0].x - w[0]) + Math.abs(t.beasts[1].x - w[1]); } }
+    assert.ok(way < 12, `${a}, ${c}: ${way.toFixed(0)} px to and fro`); assert.ok(late < 11, `${a}, ${c}: ${late} s on their backs`);
   }
 });

@@ -16,7 +16,7 @@ export const NEST = {
   /** it rocks while its swing is wider than this (rad); she sees it from so far (px) */
   rocks: 0.075, sees: 235,
   /** she has looked so long (s): over she goes; what she has looked wears off at half that pace when it hangs still; lulled she lies so much longer (s) */
-  lulls: { normal: 3.3, easy: 2.2 }, /** the harpy whose nest it is: one good push, wherever she is on her boughs */ /* SHE ANSWERS AT ONCE: his push, and she yawns and goes over. It was 2 s, and he took it for her own doing (READ-2, 12-24) */ hers: { normal: 0.9, easy: 0.8 }, longer: 3, /** her yawn before it (s) */ yawns: 0.8,
+  lulls: { normal: 3.3, easy: 2.2 }, /** the harpy whose nest it is: one good push, wherever she is on her boughs */ /* SHE ANSWERS AT ONCE: his push, and she yawns and goes over. It was 2 s, and he took it for her own doing (READ-2, 12-24) */ hers: { normal: 1.5, easy: 1.2 }, longer: 3, /** her yawn before it (s) */ yawns: 0.8,
   /** IT ANSWERS ONLY HIS PUSH (READ-1, cold, 12-24: it swung by itself, she slept, and whoever waited never found the best joke). Nobody has pushed it for so long, she alone being up (s), and the little ones want to swing: eyes open, all
    *  of them lean to and fro together, so long (s), and it does not go; again after so long (s) */
   asks: 20, leans: 3.2, again1: 9, /** she looks at it already as he bumps her again: over in so long (s) */ soon: 0.5, /** the light in it has asked him so long before she may doze off for lack of him, however late it is (s) */ asked: 8,
@@ -33,6 +33,8 @@ export class Cradle {
   /** bumps by its harpy so far */ bumps = 0;
   /** a bump by its harpy: it lights up, and one look of theirs. It does not swing */
   /** the light has been in it so long (s) */ shone = 0;
+  /** its harpy is up: the light is on */
+  wakes() { this.lights = true; }
   stir() { this.lights = true; this.bumps++; this.idle = 0; if (!this.gets && this.asks < 0) this.asks = 0; }
   /** he waits, and nothing has been tried (dt s more of it) */
   waits(dt: number) { if (this.gets) { this.idle = 0; return; } if ((this.idle += dt) >= NEST.asks) { this.idle = NEST.asks - NEST.again1; this.lights = true; this.asks = 0; } }
@@ -50,7 +52,7 @@ export class Cradle {
     if (Math.abs(this.th) > NEST.most) { this.th = Math.sign(this.th) * NEST.most; this.om *= 0.4; }
     if (this.swing < 0.008) this.th = this.om = 0;
     this.rest = Math.max(0, this.rest - dt); this.says = Math.max(0, this.says - dt); this.hot = Math.max(0, this.hot - dt / NEST.cools);
-    if (this.lights) { this.lit = Math.min(1, this.lit + dt * 5); this.shone += dt; } if (this.asks >= 0 && (this.asks += dt) > NEST.leans) this.asks = -1;
+    if (this.lights) { /* (it swings: the light sinks with it) */ const to = this.gets ? 0.18 : 1; this.lit += Math.max(-dt * 2.4, Math.min(dt * 5, to - this.lit)); if (this.bumps) this.shone += dt; } if (this.asks >= 0 && (this.asks += dt) > NEST.leans) this.asks = -1;
     if (!him || this.rest > 0 || Math.hypot(him.vx, him.vy) < 40) return false;
     const n = this.at;
     if (Math.abs(him.x - n.x) > NEST.wide + 24 || him.y - 89 > n.y + NEST.tall || him.y < n.y - NEST.tall) return false;

@@ -15,7 +15,7 @@ import { threadFixtureLevel } from '../game/threadFixtureStage.ts';
 import { sound } from '../game/audio.ts';
 
 /** a toy: its stage's id, what it has to choose from, how each is laid, and the one line he is told until `gone` says he has seen it */
-export interface Toy { id: string; ways: ReadonlyArray<readonly [string, string]>; lay(way: string, setting: 'normal' | 'easy', seed: number): DirectLayout; line: string; gone(pieces: ReadonlyArray<{ kind: string }>): boolean; /** the line only while he is here (unset: from the start) */ here?(x: number, way: string): boolean; /** sideways the line stands at the left, clear of the middle */ aside?: true; /** it is over, and stays as it is: the button, low, nothing over the picture */ ends?(pieces: ReadonlyArray<{ kind: string }>): boolean }
+export interface Toy { id: string; ways: ReadonlyArray<readonly [string, string]>; lay(way: string, setting: 'normal' | 'easy', seed: number): DirectLayout; line: string; /** and a second one, as long as it is given (he does nothing for a while) */ later?(pieces: ReadonlyArray<{ kind: string }>): string | null; gone(pieces: ReadonlyArray<{ kind: string }>): boolean; /** the line only while he is here (unset: from the start) */ here?(x: number, way: string): boolean; /** sideways the line stands at the left, clear of the middle */ aside?: true; /** it is over, and stays as it is: the button, low, nothing over the picture */ ends?(pieces: ReadonlyArray<{ kind: string }>): boolean }
 
 export function ToyPage({ toy }: { toy: Toy }) {
   const canvas = React.useRef<HTMLCanvasElement>(null);
@@ -26,7 +26,7 @@ export function ToyPage({ toy }: { toy: Toy }) {
   const seed = React.useRef(1);
   const [open, setOpen] = React.useState(false);
   const [done, setDone] = React.useState(false);
-  const [told, setTold] = React.useState(true);
+  const [later, setLater] = React.useState<string | null>(null); const [told, setTold] = React.useState(true);
   const [rests, setRests] = React.useState(false);
   const [here, setHere] = React.useState(!toy.here);
   const [muted, setMuted] = React.useState(sound.isMuted);
@@ -50,7 +50,7 @@ export function ToyPage({ toy }: { toy: Toy }) {
     start();
     // (the line goes the moment the picture opens: nothing lies over it)
     let raf = 0;
-    const look = () => { raf = requestAnimationFrame(look); const f = (engine.current as unknown as { pieces: Array<{ kind: string }> } | null)?.pieces; if (f && toy.gone(f)) setTold(false); if (f && toy.ends?.(f)) setRests(true); if (toy.here && f) setHere(toy.here((engine.current as unknown as { player: { x: number } }).player.x, kind.current)); };
+    const look = () => { raf = requestAnimationFrame(look); const f = (engine.current as unknown as { pieces: Array<{ kind: string }> } | null)?.pieces; if (f && toy.gone(f)) setTold(false); if (f && toy.later) setLater(toy.later(f)); if (f && toy.ends?.(f)) setRests(true); if (toy.here && f) setHere(toy.here((engine.current as unknown as { player: { x: number } }).player.x, kind.current)); };
     look();
     (window as unknown as { __toy?: unknown }).__toy = { engine: () => engine.current };
     return () => { cancelAnimationFrame(raf); engine.current?.stop(); };
@@ -61,7 +61,7 @@ export function ToyPage({ toy }: { toy: Toy }) {
       <canvas ref={canvas} className="ft-canvas" />
       {!done && !rests && <ControlSwitch inputEngine={input} world={7} />}
       <button type="button" className="ft-chip" aria-label="Switch" aria-expanded={open} onClick={() => setOpen(!open)}>•••</button>
-      {told && here && !done && !rests && !open && <p className={toy.aside ? 'ft-line ft-aside' : 'ft-line'}>{toy.line}</p>}
+      {((told && here) || later) && !done && !rests && !open && <p className={toy.aside ? 'ft-line ft-aside' : 'ft-line'}>{later ?? toy.line}</p>}
       {open && (
         <div className="ft-pick" role="dialog" aria-label="The toy">
           <div className="ft-row">

@@ -60,7 +60,7 @@ const SAYS: ReadonlyArray<readonly [piece: string, word: Word, n: number, why: s
   ['helpSlabPiece', 'Knock', 1, 'the slab that comes to help is out (was a landing rock)'],
   ['nightTreePiece', 'TreeClimb', 2, 'one of them climbs the bark; he climbs the rungs inside, up to the next tree'],
   ['nightTreePiece', 'VineGrab', 1, 'he shoves the babies\' nest: it hangs on a liana, and that creaks (was claws on bark)'],
-  ['nightTreePiece', 'Knock', 7, 'one rolls over; a hollow is full, or taken as she is pushed toward it; the tree\'s log, over the log\'s own; through a hollow; he bounces; one is woken (were a landing rock, the boing, leaves, a creaking vine)'],
+  ['nightTreePiece', 'Knock', 8, 'the one who only pretends opens an eye, and stands still as he looks; one rolls over; a hollow is full, or taken as she is pushed toward it; the tree\'s log, over the log\'s own; through a hollow; he bounces; one is woken (were a landing rock, the boing, leaves, a creaking vine)'],
   ['picturePiece', 'RockWarn', 1, 'the stone over the way shivers: the grit that comes before it'],
   ['picturePiece', 'RockFalls', 1, 'and it is down: one stone to a picture', 5],
   ['rollerPiece', 'Knock', 3, 'its laugh, three times a second; it sets off, it is in, it goes over the edge; the arm that points taps (were the boing, a landing rock)'],

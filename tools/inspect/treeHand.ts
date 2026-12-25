@@ -52,6 +52,7 @@ export class TreeHand {
   private minds = (globalThis as { process?: { env: Record<string, string | undefined> } }).process?.env?.HEED !== '0';
   /** would a bump there wake somebody */
   private loud(up: number, x: number): boolean { return this.minds && this.P.tree.hears(up, x).length > 0; }
+  private slyFor = 0; private slys = (globalThis as { process?: { env: Record<string, string | undefined> } }).process?.env?.SLY !== '0';
   private zs = (globalThis as { process?: { env: Record<string, string | undefined> } }).process?.env?.ZS !== '0';
   private waits = (globalThis as { process?: { env: Record<string, string | undefined> } }).process?.env?.FRIEND === '1';
   /** how often he found no quiet place, and bumped a loud one */
@@ -108,6 +109,14 @@ export class TreeHand {
     if (!p.grounded) { this.air++; return { jump: this.air < 4, ...this.lean }; }
     this.air = 0; this.lean = {};
     const open = T.hollows.filter((h) => h.full === null);
+    // (one of them only pretends: her eye; he goes for his own bed; she is out: up to her, to the side of her where the edge is, and at her. SLY=0: he goes for his bed and no more)
+    if (T.sly && T.sly.phase !== 'in') {
+      const s = T.sly, h = open.filter((q) => q !== T.hollows[T.beasts[T.r.sly!].hollow])[0]; this.meet = null; this.slyFor = s.phase === 'out' ? this.slyFor + 1 : 0;
+      if (this.slyFor <= this.react || !this.slys) return !h ? {} : h.up === me ? (Math.abs(p.x - h.x) < TREE.his - 8 ? {} : this.to(p, h.x, 20)) : this.travel(p, me, h.up, h.x);
+      const up = T.beasts[T.r.sly!].up; if (up !== me) return this.travel(p, me, up, s.x - s.end * 60);
+      const on: Pad = s.end > 0 ? { right: true } : { left: true }, off: Pad = s.end > 0 ? { left: true } : { right: true }, side = (s.x - p.x) * s.end;
+      return side > 0 ? on : off;
+    }
     if (T.calm >= 0 && (this.thumb || this.lag)) return {}; // (all in bed, nothing to do: he lets go)
     if (T.calm >= 0) { const h = open[0]; if (!h) return {}; if (h.up === me) return Math.abs(p.x - h.x) < TREE.his - 8 ? {} : this.to(p, h.x); return this.travel(p, me, h.up, h.x); }
     // (z's over one of them, and nobody lies: he goes under her and knocks, as READ-2 did, 12-24; anywhere near is near enough. ZS=0: he knows nothing of it)
