@@ -121,6 +121,8 @@ export class TroopPiece implements StagePiece {
   /** the lean that belongs to a flick kept; and she has held on to him once already, this time */
   private keptLean: -1 | 0 | 1 = 0;
   private spared = 0;
+  /** the jump that brought him into her hands is no flick (SCOUT-W7, 12-25: it used up her one patience before he had done anything) */
+  private jumped = 0;
   /** THE PALE ONE HAS HAD HIM SO OFTEN THAT SHE CAN NOT ANY MORE: from then on she laughs, both hands over her mouth, and he goes by (the chain's pale ones do it too, chain.ts tires). Nobody says so */
   private readonly had: number[] = [];
   private rowsNow: MonkeyRow[] | null = null;
@@ -169,7 +171,7 @@ export class TroopPiece implements StagePiece {
   step(dt: number, host: PieceHost) {
     if (this.row.level) this.speaks(host);
     this.t = host.t; this.easy = host.easy;
-    const p = host.player, rows = this.rows, thumb = host.held ?? { steer: 0, jump: false }, flick = thumb.jump && !this.pressed;
+    const p = host.player, rows = this.rows, thumb = host.held ?? { steer: 0, jump: false }, flick = thumb.jump && !this.pressed && this.jumped <= 0; this.jumped = Math.max(0, this.jumped - dt);
     this.pressed = thumb.jump; this.thumb = thumb.steer;
     for (const [i, c] of this.chains) if (i !== this.by && c.on) c.phase += c.w * dt;
     if (this.by >= 0) {
@@ -283,7 +285,7 @@ export class TroopPiece implements StagePiece {
       // (the first of them reaches down for him as he comes under it)
       const i = rows.findIndex((m, k) => m.first && host.t >= this.freeAt[k] && eyesOpen(m, host.t) && Math.hypot(p.x - m.x, p.y - HANG_DROP - (m.y + TROOP.L)) < TROOP.scoop && Math.abs(p.x - m.x) < 46);
       // (it winds up first: back, and then on)
-      if (i >= 0) { this.take(i, p.x, p.y - HANG_DROP, rows[i + 1] && rows[i + 1].x < rows[i].x ? 1 : -1); this.walked = host.steer ?? 0; }
+      if (i >= 0) { this.take(i, p.x, p.y - HANG_DROP, rows[i + 1] && rows[i + 1].x < rows[i].x ? 1 : -1); this.walked = host.steer ?? 0; this.jumped = TROOP.jumped; }
     }
     this.hold(host, dt);
   }
