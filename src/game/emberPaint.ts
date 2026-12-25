@@ -62,3 +62,15 @@ export function paintWick(g: G, x: number, y0: number, end: number, dx: number, 
 export function paintStep(g: G, x: number, y: number): void { stamp(g, 'step', x - 110, y - 8); }
 /** the look from high above: from `top` down on x, on the ground at y; `half`: half the patch */
 export function paintLook(g: G, x: number, y: number, top: number, lean: number, half: number, k: number): void { const a = g.globalAlpha, op = g.globalCompositeOperation; g.globalCompositeOperation = 'lighter'; g.globalAlpha = a * k; g.save(); g.transform(1, 0, -lean / Math.max(1, y - top), 1, x, y); stamp(g, 'beam', -90 * (half / 74), top - y, 180 * (half / 74), y - top); g.restore(); stamp(g, 'patch', x - 90 * (half / 80), y - 15, 180 * (half / 80), 36); g.globalAlpha = a; g.globalCompositeOperation = op; }
+/**
+ * THE NIGHT PAST THE LIGHT (the lead, 12-25: "night, not nothing"): from `e` on it grows deeper over a long way, a deep red-brown, never quite shut: the hills and the road stand in it as outlines. Nothing in it is as
+ * light as a coal. `posts`: the lamps that stand in it, as outlines a little lighter than the night, the first plainest: there is more road
+ */
+const NIGHT = '19, 7, 11', STEPS = [[0, 0], [0.12, 0.2], [0.3, 0.6], [0.5, 0.78], [0.75, 0.88], [1, 0.91]] as const, LONG = 300;
+export function paintNight(g: G, e: number, x1: number, y0: number, y1: number, posts: ReadonlyArray<{ x: number; y: number; floor: number }>): void {
+  const x0 = e - 30, gr = g.createLinearGradient(x0, 0, x0 + LONG, 0); for (const [q, a] of STEPS) gr.addColorStop(q, `rgba(${NIGHT}, ${a})`);
+  g.fillStyle = gr; g.fillRect(x0, y0, x1 - x0, y1 - y0);
+  g.fillStyle = 'rgb(74, 32, 33)'; const al = g.globalAlpha;
+  posts.forEach((p, i) => { if (p.x < e + 60 || p.x > x1 + 40) return; g.globalAlpha = al * (0.62 - Math.min(0.3, i * 0.1)); g.beginPath(); g.moveTo(p.x - 24, p.y); g.lineTo(p.x + 24, p.y); g.lineTo(p.x + 12, p.y + 17); g.lineTo(p.x + 4, p.y + 17); g.lineTo(p.x + 4, p.floor - 7); g.lineTo(p.x + 17, p.floor - 7); g.lineTo(p.x + 17, p.floor); g.lineTo(p.x - 17, p.floor); g.lineTo(p.x - 17, p.floor - 7); g.lineTo(p.x - 4, p.floor - 7); g.lineTo(p.x - 4, p.y + 17); g.lineTo(p.x - 12, p.y + 17); g.closePath(); g.fill(); });
+  g.globalAlpha = al;
+}

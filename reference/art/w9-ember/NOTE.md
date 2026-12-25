@@ -13,3 +13,5 @@ Made here with `ember.py`, no Hugging Face, $0. One sheet, `src/assets/w9/w9-emb
 Stills: `9-4-sideways.webp`, `9-4-upright.webp`; the sheet: `sheet.webp`.
 
 `ember.py` draws with `../w9-pepper/wood.py` and `../w8-moth/nightwood.py` (both by ART-W6, on their levels' branches).
+
+**Second round (the lead, 12-25):** the dark past the light is night now, not a wall: a deep red-brown that deepens over 300 px and never quite shuts, hills and road in it as outlines, the next lamps' posts a little lighter (`paintNight`). The mat is read when the last light comes to it, not before. The bones and the skull in World 9's ground are a snail shell and a fern's print on newly laid levels (`fossil.py`, `w9/w9-fossil.webp`, `w810FaceArt.ts`); shipped World 9 keeps its own.

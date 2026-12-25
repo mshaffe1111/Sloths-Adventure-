@@ -2,7 +2,7 @@
  * pieces/lampRoadPiece — THE LAMPS HE LIGHTS BY LETTING THE FIRE PAST HIM on the piece hook (lampRoad.ts has the rules; its coals are fireLine.ts's, run by `Fires`; ENG-W9FIRE). What is lit stays lit, a lost
  * life and all. It holds him at the end of the light (never a step into the dark), and paints the dark. It names no stage.
  */
-import { inEmber, paintLamp, paintStep, paintWick, wearEmber } from '../emberPaint.ts';
+import { inEmber, paintLamp, paintNight, paintStep, paintWick, wearEmber } from '../emberPaint.ts';
 import { sound } from '../audio.ts';
 import { drawEmber, drawGlow } from '../emberArt.ts';
 import { catches, lightEnd, newStand, ROAD, standNow, stepStand, type Lamp, type LampRoadRow, type LampStand, type StandRun } from '../lampRoad.ts';
@@ -150,21 +150,24 @@ export class LampRoadPiece implements StagePiece {
         if (on > 0) if (inEmber()) this.pool(ctx, i, s, next, on, host); else this.cone(ctx, i, s, next, on, host);
         s.lamps.forEach((l, k) => this.lamp(ctx, l, s, i, k, host.t));
       });
-      if (this.row.mat) this.mat(ctx, this.row.mat);
+      if (this.row.mat) this.mat(ctx, this.row.mat, last);
       this.fires.drawUnder(ctx, host);
       return;
     }
     const e = this.shownEnd;
     if (e < x1 && (this.now || e < this.row.end)) {
-      if (inEmber()) { const g = ctx.createLinearGradient(e - 30, 0, e + 82, 0); for (const [q, a] of [[0, 0], [0.3, 0.16], [0.6, 0.62], [0.85, 0.93], [1, 1]] as const) g.addColorStop(q, `rgba(${DARK}, ${a})`); ctx.fillStyle = g; ctx.fillRect(e - 30, v.y - 20, 112, v.h + 40); } else
+      if (inEmber()) paintNight(ctx, e, x1 + 20, v.y - 20, y1 + 20, this.ahead()); else {
       for (let k = 0; k < 5; k++) { ctx.fillStyle = `rgba(${DARK}, ${0.17 + k * 0.17})`; ctx.fillRect(e + k * 16, v.y - 20, 16, v.h + 40); }
-      ctx.fillStyle = `rgb(${DARK})`; ctx.fillRect(e + 80, v.y - 20, Math.max(0, x1 - e), y1 - v.y + 40);
+      ctx.fillStyle = `rgb(${DARK})`; ctx.fillRect(e + 80, v.y - 20, Math.max(0, x1 - e), y1 - v.y + 40); }
     }
     // (a quiet stand: a light rests in the dark, and does what he does: he hops, it hops; again, and it hops twice)
     const n = this.now;
     if (n?.s.quiet && host.player.x >= n.s.x0 && !this.fires.list.length) { const u = (this.t - n.r.shown) / ROAD.hop, up = u >= 0 && u < n.r.times ? Math.sin((u % 1) * Math.PI) : 0; drawGlow(ctx, Math.min(x1 - 34, n.s.edge + 110), n.s.floor - 22 - up * 78, 34 + 14 * up, 0.55 + 0.45 * up); }
     this.fires.drawOver(ctx, host);
   }
+  /** the lamps further on, as they stand (paint: their outlines in the night) */
+  private ahead(): Array<{ x: number; y: number; floor: number }> { return (this.posts ??= this.row.stands.flatMap((s) => [...s.lamps].reverse().map((l) => ({ x: l.x, y: s.floor - l.up, floor: s.floor })).sort((a, b) => a.x - b.x))); }
+  private posts?: Array<{ x: number; y: number; floor: number }>;
   /** 0 to 1: how far the light of the last lamp has run down the road to the door */
   private lastLit(): number { const s = this.row.stands.at(-1); return s && this.runs[this.runs.length - 1].done ? Math.max(0, Math.min(1, (this.shownEnd - s.edge) / Math.max(1, this.row.end - s.edge))) : 0; }
   /** 0 to 1: how far a lamp's wick has burnt up into its bowl */
@@ -211,8 +214,9 @@ export class LampRoadPiece implements StagePiece {
     if (paint) return;
     ctx.fillStyle = IRON; ctx.beginPath(); ctx.moveTo(l.x - 24, y); ctx.lineTo(l.x + 24, y); ctx.lineTo(l.x + 13, y + 17); ctx.lineTo(l.x - 13, y + 17); ctx.closePath(); ctx.fill();
   }
-  private mat(ctx: CanvasRenderingContext2D, m: { x: number; floor: number }) {
-    if (inEmber()) { paintStep(ctx, m.x, m.floor); return; }
+  private mat(ctx: CanvasRenderingContext2D, m: { x: number; floor: number }, /** how far the last light has come */ last: number) {
+    // (what it says is read when the light comes to it, not before)
+    if (inEmber()) { ctx.globalAlpha = 0.12 + 0.88 * Math.min(1, last * 2); paintStep(ctx, m.x, m.floor); ctx.globalAlpha = 1; return; }
     ctx.fillStyle = '#9c7f58'; ctx.fillRect(m.x - 66, m.floor - 5, 132, 9);
     ctx.fillStyle = '#b49a72'; ctx.fillRect(m.x - 62, m.floor + 18, 124, 48);
     ctx.fillStyle = '#2b2320'; ctx.textAlign = 'center'; ctx.font = '800 21px Outfit, sans-serif'; ctx.fillText('WELCOME', m.x, m.floor + 40); ctx.font = '700 11px Outfit, sans-serif'; ctx.fillText('GO AWAY', m.x, m.floor + 57); ctx.textAlign = 'start';
