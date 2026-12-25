@@ -1,0 +1,20 @@
+x 1-5 vine 6140 right | climbs, then the thumb hooks 30 px over    | OFF moved   +44, -114 | 0.9 s after lifting off   +44,  +39
+x 1-5 vine 6140 right | climbs, rests, then rolls 25 px, held      | on  moved    +0,   +0 | 0.9 s after lifting on     +0,   +0
+x 1-5 vine 6140 right | climbs, rests, then rolls 25 px and back   | on  moved    +0,   +0 | 0.9 s after lifting on     +0,   +0
+x 1-5 vine 6140 right | rests, then pushes 60 px, held             | on  moved    +0,   +0 | 0.9 s after lifting on     +0,   +0
+x 1-5 vine 6140 right | fresh flick up and over                    | OFF moved  +176,  -37 | 0.9 s after lifting off  +242,  +62
+x 1-5 vine 6140 left  | climbs, then the thumb hooks 30 px over    | OFF moved    +0, -133 | 0.9 s after lifting off   +76,  +44
+x 1-5 vine 6140 left  | climbs, rests, then rolls 25 px, held      | on  moved    +0,   +0 | 0.9 s after lifting on     +0,   +0
+x 1-5 vine 6140 left  | climbs, rests, then rolls 25 px and back   | on  moved    +0,   +0 | 0.9 s after lifting on     +0,   +0
+x 1-5 vine 6140 left  | rests, then pushes 60 px, held             | on  moved    +0,   +0 | 0.9 s after lifting on     +0,   +0
+x 1-5 vine 6140 left  | fresh flick up and over                    | OFF moved  -165,  -55 | 0.9 s after lifting off  -209,   +0
+x 1-5 vine 6340 right | climbs, then the thumb hooks 30 px over    | OFF moved   +44, -121 | 0.9 s after lifting off   +44,  +32
+x 1-5 vine 6340 right | climbs, rests, then rolls 25 px, held      | on  moved    +0,   +0 | 0.9 s after lifting on     +0,   +0
+x 1-5 vine 6340 right | climbs, rests, then rolls 25 px and back   | on  moved    +0,   +0 | 0.9 s after lifting on     +0,   +0
+x 1-5 vine 6340 right | rests, then pushes 60 px, held             | on  moved    +0,   +0 | 0.9 s after lifting on     +0,   +0
+x 1-5 vine 6340 right | fresh flick up and over                    | OFF moved  +165,  -62 | 0.9 s after lifting off  +242,  +69
+x 1-5 vine 6340 left  | climbs, then the thumb hooks 30 px over    | OFF moved    +0, -133 | 0.9 s after lifting off   +76,  +44
+x 1-5 vine 6340 left  | climbs, rests, then rolls 25 px, held      | on  moved    +0,   +0 | 0.9 s after lifting on     +0,   +0
+x 1-5 vine 6340 left  | climbs, rests, then rolls 25 px and back   | on  moved    +0,   +0 | 0.9 s after lifting on     +0,   +0
+x 1-5 vine 6340 left  | rests, then pushes 60 px, held             | on  moved    +0,   +0 | 0.9 s after lifting on     +0,   +0
+x 1-5 vine 6340 left  | fresh flick up and over                    | OFF moved  -132,  -96 | 0.9 s after lifting off  -132,  -96

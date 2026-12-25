@@ -1,0 +1,52 @@
+== a report every 8 ms: runs right, flicks 45-100 up in 60-190 ms and bends home as it rises, rests on the glass. Runs on, of 100
+   bend 10-20: live 100.0%  e23 100.0%  new 100.0%   live yes, new no: 0
+   bend 20-30: live  91.0%  e23  91.0%  new 100.0%   live yes, new no: 0
+   bend 30-40: live  81.8%  e23  81.8%  new 100.0%   live yes, new no: 0
+   bend 40-55: live  82.4%  e23  82.4%  new  99.8%   live yes, new no: 0
+   bend 55-80: live  76.0%  e23  76.0%  new  97.0%   live yes, new no: 9
+   --- with a settling drift: after the bend 5-15 px more home and 10-30 down in 100-300 ms
+   bend 10-20: runs on live  29.2% new  64.8% (live yes, new no 0) | turns left live   0.0% new   0.0%
+   bend 20-30: runs on live  22.8% new  78.0% (live yes, new no 0) | turns left live   0.0% new   0.0%
+   bend 30-40: runs on live  25.2% new  76.8% (live yes, new no 0) | turns left live   0.0% new   0.0%
+   bend 40-55: runs on live  23.6% new  74.8% (live yes, new no 0) | turns left live   2.2% new   0.0%
+   --- MEANT: flick up 45-90 with a bend of 0-15, then home by .. in 60-200 ms, 0-120 ms after; held. He no longer runs right / he goes left
+   home 30-40: stops or turns live  99.0% e23  99.0% new  93.6% | goes left live  17.0% e23  17.0% new  19.4%
+   home 40-55: stops or turns live  99.2% e23  99.2% new 100.0% | goes left live  77.6% e23  77.6% new  88.0%
+   home 55-70: stops or turns live  99.4% e23  99.4% new 100.0% | goes left live  90.8% e23  90.8% new  99.8%
+   home 70-100: stops or turns live  99.8% e23  99.8% new 100.0% | goes left live  96.4% e23  96.4% new 100.0%
+   home 100-130: stops or turns live  99.4% e23  99.4% new 100.0% | goes left live  97.4% e23  97.4% new 100.0%
+== a report every 16 ms: runs right, flicks 45-100 up in 60-190 ms and bends home as it rises, rests on the glass. Runs on, of 100
+   bend 10-20: live 100.0%  e23 100.0%  new 100.0%   live yes, new no: 0
+   bend 20-30: live  94.0%  e23  94.0%  new  99.8%   live yes, new no: 0
+   bend 30-40: live  86.0%  e23  86.0%  new 100.0%   live yes, new no: 0
+   bend 40-55: live  80.0%  e23  80.0%  new 100.0%   live yes, new no: 0
+   bend 55-80: live  74.0%  e23  74.0%  new  95.6%   live yes, new no: 14
+   --- with a settling drift: after the bend 5-15 px more home and 10-30 down in 100-300 ms
+   bend 10-20: runs on live  30.2% new  66.0% (live yes, new no 0) | turns left live   0.0% new   0.0%
+   bend 20-30: runs on live  25.8% new  75.6% (live yes, new no 0) | turns left live   0.0% new   0.0%
+   bend 30-40: runs on live  26.4% new  77.4% (live yes, new no 0) | turns left live   0.0% new   0.0%
+   bend 40-55: runs on live  26.6% new  80.2% (live yes, new no 0) | turns left live   2.4% new   0.4%
+   --- MEANT: flick up 45-90 with a bend of 0-15, then home by .. in 60-200 ms, 0-120 ms after; held. He no longer runs right / he goes left
+   home 30-40: stops or turns live  98.8% e23  98.8% new  94.0% | goes left live  16.4% e23  16.4% new  18.6%
+   home 40-55: stops or turns live  98.6% e23  98.6% new 100.0% | goes left live  71.4% e23  71.4% new  86.8%
+   home 55-70: stops or turns live  99.4% e23  99.4% new 100.0% | goes left live  89.0% e23  89.0% new  99.4%
+   home 70-100: stops or turns live  98.4% e23  98.4% new 100.0% | goes left live  95.2% e23  95.2% new 100.0%
+   home 100-130: stops or turns live  99.0% e23  99.0% new 100.0% | goes left live  96.4% e23  96.4% new 100.0%
+== a report every 33 ms: runs right, flicks 45-100 up in 60-190 ms and bends home as it rises, rests on the glass. Runs on, of 100
+   bend 10-20: live 100.0%  e23 100.0%  new 100.0%   live yes, new no: 0
+   bend 20-30: live  86.2%  e23  86.2%  new  98.4%   live yes, new no: 0
+   bend 30-40: live  81.6%  e23  81.6%  new 100.0%   live yes, new no: 0
+   bend 40-55: live  77.0%  e23  77.0%  new  97.4%   live yes, new no: 13
+   bend 55-80: live  68.0%  e23  68.0%  new  91.8%   live yes, new no: 33
+   --- with a settling drift: after the bend 5-15 px more home and 10-30 down in 100-300 ms
+   bend 10-20: runs on live  29.6% new  57.0% (live yes, new no 0) | turns left live   0.0% new   0.0%
+   bend 20-30: runs on live  22.8% new  71.2% (live yes, new no 0) | turns left live   0.0% new   0.0%
+   bend 30-40: runs on live  21.4% new  68.0% (live yes, new no 0) | turns left live   0.4% new   0.0%
+   bend 40-55: runs on live  25.0% new  66.6% (live yes, new no 6) | turns left live   6.2% new   2.4%
+   --- MEANT: flick up 45-90 with a bend of 0-15, then home by .. in 60-200 ms, 0-120 ms after; held. He no longer runs right / he goes left
+   home 30-40: stops or turns live  96.8% e23  96.8% new  86.4% | goes left live  13.8% e23  13.8% new  12.6%
+   home 40-55: stops or turns live  97.2% e23  97.2% new  93.8% | goes left live  74.4% e23  74.4% new  72.4%
+   home 55-70: stops or turns live  97.4% e23  97.4% new  98.0% | goes left live  87.6% e23  87.6% new  91.6%
+   home 70-100: stops or turns live  97.6% e23  97.6% new 100.0% | goes left live  96.0% e23  96.0% new  99.8%
+   home 100-130: stops or turns live  98.0% e23  98.0% new 100.0% | goes left live  98.0% e23  98.0% new 100.0%
+all bends up to 55: live  88.3%  e23  88.3%  new  99.6%

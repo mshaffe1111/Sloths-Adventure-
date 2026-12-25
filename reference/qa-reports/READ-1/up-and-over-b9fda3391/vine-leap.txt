@@ -1,0 +1,29 @@
+right then lifts and leaps left              [6008, 384, False, False, 5909, 530, False, True] [6008, 363, False, False, 5898, 530, False, True] 
+right then lifts and leaps left              [6008, 406, False, False, 5909, 530, False, True] [5997, 408, False, False, 5909, 530, False, True] 
+right then lifts and leaps left              [6008, 406, False, False, 5909, 530, False, True] [6008, 406, False, False, 5909, 530, False, True] 
+right then lifts and leaps left              [6008, 406, False, False, 5909, 530, False, True] [5997, 415, False, False, 5909, 530, False, True] 
+right then lifts and leaps left              [6008, 406, False, False, 5909, 530, False, True] [6008, 406, False, False, 5909, 530, False, True] 
+right then lifts and leaps left              [5997, 415, False, False, 5909, 530, False, True] [6008, 406, False, False, 5909, 530, False, True] 
+right then lifts and leaps left              [6008, 414, False, False, 5920, 530, False, True] [6008, 406, False, False, 5909, 530, False, True] 
+right then lifts and leaps left              [5997, 415, False, False, 5909, 530, False, True] [6008, 399, False, False, 5909, 530, False, True] 
+right then lifts and leaps left              [5997, 415, False, False, 5909, 530, False, True] [6008, 414, False, False, 5920, 530, False, True] 
+right then lifts and leaps left              [5997, 422, False, False, 5920, 530, False, True] [6008, 406, False, False, 5909, 530, False, True] 
+right then lifts and leaps left              [5997, 415, False, False, 5909, 530, False, True] [5997, 422, False, False, 5920, 530, False, True] 
+right then lifts and leaps left              [6008, 414, False, False, 5920, 530, False, True] [6008, 406, False, False, 5909, 530, False, True] 
+right then lifts and leaps left              [5997, 408, False, False, 5909, 530, False, True] [5997, 415, False, False, 5909, 530, False, True] 
+right then lifts and leaps left              [6008, 406, False, False, 5909, 530, False, True] [6076, 497, False, False, 6053, 584, False, True]   <<< DIFFERS
+left  then lifts and leaps left              [5997, 372, False, False, 5898, 530, False, True] [5997, 372, False, False, 5898, 530, False, True] 
+left  then lifts and leaps left              [6076, 497, False, False, 6053, 584, False, True] [5997, 372, False, False, 5898, 530, False, True]   <<< DIFFERS
+left  then lifts and leaps left              [6008, 356, False, False, 5898, 530, False, True] [5997, 372, False, False, 5898, 530, False, True] 
+left  then lifts and leaps left              [6076, 497, False, False, 6053, 584, False, True] [5997, 372, False, False, 5898, 530, False, True]   <<< DIFFERS
+left  then lifts and leaps left              [6008, 356, False, False, 5898, 530, False, True] [6076, 497, False, False, 6053, 584, False, True]   <<< DIFFERS
+left  then lifts and leaps left              [6008, 356, False, False, 5898, 530, False, True] [5997, 372, False, False, 5898, 530, False, True] 
+left  then lifts and leaps left              [6008, 356, False, False, 5898, 530, False, True] [6076, 497, False, False, 6053, 584, False, True]   <<< DIFFERS
+left  then lifts and leaps left              [5997, 372, False, False, 5898, 530, False, True] [6008, 363, False, False, 5898, 530, False, True] 
+left  then lifts and leaps left              [6008, 356, False, False, 5898, 530, False, True] [6076, 497, False, False, 6053, 584, False, True]   <<< DIFFERS
+left  then lifts and leaps left              [5997, 372, False, False, 5898, 530, False, True] [6008, 356, False, False, 5898, 530, False, True] 
+left  then lifts and leaps left              [6076, 497, False, False, 6053, 584, False, True] [6008, 356, False, False, 5898, 530, False, True]   <<< DIFFERS
+left  then lifts and leaps left              [5997, 372, False, False, 5898, 530, False, True] [6008, 356, False, False, 5898, 530, False, True] 
+left  then lifts and leaps left              [5997, 372, False, False, 5898, 530, False, True] [6071, 521, False, False, 6053, 584, False, True]   <<< DIFFERS
+left  then lifts and leaps left              [5997, 372, False, False, 5898, 530, False, True] [6008, 356, False, False, 5898, 530, False, True] 
+vine by a flick: differ 8 of 28
