@@ -22,3 +22,6 @@ Many lanes build one release at once, and one session holds the tree that ships.
 - 12-25: a long run started loose (setsid, nohup) does not keep the container awake, and died with it. Start it as a tracked background task.
 - 12-25: "chunkcheck green" was sent to the lead in the same breath as the check, and the check had failed. A message goes out after the answer, never beside it.
 - 12-25: a picture made by many hands is looked at over a bright colour nobody painted with: holes in it show at once (the monkeys' hands, the coati's legs).
+- 12-25: two lanes had cured one fault in two ways, in different lines of one file; git joined both without a word, and one cure forbade what the other allowed. Where two changes meet in ONE file, read the joined file, not only the conflicts.
+- 12-25: the lists of files were to be recorded "by adding only", so that nothing got lost. It would have kept for good what a join had just taken out. Record afresh, and name what went, one by one.
+- 12-25: what may have to come out alone gets its own full run after the run of everything else: a red in it is its own, and nobody guesses.
