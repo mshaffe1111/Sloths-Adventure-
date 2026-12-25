@@ -425,7 +425,7 @@ export class GaitPiece implements StagePiece {
       // (the stamp has been seen to land: he is set down on the print)
       if (r.knock && host.t >= r.knock.at - 1e-9) {
         this.knocks.push({ t: host.t, id: r.def.id, from: host.player.x, to: r.knock.to });
-        host.setBack(r.knock.to.x, r.knock.to.y);
+        host.setBack(r.knock.to.x, r.knock.to.y, 'loss');
         r.knock = null;
         // (THE RULE SAID AGAIN: his 2nd put-back on this stretch, then every 3rd more)
         r.putBacks += 1;

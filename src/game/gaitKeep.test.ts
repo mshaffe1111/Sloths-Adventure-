@@ -221,14 +221,29 @@ test('THE RULE SAID AGAIN on the toy row, PLAYED in the real engine (the walker 
     og.onGuide = (...a: unknown[]) => { const o = a[3] as { warn?: true } | undefined; if (a[0] === LINE && o?.warn) musts.push(LINE); was?.(...a); };
     sim.stand(WALK.from + 20, TOY.floor);
     const at: number[] = [];
-    let n = 0;
+    let n = 0, lifts = false;
     for (let f = 0; f < 30 * 120 && piece.knocks.length < 8; f++) {
-      sim.frame({ right: true });
+      // (put back, the push he was caught with is an old one and does nothing (freshThumb.ts): this hand lifts for a frame and pushes again, every time)
+      sim.frame(lifts ? {} : { right: true });
+      lifts = piece.knocks.length > n;
       if (piece.knocks.length > n) { n = piece.knocks.length; if (sim.said.filter((q) => q.text === LINE).length > at.length) at.push(n); }
     }
     assert.ok(piece.knocks.every((k) => k.id === piece.runs[0].def.id) && piece.knocks.length >= 8, `${piece.knocks.length} put-backs, all on its stretch`);
     assert.deepEqual(at, [2, 5, 8], 'the line on the put-backs it is due on');
     assert.equal(musts.length, 3, 'each handed to the guide as a must (every help setting)');
+  }, level);
+  // THE HELD THUMB ITSELF: put back once, 60 s of it do nothing, and so the line is never due; a new push moves him
+  withGaitToy(() => {
+    const { sim, piece } = toy({ w: 390, h: 844 });
+    sim.useRealInput();
+    sim.stand(WALK.from + 20, TOY.floor);
+    for (let f = 0; f < 30 * 20 && !piece.knocks.length; f++) sim.frame({ right: true });
+    for (let f = 0; f < 30 * 60; f++) sim.frame({ right: true });
+    assert.equal(piece.knocks.length, 1);
+    assert.ok(Math.abs(sim.p.x - piece.knocks[0].to.x) < 3 && !sim.said.some((q) => q.text === LINE));
+    sim.frame({});
+    for (let i = 0; i < 6; i++) sim.frame({ right: true });
+    assert.ok(sim.p.x > piece.knocks[0].to.x + 8, 'a new push');
   }, level);
 });
 

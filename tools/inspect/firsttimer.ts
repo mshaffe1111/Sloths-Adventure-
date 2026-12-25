@@ -33,6 +33,7 @@ import { breathOf, MOON5_STEP, stepThere, type Moon, type MoonStep, type W5Moon 
 import type { W5Rooms } from '../../src/game/w5Rooms.ts'; // ENG-W5H
 // ── /ENG-W5H ──
 import { DT, RealPlay, jumpHold, levelConfig, type Pad } from '../../src/game/realPlay.ts';
+import { PushAgain } from '../../src/game/pushAgain.ts';
 import { phonePointer } from '../../src/game/phonePointer.ts';
 import { glanceView, glancing, hurt, reachBox, sparedPass, tellOf, touches } from '../../src/game/predators/core.ts';
 import type { PredatorDef, PredatorState } from '../../src/game/predators/types.ts';
@@ -2827,11 +2828,13 @@ export class FirstTimerRun {
     // (every put-back that costs no life: Easy's soft fall, a priced drop's ledge (engine.ts pricedFall, through softFall) and its 'rest'
     //  (restBack: back at his last rest, ENG-W5T))
     for (const put of ['softFall', 'restBack'] as const) if (typeof proto[put] === 'function') {
-      e[put] = () => {
+      e[put] = (...as: unknown[]) => {
+        // (a door sets him down the same way, and is no put-back: freshThumb.ts SetDown)
+        if (as[0] === 'way') return proto[put].call(e, ...as);
         const p = this.sim.p;
         const at = { t: this.sim.t, x: p.x, y: p.y };
         const best = this.prog.best;
-        if (proto[put].call(e) === false) return false;
+        if (proto[put].call(e, ...as) === false) return false;
         this.softFalls.push(at);
         const j = this.jump;
         if (j) this.tries.push({ x: j.x, y: j.y, dir: j.dir, t0: j.t0, t1: this.t, kind: j.kind, ok: false, hurt: true, running: j.running, hold: j.hold });
@@ -10672,11 +10675,11 @@ export class FirstTimerRun {
     // (three times the stage's own length where it has one (STAGE_SECONDS), as 360 s is for a two-minute stage: World 4's longer stages ran out of time at 360 s while
     // the bot was still making its way up, round 5 2026-10-29)
     const cap = this.opts.cap ?? Math.max(360, 3 * (STAGE_SECONDS[this.id] ?? 0));
-    const e = this.e;
+    const e = this.e, again = new PushAgain(this.e, this.who.stopReact);
     while (this.t < cap) {
       this.pressWant = undefined;
       this.prog.overLine = !!this.lineOverhead();
-      const pad = this.pad();
+      const pad = again.pad(this.pad());
       this.sim.frame(pad);
       this.thumbKept(pad);
       this.watchRims();
