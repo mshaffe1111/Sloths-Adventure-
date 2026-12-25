@@ -1099,6 +1099,22 @@ export const SWAYS: Record<string, SwayFn> = {
       leaf(c, x, len, 22, 8, Math.PI / 2, tone(look.vine.leaf), 0.1);
     }
   },
+  /** W6: wet grey moss and aerial roots hanging from the swamp canopy */
+  bogmoss: (c, look, variant, r) => {
+    const moss = tone(mix(look.leaves[2] ?? look.leaves[0], '#9aa88a', 0.5));
+    for (let k = 0; k < 6; k++) {
+      const x = 70 + k * 42 + r() * 20;
+      const len = 120 + r() * 190;
+      strand(c, x, len, 4 + r() * 3, k % 2 ? moss.mid : moss.light, r, 18);
+      bead(c, x, len + 3, 1.8);
+    }
+    for (let k = 0; k < 2 + (variant % 2); k++) {
+      const x = 110 + r() * 150;
+      const len = 150 + r() * 130;
+      strand(c, x, len, 2.4, '#3a2a1a', r, 6);
+      leaf(c, x, len, 20, 7, Math.PI / 2, tone(look.vine.leaf), 0.1);
+    }
+  },
   /** W3: root curtains and the silk lines of glowworms, each strung with beads of cold light */
   glowworm: (c, look, variant, r) => {
     const glow = look.glow ?? '#7ae6c8';

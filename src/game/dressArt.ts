@@ -7,7 +7,6 @@
 import { trackAtlas } from './atlasLoader.ts';
 import { DRESS_FRAMES, type DressName } from './dressAtlasData.ts';
 import { DRESS_NEW_FRAMES, DRESS_NEW_URLS, type DressNewName } from './dressNewData.ts';
-import { DRESS_PARTS, drawDressUnder } from './dressUnder.ts';
 import { drawSheet } from './sheetBake.ts';
 import type { Platform } from './types.ts';
 
@@ -130,10 +129,7 @@ export function drawDress(ctx: CanvasRenderingContext2D, items: readonly DressPi
     ctx.translate(d.x, top);
     if (d.flip) ctx.scale(-1, 1);
     if (d.alpha !== undefined) ctx.globalAlpha *= d.alpha;
-    const k = w / f.w, parts = DRESS_PARTS[d.n]; // [ENG-W6MUD]
-    drawDressUnder(ctx, d.n, -w / 2, k);
-    if (parts) for (const q of parts) drawSheet(ctx, sheet, f.x + q.x, f.y + q.y, q.w, q.h, -w / 2 + q.x * k, q.y * k, q.w * k, q.h * k);
-    else drawSheet(ctx, sheet, f.x, f.y, f.w, f.h, -w / 2, 0, w, h);
+    drawSheet(ctx, sheet, f.x, f.y, f.w, f.h, -w / 2, 0, w, h);
     ctx.restore();
   }
 }

@@ -258,12 +258,21 @@ export const WAYSIDE: Record<number, WorldWay> = {
     ],
   },
   // alone among the statues: the quiet has a shape
-  // (the new levels, 12-24: 3, 4, 8 and 9 are silent on the way, for a level may be; 5 and 7 say their own lines themselves, where they belong. SCOUT-W7's w7-words-last.md, the lead's yes)
+  // 2 Brown Vines · 3 Ten Chairs · 4 The Way Up · 5 Stone Sentries · 6 Falling Floors · 7 The Photograph · 8 The Upper Temple · 9 The Golem's Hall
   7: {
     stages: {
       2: petal('start', 'Flowers push up between the old stones, thin and stubborn. He tells the buds to take their time.'),
+      3: petal('half', 'Ten stone chairs in a ring, and one of them knocked over. He sets it upright before he goes on.'),
+      // (7-4 is the slide: its line comes at the start, in the temple hall, before the floor gives way)
+      4: petal('start', 'Every statue faces the temple, as if waiting for somebody to finish a sentence.'),
+      5: pokey('start', 'I\'m the loudest thing in these ruins. That has never happened before.'),
       // (his tell: his light stutters when he isn't telling the whole truth; the night before the mountain says why)
+      // (6: halfway, on calm ground after the first ride (H4's first stretch, before the rest's panel: direct/level46.ts sets its exit
+      //  so the bar's halfway falls there), never at the start: the lead's ruling 12-17; no dive moment exists)
       6: pokey('half', 'Flicker\'s quiet. When I say Meeca\'s name, his light goes funny.'),
+      7: pokey('half', 'There\'s a ledge about Dot\'s size, made for sitting on and complaining from. I check it anyway.'),
+      8: petal('near', 'The steps were cut for someone much bigger. He climbs each one like a small wall, and doesn\'t mind.'),
+      9: pokey('start', 'Nobody in these ruins is in a hurry. It\'s the first place I\'ve ever felt like the youngest.'),
     },
     hurt: [
       hPetal('He tells the ruins "I\'m fine." Nobody argues. Flicker blinks.'),
@@ -283,7 +292,7 @@ export const WAYSIDE: Record<number, WorldWay> = {
       3: talk(dot('start', 'Flicker, go see if that branch is safe.'), ['Flicker', 'You\'re faster.'], ['Dot', 'I\'m resting.'], ['Flicker', 'You\'re hovering.']),
       5: pokey('start', 'I tell myself, "Next branch, then the one after." That\'s all a long way is.'),
       6: petal('half', 'Flicker\'s family blinks on along the branch ahead, one by one.'),
-      7: pokey('start', 'I\'m climbing slowly so Dot can rest. Turns out I\'ve been training for this my whole life.'),
+      7: pokey('near', 'I\'m climbing slowly so Dot can rest. Turns out I\'ve been training for this my whole life.'),
       8: dot('near', 'Those hunters left a net behind, tied shut with a bow. A bow, Pokey. With loops.'),
     },
     hurt: [
@@ -391,8 +400,8 @@ export function dotPresent(world: number, mini: number): boolean {
  * crouches for beside a fern, types.ts), never off a list of stages: so nobody can say a plant is odd where no fern stands (the lead, 12-23: 6-6's
  * feather lies in plain sight, and Pokey sent the player to look for a plant that was not there)
  */
-export function fernFind(laid: ReadonlyArray<{ type: string; findId?: string; hidden?: boolean; plain?: boolean }>): string | undefined {
-  return laid.find((c) => c.type === 'find' && c.hidden && !c.plain)?.findId;
+export function fernFind(laid: ReadonlyArray<{ type: string; findId?: string; hidden?: boolean }>): string | undefined {
+  return laid.find((c) => c.type === 'find' && c.hidden)?.findId;
 }
 
 /**

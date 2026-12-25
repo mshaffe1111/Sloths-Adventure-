@@ -221,7 +221,7 @@ export class TheVPiece implements StagePiece {
       if (q.t < (r.eat ?? V.eat) * (this.easy ? V.easyEat : 1)) return;
       if (q.meal >= 0) q.fruit[q.meal].state = 'eaten';
       q.mode = 'burp'; q.t = 0;
-      if (Math.abs(q.x - p.x) < 620) sound.playKnock();
+      if (Math.abs(q.x - p.x) < 620) sound.playBounce();
       host.moment?.(V_MOMENTS.burp);
       return;
     }

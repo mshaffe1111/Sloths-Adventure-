@@ -1,5 +1,0 @@
-7-7 easy: 303 places, 5794 tries, 204 s, every place tried; nothing he does not get out of
-   NOT TRIED, a rock stands there when the pieces are back: 8130, 1000 | 8130, 1000 | 7820, 996 | 7880, 1000 | 6200, 760 | 6200, 760 | 6400, 760 | 6363, 760 | 6239, 760 | 5453, 1000 and 4 more
-   PIT x 640 to 760, y 1000: plain moves off its floor: 2 from the left end, 2 from the right, 6 from between
-   SLIP into the wall 2334-2386 y708-760, 2x, first from 2663, 920
-rc 0

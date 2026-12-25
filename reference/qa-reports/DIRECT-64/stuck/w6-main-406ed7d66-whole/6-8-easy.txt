@@ -1,4 +1,0 @@
-6-8 easy: 612 places, 12240 tries, 200 s, every place tried; nothing he does not get out of
-   PIT x 1110 to 1550, y 2054: plain moves off its floor: 1 from the left end, 1 from the right, 7 from between
-   SLIP into the wall 1284-1378 y1590-1748, 5x, first from 1002, 1854: SKIPS, no other way found from 1002, 1854 to 1367, 1710
-rc 0

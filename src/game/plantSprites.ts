@@ -14,29 +14,28 @@ import { drawSheet } from './sheetBake.ts';
 
 export const DEFAULT_SPRITE_PLANTS = true;
 
-/** each world's pool of twelve plants (sheet numbers): the first six are its signature plants, the last six the wider family.
- *  (20 is in none: half its leaf was lost when the sheet was cut; 24, white-flecked and whole, grows in its place. ENG-W6MUD, the lead, 12-24) */
+/** each world's pool of twelve plants (sheet numbers): the first six are its signature plants, the last six the wider family */
 export const WORLD_PLANTS: Record<number, number[]> = {
   // 1 canopy meadow: fresh, bright greens
   1: [29, 52, 58, 24, 25, 27, 17, 22, 60, 54, 28, 21],
   // 2 river: big wet leaves
   2: [24, 26, 29, 50, 52, 58, 61, 63, 25, 27, 17, 64],
   // 3 spore caves: pale, silvery, odd
-  3: [24, 31, 55, 64, 19, 28, 59, 22, 26, 53, 23, 49],
+  3: [20, 31, 55, 64, 19, 28, 59, 22, 26, 53, 23, 49],
   // 4 cliffs: bromeliads, staghorns and ferns
   4: [23, 21, 29, 54, 51, 31, 58, 60, 52, 25, 27, 64],
   // 5 web thicket: pinks and purples
-  5: [19, 28, 56, 57, 32, 30, 49, 24, 22, 55, 64, 18],
+  5: [19, 28, 56, 57, 32, 30, 49, 20, 22, 55, 64, 18],
   // 6 mudflat: dark swamp leaves
   6: [26, 50, 61, 63, 53, 51, 24, 29, 25, 58, 60, 52],
   // 7 ruins: warm amber and gold
   7: [18, 62, 23, 32, 57, 21, 30, 49, 51, 60, 29, 17],
   // 8 dusk caves: purples and deep greens
-  8: [56, 19, 28, 53, 63, 26, 50, 55, 64, 31, 24, 57],
+  8: [56, 19, 28, 53, 63, 26, 50, 55, 64, 31, 20, 57],
   // 9 volcano: fire colours
   9: [18, 21, 30, 23, 62, 32, 56, 57, 19, 28, 51, 49],
   // 10 storm: cool and pale
-  10: [31, 55, 64, 24, 17, 49, 59, 22, 52, 26, 63, 53],
+  10: [31, 55, 64, 20, 17, 49, 59, 22, 52, 26, 63, 53],
 };
 
 /** the four plants a stage carries: a window of the world's pool that moves 3 along each stage, and 2 more each time round */

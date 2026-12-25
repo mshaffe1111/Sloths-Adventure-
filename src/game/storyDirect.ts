@@ -19,7 +19,6 @@ import type { Cam, CameraMove } from './storyShots.ts';
 import { typeMs } from '../audio/voiceLine.ts';
 import { CEL_CAST } from './storyCels.ts';
 import { PLATES, withWorldPlate } from './plateData.ts';
-import { SQUIRREL_FACE } from './storySmallWho.ts';
 
 export type Enter = 'dip' | 'soft' | 'cut';
 export type Shot = 'authored' | 'single' | 'push' | 'slowPush' | 'reveal' | 'drift' | 'still';
@@ -79,9 +78,7 @@ export function speakerX(scene: StoryScene, speaker: string): number | null {
     if (speaker === 'Dot' && k === 'dot') return at(a, 0.5);
     if (speaker === 'Flicker' && k === 'flicker') return at(a, 0.5);
     if (speaker === 'Thornbark' && k === 'thornbark') return at(a, 0.6);
-    if (speaker === 'Squirrel' && k === 'small' && a.small && SQUIRREL_FACE[a.small]) return at(a, 0.4);
     if (speaker === 'Soldier' && k === 'soldier') return at(a, 0.7);
-    if (speaker === 'Stone Idol Golem' && k === 'giant') return at(a, 0.62);
     if (k === 'boss' && GUARDIAN_WORLD[speaker] !== undefined && a.world === GUARDIAN_WORLD[speaker]) return at(a, 0.7);
     if (k === 'cel' && a.cel) {
       const c = CEL_CAST[a.cel];
@@ -98,7 +95,7 @@ function speakerHeight(scene: StoryScene, speaker: string): number {
   for (const a of scene.actors) {
     const sc = a.scale ?? (a.kind === 'cel' && a.cel ? CEL_CAST[a.cel]?.scale ?? 1 : 1);
     const k = a.kind;
-    const tall = k === 'cel' || k === 'boss' ? 0.45 : k === 'giant' ? 1.1 : k === 'thornbark' ? 0.6 : k === 'dot' || k === 'flicker' ? 0.1 : k === 'small' ? 0.15 : 0.26;
+    const tall = k === 'cel' || k === 'boss' ? 0.45 : k === 'thornbark' ? 0.6 : k === 'dot' || k === 'flicker' ? 0.1 : 0.26;
     if (speakerX({ ...scene, actors: [a] }, speaker) !== null) h = Math.max(h, tall * sc);
   }
   return h;
@@ -346,7 +343,7 @@ export const UPRIGHT_ZOOM = { k: 1.22, max: 1.4 } as const;
 export function directedScene(scene: StoryScene, dir: Pick<Direction, 'camera'>, wide: boolean, speaker?: string): StoryScene {
   const base = { ...withWorldPlate(scene, wide), ...(speaker ? { speaks: speaker } : {}) };
   const s = dir.camera ? { ...base, camera: dir.camera } : base;
-  if (wide) { const low = s.plate ? PLATES[s.plate]?.groundWide : undefined; return low ? { ...s, ground: low } : s; }
+  if (wide) return s;
   // (only a wide shot is brought in, and no further than UPRIGHT_ZOOM.max: a shot already close, brought in again, cut the one not
   // speaking down to a sliver at the screen's edge)
   const up = (z: number) => Math.max(z, Math.min(z * UPRIGHT_ZOOM.k, UPRIGHT_ZOOM.max));

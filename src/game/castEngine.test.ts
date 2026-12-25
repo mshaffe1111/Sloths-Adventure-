@@ -44,8 +44,8 @@ const punch = (e: Eng, input: { state: { punchPressed: boolean } }, n = 14) => {
 test('a stage that names no cast has none: its animals are still predatorAI\'s', () => {
   // (found by property, never by id: the first stage of World 5 on that names no cast and has animals; none left THROWS. It was 5-8 until 5-8
   //  became the direct level "Where She Stopped", with no animal (DIRECT-58, 12-22). 3-9 The Prowler's Ring was this test's stage until 3-9 became the direct
-  //  level "Everyone Who Hurried" with a cast (DIRECT-39, 12-12; held below); 8-7 was the last of this list until it became the sleepwalkers' (ENG-W6HERD, 12-25): 9-2 now; 1-9 was before it, until it rolled on gen2 with a boa cast)
-  const id = ['5-9', '5-7', '6-8', '7-2', '7-4', '7-8', '8-4', '9-2'].find((q) => { const { e } = makeEngine(q); return e.cast === null && e.enemies.length > 0; });
+  //  level "Everyone Who Hurried" with a cast (DIRECT-39, 12-12; held below); 1-9 was before it, until it rolled on gen2 with a boa cast)
+  const id = ['5-9', '5-7', '6-8', '7-2', '7-4', '7-8', '8-4', '8-7'].find((q) => { const { e } = makeEngine(q); return e.cast === null && e.enemies.length > 0; });
   assert.ok(id, 'no stage without a cast has an animal left: this test holds nothing');
   const { e } = makeEngine(id);
   assert.equal(e.cast, null);

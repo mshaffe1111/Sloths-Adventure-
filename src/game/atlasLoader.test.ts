@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { trackAtlas, enterWorld, releaseWorldArt, heldSheets, pendingSheets, putOff, stopLoad, whenSheetsReady } from './atlasLoader.ts';
+import { trackAtlas, enterWorld, releaseWorldArt, heldSheets } from './atlasLoader.ts';
 
 /** just enough of an <img> for trackAtlas: it sets the handlers and the src */
 const fakeImage = () => ({ onload: null as null | (() => void), onerror: null as null | (() => void), src: '' }) as unknown as HTMLImageElement;
@@ -28,29 +28,4 @@ test('a sheet let go while it was still loading does not mark its module ready',
   releaseWorldArt();
   onload.call(img, {} as Event); // the picture arrives after it was let go (no decode() on the fake, so ready would run at once)
   assert.equal(readyCalls, 0);
-});
-
-test('a picture nobody wants any more stops coming, is waited for no longer, and does not mark its module ready; one that is in stays', async () => {
-  releaseWorldArt();
-  const img = fakeImage(), calls: string[] = [];
-  trackAtlas(img, 'story-1.webp', () => { calls.push('ready'); }, () => { calls.push('fail'); });
-  assert.ok(pendingSheets().includes('story-1.webp'));
-  const waited = whenSheetsReady(['story-1.webp'], 5000);
-  stopLoad(img);
-  assert.equal(await waited, 0, 'whoever waited goes on');
-  assert.ok(!pendingSheets().includes('story-1.webp'));
-  assert.equal((img as unknown as { src: string }).src, '');
-  assert.equal(img.onload, null); assert.equal(img.onerror, null); assert.deepEqual(calls, []);
-  const isIn = Object.assign(fakeImage(), { complete: true, src: 'x.webp' });
-  stopLoad(isIn); stopLoad(null);
-  assert.equal((isIn as unknown as { src: string }).src, 'x.webp');
-});
-
-test('PUT OFF: a sheet still on its way that a level can do without stops, nobody waits for it, and its module asks again at its next draw; one that is in, or is wanted, stays', () => {
-  releaseWorldArt();
-  const mk = () => Object.assign(fakeImage(), { complete: false }), a = mk(), b = mk(), c = Object.assign(fakeImage(), { complete: true }); let again = 0;
-  trackAtlas(a, 'assets/petals-1.webp', () => assert.fail('it was put off'), () => { again++; }, () => {}); trackAtlas(b, 'assets/ground-2.webp', () => {}, () => assert.fail('wanted'), () => {}); trackAtlas(c, 'assets/petals-3.webp', () => {}, () => assert.fail('it is in'), () => {});
-  const held = heldSheets(); assert.equal(putOff((u) => /petals/.test(u)), 1); assert.equal(again, 1); assert.equal((a as unknown as { src: string }).src, ''); assert.equal(heldSheets(), held - 1);
-  assert.ok(!pendingSheets().includes('assets/petals-1.webp') && pendingSheets().includes('assets/ground-2.webp')); assert.equal((b as unknown as { src: string }).src, 'assets/ground-2.webp');
-  releaseWorldArt();
 });

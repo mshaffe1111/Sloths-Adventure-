@@ -2,7 +2,6 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { STAGE_DRAWS, W1_ROOMS, W3_CAP_STAGES, W4_FALL_STAGES, everyStage, genFoes, stageSheets } from './stageSheets.ts';
 import { levelConfig } from './realPlay.ts';
-import { DIRECT_LEVELS } from './direct/registry.ts';
 import { buildProtoStage, HAND_STAGES, type ProtoExtras } from './protoStage.ts';
 import { buildW2Stage, W2_STAGES } from './w2Stages.ts';
 import { generateAllLevels } from './worldsData.ts';
@@ -58,7 +57,7 @@ test('a boss lair and a generated stage get only what they draw', () => {
   // a generated stage: the kit when painting is on, and every creature its world's generator can place (rolled with the stage)
   // (found by property, not by id: the first stage of a later world the old generator still rolls whole, with its world's own water; none left
   //  THROWS. It was World 5's until 5-6 and 5-8 became direct levels, 12-22: Worlds 8 to 10 now, their painted animals and bad water with it)
-  const roll = levels.find((l) => l.worldIndex >= 5 && !l.secret && l.objectiveType !== 'boss_lair' && !HAND_STAGES[l.id] && !DIRECT_LEVELS[l.id] && !isGen2Stage(l) && stageSheets(l, on).includes('bad-water')); // (nor is a level laid by hand rolled: 8-7 is one since 12-25)
+  const roll = levels.find((l) => l.worldIndex >= 5 && !l.secret && l.objectiveType !== 'boss_lair' && !HAND_STAGES[l.id] && !isGen2Stage(l) && stageSheets(l, on).includes('bad-water'));
   assert.ok(roll, 'no stage is rolled whole by the old generator any more: this part of the test holds nothing');
   const w = roll.worldIndex, foes = genFoes(w).map((f) => `foe:${f}`);
   const rest = ['dress', 'faces810', ...foes, 'bad-water', 'perch', ...everyStage(w)];

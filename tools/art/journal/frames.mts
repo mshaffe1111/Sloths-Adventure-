@@ -13,6 +13,7 @@ import { SPIDER_ANIM, SPIDER_SEQ } from '../../../src/game/spiderAnimData.ts';
 import { CAIMAN_FRAMES } from '../../../src/game/caimanAtlasData.ts';
 import { TURTLE_ANIM, TURTLE_SEQ } from '../../../src/game/turtleAnimData.ts';
 import { HARPY_FRAMES } from '../../../src/game/harpyAtlasData.ts';
+import { FROG_FRAMES } from '../../../src/game/frogAtlasData.ts';
 import { GUARD_ANIM, GUARD_SEQ } from '../../../src/game/guardAnimData.ts';
 import { W4_FRAMES } from '../../../src/game/w4PropsData.ts';
 import { BUTLER_FRAMES } from '../../../src/game/butlerAtlasData.ts';
@@ -25,6 +26,7 @@ import { PROWLER_ANIM_FRAMES, PROWLER_CLIPS } from '../../../src/game/prowlerAni
 import { SOVEREIGN_FRAMES } from '../../../src/game/sovereignAtlasData.ts';
 import { QUEEN_FRAMES } from '../../../src/game/queenAtlasData.ts';
 import { REAVER_FRAMES } from '../../../src/game/reaverAtlasData.ts';
+import { GOLEM_FRAMES } from '../../../src/game/golemAtlasData.ts';
 import { MONARCH_FRAMES } from '../../../src/game/monarchAtlasData.ts';
 import { DRAKE_FRAMES } from '../../../src/game/drakeAtlasData.ts';
 import { IRONCLAW_FRAMES } from '../../../src/game/ironclawAtlasData.ts';
@@ -49,6 +51,7 @@ export const PICKS: Record<string, Pick> = {
   caiman: { sheet: E('caiman-atlas.webp'), frames: CAIMAN_FRAMES, pick: 'hiss' },
   turtle: { sheet: E('turtle-anim.webp'), frames: TURTLE_ANIM, seqs: TURTLE_SEQ, pick: ['walk', 0.3] },
   harpy: { sheet: E('harpy-atlas.webp'), frames: HARPY_FRAMES, pick: 'walkB' },
+  frog: { sheet: E('frog-atlas.webp'), frames: FROG_FRAMES, pick: 'idle' },
   // met on the road (the stage pieces that are not the engine's enemies)
   royal_guard: { sheet: E('guard-anim.webp'), frames: GUARD_ANIM, seqs: GUARD_SEQ, pick: ['tell', 0.5] },
   glowworms: { sheet: 'props/w3-props.webp', frames: W3_FRAMES as unknown as Frames, pick: 'glowHang1' },
@@ -64,8 +67,7 @@ export const PICKS: Record<string, Pick> = {
   guardian_4: { sheet: E('sovereign-atlas.webp'), frames: SOVEREIGN_FRAMES, pick: 'idle' },
   guardian_5: { sheet: E('queen-atlas.webp'), frames: QUEEN_FRAMES, pick: 'idle' },
   guardian_6: { sheet: E('reaver-atlas.webp'), frames: REAVER_FRAMES, pick: 'idle' },
-  // (the Golem as he sits in 7-10: golemSmall.ts)
-  guardian_7: { sheet: 'w7/golem-small.webp', frames: { sits: { x: 0, y: 0, w: 742, h: 734 } }, pick: 'sits' },
+  guardian_7: { sheet: E('golem-atlas.webp'), frames: GOLEM_FRAMES, pick: 'march1' },
   guardian_8: { sheet: E('monarch-atlas.webp'), frames: MONARCH_FRAMES, pick: 'hover' },
   guardian_9: { sheet: E('drake-atlas.webp'), frames: DRAKE_FRAMES, pick: 'idle' },
   guardian_10: { sheet: E('ironclaw-atlas.webp'), frames: IRONCLAW_FRAMES, pick: 'idle' },

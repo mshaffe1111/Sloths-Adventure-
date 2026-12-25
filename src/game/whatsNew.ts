@@ -20,61 +20,6 @@ export interface Release {
 
 export const WHATS_NEW: Release[] = [
   {
-    version: '0.10.25',
-    date: '2026-12-25',
-    title: 'Up and over, in one stroke',
-    items: [
-      'One stroke up and over steers me from anywhere. And a quick flick is never lost!',
-      '7-4 sets off smoothly now. No more stutter in my first steps!',
-      'World 4\'s monkeys, and Meeca on the title, are whole again. No forest shines through!',
-      'When the internet is slow, stages open sooner. The floor first, the forest after!',
-    ],
-  },
-  {
-    version: '0.10.24',
-    date: '2026-12-24',
-    title: 'Into the old ruins',
-    items: [
-      'World 7: ten new stages in the old ruins. The temple door stands open!',
-      '7-3: everybody there has lost their chair. I bring the chairs back!',
-      '7-6: the floors are old. So I dig my way down!',
-      '7-7: somebody small is a long way from home.',
-      '7-9: four of us have to get through the hall. All four!',
-      'Flags that hid behind trees and walls in Worlds 3, 4 and 5 can be seen now.',
-      'Quick flicks are heard more often.',
-    ],
-  },
-  {
-    version: '0.10.23',
-    date: '2026-12-24',
-    title: 'A few bumps, smoothed out',
-    items: [
-      'My jump sounds like a jump again. Everything has its own sound!',
-      'Both my thumbs listen now, even the one that rests on a card of words.',
-      'Walls are walls again. A short jump or a bat can\'t pop me inside one.',
-      'In a boss fight, the floor stays up above the buttons. I can see my feet!',
-      'In 6-7 I can\'t get stuck beside the first raft any more.',
-      'On her round tower, the words over my head show up at last. CHECKPOINT!',
-      'My map fits! No name is cut off, and held sideways it is one long road.',
-      'When I use my last life and continue, I\'m right back. No more waiting behind a sign!',
-    ],
-  },
-  {
-    version: '0.10.22',
-    date: '2026-12-23',
-    title: 'The water, and everybody in it',
-    items: [
-      'World 6: nine new stages down in the mangroves. And I can swim!',
-      '6-1, 6-2: clear water is lovely. Gray water bites. So I keep my toes up.',
-      '6-3: they were running! Really slowly! And I ran on their backs.',
-      '6-4: I let the sea in. Then I swam home over everything I had just walked.',
-      '6-5: Dot and I, two in one basket. Her giggle is the warning.',
-      '6-6: the roots go dark. I stand still, and the light comes to me.',
-      '6-7: three old wheels, and something Dot left me.',
-      '6-8: I climb, and the picture turns to color. 6-9: everybody was there.',
-    ],
-  },
-  {
     version: '0.10.21',
     date: '2026-12-23',
     title: 'All the way up to her parlour',

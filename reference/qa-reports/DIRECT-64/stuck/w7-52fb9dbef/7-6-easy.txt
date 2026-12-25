@@ -1,8 +1,0 @@
-7-6 easy: 84 places, 1883 tries, 28 s, every place tried; 7 to look at
-   4 single spots where one plain move is too short; at least half the wild runs get out, in both worlds: 10494, 2540 | 10681, 2540 | 10561, 2540 | 10506, 2540
-   TRAP? x 13823 to 14215, y 3100 to 3100 (11 places): 0 plain moves out; wild runs out: 8 of 15 by 2 ways, in a fresh game 8 of 15 by 2; in from 14337, 2820 | 13743, 2820
-   TRAP? x 10746 to 10746, y 2540 to 2540 (1 places): 0 plain moves out; wild runs out: 6 of 24 by 1 ways, in a fresh game 8 of 12 by 1; in from 10424, 2540 | 10681, 2540
-   TRAP? x 10626 to 10626, y 2540 to 2540 (1 places): 0 plain moves out; wild runs out: 7 of 24 by 1 ways, in a fresh game 8 of 13 by 1; in from 10561, 2540
-   SLIP into the wall 13394-13594 y2540-2680, 1x, first from 13688, 2820
-   SLIP into the wall 14237-14397 y2820-3700, 10x, first from 14108, 3100
-rc 0

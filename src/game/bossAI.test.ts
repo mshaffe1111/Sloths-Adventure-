@@ -43,12 +43,8 @@ function makeCtx(px: number, rnd = seeded(7)) {
 
 const noEv = { land: () => {} };
 
-/** the worlds whose guardian is fought: every one but the seventh, whom nobody strikes (direct/level710.ts, golemFight.test.ts) */
-const FOUGHT = [1, 2, 3, 4, 5, 6, 8, 9, 10];
-
-test('there is a boss definition for every world where one is fought, each with moves that make sense', () => {
-  assert.deepEqual(Object.keys(BOSS_DEFS).map(Number).sort((a, b) => a - b), FOUGHT);
-  for (const w of FOUGHT) {
+test('there is a boss definition for every world, each with moves that make sense', () => {
+  for (let w = 1; w <= 10; w++) {
     const def = BOSS_DEFS[w];
     assert.ok(def, `world ${w}`);
     assert.equal(def.world, w);
@@ -67,7 +63,7 @@ test('there is a boss definition for every world where one is fought, each with 
   }
   // every boss has a different move set
   const sets = new Set(Object.values(BOSS_DEFS).map((d) => Object.keys(d.moves).sort().join(',')));
-  assert.equal(sets.size, FOUGHT.length);
+  assert.equal(sets.size, 10);
 });
 
 test('boss hit points grow with the world and phases fall at 70% and 35%', () => {
@@ -127,12 +123,12 @@ test('light hits bounce off an attacking boss; heavy ones break the attack; open
   assert.equal(bodyHurts(b), false);
 });
 
-test('the General cannot be interrupted out of his warlord slam', () => {
-  const b = makeBoss(10);
-  const def = bossDefFor(10);
+test('the golem cannot be interrupted out of its fist slam', () => {
+  const b = makeBoss(7);
+  const def = bossDefFor(7);
   const { ctx } = makeCtx(900);
   b.ai!.state = 'tell';
-  b.ai!.move = 'warlordSlam';
+  b.ai!.move = 'fistSlam';
   assert.equal(interruptBoss(b, def, ctx), false);
 });
 
@@ -193,7 +189,7 @@ test('spit lands as a puddle that slows but does not hurt', () => {
 });
 
 test('an hour of fighting every boss never breaks anything', () => {
-  for (const w of FOUGHT) {
+  for (let w = 1; w <= 10; w++) {
     const def = bossDefFor(w);
     const b = makeBoss(w);
     const rnd = seeded(w * 31);
@@ -241,7 +237,6 @@ test('hazards that leave the arena or run out are removed', () => {
 import { THORNBARK_DEF, bossDefForLevel } from './bossDefs.ts';
 import { THORNBARK_LEVEL, SECRET_GATE_LEVEL, maxHearts } from './secret.ts';
 import { generateStage } from './stageGenerator.ts';
-import { validateStage } from './levelCheck.ts';
 import { generateAllLevels } from './worldsData.ts';
 
 const getLevelConfig = (id: string) => generateAllLevels().find((l) => l.id === id)!;
@@ -264,19 +259,15 @@ test('the secret level builds an arena fight with Thornbark and no Daisy', () =>
   assert.equal(stage.daisyX, undefined);
 });
 
-test('stage 7-7 hides a reachable Thorn Gate on both settings, and no other stage does', () => {
-  for (const setting of ['normal', 'easy'] as const) {
-    const stage = generateStage(getLevelConfig(SECRET_GATE_LEVEL), setting);
-    const gates = stage.collectibles.filter((c) => c.type === 'thorn_gate');
-    assert.equal(gates.length, 1, setting);
-    const gate = gates[0];
-    const ledge = stage.platforms.find((p) => gate.x >= p.x && gate.x <= p.x + p.width && Math.abs(p.y - (gate.y + 40)) < 2);
-    assert.ok(ledge, `${setting}: the gate sits on a ledge`);
-    // (and he gets there: the level check's own walk from the start stands on it)
-    let there = false;
-    validateStage(stage, { inspect: (g) => { there ||= g.plats.some((p) => p.id === ledge.id && g.seen.has(g.key(p))); } });
-    assert.ok(there, `${setting}: he can get to it`);
-  }
+test('stage 7-7 hides a reachable Thorn Gate, and no other stage does', () => {
+  const stage = generateStage(getLevelConfig(SECRET_GATE_LEVEL));
+  const gates = stage.collectibles.filter((c) => c.type === 'thorn_gate');
+  assert.equal(gates.length, 1);
+  const gate = gates[0];
+  const ledge = stage.platforms.find((p) => gate.x >= p.x && gate.x <= p.x + p.width && Math.abs(p.y - (gate.y + 40)) < 2);
+  assert.ok(ledge, 'the gate sits on a ledge');
+  // a mushroom close to the start lets the hero bounce up
+  assert.ok(stage.platforms.some((p) => p.type === 'bouncy' && Math.abs(p.x - stage.spawnX) < 200));
   for (const id of ['1-1', '7-6', '7-8', '10-10']) {
     assert.equal(generateStage(getLevelConfig(id)).collectibles.filter((c) => c.type === 'thorn_gate').length, 0, id);
   }

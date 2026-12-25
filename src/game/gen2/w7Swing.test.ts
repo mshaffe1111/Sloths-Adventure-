@@ -1,16 +1,19 @@
 /**
- * World 7's swing and climb sections (gen2/worlds/w7Swing.ts), each laid alone on 30 rolls, Normal and Easy: 600-1700 px (+370 a liana), level at its ends,
- * its hops half a jump at most, nothing of them crumbles. No stage rolls them any more (World 7 is laid by hand, direct/world7.ts, 12-24): the tests on
- * whole rolls went with the rolls, and this file goes with the sections.
+ * World 7's swing and climb sections (gen2/worlds/w7Swing.ts), each laid alone on 30 rolls, Normal and Easy, and built into the stages that
+ * take them (7-5, 7-9) through buildGen2Stage on 20 rolls with World 7's own kit (w7GameKit) and these sections folded in: each section is
+ * 600-1700 px (+370 a liana), level at its ends, its hops half a jump at most; every roll passes levelCheck, is long enough, nothing of
+ * these sections crumbles, and the first climb of a stage is the one with Pokey's line.
  */
 import '../headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { layLocal, maxGap, planBudget, rngFor } from './pipeline.ts';
-import { cfg7 } from './w7Harness.ts';
+import { MODEL_FAST, modelStage } from '../stageTime.ts';
+import { checkStage, layLocal, maxGap, planBudget, rngFor } from './pipeline.ts';
+import { buildW7, cfg7, SWING_STAGES } from './w7Harness.ts';
 import { W7_MANIFEST } from './worlds/w7.ts';
 import { W7_SWING_SECTIONS, W7_VINES, W7S_STAGES, withW7Swing } from './worlds/w7Swing.ts';
 
+const SEEDS = Array.from({ length: 20 }, (_, i) => i + 1);
 const MINE = new Set(W7_SWING_SECTIONS.map((s) => s.id));
 
 test('the sections: each is laid in its own space, 600-1700 px (+370 a liana), level at its ends, its hops half a jump at most', () => {
@@ -43,3 +46,23 @@ test('the sections: each is laid in its own space, 600-1700 px (+370 a liana), l
     assert.equal(k.manifest.sections.filter((s) => MINE.has(s.id)).length, W7S_STAGES.includes(st) ? W7_SWING_SECTIONS.length : 0, `7-${st}`);
   }
 });
+
+for (const id of SWING_STAGES) {
+  test(`${id} with the swing sections on 20 rolls, Normal and Easy: levelCheck passes, long enough, swings drawn, the first climb taught`, () => {
+    let swings = 0;
+    for (const difficulty of ['normal', 'easy'] as const) {
+      for (const seed of SEEDS) {
+        const st = buildW7(id, seed, difficulty);
+        assert.deepEqual(checkStage(st, st.gen2.budget).errors, [], `${difficulty} ${seed}`);
+        const fast = modelStage(st, MODEL_FAST).total;
+        assert.ok(fast >= st.gen2.budget.seconds.fastFloor && fast >= 120, `${difficulty} ${seed}: fast ${fast.toFixed(0)} s`);
+        // (a climb before the lesson would be untaught: the first vine section is the one that teaches it)
+        const climbs = st.gen2.sections.filter((s) => W7_SWING_SECTIONS.find((t) => t.id === s.template)?.pieces.some((p) => p.shape === 'vine'));
+        if (climbs.length) assert.equal(climbs[0].template, 'w7s-vine-wall', `${difficulty} ${seed}: the first climb is the taught one`);
+        swings += st.vines.filter((v) => v.vineType === 'swing_liana').length;
+      }
+    }
+    // (the halls' rolls hold lianas: the sections are drawn, not only listed)
+    assert.ok(swings >= 20, `${id}: ${swings} lianas in 40 rolls`);
+  });
+}

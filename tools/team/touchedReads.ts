@@ -20,7 +20,3 @@ export function readsAsText(testText: string, changed: readonly string[]): strin
 export const readsFolder = (testText: string): boolean => /\breaddir(?:Sync)?\s*\(/.test(testText) && /\breadFile(?:Sync)?\s*\(/.test(testText);
 /** it runs one of the repo's tools as a program: what that tool reads cannot be told from the test */
 export const runsTool = (testText: string): boolean => /\b(?:execFile|exec|spawn)(?:Sync)?\s*\(/.test(testText) && /['"`/]tools\/|\.mjs['"`]/.test(testText);
-/** the tests that judge every level: the reach and walk-under check, and the finds he must be able to get to */
-export const EVERY_LEVEL: readonly string[] = ['src/game/levels.test.ts', 'src/game/finds.test.ts'];
-/** ... which a change to a level's own file, or to the maker (lay.ts), can turn red though they import neither */
-export const everyLevel = (changed: readonly string[]): readonly string[] => (changed.some((f) => /^src\/game\/direct\/(?:level\w+|lay)\.ts$/.test(f)) ? EVERY_LEVEL : []);

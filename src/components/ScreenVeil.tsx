@@ -1,9 +1,7 @@
 import React from 'react';
 import type { GameScreen } from '../game/types.ts';
 import { setVeilShut } from '../game/introCard.ts';
-import { openingShare, waitsForPictures } from '../game/pictureHold.ts';
-import { shareIn } from '../game/nextFiles.ts';
-import { VEIL_LEAF } from './veilLeaf.ts';
+import { PaintedIcon } from './icons/PaintedIcon.tsx';
 
 /** App.tsx sends this once a stage's first frames are drawing (the iris opens on it) */
 export const STAGE_LIVE_EVENT = 'sloth-stage-live';
@@ -21,8 +19,6 @@ export const VEIL_LIMIT_MS = 20000;
 export const ScreenVeil: React.FC<{ screen: GameScreen; stage: { kicker: string; name: string } }> = ({ screen, stage }) => {
   const prev = React.useRef<GameScreen>(screen);
   const [veil, setVeil] = React.useState<{ kind: 'iris' | 'dip'; n: number; open: boolean; kicker: string; name: string } | null>(null);
-  /** the card has been up for more than a moment: how much of the level is in, 0 to 1, drawn as the ring round its leaf (never shown on a quick start, and it never goes back) */
-  const [share, setShare] = React.useState<number | null>(null);
   const seq = React.useRef(0);
   const stageRef = React.useRef(stage);
   stageRef.current = stage;
@@ -46,11 +42,9 @@ export const ScreenVeil: React.FC<{ screen: GameScreen; stage: { kicker: string;
       let done = false;
       const t0 = performance.now();
       const reduced = !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-      let hold = 0, again = 0;
+      let hold = 0;
       const open = () => {
         if (done || seq.current !== n) return;
-        // (its limit came while the stage is only waiting for pictures still on their way: pictureHold.ts, which has a limit of its own)
-        if (waitsForPictures()) { again = window.setTimeout(open, 250); return; }
         done = true;
         // the stage's title stays up long enough to be read (about a second), and the iris waits two frames more, so the first
         // picture of the stage is on the screen before it starts to open
@@ -67,7 +61,6 @@ export const ScreenVeil: React.FC<{ screen: GameScreen; stage: { kicker: string;
         window.removeEventListener(STAGE_LIVE_EVENT, open);
         window.clearTimeout(limit);
         window.clearTimeout(hold);
-        window.clearTimeout(again);
       };
     }
     if (screen === 'world_map' || screen === 'satchel') {
@@ -77,24 +70,14 @@ export const ScreenVeil: React.FC<{ screen: GameScreen; stage: { kicker: string;
   }, [screen]);
   React.useEffect(() => () => setVeilShut(false), []);
 
-  const shut = !!veil && veil.kind === 'iris' && !veil.open, which = veil?.n;
-  React.useEffect(() => {
-    setShare(null);
-    if (!shut) return;
-    let t = 0;
-    const look = () => { const s = shareIn() ?? openingShare(); if (s !== null) setShare((q) => Math.max(q ?? 0, s)); t = window.setTimeout(look, 200); };
-    t = window.setTimeout(look, 1200);
-    return () => window.clearTimeout(t);
-  }, [shut, which]);
-
   if (!veil) return null;
   const end = () => setVeil((v) => (v && v.n === veil.n ? null : v));
   if (veil.kind === 'dip') return <div key={veil.n} className="sv-dip" aria-hidden="true" onAnimationEnd={end} />;
   return (
     <div key={veil.n} className={`sv-iris${veil.open ? ' open' : ''}`} aria-hidden="true" onAnimationEnd={(e) => e.target === e.currentTarget && veil.open && end()}>
       <div className="sv-card">
-        <span className={`sv-leaf${share !== null ? ' counts' : ''}`} style={share !== null ? { ['--in' as string]: share } : undefined}>
-          <img className="ic" src={VEIL_LEAF} width={28} height={28} alt="" draggable={false} />
+        <span className="sv-leaf">
+          <PaintedIcon name="leaf" size={28} />
         </span>
         <div className="sv-kicker">{veil.kicker}</div>
         <div className="sv-name">{veil.name}</div>

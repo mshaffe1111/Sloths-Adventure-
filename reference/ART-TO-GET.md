@@ -40,10 +40,10 @@ Matt's running list of drawings still needed from Gemini. A new need joins the l
 
 ## The story rewrite (prompts in STORY-ART-PROMPTS.md)
 
-18. ~~The squirrel family and their sign THE SLOTH~~ GOT: src/assets/w6to10/gemini/story18-squirrels.webp, in the story since 12-24 (storySmall.ts).
+18. **The squirrel family and their sign THE SLOTH** (World 1 opening, the vine memory). Until it comes, the squirrel talks from off screen. (Prompt 18)
 19. **The village building the raft** (World 2 halfway). Until it comes, the riverbank scenery and the village folk stand in. (Prompt 19)
 20. **Dot holding on to Pokey's claw over the gorge** (World 4, the start of Act II). (Prompt 20)
-21. ~~Dot covered in flour~~ GOT: src/assets/w6to10/gemini/story21-dot-flour.webp, in the ending since 12-24 (storyFlour.ts).
+21. **Dot covered in flour** (the ending). Until it comes, she is her usual green. (Prompt 21)
 22. **Pokey's parents going out into the storm** (the World 6 memory and Dot's confession in World 10). (Prompt 22)
 
 ## World 7 (when we get there)

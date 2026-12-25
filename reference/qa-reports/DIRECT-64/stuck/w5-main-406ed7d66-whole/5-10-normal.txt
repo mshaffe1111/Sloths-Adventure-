@@ -1,2 +1,0 @@
-5-10 normal: 55 places, 1100 tries, 3 s, every place tried; nothing he does not get out of
-rc 0
