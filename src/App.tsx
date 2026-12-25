@@ -9,7 +9,7 @@ import { mergeBest, type StageBest } from './game/stageBest.ts';
 import { runDifficulty, startRun } from './game/difficulty.ts';
 import { InputEngine } from './game/inputEngine.ts';
 import { GameEngine, type StagePanelView } from './game/engine.ts';
-import { enterWorld } from './game/atlasLoader.ts';
+import { enterWorld, pendingSheets } from './game/atlasLoader.ts';
 import { setExtraLives, startingLives } from './game/assist.ts';
 import { rollLayoutVariant, setLayoutVariant } from './game/stageGenerator.ts';
 import { forgetLayout, layoutForEntry } from './game/layoutMemory.ts';
@@ -67,7 +67,9 @@ import { DOT_STAGE_ID, MEECA_STAGE_ID, newStagesOn } from './game/extraStages.ts
 import { midSceneAfter } from './game/midScene.ts';
 import { preloadStage, readyToStart } from './game/stagePreload.ts';
 import { READY_MS, readyBuiltStage } from './game/stageReady.ts';
-import { watchPictures } from './game/pictureHold.ts';
+import { cardWaits, PICTURES_MS, watchPictures, whenPicturesIn } from './game/pictureHold.ts';
+import { askList, fetchNext, fetchWhilePlaying, leaveLine, openFirst } from './game/nextFiles.ts';
+import { holdLine, lineAhead } from './audio/line.ts';
 import { warmLateClips } from './game/heroClips.ts';
 import { keepAwake, releasesStage, resumeAction, startLoaded, storyBefore, straightOnTo } from './components/screenFlow.ts';
 import { bootDone } from './game/boot.ts';
@@ -305,6 +307,9 @@ export default function App() {
   const launchTimer = useRef(0);
   /** counts launches: a launch still waiting for its sheets is dropped when another starts or a menu comes up meanwhile */
   const launchSeq = useRef(0);
+  /** the next level's files, fetched while he plays this one (nextFiles.ts): the list of levels it reads, whether now is a calm moment, and how to stop it */
+  const levelsRef = useRef(allLevels), calmRef = useRef(true), stopAhead = useRef<(() => void) | null>(null);
+  levelsRef.current = allLevels;
   // the pause menu is up (set by pauseGame, cleared by Resume and by each launch): a stage that finishes loading meanwhile starts paused
   const pausedRef = useRef(false);
   /** a stage is being played right now (stagePreload.ts then draws nothing on the canvas) */
@@ -369,6 +374,7 @@ export default function App() {
     });
   };
   const [reading, setReading] = useState<string | null>(null);
+  calmRef.current = screen === 'playing' && !cinematic && !bossInfo && !reading;
   /** a story panel holding play (stagePanel.ts): its card shows until the engine says the hold is over */
   const [stagePanel, setStagePanel] = useState<StagePanelView | null>(null);
   /** 1-1's help offer holds the stage (engine.ts onHelpOffer): the phone may sleep behind it */
@@ -786,8 +792,10 @@ export default function App() {
   // the next stage's sheets, got ready behind a card: the stage-cleared card (only for a next stage in this same world, so the sheets
   // of the stage just played are kept for a replay), a world's story or a boss intro (the stage about to start)
   useEffect(() => {
-    if (screen === 'victory' && nextStage && nextStage.worldIndex === activeLevel.worldIndex && !ctestEnabled()) void preloadStage(nextStage, canvasRef.current, inPlay);
-    else if (screen === 'world_story' || screen === 'boss_intro') void preloadStage(activeLevel, canvasRef.current, inPlay);
+    // (its files too, whatever world it is in: nothing is decoded, nextFiles.ts)
+    const ready = (lvl: LevelConfig, make: boolean) => void fetchNext(lvl.id).then((all) => { if (all && make) void preloadStage(lvl, canvasRef.current, inPlay); });
+    if (screen === 'victory' && nextStage && !ctestEnabled()) ready(nextStage, nextStage.worldIndex === activeLevel.worldIndex);
+    else if ((screen === 'world_story' && !storyAfterClear.current) || screen === 'boss_intro') ready(activeLevel, true);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [screen, activeLevel.id]);
 
@@ -881,14 +889,18 @@ export default function App() {
     const seq = ++launchSeq.current;
     const launchAt = performance.now();
     // (every picture asked for from here until the stage opens is waited for: pictureHold.ts)
+    // (and until they are in, the phone's line is theirs: the level's music comes after them, audio/line.ts; what is fetched ahead stops. What it opens with is fetched first, the floor before the forest, and only then is it built: nextFiles.ts)
     const unwatch = watchPictures();
+    whenPicturesIn(holdLine());
+    stopAhead.current?.(); stopAhead.current = null;
+    const waited = cardWaits(), first = openFirst(lvl.id, PICTURES_MS - 8000, () => seq === launchSeq.current).then(() => waited(performance.now() - launchAt));
     // (the mode this run is played on: a change in the menu applies from the next stage, so this is the one its results are kept with)
     startRun(lvl.id);
     // (the 'launch' moment, the lead 11-06: each phase from the tap to the first frame, so testers' real phones give the true split)
     const at = { ready: 0, timer: 0, built: 0 };
     // (and the stage's proven seed list, its own file since R-165.112: in memory before the engine builds the stage, so the play's seed is
     // drawn from it; a load that fails or stalls plays the stage's stand-in, a proven layout too: gen2/seedList.ts seedListSettled)
-    void Promise.all([readyToStart(lvl, canvasRef.current, inPlay), seedListSettled(lvl.id)]).then(() => {
+    void Promise.all([first.then(() => (seq === launchSeq.current ? readyToStart(lvl, canvasRef.current, inPlay) : undefined)), seedListSettled(lvl.id)]).then(() => {
       at.ready = performance.now();
       if (seq !== launchSeq.current) { unwatch(); return; }
       // Slight delay to allow canvas element mounting
@@ -1048,6 +1060,8 @@ export default function App() {
           warmLateClips();
           // (the screen's iris opens once the stage is drawing: ScreenVeil.tsx)
           window.dispatchEvent(new Event(STAGE_LIVE_EVENT));
+          // (and while he plays, the next level's files, once all of this one's are in: nextFiles.ts)
+          { const i = levelsRef.current.findIndex((l) => l.id === lvl.id); stopAhead.current = fetchWhilePlaying(lvl.id, i >= 0 ? levelsRef.current[i + 1]?.id ?? null : null, () => calmRef.current && !pausedRef.current); }
         };
         void readyBuiltStage(lvl, engine, canvasRef.current, inPlay, launchAt + READY_MS).then(go, go);
       }, 20);
@@ -1180,6 +1194,19 @@ export default function App() {
   const curStageIdx = allLevels.findIndex((l) => l.id === activeLevel.id);
   const nextStage = curStageIdx !== -1 && curStageIdx + 1 < allLevels.length ? allLevels[curStageIdx + 1] : null;
   const prevStage = curStageIdx > 0 ? allLevels[curStageIdx - 1] : null;
+  // (and on the title, behind the opening story and in what comes between a level won and its card, once their own pictures are in: the level he goes on to, nextFiles.ts)
+  const between = screen === 'boss_defeat' || screen === 'world_mid' || screen === 'world_gate' || (screen === 'world_story' && storyAfterClear.current);
+  const ahead = (between ? nextStage : null)?.id ?? resumeLevel.id;
+  useEffect(() => {
+    if ((screen !== 'title' && screen !== 'story_cutscene' && !between) || ctestEnabled()) return;
+    if (screen === 'story_cutscene') leaveLine();
+    askList();
+    lineAhead(true); // (the title's own extras after it: TitleScene.tsx)
+    let t = 0;
+    const look = () => { if (document.readyState === 'complete' && [...document.images].every((im) => im.complete) && !pendingSheets().length) void fetchNext(ahead); else t = window.setTimeout(look, 500); };
+    t = window.setTimeout(look, 1000);
+    return () => window.clearTimeout(t);
+  }, [screen, ahead, between]);
 
   const handleNextStage = () => {
     if (nextStage) startLevel(nextStage);
@@ -1481,7 +1508,7 @@ export default function App() {
           selectedWorldId={selectedWorldId}
           onSelectWorld={(wId) => setSelectedWorldId(wId)}
           onSelectLevel={(lvl) => startLevel(lvl)}
-          onPick={(lvl) => void preloadStage(lvl, canvasRef.current, inPlay)}
+          onPick={(lvl) => void fetchNext(lvl.id).then((all) => { if (all) void preloadStage(lvl, canvasRef.current, inPlay); })}
           onBackToTitle={() => setScreen('title')}
           isMuted={isMuted}
           onToggleMute={handleToggleMute}

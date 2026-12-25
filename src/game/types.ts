@@ -695,6 +695,8 @@ export interface Collectible {
   isLocked?: boolean;
   /** the open door has been touched (he is in it): its "Touch the door!" is no longer drawn (ENG-34L) */
   touched?: boolean;
+  /** a slab with a word lies on its lintel, from so far over its floor on (px; litWord.ts slabOver): what the open door calls stands under it */
+  under?: number;
   /** he stands on the door's own floor, or took off from it (sanctuaryDoor.ts onDoorFloor): only then does the open door call */
   here?: boolean;
   /** the sanctuary door, sealed, with the new HUD (beta): how many of the goal are still missing (the door shows it) */

@@ -16,6 +16,7 @@ import CLIMB2 from '../assets/hero/hero-climb2.json';
 import type { PlayerState } from './types.ts';
 import { STD_STAND_H, type StdFrame } from './heroStandardData.ts';
 import { holdSheet, type HeldSheet } from './heldSheet.ts';
+import { lineFree, lineHeld } from '../audio/line.ts';
 
 let forced: boolean | null = null;
 export function heroClipsEnabled(): boolean {
@@ -73,14 +74,25 @@ function load(name: string): Promise<void> {
 /** what he only does after standing still for seconds, or at the exit: 3.1 of his 5 MB. Asked for when the stage has opened, so that a first visit's line carries the level's own pictures first;
  *  one that is not in yet is not played (hasClip) */
 export const LATE_CLIPS: readonly string[] = [...IDLE_CLIPS, 'cheer'];
+/** and what no level begins with, one after the other in this order (the lead, 12-24): the mega blow (without its arms a blow looks like nothing), the lean into a log, the rub of his head after a hit. 1 MB of his 2: asked for when the pictures the level opens with are in (audio/line.ts), so the title card does not
+ *  wait for them on a slow line; till then his standard frames draw it, as for any clip that is not in */
+export const SOON_CLIPS: readonly string[] = ['move-mega', 'push', 'hurt'];
+let soonIn: Promise<void> | null = null;
 /** start loading the clips he may need from the first step (called when a stage starts with the clips switched on) */
 export function warmHeroClips() {
   if (!heroClipsEnabled()) return;
-  for (const n of Object.keys(HERO_CLIPS)) if (!LATE_CLIPS.includes(n)) load(n);
+  for (const n of Object.keys(HERO_CLIPS)) if (!LATE_CLIPS.includes(n) && !SOON_CLIPS.includes(n)) load(n);
   loadClimb2();
+  // (nobody holds the line: all three at once; else one by one, once it is free)
+  soonIn = lineHeld() ? lineFree().then(async () => { for (const n of SOON_CLIPS) await load(n); soonIn = null; }) : null;
+  if (!soonIn) for (const n of SOON_CLIPS) void load(n);
 }
-/** and the rest, once the stage is open (App.tsx) */
-export function warmLateClips(): void { if (heroClipsEnabled()) for (const n of LATE_CLIPS) void load(n); }
+/** and the rest, once the stage is open (App.tsx) and those three are in: 3 MB he shows only standing still must not stand before the blow */
+export function warmLateClips(): void {
+  if (!heroClipsEnabled()) return;
+  const go = () => { for (const n of LATE_CLIPS) void load(n); };
+  if (soonIn) void soonIn.then(go); else go();
+}
 /** a sheet's first drawing hands it to the graphics (up to 25 ms more on a phone four times slower): each late one gets it in a QUIET FRAME, a second into his standing still and before any of them
  *  plays, one every half second (engine.ts render, before anything is drawn) */
 const QUIET = { from: 1, apart: 0.5 } as const;
@@ -94,6 +106,16 @@ export function drawLateOnce(ctx: CanvasRenderingContext2D, time: number): boole
   drawnOnce.add(im); quietAt = time;
   try { ctx.drawImage(im, 0, 0, 4, 4, 0, 0, 4, 4); } catch { /* not drawable: its clip draws it, as before */ }
   return true;
+}
+/** and a clip he moves by, or is hurt by, that came in after the stage opened (a slow line): it can play at any moment, so it gets its first drawing at the start of the very next frame, before he is drawn; how many (engine.ts render) */
+export function drawArrived(ctx: CanvasRenderingContext2D): number {
+  let n = 0;
+  for (const [name, im] of imgs) {
+    if (drawnOnce.has(im) || !ready.has(name) || LATE_CLIPS.includes(name)) continue;
+    drawnOnce.add(im); n++;
+    try { ctx.drawImage(im, 0, 0, 4, 4, 0, 0, 4, 4); } catch { /* not drawable: its clip draws it, as before */ }
+  }
+  return n;
 }
 /**
  * The clip sheet at this address, held (plainSheets.ts: the stage's wait waits for this very copy, and its warm-up draws it, so no second
