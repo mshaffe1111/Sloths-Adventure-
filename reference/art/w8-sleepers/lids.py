@@ -83,3 +83,42 @@ for name, kind, wear, col, light in WHO:
 pup = Image.open('src/assets/w3-39/pup-stand.webp').convert('RGBA'); pup = pup.resize((pup.width * 2, pup.height * 2), Image.LANCZOS)
 im = Image.new('RGBA', (pup.width + 2 * PAD, pup.height + 2 * PAD)); im.alpha_composite(pup, (PAD, PAD)); lid(im, 168 + PAD, 52 + PAD, 12, 13)
 cap(im, (146, 22, 20, 84), (58, 84, 190, 255), (240, 244, 255, 255), 1.5, True); im = moon(im) if RIM else im; im.save(f'{OUT}/pup-A.png'); im.save(f'{OUT}/pup-B.png')
+
+# --- on the pegs: the pictures of them paddling (w2-props), stretched out with their arms ahead: turned nose up, they climb
+# box; eyes; the cap; the blanket over the back (neck, rump, rump's side, breast)
+CLIMB = {
+  'duck': ((1345, 2170, 293, 154), [(232, 57, 12, 15)], (208, 18, 8, 84), ((172, 72), (92, 72), (96, 120), (186, 118))),
+  'otter': ((1345, 2328, 295, 186), [(234, 43, 11, 11), (266, 33, 5, 8)], (214, 8, 4, 98), ((174, 78), (92, 94), (104, 140), (192, 128))),
+  'capy': ((1644, 2170, 267, 152), [(198, 37, 13, 13)], (202, 14, 4, 84), ((152, 48), (58, 62), (58, 116), (168, 110))),
+}
+def climber(kind, wear, col, light):
+    box, eyes, top, (n, r, d, b) = CLIMB[kind]; own = cut(*box); im = Image.new('RGBA', (box[2] + 2 * PAD, box[3] + 2 * PAD))
+    if kind == 'duck': # (out of the water: its ripple and the last of its wash go)
+        px = own.load()
+        for x in range(own.width):
+            for y in range(own.height):
+                q = px[x, y]
+                if (y > 141 and max(q[:3]) - min(q[:3]) < 60) or y > 148 or (x < 38 and y > 121) or (x < 110 and y > 140): px[x, y] = (0, 0, 0, 0)
+    im.alpha_composite(own, (PAD, PAD))
+    for x, y, a, q in eyes: lid(im, x + PAD, y + PAD, a, q)
+    if wear == 'cap': cap(im, top, col, light); return im
+    n, r, d, b = [(x + PAD, y + PAD) for x, y in (n, r, d, b)]; mid = lambda u, v, dy: ((u[0] + v[0]) / 2, (u[1] + v[1]) / 2 + dy)
+    shape(im, bez(n, mid(n, r, -6), mid(n, r, -4), r) + bez(r, (r[0] - 10, r[1] + 14), (d[0] - 8, d[1] - 12), d) + bez(d, mid(d, b, 14), mid(d, b, 6), b) + bez(b, (b[0] + 6, b[1] - 14), (n[0] + 14, n[1] + 20), n), col, stripe=(light, [bez((r[0] + 9, r[1] - 12), (r[0] + 1, r[1] + 14), (d[0] + 4, d[1] - 10), (d[0] + 13, d[1] + 14))], 8)); return im
+for name, kind, wear, col, light in WHO:
+    im = climber(kind, wear, col + (255,), light + (255,)); im = moon(im) if RIM else im
+    for f, turn in (('C', 74), ('D', 84)): im.rotate(turn, resample=Image.BICUBIC, expand=True).save(f'{OUT}/{name}-{f}.png')
+# the pup goes up the way it walks, nose first
+for f, turn in (('C', 78), ('D', 86)): Image.open(f'{OUT}/pup-A.png').rotate(turn, resample=Image.BICUBIC, expand=True).save(f'{OUT}/pup-{f}.png')
+# Dot asleep on her feet: her perched picture and one eyelid
+dot = Image.open('src/assets/characters/dot-perch-atlas.webp').convert('RGBA').crop((264, 206, 528, 412)); im = Image.new('RGBA', (dot.width + 2 * PAD, dot.height + 2 * PAD)); im.alpha_composite(dot, (PAD, PAD))
+lid(im, 383 - 264 + PAD, 248 - 206 + PAD, 11, 11); (moon(im) if RIM else im).save(f'{OUT}/dot.png')
+# sitting asleep: 2-8's little ones who sit in the reeds and wait, their eyes shut
+SIT = {
+  'duck': ((450, 1811, 158, 210), [(79, 67, 14, 15), (130, 67, 13, 15)], (100, 8, 0, 88), ((34, 108), (118, 122), 62)),
+  'otter': ((1839, 1552, 201, 220), [(116, 58, 13, 13), (171, 54, 12, 12)], (142, 8, 2, 100), ((86, 104), (176, 112), 74)),
+  'capy': ((1656, 1552, 179, 220), [(100, 45, 14, 14)], (86, 10, 6, 84), ((40, 100), (136, 116), 78)),
+}
+for name, kind, wear, col, light in WHO:
+    box, eyes, top, neck = SIT[kind]; im = Image.new('RGBA', (box[2] + 2 * PAD, box[3] + 2 * PAD)); im.alpha_composite(cut(*box), (PAD, PAD))
+    for x, y, a, b in eyes: lid(im, x + PAD, y + PAD, a, b)
+    (cap if wear == 'cap' else blanket)(im, top if wear == 'cap' else neck, col + (255,), light + (255,)); (moon(im) if RIM else im).save(f'{OUT}/{name}-S.png')
