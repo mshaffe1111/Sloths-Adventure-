@@ -1,0 +1,37 @@
+# 8-1 "As the Light Goes": where it stands (ENG-W5T, Fri 12-25, 5:35 PM ET)
+
+**The level:** `9f693773bee09138e011c1c4267af12c073e464c` on `t-eng-w5t`, built on ENG-W6MUD's tree 536b1ee26 (8-6, 8-7, 8-8). ENG-W6MUD has joined `4ba3352c4`; this hash is on top of it, ready for them to join.
+**The page:** `4f18e0de01c5031ac10d04085fd8fa64632ff4c6`, on Matt's page since 4:09 PM (DIRECT-58's yes). What came later (flags, the star of the tied leaf, the braces, leaves on the rope) is not on it.
+
+## Open, first things first
+1. **The full checks on 9f693773b run by themselves** (my worktree `wt2`, `full.sh`). If the machine is gone tomorrow they have to be run again from the start.
+2. **Hand ENG-W6MUD the one hash,** with the result.
+3. **Known red on this branch, none of them 8-1's fault:**
+   - `climbTime.test.ts`: "old climbs: 6", it asks for 7. It counts climbs the old builder still makes; I take it to be 8-7's, now laid by hand (not proven: I did not run it without 8-7).
+   - `levels.test.ts` "every level has a flag": stops at **8-6**, "last flag too far from goal". 8-1 is past it.
+   - `levels.test.ts` "seed table": no row for 8-1; `zones.test.ts` (two tests): 8-1's leaves are not in its list. ENG-W6MUD has both in their tree.
+   - `tools/validate/validate.test.ts`: four rows, red on main f4ea3b3b5 too; CI does not run it.
+4. Nobody has played the level with the flags, the star of the tied leaf and the two mended leaves by hand. DIRECT-58 played c815b65f4 whole (Normal upright, Easy sideways) and found nothing that stops it.
+
+## Checked
+| What | Hash | Result |
+|---|---|---|
+| drawcheck, all stages | 1de145c1c | PASS |
+| build, chunkcheck, artcheck, knowncheck, generality | 9f693773b | PASS |
+| whole test list | 1de145c1c, stopped at 292 of 1,330 | 291 green, `climbTime` red |
+| clipcheck | 27b01a3a3 (before the level had its number) | PASS, 46 known |
+| frames beside 4-3 (one software renderer, not a phone) | c815b65f4 | middle 0.87x upright, 0.80x sideways; slow frames 0.77x and 0.71x |
+| touch program, start to end card | 9f693773b's level, upright | 2:18, 1 fall, 2 stars without the tied leaf |
+| touch program, start to end card | 1de145c1c, both ways up | 3 stars with it |
+
+## What a stranger must know
+- The level is `direct/level81.ts`; its layout is `direct/sunHarness.ts` (the fork list says what each tree asks), its rule `sunLeaves.ts`, its picture and end `pieces/sunPiece.ts`.
+- **The star of the end waits for the night that is drawn** (`lightBackdropNow`), not for the clock: on a slow machine the evening's rock stood behind it.
+- **A bough counts as reached over its whole length** (`arrived`): 95 px about the tree were not enough, and the last light was missed.
+- **Two flags.** A flag keeps what the piece holds (`forFlag`, `restored`). A put-back counts as a fall unless told otherwise (`Sun.resumes`): that moved the shadow 180 px.
+- **`sunThrows`** tells the level check what only the throw off a folding leaf reaches. It may claim no more than the plays in `sunLeaves.test.ts` prove.
+- **`levels.test.ts` `sunBack`** stands in for the flag rule only because a fall in 8-1 costs neither heart nor life. If that ever changes, the flags' own 2,300 px is the rule again.
+
+## Held from before 8-1
+- The sound commit `1927843810f088d1db9f8babbdfdce8bf1410fb2`.
+- "A card stays where it was put until it could be read there once": `lines-stand-still/` (a cure that was tried, `tried-cure.patch`); then the line queue.
