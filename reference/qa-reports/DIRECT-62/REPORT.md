@@ -1,9 +1,124 @@
 # DIRECT-62: 6-2 "Flat Water", the report
 
-**State (5:06 PM ET, Wed 12-23):** accepted by the lead "as a road and as a picture" (7099e722c, played whole); his last points of 4:39, 4:52 and 5:00 PM are in. Code head
-fb3dcacf5488652dfe4afad11134b7f39592322d, on World 6's 769c4a856 plus ENG-W6A's 916b9c396.
-**Exact next step:** World 6's 6 PM base, by the hash ENG-W6A sends (take its side of theV.ts, engine.ts, fallPrice.ts; `reference/qa-reports/ENG-W6A/PUSH-6.md`): merge, look at the gray mud heap upright and sideways,
-then lock, bots, drawcheck, frame time and the level's test once. Last hash to ENG-W6A by 6:30 PM. No full suite: once for all of World 6, on ENG-W6A's joined head (the lead).
+**State (7:18 PM ET, Thu 12-24): the words against the picture, 1 to 8, 10 and the carving are in, for after World 7.** The list: WORDS-AND-PICTURES.md; before and after: words/. READ-1's words are a commit of their own (928271245). What we own and never show: OWNED-NOT-USED.md.
+
+| What | Files |
+|---|---|
+| the small ones (squirrels, sign, snail, carving, the Queen without her collar) | storySmall.ts, storySmallWho.ts; cast codes SQ SG SN CV QU |
+| Dot white with flour | storyFlour.ts; DF |
+| tea at four | plate tea-four, made of two paintings of ours (tools/story-delivery/tea_at_four.py) |
+| which part of a painting an upright phone shows; a plate's own floor sideways | plateX (story.ts), groundWide (plateData.ts) |
+
+Open: the little table for two (World 5's opener): none owned, waits. Not run: the full suite, a real phone, clipcheck.
+
+The state before it:
+
+**State (5:32 PM ET, Thu 12-24): the story pictures of the other worlds, for after World 7.** World 7's part ended with cf5421108 and is in the freeze.
+
+**Two faults of mine, both told to the lead:** (1) with the gray gate gone, World 7 fell through to World 1's sun shafts: light bars over 22 pictures from d454c52ad to cf5421108. The list has no last case any more, and a test holds it. (2) My tool drew the scenes without the step in which the player gives most of them a painting of their own, so I called things live that nobody sees, and said 30 for World 7 where it is 22. `npx tsx tools/story-delivery/unpainted.ts` counts them as the player does.
+
+| World, without a painting of its own | Pictures | Now |
+|---|---|---|
+| 4: a white block for a waterfall | 1 (prologue 57) | its own cliffs and falls (stories/worlds-3-and-4-in-the-player.jpg) |
+| 3: flat cones, dotted lines | 8 (the horn memory) | its own painting, and 3-4's painted glow threads from the ceiling (storyThreads.ts) |
+| 8: a drawn moon, the second in the sky | 83 sideways, 2 upright | out; the painting's own stays, upright it stands big behind the trees (stories/world-8-one-moon.jpg, world-8-all-83.jpg) |
+| 9: a drawn volcano | 49 | out; the painting's own stands there upright (stories/thornbark-and-world-9.jpg) |
+| 2: a drawn river, bright blue where the words say brown | 39 sideways | out; the painting's own river (stories/worlds-2-and-6-as-they-are-and-a-trial.jpg) |
+| 6: drawn sticks for hanging roots, and upright too big | 9 | out; upright the painting at its size (the same picture) |
+| 5: webs of straight white lines in the corners; upright, one leaf filled the screen | 11 upright, 24 sideways | out; upright the painting at its size (stories/w5-garden-upright-before-over-after.jpg) |
+| 10: upright, bare rock: the castle stood over the top of the screen | 12 | the castle and the moon whole, fitted between the top of the screen and the ground (castleSprites.ts `tall`; stories/w10-castle-upright-before-over-after.jpg). Sideways as it was |
+| the ending, "Home was exactly the way they'd left it" and the three after it | 4, both ways | stood in the rain before the General's castle (the hill before it is World 10's, and a place goes on till the next is named). Now World 1 at dusk, on the painting it has; a test holds it (stories/home-upright-before-over-after.jpg) |
+| 7: Thornbark's nights, upright | 10 and 2 after the ending | a lighter veil and moonlight, as the storms got on 10-30 |
+| all: leaf strands swaying from the top edge (life.ts, code-drawn) | every picture without a painting | none in a story picture any more; the LEVELS of Worlds 1 to 5 and 8 to 10 still have them |
+
+Seen in World 5's own paintings, not mine to mend (ART): in w5-mid.webp the orchid high on the left has lost its top petal to the cutting out, and the crown of its tree fades to nothing; in w5-near.webp a single leaf hangs in the empty sky. The levels show them too.
+
+The state before it:
+
+**State (4:30 PM ET, Thu 12-24): three story pictures of World 7.** The statue (cc862293f) is accepted and with ENG-W6A. The other two wait for the lead's eye, not joined.
+
+| What | Now |
+|---|---|
+| Pokey asks a statue the way, and none was there | 7-7's standing stone (storyStatue.ts), in the three pictures he speaks to it (7-7/the-statue-said-nothing.jpg) |
+| The ending: "all ten chairs were full" over empty ruins | the Golem, his eyes on them, and 7-3's ten friends on their chairs, all looking up at him (storyTen.ts; 7-7/ten-chairs-full.jpg) |
+| Upright, every World 7 story picture stood before a flat brown wall | the same painting, cut wrongly: it was fitted to the tall screen, 1,558 high. Now it ends its trees at the top of the screen (storyTall.ts); all 30 before and after: 7-7/upright-before-and-after.jpg |
+| Other worlds' story pictures | SEE BELOW: what was written here ("live in the game") was mostly wrong |
+| For after World 7 (ART-W6) | the ending cards' straight cut edges: fade some 60 px, the mask made once (storyArt.ts drawEndCard) |
+
+The state before it:
+
+**State (3:59 PM ET, Thu 12-24): SCOUT-W6's sweep for what hangs in the air is answered on f555e80fb** (base t-eng-w6a cce42c3c7).
+
+| What | Now |
+|---|---|
+| the stone post by the Thorn Gate ended 70 px over the ground | a leafy creeper over the slab's end (hungVine.ts, `Climb.hung`; 7-7/the-gate-creeper.jpg). It begins over his head so that nobody climbs to the gate by accident; what he climbs has not moved. It was the only such post in World 7 |
+| the flat gray door frame behind Thornbark | gone, and from every World 7 story picture without a plate of its own: 30 counted, the Golem's farewell and five of the ending's among them (7-7/the-gray-gate-gone.jpg, all 30 before and after, each looked at with its words: none needed a door). OPEN, not mine: the ending's line about the Golem and the ten full chairs stands over empty ruins; and in the middle chapter Pokey asks a statue the way ("The statue said nothing.") and none stands before him. It carried a glowing cross |
+| Checks | levels.test.ts whole, 7-7, stones, 7-2, story: 263 green; slotcheck 3,264 builds, 0 slots; lock: only 7-7's own 32 of 3,200 changed; draw check PASS |
+
+The state before it:
+
+**State (2:48 PM ET, Thu 12-24): 7-7 "Heavy Sleeper" is PAINTED, JOINED and in its real place** (the one World 7 tree, t-eng-w6a 22391befc, is in this branch). The lead played it whole on 22283f0c4 and counts it; the four things they asked for after that are in. 6-2 is accepted whole on 882f5717a3b0f21b0e80707795f612c2ddf48ee1.
+**Exact next step:** ENG-W6A joins the hash; ENG-BOTS2 reads the pace again. Nothing else is waiting in 7-7's files.
+
+| What the lead asked after playing it | Result |
+|---|---|
+| Something for the thumb on the long way down (8.0 s on Normal, 9.3 on Easy with nothing to do) | two petals 95 px over the ground: walking under them he has neither, a jump under each has both. ENG-BOTS2's reader: whole on both settings, longest quiet stretch 3.6 s (4 allowed) |
+| The card over the bear | It was worse than I had told him: sideways and on a short phone it lay there most of the time. Now 0 of 519 looks on four screen sizes (7-7/the-card-off-the-bear.jpg): the piece names the bear's box and every card keeps off it |
+| The last flag behind the pole | 43 px on, clear of it. ENG-W6LEAF's thingsee: all 18 things seen whole, both settings, both ways up (7-7/things-seen.txt) |
+| Clip check; trap finder | clip: no new breach (its one stale entry was 7-10's and is gone from the tree). Traps: every place tried, nothing he does not get out of, both settings |
+| Does it say "Heavy Sleeper"? | seen on the map's card, the title and the start card, both ways up |
+
+| Checked | On | Result |
+|---|---|---|
+| Whole road by thumb in the real game | 22283f0c4 | Normal 325 s upright, 336 sideways, 5 hearts, no page error, all three lines read whole. Easy on a343a1533: 335 and 354 |
+| The end alone by thumb | 83c72b09d | both ways up, no fault |
+| Lock | 22283f0c4 | 3,200 builds, only 7-7's own 32 changed |
+| Draw check 7-57; types; generality; every room looked at in paint, both ways up | the head | PASS; clean |
+| Tests: 7-7, stones, arms, finds, Dot, petals, reach, levels | the head | 498 green; one red, 7-1's petals |
+| Scripted hand | 83c72b09d | 24 of 24, 191 to 211 s |
+
+**NOT RUN:** the full suite on t-direct-62, a real phone, the whole road by thumb since the two new petals (only its end); nobody has listened to it in this lane (ENG-W5T has).
+**Waits for Matt:** the carved statues in the soil; the name.
+
+## The last round: its lines, and the shallows in paint (882f5717a)
+| What | Result |
+|---|---|
+| Story lines read whole, a phone's press (logs/lines-882f5717a.txt) | all of them 8 of 8, no word cut. Three more seeds: "just walking" 21 of 24, its three misses 4.8, 5.8 and 5.9 of 6 s |
+| Why two were not | on a fresh save "Flick up to hop up or over" cut into the jackfruit's line, and that one stood where "just walking" belongs. The hop is one bank sooner now (a step on the bank after the claws) and the jackfruit's line some steps later, only if the fruit flew |
+| Tried and thrown out | "just walking" after the fruit: whole in 8 of 8, and untrue: he sits 600 px or more behind, eating |
+| The shallows, the rings, the splash, the jackfruit and its root (ART-W6 a1caac9fa) | in, looked at both ways up (stills/the-shallows-upright.jpg, -sideways.jpg); frame time unchanged (11.3 / 11.2 ms, 18.1 / 18.2) |
+| Checks | types; 423 tests around it; 108 of 108 bots, nobody rescued; draw check 6-2, 6-6, 6-9; art check; generality. NOT RUN by me: the full suite |
+
+## The evening round, after READ-1 and SCOUT-W6
+| What | Result |
+|---|---|
+| 105 s of the same trunks and the same cream picture (READ-1) | **And then it got late:** from beat 8's bank on the hour turns from white to honey over 2,880 px, by where he is (`hours`, ENG-LIGHT). Accepted by the lead from the stills. Watched in motion, both ways up, both settings: no jump from one frame to the next inside the passage beyond what a trunk's edge makes anywhere (stills/then-it-got-late-in-motion.jpg). No long shadows |
+| Its cost (logs/roadwalk-6-2-late-light.txt, one walk each) | the turning stretch 0.73 of 4-3 upright, 1.01 sideways; the whole level 0.63 and 0.87 |
+| Every story line read whole in 7 of 8 plays (SCOUT-W6) | 8 of 8, but "He's just walking" 6 of 8: on Easy, on a save that has never had the first hop lesson, which nobody has by World 6 (logs/lines-ed2c74760.txt). A near passX had cut them |
+| "Hang still. Tuck your feet up." | in, the lead's yes: "he" was read as the otter |
+| First flag | at 2,280; the longest way between two is 2,296 |
+| On ed2c74760 | types clean; 235 tests around it green, one red that is 6-1's flags (levels.test.ts stops there); 108 of 108 bot plays home, quickest 135 s; drawcheck PASS. NOT RUN on it: lock, the full suite |
+| Open, not mine | rings on the moss (ENG-W6A); broken root ends in the air (ENG-STEPFOOT) |
+
+## The otter in paint: 419b82468d111dcb0ddf1eb837652bb31fd86692, one commit on ed2c74760
+ART-W6's sculpted Marsh Reaver in place of the flat drawing, wherever the V is laid (6-2, 6-6, 6-9), and the spear wherever it comes up. **He sulks for one second after a poke that had nobody**, inside the pause he makes anyway: when he pokes
+has not moved (theV.test.ts). Between two pokes in a row and at night he does not. His picture (166 KB) is asked for only as such a stage starts, not with the game as in the patch.
+| Check | Result |
+|---|---|
+| looks up, spear up, sulks: from one whole real play each way (a kid's bot, Normal) | stills/the-otter-in-a-real-play.jpg. Nothing of the roots shows through his face any more (READ-1) |
+| gives the fruit back; by night in 6-6 (eyes alone under a root) and 6-9 (his head on the water) | stills/the-otter-gives-and-by-night.jpg: Pokey was set down there, not played |
+| frame time with him in the picture, beside the old drawing | upright 12.1 and 12.1 ms, sideways 20.2 and 19.9 |
+| types; 106 tests around him; bots 72 of 72; drawcheck 6-2, 6-6, 6-9; artcheck; generality | green; the one red is artUse, eight World 5 pictures that wait for Matt |
+| NOT RUN | lock, the full suite |
+
+## The last round
+| What | Result |
+|---|---|
+| Two mends after a28ade248 | Four of Dot's lines were cut short on the real page (1.5 to 3.4 s of 4 to 6): the old line tool did not take a line down at its place. **So every "read whole" below, from before this, was too kind.** Now whole or within 0.2 s, but the jackfruit's in 6 plays of 8, and the gray's on Easy only 1.5 to 3.9 of 4 s (logs/lines-cf2c8004c.txt). And 2 of 13 slow plays on Easy leapt over the last bank and missed the ending: the first great step is 40 px higher, 59 of 59 get it (logs/fed-59-plays.txt) |
+| On cf2c8004c | types clean; 195 tests around the level; 108 of 108 bot plays home, 0 helped on, quickest 135 s; drawcheck 6-2 PASS |
+| On a28ade248, not run again | lock 3200 builds, only 6-2 moved; generality PASS; the mud in eight places and the new trunks looked at both ways |
+| Frame time against 4-3, a28ade248, three runs | **0.71 upright, 0.93 sideways; worst spot 0.86 and 0.78** (logs/frametime-a28ade248.txt) |
+| My own test changed | the gray line must be gone before the root he hangs under, "round" (it said before "over" ends, which cut it off) |
 
 ## The lead's last points
 | He asked | Now |
@@ -147,6 +262,12 @@ Open: the mud's shape. artUse is red on eight World 5 pictures (the lead: not th
 - Play the whole level through the lines tool the hour it is laid: it found the ending nobody ever heard.
 - What a bot loses here is time under a hungry spear, not the number of trees: measure by beat before moving anything.
 - A stills tool that jumps him about shows cards where no player sees them. Check by walking there.
+
+- A line that reads whole in the wrong place is still wrong: look at what stands on the screen while it is up before counting it.
+- A bot that knows the way never tries the wall. Let one loose that only wants OUT.
+
+- A proof must run on to the end state, not to the first good sign: mine stopped as the hop began, and the hop could hang in the air.
+- Bots that know the way passed the end 600 times. One reader who did not know it stood there 98 s. Have it read cold before calling it done.
 
 ## Hours and cost
 From 10:26 AM; laid whole and played end to end by 10:54 AM; the head to play at 12:18 PM. About $25.60 so far (get_session, 12:22 PM).

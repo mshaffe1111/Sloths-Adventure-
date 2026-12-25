@@ -157,6 +157,8 @@ while (Date.now() - t0 < 600 * 1000) {
   if (Date.now() - t0 > shot * 15000) { await page.screenshot({ path: `${out}/s${String(shot).padStart(2, '0')}.png` }).catch(() => {}); shot++; }
   if (log.length % 4 === 0) fs.writeFileSync(`${out}/live.json`, JSON.stringify(st));
   if (st.done) { await sleep(4000); break; }
+  // (PB_STOPX=<x>: stop there: a look at the opening alone)
+  if (process.env.PB_STOPX && st.x > +process.env.PB_STOPX) break;
 }
 await page.screenshot({ path: `${out}/end.png` }).catch(() => {});
 const det = await page.evaluate(() => ({ lives: window.__PB.lives, hits: window.__PB.hits, rescueWhy: window.__PB.rescueWhy, respawns: window.__PB.respawns, t0: window.__PB.t0, text: document.body.innerText.slice(0, 300) })).catch(() => ({}));

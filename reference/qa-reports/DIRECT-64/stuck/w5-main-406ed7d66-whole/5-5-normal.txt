@@ -1,0 +1,4 @@
+5-5 normal: 506 places, 10120 tries, 157 s, every place tried; nothing he does not get out of
+   PIT x 14583 to 14963, y 1780: plain moves off its floor: 1 from the left end, 2 from the right, 16 from between
+   PIT x 4620 to 4960, y 2620: plain moves off its floor: 2 from the left end, 2 from the right, 10 from between
+rc 0
