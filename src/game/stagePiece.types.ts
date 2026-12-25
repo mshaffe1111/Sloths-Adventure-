@@ -194,6 +194,8 @@ export interface PieceHost {
   // [/ENG-W6TIDE]
   /** both his thumbs are this reader's from now on (thumbs.ts, inputEngine.ts takeThumbs), or given back (null) (ENG-W6LEAF) */
   thumbs?(reader: import('./thumbs.ts').ThumbReader | null): void;
+  /** (ENG-W9HEAT) hot ground and shade that another piece brings, moves or takes away, and how hot he is (heatGround.ts HeatDoor). Null: this stage has no heat; unset: a test's host */
+  heat?(): import('./heatGround.ts').HeatDoor | null;
   // [ENG-W6HERD: pieces/neighboursPiece.ts]
   /** where the neighbour of this name is now, and whether he stands on her; null: none of that name */
   neighbourAt?(id: string): { x: number; carries: boolean } | null;
@@ -205,6 +207,8 @@ export interface PieceHost {
   shownBefore?(what: string): boolean;
   /** how many times he has swung a fist or a foot on this stage run (pieces/copyHandPiece.ts) */
   readonly swings?: number;
+  /** (ENG-W5D) he flicked up, and his thumb is still there (a jump held) */
+  readonly flick?: boolean;
   /** he is thrown up at `up` px/s, and across at `vx` (unset: as he goes): a launch, never cut short as a tapped jump is */
   toss?(up: number, vx?: number): void;
   /** A FIGHT NOBODY IS STRUCK IN IS WON (7-10, the Golem; DIRECT-65): a boss's level with no boss to go down ends here, and his scenes begin. Any other level's door is still its door. `points`: what it is worth on the card, once (nothing was struck for it) */
@@ -262,10 +266,14 @@ export interface StagePiece {
   ducksHim?(): boolean;
   /** (ENG-W7HEAD) he rides on it, or is in a hop that ends on it again: no vine he passes is taken */
   carries?(): boolean;
+  /** (ENG-W9HEAT) the share (0..1) of his pace this piece leaves him while his feet are on the ground; his jump and his way through the air are his own (pieces/heatPiece.ts) */
+  footPace?(): number;
   /** (ENG-W7SENTRY) a short moment of this piece's: his thumb does nothing while it lasts, and he stands (they hold the door for him, and he looks back) */
   stops?(): boolean;
   /** one fixed step (dt s) */
   step(dt: number, host: PieceHost): void;
+  /** (ENG-W5D) no leaf opens over him while this is so: his hands are full of something else (hoardTools.ts: he bounces on a stick with his thumb left up) */
+  noLeaf?(): boolean;
   /** (ENG-W5D) a tap of his, once it is sure to be one (no flick): true when the piece takes it, and he does not punch (pieces/twoHandsPiece.ts: he puts down what he holds) */
   tap?(host: PieceHost): boolean;
   /** it has him on his back: his thumb does nothing for this step, and what he holds is his again after (pieces/copyHandPiece.ts) */

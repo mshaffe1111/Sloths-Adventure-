@@ -1,6 +1,7 @@
 /** A THING IN EACH HAND (twoHands.ts; World 9; ENG-W5D). */
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { comesHome, deadEnds, HAND, wayOut, type HoardMap } from './hoardWays.ts';
 import { hoardFaults, TwoHands, type HandsEvent, type HandsHim, type HoardRow } from './twoHands.ts';
 
 const DT = 1 / 30, F = 1000, LOW = 1300;
@@ -42,6 +43,8 @@ test('THE SHAPE IS THE LOCK: it takes only its own thing; the door is open as lo
   p.walk(50, 400); p.walk(400, 500);
   p.tap(him(500)); p.at(him(500));
   assert.deepEqual(kinds(p.h), ['lid'], 'the stick went in');
+  assert.deepEqual(p.tap(him(500)), [], 'a tap too many takes nothing out');
+  p.at(him(500), 1);
   assert.equal(p.h.open(0), true);
   p.walk(500, 650); p.walk(650, 500);
   assert.equal(p.h.things[1].is, 'in', 'he walks by, and it stays in');
@@ -56,7 +59,9 @@ test('THE SHAPE IS THE LOCK: it takes only its own thing; the door is open as lo
 test('both full, he takes the vine: one goes down the shaft, and it is not lost; with one he climbs', () => {
   const p = play();
   p.walk(50, 400);
-  p.at(him(840, F + 20, { climbing: true }), 1);
+  p.at(him(840, F + 4, { climbing: true }), 0.5);
+  assert.equal(p.h.held.length, 2, 'he only touches it');
+  p.at(him(840, F + 40, { climbing: true }), 1);
   assert.deepEqual(kinds(p.h), ['stick'], 'he keeps what he took last');
   assert.equal(p.h.things[0].is, 'lies');
   assert.equal(p.h.things[0].y, LOW);
@@ -78,27 +83,34 @@ test('a row that cannot be played is said', () => {
   assert.equal(hoardFaults({ ...ROW, things: ROW.things.slice(0, 1) }).length, 1);
 });
 
-test('NOBODY IS LOCKED OUT: from everything he can bring about in the two rooms, there is a way to the end', () => {
-  // (the two rooms of direct/hoardHarness.ts, as places: a thing is in his hand, above, below, in the closet, or in a shape; he is above, below or in the closet)
-  type P = 'hand' | 'up' | 'low' | 'closet' | 0 | 1 | 2 | 3;
-  const WANTS = ['sock', 'lid', 'stick', 'lid'], T = ['lid', 'stick', 'sock'] as const, UP = [0, 1];
-  interface St { him: 'up' | 'low' | 'closet'; at: P[] }
-  const key = (s: St) => `${s.him}|${s.at.join()}`, open = (s: St, by: number[]) => by.every((k) => s.at.includes(k as P)), done = (s: St) => s.him === 'up' && open(s, UP);
-  const next = (s: St): St[] => {
-    const out: St[] = [], hands = s.at.filter((p) => p === 'hand').length, set = (i: number, p: P): St => ({ him: s.him, at: s.at.map((q, k) => (k === i ? p : q)) });
-    s.at.forEach((p, i) => {
-      if (p === s.him && hands < 2) out.push(set(i, 'hand'));
-      if (p === 'hand') { out.push(set(i, s.him)); if (s.him === 'up') out.push(set(i, 'low')); if (s.him === 'low') out.push(set(i, T[i] === 'sock' ? 'closet' : 'up')); }
-      WANTS.forEach((w, k) => { if (s.him !== (UP.includes(k) ? 'up' : 'low')) return; if (p === 'hand' && w === T[i] && !s.at.includes(k as P)) out.push(set(i, k as P)); if (p === k && hands < 2) out.push(set(i, 'hand')); });
-    });
-    if (s.him !== 'closet' && hands < 2) out.push({ ...s, him: s.him === 'up' ? 'low' : 'up' });
-    if (s.him === 'closet' || (s.him === 'low' && open(s, [2, 3]))) out.push({ ...s, him: s.him === 'low' ? 'closet' : 'low' });
-    return out;
-  };
-  const start: St = { him: 'up', at: ['up', 'up', 'closet'] }, seen = new Map([[key(start), start]]), from = new Map<string, string[]>(), todo = [start];
-  while (todo.length) { const s = todo.pop()!; for (const q of next(s)) { const k = key(q); from.set(k, [...(from.get(k) ?? []), key(s)]); if (!seen.has(k)) { seen.set(k, q); todo.push(q); } } }
-  const good = new Set([...seen].filter(([, s]) => done(s)).map(([k]) => k)), back = [...good];
-  while (back.length) for (const k of from.get(back.pop()!) ?? []) if (!good.has(k)) { good.add(k); back.push(k); }
-  assert.ok(seen.size > 60, `${seen.size} states`);
-  assert.deepEqual([...seen.keys()].filter((k) => !good.has(k)), []);
+/** two rooms and a door that wants the stick; the lid is a tool he needs to go on. Laid as data: any level's rooms can stand here */
+const MAP: HoardMap = {
+  places: [{ name: 'a', x0: 0, x1: 600, top: 0, floor: F }, { name: 'b', x0: 600, x1: 800, top: 0, floor: F }, { name: 'out', x0: 800, x1: 900, top: 0, floor: F }],
+  ways: [{ from: 0, to: 1, open: 0, at: 560 }, { from: 1, to: 0, open: 0, at: 640 }, { from: 1, to: 2, needs: 'lid', at: 760 }], end: 2,
+};
+test('IS THERE A WAY: the shortest, move by move; and which states have none', () => {
+  const way = wayOut(ROW, MAP, { him: 0, at: [0, 0, 0], held: [] })!;
+  assert.deepEqual(way.map((m) => m.do), ['take', 'take', 'fit', 'go', 'go']);
+  assert.deepEqual(deadEnds(ROW, MAP, { him: 0, at: [0, 0, 0], held: [] }).dead, [], 'here every order can be undone');
+  // (with the door's own way back taken away, a lid left behind is a dead end, and the check says so)
+  const oneWay: HoardMap = { ...MAP, ways: MAP.ways.filter((w) => w.to !== 0) };
+  assert.ok(deadEnds(ROW, oneWay, { him: 0, at: [0, 0, 0], held: [] }).dead.length > 0);
+  assert.equal(wayOut(ROW, oneWay, { him: 1, at: [0, 100, 0], held: [] }), null);
+});
+
+test('NOBODY IS LOCKED OUT: with no way left, what he lacks comes home, no more than he needs; and what is in his hands stays there', () => {
+  // (he is in b, with the sock; the stick lies in b, so the door is shut, and the lid is behind it)
+  const lost = { him: 1, at: [0, 1, HAND], held: [2] };
+  assert.ok(wayOut(ROW, MAP, lost) === null);
+  assert.deepEqual(comesHome(ROW, MAP, lost, [1, 0, 0]), [0], 'a lid whose home is in b would do');
+});
+
+test('... in play: he stands behind a door that lets nobody back, the lid is before it, and a moment later it lies where it lay at first', () => {
+  const row: HoardRow = { ...ROW, things: [{ kind: 'lid', x: 700, floor: F }, ...ROW.things.slice(1)], cracks: [], map: { ...MAP, ways: MAP.ways.filter((w) => w.to !== 0) } };
+  const h = new TwoHands(row, floor), all: string[] = [];
+  Object.assign(h.things[0], { x: 100 }); Object.assign(h.things[1], { is: 'in', shape: 0, x: 500 });
+  for (let k = 0; k < 90; k++) for (const e of h.step(DT, him(640))) all.push(`${e.what}${'thing' in e ? e.thing : ''}`);
+  assert.deepEqual(all.filter((w) => w === 'calls0' || w === 'home0'), ['calls0', 'home0']);
+  assert.equal(h.things[0].x, 700);
+  assert.equal(h.things[1].is, 'in', 'the stick stays where it does its work');
 });
