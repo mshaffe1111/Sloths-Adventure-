@@ -56,8 +56,8 @@ export const ROAD: DreamRow = {
   mist: 1450,
   hill: {
     x: HX, y: HY, k: K, /* (his own back, as it is drawn: who hops off it slides down along it) */ back: [[21, 206], [20, 184], [19, 165], [20, 145], [24, 121], [34, 103], [52, 86], [77, 71], [102, 61], [128, 49]].map(([x, y]) => [Math.round(HX + x * K), Math.round(HY + y * K)] as const), /* (and his other side) */ lip: [Math.round(HX + 277 * K), Math.round(HY + 60 * K)],
-    boughs: [[HX - 300, 500, 2100, 400], /* up the leaves, along his knee and his side, round over his back */ on(205, 244.7, 190), on(182, 227.4, 230), on(150, 210.1, 260), on(112, 192.8, 240), on(80, 175.5, 220), on(44, 158.2, 236), on(95, 141, 170),
-      /* his hip: who slips off his back lands here */ on(38, 195, 190), /* his arm under his chin, and his other hand: who misses his eyelid, here, halfway */ on(184, 157, 458), on(263.5, 158, 190), /* the edge of his hood, by his eye */ on(143, 123.8, 160)],
+    boughs: [[HX - 300, 500, 2100, 400], /* up the leaves, along his knee and his side, round over his back */ on(205, 244.7, 190), on(182, 227.4, 230), on(150, 210.1, 260), on(112, 192.8, 240), on(80, 175.5, 220), on(44, 158.2, 236), on(104, 140.8, 210),
+      /* his hip: who slips off his back lands here */ on(38, 195, 190), /* his arm under his chin, and his other hand: who misses his eyelid, here, halfway */ on(184, 157, 458), on(263.5, 158, 190), /* the edge of his hood, by his eye */ on(151, 123.4, 176)],
     lid: on(197, 105, 170), wakes: [7110 + FAR, 400],
   },
 };

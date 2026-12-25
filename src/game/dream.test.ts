@@ -142,8 +142,8 @@ test('up on his own eyelid it opens, and he is awake by the door; the door is no
 });
 test('who misses his eyelid from the last step lands halfway down, and gets up again from there', () => {
   const B = toy('hill').h.row.hill!.boughs, last = B[B.length - 1], arm = B[9], next = B[7], end = last[0] + last[2];
-  // (runs off its edge; or flicks too soon, from its middle)
-  for (const [x, flick] of [[end - 45, false], [last[0] + last[2] * 0.6, true], [end - 5, false]] as const) {
+  // (runs off its edge; or flicks once, too soon)
+  for (const [x, flick] of [[end - 45, false], [last[0] + last[2] * 0.3, true], [end - 5, false]] as const) {
     const t = toy('hill'); t.run(3); t.sim.stand(x, last[1]);
     let air = false;
     for (let i = 0; i < 90 && !(air && t.sim.p.grounded); i++) { t.sim.frame({ right: true, press: flick && i === 0, jump: flick && i < 9 }); if (t.sim.p.y > last[1] + 40) air = true; }

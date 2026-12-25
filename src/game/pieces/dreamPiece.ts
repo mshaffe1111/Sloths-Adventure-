@@ -282,9 +282,9 @@ export class DreamPiece implements StagePiece {
     const t = this.tapir!, p = host.player, q = this.plat(host, this.row.tapirId!), long = this.long(host);
     if (this.world !== 'awake' || t.x < (this.row.restless ?? Infinity)) { this.back = this.over = this.curl = 0; return; }
     if (this.over > 0) {
-      // (so that it does not unroll on to him: beside the ball he is moved along, as far as its back will reach, where there is ground)
-      const d = p.x < t.x ? -1 : 1, x = p.x + d * 260 * dt, y = under([...this.row.awake, ...this.row.both], x, p.y - 20);
-      if (p.y > t.y - TAPIR.h + 6 && p.y < t.y + 10 && Math.abs(p.x - t.x) < TAPIR.w / 2 + 6 && y !== null && y < t.y + 30) p.x = x;
+      // (so that it does not unroll on to him: beside the ball he is moved along, as far as its back will reach, or its head, where there is ground: he does not stand before its sleeping face)
+      const d = p.x < t.x ? -1 : 1, x = p.x + d * 260 * dt, y = under([...this.row.awake, ...this.row.both], x + d * 30, p.y - 20);
+      if (p.y > t.y - TAPIR.h + 6 && p.y < t.y + 10 && Math.abs(p.x - t.x) < (d === this.next ? TAPIR.nose + 16 : TAPIR.w / 2 + 6) && y !== null && y < t.y + 30) p.x = x;
       this.over += dt; if (this.over >= TAPIR.turns) { this.over = 0; q.broken = false; t.face = this.next; }
       return;
     }

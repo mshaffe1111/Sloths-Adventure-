@@ -104,6 +104,20 @@ export function rim(c: G, x: number, y: number, r: number) {
   // (many thin breaths of light, one over the other)
   c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); for (let k = 9; k >= 0; k--) { c.lineWidth = 3 + 0.55 * k * k; c.strokeStyle = `rgba(255, 240, 206, ${k ? 0.05 + 0.006 * (9 - k) : 0.75})`; c.stroke(); }
 }
+/** a painted side, down to where a neighbour begins to hide it: there it goes out, and is not cut off (its last bit is laid once, with its fade, and kept) */
+const ends = new WeakMap<Bough, Partial<Record<'left' | 'right', HTMLCanvasElement>>>();
+function flank(c: G, n: 'left' | 'right', v: View, q: Bough, x: number, top: number, low: number, out: boolean) {
+  if (!out) { run(c, n, v, x, 158, top, low); return; }
+  const h = Math.min(170, low - top), at = low - h; run(c, n, v, x, 158, top, at);
+  if (at > v.y + v.h + 40 || low < v.y - 40) return;
+  let e = ends.get(q); if (!e) ends.set(q, (e = {}));
+  let k = e[n];
+  if (!k) {
+    k = document.createElement('canvas'); k.width = 190; k.height = Math.ceil(h * 1.2); const g = k.getContext('2d'); if (!g) return;
+    g.scale(1.2, 1.2); g.translate(0, -at); run(g, n, { x: 0, y: at, w: 158, h }, 0, 158, top, low); g.globalCompositeOperation = 'destination-in'; const f = g.createLinearGradient(0, at, 0, low); f.addColorStop(0, '#000'); f.addColorStop(1, 'rgba(0, 0, 0, 0)'); g.fillStyle = f; g.fillRect(0, at, 160, h + 2); e[n] = k;
+  }
+  c.drawImage(k, x, at, 158, h);
+}
 /** whatever is thick: a stump, a trunk, or an old giant, its moon side lit and the rest gone into the dark */
 export function thick(c: G, v: View, q: Bough, all: readonly Bough[], side: Side) {
   const [x, y, w] = q, h = q[3]!, low = y + h, D = side === 'dream';
@@ -112,10 +126,7 @@ export function thick(c: G, v: View, q: Bough, all: readonly Bough[], side: Side
     const [l, r] = seenSides(q, all);
     // (where a side is seen its painted edge stands out a little past the wood; below that the wood goes to the end)
     wood(c, v, x + (l > y ? 10 : 0), x + w - (r > y ? 10 : 0), y, low, y); if (l > y && l < low) wood(c, v, x, x + 10, l, low, y); if (r > y && r < low) wood(c, v, x + w - 10, x + w, r, low, y);
-    if (l > y) run(c, 'left', v, x - 4, 158, y, l);
-    if (r > y) run(c, 'right', v, x + w - 154, 158, y, r);
-    // (down where a neighbour begins to hide it, it goes into the dark, and is not cut off)
-    for (const [e, x0] of [[l, x], [r, x + w - 156]] as const) if (e > y + 40 && e < low) ramp(c, 'rgba(8, 13, 34, 0)', 'rgba(8, 13, 34, 0.94)', x0, Math.max(y, e - 170), 156, Math.min(170, e - y));
+if (l > y) flank(c, 'left', v, q, x - 4, y, l, l < low); if (r > y) flank(c, 'right', v, q, x + w - 154, y, r, r < low);
   }
   strip(c, D ? 'mossD' : 'mossA', v, x - 4, w + 8, y);
   if (low < v.y + v.h + 40) { const n = D ? '60, 44, 120' : '4, 7, 22'; ramp(c, `rgba(${n}, 0)`, `rgba(${n}, ${D ? 0.5 : 0.75})`, x + 1, low - 130, w - 2, 130); strip(c, D ? 'mossD' : 'mossA', v, x - 4, w + 8, low - 12, true); }
@@ -180,7 +191,7 @@ export function tapir(c: G, q: TapirLook) {
   }
   if (q.curl > 0.3) { S.put(c, 'curling', 0, 0, L); c.restore(); return; }
   const s = q.poked < 0.5 ? 1 - 0.06 * Math.sin(q.poked * 25) : 1 + 0.012 * Math.sin(q.t * 1.6);
-  if (q.warn) c.rotate(0.03 * q.warn * Math.sin(q.t * 38)); c.scale(1, s); S.put(c, q.peeps ? 'one-eye' : 'asleep', 0, 0, L); c.restore();
+  if (q.warn) c.rotate(0.03 * q.warn * Math.sin(q.t * 38)); c.scale(1, s); S.put(c, q.peeps ? 'one-eye' : 'asleep', L ? 8 : -8, 0, L); /* (8 px to his tail: who stands at that end of his back stands on it, and not over its slope) */ c.restore();
 }
 
 /** HIMSELF, ASLEEP, AS BIG AS A HILL, in the clouds. `rise`: how far the place at y (his drawing's own px) has gone up with his breath */
