@@ -78,6 +78,11 @@ const bowl = () => pic('bowl', 220, 60, (c) => { c.fillStyle = '#c9d6db'; c.fill
 const pot = () => pic('pot', 50, 46, (c) => { c.fillStyle = '#a5a5ae'; c.strokeStyle = INK; c.lineWidth = 3; c.beginPath(); c.moveTo(8, 14); c.quadraticCurveTo(0, 44, 25, 44); c.quadraticCurveTo(50, 44, 42, 14); c.closePath(); c.fill(); c.stroke(); c.beginPath(); c.moveTo(4, 13); c.lineTo(46, 13); c.stroke(); });
 /** the basin he jumps into with both feet; its pot stands on its rim till he is in */
 export function drawBasin(ctx: CanvasRenderingContext2D, x: number, y: number, waits: boolean) { ctx.drawImage(bowl(), x - 130, y - 8, 260, 60); if (waits) ctx.drawImage(pot(), x + 92, y - 52, 50, 46); }
+/** the water over his feet, before him, while he stands in it; and the great hiss as he goes in: `u` 0..1 */
+export function drawBasinFront(ctx: CanvasRenderingContext2D, x: number, y: number, u: number) {
+  ctx.fillStyle = '#c9d6db'; ctx.fillRect(x - 108, y - 13, 216, 14); ctx.fillStyle = '#eef4f6'; ctx.fillRect(x - 108, y - 14, 216, 3);
+  if (u < 1) for (let i = 0; i < 13; i++) { const k = (i * 0.618) % 1, v = Math.min(1, u * 1.25 - k * 0.2); if (v > 0) stampPuff(ctx, x + (k - 0.5) * 190 * (0.5 + v * 0.7), y - 20 - 230 * v * (0.45 + 0.55 * ((i * 0.37) % 1)), 16 + 34 * v, 1 - v, false); }
+}
 /** him on the stick: hugging it, his toes on the peg. `down` 0..1: how deep it is pressed now; `lean`: the tilt (radians) */
 export function drawOnStick(ctx: CanvasRenderingContext2D, p: PlayerState, share: number, down: number, lean: number, pulled: boolean, bud = 0): boolean {
   const f = p.facing;

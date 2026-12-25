@@ -7,7 +7,7 @@ import { sound } from '../audio.ts';
 import { PHYS } from '../physics.ts';
 import { speedFor } from '../sneeze.ts';
 import { BELLY, STICK, newStick, shareOf, stepStick, type StickLaid, type StickRun } from '../stick.ts';
-import { drawBasin, drawBelly, drawCarried, drawEarth, drawHeat, drawOnStick, drawShade, drawStanding, drawTree, stampPuff, warmStick } from '../stickArt.ts';
+import { drawBasin, drawBasinFront, drawBelly, drawCarried, drawEarth, drawHeat, drawOnStick, drawShade, drawStanding, drawTree, stampPuff, warmStick } from '../stickArt.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 
 /** a tree: how long it grows (s); how tall and wide from a stump and from a whole stick (px); he takes a stick this near its trunk, this soon after it stands */
@@ -21,7 +21,7 @@ interface Puff { x: number; y: number; vx: number; vy: number; r: number; t: num
 
 export class StickPiece implements StagePiece {
   readonly kind = 'stick';
-  readonly layers: readonly PieceLayer[] = ['world'];
+  readonly layers: readonly PieceLayer[] = ['world', 'front'];
   run: StickRun;
   trees: Tree[] = [];
   readonly log: Array<{ t: number; what: string; x: number; y: number; n?: number }> = [];
@@ -158,8 +158,9 @@ export class StickPiece implements StagePiece {
     const full = r.pull ? STICK.deep : STICK.touch, down = r.touch > 0 ? (r.pull ? Math.sin(Math.min(1, (full - r.touch) / full + 0.25) * Math.PI * 0.5) : 0.35) : 0;
     return drawOnStick(ctx, host.player, this.share, down, this.lean, r.pull, this.bud);
   }
-  draw(ctx: CanvasRenderingContext2D, _layer: PieceLayer, host: PieceHost) {
+  draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
     const v = host.view, a = v.x - 40, b = v.x + v.w + 40, p = host.player;
+    if (layer === 'front') { const w = this.row.basin; if (w && w.x + 140 > a && w.x - 140 < b) drawBasinFront(ctx, w.x, w.y, this.splash < 0 ? 1 : Math.min(1, (host.t - this.splash) / 1.3)); return; }
     for (const q of this.row.hot) if (q.x1 > a && q.x0 < b) drawHeat(ctx, Math.max(q.x0, a), Math.min(q.x1, b), q.y, host.t, (x) => this.shadeAt(x, q.y));
     for (const q of this.row.soft) if (q.x1 > a && q.x0 < b) drawEarth(ctx, q.x0, q.x1, q.y);
     for (const q of this.trees) if (q.x + q.w > a && q.x - q.w < b) { const u = Math.min(1, q.t / TREE.grows), s = 1 - (1 - u) * (1 - u) * (1 - u); drawShade(ctx, q.x, q.y, q.w * s); drawTree(ctx, q.x, q.y, q.h, q.w, s); }
