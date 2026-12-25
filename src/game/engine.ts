@@ -210,6 +210,7 @@ import { scares } from './dropTrap.ts';
 import { drawTraps, warmTrapArt } from './castArt.ts';
 import { KitPlay, type KitHost, type WantThing } from './puzzlePlay.ts';
 import { drawKitDecor } from './puzzleArt.ts';
+import { setClearNight } from './clearNight.ts'; // [ENG-W5F]
 import { drawDress } from './dressArt.ts';
 import { drawInvDress } from './art/invDress.ts';
 import { drawWaterSign, signRattle } from './waterSign.ts';
@@ -1878,6 +1879,7 @@ export class GameEngine {
     }
     this.checkpoint = { x: this.currentStage.spawnX, y: this.currentStage.spawnY };
     setLean(!!this.currentStage.lean);
+    setClearNight(!!this.currentStage.clearNight); // [ENG-W5F]
     if (this.proto?.slide) this.startSlide(this.proto.slide);
     this.camLedge = null;
     this.camRide = newRideCam();
@@ -11216,7 +11218,7 @@ export class GameEngine {
       if (this.openW) setWeatherFloor(this.openAirTop); // (ENG-SWIM: no firefly under the ground or the water)
       // (a gray toy has none of the world's hanging vines, leaves or shade in front of it either: pieces/grayPiece.ts)
       if (this.openW && skyHour()) setHangLift(this.openHang);
-      if (!this.currentStage.gray && !ownFloors && !this.currentStage.ownLight && !this.stroke?.bareAir) renderOverlay(ctx, world.id, this.camera.x, this.camera.viewportWidth, this.camera.viewportHeight, this.gameTime, this.quality > 0, ownScene, false);
+      if (!this.currentStage.gray && !this.currentStage.clearNight /* [ENG-W5F] */ && !ownFloors && !this.currentStage.ownLight && !this.stroke?.bareAir) renderOverlay(ctx, world.id, this.camera.x, this.camera.viewportWidth, this.camera.viewportHeight, this.gameTime, this.quality > 0, ownScene, false);
       if (this.openW) setWeatherFloor(null);
       setHangLift(null);
     }

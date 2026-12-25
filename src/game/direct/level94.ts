@@ -10,6 +10,8 @@ import { TAP_MOMENTS } from '../pieces/tapCoalPiece.ts';
 import { coalRow } from './coalHarness.ts';
 
 export const LEVEL_94 = '9-54';
+/** the same in its paint (ART-W6): a number of its own, so the gray one stays gray */
+export const LEVEL_94_PAINT = '9-55';
 export const WORDS_94 = { name: "The Drake's Doorstep", description: 'Low one, hop! High one, duck!' } as const;
 export const S94 = { floor: 1000, step: 936, stone: 60, wick: 118, spawn: 150, door: 6010, width: 6300 } as const;
 const F = S94.floor, U = S94.step;
@@ -44,3 +46,5 @@ export function level94Layout(_s: Setting): DirectLayout {
     ],
   };
 }
+/** ... in World 9's paint, at night (emberPaint.ts): the lamps are the only light */
+export const level94PaintLayout = (s: Setting): DirectLayout => { const { gray: _gray, ...l } = level94Layout(s); return { ...l, lean: true as const, clearNight: true as const }; };

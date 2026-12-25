@@ -2,10 +2,12 @@
  * emberArt — HOW FIRE LOOKS WHILE IT IS GRAY (ENG-W9FIRE; World 9's sketches): a coal, its shadow, the light in the dark before it comes, and its sparks. All drawn by code, for a gray toy: the paint
  * comes when the levels are judged. A coal is told from a stone by its SHAPE and its movement, not only by its color: a cracked round lump with a tongue of flame that streams away behind it.
  */
+import { inEmber, paintEmber, paintGlow } from './emberPaint.ts';
 export const EMBER = { rock: '#3a2c2a', crack: '#ffb347', heart: '#ffe9a8', flame: '#f5792a', flameIn: '#ffd166', shade: 'rgba(24, 18, 22, 0.34)', glow: '255, 170, 80' } as const;
 
 /** a coal, its middle at (x, y); `vx`, `vy`: the way it goes, its flame streams behind it; `k` 0..1: how gladly it burns; `sq`: squashed on the ground (1: round) */
 export function drawEmber(ctx: CanvasRenderingContext2D, x: number, y: number, r: number, vx: number, vy: number, t: number, k = 0.6, sq = 1): void {
+  if (inEmber()) { paintEmber(ctx, x, y, r, vx, vy, t, k, sq); return; } // (in paint: ART-W6)
   const v = Math.hypot(vx, vy), a = v > 30 ? Math.atan2(-vy, -vx) : -Math.PI / 2, long = r * (1.25 + Math.min(1.7, v / 260)) * (0.75 + 0.5 * k), lick = Math.sin(t * 19) * 0.16;
   ctx.save();
   ctx.translate(x, y);
@@ -36,6 +38,7 @@ export function drawEmberShadow(ctx: CanvasRenderingContext2D, x: number, y: num
 /** light in the dark at (x, y): three soft rings, no gradient (`k` 0..1) */
 export function drawGlow(ctx: CanvasRenderingContext2D, x: number, y: number, r: number, k: number): void {
   if (k <= 0) return;
+  if (inEmber()) { paintGlow(ctx, x, y, r, k); return; }
   for (const [s, a] of [[1, 0.16], [0.66, 0.22], [0.36, 0.42]] as const) { ctx.fillStyle = `rgba(${EMBER.glow}, ${(a * Math.min(1, k)).toFixed(3)})`; ctx.beginPath(); ctx.arc(x, y, r * s, 0, Math.PI * 2); ctx.fill(); }
 }
 

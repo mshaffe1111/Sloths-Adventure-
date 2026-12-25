@@ -2,6 +2,7 @@
  * pieces/gazePiece — THE WARM LOOK on the piece hook (gaze.ts has the rules; ENG-W9FIRE). The ground it rests on is hot by World 9's own heat
  * (PieceHost.heat: ENG-W9HEAT's piece draws it, slows him and sits him down; a level that has a look lays `hot: []`): the price is time. It names no stage.
  */
+import { inEmber, paintLook } from '../emberPaint.ts';
 import { sound } from '../audio.ts';
 import { GAZE, newGaze, stepGaze, type Gaze, type GazeRow } from '../gaze.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
@@ -40,6 +41,7 @@ export class GazePiece implements StagePiece {
         if (g.phase === 'none' || g.x < v.x - 200 || g.x > v.x + v.w + 200) return;
         // (a beam from high above: narrow at the top, a warm patch on the ground, its rim drawn: told by its shape)
         const k = g.phase === 'away' ? Math.max(0, 1 - g.t / 0.7) : g.phase === 'comes' ? Math.min(1, g.t * 4) : 1, top = v.y - 20, lean = 190;
+        if (inEmber()) { paintLook(ctx, g.x, r.floor, top, lean, GAZE.half, k); return; }
         ctx.fillStyle = `rgba(255, 190, 90, ${(0.2 * k).toFixed(3)})`; ctx.beginPath(); ctx.moveTo(g.x + lean - 16, top); ctx.lineTo(g.x + lean + 16, top); ctx.lineTo(g.x + GAZE.half, r.floor); ctx.lineTo(g.x - GAZE.half, r.floor); ctx.closePath(); ctx.fill();
         ctx.strokeStyle = `rgba(255, 224, 160, ${(0.75 * k).toFixed(3)})`; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(g.x, r.floor + 3, GAZE.half, 9, 0, 0, Math.PI * 2); ctx.stroke();
       });
