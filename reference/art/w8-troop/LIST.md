@@ -34,7 +34,7 @@
 
 ## Not known
 - **How it moves.** A cut-out figure can look stiff. The arm is one piece from shoulder to hand and cannot bend, but in the pale one's laugh it is laid as two.
-- **How sharp it is on a real phone.** World 4's monkeys are about 150 px tall; here they are shown at about 1.6 px of the screen for each px of theirs, upright at three times density.
+- **How sharp it is on a real phone.** In the flight, on a phone of three times density, the monkeys' paint is not enlarged at all (about 0.9 px of the screen for each of theirs). Where one hangs alone she is bigger, and it is enlarged about 1.4 times.
 - The frame time in paint.
 - She is still World 4's monkey underneath: the same face with other eyes and fur. To me she reads as another animal; that is for you and Matt to say.
 
