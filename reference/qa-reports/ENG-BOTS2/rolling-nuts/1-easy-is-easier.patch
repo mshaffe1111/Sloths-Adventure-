@@ -1,0 +1,120 @@
+diff --git a/src/game/pieces/rollingPiece.ts b/src/game/pieces/rollingPiece.ts
+index c19fa386ac..bb7cee6cfc 100644
+--- a/src/game/pieces/rollingPiece.ts
++++ b/src/game/pieces/rollingPiece.ts
+@@ -19,7 +19,7 @@ import { sound } from '../audio.ts';
+ import { trackAtlas } from '../atlasLoader.ts';
+ import { canvasLost } from '../canvasLost.ts';
+ import { HUD_BAND } from '../cameraFollow.ts';
+-import { phasedPace, rollAhead, rollProblems, rollRadius, rollRow, rollTeaches, rollTell, ROLL, type RollSpec } from '../rolling.ts';
++import { phasedPace, rollAhead, rollForgive, rollProblems, rollRadius, rollRow, rollTeaches, rollTell, ROLL, type RollSpec } from '../rolling.ts';
+ import type { PieceHost, PieceHurt, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
+ import type { Platform } from '../types.ts';
+ 
+@@ -258,10 +258,10 @@ export class RollingPiece implements StagePiece {
+     return h.x > v.x - 100 && h.x < v.x + v.w / (v.zoom || 1) + 100;
+   }
+ 
+-  /** a touch: his box (shrunk by ROLL.forgive) against its round */
++  /** a touch: his box (shrunk by rollForgive) against its round */
+   private touching(h: Rolling, p: PieceHost['player']): boolean {
+     const r = rollRadius(h.spec.kind) * (h.spec.kind === 'low' ? ROLL.lowHit : 1);
+-    const f = ROLL.forgive;
++    const f = rollForgive(h.spec.kind, this.easy);
+     // (against the fruit, his DRAWN height (89.1, D41): a fruit through his hair reads as a hit, so it is one, and one that clears it is not)
+     const feet = p.y;
+     const x0 = p.x - p.width / 2 + f, x1 = p.x + p.width / 2 - f, y0 = feet - (h.spec.kind === 'high' ? ROLL.head : p.height) + f, y1 = feet - f;
+diff --git a/src/game/rolling.test.ts b/src/game/rolling.test.ts
+index 517b488bbc..738d46d8d2 100644
+--- a/src/game/rolling.test.ts
++++ b/src/game/rolling.test.ts
+@@ -228,6 +228,45 @@ test('rolling: the shortest tap (one frame), pressed in time, clears a nut at a
+   assert.ok(held >= 4 && held > tap, `a three-frame hop: ${held}`);
+ });
+ 
++// (the lead, 12-25: a slower nut is under him longer. At 0.8 of Normal's pace Easy had 2.3 steps to be right in on the spot, Normal 5.1. PLANTED:
++//  the nut at that pace again, or his body as big as on Normal: red)
++test('rolling: Easy has more moments to hop a nut in than Normal, on the spot, at a walk and at a full run, by the shortest flick and by the button\'s hop', () => {
++  /** in how many steps before it reaches him a press clears it, over four distances (`holdMs`: the button's hop; unset: a flick) */
++  const steps = (easy: boolean, how: 'spot' | 'walk' | 'run', holdMs?: number): number => {
++    let ok = 0;
++    for (const off of [0, 3.1, 6.3, 9.1]) {
++      const play = (pressAt: number): number => {
++        const { r, piece } = world([{ ...NUT, speed: 140 }], { easy });
++        r.useRealInput(holdMs, true);
++        r.stand((how === 'spot' ? NUT.dropX - 330 : 700) + off, Y);
++        r.safe = false;
++        r.p.invincibleTimer = 0;
++        for (let i = 0, k = -1; i < 30 * 14; i++) {
++          const h = piece.list[0];
++          if (h.phase === 'down') k++;
++          const on = how === 'run' || (how === 'walk' && r.p.vx < 140) || (how === 'spot' && h.phase === 'wait');
++          r.frame({ ...(on ? { right: true } : {}), ...(k === pressAt && k >= 0 ? { press: true, jump: true } : {}) });
++          if (h.spent) return k;
++          if (h.phase === 'down' && h.x - r.p.x < -60) return -1;
++        }
++        return -1;
++      };
++      const at = play(-9);
++      assert.ok(at > 0, 'left alone it touches him');
++      for (let k = Math.max(0, at - 24); k <= at; k++) if (play(k) < 0) ok++;
++    }
++    return ok / 4;
++  };
++  try {
++    for (const how of ['spot', 'walk', 'run'] as const) for (const ms of [undefined, 80]) {
++      const n = steps(false, how, ms), e = steps(true, how, ms);
++      assert.ok(e > n, `${how}, ${ms ? 'the button' : 'a flick'}: ${e} steps on Easy, ${n} on Normal`);
++    }
++  } finally {
++    setDifficulty('normal');
++  }
++});
++
+ test('rolling: a hazard whose run-in holds a rock he must hop, or a gap, is refused by name', () => {
+   const floor = { x: 0, y: 500, width: 4000, height: 400, type: 'solid' as const };
+   assert.deepEqual(rollGroundProblems([NUT], [floor]), []);
+diff --git a/src/game/rolling.ts b/src/game/rolling.ts
+index 4747ccd333..131284cedb 100644
+--- a/src/game/rolling.ts
++++ b/src/game/rolling.ts
+@@ -81,18 +81,25 @@ export const ROLL = {
+ /** Easy (1-8.md: "nuts 2.5 s+ apart, the fruit's arc higher and slower"): its pace this share, the drop this much longer, the arc this
+  *  much higher, seen this long before it reaches him at a full run. B5's numbers: the Designer may tune them (as CHASE_ROWS.easy). An
+  *  upright 390 px phone's chase view shows about 1.1 s at a full run (chaseCamera.test.ts): Easy's extra is in the slower pace and the
+- *  lay's spacing, not a longer sight line. The spacing is the lay's (the builder's) */
+-export const ROLL_EASY = { speed: 0.8, tell: 1.15, bounce: 1.15, seen: 1.1 } as const;
++ *  lay's spacing, not a longer sight line. The spacing is the lay's (the builder's).
++ *  THE NUT KEEPS NORMAL'S PACE (the lead, 12-25): at 0.8 of it it was under him longer than on Normal while his hop lasts as long as ever, so
++ *  there were fewer moments to be right in (hopping on the spot 2.3 steps of 1/30 s, on Normal 5.1; ENG-BOTS2 rolling-nuts). What Easy gives
++ *  him there is a smaller body for it to touch: `forgive` px a side (ROLL.forgive on Normal), and a touch is only ever a bump (rollTeaches).
++ *  `speed` is the fruit's alone: he runs under it, nobody hops it */
++export const ROLL_EASY = { speed: 0.8, tell: 1.15, bounce: 1.15, seen: 1.1, forgive: 8 } as const;
+ 
+ export const rollRadius = (kind: RollKind): number => (kind === 'low' ? ROLL.lowR : ROLL.highR);
+ 
+ /** this setting's tell (s) */
+ export const rollTell = (easy: boolean): number => ROLL.tell * (easy ? ROLL_EASY.tell : 1);
+ 
++/** his box shrunk this much each side for a touch by this kind (px): on Easy a nut has less of him to touch */
++export const rollForgive = (kind: RollKind, easy: boolean): number => (easy && kind === 'low' ? ROLL_EASY.forgive : ROLL.forgive);
++
+ /** this setting's pace (px/s) and arc (px) for a spec */
+ export function rollRow(spec: RollSpec, easy: boolean): { speed: number; bounce: number } {
+   if (!easy) return { speed: spec.speed, bounce: spec.bounce };
+-  return { speed: spec.speed * ROLL_EASY.speed, bounce: spec.kind === 'high' ? spec.bounce * ROLL_EASY.bounce : spec.bounce };
++  return { speed: spec.kind === 'high' ? spec.speed * ROLL_EASY.speed : spec.speed, bounce: spec.kind === 'high' ? spec.bounce * ROLL_EASY.bounce : spec.bounce };
+ }
+ 
+ /**
+@@ -117,7 +124,9 @@ export const rollSeen = (easy: boolean): number => Math.max(easy ? ROLL_EASY.see
+  * from here to its drop (tools/inspect/beats.ts findBeats, ENG-CL (7)); rolling.test.ts holds it to the real engine at 30 fps
+  */
+ export function rollMeetX(spec: RollSpec, easy = false): number {
+-  return spec.dropX - rollAhead(spec, easy) + PHYS.maxRun * rollSeen(easy);
++  // (a body smaller to the touch meets it so much later: rollForgive)
++  const later = (rollForgive(spec.kind, easy) - ROLL.forgive) / (PHYS.maxRun + rollRow(spec, easy).speed);
++  return spec.dropX - rollAhead(spec, easy) + PHYS.maxRun * (rollSeen(easy) + later);
+ }
+ 
+ /** the farthest any of these is set off ahead of him (the chase camera's lead must show this much), Normal and Easy */

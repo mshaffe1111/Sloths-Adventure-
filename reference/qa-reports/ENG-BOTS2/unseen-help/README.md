@@ -1,7 +1,51 @@
 # Help that nobody sees: the count over Worlds 1 to 7
 
-ENG-BOTS2, 12-25, for the lead and DIRECT-65. Counted only, nothing is built. Code: 9cb9895ccb57ebea320607f19efc3b72e9c5fdcc with 2-2's pond
+ENG-BOTS2, 12-25, for the lead and DIRECT-65. The count first, then the rule the lead ruled on it (GO at 4:37 PM). Counted on 9cb9895ccb57ebea320607f19efc3b72e9c5fdcc with 2-2's pond
 cured (so the pond that started this no longer shows here).
+
+## The rule, built: `1-help-for-who-has-just-failed.patch`
+
+For the release after 0.10.26. Made on 0949a72e1c3b1ff1dc173b2a881f72affe79604f; it applies on d19f04f2c11a4179a9777834a4b73b4758993401 too (checked, not run there).
+
+**What a line for who has just failed does now** (one mark on the line, `failed`; its senders are the same three as before: the second life lost in one
+spot, the help ladder's third put-back at one piece, a piece of a level that finds him lost):
+1. It is never "said before" at a new place. At the same place it does not come twice: each sender asks once for each place.
+2. It waits for neither the gap between two lines nor his blinking, and any card he has had time to read makes way. That time is time he has played:
+   Dot's own clock stands still while he blinks.
+3. A warning of the water makes way once he has been in the water ("This river's deep.", "The water's rising!"). Every other warning stays.
+4. Once he is past the place it is dropped.
+5. Two helpers' lines start 6 s apart at the least.
+6. "Wait for the log" only with a log near him; otherwise "Flick up a little before the edge." Off a swinging vine: "Let it swing. Then flick up." Off a
+   rope: the level's own rope line (only 4-4 has one), otherwise the general one.
+
+**Counted again, the same 70 levels, 235 lines due after falls (Tips / Help):**
+
+| | before | after |
+|---|---|---|
+| thrown away as "said before" | 181 / 181 | 0 / 0 |
+| seen | 53 / 53 | 225 / 225 |
+| within 1.5 s | 40 / 39 | 210 / 206 |
+| the slowest | 68.4 s / 68.4 s | 4.7 s / 4.7 s |
+
+The 10 not seen: 7 at 7-4, where the same words were already up, and 3 behind a warning that keeps its place (2-8, 6-2, 6-5). Two help lines were never closer
+than 6 s. **Who does not fail** sees the same lines as before, line for line, in 67 of 70 levels; in the other three (2-2, 2-8, 7-4) the bot fails by itself.
+(This count was run before point 6's vine and rope lines, which change words only.)
+
+**Seen on the page**, by touch input, upright and sideways, at 2-8, 5-1 and 4-4, three places each, three falls at each (`on-the-page.jpg`, `raw/on-the-page.txt`):
+he gets help at every place. The page showed two faults the count had not: 2-8's rising water in front of the help, and 4-4's card that counted as unread
+for 21 s. Both are in the rule and its test now, and BOTS.md has the lesson as a rule.
+
+**Tests:** failedHelp.test.ts, each rule with its broken twin; all 168 files that read Dot's lines, 1,767 tests, none red; castBots 30 of 30;
+tsc, chunkcheck, generalitycheck and knowncheck green. tierBots 9 of 9 (1-1's recorded runs have not moved).
+
+**Not proven:**
+- The full suite, drawcheck, clipcheck and paintcheck have not been run with it.
+- "Let it swing. Then flick up." and the rope line have not been seen on the page, only in the test. My finger got hold of 4-4's first rope alone, and there the
+  level's own line was already up.
+- The animals' round was not counted again.
+- 8-2's `now` is not in this tree (it lives on t-direct-65). When 8-2 joins, `now` comes out of engine.ts, dotLines.ts and stagePiece.types.ts, and dream.test.ts
+  calls without it; `helped(about)` stays. DIRECT-65 has not read this patch yet.
+- The words "Let it swing. Then flick up." are the lead's.
 
 ## The answer
 
@@ -29,7 +73,7 @@ in both rounds).
 
 The words lost most after falls: "Run first, then flick up and forward!" 103 times, "That spot again. Slow down and look first." 40 times.
 
-## What it means for the rule
+## What the count meant for the rule
 
 1. **"Help for who has just failed does not count as said before at a new place"** is the sentence that matters: 181 of 235 and 30 of 49.
 2. **"Never kept waiting"** is needed too, but mostly against the blinking and the gap between two lines, less against cards.

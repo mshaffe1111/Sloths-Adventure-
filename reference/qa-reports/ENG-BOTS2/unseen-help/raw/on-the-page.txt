@@ -1,0 +1,62 @@
+2-8 side reminders
+   7.7 | place 1 | fall 0 | The river's rising. Gruntlewick, up on the bank, just reached that part.
+   8.9 | place 1 | fall 0 | DotThe water's rising!
+   10.8 | place 1 | fall 1 | DotFlick up a little before the edge.Tap here when you've read it. I'll wait!
+   12.8 | place 1 | fall 2 | Dot+1Flick up a little before the edge.Tap here when you've read it. I'll wait!
+   20 | place 1 | fall 3 | DotRun first, then flick up and forward!Skip tips
+   21.6 | place 2 | fall 0 | DotRun first, then flick up and forward!Skip tips
+   26 | place 2 | fall 2 | DotFlick up a little before the edge.
+   32 | place 2 | fall 3 | DotRun first, then flick up and forward!
+   35.4 | place 3 | fall 0 | DotRun first, then flick up and forward!
+   falls [[8.4,0,0,"life"],[10.4,0,1,"life"],[12.3,0,2,"life"],[22.3,1,0,"life"],[24.2,1,1,"life"],[26.1,1,2,"life"],[36,2,0,"back"],[38.7,2,1,"back"],[41.3,2,2,"back"]] errors []
+2-8 up reminders
+   7.7 | place 1 | fall 0 | The river's rising. Gruntlewick, up on the bank, just reached that part.
+   8.9 | place 1 | fall 0 | DotThe water's rising!
+   10.8 | place 1 | fall 1 | DotFlick up a little before the edge.Tap here when you've read it. I'll wait!
+   12.8 | place 1 | fall 2 | Dot+1Flick up a little before the edge.Tap here when you've read it. I'll wait!
+   20 | place 1 | fall 3 | DotRun first, then flick up and forward!Skip tips
+   21.6 | place 2 | fall 0 | DotRun first, then flick up and forward!Skip tips
+   26 | place 2 | fall 2 | DotFlick up a little before the edge.
+   32 | place 2 | fall 3 | DotRun first, then flick up and forward!
+   35.4 | place 3 | fall 0 | DotRun first, then flick up and forward!
+   falls [[8.4,0,0,"life"],[10.4,0,1,"life"],[12.3,0,2,"life"],[22.3,1,0,"life"],[24.2,1,1,"life"],[26.1,1,2,"life"],[36,2,0,"back"],[38.7,2,1,"back"],[41.3,2,2,"back"]] errors []
+4-4 side reminders
+   8.9 | place 1 | fall 0 | DotSoldiers' ropes! Grab on. Tap once to let go.Tap here when you've read it. I'll wait!
+   11 | place 1 | fall 1 | Dot+1Soldiers' ropes! Grab on. Tap once to let go.Tap here when you've read it. I'll wait!
+   19 | place 1 | fall 3 | DotFlick up a little before the edge.Skip tips
+   22 | place 2 | fall 0 | DotFlick up a little before the edge.Skip tips
+   37.1 | place 3 | fall 0 | DotWhen the chimes ring, a gust is coming. Hold tight!
+   39.9 | place 3 | fall 1 | Dot+1When the chimes ring, a gust is coming. Hold tight!
+   44.2 | place 3 | fall 3 | DotFlick up a little before the edge.
+   50.8 | place 4 | fall 0 | DotFlick up a little before the edge.
+   falls [[8.4,0,0,"life"],[10.5,0,1,"life"],[12.7,0,2,"life"],[22.8,1,0,"life"],[25,1,1,"life"],[27.1,1,2,"life"],[37.3,2,0,"life"],[39.4,2,1,"life"],[41.5,2,2,"life"]] errors []
+4-4 up reminders
+   9 | place 1 | fall 0 | DotSoldiers' ropes! Grab on. Tap once to let go.Tap here when you've read it. I'll wait!
+   11.1 | place 1 | fall 1 | Dot+1Soldiers' ropes! Grab on. Tap once to let go.Tap here when you've read it. I'll wait!
+   19.1 | place 1 | fall 3 | DotFlick up a little before the edge.Skip tips
+   22.1 | place 2 | fall 0 | DotFlick up a little before the edge.Skip tips
+   37.2 | place 3 | fall 0 | DotWhen the chimes ring, a gust is coming. Hold tight!
+   40 | place 3 | fall 1 | Dot+1When the chimes ring, a gust is coming. Hold tight!
+   44.3 | place 3 | fall 3 | DotFlick up a little before the edge.
+   50.9 | place 4 | fall 0 | DotFlick up a little before the edge.
+   falls [[8.5,0,0,"life"],[10.6,0,1,"life"],[12.8,0,2,"life"],[22.9,1,0,"life"],[25.1,1,1,"life"],[27.2,1,2,"life"],[37.4,2,0,"life"],[39.5,2,1,"life"],[41.6,2,2,"life"]] errors []
+5-1 side reminders
+   8.1 | place 1 | fall 0 | DotBark is safe. Soft isn't. That's the rule.Tap here when you've read it. I'll wait!
+   11.3 | place 1 | fall 1 | Dot+1Bark is safe. Soft isn't. That's the rule.Tap here when you've read it. I'll wait!
+   18.2 | place 1 | fall 3 | DotRun first, then flick up and forward!Skip tips
+   24.2 | place 2 | fall 0 | DotRun first, then flick up and forward!Skip tips
+   28.8 | place 2 | fall 1 | DotRun first, then flick up and forward!
+   41.9 | place 3 | fall 0 | DotThey close when we get near. Rude.
+   45 | place 3 | fall 1 | Dot+1They close when we get near. Rude.
+   47.6 | place 3 | fall 2 | DotRun first, then flick up and forward!
+   falls [[8.3,0,0,"back"],[11.2,0,1,"back"],[14.1,0,2,"back"],[25.2,1,0,"back"],[28.2,1,1,"back"],[31.2,1,2,"back"],[42.1,2,0,"back"],[44.9,2,1,"back"],[47.8,2,2,"back"]] errors []
+5-1 up reminders
+   8.1 | place 1 | fall 0 | DotBark is safe. Soft isn't. That's the rule.Tap here when you've read it. I'll wait!
+   11.3 | place 1 | fall 1 | Dot+1Bark is safe. Soft isn't. That's the rule.Tap here when you've read it. I'll wait!
+   18.2 | place 1 | fall 3 | DotRun first, then flick up and forward!Skip tips
+   24.2 | place 2 | fall 0 | DotRun first, then flick up and forward!Skip tips
+   28.8 | place 2 | fall 1 | DotRun first, then flick up and forward!
+   41.9 | place 3 | fall 0 | DotThey close when we get near. Rude.
+   45 | place 3 | fall 1 | Dot+1They close when we get near. Rude.
+   47.6 | place 3 | fall 2 | DotRun first, then flick up and forward!
+   falls [[8.3,0,0,"back"],[11.2,0,1,"back"],[14.1,0,2,"back"],[25.2,1,0,"back"],[28.2,1,1,"back"],[31.2,1,2,"back"],[42.1,2,0,"back"],[44.9,2,1,"back"],[47.8,2,2,"back"]] errors []
