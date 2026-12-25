@@ -40,7 +40,7 @@ export function eyes(c: C, x: number, y: number, gap: number, r: number, open: n
 const CAPS = [['#d9604a', '#ffe9c9'], ['#58b39b', '#ffe9c9']] as const;
 const capOf = (t: NightTree, i: number): readonly [string, string] | undefined => { const b = t.beasts[i]; if (!b || b.twin < 0) return undefined; const first = Math.min(i, b.twin); return CAPS[t.beasts.filter((q, k) => k < first && q.twin > k).length % CAPS.length]; };
 /** a nightcap on a head whose top is at (x, y), `w` half as wide as that head, its tip hanging back and swinging */
-function cap(c: C, x: number, y: number, w: number, [f, band]: readonly [string, string], t: number, turn = 0) {
+export function cap(c: C, x: number, y: number, w: number, [f, band]: readonly [string, string], t: number, turn = 0) {
   c.save(); c.translate(x, y); c.rotate(turn); const s = Math.sin(t * 5) * 2.5;
   c.fillStyle = G.edge; c.beginPath(); c.moveTo(-w - 2, 4); c.quadraticCurveTo(-w + 1, -23, 3, -23); c.quadraticCurveTo(w + 2, -20, w + 2, 4); c.fill();
   line(c, [[-w * 0.3, -17], [-w - 8, -14 + s], [-w - 13, -3 + s]], 10, G.edge); line(c, [[-w * 0.3, -17], [-w - 8, -14 + s], [-w - 13, -3 + s]], 6.5, f);
@@ -115,7 +115,7 @@ function beast(c: C, b: Beast, t: number, set: 'normal' | 'easy', hat?: readonly
 }
 
 /** the mouth of a hollow, from its middle: a hole in the bark */
-const mouth = (c: C, h: Hollow, grow = 0) => { const m = h.x + h.end * 27; c.beginPath(); c.moveTo(m - 29 - grow, h.y); c.lineTo(m - 29 - grow, h.y - 50); c.quadraticCurveTo(m - 27 - grow, h.y - 96 - grow, m, h.y - 98 - grow); c.quadraticCurveTo(m + 27 + grow, h.y - 96 - grow, m + 29 + grow, h.y - 50); c.lineTo(m + 29 + grow, h.y); c.closePath(); };
+const mouth = (c: C, h: Pick<Hollow, 'x' | 'y' | 'end'>, grow = 0) => { const m = h.x + h.end * 27; c.beginPath(); c.moveTo(m - 29 - grow, h.y); c.lineTo(m - 29 - grow, h.y - 50); c.quadraticCurveTo(m - 27 - grow, h.y - 96 - grow, m, h.y - 98 - grow); c.quadraticCurveTo(m + 27 + grow, h.y - 96 - grow, m + 29 + grow, h.y - 50); c.lineTo(m + 29 + grow, h.y); c.closePath(); };
 
 /** he is under the stretch where a bump would wake who sleeps in it: its ear goes up */
 const stirs = (t: NightTree, h: Hollow, him: { x: number; y: number }): boolean => him.y > h.y + 1 && him.y < h.y + TREE.storey + 6 && t.hears(h.up, him.x).includes(h);
@@ -137,13 +137,21 @@ function tailUnder(c: C, t: NightTree, h: Hollow, i: number, time: number, up: b
   }
 }
 
+/** in a hollow: light falls in from above on its rungs, he can climb on */
+export function wayUp(c: C, h: Pick<Hollow, 'x' | 'y' | 'end'>) {
+  const m = h.x + h.end * 27; c.save(); mouth(c, h); c.clip(); c.fillStyle = '#5d6076'; c.beginPath(); c.moveTo(m - 13, h.y - 100); c.lineTo(m + 13, h.y - 100); c.lineTo(m + 27, h.y); c.lineTo(m - 27, h.y); c.fill();
+  c.fillStyle = '#8f93aa'; c.beginPath(); c.moveTo(m - 6, h.y - 100); c.lineTo(m + 6, h.y - 100); c.lineTo(m + 12, h.y); c.lineTo(m - 12, h.y); c.fill(); for (const k of [0, 1, 2, 3]) line(c, [[m - 13, h.y - 16 - k * 23], [m + 13, h.y - 19 - k * 23]], 6, G.bark); c.restore();
+}
+/** the hole in the bark by itself, its middle at x */
+export function bareHole(c: C, x: number, y: number, rim: string, lit: boolean) { const h = { x: x - 27, y, end: 1 as const }; c.fillStyle = rim; mouth(c, h, 7); c.fill(); c.fillStyle = G.hole; mouth(c, h); c.fill(); if (lit) wayUp(c, h); }
+
 function hollow(c: C, t: NightTree, h: Hollow, i: number, time: number, up = false, room = false) {
   const m = h.x + h.end * 27, shake = h.knock >= 0 ? Math.sin(h.knock * 60) * 4 * (1 - h.knock / 0.6) : 0, his = t.calm >= 0 && h.full === null, told = Math.min(1, h.glow * 2), glow = told ? 3.2 * told : his ? 0.5 + 0.5 * Math.sin(time * 3) : room ? 0.6 + 0.6 * Math.sin(time * 2.6) : 0;
   c.fillStyle = told ? '#ffe9b0' : room ? '#a9b6c9' : h.full === null ? G.rim : G.bark2; mouth(c, h, 7 + glow * 3); c.fill();
   c.fillStyle = his ? '#3c3b33' : G.hole; mouth(c, h); c.fill();
   // (everybody in bed, and another tree to come: no bed for him yet but the way up, light falling in from above, and he climbs. He sleeps once, at the very end: the lead, 12-24)
   const on = !!t.r.next && t.calm >= 0 && (h.full === null || h.full === HIS);
-  if (on) { c.save(); mouth(c, h); c.clip(); c.fillStyle = '#5d6076'; c.beginPath(); c.moveTo(m - 13, h.y - 100); c.lineTo(m + 13, h.y - 100); c.lineTo(m + 27, h.y); c.lineTo(m - 27, h.y); c.fill(); c.fillStyle = '#8f93aa'; c.beginPath(); c.moveTo(m - 6, h.y - 100); c.lineTo(m + 6, h.y - 100); c.lineTo(m + 12, h.y); c.lineTo(m - 12, h.y); c.fill(); for (const k of [0, 1, 2, 3]) line(c, [[m - 13, h.y - 16 - k * 23], [m + 13, h.y - 19 - k * 23]], 6, G.bark); c.restore(); return; }
+  if (on) { wayUp(c, h); return; }
   // (a pillow: this is a bed)
   oval(c, m, h.y - 7, 23, 8, h.full === null ? '#5f6270' : G.blanket);
   const who = t.beasts.findIndex((b) => b.mode === 'home' && b.t < TREE.eyes && t.hollows[b.hollow] === h);

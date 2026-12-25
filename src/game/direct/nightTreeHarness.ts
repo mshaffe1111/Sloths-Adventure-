@@ -46,8 +46,9 @@ export function nightTreeLayout(what: TreeToy = 'two', tree: NightTreeRow = what
   };
 }
 export const nightTreeToyLayout = (_s: Setting): DirectLayout => nightTreeLayout();
-/** THE TRIAL (12-24): one bough, one door, the little one on his back (tiptoe.ts) */
+/** THREE DOORS (12-24): the little one on his back, up through the tree: a tayra; two friends, the second's ear late; the bird, half out, and he goes under her (tiptoe.ts) */
 export function tiptoeLayout(): DirectLayout {
-  const x0 = 900, x1 = 1540;
-  return { width: 2600, height: F + 900, spawn: { x: x0 + 28, floor: F }, exit: { x: 2540, floor: F }, gray: true, beats: [{ name: 'one bough', x0: 0, x1: 2600, floors: [{ x0: 0, x1: 2600, y: F, style: 'moss_stone' }], tiptoe: { x0, x1, y: F, babe: x0 + 92, doors: [{ x: x0 + 372, kind: 'tayra' }], nest: x1 - 58 } }] };
+  const x0 = 900, x1 = 1370, width = 2300;
+  return { width, height: F + 900, spawn: { x: x0 + 26, floor: F }, exit: { x: width - 60, floor: F }, gray: true, beats: [{ name: 'three doors', x0: 0, x1: width, floors: [{ x0: 0, x1: width, y: F, style: 'moss_stone' }],
+    tiptoe: { x0, x1, y: F, babe: 92, nest: 52, doors: [{ at: 336, who: ['tayra'] }, { at: 340, who: ['ocelot', 'ocelot'] }, { at: 316, who: ['harpy'], over: true }] } }] };
 }

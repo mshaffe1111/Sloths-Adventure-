@@ -7,7 +7,7 @@ import { ToyPage, type Toy } from './ToyPage.tsx';
 const tip = (pieces: readonly { kind: string }[]) => pieces.find((q) => q.kind === 'tiptoe') as unknown as TiptoePiece | undefined;
 const TOY: Toy = {
   id: NIGHT_TREE_TOY,
-  ways: [['w88', 'The whole tree'], ['quiet', 'The light sleepers'], ['crown', 'The crown: three, and the nest'], ['light7', 'All seven, light sleepers'], ['nest', 'The cradle, alone'], ['first', 'As it was: they sleep like stones'], ['tiptoe', 'A trial: one more to carry']],
+  ways: [['w88', 'The whole tree'], ['quiet', 'The light sleepers'], ['crown', 'The crown: three, and the nest'], ['light7', 'All seven, light sleepers'], ['nest', 'The cradle, alone'], ['first', 'As it was: they sleep like stones'], ['tiptoe', 'Three doors: one more to carry']],
   lay: (way) => nightTreeLayout(way as TreeToy),
   // (it does not say how: does he bump before anybody has said so?)
   line: 'They should be in bed.',
