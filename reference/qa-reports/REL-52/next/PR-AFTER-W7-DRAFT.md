@@ -62,7 +62,7 @@
 | Build and chunk sizes; the hang tool names nothing in World 7 | `9cb9895cc` | ENG-W6A | PASS (REPORTED) |
 | Coverage | `9cb9895cc` | ENG-W6A | PASS, 5 known gaps, none new (REPORTED); green on `36f09cb7b` in run 51823065716 (CHECKED) |
 | Played on the built page, start to door, upright and sideways: 4-8, 4-9, 6-1, 7-2 (a grown hand and a child's), 7-6 | `ddb8e5473` with main | the lead | all reach the door; nothing wrong seen that is not named below. In 4-8, 7-2 and 7-6 the taped hand passes over the puzzle rooms (4, 27 and 3 of them): those were played by their builders and readers, not by the lead (REPORTED) |
-| 7-4, by the level's own practice hand | `43eef049b` (join 30) | the lead | OPEN, being played |
+| 7-4 in the real game, from the hall to the door, real touches with an ordinary late thumb, Normal, upright and sideways | `9cb9895cc` | the lead | the door both times, 217 and 205 s; 4 and 2 hearts lost, all of them on the slide, no life lost, no page error, nothing wrong seen; on the level's test page a grown hand and a child's, both ways up, 4 of 4 through (REPORTED) |
 | 1-2 on the built page, start to door: Normal upright and sideways, Easy upright | `9cb9895cc` | REL-52 | the door three times out of three, 123 and 127 s, no heart and no life lost, no page error; every still looked at (CHECKED). A test player's thumbs, given to the page's own controls frame by frame; no finger on glass |
 
 ## Play Store §6
@@ -76,6 +76,7 @@
 | 8 | Saves survive | a finished 0.10.24 save (100 stages, 47 finds, 100 trophies) opened on the store build of `9cb9895cc`: 126 keys, none lost, none changed, every find and medal there, no page error (CHECKED) |
 
 ## Not checked, and known
+- **7-4's slide is still the place that costs hearts:** an ordinary late thumb lost 4 of 5 there upright and 2 sideways; nobody lost a life.
 - **No phone.** Frame times were read on a machine with no graphics chip; the slow line is a slowed line in a browser here, not a real one.
 - **Not looked at by me:** the story pictures and the repaired animals inside a running level; the lanes and the lead saw them (REPORTED).
 - **Left for later:** the held thumb (DIRECT-59); World 8; World 7's old generator, about 2,650 lines, goes out after this release; of 0.10.24's list these four are still open: 7-4's thin dark line in the back wall sideways (x 5,275) and two faint specks upright; "four minutes" in the opening against 7-9's card; 5-3's small flag and petals upright; the map's end-of-world card over some stars on very small screens.
