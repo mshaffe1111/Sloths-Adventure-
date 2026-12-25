@@ -128,3 +128,13 @@ test('the keys and a pause: Jump held is a finger down, let go it is none; pause
   aloft(); q.thumb.down(7); step(r, 3); r.e.pause(); inp.clearAll(); r.e.resume(); q.f.y -= 300; for (let i = 0; i < 55; i++) step(r); assert.ok(!q.thumb.held, 'nobody there: held for him no longer than a moment');
   aloft(); Object.assign(q.f, { mode: 'perch', x: c.x, y: c.y, vx: 0, vy: 0 }); step(r, 20); r.e.pause(); inp.clearAll(); r.e.resume(); step(r, 10); assert.ok(!q.thumb.held && mode() === 'perch'); r.e.stop();
 });
+
+test('three stars: every heart kept (nobody can lose one here) and nobody woken; one of them woken, and it is two, the phone cutting him off in between or not; never for a run', () => {
+  assert.equal(levelConfig(ID).timeLimit, 0);
+  const stars = (woken: number, cut = false): number => {
+    let r = run(ID, 1); r.e.isRunning = true; let q = flight(r); q.part = 'flies'; Object.assign(q.f, { mode: 'perch', x: q.crests[0].x, y: q.crests[0].y, stale: false, rested: true }); q.woken = woken;
+    if (cut) { asNativeApp(true); clearFlag(); fly(r, (z) => z.crest === 4); r = run(ID, 1); r.e.start(); q = flight(r); assert.equal(q.crest, 4); }
+    const n = q.woken; assert.equal(n, woken); r.e.gameTime += 600; r.e.exitTotemReached = true; for (let i = 0; i < 400 && !r.wins.length; i++) step(r); asNativeApp(false); clearFlag(); const got = (r.wins as Array<{ stars: number }>)[0]?.stars ?? 0; r.e.stop(); return got;
+  };
+  assert.deepEqual([stars(0), stars(1), stars(0, true), stars(2, true)], [3, 2, 3, 2]);
+});
