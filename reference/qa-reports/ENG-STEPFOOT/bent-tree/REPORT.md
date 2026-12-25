@@ -14,3 +14,16 @@ The aim that counts direction too is no harder to hit; it is harder to explain.
 What made it readable, each found in the pictures: (1) a miss went black (the usual put-back), so nobody saw where he fell: now nothing goes dark; (2) the bends looked alike: the tip now goes evenly with the pull; (3) both ledges stay in view while he pulls; (4) a leaf lies where he let go last time (`leaf`): the next pull is measured against it.
 
 Not good yet: upright he is small (view 838 wide), and the view slides off the tree while he flies. Played by a scripted touch only.
+
+# The whole sketch, with the breath
+
+Commit f2f5bf99d80ad87b4da63033bed2bd656e3b773e. Page: `python3 tools/testlink/build.py --toy bent`; thumbs: `node tools/testlink/bentplay.mjs <out> --thumb late|child|wild|look`; their runs: three-thumbs.txt. The test thumbs are programs, no child has played.
+
+| Thumb (built page, real touches) | upright | sideways |
+|---|---|---|
+| late (lets go 0.35 s after it meant to) | 23 s, 2 misses | 23 s, 2 misses |
+| a child's (15 % off, does not wait for the breath till it missed twice) | 19 s, 2 misses | 24 s, 4 misses |
+| the same, Easy | 23 s, 3 misses | 23 s, 3 misses |
+| never stops | 99 s, 42 misses (35 on the tree to the left) | 41 s, 14 misses (12 there) |
+
+He is 52 px on the glass upright, 37 sideways. The high ledges want 1.13 to 1.15 of a full pull at the least; the breath gives that for 1.3 to 1.4 s of every 4.2.
