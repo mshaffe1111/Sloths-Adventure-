@@ -42,7 +42,9 @@ What he stands on and climbs is 2.7 MB in the middle level; about 3.7 MB fit. Mo
 
 **State at 11:25 PM, 12-24.** `f5088d192` (join 17): the whole suite was stopped at 3,243 passed, 0 failed, NOT finished; the draw gate has not run on it. The floor-first commit after it: types, generality, known, and the 63 test files that read a touched file (295 passed); NOT the whole suite, the draw gate, the screen gate, frames or memory.
 
-**Next**: 1. the whole suite and the draw gate, on the floor-first commit; 2. clipcheck, pairwalk 4-3 and 7-9, ten levels in a row, storecheck whole; 3. the lead looks at `three-moments.jpg`; 4. the lists recorded again, once, on the hash after the last join (`recordfiles.mjs`, 25 min).
+**The lead's answers, 11:26 PM**: 4-9 yes. The three clips yes for good, but in this order: the mega blow, the lean, the rub of his head (now: hurt, push, mega: `SOON_CLIPS` and the test that names them). Sizes: the order stands. The one law: he never stands on nothing and never faces a hole or a creature that is not drawn yet. Still to answer: can one meet him in the first 10 s of 3-4, 4-9 and 3-6 on an empty phone?
+
+**Next** (first the clips' order and those three levels, then): 1. the whole suite and the draw gate, on the floor-first commit; 2. clipcheck, pairwalk 4-3 and 7-9, ten levels in a row, storecheck whole; 3. the lead looks at `three-moments.jpg`; 4. the lists recorded again, once, on the hash after the last join (`recordfiles.mjs`, 25 min).
 
 ## The other proofs
 - **Nothing fetched twice**: in every run the only files served twice were index.html, registerSW.js and sw-line.js, a few KB. What is stopped halfway at the tap (the title's extras, the map's music) is asked for again when it is wanted.
