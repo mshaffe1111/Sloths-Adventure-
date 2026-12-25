@@ -50,19 +50,19 @@ const ROAD: DreamRow = {
   blooms: [{ x: 690, y: 560 }, { x: 1410, y: 530 }, { x: 2150, y: 500 }, { x: 3372, y: 602 }, { x: 3720, y: 470 }, { x: 4105, y: 420, decoy: true }, { x: 4890, y: 635 },
     { x: 5410, y: 440 }, { x: 5790, y: 480 }, { x: 6545, y: 700, decoy: true },
     { x: 7080, y: 262, sees: [6800, 7450] }, { x: 7230, y: 525, low: true }, { x: 8200, y: 262 }, { x: 9310, y: 385 }, { x: 9860, y: 262 }, { x: 11280, y: 385 }, { x: 7110 + FAR, y: 262, beetle: true }],
-  fruits: [{ x: 6155, y: 610, step: true }, { x: 6830, y: 370, step: true }, { x: 7420, y: 360, step: true }, { x: 8750, y: 560 }, { x: 10310, y: 590 }, { x: 10960, y: 60 }], finds: [{ x: 7480, y: 238 }], restless: 6660, doors: [2, 1.2, 0.6],
+  fruits: [{ x: 6155, y: 610, step: true }, { x: 6830, y: 370, step: true }, { x: 7420, y: 360, step: true }, { x: 8750, y: 560, smells: 260 }, { x: 10310, y: 590, smells: 260 }, { x: 11000, y: 60, smells: 200 }], finds: [{ x: 7480, y: 238 }], restless: 6660, doors: [2, 1.2, 0.6],
   opens: 0,
   tapir: { x: 2440, floor: 690 },
   mist: 1450,
   hill: {
-    x: HX, y: HY, k: K,
-    boughs: [[6230 + FAR, 500, 1500, 400], on(98, 143, 190), on(84, 131, 170), on(68, 119, 170), on(52, 107, 170), on(39, 95, 170), on(31, 83, 170), /* his hip: who slips off his back lands here, and not at his feet */ on(17, 116, 214), /* and who misses his eyelid, here, halfway */ on(92, 66, 190), on(36, 71, 170), on(50, 59, 170), on(64, 45, 160)],
+    x: HX, y: HY, k: K, back: [[18, 116], [31, 83], [36.5, 71], [50.5, 59], [65, 45], [66, 25]].map(([x, y], i) => [Math.round(HX + x * K) - [0, 85, 85, 85, 80, 80][i], Math.round(HY + y * K)] as const), lip: [Math.round(HX + 92 * K) + 90, Math.round(HY + 66 * K)],
+    boughs: [[6230 + FAR, 500, 1500, 400], on(98, 143, 190), /* (wide to the right: a hop the wrong way loses him one or two, not all) */ on(88.7, 131, 230), on(75, 119, 260), on(57.5, 107, 240), on(43, 95, 220), on(31, 83, 170), /* his hip: who slips off his back lands here, and not at his feet */ on(17, 116, 214), /* and who misses his eyelid, here, halfway */ on(92, 66, 190), on(36, 71, 170), on(50, 59, 170), on(64, 45, 160)],
     lid: on(98, 31, 170), wakes: [7110 + FAR, 400],
   },
 };
 const down = (r: DreamRow, dy: number): DreamRow => {
   const m = (q: Bough): Bough => (q[3] === undefined ? [q[0], q[1] + dy, q[2]] : [q[0], q[1] + dy, q[2], q[3]]);
-  return { ...r, both: r.both.map(m), awake: r.awake.map(m), dream: r.dream.map(m), blooms: r.blooms.map((q) => ({ ...q, y: q.y + dy })), mist: r.mist + dy, ...(r.fruits ? { fruits: r.fruits.map((q) => ({ ...q, y: q.y + dy })) } : {}), ...(r.finds ? { finds: r.finds.map((q) => ({ ...q, y: q.y + dy })) } : {}), ...(r.tapir ? { tapir: { ...r.tapir, floor: r.tapir.floor + dy } } : {}), ...(r.hill ? { hill: { ...r.hill, y: r.hill.y + dy, boughs: r.hill.boughs.map(m), lid: m(r.hill.lid), wakes: [r.hill.wakes[0], r.hill.wakes[1] + dy] } } : {}) };
+  return { ...r, both: r.both.map(m), awake: r.awake.map(m), dream: r.dream.map(m), blooms: r.blooms.map((q) => ({ ...q, y: q.y + dy })), mist: r.mist + dy, ...(r.fruits ? { fruits: r.fruits.map((q) => ({ ...q, y: q.y + dy })) } : {}), ...(r.finds ? { finds: r.finds.map((q) => ({ ...q, y: q.y + dy })) } : {}), ...(r.tapir ? { tapir: { ...r.tapir, floor: r.tapir.floor + dy } } : {}), ...(r.hill ? { hill: { ...r.hill, y: r.hill.y + dy, boughs: r.hill.boughs.map(m), lid: m(r.hill.lid), ...(r.hill.back ? { back: r.hill.back.map((q) => [q[0], q[1] + dy] as const) } : {}), ...(r.hill.lip ? { lip: [r.hill.lip[0], r.hill.lip[1] + dy] as const } : {}), wakes: [r.hill.wakes[0], r.hill.wakes[1] + dy] } } : {}) };
 };
 export function dreamLayout(s: Setting, way: DreamWay = 'road'): DirectLayout {
   const DY = 900, all = way === 'door' ? DOOR : down(way === 'hill' ? { ...ROAD, blooms: ROAD.blooms.slice(-1), opens: 0 } : ROAD, DY), /* (Easy: one flower fewer to choose from) */ twigs = all.blooms.filter((q) => q.decoy).map((q) => q.x), r = s === 'easy' ? { ...all, blooms: all.blooms.filter((q) => !q.decoy), /* (nor what lies under it: a pit without its flower; nor the step up from there) */ awake: all.awake.filter((q) => q[2] >= 100 && !twigs.some((x) => x > q[0] && x < q[0] + q[2] && q[2] < 200)) } : all, y = way === 'door' ? 0 : DY;

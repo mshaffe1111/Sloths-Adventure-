@@ -220,6 +220,31 @@ test('down in the hollow the flower takes who hops up to it, and lets him by who
   t.sim.stand(7230, 1540); t.run(0.1); for (let k = 0; k < 40 && !t.h.hangs; k++) t.sim.frame({ press: k === 0, jump: k < 10 });
   assert.equal((t.h.hangs as { i: number } | null)?.i, i);
 });
+test('standing still never costs him the way he has chosen: half a second to three on every bough, over the one fruit and under the other, and it stays with him', () => {
+  for (const lingers of [0.5, 0.7, 1.2, 2, 3]) {
+    const q = dreamWalk({ late: 0.3, off: 10, past: 'high', seed: 19, lingers }, 'normal', 300);
+    assert.ok(q.won && !q.log.some((o) => o.what === 'tapir smells' && o.at > 2), `${lingers} s: ${q.won}, ${q.log.filter((o) => o.what === 'tapir smells').map((o) => o.at)}`);
+  }
+});
+test('it does not eat for ever: 4 s, it looks up, licks, and comes, the fruit gone for that dream; one that makes it his step it leaves only if he stands and waits', () => {
+  const t = asleep(8650, 1520, 8560, 1510), says = (w: string) => t.h.log.some((q) => q.what === w);
+  t.run(0.8); assert.equal(t.h.eats, 3);
+  t.sim.stand(9100, 1170); t.run(TAPIR.eats - 0.3); assert.ok(t.h.eats === 3 && t.h.licks === 0);
+  t.run(0.6); assert.ok(t.h.licks > 0 && t.h.eats === 3);
+  t.run(TAPIR.licks + 2.5); assert.ok(says('tapir comes') && t.h.eats === null && t.h.gone.has(3) && Math.hypot(t.h.tapir!.x - t.sim.p.x, t.h.tapir!.y - t.sim.p.y) < 260, `${t.h.tapir!.x} ${t.sim.p.x}`);
+  // (his step: he goes to a flower, and hangs there as long as he likes; or he stands and waits)
+  const goes = asleep(6650, 1340, 6560, 1340), i = goes.h.row.blooms.findIndex((q) => q.x === 7080); goes.run(1.2); assert.equal(goes.h.eats, 1);
+  goes.h.hangs = { i, t: 0, bend: 0 }; for (let k = 0; k < 6; k++) { goes.run(0.3); goes.h.hangs!.t = 0; goes.h.off = 0; } goes.run(4, { right: true }); assert.equal(goes.h.eats, 1);
+  const waits = asleep(6780, 1340, 6700, 1340); waits.run(8); assert.ok(waits.h.eats === null && waits.h.gone.has(1));
+});
+test('on the giant: whatever hop he makes, to whichever side, he loses no more than three places, and up on his back no more than one', () => {
+  const t = toy('hill'); t.run(3); const B = t.h.row.hill!.boughs.map((q) => [...q]);
+  B.forEach((q, k) => { if (!k) return; const [bx, by, bw] = q as unknown as [number, number, number]; for (const f of [0.1, 0.5, 0.9]) for (const two of [false, true]) for (const d of [-1, 1]) {
+    t.sim.stand(bx + bw * f, by); t.h.lid = -1; let air = false;
+    for (let i = 0; i < 110 && !(air && t.sim.p.grounded); i++) { t.sim.frame({ left: d < 0, right: d > 0, press: i === 0 || (two && i === 10), jump: i < 9 || (two && i >= 10 && i < 19) }); if (!t.sim.p.grounded) air = true; }
+    const down = t.sim.p.y - by; assert.ok(down < 260 && (by > 900 || d > 0 || down < 175 || k === 8), `from place ${k}, ${d > 0 ? 'right' : 'left'}, ${two ? 2 : 1}: ${down.toFixed(0)} down`);
+  } });
+});
 test('a fruit it has slept by is eaten, for one dream; by the one after it has grown again', () => {
   const t = asleep(8650, 1520, 8560, 1510), sleepAt = (i: number) => { t.h.hangs = { i, t: 0, bend: 0 }; t.run(1.2); };
   t.run(1.2);

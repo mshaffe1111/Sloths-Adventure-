@@ -96,7 +96,7 @@ export class DreamPiece implements StagePiece {
   /** he stands on its back, so long; it is turning over, so long (s) */
   back = 0; over = 0; private shrugs = 0; private lay = 0;
   /** it has turned from him to a fruit: since when (s) */
-  private bites = 9;
+  private bites = 9; /** it has eaten so long; it looks up and licks, so long (s) */ private fed = 0; licks = 0;
   /** what he has found */
   readonly found = new Set<number>(); private glad = 9;
   private get at() { return this.eats === null ? null : this.row.fruits![this.eats]; }
@@ -144,6 +144,9 @@ export class DreamPiece implements StagePiece {
     if (!H || this.world !== 'hill' || this.lid >= 0) return;
     // (his back is as far as it goes: who runs off it slides down it on to his hip, and does not fall past him to his feet)
     if (p.x < H.x + 30 && p.y < H.y + (HILL.mid + 24) * H.k && p.y > H.y) { p.x = H.x + 30; p.vx = Math.max(0, p.vx); }
+    // (and further up the line of his back holds: a hop off it ends on the next place down, not two or three further)
+    if (!p.grounded && H.back) for (let i = 1; i < H.back.length; i++) { const [x0, y0] = H.back[i - 1], [x1, y1] = H.back[i]; if (p.y > y0 || p.y < y1) continue; const x = x0 + ((x1 - x0) * (y0 - p.y)) / (y0 - y1); if (p.x < x) { p.x = x; p.vx = Math.max(0, p.vx); } }
+    if (!p.grounded && H.lip && p.y < H.boughs[1][1]) { const x = H.lip[0] + (p.y > H.lip[1] + 4 ? 26 : 0); if (p.x > x && p.x - Math.max(0, p.vx) * dt <= x + 4) { p.x = x; p.vx = 0; } }
     H.boughs.forEach((q, k) => {
       if (q[3]) return;
       const id = this.row.ids.hill[k], b = this.plat(host, id), y = q[1] - breathe((q[1] - H.y) / H.k, host.t), on = p.grounded && host.standingOnId === id;
@@ -217,7 +220,7 @@ export class DreamPiece implements StagePiece {
     // (asleep where there is a choice: all there is to choose from, till he goes on)
     const S = w === 'dream' ? b.find((q) => q.sees && Math.abs(q.x - p.x) < 130 && Math.abs(q.y + 140 - p.y) < 200)?.sees : undefined;
     if (S) { host.frame({ x0: Math.min(S[0], p.x - 60), x1: Math.max(S[1], p.x + 60), y0: y - 250, y1: y + 175, foot: 0.72, wide: 1.65, rate: 3.2 }); return; }
-    const t = this.tapir, nose = this.world === 'dream' && !h && t && (this.scent || this.bites < 0.8) && Math.abs(p.x - t.x) < 480 && Math.abs(p.y - t.y) < 330, door = this.woke && this.world === 'awake' && this.out[0] > p.x && this.out[0] - p.x < 540 ? this.out[0] + 70 : 0, /* (awake for good: the door is in the picture) */ x1 = Math.max(door, this.ahead(w1, p.x, y, host));
+    const t = this.tapir, nose = this.world === 'dream' && !h && t && (this.scent || this.bites < 0.8 || this.licks > 0) && Math.abs(p.x - t.x) < 480 && Math.abs(p.y - t.y) < 330, door = this.woke && this.world === 'awake' && this.out[0] > p.x && this.out[0] - p.x < 540 ? this.out[0] + 70 : 0, /* (awake for good: the door is in the picture) */ x1 = Math.max(door, this.ahead(w1, p.x, y, host));
     if (nose) { host.frame({ x0: Math.min(p.x - 105, t.x - 100), x1: Math.max(t.x + 130, Math.min(x1, p.x + 130)), y0: Math.min(y - 250, t.y - 190), y1: Math.max(y + 130, t.y + 30), foot: 0.72, wide: 1.64, rate: 5 }); return; }
     host.frame({ x0: p.x - 105, x1, y0: y - 250, y1: y + 175, foot: 0.72, wide: 1.64, rate: 1.7 });
   }
@@ -278,9 +281,14 @@ export class DreamPiece implements StagePiece {
     if (this.world !== 'dream') return;
     // (led by a fruit it stops, its nose goes up, and it goes there: sooner than after him)
     const led = Math.hypot(p.x - t.x, p.y - t.y) < TAPIR.led;
-    if (this.met && this.eats === null && !this.scent && led) { const i = (this.row.fruits ?? []).findIndex((f, k) => !this.gone.has(k) && Math.hypot(f.x - t.x, f.y + 70 - t.y) < TAPIR.smells); if (i >= 0) { this.scent = { i, t: 0 }; sound.playHeadSnore(0, 0.5); this.log.push({ t: host.t, what: 'tapir smells', at: i }); } }
+    if (this.met && this.eats === null && !this.scent && led) { const i = (this.row.fruits ?? []).findIndex((f, k) => !this.gone.has(k) && Math.hypot(f.x - t.x, f.y + 70 - t.y) < (f.smells ?? TAPIR.smells)); if (i >= 0) { this.scent = { i, t: 0 }; sound.playHeadSnore(0, 0.5); this.log.push({ t: host.t, what: 'tapir smells', at: i }); } }
     this.bites += dt;
     if (this.scent && (this.scent.t += dt) >= TAPIR.sniffs) { this.eats = this.scent.i; this.scent = null; this.bites = 0; this.log.push({ t: host.t, what: 'tapir eats', at: this.eats }); }
+    // (it does not eat for ever: then it looks up, licks, and comes. By one that makes it his step the while runs only as he stands and waits for it: who goes to a flower finds it there)
+    if (this.eats !== null) {
+      if (this.licks > 0) { if ((this.licks += dt) > TAPIR.licks) { this.gone.add(this.eats); this.log.push({ t: host.t, what: 'tapir comes', at: this.eats }); this.eats = null; this.licks = this.fed = 0; } }
+      else if (!this.at!.step || (p.grounded && !this.hangs && Math.abs(p.vx) < 40)) { this.fed += dt; if (this.fed >= TAPIR.eats) { this.licks = 0.001; sound.playHeadSnore(0, 0.5); } }
+    } else this.licks = this.fed = 0;
     const f = this.at;
     // (a dream has no weight: it swims after him through the air, and waits under the flower he hangs on)
     const h = this.hangs, q = h && this.row.blooms[h.i], tx = this.scent ? t.x : f ? f.x - 92 : q ? q.x : p.x - p.facing * 150, ty = this.scent ? t.y : f ? f.y + 84 : q ? q.y + 268 : p.y - 6, dx = tx - t.x, dy = ty - t.y, d = Math.hypot(dx, dy), v = Math.min(TAPIR.pace, d * 2.6);
@@ -292,7 +300,7 @@ export class DreamPiece implements StagePiece {
     t.vx += ((d > 4 ? (dx / d) * v : 0) - t.vx) * k; t.vy += ((d > 4 ? (dy / d) * v : 0) - t.vy) * k;
     t.x += t.vx * dt; t.y += t.vy * dt;
     if (this.scent) t.face = this.row.fruits![this.scent.i].x > t.x ? 1 : -1;
-    else if (f) t.face = 1;
+    else if (f) t.face = this.licks > 0 ? (p.x < t.x ? -1 : 1) : 1;
     else if (Math.abs(p.x - t.x) > 12) t.face = p.x > t.x ? 1 : -1;
   }
   places(host: PieceHost): boolean {
@@ -506,6 +514,8 @@ export class DreamPiece implements StagePiece {
     // its head, its nose, its ear; an eye, shut or on him
     // (its nose goes up to a fruit it smells; its ear flaps, big and light, before it turns over)
     c.fillStyle = body; c.beginPath(); c.roundRect(28, y0 - 78, 60, 58, 24); c.fill(); c.save(); c.translate(78, y0 - 46); c.rotate(-2.1 * nose - 0.15 * nose * Math.sin(host.t * 22)); c.beginPath(); c.roundRect(-6, -4, 26, 34 + 12 * nose, 12); c.fill(); c.restore();
+    // (it licks its lips: a tongue, out and in)
+    if (!sleeps && this.licks > 0) { const u = Math.abs(Math.sin((this.licks / TAPIR.licks) * Math.PI * 2)); c.fillStyle = '#ef8fa6'; c.beginPath(); c.ellipse(84, y0 - 24 + 4 * u, 6 + 9 * u, 6 + 3 * u, 0.35, 0, 7); c.fill(); }
     c.save(); c.translate(42, y0 - 74); c.rotate(warn ? 0.9 * Math.sin(this.back * 30) : 0); if (warn) { c.fillStyle = '#fff6d8'; c.scale(1.7, 1.7); } c.beginPath(); c.ellipse(0, -8, 9, 13, 0, 0, 7); c.fill(); c.restore();
     if (sleeps) { c.strokeStyle = '#3c3e48'; c.lineWidth = 4; c.beginPath(); c.arc(62, y0 - 54, 8, 0.2, Math.PI - 0.2); c.stroke(); }
     else { c.fillStyle = '#ffffff'; c.beginPath(); c.arc(62, y0 - 56, 11, 0, 7); c.fill(); c.fillStyle = '#26262b'; c.beginPath(); c.arc(65, y0 - 56, 5.5, 0, 7); c.fill(); }

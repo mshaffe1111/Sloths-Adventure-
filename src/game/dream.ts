@@ -28,7 +28,7 @@ export interface DreamRow {
   opens?: number;
   tapir?: { x: number; floor: number };
   /** WHAT A TAPIR DREAMS OF: fruits, there only in the dream; `step`: by this one it lies as his step, and stays at it till he is past it */
-  fruits?: ReadonlyArray<{ x: number; y: number; step?: true }>;
+  fruits?: ReadonlyArray<{ x: number; y: number; step?: true; /** from so near (px; unset: TAPIR.smells): who only stands on the way past it never loses it there */ smells?: number }>;
   /** from this x on it turns over in its sleep */
   restless?: number;
   /** something to find, off the short way: a small light that goes with him */
@@ -39,7 +39,7 @@ export interface DreamRow {
   mist: number;
   /** THE BEETLE'S DREAM: himself asleep, as big as a hill (his picture's top left corner, and how many px one of its is). Its boughs are places on him; `lid`: his own eyelid, the last of them. He
    *  pulls himself up on it, it opens, and he is awake, at `wakes` */
-  hill?: { x: number; y: number; k: number; boughs: readonly Bough[]; lid: Bough; wakes: readonly [number, number] };
+  hill?: { /** the line of his back, up to his head (x, y): who hops off it slides down it on to the next place, and does not fly past; and how far to the right he gets up there */ back?: ReadonlyArray<readonly [number, number]>; lip?: readonly [x: number, y: number]; x: number; y: number; k: number; boughs: readonly Bough[]; lid: Bough; wakes: readonly [number, number] };
 }
 export const DREAM = {
   /** both thumbs off this long: the very first flower, and from the second on (s). Ruled 12-24 */
@@ -55,7 +55,7 @@ export const DREAM = {
   rests: 14,
   bough: 30,
 } as const;
-export const TAPIR = { w: 176, h: 108, pace: 420, /** it smells a fruit from here, and only when he has led it: it is no further behind him than this (px); its nose goes up so long first (s) */ smells: 300, led: 380, sniffs: 0.6, /** he may stand on its back so long, an ear and a grunt so long before the end, and it is over so long (s) */ stands: 1.9, warns: 0.8, turns: 0.7 } as const;
+export const TAPIR = { w: 176, h: 108, pace: 420, /** it smells a fruit from here, and only when he has led it: it is no further behind him than this (px); its nose goes up so long first (s) */ smells: 300, led: 380, sniffs: 0.6, /** it eats so long, then it looks up, licks, so long, and comes after him (s) */ eats: 4, licks: 0.9, /** he may stand on its back so long, an ear and a grunt so long before the end, and it is over so long (s) */ stands: 1.9, warns: 0.8, turns: 0.7 } as const;
 export interface DreamLaid extends DreamRow { ids: Record<World, number[]>; tapirId: number | null; lidId: number | null }
 /** his picture on the hill: the sheet's part (px), where its closed eye is, and how long his eye takes (s): the lid stirs, it opens, it looks at him, its dark is all there is */
 export const HILL = { from: [36, 212, 130, 162], eye: [98, 33], stirs: 0.5, opens: 0.5, looks: 0.9, dark: 0.5, /** he breathes: a breath (s), how far his chest goes up and down with it (px), and where on him that is (its middle and half its height, the sheet's px) */ breath: 4.2, chest: 20, mid: 95, half: 42 } as const;
