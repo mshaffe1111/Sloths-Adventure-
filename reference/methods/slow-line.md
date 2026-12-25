@@ -5,7 +5,6 @@ DIRECT-63, 12-24, for the lead ("nobody waits on a title card"). Figures: `refer
 ## How it works
 1. **Every level has a recorded list of the files it asks for** (`src/game/stageFiles.json`, by source name). The build turns it into `stage-files.json` with this build's names and sizes (`vite.config.ts` stageFiles). A changed picture needs no new recording; a level that uses OTHER pictures does.
 2. **`src/game/nextFiles.ts` fetches them as plain files before they are needed**, nothing decoded and nothing kept: on the title (the level Continue goes to), on the map (the one picked), behind the cleared card, a guardian's fall and a story, and one at a time while he plays the level before (not in a fight, in a story picture, paused, or with the phone's "save data" on).
-   After the tap the same files come first, under the card, in the order of `src/game/fileRank.ts`: the floor before the forest, clips last. **A new folder of floor pieces needs no line there; a new folder of scenery or creatures does**, or it counts as floor and stands before it.
 3. **`src/audio/line.ts` says who has the line.** From the tap till the opening pictures are in it is the level's: music waits and fades in, the stings' recordings (100 files, 2 MB) wait, the title's and map's extras stop. It lets go by itself after a minute.
 4. **The offline store steps aside** (`src/sw-line.js`) while a level's files are on their way, 15 s after the page's last word at most, no file longer than a minute.
 5. Once the store holds the game, and in the Android app, none of this does anything.

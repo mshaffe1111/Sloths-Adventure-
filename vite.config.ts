@@ -1,4 +1,3 @@
-import { rankOf } from './src/game/fileRank.ts';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
@@ -49,7 +48,7 @@ function stageFiles(): Plugin {
       this.emitFile({ type: 'asset', fileName: 'sw-line.js', source: readFileSync(path.resolve(__dirname, 'src/sw-line.js'), 'utf8') });
       const L = JSON.parse(readFileSync(path.resolve(__dirname, 'src/game/stageFiles.json'), 'utf8')) as { files: string[]; levels: Record<string, number[][]> };
       const kb = (n: string) => { const f = bundle[at.get(n) ?? '']; return f?.type === 'asset' ? Math.round((typeof f.source === 'string' ? Buffer.byteLength(f.source) : f.source.length) / 1024) : 0; };
-      this.emitFile({ type: 'asset', fileName: 'stage-files.json', source: JSON.stringify({ files: L.files.map((n) => at.get(n)?.replace(/^assets\//, '') ?? ''), kb: L.files.map(kb), rank: L.files.map(rankOf), levels: L.levels }) });
+      this.emitFile({ type: 'asset', fileName: 'stage-files.json', source: JSON.stringify({ files: L.files.map((n) => at.get(n)?.replace(/^assets\//, '') ?? ''), kb: L.files.map(kb), levels: L.levels }) });
       if (process.env.RECORD === '1') this.emitFile({ type: 'asset', fileName: 'asset-names.json', source: JSON.stringify(Object.fromEntries([...at].map(([n, f]) => [f, n]))) });
     },
   };
