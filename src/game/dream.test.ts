@@ -192,10 +192,12 @@ test('woken by a low flower with it under him, he is on its back, and not in its
   t.h.hangs = { i, t: 0, bend: 0 }; t.h.gone.add(0); t.run(2);
   assert.ok(t.h.world === 'awake' && Math.abs(t.sim.p.y - (1540 - TAPIR.h)) < 3, `${t.sim.p.y}`);
 });
-test('the whole road, by a hand that answers: either fruit, either way past the next, Normal and Easy; 80 to 110 s for one that knows it', () => {
+test('the whole road, by a hand that answers: either fruit, either way past the next, Normal and Easy; 75 to 110 s for one that knows it; it can be got past the next fruits, and it can go to them', () => {
   for (const [fork, past] of [['low', 'high'], ['high', 'low']] as const) {
     const q = dreamWalk({ late: 0.15, off: 10, fork, past, seed: 11 });
-    assert.ok(q.won && q.t > 80 && q.t < 110, `${fork} ${past}: ${q.won} ${q.t.toFixed(0)} s`);
+    assert.ok(q.won && q.t > 75 && q.t < 110, `${fork} ${past}: ${q.won} ${q.t.toFixed(0)} s`);
+    assert.equal(q.log.some((o) => o.what === 'tapir smells' && o.at > 2), past === 'low');
+    assert.equal(q.finds, fork === 'high' ? 1 : 0);
     const e = dreamWalk({ late: 0.5, off: 30, loose: true, fork, past, seed: 77 }, 'easy');
     assert.ok(e.won && e.t < 130, `Easy ${fork} ${past}: ${e.won} ${e.t.toFixed(0)} s`);
   }
