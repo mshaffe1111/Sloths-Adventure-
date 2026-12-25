@@ -15,6 +15,7 @@ export class SmallestPiece implements StagePiece {
   readonly small: SmallRun | undefined;
   /** he has her light */
   private lent = false;
+  private asked = false;
   constructor(readonly row: SmallestRow, private readonly his: BabiesRow | undefined) { this.open = (row.pairs ?? []).map(() => 0); this.small = row.quiet && smallRun(row.quiet); }
   private get hers(): boolean { return !!this.his && LENT.has(this.his); }
   step(dt: number, host: PieceHost) {
@@ -24,6 +25,8 @@ export class SmallestPiece implements StagePiece {
       const was = this.small.part, thumb = host.held, calm = p.grounded && Math.abs(p.vx) < 6 && !thumb?.steer && !thumb?.jump && Math.abs(p.y - r.quiet.floor) < 8;
       smallStep(this.small, r.quiet, p.x, calm, dt); if (this.small.part !== was && this.small.part === 'looks') sound.playRoadStepSoft(12);
     }
+    // (he with the jar in his paws: asked for on the way there, so that it is in when she lends it to him)
+    if (painted() && this.his && !this.asked && p.x > this.his.x - 2600) { this.asked = true; jarHeroImage(); }
     if (painted() && this.hers && !this.lent) { const img = jarHeroImage(); if (img) { this.lent = true; setJarHero({ img, frame: jarFrame }); } }
   }
   draw(ctx: CanvasRenderingContext2D, _l: PieceLayer, host: PieceHost) {
