@@ -82,7 +82,7 @@ export const STRIP_SHA: Readonly<Record<string, string>> = {"w1-far":"38337b0613
   "w7long-sky":"2eadecc53a", "w7noon-far":"bf62d6036b", "w7noon-mid":"8e08bb00f8", "w7noon-near":"62e9e9744a", "w7noon-sky":"d3aaf714ff",
   "w7rain-far":"2ba39fdc31", "w7rain-mid":"890de3d970", "w7rain-near":"deb16cf675", "w7rain-sky":"e3badc4cf8", "w8-far":"25110bd850",
   "w8-mid":"97a04c5b71", "w8-near":"d5573566b0", "w8-sky":"a93116ff2a", "w8dawn-far":"1977918250", "w8dawn-mid":"2f4f88f880",
-  "w8dawn-near":"c3e4106c63", "w8dawn-sky":"cbc110d97d", "w8glide-far":"a43e72c509", "w8glide-mid":"bc1c5fb7bc", "w8glide-sky":"f06273521c",
+  "w8dawn-near":"c3e4106c63", "w8dawn-sky":"cbc110d97d", "w8glide-far":"37417663b5", "w8glide-mid":"bc1c5fb7bc", "w8glide-sky":"f06273521c",
   "w8night-far":"e7f87b36f5", "w8night-mid":"531eda10ac", "w8night-near":"d882c0a8bd", "w8night-sky":"323b6c5d3b", "w8sunset-far":"6d7eb22bec",
   "w8sunset-mid":"9bf6b14a01", "w8sunset-near":"ca6a2aa39a", "w8sunset-sky":"c11a86b2a6", "w9-far":"0496848230", "w9-mid":"7068478432",
   "w9-near":"b2acb10f75", "w9-sky":"07a23e28d9", "w9ash-far":"082fbc9726", "w9ash-mid":"323a201c1f", "w9ash-near":"d27cb7b390",
