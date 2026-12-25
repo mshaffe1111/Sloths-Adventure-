@@ -14,6 +14,11 @@ Base: your branch with main f4ea3b3b5 and `world8.ts` (9720453e4) in it. Hand ov
 | 9 | **Its first loads:** `RECORD=1 BASE_PATH=/Sloths-Adventure-/ npx vite build --outDir <dist>`, then `node tools/perf/recordfiles.mjs <dist> --only 8-N`. Read what came and went | 21 pictures of the old climb's animals out, 2 in |
 | 10 | **A test of its place:** `directLevel8N.test.ts` (copy 8-7's): it is the painted one, nothing is asked that is not laid, what ends it, what the star asks | 4 tests |
 | 11 | **What named the old stage:** `git grep "'8-N'"`. A test that needs an old-style stage gets the next one that still is; say which. Delete what only the old stage used, or name it and leave it to me | `castEngine.test.ts` now asks 9-2 |
+| 11b | **The rules every hand-made level is held to** (found with 8-7; run them early, not last): | |
+| | `npx tsx tools/inspect/wayPace.ts --stage 8-N --setting normal` and `easy`: two minutes or more for the quick player, never over 4 s with nothing to do. No bot can play your level: put your own hand into `tools/inspect/wayHands.ts` (`quick` and `typical`). If the reader calls something idle that is play, teach it in `tools/inspect/wayMovers.ts` and say so | `playSleep`; 109 s on Normal, so the level grows |
+| | `zones.test.ts`: a level of World 8 has one thing of its world's own. Put your row into `NIGHT_ROWS` there (my tree has it) | `sleepwalk` |
+| | `levels.test.ts`: a fall must end. No water below: a proof of its own in your level's test, and the lead's word | he catches himself in every gap |
+| | `helpVoice.test.ts`: your goal words in its list, if you set `end` | |
 | 12 | **Your toy page** stays until World 8 ships. Its number is not the level's | |
 
 **Then play it to the END CARD, by touch, both ways up, in the game itself** (dev server, `__play('8-N', 1)`), and look at the card. On 8-7 that found a star nobody could win: the live 7-8 had the same fault.
