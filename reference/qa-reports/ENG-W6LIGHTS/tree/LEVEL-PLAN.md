@@ -222,13 +222,13 @@ From 60 s in a tree or 150 s in all (Easy 45 and 120), more every 30 s: whom he 
 | 0.5 s late, 48 other games | 195, 208 s | 161, 178 s |
 
 480 games, none over the line. Real touches: Normal 0.2 s late 167 s (the seed that took 349) and 151 s sideways; 0.5 s late 189 s; Easy 0.5 s late 161 s.
-What it costs: on Easy with quick thumbs the middle tree is at its 45 s now and then, so a slow but good player gets some help he did not need.
+What it costs: on Easy the middle tree takes a good hand about 58 s, so the help from 45 s on is there in most games, not only in the long ones (58 s, it was 66).
 
 ### The three doors
 A tayra, as in the trial. Two friends in one bed, the second one's ear half a second late; caught, she sits up looking the wrong way. The bird, half out: he goes under her, and caught, her head comes down the wrong way up. He is a quarter bigger than in the trial.
 She looks as long as the thumb pushes, their cheeks fuller and fuller; at 4 s the little one pats his head, "Shh!"; at 8 s she lies down by herself.
 Who creeps: a paw comes out and pats the little one; the friends pull the leaf to and fro in their sleep; a feather comes down on her head and goes with her into the nest.
-Real touches, built page, both ways up: greedy 9 s from her on his back to the nest (each time he lets go after 1.2 s), careful 19 to 20 s; a thumb that never lets go 21 to 30 s. Tests 12.
+Real touches, built page, both ways up: greedy 10 s from her on his back to the nest (each time he lets go after 1.2 s), careful 20 s; one that holds on 5 s each time 21 s. Tests 12.
 
 ### Sounds
 pieceSounds.test.ts had been red since 5518b8bb4 and I had not run it. Each judged, with its row: the babies' nest creaks on its liana (was claws on bark), who is woken knocks (was that creak), the rest stay.
