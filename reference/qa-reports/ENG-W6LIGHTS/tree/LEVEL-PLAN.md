@@ -297,3 +297,17 @@ To be kept, in READ-2's words: the eyes before anybody comes out, a cat sent up 
 The lead: 1 his own head with shut lids; 2 the cat's first knock looks like a hit at phone size (ear, and she staggers); 3 in the crown whoever goes to sleep goes by HIS doing while he is trying: nobody dozes off within 6 s of a knock of his or while he is on his way, and the nest answers at once with his bump, not 2.5 s later; 4 what to do with one on her back is seen before he touches her (the gold door may answer her fall); 5 the second door on Normal: one step of 0.2 s after a stop may not wake both.
 
 **Full suite on 70942893b: NOT FINISHED, so not green.** 1,287 files in 8 parts. Part 1 whole: 1,461 passed, 0 failed. Parts 2 and 8 stopped by me part way: 331 and 448 passed, 0 failed. Parts 3 to 7 never began. In all 2,240 passed, no red, more than half not run. It is slow, not stuck: single tests take 40 to 110 s here. Run it on tomorrow's build, not again on this one. The frame time beside 4-3: not measured.
+
+## 12:00 PM, 12-25: READ-2's finds built (toy 3411d3bd8126a3dc81b2237f0d204dfc3d2c5ccb; main 3de665660 merged first, one clash in touchGestures.ts, both sides kept)
+Picture: after-read-2.jpg, from the built page.
+1. **He sleeps as himself.** The story's own picture of him curled up asleep (story/hd/pokey-3.webp, `sleepingPokey.ts`), one page of it, fetched in the last tree. The toy's builder left story pictures out, so his bed was empty at first; it now takes this one along.
+2. **The cat's first knock is a hit.** She flies 30 px up, comes down on legs that go every way, reels on the spot 1.3 s, three stars round her head till the second knock, the ear hangs twice as long.
+3. **By his doing.** Z's over somebody mean: ANY knock near her (115 px) puts her over, a cat too. By herself she goes only when he has neither knocked nor been on his way for 6 s; or 12 s after she sat down, whatever he does (once the night does its work: when the z's have stood 6 s). **The nest answers at once:** his push, and she is over in 0.9 s (Easy 0.8), it was 2.1 and 1.7. Its light asks 8 s before she may doze off late in the game; and a push while she has z's is enough.
+4. **Seen before he touches her.** Till he has rolled his first one in a tree, the beds with room light up as she FALLS. After that at his touch, as before.
+5. **The second door.** Whatever eye is open, a step of less than 0.45 s (Easy 0.6) after standing still wakes nobody.
+
+**Counted: 384 games, none over 210 / 180 s.** Thumbs 0, 0.2, 0.3, 0.5 s late. Normal: middle 156, 128, 168, 189, longest 201. Easy: 138, 116, 154, 160, longest 178. The slowest hands need 3 to 10 s more than yesterday (180 and 157): that is the price of 3.
+The counting hand had to learn one thing: z's over her, he goes under her and knocks (as READ-2 did). A hand that never learns it: 1 of the 192 games with the two latest thumbs over the line (Easy, 189 s).
+Real touches: Normal upright 103 s, Easy sideways 104 s (yesterday 143 and, on Normal, 110). READ-2 needed 2:25 cold.
+Tests beside the level: 113, 0 fail; three new; two say something else than before, by order (she answers at once; she reels before she runs). Types clean, generality PASS.
+Not done yet: the full suite (running), the frame time beside 4-3. Not in the lead's five and left alone: sideways in the first room the double hop from the top bough leaves the picture for 0.7 s; his own door hardly glows; the log reads as a flashlight.
