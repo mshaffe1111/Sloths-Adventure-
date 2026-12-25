@@ -4,9 +4,11 @@
  */
 import AT from '../assets/w8/breath.json' with { type: 'json' };
 import { trackAtlas } from './atlasLoader.ts';
+import { glow } from './swoopGlow.ts';
 import { drawLeafBit } from './leafSprites.ts';
 
 const URL_ = new URL('../assets/w8/breath.webp', import.meta.url).href, PARTS = AT.parts as unknown as Record<string, readonly [number, number, number, number]>;
+const WARM = [[0, 255, 214, 140, 1], [1, 255, 200, 120, 0]] as const;
 let pic: HTMLImageElement | null = null, asked = false;
 export function breathReady(): boolean {
   if (!asked && typeof Image !== 'undefined') { asked = true; const im = new Image(); trackAtlas(im, URL_, () => { pic = im; }, () => { asked = false; }, () => { pic = null; asked = false; }); }
@@ -18,8 +20,7 @@ export function paintBreath(ctx: CanvasRenderingContext2D, mid: number, y: numbe
   const g = ctx.globalAlpha, tall = high + 60;
   if (k > 0) {
     // warm on the rim it comes over
-    const l = ctx.createRadialGradient(0, 0, 0.05, 0, 0, 1); l.addColorStop(0, `rgba(255, 214, 140, ${(0.5 * k).toFixed(3)})`); l.addColorStop(1, 'rgba(255, 200, 120, 0)');
-    ctx.save(); ctx.translate(mid, y - 6); ctx.scale(w * 0.62, 58); ctx.fillStyle = l; ctx.fillRect(-1, -1, 2, 2); ctx.restore();
+    glow(ctx, 'breath', WARM, mid, y - 6, w * 0.62, 58, 0.5 * k);
     const [bx, by, bw, bh] = PARTS.beam; ctx.globalAlpha = g * k; ctx.drawImage(pic!, bx, by, bw, bh, mid - w * 0.8, y + 4 - tall, w * 1.6, tall);
     for (let i = 0; i < 7; i++) {
       const p = frac(i / 7 + air * 0.9), a = Math.min(1, p * 5) * (1 - p) ** 1.2, s = w * (0.42 + 0.5 * p), [x0, y0, pw, ph] = PARTS[`wisp${i % 3}`];

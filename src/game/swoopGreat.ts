@@ -4,6 +4,7 @@
  */
 import AT from '../assets/w8/great.json' with { type: 'json' };
 import { trackAtlas } from './atlasLoader.ts';
+import { glow } from './swoopGlow.ts';
 import { hemReady, layCrown } from './swoopTops.ts';
 
 const URL_ = new URL('../assets/w8/great.webp', import.meta.url).href, PARTS = AT.parts as unknown as Record<'hollow' | 'bark' | 'bed', readonly [number, number, number, number]>, HI = AT.hi, [MX, MY] = AT.mouth, [BX, BW] = AT.bark;
@@ -12,6 +13,7 @@ export function greatReady(): boolean {
   if (!asked && typeof Image !== 'undefined') { asked = true; const im = new Image(); trackAtlas(im, URL_, () => { pic = im; }, () => { asked = false; }, () => { pic = null; asked = false; }); }
   return !!pic && hemReady();
 }
+const HOLLOW = [[0, 255, 206, 120, 1], [0.08, 255, 206, 120, 1], [0.45, 255, 180, 90, 0.45], [1, 255, 170, 80, 0]] as const, BED = [[0, 255, 214, 130, 1], [1, 255, 190, 100, 0]] as const;
 interface View { x: number; y: number; w: number; h: number }
 /** crowns on its cut limbs: kind, x from the hollow's middle, y over the bed, size, how dark; none of them over the place where the other shadow hangs */
 const BOUGHS: ReadonlyArray<readonly [string, number, number, number, number, boolean]> = [
@@ -27,13 +29,15 @@ export function paintGreat(ctx: CanvasRenderingContext2D, x: number, y: number, 
   put('hollow', x - MX, top);
   for (const [kind, dx, dy, k, night, flip] of BOUGHS) layCrown(ctx, kind, x + dx, y + dy, k, night, flip);
   // the light out of the hollow, over the bark round it
-  const a = Math.max(0, 0.34 + 0.4 * call), g = ctx.createRadialGradient(x, y - 70, 20, x, y - 70, 250); g.addColorStop(0, `rgba(255, 206, 120, ${a.toFixed(3)})`); g.addColorStop(0.4, `rgba(255, 180, 90, ${(a * 0.45).toFixed(3)})`); g.addColorStop(1, 'rgba(255, 170, 80, 0)');
-  ctx.fillStyle = g; ctx.fillRect(x - 250, y - 320, 500, 500);
+  glow(ctx, 'hollow', HOLLOW, x, y - 70, 250, 250, 0.34 + 0.4 * call);
 }
 /** the bed, on the leaves between the sleepers (x from `a` to `b`, its top at y), and the light that lies on them there */
 export function paintBed(ctx: CanvasRenderingContext2D, a: number, b: number, y: number, call: number): void {
   const x = (a + b) / 2, [sx, sy, w, h] = PARTS.bed, W = b - a + 24, H = (h / w) * W, l = Math.max(0, 0.3 + 0.45 * call);
-  const g = ctx.createRadialGradient(0, 0, 4, 0, 0, 1); g.addColorStop(0, `rgba(255, 214, 130, ${l.toFixed(3)})`); g.addColorStop(1, 'rgba(255, 190, 100, 0)');
-  ctx.save(); ctx.translate(x, y + 4); ctx.scale(W * 1.05, 52); ctx.fillStyle = g; ctx.fillRect(-1, -1, 2, 2); ctx.restore();
+  glow(ctx, 'bed', BED, x, y + 4, W * 1.05, 52, l);
   ctx.drawImage(pic!, sx, sy, w, h, x - W / 2, y - H * 0.42, W, H);
+}
+/** the great tree's bark by itself, `w` wide from x, from `foot` up as far as the picture goes (swoopFoot.ts) */
+export function layBark(ctx: CanvasRenderingContext2D, x: number, w: number, foot: number, v: View): void {
+  const [sx, sy, pw, ph] = PARTS.bark, tall = (ph / pw) * w; for (let at = foot - tall; at + tall > v.y; at -= tall - 0.5) if (at < v.y + v.h) ctx.drawImage(pic!, sx, sy, pw, ph, x, at, w, tall);
 }

@@ -6,6 +6,7 @@
  *   the way on  at the top the breath is over and he drifts out over the edge: to let go there is the longest fall there is
  */
 import { breathReady, paintBreath } from './swoopBreathArt.ts';
+import { mastReady, paintMast } from './swoopMast.ts';
 import { paintHead, sleepersReady } from './swoopSleepers.ts';
 import { hemReady, layRim } from './swoopTops.ts';
 import { SKETCH } from './swoopArt.ts';
@@ -115,6 +116,7 @@ export function drawBreath(ctx: CanvasRenderingContext2D, q: Lungs, t: number, f
 
 /** THE MAST: a dead top that stands out of the wood, higher than any swoop; on it three small scratches, a bird's foot (8-6's find). (x, y) its tip where he stands, `foot` where it comes out of the leaves */
 export function drawMast(ctx: CanvasRenderingContext2D, x: number, y: number, foot: number, found: number, flat: boolean): void {
+  if (!flat && mastReady()) return paintMast(ctx, x, y, foot - y + 60, Math.max(0, Math.min(1, found / 0.5)) || 0);
   ctx.save(); ctx.translate(x, y); ctx.lineJoin = 'round';
   const h = foot - y + 60, col = flat ? '#74747d' : '#4c5a68', dark = flat ? '#3f3f46' : '#1c2732';
   ctx.fillStyle = col; ctx.strokeStyle = dark; ctx.lineWidth = 3;
