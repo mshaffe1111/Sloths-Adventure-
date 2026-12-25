@@ -5,14 +5,15 @@
 | Check | On | Result |
 |---|---|---|
 | THE RECORD, once | a48a1df02 (the same code without the pond, which 1-1 has none of) | passes: the expert 80 put-backs in 160 runs, 0.50 on the bound 0.50; 29 of the old 200 runs moved; no life, all finish, five verdicts as before |
-| Files that load the engine | 77c60ea29 (held thumb on 9cb9895cc) | the old 716 but tierBots, and the 46 missed ones that play the game: green, but validate.test.ts (the same 4 red without this change, R-165.139). The other 529: running |
+| All 1,291 files that load the engine (or stood on the old list), tierBots apart | 77c60ea29 (held thumb on 9cb9895cc) | 1,289 green; validate.test.ts and world1.test.ts red, on the same checks without this change (R-165.139; CI leaves both out by name) |
 | 2-2 with the pond cure, with and without the held thumb, Normal | the final code | expert, layouts 41 to 160: 166 lives without, 168 with; 1 to 40: 38 and 73 (luck: the first try after a loss is lost again in 33 % and 32 %); child 100 and 107, middle 70 and 71, 40 layouts each |
 | A pond fall is counted once | the final code | 15 of 15, each with one set-down, 'loss' |
 | 7-2, 7-4, expert, 20 runs each | a48a1df02 against e004d8098 | the same (a weak witness: he is rescued there again and again) |
 | Generality, known lists, pictures | a414aa8e6 | PASS |
 | My own tests, the ponds, Dot, 5-1, 7-2, 7-4, 7-6, the bots' record replayed: 31 files, 534 tests | a414aa8e6 | all green |
 | 2-2's first deep pond on the built page, by touch, the thumb never lifted through three falls, upright and sideways (`pond-held-on-the-page.mjs`, `pond-upright.jpg`, `pond-sideways.jpg`) | a414aa8e6 | he stands (0 px in 3.3 s) each time; "Lift your thumb. Then push again." comes at 0.77 to 0.83 s; after the new push Dot's "Don't stop on the pads. Keep hopping!" comes back. In one still he is away: his usual blink after a put-back |
-| Draw check, lock, clipcheck | a414aa8e6 | NOT RUN by me; ENG-W6A runs the lock and the draw gate on the joined tree (PASS and 102 of 102 on the earlier hashes below) |
+| Draw check | d19f04f2c11a4179a9777834a4b73b4758993401, 0.10.26 with it joined (ece8cc7862, line for line this commit) | PASS, 58 of 58, 1295 s, alone on the machine |
+| Lock, clipcheck | the joined tree | NOT RUN by me; the lock is ENG-W6A's |
 
 **Correction:** "the 716 files that play the engine" below was picked by names and missed those that load it as './engine'. By imports (`reach.py.txt`) it is 1,287.
 
