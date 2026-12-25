@@ -455,6 +455,8 @@ export interface GameEngineCallbacks {
    * screen (away from him and Dot); `whole`: a tap finished its typing. null: the hold is over and play goes on
    */
   onStagePanel?: (view: StagePanelView | null) => void;
+  /** a piece's own plain words over the stage (StagePiece.words): sent only when they change; null: none */
+  onPieceWords?: (text: string | null) => void;
   onBossUpdate?: (info: { name: string; hp: number; maxHp: number; phase: number; hits?: number; color?: string; entering?: boolean } | null) => void;
   /** Meeca's stage: its title card or its ending is up (the HUD steps aside), or not; or a level's own ending (StagePiece.ending) */
   onCinematic?: (on: boolean) => void;
@@ -2221,6 +2223,7 @@ export class GameEngine {
     // the stage ended the normal way (cleared, restarted, left): nothing to come back to
     clearFlag();
     if (this.quietPlaces) sound.quietPlace(false);
+    this.stepWords(null);
     if (this.hears) { sound.tuneShare(1); sound.ownAir(null); this.hears = false; }
     if (this.currentStage.bells) sound.cutFarBell(); // (ENG-W6MUD)
     if (this.currentStage.faces) sound.cutBreath(); // (ENG-W6MUD)
@@ -2753,6 +2756,7 @@ export class GameEngine {
     if (this.w5?.web && !this.camFrame) this.camFrame = this.w5.web.frame(this.player);
     if (this.quietPlaces) this.stepQuietPlace(dt);
     this.stepHeard();
+    this.stepWords();
     if (this.pieces.length) {
       stepPieces(this.pieces, dt, this.pieceHost);
       // (ENG-SWIM: he shakes himself dry: a moment a line may wait on, Dot's, who is beside him)
@@ -13317,6 +13321,11 @@ export class GameEngine {
     const h = this.pieces.find((q) => q.soundsLike)?.soundsLike?.();
     if (!h) return;
     this.hears = true; sound.tuneShare(h.tune); sound.ownAir(h.air ?? null);
+  }
+  /** the words a piece has up now (StagePiece.words) */
+  private pieceWords: string | null = null;
+  private stepWords(to = this.pieces.find((q) => q.words)?.words?.() ?? null) {
+    if (to !== this.pieceWords) this.callbacks.onPieceWords?.((this.pieceWords = to));
   }
   private stepQuietPlace(dt: number) {
     const s = this.quietPlaces!, was = s.inside, r = stepQuiet(this.currentStage.quiet!, s, { x: this.player.x, moments: this.moments }, dt);

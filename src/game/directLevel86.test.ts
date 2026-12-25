@@ -8,6 +8,7 @@ import assert from 'node:assert/strict';
 import { DIRECT_LEVELS } from './direct/registry.ts';
 import { DOT_HINTS } from './finds.ts';
 import { clearFlag, flagFor } from './flagResume.ts';
+import { emptyGuideView } from './dotGuideView.ts';
 import { STAGE_LINES } from './pokeyJournal.ts';
 import type { SwoopPiece } from './pieces/swoopPiece.ts';
 import { sound } from './audio.ts';
@@ -86,4 +87,18 @@ test('half a tune: it sinks to a half at the pace of a quiet place and no furthe
   const c = (sound as unknown as { c: { setAmbient(t: string | null): void } }).c, set = c.setAmbient, airs: Array<string | null> = []; c.setAmbient = (t) => { airs.push(t); };
   try { sound.setAmbient('twilight_crickets'); sound.ownAir('wind_only'); sound.ownAir('wind_only'); sound.setAmbient('twilight_crickets'); sound.setAmbient(null); sound.setAmbient('twilight_crickets'); sound.ownAir(null); } finally { c.setAmbient = set; sound.setAmbient(null); }
   assert.deepEqual(airs, ['twilight_crickets', 'wind_only', 'wind_only', null, 'wind_only', 'twilight_crickets']);
+});
+
+test('she says her one line as he walks in and not one more: from a moment after he has the leaf no card of anybody\'s, up or waiting, till he is on the ground; she sits on his head all that while; and the plain words come when her line is gone, till he has been swung up twice', () => {
+  const r = run(ID, 1), words: Array<string | null> = []; Object.assign(r.e.callbacks, { onPieceWords: (w: string | null) => words.push(w) }); r.e.isRunning = true;
+  const q = flight(r), view = () => { const v = emptyGuideView(); r.e.guideView(v); return v; };
+  assert.ok(r.e.currentStage.lessonsWait!.some((z: { x0: number; x1: number }) => z.x0 <= q.crests[0].x && z.x1 >= q.crests[q.crests.length - 1].x), 'no beginner\'s tip in the air');
+  step(r); assert.deepEqual([view().hushAll, view().dotOut, words], [false, false, []], 'on his own feet: she may speak, and flies beside him');
+  q.part = 'takes'; Object.assign(q.f, { mode: 'perch', x: q.crests[0].x, y: q.crests[0].y, stale: false, rested: true }); step(r, 30);
+  assert.deepEqual([view().hushAll, view().dotOut, words], [false, true, []], 'he has the leaf: she is on his head, her line may still be read');
+  for (let i = 0; i < 60; i++) step(r);
+  assert.deepEqual([view().hushAll, view().dotOut, words], [true, true, ['Hold to fly. Let go to fall.']]);
+  let bad = 0, opens = -1; fly(r, (z) => { if (z.part === 'foot') return true; const v = view(); if (!v.hushAll || !v.dotOut) bad++; if (opens < 0 && words.length > 1) opens = z.log.filter((e) => e.what === 'open').length; return false; });
+  assert.deepEqual([bad, opens, words], [0, 2, ['Hold to fly. Let go to fall.', null]]);
+  step(r); assert.deepEqual([view().hushAll, view().dotOut], [false, false], 'on the ground she may speak again'); r.e.stop();
 });

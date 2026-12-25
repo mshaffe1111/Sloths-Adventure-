@@ -81,6 +81,8 @@ const NIGHT_TUNE = { tune: 0.5 } as const, ONLY_WIND = { tune: 0, air: 'wind_onl
 /** he is up on a dead top if he comes this near its middle, at most this much under its tip or over it (px), and not faster up than this (px/s) */
 /** Dot is on his head this long after he has the leaf (s); and she sits so deep in his fur (px) */
 const HOPS = 0.45, SITS = 3;
+/** and so long after it her one line goes, if he has not leapt before: it has been up since he walked in, 6 s and more; and then the words (the lead, 12-24) */
+const HUSHES = 2.2, HOW = 'Hold to fly. Let go to fall.';
 const MAST = { wide: 58, short: 45, over: 45, fast: 420 } as const;
 /** somebody asleep: where, on which crown (or in which wave's dip), and when he woke */
 interface Asleep { x: number; y: number; crown: number; dip: number; woke: number; /** one eye, since when */ peeks: number; /** him on his belly, since when */ sat: number; /** rolling over to there, from when (game time) */ roll?: { from: number; to: number; at: number } }
@@ -179,8 +181,10 @@ export class SwoopPiece implements StagePiece {
   }
   exit() { notes(DOOR); }
   /** the night's tune, half as loud as elsewhere, on his feet and again on the last bed; between them only the wind, and somebody's wings (the lead, 12-25) */
-  /** (Dot keeps her word: from his first leap to the ground not one line, hers or anybody's; the lead, 12-25) */
-  hushes(): boolean { return (this.log.length > 0 || this.crest > 0) && this.part !== 'foot' && !this.done; }
+  /** (Dot keeps her word: from his first leap, or a moment after he has the leaf, to the ground not one line, hers or anybody's; the lead, 12-25) */
+  hushes(): boolean { return this.dotOut() && (this.log.length > 0 || this.crest > 0 || this.sat > HUSHES); }
+  /** (from the leaf in his paws till he has been swung up out of a drop twice, never on his own feet; and never over Dot's one line: when that is gone) */
+  words(): string | null { return this.part === 'flies' && this.hushes() && Number.isNaN(this.home) && this.log.filter((e) => e.what === 'open').length < 2 ? HOW : null; }
   /** from the moment he takes the leaf she sits on his head, till the picture goes dark at the last bed: how long (s) */
   dotOut(): boolean { return !this.gray && this.part !== 'walks' && this.part !== 'foot' && !this.done; }
   private sat = 0;

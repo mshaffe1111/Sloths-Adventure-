@@ -305,6 +305,8 @@ export interface StagePiece {
   /** WHAT IS TO BE HEARD while this piece has him (asked every step): so much of the level's tune (0 to 1), and the air round him in place of the world's own (audio/ambience.ts). Both go back when the level ends (ENG-SWIM) */
   /** Dot is out here in the stage, in this piece's own picture: no second one by him (GuideView.dotOut) */
   dotOut?(): boolean;
+  /** the plain words over the stage while its own way of moving is new to him (PieceWords.tsx), or null; nobody's voice. Asked every step (ENG-SWIM) */
+  words?(): string | null;
   /** nobody says a word now: every card goes, up or waiting (GuideView.hushAll; ENG-SWIM: 8-6, in the air) */
   hushes?(): boolean;
   soundsLike?(): { tune: number; air?: 'wind_only' };
