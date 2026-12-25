@@ -14,8 +14,12 @@ export interface BentTreeRow {
   x: number; floor: number;
   /** a throw from the thumb's full bend lands this far off on its own level (px) */
   far: number;
-  /** the mountain's breath is felt here; 'rough': his sleep is spoilt, and he breathes short, short, LONG (roughAt) */
-  breath?: true | 'rough';
+  /** the mountain's breath is felt here; 'rough': his sleep is spoilt, and he breathes short, short, LONG (roughAt); 'row': one long breath for each of a row
+   *  of trees, and a lesser one after it for who came too late (rowAt) */
+  breath?: true | 'rough' | 'row';
+  /** while he is on this one the mountain HOLDS its breath: nothing stirs anywhere, and a small pull of his own is enough. The one of smoke has laid a table here (smokeTable.ts), its middle this
+   *  far right of the foot */
+  still?: { table: number };
   /** a throw into nothing from here sets him one tree back (never two, never on Easy, and no more once he has missed three times on it); a tree with a flag at its foot is never left so */
   risk?: true; flag?: true;
   /** the floor he stands on by it (x0..x1): thrown onto that, he hops to the tree by himself */
@@ -59,6 +63,25 @@ export function roughAt(t: number): number {
   u -= ROUGH.long + ROUGH.hold;
   return u > 0 && u < ROUGH.in ? -hump(u / ROUGH.in) : 0;
 }
+/** ... and once somebody has missed three times on a tree, two long ones in a row (the same round, so the change is never felt but at its start) */
+export function kindAt(t: number): number {
+  let u = ((t % ROUGH_ROUND) + ROUGH_ROUND) % ROUGH_ROUND;
+  const hump = (v: number) => Math.sin(Math.PI * v) ** 0.8, IN = ROUGH.in + 2 * ROUGH.short + 2 * ROUGH.gap - ROUGH.long - ROUGH.gap;
+  for (let i = 0; i < 2; i++) { if (u < ROUGH.long) return hump(u / ROUGH.long); u -= ROUGH.long + (i ? ROUGH.hold : ROUGH.gap); if (u < 0) return 0; }
+  return u < IN ? -hump(u / IN) : 0;
+}
+/** A ROW OF TREES, ONE BREATH FOR EACH (s): long; then a lesser one, enough for the plain ledge and never for the leaves; and in. Nobody stands a whole round */
+export const ROW = { long: 1.6, hold: 0.35, less: 0.85, high: 0.7, in: 0.9, rest: 0.3 } as const;
+export const ROW_ROUND = ROW.long + 2 * ROW.hold + ROW.less + ROW.in + ROW.rest;
+export function rowAt(t: number): number {
+  let u = ((t % ROW_ROUND) + ROW_ROUND) % ROW_ROUND;
+  const hump = (v: number) => Math.sin(Math.PI * v) ** 0.8;
+  if (u < ROW.long) return hump(u / ROW.long);
+  u -= ROW.long + ROW.hold; if (u < 0) return 0;
+  if (u < ROW.less) return ROW.high * hump(u / ROW.less);
+  u -= ROW.less + ROW.hold;
+  return u > 0 && u < ROW.in ? -hump(u / ROW.in) : 0;
+}
 /** THE COUGH (s): dark in there; the tickle, a lump that jumps up inside the rock, `hcks` times; the great breath in; and out, over the whole day */
 export const COUGH = { dark: 0.8, tickle: 1.5, hcks: 3, draw: 0.8, flies: 2.8, high: 330 } as const;
 
@@ -71,13 +94,13 @@ export function pullOf(dx: number, dy: number, facing: 1 | -1): Bend | null {
   return { k: Math.min(1, (len - BENT.dead) / (BENT.pull - BENT.dead)), side: Math.abs(dx) < 6 ? (-facing as -1 | 1) : dx < 0 ? -1 : 1 };
 }
 /** an old tree: the thumb's full bend is this much of another's; the breath, if he held it as that began, adds this much; held: bent at least so far (of a full pull). Bent `tired` times for nothing its wood
- *  is tired, and the breath has hold of it whenever he pulls: a thumb that never holds still gets on, too */
+ *  is tired for good: it gives to a thumb as any other, and the breath has hold of it whenever he pulls. A thumb that never holds still gets on, too */
 export const OLD = { gives: 0.8, adds: 0.65, held: 0.45, tired: 5 } as const;
 /** a tree's leaves take him out of the air when he comes this near their middle, which is this far over the tip (px, from his middle, `mid` over his feet) */
 export const CROWN = { r: 60, over: 14, mid: 36, /** an old tree's is wider */ old: 20 } as const;
 /** a pull and the breath together: one bend. An old tree: `took`, the breath had hold of it as it began */
-export function withBreath(p: Bend, breath: number, old = false, took = false): Bend {
-  const s = old ? p.side * p.k * OLD.gives - (took ? OLD.adds * breath : 0) : p.side * p.k - BREATH.adds * breath;
+export function withBreath(p: Bend, breath: number, old = false, took = false, tired = false): Bend {
+  const s = old ? p.side * p.k * (tired ? 1 : OLD.gives) - (took ? OLD.adds * breath : 0) : p.side * p.k - BREATH.adds * breath;
   return { k: Math.abs(s), side: s < 0 ? -1 : 1 };
 }
 /** the tip, bent (from the foot) */

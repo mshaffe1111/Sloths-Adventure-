@@ -39,15 +39,23 @@ function roughTrees(x: number, floor: number): BentTreeRow[] {
   e.goal = { x0: e.x + g.dx - 96, x1: e.x + g.dx + 90, floor: e.floor - g.up };
   return rows;
 }
+/** three old trees in a row, one breath for each; and the still one */
+function rowTrees(x: number, floor: number, only: boolean): BentTreeRow[] {
+  const rows: BentTreeRow[] = [], at = (dx: number, up: number, more: Partial<BentTreeRow>, back: number = LEDGE.back, front: number = LEDGE.front) => { const b = rows[rows.length - 1], q = b ? { x: b.x + dx, floor: b.floor - up } : { x, floor }; rows.push({ ...q, far: LEVEL.far, breath: 'row', ledge: { x0: q.x - back, x1: q.x + front }, ...more }); };
+  if (!only) { at(0, 0, { old: true, flag: true, risk: true }); at(330, 455, { old: true, risk: true }, 100); at(330, 455, { old: true, risk: true }, 100); }
+  at(330, 455, { still: { table: 215 }, flag: true }, 100, 445);
+  const e = rows[rows.length - 1]; e.goal = { x0: e.x + 165 - 80, x1: e.x + 165 + 80, floor: e.floor - 260 };
+  return rows;
+}
 function coughRows(): BentTreeRow[] {
   const x = 2600, floor = 3000, m = { x: x + LEVEL.mouth.dx, y: floor - LEVEL.mouth.up }, c = { x: m.x + 66, y: m.y - 820 }, up = roughTrees(m.x - 800, c.y + 330);
   up[0].day = true;
   return [{ x, floor, far: LEVEL.far, breath: true, ledge: { x0: x - 300, x1: x + LEDGE.front }, mouth: { ...m, cough: c } }, ...up];
 }
 export function bentToyLayout(_s: Setting, way: string = 'level'): DirectLayout {
-  if (way === 'cough' || way === 'rough') {
-    const rows = way === 'cough' ? coughRows() : roughTrees(1500, 2600), e = rows[rows.length - 1], first = rows[0], width = way === 'cough' ? first.mouth!.x + 700 : 2700, stone = (q: { x0: number; x1: number }, y: number) => ({ ...q, y, thin: 44, style: 'moss_stone' as const });
-    first.ledge = { x0: first.x - 300, x1: first.x + LEDGE.front };
+  if (way === 'cough' || way === 'rough' || way === 'row' || way === 'still') {
+    const rows = way === 'cough' ? coughRows() : way === 'rough' ? roughTrees(1500, 2600) : rowTrees(1000, 2900, way === 'still'), e = rows[rows.length - 1], first = rows[0], width = way === 'cough' ? first.mouth!.x + 700 : 3000, stone = (q: { x0: number; x1: number }, y: number) => ({ ...q, y, thin: 44, style: 'moss_stone' as const });
+    first.ledge = { x0: first.x - 300, x1: first.still ? first.ledge!.x1 : first.x + LEDGE.front };
     return {
       width, height: first.floor + 700, spawn: { x: first.x - 230, floor: first.floor }, exit: { x: width - 60, floor: first.floor }, gray: true, endsSelf: true,
       beats: [{ name: 'the cough', x0: 0, x1: width, floors: [...rows.map((q) => stone(q.ledge!, q.floor)), stone(e.goal!, e.goal!.floor), stone({ x0: width - 160, x1: width }, first.floor)], bentTrees: rows }],
