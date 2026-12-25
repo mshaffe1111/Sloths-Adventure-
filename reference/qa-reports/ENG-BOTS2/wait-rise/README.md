@@ -2,7 +2,7 @@
 
 ENG-BOTS2, 12-25, 1:21 PM ET. Asked by the lead at 12:39 PM. Everything here is CHECKED (I ran it), on DIRECT-59's code
 5006833d8c9b3fa4d22b0a571a2d2141f4c765bf (it carries the held thumb), 2-2, the child bot on Normal, seeds 1 to 40, unless it says otherwise.
-Nothing is changed, lowered, swapped or retired: the patch in this folder is a proposal.
+The patch in this folder is not joined yet.
 
 ## The answer
 
@@ -87,10 +87,8 @@ with breath off on both sides: **in how many runs does he leave the bank at a pa
 It asks for at least 4 more runs without the skill than with it. It takes about 54 s. I first tried "crosses with it, fails without it",
 the way the other toys are proved: over the test's 16 runs that rests on one live case, the same trap as the seven seeds, so I dropped it.
 
-**For the lead to decide:**
-- **A (I recommend this):** this proof takes the place of the seven-seed test. The bot stays as he is, so no recorded run moves.
-- **B:** retire waitRise. It is a backup for breath today. It also moves 12 of the 40 child runs on 2-2, for no gain I can show.
-- Keeping the seven-seed test means picking seeds again each time code moves.
+**The lead's ruling, 12-25: this proof takes the place of the seven-seed test, and the bot stays as he is.** The patch now takes the old
+test out and says in the test's head why. With it, all 27 tests of padRide.test.ts pass on 5006833d8c (3 min 13 s). It joins with the held thumb.
 
 ## Not looked into
 

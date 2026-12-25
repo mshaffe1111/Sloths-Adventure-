@@ -1,5 +1,5 @@
 diff --git a/tools/inspect/padRide.test.ts b/tools/inspect/padRide.test.ts
-index fb8541b34c..6c8e981e4f 100644
+index fb8541b34c..57b817dfda 100644
 --- a/tools/inspect/padRide.test.ts
 +++ b/tools/inspect/padRide.test.ts
 @@ -18,7 +18,7 @@ import test from 'node:test';
@@ -11,15 +11,57 @@ index fb8541b34c..6c8e981e4f 100644
  import type { Setting, Tier } from './tierBots.ts';
  
  const RUNS: Array<[Tier, Setting]> = [['middle', 'normal'], ['middle', 'easy'], ['child', 'normal'], ['child', 'easy']];
-@@ -65,6 +65,30 @@ for (const row of Object.keys(TOY_PADS) as ToyPad[]) {
+@@ -41,7 +41,7 @@ for (const row of Object.keys(TOY_PADS) as ToyPad[]) {
+       assert.ok(crossed(r, row), `${tier} ${setting}: ${told(r, row)}`);
+     });
+   }
+-  // (the rise plant lives on 2-2 below: R-165.432, ENG-PLANT-CI session 12)
++  // (the rise plant is its own, below: by what the skill does)
+   if (row !== 'rise') test(`planted: with ${SKILL_OF[row]} off, the ${row} pond takes a bot the skill carries across`, () => {
+     // (BUILD-22: over PLANT_VARIANTS runs a tier, the skill-off run fails where the SAME run with the skill on crossed; one run a tier
+     // was luck: once the floor-read fault was fixed (padRead), the breath plant went green on variant 1 by arrival timing alone)
+@@ -65,40 +65,33 @@ for (const row of Object.keys(TOY_PADS) as ToyPad[]) {
    });
  }
  
-+// (WAIT-FOR-THE-RISE proved by what it does, not by lives lost later: with CROSS-ON-THE-BREATH off on both sides, does he leave the bank at a
-+//  pad that is under? Breath asks for the pad up AND time left to cross, so with it on waitRise never holds him alone at a floor that stays
-+//  (2-2 child Normal, seeds 1-40: 297 hops, no frame), and pad to pad it stands him on his own sinking pad (240 of 240 in the water within
-+//  1 s). Measured on 5006833d8c, 40 runs: 1 run with the skill leaves at a pad under, 22 without; over these 16: 0 and 7.
-+//  reference/qa-reports/ENG-BOTS2/wait-rise/README.md)
+-// (ENG-PLANT-CI session 12, R-165.432 re-plant at the SAME bar, the lead's ruling (A): from CI-14 bfbe09494 on (bisected: green through
+-//  CI-13) the rise fixture's plant has no live case: on CI-15 0ec009b4d, middle / child / expert, both settings, variants 1-40, waitRise
+-//  on and off, 200 runs, none crossed on and failed off (CI-14 reads the latch afresh at the stone, the fresh read waits for the rise).
+-//  The search on the stages that lay beat pads (2-2 and 2-5, World 2's only ones: ci-tools/s12-padstages), seeds 1-40, castRun as here,
+-//  waitRise on and off (reference/qa-reports/ENG-PLANT/data/ci/s12/rise/; stopped once 2-2 gave live cases: 2-2 kid, adult and child both
+-//  settings, 239 rows; 2-5 child N 1-39, kid N 1-25, nothing moved): on 2-2 the child on Normal, seeds 6, 22 and 24, crosses clean with
+-//  the skill and is rescued without it (and N 4, 10, 12, 19, 28, 32, 38 lose 5+ more lives); the extra lives are at the pads (seed 24:
+-//  beat pads #86 / #87 at x 21,7xx, weight pads #114 - #116 at x 28,6xx - 29,1xx), the skill's own work)
+-// (ENG-THUMB, R-165.465, the lead's ruling 3: the bar by LIVES. The kid-bot root fix made the child better at the pads with the skill off:
+-//  from C6 39ee096b7 at the latest (the CI line was not run on C1-C5; green on c73cb9766) the RESCUE plant above has no live case: 2-2
+-//  child Normal 6, 22 and 24 cross clean without the skill, and on C11 48af07540 all 40 seeds do (2-2 child N 1-40, waitRise on and off,
+-//  castRun as here: reference/qa-reports/ENG-THUMB/d/rise-c11-2-2-childnormal.txt). The skill still saves lives, the work it is planted
+-//  for: seeds 1, 4, 6, 7, 20, 26 and 39 lose more without it (3 -> 6, 3 -> 4, 2 -> 7, 4 -> 7, 1 -> 7, 3 -> 4, 0 -> 3: 22 lives over the
+-//  seven; the same seven on C8). Four seeds lose fewer without it (9: 2 -> 1, 15: 1 -> 0, 21: 5 -> 2, 25: 3 -> 1): 15 lives net over 40)
+-// (ENG-LIP, the lead's ruling C 12-12: re-planted at the SAME bar because the ENGINE moved it. The lip hoist no longer puts him back on a
+-//  floor he walks off (engine.ts lipL/lipR): seeds 7 and 26 part from the base at a walk-off long before the pads (7: t 83.1, x 8,605;
+-//  26: t 41.1, x 3,635, off block 10's end over a 113 px gap) and now run the same with the skill on and off. The search on fee74e33e
+-//  (2-2 child on Normal, seeds 1-40, waitRise on and off, castRun as here: reference/qa-reports/ENG-LIP/logs/plant-waitrise-head.txt):
+-//  more lives without it on 1 (+3), 4 (+1), 6 (+5), 15 (+4), 19 (+2), 20 (+6), 39 (+3); fewer on 21 (-8) and 25 (-2); net +14 over 40.
+-//  Seeds 7 and 26 are replaced by 15 and 19)
+-const RISE_LIVES: Array<[string, 'normal' | 'easy', number]> = [1, 4, 6, 15, 19, 20, 39].map((seed) => ['child', 'normal', seed]);
+-
+-test('planted: with waitRise off, 2-2 costs the child on Normal more lives on the seeds the skill carries (1, 4, 6, 15, 19, 20, 39: more lives lost without it on each)', async () => {
+-  const { castRun } = await import('./castBots.ts');
+-  const said = (r: { bot: string; setting: string; seed: number; end: string; rescues: number; lives: number }) => `${r.bot} ${r.setting} seed ${r.seed}: ${r.end}, rescues ${r.rescues}, lives ${r.lives}`;
+-  const withIt = RISE_LIVES.map(([bot, setting, seed]) => castRun(bot, setting, '2-2', seed));
+-  PAD_SKILL.waitRise = false;
++// WAIT-FOR-THE-RISE, proved by what it does (the lead's ruling A, 12-25; it takes the place of the plant on 2-2's seven seeds).
++// WHY THE OLD ONE WENT: it asked that 2-2's child on Normal lose more lives without the skill on seeds 1, 4, 6, 15, 19, 20 and 39. Those
++//  lives were luck later in the run, not the skill, and the seeds were picked anew each time code moved them (R-165.432, .465, ENG-LIP).
++//  Measured on 5006833d8c (reference/qa-reports/ENG-BOTS2/wait-rise/README.md):
++//  - at a floor that stays, CROSS-ON-THE-BREATH asks for the pad up AND time left to cross: 297 hops over 40 seeds, not one frame where
++//    waitRise held him and breath did not. Lives over 40 seeds: both on 106, waitRise off 120, breath off 254, both off 297.
++//  - it acts alone only from one beat pad to the next, 15 hops on 12 seeds, and the whole pond is on one clock: his own pad sinks while he
++//    waits, in the water within 1 s in 240 of 240 plays (going instead: 226 of 240 within 6 s).
++//  - those 12 seeds, 20 plays each way: 2.9 lives with the skill, 3.3 without, within chance (p 0.13); seed 6's 1 / 12 is 2.9 / 4.5.
++// THE PROOF: on the rise toy, with breath off on both sides, does he leave the bank at a pad that is under? 40 runs: 1 with the skill, 22
++//  without; over these 16: 0 and 7, the same before the held thumb (281897eadd) and with it; the skill broken on purpose: 7 and 7, red.
 +test('planted: with waitRise off (breath off with and without it), the rise pond has bots leave the bank at a pad that is under', () => {
 +  const seed = fixtureSeed('rise');
 +  const under = () => {
@@ -28,20 +70,21 @@ index fb8541b34c..6c8e981e4f 100644
 +    return at;
 +  };
 +  PAD_SKILL.breath = false;
-+  try {
+   try {
+-    RISE_LIVES.forEach(([bot, setting, seed], i) => {
+-      const r = castRun(bot, setting, '2-2', seed);
+-      assert.ok(r.lives > withIt[i].lives, `waitRise off, no more lives lost: on ${said(withIt[i])}; off ${said(r)}`);
+-    });
 +    const on = under();
 +    PAD_SKILL.waitRise = false;
 +    const off = under();
 +    assert.ok(off.length >= on.length + 4, `runs that left the bank at a pad under: with waitRise ${on.length} (${on.join(', ')}), without ${off.length} (${off.join(', ')})`);
-+  } finally {
-+    PAD_SKILL.waitRise = true;
+   } finally {
+     PAD_SKILL.waitRise = true;
 +    PAD_SKILL.breath = true;
-+  }
-+});
-+
- // (ENG-PLANT-CI session 12, R-165.432 re-plant at the SAME bar, the lead's ruling (A): from CI-14 bfbe09494 on (bisected: green through
- //  CI-13) the rise fixture's plant has no live case: on CI-15 0ec009b4d, middle / child / expert, both settings, variants 1-40, waitRise
- //  on and off, 200 runs, none crossed on and failed off (CI-14 reads the latch afresh at the stone, the fresh read waits for the rise).
+   }
+ });
+ 
 diff --git a/tools/inspect/padToys.ts b/tools/inspect/padToys.ts
 index 7ff012940f..f4c7463dc1 100644
 --- a/tools/inspect/padToys.ts
