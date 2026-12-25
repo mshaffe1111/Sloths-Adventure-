@@ -10517,7 +10517,7 @@ export class GameEngine {
       return;
     }
     if (this.slideRun?.sliding) {
-      this.slideRun.draw(ctx, this.viewCssW, this.viewCssH, dpr);
+      this.slideRun.draw(ctx, this.viewCssW, this.viewCssH, dpr, this.isPaused);
       ctx.restore();
       return;
     }
