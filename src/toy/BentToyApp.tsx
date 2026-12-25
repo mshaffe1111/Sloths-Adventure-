@@ -8,6 +8,7 @@ const TOY: Toy = {
   ways: [['level', 'Up the mountain'], ['first', 'One tree, two ledges']],
   lay: (way, setting) => bentToyLayout(setting, way),
   line: 'Pull back... and let go!',
-  gone: (pieces) => !!(pieces.find((q) => q.kind === 'bentTree') as unknown as BentTreePiece | undefined)?.shots.length,
+  gone: () => false,
+  tells: (pieces) => (pieces.find((q) => q.kind === 'bentTree') as unknown as BentTreePiece | undefined)?.tells ?? true,
 };
 export default function App() { return <ToyPage toy={TOY} />; }

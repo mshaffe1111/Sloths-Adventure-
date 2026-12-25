@@ -399,6 +399,11 @@ export const SFX: Record<string, Fx> = {
     noise(core, { t: t + 1.1, type: 'bandpass', f0: 1250 * f, f1: 560 * f, q: 1.1, peak: 0.24, attack: 0.18, dec: 0.75, dst: d, pink: true });
     if (two) tone(core, { t: t + 1.2, f0: 1480, f1: 1050, sweep: 0.6, attack: 0.12, dec: 0.5, peak: 0.05, dst: d });
   },
+  /** [ENG-STEPFOOT] the wind leans on a tree: its wood gives, a slow creak that climbs (pieces/bentTreePiece.ts) */
+  treeCreak(core) {
+    const t = core.ctx.currentTime, d = out(core, 0.4);
+    throat(core, d, { t, len: 0.55, f0: 118, f1: 190, mouth: [[640, 9, 0.9], [1320, 10, 0.6], [2300, 8, 0.2]], peak: 0.3, attack: 0.08, rattle: 26 });
+  },
   /** [ENG-STEPFOOT] a whole mountain asleep, one half of a breath, `arg` 0 out, 1 in (pieces/bentTreePiece.ts, whose clock it is): deep and slow. In, a rattle that climbs; out, a long breath that
    *  falls with a flutter in it. Each is loudest at its middle, as the wind it makes is. Its weight is over 400 Hz too, where a phone has a voice */
   mountainSnore(core, _k, arg = 0) {

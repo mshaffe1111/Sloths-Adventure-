@@ -2,7 +2,7 @@
  * bentTree — A TREE HE BENDS AND IS THROWN BY (ENG-STEPFOOT): a thumb pulls anywhere on the glass and the tree's tip, he on it, goes with the pull; it lifts, the
  * tree whips up straight and he flies the other way. Its one rule: TWICE AS FAR BENT IS TWICE AS FAR THROWN, always from the same place (the tip as the tree stands
  * straight) and at the tree's own slope, so all there is to say about a throw is how far it was bent, and to which side. No line of flight is drawn, ever.
- * THE BREATH (a stage may have one) bends the trees too, and only the trees: out pushes them left, in draws them right. It adds to his pull, so the wind that blows
+ * THE BREATH (a stage may have one) bends the trees too, and only the trees: out pushes them left, in draws them right, whether he pulls or not. It adds to his pull, so the wind that blows
  * against him throws him further than his thumb can; his flight it leaves alone, or a throw would have a second reason that nobody sees.
  * Pure numbers; pieces/bentTreePiece.ts runs it.
  */
@@ -20,8 +20,10 @@ export interface BentTreeRow {
   ledge?: { x0: number; x1: number };
   /** he sees the whole day from here, far below (bentDayLook.ts): the picture opens on it once, as he comes, till he pulls */
   day?: true;
-  /** thrown onto here (world x), the level is done (a stage that ends by itself); `mouth`: it draws him in there first */
-  goal?: { x0: number; x1: number; floor: number; mouth?: number };
+  /** thrown onto here (world x), the level is done (a stage that ends by itself) */
+  goal?: { x0: number; x1: number; floor: number };
+  /** the mouth the breath goes through, close by (its middle): let go of this tree as it draws IN and it takes him, and the level is done; while it blows, or holds still, it spits him back */
+  mouth?: { x: number; y: number };
 }
 export const BENT = {
   /** its height, tip to foot */ tall: 170,
@@ -31,8 +33,8 @@ export const BENT = {
   /** from let go to thrown (s) */ whip: 0.1,
   /** a finger down and up this soon that went nowhere is a tap (ms): nobody is thrown by it */ tap: 280,
 } as const;
-/** the breath (s): out, a still moment, in, a still moment; `adds`: at its height it bends a tree he holds by this much of his thumb's full bend, and one he does not by `sway` */
-export const BREATH = { out: 1.6, hold: 0.5, in: 1.6, adds: 0.45, sway: 0.24 } as const;
+/** the breath (s): out, a still moment, in, a still moment; `adds`: at its height it bends every tree by this much of his thumb's full bend, all by itself */
+export const BREATH = { out: 1.6, hold: 0.5, in: 1.6, adds: 0.45 } as const;
 export const BREATH_ROUND = BREATH.out + BREATH.in + 2 * BREATH.hold;
 /** the breath at t: 1 blowing out (to the left) at its height, -1 drawing in, 0 still */
 export function breathAt(t: number): number {
@@ -50,6 +52,8 @@ export function pullOf(dx: number, dy: number, facing: 1 | -1): Bend | null {
   if (len < BENT.dead) return null;
   return { k: Math.min(1, (len - BENT.dead) / (BENT.pull - BENT.dead)), side: Math.abs(dx) < 6 ? (-facing as -1 | 1) : dx < 0 ? -1 : 1 };
 }
+/** a tree's leaves take him out of the air when he comes this near their middle, which is this far over the tip (px, from his middle, `mid` over his feet) */
+export const CROWN = { r: 60, over: 14, mid: 36 } as const;
 /** a pull and the breath together: one bend */
 export function withBreath(p: Bend, breath: number): Bend {
   const s = p.side * p.k - BREATH.adds * breath;

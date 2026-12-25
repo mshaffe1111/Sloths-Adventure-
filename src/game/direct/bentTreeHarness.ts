@@ -2,7 +2,7 @@
  * THE BENT TREES in gray (ENG-STEPFOOT; bentTree.ts): `?fixture=bent`, and the toy's page (toy/BentToyApp.tsx). In no world's list.
  *   'first'  ten seconds of it: one tree, two ledges, a drop between
  *   'level'  9-7's sketch: up the mountain from tree to tree, each ledge out of any jump's reach. How far; nearly all the way; then the mountain breathes; a ledge no thumb
- *            alone can throw him to; one to the left, by the breath in; and the mouth it breathes through
+ *            alone can throw him to; and the mouth it breathes through, close by: there he lets go WITH it, as it draws in
  */
 import type { DirectLayout, Setting } from './lay.ts';
 import type { BentTreeRow } from '../bentTree.ts';
@@ -12,35 +12,31 @@ const F = 900;
 export const BENT_ROW = { floor: F, tree: 520, far: 580, near: { at: 215, w: 100 }, door: { at: 470, w: 130 } } as const;
 /** each step: where the next tree stands (to the left: minus) and how much higher, and whether the breath is felt from there on */
 export const STEPS = [
-  { dx: 200, up: 260 }, // not all the way
-  { dx: 300, up: 260, breath: true }, // nearly all the way; and up there the mountain breathes
+  { dx: 165, up: 260 }, // not all the way
+  { dx: 260, up: 260, breath: true }, // nearly all the way; and up there the mountain breathes
   { dx: 250, up: 260, breath: true }, // any moment will do, each with its own pull
-  { dx: 310, up: 480, breath: true }, // no thumb alone
-  { dx: -310, up: 480, breath: true }, // the other way: now it is the breath in
+  { dx: 310, up: 450, breath: true, back: 118 }, // no thumb alone
 ] as const;
 /** a tree's ledge: this far out to the side it is pulled to (the leaf that marks his last pull lies on it), this far to the other */
 export const LEDGE = { back: 158, front: 72 } as const;
-export const LEVEL = { far: 380, start: 1500, foot: 2900, last: { dx: 330, up: 480, w: 230 } } as const;
+export const LEVEL = { far: 380, start: 1500, foot: 2900, /** and the mouth, from the last tree: this near, any throw gets there. It has to be let go of WITH the breath, not against it */ mouth: { dx: 285, up: 235 } } as const;
 /** the sketch's trees, the ground up */
 export function bentLevelTrees(): BentTreeRow[] {
   const L = LEVEL, rows: BentTreeRow[] = [{ x: L.start, floor: L.foot, far: L.far, ledge: { x0: L.start - 200, x1: L.start + 80 } }];
-  STEPS.forEach((s, i) => {
-    const b = rows[rows.length - 1], x = b.x + s.dx, on = (STEPS[i + 1] ?? L.last).dx > 0;
-    rows.push({ x, floor: b.floor - s.up, far: L.far, ledge: on ? { x0: x - LEDGE.back, x1: x + LEDGE.front } : { x0: x - LEDGE.front, x1: x + LEDGE.back }, ...('breath' in s ? { breath: true as const } : {}) });
-  });
-  const e = rows[rows.length - 1], x = e.x + L.last.dx;
+  for (const s of STEPS) { const b = rows[rows.length - 1], x = b.x + s.dx; rows.push({ x, floor: b.floor - s.up, far: L.far, ledge: { x0: x - ('back' in s ? s.back : LEDGE.back), x1: x + LEDGE.front }, ...('breath' in s ? { breath: true as const } : {}) }); }
+  const e = rows[rows.length - 1];
   e.day = true;
-  e.goal = { x0: x - L.last.w / 2, x1: x + L.last.w / 2, floor: e.floor - L.last.up, mouth: x + L.last.w / 2 + 40 };
+  e.mouth = { x: e.x + L.mouth.dx, y: e.floor - L.mouth.up };
   return rows;
 }
 export function bentToyLayout(_s: Setting, way: string = 'level'): DirectLayout {
   if (way === 'level') {
-    const rows = bentLevelTrees(), g = rows[rows.length - 1].goal!, width = g.x1 + 500, stone = (x0: number, x1: number, y: number) => ({ x0, x1, y, thin: 44, style: 'moss_stone' as const });
+    const rows = bentLevelTrees(), e = rows[rows.length - 1], width = e.mouth!.x + 700, stone = (x0: number, x1: number, y: number) => ({ x0, x1, y, thin: 44, style: 'moss_stone' as const });
     return {
-      width, height: LEVEL.foot + 500, spawn: { x: LEVEL.start - 260, floor: LEVEL.foot }, exit: { x: width - 80, floor: g.floor }, gray: true, endsSelf: true,
+      width, height: LEVEL.foot + 500, spawn: { x: LEVEL.start - 260, floor: LEVEL.foot }, exit: { x: width - 60, floor: e.floor }, gray: true, endsSelf: true,
       beats: [{
         name: 'from tree to tree', x0: 0, x1: width,
-        floors: [{ x0: 0, x1: rows[0].ledge!.x1, y: LEVEL.foot, style: 'moss_stone' }, ...rows.slice(1).map((r) => stone(r.ledge!.x0, r.ledge!.x1, r.floor)), stone(g.x0, width, g.floor)],
+        floors: [{ x0: 0, x1: rows[0].ledge!.x1, y: LEVEL.foot, style: 'moss_stone' }, ...rows.slice(1).map((r) => stone(r.ledge!.x0, r.ledge!.x1, r.floor)), stone(width - 160, width, e.floor)],
         bentTrees: rows,
       }],
     };

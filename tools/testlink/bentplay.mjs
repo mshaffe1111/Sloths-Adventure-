@@ -33,12 +33,12 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].map(async ([n,
   const ctx = await b.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: thumb === 'look' ? 2 : 1, isMobile: true, hasTouch: true }), page = await ctx.newPage(), errors = [];
   page.on('pageerror', (e) => errors.push(e.message.slice(0, 200)));
   const c = await ctx.newCDPSession(page), send = (type, pts) => c.send('Input.dispatchTouchEvent', { type, touchPoints: pts });
-  const st = () => page.evaluate(() => { const e = window.__toy.engine(), q = e.pieces.find((z) => z.kind === 'bentTree'), r = q.at, i = q.rows.indexOf(r), m = !r ? null : q.rows[i + 1] ?? (r.goal && { x: (r.goal.x0 + r.goal.x1) / 2, floor: r.goal.floor }); return { t: e.gameTime, x: Math.round(e.player.x), y: Math.round(e.player.y), state: q.state, tree: i, breath: r?.breath ? q.breath({ t: e.gameTime }, r) : 0, dx: m ? m.x - r.x : 0, up: m ? r.floor - m.floor : 0, k: q.bend.k, shots: q.shots, misses: q.misses, smoke: !!q.smoke, zoom: e.zoom, sees: m ? (m.x - e.camera.x) * e.zoom > 0 && (m.x - e.camera.x) * e.zoom < innerWidth && (m.floor - e.camera.y) * e.zoom > 40 && (r.floor - e.camera.y) * e.zoom < innerHeight : true, whole: (e.player.y - 84 - e.camera.y) * e.zoom > 0 && (e.player.y - e.camera.y) * e.zoom < innerHeight && (e.player.x - 30 - e.camera.x) * e.zoom > 0 && (e.player.x + 30 - e.camera.x) * e.zoom < innerWidth, done: !!document.querySelector('.ft-again') }; });
+  const st = () => page.evaluate(() => { const e = window.__toy.engine(), q = e.pieces.find((z) => z.kind === 'bentTree'), r = q.at, i = q.rows.indexOf(r), m = !r ? null : q.rows[i + 1] ?? (r.mouth ? { x: r.mouth.x, floor: r.mouth.y } : r.goal && { x: (r.goal.x0 + r.goal.x1) / 2, floor: r.goal.floor }); return { mouth: !!r?.mouth, tells: !!document.querySelector('.ft-line'), t: e.gameTime, x: Math.round(e.player.x), y: Math.round(e.player.y), state: q.state, tree: i, breath: r?.breath ? q.breath({ t: e.gameTime }, r) : 0, dx: m ? m.x - r.x : 0, up: m ? r.floor - m.floor : 0, k: q.bend.k, shots: q.shots, misses: q.misses, smoke: !!q.smoke, zoom: e.zoom, sees: m ? (m.x - e.camera.x) * e.zoom > 0 && (m.x - e.camera.x) * e.zoom < innerWidth && (m.floor - e.camera.y) * e.zoom > 40 && (r.floor - e.camera.y) * e.zoom < innerHeight : true, whole: (e.player.y - 84 - e.camera.y) * e.zoom > 0 && (e.player.y - e.camera.y) * e.zoom < innerHeight && (e.player.x - 30 - e.camera.x) * e.zoom > 0 && (e.player.x + 30 - e.camera.x) * e.zoom < innerWidth, done: !!document.querySelector('.ft-again') }; });
   let cut = 0, looks = 0;
   const until = async (f, s, what) => { for (const end = Date.now() + s * 1000; Date.now() < end; await page.waitForTimeout(12)) { const q = await st(); if (q.state === 'on' || q.state === 'flies') { looks++; if (!q.whole) cut++; } if (f(q)) return q; } throw new Error(`${what}: ${JSON.stringify(await st())}`); };
   const shot = (k) => page.screenshot({ path: path.join(out, `${n}-${thumb}-${k}.jpg`), type: 'jpeg', quality: 84 });
   const know = {}, zooms = [], says = [];
-  let unseen = 0, smoked = 0;
+  let unseen = 0, smoked = 0, fine = 0;
   try {
     await page.goto(url); await page.waitForFunction(() => window.__toy?.engine?.()?.pieces?.length, null, { timeout: 60000 });
     if (easy) { await page.locator('.ft-chip').tap(); await page.getByRole('button', { name: 'Normal', exact: true }).tap(); await page.waitForTimeout(500); }
@@ -59,14 +59,16 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].map(async ([n,
       }
       // (what it knows of this tree: too short under lo, too long over hi)
       const w = (know[q.tree] ??= { lo: 0.1, hi: 1.5, want: 0.55 + 0.25 * Math.min(1, q.up / 400), n: 0 }), wild = thumb === 'wild', side = Math.sign(-q.dx);
-      const waits = !wild && !!Math.abs(q.dx) && (thumb !== 'child' || q.misses >= 2) && w.want > 1;
+      // (at the mouth out of habit as at the tree before: with the breath out; spat back, it tries the other half)
+      const habit = q.mouth && !wild, waits = !wild && (habit || ((thumb !== 'child' || q.misses >= 2) && w.want > 1));
+      if (habit) w.want = 1;
       const hand = wild ? 0.2 + roll() * 1.1 : Math.min(1, w.want) * (thumb === 'child' ? 1 + off() * 0.15 : 1 + off() * 0.05), len = 20 + hand * 130, slope = wild ? roll() * 1.3 : 0.5 + off() * (thumb === 'child' ? 0.4 : 0.15);
       const from = { x: W * (side < 0 ? 0.72 : 0.28), y: H * 0.42, id: 1 }, to = (u) => ({ ...from, x: from.x + side * (wild && roll() < 0.12 ? -1 : 1) * Math.cos(slope) * len * u, y: from.y + Math.sin(slope) * len * u });
       const steps = wild ? 4 : 9;
       await send('touchStart', [from]);
       for (let k = 1; k <= steps; k++) { await send('touchMove', [to(k / steps)]); await page.waitForTimeout(wild ? 12 : 24); }
       if (!wild) await page.waitForTimeout(150);
-      if (waits) { const need = Math.min(0.92, Math.max(0.35, (w.want - 1) / 0.45)); await until((z) => -side * z.breath >= need, 7, 'the breath'); await page.waitForTimeout(thumb === 'child' ? 120 + roll() * 300 : 350); }
+      if (waits) { const need = habit ? 0.5 : Math.min(0.92, Math.max(0.35, (w.want - 1) / 0.45)), dir = habit && w.n > 0 ? -1 : 1; await until((z) => -side * dir * z.breath >= need, 7, 'the breath'); await page.waitForTimeout(thumb === 'child' ? 120 + roll() * 300 : 350); }
       const { base, footX } = await page.evaluate(() => { const r = window.__toy.engine().pieces.find((q) => q.kind === 'bentTree').at; return { base: r.floor, footX: r.x }; });
       const z = await st(); zooms.push(z.zoom); if (!z.sees) unseen++; if (q.misses >= 3) smoked++;
       if (thumb === 'look') await shot(`${String(++i).padStart(2, '0')}a-tree${q.tree + 1}-pulled`);
@@ -77,13 +79,13 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].map(async ([n,
       let over = null, was = null;
       const d = await until((y) => { if (y.state === 'flies') { const h = -(y.y - base), x = (y.x - footX) * Math.sign(q.dx); if (was && was.h >= q.up && h < q.up) over = x; was = { h }; } return y.shots.length > n0; }, 8, 'down'), s = d.shots[n0];
       if (thumb === 'look') await shot(`${String(i).padStart(2, '0')}c-down`);
-      const made = !s.fell && Math.abs(s.y + q.up) < 8; w.n++;
-      says.push(`${q.tree + 1}:${s.k.toFixed(2)}${made ? '+' : s.fell ? '-' : '='}`);
+      const made = !s.fell && (!!s.caught || Math.abs(s.y + q.up) < 8); if (s.caught) fine++; w.n++;
+      says.push(`${q.tree + 1}:${s.k.toFixed(2)}${s.caught ? '*' : made ? '+' : s.fell ? '-' : '='}`);
       if (!made && !wild) { const far = over !== null && over > Math.abs(q.dx); if (far) w.hi = Math.min(w.hi, s.k); else w.lo = Math.max(w.lo, s.k); if (w.hi - w.lo < 0.06) { w.lo = Math.max(0.1, w.lo - 0.2); w.hi = Math.min(1.5, w.hi + 0.2); } w.want = Math.min(1.36, far ? (w.lo + w.hi) / 2 : Math.max((w.lo + Math.min(w.hi, w.lo + 0.45)) / 2, w.lo + 0.1)); }
       await page.waitForTimeout(wild ? 60 : 250);
     }
     const q = await st(); await shot('99-done');
-    console.log(`${n} ${thumb}${easy ? ' easy' : ''}: DONE in ${(q.t - q0.t).toFixed(0)} s, ${q.shots.length} throws, misses by tree ${Object.keys(know).map((k) => know[k].n - 1).join(' ')}; he is ${(84 * Math.min(...zooms)).toFixed(0)} px on the glass at the least; ledge or tree out of the picture as he lets go: ${unseen}; throws after three misses: ${smoked}; he was not whole in the picture ${cut} of ${looks} looks`);
+    console.log(`${n} ${thumb}${easy ? ' easy' : ''}: DONE in ${(q.t - q0.t).toFixed(0)} s, ${q.shots.length} throws (${fine} into the leaves), misses by tree ${Object.keys(know).map((k) => know[k].n - 1).join(' ')}; he is ${(84 * Math.min(...zooms)).toFixed(0)} px on the glass at the least; ledge or tree out of the picture as he lets go: ${unseen}; throws after three misses: ${smoked}; he was not whole in the picture ${cut} of ${looks} looks`);
     console.log(`   ${says.join(' ')}`);
   } catch (e) { bad++; console.log(`${n} ${thumb} FAIL ${e.message}\n   ${says.join(' ')}`); await shot('fail'); }
   if (errors.length) { bad++; console.log(`${n} errors: ${errors.join(' | ')}`); }
