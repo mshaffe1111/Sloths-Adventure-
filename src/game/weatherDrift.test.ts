@@ -67,13 +67,13 @@ test('the petals are drawn by renderDrift and left out of the overlay when the g
 });
 
 test("on a stage the frame's foot clumps are never drawn, either way up: every one is code-drawn and the screen's bottom edge is soil (BUILD-24c)", async () => {
-  // (the engine's own call: its last argument is `foot`; the scenery's baked layers cannot be drawn headless (no 2D canvas), so this reads
+  // (the engine's own call: the argument after `ownScene` is `foot` (one more may follow it: 8-7's noStrands); the scenery's baked layers cannot be drawn headless (no 2D canvas), so this reads
   // the one line that decides it, as the game runs it. RED if the stage passes foot true, or by orientation, as it did at 622fa1b4)
   const fs = await import('node:fs');
   const src = fs.readFileSync(new URL('./engine.ts', import.meta.url), 'utf8');
   const calls = [...src.matchAll(/renderOverlay\(ctx, world\.id,[^;]*\);/g)].map((m) => m[0]);
   assert.equal(calls.length, 1, `the engine draws the overlay once: ${calls.join(' | ')}`);
-  assert.match(calls[0], /, false\);$/, `the stage asks for no foot clumps: ${calls[0]}`);
+  assert.match(calls[0], /, ownScene, false(, [^;]*)?\);$/, `the stage asks for no foot clumps: ${calls[0]}`);
   // (and every world's foot clump is one of the code-drawn kinds: a PAINTED clump would be a new kind, and may come back sideways)
   const { ENV } = await import('./envKit.ts');
   for (const [w, kit] of Object.entries(ENV)) if (kit?.front) assert.ok(['reed', 'fern', 'rock'].includes(kit.front), `world ${w}: foot clump '${kit.front}'`);
