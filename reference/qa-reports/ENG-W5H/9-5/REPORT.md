@@ -38,6 +38,8 @@ They put walls in order. They know nothing of fun, or of what a child understand
 - **Wall 2 is settled by its first hop.** After it the rest follows by itself. A child's hand that does not plan went round it for 24 s. It is short, and it teaches looking; the boulder's walls ask at every hop.
 - **Wall 5 may be won by luck.** A hand that never thinks of leading it there gets through too, in about a minute. So whether the turn is FOUND only a child can show.
 - **Jumping on it** is told by nothing but need. In wall 3 it can be tried for nothing; in wall 4 it must be found. Some will take the boulder for death and lose three or four hearts first.
+- **The help after three misses gives wall 4's lesson away** (SCOUT-W7, by the tool): with the boulder late, walls 4 and 5 can be done without the jump (18 and 15 beats). Then wall 6 is the first place that needs it. Another help may be better: a longer cold, or a slower beat.
+- **The lean** says where it will hop, for 0.5 s before each leap. Whether that is long enough for a child nobody knows (BOULDER.lean).
 - Sideways he is small (the wall needs the height).
 - A flick level to the side, with a step over and one under, does nothing but tick.
 
