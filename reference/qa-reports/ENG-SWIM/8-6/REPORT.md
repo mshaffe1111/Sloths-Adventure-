@@ -1,9 +1,24 @@
 # 8-6 "Glide by Moonlight", the whole toy (ENG-SWIM, 12-24, 5:36 PM ET)
 
-Fourth hash, 6:28 PM: code `6bbd57d0dead59c35263682d49232e9b0853835e` on t-eng-swim. Page: `python3 tools/testlink/build.py --toy w86`. It opens on the PLAIN GRAY SKETCH (no paint, no bar, no hearts); the switch has six empty waves, landing alone, on and on, and the whole flight on the painted wood for the workshop.
-Pictures: `dips-sideways.webp` (the two dips with sleepers, the phone turned), `sketch-upright.webp`, `sketch-sideways.webp`, `whole-upright.webp` (painted, the big shadow still a butterfly in it), `parachute.jpg`. Numbers: `hands.txt`.
+Fifth hash, 7:09 PM: code `5f784d70bb15b1250dae8b5cfb37df74323e9b4f` on t-eng-swim. Page: `python3 tools/testlink/build.py --toy w86`. It opens on the PLAIN GRAY SKETCH (no paint, no bar, no hearts); the switch has six empty waves, landing alone, on and on, and the whole flight on the painted wood for the workshop.
+Pictures: `last-bed.webp` (from the last crest to the end, both ways up), `dips-sideways.webp` (the two dips with sleepers, the phone turned), `sketch-upright.webp`, `sketch-sideways.webp`, `whole-upright.webp` (painted, the big shadow still a butterfly in it), `parachute.jpg`. Numbers: `hands.txt`.
 
-## New since 7054257b4: never blind, the phone turned
+## New since 4c7d941ff: the last bed (the lead's four)
+- **The last crest is a place to rest:** however high he comes, the leaf sets him down on it. So he always starts from the same height and sees the bed itself, both ways up, till he is down: at worst 1.8 s before he lets go.
+- **The bat never lies over the bed:** as he comes to that crest she goes up the great trunk, folds and waits, a pale shape, till her edge catches the moon.
+- **The gap is the brightest thing down there,** as wide as it is, a shaft of moonlight over it.
+- **More time from "now" to the ground:** the drop is 470 px (it was 520), but warm air holds him, so it takes about a second.
+- In real time on the page, seeds 1 to 20, 0.3 and 0.5 s, both ways up: **80 landings, no try lost.** That is easier than asked ("at most one"). One number (`SWOOP.warm`) makes it harder.
+- Whole flights sideways in real time: seed 5, 72.4 s and 4 lost (0.3 s), 70.7 s and 4 (0.5 s); seed 2, 51.0 s and none, 53.2 s and none.
+- With the easier end one steady beat crossed the whole level without a miss; waves 1, 2, 6 and 7 were changed till none of 289 does.
+
+## A MISTAKE OF MINE, put right
+**The turned picture is 780 px high, not 900.** The engine draws nothing smaller than half size (`ZOOM_RANGE.min`); I had asked for 900 and measured the section below with it. Its times sideways were too good. Measured again at the real size, at worst of 80 flights and in the middle:
+- the fifth dip's family: in the middle 4.0 s before he lets go; when he comes in very high not before he lets go, but its shadow on the mist 2.8 s before
+- the seventh's: 5.7 s in the middle; its shadow 2.4 s before at worst (that dip is shallow now, 360, it was 500)
+- the bare bottoms of dips 3 to 12: at worst 0.1 to 0.6 s before he is lowest. Nobody sleeps there.
+
+## New since 7054257b4: never blind, the phone turned (its times are the ones put right above)
 W8-PITCH-2 woke the family in the fifth dip seven times running and never saw it. `tools/inspect/swoopSeen.ts` measures it now: every sleeper, bed and dip's bottom, how long it had been whole in the picture, without a break, when he let go and when he was lowest; the worst of 80 flights.
 - **Before, sideways, seen under a second before he was lowest, 14 of 20 things:** who sleeps in dips 5 and 7, the last bed and its sleepers, and the bottoms of dips 3 to 12. Upright on an ordinary phone only the last bed's far sleepers, beyond the picture's right.
 - **The cure:** from a little before each crest the picture goes down over the next dip, he and his leaf high in it; the deep dips are shallower (500 px at most under his crest, they went to 620; the fifth 365), and the last fall is 520, not 600. Who sleeps under the picture throws a shadow on the mist, as the beds do.
