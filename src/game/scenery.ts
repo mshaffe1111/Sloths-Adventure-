@@ -16,7 +16,7 @@ import { FAR_WATER, drawFarLights } from './farWater.ts';
 import { drawPaintedLeaf } from './leafSprites.ts';
 import { drawPetal } from './petalSprites.ts';
 import { renderLifeBack, renderLifeFront } from './life.ts';
-import { setHeroScreen, clearHeroScreen, heroScreen, laneClear } from './heroLane.ts';
+import { setHeroScreen, heroScreen, laneClear } from './heroLane.ts';
 import { glowCopies, pickGlow } from './glow.ts';
 import { drawFx } from './bossFx.ts';
 import { getScratch } from './scratch.ts';
@@ -411,13 +411,11 @@ interface LayerSet {
 }
 /**
  * Baked layer sets, keyed by world, seed and bake scale. Gameplay always bakes at full resolution and keeps one set;
- * menus, cutscenes and the map bake at a fraction of it (a world vista in ~1/10 of the time and memory) and may
+ * cutscenes bake at a fraction of it (a world in ~1/10 of the time and memory) and may
  * keep several, so flipping between worlds is instant.
  */
 const sets = new Map<string, LayerSet>();
 let bakeScale = 1;
-/** a bake this small is a map thumbnail (VistaCanvas bakes them at 0.2) */
-const THUMB_BAKE = 0.25;
 onSceneSeedChange(() => sets.clear());
 // when a world's painted strips finish loading, its drawn stand-in is dropped and the next frame builds the painted set; when they are
 // dropped to save memory (paintedBackdrops.ts keeps only a couple of worlds), the sets holding them go too, so the pictures can be freed
@@ -1565,8 +1563,7 @@ function ensure(world: number): LayerSet {
   warmFloraArt();
   const look = lookFor(world);
   // a world painted as strips needs nothing baked but the foreground frame
-  // (a map thumbnail, baked at THUMB_BAKE or smaller, uses only strips already decoded: it is baked before any could arrive)
-  const painted = paintedFor(world, bakeScale > THUMB_BAKE);
+  const painted = paintedFor(world, true);
   if (painted) {
     const set: LayerSet = {
       world, seed: getSceneSeed(), far: painted.far, hills: null, mid: painted.mid, near: painted.near, sky: painted.sky,
@@ -3328,33 +3325,6 @@ export function renderOverlayWeather(ctx: CanvasRenderingContext2D, world: numbe
   if (drift || !driftsBehind(world)) renderWeather(ctx, lookFor(world), world, camX, vw, vh, time, lite, underVignette);
 }
 
-/**
- * A world's scenery at menu quality: baked at a fraction of gameplay resolution (so a world appears in a few frames,
- * not a few hundred ms) and cached, so flipping between worlds is instant. `front` adds the foreground leaves + weather.
- */
-export const VISTA_SCALE = 0.4;
-export function renderVista(ctx: CanvasRenderingContext2D, world: number, camX: number, vw: number, vh: number, time: number, front = true, scale = VISTA_SCALE) {
-  clearHeroScreen(); // menus have no hero
-  withBakeScale(scale, () => {
-    renderScenery(ctx, world, camX, 0, vw, vh, time, true);
-    if (front) renderOverlay(ctx, world, camX, vw, vh, time, true);
-  });
-}
-
-/** bake a world's vista ahead of time (call from idle callbacks); returns true when it had to bake */
-export function warmVista(world: number, scale = VISTA_SCALE): boolean {
-  return withBakeScale(scale, () => {
-    const had = sets.has(`${world}:${getSceneSeed()}:${bakeScale}`);
-    if (!had) ensure(world);
-    return !had;
-  });
-}
-
-/** forget a baked vista (used after a tiny one-shot bake such as a map thumbnail) */
-export function dropVista(world: number, scale = VISTA_SCALE) {
-  sets.delete(`${world}:${getSceneSeed()}:${scale}`);
-}
-
 // ───────────────────────────── weather ─────────────────────────────
 
 interface Mote { x: number; y: number; s: number; p: number; c: number }
@@ -3432,8 +3402,7 @@ function renderWeather(ctx: CanvasRenderingContext2D, look: Look, world: number,
       if (heavy) {
         // lightning: two quick flashes every ~7s, with the painted bolt (bossFx.ts) forking down from the top
         const ph = time % 7.3;
-        // (a picture that stands still is taken at time 0, the map's small one of World 10: no flash in it, which made it white, and no bolt, whose sheet of 507 KB everybody fetched who opened the map)
-        const f = time <= 0 ? 0 : ph < 0.12 ? 1 : ph > 0.28 && ph < 0.38 ? 0.7 : 0;
+        const f = ph < 0.12 ? 1 : ph > 0.28 && ph < 0.38 ? 0.7 : 0;
         if (f > 0) {
           ctx.fillStyle = `rgba(210,225,255,${0.4 * f})`;
           ctx.fillRect(0, 0, vw, vh);
