@@ -3,7 +3,9 @@ import { registerHooks } from 'node:module';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import { Ambience, AMB_SHOTS } from './ambience.ts';
 import type { AudioCore } from './core.ts';
+import { fakeCtx } from './testCtx.ts';
 import { hitArg, MATERIALS } from './combat.ts';
 import { holdLine, lineAhead, musicTurn } from './line.ts';
 import { playRec, recBank, recFor } from './sfxRec.ts';
@@ -46,4 +48,17 @@ test('the rest: not while a level opens, stopped by one that does and asked for 
   assert.equal(playRec(core, { fx: 'rock' }), false); asked[1].come(); await sleep(20);
   assert.deepEqual(started, [], 'what he did before it was in is not heard now');
   assert.equal(playRec(core, { fx: 'rock' }), true, 'nor did the silent one use up its turn'); assert.equal(started.length, 1); recBank.delete('rock');
+});
+
+test("the forest's calls that fell due before their recordings were in are not saved up: none at the moment they come, the next at its own time", () => {
+  const ctx = fakeCtx() as unknown as Record<string, unknown> & { createGain: () => unknown }, at: number[] = [], [type, shot] = Object.entries(AMB_SHOTS).find(([, s]) => s) as [string, { fx: string; gap: [number, number] }];
+  const make = ctx.createBufferSource as () => { start: (t: number) => void };
+  ctx.createBufferSource = () => { const s = make.call(ctx); s.start = (t: number) => { at.push(t); }; return s; };
+  const amb = new Ambience({ ctx, amb: ctx.createGain(), sfx: {} } as unknown as AudioCore), run = { type, mix: ctx.createGain(), src: {}, nextAt: 2, last: -1 };
+  (amb as unknown as { cur: unknown }).cur = run; const was = recBank.get(shot.fx); recBank.delete(shot.fx);
+  for (let t = 0; t <= 60; t += 0.5) { ctx.currentTime = t; amb.update(t + 0.5); }
+  assert.deepEqual(at, []); recBank.set(shot.fx, [{}, {}] as AudioBuffer[]);
+  for (let t = 60; t <= 60 + shot.gap[1] * 3; t += 0.5) { ctx.currentTime = t; amb.update(t + 0.5); }
+  assert.ok(at.length >= 2 && at.every((t, i) => !i || t - at[i - 1] >= shot.gap[0] - 1e-6), `calls at ${at.map((t) => t.toFixed(1)).join(' ')}, never nearer than ${shot.gap[0]} s`);
+  if (was) recBank.set(shot.fx, was); else recBank.delete(shot.fx);
 });
