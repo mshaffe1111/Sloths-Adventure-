@@ -60,7 +60,7 @@ def burrow():
     for x, l in ((14, 20), (22, 13), (171, 15), (181, 24)): p.put(INK * 1.3, p.line([(x, arch(x) + 2), (x + 2, arch(x) - l * .5), (x - 1, arch(x) - l)], 1.8))
     for x in (5, 188): p.moss([(x + rng.normal(0, 5), 3) for _ in range(12)], 9, 3)
     # an old stump, not a box: a knot, a cut branch, sprigs and shelves of fungus on its sides
-    for x, y, rx, ry in ((58, 132, 13, 17), (143, 146, 8, 10)):
+    for x, y, rx, ry in ((60, 134, 9, 15),):
         for q, c in ((1., (46, 52, 74)), (.72, (92, 101, 128)), (.44, (40, 46, 66))): p.on(c, p.area([(x + rx * q * math.cos(t) + .3 * math.sin(2 * t), y + ry * q * math.sin(t)) for t in np.linspace(0, 6.28, 16, endpoint=False)], .8) * wood * .85)
     for x, y, w, sd in ((190, 104, 26, 1), (194, 91, 18, 1), (-3, 142, 22, -1)): f = p.area([(x - w * .5, y), (x, y + 6), (x + w * .5, y + 1), (x + w * .42, y - 4), (x, y - 5), (x - w * .42, y - 4)], .4); p.put(np.array((104, 114, 140)) * (1 + .5 * np.clip((p.y - y) / 6, -1, 1))[..., None], f); edges(p, f, 1.6)
     p.paste(leaves('d'), -4, 116, 26, -60); p.paste(leaves('c'), 199, 128, 34, 62); p.save('burrow')
