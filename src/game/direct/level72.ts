@@ -46,8 +46,9 @@ export const SECOND_WALL: readonly Storey[] = [
   // (THE FORKS ARE ALL OFF THE FLOOR, one stone to the left and one to the right: a wrong hop costs the hop down and the walk across, never a heart. Higher up the fall would be over 200 px; and to have one at
   // the second hop the first stone has to stand in the middle of the shaft, with no wall beside it: a slow child missed 8.5 times on sixteen for 0.5, counted 12-23)
   { h: 495, stones: left(FIVE), beams: 3, room: 530, petals: [2, 4], birds: [0], fork: { at: 0, x: 285 } },
-  // (six stones, so nobody's turn above it changes: it came in when the engine counted the level at 1:53 without the bird, 12-23)
-  { h: 577, stones: [[50, 82], [170, 165], [290, 248], [378, 330], [265, 412], [140, 495]], beams: 3, room: 590, petals: [3, 5], birds: [1] },
+  // (six stones, so nobody's turn above it changes: it came in when the engine counted the level at 1:53 without the bird, 12-23.
+  //  The sixth close to the wall: at 140, with air beyond it, a child flew over it and fell all of its 495 px, four hearts in 8 climbs of 100; at 80 in none of 200. ENG-BOTS2's count, 12-24)
+  { h: 577, stones: [[50, 82], [170, 165], [290, 248], [378, 330], [265, 412], [80, 495]], beams: 3, room: 590, petals: [3, 5], birds: [1] },
   { h: 495, stones: FIVE, beams: 3, room: 400, petals: [1, 4], birds: [0, 2], flag: true, fork: { at: 0, x: 135, easy: true } },
   { h: 600, stones: [], beams: 3, room: 380, birds: [1], nose: { x: 290, over: 70, up: 670, small: 0.72, petals: [[260, 300], [260, 400], [260, 500]] }, heart: true },
   { h: 495, stones: [[378, 82], [265, 165], [140, 248], [265, 330], [378, 412]], beams: 3, room: 465, petals: [2, 4], birds: [2], fork: { at: 0, x: 50 } },
