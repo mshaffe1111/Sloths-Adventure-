@@ -120,6 +120,9 @@ export class TroopPiece implements StagePiece {
   /** the lean that belongs to a flick kept; and she has held on to him once already, this time */
   private keptLean: -1 | 0 | 1 = 0;
   private spared = 0;
+  /** thrown without a lean by one from whom only a lean gets him on; and how often that ended in nothing, by whom */
+  private plain = false;
+  private nothing: Record<number, number> = {};
   /** the jump that brought him into her hands is no flick (SCOUT-W7, 12-25: it used up her one patience before he had done anything) */
   private jumped = 0;
   /** THE PALE ONE HAS HAD HIM SO OFTEN THAT SHE CAN NOT ANY MORE: from then on she laughs, both hands over her mouth, and he goes by (the chain's pale ones do it too, chain.ts tires). Nobody says so */
@@ -179,7 +182,8 @@ export class TroopPiece implements StagePiece {
       const side = this.walked ? 0 : thumb.steer || (this.kept > 0 ? this.keptLean : 0); // (a flick that waits for its moment keeps the lean it was made with: his thumb has done its part)
       if (side || this.rocks < 0) { this.idle = 0; if (this.shows >= 0) { this.phase = this.side() > 0 ? 0 : Math.PI; this.shows = -1; } } else this.idle += dt;
       this.held += dt;
-      const hers = this.shows < 0 && this.idle > (m.does ?? TEACH.does);
+      // (whoever has been thrown into nothing from her twice, his thumb never on that side: she leans out for him at once. A thumb that flicks without waiting never saw her do it, and was lost here again and again)
+      const hers = this.shows < 0 && this.idle > ((this.nothing[this.by] ?? 0) >= TROOP.twice ? 0.3 : m.does ?? TEACH.does);
       if (side) this.lingers = LINGERS; else this.lingers = Math.max(0, this.lingers - dt);
       this.steer = side || (hers ? this.side() : 0);
       // (the lean `s` from now: it grows while a thumb holds it, stays a little after, and goes)
@@ -240,6 +244,7 @@ export class TroopPiece implements StagePiece {
         this.fly.x += this.off.x; this.fly.y += this.off.y;
         if (this.rocks >= 0 && lands && (side || this.lingers > 0)) this.knows = true;
         this.away = 1e9; this.from = this.by; this.freeAt[this.by] = host.t + TROOP.after; this.by = -1; this.next = -1; this.turn = 0;
+        this.plain = this.rocks >= 0 && !side; // (only a lean gets him on from her, and there was none)
         this.steep = Math.abs(hangAt(this.phase, this.lean)); this.say('throw', this.from); sound.playWhoosh();
       }
     } else if (this.fly) {
@@ -262,6 +267,7 @@ export class TroopPiece implements StagePiece {
         if (this.whole && floor) this.gone = { x: q.x, y: q.y, vx: q.vx, vy: q.vy, way: this.strung(q.x, q.y, this.wholeAt(), this.whole.n, host.t).at, n: this.whole.n, t: host.t };
         this.whole = null;
         this.fly = null; this.say(floor ? 'down' : 'miss', this.from);
+        if (this.plain) this.nothing[this.from] = (this.nothing[this.from] ?? 0) + 1;
         const h = floor ? undefined : this.home;
         if (h) return this.sets(h, host);
       }
