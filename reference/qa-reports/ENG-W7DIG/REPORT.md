@@ -8,9 +8,19 @@ A page that opens on the crossing, for Matt: `--toy dig --first cross`, in `dist
 the water. Matt's is built at 7062a1498.
 Walk to the big carving, stand still, and he is in. Thumb anywhere. The "•••" chip holds the pictures, stone or fireflies, sound, and the plays written down.
 
+## World 7's last doors say one sentence (12-24, 6:46 PM): for the release after World 7
+MIND THE STEP. THE FLOOR IS NOT VERY GOOD. READ-1 found three words missing (7-2, 7-5, 7-8: never laid) and two cut upright (7-3, 7-4; 7-6's too). `words/eight-upright.jpg`, `words/eight-sideways.jpg`.
+1. **For the sheet of eight he was put at the door by hand**, and what lights IS and NOT was set off by hand. 7-2, 7-5 and 7-8 were then played from their start to the door on the real page, both ways up, Normal, one seed, no heart lost: the levels' own hands (7-8: the middle bot's thumbs, recorded) through the game's touch calls, the last steps by a finger on the glass (`words/played-to-the-door.jpg`). No real person has played them, and Easy only without a page.
+2. **7-2, upright:** the slab's left edge leaves the picture once he is inside the bird's gate; the word itself stays whole.
+3. 7-1 (MIND), 7-7 (NOT, on its stone figure before the door) and 7-9 stand as they were. 7-9 looked at, both ways up: GOOD. first, then the whole sentence over him, all of it in the picture (`words/good-on-the-brow.jpg`; its ending was run through quickly by hand).
+
+On a gate the sign lies in the place of its top stone (`LIT.lintel`): beside the door an upright phone cuts it, higher up the progress bar or the menu's leaf covers it sideways. What the door calls ("Touch the door!") stands under it; 7-1's sign had hidden it.
+Held by `wordsByDoors.test.ts`. The check for hanging stone (`hang.ts`) now counts a sign on a gate as held by the gate: 7-5's gate stands on a step that floats, as steps may.
+CHECKED on d33fc8187 (after it only this report and stills): levels.test whole, slotcheck (3264 builds, none), paintcheck, thingsee, the draw check (7 levels, both ways), nothing hangs in World 7, 192 tests of these levels, every level played to its door without a page on both settings. The lock against World 7's head 02a120c50: 93 of 100 stages unchanged; 7-1 to 7-6 and 7-8 differ in words, columns and the door's call, no platform.
+
 ## 7-6, a fresh push up under his own roof (12-24, 5:18 PM): for the release after World 7, not in d8424dcd8
 READ-1's find: he hangs from his own roof, the thumb has lifted and pushes up again. A slow push was not heard, a quick one let him fall. Now, where that roof leads up, a fresh push, slow or quick, does what the held one does.
-1. **What it takes away:** under such a roof a quick flick straight up no longer lets him go. Down does, a flick that leans does, the Jump button does. Under a roof that leads up nowhere all is as before.
+1. **What it takes away:** under such a roof a quick flick straight up no longer lets him go. Down does, the Jump button does, and a leaning flick only when it is fast (READ-1: 50 px over and up in 150 ms, not in 180; on the Pad at any speed). Down is the way off: no tip should count on the lean. Under a roof that leads up nowhere all is as before.
 2. The touch code is not changed: the engine tells the thumb that such a roof is a climb (`roofLeadsUp`, engine.ts onVine).
 CHECKED: a child's finger, Normal seed 3, both ways up, at the door (upright one heart lost on the last floor); pace whole; 193 tests. NOT run: Easy by finger, DIRECT-64's holds, READ-1.
 
