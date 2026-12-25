@@ -242,6 +242,8 @@ export interface GeneratedStage {
   /** hot ground, and what is cool on it (heatGround.ts, ENG-W9HEAT; pieces/heatPiece.ts) */
   hotGround?: import('./heatGround.ts').HotRow[];
   coolPlaces?: import('./heatGround.ts').CoolRow[];
+  /** a shaft of thin crusts with heat under them (riseHeat.ts, ENG-W5G; pieces/risePiece.ts) */
+  rises?: import('./pieces/risePiece.ts').RiseLaid[];
   /** the floors a miss costs a heart on (missFall.ts, ENG-W6LEAF; pieces/missFallPiece.ts) */
   missFloors?: import('./missFall.ts').MissFloorRow[];
   /** the small stone birds, each asleep on its petal (stoneBird.ts, ENG-W6LEAF; pieces/stoneBirdPiece.ts) */
