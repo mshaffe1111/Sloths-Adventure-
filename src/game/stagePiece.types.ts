@@ -316,6 +316,8 @@ export interface StagePiece {
   dotLight?(host: PieceHost, out: import('./dotLight.ts').DotLight): void;
   /** it helps who gets nowhere by itself, and to go to and fro is how it is played: the guide's back-and-forth watch ("Try over here.") keeps quiet on its stage */
   readonly helps?: true;
+  /** (ENG-W6HERD) no dark edge round the picture on its stage: who matters is high up or far out in it, and must not lose light there (scenery.ts drawVignette) */
+  readonly evenLight?: true;
   /** on a stage that ends by itself (GeneratedStage.endsSelf): it ends now, where he stands. The engine then does all that a touched door does */
   ends?(): boolean;
   /** the level's own ending is playing: the HUD steps aside (hearts, sign, all of it) till it is over */

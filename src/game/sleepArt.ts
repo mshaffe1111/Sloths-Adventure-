@@ -11,6 +11,7 @@ type G = CanvasRenderingContext2D;
 export const SLEEPERS_URL = new URL('../assets/w8/sleepers.webp', import.meta.url).href;
 /** in the picture x, y, w, h; its box from its own (0, 0), px of the world: x, y, w, h */
 const PARTS = AT as unknown as Record<string, readonly number[]>;
+/** so far down under the ground the moon is gone (px) */ const DEEP = 260;
 /** the rim of the trunk goes from the light into the shade over so long (px) */ const SOFT = 40;
 /** px of a put-together picture for one of the world */ const SHARP = 2.5;
 let im: HTMLImageElement | null = null, there = false;
@@ -46,15 +47,22 @@ export function drawBough(c: G, q: Pick<Box, 'x0' | 'x1' | 'y'>) {
 }
 /** where a foot goes on a stair, from the bottom up (the gray has its pegs there too) */
 export const stepsOf = (l: Pick<Ladder, 'x' | 'x1' | 'y0' | 'y1'>): Array<{ x: number; y: number }> => { const out: Array<{ x: number; y: number }> = []; for (let y = l.y0 - 14; y > l.y1 + 4; y -= 16) out.push({ x: l.x + ((l.x1 ?? l.x) - l.x) * ((l.y0 - y) / (l.y0 - l.y1)) + (Math.round((l.y0 - y) / 16) % 2 ? 6 : -6), y }); return out; };
+/** how near him or one of them a step shines (px) */ const NEAR = 150;
 /** one stair: shelves of fungus out of the bark, three kinds of them, no two alike beside one another, each just where a foot goes */
-function drawStair(c: G, l: Ladder) {
+function drawStair(c: G, l: Ladder, who: ReadonlyArray<{ x: number; y: number }>) {
   const x0 = Math.min(l.x, l.x1 ?? l.x) - 26, w = Math.abs((l.x1 ?? l.x) - l.x) + 52, y0 = l.y1 - 8, h = l.y0 - l.y1 + 16;
-  c.drawImage(once(`stair ${l.x} ${l.x1 ?? 0} ${l.y0}`, w, h, (g) => { const r = dice(l.x * 5 + l.y0 + (l.x1 ?? 0)); let last = -1; for (const s of stepsOf(l)) { let n = Math.floor(r() * 3); if (n === last || (n === 2 && r() < 0.4)) n = last === 0 ? 1 : 0; last = n; g.save(); g.translate(s.x - x0, s.y - y0); if (r() < 0.5) g.scale(-1, 1); put(g, `step${n}`, 0, -2, 0.92 + r() * 0.2); g.restore(); } }), x0, y0, w, h);
+  c.drawImage(once(`stair ${l.x} ${l.x1 ?? 0} ${l.y0}`, w, h, (g) => { const r = dice(l.x * 5 + l.y0 + (l.x1 ?? 0)); let last = -1, i = 0; for (const s of stepsOf(l)) { let n = Math.floor(r() * 3); if (n === last || (n === 2 && r() < 0.4)) n = last === 0 ? 1 : 0; last = n; g.save(); g.translate(s.x - x0, s.y - y0); if (r() < 0.5) g.scale(-1, 1); put(g, `step${n}`, 0, -2, i++ % 2 ? 0.66 : 0.98); g.restore(); }
+    // (they sink into the bark: the loudest thing in the tree is who climbs it)
+    g.globalCompositeOperation = 'source-atop'; g.fillStyle = 'rgba(38,54,112,.66)'; g.fillRect(0, 0, w, h); }), x0, y0, w, h);
+  // (and only near him, or near one of them, their upper edge shines)
+  for (const [k, s] of stepsOf(l).entries()) { let near = 1; for (const q of who) near = Math.min(near, Math.hypot(q.x - s.x, (q.y - 20 - s.y) * 0.9) / NEAR); if (near >= 1) continue; c.globalAlpha = Math.min(1, (1 - near) * 1.6) * 0.85; c.fillStyle = '#ffdf9e'; const b = k % 2 ? 7.5 : 11; c.beginPath(); c.ellipse(s.x, s.y - 0.6, b, 1.5, 0, 0, 7); c.fill(); } c.globalAlpha = 1;
 }
 /** the trunk, behind the ground and everything on it: up out of the picture; its rims run on from top to foot, in the light where they are walls, in the shade where he can go in and out */
 export function drawTrunk(c: G, row: SleepRow, v: { x: number; y: number; w: number; h: number }) {
   const T = row.tree; if (!T || T.x0 - 14 > v.x + v.w || T.x1 + 14 < v.x) return;
   const w = T.x1 - T.x0 - 12, p = PARTS.trunk, h = (w * p[3]) / p[2]; for (let k = Math.floor(v.y / h); k * h < v.y + v.h; k++) { c.save(); c.translate(T.x0 + 6, (k & 1 ? k + 1 : k) * h); c.scale(1, k & 1 ? -1 : 1); c.drawImage(im!, p[0], p[1] + 0.5, p[2], p[3] - 1, 0, -0.4, w, h + 0.8); c.restore(); }
+  // (the moon lies on its middle, so whoever climbs there stands against something lighter; dark at both sides)
+  c.drawImage(once(`shade ${w}`, w, 2, (g) => { const f = g.createLinearGradient(0, 0, w, 0); for (const [at, a] of [[0, 0.8], [0.1, 0.62], [0.3, 0.12], [0.5, 0], [0.7, 0.12], [0.9, 0.62], [1, 0.8]] as const) f.addColorStop(at, `rgba(9,15,46,${a})`); g.fillStyle = f; g.fillRect(0, 0, w, 2); }), T.x0 + 6, v.y, w, v.h);
   const high = PARTS.riml1[7], strip = (n: string, x: number, a: number, b: number, on = c) => { const q = PARTS[n]; for (let k = Math.floor(a / high); k * high < b; k++) { const y0 = Math.max(a, k * high), y1 = Math.min(b, (k + 1) * high), up = k & 1 ? (k + 1) * high - y1 : y0 - k * high, s = q[3] / high; if (y1 - y0 < 0.5) continue; on.save(); if (k & 1) { on.translate(0, y0 + y1); on.scale(1, -1); } on.drawImage(im!, q[0], q[1] + up * s, q[2], (y1 - y0) * s, x, y0 - 0.3, q[6], y1 - y0 + 0.6); on.restore(); } };
   for (const side of ['l', 'r'] as const) {
     const x = side === 'l' ? T.x0 - 12 : T.x1 - 26, at = side === 'l' ? T.x0 + 12 : T.x1 - 12, walls = row.boxes.filter((b) => b.bottom - b.y > b.x1 - b.x0 && b.x1 - b.x0 < 60 && Math.abs((b.x0 + b.x1) / 2 - at) < 6); strip(`rim${side}0`, x, v.y, v.y + v.h);
@@ -62,13 +70,16 @@ export function drawTrunk(c: G, row: SleepRow, v: { x: number; y: number; w: num
       // (from the light into the shade, no hard edge: each such end is painted once)
       const w1 = PARTS.riml1[6], end = (y: number, up: boolean) => { if (y < v.y + v.h && y + SOFT > v.y) c.drawImage(once(`rim ${side} ${T.x0} ${y}`, w1, SOFT, (g) => { g.save(); g.translate(0, -y); strip(`rim${side}1`, 0, y, y + SOFT, g); g.restore(); g.globalCompositeOperation = 'destination-in'; const f = g.createLinearGradient(0, up ? SOFT : 0, 0, up ? 0 : SOFT); f.addColorStop(0, '#000'); f.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = f; g.fillRect(0, 0, w1, SOFT); }), x, y, w1, SOFT); }; end(low - SOFT, false); if (soft) end(top, true); }
   }
+  // (and under the ground, between its banks, no moon comes)
+  let foot = Infinity; for (const b of row.boxes) if (b.bottom - b.y > 200 && b.x1 - b.x0 > 100 && b.x1 > T.x0 && b.x0 < T.x1) foot = Math.min(foot, b.y);
+  const below = v.y + v.h - foot; if (below > 0 && foot < Infinity) { c.drawImage(once('under', 4, DEEP, (g) => { const f = g.createLinearGradient(0, 0, 0, DEEP); f.addColorStop(0, 'rgba(8,14,40,0)'); f.addColorStop(0.25, 'rgba(8,14,40,.55)'); f.addColorStop(1, 'rgba(8,14,40,.94)'); g.fillStyle = f; g.fillRect(0, 0, 4, DEEP); }), T.x0 - 14, foot, T.x1 - T.x0 + 28, DEEP); if (below > DEEP) { c.fillStyle = 'rgba(8,14,40,.94)'; c.fillRect(T.x0 - 14, foot + DEEP, T.x1 - T.x0 + 28, below - DEEP); } }
 }
 const seen = (v: { x: number; y: number; w: number; h: number }, x0: number, x1: number, y0: number, y1: number) => x1 > v.x && x0 < v.x + v.w && y1 > v.y && y0 < v.y + v.h;
 /** what is in the tree and on the ground: boughs, stairs, doors, the nest. `row`: the tree's, `boxes`: every floor of the stage */
-export function drawTree(c: G, row: SleepRow, v: { x: number; y: number; w: number; h: number }) {
+export function drawTree(c: G, row: SleepRow, v: { x: number; y: number; w: number; h: number }, /** him and them */ who: ReadonlyArray<{ x: number; y: number }> = []) {
   for (const d of row.dens) if (row.tree && !row.meets?.includes(d.y) && seen(v, d.x - 40, d.x + 40, d.y - 100, d.y)) put(c, 'knot', Math.max(row.tree.x0 + 46, d.x), d.y - 1);
   for (const b of row.boxes) if (b.bottom - b.y === 24 && b.x1 - b.x0 > 62 && seen(v, b.x0 - 4, b.x1 + 4, b.y - 20, b.y + 46)) drawBough(c, b);
-  for (const l of row.ladders ?? []) if (seen(v, Math.min(l.x, l.x1 ?? l.x) - 26, Math.max(l.x, l.x1 ?? l.x) + 26, l.y1 - 8, l.y0 + 8)) drawStair(c, l);
+  for (const l of row.ladders ?? []) if (seen(v, Math.min(l.x, l.x1 ?? l.x) - 26, Math.max(l.x, l.x1 ?? l.x) + 26, l.y1 - 8, l.y0 + 8)) drawStair(c, l, who);
 }
 export const drawNest = (c: G, x: number, y: number) => put(c, 'nest', x, y + 8);
 /** the nest's front rim, over who lies in it */

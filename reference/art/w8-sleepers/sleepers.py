@@ -135,7 +135,7 @@ NIGHT = lambda im, a: Image.composite(im, im, im.getchannel('A')) if not a else 
 bough = art('kits/w8.webp', 851, 617, 578, 198); bark = bough.crop((0, 53, 578, 148)); B = .3
 put('bark', bark, B, 0, 2)
 for n, (x, y, w, h) in enumerate([(52, 0, 62, 52), (328, 20, 82, 32), (460, 0, 94, 52), (54, 149, 92, 49), (403, 148, 62, 44)]): put(f'leaf{n}', bough.crop((x, y, x + w, y + h)), B, w / 2, h - 1 if n < 3 else 1)
-trunk = art('kits/w8.webp', 1742, 0, 218, 292); put('trunk', NIGHT(trunk, .68), 1, 0, 0)
+trunk = art('kits/w8.webp', 1742, 0, 218, 292); moonlit = Image.blend(trunk.convert('RGB'), Image.new('RGB', trunk.size, (124, 130, 170)), .5); put('trunk', moonlit.convert('RGBA'), 1, 0, 0) # (moonlight; its dark sides: sleepArt.ts)
 side = art('kits/w8.webp', 196, 0, 268, 330)
 for lit in (1, 0):
     for n, x in (('l', 0), ('r', 192)): put(f'rim{n}{lit}', NIGHT(side.crop((x, 0, x + 76, 330)), 0 if lit else .6), .5, 0, 0)
