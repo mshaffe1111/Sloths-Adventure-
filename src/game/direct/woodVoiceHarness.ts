@@ -85,6 +85,18 @@ export const WOOD_FULL_ROW: WoodRow = {
   door: onAt(WOOD_LAST_ROW.door), out: on(WOOD_LAST_ROW.out!), rest: WOOD_FULL.rest, elder: WOOD_FULL.elder, wakes: { x: WOOD_ONE.spawn, floor: F },
 };
 export const woodFullLayout = (s: Setting): DirectLayout => { const L = woodLastLayout(s), b = L.beats[0]; return { ...L, width: on(L.width), exit: onAt(L.exit), beats: [{ ...b, x1: on(b.x1), woodVoice: WOOD_FULL_ROW, flags: b.flags!.map(onAt), floors: b.floors!.map((f) => ({ ...f, x0: on(f.x0), x1: on(f.x1) })) }] }; };
+/** TWO MORE PLACES in gray (`?fixture=woodlong`; the lead, 12-25: "She was the price, now she is the point"), between the pair of moths and the first flower; all behind them moves on by their length. The moth asked for on purpose, twice:
+ *   P  THE SECOND PAIR, and no dip between them: he brings them in under the bough and must call on before the two are home again. She has to stay away till the last of them is by. (Easy has the dip.)
+ *   Q  THE LONG LOG along the road, too low for him: they go through, he goes over, and on its far end, across his way, a moth sleeps. From the near end he calls HER away; over her empty bed; and from there them */
+export const WOOD_LONG_TOY = '8-92';
+export const WOOD_LONG = { from: 4740, by: 1615, pair: [5060, 5290], mid: 5175, out: 5455, dip: 5825, log: [5900, 6220], bed: 6170, leaves: [4790, 5690], flags: [4775, 5705] } as const;
+const far = (x: number) => (x >= WOOD_LONG.from ? x + WOOD_LONG.by : x), farAt = <T extends { x: number }>(q: T): T => ({ ...q, x: far(q.x) });
+export const woodLongRow = (s: Setting): WoodRow => { const R = WOOD_FULL_ROW, L = WOOD_LONG; return {
+  ...R, leaves: [...R.leaves.map(farAt), ...L.leaves.map(at)].sort((a, b) => a.x - b.x), moths: [...R.moths.map(farAt), ...L.pair.map(at), { x: L.bed, floor: F - STEP, deep: true as const }], hollows: [...R.hollows!.map(far), L.pair[0] + PLACE.before, ...(s === 'easy' ? [L.mid] : []), L.out, L.dip],
+  burrows: [...R.burrows!, { x0: L.log[0], x1: L.log[1], floor: F, high: PLACE.low }], blooms: R.blooms!.map((b) => ({ ...farAt(b), hole: [far(b.hole[0]), far(b.hole[1])] as const })), door: farAt(R.door), out: far(R.out!),
+}; };
+export const woodLongLayout = (s: Setting): DirectLayout => { const L = woodFullLayout(s), b = L.beats[0], [p, q] = WOOD_LONG.pair; return { ...L, width: far(L.width), exit: farAt(L.exit), beats: [{ ...b, x1: far(b.x1), woodVoice: woodLongRow(s), flags: [...b.flags!.map(farAt), ...WOOD_LONG.flags.map(at)].sort((a, c) => a.x - c.x),
+  floors: [...b.floors!.map((f) => ({ ...f, x0: far(f.x0), x1: far(f.x1) })), thin(p + PLACE.before - 142, p + PLACE.before + 42, STEP), roof(p), thin(p + PLACE.half, q - PLACE.half, UP), roof(q), ...beyond(q), { x0: WOOD_LONG.log[0], x1: WOOD_LONG.log[1], y: F - STEP, style }] }] }; };
 /** THE SAME IN PAINT, for the lead only (`?fixture=woodpaint`): World 8's wood in the gray hour (sheetSkin.ts). What has no picture yet still stands there drawn flat */
 export const WOOD_PAINT_TOY = '8-93';
 /** (the thick roofs over the moths and the thin boughs that run on from them are one bough there: a short thick piece is painted as a post down to the road, right behind the moth) */

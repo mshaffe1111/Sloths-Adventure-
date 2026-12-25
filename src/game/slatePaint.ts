@@ -26,6 +26,11 @@ export function drawSlate(g: CanvasRenderingContext2D, n: SlatePiece, x: number,
 export function drawSlateMoth(g: CanvasRenderingContext2D, n: MothPose, x: number, y: number, wide: number = MOTH[n][0]): boolean {
   loadSlate(); const im = pics.get(`moth-${n}`); if (!im || !there.has(`moth-${n}`)) return false; const h = (wide * im.height) / im.width; g.drawImage(im, x - wide / 2, y - h * MOTH[n][1], wide, h); return true;
 }
+/** her two feelers over a face alone (its middle x, y, its half width r), out of her sitting picture; asleep they hang lower */
+export function drawSlateFeelers(g: CanvasRenderingContext2D, x: number, y: number, r: number, wakes: boolean): boolean {
+  loadSlate(); const im = pics.get('moth-sits'); if (!im || !there.has('moth-sits')) return false; const k = r / 107;
+  for (const [s, sx] of [[-1, 48], [1, 166]] as const) { g.save(); g.translate(x + s * 32 * k, y - 102 * k); g.rotate(s * (wakes ? 0 : 0.6)); g.drawImage(im, sx, 0, 62, 78, (sx - 138 - s * 32) * k, -78 * k, 62 * k, 78 * k); g.restore(); } return true;
+}
 /** the enormous one at the end: 8-10's Night-Wing Monarch, no more of her than her outline (tools/art/w8/bigone.py), head down, her head's middle at x, y; `k`: one of her px; `eyes` 0 (shut, as she is painted) to 1 */
 export function drawBigOne(g: CanvasRenderingContext2D, x: number, y: number, k: number, eyes: number): boolean {
   loadSlate(); const im = pics.get('bigone'), e = pics.get('bigone-eye'); if (!im || !e || !there.has('bigone') || !there.has('bigone-eye')) return false; const q = k / 1.6, Y = y - 283 * k; g.drawImage(im, x - 350 * k, Y - 20 * k, im.width * q, im.height * q);
