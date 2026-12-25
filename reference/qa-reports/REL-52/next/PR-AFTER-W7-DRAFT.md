@@ -48,16 +48,19 @@
 | Check | On | By | Result |
 |---|---|---|---|
 | The whole suite and every gate, run 51830632276 | `9cb9895cc`, the frozen commit | GitHub | OPEN, running since 1:39 PM ET |
-| The same before it, run 51823065716 | `36f09cb7b` (joins 1 to 28) | GitHub | all green (CHECKED) |
+| The same before it, run 51823065716 | `36f09cb7b` (joins 1 to 28) | GitHub | 37 of 37 jobs green (CHECKED) |
 | The open suite on two machines: every file that the joins can reach | joins 22 to 25 | ENG-W6A, REL-52 | REL-52: 567 files, no red (CHECKED); ENG-W6A: 446 less the 133 answered here, all green (REPORTED) |
 | The tree rebuilt from 0.10.24's head with the lead's page alone, by a second pair of hands | joins 1 to 22 | REL-52 | the same tree to the last byte, `d6592bd96d95263bceca028b3b7c03700c8fceba` (CHECKED) |
 | Every join read a second time | all of it, `9cb9895cc` | REL-52 | no line of either side lost; no test file deleted, none skipped, no known list grew; every replaced test line read, none looser (CHECKED) |
 | Types, generality, known lists, picture sizes, times | `9cb9895cc` | REL-52 | pass (CHECKED) |
 | The picture lists | `9cb9895cc` | REL-52 | 102 levels, none empty, all 793 files there, the new pictures in the lists of the worlds that draw them (CHECKED) |
-| The layout lock | join 28 or before | ENG-W6A | 3,264 builds the same as at join 15; outside World 7 only 4-9 differs from live, as meant (REPORTED) |
+| The layout lock, 3,264 builds | `0fd4e665b` (joins 1 to 26) | ENG-W6A | no error, the same as at join 15; outside World 7 only 4-9's platforms differ from 0.10.23, as meant (REPORTED); OPEN: again on `9cb9895cc`, running |
 | Paint check, three parts, 102 stages | `36f09cb7b` | REL-52 | PASS, no known breach left (CHECKED) |
 | tierBots; the engine tools' tests; the 1-1 seed check | `36f09cb7b` | REL-52 | 9 of 9; 66 of 66; 161 of 161 seeds clean on both settings (CHECKED) |
-| Slots, coverage, draw gate, green, keyboard, clip, builds | OPEN | ENG-W6A | OPEN |
+| Draw gate, all its levels; green, 1,292 pictures; keyboard; clip, 46 known, none new | `36f09cb7b` | ENG-W6A | PASS (REPORTED); all asked again on the frozen commit by run 51830632276 |
+| Slots, 3,264 builds, no slot | `0fd4e665b` (joins 1 to 26) | ENG-W6A | PASS (REPORTED); asked again by run 51830632276 |
+| Build and chunk sizes; the hang tool names nothing in World 7 | `9cb9895cc` | ENG-W6A | PASS (REPORTED) |
+| Coverage | `9cb9895cc` | ENG-W6A | OPEN, running |
 | Played on the built page, start to door, upright and sideways: 4-8, 4-9, 6-1, 7-2 (a grown hand and a child's), 7-6 | `ddb8e5473` with main | the lead | all reach the door; nothing wrong seen that is not named below. In 4-8, 7-2 and 7-6 the taped hand passes over the puzzle rooms (4, 27 and 3 of them): those were played by their builders and readers, not by the lead (REPORTED) |
 | 7-4, by the level's own practice hand | `43eef049b` (join 30) | the lead | OPEN, being played |
 | 1-2 on the built page, start to door: Normal upright and sideways, Easy upright | `9cb9895cc` | REL-52 | the door three times out of three, 123 and 127 s, no heart and no life lost, no page error; every still looked at (CHECKED). A test player's thumbs, given to the page's own controls frame by frame; no finger on glass |
@@ -65,7 +68,7 @@
 ## Play Store §6
 | # | Item | Proof |
 |---|---|---|
-| 1, 2 | Insets; Back on a new screen | OPEN: clipcheck; no new screen |
+| 1, 2 | Insets; Back on a new screen | clipcheck PASS on `36f09cb7b`, 46 known, none new (REPORTED); again in run 51830632276; no new screen |
 | 3, 4 | Nothing sent, nothing loaded from the web | the store build of `9cb9895cc`: "Store build check passed", no tracking, ads, collector, service worker or outside addresses, and neither the picture lists nor the offline store's helper is in it (CHECKED) |
 | 5 | Sound stops in the background | 1-2, 4-8, 4-9, 6-1, 7-2, 7-4 and 7-6 on the page of `9cb9895cc`: on while he plays, stopped while the app is away, on again after Resume (CHECKED) |
 | 6 | Leaving, coming back and rotating keep the place | the same seven, turned sideways and back, sent away, brought back: place, flag, lives, hearts, score and petals stay, no page error (CHECKED) |
