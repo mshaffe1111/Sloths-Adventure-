@@ -1,7 +1,7 @@
 # WAIT-FOR-THE-RISE (waitRise, padRide 24): is it a real skill?
 
 ENG-BOTS2, 12-25, 1:21 PM ET. Asked by the lead at 12:39 PM. Everything here is CHECKED (I ran it), on DIRECT-59's code
-5006833d8c9b3fa4d22b0a571a2d2141f4c765bf, 2-2, the child bot on Normal, seeds 1 to 40, unless it says otherwise.
+5006833d8c9b3fa4d22b0a571a2d2141f4c765bf (it carries the held thumb), 2-2, the child bot on Normal, seeds 1 to 40, unless it says otherwise.
 Nothing is changed, lowered, swapped or retired: the patch in this folder is a proposal.
 
 ## The answer
@@ -81,7 +81,7 @@ with breath off on both sides: **in how many runs does he leave the bank at a pa
 |---|---|---|
 | 40 runs, 5006833d8c | 1 | 22 |
 | the test's 16 runs, 5006833d8c | 0 | 7 |
-| the test's 16 runs, 281897eadd (older code) | 0 | 7 |
+| the test's 16 runs, 281897eadd (before the held thumb) | 0 | 7 |
 | the skill broken on purpose, 16 runs | 7 | 7: the test goes red |
 
 It asks for at least 4 more runs without the skill than with it. It takes about 54 s. I first tried "crosses with it, fails without it",
