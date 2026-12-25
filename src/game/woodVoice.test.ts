@@ -3,7 +3,7 @@ import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { DIRECT_LEVELS } from './direct/registry.ts';
-import { PLACE, WOOD_ALL_ROW, WOOD_ALL_TOY, WOOD_ONE, WOOD_ONE_ROW, WOOD_SLEEP, WOOD_SLEEP_TOY, woodAllLayout, woodSleepLayout } from './direct/woodVoiceHarness.ts';
+import { PLACE, WOOD_ALL_ROW, WOOD_ALL_TOY, WOOD_ONE, WOOD_ONE_ROW, WOOD_LAST, WOOD_LAST_ROW, WOOD_LAST_TOY, WOOD_SLEEP, WOOD_SLEEP_TOY, woodAllLayout, woodLastLayout, woodSleepLayout } from './direct/woodVoiceHarness.ts';
 import { RealPlay, withFixtureConfig, type Pad } from './realPlay.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { setDifficulty } from './difficulty.ts';
@@ -14,8 +14,8 @@ type Setting = 'normal' | 'easy';
 /** the whole wood as far as the far branch, with one little one and its two moths */
 const ONE = 'one';
 function onWood(s: Setting, id: string, f: (q: ReturnType<typeof hand>) => void) {
-  setDifficulty(s); DIRECT_LEVELS[WOOD_ALL_TOY] = { id: WOOD_ALL_TOY, layouts: [{ normal: woodAllLayout('normal'), easy: woodAllLayout('easy') }] }; DIRECT_LEVELS[WOOD_SLEEP_TOY] = { id: WOOD_SLEEP_TOY, layouts: [{ normal: woodSleepLayout('normal'), easy: woodSleepLayout('easy') }] };
-  const at = id === ONE ? WOOD_ALL_TOY : id; try { withFixtureConfig(threadFixtureLevel(at), () => f(hand(at, id === ONE))); } finally { setDifficulty('normal'); delete DIRECT_LEVELS[WOOD_ALL_TOY]; delete DIRECT_LEVELS[WOOD_SLEEP_TOY]; }
+  setDifficulty(s); DIRECT_LEVELS[WOOD_ALL_TOY] = { id: WOOD_ALL_TOY, layouts: [{ normal: woodAllLayout('normal'), easy: woodAllLayout('easy') }] }; DIRECT_LEVELS[WOOD_SLEEP_TOY] = { id: WOOD_SLEEP_TOY, layouts: [{ normal: woodSleepLayout('normal'), easy: woodSleepLayout('easy') }] }; DIRECT_LEVELS[WOOD_LAST_TOY] = { id: WOOD_LAST_TOY, layouts: [{ normal: woodLastLayout('normal'), easy: woodLastLayout('easy') }] };
+  const at = id === ONE ? WOOD_ALL_TOY : id; try { withFixtureConfig(threadFixtureLevel(at), () => f(hand(at, id === ONE))); } finally { setDifficulty('normal'); delete DIRECT_LEVELS[WOOD_ALL_TOY]; delete DIRECT_LEVELS[WOOD_SLEEP_TOY]; delete DIRECT_LEVELS[WOOD_LAST_TOY]; }
 }
 function hand(id: string, one = false) {
   const r = new RealPlay(id, 1), k = (r.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((q) => q.kind === 'woodVoice') as unknown as WoodVoicePiece, W = k.wood; r.safe = false; if (one) { W.kids.length = 1; W.moths.length = 2; } W.kids.forEach((k) => { k.seen = 9; }); // (he has met them all)
@@ -67,7 +67,7 @@ for (const s of ['normal', 'easy'] as const) {
   }));
   test(`${s}: a moth on their road sleeps there for good, and he does not get by it on the ground`, () => onWood(s, ONE, (q) => { q.r.stand(M - 420, F); q.wait(20); assert.equal(q.W.moths[0].at, 'home'); q.until(() => false, { right: true }, 3); assert.ok(q.r.p.x < M && q.did('shoved') > 0); }));
   test(`${s}: the night bloom: with a thumb on it he hangs, and they go over him, all three, the slow one too, the moth over his head; let go too soon, and who is on him is back on his leaf; and it holds nobody up without him`, () => onWood(s, WOOD_ALL_TOY, (q) => {
-    const B = WOOD_ALL_ROW.bloom!, kids = q.W.kids, put = () => kids.forEach((k, i) => Object.assign(k, { x: B.x - 355 - 30 * i, to: B.x - 355, y: F, mode: 'sits', leaf: 4 })), hang = () => { q.r.stand(B.hole[0] - 28, F); q.f({ right: true, jump: true, press: true }); assert.ok(q.until(() => !!q.W.hang, { right: true, jump: true }, 1), 'he catches it'); }, call = () => { q.f({ right: true, punch: true }); };
+    const B = WOOD_ALL_ROW.blooms![0], kids = q.W.kids, put = () => kids.forEach((k, i) => Object.assign(k, { x: B.x - 355 - 30 * i, to: B.x - 355, y: F, mode: 'sits', leaf: 4 })), hang = () => { q.r.stand(B.hole[0] - 28, F); q.f({ right: true, jump: true, press: true }); assert.ok(q.until(() => !!q.W.hang, { right: true, jump: true }, 1), 'he catches it'); }, call = () => { q.f({ right: true, punch: true }); };
     put(); q.r.stand(B.x - 235, F); q.tap(); q.wait(2); assert.ok(kids.every((k) => k.x < B.hole[0]), 'no way over by themselves');
     put(); hang(); call(); q.until(() => kids.some((k) => k.x > B.hole[0] + 50), { right: true }); q.wait(0.8); assert.ok(!q.W.hang && q.did('dropped') > 0 && kids.every((k) => k.x < B.hole[0])); q.wait(3);
     put(); hang(); call(); const n = q.did('dropped'), sh = q.did('shoved'); assert.ok(q.until(() => kids.every((k) => k.x > B.hole[1] || k.mode === 'home'), { right: true }, 7)); assert.ok(q.k.log.some((e) => e.what === 'lands' && Math.abs(e.x - B.x) < 12 && e.y < B.y), 'the moth sat on the bloom'); assert.equal(q.did('shoved'), sh); q.until(() => q.r.p.grounded); assert.ok(q.r.p.x > B.hole[1] && q.did('dropped') === n, 'and he swings across after them'); q.until(() => kids.every((k) => k.mode === 'home')); assert.equal(q.did('home'), 3);
@@ -106,6 +106,14 @@ for (const s of ['normal', 'easy'] as const) {
   test(`${s}: whom he has not seen yet does not come: \"...hm?\" from where it sits, and no moth finds it at his feet; seen, it comes`, () => onWood(s, WOOD_ALL_TOY, (q) => {
     const k = q.W.kids[1]; k.seen = 0; q.r.stand(k.x - 460, F); q.W.meet(-900, -800, 1); q.tap(); assert.ok(k.mode === 'sits' && k.hm > 0, `${k.mode} ${k.seen}`); q.W.moths.forEach((m) => { m.row = { ...m.row, x: -4000 }; });
     q.W.meet(k.x - 300, k.x + 100, WOOD.word.meets); q.wait(0.4); q.tap(); assert.ok((k.mode as string) === 'comes' || Math.abs(k.x - q.r.p.x) < 60);
+  }));
+  test(`${s}: the last stretch: the littlest falls asleep on him as he hangs; he calls the two back over her, she wakes, and all go over; with one thumb alone it comes to the same, only later; and who is on him when he lets go is back on the leaf`, () => onWood(s, WOOD_LAST_TOY, (q) => {
+    const B = WOOD_LAST_ROW.blooms![1], [a, b, small] = q.W.kids, kids = q.W.kids, put = () => { (q.W as unknown as { lain: Set<number> }).lain.delete(B.x); kids.forEach((k, i) => Object.assign(k, { x: WOOD_LAST.leaf + 28 - 28 * i, to: WOOD_LAST.leaf, y: F, mode: 'sits', asleep: false, leaf: 6 })); };
+    const hang = () => { q.r.stand(B.hole[0] - 90, F); q.until(() => q.r.p.x > B.hole[0] - 26, { right: true }); q.f({ right: true, jump: true, press: true }); assert.ok(q.until(() => !!q.W.hang, { right: true, jump: true }, 1), 'he catches it'); }, hold = (g: () => boolean, n: number) => { const t = q.k.log.length; let i = 0; for (; i < n * 30 && !g(); i++) q.f({ right: true }); void t; assert.ok(g(), kids.map((k) => k.mode + Math.round(k.x) + (k.asleep ? 'z' : '')).join(' ')); return i / 30; }, call = () => q.f({ right: true, punch: true }), over = (k: typeof a) => k.x > B.hole[1] || k.mode === 'home';
+    assert.equal(WOOD_LAST_ROW.leaves[6].x, WOOD_LAST.leaf); put(); hang(); call(); let held = hold(() => small.asleep && over(a) && over(b), 6); assert.ok(Math.abs(small.x - B.x) < 12 && q.W.onHim(small), 'she lies on him'); call(); held += hold(() => a.x < B.hole[0] && b.x < B.hole[0] && !small.asleep, 6); call(); held += hold(() => kids.every(over), 6); assert.ok(q.W.hang && held < 13, `a thumb held ${held.toFixed(1)} s`);
+    q.until(() => q.r.p.grounded); q.wait(0.3); assert.ok(q.r.p.x > B.hole[1] && q.r.p.y === F, `he swings over after them: ${q.r.p.x},${q.r.p.y}`);
+    put(); hang(); held = hold(() => kids.every(over), 34); assert.ok(held > 15, `with one thumb ${held.toFixed(1)} s`); q.until(() => q.r.p.grounded); q.wait(3);
+    put(); hang(); call(); hold(() => small.asleep, 6); q.until(() => !q.W.hang, {}, 2); assert.ok(!small.asleep && small.x === WOOD_LAST.leaf && q.did('dropped') > 0); q.until(() => q.r.p.grounded); assert.ok(q.r.p.y > F, 'he is in the hole');
   }));
   test(`${s}: three taken by the same moth, and that one is kinder: later up, longer away; the others stay as they are`, () => onWood(s, ONE, (q) => {
     const away = () => { q.until(() => q.W.moths[0].at === 'home'); q.r.stand(M - 150, STEP); q.tap(); let n = 0; q.until(() => { if (q.W.moths[0].at !== 'home') n++; return n > 3 && q.W.moths[0].at === 'home'; }); return n / 30; };

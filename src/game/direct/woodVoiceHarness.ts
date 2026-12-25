@@ -1,6 +1,6 @@
 /**
  * WHOEVER SPEAKS, EVERYBODY COMES: 8-9 as a gray toy (ENG-W6BASKET; the lead's picks for World 8, 12-24): `window.__play('8-97')`, DEV only; in no world's list. A toy HARNESS
- * (generalitycheck.ts exempts *Harness.ts): it names its id. Two of it: the whole (`?fixture=woodall`), and the whole with the sleeper (`?fixture=woodsleep`). No heart to lose: what is lost is a little one, back to its leaf.
+ * (generalitycheck.ts exempts *Harness.ts): it names its id. Three of it: the whole (`?fixture=woodall`), the whole with the sleeper (`?fixture=woodsleep`), and that with the last stretch (`?fixture=woodlast`). No heart to lose: what is lost is a little one, back to its leaf.
  *   A  HIS CALL: a tap, and the little one runs to where he called, and sits. It never follows
  *   B  SHE SAYS IT IN HER SLEEP, the first time he sits up on something: the moth comes up to that step, sits there and looks silly; the little one runs under it and nothing happens to it. That is the whole law, before it
  *      has cost anything (the lead, 4:19).
@@ -36,7 +36,7 @@ const rest = (s: number) => ({ pair: [3130 + s, 3420 + s], mid: 3277 + s, out: 3
 type Rest = ReturnType<typeof rest>;
 const rowOf = (W: Rest, more: Pick<WoodRow, 'pillows'> & { asleep?: true; hollows?: number[]; leaves?: number[] } = {}): WoodRow => ({
   ...WOOD_ONE_ROW, kids: [at(460), { ...at(1780), legs: 1.15, later: true }, { ...at(1836), legs: 0.8, light: true, later: true, ...(more.asleep ? { asleep: true } : {}) }], leaves: [...WOOD_ONE_ROW.leaves, ...(more.leaves ?? []).map(at), ...W.leaves.map(at)], moths: [...WOOD_ONE_ROW.moths, ...W.pair.map(at), at(W.last)],
-  hollows: [...WOOD_ONE_ROW.hollows!, ...(more.hollows ?? []), W.pair[0] + PLACE.before, W.mid, W.out], ...(more.pillows ? { pillows: more.pillows } : {}), bloom: { x: W.bloom, y: F - 128, hole: W.hole, floor: F }, door: at(W.door), out: W.door + 25,
+  hollows: [...WOOD_ONE_ROW.hollows!, ...(more.hollows ?? []), W.pair[0] + PLACE.before, W.mid, W.out], ...(more.pillows ? { pillows: more.pillows } : {}), blooms: [{ x: W.bloom, y: F - 128, hole: W.hole, floor: F }], door: at(W.door), out: W.door + 25,
 });
 const whole = (W: Rest, woodVoice: WoodRow, floors: Floor[] = [], flags: number[] = []): DirectLayout => {
   const [a, b] = W.pair;
@@ -58,3 +58,16 @@ export const WOOD_SLEEP_TOY = '8-96';
 export const WOOD_SLEEP = { ...WOOD_ALL, pillow: 2840 } as const;
 export const WOOD_SLEEP_ROW = rowOf(WOOD_ALL, { ...between, asleep: true, pillows: [WOOD_SLEEP.pillow, WOOD_SLEEP.mid + 58] });
 export const woodSleepLayout = (_s: Setting): DirectLayout => lay(WOOD_SLEEP_ROW);
+/** THE LAST STRETCH in gray (`?fixture=woodlast`; w8-9-level.md, part 8): after the first bloom a second, wider hole, and he is so warm that the littlest falls asleep on him. The moth that comes to both flowers sleeps up on a
+ *  bough between them, over the road; nobody else is on this side of the wood */
+export const WOOD_LAST_TOY = '8-95';
+export const WOOD_LAST = { hole: [4905, 5205], bloom: 5055, perch: 4725, leaf: 4650, flag: 4700, door: 5600, exit: 5705, width: 6200 } as const;
+export const WOOD_LAST_ROW: WoodRow = {
+  ...WOOD_SLEEP_ROW, leaves: [...WOOD_SLEEP_ROW.leaves, at(WOOD_LAST.leaf)], moths: [...WOOD_SLEEP_ROW.moths.slice(0, -1), { x: WOOD_LAST.perch, floor: F - UP }],
+  blooms: [...WOOD_SLEEP_ROW.blooms!, { x: WOOD_LAST.bloom, y: F - 128, hole: WOOD_LAST.hole, floor: F, pillow: true }], door: at(WOOD_LAST.door), out: WOOD_LAST.door + 25,
+};
+export const woodLastLayout = (s: Setting): DirectLayout => {
+  const L = woodSleepLayout(s), b = L.beats[0], [x0, x1] = WOOD_LAST.hole, from = WOOD_ALL.hole[1];
+  const floors = b.floors!.filter((f) => !(f.y === F && f.x0 === from)); // (the last ground, up to the wood's end, is cut in two)
+  return { ...L, width: WOOD_LAST.width, exit: at(WOOD_LAST.exit), beats: [{ ...b, x1: WOOD_LAST.width, woodVoice: WOOD_LAST_ROW, flags: [...b.flags!, at(WOOD_LAST.flag)], floors: [...floors, { x0: from, x1: x0, y: F, style }, { x0: x1, x1: WOOD_LAST.width, y: F, style }, { x0, x1, y: F + 170, style }, thin(x0, x0 + 60, -85), thin(x1 - 60, x1, -85), thin(WOOD_LAST.perch - 80, WOOD_LAST.perch + 80, UP)] }] };
+};
