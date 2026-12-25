@@ -11,6 +11,7 @@ import { bootDone } from '../game/boot.ts';
 import { setDifficulty } from '../game/difficulty.ts';
 import { DIRECT_LEVELS } from '../game/direct/registry.ts';
 import type { DirectLayout } from '../game/direct/lay.ts';
+import { stageBackdropStem } from '../game/stageBackdrops.ts';
 import { threadFixtureLevel } from '../game/threadFixtureStage.ts';
 import { sound } from '../game/audio.ts';
 
@@ -51,7 +52,7 @@ export function ToyPage({ toy }: { toy: Toy }) {
     let raf = 0;
     const look = () => { raf = requestAnimationFrame(look); const f = (engine.current as unknown as { pieces: Array<{ kind: string }> } | null)?.pieces; if (f && toy.gone(f)) setTold(false); if (toy.here && f) setHere(toy.here((engine.current as unknown as { player: { x: number } }).player.x, kind.current, f)); };
     look();
-    (window as unknown as { __toy?: unknown }).__toy = { engine: () => engine.current };
+    (window as unknown as { __toy?: unknown }).__toy = { engine: () => engine.current, /** the sky its number brings (tools/testlink/tours) */ sky: () => stageBackdropStem(toy.id) };
     return () => { cancelAnimationFrame(raf); engine.current?.stop(); };
   }, [start, toy]);
 

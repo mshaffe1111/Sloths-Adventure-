@@ -273,6 +273,14 @@ test('the second shadow is there on Easy too, her way is true in its air, and th
   }
 });
 
+test('over the last bed, on Easy, who only holds on is set down in it, softly and nobody woken; on Normal the wind has him back (W8-PITCH-2 and the lead, 12-25)', () => {
+  for (const set of ['easy', 'normal'] as const) for (const x of [-60, -20, 20, 50]) {
+    const q = new SwoopPiece(swoopRow('whole', set)), host = hostAt(), w = q.crests.length - 2, c = q.crests[w]; q.crest = w; Object.assign(q.f, { mode: 'perch', x: c.x + x, y: c.y, vx: 0, vy: 0, t: 1 }); q.thumb.down(1);
+    while (host.t < 10 && q.crest === w && !q.lost) { q.step(DT, host); host.t += DT; }
+    assert.equal(q.crest === w + 1 && !q.lost && !q.woken, set === 'easy', `${set}, from ${x}: crest ${q.crest}, lost ${q.lost}, woken ${q.woken}`);
+  }
+});
+
 test('the help comes after the third loss in one valley; and once three valleys have had to give it, it stays (the lead, 12-24)', () => {
   const at = valleys.filter((i) => !WHOLE.waves[i].warm), q = new SwoopPiece(WHOLE), p = q as unknown as { missed: number; backs: number };
   const lost = (i: number, n: number) => { p.missed = p.backs = n; return overDip(q, i)?.k ?? 0; };

@@ -216,8 +216,8 @@ export class SwoopPiece implements StagePiece {
       this.crest = i; this.missed = 0; this.backs = 0; host.respawnAt(c.x, c.y);
     }
     if (!this.back && this.nearBy() && f.mode !== 'dive' && f.mode !== 'settle' && f.mode !== 'perch' && !f.dropped && f.x > this.past) { this.log.push({ what: 'gust', v: 0, t: host.t, x: f.x, y: f.y }); this.fall(host, true); }
-    // (nobody hangs there for ever: missed the last gap this often, and he need not even let go: over the middle of it the leaf sets him down)
-    if (!this.back && this.nearBy() && this.missed >= AGAIN.enough && (f.mode === 'glide' || f.mode === 'rise') && f.x > this.past - 70) f.mode = 'settle';
+    // (nobody hangs there for ever: missed the last gap this often, or on Easy from the first, and he need not even let go: over the middle of it the leaf sets him down)
+    if (!this.back && this.nearBy() && (this.missed >= AGAIN.enough || !!this.row.warm) && (f.mode === 'glide' || f.mode === 'rise') && f.x > this.past - 70) f.mode = 'settle';
     // (dim till it is time; one swell to let go, as he comes to where he should; dim; one swell to open. "Here" is not "now": W8-PITCH-2)
     if (this.crests[this.crest].quiet && Number.isNaN(this.watcher.seen)) { const w = this.watcher; w.still = f.mode === 'perch' && !held && !this.back ? w.still + dt : 0; if (w.still >= QUIET.still) w.seen = host.t; }
     { const c = this.crests[this.crest], on = f.x - c.x - c.flat[1], calls = !this.back && this.nearBy() && this.missed >= CALL.after && f.mode !== 'settle' && (f.mode === 'dive' || !f.dropped), now = f.mode === 'dive' ? on > 0 && this.tops.at(f.x) - f.y < CALL.low : f.mode !== 'perch' && on > CALL.at[0] && on < CALL.at[1]; this.call += ((calls ? (now ? 1 : CALL.dim) : 0) - this.call) * Math.min(1, dt / CALL.swells); }
