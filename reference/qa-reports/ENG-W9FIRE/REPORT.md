@@ -94,3 +94,39 @@ An ember blackens the bark it rolls over. Black bark holds him 0.7 s (Easy 1.0),
 
 ## Learned
 A roof he must not hop is a floor he can walk on: ask the search player before believing it. A bot with an older skill for the same thing (here World 6's roots) plays that one, and the new skill is never run: change the new one and see that the numbers move.
+
+# 9-4, the cold read's nine rulings (work in progress, Fri 12-25, 5:55 PM ET; code 464c2811e)
+Page: `--toy w94` gray, `--toy w94p` in ART-W6's paint (4a2bd05c4 is merged in; it plays on the new layout, I looked at it once, sideways).
+
+| Ruling | State | What it does now |
+|---|---|---|
+| 1 a real throw | IN | a tap whose flight goes by over the bowl puts it in, the first one too: hop and hit it on the way up. At the top of the hop from far off it flies over; close under the lamp it knocks on the bowl, and the lamp swings. About two of three hits out of a hop go in. From the ground, settled, never before the sixth |
+| 2 the picture stays | IN | till the lamp burns and 0.4 s more |
+| 3 two cords | IN | from the ground the long cord burns, and its petal comes to him; from the block the short one, and that opens the way. Who lights the way first has left the petal |
+| 4 the light from above | OUT of the level | taken out. gaze.ts and its piece are still there, used by no level: delete, or keep for another? |
+| 5 the foot in the dark | NOT NEW | it was already in the version they read, and they saw "a wall". So it does not read: open |
+| 6 all five lit | IN | upright too, together, for 1.2 s before the light goes on |
+| 7 the little coal | IN | out of the bowl, after him, waits when he waits; he looks back at it once; it lies down on the mat |
+| 8 they do what he did | IN | at the second lamp: nothing flies; he hops, the light hops; he ducks, it ducks; each thing he did hangs in the dark as a small coal, low or high; then they come in his order, as far apart. The five are his too: what he does there, or, if he does nothing, the last five things he did |
+| 9 a breath, and both ways the same | IN | nothing sets off while he is getting up on the block; up there 0.8 s more. Upright a coal comes out nearer and glows longer: the same 1.8 s from first glow to the light's end |
+
+The stretch from the block to the slow coal: 7 coals at the most, was 9.
+
+## Checked, by me, on 464c2811e
+| What | Result |
+|---|---|
+| tsc | 0 errors |
+| tapCoal; fireLine, sfxRec, pieceSounds, ciTests; lampRoadReach | 10; 38; 4 pass, 0 fail |
+| ... of it: a hand that hops and ducks at random | 8 hands at each of the two places, both settings: each got its own things back, in order, within 0.12 s |
+| Built page, Normal | child both ways, late sideways, never-stops upright: 66 to 76 s, no heart lost, longest still thumb 3.9 s |
+
+On the build before (its last road 90 px longer): Normal 6 of 6 and Easy 5 of 5 won, one heart lost once by the child's thumb upright; bots 36 of 36, 68 to 117 s; emberBranch 9 pass; generalitycheck PASS.
+
+**Not checked:** Easy, and two of the six Normal plays, on this very build; the petal's way to him seen on the page (tested headless only); the notes the light answers with, by ear; the full suite, the lock, drawcheck, clipcheck, a real phone.
+
+## Tomorrow
+1. 9-4: ruling 5; look at the petal and the knock on the bowl on the page; ART-W6 to look at w94p again (the hanging coals, the little one and the petal lamp are not painted); "the dark gets hills" (the lead, 5:18 PM): I don't know yet what is meant, ask.
+2. 9-3's second half, the lead's four: no four hearts lost by the never-stopping thumb (after two in a row the next one comes late enough to be seen); black bark seen to fall once, right at the start, where it costs nothing; name whom he grows fond of BEFORE laying it; sideways the lava in the picture while he is on top.
+
+## Learned
+`git fetch --depth=N` of a commit my own branch is built on cuts this clone's history there, and the toy build then says main's release is missing. The release was not missing. Fetch such a commit without `--depth`.
