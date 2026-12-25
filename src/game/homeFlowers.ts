@@ -40,6 +40,8 @@ export const HOME = {
   greets: [1.1, 0.4], first1: [2, 1], sooner: [260, 110], up2: 0.5, high2: 120,
   /** in the dark half he floats: every throw takes so many times as long */
   floats: 1.25,
+  /** and every head there has so much more patience: in the dark he looks first and flicks then (s) */
+  patient: 0.3,
   /** THE BEAT: he sits on a tall one's head so long, and a flick in that time throws him on (s; Easy; any fresh touch is one, from the moment it comes down); on the first head of a road, where the rhythm begins, so much longer; one that came so long before he landed counts too */
   sit: 0.5, sitEasy: 0.72, first: 0.4, early: 0.16, spring: 0.07,
   /** and in the black, with nothing but his breath to see by, he feels his way: so much slower (px/s) */
@@ -147,9 +149,9 @@ export function liftAt(s: Pick<HomeRun, 'from' | 'to' | 'pad' | 'slow' | 'sits' 
   return { x: s.from.x + (s.to.x - s.from.x) * u, floor: s.from.floor + (s.to.floor - s.from.floor) * u - 4 * u * (1 - u) * high };
 }
 /** how long he may sit on this head (s) */
-export const sitOf = (s: Pick<HomeRun, 'pad'>, easy: boolean): number => (easy ? HOME.sitEasy : HOME.sit) + (s.pad === 0 ? HOME.first : 0);
+export const sitOf = (s: Pick<HomeRun, 'pad' | 'slow'>, easy: boolean): number => (easy ? HOME.sitEasy : HOME.sit) + (s.pad === 0 ? HOME.first : s.slow > 1 ? HOME.patient : 0);
 /** how far a head is bowed under him (px) */
-export const bowOf = (s: Pick<HomeRun, 'liftT' | 'pad'>, easy: boolean): number => 34 * Math.sin(Math.min(1, s.liftT / sitOf(s, easy)) * Math.PI * 0.6);
+export const bowOf = (s: Pick<HomeRun, 'liftT' | 'pad' | 'slow'>, easy: boolean): number => 34 * Math.sin(Math.min(1, s.liftT / sitOf(s, easy)) * Math.PI * 0.6);
 /** where he is thrown next from the head he sits on, or the first of the road if he is only just lifted: the head, or the ground at the road's end */
 export function aheadOf(r: HomeRow, s: Pick<HomeRun, 'lift' | 'pad' | 'taken'>, k = s.pad): { n: number; to: Place } {
   const f = r.flowers[s.lift], road = f.road!;

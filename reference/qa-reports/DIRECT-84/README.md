@@ -41,6 +41,14 @@ Not part of the toy Matt plays; the first try at the level's second half. He sta
 - **Not known: whether a small child finds it a dream or a worry.** Nobody has played it. It is dark, and quieter than anything else in the toy.
 - `dark-upright.jpg`, `dark-sideways.jpg`.
 
+### After W8-PITCH-1 played it cold ("a dream, not a worry"), 7:25 PM
+- **The walk between the two rides is part of the dream.** Each step has its note, and small flowers open before his foot, on over the gap to the next bough, and fold again behind him. Before his foot and not under it: upright, what lies behind him is out of the picture. The low road's rule and its boughs are as they were. `dark-walk-upright.jpg`, `dark-walk-sideways.jpg`.
+- **A late thumb holds every head there.** Real touches on the first and second head, flicks and taps, four each: 0.57, 0.67 and 0.77 s after landing all threw him; later than 0.8 s lets him down. In the light the beat is as it was.
+- **The last picture comes before the button.** It was cut off by any touch after the door. Now he stands 0.7 s first, and a late press then does no harm (one press put in there by a script, upright and sideways); every flower he left sounds as the picture passes it, the ones he took are silent. A touch once the picture moves still ends it.
+- **The great flower he wakes on throws him** when he flicks on it: high and soft, a step towards home.
+- Real touches: home in all seven plays (flicks 0.3 and 0.5 s and taps 0.3 s, upright and sideways; taps 0.5 s upright), 10 beats, none missed, 0 tries lost, 23.5 to 24.9 s on the page. A held thumb: not home, one try lost.
+- **Not known: how it sounds.** I can check that the notes are asked for, not hear them.
+
 ## A held thumb does not get him home
 Real engine, 60 s, the thumb leaning home and never lifted, with and without jump held: one try lost, no beat made, still 3760 px or more from the door. On the page, 30 s: not home, one try lost.
 

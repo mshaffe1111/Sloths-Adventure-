@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { backTo, breathOf, flight, lose, HOME, type Hero, type HomeEvent, type HomeRow, homeFaults, type HomeRun, lightAt, newHome, stepHome } from './homeFlowers.ts';
+import { backTo, breathOf, flight, lose, HOME, type Hero, type HomeEvent, type HomeRow, homeFaults, type HomeRun, lightAt, newHome, sitOf, stepHome } from './homeFlowers.ts';
 import { homeFlowersLayout } from './direct/homeFlowersHarness.ts';
 
 const DT = 1 / 30, ROW: HomeRow = { id: 't', door: { x: 0, floor: 0 }, bed: { x: 2000, floor: 0 }, flowers: [{ x: 500, floor: 0, kind: 'low', road: [{ x: 380, floor: -290, under: 0 }, { x: 240, floor: -290, under: 0 }], down: { x: 60, floor: 0 } }, { x: 750, floor: 0, kind: 'high' }, { x: 1200, floor: 0, kind: 'old' }, { x: 1600, floor: 0, kind: 'low', road: [{ x: 1450, floor: -290, under: 0 }], down: { x: 1300, floor: 0 } }] };
@@ -71,6 +71,8 @@ test('the dark half begins on the way home, with what he took already taken, and
   const r: HomeRow = { ...ROW, dark: { took: [0, 1] } }, s = newHome(r); assert.deepEqual(s.taken, [true, true, false, false]);
   steps(r, s, at(1990), 1); assert.equal(s.phase, 'before', 'the light waits for him'); const ev = steps(r, s, at(1900), 0.1); assert.equal(s.phase, 'home'); assert.ok(!ev.includes('flies'));
   assert.ok(steps(r, s, at(1600), 0.1).includes('lifts')); assert.ok(flight(s) > 1.2 * flight({ ...s, slow: 1 }));
+  // (a hand more than half a second late, and as long again as it takes to flick, still holds every head there; in the light the beat stays as it was)
+  for (const pad of [0, 1, 2]) assert.ok(sitOf({ pad, slow: s.slow }, false) >= 0.8); assert.equal(sitOf({ pad: 1, slow: 1 }, false), HOME.sit);
 });
 test('the toy`s roads are sound, and a road too dark between two sure lights is refused', () => {
   for (const way of ['whole', 'road', 'dark'] as const) for (const b of homeFlowersLayout(way).beats) for (const r of b.homeFlowers ?? []) assert.deepEqual(homeFaults(r), []);
