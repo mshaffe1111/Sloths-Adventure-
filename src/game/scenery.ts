@@ -25,7 +25,7 @@ import { warmFloraArt, sceneryFlowers, paintShrub } from './paintedScenery.ts';
 import { isRich } from './rainforest.ts';
 import { drawHigh, dropHigh, highCover, highOf, highTop, highReady, type Climb } from './highBackdrop.ts';
 import { backdropStage, canopyFor, paintedFor, peekPainted, onPaintedReady, hasPainted, keepOnly, onSetGone, setFailed, setIn, fetchSets, setNamed, showNamed, lateStem, FADE_IN_MS, type PaintedSet } from './paintedBackdrops.ts';
-import { hourShown, SKY_HOURS, skyHour } from './skyHours.ts'; // (ENG-W6A)
+import { hourShown, softLight, SKY_HOURS, skyHour } from './skyHours.ts'; // (ENG-W6A)
 import { isLean } from './lean.ts'; // (ENG-LIGHT)
 import { w5Mood, type W5Mood } from './w5Backdrop.ts';
 import { hourPart } from './hourRow.ts';
@@ -1455,6 +1455,8 @@ export function poolFor(look: Look, world: number): { col: string; a: number } {
   // (a stage in an hour of its own: the hour's, skyHours.ts)
   const hour = hourShown();
   if (hour) return hour.pool;
+  const soft = softLight();
+  if (soft) return soft;
   let p = poolCache.get(look);
   if (p) return p;
   const cfg = POOL[world] ?? POOL[1];

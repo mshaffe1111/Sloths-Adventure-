@@ -1,31 +1,41 @@
-# 9-1 Pepper Air, second round (ENG-W6LEAF, Fri 12-25)
+# 9-1 Pepper Air, third round (ENG-W6LEAF, Fri 12-25)
 
-**Pages:** gray `python3 tools/testlink/build.py --toy w91`, in ART-W6's paint `--toy w91p`: one layout, one set of rules. The pictures here are of the painted one, played by the late thumb.
+**Pages:** gray `python3 tools/testlink/build.py --toy w91`, painted `--toy w91p` (ART-W6's 807863ca7 is in): one layout, one set of rules.
 
-**What he does.** Flick up and leave the thumb: he bounces. Lean steers, lift gets him off. Pull down in the air: hard ground throws him high; soft earth keeps the stick and it grows. A stick lasts 7 landings on hot ground (Easy 9). A long stick grows a tall tree. Any tree gives a whole new stick.
+**Who is he fond of, and what does that one do?** The jaguars he bounces on. A tree beside one gives it shade: it rolls into it and sleeps there. At the end the last one, who threw him into the pool, comes in too and floats on his back; who climbs on his belly now is not thrown, he may lie there and is carried to the far rim. No word, no skill, nothing to lose.
 
-## The lead's points, 3:56 and 4:00 PM
+## After SCOUT-W7's cold reads
 | | |
 |---|---|
-| Stuck at the high step | on the same spot five times, pushing on: he pushes the stick in by himself. A thumb that only ever holds right gets out |
-| Bellies where a plain bounce does not come down | yes, but the third lies hard by the rock, so nobody is stuck there |
-| Three soft places, Easy four | gaps 480, 560, 590 px |
-| How far a half worn stick goes (measured) | **Normal 692 px, Easy 1034.** The level is refused over 660 / 1000 (`stick.ts` REACH) |
-| Petals past the second soft place | hang and stay: a stick pushed in reaches them, half worn too; a plain bounce and a jump off that place's tree do not |
-| One line | "Pull down. Higher!", gone once he has done it. "Flick up and leave your thumb there." only as help |
-| After the wall | two shelves up by bellies, the peak, then four bellies down: throws of 401, 480, about 530 and 590 px, the last into the basin |
-| Shade | dark, in the crown's shape |
+| Shade for a jaguar | the nearest within 440 px of a tree. The picture shows both. With and without a tree the way on stays open (tested, both soft places) |
+| The thumb while he fans himself | left on the glass, it counts as soon as he is up |
+| All of him carries | head, shoulders, hind paws 130 px, the belly 300 and more; walked past on foot, he opens one eye |
+| The stick's wear is seen | whole, he rides high over the ground; at the last he hops on a stump. Bits break off, it smokes, the last landing glows and cracks. Normal has 8 landings now (was 7), Easy 10 |
+| "Pull down. Higher!" | stays till he is over the wall. A pull by accident had ended it |
+| "Flick up and leave your thumb there." | six seconds, once, only on the first ground |
+| Soil | leaves come out of it already |
+| The haze | World 9's old dark patch behind him; ART-W6 made it light |
+| The stairs | one mirrored, one cub (small bounce, no difference in the way). Folded paws and a tail over the nose need a drawing |
+| Sideways on the way down | the picture opens 1.55 times at the most, he is 45 px high, the next belly is in it. For that the throws are a little lower: about 366, 409, 445, 475 px |
+
+**A number put right.** Easy's reach of a half worn stick is **877 px, not 1034**: a jaguar had carried him in my measuring. The level is refused over 850 now. Normal stays 692 (refused over 660).
 
 ## CHECKED
-- Built pages, real touches, Normal, both ways up: late, child, never stops, only holds: all 8 get out, painted 42 to 88 s, gray 40 to 64 s (`pepperplay.mjs`).
-- In the engine, both settings: a hand that knows 37 to 42 s; twelve random children each and the one that only holds: all out.
-- 47 tests of the stick, the heat and the sounds on the last state; 218 in 22 files one merge earlier. tsc 0, generalitycheck, artcheck, draw check (gray and paint, both ways up), smoke of the painted page: PASS.
-- Found by the restless thumb and put right: beside the wall the crown ended a foot short of the rock, and he bounced in the gap for good.
+Built painted page, real touches, Normal, both ways up: late, child, never stops, only holds: all 8 out, 42 to 61 s. Gray sideways, all four, one small merge earlier: 46 to 59 s. In the engine twelve random children on each setting, and the one that only holds, before the last merge: all out. 57 tests on the last state, 223 in 22 files just before it; tsc, generality, artcheck, draw check (both), smoke: PASS.
 ## NOT CHECKED
-No real child, no real phone; Easy on the page; the full suite; the lock of the live levels.
-
+A real child, a phone, Easy on the page, sounds by ear, the full suite, the lock of the live levels.
 ## What I do not trust
-- A sure hand needs about 42 s, not 60.
-- The random children plant 2 to 7 trees. Whether a child ever asks "here, or three more bounces?" only a child can say.
-- Sideways on the long way down the picture opens so wide that he is small.
-- In paint a dark round haze stands behind him against the pink sky. It is not the stick's; I have not looked for whose.
+- One jaguar only lies near soft earth. Who plants just at the wall gives shade to nobody.
+- He sleeps half behind the trunk and half behind Pokey. Small trees cover only his head.
+- The restless thumb is still put back three times.
+
+## The real level's other 80 seconds (a proposal; nothing of it is built)
+1. **Bare feet first (8 s).** One small hot plate before the stand: he hops, "ow". Now he knows what the stick is for.
+2. **Thorns between the plates (10 s).** Feet don't go there, the stick does. New: on it he is safer than beside it.
+3. **The sleeper who breathes (12 s).** His belly goes up and down, slowly. Up it throws far, down only a little. New: he waits for it.
+4. **The low roof (10 s).** A pushed-in stick bumps his head; a worn one just fits under. New: a stump is good for something.
+5. **Three soft places up a slope (12 s).** Each crown is the next step. New: he plants his own stairs.
+6. **The cub on the hot plate (10 s).** No shade near, soft earth beside it. Nobody has to. Who plants there finds it on the stairs later, asleep on its mother.
+7. **The peak (8 s).** The picture goes back once over the burnt land: only his trees are green, somebody lies under each. Far up, a throat is cleared.
+8. **Two big ones nose to nose over a gorge (10 s).** Belly to belly and back, higher each time, then over. New: he gathers height.
+Together 80 s. If one must go: 8 first, then 2.
