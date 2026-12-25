@@ -1,26 +1,27 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8. Thu 12-24, 10:33 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8. Fri 12-25, 12:12 AM ET. SHUT DOWN FOR THE NIGHT.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it; REPORTED = a helper said so. Every time comes from `date`.
 The lead's branch: `claude/practical-hopper-ddpvwh` (the only one this session may push). Helpers read RULES.md, cards and methods from `ccr-30301e37-pzupmq`.
-Everything before, with every hash and ruling: `reference/archive/status/2026-12-24-0634pm.md`, `2026-12-24-0602pm.md`, `2026-12-24-0546pm.md`, `2026-12-24-0514pm.md`, `2026-12-24-0440pm.md` and `2026-12-24-noon-to-0404pm.md` (and the ones it names).
+Everything before, with every hash and ruling: `reference/archive/status/2026-12-25-0012am.md`, and the pages it names.
 
-## MATT'S WORDS THAT STEER TODAY
+## MATT'S WORDS THAT STEER
+- 12-24, 10:55 PM: "After the merge lets start ahutting down for tonight". DONE: every lane is closed, no lane look is set. Nothing starts until he writes.
 - 12-23, 9:53 PM: "Let's push everything we can to GitHub." Finished work goes out as release PRs; he merges each ("Create a merge commit").
 - 12-24, 1:26 PM: "You can make these decisions. You don't have to ask me for this stuff." Names, wording, design: the lead's. Releases, first pictures, spending: his.
 - 12-24, 3:32 PM: "let's actually start working on World 8 and getting the prototypes down ... I will let you pick the best of all of them. And go from there."
 - His bar: 4-9 "dont ever half ass a level like this again"; 7-2's flat faces "Never allow this quality ever". No level goes out before the lead has played it whole at phone size, both shapes, and Matt has seen pictures.
 
-## WAITING FOR MATT
-#101 MERGED 10:56 PM 12-24 (main 3de665660b4a00b3aa6b3e8981693a67f6aa3e8f, 0.10.24); APK v0.10.24-69 up, checked and sent to Matt; test link renewed (version 1798171379-3bf2); website run 51720597223 running. MATT 10:55 PM: "After the merge lets start ahutting down for tonight": every lane stops by 11:40 PM. THE MERGE OF 101. Else nothing blocks. Welcome: his words on the ten sketches on his phone and on 8-6's parachute (picture sent 4:53 PM). Told him: ENG-LIGHT's session is barred from the lock, the seeds and the draw check; only he can open them there. STEPS (9:05 PM): ENG-STEPFOOT ba7b38f7f52df578a533ee403cdec70e392f3f44 JOINS, decided 9:20 PM (all six meant turns heard; the slowest 231 ms later than live; the fallback 9730e7306 has READ-1's yes to stand ready: as fast as live, but it also ignores him as often as live, 1,392 of 4,320 turns heard against 3,240). Its proof: 468 of 468 control tests and 30 of 30 / 24 of 24 on the page (READ-1); waits for the 20 real strokes and the count, 9:45 PM. If it fails, live rules stay tonight. 7bf2338bd is dead. 7-2's odd play was the scripted child's hand, not the level (CHECKED by touch on 281897ead, ENG-BOTS2). NO DRAWN THUMB, RING OR ARROW anywhere (Matt 10-26 and 10-29): Dot and her words only; every World 8 builder told 9:12 PM.
-0.10.23 LIVE since 5:08 PM (CHECKED). Told him: World 7's merge about 7:45 to 8:15 tonight.
+## WHAT IS OUT: 0.10.24, WORLD 7 (CHECKED)
+PR 101 merged 10:56 PM, main 3de665660b4a00b3aa6b3e8981693a67f6aa3e8f. Website LIVE 12:08 AM (32 of 32 jobs, gh-pages e6cb19ca6, deployment success). APK v0.10.24-69, sent to him in the chat. Test link renewed, version 1798171379-3bf2.
+Known faults in it, all told to Matt: 7-4 stutters about 1.3 s at each start; 4-8's monkeys see-through belly in five poses. Both cured for the next release.
 
-## WORLD 7, 0.10.24: THE HEAD THAT SHIPS is 281897eadd37841d6e4bc2090a07f501532a9712 (t-eng-w6a). Nothing goes onto that branch any more.
-The game of bcaac3325, plus the photograph's cure (photoFit.ts: 7-10's pencilled line lay under the words box sideways; diff and stills CHECKED), one journal line of 7-3, two tests, papers.
-GREEN: run 51686158207, 31 of 31, ended 7:31 PM (CHECKED). **PULL REQUEST 101 OPEN since 7:32 PM ET**, t-eng-w6a into main, not a draft, clean; the lead is subscribed. WAITS FOR MATT TO MERGE ("Create a merge commit").
-After his merge about 65 minutes; then check the page, the deploy and the APK's own file name.
-Green: buildcheck alone (123 / 124 ms of 150), build, chunks on the head; paint parts 1 to 3, draw check 58 + 20, slotcheck, lock, thingsee, clip, bots, Play Store checks, old saves on bcaac3325 (REPORTED); all ten played whole by the lead on the tree as it grew (CHECKED).
-Speed: all ten under 1.2 of 4-3 in the middle frame (REPORTED). NOT MET: 7-4's slide by itself 1.37 / 1.31; 7-9 sideways, great face 1.37, frames over 50 ms 10 to 20 in 100. Told Matt; next release.
-Known and shipped: 7-6's small broken plant at x 4,167 and 13,795. If 1-1's build time goes red, run once more before hunting.
+## MORNING, IN THIS ORDER, once Matt writes
+1. ENG-W6A: joins 18, 19, 20, 21 (yes given), then the open suite and gates. ENG-LIGHT: build and checks of 116d7660e. DIRECT-63: whole suite and draw gate on b680349c5. DIRECT-59: its own order. ENG-W6MUD: rest of the monkeys. REL-52: 129a294ed (two long tests cut, twelve parts) to ENG-W6A.
+2. World 8: every toy branch merges main 3de665660 first (t-eng-w5f, t-direct-65, t-eng-w6basket have). Testers: 8-2 eae84e651, 8-9 bb275d5ee, 8-6 once merged, 8-5 cold.
+3. Ask Matt once, when he is at the prompt: 8-8's cat about $1, 8-7's hammock $0.57, 8-3's painting about $1.60.
+
+## WAITING FOR MATT
+Nothing blocks. Welcome: his words on the ten sketches, 8-6's parachute, 8-6 in paint (sent 11:16 PM), whether 8-5 is hard enough. Only he can open the lock, the seeds and the draw check for ENG-LIGHT's session (told once).
 
 ## WORLD 8: the plan is `reference/design/v2/w8-picks.md` (rulings at the bottom win). All nine are whole and playable in gray.
 From every place he can stand or hang there is a way on or back. A toy's heart 80 to 110 s for a hand that knows it, the LEVEL 2:00 or more, never stretched for the clock. Each page stays as it is until Matt has played it. freshThumb.ts in every toy that puts him back.
@@ -38,20 +39,12 @@ From every place he can stand or hang there is a way on or back. A toy's heart 8
 | 8-10 | the Monarch | DIRECT-65 | ON HIS PHONE, renewed 10:03 PM: 6ac76214356a72103214615efe30d50fa309e3b4 (page c3eba8a1-0425-4b57-8134-eba33e359a82, version 1798167788-232c, `--toy w810`). W8-PITCH-1 YES. Rests. For the paint: eyes open she is almost black on black |
 
 ## THE RELEASE AFTER WORLD 7
-ONE JOINER: ENG-W6A, begun 6:30 PM on 281897ead, LOCAL until Matt has merged; REL-52 second reader; full set once on the finished tree. Nothing of World 8 in it. HOW TO REBUILD ITS TREE: `reference/handoffs/after-world-7-tree.md`. SEVENTEEN in (10:12 PM). No new branch.
-- HELD THUMB, LIVE FAULT: DIRECT-59 3fd33492688b10f956dc29d83ff044d556daca41, the lead's yes to the stills. The search for touched tests grew from 316 to 716 files (9:49 PM), alone on the machine; then the draw check, the bots (record layouts 1 to 160 for EXPERT NORMAL only, bound 0.5, never re-run with another number), the table of four skills. THE MORNING. 5-1's red one is the script's hand at x 15,229; a restless hand (flick every 0.4 to 0.7 s) must be through within 3 falls in 18 of 20, else it is a real trap. Joins after DIRECT-63's loading.
-- LONG RUNS die when a container falls asleep (two tonight): only as a background task of the tool, in parts, each writing what is done.
-- CONTROLS, LIVE FAULT: a quick flick up leaves that thumb deaf to a push sideways; ENG-STEPFOOT caf71f989fe42c07f9a70ed60ef5c6d58a77348a (meant pushes heard 37 to 77 in 100), READ-1 has it. Next after its join: the second flick of a thumb that stayed on the glass.
-- Cut-off plants: ENG-W6MUD b5ef3dadf531e67ea0125da66d8e1e9ca2e3848c, 34 mended, yes; lock, picture check, whole list running, then REL-52.
-- 7-6's fresh push up under his own roof: ENG-W7DIG f4a626025f7161254afeaaf2d3888c577c4417e5 (READ-1 has it).
-- 4-9's door walls: DIRECT-64 161ad0132d8ddaa15488d2b73e4370bd24b4663c, yes; trap finder on three more layouts of Worlds 1 to 3.
-- Story pictures: DIRECT-62 928271245 and 7db0a5196 in ("Hello, Grandpa" in World 10's own light), yes; 5, 6, 10 in; 7 (tea at the Queen's table), 8 and the carving 915bcc49745bcda9ba42925b20f2975b8d96e0f6: yes, but the Queen must stand whole in the beat about her; then to ENG-W6A.
-- The next level's pictures fetched early: DIRECT-63 f5088d192b340e8511ed4660c6fa3999173332ae, join 17 (clean; 30866f892 is dead), HELD FROM RELEASE until its suite and draw gate are through; picture lists recorded after the LAST join (about 25 min). Seen on the way: 4-9 on an empty phone opens bare, before this join too: ORDER to DIRECT-63: floor, walls, climbs, dangers and Pokey load first, scenery last, a commit of its own.
-- Speed: ENG-LIGHT 1c085116b, 7-9 sideways 1.12 to 0.86, great face 0.84, frames over 50 ms 20.6 to 4.4 in 100: MET (REPORTED); 7-4's slide at 75 % (6c852db92): yes both ways up, full size whenever it stands; walks owed. Lock, seeds, draw check NOT RUN by them (barred); they come with the joined tree's own set. 9eb0caf9a6f6b7eed5b2fc68a6f7ebe3a1f37d30 (7-6 and 7-2 long frames nearly halved): the lead's yes, joins when its slow files are green. DIRECT-52: 7-2's squeezed short slabs, sheet 11:15 PM.
-- Door signs 44d498fec: in (join 10), yes. Plant 20: joined (24 in its place).
-- REL-52 after World 7: twelve parts alone save nothing (measured); darkBots.test.ts (47 min) and w3Tower.test.ts (41 min) cut by whole tests, then twelve parts: about 15 minutes off every run.
-- A TEST HAND LIFTS: every flick in a test or player lifts the finger after 0.1 to 0.25 s, and one run holds it (8-5 at 53e179f93: green tests, yet no ordinary flick got over the lamps, because the test hand never let go; found by DIRECT-64 by touch).
-- Player tools: thumbs live inside the page (`--inpage`); touches sent from outside a slowed page arrive 0.17 to 1.2 s late. Older list: in the archived pages.
+ONE JOINER: ENG-W6A. Tree, order of joins, what each lane still owes: `reference/handoffs/after-world-7-tree.md` ("the last words" at its foot are the newest). Seventeen in; nothing of World 8 in it. Lock, seeds and draw check run on the joined tree.
+- HELD FROM RELEASE: join 17 (loading) until its suite and draw gate are through; the held thumb joins last and nothing of it yet. 5-1's red one at x 15,229: a restless hand must be through within 3 falls in 18 of 20, else it is a real trap.
+- LONG RUNS die when a container falls asleep: only as a tracked background task, in parts, each writing what is done.
+- A TEST HAND LIFTS: every flick in a test or player lifts the finger after 0.1 to 0.25 s, and one run holds it.
+- NO DRAWN THUMB, RING OR ARROW anywhere (Matt 10-26, 10-29): Dot and her words only.
+- Player tools: thumbs live inside the page (`--inpage`).
 
 ## KEEP
-Lane looks every 30 minutes; about 25 machines is the ceiling, one stays free for Matt; every lane's push carries [skip ci]. Hugging Face about $48 by the log, $10 stays.
+Lane looks every 30 minutes while a lane runs; about 25 machines is the ceiling, one stays free for Matt; every lane's push carries [skip ci]. Hugging Face about $48 by the log, $10 stays.
