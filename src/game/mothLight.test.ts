@@ -10,9 +10,9 @@ import { MOTH_LIGHT, type MothLightPiece } from './pieces/mothLightPiece.ts';
 
 /** at lamp `k` he lets go after `deg` of her round (0: where she comes on to it, on the near side; 90: the top, or the foot where she goes round the other way) with a flick whose finger lifts `off` s later
  *  (DIRECT-64: an ordinary one, 0.1 to 0.25 s; 99: it stays, and his leaf opens), and this thumb after it; `before`: where he let go at the lamp before, over the same gap */
-const go = (k: number, deg: number, off: number, then: Pad, before = 90) => {
+const go = (k: number, deg: number, off: number, then: Pad, before = 90, lean: -1 | 0 | 1 = 1) => {
   const sim = mayHurt(chairToy(MOTH_TOY, (z) => mothLayout('light', z), 'normal')), p = sim.p, big = sim.platforms.filter((q) => q.height > 120).sort((a, b) => a.x - b.x), piece = (sim.e.pieces as unknown as MothLightPiece[]).find((q) => q.kind === 'mothLight')!;
-  const L = piece.lamps, first = L[k].after ? k - 1 : k, bank = L.slice(0, first).filter((z) => !z.after).length, round = () => (Math.abs(piece.a - Math.PI) * 180) / Math.PI, FLICK: Pad = { right: true, jump: true };
+  const L = piece.lamps, first = L[k].after ? k - 1 : k, bank = L.slice(0, first).filter((z) => !z.after).length, round = () => (Math.abs(piece.a - Math.PI) * 180) / Math.PI, SIDE: Pad = lean > 0 ? { right: true } : lean < 0 ? { left: true } : {}, FLICK: Pad = { ...SIDE, jump: true };
   sim.stand(big[bank].x + big[bank].width - 200, big[bank].y);
   if (first) { sim.frame({}); piece.m.x = L[first].waits.x; piece.m.y = L[first].waits.y; }
   let since = -1, one = first === k;
@@ -39,15 +39,18 @@ test('an ordinary flick gets him over at every lamp, whether his finger lifts so
   }
 });
 // (the lead, 12-25, after DIRECT-55: he was back in her hands a quarter of a second later, as if nothing had happened)
-test('too early at the first two he is back on his own bank; on the way down and along the foot he falls', () => {
-  for (const k of [0, 1]) for (const [off, then] of FLICKS) { for (const deg of [30, 50]) assert.equal(go(k, deg, off, then).end, 'his bank', `lamp ${k + 1}, ${deg}`); for (const deg of [210, 250]) assert.equal(go(k, deg, off, then).end, 'fell', `lamp ${k + 1}, ${deg}`); }
+// (the lead, 12-25, 5:19 PM, after READ-1 flew back with his thumb on the ledge: "nothing ever ignores his thumb". Before, too early was back on his bank whatever his thumb said)
+test('too early at the first two: his thumb on the ledge, and he is over; on his bank, or nowhere, and he is back there. On the way down and along the foot he falls', () => {
+  for (const k of [0, 1]) for (const deg of [30, 50]) for (const off of [0.1, 0.25]) { assert.equal(go(k, deg, off, {}, 90, 0).end, 'his bank', `lamp ${k + 1}, ${deg}, no thumb`); assert.equal(go(k, deg, off, { left: true }, 90, -1).end, 'his bank', `lamp ${k + 1}, ${deg}, left`); }
+  for (const k of [0, 1]) for (const deg of [80, 110]) assert.equal(go(k, deg, 0.1, { left: true }, 90, -1).end, 'his bank', `lamp ${k + 1}, ${deg}, left where he could be over`);
+  for (const k of [0, 1]) for (const [off, then] of FLICKS) { for (const deg of [30, 50]) assert.equal(go(k, deg, off, then).end, 'over', `lamp ${k + 1}, ${deg}`); for (const deg of [210, 250]) assert.equal(go(k, deg, off, then).end, 'fell', `lamp ${k + 1}, ${deg}`); }
 });
 test('who never lets go is carried round five times, and then the fireflies go to sleep and he falls', () => {
   assert.equal(go(0, 1e9, 0.1, {}).end, 'fell');
   assert.equal(go(0, 4 * 360 + 130, 0.1, RIGHT).end, 'over', 'in the fifth round he still can');
 });
-test('the petal: a little early he has it, and is just over; later it is out of his way, and too early he is back without it', () => {
-  for (const [off, then] of FLICKS) { for (const deg of [72, 82]) assert.deepEqual(go(1, deg, off, then), { end: 'over', petal: true, at: 1 }, `${deg}`); assert.deepEqual(go(1, 45, off, then), { end: 'his bank', petal: false, at: 1 }); assert.deepEqual(go(1, 140, off, then), { end: 'over', petal: false, at: 1 }); }
+test('the petal: a little early he has it, and is just over; later it is out of his way, and too early, without a thumb, he is back without it', () => {
+  for (const [off, then] of FLICKS) { for (const deg of [72, 82]) assert.deepEqual(go(1, deg, off, then), { end: 'over', petal: true, at: 1 }, `${deg}`); assert.deepEqual(go(1, 45, off, {}, 90, 0), { end: 'his bank', petal: false, at: 1 }); assert.deepEqual(go(1, 140, off, then), { end: 'over', petal: false, at: 1 }); }
 });
 test('from lamp to lamp: he lets go at the first, into the dark, and she comes after him, however he flicks', () => {
   for (const [off, then] of FLICKS) for (const deg of [75, 100, 130]) assert.deepEqual(go(2, deg, off, then), { end: 'the next lamp', petal: false, at: 3 }, `${deg} ${off}`);

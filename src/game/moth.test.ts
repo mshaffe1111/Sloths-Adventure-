@@ -139,18 +139,21 @@ test('she never flies through rock, not even to come and look at him', () => {
   }
 });
 
-test('the look at the whole gap: he stands while he is too small to run, and is let go again; and she is in the picture two seconds before the first edge', () => {
+// (until 12-25, 5:19 PM he stood still upright while the whole gap was shown, 17 px tall on a phone. READ-1: "as small as a bud"; the lead: "upright he must be plain beside the five flowers")
+test('the look at the last gap, on a phone both ways up: he is plain in it all the while and never stops; she is in it, and before he leaps the first flower (upright), three and more (sideways)', () => {
   for (const [w, h] of [[390, 844], [844, 390]]) {
-  const { sim, edge, floor } = toy('last'), p = sim.p, e = sim.e as unknown as Record<string, unknown>;
-  delete e.updateCamera; e.viewCssW = w; e.viewCssH = h; // (the real camera on a phone, both ways up)
-  sim.stand(edge - 760, floor);
-  // (the lead, 12-25: only a loss takes the old thumb away. The picture draws back, stands, and the thumb that is still down moves him again by itself, with over a second of bank before him)
-  let stood = 0, on = NaN, at = NaN; const from = p.x;
-  // (sideways he is big enough all the while: he runs on through it)
-  if (w > h) { for (let t = 0; t < 8 && p.x < edge - 20; t += DT) { sim.frame({ right: true }); assert.ok(p.x < from + 20 || Math.abs(p.vx) > 100, 'sideways he never stops'); } assert.ok(p.x >= edge - 20); continue; }
-  for (let t = 0; t < 8 && p.x < edge - 20; t += DT) { sim.frame({ right: true }); if (Math.abs(p.vx) < 5 && p.x > from + 20) stood += DT; else if (stood > 0.5 && Number.isNaN(on)) { on = t; at = p.x; } if (p.x >= edge - 20) assert.ok(t - on >= 1, `over a second to the edge: ${(t - on).toFixed(2)} s`); }
-  assert.ok(stood > 1 && stood < 3, `he waits ${stood.toFixed(1)} s, no longer than the look`); assert.ok(p.x <= edge + 20, 'and has not fallen');
-  assert.ok(edge - at > 300 && p.x >= edge - 20, `the same thumb, and he goes, ${(edge - at).toFixed(0)} px before the edge`);
+    const { sim, edge, floor, piece } = toy('last'), p = sim.p, e = sim.e as unknown as Record<string, unknown> & { camera: { x: number; viewportWidth: number } };
+    delete e.updateCamera; e.viewCssW = w; e.viewCssH = h; // (the real camera)
+    sim.stand(edge - 760, floor); for (let t = 0; t < 0.5; t += DT) sim.frame({});
+    const from = p.x, m = piece.moths[0]; let least = Infinity, most = 0, she = 0;
+    for (let t = 0; t < 8 && p.x < edge - 20; t += DT) {
+      sim.frame({ right: true }); const c = e.camera, right = c.x + c.viewportWidth;
+      assert.ok(p.x < from + 20 || Math.abs(p.vx) > 100, 'he never stops');
+      least = Math.min(least, (72 * w) / c.viewportWidth); most = Math.max(most, m.row.buds.filter((b) => b.x < right - 10).length); if (m.x < right - 10) she += DT;
+    }
+    const where = `${w} wide`; assert.ok(p.x >= edge - 20, where);
+    assert.ok(least >= (w < h ? 38 : 34), `${where}: he is ${least.toFixed(0)} px tall at least`);
+    assert.ok(most >= (w < h ? 1 : 3), `${where}: ${most} flowers in the picture`); assert.ok(she >= 1, `${where}: she is in it for ${she.toFixed(1)} s`);
   }
 });
 
@@ -294,5 +297,12 @@ test('a flower that looks lit counts: from the first frame its light is seen to 
     };
     const { lit } = go(-1); assert.ok(lit.length > 4, `${part}: ${lit.length} frames of light`);
     for (const q of lit) for (const late of q === lit[lit.length - 1] || !lit.some((z) => z.k === q.k + 1) ? [1, 2] : [1]) { const r = go(q.k + late); assert.equal(r.bud, q.bud, `${part}: lit at frame ${q.k}, pushed ${late} later: flower ${r.bud}`); }
+  }
+});
+
+test('a hand that only mashes, on Easy too, never waits for her: set back she is on her way home at once, and he meets her again and again (she stayed out over the gap for ever)', () => {
+  for (const setting of ['normal', 'easy'] as const) for (const seed of [1, 2, 3]) {
+    const log = playMoth('first', 'mash', 0.3, seed, 60, false, setting).log, takes = log.filter((l) => l.what === 'take').length;
+    assert.ok(takes >= 8, `${setting}, hand ${seed}: she had him ${takes} times in a minute`);
   }
 });

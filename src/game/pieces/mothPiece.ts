@@ -33,7 +33,7 @@ const SEEN = 0.1;
 export const SHUT = { /** the view goes up to the cliff's top for so long (s) */ shows: 1.7, half: 106, top: 34, waits: 4, again: 1.5, hop: 330, swing: 56, by: 8, petal: 42 } as const;
 /** she is in the picture from so far before where she waits (px), the view so wide at most (times the usual: he stays 34 px and more). The look at the whole gap: from so far before her (px); out, held and back
  *  so long (s), so wide at most; and he stands while it is wider than he may run in */
-export const LOOK = { ahead: 920, near: 2.05, /** (so far that a thumb held down through it still has over a second of bank before him) */ from: 540, out: 0.9, hold: 0.7, back: 0.8, wide: 4.6, runs: 2.1 } as const;
+export const LOOK = { ahead: 920, near: 2.05, /** ... upright */ nearUp: 1.6, /** (so far that a thumb held down through it still has over a second of bank before him) */ from: 540, out: 0.9, hold: 0.7, back: 0.8, wide: 4.6, /** upright only so far that he is plain beside the flowers (40 px on a phone): the first of them, and the rest as he comes to them (READ-1: "as small as a bud"; the lead, 12-25) */ upright: 1.55 } as const;
 /** once more, properly, on the ground */
 const LAST_SORRY = 'I\'m sorry.';
 /** she has run him against the rock, and he is off her */
@@ -96,7 +96,6 @@ export class MothPiece implements StagePiece {
   private lastY = 0;
   /** the view's usual width (px), and is he too small in it now to run */
   private usual = Infinity;
-  private small = false;
   /** how long each row has been shown whole (s) */
   private readonly looked: number[];
   readonly got: number[][];
@@ -123,7 +122,7 @@ export class MothPiece implements StagePiece {
   idle(dt: number) { for (const s of this.sprung) for (let k = 0; k < s.length; k++) s[k] += dt; for (const g of this.got) for (let k = 0; k < g.length; k++) if (g[k] > 0) g[k] += dt; }
   carries(): boolean { return !!this.round?.has || !!this.on || !!this.edge || !!this.stand || !!this.moon && this.moon.t >= 0 && !this.home; }
   holdsHim(): boolean { return this.fresh.holds(); }
-  stops(): boolean { return !!this.parting || this.small || this.way.down < HOME.stands; } // (NaN: no)
+  stops(): boolean { return !!this.parting || this.way.down < HOME.stands; } // (NaN: no)
   hasTheWord(): boolean { return this.way.down < HOME.stays + 0.3 || !!this.said || !!this.parting || this.flew || (this.finale && !this.quiet && !this.met); }
   /** the great one's way home with him: where it began, how far he swings, and how long he is down again (s; NaN: not yet) */
   private way = { x: NaN, y: 0, sway: 0, down: NaN };
@@ -178,7 +177,11 @@ export class MothPiece implements StagePiece {
     else {
       // (where he learns it a fall costs nothing: back on the bank he left)
       const m = this.moths.find((q) => q.row.free && this.stood.x < q.row.x1 && p.x < q.row.x1 + 60 && p.y > q.row.y + FREE.deep);
-      if (m && !this.on && !this.edge) { host.setBack(this.stood.x - FREE.back, this.stood.y); this.fresh.setBack(); return; }
+      if (m && !this.on && !this.edge) {
+        // (that was the miss, now, and she flies home now: who hops off again the moment he is back was never seen standing, and jumped into an empty gap for ever; found with the mashing hand on Easy, 12-25)
+        if (this.flew) { this.flew = false; this.misses++; this.log.push({ t: host.t, what: 'miss', x: p.x, y: p.y }); } sendHome(m);
+        host.setBack(this.stood.x - FREE.back, this.stood.y); this.fresh.setBack(); return;
+      }
     }
     // (he misses the moon: it sinks to him. And on firm ground again it is where it was)
     if (O && !(O.t >= 0)) {
@@ -272,20 +275,19 @@ export class MothPiece implements StagePiece {
       R.a += w1 * dt; m.vx = -Math.sin(R.a) * w * w1; m.vy = Math.cos(R.a) * w * w1; m.x = O.x + Math.cos(R.a) * w; m.y = O.y + Math.sin(R.a) * w;
     } else { const dx = R.x - m.x, dy = R.y + 5 * Math.sin(m.t * 3) - m.y, d = Math.hypot(dx, dy), by = Math.min(d, FRIEND.pace * dt); if (d > 0.1) { m.x += (dx / d) * by; m.y += (dy / d) * by; } m.vx = m.vy = 0; }
   }
-  /** he walks toward a gap: she is in the picture long before its edge; and one gap is shown whole, once: the view eases out and back, and while he is too small in it he stands */
+  /** he walks toward a gap: she is in the picture long before its edge; and one gap is shown, once: the view eases out and back, sideways to all of it, upright to its first flowers, and he is plain in it all the while */
   private approach(dt: number, host: PieceHost) {
     const p = host.player, usual = (this.usual = Math.min(this.usual, host.view.w));
-    this.small = false;
     this.moths.forEach((q, i) => {
       const r = q.row, from = r.x - p.x, all = LOOK.out + LOOK.hold + LOOK.back;
       if ((q.mode !== 'wait' && q.mode !== 'home') || from < 0 || from > LOOK.ahead) return;
       if (r.shows && from < LOOK.from && this.looked[i] < all && (this.looked[i] > 0 || Math.abs(p.vx) > 60)) {
         const t = (this.looked[i] += dt), u = Math.max(0, Math.min(1, t < LOOK.out ? t / LOOK.out : 1 - (t - LOOK.out - LOOK.hold) / LOOK.back)), k = u * u * (3 - 2 * u);
-        BOX.x0 = p.x - 24; BOX.x1 = r.x1 + 130; BOX.y0 = r.y - 60; BOX.y1 = p.y + 40;
-        const wide = LOOK.near + (LOOK.wide - LOOK.near) * k;
-        this.small = Math.min(wide, (BOX.x1 - BOX.x0 + 90) / usual) > LOOK.runs;
+        const up = host.view.h > host.view.w, most = up ? LOOK.upright : LOOK.wide;
+        BOX.x0 = p.x - 24; BOX.x1 = up ? Math.min(r.x1 + 130, p.x + usual * LOOK.upright - 90) : r.x1 + 130; BOX.y0 = r.y - 60; BOX.y1 = p.y + 40;
+        const wide = up ? 1 + (most - 1) * k : LOOK.near + (most - LOOK.near) * k;
         host.frame({ ...BOX, wide, rate: 14 });
-      } else { BOX.x0 = p.x - 50; BOX.x1 = r.x + 84; BOX.y0 = Math.min(r.y - 50, p.y - 90); BOX.y1 = p.y + 40; host.frame({ ...BOX, wide: LOOK.near, rate: 5 }); }
+      } else { BOX.x0 = p.x - 50; BOX.x1 = r.x + 84; BOX.y0 = Math.min(r.y - 50, p.y - 90); BOX.y1 = p.y + 40; host.frame({ ...BOX, wide: host.view.h > host.view.w ? LOOK.nearUp : LOOK.near, rate: 5 }); }
     });
     // (the look is over: a thumb still down moves him again by itself. Only a loss takes the old thumb away; the lead, 12-25)
   }

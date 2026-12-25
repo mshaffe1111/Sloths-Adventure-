@@ -87,7 +87,7 @@ export function playMoth(part: MothPart, way: Way, late: number, seed: number, c
 }
 if (process.argv[1]?.endsWith('mothHand.ts')) {
   const i = process.argv.indexOf('--trace');
-  if (i > 0) { const [part, way, late, seed] = process.argv.slice(i + 1), q = playMoth(part as MothPart, way as Way, Number(late), Number(seed), 40, true); console.log(q.over, q.log.map((l) => `${l.what} ${l.t.toFixed(1)} ${Math.round(l.x)},${Math.round(l.y)}`).join(' | ')); }
+  if (i > 0) { const [part, way, late, seed] = process.argv.slice(i + 1), q = playMoth(part as MothPart, way as Way, Number(late), Number(seed), 40, true, process.argv.includes('--easy') ? 'easy' : 'normal'); console.log(q.over, q.log.map((l) => `${l.what} ${l.t.toFixed(1)} ${Math.round(l.x)},${Math.round(l.y)}`).join(' | ')); }
   else {
     const n = Number(process.argv[process.argv.indexOf('--n') + 1]) || 12, mid = (a: number[]) => [...a].sort((x, y) => x - y)[Math.floor(a.length / 2)], only = process.argv.includes('--part') ? [process.argv[process.argv.indexOf('--part') + 1] as MothPart] : (['first', 'stairs', 'last'] as const);
     for (const part of only) for (const [way, late] of [['wait', 0.3], ['wait', 0.5], ['back', 0.3], ['back', 0.5], ['stay', 0.3], ['stay', 0.5], ['off', 0.3], ['mash', 0.3], ['mashleaf', 0.3], ['run', 0.3], ['new', 0.3], ['new', 0.5]] as const) {
