@@ -1983,7 +1983,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   if (golemBrows.length > 1 || (golemBrows.length && !L.endsSelf)) throw new Error(`direct level ${config.id}: a brow ends its level by itself: one of them, and endsSelf`);
   const lastDoors = ways.filter((q) => q.ends.door).length; // (twoWays.ts EndDoor, ENG-W78)
   if (lastDoors > 1 || (lastDoors && !L.endsSelf)) throw new Error(`direct level ${config.id}: a tower's last door ends its level by itself: one of them, and endsSelf`);
-  if (L.endsSelf && !golemBrows.length && !lastDoors && !behind?.row.last) throw new Error(`direct level ${config.id}: it ends by itself, and nothing in it does`);
+  if (L.endsSelf && !golemBrows.length && !lastDoors) throw new Error(`direct level ${config.id}: it ends by itself, and nothing in it does`);
   // (a level that ends by itself has no shrine: nothing to reach, and nobody tells him to)
   const overIt = slabOver(L.beats.flatMap((b) => b.words ?? []), L.exit); // (ENG-W7DIG)
   if (!L.endsSelf) pick({ type: 'exit_totem', x: L.exit.x, y: L.exit.floor - SHRINE_UP, ...(great ? { own: true as const } : {}), ...(overIt === undefined ? {} : { under: overIt }) });
@@ -2478,7 +2478,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     ...(fireflies.length ? { fireflies } : {}), // (ENG-W6LIGHTS)
     ...(dugs.length ? { dug: dugs } : {}), // (ENG-W6LIGHTS)
     ...(slideLinks.length ? { links: slideLinks } : {}), // (ENG-W5D)
-    ...(behind ? { behind } : {}), ...(hoard ? { hoard } : {}), ...(copies ? { copies } : {}), ...(fight ? { fight } : {}), ...(L.room ? { room: L.room } : {}), // (ENG-W7DIG)
+    ...(behind ? { behind } : {}), ...(behind?.row.gates.some((g) => g.out) ? { quietDoor: true as const } : {}), /* (nobody says a word there) */ ...(hoard ? { hoard } : {}), ...(copies ? { copies } : {}), ...(fight ? { fight } : {}), ...(L.room ? { room: L.room } : {}), // (ENG-W7DIG)
     ...(L.hours ? { hours: L.hours } : {}), // (ENG-LIGHT)
     ...(L.hourOut ? { hourOut: L.hourOut } : {}), // (SCOUT-W6)
     ...(L.dotAway ? { dotAway: true as const } : {}), // (ENG-W6LIGHTS)

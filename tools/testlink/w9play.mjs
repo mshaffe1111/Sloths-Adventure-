@@ -1,6 +1,6 @@
 /**
  * WORLD 9's GRAY TOYS BY ONE FINGER on the BUILT page (ENG-W5D): python3 tools/testlink/build.py --toy w98 (or w99), then
- *   node tools/testlink/w9play.mjs <w98|w99> <out dir> [way: whole|turn|long|hop|under|two|last; w99: two] [normal|easy] [hand: w98 late|child|never, w99 sure|late|child|greedy] [seed] [every: a still each so many s] [shots]
+ *   node tools/testlink/w9play.mjs <w98|w99> <out dir> [way: whole|turn|hop|row|under|two|last; w99: two] [normal|easy] [hand: w98 late|child|never, w99 sure|late|child|greedy] [seed] [every: a still each so many s] [shots]
  * both ways up at once, real touch events from outside the page; it sets nothing in the game. SECS=100: no longer than that. Ends 1 if he is not at the end, or the page cried out.
  */
 import fs from 'node:fs';
@@ -42,8 +42,10 @@ const play = ([who, seed]) => {
   };
   const was = e.update.bind(e);
   // (how much of the time what follows him is in the picture)
-  const V98 = window.__view = { n: 0, out: 0, run: 0, worst: 0, lights: 0, dark: [] };
-  const look = () => { const z = e.pieces.find((k) => k.kind === 'behindHim')?.it.it, c = e.camera; if (!z) { V98.run = 0; return; } V98.n++; const y = z.y - 20;
+  const V98 = window.__view = { n: 0, out: 0, run: 0, worst: 0, lights: 0, dark: [], waits: {}, blind: {} };
+  // (he stands before a shut gate: are its lamps in the picture? counted once he has stood there a third of a second)
+  const gate = () => { const Q = e.pieces.find((k) => k.kind === 'behindHim'), c = e.camera, p = e.player; Q?.row.gates.forEach((g, k) => { if (g.out || Q.up[k] > 0 || !p.grounded || Math.abs(p.x - g.x) > 45 || Math.abs(p.y - g.floor) > 6) { V98.waits[k] = 0; return; } if (++V98.waits[k] < 10) return; const t = (V98.blind[k] ??= [0, 0]); t[0]++; if (g.by.some((n) => { const l = Q.row.lanterns[n]; return l.y - 20 < c.y || l.y > c.y + c.viewportHeight || l.x < c.x || l.x > c.x + c.viewportWidth; })) t[1]++; }); };
+  const look = () => { gate(); const z = e.pieces.find((k) => k.kind === 'behindHim')?.it.it, c = e.camera; if (!z) { V98.run = 0; return; } V98.n++; const y = z.y - 20;
     // (the moment it lights something: it and the lantern, both in the picture?)
     const Q = e.pieces.find((k) => k.kind === 'behindHim'), seen = (a, b) => a > c.x && a < c.x + c.viewportWidth && b > c.y && b < c.y + c.viewportHeight;
     while (V98.lights < Q.told.length) { const w = Q.told[V98.lights++]; if (w.what === 'lights') { const l = Q.row.lanterns[w.n]; if (!seen(z.x, y) || !seen(l.x, l.y)) V98.dark.push(`${w.t.toFixed(1)} s lantern ${w.n}: it ${seen(z.x, y) ? 'seen' : 'NOT SEEN'}, the lantern ${seen(l.x, l.y) ? 'seen' : 'NOT SEEN'} (${Math.round(l.y - c.y)} of ${Math.round(c.viewportHeight)})`); } }
@@ -60,7 +62,7 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].map(async ([na
   await page.waitForFunction(() => window.__toy?.engine?.()?.player?.grounded, null, { timeout: 60000 });
   const pick = async (text) => { await page.tap('.ft-chip'); await page.getByRole('button', { name: text, exact: true }).tap(); await page.waitForTimeout(300); await page.waitForFunction(() => window.__toy.engine().player.grounded); };
   if (set === 'easy') { await page.tap('.ft-chip'); await page.getByRole('button', { name: 'Normal', exact: true }).tap(); await page.waitForTimeout(400); }
-  if (way !== first) await pick({ turn: 'The first turn', long: 'The long way round', hop: 'A hop for nothing', under: 'Under it', two: 'Two lanterns', last: 'The last knot' }[way]);
+  if (way !== first) await pick({ turn: 'The first turn', hop: 'A hop for nothing', row: 'Two, and a ring', under: 'Under it', two: 'Two lanterns', last: 'The last ring' }[way]);
   await page.waitForTimeout(700);
   await page.evaluate(`window.__hand9 = ${hand.toString()}`);
   const shot = (n) => page.screenshot({ path: path.join(out, `${way}-${name}-${n}.jpg`), type: 'jpeg', quality: 85 });
@@ -70,7 +72,7 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].map(async ([na
   const t0 = Date.now(); let q, next = 0;
   for (;;) { q = await S(); if (q.done || q.cry || Date.now() - t0 > 1000 * Number(process.env.SECS ?? 150)) break; if (Number(every) && q.t >= next) { await shot(q.t.toFixed(1).padStart(4, '0')); next = q.t + Number(every); } await page.waitForTimeout(Number(every) ? 15 : 60); }
   if (q.cry || !q.done) bad++;
-  console.log(`${name} ${set} ${who} ${seed}: ${q.done ? 'AT THE DOOR' : `NOT THERE (step ${q.n}, ${q.x}, ${q.y}) ${q.cry ?? ''}`} ${q.t.toFixed(1)} s, ${q.count}; view ${q.view.w} by ${q.view.h}${q.view.n ? `, it is out of the picture ${((100 * q.view.out) / q.view.n).toFixed(1)}% of the time, at most ${q.view.worst} steps on end; it lights something out of the picture: ${q.view.dark.length ? q.view.dark.join('; ') : 'never'}` : ''}\n  ${q.told.map((w) => `${w.t.toFixed(1)} ${w.what}${w.n ?? ''}${w.x ? ` (${w.x},${w.y})` : ''}`).join(', ')}`);
+  console.log(`${name} ${set} ${who} ${seed}: ${q.done ? 'AT THE DOOR' : `NOT THERE (step ${q.n}, ${q.x}, ${q.y}) ${q.cry ?? ''}`} ${q.t.toFixed(1)} s, ${q.count}; view ${q.view.w} by ${q.view.h}${q.view.n ? `, it is out of the picture ${((100 * q.view.out) / q.view.n).toFixed(1)}% of the time, at most ${q.view.worst} steps on end; it lights something out of the picture: ${q.view.dark.length ? q.view.dark.join('; ') : 'never'}; at a shut gate, steps without its lamps in the picture: ${Object.entries(q.view.blind).map(([k, [n, b]]) => `gate ${k}: ${b} of ${n}`).join(', ')}` : ''}\n  ${q.told.map((w) => `${w.t.toFixed(1)} ${w.what}${w.n ?? ''}${w.x ? ` (${w.x},${w.y})` : ''}`).join(', ')}`);
 }));
 await browser.close(); srv.close();
 process.exit(bad ? 1 : 0);

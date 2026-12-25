@@ -1,15 +1,17 @@
-/** 9-8, PELL'S THREAD, IN GRAY AS ONE PAGE (World 9; ENG-W5D; direct/behindHarness.ts): python3 tools/testlink/build.py --toy w98. One line, gone with his first step off the knot. */
+/** 9-8, PELL'S THREAD, IN GRAY AS ONE PAGE (World 9; ENG-W5D; direct/behindHarness.ts): python3 tools/testlink/build.py --toy w98. One line, gone after four seconds. */
 import React from 'react';
 import { ToyPage, type Toy } from './ToyPage.tsx';
 import { behindLayout, behindRoute, THREAD98_TOY, type Way98 } from '../game/direct/behindHarness.ts';
 import type { BehindHimPiece } from '../game/pieces/behindHimPiece.ts';
 
 const TOY: Toy = {
-  id: THREAD98_TOY, ways: [['whole', 'The whole'], ['turn', 'The first turn'], ['long', 'The long way round'], ['hop', 'A hop for nothing'], ['under', 'Under it'], ['two', 'Two lanterns'], ['last', 'The last knot']], lay: (way, setting) => { now = way as Way98; return behindLayout(setting, now); },
+  id: THREAD98_TOY, ways: [['whole', 'The whole'], ['turn', 'The first turn'], ['hop', 'A hop for nothing'], ['row', 'Two, and a ring'], ['under', 'Under it'], ['two', 'Two lanterns'], ['last', 'The last ring']], lay: (way, setting) => { now = way as Way98; return behindLayout(setting, now); },
   line: 'It does what I did.',
-  gone: (pieces) => !!(pieces.find((q) => q.kind === 'behindHim') as unknown as BehindHimPiece | undefined)?.told.some((w) => w.what === 'lights'),
+  gone: (pieces) => ((pieces.find((q) => q.kind === 'behindHim') as unknown as BehindHimPiece | undefined)?.it.t ?? 0) > 4,
 };
 /** (which one he plays now, and the way through it, for the hand that plays the built page: tools/testlink/w9play.mjs) */
 let now: Way98 = 'whole';
 (window as unknown as { __route9?: unknown }).__route9 = () => behindRoute(now);
-export default function App() { return <ToyPage toy={TOY} />; }
+/** (never over him: low, under the first floor; sideways at the top) */
+const LINE = '.ft .ft-line { bottom: calc(env(safe-area-inset-bottom, 0px) + 5%); } @media (orientation: landscape) { .ft .ft-line { bottom: auto; top: calc(env(safe-area-inset-top, 0px) + 8px); } }';
+export default function App() { return <><ToyPage toy={TOY} /><style>{LINE}</style></>; }

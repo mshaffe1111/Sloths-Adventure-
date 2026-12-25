@@ -28,7 +28,7 @@ export function hand98(e, route, who, seed) {
     const w = route[n];
     if (!w) return out;
     if (w.knot !== undefined && now.knot >= w.knot && Math.abs(now.x - w.x) < 30 && now.g) { starts = ++n; wait = who === 'never' ? 0.1 : 0.4 + rnd() * 0.6; return out; }
-    if (w.hold) { if (Math.abs(now.x - w.x) < 40 && now.g) { out[w.hold > 0 ? 'right' : 'left'] = true; return out; } }
+    if (w.hold) { if (q.it.stays || (Math.abs(now.x - w.x) < 40 && now.g)) { out[w.hold > 0 ? 'right' : 'left'] = true; return out; } }
     // (up a vine: straight up till he stands at its top)
     if (w.climb && now.y > w.y + 6 && Math.abs(now.x - w.x) < (now.c ? 40 : 12)) { out.up = true; return out; }
     if (w.off && now.y > w.off + 30) { n++; return at.pad(); }
@@ -54,7 +54,7 @@ export function hand98(e, route, who, seed) {
       return out;
     }
     if (there && w.knot === undefined && !w.leap) {
-      if (w.gate !== undefined && old.up[w.gate] < 1) { if (who === 'never') { if (++steps % 9 === 0) back = -back; out[back > 0 ? 'right' : 'left'] = true; return out; } if (who === 'late') { out[q.row.gates[w.gate].x > now.x ? 'right' : 'left'] = true; return out; } }
+      if (w.gate !== undefined && old.up[w.gate] < 1) { if (who === 'never') { if (++steps % 9 === 0) back = -back; out[back > 0 ? 'right' : 'left'] = true; return out; } if (who === 'late' || q.row.rings?.some((l) => l.floor === now.y && Math.abs(l.x - now.x) < 24)) { out[q.row.gates[w.gate].x > now.x ? 'right' : 'left'] = true; return out; } }
       else { n++; return at.pad(); }
     }
     const dx = w.x - now.x, side = w.leap ? (now.x > w.x ? 'left' : 'right') : Math.abs(dx) > (there ? 99 : 6) ? (dx > 0 ? 'right' : 'left') : null;
