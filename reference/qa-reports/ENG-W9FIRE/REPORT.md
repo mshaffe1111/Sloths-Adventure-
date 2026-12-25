@@ -95,7 +95,7 @@ An ember blackens the bark it rolls over. Black bark holds him 0.7 s (Easy 1.0),
 ## Learned
 A roof he must not hop is a floor he can walk on: ask the search player before believing it. A bot with an older skill for the same thing (here World 6's roots) plays that one, and the new skill is never run: change the new one and see that the numbers move.
 
-# 9-4, the cold read's nine rulings (work in progress, Fri 12-25, 5:55 PM ET; code 464c2811e)
+# 9-4, the cold read's nine rulings (work in progress, Fri 12-25, 5:51 PM ET; code 464c2811e)
 Page: `--toy w94` gray, `--toy w94p` in ART-W6's paint (4a2bd05c4 is merged in; it plays on the new layout, I looked at it once, sideways).
 
 | Ruling | State | What it does now |
@@ -120,7 +120,7 @@ The stretch from the block to the slow coal: 7 coals at the most, was 9.
 | ... of it: a hand that hops and ducks at random | 8 hands at each of the two places, both settings: each got its own things back, in order, within 0.12 s |
 | Built page, Normal | child both ways, late sideways, never-stops upright: 66 to 76 s, no heart lost, longest still thumb 3.9 s |
 
-On the build before (its last road 90 px longer): Normal 6 of 6 and Easy 5 of 5 won, one heart lost once by the child's thumb upright; bots 36 of 36, 68 to 117 s; emberBranch 9 pass; generalitycheck PASS.
+On the build before (its last road 90 px longer): Normal 6 of 6 and Easy 4 of 4 won, one heart lost once by the child's thumb upright; bots 36 of 36, 68 to 117 s; emberBranch 9 pass; generalitycheck PASS.
 
 **Not checked:** Easy, and two of the six Normal plays, on this very build; the petal's way to him seen on the page (tested headless only); the notes the light answers with, by ear; the full suite, the lock, drawcheck, clipcheck, a real phone.
 
