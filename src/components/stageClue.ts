@@ -99,7 +99,7 @@ export const STAGE_CLUES: Record<string, StageClue> = {
   '8-3': C('Moon Shadow', 'Something passes in front of the moon, and the whole branch goes dark.'),
   '8-4': C('Tiptoes', 'Every bat is still asleep. You have never tiptoed better.'),
   '8-5': C('Hover-Sitting', 'Dot rests on your head. She says it is hover-sitting. It is sitting.'),
-  '8-6': C('A Small Square of Light', 'From up here the fortress window is a small square of light.'),
+  '8-6': C('Nobody Woke Up', 'I crossed a whole wood tonight, and nobody woke up. Not one.'),
   '8-7': C('Smoke in the North', 'From the top of the tallest tree you can see smoke in the north.'),
   '8-8': C('Soft Wings', 'Wingbeats overhead, very soft. Somebody up there is writing things down.'),
   '8-9': C('A Torn Page', 'A page caught in the branches, in neat writing: "He said petal again."'),
