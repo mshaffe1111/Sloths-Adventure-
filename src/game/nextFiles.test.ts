@@ -29,6 +29,7 @@ test('and of what he stands on, the level\'s own pieces before the ones many lev
   // (as in 3-4 and 3-6: its own, the small, World 3's sheet though it is the biggest, then another world's; a sheet all worlds share last)
   const R = { files: ['of-all-0.webp', 'rope-1.webp', 'own-2.webp', 'w3-props-3.webp', 'w1-traps-4.webp'], kb: [530, 5, 505, 806, 370], rank: [1, 1, 1, 1, 1], levels: Object.fromEntries(['1-1', '1-2', '1-3', '2-1', '2-2', '3-4', '3-5', '3-6', '4-1'].map((id) => { const g = [...(id === '3-4' ? [2] : []), 0, 1, ...(id[0] === '3' ? [3, 4] : []), ...(id[0] === '1' ? [4] : [])]; return [id, [g, g, []]]; })) };
   assert.deepEqual(inOrder(R, '3-4', 'normal')[0], ['own-2.webp', 'rope-1.webp', 'w3-props-3.webp', 'w1-traps-4.webp', 'of-all-0.webp']);
+  assert.equal(rankOf('story/finds/snail.webp'), 1); assert.equal(rankOf('story/hd/guard-0.webp'), 2);
   assert.equal(rankOf('pickups/petal.webp'), 1); assert.equal(rankOf('w3-36/glowworm.webp'), 1, 'a creature that hangs in his way');
 });
 test('the three clips after the opening: the mega blow, the lean, the rub of his head; the music after them', () => {

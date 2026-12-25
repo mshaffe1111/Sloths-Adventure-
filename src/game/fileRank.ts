@@ -1,6 +1,6 @@
 /**
  * fileRank — WHAT A LEVEL'S PICTURES ARE WORTH WHEN THE LINE IS SLOW (the lead, 12-24: 4-9 opened on an empty phone at the card's limit without its ground and walls: "a bare forest is a pity, a missing floor is a fault").
- * A file goes in the order of this number, so that the limit can only ever cost scenery. By its name under src/assets: 0 the ground and Pokey himself; 1 the rest he stands on, climbs and picks up (fruit and petals he could not see were his before they were drawn: 5 KB each), and every file no rule below names; 2 what
+ * A file goes in the order of this number, so that the limit can only ever cost scenery. By its name under src/assets: 0 the ground and Pokey himself; 1 the rest he stands on, climbs, finds and picks up (fruit and petals he could not see were his before they were drawn: 5 KB each), and every file no rule below names; 2 what
  * hurts or moves by itself; 3 the near plants; 4 the far strips and the effects; 5 Pokey's clips (his painted poses stand in for one that is not here). Read by the build (vite.config.ts), which writes it beside
  * each file's size.
  */
@@ -8,6 +8,7 @@ const RULES: Array<[number, RegExp]> = [
   [5, /^hero\/clips\//],
   [4, /^(backdrops|flora)\/|^bosses\/boss-fx\.|^props\/w4-grit\.|^ui\/trails\.|\/grotto-shaft\./],
   [3, /^icons\/|^props\/dress|^characters\/dot-/],
+  [1, /^story\/finds\//],
   [2, /^(enemies|bosses|characters|story)\/|\/creatures\//],
   [0, /^(ground|kits|hero)\/|^proto\/props-atlas\./],
 ];
