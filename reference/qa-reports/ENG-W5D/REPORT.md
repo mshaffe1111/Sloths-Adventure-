@@ -337,3 +337,16 @@ Code: c1c166e9a8af7c985ab5597cc7e24ce43ffae86c. It takes the place of db9412de89
 - **Finger plays (CHECKED, w98-1225/plays.txt):** eight, both ways up, all out in 51 to 71 s. 120 slow children headless: none lost, worst 64 s.
 - **Tests:** 66 of 66 (behindHim, behindHimPlay, pieceSounds, copyHand, heatGround, twoHands); tsc 0; generality PASS. Not the full suite.
 - **Rough, and known:** as he holds, two code-drawn arms are laid over his picture, so he has four. That wants a painted pose.
+
+### 9-9 again: WHICH TWO? The things are tools (written 5:17 PM ET)
+Code: 8565642f024f30ef8ce14d2ae5235432a77c9a79, on ENG-W9HEAT's bcbdfd7f8e. It takes the place of the two rooms of 5502d38059.
+The loft (sock, stick, lid; two in his hands at the vine, and the older goes down before him); the hot floor and a door that wants the sock, so he lacks it on the way home for what he left; the high ledge; the low passage with the coal.
+- **The sock:** on hot ground he is in it by himself, hops along, nothing warms him, his jump is low. On cool ground he has it in his hand again.
+- **The stick:** he flicks up, leaves his thumb there, and bounces, higher each time: over a ledge of 230 px that two hops do not reach. No leaf opens meanwhile. A STAND-IN for 9-1's own.
+- **The lid:** a coal bounces off it. Without it the coal takes him back out of the passage, never a heart. The lid on its hole ends the coals and opens the way out.
+- **A filled shape's thing stirs** as he stands there with a hand free; just filled, it holds for 0.9 s, so a tap too many does not undo it.
+- **Any layout is checked before a thumb plays it** (hoardWays.ts, hoardFaults): a level lays its rooms as places and ways; laid so that there is no way to the end, it is refused.
+- **Nobody is locked out.** Of the 438 states these rooms can come to on paper, 171 have no way to the end. In play what he lacks comes home after 1.2 s. In 24 random plays of a minute each it was never needed, and from wherever they stood a hand got out; that it works is tested on the rule alone.
+- **Finger plays (CHECKED, w99-1225/plays.txt):** eight, both ways up, all out in 31 to 42 s, by hands that ask the rule for the shortest way.
+- **Found by playing:** he slipped through the door as it shut, with its key in his hand; at the vine's foot, his thumb still down, he dropped what he had just picked up. Both cured and tested.
+- **Tests:** 71 of 71 (9-9, 9-8, heatGround, pieceSounds, copyHand); tsc 0; generality PASS. Not the full suite.
