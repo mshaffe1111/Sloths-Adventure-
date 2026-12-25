@@ -1,0 +1,3 @@
+#!/bin/bash
+# p.sh <port> <height> moves...   
+S=/tmp/hands; P=$1; H=$2; shift 2; python3 $S/go.py $P "$(python3 $S/m.py "$@")" $H

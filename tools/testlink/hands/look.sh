@@ -1,0 +1,7 @@
+S=/tmp/hands; cd $S; . ./setlast.sh; P=$1; O=$2; T="$3"; F="$Z.f"; H="down b .75 .8; move b 0 -70 30; wait 120; up b"
+C="$Z.crests[4]"; L="$Z.crests[18]"
+ST(){ echo "read ($Z.crest=$1,$Z.back=null,$F.x=$Z.crests[$1].x+$Z.crests[$1].flat[1]-60,$F.y=$Z.crests[$1].y,$F.vx=0,$F.vy=0,$F.mode='perch',$F.rested=true,$F.stale=false,p.x=$F.x,p.y=$F.y,0)"; }
+M="live; wait 300; tap a $T 60; wait 600; click With the way on and off; wait 700; live; down a .25 .8; move a 45 0 50; until 3000 p.x>2340; $H; until 1500 p.x>2595; until 1500 p.x>2680; $H; until 3000 $Z.part!='walks'; wait 200; up a; hold; shot v1; live; until 4000 $Z.part=='flies'; $(ST 4); wait 300; down b .75 .78; wait 400; hold; shot v2; live; until 6000 $F.x>$C.x+$C.flat[1]+60; up b; wait 250; hold; shot v3; live; wait 250; hold; shot v4; live; until 1500 $F.y>1560; wait 60; down b .75 .78; wait 60; hold; shot v5; live; wait 400; hold; shot v6; live; up b; wait 3000"
+./p.sh $P 200 "$M" | grep -o 'never.*\|STOP.*'
+M="live; $(ST 4); wait 300; down b .75 .78; until 6000 $F.x>$C.x+$C.flat[1]+60; up b; until 4000 $Z.back"; for i in 7 8 9 10; do M="$M; hold; shot v$i; live; wait 200"; done; M="$M; wait 2500; $(ST 18); wait 500; down b .75 .78; until 5000 $F.x>$L.x+$L.flat[1]+230; up b; wait 250; down b .75 .78; until 6000 $F.mode=='perch'&&$Z.crest==19"; for i in 11 12 13 14 15 16 17 18; do M="$M; wait 480; hold; shot v$i; live"; done
+./p.sh $P 200 "$M; up b; hold" | grep -o 'never.*\|STOP.*'
