@@ -406,7 +406,7 @@ export class MonarchPiece implements StagePiece {
       // (HER ROUND: a line from stop to stop, a light that runs along it the way she flies; where she goes next, a gold ring that runs out as she comes)
       const n = R3.stops.length;
       for (let i = 0; i < n; i++) { const g = R3.stop(i), h = R3.stop(i + 1), on = R3.mode === 'comes' && (i + 1) % n === R3.k; for (let j = 1; j < 14; j++) { const w = j / 14, run = Math.max(0, 1 - Math.abs(((t * 0.45) % 1) - w) * 7); point(X(g.x + (h.x - g.x) * w), Y(g.y + 60 + (h.y - g.y) * w - 50 * Math.sin(Math.PI * w)), (on ? 2 : 1.3) + 1.6 * run, (on ? 0.8 : 0.4) + 0.2 * run, '#8fd0ff'); } }
-      for (let i = 0; i < n; i++) { const g = R3.stop(i), next = R3.mode === 'comes' ? i === R3.k : i === (R3.k + 1) % n, left = R3.mode === 'comes' ? R3.eta / R3.flies : 1; c.globalAlpha = a * (next ? 1 : 0.55); c.strokeStyle = next ? C.gold : '#8fd0ff'; c.lineWidth = next ? 4 : 2; c.beginPath(); c.arc(X(g.x), Y(g.y) + 62 * k, next ? 20 : 11, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (next ? left : 1)); c.stroke(); }
+      for (let i = 0; i < n; i++) { const g = R3.stop(i), next = R3.mode === 'comes' ? i === R3.k : i === R3.then, left = R3.mode === 'comes' ? R3.eta / R3.flies : 1; c.globalAlpha = a * (next ? 1 : 0.55); c.strokeStyle = next ? C.gold : '#8fd0ff'; c.lineWidth = next ? 4 : 2; c.beginPath(); c.arc(X(g.x), Y(g.y) + 62 * k, next ? 20 : 11, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (next ? left : 1)); c.stroke(); }
     }
     const u = (t % 2) / 2; c.globalAlpha = a * 0.6 * (1 - u); c.strokeStyle = C.light; c.lineWidth = 2; c.beginPath(); c.arc(X(p.x), Y(p.y) - 40 * big, (30 + u * 46) * big * 1.6, 0, 7); c.stroke();
     c.globalAlpha = a;

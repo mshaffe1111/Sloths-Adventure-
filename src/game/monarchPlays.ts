@@ -145,10 +145,13 @@ export interface RoundHand {
   late: number;
   /** he looks at nothing, and hangs himself up at this stop every time */
   stays?: number;
+  /** ROUND.skips as if it were this */
+  skips?: number;
   seed?: number;
 }
 export function monarchThree(h: RoundHand, setting: 'normal' | 'easy' = 'normal', most = 150, watch?: (t: number, R: MonarchRound, p: { x: number; y: number; grounded: boolean }, pad: Pad, to: number | null) => void) {
   const sim = chairToy(MONARCH_THREE, monarchThreeLayout, setting), q = (sim.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((k) => k.kind === 'monarch') as unknown as MonarchPiece, m = q.m as MonarchRound, p = sim.p, F = q.row.floor, A = q.row.boughs[0].y;
+  if (h.skips !== undefined) m.skips = h.skips;
   let to: number | null = null, looks = 0, hop = 0, hold = 0, due = -1, left = false, waits = 0, longest = 0;
   for (let i = 0; i < most * 30 && m.mode !== 'won'; i++) {
     const t = i / 30; let pad: Pad = {}, thumb = true;
@@ -156,7 +159,7 @@ export function monarchThree(h: RoundHand, setting: 'normal' | 'easy' = 'normal'
     if (m.has || m.mode === 'stands') { to = null; looks = 0; due = -1; left = false; }
     else if (to === null) {
       if (h.stays !== undefined) to = h.stays;
-      else { thumb = false; looks++; if (m.off >= 2.4) { to = (m.known + h.on) % m.stops.length; looks = 0; } }
+      else { thumb = false; looks++; if (m.off >= 2.4) { to = m.known; for (let j = 0; j < h.on; j++) to = m.after(to); looks = 0; } }
     } else if (m.hold === to) {
       waits += 1 / 30; longest = Math.max(longest, waits);
       if (h.at === 9) thumb = true;

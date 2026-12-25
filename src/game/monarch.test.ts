@@ -225,6 +225,14 @@ test('round three: once round is 10 s at most; who jumps up beside her hangs the
   { const n = new MonarchRound(ROUND_ROW, false), far = { x: 1000, y: ROUND_ROW.floor + 2000, grounded: true }, at: number[] = []; for (let i = 0; i < 30 * 45; i++) { n.step(1 / 30, far, true, 1); if (n.tells) { n.tells = false; at.push(i / 30); } } assert.ok(at.length === 2 && at[0] > 9 && at[0] < 13, `${at}`); }
   assert.ok(!flickDrops(5) && !flickDrops(11) && flickDrops(22));
 });
+test('round three: who only stays waits twice as long, once ROUND.skips says so; nobody is shut out, and who moves loses nothing. Off till a tester has spoken', () => {
+  assert.equal(ROUND.skips, 0);
+  for (const s of ['normal', 'easy'] as const) {
+    const h = { on: 0, at: 0, late: 0.3 }, was = monarchThree({ ...h, stays: 0 }, s, 90), now = monarchThree({ ...h, stays: 0, skips: 2 }, s, 90), gaps = (r: typeof was) => r.log.filter((e) => e.what === 'beside').map((e) => e.t).slice(1).map((t, i) => t - 3 - r.log.filter((e) => e.what === 'beside')[i].t);
+    assert.ok(now.won && now.hurts === 0 && Math.min(...gaps(now)) > 1.6 * Math.max(...gaps(was)) && Math.max(...gaps(now)) < 2.1 * Math.max(...gaps(was)), `${s} ${gaps(was)} | ${gaps(now)}`);
+    const moves = monarchThree({ on: 1, at: 3, late: 0.3 }, s, 90), same = monarchThree({ on: 1, at: 3, late: 0.3, skips: 2 }, s, 90); assert.ok(same.won && same.t <= moves.t + 1 && same.t < now.t - (s === 'easy' ? 2 : 8), `${s} moves ${moves.t} ${same.t}, stays ${was.t} ${now.t}`);
+  }
+});
 test('round three: the prize is seen: shut early, from her second reading on (Easy: the first) a second page is out and goes back; never on the last page, nor when he dared; a sleeper who hangs is never asked for his thumb', () => {
   const seen: string[] = []; for (const s of ['normal', 'easy'] as const) { let was = ''; monarchThree({ on: 0, at: 0, late: 0.3, stays: 0 }, s, 90, (_t, R) => { if (R.mode === 'reads' && was !== 'reads') seen.push(`${s} ${R.pages} ${R.teases}`); was = R.mode; }); }
   assert.deepEqual(seen, ['normal 0 false', 'normal 1 true', 'normal 2 false', 'easy 0 true', 'easy 1 false']);

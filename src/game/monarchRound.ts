@@ -19,6 +19,8 @@ export const ROUND = {
   keeps: 0.5,
   /** she lands without him: so near he was going for her (px), or she lands so many times running and he hangs nowhere: "Be there first."; and again, if that goes on, every so many */
   miss: 380, misses: 3, again: 7,
+  /** WHERE SHE LAST READ to him she passes by, but every so many times (2: every second time): who only stays there waits twice as long, who goes to the next does not. 0: never, till a tester has stayed there and been bored (the lead, 12-24) */
+  skips: 0,
   /** the first of all sets out after (s) */
   begins: 1.6,
   /** let go of a perch, he does not take hold again for (s) */
@@ -28,6 +30,10 @@ export const ROUND = {
 } as const;
 
 export class MonarchRound extends Monarch {
+  /** ROUND.skips, for the tests too */
+  skips: number = ROUND.skips;
+  /** where she last read to him, and how often she has come by there since */
+  private readAt = -1; private by = 0;
   /** which stop of her round she is at, or on her way to */
   k = 0;
   /** the stop he hangs at */
@@ -70,7 +76,11 @@ export class MonarchRound extends Monarch {
     return null;
   }
   private missed() { if (!this.told) this.told = this.tells = true; }
-  private sails() { this.k = (this.k + 1) % this.stops.length; if (!this.k) this.rounds++; this.fly(); }
+  /** the stop after `k`: not the one where she last read to him, if it is its turn to be passed by. Whether he hangs there or not: what he sees asleep stays true whatever he does */
+  after(k: number) { const n = this.stops.length, a = (k + 1) % n; return this.passes(a) ? (a + 1) % n : a; }
+  passes(a: number) { return this.skips > 1 && a === this.readAt && (this.by + 1) % this.skips !== 0; }
+  get then() { return this.after(this.k); }
+  private sails() { const to = this.then; if ((this.k + 1) % this.stops.length === this.readAt) this.by++; if (to <= this.k) this.rounds++; this.k = to; this.fly(); }
   private fly() { this.from = { x: this.x, y: this.y }; this.up = 0; this.count.comes++; this.go('comes'); }
 
   override step(dt: number, him: Him, thumb: boolean, _facing: 1 | -1, _dream?: Dreams): MonarchEvent[] {
@@ -81,7 +91,7 @@ export class MonarchRound extends Monarch {
     if (was < MONARCH.asleep && this.asleep) out.push('asleep');
     if (this.hold === null) { this.hold = this.catches(him); this.held = 0; if (this.hold !== null) { this.lands = 0; if (this.mode === 'hangs' && this.k === this.hold) this.missed(); } } else this.held += dt;
     if (!was && this.off > 0) this.lifted = this.tohim ? this.eta : Infinity;
-    if (this.asleep) this.known = this.mode === 'comes' ? this.k : (this.k + 1) % this.stops.length;
+    if (this.asleep) this.known = this.mode === 'comes' ? this.k : this.then;
     switch (this.mode) {
       case 'waits': if (this.t >= (this.count.comes ? 0 : ROUND.begins)) { this.fly(); out.push('comes'); } break;
       case 'comes': {
@@ -91,7 +101,7 @@ export class MonarchRound extends Monarch {
         if (u < 1) break;
         this.x = q.x; this.y = q.y; this.perch = q;
         if (this.hold !== this.k) { if (this.hold === null && ++this.lands % ROUND.again === ROUND.misses) this.tells = this.told = true; else if (this.near(him) < ROUND.miss) this.missed(); this.go('hangs'); out.push('hangs'); break; }
-        if (this.half) { this.gives = this.lifted <= ROUND.dare ? Math.min(2, this.rest) : 1; if (this.gives > 1) this.count.dared++; this.misses = 0; this.rounds = 0; this.teases = this.gives === 1 && this.rest > 1 && (++this.visits > 1 || this.easy); this.go('reads'); out.push('beside'); break; }
+        if (this.half) { this.gives = this.lifted <= ROUND.dare ? Math.min(2, this.rest) : 1; if (this.gives > 1) this.count.dared++; this.misses = 0; this.rounds = 0; this.readAt = this.k; this.by = 0; this.teases = this.gives === 1 && this.rest > 1 && (++this.visits > 1 || this.easy); this.go('reads'); out.push('beside'); break; }
         // (his thumb is off, his eyes not yet half shut: she hovers there, and may not take him)
         if (this.off > 0) { this.t = this.flies; break; }
         if (this.held < ROUND.late) { this.missed(); this.go('hangs'); out.push('hangs'); break; }
