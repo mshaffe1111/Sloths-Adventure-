@@ -133,7 +133,7 @@
 - **Not checked again:** 3 and 6, and all of it sideways. Compared with the first version the code differs in only a few lines there (which way the jaguars' heads lie, the tree beside a wall, how the words come), so I expect 3 to be the same.
 - The tree at the second wall now stands clear of the wall, whole.
 
-## SECOND READ, short (Fri 12-25, 5:14 to 5:25 PM, upright, Normal)
+## SECOND READ, short (Fri 12-25, 5:14 to 5:21 PM, upright, Normal)
 
 ### 9-8 at c1c166e9a, only "Two, and a ring" and "The last ring". **May Matt have it: YES.**
 - **Does he learn to hold by himself?** He does it by himself, that's the point: the ring is ON the gate, and anyone who wants through pushes against it. Arms round it, the ring lights up, the spark turns small and slow. I didn't have to know anything.
@@ -145,8 +145,8 @@
 ### 9-5 at 9d9c88488, walls 3 ("It hunts"), 5 ("Lead it there") and the end; wall 4 by mistake as well. **May Matt have it: YES, with one worry (wall 5).**
 - **My four worst points from this afternoon are gone:** he tries a hop he can't make and shakes his head; after a catch the colors stay; the boulder teaches (the lizard shows it, below); and it has a face, angry when it hunts, asleep when I've jumped on it.
 - **Wall 3:** a lava lizard hops from its ledge onto the boulder's back, the boulder turns black and falls asleep, the lizard hops home. Before my first hop, without a word. That is the best teaching in World 9. If I hop off at once, it comes all the same, and I landed on the boulder together with the lizard. I laughed.
-- **Wall 5, the low step only it can reach:** I understood at once that I can't get there (he tries, shakes his head). I understood soon that IT has to. I did not find out HOW: caught or sunk three times, then I asked the tool for a way. The last part is wonderful: everything black but that one, I stand far right, it wakes, wants to come to me, and takes the lower way.
-- **The worry:** you want to lure it, so you have to wait, and on red he sinks after a second. I sank twice exactly while waiting for it. A child has the right idea there and is punished for it. My wish: on this wall, let the outer steps be black from the start and stay that way until he has led it once; or let red hold him longer here.
+- **Wall 5, the low step only it can reach:** I understood at once that I can't get there (he tries, shakes his head). I understood soon that IT has to. I did not find out HOW: sunk three times, never caught, then I asked the tool for a way. The last part is wonderful: everything black but that one, I stand far right, it wakes, wants to come to me, and takes the lower way.
+- **The worry:** you want to lure it, so you have to wait, and on red he sinks after a second. Two of my three sinkings were exactly that: standing on red at the edge, waiting for it to come. A child has the right idea there and is punished for it. My wish: on this wall, let the outer steps be black from the start and stay that way until he has led it once; or let red hold him longer here.
 - **The end:** it wakes once more, climbs after him, he looks, it settles beside him and falls asleep. Then the picture opens on the whole tower. Nothing to add. (`95-2-asleep-beside-him.jpg`)
 
 **What this can't tell you:** clock stopped between moves, no sound. I have known both levels since this afternoon, so "at once" is worth less. For walls 3 and 4 a small helper thought ahead for me; in wall 5 I used the tool's way. Not played: the other floors and walls, sideways, Easy. No page errors.
