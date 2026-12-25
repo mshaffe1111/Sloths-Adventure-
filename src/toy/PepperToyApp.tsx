@@ -4,7 +4,7 @@ import { ToyPage, type Toy } from './ToyPage.tsx';
 import { BOUNCE_TOY, PEPPER, bounceToyLayout, pepperLayout } from '../game/direct/stickHarness.ts';
 import type { StickPiece } from '../game/pieces/stickPiece.ts';
 
-const TOY: Toy = {
+export const TOY: Toy = {
   id: BOUNCE_TOY,
   ways: [['pepper', 'Pepper Air'], ['bounce', 'The bounce alone']],
   lay: (way, setting) => (way === 'bounce' ? bounceToyLayout(setting) : pepperLayout(setting)),

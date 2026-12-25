@@ -3,6 +3,7 @@
  * It reads his hands (PieceHost.hands), throws him (PieceHost.toss), and while he has the stick there is no leaf and no big punch (inHands). A stick pushed into soft earth
  * stays and grows a crown: shade under it, a step on top of it, as tall as the stick was long, and he snaps a whole new one off it. `log`: what happened and when, for the tests.
  */
+import { inW9, wearW9 } from '../w9Paint.ts';
 import { sound } from '../audio.ts';
 import { PHYS } from '../physics.ts';
 import { speedFor } from '../sneeze.ts';
@@ -211,4 +212,4 @@ export class StickPiece implements StagePiece {
     for (const q of this.puffs) { const u = q.t / q.for; stampPuff(ctx, q.x, q.y, q.r * (0.7 + 0.8 * u), 1 - u, q.dark); }
   }
 }
-export const STICK_PIECE: PieceKind = { id: 'stick', start: (stage, host) => (stage.stick ? new StickPiece(stage.stick, !!host.easy, stage.hotGround) : null) };
+export const STICK_PIECE: PieceKind = { id: 'stick', start: (stage, host) => { if (!stage.stick) return null; wearW9(!stage.gray); inW9('pepper'); return new StickPiece(stage.stick, !!host.easy, stage.hotGround); } };
