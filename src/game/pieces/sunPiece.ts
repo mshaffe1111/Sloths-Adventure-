@@ -5,7 +5,7 @@
 import { sound } from '../audio.ts';
 import { FreshThumb } from '../freshThumb.ts';
 import { vineTile } from '../castArt.ts';
-import { crownReady, DIM, drawBranches, drawCrown, drawTrunk, drawUnderwood, SHADE, SUNNY, trunksOf } from '../crownArt.ts';
+import { CROWN, crownReady, drawBranches, drawCrown, drawTrunk, drawUnderwood, SHADE, SUNNY, trunksOf } from '../crownArt.ts';
 import { drawHollow, drawLedge, hollowReady } from '../hollowArt.ts';
 import { budReady, drawBud, drawGreatLeaf, drawGreatStalk, drawSmallBird, greatLeafReady, growLeaves, smallBirdReady, layStalk, leafCell, type Grown } from '../greatLeafArt.ts';
 import { layRope } from '../ropeArt.ts';
@@ -260,7 +260,7 @@ export class SunPiece implements StagePiece {
     const v = host.view, foot = v.y + v.h + 10, see = this.crowns.filter((c) => c.x1 + 40 > v.x && c.x0 - 40 < v.x + v.w && c.y < foot && (c.trunks.length > 0 || c.y > v.y - 300));
         for (const c of see) if (c.arm && greatLeafReady()) layStalk(ctx, c.arm, 1.7, (x, y) => this.sun.lights(x, y), v.y - 10, foot);
     /* (as low as the lowest of the road near by: beside a stair one would look like a step) */ drawUnderwood(ctx, v, (x) => Math.max(this.road(x - 340), this.road(x), this.road(x + 340)), this.climb, this.night);
-    const R = this.sun.row.nook?.room, roof = R && hollowReady() && R.x1 + 80 > v.x && R.x0 - 80 < v.x + v.w && R.y0 - 60 < foot ? R : null;
+    const R = this.sun.row.nook?.room, roof = R && hollowReady() && R.x1 + 80 > v.x && R.x0 - 80 < v.x + v.w && R.y0 - 400 < foot ? R : null;
     // (when the last sun is out, nothing is lit any more, and the wood down there goes into the dark)
     const day = this.sun.last && this.sun.last.out >= 0 ? Math.max(0, 1 - this.sun.last.out / SUN.end.out) : 1;
     if (day < 1) { const y = this.road(v.x + v.w / 2) + 10, g = ctx.createLinearGradient(0, y, 0, y + 170); g.addColorStop(0, 'rgba(24, 20, 48, 0)'); g.addColorStop(1, `rgba(24, 20, 48, ${(0.9 * (1 - day)).toFixed(3)})`); ctx.fillStyle = g; ctx.fillRect(v.x - 10, y, v.w + 20, Math.max(0, foot - y)); }
@@ -272,13 +272,11 @@ export class SunPiece implements StagePiece {
       ctx.save(); if (sun) { ctx.globalAlpha = day; this.sunny(ctx, v); } else if (day === 1) this.shady(ctx, v);
       if (roof) drawHollow(ctx, roof, foot, sun);
       for (const w of this.woods) if (w.x1 + 40 > v.x && w.x0 - 40 < v.x + v.w && w.y < foot && w.y1 > v.y) { if (w.is === 'trunk') drawTrunk(ctx, (w.x0 + w.x1) / 2, w.y, Math.min(foot, w.y1 + 28), light); else if (hollowReady()) drawLedge(ctx, w.x0, w.x1, w.y, sun); }
-      for (const c of see) { for (const x of c.trunks) if (c.y + 40 < foot) { if (c.y > v.y - 160) drawBranches(ctx, x, c.y, light); drawTrunk(ctx, x, c.y + 40 > v.y ? c.y + 40 : v.y - ((v.y - c.y - 40) % 100), foot, light); } if (c.y > v.y - 130) drawCrown(ctx, c.x0, c.x1, c.y, light, c.one); }
+      for (const c of see) { for (const x of c.trunks) if (c.y + CROWN.in < foot) { if (c.y > v.y - 160) drawBranches(ctx, x, c.y, light); drawTrunk(ctx, x, c.y + CROWN.in > v.y ? c.y + CROWN.in : v.y - ((v.y - c.y - CROWN.in) % 100), foot, light); } if (c.y > v.y - 130) drawCrown(ctx, c.x0, c.x1, c.y, light, c.one); }
       ctx.restore();
     }
     // the closed white flower by the door: it is the next level's, and stays shut; it nods as the lights come
     const O = this.sun.row.last?.out; if (O && budReady() && Math.abs(O.door.x + 128 - v.x - v.w / 2) < v.w / 2 + 60) drawBud(ctx, O.door.x + 128, O.door.y + 4, Math.sin(host.t * 1.1) * 0.03 + Math.sin(host.t * 7) * 0.05 * (this.door > 0 && this.door < 1 ? 1 : 0), this.door);
-    // (the great trunk's own top, dim as all that is no floor)
-    if (roof) { drawCrown(ctx, roof.x0 - 46, roof.x0 + 330, roof.y0 - 44, DIM, 0); drawCrown(ctx, roof.x0 + 220, roof.x1 + 6, roof.y0 - 30, DIM, 2); }
   }
   private grayRoom(ctx: CanvasRenderingContext2D, N: NonNullable<SunRow['nook']>): void {
     const R = N.room; ctx.fillStyle = 'rgba(96, 84, 66, 0.3)'; ctx.fillRect(R.x0, R.y0, R.x1 - R.x0, R.y1 - R.y0); ctx.fillStyle = '#8c826f'; ctx.fillRect(R.x0, R.y0, R.x1 - R.x0, 34); ctx.fillRect(R.x0, R.y0, 26, R.y1 - R.y0 - 190); ctx.fillRect(R.x1 - 26, R.y0, 26, N.y - R.y0 - 170);
