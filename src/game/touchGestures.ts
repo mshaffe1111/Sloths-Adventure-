@@ -248,6 +248,10 @@ export const TUNING = {
   /** on a trunk a steer starts only on a stroke this far sideways (px), at least twice as far across as up or down, this quick (px per ms) */
   trunkSidePx: 40,
   trunkSideSpeed: 0.3,
+  /** … or a push as far as it takes to walk (moveDead) that has gone on this long (ms): a climbing stroke often begins with a hook to the side, and is up or down by then (sidePush) */
+  sideMs: 80,
+  /** … and, while he climbs, one that went this far across in its last moments (px in 150 ms): a thumb held up or down leans slowly, one that pushes goes */
+  sideGoPx: 12,
   /** a standing flick leaning this far off straight up (degrees) carries him that way at LEAN_SPEED of a run (Matt, CT-27) */
   slantDeg: 35,
   /** a straight flick up on a vine climbs on this long after its finger lifts (ms): about 55 px, a flick's worth (CT-5) */
@@ -263,7 +267,7 @@ export const SENSITIVITY = { min: 0.75, max: 1.35 };
 const DISTANCES = [
   'moveDead', 'reanchor', 'jumpDy', 'duckDy', 'flickPx', 'dragPx', 'tapPx', 'holdPx', 'jabCancelPx', 'nudgeTapPx', 'edgeMovePx', 'slideUpPx',
   'airUpPx', 'airJumpDy', 'pumpDown', 'pumpUp', 'vineClimbedPx', 'vineFlickRise', 'earlyDragPx', 'liftFlickPx', 'tapRisePx', 'groundJumpPx',
-  'trunkSidePx', 'takePx', 'takeFromPx', 'takeDuckPx', 'restPx',
+  'trunkSidePx', 'sideGoPx', 'takePx', 'takeFromPx', 'takeDuckPx', 'restPx',
 ] as const;
 const AT_ONE = Object.fromEntries(DISTANCES.map((k) => [k, TUNING[k]])) as Record<(typeof DISTANCES)[number], number>;
 let sensitivityNow = 1;
@@ -313,6 +317,8 @@ export interface GestureEnv {
    * flick up and over still lets go, as off a trunk
    */
   onNet?(): boolean;
+  /** he holds a wall of a hall he dug (dugHall.ts): the way on lies round its foot and along its roof as often as up it, so a plain push sideways counts (sidePush) */
+  onDug?(): boolean;
   /** who owns the thumbs now (thumbs.ts), or null: while somebody does, every finger is its and nothing here is said */
   thumbs?(): ThumbReader | null;
   /**
@@ -378,6 +384,11 @@ interface Finger {
   py: number;
   /** its flick is over: till it has rested once, its arc is that flick's, and no push */
   arc?: boolean;
+  /** where it last rested, or its climb began or ended: on a climb a push sideways is told by its way from there (sidePush) */
+  rx: number;
+  ry: number;
+  /** since when it has been a push from there (NaN: it is none) */
+  sideT: number;
   /** how far in from its side edge it has been, at the most (px) */
   deep: number;
   /** it holds the phone (grips): the role it had, till it wakes */
@@ -526,8 +537,9 @@ export class TouchGestures {
     const o = this.owner();
     if (o) { this.owned.add(id); o.down(id, x, y, t); return; }
     if (this.fingers.has(id)) return;
+    this.takesHold();
     if (this.fingers.size) this.roseFirst();
-    const f: Finger = { id, role: 'pending', x0: x, y0: y, x, y, t0: t, ax: x, ay: y, consumed: false, jumped: false, ducked: false, hist: [{ t, y, x }], trail: [{ t, x, y }], tapT0: t, pk: y, tr: y, early: false, megaDone: false, lowY: y, lowX: x, riseT0: NaN, sx: 0, airDown: this.canAir(), trX: x, px: x, py: y, deep: Math.min(x, this.width() - x) };
+    const f: Finger = { id, role: 'pending', x0: x, y0: y, x, y, t0: t, ax: x, ay: y, consumed: false, jumped: false, ducked: false, hist: [{ t, y, x }], trail: [{ t, x, y }], tapT0: t, pk: y, tr: y, early: false, megaDone: false, lowY: y, lowX: x, riseT0: NaN, sx: 0, airDown: this.canAir(), trX: x, px: x, py: y, rx: x, ry: y, sideT: NaN, deep: Math.min(x, this.width() - x) };
     // at a side edge: nothing until it moves (CT-16)
     if (x < TUNING.edgePx || x > this.width() - TUNING.edgePx) {
       f.role = 'ignored';
@@ -679,7 +691,8 @@ export class TouchGestures {
       // a last look: a flick whose rise ended as it lifted (BEFORE the release below, so the jump it presses is released too)
       if (!f.jumped && !f.ducked) this.moverFlickOnLift(f, t);
       const travel = Math.hypot(f.x - f.x0, f.y - f.y0);
-      const nudge = this.heldDir !== 'none' && travel <= TUNING.nudgeTapPx && t - f.t0 <= TUNING.nudgeTapMs && Math.abs(f.x - f.x0) >= Math.abs(f.y - f.y0);
+      // (on a climb a nudge that short is neither a push nor a punch, as it always was)
+      const nudge = this.heldDir !== 'none' && !this.still() && travel <= TUNING.nudgeTapPx && t - f.t0 <= TUNING.nudgeTapMs && Math.abs(f.x - f.x0) >= Math.abs(f.y - f.y0);
       const stillTap = !f.jumped && !f.ducked && !f.megaDone && ((this.heldDir === 'none' && travel <= TUNING.tapPx && this.tapLong(f, t)) || nudge) && !this.flickedUp(f);
       const wasReplant = f.tapT0 - this.lastMoverUp < TUNING.replantMs;
       // only a finger that really steered or jumped counts as a "thumb that was just lifted". A finger that merely tapped must not:
@@ -891,6 +904,7 @@ export class TouchGestures {
   /** call a few times a second while any finger is down: drives holds and undecided fingers that stopped moving */
   tick(t: number) {
     this.now = t;
+    this.takesHold();
     // a straight flick's climb has run its course (a steering thumb still climbing says so again on its next move)
     if (t >= this.flickClimbUntil) {
       this.flickClimbUntil = NaN;
@@ -900,6 +914,15 @@ export class TouchGestures {
       if (f.grip) { this.wakes(f, t); continue; }
       if (f.role !== 'mover' && this.takesOver(f, t)) continue;
       if (f.role === 'pending' || f.role === 'action') this.judge(f, t, false);
+      if (f.role !== 'mover') continue;
+      // (a push that stopped before it had gone on long enough: its thumb makes no more moves to say so)
+      if (this.heldDir === 'none' && !Number.isNaN(f.sideT) && this.still() && this.sidePush(f)) { f.ax = f.x - Math.sign(f.x - f.rx) * Math.min(TUNING.reanchor, Math.abs(f.x - f.rx)); this.setDir(f.x > f.rx ? 'right' : 'left'); }
+      if (this.restedNow(f) && (Number.isNaN(f.sideT) || this.heldDir !== 'none' || this.climbDir !== 0)) {
+        // (where it was that long ago: the first px of a push are in here too)
+        let k = f.trail.length - 1;
+        while (k > 0 && t - f.trail[k].t < TUNING.restMs) k--;
+        f.rx = f.trail[k].x; f.ry = f.trail[k].y; f.sideT = NaN;
+      }
     }
   }
 
@@ -1035,6 +1058,23 @@ export class TouchGestures {
     return el > 0 && rise >= 6 && rise / el >= TUNING.lockSpeed && rise >= Math.abs(f.x - (r0.x ?? f.x)) * TUNING.lockSlant;
   }
 
+  /**
+   * ON A WALL HE DUG A PUSH IS TOLD BY ITS WAY, NOT BY ITS LENGTH OR HASTE (READ-1 on 7-6's claw wall, 12-24: 60 px to the side, held, did nothing; only a quick 40 px did). As far
+   * as it takes to walk (moveDead), and twice as far across as up or down, from where the thumb last rested or its climb began or ended: a climbing stroke that leans is none
+   */
+  private sidePush(f: Finger): boolean {
+    const far = Math.abs(f.x - f.rx);
+    if (!(far > TUNING.moveDead && far >= 2 * Math.abs(f.y - f.ry))) { f.sideT = NaN; return false; }
+    if (Number.isNaN(f.sideT)) f.sideT = this.now;
+    if (this.now - f.sideT < TUNING.sideMs) return false;
+    if (this.climbDir === 0) return true;
+    const { mx, my } = this.recent(f);
+    return Math.abs(mx) >= TUNING.sideGoPx && Math.abs(mx) >= 2 * Math.abs(my);
+  }
+  private rests(f: Finger) { f.rx = f.x; f.ry = f.y; f.sideT = NaN; }
+  /** he holds a wall he dug, and ONLY there is a push told so: on a tree, a vine or a liana a resting thumb that rolls 18 px must not drop him (READ-1 on 5-2 and 1-5; the lead, 12-24), they keep trunkSide's distances */
+  private still(): boolean { return this.vine() && !!this.env?.onDug?.(); }
+
   private setDir(d: 'left' | 'right' | 'none') {
     if (d === this.heldDir) return;
     this.heldDir = d;
@@ -1054,7 +1094,10 @@ export class TouchGestures {
     const stop = TUNING.moveDead * 0.6;
     // on a trunk a steer (which, held, hops him off) starts only on a fresh, clearly sideways stroke: a climbing stroke drifts sideways
     // too, and that steer dropped him off the trunk the moment the thumb stopped (CT-4)
-    if (this.vine() && !this.env?.onSwing?.() && !this.net() && !this.trunkSide(f)) {
+    const still = this.still(), was = this.heldDir;
+    if (still && this.sidePush(f)) {
+      if (this.heldDir === 'none') { f.ax = f.rx; dx = Math.max(-TUNING.reanchor, Math.min(TUNING.reanchor, f.x - f.rx)); }
+    } else if (this.vine() && !this.env?.onSwing?.() && !this.net() && !this.trunkSide(f)) {
       if (this.heldDir === 'none') dx = Math.max(-TUNING.moveDead, Math.min(TUNING.moveDead, dx));
       else if ((this.heldDir === 'right' ? -dx : dx) > TUNING.moveDead) dx = 0;
     }
@@ -1071,6 +1114,8 @@ export class TouchGestures {
     if (this.heldDir === 'none') this.setDir(dx > TUNING.moveDead ? 'right' : dx < -TUNING.moveDead ? 'left' : 'none');
     else if (this.heldDir === 'right') this.setDir(dx < stop ? (dx < -TUNING.moveDead ? 'left' : 'none') : 'right');
     else this.setDir(dx > -stop ? (dx > TUNING.moveDead ? 'right' : 'none') : 'left');
+    // (a thumb that comes back from a push has stopped him, and turns him no sooner than it would on the ground)
+    if (still && was !== 'none' && this.heldDir === 'none') { f.rx = f.ax; f.ry = f.y; f.sideT = NaN; }
 
     if (this.vine()) {
       this.vineSteer(f);
@@ -1169,6 +1214,13 @@ export class TouchGestures {
     }
   }
   private duckOn = false;
+  private wasStill = false;
+  /** as he takes hold, what a thumb did till then was no push on the climb (it may be the very one that brought him) */
+  private takesHold() {
+    const still = this.still();
+    if (still && !this.wasStill) for (const f of this.fingers.values()) this.rests(f);
+    this.wasStill = still;
+  }
 
   /**
    * On a vine or trunk (refined): the finger is a joystick for climbing. Above where it was planted = climb up, below = climb down, held
@@ -1211,6 +1263,7 @@ export class TouchGestures {
       f.ax = f.x;
       this.setDir('none');
     }
+    if (climb !== this.climbDir) this.rests(f);
     this.setClimb(climb);
   }
 

@@ -15,6 +15,8 @@ import { actorDx, followScroll, footing, groundOf } from './storyActors.ts';
 import { CELS, CEL_CAST, CEL_HD, CEL_K } from './storyCels.ts';
 import { cameraAt, poseAt } from './storyShots.ts';
 import { GIANT, giantK } from './storyGiant.ts';
+import { STATUE, statueK } from './storyStatue.ts';
+import { tenBox } from './storyTen.ts';
 import { HD_DOT, HD_DOT_FRAMES } from './storyHdData_dot.ts';
 import { capStoryZoom, liftForFeet } from './storyFrame.ts';
 
@@ -96,6 +98,10 @@ function faceOf(a: SceneActor, t: number, w: number, h: number, ground: number, 
       return { who: ['Thornbark'], ...boxed(x, y, s, face, a.beaten ? THORN_HEAD.beaten : a.angry ? THORN_HEAD.angry : THORN_HEAD.calm) };
     case 'giant':
       return { who: ['Stone Idol Golem'], ...boxed(a.x * w - scroll, ground * h + SINK, giantK(w) * s, 1, GIANT.face) };
+    case 'ten':
+      return { who: ['The ten'], ...boxed(a.x * w - scroll, ground * h + SINK, 1, 1, tenBox(w, s)) };
+    case 'statue':
+      return { who: ['Statue'], ...boxed(a.x * w - scroll, ground * h + SINK, statueK(w) * s, 1, STATUE.face) };
     case 'boss': {
       const W = a.world ?? 1, g = GUARDIAN_HEAD[W];
       return g ? { who: [GUARDIAN[W]], ...boxed(x, y, s, (face * (pose?.flip ? -1 : 1)) as 1 | -1, g[a.beaten || (pose && FALLEN.test(pose.frame)) ? 2 : a.angry ? 1 : 0]) } : null;
