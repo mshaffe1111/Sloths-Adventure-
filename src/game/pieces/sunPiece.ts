@@ -5,7 +5,7 @@
 import { sound } from '../audio.ts';
 import { FreshThumb } from '../freshThumb.ts';
 import { vineTile } from '../castArt.ts';
-import { crownReady, DEEP, drawBranches, drawCrown, drawTrunk, trunksOf } from '../crownArt.ts';
+import { crownReady, drawBranches, drawCrown, drawTrunk, drawUnderwood, SHADE, SUNNY, trunksOf } from '../crownArt.ts';
 import { drawGreatLeaf, drawGreatStalk, drawSmallBird, greatLeafReady, growLeaves, smallBirdReady, layStalk, leafCell, type Grown } from '../greatLeafArt.ts';
 import { layRope } from '../ropeArt.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
@@ -25,6 +25,8 @@ const SUN_WASH = {
 } as const;
 /** the painting the night is (World 8's own night, its stars painted out: the one that comes is the first); it comes in so long (s), over before the star can be (SUN.end: he stands in the sun `stand`, and `star` after); it is fetched so many trees before the last */
 export const NIGHT = { set: 'w8first', over: 1.75, ahead: 3 } as const;
+/** the mist behind the road: from so far over it to so far under it (px) */
+const MIST = { of: '255, 206, 138', a: 0.42, over: 330, under: 200 } as const;
 export type SunWhat = 'petal' | 'tree' | 'leaps' | 'falls' | 'on' | 'up' | 'out' | 'star' | 'holds' | 'away';
 export class SunPiece implements StagePiece {
   readonly kind = 'sun';
@@ -49,7 +51,7 @@ export class SunPiece implements StagePiece {
   /** the stems, arms and stalks its leaves stand on */
   private readonly grown: Grown;
   /** the treetops: every floor of the level that is this piece's to draw and no leaf, with its trunks, or the arm that bears it on the winding stem */
-  private crowns: Array<{ x0: number; x1: number; y: number; deep: boolean; trunks: number[]; arm: ReadonlyArray<readonly [number, number]> | null }> | null = null;
+  private crowns: Array<{ x0: number; x1: number; y: number; /** which of the three it is */ one: number; trunks: number[]; arm: ReadonlyArray<readonly [number, number]> | null }> | null = null;
   private find(host: PieceHost): void { if (this.plats.length && host.platforms.includes(this.plats[0])) return; this.plats = this.laid.ids.map((id) => host.platforms.find((q) => q.id === id)!); }
   private floors(): void { this.plats.forEach((q, i) => { q.broken = !this.sun.holds(i); }); }
   private say(what: SunWhat, host: PieceHost, leaf?: number): void { this.log.push({ t: host.t, what, x: Math.round(host.player.x), ...(leaf !== undefined ? { leaf } : {}) }); }
@@ -104,7 +106,7 @@ export class SunPiece implements StagePiece {
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost): void {
     const S = this.sun, v = host.view;
     // (behind the world the picture is in view px)
-    if (layer === 'far') { if (this.paint) { ctx.save(); ctx.translate(-v.x, -v.y); this.drawSun(ctx, v, SUN_WASH.far); ctx.restore(); } return; }
+    if (layer === 'far') { if (this.paint) { ctx.save(); ctx.translate(-v.x, -v.y); this.drawSun(ctx, v, SUN_WASH.far); this.drawMist(ctx, v); ctx.restore(); } return; }
     if (layer === 'world') {
       if (this.paint) { this.drawRims(ctx, host); this.drawCrowns(ctx, host); }
       // (every stalk is behind every leaf)
@@ -169,20 +171,23 @@ export class SunPiece implements StagePiece {
   get ownAir(): boolean { return !!this.paint; }
   /** only what is on the sun's side of the shadow is drawn from here on */
   private sunny(ctx: CanvasRenderingContext2D, v: PieceHost['view']): void { const y0 = v.y - 20, y1 = v.y + v.h + 20, a = this.sun.edge(y0), b = this.sun.edge(y1), x = Math.max(a, b, v.x + v.w) + 20; ctx.beginPath(); ctx.moveTo(a, y0); ctx.lineTo(x, y0); ctx.lineTo(x, y1); ctx.lineTo(b, y1); ctx.closePath(); ctx.clip(); }
+  /** how high the road runs at a world x: from tree to tree, and where it goes straight up, its foot */
+  private road(x: number): number { const T = this.sun.row.trees; let i = 0; while (i < T.length - 1 && T[i + 1].x < x && T[i].y - T[i + 1].y < 500) i++; const a = T[i], b = T[i + 1]; return !b || x <= a.x || a.y - b.y > 500 ? a.y : a.y + ((b.y - a.y) * (x - a.x)) / (b.x - a.x); }
   /** the treetops and their trunks: in the shade, and once more in the sun where the sun is */
   private drawCrowns(ctx: CanvasRenderingContext2D, host: PieceHost): void {
     if (!crownReady()) return;
     if (!this.crowns) {
-      const all = host.platforms.filter((q) => q.art === 'kit' && !this.laid.ids.includes(q.id)).map((q) => ({ x0: q.x, x1: q.x + q.width, y: q.y, deep: q.height > DEEP.from })), pts = this.grown.stems.flat();
-      this.crowns = all.map((f) => { const trunks = trunksOf(f, all), x = Math.min((f.x0 + f.x1) / 2, f.x0 + 75); let to: readonly [number, number] | null = null; if (!trunks.length) for (const p of pts) if (p[1] > f.y + 120 && p[1] < f.y + 260 && (!to || Math.hypot(p[0] - x, p[1] - f.y - 120) < Math.hypot(to[0] - x, to[1] - f.y - 120))) to = p; const e = to; return { ...f, trunks, arm: e && Array.from({ length: 9 }, (_, i) => { const u = i / 8; return [(1 - u * u) * x + u * u * e[0], f.y + 40 + u * (e[1] - f.y - 40)] as const; }) }; });
+      const all = host.platforms.filter((q) => q.art === 'kit' && !this.laid.ids.includes(q.id)).map((q) => ({ x0: q.x, x1: q.x + q.width, y: q.y })), pts = this.grown.stems.flat();
+      this.crowns = all.map((f) => { const trunks = trunksOf(f, all), x = Math.min((f.x0 + f.x1) / 2, f.x0 + 75); let to: readonly [number, number] | null = null; if (!trunks.length) for (const p of pts) if (p[1] > f.y + 120 && p[1] < f.y + 260 && (!to || Math.hypot(p[0] - x, p[1] - f.y - 120) < Math.hypot(to[0] - x, to[1] - f.y - 120))) to = p; const e = to; return { ...f, one: Math.round(f.x0 / 97), trunks, arm: e && Array.from({ length: 9 }, (_, i) => { const u = i / 8; return [(1 - u * u) * x + u * u * e[0], f.y + 40 + u * (e[1] - f.y - 40)] as const; }) }; });
     }
     const v = host.view, foot = v.y + v.h + 10, see = this.crowns.filter((c) => c.x1 + 40 > v.x && c.x0 - 40 < v.x + v.w && c.y < foot && (c.trunks.length > 0 || c.y > v.y - 300));
-    if (!see.length) return;
-    for (const c of see) if (c.arm && greatLeafReady()) layStalk(ctx, c.arm, 1.7, (x, y) => this.sun.lights(x, y), v.y - 10, foot);
+        for (const c of see) if (c.arm && greatLeafReady()) layStalk(ctx, c.arm, 1.7, (x, y) => this.sun.lights(x, y), v.y - 10, foot);
+    drawUnderwood(ctx, v, (x) => this.road(x));
     for (const sun of [false, true]) {
+      const light = sun ? SUNNY : SHADE;
       if (sun && this.sun.edge(v.y + v.h) > v.x + v.w && this.sun.edge(v.y) > v.x + v.w) break;
       ctx.save(); if (sun) this.sunny(ctx, v);
-      for (const c of see) { for (const x of c.trunks) if (c.y + 40 < foot) { if (c.y > v.y - 160) drawBranches(ctx, x, c.y + (c.deep ? DEEP.down : 0), sun); drawTrunk(ctx, x, c.y + 40 > v.y ? c.y + 40 : v.y - ((v.y - c.y - 40) % 100), foot, sun); } if (c.deep) drawCrown(ctx, c.x0 + DEEP.in, c.x1 - DEEP.in, c.y + DEEP.down, sun); if (c.y > v.y - 100) drawCrown(ctx, c.x0, c.x1, c.y, sun); }
+      for (const c of see) { for (const x of c.trunks) if (c.y + 40 < foot) { if (c.y > v.y - 160) drawBranches(ctx, x, c.y, light); drawTrunk(ctx, x, c.y + 40 > v.y ? c.y + 40 : v.y - ((v.y - c.y - 40) % 100), foot, light); } if (c.y > v.y - 130) drawCrown(ctx, c.x0, c.x1, c.y, light, c.one); }
       ctx.restore();
     }
   }
@@ -196,6 +201,12 @@ export class SunPiece implements StagePiece {
     const n = 1 + S.lean * S.lean, long = 900, c = (k: number) => `rgba(${w.gold}, ${(k * a).toFixed(3)})`, g = ctx.createLinearGradient(e1, y1, e1 + long / n, y1 - (long * S.lean) / n);
     g.addColorStop(0, c(w.band)); g.addColorStop(0.05, c(w.band * 0.8)); g.addColorStop(0.13, c(w.near)); g.addColorStop(1, c(w.far));
     ctx.save(); ctx.globalCompositeOperation = w.op; ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(e0, y0); ctx.lineTo(r0, y0); ctx.lineTo(r1, y1); ctx.lineTo(e1, y1); ctx.closePath(); ctx.fill(); ctx.restore();
+  }
+  /** light mist behind the road, on the sun's side: the trees right behind him lie back in it, and he stands out before them, brown as he is */
+  private drawMist(ctx: CanvasRenderingContext2D, v: PieceHost['view']): void {
+    const y = this.road(v.x + v.w * 0.4), g = ctx.createLinearGradient(0, y - MIST.over, 0, y + MIST.under); if (y - MIST.over > v.y + v.h || (this.sun.last && this.sun.last.out >= 0)) return;
+    g.addColorStop(0, `rgba(${MIST.of}, 0)`); g.addColorStop(0.42, `rgba(${MIST.of}, ${MIST.a})`); g.addColorStop(0.72, `rgba(${MIST.of}, ${MIST.a * 0.9})`); g.addColorStop(1, `rgba(${MIST.of}, 0)`);
+    ctx.save(); this.sunny(ctx, v); ctx.fillStyle = g; ctx.fillRect(v.x - 20, y - MIST.over, v.w + 40, MIST.over + MIST.under); ctx.restore();
   }
   /** a gold rim along every bough the sun is on, and light at his back */
   private drawRims(ctx: CanvasRenderingContext2D, host: PieceHost): void {

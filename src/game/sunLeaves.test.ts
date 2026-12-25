@@ -142,3 +142,7 @@ test('the painted toy: every floor is a treetop of the piece, and none is gray g
   assert.deepEqual(trunksOf(low, all), [75]); assert.equal(trunksOf(long, all).length, 2); assert.deepEqual(trunksOf(over, all), []);
   for (const f of l.beats[0].floors!) assert.ok(f.x1 - f.x0 + 2 * CROWN.over >= 2 * CROWN.end, 'its two ends never lie over each other');
 });
+test('no screen shows more than six petals, the widest view (1350 px, a phone held sideways) too', () => {
+  const r = sunPaintLayout('normal').beats[0].sun!, P = [...r.leaves.filter((l) => l.petal), ...(r.air ?? [])];
+  for (const p of P) assert.ok(P.filter((q) => q.x >= p.x && q.x <= p.x + 1350 && Math.abs(q.y - p.y) < 640).length <= 6, `at ${p.x}`);
+});

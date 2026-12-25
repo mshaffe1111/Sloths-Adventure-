@@ -1,5 +1,5 @@
-node tools/inspect/sunTouch.mjs, real page, own time, 12-24
-upright: to the feather in 113.6 s of play (114 s on the clock), falls 0, petals 20, trees 14
+node tools/inspect/sunTouch.mjs, real page, own time, 12-25
+upright: to the feather in 113.6 s of play (114 s on the clock), falls 0, petals 19, trees 14
   100.9 s out at 8844,965, night 0.51
   101.8 s star at 8844,965, night 1
   102.9 s holds at 8844,965, night 1
@@ -8,7 +8,7 @@ upright: to the feather in 113.6 s of play (114 s on the clock), falls 0, petals
   107.5 s holds at 9398,945, night 1
   109.3 s holds at 9560,905, night 1
   111 s away at 9743,940, night 1
-sideways: to the feather in 113.6 s of play (114 s on the clock), falls 0, petals 20, trees 14
+sideways: to the feather in 113.6 s of play (114 s on the clock), falls 0, petals 19, trees 14
   100.9 s out at 8844,965, night 0.51
   101.8 s star at 8844,965, night 1
   102.9 s holds at 8844,965, night 1

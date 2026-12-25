@@ -356,6 +356,8 @@ export interface GeneratedStage {
   pictures?: import('./pieces/picturePiece.ts').PictureLaid[];
   /** the great face after the last of them (brow.ts): it ends the level by itself */
   golemBrow?: import('./brow.ts').BrowLaid;
+  /** (ENG-W5T) how far the country behind travels with him (scenery.ts Travel); unset: as everywhere */
+  travel?: import('./scenery.ts').Travel;
   /** a gray toy: drawn flat, with no paint (pieces/grayPiece.ts) */
   gray?: true | 'night';
   /** A ROOM WITH ITS OWN LIGHT, its whole view painted by its piece: the world's sky is not drawn under it, and none of its haze, hanging leaves or edge shade is laid over it (7-10: upright they lay brown over the giant and over his one line; DIRECT-65) */

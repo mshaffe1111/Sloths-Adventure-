@@ -1897,11 +1897,21 @@ export function farScale(sky: Layer | null | undefined, vh: number, s: number, y
 const STRIP_GROW: Partial<Record<number, Partial<Record<keyof typeof STRIP_FIT, number>>>> = { 7: { near: 1.75 } };
 const grown = (world: number, part: keyof typeof STRIP_FIT, s: number) => s * (STRIP_GROW[world]?.[part] ?? 1);
 
+/**
+ * (ENG-W5T) HOW FAR THE COUNTRY TRAVELS: the share of his way each strip goes, for a level that is a journey (GeneratedStage.travel): the far painting's 0.05 leaves one rock behind him from end to end. Set each
+ * frame by the engine before the scenery and taken back after it, as the backdrop's stop row is; a menu never sets it.
+ */
+export interface Travel { far: number; mid: number; near: number }
+export const TRAVEL: Travel = { far: 0.05, mid: 0.2, near: 0.42 };
+let travel: Travel = TRAVEL;
+export function setBackdropTravel(t: Travel | null | undefined): void { travel = t ?? TRAVEL; }
+
 /** a painted strip, repeated across the view at its own parallax and placed by STRIP_FIT. The strip files are made seamless
  * (scripts/strip-seamless.py: the right edge crossfaded into the left), so every copy is drawn the same way round: no mirrored
  * twins (polish report VI-4). A far strip with its painted sky `above` has it drawn above when there is room (upright), as wide as
  * the strip and at the same scale: its bottom SKY_OVERLAP of the strip's height lies over the strip's top and fades into it. */
 function drawStrip(ctx: CanvasRenderingContext2D, img: Layer, part: keyof typeof STRIP_FIT, par: number, camX: number, vw: number, vh: number, s: number, yOff = 0, above: Layer | null = null, fitS = s) {
+  par = travel[part];
   const pl = stripTop(part, vh, s, yOff);
   const dh = pl.dh;
   const iw = layerWpx(img);
@@ -2149,7 +2159,7 @@ function layFarLights(ctx: CanvasRenderingContext2D, near: Layer, camX: number, 
   const hour = skyHour(), { top, dh } = stripTop('near', vh, s, yOff), y = top + dh * (1 - FAR_WATER.over);
   if (!hour || y >= Math.min(vh, backdropStop)) return;
   const pitch = tileW(near) * s * STRIP_FIT.near.k;
-  drawFarLights(ctx, hour.pool.col, -((camX * 0.42) % pitch), y, vw, Math.min(vh, backdropStop), s);
+  drawFarLights(ctx, hour.pool.col, -((camX * travel.near) % pitch), y, vw, Math.min(vh, backdropStop), s);
 }
 /** (ENG-LIGHT) a near strip whose painted earth goes on down into the dark: over a gap the strip ended in a hard straight line, its last row
  *  smeared below it in bars of colour. Its own earth sinks, unevenly, into one dark tone by its last row (roots and moss fading into it),
@@ -3046,7 +3056,7 @@ export function renderScenery(ctx: CanvasRenderingContext2D, world: number, camX
       // (the trees and the near strip change at a place: the new forest, its first tree passing him at its stop, in front of the old one's end)
       for (const part of ['mid', 'near'] as const) {
         if (part === 'near') banked('mid');
-        const par = part === 'mid' ? 0.2 : 0.42;
+        const par = travel[part];
         const pitch = (q: PaintedSet) => tileW(q[part]!) * (part === 'near' ? grown(world, 'near', ps) : ps) * STRIP_FIT[part].k;
         // (a strip's first copy starts here in the view: a stop's forest is laid from its own first tree)
         const cover = (x: number) => seamAt(x, camX, vw, par);

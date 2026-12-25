@@ -36,6 +36,10 @@ far = np.array(was('w8sunset-far.webp').convert('RGB'))
 f2, m = starless(far, 560, 26, lambda a, b: ((b[..., 2] > b[..., 1] + 45) & (a.min(axis=2) > 118)) | (a.min(axis=2) > 195))
 Image.fromarray(f2).save(f'{out}/w8sunset-far.webp', quality=90, method=6); print('far: painted over', round(100 * m.mean(), 2), '% of the sky')
 sky = np.array(was('w8sunset-sky.webp').convert('RGBA')); s2, m = starless(sky[..., :3], 340, 9, lambda a, b: b[..., 2] > b[..., 1] + 45)
+# (and at its foot, over the sun, stood a piece of some other picture, a shore with a white bar over it: the sky to its left and right runs on through there)
+h, w = s2.shape[:2]; yy, xx = np.mgrid[:h, :w]; x0, x1 = 1230, 2440; col = lambda a, b: np.stack([np.convolve(np.pad(s2[:, a:b, c].astype(float).mean(1), 20, 'edge'), np.ones(41) / 41, 'valid') for c in range(3)], 1)
+t = np.clip((xx - x0) / (x1 - x0), 0, 1)[..., None]; run = col(x0 - 60, x0)[:, None] * (1 - t) + col(x1, x1 + 60)[:, None] * t
+k = np.clip((xx - x0) / 110, 0, 1) * np.clip((x1 - xx) / 110, 0, 1) * np.clip((yy - 250) / 60, 0, 1); s2 = np.clip(s2 * (1 - k[..., None]) + run * k[..., None], 0, 255).astype('uint8')
 Image.fromarray(np.dstack([s2, sky[..., 3]])).save(f'{out}/w8sunset-sky.webp', quality=86, method=6); print('sky:', round(100 * m.mean(), 2), '%')
 # mid: the bough cut off by the strip's left end becomes a clump of leaves at the end of its branch, its vine hung from the branch; the tree at the right end, whose top was a haze with a scrap over it, gets its
 # top back. Every new edge has the dark line the painting gives its foliage
