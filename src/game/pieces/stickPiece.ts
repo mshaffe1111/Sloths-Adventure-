@@ -3,6 +3,7 @@
  * It reads his hands (PieceHost.hands), throws him (PieceHost.toss), and while he has the stick there is no leaf and no big punch (inHands). A stick pushed into soft earth
  * stays and grows a crown: shade under it, a step on top of it, as tall as the stick was long, and he snaps a whole new one off it. `log`: what happened and when, for the tests.
  */
+import { inW9, wearW9 } from '../w9Paint.ts';
 import { sound } from '../audio.ts';
 import { PHYS } from '../physics.ts';
 import { speedFor } from '../sneeze.ts';
@@ -10,7 +11,7 @@ import { BELLY, STICK, bellyRise, newStick, shareOf, stepStick, type StickLaid, 
 import { drawBasin, drawBasinFront, drawBelly, drawCarried, drawEarth, drawOnStick, drawShade, drawStanding, drawTree, stampPuff, warmStick } from '../stickArt.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 
-/** a tree: how long it grows (s); how tall and wide from a stump and from a whole stick (px); he takes a stick this near its trunk, this soon after it stands */
+/** a tree: how long it grows (s); how tall and wide from a stump and from a whole stick (px); he takes a stick this near (off a tree: anywhere under its crown), this soon after it stands */
 export const TREE = { grows: 0.55, low: 98, high: 172, narrow: 130, wide: 236, reach: 60, snaps: 0.22, crown: 22 } as const;
 /** the basin is wider than a bounce is long: nobody bounces over it, and the last belly's throw ends in it */
 const BASIN = 330, BOX = { x0: 0, x1: 0, y0: 0, y1: 0, /** (sideways the long way down is taller than the picture) */ wide: 2.1 };
@@ -29,6 +30,8 @@ export class StickPiece implements StagePiece {
   trees: Tree[] = [];
   readonly log: Array<{ t: number; what: string; x: number; y: number; n?: number }> = [];
   private readonly hots: number;
+  /** which way each big one's head lies: this way and that, and never against a rock */
+  private readonly heads: ReadonlyArray<1 | -1>;
   private readonly puffs: Puff[] = [];
   private was = false;
   private near = 0;
@@ -51,6 +54,7 @@ export class StickPiece implements StagePiece {
   constructor(readonly row: StickLaid, easy: boolean, private readonly hot: ReadonlyArray<{ x0: number; x1: number; y: number }> = []) {
     this.hots = easy ? STICK.easyHots : STICK.hots;
     this.run = newStick(this.hots, !row.stands?.length);
+    this.heads = (row.bellies ?? []).map((q, i) => { const h = hot.find((o) => q.x > o.x0 && q.x < o.x1 && Math.abs(o.y - q.y) < 12); return h && h.x1 - q.x < 125 ? -1 : h && q.x - h.x0 < 125 ? 1 : i % 2 ? -1 : 1; });
   }
   settle() { warmStick(); }
   inHands() { return this.run.has; }
@@ -114,8 +118,8 @@ export class StickPiece implements StagePiece {
   }
   private grow(x: number, y: number, share: number) {
     const w = TREE.narrow + (TREE.wide - TREE.narrow) * share, h = this.hot.find((o) => x > o.x0 - 40 && x < o.x1 + 40 && Math.abs(o.y - y) < 12);
-    // (clear of a wall the hot ground ends at)
-    const at = h ? Math.max(h.x0 + w * 0.25, Math.min(h.x1 - w * 0.25, x)) : x;
+    // (clear of a wall the hot ground ends at: its whole crown)
+    const at = h ? Math.max(h.x0 + w * 0.52, Math.min(h.x1 - w * 0.52, x)) : x;
     const t: Tree = { x: at, y, share, t: 0, h: TREE.low + (TREE.high - TREE.low) * share, w, plat: null };
     this.trees.push(t);
   }
@@ -130,13 +134,13 @@ export class StickPiece implements StagePiece {
         sound.playStoneHears();
         // (its crown is a step: one of the stage's spare ledges goes there)
         const spare = this.row.spares.find((id) => !this.trees.some((o) => o.plat === id)), pl = host.platforms.find((o) => o.id === spare);
-        if (pl) { q.plat = pl.id; pl.x = q.x - q.w * 0.39; pl.width = q.w * 0.78; pl.y = q.y - q.h; pl.broken = false; }
+        if (pl) { q.plat = pl.id; pl.x = q.x - q.w * 0.5; pl.width = q.w; /* (all of it: beside a wall a gap at its end was a hole he bounced in for good) */ pl.y = q.y - q.h; pl.broken = false; }
       }
     }
     // a whole stick off a tree he stands under, or off the stand
     // (on foot he takes a breath over it; bouncing by, or flying past with none, he has it in passing, and comes down on it)
-    const flies = !p.grounded && !r.has && !p.climbing && !p.hanging && !p.isVineSwinging, by = r.on || flies ? 140 : 12, at = (x: number, y: number) => Math.abs(x - p.x) < TREE.reach && y - p.y < by && y - p.y > -12;
-    const src = this.splash < 0 && (p.grounded || r.on || flies) ? (this.trees.find((q) => q.t >= TREE.grows && (at(q.x, q.y) || (p.grounded && host.standingOnId === q.plat))) ?? this.row.stands?.find((q) => at(q.x, q.y))) : undefined;
+    const flies = !p.grounded && !r.has && !p.climbing && !p.hanging && !p.isVineSwinging, by = r.on || flies ? 140 : 12, at = (x: number, y: number, reach: number = TREE.reach) => Math.abs(x - p.x) < reach && y - p.y < by && y - p.y > -12;
+    const src = this.splash < 0 && (p.grounded || r.on || flies) ? (this.trees.find((q) => q.t >= TREE.grows && (at(q.x, q.y, q.w * 0.52 + 14) || (p.grounded && host.standingOnId === q.plat))) ?? this.row.stands?.find((q) => at(q.x, q.y))) : undefined;
     this.near = src && (!r.has || r.left < this.hots) ? this.near + dt : 0;
     if (!src || this.near < (r.on || flies ? dt : TREE.snaps)) return;
     this.near = 0; r.has = true; r.left = this.hots; if (!r.on) r.pull = false;
@@ -204,11 +208,11 @@ export class StickPiece implements StagePiece {
     if (layer === 'front') { const w = this.row.basin; if (w && w.x + 200 > a && w.x - 200 < b) drawBasinFront(ctx, w.x, w.y, this.splash < 0 ? 1 : Math.min(1, (host.t - this.splash) / 1.3)); return; }
     for (const q of this.row.soft) if (q.x1 > a && q.x0 < b) drawEarth(ctx, q.x0, q.x1, q.y);
     for (const q of this.trees) if (q.x + q.w > a && q.x - q.w < b) { const u = Math.min(1, q.t / TREE.grows), s = 1 - (1 - u) * (1 - u) * (1 - u); const [x0, x1] = this.shadeOf(q); drawShade(ctx, x0, x1, q.y); drawTree(ctx, q.x, q.y, q.h, q.w, s); }
-    this.row.bellies?.forEach((q, i) => { if (q.x + 120 > a && q.x - 120 < b) drawBelly(ctx, q.x, q.y, host.t, this.oof[i] ?? -9); });
+    this.row.bellies?.forEach((q, i) => { if (q.x + 120 > a && q.x - 120 < b) drawBelly(ctx, q.x, q.y, host.t, this.oof[i] ?? -9, this.heads[i]); });
     if (this.row.basin) drawBasin(ctx, this.row.basin.x, this.row.basin.y, this.splash < 0);
     for (const s of this.row.stands ?? []) if (s.x > a - 40 && s.x < b + 40) for (const [i, d] of [-22, 0, 20].entries()) drawStanding(ctx, s.x + d, s.y, 1, (i - 1) * 0.12);
     if (this.run.has && !this.run.on) drawCarried(ctx, p, this.share);
     for (const q of this.puffs) { const u = q.t / q.for; stampPuff(ctx, q.x, q.y, q.r * (0.7 + 0.8 * u), 1 - u, q.dark); }
   }
 }
-export const STICK_PIECE: PieceKind = { id: 'stick', start: (stage, host) => (stage.stick ? new StickPiece(stage.stick, !!host.easy, stage.hotGround) : null) };
+export const STICK_PIECE: PieceKind = { id: 'stick', start: (stage, host) => { if (!stage.stick) return null; wearW9(!stage.gray); inW9('pepper'); return new StickPiece(stage.stick, !!host.easy, stage.hotGround); } };

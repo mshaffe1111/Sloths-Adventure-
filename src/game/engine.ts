@@ -210,6 +210,7 @@ import { scares } from './dropTrap.ts';
 import { drawTraps, warmTrapArt } from './castArt.ts';
 import { KitPlay, type KitHost, type WantThing } from './puzzlePlay.ts';
 import { drawKitDecor } from './puzzleArt.ts';
+import { isBarren, setBarren } from './groundPaint.ts'; // (ART-W6)
 import { drawDress } from './dressArt.ts';
 import { drawInvDress } from './art/invDress.ts';
 import { drawWaterSign, signRattle } from './waterSign.ts';
@@ -1847,6 +1848,10 @@ export class GameEngine {
     if (this.proto?.dress && this.platforms.some((pl) => pl.hollow)) this.proto.dress = clearOfHollowLogs(this.proto.dress, this.platforms);
     // (nor a tall piece on a trolley rail's landings, w5Kit.ts RAIL.clear: ENG-W5G)
     const cars = this.proto?.w5?.trolleys;
+    // (nothing grows on hot ground: what lives says where it is cool, World 9; ART-W6 for the lead, 12-25)
+    const baked = this.currentStage.gray ? [] : this.currentStage.hotGround ?? [];
+    setBarren(baked);
+    if (this.proto?.dress && baked.length) this.proto.dress = this.proto.dress.filter((d) => !isBarren(d.x, d.b, 20));
     if (this.proto?.dress && cars?.some((q) => q.rail)) this.proto.dress = this.proto.dress.filter((d) => dressSize(d.n).h <= RAIL.low || !onLanding(cars, d.x, d.b));
     // the stage's painted backdrop (World 5's light changes through the world: w5Backdrop.ts)
     setBackdropStage(config.id);

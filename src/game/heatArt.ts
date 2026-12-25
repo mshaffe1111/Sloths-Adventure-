@@ -10,6 +10,7 @@ import { drawFootDisc, drawHeroSprite, heroCoatSheet, heroStill, HERO_SPRITE_SCA
 import { STORY_FRAMES } from './heroStoryData.ts';
 import { POKEY_K } from './heroStory.ts';
 import { holdSheet, type HeldSheet } from './heldSheet.ts';
+import { drawHotW9, drawShadeW9, drawTrembleW9, inW9 } from './w9Paint.ts';
 import { HEAT, coolX, type CoolKind, type CoolRow, type HeatRun, type HotRow } from './heatGround.ts';
 
 type G = CanvasRenderingContext2D;
@@ -122,10 +123,11 @@ const own = (): HTMLCanvasElement => { if (!ownCanvas) { ownCanvas = document.cr
 
 /** the hot ground of a view; no heat goes up where something cool lies on it */
 export function drawHot(ctx: G, h: HotRow, t: number, x0: number, x1: number, cools: readonly CoolRow[], said: readonly HotRow[] = []): void {
+  const paint = inW9('ground'); if (paint) drawHotW9(ctx, h.x0, h.x1, h.y, x0, x1); // (in paint, ART-W6: baked plates; they do not glow, so nobody takes them for lava)
   const pic = hotTile(), tall = TILE.over + TILE.under, a = ctx.globalAlpha;
   ctx.globalAlpha = a * (0.8 + 0.2 * Math.sin(t * 2.2));
   // (the cracks lie where they lie in the ground: a hot stretch that moves uncovers them, and never drags them along)
-  for (let q = Math.floor(h.x0 / TILE.w) * TILE.w; q < h.x1; q += TILE.w) {
+  if (!paint) for (let q = Math.floor(h.x0 / TILE.w) * TILE.w; q < h.x1; q += TILE.w) {
     const x = Math.max(q, h.x0), w = Math.min(q + TILE.w, h.x1) - x;
     if (w <= 0 || x > x1 || x + w < x0) continue;
     ctx.drawImage(pic, (x - q) * K, 0, w * K, tall * K, x, h.y - TILE.over, w, tall);
@@ -135,6 +137,7 @@ export function drawHot(ctx: G, h: HotRow, t: number, x0: number, x1: number, co
     const x = i * 92 + 9;
     if (x > x1 || x + 74 < x0 || cools.some((c) => Math.abs(c.y - h.y) < 1 && Math.abs(coolX(c, t) - x - 37) < c.w / 2 + 30) || said.some((c) => Math.abs(c.y - h.y) < 1 && x + 67 > c.x0 && x + 7 < c.x1)) continue;
     const u = (((t * 0.55 + i * 0.37) % 1) + 1) % 1;
+    if (paint) { ctx.globalAlpha = a; drawTrembleW9(ctx, x + 37, h.y, u, t); continue; }
     ctx.globalAlpha = a * Math.sin(u * Math.PI);
     ctx.drawImage(wv, x + 4 * Math.sin(t * 3 + i), h.y - 62 - u * 34, 74, 58);
   }
@@ -144,6 +147,7 @@ export function drawHot(ctx: G, h: HotRow, t: number, x0: number, x1: number, co
 export function drawPatch(ctx: G, h: HotRow): void {
   const w = h.x1 - h.x0, e = Math.min(22, w / 2);
   if (w < 4) return;
+  if (inW9('ground')) { drawShadeW9(ctx, (h.x0 + h.x1) / 2, h.y, w); return; }
   ctx.fillStyle = '#5b93c4'; ctx.beginPath(); ctx.moveTo(h.x0, h.y); ctx.lineTo(h.x1, h.y); ctx.quadraticCurveTo(h.x1 - e * 0.27, h.y + 14, h.x1 - e, h.y + 15); ctx.lineTo(h.x0 + e, h.y + 15); ctx.quadraticCurveTo(h.x0 + e * 0.27, h.y + 14, h.x0, h.y); ctx.fill();
   ctx.fillStyle = '#a9d3ee'; ctx.fillRect(h.x0, h.y, w, 4);
 }

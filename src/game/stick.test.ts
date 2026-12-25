@@ -87,9 +87,12 @@ test('a tree planted right at the foot of the wall stands clear of it, and its s
   sim.stand(T.hot3[1] - 24, T.y); sim.frame({}); sim.frame({ right: true, press: true, jump: true });
   for (let i = 0; i < 90 && !k.trees.length; i++) sim.frame({ right: true, jump: true, down: i > 12 });
   assert.equal(k.trees.length, 1);
-  const q = k.trees[0]; assert.ok(q.x <= T.hot3[1] - q.w * 0.25); assert.ok(k.shadeOf(q)[1] <= T.hot3[1]);
+  const q = k.trees[0]; assert.ok(q.x + q.w / 2 <= T.hot3[1]); assert.ok(k.shadeOf(q)[1] <= T.hot3[1]);
   for (let i = 0; i < 60 && !k.run.has; i++) sim.frame({});
   assert.ok(k.run.has, 'and he has a new stick off it from where he stands');
+  // (pushing on against the wall, up and down again: he gets over it. 12-25: the crown ended a foot short of the wall, and he bounced in the gap for good)
+  for (let i = 0; i < 900 && sim.p.x < T.top[0] + 20; i++) sim.frame({ right: true, jump: true, press: sim.p.grounded && !k.run.on, down: i % 33 > 28 });
+  assert.ok(sim.p.x >= T.top[0] + 20, `still at ${Math.round(sim.p.x)}`);
 });
 for (const [s, half] of [['normal', 4], ['easy', 5]] as const) test(`${s}: how far a stick worn halfway goes is measured: REACH is under it; a wider gap is refused in words`, () => {
   const { sim, k } = pepperToy(s), row = k.row as { soft: unknown; bellies: unknown; bellyIds: unknown; stands: unknown };
