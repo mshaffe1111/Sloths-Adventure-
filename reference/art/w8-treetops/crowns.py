@@ -70,10 +70,11 @@ def pack():
             if len(on_): rim += [[round((int(q) + .5 - w_ / 2) / HI, 1), round(y_ / HI, 1)] for q in (on_[0], on_[-1])]
         at[n] = {'box': [x, y, w, h], 'rim': rim}; x += w + 4; hh = max(hh, h)
     more = {}
-    for n, p in (('trunk', trunk), ('sprig0', sprigs[0]), ('sprig1', sprigs[1])):
+    rest = [('trunk', trunk), ('sprig0', sprigs[0]), ('sprig1', sprigs[1]), *sorted(globals().get('MORE', {}).items(), key=lambda q: -q[1].shape[0])]
+    for n, p in rest:
         if x + p.shape[1] > W_: x, y, hh = 0, y + hh + 4, 0
         more[n] = [x, y, p.shape[1], p.shape[0]]; x += p.shape[1] + 4; hh = max(hh, p.shape[0])
-    I = Image.new('RGBA', (W_, y + hh)); [I.paste(Image.fromarray(p), tuple(more[n][:2])) for n, p in (('trunk', trunk), ('sprig0', sprigs[0]), ('sprig1', sprigs[1]))]
+    I = Image.new('RGBA', (W_, y + hh)); [I.paste(Image.fromarray(p), tuple(more[n][:2])) for n, p in rest]
     for n in names: I.paste(Image.fromarray(parts[n]), tuple(at[n]['box'][:2]))
     I.save(out + '/crowns.webp', quality=88, method=6, alpha_quality=95); json.dump({'hi': HI, 'more': more, 'crowns': at}, open(out + '/crowns.json', 'w'), separators=(',', ':')); print(I.size, __import__('os').path.getsize(out + '/crowns.webp') // 1024, 'KB')
 if __name__ == '__main__':
