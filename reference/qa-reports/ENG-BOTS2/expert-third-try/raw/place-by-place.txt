@@ -1,14 +1,15 @@
-place | tester runs | lives | put-backs | testers | tonight off | on | cure off | on | bot runs
-w1-mushroom-chain-back | 10 | 4 | 0 | 0.40 | - | - | - | - | 0
-w1-canopy-rungs-level | 20 | 1 | 5 | 0.30 | 0.00 | 0.00 | 0.00 | 0.00 | 92
-w1-log-chain-rise | 8 | 2 | 0 | 0.25 | - | - | - | - | 0
-w1-log-chain | 14 | 3 | 0 | 0.21 | 0.04 | 0.03 | 0.05 | 0.04 | 132
-w1-leap-stones | 5 | 0 | 1 | 0.20 | - | - | - | - | 0
-w1-high-walk-up | 7 | 1 | 0 | 0.14 | 0.00 | 0.00 | 0.00 | 0.00 | 8
-w1-dip-double-teach | 24 | 0 | 2 | 0.08 | 0.40 | 0.33 | 0.42 | 0.34 | 83
-w1-double-teach | 20 | 0 | 0 | 0.00 | 0.52 | 0.43 | 0.57 | 0.45 | 44
-w1-sunlit-log | 10 | 0 | 0 | 0.00 | 0.03 | 0.03 | 0.03 | 0.03 | 29
-j72-off places 23 mean distance 0.0648 weighted by tester runs 0.0717
-j72-on places 23 mean distance 0.058 weighted by tester runs 0.0628
-w78-off places 23 mean distance 0.0672 weighted by tester runs 0.075
-w78-on places 23 mean distance 0.0592 weighted by tester runs 0.0644
+testers: runs 46 lives a run 0.28 put-backs a run 0.2
+place | passages | falls | as he is | third try alone | low step alone | both | as he is, DIRECT-59 | both, DIRECT-59
+w1-canopy-rungs-level | 20 | 6 0.30 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00
+w1-log-chain | 14 | 3 0.21 | 0.04 | 0.03 | 0.11 | 0.11 | 0.05 | 0.11
+w1-high-walk-up | 7 | 1 0.14 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00
+w1-dip-double-teach | 24 | 2 0.08 | 0.40 | 0.33 | 0.01 | 0.01 | 0.42 | 0.01
+w1-double-teach | 20 | 0 0.00 | 0.52 | 0.43 | 0.05 | 0.05 | 0.57 | 0.05
+w1-last-step-up | 8 | 0 0.00 | 0.00 | 0.00 | 0.07 | 0.07 | 0.00 | 0.07
+w1-sunlit-log | 10 | 0 0.00 | 0.03 | 0.03 | 0.00 | 0.00 | 0.03 | 0.00
+as he is mean distance 0.0648 weighted 0.0717 places 23
+third try alone mean distance 0.058 weighted 0.0628 places 23
+low step alone mean distance 0.0321 weighted 0.0302 places 23
+both mean distance 0.0318 weighted 0.0299 places 23
+as he is, DIRECT-59 mean distance 0.0672 weighted 0.075 places 23
+both, DIRECT-59 mean distance 0.0318 weighted 0.0299 places 23

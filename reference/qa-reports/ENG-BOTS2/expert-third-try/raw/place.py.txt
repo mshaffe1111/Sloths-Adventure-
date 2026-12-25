@@ -1,23 +1,19 @@
-import json
+import json,random
 S='/tmp/claude-0/s/827842345022/scratchpad/'
-P=json.load(open('tools/playtesters/profiles/tiers/expert.json'))['all']['normal']['pieces']
-def bot(f,lo=1,hi=160):
+A=json.load(open('tools/playtesters/profiles/tiers/expert.json'))['all']['normal']; P=A['pieces']; print('testers: runs',A['runsPlayed'],'lives a run',A['livesPerRun'],'put-backs a run',A['putbacksPerRun'])
+F={'as he is':'t160-j72-off','third try alone':'t160-j72-on','low step alone':'ab-lowStep','both':'fin-j72','as he is, DIRECT-59':'t160-w78-off','both, DIRECT-59':'fin-w78'}
+def bot(f):
     r={}
-    for l in open(S+f):
-        if not l.startswith('{'): continue
-        q=json.loads(l)
-        if not lo<=q['v']<=hi: continue
-        for p in q['r']['pieces']:
-            b=r.setdefault(p['id'],[0,0,0]); b[0]+=1; b[1]+=p['lives']+p['putbacks']; b[2]+=p['seconds']
+    for l in open(S+f+'.txt'):
+        if l.startswith('{'):
+            for p in json.loads(l)['r']['pieces']:
+                b=r.setdefault(p['id'],[0,0]); b[0]+=1; b[1]+=p['lives']+p['putbacks']
     return r
-B={k:bot(f't160-{k}.txt') for k in('j72-off','j72-on','w78-off','w78-on')}
-rows=[]
-for i,v in P.items():
-    if v['runs']<5: continue
-    rows.append((i,v['runs'],v['lives'],v['putbacks'],(v['lives']+v['putbacks'])/v['runs'],*[ (B[k][i][1]/B[k][i][0] if i in B[k] and B[k][i][0]>=5 else None) for k in B],B['j72-off'].get(i,[0])[0]))
-rows.sort(key=lambda r:-r[4])
-print('place | tester runs | lives | put-backs | testers | tonight off | on | cure off | on | bot runs')
-for r in rows:
-    if r[4]>0 or any(x for x in r[5:9]): print(r[0],'|',r[1],'|',r[2],'|',r[3],'|',f'{r[4]:.2f}','|',' | '.join('-' if x is None else f'{x:.2f}' for x in r[5:9]),'|',r[9])
-for j,k in enumerate(B):
-    d=[(abs(r[5+j]-r[4]),r[1]) for r in rows if r[5+j] is not None]; print(k,'places',len(d),'mean distance',round(sum(x for x,_ in d)/len(d),4),'weighted by tester runs',round(sum(x*n for x,n in d)/sum(n for _,n in d),4))
+B={k:bot(f) for k,f in F.items()}
+ids=[i for i,v in P.items() if v['runs']>=5 and all(i in B[k] and B[k][i][0]>=5 for k in B)]
+print('place | passages | falls |',' | '.join(F))
+for i in sorted(ids,key=lambda i:-(P[i]['lives']+P[i]['putbacks'])/P[i]['runs']):
+    t=(P[i]['lives']+P[i]['putbacks']); r=[B[k][i][1]/B[k][i][0] for k in B]
+    if t or any(r): print(i,'|',P[i]['runs'],'|',t,f"{t/P[i]['runs']:.2f} |",' | '.join(f'{x:.2f}' for x in r))
+for k in B:
+    d=[(abs(B[k][i][1]/B[k][i][0]-(P[i]['lives']+P[i]['putbacks'])/P[i]['runs']),P[i]['runs']) for i in ids]; print(k,'mean distance',round(sum(x for x,_ in d)/len(d),4),'weighted',round(sum(x*n for x,n in d)/sum(n for _,n in d),4),'places',len(d))

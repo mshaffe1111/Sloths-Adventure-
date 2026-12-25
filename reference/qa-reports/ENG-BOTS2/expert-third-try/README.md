@@ -1,46 +1,52 @@
-# The expert: twice missed, something else the third time (ENG-BOTS2, 12-24, evening). A PROPOSAL, joined nowhere
+# The expert at an edge: the first miss and the third (ENG-BOTS2, 12-24, evening). A PROPOSAL, joined nowhere
 
-The lead's order. It stays out until DIRECT-59's record has been judged (the lead). CHECKED on 281897ead (tonight's game) and on DIRECT-59's e22f1013d.
+The lead's order: both cures in one patch, for the expert alone, joined after DIRECT-59's verdict. CHECKED on 281897ead (tonight's game) and on DIRECT-59's e22f1013d.
 
 ## What was wrong
-Of his misses on 1-1 about half are jumps that go too FAR: at a step 35 px up and some 230 px long he presses a double and flies over the whole step into the hole behind it.
-The bot's memory then says "he fell here: a double", which makes the next miss sure. The other half fall SHORT, often from a stand with no run. He never looked at which it was.
+**He read a low step as a gap.** At 1-1's double jumps a step 35 px up begins right at the edge. The bot skipped it ("a piece that starts at the edge is no far side"), read on to the next floor, some 485 px off, and
+doubled over both. Of 64 falls on 160 layouts: 22 came down behind the step; 19 more landed on its far end and ran off it with no time to press; 23 other.
+**And he repeated it:** his memory says "he fell here: a double", up to 13 put-backs in one run.
 
-## The rule (`SKILLS.thirdTry`, firsttimer.ts; on for the expert alone)
-Each fall is remembered by the floor he left and the side he missed on. Twice over: one jump, no second flick. Twice short: some steps back for a run, off nearer to the edge, the second flick
-later. Twice jumped in vain for a ledge over his head: the nearest step on either side. All within what his testers did; no stage, no place in it.
+## The two cures (firsttimer.ts; the child and the middle hand have neither, and play as before)
+- `SKILLS.lowStep`: a step 8 to 60 px up that begins at the edge is a step: one jump.
+- `SKILLS.thirdTry`: twice missed on the same side, something else: over it, one jump; short of it, a run-up, nearer to the edge, the second flick later.
+Tried and left out: two more cures (the very lip; wide gaps on the run). With them 8 put-backs, better than people and no closer to them.
 
-## 160 layouts of 1-1, Normal
-| | put-backs | a run (bound 0.50) | layouts with 3 or more in a row at one place | longest row | median finish |
-|---|---|---|---|---|---|
-| tonight's game, as he is | 75 | 0.47 | 3 | 6 | 174.3 s |
-| tonight's game, with the rule | 64 | 0.40 | 0 | 2 | 174.5 s |
-| DIRECT-59's game, as he is | 80 | 0.50 | 7 | 5 | 174.8 s |
-| DIRECT-59's game, with the rule | 65 | 0.41 | 1 | 3 | 174.9 s |
-
-All home, no rescue. The pause after a put-back shifted by a few frames (layouts 1 to 40): 16 to 36 put-backs before, 16 to 19 with the rule.
-
-## The lead's question: is he closer to the real testers, place by place?
-**Yes, a little.** Falls (lives and put-backs) a passage, 23 places with 5 or more passages on both sides; mean distance from the testers' experts: 0.065 to 0.058 in tonight's game, 0.067 to 0.059 in DIRECT-59's.
-
-| place | testers (passages) | as he is | with the rule | |
+## 160 layouts of 1-1, Normal (the bound is 0.50; the testers have 0.20)
+| | put-backs | a run | most in a row at one place | distance to the testers, place by place |
 |---|---|---|---|---|
-| w1-double-teach | 0 (20) | 0.52 | 0.43 | closer |
-| w1-dip-double-teach | 0.08 (24) | 0.40 | 0.33 | closer |
-| w1-log-chain | 0.21 (14) | 0.04 | 0.03 | a hair further |
-| w1-canopy-rungs-level | 0.30 (20) | 0 | 0 | the same |
-| w1-high-walk-up | 0.14 (7) | 0 | 0 | the same |
+| as he is, tonight | 75 | 0.47 | 6 | 0.065 |
+| third try alone | 64 | 0.40 | 2 | 0.058 |
+| low step alone | 21 | 0.13 | 2 | 0.032 |
+| **both, tonight** | **22** | **0.14** | **2** | **0.032** |
+| as he is, DIRECT-59's game | 80 | 0.50 | 5 | 0.067 |
+| **both, DIRECT-59's game** | **22** | **0.14** | **2** | **0.032** |
 
-(tonight's game.) **The rule cures the repeating, not the first miss.** People hardly ever fall at the two double jumps; he still does in every second or third passage. That is the bigger fault of his hand.
+All home, no rescue, median finish 173 s (testers 167). Distance: falls a passage against the testers', mean over 23 places with 5 passages or more on both sides.
 
-## Only the expert
-- Child, 40 layouts: 119 put-backs to 83, 2.98 to 2.08 a run, rescues 2 to 0. His testers have 3.4 (2.38 at the least): **with the rule he is too good and his verdict fails.** Real children do repeat a miss.
-- Middle Normal: nothing changes (23, 23): he never missed twice on one side.
+| place | testers (passages) | as he is | both |
+|---|---|---|---|
+| w1-double-teach | 0 (20) | 0.52 | 0.05 |
+| w1-dip-double-teach | 0.08 (24) | 0.40 | 0.01 |
+| w1-log-chain | 0.21 (14) | 0.04 | 0.11 |
+| w1-canopy-rungs-level | 0.30 (20) | 0 | 0 |
+| w1-high-walk-up | 0.14 (7) | 0 | 0 |
+| w1-last-step-up | 0 (8) | 0 | 0.07 (two falls, both a press too late) |
+
+More than half of the falls that are left are presses too late, a thing his testers do too.
+
+## Two things to know before it is joined
+**1. With it one of his checks turns from true to false:** "two of the testers' three hardest places". On layouts 1 to 40 it passed because he fell at the dip's double jump, 0.26 a passage by his own reading fault, and that place is
+third on the testers' list with 0.08. Cured, he hardly falls there, and he never falls at the canopy rungs. So the check is right to fail: he still does not fall where people do. What people do there is in Matt's sheet.
+**2. The third try has almost nothing left to do** once the low step is read: 21 put-backs without it, 22 with it. It is some 70 lines; the low step is about 12. I would join the low step alone.
+
+## Why not the child
+With the third try he has 2.08 put-backs a run instead of 2.98; real children have 3.4, 2.38 at the least. He would be too good. The low step was not tried on him or on the middle hand.
 
 ## Tests
-`thirdTry.test.ts` (new): 2 of 2 on both trees; with the rule off, layout 38 (its pause at 0.6 s) goes back to one place three times and more, as planted. Runs with no second miss are the same step for step.
-Other tests that play bots: 20 files, 277 tests, all green, and 7-3 and 7-8's pace (4 of 4), on 281897ead. NOT RUN: the other files that use a bot (some 65), tierBots.test.ts.
-**tierBots.test.ts will be red with it** until the expert's runs are recorded again: some of them change. Types clean, generality PASS.
+`thirdTry.test.ts` (new): 3 of 3 on both trees, each fault planted with its cure off. Types clean on both.
+STILL RUNNING on 281897ead: the 107 test files that play a bot. So far 43 done, red: none.
+NOT RUN: tierBots.test.ts. It will be red until the expert's runs are recorded again.
 
 # w1-high-walk-up: what do people do there that he doesn't? (first look)
 **The testers' trouble there is ONE lost life in 7 passages**, by one of two people (the expert tier is P24 and P30). It is the high branch with a step up, a plain hop, rated 1 of the easiest. The repo keeps
