@@ -4,7 +4,7 @@
  */
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import { sound } from '../audio.ts';
-import { drawDotFrame, flyFrame, warmDot } from '../dotSprite.ts';
+import { DOT_FRAMES, drawDotFrame, flyFrame, warmDot } from '../dotSprite.ts';
 import { FLICKER_CLIPS } from '../flickerClips.ts';
 import { drawFx, warmBossFx } from '../bossFx.ts';
 import { FreshThumb } from '../freshThumb.ts';
@@ -28,11 +28,13 @@ const chord = (...semis: number[]): void => { for (const n of semis) sound.playR
  *  if it is no more than so much higher or lower; it glows so long, and the wood goes out again behind him. A landing wakes them all at once, near to far */
 const SEEDS = { every: 52, ahead: 3, step: 170, glows: 2 } as const;
 /** STANDING STILL so long in the quiet place he sees the wood ahead; so long the picture goes and comes back, three seconds in all and no more (READ-2, 12-25: eight, and it took him as he ran), over this much of the way home; and at the end of a whole level back along the road (s) */
-const LOOK = { after: 1.2, go: 2, hold: 0.2, back: 0.8, far: 0.4, home: 9.5 } as const;
+const LOOK = { after: 1.2, go: 2, hold: 0.2, back: 0.8, far: 0.4, home: 9.5, stays: 2 } as const;
 /** THE STILL WATER under the road: so far below its lowest bough (px); he goes under in so long (s), and so fast (px/s), and is put back; the crown it throws up, across (px) */
 const WATER = { under: 150, takes: 0.4, sinks: 230, crown: 104, tint: '#86a6f0' } as const;
 /** Dot's words when the old thumb is still down after a loss */
 const LIFT = 'Lift your thumb. Then push again.';
+/** the bough nobody can climb to: how far from its middle Dot sits (px, towards home), her word, and how long it stands (s) */
+const MET = { off: 82, says: 'Finally!', stands: 2.4 } as const;
 /** and the one time his lights are nearly all asleep; so long it stands (s) */
 const ONE_LEFT = 'One light left! Find a flower.', WARNS = 3.2;
 /** the gate: at the end it opens, and the first moth goes by (s) */
@@ -179,7 +181,7 @@ export class HomeFlowersPiece implements StagePiece {
     if (s.held > 0) { p.vx = 0; if (s.held <= dt) s.held = 0; }
     if (s.phase === 'done') {
       if (this.at + 1 < this.rows.length) this.at++;
-      else { if (this.after < BREATH && this.after + dt >= BREATH) { host.travel?.({ path: roadBack(r), go: r.quiet ? LOOK.home : 4.2, hold: 0.3, back: 0.8, runs: true }); } this.after += dt; }
+      else { if (this.after < BREATH && this.after + dt >= BREATH) { host.travel?.({ path: roadBack(r), go: r.quiet ? LOOK.home : 4.2, hold: 0.3, back: 0.8, runs: true, stays: LOOK.stays }); } this.after += dt; }
     }
   }
   /** lights that fly home before him, to the flowers he drank from: out of the tree (at the dead end, out of Flicker's own glow), up, and away over the wood */
@@ -237,7 +239,7 @@ export class HomeFlowersPiece implements StagePiece {
       if (old) { if (old.t > 0.2) old.t = Math.min(old.t, 0.2); continue; }
       const on = host.platforms.filter((q) => q.type === 'solid' && !q.broken && x > q.x + 8 && x < q.x + q.width - 8 && Math.abs(q.y - p.y) < SEEDS.step).sort((a, b) => Math.abs(a.y - p.y) - Math.abs(b.y - p.y))[0];
       // (not out of the great flower)
-      if (on && !(this.row.quiet && Math.abs(x - this.row.quiet.x) < 140 && Math.abs(on.y - this.row.quiet.floor) < 20)) this.seeds.push({ n, x: x + ((n * 37) % 13) - 6, y: on.y, t: this.aloft || Number.isNaN(was) ? k * -0.09 : 0, big: [1, 0.75, 1.2, 0.85][((n % 4) + 4) % 4] });
+      if (on && !(this.row.quiet && Math.abs(x - this.row.quiet.x) < 140 && Math.abs(on.y - this.row.quiet.floor) < 20) && !this.row.flowers.some((f) => f.find && on.y === f.find.to.floor && Math.abs(on.x + on.width / 2 - f.find.to.x) < 120)) this.seeds.push({ n, x: x + ((n * 37) % 13) - 6, y: on.y, t: this.aloft || Number.isNaN(was) ? k * -0.09 : 0, big: [1, 0.75, 1.2, 0.85][((n % 4) + 4) % 4] });
     }
     sound.playRoadStep(TUNE[this.notes++ % TUNE.length] - (this.aloft ? 12 : 0));
     this.stepN = at; this.aloft = false;
@@ -362,7 +364,7 @@ export class HomeFlowersPiece implements StagePiece {
       r.flowers.forEach((p, i) => p.road?.forEach((q, n) => { if (q.of === undefined && sees(q.x, 170)) this.flower(ctx, { x: q.x, floor: q.under, kind: 'old', up: q.under - q.floor }, s.taken[i] || !(s.phase === 'home' || s.phase === 'done'), bent(i, n), host.t + n, 1, sat === q ? bowOf(s, this.easy) : 0, up(q.x), 0, wide(q.x), true, q.twice, 0, 9, false, opens(q.x), sat === q); }));
       r.flowers.forEach((p, i) => { let own = 0; if (s.open >= 0) r.flowers[s.open].road!.forEach((q, n) => { if (q.of === i) own = bent(s.open, n); });
         if (sees(p.x, 200)) this.flower(ctx, p, s.taken[i], own || (s.lift === i ? Math.max(0, 1 - s.liftT / 0.2) * (s.pad === 0 && !s.sits ? 1 : 0) : s.bows[i]), host.t + i, s.phase === 'home' ? Math.sign(host.player.x - p.x) || 1 : 1, sat && sat.of === i ? bowOf(s, this.easy) : 0, up(p.x), k === this.at ? this.leans[i] ?? 0 : 0, wide(p.x), own > 0, false, k === this.at ? this.nods[i] ?? 0 : 0, k === this.at ? this.tries[i] ?? 9 : 9, s.taken[i] && !p.cold, opens(p.x), !!sat && sat.of === i, p.kind === 'old' && s.phase !== 'home' && s.phase !== 'done'); });
-      for (const f of r.flowers) if (f.find) this.scratches(ctx, f.find.to);
+      for (const f of r.flowers) if (f.find) this.sitsThere(ctx, f.find.to, host);
     });
     for (const q of this.stage.vines) if (sees(q.x, 70) && q.topY > v.y - 90 && q.topY < v.y + v.h + 60) HOME_ART.put(ctx, 'tuft', q.x, q.topY);
     // (a seedling comes up before his foot, opens, and folds again when he has gone by; he walks in front of it)
@@ -428,8 +430,14 @@ export class HomeFlowersPiece implements StagePiece {
     const m = (this.after - BREATH - GATE.opens) / GATE.moth;
     if (m > 0) { const mx = x - 260 + 560 * m, my = floor - 150 - Math.sin(m * 9) * 26; ctx.save(); ctx.translate(mx, my); ctx.scale(0.55 + 0.45 * Math.abs(Math.sin(t * 13)), 1); HOME_ART.put(ctx, 'moth', 0, 0); ctx.restore(); }
   }
-  /** THE FIND: three small scratches in the bark, a bird's foot (somebody was here before him) */
-  private scratches(ctx: G, q: Place) { ctx.strokeStyle = '#e9d7a4'; ctx.lineWidth = 4; ctx.lineCap = 'round'; for (const a of [-0.5, 0, 0.5]) { ctx.beginPath(); ctx.moveTo(q.x - 34, q.floor + 38); ctx.lineTo(q.x - 34 + Math.sin(a) * 26, q.floor + 38 - Math.cos(a) * 26); ctx.stroke(); } }
+  /** THE FIND: on the bough nobody can climb to sits Dot, among three petals, and was there first. As he stands by her she says her one word */
+  private readonly metAt = { x: 0, y: 0, t: NaN };
+  private sitsThere(ctx: G, q: Place, host: PieceHost) {
+    if (this.run.phase !== 'home' && this.run.phase !== 'done') return;
+    const p = host.player, x = q.x - dirOf(this.row) * MET.off, k = 0.5, f = DOT_FRAMES.perch; if (!f) return;
+    if (Number.isNaN(this.metAt.t) && p.grounded && Math.abs(p.y - q.floor) < 6 && Math.abs(p.x - q.x) < 100) { this.metAt.t = host.t; this.metAt.x = x; this.metAt.y = q.floor; }
+    drawDotFrame(ctx, 'perch', x, q.floor - (f.h * k) / 2 + 2, k, p.x < x ? -1 : 1);
+  }
   /** the lights go up to bed in the crown, and sleep there */
   private toBed(ctx: G, r: HomeRow, s: HomeRun, t: number) {
     const { x, floor } = r.bed, cx = x + dirOf(r) * 80, high = this.high(r);
@@ -489,9 +497,16 @@ export class HomeFlowersPiece implements StagePiece {
     const fades = must ? 1 : Math.min(1, this.warns * 4); ctx.save(); ctx.globalAlpha = Math.min(1, u * 2) * fades;
     if (!drawDotFrame(ctx, flyFrame(host.t), x, y, 0.6, -side as 1 | -1)) { ctx.fillStyle = '#10b981'; ctx.beginPath(); ctx.arc(x, y, 11, 0, TAU); ctx.fill(); }
     ctx.globalAlpha = fades * Math.max(0, Math.min(1, (since - (must ? 1.35 : 1.15)) * 5));
+    this.bubble(ctx, v, line, size, p.x, p.y - 172); ctx.restore();
+  }
+  private oneWord(ctx: G, host: PieceHost) {
+    const q = this.metAt, u = host.t - q.t; if (!(u >= 0 && u < MET.stands) || this.speaks) return;
+    const v = host.view; ctx.save(); ctx.globalAlpha = Math.min(1, u * 6, (MET.stands - u) * 4); this.bubble(ctx, v, MET.says, v.w > v.h ? 23 : 16, q.x - 30, q.y - 148); ctx.restore();
+  }
+  private bubble(ctx: G, v: PieceHost['view'], line: string, size: number, x: number, y: number) {
     ctx.font = `600 ${size}px 'Outfit', sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    const w = ctx.measureText(line).width + size * 1.8, h = size * 2.3, cx = Math.max(v.x + w / 2 + 12, Math.min(v.x + v.w - w / 2 - 12, p.x)), cy = Math.max(v.y + h / 2 + 12, p.y - 172);
-    ctx.fillStyle = '#fffbe8'; ctx.beginPath(); ctx.roundRect(cx - w / 2, cy - h / 2, w, h, size * 0.7); ctx.fill(); ctx.fillStyle = '#26262b'; ctx.fillText(line, cx, cy + 1); ctx.restore();
+    const w = ctx.measureText(line).width + size * 1.8, h = size * 2.3, cx = Math.max(v.x + w / 2 + 12, Math.min(v.x + v.w - w / 2 - 12, x)), cy = Math.max(v.y + h / 2 + 12, y);
+    ctx.fillStyle = '#fffbe8'; ctx.beginPath(); ctx.roundRect(cx - w / 2, cy - h / 2, w, h, size * 0.7); ctx.fill(); ctx.fillStyle = '#26262b'; ctx.fillText(line, cx, cy + 1);
   }
   /** the ledges in the picture, how much light each edge has, and whether it ends there (where the next ground goes on level there is no edge) */
   private ledges(host: PieceHost, x0: number, W: number): Array<{ x: number; y: number; w: number; k: number; ends: [boolean, boolean] }> {
@@ -596,7 +611,7 @@ export class HomeFlowersPiece implements StagePiece {
         soft(ctx, '#ffd873', ex, ey, 90, 0.75 * k);
       }
     }
-    this.dotSays(ctx, host);
+    this.dotSays(ctx, host); this.oneWord(ctx, host);
   }
 }
 export const HOME_FLOWERS_PIECE: PieceKind = { id: 'homeFlowers', start: (stage, host) => (stage.homeFlowers?.length ? new HomeFlowersPiece(stage, host) : null) };

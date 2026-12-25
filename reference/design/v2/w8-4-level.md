@@ -57,7 +57,7 @@ How bright our night sets are (0 black, 1 white; the whole strips, moon and all)
 - Journal: SCOUT-W7's better line in `w8-words.md`: "I was glad I'd left a few flowers."
 - The seventh light sleeps at the bottom of the jar and nobody mentions it.
 
-## Words for the real stage (DIRECT-68, 12-25; for the lead to pick)
+## Words for the real stage (12-25; RULED by the lead: every first choice)
 | Where | First choice | Second |
 |---|---|---|
 | Title | **Lights Out** (bedtime, and what happens in the jar) | Lantern Run (Matt knows it; but there is no lantern, and he should not run) |
@@ -98,6 +98,10 @@ How bright our night sets are (0 black, 1 white; the whole strips, moon and all)
 | "Hop into a flower." while only a shut gray one was over him; the same at the first trunk (second play) | Each waits: the first till he is on the open one's bough, the other till the light has woken his flower |
 | Four seconds without a word when he landed just short of the gate (second play) | "Not yet! On past the gate." comes there too |
 | The bowed flower took him only near its middle (second play) | Anywhere on its petals |
+| Home again he stood twelve seconds in front of the gate's post and it stayed tied (third play) | It opens anywhere between its posts, or a step beside them |
+| The secret bough was empty (third play) | Dot sits there, among three petals: "Finally!" |
+| One small step at the gate ended the last look back (third play) | No thumb ends it in its first 2 s |
+| Sideways the tallest heads touch the top edge, twice behind the "..." button (third play) | **Not done** |
 | The first tall open flower of the long road (x 8850) could not be reached from its own bough (second play) | It hangs 30 px lower. **Why the check let it pass:** it only saw that a hand which came leaping from the bough before, 75 px higher, had it. Now every flower that gives light is leapt for from right under it, on the engine, and the row itself is refused if one hangs too high |
 | (the lead) "Take the lights home to bed." stood on under Dot's words | It goes after 4 s, and no line stands beside hers |
 

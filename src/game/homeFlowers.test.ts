@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { aheadOf, backTo, COLD, breathOf, dirOf, flight, headOf, jarOf, lose, HOME, type Hero, type HomeEvent, type HomeRow, homeFaults, longer, type HomeRun, lasts, lightAt, newHome, roadBack, sitOf, stepHome } from './homeFlowers.ts';
-import { startTravel, travelEye, type TravelRow } from './lookAlong.ts';
+import { startTravel, stepTravel, travelEye, type TravelRow } from './lookAlong.ts';
 import { homeFlowersLayout } from './direct/homeFlowersHarness.ts';
 
 const DT = 1 / 30, ROW: HomeRow = { id: 't', door: { x: 0, floor: 0 }, bed: { x: 2000, floor: 0 }, flowers: [{ x: 500, floor: 0, kind: 'low', road: [{ x: 380, floor: -290, under: 0 }, { x: 240, floor: -290, under: 0 }], down: { x: 60, floor: 0 } }, { x: 750, floor: 0, kind: 'high' }, { x: 1200, floor: 0, kind: 'old' }, { x: 1600, floor: 0, kind: 'low', road: [{ x: 1450, floor: -290, under: 0 }], down: { x: 1300, floor: 0 } }] };
@@ -63,6 +63,15 @@ test('NOBODY IS CAUGHT IN THE AIR: his light all gone in a leap, the dark waits 
   s = out(); for (let i = 0; i < 12 && !shut(s); i++) { steps(ROW, s, air(580), 0.5); steps(ROW, s, at(580), DT); } assert.ok(shut(s));
   // (and it is told: his light has so long left)
   s = out(); s.breath = 0.5; assert.ok(Math.abs(lasts(ROW, s, false) - HOME.out / 2) < 0.01); s.awake = 1; assert.equal(lasts(ROW, s, false), Infinity);
+});
+test('READ-2, third play: home is anywhere before the gate, in front of its posts too, and not a stride away; and the last picture stands its first seconds, whatever a thumb does', () => {
+  for (const [x, done] of [[0, true], [47, true], [90, true], [140, false]] as const) { const s = home([1]); s.last = 0; steps(ROW, s, at(x), 0.2); assert.equal(s.phase === 'done', done, `${x} px`); }
+  const row: TravelRow = { path: [[3000, 0]], go: 9, hold: 0.3, back: 0.8, stays: 2 }, l = startTravel(row, { x: 0, y: 0 }, false)!;
+  while (l.t < 1.95) stepTravel(l, true, DT); assert.equal(l.cut, null);
+  while (l.t < 2.2) stepTravel(l, true, DT); assert.ok(l.cut);
+  // (three petals round the bough he is thrown up to)
+  const b = homeFlowersLayout('level').beats[0], to = b.homeFlowers!.flatMap((r) => r.flowers).find((q) => q.find)!.find!.to;
+  assert.equal(b.petals!.length, 3); assert.ok(b.petals!.every((q) => Math.abs(q.x - to.x) < 80 && q.floor <= to.floor && q.floor > to.floor - 130));
 });
 test('a dead end is for learning: the dark never shuts on him there, and by its trunk no light falls asleep', () => {
   const r: HomeRow = { ...ROW, turns: true, awake: 4, flowers: ROW.flowers.slice(0, 2) }, s = newHome(r);

@@ -48,19 +48,22 @@ export function homeFlowersLayout(way: HomeWay = 'whole'): DirectLayout {
   // (a level with a tree to climb lies deeper)
   const F = way === 'level' ? 2200 : GROUND;
   const roads = roadsOf(way), end = (d: 1 | -1) => Math.max(500, ...roads.filter((q) => q[1] === d).flatMap((q) => q[0].boughs.map((b) => b[1]))), X = end(-1) + 40, width = X + end(1) + 40;
+  const petals: Array<{ x: number; floor: number; n: number }> = [];
   const floors: Floor[] = [{ x0: X - 440, x1: X + 440, y: F, ...BOUGH }], homeFlowers: HomeRow[] = [], climbs: Climb[] = [];
   roads.forEach(([r, d], k) => {
     const x = (u: number) => X + d * u, span = (a: number, b: number) => ({ x0: Math.min(x(a), x(b)), x1: Math.max(x(a), x(b)) }), own = 440;
     const at = (u: number): Place => { const b = r.boughs.find((q) => u >= q[0] && u <= q[1]); if (!b && u > own) throw new Error(`nothing under ${u}`); return { x: x(u), floor: F - (b?.[2] ?? 0) }; };
     floors.push(...r.boughs.map(([a, b, up]) => ({ ...span(a, b), y: F - up, ...BOUGH })));
     for (const f of r.flowers) f.air?.forEach((up, n) => floors.push({ ...span(f.road![n] - 95, f.road![n] + 95), y: F - up, thin: 18, style: 'branch' }));
-    for (const f of r.flowers) if (f.find) floors.push({ ...span(f.find.u - 80, f.find.u + 80), y: F - f.find.up, thin: 18, style: 'branch' });
+    for (const f of r.flowers) if (f.find) floors.push({ ...span(f.find.u - 112, f.find.u + 80), y: F - f.find.up, thin: 18, style: 'branch' });
+    // (three petals in a small ring round his head as he comes down on it)
+    for (const f of r.flowers) if (f.find) for (const [dx, up] of [[-34, 56], [0, 112], [34, 56]]) petals.push({ x: x(f.find.u) + dx, floor: F - f.find.up - up, n: 1 });
     // (behind the last flower, and behind the tree, stands a trunk: no edge to run off)
     const top = r.tree ? r.tree.storeys.at(-1)![3] + 420 : 760, foot = r.tree ? r.tree.trunk - 60 : r.bed;
     floors.push({ ...span(foot + 60, foot + 260), y: F - top, thin: top, kit: true });
     r.tree?.storeys.forEach(([v, a, b, up], n, all) => { floors.push({ ...span(a, b), y: F - up, thin: 18, style: 'branch' }); climbs.push({ x: x(v), top: F - up, bottom: F - (n ? all[n - 1][3] : 0) - 10, own: true }); });
     homeFlowers.push({ id: `${way} ${k + 1}`, door: at(0), bed: r.tree ? { x: x(r.bed), floor: F - r.tree.storeys.at(-1)![3] } : at(r.bed), ...(r.tree ? { foot: { x: x(foot), floor: F } } : {}), flowers: r.flowers.map((f) => ({ ...(f.on ? { x: x(f.u), floor: F - f.on } : at(f.u)), kind: f.kind, ...(f.up ? { up: f.up } : {}), ...(f.cold ? { cold: true as const } : {}), ...(f.road ? { road: f.road.map((u, n): Pad => { const of = r.flowers.findIndex((q) => q.u === u), b = f.air ? { x: x(u), floor: F - f.air[n] } : at(u), q = r.flowers[of]; return { x: b.x, under: b.floor, floor: b.floor - (q ? q.up ?? HOME.head[q.kind] : TALL), ...(q ? { of } : {}), ...(f.twice === n || (n === 2 && f.road!.length > 3) ? { twice: true as const } : {}) }; }), down: at(f.to!) } : {}), ...(f.find ? { find: { left: f.find.left, to: { x: x(f.find.u), floor: F - f.find.up } } } : {}) })), ...(r.awake ? { awake: r.awake } : {}), ...(r.turns ? { turns: true as const } : {}), ...(r.dark ? { dark: r.dark } : {}), ...(r.lamp ? { lamp: r.lamp } : {}), ...(r.leads ? { leads: r.leads.map(at) } : {}), ...(r.quiet ? { quiet: at(r.quiet) } : {}), ...(r.afar ? { afar: at(r.afar) } : {}) });
   });
-  return { width, height: F + 900, view: { land: 540, port: 380 }, spawn: way === 'dark' ? { x: X - LONG.bed - 10, floor: F } : { x: X + 20, floor: F }, exit: { x: width - 80, floor: F }, bareAir: true, endsSelf: true, beats: [{ name: 'out and home', x0: 0, x1: width, floors, homeFlowers, ...(climbs.length ? { climbs } : {}) }] };
+  return { width, height: F + 900, view: { land: 540, port: 380 }, spawn: way === 'dark' ? { x: X - LONG.bed - 10, floor: F } : { x: X + 20, floor: F }, exit: { x: width - 80, floor: F }, bareAir: true, endsSelf: true, beats: [{ name: 'out and home', x0: 0, x1: width, floors, homeFlowers, ...(petals.length ? { petals } : {}), ...(climbs.length ? { climbs } : {}) }] };
 }
 export const homeFlowersToyLayout = (_s: Setting): DirectLayout => homeFlowersLayout();

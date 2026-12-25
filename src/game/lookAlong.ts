@@ -1,6 +1,6 @@
 /**
  * lookAlong — ONE SLOW LOOK ALONG IT (ENG-W6TIDE; the lead, 12-23, for 6-1's and 6-2's crux): the picture leaves him once, travels along a named stretch, and
- * comes back. The world is held meanwhile, all of it, so nothing can touch him and nothing in the level's rhythm moves on. A tap or a step ends it at once.
+ * comes back. The world is held meanwhile, all of it, so nothing can touch him and nothing in the level's rhythm moves on. A tap or a step ends it at once (a last picture may ask for its first seconds: TravelRow.stays).
  *   a level's look (LookAlongRow)  once for each flag, as he STANDS on it: never on a put-back, never twice, never if the stretch is in his picture already;
  *                                  held sideways only where the row says so
  *   a wheel's look (wheels.ts)     the same travel, quick, along the pipe to what the wheel changed, and only the water runs on
@@ -10,7 +10,7 @@ import type { Platform } from './types.ts';
 
 export interface Eye { x: number; y: number }
 /** the picture's way: the middle of the picture goes through `path`, `go` s there, `hold` s on its end, `back` s home */
-export interface TravelRow { path: ReadonlyArray<readonly [number, number]>; go: number; hold: number; back: number; /** from the way's end, after `stay` s, on to a second place in `on` s: `hold` is then on that one */ then?: { at: readonly [number, number]; stay: number; on: number }; /** the water goes on running while the rest is held (a wheel's) */ runs?: true; /** a line goes with it: its card stays up (SAY_LOOK) */ said?: true }
+export interface TravelRow { path: ReadonlyArray<readonly [number, number]>; go: number; hold: number; back: number; /** so long no press ends it (s; unset: any press does) */ stays?: number; /** from the way's end, after `stay` s, on to a second place in `on` s: `hold` is then on that one */ then?: { at: readonly [number, number]; stay: number; on: number }; /** the water goes on running while the rest is held (a wheel's) */ runs?: true; /** a line goes with it: its card stays up (SAY_LOOK) */ said?: true }
 export interface Travel extends TravelRow {
   /** the whole way, from where the picture stood; how far along it each point is, and its length (px) */
   pts: Array<readonly [number, number]>; at: number[]; len: number;
@@ -60,7 +60,7 @@ export function travelEye(l: Travel): Eye {
 /** one step, `press`: a new press came; false once the picture is home */
 export function stepTravel(l: Travel, press: boolean, dt: number): boolean {
   const all = travelTime(l);
-  if (press && !l.cut && l.t < all - TRAVEL.quick) l.cut = l.still ? { t: l.t - TRAVEL.quick, ...l.from } : { t: l.t, ...travelEye(l) };
+  if (press && !l.cut && l.t >= (l.stays ?? 0) && l.t < all - TRAVEL.quick) l.cut = l.still ? { t: l.t - TRAVEL.quick, ...l.from } : { t: l.t, ...travelEye(l) };
   l.t += dt;
   return l.cut ? l.t < l.cut.t + TRAVEL.quick - 1e-6 : l.t < all - 1e-6;
 }

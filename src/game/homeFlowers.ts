@@ -57,6 +57,8 @@ export const HOME = {
   bed: 2.2, shuts: 0.45, run: 270,
   /** a dead end is for learning: the last light never sleeps there, and by its trunk, this near (px), none does */
   rests: 330,
+  /** home is anywhere before the gate, between its posts or a step beside them (px from its middle: it is 176 wide. READ-2, 12-25: at 24 he stood in front of its post for twelve seconds) */
+  gate: 105,
   
   /** the picture's edge glows for a light no further past it than this (px) */
   gleam: 330,
@@ -275,7 +277,7 @@ export function stepHome(r: HomeRow, s: HomeRun, dt: number, h: Hero, easy: bool
   if (l !== -1) { if (l !== s.last || !was) { say('lit', l); s.mark = null; } s.last = l; breathes(s, dt); } else if (s.awake <= 0 && !(s.mark && Math.abs(h.x - s.mark.x) < HOME.stays)) { /* (where a flower let him down he may stand as long as he likes) */ if (goes(s, dt, breathOf(easy) + longer(s, breathOf(easy)), h)) { s.shutT = 0; say('dark', -1); } }
   // (it bends down as he comes, and stands up again behind him)
   r.flowers.forEach((p, i) => { const want = !s.taken[i] && !outward && Math.abs(h.x - p.x) < (p.road ? 190 : 130) && h.y > p.floor - 200 ? 1 : 0; s.bows[i] += Math.sign(want - s.bows[i]) * Math.min(Math.abs(want - s.bows[i]), dt * (want ? 3.2 : 1.4)); });
-  if ((h.x - r.door.x) * dir < 24 && h.grounded) { s.phase = 'done'; s.homeAt = s.t; say('home', s.taken.filter((q) => !q).length); }
+  if ((h.x - r.door.x) * dir < HOME.gate && h.grounded) { s.phase = 'done'; s.homeAt = s.t; say('home', s.taken.filter((q) => !q).length); }
 }
 
 /** what is wrong with a road, in words */
