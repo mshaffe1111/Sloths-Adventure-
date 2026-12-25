@@ -1,5 +1,6 @@
 # 8-5 Next Branch: from the toy to a level (ENG-W5F, Thu 12-24, for the lead)
 **One sentence a child says:** "She carries me and I keep pushing her off. Sorry! ...SORRY!" Toy: `12ebeef02` on `t-eng-w5f`. **Nothing here is built before Matt has played it.** All "new" below is paper, not in a hand.
+**Ruled (the lead, 12-24, 7:02 PM):** the sky, yes; ONE moth all through, yes; the find where she offers, yes; idea 1, start it; **idea 2, no.** So the level is about 1:40 on paper, and if idea 1 is fun and it still lacks time, a third verb is wanted, not a longer gap.
 **Law:** "Now she grabs him"; the third grab in the last gap, where she turns her back; "I'm sorry." on the ground; the moon that opens its eyes.
 
 ## The clock: 1:56 on paper, for the hand that knows it
@@ -31,7 +32,7 @@ The toy has a moth of its own at every gap. **In the level it is always the same
 
 **Why this one first:** it is what made Klonoa more than a double jump, it asks his head and not his thumb, and nothing in Worlds 1 to 8 has it. **Not fun if** walking with her feels slow, or if the lost flick feels like a broken button. **What it touches:** today the toy lets go when his feet come down. That changes at the end of every gap, so all of it has to be played again.
 
-## New idea 2: where he puts her ("she is heavy")
+## ~~New idea 2: where he puts her ("she is heavy")~~ (ruled: no)
 **Rule:** a great bough hangs across the way like a see-saw, his end down, the far end up, too steep to climb. **Pushed down on to the far end she sits there, arms folded, and while she sulks it is level.** Three seconds; then she has had enough and gets up.
 - **Taught:** one bough, and she can only fall on the right end.
 - **Deeper:** two boughs, one over the other. On the far end she makes a bridge; on the near end she makes a step up. He has to look which.
@@ -54,13 +55,14 @@ So the find is for the child who, for once, wants nothing from her. **To prove i
 - **Dot** flies ahead and is no help. **At the last gap she sits on his head, as a picture only** (her clue "It is sitting." needs it). No tips, no hurt line there.
 - **Words:** goal and start "Next branch, then the one after." (stays); one tip, "Grab on, push off!", at the first gap; journal, from SCOUT-W7's `w8-words.md`: "Borrowed a moth. Several times. The same one. I've said sorry, and it's thinking about it." The ferns of the keepsake stand in the quiet place.
 
-## The sky: starlight, made from our own paint (stills made, the lead to choose)
+## The sky: starlight, made from our own paint (ruled: yes)
 Stills: `reference/qa-reports/ENG-W5F/w85/sky/sky-upright.jpg`, `sky-sideways.jpg`. Real stills of the toy; only its gray night is replaced, outside the game. **Not in the engine yet.**
 - **Why none of ours as it is:** 8-3 has `w8`, 8-4 `w6night`, 8-6 `w8night`. And this level may show **no moon until its last picture**: all our night woods have one painted in. I laid out 24 of our sets; the one blue night without a moon is World 7's temple.
 - **What it is:** 8-1's rocks and treetops (`w8sunset`, far and middle), turned to night, the sun taken out, and World 10's Milky Way over them without its crescent. He ran over these hills at sunset; now he is above them. Script: `starsky.py` beside the stills. Nothing bought.
 - **No flower on it.** `w8sunset`'s near strip has pale blossoms, so it is left out: the only pale things in the picture are her and the buds.
 - **It makes the moon a surprise:** a sky full of stars and no moon in it is not noticed. Then there is one, much too near.
-- **For a painter's eye before it ships:** some of the big stars are broken in the source and look like small birds; the seam where the strip repeats; the treetops upright are very dark. World 10 will have the same Milky Way: say if that is one time too many.
+- **Done since:** the broken big stars are out and six whole ones in; **no star stands where the last moon rises** (`RISES` in the script). In the game the picture moves with him, so the place has to be set once more when the level's end is laid.
+- **For a painter's eye before it ships:** the seam where the strip repeats; the treetops upright are very dark. World 10 showing the same Milky Way is no harm *(ruled)*.
 - **World 8's own dressing off,** as in 8-4: glowing mushrooms, lit flowers, green strands and lights.
 
 ## Paint: what we have (I opened the pictures)
