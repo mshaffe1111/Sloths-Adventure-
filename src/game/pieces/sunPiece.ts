@@ -5,7 +5,8 @@
 import { sound } from '../audio.ts';
 import { FreshThumb } from '../freshThumb.ts';
 import { vineTile } from '../castArt.ts';
-import { crownReady, drawBranches, drawCrown, drawTrunk, drawUnderwood, SHADE, SUNNY, trunksOf } from '../crownArt.ts';
+import { crownReady, DIM, drawBranches, drawCrown, drawTrunk, drawUnderwood, SHADE, SUNNY, trunksOf } from '../crownArt.ts';
+import { drawHollow, drawLedge, hollowReady } from '../hollowArt.ts';
 import { drawGreatLeaf, drawGreatStalk, drawSmallBird, greatLeafReady, growLeaves, smallBirdReady, layStalk, leafCell, type Grown } from '../greatLeafArt.ts';
 import { layRope } from '../ropeArt.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
@@ -63,10 +64,12 @@ export class SunPiece implements StagePiece {
   /** the trunk's shadow of the tree before, fading (looks only) */
   private fades: { ahead: number; wide: number; t: number } | null = null;
   /** `paint`: on the real pictures, not in gray: the light side is lit (drawSun) */
-  constructor(private readonly laid: SunLaid, host: PieceHost, private readonly paint: { worldIndex: number; miniIndex: number } | null = null) { this.fresh = new FreshThumb(host); this.sun = new Sun(laid.row); this.grown = growLeaves(laid.row.leaves); if (paint) { greatLeafReady(); smallBirdReady(); crownReady(); } this.floor = laid.row.trees[0].y; this.find(host); this.floors(); }
+  constructor(private readonly laid: SunLaid, host: PieceHost, private readonly paint: { worldIndex: number; miniIndex: number } | null = null) { this.fresh = new FreshThumb(host); this.sun = new Sun(laid.row); this.grown = growLeaves(laid.row.leaves); if (paint) { greatLeafReady(); smallBirdReady(); crownReady(); if (laid.row.nook) hollowReady(); } this.floor = laid.row.trees[0].y; this.find(host); this.floors(); }
   /** the stems, arms and stalks its leaves stand on */
   private readonly grown: Grown;
   /** the treetops: every floor of the level that is this piece's to draw and no leaf, with its trunks, or the arm that bears it on the winding stem */
+  /** a floor that is no treetop: a ledge in the hollow, or a trunk he can't pass */
+  private woods: Array<{ x0: number; x1: number; y: number; y1: number; is: 'ledge' | 'trunk' }> = [];
   private crowns: Array<{ x0: number; x1: number; y: number; /** which of the three it is */ one: number; trunks: number[]; arm: ReadonlyArray<readonly [number, number]> | null }> | null = null;
   private find(host: PieceHost): void { if (this.plats.length && host.platforms.includes(this.plats[0])) return; this.plats = this.laid.ids.map((id) => host.platforms.find((q) => q.id === id)!); }
   private floors(): void { this.plats.forEach((q, i) => { q.broken = !this.sun.holds(i); }); }
@@ -105,10 +108,10 @@ export class SunPiece implements StagePiece {
     if (this.fades && (this.fades.t += dt) > 0.6) this.fades = null;
     this.stood = on;
     this.floors();
-    const X = S.row.find; if (X && !this.found && p.y < X.y + 5 && p.y > X.y - SUN.find.over && Math.abs(p.x - X.x) < SUN.find.side) { this.found = true; this.say('finds', host); sound.playLeafPickup(); }
+    const X = S.row.find; if (X && !this.found && p.y < X.y + 5 && p.y > X.y - SUN.find.over && Math.abs(p.x - X.x) < SUN.find.side) { this.found = true; this.say('finds', host); sound.playRelicFound(); }
     sun?.lights?.forEach((q, i) => { if (!this.woke[i] && E && E.at >= E.n && Math.abs(p.x - q.x) < SUN.wakesLight && Math.abs(p.y - q.y) < 260) { this.woke[i] = host.t; if (S.carried) S.carried.n++; this.say('light', host, i); } });
     // the quiet place: he stands still in its patch of sun, and has a guest
-    const N = S.row.nook; if (N) { const still = S.tree === N.tree && p.grounded && !host.steer && Math.abs(p.x - N.x) < SUN.end.half + 14 && Math.abs(p.y - N.y) < 8, was = this.sat; this.sat = still ? this.sat + dt : Math.max(0, Math.min(this.sat, NOOK.stay) - dt * 3); if (still && was < NOOK.after && this.sat >= NOOK.after) { this.say('rests', host); sound.playLeafPickup(); } const by = host.steer && Math.abs(p.x - N.x) < NOOK.shy && p.y < N.y + 8 && p.y > N.y - 160; this.shy += ((by ? 1 : 0) - this.shy) * Math.min(1, dt * (by ? 6 : 1.6)); }
+    const N = S.row.nook; if (N) { const still = S.tree === N.tree && p.grounded && !host.steer && Math.abs(p.x - N.x) < SUN.end.half + 14 && Math.abs(p.y - N.y) < 8, was = this.sat; this.sat = still ? this.sat + dt : Math.max(0, Math.min(this.sat, NOOK.stay) - dt * 3); if (still && was < NOOK.after && this.sat >= NOOK.after) { this.say('rests', host); sound.playStar(0); } const by = host.steer && Math.abs(p.x - N.x) < NOOK.shy && p.y < N.y + 8 && p.y > N.y - 160; this.shy += ((by ? 1 : 0) - this.shy) * Math.min(1, dt * (by ? 6 : 1.6)); }
     // (on a leaf his shadow is this piece's, and keeps to the leaf)
     if (this.paint) p.noShadow = on >= 0 || undefined;
     this.dim += ((S.lights(p.x, p.y - 30) && !(E && this.up_ > 0.35) ? 0 : 1) - this.dim) * Math.min(1, dt * 7);
@@ -119,7 +122,7 @@ export class SunPiece implements StagePiece {
     if (p.grounded) this.floor = p.y;
     if (S.carried) { host.frame({ x0: p.x - 190, x1: p.x + 510, y0: this.floor - 330, y1: this.floor + (this.low(host) ? 60 : 200), foot: host.view.h > host.view.w ? 0.72 : 0.95, still: 'both' }); return; }
     const tall = from.y - to.y > 500, mine = S.leaves.filter((l) => l.row.of === S.tree).map((l) => l.row.y), upright = host.view.h > host.view.w;
-    const y0 = tall ? this.floor - 400 : Math.min(from.y, to.y, ...mine, S.row.find?.tree === S.tree ? S.row.find.y + 40 : Infinity) - (S.tree === last ? 440 : 110), y1 = tall ? this.floor + 130 : Math.max(from.y, to.y, ...mine, from.ground ?? 0) + 80;
+    const y0 = tall ? this.floor - 400 : Math.min(from.y, to.y, ...mine, S.row.find?.tree === S.tree ? S.row.find.y + (upright ? 40 : -100) : Infinity) - (S.tree === last ? 440 : 110), y1 = tall ? this.floor + 130 : Math.max(from.y, to.y, ...mine, from.ground ?? 0) + 80;
     // (he looks back, once: the shadow lets go of the hill's foot and comes. He may run on; for a moment he sees it all the same)
     if (from.wakes && !this.sawIt && S.stands < Infinity) { this.back_ += dt; if ((!host.steer || this.stops()) && p.grounded && this.back_ > 0.15) p.facing = -1; if (this.back_ > (host.steer ? BACK.least : SUN.wakes.stand + 0.7)) this.sawIt = true; else return host.frame({ x0: p.x - (upright ? BACK.west : BACK.wide), x1: p.x + BACK.east, y0: from.y - 260, y1: from.y + (upright ? 300 : 150), rate: 5 }); }
     if (this.sat > NOOK.view) { const w = upright ? 380 : 620; return host.frame({ x0: p.x - w, x1: p.x + w, y0: p.y - (upright ? 640 : 300), y1: p.y + (upright ? 360 : 190), wide: 1.95, rate: 0.9 }); }
@@ -132,7 +135,7 @@ export class SunPiece implements StagePiece {
     S.carried ??= new Carried(R.land - 40, S.row.trees[S.row.trees.length - 1].y - 60);
     const end = O.boughs[O.boughs.length - 1], /* (from the moment he is over it: the door is open before he gets there) */ there = p.x > end.x0 && p.y < end.y + 8;
     S.carried.step(dt, { x: p.x, y: p.grounded ? p.y : this.floor }, S.row.leaves.filter((l) => l.lamp), there || this.door > 0 ? O.door : null);
-    if (Math.hypot(S.carried.x - O.door.x, S.carried.y - O.door.y) < 90 || this.door > 0) { if (!this.door) { this.say('opens', host); sound.playLeafPickup(); } this.door = Math.min(1, this.door + dt / 0.35); }
+    if (Math.hypot(S.carried.x - O.door.x, S.carried.y - O.door.y) < 90 || this.door > 0) { if (!this.door) { this.say('opens', host); sound.playGate(); } this.door = Math.min(1, this.door + dt / 0.35); }
     if (!this.whirl && E.hop > 1.9 && p.grounded && Math.abs(p.vx) > 90 && Math.abs(p.x - R.land - 330) < 40) { this.whirl = host.t; this.wind = Math.sign(p.vx); }
     if (!p.grounded) return;
     if (on >= 0 && S.leaves[on].row.lamp) this.above = true; else if (O.low.some((b) => p.x > b.x0 && p.x < b.x1 && Math.abs(p.y - b.y) < 8)) { if (this.above) { this.above = false; this.say('drops', host); S.carried.fell++; if (++this.drops === LAMP_LINE.after) host.help?.(LAMP_LINE.text, { key: 'sun.lamp', at: { x: S.carried.x, y: S.carried.y - 60 } }); } }
@@ -223,19 +226,31 @@ export class SunPiece implements StagePiece {
   private drawCrowns(ctx: CanvasRenderingContext2D, host: PieceHost): void {
     if (!crownReady()) return;
     if (!this.crowns) {
-      const all = host.platforms.filter((q) => q.art === 'kit' && !this.laid.ids.includes(q.id)).map((q) => ({ x0: q.x, x1: q.x + q.width, y: q.y })), pts = this.grown.stems.flat();
-      this.crowns = all.map((f) => { const trunks = trunksOf(f, all), x = Math.min((f.x0 + f.x1) / 2, f.x0 + 75); let to: readonly [number, number] | null = null; if (!trunks.length) for (const p of pts) if (p[1] > f.y + 120 && p[1] < f.y + 260 && (!to || Math.hypot(p[0] - x, p[1] - f.y - 120) < Math.hypot(to[0] - x, to[1] - f.y - 120))) to = p; const e = to; return { ...f, one: Math.round(f.x0 / 97), trunks, arm: e && Array.from({ length: 9 }, (_, i) => { const u = i / 8; return [(1 - u * u) * x + u * u * e[0], f.y + 40 + u * (e[1] - f.y - 40)] as const; }) }; });
+      const R = this.sun.row.nook?.room, kit = host.platforms.filter((q) => q.art === 'kit' && !this.laid.ids.includes(q.id)).map((q) => ({ x0: q.x, x1: q.x + q.width, y: q.y, y1: q.y + q.height })), is = (q: { x0: number; x1: number; y: number; y1: number }): 'ledge' | 'trunk' | 'in it' | null => (R && q.x0 >= R.x0 && q.x0 < R.x1 && q.y > R.y0 && q.y < R.y1 ? (q.y1 - q.y > 60 ? 'in it' : 'ledge') : q.y1 - q.y > 60 && q.x1 - q.x0 < 60 ? 'trunk' : null);
+      this.woods = kit.flatMap((q) => { const w = is(q); return w === 'ledge' || w === 'trunk' ? [{ ...q, is: w }] : []; });
+      const all = kit.filter((q) => !is(q)).map(({ x0, x1, y }) => ({ x0, x1, y })), pts = this.grown.stems.flat();
+      // (a leaf over ground grows out of the ground)
+      this.sun.row.leaves.forEach((l, i) => { const o = this.grown.own[i]; if (!o) return; const g = kit.filter((q) => q.x0 < l.x && q.x1 > l.x && q.y > l.y && q.y1 - q.y < 60).sort((a, b) => a.y - b.y)[0]; if (g && g.y + 6 < o[0]) this.grown.own[i] = [g.y + 6, o[1]]; });
+      this.crowns = all.map((f) => { const trunks = trunksOf(f, kit).filter((t) => !R || t < R.x0 || t > R.x1 || f.y > R.y1), x = Math.min((f.x0 + f.x1) / 2, f.x0 + 75); let to: readonly [number, number] | null = null; if (!trunks.length) for (const p of pts) if (p[1] > f.y + 120 && p[1] < f.y + 260 && Math.abs(p[0] - x) < 200 && (!to || Math.hypot(p[0] - x, p[1] - f.y - 120) < Math.hypot(to[0] - x, to[1] - f.y - 120))) to = p; const e = to; /* (nothing bears it: a trunk of its own, unless one it stands on is there) */ if (!trunks.length && !e && !(R && f.y < R.y1 && f.x1 > R.x0 && f.x0 < R.x1 + 200) && !this.woods.some((w) => w.is === 'trunk' && w.x0 > f.x0 - 10 && w.x1 < f.x1 + 10 && w.y < f.y + 60)) trunks.push((f.x0 + f.x1) / 2); return { ...f, one: Math.round(f.x0 / 97), trunks, arm: e && Array.from({ length: 9 }, (_, i) => { const u = i / 8; return [(1 - u * u) * x + u * u * e[0], f.y + 40 + u * (e[1] - f.y - 40)] as const; }) }; });
     }
     const v = host.view, foot = v.y + v.h + 10, see = this.crowns.filter((c) => c.x1 + 40 > v.x && c.x0 - 40 < v.x + v.w && c.y < foot && (c.trunks.length > 0 || c.y > v.y - 300));
         for (const c of see) if (c.arm && greatLeafReady()) layStalk(ctx, c.arm, 1.7, (x, y) => this.sun.lights(x, y), v.y - 10, foot);
-    drawUnderwood(ctx, v, (x) => this.road(x), this.climb);
+    /* (as low as the lowest of the road near by: beside a stair one would look like a step) */ drawUnderwood(ctx, v, (x) => Math.max(this.road(x - 340), this.road(x), this.road(x + 340)), this.climb);
+    const R = this.sun.row.nook?.room, roof = R && hollowReady() && R.x1 + 80 > v.x && R.x0 - 80 < v.x + v.w && R.y0 - 60 < foot ? R : null;
+    // (when the last sun is out, nothing is lit any more, and the wood down there goes into the dark)
+    const day = this.sun.last && this.sun.last.out >= 0 ? Math.max(0, 1 - this.sun.last.out / SUN.end.out) : 1;
+    if (day < 1) { const y = this.road(v.x + v.w / 2) + 10, g = ctx.createLinearGradient(0, y, 0, y + 170); g.addColorStop(0, 'rgba(24, 20, 48, 0)'); g.addColorStop(1, `rgba(24, 20, 48, ${(0.84 * (1 - day)).toFixed(3)})`); ctx.fillStyle = g; ctx.fillRect(v.x - 10, y, v.w + 20, Math.max(0, foot - y)); }
     for (const sun of [false, true]) {
-      const light = sun ? SUNNY : SHADE;
+      const light = sun ? SUNNY : SHADE; if (sun && !day) break;
       if (sun && this.sun.edge(v.y + v.h) > v.x + v.w && this.sun.edge(v.y) > v.x + v.w) break;
-      ctx.save(); if (sun) this.sunny(ctx, v);
+      ctx.save(); if (sun) { ctx.globalAlpha = day; this.sunny(ctx, v); }
+      if (roof) drawHollow(ctx, roof, foot, sun);
+      for (const w of this.woods) if (w.x1 + 40 > v.x && w.x0 - 40 < v.x + v.w && w.y < foot && w.y1 > v.y) { if (w.is === 'trunk') drawTrunk(ctx, (w.x0 + w.x1) / 2, w.y, Math.min(foot, w.y1 + 8), light); else if (hollowReady()) drawLedge(ctx, w.x0, w.x1, w.y, sun); }
       for (const c of see) { for (const x of c.trunks) if (c.y + 40 < foot) { if (c.y > v.y - 160) drawBranches(ctx, x, c.y, light); drawTrunk(ctx, x, c.y + 40 > v.y ? c.y + 40 : v.y - ((v.y - c.y - 40) % 100), foot, light); } if (c.y > v.y - 130) drawCrown(ctx, c.x0, c.x1, c.y, light, c.one); }
       ctx.restore();
     }
+    // (the great trunk's own top, dim as all that is no floor)
+    if (roof) { drawCrown(ctx, roof.x0 - 46, roof.x0 + 330, roof.y0 - 44, DIM, 0); drawCrown(ctx, roof.x0 + 220, roof.x1 + 6, roof.y0 - 30, DIM, 2); }
   }
   private grayRoom(ctx: CanvasRenderingContext2D, N: NonNullable<SunRow['nook']>): void {
     const R = N.room; ctx.fillStyle = 'rgba(96, 84, 66, 0.3)'; ctx.fillRect(R.x0, R.y0, R.x1 - R.x0, R.y1 - R.y0); ctx.fillStyle = '#8c826f'; ctx.fillRect(R.x0, R.y0, R.x1 - R.x0, 34); ctx.fillRect(R.x0, R.y0, 26, R.y1 - R.y0 - 190); ctx.fillRect(R.x1 - 26, R.y0, 26, N.y - R.y0 - 170);
@@ -250,14 +265,23 @@ export class SunPiece implements StagePiece {
   }
   /** the leaf somebody tied back, and the three small scratches beside it (gray) */
   private drawFind(ctx: CanvasRenderingContext2D, host: PieceHost, X: { x: number; y: number }): void {
-    if (Math.abs(X.x - host.view.x - host.view.w / 2) > host.view.w / 2 + 80) return; ctx.save(); ctx.translate(X.x, X.y); ctx.strokeStyle = '#26262b'; ctx.lineWidth = 3; ctx.fillStyle = this.found ? '#f0df8e' : '#8fae6a';
+    if (Math.abs(X.x - host.view.x - host.view.w / 2) > host.view.w / 2 + 80) return; if (this.paint && greatLeafReady() && crownReady()) {
+      const lit = this.sun.lights(X.x, X.y - 30); ctx.save(); ctx.translate(X.x, X.y);
+      // (a stump with a bird's foot scratched in it, and beside it the leaf, bent back and tied to it)
+      ctx.save(); ctx.beginPath(); ctx.moveTo(18, 6); ctx.lineTo(20, -40); ctx.lineTo(27, -48); ctx.lineTo(33, -43); ctx.lineTo(41, -52); ctx.lineTo(48, -42); ctx.lineTo(51, 6); ctx.closePath(); ctx.save(); ctx.clip(); drawTrunk(ctx, 35, -56, 8, lit ? SUNNY : SHADE, 40); ctx.restore(); ctx.lineWidth = 2.5; ctx.strokeStyle = '#1a1422'; ctx.lineJoin = 'round'; ctx.stroke();
+      ctx.lineCap = 'round'; for (const [w, c] of [[4.5, 'rgba(26, 20, 34, 0.9)'], [2.2, '#f2dcae']] as const) { ctx.lineWidth = w; ctx.strokeStyle = c; for (const k of [-1, 0, 1]) { ctx.beginPath(); ctx.moveTo(35 + k * 8, -31 + Math.abs(k) * 3); ctx.lineTo(35 + k * 2.5, -13); ctx.stroke(); } } ctx.restore();
+      ctx.save(); ctx.translate(-22, -52); ctx.save(); ctx.transform(1, 0, 0.1, 1, 0, 0); drawGreatStalk(ctx, 56, lit, -60); ctx.restore(); ctx.rotate(-0.62); drawGreatLeaf(ctx, this.found ? leafCell(0, true) : leafCell(0.45, false), 74); ctx.restore();
+      if (!this.found) { ctx.strokeStyle = '#c0453f'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-36, -36); ctx.quadraticCurveTo(-8, -14, 20, -22); ctx.stroke(); ctx.beginPath(); ctx.moveTo(19, -24); ctx.lineTo(51, -21); ctx.stroke(); }
+      ctx.restore(); return;
+    }
+    ctx.save(); ctx.translate(X.x, X.y); ctx.strokeStyle = '#26262b'; ctx.lineWidth = 3; ctx.fillStyle = this.found ? '#f0df8e' : '#8fae6a';
     ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(-4, -30, -14, -56); ctx.stroke(); ctx.beginPath(); ctx.moveTo(-14, -56); ctx.quadraticCurveTo(-58, -60, -52, -16); ctx.quadraticCurveTo(-22, -20, -14, -56); ctx.fill(); ctx.stroke(); ctx.strokeStyle = '#c0453f'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(-3, -24); ctx.lineTo(-36, -30); ctx.stroke();
     ctx.strokeStyle = '#26262b'; ctx.lineWidth = 3; for (const k of [-1, 0, 1]) { ctx.beginPath(); ctx.moveTo(26 + k * 8, -34 - Math.abs(k) * -4); ctx.lineTo(26 + k * 3, -16); ctx.stroke(); } ctx.restore();
   }
   /** the glow of the lights he brings, on whatever it reaches; the lights; and the door, dark till they are at it */
   private drawWayOut(ctx: CanvasRenderingContext2D, host: PieceHost, L: NonNullable<SunRow['last']>, O: NonNullable<NonNullable<SunRow['last']>['out']>): void {
     const C = this.sun.carried, d = O.door, v = host.view;
-    if (this.door < 1 && Math.abs(d.x - v.x - v.w / 2) < v.w / 2 + 80) { ctx.save(); ctx.fillStyle = '#2c2a40'; ctx.fillRect(d.x - 42, d.y - 118, 84 * (1 - this.door), 118); ctx.restore(); }
+    if (this.door < 1 && Math.abs(d.x - v.x - v.w / 2) < v.w / 2 + 80) { ctx.save(); if (this.paint) { /* (the painted gate's opening) */ ctx.globalAlpha = 0.94 * (1 - this.door); ctx.fillStyle = '#17132c'; ctx.fillRect(d.x - 34, d.y - 211, 68, 172); } else { ctx.fillStyle = '#2c2a40'; ctx.fillRect(d.x - 42, d.y - 118, 84 * (1 - this.door), 118); } ctx.restore(); }
     if (C) { const r = SUN.lamp.reach, g = ctx.createRadialGradient(C.x, C.y - 40, 10, C.x, C.y - 40, r); g.addColorStop(0, 'rgba(255, 246, 170, 0.42)'); g.addColorStop(0.6, 'rgba(240, 240, 140, 0.2)'); g.addColorStop(1, 'rgba(220, 255, 140, 0)'); ctx.fillStyle = g; ctx.fillRect(C.x - r, C.y - 40 - r, 2 * r, 2 * r); }
     if (C) for (let i = 0; i < SUN.lamp.first; i++) this.drawLight(ctx, host, null, i, 1);
     L.lights?.forEach((q, i) => { const w = this.woke[i], u = w ? Math.min(1, (host.t - w) / 1.1) : 0; this.drawLight(ctx, host, q, i + SUN.lamp.first, u * u * (3 - 2 * u)); });

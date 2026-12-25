@@ -121,7 +121,7 @@ test('put back with his thumb still down: he stands, and the shadow with him, ti
 });
 test('on the real pictures the level has a light and an air of its own; in gray nothing of it, and the leaves are the same', () => {
   const at = (id: string, lay: typeof sunToyLayout) => { const r = chairToy(id, lay, 'normal'); return (r.e.pieces as Array<{ kind: string; ownAir?: boolean; hourBy?(): unknown; dustless?(x: number, y: number): boolean; sun?: Sun }>).find((q) => q.kind === 'sun')!; };
-  const paint = at(SUN_PAINT_TOY, sunPaintLayout), gray = at(SUN_TOY, sunToyLayout);
+  const paint = at(SUN_PAINT_TOY, sunPaintLayout), gray = at(SUN_TOY, (s) => sunLayout('level', s));
   assert.equal(paint.ownAir, true); assert.equal(gray.ownAir, false);
   // a leaf throws up no dust, a bough does
   const l0 = paint.sun!.row.leaves[0], t0 = paint.sun!.row.trees[1]; assert.equal(paint.dustless!(l0.x, l0.y), true); assert.equal(paint.dustless!(t0.x, t0.y), false);
@@ -140,7 +140,7 @@ test('the painted toy: every floor is a treetop of the piece, and none is gray g
   const l = sunPaintLayout('normal'); for (const f of l.beats[0].floors!) assert.equal(f.kit, true);
   const low = { x0: 0, x1: 150, y: 1000 }, long = { x0: 700, x1: 1300, y: 1000 }, over = { x0: 60, x1: 210, y: 400 }, all = [low, long, over];
   assert.deepEqual(trunksOf(low, all), [75]); assert.equal(trunksOf(long, all).length, 2); assert.deepEqual(trunksOf(over, all), []);
-  for (const f of l.beats[0].floors!) assert.ok(f.x1 - f.x0 + 2 * CROWN.over >= 2 * CROWN.end, 'its two ends never lie over each other');
+  for (const f of l.beats[0].floors!) if ((f.thin ?? 26) < 60) /* (a trunk that stops him is no crown) */ assert.ok(f.x1 - f.x0 + 2 * CROWN.over >= 2 * CROWN.end, 'its two ends never lie over each other');
 });
 test('no screen shows more than six petals, the widest view (1350 px, a phone held sideways) too', () => {
   for (const r of [sunPaintLayout('normal').beats[0].sun!, sunLevel().row]) { const P = [...r.leaves.filter((l) => l.petal), ...(r.air ?? [])];
@@ -197,4 +197,8 @@ test('a fall makes no tree harder: however often he fell there, no first leaf th
 test('the wood under the road stands in no rows: some crowns are missing, and hardly two side by side at one height', () => {
   for (const row of [0, 1]) { const all = Array.from({ length: 200 }, (_, n) => underCrown(n, row)), gone = all.filter((c) => !c).length / 200; assert.ok(gone > 0.12 && gone < 0.32, `${gone} of them missing`); let level = 0, pairs = 0; all.forEach((c, i) => { const b = all[i + 1]; if (!c || !b) return; pairs++; if (Math.abs(c.down - b.down) < 14) level++; }); assert.ok(level / pairs < 0.18, `${level} of ${pairs} pairs at one height`); for (const c of all) if (c) assert.ok(c.down > 60, 'never near the road, where one could be taken for a floor'); }
   assert.ok(UNDER.sink.wide > UNDER.sink.at);
+});
+test('from the low bough under the second flight the first leaf opens over his head, wherever he stands under it, stays open, and is one good jump up (READ-1: it shut for good over the light he brought)', () => {
+  const O = sunLevel().row.last!.out!, lamps = sunLevel().row.leaves.filter((l) => l.lamp), low = O.low[1], first = lamps.find((l) => l.x > O.boughs[1].x1)!; assert.ok(low.y - first.y <= 145, `${low.y - first.y} up`);
+  for (const n of [2, 6]) for (const dx of [-100, -60, -20, 0, 30, 60, 100]) { const C = new Carried(first.x - 300, first.y); C.n = n; let lit = 0; for (let t = 0; t < 240; t++) { C.step(1 / 30, { x: first.x + dx, y: low.y }, lamps, null); if (t >= 120 && C.lights(first.x, first.y)) lit++; } assert.equal(lit, 120, `${n} lights, he stands ${dx} from it`); }
 });

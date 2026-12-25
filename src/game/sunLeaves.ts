@@ -39,8 +39,8 @@ export const SUN = {
   /** a small light on the way out wakes when he is so near (px) */
   wakesLight: 150,
   /** THE LIGHT HE BRINGS (Carried): the small lights are so long behind him (s), reach so far (px), and lean so far toward the leaf that is next; a shut leaf opens when they have been by it so long (s). Two of
-   *  them come with him so fast (px/s), each one more that he wakes makes them so much faster, and farther from him than `far` they `hurry` (times what is over it); to the door they go ahead of him, so fast. A leaf is next if it is so near, along and up (px) */
-  lamp: { behind: 0.4, reach: 165, ahead: 70, opens: 0.5, v: 105, each: 4, far: 160, hurry: 5, kind: { far: 18, opens: 0.06, most: 3 }, first: 2, door: 900, near: 330, up: 160 },
+   *  them come with him so fast (px/s), each one more that he wakes makes them so much faster, and over so `many` much faster, and a leaf opens so much sooner; and farther from him than `far` they `hurry` (times what is over it); to the door they go ahead of him, so fast. A leaf is next if it is so near, along and up (px) */
+  lamp: { behind: 0.4, reach: 165, ahead: 70, opens: 0.5, v: 105, each: 4, many: { over: 4, each: 26, sooner: 0.12 }, far: 160, hurry: 5, kind: { far: 18, opens: 0.06, most: 3 }, first: 2, door: 900, near: 330, up: 160 },
   /** the find on its ledge is his if he comes over the ledge, on it or flying by: so far to the side, so high over it (px) */
   find: { side: 60, over: 90 },
   /** the throw's lesson helps him after he fell short so often */
@@ -91,13 +91,16 @@ export class Carried {
   n: number = SUN.lamp.first;
   /** how often he fell here: they keep nearer to him, and a leaf opens sooner (SUN.lamp.kind) */
   fell = 0;
+  /** a leaf opens when they have been by it so long (s): when they are many, sooner (the second flight goes at a run) */
+  get opens(): number { return Math.max(0.15, SUN.lamp.opens - this.kind * SUN.lamp.kind.opens - this.many * SUN.lamp.many.sooner); }
+  private get many(): number { return Math.max(0, this.n - SUN.lamp.many.over); }
   get kind(): number { return Math.min(this.fell, SUN.lamp.kind.most); }
   constructor(public x: number, public y: number) {}
   /** `him`: where he is, at the height he last stood; `next`: the leaves that are shut or open for them; `door`: he is on the door's bough, and they go there before him */
   step(dt: number, him: { x: number; y: number }, leaves: ReadonlyArray<{ x: number; y: number }>, door: { x: number; y: number } | null): void {
     this.past.push({ ...him }); while (this.past.length > SUN.lamp.behind / dt) this.past.shift();
     const was = this.past[0], L = SUN.lamp, by = leaves.filter((l) => Math.abs(l.y - was.y) < L.up && Math.abs(l.x - was.x) < L.near && Math.abs(l.x - was.x) > 60), on = by.filter((l) => l.x > was.x).sort((a, b) => a.x - b.x)[0] ?? by.sort((a, b) => b.x - a.x)[0];
-    const to = door ?? { x: was.x + (on ? Math.sign(on.x - was.x) * L.ahead : 0), y: was.y }, d = Math.hypot(to.x - this.x, to.y - this.y), go = Math.min(d, (door ? L.door : L.v + L.each * (this.n - L.first) + L.hurry * Math.max(0, d - L.far + this.kind * L.kind.far)) * dt);
+    const to = door ?? { x: was.x + (on ? Math.sign(on.x - was.x) * L.ahead : 0), y: was.y }, d = Math.hypot(to.x - this.x, to.y - this.y), go = Math.min(d, (door ? L.door : L.v + L.each * (this.n - L.first) + L.many.each * this.many + L.hurry * Math.max(0, d - L.far + this.kind * L.kind.far)) * dt);
     if (d > 0) { this.x += ((to.x - this.x) / d) * go; this.y += ((to.y - this.y) / d) * go; }
   }
   lights(x: number, y: number): boolean { return Math.hypot(x - this.x, y - this.y) < SUN.lamp.reach; }
@@ -164,7 +167,7 @@ export class Sun {
       l.t += dt;
       if (l.row.kept) { const is = this.last?.open(this.kept.indexOf(l)) ? 'open' : 'shut'; if (l.is !== is) { l.is = is; l.t = 0; if (is === 'shut') shut.push(i); } return; }
       const lit = l.row.lamp ? !!this.carried?.lights(l.row.x, l.row.y) : this.lights(l.row.x, l.row.y);
-      if (l.row.lamp && l.is === 'shut') { l.lit = lit ? (l.lit ?? 0) + dt : 0; if (this.carried && l.lit > SUN.lamp.opens - this.carried.kind * SUN.lamp.kind.opens) { l.is = 'open'; l.t = 0; l.lit = 0; } }
+      if (l.row.lamp && l.is === 'shut') { l.lit = lit ? (l.lit ?? 0) + dt : 0; if (this.carried && l.lit > this.carried.opens) { l.is = 'open'; l.t = 0; l.lit = 0; } }
       else if (l.is === 'open' && !lit) { l.is = 'folds'; l.t = 0; l.waited = 0; }
       else if (l.is === 'shut' && lit) { l.lit = (l.lit ?? 0) + dt; if (!this.trunk || l.lit > SUN.late) { l.is = 'open'; l.t = 0; l.lit = 0; } }
       else if (l.is === 'folds') { if (lit) { l.is = 'open'; l.t = 9; } else if (i === over && l.t > SUN.droop + (l.row.holds ?? 0) - SUN.under && l.waited < SUN.waits) { l.waited += dt; l.t = SUN.droop + (l.row.holds ?? 0) - SUN.under; } else if (l.t >= SUN.droop + (l.row.holds ?? 0)) { l.is = 'shut'; l.t = 0; shut.push(i); } }
