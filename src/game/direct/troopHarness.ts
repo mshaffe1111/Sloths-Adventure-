@@ -54,7 +54,7 @@ function catchLayout(s: Setting, level: boolean): DirectLayout {
   // ... and once more, sideways and far: a plain throw goes to the other troop every time, a leaned one over them to a friend whose eyes come and go
   const x6 = m5 + 560, p6 = M5 - 330, xA = x6 + D, yA = p6 - UP, xB = xA + 440, y6 = yA - 160, xC = xB + 460, y7 = y6 - 80, l5 = level ? xC + 215 : l4, L5 = level ? y7 + 270 : L4;
   const W = l5 + 1640 + (level ? 760 : 0);
-  if (level) floors.push(block(l4, x5 + 110, L4, 40), block(m5, x6 + 110, M5, 40));
+  if (level) floors.push(block(x3 + D * 2 + 30, x3 + D * 2 + 290, p3 - UP - 400, 40), block(l4, x5 + 110, L4, 40), block(m5, x6 + 110, M5, 40));
   floors.push(block(0, 2600 + IN, F0, 300), block(2560 + IN, 2600 + IN, F0 - 420, 420), block(l1, x2 + 330, L1, 40), block(l2, x3 + 110, L2, 40), block(l3, eC, L3, 40), block(lm, x4 + 110, LM, 40), block(l5, W, L5, 60));
   // (the pair: one's eyes, then the other's, and then both shut for a breath)
   const eye = easy ? 1.5 : 1.3, every = eye * 2 + 1;
@@ -69,7 +69,7 @@ function catchLayout(s: Setting, level: boolean): DirectLayout {
         { x: x2, y: p2, first: true, to: [2] }, { x: x2 + D, y: p2 - 95, asleep: true }, { x: x2 + D, y: p2 - 265 },
         { x: x2 + D + 340, y: p2 - 365 }, { x: x2 + D + 740, y: p2 - 385 }, { x: e2, y: top2 }, { x: l2 + 95, y: L2, sits: 95 },
         // 3
-        { x: x3, y: p3, first: true }, { x: x3 + D, y: p3 - UP, to: [1, 2] }, { x: x3 + D * 2, y: p3 - UP - 175, back: true }, { x: l3 + 200, y: L3, sits: 200 },
+        { x: x3, y: p3, first: true }, { x: x3 + D, y: p3 - UP, to: [1, 2] }, { x: x3 + D * 2, y: p3 - UP - 175, back: true, ...(level ? { lifts: { x: x3 + D * 2 + 130, y: p3 - UP - 400 } } : {}) }, { x: l3 + 200, y: L3, sits: 200 },
         // the chain
         { x: xc, y: pc + 100, first: true }, { x: c1, y: pc, chain: { joins: [1, 1], pale: [1], ...(easy ? { tires: 1 } : {}) } }, { x: c2, y: pc, chain: { joins: [1, 1, -1], pale: [1, 2], ...(easy ? { tires: 1 } : {}), all: true } }, { x: lm + 260, y: LM, sits: 260 },
         // 4
@@ -82,11 +82,13 @@ function catchLayout(s: Setting, level: boolean): DirectLayout {
           { x: x6, y: p6, first: true as const }, { x: xA, y: yA, to: [2] }, { x: xA + 300, y: yA - 120, back: true as const }, { x: xB, y: y6, dozes: { every: eye * 2 - 0.2, open: eye }, to: [2] }, { x: xB + 300, y: y6 - 120, back: true as const },
           { x: xC, y: y7, to: [1, 2] }, { x: xC + D, y: y7 - 175, back: true as const }, { x: l5 + 200, y: L5, sits: 200 },
         ] : []),
-      ], ...(level ? { hearts: true as const } : {}), words: [{ at: 4, text: 'Hold to a side: wider!' }, { at: 12, text: 'Let go early, and low!', robbed: true }],
+      ], ...(level ? { hearts: true as const, shade: { x0: x4 - 420, x1: x4 + N + D + 260, y0: high - 300, y1: LM + 40, at: eye * 2, every, lasts: 1 } } : {}), words: [{ at: 4, text: 'Hold to a side: wider!' }, { at: 12, text: 'Let go early, and low!', robbed: true }],
       // (where he is set down again: before the first of the next climb)
       rests: [{ x0: l1, x1: x2 + 330, y: L1, at: x2 - 170 }, { x0: l2, x1: x3 + 110, y: L2, at: x3 - 170 }, { x0: l3, x1: eC, y: L3, at: xc - 170 }, { x0: lm, x1: x4 + 110, y: LM, at: x4 - 170 }, ...(level ? [{ x0: l4, x1: x5 + 110, y: L4, at: x5 - 170 }, { x0: m5, x1: x6 + 110, y: M5, at: x6 - 170 }] : []), { x0: l5, x1: W, y: L5, at: l5 + 330 }] },
       // 5
       babies: { x: l5 + 1000, y: L5 - 262, floor: L5, count: easy ? 9 : level ? 13 : 12, home: l5 + 1310, ...(level ? { pale: easy ? 6 : 7 } : {}) },
+      // (the find: the other troop's pale one costs you; and she is the one who lifts you to him)
+      ...(level ? { finds: [{ id: 'w8_snail', x: x3 + D * 2 + 215, floor: p3 - UP - 400 }] } : {}),
       ...(level ? { smallest: { trunks: [{ x: 700, y: F0 }, { x: 1180, y: F0 }, { x: 1720, y: F0 }], pairs: PAIRS.map(([x, up, k]) => ({ x, y: F0 - up, k })), quiet: { x: lm + 820, floor: LM }, lights: { x0: l5 + 1420, x1: W - 60, floor: L5 } } } : {}),
     }],
   };

@@ -34,7 +34,7 @@ export class SmallestPiece implements StagePiece {
     const s = this.small, q = r.quiet;
     if (s && q && sees(s.x, q.floor, 160) && !this.hers) {
       const runs = s.part === 'comes' || s.part === 'back', hop = runs ? Math.abs(Math.sin(t * 15)) * 7 : 0, up = s.part === 'looks' ? Math.min(1, s.since * 4) * Math.min(1, (SMALLEST.looks - s.since) * 5) : 0, d = Math.sign(p.x - s.x) || 1, x = s.x, y = q.floor - 21 - hop, jar = { x: x + d * (17 + 3 * up), y: y + 4 - 44 * up };
-      paintGlow(ctx, jar.x, jar.y, 74 + 5 * Math.sin(t * 3)); paintBaby(ctx, x, y, runs ? 0.12 * Math.sin(t * 15) : 0.04 * Math.sin(t * 2), p.x - x, p.y - 62 - y, up); paintJar(ctx, jar.x, jar.y, 0.52);
+      paintGlow(ctx, jar.x, jar.y, 74 + 5 * Math.sin(t * 3)); paintBaby(ctx, x, y, runs ? 0.12 * Math.sin(t * 15) : 0.04 * Math.sin(t * 2), p.x - x, p.y - 62 - y, Math.max(0.25, up), d); paintJar(ctx, jar.x, jar.y, 0.52);
     }
     const l = r.lights; if (!l || l.x1 < v.x || l.x0 > v.x + v.w || l.floor < v.y - 100 || l.floor > v.y + v.h + 400) return;
     // (every other one is nodding off: she sinks, starts up, and sinks again)
