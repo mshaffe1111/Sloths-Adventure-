@@ -1,6 +1,6 @@
 /**
  * EVERY HOLE LETS THE HEAT IN PLAYED ON THE BUILT PAGE WITH ONE FINGER (9-2; ENG-W5G; direct/riseHarness.ts), upright and sideways side by side, to the way out. Real touches, real time; a flick's thumb lifts
- * after 0.1 to 0.25 s. It reads where he is and where the holes are, so it proves a thumb can do it, not that a child will.
+ * after 0.1 to 0.25 s. It reads where he is and where the holes are, so it proves a thumb can do it, not that a child will: `never` reads nothing but its clock (to and fro, a flick now and then).
  *   python3 tools/testlink/build.py --toy w92 && node tools/testlink/riseplay.mjs [out dir] [--upright | --sideways] [--two] (pictures at 2 px a point) [--hand sure | late | child | never]
  */
 import fs from 'node:fs';
@@ -28,7 +28,7 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].filter(([n]) =
   const S = () => page.evaluate(() => {
     const e = window.__toy?.engine?.(), h = e?.pieces?.find((q) => q.kind === 'rise'); if (!h) return null;
     const p = e.player, v = e.pieceHost.view;
-    return { t: e.gameTime, x: p.x - h.laid.row.x, y: p.y, g: p.grounded, vy: p.vy, hp: p.hp, ys: h.ys, at: h.at, holes: h.run.holes, since: h.run.since, thrown: h.thrown, cells: h.laid.row.floors.map((f) => f.cells), ups: h.laid.row.floors.map((f) => f.up), log: h.log.map((q) => q.what), view: { x: v.x, y: v.y, w: v.w, h: v.h, zoom: v.zoom } };
+    return { t: e.gameTime, x: p.x - h.laid.row.x, y: p.y, g: p.grounded, vy: p.vy, hp: p.hp, ys: h.ys, at: h.at, holes: h.run.holes, since: h.run.since, thrown: h.thrown, cat: h.cat.phase, catX: h.cat.x - h.laid.row.x, end: h.end && { ...h.end }, sits: h.heat.sits > 0, pink: h.heat.heat, smoke: h.smokes.map((k) => k.kind), kind: h.log.filter((k) => k.what === 'kind').length, cells: h.laid.row.floors.map((f) => f.cells), ups: h.laid.row.floors.map((f) => f.up), log: h.log.map((q) => q.what), view: { x: v.x, y: v.y, w: v.w, h: v.h, zoom: v.zoom } };
   });
   const cdp = await ctx.newCDPSession(page), tx = width * 0.4, ty = height * 0.8;
   let on = 0, n = 0;
@@ -39,38 +39,64 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].filter(([n]) =
   const shot = async (what) => { await page.screenshot({ path: path.join(out, `${name}-${String(++n).padStart(2, '0')}-${what}.png`) }); };
   const got = new Set(), once = async (what) => { if (!got.has(what)) { got.add(what); await shot(what); } };
   const wait = (ms) => page.waitForTimeout(ms), mid = (c) => (c + 0.5) * 140;
-  const slow = hand === 'late' ? 700 : hand === 'child' ? 300 : 0;
   try {
     await page.goto(`http://127.0.0.1:${srv.address().port}/`);
     let q; for (const end = Date.now() + 60000; !(q = await S()) || !q.g || q.t < 0.4; await wait(20)) if (Date.now() > end) throw new Error('it never starts');
-    const t0 = q.t; await shot('start');
-    const top = q.ys.length - 1, W = q.cells[0].length * 140;
-    let step = 0;
-    for (const end = Date.now() + 90000; ; await wait(16)) {
+    const t0 = q.t, hp = q.hp; await shot('start');
+    const top = q.ys.length - 1, W = q.cells[0].length * 140, n = q.cells[0].length, shots = new Set(), slow = hand === 'late' ? 700 : hand === 'child' ? 260 : 0, cap = argv.includes('--cap') ? Number(argv[argv.indexOf('--cap') + 1]) : 240;
+    const section = (f) => { let roof = f + 1, base = f; while (roof < top && q.ups[roof - 1] < 300) roof++; while (base > 0 && q.ups[base - 1] < 300) base--; return { base, roof }; };
+    let dir = 1, still = 0, lastX = q.x, lastY = q.y, lastT = q.t, longest = 0, was = q.log.length, first = NaN, secs = [];
+    for (const end = Date.now() + cap * 1000; ; await wait(16)) {
       q = await S();
       if (q.g && Math.abs(q.y - q.ys[top]) < 4) break;
-      if (Date.now() > end) throw new Error(`${name}: 90 s and still at ${JSON.stringify(q)}`);
-      if (q.x < 24) { await slide(1); continue; }
-      const c = Math.floor(q.x / 140), f = q.at, up = q.ups[f], hole = q.holes[f], above = q.holes[f + 1], aim = hole >= 0 ? hole : Math.floor(q.cells[0].length / 2), off = mid(aim) - q.x;
-      if (q.log.at(-1) === 'hole') await once(`hole-${q.log.filter((w) => w === 'hole').length}`);
-      if (q.thrown) await once('thrown');
-      const line = above === hole && hole >= 0, need = q.ups.findIndex((u, i) => i >= f && u > 200);
+      if (Date.now() > end) throw new Error(`${name}: ${cap} s and still at ${JSON.stringify({ ...q, log: q.log.slice(-12) })}`);
+      // (how long nothing about him changed)
+      if (Math.abs(q.x - lastX) > 6 || Math.abs(q.y - lastY) > 6) { lastX = q.x; lastY = q.y; lastT = q.t; } else longest = Math.max(longest, q.t - lastT);
+      for (; was < q.log.length; was++) { const w = q.log[was]; if (w === 'thrown') secs.push(+(q.t - t0).toFixed(0)); if (['cork', 'pop', 'crack', 'ring', 'sits'].includes(w)) await once(w); }
+      if (q.thrown && q.vy < -700) await once(`thrown-${q.at}`);
+      for (const k of q.smoke) await once(k);
+      if (q.end?.phase === 'lifts') await once('lifts');
+      if (q.end?.phase === 'gone') await once('out');
+      if (hand === 'never') {
+        // (never still, reads nothing)
+        if (Math.random() < 0.5) dir = -dir; if (q.x < 20) dir = 1; if (q.x > W + 30) dir = -1;
+        if (Math.random() < 0.6) { await flick(dir); if (Math.random() < 0.6) { await wait(120); await flick(dir); } }
+        await slide(dir); await wait(250 + Math.random() * 600); continue;
+      }
+      if (q.x < 24 || q.at >= top) { await slide(1); continue; }
+      const { base, roof } = section(q.at), c = Math.floor(q.x / 140), f = q.at, fits = [...q.cells[roof - 1]].flatMap((k, i) => (k !== 'p' && q.cells[roof - 2][i] === 't' && q.cells[roof - 3][i] === 't' ? [i] : []));
+      const by = q.holes[base + 1] >= 0 ? q.holes[base + 1] : c, L = fits.sort((a, b) => Math.abs(a - by) - Math.abs(b - by))[0], h1 = q.holes[base + 1], h2 = q.holes[base + 2];
+      if (q.sits) { await lift(); continue; }
+      if (hand === 'child' && Math.random() < 0.02) { await slide(Math.random() < 0.5 ? 1 : -1); await wait(400); }
+      const go = async (x, near = 20) => { const d = x - q.x; await slide(Math.abs(d) > near ? Math.sign(d) : 0); return Math.abs(d) <= near; };
+      const side = L < n - 1 ? 1 : -1;
+      if (q.end) { await go(mid(q.end.c), 16); if (q.end.phase === 'gone') await slide(1); continue; }
       if (!q.g) {
-        // (in the air: off to the side as soon as the crust over him is open, or he is out over a new floor)
-        const side = c < q.cells[0].length - 1 ? 1 : -1;
-        await slide(q.thrown ? (q.vy > -350 ? side : 0) : line || above >= 0 ? side : Math.abs(off) > 20 ? Math.sign(off) : 0);
+        // (in the air: thrown, he lets it carry him and steers off over the new floor; floated to a crust that has just opened, off to the side)
+        if (q.thrown) await slide(q.vy > -650 && q.y < q.ys[roof] + 40 ? side : 0);
+        else if (h1 === L && h2 === L && f > base) await slide(side);
+        else if (f === base) await slide(q.holes[base + 1] === c && q.y < q.ys[base] - 60 ? side : 0);
+        else await go(mid(L), 12);
         continue;
       }
-      if (slow) await wait(slow * (0.5 + Math.random()));
-      // (from the ground, or with a low floor over him and no high one soon: hop; else his own hole's heat)
-      if (hole < 0 || f === 0) { if (Math.abs(off) > 22) await slide(Math.sign(off)); else if (above >= 0 || true) { await lift(); await flick(); if (above >= 0) { await wait(60); await flick(1); await slide(1); await wait(350); } else await wait(260); } continue; }
-      if (q.since < 1.15) { await lift(); if (q.since > 0.8) await once('waits'); continue; }
-      await once(line ? 'line' : 'steam');
-      await slide(Math.sign(off));
+      if (slow) await wait(slow * (0.4 + Math.random()));
+      if (f === base) {
+        // (the first hole, where the roof over it all is thin; and up through it)
+        if (!(await go(mid(L), 24))) continue;
+        await lift(); if (h1 !== L && base === 0) await once('sees'); await flick();
+        if (h1 === L) { await wait(70); await flick(side); await slide(side); await wait(330); } else await wait(240);
+        continue;
+      }
+      if (q.cat === 'comes' || q.cat === 'stuck') { if (f === base + 2) await go(mid(L), 20); else await lift(); continue; }
+      if (q.since < 1.15) { if (c === L) await slide(side); else await lift(); continue; }
+      // (his line stands under plain rock: into it all the same; it bumps his head, and lets him down to where he can begin again)
+      const at = h1 >= 0 && h1 !== L ? h1 : L;
+      await once(h2 === at ? `line-${base}` : `steam-${base}`);
+      await go(mid(at), 6);
     }
     await lift(); await wait(250); await shot('up');
     q = await S();
-    console.log(`${name}, hand ${hand}: up in ${(q.t - t0).toFixed(1)} s; holes ${q.log.filter((w) => w === 'hole').length}, floated ${q.log.filter((w) => w === 'floats').length}, thrown ${q.log.filter((w) => w === 'thrown').length}, fell ${q.log.filter((w) => w === 'fell').length}; the view ${Math.round(q.view.w)} x ${Math.round(q.view.h)}`);
+console.log(`${name}, hand ${hand}: up in ${(q.t - t0).toFixed(1)} s; holes ${q.log.filter((w) => w === 'hole').length}, floated ${q.log.filter((w) => w === 'floats').length}, thrown at ${secs.join(', ')} s, fell ${q.log.filter((w) => w === 'fell').length}, sat in the heat ${q.log.filter((w) => w === 'sits').length}, helped ${q.kind}, hearts lost ${hp - q.hp}; longest still ${longest.toFixed(1)} s; the view ${Math.round(q.view.w)} x ${Math.round(q.view.h)}`);
   } catch (e) { bad++; console.log(`FAIL ${e.message}`); await shot('fail'); }
   if (errs.length) { bad++; console.log(`${name}: page errors: ${errs.slice(0, 3).join(' | ')}`); }
   await ctx.close();

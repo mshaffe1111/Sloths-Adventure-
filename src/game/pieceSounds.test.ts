@@ -68,6 +68,10 @@ const SAYS: ReadonlyArray<readonly [piece: string, word: Word, n: number, why: s
   ['twoBodiesPiece', 'VineGrab', 1, 'the vine is down'],
   ['twoBodiesPiece', 'Knock', 1, 'it sits (was a landing rock)'],
   ['waysPiece', 'Knock', 3, 'a stone is out, it is shut, the door (were a landing rock)'],
+  // World 9 (ENG-W5G, 12-25: gray sketch, chosen by what they say; no ear has judged them on the page yet)
+  ['risePiece', 'Knock', 4, 'his head at a crust, each time; it breaks, with its own crumble; the ocelot sticks fast; and bumps his head on the last floor'],
+  ['risePiece', 'RockWarn', 1, 'the last floor cracks and holds: the grit'],
+  ['risePiece', 'Bounce', 1, 'pop: the ocelot leaves his hole'],
 ];
 
 /** what stands in the code: piece -> word -> how often */
