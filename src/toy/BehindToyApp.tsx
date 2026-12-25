@@ -9,7 +9,7 @@ const TOY: Toy = {
   line: 'It does what I did.',
   gone: (pieces) => !!(pieces.find((q) => q.kind === 'behindHim') as unknown as BehindHimPiece | undefined)?.told.some((w) => w.what === 'lights'),
 };
-/** (which one he plays now, and the way through it, for the hand that plays the built page: tools/testlink/w98play.mjs) */
+/** (which one he plays now, and the way through it, for the hand that plays the built page: tools/testlink/w9play.mjs) */
 let now: Way98 = 'whole';
-(window as unknown as { __route98?: unknown }).__route98 = () => behindRoute(now);
+(window as unknown as { __route9?: unknown }).__route9 = () => behindRoute(now);
 export default function App() { return <ToyPage toy={TOY} />; }

@@ -266,6 +266,8 @@ export interface StagePiece {
   stops?(): boolean;
   /** one fixed step (dt s) */
   step(dt: number, host: PieceHost): void;
+  /** (ENG-W5D) a tap of his, once it is sure to be one (no flick): true when the piece takes it, and he does not punch (pieces/twoHandsPiece.ts: he puts down what he holds) */
+  tap?(host: PieceHost): boolean;
   /** it has him on his back: his thumb does nothing for this step, and what he holds is his again after (pieces/copyHandPiece.ts) */
   readonly limp?: boolean;
   /** (ENG-W6LEAF) IT PAINTS WHAT STANDS BEHIND HIM OVER THE PICTURE: a wall, a hall, a house, a great tree, a storm sky; and in which of its layers. What he must see is then drawn after that layer,
