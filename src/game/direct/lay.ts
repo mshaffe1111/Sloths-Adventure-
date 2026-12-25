@@ -1028,6 +1028,8 @@ export interface DirectLayout {
   hourOut?: HourOut;
   /** the shrine says nothing as he steps in (engine.ts SHRINE_LINE): the level's own last line is the last word (6-8, the lead, 12-23) */
   shrineQuiet?: true;
+  /** THE WORLD'S DOOR LINE IS OFF HERE, and nothing else: he is still told to reach the shrine (engine.ts SHRINE_LINE; 8-2: the eyes in the tree are its end, and nothing talks over them; the lead, 12-25) */
+  quietDoor?: true;
   /** DOT IS FAR OFF, from here to here (world x; dotAway.ts): there she is as good as away: none of her general lines (a fall, a hurt, help), no line of the level's by her, and a find
    *  opens without her words. Outside it she is by him as ever. For a level where she is seen, but somewhere else (6-4: on a door 5,000 px away) */
   dotFar?: ReadonlyArray<import('../dotAway.ts').DotFar>;
@@ -2461,6 +2463,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     ...(L.lean ? { lean: true as const } : {}), // (ENG-LIGHT)
     ...(L.beats.some((b) => b.lessonsWait) ? { lessonsWait: L.beats.filter((b) => b.lessonsWait).map((b) => ({ x0: b.x0, x1: b.x1 })) } : {}), // (ENG-W6A)
     ...(L.shrineQuiet ? { shrineQuiet: true as const } : {}), // (ENG-W6A)
+    ...(L.quietDoor || great ? { quietDoor: true as const } : {}),
     ...(L.dotFar?.length ? { dotFar: L.dotFar } : {}),
     ...(lunch.length ? { lunch } : {}), ...(sitters.length ? { sitters } : {}), ...(naps.length ? { naps } : {}), // (ENG-W6BASKET)
     ...(theV.length ? { theV } : {}), // (ENG-W6A)
@@ -2468,7 +2471,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     ...(digs.length ? { softMud: digs } : {}), ...(dotRows.length ? { dotPlaces: dotRows } : {}), ...(jacks.length ? { jackfruit: jacks } : {}), ...(bells.length ? { bells } : {}), ...(prints.length ? { footprints: prints } : {}), // (ENG-W6MUD)
     ...(tides.length ? { tides } : {}), ...(wheels.length ? { wheels } : {}), ...(buckets.length ? { buckets } : {}), ...(tanks.length ? { tanks } : {}), ...(troughs.length ? { troughs: { rows: troughs, posts: troughs.flatMap((t) => troughPosts(t, platforms, L.height)) } } : {}), ...(boardOwn.length ? { boards: layBoards(boardOwn, platforms, L.height) } : {}), ...(hullOwn.length ? { hulls: hullsOf(hullOwn, platforms, [...tides.map((t) => ({ x0: t.x0, x1: t.x1, y: topMark(t) })), ...water.filter((w) => w.kind === 'clear').map((w) => ({ x0: w.x0, x1: w.x1, y: w.y }))]) } : {}), ...(lookAlong.length ? { lookAlong } : {}), ...(thorns.length ? { thorns } : {}), // [ENG-W6TIDE]
     ...(fists.length ? { fists } : {}), ...(wallWater.length ? { wallWater } : {}), ...(climbStones.length ? { climbStones } : {}), ...(noses.length ? { noses } : {}), // (ENG-W6LEAF)
-    ...(L.beats.some((b) => b.missFloors?.length) ? { missFloors: L.beats.flatMap((b) => b.missFloors ?? []) } : {}), ...(birds.length ? { birds } : {}), ...(great ? { greatBird: great, quietDoor: true as const } : {}), // (ENG-W6LEAF)
+    ...(L.beats.some((b) => b.missFloors?.length) ? { missFloors: L.beats.flatMap((b) => b.missFloors ?? []) } : {}), ...(birds.length ? { birds } : {}), ...(great ? { greatBird: great } : {}), // (ENG-W6LEAF)
     ...(L.beats.some((b) => b.hands) ? { hands: L.beats.find((b) => b.hands)!.hands } : {}), ...(roofs.length ? { roofLeaves: roofs } : {}), ...(inDark.length ? { inDark } : {}), // (ENG-W6LEAF)
     ...(L.stroke ? { stroke: L.stroke } : {}), // (ENG-W6STROKE)
     ...(neighbours ? { neighbours } : {}), // (ENG-W6HERD)

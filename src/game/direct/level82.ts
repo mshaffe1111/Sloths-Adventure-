@@ -60,5 +60,5 @@ export function level82Layout(s: Setting): DirectLayout {
     trunks: [[FIRST.dx + 6990, FIRST.dy + FOOT[1] - UP - 700, 220, UP + 3000]], mist: one.mist, deep: 640, opens: undefined,
   };
   const r = s === 'easy' ? eased(all) : all, end = r.hill!.wakes, width = end[0] + 1250;
-  return { width, height: 1330 + FIRST.dy + 500, spawn: { x: 180, floor: 1330 + FIRST.dy }, exit: { x: end[0] + 690, floor: end[1] }, gray: 'night', beats: [{ name: 'night blooms', x0: 0, x1: width, floors: [], dreams: r, petals: PETALS.map(([x, y]) => ({ x, floor: y + PETAL_UP, n: 1 })), finds: [BELL], flags: FLAGS }] };
+  return { width, height: 1330 + FIRST.dy + 500, spawn: { x: 180, floor: 1330 + FIRST.dy }, exit: { x: end[0] + 690, floor: end[1] }, gray: 'night', quietDoor: true, beats: [{ name: 'night blooms', x0: 0, x1: width, floors: [], dreams: r, petals: PETALS.map(([x, y]) => ({ x, floor: y + PETAL_UP, n: 1 })), finds: [BELL], flags: FLAGS }] };
 }

@@ -2,6 +2,13 @@
 **No person has played it.** W8-PITCH-2 played the gray level (5c6d893e3, YES) and the paint up to the mountain (a4fd3bd15: hops YES, paint not yet, for dark patches in the rock; they are gone).
 Toy: `python3 tools/testlink/build.py --toy w82`. The paint: `reference/art/w8-blooms/NOTE.md`. $0.
 
+## Mended after the page went out (2:42 PM ET, 12-25)
+
+- **Before the first flower** a slow thumb that fell beside the last boughs stood there for minutes: the only boughs over it were 170 px up. One is 42 px lower now (128 px, an easy double jump), and a test holds it for every floor there.
+- ART-W6's second mountain (1de4dbfde): kind lashes, uneven folds. The pale strip and the thin black line at the steps of the ground are gone (pack.py `noline`).
+- The world's line at the door is off here (`quietDoor`, a level may say it now, not only the great bird); a test with the switch on and off. Nobody comes past the door any more.
+- **Touch plays:** upright won (162 s, 1 fall); sideways, the same hand, won once (165 s, 3 falls) and once stood still in the tree from 72 s to the end of its 200 s. Whether that is my script's thumb or the game's is being looked into.
+
 ## His mountain painted, and the mango waits (2:28 PM ET, 12-25)
 
 - **The last dream is ART-W6's painting now** (9691e4733, joined): the places to stand are folds of his own fur, his lid is the last step, his own brown eye opens under it and its black takes the picture (`the-mountain-wakes-up.jpg`, `-side.jpg`). Drawing: 2.9 screens a frame upright, 2.2 sideways, 0 gradients (limits 7.5 and 2).

@@ -330,6 +330,7 @@ const level = (setting: 'normal' | 'easy' = 'normal') => {
   const sim = chairToy(DREAM_TOY, (s) => level82Layout(s), setting), h = (sim.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((q) => q.kind === 'dream') as unknown as DreamPiece;
   return { sim, h, exit: () => (sim.stage as { exitTotemX: number }).exitTotemX, run: (secs: number, pad: Pad = {}) => { for (let i = 0; i < secs * 30; i++) sim.frame(pad); } };
 };
+const asleepAt = (x: number, y: number) => { const t = level(); t.h.hangs = null; t.h.doors = 9; Object.assign(t.h as unknown as { met: boolean }, { met: true }); Object.assign(t.h.tapir!, { x: x - 150, y }); (t.h as unknown as { set(host: unknown, w: string): void }).set(t.sim.e, 'dream'); t.sim.stand(x, y); return t; };
 test('8-2 whole, by a hand that knows it: two minutes, a little more or less; up the tree it follows him, and lies under him wherever he wakes', () => {
   for (const [fork, past] of [['waits', 'high'], ['find', 'low']] as const) {
     const q = dreamWalk({ late: 0.15, off: 10, fork, past, seed: 77 }, 'normal', 260, 'level');
@@ -351,6 +352,20 @@ test('the very end: it lies before the door, a rock till he comes; it looks at h
   let last = 0, opened = 0; for (let i = 0; i < 240 && !opened; i++) { t.sim.frame({ right: true }); const x = t.h.tapir!.x; assert.ok(x >= last - 0.01); last = x; if (t.exit() < 1e5) { opened = t.sim.p.x; assert.ok(t.h.room >= TAPIR.looks + TAPIR.eyes, 'the eyes have not looked and shut yet'); } }
   assert.ok(opened > 0 && opened < t.exit() - 30, `the door opened with him at ${opened}, it stands at ${t.exit()}`);
   t.run(3); assert.ok(Math.abs(t.h.tapir!.x - D.to) < 1); assert.equal(t.h.log.filter((o) => o.what === 'tapir opens one eye').length, 1);
+});
+test('the door says nothing: nobody talks over the eyes in the tree (quietDoor, not the bird\'s alone); with the switch off the world says its line; and nobody comes past the door', () => {
+  const said = (quiet: boolean) => {
+    const t = level(), D = t.h.row.doze!, W = t.h as unknown as { set(host: unknown, w: string): void; woke: boolean }, e = t.sim.e as unknown as { addFloatingText: (...a: unknown[]) => void; currentStage: { quietDoor?: true; shrineQuiet?: true } }, heard: string[] = [], was = e.addFloatingText.bind(e);
+    assert.equal(e.currentStage.quietDoor, true); assert.equal(e.currentStage.shrineQuiet, undefined, 'he is still told to reach the shrine'); if (!quiet) delete e.currentStage.quietDoor;
+    e.addFloatingText = (...a) => { heard.push(String(a[0])); was(...a); };
+    t.h.hangs = null; W.woke = true; Object.assign(t.h.tapir!, { x: D.x, y: D.y }); W.set(t.sim.e, 'awake'); t.sim.stand(D.to + 60, D.y); t.run(0.1); assert.ok(t.sim.p.x <= t.h.row.doze!.to - 200, `past the door: ${t.sim.p.x}`);
+    t.sim.stand(D.x - 300, D.y); t.run(8, { right: true }); return heard;
+  };
+  assert.deepEqual(said(true), []); assert.equal(said(false).length, 1);
+});
+test('the mango before the trunk: the tapir smells it only once HE is on the bough beside it, so he sees that he led it there', () => {
+  const t = asleepAt(9640, 1722); t.run(6); assert.ok(!t.h.log.some((o) => o.what === 'tapir smells'), 'it went for the fruit by itself');
+  t.sim.stand(9950, 1606); t.run(2); assert.ok(t.h.log.some((o) => o.what === 'tapir smells' && o.at === 6), 'he is beside the fruit, and it does not smell it');
 });
 test('set off as it rolls, he always has ground under him: at every place it can lie, from either end of its back', () => {
   const L = level82Layout('normal').beats[0].dreams!; let n = 0;
