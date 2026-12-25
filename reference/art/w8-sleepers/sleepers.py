@@ -2,6 +2,7 @@
   the little ones   2-3's duckling, otter and capybara (walking; paddling, turned nose up on the steps; sitting in the reeds of 2-8) and 3-9's pangolin pup: their eyes and mouths
                     painted shut, one of a kind with a cap, the other with a small blanket, the pup alone in the striped cap, each with a thin rim of moonlight
   Dot               perched, one eyelid
+  Pokey             as the hammock: body, arm, four heads, cut from three of his own sheets
   the tree          the World 8 kit's bough (its bark and its leaves apart), the trunk and its two rims, the shelf fungus in three shapes, the hole of the hollow tree with its lip, the nest
   python3 reference/art/w8-sleepers/sleepers.py [--sheet <picture to look at>]      (from the repo's root; needs numpy and Pillow)"""
 import json, math, sys
@@ -173,6 +174,27 @@ for n in range(22): # (in rows, from the back to the front: each row hides the f
     r, k = divmod(n, 6); q = clump[(n * 2 + r) % 3]; z = 1.75 + .25 * ((n * 7) % 3) / 2; q = q.resize((round(q.width * z), round(q.height * z)), Image.LANCZOS).rotate(((n * 53) % 31) - 15, resample=Image.BICUBIC, expand=True)
     x = 34 + r * 6 + k * (52 - r * 1) + (r % 2) * 22 - q.width // 2; y = 88 + r * 58 + (abs(k - 2.5) ** 2 * (7 if r == 0 else 1.5)) - q.height + 8; bush.alpha_composite(q, (max(0, min(360 - q.width, round(x + 10))), max(0, min(300 - q.height, round(y)))))
 put('bush', bush, .36, 180, 292)
+
+# --- POKEY AS THE HAMMOCK, all of it his own paint: his body as he hangs between two vines (hero-climb2), laid on its back: feet to the left, belly up, bag down; one arm as he hangs on a rope (hero-rope);
+# his heads from the story's faces, looking left along himself. The game lays the body along his belly's line in slices (sleepArt.ts)
+def only(im, pts):
+    """what lies inside the line `pts` (soft by a pixel)"""
+    m = Image.new('L', (im.width * K, im.height * K), 0); ImageDraw.Draw(m).polygon([(x * K, y * K) for x, y in pts], fill=255); im = im.copy(); im.putalpha(ImageChops.multiply(im.getchannel('A'), m.resize(im.size, Image.LANCZOS))); return im
+def brown(im):
+    """its black strokes in the brown of his other pictures"""
+    import numpy as np
+    a = np.asarray(im).astype(float).copy(); v = a[..., :3].max(-1); t = np.clip((95 - v) / 70, 0, 1)[..., None]; a[..., :3] = a[..., :3] * (1 - t) + np.array([92, 50, 30]) * t; return Image.fromarray(a.astype('uint8'), 'RGBA')
+hang = brown(Image.open('src/assets/hero/hero-climb2.webp').convert('RGBA').crop((1310, 0, 1637, 385)))
+body = only(hang, [(96, 205), (112, 196), (113, 178), (126, 158), (146, 143), (204, 138), (212, 168), (218, 205), (220, 250), (212, 300), (204, 340), (206, 384), (100, 384), (96, 300)]).transpose(Image.TRANSVERSE); put('ham', body, .32, 0, 0)
+rope = Image.open('src/assets/hero/hero-rope.webp').convert('RGBA').crop((0, 0, 89, 224)); arm = only(rope, [(63, 0), (89, 0), (89, 62), (82, 82), (74, 98), (67, 92), (70, 72), (72, 60), (72, 52), (68, 44), (66, 30), (64, 18)]).transpose(Image.TRANSVERSE); put('hama', arm, .46, 0, 0)
+story = Image.open('src/assets/hero/hero-story.webp').convert('RGBA')
+for n, (x, y) in {'look': (578, 634), 'oh': (770, 634), 'gasp': (384, 834), 'smile': (192, 834)}.items():
+    head = only(story.crop((x, y, x + 188, y + 188)), [(0, 0), (188, 0), (188, 100), (163, 108), (157, 128), (147, 142), (132, 152), (110, 158), (88, 158), (68, 153), (50, 144), (37, 131), (28, 115), (20, 100), (0, 90)])
+    d = ImageDraw.Draw(head); d.line([(33, 123), (41, 135), (51, 143), (68, 152), (88, 157), (110, 157), (131, 151), (146, 141), (155, 128)], fill=(108, 60, 36, 255), width=3, joint='curve'); put(f'ham{n}', head.transpose(Image.FLIP_LEFT_RIGHT), .29, 188 - 94, 90)
+# (curled up asleep, for the rim of their bed and to roll with one in his arms; and the great yawn before it, out of his own standing clip)
+curl = story.crop((822, 1218, 968, 1353)); put('curl', curl, .434, 73, 131)
+clip = Image.open('src/assets/hero/clips/idle-yawn.webp').convert('RGBA')
+for n, f in enumerate((19, 23, 27, 34, 44)): put(f'yawn{n}', clip.crop((f % 8 * 214, f // 8 * 210, f % 8 * 214 + 214, f // 8 * 210 + 210)), 89 / 200, 107, 205)
 
 # --- packed in rows, each part no sharper than it is drawn
 W, x, y, row, AT, place = 1536, 0, 0, 0, {}, []

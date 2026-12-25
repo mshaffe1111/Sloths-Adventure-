@@ -111,3 +111,23 @@ export function drawFace(c: G, i: number, x: number, y: number, dir: number) {
 }
 /** Dot on her feet, asleep, foot at (x, y) (in the picture she looks to the left) */
 export function drawDotAsleep(c: G, x: number, y: number, dir: number) { c.save(); c.translate(x, y); if (dir > 0) c.scale(-1, 1); put(c, 'dot', 0, 0); c.restore(); }
+
+export type HamFace = 'look' | 'oh' | 'gasp' | 'smile';
+/** POKEY AS THE HAMMOCK, belly up over a gap from `x0` to `x1` whose edges are at `y`: his body in slices along his belly's own line, so that it bends and gives as he does. One foot over the edge, one
+ *  under it, a paw over the other edge. `u` 0..1: how far he is stretched; `full` 0..1: his cheeks; `tilt`: his head */
+export function drawHammock(c: G, x0: number, x1: number, y: number, line: (x: number) => number, u: number, face: HamFace, full = 0, tilt = 0) {
+  const mid = (x0 + x1) / 2, at = (x: number) => mid + (x - mid) * (0.35 + 0.65 * u), a = at(x0 - 8), b = at(x1 - 31), B = PARTS.ham, N = 26, w = (b - a) / N, hx = at(x1 - 27), hy = line(hx) + 19, px = at(x1 + 9);
+  const arm = (dy: number, k: number) => { const P = PARTS.hama, sx = hx - 4, sy = hy + 2 + dy, ex = px, ey = y + 2 + dy * 0.4; c.save(); c.translate(sx, sy); c.rotate(Math.atan2(ey - sy, ex - sx)); c.drawImage(im!, P[0], P[1], P[2], P[3], 0, -P[7] * k * 0.55, Math.hypot(ex - sx, ey - sy), P[7] * k); c.restore(); };
+  arm(8, 1.05);
+  // (each slice leans as the line does there, so that its edge meets the next one's: no steps along his back)
+  const top = (x: number) => line(Math.max(x0, x)) - 1 - 11 * Math.max(0, 1 - (x - a) / 24) ** 1.5;
+  for (let i = 0; i < N; i++) { const x = a + i * w, y0 = top(x), lean = (top(x + w) - y0) / w; c.save(); c.transform(1, lean, 0, 1, x, y0); c.drawImage(im!, B[0] + (B[2] * i) / N, B[1], B[2] / N, B[3], 0, 0, w + (i < N - 1 ? 0.6 : 0), B[7] * 0.94); c.restore(); }
+  arm(0, 1.15);
+  c.save(); c.translate(hx, hy); c.rotate(0.14 + tilt); put(c, `ham${face}`, 0, 0);
+  if (full > 0) { c.globalAlpha = 0.75; c.fillStyle = '#e58f7c'; for (const [x, r] of [[-13, 4.2], [7, 4.8]]) { c.beginPath(); c.ellipse(x, 7, r * (0.7 + 0.5 * full), r * (0.6 + 0.4 * full), 0, 0, 7); c.fill(); } }
+  c.restore();
+}
+/** curled up asleep, looking `dir`, his underside at (x, y); `k`: how high (he breathes) */
+export function drawCurled(c: G, x: number, y: number, dir: 1 | -1, k = 1) { c.save(); c.translate(x, y); c.scale(dir, k); put(c, 'curl', 0, 0); c.restore(); }
+/** his great yawn, `n` 0..4, his feet at (x, y) */
+export const drawYawn = (c: G, x: number, y: number, n: number) => put(c, `yawn${n}`, x, y);

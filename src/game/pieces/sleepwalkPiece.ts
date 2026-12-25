@@ -4,7 +4,7 @@ import { sound } from '../audio.ts';
 import { PHYS } from '../physics.ts';
 import { GroundWalk, SMALL } from '../sleepGround.ts';
 import { belly, BRIDGE, Sleepwalk, WALK, type Gap, type Walker } from '../sleepwalk.ts';
-import { bedOf, drawDotAsleep, drawFace, drawNest, drawNestFront, drawTall, drawPond, drawSleeper, drawThing, drawTree, drawTrunk, loadSleepers, stepsOf, type Pose } from '../sleepArt.ts';
+import { bedOf, drawDotAsleep, drawFace, drawHammock, drawCurled, drawYawn, drawNest, drawNestFront, drawTall, drawPond, drawSleeper, drawThing, drawTree, drawTrunk, loadSleepers, stepsOf, type Pose } from '../sleepArt.ts';
 import { drawDotFrame, flyFrame, warmDot } from '../dotSprite.ts';
 import { drawSpeech } from '../speechArt.ts';
 import { stayAwake } from '../heroClips.ts';
@@ -24,8 +24,8 @@ const dot = (c: G, x: number, y: number, r: number, f: string, ry = r) => { c.fi
 export class SleepwalkPiece implements StagePiece {
   readonly kind = 'sleepwalk'; readonly layers: readonly PieceLayer[]; /** to and fro is how it is played, and Dot says here what helps: never a second Dot with "Try over here." */ readonly helps = true as const;
   run: Sleepwalk; /** the way his thumb already pushed when he came into the gap (0: let go since); how fast he flies to the gap he is off to (px/s) */ private came = 0; private fly = 0; /** the way his thumb pushed when he flew off */ private flew = 0; /** he let go by a lean alone, with a gap a floor up on that side: a flick that comes later still takes him there (which gap he left, the way, since when, how many jumps he had left) */ private late?: { from: number; dir: number; t: number; left: number }; /** since when his thumb leans to one side, while he hangs (-1: it does not) */ private leans = -1; /** he stood on a floor the step before */ private stood = false; /** s into the lullaby, from when the last of them is in bed (-1: not yet) */ private sung = -1; /** how many stand against him, one behind the other */ private bumps = 0; /** which ways off a bridge he has gone once: till then the way he needs is shown */ private readonly done = { up: false, side: false, down: false, wall: false }; /** lights on their way from him to where he is needed: each flies straight there, wherever he goes meanwhile */ private lights: Array<{ x: number; y: number; tx: number; ty: number; t: number; secs: number }> = []; private spark = 0; /** notes yet to come */ private after: Array<{ t: number; semi: number }> = []; /** s till they mumble again */ private mumble = 0;
-  constructor(readonly root: Sleepwalk['row'], easy: boolean) { this.run = this.fresh(easy); this.layers = root.painted ? ['under', 'world', 'front', 'glow'] : ['world', 'front']; if (root.painted) { loadSleepers(); warmDot(); this.evenLight = true; } }
-  /** where he is: Dot looks at him */ private himX = 0; private view: PieceHost['view'] | null = null; /** the night's dark edge would take the light off them where they climb, high up on an upright phone (StagePiece.evenLight) */ readonly evenLight?: true;
+  constructor(readonly root: Sleepwalk['row'], easy: boolean) { this.run = this.fresh(easy); this.layers = root.painted ? ['under', 'world', 'front', 'glow'] : ['world', 'front']; if (root.painted) { loadSleepers(); warmDot(); this.noStrands = this.evenLight = true; } }
+  /** where he is: Dot looks at him */ private himX = 0; private view: PieceHost['view'] | null = null; /** the night's dark edge would take the light off them where they climb, high up on an upright phone (StagePiece.evenLight) */ readonly evenLight?: true; /** his creeper is what hangs here, nothing else (the lead's law, 12-25: a strand that sways beside a climb reads as one) */ readonly noStrands?: true;
   /** its own paint, once the picture is in (sleepArt.ts); until then, and in the gray toy, the gray */
   private get painted(): boolean { return !!this.root.painted && loadSleepers(); }
   /** (with a tree he begins up in it: it is empty, and he comes down past every floor) */
@@ -158,6 +158,7 @@ export class SleepwalkPiece implements StagePiece {
     const g = this.run.row.gaps[h.gap], on = this.run.over(), u = Math.min(1, h.t / BRIDGE.take);
     /** his belly's line, and a foot's dent in it under each who stands on him */
     const y = (x: number) => belly(g, h.s, x) + this.breath * 4 * Math.max(0, ((x - g.x0) * (g.x1 - x)) / (g.x1 - g.x0) ** 2) + on.reduce((s, w) => s + BRIDGE.dent * Math.max(0, 1 - Math.abs(w.x - x) / 16), 0) + (this.run.piles.some((q) => q.nose) ? Math.sin(this.run.t * 46) * 1.6 : 0);
+    if (this.painted) { const nose = this.run.piles.some((q) => q.nose), last = on[on.length - 1]; drawHammock(c, g.x0, g.x1, g.y, y, u, nose ? 'gasp' : this.asleep ? 'smile' : on.length >= 3 || !on.length ? 'look' : 'oh', on.length >= 3 ? 1 : 0, last ? 0.12 * Math.max(-1, Math.min(1, (g.x1 - last.x) / 116)) : 0); return true; }
     const mid = (g.x0 + g.x1) / 2, a = mid + (g.x0 + 22 - mid) * u, b = mid + (g.x1 - 22 - mid) * u;
     c.save(); c.lineCap = 'round'; c.lineJoin = 'round';
     // his arms and legs, to the two edges
@@ -176,11 +177,14 @@ export class SleepwalkPiece implements StagePiece {
   /** in gray: he hangs over the rim of their bed, one arm among them; a great yawn, and he sleeps too */
   private rim(c: G, t: number) {
     const L = this.lies!, N = this.run.row.nest, u = Math.min(1, L.t / 0.6), s = L.side, x = L.x + (N.x + s * 58 - L.x) * u, y = (L.y + (N.y - L.y) * u) - Math.sin(Math.PI * u) * 46, yawn = Math.max(0, Math.min(1, Math.min(L.t - 0.8, 2.1 - L.t) * 3)), b = L.t > 2.1 ? Math.sin(t * 2.2) * 1.5 : 0;
+    if (this.painted) { c.save(); if (L.t < 2.1) drawYawn(c, x, y, L.t < 0.8 ? 0 : Math.min(4, Math.floor((L.t - 0.8) / 0.26))); else drawCurled(c, x - s * 17 * Math.min(1, (L.t - 2.1) * 5), y + 1, -s as 1 | -1, 1 + Math.sin(t * 2.2) * 0.02 - 0.12 * Math.max(0, 1 - (L.t - 2.1) * 5)); this.snore(c, L.t, t, x - s * 14 + s * 20, y - 62); c.restore(); return; }
     c.save(); c.lineCap = 'round'; c.strokeStyle = DARK; c.lineWidth = 11; c.beginPath(); c.moveTo(x + s * 8, y - 18); c.quadraticCurveTo(x + s * 22, y - 8, x + s * 14, y - 3); c.stroke(); dot(c, x + s * 2, y - 30 + b, 23, FUR, 25); dot(c, x - s * 5, y - 27 + b, 13, PALE, 16);
     c.beginPath(); c.moveTo(x - s * 6, y - 44 + b); c.quadraticCurveTo(x - s * 24, y - 50, x - s * 30, y - 30); c.stroke(); const hx = x - s * 14, hy = y - 60 + b - yawn * 5; dot(c, hx, hy, 19, FUR); dot(c, hx - s, hy + 1, 15, PALE, 13); for (const k of [-7, 7]) { dot(c, hx + k, hy - 1, 6, DARK, 7); c.strokeStyle = INK; c.lineWidth = 2; c.beginPath(); c.arc(hx + k, hy - 2, 3.4, 0.2, Math.PI - 0.2); c.stroke(); }
     dot(c, hx, hy + 6, 2.4, INK, 1.8); if (yawn > 0) dot(c, hx - s, hy + 11, 4 + 2 * yawn, '#7b3b34', 1.5 + 6 * yawn);
-    if (L.t > 2.1) { const z = (t * 0.7) % 1; c.fillStyle = this.root.painted ? MOON : INK; c.globalAlpha = 1 - z; c.font = `bold ${Math.round(15 + z * 9)}px ${FONT_READ}`; c.textAlign = 'center'; c.fillText('z', hx + s * 20 + z * 8, hy - 18 - z * 20); } c.restore();
+    this.snore(c, L.t, t, hx + s * 20, hy - 18); c.restore();
   }
+  /** his own z, once he sleeps on the rim */
+  private snore(c: G, since: number, t: number, x: number, y: number) { if (since <= 2.1) return; const z = (t * 0.7) % 1; c.fillStyle = this.root.painted ? MOON : INK; c.globalAlpha = 1 - z; c.font = `bold ${Math.round(15 + z * 9)}px ${FONT_READ}`; c.textAlign = 'center'; c.fillText('z', x + z * 8, y - z * 20); c.globalAlpha = 1; }
   draw(c: G, layer: PieceLayer, host: PieceHost) {
     const r = this.run, ground = this.land_, own = this.painted; this.himX = host.player.x; this.view = host.view;
     // (behind the ground: the trunk, and the pond)
@@ -281,6 +285,7 @@ export class SleepwalkPiece implements StagePiece {
   /** he rolls over homeward with the one that slept on him, in gray: a ball, it in his arms */
   private roll(c: G, p: PieceHost['player'], r: GroundWalk) {
     const u = Math.min(1, r.rolling / 0.75), i = r.walkers.indexOf(r.rolls!); c.save(); c.translate(p.x, p.y - 30); c.rotate(-Math.PI * 2 * (1 - (1 - u) ** 1.6)); c.lineCap = 'round';
+    if (this.painted) { drawCurled(c, 0, 29, -1); this.head(c, -20, 13, i, -1); c.restore(); return; }
     c.strokeStyle = DARK; c.lineWidth = 11; for (const y of [18, 27]) { c.beginPath(); c.moveTo(4, y); c.lineTo(-17, y - 7); c.stroke(); } dot(c, 3, 2, 26, FUR, 29); dot(c, -7, 5, 17, PALE, 20);
     dot(c, -6, -27, 18, FUR); dot(c, -9, -26, 13.5, PALE, 12); for (const k of [-15, -3]) { dot(c, k, -28, 5.5, DARK, 6.5); c.strokeStyle = INK; c.lineWidth = 2; c.beginPath(); c.moveTo(k - 3, -28); c.lineTo(k + 3, -28); c.stroke(); } dot(c, -10, -21, 2.8, INK, 2.2);
     dot(c, -13, 10, 11, TINT[i % TINT.length], 12); this.head(c, -15, -2, i, -1); c.strokeStyle = DARK; c.lineWidth = 10; c.beginPath(); c.moveTo(8, -6); c.quadraticCurveTo(-8, 4, -23, 6); c.stroke(); c.restore();

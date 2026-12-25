@@ -320,6 +320,8 @@ export interface StagePiece {
   readonly helps?: true;
   /** (ENG-W6HERD) no dark edge round the picture on its stage: who matters is high up or far out in it, and must not lose light there (scenery.ts drawVignette) */
   readonly evenLight?: true;
+  /** (ENG-W6HERD) no leaf strands swaying before the picture's top edge on its stage: they hang there as a climb does (life.ts renderSwayLeaves) */
+  readonly noStrands?: true;
   /** on a stage that ends by itself (GeneratedStage.endsSelf): it ends now, where he stands. The engine then does all that a touched door does */
   ends?(): boolean;
   /** the level's own ending is playing: the HUD steps aside (hearts, sign, all of it) till it is over */

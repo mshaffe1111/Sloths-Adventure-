@@ -2,16 +2,18 @@
 **The seven are the little ones he once brought home, and now they walk over him in their sleep:** two ducklings, two otters, two capybaras (2-3), and the pangolin pup (3-9), the smallest. Dot is the eighth. (The lead, 10:04 PM; it replaces the baby sloths.)
 
 ## In the toy, in paint ($0, nothing generated)
-**All of 8-7 plays in its own paint, behind the builder's switch:** `npx vite --port 4712`, then in the address `?fixture=sleepwalk&paint`, and `&way=level` for the whole round. Or as a page of its own, as it goes on a phone: `python3 tools/testlink/build.py --toy w87p` (four ways to choose; built only, put nowhere). It is in no menu, and Matt's page (`--toy w87`) stays gray and does not load the picture. **The only gray thing left is Pokey as the hammock** (also bending over them, rolling, and over the rim of the nest).
-- **One picture,** `src/assets/w8/sleepers.webp` (335 KB, catalog row `w8#sleepers`), put together by `reference/art/w8-sleepers/sleepers.py`; painted by `src/game/sleepArt.ts`. The engine paints the night, the banks and the creeper itself, as on every World 8 level.
+**All of 8-7 plays in its own paint, behind the builder's switch:** `npx vite --port 4712`, then in the address `?fixture=sleepwalk&paint`, and `&way=level` for the whole round. Or as a page of its own, as it goes on a phone: `python3 tools/testlink/build.py --toy w87p` (four ways to choose; built only, put nowhere). It is in no menu, and Matt's page (`--toy w87`) stays gray and does not load the picture. **Nothing gray is left in it** (Fri 12-25).
+- **One picture,** `src/assets/w8/sleepers.webp` (426 KB, catalog row `w8#sleepers`), put together by `reference/art/w8-sleepers/sleepers.py`; painted by `src/game/sleepArt.ts`. The engine paints the night, the banks and the creeper itself, as on every World 8 level.
 - **The paint moves no floor:** `sleepPaint.test.ts` holds it for all eight parts of the toy. (One bank more, behind the last tree, where nobody comes.)
-- Look: `reference/art/w8-sleepers/phone-upright.jpg` (at a phone's own size), `still-upright.jpg`, `still-sideways.jpg`, `in-the-nest.jpg`, `the-seven.jpg` (the whole picture).
+- Look: `reference/art/w8-sleepers/phone-upright.jpg` (at a phone's own size), `still-upright.jpg`, `still-sideways.jpg`, `hammock.jpg`, `roll-yawn-sleep.jpg`, `the-seven.jpg` (the whole picture).
 
 | | From | How |
 |---|---|---|
 | Walking asleep | 2-3's walking frames, 3-9's pup | eyes one soft arc, the duckling's beak shut; one of a kind has a cap, the other a blanket; the striped cap is the pup's alone; a thin rim of moonlight round each, or the brown ones go under in the dark trunk |
 | Climbing | 2-3's *paddling* frames, the pup's standing one | turned nose up, their arms ahead |
 | Sitting asleep | the little ones who sit in the reeds in 2-8 | brows and frown painted out |
+| **Pokey, the hammock** | his body as he hangs between two vines (`hero-climb2`), an arm as he hangs on a rope (`hero-rope`), his heads from the story's faces | laid on his back, in 26 slices along his belly's own line, so he bends and gives as before; black strokes turned brown; one foot over the edge, one under it. His face: he looks; one or two on him, "oh"; three or more, he holds his breath, cheeks red; two bunches nose to nose, he gasps; one asleep on him, he smiles |
+| He rolls over, yawns, sleeps | the story's curled-up picture; five frames of his own standing yawn | with the little one's face in his arms; then up against the nest |
 | Dot | her perched picture asleep, her flying frames awake | an eyelid |
 | Boughs | the World 8 kit | each length one whole bough: its own two ends, its leaves somewhere else each time |
 | Trunk | the World 8 trunk | up out of the picture; the moon lies on its middle, dark at both sides and under the ground, so each of them stands on something lighter than itself; its rims lit where they are walls, in the shade where he can go in and out |
@@ -28,7 +30,11 @@
 
 **Measured (Thu 12-24, both ways up):** drawcheck passes for the tree and for the whole level: at most 197 of 400 pictures a frame and 4.5 of 7.5 screens. No dark edge is laid over this level (`evenLight`), and there is no trail in the HUD (`noTrail`). Frame time beside 4-3: `reference/qa-reports/ENG-W87TOY/speed/SPEED.md`. Never measured on a phone.
 
+**No leaf strands** sway at the top of the picture on this level (`noStrands`; the lead's law, 12-25: beside a climb they read as one).
+
 ## What to buy, picture by picture
+**Nothing (Fri 12-25): the hammock came out of his own paint, for $0. The list below is what it would have cost; kept only if Matt wants it drawn fresh.**
+
 Price: my sum from `HF-SPEND.md` (12-1: about 85 s a take, about $0.046 a minute, so about 6.5 cents a take, and 18 cents to start a machine). Four takes a picture, six for the first. From Matt's own Gemini sheets the same list costs no Hugging Face money.
 
 | | Picture | From | Pictures | Price |
