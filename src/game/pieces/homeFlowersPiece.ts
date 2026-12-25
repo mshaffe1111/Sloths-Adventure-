@@ -7,6 +7,7 @@ import { sound } from '../audio.ts';
 import { drawDotFrame, flyFrame, warmDot } from '../dotSprite.ts';
 import { FLICKER_CLIPS } from '../flickerClips.ts';
 import { FreshThumb } from '../freshThumb.ts';
+import { drawBranchArt } from '../protoArt.ts';
 import { BIG, DarkSheet, glints, hole, HOME_ART, lip, post, soft, stalk, trunk, warmGround } from '../homeFlowersArt.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
 import { aheadOf, backTo, bedOf, bends, coldBy, bowOf, dirOf, flight, type Flower, headOf, HOME, leanOf, type HomeEvent, type HomeRow, type HomeRun, liftAt, lose, newHome, nextLight, roadBack, type Place, stepHome, touches } from '../homeFlowers.ts';
@@ -115,7 +116,7 @@ export class HomeFlowersPiece implements StagePiece {
     this.flash = Math.max(0, this.flash - dt * 2.5);
     if (this.down && (this.down.t += dt) > 2.4) this.down = null;
     // (a fall costs a try and no more: back beside the last light)
-    if (s.phase !== 'done' && p.y > Math.max(...r.flowers.map((q) => q.floor), r.door.floor, r.bed.floor) + 300) { this.note('fell', s.last, p.x); lose(r, s, false, (e, i) => { this.note(e, i, p.x); if (e === 'heals') this.comes(i); }); s.shutT = NaN; this.putBack(host); return; }
+    if (s.phase !== 'done' && p.y > Math.max(...r.flowers.map((q) => q.floor), r.door.floor, r.bed.floor) + 300) { this.note('fell', s.last, p.x); lose(r, s); s.shutT = NaN; this.putBack(host); return; }
     // (ON THE BEAT ANY FRESH TOUCH IS A FLICK, from the moment it comes down: a child with one thumb lifts and presses. A thumb that stays down is none)
     const on = !!host.glass?.().on, flick = this.flick || (on && !this.wasOn); this.flick = false; this.wasOn = on;
     // (put back with the old thumb still down he stands, and nothing runs while he does: no light nods off, no dark comes)
@@ -131,7 +132,7 @@ export class HomeFlowersPiece implements StagePiece {
       if (e === 'gives') { chord(7, 12, 16); this.flash = 1; this.ring0 = { x: r.flowers[i].x, y: headOf(r.flowers[i]).floor, t: 0 }; }
       if (e === 'deep') sound.playWhoosh();
       if (e === 'down' && r.quiet && s.to.x === r.quiet.x) p.vx = 0;
-      if (e === 'heals') this.comes(i);
+      if (e === 'back') this.fliers.push({ x: r.turns ? this.fly.x : r.bed.x + dirOf(r) * (20 + 60 * (this.fliers.length % 2)), y: r.turns ? this.fly.y : r.bed.floor - this.high(r) + 30 * (this.fliers.length % 3), t: -0.3 - 0.35 * this.fliers.length, way: -dirOf(r) });
       if (e === 'shut') this.putBack(host);
     }, flick);
     // THE PICTURE LEADS HIM: while the flowers have him it goes on until the next head is in it (PieceHost.frame), and that head opens as he lands
@@ -145,7 +146,7 @@ export class HomeFlowersPiece implements StagePiece {
     }
     // (each light that goes up to bed has its note)
     if (r.foot && s.phase === 'bed') { const n = (t: number) => Math.floor((t / bedOf(r)) * 7.5); if (n(s.bedT) !== n(s.bedT - dt) && n(s.bedT) < 6) sound.playRoadStep(TUNE[5 - n(s.bedT)]); }
-    this.glows(dt); this.grounds(dt, p.x); this.walks(dt, host); this.flies(dt, p); this.looksAhead(dt, host); this.sees(dt, p);
+    this.glows(dt); this.grounds(dt, p.x); this.walks(dt, host); this.flies(dt, p); this.looksAhead(dt, host); this.sees(dt, p); this.flown(dt);
     // (THE GREAT FLOWER HE WAKES ON looks as if it threw him, and so it does: a hop off it is a high soft one, towards home)
     const great = r.dark && s.phase === 'before' ? r.bed : s.phase === 'home' && !s.deep && s.lift < 0 ? r.quiet : undefined;
     if (great) { if (p.grounded) this.sprung = false; else if (!this.sprung && p.vy < -200 && Math.abs(p.x - great.x) < 90) { this.sprung = true; host.toss?.(GREAT.up, -dirOf(r) * GREAT.along); sound.playBounce(); chord(7, 12); } }
@@ -164,6 +165,10 @@ export class HomeFlowersPiece implements StagePiece {
       else { if (this.after < BREATH && this.after + dt >= BREATH) { host.travel?.({ path: roadBack(r), go: r.quiet ? LOOK.home : 4.2, hold: 0.3, back: 0.8, runs: true }); } this.after += dt; }
     }
   }
+  /** lights that fly home before him, to the flowers he drank from: out of the tree (at the dead end, out of Flicker's own glow), up, and away over the wood */
+  private readonly fliers: Array<{ x: number; y: number; t: number; way: number }> = [];
+  private flown(dt: number) { for (const q of this.fliers) { const was = q.t; q.t += dt; if (was < 0 && q.t >= 0) sound.playRoadStep(TUNE[4 + (Math.round(Math.abs(was) * 10) % 5)]); } if (this.fliers.length && this.fliers.every((q) => q.t > 2.4)) this.fliers.length = 0; }
+  private drawFliers(ctx: G) { for (const q of this.fliers) if (q.t > 0 && q.t < 2.4) { const u = q.t / 2.4, e = u * u; this.dot(ctx, q.x + q.way * (60 * u + 900 * e), q.y - 90 * Math.sin(u * 2.4) + Math.sin(q.t * 7) * 9, 5, Math.min(1, u * 8, (1 - u) * 5)); } }
   /** a light comes down out of its bed to flower i */
   private comes(i: number, from?: { x: number; y: number }) { const f = this.row.flowers[i]; this.down = { x: f.x, y: headOf(f).floor, t: 0, from }; }
   /** what the picture leads him to: the head after the one he sits on; and from a third of his way through the air on, the one after that he flies to */
@@ -306,6 +311,11 @@ export class HomeFlowersPiece implements StagePiece {
       if (!r.dark && !r.turns && sees(cx, 480)) HOME_ART.put(ctx, 'crown', cx, r.bed.floor - this.high(r));
       if (!k && sees(r.door.x, 120)) this.gate(ctx, r.door);
     });
+    // (the road's boughs: a plank with a second, darker one under it, as thick as his feet and hands find them)
+    for (const q of host.platforms) if (q.art === 'kit' && q.height === 60 && q.x < v.x + v.w + 40 && q.x + q.width > v.x - 40 && q.y < v.y + v.h + 40 && q.y > v.y - 90) {
+      const own = { ...q, art: undefined, style: 'branch' as const };
+      ctx.globalAlpha = 0.6; drawBranchArt(ctx, { ...own, x: q.x + 9, width: q.width - 18, y: q.y + 17, height: 30 }, 'whole', 0); ctx.globalAlpha = 1; drawBranchArt(ctx, { ...own, height: 18 }, 'whole', 0);
+    }
     for (const q of this.stage.vines) if (sees(q.x, 70)) post(ctx, q.x, q.topY, q.bottomY ?? q.topY, v);
   }
   /** how high over its floor the lights go to bed: up in the crown, sideways too, in the picture */
@@ -396,7 +406,7 @@ export class HomeFlowersPiece implements StagePiece {
   private toBed(ctx: G, r: HomeRow, s: HomeRun, t: number) {
     const { x, floor } = r.bed, cx = x + dirOf(r) * 80, high = this.high(r);
     const up = s.phase === 'home' || s.phase === 'done' ? 1 : s.phase === 'bed' ? s.bedT / bedOf(r) : 0;
-    if (up > 0) for (let k = 0; k < HOME.lights - 1 - s.given.length - s.healed.length - (s.firstTo >= 0 ? 1 : 0); k++) {
+    if (up > 0) for (let k = 0; k < HOME.lights - 1 - s.given.length - (s.firstTo >= 0 ? 1 : 0); k++) {
       // (six of the seven: the last one sleeps on in the jar, dark, until 8-9)
       const u = Math.max(0, Math.min(1, r.foot ? up * 2.4 - k * 0.26 : up * 1.7 - k * 0.1)), e = u * u * (3 - 2 * u), a = (k / (HOME.lights - 1)) * TAU, tx = cx + Math.cos(a) * 66, ty = floor - high + Math.sin(a) * 60;
       this.dot(ctx, x + (tx - x) * e + Math.sin(u * 9 + k) * 18 * (1 - e), floor - 50 + (ty - floor + 50) * e, 5 + Math.sin(t * 2 + k), 1);
@@ -505,6 +515,7 @@ export class HomeFlowersPiece implements StagePiece {
       HOME_ART.put(ctx, 'jar', jx, jy);
       if (!r.turns && (s.phase === 'bed' || s.phase === 'home' || s.phase === 'done')) { ctx.fillStyle = '#8a8570'; ctx.beginPath(); ctx.arc(jx, jy + 7, 2, 0, TAU); ctx.fill(); } else if (s.phase === 'out' || (r.turns && s.phase === 'home')) for (let k = 0; k < HOME.lights - s.given.length; k++) { if (k < s.awake) this.dot(ctx, jx + pulls * (8 + k * 7) + Math.sin(host.t * 2.3 + k * 1.9) * 6, jy - 2 + Math.cos(host.t * 1.9 + k * 2.6) * 5, 1.9, 1); else { ctx.fillStyle = '#8a8570'; ctx.beginPath(); ctx.arc(jx - 6 + (k % 7) * 2, jy + 8, 1.5, 0, TAU); ctx.fill(); } }
     }
+    this.drawFliers(ctx);
     // (THE COLD ONE: one of his lights is out of the jar and at it long before he is, round and round its shut head; run past, it hurries after him. That is all he is told)
     if (this.cold >= 0 && s.taken[this.cold]) {
       const f = r.flowers[this.cold], u = this.ahead * this.ahead * (3 - 2 * this.ahead), h = headOf(f), a = host.t * 5, hx = h.x + Math.cos(a) * 34, hy = h.floor + 26 + Math.sin(a) * 26;
@@ -521,7 +532,7 @@ export class HomeFlowersPiece implements StagePiece {
     // (and the gate glows behind the wood from there on, till it is in the picture)
     if (r.turns && r.lamp && s.phase === 'home') {
       const w = -dirOf(r), ex = w < 0 ? x0 : x0 + W, off = (ex - r.door.x) * -w;
-      if (off > 0) { soft(ctx, '#ffd678', ex, r.door.floor - 150, Math.min(W * 0.62, 330), 0.42 * Math.min(1, this.fly.turned / 0.8) * Math.min(1, off / 200)); }
+      if (off > 0) { soft(ctx, '#ffd678', ex, r.door.floor - 150, Math.min(W * 0.62, 330), 0.22 * Math.min(1, this.fly.turned / 0.8) * Math.min(1, off / 200)); }
     }
     // the next light, out of the picture: a warm breath on that edge, stronger as it comes nearer
     const n = nextLight(r, s, p.x);

@@ -1,16 +1,16 @@
 # 8-4 Lantern Run: the level (DIRECT-68, Thu 12-24, for the lead)
 **One sentence a child says:** "The ones I left carried me home." **All of it stands in gray on one page:** `python3 tools/testlink/build.py --toy w84level` on `t-direct-68`. Matt has not played it. (The toy he has is `--toy w84`, `3d9a5bae1`.)
-**Law:** one flower is enough and the one he takes is dark from then on; the flowers he left are his road home, **and the first ride is always there, whatever he took;** on the beat any fresh touch counts; greed costs a road, never the fun; October's start stays (jar half full).
+**Law:** one flower is enough and the one he takes is dark from then on; the flowers carry him home, **and what he fetched is never held against him: as the way home begins every flower that carries him is awake again** (the lead, 12-25, after READ-2's cold play: he had drunk from the low ones, found those very ones asleep, and went out in the dark for having played well); on the beat any fresh touch counts; whoever leaves the low ones before the quiet place finds the find; October's start stays (jar half full).
 
 ## As it is laid
 Times are a model hand's (0.3 s, no mistake, no look at the wood, taking the high flowers), on the game's clock.
 
 | | What | Time |
 |---|---|---|
-| **1. The way in** | The gate, barred and black behind it. Flicker flies ahead, a light on every step, and waits for him: up over a small rise and down, five steps. As the first light in the jar yawns, Flicker goes back and sits on the gate: that is what he comes home to | 0:08 |
-| **2. The dead end** | As in the toy, and back over the rise to the gate | 0:16 |
+| **1. The way in** | The gate, tied shut. Flicker flies ahead, a light on every step, and waits for him: up over a small rise and down, five steps, on each a tall flower asleep. **On the highest stands the first flower he can drink from,** and there the first light in the jar yawns. Flicker goes back and sits on the gate: that is what he comes home to | 0:08 |
+| **2. The dead end** | As in the toy. **Then home over the rise on the flowers that slept as he came in:** three rides, six heads, one low flower handing him to the next. Nothing can be lost here (READ-2, 12-25: in and back the steps were a corridor) | 0:16 |
 | **3. Out, three stretches** | As in the toy: he sees two and needs one | 0:18 |
-| **4. The cold one** (the sixth stretch) | **Here he does not take, he gives.** A flower stands shut and pale blue. As he comes near, a light slips out of his jar, flies round its head and back again: nothing else tells him. He hops into it, and the sleepiest of his lights stays there; the flower opens, and his jar holds six from now on. One that fills the jar stands behind it in the same picture. On the way home it is the first to carry him into the dark. Whoever runs past walks that stretch | 0:06 |
+| **4. The cold one** (the sixth stretch) | **Here he does not take, he gives.** A flower stands shut and pale blue. As he comes near, a light slips out of his jar, flies round its head and back again: nothing else tells him. He hops into it, and the sleepiest of his lights stays there; the flower opens, and his jar holds six from now on. One that fills the jar stands behind it in the same picture. On the way home it is the first to carry him into the dark. Whoever runs past walks that stretch: the only thing on the way out that costs him a ride | 0:06 |
 | **5. Out, two more** | As in the toy, with one light less | 0:13 |
 | **6. The tree** | He climbs it, three storeys, the lights nodding off on the way, and one flower on the first bough. Up in the crown they go to bed one by one, each with its note. One comes back and wakes a flower at the end of the bough | 0:11 |
 | **7. Home, first half** | **Down out of the crown,** a storey lower with every throw; then the ride with the double | 0:11 |
@@ -18,7 +18,7 @@ Times are a model hand's (0.3 s, no mistake, no look at the wood, taking the hig
 | **9. The dark half** | No light round him any more. Four rides, floating, twelve beats. Every head has its own note. On foot, small flowers open before him and fold behind him | 0:22 |
 | **10. The way out** | The picture goes back over the road: the same notes, in order, in one go; what he took is silent. The gate opens, and the first moth goes by: 8-5's | 0:15 |
 
-**Nineteen flicks home,** seven before the quiet place and twelve after it (ruled 7:35 PM), and one more in the dead end.
+**Nineteen flicks home,** seven before the quiet place and twelve after it (ruled 7:35 PM), and six on the way home from the dead end.
 
 **The find:** whoever has picked neither LOW flower of the last two stretches himself is thrown by the double one on to a bough no jump reaches. Three scratches in the bark, a bird's foot, as in 8-1. From it he drops straight into the great flower. (On paper it was "leave both flowers of the fourth stretch". No jar lasts that long.)
 

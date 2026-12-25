@@ -13,6 +13,8 @@ export const HOME_TOY = '8-54';
 export const HOME_WORDS = { name: 'Home by the Flowers', description: 'Seven lights in a jar.' } as const;
 export type HomeWay = 'whole' | 'road' | 'dark' | 'level';
 const GROUND = 1200, TALL = 290;
+/** a bough of the road: thick enough that a leap a little short is hoisted over its edge (a wall: physics.ts WALL_H; as thin planks the slow hand fell twice as often, 12-25). The piece paints it, double */
+const BOUGH = { thin: 60, kit: true, style: 'branch' } as const;
 /** a road, everything as far from the door as it lies on the way out: its boughs [from, to, how much higher], its flowers, the tree */
 interface Road { boughs: ReadonlyArray<readonly [number, number, number]>; flowers: ReadonlyArray<{ u: number; kind: Flower['kind']; up?: number; /** it stands on the tree's bough so high over the road */ on?: number; /** where the tall heads of its road home stand (a flower's own u: that one), and where it ends */ road?: readonly number[]; to?: number; cold?: true; /** the boughs under its heads, where they are none of the road's: so high over it */ air?: readonly number[]; /** which of its heads throws him twice (unset: the third of more than three); the find at its end: which low ones he must have left, and where it lies */ twice?: number; find?: { left: readonly number[]; u: number; up: number } }>; bed: number; awake?: number; turns?: true; dark?: HomeRow['dark']; lamp?: number; leads?: readonly number[]; quiet?: number; afar?: number; /** HE CLIMBS THE TREE and puts them to bed up there: its trunk stands at `trunk`; up a creeper to a bough, along it, and up the next: [the creeper's x, the bough from, to, so high over the road] */ tree?: { trunk: number; storeys: ReadonlyArray<readonly [number, number, number, number]> } }
 /** THE DEAD END, with half a jar (Matt's start: the first flower just ahead): a step, a flower he hardly needs, one at the end, and a trunk. He turns round, and what he took is dark (the lead, 12-24) */
@@ -26,8 +28,9 @@ const LONG: Road = {
   flowers: [{ u: 960, kind: 'old' }, { u: 1570, kind: 'low', road: [1280, 960, 640, 330], to: 60 }, { u: 2030, kind: 'high', up: 260 }, { u: 2400, kind: 'old' }, { u: 3060, kind: 'low', road: [2730, 2400, 2130, 1810], to: 1570 }, { u: 3310, kind: 'high' }, { u: 4100, kind: 'old' }, { u: 4770, kind: 'low', road: [4440, 4100, 3760, 3410], to: 3060 }, { u: 5020, kind: 'high' }],
   bed: 5270,
 };
-/** the level's way in and its dead end: up and down over five steps after Flicker, who has a light for him on every step, before the first flower */
-const LEVEL_END: Road = { boughs: [[530, 700, 50], [800, 970, 110], [1070, 1240, 170], [1340, 1510, 110], [1610, 1780, 50], [1870, 2350, 0], [2450, 2650, -75], [2750, 3490, 0]], flowers: [{ u: 2020, kind: 'low' }, { u: 2930, kind: 'low', road: [2550], to: 2190 }, { u: 3220, kind: 'low' }], bed: 3325, awake: 4, turns: true, lamp: 1790, leads: [300, 615, 885, 1155, 1425, 1695] };
+/** the level's way in and its dead end: up and down over five steps after Flicker, who has a light for him on every step; on the highest stands the first flower. Every step has its tall one, shut as he goes
+ *  in: ON THE WAY BACK they are the ride over the rise, one low flower handing him to the next (READ-2, 12-25: in and back the steps were a corridor) */
+const LEVEL_END: Road = { boughs: [[530, 700, 50], [800, 970, 110], [1060, 1290, 170], [1340, 1510, 110], [1610, 1780, 50], [1870, 2350, 0], [2450, 2650, -75], [2750, 3490, 0]], flowers: [{ u: 1180, kind: 'low', road: [885, 615, 330], to: 60 }, { u: 2020, kind: 'low', road: [1695, 1425], to: 1235 }, { u: 2930, kind: 'low', road: [2550], to: 2190 }, { u: 3220, kind: 'low' }], bed: 3325, awake: 4, turns: true, lamp: 960, leads: [300, 615, 885, 1155, 1425, 1695] };
 /** the level's long road: the toy's three stretches and three more; every ride has three heads, the last but one before the quiet place a double. Behind the third stretch stands A COLD ONE, shut, and
  *  one that fills his jar again (a plain hop: here everybody needs it) behind it in the same picture: here he does not take, he gives. Then, on the way home, the quiet place, and two stretches to the tree; who has picked neither low one of these
  *  two himself is thrown on to a bough over the quiet place */
@@ -40,16 +43,16 @@ const LEVEL: Road = {
     { u: 9980, kind: 'low' }, { u: 10280, kind: 'high' }, { u: 10490, kind: 'low', on: 400 }, { u: 10120, kind: 'low', cold: true, on: 1200, road: [9780, 9420, 9060], to: 8695, air: [660, 410, 170] }],
   bed: 10480, quiet: 6950, afar: 5290, tree: { trunk: 10640, storeys: [[10590, 10420, 10560, 400], [10445, 10472, 10612, 800], [10588, 10060, 10560, 1200]] },
 };
-const roadsOf = (way: HomeWay): ReadonlyArray<readonly [Road, 1 | -1]> => (way === 'level' ? [[LEVEL_END, 1], [LEVEL, -1]] : way === 'dark' ? [[{ ...LONG, dark: { took: [2, 4, 5, 8] } }, -1]] : way === 'road' ? [[LONG, -1]] : [[DEAD_END, 1], [LONG, -1]]);
+const roadsOf = (way: HomeWay): ReadonlyArray<readonly [Road, 1 | -1]> => (way === 'level' ? [[LEVEL_END, 1], [LEVEL, -1]] : way === 'dark' ? [[{ ...LONG, dark: { took: [2, 5, 8] } }, -1]] : way === 'road' ? [[LONG, -1]] : [[DEAD_END, 1], [LONG, -1]]);
 export function homeFlowersLayout(way: HomeWay = 'whole'): DirectLayout {
   // (a level with a tree to climb lies deeper)
   const F = way === 'level' ? 2200 : GROUND;
   const roads = roadsOf(way), end = (d: 1 | -1) => Math.max(500, ...roads.filter((q) => q[1] === d).flatMap((q) => q[0].boughs.map((b) => b[1]))), X = end(-1) + 40, width = X + end(1) + 40;
-  const floors: Floor[] = [{ x0: X - 440, x1: X + 440, y: F, thin: 18, style: 'branch' }], homeFlowers: HomeRow[] = [], climbs: Climb[] = [];
+  const floors: Floor[] = [{ x0: X - 440, x1: X + 440, y: F, ...BOUGH }], homeFlowers: HomeRow[] = [], climbs: Climb[] = [];
   roads.forEach(([r, d], k) => {
     const x = (u: number) => X + d * u, span = (a: number, b: number) => ({ x0: Math.min(x(a), x(b)), x1: Math.max(x(a), x(b)) }), own = 440;
     const at = (u: number): Place => { const b = r.boughs.find((q) => u >= q[0] && u <= q[1]); if (!b && u > own) throw new Error(`nothing under ${u}`); return { x: x(u), floor: F - (b?.[2] ?? 0) }; };
-    floors.push(...r.boughs.map(([a, b, up]) => ({ ...span(a, b), y: F - up, thin: 18, style: 'branch' as const })));
+    floors.push(...r.boughs.map(([a, b, up]) => ({ ...span(a, b), y: F - up, ...BOUGH })));
     for (const f of r.flowers) f.air?.forEach((up, n) => floors.push({ ...span(f.road![n] - 95, f.road![n] + 95), y: F - up, thin: 18, style: 'branch' }));
     for (const f of r.flowers) if (f.find) floors.push({ ...span(f.find.u - 80, f.find.u + 80), y: F - f.find.up, thin: 18, style: 'branch' });
     // (behind the last flower, and behind the tree, stands a trunk: no edge to run off)
