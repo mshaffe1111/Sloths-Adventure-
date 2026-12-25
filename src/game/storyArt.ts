@@ -1419,7 +1419,11 @@ function drawPlanned(ctx: CanvasRenderingContext2D, scene: StoryScene, t: number
   } else {
     if (!plated) drawGround(ctx, scene, h * ground, w, h, scroll, lift);
     giantLooksAt = scene.actors.find((q) => q.kind === 'milo' && !q.portrait)?.x ?? null;
-    drawFigures(ctx, scene, (c) => scene.actors.forEach((a) => drawActor(c, clearOfBox(pin(a, w, h), ground, h, fy, z, vh, lift, boxTop, SINK), w, h, t, ground, scroll)));
+    drawFigures(ctx, scene, (c) => scene.actors.forEach((a) => {
+      // (one pinned lower in the painting than the ground line stands there, and so does the shadow)
+      const q = pin(a, w, h), floor = a.pinned && q.y !== undefined && q.y > ground ? q.y : ground;
+      drawActor(c, clearOfBox(q, floor, h, fy, z, vh, lift, boxTop, SINK), w, h, t, floor, scroll);
+    }));
   }
 
   drawFx(ctx, scene.fx, t, w, h);

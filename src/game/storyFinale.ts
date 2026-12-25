@@ -47,8 +47,10 @@ const DRAKE_TEA = 'P:happy@.44*.95 TS:cup0@.53 DR:cup@.76*.85<';
 /** at the tea table: Pokey, Meeca, Dot, and the General in the chair at the head of the table, the one the Queen dusted every morning */
 const TEA = 'P:happy@.2*.9 M:happy@.42*.9 GV:sit@.72*1.12 D@.5^.5*.9';
 /** the same table a minute earlier: the General has his cup and is looking at that chair */
-const TEA_UP = 'P:happy@.2*.9 M:happy@.42*.9 GV:tea@.72*1.12 D@.5^.5*.9';
 const VIL = { plate: 'village' };
+/** the head of her table: the chair, the cup, and he beside it, then in it (his feet up). Everyone is pinned: the chair stands where the painting has it */
+const FOUR = { plate: 'tea-four', plateX: 0.85, zoom: 1, focusX: 0.5 };
+const BESIDE = 'QU:Bow@.5^.76*.66%> GV:stand@.845^.96*.95%<', SEATED = 'QU@.505^.76*.66%> GV:sit@.685^.885*.82%< M:happy@.87^.92*.76%< P:happy@.805^.96*.8%<', AND_DOT = `${SEATED} D@.57^.46*.75%`;
 
 /**
  * What each keepsake says when it comes out of the satchel at the tea table. The finale plays three of them (FINALE_KEEPSAKES, in that order:
@@ -289,10 +291,10 @@ export function finalePanels(found: string[] = []): StoryPanel[] {
     P('If you tidy.', '=', { sting: 'laugh', p: CAVE }),
     N('The Drake looked at the rock for a while.', '=', { p: { ...CAVE, zoom: 1.15, focusX: 0.36 } }),
     N('On the first fine afternoon, at four o\'clock exactly, the Tarantula Queen poured the tea. The General looked at the chair at the head of the table, the one she had dusted every morning for nine years.',
-      `${TEA_UP} B5@.92^.84*.45<`, { w: 1, cue: 'tender', i: 0.4, p: VIL }),
-    N('He sat down in it, put his feet up, and finished the whole cup.', `${TEA} B5@.92^.84*.45<`, { cue: 'mercy', i: 0.5, p: VIL }),
-    D('It\'s a trap with cookies. I\'ve had four.', `${TEA} B5@.92^.84*.45<`, { sting: 'laugh', p: VIL }),
-    N('Meeca had finished the scarf. It went around Pokey four times and still dragged on the ground. He was wearing it.', TEA, { cue: 'comedy', i: 0.4, p: VIL }),
+      BESIDE, { w: 1, cue: 'tender', i: 0.4, p: FOUR }),
+    N('He sat down in it, put his feet up, and finished the whole cup.', SEATED, { cue: 'mercy', i: 0.5, p: FOUR }),
+    D('It\'s a trap with cookies. I\'ve had four.', AND_DOT, { sting: 'laugh', p: FOUR }),
+    N('Meeca had finished the scarf. It would go around Pokey four times and still drag on the ground.', TEA.replace('M:happy@.42*.9', 'MS:scarf_hug@.44*.95'), { cue: 'comedy', i: 0.4, p: VIL }),
     M('Was it a nice bush?', TEA, { p: VIL }),
     D('It was the best bush, it was a really excellent bush, I\'ve been back, I sit in it sometimes, it\'s very calming.', TEA, { p: VIL }),
     N('She also gave him the letters from under her pillow, all of them, every one saying she was fine. He read them one at a time. The handwriting never wobbled once.', TEA, { cue: 'tender', i: 0.45, p: VIL }),

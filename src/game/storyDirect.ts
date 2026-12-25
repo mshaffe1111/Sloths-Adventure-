@@ -346,7 +346,7 @@ export const UPRIGHT_ZOOM = { k: 1.22, max: 1.4 } as const;
 export function directedScene(scene: StoryScene, dir: Pick<Direction, 'camera'>, wide: boolean, speaker?: string): StoryScene {
   const base = { ...withWorldPlate(scene, wide), ...(speaker ? { speaks: speaker } : {}) };
   const s = dir.camera ? { ...base, camera: dir.camera } : base;
-  if (wide) return s;
+  if (wide) { const low = s.plate ? PLATES[s.plate]?.groundWide : undefined; return low ? { ...s, ground: low } : s; }
   // (only a wide shot is brought in, and no further than UPRIGHT_ZOOM.max: a shot already close, brought in again, cut the one not
   // speaking down to a sliver at the screen's edge)
   const up = (z: number) => Math.max(z, Math.min(z * UPRIGHT_ZOOM.k, UPRIGHT_ZOOM.max));

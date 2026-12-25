@@ -21,6 +21,7 @@
  *   GI the Golem as he sat in 7-10, big, behind the rest (put him first), :mood is what he does (listens, talks, happy, shows: storyGiant.ts)
  *   TN the ten friends of 7-3 on their chairs, at the Golem's feet (put them after him: storyTen.ts)
  *   DF Dot white with flour (storyFlour.ts), her poses as D's
+ *   QU the Tarantula Queen without her collar (:Bow, :Wave; storySmall.ts)
  *   SQ a squirrel: :shocked (he calls), :laughing, :hammering, :kids; SG their sign; SN the snail (storySmall.ts)
  *   ST the standing stone Pokey asks the way in World 7: it does nothing (storyStatue.ts)
  *   FL Flicker the firefly, :clip is one of his clips (blink, talk, glow, happy, sad, doze, smug, startled, worried, shrug, lead), or :stutter
@@ -220,10 +221,11 @@ function actor(tok: string): SceneActor {
       return { kind: 'giant', x: m.x ?? 0.62, scale, giant: does };
     }
     case 'TN': return { kind: 'ten', x: m.x ?? 0.5, scale };
+    case 'QU':
     case 'SQ':
     case 'SG':
     case 'SN': {
-      const small = (kind === 'SG' ? 'sign' : kind === 'SN' ? 'snail' : m.mood ?? 'shocked') as Small;
+      const small = (kind === 'QU' ? `queen${m.mood ?? ''}` : kind === 'SG' ? 'sign' : kind === 'SN' ? 'snail' : m.mood ?? 'shocked') as Small;
       if (!SMALL_WHO.includes(small)) throw new Error(`cast "${tok}": ${small} is not one of the small ones (${SMALL_WHO.join(', ')})`);
       const a: SceneActor = { kind: 'small', small, x: m.x ?? 0.5, scale, facing: m.face ?? 1 };
       if (m.y !== undefined) a.y = m.y;
