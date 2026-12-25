@@ -82,3 +82,7 @@ Tapping back is playing: 9-4. The pot: 9-1, 9-3. Water hisses: 9-1, 9-3. Standin
 ## The gray sketches: who waits for what
 Heat and shade: ENG-W7DIG. Fire along a line: 9-4 builds it (9-3 waits, needs the underside). The one behind him: 9-8 builds it (nobody waits). Crust: 9-5 builds it (9-9 waits).
 A sketch is 60 to 90 seconds of plain gray, on a toy page of its own, both ways up, and answers ONE question: is the turn found, and is it fun?
+
+## THE RULE THAT CAME OUT OF THE COLD READS (lead, 12-25, 4:52 PM; for all nine)
+SCOUT-W7, after 9-6, 9-8 and 9-4: "Each time I had grown fond of somebody, and the level had no answer to that."
+**Whoever he grows fond of, the level answers, without a word.** 9-4: the little coal hops out of the last lamp and lies down on the doormat. 9-6: standing still with the coat is giving it. 9-8: the spark stops beside him, does his last hop, and stands as he stands. For every other level the builder names who that somebody is and what the answer is, in one line of the next report. It must cost nothing, need no skill, and never be a thing he can lose.
