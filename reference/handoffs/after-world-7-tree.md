@@ -38,6 +38,7 @@ How the steps are done: 7 and 14: `gh api -H "Accept: application/vnd.github.dif
 19. compare 9eb0caf9a6f6b7eed5b2fc68a6f7ebe3a1f37d30...8ca3416c56a3b77cbcc165b2e5e9388612363eea as a diff, 3 files, no clash.
 20. DIRECT-52 421b4a5b5698c81cd40ee7cffc4fc8cb1e36333c: compare 9eb0caf9a...421b4a5b5 with "Accept: application/vnd.github.patch" (it holds pictures), `git apply --index --exclude=src/game/art/inventory/cast.json`, `python3 tools/art/catalog_master.py --emit`, add all, commit. Tree after 20: 7427693864fa0a2f069bf8a8af08ee61a1a4c42f.
 Then ENG-LIGHT 116d7660e8a775981c7a3993c4cccac9423b76e7 (7-4 stutters 1.3 s at its start in 0.10.24; cured; on 8ca3416c5; build and touched tests owed).
+Then ENG-W6MUD 4fc192c2151d6095f1383ec6663442b837a1d53f (4-8's five monkeys: the see-through belly filled; on 281897ead; lead's yes 11:07 PM; hands and feet follow; full list, build, lock not run).
 
 ## AFTER THE RELEASE: World 7's old generator out, about 2,650 lines (ENG-W6A's recipe, tried on an older base only)
 - delete src/game/gen2/worlds/w7.ts, w7.test.ts, w7Game.ts, w7Ground.ts, w7Rooms.ts, w7Swing.ts and src/game/gen2/w7Game.test.ts, w7Harness.ts, w7Rooms.test.ts, w7Swing.test.ts, w7SwingRoute.test.ts
