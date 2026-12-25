@@ -560,7 +560,7 @@ export class NightTree {
         b.y = boughY(this.r, b.up) - Math.sin(Math.PI * u) * K.hop.high;
           // (one with wings only goes up again: that had tipped the harpy of the nest too, now and then, and nobody could tell why. W8-PITCH-1)
         // (she comes down where the bough still shakes: over she goes. So he bumps where she is going to land)
-        if (b.hop >= K.hop.t) { b.hop = -1; b.sat = 0; b.y = boughY(this.r, b.up); const w = this.waves.find((q) => !q.down && q.up === b.up && Math.abs(q.x - b.x) <= TREE.on && this.under(b.x, b.y - 1, b.y + 1)); if (w) { if (b.wings) this.flutter(b, i, out); else this.tip(b, i, out); return; } }
+        if (b.hop >= K.hop.t) { b.hop = -1; b.sat = 0; b.y = boughY(this.r, b.up); const w = this.gives(b) ? undefined : this.waves.find((q) => !q.down && q.up === b.up && Math.abs(q.x - b.x) <= TREE.on && this.under(b.x, b.y - 1, b.y + 1)); if (w) { if (b.wings) this.flutter(b, i, out); else this.tip(b, i, out); return; } }
       }
     }
     // off an edge, and down; a leap up through the gap, and on over the nearer edge of it

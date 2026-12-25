@@ -19,7 +19,7 @@ export function boughLift(t: NightTree, up: number, x: number): number {
   let h = 0;
   for (const w of t.waves) if (w.up === up && !w.down) { const u = w.t / TREE.wave, d = Math.abs(x - w.x), run = d / 260; if (u > run) h = Math.max(h, 15 * Math.max(0, 1 - d / 190) * Math.sin(Math.PI * Math.min(1, (u - run) * 1.7))); }
   // (she has stamped on it: it bends down, on his head)
-  for (const w of t.waves) if (w.up === up && w.down) h -= 13 * Math.max(0, 1 - Math.abs(x - w.x) / 120) * Math.sin(Math.PI * Math.min(1, w.t / TREE.wave * 1.25));
+  for (const w of t.waves) if (w.up === up && w.down) h -= 27 * Math.max(0, 1 - ((x - w.x) / 105) ** 2) * Math.sin(Math.PI * Math.min(1, w.t / TREE.wave * 1.25));
   return h;
 }
 
@@ -246,7 +246,7 @@ export function drawNightTree(c: C, t: NightTree, v: { x: number; y: number; w: 
   // (she looks over an edge: crumbs of bark run down to where she will land)
   for (const b of t.beasts) if (b.mode === 'stroll' && b.peek > 0) { const to = t.below(b), x = b.x + b.d * 24; c.fillStyle = G.cream; for (let k = 0; k < 7; k++) { const u = ((TREE.peeks - b.peek) * 2.2 + k * 0.143) % 1; if (u < (TREE.peeks - b.peek) * 2.2) c.fillRect(x + ((k * 7) % 17) - 8, b.y + 6 + (to - b.y - 10) * u * u, 4, 4); } c.globalAlpha = 0.5; oval(c, x, to - 1, 26, 4, G.cream); c.globalAlpha = 1; }
   for (const b of t.beasts) if (b.mode === 'stroll' || b.mode === 'over') { const y = b.y; if (b.up > 0) b.y = y - boughLift(t, b.up, b.x); beast(c, b, time, t.set, capOf(t, t.beasts.indexOf(b))); b.y = y; }
-  for (const w of t.waves) if (w.down) { const y = boughY(r, w.up) + TREE.thick, u = w.t / TREE.wave; c.fillStyle = G.cream; c.globalAlpha = 1 - u * u; for (let k = 0; k < 7; k++) c.fillRect(w.x + (k * 17 % 46) - 23, y + 10 + 60 * u * u + (k * 7 % 11), 4, 4); c.globalAlpha = 1; }
+  for (const w of t.waves) if (w.down) { const y = boughY(r, w.up) + TREE.thick, u = w.t / TREE.wave; c.fillStyle = G.cream; c.globalAlpha = 1 - u * u; for (let k = 0; k < 11; k++) c.fillRect(w.x + (k * 17 % 54) - 27, y + 24 + 34 * u + (k * 7 % 13), 5, 5); c.globalAlpha = 1; }
   if (t.nest) cradle(c, t, time);
   // (snores)
   for (const [i, h] of t.hollows.entries()) if (h.full !== null && !(h.full === HIS && r.next)) for (const k of [0, 0.5]) zed(c, h.x + h.end * 20, h.y - 62, 6, (time * 0.36 + i * 0.37 + k) % 1);
