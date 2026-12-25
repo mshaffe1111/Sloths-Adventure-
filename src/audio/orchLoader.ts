@@ -9,7 +9,6 @@
 import type { AudioCore, OrchSample } from './core.ts';
 import { LOOP_LEN, parseOrchName } from './orchNames.ts';
 import { bytesOf } from './assetFetch.ts';
-import { lineIdle } from './line.ts';
 import type { Theme } from './music.ts';
 import { fullOrchestra, realVoice } from './realize.ts';
 import { layerTracks } from './adaptive.ts';
@@ -68,15 +67,8 @@ function store(core: AudioCore, inst: string, midi: number, loop: number, buf: A
   core.orch.set(inst, list);
 }
 
-/** the polite loads: three notes at a time, each only once nobody else needs the line (line.ts) */
-const turns: Promise<void>[] = [Promise.resolve(), Promise.resolve(), Promise.resolve()];
-let at = 0;
-function inTurn(job: () => Promise<void>): Promise<void> {
-  const i = at++ % turns.length;
-  return (turns[i] = turns[i].then(() => lineIdle()).then(job));
-}
-/** fetch and decode these instruments (each only once per core); resolves when all of them are ready or have failed. `later`: they are not heard for a while, so a level's own files go first */
-export function loadOrch(core: AudioCore, insts: Iterable<string>, later = false): Promise<void> {
+/** fetch and decode these instruments (each only once per core); resolves when all of them are ready or have failed */
+export function loadOrch(core: AudioCore, insts: Iterable<string>): Promise<void> {
   let per = started.get(core);
   if (!per) started.set(core, (per = new Map()));
   const jobs: Promise<void>[] = [];
@@ -88,14 +80,11 @@ export function loadOrch(core: AudioCore, insts: Iterable<string>, later = false
           Object.entries(files).map(async ([path, url]) => {
             const n = parseOrchName(path);
             if (!n || n.inst !== inst) return;
-            const one = async () => {
-              try {
-                store(core, inst, n.midi, n.loop, await decodeFor(core, inst, await bytesOf(url)), n.len);
-              } catch {
-                /* a note that will not decode is just missing: the nearest one is used instead */
-              }
-            };
-            await (later ? inTurn(one) : one());
+            try {
+              store(core, inst, n.midi, n.loop, await decodeFor(core, inst, await bytesOf(url)), n.len);
+            } catch {
+              /* a note that will not decode is just missing: the nearest one is used instead */
+            }
           })
         );
       })();

@@ -45,19 +45,8 @@ for (const style of arg('style', 'screen,pad,default').split(',')) for (const [n
   // (a slower phone, so many times; and from here on only, his friends left behind)
   if (arg('slow', '')) await cdp.send('Emulation.setCPUThrottlingRate', { rate: Number(arg('slow', '1')) });
   if (arg('from', '')) await page.evaluate((x) => { const e = window.__toy?.engine() ?? window.__engine(), p = e.player; p.x = x; p.y = 1000; p.vx = p.vy = 0; }, Number(arg('from', '0')));
-  // (--end: only the last steps: he stands on the third door's plate, his three friends awake behind him, the first two doors behind them all)
-  if (process.argv.includes('--end')) await page.evaluate(async (s) => { const { MARKS_75 } = await import('/src/game/direct/hall75Harness.ts'), e = window.__toy?.engine() ?? window.__engine(), k = e.pieces.find((q) => q.kind === 'sentry'), P = MARKS_75[s].doors[2].plate; let n = 0; Object.assign(e.player, { x: P.x0 + 20, y: 1000, vx: 0, vy: 0 }); for (const h of k.halls.slice(0, 2)) h.staysOpen(); for (const m of k.men.men) if (m.row.comes) Object.assign(m, { phase: 'awake', eyes: 1, moss: 0, dust: 0, face: 1, y: 1000, x: P.x0 - 12 - 32 * n++ /* (on the floor: the hole ends 120 px before the plate, and whoever is set over it stands there for good) */, way: undefined, pit: undefined }); }, set);
   const said = []; let end = null; const over = new Promise((r) => { end = r; });
   await page.exposeFunction('__thumb', (what, d) => { if (what === 'end') end(d); else if (what === 'say') said.push(d); else void thumbs[what]?.(d); });
-  // (--inpage: the thumbs live in the page and put real TouchEvents down there. Without it every touch goes out to node and back in, and on a slowed page that detour alone took 0.17 s, at worst 1.2, while the game kept its 30 steps
-  //  a second: --slow then measured this script and no phone, 12-24. A flick takes a thumb 60 ms)
-  if (process.argv.includes('--inpage') || arg('slow', '')) await page.evaluate(({ L, R, J, P, pads }) => {
-    const on = new Map(); let dir = 0; const T = (id, q) => new Touch({ identifier: id, target: q.el, clientX: q.x, clientY: q.y }), fire = (type, id) => { const q = on.get(id); if (!q) return; if (type === 'touchend') on.delete(id); const list = [...on].map(([i, z]) => T(i, z)); q.el.dispatchEvent(new TouchEvent(type, { bubbles: true, cancelable: true, touches: list, targetTouches: list.filter((z) => z.target === q.el), changedTouches: [T(id, q)] })); };
-    const down = (id, x, y) => { on.set(id, { x, y, el: document.elementFromPoint(x, y) ?? document.body }); fire('touchstart', id); }, move = (id, x, y) => { const q = on.get(id); if (!q) return; q.x = x; q.y = y; fire('touchmove', id); }, up = (id) => fire('touchend', id); let n = 0;
-    const H = { lean: (d) => { if (d === dir) return; dir = d; if (!d) { up(1); return; } if (!on.has(1)) down(1, ...L); move(1, L[0] + 24 * d, L[1]); move(1, L[0] + 52 * d, L[1]); }, lift: () => { n++; up(2); }, again: (d) => { up(2); up(1); dir = 0; H.lean(d); },
-      jump: () => { const me = ++n; up(2); if (pads) { down(2, ...J); return; } down(2, ...R); [30, 70, 110].forEach((k, i) => setTimeout(() => { if (me === n) move(2, R[0], R[1] - k); }, 20 * (i + 1))); }, knock: () => { n++; up(2); down(2, ...(pads ? P : R)); setTimeout(() => up(2), 50); } };
-    const out = window.__thumb; window.__thumb = (what, d) => (H[what] ? void H[what](d) : out(what, d));
-  }, { L, R, J, P, pads });
   const t0 = Date.now();
   await page.evaluate(async ([s, slow, lead, until, logs, given, looks, runs, forget]) => {
     const { pilot } = given ? { pilot: new Function(given.pilot)() } : await import('/tools/engine/d75pilot.mjs'), { MARKS_75 } = given ? { MARKS_75: { [s]: given.marks } } : await import('/src/game/direct/hall75Harness.ts');
@@ -66,7 +55,7 @@ for (const style of arg('style', 'screen,pad,default').split(',')) for (const [n
     const was = e.update.bind(e);
     e.update = (dt) => {
       const j0 = p.vy, m0 = k.log.length; was(dt); if (F.done) return; F.t += dt; F.src = e.input.source; while (F.at.length < M.beats.length && p.x >= M.beats[F.at.length].x0) F.at.push(+F.t.toFixed(1)); const say = (what) => logs && F.log.push(`${F.t.toFixed(2)} ${what} x${Math.round(p.x)} up${Math.round(1000 - p.y)} vx${Math.round(p.vx)}`);
-      if (p.vy < j0 - 150) say('  HE JUMPS'); { /* (--hops: every flight from the sill on, by the step he leaves, where on it, and the step he comes down on) */ const Z = M.sill, on = p.grounded ? Math.round(1000 - p.y) : null; F.hops ??= []; if (on === null && F.on !== null && F.on !== undefined && p.x > Z - 420) F.off = { from: F.on, x: Math.round(p.x - Z), t: +F.t.toFixed(2) }; if (on !== null && F.off) { F.hops.push({ ...F.off, to: on, at: Math.round(p.x - Z) }); F.off = null; } F.on = on; } for (const q of k.log.slice(m0)) say(`  ${q.what}#${q.who}`);
+      if (p.vy < j0 - 150) say('  HE JUMPS'); for (const q of k.log.slice(m0)) say(`  ${q.what}#${q.who}`);
       const w = { x: p.x + p.vx * lead, y: p.y, vy: p.grounded ? (F.wait > 0 ? -900 : p.vy) /* (his flick is on its way: he is not at the top of it yet) */ : p.vy + 1400 * lead, g: p.grounded && !(F.wait > 0), heavy: !!k.halls?.length || !!k.hall, doors: k.halls ?? (k.hall ? [k.hall] : []), men: k.men.men.map((m) => ({ x: m.x, id: m.row.id, dust: m.row.dust, comes: !!m.row.comes, phase: m.phase, moss: m.moss, given: m.given })) };
       // (a flick takes about a tenth of a second to reach him: he aims so far ahead, and does not flick twice for one jump)
       F.wait = p.grounded ? (F.wait ?? 0) - 1 : 0; const pad = go(w), d = pad.right ? 1 : pad.left ? -1 : 0;
@@ -87,7 +76,6 @@ for (const style of arg('style', 'screen,pad,default').split(',')) for (const [n
   if (!q.out || !q.bye) bad++;
   if (!q.out && q.men) console.log('   ', q.men.join(' | '), '\n   ', q.doors.join(' | '), JSON.stringify(q.plate));
   console.log(`${style} (${pads ? 'Jump button on the glass' : 'no buttons, flicks'}, engine reads "${q.src}") ${name} ${set}: ${q.out ? 'OUT' : 'NOT OUT at x ' + q.x + ' up ' + q.up} ${q.t.toFixed(1)} s of play in ${real.toFixed(1)} s, hearts ${q.hp}, falls ${q.falls.length} ${q.falls.join(', ')}, jumps ${q.jumps}, goodbye ${q.bye ? 'yes' : 'NO'}, ${(q.phases ?? []).filter((z) => z === 'awake').length} awake, beats begin ${(q.at ?? []).join(' ')}`);
-  if (process.argv.includes('--hops')) console.log('HOPS ' + JSON.stringify(await page.evaluate(() => window.__f.hops)));
   if (process.argv.includes('--log')) console.log((await page.evaluate(() => window.__f.log)).join('\n'));
   if (q.nothing?.length) console.log(`   PUSHED FOR NOTHING ${q.nothing.length} times, both thumbs lifted each time: ${q.nothing.slice(0, 12).join(' | ')}`);
   await line; await ctx.close();

@@ -2,7 +2,7 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 import path from 'path';
-import { defineConfig, type Plugin } from 'vite';
+import {defineConfig} from 'vite';
 import { execSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 // @ts-ignore (a plain .mjs tool, shared with tools/perf/chunkcheck.mjs and its test)
@@ -36,24 +36,6 @@ function gitCommit(): string {
   }
 }
 
-/**
- * What each level asks for, by the names its files have in this build (stage-files.json, read by game/nextFiles.ts on the map and behind the cleared card): the list is recorded from the running game
- * (src/game/stageFiles.json, tools/perf/recordfiles.mjs), by source name, so a changed picture needs no new recording. RECORD=1: also every file's source name, for that tool
- */
-function stageFiles(): Plugin {
-  return {
-    name: 'stage-files', apply: 'build',
-    generateBundle(_o, bundle) {
-      const at = new Map<string, string>(); for (const f of Object.values(bundle)) if (f.type === 'asset') for (const n of f.originalFileNames ?? []) at.set(n.replace(/^.*?src\/assets\//, ''), f.fileName);
-      this.emitFile({ type: 'asset', fileName: 'sw-line.js', source: readFileSync(path.resolve(__dirname, 'src/sw-line.js'), 'utf8') });
-      const L = JSON.parse(readFileSync(path.resolve(__dirname, 'src/game/stageFiles.json'), 'utf8')) as { files: string[]; levels: Record<string, number[][]> };
-      const kb = (n: string) => { const f = bundle[at.get(n) ?? '']; return f?.type === 'asset' ? Math.round((typeof f.source === 'string' ? Buffer.byteLength(f.source) : f.source.length) / 1024) : 0; };
-      this.emitFile({ type: 'asset', fileName: 'stage-files.json', source: JSON.stringify({ files: L.files.map((n) => at.get(n)?.replace(/^assets\//, '') ?? ''), kb: L.files.map(kb), levels: L.levels }) });
-      if (process.env.RECORD === '1') this.emitFile({ type: 'asset', fileName: 'asset-names.json', source: JSON.stringify(Object.fromEntries([...at].map(([n, f]) => [f, n]))) });
-    },
-  };
-}
-
 export default defineConfig(() => {
   const buildTime = lastUpdate();
   return {
@@ -69,16 +51,13 @@ export default defineConfig(() => {
           this.emitFile({ type: 'asset', fileName: 'version.json', source: JSON.stringify({ build: buildTime }) });
         },
       },
-      !store && stageFiles(), // (the Android app has every file with it: nothing to fetch ahead)
       tailwindcss(),
       !store && VitePWA({
         registerType: 'autoUpdate',
         // the painted sprite sheets are cached with the app, so they load instantly and work offline
         // the animated boss sheets and the game's own script are each a little over Workbox's 2 MiB default, and a file over the limit
         // fails the whole build, so the limit is raised to 4 MiB
-        workbox: { globPatterns: ['**/*.{js,css,html,ico,png,svg,webp,webmanifest,mp3,webm,woff2}'], maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
-          // (it steps aside while a level's own files are on their way: src/sw-line.js)
-          importScripts: ['sw-line.js'] },
+        workbox: { globPatterns: ['**/*.{js,css,html,ico,png,svg,webp,webmanifest,mp3,webm,woff2}'], maximumFileSizeToCacheInBytes: 4 * 1024 * 1024 },
         includeAssets: ['favicon-48.png', 'apple-touch-icon.png'],
         manifest: {
           id: base,

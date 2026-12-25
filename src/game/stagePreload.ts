@@ -30,7 +30,7 @@ import { W7_PUZZLE_URLS, w7PuzzleReady } from './w7PuzzleArt.ts';
 import { SENTRY_URLS, sentryReady } from './sentrySprite.ts';
 import { W7_CHAIRS_URL, w7ChairsReady } from './w7ChairsArt.ts';
 import { W7_TEMPLE_URLS, w7TempleReady } from './w7TempleArt.ts';
-import { enterWorld, pendingSheets, releaseSheets, warmSheets, whenSheetsReady } from './atlasLoader.ts';
+import { enterWorld, releaseSheets, warmSheets, whenSheetsReady } from './atlasLoader.ts';
 import { creatureAnimUrl, askedAnims, idleAnimUrls, warmCreatureAnims } from './creatureAnim.ts';
 import { BACK_URL, DOT_BRIDGES_URL, DOT_PROPS_URL, dotPropsReady, warmDotSheets } from './dotFlightArt.ts';
 import { DOT_ATLAS_URL } from './dotSprite.ts';
@@ -432,9 +432,7 @@ export function letAnimalsGo(cfg: Cfg, keys: readonly string[]): number {
   const keep = new Set([...plan, ...keys].filter((k) => k.startsWith('foe:')).map((k) => k.slice(4)));
   const here = new Set([...keep, ...askedAnims()]), both = new Set([...here, ...animalsHere, ...askedAnims(1)]);
   animalsHere = here;
-  // (and one that only the last stage, or the story after it, asked for and that never came: nothing here waits for it. 7-5's story asks for Flicker, 1.6 MB, and 7-6's title card stood for him: DIRECT-63, 12-24)
-  const coming = new Set(pendingSheets());
-  return releaseSheets([...idleAnimUrls(both), ...idleSpriteUrls(both), ...idleAnimUrls(here).filter((u) => coming.has(u))]);
+  return releaseSheets([...idleAnimUrls(both), ...idleSpriteUrls(both)]);
 }
 
 /**

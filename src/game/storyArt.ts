@@ -1,5 +1,4 @@
 import type { PlayerState } from './types.ts';
-import { stopLoad } from './atlasLoader.ts';
 import { drawPaintedCardBoss, drawPaintedBossFrame } from './bossArt.ts';
 import { drawGolemEyes } from './golemSmall.ts';
 import { POKEY, drawPokeyFace, VISEMES, warmStoryHero } from './heroStory.ts';
@@ -657,7 +656,6 @@ export function releaseStoryArt() {
   releaseHd();
   leaveStoryGuardians();
   releaseCels();
-  for (const im of [...photoImgs.values(), ...[...cardImgs.values()].map((c) => c.im)]) stopLoad(im);
   photoImgs.clear();
   cardImgs.clear();
 }

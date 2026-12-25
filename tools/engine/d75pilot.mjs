@@ -1,7 +1,7 @@
 /**
  * WHO WALKS 7-5's GRAY HALL (DIRECT-63, toy 7-55): one plain player, used on the bare engine (d75play.ts) and in the page by touch (d75shoot.mjs). He reads feet: he knocks on the first
  * sleeper, and on every one without dust. With friends behind him he hops a cracked tile and stands beyond it till they are over; he leaps the holes; he waits at a door until it opens.
- * `marks`: MARKS_75 of the setting. `sloppy` (0..1): a thumb that comes so much late (s) at each leap, and drawn anew by `rnd`. `miss` (0..1): so many of his leaps have no second jump, and fall short. `runs`: he waits for nobody at a tile, only at a door. `looks` (s): so long he stands on the fourth step, as he landed on it, over his friends
+ * `marks`: MARKS_75 of the setting. `sloppy` (0..1): a thumb that comes so much late (s) at each leap, and drawn anew by `rnd`. `miss` (0..1): so many of his leaps have no second jump, and fall short. `runs`: he waits for nobody at a tile, only at a door. `looks` (s): so long he stands on the fourth step, turned round, and looks down at his friends
  */
 export function pilot(marks, { looks = 0, miss = 0, sloppy = 0, rnd = Math.random, knocks, runs = false } = {}) {
   const F = 1000, done = new Set(), S = { j: 0, air: 0, two: false, leap: null, late: 0, waits: '', at: 0, stage: 0 };
@@ -17,7 +17,7 @@ const Z = marks.sill, steps = [[Z + 70, F - 60, Z - 26], [Z + 240, F - 130, Z + 
       if (far > 8) pad[d > 0 ? 'right' : 'left'] = true;
       if (S.j > 0) { S.j--; pad.jump = true; }
       // the second jump: at the top of the first, if he is not over and up yet
-      if (!S.two && vy > -90 && !(y < L.y && far < 40) /* (over it, and coming down on it) */ && (y > L.y - 30 || (far > 110 && y > L.y - 60))) { /* (well over it already: no second one. On the page it came when he had landed, and shot him off the slab over his friends again, 103 times in ten plays: the lead's 60 s, 12-24) */ S.two = true; pad.press = pad.jump = true; S.j = 12; }
+      if (!S.two && vy > -90 && (y > L.y - 30 || far > 110)) { S.two = true; pad.press = pad.jump = true; S.j = 12; }
       return pad;
     }
     S.air = 0; S.two = false; S.leap = null; S.dir = 1;
@@ -26,7 +26,7 @@ const Z = marks.sill, steps = [[Z + 70, F - 60, Z - 26], [Z + 240, F - 130, Z + 
 if (x > Z - 60 || (y < F - 170 && x > Z - 400 && x < Z + 600)) {
       const i = steps.findIndex(([, sy]) => near(y, sy, 6)), k = i + 1;
       if (k >= steps.length) { pad.right = x < marks.exit.x; return pad; }
-      if (k === 4 && (S.looked = (S.looked ?? 0) + 1 / 30) < looks) { return pad; } /* (he lands, and stands as he landed, looking left: a finger does not tidy up. It used to turn him round here, and so hid that they said no goodbye to whoever does not; the lead, 12-24) */
+      if (k === 4 && (S.looked = (S.looked ?? 0) + 1 / 30) < looks) { if (S.looked < 0.1) pad.right = true; return pad; }
       const [tx, ty, edge] = steps[k];
       if (near(x, edge, 14)) jump({ x: tx, y: ty }); else pad[edge > x ? 'right' : 'left'] = true;
       return pad;
