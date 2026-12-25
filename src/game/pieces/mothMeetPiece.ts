@@ -4,6 +4,7 @@
  * is too high for his own two hops: his flick pushes him off her and up on to it. "Sorry!" Who only hangs on is set down again, and she goes back to her flower. So he knows what she is before anything is under him but
  * a floor. No stage id, world number or x of its own.
  */
+import { mothPaint } from '../mothArt.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import { sound } from '../audio.ts';
 import { FreshThumb } from '../freshThumb.ts';
@@ -143,4 +144,4 @@ export class MothMeetPiece implements StagePiece {
     ctx.restore();
   }
 }
-export const MOTH_MEET_PIECE: PieceKind = { id: 'mothMeet', start: (stage, host) => (stage.moths?.length === 1 && stage.moths[0].meets ? new MothMeetPiece(host, stage.moths[0]) : null) };
+export const MOTH_MEET_PIECE: PieceKind = { id: 'mothMeet', start: (stage, host) => ((mothPaint.on = !stage.gray), stage.moths?.length === 1 && stage.moths[0].meets ? new MothMeetPiece(host, stage.moths[0]) : null) };

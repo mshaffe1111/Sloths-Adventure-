@@ -12,6 +12,8 @@ import type { MothRow } from '../moth.ts';
 import type { Beat, DirectLayout, Floor, Setting } from './lay.ts';
 
 export const MOTH_TOY = '8-95';
+/** the same in its paint (mothPaintLayout): a number of its own, so the gray one stays gray */
+export const MOTH_PAINT_TOY = '8-96';
 /** the first bank's end; her line over a bank, and where she waits past its edge; how deep her buds stand under her line */
 export const MOTH_ROW = { edge: 900, line: 128, waits: 150, deep: 250, bank: 430, /** before the last gap: room for the look at it */ look: 640 } as const;
 export const FIRST_GAP = { gap: 700, /** so high that nobody gets over without her flower, the leaf held or not (DIRECT-55) */ up: 230, line: 214, waits: 140, bud: 170, near: 50, /** the last push has its light too: a bud so far before the ledge */ home: 100, homeNear: 46, /** ... and it throws her back a little, never into the rock */ homeOn: -60, /** so long she can hold him here (s) */ holds: 1.8 } as const;
@@ -110,3 +112,5 @@ export function mothLayout(part: MothPart, _s: Setting): DirectLayout {
   return { width, height: H, spawn: { x: 200, floor: F0 }, exit: { x: moon ? width - 120 : x - 60, floor: F }, // (the level's wall stands at it: past the moon)
     gray: 'night', shrineQuiet: true, fall: 'heart', beats, moths, ...(moon ? { endsSelf: true as const, greatMoth: { x: x + GREAT_MOON.off, y: F - GREAT_MOON.up, r: GREAT_MOON.r } } : {}) };
 }
+/** 8-5 IN ITS PAINT (ART-W6, a trial): World 8's boughs, the starry night with no moon in it */
+export const mothPaintLayout = (part: MothPart, s: Setting): DirectLayout => { const { gray: _gray, ...l } = mothLayout(part, s); return { ...l, /* (upright the edge's shade the right way round: the moon was gray) */ lean: true as const, beats: l.beats.map((b) => ({ ...b, floors: b.floors?.map((f) => ({ ...f, style: "moss_stone" as const })) })) }; };

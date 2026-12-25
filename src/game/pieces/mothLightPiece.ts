@@ -4,6 +4,7 @@
  * FROM LAMP TO LAMP (the lead, 12-24): two jars over one gap. He lets go of her at the first, into the dark; it goes out, the second lights up, and she comes after him, catches him, and goes round it the other way.
  * No stage id, world number or x of its own.
  */
+import { mothPaint, mothPic, mothReady, stalk } from '../mothArt.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import { sound } from '../audio.ts';
 import { FreshThumb } from '../freshThumb.ts';
@@ -236,18 +237,20 @@ export const FLICKER = 2;
 export const flicker = (left: number): number => { const u = FLICKER - left; return u <= 0 ? 1 : 0.62 + 0.38 * Math.cos(u * (14 + 3 * u)); };
 /** gray: an empty hook on its string, where a jar belongs */
 function drawHook(ctx: CanvasRenderingContext2D, x: number, y: number): void {
-  ctx.save(); ctx.translate(x, y); ctx.strokeStyle = '#6f7a6a'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(0, -58); ctx.lineTo(0, -900); ctx.stroke();
-  ctx.strokeStyle = '#d9d4c0'; ctx.lineWidth = 5; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(0, -60); ctx.arc(-9, -42, 10, -0.4, Math.PI * 0.95); ctx.stroke(); ctx.restore();
+  ctx.save(); ctx.translate(x, y); ctx.strokeStyle = '#6f7a6a'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(0, -58); ctx.lineTo(0, -900); const paint = mothReady(); if (paint) stalk(ctx, 4); else ctx.stroke();
+  ctx.strokeStyle = '#d9d4c0'; ctx.lineWidth = 5; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(0, -60); ctx.arc(-9, -42, 10, -0.4, Math.PI * 0.95); if (paint) stalk(ctx, 5, true); else ctx.stroke(); ctx.restore();
 }
 /** gray: a jar on a string, fireflies in it; lit they are awake. `from`: its string hangs from there */
 function drawLamp(ctx: CanvasRenderingContext2D, x: number, y: number, lit: number, t: number, from?: { x: number; y: number }): void {
   ctx.save(); ctx.translate(x, y);
   if (lit > 0) { const g = ctx.createRadialGradient(0, 0, 10, 0, 0, 190); g.addColorStop(0, `rgba(255,226,130,${0.5 * lit})`); g.addColorStop(1, 'rgba(255,226,130,0)'); ctx.fillStyle = g; ctx.fillRect(-190, -190, 380, 380); }
-  ctx.strokeStyle = '#6f7a6a'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(0, -30); if (from) ctx.lineTo(from.x - x, from.y - y); else ctx.lineTo(0, -900); ctx.stroke();
+  ctx.strokeStyle = '#6f7a6a'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(0, -30); if (from) ctx.lineTo(from.x - x, from.y - y); else ctx.lineTo(0, -900);
+  if (mothReady()) { stalk(ctx, 4); mothPic(ctx, 'jar-dark'); if (lit > 0) { const a = ctx.globalAlpha; ctx.globalAlpha = a * Math.min(1, lit * 1.4) * (0.9 + 0.1 * Math.sin(t * 5)); mothPic(ctx, 'jar-lit'); ctx.globalAlpha = a; } ctx.restore(); return; }
+  ctx.stroke();
   ctx.fillStyle = lit > 0.3 ? '#fff0b8' : '#55555f'; ctx.strokeStyle = '#8b8b96'; ctx.lineWidth = 4;
   ctx.beginPath(); ctx.ellipse(0, 4, 24, 30, 0, 0, 7); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.moveTo(-15, -26); ctx.lineTo(15, -26); ctx.stroke();
   ctx.fillStyle = lit > 0.3 ? '#e79a2b' : '#77777f'; for (let k = 0; k < 5; k++) { ctx.beginPath(); ctx.arc(13 * Math.sin(t * (lit ? 3 : 0.4) + k * 1.9), 4 + 16 * Math.cos(t * (lit ? 2.3 : 0.3) + k * 2.7), 3.5, 0, 7); ctx.fill(); }
   ctx.restore();
 }
 
-export const MOTH_LIGHT_PIECE: PieceKind = { id: 'mothLight', start: (stage, host) => (stage.moths?.[0]?.lamps ? new MothLightPiece(host, stage.moths[0]) : null) };
+export const MOTH_LIGHT_PIECE: PieceKind = { id: 'mothLight', start: (stage, host) => ((mothPaint.on = !stage.gray), stage.moths?.[0]?.lamps ? new MothLightPiece(host, stage.moths[0]) : null) };

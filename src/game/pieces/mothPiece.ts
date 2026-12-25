@@ -2,6 +2,7 @@
  * pieces/mothPiece — THE OFFENDED MOTH on the piece hook (moth.ts has the rule; ENG-W5F, 8-5's gray toy). While he hangs from her this piece places him, and the engine's own second hop is the kick off
  * her: it reads his flick as ever, and its hop becomes `MOTH.up`. No stage id, world number or x of its own. `log`: every take, kick and miss (game time), for the hands and the tests.
  */
+import { flowerPetal, MOTH_INK, mothPaint, mothPic, mothReady, mothWings, paintGreat, stalk } from '../mothArt.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import { sound } from '../audio.ts';
 import { FreshThumb } from '../freshThumb.ts';
@@ -384,7 +385,7 @@ export class MothPiece implements StagePiece {
 /** over his head; and over hers too, as long as they are together: never across her face */
 export function overHer(host: PieceHost, m: Moth): { x: number; y: number } { const p = host.player, near = Math.max(0, Math.min(1, (170 - Math.abs(p.x - m.x)) / 60)), y = p.y - 104, top = Math.min(y, m.y - 58); return { x: p.x, y: y + (top - y) * near }; }
 /** gray: a young root at the edge of a bank, for his hand on the way up */
-function drawRoot(ctx: CanvasRenderingContext2D, x: number, y: number): void { ctx.save(); ctx.translate(x, y); ctx.strokeStyle = '#6f7a6a'; ctx.lineWidth = 9; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(34, 4); ctx.quadraticCurveTo(4, -8, -8, -40); ctx.quadraticCurveTo(-14, -66, -2, -86); ctx.moveTo(6, 2); ctx.quadraticCurveTo(-16, 6, -14, 46); ctx.stroke(); ctx.restore(); }
+function drawRoot(ctx: CanvasRenderingContext2D, x: number, y: number): void { ctx.save(); ctx.translate(x, y); ctx.strokeStyle = '#6f7a6a'; ctx.lineWidth = 9; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(34, 4); ctx.quadraticCurveTo(4, -8, -8, -40); ctx.quadraticCurveTo(-14, -66, -2, -86); ctx.moveTo(6, 2); ctx.quadraticCurveTo(-16, 6, -14, 46); if (mothReady()) stalk(ctx, 9, true); else ctx.stroke(); ctx.restore(); }
 
 /** what he says to her, over his head, 1 s */
 export function sayWords(ctx: CanvasRenderingContext2D, s: { text: string; t: number }, host: PieceHost, over = { x: host.player.x, y: host.player.y - 104 }): void {
@@ -405,6 +406,7 @@ const wobble = (t: number): number => { const u = t - SHUT.waits; return u < 0 ?
 export function drawPetal(ctx: CanvasRenderingContext2D, x: number, y: number, got: number, t: number, big = 1): void {
   if (got > 0.25) return;
   ctx.save(); ctx.translate(x, y + 3 * Math.sin(t * 2.2)); ctx.scale(big, big); ctx.rotate(0.5 + 0.2 * Math.sin(t * 1.7)); ctx.globalAlpha = got ? 1 - got * 4 : 1; if (got) ctx.scale(1 + got * 3, 1 + got * 3);
+  if (mothReady()) { ctx.translate(0, 13); mothPic(ctx, 'petal-his', 0.5); ctx.restore(); return; }
   ctx.fillStyle = '#f3c6d3'; ctx.strokeStyle = '#55555c'; ctx.lineWidth = 2.5;
   ctx.beginPath(); ctx.moveTo(0, 13); ctx.quadraticCurveTo(-14, 0, 0, -14); ctx.quadraticCurveTo(14, 0, 0, 13); ctx.fill(); ctx.stroke(); ctx.restore();
 }
@@ -412,12 +414,15 @@ export function drawPetal(ctx: CanvasRenderingContext2D, x: number, y: number, g
 function drawShut(ctx: CanvasRenderingContext2D, b: BudRow, t: number, up: number): void {
   const beat = t / 0.34, k = Math.floor(beat), u = beat - k, side = k % 2 ? 1 : -1, push = Math.sin(Math.min(1, u * 1.4) * Math.PI) * (t < 0.1 ? t * 10 : 1);
   ctx.save(); ctx.translate(b.x, b.y);
-  ctx.strokeStyle = '#6f7a6a'; ctx.lineWidth = 9; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(0, 34); ctx.quadraticCurveTo(-26, 200, 6, 620); ctx.stroke();
+  const paint = mothReady();
+  ctx.strokeStyle = '#6f7a6a'; ctx.lineWidth = 9; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(0, 34); ctx.quadraticCurveTo(-26, 200, 6, 620); if (paint) stalk(ctx); else ctx.stroke();
   ctx.translate(0, 36); ctx.rotate(0.05 * side * push); ctx.scale(1 + 0.06 * push - 0.1 * up, 1 + 0.36 * up);
   ctx.fillStyle = '#e6e1ee'; ctx.strokeStyle = '#55555c'; ctx.lineWidth = 3;
+  if (paint) { ctx.save(); ctx.translate(side * 38, -34 - 8 * (k % 3)); ctx.scale((12 + 16 * push) / 17, (15 + 5 * push) / 15); mothPic(ctx, 'bulge'); ctx.restore(); mothPic(ctx, 'shut'); mothPic(ctx, 'cup'); } else {
   ctx.beginPath(); ctx.ellipse(side * 36, -34 - 8 * (k % 3), 12 + 16 * push, 15 + 5 * push, 0, 0, 7); ctx.fill(); ctx.stroke();
   ctx.beginPath(); ctx.moveTo(0, 2); ctx.bezierCurveTo(-62, -4, -52, -66, 0, -72); ctx.bezierCurveTo(52, -66, 62, -4, 0, 2); ctx.fill(); ctx.stroke();
   for (const s of [-1, 1]) { ctx.beginPath(); ctx.moveTo(s * 4, 0); ctx.quadraticCurveTo(s * 30, -36, 0, -71); ctx.stroke(); }
+  }
   // (what she says in there)
   ctx.strokeStyle = '#fffbe8'; ctx.lineWidth = 3.5; ctx.lineJoin = 'round'; ctx.globalAlpha = push;
   ctx.beginPath(); for (let i = 0; i < 6; i++) { const x = side * (62 + i * 6), y = -46 - 8 * (k % 3) + (i % 2 ? -8 : 6); if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y); } ctx.stroke();
@@ -432,13 +437,20 @@ export function drawBud(ctx: CanvasRenderingContext2D, b: BudRow, spent: boolean
   ctx.save();
   ctx.translate(x, y + 16 * give);
   const big = (b.near ?? BUD.near) / BUD.near; if (big > 1) ctx.scale(big, 0.5 + big / 2);
+  const paint = mothReady();
   ctx.strokeStyle = '#6f7a6a'; ctx.lineWidth = 9; ctx.lineCap = 'round';
-  ctx.beginPath(); ctx.moveTo(0, 34); ctx.quadraticCurveTo(-26, 200, 6, 620); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(0, 34); ctx.quadraticCurveTo(-26, 200, 6, 620); if (paint) stalk(ctx); else ctx.stroke();
   // (as bright as the lamps: 'now')
   if (!spent && wide > 0.35) { const k = (wide - 0.35) / 0.65, g = ctx.createRadialGradient(0, -14, 8, 0, -14, 150); g.addColorStop(0, `rgba(255,226,130,${0.55 * k})`); g.addColorStop(1, 'rgba(255,226,130,0)'); ctx.fillStyle = g; ctx.fillRect(-150, -164, 300, 300); }
   if (light) { ctx.fillStyle = 'rgba(255,246,214,0.16)'; ctx.beginPath(); ctx.moveTo(-30, 4); ctx.lineTo(30, 4); ctx.lineTo(BUD.near, -330); ctx.lineTo(-BUD.near, -330); ctx.closePath(); ctx.fill(); }
   // (it leans the way it throws)
   ctx.translate(0, 34); ctx.rotate(lean); ctx.translate(0, -34);
+  if (paint) {
+    // (five petals: one behind, two broad ones, two before them; and the cup they grow out of)
+    const done = spent && open < 0.5;
+    for (const [side, wide_] of [[0, 0], [-1, 1.0], [1, 1.0], [-1, 0.5], [1, 0.5]] as const) { ctx.save(); ctx.translate(0, 34); ctx.rotate(side * (0.16 + wide_ * open)); flowerPetal(ctx, !side || wide_ > 0.9, done, open); ctx.restore(); }
+    ctx.translate(0, 36); mothPic(ctx, 'cup'); ctx.restore(); return;
+  }
   for (const s of [-1, 1]) for (const far of [1, 0]) {
     ctx.save();
     ctx.translate(0, 34);
@@ -459,18 +471,22 @@ export function drawMoth(ctx: CanvasRenderingContext2D, m: Moth, t: number, held
   if (m.bump > 0) { ctx.rotate(0.35 * Math.sin(m.bump * 40) * m.bump * 2); ctx.scale(0.88, 1.1); }
   ctx.rotate(m.mode === 'drop' ? 0.35 * Math.sin(m.t * 26) * Math.max(0, 1 - m.t) : Math.max(-0.2, Math.min(0.2, m.vx / 1200)));
   if (m.mode === 'bud') ctx.scale(1.16, 0.78); else if (m.mode === 'thrown' || m.mode === 'bursts') ctx.scale(0.9, 1.12);
-  for (const s of [-1, 1]) {
+  const paint = mothReady(), line = paint ? MOTH_INK : '#55555c';
+  if (paint) mothWings(ctx, flap);
+  else for (const s of [-1, 1]) {
     ctx.fillStyle = '#a9a9b4';
     ctx.beginPath(); ctx.ellipse(s * 40, -12 - 10 * flap, 34, 20 + 8 * flap, s * (-0.5 - 0.35 * flap), 0, 7); ctx.fill();
     ctx.fillStyle = '#bcbcc6';
     ctx.beginPath(); ctx.ellipse(s * 32, 8 - 5 * flap, 20, 13, s * 0.4, 0, 7); ctx.fill();
   }
-  ctx.fillStyle = '#f4efe2'; ctx.strokeStyle = '#55555c'; ctx.lineWidth = 3;
-  ctx.beginPath(); ctx.ellipse(0, 0, 34, 28, 0, 0, 7); ctx.fill(); ctx.stroke();
+  if (paint) for (const s of [-1, 1]) { ctx.save(); ctx.translate(s * 9, held ? 23 : 19); mothPic(ctx, 'foot'); ctx.restore(); if (!back) { ctx.save(); ctx.scale(s, 1); ctx.translate(8, -21); ctx.rotate(-0.1 - 0.12 * flap + 0.5 * cross); mothPic(ctx, 'feeler', 1.25); ctx.restore(); } }
+  ctx.fillStyle = '#f4efe2'; ctx.strokeStyle = line; ctx.lineWidth = 3;
+  if (paint) mothPic(ctx, back ? 'back' : 'body', 0.98); else { ctx.beginPath(); ctx.ellipse(0, 0, 34, 28, 0, 0, 7); ctx.fill(); ctx.stroke(); }
   // (her feet: what he holds)
-  ctx.beginPath(); for (const s of [-1, 1]) { ctx.moveTo(s * 9, 26); ctx.lineTo(s * 9, held ? 40 : 35); } ctx.stroke();
+  if (!paint) { ctx.beginPath(); for (const s of [-1, 1]) { ctx.moveTo(s * 9, 26); ctx.lineTo(s * 9, held ? 40 : 35); } ctx.stroke(); }
   // (she has turned her back: the back of her head, and a tuft)
   if (back) {
+    if (paint) { ctx.restore(); return; }
     ctx.beginPath(); for (const s of [-1, 0, 1]) { ctx.moveTo(s * 7, -20); ctx.quadraticCurveTo(s * 10 + 4, -32, s * 9 + 10, -36); } ctx.stroke();
     ctx.strokeStyle = '#c9c1ad'; for (const y of [-6, 4, 14]) { ctx.beginPath(); ctx.arc(0, y - 26, 34, 0.9, Math.PI - 0.9); ctx.stroke(); }
     ctx.restore();
@@ -479,10 +495,10 @@ export function drawMoth(ctx: CanvasRenderingContext2D, m: Moth, t: number, held
   const down = held ? 6 : some && m.mode === 'looks' && m.wears!.t < 1.75 ? 9 : 0;
   for (const s of [-1, 1]) {
     ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.ellipse(s * 12, -5, 9, 10, 0, 0, 7); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = '#26262b'; ctx.beginPath(); ctx.arc(s * 12 + (held ? 0 : 3 * look), -5 + down * 0.6, 4, 0, 7); ctx.fill();
+    ctx.fillStyle = '#26262b'; ctx.beginPath(); ctx.arc(s * 12 + (held ? 0 : 3 * look), -5 + down * 0.6, paint ? 5 : 4, 0, 7); ctx.fill(); if (paint) { ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(s * 12 + (held ? 0 : 3 * look) - 1.6, -6.8 + down * 0.6, 1.6, 0, 7); ctx.fill(); }
     // (her brows come down)
     ctx.beginPath(); ctx.moveTo(s * 23, -19 - 3 * (1 - cross)); ctx.lineTo(s * 4, -19 + 9 * cross); ctx.lineWidth = 4; ctx.stroke(); ctx.lineWidth = 3;
-    ctx.beginPath(); ctx.moveTo(s * 7, -26); ctx.quadraticCurveTo(s * 12, -44, s * 22, -46 + 3 * flap); ctx.stroke();
+    if (!paint) { ctx.beginPath(); ctx.moveTo(s * 7, -26); ctx.quadraticCurveTo(s * 12, -44, s * 22, -46 + 3 * flap); ctx.stroke(); }
   }
   // (his petals round her neck: each comes in a small bow from his pouch)
   if (m.wears) for (let k = 0; k < m.wears.of; k++) {
@@ -496,6 +512,7 @@ export function drawMoth(ctx: CanvasRenderingContext2D, m: Moth, t: number, held
     const W = m.wears, u = Math.max(0, Math.min(1, (W.t - k * FRIEND.each) / FRIEND.flies)); if (u <= 0) continue;
     const v = u * u * (3 - 2 * u), a = Math.PI / 2 - (k - (W.of - 1) / 2) * 0.5, x = 35 * Math.cos(a), y = 28 * Math.sin(a) + 2, x0 = W.x - m.x, y0 = W.y - m.y;
     ctx.save(); ctx.translate(x0 + (x - x0) * v, y0 + (y - y0) * v - 46 * Math.sin(Math.PI * v)); ctx.rotate((1 - v) * 5 + (Math.PI / 2 - a)); ctx.scale(0.8, 0.8);
+    if (paint) { ctx.translate(0, 14); mothPic(ctx, 'petal-his', 0.54); ctx.restore(); continue; }
     ctx.fillStyle = '#f3c6d3'; ctx.strokeStyle = '#55555c'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(0, 13); ctx.quadraticCurveTo(-14, 0, 0, -14); ctx.quadraticCurveTo(14, 0, 0, 13); ctx.fill(); ctx.stroke(); ctx.restore();
   }
   ctx.beginPath(); if (m.glad) ctx.arc(0, 8, 8, Math.PI * 0.15, Math.PI * 0.85); else ctx.arc(0, 15 + 4 * cross, 7, Math.PI * 1.15, Math.PI * 1.85); ctx.stroke();
@@ -510,6 +527,7 @@ function drawGreat(ctx: CanvasRenderingContext2D, O: NonNullable<MothPiece['moon
   ctx.save();
   ctx.translate(O.x, O.y + (t < 0 ? 0 : 3 * Math.sin(t * 7) * Math.max(0, 1 - t)));
   if (t < GREAT.wings) { const g = ctx.createRadialGradient(0, 0, r * 0.9, 0, 0, r * 1.8); g.addColorStop(0, 'rgba(251,246,228,0.32)'); g.addColorStop(1, 'rgba(251,246,228,0)'); ctx.fillStyle = g; ctx.fillRect(-2 * r, -2 * r, 4 * r, 4 * r); }
+  if (mothReady('great')) { paintGreat(ctx, r, eyes, wings, flap); ctx.restore(); return; }
   if (wings > 0) for (const s of [-1, 1]) {
     ctx.save(); ctx.scale(s * wings, 1);
     ctx.fillStyle = '#b4b2c4'; ctx.strokeStyle = '#55555c'; ctx.lineWidth = 4;
@@ -533,4 +551,4 @@ function drawGreat(ctx: CanvasRenderingContext2D, O: NonNullable<MothPiece['moon
   ctx.restore();
 }
 
-export const MOTH_PIECE: PieceKind = { id: 'moth', start: (stage, host) => (stage.moths?.length && !stage.moths.some((r) => r.along || r.lamps || r.meets) ? new MothPiece(host, stage.moths, stage.greatMoth) : null) };
+export const MOTH_PIECE: PieceKind = { id: 'moth', start: (stage, host) => ((mothPaint.on = !stage.gray), stage.moths?.length && !stage.moths.some((r) => r.along || r.lamps || r.meets) ? new MothPiece(host, stage.moths, stage.greatMoth) : null) };
