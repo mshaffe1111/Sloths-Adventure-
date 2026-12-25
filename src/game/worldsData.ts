@@ -399,6 +399,7 @@ export function generateAllLevels(): LevelConfig[] {
         ...(travel ? { travel } : {}),
         ...(spec?.asides === false ? { asides: false as const } : {}),
         ...(spec?.noTrail ? { noTrail: true as const } : {}),
+        ...(spec?.map ? { map: spec.map } : {}),
         ...(objType === 'boss_lair' && world.lair ? { goalWords: world.lair.goalWords } : {}),
       });
     });
