@@ -18,7 +18,7 @@ import { readWalk } from './walkjumps.mjs';
 import { padOf } from './walkpad.mjs';
 import { readList } from './walklist.mjs';
 const { chromium } = createRequire(import.meta.url)('playwright');
-const [out, how, thr, max, ...who] = process.argv.slice(2), BLOCK = 12, sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const [out, how, thr, max, ...who] = process.argv.slice(2), BLOCK = Number(process.env.BLOCK ?? 12), sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const browsers = [];
 const roadOf = (id) => { const f = new URL(`./roads/${id}.json`, import.meta.url); return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : null; };
 const pages = await Promise.all(who.map(async (w) => {
@@ -92,7 +92,7 @@ for (const q of pages) console.log(q.name, q.id, how, JSON.stringify(q.info));
 // (a road that is played cannot go round again: it ends the walk, and only the others go round)
 const played = pages.filter((q) => q.info.played).map((q) => q.info.frames), n = Math.min(+max, played.length ? Math.max(...played) : Math.max(...pages.map((q) => q.info.frames)));
 for (let i = 0, t = 0; i < n; i += BLOCK, t++) for (let k = 0; k < pages.length; k++) { const q = pages[(k + t) % pages.length]; if (q.info.played && i >= q.info.frames) continue; /* (its road is at its end: each is walked whole, whoever is beside it) */ const lap = Math.floor(q.info.frames / BLOCK) * BLOCK || q.info.frames, j = q.info.played ? i : i % lap; if (i && !j) await q.p.evaluate(() => { const was = window.__cams; window.__cams = []; for (let g = 0; g < 45; g++) window.__pair(0, 1); window.__cams = [...was, null]; }); q.r.push(...await q.p.evaluate(([a, c]) => window.__pair(a, c), [j, BLOCK])); }
-const seen = readWalk(await Promise.all(pages.map(async (q) => ({ name: q.name, id: q.id, ...(await q.p.evaluate(() => ({ at: window.__cams, lost: window.__lost ?? 0, set: window.__set, gone: window.__gone, played: !!window.__sim }))) }))));
+const seen = readWalk(await Promise.all(pages.map(async (q) => ({ name: q.name, id: q.id, doors: await q.p.evaluate(async () => { const st = window.__engine().currentStage; return st.golemHalls ? (await import('/src/game/hallView.ts')).hallDoorsThrough(st) : []; }), ...(await q.p.evaluate(() => ({ at: window.__cams, lost: window.__lost ?? 0, set: window.__set, gone: window.__gone, played: !!window.__sim }))) }))));
 for (const q of pages) if (q.info.played) q.list = readList(q.id, new Set(await q.p.evaluate(() => [...window.__seen])));
 for (const q of pages) if (q.list) { console.log(how, `${q.name} ${q.id}: ${q.list.line}`); if (!q.list.missing || q.list.missing.length) { seen.lines.push(`${q.name} ${q.id} REFUSED: ${q.list.missing ? 'not all of the level was set off' : 'its list is not written yet'}`); if (!seen.refused.includes(q.name)) seen.refused.push(q.name); } }
 for (const l of seen.lines) console.log(how, l);

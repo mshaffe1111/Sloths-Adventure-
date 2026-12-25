@@ -82,8 +82,25 @@ Over 85 ms: 7-6 sideways 6, now none in both walks; 7-2 sideways 8, now none in 
 
 Tried and thrown out: 7-6's carving board through the plain filter (31.8 against 31.6 ms); the plain filter farther out (LEAN_FROM 0.8: the sentries turn grainy).
 
-Still to do:
-the first second of the other nine levels after the title card; darkBots.test.ts on 9eb0caf9a, if it is not through tonight; three walks each way of 7-4 and 7-7 and a cure only for a frame that comes back: the single long frames in 7-4 (x 3,329 the floor breaks; x 7,371 y 5,402; x 6,631 y 7,336) and 7-7 (x 1,693, x 984).
+## 12-25: the frames that come back every time, and the first second
+
+**The start of 7-4, again on a quiet machine.** Sideways, 8 starts each: before 116d7660e one or two frames of 51 to 63 ms in the first second at every start; after, none over 50 in 95 frames. (The 50 to 115 ms above was measured with walks running beside it.) Its title card stays up about a quarter of a second longer.
+**The title card** (REL-52's find): processor slowed 4 times, the longest standstill under 7-4's card was 1.8 to 2.5 s before, 2.7 to 3.2 with 116d7660e, 1.9 to 2.7 with 781a2e4c7 (one picture at a time). What is left is the level being built, older than this work. Whether the leaf stands still meanwhile: not known, the screen recording stops there too.
+
+**7-4 and 7-7, three walks each way.** Four frames came back in all three:
+
+| where | before | now | |
+|---|---|---|---|
+| 7-7 sideways, x 1,136 | 85 to 98 ms | gone | 15f05f2fd: the hanging creeper's picture comes with the level; it was fetched and unpacked as he first saw it |
+| 7-7 upright, x 1,761 | 82 to 84 ms | gone | the same |
+| 7-4, the floor breaks, x 3,329 | upright 82 to 104 ms, sideways 47 to 77 | 30 to 44, 22 to 32 (three walks each way) | 4131a6749: the ground without that floor is painted while it cracks, one square a frame. 24 squares compared, 0 px off |
+| 7-4 upright, x 6,737 | 79 to 109 ms | nothing to cure | the tool: see below |
+
+**THE TOOL MISLED HERE.** The walk runs 12 frames in one go, and the browser puts canvas work off till such a go ends or somebody reads the picture. Work the game spreads over several frames (a backdrop strip cut in six turns) then falls due in one. `BLOCK=1` walks each frame by itself, as play does; that frame was then 28 ms at most, twice. **A long frame found in blocks is looked at with BLOCK=1 before anyone cures it.** The counts over 50 ms in the tables above were all walked in blocks of 12, 4-3 beside them too.
+
+**The first second after the title card, in the real page:** all ten levels, sideways three starts and upright two, 95 frames each: no frame over 50 ms but two single ones (7-1 sideways 63 ms, not again in 4 fresh pages; 7-7 upright 58 ms, one start of two). Nothing to cure.
+
+**Lock, seeds, draw check: NOT RUN** (this session may not run them).
 
 ---
 Below: the first sheet, 12-23, on gray levels. **Its numbers are too low for a painted level: a gray one draws no edge shade.**
