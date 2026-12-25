@@ -1,5 +1,5 @@
 /**
- * THE MONARCH BY A FINGER (8-10's gray toy; DIRECT-65): node tools/testlink/monarchshoot.mjs <out dir> [up|side] [normal|easy] [feather=3; 4: he dares, till Dot hides her eyes] [late=0.3] [shut=2.3] [below] [strip] [round=1; 2, 3: only that one] [both: all three, one after the other] [on=1: round three, so many stops past her next] [far: round two, the flower behind her back] [left, right: which thumb] [idle: round two, he dreams and stands] [stays=1: round two, so long he stands about by her (s)]
+ * THE MONARCH BY A FINGER (8-10's gray toy; DIRECT-65): node tools/testlink/monarchshoot.mjs <out dir> [up|side] [normal|easy] [feather=3; 4: he dares, till Dot hides her eyes] [late=0.3] [shut=2.3] [below] [strip] [round=1; 2, 3: only that one] [both: all three, one after the other] [on=1: round three, so many stops past her next] [far: round two, the flower behind her back] [looks=2.5: round three, so long he sleeps to look (s)] [left, right: which thumb] [idle: round two, he dreams and stands] [stays=1: round two, so long he stands about by her (s)]
  * On the built page (build.py --toy w810), real touch events in real time, ONE thumb: it rests on the glass (his eyes are open), lifts at the feather, comes back when he has seen, and drags to where
  * she hangs, flicking up as it goes. `feather=0` never lifts. `below`: he does not go up for the third page. `strip`: a picture every 400 ms.
  */
@@ -33,7 +33,7 @@ for (;;) {
   if (s.mode === 'won' || s.pages >= num('upto', 99) || Date.now() - t0 > MOST * 1000) { await wait(900); await shot('won'); console.log(how, set, 'feather', FEATHER, s.mode === 'won' ? 'WON' : 'not won', s.t.toFixed(1), 's, pages', s.pages, 'came', s.comes, 'too far', s.far, 'taken', s.taken, 'hp', s.hp); break; }
   if (s.three) { // round three: sleeps till he has seen her round, goes to a stop, hangs himself up, shuts his eyes on the beat
     if (s.mode === 'reads' || s.mode === 'carries' || s.mode === 'stands') { to = null; await wait(20); continue; }
-    if (to === null) { await up(); if (s.off >= 2.5) { to = s.known; for (let j = 0; j < num('on', 1); j++) to = s.after[to]; console.log('  ', s.t.toFixed(1), 'she goes to', s.known, 'he to', to); } else await wait(20); continue; }
+    if (to === null) { await up(); if (s.off >= num('looks', 2.5)) { to = s.known; for (let j = 0; j < num('on', 1); j++) to = s.after[to]; console.log('  ', s.t.toFixed(1), 'she goes to', s.known, 'he to', to); } else await wait(20); continue; }
     if (s.hold === to) { if (s.tohim && s.up >= FEATHER) { if (on) { await wait(LATE); await up(); } } else if (on && dir) await steer(0); await wait(16); continue; }
     await down(); if (s.hold !== null) { await flick(); continue; }
     const Q = s.stops[to], rise = s.floor - s.y, high = Q.row === 1; let x = Q.x;

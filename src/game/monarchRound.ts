@@ -10,7 +10,7 @@ import { Monarch, MONARCH, type Dreams, type Him, type MonarchEvent, type Monarc
 
 export const ROUND = {
   /** from one perch to the next, and how long she hangs there (s): once round is 10 s, no more, for whoever stays where he missed her (W8-PITCH-1: 21 s was a wait) */
-  flies: { normal: 2.9, easy: 2.9 }, rests: { normal: 0.4, easy: 0.4 },
+  flies: { normal: 2.9, easy: 3.6 }, rests: { normal: 0.4, easy: 0.7 }, /* (Easy: a quarter slower, and time to see her sit; the lead, 12-24) */
   /** the four beats, so long before she is there (s): even, as in round one */
   beats: [2.8, 2.1, 1.4], dare: 0.7,
   /** he has a bough only since so long as she lands: he came too late, she takes nobody who is just coming (s) */
@@ -49,6 +49,8 @@ export class MonarchRound extends Monarch {
   tells = false; private lands = 0; private told = false;
   /** times she has read by him; and this time a second page sticks out of her book, which she will put back: he shut them early */
   visits = 0; teases = false;
+  /** HOW ONE GETS TWO, once: after his first single page, while two may still be had, the next flight he watches asleep to its end has a thumb beside her ring, that comes off the glass just before she is there, and two pages */
+  how: 'no' | 'on' | 'done' = 'no'; howAt = 0; /** since she was there (s) */ howT = 0;
   private lifted = Infinity;
   constructor(row: MonarchRow, easy: boolean) { super(row, easy); const q = this.stop(this.stops.length - 1); this.x = q.x; this.y = q.y; }
   get stops(): readonly number[] { return this.row.round![this.easy ? 'easy' : 'normal']; }
@@ -92,6 +94,9 @@ export class MonarchRound extends Monarch {
     if (this.hold === null) { this.hold = this.catches(him); this.held = 0; if (this.hold !== null) { this.lands = 0; if (this.mode === 'hangs' && this.k === this.hold) this.missed(); } } else this.held += dt;
     if (!was && this.off > 0) this.lifted = this.tohim ? this.eta : Infinity;
     if (this.asleep) this.known = this.mode === 'comes' ? this.k : this.then;
+    if (this.how === 'no' && this.asleep && this.mode === 'comes' && this.eta > 1.2 && this.visits > 0 && !this.count.dared && this.rest > 1) { this.how = 'on'; this.howAt = this.k; this.howT = -this.eta; }
+    // (it stays 1.4 s after she is there: long enough to see the two pages; whoever opens his eyes before that sees it another time)
+    if (this.how === 'on') { this.howT += dt; if (this.howT > 1.4) this.how = 'done'; else if (!this.half) this.how = this.howT > 0.5 ? 'done' : 'no'; }
     switch (this.mode) {
       case 'waits': if (this.t >= (this.count.comes ? 0 : ROUND.begins)) { this.fly(); out.push('comes'); } break;
       case 'comes': {

@@ -73,7 +73,8 @@ READ-2 had seen nothing of it, and played it whole, upright on Normal and sidewa
 4. **Easy reads her last line**: rounds two and three leave out their first page there; round one keeps its first.
 5. **Every page is on her in round two.** Who let go before she came was shown none (her count of pages stood at 0). Mine, and a test holds it now.
 6. **The thumb comes OFF the glass** (`the-thumb-comes-off.jpg`): it lies there already, on a spot of light; it goes up and away, once; an arrow says which way. No ring runs out any more: that is how a tap is drawn.
-7. Small: the note goes up over the bough as he drops off; the empty windows are seen on the purple; Dot's words stand over the tips of her feathers; he never hangs from beyond a bough's end; "She only stops when your eyes are shut." comes in round two only when she has just taken him.
+7. W8-PITCH-1, who said YES to all three rounds of 565269efd, asked for two more. **How one gets two pages** is shown once (`round-three-how-two.jpg`), in his dream, after his first single page: a thumb by her ring comes off the glass just before she is there, and two pages come. Whoever opens his eyes before that sees it another time. Not on Easy: there only one page is left by then, and two cannot be had. **On Easy round three** she flies a quarter slower and sits 0.7 s at each ring (once round 13 s; Normal 10 s).
+8. Small: the note goes up over the bough as he drops off; the empty windows are seen on the purple; Dot's words stand over the tips of her feathers; he never hangs from beyond a bough's end; "She only stops when your eyes are shut." comes in round two only when she has just taken him.
 
 # The seam: from round one into round two
 **Not seen by a person yet.** `the-seam-upright.jpg` (its first picture has Dot's first line in it only because the script jumped straight to page three). Page three read, they hang there a moment; she lets go of the bough, turns over, takes him up in her feet, asleep, and is off with him; it goes dark; round two opens with her bringing him down, hanging him into the first flower, and going up again. 2.1 s and 1.0 s, no word, and then he has his hands. The same when she has carried him in round two: into the flower. Round one alone ends with her carrying him off.
@@ -133,8 +134,8 @@ normal one after, 3       WON 36 s  hearts 0 longest wait 4.9   (at three differ
 normal stays, at once     WON 53 s  hearts 0 longest wait 15.8
 normal after, white       WON 27 s  hearts 0 two pages once
 normal never shuts        --- 150 s taken 13 hearts 13
-easy one after, 3         WON 24 s  hearts 0
-easy stays, at once       WON 34 s  hearts 0 longest wait 15.8
+easy one after, 3         WON 28 s  hearts 0
+easy stays, at once       WON 41 s  hearts 0 longest wait 20.3
 ```
 **Not sure:**
 - **My hands are quicker than the 1:10 the lead asked for the plain way**; they never hesitate. A person will say.

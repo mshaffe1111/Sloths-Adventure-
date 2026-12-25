@@ -447,6 +447,12 @@ export class MonarchPiece implements StagePiece {
     c.restore();
     // (the third page is one bough up: the lights run up the steps on his side)
     if (!R3 && m.pages >= 2 && p.y > R.boughs[0].y + 4) for (const o of R.boughs) if (o.row === 2) for (let i = 0; i < 4; i++) { const x = o.x0 + ((i + 0.5) * (o.x1 - o.x0)) / 4, on = o.y > p.y - 100 && o.y < p.y - 12 ? 1 : Math.max(0, Math.sin(t * 5 - Math.abs(x - R.start) / 70)); point(X(x), Y(o.y) - 3 * on, 2 + 2.4 * on, 0.4 + 0.6 * on, C.gold); }
+    // (ONCE: HOW ONE GETS TWO. A thumb by her ring, that comes off as she is about to be there; and then two pages, under her)
+    if (R3 && R3.how === 'on') {
+      const g = R3.stop(R3.howAt), lifts = Math.max(0, ROUND.dare + R3.howT), left = X(g.x) > v.w / 2, x = X(g.x) + (left ? -70 : 70), y = Y(g.y) + 62 * k + 30, pop = Math.max(0, Math.min(1, (lifts - 0.55) / 0.25));
+      c.globalAlpha = a; c.save(); c.translate(x, y); c.scale(left ? -0.72 : 0.72, 0.72); this.thumb(c, 0, 0, lifts > 0 ? 0.45 + lifts * 1.6 : 0); c.restore();
+      if (pop > 0) { const px = X(g.x), py = Y(g.y) + 62 * k + (tall ? 84 : 62); c.globalAlpha = 0.3 * pop; c.fillStyle = C.gold; c.beginPath(); c.arc(px, py, 40 * pop, 0, 7); c.fill(); c.globalAlpha = 1; for (const s of [0, 1]) { c.save(); c.translate(px - 13 + s * 26, py - s * 5); c.scale(1.15 * pop, 1.15 * pop); this.sheet(c, 0, 0, s ? 0.18 : -0.14); c.restore(); } }
+    }
     c.globalAlpha = 1;
   }
 

@@ -229,7 +229,7 @@ test('round three: he looks, goes where she is going to be, hangs himself up and
 test('round three: once round is 10 s at most; who jumps up beside her hangs there and is not taken; a second flick at once does not let go, a later one does; "Be there first." once', () => {
   for (const easy of [false, true]) {
     const at: number[] = [], m = new MonarchRound(ROUND_ROW, easy), away = { x: 1240, y: ROUND_ROW.floor, grounded: true }; for (let i = 0; i < 30 * 40; i++) if (m.step(1 / 30, away, true, 1).includes('hangs') && m.k === 0) at.push(i / 30);
-    assert.ok(at.length > 2 && at[1] - at[0] <= 10.3, `${at}`);
+    assert.ok(at.length > 2 && at[1] - at[0] <= (easy ? 13.2 : 10.3), `${at}`); // (Easy flies a quarter slower and sits longer, by ruling)
     for (const eta of [0.5, 0]) { const n = new MonarchRound(ROUND_ROW, easy), q = n.stop(1), him = { x: q.x + 40, y: q.y + 92, grounded: false }; n.spared = true; while (eta ? !(n.mode === 'comes' && n.k === 1 && n.eta <= eta) : !(n.mode === 'hangs' && n.k === 1)) n.step(1 / 30, away, true, 1); let told = 0;
       for (let i = 0; i < 30 * 8; i++) { const out = n.step(1 / 30, him, true, 1); assert.ok(!out.includes('taken') && n.hold === 1, `${eta} ${i / 30}`); if (n.tells) { told++; n.tells = false; } } assert.equal(told, 1); }
   }
@@ -243,6 +243,11 @@ test('round three: who only stays waits longer, nobody is shut out; who goes on 
     assert.ok(now.won && now.hurts === 0 && Math.min(...gaps(now)) > 1.6 * Math.max(...gaps(was)) && Math.max(...gaps(now)) < 2.1 * Math.max(...gaps(was)), `${s} ${gaps(was)} | ${gaps(now)}`);
     const at: number[] = []; let mode = ''; const moves = monarchThree({ on: 1, at: 3, late: 0.3, skips: 0 }, s, 90), same = monarchThree({ on: 1, at: 3, late: 0.3 }, s, 90, (_t, R) => { if (R.mode === 'reads' && mode !== 'reads') at.push(R.k); mode = R.mode; }); assert.equal(new Set(at).size, same.pages, `${at}`); assert.ok(same.won && same.t <= moves.t + 1 && same.t < now.t - (s === 'easy' ? 2 : 8), `${s} moves ${moves.t} ${same.t}, stays ${was.t} ${now.t}`);
   }
+});
+test('round three: how one gets two is shown once, asleep, after the first single page: never before, never on Easy, where one is all that is left, never to who knows', () => {
+  const run = (easy: boolean, dares: boolean) => { const m = new MonarchRound(ROUND_ROW, easy), on: number[] = [], away = { x: 1240, y: ROUND_ROW.floor, grounded: true }; m.spared = true; const go = (s: number, thumb: boolean) => { for (let i = 0; i < s * 30; i++) { m.step(1 / 30, away, thumb, 1); if (m.how === 'on') on.push(m.howT); } };
+    go(12, false); assert.equal(on.length, 0); const q = m.stop(m.k), at = m.k; while (m.mode !== 'comes' || m.k !== at || m.eta < 2) m.step(1 / 30, away, true, 1); const him = { x: q.x + 40, y: q.y + 92, grounded: false }; for (let i = 0; i < 300 && m.pages === 0; i++) m.step(1 / 30, him, !(dares ? m.eta < 0.5 : true) && m.mode === 'comes', 1); assert.ok(m.pages >= 1); if ((m.mode as string) === 'reads') return on; go(14, false); assert.ok(!on.length || m.how === 'done'); return on; };
+  const on = run(false, false); assert.ok(on.length > 60 && Math.max(...on) > 1.3 && Math.min(...on) < -1.2, `${on.length}`); assert.equal(run(true, false).length, 0); assert.equal(run(false, true).length, 0);
 });
 test('round three: the prize is seen: shut early, from her second reading on (Easy: the first) a second page is out and goes back; never on the last page, nor when he dared; a sleeper who hangs is never asked for his thumb', () => {
   const seen: string[] = []; for (const s of ['normal', 'easy'] as const) { let was = ''; monarchThree({ on: 0, at: 0, late: 0.3, stays: 0 }, s, 90, (_t, R) => { if (R.mode === 'reads' && was !== 'reads') seen.push(`${s} ${R.pages} ${R.teases}`); was = R.mode; }); }
