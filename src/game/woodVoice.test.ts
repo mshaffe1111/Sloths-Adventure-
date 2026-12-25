@@ -3,7 +3,7 @@ import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { DIRECT_LEVELS } from './direct/registry.ts';
-import { PLACE, WOOD_FULL, WOOD_FULL_ROW, WOOD_FULL_TOY, woodFullLayout, WOOD_ALL_ROW, WOOD_ALL_TOY, WOOD_ONE, WOOD_ONE_ROW, WOOD_LAST, WOOD_LAST_ROW, WOOD_LAST_TOY, WOOD_SLEEP, WOOD_SLEEP_TOY, woodAllLayout, woodLastLayout, woodSleepLayout } from './direct/woodVoiceHarness.ts';
+import { DOOR_SAYS, PLACE, WOOD_FULL, WOOD_FULL_ROW, WOOD_FULL_TOY, woodFullLayout, WOOD_ALL_ROW, WOOD_ALL_TOY, WOOD_ONE, WOOD_ONE_ROW, WOOD_LAST, WOOD_LAST_ROW, WOOD_LAST_TOY, WOOD_SLEEP, WOOD_SLEEP_TOY, woodAllLayout, woodLastLayout, woodSleepLayout } from './direct/woodVoiceHarness.ts';
 import { RealPlay, withFixtureConfig, type Pad } from './realPlay.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { setDifficulty } from './difficulty.ts';
@@ -144,6 +144,10 @@ for (const s of ['normal', 'easy'] as const) {
   }));
   test(`${s}: called, and somebody is too far off: the bubble with their faces stands over his head, and does not run out while he is in the air`, () => onWood(s, WOOD_ALL_TOY, (q) => {
     const left = () => (q.k as unknown as { waits: number }).waits; (q.k as unknown as { seen: { x0: number; x1: number } }).seen = { x0: 4000, x1: 4500 }; q.r.stand(4275, F); q.tap(); assert.ok(left() > 1); q.r.stand(4275, F - 300); q.f(); const was = left(); assert.ok(!q.r.p.grounded); for (let i = 0; i < 5; i++) q.f(); assert.equal(left(), was); q.until(() => q.r.p.grounded); q.wait(3); assert.equal(left(), 0);
+  }));
+  test(`${s}: at its big door the wood says its own words, not another world's`, () => onWood(s, WOOD_FULL_TOY, (q) => {
+    const e = q.r.e as unknown as { currentStage: { doorSays?: string }; popups?: unknown }, got: string[] = [], was = (q.r.e as unknown as { addFloatingText(...a: unknown[]): void }).addFloatingText; (q.r.e as unknown as { addFloatingText(...a: unknown[]): void }).addFloatingText = function (this: unknown, ...a: unknown[]) { got.push(`${a[0]} ${a[3]}`); return was.apply(this, a); };
+    assert.equal(e.currentStage.doorSays, DOOR_SAYS); assert.ok(DOOR_SAYS.split(' ').length <= 8); q.W.kids.forEach((k) => { k.mode = 'home'; }); q.r.stand(WOOD_FULL_ROW.door.x + 40, F); q.until(() => got.length > 0, { right: true }, 8); assert.deepEqual(got.filter((t) => !/CHECKPOINT/.test(t)), [`${DOOR_SAYS} #fffbe8`]);
   }));
   test(`${s}: Dot says the first word, in her sleep, at most eight words, till he has called; and never again`, () => onWood(s, ONE, (q) => {
     const said = () => q.W.words.some((w) => w.text === FIRST); assert.ok(FIRST.split(/\s+/).length <= 8); q.wait(1); assert.ok(said()); q.wait(20); assert.ok(said()); assert.equal(q.did('word'), 0); q.to(400); assert.ok(said()); q.tap(); q.f(); assert.ok(!said()); q.wait(5); assert.ok(!said());

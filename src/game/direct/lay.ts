@@ -1049,6 +1049,8 @@ export interface DirectLayout {
   lean?: true;
   /** a GRAY TOY: drawn flat with none of the world's paint (pieces/grayPiece.ts). Never a level */
   gray?: true | 'night';
+  /** its own words at its door, instead of its world's line: at most eight */
+  doorSays?: string;
   /** WHAT GROWS on its floors (grows.ts): [] nothing at all; names: only these; not said: all its world has */
   grows?: readonly string[];
   /** A ROOM WITH ITS OWN LIGHT, its whole view painted by its piece: the world's sky is not drawn under it, and none of its haze, hanging leaves or edge shade is laid over it (7-10: upright they lay brown over the giant and over his one line; DIRECT-65) */
@@ -1255,7 +1257,7 @@ export function withRooms(st: GeneratedStage, make: (platforms: readonly Platfor
 /** the engine's stage for a layout: every row turned into the engine's own record, where the file put it. `setting`: the setting the
  *  layout is played on (its bar's length: Easy stretches it); a layout with a tempo is refused without it */
 export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Setting): GeneratedStage {
-  { const bad = growsFaults(L.grows ?? []); if (bad.length) throw new Error(`direct level ${config.id}: ${bad.join('; ')}`); }
+  { const bad = growsFaults(L.grows ?? []); if (L.doorSays && L.doorSays.trim().split(/\s+/).length > 8) bad.push(`its door says more than eight words: "${L.doorSays}"`); if (bad.length) throw new Error(`direct level ${config.id}: ${bad.join('; ')}`); }
   { const bad = dotFarFaults(L); if (bad.length) throw new Error(`direct level ${config.id}: ${bad.join('; ')}`); }
   const st = withSpire(withNets(layRows(config, L, setting), L.beats), L);
   if (L.arrive !== 'glide') return st;
@@ -2452,7 +2454,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     ...(L.hourOut ? { hourOut: L.hourOut } : {}), // (SCOUT-W6)
     ...(L.dotAway ? { dotAway: true as const } : {}), // (ENG-W6LIGHTS)
     ...(L.lean ? { lean: true as const } : {}), // (ENG-LIGHT)
-    ...(L.grows ? { grows: L.grows } : {}), // (ENG-W6BASKET)
+    ...(L.doorSays ? { doorSays: L.doorSays } : {}), ...(L.grows ? { grows: L.grows } : {}), // (ENG-W6BASKET)
     ...(L.beats.some((b) => b.lessonsWait) ? { lessonsWait: L.beats.filter((b) => b.lessonsWait).map((b) => ({ x0: b.x0, x1: b.x1 })) } : {}), // (ENG-W6A)
     ...(L.shrineQuiet ? { shrineQuiet: true as const } : {}), // (ENG-W6A)
     ...(L.dotFar?.length ? { dotFar: L.dotFar } : {}),

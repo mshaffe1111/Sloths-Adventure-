@@ -358,6 +358,8 @@ export interface GeneratedStage {
   golemBrow?: import('./brow.ts').BrowLaid;
   /** a gray toy: drawn flat, with no paint (pieces/grayPiece.ts) */
   gray?: true | 'night';
+  /** what stands over him as he steps into its door, instead of its world's line (engine.ts SHRINE_LINE): at most eight words, in cream */
+  doorSays?: string;
   /** what may grow along its floors (grows.ts): [] nothing; not said: all its world has */
   grows?: readonly string[];
   /** A ROOM WITH ITS OWN LIGHT, its whole view painted by its piece: the world's sky is not drawn under it, and none of its haze, hanging leaves or edge shade is laid over it (7-10: upright they lay brown over the giant and over his one line; DIRECT-65) */
