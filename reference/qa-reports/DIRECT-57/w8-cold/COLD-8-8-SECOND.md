@@ -1,0 +1,30 @@
+# 8-8, second look (DIRECT-57, 12-25, 3:07 PM)
+
+**Not yet, for one new drawing: the monkey's arm. Everything I sent back is mended.** Take the arm out, or draw it, and it is a yes from me.
+
+`116e17ad0d4b44b1a48832b7586d5b6db614d3a2`, the built page, real touches; a small script steered in the bumping trees, as before. Start to the last tree: Normal upright twice, Easy sideways twice; and more plays only as far as the pretending cat. Not cold any more. No sound heard, no child's thumb.
+
+## 1. The pretender
+- **Does she go only by his doing? Yes.** I touched nothing for about 90 s on Normal and 40 s more on Easy: she stood there. She went when I walked at her, in every play.
+- **Does her line help? Yes, once I am near her.** From her own shelf, or the one below, I walk and she backs away to the bed; I stop and she stops. Now it is a joke I am playing.
+- **From the ground it does nothing.** I did what the line says, looked at her and walked, three times on Normal and three on Easy, right to below her: she did not move a pixel. A child on the ground obeys and nothing happens. Small, and worth a word: she could shuffle one step, from any floor.
+- **Stuck longer than 30 s?** Not when he climbs: about 3 s of climbing, then she goes. Bumping her from below, the old way, also ended well: walking up under her was enough. Standing still, he waits for ever; the line comes back every few seconds.
+
+## 2. The mended places
+| Place | Now |
+|---|---|
+| The owl awake | **Mended.** Wings, body and feet are one bird |
+| The second cat's face | **Mended.** Whole, both ears |
+| The armadillo | **Mended.** No pale line |
+| The blue strips, upright | **Mended.** Dark bark to the edge |
+| The leaf given | **Mended on Normal:** a big leaf, it flies, it lies on the armadillo and then on the nest. I could not miss it |
+
+## 3. "Same cap, same bed."
+**Yes.** It comes the moment the first two caps are on their backs, and stays 5 s. Exactly when I need it.
+
+## 4. New, and worse
+- **The monkey's arm** (`look2-1-the-arm.jpg`, phone sharpness). As the leaf is given, a flat gray pipe comes up behind Pokey's head and over it, with a pink fist as big as his face. No fur, no shading, a thick line, and it is not joined to her: her sleeping head lies beside it. It lasts about two seconds, at the tenderest moment of the level. The cap and the feather fly by themselves and are lovely; the leaf can do the same.
+
+## Not worse, but you should know
+- **On Easy the monkey gave no leaf**, both times: she opened one eye and slept on. The cat gave the cap. The owl's feather set off as I left and did not reach the nest. So an Easy child who goes gently can bring the armadillo to bed with a cap only. I cannot say if the first version did the same.
+- On Easy, in the second tree, I touched nothing for 17 s and four of the five had gone to bed without me; only the pretender was left. Kind to a small child, perhaps too kind.
