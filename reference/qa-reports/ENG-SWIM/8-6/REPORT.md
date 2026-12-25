@@ -3,11 +3,11 @@
 On Matt's phone: the fifth hash, 7:16 PM, code `2a9d450144951fb69a2edbb18e5c0d0ad9dd1605` on t-eng-swim. The section just below is newer and not on his phone. Page: `python3 tools/testlink/build.py --toy w86`. It opens on the PLAIN GRAY SKETCH (no paint, no bar, no hearts); the switch has six empty waves, landing alone, on and on, and the whole flight on the painted wood for the workshop.
 Pictures: `last-bed.webp` (from the last crest to the end, both ways up), `dips-sideways.webp` (the two dips with sleepers, the phone turned), `sketch-upright.webp`, `sketch-sideways.webp`, `whole-upright.webp` (painted, the big shadow still a butterfly in it), `parachute.jpg`. Numbers: `hands.txt`.
 
-## The joined flight (8:40 PM): the three trees are in the whole flight, 18 waves
+## The joined flight (8:33 PM): the three trees are in the whole flight, 18 waves
 Pictures: `breath-upright.webp`, `breath-sideways.webp` (new). They stand after the two dips with sleepers and before the bed between two families. The switch "The tree that breathes" has them alone.
 - **Time:** without a loss about 1:13 (0.3 s) in the fast runs; on the page in real time, two seeds, both hands, both ways up, 76 to 93 s with one to four tries lost.
 - **Hardness:** 40 flights a hand, all 160 there. Lost: 0.3 s 0 in the middle and 3 at most in 9 of 10; 0.5 s 1 and 4. That is one try more than before the trees. 289 steady beats and 100 at random, three minutes each: none gets there.
-- **Floating is no way on, at any of the three trees.** The breath over, the leaf spills (a third faster for a second) and the crown behind the first tree stands 120 px higher. Who only floats comes down short, and the wind takes him back to the tree: no try lost, about five seconds.
+- **Floating is no way on, at any of the three trees.** The breath over, the leaf spills (a third faster for a second) and the crown behind the first tree stands 120 px higher. Who only floats comes down short, and the wind takes him back to the tree: no try lost, about six seconds from leap to leap.
 - **In the picture together:** he and the edge of the next crown, from when he lets go: all the time in the middle flight, 87 % at the worst, on four sizes of phone. The bare bottom of the dip may leave the picture for it. (`tools/inspect/swoopBreathSeen.ts`)
 - **The find is seen in time:** the dead top stands over the valley now, nearer. It is in the picture 2.0 s before he lets go upright, 2.9 s turned; at the worst 1.4 and 2.3 s.
 - **The third tree has two good answers.** Let go early he gets on. From the top he can come up on the dead top, with 0.2 to 0.3 s to open in. A hand that does not mean to comes up there in 26 of 120 flights.
