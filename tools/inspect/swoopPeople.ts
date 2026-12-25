@@ -5,7 +5,7 @@
  *   follower    knows nothing of the treetops while the second shadow is there: folds when he sees it fold, opens when he sees it open
  */
 import type { SwoopPiece } from '../../src/game/pieces/swoopPiece.ts';
-import { bedsOn, SWOOP } from '../../src/game/swoop.ts';
+import { SWOOP } from '../../src/game/swoop.ts';
 
 export type Hand = (q: SwoopPiece, t: number) => boolean;
 export const rng = (s: number) => () => (s = (s * 16807) % 2147483647) / 2147483647;
@@ -26,7 +26,7 @@ export function person(o: Person, seed: number, follows = false): Hand {
       const e = [...q.log].reverse().find((k) => k.what === 'thump' || k.what === 'flank' || k.what === 'soft' || k.what === 'woke' || k.what === 'gust')!, on = c.findIndex((k) => e.x > k.x - k.flat[0] - 40 && e.x < k.x + k.flat[1] + 40);
       // (sailed on past the gap and taken back: sooner, then)
       if (e.what === 'gust') off -= 35 + r() * 20;
-      else if (on >= 0 && c[on].land) { const b = bed(c[on]); if (e.what === 'thump') flare += 12 + r() * 15; else off += (c[on].x + (b[0] + b[1]) / 2 - e.x) * 0.6; }
+      else if (on >= 0 && c[on].land) { const b = bed(q, c[on]); if (e.what === 'thump') flare += 12 + r() * 15; else off += (c[on].x + (b[0] + b[1]) / 2 - e.x) * 0.6; }
       else if (e.what === 'thump' || e.what === 'woke') left += 0.04 + r() * 0.05; else left -= 0.03 + r() * 0.04;
     }
     if (f.mode === 'perch' || f.mode === 'down') { seen.length = 0; due = -1; folded = q.crest - 1; if (f.mode === 'down' || f.stale) { down = false; wait = t + 0.35; } else if (t > wait && (o.blind || breathes(q, o.late))) down = true; return down; }
@@ -40,7 +40,7 @@ export function person(o: Person, seed: number, follows = false): Hand {
     // ── coming down on a crown with a bed
     const next = c.findIndex((k, z) => z > q.crest && (k.land || z === c.length - 1)), L = next === q.crest + 1 ? c[next] : undefined;
     if (L) {
-      const b = bed(L), mid = L.x + (b[0] + b[1]) / 2 + off, nowX = s.x + SWOOP.cruise * o.late, h = L.y - (s.y + s.vy * o.late);
+      const b = bed(q, L), mid = L.x + (b[0] + b[1]) / 2 + off, nowX = s.x + SWOOP.cruise * o.late, h = L.y - (s.y + s.vy * o.late);
       if (down && s.mode === 'glide' && h > 0 && s.x > L.x - L.flat[0] - 330) {
         // (dropped now he comes down about here; sailing on he comes down there: he lets go as soon as the drop is far enough)
         const drop = nowX + (SWOOP.across + 20) * Math.sqrt((2 * Math.max(0, h - 40)) / SWOOP.fall) + 14, sail = nowX + (h / SWOOP.sink) * SWOOP.cruise;
@@ -82,7 +82,7 @@ export function neverLearns(from: number, to: number, seed: number, opens = 250)
     if (due >= 0) return down;
     const next = c.findIndex((k, z) => z > q.crest && (k.land || z === c.length - 1)), L = next === q.crest + 1 ? c[next] : undefined;
     if (L) {
-      const b = bed(L), mid = L.x + (b[0] + b[1]) / 2, x = f.x + SWOOP.cruise * mean, h = L.y - f.y - f.vy * mean;
+      const b = bed(q, L), mid = L.x + (b[0] + b[1]) / 2, x = f.x + SWOOP.cruise * mean, h = L.y - f.y - f.vy * mean;
       if (down && f.mode === 'glide' && h > 0 && f.x > L.x - L.flat[0] - 330) { const drop = x + (SWOOP.across + 20) * Math.sqrt((2 * Math.max(0, h - 40)) / SWOOP.fall) + 14, sail = x + (h / SWOOP.sink) * SWOOP.cruise; if (drop >= mid && sail > mid + 34) { say(false, t); return down; } }
       if (!down && f.mode === 'dive' && f.x > L.x - L.flat[0] - 60) { const v = f.vy + SWOOP.fall * mean; if (L.y - f.y - ((f.vy + v) / 2) * mean < 95 + v * 0.03) say(true, t); return down; }
     }
@@ -94,7 +94,7 @@ export function neverLearns(from: number, to: number, seed: number, opens = 250)
 }
 /** standing on the rim of a tree that breathes he waits till he has seen them begin to breathe out */
 const breathes = (q: SwoopPiece, late: number): boolean => { const l = q.lungs.find((k) => k.i === q.crest); return !l || q.f.y < l.c.y - 20 || (l.out && l.t >= late && l.t < late + 0.35); };
-const bed = (c: SwoopPiece['crests'][number]): [number, number] => bedsOn(c).reduce((a, b) => (b[1] - b[0] > a[1] - a[0] ? b : a));
+const bed = (q: SwoopPiece, c: SwoopPiece['crests'][number]): [number, number] => q.freeOn(q.crests.indexOf(c)).reduce((a, b) => (b[1] - b[0] > a[1] - a[0] ? b : a));
 /** over the bottom of the dip as he let go */
 const over0 = (q: SwoopPiece): number => bottom(q, q.f.x) - q.f.foldY;
 /** the next crown lies so far below that nobody has to swoop to it */
