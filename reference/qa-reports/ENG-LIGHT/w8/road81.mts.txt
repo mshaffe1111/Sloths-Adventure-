@@ -1,0 +1,10 @@
+// 8-1 by its builder's own hand (tools/inspect/sunHand.ts), in its own place: npx tsx tools/perf/road81.mts
+import fs from 'node:fs'; import '../../src/game/headlessDom.ts';
+const { RealPlay } = await import('../../src/game/realPlay.ts'), { SunHand } = await import('../inspect/sunHand.ts');
+const mk = () => { const s: any = new RealPlay('8-1', 1); s.safe = false; return s; }, un = (s: any) => s.e.pieces.find((q: any) => q.kind === 'sun');
+let best: any = null, score = -1;
+for (const style of ['read', 'on', 'stay']) for (const seed of [1, 2, 3]) {
+  const s = mk(), P = un(s), h: any = new SunHand(P, 9, style as any, seed), R: any[] = []; let end = 0;
+  for (let i = 0; i < 300 * 30 && !end; i++) { const pad = { ...h.pad(s.p) }; s.frame(pad); R.push([s.p.x, s.p.y, s.p.grounded ? 1 : 0, pad]); if (s.e.exitTotemReached || s.e.isVictory || s.e.gameWon) end = i; }
+  const falls = P.log.filter((q: any) => q.what === 'falls').length; console.log(style, seed, 'ended', end, 'frames', R.length, 'x', Math.round(s.p.x), 'tree', P.sun.tree, 'falls', falls); if (end && R.length > score) { best = R; score = R.length; } }
+if (best) { const s = mk(); let off = 0; best.forEach((z: any) => { s.frame(z[3]); if (Math.abs(s.p.x - z[0]) > 4 || Math.abs(s.p.y - z[1]) > 4) off++; }); console.log('played back: off in', off, 'of', best.length); fs.mkdirSync('tools/perf/roads', { recursive: true }); fs.writeFileSync('tools/perf/roads/8-1.json', JSON.stringify(best)); }

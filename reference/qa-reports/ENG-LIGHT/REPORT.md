@@ -1,5 +1,16 @@
 # ENG-LIGHT: the light of World 5 by his x (gold, dusk, lamps, evening, moon; hall and candles on stand-in backdrops)
 
+**TURNOVER, 12-25, 5:40 PM ET. Nothing of mine is running, nothing is unpushed.**
+- **For 0.10.26: c2550c4d368ce4d7e07cedd80ba7c34f4d8138ac** (on 9cb9895cc), with ENG-W6A, the lead's yes: 7-7's creeper sheet asked for with the level, 7-4's cracking floor, the late forest cut a size at a time.
+  CHECKED: tsc 0, build, chunk check, generality, 143 touched test files (1,179 tests), 38 by-hand files (w3Row31 and darkChannel need two files of `reference/` that my sparse tree lacks; green with them). NOT RUN: lock, seeds 1-12, draw check (this session was refused them; only Matt can allow them, typed in this session).
+- **World 8 `lean`: c90b1930ab70fc1e082905f4df0d535d5c4cb43b**, two commits, with ENG-W6MUD; never 00d83722c alone (it turned 8-7's test red).
+- **World 8's price: `w8/PRICE.md`.** Measured whole: 8-1, 8-2, 8-4, 8-6, 8-7, 8-8, 8-9, all under the bar with `lean`. 8-5: three parts of it. 8-3: not measured (no paint yet).
+- **Open, in this order**
+  1. In the joined World 8: are both filter lines in (8-6 `layCrown`, 8-9 `cubsPaint.ts` both draws)? Without them those pictures are grainy.
+  2. 8-5 whole, when ENG-W5F sends its hand; 8-3, when ENG-W5E has it in paint (its hands: `tools/difficulty/troopHands.ts`).
+  3. The first skid of every level unpacks the whole effects sheet, 68 ms here (`w8/PRICE.md`, long frames). One line would cure it, but px move in live levels: the lead's word first. See whether 1-1's one long frame is this.
+- **To measure again**: `w8/walk7.mjs.txt` with the road scripts beside it; what each level needs (its input, its thumb) stands in the walk by its id.
+
 **THE DROPS OF 5-5 TO 5-9, 12-23, 11:39 AM ET: code head 9f67f7f8e63d5e92b274ef754ff0bed9650a3be5, the last hash for release B, with ENG-W5JOIN.**
 Why: over a drop the painted bank, then the far meadow, read as ground to step on; then my own haze over it read as a flat floor.
 - **Now** (only on levels with `boughMist: true` in their data): two uneven banks of cloud that go down into the hour's violet, one behind the
