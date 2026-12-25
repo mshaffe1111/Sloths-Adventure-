@@ -35,6 +35,7 @@
     {"test": "tools/testlink/build.test.ts", "minutes": 0.2},
     {"test": "tools/testlink/tapeTrack.test.ts", "minutes": 0.1},
     {"test": "tools/engine/paintFall.test.ts", "minutes": 0.1},
+    {"test": "tools/engine/hang.test.ts", "minutes": 0.1},
     {"test": "tools/timecheck.test.mjs", "minutes": 4.9},
     {"test": "tools/roadmapcheck.test.mjs", "minutes": 0.1},
     {"test": "tools/perf/knowncheck.test.mjs", "minutes": 0.1},

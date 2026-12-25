@@ -8,6 +8,41 @@ A page that opens on the crossing, for Matt: `--toy dig --first cross`, in `dist
 the water. Matt's is built at 7062a1498.
 Walk to the big carving, stand still, and he is in. Thumb anywhere. The "•••" chip holds the pictures, stone or fireflies, sound, and the plays written down.
 
+## 7-6, the two dead corners and the narrow push (12-24, 4:34 PM), worst first
+1. **Changed for everybody who climbs his own wall:** up held under a roof that leads up at its other end now goes on along that roof and round it. Before, he hung in the corner. A thumb that leans does what a straight one does.
+2. **Corner B (x 6,714) was not stood in again:** the play that led there runs otherwise now. What cures it is asked of every hold in 300 random halls (29,386 holds, `dugHall.test.ts`): up, up leaning the way the road goes, or a flick that leans there, one of them moves him.
+3. A push away from the wall he hangs on does nothing half way up it, as before: holding on is safe. Up works there.
+
+| | now |
+|---|---|
+| The short push (18 px) | Counts on a wall he dug, nowhere else (`InputEngine.onDug`). READ-1's no to 607342368 on trees |
+| Trees, lianas, nets | One finger while he holds them: the same words as 0.10.23, 20,000 strokes and 20,000 on the Pad (`tools/qa/climbSame.ts 1d238af0b`, jump help off). 69 strokes differ, 44 with a second finger, 25 begun before he took hold; all from the thumb commits READ-1 passed |
+| Corner A (x 13,368), both settings | Up, and up with right, take him out on top: DIRECT-64's own tool, seed 16 |
+| A roof that leads up nowhere | A flick that leans into the wall lets him off it |
+| The second carving's line | "No cats this time. I just want to sit beside him.", 3.5 s before it opens |
+| The dead end's line | "Dead end. That cracked stone behind me?" |
+
+CHECKED with the corners in: a child's finger, Normal seed 3, both ways up, at the door, no heart lost; pace whole on both settings. NOT run with them in: Easy by finger, paintcheck, draw check, thingsee, lock, slotcheck. The full list is running on 1b0f0663c, the hash before the corners; red so far only climbTop.test.ts, red on the World 7 tree without this.
+
+## 7-6 after READ-1's cold play: b204e1fdc (12-24, 4:00 PM), worst first
+1. **Nobody has read these cures cold yet.** READ-1 has the hash and the places.
+2. **On Easy the child's finger fell once on the last floor, both ways up** (one seed); it cost no heart in the end and he came to the door. On Normal, another seed, he did not fall.
+3. **The second carving opens later the first time:** it waits till "No cats this time. Just reach him." has stood 2.6 s, about 1.5 s of standing at it.
+4. The hash carries ENG-W6LIGHTS's thumb commits (607342368 and its parents), which touch every level. The lead lets them into World 7's tree only after READ-1's go.
+
+| READ-1's place | now |
+|---|---|
+| A push to the side on the claw wall did nothing | One cure, ENG-W6LIGHTS's, in the touch code, for every climb. Mine in the engine is out. `dugTouch.test.ts` green on theirs alone |
+| The wall that ends the road, a dead end | After 5 s there Pokey says "Dead end. That cracked stone above me?", now "behind me" (Dot is away in World 7). Upright the picture goes over to the stone and back, he still in it, the card up. Sideways the stone is in view, nothing moves. Whoever has cracked it hears nothing. `dead-end-upright.jpg`; the new wall, `beat4-wall-sideways.jpg` |
+| The rule changes without a word | The line above, before the carving opens: nothing lies over an open one |
+| What the stone is for | Claw marks and arrow under the nearest stone after the first catch, not the third; the cat still gets slower only at the third |
+| "Reach the shrine" | The card says "dig your own way down" (`stagePlan.ts`, the level's own words) |
+
+A fault of my own on the way: upright the first version of the dead end's card vanished as the picture moved; the tests were green. Found on the page, cured, and the test asks for it now.
+
+CHECKED on b204e1fdc: the finger (child) on the dev page, Normal seed 3 and Easy seed 5, both ways up, at the door; the lock over 100 stages, 16 layouts (against 9d1684c25: only World 7 and 6-7 differ, 6-7 by READ-1's plank). CHECKED on the join before it: 148 tests of level, touch and carvings. CHECKED on b204e1fdc: the pace, whole on both settings (Normal 136 s, longest quiet 3.9 s of 4; Easy 140 s, 3.8 s).
+ENG-W6MUD's, on 317797ff3 (same but for touch code): paintcheck, draw check, thingsee pass. Slotcheck on b204e1fdc: 3264 builds, none found. NOT KNOWN YET: the full list (ENG-W6MUD runs it).
+
 ## 7-6 after ENG-W6MUD's two reads (12-23, 9:45 to 10:00 PM), worst first
 1. **The friend's hole and the honest fingers have been read by nobody cold.** Both come from ENG-W6MUD's reads; they know the level now.
 2. **Left as it was:** the brown crust does not break from below (6 s of trying); the low step in a tunnel says nothing; in the slab room the way back up on the right of a fallen slab took 5 tries.
