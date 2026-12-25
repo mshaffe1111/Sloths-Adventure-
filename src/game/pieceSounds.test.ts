@@ -68,6 +68,9 @@ const SAYS: ReadonlyArray<readonly [piece: string, word: Word, n: number, why: s
   ['twoBodiesPiece', 'VineGrab', 1, 'the vine is down'],
   ['twoBodiesPiece', 'Knock', 1, 'it sits (was a landing rock)'],
   ['waysPiece', 'Knock', 3, 'a stone is out, it is shut, the door (were a landing rock)'],
+  // World 8 (8-4's gray level, DIRECT-68: chosen by what this list says of each recording, NOT by ear yet)
+  ['homeFlowersPiece', 'FlowerPickup', 1, 'he hops into a flower and has its light: petals, as sentryPiece'],
+  ['homeFlowersPiece', 'Bounce', 4, 'a flower springs him up: bent down under him, on a head, twice on a double one, off the great flower; soft, as the branch of jackfruitPiece'],
 ];
 
 /** what stands in the code: piece -> word -> how often */

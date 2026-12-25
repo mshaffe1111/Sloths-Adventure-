@@ -17,6 +17,8 @@ const BREATH = 0.7;
 const GREAT = { up: 760, along: 150 } as const;
 /** THE TUNE: a scale with no wrong neighbours, in half tones, low to high and down again */
 const TUNE = [0, 2, 4, 7, 9, 12, 14, 16, 19, 16, 14, 12, 9, 7, 4, 2] as const;
+/** notes of the tune together (half tones): what shines or chimes here. (Not the wind chime: its recording is a wooden clatter, pieceSounds.test.ts) */
+const chord = (...semis: number[]): void => { for (const n of semis) sound.playRoadStep(n); };
 /** ON FOOT IN THE DARK HALF THE WOOD WAKES BEFORE HIM: every so many px a seedling opens, so far ahead of his foot (upright, what lies behind him is out of the picture), and on over a gap to the next bough,
  *  if it is no more than so much higher or lower; it glows so long, and the wood goes out again behind him. A landing wakes them all at once, near to far */
 const SEEDS = { every: 52, ahead: 3, step: 170, glows: 2 } as const;
@@ -69,7 +71,7 @@ export class HomeFlowersPiece implements StagePiece {
       x = r.bed.x + d * 36; y = r.bed.floor - 175;
     } else if (this.at === 0 && s.phase === 'home') {
       if (Math.abs(f.x - p.x) > 700) { f.x = r.bed.x + d * 36; f.y = r.bed.floor - 175; }
-      if (!f.turned) sound.playFlowerPickup(4);
+      if (!f.turned) chord(12, 16);
       f.turned += dt; const a = f.turned * 5;
       if (f.turned < 1.3) { x = p.x + Math.cos(a) * 58; y = p.y - 70 + Math.sin(a) * 34; fast = 1200; } else if (Math.abs(p.x - r.door.x) > 420) { x = p.x - d * 165; y = p.y - 128; }
     }
@@ -81,7 +83,7 @@ export class HomeFlowersPiece implements StagePiece {
   private ahead = 0;
   private looksAhead(dt: number, host: PieceHost) {
     const p = host.player, r = this.row, i = coldBy(r, this.run, p);
-    if (i >= 0 && i !== this.cold) { this.cold = i; sound.playWindChime(); }
+    if (i >= 0 && i !== this.cold) { this.cold = i; chord(14, 19); }
     const was = this.ahead; this.ahead = Math.max(0, Math.min(1, this.ahead + (i >= 0 ? dt / 0.7 : -dt / 0.5)));
     if (this.cold >= 0 && i < 0 && was === 1 && this.run.taken[this.cold]) sound.playPot(1);
     if (this.cold >= 0 && !this.ahead) this.cold = -1;
@@ -116,12 +118,12 @@ export class HomeFlowersPiece implements StagePiece {
     stepHome(r, s, this.holdsHim() ? 0 : dt, p, this.easy, (e, i) => {
       this.note(e, i, p.x);
       if (e === 'wakes') { this.flash = 1; sound.playFlowerPickup(3); } else if (e === 'nods') sound.playPot(s.awake); else if (e === 'last') sound.playWhoosh();
-      else if (e === 'turns') sound.playPot(3); else if (e === 'bed') sound.playWindChime(); else if (e === 'lit' && i >= 0 && s.phase === 'home') sound.playPot(5); else if (e === 'dark') sound.playWhoosh(); else if (e === 'home') sound.playExitChime();
-      else if (e === 'lifts') { sound.playBounce(); sound.playWindChime(); }
-      else if (e === 'flies') { sound.playPot(6); this.comes(i, r.turns ? { x: p.x, y: p.y - 24 } : { x: r.bed.x + dirOf(r) * 20, y: r.bed.floor - (r.foot ? 200 : 300) }); } else if (e === 'first') { sound.playFlowerPickup(5); this.flash = 1; this.ring0 = { x: r.flowers[i].x, y: headOf(r.flowers[i]).floor, t: 0 }; } else if (e === 'again') sound.playBounce();
+      else if (e === 'turns') sound.playPot(3); else if (e === 'bed') chord(0, 7, 12); else if (e === 'lit' && i >= 0 && s.phase === 'home') sound.playPot(5); else if (e === 'dark') sound.playWhoosh(); else if (e === 'home') sound.playExitChime();
+      else if (e === 'lifts') { sound.playBounce(); chord(7, 12); }
+      else if (e === 'flies') { sound.playPot(6); this.comes(i, r.turns ? { x: p.x, y: p.y - 24 } : { x: r.bed.x + dirOf(r) * 20, y: r.bed.floor - (r.foot ? 200 : 300) }); } else if (e === 'first') { chord(12, 16, 19); this.flash = 1; this.ring0 = { x: r.flowers[i].x, y: headOf(r.flowers[i]).floor, t: 0 }; } else if (e === 'again') sound.playBounce();
       else if (e === 'lands') { if (s.deep) sound.playRoadStep(this.noteOf(s.to.x)); else sound.playPot(s.beats % 7); this.ring0 = { x: s.to.x, y: s.to.floor, t: 0 }; } else if (e === 'throws') sound.playBounce(); else if (e === 'misses') sound.playWhoosh();
       else if (e === 'down') { p.x = s.to.x; p.y = s.to.floor; p.vy = 0; p.vx = -dirOf(r) * 200; r.flowers.forEach((f, n) => { if (f.road && s.taken[n] && Math.abs(f.x - p.x) < 80) { this.tries[n] = 0; sound.playPot(1); } }); } else if (e === 'bumps') { sound.playLogKnock(this.easy); host.shake(0.12); }
-      if (e === 'gives') { sound.playFlowerPickup(5); sound.playWindChime(); this.flash = 1; this.ring0 = { x: r.flowers[i].x, y: headOf(r.flowers[i]).floor, t: 0 }; }
+      if (e === 'gives') { chord(7, 12, 16); this.flash = 1; this.ring0 = { x: r.flowers[i].x, y: headOf(r.flowers[i]).floor, t: 0 }; }
       if (e === 'deep') sound.playWhoosh();
       if (e === 'down' && r.quiet && s.to.x === r.quiet.x) p.vx = 0;
       if (e === 'heals') this.comes(i);
@@ -141,7 +143,7 @@ export class HomeFlowersPiece implements StagePiece {
     this.glows(dt); this.grounds(dt, p.x); this.walks(dt, host); this.flies(dt, p); this.looksAhead(dt, host);
     // (THE GREAT FLOWER HE WAKES ON looks as if it threw him, and so it does: a hop off it is a high soft one, towards home)
     const great = r.dark && s.phase === 'before' ? r.bed : s.phase === 'home' && !s.deep && s.lift < 0 ? r.quiet : undefined;
-    if (great) { if (p.grounded) this.sprung = false; else if (!this.sprung && p.vy < -200 && Math.abs(p.x - great.x) < 90) { this.sprung = true; host.toss?.(GREAT.up, -dirOf(r) * GREAT.along); sound.playBounce(); sound.playWindChime(); } }
+    if (great) { if (p.grounded) this.sprung = false; else if (!this.sprung && p.vy < -200 && Math.abs(p.x - great.x) < 90) { this.sprung = true; host.toss?.(GREAT.up, -dirOf(r) * GREAT.along); sound.playBounce(); chord(7, 12); } }
     // THE LOOK OVER THE WOOD: he sits still in the great flower, thumb off, and the picture goes on ahead along what he has saved, to the gate and back; once
     this.looking = Math.max(0, this.looking - 1);
     if (r.quiet && s.phase === 'home' && s.lift < 0 && !this.looked) {
