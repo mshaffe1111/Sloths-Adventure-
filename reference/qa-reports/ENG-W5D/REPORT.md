@@ -320,3 +320,5 @@ He takes up what he walks over, one in each hand. A tap puts down the last he to
 - **Three faults of my own, found by playing and cured:** a thing flew through a shut door (his key lay behind its lock); at the vine's foot he dropped what he had just taken, for ever; the view opened so wide that he was tiny.
 - **Tests:** 42 of 42 (the two toys, pieceSounds, copyHand); tsc 0; generality PASS. Not the full suite.
 - **Not in it:** things as tools, the knock at a door, a last thing that wants empty hands, any sound I have listened to.
+
+**9-8, the lead's question (4:38 PM ET): is the spark ever out of the picture as it lights something?** Measured on the built page (w9play.mjs, f9692621a8ac91b6ef1146b94c9c5d7820245e68): no, by three hands, both ways up; the lantern is in the picture each time as well. A picture planted 170 px smaller at top and foot is told.
